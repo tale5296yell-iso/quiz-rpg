@@ -1,0 +1,105 @@
+# クイズRPG（quiz-rpg）
+
+子どもから大人まで、家族で1台の端末を共有して遊ぶ、ブラウザ向けのクイズRPG。クイズに正解すると攻撃、不正解だと反撃。レベル、エリア、ボス、モンスター図鑑がある。Claude Code の練習プロジェクト。
+
+**作業を始めるときは、まず次を読む。**
+
+- [docs/PROGRESS.md](docs/PROGRESS.md)：どこまで終わったか、変えた点、既知の課題
+- [docs/plan-v0.1.md](docs/plan-v0.1.md)：マイルストーン（M0〜M6）、完了条件、作業のサイクル
+- [docs/design.md](docs/design.md)：設計の正（ゲームデザインと技術設計）。迷ったら「2. デザインの柱」に照らす。全文は長いので、必要な節を読む
+
+## コマンド
+
+`npx` ではなく `pnpm` で実行する。
+
+| 目的 | コマンド |
+|---|---|
+| 開発サーバー | `pnpm dev`（スマホで確かめるときは `pnpm dev --host`） |
+| ビルド | `pnpm build`（`prebuild` でコンテンツを検証する） |
+| ビルド結果の確認 | `pnpm preview` |
+| 型チェック | `pnpm typecheck`（src・scripts・tests・設定ファイルが対象） |
+| Lint・整形の確認 | `pnpm lint` |
+| 整形（自動修正） | `pnpm format` |
+| 単体テスト | `pnpm test` |
+| コンテンツの検証 | `pnpm validate:content`（エラーがあれば終了コード1） |
+| 全部 | `pnpm check`（型チェック、Lint、コンテンツ検証、テスト、ビルド） |
+
+`pnpm sim`（バランスのシミュレーション）、`export-review`・`approve`（問題の制作）は M1・M2 で追加する。
+
+## 作業のサイクル
+
+マイルストーンや機能に着手するときは、`/milestone <番号>` の手順で、次のサイクルで進める（詳細は plan-v0.1.md 1章）。
+
+1. 計画を `docs/plans/M<n>.md` に書く
+2. 計画レビュー：`game-designer-reviewer` と `engineer-reviewer` に並行して頼み、指摘を精査して反映する
+3. 計画と、指摘への対応をユーザーに示して、承認を待つ
+4. 実装する
+5. `pnpm check` がすべて通るまで直す
+6. 実装レビュー：2体に並行して頼み、指摘を精査して反映し、もう一度 5
+7. まとめを報告し、PROGRESS.md を更新し、コミットするかをユーザーに提案する
+
+- ゲームの体験に関わらないマイルストーン（M0、M4）では、ゲームデザイナー役は計画のレビューだけを行い、実装のレビューはエンジニア役だけが行う。
+- レビューへの対応（反映した・見送った、その理由）は、`docs/plans/M<n>.md` の「レビュー対応」節に書く。
+- 小さな修正（数行の直しなど）にまで、このサイクルを回す必要はない。
+
+### レビューの頼み方と、指摘の扱い
+
+- `git status --porcelain -uall` で変更ファイルの一覧を作って渡す。追跡されていない新しいファイルは、全文を読んでもらう。
+- design.md は、関係する節の番号だけを渡す。
+- `pnpm sim` の結果は、メインのエージェントが実行して渡す。
+- **必須**は直す。**推奨**は直すか、見送るなら理由を記録する。**任意**は判断に任せる。
+- 2体の意見が食い違ったら design.md を正とする。design.md の「決定」に触れるものは、ユーザーに聞く。
+- 必須の指摘があったときだけ、その指摘を出した1体に1回だけ再レビューを頼む。
+
+## 完了の定義
+
+1. `pnpm check` がすべて通る
+2. 実装レビューを受け、必須の指摘を直した
+3. `docs/PROGRESS.md` を更新した（設計判断や BALANCE を変えたら、design.md の該当の節と15章も直した）
+
+## 実装ルール
+
+### ゲームのロジック（src/game/）
+
+- React・Dexie・DOM に依存しない純粋な TypeScript で書く（Biome と `tests/architecture.test.ts` が検査する）。
+- `Math.random`・`Date.now`・`new Date`・`crypto` を使わない。時刻と ID は引数で受け取る。乱数は状態の `rngState` から `src/game/random.ts` で引く。
+- 状態は JSON にできる値だけで作る（`Set`・`Map`・関数・クラスを入れない）。状態を変える関数は、入力を書き換えず、新しいオブジェクトを返す。
+- 数値は `src/game/balance.ts` だけに書く（マジックナンバー禁止）。例外として、モンスターの HP・攻撃力・経験値はコンテンツの JSON に書く。ロジックは `BALANCE` を直接読まず、`ctx` などで `Balance` 型の値を受け取る（テストで差し替えられるように）。
+- 値の一覧（ジャンル、★、難易度など）は `src/game/types.ts` の定数を正とし、Zod のスキーマもそこから作る。
+
+### コンテンツ（src/data/、content/）
+
+- 本番コードでコンテンツを読み込むのは `src/data/load.ts` だけ。検証は `parseContent` を通す。ゲームのロジックは `ctx` でコンテンツを受け取る。
+- テスト用の問題は `tests/fixtures/` に置き、本番のデータに混ぜない。
+- 問題は、ユーザーの確認を経たものだけを `src/data/questions/` に入れる。
+  - Claude は確認用 TSV の `status` 列を埋めない。
+  - `approve` は、ユーザーの指示があったときだけ実行する。
+  - `src/data/questions/*.json` と `retired-ids.json` を手で書き換えない。
+  - 問題の ID を変えたり再利用したりしない。
+- 問題の品質基準は design.md 5.3。時期によって答えが変わる問題は作らない。
+
+### 画面（src/ui/、src/text/）
+
+- 画面の文字は `src/text/` にふりがな記法（`{漢字|かんじ}`）で書く。コンポーネントに直書きしない。子ども向けに、ひらがな中心で短く。
+- タップできる部分は縦56px以上。状態を色だけで示さない（〇×のマークや文字を添える）。
+- 演出の再生中は入力を受け付けない（二重回答を防ぐ）。`prefers-reduced-motion` を尊重する。
+
+### 共通
+
+- 型の逃げ（`any`、不要なキャスト、非null断言）をしない。配列の読み出しで値がない場合は、`src/game/array.ts` の `at` などで扱う。
+- 保存データの形は、公開（M6）より前は自由に変えてよい。公開後は `schemaVersion` を上げ、`migrateSave` と移行のテストを必ず加える。
+- テストの置き場所：単体テストは対象と同じ場所に `*.test.ts`、fixtures は `tests/fixtures/`、スクリプトのテストは `scripts/*.test.ts`、プロジェクト全体の検査は `tests/`。
+
+## 進め方の決まり
+
+- design.md の「決定」に触れる変更は、反映したうえでユーザーに明示して確認を取る。
+- コミットは、ユーザーが指示したときだけ行う。メッセージは日本語で `M0: 土台作り` のような形式（M以外は `docs: 〜`、`tune: 〜`、`content: 〜` など）。
+- 公開（Cloudflare へのデプロイ）と GitHub へのプッシュは、ユーザーの許可を得てから行う。
+- 依存パッケージは、使うマイルストーンで入れる（plan-v0.1.md 4.4）。
+
+## この PC での注意（Windows・PowerShell 5.1）
+
+- Node 22、pnpm 12（corepack）、Git が入っている。シェルで見つからないときは、コマンドの前に `$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')` を付ける。
+- 日本語を含むファイルを PowerShell の `Get-Content`／`Set-Content` で書き換えない（文字コードを取り違えて壊れる）。編集は Edit／Write のツールで行う。
+- esbuild（tsx が使う）のビルドスクリプトは `pnpm-workspace.yaml` の `allowBuilds` で許可している。
+- 開発サーバーのプレビューは `.claude/launch.json`（ポート5173）。

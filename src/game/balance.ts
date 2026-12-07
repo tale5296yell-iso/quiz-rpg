@@ -1,0 +1,134 @@
+// バランスの数値は、すべてここに集める（design.md 8.4）。
+// 例外：モンスターの HP・攻撃力・経験値は、コンテンツの JSON（src/data/）に書く。
+// 値を変えたら、design.md の該当の節（4.2・4.5・4.8・4.10・7章・8.4）と15章、
+// docs/PROGRESS.md も同じ作業の中で直す。
+// ロジックはこの BALANCE を直接 import せず、Balance 型の値を ctx などで受け取る（tests/architecture.test.ts が検査する）。
+
+import type { Difficulty, SpellId, Stars } from './types.ts'
+
+/** ★1〜★5 の出現の重み（合計100） */
+export type StarWeights = readonly [number, number, number, number, number]
+
+export type SpellBalance = {
+  /** 習得するレベル */
+  readonly learnLevel: number
+  /** 消費MP */
+  readonly mpCost: number
+  /** 最初に入る版（v0.1 の範囲かどうかの判定に使う） */
+  readonly since: 'v0.1' | 'v0.3'
+}
+
+/** ゲームのロジックが受け取るバランス設定の型（テストでは値を差し替えて渡せる） */
+export type Balance = {
+  readonly difficultyWeights: Readonly<Record<Difficulty, StarWeights>>
+  /** 毎ターン表示するジャンルの候補の数 */
+  readonly genreChoicesPerTurn: number
+  /** ★の先出し（design.md 4.3。プレイテストで比べる） */
+  readonly starPreview: boolean
+  /** 弱点を突いたときの倍率 */
+  readonly weaknessMultiplier: number
+  readonly combo: {
+    /** この倍数のコンボで必殺技 */
+    readonly specialEvery: number
+    readonly specialMultiplier: number
+    /** このコンボで超必殺技（1回だけ） */
+    readonly superAt: number
+    readonly superMultiplier: number
+    /** ボス戦の開始時にこのコンボ以上なら、最初の正解が必殺技（先制必殺技） */
+    readonly bossOpeningMin: number
+  }
+  readonly player: {
+    readonly baseHp: number
+    readonly hpPerLevel: number
+    readonly baseMp: number
+    readonly mpPerLevel: number
+  }
+  /** 累計の必要経験値。index = レベル - 1。v0.1 のレベル上限は、この配列の長さ */
+  readonly expTable: readonly number[]
+  /** ボス敗北時の経験値 = ボスの経験値 × 与ダメ ÷ 最大HP × この値（切り捨て） */
+  readonly bossDefeatExpRate: number
+  /** エリア内で同じ問題を出さない、直近の問題数 */
+  readonly recentQuestionWindow: number
+  /** さんすうの選択肢を作り直す回数の上限 */
+  readonly sansuMaxRetries: number
+  readonly spells: Readonly<Record<SpellId, SpellBalance>> & {
+    readonly iyashi: SpellBalance & {
+      /** 最大HPに対する回復の割合（切り上げ） */
+      readonly healRate: number
+    }
+    readonly futatsukeshi: SpellBalance & {
+      /** 消すまちがいの数 */
+      readonly removeCount: number
+    }
+  }
+  readonly relief: {
+    /** 同じエリアでこの回数続けて負けたら「のんびり」を提案する */
+    readonly suggestRelaxedAfterLosses: number
+    /** ボスにこの回数続けて負けたら「入口から歩いてきたえる」を強調する */
+    readonly recommendWalkAfterBossLosses: number
+  }
+  readonly danger: {
+    /** HP がこの値 × 敵の攻撃力 以下になったら、危険時の案内を出す */
+    readonly hpAtOrBelowEnemyAttackTimes: number
+  }
+  readonly tutorial: {
+    /** チュートリアル戦の1問目の★ */
+    readonly firstQuestionStars: Stars
+  }
+  /** コンテンツの文字数の上限（超えたら validate-content が警告する） */
+  readonly contentLimits: {
+    readonly questionText: number
+    readonly choice: number
+    readonly explanation: number
+  }
+}
+
+export const BALANCE = {
+  difficultyWeights: {
+    relaxed: [40, 30, 20, 8, 2],
+    normal: [15, 25, 30, 20, 10],
+    challenge: [2, 8, 20, 30, 40],
+  },
+  genreChoicesPerTurn: 4,
+  starPreview: false,
+  weaknessMultiplier: 2,
+  combo: {
+    specialEvery: 3,
+    specialMultiplier: 2,
+    superAt: 10,
+    superMultiplier: 3,
+    bossOpeningMin: 3,
+  },
+  player: {
+    baseHp: 10,
+    hpPerLevel: 3,
+    baseMp: 5,
+    mpPerLevel: 1,
+  },
+  expTable: [0, 10, 22, 45, 70, 100, 140, 190, 250, 320],
+  bossDefeatExpRate: 1,
+  recentQuestionWindow: 20,
+  sansuMaxRetries: 20,
+  spells: {
+    iyashi: { learnLevel: 1, mpCost: 3, since: 'v0.1', healRate: 0.5 },
+    miyaburu: { learnLevel: 2, mpCost: 1, since: 'v0.1' },
+    futatsukeshi: { learnLevel: 3, mpCost: 2, since: 'v0.1', removeCount: 2 },
+    yobinaoshi: { learnLevel: 6, mpCost: 1, since: 'v0.3' },
+    mamorinotate: { learnLevel: 10, mpCost: 4, since: 'v0.3' },
+  },
+  relief: {
+    suggestRelaxedAfterLosses: 2,
+    recommendWalkAfterBossLosses: 2,
+  },
+  danger: {
+    hpAtOrBelowEnemyAttackTimes: 1,
+  },
+  tutorial: {
+    firstQuestionStars: 1,
+  },
+  contentLimits: {
+    questionText: 60,
+    choice: 12,
+    explanation: 80,
+  },
+} as const satisfies Balance

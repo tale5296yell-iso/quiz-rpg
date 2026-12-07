@@ -1,0 +1,3 @@
+# esbuild（tsx が使う）のビルドスクリプトを許可する
+allowBuilds:
+  esbuild: true

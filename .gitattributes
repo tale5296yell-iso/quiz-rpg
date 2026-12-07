@@ -1,0 +1,12 @@
+# 改行コードを LF にそろえる（Windows の PC でも差分や lint が崩れないように）
+* text=auto eol=lf
+
+# 確認用の TSV は、表計算ソフトが CRLF で保存しても差分を崩さないよう、そのまま扱う
+content/review/*.tsv -text
+
+# バイナリ
+*.png binary
+*.jpg binary
+*.ico binary
+*.woff binary
+*.woff2 binary

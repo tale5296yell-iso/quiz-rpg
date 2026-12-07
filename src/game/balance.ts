@@ -4,7 +4,7 @@
 // docs/PROGRESS.md も同じ作業の中で直す。
 // ロジックはこの BALANCE を直接 import せず、Balance 型の値を ctx などで受け取る（tests/architecture.test.ts が検査する）。
 
-import type { Difficulty, SpellId, Stars } from './types.ts'
+import type { Difficulty, SpellId, StarCounts, Stars } from './types.ts'
 
 /** ★1〜★5 の出現の重み（合計100） */
 export type StarWeights = readonly [number, number, number, number, number]
@@ -80,6 +80,18 @@ export type Balance = {
     readonly questionText: number
     readonly choice: number
     readonly explanation: number
+    /** モンスターの名前（表示文字の数） */
+    readonly monsterName: number
+  }
+  /** 問題数の目標（design.md 5.2。validate-content と approve が不足を表示する） */
+  readonly contentTargets: {
+    /** 手作業のジャンル1つあたりの、★ごとの目標数（v0.1） */
+    readonly starCounts: StarCounts
+  }
+  /** コンテンツの作り方の決まり（validate-content が警告する） */
+  readonly contentRules: {
+    /** ザコのうち、エリアのテーマのジャンルを弱点にするものの割合（design.md 4.9「約4割」） */
+    readonly themeWeaknessRatio: { readonly min: number; readonly max: number }
   }
 }
 
@@ -130,5 +142,12 @@ export const BALANCE = {
     questionText: 60,
     choice: 12,
     explanation: 80,
+    monsterName: 6,
+  },
+  contentTargets: {
+    starCounts: [5, 4, 4, 3, 2],
+  },
+  contentRules: {
+    themeWeaknessRatio: { min: 0.3, max: 0.5 },
   },
 } as const satisfies Balance

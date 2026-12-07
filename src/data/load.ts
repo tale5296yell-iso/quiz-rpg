@@ -1,0 +1,59 @@
+// コンテンツの読み込み口（Vite 専用）。本番コードでコンテンツの JSON を読むのは、このファイルだけ（design.md 9.4）。
+// 問題は import.meta.glob の動的 import で別のチャンクに分け、本体のバンドルから外す。
+// 検証は parseContent に任せる（scripts/validate-content.ts と同じ検査）。
+
+import { BALANCE } from '../game/balance.ts'
+import { genreFromFileName, type Issue, parseContent, type RawContent } from './parseContent.ts'
+import type { Content } from './schema.ts'
+
+const questionModules = import.meta.glob<unknown>('./questions/*.json', { import: 'default' })
+
+/** コンテンツにエラーがあった（ビルド前の検証を通っていれば起きない） */
+export class ContentError extends Error {
+  readonly issues: readonly Issue[]
+  constructor(issues: readonly Issue[]) {
+    const errors = issues.filter((issue) => issue.level === 'error')
+    super(
+      `コンテンツにエラーが ${errors.length} 件あります: ${errors
+        .slice(0, 3)
+        .map((issue) => `${issue.where}: ${issue.message}`)
+        .join(' / ')}`,
+    )
+    this.name = 'ContentError'
+    this.issues = issues
+  }
+}
+
+/** 検証する前の生の値を読む（テストで警告まで確かめるために公開する） */
+export async function loadRawContent(): Promise<RawContent> {
+  const questionEntries = await Promise.all(
+    Object.entries(questionModules).map(
+      async ([path, load]) => [genreFromFileName(path), await load()] as const,
+    ),
+  )
+  const [monsters, areas, retiredIds] = await Promise.all([
+    import('./monsters.json').then((m) => m.default),
+    import('./areas.json').then((m) => m.default),
+    import('./retired-ids.json').then((m) => m.default),
+  ])
+  return { questionFiles: Object.fromEntries(questionEntries), monsters, areas, retiredIds }
+}
+
+async function loadUncached(): Promise<Content> {
+  const result = parseContent(await loadRawContent(), { balance: BALANCE })
+  if (result.content === null) {
+    throw new ContentError(result.issues)
+  }
+  return result.content
+}
+
+let cache: Promise<Content> | null = null
+
+/** コンテンツを読み込む（2回目以降は同じ結果を返す。失敗したときは、次の呼び出しでやり直す） */
+export function loadContent(): Promise<Content> {
+  cache ??= loadUncached().catch((error: unknown) => {
+    cache = null
+    throw error
+  })
+  return cache
+}

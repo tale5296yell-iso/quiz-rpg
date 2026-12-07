@@ -18,9 +18,45 @@ export const GENRE_IDS = [
 ] as const
 export type GenreId = (typeof GENRE_IDS)[number]
 
+/** 自動生成するジャンル（問題のファイルを持たない。design.md 5.4） */
+export const GENERATED_GENRE_IDS = ['sansu'] as const satisfies readonly GenreId[]
+export type GeneratedGenreId = (typeof GENERATED_GENRE_IDS)[number]
+
+/** 手作業で作って確認するジャンル（GENRE_IDS の順） */
+export const HANDMADE_GENRE_IDS = [
+  'ikimono',
+  'rika',
+  'chiri',
+  'rekishi',
+  'kotoba',
+  'eigo',
+  'tabemono',
+  'sports',
+  'norimono',
+  'geijutsu',
+  'nazonazo',
+] as const satisfies readonly Exclude<GenreId, GeneratedGenreId>[]
+export type HandmadeGenreId = (typeof HANDMADE_GENRE_IDS)[number]
+
 /** 問題の難しさ（design.md 4.2） */
 export const STARS = [1, 2, 3, 4, 5] as const
 export type Stars = (typeof STARS)[number]
+
+/** ★1〜★5 ごとの数（index = ★ - 1） */
+export type StarCounts = readonly [number, number, number, number, number]
+
+/** 問題のフラグ（design.md 8.5） */
+export const QUESTION_FLAGS = [
+  /** 書き取り問題：選択肢にふりがなを付けない（付いていたらエラー） */
+  'noRubyInChoices',
+  /** 読み方問題など：記法の外の漢字を警告しない */
+  'allowBareKanji',
+] as const
+export type QuestionFlag = (typeof QUESTION_FLAGS)[number]
+
+/** モンスターの見た目の傾向（design.md 5.5） */
+export const MONSTER_LOOKS = ['cute', 'mid', 'cool'] as const
+export type MonsterLook = (typeof MONSTER_LOOKS)[number]
 
 /** 難易度。表示名は のんびり／ふつう／ちょうせん（design.md 4.2） */
 export const DIFFICULTIES = ['relaxed', 'normal', 'challenge'] as const

@@ -1,0 +1,30 @@
+[
+  {
+    "draftId": "draft-ikimono-s01",
+    "genre": "ikimono",
+    "stars": 2,
+    "text": "クモの あしは {何本|なんぼん}？",
+    "correct": "8{本|ほん}",
+    "wrong": ["6{本|ほん}", "4{本|ほん}", "10{本|ぽん}"],
+    "explanation": "クモは {昆虫|こんちゅう}の なかまでは ないよ。{昆虫|こんちゅう}の あしは 6{本|ほん}。"
+  },
+  {
+    "draftId": "draft-ikimono-s02",
+    "genre": "ikimono",
+    "stars": 1,
+    "text": "オタマジャクシが おとなに なると、なにに なる？",
+    "correct": "カエル",
+    "wrong": ["トンボ", "メダカ", "ザリガニ"],
+    "explanation": "あしが はえて しっぽが なくなると、カエルに なるよ。"
+  },
+  {
+    "draftId": "draft-ikimono-s03",
+    "genre": "ikimono",
+    "stars": 2,
+    "text": "パンダが おもに たべる しょくぶつは？",
+    "correct": "ササ",
+    "wrong": ["マツ", "サクラ", "イネ"],
+    "explanation": "パンダは クマの なかまだけど、たべものの ほとんどは ササや タケだよ。",
+    "warn": "★1 か ★2 か まよった"
+  }
+]

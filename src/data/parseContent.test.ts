@@ -1,0 +1,352 @@
+import { describe, expect, it } from 'vitest'
+import { BALANCE, type Balance } from '../game/balance.ts'
+import {
+  genreFromFileName,
+  type Issue,
+  type ParseContentResult,
+  parseContent,
+  type RawContent,
+} from './parseContent.ts'
+
+// ── 検査の土台になる、正しい小さなコンテンツ ──
+
+function question(id: string, patch: Record<string, unknown> = {}) {
+  const genre = id.replace(/-\d+$/u, '')
+  return {
+    id,
+    genre,
+    stars: 1,
+    text: `${id} の もんだい`,
+    correct: 'あ',
+    wrong: ['い', 'う', 'え'],
+    explanation: 'かいせつ',
+    ...patch,
+  }
+}
+
+function monster(id: string, weakness: string, patch: Record<string, unknown> = {}) {
+  return {
+    id,
+    baseId: id,
+    name: 'モンス',
+    look: 'cute',
+    hp: 5,
+    attack: 1,
+    exp: 6,
+    weakness,
+    art: { kind: 'emoji', emoji: '🍄' },
+    description: 'せつめい',
+    ...patch,
+  }
+}
+
+const MONSTERS = [
+  monster('t1', 'ikimono', { exp: 5 }),
+  monster('t2', 'ikimono'),
+  monster('o1', 'rika'),
+  monster('o2', 'rekishi'),
+  monster('o3', 'sansu'),
+  monster('boss', 'tabemono', { hp: 16, attack: 3, exp: 30 }),
+]
+
+const AREA = {
+  id: 'forest',
+  order: 1,
+  name: 'はじまりの{森|もり}',
+  theme: ['ikimono'],
+  stageCount: 4,
+  monsterIds: ['t1', 't2', 'o1', 'o2', 'o3'],
+  bossId: 'boss',
+  tutorialMonsterId: 't1',
+}
+
+function raw(patch: Partial<RawContent> = {}): RawContent {
+  return {
+    questionFiles: {
+      ikimono: [question('ikimono-0001'), question('ikimono-0002', { stars: 2 })],
+      rika: [question('rika-0001')],
+    },
+    monsters: MONSTERS,
+    areas: [AREA],
+    retiredIds: [],
+    ...patch,
+  }
+}
+
+function parse(content: RawContent, balance: Balance = BALANCE): ParseContentResult {
+  return parseContent(content, { balance })
+}
+
+function messages(result: ParseContentResult, level: Issue['level']): string[] {
+  return result.issues
+    .filter((issue) => issue.level === level)
+    .map((issue) => `${issue.where}: ${issue.message}`)
+}
+
+function withArea(patch: Record<string, unknown>): RawContent {
+  return raw({ areas: [{ ...AREA, ...patch }] })
+}
+
+function withMonsters(monsters: unknown[], areaPatch: Record<string, unknown> = {}): RawContent {
+  return raw({ monsters, areas: [{ ...AREA, ...areaPatch }] })
+}
+
+function replaceMonster(id: string, patch: Record<string, unknown>): unknown[] {
+  return MONSTERS.map((m) => (m.id === id ? { ...m, ...patch } : m))
+}
+
+// ── テスト ──
+
+describe('parseContent：正しいコンテンツ', () => {
+  it('エラーも警告もなく、Content を返す', () => {
+    const result = parse(raw())
+    expect(result.issues).toEqual([])
+    expect(result.content?.questions.map((q) => q.id)).toEqual([
+      'ikimono-0001',
+      'ikimono-0002',
+      'rika-0001',
+    ])
+    expect(result.content?.monsters).toHaveLength(MONSTERS.length)
+    expect(result.content?.areas).toHaveLength(1)
+  })
+
+  it('問題の並びは GENRE_IDS の順で、ファイルを渡す順によらない', () => {
+    const forward = parse(raw())
+    const reversed = parse(
+      raw({ questionFiles: { rika: [question('rika-0001')], ...raw().questionFiles } }),
+    )
+    expect(reversed.content).toEqual(forward.content)
+    const backwards = parse(
+      raw({
+        questionFiles: {
+          rika: [question('rika-0001')],
+          ikimono: [question('ikimono-0001'), question('ikimono-0002', { stars: 2 })],
+        },
+      }),
+    )
+    expect(backwards.content).toEqual(forward.content)
+  })
+
+  it('issues の並びも、ファイルを渡す順によらない', () => {
+    const files = {
+      ikimono: [question('ikimono-0001', { text: '山？' })],
+      rika: [question('rika-0001', { correct: 'い' })],
+    }
+    const forward = parse(raw({ questionFiles: files }))
+    const backward = parse(raw({ questionFiles: { rika: files.rika, ikimono: files.ikimono } }))
+    expect(forward.issues.length).toBeGreaterThan(1)
+    expect(backward.issues).toEqual(forward.issues)
+  })
+
+  it('枠の集計（手作業のジャンルごとの★の数。さんすうは含めない）', () => {
+    const { coverage } = parse(raw())
+    expect(coverage.map((c) => c.genre)).not.toContain('sansu')
+    expect(coverage.find((c) => c.genre === 'ikimono')?.counts).toEqual([1, 1, 0, 0, 0])
+    expect(coverage.find((c) => c.genre === 'eigo')?.counts).toEqual([0, 0, 0, 0, 0])
+  })
+
+  it('genreFromFileName はパスからジャンルを取り出す', () => {
+    expect(genreFromFileName('./questions/ikimono.json')).toBe('ikimono')
+    expect(genreFromFileName('C:\\data\\questions\\rika.json')).toBe('rika')
+  })
+})
+
+describe('parseContent：エラー', () => {
+  const cases: readonly [string, RawContent, string][] = [
+    [
+      '1 スキーマ（問題）',
+      raw({ questionFiles: { ikimono: [{ id: 'x' }] } }),
+      'questions/ikimono.json[0]',
+    ],
+    ['1 スキーマ（モンスター）', raw({ monsters: [{ id: 't1' }] }), 'monsters.json[0]'],
+    ['1 スキーマ（retired-ids）', raw({ retiredIds: [1] }), 'retired-ids.json[0]'],
+    ['2 ファイル名がジャンルでない', raw({ questionFiles: { anime: [] } }), 'questions/anime.json'],
+    ['2 さんすうのファイル', raw({ questionFiles: { sansu: [] } }), '自動生成'],
+    [
+      '3 genre とファイル名の食い違い',
+      raw({ questionFiles: { rika: [question('rika-0001', { genre: 'chiri' })] } }),
+      'ファイルのジャンル',
+    ],
+    [
+      '3 ID の形式',
+      raw({ questionFiles: { rika: [question('rika-0001', { id: 'rika-1' })] } }),
+      'rika-0001」の形',
+    ],
+    [
+      '4 ID の重複',
+      raw({
+        questionFiles: { rika: [question('rika-0001'), question('rika-0001', { text: 'b' })] },
+      }),
+      'ID が重複',
+    ],
+    ['4 retired の再利用', raw({ retiredIds: ['rika-0001'] }), 'retired-ids.json'],
+    [
+      '5 1問ごとの検査',
+      raw({ questionFiles: { rika: [question('rika-0001', { correct: 'い' })] } }),
+      '同じもの',
+    ],
+    [
+      '7 モンスター ID の重複',
+      withMonsters([...MONSTERS, monster('t1', 'ikimono')]),
+      'モンスターの ID が重複',
+    ],
+    [
+      '7 エリアの order の重複',
+      raw({ areas: [AREA, { ...AREA, id: 'sea', monsterIds: ['x'], bossId: 'y' }] }),
+      'order 1 が重複',
+    ],
+    [
+      '7 エリア ID の重複',
+      raw({ areas: [AREA, { ...AREA, order: 2, monsterIds: ['x'], bossId: 'y' }] }),
+      'エリアの ID が重複',
+    ],
+    ['8 ないモンスター', withArea({ monsterIds: ['t1', 't2', 'o1', 'o2', 'o3', 'zzz'] }), 'zzz'],
+    ['8 ないボス', withArea({ bossId: 'zzz' }), 'zzz'],
+    [
+      '8 ボスがザコにも入っている',
+      withArea({ monsterIds: [...AREA.monsterIds, 'boss'] }),
+      'ボス boss が',
+    ],
+    [
+      '9 2つのエリアに出る',
+      raw({
+        areas: [
+          AREA,
+          { ...AREA, id: 'sea', order: 2, tutorialMonsterId: undefined, monsterIds: ['t2'] },
+        ],
+      }),
+      'エリア forest にも出ます',
+    ],
+    ['9 どこにも出ない', withMonsters([...MONSTERS, monster('lonely', 'rika')]), 'どのエリアにも'],
+    [
+      '10 チュートリアルのザコが monsterIds にない',
+      withArea({ tutorialMonsterId: 'boss' }),
+      'monsterIds にありません',
+    ],
+    [
+      '10 チュートリアルのザコの弱点がテーマでない',
+      withArea({ tutorialMonsterId: 'o1' }),
+      'テーマではありません',
+    ],
+    [
+      '11 最初のエリアに tutorialMonsterId がない',
+      withArea({ tutorialMonsterId: undefined }),
+      'tutorialMonsterId が必要',
+    ],
+    [
+      '17 モンスター名の記法の誤り',
+      withMonsters(replaceMonster('t1', { name: '{キノ|' })),
+      'monsters.json t1 name',
+    ],
+    ['17 エリア名の記法の誤り', withArea({ name: 'はじまりの{森}' }), 'areas.json forest name'],
+  ]
+
+  for (const [label, content, expected] of cases) {
+    it(label, () => {
+      const result = parse(content)
+      expect(result.content).toBeNull()
+      const errors = messages(result, 'error')
+      expect(
+        errors.some((m) => m.includes(expected)),
+        errors.join('\n'),
+      ).toBe(true)
+    })
+  }
+})
+
+describe('parseContent：警告（content は返す）', () => {
+  const cases: readonly [string, RawContent, string][] = [
+    [
+      '5 記法の外の漢字',
+      raw({ questionFiles: { rika: [question('rika-0001', { text: '山は？' })] } }),
+      'ふりがなのない漢字',
+    ],
+    [
+      '6 問題文の重複（正規化して一致）',
+      raw({
+        questionFiles: {
+          rika: [
+            question('rika-0001', { text: 'ＡＢ？' }),
+            question('rika-0002', { text: 'AB ？' }),
+          ],
+        },
+      }),
+      'rika-0001 と同じ',
+    ],
+    [
+      '12 テーマ弱点が多すぎる',
+      withMonsters(replaceMonster('o1', { weakness: 'ikimono' })),
+      'テーマを弱点にするザコが 3/5',
+    ],
+    [
+      '12 テーマ弱点が少なすぎる',
+      withMonsters(replaceMonster('t2', { weakness: 'chiri' })),
+      'テーマを弱点にするザコが 1/5',
+    ],
+    [
+      '13 ボスの弱点がテーマ',
+      withMonsters(replaceMonster('boss', { weakness: 'ikimono' })),
+      'ボス boss の弱点',
+    ],
+    [
+      '14 テーマ以外の弱点のかたより',
+      withMonsters(replaceMonster('o2', { weakness: 'rika' })),
+      'rika に 2 種',
+    ],
+    [
+      '15 ボスの攻撃力と HP の増加',
+      withMonsters(replaceMonster('boss', { attack: 4 })),
+      'ボスの攻撃力（4）',
+    ],
+    ['16 Lv2 の必要経験値', withMonsters(replaceMonster('t1', { exp: 4 })), 'Lv2 の必要経験値'],
+    [
+      '17 説明文の記法の外の漢字',
+      withMonsters(replaceMonster('t1', { description: '森にいる' })),
+      'monsters.json t1 description',
+    ],
+    [
+      '17 モンスター名が長い',
+      withMonsters(replaceMonster('t1', { name: 'ナガイナマエダヨ' })),
+      '名前が長すぎます',
+    ],
+  ]
+
+  for (const [label, content, expected] of cases) {
+    it(label, () => {
+      const result = parse(content)
+      expect(messages(result, 'error')).toEqual([])
+      expect(result.content).not.toBeNull()
+      const warnings = messages(result, 'warning')
+      expect(
+        warnings.some((m) => m.includes(expected)),
+        warnings.join('\n'),
+      ).toBe(true)
+    })
+  }
+
+  it('弱点の割合の範囲は balance で差し替えられる', () => {
+    const balance: Balance = {
+      ...BALANCE,
+      contentRules: { themeWeaknessRatio: { min: 0.5, max: 0.6 } },
+    }
+    expect(messages(parse(raw(), balance), 'warning')).toHaveLength(1)
+  })
+})
+
+describe('parseContent：準備状況（readiness）', () => {
+  it('弱点のジャンルに問題がなければ知らせる（さんすうは自動生成なので知らせない）', () => {
+    const { readiness, issues } = parse(raw())
+    expect(issues).toEqual([])
+    expect(readiness).toEqual([
+      'forest: 弱点のジャンル rekishi の問題がありません（o2 の弱点を突けません）',
+      'forest: 弱点のジャンル tabemono の問題がありません（boss の弱点を突けません）',
+    ])
+  })
+
+  it('チュートリアルの1問目（テーマのジャンルの★1）がなければ知らせる', () => {
+    const { readiness } = parse(
+      raw({ questionFiles: { ikimono: [question('ikimono-0001', { stars: 2 })] } }),
+    )
+    expect(readiness).toContain('forest: チュートリアルの1問目（ikimono の★1）の問題がありません')
+  })
+})

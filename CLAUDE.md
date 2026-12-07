@@ -23,8 +23,10 @@
 | 単体テスト | `pnpm test` |
 | コンテンツの検証 | `pnpm validate:content`（エラーがあれば終了コード1） |
 | 全部 | `pnpm check`（型チェック、Lint、コンテンツ検証、テスト、ビルド） |
+| 下書き → 確認用 TSV | `pnpm export-review <ジャンル> [--date YYYYMMDD] [--dry-run]`（下書きの検査も行う） |
+| 確認済み TSV → 問題 | `pnpm approve <TSV のパス> [--dry-run]`（ユーザーの指示があったときだけ。`--dry-run` は書き込まない） |
 
-`pnpm sim`（バランスのシミュレーション）、`export-review`・`approve`（問題の制作）は M1・M2 で追加する。
+`pnpm sim`（バランスのシミュレーション）は M2 で追加する。
 
 ## 作業のサイクル
 
@@ -74,7 +76,8 @@
 - 問題は、ユーザーの確認を経たものだけを `src/data/questions/` に入れる。
   - Claude は確認用 TSV の `status` 列を埋めない。
   - `approve` は、ユーザーの指示があったときだけ実行する。
-  - `src/data/questions/*.json` と `retired-ids.json` を手で書き換えない。
+  - `src/data/questions/*.json`・`retired-ids.json`・`content/approved.json`（取り込み台帳）を手で書き換えない。
+  - 下書きは `content/drafts/<ジャンル>-<内容>.json` に、`draftId`（`draft-` で始まる）を付けて書く。NG を受けて直した問題には、**新しい draftId** を付ける（同じ draftId は台帳にあるので取り込まれない）。確認の手順は `content/review/README.md`。確認済みの TSV はコミットする。
   - 問題の ID を変えたり再利用したりしない。
 - 問題の品質基準は design.md 5.3。時期によって答えが変わる問題は作らない。
 

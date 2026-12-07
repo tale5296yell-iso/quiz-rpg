@@ -1,0 +1,382 @@
+// コンテンツの生の値を検証し、型の付いた Content を作る純粋関数（design.md 9.2）。
+// Vite にも fs にも依存しない。読み込み口は src/data/load.ts（画面）と scripts/validate-content.ts（検証）。
+
+import type { Balance } from '../game/balance.ts'
+import {
+  GENERATED_GENRE_IDS,
+  GENRE_IDS,
+  type GenreId,
+  HANDMADE_GENRE_IDS,
+  type HandmadeGenreId,
+  type StarCounts,
+  type Stars,
+} from '../game/types.ts'
+import { checkQuestion, normalizeForCompare, plainLength } from './checkQuestion.ts'
+import { findBareKanji, parseFurigana } from './furigana.ts'
+import {
+  type Area,
+  AreasFileSchema,
+  type Content,
+  type Monster,
+  MonstersFileSchema,
+  type Question,
+  QuestionFileSchema,
+  RetiredIdsSchema,
+} from './schema.ts'
+
+export type Issue = {
+  readonly level: 'error' | 'warning'
+  /** どこの問題か（ファイル名と ID など） */
+  readonly where: string
+  readonly message: string
+}
+
+export type RawContent = {
+  /** キーはジャンル（genreFromFileName でファイル名から作る）、値は JSON の中身 */
+  readonly questionFiles: Readonly<Record<string, unknown>>
+  readonly monsters: unknown
+  readonly areas: unknown
+  readonly retiredIds: unknown
+}
+
+export type GenreCoverage = { readonly genre: HandmadeGenreId; readonly counts: StarCounts }
+
+export type ParseContentResult = {
+  /** エラーが1件でもあれば null */
+  readonly content: Content | null
+  readonly issues: readonly Issue[]
+  /** 手作業のジャンルごとの、★ごとの問題数（HANDMADE_GENRE_IDS の順） */
+  readonly coverage: readonly GenreCoverage[]
+  /** 遊べる状態かどうかの案内（エラーにも警告にもしない） */
+  readonly readiness: readonly string[]
+}
+
+/** './questions/ikimono.json' → 'ikimono'（パスの区切りは / と \ のどちらでもよい） */
+export function genreFromFileName(path: string): string {
+  const name = path.split(/[/\\]/).at(-1) ?? path
+  return name.replace(/\.json$/u, '')
+}
+
+/** 本番の問題の ID の形（例: ikimono-0001） */
+export function questionIdPattern(genre: string): RegExp {
+  return new RegExp(`^${genre}-(\\d{4,})$`, 'u')
+}
+
+const ALL_GENRES: readonly string[] = GENRE_IDS
+const GENERATED: readonly string[] = GENERATED_GENRE_IDS
+const HANDMADE: readonly string[] = HANDMADE_GENRE_IDS
+
+function isHandmadeGenre(value: string): value is HandmadeGenreId {
+  return HANDMADE.includes(value)
+}
+
+function genreOrder(key: string): number {
+  const index = ALL_GENRES.indexOf(key)
+  return index >= 0 ? index : ALL_GENRES.length
+}
+
+/** 手作業のジャンルごとに、★ごとの問題数を数える */
+export function countCoverage(questions: readonly Question[]): GenreCoverage[] {
+  return HANDMADE_GENRE_IDS.map((genre) => {
+    const n = (stars: Stars) =>
+      questions.filter((q) => q.genre === genre && q.stars === stars).length
+    return { genre, counts: [n(1), n(2), n(3), n(4), n(5)] }
+  })
+}
+
+type ZodLikeError = {
+  readonly issues: readonly { readonly path: readonly PropertyKey[]; readonly message: string }[]
+}
+
+function formatPath(path: readonly PropertyKey[]): string {
+  return path.map((key) => (typeof key === 'number' ? `[${key}]` : `.${String(key)}`)).join('')
+}
+
+export function parseContent(
+  raw: RawContent,
+  options: { readonly balance: Balance },
+): ParseContentResult {
+  const { balance } = options
+  const issues: Issue[] = []
+  const error = (where: string, message: string) => issues.push({ level: 'error', where, message })
+  const warning = (where: string, message: string) =>
+    issues.push({ level: 'warning', where, message })
+  const schemaErrors = (file: string, zodError: ZodLikeError) => {
+    for (const issue of zodError.issues) {
+      error(`${file}${formatPath(issue.path)}`, issue.message)
+    }
+  }
+
+  /** ふりがな記法のある文字列（モンスター名など）の検査 */
+  const checkNotation = (where: string, value: string) => {
+    const parsed = parseFurigana(value)
+    if (!parsed.ok) {
+      error(where, `ふりがな記法の誤り（${parsed.error.index}文字目）: ${parsed.error.message}`)
+      return
+    }
+    const bare = findBareKanji(parsed.segs)
+    if (bare.length > 0) {
+      warning(where, `ふりがなのない漢字があります: ${[...new Set(bare)].join('')}`)
+    }
+  }
+
+  // ── 削除した問題の ID ──
+  const retiredParsed = RetiredIdsSchema.safeParse(raw.retiredIds)
+  const retiredIds = retiredParsed.success ? retiredParsed.data : []
+  if (!retiredParsed.success) schemaErrors('retired-ids.json', retiredParsed.error)
+  const retired = new Set(retiredIds)
+
+  // ── 問題（GENRE_IDS の順に並べる。読み込みの順によらず同じ結果にするため） ──
+  const questions: Question[] = []
+  const seenIds = new Map<string, string>()
+  const fileKeys = Object.keys(raw.questionFiles).sort(
+    (a, b) => genreOrder(a) - genreOrder(b) || (a < b ? -1 : a > b ? 1 : 0),
+  )
+  for (const key of fileKeys) {
+    const file = `questions/${key}.json`
+    if (GENERATED.includes(key)) {
+      error(file, `${key} は自動生成のジャンルです。問題のファイルは置きません`)
+      continue
+    }
+    if (!isHandmadeGenre(key)) {
+      error(file, `ファイル名がジャンルの ID ではありません（${HANDMADE.join(', ')}）`)
+      continue
+    }
+    const parsed = QuestionFileSchema.safeParse(raw.questionFiles[key])
+    if (!parsed.success) {
+      schemaErrors(file, parsed.error)
+      continue
+    }
+    const idPattern = questionIdPattern(key)
+    const seenTexts = new Map<string, string>()
+    for (const q of parsed.data) {
+      const where = `${file} ${q.id}`
+      if (q.genre !== key) {
+        error(where, `genre が ${q.genre} です。ファイルのジャンル（${key}）と一致しません`)
+      }
+      if (!idPattern.test(q.id)) {
+        error(where, `ID は「${key}-0001」の形にします`)
+      }
+      const earlier = seenIds.get(q.id)
+      if (earlier !== undefined) {
+        error(where, `ID が重複しています（${earlier} と同じ）`)
+      } else {
+        seenIds.set(q.id, file)
+      }
+      if (retired.has(q.id)) {
+        error(where, '削除した問題の ID（retired-ids.json）を再利用しています')
+      }
+      for (const issue of checkQuestion(q, balance)) {
+        const at = issue.field === '-' ? where : `${where} ${issue.field}`
+        issues.push({ level: issue.level, where: at, message: issue.message })
+      }
+      const normalized = normalizeForCompare(q.text)
+      if (normalized !== null) {
+        const same = seenTexts.get(normalized)
+        if (same !== undefined) {
+          warning(where, `問題文が ${same} と同じです`)
+        } else {
+          seenTexts.set(normalized, q.id)
+        }
+      }
+      questions.push(q)
+    }
+  }
+
+  // ── モンスター ──
+  const monstersParsed = MonstersFileSchema.safeParse(raw.monsters)
+  const monsters: Monster[] = monstersParsed.success ? monstersParsed.data : []
+  if (!monstersParsed.success) schemaErrors('monsters.json', monstersParsed.error)
+  const monsterById = new Map<string, Monster>()
+  for (const m of monsters) {
+    const where = `monsters.json ${m.id}`
+    if (monsterById.has(m.id)) {
+      error(where, 'モンスターの ID が重複しています')
+    } else {
+      monsterById.set(m.id, m)
+    }
+    checkNotation(`${where} name`, m.name)
+    checkNotation(`${where} description`, m.description)
+    const nameLength = plainLength(m.name)
+    if (nameLength !== null && nameLength > balance.contentLimits.monsterName) {
+      warning(
+        `${where} name`,
+        `名前が長すぎます（${nameLength}文字。目安は${balance.contentLimits.monsterName}文字まで）`,
+      )
+    }
+  }
+
+  // ── エリア ──
+  const areasParsed = AreasFileSchema.safeParse(raw.areas)
+  const areas: Area[] = areasParsed.success ? areasParsed.data : []
+  if (!areasParsed.success) schemaErrors('areas.json', areasParsed.error)
+  const areaIds = new Set<string>()
+  const orders = new Set<number>()
+  for (const area of areas) {
+    const where = `areas.json ${area.id}`
+    if (areaIds.has(area.id)) error(where, 'エリアの ID が重複しています')
+    areaIds.add(area.id)
+    if (orders.has(area.order)) error(where, `order ${area.order} が重複しています`)
+    orders.add(area.order)
+    checkNotation(`${where} name`, area.name)
+  }
+
+  if (monstersParsed.success && areasParsed.success) {
+    checkAreas(areas, monsterById, balance, { error, warning })
+  }
+
+  // ── 準備状況 ──
+  const readiness = computeReadiness(areas, monsterById, questions, balance)
+
+  const hasError = issues.some((issue) => issue.level === 'error')
+  const content: Content | null = hasError ? null : { questions, monsters, areas, retiredIds }
+  return { content, issues, coverage: countCoverage(questions), readiness }
+}
+
+type Report = {
+  readonly error: (where: string, message: string) => void
+  readonly warning: (where: string, message: string) => void
+}
+
+/** エリアとモンスターの参照の整合性と、弱点の割り当てルール（design.md 4.9・7.1・9.2） */
+function checkAreas(
+  areas: readonly Area[],
+  monsterById: ReadonlyMap<string, Monster>,
+  balance: Balance,
+  { error, warning }: Report,
+): void {
+  const appearsIn = new Map<string, string>()
+  const used = new Set<string>()
+
+  for (const area of areas) {
+    const where = `areas.json ${area.id}`
+    for (const id of [...area.monsterIds, area.bossId]) {
+      if (!monsterById.has(id)) {
+        error(where, `モンスター ${id} が monsters.json にありません`)
+      }
+      const other = appearsIn.get(id)
+      if (other !== undefined && other !== area.id) {
+        error(where, `モンスター ${id} が、エリア ${other} にも出ます`)
+      }
+      appearsIn.set(id, area.id)
+      used.add(id)
+    }
+    for (const id of area.hiddenMonsterIds ?? []) {
+      if (!monsterById.has(id)) error(where, `隠しモンスター ${id} が monsters.json にありません`)
+      used.add(id)
+    }
+    if (area.monsterIds.includes(area.bossId)) {
+      error(where, `ボス ${area.bossId} が、ザコ（monsterIds）にも入っています`)
+    }
+    if (area.tutorialMonsterId !== undefined) {
+      const tutorial = monsterById.get(area.tutorialMonsterId)
+      if (!area.monsterIds.includes(area.tutorialMonsterId)) {
+        error(where, `チュートリアルのザコ ${area.tutorialMonsterId} が monsterIds にありません`)
+      } else if (tutorial !== undefined && !area.theme.includes(tutorial.weakness)) {
+        error(
+          where,
+          `チュートリアルのザコ ${tutorial.id} の弱点（${tutorial.weakness}）が、エリアのテーマではありません`,
+        )
+      }
+    }
+
+    // 弱点の割り当てルール（4.9）
+    const zako = area.monsterIds.flatMap((id) => monsterById.get(id) ?? [])
+    const theme: readonly GenreId[] = area.theme
+    const themeCount = zako.filter((m) => theme.includes(m.weakness)).length
+    const ratio = zako.length === 0 ? 0 : themeCount / zako.length
+    const { min, max } = balance.contentRules.themeWeaknessRatio
+    if (ratio < min || ratio > max) {
+      warning(
+        where,
+        `テーマを弱点にするザコが ${themeCount}/${zako.length} です（目安は ${Math.round(min * 100)}〜${Math.round(max * 100)}%）`,
+      )
+    }
+    const boss = monsterById.get(area.bossId)
+    if (boss !== undefined && theme.includes(boss.weakness)) {
+      warning(where, `ボス ${boss.id} の弱点（${boss.weakness}）が、テーマのジャンルです`)
+    }
+    const others = zako.filter((m) => !theme.includes(m.weakness))
+    const counts = new Map<GenreId, number>()
+    for (const m of others) counts.set(m.weakness, (counts.get(m.weakness) ?? 0) + 1)
+    const allowed = Math.ceil(others.length / (GENRE_IDS.length - theme.length))
+    for (const [genre, count] of counts) {
+      if (count > allowed) {
+        warning(where, `テーマ以外のザコの弱点が ${genre} に ${count} 種かたよっています`)
+      }
+    }
+  }
+
+  for (const id of monsterById.keys()) {
+    if (!used.has(id)) error(`monsters.json ${id}`, 'どのエリアにも出ないモンスターです')
+  }
+
+  // 最初のエリア：チュートリアルと、7.1 の数値の意図
+  const first = [...areas].sort((a, b) => a.order - b.order)[0]
+  if (first === undefined) return
+  const where = `areas.json ${first.id}`
+  if (first.tutorialMonsterId === undefined) {
+    error(where, '最初のエリアには tutorialMonsterId が必要です')
+  }
+  const boss = monsterById.get(first.bossId)
+  if (boss !== undefined && boss.attack !== balance.player.hpPerLevel) {
+    warning(
+      where,
+      `ボスの攻撃力（${boss.attack}）が、レベルアップ時の最大HPの増加（${balance.player.hpPerLevel}）と違います（design.md 7.1）`,
+    )
+  }
+  const zakoExp = first.monsterIds.flatMap((id) => monsterById.get(id)?.exp ?? [])
+  const lv2 = balance.expTable[1]
+  if (zakoExp.length > 0 && lv2 !== undefined && lv2 > Math.min(...zakoExp) * 2) {
+    warning(
+      where,
+      `Lv2 の必要経験値（${lv2}）が、ザコの最低経験値の2倍（${Math.min(...zakoExp) * 2}）を超えています（design.md 7.1）`,
+    )
+  }
+}
+
+/** 遊べる状態かどうか（弱点のジャンルに問題があるか、チュートリアルの1問目が出せるか） */
+function computeReadiness(
+  areas: readonly Area[],
+  monsterById: ReadonlyMap<string, Monster>,
+  questions: readonly Question[],
+  balance: Balance,
+): string[] {
+  const messages: string[] = []
+  const countByGenre = new Map<GenreId, number>()
+  for (const q of questions) countByGenre.set(q.genre, (countByGenre.get(q.genre) ?? 0) + 1)
+  const hasQuestions = (genre: GenreId) =>
+    GENERATED.includes(genre) || (countByGenre.get(genre) ?? 0) > 0
+
+  for (const area of [...areas].sort((a, b) => a.order - b.order)) {
+    const ids = [...area.monsterIds, area.bossId]
+    const missing = new Map<GenreId, string[]>()
+    for (const id of ids) {
+      const m = monsterById.get(id)
+      if (m === undefined || hasQuestions(m.weakness)) continue
+      missing.set(m.weakness, [...(missing.get(m.weakness) ?? []), m.id])
+    }
+    for (const genre of GENRE_IDS) {
+      const monstersOfGenre = missing.get(genre)
+      if (monstersOfGenre !== undefined) {
+        messages.push(
+          `${area.id}: 弱点のジャンル ${genre} の問題がありません（${monstersOfGenre.join(', ')} の弱点を突けません）`,
+        )
+      }
+    }
+    if (area.tutorialMonsterId !== undefined) {
+      const tutorial = monsterById.get(area.tutorialMonsterId)
+      const stars = balance.tutorial.firstQuestionStars
+      if (
+        tutorial !== undefined &&
+        !GENERATED.includes(tutorial.weakness) &&
+        !questions.some((q) => q.genre === tutorial.weakness && q.stars === stars)
+      ) {
+        messages.push(
+          `${area.id}: チュートリアルの1問目（${tutorial.weakness} の★${stars}）の問題がありません`,
+        )
+      }
+    }
+  }
+  return messages
+}

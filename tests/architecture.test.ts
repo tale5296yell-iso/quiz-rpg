@@ -1,11 +1,17 @@
-// src/game/ が「決定的な純粋関数」であるためのルールを守っているかを確かめる（design.md 8.2、CLAUDE.md）。
+// プロジェクトの構造のルールを守っているかを確かめる（design.md 8.2・9.4、CLAUDE.md）。
+// - src/game/ は「決定的な純粋関数」。React・Dexie・DOM・時刻・乱数に依存しない。src/data からは型だけを受け取る
+// - コンテンツの JSON を読むのは src/data/load.ts だけ
+// - src/data/ の load.ts 以外は、Vite にも fs にも依存しない（scripts からも使うため）
 // DOM の API などは、tsconfig.game.json（lib に DOM を入れない）が型チェックで防ぐ。ここでは型では防げないものを見る。
 
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
-const gameDir = resolve(import.meta.dirname, '..', 'src', 'game')
+const srcDir = resolve(import.meta.dirname, '..', 'src')
+const gameDir = join(srcDir, 'game')
+const dataDir = join(srcDir, 'data')
+const loadFile = join(dataDir, 'load.ts')
 
 /** import する先の書き方（静的 import・副作用だけの import・動的 import・export from） */
 const IMPORT_FROM = String.raw`(?:\bfrom\s+|\bimport\s*\(?\s*)['"]`
@@ -33,19 +39,44 @@ const FORBIDDEN: readonly { readonly pattern: RegExp; readonly reason: string }[
     pattern: importOf(String.raw`(?:\.\.\/)+(?:db|ui)(?:\/[^'"]*)?['"]`),
     reason: 'src/db・src/ui の import',
   },
-  {
-    pattern: importOf(String.raw`(?:@\/|(?:\.\.\/)+)data\/load(?:\.ts)?['"]`),
-    reason: 'load.ts の import（コンテンツは ctx で受け取る）',
-  },
 ]
+
+/** src/data を指す import 先 */
+const DATA_PATH = String.raw`(?:@\/|(?:\.\.\/)+)data\/[^'"]*`
+/** 文単位の import・export from（複数行にまたがってよい）。2番目のグループが type */
+const DATA_STATEMENT = new RegExp(
+  String.raw`\b(import|export)\s+(type\s+)?(?:[^'";]*?\s*from\s*)?['"]${DATA_PATH}['"]`,
+  'gs',
+)
+/** 動的 import（型の位置の import('...') を含む） */
+const DATA_DYNAMIC = new RegExp(String.raw`^(.*)\bimport\s*\(\s*['"]${DATA_PATH}['"]`, 'gm')
+
+/** src/data から、型以外のものを import していないか（src/game のロジックはコンテンツを ctx で受け取る） */
+function findValueDataImports(code: string): string[] {
+  const found: string[] = []
+  for (const match of code.matchAll(DATA_STATEMENT)) {
+    if (match[2] === undefined) found.push(match[0])
+  }
+  for (const match of code.matchAll(DATA_DYNAMIC)) {
+    // `type X = import('../data/schema.ts').Question` のような、型の位置だけを許す
+    if (!/^\s*(?:export\s+)?type\s/.test(match[1] ?? '')) found.push(match[0])
+  }
+  return found
+}
 
 /** balance.ts 以外で BALANCE を使っていないか（ロジックは ctx で Balance 型の値を受け取る） */
 const BALANCE_VALUE = /\bBALANCE\b/
 
+/** import.meta.glob と JSON の import（コンテンツの読み込み口は load.ts だけ） */
+const CONTENT_LOADING = [/\bimport\.meta\.glob\b/, importOf(String.raw`[^'"]*\.json['"]`)]
+
+/** Vite・fs への依存（src/data の load.ts 以外では使わない） */
+const RUNTIME_DEPENDENT = [/\bimport\.meta\b/, importOf('node:')]
+
 /**
  * 行全体がコメントの行だけを取り除く（コメントの中の単語で誤検出しないように）。
  * 行末のコメントや文字列の中の記号は解釈しない（取り除きすぎて違反を見逃さないように）。
- * そのため、src/game では行末のコメントに禁止した単語を書かない。
+ * そのため、検査の対象のファイルでは、行末のコメントに禁止した単語を書かない。
  */
 function stripCommentLines(source: string): string {
   return source
@@ -56,7 +87,11 @@ function stripCommentLines(source: string): string {
 
 function findViolations(source: string): string[] {
   const code = stripCommentLines(source)
-  return FORBIDDEN.filter(({ pattern }) => pattern.test(code)).map(({ reason }) => reason)
+  const reasons = FORBIDDEN.filter(({ pattern }) => pattern.test(code)).map(({ reason }) => reason)
+  if (findValueDataImports(code).length > 0) {
+    reasons.push('src/data からの、型以外の import（コンテンツは ctx で受け取る）')
+  }
+  return reasons
 }
 
 function listFiles(dir: string): string[] {
@@ -73,11 +108,18 @@ function listFiles(dir: string): string[] {
 }
 
 const isTest = (file: string) => /\.test\.tsx?$/.test(file)
-const sourceFiles = listFiles(gameDir).filter((file) => /\.tsx?$/.test(file) && !isTest(file))
+const isSource = (file: string) => /\.tsx?$/.test(file) && !isTest(file)
+const gameSources = listFiles(gameDir).filter(isSource)
+const srcSources = listFiles(srcDir).filter(isSource)
+const dataSources = listFiles(dataDir).filter(isSource)
+
+function codeOf(file: string): string {
+  return stripCommentLines(readFileSync(file, 'utf8'))
+}
 
 describe('src/game のルール', () => {
   it('禁止したものを使っていない', () => {
-    const violations = sourceFiles.flatMap((file) =>
+    const violations = gameSources.flatMap((file) =>
       findViolations(readFileSync(file, 'utf8')).map(
         (reason) => `${relative(gameDir, file)}: ${reason}`,
       ),
@@ -91,10 +133,28 @@ describe('src/game のルール', () => {
   })
 
   it('balance.ts 以外で BALANCE を使っていない（import type { Balance } はよい）', () => {
-    const users = sourceFiles
+    const users = gameSources
       .filter((file) => !file.endsWith('balance.ts'))
-      .filter((file) => BALANCE_VALUE.test(stripCommentLines(readFileSync(file, 'utf8'))))
+      .filter((file) => BALANCE_VALUE.test(codeOf(file)))
       .map((file) => relative(gameDir, file))
+    expect(users).toEqual([])
+  })
+})
+
+describe('コンテンツの読み込み口', () => {
+  it('import.meta.glob と JSON の import を使うのは src/data/load.ts だけ', () => {
+    const users = srcSources
+      .filter((file) => file !== loadFile)
+      .filter((file) => CONTENT_LOADING.some((pattern) => pattern.test(codeOf(file))))
+      .map((file) => relative(srcDir, file))
+    expect(users).toEqual([])
+  })
+
+  it('src/data の load.ts 以外は、import.meta と node: を使わない（Vite にも fs にも依存しない）', () => {
+    const users = dataSources
+      .filter((file) => file !== loadFile)
+      .filter((file) => RUNTIME_DEPENDENT.some((pattern) => pattern.test(codeOf(file))))
+      .map((file) => relative(srcDir, file))
     expect(users).toEqual([])
   })
 })
@@ -116,6 +176,12 @@ describe('検査そのもの', () => {
       "import { db } from '../db/db.ts'",
       "import { loadContent } from '../data/load.ts'",
       "import { loadContent } from '@/data/load'",
+      "import { parseContent } from '@/data/parseContent.ts'",
+      "import { type Question } from '../data/schema.ts'",
+      "import {\n  QuestionSchema,\n  type Question,\n} from '../data/schema.ts'",
+      "import '../data/schema.ts'",
+      "export * from '../data/schema.ts'",
+      "const m = await import('../data/schema.ts')",
     ]
     for (const source of cases) {
       expect(findViolations(source), source).toHaveLength(1)
@@ -135,8 +201,38 @@ describe('検査そのもの', () => {
   })
 
   it('許される import は違反にしない', () => {
-    expect(findViolations("import { at } from './array.ts'")).toEqual([])
-    expect(findViolations("import type { Balance } from './balance.ts'")).toEqual([])
-    expect(findViolations("import { parseContent } from '@/data/parseContent.ts'")).toEqual([])
+    const allowed = [
+      "import { at } from './array.ts'",
+      "import type { Balance } from './balance.ts'",
+      "import type { Question } from '../data/schema.ts'",
+      "import type {\n  Content,\n  Question,\n} from '@/data/schema.ts'",
+      "export type { Question } from '../data/schema.ts'",
+      "type Q = import('../data/schema.ts').Question",
+      "export type C = import('../data/schema.ts').Content",
+    ]
+    for (const source of allowed) {
+      expect(findViolations(source), source).toEqual([])
+    }
+  })
+
+  it('コンテンツの読み込みと、Vite・fs への依存を見つけられる', () => {
+    const loading = [
+      "const m = import.meta.glob('./questions/*.json')",
+      "import monsters from './monsters.json'",
+      "const a = await import('./areas.json')",
+    ]
+    for (const source of loading) {
+      expect(
+        CONTENT_LOADING.some((pattern) => pattern.test(source)),
+        source,
+      ).toBe(true)
+    }
+    for (const source of ["import { readFileSync } from 'node:fs'", 'const u = import.meta.url']) {
+      expect(
+        RUNTIME_DEPENDENT.some((pattern) => pattern.test(source)),
+        source,
+      ).toBe(true)
+    }
+    expect(CONTENT_LOADING.some((pattern) => pattern.test("import { z } from 'zod'"))).toBe(false)
   })
 })

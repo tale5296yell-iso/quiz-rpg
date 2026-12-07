@@ -1,76 +1,73 @@
-// コンテンツ（src/data/ の JSON）を検証する。prebuild と pnpm check から呼ばれる。
-// エラーがあれば終了コード1で終わる。
-//
-// M0 では骨組みだけ：JSON として読めるかどうかだけを確かめる。
-// M1 で parseContent（Zod のスキーマ、ふりがな記法、参照の整合性、文字数など。design.md 9.2）を通すようにする。
+// コンテンツ（src/data の JSON）を検証する。prebuild と pnpm check から呼ばれる（design.md 9.2・9.4）。
+// 検査の中身は src/data/parseContent.ts（画面の load.ts と同じ）。エラーがあれば終了コード1で終わる。
+// 下書き（content/drafts）は検査しない。作りかけの下書きでビルドを止めないため（下書きは export-review が検査する）。
 //
 // 使い方：pnpm validate:content [検証するフォルダ（省略時は src/data）]
 
-import { readdirSync, readFileSync, realpathSync, statSync } from 'node:fs'
-import { join, relative, resolve } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { resolve } from 'node:path'
+import { parseContent } from '../src/data/parseContent.ts'
+import { BALANCE, type Balance } from '../src/game/balance.ts'
+import { STARS } from '../src/game/types.ts'
+import { isDirectRun } from './lib/cli.ts'
+import { readRawContent } from './lib/fs-content.ts'
 
 export type ValidationReport = {
   readonly files: number
   readonly errors: readonly string[]
   readonly warnings: readonly string[]
+  /** ジャンル × ★ の枠の集計（表示用の行） */
+  readonly coverageLines: readonly string[]
+  /** 遊べる状態かどうかの案内 */
+  readonly readiness: readonly string[]
 }
 
-/** フォルダの中の .json ファイルを、サブフォルダも含めて列挙する */
-function listJsonFiles(dir: string): string[] {
-  const found: string[] = []
-  for (const name of readdirSync(dir)) {
-    const path = join(dir, name)
-    if (statSync(path).isDirectory()) {
-      found.push(...listJsonFiles(path))
-    } else if (name.endsWith('.json')) {
-      found.push(path)
-    }
-  }
-  return found.sort()
+/** 枠の集計を表にする。目標に足りない数を（-n）で示す */
+export function formatCoverage(
+  coverage: ReturnType<typeof parseContent>['coverage'],
+  balance: Balance,
+): string[] {
+  const target = balance.contentTargets.starCounts
+  const header = `ジャンル    ${STARS.map((s) => `★${s}`.padStart(7)).join('')}   不足`
+  const lines = coverage.map(({ genre, counts }) => {
+    let shortage = 0
+    const cells = counts.map((n, i) => {
+      const lack = Math.max(0, (target[i] ?? 0) - n)
+      shortage += lack
+      return (lack > 0 ? `${n}(-${lack})` : `${n}`).padStart(7)
+    })
+    return `${genre.padEnd(12)}${cells.join('')}   ${shortage}`
+  })
+  return [`目標: ★1〜★5 = ${target.join('/')}`, header, ...lines]
 }
 
 /** 指定したフォルダのコンテンツを検証する */
-export function validateContentDir(dir: string): ValidationReport {
-  let exists = false
-  try {
-    exists = statSync(dir).isDirectory()
-  } catch {
-    exists = false
+export function validateContentDir(dir: string, balance: Balance = BALANCE): ValidationReport {
+  const read = readRawContent(dir)
+  const result = parseContent(read.raw, { balance })
+  const format = (issue: (typeof result.issues)[number]) => `${issue.where}: ${issue.message}`
+  return {
+    files: read.files,
+    errors: [
+      ...read.errors,
+      ...result.issues.filter((issue) => issue.level === 'error').map(format),
+    ],
+    warnings: result.issues.filter((issue) => issue.level === 'warning').map(format),
+    coverageLines: formatCoverage(result.coverage, balance),
+    readiness: result.readiness,
   }
-  if (!exists) {
-    return { files: 0, errors: [], warnings: [`コンテンツのフォルダがありません: ${dir}`] }
-  }
-
-  const files = listJsonFiles(dir)
-  const errors: string[] = []
-  for (const file of files) {
-    const text = readFileSync(file, 'utf8')
-    if (text.startsWith('﻿')) {
-      errors.push(
-        `${relative(process.cwd(), file)}: BOM 付きの UTF-8 です。BOM なしの UTF-8 で保存してください`,
-      )
-      continue
-    }
-    try {
-      JSON.parse(text)
-    } catch (error) {
-      const message = error instanceof Error ? error.message : String(error)
-      errors.push(`${relative(process.cwd(), file)}: JSON として読めません（${message}）`)
-    }
-  }
-  return { files: files.length, errors, warnings: [] }
 }
 
 function main(): void {
   const dir = resolve(process.argv[2] ?? 'src/data')
   const report = validateContentDir(dir)
-  for (const warning of report.warnings) {
-    console.warn(`警告: ${warning}`)
+  console.log('問題の枠の集計（手作業のジャンル）')
+  for (const line of report.coverageLines) console.log(`  ${line}`)
+  if (report.readiness.length > 0) {
+    console.log('遊ぶ前に そろえるもの')
+    for (const line of report.readiness) console.log(`  - ${line}`)
   }
-  for (const error of report.errors) {
-    console.error(`エラー: ${error}`)
-  }
+  for (const warning of report.warnings) console.warn(`警告: ${warning}`)
+  for (const error of report.errors) console.error(`エラー: ${error}`)
   console.log(
     `コンテンツの検証: ${report.files} ファイル、エラー ${report.errors.length} 件、警告 ${report.warnings.length} 件`,
   )
@@ -79,20 +76,6 @@ function main(): void {
   }
 }
 
-/**
- * このファイルが直接実行されたかどうか（テストから import したときは false）。
- * ジャンクションやシンボリックリンク経由で開いても一致するよう、両方を実体のパスにそろえて比べる。
- */
-function isDirectRun(): boolean {
-  const entry = process.argv[1]
-  if (entry === undefined) return false
-  try {
-    return realpathSync(entry) === realpathSync(fileURLToPath(import.meta.url))
-  } catch {
-    return false
-  }
-}
-
-if (isDirectRun()) {
+if (isDirectRun(import.meta.url)) {
   main()
 }

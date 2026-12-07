@@ -1,17 +1,42 @@
 import { spawnSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 import { validateContentDir } from './validate-content.ts'
 
 const script = resolve(import.meta.dirname, 'validate-content.ts')
+const realData = resolve(import.meta.dirname, '..', 'src', 'data')
 const tempDirs: string[] = []
 
 function makeTempDir(): string {
   const dir = mkdtempSync(join(tmpdir(), 'quiz-rpg-validate-'))
   tempDirs.push(dir)
   return dir
+}
+
+/** 本番のモンスターとエリアを写した、正しいコンテンツのフォルダ */
+function makeDataDir(): string {
+  const dir = makeTempDir()
+  for (const name of ['monsters.json', 'areas.json', 'retired-ids.json']) {
+    copyFileSync(join(realData, name), join(dir, name))
+  }
+  mkdirSync(join(dir, 'questions'))
+  return dir
+}
+
+function writeQuestions(dir: string, genre: string, questions: unknown[]): void {
+  writeFileSync(join(dir, 'questions', `${genre}.json`), JSON.stringify(questions))
+}
+
+const question = {
+  id: 'ikimono-0001',
+  genre: 'ikimono',
+  stars: 1,
+  text: 'クモの あしは なんぼん？',
+  correct: '8ほん',
+  wrong: ['6ほん', '4ほん', '10ぽん'],
+  explanation: 'クモは こんちゅうでは ないよ。',
 }
 
 /** スクリプトを別プロセスで実行し、終了コードと出力を返す */
@@ -31,50 +56,75 @@ afterEach(() => {
 })
 
 describe('validateContentDir', () => {
-  it('フォルダがなければ、エラーなし（警告だけ）', () => {
-    const report = validateContentDir(join(makeTempDir(), 'missing'))
+  it('正しいコンテンツは、エラーも警告もない', () => {
+    const dir = makeDataDir()
+    writeQuestions(dir, 'ikimono', [question])
+    const report = validateContentDir(dir)
     expect(report.errors).toEqual([])
+    expect(report.warnings).toEqual([])
+    expect(report.files).toBe(4)
+  })
+
+  it('枠の集計と、準備状況を返す', () => {
+    const dir = makeDataDir()
+    writeQuestions(dir, 'ikimono', [question])
+    const report = validateContentDir(dir)
+    expect(report.coverageLines.some((line) => line.startsWith('ikimono'))).toBe(true)
+    expect(report.coverageLines.join('\n')).toContain('1(-4)')
+    expect(report.readiness.some((line) => line.includes('tabemono'))).toBe(true)
+  })
+
+  it('フォルダや必要なファイルがなければエラー', () => {
+    expect(validateContentDir(join(makeTempDir(), 'missing')).errors.length).toBeGreaterThan(0)
+    const dir = makeTempDir()
+    expect(validateContentDir(dir).errors.join('\n')).toContain(
+      'monsters.json: ファイルがありません',
+    )
+  })
+
+  it('壊れた JSON はエラー', () => {
+    const dir = makeDataDir()
+    writeFileSync(join(dir, 'questions', 'ikimono.json'), '[{ "id": ')
+    expect(validateContentDir(dir).errors.join('\n')).toContain('JSON として読めません')
+  })
+
+  it('BOM 付きの JSON は、原因の分かるエラー', () => {
+    const dir = makeDataDir()
+    writeFileSync(join(dir, 'questions', 'ikimono.json'), `﻿${JSON.stringify([question])}`)
+    expect(validateContentDir(dir).errors.join('\n')).toContain('BOM')
+  })
+
+  it('知らない JSON ファイルはエラー', () => {
+    const dir = makeDataDir()
+    writeFileSync(join(dir, 'genres.json'), '[]')
+    expect(validateContentDir(dir).errors.join('\n')).toContain('genres.json')
+  })
+
+  it('問題の検査のエラーと警告を区別する', () => {
+    const dir = makeDataDir()
+    writeQuestions(dir, 'ikimono', [
+      { ...question, text: '{日本|にほん' },
+      { ...question, id: 'ikimono-0002', text: '山は？' },
+    ])
+    const report = validateContentDir(dir)
+    expect(report.errors).toHaveLength(1)
+    expect(report.errors[0]).toContain('ikimono-0001 text')
     expect(report.warnings).toHaveLength(1)
-  })
-
-  it('正しい JSON はエラーにならない（サブフォルダも見る）', () => {
-    const dir = makeTempDir()
-    mkdirSync(join(dir, 'questions'))
-    writeFileSync(join(dir, 'areas.json'), '[]')
-    writeFileSync(join(dir, 'questions', 'ikimono.json'), '[{"id":"ikimono-0001"}]')
-    const report = validateContentDir(dir)
-    expect(report.files).toBe(2)
-    expect(report.errors).toEqual([])
-  })
-
-  it('壊れた JSON はエラーになる', () => {
-    const dir = makeTempDir()
-    writeFileSync(join(dir, 'broken.json'), '{ "id": ')
-    const report = validateContentDir(dir)
-    expect(report.errors).toHaveLength(1)
-  })
-
-  it('BOM 付きの JSON は、原因の分かるエラーになる', () => {
-    const dir = makeTempDir()
-    writeFileSync(join(dir, 'bom.json'), '﻿{}')
-    const report = validateContentDir(dir)
-    expect(report.errors).toHaveLength(1)
-    expect(report.errors[0]).toContain('BOM')
+    expect(report.warnings[0]).toContain('ikimono-0002 text')
   })
 })
 
 describe('validate-content スクリプトの終了コード', () => {
   it('エラーがなければ0（main が動いて結果を表示する）', () => {
-    const dir = makeTempDir()
-    writeFileSync(join(dir, 'ok.json'), '{}')
-    const { status, stdout } = runScript(dir)
+    const { status, stdout } = runScript(makeDataDir())
+    expect(stdout).toContain('問題の枠の集計')
     expect(stdout).toContain('コンテンツの検証:')
     expect(status).toBe(0)
   })
 
   it('エラーがあれば1（prebuild でビルドを止められる）', () => {
-    const dir = makeTempDir()
-    writeFileSync(join(dir, 'broken.json'), '{ "id": ')
+    const dir = makeDataDir()
+    writeFileSync(join(dir, 'questions', 'ikimono.json'), '{ "id": ')
     const { status, stdout } = runScript(dir)
     expect(stdout).toContain('コンテンツの検証:')
     expect(status).toBe(1)

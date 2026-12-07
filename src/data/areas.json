@@ -1,0 +1,22 @@
+[
+  {
+    "id": "forest",
+    "order": 1,
+    "name": "はじまりの{森|もり}",
+    "theme": ["ikimono"],
+    "stageCount": 4,
+    "monsterIds": [
+      "kinokon-forest",
+      "mokomoko-forest",
+      "donguri-forest",
+      "hanapyon-forest",
+      "maimain-forest",
+      "fukuron-forest",
+      "nossori-forest",
+      "bunbun-forest",
+      "piyokoro-forest"
+    ],
+    "bossId": "kumagon-forest",
+    "tutorialMonsterId": "kinokon-forest"
+  }
+]

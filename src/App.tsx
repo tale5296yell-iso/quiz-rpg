@@ -2,7 +2,7 @@
 export function App() {
   return (
     <main className="flex min-h-dvh flex-col items-center justify-center gap-10 bg-amber-50 p-6 text-stone-800">
-      <h1 className="text-center text-4xl font-bold tracking-wide">クイズRPG（かり）</h1>
+      <h1 className="text-center text-4xl font-bold tracking-wide">しってる！クエスト</h1>
       <button
         type="button"
         disabled

@@ -310,5 +310,617 @@
     "id": "tabemono-0025",
     "tsv": "tabemono-20261208-2.tsv",
     "note": "チャットで確認（2026-12-08、OK）"
+  },
+  "draft-rika-001": {
+    "status": "OK",
+    "id": "rika-0001",
+    "tsv": "rika-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-rika-002": {
+    "status": "OK",
+    "id": "rika-0002",
+    "tsv": "rika-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-rika-003": {
+    "status": "OK",
+    "id": "rika-0003",
+    "tsv": "rika-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-rika-004": {
+    "status": "OK",
+    "id": "rika-0004",
+    "tsv": "rika-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-rika-005": {
+    "status": "OK",
+    "id": "rika-0005",
+    "tsv": "rika-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-rika-006": {
+    "status": "OK",
+    "id": "rika-0006",
+    "tsv": "rika-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-rika-007": {
+    "status": "FIX",
+    "id": "rika-0007",
+    "tsv": "rika-20261208.tsv",
+    "note": "AI: 解説の書き出しが正解の「温度計」のくり返しになっていたため、書き出しを変えて体温計の豆知識を加えた"
+  },
+  "draft-rika-008": {
+    "status": "OK",
+    "id": "rika-0008",
+    "tsv": "rika-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-rika-009": {
+    "status": "OK",
+    "id": "rika-0009",
+    "tsv": "rika-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-rika-010": {
+    "status": "OK",
+    "id": "rika-0010",
+    "tsv": "rika-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-rika-011": {
+    "status": "OK",
+    "id": "rika-0011",
+    "tsv": "rika-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-rika-012": {
+    "status": "FIX",
+    "id": "rika-0012",
+    "tsv": "rika-20261208.tsv",
+    "note": "AI: ★2に対して「ふっとう」だけでは低学年が聞いて分かりにくいため、「わいて ふっとう」に直した"
+  },
+  "draft-rika-013": {
+    "status": "FIX",
+    "id": "rika-0013",
+    "tsv": "rika-20261208.tsv",
+    "note": "AI: 問題文に2つの対象がなく「どっち？」とつながりにくいため、ピカッとゴロゴロを明記し選択肢の語尾もそろえた"
+  },
+  "draft-rika-014": {
+    "status": "OK",
+    "id": "rika-0014",
+    "tsv": "rika-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-rika-015": {
+    "status": "OK",
+    "id": "rika-0015",
+    "tsv": "rika-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-rika-016": {
+    "status": "FIX",
+    "id": "rika-0016",
+    "tsv": "rika-20261208.tsv",
+    "note": "AI: wrong3の「なくなる」はありえにくいため「きまりは ない」に直し、解説も満タンの容器が割れる注意と約1割増える豆知識に変えた／チャットで確認（2026-12-08）：まねすると危ないので「われる」を外した"
+  },
+  "draft-rika-017": {
+    "status": "FIX",
+    "id": "rika-0017",
+    "tsv": "rika-20261208.tsv",
+    "note": "AI: 解説の「ろうそくの火にコップをかぶせる」は家でのまねが危ないため安全な消火の例に直し、燃料として燃える「水素」を「ヘリウム」に変えた"
+  },
+  "draft-rika-018": {
+    "status": "FIX",
+    "id": "rika-0018",
+    "tsv": "rika-20261208.tsv",
+    "note": "AI: 解説の書き出しが正解の「地球」と問題文のくり返しだったため、「自転」を紹介する形に直した"
+  },
+  "draft-rika-019": {
+    "status": "OK",
+    "id": "rika-0019",
+    "tsv": "rika-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-rika-020": {
+    "status": "OK",
+    "id": "rika-0020",
+    "tsv": "rika-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-rika-021": {
+    "status": "OK",
+    "id": "rika-0021",
+    "tsv": "rika-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-rika-022": {
+    "status": "FIX",
+    "id": "rika-0022",
+    "tsv": "rika-20261208.tsv",
+    "note": "AI: 正解の「真空」だけ「の 中」が付かず選択肢の形で目立つため「真空の 中」にそろえ、問題文の空白も整えた"
+  },
+  "draft-rika-023": {
+    "status": "OK",
+    "id": "rika-0023",
+    "tsv": "rika-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-rika-026": {
+    "status": "OK",
+    "id": "rika-0024",
+    "tsv": "rika-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-rika-024": {
+    "status": "FIX",
+    "id": "rika-0025",
+    "tsv": "rika-20261208.tsv",
+    "note": "AI: 数え方の読みが誤っていたため、wrong3の「8日」を「ようか」、正解と解説の「8分」を「はっぷん」に直した"
+  },
+  "draft-rika-025": {
+    "status": "FIX",
+    "id": "rika-0026",
+    "tsv": "rika-20261208.tsv",
+    "note": "AI: wrong1「あたたかい」wrong2「重い」が「どうなる」と文が合わず不自然なため、光の動きを表す動詞の選択肢4つにそろえた"
+  },
+  "draft-nazonazo-001": {
+    "status": "OK",
+    "id": "nazonazo-0001",
+    "tsv": "nazonazo-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-nazonazo-002": {
+    "status": "OK",
+    "id": "nazonazo-0002",
+    "tsv": "nazonazo-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-nazonazo-003": {
+    "status": "OK",
+    "id": "nazonazo-0003",
+    "tsv": "nazonazo-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-nazonazo-004": {
+    "status": "OK",
+    "id": "nazonazo-0004",
+    "tsv": "nazonazo-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-nazonazo-005": {
+    "status": "OK",
+    "id": "nazonazo-0005",
+    "tsv": "nazonazo-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-nazonazo-006": {
+    "status": "OK",
+    "id": "nazonazo-0006",
+    "tsv": "nazonazo-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-nazonazo-007": {
+    "status": "OK",
+    "id": "nazonazo-0007",
+    "tsv": "nazonazo-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-nazonazo-008": {
+    "status": "FIX",
+    "id": "nazonazo-0008",
+    "tsv": "nazonazo-20261208.tsv",
+    "note": "AI: 解説に「いか」と「いかり」の掛詞の説明を補った"
+  },
+  "draft-nazonazo-009": {
+    "status": "OK",
+    "id": "nazonazo-0009",
+    "tsv": "nazonazo-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-nazonazo-010": {
+    "status": "OK",
+    "id": "nazonazo-0010",
+    "tsv": "nazonazo-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-nazonazo-011": {
+    "status": "FIX",
+    "id": "nazonazo-0011",
+    "tsv": "nazonazo-20261208.tsv",
+    "note": "AI: 「手紙」「赤い はこ」から低学年でもひらめきやすいため★2→★1"
+  },
+  "draft-nazonazo-012": {
+    "status": "FIX",
+    "id": "nazonazo-0012",
+    "tsv": "nazonazo-20261208.tsv",
+    "note": "AI: 誤答のぼうし・てぶくろは「はくもの」ではないため変更"
+  },
+  "draft-nazonazo-013": {
+    "status": "OK",
+    "id": "nazonazo-0013",
+    "tsv": "nazonazo-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-nazonazo-019": {
+    "status": "OK",
+    "id": "nazonazo-0014",
+    "tsv": "nazonazo-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-nazonazo-022": {
+    "status": "FIX",
+    "id": "nazonazo-0015",
+    "tsv": "nazonazo-20261208.tsv",
+    "note": "AI: 時間基準の切り替えは低学年（★2）には難しいため★2→★3"
+  },
+  "draft-nazonazo-014": {
+    "status": "OK",
+    "id": "nazonazo-0016",
+    "tsv": "nazonazo-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-nazonazo-015": {
+    "status": "OK",
+    "id": "nazonazo-0017",
+    "tsv": "nazonazo-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-nazonazo-016": {
+    "status": "OK",
+    "id": "nazonazo-0018",
+    "tsv": "nazonazo-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-nazonazo-017": {
+    "status": "FIX",
+    "id": "nazonazo-0019",
+    "tsv": "nazonazo-20261208.tsv",
+    "note": "AI: 定番かつ4択から選びやすく★3より★2の目安に合うため★3→★2"
+  },
+  "draft-nazonazo-018": {
+    "status": "OK",
+    "id": "nazonazo-0020",
+    "tsv": "nazonazo-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-nazonazo-020": {
+    "status": "FIX",
+    "id": "nazonazo-0021",
+    "tsv": "nazonazo-20261208.tsv",
+    "note": "AI: くす玉は1回割るものなので問題文を整え、選びやすさから★3→★2"
+  },
+  "draft-nazonazo-028": {
+    "status": "OK",
+    "id": "nazonazo-0022",
+    "tsv": "nazonazo-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-nazonazo-021": {
+    "status": "FIX",
+    "id": "nazonazo-0023",
+    "tsv": "nazonazo-20261208.tsv",
+    "note": "AI: 選択肢の漢字を見比べて解けるため★4→★1。選択肢を漢字1字に統一／チャットで確認（2026-12-08）：★1 は易しすぎるので★2"
+  },
+  "draft-nazonazo-023": {
+    "status": "OK",
+    "id": "nazonazo-0024",
+    "tsv": "nazonazo-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-nazonazo-026": {
+    "status": "FIX",
+    "id": "nazonazo-0025",
+    "tsv": "nazonazo-20261208.tsv",
+    "note": "AI: 選択肢の「白」と問題文の「百」を見比べて解けるため★4→★3"
+  },
+  "draft-nazonazo-025": {
+    "status": "FIX",
+    "id": "nazonazo-0026",
+    "tsv": "nazonazo-20261208.tsv",
+    "note": "AI: 「食べる」は能動・受動が合わず誤読の恐れもあるため定番表現と誤答に修正し★5→★4"
+  },
+  "draft-nazonazo-027": {
+    "status": "FIX",
+    "id": "nazonazo-0027",
+    "tsv": "nazonazo-20261208.tsv",
+    "note": "AI: 「しっぽが」では「尾も白い」が成り立たないため「からだも しっぽも」に修正"
+  },
+  "draft-rekishi-001": {
+    "status": "OK",
+    "id": "rekishi-0001",
+    "tsv": "rekishi-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-rekishi-002": {
+    "status": "OK",
+    "id": "rekishi-0002",
+    "tsv": "rekishi-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-rekishi-003": {
+    "status": "FIX",
+    "id": "rekishi-0003",
+    "tsv": "rekishi-20261208.tsv",
+    "note": "AI: 解説の書き出しで正解をくり返していたため修正"
+  },
+  "draft-rekishi-004": {
+    "status": "FIX",
+    "id": "rekishi-0004",
+    "tsv": "rekishi-20261208.tsv",
+    "note": "AI: 誤答が現代家電で不自然のため昔の家の設備に変更、解説冒頭の正解くり返しを修正、★を2へ"
+  },
+  "draft-rekishi-005": {
+    "status": "OK",
+    "id": "rekishi-0005",
+    "tsv": "rekishi-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-rekishi-006": {
+    "status": "FIX",
+    "id": "rekishi-0006",
+    "tsv": "rekishi-20261208.tsv",
+    "note": "AI: 解説の書き出しで正解をくり返していたため修正"
+  },
+  "draft-rekishi-007": {
+    "status": "FIX",
+    "id": "rekishi-0007",
+    "tsv": "rekishi-20261208.tsv",
+    "note": "AI: 「5日」の読みが「5+か」になっていたため「{5日|いつか}」に修正"
+  },
+  "draft-rekishi-009": {
+    "status": "FIX",
+    "id": "rekishi-0008",
+    "tsv": "rekishi-20261208.tsv",
+    "note": "AI: 解説の「7日」の読みが「7+か」になっていたため「{7日|なのか}」に修正"
+  },
+  "draft-rekishi-008": {
+    "status": "FIX",
+    "id": "rekishi-0009",
+    "tsv": "rekishi-20261208.tsv",
+    "note": "AI: 解説冒頭の正解くり返しと「銀を混ぜたから金色」の不自然な因果を修正"
+  },
+  "draft-rekishi-010": {
+    "status": "OK",
+    "id": "rekishi-0010",
+    "tsv": "rekishi-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-rekishi-011": {
+    "status": "OK",
+    "id": "rekishi-0011",
+    "tsv": "rekishi-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-rekishi-012": {
+    "status": "FIX",
+    "id": "rekishi-0012",
+    "tsv": "rekishi-20261208.tsv",
+    "note": "AI: ひなまつりの日付は低学年でも定番のため★を1へ、3日・5日・7日の読み表記を修正"
+  },
+  "draft-rekishi-015": {
+    "status": "FIX",
+    "id": "rekishi-0013",
+    "tsv": "rekishi-20261208.tsv",
+    "note": "AI: 「十二単」の知名度と解説の語彙（平安時代・貴族）が低学年向けでないため★を3へ"
+  },
+  "draft-rekishi-013": {
+    "status": "OK",
+    "id": "rekishi-0014",
+    "tsv": "rekishi-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-rekishi-014": {
+    "status": "OK",
+    "id": "rekishi-0015",
+    "tsv": "rekishi-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-rekishi-016": {
+    "status": "OK",
+    "id": "rekishi-0016",
+    "tsv": "rekishi-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-rekishi-017": {
+    "status": "FIX",
+    "id": "rekishi-0017",
+    "tsv": "rekishi-20261208.tsv",
+    "note": "AI: 解説の書き出しで正解をくり返していたため修正"
+  },
+  "draft-rekishi-018": {
+    "status": "OK",
+    "id": "rekishi-0018",
+    "tsv": "rekishi-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-rekishi-019": {
+    "status": "OK",
+    "id": "rekishi-0019",
+    "tsv": "rekishi-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-rekishi-020": {
+    "status": "FIX",
+    "id": "rekishi-0020",
+    "tsv": "rekishi-20261208.tsv",
+    "note": "AI: 解説の「辞書もないなかで」は近年見直された通説のため修正、問題文も「オランダ語の本」へ"
+  },
+  "draft-rekishi-021": {
+    "status": "OK",
+    "id": "rekishi-0021",
+    "tsv": "rekishi-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-rekishi-022": {
+    "status": "OK",
+    "id": "rekishi-0022",
+    "tsv": "rekishi-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-rekishi-025": {
+    "status": "OK",
+    "id": "rekishi-0023",
+    "tsv": "rekishi-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-rekishi-023": {
+    "status": "OK",
+    "id": "rekishi-0024",
+    "tsv": "rekishi-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-rekishi-024": {
+    "status": "FIX",
+    "id": "rekishi-0025",
+    "tsv": "rekishi-20261208.tsv",
+    "note": "AI: 正解「女子の 学校」だけ長くて目立つため「学校」に揃え、知名度から★を4へ"
+  },
+  "draft-geijutsu-001": {
+    "status": "OK",
+    "id": "geijutsu-0001",
+    "tsv": "geijutsu-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-geijutsu-002": {
+    "status": "OK",
+    "id": "geijutsu-0002",
+    "tsv": "geijutsu-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-geijutsu-003": {
+    "status": "OK",
+    "id": "geijutsu-0003",
+    "tsv": "geijutsu-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-geijutsu-004": {
+    "status": "OK",
+    "id": "geijutsu-0004",
+    "tsv": "geijutsu-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-geijutsu-005": {
+    "status": "OK",
+    "id": "geijutsu-0005",
+    "tsv": "geijutsu-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-geijutsu-025": {
+    "status": "OK",
+    "id": "geijutsu-0006",
+    "tsv": "geijutsu-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-geijutsu-026": {
+    "status": "OK",
+    "id": "geijutsu-0007",
+    "tsv": "geijutsu-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-geijutsu-008": {
+    "status": "FIX",
+    "id": "geijutsu-0008",
+    "tsv": "geijutsu-20261208.tsv",
+    "note": "AI: ★を2→1に変更。赤＋青＝むらさきは黄＋青＝みどり（★1）と同程度で低学年でも多くが知るため"
+  },
+  "draft-geijutsu-009": {
+    "status": "FIX",
+    "id": "geijutsu-0009",
+    "tsv": "geijutsu-20261208.tsv",
+    "note": "AI: 小学校教科書表記に合わせダ・ビンチに修正。正解だけ長かったため誤答の長さも調整"
+  },
+  "draft-geijutsu-010": {
+    "status": "OK",
+    "id": "geijutsu-0010",
+    "tsv": "geijutsu-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-geijutsu-011": {
+    "status": "FIX",
+    "id": "geijutsu-0011",
+    "tsv": "geijutsu-20261208.tsv",
+    "note": "AI: 解説の書き出しで正解「すずり」をくり返していたため表現を修正"
+  },
+  "draft-geijutsu-012": {
+    "status": "OK",
+    "id": "geijutsu-0012",
+    "tsv": "geijutsu-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-geijutsu-013": {
+    "status": "OK",
+    "id": "geijutsu-0013",
+    "tsv": "geijutsu-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-geijutsu-014": {
+    "status": "OK",
+    "id": "geijutsu-0014",
+    "tsv": "geijutsu-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-geijutsu-015": {
+    "status": "OK",
+    "id": "geijutsu-0015",
+    "tsv": "geijutsu-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-geijutsu-016": {
+    "status": "OK",
+    "id": "geijutsu-0016",
+    "tsv": "geijutsu-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-geijutsu-017": {
+    "status": "OK",
+    "id": "geijutsu-0017",
+    "tsv": "geijutsu-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-geijutsu-020": {
+    "status": "OK",
+    "id": "geijutsu-0018",
+    "tsv": "geijutsu-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-geijutsu-018": {
+    "status": "OK",
+    "id": "geijutsu-0019",
+    "tsv": "geijutsu-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-geijutsu-019": {
+    "status": "OK",
+    "id": "geijutsu-0020",
+    "tsv": "geijutsu-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-geijutsu-021": {
+    "status": "FIX",
+    "id": "geijutsu-0021",
+    "tsv": "geijutsu-20261208.tsv",
+    "note": "AI: 正解（8字）だけが目立って長かったため、誤答を同程度の長さの有名な作曲家に差し替え"
+  },
+  "draft-geijutsu-023": {
+    "status": "FIX",
+    "id": "geijutsu-0022",
+    "tsv": "geijutsu-20261208.tsv",
+    "note": "AI: 教科書表記のビバルディに修正。正解の長さ調整に加え『四季』を作曲したハイドンを誤答から除外"
+  },
+  "draft-geijutsu-022": {
+    "status": "FIX",
+    "id": "geijutsu-0023",
+    "tsv": "geijutsu-20261208.tsv",
+    "note": "AI: 問題文の「観阿弥」から「世阿弥」が推測でき★5に合わないため、風姿花伝の作者を問い誤答に観阿弥を追加"
+  },
+  "draft-geijutsu-024": {
+    "status": "FIX",
+    "id": "geijutsu-0024",
+    "tsv": "geijutsu-20261208.tsv",
+    "note": "AI: ★を5→4に変更。「モネの睡蓮」は知名度が高く大人の正答率は5割以上見込めるため"
   }
 }

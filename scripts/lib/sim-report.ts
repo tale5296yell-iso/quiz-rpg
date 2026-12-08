@@ -13,6 +13,7 @@ import {
   JUDGED_SETS,
   knowledgeOf,
   PLAYERS,
+  REF,
   type Scenario,
   scenarios,
   TARGETS,
@@ -28,6 +29,8 @@ export type SimOptions = {
   readonly runs: number
   readonly seed: number
   readonly maxQuestions: number
+  /** シナリオを絞る（名前・条件にこの文字列を含むものだけ。省略すると全部） */
+  readonly only?: string
 }
 
 export type ScenarioStats = {
@@ -54,7 +57,17 @@ export type ScenarioStats = {
     readonly iyashi: number
     readonly miyaburu: number
     readonly futatsukeshi: number
+    readonly hinotama: number
   }
+  /** ひっさつ を ためた回数の平均 */
+  readonly specialMean: number
+  /** ため（ひっさつ・ひのたま）を外して失った割合 */
+  readonly preparedLostRate: number
+  /** 選んだ候補が★1 だった割合（★が見えるときだけ） */
+  readonly star1Rate: number
+  /** 勝ったボス戦の問題数の平均と、2問以内で倒した割合 */
+  readonly bossWinQuestionsMean: number
+  readonly bossQuick: number
   readonly tutorialWeaknessHit: number
   readonly tutorialLossMean: number
   readonly drawnStarsMean: number
@@ -119,7 +132,21 @@ export function aggregate(results: readonly SimResult[]): ScenarioStats {
       iyashi: mean(results.map((r) => r.spellsCast.iyashi)),
       miyaburu: mean(results.map((r) => r.spellsCast.miyaburu)),
       futatsukeshi: mean(results.map((r) => r.spellsCast.futatsukeshi)),
+      hinotama: mean(results.map((r) => r.spellsCast.hinotama)),
     },
+    specialMean: mean(results.map((r) => r.special.prepared)),
+    preparedLostRate: (() => {
+      const total = results.reduce((sum, r) => sum + r.special.total, 0)
+      return total === 0 ? 0 : results.reduce((sum, r) => sum + r.special.lost, 0) / total
+    })(),
+    star1Rate: (() => {
+      const total = results.reduce((sum, r) => sum + r.chosenStars.reduce((a, b) => a + b, 0), 0)
+      return total === 0 ? 0 : results.reduce((sum, r) => sum + r.chosenStars[0], 0) / total
+    })(),
+    bossWinQuestionsMean: mean(results.flatMap((r) => r.bossWinQuestions ?? [])),
+    bossQuick: rate(
+      results.flatMap((r) => (r.bossWinQuestions === null ? [] : [r.bossWinQuestions <= 2])),
+    ),
     tutorialWeaknessHit: rate(tutorialRuns.map((r) => r.tutorial.weaknessHit)),
     tutorialLossMean: mean(results.map((r) => r.tutorial.losses)),
     drawnStarsMean:
@@ -190,7 +217,7 @@ export function runScenario(s: Scenario, options: SimOptions, ctx: GameContext):
 const pct = (x: number) => `${(x * 100).toFixed(1)}%`
 const num = (x: number) => x.toFixed(1)
 
-function scenarioLabel(s: Scenario): string {
+export function scenarioLabel(s: Scenario): string {
   const spells = { use: '呪文あり', healOnly: 'いやしだけ', none: '呪文なし' }[s.policy.spells]
   return `${PLAYERS[s.player].label}・${DIFFICULTY_LABELS[s.difficulty]}・${spells}`
 }
@@ -214,6 +241,11 @@ function row(s: Scenario, st: ScenarioStats): string {
     `${pct(st.tutorialWeaknessHit)}/${num(st.tutorialLossMean)}`.padStart(12),
     `${num(st.drawnStarsMean)}→${num(st.shownStarsMean)}(${pct(st.starMismatch)})`.padStart(16),
     pct(st.weaknessOffered).padStart(6),
+    `${num(st.specialMean)}/${num(st.spellsMean.hinotama)}/${pct(st.preparedLostRate)}`.padStart(
+      16,
+    ),
+    pct(st.star1Rate).padStart(6),
+    `${num(st.bossWinQuestionsMean)}/${pct(st.bossQuick)}`.padStart(12),
     String(st.capped).padStart(4),
   ].join(' | ')
 }
@@ -233,6 +265,9 @@ const HEADER = [
   'ﾁｭｰﾄﾘｱﾙ 弱点/負',
   '★ 抽選→出題(ずれ)',
   '弱点候補',
+  'ひっさつ/ひのたま/外し',
+  '★1選択',
+  'ﾎﾞｽ問題/2問内',
   '打切',
 ].join(' | ')
 
@@ -293,21 +328,94 @@ export function judge(
   )
 }
 
+type Ran = { readonly scenario: Scenario; readonly stats: ScenarioStats }
+
+/** 割合の差の標準誤差（2つの独立な割合とみなす。同じシードの列なので実際はこれより小さい） */
+function diffSe(p1: number, p2: number, n: number): number {
+  return Math.sqrt((p1 * (1 - p1) + p2 * (1 - p2)) / Math.max(1, n))
+}
+
+/** 救済の許容（低学年・のんびりの「ボスに3回以上負ける割合」の悪化の上限。M7 の D11） */
+const RELIEF_MAX_WORSE = 0.02
+/** ★1 の悪用の許容（大人で、★最小＋ひのたま が 最善＋ひのたま より少なくてよい問題数。M7 の D10） */
+const ABUSE_MAX_FEWER = 0.5
+
+/**
+ * ひっさつ・ひのたま の基準（〇×の行）。
+ * - 救済：低学年・のんびりで、ひのたま あり（判定の行）が なし（参考の行）より悪くならない（＋2pt 以内）
+ * - ★1 の悪用：大人の「★最小＋ひのたま」の問題数が「最善＋ひのたま」より 0.5問を超えて少なくならない
+ */
+export function specialCriteria(results: readonly Ran[]): string[] {
+  const lines: string[] = []
+  const judged = results.find(
+    (r) =>
+      r.scenario.group === 'judge' &&
+      JUDGED_SETS.includes(r.scenario.genreSet) &&
+      r.scenario.player === 'low' &&
+      r.scenario.difficulty === 'relaxed' &&
+      r.scenario.policy.spells === 'use',
+  )
+  const ref = (note: string, player: Scenario['player'], difficulty: Scenario['difficulty']) =>
+    results.find(
+      (r) =>
+        r.scenario.group === 'reference' &&
+        r.scenario.note === note &&
+        r.scenario.player === player &&
+        r.scenario.difficulty === difficulty,
+    )
+  const without = ref(REF.noHinotama, 'low', 'relaxed')
+  if (judged !== undefined && without !== undefined) {
+    const a = judged.stats.bossLoss3Plus
+    const b = without.stats.bossLoss3Plus
+    const se = diffSe(a, b, Math.min(judged.stats.runs, without.stats.runs))
+    const pass = a - b <= RELIEF_MAX_WORSE + 1e-9
+    lines.push(
+      `${pass ? '〇' : '×'} 救済：低学年・のんびりの3回以上負ける割合 ひのたまあり ${pct(a)} − なし ${pct(b)} = ${((a - b) * 100).toFixed(1)}pt（標準誤差 ${(se * 100).toFixed(1)}pt。+2pt 以内）`,
+    )
+  }
+  for (const difficulty of ['relaxed', 'challenge'] as const) {
+    const lowest = ref(REF.lowestHinotama, 'adult', difficulty)
+    const best = ref(REF.bestHinotama, 'adult', difficulty)
+    if (lowest === undefined || best === undefined) continue
+    const a = lowest.stats.questionsMean
+    const b = best.stats.questionsMean
+    const pass = a >= b - ABUSE_MAX_FEWER - 1e-9
+    lines.push(
+      `${pass ? '〇' : '×'} ★1 の悪用：大人・${DIFFICULTY_LABELS[difficulty]}の問題数 ★最小＋ひのたま ${num(a)} ／ 最善＋ひのたま ${num(b)}（差 ${num(a - b)}。−0.5 より少なくならない）`,
+    )
+  }
+  return lines
+}
+
 /** pnpm sim の出力の全文 */
 export function runSim(options: SimOptions): string {
   const cache = new Map<string, GameContext>()
-  const results = scenarios(options.questions).map((scenario) => ({
-    scenario,
-    stats: runScenario(scenario, options, contextFor(scenario, options, cache)),
-  }))
+  const only = options.only
+  const results = scenarios(options.questions)
+    .filter(
+      (s) => only === undefined || `${scenarioLabel(s)} ${s.note} ${s.genreSet}`.includes(only),
+    )
+    .map((scenario) => ({
+      scenario,
+      stats: runScenario(scenario, options, contextFor(scenario, options, cache)),
+    }))
   const lines: string[] = []
   lines.push(
-    `pnpm sim（シード ${options.seed}、各シナリオ ${options.runs} 回、打ち切り ${options.maxQuestions} 問）`,
-    '方針：ジャンルは弱点が分かっていれば選ぶ、ボスに負けたら「もういちど」、難易度は変えない',
+    `pnpm sim（シード ${options.seed}、各シナリオ ${options.runs} 回、打ち切り ${options.maxQuestions} 問${only === undefined ? '' : `、絞り込み「${only}」`}）`,
+    '方針（★の先出しオン）：子どもは★がいちばん低い候補・満タンですぐ ひっさつ・MP があれば ひのたま、',
+    '  大人は期待ダメージが最大の候補・★3 以上で ひっさつ。ボスに負けたら「もういちど」、難易度は変えない',
     '',
     '■ 合格の目安（design.md 7.3。呪文ありで判定し、いやしだけの値を参考に並べる）',
   )
   const judgements = judge(results)
+  const criteria = specialCriteria(results)
+  if (criteria.length > 0) {
+    // 先に出す（合格の目安の見出しの下に、ひっさつ・ひのたま の基準を並べる）
+    lines.push(
+      '  [ひっさつ・ひのたま の基準（M7 の D10・D11）]',
+      ...criteria.map((c) => `    ${c}`),
+    )
+  }
   for (const set of [...new Set(judgements.map((j) => j.genreSet))]) {
     lines.push(`  [${GENRE_SET_LABELS[set]}・在庫は目標の数]`)
     for (const j of judgements.filter((x) => x.genreSet === set)) {
@@ -367,7 +475,7 @@ export function runSim(options: SimOptions): string {
     const set = refResults[0]?.scenario.genreSet
     lines.push(
       '',
-      `■ 参考のシナリオ（${set === undefined ? '' : GENRE_SET_LABELS[set]}・のんびり）`,
+      `■ 参考のシナリオ（${set === undefined ? '' : GENRE_SET_LABELS[set]}。難易度は名前のとおり）`,
     )
     lines.push(`  ${'条件'.padEnd(22)} | ${HEADER}`)
     for (const r of refResults) {

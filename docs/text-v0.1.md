@@ -171,7 +171,6 @@
 | battle.appear | bubble | アイウエオカが 現れた！ | アイウエオカが 現（あらわ）れた！ | 1／1（上限 2） |
 | battle.bossAppear | bubble | ボスの アイウエオカが 現れた！ | ボスの アイウエオカが 現（あらわ）れた！ | 1／1（上限 2） |
 | battle.themeHint | bubble | 乗り物・しくみに 弱い モンスターが 多いらしい… | 乗（の）り物（もの）・しくみに 弱（よわ）い モンスターが 多（おお）いらしい… | 2／2（上限 2） |
-| battle.openingSpecial | bubble | コンボの 力で 最初の 攻撃が 必殺技に なる！ | コンボの 力（ちから）で 最初（さいしょ）の 攻撃（こうげき）が 必殺技（ひっさつわざ）に なる！ | 2／2（上限 2） |
 | battle.chooseGenre | bubble | ジャンルを 選ぼう | ジャンルを 選（えら）ぼう | 1／1（上限 2） |
 | battle.correct | bubble | 〇 正解！ | 〇 正解（せいかい）！ | 1／1（上限 2） |
 | battle.correctMark | label | 〇 | 〃 | 1／1（上限 1） |
@@ -180,8 +179,11 @@
 | battle.wrongAnswerIs | bubble | × 答えは 「あいうえおかきくけこさし」 | × 答（こた）えは 「あいうえおかきくけこさし」 | 2／2（上限 2） |
 | battle.attack | bubble | ああああああああの 攻撃！ 30 ダメージ | ああああああああの 攻撃（こうげき）！ 30 ダメージ | 2／2（上限 2） |
 | battle.special | bubble | 必殺技！ | 必殺技（ひっさつわざ）！ | 1／1（上限 2） |
-| battle.super | bubble | 超必殺技！！ | 超（ちょう）必殺技（ひっさつわざ）！！ | 1／1（上限 2） |
-| battle.opening | bubble | 先制必殺技！ | 先制（せんせい）必殺技（ひっさつわざ）！ | 1／1（上限 2） |
+| battle.hinotamaHit | bubble | ひのたまが きいた！ | 〃 | 1／1（上限 2） |
+| battle.specialPrepared | bubble | ひっさつを ためた！ 正解で 2倍！ | ひっさつを ためた！ 正解（せいかい）で 2倍（ばい）！ | 2／2（上限 2） |
+| battle.hinotamaCast | bubble | ひのたま！ 次の 正解が 強く なる | ひのたま！ 次（つぎ）の 正解（せいかい）が 強（つよ）く なる | 1／1（上限 2） |
+| battle.specialLost | bubble | ひっさつは 消えた… | ひっさつは 消（き）えた… | 1／1（上限 2） |
+| battle.hinotamaLost | bubble | ひのたまは 消えた… | ひのたまは 消（き）えた… | 1／1（上限 2） |
 | battle.weaknessHit | bubble | 効果抜群！ | 効果（こうか）抜群（ばつぐん）！ | 1／1（上限 2） |
 | battle.weaknessRevealed | bubble | 弱点は 乗り物・しくみ！ | 弱点（じゃくてん）は 乗（の）り物（もの）・しくみ！ | 1／1（上限 2） |
 | battle.miyaburu | bubble | みやぶった！ 弱点は 乗り物・しくみ | みやぶった！ 弱点（じゃくてん）は 乗（の）り物（もの）・しくみ | 2／2（上限 2） |
@@ -196,8 +198,11 @@
 | battle.comboReset | bubble | コンボが 途切れた | コンボが 途切（とぎ）れた | 1／1（上限 2） |
 | battle.areaCleared | bubble | はじまりの森 クリア！ | はじまりの森（もり） クリア！ | 1／1（上限 2） |
 | battle.combo | label | コンボ 99 | 〃 | 1／1（上限 1） |
-| battle.comboHintSpecial | label | あと 1回で 必殺技！ | あと 1回（かい）で 必殺技（ひっさつわざ）！ | 1／1（上限 1） |
-| battle.comboHintSuper | label | 超必殺まで あと 99回 | 超必殺（ちょうひっさつ）まで あと 99回（かい） | 1／1（上限 1） |
+| battle.gauge | label | ひっさつ | 〃 | 1／1（上限 1） |
+| battle.specialButton | half | ひっさつ | 〃 | 1／1（上限 2） |
+| battle.specialCharged | half | ためちゅう | 〃 | 1／1（上限 2） |
+| battle.spellsSupport | label | たすける | 〃 | 1／1（上限 1） |
+| battle.spellsAttack | label | こうげき | 〃 | 1／1（上限 1） |
 | battle.next | wide | 次へ | 次（つぎ）へ | 1／1（上限 1） |
 | battle.spells | half | 呪文 | 呪文（じゅもん） | 1／1（上限 2） |
 | battle.mpCost | label | MP 99 | 〃 | 1／1（上限 1） |
@@ -205,7 +210,7 @@
 | battle.weaknessUnknown | label | 弱点 ？ | 弱点（じゃくてん） ？ | 1／1（上限 1） |
 | battle.damage | label | 30 ダメージ | 〃 | 1／1（上限 1） |
 | battle.dangerLabel | label | 危ない！ | 危（あぶ）ない！ | 1／1（上限 1） |
-| battle.danger | bubble | 危ない！「いやし」が 使えるよ | 危（あぶ）ない！「いやし」が 使（つか）えるよ | 1／1（上限 2） |
+| battle.danger | bubble | 危ない！ 呪文の「いやし」を 使おう | 危（あぶ）ない！ 呪文（じゅもん）の「いやし」を 使（つか）おう | 2／2（上限 2） |
 | battle.dangerNoMp | bubble | 危ない！ 気を つけて | 危（あぶ）ない！ 気（き）を つけて | 1／1（上限 2） |
 | battle.reasonMp | label | MPが 足りない | MPが 足（た）りない | 1／1（上限 1） |
 | battle.reasonHpFull | label | HPは 満タン | HPは 満（まん）タン | 1／1（上限 1） |
@@ -213,20 +218,22 @@
 | battle.reasonQuestionOnly | label | 問題が 出たら 使える | 問題（もんだい）が 出（で）たら 使（つか）える | 1／1（上限 1） |
 | battle.reasonUsed | label | もう 使った | もう 使（つか）った | 1／1（上限 1） |
 | battle.reasonNotNow | label | 今は 使えない | 今（いま）は 使（つか）えない | 1／1（上限 1） |
+| battle.reasonSelectOnly | label | ジャンルを 選ぶ ときに 使える | ジャンルを 選（えら）ぶ ときに 使（つか）える | 1／1（上限 1） |
+| battle.reasonPrepared | label | もう ためて いる | 〃 | 1／1（上限 1） |
 
 ## tutorial
 
 | キー | 種類 | 漢字モード | ふりがな | 行数 |
 |---|---|---|---|---|
 | tutorial.chooseWeakness | bubble | 乗り物・しくみに 弱い 敵が 多いよ。選んで みよう | 乗（の）り物（もの）・しくみに 弱（よわ）い 敵（てき）が 多（おお）いよ。選（えら）んで みよう | 2／2（上限 2） |
-| tutorial.correctAttacks | bubble | 正解 すると 攻撃！ | 正解（せいかい） すると 攻撃（こうげき）！ | 1／1（上限 2） |
+| tutorial.correctAttacks | bubble | 正解 すると 攻撃！ そのあと 敵の 番だよ | 正解（せいかい） すると 攻撃（こうげき）！ そのあと 敵（てき）の 番（ばん）だよ | 2／2（上限 2） |
 | tutorial.weaknessDouble | bubble | 弱点（弱い ジャンル）だと ダメージ 2倍！ | 弱点（じゃくてん）（弱（よわ）い ジャンル）だと ダメージ 2倍（ばい）！ | 2／2（上限 2） |
 
 ## tips
 
 | キー | 種類 | 漢字モード | ふりがな | 行数 |
 |---|---|---|---|---|
-| tips.healIntro | bubble | 「いやし」で HPを 回復！ 敵の 攻撃は 来ないよ | 「いやし」で HPを 回復（かいふく）！ 敵（てき）の 攻撃（こうげき）は 来（こ）ないよ | 2／2（上限 2） |
+| tips.healIntro | bubble | 呪文の「いやし」で HPを 回復！ 敵は 攻撃しないよ | 呪文（じゅもん）の「いやし」で HPを 回復（かいふく）！ 敵（てき）は 攻撃（こうげき）しないよ | 2／2（上限 2） |
 
 ## spellHint
 
@@ -282,6 +289,8 @@
 | spell.miyaburu.learned | note | 敵の 弱点が 分かる 呪文 だよ | 敵（てき）の 弱点（じゃくてん）が 分（わ）かる 呪文（じゅもん） だよ | 1／1（上限 3） |
 | spell.futatsukeshi.name | half | ふたつけし | 〃 | 1／1（上限 2） |
 | spell.futatsukeshi.learned | note | 間違いの 答えを 2つ 消す 呪文 だよ | 間違（まちが）いの 答（こた）えを 2つ 消（け）す 呪文（じゅもん） だよ | 2／2（上限 3） |
+| spell.hinotama.name | half | ひのたま | 〃 | 1／1（上限 2） |
+| spell.hinotama.learned | note | 次の 正解の 攻撃を 強く する 呪文。ジャンルを 選ぶ ときに 使う | 次（つぎ）の 正解（せいかい）の 攻撃（こうげき）を 強（つよ）く する 呪文（じゅもん）。ジャンルを 選（えら）ぶ ときに 使（つか）う | 3／3（上限 3） |
 | spell.yobinaoshi.name | half | よびなおし | 〃 | 1／1（上限 2） |
 | spell.yobinaoshi.learned | note | ジャンルを 選び直せる 呪文 だよ | ジャンルを 選（えら）び直（なお）せる 呪文（じゅもん） だよ | 1／1（上限 3） |
 | spell.mamorinotate.name | half | まもりのたて | 〃 | 1／1（上限 2） |

@@ -114,8 +114,8 @@ export const BALANCE = {
     multiplier: 2,
   },
   player: {
-    baseHp: 10,
-    hpPerLevel: 3,
+    baseHp: 24,
+    hpPerLevel: 6,
     baseMp: 5,
     mpPerLevel: 1,
   },

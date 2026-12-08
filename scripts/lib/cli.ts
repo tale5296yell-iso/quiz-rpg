@@ -31,7 +31,12 @@ export type ParsedArgs = {
  */
 export function parseArgs(
   argv: readonly string[],
-  spec: { readonly valueOptions: readonly string[]; readonly flagOptions: readonly string[] },
+  spec: {
+    readonly valueOptions: readonly string[]
+    readonly flagOptions: readonly string[]
+    /** 何回でも指定できる値のオプション（カンマでつないで1つの値にする） */
+    readonly repeatable?: readonly string[]
+  },
 ): { ok: true; args: ParsedArgs } | { ok: false; error: string } {
   const positional: string[] = []
   const values = new Map<string, string>()
@@ -51,7 +56,11 @@ export function parseArgs(
       if (value === undefined || value.startsWith('--')) {
         return { ok: false, error: `--${name} には値が必要です` }
       }
-      values.set(name, value)
+      const prev = values.get(name)
+      values.set(
+        name,
+        prev !== undefined && spec.repeatable?.includes(name) === true ? `${prev},${value}` : value,
+      )
       i += 1
     } else {
       return { ok: false, error: `知らないオプションです: ${arg}` }

@@ -6,12 +6,13 @@ import type { Save } from '../data/saveSchema.ts'
 import type { Monster } from '../data/schema.ts'
 import { at } from './array.ts'
 import type { GameContext } from './context.ts'
+import { attackDamage } from './damage.ts'
 import { playerLevel } from './progression.ts'
 import { nextFloat, nextInt, type RngState, seedRng } from './random.ts'
 import { type ActionBody, step } from './run.ts'
 import { isHpDanger, isWeaknessKnown, lossStreakOf, newSave } from './save.ts'
-import { canCast } from './spells.ts'
-import type { GenreId, SpellId, Stars } from './types.ts'
+import { canCast, canPrepareSpecial } from './spells.ts'
+import type { GenreId, PreparedKind, SpellId, Stars } from './types.ts'
 
 /** 出題された問題を「知っている」確率（知らなければ、残っている選択肢から当てずっぽう） */
 export type Knowledge = (question: { readonly stars: Stars; readonly isBoss: boolean }) => number
@@ -22,10 +23,16 @@ export type SimPolicy = {
    * ジャンルの選び方（チュートリアル戦では、案内に従って弱点のジャンルを選ぶ）
    * - weaknessIfKnown：弱点が判明していて候補にあれば選ぶ。なければランダム
    * - random：いつもランダム
-   * - lowestStar：★の先出しのとき、★がいちばん低い候補（先出しでなければ weaknessIfKnown）
-   * - bestExpected：★の先出しのとき、「知っている確率 × ★ × 弱点倍率」が最大の候補（同上）
+   * - lowestStar：★の先出しのとき、★がいちばん低い候補。同じ★なら判明済みの弱点（先出しでなければ weaknessIfKnown）
+   * - weaknessElseLowest：弱点が判明していて候補にあれば弱点、なければ lowestStar
+   * - bestExpected：★の先出しのとき、「知っている確率 × 与ダメージ（ため の効果込み）」が最大の候補（同上）
    */
-  readonly genreChoice: 'weaknessIfKnown' | 'random' | 'lowestStar' | 'bestExpected'
+  readonly genreChoice:
+    | 'weaknessIfKnown'
+    | 'random'
+    | 'lowestStar'
+    | 'weaknessElseLowest'
+    | 'bestExpected'
   /**
    * - use：HP が危なければいやし、弱点が未判明ならみやぶる、知らない問題ならふたつけし。
    *   みやぶる・ふたつけしは、唱えた後にいやしの分の MP が残るときだけ
@@ -38,6 +45,18 @@ export type SimPolicy = {
    * （v2.3 までのおすすめ。比べるために残す）
    */
   readonly afterBossLoss: 'retry' | 'walkAfterStreak'
+  /**
+   * ひっさつ（M7 の D11。省略すると none）
+   * - whenFull：満タンですぐ ためる
+   * - whenFullStar3：満タンで、選ぶ候補の★が3以上なら ためる（★が見えなければ whenFull と同じ）
+   */
+  readonly special?: 'none' | 'whenFull' | 'whenFullStar3'
+  /**
+   * ひのたま（spells が use のときだけ。省略すると none）
+   * - whenever：MP が足りれば使う（いやしの分を残さない）
+   * - reserveHeal：いやしの分の MP が残るときだけ
+   */
+  readonly attackSpell?: 'none' | 'whenever' | 'reserveHeal'
   /** 知らない問題の答え方（省略すると random。wrong は通しテストで「いつも不正解」を作るため） */
   readonly guess?: 'random' | 'wrong'
 }
@@ -55,7 +74,13 @@ export type SimResult = {
   readonly firstBossLevel: number | null
   readonly clearLevel: number | null
   readonly bossBattles: readonly BossBattle[]
-  readonly spellsCast: Readonly<Record<'iyashi' | 'miyaburu' | 'futatsukeshi', number>>
+  readonly spellsCast: Readonly<Record<'iyashi' | 'miyaburu' | 'futatsukeshi' | 'hinotama', number>>
+  /** ひっさつ を ためた回数と、ため（ひっさつ・ひのたま）を外して失った回数 */
+  readonly special: { readonly prepared: number; readonly lost: number; readonly total: number }
+  /** 選んだ候補の★の数（index = ★ - 1。★が見えるときだけ数える） */
+  readonly chosenStars: readonly [number, number, number, number, number]
+  /** 勝ったボス戦の問題数（クリアしなければ null） */
+  readonly bossWinQuestions: number | null
   readonly tutorial: { readonly weaknessHit: boolean; readonly losses: number }
   /** 抽選した★と、実際に出した★ */
   readonly stars: {
@@ -132,7 +157,10 @@ export function simulateArea(params: SimulateParams): SimResult {
   let questions = 0
   let clearLevel: number | null = null
   const bossBattles: BossBattle[] = []
-  const spellsCast = { iyashi: 0, miyaburu: 0, futatsukeshi: 0 }
+  const spellsCast = { iyashi: 0, miyaburu: 0, futatsukeshi: 0, hinotama: 0 }
+  const special = { prepared: 0, lost: 0, total: 0 }
+  const chosenStars: [number, number, number, number, number] = [0, 0, 0, 0, 0]
+  let bossWinQuestions: number | null = null
   let tutorialWeaknessHit = false
   let tutorialLosses = 0
   const stars = { drawnSum: 0, shownSum: 0, mismatches: 0, count: 0 }
@@ -152,6 +180,7 @@ export function simulateArea(params: SimulateParams): SimResult {
       spellsCast[spell] += 1
     return true
   }
+  const preparedNow = (): PreparedKind | null => save.run?.battle?.prepared ?? null
 
   doStep({ type: 'startArea', areaId, seed: params.seed })
 
@@ -160,6 +189,9 @@ export function simulateArea(params: SimulateParams): SimResult {
     if (run === null) break
     const battle = run.battle
     if (battle === null) {
+      // フィールド：止まる理由に hurt があれば いやし（M7 の D11）
+      const hurt = save.events.some((e) => e.type === 'fieldEntered' && e.reasons.includes('hurt'))
+      if (hurt && policy.spells !== 'none' && cast('iyashi')) continue
       doStep({ type: 'advance' })
       continue
     }
@@ -178,7 +210,37 @@ export function simulateArea(params: SimulateParams): SimResult {
           weaknessOffered.turns += 1
           if (options.some((o) => o.genre === monster.weakness)) weaknessOffered.offered += 1
         }
-        const genre = chooseGenre(options, monster, battle.isTutorial, battle.isBoss)
+        // 1. 候補を決める → 2. 満タンなら ひっさつ → 3. 枠が空なら ひのたま → 4. ため の効果込みで選び直す
+        const first = chooseGenre(options, monster, battle.isTutorial, battle.isBoss)
+        const starsOf = (g: GenreId) => options.find((o) => o.genre === g)?.stars
+        const policySpecial = policy.special ?? 'none'
+        if (policySpecial !== 'none' && canPrepareSpecial(save, ctx)) {
+          const stars = starsOf(first)
+          if (policySpecial === 'whenFull' || stars === undefined || stars >= 3) {
+            doStep({ type: 'prepareSpecial' })
+            special.prepared += 1
+          }
+        }
+        const attack = policy.attackSpell ?? 'none'
+        if (
+          policy.spells === 'use' &&
+          attack !== 'none' &&
+          preparedNow() === null &&
+          canCast(save, 'hinotama', ctx)
+        ) {
+          const left = (save.run?.mp ?? 0) - balance.spells.hinotama.mpCost
+          if (attack === 'whenever' || left >= balance.spells.iyashi.mpCost) {
+            doStep({ type: 'castSpell', spell: 'hinotama' })
+            spellsCast.hinotama += 1
+          }
+        }
+        const genre =
+          preparedNow() === null
+            ? first
+            : chooseGenre(options, monster, battle.isTutorial, battle.isBoss)
+        const chosen = starsOf(genre)
+        if (chosen !== undefined) chosenStars[chosen - 1] = at(chosenStars, chosen - 1) + 1
+        if (preparedNow() !== null) special.total += 1
         doStep({ type: 'chooseGenre', genre })
         break
       }
@@ -202,6 +264,7 @@ export function simulateArea(params: SimulateParams): SimResult {
           doStep({ type: 'answer', choice: pick(remaining) })
         }
         questions += 1
+        if (save.events.some((e) => e.type === 'preparedLost')) special.lost += 1
         if (battle.isTutorial && save.events.some((e) => e.type === 'playerAttack' && e.weakness)) {
           tutorialWeaknessHit = true
         }
@@ -213,6 +276,7 @@ export function simulateArea(params: SimulateParams): SimResult {
       case 'won':
         if (battle.isBoss) {
           bossBattles.push({ level: levelAtBattleStart, won: true })
+          bossWinQuestions = battle.questionCount
           clearLevel = level()
           cleared = true
         }
@@ -245,6 +309,9 @@ export function simulateArea(params: SimulateParams): SimResult {
     clearLevel,
     bossBattles,
     spellsCast,
+    special,
+    chosenStars,
+    bossWinQuestions,
     tutorial: { weaknessHit: tutorialWeaknessHit, losses: tutorialLosses },
     stars,
     weaknessOffered,
@@ -267,22 +334,35 @@ export function simulateArea(params: SimulateParams): SimResult {
     const withStars = options.flatMap((o) =>
       o.stars === undefined ? [] : [{ genre: o.genre, stars: o.stars }],
     )
+    // ★がいちばん低い候補。同じ★なら判明済みの弱点を優先する
+    const lowest = (): GenreId => {
+      if (withStars.length !== options.length) return byWeakness()
+      const min = Math.min(...withStars.map((o) => o.stars))
+      const candidates = withStars.filter((o) => o.stars === min).map((o) => o.genre)
+      if (known && weaknessOption !== null && candidates.includes(weaknessOption)) {
+        return weaknessOption
+      }
+      return pick(candidates)
+    }
     switch (policy.genreChoice) {
       case 'random':
         return pick(genres)
       case 'weaknessIfKnown':
         return byWeakness()
-      case 'lowestStar': {
-        if (withStars.length !== options.length) return byWeakness()
-        const lowest = Math.min(...withStars.map((o) => o.stars))
-        return pick(withStars.filter((o) => o.stars === lowest).map((o) => o.genre))
-      }
+      case 'weaknessElseLowest':
+        if (known && weaknessOption !== null) return weaknessOption
+        return lowest()
+      case 'lowestStar':
+        return lowest()
       case 'bestExpected': {
         if (withStars.length !== options.length) return byWeakness()
+        const prepared = preparedNow()
         const value = (o: { genre: GenreId; stars: Stars }) =>
           policy.knowledge({ stars: o.stars, isBoss }) *
-          o.stars *
-          (known && o.genre === monster.weakness ? balance.weaknessMultiplier : 1)
+          attackDamage(
+            { stars: o.stars, weakness: known && o.genre === monster.weakness, prepared },
+            balance,
+          )
         const best = Math.max(...withStars.map(value))
         return pick(withStars.filter((o) => value(o) === best).map((o) => o.genre))
       }

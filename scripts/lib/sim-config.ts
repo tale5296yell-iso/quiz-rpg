@@ -64,11 +64,38 @@ export type Scenario = {
   readonly balance?: Partial<Pick<Balance, 'bossDefeatExpRate' | 'starPreview'>>
 }
 
-const BASE_POLICY: Omit<SimPolicy, 'knowledge'> = {
-  genreChoice: 'weaknessIfKnown',
+/**
+ * 子どもの素朴な方針（M7 の D11）：★がいちばん低い候補、満タンですぐ ひっさつ、MP があれば ひのたま を先に
+ */
+export const KID_POLICY: Omit<SimPolicy, 'knowledge'> = {
+  genreChoice: 'lowestStar',
   spells: 'use',
   afterBossLoss: 'retry',
+  special: 'whenFull',
+  attackSpell: 'whenever',
 }
+
+/** 大人の方針：知っている中で最大の★（期待ダメージが最大）、★3 以上で ひっさつ、ひのたま は使わない */
+export const ADULT_POLICY: Omit<SimPolicy, 'knowledge'> = {
+  genreChoice: 'bestExpected',
+  spells: 'use',
+  afterBossLoss: 'retry',
+  special: 'whenFullStar3',
+  attackSpell: 'none',
+}
+
+export const policyOf = (player: PlayerId) => (player === 'adult' ? ADULT_POLICY : KID_POLICY)
+
+/** 参考の行の名前（救済の基準・ひのたま の基準が、この名前で行を探す） */
+export const REF = {
+  noHinotama: '救済の比較：ひのたまなし',
+  noSpecial: 'ひっさつを使わない',
+  weaknessFirst: '弱点が分かれば弱点',
+  lowestHinotama: '★最小＋ひのたま',
+  bestHinotama: '最善＋ひのたま',
+  reserveHeal: 'ひのたまは いやし分を残す',
+  previewOff: '★の先出しオフ',
+} as const
 
 const PLAYER_IDS: readonly PlayerId[] = ['low', 'mid', 'adult']
 const DIFFICULTY_IDS: readonly Difficulty[] = ['relaxed', 'normal', 'challenge']
@@ -77,6 +104,7 @@ const DIFFICULTY_IDS: readonly Difficulty[] = ['relaxed', 'normal', 'challenge']
 export function scenarios(questions: 'synthetic' | 'production'): Scenario[] {
   const judgeSets: readonly GenreSet[] =
     questions === 'production' ? ['production'] : ['playtest1', 'v01']
+  // 判定は★の先出しオン（BALANCE の既定。M7 の D11）
   const judge: Scenario[] = judgeSets.flatMap((genreSet) =>
     PLAYER_IDS.flatMap((player) =>
       DIFFICULTY_IDS.flatMap((difficulty) =>
@@ -88,7 +116,7 @@ export function scenarios(questions: 'synthetic' | 'production'): Scenario[] {
             difficulty,
             genreSet,
             stock: 'target',
-            policy: { ...BASE_POLICY, spells },
+            policy: { ...policyOf(player), spells },
           }),
         ),
       ),
@@ -106,25 +134,39 @@ export function scenarios(questions: 'synthetic' | 'production'): Scenario[] {
     difficulty: 'relaxed',
     genreSet: refSet,
     stock: 'target',
-    policy: BASE_POLICY,
+    policy: policyOf(player),
     ...overrides,
   })
   const reference: Scenario[] = [
     ...(['low', 'mid'] as const).flatMap((p) => [
+      ref(REF.noHinotama, p, { policy: { ...KID_POLICY, attackSpell: 'none' } }),
+      ref(REF.weaknessFirst, p, { policy: { ...KID_POLICY, genreChoice: 'weaknessElseLowest' } }),
+    ]),
+    ref(REF.noSpecial, 'mid', { policy: { ...KID_POLICY, special: 'none' } }),
+    ref(REF.reserveHeal, 'mid', { policy: { ...KID_POLICY, attackSpell: 'reserveHeal' } }),
+    ...(['relaxed', 'challenge'] as const).flatMap((difficulty) => [
+      ref(REF.lowestHinotama, 'adult', {
+        difficulty,
+        policy: { ...ADULT_POLICY, genreChoice: 'lowestStar', attackSpell: 'whenever' },
+      }),
+      ref(REF.bestHinotama, 'adult', {
+        difficulty,
+        policy: { ...ADULT_POLICY, attackSpell: 'whenever' },
+      }),
+    ]),
+    ...PLAYER_IDS.map((p) =>
+      ref(REF.previewOff, p, {
+        policy: { ...policyOf(p), genreChoice: 'weaknessIfKnown' },
+        balance: { starPreview: false },
+      }),
+    ),
+    ...(['low', 'mid'] as const).flatMap((p) => [
       ref('2連敗したら入口から（v2.3）', p, {
-        policy: { ...BASE_POLICY, afterBossLoss: 'walkAfterStreak' },
+        policy: { ...KID_POLICY, afterBossLoss: 'walkAfterStreak' },
       }),
       ref('ボス敗北時の経験値なし', p, { balance: { bossDefeatExpRate: 0 } }),
     ]),
-    ref('ジャンルをランダムに選ぶ', 'mid', { policy: { ...BASE_POLICY, genreChoice: 'random' } }),
-    ref('★の先出し：★がいちばん低い候補', 'mid', {
-      policy: { ...BASE_POLICY, genreChoice: 'lowestStar' },
-      balance: { starPreview: true },
-    }),
-    ref('★の先出し：期待ダメージが最大の候補', 'mid', {
-      policy: { ...BASE_POLICY, genreChoice: 'bestExpected' },
-      balance: { starPreview: true },
-    }),
+    ref('ジャンルをランダムに選ぶ', 'mid', { policy: { ...KID_POLICY, genreChoice: 'random' } }),
   ]
   if (questions === 'synthetic') {
     reference.push(

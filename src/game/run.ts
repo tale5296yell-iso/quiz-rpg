@@ -433,6 +433,9 @@ function answer(c: BattleCtx, choice: string): Outcome | null {
     ]
     if (reveal) events.push({ type: 'weaknessRevealed', by: 'answer' })
     if (gauge !== c.run.gauge) events.push({ type: 'gaugeChanged', from: c.run.gauge, to: gauge })
+    // 交代制：とどめを刺さなければ、相手の番が来る（M7 の D15）
+    const turn = enemyHp === 0 ? null : enemyTurn(c)
+    if (turn !== null) events.push(...turn.events)
     return {
       save: {
         ...c.save,
@@ -440,8 +443,11 @@ function answer(c: BattleCtx, choice: string): Outcome | null {
         bestiary: reveal
           ? { ...c.save.bestiary, [c.monster.id]: { ...entry, status: 'weaknessKnown' } }
           : c.save.bestiary,
+        tutorial: turn?.tutorial ?? c.save.tutorial,
         run: {
           ...base,
+          hp: turn?.hpAfter ?? base.hp,
+          damageTaken: base.damageTaken + (turn?.taken ?? 0),
           combo: comboAfter,
           gauge,
           bestComboInRun: Math.max(base.bestComboInRun, comboAfter),
@@ -460,34 +466,56 @@ function answer(c: BattleCtx, choice: string): Outcome | null {
     }
   }
 
-  const hpAfter = Math.max(0, c.run.hp - c.monster.attack)
-  const taken = c.run.hp - hpAfter
+  // 不正解は こちらの攻撃が外れる。相手の番は正解のときと同じ（M7 の D15）
   const events: GameEvent[] = [
     { type: 'answered', correct, choice, correctChoice: question.correct, comboAfter: 0 },
-    { type: 'enemyAttack', damage: c.monster.attack, hpAfter, fatal: hpAfter === 0 },
   ]
   if (c.run.combo > 0) events.push({ type: 'comboReset', previous: c.run.combo })
   // ゲージは不正解では減らない。ひっさつ を ためて外したときだけ 0（R3）
   const gauge = prepared === 'special' ? 0 : c.run.gauge
   if (prepared !== null) events.push({ type: 'preparedLost', prepared })
   if (gauge !== c.run.gauge) events.push({ type: 'gaugeChanged', from: c.run.gauge, to: gauge })
-  const showHealIntro = shouldShowHealIntro(c, hpAfter)
-  if (showHealIntro) events.push({ type: 'tip', tip: 'healIntro' })
+  const turn = enemyTurn(c)
+  events.push(...turn.events)
   const save: Save = {
     ...c.save,
-    tutorial: showHealIntro
-      ? { ...c.save.tutorial, seenTips: [...c.save.tutorial.seenTips, 'healIntro'] }
-      : c.save.tutorial,
+    tutorial: turn.tutorial,
     run: {
       ...base,
-      hp: hpAfter,
+      hp: turn.hpAfter,
       combo: 0,
       gauge,
-      damageTaken: base.damageTaken + taken,
+      damageTaken: base.damageTaken + turn.taken,
       battle: { ...c.battle, phase: 'result', current: answeredCurrent, prepared: null },
     },
   }
   return { save, events }
+}
+
+/**
+ * 相手の番（交代制。M7 の D15）：相手の攻撃と、いやしの説明のきっかけ。
+ * 答えの後、相手が生きていれば正解・不正解にかかわらず呼ぶ
+ */
+function enemyTurn(c: BattleCtx): {
+  hpAfter: number
+  taken: number
+  events: GameEvent[]
+  tutorial: Save['tutorial']
+} {
+  const hpAfter = Math.max(0, c.run.hp - c.monster.attack)
+  const events: GameEvent[] = [
+    { type: 'enemyAttack', damage: c.monster.attack, hpAfter, fatal: hpAfter === 0 },
+  ]
+  const showHealIntro = shouldShowHealIntro(c, hpAfter)
+  if (showHealIntro) events.push({ type: 'tip', tip: 'healIntro' })
+  return {
+    hpAfter,
+    taken: c.run.hp - hpAfter,
+    events,
+    tutorial: showHealIntro
+      ? { ...c.save.tutorial, seenTips: [...c.save.tutorial.seenTips, 'healIntro'] }
+      : c.save.tutorial,
+  }
 }
 
 /**

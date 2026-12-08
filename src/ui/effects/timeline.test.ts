@@ -37,7 +37,7 @@ describe('buildTimeline', () => {
     expect(cues.map((c) => c.kind)).toEqual(['appear', 'themeHint'])
   })
 
-  it('正解：〇 → こうげき（敵の HP はこうげきの cue で減る）→ こうかばつぐん', () => {
+  it('正解：〇 → こうげき（敵の HP はこうげきの cue で減る）→ こうかばつぐん → 相手の攻撃（交代制）', () => {
     const asked = choose(enter(), ctx, 'ikimono')
     const current = battleOf(asked).current
     if (current === null) throw new Error('出題中ではありません')
@@ -48,6 +48,7 @@ describe('buildTimeline', () => {
       'attack',
       'weaknessHit',
       'weaknessRevealed',
+      'enemyAttack',
     ])
     const hpBefore = battleOf(asked).enemyHp
     expect(cues[0]?.enemyHp).toBe(hpBefore)
@@ -61,7 +62,7 @@ describe('buildTimeline', () => {
     if (current === null) throw new Error('出題中ではありません')
     const answered = act(asked, { type: 'answer', choice: current.question.correct }, ctx)
     const cues = buildTimeline(asked, answered, ctx)
-    expect(cues.map((c) => c.weaknessKnown)).toEqual([false, false, false, true])
+    expect(cues.map((c) => c.weaknessKnown)).toEqual([false, false, false, true, true])
     // コンボは正解の cue から増える。レベルは再生中は行動の前の値
     expect(cues[0]?.combo).toBe(1)
     expect(cues.every((c) => c.level === 1)).toBe(true)

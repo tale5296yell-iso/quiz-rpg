@@ -62,7 +62,7 @@ describe('エリアの開始', () => {
   it('HP・MP が全快で、advance で1体目の戦闘が始まる。新しいプレイヤーの1体目はチュートリアルのザコ', () => {
     const save = start(fresh())
     const run = runOf(save)
-    expect(run.hp).toBe(10)
+    expect(run.hp).toBe(BALANCE.player.baseHp)
     expect(run.mp).toBe(5)
     expect(run.combo).toBe(0)
     expect(run.gauge).toBe(0)
@@ -225,17 +225,19 @@ describe('チュートリアル戦（D6・D19）', () => {
   })
 
   it('いやしが回復量どおりに効く HP まで初めて減ったとき、いやしの説明のきっかけを1回だけ出す', () => {
-    // Lv1 は最大HP 10、いやしは5回復。キノコン（攻撃力1）の攻撃で HP が5になったときに出す
+    // Lv1 の最大HP（24）から、いやしの回復量（12）を引いた HP まで、キノコン（攻撃力1）の攻撃で減ったときに出す
     const healTips = (s: Save) => s.events.filter((e) => e.type === 'tip').length
+    const maxHp = BALANCE.player.baseHp
+    const healAt = maxHp - Math.ceil(maxHp * BALANCE.spells.iyashi.healRate)
     let save = start(fresh())
-    for (let hp = 9; hp >= 6; hp--) {
+    for (let hp = maxHp - 1; hp > healAt; hp--) {
       save = answerWrong(choose(save, ctx), ctx)
       expect(runOf(save).hp).toBe(hp)
       expect(healTips(save)).toBe(0)
       save = act(save, { type: 'next' }, ctx)
     }
     save = answerWrong(choose(save, ctx), ctx)
-    expect(runOf(save).hp).toBe(5)
+    expect(runOf(save).hp).toBe(healAt)
     expect(save.events).toContainEqual({ type: 'tip', tip: 'healIntro' })
     expect(save.tutorial.seenTips).toEqual(['healIntro'])
     const again = answerWrong(choose(act(save, { type: 'next' }, ctx), ctx), ctx)
@@ -302,8 +304,41 @@ describe('戦闘（4.4・4.5・4.9）', () => {
     const missed = answerWrong(choose(save, ctx), ctx)
     expect(runOf(missed).hp).toBe(before.hp - (monster?.attack ?? 0))
     expect(runOf(missed).combo).toBe(0)
-    expect(runOf(missed).damageTaken).toBe(monster?.attack)
+    expect(runOf(missed).damageTaken).toBe(before.damageTaken + (monster?.attack ?? 0))
     expect(missed.events).toContainEqual({ type: 'comboReset', previous: before.combo })
+  })
+
+  it('交代制：正解しても相手が生きていれば相手の攻撃が来る。とどめを刺したら来ない（M7 の D15）', () => {
+    const hit = answerRight(choose(start(fresh()), ctx, 'ikimono'), ctx)
+    expect(battleOf(hit).enemyHp).toBe(2)
+    const maxHp = BALANCE.player.baseHp
+    // キノコンの攻撃力は1
+    expect(hit.events.map((e) => e.type)).toEqual([
+      'answered',
+      'playerAttack',
+      'weaknessRevealed',
+      'gaugeChanged',
+      'enemyAttack',
+    ])
+    expect(hit.events).toContainEqual({
+      type: 'enemyAttack',
+      damage: 1,
+      hpAfter: maxHp - 1,
+      fatal: false,
+    })
+    expect(runOf(hit)).toMatchObject({ hp: maxHp - 1, damageTaken: 1 })
+    const finish = answerRight(choose(act(hit, { type: 'next' }, ctx), ctx, 'ikimono'), ctx)
+    expect(battleOf(finish).enemyHp).toBe(0)
+    expect(finish.events.some((e) => e.type === 'enemyAttack')).toBe(false)
+    expect(runOf(finish).hp).toBe(maxHp - 1)
+  })
+
+  it('交代制：正解の後の相手の攻撃で HP が0になったら負け', () => {
+    const save = choose(start(fresh()), ctx, 'ikimono')
+    const low: Save = { ...save, run: { ...runOf(save), hp: 1 } }
+    const hit = answerRight(low, ctx)
+    expect(hit.events).toContainEqual({ type: 'enemyAttack', damage: 1, hpAfter: 0, fatal: true })
+    expect(battleOf(act(hit, { type: 'next' }, ctx)).phase).toBe('lost')
   })
 
   it('結果表示の次へで、新しい候補のジャンル選択に戻る', () => {
@@ -337,18 +372,20 @@ describe('呪文（4.8。ターンを消費しない）', () => {
     const save = start(fresh())
     const hurt = { ...save, run: { ...runOf(save), hp: 2 } }
     const healed = act(hurt, { type: 'castSpell', spell: 'iyashi' }, ctx)
-    expect(runOf(healed).hp).toBe(7)
+    // Lv1 の最大HP 24 の 50% ＝ 12
+    expect(runOf(healed).hp).toBe(14)
     expect(runOf(healed).mp).toBe(2)
     expect(battleOf(healed).phase).toBe('selectGenre')
-    expect(healed.events).toEqual([{ type: 'spellCast', spell: 'iyashi', healed: 5 }])
+    expect(healed.events).toEqual([{ type: 'spellCast', spell: 'iyashi', healed: 12 }])
     // 最大HPで止まる
-    const nearlyFull = { ...save, run: { ...runOf(save), hp: 9 } }
-    expect(runOf(act(nearlyFull, { type: 'castSpell', spell: 'iyashi' }, ctx)).hp).toBe(10)
+    const nearlyFull = { ...save, run: { ...runOf(save), hp: 23 } }
+    expect(runOf(act(nearlyFull, { type: 'castSpell', spell: 'iyashi' }, ctx)).hp).toBe(24)
   })
 
   it('いやしの回復量の丸めは、割合を差し替えても1ずれない（0.3 × 10 = 3）', () => {
     const c = fixtureContext('full', {
       ...BALANCE,
+      player: { ...BALANCE.player, baseHp: 10 },
       spells: { ...BALANCE.spells, iyashi: { ...BALANCE.spells.iyashi, healRate: 0.3 } },
     })
     const save = start(fresh(), 1, c)
@@ -410,16 +447,16 @@ describe('勝利と成長（4.7）', () => {
     const base = fresh()
     const save = start({ ...base, progress: { ...base.progress, exp: 8 } })
     const hurt = answerWrong(choose(save, ctx), ctx)
-    const hpBefore = runOf(hurt).hp
     const won = fightUntilEnd(act(hurt, { type: 'next' }, ctx), ctx, true)
     expect(won.progress.exp).toBe(13)
-    expect(runOf(won).hp).toBe(hpBefore + 3)
+    // Lv1 の最大HP から受けたダメージを引き、レベルアップで増えた分（+6）だけ回復する
+    expect(runOf(won).hp).toBe(BALANCE.player.baseHp - runOf(won).damageTaken + 6)
     expect(runOf(won).mp).toBe(5 + 1)
     expect(won.events).toContainEqual({
       type: 'levelUp',
       from: 1,
       to: 2,
-      maxHpGain: 3,
+      maxHpGain: 6,
       maxMpGain: 1,
     })
     expect(won.events).toContainEqual({ type: 'spellLearned', spell: 'miyaburu' })
@@ -549,13 +586,17 @@ describe('ボス戦と敗北（4.5・4.10、D7・D8）', () => {
     expect(won.progress.lossStreaks).toEqual({})
     const record = won.records.forest
     expect(record?.clears).toBe(1)
-    expect(record?.noDamageClear).toBe(true)
+    // 交代制なので、正解だけでも相手の番でダメージを受ける（ノーダメージは一撃で倒し続けたときだけ）
+    const noDamage = runOf(won).damageTaken === 0
+    expect(record?.noDamageClear).toBe(noDamage)
     expect(record?.fewestQuestions).toBe(runOf(won).questionsAnswered)
     expect(won.events).toContainEqual({
       type: 'areaCleared',
       areaId: 'forest',
       firstClear: true,
-      newRecords: ['bestCombo', 'fewestQuestions', 'noDamageClear'],
+      newRecords: noDamage
+        ? ['bestCombo', 'fewestQuestions', 'noDamageClear']
+        : ['bestCombo', 'fewestQuestions'],
     })
     const done = act(won, { type: 'next' }, ctx)
     expect(done.run).toBeNull()
@@ -569,7 +610,12 @@ describe('撤退と、難易度の変更（4.14・4.2）', () => {
     expect(exited.run).toBeNull()
     expect(exited.progress.exp).toBe(5)
     const again = start(exited, 2)
-    expect(runOf(again)).toMatchObject({ hp: 10, mp: 5, combo: 0, defeatedCount: 0 })
+    expect(runOf(again)).toMatchObject({
+      hp: BALANCE.player.baseHp,
+      mp: 5,
+      combo: 0,
+      defeatedCount: 0,
+    })
   })
 
   it('戦闘中も撤退できる（ジャンル選択・出題・決着していない結果表示。M3 の D32）', () => {
@@ -832,13 +878,13 @@ describe('フィールド（V6、M7 の D5）', () => {
   const field = (save: Save) => act(save, { type: 'next' }, ctx)
 
   it('HP が減っていて いやし を唱えられれば止まる（hurt）。MP がなければ止まらない', () => {
-    // Lv1 の最大HP 10、いやしは5回復。HP 5 以下で止まる
+    // Lv1 の最大HP 24、いやしは12回復。HP 12 以下で止まる
     const won = fightUntilEnd(start(veteran()), ctx, true)
-    const hurt = field({ ...won, run: { ...runOf(won), hp: 5 } })
+    const hurt = field({ ...won, run: { ...runOf(won), hp: 12 } })
     expect(hurt.events).toEqual([{ type: 'fieldEntered', reasons: ['hurt'], learned: [] }])
-    const scratched = field({ ...won, run: { ...runOf(won), hp: 6 } })
+    const scratched = field({ ...won, run: { ...runOf(won), hp: 13 } })
     expect(scratched.events).toEqual([{ type: 'fieldEntered', reasons: [], learned: [] }])
-    const noMp = field({ ...won, run: { ...runOf(won), hp: 5, mp: 2 } })
+    const noMp = field({ ...won, run: { ...runOf(won), hp: 12, mp: 2 } })
     expect(noMp.events).toEqual([{ type: 'fieldEntered', reasons: [], learned: [] }])
   })
 
@@ -881,7 +927,8 @@ describe('フィールド（V6、M7 の D5）', () => {
     expect(tryAct(at, { type: 'castSpell', spell: 'miyaburu' }, ctx)).toBe(at)
     expect(tryAct(at, { type: 'castSpell', spell: 'futatsukeshi' }, ctx)).toBe(at)
     expect(tryAct(at, { type: 'prepareSpecial' }, ctx)).toBe(at)
-    const fullHp = field(won)
+    const { maxHp } = playerLevel(won.progress.exp, BALANCE)
+    const fullHp = field({ ...won, run: { ...runOf(won), hp: maxHp } })
     expect(tryAct(fullHp, { type: 'castSpell', spell: 'iyashi' }, ctx)).toBe(fullHp)
   })
 })

@@ -56,7 +56,7 @@ describe('画面向けの読み出し', () => {
   it('playerStatus', () => {
     expect(playerStatus(veteran(22), BALANCE)).toEqual({
       level: 3,
-      maxHp: 16,
+      maxHp: 36,
       maxMp: 7,
       exp: 22,
       nextLevelExp: 45,

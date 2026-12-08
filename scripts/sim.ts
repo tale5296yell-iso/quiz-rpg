@@ -2,6 +2,8 @@
 // 本番のモンスター・エリア（src/data）と、sim 専用の合成の問題で、想定プレイヤーごとに森を遊ばせて集計する。
 //
 // 使い方：pnpm sim [--runs 1000] [--seed 1] [--questions synthetic|production]
+//   [--set spells.hinotama.learnLevel=4,spells.hinotama.effect=double]（BALANCE の一部を差し替える。M7 の D11）
+//   [--only <文字列>]（シナリオの名前・条件にこの文字列を含むものだけ回す）
 
 import { resolve } from 'node:path'
 import { parseContent } from '../src/data/parseContent.ts'
@@ -10,6 +12,7 @@ import { isDirectRun, parseArgs } from './lib/cli.ts'
 import { readRawContent } from './lib/fs-content.ts'
 import { SIM_DEFAULTS } from './lib/sim-config.ts'
 import { runSim } from './lib/sim-report.ts'
+import { applySets } from './lib/sim-set.ts'
 
 function positiveInt(value: string | undefined, fallback: number, name: string): number {
   if (value === undefined) return fallback
@@ -20,8 +23,9 @@ function positiveInt(value: string | undefined, fallback: number, name: string):
 
 function main(): void {
   const parsed = parseArgs(process.argv.slice(2), {
-    valueOptions: ['runs', 'seed', 'questions'],
+    valueOptions: ['runs', 'seed', 'questions', 'set', 'only'],
     flagOptions: [],
+    repeatable: ['set'],
   })
   if (!parsed.ok) {
     console.error(parsed.error)
@@ -35,6 +39,13 @@ function main(): void {
     process.exitCode = 1
     return
   }
+  const set = applySets(BALANCE, values.get('set') ?? '')
+  if (!set.ok) {
+    console.error(set.error)
+    process.exitCode = 1
+    return
+  }
+  if (set.applied.length > 0) console.log(`--set：${set.applied.join('、')}`)
   const read = readRawContent(resolve('src/data'))
   const result = parseContent(read.raw, { balance: BALANCE })
   if (read.errors.length > 0 || result.content === null) {
@@ -47,11 +58,12 @@ function main(): void {
   console.log(
     runSim({
       base: result.content,
-      balance: BALANCE,
+      balance: set.balance,
       questions,
       runs: positiveInt(values.get('runs'), SIM_DEFAULTS.runs, 'runs'),
       seed: positiveInt(values.get('seed'), SIM_DEFAULTS.seed, 'seed'),
       maxQuestions: SIM_DEFAULTS.maxQuestions,
+      ...(values.get('only') === undefined ? {} : { only: values.get('only') }),
     }),
   )
 }

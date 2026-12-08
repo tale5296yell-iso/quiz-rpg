@@ -21,10 +21,10 @@ describe('レベル（design.md 7.1）', () => {
     expect(levelFromExp(99999, BALANCE)).toBe(10)
   })
 
-  it('最大HP = 10 + 3 ×（Lv − 1）、最大MP = 5 +（Lv − 1）', () => {
-    expect(playerLevel(0, BALANCE)).toEqual({ level: 1, maxHp: 10, maxMp: 5 })
-    expect(playerLevel(22, BALANCE)).toEqual({ level: 3, maxHp: 16, maxMp: 7 })
-    expect(playerLevel(70, BALANCE)).toEqual({ level: 5, maxHp: 22, maxMp: 9 })
+  it('最大HP = 24 + 6 ×（Lv − 1）、最大MP = 5 +（Lv − 1）', () => {
+    expect(playerLevel(0, BALANCE)).toEqual({ level: 1, maxHp: 24, maxMp: 5 })
+    expect(playerLevel(22, BALANCE)).toEqual({ level: 3, maxHp: 36, maxMp: 7 })
+    expect(playerLevel(70, BALANCE)).toEqual({ level: 5, maxHp: 48, maxMp: 9 })
   })
 
   it('次のレベルに必要な経験値（上限なら null）', () => {

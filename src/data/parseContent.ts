@@ -329,10 +329,10 @@ function checkAreas(
     error(where, '最初のエリアには tutorialMonsterId が必要です')
   }
   const boss = monsterById.get(first.bossId)
-  if (boss !== undefined && boss.attack !== balance.player.hpPerLevel) {
+  if (boss !== undefined && balance.player.hpPerLevel % boss.attack !== 0) {
     warning(
       where,
-      `ボスの攻撃力（${boss.attack}）が、レベルアップ時の最大HPの増加（${balance.player.hpPerLevel}）と違います（design.md 7.1）`,
+      `ボスの攻撃力（${boss.attack}）で、レベルアップ時の最大HPの増加（${balance.player.hpPerLevel}）が割り切れません（design.md 7.1）`,
     )
   }
   const zakoExp = first.monsterIds.flatMap((id) => monsterById.get(id)?.exp ?? [])

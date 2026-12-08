@@ -33,8 +33,8 @@ describe('runSim', () => {
     expect(first).toContain('■ 合格の目安')
     expect(first).toContain('チュートリアルの重要度')
     expect(first).toContain('■ 参考のシナリオ')
-    // 判定は v0.1 の形（11ジャンル）だけで、7.3 の5項目。1回目のプレイテストの形は参考
-    expect(first.match(/^ {4}[〇×] /gmu)).toHaveLength(TARGETS.length)
+    // 判定は v0.1 の形（11ジャンル）だけで、7.3 の5項目と、M7 の基準（救済1つ・★1 の悪用2つ）。1回目のプレイテストの形は参考
+    expect(first.match(/^ {4}[〇×] /gmu)).toHaveLength(TARGETS.length + 3)
     expect(first).toContain('■ 参考の組（判定しない）')
   }, 60_000)
 })
@@ -80,7 +80,10 @@ describe('集計と判定', () => {
       firstBossLevel: 3,
       clearLevel: 3,
       bossBattles: [],
-      spellsCast: { iyashi: 0, miyaburu: 0, futatsukeshi: 0 },
+      spellsCast: { iyashi: 0, miyaburu: 0, futatsukeshi: 0, hinotama: 0 },
+      special: { prepared: 0, lost: 0, total: 0 },
+      chosenStars: [0, 0, 0, 0, 0],
+      bossWinQuestions: null,
       tutorial: { weaknessHit: true, losses: 0 },
       stars: { drawnSum: 0, shownSum: 0, mismatches: 0, count: 0 },
       weaknessOffered: { turns: 0, offered: 0 },

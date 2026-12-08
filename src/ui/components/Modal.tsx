@@ -15,7 +15,7 @@ export function Modal({ title, children, onClose, closeLabel }: ModalProps) {
       <div
         role="dialog"
         aria-modal="true"
-        className="flex max-h-[90dvh] w-full max-w-[480px] flex-col gap-3 overflow-y-auto rounded-t-3xl bg-amber-50 p-4 sm:rounded-3xl"
+        className="flex max-h-[90dvh] w-full max-w-[480px] flex-col gap-3 overflow-y-auto rounded-t-3xl border-2 border-[var(--wood)] bg-[#fbf3dc] p-4 sm:rounded-3xl"
       >
         <h2 className="text-ui text-xl font-bold">{title}</h2>
         {children}
@@ -23,7 +23,7 @@ export function Modal({ title, children, onClose, closeLabel }: ModalProps) {
           <button
             type="button"
             onClick={onClose}
-            className="text-ui min-h-14 rounded-2xl border-2 border-stone-300 bg-white text-lg font-bold"
+            className="text-ui min-h-14 rounded-2xl border-2 border-[var(--wood)] bg-[var(--parchment)] text-lg font-bold shadow-[0_3px_0_var(--wood-dark)]"
           >
             {closeLabel}
           </button>

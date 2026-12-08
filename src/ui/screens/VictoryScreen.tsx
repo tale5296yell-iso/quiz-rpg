@@ -24,7 +24,7 @@ function Progress({ save, ctx }: { readonly save: SaveV1; readonly ctx: GameCont
   const mode = save.profile.display
   const status = playerStatus(save, ctx.balance)
   return (
-    <section className="flex flex-col gap-2 rounded-3xl bg-white/70 p-3">
+    <section className="panel flex flex-col gap-2 rounded-3xl p-3">
       <p className="text-ui font-bold">
         <Ruby text={say(OUTCOME.progress)} mode={mode} />
       </p>
@@ -42,8 +42,13 @@ function Progress({ save, ctx }: { readonly save: SaveV1; readonly ctx: GameCont
         </li>
       </ol>
       <p className="flex gap-4 text-sm font-bold">
-        <Ruby text={say(COMMON.hp, { hp: run.hp, maxHp: status.maxHp })} mode={mode} />
-        <Ruby text={say(COMMON.mp, { mp: run.mp, maxMp: status.maxMp })} mode={mode} />
+        {/* Ruby は文字だけを返すので、span で包まないと gap が効かない */}
+        <span>
+          <Ruby text={say(COMMON.hp, { hp: run.hp, maxHp: status.maxHp })} mode={mode} />
+        </span>
+        <span>
+          <Ruby text={say(COMMON.mp, { mp: run.mp, maxMp: status.maxMp })} mode={mode} />
+        </span>
       </p>
     </section>
   )
@@ -57,7 +62,7 @@ function MonsterNote({
   readonly mode: SaveV1['profile']['display']
 }) {
   return (
-    <section className="flex gap-3 rounded-2xl bg-white/60 p-3 text-sm">
+    <section className="panel flex gap-3 rounded-2xl p-3 text-sm">
       <span className="text-3xl" aria-hidden="true">
         {view.monster.art.emoji}
       </span>
@@ -106,7 +111,7 @@ export function VictoryScreen({ save, ctx, dispatch, guard }: PlayProps) {
         <LearnedSpells view={view} mode={mode} />
         <OutcomeList view={view} mode={mode} />
         {cleared !== null ? (
-          <ul className="text-ui flex flex-col gap-1 rounded-3xl bg-white/70 p-3 text-base font-bold">
+          <ul className="panel text-ui flex flex-col gap-1 rounded-3xl p-3 text-base font-bold">
             <RecordLine
               text={say(OUTCOME.recordCombo, { n: cleared.combo })}
               isNew={cleared.newRecords.includes('bestCombo')}

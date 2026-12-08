@@ -13,8 +13,8 @@ export type BubbleProps = {
 }
 
 const TONE = {
-  info: 'border-stone-300 bg-white',
-  tip: 'border-amber-400 bg-amber-100',
+  info: 'border-[var(--wood)] bg-[var(--parchment)]',
+  tip: 'border-amber-500 bg-amber-50',
   danger: 'border-rose-500 bg-rose-50',
 } as const
 

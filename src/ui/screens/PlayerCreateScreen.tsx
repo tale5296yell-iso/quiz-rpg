@@ -28,7 +28,7 @@ function Choice<T extends string>({ options, value, onChange, render, name }: Ch
         return (
           <label
             key={option}
-            className={`flex min-h-14 cursor-pointer items-center gap-3 rounded-2xl border-2 px-3 py-2 ${selected ? 'border-emerald-600 bg-emerald-50' : 'border-stone-300 bg-white'}`}
+            className={`flex min-h-14 cursor-pointer items-center gap-3 rounded-2xl border-2 px-3 py-2 ${selected ? 'border-emerald-600 bg-emerald-50' : 'border-[var(--wood)] bg-[var(--parchment)]'}`}
           >
             <input
               type="radio"
@@ -81,7 +81,7 @@ export function PlayerCreateScreen({ dispatch, guard, mode }: ScreenProps) {
           onChange={(e) => setName(e.target.value)}
           maxLength={PLAYER_NAME_MAX * 2}
           autoComplete="off"
-          className="min-h-14 rounded-2xl border-2 border-stone-300 bg-white px-3 text-xl"
+          className="min-h-14 rounded-2xl border-2 border-[var(--wood)] bg-[var(--parchment)] px-3 text-xl"
         />
       </label>
       <section className="flex flex-col gap-2">

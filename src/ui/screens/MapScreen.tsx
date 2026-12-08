@@ -39,11 +39,11 @@ export function MapScreen({ save, ctx, dispatch, guard, fixedSeed }: PlayProps) 
         const record = save.records[area.id]
         const inThisArea = run !== null && run.areaId === area.id
         return (
-          <section
-            key={area.id}
-            className="flex flex-col gap-3 rounded-3xl border-2 border-stone-300 bg-white p-4"
-          >
-            <h2 className="text-ui text-xl font-bold">
+          <section key={area.id} className="panel flex flex-col gap-3 rounded-3xl p-4">
+            <h2 className="text-ui flex items-center gap-2 text-xl font-bold">
+              <span aria-hidden="true" className="text-3xl">
+                🌳
+              </span>
               <Ruby text={area.name} mode={mode} />
             </h2>
             {record !== undefined ? (
@@ -85,7 +85,7 @@ export function MapScreen({ save, ctx, dispatch, guard, fixedSeed }: PlayProps) 
           </section>
         )
       })}
-      <section className="flex flex-col gap-1 rounded-3xl border-2 border-dashed border-stone-300 p-4 text-stone-500">
+      <section className="flex flex-col gap-1 rounded-3xl border-2 border-dashed border-[var(--wood)] bg-white/40 p-4 text-stone-600">
         <h2 className="text-ui font-bold">
           <Ruby text={say(MAP.nextArea)} mode={mode} />
         </h2>

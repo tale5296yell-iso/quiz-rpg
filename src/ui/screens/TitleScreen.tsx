@@ -36,9 +36,18 @@ export function TitleScreen({ state, dispatch, guard, mode, onOpenAdmin }: Title
     }),
   )
   return (
-    <main className="flex min-h-dvh flex-col items-center justify-center gap-10 p-6">
+    <main className="scene-title flex min-h-dvh flex-col items-center justify-center gap-10 p-6">
+      {/* 飾り（森の入口）。読み上げない */}
+      <div
+        aria-hidden="true"
+        className="flex items-end gap-3 text-5xl drop-shadow-[0_4px_4px_rgb(0_0_0_/_0.35)]"
+      >
+        <span>🌲</span>
+        <span className="fx-idle text-4xl">🍄</span>
+        <span>🌳</span>
+      </div>
       <h1
-        className="no-callout text-ui text-center text-[2rem] font-bold tracking-wide text-stone-800"
+        className="no-callout logo text-ui text-center text-[2rem] font-black tracking-wide"
         onPointerDown={press}
         onPointerUp={cancel}
         onPointerLeave={cancel}
@@ -48,7 +57,7 @@ export function TitleScreen({ state, dispatch, guard, mode, onOpenAdmin }: Title
         <Ruby text={say(TITLE.gameName)} mode={mode} />
       </h1>
       {status === 'error' ? (
-        <p className="text-ui max-w-xs text-center text-base text-rose-700">
+        <p className="panel text-ui max-w-xs rounded-2xl px-3 py-2 text-center text-base text-rose-700">
           <Ruby text={say(TITLE.failed)} mode={mode} />
         </p>
       ) : (

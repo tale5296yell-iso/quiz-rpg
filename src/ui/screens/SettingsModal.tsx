@@ -26,7 +26,7 @@ function Option({
       type="button"
       aria-pressed={selected}
       onClick={onClick}
-      className={`text-ui flex min-h-14 items-center gap-2 rounded-2xl border-2 px-3 py-2 text-left ${selected ? 'border-emerald-600 bg-emerald-50' : 'border-stone-300 bg-white'}`}
+      className={`text-ui flex min-h-14 items-center gap-2 rounded-2xl border-2 px-3 py-2 text-left ${selected ? 'border-emerald-600 bg-emerald-50' : 'border-[var(--wood)] bg-[var(--parchment)]'}`}
     >
       <span className="flex-1">{children}</span>
       <span aria-hidden="true" className="w-6 text-center text-lg font-bold text-emerald-700">

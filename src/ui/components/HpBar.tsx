@@ -22,7 +22,7 @@ export function HpBar({ label, value, max, tone, danger = false, dangerLabel }: 
     <div className="flex items-center gap-2 text-sm font-bold">
       <span className="w-7 shrink-0">{label}</span>
       <div
-        className={`relative h-3 flex-1 overflow-hidden rounded-full bg-stone-200 ${danger ? 'fx-blink' : ''}`}
+        className={`relative h-3 flex-1 overflow-hidden rounded-full border border-stone-700 bg-stone-600 ${danger ? 'fx-blink' : ''}`}
         // 値は右の文字（5/20）で読めるので、バーは飾りにする
         aria-hidden="true"
       >

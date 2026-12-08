@@ -84,7 +84,7 @@ export function BattleScreen(props: PlayProps) {
         <button
           type="button"
           onClick={guard(() => dispatch({ type: 'settings', open: true }))}
-          className="text-ui min-h-14 min-w-14 rounded-2xl border-2 border-stone-300 bg-white px-2 text-sm font-bold"
+          className="text-ui min-h-14 min-w-14 rounded-2xl border-2 border-[var(--wood)] bg-[var(--parchment)] px-2 text-sm font-bold shadow-[0_3px_0_var(--wood-dark)]"
         >
           <Ruby text={say(COMMON.settings)} mode={mode} />
         </button>
@@ -238,11 +238,11 @@ function EnemyPanel({ view, enemyHp, cue, cueIndex, bubble, mode }: EnemyPanelPr
   const hit = cue?.effect === 'enemyHit'
   const side = bubble !== null && bubble.place === 'enemy' ? bubble : null
   return (
-    <section className="relative flex flex-col gap-1 rounded-3xl bg-white/70 px-3 py-2">
+    <section className="stage relative flex flex-col gap-1 rounded-3xl px-3 pt-1.5 pb-1">
       <div className="relative flex min-h-16 items-center justify-center gap-2">
         <span
           key={hit ? `enemy-${cueIndex}` : 'enemy'}
-          className={`shrink-0 ${side !== null ? 'text-4xl' : 'text-5xl'} ${hit ? 'fx-shake' : ''}`}
+          className={`shrink-0 drop-shadow-[0_3px_2px_rgb(0_0_0_/_0.25)] ${side !== null ? 'text-4xl' : 'text-5xl'} ${hit ? 'fx-shake' : 'fx-idle'}`}
           role="img"
           aria-label={toPlainText(view.monster.name)}
         >
@@ -299,7 +299,7 @@ function MessageBox({
     cueText === null && result !== null && (!result.correct || explanationOpen) && question !== null
   return (
     <section
-      className="relative flex h-[12.5rem] shrink-0 flex-col gap-1 overflow-y-auto overscroll-contain rounded-3xl border-2 border-stone-300 bg-white px-3 py-2"
+      className="relative flex h-[12.5rem] shrink-0 flex-col gap-1 overflow-y-auto overscroll-contain panel rounded-3xl px-3 py-2"
       aria-live="polite"
     >
       {explaining && showQuestionId && question !== null ? (
@@ -425,14 +425,14 @@ function ChoiceGrid({ save, dispatch, guard, view, highlight, cue }: ChoiceGridP
           type="button"
           disabled={answered || c.removed || cue !== null}
           onClick={guard(() => sendGame(dispatch, save, [{ type: 'answer', choice: c.text }]))}
-          className={`text-content relative min-h-14 rounded-2xl border-2 px-2 py-1 text-base leading-snug font-bold ${
+          className={`text-content relative min-h-14 rounded-2xl border-2 py-1 text-base leading-snug font-bold ${c.mark !== null ? 'pr-2 pl-6' : 'px-2'} ${
             c.mark === 'correct'
               ? 'border-emerald-600 bg-emerald-50'
               : c.mark === 'wrong'
                 ? 'border-rose-500 bg-rose-50'
                 : c.removed
                   ? 'border-stone-200 bg-stone-100 text-stone-400 line-through'
-                  : 'border-stone-300 bg-white shadow-[0_3px_0_rgb(214_211_209)]'
+                  : 'border-[var(--wood)] bg-[var(--parchment)] shadow-[0_3px_0_var(--wood-dark)]'
           } disabled:cursor-default`}
         >
           {c.mark !== null ? (
@@ -466,7 +466,7 @@ function PlayerPanel({ view, hp, mp, cue, cueIndex, mode, balance }: PlayerPanel
   const maxMp = cue?.maxMp ?? p.maxMp
   const hint = cue === null ? view.comboHint : comboHint(cue.combo, false, balance)
   return (
-    <section className="relative flex flex-col gap-1 rounded-2xl bg-white/70 px-3 py-1">
+    <section className="panel relative flex flex-col gap-1 rounded-2xl px-3 py-1">
       {cue?.effect === 'playerHit' || cue?.effect === 'heal' ? (
         <span
           key={`p-${cueIndex}`}

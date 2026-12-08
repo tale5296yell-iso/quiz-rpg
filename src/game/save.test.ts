@@ -11,6 +11,7 @@ import {
   markTipSeen,
   newSave,
   playerStatus,
+  resetTutorial,
   setDifficulty,
   setDisplay,
 } from './save.ts'
@@ -117,5 +118,29 @@ describe('画面向けの読み出し', () => {
     expect(isHpDanger(at(attack + 1), ctx)).toBe(false)
     expect(isHpDanger(at(0), ctx)).toBe(false)
     expect(isHpDanger(fresh(), ctx)).toBe(false)
+  })
+})
+
+describe('resetTutorial', () => {
+  it('チュートリアルと説明を見た記録を最初に戻す', () => {
+    const save: SaveV1 = {
+      ...fresh(),
+      tutorial: { firstBattleDone: true, seenTips: ['healIntro', 'ui:healIntroShown'] },
+    }
+    expect(resetTutorial(save).tutorial).toEqual({ firstBattleDone: false, seenTips: [] })
+  })
+
+  it('エリアの途中では何もしない（同じ参照を返す）', () => {
+    const inRun = act(
+      { ...fresh(), tutorial: { firstBattleDone: true, seenTips: ['healIntro'] } },
+      { type: 'startArea', areaId: 'forest', seed: 1 },
+      ctx,
+    )
+    expect(resetTutorial(inRun)).toBe(inRun)
+  })
+
+  it('戻すものがなければ同じ参照を返す', () => {
+    const save = fresh()
+    expect(resetTutorial(save)).toBe(save)
   })
 })

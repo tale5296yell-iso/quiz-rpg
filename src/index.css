@@ -1,1 +1,171 @@
 @import "tailwindcss";
+
+/* フォント（M3 の D14）。日本語は unicode-range で分割されるので、使う字のファイルだけを読む */
+@theme {
+  --font-sans: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "BIZ UDPGothic", sans-serif;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background-color: var(--color-amber-50);
+}
+
+body {
+  font-family: var(--font-sans);
+  overscroll-behavior: none;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* ルビ（design.md 8.6）。rt は 0.5em */
+ruby rt {
+  font-size: 0.5em;
+}
+
+/* 画面の文言（分かち書き）は単語の切れ目で折り返す。長い語だけは途中で折る（M3 の D16） */
+.text-ui {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* 問題文・選択肢・解説（分かち書きとは限らない）。行頭に「。」などを置かない（D16） */
+.text-content {
+  word-break: normal;
+  line-break: strict;
+  overflow-wrap: anywhere;
+}
+
+/* 行の高さを、ふりがなの有無で変えない（ルビが収まる行の高さに固定する。D17） */
+.ruby-lines {
+  line-height: 2.05;
+}
+
+/* 隠し操作の長押しで、文字の選択やメニューを出さない（D27） */
+.no-callout {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* ── 演出（design.md 5.7） ── */
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes flash {
+  0% {
+    background-color: rgb(255 255 255 / 0.9);
+  }
+  100% {
+    background-color: rgb(255 255 255 / 0);
+  }
+}
+
+@keyframes float-up {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -32px);
+  }
+}
+
+@keyframes blink-danger {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 3px rgb(250 204 21 / 0.9);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgb(250 204 21 / 0.35);
+  }
+}
+
+/* 手応えの中心の cue（こうかばつぐん・ひっさつわざ）：ポンと大きくなる */
+@keyframes pop {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.fx-pop {
+  display: inline-block;
+  transform-origin: left center;
+  animation: pop 0.35s ease-out;
+}
+
+.fx-shake {
+  animation: shake 0.4s ease-in-out;
+}
+
+.fx-flash {
+  animation: flash 0.5s ease-out;
+}
+
+.fx-float {
+  animation: float-up 0.8s ease-out forwards;
+}
+
+.fx-blink {
+  animation: blink-danger 0.9s ease-in-out infinite;
+}
+
+/* 光らせる（チュートリアル・案内）。色に加えて、太い枠で示す */
+.fx-glow {
+  outline: 3px solid rgb(202 138 4);
+  outline-offset: 2px;
+  animation: glow 1.2s ease-in-out infinite;
+}
+
+/* prefers-reduced-motion：ゆれ・フラッシュ・点滅をなくす（光らせるのは枠だけ残す） */
+@media (prefers-reduced-motion: reduce) {
+  .fx-shake,
+  .fx-pop,
+  .fx-flash,
+  .fx-blink,
+  .fx-glow {
+    animation: none;
+  }
+  /* ダメージ・回復の数字は動かさずに、cue の間だけ出したままにする */
+  .fx-float {
+    animation: none;
+  }
+}

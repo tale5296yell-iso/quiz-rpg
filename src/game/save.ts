@@ -59,6 +59,16 @@ export function markTipSeen(save: SaveV1, tipId: string): SaveV1 {
   return { ...save, tutorial: { ...save.tutorial, seenTips: [...save.tutorial.seenTips, tipId] } }
 }
 
+/**
+ * チュートリアルと説明を見た記録を最初に戻す（プレイテストで、同じプレイヤーに案内をもう一度見せるため。M3 の 2.8）。
+ * エリアの途中（run がある）では何もしない（チュートリアル戦の判定が途中で変わらないように）。
+ */
+export function resetTutorial(save: SaveV1): SaveV1 {
+  if (save.run !== null) return save
+  if (!save.tutorial.firstBattleDone && save.tutorial.seenTips.length === 0) return save
+  return { ...save, tutorial: { firstBattleDone: false, seenTips: [] } }
+}
+
 export type PlayerStatus = {
   readonly level: number
   readonly maxHp: number

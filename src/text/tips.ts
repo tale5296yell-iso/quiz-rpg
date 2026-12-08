@@ -1,0 +1,32 @@
+// チュートリアルと説明の吹き出し（design.md 4.13、M3 の 2.5）。
+
+import type { SpellId } from '../game/types.ts'
+import { type TextEntry, t } from './entry.ts'
+
+export const TUTORIAL = {
+  /** T1・T4：テーマの一言を兼ねる。4.9 の「傾向として」の言い方 */
+  chooseWeakness: t(
+    'bubble',
+    '<genre>に {弱|よわ}い {敵|てき}が {多|おお}いよ。{選|えら}んで みよう',
+  ),
+  /** T2 */
+  correctAttacks: t('bubble', '{正解|せいかい} すると {攻撃|こうげき}！'),
+  /** T3（「弱点」はここで初めて出る語なので、T1 の「弱い」とつなげる） */
+  weaknessDouble: t(
+    'bubble',
+    '{弱点|じゃくてん}（{弱|よわ}い ジャンル）だと ダメージ 2{倍|ばい}！',
+  ),
+} as const
+
+export const TIPS = {
+  healIntro: t(
+    'bubble',
+    '「いやし」で HPを {回復|かいふく}！ {敵|てき}の {攻撃|こうげき}は {来|こ}ないよ',
+  ),
+} as const
+
+/** 新しい呪文の案内（覚えた後、はじめて使える場面で1回だけ。D26） */
+export const SPELL_HINT: Readonly<Partial<Record<SpellId, TextEntry>>> = {
+  miyaburu: t('bubble', '{弱点|じゃくてん}が {分|わ}からない ときは「みやぶる」'),
+  futatsukeshi: t('bubble', '{分|わ}からない {問題|もんだい}は「ふたつけし」'),
+}

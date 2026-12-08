@@ -1,0 +1,71 @@
+// pnpm check の最後に、ビルド結果（dist）を検査する（M3 の 2.10）。判定は scripts/lib/check-dist.ts。
+// エラーがあれば終了コード1。
+
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
+import { join, relative, resolve } from 'node:path'
+import { checkDist, DEV_MARKERS, type DistFile, FIXTURE_PATH_MARKER } from './lib/check-dist.ts'
+import { isDirectRun } from './lib/cli.ts'
+import { PATHS } from './lib/paths.ts'
+
+const root = resolve(import.meta.dirname, '..')
+const distDir = join(root, 'dist')
+const fixturesDir = join(root, 'tests', 'fixtures', 'content', 'full', 'questions')
+
+function listFiles(dir: string): string[] {
+  return readdirSync(dir).flatMap((name) => {
+    const path = join(dir, name)
+    return statSync(path).isDirectory() ? listFiles(path) : [path]
+  })
+}
+
+/** 問題のファイルの1問目の問題文と選択肢（なければ空） */
+function firstQuestionTexts(dir: string): string[] {
+  if (!existsSync(dir)) return []
+  for (const file of readdirSync(dir)
+    .filter((name) => name.endsWith('.json'))
+    .sort()) {
+    const value: unknown = JSON.parse(readFileSync(join(dir, file), 'utf8'))
+    if (!Array.isArray(value)) continue
+    const first: unknown = value[0]
+    if (typeof first !== 'object' || first === null) continue
+    const texts: string[] = []
+    if ('text' in first && typeof first.text === 'string') texts.push(first.text)
+    if ('correct' in first && typeof first.correct === 'string') texts.push(first.correct)
+    if (texts.length > 0) return texts
+  }
+  return []
+}
+
+function main(): number {
+  const indexPath = join(distDir, 'index.html')
+  if (!existsSync(indexPath)) {
+    console.error('dist/index.html がありません（先に vite build を行う）')
+    return 1
+  }
+  const files: DistFile[] = listFiles(distDir)
+    .filter((path) => /\.(?:js|html)$/.test(path))
+    .map((path) => ({
+      path: relative(distDir, path).replaceAll('\\', '/'),
+      content: readFileSync(path, 'utf8'),
+    }))
+  const fixtureMarkers = firstQuestionTexts(fixturesDir)
+  if (fixtureMarkers.length === 0) {
+    console.error('fixtures の問題が読めません（目印を作れない）')
+    return 1
+  }
+  const report = checkDist({
+    indexHtml: readFileSync(indexPath, 'utf8'),
+    files,
+    fixtureMarkers: [...fixtureMarkers, FIXTURE_PATH_MARKER],
+    devMarkers: DEV_MARKERS,
+    questionSample: firstQuestionTexts(join(root, PATHS.questions))[0] ?? null,
+  })
+  for (const note of report.notes) console.log(`check-dist: ${note}`)
+  for (const error of report.errors) console.error(`check-dist: ✗ ${error}`)
+  if (report.errors.length === 0) console.log('check-dist: 〇 ビルド結果に問題はありません')
+  return report.errors.length === 0 ? 0 : 1
+}
+
+if (isDirectRun(import.meta.url)) {
+  process.exitCode = main()
+}

@@ -1,0 +1,82 @@
+// 画面の文言の検査（M3 の 2.12・D16）。
+
+import { describe, expect, it } from 'vitest'
+import { findBareKanji, parseFurigana } from '../data/furigana.ts'
+import { PLACEHOLDER_SAMPLES, TEXT_CATALOG } from './catalog.ts'
+import { fill, placeholdersOf } from './entry.ts'
+import { countLines, TEXT_LAYOUT } from './layout.ts'
+
+const filled = TEXT_CATALOG.map((item) => ({
+  ...item,
+  text: fill(item.entry.text, PLACEHOLDER_SAMPLES),
+}))
+
+describe('画面の文言', () => {
+  it('差し込みの目印には、すべて見本の値がある', () => {
+    const missing = TEXT_CATALOG.flatMap((item) =>
+      placeholdersOf(item.entry.text)
+        .filter((name) => PLACEHOLDER_SAMPLES[name] === undefined)
+        .map((name) => `${item.key}: <${name}>`),
+    )
+    expect(missing).toEqual([])
+  })
+
+  it('ふりがな記法として正しい', () => {
+    const errors = filled.flatMap((item) => {
+      const result = parseFurigana(item.text)
+      return result.ok ? [] : [`${item.key}: ${result.error.message}`]
+    })
+    expect(errors).toEqual([])
+  })
+
+  it('記法の外に漢字がない（ふりがなの付け忘れ）', () => {
+    const bare = filled.flatMap((item) => {
+      const result = parseFurigana(item.text)
+      if (!result.ok) return []
+      const kanji = findBareKanji(result.segs)
+      return kanji.length === 0 ? [] : [`${item.key}: ${kanji.join('')}`]
+    })
+    expect(bare).toEqual([])
+  })
+
+  it('種類ごとの行数に、どちらの表示モードでも収まる', () => {
+    const over = filled.flatMap((item) => {
+      const { perLine, maxLines } = TEXT_LAYOUT[item.entry.kind]
+      return (['kanji', 'furigana'] as const).flatMap((mode) => {
+        const lines = countLines(item.text, perLine, mode)
+        return lines > maxLines
+          ? [
+              `${item.key}（${item.entry.kind}・${mode}）: ${lines}行 > ${maxLines}行「${item.text}」`,
+            ]
+          : []
+      })
+    })
+    expect(over).toEqual([])
+  })
+
+  it('キーが重複しない', () => {
+    const keys = TEXT_CATALOG.map((item) => item.key)
+    expect(new Set(keys).size).toBe(keys.length)
+  })
+})
+
+describe('countLines（単語単位の折り返し）', () => {
+  it('空白で区切った語を1行に詰める', () => {
+    expect(countLines('あいう えお', 6, 'kanji')).toBe(1)
+    expect(countLines('あいう えおか', 6, 'kanji')).toBe(2)
+  })
+
+  it('1行より長い語は途中で折り返す', () => {
+    expect(countLines('あいうえおかきくけこ', 4, 'kanji')).toBe(3)
+  })
+
+  it('ふりがなモードでは、読みが長いルビの幅を数える', () => {
+    // 話（はなし）：漢字モードは1字、ふりがなモードは 3 × 0.5 = 1.5字
+    expect(countLines('{話|はなし}{話|はなし}{話|はなし}', 4, 'kanji')).toBe(1)
+    expect(countLines('{話|はなし}{話|はなし}{話|はなし}', 4, 'furigana')).toBe(2)
+  })
+
+  it('fill は値のない目印を残す', () => {
+    expect(fill('<a> と <b>', { a: 1 })).toBe('1 と <b>')
+  })
+})

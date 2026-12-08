@@ -1,0 +1,327 @@
+// 戦闘画面に出すものを、保存データから決める純粋関数（design.md 4.3〜4.13、M3 の 2.4・2.5）。
+// 吹き出しは1度に1つ。優先順位：危険時の案内 ＞ いやしの説明 ＞ チュートリアル ＞ 新しい呪文の案内（D25）。
+// 画面が出した説明は、seenTips に画面の ID で記録する（D24）。その判定は visibleTipIds が1か所で行う。
+
+import type {
+  BattleState,
+  GameEvent,
+  GenreOption,
+  RunState,
+  SaveV1,
+} from '../../data/saveSchema.ts'
+import type { Monster, Question } from '../../data/schema.ts'
+import type { GameContext } from '../../game/context.ts'
+import { type ComboHint, comboHint } from '../../game/damage.ts'
+import { isHpDanger, isWeaknessKnown, playerStatus } from '../../game/save.ts'
+import { canCast } from '../../game/spells.ts'
+import type { GenreId, SpellId, Stars } from '../../game/types.ts'
+import { BATTLE } from '../../text/battle.ts'
+import { say, type TextEntry } from '../../text/entry.ts'
+import { GENRE_TEXT } from '../../text/names.ts'
+import { SPELL_HINT, TIPS, TUTORIAL } from '../../text/tips.ts'
+
+/** 画面が seenTips に記録する説明の ID */
+export const UI_TIP = {
+  healIntroShown: 'ui:healIntroShown',
+  /** T3「じゃくてん…2ばい」（弱点にはじめて正解した結果表示で1回だけ。チュートリアル戦に限らない） */
+  weaknessDouble: 'ui:weaknessDouble',
+  spellLearned: (spell: SpellId) => `ui:spell:${spell}`,
+  spellHint: (spell: SpellId) => `ui:spellHint:${spell}`,
+} as const
+
+/** step が出す、いやしの説明のきっかけ（TIP_IDS） */
+const HEAL_INTRO = 'healIntro'
+
+export type BubbleId =
+  | 'danger'
+  | 'dangerNoMp'
+  | 'healIntro'
+  | 'tutorialChooseWeakness'
+  | 'tutorialCorrectAttacks'
+  | 'tutorialWeaknessDouble'
+  | 'spellHintMiyaburu'
+  | 'spellHintFutatsukeshi'
+
+export type Bubble = {
+  readonly id: BubbleId
+  /** ふりがな記法つき */
+  readonly text: string
+  /** 出す場所。出題中は問題文に重ねず、敵の欄に重ねる（2.4） */
+  readonly place: 'message' | 'enemy'
+  /** seenTips に記録する ID（毎回出す案内は null） */
+  readonly tipId: string | null
+}
+
+export type Highlight = 'shortcut' | 'spells' | 'weaknessField' | { readonly genre: GenreId } | null
+
+export type SpellButton = {
+  readonly spell: SpellId
+  readonly castable: boolean
+  /** 押せない理由（押せるなら null） */
+  readonly reason: TextEntry | null
+  readonly mpCost: number
+}
+
+export type GenreButton = {
+  readonly genre: GenreId
+  readonly stars: Stars | null
+  /** 判明している弱点のジャンル */
+  readonly isWeakness: boolean
+}
+
+export type ChoiceButton = {
+  readonly text: string
+  readonly removed: boolean
+  /** 結果表示：正しい選択肢に〇、選んだまちがいに× */
+  readonly mark: 'correct' | 'wrong' | null
+}
+
+export type AttackSummary = {
+  readonly damage: number
+  readonly kind: 'normal' | 'special' | 'super'
+  readonly opening: boolean
+  readonly weakness: boolean
+}
+
+export type BattleView = {
+  readonly monster: Monster
+  readonly battle: BattleState
+  readonly run: RunState
+  readonly weakness: GenreId | null
+  readonly player: {
+    readonly name: string
+    readonly level: number
+    readonly hp: number
+    readonly maxHp: number
+    readonly mp: number
+    readonly maxMp: number
+  }
+  readonly combo: number
+  readonly comboHint: ComboHint
+  readonly danger: boolean
+  readonly genres: readonly GenreButton[]
+  readonly question: Question | null
+  readonly choices: readonly ChoiceButton[]
+  readonly result: {
+    readonly correct: boolean
+    readonly correctChoice: string
+    readonly attack: AttackSummary | null
+  } | null
+  /** 習得した v0.1 の呪文（ショートカットのいやしも含む） */
+  readonly spells: readonly SpellButton[]
+  readonly shortcut: SpellButton | null
+  readonly bubble: Bubble | null
+  readonly highlight: Highlight
+}
+
+function findEvent<T extends GameEvent['type']>(
+  events: readonly GameEvent[],
+  type: T,
+): Extract<GameEvent, { type: T }> | undefined {
+  return events.find((e): e is Extract<GameEvent, { type: T }> => e.type === type)
+}
+
+function spellReason(save: SaveV1, spell: SpellId, ctx: GameContext): TextEntry | null {
+  if (canCast(save, spell, ctx)) return null
+  const run = save.run
+  const battle = run?.battle
+  if (run === null || battle === null || battle === undefined) return BATTLE.reasonNotNow
+  if (battle.phase !== 'selectGenre' && battle.phase !== 'question') return BATTLE.reasonNotNow
+  if (run.mp < ctx.balance.spells[spell].mpCost) return BATTLE.reasonMp
+  if (spell === 'iyashi') return BATTLE.reasonHpFull
+  if (spell === 'miyaburu') return BATTLE.reasonKnown
+  if (spell === 'futatsukeshi') {
+    if (battle.phase === 'selectGenre') return BATTLE.reasonQuestionOnly
+    if ((battle.current?.removed.length ?? 0) > 0) return BATTLE.reasonUsed
+  }
+  return BATTLE.reasonNotNow
+}
+
+function bubble(id: BubbleId, text: string, place: Bubble['place'], tipId: string | null): Bubble {
+  return { id, text, place, tipId }
+}
+
+/** 吹き出しと、光らせるもの（優先順位どおりに1つだけ） */
+function bubbleOf(
+  save: SaveV1,
+  run: RunState,
+  battle: BattleState,
+  monster: Monster,
+  ctx: GameContext,
+): { bubble: Bubble | null; highlight: Highlight } {
+  const seen = save.tutorial.seenTips
+  const { spells } = playerStatus(save, ctx.balance)
+  const place: Bubble['place'] = battle.phase === 'selectGenre' ? 'message' : 'enemy'
+
+  // 1. 危険時の案内（毎回）
+  if (isHpDanger(save, ctx)) {
+    const canHeal = spells.includes('iyashi') && run.mp >= ctx.balance.spells.iyashi.mpCost
+    return canHeal
+      ? { bubble: bubble('danger', say(BATTLE.danger), place, null), highlight: 'shortcut' }
+      : { bubble: bubble('dangerNoMp', say(BATTLE.dangerNoMp), place, null), highlight: null }
+  }
+
+  // 2. いやしの説明（step が healIntro を出した後の、次のジャンル選択。D3）
+  if (
+    battle.phase === 'selectGenre' &&
+    seen.includes(HEAL_INTRO) &&
+    !seen.includes(UI_TIP.healIntroShown) &&
+    canCast(save, 'iyashi', ctx)
+  ) {
+    return {
+      bubble: bubble('healIntro', say(TIPS.healIntro), place, UI_TIP.healIntroShown),
+      highlight: 'shortcut',
+    }
+  }
+
+  // 3. チュートリアル（T1〜T4。D25）
+  if (battle.isTutorial) {
+    const weakness = monster.weakness
+    if (battle.phase === 'selectGenre' && !battle.weaknessHit) {
+      if (battle.genreOptions.some((o) => o.genre === weakness)) {
+        const text = say(TUTORIAL.chooseWeakness, { genre: say(GENRE_TEXT[weakness].name) })
+        return {
+          bubble: bubble('tutorialChooseWeakness', text, place, null),
+          highlight: { genre: weakness },
+        }
+      }
+    }
+    if (battle.phase === 'question' && battle.questionCount === 1) {
+      return {
+        bubble: bubble('tutorialCorrectAttacks', say(TUTORIAL.correctAttacks), place, null),
+        highlight: null,
+      }
+    }
+  }
+
+  // T3：弱点にはじめて正解した結果表示（1回だけ。チュートリアル戦で弱点に当てなかった子にも出す）
+  if (
+    battle.phase === 'result' &&
+    findEvent(save.events, 'playerAttack')?.weakness === true &&
+    !seen.includes(UI_TIP.weaknessDouble)
+  ) {
+    return {
+      bubble: bubble(
+        'tutorialWeaknessDouble',
+        say(TUTORIAL.weaknessDouble),
+        'enemy',
+        UI_TIP.weaknessDouble,
+      ),
+      highlight: 'weaknessField',
+    }
+  }
+
+  // 4. 新しい呪文の案内（D26）
+  for (const spell of ['miyaburu', 'futatsukeshi'] as const) {
+    const hint = SPELL_HINT[spell]
+    const tipId = UI_TIP.spellHint(spell)
+    if (hint === undefined || seen.includes(tipId) || !canCast(save, spell, ctx)) continue
+    const when = spell === 'miyaburu' ? 'selectGenre' : 'question'
+    if (battle.phase !== when) continue
+    const id: BubbleId = spell === 'miyaburu' ? 'spellHintMiyaburu' : 'spellHintFutatsukeshi'
+    return { bubble: bubble(id, say(hint), place, tipId), highlight: 'spells' }
+  }
+  return { bubble: null, highlight: null }
+}
+
+function genreButtons(options: readonly GenreOption[], weakness: GenreId | null): GenreButton[] {
+  return options.map((o) => ({
+    genre: o.genre,
+    stars: o.stars ?? null,
+    isWeakness: weakness !== null && o.genre === weakness,
+  }))
+}
+
+/** 戦闘画面の見え方。戦闘中でなければ null */
+export function battleView(save: SaveV1, ctx: GameContext): BattleView | null {
+  const run = save.run
+  const battle = run?.battle
+  if (run === null || battle === null || battle === undefined) return null
+  const monster = ctx.index.monsterById.get(battle.monsterId)
+  if (monster === undefined) return null
+  const status = playerStatus(save, ctx.balance)
+  const weakness = isWeaknessKnown(save, monster.id) ? monster.weakness : null
+  const current = battle.current
+  const answered = current?.answered ?? null
+  const choices: ChoiceButton[] =
+    current === null
+      ? []
+      : current.choiceOrder.map((text) => ({
+          text,
+          removed: current.removed.includes(text),
+          mark:
+            answered === null
+              ? null
+              : text === current.question.correct
+                ? 'correct'
+                : text === answered
+                  ? 'wrong'
+                  : null,
+        }))
+  const attack = findEvent(save.events, 'playerAttack')
+  const spellButtons: SpellButton[] = status.spells.map((spell) => ({
+    spell,
+    castable: canCast(save, spell, ctx),
+    reason: spellReason(save, spell, ctx),
+    mpCost: ctx.balance.spells[spell].mpCost,
+  }))
+  const { bubble: shown, highlight } = bubbleOf(save, run, battle, monster, ctx)
+  return {
+    monster,
+    battle,
+    run,
+    weakness,
+    player: {
+      name: save.profile.name,
+      level: status.level,
+      hp: run.hp,
+      maxHp: status.maxHp,
+      mp: run.mp,
+      maxMp: status.maxMp,
+    },
+    combo: run.combo,
+    comboHint: comboHint(run.combo, battle.openingSpecialPending, ctx.balance),
+    danger: isHpDanger(save, ctx),
+    genres: battle.phase === 'selectGenre' ? genreButtons(battle.genreOptions, weakness) : [],
+    question: current?.question ?? null,
+    choices,
+    result:
+      battle.phase === 'result' && current !== null && answered !== null
+        ? {
+            correct: answered === current.question.correct,
+            correctChoice: current.question.correct,
+            attack:
+              attack === undefined
+                ? null
+                : {
+                    damage: attack.damage,
+                    kind: attack.kind,
+                    opening: attack.opening,
+                    weakness: attack.weakness,
+                  },
+          }
+        : null,
+    spells: spellButtons,
+    shortcut: spellButtons.find((s) => s.spell === 'iyashi') ?? null,
+    bubble: shown,
+    highlight,
+  }
+}
+
+/**
+ * 今の画面に出ている、seenTips に記録する説明の ID（D24）。画面と reducer の両方がこれを使う。
+ * 戦闘中は吹き出し、勝利・敗北の画面では覚えた呪文の説明。
+ */
+export function visibleTipIds(save: SaveV1, ctx: GameContext): string[] {
+  const battle = save.run?.battle
+  if (battle === null || battle === undefined) return []
+  if (battle.phase === 'won' || battle.phase === 'lost') {
+    return save.events
+      .filter((e): e is Extract<GameEvent, { type: 'spellLearned' }> => e.type === 'spellLearned')
+      .map((e) => UI_TIP.spellLearned(e.spell))
+      .filter((id) => !save.tutorial.seenTips.includes(id))
+  }
+  const view = battleView(save, ctx)
+  const tipId = view?.bubble?.tipId ?? null
+  return tipId === null ? [] : [tipId]
+}

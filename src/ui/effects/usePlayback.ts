@@ -1,0 +1,119 @@
+// 演出の再生をタイマーで動かすフック（M3 の 2.6・D10・D23）。App.tsx で1回だけ使う。
+// 再生中かどうかは描画の中で決める（state.playedKey と今の key）。フックは「何番目の cue か」とタイマーだけを持つ。
+// 遷移の決まり（タップで次の cue へ、最低時間）は playback.ts の純粋関数にある。
+
+import {
+  type Dispatch,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
+import type { GameContext } from '../../game/context.ts'
+import {
+  type AppAction,
+  type AppState,
+  currentSave,
+  isPlaying,
+  playKey,
+} from '../state/appState.ts'
+import { advancePlayback, cueDuration, type PlaybackState, startPlayback } from './playback.ts'
+import { buildTimeline, type Cue, cueAt } from './timeline.ts'
+
+export type Playback = {
+  /** 再生中か（cue が残っている） */
+  readonly playing: boolean
+  readonly cue: Cue | null
+  readonly cueIndex: number
+  /** 画面をタップした（次の cue へ進める。飛ばせないときは何もしない） */
+  readonly tap: () => void
+}
+
+const REDUCED_QUERY = '(prefers-reduced-motion: reduce)'
+
+function useReducedMotion(): boolean {
+  const [reduced, setReduced] = useState(() => window.matchMedia(REDUCED_QUERY).matches)
+  useEffect(() => {
+    const media = window.matchMedia(REDUCED_QUERY)
+    const onChange = () => setReduced(media.matches)
+    media.addEventListener('change', onChange)
+    return () => media.removeEventListener('change', onChange)
+  }, [])
+  return reduced
+}
+
+export function usePlayback(
+  state: AppState,
+  dispatch: Dispatch<AppAction>,
+  ctx: GameContext | null,
+): Playback {
+  const reduced = useReducedMotion()
+  const save = currentSave(state)
+  const key = save === null ? null : playKey(save)
+  const wanted = isPlaying(state)
+  const transition = state.transition
+
+  // 再生する cue（直前の save と今の save から作る）
+  const cues = useMemo<readonly Cue[]>(() => {
+    if (!wanted || save === null || ctx === null || transition === null || transition.key !== key)
+      return []
+    return buildTimeline(transition.from, save, ctx)
+  }, [wanted, save, ctx, transition, key])
+
+  const [pb, setPb] = useState<PlaybackState | null>(null)
+  // 描画の中で、今の key の再生かを確かめる（effect で始める前の一瞬も、0番目の cue を出す。D23）
+  const current: PlaybackState | null =
+    !wanted || key === null || cues.length === 0 ? null : pb !== null && pb.key === key ? pb : null
+  const index = current?.index ?? 0
+  const cue = wanted && key !== null ? cueAt(cues, index) : null
+  const playing = cue !== null
+
+  // 再生を始める・終える
+  useEffect(() => {
+    if (!wanted || key === null) return
+    if (cues.length === 0) {
+      // cue がない（再開など）なら、すぐに再生済みにする
+      dispatch({ type: 'playbackDone', key })
+      return
+    }
+    if (pb === null || pb.key !== key) {
+      setPb(startPlayback(key, performance.now()))
+      return
+    }
+    if (pb.index >= cues.length) dispatch({ type: 'playbackDone', key })
+  }, [wanted, key, cues, pb, dispatch])
+
+  // 時間が来たら、次の cue へ
+  useEffect(() => {
+    if (current === null || cue === null) return
+    const elapsed = performance.now() - current.cueStartedAt
+    const wait = Math.max(0, cueDuration(cue.kind, reduced) - elapsed)
+    const timer = window.setTimeout(() => {
+      setPb((s) =>
+        s === null || s.key !== current.key
+          ? s
+          : advancePlayback(s, cues, { type: 'tick', now: performance.now() }).state,
+      )
+    }, wait)
+    return () => window.clearTimeout(timer)
+  }, [current, cue, cues, reduced])
+
+  // タップは最新の状態で判定する
+  const latest = useRef({ current, cues })
+  useLayoutEffect(() => {
+    latest.current = { current, cues }
+  })
+  const tap = useCallback(() => {
+    const { current: s, cues: list } = latest.current
+    if (s === null) return
+    const result = advancePlayback(s, list, { type: 'tap', now: performance.now() })
+    if (result.state === s) return
+    setPb(result.state)
+    if (result.skipped !== null)
+      dispatch({ type: 'cueSkipped', cue: result.skipped, now: Date.now() })
+  }, [dispatch])
+
+  return { playing, cue, cueIndex: index, tap }
+}

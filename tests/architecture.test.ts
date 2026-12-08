@@ -159,6 +159,71 @@ describe('コンテンツの読み込み口', () => {
   })
 })
 
+// ── 画面（M3 の 2.11） ──
+
+const uiDir = join(srcDir, 'ui')
+const devDir = join(srcDir, 'dev')
+const textDir = join(srcDir, 'text')
+const appFile = join(srcDir, 'App.tsx')
+
+/** 純粋であるべき画面のロジック（時刻・乱数・ID・保存・React に依存しない） */
+const PURE_UI_FILES = [
+  ...listFiles(join(uiDir, 'state')),
+  ...listFiles(join(uiDir, 'view')),
+  join(uiDir, 'effects', 'timeline.ts'),
+  join(uiDir, 'effects', 'playback.ts'),
+  join(uiDir, 'playtest', 'log.ts'),
+  join(devDir, 'debugOps.ts'),
+  join(devDir, 'devParams.ts'),
+].filter(isSource)
+
+const PURE_UI_FORBIDDEN = FORBIDDEN.filter(({ reason }) => !reason.startsWith('src/db・src/ui'))
+
+/** src/dev を指す import（静的・動的） */
+const DEV_IMPORT = importOf(String.raw`(?:@\/|(?:\.\.?\/)+)dev\/[^'"]*['"]`)
+const DEV_STATIC_IMPORT = /\b(?:import|export)\b[^;()]*?\bfrom\s*['"](?:@\/|(?:\.\.?\/)+)dev\//
+const REACT_IMPORT = importOf(String.raw`react(?:-dom)?(?:\/[^'"]*)?['"]`)
+
+describe('画面のルール', () => {
+  it('純粋な画面のロジックは、時刻・乱数・ID・保存・React に依存しない', () => {
+    const violations = PURE_UI_FILES.flatMap((file) => {
+      const code = codeOf(file)
+      return PURE_UI_FORBIDDEN.filter(({ pattern }) => pattern.test(code)).map(
+        ({ reason }) => `${relative(srcDir, file)}: ${reason}`,
+      )
+    })
+    expect(violations).toEqual([])
+  })
+
+  it('src/dev の外から src/dev を import するのは、App.tsx の動的 import だけ', () => {
+    const users = srcSources
+      .filter((file) => !file.startsWith(devDir))
+      .filter((file) => {
+        const code = codeOf(file)
+        if (!DEV_IMPORT.test(code)) return false
+        return file !== appFile || DEV_STATIC_IMPORT.test(code)
+      })
+      .map((file) => relative(srcDir, file))
+    expect(users).toEqual([])
+  })
+
+  it('src/text は React を import しない', () => {
+    const users = listFiles(textDir)
+      .filter(isSource)
+      .filter((file) => REACT_IMPORT.test(codeOf(file)))
+      .map((file) => relative(srcDir, file))
+    expect(users).toEqual([])
+  })
+
+  it('src/dev の import を見つけられる（静的 import は App.tsx でも違反）', () => {
+    expect(DEV_IMPORT.test("const m = await import('./dev/devParams.ts')")).toBe(true)
+    expect(DEV_IMPORT.test("import { x } from '../../dev/debugOps.ts'")).toBe(true)
+    expect(DEV_STATIC_IMPORT.test("import { x } from './dev/debugOps.ts'")).toBe(true)
+    expect(DEV_STATIC_IMPORT.test("const m = await import('./dev/devParams.ts')")).toBe(false)
+    expect(DEV_IMPORT.test("import { x } from './device/ids.ts'")).toBe(false)
+  })
+})
+
 describe('検査そのもの', () => {
   it('違反を見つけられる', () => {
     const cases = [

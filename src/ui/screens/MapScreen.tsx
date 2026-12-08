@@ -1,0 +1,104 @@
+// 冒険マップ（design.md 6.1・4.11・4.14・4.15）：エリア一覧、記録、つづきから、せってい。
+
+import { unlockedAreaIds } from '../../game/progression.ts'
+import { playerStatus } from '../../game/save.ts'
+import { say } from '../../text/entry.ts'
+import { COMMON, MAP } from '../../text/screens.ts'
+import { Button } from '../components/Button.tsx'
+import { Ruby } from '../components/Ruby.tsx'
+import { enterArea, type PlayProps } from './shared.ts'
+
+export function MapScreen({ save, ctx, dispatch, guard, fixedSeed }: PlayProps) {
+  const mode = save.profile.display
+  const areas = [...ctx.content.areas].sort((a, b) => a.order - b.order)
+  const unlocked = unlockedAreaIds(ctx.content.areas, save.progress.clearedAreaIds)
+  const run = save.run
+  return (
+    <main className="mx-auto flex min-h-dvh w-full max-w-[480px] flex-col gap-4 p-4">
+      <header className="flex items-center justify-between">
+        <h1 className="text-ui text-2xl font-bold">
+          <Ruby text={say(MAP.heading)} mode={mode} />
+        </h1>
+        <Button
+          variant="secondary"
+          className="text-base"
+          onClick={guard(() => dispatch({ type: 'settings', open: true }))}
+        >
+          <Ruby text={say(COMMON.settings)} mode={mode} />
+        </Button>
+      </header>
+      <p className="flex items-baseline gap-3 text-lg font-bold">
+        <span>{save.profile.name}</span>
+        <Ruby
+          text={say(COMMON.level, { level: playerStatus(save, ctx.balance).level })}
+          mode={mode}
+        />
+      </p>
+      {areas.map((area) => {
+        const open = unlocked.includes(area.id)
+        const record = save.records[area.id]
+        const inThisArea = run !== null && run.areaId === area.id
+        return (
+          <section
+            key={area.id}
+            className="flex flex-col gap-3 rounded-3xl border-2 border-stone-300 bg-white p-4"
+          >
+            <h2 className="text-ui text-xl font-bold">
+              <Ruby text={area.name} mode={mode} />
+            </h2>
+            {record !== undefined ? (
+              <ul className="text-ui grid grid-cols-2 gap-1 text-sm">
+                <li>
+                  <Ruby text={say(MAP.clears, { n: record.clears })} mode={mode} />
+                </li>
+                <li>
+                  <Ruby text={say(MAP.bestCombo, { n: record.bestCombo })} mode={mode} />
+                </li>
+                {record.fewestQuestions !== null ? (
+                  <li>
+                    <Ruby text={say(MAP.fewest, { n: record.fewestQuestions })} mode={mode} />
+                  </li>
+                ) : null}
+                {record.noDamageClear ? (
+                  <li>
+                    <Ruby text={say(MAP.noDamage)} mode={mode} />
+                  </li>
+                ) : null}
+              </ul>
+            ) : null}
+            {inThisArea ? (
+              <Button
+                onClick={guard(() =>
+                  dispatch({ type: 'navigate', route: 'play', now: Date.now() }),
+                )}
+              >
+                <Ruby text={say(MAP.continue)} mode={mode} />
+              </Button>
+            ) : (
+              <Button
+                disabled={!open || run !== null}
+                onClick={guard(() => enterArea(dispatch, save, area.id, fixedSeed))}
+              >
+                <Ruby text={say(MAP.enter)} mode={mode} />
+              </Button>
+            )}
+          </section>
+        )
+      })}
+      <section className="flex flex-col gap-1 rounded-3xl border-2 border-dashed border-stone-300 p-4 text-stone-500">
+        <h2 className="text-ui font-bold">
+          <Ruby text={say(MAP.nextArea)} mode={mode} />
+        </h2>
+        <p className="text-ui">
+          <Ruby text={say(MAP.comingSoon)} mode={mode} />
+        </p>
+      </section>
+      <Button
+        variant="quiet"
+        onClick={guard(() => dispatch({ type: 'navigate', route: 'title', now: Date.now() }))}
+      >
+        <Ruby text={say(MAP.changePlayer)} mode={mode} />
+      </Button>
+    </main>
+  )
+}

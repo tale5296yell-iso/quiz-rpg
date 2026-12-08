@@ -1,0 +1,302 @@
+// プレイテストの記録と集計（M3 の 2.9・C3・C12）
+
+import { describe, expect, it } from 'vitest'
+import { fixtureContent } from '../../../tests/fixtures/content.ts'
+import type { SaveV1 } from '../../data/saveSchema.ts'
+import { BALANCE } from '../../game/balance.ts'
+import type { ActionBody } from '../../game/run.ts'
+import { DEFAULT_DEVICE } from '../device/deviceSettings.ts'
+import { appReducer, initialState } from '../state/appReducer.ts'
+import { type AppState, currentSave, playKey, type Via } from '../state/appState.ts'
+import { emptyLog, type LogEntry, type PlayerLog, summarizeLog } from './log.ts'
+
+let clock = 0
+
+function saveOf(state: AppState): SaveV1 {
+  const save = currentSave(state)
+  if (save === null) throw new Error('プレイヤーがいません')
+  return save
+}
+
+function game(state: AppState, bodies: ActionBody[], via: Via = 'button', seconds = 1): AppState {
+  clock += seconds * 1000
+  const next = appReducer(state, {
+    type: 'game',
+    seq: saveOf(state).eventSeq,
+    bodies,
+    via,
+    now: clock,
+  })
+  return appReducer(next, { type: 'playbackDone', key: playKey(saveOf(next)) })
+}
+
+function start(): AppState {
+  clock = 0
+  const loaded = appReducer(initialState(DEFAULT_DEVICE, emptyLog()), {
+    type: 'contentLoaded',
+    content: fixtureContent('full'),
+    balance: BALANCE,
+  })
+  const created = appReducer(loaded, {
+    type: 'createPlayer',
+    id: 'p1',
+    now: 0,
+    name: 'たろう',
+    difficulty: 'relaxed',
+    display: 'furigana',
+  })
+  return game(created, [{ type: 'startArea', areaId: 'forest', seed: 3 }])
+}
+
+function playerLog(state: AppState): PlayerLog {
+  const log = state.playtestLog.players.p1
+  if (log === undefined) throw new Error('記録がありません')
+  return log
+}
+
+function entries<T extends LogEntry['type']>(state: AppState, type: T) {
+  return playerLog(state).entries.filter(
+    (e): e is Extract<LogEntry, { type: T }> => e.type === type,
+  )
+}
+
+function battle(state: AppState) {
+  const b = saveOf(state).run?.battle
+  if (b === null || b === undefined) throw new Error('戦闘中ではありません')
+  return b
+}
+
+describe('プレイテストの記録', () => {
+  it('ジャンル選択・出題・回答（秒数）を記録する', () => {
+    let s = start()
+    s = game(s, [{ type: 'chooseGenre', genre: 'ikimono' }])
+    const current = battle(s).current
+    if (current === null) throw new Error('出題中ではありません')
+    const wrong = current.choiceOrder.find((c) => c !== current.question.correct) ?? ''
+    s = game(s, [{ type: 'answer', choice: wrong }], 'button', 25)
+    expect(entries(s, 'genre')[0]).toMatchObject({
+      genre: 'ikimono',
+      battle: 'tutorial',
+      isWeakness: true,
+    })
+    expect(entries(s, 'answer')[0]).toMatchObject({
+      questionId: current.question.id,
+      correct: false,
+      seconds: 25,
+    })
+    const summary = summarizeLog(playerLog(s), () => 'T')
+    expect(summary).toContain(`不正解だった問題：${current.question.id} ★1 ikimono 25秒`)
+    expect(summary).toContain(`20秒以上かかった問題：${current.question.id}`)
+    expect(summary).toContain('1問目に弱点を選んだ：はい')
+  })
+
+  it('呪文：ショートカットかメニューか、危険時の案内が出ていたか', () => {
+    let s = start()
+    s = game(s, [{ type: 'chooseGenre', genre: 'ikimono' }])
+    const hurt = appReducer(s, {
+      type: 'debug',
+      apply: (save) => ({ ...save, run: save.run === null ? null : { ...save.run, hp: 1 } }),
+    })
+    s = game(hurt, [{ type: 'castSpell', spell: 'iyashi' }], 'shortcut')
+    expect(entries(s, 'spell')[0]).toMatchObject({
+      spell: 'iyashi',
+      via: 'shortcut',
+      danger: true,
+      phase: 'question',
+      battle: 'tutorial',
+    })
+    expect(summarizeLog(playerLog(s), () => 'T')).toContain(
+      'いやし：1回（ショートカット 1・メニュー 0）、危険時に唱えた 1回',
+    )
+  })
+
+  it('無効な操作は記録しない', () => {
+    const s = start()
+    const invalid = appReducer(s, {
+      type: 'game',
+      seq: saveOf(s).eventSeq - 1,
+      bodies: [{ type: 'chooseGenre', genre: 'ikimono' }],
+      via: 'button',
+      now: 99,
+    })
+    expect(invalid).toBe(s)
+  })
+
+  it('じゅもんメニューを開いて、唱えずに閉じた回数', () => {
+    let s = start()
+    s = appReducer(s, { type: 'spellMenu', open: true, now: 1 })
+    s = appReducer(s, { type: 'spellMenu', open: false, now: 2 })
+    expect(entries(s, 'spellMenuClosed')).toHaveLength(1)
+  })
+
+  it('演出を飛ばした cue を記録する', () => {
+    const s = appReducer(start(), { type: 'cueSkipped', cue: 'attack', now: 5 })
+    expect(entries(s, 'skip')[0]).toMatchObject({ cue: 'attack' })
+  })
+
+  it('記録ごとに★の先出しの状態を持つ', () => {
+    const on = appReducer(start(), {
+      type: 'setDevice',
+      device: { ...DEFAULT_DEVICE, starPreview: true },
+    })
+    const s = game(on, [
+      { type: 'chooseGenre', genre: battle(on).genreOptions[0]?.genre ?? 'ikimono' },
+    ])
+    expect(entries(s, 'genre')[0]?.starPreview).toBe(true)
+  })
+
+  it('記録はプレイヤーの名前・作った時刻とともに持つ', () => {
+    const log = playerLog(start())
+    expect(log).toMatchObject({ id: 'p1', name: 'たろう', createdAt: 0 })
+    expect(log.last?.screen).toBe('selectGenre')
+    expect(entries(start(), 'areaStart')).toHaveLength(1)
+  })
+})
+
+// ── 集計の中心の数字（エンジニアのレビューの推奨3。C10・C12） ──
+
+/** プレイヤーを作り、save を整えてからエリアに入る */
+function startWith(apply: (save: SaveV1) => SaveV1): AppState {
+  clock = 0
+  const loaded = appReducer(initialState(DEFAULT_DEVICE, emptyLog()), {
+    type: 'contentLoaded',
+    content: fixtureContent('full'),
+    balance: BALANCE,
+  })
+  const created = appReducer(loaded, {
+    type: 'createPlayer',
+    id: 'p1',
+    now: 0,
+    name: 'たろう',
+    difficulty: 'relaxed',
+    display: 'furigana',
+  })
+  const prepared = appReducer(created, { type: 'debug', apply })
+  return game(prepared, [{ type: 'startArea', areaId: 'forest', seed: 3 }])
+}
+
+/** Lv3（みやぶる・ふたつけしを覚えている）で、チュートリアルを終えたプレイヤー */
+function level3(save: SaveV1): SaveV1 {
+  return {
+    ...save,
+    progress: { ...save.progress, exp: BALANCE.expTable[2] ?? 0 },
+    tutorial: { ...save.tutorial, firstBattleDone: true },
+  }
+}
+
+function debug(state: AppState, apply: (save: SaveV1) => SaveV1): AppState {
+  return appReducer(state, { type: 'debug', apply })
+}
+
+function withHp(hp: number) {
+  return (save: SaveV1): SaveV1 => ({
+    ...save,
+    run: save.run === null ? null : { ...save.run, hp },
+  })
+}
+
+function withEnemyHp(hp: number) {
+  return (save: SaveV1): SaveV1 => {
+    const run = save.run
+    const b = run?.battle
+    if (run === null || b === null || b === undefined) return save
+    return { ...save, run: { ...run, battle: { ...b, enemyHp: hp } } }
+  }
+}
+
+function answerBy(state: AppState, correct: boolean): AppState {
+  const current = battle(state).current
+  if (current === null) throw new Error('出題中ではありません')
+  const choice = correct
+    ? current.question.correct
+    : (current.choiceOrder.find((c) => c !== current.question.correct) ?? '')
+  return game(state, [{ type: 'answer', choice }])
+}
+
+describe('プレイテストの記録：集計の中心の数字', () => {
+  it('呪文の機会：みやぶるは戦闘の始まり、ふたつけしは出題ごとに数える', () => {
+    let s = startWith(level3)
+    expect(entries(s, 'opportunity').map((e) => e.spell)).toEqual(['miyaburu'])
+    s = game(s, [{ type: 'chooseGenre', genre: battle(s).genreOptions[0]?.genre ?? 'ikimono' }])
+    expect(entries(s, 'opportunity').map((e) => e.spell)).toEqual(['miyaburu', 'futatsukeshi'])
+    expect(summarizeLog(playerLog(s), () => 'T')).toContain('みやぶる：0回 / 機会 1')
+  })
+
+  it('危険時の案内：危ない HP でジャンル選択に入ったターンを数える', () => {
+    let s = start()
+    s = game(s, [{ type: 'chooseGenre', genre: 'ikimono' }])
+    s = answerBy(s, false)
+    s = debug(s, withHp(1))
+    s = game(s, [{ type: 'next' }])
+    expect(entries(s, 'danger')).toEqual([expect.objectContaining({ mpEnough: true })])
+  })
+
+  it('敗北の後の選択と、そのときのおすすめ・のんびりの提案の有無', () => {
+    let s = start()
+    s = game(s, [{ type: 'chooseGenre', genre: 'ikimono' }])
+    s = debug(s, withHp(1))
+    s = answerBy(s, false)
+    s = game(s, [{ type: 'next' }])
+    expect(battle(s).phase).toBe('lost')
+    s = game(s, [{ type: 'restartArea' }])
+    expect(entries(s, 'loss')).toEqual([
+      expect.objectContaining({
+        isBoss: false,
+        choice: 'restartArea',
+        recommendRetry: false,
+        suggestRelaxed: false,
+      }),
+    ])
+  })
+
+  it('エリアのクリアと、クリア後の選択（もういちど）', () => {
+    let s = start()
+    const stageCount = fixtureContent('full').areas[0]?.stageCount ?? 0
+    s = debug(s, (save) =>
+      save.run === null
+        ? save
+        : { ...save, run: { ...save.run, defeatedCount: stageCount, battle: null } },
+    )
+    s = game(s, [{ type: 'advance' }])
+    expect(battle(s).isBoss).toBe(true)
+    s = game(s, [{ type: 'chooseGenre', genre: battle(s).genreOptions[0]?.genre ?? 'ikimono' }])
+    s = debug(s, withEnemyHp(1))
+    s = answerBy(s, true)
+    s = game(s, [{ type: 'next' }])
+    expect(battle(s).phase).toBe('won')
+    expect(entries(s, 'areaClear')).toEqual([expect.objectContaining({ areaId: 'forest' })])
+    s = game(s, [{ type: 'next' }])
+    expect(s.route).toBe('afterClear')
+    s = game(s, [{ type: 'startArea', areaId: 'forest', seed: 4 }])
+    expect(entries(s, 'afterClear')).toEqual([expect.objectContaining({ choice: 'again' })])
+  })
+})
+
+describe('説明の記録（D24・D26）', () => {
+  it('呪文を覚えた勝利の画面で次の操作をすると、覚えた呪文の説明を見たことにする', () => {
+    let s = startWith((save) => ({
+      ...save,
+      progress: { ...save.progress, exp: (BALANCE.expTable[1] ?? 1) - 1 },
+    }))
+    s = game(s, [{ type: 'chooseGenre', genre: 'ikimono' }])
+    s = debug(s, withEnemyHp(1))
+    s = answerBy(s, true)
+    s = game(s, [{ type: 'next' }])
+    expect(battle(s).phase).toBe('won')
+    expect(saveOf(s).events.some((e) => e.type === 'spellLearned')).toBe(true)
+    s = game(s, [{ type: 'next' }])
+    expect(saveOf(s).tutorial.seenTips).toContain('ui:spell:miyaburu')
+  })
+
+  it('新しい呪文の案内（みやぶる・ふたつけし）は1回だけで、出た場面で操作すると記録する', () => {
+    let s = startWith(level3)
+    s = game(s, [{ type: 'chooseGenre', genre: battle(s).genreOptions[0]?.genre ?? 'ikimono' }])
+    expect(saveOf(s).tutorial.seenTips).toContain('ui:spellHint:miyaburu')
+    s = answerBy(s, true)
+    expect(saveOf(s).tutorial.seenTips).toContain('ui:spellHint:futatsukeshi')
+    const hints = entries(s, 'tip').map((e) => e.tip)
+    expect(hints).toEqual(
+      expect.arrayContaining(['ui:spellHint:miyaburu', 'ui:spellHint:futatsukeshi']),
+    )
+  })
+})

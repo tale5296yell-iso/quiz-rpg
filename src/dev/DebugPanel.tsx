@@ -1,0 +1,87 @@
+// 開発用パネル（?debug。開発ビルドだけ。M3 の 2.10・D12・D21）。
+// App.tsx から動的 import する。文言は子どもに見せないので、ここに直接書く（src/text の検査の対象外）。
+
+import { type Dispatch, useState } from 'react'
+import { summarizeLog } from '../ui/playtest/log.ts'
+import { formatLogTime } from '../ui/playtest/storage.ts'
+import type { AppAction, AppState } from '../ui/state/appState.ts'
+import { currentSave, readyCtx } from '../ui/state/appState.ts'
+import { addExp, setEnemyHp, setPlayerHp, skipToBoss } from './debugOps.ts'
+
+const EXP_STEP = 10
+
+export type DebugPanelProps = {
+  readonly state: AppState
+  readonly dispatch: Dispatch<AppAction>
+}
+
+export default function DebugPanel({ state, dispatch }: DebugPanelProps) {
+  const [open, setOpen] = useState(false)
+  const save = currentSave(state)
+  const ctx = readyCtx(state)
+  const area =
+    save?.run === null || save === null || ctx === null
+      ? undefined
+      : ctx.index.areaById.get(save.run.areaId)
+  const log = save === null ? undefined : state.playtestLog.players[save.id]
+  const button =
+    'min-h-10 rounded border border-stone-400 bg-white px-2 text-xs disabled:opacity-40'
+  return (
+    <div className="fixed right-1 bottom-1 z-50 max-w-[320px] text-xs">
+      <button type="button" className={button} onClick={() => setOpen(!open)}>
+        debug {open ? '▼' : '▲'}
+      </button>
+      {open ? (
+        <div className="mt-1 flex max-h-[70dvh] flex-col gap-2 overflow-auto rounded border border-stone-400 bg-stone-50/95 p-2">
+          <div className="grid grid-cols-2 gap-1">
+            <button
+              type="button"
+              className={button}
+              disabled={save?.run == null}
+              onClick={() => dispatch({ type: 'debug', apply: (s) => setPlayerHp(s, 1) })}
+            >
+              じぶんの HP を 1
+            </button>
+            <button
+              type="button"
+              className={button}
+              disabled={save?.run?.battle == null}
+              onClick={() => dispatch({ type: 'debug', apply: (s) => setEnemyHp(s, 1) })}
+            >
+              てきの HP を 1
+            </button>
+            <button
+              type="button"
+              className={button}
+              disabled={save === null}
+              onClick={() => dispatch({ type: 'debug', apply: (s) => addExp(s, EXP_STEP) })}
+            >
+              けいけんち +{EXP_STEP}
+            </button>
+            <button
+              type="button"
+              className={button}
+              disabled={area === undefined}
+              onClick={() => {
+                if (area !== undefined)
+                  dispatch({ type: 'debug', apply: (s) => skipToBoss(s, area.stageCount) })
+              }}
+            >
+              ボスの まえへ
+            </button>
+          </div>
+          <details>
+            <summary>直前のイベント（eventSeq {save?.eventSeq ?? '-'}）</summary>
+            <pre className="whitespace-pre-wrap">{JSON.stringify(save?.events ?? [], null, 1)}</pre>
+          </details>
+          <details>
+            <summary>プレイテストの記録</summary>
+            <pre className="whitespace-pre-wrap">
+              {log === undefined ? '（なし）' : summarizeLog(log, formatLogTime)}
+            </pre>
+          </details>
+        </div>
+      ) : null}
+    </div>
+  )
+}

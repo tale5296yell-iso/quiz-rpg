@@ -1,0 +1,507 @@
+// 戦闘画面（design.md 6.2・3.2・4.3〜4.13、M3 の 2.4〜2.6）。
+// 見え方は battleView（純粋関数）が決める。演出の再生中は、cue の値（敵の HP・主人公の HP・MP）とメッセージを出す。
+
+import { toPlainText } from '../../data/furigana.ts'
+import { comboHint } from '../../game/damage.ts'
+import { type GenreId, type SpellId, STARS, type Stars } from '../../game/types.ts'
+import { BATTLE } from '../../text/battle.ts'
+import { say } from '../../text/entry.ts'
+import { GENRE_TEXT, SPELL_TEXT } from '../../text/names.ts'
+import { COMMON } from '../../text/screens.ts'
+import { Bubble } from '../components/Bubble.tsx'
+import { Button } from '../components/Button.tsx'
+import { HpBar } from '../components/HpBar.tsx'
+import { Modal } from '../components/Modal.tsx'
+import { Ruby } from '../components/Ruby.tsx'
+import type { CueKind } from '../effects/timeline.ts'
+import { type BattleView, battleView, type Highlight } from '../view/battleView.ts'
+import { type PlayProps, sendGame } from './shared.ts'
+
+/** 手応えの中心の cue（大きく出す） */
+const STRONG_CUES: ReadonlySet<CueKind> = new Set(['weaknessHit', 'special', 'super', 'opening'])
+
+/** 結果表示に残す攻撃の要約（語と語の間は空白で区切る） */
+function attackSummary(attack: NonNullable<NonNullable<BattleView['result']>['attack']>): string {
+  const parts: string[] = []
+  if (attack.kind === 'super') parts.push(say(BATTLE.super))
+  if (attack.kind === 'special') parts.push(say(attack.opening ? BATTLE.opening : BATTLE.special))
+  if (attack.weakness) parts.push(say(BATTLE.weaknessHit))
+  parts.push(say(BATTLE.damage, { damage: attack.damage }))
+  return parts.join(' ')
+}
+
+function starsText(stars: Stars): string {
+  return '★'.repeat(stars) + '☆'.repeat(STARS.length - stars)
+}
+
+function genreLabel(genre: GenreId): string {
+  return `${GENRE_TEXT[genre].icon} ${say(GENRE_TEXT[genre].name)}`
+}
+
+function isGenreHighlight(h: Highlight, genre: GenreId): boolean {
+  return h !== null && typeof h === 'object' && h.genre === genre
+}
+
+export function BattleScreen(props: PlayProps) {
+  const { save, ctx, dispatch, guard, cue, cueIndex, showQuestionId, state } = props
+  const view = battleView(save, ctx)
+  if (view === null) return null
+  const mode = save.profile.display
+  const playing = cue !== null
+  const enemyHp = cue?.enemyHp ?? view.battle.enemyHp
+  const hp = cue?.hp ?? view.player.hp
+  const mp = cue?.mp ?? view.player.mp
+  // 再生中は、弱点の欄も cue の値で出す（判明の cue より先に変わらないように）
+  const weakness = cue === null ? view.weakness : cue.weaknessKnown ? view.monster.weakness : null
+  const revealing = cue?.kind === 'weaknessRevealed' || cue?.kind === 'miyaburu'
+  const phase = view.battle.phase
+  const bubble = playing ? null : view.bubble
+  const highlight = playing ? null : view.highlight
+  // 新しい呪文の案内が出ているときは、メニューの中でもその呪文を光らせる
+  const hinted: SpellId | null =
+    bubble?.id === 'spellHintMiyaburu'
+      ? 'miyaburu'
+      : bubble?.id === 'spellHintFutatsukeshi'
+        ? 'futatsukeshi'
+        : null
+  const cast = (spell: SpellId, via: 'shortcut' | 'menu') =>
+    guard(() => sendGame(dispatch, save, [{ type: 'castSpell', spell }], via))
+
+  return (
+    <main
+      className={`relative mx-auto flex min-h-dvh w-full max-w-[480px] flex-col gap-1 overflow-x-hidden px-3 pt-1.5 pb-2 ${cue?.effect === 'playerHit' ? 'fx-shake' : ''}`}
+      key={cue?.effect === 'playerHit' ? `hit-${cueIndex}` : 'battle'}
+    >
+      {cue?.effect === 'flash' ? (
+        <div
+          key={`flash-${cueIndex}`}
+          className="fx-flash pointer-events-none absolute inset-0 z-20"
+        />
+      ) : null}
+
+      {/* 上：せってい・敵の名前・弱点 */}
+      <header className="flex items-center gap-2">
+        <button
+          type="button"
+          onClick={guard(() => dispatch({ type: 'settings', open: true }))}
+          className="text-ui min-h-14 min-w-14 rounded-2xl border-2 border-stone-300 bg-white px-2 text-sm font-bold"
+        >
+          <Ruby text={say(COMMON.settings)} mode={mode} />
+        </button>
+        <div className="flex flex-1 flex-col items-end">
+          <span className="text-lg font-bold">
+            <Ruby text={view.monster.name} mode={mode} />
+          </span>
+          <span
+            className={`text-ui rounded-lg px-1 text-sm font-bold ${highlight === 'weaknessField' || revealing ? 'fx-glow' : ''}`}
+          >
+            {weakness === null ? (
+              <Ruby text={say(BATTLE.weaknessUnknown)} mode={mode} />
+            ) : (
+              <>
+                <Ruby text={say(BATTLE.weakness)} mode={mode} />：
+                <Ruby text={genreLabel(weakness)} mode={mode} />
+              </>
+            )}
+          </span>
+        </div>
+      </header>
+
+      <EnemyPanel
+        view={view}
+        enemyHp={enemyHp}
+        cue={cue}
+        cueIndex={cueIndex}
+        bubble={bubble}
+        mode={mode}
+      />
+
+      <MessageBox
+        // 行動ごとに作り直す（長い解説を下までスクロールした位置を、次の表示に持ち越さない）
+        key={save.eventSeq}
+        view={view}
+        cueText={cue?.text ?? null}
+        cueKind={cue?.kind ?? null}
+        bubble={bubble}
+        mode={mode}
+        showQuestionId={showQuestionId}
+        explanationOpen={state.explanationOpen}
+      />
+
+      <ChoiceGrid {...props} view={view} highlight={highlight} />
+
+      <PlayerPanel
+        view={view}
+        hp={hp}
+        mp={mp}
+        cue={cue}
+        cueIndex={cueIndex}
+        mode={mode}
+        balance={ctx.balance}
+      />
+
+      {/* 下：結果表示の間は［つぎへ］（呪文は唱えられない）。それ以外は いやし・じゅもん */}
+      {phase === 'result' || phase === 'won' || phase === 'lost' ? (
+        <div className="grid grid-cols-2 gap-2">
+          {view.result?.correct === true && !state.explanationOpen ? (
+            <Button
+              variant="secondary"
+              onClick={guard(() => dispatch({ type: 'revealExplanation', now: Date.now() }))}
+            >
+              <Ruby text={say(BATTLE.explain)} mode={mode} />
+            </Button>
+          ) : null}
+          <Button
+            className={view.result?.correct === true && !state.explanationOpen ? '' : 'col-span-2'}
+            onClick={guard(() => sendGame(dispatch, save, [{ type: 'next' }]))}
+          >
+            <Ruby text={say(BATTLE.next)} mode={mode} />
+          </Button>
+        </div>
+      ) : (
+        <div className="grid grid-cols-2 gap-2">
+          {view.shortcut !== null ? (
+            <Button
+              variant="secondary"
+              disabled={!view.shortcut.castable}
+              glow={highlight === 'shortcut'}
+              onClick={cast('iyashi', 'shortcut')}
+              className="flex flex-col items-center justify-center py-1 leading-none"
+            >
+              <span>
+                <Ruby text={say(SPELL_TEXT.iyashi.name)} mode={mode} />
+                <span className="ml-1 text-sm">MP{view.shortcut.mpCost}</span>
+              </span>
+              {view.shortcut.reason !== null ? (
+                <span className="text-xs font-normal">
+                  <Ruby text={say(view.shortcut.reason)} mode={mode} />
+                </span>
+              ) : null}
+            </Button>
+          ) : (
+            <span />
+          )}
+          <Button
+            variant="secondary"
+            glow={highlight === 'spells'}
+            onClick={guard(() => dispatch({ type: 'spellMenu', open: true, now: Date.now() }))}
+          >
+            <Ruby text={say(BATTLE.spells)} mode={mode} />
+          </Button>
+        </div>
+      )}
+
+      {state.spellMenuOpen && !playing ? (
+        <Modal
+          title={<Ruby text={say(BATTLE.spells)} mode={mode} />}
+          onClose={guard(() => dispatch({ type: 'spellMenu', open: false, now: Date.now() }))}
+          closeLabel={<Ruby text={say(COMMON.close)} mode={mode} />}
+        >
+          {view.spells.map((s) => (
+            <Button
+              key={s.spell}
+              variant="secondary"
+              disabled={!s.castable}
+              glow={hinted === s.spell}
+              onClick={cast(s.spell, 'menu')}
+              className="flex items-center justify-between"
+            >
+              <span>
+                <Ruby text={say(SPELL_TEXT[s.spell].name)} mode={mode} />
+              </span>
+              <span className="text-right text-sm">
+                <Ruby text={say(BATTLE.mpCost, { mp: s.mpCost })} mode={mode} />
+                {s.reason !== null ? (
+                  <span className="block text-xs font-normal">
+                    <Ruby text={say(s.reason)} mode={mode} />
+                  </span>
+                ) : null}
+              </span>
+            </Button>
+          ))}
+        </Modal>
+      ) : null}
+    </main>
+  )
+}
+
+type EnemyPanelProps = {
+  readonly view: BattleView
+  readonly enemyHp: number
+  readonly cue: PlayProps['cue']
+  readonly cueIndex: number
+  readonly bubble: BattleView['bubble']
+  readonly mode: PlayProps['mode']
+}
+
+function EnemyPanel({ view, enemyHp, cue, cueIndex, bubble, mode }: EnemyPanelProps) {
+  const hit = cue?.effect === 'enemyHit'
+  const side = bubble !== null && bubble.place === 'enemy' ? bubble : null
+  return (
+    <section className="relative flex flex-col gap-1 rounded-3xl bg-white/70 px-3 py-2">
+      <div className="relative flex min-h-16 items-center justify-center gap-2">
+        <span
+          key={hit ? `enemy-${cueIndex}` : 'enemy'}
+          className={`shrink-0 ${side !== null ? 'text-4xl' : 'text-5xl'} ${hit ? 'fx-shake' : ''}`}
+          role="img"
+          aria-label={toPlainText(view.monster.name)}
+        >
+          {view.monster.art.emoji}
+        </span>
+        {hit && cue?.amount !== null && cue?.amount !== undefined ? (
+          <span
+            key={`dmg-${cueIndex}`}
+            className="fx-float absolute top-0 left-1/2 text-2xl font-black text-rose-600"
+          >
+            -{cue.amount}
+          </span>
+        ) : null}
+        {side !== null ? (
+          // 絵の横に出す（絵を隠さない）
+          <Bubble
+            text={side.text}
+            mode={mode}
+            size="sm"
+            tone={side.id.startsWith('danger') ? 'danger' : 'tip'}
+            className="min-w-0 flex-1"
+          />
+        ) : null}
+      </div>
+      <HpBar label="HP" value={enemyHp} max={view.monster.hp} tone="enemy" />
+    </section>
+  )
+}
+
+type MessageBoxProps = {
+  readonly view: BattleView
+  readonly cueText: string | null
+  readonly cueKind: CueKind | null
+  readonly bubble: BattleView['bubble']
+  readonly mode: PlayProps['mode']
+  readonly showQuestionId: boolean
+  readonly explanationOpen: boolean
+}
+
+/** メッセージ欄。高さは固定（最長の問題文が入る行数。D17） */
+function MessageBox({
+  view,
+  cueText,
+  cueKind,
+  bubble,
+  mode,
+  showQuestionId,
+  explanationOpen,
+}: MessageBoxProps) {
+  const question = view.question
+  const result = view.result
+  // 解説を出している間は、★とジャンルの行を省いて解説の場所を空ける（解説は上限80字）
+  const explaining =
+    cueText === null && result !== null && (!result.correct || explanationOpen) && question !== null
+  return (
+    <section
+      className="relative flex h-[12.5rem] shrink-0 flex-col gap-1 overflow-y-auto overscroll-contain rounded-3xl border-2 border-stone-300 bg-white px-3 py-2"
+      aria-live="polite"
+    >
+      {explaining && showQuestionId && question !== null ? (
+        // 観察用の ID は、解説の間も隅に出す（場所は取らない。D28）
+        <span className="absolute top-0.5 right-3 font-mono text-[0.625rem] text-stone-400">
+          {question.id}
+        </span>
+      ) : null}
+      {question !== null && !explaining ? (
+        <div className="flex items-center justify-between text-sm font-bold text-stone-600">
+          <span>
+            <span className="text-amber-500">{starsText(question.stars)}</span>{' '}
+            <Ruby text={genreLabel(question.genre)} mode={mode} />
+          </span>
+          {showQuestionId ? (
+            <span className="font-mono text-xs text-stone-400">{question.id}</span>
+          ) : null}
+        </div>
+      ) : null}
+      {cueText !== null ? (
+        <p className="text-ui ruby-lines text-xl font-bold">
+          {cueKind !== null && STRONG_CUES.has(cueKind) ? (
+            // 手応えの中心の cue は、大きく、色を付けて、ポンと出す（reduced-motion でも大きさと色は残す）
+            <span
+              key={cueKind}
+              className={`fx-pop text-3xl ${cueKind === 'weaknessHit' ? 'text-rose-600' : 'text-amber-600'}`}
+            >
+              <Ruby text={cueText} mode={mode} />
+            </span>
+          ) : (
+            <Ruby text={cueText} mode={mode} />
+          )}
+        </p>
+      ) : explaining && result !== null && question !== null ? (
+        <div className="flex flex-col gap-1">
+          <p className="text-ui ruby-lines text-base font-bold">
+            <Ruby
+              text={
+                result.correct
+                  ? say(BATTLE.correct)
+                  : say(BATTLE.wrongAnswerIs, { choice: result.correctChoice })
+              }
+              mode={mode}
+            />
+          </p>
+          {/* 解説（上限80字）が問題欄に収まるよう、少し小さい字にする。収まらなければ欄の中でスクロールする */}
+          <p className="text-content ruby-lines text-[0.9375rem]">
+            <Ruby text={question.explanation} mode={mode} />
+          </p>
+        </div>
+      ) : result?.correct ? (
+        <p className="text-ui ruby-lines text-xl font-bold">
+          <Ruby text={say(BATTLE.correct)} mode={mode} />
+          {result.attack !== null ? (
+            <span className="block text-lg">
+              <Ruby text={attackSummary(result.attack)} mode={mode} />
+            </span>
+          ) : null}
+        </p>
+      ) : question !== null ? (
+        <p className="text-content ruby-lines text-lg font-bold">
+          <Ruby text={question.text} mode={mode} />
+        </p>
+      ) : bubble !== null && bubble.place === 'message' ? (
+        <Bubble
+          text={bubble.text}
+          mode={mode}
+          tone={bubble.id.startsWith('danger') ? 'danger' : 'tip'}
+        />
+      ) : (
+        <p className="text-ui ruby-lines text-xl font-bold">
+          <Ruby text={say(BATTLE.chooseGenre)} mode={mode} />
+        </p>
+      )}
+    </section>
+  )
+}
+
+type ChoiceGridProps = PlayProps & { readonly view: BattleView; readonly highlight: Highlight }
+
+/** 4択（ジャンル選択中はジャンル、出題中・結果表示は選択肢）。候補が1〜3個でも崩れない */
+function ChoiceGrid({ save, dispatch, guard, view, highlight, cue }: ChoiceGridProps) {
+  const mode = save.profile.display
+  const phase = view.battle.phase
+  if (phase === 'selectGenre') {
+    return (
+      <div className="grid min-h-[7.5rem] grid-cols-2 gap-2">
+        {view.genres.map((g) => (
+          <Button
+            key={g.genre}
+            variant="secondary"
+            disabled={cue !== null}
+            glow={isGenreHighlight(highlight, g.genre)}
+            onClick={guard(() =>
+              sendGame(dispatch, save, [{ type: 'chooseGenre', genre: g.genre }]),
+            )}
+            className="flex flex-col items-center justify-center px-2 text-base leading-tight"
+          >
+            <span>
+              <Ruby text={genreLabel(g.genre)} mode={mode} />
+            </span>
+            {g.stars !== null || g.isWeakness ? (
+              <span className="text-sm">
+                {g.stars !== null ? <span className="text-amber-500">★{g.stars}</span> : null}
+                {g.isWeakness ? (
+                  <span className="ml-1 rounded bg-rose-100 px-1 text-rose-700">
+                    <Ruby text={say(BATTLE.weakness)} mode={mode} />
+                  </span>
+                ) : null}
+              </span>
+            ) : null}
+          </Button>
+        ))}
+      </div>
+    )
+  }
+  const answered = phase !== 'question'
+  return (
+    <div className="grid min-h-[7.5rem] grid-cols-2 gap-2">
+      {view.choices.map((c) => (
+        <button
+          key={c.text}
+          type="button"
+          disabled={answered || c.removed || cue !== null}
+          onClick={guard(() => sendGame(dispatch, save, [{ type: 'answer', choice: c.text }]))}
+          className={`text-content relative min-h-14 rounded-2xl border-2 px-2 py-1 text-base leading-snug font-bold ${
+            c.mark === 'correct'
+              ? 'border-emerald-600 bg-emerald-50'
+              : c.mark === 'wrong'
+                ? 'border-rose-500 bg-rose-50'
+                : c.removed
+                  ? 'border-stone-200 bg-stone-100 text-stone-400 line-through'
+                  : 'border-stone-300 bg-white shadow-[0_3px_0_rgb(214_211_209)]'
+          } disabled:cursor-default`}
+        >
+          {c.mark !== null ? (
+            <span aria-hidden="true" className="absolute top-0 left-1 text-lg">
+              {c.mark === 'correct' ? '〇' : '×'}
+            </span>
+          ) : null}
+          <Ruby text={c.text} mode={mode} />
+        </button>
+      ))}
+    </div>
+  )
+}
+
+type PlayerPanelProps = {
+  readonly view: BattleView
+  readonly hp: number
+  readonly mp: number
+  readonly cue: PlayProps['cue']
+  readonly cueIndex: number
+  readonly mode: PlayProps['mode']
+  readonly balance: PlayProps['ctx']['balance']
+}
+
+function PlayerPanel({ view, hp, mp, cue, cueIndex, mode, balance }: PlayerPanelProps) {
+  const p = view.player
+  // 再生中は cue の値（コンボ・レベル・最大値）を出す。予告も cue のコンボから決める
+  const combo = cue?.combo ?? view.combo
+  const level = cue?.level ?? p.level
+  const maxHp = cue?.maxHp ?? p.maxHp
+  const maxMp = cue?.maxMp ?? p.maxMp
+  const hint = cue === null ? view.comboHint : comboHint(cue.combo, false, balance)
+  return (
+    <section className="relative flex flex-col gap-1 rounded-2xl bg-white/70 px-3 py-1">
+      {cue?.effect === 'playerHit' || cue?.effect === 'heal' ? (
+        <span
+          key={`p-${cueIndex}`}
+          className={`fx-float absolute top-0 left-1/2 text-xl font-black ${cue.effect === 'heal' ? 'text-emerald-600' : 'text-rose-600'}`}
+        >
+          {cue.effect === 'heal' ? '+' : '-'}
+          {cue.amount}
+        </span>
+      ) : null}
+      <div className="flex items-baseline justify-between text-sm font-bold">
+        <span>
+          {p.name} <Ruby text={say(COMMON.level, { level })} mode={mode} />
+        </span>
+        <span className="text-ui">
+          <Ruby text={say(BATTLE.combo, { n: combo })} mode={mode} />
+          {hint.nextSpecial ? (
+            <span className="ml-1 text-amber-600">
+              <Ruby text={say(BATTLE.comboHintSpecial)} mode={mode} />
+            </span>
+          ) : hint.toSuper !== null ? (
+            <span className="ml-1 text-amber-600">
+              <Ruby text={say(BATTLE.comboHintSuper, { n: hint.toSuper })} mode={mode} />
+            </span>
+          ) : null}
+        </span>
+      </div>
+      <HpBar
+        label="HP"
+        value={hp}
+        max={maxHp}
+        tone="hp"
+        danger={view.danger && cue === null}
+        dangerLabel={say(BATTLE.dangerLabel)}
+      />
+      <HpBar label="MP" value={mp} max={maxMp} tone="mp" />
+    </section>
+  )
+}

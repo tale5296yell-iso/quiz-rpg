@@ -1,0 +1,73 @@
+// モーダル（設定、じゅもん、隠しパネル、確かめの画面）
+
+import type { ReactNode } from 'react'
+
+export type ModalProps = {
+  readonly title: ReactNode
+  readonly children: ReactNode
+  readonly onClose?: () => void
+  readonly closeLabel?: ReactNode
+}
+
+export function Modal({ title, children, onClose, closeLabel }: ModalProps) {
+  return (
+    <div className="fixed inset-0 z-40 flex items-end justify-center bg-stone-900/50 sm:items-center">
+      <div
+        role="dialog"
+        aria-modal="true"
+        className="flex max-h-[90dvh] w-full max-w-[480px] flex-col gap-3 overflow-y-auto rounded-t-3xl bg-amber-50 p-4 sm:rounded-3xl"
+      >
+        <h2 className="text-ui text-xl font-bold">{title}</h2>
+        {children}
+        {onClose !== undefined ? (
+          <button
+            type="button"
+            onClick={onClose}
+            className="text-ui min-h-14 rounded-2xl border-2 border-stone-300 bg-white text-lg font-bold"
+          >
+            {closeLabel}
+          </button>
+        ) : null}
+      </div>
+    </div>
+  )
+}
+
+export type ConfirmDialogProps = {
+  readonly message: string
+  readonly yes: string
+  readonly no: string
+  readonly onYes: () => void
+  readonly onNo: () => void
+}
+
+/** 確かめの画面（大人向け。D27） */
+export function ConfirmDialog({ message, yes, no, onYes, onNo }: ConfirmDialogProps) {
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-stone-900/60 p-4">
+      <div
+        role="alertdialog"
+        aria-modal="true"
+        className="w-full max-w-[400px] rounded-2xl bg-white p-4"
+      >
+        <p className="mb-4 text-base">{message}</p>
+        <div className="grid grid-cols-2 gap-2">
+          <button
+            type="button"
+            onClick={onNo}
+            className="min-h-14 rounded-xl border-2 border-stone-300 font-bold"
+          >
+            {no}
+          </button>
+          <button
+            type="button"
+            onClick={onYes}
+            className="min-h-14 rounded-xl bg-rose-600 font-bold text-white"
+          >
+            {yes}
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}

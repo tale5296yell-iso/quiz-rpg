@@ -15,6 +15,7 @@
 | 目的 | コマンド |
 |---|---|
 | 開発サーバー | `pnpm dev`（スマホで確かめるときは `pnpm dev --host`） |
+| プレイテスト | `pnpm playtest`（ファイルの変更を見張らない開発サーバー。手順は `docs/playtest-v0.1.md`） |
 | ビルド | `pnpm build`（`prebuild` でコンテンツを検証する） |
 | ビルド結果の確認 | `pnpm preview` |
 | 型チェック | `pnpm typecheck`（src・scripts・tests・設定ファイルが対象） |
@@ -22,7 +23,8 @@
 | 整形（自動修正） | `pnpm format` |
 | 単体テスト | `pnpm test` |
 | コンテンツの検証 | `pnpm validate:content`（エラーがあれば終了コード1） |
-| 全部 | `pnpm check`（型チェック、Lint、コンテンツ検証、テスト、ビルド） |
+| 全部 | `pnpm check`（型チェック、Lint、コンテンツ検証、テスト、ビルド、ビルド結果の検査） |
+| 画面の文言の一覧 | `pnpm export-text`（`docs/text-v0.1.md` に書き出す） |
 | 下書き → 確認用 TSV | `pnpm export-review <ジャンル> [--date YYYYMMDD] [--dry-run]`（下書きの検査も行う） |
 | 確認済み TSV → 問題 | `pnpm run approve <TSV のパス> [--dry-run]`（`pnpm approve` は pnpm 自身のコマンドになるので、`run` を付ける。ユーザーの指示があったときだけ。`--dry-run` は書き込まない） |
 | バランスのシミュレーション | `pnpm sim [--runs N] [--seed N] [--questions synthetic\|production]`（既定は1000回で約40秒。合格の目安を〇×で出す。途中の確認は --runs を減らす） |
@@ -82,9 +84,12 @@
 
 ### 画面（src/ui/、src/text/）
 
-- 画面の文字は `src/text/` にふりがな記法（`{漢字|かんじ}`）で書く。コンポーネントに直書きしない。子ども向けに、ひらがな中心で短く。
+- 画面の文字は `src/text/` にふりがな記法（`{漢字|かんじ}`）で書く。コンポーネントに直書きしない。大人が漢字で書く語は漢字＋ふりがなで書き（漢字モードで大人が快適に読めるように。問題と同じ決まり）、子ども向けに短く。呪文の名前など、ゲームの中の名前は ひらがなのまま。
 - タップできる部分は縦56px以上。状態を色だけで示さない（〇×のマークや文字を添える）。
 - 演出の再生中は入力を受け付けない（二重回答を防ぐ）。`prefers-reduced-motion` を尊重する。
+- 文言は分かち書き（半角の空白で区切る）にし、種類ごとの1行の字数と行数の上限（`src/text/layout.ts`）に収める（`src/text/text.test.ts` が検査する）。
+- 画面で何を出すかの判断は、`src/ui/state/`・`src/ui/view/`・`src/ui/effects/` の純粋関数に書き、テストする。コンポーネントは表示に徹する。
+- 開発用の機能（`?debug` のパネルなど）と、その文言は `src/dev/` に置く。`src/dev/` は `App.tsx` から動的 import でだけ読む（本番のビルドに入れない。`pnpm check` の最後に検査する）。
 
 ### 共通
 

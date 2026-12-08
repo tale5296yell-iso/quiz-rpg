@@ -1,0 +1,30 @@
+// 隠しパネル「おとなむけ せってい」の文言（M3 の 2.8）。大人向けなので、ふりがな記法を使わない
+// （text.test.ts のふりがなの検査の対象外。画面では文字のまま出す）。
+
+export const ADMIN = {
+  heading: 'おとなむけ せってい',
+  close: '閉じる',
+  starPreview: '★の先出し（ジャンルの候補に★を表示する）',
+  showQuestionId: '問題の ID と★を表示する（観察用）',
+  on: 'オン',
+  off: 'オフ',
+  resetTutorialHeading: 'チュートリアルを見た記録のリセット',
+  resetTutorial: 'リセット',
+  resetTutorialConfirm: (name: string) =>
+    `${name} さんのチュートリアルと説明を、最初から出し直します。よろしいですか？`,
+  resetTutorialBusy: 'エリアの途中なのでリセットできません（エリアを出てから）',
+  noPlayers: 'プレイヤーがいません',
+  logHeading: 'プレイテストの記録',
+  logEmpty: '記録はまだありません',
+  logBroken: 'この記録は読めません（形が古い可能性があります）。消してください。',
+  logCopy: '集計をコピー',
+  logCopied: 'コピーしました',
+  logDelete: 'この記録を消す',
+  logDeleteAll: 'すべての記録を消す',
+  logDeleteConfirm: (name: string) =>
+    `${name} さんの記録を消します。元に戻せません。よろしいですか？`,
+  logDeleteAllConfirm: 'すべての記録を消します。元に戻せません。よろしいですか？',
+  yes: 'はい',
+  no: 'いいえ',
+  contentError: 'コンテンツの読み込みに失敗しました。開発者に知らせてください。',
+} as const

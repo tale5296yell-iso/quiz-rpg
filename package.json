@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "playtest": "vite --mode playtest",
     "prebuild": "pnpm validate:content",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
@@ -17,13 +18,15 @@
     "export-review": "tsx scripts/export-review.ts",
     "approve": "tsx scripts/approve.ts",
     "sim": "tsx scripts/sim.ts",
-    "check": "pnpm typecheck && pnpm lint && pnpm validate:content && pnpm test && vite build"
+    "export-text": "tsx scripts/export-text.ts",
+    "check": "pnpm typecheck && pnpm lint && pnpm validate:content && pnpm test && vite build && tsx scripts/check-dist.ts"
   },
   "packageManager": "pnpm@12.26.0",
   "engines": {
     "node": ">=22"
   },
   "dependencies": {
+    "@fontsource/zen-maru-gothic": "^5.3.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "zod": "^4.6.7"

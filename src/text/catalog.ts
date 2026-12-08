@@ -1,0 +1,88 @@
+// 画面の文言の一覧（M3 の 2.12）。text.test.ts の検査と、pnpm export-text（ユーザーの確認用）に使う。
+// 差し込みの見本は、いちばん長くなる値にする（行数の検査を最悪の長さで行うため）。
+
+import { BATTLE } from './battle.ts'
+import type { TextEntry } from './entry.ts'
+import { DIFFICULTY_TEXT, DISPLAY_TEXT, GENRE_TEXT, SPELL_TEXT } from './names.ts'
+import {
+  AFTER_CLEAR,
+  COMMON,
+  CREATE,
+  DEFEAT,
+  MAP,
+  OUTCOME,
+  SELECT,
+  SETTINGS,
+  TITLE,
+} from './screens.ts'
+import { SPELL_HINT, TIPS, TUTORIAL } from './tips.ts'
+
+/** 差し込みの目印ごとの見本の値（最悪の長さ） */
+export const PLACEHOLDER_SAMPLES: Readonly<Record<string, string>> = {
+  /** プレイヤーの名前（8文字まで。D8） */
+  name: 'ああああああああ',
+  /** モンスターの名前（6文字まで。BALANCE.contentLimits.monsterName） */
+  monster: 'アイウエオカ',
+  area: 'はじまりの{森|もり}',
+  genre: '{乗|の}り{物|もの}・しくみ',
+  spell: 'まもりのたて',
+  /** 選択肢（12文字まで。BALANCE.contentLimits.choice） */
+  choice: 'あいうえおかきくけこさし',
+  damage: '30',
+  exp: '30',
+  hp: '99',
+  maxHp: '99',
+  mp: '99',
+  maxMp: '99',
+  level: '10',
+  n: '99',
+  met: '100',
+  total: '100',
+  known: '100',
+}
+
+export type CatalogItem = { readonly key: string; readonly entry: TextEntry }
+
+function group(prefix: string, record: Readonly<Record<string, TextEntry>>): CatalogItem[] {
+  return Object.entries(record).map(([key, entry]) => ({ key: `${prefix}.${key}`, entry }))
+}
+
+function nested<K extends string>(
+  prefix: string,
+  record: Readonly<Record<K, Readonly<Record<string, TextEntry>>>>,
+): CatalogItem[] {
+  return Object.entries<Readonly<Record<string, TextEntry>>>(record).flatMap(([id, fields]) =>
+    group(`${prefix}.${id}`, fields),
+  )
+}
+
+function definedOnly(
+  record: Readonly<Partial<Record<string, TextEntry>>>,
+): Record<string, TextEntry> {
+  const out: Record<string, TextEntry> = {}
+  for (const [key, entry] of Object.entries(record)) {
+    if (entry !== undefined) out[key] = entry
+  }
+  return out
+}
+
+/** すべての文言（大人向けの admin.ts と、開発用の src/dev は含めない） */
+export const TEXT_CATALOG: readonly CatalogItem[] = [
+  ...group('common', COMMON),
+  ...group('title', TITLE),
+  ...group('select', SELECT),
+  ...group('create', CREATE),
+  ...group('map', MAP),
+  ...group('outcome', OUTCOME),
+  ...group('defeat', DEFEAT),
+  ...group('afterClear', AFTER_CLEAR),
+  ...group('settings', SETTINGS),
+  ...group('battle', BATTLE),
+  ...group('tutorial', TUTORIAL),
+  ...group('tips', TIPS),
+  ...group('spellHint', definedOnly(SPELL_HINT)),
+  ...Object.entries(GENRE_TEXT).map(([id, v]) => ({ key: `genre.${id}`, entry: v.name })),
+  ...nested('difficulty', DIFFICULTY_TEXT),
+  ...nested('display', DISPLAY_TEXT),
+  ...nested('spell', SPELL_TEXT),
+]

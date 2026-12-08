@@ -47,6 +47,39 @@ async function loadUncached(): Promise<Content> {
   return result.content
 }
 
+export type FixtureSet = 'full' | 'sparse'
+
+/**
+ * 開発ビルドの ?content=fixtures で、本番の問題の代わりに fixtures（tests/fixtures/content/）を読む（M3 の D13）。
+ * import.meta.glob は、DEV の確かめの後に置く（本番のビルドに fixtures のチャンクを作らないため）。
+ */
+export async function loadFixtureContent(set: FixtureSet): Promise<Content> {
+  if (!import.meta.env.DEV) throw new Error('fixtures は開発ビルドだけで使えます')
+  const modules =
+    set === 'full'
+      ? import.meta.glob<unknown>('../../tests/fixtures/content/full/questions/*.json', {
+          import: 'default',
+        })
+      : import.meta.glob<unknown>('../../tests/fixtures/content/sparse/questions/*.json', {
+          import: 'default',
+        })
+  const questionEntries = await Promise.all(
+    Object.entries(modules).map(
+      async ([path, load]) => [genreFromFileName(path), await load()] as const,
+    ),
+  )
+  const [monsters, areas] = await Promise.all([
+    import('../../tests/fixtures/content/monsters.json').then((m) => m.default),
+    import('../../tests/fixtures/content/areas.json').then((m) => m.default),
+  ])
+  const result = parseContent(
+    { questionFiles: Object.fromEntries(questionEntries), monsters, areas, retiredIds: [] },
+    { balance: BALANCE },
+  )
+  if (result.content === null) throw new ContentError(result.issues)
+  return result.content
+}
+
 let cache: Promise<Content> | null = null
 
 /** コンテンツを読み込む（2回目以降は同じ結果を返す。失敗したときは、次の呼び出しでやり直す） */

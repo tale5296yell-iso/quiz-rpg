@@ -501,7 +501,22 @@ ruby rt { font-size: .5em; letter-spacing: 0; font-weight: 700; }
 .cbtn.boss { background: linear-gradient(180deg, #ff8a6a, #d8331f 55%, #7a1208); color: #fff4e0; text-shadow: 0 1px 0 #5a0a00; border-color: #ffd0a0; animation: ready 1.2s ease-in-out infinite; }
 .fhero .bob { transform-box: fill-box; transform-origin: 50% 100%; }
 .fhero.walking .bob { animation: hop .32s ease-in-out infinite; }
-@keyframes hop { 50% { transform: translateY(-3px) scaleY(1.03); } }
+.fhero .legL, .fhero .legR, .fhero .cape, .fhero .tail { transform-box: fill-box; }
+.fhero.walking .legL { animation: stepA .32s ease-in-out infinite; }
+.fhero.walking .legR { animation: stepA .32s ease-in-out infinite reverse; animation-delay: -.16s; }
+@keyframes stepA { 50% { transform: translateY(-8px); } }
+.fhero .cape { transform-origin: 50% 0; animation: capesway 2.4s ease-in-out infinite; }
+.fhero.walking .cape { animation-duration: .64s; }
+@keyframes capesway { 50% { transform: skewX(4deg); } }
+.fhero .tail { transform-origin: 100% 0; animation: tailwave 1.2s ease-in-out infinite; }
+@keyframes tailwave { 50% { transform: rotate(-10deg); } }
+.fhero .tailR { transform-origin: 0 0; animation-name: tailwaveR; }
+@keyframes tailwaveR { 50% { transform: rotate(10deg); } }
+.fly { animation: flypath 7s ease-in-out infinite; }
+@keyframes flypath { 25% { transform: translate(18px, -10px); } 50% { transform: translate(30px, 6px); } 75% { transform: translate(10px, 14px); } }
+.fly .wing { transform-box: fill-box; transform-origin: center; animation: flap .18s ease-in-out infinite alternate; }
+@keyframes flap { to { transform: scaleX(.35); } }
+@keyframes hop { 50% { transform: translateY(-2.5px); } }
 .bush.near { transform-box: fill-box; transform-origin: 50% 100%; animation: bushwiggle 2.4s ease-in-out infinite; }
 .bush.rustle { transform-box: fill-box; transform-origin: 50% 100%; animation: rustle .12s linear 5; }
 @keyframes bushwiggle { 0%, 80%, 100% { transform: none; } 85% { transform: rotate(-3deg); } 90% { transform: rotate(3deg); } 95% { transform: rotate(-2deg); } }
@@ -540,3 +555,11 @@ ruby rt { font-size: .5em; letter-spacing: 0; font-weight: 700; }
   @keyframes stillfade { 0%, 85% { opacity: 1; } 100% { opacity: 0; } }
   @keyframes stilldmg { 0%, 85% { opacity: 1; transform: translate(-50%, -14px); } 100% { opacity: 0; transform: translate(-50%, -14px); } }
 }
+
+/* 地図の目印の動き */
+.flicker { animation: flicker .5s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes flicker { to { opacity: .75; transform: scaleY(.88); } }
+.flick { opacity: 0; animation: flick 4.2s steps(1) infinite; }
+@keyframes flick { 0%, 88%, 92%, 100% { opacity: 0; } 89%, 91% { opacity: 1; } }
+.bat { transform-box: fill-box; transform-origin: center; animation: bat .3s ease-in-out infinite alternate; }
+@keyframes bat { to { transform: scaleY(.5); } }

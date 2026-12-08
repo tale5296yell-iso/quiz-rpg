@@ -75,7 +75,7 @@ export const AREAS = [
   { id: 'factory', name: 'からくり{工場|こうじょう}', x: 100, y: 404, hint: 'のりものに よわい モンスターが おおいらしい…', kind: 'factory' },
   { id: 'library', name: 'まほうの {図書館|としょかん}', x: 268, y: 292, hint: 'ことばや えいごに よわい モンスターが おおいらしい…', kind: 'library' },
   { id: 'temple', name: 'そらの {神殿|しんでん}', x: 112, y: 176, hint: 'げいじゅつや なぞなぞに よわい モンスターが おおいらしい…', kind: 'temple' },
-  { id: 'castle', name: 'まおうの {城|しろ}', x: 254, y: 70, hint: 'さいごの たたかいが まっている…', kind: 'castle' },
+  { id: 'castle', name: 'まおうの {城|しろ}', x: 254, y: 100, hint: 'さいごの たたかいが まっている…', kind: 'castle' },
 ]
 
 /** ふりがな記法 {漢字|かな} → ruby */

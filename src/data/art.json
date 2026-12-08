@@ -144,6 +144,11 @@
         "rot": -7
       },
       "encounter": [0.7056, 0.5229]
+    },
+    "forest-field-2": {
+      "kind": "field",
+      "vanish": [0.514, 0.524],
+      "encounter": [0.75, 0.53]
     }
   }
 }

@@ -126,6 +126,10 @@
     {
       "name": "forest-field-1",
       "raw": "field-forest-1.jpg"
+    },
+    {
+      "name": "forest-field-2",
+      "raw": "field-forest-2.png"
     }
   ]
 }

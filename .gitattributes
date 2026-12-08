@@ -10,3 +10,5 @@ content/review/*.tsv -text
 *.ico binary
 *.woff binary
 *.woff2 binary
+*.webp binary
+*.jpeg binary

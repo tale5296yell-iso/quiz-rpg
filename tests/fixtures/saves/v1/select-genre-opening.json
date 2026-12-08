@@ -1,0 +1,149 @@
+{
+  "id": "v1-select-genre-opening",
+  "schemaVersion": 1,
+  "updatedAt": 0,
+  "profile": {
+    "name": "テスト",
+    "difficulty": "relaxed",
+    "display": "kanji",
+    "createdAt": 0
+  },
+  "progress": {
+    "exp": 25,
+    "clearedAreaIds": [],
+    "lossStreaks": {}
+  },
+  "run": {
+    "areaId": "forest",
+    "zakoIds": ["kinokon-forest", "donguri-forest", "hanapyon-forest", "bunbun-forest"],
+    "defeatedCount": 4,
+    "hp": 16,
+    "mp": 5,
+    "combo": 9,
+    "recentQuestionIds": [
+      "ikimono-0001",
+      "ikimono-0006",
+      "norimono-0002",
+      "rekishi-0002",
+      "tabemono-0001",
+      "kotoba-0002",
+      "tabemono-0003",
+      "rekishi-0001"
+    ],
+    "questionsAnswered": 9,
+    "damageTaken": 0,
+    "bestComboInRun": 9,
+    "battle": {
+      "monsterId": "kumagon-forest",
+      "isBoss": true,
+      "isTutorial": false,
+      "enemyHp": 16,
+      "damageDealt": 0,
+      "weaknessHit": false,
+      "difficulty": "relaxed",
+      "phase": "selectGenre",
+      "genreOptions": [
+        {
+          "genre": "sports"
+        },
+        {
+          "genre": "norimono"
+        },
+        {
+          "genre": "kotoba"
+        },
+        {
+          "genre": "sansu"
+        }
+      ],
+      "questionCount": 0,
+      "current": null,
+      "openingSpecialPending": true
+    },
+    "rngState": 3328273042
+  },
+  "bestiary": {
+    "kinokon-forest": {
+      "status": "weaknessKnown",
+      "defeated": 1
+    },
+    "donguri-forest": {
+      "status": "met",
+      "defeated": 1
+    },
+    "hanapyon-forest": {
+      "status": "weaknessKnown",
+      "defeated": 1
+    },
+    "bunbun-forest": {
+      "status": "weaknessKnown",
+      "defeated": 1
+    },
+    "kumagon-forest": {
+      "status": "met",
+      "defeated": 0
+    }
+  },
+  "questions": {
+    "seenIds": [
+      "ikimono-0001",
+      "ikimono-0006",
+      "norimono-0002",
+      "rekishi-0002",
+      "tabemono-0001",
+      "kotoba-0002",
+      "tabemono-0003",
+      "rekishi-0001"
+    ],
+    "stats": {
+      "ikimono-0001": {
+        "shown": 1,
+        "correct": 1
+      },
+      "ikimono-0006": {
+        "shown": 1,
+        "correct": 1
+      },
+      "norimono-0002": {
+        "shown": 1,
+        "correct": 1
+      },
+      "rekishi-0002": {
+        "shown": 1,
+        "correct": 1
+      },
+      "tabemono-0001": {
+        "shown": 1,
+        "correct": 1
+      },
+      "kotoba-0002": {
+        "shown": 1,
+        "correct": 1
+      },
+      "tabemono-0003": {
+        "shown": 1,
+        "correct": 1
+      },
+      "rekishi-0001": {
+        "shown": 1,
+        "correct": 1
+      }
+    }
+  },
+  "records": {},
+  "tutorial": {
+    "firstBattleDone": true,
+    "seenTips": []
+  },
+  "events": [
+    {
+      "type": "battleStart",
+      "monsterId": "kumagon-forest",
+      "isBoss": true,
+      "isTutorial": false,
+      "weaknessKnown": false,
+      "openingSpecial": true
+    }
+  ],
+  "eventSeq": 38
+}

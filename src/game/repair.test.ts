@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { fixtureContent, fixtureContext } from '../../tests/fixtures/content.ts'
 import { deepFreeze } from '../../tests/fixtures/deepFreeze.ts'
 import { act, choose, runOf, toBossGate, veteran } from '../../tests/fixtures/play.ts'
-import type { SaveV1 } from '../data/saveSchema.ts'
+import type { Save } from '../data/saveSchema.ts'
 import type { Area, Content } from '../data/schema.ts'
 import { BALANCE } from './balance.ts'
 import { createGameContext, type GameContext } from './context.ts'
@@ -12,7 +12,7 @@ const ctx = fixtureContext('full')
 const content = fixtureContent('full')
 
 /** 森の中で、1体目のザコと戦っている途中（出題中）のプレイヤー */
-function inBattle(): SaveV1 {
+function inBattle(): Save {
   const started = act(veteran(30), { type: 'startArea', areaId: 'forest', seed: 7 }, ctx)
   return choose(started, ctx)
 }
@@ -40,7 +40,7 @@ function withoutMonster(id: string): GameContext {
 }
 
 /** run を捨てたとき、ほかの項目が残っていること */
-function expectDropped(before: SaveV1, c: GameContext) {
+function expectDropped(before: Save, c: GameContext) {
   const result = repairSave(before, c)
   expect(result.repairs).toEqual(['runDropped'])
   expect(result.save.run).toBeNull()

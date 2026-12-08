@@ -1,6 +1,6 @@
 // step を操作するテスト用の道具（M2 の run.test・simulate.test などで使う）。
 
-import type { BattleState, RunState, SaveV1 } from '../../src/data/saveSchema.ts'
+import type { BattleState, RunState, Save } from '../../src/data/saveSchema.ts'
 import type { GameContext } from '../../src/game/context.ts'
 import { type ActionBody, step } from '../../src/game/run.ts'
 import { newSave } from '../../src/game/save.ts'
@@ -10,7 +10,7 @@ import type { GenreId } from '../../src/game/types.ts'
 export type Act = ActionBody
 
 /** 新しいプレイヤー（チュートリアル未了、のんびり） */
-export function fresh(overrides: Partial<Pick<SaveV1, 'profile'>> = {}): SaveV1 {
+export function fresh(overrides: Partial<Pick<Save, 'profile'>> = {}): Save {
   const save = newSave({
     id: 'test',
     now: 0,
@@ -22,43 +22,43 @@ export function fresh(overrides: Partial<Pick<SaveV1, 'profile'>> = {}): SaveV1 
 }
 
 /** 行動する。無効な行動（save が変わらない）なら例外（テストの書き間違いに気づけるように） */
-export function act(save: SaveV1, action: Act, ctx: GameContext): SaveV1 {
+export function act(save: Save, action: Act, ctx: GameContext): Save {
   const next = step(save, { ...action, seq: save.eventSeq }, ctx)
   if (next === save) throw new Error(`無効な行動です: ${JSON.stringify(action)}`)
   return next
 }
 
 /** 行動する（無効でも例外にしない） */
-export function tryAct(save: SaveV1, action: Act, ctx: GameContext): SaveV1 {
+export function tryAct(save: Save, action: Act, ctx: GameContext): Save {
   return step(save, { ...action, seq: save.eventSeq }, ctx)
 }
 
-export function runOf(save: SaveV1): RunState {
+export function runOf(save: Save): RunState {
   if (save.run === null) throw new Error('run がありません')
   return save.run
 }
 
-export function battleOf(save: SaveV1): BattleState {
+export function battleOf(save: Save): BattleState {
   const battle = runOf(save).battle
   if (battle === null) throw new Error('戦闘中ではありません')
   return battle
 }
 
 /** ジャンルを選ぶ（指定がなければ候補の先頭） */
-export function choose(save: SaveV1, ctx: GameContext, genre?: GenreId): SaveV1 {
+export function choose(save: Save, ctx: GameContext, genre?: GenreId): Save {
   const options = battleOf(save).genreOptions
   const pick = genre ?? options[0]?.genre
   if (pick === undefined) throw new Error('ジャンルの候補がありません')
   return act(save, { type: 'chooseGenre', genre: pick }, ctx)
 }
 
-export function answerRight(save: SaveV1, ctx: GameContext): SaveV1 {
+export function answerRight(save: Save, ctx: GameContext): Save {
   const current = battleOf(save).current
   if (current === null) throw new Error('出題中ではありません')
   return act(save, { type: 'answer', choice: current.question.correct }, ctx)
 }
 
-export function answerWrong(save: SaveV1, ctx: GameContext): SaveV1 {
+export function answerWrong(save: Save, ctx: GameContext): Save {
   const current = battleOf(save).current
   if (current === null) throw new Error('出題中ではありません')
   const wrong = current.choiceOrder.find(
@@ -69,14 +69,14 @@ export function answerWrong(save: SaveV1, ctx: GameContext): SaveV1 {
 }
 
 /** 1ターン：ジャンルを選び、答えて、次へ */
-export function turn(save: SaveV1, ctx: GameContext, correct: boolean, genre?: GenreId): SaveV1 {
+export function turn(save: Save, ctx: GameContext, correct: boolean, genre?: GenreId): Save {
   const asked = choose(save, ctx, genre)
   const answered = correct ? answerRight(asked, ctx) : answerWrong(asked, ctx)
   return act(answered, { type: 'next' }, ctx)
 }
 
 /** 決着（won か lost）まで、いつも正解（または不正解）で戦う */
-export function fightUntilEnd(save: SaveV1, ctx: GameContext, correct: boolean): SaveV1 {
+export function fightUntilEnd(save: Save, ctx: GameContext, correct: boolean): Save {
   let current = save
   for (let i = 0; i < 1000; i++) {
     const phase = battleOf(current).phase
@@ -87,7 +87,7 @@ export function fightUntilEnd(save: SaveV1, ctx: GameContext, correct: boolean):
 }
 
 /** チュートリアル戦を終えたプレイヤー（森に入る前の状態。経験値を足せる） */
-export function veteran(exp = 0): SaveV1 {
+export function veteran(exp = 0): Save {
   const save = fresh()
   return {
     ...save,
@@ -97,7 +97,7 @@ export function veteran(exp = 0): SaveV1 {
 }
 
 /** ザコ4体をいつも正解で倒し、ボス戦の直前（戦闘の間）まで進める */
-export function toBossGate(save: SaveV1, ctx: GameContext, seed = 1): SaveV1 {
+export function toBossGate(save: Save, ctx: GameContext, seed = 1): Save {
   let current = act(save, { type: 'startArea', areaId: 'forest', seed }, ctx)
   for (;;) {
     current = fightUntilEnd(current, ctx, true)

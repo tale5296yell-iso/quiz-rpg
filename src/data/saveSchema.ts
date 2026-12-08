@@ -184,7 +184,7 @@ export const QuestionStatSchema = z
   .strictObject({ shown: count, correct: count })
   .refine((s) => s.correct <= s.shown, '正解数が出題数より多くなっています')
 
-export const SaveV1Schema = z.strictObject({
+export const SaveSchema = z.strictObject({
   /** crypto.randomUUID()（作るのは画面の側。ロジックは引数で受け取る） */
   id: nonEmpty,
   schemaVersion: z.literal(1),
@@ -226,4 +226,4 @@ export const SaveV1Schema = z.strictObject({
   /** 有効な行動ごとに +1。プレイヤー単位で単調に増える */
   eventSeq: count,
 })
-export type SaveV1 = z.infer<typeof SaveV1Schema>
+export type Save = z.infer<typeof SaveSchema>

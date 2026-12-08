@@ -3,7 +3,7 @@
 // （HP バーが「せいかい！」より先に減らないように）。弱点の欄・コンボ・レベルも、再生中は cue の値を出す
 // （「じゃくてんは いきもの！」より先に弱点の欄が変わったり、「たおした！」の間にレベルが上がって見えたりしないように）。
 
-import type { SaveV1 } from '../../data/saveSchema.ts'
+import type { Save } from '../../data/saveSchema.ts'
 import { at } from '../../game/array.ts'
 import type { GameContext } from '../../game/context.ts'
 import { isWeaknessKnown, playerStatus } from '../../game/save.ts'
@@ -72,7 +72,7 @@ const COMBO_RESET_CUE_MIN = 2
  * 直前の行動の演出。prev は行動の前の save（null なら演出なし：再開やプレイヤーの切り替え）。
  * 戦闘のイベントがなければ空の列を返す。
  */
-export function buildTimeline(prev: SaveV1 | null, next: SaveV1, ctx: GameContext): Cue[] {
+export function buildTimeline(prev: Save | null, next: Save, ctx: GameContext): Cue[] {
   if (prev === null || next.events.length === 0) return []
   const run = next.run
   const playerName = next.profile.name

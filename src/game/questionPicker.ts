@@ -1,7 +1,7 @@
 // 出題（design.md 4.3・8.7、M2 の 2.6・D6）。
 // ジャンルの候補、★の先出し、★の決め方、問題を選ぶ手順 (1)〜(4)、選択肢のシャッフル、出題記録の更新。
 
-import type { GenreOption, SaveV1 } from '../data/saveSchema.ts'
+import type { GenreOption, Save } from '../data/saveSchema.ts'
 import type { Question } from '../data/schema.ts'
 import { at } from './array.ts'
 import type { Balance } from './balance.ts'
@@ -171,11 +171,11 @@ export function shuffleChoices(rng: RngState, question: Question): RngResult<str
  * stats.shown を +1 する。生成した問題は記録しない（5.4）。
  */
 export function recordShown(
-  questions: SaveV1['questions'],
+  questions: Save['questions'],
   recentIds: readonly string[],
   question: Question,
   window: number,
-): { questions: SaveV1['questions']; recentIds: string[] } {
+): { questions: Save['questions']; recentIds: string[] } {
   if (isGeneratedQuestionId(question.id)) return { questions, recentIds: [...recentIds] }
   const stat = questions.stats[question.id] ?? { shown: 0, correct: 0 }
   return {
@@ -190,10 +190,7 @@ export function recordShown(
 }
 
 /** 正解を記録する（stats.correct を +1）。生成した問題は記録しない */
-export function recordCorrect(
-  questions: SaveV1['questions'],
-  question: Question,
-): SaveV1['questions'] {
+export function recordCorrect(questions: Save['questions'], question: Question): Save['questions'] {
   if (isGeneratedQuestionId(question.id)) return questions
   const stat = questions.stats[question.id] ?? { shown: 0, correct: 0 }
   return {

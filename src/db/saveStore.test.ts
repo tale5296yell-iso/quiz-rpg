@@ -4,7 +4,7 @@ import { IDBFactory, IDBKeyRange } from 'fake-indexeddb'
 import { describe, expect, it, vi } from 'vitest'
 import { fixtureContext } from '../../tests/fixtures/content.ts'
 import { act, choose, veteran } from '../../tests/fixtures/play.ts'
-import type { SaveV1 } from '../data/saveSchema.ts'
+import type { Save } from '../data/saveSchema.ts'
 import { createSaveDb } from './db.ts'
 import { decodeSave, rawSaveId } from './decode.ts'
 import {
@@ -21,11 +21,11 @@ import {
 const ctx = fixtureContext('full')
 const DB = 'test-saves'
 
-function withId(save: SaveV1, id: string, now = 0): SaveV1 {
+function withId(save: Save, id: string, now = 0): Save {
   return { ...save, id, updatedAt: now }
 }
 
-function inBattle(id: string): SaveV1 {
+function inBattle(id: string): Save {
   const started = act(veteran(30), { type: 'startArea', areaId: 'forest', seed: 5 }, ctx)
   return withId(choose(started, ctx), id)
 }
@@ -210,7 +210,7 @@ describe('接続が切れたときの書き直し（M6 の D7）', () => {
 
   function harness(failures: readonly Error[], canReconnect = true) {
     const queue = [...failures]
-    const written: SaveV1[] = []
+    const written: Save[] = []
     let reconnects = 0
     const put = withReconnect(
       (save) => {
@@ -300,7 +300,7 @@ describe('書き込みの時間の上限（M6 の D7。エンジニア役の実�
   it('時間切れの後に開き直しが遅れて終わっても、古い save は書き直さない（新しい save を上書きしない）', async () => {
     vi.useFakeTimers()
     try {
-      const written: SaveV1[] = []
+      const written: Save[] = []
       let finishReconnect: () => void = () => undefined
       let calls = 0
       const put = withReconnect(

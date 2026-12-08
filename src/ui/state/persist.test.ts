@@ -2,10 +2,10 @@
 
 import { describe, expect, it } from 'vitest'
 import { veteran } from '../../../tests/fixtures/play.ts'
-import type { SaveV1 } from '../../data/saveSchema.ts'
+import type { Save } from '../../data/saveSchema.ts'
 import { planWrites } from './persist.ts'
 
-function player(id: string, exp = 0): SaveV1 {
+function player(id: string, exp = 0): Save {
   return { ...veteran(exp), id }
 }
 

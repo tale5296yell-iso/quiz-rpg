@@ -2,7 +2,7 @@
 // 呪文を唱えてもターンは消費しない（敵は攻撃しない）。効果がない場面では唱えられない。
 // 状態の書き換え（MP を減らす、図鑑に記録するなど）は run.ts の step が行う。
 
-import type { SaveV1 } from '../data/saveSchema.ts'
+import type { Save } from '../data/saveSchema.ts'
 import type { Balance } from './balance.ts'
 import type { GameContext } from './context.ts'
 import { learnedSpells, playerLevel } from './progression.ts'
@@ -24,7 +24,7 @@ export function healAmount(maxHp: number, balance: Balance): number {
 }
 
 /** まだ消していない、まちがいの選択肢 */
-export function remainingWrongChoices(save: SaveV1): string[] {
+export function remainingWrongChoices(save: Save): string[] {
   const current = save.run?.battle?.current
   if (current === null || current === undefined) return []
   return current.choiceOrder.filter(
@@ -33,7 +33,7 @@ export function remainingWrongChoices(save: SaveV1): string[] {
 }
 
 /** その呪文を、今この場面で唱えられるか */
-export function canCast(save: SaveV1, spell: SpellId, ctx: GameContext): boolean {
+export function canCast(save: Save, spell: SpellId, ctx: GameContext): boolean {
   const run = save.run
   const battle = run?.battle
   if (run === null || battle === null || battle === undefined) return false
@@ -62,7 +62,7 @@ export function canCast(save: SaveV1, spell: SpellId, ctx: GameContext): boolean
 }
 
 /** 呪文ごとの「習得しているか・唱えられるか」（画面のボタンと、いやしのショートカットに使う） */
-export function spellAvailability(save: SaveV1, ctx: GameContext): Record<SpellId, SpellStatus> {
+export function spellAvailability(save: Save, ctx: GameContext): Record<SpellId, SpellStatus> {
   const { level } = playerLevel(save.progress.exp, ctx.balance)
   const learned = learnedSpells(level, ctx.balance)
   const entry = (spell: SpellId): SpellStatus => ({
@@ -81,7 +81,7 @@ export function spellAvailability(save: SaveV1, ctx: GameContext): Record<SpellI
 /** ふたつけしで消す選択肢を選ぶ */
 export function pickRemovedChoices(
   rng: RngState,
-  save: SaveV1,
+  save: Save,
   balance: Balance,
 ): RngResult<string[]> {
   return sample(rng, remainingWrongChoices(save), balance.spells.futatsukeshi.removeCount)

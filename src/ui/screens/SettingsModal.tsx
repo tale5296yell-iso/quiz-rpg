@@ -4,7 +4,7 @@
 // 選んでいるものは「〇」と枠で示す（色だけにしない）。
 
 import type { ReactNode } from 'react'
-import type { SaveV1 } from '../../data/saveSchema.ts'
+import type { Save } from '../../data/saveSchema.ts'
 import { exportSave } from '../../db/exportImport.ts'
 import { canExit } from '../../game/run.ts'
 import { DIFFICULTIES, DISPLAY_MODES } from '../../game/types.ts'
@@ -49,7 +49,7 @@ function ExitConfirm({
   dispatch,
   guard,
   saving,
-}: Pick<ScreenProps, 'dispatch' | 'guard'> & { readonly save: SaveV1; readonly saving: boolean }) {
+}: Pick<ScreenProps, 'dispatch' | 'guard'> & { readonly save: Save; readonly saving: boolean }) {
   const mode = save.profile.display
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-stone-900/60 p-4">
@@ -92,7 +92,7 @@ export function SettingsModal({
   save,
   dispatch,
   guard,
-}: ScreenProps & { readonly save: SaveV1 }) {
+}: ScreenProps & { readonly save: Save }) {
   const mode = save.profile.display
   // 遊んでいる最中で、決着した結果表示でなければ出られる（判定は step と同じ canExit）
   const exitable = state.route === 'play' && canExit(save)

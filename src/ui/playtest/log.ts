@@ -3,7 +3,7 @@
 // 保存データとは別に localStorage に持つ（storage.ts）。記録の形を変えたら version を上げる。
 
 import { normalizePlayerName } from '../../data/playerName.ts'
-import type { SaveV1 } from '../../data/saveSchema.ts'
+import type { Save } from '../../data/saveSchema.ts'
 import { at } from '../../game/array.ts'
 import type { GameContext } from '../../game/context.ts'
 import { isHpDanger, isWeaknessKnown, lossAdvice, playerStatus } from '../../game/save.ts'
@@ -161,13 +161,13 @@ export function emptyLog(): PlaytestLog {
   return { version: LOG_VERSION, players: {} }
 }
 
-function battleKind(save: SaveV1): BattleKind {
+function battleKind(save: Save): BattleKind {
   const battle = save.run?.battle
   if (battle?.isTutorial === true) return 'tutorial'
   return battle?.isBoss === true ? 'boss' : 'zako'
 }
 
-function screenName(state: AppState, save: SaveV1 | null): string {
+function screenName(state: AppState, save: Save | null): string {
   if (state.route !== 'play' || save === null) return state.route
   const battle = save.run?.battle
   if (save.run === null) return 'map'

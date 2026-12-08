@@ -1,14 +1,14 @@
 // 何を保存先に書くかを決める（M4 の 2.2・D1）。純粋関数。App の effect が呼び、結果を store.put に渡す。
-// 「players の中の SaveV1 の参照が変わったら書く」。step と reducer は、変わったときだけ新しい参照を返すので、
+// 「players の中の Save の参照が変わったら書く」。step と reducer は、変わったときだけ新しい参照を返すので、
 // 回答の確定・決着・エリアの開始と終了・設定の変更（design.md 8.9）をすべて含む。
 
-import type { SaveV1 } from '../../data/saveSchema.ts'
+import type { Save } from '../../data/saveSchema.ts'
 import type { StorageStatus } from './appState.ts'
 
 export type WritePlan = {
-  readonly writes: readonly SaveV1[]
+  readonly writes: readonly Save[]
   /** 次の baseline（最後に処理した players） */
-  readonly baseline: readonly SaveV1[] | null
+  readonly baseline: readonly Save[] | null
 }
 
 /**
@@ -16,8 +16,8 @@ export type WritePlan = {
  * @param failedIds 書けなかった ID（AppState の値。正はそこだけ）
  */
 export function planWrites(
-  baseline: readonly SaveV1[] | null,
-  players: readonly SaveV1[],
+  baseline: readonly Save[] | null,
+  players: readonly Save[],
   storage: StorageStatus,
   failedIds: readonly string[],
 ): WritePlan {

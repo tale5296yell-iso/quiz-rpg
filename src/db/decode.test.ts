@@ -1,17 +1,17 @@
 import { describe, expect, it } from 'vitest'
 import { fixtureContext } from '../../tests/fixtures/content.ts'
 import { act, choose, veteran } from '../../tests/fixtures/play.ts'
-import type { SaveV1 } from '../data/saveSchema.ts'
+import type { Save } from '../data/saveSchema.ts'
 import { decodeSave, rawSaveId } from './decode.ts'
 
 const ctx = fixtureContext('full')
 
-function inBattle(): SaveV1 {
+function inBattle(): Save {
   return choose(act(veteran(30), { type: 'startArea', areaId: 'forest', seed: 3 }, ctx), ctx)
 }
 
 /** JSON の往復を通した値（保存先から読んだ値と同じ形） */
-function roundTrip(save: SaveV1): unknown {
+function roundTrip(save: Save): unknown {
   return JSON.parse(JSON.stringify(save))
 }
 
@@ -58,7 +58,7 @@ describe('decodeSave', () => {
   })
 })
 
-function roundTripObject(save: SaveV1): Record<string, unknown> {
+function roundTripObject(save: Save): Record<string, unknown> {
   const value: unknown = roundTrip(save)
   if (typeof value !== 'object' || value === null) throw new Error('オブジェクトではありません')
   return { ...value }

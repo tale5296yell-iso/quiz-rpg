@@ -1,0 +1,114 @@
+{
+  "id": "v1-no-run",
+  "schemaVersion": 1,
+  "updatedAt": 0,
+  "profile": {
+    "name": "テスト",
+    "difficulty": "relaxed",
+    "display": "kanji",
+    "createdAt": 0
+  },
+  "progress": {
+    "exp": 55,
+    "clearedAreaIds": ["forest"],
+    "lossStreaks": {}
+  },
+  "run": null,
+  "bestiary": {
+    "kinokon-forest": {
+      "status": "weaknessKnown",
+      "defeated": 1
+    },
+    "donguri-forest": {
+      "status": "met",
+      "defeated": 1
+    },
+    "hanapyon-forest": {
+      "status": "weaknessKnown",
+      "defeated": 1
+    },
+    "bunbun-forest": {
+      "status": "weaknessKnown",
+      "defeated": 1
+    },
+    "kumagon-forest": {
+      "status": "weaknessKnown",
+      "defeated": 1
+    }
+  },
+  "questions": {
+    "seenIds": [
+      "ikimono-0001",
+      "ikimono-0006",
+      "norimono-0002",
+      "rekishi-0002",
+      "tabemono-0001",
+      "kotoba-0002",
+      "tabemono-0003",
+      "rekishi-0001",
+      "norimono-0004",
+      "geijutsu-0001",
+      "eigo-0001"
+    ],
+    "stats": {
+      "ikimono-0001": {
+        "shown": 1,
+        "correct": 1
+      },
+      "ikimono-0006": {
+        "shown": 1,
+        "correct": 1
+      },
+      "norimono-0002": {
+        "shown": 1,
+        "correct": 1
+      },
+      "rekishi-0002": {
+        "shown": 1,
+        "correct": 1
+      },
+      "tabemono-0001": {
+        "shown": 1,
+        "correct": 1
+      },
+      "kotoba-0002": {
+        "shown": 1,
+        "correct": 1
+      },
+      "tabemono-0003": {
+        "shown": 1,
+        "correct": 1
+      },
+      "rekishi-0001": {
+        "shown": 1,
+        "correct": 1
+      },
+      "norimono-0004": {
+        "shown": 1,
+        "correct": 1
+      },
+      "geijutsu-0001": {
+        "shown": 1,
+        "correct": 1
+      },
+      "eigo-0001": {
+        "shown": 1,
+        "correct": 1
+      }
+    }
+  },
+  "records": {
+    "forest": {
+      "clears": 1,
+      "bestCombo": 13,
+      "fewestQuestions": 13,
+      "noDamageClear": true
+    }
+  },
+  "tutorial": {
+    "firstBattleDone": true,
+    "seenTips": []
+  },
+  "events": [],
+  "eventSeq": 52
+}

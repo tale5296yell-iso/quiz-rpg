@@ -2,7 +2,7 @@
 // IndexedDB（Dexie）版とメモリ版を同じ形（SaveStore）で持つ。開けない・時間内に開けないときはメモリ版を返し、
 // 画面は保存なしで遊ばせる。put は直列にし、そのページで最初に成功した後で persist() を1回だけ呼ぶ。
 
-import type { SaveV1 } from '../data/saveSchema.ts'
+import type { Save } from '../data/saveSchema.ts'
 import { createSaveDb, type SaveDb, type SaveDbDeps } from './db.ts'
 
 /** IndexedDB を開くのを待つ上限（古い iOS Safari などで open が応答しないとき。D12） */
@@ -43,7 +43,7 @@ export type SaveStore = {
   /** 検証の前の生の値 */
   loadAll(): Promise<unknown[]>
   /** 直列に実行する。失敗は reject */
-  put(save: SaveV1): Promise<void>
+  put(save: Save): Promise<void>
   close(): void
 }
 
@@ -58,9 +58,9 @@ export type OpenOptions = SaveDbDeps & {
 
 /** 書き込みを直列にし、最初の成功の後で onFirstSuccess を1回だけ呼ぶ put を作る */
 function serialPut(
-  write: (save: SaveV1) => Promise<unknown>,
+  write: (save: Save) => Promise<unknown>,
   onFirstSuccess: (() => Promise<unknown>) | undefined,
-): (save: SaveV1) => Promise<void> {
+): (save: Save) => Promise<void> {
   let chain: Promise<unknown> = Promise.resolve()
   let succeeded = false
   return (save) => {
@@ -77,7 +77,7 @@ function serialPut(
 
 /** メモリ版（IndexedDB が使えないとき。ページを閉じると消える）。persist は呼ばない */
 export function createMemoryStore(): SaveStore {
-  const saves = new Map<string, SaveV1>()
+  const saves = new Map<string, Save>()
   return {
     kind: 'memory',
     loadAll: () => Promise.resolve([...saves.values()]),
@@ -122,11 +122,11 @@ export function isReconnectable(error: unknown): boolean {
  * （列が次の新しい save へ進んだ後で、古い save が上書きして巻き戻らないように。エンジニア役の再レビューの推奨1）
  */
 export function withReconnect(
-  write: (save: SaveV1) => Promise<unknown>,
+  write: (save: Save) => Promise<unknown>,
   reconnect: () => Promise<unknown>,
   canReconnect: () => boolean,
   timeoutMs: number,
-): (save: SaveV1) => Promise<unknown> {
+): (save: Save) => Promise<unknown> {
   return (save) => {
     let expired = false
     const attempt = (async () => {

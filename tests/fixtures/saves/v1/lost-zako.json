@@ -1,0 +1,157 @@
+{
+  "id": "v1-lost-zako",
+  "schemaVersion": 1,
+  "updatedAt": 0,
+  "profile": {
+    "name": "テスト",
+    "difficulty": "relaxed",
+    "display": "kanji",
+    "createdAt": 0
+  },
+  "progress": {
+    "exp": 5,
+    "clearedAreaIds": [],
+    "lossStreaks": {
+      "forest": {
+        "area": 1,
+        "boss": 0
+      }
+    }
+  },
+  "run": {
+    "areaId": "forest",
+    "zakoIds": ["kinokon-forest", "fukuron-forest", "piyokoro-forest", "mokomoko-forest"],
+    "defeatedCount": 1,
+    "hp": 0,
+    "mp": 2,
+    "combo": 0,
+    "recentQuestionIds": [
+      "ikimono-0001",
+      "ikimono-0005",
+      "ikimono-0006",
+      "ikimono-0007",
+      "tabemono-0003",
+      "nazonazo-0003",
+      "kotoba-0001",
+      "chiri-0002",
+      "rekishi-0003"
+    ],
+    "questionsAnswered": 12,
+    "damageTaken": 15,
+    "bestComboInRun": 1,
+    "battle": {
+      "monsterId": "fukuron-forest",
+      "isBoss": false,
+      "isTutorial": false,
+      "enemyHp": 5,
+      "damageDealt": 1,
+      "weaknessHit": false,
+      "difficulty": "relaxed",
+      "phase": "lost",
+      "genreOptions": [
+        {
+          "genre": "rekishi"
+        },
+        {
+          "genre": "norimono"
+        },
+        {
+          "genre": "eigo"
+        },
+        {
+          "genre": "chiri"
+        }
+      ],
+      "questionCount": 8,
+      "current": {
+        "question": {
+          "id": "rekishi-0003",
+          "genre": "rekishi",
+          "stars": 3,
+          "text": "てすと：れきし ★3 の もんだい（3）",
+          "correct": "せいかい3",
+          "wrong": ["まちがいA3", "まちがいB3", "まちがいC3"],
+          "explanation": "てすとの かいせつ（れきし 3）。"
+        },
+        "drawnStars": 3,
+        "choiceOrder": ["せいかい3", "まちがいA3", "まちがいC3", "まちがいB3"],
+        "removed": [],
+        "answered": "まちがいA3"
+      },
+      "openingSpecialPending": false
+    },
+    "rngState": 729412866
+  },
+  "bestiary": {
+    "kinokon-forest": {
+      "status": "weaknessKnown",
+      "defeated": 1
+    },
+    "fukuron-forest": {
+      "status": "met",
+      "defeated": 0
+    }
+  },
+  "questions": {
+    "seenIds": [
+      "ikimono-0001",
+      "ikimono-0005",
+      "ikimono-0006",
+      "ikimono-0007",
+      "tabemono-0003",
+      "nazonazo-0003",
+      "kotoba-0001",
+      "chiri-0002",
+      "rekishi-0003"
+    ],
+    "stats": {
+      "ikimono-0001": {
+        "shown": 1,
+        "correct": 1
+      },
+      "ikimono-0005": {
+        "shown": 1,
+        "correct": 0
+      },
+      "ikimono-0006": {
+        "shown": 1,
+        "correct": 0
+      },
+      "ikimono-0007": {
+        "shown": 1,
+        "correct": 1
+      },
+      "tabemono-0003": {
+        "shown": 1,
+        "correct": 0
+      },
+      "nazonazo-0003": {
+        "shown": 1,
+        "correct": 0
+      },
+      "kotoba-0001": {
+        "shown": 1,
+        "correct": 1
+      },
+      "chiri-0002": {
+        "shown": 1,
+        "correct": 0
+      },
+      "rekishi-0003": {
+        "shown": 1,
+        "correct": 0
+      }
+    }
+  },
+  "records": {},
+  "tutorial": {
+    "firstBattleDone": true,
+    "seenTips": ["healIntro"]
+  },
+  "events": [
+    {
+      "type": "playerDefeated"
+    }
+  ],
+  "eventSeq": 40
+}

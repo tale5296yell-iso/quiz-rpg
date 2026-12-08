@@ -1,8 +1,8 @@
 // 保存データの書き出し・読み込み（design.md 8.9・8.10、M4 の 2.7）。純粋関数。
-// 1プレイヤー1ドキュメントなので、SaveV1 を包みに入れて丸ごと書き出す。読み込みは、包みを確かめてから decodeSave に通す。
+// 1プレイヤー1ドキュメントなので、Save を包みに入れて丸ごと書き出す。読み込みは、包みを確かめてから decodeSave に通す。
 // 時刻と日付の文字列は呼び出す側（画面）が作って渡す（テストが実行環境の時間帯に左右されないように）。
 
-import type { SaveV1 } from '../data/saveSchema.ts'
+import type { Save } from '../data/saveSchema.ts'
 import type { GameContext } from '../game/context.ts'
 import type { RepairKind } from '../game/repair.ts'
 import { decodeSave } from './decode.ts'
@@ -30,7 +30,7 @@ export function safeFileNamePart(text: string): string {
   return text.replace(/[\\/:*?"<>|\s\p{Cc}]/gu, '_')
 }
 
-export function exportSave(save: SaveV1, meta: ExportMeta): ExportFile {
+export function exportSave(save: Save, meta: ExportMeta): ExportFile {
   const body = { app: EXPORT_APP, kind: EXPORT_KIND, exportedAt: meta.exportedAt, save }
   return {
     fileName: `${EXPORT_APP}-${safeFileNamePart(save.profile.name)}-${meta.dateLabel}.json`,
@@ -41,7 +41,7 @@ export function exportSave(save: SaveV1, meta: ExportMeta): ExportFile {
 export type ImportFailure = 'failed' | 'newer'
 
 export type ImportResult =
-  | { readonly ok: true; readonly save: SaveV1; readonly repairs: readonly RepairKind[] }
+  | { readonly ok: true; readonly save: Save; readonly repairs: readonly RepairKind[] }
   | { readonly ok: false; readonly reason: ImportFailure }
 
 /** ファイルの大きさ（バイト）が上限を超えているか（読む前に確かめる） */
@@ -58,7 +58,7 @@ function parseJson(text: string): unknown {
   }
 }
 
-/** 読み込んだファイルの中身を、検証・移行・修復を通して SaveV1 にする */
+/** 読み込んだファイルの中身を、検証・移行・修復を通して Save にする */
 export function parseImportText(text: string, ctx: GameContext): ImportResult {
   // BOM 付きで保存し直された場合も読めるように
   const body = parseJson(text.replace(/^﻿/, ''))

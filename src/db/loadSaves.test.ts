@@ -3,13 +3,13 @@
 import { describe, expect, it } from 'vitest'
 import { fixtureContext } from '../../tests/fixtures/content.ts'
 import { act, choose, veteran } from '../../tests/fixtures/play.ts'
-import type { SaveV1 } from '../data/saveSchema.ts'
+import type { Save } from '../data/saveSchema.ts'
 import { loadSaves } from './loadSaves.ts'
 import { createMemoryStore, type SaveStore } from './saveStore.ts'
 
 const ctx = fixtureContext('full')
 
-function player(id: string, createdAt: number): SaveV1 {
+function player(id: string, createdAt: number): Save {
   const base = veteran(0)
   return { ...base, id, profile: { ...base.profile, createdAt } }
 }

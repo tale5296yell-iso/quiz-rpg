@@ -1,7 +1,7 @@
 // 画面が共通に使うもの（M3 の 2.2）。
 
 import type { Dispatch } from 'react'
-import type { SaveV1 } from '../../data/saveSchema.ts'
+import type { Save } from '../../data/saveSchema.ts'
 import type { GameContext } from '../../game/context.ts'
 import type { ActionBody } from '../../game/run.ts'
 import type { DisplayMode } from '../../game/types.ts'
@@ -18,7 +18,7 @@ export type ScreenProps = {
 }
 
 export type PlayProps = ScreenProps & {
-  readonly save: SaveV1
+  readonly save: Save
   readonly ctx: GameContext
   /** 再生中の cue（なければ null） */
   readonly cue: Cue | null
@@ -32,7 +32,7 @@ export type PlayProps = ScreenProps & {
 /** ゲームの行動を送る（画面が描いたときの eventSeq で。D18） */
 export function sendGame(
   dispatch: Dispatch<AppAction>,
-  save: SaveV1,
+  save: Save,
   bodies: readonly ActionBody[],
   via: Via = 'button',
 ): void {
@@ -42,7 +42,7 @@ export function sendGame(
 /** エリアに入る（シードは画面が作る。D11） */
 export function enterArea(
   dispatch: Dispatch<AppAction>,
-  save: SaveV1,
+  save: Save,
   areaId: string,
   fixedSeed: number | null,
 ): void {

@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest'
 import { fixtureContext } from '../../tests/fixtures/content.ts'
 import { veteran } from '../../tests/fixtures/play.ts'
-import { type SaveV1, SaveV1Schema } from '../data/saveSchema.ts'
+import { type Save, SaveSchema } from '../data/saveSchema.ts'
 import { type SimPolicy, simulateArea } from './simulate.ts'
 
 const ctx = fixtureContext('full')
@@ -16,11 +16,8 @@ const policy = (accuracy: number, overrides: Partial<SimPolicy> = {}): SimPolicy
   ...overrides,
 })
 
-const run = (
-  p: SimPolicy,
-  seed = 1,
-  extra: { save?: SaveV1; onStep?: (s: SaveV1) => SaveV1 } = {},
-) => simulateArea({ ctx, policy: p, seed, areaId: 'forest', maxQuestions: 400, ...extra })
+const run = (p: SimPolicy, seed = 1, extra: { save?: Save; onStep?: (s: Save) => Save } = {}) =>
+  simulateArea({ ctx, policy: p, seed, areaId: 'forest', maxQuestions: 400, ...extra })
 
 describe('simulateArea', () => {
   it('いつも正解：一度も負けずにクリアし、経験値はザコ4体とボスの経験値の和', () => {
@@ -96,7 +93,7 @@ describe('simulateArea', () => {
   })
 
   it('同じシードなら同じ結果。途中の save はすべてスキーマを通り、JSON で往復しても同じ', () => {
-    const states: SaveV1[] = []
+    const states: Save[] = []
     const a = run(policy(0.6), 5, {
       onStep: (s) => {
         states.push(s)
@@ -108,7 +105,7 @@ describe('simulateArea', () => {
     expect(a.questions).toBe(b.questions)
     expect(states.length).toBeGreaterThan(50)
     for (const s of states) {
-      expect(SaveV1Schema.safeParse(s).success).toBe(true)
+      expect(SaveSchema.safeParse(s).success).toBe(true)
       expect(JSON.parse(JSON.stringify(s))).toStrictEqual(s)
     }
   })

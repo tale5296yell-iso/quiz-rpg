@@ -2,7 +2,7 @@
 // コンテンツの更新で、保存した run が参照するものが消えたら run を捨てる（撤退と同じ扱い）。
 // run が残るときは、HP・MP・敵の HP を最大値に切り詰める（BALANCE やコンテンツの変更で最大値が下がった場合）。
 
-import type { SaveV1 } from '../data/saveSchema.ts'
+import type { Save } from '../data/saveSchema.ts'
 import type { GameContext } from './context.ts'
 import { playerLevel } from './progression.ts'
 
@@ -10,12 +10,12 @@ export type RepairKind = 'runDropped' | 'hpClamped' | 'mpClamped' | 'enemyHpClam
 
 export type RepairResult = {
   /** 直すところがなければ、受け取った save と同じ参照 */
-  readonly save: SaveV1
+  readonly save: Save
   readonly repairs: readonly RepairKind[]
 }
 
 /** run の参照が切れているか（R1〜R6）。切れていれば、step がその run で先へ進めない */
-function hasBrokenReference(save: SaveV1, ctx: GameContext): boolean {
+function hasBrokenReference(save: Save, ctx: GameContext): boolean {
   const run = save.run
   if (run === null) return false
   const monsters = ctx.index.monsterById
@@ -28,7 +28,7 @@ function hasBrokenReference(save: SaveV1, ctx: GameContext): boolean {
   return run.battle !== null && !monsters.has(run.battle.monsterId) // R6
 }
 
-export function repairSave(save: SaveV1, ctx: GameContext): RepairResult {
+export function repairSave(save: Save, ctx: GameContext): RepairResult {
   const run = save.run
   if (run === null) return { save, repairs: [] }
   if (hasBrokenReference(save, ctx)) {

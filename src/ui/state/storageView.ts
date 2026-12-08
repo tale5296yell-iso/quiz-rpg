@@ -1,6 +1,6 @@
 // 保存の状態から、画面に出す知らせを決める（M4 の 2.6・D11）。純粋関数。
 
-import type { SaveV1 } from '../../data/saveSchema.ts'
+import type { Save } from '../../data/saveSchema.ts'
 import type { Balance } from '../../game/balance.ts'
 import { playerStatus } from '../../game/save.ts'
 import type { TextEntry } from '../../text/entry.ts'
@@ -69,7 +69,7 @@ export type ImportConfirmView = {
   readonly older: boolean
 }
 
-function summary(save: SaveV1, balance: Balance): SaveSummary {
+function summary(save: Save, balance: Balance): SaveSummary {
   return { level: playerStatus(save, balance).level, updatedAt: save.updatedAt }
 }
 

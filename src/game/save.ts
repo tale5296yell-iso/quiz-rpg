@@ -1,7 +1,7 @@
-// 保存データ（SaveV1）を作る関数と、戦闘の外の更新、画面向けの読み出し（design.md 4.1・4.2・4.9・4.13、M2 の 2.1）。
+// 保存データ（Save）を作る関数と、戦闘の外の更新、画面向けの読み出し（design.md 4.1・4.2・4.9・4.13、M2 の 2.1）。
 // 戦闘とエリアの進行による更新は run.ts の step が行う。ここは step を通さない小さな更新だけを置く。
 
-import type { LossStreak, SaveV1 } from '../data/saveSchema.ts'
+import type { LossStreak, Save } from '../data/saveSchema.ts'
 import type { Content } from '../data/schema.ts'
 import type { Balance } from './balance.ts'
 import type { GameContext } from './context.ts'
@@ -19,7 +19,7 @@ export type NewSaveParams = {
 }
 
 /** 新しいプレイヤーの保存データ */
-export function newSave(params: NewSaveParams): SaveV1 {
+export function newSave(params: NewSaveParams): Save {
   return {
     id: params.id,
     schemaVersion: 1,
@@ -42,24 +42,24 @@ export function newSave(params: NewSaveParams): SaveV1 {
 }
 
 /** プレイヤーの並び（作った順。同じ時刻なら ID の順）。起動時の読み込みとファイルの読み込みで同じ並びにする（M4） */
-export function byCreatedAt(a: SaveV1, b: SaveV1): number {
+export function byCreatedAt(a: Save, b: Save): number {
   return a.profile.createdAt - b.profile.createdAt || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)
 }
 
 /** 難易度を変える（戦闘中なら、次の戦闘から反映される。design.md 4.2） */
-export function setDifficulty(save: SaveV1, difficulty: Difficulty): SaveV1 {
+export function setDifficulty(save: Save, difficulty: Difficulty): Save {
   if (save.profile.difficulty === difficulty) return save
   return { ...save, profile: { ...save.profile, difficulty } }
 }
 
 /** 表示モードを変える（表示だけなので、すぐ反映される。design.md 4.12） */
-export function setDisplay(save: SaveV1, display: DisplayMode): SaveV1 {
+export function setDisplay(save: Save, display: DisplayMode): Save {
   if (save.profile.display === display) return save
   return { ...save, profile: { ...save.profile, display } }
 }
 
 /** 説明を見たことを記録する（一度見た説明は繰り返さない。design.md 4.13） */
-export function markTipSeen(save: SaveV1, tipId: string): SaveV1 {
+export function markTipSeen(save: Save, tipId: string): Save {
   if (save.tutorial.seenTips.includes(tipId)) return save
   return { ...save, tutorial: { ...save.tutorial, seenTips: [...save.tutorial.seenTips, tipId] } }
 }
@@ -68,7 +68,7 @@ export function markTipSeen(save: SaveV1, tipId: string): SaveV1 {
  * チュートリアルと説明を見た記録を最初に戻す（プレイテストで、同じプレイヤーに案内をもう一度見せるため。M3 の 2.8）。
  * エリアの途中（run がある）では何もしない（チュートリアル戦の判定が途中で変わらないように）。
  */
-export function resetTutorial(save: SaveV1): SaveV1 {
+export function resetTutorial(save: Save): Save {
   if (save.run !== null) return save
   if (!save.tutorial.firstBattleDone && save.tutorial.seenTips.length === 0) return save
   return { ...save, tutorial: { firstBattleDone: false, seenTips: [] } }
@@ -84,7 +84,7 @@ export type PlayerStatus = {
   readonly spells: readonly SpellId[]
 }
 
-export function playerStatus(save: SaveV1, balance: Balance): PlayerStatus {
+export function playerStatus(save: Save, balance: Balance): PlayerStatus {
   const { level, maxHp, maxMp } = playerLevel(save.progress.exp, balance)
   return {
     level,
@@ -98,7 +98,7 @@ export function playerStatus(save: SaveV1, balance: Balance): PlayerStatus {
 
 const NO_LOSSES: LossStreak = { area: 0, boss: 0 }
 
-export function lossStreakOf(save: SaveV1, areaId: string): LossStreak {
+export function lossStreakOf(save: Save, areaId: string): LossStreak {
   return save.progress.lossStreaks[areaId] ?? NO_LOSSES
 }
 
@@ -110,7 +110,7 @@ export type LossAdvice = {
 }
 
 /** 負けた後の提案（連続敗北数による。M2 の D8・D20） */
-export function lossAdvice(save: SaveV1, areaId: string, balance: Balance): LossAdvice {
+export function lossAdvice(save: Save, areaId: string, balance: Balance): LossAdvice {
   const streak = lossStreakOf(save, areaId)
   return {
     suggestRelaxed:
@@ -130,7 +130,7 @@ export type BestiarySummary = {
 }
 
 /** 結果画面の1行表示「ずかん 4/10　じゃくてん はっけん 2」（design.md 4.9） */
-export function bestiarySummary(save: SaveV1, content: Content): BestiarySummary {
+export function bestiarySummary(save: Save, content: Content): BestiarySummary {
   const ids = content.monsters.map((m) => m.id)
   const entries = ids.flatMap((id) => save.bestiary[id] ?? [])
   return {
@@ -144,12 +144,12 @@ export function bestiarySummary(save: SaveV1, content: Content): BestiarySummary
  * 直前の行動（ザコやボスへの勝利・ボスへの敗北）で覚えた呪文（M3 の D31）。
  * 勝利の後の画面で止まるかを決める。events を読むのはここだけにする（M4 では events も保存する）。
  */
-export function spellsLearnedOnWin(save: SaveV1): SpellId[] {
+export function spellsLearnedOnWin(save: Save): SpellId[] {
   return save.events.flatMap((e) => (e.type === 'spellLearned' ? [e.spell] : []))
 }
 
 /** 敵の弱点が判明しているか（判明していれば、戦闘画面に最初から表示する） */
-export function isWeaknessKnown(save: SaveV1, monsterId: string): boolean {
+export function isWeaknessKnown(save: Save, monsterId: string): boolean {
   return save.bestiary[monsterId]?.status === 'weaknessKnown'
 }
 
@@ -157,7 +157,7 @@ export function isWeaknessKnown(save: SaveV1, monsterId: string): boolean {
  * HP が危ないか（design.md 4.13：HP が敵の攻撃力以下）。ジャンル選択と出題中だけ。
  * 危険時の案内（HP バーの点滅、いやしのショートカットを光らせる）に使う。
  */
-export function isHpDanger(save: SaveV1, ctx: GameContext): boolean {
+export function isHpDanger(save: Save, ctx: GameContext): boolean {
   const run = save.run
   const battle = run?.battle
   if (run === null || battle === null || battle === undefined) return false

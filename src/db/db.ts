@@ -2,7 +2,7 @@
 // dexie を import してよいのは src/db だけ（tests/architecture.test.ts が検査する）。
 
 import Dexie, { type DexieOptions, type Table } from 'dexie'
-import type { SaveV1 } from '../data/saveSchema.ts'
+import type { Save } from '../data/saveSchema.ts'
 
 /** 本番の DB の名前 */
 export const SAVE_DB_NAME = 'shitteru-quest'
@@ -12,8 +12,8 @@ const DB_VERSION = 1
 
 export type SaveDb = {
   readonly dexie: Dexie
-  /** 書くときは SaveV1。読んだ値は検証の前なので、unknown として扱う */
-  readonly saves: Table<SaveV1, string>
+  /** 書くときは Save。読んだ値は検証の前なので、unknown として扱う */
+  readonly saves: Table<Save, string>
 }
 
 export type SaveDbDeps = Pick<DexieOptions, 'indexedDB' | 'IDBKeyRange'>
@@ -25,5 +25,5 @@ export function createSaveDb(name: string, deps: SaveDbDeps = {}): SaveDb {
   if (deps.IDBKeyRange !== undefined) options.IDBKeyRange = deps.IDBKeyRange
   const dexie = new Dexie(name, options)
   dexie.version(DB_VERSION).stores({ saves: 'id' })
-  return { dexie, saves: dexie.table<SaveV1, string>('saves') }
+  return { dexie, saves: dexie.table<Save, string>('saves') }
 }

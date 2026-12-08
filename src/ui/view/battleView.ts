@@ -2,13 +2,7 @@
 // 吹き出しは1度に1つ。優先順位：危険時の案内 ＞ いやしの説明 ＞ チュートリアル ＞ 新しい呪文の案内（D25）。
 // 画面が出した説明は、seenTips に画面の ID で記録する（D24）。その判定は visibleTipIds が1か所で行う。
 
-import type {
-  BattleState,
-  GameEvent,
-  GenreOption,
-  RunState,
-  SaveV1,
-} from '../../data/saveSchema.ts'
+import type { BattleState, GameEvent, GenreOption, RunState, Save } from '../../data/saveSchema.ts'
 import type { Monster, Question } from '../../data/schema.ts'
 import type { GameContext } from '../../game/context.ts'
 import { type ComboHint, comboHint } from '../../game/damage.ts'
@@ -129,7 +123,7 @@ function findEvent<T extends GameEvent['type']>(
   return events.find((e): e is Extract<GameEvent, { type: T }> => e.type === type)
 }
 
-function spellReason(save: SaveV1, spell: SpellId, ctx: GameContext): TextEntry | null {
+function spellReason(save: Save, spell: SpellId, ctx: GameContext): TextEntry | null {
   if (canCast(save, spell, ctx)) return null
   const run = save.run
   const battle = run?.battle
@@ -151,7 +145,7 @@ function bubble(id: BubbleId, text: string, place: Bubble['place'], tipId: strin
 
 /** 吹き出しと、光らせるもの（優先順位どおりに1つだけ） */
 function bubbleOf(
-  save: SaveV1,
+  save: Save,
   run: RunState,
   battle: BattleState,
   monster: Monster,
@@ -241,7 +235,7 @@ function genreButtons(options: readonly GenreOption[], weakness: GenreId | null)
 }
 
 /** 戦闘画面の見え方。戦闘中でなければ null */
-export function battleView(save: SaveV1, ctx: GameContext): BattleView | null {
+export function battleView(save: Save, ctx: GameContext): BattleView | null {
   const run = save.run
   const battle = run?.battle
   if (run === null || battle === null || battle === undefined) return null
@@ -326,7 +320,7 @@ export function battleView(save: SaveV1, ctx: GameContext): BattleView | null {
  * 今の画面に出ている、seenTips に記録する説明の ID（D24）。画面と reducer の両方がこれを使う。
  * 戦闘中は吹き出し、勝利・敗北の画面では覚えた呪文の説明。
  */
-export function visibleTipIds(save: SaveV1, ctx: GameContext): string[] {
+export function visibleTipIds(save: Save, ctx: GameContext): string[] {
   const battle = save.run?.battle
   if (battle === null || battle === undefined) return []
   if (battle.phase === 'won' || battle.phase === 'lost') {

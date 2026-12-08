@@ -1,0 +1,183 @@
+{
+  "id": "v1-result-attack-opening",
+  "schemaVersion": 1,
+  "updatedAt": 0,
+  "profile": {
+    "name": "テスト",
+    "difficulty": "relaxed",
+    "display": "kanji",
+    "createdAt": 0
+  },
+  "progress": {
+    "exp": 24,
+    "clearedAreaIds": [],
+    "lossStreaks": {}
+  },
+  "run": {
+    "areaId": "forest",
+    "zakoIds": ["kinokon-forest", "mokomoko-forest", "maimain-forest", "hanapyon-forest"],
+    "defeatedCount": 4,
+    "hp": 15,
+    "mp": 4,
+    "combo": 4,
+    "recentQuestionIds": [
+      "ikimono-0006",
+      "ikimono-0007",
+      "nazonazo-0003",
+      "geijutsu-0004",
+      "sports-0001",
+      "nazonazo-0002",
+      "rika-0002",
+      "sports-0002",
+      "ikimono-0002",
+      "nazonazo-0001"
+    ],
+    "questionsAnswered": 10,
+    "damageTaken": 1,
+    "bestComboInRun": 5,
+    "battle": {
+      "monsterId": "kumagon-forest",
+      "isBoss": true,
+      "isTutorial": false,
+      "enemyHp": 14,
+      "damageDealt": 2,
+      "weaknessHit": false,
+      "difficulty": "relaxed",
+      "phase": "result",
+      "genreOptions": [
+        {
+          "genre": "nazonazo"
+        },
+        {
+          "genre": "geijutsu"
+        },
+        {
+          "genre": "eigo"
+        },
+        {
+          "genre": "rekishi"
+        }
+      ],
+      "questionCount": 1,
+      "current": {
+        "question": {
+          "id": "nazonazo-0001",
+          "genre": "nazonazo",
+          "stars": 1,
+          "text": "てすと：なぞなぞ ★1 の もんだい（1）",
+          "correct": "せいかい1",
+          "wrong": ["まちがいA1", "まちがいB1", "まちがいC1"],
+          "explanation": "てすとの かいせつ（なぞなぞ 1）。"
+        },
+        "drawnStars": 1,
+        "choiceOrder": ["まちがいC1", "まちがいA1", "せいかい1", "まちがいB1"],
+        "removed": [],
+        "answered": "せいかい1"
+      },
+      "openingSpecialPending": false
+    },
+    "rngState": 1496707238
+  },
+  "bestiary": {
+    "kinokon-forest": {
+      "status": "weaknessKnown",
+      "defeated": 1
+    },
+    "mokomoko-forest": {
+      "status": "met",
+      "defeated": 1
+    },
+    "maimain-forest": {
+      "status": "weaknessKnown",
+      "defeated": 1
+    },
+    "hanapyon-forest": {
+      "status": "weaknessKnown",
+      "defeated": 1
+    },
+    "kumagon-forest": {
+      "status": "weaknessKnown",
+      "defeated": 0
+    }
+  },
+  "questions": {
+    "seenIds": [
+      "ikimono-0006",
+      "ikimono-0007",
+      "nazonazo-0003",
+      "geijutsu-0004",
+      "sports-0001",
+      "nazonazo-0002",
+      "rika-0002",
+      "sports-0002",
+      "ikimono-0002",
+      "nazonazo-0001"
+    ],
+    "stats": {
+      "ikimono-0006": {
+        "shown": 1,
+        "correct": 1
+      },
+      "ikimono-0007": {
+        "shown": 1,
+        "correct": 1
+      },
+      "nazonazo-0003": {
+        "shown": 1,
+        "correct": 1
+      },
+      "geijutsu-0004": {
+        "shown": 1,
+        "correct": 1
+      },
+      "sports-0001": {
+        "shown": 1,
+        "correct": 1
+      },
+      "nazonazo-0002": {
+        "shown": 1,
+        "correct": 0
+      },
+      "rika-0002": {
+        "shown": 1,
+        "correct": 1
+      },
+      "sports-0002": {
+        "shown": 1,
+        "correct": 1
+      },
+      "ikimono-0002": {
+        "shown": 1,
+        "correct": 1
+      },
+      "nazonazo-0001": {
+        "shown": 1,
+        "correct": 1
+      }
+    }
+  },
+  "records": {},
+  "tutorial": {
+    "firstBattleDone": true,
+    "seenTips": []
+  },
+  "events": [
+    {
+      "type": "answered",
+      "correct": true,
+      "choice": "せいかい1",
+      "correctChoice": "せいかい1",
+      "comboAfter": 4
+    },
+    {
+      "type": "playerAttack",
+      "damage": 2,
+      "kind": "special",
+      "weakness": false,
+      "opening": true,
+      "enemyHpAfter": 14,
+      "finishing": false
+    }
+  ],
+  "eventSeq": 41
+}

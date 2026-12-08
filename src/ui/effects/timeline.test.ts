@@ -10,12 +10,12 @@ import {
   choose,
   fresh,
 } from '../../../tests/fixtures/play.ts'
-import type { SaveV1 } from '../../data/saveSchema.ts'
+import type { Save } from '../../data/saveSchema.ts'
 import { buildTimeline } from './timeline.ts'
 
 const ctx = fixtureContext('full')
 
-function enter(save: SaveV1 = fresh()): SaveV1 {
+function enter(save: Save = fresh()): Save {
   return act(save, { type: 'startArea', areaId: 'forest', seed: 3 }, ctx)
 }
 
@@ -31,7 +31,7 @@ describe('buildTimeline', () => {
   })
 
   it('チュートリアル以外の挑戦の1体目は、テーマの一言を添える', () => {
-    const done: SaveV1 = { ...fresh(), tutorial: { firstBattleDone: true, seenTips: [] } }
+    const done: Save = { ...fresh(), tutorial: { firstBattleDone: true, seenTips: [] } }
     const cues = buildTimeline(done, enter(done), ctx)
     expect(cues.map((c) => c.kind)).toEqual(['appear', 'themeHint'])
   })
@@ -68,7 +68,7 @@ describe('buildTimeline', () => {
 
   it('不正解のコンボは「コンボが とぎれた」の cue まで残る', () => {
     const asked = choose(enter(), ctx, 'ikimono')
-    const withCombo: SaveV1 = {
+    const withCombo: Save = {
       ...asked,
       run: asked.run === null ? null : { ...asked.run, combo: 3 },
     }
@@ -91,7 +91,7 @@ describe('buildTimeline', () => {
 
   it('呪文：いやしは MP が減り、HP が増える', () => {
     const asked = choose(enter(), ctx, 'ikimono')
-    const hurt: SaveV1 = { ...asked, run: asked.run === null ? null : { ...asked.run, hp: 2 } }
+    const hurt: Save = { ...asked, run: asked.run === null ? null : { ...asked.run, hp: 2 } }
     const healed = act(hurt, { type: 'castSpell', spell: 'iyashi' }, ctx)
     const cues = buildTimeline(hurt, healed, ctx)
     expect(cues.map((c) => c.kind)).toEqual(['heal'])
@@ -107,7 +107,7 @@ describe('buildTimeline', () => {
   })
 
   /** とどめの結果表示まで正解で進め、その save（「次へ」の前）を返す */
-  function finishingBlow(save: SaveV1): SaveV1 {
+  function finishingBlow(save: Save): Save {
     let s = save
     for (let i = 0; i < 100; i++) {
       s = answerRight(choose(s, ctx), ctx)
@@ -118,7 +118,7 @@ describe('buildTimeline', () => {
   }
 
   /** 経験値を exp にした save */
-  function withExp(save: SaveV1, exp: number): SaveV1 {
+  function withExp(save: Save, exp: number): Save {
     return { ...save, progress: { ...save.progress, exp } }
   }
 
@@ -131,7 +131,7 @@ describe('buildTimeline', () => {
 
   it('ボスを倒したときは、倒した の cue だけ（クリアの画面に任せる）', () => {
     const start = enter(withExp(fresh(), (ctx.balance.expTable[1] ?? 0) - 1))
-    const asBoss: SaveV1 = {
+    const asBoss: Save = {
       ...start,
       run:
         start.run === null ? null : { ...start.run, battle: { ...battleOf(start), isBoss: true } },

@@ -1,8 +1,8 @@
 // エリアの進行と戦闘の状態遷移（design.md 3.2・4章・8.8、M2 の 2.3・D1〜D10・D16・D18・D19）。
-// step は保存データ（SaveV1）を受け取り、新しい保存データを返す純粋関数。入力は書き換えない。
+// step は保存データ（Save）を受け取り、新しい保存データを返す純粋関数。入力は書き換えない。
 // 無効な行動では、受け取った save をそのまま（同じ参照で）返す。
 
-import type { AreaRecord, BattleState, GameEvent, RunState, SaveV1 } from '../data/saveSchema.ts'
+import type { AreaRecord, BattleState, GameEvent, RunState, Save } from '../data/saveSchema.ts'
 import type { Area, Monster } from '../data/schema.ts'
 import { at } from './array.ts'
 import type { GameContext } from './context.ts'
@@ -40,13 +40,13 @@ export type ActionBody =
 export type Action = { readonly seq: number } & ActionBody
 
 /** 行動の結果（events と eventSeq は step がまとめて入れる） */
-type Outcome = { readonly save: SaveV1; readonly events: readonly GameEvent[] }
+type Outcome = { readonly save: Save; readonly events: readonly GameEvent[] }
 
 /**
  * 状態遷移。有効な行動なら events を置き換えて eventSeq を +1 した新しい save を、
  * 無効な行動なら受け取った save をそのまま返す。
  */
-export function step(save: SaveV1, action: Action, ctx: GameContext): SaveV1 {
+export function step(save: Save, action: Action, ctx: GameContext): Save {
   if (action.seq !== save.eventSeq) return save
   const outcome = apply(save, action, ctx)
   if (outcome === null) return save
@@ -59,14 +59,14 @@ export function step(save: SaveV1, action: Action, ctx: GameContext): SaveV1 {
  * （「次へ」で勝敗を反映する前に出ると、敗北の記録や勝利の経験値をすり抜けるため）。
  * 画面も同じ関数で［エリアを 出る］を出すかを決める。
  */
-export function canExit(save: SaveV1): boolean {
+export function canExit(save: Save): boolean {
   const run = save.run
   if (run === null) return false
   const battle = run.battle
   return !(battle !== null && battle.phase === 'result' && (battle.enemyHp === 0 || run.hp === 0))
 }
 
-function apply(save: SaveV1, action: Action, ctx: GameContext): Outcome | null {
+function apply(save: Save, action: Action, ctx: GameContext): Outcome | null {
   const run = save.run
   if (action.type === 'startArea') {
     return run === null ? startArea(save, action.areaId, action.seed, ctx) : null
@@ -113,7 +113,7 @@ function apply(save: SaveV1, action: Action, ctx: GameContext): Outcome | null {
 }
 
 type BattleCtx = {
-  readonly save: SaveV1
+  readonly save: Save
   readonly run: RunState
   readonly battle: BattleState
   readonly area: Area
@@ -123,7 +123,7 @@ type BattleCtx = {
 
 // ── エリアの開始と、挑戦の作り直し ──
 
-function startArea(save: SaveV1, areaId: string, seed: number, ctx: GameContext): Outcome | null {
+function startArea(save: Save, areaId: string, seed: number, ctx: GameContext): Outcome | null {
   const area = ctx.index.areaById.get(areaId)
   if (area === undefined) return null
   if (!unlockedAreaIds(ctx.content.areas, save.progress.clearedAreaIds).includes(areaId)) {
@@ -135,7 +135,7 @@ function startArea(save: SaveV1, areaId: string, seed: number, ctx: GameContext)
 
 /** 入口からの新しい挑戦（HP・MP 全快、コンボ0、ザコの並びを決め、1体目の戦闘を始める） */
 function beginAttempt(
-  save: SaveV1,
+  save: Save,
   area: Area,
   rng: RngState,
   recentQuestionIds: readonly string[],
@@ -168,7 +168,7 @@ function beginAttempt(
  */
 function pickZakoIds(
   rng: RngState,
-  save: SaveV1,
+  save: Save,
   area: Area,
   ctx: GameContext,
 ): [string[], RngState] {
@@ -199,7 +199,7 @@ function pickZakoIds(
   return [tutorialId === null ? chosen : [tutorialId, ...chosen], state]
 }
 
-function advance(save: SaveV1, run: RunState, area: Area, ctx: GameContext): Outcome | null {
+function advance(save: Save, run: RunState, area: Area, ctx: GameContext): Outcome | null {
   if (run.defeatedCount >= area.stageCount) {
     return startBattle(save, run, area, area.bossId, true, ctx)
   }
@@ -230,7 +230,7 @@ function tutorialStarsOf(battle: BattleState, monster: Monster): TutorialStars |
 }
 
 function startBattle(
-  save: SaveV1,
+  save: Save,
   run: RunState,
   area: Area,
   monsterId: string,
@@ -427,7 +427,7 @@ function answer(c: BattleCtx, choice: string): Outcome | null {
   if (c.run.combo > 0) events.push({ type: 'comboReset', previous: c.run.combo })
   const showHealIntro = shouldShowHealIntro(c, hpAfter)
   if (showHealIntro) events.push({ type: 'tip', tip: 'healIntro' })
-  const save: SaveV1 = {
+  const save: Save = {
     ...c.save,
     tutorial: showHealIntro
       ? { ...c.save.tutorial, seenTips: [...c.save.tutorial.seenTips, 'healIntro'] }
@@ -460,13 +460,13 @@ function shouldShowHealIntro(c: BattleCtx, hpAfter: number): boolean {
 
 /** 経験値を足す。heal なら、レベルアップで増えた最大HP・MP の分だけ回復する（4.7） */
 function gainExp(
-  save: SaveV1,
+  save: Save,
   run: RunState,
   amount: number,
   reason: 'victory' | 'bossDefeat',
   heal: boolean,
   ctx: GameContext,
-): { save: SaveV1; run: RunState; events: GameEvent[] } {
+): { save: Save; run: RunState; events: GameEvent[] } {
   const before = playerLevel(save.progress.exp, ctx.balance)
   const exp = save.progress.exp + amount
   const after = playerLevel(exp, ctx.balance)
@@ -518,7 +518,7 @@ function resolveResult(c: BattleCtx): Outcome | null {
 /** 勝利の反映（経験値はここで1回だけ付く。D4） */
 function win(c: BattleCtx): Outcome {
   const entry = c.save.bestiary[c.monster.id] ?? { status: 'met', defeated: 0 }
-  const withBestiary: SaveV1 = {
+  const withBestiary: Save = {
     ...c.save,
     bestiary: { ...c.save.bestiary, [c.monster.id]: { ...entry, defeated: entry.defeated + 1 } },
   }
@@ -601,7 +601,7 @@ function updateRecord(
 function lose(c: BattleCtx): Outcome {
   const areaId = c.area.id
   const streak = lossStreakOf(c.save, areaId)
-  const withStreak: SaveV1 = {
+  const withStreak: Save = {
     ...c.save,
     progress: {
       ...c.save.progress,

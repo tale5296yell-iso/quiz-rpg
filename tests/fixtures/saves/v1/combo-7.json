@@ -1,0 +1,134 @@
+{
+  "id": "v1-combo-7",
+  "schemaVersion": 1,
+  "updatedAt": 0,
+  "profile": {
+    "name": "テスト",
+    "difficulty": "relaxed",
+    "display": "kanji",
+    "createdAt": 0
+  },
+  "progress": {
+    "exp": 19,
+    "clearedAreaIds": [],
+    "lossStreaks": {}
+  },
+  "run": {
+    "areaId": "forest",
+    "zakoIds": ["kinokon-forest", "donguri-forest", "hanapyon-forest", "bunbun-forest"],
+    "defeatedCount": 3,
+    "hp": 13,
+    "mp": 4,
+    "combo": 7,
+    "recentQuestionIds": [
+      "ikimono-0001",
+      "ikimono-0006",
+      "geijutsu-0004",
+      "rekishi-0002",
+      "eigo-0002",
+      "rekishi-0003",
+      "kotoba-0001"
+    ],
+    "questionsAnswered": 7,
+    "damageTaken": 0,
+    "bestComboInRun": 7,
+    "battle": {
+      "monsterId": "bunbun-forest",
+      "isBoss": false,
+      "isTutorial": false,
+      "enemyHp": 3,
+      "damageDealt": 1,
+      "weaknessHit": false,
+      "difficulty": "relaxed",
+      "phase": "selectGenre",
+      "genreOptions": [
+        {
+          "genre": "kotoba",
+          "stars": 2
+        },
+        {
+          "genre": "sports",
+          "stars": 2
+        },
+        {
+          "genre": "chiri",
+          "stars": 1
+        },
+        {
+          "genre": "eigo",
+          "stars": 1
+        }
+      ],
+      "questionCount": 1,
+      "current": null,
+      "openingSpecialPending": false
+    },
+    "rngState": 4087991106
+  },
+  "bestiary": {
+    "kinokon-forest": {
+      "status": "weaknessKnown",
+      "defeated": 1
+    },
+    "donguri-forest": {
+      "status": "met",
+      "defeated": 1
+    },
+    "hanapyon-forest": {
+      "status": "weaknessKnown",
+      "defeated": 1
+    },
+    "bunbun-forest": {
+      "status": "weaknessKnown",
+      "defeated": 0
+    }
+  },
+  "questions": {
+    "seenIds": [
+      "ikimono-0001",
+      "ikimono-0006",
+      "geijutsu-0004",
+      "rekishi-0002",
+      "eigo-0002",
+      "rekishi-0003",
+      "kotoba-0001"
+    ],
+    "stats": {
+      "ikimono-0001": {
+        "shown": 1,
+        "correct": 1
+      },
+      "ikimono-0006": {
+        "shown": 1,
+        "correct": 1
+      },
+      "geijutsu-0004": {
+        "shown": 1,
+        "correct": 1
+      },
+      "rekishi-0002": {
+        "shown": 1,
+        "correct": 1
+      },
+      "eigo-0002": {
+        "shown": 1,
+        "correct": 1
+      },
+      "rekishi-0003": {
+        "shown": 1,
+        "correct": 1
+      },
+      "kotoba-0001": {
+        "shown": 1,
+        "correct": 1
+      }
+    }
+  },
+  "records": {},
+  "tutorial": {
+    "firstBattleDone": true,
+    "seenTips": []
+  },
+  "events": [],
+  "eventSeq": 30
+}

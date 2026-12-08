@@ -1,0 +1,129 @@
+{
+  "id": "v1-won-levelup",
+  "schemaVersion": 1,
+  "updatedAt": 0,
+  "profile": {
+    "name": "テスト",
+    "difficulty": "relaxed",
+    "display": "kanji",
+    "createdAt": 0
+  },
+  "progress": {
+    "exp": 12,
+    "clearedAreaIds": [],
+    "lossStreaks": {}
+  },
+  "run": {
+    "areaId": "forest",
+    "zakoIds": ["kinokon-forest", "donguri-forest", "hanapyon-forest", "bunbun-forest"],
+    "defeatedCount": 2,
+    "hp": 13,
+    "mp": 6,
+    "combo": 4,
+    "recentQuestionIds": ["ikimono-0001", "ikimono-0006", "norimono-0002", "rekishi-0002"],
+    "questionsAnswered": 4,
+    "damageTaken": 0,
+    "bestComboInRun": 4,
+    "battle": {
+      "monsterId": "donguri-forest",
+      "isBoss": false,
+      "isTutorial": false,
+      "enemyHp": 0,
+      "damageDealt": 6,
+      "weaknessHit": false,
+      "difficulty": "relaxed",
+      "phase": "won",
+      "genreOptions": [
+        {
+          "genre": "norimono"
+        },
+        {
+          "genre": "sports"
+        },
+        {
+          "genre": "sansu"
+        },
+        {
+          "genre": "rekishi"
+        }
+      ],
+      "questionCount": 2,
+      "current": {
+        "question": {
+          "id": "rekishi-0002",
+          "genre": "rekishi",
+          "stars": 2,
+          "text": "てすと：れきし ★2 の もんだい（2）",
+          "correct": "せいかい2",
+          "wrong": ["まちがいA2", "まちがいB2", "まちがいC2"],
+          "explanation": "てすとの かいせつ（れきし 2）。"
+        },
+        "drawnStars": 2,
+        "choiceOrder": ["まちがいA2", "まちがいC2", "まちがいB2", "せいかい2"],
+        "removed": [],
+        "answered": "せいかい2"
+      },
+      "openingSpecialPending": false
+    },
+    "rngState": 1760048317
+  },
+  "bestiary": {
+    "kinokon-forest": {
+      "status": "weaknessKnown",
+      "defeated": 1
+    },
+    "donguri-forest": {
+      "status": "met",
+      "defeated": 1
+    }
+  },
+  "questions": {
+    "seenIds": ["ikimono-0001", "ikimono-0006", "norimono-0002", "rekishi-0002"],
+    "stats": {
+      "ikimono-0001": {
+        "shown": 1,
+        "correct": 1
+      },
+      "ikimono-0006": {
+        "shown": 1,
+        "correct": 1
+      },
+      "norimono-0002": {
+        "shown": 1,
+        "correct": 1
+      },
+      "rekishi-0002": {
+        "shown": 1,
+        "correct": 1
+      }
+    }
+  },
+  "records": {},
+  "tutorial": {
+    "firstBattleDone": true,
+    "seenTips": []
+  },
+  "events": [
+    {
+      "type": "enemyDefeated",
+      "monsterId": "donguri-forest"
+    },
+    {
+      "type": "expGained",
+      "amount": 7,
+      "reason": "victory"
+    },
+    {
+      "type": "levelUp",
+      "from": 1,
+      "to": 2,
+      "maxHpGain": 3,
+      "maxMpGain": 1
+    },
+    {
+      "type": "spellLearned",
+      "spell": "miyaburu"
+    }
+  ],
+  "eventSeq": 15
+}

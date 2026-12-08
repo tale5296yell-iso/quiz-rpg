@@ -1,0 +1,177 @@
+{
+  "id": "v1-result-attack-super",
+  "schemaVersion": 1,
+  "updatedAt": 0,
+  "profile": {
+    "name": "テスト",
+    "difficulty": "relaxed",
+    "display": "kanji",
+    "createdAt": 0
+  },
+  "progress": {
+    "exp": 25,
+    "clearedAreaIds": [],
+    "lossStreaks": {}
+  },
+  "run": {
+    "areaId": "forest",
+    "zakoIds": ["kinokon-forest", "donguri-forest", "hanapyon-forest", "bunbun-forest"],
+    "defeatedCount": 4,
+    "hp": 16,
+    "mp": 4,
+    "combo": 10,
+    "recentQuestionIds": [
+      "ikimono-0001",
+      "ikimono-0006",
+      "norimono-0002",
+      "rekishi-0002",
+      "tabemono-0001",
+      "kotoba-0002",
+      "tabemono-0003",
+      "rekishi-0001",
+      "norimono-0004"
+    ],
+    "questionsAnswered": 10,
+    "damageTaken": 0,
+    "bestComboInRun": 10,
+    "battle": {
+      "monsterId": "kumagon-forest",
+      "isBoss": true,
+      "isTutorial": false,
+      "enemyHp": 4,
+      "damageDealt": 12,
+      "weaknessHit": false,
+      "difficulty": "relaxed",
+      "phase": "result",
+      "genreOptions": [
+        {
+          "genre": "sports"
+        },
+        {
+          "genre": "norimono"
+        },
+        {
+          "genre": "kotoba"
+        },
+        {
+          "genre": "sansu"
+        }
+      ],
+      "questionCount": 1,
+      "current": {
+        "question": {
+          "id": "norimono-0004",
+          "genre": "norimono",
+          "stars": 4,
+          "text": "てすと：のりもの ★4 の もんだい（4）",
+          "correct": "せいかい4",
+          "wrong": ["まちがいA4", "まちがいB4", "まちがいC4"],
+          "explanation": "てすとの かいせつ（のりもの 4）。"
+        },
+        "drawnStars": 4,
+        "choiceOrder": ["まちがいC4", "せいかい4", "まちがいA4", "まちがいB4"],
+        "removed": [],
+        "answered": "せいかい4"
+      },
+      "openingSpecialPending": false
+    },
+    "rngState": 3896167515
+  },
+  "bestiary": {
+    "kinokon-forest": {
+      "status": "weaknessKnown",
+      "defeated": 1
+    },
+    "donguri-forest": {
+      "status": "met",
+      "defeated": 1
+    },
+    "hanapyon-forest": {
+      "status": "weaknessKnown",
+      "defeated": 1
+    },
+    "bunbun-forest": {
+      "status": "weaknessKnown",
+      "defeated": 1
+    },
+    "kumagon-forest": {
+      "status": "weaknessKnown",
+      "defeated": 0
+    }
+  },
+  "questions": {
+    "seenIds": [
+      "ikimono-0001",
+      "ikimono-0006",
+      "norimono-0002",
+      "rekishi-0002",
+      "tabemono-0001",
+      "kotoba-0002",
+      "tabemono-0003",
+      "rekishi-0001",
+      "norimono-0004"
+    ],
+    "stats": {
+      "ikimono-0001": {
+        "shown": 1,
+        "correct": 1
+      },
+      "ikimono-0006": {
+        "shown": 1,
+        "correct": 1
+      },
+      "norimono-0002": {
+        "shown": 1,
+        "correct": 1
+      },
+      "rekishi-0002": {
+        "shown": 1,
+        "correct": 1
+      },
+      "tabemono-0001": {
+        "shown": 1,
+        "correct": 1
+      },
+      "kotoba-0002": {
+        "shown": 1,
+        "correct": 1
+      },
+      "tabemono-0003": {
+        "shown": 1,
+        "correct": 1
+      },
+      "rekishi-0001": {
+        "shown": 1,
+        "correct": 1
+      },
+      "norimono-0004": {
+        "shown": 1,
+        "correct": 1
+      }
+    }
+  },
+  "records": {},
+  "tutorial": {
+    "firstBattleDone": true,
+    "seenTips": []
+  },
+  "events": [
+    {
+      "type": "answered",
+      "correct": true,
+      "choice": "せいかい4",
+      "correctChoice": "せいかい4",
+      "comboAfter": 10
+    },
+    {
+      "type": "playerAttack",
+      "damage": 12,
+      "kind": "super",
+      "weakness": false,
+      "opening": false,
+      "enemyHpAfter": 4,
+      "finishing": false
+    }
+  ],
+  "eventSeq": 41
+}

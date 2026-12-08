@@ -5,7 +5,7 @@
 // 戦闘の間から再開したとき（battle が null）は、進み具合と［次へ 進む］［設定］を出す（撤退は設定から確かめつき。M4 の D9）。
 // ボスに勝ったら、エリアクリアの結果（記録・しんきろく・図鑑の1行）と［つぎへ］。
 
-import type { SaveV1 } from '../../data/saveSchema.ts'
+import type { Save } from '../../data/saveSchema.ts'
 import type { GameContext } from '../../game/context.ts'
 import type { ActionBody } from '../../game/run.ts'
 import { playerStatus } from '../../game/save.ts'
@@ -18,7 +18,7 @@ import { Ruby } from '../components/Ruby.tsx'
 import { nextIsBoss, type OutcomeView, outcomeView } from '../view/outcomeView.ts'
 import { type PlayProps, sendGame } from './shared.ts'
 
-function Progress({ save, ctx }: { readonly save: SaveV1; readonly ctx: GameContext }) {
+function Progress({ save, ctx }: { readonly save: Save; readonly ctx: GameContext }) {
   const run = save.run
   if (run === null) return null
   const area = ctx.index.areaById.get(run.areaId)
@@ -61,7 +61,7 @@ function MonsterNote({
   mode,
 }: {
   readonly view: OutcomeView
-  readonly mode: SaveV1['profile']['display']
+  readonly mode: Save['profile']['display']
 }) {
   return (
     <section className="panel flex gap-3 rounded-2xl p-3 text-sm">
@@ -186,7 +186,7 @@ function RecordLine({
 }: {
   readonly text: string
   readonly isNew: boolean
-  readonly mode: SaveV1['profile']['display']
+  readonly mode: Save['profile']['display']
 }) {
   return (
     <li>

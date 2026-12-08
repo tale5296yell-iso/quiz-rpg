@@ -1,0 +1,56 @@
+{
+  "id": "v1-production-interlude",
+  "schemaVersion": 1,
+  "updatedAt": 0,
+  "profile": {
+    "name": "テスト",
+    "difficulty": "relaxed",
+    "display": "kanji",
+    "createdAt": 0
+  },
+  "progress": {
+    "exp": 5,
+    "clearedAreaIds": [],
+    "lossStreaks": {}
+  },
+  "run": {
+    "areaId": "forest",
+    "zakoIds": ["kinokon-forest", "donguri-forest", "hanapyon-forest", "bunbun-forest"],
+    "defeatedCount": 1,
+    "hp": 10,
+    "mp": 5,
+    "combo": 2,
+    "recentQuestionIds": ["ikimono-0001", "ikimono-0005"],
+    "questionsAnswered": 2,
+    "damageTaken": 0,
+    "bestComboInRun": 2,
+    "battle": null,
+    "rngState": 3279484445
+  },
+  "bestiary": {
+    "kinokon-forest": {
+      "status": "weaknessKnown",
+      "defeated": 1
+    }
+  },
+  "questions": {
+    "seenIds": ["ikimono-0001", "ikimono-0005"],
+    "stats": {
+      "ikimono-0001": {
+        "shown": 1,
+        "correct": 1
+      },
+      "ikimono-0005": {
+        "shown": 1,
+        "correct": 1
+      }
+    }
+  },
+  "records": {},
+  "tutorial": {
+    "firstBattleDone": true,
+    "seenTips": []
+  },
+  "events": [],
+  "eventSeq": 8
+}

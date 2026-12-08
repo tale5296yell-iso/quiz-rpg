@@ -5,7 +5,7 @@
 import { lazy, type ReactNode, Suspense, useEffect, useReducer, useRef, useState } from 'react'
 import { toPlainText } from './data/furigana.ts'
 import { loadContent, loadFixtureContent } from './data/load.ts'
-import type { SaveV1 } from './data/saveSchema.ts'
+import type { Save } from './data/saveSchema.ts'
 import { SAVE_DB_NAME } from './db/db.ts'
 import { loadSaves } from './db/loadSaves.ts'
 import { openSaveStore, type SaveStore } from './db/saveStore.ts'
@@ -67,7 +67,7 @@ export function App() {
   // 保存先（M4 の 2.2）。起動の effect が開き、保存の effect が使う
   const storeRef = useRef<SaveStore | null>(null)
   /** 最後に保存の判断をした players（読み込み直後は null。M4 の 2.2） */
-  const baselineRef = useRef<readonly SaveV1[] | null>(null)
+  const baselineRef = useRef<readonly Save[] | null>(null)
 
   // コンテンツの読み込み（開発ビルドでは ?content=fixtures などを読む）→ 保存先を開いて、プレイヤーを読み込む
   useEffect(() => {

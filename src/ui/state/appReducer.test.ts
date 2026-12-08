@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest'
 import { readyState } from '../../../tests/fixtures/appState.ts'
 import { normalizePlayerName } from '../../data/playerName.ts'
-import type { SaveV1 } from '../../data/saveSchema.ts'
+import type { Save } from '../../data/saveSchema.ts'
 import { BALANCE } from '../../game/balance.ts'
 import type { ActionBody } from '../../game/run.ts'
 import { spellsLearnedOnWin } from '../../game/save.ts'
@@ -20,7 +20,7 @@ function dispatch(state: AppState, action: AppAction): AppState {
   return appReducer(state, action)
 }
 
-function saveOf(state: AppState): SaveV1 {
+function saveOf(state: AppState): Save {
   const save = currentSave(state)
   if (save === null) throw new Error('プレイヤーがいません')
   return save

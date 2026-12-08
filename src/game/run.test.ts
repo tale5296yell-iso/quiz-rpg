@@ -20,7 +20,7 @@ import {
   turn,
   veteran,
 } from '../../tests/fixtures/play.ts'
-import type { SaveV1 } from '../data/saveSchema.ts'
+import type { Save } from '../data/saveSchema.ts'
 import { BALANCE } from './balance.ts'
 import { createGameContext, type GameContext } from './context.ts'
 import { nextLevelExp, playerLevel } from './progression.ts'
@@ -30,11 +30,11 @@ import { lossAdvice, setDifficulty } from './save.ts'
 import type { GenreId } from './types.ts'
 
 const ctx = fixtureContext('full')
-const start = (save: SaveV1, seed = 1, c: GameContext = ctx) =>
+const start = (save: Save, seed = 1, c: GameContext = ctx) =>
   act(save, { type: 'startArea', areaId: 'forest', seed }, c)
 
 /** 候補にない、問題のあるジャンル */
-function genreNotIn(save: SaveV1): GenreId {
+function genreNotIn(save: Save): GenreId {
   const options = battleOf(save).genreOptions.map((o) => o.genre)
   const genre = ctx.index.availableGenres.find((g) => !options.includes(g))
   if (genre === undefined) throw new Error('候補にないジャンルがありません')
@@ -42,7 +42,7 @@ function genreNotIn(save: SaveV1): GenreId {
 }
 
 /** 正解すると弱点を突けないジャンル（候補にあれば） */
-function nonWeaknessOption(save: SaveV1): GenreId {
+function nonWeaknessOption(save: Save): GenreId {
   const battle = battleOf(save)
   const weakness = ctx.index.monsterById.get(battle.monsterId)?.weakness
   const option = battle.genreOptions.find((o) => o.genre !== weakness)
@@ -120,7 +120,7 @@ describe('エリアの開始', () => {
 })
 
 describe('無効な行動（同じ参照を返し、eventSeq も変わらない。C5）', () => {
-  const invalid = (save: SaveV1, action: Act, c: GameContext = ctx) => {
+  const invalid = (save: Save, action: Act, c: GameContext = ctx) => {
     expect(tryAct(save, action, c)).toBe(save)
   }
 
@@ -217,7 +217,7 @@ describe('チュートリアル戦（D6・D19）', () => {
 
   it('いやしが回復量どおりに効く HP まで初めて減ったとき、いやしの説明のきっかけを1回だけ出す', () => {
     // Lv1 は最大HP 10、いやしは5回復。キノコン（攻撃力1）の攻撃で HP が5になったときに出す
-    const healTips = (s: SaveV1) => s.events.filter((e) => e.type === 'tip').length
+    const healTips = (s: Save) => s.events.filter((e) => e.type === 'tip').length
     let save = start(fresh())
     for (let hp = 9; hp >= 6; hp--) {
       save = answerWrong(choose(save, ctx), ctx)
@@ -235,7 +235,7 @@ describe('チュートリアル戦（D6・D19）', () => {
 
   it('危険時の案内が出る HP まで一気に減ったときは、いやしの説明を出さない', () => {
     const save = start(fresh())
-    const nearDeath: SaveV1 = { ...save, run: { ...runOf(save), hp: 2 } }
+    const nearDeath: Save = { ...save, run: { ...runOf(save), hp: 2 } }
     const hit = answerWrong(choose(nearDeath, ctx), ctx)
     expect(runOf(hit).hp).toBe(1)
     expect(hit.events.some((e) => e.type === 'tip')).toBe(false)
@@ -619,7 +619,7 @@ describe('撤退と、難易度の変更（4.14・4.2）', () => {
     expect(battleOf(won)).toMatchObject({ phase: 'result', enemyHp: 0 })
     expect(canExit(won)).toBe(false)
     expect(step(won, { type: 'exit', seq: won.eventSeq }, ctx)).toBe(won)
-    const dying: SaveV1 = { ...save, run: { ...runOf(save), hp: 1 } }
+    const dying: Save = { ...save, run: { ...runOf(save), hp: 1 } }
     let lost = dying
     for (let i = 0; i < 100 && runOf(lost).hp > 0; i++) {
       lost = answerWrong(choose(lost, ctx), ctx)
@@ -634,7 +634,7 @@ describe('撤退と、難易度の変更（4.14・4.2）', () => {
 
   it('参照切れの run（エリアがない）からも撤退できる', () => {
     const save = start(fresh())
-    const broken: SaveV1 = { ...save, run: { ...runOf(save), areaId: 'nowhere' } }
+    const broken: Save = { ...save, run: { ...runOf(save), areaId: 'nowhere' } }
     expect(act(broken, { type: 'exit' }, ctx).run).toBeNull()
   })
 
@@ -692,7 +692,7 @@ describe('問題が0件になったジャンル（コンテンツの更新後の
 describe('入力を書き換えない（C4）', () => {
   it('凍結した save とコンテンツで、すべての行動が通る', () => {
     const frozen = createGameContext(deepFreeze(fixtureContent('full')), BALANCE)
-    const f = (save: SaveV1, action: Act) => act(deepFreeze(save), action, frozen)
+    const f = (save: Save, action: Act) => act(deepFreeze(save), action, frozen)
     let save = f(veteran(22), { type: 'startArea', areaId: 'forest', seed: 5 })
     save = f({ ...save, run: { ...runOf(save), hp: 3 } }, { type: 'castSpell', spell: 'iyashi' })
     save = f(save, { type: 'castSpell', spell: 'miyaburu' })

@@ -11,7 +11,7 @@ import {
   fresh,
   runOf,
 } from '../../../tests/fixtures/play.ts'
-import type { SaveV1 } from '../../data/saveSchema.ts'
+import type { Save } from '../../data/saveSchema.ts'
 import { BALANCE } from '../../game/balance.ts'
 import { createGameContext } from '../../game/context.ts'
 import { BATTLE } from '../../text/battle.ts'
@@ -19,15 +19,15 @@ import { battleView, UI_TIP, visibleTipIds } from './battleView.ts'
 
 const ctx = fixtureContext('full')
 
-function enter(save: SaveV1 = fresh()): SaveV1 {
+function enter(save: Save = fresh()): Save {
   return act(save, { type: 'startArea', areaId: 'forest', seed: 3 }, ctx)
 }
 
-function withRun(save: SaveV1, patch: Partial<NonNullable<SaveV1['run']>>): SaveV1 {
+function withRun(save: Save, patch: Partial<NonNullable<Save['run']>>): Save {
   return { ...save, run: { ...runOf(save), ...patch } }
 }
 
-function view(save: SaveV1) {
+function view(save: Save) {
   const v = battleView(save, ctx)
   if (v === null) throw new Error('戦闘中ではありません')
   return v
@@ -73,7 +73,7 @@ describe('チュートリアルの台本（D25）', () => {
     const answered = act(first, { type: 'answer', choice: q1.question.correct }, ctx)
     expect(visibleTipIds(answered, ctx)).toEqual([UI_TIP.weaknessDouble])
     // 画面では reducer が、次の有効な操作のときに記録する（D24）
-    const marked: SaveV1 = {
+    const marked: Save = {
       ...answered,
       tutorial: {
         ...answered.tutorial,
@@ -90,7 +90,7 @@ describe('チュートリアルの台本（D25）', () => {
   })
 
   it('T3：チュートリアル戦で弱点に当てなかった子にも、後の戦闘のはじめての弱点への正解で出す', () => {
-    const done: SaveV1 = { ...fresh(), tutorial: { firstBattleDone: true, seenTips: [] } }
+    const done: Save = { ...fresh(), tutorial: { firstBattleDone: true, seenTips: [] } }
     const entered = enter(done)
     const battle = battleOf(entered)
     expect(battle.isTutorial).toBe(false)
@@ -129,12 +129,12 @@ describe('吹き出しの優先順位', () => {
 
   it('いやしの説明は、healIntro を step が出した後のジャンル選択で、まだ画面が出していなければ出す', () => {
     const base = withRun(enter(), { hp: 5 })
-    const save: SaveV1 = { ...base, tutorial: { ...base.tutorial, seenTips: ['healIntro'] } }
+    const save: Save = { ...base, tutorial: { ...base.tutorial, seenTips: ['healIntro'] } }
     const v = view(save)
     expect(v.bubble?.id).toBe('healIntro')
     expect(v.bubble?.tipId).toBe(UI_TIP.healIntroShown)
     expect(visibleTipIds(save, ctx)).toEqual([UI_TIP.healIntroShown])
-    const seen: SaveV1 = {
+    const seen: Save = {
       ...save,
       tutorial: { ...save.tutorial, seenTips: ['healIntro', UI_TIP.healIntroShown] },
     }
@@ -142,7 +142,7 @@ describe('吹き出しの優先順位', () => {
   })
 
   it('新しい呪文の案内：みやぶるを覚えた後、弱点が「？」の敵とのジャンル選択で1回だけ', () => {
-    const veteran: SaveV1 = {
+    const veteran: Save = {
       ...fresh(),
       progress: { ...fresh().progress, exp: BALANCE.expTable[1] ?? 10 },
       tutorial: { firstBattleDone: true, seenTips: [] },
@@ -151,7 +151,7 @@ describe('吹き出しの優先順位', () => {
     const v = view(save)
     expect(v.bubble?.id).toBe('spellHintMiyaburu')
     expect(v.highlight).toBe('spells')
-    const seen: SaveV1 = {
+    const seen: Save = {
       ...save,
       tutorial: { ...save.tutorial, seenTips: [UI_TIP.spellHint('miyaburu')] },
     }
@@ -168,7 +168,7 @@ describe('呪文のボタン', () => {
   })
 
   it('ふたつけしは、ジャンル選択中は「もんだいが でたら つかえる」', () => {
-    const lv3: SaveV1 = {
+    const lv3: Save = {
       ...fresh(),
       progress: { ...fresh().progress, exp: BALANCE.expTable[2] ?? 22 },
       tutorial: { firstBattleDone: true, seenTips: [] },
@@ -182,7 +182,7 @@ describe('ジャンルと選択肢', () => {
   it('判明している弱点のジャンルに印を付ける。★の先出しなら★を持つ', () => {
     const preview = createGameContext(ctx.content, { ...BALANCE, starPreview: true })
     const save = act(fresh(), { type: 'startArea', areaId: 'forest', seed: 3 }, preview)
-    const known: SaveV1 = {
+    const known: Save = {
       ...save,
       bestiary: {
         ...save.bestiary,

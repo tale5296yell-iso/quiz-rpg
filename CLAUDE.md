@@ -95,7 +95,7 @@
 ### 保存（src/db/）
 
 - `dexie` を import するのは `src/db/` だけ。`src/db/` は `src/ui` を import しない。`migrate.ts`・`decode.ts`・`exportImport.ts` は純粋関数（`tests/architecture.test.ts` が検査する）。
-- 保存は reducer の外（`App.tsx` の effect）で行い、何を書くかは `src/ui/state/persist.ts` の `planWrites` が決める（プレイヤーの `SaveV1` の参照が変わったら書く）。
+- 保存は reducer の外（`App.tsx` の effect）で行い、何を書くかは `src/ui/state/persist.ts` の `planWrites` が決める（プレイヤーの `Save` の参照が変わったら書く）。
 
 ### 共通
 

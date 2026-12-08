@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest'
 import { fixtureContent, fixtureContext } from '../../../tests/fixtures/content.ts'
 import { act, fresh, runOf } from '../../../tests/fixtures/play.ts'
-import type { SaveV1 } from '../../data/saveSchema.ts'
+import type { Save } from '../../data/saveSchema.ts'
 import { BALANCE } from '../../game/balance.ts'
 import { DEFAULT_DEVICE } from '../device/deviceSettings.ts'
 import { INPUT_GUARD_MS, LONG_INPUT_GUARD_MS, WIN_INPUT_GUARD_MS } from '../effects/playback.ts'
@@ -14,7 +14,7 @@ import { inputGuardMs, sceneKey, screenOf } from './screen.ts'
 
 const ctx = fixtureContext('full')
 
-function stateWith(save: SaveV1, route: Route): AppState {
+function stateWith(save: Save, route: Route): AppState {
   const loaded = appReducer(initialState(DEFAULT_DEVICE, emptyLog()), {
     type: 'contentLoaded',
     content: fixtureContent('full'),
@@ -38,7 +38,7 @@ describe('screenOf', () => {
 
   it('route が play なら run から決める', () => {
     expect(screenOf(stateWith(inBattle, 'play'), false)).toBe('battle')
-    const interlude: SaveV1 = { ...inBattle, run: { ...runOf(inBattle), battle: null } }
+    const interlude: Save = { ...inBattle, run: { ...runOf(inBattle), battle: null } }
     expect(screenOf(stateWith(interlude, 'play'), false)).toBe('interlude')
     expect(screenOf(stateWith(fresh(), 'play'), false)).toBe('map')
   })
@@ -47,18 +47,18 @@ describe('screenOf', () => {
     const run = runOf(inBattle)
     const battle = run.battle
     if (battle === null) throw new Error('戦闘中ではありません')
-    const won: SaveV1 = { ...inBattle, run: { ...run, battle: { ...battle, phase: 'won' } } }
+    const won: Save = { ...inBattle, run: { ...run, battle: { ...battle, phase: 'won' } } }
     expect(screenOf(stateWith(won, 'play'), true)).toBe('battle')
     // ザコの勝利で呪文を覚えていなければ、戦闘画面のまま（自動で次へ。D31）
     expect(screenOf(stateWith(won, 'play'), false)).toBe('battle')
-    const learned: SaveV1 = { ...won, events: [{ type: 'spellLearned', spell: 'iyashi' }] }
+    const learned: Save = { ...won, events: [{ type: 'spellLearned', spell: 'iyashi' }] }
     expect(screenOf(stateWith(learned, 'play'), false)).toBe('victory')
-    const boss: SaveV1 = {
+    const boss: Save = {
       ...inBattle,
       run: { ...run, battle: { ...battle, phase: 'won', isBoss: true } },
     }
     expect(screenOf(stateWith(boss, 'play'), false)).toBe('victory')
-    const lost: SaveV1 = { ...inBattle, run: { ...run, battle: { ...battle, phase: 'lost' } } }
+    const lost: Save = { ...inBattle, run: { ...run, battle: { ...battle, phase: 'lost' } } }
     expect(screenOf(stateWith(lost, 'play'), false)).toBe('defeat')
   })
 
@@ -76,13 +76,13 @@ describe('inputGuardMs（T4・10.10）', () => {
   const run = runOf(inBattle)
   const battle = run.battle
   if (battle === null) throw new Error('戦闘中ではありません')
-  const won: SaveV1 = { ...inBattle, run: { ...run, battle: { ...battle, phase: 'won' } } }
+  const won: Save = { ...inBattle, run: { ...run, battle: { ...battle, phase: 'won' } } }
 
   it('ザコに勝った結果のまとめは少し長く、呪文を覚えた戦闘の間はもっと長い。それ以外はふつう', () => {
     expect(inputGuardMs(stateWith(won, 'play'), 'battle')).toBe(WIN_INPUT_GUARD_MS)
-    const learned: SaveV1 = { ...won, events: [{ type: 'spellLearned', spell: 'miyaburu' }] }
+    const learned: Save = { ...won, events: [{ type: 'spellLearned', spell: 'miyaburu' }] }
     expect(inputGuardMs(stateWith(learned, 'play'), 'victory')).toBe(LONG_INPUT_GUARD_MS)
-    const boss: SaveV1 = {
+    const boss: Save = {
       ...won,
       run: { ...run, battle: { ...battle, phase: 'won', isBoss: true } },
     }

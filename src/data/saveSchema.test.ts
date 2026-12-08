@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest'
 import { fixtureContext } from '../../tests/fixtures/content.ts'
 import { act, choose, fresh } from '../../tests/fixtures/play.ts'
 import { newSave } from '../game/save.ts'
-import { GameEventSchema, SaveV1Schema } from './saveSchema.ts'
+import { GameEventSchema, SaveSchema } from './saveSchema.ts'
 
-describe('SaveV1Schema', () => {
+describe('SaveSchema', () => {
   it('newSave() が通り、JSON で往復しても同じ', () => {
     const save = newSave({
       id: 'a',
@@ -13,7 +13,7 @@ describe('SaveV1Schema', () => {
       difficulty: 'relaxed',
       display: 'furigana',
     })
-    expect(SaveV1Schema.parse(save)).toStrictEqual(save)
+    expect(SaveSchema.parse(save)).toStrictEqual(save)
     expect(JSON.parse(JSON.stringify(save))).toStrictEqual(save)
   })
 
@@ -21,23 +21,23 @@ describe('SaveV1Schema', () => {
     const ctx = fixtureContext()
     let save = act(fresh(), { type: 'startArea', areaId: 'forest', seed: 3 }, ctx)
     save = choose(save, ctx)
-    expect(SaveV1Schema.safeParse(save).success).toBe(true)
+    expect(SaveSchema.safeParse(save).success).toBe(true)
     expect(JSON.parse(JSON.stringify(save))).toStrictEqual(save)
   })
 
   it('未知のキー、負の数、正解数が出題数より多い記録を拒む', () => {
     const save = fresh()
-    expect(SaveV1Schema.safeParse({ ...save, extra: 1 }).success).toBe(false)
+    expect(SaveSchema.safeParse({ ...save, extra: 1 }).success).toBe(false)
+    expect(SaveSchema.safeParse({ ...save, progress: { ...save.progress, exp: -1 } }).success).toBe(
+      false,
+    )
     expect(
-      SaveV1Schema.safeParse({ ...save, progress: { ...save.progress, exp: -1 } }).success,
-    ).toBe(false)
-    expect(
-      SaveV1Schema.safeParse({
+      SaveSchema.safeParse({
         ...save,
         questions: { seenIds: [], stats: { 'ikimono-0001': { shown: 1, correct: 2 } } },
       }).success,
     ).toBe(false)
-    expect(SaveV1Schema.safeParse({ ...save, schemaVersion: 2 }).success).toBe(false)
+    expect(SaveSchema.safeParse({ ...save, schemaVersion: 2 }).success).toBe(false)
   })
 
   it('GameEvent は種類ごとの形だけを受け付ける', () => {

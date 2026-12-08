@@ -2,7 +2,7 @@
 // 新しいプレイヤー（またはテストが渡した save）から始め、エリアを初めてクリアするまで、step を呼び続ける。
 // プレイヤーの動きは、ゲームの乱数とは別の乱数で決める（ゲームの展開を変えないように）。
 
-import type { SaveV1 } from '../data/saveSchema.ts'
+import type { Save } from '../data/saveSchema.ts'
 import type { Monster } from '../data/schema.ts'
 import { at } from './array.ts'
 import type { GameContext } from './context.ts'
@@ -68,7 +68,7 @@ export type SimResult = {
   readonly weaknessOffered: { readonly turns: number; readonly offered: number }
   /** maxQuestions に達して止めた */
   readonly capped: boolean
-  readonly finalSave: SaveV1
+  readonly finalSave: Save
 }
 
 export type SimulateParams = {
@@ -79,9 +79,9 @@ export type SimulateParams = {
   /** これだけ答えてもクリアできなければ止める */
   readonly maxQuestions: number
   /** 始める save（省略すると新しいプレイヤー） */
-  readonly save?: SaveV1
+  readonly save?: Save
   /** step のたびに呼ぶ（テストで、途中の状態を確かめるため） */
-  readonly onStep?: (save: SaveV1) => SaveV1
+  readonly onStep?: (save: Save) => Save
 }
 
 /** policy の乱数のシードを、ゲームのシードからずらす値 */

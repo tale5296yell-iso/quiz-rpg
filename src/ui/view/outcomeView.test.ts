@@ -3,20 +3,20 @@
 import { describe, expect, it } from 'vitest'
 import { fixtureContext } from '../../../tests/fixtures/content.ts'
 import { act, fightUntilEnd, fresh, runOf } from '../../../tests/fixtures/play.ts'
-import type { SaveV1 } from '../../data/saveSchema.ts'
+import type { Save } from '../../data/saveSchema.ts'
 import { outcomeView } from './outcomeView.ts'
 
 const ctx = fixtureContext('full')
 
-function bossBattle(exp: number): SaveV1 {
-  const base: SaveV1 = {
+function bossBattle(exp: number): Save {
+  const base: Save = {
     ...fresh(),
     progress: { ...fresh().progress, exp },
     tutorial: { firstBattleDone: true, seenTips: [] },
   }
   const entered = act(base, { type: 'startArea', areaId: 'forest', seed: 5 }, ctx)
   const run = runOf(entered)
-  const atBoss: SaveV1 = { ...entered, run: { ...run, defeatedCount: 4, battle: null } }
+  const atBoss: Save = { ...entered, run: { ...run, defeatedCount: 4, battle: null } }
   return act(atBoss, { type: 'advance' }, ctx)
 }
 

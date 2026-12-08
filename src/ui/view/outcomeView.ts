@@ -1,7 +1,7 @@
 // 勝利・敗北の画面に出すもの（design.md 4.7・4.9・4.10・4.15、M3 の 2.4）。勝利と敗北で共通。
 // ボスに負けても経験値が付き、レベルアップや呪文の習得が起きうる（「負けても育った」を見せる）。
 
-import type { GameEvent, SaveV1 } from '../../data/saveSchema.ts'
+import type { GameEvent, Save } from '../../data/saveSchema.ts'
 import type { Area, Monster } from '../../data/schema.ts'
 import type { GameContext } from '../../game/context.ts'
 import {
@@ -60,7 +60,7 @@ function eventsOf<T extends GameEvent['type']>(
 }
 
 /** 勝利・敗北の画面の見え方（決着の場面でなければ null） */
-export function outcomeView(save: SaveV1, ctx: GameContext): OutcomeView | null {
+export function outcomeView(save: Save, ctx: GameContext): OutcomeView | null {
   const run = save.run
   const battle = run?.battle
   if (run === null || battle === null || battle === undefined) return null
@@ -113,7 +113,7 @@ export function outcomeView(save: SaveV1, ctx: GameContext): OutcomeView | null 
 }
 
 /** ボスまでに残っているザコの数（run かエリアがなければ null） */
-export function zakoLeft(save: SaveV1, ctx: GameContext): number | null {
+export function zakoLeft(save: Save, ctx: GameContext): number | null {
   const run = save.run
   const area = run === null ? undefined : ctx.index.areaById.get(run.areaId)
   if (run === null || area === undefined) return null
@@ -121,6 +121,6 @@ export function zakoLeft(save: SaveV1, ctx: GameContext): number | null {
 }
 
 /** 次の戦闘がボスか（ザコをすべて倒した後。［ボスに 挑む］の文言に使う） */
-export function nextIsBoss(save: SaveV1, ctx: GameContext): boolean {
+export function nextIsBoss(save: Save, ctx: GameContext): boolean {
   return zakoLeft(save, ctx) === 0
 }

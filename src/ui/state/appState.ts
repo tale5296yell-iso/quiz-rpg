@@ -1,7 +1,7 @@
 // 画面の状態と、画面からの操作（M3 の 2.2、M4 の 2.2・2.6・2.7）。
-// 画面の状態そのものは保存しない。players の SaveV1 は、App の effect が保存先に書く（M4 の D1。reducer は純粋なまま）。
+// 画面の状態そのものは保存しない。players の Save は、App の effect が保存先に書く（M4 の D1。reducer は純粋なまま）。
 
-import type { SaveV1 } from '../../data/saveSchema.ts'
+import type { Save } from '../../data/saveSchema.ts'
 import type { Content } from '../../data/schema.ts'
 import type { Balance } from '../../game/balance.ts'
 import type { GameContext } from '../../game/context.ts'
@@ -26,7 +26,7 @@ export type ContentState =
   | { readonly status: 'error'; readonly message: string }
 
 /** 直前の行動の前の save（演出の値を決めるため。D23） */
-export type Transition = { readonly key: string; readonly from: SaveV1 | null }
+export type Transition = { readonly key: string; readonly from: Save | null }
 
 /**
  * 保存の状態（M4 の 2.6）。loading：保存先を読み終えるまで。ready：IndexedDB に保存できている。
@@ -37,7 +37,7 @@ export type StorageStatus = 'loading' | 'ready' | 'unavailable' | 'writeFailed'
 /** ファイルからの読み込みの結果（読む前の大きさの確かめを含む） */
 export type ImportOutcome =
   /** runDropped：読み込みの修復で run を捨てた（そのプレイヤーを選んだときに1回知らせる。D5） */
-  | { readonly ok: true; readonly save: SaveV1; readonly runDropped: boolean }
+  | { readonly ok: true; readonly save: Save; readonly runDropped: boolean }
   | { readonly ok: false; readonly reason: ImportError }
 
 export type ImportError = 'failed' | 'newer' | 'tooLarge'
@@ -48,8 +48,8 @@ export type ImportState =
   /** 上書きの確かめ。current が 'unreadable' なら、この端末の読めないデータを上書きする（D13） */
   | {
       readonly kind: 'confirm'
-      readonly incoming: SaveV1
-      readonly current: SaveV1 | 'unreadable'
+      readonly incoming: Save
+      readonly current: Save | 'unreadable'
       readonly runDropped: boolean
     }
   | { readonly kind: 'error'; readonly reason: ImportError }
@@ -57,7 +57,7 @@ export type ImportState =
 
 export type AppState = {
   readonly content: ContentState
-  readonly players: readonly SaveV1[]
+  readonly players: readonly Save[]
   readonly storage: StorageStatus
   /** 書けなかったプレイヤーの ID（正はここだけ。次の変更で書き直す。M4 の 2.2） */
   readonly failedIds: readonly string[]
@@ -92,7 +92,7 @@ export type AppAction =
   /** 起動時に保存先を読み終えた（players は検証・修復の後。作った順） */
   | {
       readonly type: 'savesLoaded'
-      readonly players: readonly SaveV1[]
+      readonly players: readonly Save[]
       readonly storage: 'ready' | 'unavailable'
       readonly skippedIds: readonly string[]
       readonly droppedRunIds: readonly string[]
@@ -137,14 +137,14 @@ export type AppAction =
   | { readonly type: 'playbackDone'; readonly key: string; readonly now: number }
   | { readonly type: 'cueSkipped'; readonly cue: CueKind; readonly now: number }
   /** 開発用パネルから（D21）。reducer は src/dev を import しない */
-  | { readonly type: 'debug'; readonly apply: (save: SaveV1) => SaveV1 }
+  | { readonly type: 'debug'; readonly apply: (save: Save) => Save }
 
 /** 演出の key */
-export function playKey(save: SaveV1): string {
+export function playKey(save: Save): string {
   return `${save.id}:${save.eventSeq}`
 }
 
-export function currentSave(state: AppState): SaveV1 | null {
+export function currentSave(state: AppState): Save | null {
   if (state.currentId === null) return null
   return state.players.find((p) => p.id === state.currentId) ?? null
 }

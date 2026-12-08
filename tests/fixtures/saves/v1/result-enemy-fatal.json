@@ -1,0 +1,254 @@
+{
+  "id": "v1-result-enemy-fatal",
+  "schemaVersion": 1,
+  "updatedAt": 0,
+  "profile": {
+    "name": "テスト",
+    "difficulty": "relaxed",
+    "display": "kanji",
+    "createdAt": 0
+  },
+  "progress": {
+    "exp": 25,
+    "clearedAreaIds": [],
+    "lossStreaks": {}
+  },
+  "run": {
+    "areaId": "forest",
+    "zakoIds": ["kinokon-forest", "donguri-forest", "hanapyon-forest", "bunbun-forest"],
+    "defeatedCount": 4,
+    "hp": 0,
+    "mp": 2,
+    "combo": 0,
+    "recentQuestionIds": [
+      "norimono-0002",
+      "norimono-0001",
+      "rekishi-0001",
+      "kotoba-0001",
+      "sports-0001",
+      "geijutsu-0002",
+      "rika-0001",
+      "kotoba-0004",
+      "ikimono-0002",
+      "tabemono-0003",
+      "norimono-0003",
+      "kotoba-0003",
+      "eigo-0001",
+      "sports-0002",
+      "eigo-0002",
+      "geijutsu-0001",
+      "sports-0003",
+      "kotoba-0002",
+      "norimono-0004",
+      "sports-0004"
+    ],
+    "questionsAnswered": 25,
+    "damageTaken": 23,
+    "bestComboInRun": 6,
+    "battle": {
+      "monsterId": "kumagon-forest",
+      "isBoss": true,
+      "isTutorial": false,
+      "enemyHp": 7,
+      "damageDealt": 9,
+      "weaknessHit": false,
+      "difficulty": "relaxed",
+      "phase": "result",
+      "genreOptions": [
+        {
+          "genre": "geijutsu"
+        },
+        {
+          "genre": "rika"
+        },
+        {
+          "genre": "ikimono"
+        },
+        {
+          "genre": "sports"
+        }
+      ],
+      "questionCount": 8,
+      "current": {
+        "question": {
+          "id": "sports-0004",
+          "genre": "sports",
+          "stars": 4,
+          "text": "てすと：すぽーつ ★4 の もんだい（4）",
+          "correct": "せいかい4",
+          "wrong": ["まちがいA4", "まちがいB4", "まちがいC4"],
+          "explanation": "てすとの かいせつ（すぽーつ 4）。"
+        },
+        "drawnStars": 2,
+        "choiceOrder": ["まちがいB4", "せいかい4", "まちがいA4", "まちがいC4"],
+        "removed": [],
+        "answered": "まちがいA4"
+      },
+      "openingSpecialPending": false
+    },
+    "rngState": 266671886
+  },
+  "bestiary": {
+    "kinokon-forest": {
+      "status": "weaknessKnown",
+      "defeated": 1
+    },
+    "donguri-forest": {
+      "status": "met",
+      "defeated": 1
+    },
+    "hanapyon-forest": {
+      "status": "weaknessKnown",
+      "defeated": 1
+    },
+    "bunbun-forest": {
+      "status": "weaknessKnown",
+      "defeated": 1
+    },
+    "kumagon-forest": {
+      "status": "met",
+      "defeated": 0
+    }
+  },
+  "questions": {
+    "seenIds": [
+      "ikimono-0001",
+      "ikimono-0006",
+      "norimono-0002",
+      "norimono-0001",
+      "rekishi-0001",
+      "kotoba-0001",
+      "sports-0001",
+      "geijutsu-0002",
+      "rika-0001",
+      "kotoba-0004",
+      "ikimono-0002",
+      "tabemono-0003",
+      "norimono-0003",
+      "kotoba-0003",
+      "eigo-0001",
+      "sports-0002",
+      "eigo-0002",
+      "geijutsu-0001",
+      "sports-0003",
+      "kotoba-0002",
+      "norimono-0004",
+      "sports-0004"
+    ],
+    "stats": {
+      "ikimono-0001": {
+        "shown": 1,
+        "correct": 1
+      },
+      "ikimono-0006": {
+        "shown": 1,
+        "correct": 1
+      },
+      "norimono-0002": {
+        "shown": 1,
+        "correct": 0
+      },
+      "norimono-0001": {
+        "shown": 1,
+        "correct": 1
+      },
+      "rekishi-0001": {
+        "shown": 1,
+        "correct": 1
+      },
+      "kotoba-0001": {
+        "shown": 1,
+        "correct": 1
+      },
+      "sports-0001": {
+        "shown": 1,
+        "correct": 1
+      },
+      "geijutsu-0002": {
+        "shown": 1,
+        "correct": 1
+      },
+      "rika-0001": {
+        "shown": 1,
+        "correct": 1
+      },
+      "kotoba-0004": {
+        "shown": 1,
+        "correct": 0
+      },
+      "ikimono-0002": {
+        "shown": 1,
+        "correct": 1
+      },
+      "tabemono-0003": {
+        "shown": 1,
+        "correct": 0
+      },
+      "norimono-0003": {
+        "shown": 1,
+        "correct": 0
+      },
+      "kotoba-0003": {
+        "shown": 1,
+        "correct": 0
+      },
+      "eigo-0001": {
+        "shown": 1,
+        "correct": 0
+      },
+      "sports-0002": {
+        "shown": 1,
+        "correct": 0
+      },
+      "eigo-0002": {
+        "shown": 1,
+        "correct": 0
+      },
+      "geijutsu-0001": {
+        "shown": 1,
+        "correct": 1
+      },
+      "sports-0003": {
+        "shown": 1,
+        "correct": 0
+      },
+      "kotoba-0002": {
+        "shown": 1,
+        "correct": 1
+      },
+      "norimono-0004": {
+        "shown": 1,
+        "correct": 1
+      },
+      "sports-0004": {
+        "shown": 1,
+        "correct": 0
+      }
+    }
+  },
+  "records": {},
+  "tutorial": {
+    "firstBattleDone": true,
+    "seenTips": ["healIntro"]
+  },
+  "events": [
+    {
+      "type": "answered",
+      "correct": false,
+      "choice": "まちがいA4",
+      "correctChoice": "せいかい4",
+      "comboAfter": 0
+    },
+    {
+      "type": "enemyAttack",
+      "damage": 3,
+      "hpAfter": 0,
+      "fatal": true
+    },
+    {
+      "type": "comboReset",
+      "previous": 2
+    }
+  ],
+  "eventSeq": 86
+}

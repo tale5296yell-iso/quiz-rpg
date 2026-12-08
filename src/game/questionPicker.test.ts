@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { fixtureContent, fixtureContext } from '../../tests/fixtures/content.ts'
-import type { SaveV1 } from '../data/saveSchema.ts'
+import type { Save } from '../data/saveSchema.ts'
 import type { Content, Question } from '../data/schema.ts'
 import { BALANCE, type Balance } from './balance.ts'
 import { createGameContext } from './context.ts'
@@ -213,7 +213,7 @@ describe('decideStars（チュートリアルの★の固定。D6）', () => {
 })
 
 describe('出題記録（8.7 の手順 6）', () => {
-  const empty: SaveV1['questions'] = { seenIds: [], stats: {} }
+  const empty: Save['questions'] = { seenIds: [], stats: {} }
 
   it('seenIds・直近・stats.shown を更新し、直近は window 件に切り詰める', () => {
     const recent = Array.from({ length: 20 }, (_, i) => `rika-${String(i + 1).padStart(4, '0')}`)

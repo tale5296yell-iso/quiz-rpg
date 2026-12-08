@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { fixtureContext } from '../../tests/fixtures/content.ts'
 import { act, answerWrong, choose, fightUntilEnd, veteran } from '../../tests/fixtures/play.ts'
-import type { SaveV1 } from '../data/saveSchema.ts'
+import type { Save } from '../data/saveSchema.ts'
 import {
   exportSave,
   isTooLarge,
@@ -13,12 +13,12 @@ import {
 const ctx = fixtureContext('full')
 const meta = { exportedAt: 1_765_000_000_000, dateLabel: '20261208' }
 
-function started(): SaveV1 {
+function started(): Save {
   return act(veteran(30), { type: 'startArea', areaId: 'forest', seed: 11 }, ctx)
 }
 
 /** 3つの場面：戦闘の途中（出題中）・決着の結果表示（勝って won）・戦闘の外（マップ） */
-const scenes: Record<string, () => SaveV1> = {
+const scenes: Record<string, () => Save> = {
   question: () => choose(started(), ctx),
   wrongResult: () => answerWrong(choose(started(), ctx), ctx),
   won: () => fightUntilEnd(started(), ctx, true),

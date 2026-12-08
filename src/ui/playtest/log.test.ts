@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest'
 import { readyState } from '../../../tests/fixtures/appState.ts'
 import { fixtureContent } from '../../../tests/fixtures/content.ts'
-import type { SaveV1 } from '../../data/saveSchema.ts'
+import type { Save } from '../../data/saveSchema.ts'
 import { BALANCE } from '../../game/balance.ts'
 import type { ActionBody } from '../../game/run.ts'
 import type { GenreId, Stars } from '../../game/types.ts'
@@ -14,7 +14,7 @@ import { genreStarTable, type LogEntry, type PlayerLog, summarizeLog } from './l
 
 let clock = 0
 
-function saveOf(state: AppState): SaveV1 {
+function saveOf(state: AppState): Save {
   const save = currentSave(state)
   if (save === null) throw new Error('プレイヤーがいません')
   return save
@@ -215,7 +215,7 @@ describe('プレイテストの記録', () => {
 // ── 集計の中心の数字（エンジニアのレビューの推奨3。C10・C12） ──
 
 /** プレイヤーを作り、save を整えてからエリアに入る */
-function startWith(apply: (save: SaveV1) => SaveV1): AppState {
+function startWith(apply: (save: Save) => Save): AppState {
   clock = 0
   const loaded = readyState()
   const created = appReducer(loaded, {
@@ -231,7 +231,7 @@ function startWith(apply: (save: SaveV1) => SaveV1): AppState {
 }
 
 /** Lv3（みやぶる・ふたつけしを覚えている）で、チュートリアルを終えたプレイヤー */
-function level3(save: SaveV1): SaveV1 {
+function level3(save: Save): Save {
   return {
     ...save,
     progress: { ...save.progress, exp: BALANCE.expTable[2] ?? 0 },
@@ -239,19 +239,19 @@ function level3(save: SaveV1): SaveV1 {
   }
 }
 
-function debug(state: AppState, apply: (save: SaveV1) => SaveV1): AppState {
+function debug(state: AppState, apply: (save: Save) => Save): AppState {
   return appReducer(state, { type: 'debug', apply })
 }
 
 function withHp(hp: number) {
-  return (save: SaveV1): SaveV1 => ({
+  return (save: Save): Save => ({
     ...save,
     run: save.run === null ? null : { ...save.run, hp },
   })
 }
 
 function withEnemyHp(hp: number) {
-  return (save: SaveV1): SaveV1 => {
+  return (save: Save): Save => {
     const run = save.run
     const b = run?.battle
     if (run === null || b === null || b === undefined) return save

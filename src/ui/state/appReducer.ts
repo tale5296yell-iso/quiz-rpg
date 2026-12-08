@@ -3,7 +3,7 @@
 // 無効な操作では、受け取った状態をそのまま（同じ参照で）返す。プレイテストの記録もここで作る（D22）。
 
 import { normalizePlayerName } from '../../data/playerName.ts'
-import type { SaveV1 } from '../../data/saveSchema.ts'
+import type { Save } from '../../data/saveSchema.ts'
 import { createGameContext } from '../../game/context.ts'
 import { step } from '../../game/run.ts'
 import {
@@ -71,7 +71,7 @@ function applyWriteResult(state: AppState, id: string, ok: boolean): AppState {
 }
 
 /** 読み込んだ保存データを加える・置き換える（M4 の 2.7） */
-function addImported(state: AppState, incoming: SaveV1, runDropped: boolean): AppState {
+function addImported(state: AppState, incoming: Save, runDropped: boolean): AppState {
   const exists = state.players.some((p) => p.id === incoming.id)
   const players = exists
     ? state.players.map((p) => (p.id === incoming.id ? incoming : p))
@@ -92,7 +92,7 @@ function addImported(state: AppState, incoming: SaveV1, runDropped: boolean): Ap
   }
 }
 
-function replacePlayer(state: AppState, save: SaveV1): AppState {
+function replacePlayer(state: AppState, save: Save): AppState {
   return { ...state, players: state.players.map((p) => (p.id === save.id ? save : p)) }
 }
 
@@ -337,7 +337,7 @@ function reduce(state: AppState, action: AppAction): AppState {
       const applied = action.apply(save)
       if (applied === save) return state
       // 画面に残っている古い操作を無効にするため、eventSeq を進める（D21）
-      const next: SaveV1 = { ...applied, events: [], eventSeq: save.eventSeq + 1 }
+      const next: Save = { ...applied, events: [], eventSeq: save.eventSeq + 1 }
       return {
         ...replacePlayer(state, next),
         ...CLOSED,

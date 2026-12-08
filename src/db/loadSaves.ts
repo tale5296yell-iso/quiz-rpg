@@ -1,7 +1,7 @@
 // 起動時に保存先から全員を読む（design.md 8.9、M4 の 2.2・D3・D5）。
 // 検証・移行・修復を通し、読めないものは ID を数えて飛ばす（DB からは消さない）。1行が例外を投げても、ほかは読む。
 
-import type { SaveV1 } from '../data/saveSchema.ts'
+import type { Save } from '../data/saveSchema.ts'
 import type { GameContext } from '../game/context.ts'
 import { byCreatedAt } from '../game/save.ts'
 import { decodeSave, rawSaveId } from './decode.ts'
@@ -11,7 +11,7 @@ export type LoadedSaves = {
   /** 使う保存先（読めなかったときはメモリ版に替える） */
   readonly store: SaveStore
   /** 作った順 */
-  readonly players: readonly SaveV1[]
+  readonly players: readonly Save[]
   /** 読めなかったデータの ID */
   readonly skippedIds: readonly string[]
   /** 修復で run を捨てたプレイヤーの ID */
@@ -29,7 +29,7 @@ export async function loadSaves(store: SaveStore, ctx: GameContext): Promise<Loa
     usable = createMemoryStore()
     rows = []
   }
-  const players: SaveV1[] = []
+  const players: Save[] = []
   const skippedIds: string[] = []
   const droppedRunIds: string[] = []
   for (const raw of rows) {

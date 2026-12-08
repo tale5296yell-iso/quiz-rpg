@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { fixtureContent, fixtureContext } from '../../tests/fixtures/content.ts'
 import { act, fresh, runOf, veteran } from '../../tests/fixtures/play.ts'
-import type { SaveV1 } from '../data/saveSchema.ts'
+import type { Save } from '../data/saveSchema.ts'
 import { BALANCE } from './balance.ts'
 import {
   bestiarySummary,
@@ -66,7 +66,7 @@ describe('画面向けの読み出し', () => {
 
   it('lossAdvice：エリアの連敗でのんびりを提案（のんびりなら出さない）、ボスの連敗で「もういちど」を強調', () => {
     const base = setDifficulty(fresh(), 'normal')
-    const withStreak = (area: number, boss: number): SaveV1 => ({
+    const withStreak = (area: number, boss: number): Save => ({
       ...base,
       progress: { ...base.progress, lossStreaks: { forest: { area, boss } } },
     })
@@ -92,7 +92,7 @@ describe('画面向けの読み出し', () => {
   })
 
   it('bestiarySummary と isWeaknessKnown', () => {
-    const save: SaveV1 = {
+    const save: Save = {
       ...fresh(),
       bestiary: {
         'kinokon-forest': { status: 'weaknessKnown', defeated: 2 },
@@ -123,7 +123,7 @@ describe('画面向けの読み出し', () => {
 
 describe('resetTutorial', () => {
   it('チュートリアルと説明を見た記録を最初に戻す', () => {
-    const save: SaveV1 = {
+    const save: Save = {
       ...fresh(),
       tutorial: { firstBattleDone: true, seenTips: ['healIntro', 'ui:healIntroShown'] },
     }

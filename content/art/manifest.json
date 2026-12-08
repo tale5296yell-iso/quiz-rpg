@@ -67,6 +67,28 @@
       ]
     },
     {
+      "set": "nossori",
+      "base": "nossori.png",
+      "blink": "nossori-blink.png",
+      "crop": [
+        302,
+        423,
+        1485,
+        1293
+      ]
+    },
+    {
+      "set": "bunbun",
+      "base": "bunbun.png",
+      "blink": "bunbun-blink.png",
+      "crop": [
+        365,
+        416,
+        1251,
+        1273
+      ]
+    },
+    {
       "set": "kumagon",
       "base": "kumagon.jpg",
       "blink": "kumagon-blink.jpg",

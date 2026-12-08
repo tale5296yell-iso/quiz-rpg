@@ -80,7 +80,7 @@
     "attack": 1,
     "exp": 7,
     "weakness": "rekishi",
-    "art": { "emoji": "🐢" },
+    "art": { "emoji": "🐢", "image": "nossori" },
     "description": "とても ながいき。{森|もり}が できる まえの ことも おぼえている。"
   },
   {
@@ -92,7 +92,7 @@
     "attack": 2,
     "exp": 6,
     "weakness": "sansu",
-    "art": { "emoji": "🐝" },
+    "art": { "emoji": "🐝", "image": "bunbun" },
     "description": "すの へやの かずを いつも かぞえている。かたちにも こだわりが あるらしい。"
   },
   {

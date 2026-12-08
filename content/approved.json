@@ -160,5 +160,155 @@
     "id": "ikimono-0027",
     "tsv": "ikimono-20261208.tsv",
     "note": "チャットで確認（2026-12-08、全問OK）"
+  },
+  "draft-tabemono-001": {
+    "status": "OK",
+    "id": "tabemono-0001",
+    "tsv": "tabemono-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-tabemono-002": {
+    "status": "OK",
+    "id": "tabemono-0002",
+    "tsv": "tabemono-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-tabemono-003": {
+    "status": "OK",
+    "id": "tabemono-0003",
+    "tsv": "tabemono-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-tabemono-004": {
+    "status": "OK",
+    "id": "tabemono-0004",
+    "tsv": "tabemono-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-tabemono-005": {
+    "status": "FIX",
+    "id": "tabemono-0005",
+    "tsv": "tabemono-20261208.tsv",
+    "note": "AI: 選択肢が弱い：★1に対して「クルミ」は名前が似ており、「ドングリ」もクヌギの殻斗がいがいがに見えてまぎらわしいため、「カキ」「ミカン」に直した"
+  },
+  "draft-tabemono-006": {
+    "status": "OK",
+    "id": "tabemono-0006",
+    "tsv": "tabemono-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-tabemono-007": {
+    "status": "OK",
+    "id": "tabemono-0007",
+    "tsv": "tabemono-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-tabemono-008": {
+    "status": "OK",
+    "id": "tabemono-0008",
+    "tsv": "tabemono-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-tabemono-010": {
+    "status": "OK",
+    "id": "tabemono-0009",
+    "tsv": "tabemono-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-tabemono-011": {
+    "status": "OK",
+    "id": "tabemono-0010",
+    "tsv": "tabemono-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-tabemono-012": {
+    "status": "OK",
+    "id": "tabemono-0011",
+    "tsv": "tabemono-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-tabemono-017": {
+    "status": "FIX",
+    "id": "tabemono-0012",
+    "tsv": "tabemono-20261208.tsv",
+    "note": "AI: 読みにくい：★2に対して「食べる ことで 知られる」は子どもにやや硬い表現のため、「よく 食べる」に直して読みやすくした"
+  },
+  "draft-tabemono-009": {
+    "status": "FIX",
+    "id": "tabemono-0013",
+    "tsv": "tabemono-20261208.tsv",
+    "note": "AI: 選択肢が弱い：「砂糖」「お酢」は「さしすせそ」の「さ」「す」に当たり消去法ですぐ外せるため、「みりん」「ケチャップ」に直した"
+  },
+  "draft-tabemono-013": {
+    "status": "FIX",
+    "id": "tabemono-0014",
+    "tsv": "tabemono-20261208.tsv",
+    "note": "AI: 選択肢が弱い：冬至の「ん」のつく食べ物の風習に冬野菜の「ホウレンソウ」も当てはまると言われうるため、「キャベツ」に直した"
+  },
+  "draft-tabemono-014": {
+    "status": "FIX",
+    "id": "tabemono-0015",
+    "tsv": "tabemono-20261208.tsv",
+    "note": "AI: 選択肢が弱い：大手回転ずしで「大根ガリ」があり「ダイコン」も正解と言われうるため「タマネギ」に直し、大人のほぼ全員が知っている内容なので★2に下げた"
+  },
+  "draft-tabemono-015": {
+    "status": "FIX",
+    "id": "tabemono-0016",
+    "tsv": "tabemono-20261208.tsv",
+    "note": "AI: ★のずれ：ヨーグルトが菌のはたらきで作られることは大人のほぼ全員が知っているため★2に下げ、30字目安に収まるよう重複する「小さな」を削った"
+  },
+  "draft-tabemono-016": {
+    "status": "OK",
+    "id": "tabemono-0017",
+    "tsv": "tabemono-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-tabemono-018": {
+    "status": "FIX",
+    "id": "tabemono-0018",
+    "tsv": "tabemono-20261208.tsv",
+    "note": "AI: その他：wrong2の「世界記憶遺産」は現在ユネスコの日本語表記が「世界の記憶」に改められているため、「世界の 記憶」に直した"
+  },
+  "draft-tabemono-019": {
+    "status": "FIX",
+    "id": "tabemono-0019",
+    "tsv": "tabemono-20261208.tsv",
+    "note": "AI: 事実の誤り：プーアル茶や碁石茶など菌で発酵させる後発酵茶もあるため、解説の「お茶の」を「紅茶の」に直した"
+  },
+  "draft-tabemono-020": {
+    "status": "OK",
+    "id": "tabemono-0020",
+    "tsv": "tabemono-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-tabemono-021": {
+    "status": "OK",
+    "id": "tabemono-0021",
+    "tsv": "tabemono-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-tabemono-022": {
+    "status": "FIX",
+    "id": "tabemono-0022",
+    "tsv": "tabemono-20261208.tsv",
+    "note": "AI: 選択肢が弱い：漢字モードで正解の「くき」だけひらがな2文字、他の選択肢が漢字1文字（根・実・種）で目立つため、正解と解説を漢字の「茎」に直した"
+  },
+  "draft-tabemono-023": {
+    "status": "OK",
+    "id": "tabemono-0023",
+    "tsv": "tabemono-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-tabemono-024": {
+    "status": "FIX",
+    "id": "tabemono-0024",
+    "tsv": "tabemono-20261208.tsv",
+    "note": "AI: ★のずれ：卵の殻の色がニワトリの種類で決まることは★5（得意な大人のみ）ほど専門的ではなく大人の半分以上が知っているため、★4に下げた"
+  },
+  "draft-tabemono-025": {
+    "status": "OK",
+    "id": "tabemono-0025",
+    "tsv": "tabemono-20261208-2.tsv",
+    "note": "チャットで確認（2026-12-08、OK）"
   }
 }

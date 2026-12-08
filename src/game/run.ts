@@ -300,6 +300,7 @@ function startBattle(
     run.rngState,
     difficulty,
     tutorialStarsOf(battle, monster),
+    { seenIds: save.questions.seenIds, recentIds: run.recentQuestionIds },
     ctx,
   )
   const known = save.bestiary[monsterId]
@@ -330,6 +331,7 @@ function refreshOptions(c: BattleCtx): Outcome {
     c.run.rngState,
     c.battle.difficulty,
     tutorialStarsOf(c.battle, c.monster),
+    { seenIds: c.save.questions.seenIds, recentIds: c.run.recentQuestionIds },
     c.ctx,
   )
   return {
@@ -575,6 +577,7 @@ function resolveResult(c: BattleCtx): Outcome | null {
     c.run.rngState,
     c.battle.difficulty,
     tutorialStarsOf(c.battle, c.monster),
+    { seenIds: c.save.questions.seenIds, recentIds: c.run.recentQuestionIds },
     c.ctx,
   )
   return {

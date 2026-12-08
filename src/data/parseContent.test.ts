@@ -155,8 +155,13 @@ describe('parseContent：絵の参照（M8 の D3）', () => {
   const ART = {
     monsters: { t1: { aspect: 0.8 } },
     backdrops: {
-      'forest-battle': { kind: 'battle', focusY: 0.4 },
-      'forest-field-1': { kind: 'field', vanish: [0.5, 0.5], encounter: [0.7, 0.5] },
+      'forest-battle': { kind: 'battle', aspect: 0.75, focusY: 0.4 },
+      'forest-field-1': {
+        kind: 'field',
+        aspect: 0.5625,
+        vanish: [0.5, 0.5],
+        encounter: [0.7, 0.5],
+      },
     },
   }
   const withArt = (
@@ -198,6 +203,35 @@ describe('parseContent：絵の参照（M8 の D3）', () => {
     ],
   ])('%s はエラー', (_label, content, expected) => {
     expect(messages(parse(content), 'error').join('\n')).toContain(expected)
+  })
+
+  describe('地図（M10 の D1）', () => {
+    const map = (spots: readonly string[]) => ({
+      kind: 'map',
+      aspect: 0.5625,
+      spots: spots.map((area, i) => ({ area, x: 0.5, y: 0.9 - i * 0.1 })),
+    })
+    const withMap = (backdrops: Record<string, unknown>, areas: unknown[] = [AREA]) =>
+      raw({ areas, art: { ...ART, backdrops: { ...ART.backdrops, ...backdrops } } })
+    const second = { ...AREA, id: 'cave', order: 2 }
+
+    it('実在のエリアが order の順に入り口を持てば通り、使っていない背景の警告に出ない', () => {
+      const result = parse(withMap({ 'world-map': map(['forest', 'cave', 'castle']) }))
+      expect(messages(result, 'error')).toEqual([])
+      expect(messages(result, 'warning').join('\n')).not.toContain('world-map')
+    })
+
+    it.each([
+      ['入り口がない', withMap({ m: map(['cave']) }), 'エリア forest の入り口がありません'],
+      [
+        'order の順でない',
+        withMap({ m: map(['cave', 'forest']) }, [AREA, second]),
+        'order の順に並んでいません',
+      ],
+      ['地図が2つ', withMap({ a: map(['forest']), b: map(['forest']) }), '地図は1つだけ置きます'],
+    ])('%s はエラー', (_label, content, expected) => {
+      expect(messages(parse(content), 'error').join('\n')).toContain(expected)
+    })
   })
 
   it('使われていない絵の組と背景は警告', () => {

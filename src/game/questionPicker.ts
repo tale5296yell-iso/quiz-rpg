@@ -41,15 +41,23 @@ export function decideStars(
   return rollStars(rng, difficulty, balance)
 }
 
+/** 出題の記録（★の先出しで、実際に出せる★を求めるのに使う） */
+export type QuestionHistory = {
+  readonly seenIds: readonly string[]
+  readonly recentIds: readonly string[]
+}
+
 /**
  * ジャンルの候補。問題が1問以上あるジャンルから、重複なしで一様に選ぶ（出せるジャンルが少なければ全部）。
  * チュートリアル戦では、弱点のジャンル（問題があれば）を必ず入れる。
- * ★の先出しなら、候補ごとに★も決める。
+ * ★の先出しなら、候補ごとに★も決める。見せる★は、抽選した★から 問題を選ぶ手順 (1)〜(4) で実際に出る★にする
+ * （ボタンの★と出る問題の★を必ずそろえる。★5 を見尽くしたジャンルで ★2 が出て、ひっさつが 4 しか入らなかった。ユーザーの指摘）
  */
 export function makeGenreOptions(
   rng: RngState,
   difficulty: Difficulty,
   tutorial: TutorialStars | null,
+  history: QuestionHistory,
   ctx: GameContext,
 ): RngResult<GenreOption[]> {
   const available = ctx.index.availableGenres
@@ -72,9 +80,12 @@ export function makeGenreOptions(
   }
   const options: GenreOption[] = []
   for (const genre of genres) {
-    const [stars, next] = decideStars(state, genre, difficulty, tutorial, ctx.balance)
+    const [drawn, next] = decideStars(state, genre, difficulty, tutorial, ctx.balance)
     state = next
-    options.push({ genre, stars })
+    options.push({
+      genre,
+      stars: resolveStars(genre, drawn, history.seenIds, history.recentIds, ctx),
+    })
   }
   return [options, state]
 }
@@ -106,43 +117,62 @@ export function pickHandmadeQuestion(
   recentIds: readonly string[],
   ctx: GameContext,
 ): RngResult<PickedQuestion | null> {
+  const found = findCandidates(genre, stars, seenIds, recentIds, ctx)
+  if (found === null) return [null, rng]
+  const [index, next] = nextInt(rng, 0, found.candidates.length - 1)
+  const question = at(found.candidates, index)
+  if (!found.resetSeen) return [{ question, seenIds }, next]
+  // (3)(4) ではジャンル G の既出をリセットする
+  const genreIds = new Set((ctx.index.byGenre.get(genre) ?? []).map((q) => q.id))
+  return [{ question, seenIds: seenIds.filter((id) => !genreIds.has(id)) }, next]
+}
+
+/**
+ * 手順 (1)〜(4) で、候補が見つかる★と、その★の候補（抽選の前まで。乱数を使わない）。
+ * ジャンルに問題がなければ null
+ */
+function findCandidates(
+  genre: GenreId,
+  stars: Stars,
+  seenIds: readonly string[],
+  recentIds: readonly string[],
+  ctx: GameContext,
+): { readonly stars: Stars; readonly candidates: Question[]; readonly resetSeen: boolean } | null {
   const order = starSearchOrder(stars)
   const pool = (s: Stars) => ctx.index.byGenreStars.get(genreStarsKey(genre, s)) ?? []
   const seen = new Set(seenIds)
   const recent = new Set(recentIds)
-  const firstMatch = (accept: (q: Question) => boolean): Question[] => {
+  const firstMatch = (accept: (q: Question) => boolean) => {
     for (const s of order) {
-      const found = pool(s).filter(accept)
-      if (found.length > 0) return found
+      const candidates = pool(s).filter(accept)
+      if (candidates.length > 0) return { stars: s, candidates }
     }
-    return []
+    return null
   }
-  const choose = (candidates: readonly Question[]): RngResult<Question> => {
-    const [index, next] = nextInt(rng, 0, candidates.length - 1)
-    return [at(candidates, index), next]
-  }
-
   // (1)(2)
   const fresh = firstMatch((q) => !seen.has(q.id) && !recent.has(q.id))
-  if (fresh.length > 0) {
-    const [question, next] = choose(fresh)
-    return [{ question, seenIds }, next]
-  }
-  // (3) ジャンル G の既出をリセットする
-  const genreIds = new Set((ctx.index.byGenre.get(genre) ?? []).map((q) => q.id))
-  const resetSeen = seenIds.filter((id) => !genreIds.has(id))
+  if (fresh !== null) return { ...fresh, resetSeen: false }
+  // (3) ジャンル G の既出をリセットして、直近にないもの
   const notRecent = firstMatch((q) => !recent.has(q.id))
-  if (notRecent.length > 0) {
-    const [question, next] = choose(notRecent)
-    return [{ question, seenIds: resetSeen }, next]
-  }
+  if (notRecent !== null) return { ...notRecent, resetSeen: true }
   // (4) 直近の制限も外す（ゲームは決して止めない）
   const any = firstMatch(() => true)
-  if (any.length > 0) {
-    const [question, next] = choose(any)
-    return [{ question, seenIds: resetSeen }, next]
-  }
-  return [null, rng]
+  return any === null ? null : { ...any, resetSeen: true }
+}
+
+/**
+ * 抽選した★から、実際に出る問題の★（★の先出しで見せる★）。手作業のジャンルでは手順 (1)〜(4) と同じ探し方で、
+ * その★に出せる問題がなければ近い★になる。さんすう（その場で作る）と、問題が1問もないジャンルは、抽選した★のまま
+ */
+export function resolveStars(
+  genre: GenreId,
+  stars: Stars,
+  seenIds: readonly string[],
+  recentIds: readonly string[],
+  ctx: GameContext,
+): Stars {
+  if (isGeneratedGenre(genre)) return stars
+  return findCandidates(genre, stars, seenIds, recentIds, ctx)?.stars ?? stars
 }
 
 /** 問題を選ぶ（さんすうはその場で生成する）。ジャンルに問題がなければ null */

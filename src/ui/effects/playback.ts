@@ -4,10 +4,18 @@
 
 import type { AttackKind } from '../../game/types.ts'
 import { typeDurationMs } from '../view/typewriter.ts'
-import type { Cue, CueKind } from './timeline.ts'
+import { type Cue, type CueKind, FIELD_CUES, isFieldCue } from './timeline.ts'
 
 /** cue ごとの長さ（ミリ秒。M9 の D5・D6 で演出に合わせて見直した） */
 export const CUE_MS: Readonly<Record<CueKind, number>> = {
+  // 道中（M10 の D3）：入口の歩き（看板と名札）は長く、2回目からは短く
+  walkIn: 1800,
+  walk: 1000,
+  walkBoss: 1000,
+  // しげみが ゆれて「！」→ 白い光 → 丸く閉じる
+  encounter: 1100,
+  // ぬしの すみかに ふみこむ（ボスの登場の前の「ため」）
+  lair: 1600,
   appear: 900,
   // 暗くなる → 「ボスが くる！」の帯 → 姿を現す（読ませる）
   bossAppear: 2000,
@@ -50,6 +58,8 @@ export const MIN_MS: Readonly<Partial<Record<CueKind, number>>> = {
  * 手応えの中心（こうかばつぐん・ひっさつわざ・ダメージの数）も縮めない（M9 の C3・D5。実装レビューの必須）
  */
 const READING: ReadonlySet<CueKind> = new Set<CueKind>([
+  // 道中は動きを止めても、絵と文を同じ長さで出す（M10 の D2）
+  ...FIELD_CUES,
   // ボスの登場の「ため」（T3）
   'bossAppear',
   'weaknessHit',
@@ -139,9 +149,14 @@ export function advancePlayback(
       input.now - state.cueStartedAt < typeDurationMs(cue.text, input.reduced ?? false)
     if (typing) return { state: { ...state, revealed: true }, done: false, skipped: null }
   }
+  // 道の cue は、1回のタップでまとめて飛ばし、敵の登場へ（M10 の D3）
+  let nextIndex = state.index + 1
+  if (input.type === 'tap' && isFieldCue(cue.kind)) {
+    while (nextIndex < cues.length && isFieldCue(cues[nextIndex]?.kind ?? 'appear')) nextIndex += 1
+  }
   const next: PlaybackState = {
     ...state,
-    index: state.index + 1,
+    index: nextIndex,
     cueStartedAt: input.now,
     revealed: false,
   }
@@ -185,6 +200,9 @@ export function turnDurationMs(
 ): number {
   return cues.reduce((sum, cue, i) => {
     if (!options.skip) return sum + cueDuration(cue.kind, options.reduced, cue.text, cue.attackKind)
+    // 道の cue は、まとめて1回のタップで飛ばす（2つ目からは0）
+    const prev = cues[i - 1]
+    if (isFieldCue(cue.kind) && prev !== undefined && isFieldCue(prev.kind)) return sum
     const lock = Math.max(i === 0 ? SKIP_LOCK_MS : 0, MIN_MS[cue.kind] ?? 0)
     const typing = cue.typed && typeDurationMs(cue.text, options.reduced) > 0
     const taps = (typing ? 2 : 1) * TAP_INTERVAL_MS

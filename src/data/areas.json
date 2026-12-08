@@ -21,7 +21,8 @@
     "art": {
       "battle": "forest-battle",
       "boss": "forest-lair",
-      "field": ["forest-field-1", "forest-field-2", "forest-field-3", "forest-field-4"]
+      "field": ["forest-field-1", "forest-field-2", "forest-field-3", "forest-field-4"],
+      "sheet": "sheet-forest"
     }
   }
 ]

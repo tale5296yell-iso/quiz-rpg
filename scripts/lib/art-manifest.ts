@@ -30,6 +30,8 @@ export const ManifestSchema = z.strictObject({
       /** 背景の名前（art.json の backdrops のキー） */
       name: slug,
       raw: rawFile,
+      /** 青い背景を切り抜き、不透明な範囲で切り出す（ロゴ。M10） */
+      cutout: z.literal(true).optional(),
       /** 長い辺（px）。省略時は BACKDROP_MAX_SIZE */
       maxSize: z.int().min(64).optional(),
     }),

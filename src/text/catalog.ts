@@ -3,19 +3,22 @@
 
 import { BATTLE } from './battle.ts'
 import type { TextEntry } from './entry.ts'
+import { FIELD } from './field.ts'
 import { DIFFICULTY_TEXT, DISPLAY_TEXT, GENRE_TEXT, SPELL_TEXT } from './names.ts'
 import {
-  AFTER_CLEAR,
   COMMON,
   CREATE,
   DEFEAT,
   IMPORT,
   MAP,
+  MAP_UPCOMING,
   OUTCOME,
   SELECT,
   SETTINGS,
+  STATUS,
   STORAGE,
   TITLE,
+  ZUKAN,
 } from './screens.ts'
 import { SPELL_HINT, TIPS, TUTORIAL } from './tips.ts'
 
@@ -81,7 +84,10 @@ export const TEXT_CATALOG: readonly CatalogItem[] = [
   ...group('map', MAP),
   ...group('outcome', OUTCOME),
   ...group('defeat', DEFEAT),
-  ...group('afterClear', AFTER_CLEAR),
+  ...group('mapUpcoming', MAP_UPCOMING),
+  ...group('status', STATUS),
+  ...group('zukan', ZUKAN),
+  ...group('field', FIELD),
   ...group('settings', SETTINGS),
   ...group('storage', STORAGE),
   ...group('import', IMPORT),

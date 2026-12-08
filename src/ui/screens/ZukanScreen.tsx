@@ -1,0 +1,204 @@
+// モンスター図鑑（M10 の D10・C6。design.md 4.9・5.5）：エリアの見出しと埋まり具合、4列の一覧、詳細の窓。
+// 未遭遇は、絵の透明な部分から作る影絵（mask-image。filter は使わない）。説明文は、弱点が分かった後だけ読める。
+// 判断は zukanView（純粋関数）。地図の上の帯の［図鑑］から開き、［戻る］で地図へ。
+
+import { type CSSProperties, useState } from 'react'
+import { toPlainText } from '../../data/furigana.ts'
+import { ART_URLS } from '../../data/load.ts'
+import type { ArtCatalog, MonsterArt as MonsterArtData } from '../../data/schema.ts'
+import type { DisplayMode } from '../../game/types.ts'
+import { BATTLE } from '../../text/battle.ts'
+import { say } from '../../text/entry.ts'
+import { GENRE_TEXT } from '../../text/names.ts'
+import { COMMON, OUTCOME, ZUKAN } from '../../text/screens.ts'
+import { CmdButton } from '../components/CmdButton.tsx'
+import { GenreIcon } from '../components/Icon.tsx'
+import { MonsterArt } from '../components/MonsterArt.tsx'
+import { Ruby } from '../components/Ruby.tsx'
+import { Window } from '../components/Window.tsx'
+import { monsterArtView } from '../view/artView.ts'
+import { type ZukanEntry, zukanAreas } from '../view/zukanView.ts'
+import { MenuScreen } from './MenuScreen.tsx'
+import type { PlayProps } from './shared.ts'
+
+/** 未遭遇の影絵：絵の形の mask。絵がなければ、絵文字を影の色で塗った文字 */
+function Shadow({ art, catalog }: { readonly art: MonsterArtData; readonly catalog: ArtCatalog }) {
+  const view = monsterArtView(art, catalog, ART_URLS, [])
+  if (view.kind === 'emoji') {
+    return (
+      <span className="zk-shadow-emoji" aria-hidden="true">
+        {view.emoji}
+      </span>
+    )
+  }
+  const mask = `url("${view.base}")`
+  return (
+    <span
+      className="zk-shadow"
+      aria-hidden="true"
+      style={
+        {
+          aspectRatio: String(view.aspect),
+          maskImage: mask,
+          WebkitMaskImage: mask,
+        } as CSSProperties
+      }
+    />
+  )
+}
+
+function Tile({
+  entry,
+  catalog,
+  mode,
+  onOpen,
+}: {
+  readonly entry: ZukanEntry
+  readonly catalog: ArtCatalog
+  readonly mode: DisplayMode
+  readonly onOpen: () => void
+}) {
+  const unseen = entry.state === 'unseen'
+  return (
+    <button
+      type="button"
+      className={`zk-tile ${unseen ? 'zk-tile-unseen' : ''} ${entry.isBoss ? 'zk-tile-boss' : ''}`}
+      onClick={onOpen}
+    >
+      <span className="zk-art">
+        {unseen ? (
+          <Shadow art={entry.monster.art} catalog={catalog} />
+        ) : (
+          <MonsterArt
+            art={entry.monster.art}
+            catalog={catalog}
+            label={toPlainText(entry.monster.name)}
+            still
+          />
+        )}
+      </span>
+      <span className="zk-name ruby-lines">
+        <Ruby text={unseen ? say(ZUKAN.unseen) : entry.monster.name} mode={mode} />
+      </span>
+      {unseen ? null : (
+        // 弱点の印：分かっていればジャンルのアイコン、まだなら「？」（色だけにしない）
+        <span className={`zk-wk ${entry.weakness === null ? '' : 'zk-wk-known'}`}>
+          {entry.weakness === null ? '?' : <GenreIcon genre={entry.weakness} />}
+        </span>
+      )}
+    </button>
+  )
+}
+
+export function ZukanScreen({ save, ctx, dispatch, guard }: PlayProps) {
+  const mode = save.profile.display
+  const areas = zukanAreas(ctx.content.areas, ctx.index.monsterById, save)
+  const [open, setOpen] = useState<string | null>(null)
+  const [note, setNote] = useState(false)
+  const entry = areas.flatMap((a) => a.entries).find((e) => e.monster.id === open) ?? null
+  const back = guard(() => dispatch({ type: 'navigate', route: 'map', now: Date.now() }))
+  return (
+    <MenuScreen
+      catalog={ctx.content.art}
+      heading={say(ZUKAN.heading)}
+      mode={mode}
+      footer={
+        <CmdButton variant="primary" wide onClick={back}>
+          <Ruby text={say(COMMON.back)} mode={mode} />
+        </CmdButton>
+      }
+    >
+      {areas.map((area) => (
+        <Window key={area.area.id} className="zk-win">
+          <p className="zk-area">
+            <span className="ruby-lines">
+              <Ruby text={area.area.name} mode={mode} />
+            </span>
+            <b>
+              {area.met}
+              <small>/{area.total}</small>
+            </b>
+            <span className="zk-known">
+              <Ruby text={say(ZUKAN.weaknessCount, { known: area.weaknessKnown })} mode={mode} />
+            </span>
+          </p>
+          <div className="zk-grid">
+            {area.entries.map((e) => (
+              <Tile
+                key={e.monster.id}
+                entry={e}
+                catalog={ctx.content.art}
+                mode={mode}
+                onOpen={guard(() => {
+                  if (e.state === 'unseen') {
+                    setNote(true)
+                    setOpen(null)
+                  } else {
+                    setNote(false)
+                    setOpen(e.monster.id)
+                  }
+                })}
+              />
+            ))}
+          </div>
+          {note ? (
+            <p className="zk-note ruby-lines" role="status">
+              <Ruby text={say(ZUKAN.unseenTap)} mode={mode} />
+            </p>
+          ) : null}
+        </Window>
+      ))}
+
+      {entry !== null ? (
+        <div className="sheetm-wrap zk-detail-wrap">
+          <button
+            type="button"
+            className="sheetm-back"
+            aria-hidden="true"
+            tabIndex={-1}
+            onClick={() => setOpen(null)}
+          />
+          <Window className="sheetm zk-detail" role="dialog" ariaModal boss={entry.isBoss}>
+            <div className="zk-detail-art">
+              <MonsterArt
+                art={entry.monster.art}
+                catalog={ctx.content.art}
+                label={toPlainText(entry.monster.name)}
+              />
+            </div>
+            <h2 className="sheetm-title ruby-lines">
+              <Ruby text={entry.monster.name} mode={mode} />
+              {entry.isBoss ? (
+                <span className="zk-boss-tag">
+                  <Ruby text={say(OUTCOME.boss)} mode={mode} />
+                </span>
+              ) : null}
+            </h2>
+            <p className="zk-detail-row ruby-lines">
+              <Ruby text={say(BATTLE.weakness)} mode={mode} />{' '}
+              {entry.weakness === null ? (
+                <b>?</b>
+              ) : (
+                <>
+                  <GenreIcon genre={entry.weakness} />
+                  <Ruby text={say(GENRE_TEXT[entry.weakness].name)} mode={mode} />
+                </>
+              )}
+              <span className="zk-defeated">
+                <Ruby text={say(ZUKAN.defeatedCount, { n: entry.defeated })} mode={mode} />
+              </span>
+            </p>
+            <p
+              className={`zk-desc ruby-lines ${entry.description === null ? 'zk-desc-locked' : ''}`}
+            >
+              <Ruby text={entry.description ?? say(ZUKAN.descLocked)} mode={mode} />
+            </p>
+            <CmdButton wide onClick={guard(() => setOpen(null))}>
+              <Ruby text={say(COMMON.close)} mode={mode} />
+            </CmdButton>
+          </Window>
+        </div>
+      ) : null}
+    </MenuScreen>
+  )
+}

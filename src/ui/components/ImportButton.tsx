@@ -7,7 +7,7 @@ import { say } from '../../text/entry.ts'
 import { IMPORT } from '../../text/screens.ts'
 import type { AppAction, AppState } from '../state/appState.ts'
 import { readyCtx } from '../state/appState.ts'
-import { Button } from './Button.tsx'
+import { CmdButton } from './CmdButton.tsx'
 import { Ruby } from './Ruby.tsx'
 
 export function ImportButton({
@@ -54,13 +54,14 @@ export function ImportButton({
         className="hidden"
         onChange={onChange}
       />
-      <Button
+      <CmdButton
         variant="quiet"
+        wide
         disabled={ctx === null || state.storage === 'loading'}
         onClick={guard(() => input.current?.click())}
       >
         <Ruby text={say(IMPORT.button)} mode={mode} />
-      </Button>
+      </CmdButton>
     </>
   )
 }

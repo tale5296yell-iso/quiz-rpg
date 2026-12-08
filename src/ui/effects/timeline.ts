@@ -11,10 +11,21 @@ import { isWeaknessKnown, playerStatus } from '../../game/save.ts'
 import type { AttackKind, PreparedKind } from '../../game/types.ts'
 import { BATTLE } from '../../text/battle.ts'
 import { say } from '../../text/entry.ts'
+import { FIELD } from '../../text/field.ts'
 import { GENRE_TEXT } from '../../text/names.ts'
 import { hinotamaBoost } from '../view/battleView.ts'
+import { walkLineIndex } from '../view/fieldView.ts'
+
+/** 2回目からの歩く文（進み具合で順に。fieldView.WALK_LINE_COUNT と同じ数） */
+const WALK_LINES = [FIELD.walk0, FIELD.walk1, FIELD.walk2] as const
 
 export type CueKind =
+  // 道中（M10 の D2）：次の戦闘の頭に、歩く → 出会う（ボスは すみかに ふみこむ）
+  | 'walkIn'
+  | 'walk'
+  | 'walkBoss'
+  | 'encounter'
+  | 'lair'
   | 'appear'
   | 'bossAppear'
   | 'correct'
@@ -78,8 +89,17 @@ type Values = {
   maxMp: number
 }
 
+/** 道中の cue（全面に道を出す。1回のタップでまとめて飛ばす。M10 の D2・D3） */
+export const FIELD_CUES: readonly CueKind[] = ['walkIn', 'walk', 'walkBoss', 'encounter', 'lair']
+
+export function isFieldCue(kind: CueKind): boolean {
+  return FIELD_CUES.includes(kind)
+}
+
 /** 文字送りで出さない cue（見出しと、手応えの中心の大きな文字） */
 const UNTYPED: ReadonlySet<CueKind> = new Set<CueKind>([
+  // 道の cue は1回のタップでまとめて飛ばすので、文字送りにしない（M10 の D3）
+  ...FIELD_CUES,
   'correct',
   'wrong',
   'special',
@@ -163,6 +183,17 @@ export function buildTimeline(prev: Save | null, next: Save, ctx: GameContext): 
         values.gauge = run?.gauge ?? 0
         values.prepared = null
         const name = started?.name ?? ''
+        // 道中（M10 の D2）：battleStart は、いつもフィールドを歩いてきた後（自動の［すすむ］か、再開の［すすむ］）
+        const walkedIndex = run?.defeatedCount ?? 0
+        const areaName = run === null ? '' : (ctx.index.areaById.get(run.areaId)?.name ?? '')
+        if (event.isBoss) {
+          push('walkBoss', say(FIELD.walkBoss))
+          push('lair', say(FIELD.lair), 'flash')
+        } else {
+          if (walkedIndex === 0) push('walkIn', say(FIELD.walkIn, { area: areaName }))
+          else push('walk', say(WALK_LINES[walkLineIndex(walkedIndex)] ?? FIELD.walk0))
+          push('encounter', say(FIELD.encounter), 'flash')
+        }
         if (event.isBoss) push('bossAppear', say(BATTLE.bossAppear, { monster: name }), 'flash')
         else push('appear', say(BATTLE.appear, { monster: name }))
         // エリアのテーマの一言（「○○に 弱い モンスターが 多いらしい…」）は出さない（ユーザーの指摘で外した、2026-12-09）

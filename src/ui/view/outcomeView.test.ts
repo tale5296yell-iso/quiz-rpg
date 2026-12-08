@@ -4,7 +4,10 @@ import { describe, expect, it } from 'vitest'
 import { fixtureContext } from '../../../tests/fixtures/content.ts'
 import { act, enter, fightUntilEnd, fresh, runOf } from '../../../tests/fixtures/play.ts'
 import type { Save } from '../../data/saveSchema.ts'
-import { outcomeView } from './outcomeView.ts'
+import { BATTLE } from '../../text/battle.ts'
+import { say } from '../../text/entry.ts'
+import { OUTCOME } from '../../text/screens.ts'
+import { nextPrompt, outcomeView } from './outcomeView.ts'
 
 const ctx = fixtureContext('full')
 
@@ -50,5 +53,23 @@ describe('outcomeView', () => {
 
   it('戦闘中は null', () => {
     expect(outcomeView(bossBattle(0), ctx)).toBeNull()
+  })
+})
+
+describe('nextPrompt（窓をタップして次へ）', () => {
+  it('ザコの勝利でないときは「次へ」だけ', () => {
+    expect(nextPrompt(null)).toEqual({ label: say(BATTLE.next), info: null })
+  })
+  it('ザコに勝って まだ残りがあれば「次へ 進む」と残りの数', () => {
+    expect(nextPrompt({ bossNext: false, left: 2 })).toEqual({
+      label: say(OUTCOME.advance),
+      info: say(BATTLE.bossAhead, { n: 2 }),
+    })
+  })
+  it('次がボスなら「ボスに 挑む」と「いよいよ ボスだ！」', () => {
+    expect(nextPrompt({ bossNext: true, left: 0 })).toEqual({
+      label: say(OUTCOME.advanceBoss),
+      info: say(BATTLE.bossNext),
+    })
   })
 })

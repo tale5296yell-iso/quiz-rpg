@@ -54,11 +54,30 @@ export function checkArtFiles(catalog: ArtCatalog, files: readonly ArtFile[]): A
     }
   }
 
-  for (const name of Object.keys(catalog.backdrops)) {
+  for (const [name, backdrop] of Object.entries(catalog.backdrops)) {
     const file = backdropFile(name)
     used.add(file)
-    if (!byName.has(file))
+    const found = byName.get(file)
+    if (found === undefined) {
       errors.push(`${where(file)}: ファイルがありません（art.json の背景 ${name}）`)
+      continue
+    }
+    if (found.size === null) {
+      errors.push(`${where(file)}: WebP として読めません`)
+      continue
+    }
+    // 縦横の比（画面に合わせて置く計算に使う。M10 の D1）
+    const actual = found.size.width / found.size.height
+    if (Math.abs(actual - backdrop.aspect) / actual > ASPECT_TOLERANCE) {
+      errors.push(
+        `art.json backdrops.${name}.aspect: ${backdrop.aspect} が絵（${found.size.width}×${found.size.height}＝${actual.toFixed(4)}）と合いません（pnpm art で書き直します）`,
+      )
+    }
+  }
+
+  // 絵をそろえたコンテンツ（本番）には地図が要る（M10 の D1。絵のない fixtures は地図なしで、入り口を並べた形で動く）
+  if (files.length > 0 && !Object.values(catalog.backdrops).some((b) => b.kind === 'map')) {
+    errors.push('art.json: 地図（kind が map の背景）がありません')
   }
 
   for (const file of files) {

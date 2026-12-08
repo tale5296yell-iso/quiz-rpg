@@ -114,16 +114,15 @@ describe('AreaSchema', () => {
     ['未知のキー', { boss: 'x' }],
     ['背景の知らないキー', { art: { map: 'x' } }],
     ['フィールドの背景が空', { art: { field: [] } }],
-    ['地図の入り口が範囲外', { mapPos: { x: 0.5, y: 1.5 } }],
+    ['M10 でやめた mapPos（知らないキー）', { mapPos: { x: 0.5, y: 0.5 } }],
   ])('%s はエラー', (_label, patch) => {
     expect(AreaSchema.safeParse({ ...area, ...patch }).success).toBe(false)
   })
 
-  it('背景と地図の入り口を持てる（M8）', () => {
+  it('背景を持てる（M8。地図の入り口は M10 で art.json へ移した）', () => {
     const parsed = AreaSchema.parse({
       ...area,
       art: { battle: 'forest-battle', field: ['forest-field-1'] },
-      mapPos: { x: 0.3, y: 0.9 },
     })
     expect(parsed.art?.field).toEqual(['forest-field-1'])
   })
@@ -152,12 +151,21 @@ describe('ArtCatalogSchema（M8 の D3）', () => {
       },
     },
     backdrops: {
-      'forest-battle': { kind: 'battle', focusY: 0.4 },
+      'forest-battle': { kind: 'battle', aspect: 0.75, focusY: 0.4 },
       'forest-field-1': {
         kind: 'field',
+        aspect: 0.5625,
         vanish: [0.5, 0.5],
         sign: { x: 0.28, y: 0.55, w: 0.1, rot: -7 },
         encounter: [0.7, 0.52],
+      },
+      'world-map': {
+        kind: 'map',
+        aspect: 0.5625,
+        spots: [
+          { area: 'forest', x: 0.25, y: 0.9 },
+          { area: 'cave', x: 0.76, y: 0.74 },
+        ],
       },
     },
   }
@@ -214,9 +222,25 @@ describe('ArtCatalogSchema（M8 の D3）', () => {
   })
 
   it.each([
-    ['種類が一覧にない', { kind: 'map', focusY: 0.4 }],
-    ['戦闘の背景にフィールドの座標', { kind: 'battle', focusY: 0.4, vanish: [0.5, 0.5] }],
-    ['フィールドに出会いの位置がない', { kind: 'field', vanish: [0.5, 0.5] }],
+    ['種類が一覧にない', { kind: 'sky', aspect: 1, focusY: 0.4 }],
+    ['縦横の比がない', { kind: 'battle', focusY: 0.4 }],
+    ['地図に入り口がない', { kind: 'map', aspect: 0.5, spots: [] }],
+    [
+      '地図の入り口のエリアが重複',
+      {
+        kind: 'map',
+        aspect: 0.5,
+        spots: [
+          { area: 'forest', x: 0.1, y: 0.1 },
+          { area: 'forest', x: 0.2, y: 0.2 },
+        ],
+      },
+    ],
+    [
+      '戦闘の背景にフィールドの座標',
+      { kind: 'battle', aspect: 1, focusY: 0.4, vanish: [0.5, 0.5] },
+    ],
+    ['フィールドに出会いの位置がない', { kind: 'field', aspect: 0.5, vanish: [0.5, 0.5] }],
     [
       '看板の傾きが大きすぎる',
       {

@@ -1,0 +1,173 @@
+// 冒険の画面の計測（M10 の D8・C5）。
+// fixtures（地図と道の絵がない）で、タイトル → 作成 → 地図（並べた形）→ エリアの窓 → ステータス → 図鑑 →［行く！］→
+// 歩く・出会う → 戦闘 → 道中の再開（開発用の「ボスの まえへ」）→ エリアを出る → 図鑑の詳細 を通し、
+// スクロールなし・押せるもの 56px 以上を測る。上の帯とメッセージの窓の実際の高さが、TS の定数以下であることも測る。
+// 本番のコンテンツ（絵と座標あり）では、地図の画面だけ開き、8つの入り口の点が画面の中で上の帯と重ならないことを測る。
+
+import { expect, type Page, test } from '@playwright/test'
+import { expectLayout, idle, MIN_TAP, settle, VIEWPORTS } from './helpers.ts'
+
+/** src/ui/view/mapView.ts の MAP_INSETS.top・fieldView.ts の FIELD_INSETS と同じ値 */
+const MAP_TOP = 72
+const FIELD_TOP = 64
+const FIELD_BOTTOM = 150
+
+const DEBUG_TOGGLE = '.fixed.right-1 button'
+
+async function debugAction(page: Page, name: string): Promise<void> {
+  await page.locator(DEBUG_TOGGLE).first().click()
+  await page.getByRole('button', { name }).click()
+  await page.locator(DEBUG_TOGGLE).first().click()
+  await settle(page)
+}
+
+/** 要素の下端（px） */
+async function bottomOf(page: Page, selector: string): Promise<number> {
+  return page
+    .locator(selector)
+    .first()
+    .evaluate((el) => el.getBoundingClientRect().bottom)
+}
+
+/** 新しいプレイヤーを作って地図まで（作成の画面は、窓の中のスクロールを許す。押すものだけ測る） */
+async function createPlayer(page: Page): Promise<void> {
+  await settle(page)
+  await expectLayout(page, 'タイトル')
+  await page.locator('main button').first().click()
+  await settle(page)
+  const small = await page
+    .locator('main button, main label.cbtn')
+    .evaluateAll(
+      (els, min) =>
+        els
+          .map((e) => Math.round(e.getBoundingClientRect().height))
+          .filter((h) => h > 0 && h < min - 0.5),
+      MIN_TAP,
+    )
+  expect(small, '作成：56px より低いボタン').toEqual([])
+  await page.locator('input').first().fill('テスト')
+  await settle(page)
+  await page.locator('main button').filter({ hasText: 'これで' }).click()
+  await expect(page.locator('.map-screen')).toBeVisible()
+  await settle(page)
+}
+
+for (const viewport of VIEWPORTS) {
+  test(`冒険の画面 ${viewport.width}×${viewport.height}`, async ({ page }) => {
+    await page.setViewportSize(viewport)
+    await page.goto('/?content=fixtures&seed=1&debug')
+    await createPlayer(page)
+
+    // 地図（並べた形）
+    await expectLayout(page, '地図')
+    expect(await bottomOf(page, '.pchip'), '地図の上の帯').toBeLessThanOrEqual(MAP_TOP)
+
+    // エリアの窓
+    await page.locator('.map-list button').first().click()
+    await expect(page.locator('.sheetm')).toBeVisible()
+    await settle(page)
+    await expectLayout(page, 'エリアの窓')
+    await page.locator('.sheetm .cbtn').first().click()
+    await settle(page)
+
+    // ステータス
+    await page.locator('.pchip').click()
+    await expect(page.locator('.st-win').first()).toBeVisible()
+    await settle(page)
+    await expectLayout(page, 'ステータス')
+    await page.locator('.menu-foot .cbtn').click()
+    await settle(page)
+
+    // 図鑑（まだ だれにも 出会っていない）
+    await page.locator('.hbtn').filter({ hasText: '図鑑' }).click()
+    await expect(page.locator('.zk-grid')).toBeVisible()
+    await settle(page)
+    await page.locator('.zk-tile').first().click()
+    await expect(page.locator('.zk-note')).toBeVisible()
+    await expectLayout(page, '図鑑')
+    await page.locator('.menu-foot .cbtn').click()
+    await settle(page)
+
+    // ［行く！］→ 歩く・出会う（上の帯とメッセージの窓の高さを測る）
+    await page.locator('.map-list button').first().click()
+    await settle(page)
+    const goAt = Date.now()
+    await page.locator('.sheetm .cbtn-primary').click()
+    await expect(page.locator('.field-walk')).toBeVisible()
+    const top = await page
+      .locator('.field-plate')
+      .evaluate((el) => el.getBoundingClientRect().bottom)
+    expect(top, '道の上の帯').toBeLessThanOrEqual(FIELD_TOP)
+    const hud = await page.locator('.field-walk .field-hud').evaluate((el) => {
+      // 窓の角の飾りは外にはみ出す（scrollHeight に入る）ので、文の下端を窓の下端と比べる
+      const msg = el.querySelector<HTMLElement>('.field-msg')
+      const body = el.querySelector<HTMLElement>('.field-msg .msg-body')
+      return {
+        height: el.getBoundingClientRect().height,
+        overflow:
+          msg === null || body === null
+            ? 0
+            : body.getBoundingClientRect().bottom - msg.getBoundingClientRect().bottom,
+      }
+    })
+    expect(hud.height, '道のメッセージの窓').toBeLessThanOrEqual(FIELD_BOTTOM)
+    expect(hud.overflow, '道のメッセージがあふれない').toBeLessThanOrEqual(1)
+    await idle(page)
+    await expect(page.locator('.battle')).toBeVisible()
+    // 記録（合否にしない。M10 の D3・C4）：［行く！］→ 1体目のジャンルが押せるまで（道の cue を飛ばさない）
+    await expect(page.locator('.gbtn').first()).toBeEnabled()
+    console.log(
+      JSON.stringify({
+        viewport: `${viewport.width}x${viewport.height}`,
+        goToGenreMs: Date.now() - goAt,
+      }),
+    )
+
+    // 道中の再開の画面（ふだんは止まらないので、保存に道中が残るのは古い保存だけ。開発用の「ボスの まえへ」で道中に置く）
+    await settle(page)
+    await debugAction(page, 'ボスの まえへ')
+    await expect(page.locator('.field-screen')).toBeVisible()
+    await settle(page)
+    await expectLayout(page, '道中の再開')
+
+    // 設定 → エリアを出る → 地図 → 図鑑の詳細（1体目に出会った）
+    await page.locator('.field-cmds .cbtn').first().click()
+    await settle(page)
+    await page.getByRole('button', { name: /エリアを/ }).click()
+    await settle(page)
+    await page.locator('.qmodal-top .cbtn').last().click()
+    await expect(page.locator('.map-screen')).toBeVisible()
+    await settle(page)
+    await page.locator('.hbtn').filter({ hasText: '図鑑' }).click()
+    await settle(page)
+    await page.locator('.zk-tile:not(.zk-tile-unseen)').first().click()
+    await expect(page.locator('.zk-detail')).toBeVisible()
+    await settle(page)
+    await expectLayout(page, '図鑑の詳細')
+  })
+}
+
+for (const viewport of VIEWPORTS) {
+  test(`地図（本番の絵） ${viewport.width}×${viewport.height}`, async ({ page }) => {
+    await page.setViewportSize(viewport)
+    // Playwright の新しい保存先なので、家族のデータとは無関係
+    await page.goto('/?seed=1&debug')
+    await createPlayer(page)
+    await expectLayout(page, '地図（本番の絵）')
+    await expect(page.locator('.spot-pin')).toHaveCount(8)
+    const pins = await page.locator('.spot-pin').evaluateAll((els) =>
+      els.map((e) => {
+        const r = e.getBoundingClientRect()
+        return { top: r.top, bottom: r.bottom, left: r.left, right: r.right }
+      }),
+    )
+    const box = await page.locator('.map-screen').evaluate((el) => el.getBoundingClientRect())
+    for (const [i, p] of pins.entries()) {
+      expect(p.top, `入り口 ${i}：上の帯と重ならない`).toBeGreaterThanOrEqual(MAP_TOP)
+      expect(p.bottom, `入り口 ${i}：画面の下`).toBeLessThanOrEqual(box.bottom)
+      expect(p.left, `入り口 ${i}：左`).toBeGreaterThanOrEqual(box.left)
+      expect(p.right, `入り口 ${i}：右`).toBeLessThanOrEqual(box.right)
+    }
+    await page.screenshot({ path: `test-results/map-${viewport.width}x${viewport.height}.png` })
+  })
+}

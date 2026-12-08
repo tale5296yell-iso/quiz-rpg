@@ -12,6 +12,8 @@ export type Screen =
   | 'create'
   | 'map'
   | 'afterClear'
+  | 'status'
+  | 'zukan'
   | 'interlude'
   | 'battle'
   | 'victory'
@@ -28,6 +30,8 @@ export function screenOf(state: AppState, playing: boolean): Screen {
     case 'create':
     case 'map':
     case 'afterClear':
+    case 'status':
+    case 'zukan':
       return state.route
     case 'play': {
       const run = save.run

@@ -193,7 +193,10 @@ describe('ファイルの検査（C7）', () => {
     monsters: {
       kinokon: { aspect: 0.825, eyes: { x: 0.5, y: 0.5, rx: 0.1, ry: 0.1 } },
     },
-    backdrops: { 'forest-battle': { kind: 'battle', focusY: 0.4 } },
+    backdrops: {
+      'forest-battle': { kind: 'battle', aspect: 0.75, focusY: 0.4 },
+      'world-map': { kind: 'map', aspect: 0.5625, spots: [{ area: 'forest', x: 0.2, y: 0.9 }] },
+    },
   }
   const file = (name: string, patch: Partial<ArtFile> = {}): ArtFile => ({
     name,
@@ -204,7 +207,8 @@ describe('ファイルの検査（C7）', () => {
   const ok = [
     file('monsters/kinokon'),
     file('monsters/kinokon-blink'),
-    file('backdrops/forest-battle'),
+    file('backdrops/forest-battle', { size: { width: 1050, height: 1400 } }),
+    file('backdrops/world-map', { size: { width: 787, height: 1400 } }),
   ]
 
   it('そろっていれば、エラーも警告もない', () => {
@@ -221,6 +225,13 @@ describe('ファイルの検査（C7）', () => {
       '背景がない',
       ok.filter((f) => !f.name.startsWith('backdrops')),
       'forest-battle.webp: ファイルがありません',
+    ],
+    [
+      '背景の aspect が絵と合わない',
+      ok.map((f) =>
+        f.name === 'backdrops/forest-battle' ? { ...f, size: { width: 1400, height: 1400 } } : f,
+      ),
+      'backdrops.forest-battle.aspect',
     ],
     [
       '大きすぎる',
@@ -248,6 +259,14 @@ describe('ファイルの検査（C7）', () => {
     ],
   ])('%s はエラー', (_label, files, expected) => {
     expect(checkArtFiles(catalog, files).errors.join('\n')).toContain(expected)
+  })
+
+  it('絵があるのに地図がなければエラー（M10 の D1）', () => {
+    const { 'world-map': _map, ...rest } = catalog.backdrops
+    const files = ok.filter((f) => f.name !== 'backdrops/world-map')
+    const errors = checkArtFiles({ ...catalog, backdrops: rest }, files).errors
+    expect(errors.some((e) => e.includes('地図'))).toBe(true)
+    expect(checkArtFiles({ monsters: {}, backdrops: {} }, []).errors).toEqual([])
   })
 
   it('使われていない絵は警告', () => {

@@ -13,6 +13,9 @@ import {
   spellsLearnedOnWin,
 } from '../../game/save.ts'
 import type { GenreId, SpellId } from '../../game/types.ts'
+import { BATTLE } from '../../text/battle.ts'
+import { say } from '../../text/entry.ts'
+import { OUTCOME } from '../../text/screens.ts'
 
 type RecordField = 'bestCombo' | 'fewestQuestions' | 'noDamageClear'
 
@@ -123,4 +126,22 @@ export function zakoLeft(save: Save, ctx: GameContext): number | null {
 /** 次の戦闘がボスか（ザコをすべて倒した後。［ボスに 挑む］の文言に使う） */
 export function nextIsBoss(save: Save, ctx: GameContext): boolean {
   return zakoLeft(save, ctx) === 0
+}
+
+/**
+ * 結果表示・決着の後の［次へ］（メッセージの窓をタップ。ユーザーの指摘でボタンをなくした）。
+ * label は窓の右下（▼ の横）の文言、info は左下の一言（ザコに勝ったときの、ボスまでの残り。M3 の D31）。
+ * zakoWin はザコに勝ったときだけ渡す
+ */
+export function nextPrompt(
+  zakoWin: { readonly bossNext: boolean; readonly left: number | null } | null,
+): { readonly label: string; readonly info: string | null } {
+  if (zakoWin === null) return { label: say(BATTLE.next), info: null }
+  const info =
+    zakoWin.left === null
+      ? null
+      : zakoWin.bossNext || zakoWin.left === 0
+        ? say(BATTLE.bossNext)
+        : say(BATTLE.bossAhead, { n: zakoWin.left })
+  return { label: say(zakoWin.bossNext ? OUTCOME.advanceBoss : OUTCOME.advance), info }
 }

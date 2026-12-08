@@ -55,6 +55,7 @@ describe('音のレシピ', () => {
       'levelUp',
       'victory',
       'bossVictory',
+      'encounter',
       'defeat',
       'boss',
     ]

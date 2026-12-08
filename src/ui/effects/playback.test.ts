@@ -65,6 +65,31 @@ describe('advancePlayback', () => {
     expect(tapped.skipped).toBe('correct')
   })
 
+  it('道の cue（歩く・出会う）は1回のタップでまとめて飛ばし、敵の登場へ（M10 の D3）', () => {
+    const walking = [cue('walk'), cue('encounter'), cue('appear')]
+    const tapped = advancePlayback(startPlayback('k', 0), walking, {
+      type: 'tap',
+      now: SKIP_LOCK_MS,
+    })
+    expect(tapped.state.index).toBe(2)
+    expect(tapped.skipped).toBe('walk')
+    // 時間で進むときは1つずつ
+    const ticked = advancePlayback(startPlayback('k', 0), walking, { type: 'tick', now: 2000 })
+    expect(ticked.state.index).toBe(1)
+  })
+
+  it('道の cue は動きを減らす設定でも縮めない（M10 の D2）', () => {
+    expect(cueDuration('walkIn', true)).toBe(CUE_MS.walkIn)
+    expect(cueDuration('encounter', true)).toBe(CUE_MS.encounter)
+  })
+
+  it('道の cue を飛ばすときの見積もりは、まとめて1回のタップ', () => {
+    const walking = [cue('walk'), cue('encounter'), cue('appear')]
+    expect(turnDurationMs(walking, { skip: true, reduced: false })).toBe(
+      SKIP_LOCK_MS + TAP_INTERVAL_MS,
+    )
+  })
+
   it('こうかばつぐん！は最低時間まで飛ばせない', () => {
     const at2 = { ...startPlayback('k', 0), index: 2, cueStartedAt: 1000 }
     expect(canSkip(at2, CUES, 1100)).toBe(false)

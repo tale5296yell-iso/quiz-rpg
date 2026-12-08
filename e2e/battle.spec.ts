@@ -1,4 +1,4 @@
-// 戦闘画面の計測（M9 の C8・C10・C7）：新しいプレイヤー → チュートリアル戦の1体目を通し、
+// 戦闘画面の計測（M9 の C8・C10・C7）：新しいプレイヤー → 地図 → 森（M10 で歩く演出が入った）→ チュートリアル戦の1体目を通し、
 // 場面（ジャンル選択・出題中・結果表示・呪文のシート・ザコの勝利のまとめ）ごとに、
 // スクロールがないこと・押せるものが縦56px以上であることを測る。ボス戦に飛んで、敵の箱の高さの比も測る。
 // 最後にボスを倒して、クリアの画面もスクロールなしで収まるかを測る（画面の写しを test-results/ に残す）。
@@ -6,105 +6,13 @@
 // 正解は、開発用の fixtures の DB に保存された出題中の問題から読む。
 
 import { expect, type Page, test } from '@playwright/test'
+import { clickChoice, correctAnswer, expectLayout, idle, settle, VIEWPORTS } from './helpers.ts'
 
-const VIEWPORTS = [
-  { width: 375, height: 667 },
-  { width: 375, height: 550 },
-  { width: 1280, height: 800 },
-] as const
-
-/** 押せるものの高さの下限（design.md 6.3） */
-const MIN_TAP = 56
 /** ザコの絵の箱の高さの下限（375×550。M9 の C10） */
 const MIN_ZAKO = 64
 /** ボス:ザコ の高さの比（M8 でユーザーが決めた 1.5〜2:1） */
 const RATIO_MIN = 1.5
 const RATIO_MAX = 2
-
-const DB_NAME = 'shitteru-quest-dev-fixtures-full'
-
-/** 再生中の全面のボタン（タップで進む） */
-const OVERLAY = 'button.fixed.inset-0'
-
-/** 場面が切り替わった直後は入力を捨てる（useInputGuard）。押す前に待つ */
-const GUARD_WAIT_MS = 600
-
-async function settle(page: Page): Promise<void> {
-  await page.waitForTimeout(GUARD_WAIT_MS)
-}
-
-async function idle(page: Page): Promise<void> {
-  await expect(page.locator(OVERLAY)).toHaveCount(0, { timeout: 15_000 })
-}
-
-/** 出題中の問題の正解（ふりがな記法を外したもの） */
-async function correctAnswer(page: Page): Promise<string> {
-  return page.evaluate(async (dbName) => {
-    const db = await new Promise<IDBDatabase>((resolve, reject) => {
-      const req = indexedDB.open(dbName)
-      req.onsuccess = () => resolve(req.result)
-      req.onerror = () => reject(req.error)
-    })
-    const rows = await new Promise<unknown[]>((resolve, reject) => {
-      const req = db.transaction('saves').objectStore('saves').getAll()
-      req.onsuccess = () => resolve(req.result)
-      req.onerror = () => reject(req.error)
-    })
-    db.close()
-    const text = JSON.stringify(rows)
-    const match = /"current":\{"question":\{.*?"correct":"((?:[^"\\]|\\.)*)"/.exec(text)
-    if (match?.[1] === undefined) throw new Error('出題中の問題が保存に見つからない')
-    const raw: string = JSON.parse(`"${match[1]}"`)
-    return raw.replace(/\{([^|}]+)\|[^}]+\}/g, '$1')
-  }, DB_NAME)
-}
-
-/** ふりがなを除いたボタンの文字で、選択肢のボタンを押す */
-async function clickChoice(page: Page, plain: string): Promise<void> {
-  const index = await page.locator('.cmd .cbtn').evaluateAll((buttons, want) => {
-    return buttons.findIndex((b) => {
-      const copy = b.cloneNode(true) as HTMLElement
-      for (const rt of copy.querySelectorAll('rt, .cbtn-mark')) rt.remove()
-      return (copy.textContent ?? '').replace(/\s+/g, '') === want.replace(/\s+/g, '')
-    })
-  }, plain)
-  expect(index, `選択肢「${plain}」`).toBeGreaterThanOrEqual(0)
-  await page.locator('.cmd .cbtn').nth(index).click()
-}
-
-type Layout = {
-  readonly scrollY: number
-  readonly scrollX: number
-  readonly small: readonly string[]
-}
-
-/** スクロールと、見えている押せるものの高さ（開発用パネルは除く） */
-async function measure(page: Page): Promise<Layout> {
-  return page.evaluate((minTap) => {
-    const root = document.scrollingElement ?? document.documentElement
-    const small = [...document.querySelectorAll<HTMLElement>('button, [role=button]')]
-      .filter((b) => b.offsetParent !== null && b.closest('.fixed.right-1') === null)
-      .filter((b) => !b.classList.contains('fixed'))
-      .map((b) => ({
-        text: (b.textContent ?? '').slice(0, 12),
-        h: b.getBoundingClientRect().height,
-      }))
-      .filter((b) => b.h < minTap - 0.5)
-      .map((b) => `${b.text}:${Math.round(b.h)}`)
-    return {
-      scrollY: root.scrollHeight - window.innerHeight,
-      scrollX: root.scrollWidth - window.innerWidth,
-      small,
-    }
-  }, MIN_TAP)
-}
-
-async function expectLayout(page: Page, scene: string): Promise<void> {
-  const layout = await measure(page)
-  expect(layout.scrollY, `${scene}：縦のスクロール`).toBeLessThanOrEqual(0)
-  expect(layout.scrollX, `${scene}：横のスクロール`).toBeLessThanOrEqual(0)
-  expect(layout.small, `${scene}：56px より低いボタン`).toEqual([])
-}
 
 async function stageHeight(page: Page): Promise<number> {
   return page.locator('.mon-stage').evaluate((el) => el.getBoundingClientRect().height)
@@ -115,14 +23,16 @@ for (const viewport of VIEWPORTS) {
     await page.setViewportSize(viewport)
     await page.goto('/?content=fixtures&seed=1&debug')
 
-    // タイトル → 新しいプレイヤー → 地図 → 森
+    // タイトル → 新しいプレイヤー → 地図（fixtures は絵がないので並べた形）→ 森の窓 →［行く！］→ 歩く・出会う
     await settle(page)
     await page.locator('main button').first().click()
     await page.locator('input').first().fill('テスト')
     await settle(page)
     await page.locator('main button').filter({ hasText: 'これで' }).click()
     await settle(page)
-    await page.locator('main button').filter({ hasText: '入' }).first().click()
+    await page.locator('.map-list button').first().click()
+    await settle(page)
+    await page.locator('.sheetm .cbtn-primary').click()
 
     await expect(page.locator('.battle')).toBeVisible()
     await idle(page)
@@ -158,7 +68,7 @@ for (const viewport of VIEWPORTS) {
       const answeredAt = Date.now()
       await clickChoice(page, answer)
       await idle(page)
-      const next = page.locator('.cmd .cbtn-primary')
+      const next = page.locator('.msg-next')
       await expect(next).toBeVisible()
       const answerToNext = Date.now() - answeredAt
       await expectLayout(page, '結果表示')
@@ -168,7 +78,8 @@ for (const viewport of VIEWPORTS) {
       }
       await settle(page)
       const nextAt = Date.now()
-      await next.click()
+      // 本文は［次へ］の透明なボタンより前にある（長い解説をスクロールできるように）。本文のタップでも次へ進む
+      await page.locator('.msg-has-next .msg-body').click()
       await idle(page)
       // とどめの後は、倒れる演出の後にザコの勝利のまとめ
       if (await page.locator('.msg .rw').isVisible()) {
@@ -222,7 +133,7 @@ for (const viewport of VIEWPORTS) {
     await idle(page)
     // 「倒した！」の結果表示 →［次へ］→ ボスが消える演出 → クリアの画面
     await settle(page)
-    await page.locator('.cmd .cbtn-primary').click()
+    await page.locator('.msg-has-next .msg-body').click()
     await idle(page)
     await expect(page.locator('.clr')).toBeVisible({ timeout: 15_000 })
     // 行が順に出る演出を待つ

@@ -24,7 +24,8 @@
 
 | キー | 種類 | 漢字モード | ふりがな | 行数 |
 |---|---|---|---|---|
-| title.gameName | label | しってる！クエスト | 〃 | 1／1（上限 1） |
+| title.gameName | label | ISO QUEST | 〃 | 1／1（上限 1） |
+| title.subtitle | label | クイズで たたかう 大冒険 | クイズで たたかう 大冒険（だいぼうけん） | 1／1（上限 1） |
 | title.start | wide | 始める | 始（はじ）める | 1／1（上限 1） |
 | title.failed | note | 問題を 読み込めません でした。大人の 人に 知らせてね | 問題（もんだい）を 読（よ）み込（こ）めません でした。大人（おとな）の 人（ひと）に 知（し）らせてね | 2／2（上限 3） |
 
@@ -52,14 +53,30 @@
 | キー | 種類 | 漢字モード | ふりがな | 行数 |
 |---|---|---|---|---|
 | map.heading | label | 冒険の 地図 | 冒険（ぼうけん）の 地図（ちず） | 1／1（上限 1） |
-| map.enter | wide | 入る | 入（はい）る | 1／1（上限 1） |
-| map.continue | wide | 続きから | 続（つづ）きから | 1／1（上限 1） |
-| map.nextArea | label | 次の エリア | 次（つぎ）の エリア | 1／1（上限 1） |
-| map.comingSoon | label | 準備中 | 準備中（じゅんびちゅう） | 1／1（上限 1） |
-| map.clears | label | クリア 99回 | クリア 99回（かい） | 1／1（上限 1） |
-| map.bestCombo | label | 最大 コンボ 99 | 最大（さいだい） コンボ 99 | 1／1（上限 1） |
-| map.fewest | label | 最少 99問 | 最少（さいしょう） 99問（もん） | 1／1（上限 1） |
-| map.noDamage | label | ノーダメージ クリア！ | 〃 | 1／1（上限 1） |
+| map.status | label | ステータスを 見る | ステータスを 見（み）る | 1／1（上限 1） |
+| map.zukan | half | 図鑑 | 図鑑（ずかん） | 1／1（上限 2） |
+| map.home | half | タイトル | 〃 | 1／1（上限 2） |
+| map.here | label | いまここ | 〃 | 1／1（上限 1） |
+| map.soon | label | 準備中 | 準備中（じゅんびちゅう） | 1／1（上限 1） |
+| map.locked | label | まだ 行けない | まだ 行（い）けない | 1／1（上限 1） |
+| map.enter | half | 行く！ | 行（い）く！ | 1／1（上限 2） |
+| map.replay | half | もう一度 行く | もう一度（いちど） 行（い）く | 1／1（上限 2） |
+| map.continue | half | 続きから | 続（つづ）きから | 1／1（上限 2） |
+| map.theme | bubble | 乗り物・しくみに 弱い モンスターが 多い みたい | 乗（の）り物（もの）・しくみに 弱（よわ）い モンスターが 多（おお）い みたい | 2／2（上限 2） |
+| map.recordClears | label | クリア | 〃 | 1／1（上限 1） |
+| map.recordCombo | label | 最大 コンボ | 最大（さいだい） コンボ | 1／1（上限 1） |
+| map.recordFewest | label | クリアまでの 問題 | クリアまでの 問題（もんだい） | 1／1（上限 1） |
+| map.recordZukan | label | 図鑑 | 図鑑（ずかん） | 1／1（上限 1） |
+| map.goalZukan | label | 次の 目標：図鑑 あと 99匹 | 次（つぎ）の 目標（もくひょう）：図鑑（ずかん） あと 99匹（ひき） | 1／1（上限 1） |
+| map.goalWeakness | label | 次の 目標：弱点 あと 99匹 | 次（つぎ）の 目標（もくひょう）：弱点（じゃくてん） あと 99匹（ひき） | 1／1（上限 1） |
+| map.goalSpell | label | 次の 目標：Lv10で 呪文 | 次（つぎ）の 目標（もくひょう）：Lv10で 呪文（じゅもん） | 1／1（上限 1） |
+| map.goalRecord | label | 次の 目標：コンボ 99超え | 次（つぎ）の 目標（もくひょう）：コンボ 99超（ご）え | 1／1（上限 1） |
+| map.soonBody | note | 続きは 準備中！ 新しい エリアを 作って いるよ | 続（つづ）きは 準備中（じゅんびちゅう）！ 新（あたら）しい エリアを 作（つく）って いるよ | 2／2（上限 3） |
+| map.lockedBody | note | まだ 行けないよ。はじまりの森の ぬしを 倒すと 道が 開くよ | まだ 行（い）けないよ。はじまりの森（もり）の ぬしを 倒（たお）すと 道（みち）が 開（ひら）くよ | 2／2（上限 3） |
+| map.lockedFar | note | まだ 行けないよ。この 先は 準備中だよ | まだ 行（い）けないよ。この 先（さき）は 準備中（じゅんびちゅう）だよ | 2／2（上限 3） |
+| map.blocked | note | ほかの エリアの 冒険が 続いて いるよ | ほかの エリアの 冒険（ぼうけん）が 続（つづ）いて いるよ | 2／2（上限 3） |
+| map.clearedTitle | bubble | はじまりの森 クリア！ | はじまりの森（もり） クリア！ | 1／1（上限 2） |
+| map.clearedBody | note | 次の エリアは 準備中だよ。待っててね | 次（つぎ）の エリアは 準備中（じゅんびちゅう）だよ。待（ま）っててね | 2／2（上限 3） |
 | map.changePlayer | wide | プレイヤーを 変える | プレイヤーを 変（か）える | 1／1（上限 1） |
 
 ## outcome
@@ -69,10 +86,16 @@
 | outcome.defeated | bubble | アイウエオカを 倒した！ | アイウエオカを 倒（たお）した！ | 1／1（上限 2） |
 | outcome.exp | label | 経験値 +30 | 経験値（けいけんち） +30 | 1／1（上限 1） |
 | outcome.levelUp | label | レベルアップ！ Lv10 | 〃 | 1／1（上限 1） |
+| outcome.levelUpShort | label | レベルアップ！ | 〃 | 1／1（上限 1） |
+| outcome.expTag | label | 経験値 | 経験値（けいけんち） | 1／1（上限 1） |
+| outcome.expValue | label | +30 | 〃 | 1／1（上限 1） |
+| outcome.levelTag | label | レベル | 〃 | 1／1（上限 1） |
+| outcome.levelValue | label | Lv10に アップ！ | 〃 | 1／1（上限 1） |
 | outcome.growth | label | 最大HP +99　最大MP +99 | 最大（さいだい）HP +99　最大（さいだい）MP +99 | 1／1（上限 1） |
 | outcome.nextLevel | label | 次の レベルまで あと 30 | 次（つぎ）の レベルまで あと 30 | 1／1（上限 1） |
 | outcome.maxLevel | label | 今は これが 最高 レベル | 今（いま）は これが 最高（さいこう） レベル | 1／1（上限 1） |
 | outcome.spellLearned | bubble | 呪文「まもりのたて」を 覚えた！ | 呪文（じゅもん）「まもりのたて」を 覚（おぼ）えた！ | 1／1（上限 2） |
+| outcome.spellsLearnedMany | bubble | 呪文を 99つ 覚えた！ | 呪文（じゅもん）を 99つ 覚（おぼ）えた！ | 1／1（上限 2） |
 | outcome.noAttack | note | 呪文を 使っても 敵の 攻撃は 来ないよ | 呪文（じゅもん）を 使（つか）っても 敵（てき）の 攻撃（こうげき）は 来（こ）ないよ | 2／2（上限 3） |
 | outcome.weakness | label | 弱点：乗り物・しくみ | 弱点（じゃくてん）：乗（の）り物（もの）・しくみ | 1／1（上限 1） |
 | outcome.weaknessUnknown | label | 弱点：？ | 弱点（じゃくてん）：？ | 1／1（上限 1） |
@@ -83,10 +106,12 @@
 | outcome.areaCleared | bubble | はじまりの森 クリア！ | はじまりの森（もり） クリア！ | 1／1（上限 2） |
 | outcome.firstClear | label | 初めての クリア！ | 初（はじ）めての クリア！ | 1／1（上限 1） |
 | outcome.newRecord | label | 新記録！ | 新記録（しんきろく）！ | 1／1（上限 1） |
-| outcome.recordCombo | label | 最大 コンボ 99 | 最大（さいだい） コンボ 99 | 1／1（上限 1） |
-| outcome.recordFewest | label | クリアまで 99問 | クリアまで 99問（もん） | 1／1（上限 1） |
 | outcome.recordNoDamage | label | ノーダメージ クリア | 〃 | 1／1（上限 1） |
 | outcome.bestiary | bubble | 図鑑 100/100　弱点 発見 100 | 図鑑（ずかん） 100/100　弱点（じゃくてん） 発見（はっけん） 100 | 1／1（上限 2） |
+| outcome.gridBestiary | label | 図鑑 | 図鑑（ずかん） | 1／1（上限 1） |
+| outcome.gridCombo | label | 最大 コンボ | 最大（さいだい） コンボ | 1／1（上限 1） |
+| outcome.gridFewest | label | クリアまで | 〃 | 1／1（上限 1） |
+| outcome.questionsUnit | label | 問 | 問（もん） | 1／1（上限 1） |
 
 ## defeat
 
@@ -105,26 +130,71 @@
 | defeat.toRelaxed | wide | のんびりに する | 〃 | 1／1（上限 1） |
 | defeat.relaxedDone | label | 「のんびり」に したよ | 〃 | 1／1（上限 1） |
 
-## afterClear
+## mapUpcoming
 
 | キー | 種類 | 漢字モード | ふりがな | 行数 |
 |---|---|---|---|---|
-| afterClear.heading | label | 続きは 準備中！ | 続（つづ）きは 準備中（じゅんびちゅう）！ | 1／1（上限 1） |
-| afterClear.body | note | 新しい エリアを 作って いるよ。待っててね | 新（あたら）しい エリアを 作（つく）って いるよ。待（ま）っててね | 2／2（上限 3） |
-| afterClear.replayHint | note | 図鑑を 埋めたり、記録に 挑戦 したり しよう！ | 図鑑（ずかん）を 埋（う）めたり、記録（きろく）に 挑戦（ちょうせん） したり しよう！ | 2／2（上限 3） |
-| afterClear.again | wide | もう一度 はじまりの森へ | もう一度（いちど） はじまりの森（もり）へ | 1／1（上限 1） |
-| afterClear.toMap | wide | 地図へ | 地図（ちず）へ | 1／1（上限 1） |
+| mapUpcoming.cave | label | うみべの 洞窟 | うみべの 洞窟（どうくつ） | 1／1（上限 1） |
+| mapUpcoming.desert | label | さばくの 遺跡 | さばくの 遺跡（いせき） | 1／1（上限 1） |
+| mapUpcoming.snow | label | ゆきやまの 村 | ゆきやまの 村（むら） | 1／1（上限 1） |
+| mapUpcoming.factory | label | からくり 工場 | からくり 工場（こうじょう） | 1／1（上限 1） |
+| mapUpcoming.library | label | まほうの 図書館 | まほうの 図書館（としょかん） | 1／1（上限 1） |
+| mapUpcoming.temple | label | そらの 神殿 | そらの 神殿（しんでん） | 1／1（上限 1） |
+| mapUpcoming.castle | label | まおうの 城 | まおうの 城（しろ） | 1／1（上限 1） |
+
+## status
+
+| キー | 種類 | 漢字モード | ふりがな | 行数 |
+|---|---|---|---|---|
+| status.heading | label | ステータス | 〃 | 1／1（上限 1） |
+| status.exp | label | 経験値 | 経験値（けいけんち） | 1／1（上限 1） |
+| status.spells | label | 覚えた 呪文 | 覚（おぼ）えた 呪文（じゅもん） | 1／1（上限 1） |
+| status.notYet | label | Lv10で 覚える | Lv10で 覚（おぼ）える | 1／1（上限 1） |
+| status.zukan | label | 図鑑 | 図鑑（ずかん） | 1／1（上限 1） |
+| status.weaknessFound | label | 弱点 発見 | 弱点（じゃくてん） 発見（はっけん） | 1／1（上限 1） |
+| status.bestCombo | label | 最大 コンボ | 最大（さいだい） コンボ | 1／1（上限 1） |
+
+## zukan
+
+| キー | 種類 | 漢字モード | ふりがな | 行数 |
+|---|---|---|---|---|
+| zukan.heading | label | モンスター 図鑑 | モンスター 図鑑（ずかん） | 1／1（上限 1） |
+| zukan.weaknessCount | label | 弱点 100 | 弱点（じゃくてん） 100 | 1／1（上限 1） |
+| zukan.unseen | label | ？？？ | 〃 | 1／1（上限 1） |
+| zukan.unseenTap | bubble | まだ 出会って いないよ | まだ 出会（であ）って いないよ | 1／1（上限 2） |
+| zukan.defeatedCount | label | 倒した 数 99 | 倒（たお）した 数（かず） 99 | 1／1（上限 1） |
+| zukan.descLocked | note | 弱点が 分かると 説明が 読めるよ | 弱点（じゃくてん）が 分（わ）かると 説明（せつめい）が 読（よ）めるよ | 1／1（上限 3） |
+
+## field
+
+| キー | 種類 | 漢字モード | ふりがな | 行数 |
+|---|---|---|---|---|
+| field.walkIn | bubble | はじまりの森に やってきた！ | はじまりの森（もり）に やってきた！ | 1／1（上限 2） |
+| field.walk0 | bubble | 奥へ 進んだ… | 奥（おく）へ 進（すす）んだ… | 1／1（上限 2） |
+| field.walk1 | bubble | ずんずん 進む… | ずんずん 進（すす）む… | 1／1（上限 2） |
+| field.walk2 | bubble | 道を 進んだ… | 道（みち）を 進（すす）んだ… | 1／1（上限 2） |
+| field.walkBoss | bubble | 道の 先に 大きな 影が… | 道（みち）の 先（さき）に 大（おお）きな 影（かげ）が… | 1／1（上限 2） |
+| field.encounter | bubble | しげみから なにかが 飛び出して きた！ | しげみから なにかが 飛（と）び出（だ）して きた！ | 2／2（上限 2） |
+| field.lair | bubble | ぬしの すみかに ふみこんだ！ | 〃 | 1／1（上限 2） |
+| field.resume | bubble | 先へ 進もう | 先（さき）へ 進（すす）もう | 1／1（上限 2） |
+| field.resumeBoss | bubble | この 先に ぬしが いる… | この 先（さき）に ぬしが いる… | 1／1（上限 2） |
+| field.advance | wide | 進む | 進（すす）む | 1／1（上限 1） |
+| field.advanceBoss | wide | ボスに 挑む | ボスに 挑（いど）む | 1／1（上限 1） |
 
 ## settings
 
 | キー | 種類 | 漢字モード | ふりがな | 行数 |
 |---|---|---|---|---|
-| settings.heading | label | 設定 | 設定（せってい） | 1／1（上限 1） |
+| settings.heading | label | メニュー | 〃 | 1／1（上限 1） |
 | settings.difficulty | label | 難しさ | 難（むずか）しさ | 1／1（上限 1） |
 | settings.difficultyNote | label | 次の 戦いから 変わるよ | 次（つぎ）の 戦（たたか）いから 変（か）わるよ | 1／1（上限 1） |
 | settings.display | label | 文字の 表示 | 文字（もじ）の 表示（ひょうじ） | 1／1（上限 1） |
-| settings.toTitle | wide | タイトルへ | 〃 | 1／1（上限 1） |
+| settings.sound | label | 効果音 | 効果音（こうかおん） | 1／1（上限 1） |
+| settings.soundOn | half | あり | 〃 | 1／1（上限 2） |
+| settings.soundOff | half | なし | 〃 | 1／1（上限 2） |
 | settings.exitArea | wide | エリアを 出る | エリアを 出（で）る | 1／1（上限 1） |
+| settings.exitAreaSub | label | 地図に 戻る | 地図（ちず）に 戻（もど）る | 1／1（上限 1） |
+| settings.changePlayerSub | label | ほかの 人と 交代 | ほかの 人（ひと）と 交代（こうたい） | 1／1（上限 1） |
 | settings.exitTitle | label | エリアを 出る？ | エリアを 出（で）る？ | 1／1（上限 1） |
 | settings.exitConfirm | note | 出ると 進み具合は 最初から。レベルと 経験値は 減らないよ | 出（で）ると 進（すす）み具合（ぐあい）は 最初（さいしょ）から。レベルと 経験値（けいけんち）は 減（へ）らないよ | 3／3（上限 3） |
 | settings.exitStay | wide | 冒険を 続ける | 冒険（ぼうけん）を 続（つづ）ける | 1／1（上限 1） |
@@ -133,6 +203,7 @@
 | settings.autoSave | note | 冒険は 自動で セーブ されるよ | 冒険（ぼうけん）は 自動（じどう）で セーブ されるよ | 1／1（上限 3） |
 | settings.export | wide | ファイルに 書き出す | ファイルに 書（か）き出（だ）す | 1／1（上限 1） |
 | settings.exported | bubble | ファイルに 書き出したよ | ファイルに 書（か）き出（だ）したよ | 1／1（上限 2） |
+| settings.artCredit | note | 絵は 画像生成 AI（Gemini）で 作りました | 絵（え）は 画像（がぞう）生成（せいせい） AI（Gemini）で 作（つく）りました | 2／2（上限 3） |
 
 ## storage
 
@@ -170,34 +241,31 @@
 |---|---|---|---|---|
 | battle.appear | bubble | アイウエオカが 現れた！ | アイウエオカが 現（あらわ）れた！ | 1／1（上限 2） |
 | battle.bossAppear | bubble | ボスの アイウエオカが 現れた！ | ボスの アイウエオカが 現（あらわ）れた！ | 1／1（上限 2） |
-| battle.themeHint | bubble | 乗り物・しくみに 弱い モンスターが 多いらしい… | 乗（の）り物（もの）・しくみに 弱（よわ）い モンスターが 多（おお）いらしい… | 2／2（上限 2） |
-| battle.chooseGenre | bubble | ジャンルを 選ぼう | ジャンルを 選（えら）ぼう | 1／1（上限 2） |
+| battle.chooseGenre | bubble | ジャンルを 選んで 攻撃だ！ | ジャンルを 選（えら）んで 攻撃（こうげき）だ！ | 1／1（上限 2） |
 | battle.correct | bubble | 〇 正解！ | 〇 正解（せいかい）！ | 1／1（上限 2） |
 | battle.correctMark | label | 〇 | 〃 | 1／1（上限 1） |
 | battle.wrong | bubble | × 残念… | × 残念（ざんねん）… | 1／1（上限 2） |
 | battle.answerIs | bubble | 答えは「あいうえおかきくけこさし」 | 答（こた）えは「あいうえおかきくけこさし」 | 2／2（上限 2） |
 | battle.wrongAnswerIs | bubble | × 答えは 「あいうえおかきくけこさし」 | × 答（こた）えは 「あいうえおかきくけこさし」 | 2／2（上限 2） |
-| battle.attack | bubble | ああああああああの 攻撃！ 30 ダメージ | ああああああああの 攻撃（こうげき）！ 30 ダメージ | 2／2（上限 2） |
+| battle.attack | bubble | ああああああああの 攻撃！ | ああああああああの 攻撃（こうげき）！ | 1／1（上限 2） |
 | battle.special | bubble | 必殺技！ | 必殺技（ひっさつわざ）！ | 1／1（上限 2） |
 | battle.hinotamaHit | bubble | ひのたまが きいた！ | 〃 | 1／1（上限 2） |
 | battle.specialPrepared | bubble | ひっさつを ためた！ 正解で 2倍！ | ひっさつを ためた！ 正解（せいかい）で 2倍（ばい）！ | 2／2（上限 2） |
-| battle.hinotamaCast | bubble | ひのたま！ 次の 正解が 強く なる | ひのたま！ 次（つぎ）の 正解（せいかい）が 強（つよ）く なる | 1／1（上限 2） |
+| battle.hinotamaCast | bubble | ひのたま！ 次の 正解で ダメージ +99 | ひのたま！ 次（つぎ）の 正解（せいかい）で ダメージ +99 | 2／2（上限 2） |
 | battle.specialLost | bubble | ひっさつは 消えた… | ひっさつは 消（き）えた… | 1／1（上限 2） |
 | battle.hinotamaLost | bubble | ひのたまは 消えた… | ひのたまは 消（き）えた… | 1／1（上限 2） |
 | battle.weaknessHit | bubble | 効果抜群！ | 効果（こうか）抜群（ばつぐん）！ | 1／1（上限 2） |
 | battle.weaknessRevealed | bubble | 弱点は 乗り物・しくみ！ | 弱点（じゃくてん）は 乗（の）り物（もの）・しくみ！ | 1／1（上限 2） |
 | battle.miyaburu | bubble | みやぶった！ 弱点は 乗り物・しくみ | みやぶった！ 弱点（じゃくてん）は 乗（の）り物（もの）・しくみ | 2／2（上限 2） |
-| battle.enemyAttack | bubble | アイウエオカの 攻撃！ 30 ダメージ | アイウエオカの 攻撃（こうげき）！ 30 ダメージ | 2／2（上限 2） |
+| battle.enemyAttack | bubble | アイウエオカの 攻撃！ | アイウエオカの 攻撃（こうげき）！ | 1／1（上限 2） |
 | battle.heal | bubble | いやし！ HPが 99 回復した | いやし！ HPが 99 回復（かいふく）した | 1／1（上限 2） |
 | battle.futatsukeshi | bubble | ふたつけし！ 間違いを 2つ 消した | ふたつけし！ 間違（まちが）いを 2つ 消（け）した | 2／2（上限 2） |
 | battle.defeated | bubble | アイウエオカを 倒した！ | アイウエオカを 倒（たお）した！ | 1／1（上限 2） |
 | battle.playerDefeated | bubble | やられて しまった… | 〃 | 1／1（上限 2） |
 | battle.bossAhead | bubble | あと 99匹で ボス！ | あと 99匹（ひき）で ボス！ | 1／1（上限 2） |
 | battle.bossNext | bubble | いよいよ ボスだ！ | 〃 | 1／1（上限 2） |
-| battle.defeatedTag | label | 倒した！ | 倒（たお）した！ | 1／1（上限 1） |
-| battle.comboReset | bubble | コンボが 途切れた | コンボが 途切（とぎ）れた | 1／1（上限 2） |
 | battle.areaCleared | bubble | はじまりの森 クリア！ | はじまりの森（もり） クリア！ | 1／1（上限 2） |
-| battle.combo | label | コンボ 99 | 〃 | 1／1（上限 1） |
+| battle.praise | label | 99 れんぞく 正解！ | 99 れんぞく 正解（せいかい）！ | 1／1（上限 1） |
 | battle.gauge | label | ひっさつ | 〃 | 1／1（上限 1） |
 | battle.specialButton | half | ひっさつ | 〃 | 1／1（上限 2） |
 | battle.specialCharged | half | ためちゅう | 〃 | 1／1（上限 2） |
@@ -208,7 +276,6 @@
 | battle.mpCost | label | MP 99 | 〃 | 1／1（上限 1） |
 | battle.weakness | label | 弱点 | 弱点（じゃくてん） | 1／1（上限 1） |
 | battle.weaknessUnknown | label | 弱点 ？ | 弱点（じゃくてん） ？ | 1／1（上限 1） |
-| battle.damage | label | 30 ダメージ | 〃 | 1／1（上限 1） |
 | battle.dangerLabel | label | 危ない！ | 危（あぶ）ない！ | 1／1（上限 1） |
 | battle.danger | bubble | 危ない！ 呪文の「いやし」を 使おう | 危（あぶ）ない！ 呪文（じゅもん）の「いやし」を 使（つか）おう | 2／2（上限 2） |
 | battle.dangerNoMp | bubble | 危ない！ 気を つけて | 危（あぶ）ない！ 気（き）を つけて | 1／1（上限 2） |
@@ -218,8 +285,18 @@
 | battle.reasonQuestionOnly | label | 問題が 出たら 使える | 問題（もんだい）が 出（で）たら 使（つか）える | 1／1（上限 1） |
 | battle.reasonUsed | label | もう 使った | もう 使（つか）った | 1／1（上限 1） |
 | battle.reasonNotNow | label | 今は 使えない | 今（いま）は 使（つか）えない | 1／1（上限 1） |
-| battle.reasonSelectOnly | label | ジャンルを 選ぶ ときに 使える | ジャンルを 選（えら）ぶ ときに 使（つか）える | 1／1（上限 1） |
+| battle.reasonSelectOnly | label | ジャンルを 選ぶ まえに 使える | ジャンルを 選（えら）ぶ まえに 使（つか）える | 1／1（上限 1） |
 | battle.reasonPrepared | label | もう ためて いる | 〃 | 1／1（上限 1） |
+| battle.specialNotNow | label | ジャンルを 選ぶ まえに 使えるよ | ジャンルを 選（えら）ぶ まえに 使（つか）えるよ | 1／1（上限 1） |
+| battle.specialNotFull | label | ゲージが たまったら 使えるよ | ゲージが たまったら 使（つか）えるよ | 1／1（上限 1） |
+| battle.specialReady | label | ひっさつ ためちゅう | 〃 | 1／1（上限 1） |
+| battle.hinotamaReady | label | ひのたま じゅんびOK | 〃 | 1／1（上限 1） |
+| battle.spellsAttackNote | label | 次の 正解で ダメージ +99 | 次（つぎ）の 正解（せいかい）で ダメージ +99 | 1／1（上限 1） |
+| battle.hinotamaPlus | label | ダメージ +99 | 〃 | 1／1（上限 1） |
+| battle.hinotamaDouble | label | ダメージ 99倍 | ダメージ 99倍（ばい） | 1／1（上限 1） |
+| battle.bossWarn | label | ボスが くる！ | 〃 | 1／1（上限 1） |
+| battle.answer | label | 答え | 答（こた）え | 1／1（上限 1） |
+| battle.cutin | label | ひっさつわざ！ | 〃 | 1／1（上限 1） |
 
 ## tutorial
 
@@ -228,11 +305,13 @@
 | tutorial.chooseWeakness | bubble | 乗り物・しくみに 弱い 敵が 多いよ。選んで みよう | 乗（の）り物（もの）・しくみに 弱（よわ）い 敵（てき）が 多（おお）いよ。選（えら）んで みよう | 2／2（上限 2） |
 | tutorial.correctAttacks | bubble | 正解 すると 攻撃！ そのあと 敵の 番だよ | 正解（せいかい） すると 攻撃（こうげき）！ そのあと 敵（てき）の 番（ばん）だよ | 2／2（上限 2） |
 | tutorial.weaknessDouble | bubble | 弱点（弱い ジャンル）だと ダメージ 2倍！ | 弱点（じゃくてん）（弱（よわ）い ジャンル）だと ダメージ 2倍（ばい）！ | 2／2（上限 2） |
+| tutorial.starMeaning | bubble | ★が 多いほど 難しいけど 強い 攻撃！ | ★が 多（おお）いほど 難（むずか）しいけど 強（つよ）い 攻撃（こうげき）！ | 2／2（上限 2） |
 
 ## tips
 
 | キー | 種類 | 漢字モード | ふりがな | 行数 |
 |---|---|---|---|---|
+| tips.specialFull | bubble | ［ひっさつ］を 押してから 得意な ジャンルを 選ぼう！ | ［ひっさつ］を 押（お）してから 得意（とくい）な ジャンルを 選（えら）ぼう！ | 2／2（上限 2） |
 | tips.healIntro | bubble | 呪文の「いやし」で HPを 回復！ 敵は 攻撃しないよ | 呪文（じゅもん）の「いやし」で HPを 回復（かいふく）！ 敵（てき）は 攻撃（こうげき）しないよ | 2／2（上限 2） |
 
 ## spellHint
@@ -241,6 +320,7 @@
 |---|---|---|---|---|
 | spellHint.miyaburu | bubble | 弱点が 分からない ときは「みやぶる」 | 弱点（じゃくてん）が 分（わ）からない ときは「みやぶる」 | 2／2（上限 2） |
 | spellHint.futatsukeshi | bubble | 分からない 問題は「ふたつけし」 | 分（わ）からない 問題（もんだい）は「ふたつけし」 | 1／1（上限 2） |
+| spellHint.hinotama | bubble | ひのたまを 覚えた！ 次の 正解が 強く なる | ひのたまを 覚（おぼ）えた！ 次（つぎ）の 正解（せいかい）が 強（つよ）く なる | 2／2（上限 2） |
 
 ## genre
 

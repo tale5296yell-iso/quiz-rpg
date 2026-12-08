@@ -128,14 +128,17 @@
   "backdrops": {
     "forest-battle": {
       "kind": "battle",
+      "aspect": 0.75,
       "focusY": 0.4
     },
     "forest-lair": {
       "kind": "battle",
+      "aspect": 0.75,
       "focusY": 0.4
     },
     "forest-field-1": {
       "kind": "field",
+      "aspect": 0.5629,
       "vanish": [0.4975, 0.5],
       "sign": {
         "x": 0.2805,
@@ -147,18 +150,80 @@
     },
     "forest-field-2": {
       "kind": "field",
+      "aspect": 0.5621,
       "vanish": [0.514, 0.524],
       "encounter": [0.75, 0.53]
     },
     "forest-field-3": {
       "kind": "field",
+      "aspect": 0.5621,
       "vanish": [0.514, 0.52],
       "encounter": [0.75, 0.51]
     },
     "forest-field-4": {
       "kind": "field",
+      "aspect": 0.5621,
       "vanish": [0.507, 0.536],
       "encounter": [0.76, 0.51]
+    },
+    "world-map": {
+      "kind": "map",
+      "aspect": 0.5621,
+      "spots": [
+        {
+          "area": "forest",
+          "x": 0.25,
+          "y": 0.9
+        },
+        {
+          "area": "cave",
+          "x": 0.765,
+          "y": 0.745
+        },
+        {
+          "area": "desert",
+          "x": 0.26,
+          "y": 0.62
+        },
+        {
+          "area": "snow",
+          "x": 0.78,
+          "y": 0.55
+        },
+        {
+          "area": "factory",
+          "x": 0.29,
+          "y": 0.455
+        },
+        {
+          "area": "library",
+          "x": 0.815,
+          "y": 0.375
+        },
+        {
+          "area": "temple",
+          "x": 0.25,
+          "y": 0.22
+        },
+        {
+          "area": "castle",
+          "x": 0.555,
+          "y": 0.16
+        }
+      ]
+    },
+    "title": {
+      "kind": "title",
+      "aspect": 0.5621,
+      "focusY": 0.6
+    },
+    "logo": {
+      "kind": "logo",
+      "aspect": 2.2263
+    },
+    "sheet-forest": {
+      "kind": "sheet",
+      "aspect": 1.6416
     }
   }
 }

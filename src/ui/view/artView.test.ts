@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { Area, ArtCatalog, Monster } from '../../data/schema.ts'
 import {
   areaArtUrls,
+  areaSheetArt,
   backdropUrl,
   battleBackdrop,
   DEFAULT_BATTLE_FOCUS_Y,
@@ -30,7 +31,7 @@ const catalog: ArtCatalog = {
     },
     plain: { aspect: 1 },
   },
-  backdrops: { 'forest-battle': { kind: 'battle', focusY: 0.4 } },
+  backdrops: { 'forest-battle': { kind: 'battle', aspect: 0.75, focusY: 0.4 } },
 }
 
 const urls = {
@@ -182,7 +183,10 @@ describe('battleBackdrop（M9 の D2）', () => {
   const area = make({ battle: 'forest-battle', boss: 'forest-boss' })
   const withBoss: ArtCatalog = {
     ...catalog,
-    backdrops: { ...catalog.backdrops, 'forest-boss': { kind: 'battle', focusY: 0.7 } },
+    backdrops: {
+      ...catalog.backdrops,
+      'forest-boss': { kind: 'battle', aspect: 0.75, focusY: 0.7 },
+    },
   }
 
   it('ザコ戦は battle、ボス戦は boss の背景と focusY', () => {
@@ -198,5 +202,37 @@ describe('battleBackdrop（M9 の D2）', () => {
       focusY: DEFAULT_BATTLE_FOCUS_Y,
     })
     expect(battleBackdrop(undefined, false, catalog).name).toBeUndefined()
+  })
+})
+
+describe('areaSheetArt（エリアの窓の絵。M10）', () => {
+  const area = (sheet?: string): Area => ({
+    id: 'forest',
+    order: 1,
+    name: 'もり',
+    theme: ['ikimono'],
+    stageCount: 2,
+    monsterIds: ['a'],
+    bossId: 'boss',
+    ...(sheet === undefined ? {} : { art: { sheet } }),
+  })
+  const withSheet: ArtCatalog = {
+    ...catalog,
+    backdrops: { ...catalog.backdrops, 'sheet-forest': { kind: 'sheet', aspect: 1.7 } },
+  }
+  const sheetUrls = { ...urls, 'backdrops/sheet-forest': '/assets/sheet-forest-1.webp' }
+
+  it('エリアの窓の絵があれば、その URL と縦横の比', () => {
+    expect(areaSheetArt(area('sheet-forest'), withSheet, sheetUrls)).toEqual({
+      url: '/assets/sheet-forest-1.webp',
+      aspect: 1.7,
+    })
+  })
+  it('エリアに絵の指定がない・art.json にない・窓の絵でない・ファイルがないときは null（CSS の窓）', () => {
+    expect(areaSheetArt(area(), withSheet, sheetUrls)).toBeNull()
+    expect(areaSheetArt(undefined, withSheet, sheetUrls)).toBeNull()
+    expect(areaSheetArt(area('sheet-forest'), catalog, sheetUrls)).toBeNull()
+    expect(areaSheetArt(area('forest-battle'), withSheet, urls)).toBeNull()
+    expect(areaSheetArt(area('sheet-forest'), withSheet, urls)).toBeNull()
   })
 })

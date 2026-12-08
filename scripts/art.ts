@@ -244,18 +244,59 @@ async function main(): Promise<void> {
     }
   }
 
+  const backdrops = { ...catalog.backdrops }
   for (const entry of manifest.backdrops.filter((b) => pick(b.name))) {
     const meta = await sharp(join(RAW_DIR, entry.raw)).metadata()
-    const out = fitSize(meta.width, meta.height, entry.maxSize ?? BACKDROP_MAX_SIZE)
+    // 切り抜くもの（ロゴ）：青い背景から透明度を作り、不透明な範囲＋余白で切り出す
+    const keyed = entry.cutout === true ? keyOut(await loadRgba(sharp, entry.raw)) : null
+    const bounds = keyed === null ? null : opaqueBounds(keyed)
+    if (keyed !== null && bounds === null) {
+      errors.push(`${entry.raw}: 不透明な部分がありません（背景が青くない？）`)
+      continue
+    }
+    const crop =
+      keyed === null || bounds === null
+        ? null
+        : expandRect(bounds, CROP_MARGIN, keyed.width, keyed.height)
+    const out = fitSize(
+      crop?.w ?? meta.width,
+      crop?.h ?? meta.height,
+      entry.maxSize ?? BACKDROP_MAX_SIZE,
+    )
     console.log(`■ ${entry.name}（背景）`)
+    // 縦横の比を art.json に書く（座標は手で書くので、背景の項目がまだなければ書かない。M10 の D1）
+    const known = backdrops[entry.name]
+    if (known === undefined) {
+      warnings.push(
+        `${entry.name}: art.json に背景の項目がありません（種類と座標を書いてから回します）`,
+      )
+    } else {
+      backdrops[entry.name] = {
+        ...known,
+        aspect: Math.round((out.width / out.height) * 10000) / 10000,
+      }
+    }
     if (check) {
       console.log(`  ${entry.raw}: ${meta.width}×${meta.height} → ${out.width}×${out.height}`)
       continue
     }
-    const bytes = await sharp(join(RAW_DIR, entry.raw))
-      .resize(out.width, out.height, { kernel: 'lanczos3' })
-      .webp({ quality: BACKDROP_WEBP_QUALITY, effort: 6 })
-      .toBuffer()
+    const bytes =
+      keyed === null || crop === null
+        ? await sharp(join(RAW_DIR, entry.raw))
+            .resize(out.width, out.height, { kernel: 'lanczos3' })
+            .webp({ quality: BACKDROP_WEBP_QUALITY, effort: 6 })
+            .toBuffer()
+        : await sharp(Buffer.from(keyed.data), {
+            raw: { width: keyed.width, height: keyed.height, channels: 4 },
+          })
+            .extract({ left: crop.x, top: crop.y, width: crop.w, height: crop.h })
+            .resize(out.width, out.height, { kernel: 'lanczos3' })
+            .webp({
+              quality: MONSTER_WEBP_QUALITY,
+              alphaQuality: MONSTER_WEBP_ALPHA_QUALITY,
+              effort: 6,
+            })
+            .toBuffer()
     const path = join(OUT_DIR, 'backdrops', `${entry.name}.webp`)
     if (writeIfChanged(path, bytes)) written.push(`backdrops/${entry.name}.webp`)
     console.log(
@@ -264,7 +305,7 @@ async function main(): Promise<void> {
   }
 
   if (!check) {
-    const next = formatCatalogJson({ ...catalog, monsters })
+    const next = formatCatalogJson({ ...catalog, monsters, backdrops })
     if (next !== readFileSync(CATALOG, 'utf8')) writeFileSync(CATALOG, next)
   }
 

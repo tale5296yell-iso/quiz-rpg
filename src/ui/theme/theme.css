@@ -525,7 +525,7 @@
 /* ---------- メッセージの窓 ---------- */
 .msg {
   height: clamp(150px, 27dvh, 204px);
-  padding: 13px 16px 10px;
+  padding: 20px 16px 10px;
   font-size: 17px;
   line-height: 1.85;
   font-weight: 700;
@@ -585,6 +585,68 @@
 .msg-head-ng {
   color: var(--q-ng);
 }
+/* 結果表示（正誤・答え・解説の3つだけ。ユーザーの指摘で作り直した）：
+   正誤は色つきの札（〇×と文字。色だけにしない）、答えは小さな「答え」と大きな金の字、解説は点線の下 */
+/* 結果表示の上の段：正誤の札 → 答え、その下に点線（点線の下は解説）。札の上と下の余白をそろえる（ユーザーの指摘） */
+.msg-result {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  /* 上の札（ジャンルと★）の下から札まで と、札から答えの字まで を、どちらも約12px に */
+  margin-top: 8px;
+  padding-bottom: 10px;
+  margin-bottom: 8px;
+  border-bottom: 1px dashed rgb(201 153 63 / 0.45);
+}
+.msg-verdict {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1.5px solid;
+  font-size: 16px;
+  line-height: 1.75;
+  font-weight: 900;
+}
+.msg-verdict-ok {
+  color: #d4ffdc;
+  background: rgb(40 150 75 / 0.35);
+  border-color: #6fe08a;
+}
+/* ザコの勝利のまとめの「倒した！」：結果表示の正誤の札と同じ位置に、地の色も枠もない見出しの字で（ユーザーの指摘） */
+.msg-verdict-win {
+  padding: 0;
+  border-color: transparent;
+  font-size: 18px;
+  color: #fff3c0;
+}
+.msg-verdict-ng {
+  color: #ffd6d0;
+  background: rgb(170 40 55 / 0.35);
+  border-color: #ff8a8a;
+}
+/* 答え：正誤の札の下。小さな「答え」の札と、金の大きな答え（長い答えは右の欄の中で折り返す） */
+.msg-ans {
+  align-self: stretch;
+  display: grid;
+  grid-template-columns: var(--msg-lead) 1fr;
+  align-items: baseline;
+  gap: 10px;
+}
+.msg-ans small {
+  text-align: center;
+  border: 1px solid rgb(201 153 63 / 0.6);
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #e9d29a;
+}
+.msg-ans b {
+  font-size: 20px;
+  line-height: 1.5;
+  color: #ffe08a;
+}
 .msg-strong {
   display: inline-block;
   font-size: 24px;
@@ -594,13 +656,15 @@
 .msg-strong-weak {
   color: #ff8aa0;
 }
+/* 答えと解説は、頭の印（「答え」の札・電球）を同じ幅の列に置き、文の書き出しをそろえる（ユーザーの指摘） */
+.msg {
+  --msg-lead: 40px;
+}
 .msg-xp {
   display: grid;
-  grid-template-columns: 18px 1fr;
-  gap: 6px;
-  margin-top: 4px;
-  padding-top: 6px;
-  border-top: 1px dashed rgb(201 153 63 / 0.4);
+  grid-template-columns: var(--msg-lead) 1fr;
+  gap: 10px;
+  margin-top: 6px;
   font-size: 14.5px;
   font-weight: 700;
   color: #e4eef2;
@@ -608,9 +672,17 @@
   line-break: strict;
 }
 .msg-xp svg {
+  justify-self: center;
   width: 18px;
   height: 18px;
   margin-top: 6px;
+}
+/* 勝利のまとめの一言の行：レベルアップは緑、ボスまでの残りは金で目立たせる */
+.msg-ans-lv b {
+  color: #b8ffc6;
+}
+.msg-xp-em {
+  color: #ffe08a;
 }
 .msg-qid {
   position: absolute;
@@ -657,21 +729,6 @@
   color: #ffe08a;
 }
 /* ザコの勝利のまとめ：行のあいだを広めに（ユーザーの指摘、2026-12-09） */
-.msg-win {
-  display: grid;
-  gap: 10px;
-  padding-top: 2px;
-}
-.msg-win .rw {
-  margin-top: 0;
-}
-.msg-win .rc {
-  padding-top: 3px;
-  padding-bottom: 3px;
-}
-.msg-win .msg-sub {
-  font-size: 15px;
-}
 
 /* ---------- 呪文のシート ---------- */
 .sheet {
@@ -790,12 +847,6 @@
 .qmodal-win .text-stone-600,
 .qmodal-win .text-stone-700 {
   color: #c4d4da;
-}
-.qmodal-win .panel {
-  color: #2b2118;
-}
-.qmodal-win .panel .text-stone-700 {
-  color: #44403c;
 }
 
 /* 選ぶボタン（設定）。選んでいるものは「〇」と枠（色だけにしない） */

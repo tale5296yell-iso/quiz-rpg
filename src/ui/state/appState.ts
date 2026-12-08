@@ -12,7 +12,16 @@ import type { CueKind } from '../effects/timeline.ts'
 import type { PlaytestLog } from '../playtest/log.ts'
 
 /** run がないときの画面と、遊んでいる最中（play）。play のときだけ run から画面を決める（D20） */
-export type Route = 'title' | 'select' | 'create' | 'map' | 'play' | 'afterClear'
+/** 画面の行き先。afterClear は「クリアした直後の地図」（M10 の D6）。status・zukan は地図から開く（D9） */
+export type Route =
+  | 'title'
+  | 'select'
+  | 'create'
+  | 'map'
+  | 'play'
+  | 'afterClear'
+  | 'status'
+  | 'zukan'
 
 export type ContentState =
   | { readonly status: 'loading' }

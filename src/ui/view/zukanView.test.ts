@@ -1,0 +1,40 @@
+// 図鑑の画面（M10 の D10・C6）
+
+import { describe, expect, it } from 'vitest'
+import { fixtureContext } from '../../../tests/fixtures/content.ts'
+import { veteran } from '../../../tests/fixtures/play.ts'
+import type { Save } from '../../data/saveSchema.ts'
+import { zukanAreas } from './zukanView.ts'
+
+const ctx = fixtureContext('full')
+
+describe('zukanAreas', () => {
+  const area = ctx.content.areas[0]
+  if (area === undefined) throw new Error('エリアがありません')
+  const [first, second] = area.monsterIds
+  if (first === undefined || second === undefined) throw new Error('ザコがいません')
+  const save: Save = {
+    ...veteran(),
+    bestiary: {
+      [first]: { status: 'met', defeated: 2 },
+      [second]: { status: 'weaknessKnown', defeated: 1 },
+    },
+  }
+  const [forest] = zukanAreas(ctx.content.areas, ctx.index.monsterById, save)
+
+  it('埋まり具合（ボスを含む）と並び（ザコ → ボス）', () => {
+    expect(forest?.total).toBe(area.monsterIds.length + 1)
+    expect(forest?.met).toBe(2)
+    expect(forest?.weaknessKnown).toBe(1)
+    expect(forest?.entries.at(-1)).toMatchObject({ isBoss: true, state: 'unseen' })
+  })
+
+  it('説明文と弱点は、弱点が分かった後だけ（5.5）', () => {
+    const met = forest?.entries.find((e) => e.monster.id === first)
+    const known = forest?.entries.find((e) => e.monster.id === second)
+    expect(met).toMatchObject({ state: 'met', weakness: null, description: null, defeated: 2 })
+    expect(known?.state).toBe('weaknessKnown')
+    expect(known?.weakness).toBe(known?.monster.weakness)
+    expect(known?.description).toBe(known?.monster.description)
+  })
+})

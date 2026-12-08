@@ -6,7 +6,8 @@ import { t } from './entry.ts'
 export const BATTLE = {
   appear: t('bubble', '<monster>が {現|あらわ}れた！'),
   bossAppear: t('bubble', 'ボスの <monster>が {現|あらわ}れた！'),
-  chooseGenre: t('bubble', 'ジャンルを {選|えら}ぼう'),
+  /** ジャンル選択の窓（「選ぼう」だけでは淡白、との指摘で、選ぶと攻撃になることまで言う） */
+  chooseGenre: t('bubble', 'ジャンルを {選|えら}んで {攻撃|こうげき}だ！'),
   correct: t('bubble', '〇 {正解|せいかい}！'),
   /** 結果表示の要約で、必殺技や効果抜群が出たとき（「正解！」を省いて1行に収める） */
   correctMark: t('label', '〇'),
@@ -36,8 +37,6 @@ export const BATTLE = {
   /** ザコに勝った結果のまとめの、ボスまでの残り（M3 の D31・10.10） */
   bossAhead: t('bubble', 'あと <n>{匹|ひき}で ボス！'),
   bossNext: t('bubble', 'いよいよ ボスだ！'),
-  /** とどめの一撃の結果表示で、要約の末尾に添える */
-  defeatedTag: t('label', '{倒|たお}した！'),
   areaCleared: t('bubble', '<area> クリア！'),
   /** コンボの ほめる表示（戦闘中は数字を出さず、しきい値のときだけ。M9 の D13） */
   praise: t('label', '<n> れんぞく {正解|せいかい}！'),
@@ -53,7 +52,6 @@ export const BATTLE = {
   mpCost: t('label', 'MP <mp>'),
   weakness: t('label', '{弱点|じゃくてん}'),
   weaknessUnknown: t('label', '{弱点|じゃくてん} ？'),
-  damage: t('label', '<damage> ダメージ'),
   dangerLabel: t('label', '{危|あぶ}ない！'),
   danger: t('bubble', '{危|あぶ}ない！ {呪文|じゅもん}の「いやし」を {使|つか}おう'),
   dangerNoMp: t('bubble', '{危|あぶ}ない！ {気|き}を つけて'),
@@ -78,6 +76,7 @@ export const BATTLE = {
   /** ボスの登場の帯 */
   bossWarn: t('label', 'ボスが くる！'),
   /** 結果表示の［つぎへ］の上の段：正解の強調 */
-  answerInfo: t('bubble', '〇 {答|こた}え「<choice>」'),
+  /** 結果の見出しの、正解・残念の横に出す答えの見出し（ユーザーの指摘で、下の段から窓の中へ移した） */
+  answer: t('label', '{答|こた}え'),
   cutin: t('label', 'ひっさつわざ！'),
 } as const

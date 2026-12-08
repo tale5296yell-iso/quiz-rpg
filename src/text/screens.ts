@@ -16,7 +16,10 @@ export const COMMON = {
 } as const
 
 export const TITLE = {
-  gameName: t('label', 'しってる！クエスト'),
+  /** ゲーム名（M10 でユーザーが決めた。公開の URL・保存の名前は shitteru-quest のまま） */
+  gameName: t('label', 'ISO QUEST'),
+  /** サブタイトル（クイズの要素。仮。ユーザーが変えてよい） */
+  subtitle: t('label', 'クイズで たたかう {大冒険|だいぼうけん}'),
   start: t('wide', '{始|はじ}める'),
   /** 大人向け（読み込みの失敗） */
   failed: t(
@@ -40,17 +43,80 @@ export const CREATE = {
   create: t('wide', 'これで {始|はじ}める'),
 } as const
 
+/** 冒険の地図（M10 の D1・D4・D5・D6） */
 export const MAP = {
   heading: t('label', '{冒険|ぼうけん}の {地図|ちず}'),
-  enter: t('wide', '{入|はい}る'),
-  continue: t('wide', '{続|つづ}きから'),
-  nextArea: t('label', '{次|つぎ}の エリア'),
-  comingSoon: t('label', '{準備中|じゅんびちゅう}'),
-  clears: t('label', 'クリア <n>{回|かい}'),
-  bestCombo: t('label', '{最大|さいだい} コンボ <n>'),
-  fewest: t('label', '{最少|さいしょう} <n>{問|もん}'),
-  noDamage: t('label', 'ノーダメージ クリア！'),
+  /** 上の帯 */
+  status: t('label', 'ステータスを {見|み}る'),
+  zukan: t('half', '{図鑑|ずかん}'),
+  /** タイトルへ戻る（ユーザーの要望） */
+  home: t('half', 'タイトル'),
+  /** 入り口の札 */
+  here: t('label', 'いまここ'),
+  soon: t('label', '{準備中|じゅんびちゅう}'),
+  locked: t('label', 'まだ {行|い}けない'),
+  /** エリアの窓 */
+  enter: t('half', '{行|い}く！'),
+  replay: t('half', 'もう{一度|いちど} {行|い}く'),
+  continue: t('half', '{続|つづ}きから'),
+  /** テーマの一言（M10 の D4 で B。エリアの theme のジャンルから作る） */
+  theme: t('bubble', '<genre>に {弱|よわ}い モンスターが {多|おお}い みたい'),
+  recordClears: t('label', 'クリア'),
+  recordCombo: t('label', '{最大|さいだい} コンボ'),
+  recordFewest: t('label', 'クリアまでの {問題|もんだい}'),
+  recordZukan: t('label', '{図鑑|ずかん}'),
+  /** つぎの目標（D5） */
+  goalZukan: t('label', '{次|つぎ}の {目標|もくひょう}：{図鑑|ずかん} あと <n>{匹|ひき}'),
+  goalWeakness: t('label', '{次|つぎ}の {目標|もくひょう}：{弱点|じゃくてん} あと <n>{匹|ひき}'),
+  goalSpell: t('label', '{次|つぎ}の {目標|もくひょう}：Lv<level>で {呪文|じゅもん}'),
+  goalRecord: t('label', '{次|つぎ}の {目標|もくひょう}：コンボ <n>{超|ご}え'),
+  soonBody: t(
+    'note',
+    '{続|つづ}きは {準備中|じゅんびちゅう}！ {新|あたら}しい エリアを {作|つく}って いるよ',
+  ),
+  lockedBody: t(
+    'note',
+    'まだ {行|い}けないよ。<area>の ぬしを {倒|たお}すと {道|みち}が {開|ひら}くよ',
+  ),
+  /** 1つ前のエリアも まだ作っていないとき（ない ぬしを探させない。実装レビューの推奨） */
+  lockedFar: t('note', 'まだ {行|い}けないよ。この {先|さき}は {準備中|じゅんびちゅう}だよ'),
+  blocked: t('note', 'ほかの エリアの {冒険|ぼうけん}が {続|つづ}いて いるよ'),
+  /** クリアした直後に地図の上に1回出す（D6） */
+  clearedTitle: t('bubble', '<area> クリア！'),
+  clearedBody: t('note', '{次|つぎ}の エリアは {準備中|じゅんびちゅう}だよ。{待|ま}っててね'),
   changePlayer: t('wide', 'プレイヤーを {変|か}える'),
+} as const
+
+/** まだ作っていないエリアの名前（地図の入り口。art.json の spots の仮の ID。design.md 4.11 の案） */
+export const MAP_UPCOMING = {
+  cave: t('label', 'うみべの {洞窟|どうくつ}'),
+  desert: t('label', 'さばくの {遺跡|いせき}'),
+  snow: t('label', 'ゆきやまの {村|むら}'),
+  factory: t('label', 'からくり {工場|こうじょう}'),
+  library: t('label', 'まほうの {図書館|としょかん}'),
+  temple: t('label', 'そらの {神殿|しんでん}'),
+  castle: t('label', 'まおうの {城|しろ}'),
+} as const
+
+/** ステータスの画面（M10 の C7） */
+export const STATUS = {
+  heading: t('label', 'ステータス'),
+  exp: t('label', '{経験値|けいけんち}'),
+  spells: t('label', '{覚|おぼ}えた {呪文|じゅもん}'),
+  notYet: t('label', 'Lv<level>で {覚|おぼ}える'),
+  zukan: t('label', '{図鑑|ずかん}'),
+  weaknessFound: t('label', '{弱点|じゃくてん} {発見|はっけん}'),
+  bestCombo: t('label', '{最大|さいだい} コンボ'),
+} as const
+
+/** 図鑑の画面（M10 の D10） */
+export const ZUKAN = {
+  heading: t('label', 'モンスター {図鑑|ずかん}'),
+  weaknessCount: t('label', '{弱点|じゃくてん} <known>'),
+  unseen: t('label', '？？？'),
+  unseenTap: t('bubble', 'まだ {出会|であ}って いないよ'),
+  defeatedCount: t('label', '{倒|たお}した {数|かず} <n>'),
+  descLocked: t('note', '{弱点|じゃくてん}が {分|わ}かると {説明|せつめい}が {読|よ}めるよ'),
 } as const
 
 export const OUTCOME = {
@@ -59,6 +125,11 @@ export const OUTCOME = {
   levelUp: t('label', 'レベルアップ！ Lv<level>'),
   /** クリアの画面（Lv の数は左の印に出す） */
   levelUpShort: t('label', 'レベルアップ！'),
+  /** 戦闘画面のザコの勝利のまとめ（結果表示と同じ「札＋金の値」の形） */
+  expTag: t('label', '{経験値|けいけんち}'),
+  expValue: t('label', '+<exp>'),
+  levelTag: t('label', 'レベル'),
+  levelValue: t('label', 'Lv<level>に アップ！'),
   growth: t('label', '{最大|さいだい}HP +<hp>　{最大|さいだい}MP +<mp>'),
   nextLevel: t('label', '{次|つぎ}の レベルまで あと <exp>'),
   maxLevel: t('label', '{今|いま}は これが {最高|さいこう} レベル'),
@@ -103,20 +174,8 @@ export const DEFEAT = {
   relaxedDone: t('label', '「のんびり」に したよ'),
 } as const
 
-export const AFTER_CLEAR = {
-  heading: t('label', '{続|つづ}きは {準備中|じゅんびちゅう}！'),
-  body: t('note', '{新|あたら}しい エリアを {作|つく}って いるよ。{待|ま}っててね'),
-  /** もう一度遊ぶ理由（図鑑と記録） */
-  replayHint: t(
-    'note',
-    '{図鑑|ずかん}を {埋|う}めたり、{記録|きろく}に {挑戦|ちょうせん} したり しよう！',
-  ),
-  again: t('wide', 'もう{一度|いちど} <area>へ'),
-  toMap: t('wide', '{地図|ちず}へ'),
-} as const
-
 export const SETTINGS = {
-  heading: t('label', '{設定|せってい}'),
+  heading: t('label', 'メニュー'),
   difficulty: t('label', '{難|むずか}しさ'),
   difficultyNote: t('label', '{次|つぎ}の {戦|たたか}いから {変|か}わるよ'),
   display: t('label', '{文字|もじ}の {表示|ひょうじ}'),
@@ -124,9 +183,11 @@ export const SETTINGS = {
   sound: t('label', '{効果音|こうかおん}'),
   soundOn: t('half', 'あり'),
   soundOff: t('half', 'なし'),
-  toTitle: t('wide', 'タイトルへ'),
   /** 撤退（戦闘中も。M3 の D32） */
   exitArea: t('wide', 'エリアを {出|で}る'),
+  exitAreaSub: t('label', '{地図|ちず}に {戻|もど}る'),
+  /** 地図などから開いたとき */
+  changePlayerSub: t('label', 'ほかの {人|ひと}と {交代|こうたい}'),
   exitTitle: t('label', 'エリアを {出|で}る？'),
   exitConfirm: t(
     'note',

@@ -107,11 +107,36 @@ export const ArtSetSchema = z.strictObject({
 })
 export type ArtSet = z.infer<typeof ArtSetSchema>
 
-/** 背景。戦闘（focusY：たての見せる位置）と、一人称のフィールド（消失点・看板・出会いの位置） */
+/** 背景の縦横の比（幅÷高さ）。pnpm art が書き、validate-content が WebP と照らす（M10 の D1） */
+const aspect = z.number().positive()
+
+/** 地図の入り口（area はエリアの ID。まだ作っていないエリアの仮の ID も書く。M10 の D1） */
+export const MapSpotSchema = z.strictObject({ area: slug, x: ratio, y: ratio })
+export type MapSpot = z.infer<typeof MapSpotSchema>
+
+/**
+ * 背景。戦闘（focusY：たての見せる位置）と、一人称のフィールド（消失点・看板・出会いの位置）と、
+ * 冒険の地図（入り口を道の順に並べる。配列の順が「前のエリア・次のエリア」を決める。M10 の D1）
+ */
 export const BackdropSchema = z.discriminatedUnion('kind', [
-  z.strictObject({ kind: z.literal('battle'), focusY: ratio }),
+  z.strictObject({ kind: z.literal('battle'), aspect, focusY: ratio }),
+  /** タイトルの1枚絵（M10 の D7）。focusY は狭い画面で見せる位置 */
+  z.strictObject({ kind: z.literal('title'), aspect, focusY: ratio }),
+  /** ゲーム名のロゴ（M10。透明な背景。タイトルの空に重ねる） */
+  z.strictObject({ kind: z.literal('logo'), aspect }),
+  /** エリアの窓の絵（M10。透明な背景の枠と地。地図で入り口を押したときの窓に敷き、文字とボタンは上に重ねる） */
+  z.strictObject({ kind: z.literal('sheet'), aspect }),
+  z.strictObject({
+    kind: z.literal('map'),
+    aspect,
+    spots: z
+      .array(MapSpotSchema)
+      .min(1)
+      .refine((spots) => unique(spots.map((s) => s.area)), '入り口のエリアが重複しています'),
+  }),
   z.strictObject({
     kind: z.literal('field'),
+    aspect,
     vanish: point,
     sign: z
       .strictObject({
@@ -175,10 +200,10 @@ export const AreaSchema = z.strictObject({
       battle: slug.optional(),
       boss: slug.optional(),
       field: z.array(slug).min(1).optional(),
+      /** 地図のエリアの窓の絵（M10。なければ CSS の窓） */
+      sheet: slug.optional(),
     })
     .optional(),
-  /** 地図の入り口（地図の絵に対する 0〜1。M10 で入れる） */
-  mapPos: z.strictObject({ x: ratio, y: ratio }).optional(),
 })
 export type Area = z.infer<typeof AreaSchema>
 

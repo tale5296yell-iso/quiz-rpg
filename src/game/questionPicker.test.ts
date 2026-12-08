@@ -11,6 +11,7 @@ import {
   pickQuestion,
   recordCorrect,
   recordShown,
+  resolveStars,
   shuffleChoices,
   starSearchOrder,
 } from './questionPicker.ts'
@@ -30,6 +31,8 @@ const q = (
   wrong: ['い', 'う', 'え'],
   explanation: 'かいせつ',
 })
+
+const NO_HISTORY = { seenIds: [], recentIds: [] }
 
 /** 問題だけを差し替えたコンテンツの ctx */
 function ctxWith(questions: Question[], balance: Balance = BALANCE) {
@@ -132,7 +135,7 @@ describe('makeGenreOptions（4.3）', () => {
     const ctx = fixtureContext('full', { ...BALANCE, starPreview: false })
     let rng = seedRng(2)
     for (let i = 0; i < 200; i++) {
-      const [options, next] = makeGenreOptions(rng, 'relaxed', null, ctx)
+      const [options, next] = makeGenreOptions(rng, 'relaxed', null, NO_HISTORY, ctx)
       rng = next
       const genres = options.map((o) => o.genre)
       expect(genres).toHaveLength(4)
@@ -143,7 +146,7 @@ describe('makeGenreOptions（4.3）', () => {
 
   it('問題のあるジャンルだけが候補に出る。少なければ全部', () => {
     const ctx = ctxWith([q('ikimono-0001', 1), q('rika-0001', 1, 'rika')])
-    const [options] = makeGenreOptions(seedRng(1), 'relaxed', null, ctx)
+    const [options] = makeGenreOptions(seedRng(1), 'relaxed', null, NO_HISTORY, ctx)
     expect(options.map((o) => o.genre).sort()).toEqual(['ikimono', 'rika', 'sansu'])
   })
 
@@ -152,7 +155,7 @@ describe('makeGenreOptions（4.3）', () => {
     const seen = new Set<string>()
     let rng = seedRng(3)
     for (let i = 0; i < 100; i++) {
-      const [options, next] = makeGenreOptions(rng, 'relaxed', null, ctx)
+      const [options, next] = makeGenreOptions(rng, 'relaxed', null, NO_HISTORY, ctx)
       rng = next
       for (const o of options) seen.add(o.genre)
     }
@@ -164,7 +167,7 @@ describe('makeGenreOptions（4.3）', () => {
     let rng = seedRng(4)
     for (let i = 0; i < 100; i++) {
       const tutorial = { weakness: 'ikimono' as const, firstQuestion: false, weaknessHit: true }
-      const [options, next] = makeGenreOptions(rng, 'relaxed', tutorial, ctx)
+      const [options, next] = makeGenreOptions(rng, 'relaxed', tutorial, NO_HISTORY, ctx)
       rng = next
       expect(options.map((o) => o.genre)).toContain('ikimono')
       expect(new Set(options.map((o) => o.genre)).size).toBe(4)
@@ -173,11 +176,64 @@ describe('makeGenreOptions（4.3）', () => {
 
   it('★の先出し（starPreview）なら、候補ごとに★を持つ。チュートリアルの1問目は全部★1', () => {
     const ctx = fixtureContext('full', { ...BALANCE, starPreview: true })
-    const [options] = makeGenreOptions(seedRng(5), 'challenge', null, ctx)
+    const [options] = makeGenreOptions(seedRng(5), 'challenge', null, NO_HISTORY, ctx)
     expect(options.every((o) => o.stars !== undefined)).toBe(true)
     const tutorial = { weakness: 'ikimono' as const, firstQuestion: true, weaknessHit: false }
-    const [first] = makeGenreOptions(seedRng(5), 'challenge', tutorial, ctx)
+    const [first] = makeGenreOptions(seedRng(5), 'challenge', tutorial, NO_HISTORY, ctx)
     expect(first.map((o) => o.stars)).toEqual([1, 1, 1, 1])
+  })
+})
+
+describe('resolveStars（★の先出しで見せる★を、実際に出る★にそろえる）', () => {
+  const questions = [q('ikimono-0001', 5), q('ikimono-0002', 2), q('ikimono-0003', 4)]
+  const ctx = ctxWith(questions)
+
+  it('抽選した★に出せる問題があれば、その★のまま', () => {
+    expect(resolveStars('ikimono', 5, [], [], ctx)).toBe(5)
+  })
+  it('★5 を見尽くしていたら、まだ見ていない問題がある近い★に（★4 も見ていれば ★2）', () => {
+    expect(resolveStars('ikimono', 5, ['ikimono-0001'], [], ctx)).toBe(4)
+    expect(resolveStars('ikimono', 5, ['ikimono-0001', 'ikimono-0003'], [], ctx)).toBe(2)
+  })
+  it('見せた★と、その★で選んだ問題の★が必ず一致する', () => {
+    for (const seen of [
+      [],
+      ['ikimono-0001'],
+      ['ikimono-0001', 'ikimono-0003'],
+      ['ikimono-0001', 'ikimono-0002', 'ikimono-0003'],
+    ]) {
+      for (const recent of [
+        [],
+        ['ikimono-0001'],
+        ['ikimono-0001', 'ikimono-0002', 'ikimono-0003'],
+      ]) {
+        for (const drawn of [1, 2, 3, 4, 5] as const) {
+          const shown = resolveStars('ikimono', drawn, seen, recent, ctx)
+          const [picked] = pickHandmadeQuestion(seedRng(9), 'ikimono', shown, seen, recent, ctx)
+          expect(picked?.question.stars).toBe(shown)
+        }
+      }
+    }
+  })
+  it('さんすう（その場で作る）は、抽選した★のまま', () => {
+    expect(resolveStars('sansu', 5, [], [], ctx)).toBe(5)
+  })
+  it('候補の★も、見た問題の記録から求める', () => {
+    const preview = ctxWith(questions, { ...BALANCE, starPreview: true })
+    const seenIds = ['ikimono-0001', 'ikimono-0003']
+    let rng = seedRng(10)
+    for (let i = 0; i < 50; i++) {
+      const [options, next] = makeGenreOptions(
+        rng,
+        'challenge',
+        null,
+        { seenIds, recentIds: [] },
+        preview,
+      )
+      rng = next
+      const ikimono = options.find((o) => o.genre === 'ikimono')
+      if (ikimono !== undefined) expect(ikimono.stars).toBe(2)
+    }
   })
 })
 

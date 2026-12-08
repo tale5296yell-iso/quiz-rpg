@@ -54,6 +54,15 @@ type Props = {
   }
   /** 行動ごとに文字送りを始めからにする */
   readonly seq: number
+  /**
+   * 結果表示・決着の後の［次へ］：窓ぜんたいが押せる場所になり、右下に「次へ ▼」、左下に一言
+   * （ボタンをなくした。ユーザーの指摘）。演出の後だけ渡す
+   */
+  readonly next: {
+    readonly label: string
+    readonly info: string | null
+    readonly onNext: () => void
+  } | null
 }
 
 export function MessageWindow({
@@ -68,6 +77,7 @@ export function MessageWindow({
   tip,
   chips,
   seq,
+  next,
 }: Props) {
   const question = view.question
   const afterBattle = cue?.kind === 'defeated' || cue?.kind === 'playerDefeated'
@@ -76,7 +86,12 @@ export function MessageWindow({
       ? { genre: question.genre, stars: question.stars }
       : null
   return (
-    <Window className="msg" boss={boss} crest ariaLive="polite">
+    <Window
+      className={`msg ${next !== null ? 'msg-has-next' : ''}`}
+      boss={boss}
+      crest
+      ariaLive="polite"
+    >
       {tab !== null ? (
         <div className="msg-tab">
           <GenreIcon genre={tab.genre} />
@@ -110,7 +125,11 @@ export function MessageWindow({
       {showQuestionId && tab !== null && question !== null ? (
         <span className="msg-qid">{question.id}</span>
       ) : null}
-      <div className="msg-body">
+      {/* 本文は［次へ］の透明なボタンより上に置き、長い解説でもスクロールできるようにする。本文をタップしても次へ
+          （キーボードと読み上げは、下の［次へ］のボタンで操作する） */}
+      {/* biome-ignore lint/a11y/useKeyWithClickEvents: キーボードでは下の［次へ］のボタンを使う */}
+      {/* biome-ignore lint/a11y/noStaticElementInteractions: 同上（本文のタップは、窓ぜんたいを押せる場所にするための補い） */}
+      <div className="msg-body" onClick={next?.onNext}>
         <Body
           view={view}
           cue={cue}
@@ -118,10 +137,22 @@ export function MessageWindow({
           revealed={revealed}
           mode={mode}
           win={win}
+          winInfo={next?.info ?? null}
           tip={tip}
           seq={seq}
         />
       </div>
+      {next !== null ? (
+        // 窓ぜんたいを覆う透明なボタン（RPG の窓の ▼。押せることは点滅する ▼ と文言で示す）
+        <button type="button" className="msg-next" onClick={next.onNext}>
+          <span className="msg-next-label">
+            <Ruby text={next.label} mode={mode} />
+            <i className="msg-next-arrow" aria-hidden="true">
+              ▼
+            </i>
+          </span>
+        </button>
+      ) : null}
     </Window>
   )
 }
@@ -133,9 +164,12 @@ function Body({
   revealed,
   mode,
   win,
+  winInfo,
   tip,
   seq,
-}: Pick<Props, 'view' | 'cue' | 'cueStartedAt' | 'revealed' | 'mode' | 'win' | 'tip' | 'seq'>) {
+}: Pick<Props, 'view' | 'cue' | 'cueStartedAt' | 'revealed' | 'mode' | 'win' | 'tip' | 'seq'> & {
+  readonly winInfo: string | null
+}) {
   const question = view.question
   const result = view.result
   if (cue !== null) {
@@ -171,41 +205,24 @@ function Body({
       </p>
     )
   }
-  if (win !== null) return <WinSummary outcome={win} mode={mode} />
+  if (win !== null) return <WinSummary outcome={win} info={winInfo} mode={mode} />
   if (result !== null && question !== null) {
     return (
       <>
-        <div className={`msg-head ${result.correct ? 'msg-head-ok' : 'msg-head-ng'}`}>
-          {result.correct ? (
-            <Ruby text={say(BATTLE.correct)} mode={mode} />
-          ) : (
-            <Ruby text={say(BATTLE.wrong)} mode={mode} />
-          )}
-          {result.attack?.kind === 'special' ? (
-            <span className="hb hb-special">
-              <Ruby text={say(BATTLE.special)} mode={mode} />
-            </span>
-          ) : null}
-          {result.attack?.kind === 'hinotama' ? (
-            <span className="hb hb-magic">
-              <Ruby text={say(BATTLE.hinotamaHit)} mode={mode} />
-            </span>
-          ) : null}
-          {result.attack?.weakness === true ? (
-            <span className="hb hb-weak">
-              <Ruby text={say(BATTLE.weaknessHit)} mode={mode} />
-            </span>
-          ) : null}
-          {result.attack !== null ? (
-            <span className="hb hb-lost">
-              <Ruby text={say(BATTLE.damage, { damage: result.attack.damage })} mode={mode} />
-            </span>
-          ) : null}
-          {result.defeated ? (
-            <span className="hb hb-down">
-              <Ruby text={say(BATTLE.defeatedTag)} mode={mode} />
-            </span>
-          ) : null}
+        {/* 結果は 正誤・答え・解説 の3つだけ（ダメージ・効果抜群・倒した の札は出さない。ユーザーの指摘）。
+            点線の上が結果（正誤の札 → 答え。長い答えは折り返す）、点線の下が解説 */}
+        <div className="msg-result">
+          <span className={`msg-verdict ${result.correct ? 'msg-verdict-ok' : 'msg-verdict-ng'}`}>
+            <Ruby text={say(result.correct ? BATTLE.correct : BATTLE.wrong)} mode={mode} />
+          </span>
+          <div className="msg-ans">
+            <small>
+              <Ruby text={say(BATTLE.answer)} mode={mode} />
+            </small>
+            <b className="ruby-lines">
+              <Ruby text={result.correctChoice} mode={mode} />
+            </b>
+          </div>
         </div>
         <div className="msg-xp">
           <Icon name="bulb" />
@@ -238,56 +255,81 @@ function Body({
 }
 
 /**
- * ザコの勝利のまとめ（M3 の D31、M9 の D11）。倒した → 経験値・レベルアップの札 →（上がれば）最大値の増え →
- * 次のレベルまで（レベルアップしたときも消さない。救済の「あと少しで強くなる」）。ボスまでの残りは4択の段に出す
+ * ザコの勝利のまとめ（M3 の D31、M9 の D11）。結果表示と同じ組み方にそろえた（ユーザーの指摘）：
+ * 点線の上が結果（「倒した！」の札 → 経験値・レベルの札と金の値）、点線の下が 印＋一言 の行
+ * （上がれば最大値の増え、次のレベルまで（レベルアップしたときも消さない。救済の「あと少しで強くなる」）、ボスまでの残り）
  */
 function WinSummary({
   outcome,
+  info,
   mode,
 }: {
   readonly outcome: OutcomeView
+  readonly info: string | null
   readonly mode: DisplayMode
 }) {
   return (
-    <div className="ruby-lines msg-win">
-      <div className="msg-head">
-        <Ruby text={say(OUTCOME.defeated, { monster: outcome.monster.name })} mode={mode} />
-      </div>
-      <div className="rw">
+    <>
+      <div className="msg-result">
+        <span className="msg-verdict msg-verdict-win">
+          <Ruby text={say(OUTCOME.defeated, { monster: outcome.monster.name })} mode={mode} />
+        </span>
         {outcome.exp > 0 ? (
-          <span className="rc">
-            <Icon name="star" />
-            <Ruby text={say(OUTCOME.exp, { exp: outcome.exp })} mode={mode} />
-          </span>
+          <div className="msg-ans">
+            <small>
+              <Ruby text={say(OUTCOME.expTag)} mode={mode} />
+            </small>
+            <b>
+              <Ruby text={say(OUTCOME.expValue, { exp: outcome.exp })} mode={mode} />
+            </b>
+          </div>
         ) : null}
         {outcome.levelUp !== null ? (
-          <span className="rc rc-lv">
-            <Icon name="up" />
-            <Ruby text={say(OUTCOME.levelUp, { level: outcome.levelUp.to })} mode={mode} />
-          </span>
+          <div className="msg-ans msg-ans-lv">
+            <small>
+              <Ruby text={say(OUTCOME.levelTag)} mode={mode} />
+            </small>
+            <b>
+              <Ruby text={say(OUTCOME.levelValue, { level: outcome.levelUp.to })} mode={mode} />
+            </b>
+          </div>
         ) : null}
       </div>
       {outcome.levelUp !== null ? (
-        <p className="msg-sub">
+        <div className="msg-xp">
+          <Icon name="up" />
+          <span className="ruby-lines">
+            <Ruby
+              text={say(OUTCOME.growth, {
+                hp: outcome.levelUp.maxHpGain,
+                mp: outcome.levelUp.maxMpGain,
+              })}
+              mode={mode}
+            />
+          </span>
+        </div>
+      ) : null}
+      <div className="msg-xp">
+        <Icon name="star" />
+        <span className="ruby-lines">
           <Ruby
-            text={say(OUTCOME.growth, {
-              hp: outcome.levelUp.maxHpGain,
-              mp: outcome.levelUp.maxMpGain,
-            })}
+            text={
+              outcome.toNextLevel === null
+                ? say(OUTCOME.maxLevel)
+                : say(OUTCOME.nextLevel, { exp: outcome.toNextLevel })
+            }
             mode={mode}
           />
-        </p>
+        </span>
+      </div>
+      {info !== null ? (
+        <div className="msg-xp msg-xp-em">
+          <Icon name="crown" />
+          <span className="ruby-lines">
+            <Ruby text={info} mode={mode} />
+          </span>
+        </div>
       ) : null}
-      <p className="msg-sub">
-        <Ruby
-          text={
-            outcome.toNextLevel === null
-              ? say(OUTCOME.maxLevel)
-              : say(OUTCOME.nextLevel, { exp: outcome.toNextLevel })
-          }
-          mode={mode}
-        />
-      </p>
-    </div>
+    </>
   )
 }

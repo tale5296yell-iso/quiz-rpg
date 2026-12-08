@@ -208,6 +208,8 @@ function reduce(state: AppState, action: AppAction): AppState {
           return { ...state, ...CLOSED, route: action.route }
         case 'map':
         case 'afterClear':
+        case 'status':
+        case 'zukan':
           return save === null ? state : { ...state, ...CLOSED, route: action.route }
         case 'play':
           // つづきから（run があるときだけ）

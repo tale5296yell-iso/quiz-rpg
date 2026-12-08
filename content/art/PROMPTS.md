@@ -80,7 +80,9 @@ Edit the attached image. Keep everything exactly the same: the same character, p
 | 12 | `field-forest-3` | フィールド（こけの岩） | フィールドの入口 | |
 | 13 | `field-forest-4` | フィールド（ボスの手前） | フィールドの入口 | |
 | 14 | `map-world` | 地図（8エリアの目印） | 戦闘の背景 | |
-| 15 | `title` | タイトルの1枚絵（作るかは M10 で決める） | — | 保留 |
+| 15 | `title` | タイトルの1枚絵（M10 で作ると決めた） | フィールドの入口 | 済み（M10） |
+| 16 | `logo` | ゲーム名のロゴ「ISO QUEST」とサブタイトル（M10 でユーザーが決めた） | タイトル（`content/art/raw/title.png`） | |
+| 17 | `sheet-forest` | 森のエリアの窓（地図で入り口を押したときの窓。M10 でユーザーが決めた） | タイトル（`content/art/raw/title.png`） | 済み（M10） |
 
 ---
 
@@ -373,7 +375,59 @@ A whole fantasy world map seen from above at a gentle angle, like an illustrated
 
 ### 15. タイトル（`title`）
 
-作るかどうかは M10 で決める（保留）。
+M10 で作ると決めた（2026-12-09、ユーザー）。M10 で届き、`title` の背景（`kind: title`）として組み込んだ。
+
+- Gemini：新しいチャット
+- 添付：フィールドの入口（`content/art/raw/field-forest-1.jpg`。絵柄の見本）
+- 保存する名前：`content/art/raw/title.png`
+
+```
+Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
+Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
+A title screen illustration for an adventure game. Vertical 9:16 image. Seen from a grassy hilltop at sunrise: in the foreground, the edge of a sunny forest with one giant friendly tree that has a little round door and a lantern; a dirt path starts at the bottom and winds away into a wide fantasy world. In the far distance, small and soft in the haze: rolling hills, a river shining in the sun, a white temple on clouds and a castle on a faraway mountain. A few cute small creatures peek from the grass and the tree (a little mushroom creature, a round fluffy creature), not looking at the viewer. Big warm sky with soft clouds and a few birds. Keep the upper 35% mostly open sky (a game logo will be placed there), and keep the bottom 25% simple (only path and grass, a button will be placed there). No characters other than the small creatures, no text.
+```
+
+- 目安：上の空が広く、ロゴを重ねても読める。下はボタンを重ねても絵がうるさくない。小さな生き物が森のモンスター（キノコン・モコモコ）の絵柄とそろっている
+
+### 16. ロゴ（`logo`）
+
+M10 でユーザーが決めた（2026-12-09）：ゲーム名は「ISO QUEST」、サブタイトルは「クイズで たたかう 大冒険」（仮）。サブタイトルも絵に含めて、ロゴと絵柄をそろえる。青い背景で作り、モンスターと同じく `pnpm art` で切り抜く。
+
+- Gemini：新しいチャット
+- 添付：タイトル（`content/art/raw/title.png`。絵柄と色合いの見本）
+- 保存する名前：`content/art/raw/logo.png`
+
+```
+Use the same art style and color mood as the attached image (warm storybook fantasy, hand-painted look, soft cel shading, warm dark-brown outlines).
+Create a game title logo only. Wide horizontal image (about 16:9). The logo is centered with a generous empty margin on every side.
+Main title: the English words "ISO QUEST" in big, bold, chunky fantasy letters. Golden metallic fill with a soft vertical gradient (pale cream at the top, rich gold in the middle, warm amber at the bottom), a thick dark-brown outline, and a subtle 3D bevel. Give the letters a solid dark-brown extruded edge directly under them (part of the letters, not a soft shadow on the background). Add a few small white sparkles on the letters. A tiny friendly decoration is welcome (for example a small green leaf sprout on the "I" or a little star near the "Q"), but the letters must stay very easy to read.
+Subtitle: directly under the title, a red ribbon banner with folded ends. On the ribbon, the Japanese text "クイズで たたかう 大冒険" in clean, bold, cream-white letters with a thin dark-red outline. Write the Japanese text exactly as given, character by character, with the two spaces.
+Use only gold, cream, warm brown, red and a little green in the logo. Do not use any blue or cyan in the logo itself.
+Background: one flat, solid, pure blue color (#0050FF) only. No gradient, no scenery, no frame, no soft shadow or glow on the background, no other objects, no other text, no watermark.
+```
+
+- 目安：「ISO QUEST」がはっきり読める。日本語の字がくずれていない（くずれたら同じ指示文で作り直す。何度もくずれるなら、サブタイトルなしで作り、サブタイトルは画面の文字で重ねる）。ロゴの外に青以外のものがない
+- 届くまでは、画面の CSS の金文字で仮に出す
+
+### 17. 森のエリアの窓（`sheet-forest`）
+
+M10 でユーザーが決めた（2026-12-09）：地図で入り口を押したときに出る「エリアの窓」を、エリアの特色に合わせたリッチな絵にする。まずは森の1枚。ほかのエリアは、そのエリアを作るマイルストーンで同じ形で足す。窓の中の文字・記録の枠・ボタンは、画面の側で上に重ねる（絵には描かない）。青い背景で作り、`pnpm art` で切り抜く（上の角から垂れる枝が、窓の外にはみ出してよい）。
+
+- Gemini：新しいチャット
+- 添付：タイトル（`content/art/raw/title.png`。絵柄と色合いの見本）
+- 保存する名前：`content/art/raw/sheet-forest.png`
+
+```
+Use the same art style and color mood as the attached image (warm storybook fantasy, hand-painted look, soft cel shading, warm dark-brown outlines).
+Create one empty decorative window panel for a game menu, themed as a sunny forest. Wide horizontal image (about 16:9). The panel fills most of the image, with a small empty margin around it.
+The panel: a rounded rectangle board. Its frame is made of smooth natural wood and thin twisting branches, with soft green moss and small leaves along the edges, a few tiny white flowers and small red mushrooms at the two bottom corners, and leafy vine sprigs hanging down from the two top corners (they may stick out a little beyond the frame). A small golden leaf emblem sits at the top center of the frame.
+The inside of the panel (about 85% of the width and 75% of the height) is a calm, dark forest-green surface with a very soft texture and a faint dappled light from the top, mostly plain and even, because text and buttons will be placed on top of it. Do not put any objects, patterns, text, letters or symbols inside the panel.
+Use only greens, warm wood browns, a little gold and cream. Do not use any blue or cyan in the panel.
+Background outside the panel: one flat, solid, pure blue color (#0050FF) only. No gradient, no scenery, no soft shadow or glow on the background, no other objects, no text, no watermark.
+```
+
+- 目安：窓の中が暗い緑で、ほぼ無地（文字が読める）。枠と飾りは窓のふちだけ。窓の外は青だけ
+- 届くまでは、今の CSS の窓（緑の地と葉の枝）で出す
 
 ---
 

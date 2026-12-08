@@ -19,6 +19,7 @@ export type SfxId =
   | 'bossVictory'
   | 'defeat'
   | 'boss'
+  | 'encounter'
 
 export type Wave = 'sine' | 'square' | 'triangle' | 'sawtooth' | 'noise'
 
@@ -99,6 +100,8 @@ export const SFX: Readonly<Record<SfxId, readonly Tone[]>> = {
     note('triangle', 370, 0.25, 0.25, 0.5),
     note('triangle', 294, 0.5, 0.55, 0.5),
   ],
+  // 出会い（「！」。M10 の D2）：短く2回、上がる
+  encounter: [note('square', 784, 0, 0.07, 0.14), note('square', 1175, 0.09, 0.16, 0.16)],
   // ボスの登場：低いうなり
   boss: [
     note('sawtooth', 110, 0, 0.7, 0.16, 98),
@@ -140,6 +143,12 @@ export function cueSfx(cue: Cue): SfxPlay | null {
       return play('weakness')
     case 'enemyAttack':
       return play('hit', ENEMY_ATTACK_SFX_DELAY_MS)
+    case 'encounter':
+      return play('encounter')
+    case 'walkIn':
+    case 'walk':
+    case 'walkBoss':
+    case 'lair':
     case 'appear':
     case 'preparedLost':
     case 'weaknessRevealed':

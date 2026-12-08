@@ -9,8 +9,9 @@ import { COMMON, IMPORT } from '../../text/screens.ts'
 import { formatSavedAt } from '../device/download.ts'
 import type { AppAction, AppState, ImportError } from '../state/appState.ts'
 import { importConfirmView } from '../state/storageView.ts'
-import { Button } from './Button.tsx'
+import { CmdButton } from './CmdButton.tsx'
 import { Ruby } from './Ruby.tsx'
+import { Window } from './Window.tsx'
 
 const ERROR_TEXT: Readonly<Record<ImportError, typeof IMPORT.failed>> = {
   failed: IMPORT.failed,
@@ -20,14 +21,10 @@ const ERROR_TEXT: Readonly<Record<ImportError, typeof IMPORT.failed>> = {
 
 function Frame({ children }: { readonly children: ReactNode }) {
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-stone-900/60 p-4">
-      <div
-        role="alertdialog"
-        aria-modal="true"
-        className="panel flex w-full max-w-[400px] flex-col gap-3 rounded-2xl p-4"
-      >
+    <div className="qmodal qmodal-top q-root">
+      <Window className="qmodal-win" role="alertdialog" ariaModal>
         {children}
-      </div>
+      </Window>
     </div>
   )
 }
@@ -54,7 +51,7 @@ export function ImportDialog({
     if (view === null) return null
     return (
       <Frame>
-        <h2 className="text-ui ruby-lines text-xl font-black">
+        <h2 className="qmodal-title ruby-lines">
           <Ruby text={say(IMPORT.overwriteTitle, { name: view.name })} mode={mode} />
         </h2>
         <p className="text-ui ruby-lines text-base">
@@ -80,24 +77,27 @@ export function ImportDialog({
           />
         </p>
         {view.older ? (
-          <p className="text-ui ruby-lines font-bold text-rose-700">
+          <p className="text-ui ruby-lines font-bold text-rose-300">
             <span aria-hidden="true" className="mr-1">
               ⚠
             </span>
             <Ruby text={say(IMPORT.older)} mode={mode} />
           </p>
         ) : null}
-        <Button onClick={guard(() => dispatch({ type: 'importResolve', accept: false }))}>
+        <CmdButton
+          variant="primary"
+          onClick={guard(() => dispatch({ type: 'importResolve', accept: false }))}
+        >
           <Ruby text={say(IMPORT.cancel)} mode={mode} />
-        </Button>
+        </CmdButton>
         <div className="flex justify-end">
-          <Button
-            variant="secondary"
+          <CmdButton
+            variant="quiet"
             className="w-1/2"
             onClick={guard(() => dispatch({ type: 'importResolve', accept: true }))}
           >
             <Ruby text={say(IMPORT.overwrite)} mode={mode} />
-          </Button>
+          </CmdButton>
         </div>
       </Frame>
     )
@@ -112,9 +112,9 @@ export function ImportDialog({
       <p className="text-ui ruby-lines text-lg font-bold">
         <Ruby text={message} mode={mode} />
       </p>
-      <Button variant="secondary" onClick={close}>
+      <CmdButton onClick={close}>
         <Ruby text={say(COMMON.close)} mode={mode} />
-      </Button>
+      </CmdButton>
     </Frame>
   )
 }

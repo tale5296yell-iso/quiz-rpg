@@ -5,10 +5,12 @@
 import { useEffect, useState } from 'react'
 import type { GenreId, SpellId } from '../../../game/types.ts'
 import { say } from '../../../text/entry.ts'
+import { isFieldCue } from '../../effects/timeline.ts'
 import { battleBackdrop } from '../../view/artView.ts'
 import { battleView, hinotamaBoost } from '../../view/battleView.ts'
-import { nextIsBoss, outcomeView, zakoLeft } from '../../view/outcomeView.ts'
+import { nextIsBoss, nextPrompt, outcomeView, zakoLeft } from '../../view/outcomeView.ts'
 import { canAutoNext } from '../../view/sceneView.ts'
+import { FieldWalk } from '../field/FieldWalk.tsx'
 import { type PlayProps, sendGame } from '../shared.ts'
 import { ScreenFx } from './BattleFx.tsx'
 import { BattleScene } from './BattleScene.tsx'
@@ -138,6 +140,16 @@ export function BattleScreen(props: PlayProps) {
             note: note !== null && note.seq === seq ? note.text : null,
           }}
           seq={seq}
+          next={
+            (phase === 'result' || phase === 'won' || phase === 'lost') && !playing
+              ? {
+                  ...nextPrompt(
+                    won ? { bossNext: nextIsBoss(save, ctx), left: zakoLeft(save, ctx) } : null,
+                  ),
+                  onNext: guard(() => sendGame(dispatch, save, [{ type: 'next' }])),
+                }
+              : null
+          }
         />
         <CommandGrid
           view={view}
@@ -152,8 +164,6 @@ export function BattleScreen(props: PlayProps) {
           onAnswer={(choice: string) =>
             guard(() => sendGame(dispatch, save, [{ type: 'answer', choice }]), { silent: true })
           }
-          onNext={guard(() => sendGame(dispatch, save, [{ type: 'next' }]))}
-          win={won ? { bossNext: nextIsBoss(save, ctx), left: zakoLeft(save, ctx) } : null}
         />
         <StatusWindow
           view={view}
@@ -187,6 +197,10 @@ export function BattleScreen(props: PlayProps) {
         />
       </div>
       <ScreenFx cue={cue} cueIndex={cueIndex} mode={mode} />
+      {/* 道中（M10 の D2）：次の戦闘の頭の cue の間は、全面に一人称の道を出す */}
+      {cue !== null && isFieldCue(cue.kind) ? (
+        <FieldWalk save={save} ctx={ctx} cue={cue} cueIndex={cueIndex} mode={mode} />
+      ) : null}
     </main>
   )
 }

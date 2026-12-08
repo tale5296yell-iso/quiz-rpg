@@ -89,6 +89,31 @@ export function Crest() {
   )
 }
 
+/** プレイヤーの紋章（盾に星。地図の上の帯・ステータス。試作の EMBLEM） */
+export function Emblem() {
+  return (
+    <svg className="emblem" viewBox="0 0 48 48" aria-hidden="true">
+      <path
+        d="M24 3 L42 9 V22 C42 34 33 42 24 45 C15 42 6 34 6 22 V9Z"
+        fill="url(#gGem)"
+        stroke="url(#gGold)"
+        strokeWidth="3"
+      />
+      <path
+        d="M24 10 L34 13.5 V22 C34 30 29 35 24 37 C19 35 14 30 14 22 V13.5Z"
+        fill="#0c2a3a"
+        opacity=".55"
+      />
+      <path
+        d="M24 14 l2.6 6 6.4.5 -4.9 4.2 1.5 6.3 -5.6-3.4 -5.6 3.4 1.5-6.3 -4.9-4.2 6.4-.5Z"
+        fill="url(#gGold)"
+        stroke="#5a3a0e"
+        strokeWidth=".8"
+      />
+    </svg>
+  )
+}
+
 export type IconName =
   | 'gear'
   | 'spell'
@@ -102,8 +127,42 @@ export type IconName =
   | 'combo'
   | 'heal'
   | 'fire'
+  | 'home'
+  | 'door'
 
 const ICONS: Readonly<Record<IconName, { readonly viewBox: string; readonly body: ReactNode }>> = {
+  home: {
+    viewBox: '0 0 24 24',
+    body: (
+      <g
+        fill="none"
+        stroke="#ffe2a0"
+        strokeWidth="1.8"
+        strokeLinejoin="round"
+        strokeLinecap="round"
+      >
+        <path d="M3.5 11.5 12 4l8.5 7.5" />
+        <path d="M6 10v9.5h4.2v-5.2h3.6v5.2H18V10" />
+      </g>
+    ),
+  },
+  door: {
+    viewBox: '0 0 24 24',
+    body: (
+      <g
+        fill="none"
+        stroke="#ffe2a0"
+        strokeWidth="1.8"
+        strokeLinejoin="round"
+        strokeLinecap="round"
+      >
+        <path d="M5 20.5V4.5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16" />
+        <path d="M3 20.5h18" />
+        <circle cx="12" cy="12.5" r="0.9" fill="#ffe2a0" />
+        <path d="M17.5 9.5 21 12.5l-3.5 3M21 12.5h-5" />
+      </g>
+    ),
+  },
   gear: {
     viewBox: '0 0 24 24',
     body: (

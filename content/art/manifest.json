@@ -138,6 +138,26 @@
     {
       "name": "forest-field-4",
       "raw": "field-forest-4.png"
+    },
+    {
+      "name": "world-map",
+      "raw": "map-world.png"
+    },
+    {
+      "name": "title",
+      "raw": "title.png"
+    },
+    {
+      "name": "logo",
+      "raw": "logo.png",
+      "cutout": true,
+      "maxSize": 1200
+    },
+    {
+      "name": "sheet-forest",
+      "raw": "sheet-forest.png",
+      "cutout": true,
+      "maxSize": 1200
     }
   ]
 }

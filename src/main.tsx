@@ -9,6 +9,9 @@ import './index.css'
 import './ui/theme/theme.css'
 import './ui/theme/battle.css'
 import './ui/theme/battleFx.css'
+import './ui/theme/field.css'
+import './ui/theme/map.css'
+import './ui/theme/menu.css'
 
 const root = document.getElementById('root')
 if (!root) {

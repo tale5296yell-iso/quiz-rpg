@@ -8,16 +8,33 @@ export type ModalProps = {
   readonly children: ReactNode
   readonly onClose?: () => void
   readonly closeLabel?: ReactNode
+  /** 上の［✕］の読み上げの名前（window のとき。あれば、見出しの横に［✕］を固定で出す） */
+  readonly closeAria?: string
   /** window：深い藍の窓（子どもが見る画面）。plain：明るい板（大人向け） */
   readonly tone?: 'window' | 'plain'
 }
 
-export function Modal({ title, children, onClose, closeLabel, tone = 'plain' }: ModalProps) {
+export function Modal({
+  title,
+  children,
+  onClose,
+  closeLabel,
+  closeAria,
+  tone = 'plain',
+}: ModalProps) {
   if (tone === 'window') {
     return (
       <div className="qmodal">
         <Window className="qmodal-win" role="dialog" ariaModal>
-          <h2 className="qmodal-title">{title}</h2>
+          {/* 見出しと［✕］は窓の上に固定（下まで スクロールしなくても 閉じられる。ユーザーの指摘） */}
+          <div className="qmodal-headbar">
+            <h2 className="qmodal-title">{title}</h2>
+            {onClose !== undefined && closeAria !== undefined ? (
+              <button type="button" onClick={onClose} className="qmodal-x" aria-label={closeAria}>
+                ✕
+              </button>
+            ) : null}
+          </div>
           {children}
           {onClose !== undefined ? (
             <button type="button" onClick={onClose} className="cbtn cbtn-primary cbtn-wide">

@@ -127,3 +127,20 @@ export function battleBackdrop(
   const found = name === undefined ? undefined : catalog.backdrops[name]
   return { name, focusY: found?.kind === 'battle' ? found.focusY : DEFAULT_BATTLE_FOCUS_Y }
 }
+
+/**
+ * 地図のエリアの窓に敷く絵（M10。ユーザーの要望で、エリアの特色に合わせた1枚絵に）。
+ * エリアに sheet の絵があり、art.json にも窓の絵として載っていて、ファイルもあるときだけ。なければ null（CSS の窓）
+ */
+export function areaSheetArt(
+  area: Area | undefined,
+  catalog: ArtCatalog,
+  urls: ArtUrls,
+): { readonly url: string; readonly aspect: number } | null {
+  const name = area?.art?.sheet
+  if (name === undefined) return null
+  const backdrop = catalog.backdrops[name]
+  const url = backdropUrl(name, urls)
+  if (backdrop === undefined || backdrop.kind !== 'sheet' || url === null) return null
+  return { url, aspect: backdrop.aspect }
+}

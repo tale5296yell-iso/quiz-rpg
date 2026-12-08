@@ -1,0 +1,97 @@
+// 再開したときのフィールド（M10 の D2。run がフィールドにある＝読み込み直したときだけ出る。ふだんは止まらない）。
+// 一人称の道の上に、主人公の HP・MP、［いやし］、［設定］（撤退は設定から確かめつき。M4 の D9）、［進む］を置く。
+
+import { toPlainText } from '../../../data/furigana.ts'
+import { playerStatus } from '../../../game/save.ts'
+import { canCast } from '../../../game/spells.ts'
+import { BATTLE } from '../../../text/battle.ts'
+import { say } from '../../../text/entry.ts'
+import { FIELD } from '../../../text/field.ts'
+import { SPELL_TEXT } from '../../../text/names.ts'
+import { COMMON } from '../../../text/screens.ts'
+import { Bar } from '../../components/Bar.tsx'
+import { CmdButton } from '../../components/CmdButton.tsx'
+import { Icon } from '../../components/Icon.tsx'
+import { Ruby } from '../../components/Ruby.tsx'
+import { Window } from '../../components/Window.tsx'
+import { nextIsBoss } from '../../view/outcomeView.ts'
+import { type PlayProps, sendGame } from '../shared.ts'
+import { FieldStage } from './FieldStage.tsx'
+
+export function FieldScreen({ save, ctx, dispatch, guard }: PlayProps) {
+  const run = save.run
+  if (run === null) return null
+  const mode = save.profile.display
+  const area = ctx.index.areaById.get(run.areaId)
+  const status = playerStatus(save, ctx.balance)
+  const boss = nextIsBoss(save, ctx)
+  const iyashi = status.spells.includes('iyashi')
+  const castable = canCast(save, 'iyashi', ctx)
+  return (
+    <main className="q-screen q-root field-screen">
+      <FieldStage area={area} nextIndex={run.defeatedCount} catalog={ctx.content.art} mode={mode}>
+        <div className="field-hud field-hud-resume">
+          <Window className="field-status" boss={boss}>
+            <p className="field-status-name">
+              {save.profile.name} <span className="lv">Lv{status.level}</span>
+            </p>
+            <div className="status-row">
+              <span className="status-num">
+                HP {run.hp}
+                <small>/{status.maxHp}</small>
+              </span>
+              <Bar value={run.hp} max={status.maxHp} tone="hp" />
+            </div>
+            <div className="status-row">
+              <span className="status-num">
+                MP {run.mp}
+                <small>/{status.maxMp}</small>
+              </span>
+              <Bar value={run.mp} max={status.maxMp} tone="mp" />
+            </div>
+            <p className="field-status-msg ruby-lines">
+              <Ruby text={say(boss ? FIELD.resumeBoss : FIELD.resume)} mode={mode} />
+            </p>
+          </Window>
+          <div className="field-cmds">
+            <CmdButton
+              onClick={guard(() => dispatch({ type: 'settings', open: true, now: Date.now() }))}
+              label={toPlainText(say(COMMON.settings))}
+            >
+              <Icon name="gear" />
+            </CmdButton>
+            {iyashi ? (
+              // フィールドで いやし（HP が減っているときだけ押せる。M7 の D4）
+              <CmdButton
+                disabled={!castable}
+                glow={castable ? 'green' : false}
+                onClick={guard(() =>
+                  sendGame(dispatch, save, [{ type: 'castSpell', spell: 'iyashi' }], 'menu'),
+                )}
+              >
+                <Icon name="heal" />
+                <span className="field-cmd-label">
+                  <Ruby text={say(SPELL_TEXT.iyashi.name)} mode={mode} />
+                  <small>
+                    <Ruby
+                      text={say(BATTLE.mpCost, { mp: ctx.balance.spells.iyashi.mpCost })}
+                      mode={mode}
+                    />
+                  </small>
+                </span>
+              </CmdButton>
+            ) : null}
+            <CmdButton
+              variant="primary"
+              go
+              className="field-go"
+              onClick={guard(() => sendGame(dispatch, save, [{ type: 'advance' }]))}
+            >
+              <Ruby text={say(boss ? FIELD.advanceBoss : FIELD.advance)} mode={mode} />
+            </CmdButton>
+          </div>
+        </div>
+      </FieldStage>
+    </main>
+  )
+}

@@ -1,0 +1,1048 @@
+/* タイトル・プレイヤーの選択と作成・ステータス・図鑑・道中の再開（M10 の D2・D7・D9・D10）。
+   動かすのは transform と opacity だけ（tests/monster-art-css.test.ts が検査する）。filter は使わない */
+
+/* ---------- 紋章（プレイヤーの印） ---------- */
+.emblem {
+  flex: none;
+  width: 36px;
+  height: 40px;
+}
+
+/* ---------- メニュー（設定）の窓。ユーザーの指摘で作り直した ---------- */
+/* 見出しと［✕］：窓の上に固定 */
+.qmodal-headbar {
+  position: sticky;
+  top: -18px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  margin: -18px -16px 0;
+  padding: 0 64px;
+  background: linear-gradient(180deg, rgb(26 52 66 / 0.99), rgb(20 42 54 / 0.97));
+  border-bottom: 1px solid rgb(240 199 90 / 0.35);
+  border-radius: 5px 5px 0 0;
+}
+.qmodal-headbar .qmodal-title {
+  margin: 0;
+}
+.qmodal-x {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  width: 56px;
+  height: 56px;
+  margin-top: -28px;
+  border-radius: 50%;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+  color: #fff3c0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.qmodal-x:active {
+  transform: scale(0.92);
+}
+/* いちばん上の大きな行（エリアを 出る・プレイヤーを 変える） */
+.menu-action {
+  display: grid;
+  grid-template-columns: 44px 1fr 20px;
+  align-items: center;
+  gap: 10px;
+  min-height: 72px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  text-align: left;
+  color: #fff3e0;
+  border: 2px solid #ffb27a;
+  background: linear-gradient(180deg, #8a2f22, #5a1810 60%, #461008);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.2),
+    0 3px 0 #1a0604,
+    0 6px 12px rgb(0 0 0 / 0.45);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.08s;
+}
+.menu-action:active {
+  transform: translateY(2px);
+}
+.menu-action-normal {
+  border-color: #c99a3f;
+  background: linear-gradient(180deg, #2c5568, #13303f 55%, #0c2230);
+}
+.menu-action-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.3);
+}
+.menu-action-icon svg {
+  width: 28px;
+  height: 28px;
+}
+.menu-action-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.35;
+}
+.menu-action-text b {
+  font-size: 18px;
+}
+.menu-action-text small {
+  font-size: 13px;
+  font-weight: 400;
+  opacity: 0.85;
+}
+.menu-action-go {
+  font-size: 14px;
+  color: #ffd27a;
+}
+.menu-sec {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid rgb(240 199 90 / 0.25);
+}
+.menu-sec-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  font-weight: 700;
+  color: #fff3c0;
+}
+.menu-sec-head small {
+  font-size: 12px;
+  font-weight: 400;
+  color: #c4d4da;
+}
+.menu-opts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.menu-opts-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+.menu-opts .q-option {
+  padding: 4px 6px 4px 10px;
+  gap: 2px;
+  font-size: 15px;
+}
+.menu-opts .q-option-mark {
+  width: 18px;
+  font-size: 15px;
+}
+.menu-note {
+  font-size: 13px;
+  text-align: center;
+  color: #c4d4da;
+}
+.menu-note-ok {
+  font-weight: 700;
+  color: var(--q-ok);
+}
+
+/* ---------- 知らせ・大人の 人へ ---------- */
+.notice {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.notice-kid {
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1.5px solid #ffb35a;
+  background: rgb(60 30 6 / 0.85);
+  color: #ffe2b0;
+  font-weight: 700;
+}
+.notice-adult {
+  padding: 0 4px;
+  font-size: 13px;
+  color: #c4d4da;
+}
+.adults {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed rgb(240 199 90 / 0.45);
+}
+.adults-head {
+  font-size: 13px;
+  font-weight: 700;
+  color: #c4d4da;
+}
+
+/* ---------- タイトル ---------- */
+.title-screen {
+  position: relative;
+  height: 100dvh;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.title-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(#5aa7d8, #1c4a6a 60%, #0b1a24);
+}
+.title-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: 70% 60%;
+  animation: title-zoom 26s ease-in-out infinite alternate;
+}
+/* 下の［始める］の後ろを暗く（字を読みやすく） */
+.title-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 62%, rgb(6 16 21 / 0.55));
+  pointer-events: none;
+}
+/* 太陽（絵の右の地平線のあたり）のにじむ光 */
+.title-sun {
+  position: absolute;
+  left: 80%;
+  top: 60%;
+  width: 260px;
+  height: 260px;
+  margin: -130px 0 0 -130px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgb(255 246 200 / 0.85),
+    rgb(255 214 120 / 0.35) 35%,
+    transparent 70%
+  );
+  mix-blend-mode: screen;
+  animation: title-sun 5s ease-in-out infinite alternate;
+}
+/* 太陽からの光の筋（ゆっくり回り、明るさが揺れる） */
+.title-rays {
+  position: absolute;
+  left: 80%;
+  top: 60%;
+  width: 260vmax;
+  height: 260vmax;
+  margin: -130vmax 0 0 -130vmax;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgb(255 240 190 / 0.2) 0deg 4deg,
+    transparent 4deg 13deg,
+    rgb(255 230 170 / 0.12) 13deg 16deg,
+    transparent 16deg 27deg
+  );
+  -webkit-mask-image: radial-gradient(circle, #000 3%, rgb(0 0 0 / 0.5) 18%, transparent 42%);
+  mask-image: radial-gradient(circle, #000 3%, rgb(0 0 0 / 0.5) 18%, transparent 42%);
+  mix-blend-mode: screen;
+  animation:
+    title-rays 90s linear infinite,
+    title-rays-glow 6s ease-in-out infinite alternate;
+}
+/* 舞い上がる光の粒 */
+.title-motes i {
+  position: absolute;
+  bottom: -10px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffbe0, rgb(255 226 140 / 0.8) 45%, transparent 70%);
+  box-shadow: 0 0 6px 2px rgb(255 220 130 / 0.55);
+  opacity: 0;
+  animation-name: title-mote;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+/* 舞い落ちる葉（大木から） */
+.title-leaves i {
+  position: absolute;
+  top: -20px;
+  width: 12px;
+  height: 7px;
+  border-radius: 50% 50% 50% 0;
+  background: linear-gradient(135deg, #9fd36a, #4f8e2c);
+  opacity: 0;
+  animation-name: title-leaf;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+.title-body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  padding: max(12dvh, env(safe-area-inset-top)) 22px max(8dvh, env(safe-area-inset-bottom));
+}
+/* ロゴ（画像生成のロゴが届くまでの、CSS の金文字） */
+.title-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  text-align: center;
+  cursor: default;
+  animation: title-logo-in 1.2s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+.title-logo-name {
+  position: relative;
+  display: grid;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(38px, 12vw, 60px);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+.title-logo-name > span {
+  grid-area: 1 / 1;
+}
+/* 後ろの層：こげ茶の太い縁と影 */
+.title-logo-back {
+  color: #3a1e00;
+  -webkit-text-stroke: 9px #3a1e00;
+  text-shadow:
+    0 6px 0 #241200,
+    0 10px 22px rgb(0 0 0 / 0.55);
+}
+/* 前の層：金のグラデーション */
+.title-logo-gold {
+  color: transparent;
+  background: linear-gradient(
+    180deg,
+    #fffbe0 0%,
+    #ffe07a 30%,
+    #f0b030 52%,
+    #ffe9a0 60%,
+    #c47a12 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-stroke: 1px #fff3c0;
+  text-shadow: none;
+}
+/* 画像生成のロゴ：ゆっくり浮かぶ */
+.title-logo-art {
+  position: relative;
+  display: block;
+  width: min(100%, 420px);
+  animation: title-float 4.5s ease-in-out 1.2s infinite alternate;
+}
+.title-logo-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  -webkit-user-drag: none;
+}
+/* ロゴの絵の星（Q の上）と、I の芽のあたりで きらめく */
+.title-logo-star-art {
+  right: auto;
+  left: 49%;
+  top: 2%;
+}
+.title-logo-star-art2 {
+  right: auto;
+  top: 12%;
+  left: 13%;
+  width: 18px;
+  height: 18px;
+  animation-delay: 2.9s;
+}
+@keyframes title-float {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-6px);
+  }
+}
+/* きらめき（ロゴの右上と左下で、ときどき光る） */
+.title-logo-star {
+  position: absolute;
+  right: -6px;
+  top: -4px;
+  width: 26px;
+  height: 26px;
+  background:
+    radial-gradient(circle, #fff 0 12%, transparent 13%),
+    conic-gradient(
+      from 0deg,
+      transparent 0 40deg,
+      #fff 45deg,
+      transparent 50deg 130deg,
+      #fff 135deg,
+      transparent 140deg 220deg,
+      #fff 225deg,
+      transparent 230deg 310deg,
+      #fff 315deg,
+      transparent 320deg
+    );
+  border-radius: 50%;
+  opacity: 0;
+  animation: title-star 3.6s ease-in-out 1.4s infinite;
+}
+.title-logo-star-2 {
+  left: 8%;
+  right: auto;
+  top: auto;
+  bottom: 2px;
+  width: 18px;
+  height: 18px;
+  animation-delay: 3.2s;
+}
+.title-logo-sub {
+  display: inline-block;
+  padding: 4px 18px;
+  font-size: clamp(14px, 4.4vw, 18px);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #fff6d8;
+  background: linear-gradient(180deg, #c8332f, #8a1a1a);
+  border: 1.5px solid #ffd27a;
+  border-radius: 3px;
+  box-shadow:
+    0 3px 0 #4a0c0c,
+    0 6px 12px rgb(0 0 0 / 0.35);
+  text-shadow: 0 1px 0 #4a0c0c;
+  clip-path: polygon(0 0, 100% 0, 96% 50%, 100% 100%, 0 100%, 4% 50%);
+}
+.title-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.title-foot .cbtn {
+  min-height: 64px;
+  font-size: 22px;
+  letter-spacing: 0.2em;
+}
+@keyframes title-zoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.1) translateX(-1.5%);
+  }
+}
+@keyframes title-sun {
+  from {
+    opacity: 0.7;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+@keyframes title-rays {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes title-rays-glow {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes title-mote {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  15% {
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate(14px, -50dvh);
+  }
+  85% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-6px, -100dvh);
+  }
+}
+@keyframes title-leaf {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(0deg);
+  }
+  10% {
+    opacity: 0.95;
+  }
+  50% {
+    transform: translate(60px, 45dvh) rotate(200deg);
+  }
+  90% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(30px, 95dvh) rotate(420deg);
+  }
+}
+@keyframes title-star {
+  0%,
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(0.2) rotate(0deg);
+  }
+  80% {
+    opacity: 1;
+    transform: scale(1.2) rotate(45deg);
+  }
+  90% {
+    opacity: 0;
+    transform: scale(0.4) rotate(90deg);
+  }
+}
+@keyframes title-logo-in {
+  from {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- 地図・タイトルの絵を敷いた画面 ---------- */
+.menu-screen {
+  position: relative;
+  height: 100dvh;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.menu-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#1d3340, #08131b);
+}
+.menu-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.1);
+}
+.menu-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(6 16 21 / 0.66);
+}
+.menu-body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.menu-head {
+  flex: none;
+  margin: 0;
+  padding: max(10px, env(safe-area-inset-top)) 16px 2px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-align: center;
+  color: #fff3c0;
+}
+.menu-content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 10px 12px;
+}
+.menu-foot {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 12px max(12px, env(safe-area-inset-bottom));
+  background: linear-gradient(rgb(6 16 21 / 0), rgb(6 16 21 / 0.8) 30%);
+}
+
+/* ---------- プレイヤーの選択 ---------- */
+.sel-win.win {
+  padding: 10px;
+}
+.sel-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sel-row.cbtn {
+  width: 100%;
+  min-height: 64px;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 6px 12px 6px 8px;
+  text-align: left;
+}
+.sel-name {
+  font-size: 19px;
+  overflow-wrap: anywhere;
+}
+.sel-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 400;
+  color: #c4d4da;
+  justify-content: flex-end;
+}
+.sel-lv {
+  color: #ffe2a0;
+  font-weight: 700;
+}
+
+/* ---------- プレイヤーの作成 ---------- */
+.create-win.win {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 14px 12px;
+}
+.create-label {
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff3c0;
+}
+.create-hint {
+  margin-left: 8px;
+  font-size: 13px;
+  font-weight: 400;
+  color: #c4d4da;
+}
+.create-input {
+  min-height: 56px;
+  padding: 0 12px;
+  border-radius: 6px;
+  border: 1.5px solid #c99a3f;
+  background: #0b1a24;
+  color: var(--q-cream);
+  font-size: 20px;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.create-input:focus {
+  outline: 3px solid #ffe08a;
+  outline-offset: 1px;
+}
+.q-option-sub {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  color: #c4d4da;
+}
+
+/* ---------- ステータス ---------- */
+.st-win.win {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 12px 10px;
+}
+.st-hero {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.st-hero .emblem {
+  width: 32px;
+  height: 36px;
+}
+.st-hero-text {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 19px;
+}
+.st-lv {
+  color: #ffe2a0;
+  font-weight: 700;
+}
+.st-row {
+  display: grid;
+  grid-template-columns: 60px 1fr 64px;
+  align-items: center;
+  gap: 8px;
+}
+.st-key {
+  font-weight: 700;
+  color: #ffe2a0;
+}
+.st-val {
+  text-align: right;
+  font-weight: 700;
+}
+.st-val small,
+.st-recs small {
+  font-size: 12px;
+  opacity: 0.8;
+}
+.st-exp {
+  position: relative;
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #061015;
+  border: 1px solid #c99a3f;
+}
+.st-exp i {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #f6d27a, #d29a32);
+  transform-origin: 0 50%;
+  transform: scaleX(var(--ratio));
+}
+.st-next {
+  text-align: right;
+  font-size: 13px;
+  color: #c4d4da;
+}
+.st-sec {
+  font-weight: 700;
+  color: #fff3c0;
+}
+.st-spells {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.st-spells li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  min-height: 40px;
+  padding: 4px 8px;
+  font-size: 15px;
+  border-radius: 6px;
+  background: rgb(6 16 21 / 0.5);
+  border: 1px solid rgb(201 154 63 / 0.6);
+}
+.st-spell-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+.st-spell-name {
+  gap: 4px;
+}
+.st-spell-name svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.st-spell-no {
+  opacity: 0.6;
+  border-style: dashed;
+}
+.st-mp {
+  font-size: 12px;
+  color: #a6dcff;
+  white-space: nowrap;
+}
+.st-recs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.st-recs > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 6px;
+  background: rgb(6 16 21 / 0.5);
+  font-size: 12px;
+  text-align: center;
+}
+.st-recs b {
+  font-size: 19px;
+  color: #fff3c0;
+}
+
+/* ---------- 図鑑 ---------- */
+.zk-win.win {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 10px 10px;
+}
+.zk-area {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  font-weight: 700;
+  color: #fff3c0;
+}
+.zk-area b {
+  font-size: 18px;
+}
+.zk-area small {
+  font-size: 12px;
+}
+.zk-known {
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 400;
+  color: #c4d4da;
+}
+.zk-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.zk-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-height: 88px;
+  padding: 4px 2px 3px;
+  border-radius: 6px;
+  border: 1.5px solid #c99a3f;
+  background: linear-gradient(180deg, #23485a, #0c2230);
+  color: var(--q-cream);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.08s;
+}
+.zk-tile:active {
+  transform: translateY(2px);
+}
+.zk-tile-boss {
+  border-color: #ff8a7a;
+  background: linear-gradient(180deg, #4a2430, #1e0c14);
+}
+.zk-tile-unseen {
+  border-style: dashed;
+  background: rgb(6 16 21 / 0.7);
+}
+.zk-art {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  height: 50px;
+}
+.zk-art .monster-art {
+  width: 100%;
+  height: 100%;
+}
+.zk-shadow {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  height: 100%;
+  background: #02070a;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: 50% 100%;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: 50% 100%;
+  opacity: 0.85;
+}
+.zk-shadow-emoji {
+  font-size: 36px;
+  line-height: 1;
+  color: transparent;
+  text-shadow: 0 0 0 #02070a;
+}
+.zk-name {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.zk-wk {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #061015;
+  border: 1px solid #c99a3f;
+  font-size: 13px;
+  font-weight: 900;
+}
+.zk-wk .gi {
+  width: 16px;
+  height: 16px;
+}
+.zk-wk-known {
+  border-color: var(--q-ok);
+  color: var(--q-ok);
+}
+.zk-note {
+  font-size: 13px;
+  text-align: center;
+  color: #c4d4da;
+}
+.zk-detail-wrap {
+  z-index: 30;
+}
+.zk-detail-art {
+  height: 140px;
+  display: flex;
+  justify-content: center;
+}
+.zk-detail-art .monster-art {
+  width: 100%;
+  height: 100%;
+}
+.zk-boss-tag {
+  margin-left: 8px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: #fff;
+  background: linear-gradient(#e0485a, #9a1c2c);
+  border: 1px solid #ffd0a0;
+  vertical-align: middle;
+}
+.zk-detail-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+}
+.zk-detail-row .gi {
+  width: 20px;
+  height: 20px;
+  color: var(--q-ok);
+}
+.zk-defeated {
+  margin-left: auto;
+  font-size: 13px;
+  color: #c4d4da;
+}
+.zk-desc {
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: rgb(6 16 21 / 0.5);
+  line-height: 1.7;
+}
+.zk-desc-locked {
+  color: #c4d4da;
+  font-size: 14px;
+}
+
+/* ---------- 道中で再開したとき ---------- */
+.field-screen {
+  position: relative;
+  height: 100dvh;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.field-hud-resume {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.field-status.win {
+  padding: 10px 12px;
+}
+.field-status-name {
+  font-weight: 700;
+}
+.field-status-name .lv {
+  color: #ffe2a0;
+}
+.field-status-msg {
+  margin-top: 4px;
+  color: #fff3c0;
+}
+.field-cmds {
+  display: grid;
+  grid-template-columns: 64px 1fr 1.4fr;
+  gap: 8px;
+}
+.field-cmds:not(:has(> :nth-child(3))) {
+  grid-template-columns: 64px 1fr;
+}
+.field-cmd-label {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+.field-cmd-label small {
+  font-size: 11px;
+  color: #a6dcff;
+}
+
+/* 短い画面（高さ 600px 以下）：すき間を詰めて、スクロールなしに収める（M10 の D8） */
+@media (max-height: 600px) {
+  .menu-content {
+    gap: 8px;
+    padding: 6px 12px;
+  }
+  .menu-foot {
+    padding-top: 4px;
+  }
+  .st-win.win {
+    gap: 4px;
+    padding: 10px 12px 8px;
+  }
+  .zk-detail-art {
+    height: 110px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .title-bg img,
+  .title-sun,
+  .title-rays,
+  .title-logo,
+  .title-logo-art,
+  .title-logo-star {
+    animation: none;
+  }
+  .title-motes,
+  .title-leaves,
+  .title-logo-star {
+    display: none;
+  }
+}

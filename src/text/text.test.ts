@@ -1,10 +1,15 @@
 // 画面の文言の検査（M3 の 2.12・D16）。
 
 import { describe, expect, it } from 'vitest'
+import areasJson from '../data/areas.json'
+import artJson from '../data/art.json'
 import { findBareKanji, parseFurigana } from '../data/furigana.ts'
+import { ArtCatalogSchema } from '../data/schema.ts'
+import { worldMap } from '../ui/view/mapView.ts'
 import { PLACEHOLDER_SAMPLES, TEXT_CATALOG } from './catalog.ts'
 import { fill, placeholdersOf } from './entry.ts'
 import { countLines, TEXT_LAYOUT } from './layout.ts'
+import { MAP_UPCOMING } from './screens.ts'
 
 const filled = TEXT_CATALOG.map((item) => ({
   ...item,
@@ -78,5 +83,17 @@ describe('countLines（単語単位の折り返し）', () => {
 
   it('fill は値のない目印を残す', () => {
     expect(fill('<a> と <b>', { a: 1 })).toBe('1 と <b>')
+  })
+})
+
+describe('地図の入り口の名前（M10 の D1）', () => {
+  it('本番の地図の、まだ作っていないエリアには、すべて名前がある', () => {
+    const map = worldMap(ArtCatalogSchema.parse(artJson))
+    const areaIds = new Set(areasJson.map((a) => a.id))
+    const missing = (map?.backdrop.spots ?? [])
+      .filter((s) => !areaIds.has(s.area) && !Object.hasOwn(MAP_UPCOMING, s.area))
+      .map((s) => s.area)
+    expect(map).not.toBeNull()
+    expect(missing).toEqual([])
   })
 })

@@ -22,16 +22,18 @@ import { useInputGuard } from './ui/effects/useInputGuard.ts'
 import { usePlayback } from './ui/effects/usePlayback.ts'
 import { loadPlaytestLog, savePlaytestLog } from './ui/playtest/storage.ts'
 import { AdultPanel } from './ui/screens/AdultPanel.tsx'
-import { AfterClearScreen } from './ui/screens/AfterClearScreen.tsx'
 import { BattleScreen } from './ui/screens/battle/BattleScreen.tsx'
 import { DefeatScreen } from './ui/screens/DefeatScreen.tsx'
-import { MapScreen } from './ui/screens/MapScreen.tsx'
+import { FieldScreen } from './ui/screens/field/FieldScreen.tsx'
+import { MapScreen } from './ui/screens/map/MapScreen.tsx'
 import { PlayerCreateScreen } from './ui/screens/PlayerCreateScreen.tsx'
 import { PlayerSelectScreen } from './ui/screens/PlayerSelectScreen.tsx'
 import { SettingsModal } from './ui/screens/SettingsModal.tsx'
+import { StatusScreen } from './ui/screens/StatusScreen.tsx'
 import type { PlayProps, ScreenProps } from './ui/screens/shared.ts'
 import { TitleScreen } from './ui/screens/TitleScreen.tsx'
 import { VictoryScreen } from './ui/screens/VictoryScreen.tsx'
+import { ZukanScreen } from './ui/screens/ZukanScreen.tsx'
 import { useSfx } from './ui/sound/useSfx.ts'
 import { appReducer, initialState } from './ui/state/appReducer.ts'
 import { currentSave, readyCtx } from './ui/state/appState.ts'
@@ -190,7 +192,8 @@ export function App() {
   const screen = screenOf(state, playback.playing)
   const scene = sceneKey(state, screen, playback.playing)
   const guard = useInputGuard(scene, playback.playing, inputGuardMs(state, screen))
-  const mode = save?.profile.display ?? 'furigana'
+  // プレイヤーを選ぶ前の画面は ふりがな なし（M10 でユーザーが決めた）
+  const mode = save?.profile.display ?? 'kanji'
   const base: ScreenProps = { state, dispatch, guard, mode }
 
   let body: ReactNode
@@ -230,12 +233,20 @@ export function App() {
         body = <MapScreen {...play} />
         break
       case 'afterClear':
-        body = <AfterClearScreen {...play} />
+        body = <MapScreen {...play} justCleared />
+        break
+      case 'status':
+        body = <StatusScreen {...play} />
+        break
+      case 'zukan':
+        body = <ZukanScreen {...play} />
         break
       case 'battle':
         body = <BattleScreen {...play} />
         break
       case 'interlude':
+        body = <FieldScreen {...play} />
+        break
       case 'victory':
         body = <VictoryScreen {...play} />
         break

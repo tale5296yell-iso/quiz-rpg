@@ -9,7 +9,9 @@ import {
   battleOf,
   choose,
   enter as enterArea,
+  fightUntilEnd,
   fresh,
+  toBossGate,
 } from '../../../tests/fixtures/play.ts'
 import type { Save } from '../../data/saveSchema.ts'
 import { buildTimeline } from './timeline.ts'
@@ -25,16 +27,35 @@ describe('buildTimeline', () => {
     expect(buildTimeline(null, enter(), ctx)).toEqual([])
   })
 
-  it('チュートリアル戦の開始は「あらわれた」だけ（テーマの一言は吹き出しで出す）', () => {
+  it('チュートリアル戦の開始は、入口の歩き → 出会い → あらわれた（M10 の D2。テーマの一言は出さない）', () => {
     const before = fresh()
     const cues = buildTimeline(before, enter(before), ctx)
-    expect(cues.map((c) => c.kind)).toEqual(['appear'])
+    expect(cues.map((c) => c.kind)).toEqual(['walkIn', 'encounter', 'appear'])
+    expect(cues[0]?.typed).toBe(false)
   })
 
   it('チュートリアル以外の挑戦の1体目も、テーマの一言は出さない（ユーザーの指摘で外した）', () => {
     const done: Save = { ...fresh(), tutorial: { firstBattleDone: true, seenTips: [] } }
     const cues = buildTimeline(done, enter(done), ctx)
-    expect(cues.map((c) => c.kind)).toEqual(['appear'])
+    expect(cues.map((c) => c.kind)).toEqual(['walkIn', 'encounter', 'appear'])
+  })
+
+  it('2体目からは短い歩き、ボスは ボスの手前の歩き → すみか → ボスの登場（M10 の D2）', () => {
+    const done: Save = { ...fresh(), tutorial: { firstBattleDone: true, seenTips: [] } }
+    const won = fightUntilEnd(enter(done), ctx, true)
+    const next = act(act(won, { type: 'next' }, ctx), { type: 'advance' }, ctx)
+    expect(buildTimeline(won, next, ctx).map((c) => c.kind)).toEqual([
+      'walk',
+      'encounter',
+      'appear',
+    ])
+    const gate = toBossGate(done, ctx)
+    const boss = act(gate, { type: 'advance' }, ctx)
+    expect(buildTimeline(gate, boss, ctx).map((c) => c.kind)).toEqual([
+      'walkBoss',
+      'lair',
+      'bossAppear',
+    ])
   })
 
   it('正解：〇 → こうげき（敵の HP はこうげきの cue で減る）→ こうかばつぐん → 相手の攻撃（交代制）', () => {

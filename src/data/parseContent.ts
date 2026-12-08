@@ -281,12 +281,13 @@ function checkArt(
   const usedBackdrops = new Set<string>()
   for (const area of areas) {
     const where = `areas.json ${area.id} art`
-    const refs: [string, 'battle' | 'field'][] = [
+    const refs: [string, 'battle' | 'field' | 'sheet'][] = [
       ...(area.art?.battle !== undefined
         ? [[area.art.battle, 'battle'] as [string, 'battle']]
         : []),
       ...(area.art?.boss !== undefined ? [[area.art.boss, 'battle'] as [string, 'battle']] : []),
       ...(area.art?.field ?? []).map((name): [string, 'field'] => [name, 'field']),
+      ...(area.art?.sheet !== undefined ? [[area.art.sheet, 'sheet'] as [string, 'sheet']] : []),
     ]
     for (const [name, kind] of refs) {
       usedBackdrops.add(name)
@@ -304,6 +305,34 @@ function checkArt(
   for (const name of Object.keys(art.monsters)) {
     if (!usedSets.has(name))
       warning(`art.json monsters.${name}`, 'どのモンスターも使っていない絵の組です')
+  }
+  // タイトルの絵（M10 の D7）：エリアからは使わない
+  const titles = Object.entries(art.backdrops).filter(([, b]) => b.kind === 'title')
+  if (titles.length > 1) error('art.json backdrops', 'タイトルの絵は1つだけ置きます')
+  for (const [name] of titles) usedBackdrops.add(name)
+  const logos = Object.entries(art.backdrops).filter(([, b]) => b.kind === 'logo')
+  if (logos.length > 1) error('art.json backdrops', 'ロゴは1つだけ置きます')
+  for (const [name] of logos) usedBackdrops.add(name)
+  // 地図（M10 の D1）：多くても1つ。実在のエリアはすべて入り口があり、order の順に並ぶ。なし（fixtures）は許す
+  const maps = Object.entries(art.backdrops).filter(([, b]) => b.kind === 'map')
+  if (maps.length > 1)
+    error('art.json backdrops', `地図は1つだけ置きます（${maps.map(([n]) => n).join('・')}）`)
+  for (const [name, backdrop] of maps) {
+    usedBackdrops.add(name)
+    if (backdrop.kind !== 'map') continue
+    const where = `art.json backdrops.${name}.spots`
+    const index = new Map(backdrop.spots.map((spot, i) => [spot.area, i]))
+    const sorted = [...areas].sort((a, b) => a.order - b.order)
+    let last = -1
+    for (const area of sorted) {
+      const i = index.get(area.id)
+      if (i === undefined) {
+        error(where, `エリア ${area.id} の入り口がありません`)
+        continue
+      }
+      if (i < last) error(where, `エリア ${area.id} の入り口が order の順に並んでいません`)
+      last = Math.max(last, i)
+    }
   }
   for (const name of Object.keys(art.backdrops)) {
     if (!usedBackdrops.has(name))

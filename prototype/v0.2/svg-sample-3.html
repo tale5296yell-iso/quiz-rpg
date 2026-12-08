@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SVG の見本 3（限界に挑む版）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{--cream:#fbf3dc;--gold:#f0c75a}
+  body{margin:0;background:radial-gradient(ellipse at 50% 30%,#1d3340,#0b151c 70%);min-height:100vh;font-family:"Zen Maru Gothic",sans-serif;color:var(--cream);display:flex;flex-wrap:wrap;gap:28px;justify-content:center;padding:28px;box-sizing:border-box}
+  .phone{width:375px;height:550px;border-radius:22px;overflow:hidden;position:relative;box-shadow:0 0 0 6px #2a2f36,0 0 0 8px #555c66,0 18px 40px #000a;background:#0d1a14}
+  .stage,.grain{position:absolute;left:0;top:0;width:375px;height:345px;display:block}
+  .grain{mix-blend-mode:overlay;opacity:.38;pointer-events:none}
+
+  /* ---- 窓 ---- */
+  .win{position:absolute;left:9px;right:9px;border-radius:5px;padding:13px 18px;color:var(--cream);
+    border:2px solid transparent;
+    background:linear-gradient(180deg,rgba(26,52,66,.94),rgba(11,26,36,.96)) padding-box,
+               linear-gradient(180deg,#fff0b8,#e2b24a 30%,#8d5f17 65%,#f3d27a) border-box;
+    box-shadow:inset 0 0 0 1px #0b1a24,inset 0 0 0 2px #c9963f66,inset 0 16px 24px -18px #9fd4ff33,0 6px 18px #000b;
+    text-shadow:0 2px 0 #061015,0 0 8px #0008}
+  .win.red{background:linear-gradient(180deg,rgba(88,22,24,.94),rgba(34,8,10,.97)) padding-box,
+               linear-gradient(180deg,#fff0b8,#e2b24a 30%,#8d5f17 65%,#f3d27a) border-box;
+    box-shadow:inset 0 0 0 1px #1a0606,inset 0 0 0 2px #e2a24a66,inset 0 0 30px #ff3a2a33,0 6px 18px #000b}
+  .cn{position:absolute;width:38px;height:38px;pointer-events:none}
+  .cn.tl{left:-7px;top:-7px}.cn.tr{right:-7px;top:-7px;transform:scaleX(-1)}
+  .cn.bl{left:-7px;bottom:-7px;transform:scaleY(-1)}.cn.br{right:-7px;bottom:-7px;transform:scale(-1,-1)}
+  .crest{position:absolute;top:-11px;left:50%;transform:translateX(-50%);width:96px;height:20px}
+  .msg{bottom:126px;min-height:72px;font-size:18px;line-height:1.95;letter-spacing:.05em;font-weight:700}
+  .msg .cursor{position:absolute;right:16px;bottom:10px;width:14px;height:12px;animation:bounce .8s ease-in-out infinite}
+  @keyframes bounce{50%{transform:translateY(3px)}}
+  ruby rt{font-size:9px;letter-spacing:0}
+
+  .status{bottom:9px;padding:10px 16px 12px;display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;font-size:14px;font-weight:700}
+  .lv{color:var(--gold)}
+  .num{font-size:16px}.num small{font-size:11px;opacity:.75}
+  .bar{position:relative;height:9px;margin-top:4px;border-radius:2px;background:#050d12;border:1px solid #8a7438;box-shadow:inset 0 1px 3px #000}
+  .bar>i{position:absolute;left:0;top:0;bottom:0;border-radius:1px}
+  .bar>i::after{content:"";position:absolute;left:2px;right:2px;top:1px;height:2px;background:#ffffff80;border-radius:1px}
+  .bar>i::before{content:"";position:absolute;right:-6px;top:-5px;bottom:-5px;width:12px;background:radial-gradient(closest-side,#fffde8,#ffffff66 50%,transparent);z-index:2}
+  .bar::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(12.5% - 1px),#050d12cc calc(12.5% - 1px) 12.5%);pointer-events:none}
+  .hp>i{background:linear-gradient(#a6f59a,#47c24e 55%,#23852f)}
+  .mp>i{background:linear-gradient(#b5e4ff,#3f9cf0 55%,#2063b8)}
+  .sprow{grid-column:1/3;display:flex;align-items:center;gap:8px;margin-top:3px}
+  .sprow .lab{font-size:12px;white-space:nowrap}
+  .sg{position:relative;flex:1;height:13px;border-radius:2px;background:#050d12;border:1px solid #a8842f;box-shadow:inset 0 1px 3px #000}
+  .sg>i{position:absolute;left:0;top:0;bottom:0;overflow:hidden;
+    background:repeating-linear-gradient(115deg,#ffffff38 0 5px,transparent 5px 13px),linear-gradient(90deg,#9a2408,#ff6a18 45%,#ffc23a 85%,#fff1a0);
+    background-size:28px 100%,100% 100%;animation:flow 1s linear infinite}
+  @keyframes flow{to{background-position:28px 0,0 0}}
+  .sg>i::after{content:"";position:absolute;left:0;right:0;top:1px;height:3px;background:#ffffff70}
+  .sg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent calc(33.3% - 1px),#a8842f calc(33.3% - 1px) 33.3%,transparent 33.3% calc(66.6% - 1px),#a8842f calc(66.6% - 1px) 66.6%,transparent 66.6%)}
+  .sg.full{border-color:#ffe08a;animation:glow 1.2s ease-in-out infinite}
+  @keyframes glow{50%{box-shadow:inset 0 1px 3px #000,0 0 10px #ffc23a,0 0 18px #ff7a1a88}}
+  .sg.full::after{display:none}
+  .bolt{position:absolute;left:0;top:-5px;width:100%;height:23px;overflow:visible;pointer-events:none}
+  .bolt path{fill:none;stroke:#fffbe0;stroke-width:1.6;stroke-linejoin:round;filter:drop-shadow(0 0 3px #ffd34a) drop-shadow(0 0 6px #ff9a2a);stroke-dasharray:6 4;animation:zap .35s steps(2) infinite}
+  @keyframes zap{to{stroke-dashoffset:-10}}
+  .ok{font-size:13px;font-weight:900;color:#fff1a0;text-shadow:0 0 6px #ffb21f,0 0 12px #ff7a1a,0 2px 0 #3a1a00;white-space:nowrap}
+
+  /* ---- 名札と敵の HP ---- */
+  .plate{position:absolute;top:10px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;white-space:nowrap;
+    padding:4px 14px 5px 18px;border-radius:3px;font-weight:900;font-size:15px;letter-spacing:.06em;
+    border:2px solid transparent;
+    background:linear-gradient(180deg,#1f4252,#0c1e29) padding-box,linear-gradient(180deg,#fff0b8,#d9a440 40%,#8d5f17 70%,#f3d27a) border-box;
+    box-shadow:0 3px 10px #000a;text-shadow:0 2px 0 #061015}
+  .plate::before,.plate::after{content:"";position:absolute;top:50%;width:12px;height:12px;background:linear-gradient(135deg,#fff3c0,#d29a32 55%,#7a5013);border:1px solid #4a3008;transform:translateY(-50%) rotate(45deg)}
+  .plate::before{left:-8px}.plate::after{right:-8px}
+  .wk{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:#e9d9b0}
+  .wk ruby rt{font-size:7px}
+  .wk b{display:grid;place-items:center;width:19px;height:19px;border-radius:50%;font-size:12px;color:#fff6d6;
+    background:radial-gradient(circle at 35% 30%,#3c6a80,#10242f 70%);border:1.5px solid #e2b24a;box-shadow:0 0 6px #7fd0ff66}
+  .plate.boss{padding:4px 20px 5px;
+    background:linear-gradient(180deg,#a3282a,#4a0c10) padding-box,linear-gradient(180deg,#fff0b8,#d9a440 40%,#8d5f17 70%,#f3d27a) border-box;
+    box-shadow:0 3px 12px #000a,0 0 16px #ff3a2a55}
+  .crown{position:absolute;top:-15px;left:50%;transform:translateX(-50%);width:30px;height:18px}
+  .ehp{position:absolute;top:46px;left:50%;transform:translateX(-50%);width:156px;height:10px;border-radius:2px;background:#050d12;border:1.5px solid #c99a3f;box-shadow:0 2px 8px #000a}
+  .ehp>i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(#b8f59a,#4cc24e 55%,#26872f)}
+  .ehp>i::after{content:"";position:absolute;left:2px;right:2px;top:1px;height:2px;background:#ffffff80}
+  .ehp::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),#050d12cc calc(10% - 1px) 10%)}
+  .ehp.boss{width:220px;top:48px}
+  .ehp.boss>i{background:linear-gradient(#ff9e8a,#e5402f 55%,#a51f1a)}
+  .ehp .cap{position:absolute;top:50%;width:9px;height:9px;transform:translateY(-50%) rotate(45deg);background:linear-gradient(135deg,#fff3c0,#d29a32 55%,#7a5013);border:1px solid #4a3008}
+  .ehp .cap.l{left:-8px}.ehp .cap.r{right:-8px}
+
+  /* ---- 動き ---- */
+  .mon{position:absolute;left:50%;transform:translateX(-50%);overflow:visible}
+  .breathe{transform-box:fill-box;transform-origin:50% 100%;animation:breathe 2.2s ease-in-out infinite}
+  @keyframes breathe{50%{transform:scale(1.022,.978)}}
+  .blink{transform-box:fill-box;transform-origin:50% 50%;animation:blink 4.6s infinite}
+  @keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+  .mote{animation:mote 7s ease-in-out infinite}
+  @keyframes mote{50%{transform:translate(8px,-14px);opacity:.25}}
+  .tw{animation:tw 2.6s ease-in-out infinite}
+  @keyframes tw{50%{opacity:.15}}
+  .shaft{animation:shaft 6s ease-in-out infinite}
+  @keyframes shaft{50%{opacity:.45}}
+  .flick{transform-box:fill-box;transform-origin:50% 100%;animation:flick .5s ease-in-out infinite alternate}
+  @keyframes flick{to{transform:scale(.86,1.14) skewX(4deg);opacity:.75}}
+  .steam{animation:steam 2.4s ease-out infinite;opacity:0}
+  @keyframes steam{0%{opacity:0;transform:translate(0,0) scale(.6)}30%{opacity:.7}100%{opacity:0;transform:translate(var(--dx),14px) scale(1.6)}}
+  .shine{animation:shine 3s ease-in-out infinite}
+  @keyframes shine{0%,70%,100%{opacity:0}80%{opacity:1}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+  .note{width:375px;font-size:14px;line-height:1.8;color:#d8e2e6}
+  .note h2{font-size:18px;margin:0 0 8px;color:#fff}
+</style>
+</head>
+<body>
+
+<!-- 共通の部品（グラデーション） -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c0"/><stop offset=".35" stop-color="#f0c75a"/><stop offset=".7" stop-color="#9a6a1a"/><stop offset="1" stop-color="#f6da86"/></linearGradient>
+    <radialGradient id="gGem" cx=".35" cy=".3" r=".7"><stop offset="0" stop-color="#bdf0ff"/><stop offset=".5" stop-color="#2f8fc0"/><stop offset="1" stop-color="#0c3550"/></radialGradient>
+    <radialGradient id="gRuby" cx=".35" cy=".3" r=".7"><stop offset="0" stop-color="#ffc4c4"/><stop offset=".5" stop-color="#e0283a"/><stop offset="1" stop-color="#5a0610"/></radialGradient>
+    <radialGradient id="gMote"><stop offset="0" stop-color="#fffbe0"/><stop offset=".3" stop-color="#fff3a8" stop-opacity=".8"/><stop offset="1" stop-color="#fff3a8" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gFly"><stop offset="0" stop-color="#f6ffc0"/><stop offset=".3" stop-color="#c8ff5a" stop-opacity=".85"/><stop offset="1" stop-color="#c8ff5a" stop-opacity="0"/></radialGradient>
+    <filter id="fGrain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+  </defs>
+</svg>
+
+<!-- ============ 1. ザコ：昼の森とキノコン ============ -->
+<div class="phone">
+  <svg class="stage" id="day" viewBox="0 0 375 345" aria-hidden="true">
+    <defs>
+      <linearGradient id="d-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe8c2"/><stop offset=".45" stop-color="#f1f3cf"/><stop offset="1" stop-color="#a9cf86"/></linearGradient>
+      <radialGradient id="d-glow" cx=".3" cy=".1" r=".8"><stop offset="0" stop-color="#fffbe2" stop-opacity=".95"/><stop offset=".5" stop-color="#fff3c0" stop-opacity=".35"/><stop offset="1" stop-color="#fff3c0" stop-opacity="0"/></radialGradient>
+      <linearGradient id="d-ray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbe0" stop-opacity=".7"/><stop offset="1" stop-color="#fffbe0" stop-opacity="0"/></linearGradient>
+      <linearGradient id="d-haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6dc" stop-opacity="0"/><stop offset=".6" stop-color="#f4f6dc" stop-opacity=".55"/><stop offset="1" stop-color="#f4f6dc" stop-opacity="0"/></linearGradient>
+      <linearGradient id="d-ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a3d06e"/><stop offset=".45" stop-color="#77ad4c"/><stop offset="1" stop-color="#3f7430"/></linearGradient>
+      <linearGradient id="d-path" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8d7a6"/><stop offset="1" stop-color="#b98f55"/></linearGradient>
+      <linearGradient id="d-bark" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a3826"/><stop offset=".35" stop-color="#7d6243"/><stop offset=".6" stop-color="#6a5238"/><stop offset="1" stop-color="#2e2318"/></linearGradient>
+      <radialGradient id="d-vig" cx=".5" cy=".45" r=".72"><stop offset=".55" stop-color="#0a2210" stop-opacity="0"/><stop offset="1" stop-color="#0a2210" stop-opacity=".55"/></radialGradient>
+      <filter id="d-b1" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.4"/></filter>
+      <filter id="d-b3" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+    </defs>
+  </svg>
+  <svg class="grain" viewBox="0 0 375 345" aria-hidden="true"><rect width="375" height="345" filter="url(#fGrain)"/></svg>
+
+  <div class="plate">キノコン<span class="wk"><ruby>弱点<rt>じゃくてん</rt></ruby><b>?</b></span></div>
+  <div class="ehp"><span class="cap l"></span><i style="width:70%"></i><span class="cap r"></span></div>
+
+  <svg class="mon" style="top:116px" width="190" height="190" viewBox="0 0 200 200" role="img" aria-label="キノコン">
+    <defs>
+      <radialGradient id="k-cap" cx=".36" cy=".26" r=".82"><stop offset="0" stop-color="#ffa48c"/><stop offset=".4" stop-color="#ec5350"/><stop offset=".8" stop-color="#b02a35"/><stop offset="1" stop-color="#7c1626"/></radialGradient>
+      <linearGradient id="k-stem" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fffaf0"/><stop offset=".5" stop-color="#f5e2c3"/><stop offset="1" stop-color="#d2b086"/></linearGradient>
+      <radialGradient id="k-spot" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#f6ead8"/><stop offset="1" stop-color="#e2cdb0"/></radialGradient>
+      <radialGradient id="k-eye" cx=".45" cy=".4" r=".6"><stop offset="0" stop-color="#8a5236"/><stop offset=".6" stop-color="#3a1f1c"/><stop offset="1" stop-color="#1a0d10"/></radialGradient>
+      <radialGradient id="k-blush"><stop offset="0" stop-color="#ff8f99" stop-opacity=".85"/><stop offset="1" stop-color="#ff8f99" stop-opacity="0"/></radialGradient>
+      <linearGradient id="k-under" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9a47a"/><stop offset="1" stop-color="#f0dcbc"/></linearGradient>
+      <clipPath id="k-capclip"><path d="M18 108 C14 50 56 18 100 18 C144 18 186 50 182 108 C150 122 50 122 18 108Z"/></clipPath>
+      <clipPath id="k-stemclip"><path d="M70 104 C62 140 64 176 100 180 C136 176 138 140 130 104Z"/></clipPath>
+      <clipPath id="k-underclip"><ellipse cx="100" cy="110" rx="76" ry="13"/></clipPath>
+      <filter id="k-b2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2"/></filter>
+      <filter id="k-b4" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+      <filter id="k-tex" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="9" result="t"/>
+        <feColorMatrix in="t" type="matrix" values=".33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 0 1" result="g"/>
+        <feComposite in="SourceGraphic" in2="g" operator="arithmetic" k1="0" k2="1" k3=".07" k4="-.035" result="m"/>
+        <feComposite in="m" in2="SourceGraphic" operator="in"/>
+      </filter>
+    </defs>
+    <ellipse cx="100" cy="186" rx="56" ry="9" fill="#1f4a16" opacity=".5" filter="url(#k-b2)"/>
+    <g class="breathe">
+      <g filter="url(#k-tex)">
+        <ellipse cx="82" cy="180" rx="13" ry="7" fill="url(#k-stem)" stroke="#4a2530" stroke-width="3"/>
+        <ellipse cx="118" cy="180" rx="13" ry="7" fill="url(#k-stem)" stroke="#4a2530" stroke-width="3"/>
+        <ellipse cx="100" cy="110" rx="76" ry="13" fill="url(#k-under)" stroke="#4a2530" stroke-width="3"/>
+        <g id="k-gills" clip-path="url(#k-underclip)"></g>
+        <path d="M70 104 C62 140 64 176 100 180 C136 176 138 140 130 104Z" fill="url(#k-stem)"/>
+        <g clip-path="url(#k-stemclip)">
+          <g id="k-fibers"></g>
+          <ellipse cx="100" cy="104" rx="42" ry="13" fill="#8a5d3c" opacity=".6" filter="url(#k-b4)"/>
+          <ellipse cx="138" cy="150" rx="15" ry="42" fill="#b8916a" opacity=".5" filter="url(#k-b4)"/>
+          <ellipse cx="72" cy="150" rx="4" ry="26" fill="#fff" opacity=".75" filter="url(#k-b2)"/>
+          <ellipse cx="100" cy="180" rx="40" ry="8" fill="#8aa84a" opacity=".35" filter="url(#k-b4)"/>
+        </g>
+        <path d="M70 104 C62 140 64 176 100 180 C136 176 138 140 130 104" fill="none" stroke="#4a2530" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M18 108 C14 50 56 18 100 18 C144 18 186 50 182 108 C150 122 50 122 18 108Z" fill="url(#k-cap)"/>
+        <g clip-path="url(#k-capclip)">
+          <g id="k-speck"></g>
+          <ellipse cx="100" cy="126" rx="96" ry="26" fill="#5a0e1c" opacity=".55" filter="url(#k-b4)"/>
+          <g id="k-spots"></g>
+          <ellipse cx="66" cy="40" rx="28" ry="12" transform="rotate(-24 66 40)" fill="#fff" opacity=".45" filter="url(#k-b2)"/>
+          <ellipse cx="57" cy="35" rx="8" ry="3.5" transform="rotate(-24 57 35)" fill="#fff" opacity=".95"/>
+          <path d="M170 60 C180 76 182 92 180 106" fill="none" stroke="#ffd0b8" stroke-width="4" opacity=".55" filter="url(#k-b2)"/>
+        </g>
+        <path d="M18 108 C14 50 56 18 100 18 C144 18 186 50 182 108 C150 122 50 122 18 108Z" fill="none" stroke="#4a2530" stroke-width="3.5" stroke-linejoin="round"/>
+      </g>
+      <g class="blink">
+        <ellipse cx="86" cy="140" rx="7.5" ry="10" fill="url(#k-eye)"/><ellipse cx="114" cy="140" rx="7.5" ry="10" fill="url(#k-eye)"/>
+        <ellipse cx="86" cy="146" rx="5" ry="3" fill="#a86a48" opacity=".6"/><ellipse cx="114" cy="146" rx="5" ry="3" fill="#a86a48" opacity=".6"/>
+        <circle cx="83.5" cy="136" r="3.2" fill="#fff"/><circle cx="111.5" cy="136" r="3.2" fill="#fff"/>
+        <circle cx="89" cy="144.5" r="1.3" fill="#fff" opacity=".9"/><circle cx="117" cy="144.5" r="1.3" fill="#fff" opacity=".9"/>
+      </g>
+      <ellipse cx="74" cy="155" rx="10" ry="6" fill="url(#k-blush)"/><ellipse cx="126" cy="155" rx="10" ry="6" fill="url(#k-blush)"/>
+      <path d="M93 156 Q100 164 107 156 Q100 160 93 156Z" fill="#7a2a33" stroke="#4a2530" stroke-width="2.5" stroke-linejoin="round"/>
+      <path class="shine" d="M150 40 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z" fill="#fff"/>
+    </g>
+  </svg>
+
+  <div class="win msg"><svg class="crest" viewBox="0 0 96 20"><path d="M4 12 Q20 2 38 9 L48 4 L58 9 Q76 2 92 12 Q74 8 60 13 L48 19 L36 13 Q22 8 4 12Z" fill="url(#gGold)" stroke="#5a3a0e" stroke-width="1"/><path d="M48 3 L54 10 L48 17 L42 10Z" fill="url(#gGem)" stroke="#3a2608" stroke-width="1"/></svg>キノコンが あらわれた！<br>どの ジャンルで たたかう？<svg class="cursor" viewBox="0 0 14 12"><path d="M1 1 H13 L7 11Z" fill="url(#gGold)" stroke="#5a3a0e" stroke-width="1"/></svg></div>
+  <div class="win status">
+    <div>ゆうしゃ <span class="lv">Lv 3</span></div><div style="text-align:right">コンボ 2</div>
+    <div><span class="num">HP 12<small>/16</small></span><div class="bar hp"><i style="width:75%"></i></div></div>
+    <div><span class="num">MP 4<small>/7</small></span><div class="bar mp"><i style="width:57%"></i></div></div>
+    <div class="sprow"><span class="lab">ひっさつ</span><span class="sg"><i style="width:66.6%"></i></span></div>
+  </div>
+</div>
+
+<!-- ============ 2. ボス：夜の森とクマゴン ============ -->
+<div class="phone">
+  <svg class="stage" id="night" viewBox="0 0 375 345" aria-hidden="true">
+    <defs>
+      <linearGradient id="n-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1228"/><stop offset=".5" stop-color="#1f2c55"/><stop offset="1" stop-color="#3e4676"/></linearGradient>
+      <radialGradient id="n-moon"><stop offset="0" stop-color="#fffbe0" stop-opacity=".75"/><stop offset=".3" stop-color="#bcd4ff" stop-opacity=".25"/><stop offset="1" stop-color="#bcd4ff" stop-opacity="0"/></radialGradient>
+      <radialGradient id="n-moonface" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#fffef2"/><stop offset=".7" stop-color="#f1e6b6"/><stop offset="1" stop-color="#d9c88a"/></radialGradient>
+      <linearGradient id="n-ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c5640"/><stop offset="1" stop-color="#0f2419"/></linearGradient>
+      <linearGradient id="n-mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9c8ff" stop-opacity="0"/><stop offset=".5" stop-color="#b9c8ff" stop-opacity=".22"/><stop offset="1" stop-color="#b9c8ff" stop-opacity="0"/></linearGradient>
+      <radialGradient id="n-red" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff3a2a" stop-opacity=".5"/><stop offset="1" stop-color="#ff3a2a" stop-opacity="0"/></radialGradient>
+      <radialGradient id="n-vig" cx=".5" cy=".45" r=".72"><stop offset=".5" stop-color="#03060f" stop-opacity="0"/><stop offset="1" stop-color="#03060f" stop-opacity=".75"/></radialGradient>
+      <filter id="n-b1" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.4"/></filter>
+      <filter id="n-b4" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+    </defs>
+  </svg>
+  <svg class="grain" viewBox="0 0 375 345" aria-hidden="true"><rect width="375" height="345" filter="url(#fGrain)"/></svg>
+
+  <div class="plate boss"><svg class="crown" viewBox="0 0 30 18"><path d="M2 16 L4 4 L10 10 L15 1 L20 10 L26 4 L28 16Z" fill="url(#gGold)" stroke="#4a3008" stroke-width="1.2" stroke-linejoin="round"/><circle cx="15" cy="11" r="2.4" fill="url(#gRuby)"/></svg>★ ボス　クマゴン</div>
+  <div class="ehp boss"><span class="cap l"></span><i style="width:100%"></i><span class="cap r"></span></div>
+
+  <svg class="mon" id="bear" style="top:96px" width="250" height="240" viewBox="-5 -20 250 240" role="img" aria-label="クマゴン">
+    <defs>
+      <linearGradient id="b-flame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff2a1a" stop-opacity=".9"/><stop offset=".45" stop-color="#ff6a1a" stop-opacity=".6"/><stop offset="1" stop-color="#ffb02a" stop-opacity="0"/></linearGradient>
+      <linearGradient id="b-flame2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffd25a" stop-opacity=".95"/><stop offset=".5" stop-color="#ff8a2a" stop-opacity=".6"/><stop offset="1" stop-color="#ff5a1a" stop-opacity="0"/></linearGradient>
+      <radialGradient id="b-fur" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#d0905a"/><stop offset=".5" stop-color="#9c5c34"/><stop offset="1" stop-color="#5a2c18"/></radialGradient>
+      <radialGradient id="b-belly" cx=".45" cy=".35" r=".7"><stop offset="0" stop-color="#fff0d6"/><stop offset=".6" stop-color="#e9bf8f"/><stop offset="1" stop-color="#b98050"/></radialGradient>
+      <radialGradient id="b-ear" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#f6c4a0"/><stop offset="1" stop-color="#b86a4a"/></radialGradient>
+      <radialGradient id="b-iris" cx=".45" cy=".4" r=".6"><stop offset="0" stop-color="#fff2a0"/><stop offset=".5" stop-color="#ffa21c"/><stop offset="1" stop-color="#a8360a"/></radialGradient>
+      <linearGradient id="b-crown" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6c0"/><stop offset=".4" stop-color="#f2c75c"/><stop offset=".75" stop-color="#a86e12"/><stop offset="1" stop-color="#e8b84a"/></linearGradient>
+      <radialGradient id="b-nose" cx=".4" cy=".3" r=".7"><stop offset="0" stop-color="#6a4434"/><stop offset="1" stop-color="#1a0e08"/></radialGradient>
+      <clipPath id="b-headclip"><path d="M52 112 C44 66 78 36 120 36 C162 36 196 66 188 112 L196 120 L186 126 L192 136 L180 140 C170 162 146 172 120 172 C94 172 70 162 60 140 L48 136 L54 126 L44 120Z"/></clipPath>
+      <clipPath id="b-bodyclip"><path d="M30 220 C24 170 62 140 120 140 C178 140 216 170 210 220Z"/></clipPath>
+      <filter id="b-b3" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+      <filter id="b-b6" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="6"/></filter>
+      <filter id="b-furry" x="-8%" y="-8%" width="116%" height="116%">
+        <feTurbulence type="fractalNoise" baseFrequency=".22" numOctaves="2" seed="4" result="t"/>
+        <feDisplacementMap in="SourceGraphic" in2="t" scale="6" xChannelSelector="R" yChannelSelector="G" result="d"/>
+        <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="11" result="t2"/>
+        <feColorMatrix in="t2" type="matrix" values=".33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 0 1" result="g"/>
+        <feComposite in="d" in2="g" operator="arithmetic" k1="0" k2="1" k3=".07" k4="-.035" result="m"/>
+        <feComposite in="m" in2="d" operator="in"/>
+      </filter>
+    </defs>
+    <ellipse cx="120" cy="140" rx="125" ry="105" fill="url(#n-red)" opacity=".9"/>
+    <g id="b-flames"></g>
+    <ellipse cx="120" cy="216" rx="100" ry="10" fill="#020604" opacity=".65" filter="url(#b-b3)"/>
+    <g class="breathe">
+      <g filter="url(#b-furry)">
+        <path d="M30 222 C24 170 62 140 120 140 C178 140 216 170 210 222Z" fill="url(#b-fur)"/>
+        <g clip-path="url(#b-bodyclip)">
+          <g id="b-bodyfur"></g>
+          <path d="M80 222 C78 186 98 168 120 168 C142 168 162 186 160 222Z" fill="url(#b-belly)"/>
+          <g id="b-bellyfur"></g>
+          <ellipse cx="192" cy="200" rx="30" ry="50" fill="#2a0e06" opacity=".5" filter="url(#b-b6)"/>
+          <path d="M42 205 C40 178 56 160 78 150" fill="none" stroke="#a9ccff" stroke-width="5" opacity=".45" filter="url(#b-b3)"/>
+          <path d="M206 210 C204 190 196 176 184 168" fill="none" stroke="#ff4a2a" stroke-width="6" opacity=".55" filter="url(#b-b3)"/>
+        </g>
+        <path d="M30 222 C24 170 62 140 120 140 C178 140 216 170 210 222" fill="none" stroke="#3a1c0e" stroke-width="3.6"/>
+        <circle cx="70" cy="50" r="24" fill="url(#b-fur)" stroke="#24120a" stroke-width="4"/><circle cx="170" cy="50" r="24" fill="url(#b-fur)" stroke="#24120a" stroke-width="4"/>
+        <circle cx="70" cy="52" r="12" fill="url(#b-ear)"/><circle cx="170" cy="52" r="12" fill="url(#b-ear)"/>
+        <path d="M52 112 C44 66 78 36 120 36 C162 36 196 66 188 112 L196 120 L186 126 L192 136 L180 140 C170 162 146 172 120 172 C94 172 70 162 60 140 L48 136 L54 126 L44 120Z" fill="url(#b-fur)"/>
+        <g clip-path="url(#b-headclip)">
+          <g id="b-headfur"></g>
+          <ellipse cx="120" cy="180" rx="80" ry="28" fill="#2a0e06" opacity=".55" filter="url(#b-b6)"/>
+          <ellipse cx="92" cy="58" rx="30" ry="12" transform="rotate(-18 92 58)" fill="#ffd9a8" opacity=".4" filter="url(#b-b3)"/>
+          <path d="M58 104 C54 76 70 54 92 44" fill="none" stroke="#a9ccff" stroke-width="5" opacity=".5" filter="url(#b-b3)"/>
+          <path d="M186 116 C190 130 184 146 172 156" fill="none" stroke="#ff4a2a" stroke-width="5" opacity=".5" filter="url(#b-b3)"/>
+        </g>
+        <path d="M52 112 C44 66 78 36 120 36 C162 36 196 66 188 112 L196 120 L186 126 L192 136 L180 140 C170 162 146 172 120 172 C94 172 70 162 60 140 L48 136 L54 126 L44 120Z" fill="none" stroke="#3a1c0e" stroke-width="3.6" stroke-linejoin="round"/>
+      </g>
+      <ellipse cx="120" cy="136" rx="36" ry="27" fill="url(#b-belly)" stroke="#24120a" stroke-width="3.5"/>
+      <ellipse cx="110" cy="128" rx="14" ry="7" fill="#fff8ea" opacity=".5" filter="url(#b-b3)"/>
+      <circle cx="97" cy="106" r="11" fill="#ff9a1c" opacity=".45" filter="url(#b-b3)"/><circle cx="143" cy="106" r="11" fill="#ff9a1c" opacity=".45" filter="url(#b-b3)"/>
+      <g class="blink">
+        <path d="M82 104 Q96 94 108 108 Q96 116 84 110Z" fill="#fff6e0" stroke="#24120a" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M158 104 Q144 94 132 108 Q144 116 156 110Z" fill="#fff6e0" stroke="#24120a" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="97" cy="106" r="6" fill="url(#b-iris)"/><circle cx="143" cy="106" r="6" fill="url(#b-iris)"/>
+        <ellipse cx="97.5" cy="106.5" rx="1.8" ry="3.4" fill="#1a0c08"/><ellipse cx="142.5" cy="106.5" rx="1.8" ry="3.4" fill="#1a0c08"/>
+        <circle cx="95.5" cy="103.5" r="1.6" fill="#fff"/><circle cx="141" cy="103.5" r="1.6" fill="#fff"/>
+      </g>
+      <path d="M72 90 Q92 86 111 101" fill="none" stroke="#24120a" stroke-width="7.5" stroke-linecap="round"/>
+      <path d="M168 90 Q148 86 129 101" fill="none" stroke="#24120a" stroke-width="7.5" stroke-linecap="round"/>
+      <path d="M108 120 Q120 112 132 120 Q130 132 120 134 Q110 132 108 120Z" fill="url(#b-nose)"/>
+      <ellipse cx="115" cy="118.5" rx="4" ry="2" fill="#fff" opacity=".65"/>
+      <path d="M100 148 Q120 136 140 148 Q132 162 120 162 Q108 162 100 148Z" fill="#4a1014" stroke="#24120a" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M110 157 Q120 152 130 157 Q124 162 120 162 Q114 162 110 157Z" fill="#e0607a"/>
+      <path d="M104 146 l5 9 l4 -11z" fill="#fff8ea" stroke="#24120a" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M136 146 l-5 9 l-4 -11z" fill="#fff8ea" stroke="#24120a" stroke-width="1.5" stroke-linejoin="round"/>
+      <g fill="#e8eef8">
+        <ellipse class="steam" cx="110" cy="132" rx="6" ry="4" style="--dx:-14px"/>
+        <ellipse class="steam" cx="130" cy="132" rx="6" ry="4" style="--dx:14px;animation-delay:-1.2s"/>
+      </g>
+      <g filter="url(#b-furry)">
+        <ellipse cx="52" cy="188" rx="28" ry="24" fill="url(#b-fur)" stroke="#24120a" stroke-width="4"/>
+        <ellipse cx="188" cy="188" rx="28" ry="24" fill="url(#b-fur)" stroke="#24120a" stroke-width="4"/>
+      </g>
+      <ellipse cx="44" cy="180" rx="9" ry="4" fill="#ffd9a8" opacity=".35"/><ellipse cx="180" cy="180" rx="9" ry="4" fill="#ffd9a8" opacity=".35"/>
+      <g fill="#f4ecdc" stroke="#24120a" stroke-width="2" stroke-linejoin="round">
+        <path d="M34 174 l-6 -12 l11 7z"/><path d="M47 167 l-2 -13 l9 10z"/><path d="M61 168 l3 -12 l4 13z"/>
+        <path d="M206 174 l6 -12 l-11 7z"/><path d="M193 167 l2 -13 l-9 10z"/><path d="M179 168 l-3 -12 l-4 13z"/>
+      </g>
+      <path d="M84 44 L90 16 L105 33 L120 6 L135 33 L150 16 L156 44 Q120 53 84 44Z" fill="url(#b-crown)" stroke="#4a3008" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M88 40 Q120 47 152 40" fill="none" stroke="#fff6c8" stroke-width="2" opacity=".85"/>
+      <circle cx="120" cy="31" r="5.5" fill="url(#gRuby)" stroke="#4a3008" stroke-width="2"/>
+      <circle cx="100" cy="38" r="3.4" fill="url(#gGem)" stroke="#4a3008" stroke-width="1.5"/><circle cx="140" cy="38" r="3.4" fill="url(#gGem)" stroke="#4a3008" stroke-width="1.5"/>
+      <g fill="url(#b-crown)" stroke="#4a3008" stroke-width="1.2"><circle cx="90" cy="16" r="3.2"/><circle cx="120" cy="6" r="3.6"/><circle cx="150" cy="16" r="3.2"/></g>
+      <path class="shine" d="M134 22 l1.6 5 5 1.6 -5 1.6 -1.6 5 -1.6 -5 -5 -1.6 5 -1.6z" fill="#fff"/>
+    </g>
+  </svg>
+
+  <div class="win msg red"><svg class="crest" viewBox="0 0 96 20"><path d="M4 12 Q20 2 38 9 L48 4 L58 9 Q76 2 92 12 Q74 8 60 13 L48 19 L36 13 Q22 8 4 12Z" fill="url(#gGold)" stroke="#5a3a0e" stroke-width="1"/><path d="M48 3 L54 10 L48 17 L42 10Z" fill="url(#gRuby)" stroke="#3a2608" stroke-width="1"/></svg><ruby>森<rt>もり</rt></ruby>の ぬし クマゴンが<br>あらわれた！<svg class="cursor" viewBox="0 0 14 12"><path d="M1 1 H13 L7 11Z" fill="url(#gGold)" stroke="#5a3a0e" stroke-width="1"/></svg></div>
+  <div class="win status red">
+    <div>ゆうしゃ <span class="lv">Lv 4</span></div><div style="text-align:right">コンボ 3</div>
+    <div><span class="num">HP 19<small>/19</small></span><div class="bar hp"><i style="width:100%"></i></div></div>
+    <div><span class="num">MP 9<small>/9</small></span><div class="bar mp"><i style="width:100%"></i></div></div>
+    <div class="sprow"><span class="lab">ひっさつ</span><span class="sg full"><i style="width:100%"></i><svg class="bolt" viewBox="0 0 200 23" preserveAspectRatio="none"><path d="M0 12 L18 6 L30 15 L48 5 L62 14 L80 8 L96 16 L112 6 L128 13 L146 4 L160 15 L178 7 L200 12"/></svg></span><span class="ok">OK！</span></div>
+  </div>
+</div>
+
+<div class="note">
+  <h2>見本 2 から足したこと</h2>
+  ・<b>コードで描く</b>：葉の茂み、樹皮、苔、シダ、草、星、毛並み、キノコのひだと筋を、決まった乱数でプログラムが数百本描く（毎回同じ絵になる）<br>
+  ・<b>質感</b>：紙のような粒子を全体に。クマゴンは輪郭をノイズで揺らして毛のぼさぼさを出す<br>
+  ・<b>光</b>：木漏れ日の筋、空気の霞、月明かりの縁の光、オーラの赤い照り返し、ボスの目の光、鼻息<br>
+  ・<b>UI</b>：唐草の金の角飾りと宝石、窓の上の紋章、目盛りのあるバーと先端の光、炎が流れるゲージ、満タンで雷が走る、ボス戦は窓が赤く染まる
+</div>
+
+<script>
+(() => {
+  const NS = 'http://www.w3.org/2000/svg'
+  const E = (p, t, a = {}) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e }
+  const RNG = (s) => () => { s |= 0; s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296 }
+  let R = RNG(7)
+  const rr = (a, b) => a + (b - a) * R()
+  const pick = (a) => a[Math.floor(R() * a.length)]
+  const f1 = (n) => n.toFixed(1)
+
+  /* 葉っぱ1枚（原点から +x 方向） */
+  const leaf = (g, x, y, s, rot, fill) => E(g, 'path', { d: `M0 0 Q${f1(s * 0.5)} ${f1(-s * 0.42)} ${f1(s)} 0 Q${f1(s * 0.5)} ${f1(s * 0.42)} 0 0Z`, fill, transform: `translate(${f1(x)} ${f1(y)}) rotate(${f1(rot)})` })
+
+  /* 茂み：暗い層 → 中間 → 光の当たる側 → ハイライト → 縁の葉 */
+  const cluster = (g, cx, cy, r, pal, n = 14) => {
+    for (let i = 0; i < n; i++) { const a = rr(0, 6.283), d = Math.sqrt(R()) * r; E(g, 'circle', { cx: f1(cx + Math.cos(a) * d), cy: f1(cy + Math.sin(a) * d * 0.8 + r * 0.14), r: f1(rr(0.3, 0.5) * r), fill: pal[0] }) }
+    for (let i = 0; i < n * 0.8; i++) { const a = rr(0, 6.283), d = Math.sqrt(R()) * r * 0.85; E(g, 'circle', { cx: f1(cx + Math.cos(a) * d - r * 0.05), cy: f1(cy + Math.sin(a) * d * 0.8 - r * 0.04), r: f1(rr(0.22, 0.38) * r), fill: pal[1] }) }
+    for (let i = 0; i < n * 0.55; i++) { E(g, 'circle', { cx: f1(cx - rr(0, 0.55) * r), cy: f1(cy - rr(0.05, 0.6) * r), r: f1(rr(0.13, 0.26) * r), fill: pal[2] }) }
+    for (let i = 0; i < n * 0.4; i++) { E(g, 'circle', { cx: f1(cx - rr(0.1, 0.6) * r), cy: f1(cy - rr(0.25, 0.7) * r), r: f1(rr(0.04, 0.1) * r), fill: pal[3] }) }
+    for (let i = 0; i < n * 1.4; i++) { const a = rr(0, 6.283), x = cx + Math.cos(a) * r * rr(0.85, 1.12), y = cy + Math.sin(a) * r * 0.8 * rr(0.85, 1.12); leaf(g, x, y, rr(0.13, 0.22) * r, (a * 180) / Math.PI + rr(-35, 35), Math.sin(a) < -0.2 && Math.cos(a) < 0.3 ? pal[2] : Math.sin(a) < 0.2 ? pal[1] : pal[0]) }
+  }
+
+  /* 幹：太さの変化、根元の広がり、樹皮の筋、苔 */
+  const trunk = (g, x, yTop, yBot, w, lean, grad, barkCol, mossPal) => {
+    const N = 14, L = [], Rt = []
+    const at = (t) => { const cx = x + lean * (1 - t), half = (w / 2) * (0.6 + 0.4 * t) + (t > 0.82 ? (t - 0.82) * w * 1.6 : 0); return [cx, half] }
+    for (let i = 0; i <= N; i++) { const t = i / N, y = yTop + (yBot - yTop) * t, [cx, h] = at(t); L.push([cx - h + rr(-1, 1), y]); Rt.push([cx + h + rr(-1, 1), y]) }
+    const pts = L.concat(Rt.reverse())
+    E(g, 'path', { d: 'M' + pts.map((p) => f1(p[0]) + ' ' + f1(p[1])).join(' L') + 'Z', fill: grad })
+    for (let k = 0; k < w / 3.2; k++) {
+      const u = rr(-0.85, 0.85); let d = ''
+      for (let i = 0; i <= N; i++) { const t = i / N, y = yTop + (yBot - yTop) * t, [cx, h] = at(t); d += (i ? ' L' : 'M') + f1(cx + u * h + rr(-1.4, 1.4)) + ' ' + f1(y) }
+      E(g, 'path', { d, fill: 'none', stroke: barkCol, 'stroke-width': f1(rr(0.8, 2)), opacity: f1(rr(0.35, 0.7)) })
+    }
+    for (let k = 0; k < 9; k++) { const t = rr(0.25, 0.95), y = yTop + (yBot - yTop) * t, [cx, h] = at(t); const side = lean > 0 ? -1 : 1; E(g, 'ellipse', { cx: f1(cx + side * h * rr(0.3, 0.9)), cy: f1(y), rx: f1(rr(3, 7)), ry: f1(rr(5, 12)), fill: pick(mossPal), opacity: '.85' }) }
+    for (let k = 0; k < 3; k++) { const [cx, h] = at(1); const dir = k - 1; E(g, 'path', { d: `M${f1(cx + dir * h * 0.4)} ${yBot - 10} Q${f1(cx + dir * h * 1.3)} ${yBot - 4} ${f1(cx + dir * h * 1.9)} ${yBot + 6}`, stroke: barkCol, 'stroke-width': '5', fill: 'none', 'stroke-linecap': 'round', opacity: '.8' }) }
+  }
+
+  /* シダ */
+  const fern = (g, x, y, len, ang, bend, c1, c2) => {
+    let px = x, py = y, a = (ang * Math.PI) / 180; const n = 16, st = len / n, pts = []
+    for (let i = 0; i <= n; i++) { pts.push([px, py, a]); px += Math.cos(a) * st; py += Math.sin(a) * st; a += bend / n }
+    E(g, 'path', { d: 'M' + pts.map((p) => f1(p[0]) + ' ' + f1(p[1])).join(' L'), stroke: c1, 'stroke-width': '1.6', fill: 'none' })
+    pts.forEach((p, i) => { if (!i) return; const s = (1 - i / n) * len * 0.24 + 2; for (const side of [-1, 1]) leaf(g, p[0], p[1], s, (p[2] * 180) / Math.PI + side * 62, i % 2 ? c1 : c2) })
+  }
+
+  /* 草 */
+  const grass = (g, x0, x1, y0, y1, n, cols, hMax = 14) => {
+    for (let i = 0; i < n; i++) { const x = rr(x0, x1), y = rr(y0, y1), h = rr(5, hMax), l = rr(-5, 5); E(g, 'path', { d: `M${f1(x - 1.6)} ${f1(y)} Q${f1(x + l * 0.3)} ${f1(y - h * 0.6)} ${f1(x + l)} ${f1(y - h)} Q${f1(x + l * 0.3 + 1)} ${f1(y - h * 0.5)} ${f1(x + 1.6)} ${f1(y)}Z`, fill: pick(cols) }) }
+  }
+
+  /* 針葉樹（夜） */
+  const pine = (g, x, yb, h, w, dark, lit, rim) => {
+    E(g, 'rect', { x: f1(x - w * 0.05), y: f1(yb - h * 0.15), width: f1(w * 0.1), height: f1(h * 0.15), fill: '#0d1518' })
+    for (let k = 0; k < 5; k++) {
+      const top = yb - h + k * h * 0.17, bot = top + h * 0.32, tw = w * (0.22 + k * 0.08)
+      const zig = (s) => { let d = ''; for (let j = 0; j <= 4; j++) { const xx = x + s * tw * (1 - j / 4); d += ` L${f1(xx)} ${f1(bot + (j % 2 ? 4 : 0))}` } return d }
+      E(g, 'path', { d: `M${f1(x)} ${f1(top)}` + zig(-1) + 'Z', fill: lit })
+      E(g, 'path', { d: `M${f1(x)} ${f1(top)}` + zig(1) + 'Z', fill: dark })
+      if (rim) E(g, 'path', { d: `M${f1(x)} ${f1(top)} L${f1(x - tw)} ${f1(bot)}`, stroke: rim, 'stroke-width': '1.2', opacity: '.55' })
+    }
+  }
+
+  /* ================= 昼の森 ================= */
+  {
+    R = RNG(21)
+    const s = document.getElementById('day')
+    E(s, 'rect', { width: 375, height: 345, fill: 'url(#d-sky)' })
+    E(s, 'rect', { width: 375, height: 345, fill: 'url(#d-glow)' })
+    const far = E(s, 'g')
+    for (let x = -10; x < 395; x += 20) { const y = rr(70, 120); E(far, 'rect', { x: f1(x - 2), y: f1(y), width: 4, height: f1(240 - y), fill: '#a8c9a2' }); cluster(far, x + rr(-4, 4), y, rr(20, 30), ['#a4cba3', '#b3d6b0', '#c6e2bf', '#d8ecd0'], 7) }
+    E(s, 'rect', { x: 0, y: 120, width: 375, height: 130, fill: 'url(#d-haze)' })
+    const mid = E(s, 'g')
+    for (let x = 10; x < 390; x += 42) { const y = rr(50, 110); E(mid, 'rect', { x: f1(x - 4), y: f1(y), width: 8, height: f1(250 - y), fill: '#6f8662' }); cluster(mid, x + rr(-6, 6), y, rr(28, 38), ['#5b955f', '#6aa86a', '#86c27a', '#b2df98'], 10) }
+    E(s, 'rect', { x: 0, y: 170, width: 375, height: 90, fill: 'url(#d-haze)', opacity: '.8' })
+    const sh = E(s, 'g', { opacity: '.6' })
+    ;[[70, 30, 140, 50], [130, 26, 240, 34], [190, 22, 300, 44]].forEach(([x0, w0, x1, w1], i) => E(sh, 'path', { class: 'shaft', style: `animation-delay:${-i * 2}s`, d: `M${x0} -10 L${x0 + w0} -10 L${x1 + w1} 345 L${x1} 345Z`, fill: 'url(#d-ray)' }))
+    E(s, 'path', { d: 'M0 232 Q190 212 375 232 V345 H0Z', fill: 'url(#d-ground)' })
+    const moss = E(s, 'g')
+    for (let i = 0; i < 160; i++) { const x = rr(0, 375), y = rr(232, 345); E(moss, 'ellipse', { cx: f1(x), cy: f1(y), rx: f1(rr(2, 6)), ry: f1(rr(1, 2.5)), fill: pick(['#5f9a3e', '#8cc45c', '#4c8434', '#a9d775']), opacity: '.55' }) }
+    E(s, 'path', { d: 'M150 345 C168 300 214 268 206 226 L220 226 C232 268 216 304 240 345Z', fill: 'url(#d-path)' })
+    const st = E(s, 'g')
+    for (let i = 0; i < 14; i++) { const t = R(), y = 230 + t * 112, x = 213 - t * 18 + rr(-16, 16) * (0.3 + t); E(st, 'ellipse', { cx: f1(x), cy: f1(y), rx: f1(1.5 + t * 4), ry: f1(1 + t * 2), fill: '#a58457', opacity: '.8' }); E(st, 'ellipse', { cx: f1(x - 0.6), cy: f1(y - 0.6), rx: f1(0.8 + t * 2), ry: f1(0.5 + t), fill: '#f4e6c0', opacity: '.8' }) }
+    const gr = E(s, 'g')
+    grass(gr, 0, 375, 232, 246, 90, ['#6fae4a', '#8cc65a', '#5a9a3c'], 9)
+    grass(gr, 0, 160, 250, 330, 70, ['#4f8c35', '#78b450', '#9ad06a'], 13)
+    grass(gr, 245, 375, 250, 330, 70, ['#4f8c35', '#78b450', '#9ad06a'], 13)
+    const fl = E(s, 'g')
+    for (let i = 0; i < 18; i++) { const x = R() < 0.5 ? rr(40, 150) : rr(250, 340), y = rr(248, 320), c = pick(['#ffffff', '#ffd6e4', '#fff3a0', '#cfe4ff']), r = rr(1.6, 2.8); for (let k = 0; k < 5; k++) { const a = (k / 5) * 6.283; E(fl, 'circle', { cx: f1(x + Math.cos(a) * r), cy: f1(y + Math.sin(a) * r), r: f1(r * 0.8), fill: c }) } E(fl, 'circle', { cx: f1(x), cy: f1(y), r: f1(r * 0.6), fill: '#ffbf3a' }) }
+    const mu = E(s, 'g')
+    ;[[64, 292, 1], [78, 297, 0.7], [312, 286, 0.8]].forEach(([x, y, k]) => { E(mu, 'rect', { x: f1(x - 2 * k), y: f1(y - 8 * k), width: f1(4 * k), height: f1(8 * k), rx: 1.5, fill: '#f2e2c4' }); E(mu, 'path', { d: `M${f1(x - 8 * k)} ${f1(y - 7 * k)} Q${f1(x)} ${f1(y - 19 * k)} ${f1(x + 8 * k)} ${f1(y - 7 * k)}Z`, fill: '#d9573e' }); E(mu, 'circle', { cx: f1(x - 2 * k), cy: f1(y - 11 * k), r: f1(1.4 * k), fill: '#fff4e4' }) })
+    const tr = E(s, 'g')
+    trunk(tr, 18, -20, 306, 58, 14, 'url(#d-bark)', '#2a1d12', ['#6aa84a', '#86c05a', '#4f8a38'])
+    trunk(tr, 360, -20, 300, 62, -16, 'url(#d-bark)', '#2a1d12', ['#6aa84a', '#86c05a', '#4f8a38'])
+    const can = E(s, 'g')
+    ;[[10, 8, 58], [80, -16, 46], [140, -26, 34], [300, -18, 44], [365, 6, 60], [40, 70, 30], [340, 72, 30]].forEach(([x, y, r]) => cluster(can, x, y, r, ['#24582f', '#337440', '#4f9550', '#86c46a'], 20))
+    const fg = E(s, 'g', { filter: 'url(#d-b1)' })
+    fern(fg, -6, 345, 90, -60, 0.9, '#25602c', '#2f7234'); fern(fg, 10, 345, 70, -35, 0.7, '#2f7234', '#25602c'); fern(fg, -10, 320, 60, -10, 0.5, '#25602c', '#2f7234')
+    fern(fg, 381, 345, 90, -120, -0.9, '#25602c', '#2f7234'); fern(fg, 366, 345, 70, -145, -0.7, '#2f7234', '#25602c')
+    const mo = E(s, 'g')
+    for (let i = 0; i < 16; i++) E(mo, 'circle', { class: 'mote', style: `animation-delay:${f1(-rr(0, 7))}s;animation-duration:${f1(rr(5, 9))}s`, cx: f1(rr(60, 320)), cy: f1(rr(40, 300)), r: f1(rr(1.2, 3.2)), fill: 'url(#gMote)' })
+    E(s, 'rect', { width: 375, height: 345, fill: 'url(#d-vig)' })
+  }
+
+  /* ================= 夜の森 ================= */
+  {
+    R = RNG(33)
+    const s = document.getElementById('night')
+    E(s, 'rect', { width: 375, height: 345, fill: 'url(#n-sky)' })
+    const stars = E(s, 'g', { fill: '#fff' })
+    for (let i = 0; i < 70; i++) E(stars, 'circle', { class: R() < 0.35 ? 'tw' : '', style: `animation-delay:${f1(-rr(0, 3))}s`, cx: f1(rr(0, 375)), cy: f1(rr(0, 170)), r: f1(rr(0.4, 1.4)), opacity: f1(rr(0.4, 1)) })
+    E(s, 'circle', { cx: 78, cy: 72, r: 100, fill: 'url(#n-moon)' })
+    E(s, 'circle', { cx: 78, cy: 72, r: 27, fill: 'url(#n-moonface)' })
+    const cr = E(s, 'g', { fill: '#cbb97a', opacity: '.5' })
+    ;[[70, 64, 5], [88, 80, 3.6], [84, 58, 2.4], [66, 84, 2.8], [92, 68, 1.8]].forEach(([x, y, r]) => E(cr, 'circle', { cx: x, cy: y, r }))
+    E(s, 'path', { d: 'M20 92 Q70 82 130 90 Q90 96 40 98Z', fill: '#2a3660', opacity: '.8' })
+    E(s, 'path', { d: 'M0 180 L40 150 L80 166 L130 128 L180 160 L232 134 L290 164 L340 140 L375 152 V260 H0Z', fill: '#24305a' })
+    const far = E(s, 'g')
+    for (let x = -10; x < 395; x += 16) pine(far, x + rr(-4, 4), 232, rr(60, 100), rr(26, 36), '#1b2c40', '#24394e', null)
+    E(s, 'rect', { x: 0, y: 170, width: 375, height: 90, fill: 'url(#n-mist)' })
+    const mid = E(s, 'g')
+    ;[[-4, 250, 190, 90], [44, 246, 120, 58], [92, 240, 80, 40], [290, 240, 86, 42], [330, 250, 200, 92], [262, 244, 110, 50]].forEach(([x, yb, h, w]) => pine(mid, x, yb, h, w, '#132a2a', '#1f403c', '#8fb8d8'))
+    E(s, 'path', { d: 'M0 240 Q190 218 375 240 V345 H0Z', fill: 'url(#n-ground)' })
+    E(s, 'path', { d: 'M0 240 Q190 218 375 240', fill: 'none', stroke: '#a8c8ff', 'stroke-width': '1.4', opacity: '.3' })
+    const moss = E(s, 'g')
+    for (let i = 0; i < 120; i++) E(moss, 'ellipse', { cx: f1(rr(0, 375)), cy: f1(rr(240, 345)), rx: f1(rr(2, 6)), ry: f1(rr(1, 2.5)), fill: pick(['#1d3d2a', '#2f5a3c', '#14301f']), opacity: '.6' })
+    E(s, 'ellipse', { cx: 187, cy: 300, rx: 150, ry: 34, fill: 'url(#n-red)' })
+    const rk = E(s, 'g')
+    ;[[60, 300, 22, 12], [318, 296, 26, 14], [120, 322, 14, 7]].forEach(([x, y, w, h]) => { E(rk, 'path', { d: `M${x - w} ${y} Q${x - w * 0.8} ${y - h} ${x - w * 0.1} ${y - h * 1.1} Q${x + w * 0.8} ${y - h} ${x + w} ${y}Z`, fill: '#2c3940' }); E(rk, 'path', { d: `M${x - w * 0.85} ${y - h * 0.3} Q${x - w * 0.6} ${y - h} ${x - w * 0.1} ${y - h * 1.05}`, stroke: '#9cc0e0', 'stroke-width': '1.6', fill: 'none', opacity: '.6' }); E(rk, 'path', { d: `M${x + w * 0.9} ${y - h * 0.2} Q${x + w * 0.7} ${y - h * 0.8} ${x + w * 0.2} ${y - h}`, stroke: '#ff5a3a', 'stroke-width': '1.6', fill: 'none', opacity: '.5' }) })
+    const gr = E(s, 'g')
+    grass(gr, 0, 375, 238, 252, 80, ['#1f4a32', '#2c5e3e', '#173a26'], 9)
+    grass(gr, 0, 375, 260, 340, 90, ['#163626', '#22482f', '#2e5a3a'], 13)
+    E(s, 'rect', { x: 0, y: 244, width: 375, height: 70, fill: 'url(#n-mist)' })
+    const fg = E(s, 'g', { filter: 'url(#n-b1)' })
+    fern(fg, -6, 345, 92, -60, 0.9, '#0c1f16', '#12291c'); fern(fg, 12, 345, 66, -32, 0.7, '#12291c', '#0c1f16')
+    fern(fg, 381, 345, 92, -120, -0.9, '#0c1f16', '#12291c'); fern(fg, 364, 345, 66, -148, -0.7, '#12291c', '#0c1f16')
+    const ff = E(s, 'g')
+    for (let i = 0; i < 12; i++) E(ff, 'circle', { class: 'mote', style: `animation-delay:${f1(-rr(0, 7))}s;animation-duration:${f1(rr(4, 8))}s`, cx: f1(rr(20, 355)), cy: f1(rr(150, 320)), r: f1(rr(3, 6)), fill: 'url(#gFly)' })
+    E(s, 'rect', { width: 375, height: 345, fill: 'url(#n-vig)' })
+  }
+
+  /* ================= キノコンの細部 ================= */
+  {
+    R = RNG(5)
+    const gills = document.getElementById('k-gills')
+    for (let i = 0; i < 46; i++) { const t = i / 45, x = 26 + t * 148; E(gills, 'path', { d: `M${f1(x)} ${f1(110 + Math.abs(t - 0.5) * -6 + 8)} L${f1(100 + (x - 100) * 0.35)} ${f1(103)}`, stroke: '#a8805a', 'stroke-width': '0.9', opacity: '.75' }) }
+    const fib = document.getElementById('k-fibers')
+    for (let i = 0; i < 26; i++) { const x = rr(70, 130); E(fib, 'path', { d: `M${f1(x)} 108 Q${f1(x + rr(-3, 3))} 140 ${f1(x + rr(-4, 4))} ${f1(rr(150, 178))}`, stroke: '#d9bf98', 'stroke-width': f1(rr(0.6, 1.3)), fill: 'none', opacity: '.6' }) }
+    const sp = document.getElementById('k-speck')
+    for (let i = 0; i < 140; i++) E(sp, 'circle', { cx: f1(rr(16, 184)), cy: f1(rr(18, 116)), r: f1(rr(0.4, 1.3)), fill: pick(['#ffb3a2', '#9e2230', '#ff8a7a']), opacity: f1(rr(0.3, 0.7)) })
+    const spots = document.getElementById('k-spots')
+    ;[[54, 56, 14, 11], [104, 36, 11, 8], [146, 62, 10, 8], [88, 78, 8, 6], [24, 92, 9, 10], [178, 96, 9, 11], [126, 92, 6, 5], [72, 30, 5, 4], [160, 40, 5, 4]].forEach(([x, y, a, b]) => {
+      E(spots, 'ellipse', { cx: x + 1.5, cy: y + 2.5, rx: a, ry: b, fill: '#6a1020', opacity: '.35' })
+      E(spots, 'ellipse', { cx: x, cy: y, rx: a, ry: b, fill: 'url(#k-spot)', stroke: '#e2cdb0', 'stroke-width': '1' })
+      E(spots, 'ellipse', { cx: x - a * 0.3, cy: y - b * 0.35, rx: a * 0.35, ry: b * 0.22, fill: '#fff', opacity: '.9' })
+    })
+  }
+
+  /* ================= クマゴンの毛並みと炎 ================= */
+  {
+    R = RNG(13)
+    const fur = (id, cx, cy, rx, ry, n, cols, down = 0) => {
+      const g = document.getElementById(id)
+      for (let i = 0; i < n; i++) {
+        let x, y; do { x = rr(-1, 1); y = rr(-1, 1) } while (x * x + y * y > 1)
+        // 毛は「つむじ（上の1点）」から外向き・下向きに流れる。濃い筋と、その左上に明るい筋を重ねて房の立体感を出す
+        const px = cx + x * rx, py = cy + y * ry, a = Math.atan2(py - (cy - ry * 0.9 - down * 60), px - cx) + rr(-0.3, 0.3), L = rr(5, 10)
+        const ex = px + Math.cos(a) * L, ey = py + Math.sin(a) * L, mx = px + Math.cos(a + 0.35) * L * 0.5, my = py + Math.sin(a + 0.35) * L * 0.5
+        const lit = x + y < -0.2, w = rr(1.2, 2.2)
+        E(g, 'path', { d: `M${f1(px)} ${f1(py)} Q${f1(mx)} ${f1(my)} ${f1(ex)} ${f1(ey)}`, stroke: pick(cols.dark), 'stroke-width': f1(w), 'stroke-linecap': 'round', fill: 'none', opacity: '.55' })
+        if (R() < (lit ? 0.8 : 0.35)) E(g, 'path', { d: `M${f1(px - 1)} ${f1(py - 1)} Q${f1(mx - 1)} ${f1(my - 1)} ${f1(ex - 1)} ${f1(ey - 1.2)}`, stroke: pick(cols.lit), 'stroke-width': f1(w * 0.6), 'stroke-linecap': 'round', fill: 'none', opacity: lit ? '.7' : '.35' })
+      }
+    }
+    const furCols = { lit: ['#e6a970', '#f0bf86', '#d39a62'], dark: ['#6a3418', '#7a4024', '#56280f'] }
+    fur('b-headfur', 120, 104, 74, 70, 300, furCols)
+    fur('b-bodyfur', 120, 190, 100, 55, 260, furCols, 0.8)
+    fur('b-bellyfur', 120, 200, 42, 36, 90, { lit: ['#fff4e0', '#ffe6c4'], dark: ['#d9a874', '#c48e5a'] }, 0.8)
+    // オーラの炎：体の輪郭に沿って外向きに並べる（奥に大きく暗い炎、手前に小さく明るい芯）
+    const fl = document.getElementById('b-flames')
+    const flame = (g, h, w, fill) => E(g, 'path', { class: 'flick', style: `animation-delay:${f1(-rr(0, 0.6))}s;animation-duration:${f1(rr(0.4, 0.8))}s`, d: `M${f1(-w)} 0 C${f1(-w * 1.1)} ${f1(-h * 0.45)} ${f1(-w * 0.2)} ${f1(-h * 0.62)} ${f1(rr(-3, 3))} ${f1(-h)} C${f1(w * 0.25)} ${f1(-h * 0.62)} ${f1(w * 1.1)} ${f1(-h * 0.45)} ${f1(w)} 0Z`, fill })
+    for (const [n, k, fill] of [[30, 1, 'url(#b-flame)'], [24, 0.55, 'url(#b-flame2)']]) {
+      for (let i = 0; i < n; i++) {
+        const deg = 165 + (i / (n - 1)) * 210 + rr(-4, 4), a = (deg * Math.PI) / 180
+        const bx = 120 + Math.cos(a) * 88, by = 132 + Math.sin(a) * 86
+        const g = E(fl, 'g', { transform: `translate(${f1(bx)} ${f1(by)}) rotate(${f1(deg + 90)})` })
+        flame(g, rr(26, 50) * k * (Math.sin(a) < -0.6 ? 0.8 : 1), rr(9, 15) * k, fill)
+      }
+    }
+  }
+
+  /* 窓の角飾り */
+  const CORNER = '<svg class="cn" viewBox="0 0 40 40" aria-hidden="true"><path d="M3 37 V12 Q3 3 12 3 H37" fill="none" stroke="url(#gGold)" stroke-width="2.6"/><path d="M8 34 V14 Q8 8 14 8 H34" fill="none" stroke="#c9963f" stroke-width="1" opacity=".8"/><path d="M13 13 C21 11 24 21 18 23 C14 24 12.5 19 16 18" fill="none" stroke="url(#gGold)" stroke-width="1.8" stroke-linecap="round"/><path d="M22 4 C26 9 30 9 34 6" fill="none" stroke="url(#gGold)" stroke-width="1.4" stroke-linecap="round"/><path d="M4 22 C9 26 9 30 6 34" fill="none" stroke="url(#gGold)" stroke-width="1.4" stroke-linecap="round"/><path d="M6 0 L12 6 L6 12 L0 6Z" fill="url(#gGem)" stroke="#3a2608" stroke-width="1"/></svg>'
+  document.querySelectorAll('.win').forEach((w) => { for (const c of ['tl', 'tr', 'bl', 'br']) w.insertAdjacentHTML('beforeend', CORNER.replace('class="cn"', `class="cn ${c}"`)) })
+  document.querySelectorAll('.win.red .cn path:last-child').forEach((p) => p.setAttribute('fill', 'url(#gRuby)'))
+})()
+</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>しってる！クエスト v0.2 試作</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./proto.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c0"/><stop offset=".35" stop-color="#f0c75a"/><stop offset=".7" stop-color="#9a6a1a"/><stop offset="1" stop-color="#f6da86"/></linearGradient>
+    <radialGradient id="gGem" cx=".35" cy=".3" r=".7"><stop offset="0" stop-color="#bdf0ff"/><stop offset=".5" stop-color="#2f8fc0"/><stop offset="1" stop-color="#0c3550"/></radialGradient>
+    <radialGradient id="gRuby" cx=".35" cy=".3" r=".7"><stop offset="0" stop-color="#ffc4c4"/><stop offset=".5" stop-color="#e0283a"/><stop offset="1" stop-color="#5a0610"/></radialGradient>
+    <radialGradient id="gMote"><stop offset="0" stop-color="#fffbe0"/><stop offset=".3" stop-color="#fff3a8" stop-opacity=".8"/><stop offset="1" stop-color="#fff3a8" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gFly"><stop offset="0" stop-color="#f6ffc0"/><stop offset=".3" stop-color="#c8ff5a" stop-opacity=".85"/><stop offset="1" stop-color="#c8ff5a" stop-opacity="0"/></radialGradient>
+    <filter id="fGrain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+  </defs>
+</svg>
+<div class="desk">
+  <aside class="tools">
+    <h1>しってる！クエスト v0.2 試作</h1>
+    <p>仮のデータで動く、見た目と手触りの試作です。本体とは つながっていません（保存もしません）。</p>
+    <h2>画面の大きさ</h2>
+    <div class="row" id="sizes"><button data-h="667">375×667</button><button data-h="550">375×550</button></div>
+    <h2>場面へ飛ぶ</h2>
+    <div class="row" id="jumps">
+      <button data-j="map">地図</button><button data-j="zako">ザコ戦</button><button data-j="boss">ボス戦</button>
+      <button data-j="danger">あぶない</button><button data-j="full">ひっさつ満タン</button><button data-j="status">ステータス</button>
+    </div>
+    <h2>表示</h2>
+    <div class="row"><button id="furi" aria-pressed="true">ふりがな</button></div>
+    <h2>触ってほしいところ</h2>
+    <p>・地図の「はじまりの森」→ いく！<br>・ジャンル → 問題 → 答える（正解で攻撃、まちがいで反撃）<br>・3回正解でひっさつゲージが満タン →［ひっさつ］で ちからを ためる → 正解でひっさつわざ<br>・［じゅもん］の いやし・みやぶる・ふたつけし<br>・メッセージは タップで 文字送りを飛ばせる<br>・ザコ4体 → ボス → エリアクリア → 地図</p>
+    <p>スマホで開くと、枠なしの全画面になります。</p>
+  </aside>
+  <div class="device" id="device"><div class="screen" id="app"></div></div>
+</div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

@@ -41,7 +41,7 @@ Use exactly the same art style as the attached image (outline, shading, colors, 
 Background: one flat, solid, pure blue color (#0050FF) only. No gradient, no floor, no cast shadow, no other objects.
 ```
 
-### まばたき用の絵（モンスターごとに1枚。元の絵を作ったチャットの続きで、元の絵を添付して送る）
+### まばたき用の絵（モンスターごとに1枚。元の絵を作ったチャットの続きで、できた元の絵を添付して、この文をそのまま送る）
 
 ファイル名は `<名前>-blink`（例：`mokomoko-blink.png`）。
 
@@ -88,7 +88,7 @@ Edit the attached image. Keep everything exactly the same: the same character, p
 
 ## 5. 1枚ずつの指示文
 
-貼り付けるときは、`[見本をそろえる1行]`・`[共通の絵柄]`・`[モンスターの背景]` を、3章の文に置き換える。
+貼り付けるときは、`Use exactly the same art style as the attached image (outline, shading, colors, level of detail).`・`Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.`・`Background: one flat, solid, pure blue color (#0050FF) only. No gradient, no floor, no cast shadow, no other objects.` を、3章の文に置き換える。
 
 ### 1. クマゴンの やられた顔（`kumagon-defeated`）
 
@@ -102,155 +102,155 @@ Edit the attached image. Keep everything exactly the same: the same character, p
 
 ### 2. ボス戦の背景（ぬしの すみか。`bg-battle-lair`）
 
-添付：戦闘の背景（`bg-battle-forest.jpg`）
+添付：戦闘の背景（`content/art/raw/bg-battle-forest.jpg`）
 
 ```
-[見本をそろえる1行]
-[共通の絵柄]
+Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
+Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
 The lair of the forest's guardian, seen from eye level, at dusk. Vertical 3:4 image, the same camera height and the same layout as the attached image. Deep in the forest, a huge ancient tree with thick twisting roots and a large hollow stands at the back, its roots forming an arch; mossy stones, glowing mushrooms and fireflies, warm orange-purple evening light through the leaves. An open mossy stage in the center where a big monster will stand, so keep the center empty. The ground line is at about 65% from the top. A little mysterious but not scary. No characters, no creatures, no text.
 ```
 
 ### 3. モコモコ（`mokomoko`）
 
-添付：キノコン
+添付：キノコン（`content/art/raw/kinokon.jpg`）
 
 ```
-[見本をそろえる1行]
-[共通の絵柄]
+Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
+Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
 A single cute, fluffy monster for a kids' RPG: a round puffball body of thick cream-white wool like a soft cloud, a small friendly face peeking out of the wool, two tiny curled horns, short stubby legs with little dark hooves, big shiny eyes and a happy, slightly sleepy smile. It looks proud of its fluffiness. Full body, facing the viewer with a slight three-quarter turn, centered, with plenty of empty space around it. Square 1:1 image.
-[モンスターの背景]
+Background: one flat, solid, pure blue color (#0050FF) only. No gradient, no floor, no cast shadow, no other objects.
 ```
 
 続けて、まばたき用（3章）→ `mokomoko-blink`
 
 ### 4. ドングリン（`donguri`）
 
-添付：キノコン
+添付：キノコン（`content/art/raw/kinokon.jpg`）
 
 ```
-[見本をそろえる1行]
-[共通の絵柄]
+Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
+Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
 A single cute acorn monster for a kids' RPG: a glossy, round brown acorn body with a bumpy textured cap worn like a little beret, a tiny stem on top, short arms and legs, big shiny eyes and an energetic grin, leaning forward as if it is about to roll away. Full body, facing the viewer with a slight three-quarter turn, centered, with plenty of empty space around it. Square 1:1 image.
-[モンスターの背景]
+Background: one flat, solid, pure blue color (#0050FF) only. No gradient, no floor, no cast shadow, no other objects.
 ```
 
 続けて、まばたき用 → `donguri-blink`
 
 ### 5. ハナピョン（`hanapyon`）
 
-添付：キノコン
+添付：キノコン（`content/art/raw/kinokon.jpg`）
 
 ```
-[見本をそろえる1行]
-[共通の絵柄]
+Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
+Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
 A single cute hopping flower sprite for a kids' RPG: a small round leaf-green body, a big white-and-yellow daisy blooming on top of its head, two long leaf-shaped ears like a bunny, tiny feet in mid-hop, big shiny eyes and a cheerful smile, rosy cheeks. Full body, facing the viewer with a slight three-quarter turn, centered, with plenty of empty space around it. Square 1:1 image.
-[モンスターの背景]
+Background: one flat, solid, pure blue color (#0050FF) only. No gradient, no floor, no cast shadow, no other objects.
 ```
 
 続けて、まばたき用 → `hanapyon-blink`
 
 ### 6. マイマイン（`maimain`）
 
-添付：キノコン
+添付：キノコン（`content/art/raw/kinokon.jpg`）
 
 ```
-[見本をそろえる1行]
-[共通の絵柄]
+Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
+Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
 A single cute snail monster for a kids' RPG: a soft peach-colored body, a big swirly shell in warm orange and cream on its back, two long antennae with round tips, big shiny eyes and a curious, slightly restless expression, looking up at the sky. Do not use any blue colors on the character. Full body, side three-quarter view, centered, with plenty of empty space around it. Square 1:1 image.
-[モンスターの背景]
+Background: one flat, solid, pure blue color (#0050FF) only. No gradient, no floor, no cast shadow, no other objects.
 ```
 
 続けて、まばたき用 → `maimain-blink`
 
 ### 7. フクロン（`fukuron`）
 
-添付：キノコン
+添付：キノコン（`content/art/raw/kinokon.jpg`）
 
 ```
-[見本をそろえる1行]
-[共通の絵柄]
+Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
+Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
 A single cute owl monster for a kids' RPG: a round, plump body of soft brown and cream feathers, two small ear tufts, big round golden eyes, a tiny beak curled into a mischievous grin, small wings folded in front like it is hiding a secret. Full body, facing the viewer with a slight three-quarter turn, centered, with plenty of empty space around it. Square 1:1 image.
-[モンスターの背景]
+Background: one flat, solid, pure blue color (#0050FF) only. No gradient, no floor, no cast shadow, no other objects.
 ```
 
 続けて、まばたき用 → `fukuron-blink`
 
 ### 8. ノッソリ（`nossori`）
 
-添付：キノコン
+添付：キノコン（`content/art/raw/kinokon.jpg`）
 
 ```
-[見本をそろえる1行]
-[共通の絵柄]
+Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
+Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
 A single cute old tortoise monster for a kids' RPG: a big rounded shell covered in soft green moss with a few tiny sprouts and one small flower growing on it, a gentle olive-green face with droopy white eyebrows, calm half-smiling eyes, short sturdy legs, walking very slowly. It looks very old and wise but friendly. Full body, facing the viewer with a slight three-quarter turn, centered, with plenty of empty space around it. Square 1:1 image.
-[モンスターの背景]
+Background: one flat, solid, pure blue color (#0050FF) only. No gradient, no floor, no cast shadow, no other objects.
 ```
 
 続けて、まばたき用 → `nossori-blink`（眉はそのまま、目だけ閉じる）
 
 ### 9. ブンブン（`bunbun`）
 
-添付：キノコン
+添付：キノコン（`content/art/raw/kinokon.jpg`）
 
 ```
-[見本をそろえる1行]
-[共通の絵柄]
+Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
+Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
 A single cute bumblebee monster for a kids' RPG: a round, fuzzy body with warm yellow and brown stripes, two small translucent wings (light yellowish, not blue), short antennae, tiny arms, big shiny eyes and a busy, determined expression, hovering. No stinger visible. Full body, facing the viewer with a slight three-quarter turn, centered, with plenty of empty space around it. Square 1:1 image.
-[モンスターの背景]
+Background: one flat, solid, pure blue color (#0050FF) only. No gradient, no floor, no cast shadow, no other objects.
 ```
 
 続けて、まばたき用 → `bunbun-blink`
 
 ### 10. ピヨコロ（`piyokoro`）
 
-添付：キノコン
+添付：キノコン（`content/art/raw/kinokon.jpg`）
 
 ```
-[見本をそろえる1行]
-[共通の絵柄]
+Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
+Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
 A single cute chick monster for a kids' RPG: a perfectly round, fluffy yellow body like a ball, a small tuft of feathers on top, tiny wings spread out happily, a small orange beak open as if it is chirping loudly in the morning, big shiny eyes, rosy cheeks, tiny orange feet. Full body, facing the viewer with a slight three-quarter turn, centered, with plenty of empty space around it. Square 1:1 image.
-[モンスターの背景]
+Background: one flat, solid, pure blue color (#0050FF) only. No gradient, no floor, no cast shadow, no other objects.
 ```
 
 続けて、まばたき用 → `piyokoro-blink`
 
 ### 11. フィールド（小川と橋。`field-forest-2`）
 
-添付：フィールドの入口（`field-forest-1.jpg`）
+添付：フィールドの入口（`content/art/raw/field-forest-1.jpg`）
 
 ```
-[見本をそろえる1行]
-[共通の絵柄]
+Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
+Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
 The same first-person view as the attached image: the same camera, the same width and shape of the dirt path, and the vanishing point at the same position (about 50% from the top, center). Vertical 9:16 image. Deeper in the same sunny forest: in the middle distance, a small clear stream crosses the path and a little wooden bridge carries the path over it, with smooth stones and reeds along the banks. Tall trees frame both sides, leafy canopy at the top with soft sunbeams. Keep the bottom third simple (only path and grass) because game buttons will cover it. No signpost, no characters, no creatures, no text.
 ```
 
 ### 12. フィールド（こけの岩。`field-forest-3`）
 
-添付：フィールドの入口
+添付：フィールドの入口（`content/art/raw/field-forest-1.jpg`）
 
 ```
-[見本をそろえる1行]
-[共通の絵柄]
+Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
+Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
 The same first-person view as the attached image: the same camera, the same width and shape of the dirt path, and the vanishing point at the same position (about 50% from the top, center). Vertical 9:16 image. Deeper and quieter part of the forest: big rounded rocks covered with soft green moss along both sides of the path, a ring of small mushrooms on the grass, ferns, slightly cooler green light with gentle haze. Tall trees frame both sides. Keep the bottom third simple (only path and grass) because game buttons will cover it. No signpost, no characters, no creatures, no text.
 ```
 
 ### 13. フィールド（ボスの手前。`field-forest-4`）
 
-添付：フィールドの入口
+添付：フィールドの入口（`content/art/raw/field-forest-1.jpg`）
 
 ```
-[見本をそろえる1行]
-[共通の絵柄]
+Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
+Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
 The same first-person view as the attached image: the same camera, the same width and shape of the dirt path, and the vanishing point at the same position (about 50% from the top, center). Vertical 9:16 image. The deepest part of the forest at dusk: the path leads to an arch of huge twisting roots of a giant ancient tree in the distance, a dark opening beyond it, warm orange-purple evening light, fireflies, tall dark trees on both sides. A little mysterious and exciting, not scary. Keep the bottom third simple (only path and grass) because game buttons will cover it. No signpost, no characters, no creatures, no text.
 ```
 
 ### 14. 地図（`map-world`）
 
-添付：戦闘の背景（絵柄の見本）
+添付：戦闘の背景（`content/art/raw/bg-battle-forest.jpg`。絵柄の見本）
 
 ```
-[見本をそろえる1行]
-[共通の絵柄]
+Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
+Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
 A whole fantasy world map seen from above at a gentle angle, like an illustrated picture-book map. Vertical 9:16 image. A winding road zigzags from the bottom to the top and connects eight landmarks, spaced evenly, alternating left and right: 1 (bottom left) a sunny forest with one giant tree that has a little round door; 2 a seaside cave in rocks with glowing crystals and torches; 3 a desert with a stepped pyramid; 4 a snowy mountain village with round snow houses and a snowman; 5 a brick factory with big gears and chimneys; 6 a tall domed magic tower; 7 a white temple floating on clouds; 8 (top) a dark castle on a rocky mountain, a little spooky but not scary. Around them: green hills, a river and a waterfall, a lake, small villages, a lighthouse on the coast, an oasis, a rainbow, clouds and birds. Keep a little empty space around each landmark. No text, no labels, no characters.
 ```
 

@@ -45,6 +45,28 @@
       ]
     },
     {
+      "set": "maimain",
+      "base": "maimain.png",
+      "blink": "maimain-blink.png",
+      "crop": [
+        363,
+        301,
+        1366,
+        1456
+      ]
+    },
+    {
+      "set": "fukuron",
+      "base": "fukuron.png",
+      "blink": "fukuron-blink.png",
+      "crop": [
+        400,
+        352,
+        1091,
+        1450
+      ]
+    },
+    {
       "set": "kumagon",
       "base": "kumagon.jpg",
       "blink": "kumagon-blink.jpg",

@@ -2,7 +2,7 @@
 
 import { describe, expect, it } from 'vitest'
 import { fixtureContent, fixtureContext } from '../../../tests/fixtures/content.ts'
-import { act, fresh, runOf } from '../../../tests/fixtures/play.ts'
+import { enter, fresh, runOf } from '../../../tests/fixtures/play.ts'
 import type { Save } from '../../data/saveSchema.ts'
 import { BALANCE } from '../../game/balance.ts'
 import { DEFAULT_DEVICE } from '../device/deviceSettings.ts'
@@ -23,7 +23,7 @@ function stateWith(save: Save, route: Route): AppState {
   return { ...loaded, players: [save], currentId: save.id, route }
 }
 
-const inBattle = act(fresh(), { type: 'startArea', areaId: 'forest', seed: 1 }, ctx)
+const inBattle = enter(fresh(), ctx, 1)
 
 describe('screenOf', () => {
   it('プレイヤーを選んでいなければ route（title・select・create）', () => {

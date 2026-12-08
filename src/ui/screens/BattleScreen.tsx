@@ -3,7 +3,6 @@
 
 import type { ReactNode } from 'react'
 import { toPlainText } from '../../data/furigana.ts'
-import { comboHint } from '../../game/damage.ts'
 import { type GenreId, type SpellId, STARS, type Stars } from '../../game/types.ts'
 import { BATTLE } from '../../text/battle.ts'
 import { say } from '../../text/entry.ts'
@@ -23,8 +22,8 @@ import { type PlayProps, sendGame } from './shared.ts'
 const STRONG_CUES: ReadonlySet<CueKind> = new Set([
   'weaknessHit',
   'special',
-  'super',
-  'opening',
+  'hinotamaHit',
+  'specialPrepared',
   'bossAppear',
 ])
 
@@ -38,9 +37,8 @@ function attackSummary(
   attack: NonNullable<NonNullable<BattleView['result']>['attack']>,
 ): SummaryPart[] {
   const parts: SummaryPart[] = []
-  if (attack.kind === 'super') parts.push({ text: say(BATTLE.super), tone: 'strong' })
-  if (attack.kind === 'special')
-    parts.push({ text: say(attack.opening ? BATTLE.opening : BATTLE.special), tone: 'strong' })
+  if (attack.kind === 'special') parts.push({ text: say(BATTLE.special), tone: 'strong' })
+  if (attack.kind === 'hinotama') parts.push({ text: say(BATTLE.hinotamaHit), tone: 'strong' })
   if (attack.weakness) parts.push({ text: say(BATTLE.weaknessHit), tone: 'weakness' })
   parts.push({ text: say(BATTLE.damage, { damage: attack.damage }), tone: 'plain' })
   return parts
@@ -50,6 +48,11 @@ const TONE_CLASS: Readonly<Record<SummaryPart['tone'], string>> = {
   strong: 'text-amber-600',
   weakness: 'text-rose-600',
   plain: '',
+}
+
+/** ひっさつ のゲージ（■ がたまった分。色だけにしない） */
+function gaugeText(gauge: number, max: number): string {
+  return '■'.repeat(Math.min(gauge, max)) + '□'.repeat(Math.max(0, max - gauge))
 }
 
 /** 進み具合（●○○○ → ボス）。● は倒したザコ */
@@ -93,8 +96,10 @@ export function BattleScreen(props: PlayProps) {
         : null
   // ザコに勝ったら、メッセージ欄に結果をまとめて出し、［次へ 進む］を待つ（D31・10.10）
   const win = phase === 'won' && !view.battle.isBoss && !playing ? outcomeView(save, ctx) : null
-  const cast = (spell: SpellId, via: 'shortcut' | 'menu') =>
-    guard(() => sendGame(dispatch, save, [{ type: 'castSpell', spell }], via))
+  const cast = (spell: SpellId) =>
+    guard(() => sendGame(dispatch, save, [{ type: 'castSpell', spell }], 'menu'))
+  const special = view.special
+  const charged = special.prepared === 'special'
 
   // 上の段の部品。高い画面ではヘッダーに、短い画面（`short:`。M6 の D6）では敵の舞台の中に置く
   const settingsButton = (
@@ -184,26 +189,15 @@ export function BattleScreen(props: PlayProps) {
 
       <ChoiceGrid {...props} view={view} highlight={highlight} />
 
-      <PlayerPanel
-        view={view}
-        hp={hp}
-        mp={mp}
-        cue={cue}
-        cueIndex={cueIndex}
-        mode={mode}
-        balance={ctx.balance}
-      />
+      <PlayerPanel view={view} hp={hp} mp={mp} cue={cue} cueIndex={cueIndex} mode={mode} />
 
       {/* 下：結果表示の間は［つぎへ］（呪文は唱えられない）。それ以外は いやし・じゅもん */}
       {phase === 'result' || phase === 'won' || phase === 'lost' ? (
         <div className="grid grid-cols-1">
           {phase === 'won' ? (
-            // ザコに勝ったら、結果のまとめを読んでから次の戦闘へ（D31・10.10）
-            <Button
-              onClick={guard(() =>
-                sendGame(dispatch, save, [{ type: 'next' }, { type: 'advance' }]),
-              )}
-            >
+            // ザコに勝ったら、結果のまとめを読んでから次へ（D31・10.10）。送るのは next だけで、
+            // フィールドで止まる理由がなければ reducer が続けて advance を当てる（M7 の D5）
+            <Button onClick={guard(() => sendGame(dispatch, save, [{ type: 'next' }]))}>
               <Ruby
                 text={say(nextIsBoss(save, ctx) ? OUTCOME.advanceBoss : OUTCOME.advance)}
                 mode={mode}
@@ -217,27 +211,19 @@ export function BattleScreen(props: PlayProps) {
         </div>
       ) : (
         <div className="grid grid-cols-2 gap-2">
-          {view.shortcut !== null ? (
-            <Button
-              variant="secondary"
-              disabled={!view.shortcut.castable}
-              glow={highlight === 'shortcut'}
-              onClick={cast('iyashi', 'shortcut')}
-              className="flex flex-col items-center justify-center py-1 leading-none short:py-0"
-            >
-              <span>
-                <Ruby text={say(SPELL_TEXT.iyashi.name)} mode={mode} />
-                <span className="ml-1 text-sm">MP{view.shortcut.mpCost}</span>
-              </span>
-              {view.shortcut.reason !== null ? (
-                <span className="text-xs font-normal">
-                  <Ruby text={say(view.shortcut.reason)} mode={mode} />
-                </span>
-              ) : null}
-            </Button>
-          ) : (
-            <span />
-          )}
+          {/* ひっさつ（R1〜R3）：ジャンル選択で満タンなら押せる。出題中も見えるが押せない */}
+          <Button
+            variant="secondary"
+            disabled={!special.canPrepare}
+            glow={special.canPrepare && !playing}
+            onClick={guard(() => sendGame(dispatch, save, [{ type: 'prepareSpecial' }]))}
+            className="flex flex-col items-center justify-center py-1 leading-none short:py-0"
+          >
+            <Ruby text={say(charged ? BATTLE.specialCharged : BATTLE.specialButton)} mode={mode} />
+            <span className="text-sm text-amber-600" aria-hidden="true">
+              {gaugeText(cue?.gauge ?? special.gauge, special.gaugeMax)}
+            </span>
+          </Button>
           <Button
             variant="secondary"
             glow={highlight === 'spells'}
@@ -254,31 +240,63 @@ export function BattleScreen(props: PlayProps) {
           onClose={guard(() => dispatch({ type: 'spellMenu', open: false, now: Date.now() }))}
           closeLabel={<Ruby text={say(COMMON.close)} mode={mode} />}
         >
-          {view.spells.map((s) => (
-            <Button
+          {view.spells.map((s, i) => (
+            <SpellRow
               key={s.spell}
-              variant="secondary"
-              disabled={!s.castable}
-              glow={hinted === s.spell}
-              onClick={cast(s.spell, 'menu')}
-              className="flex items-center justify-between"
+              heading={
+                view.spells[i - 1]?.group !== s.group ? (
+                  <Ruby
+                    text={say(s.group === 'support' ? BATTLE.spellsSupport : BATTLE.spellsAttack)}
+                    mode={mode}
+                  />
+                ) : null
+              }
             >
-              <span>
-                <Ruby text={say(SPELL_TEXT[s.spell].name)} mode={mode} />
-              </span>
-              <span className="text-right text-sm">
-                <Ruby text={say(BATTLE.mpCost, { mp: s.mpCost })} mode={mode} />
-                {s.reason !== null ? (
-                  <span className="block text-xs font-normal">
-                    <Ruby text={say(s.reason)} mode={mode} />
-                  </span>
-                ) : null}
-              </span>
-            </Button>
+              <Button
+                variant="secondary"
+                disabled={!s.castable}
+                glow={
+                  hinted === s.spell ||
+                  (s.spell === 'iyashi' && highlight === 'spells' && view.danger)
+                }
+                onClick={cast(s.spell)}
+                className="flex w-full items-center justify-between"
+              >
+                <span>
+                  <Ruby text={say(SPELL_TEXT[s.spell].name)} mode={mode} />
+                </span>
+                <span className="text-right text-sm">
+                  <Ruby text={say(BATTLE.mpCost, { mp: s.mpCost })} mode={mode} />
+                  {s.reason !== null ? (
+                    <span className="block text-xs font-normal">
+                      <Ruby text={say(s.reason)} mode={mode} />
+                    </span>
+                  ) : null}
+                </span>
+              </Button>
+            </SpellRow>
           ))}
         </Modal>
       ) : null}
     </main>
+  )
+}
+
+/** 呪文の一覧の1行。段（たすける／こうげき）の最初の行には見出しを添える */
+function SpellRow({
+  heading,
+  children,
+}: {
+  readonly heading: ReactNode
+  readonly children: ReactNode
+}) {
+  return (
+    <div className="flex flex-col gap-1">
+      {heading !== null ? (
+        <p className="text-ui text-sm font-bold text-stone-600">{heading}</p>
+      ) : null}
+      {children}
+    </div>
   )
 }
 
@@ -638,17 +656,16 @@ type PlayerPanelProps = {
   readonly cue: PlayProps['cue']
   readonly cueIndex: number
   readonly mode: PlayProps['mode']
-  readonly balance: PlayProps['ctx']['balance']
 }
 
-function PlayerPanel({ view, hp, mp, cue, cueIndex, mode, balance }: PlayerPanelProps) {
+function PlayerPanel({ view, hp, mp, cue, cueIndex, mode }: PlayerPanelProps) {
   const p = view.player
-  // 再生中は cue の値（コンボ・レベル・最大値）を出す。予告も cue のコンボから決める
+  // 再生中は cue の値（コンボ・ゲージ・レベル・最大値）を出す
   const combo = cue?.combo ?? view.combo
+  const gauge = cue?.gauge ?? view.special.gauge
   const level = cue?.level ?? p.level
   const maxHp = cue?.maxHp ?? p.maxHp
   const maxMp = cue?.maxMp ?? p.maxMp
-  const hint = cue === null ? view.comboHint : comboHint(cue.combo, false, balance)
   return (
     <section className="panel relative flex flex-col gap-1 rounded-2xl px-3 py-1 short:gap-0.5 short:py-0.5">
       {(cue?.effect === 'playerHit' || cue?.effect === 'heal') && cue.amount !== null ? (
@@ -660,22 +677,19 @@ function PlayerPanel({ view, hp, mp, cue, cueIndex, mode, balance }: PlayerPanel
           {cue.amount}
         </span>
       ) : null}
-      {/* 短い画面では1段目を折り返さない。長い名前は省略して、コンボと予告（11.1）を残す */}
+      {/* 短い画面では1段目を折り返さない。長い名前は省略して、コンボとゲージを残す */}
       <div className="flex items-baseline justify-between gap-1 text-sm font-bold short:whitespace-nowrap">
         <span className="min-w-0 short:truncate">
           {p.name} <Ruby text={say(COMMON.level, { level })} mode={mode} />
         </span>
         <span className="text-ui short:shrink-0">
           <Ruby text={say(BATTLE.combo, { n: combo })} mode={mode} />
-          {hint.nextSpecial ? (
-            <span className="ml-1 text-amber-600">
-              <Ruby text={say(BATTLE.comboHintSpecial)} mode={mode} />
+          <span className="ml-2 text-amber-600">
+            <Ruby text={say(BATTLE.gauge)} mode={mode} />{' '}
+            <span role="img" aria-label={`${gauge}/${view.special.gaugeMax}`}>
+              {gaugeText(gauge, view.special.gaugeMax)}
             </span>
-          ) : hint.toSuper !== null ? (
-            <span className="ml-1 text-amber-600">
-              <Ruby text={say(BATTLE.comboHintSuper, { n: hint.toSuper })} mode={mode} />
-            </span>
-          ) : null}
+          </span>
         </span>
       </div>
       {/* 短い画面では HP と MP を横に並べて1段にする（M6 の D6。HP の方を広く） */}

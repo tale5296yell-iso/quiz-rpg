@@ -8,6 +8,7 @@ import {
   answerWrong,
   battleOf,
   choose,
+  enter as enterArea,
   fresh,
   runOf,
 } from '../../../tests/fixtures/play.ts'
@@ -20,7 +21,7 @@ import { battleView, UI_TIP, visibleTipIds } from './battleView.ts'
 const ctx = fixtureContext('full')
 
 function enter(save: Save = fresh()): Save {
-  return act(save, { type: 'startArea', areaId: 'forest', seed: 3 }, ctx)
+  return enterArea(save, ctx, 3)
 }
 
 function withRun(save: Save, patch: Partial<NonNullable<Save['run']>>): Save {
@@ -118,7 +119,7 @@ describe('吹き出しの優先順位', () => {
     const v = view(danger)
     expect(v.danger).toBe(true)
     expect(v.bubble?.id).toBe('danger')
-    expect(v.highlight).toBe('shortcut')
+    expect(v.highlight).toBe('spells')
   })
 
   it('MP が足りないときの危険時の案内は、いやしを勧めない', () => {
@@ -163,8 +164,8 @@ describe('呪文のボタン', () => {
   it('習得した呪文だけを並べ、押せない理由を具体的に出す', () => {
     const v = view(enter())
     expect(v.spells.map((s) => s.spell)).toEqual(['iyashi'])
-    expect(v.shortcut?.castable).toBe(false)
-    expect(v.shortcut?.reason).toBe(BATTLE.reasonHpFull)
+    expect(v.spells[0]?.castable).toBe(false)
+    expect(v.spells[0]?.reason).toBe(BATTLE.reasonHpFull)
   })
 
   it('ふたつけしは、ジャンル選択中は「もんだいが でたら つかえる」', () => {
@@ -181,7 +182,7 @@ describe('呪文のボタン', () => {
 describe('ジャンルと選択肢', () => {
   it('判明している弱点のジャンルに印を付ける。★の先出しなら★を持つ', () => {
     const preview = createGameContext(ctx.content, { ...BALANCE, starPreview: true })
-    const save = act(fresh(), { type: 'startArea', areaId: 'forest', seed: 3 }, preview)
+    const save = enterArea(fresh(), preview, 3)
     const known: Save = {
       ...save,
       bestiary: {

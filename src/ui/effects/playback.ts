@@ -9,12 +9,13 @@ const CUE_MS: Readonly<Record<CueKind, number>> = {
   appear: 900,
   bossAppear: 1500,
   themeHint: 1600,
-  openingReady: 1600,
   correct: 600,
   wrong: 700,
   special: 700,
-  super: 900,
-  opening: 700,
+  hinotamaHit: 700,
+  specialPrepared: 900,
+  hinotamaCast: 900,
+  preparedLost: 800,
   attack: 800,
   weaknessHit: 900,
   weaknessRevealed: 1100,
@@ -32,16 +33,14 @@ const CUE_MS: Readonly<Record<CueKind, number>> = {
 const MIN_MS: Readonly<Partial<Record<CueKind, number>>> = {
   weaknessHit: 600,
   special: 500,
-  super: 600,
-  opening: 500,
+  hinotamaHit: 500,
   bossAppear: 600,
 }
 
 /** 読ませる cue。prefers-reduced-motion でも長さを縮めない（縮めるのは動きだけ。M3 の T8） */
 const READING: ReadonlySet<CueKind> = new Set<CueKind>([
   'themeHint',
-  'openingReady',
-  // ボスの前の「ため」（戦闘の間の画面の代わり。T3）
+  // ボスの登場の「ため」（T3）
   'bossAppear',
 ])
 

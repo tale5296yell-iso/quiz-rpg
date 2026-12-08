@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { fixtureContent, fixtureContext } from '../../tests/fixtures/content.ts'
 import { deepFreeze } from '../../tests/fixtures/deepFreeze.ts'
-import { act, choose, runOf, toBossGate, veteran } from '../../tests/fixtures/play.ts'
+import { choose, enter, runOf, toBossGate, veteran } from '../../tests/fixtures/play.ts'
 import type { Save } from '../data/saveSchema.ts'
 import type { Area, Content } from '../data/schema.ts'
 import { BALANCE } from './balance.ts'
@@ -13,7 +13,7 @@ const content = fixtureContent('full')
 
 /** 森の中で、1体目のザコと戦っている途中（出題中）のプレイヤー */
 function inBattle(): Save {
-  const started = act(veteran(30), { type: 'startArea', areaId: 'forest', seed: 7 }, ctx)
+  const started = enter(veteran(30), ctx, 7)
   return choose(started, ctx)
 }
 
@@ -148,5 +148,56 @@ describe('repairSave：切り詰め', () => {
     const lower = { ...BALANCE, player: { ...BALANCE.player, baseHp: 1, baseMp: 0 } }
     expect(() => repairSave(save, createGameContext(content, lower))).not.toThrow()
     expect(() => repairSave(save, withoutMonster(forest().bossId))).not.toThrow()
+  })
+})
+
+describe('repairSave：ゲージと ため（M7 の D7）', () => {
+  it('ゲージを gaugeMax に切り詰める', () => {
+    const save = inBattle()
+    const over: Save = { ...save, run: { ...runOf(save), gauge: 9 } }
+    const result = repairSave(over, ctx)
+    expect(result.repairs).toEqual(['gaugeClamped'])
+    expect(result.save.run?.gauge).toBe(BALANCE.special.gaugeMax)
+  })
+
+  it('ひのたま を覚えていないのに ため ていたら捨てる（MP は戻さない）', () => {
+    const save = inBattle()
+    const run = runOf(save)
+    if (run.battle === null) throw new Error('戦闘中ではありません')
+    const prepared: Save = {
+      ...save,
+      run: { ...run, battle: { ...run.battle, prepared: 'hinotama' } },
+    }
+    const result = repairSave(prepared, ctx)
+    expect(result.repairs).toEqual(['preparedDropped'])
+    expect(result.save.run?.battle?.prepared).toBeNull()
+    expect(result.save.run?.mp).toBe(run.mp)
+  })
+
+  it('ゲージが足りないのに ひっさつ を ため ていたら捨てる（gaugeMax を上げた場合）', () => {
+    const save = inBattle()
+    const run = runOf(save)
+    if (run.battle === null) throw new Error('戦闘中ではありません')
+    const prepared: Save = {
+      ...save,
+      run: { ...run, gauge: 3, battle: { ...run.battle, prepared: 'special' } },
+    }
+    expect(repairSave(prepared, ctx).repairs).toEqual([])
+    const longer = fixtureContext('full', {
+      ...BALANCE,
+      special: { ...BALANCE.special, gaugeMax: 4 },
+    })
+    expect(repairSave(prepared, longer).repairs).toEqual(['preparedDropped'])
+  })
+
+  it('ジャンル選択・出題中以外で ため があれば捨てる', () => {
+    const save = inBattle()
+    const run = runOf(save)
+    if (run.battle === null) throw new Error('戦闘中ではありません')
+    const odd: Save = {
+      ...save,
+      run: { ...run, gauge: 3, battle: { ...run.battle, phase: 'result', prepared: 'special' } },
+    }
+    expect(repairSave(odd, ctx).repairs).toEqual(['preparedDropped'])
   })
 })

@@ -1,4 +1,4 @@
-// 呪文を唱えられるかどうかと、効果の量（design.md 4.8、M2 の 2.7）。
+// 呪文を唱えられるかどうか、ひっさつ を ためられるかどうか、効果の量（design.md 4.5・4.8、M2 の 2.7、M7 の D4）。
 // 呪文を唱えてもターンは消費しない（敵は攻撃しない）。効果がない場面では唱えられない。
 // 状態の書き換え（MP を減らす、図鑑に記録するなど）は run.ts の step が行う。
 
@@ -32,19 +32,25 @@ export function remainingWrongChoices(save: Save): string[] {
   )
 }
 
-/** その呪文を、今この場面で唱えられるか */
+/**
+ * その呪文を、今この場面で唱えられるか。
+ * フィールド（run.battle が null）では いやし だけ。ひのたま は ジャンル選択のときだけで、ため の枠が空いているとき（R1・R2）
+ */
 export function canCast(save: Save, spell: SpellId, ctx: GameContext): boolean {
   const run = save.run
-  const battle = run?.battle
-  if (run === null || battle === null || battle === undefined) return false
+  if (run === null) return false
   const { level, maxHp } = playerLevel(save.progress.exp, ctx.balance)
   if (!learnedSpells(level, ctx.balance).includes(spell)) return false
   if (run.mp < ctx.balance.spells[spell].mpCost) return false
+  const battle = run.battle
+  if (battle === null) return spell === 'iyashi' && run.hp < maxHp
   const inSelect = battle.phase === 'selectGenre'
   const inQuestion = battle.phase === 'question'
   switch (spell) {
     case 'iyashi':
       return (inSelect || inQuestion) && run.hp < maxHp
+    case 'hinotama':
+      return inSelect && battle.prepared === null
     case 'miyaburu':
       return (inSelect || inQuestion) && !isWeaknessKnown(save, battle.monsterId)
     case 'futatsukeshi':
@@ -61,7 +67,21 @@ export function canCast(save: Save, spell: SpellId, ctx: GameContext): boolean {
   }
 }
 
-/** 呪文ごとの「習得しているか・唱えられるか」（画面のボタンと、いやしのショートカットに使う） */
+/**
+ * ひっさつ を ためられるか（ジャンル選択のときだけ、ゲージが満タンで、ため の枠が空いているとき。R1〜R3）
+ */
+export function canPrepareSpecial(save: Save, ctx: GameContext): boolean {
+  const run = save.run
+  const battle = run?.battle
+  if (run === null || battle === null || battle === undefined) return false
+  return (
+    battle.phase === 'selectGenre' &&
+    battle.prepared === null &&
+    run.gauge >= ctx.balance.special.gaugeMax
+  )
+}
+
+/** 呪文ごとの「習得しているか・唱えられるか」（画面のボタンに使う） */
 export function spellAvailability(save: Save, ctx: GameContext): Record<SpellId, SpellStatus> {
   const { level } = playerLevel(save.progress.exp, ctx.balance)
   const learned = learnedSpells(level, ctx.balance)
@@ -73,6 +93,7 @@ export function spellAvailability(save: Save, ctx: GameContext): Record<SpellId,
     iyashi: entry('iyashi'),
     miyaburu: entry('miyaburu'),
     futatsukeshi: entry('futatsukeshi'),
+    hinotama: entry('hinotama'),
     yobinaoshi: entry('yobinaoshi'),
     mamorinotate: entry('mamorinotate'),
   }

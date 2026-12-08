@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { fixtureContext } from '../../tests/fixtures/content.ts'
-import { act, answerWrong, choose, fightUntilEnd, veteran } from '../../tests/fixtures/play.ts'
+import { answerWrong, choose, enter, fightUntilEnd, veteran } from '../../tests/fixtures/play.ts'
 import type { Save } from '../data/saveSchema.ts'
 import {
   exportSave,
@@ -14,7 +14,7 @@ const ctx = fixtureContext('full')
 const meta = { exportedAt: 1_765_000_000_000, dateLabel: '20261208' }
 
 function started(): Save {
-  return act(veteran(30), { type: 'startArea', areaId: 'forest', seed: 11 }, ctx)
+  return enter(veteran(30), ctx, 11)
 }
 
 /** 3つの場面：戦闘の途中（出題中）・決着の結果表示（勝って won）・戦闘の外（マップ） */
@@ -67,7 +67,7 @@ describe('読み込みのエラー', () => {
 
   it('新しすぎる版は newer、決まりに合わない保存データは failed', () => {
     const save = veteran(0)
-    const newer = { app: 'shitteru-quest', kind: 'save', save: { ...save, schemaVersion: 2 } }
+    const newer = { app: 'shitteru-quest', kind: 'save', save: { ...save, schemaVersion: 3 } }
     expect(parseImportText(JSON.stringify(newer), ctx)).toEqual({ ok: false, reason: 'newer' })
     const badName = { ...save, profile: { ...save.profile, name: '{a|あ}' } }
     expect(parseImportText(exportSave(badName, meta).text, ctx)).toEqual({

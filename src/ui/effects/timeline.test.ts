@@ -8,6 +8,7 @@ import {
   answerWrong,
   battleOf,
   choose,
+  enter as enterArea,
   fresh,
 } from '../../../tests/fixtures/play.ts'
 import type { Save } from '../../data/saveSchema.ts'
@@ -16,7 +17,7 @@ import { buildTimeline } from './timeline.ts'
 const ctx = fixtureContext('full')
 
 function enter(save: Save = fresh()): Save {
-  return act(save, { type: 'startArea', areaId: 'forest', seed: 3 }, ctx)
+  return enterArea(save, ctx, 3)
 }
 
 describe('buildTimeline', () => {

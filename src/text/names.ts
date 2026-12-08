@@ -65,6 +65,13 @@ export const SPELL_TEXT: Readonly<
     name: t('half', 'ふたつけし'),
     learned: t('note', '{間違|まちが}いの {答|こた}えを 2つ {消|け}す {呪文|じゅもん} だよ'),
   },
+  hinotama: {
+    name: t('half', 'ひのたま'),
+    learned: t(
+      'note',
+      '{次|つぎ}の {正解|せいかい}の {攻撃|こうげき}を {強|つよ}く する {呪文|じゅもん}。ジャンルを {選|えら}ぶ ときに {使|つか}う',
+    ),
+  },
   yobinaoshi: {
     name: t('half', 'よびなおし'),
     learned: t('note', 'ジャンルを {選|えら}び{直|なお}せる {呪文|じゅもん} だよ'),

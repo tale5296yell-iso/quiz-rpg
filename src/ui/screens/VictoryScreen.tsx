@@ -1,16 +1,18 @@
 // 勝利の画面と「戦闘の間」（design.md 6.1、M3 の D2）。
 // ザコに勝ったときは、ふだんは戦闘画面のまま自動で次へ進む（D31）。この画面に来るのは、呪文を覚えたときだけ：
-// 呪文の説明をいちばん上に大きく出し、［次へ 進む］（next と advance）でタップを待つ。ここに出口は置かない
-// （1タップで次の戦闘に入り、撤退はそこで設定から。T4・D32）。
-// 戦闘の間から再開したとき（battle が null）は、進み具合と［次へ 進む］［設定］を出す（撤退は設定から確かめつき。M4 の D9）。
+// 呪文の説明をいちばん上に大きく出し、［次へ］（next）でタップを待つ。next の後はフィールドで止まる（M7 の D5）。
+// フィールド（battle が null。v0.1 の「戦闘の間」）では、進み具合と、いやし・［すすむ］（advance）・［設定］を出す
+// （撤退は設定から確かめつき。M4 の D9）。見た目は M10 で作り直す。
 // ボスに勝ったら、エリアクリアの結果（記録・しんきろく・図鑑の1行）と［つぎへ］。
 
 import type { Save } from '../../data/saveSchema.ts'
 import type { GameContext } from '../../game/context.ts'
 import type { ActionBody } from '../../game/run.ts'
 import { playerStatus } from '../../game/save.ts'
+import { canCast } from '../../game/spells.ts'
+import { BATTLE } from '../../text/battle.ts'
 import { say } from '../../text/entry.ts'
-import { GENRE_TEXT } from '../../text/names.ts'
+import { GENRE_TEXT, SPELL_TEXT } from '../../text/names.ts'
 import { COMMON, OUTCOME } from '../../text/screens.ts'
 import { Button } from '../components/Button.tsx'
 import { LearnedSpells, OutcomeList } from '../components/OutcomeList.tsx'
@@ -92,8 +94,10 @@ function MonsterNote({
 export function VictoryScreen({ save, ctx, dispatch, guard }: PlayProps) {
   const mode = save.profile.display
   const view = outcomeView(save, ctx)
-  // 戦闘の間（battle が null）なら next を送らない
-  const prefix: readonly ActionBody[] = view === null ? [] : [{ type: 'next' }]
+  // フィールド（battle が null）なら advance、勝利の画面なら next だけ（フィールドで止まる。M7 の D5）
+  const proceed: readonly ActionBody[] = view === null ? [{ type: 'advance' }] : [{ type: 'next' }]
+  const status = playerStatus(save, ctx.balance)
+  const iyashi = view === null && status.spells.includes('iyashi')
 
   if (view?.isBoss) {
     const cleared = view.cleared
@@ -160,7 +164,21 @@ export function VictoryScreen({ save, ctx, dispatch, guard }: PlayProps) {
         </>
       ) : null}
       <Progress save={save} ctx={ctx} />
-      <Button onClick={guard(() => sendGame(dispatch, save, [...prefix, { type: 'advance' }]))}>
+      {iyashi ? (
+        // フィールドで いやし（HP が減っているときだけ押せる。M7 の D4）
+        <Button
+          variant="secondary"
+          disabled={!canCast(save, 'iyashi', ctx)}
+          glow={canCast(save, 'iyashi', ctx)}
+          onClick={guard(() =>
+            sendGame(dispatch, save, [{ type: 'castSpell', spell: 'iyashi' }], 'menu'),
+          )}
+        >
+          <Ruby text={say(SPELL_TEXT.iyashi.name)} mode={mode} />{' '}
+          <Ruby text={say(BATTLE.mpCost, { mp: ctx.balance.spells.iyashi.mpCost })} mode={mode} />
+        </Button>
+      ) : null}
+      <Button onClick={guard(() => sendGame(dispatch, save, proceed))}>
         <Ruby
           text={say(nextIsBoss(save, ctx) ? OUTCOME.advanceBoss : OUTCOME.advance)}
           mode={mode}

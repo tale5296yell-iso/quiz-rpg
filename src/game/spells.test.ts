@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import { fixtureContext } from '../../tests/fixtures/content.ts'
-import { act, battleOf, choose, runOf, veteran } from '../../tests/fixtures/play.ts'
+import { act, battleOf, choose, enter, runOf, veteran } from '../../tests/fixtures/play.ts'
 import type { Save } from '../data/saveSchema.ts'
 import { BALANCE } from './balance.ts'
 import { canCast, healAmount, spellAvailability } from './spells.ts'
 
 const ctx = fixtureContext('full')
-const start = (save: Save) => act(save, { type: 'startArea', areaId: 'forest', seed: 1 }, ctx)
+const start = (save: Save) => enter(save, ctx, 1)
 
 describe('healAmount（最大HP の50%、切り上げ）', () => {
   it('Lv1 は5、Lv2（13）は7', () => {

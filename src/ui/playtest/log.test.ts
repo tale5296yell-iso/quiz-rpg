@@ -149,23 +149,23 @@ describe('プレイテストの記録', () => {
     )
   })
 
-  it('呪文：ショートカットかメニューか、危険時の案内が出ていたか', () => {
+  it('呪文：唱えた場面と、危険時の案内が出ていたか', () => {
     let s = start()
     s = game(s, [{ type: 'chooseGenre', genre: 'ikimono' }])
     const hurt = appReducer(s, {
       type: 'debug',
       apply: (save) => ({ ...save, run: save.run === null ? null : { ...save.run, hp: 1 } }),
     })
-    s = game(hurt, [{ type: 'castSpell', spell: 'iyashi' }], 'shortcut')
+    s = game(hurt, [{ type: 'castSpell', spell: 'iyashi' }], 'menu')
     expect(entries(s, 'spell')[0]).toMatchObject({
       spell: 'iyashi',
-      via: 'shortcut',
+      via: 'menu',
       danger: true,
       phase: 'question',
       battle: 'tutorial',
     })
     expect(summarizeLog(playerLog(s), () => 'T')).toContain(
-      'いやし：1回（ショートカット 1・メニュー 0）、危険時に唱えた 1回',
+      'いやし：1回（フィールド 0）、危険時に唱えた 1回',
     )
   })
 

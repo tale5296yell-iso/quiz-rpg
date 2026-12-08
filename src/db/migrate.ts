@@ -1,17 +1,68 @@
 // 保存データの移行（design.md 8.9、M4 の 2.3）。純粋関数。
-// schemaVersion を見て、1段ずつ新しい形に変える。公開（M6）より前は形を自由に変えてよいので、表は空のまま。
-// 公開後に形を変えるときは、CURRENT_SCHEMA_VERSION を上げ、MIGRATIONS[旧版] に「旧版 → 旧版+1」の関数を足し、テストを加える。
-// 移行の関数は unknown を受け取って unknown を返す（結果は、この後で Zod が検証する）。
+// schemaVersion を見て、1段ずつ新しい形に変える。
+// 形を変えるときは、CURRENT_SCHEMA_VERSION を上げ、MIGRATIONS[旧版] に「旧版 → 旧版+1」の関数を足し、テストを加える。
+// 移行の関数は unknown を受け取って unknown を返す（結果は、この後で Zod が検証する）。入力は書き換えない。
+// v2（M7）は M12 の公開まで確定しない。それまでに v2 の形を変えるときは、版を上げずに MIGRATIONS[1] とテストを直す（M7 の D7）。
 
 /** 今のアプリが書く保存データの版（saveSchema.ts の schemaVersion と同じ） */
-export const CURRENT_SCHEMA_VERSION = 1
+export const CURRENT_SCHEMA_VERSION = 2
 
 export type Migration = (raw: unknown) => unknown
 
 /** MIGRATIONS[from]：from 版を from+1 版に変える */
 export type MigrationTable = Readonly<Record<number, Migration>>
 
-export const MIGRATIONS: MigrationTable = {}
+type Json = Record<string, unknown>
+
+function isObject(value: unknown): value is Json {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
+}
+
+/** オブジェクトから、指定したキーを除いた写し */
+function omit(value: Json, keys: readonly string[]): Json {
+  return Object.fromEntries(Object.entries(value).filter(([key]) => !keys.includes(key)))
+}
+
+/**
+ * v1 のイベントを v2 の形にする（M7 の D7 の表）。
+ * battleStart の openingSpecial と、playerAttack の opening を削る。超必殺技（super）は ひっさつ（special）に
+ */
+export function migrateEventV1(event: unknown): unknown {
+  if (!isObject(event)) return event
+  if (event.type === 'battleStart') return omit(event, ['openingSpecial'])
+  if (event.type === 'playerAttack') {
+    const rest = omit(event, ['opening'])
+    return rest.kind === 'super' ? { ...rest, kind: 'special' } : rest
+  }
+  return event
+}
+
+/**
+ * v1 → v2（M7：ひっさつ を自分で放つ形、ひのたま、フィールド）。
+ * run に gauge: 0、battle の openingSpecialPending を prepared: null に。新しい状態の初期値は BALANCE を読まない。
+ * 先制必殺技が残っていたボス戦は、権利がなくなる（許容する）
+ */
+function migrateV1toV2(raw: unknown): unknown {
+  if (!isObject(raw)) return raw
+  const run = raw.run
+  const nextRun = isObject(run)
+    ? {
+        ...run,
+        gauge: 0,
+        battle: isObject(run.battle)
+          ? { ...omit(run.battle, ['openingSpecialPending']), prepared: null }
+          : run.battle,
+      }
+    : run
+  return {
+    ...raw,
+    schemaVersion: 2,
+    run: nextRun,
+    events: Array.isArray(raw.events) ? raw.events.map(migrateEventV1) : raw.events,
+  }
+}
+
+export const MIGRATIONS: MigrationTable = { 1: migrateV1toV2 }
 
 export type MigrateFailure = 'notObject' | 'noVersion' | 'newerVersion' | 'noMigration' | 'invalid'
 

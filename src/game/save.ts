@@ -22,7 +22,7 @@ export type NewSaveParams = {
 export function newSave(params: NewSaveParams): Save {
   return {
     id: params.id,
-    schemaVersion: 1,
+    schemaVersion: 2,
     updatedAt: params.now,
     profile: {
       name: params.name,
@@ -145,7 +145,12 @@ export function bestiarySummary(save: Save, content: Content): BestiarySummary {
  * 勝利の後の画面で止まるかを決める。events を読むのはここだけにする（M4 では events も保存する）。
  */
 export function spellsLearnedOnWin(save: Save): SpellId[] {
-  return save.events.flatMap((e) => (e.type === 'spellLearned' ? [e.spell] : []))
+  return spellsLearnedIn(save.events)
+}
+
+/** イベントの中の「覚えた呪文」（勝利・ボスへの敗北の経験値で覚えたもの） */
+export function spellsLearnedIn(events: Save['events']): SpellId[] {
+  return events.flatMap((e) => (e.type === 'spellLearned' ? [e.spell] : []))
 }
 
 /** 敵の弱点が判明しているか（判明していれば、戦闘画面に最初から表示する） */
@@ -155,7 +160,7 @@ export function isWeaknessKnown(save: Save, monsterId: string): boolean {
 
 /**
  * HP が危ないか（design.md 4.13：HP が敵の攻撃力以下）。ジャンル選択と出題中だけ。
- * 危険時の案内（HP バーの点滅、いやしのショートカットを光らせる）に使う。
+ * 危険時の案内（HP バーの点滅、［じゅもん］を光らせる）に使う。
  */
 export function isHpDanger(save: Save, ctx: GameContext): boolean {
   const run = save.run

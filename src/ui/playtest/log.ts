@@ -29,9 +29,11 @@ import { visibleTipIds } from '../view/battleView.ts'
 
 /**
  * 記録の形の版（2：撤退・結果表示を読んだ秒数を加え、「じつは…」をなくした。M3 の D33。
- * 3：記録を始めたときの難易度・表示モードを加えた。M6 の D11。家族が遊んでいる間（M6 の段階 C）は上げない）
+ * 3：記録を始めたときの難易度・表示モードを加えた。M6 の D11。
+ * 4：いやしのショートカットをなくし、フィールドで唱えた呪文と、ひっさつ を ためた記録を加えた。M7 の D9。
+ * 家族の正式なプレイテストは M6 で終えたので上げた。公開は M12）
  */
-export const LOG_VERSION = 3
+export const LOG_VERSION = 4
 
 /** 回答に時間がかかったとみなす秒数（集計の一覧に出す） */
 export const SLOW_ANSWER_SECONDS = 20
@@ -49,7 +51,8 @@ export type LogEntry = Base &
         readonly spell: SpellId
         readonly via: Via
         readonly battle: BattleKind
-        readonly phase: 'selectGenre' | 'question'
+        /** field はフィールド（戦闘の外。いやし だけ） */
+        readonly phase: 'selectGenre' | 'question' | 'field'
         readonly hp: number
         readonly maxHp: number
         readonly mp: number
@@ -57,6 +60,8 @@ export type LogEntry = Base &
         readonly danger: boolean
       }
     | { readonly type: 'opportunity'; readonly spell: 'miyaburu' | 'futatsukeshi' }
+    /** ひっさつ を ためた */
+    | { readonly type: 'special'; readonly battle: BattleKind }
     | { readonly type: 'danger'; readonly mpEnough: boolean }
     | { readonly type: 'tip'; readonly tip: string }
     | {
@@ -202,11 +207,17 @@ function entriesFor(
             if (prev.route === 'afterClear')
               out.push({ ...base, type: 'afterClear', choice: 'again' })
             break
-          case 'castSpell':
-            if (
-              prevBattle !== null &&
-              (prevBattle.phase === 'selectGenre' || prevBattle.phase === 'question')
-            ) {
+          case 'prepareSpecial':
+            out.push({ ...base, type: 'special', battle: battleKind(before) })
+            break
+          case 'castSpell': {
+            const phase =
+              prevBattle === null
+                ? 'field'
+                : prevBattle.phase === 'selectGenre' || prevBattle.phase === 'question'
+                  ? prevBattle.phase
+                  : null
+            if (before.run !== null && phase !== null) {
               const status = playerStatus(before, ctx.balance)
               out.push({
                 ...base,
@@ -214,7 +225,7 @@ function entriesFor(
                 spell: body.spell,
                 via: action.via,
                 battle: battleKind(before),
-                phase: prevBattle.phase,
+                phase,
                 hp: before.run?.hp ?? 0,
                 maxHp: status.maxHp,
                 mp: before.run?.mp ?? 0,
@@ -222,6 +233,7 @@ function entriesFor(
               })
             }
             break
+          }
           case 'chooseGenre':
             if (prevBattle !== null) {
               const monster = ctx.index.monsterById.get(prevBattle.monsterId)
@@ -474,6 +486,7 @@ const SPELL_NAMES: Readonly<Record<SpellId, string>> = {
   miyaburu: 'みやぶる',
   futatsukeshi: 'ふたつけし',
   yobinaoshi: 'よびなおし',
+  hinotama: 'ひのたま',
   mamorinotate: 'まもりのたて',
 }
 
@@ -613,7 +626,7 @@ export function summarizeLog(player: PlayerLog, formatTime: (at: number) => stri
   const iyashi = spells.filter((s) => s.spell === 'iyashi')
   lines.push('**呪文**')
   lines.push(
-    `- いやし：${iyashi.length}回（ショートカット ${iyashi.filter((s) => s.via === 'shortcut').length}・メニュー ${iyashi.filter((s) => s.via === 'menu').length}）、` +
+    `- いやし：${iyashi.length}回（フィールド ${iyashi.filter((s) => s.phase === 'field').length}）、` +
       `危険時に唱えた ${iyashi.filter((s) => s.danger).length}回、HP 満タンの半分より上で唱えた ${iyashi.filter((s) => s.hp * 2 > s.maxHp).length}回`,
   )
   for (const spell of ['miyaburu', 'futatsukeshi'] as const) {
@@ -621,6 +634,8 @@ export function summarizeLog(player: PlayerLog, formatTime: (at: number) => stri
       `- ${SPELL_NAMES[spell]}：${spells.filter((s) => s.spell === spell).length}回 / 機会 ${opp.filter((o) => o.spell === spell).length}`,
     )
   }
+  lines.push(`- ${SPELL_NAMES.hinotama}：${spells.filter((s) => s.spell === 'hinotama').length}回`)
+  lines.push(`- ひっさつを ためた：${pick(e, 'special').length}回`)
   lines.push(`- じゅもんメニューを開いて、唱えずに閉じた：${pick(e, 'spellMenuClosed').length}回`)
   lines.push(
     `- 危険時の案内：${dangers.length}ターン（MP が足りた ${dangers.filter((d) => d.mpEnough).length}）、` +

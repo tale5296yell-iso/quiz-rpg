@@ -3,7 +3,7 @@
 import { IDBFactory, IDBKeyRange } from 'fake-indexeddb'
 import { describe, expect, it, vi } from 'vitest'
 import { fixtureContext } from '../../tests/fixtures/content.ts'
-import { act, choose, veteran } from '../../tests/fixtures/play.ts'
+import { choose, enter, veteran } from '../../tests/fixtures/play.ts'
 import type { Save } from '../data/saveSchema.ts'
 import { createSaveDb } from './db.ts'
 import { decodeSave, rawSaveId } from './decode.ts'
@@ -26,7 +26,7 @@ function withId(save: Save, id: string, now = 0): Save {
 }
 
 function inBattle(id: string): Save {
-  const started = act(veteran(30), { type: 'startArea', areaId: 'forest', seed: 5 }, ctx)
+  const started = enter(veteran(30), ctx, 5)
   return withId(choose(started, ctx), id)
 }
 

@@ -2,7 +2,7 @@
 
 import { describe, expect, it } from 'vitest'
 import { fixtureContext } from '../../tests/fixtures/content.ts'
-import { act, fresh, runOf } from '../../tests/fixtures/play.ts'
+import { act, enter, fresh, runOf } from '../../tests/fixtures/play.ts'
 import { addExp, setEnemyHp, setPlayerHp, skipToBoss } from './debugOps.ts'
 import { NO_DEV_PARAMS, parseDevParams } from './devParams.ts'
 
@@ -28,7 +28,7 @@ describe('parseDevParams', () => {
 
 describe('debugOps', () => {
   const ctx = fixtureContext('full')
-  const save = act(fresh(), { type: 'startArea', areaId: 'forest', seed: 1 }, ctx)
+  const save = enter(fresh(), ctx, 1)
 
   it('HP・敵の HP・経験値を書き換える', () => {
     expect(runOf(setPlayerHp(save, 1)).hp).toBe(1)

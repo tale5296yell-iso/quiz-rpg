@@ -2,7 +2,7 @@
 
 import { describe, expect, it } from 'vitest'
 import { fixtureContext } from '../../tests/fixtures/content.ts'
-import { act, choose, veteran } from '../../tests/fixtures/play.ts'
+import { choose, enter, veteran } from '../../tests/fixtures/play.ts'
 import type { Save } from '../data/saveSchema.ts'
 import { loadSaves } from './loadSaves.ts'
 import { createMemoryStore, type SaveStore } from './saveStore.ts'
@@ -35,10 +35,7 @@ describe('loadSaves', () => {
   })
 
   it('修復で run を捨てたプレイヤーを数える', async () => {
-    const save = choose(
-      act(player('a', 1), { type: 'startArea', areaId: 'forest', seed: 1 }, ctx),
-      ctx,
-    )
+    const save = choose(enter(player('a', 1), ctx, 1), ctx)
     const run = save.run
     if (run === null) throw new Error('run がありません')
     const broken = { ...save, run: { ...run, areaId: 'nowhere' } }

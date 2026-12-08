@@ -27,11 +27,7 @@ function saveOf(state: AppState): Save {
 }
 
 /** ゲームの行動（画面が見ている eventSeq で）。演出は最後まで再生したことにする */
-function game(
-  state: AppState,
-  bodies: ActionBody[],
-  via: 'button' | 'shortcut' | 'menu' = 'button',
-): AppState {
+function game(state: AppState, bodies: ActionBody[], via: 'button' | 'menu' = 'button'): AppState {
   clock += 1000
   const next = dispatch(state, {
     type: 'game',
@@ -130,20 +126,28 @@ describe('appReducer：通しの流れ', () => {
     expect(screen(s)).toBe('battle')
     expect(saveOf(s).tutorial.firstBattleDone).toBe(true)
 
-    // 残りのザコ（つぎへ すすむ = next と advance。D2）
+    // 残りのザコ（つぎへ = next。止まる理由がなければ、そのまま次の戦闘。止まったらフィールドで［すすむ］。M7 の D5）
     while (saveOf(s).run?.defeatedCount !== 4) {
-      s = game(s, [{ type: 'next' }, { type: 'advance' }])
+      s = game(s, [{ type: 'next' }])
+      if (saveOf(s).run?.battle === null) {
+        expect(screen(s)).toBe('interlude')
+        s = game(s, [{ type: 'advance' }])
+      }
       expect(screen(s)).toBe('battle')
       s = fight(s, true)
     }
-    // ボスへ
-    s = game(s, [{ type: 'next' }, { type: 'advance' }])
+    // ボスの手前のフィールドで止まり、［いどむ］でボスへ
+    s = game(s, [{ type: 'next' }])
+    expect(screen(s)).toBe('interlude')
+    s = game(s, [{ type: 'advance' }])
     expect(battle(s).isBoss).toBe(true)
 
     // ボスに負ける
     s = fight(s, false)
     expect(screen(s)).toBe('defeat')
     s = game(s, [{ type: 'retryBoss' }])
+    expect(screen(s)).toBe('interlude')
+    s = game(s, [{ type: 'advance' }])
     expect(battle(s).isBoss).toBe(true)
     expect(battle(s).phase).toBe('selectGenre')
 
@@ -223,7 +227,7 @@ describe('appReducer：二重の操作（C3）', () => {
       type: 'game',
       seq: saveOf(s).eventSeq,
       bodies: [{ type: 'castSpell', spell: 'iyashi' }],
-      via: 'shortcut',
+      via: 'menu',
       now: clock,
     }
     const once = dispatch(s, action)

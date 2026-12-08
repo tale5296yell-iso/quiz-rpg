@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import { fixtureContext } from '../../tests/fixtures/content.ts'
-import { act, choose, veteran } from '../../tests/fixtures/play.ts'
+import { choose, enter, veteran } from '../../tests/fixtures/play.ts'
 import type { Save } from '../data/saveSchema.ts'
 import { decodeSave, rawSaveId } from './decode.ts'
 
 const ctx = fixtureContext('full')
 
 function inBattle(): Save {
-  return choose(act(veteran(30), { type: 'startArea', areaId: 'forest', seed: 3 }, ctx), ctx)
+  return choose(enter(veteran(30), ctx, 3), ctx)
 }
 
 /** JSON の往復を通した値（保存先から読んだ値と同じ形） */
@@ -39,7 +39,7 @@ describe('decodeSave', () => {
 
   it('新しすぎる版・版がないものは、それぞれの理由で読まない', () => {
     const base = veteran(0)
-    expect(decodeSave({ ...roundTripObject(base), schemaVersion: 2 }, ctx)).toEqual({
+    expect(decodeSave({ ...roundTripObject(base), schemaVersion: 3 }, ctx)).toEqual({
       ok: false,
       reason: 'newerVersion',
     })

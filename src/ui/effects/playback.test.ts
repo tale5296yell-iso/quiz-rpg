@@ -23,6 +23,8 @@ function cue(kind: CueKind): Cue {
     mp: 0,
     weaknessKnown: false,
     combo: 0,
+    gauge: 0,
+    prepared: null,
     level: 1,
     maxHp: 10,
     maxMp: 5,

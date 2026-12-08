@@ -5,10 +5,16 @@
 import type { BattleState, GameEvent, GenreOption, RunState, Save } from '../../data/saveSchema.ts'
 import type { Monster, Question } from '../../data/schema.ts'
 import type { GameContext } from '../../game/context.ts'
-import { type ComboHint, comboHint } from '../../game/damage.ts'
 import { isHpDanger, isWeaknessKnown, playerStatus, spellsLearnedOnWin } from '../../game/save.ts'
-import { canCast } from '../../game/spells.ts'
-import type { GenreId, SpellId, Stars } from '../../game/types.ts'
+import { canCast, canPrepareSpecial } from '../../game/spells.ts'
+import {
+  ATTACK_SPELL_IDS,
+  type AttackKind,
+  type GenreId,
+  type PreparedKind,
+  type SpellId,
+  type Stars,
+} from '../../game/types.ts'
 import { BATTLE } from '../../text/battle.ts'
 import { say, type TextEntry } from '../../text/entry.ts'
 import { GENRE_TEXT } from '../../text/names.ts'
@@ -46,7 +52,8 @@ export type Bubble = {
   readonly tipId: string | null
 }
 
-export type Highlight = 'shortcut' | 'spells' | 'weaknessField' | { readonly genre: GenreId } | null
+/** 光らせるもの。危険時・いやしの説明は［じゅもん］を光らせる（ショートカットはなくした。V4） */
+export type Highlight = 'spells' | 'weaknessField' | { readonly genre: GenreId } | null
 
 export type SpellButton = {
   readonly spell: SpellId
@@ -54,6 +61,8 @@ export type SpellButton = {
   /** 押せない理由（押せるなら null） */
   readonly reason: TextEntry | null
   readonly mpCost: number
+  /** ［じゅもん］の段（たすける／こうげき。M7 の D4） */
+  readonly group: 'support' | 'attack'
 }
 
 export type GenreButton = {
@@ -72,9 +81,17 @@ export type ChoiceButton = {
 
 export type AttackSummary = {
   readonly damage: number
-  readonly kind: 'normal' | 'special' | 'super'
-  readonly opening: boolean
+  readonly kind: AttackKind
   readonly weakness: boolean
+}
+
+/** ひっさつ のゲージと［ひっさつ］のボタン（M7 の D13） */
+export type SpecialView = {
+  readonly gauge: number
+  readonly gaugeMax: number
+  readonly prepared: PreparedKind | null
+  /** 今［ひっさつ］を押せる（ジャンル選択で満タン、ため の枠が空き） */
+  readonly canPrepare: boolean
 }
 
 export type BattleView = {
@@ -91,7 +108,7 @@ export type BattleView = {
     readonly maxMp: number
   }
   readonly combo: number
-  readonly comboHint: ComboHint
+  readonly special: SpecialView
   readonly danger: boolean
   readonly genres: readonly GenreButton[]
   readonly question: Question | null
@@ -109,9 +126,8 @@ export type BattleView = {
     readonly stages: number
     readonly isBoss: boolean
   }
-  /** 習得した v0.1 の呪文（ショートカットのいやしも含む） */
+  /** 習得した呪文（たすける の段が先、こうげき の段が後。いやし は先頭） */
   readonly spells: readonly SpellButton[]
-  readonly shortcut: SpellButton | null
   readonly bubble: Bubble | null
   readonly highlight: Highlight
 }
@@ -136,6 +152,10 @@ function spellReason(save: Save, spell: SpellId, ctx: GameContext): TextEntry | 
     if (battle.phase === 'selectGenre') return BATTLE.reasonQuestionOnly
     if ((battle.current?.removed.length ?? 0) > 0) return BATTLE.reasonUsed
   }
+  if (spell === 'hinotama') {
+    if (battle.phase !== 'selectGenre') return BATTLE.reasonSelectOnly
+    if (battle.prepared !== null) return BATTLE.reasonPrepared
+  }
   return BATTLE.reasonNotNow
 }
 
@@ -159,7 +179,7 @@ function bubbleOf(
   if (isHpDanger(save, ctx)) {
     const canHeal = spells.includes('iyashi') && run.mp >= ctx.balance.spells.iyashi.mpCost
     return canHeal
-      ? { bubble: bubble('danger', say(BATTLE.danger), place, null), highlight: 'shortcut' }
+      ? { bubble: bubble('danger', say(BATTLE.danger), place, null), highlight: 'spells' }
       : { bubble: bubble('dangerNoMp', say(BATTLE.dangerNoMp), place, null), highlight: null }
   }
 
@@ -172,7 +192,7 @@ function bubbleOf(
   ) {
     return {
       bubble: bubble('healIntro', say(TIPS.healIntro), place, UI_TIP.healIntroShown),
-      highlight: 'shortcut',
+      highlight: 'spells',
     }
   }
 
@@ -261,12 +281,18 @@ export function battleView(save: Save, ctx: GameContext): BattleView | null {
                   : null,
         }))
   const attack = findEvent(save.events, 'playerAttack')
-  const spellButtons: SpellButton[] = status.spells.map((spell) => ({
-    spell,
-    castable: canCast(save, spell, ctx),
-    reason: spellReason(save, spell, ctx),
-    mpCost: ctx.balance.spells[spell].mpCost,
-  }))
+  const attackSpells: readonly SpellId[] = ATTACK_SPELL_IDS
+  const spellButtons: SpellButton[] = status.spells
+    .map(
+      (spell): SpellButton => ({
+        spell,
+        castable: canCast(save, spell, ctx),
+        reason: spellReason(save, spell, ctx),
+        mpCost: ctx.balance.spells[spell].mpCost,
+        group: attackSpells.includes(spell) ? 'attack' : 'support',
+      }),
+    )
+    .sort((a, b) => (a.group === b.group ? 0 : a.group === 'support' ? -1 : 1))
   const { bubble: shown, highlight } = bubbleOf(save, run, battle, monster, ctx)
   return {
     monster,
@@ -282,7 +308,12 @@ export function battleView(save: Save, ctx: GameContext): BattleView | null {
       maxMp: status.maxMp,
     },
     combo: run.combo,
-    comboHint: comboHint(run.combo, battle.openingSpecialPending, ctx.balance),
+    special: {
+      gauge: run.gauge,
+      gaugeMax: ctx.balance.special.gaugeMax,
+      prepared: battle.prepared,
+      canPrepare: canPrepareSpecial(save, ctx),
+    },
     danger: isHpDanger(save, ctx),
     genres: battle.phase === 'selectGenre' ? genreButtons(battle.genreOptions, weakness) : [],
     question: current?.question ?? null,
@@ -299,7 +330,6 @@ export function battleView(save: Save, ctx: GameContext): BattleView | null {
                 : {
                     damage: attack.damage,
                     kind: attack.kind,
-                    opening: attack.opening,
                     weakness: attack.weakness,
                   },
           }
@@ -310,7 +340,6 @@ export function battleView(save: Save, ctx: GameContext): BattleView | null {
       isBoss: battle.isBoss,
     },
     spells: spellButtons,
-    shortcut: spellButtons.find((s) => s.spell === 'iyashi') ?? null,
     bubble: shown,
     highlight,
   }

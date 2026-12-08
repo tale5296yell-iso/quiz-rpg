@@ -71,10 +71,43 @@ export const SPELL_IDS = [
   'iyashi',
   'miyaburu',
   'futatsukeshi',
+  'hinotama',
   'yobinaoshi',
   'mamorinotate',
 ] as const
 export type SpellId = (typeof SPELL_IDS)[number]
+
+/** たすける呪文（［じゅもん］の上の段。design.md 4.8） */
+export const SUPPORT_SPELL_IDS = [
+  'iyashi',
+  'miyaburu',
+  'futatsukeshi',
+  'yobinaoshi',
+  'mamorinotate',
+] as const satisfies readonly SpellId[]
+
+/** こうげきの呪文（次の正解を強くする。ため の枠を ひっさつ と取り合う。M7 の D4） */
+export const ATTACK_SPELL_IDS = ['hinotama'] as const satisfies readonly SpellId[]
+export type AttackSpellId = (typeof ATTACK_SPELL_IDS)[number]
+
+/** ため（次の答えで使う準備）の種類。枠は1つ（M7 の D1） */
+export const PREPARED_KINDS = ['special', 'hinotama'] as const
+export type PreparedKind = (typeof PREPARED_KINDS)[number]
+
+/** 正解したときの攻撃の種類 */
+export const ATTACK_KINDS = ['normal', 'special', 'hinotama'] as const
+export type AttackKind = (typeof ATTACK_KINDS)[number]
+
+/** フィールドで止まる理由（この順に並べる。M7 の D5） */
+export const FIELD_STOP_REASONS = [
+  /** HP が減っていて、いやし を唱えられる */
+  'hurt',
+  /** 直前の決着で呪文を覚えた */
+  'learned',
+  /** 次がボス */
+  'boss',
+] as const
+export type FieldStopReason = (typeof FIELD_STOP_REASONS)[number]
 
 /** 戦闘の場面（design.md 8.8） */
 export const BATTLE_PHASES = ['selectGenre', 'question', 'result', 'won', 'lost'] as const

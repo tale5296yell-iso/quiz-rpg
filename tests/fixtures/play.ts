@@ -28,6 +28,13 @@ export function act(save: Save, action: Act, ctx: GameContext): Save {
   return next
 }
 
+/**
+ * エリアに入り、フィールドから1体目の戦闘まで進める（M7 の D5。エリアに入るとフィールドから始まる）
+ */
+export function enter(save: Save, ctx: GameContext, seed = 1, areaId = 'forest'): Save {
+  return act(act(save, { type: 'startArea', areaId, seed }, ctx), { type: 'advance' }, ctx)
+}
+
 /** 行動する（無効でも例外にしない） */
 export function tryAct(save: Save, action: Act, ctx: GameContext): Save {
   return step(save, { ...action, seq: save.eventSeq }, ctx)
@@ -96,9 +103,9 @@ export function veteran(exp = 0): Save {
   }
 }
 
-/** ザコ4体をいつも正解で倒し、ボス戦の直前（戦闘の間）まで進める */
+/** ザコ4体をいつも正解で倒し、ボス戦の直前（ボスの手前のフィールド）まで進める */
 export function toBossGate(save: Save, ctx: GameContext, seed = 1): Save {
-  let current = act(save, { type: 'startArea', areaId: 'forest', seed }, ctx)
+  let current = enter(save, ctx, seed)
   for (;;) {
     current = fightUntilEnd(current, ctx, true)
     current = act(current, { type: 'next' }, ctx)

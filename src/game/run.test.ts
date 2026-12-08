@@ -1,4 +1,4 @@
-// step（エリアの進行と戦闘）のテスト（M2 の 2.3、C4・C5・C11〜C19）。
+// step（エリアの進行と戦闘）のテスト（M2 の 2.3、C4・C5・C11〜C19、M7 の D1〜D5）。
 // fixtures の森：キノコン（HP4・攻撃1・経験値5・弱点いきもの。チュートリアル）、
 // クマゴン（ボス。HP16・攻撃3・経験値30・弱点たべもの）。
 
@@ -30,8 +30,9 @@ import { lossAdvice, setDifficulty } from './save.ts'
 import type { GenreId } from './types.ts'
 
 const ctx = fixtureContext('full')
+/** エリアに入り、フィールドから1体目の戦闘まで進める */
 const start = (save: Save, seed = 1, c: GameContext = ctx) =>
-  act(save, { type: 'startArea', areaId: 'forest', seed }, c)
+  act(act(save, { type: 'startArea', areaId: 'forest', seed }, c), { type: 'advance' }, c)
 
 /** 候補にない、問題のあるジャンル */
 function genreNotIn(save: Save): GenreId {
@@ -51,12 +52,20 @@ function nonWeaknessOption(save: Save): GenreId {
 }
 
 describe('エリアの開始', () => {
-  it('HP・MP が全快で、1体目の戦闘が始まる。新しいプレイヤーの1体目はチュートリアルのザコ', () => {
+  it('フィールドから始まり、止まる理由はない（HP・MP 全快、次はザコ。M7 の D5）', () => {
+    const field = act(fresh(), { type: 'startArea', areaId: 'forest', seed: 1 }, ctx)
+    expect(runOf(field).battle).toBeNull()
+    expect(field.eventSeq).toBe(1)
+    expect(field.events).toEqual([{ type: 'fieldEntered', reasons: [], learned: [] }])
+  })
+
+  it('HP・MP が全快で、advance で1体目の戦闘が始まる。新しいプレイヤーの1体目はチュートリアルのザコ', () => {
     const save = start(fresh())
     const run = runOf(save)
     expect(run.hp).toBe(10)
     expect(run.mp).toBe(5)
     expect(run.combo).toBe(0)
+    expect(run.gauge).toBe(0)
     expect(run.zakoIds).toHaveLength(4)
     expect(new Set(run.zakoIds).size).toBe(4)
     expect(run.zakoIds[0]).toBe('kinokon-forest')
@@ -67,7 +76,8 @@ describe('エリアの開始', () => {
       phase: 'selectGenre',
     })
     expect(save.bestiary['kinokon-forest']).toEqual({ status: 'met', defeated: 0 })
-    expect(save.eventSeq).toBe(1)
+    expect(battle.prepared).toBeNull()
+    expect(save.eventSeq).toBe(2)
     expect(save.events).toEqual([
       {
         type: 'battleStart',
@@ -75,7 +85,6 @@ describe('エリアの開始', () => {
         isBoss: false,
         isTutorial: true,
         weaknessKnown: false,
-        openingSpecial: false,
       },
     ])
   })
@@ -252,7 +261,7 @@ describe('チュートリアル戦（D6・D19）', () => {
   it('負けたら、入口からの次の挑戦の1体目もチュートリアル戦', () => {
     const lost = fightUntilEnd(start(fresh()), ctx, false)
     expect(lost.tutorial.firstBattleDone).toBe(false)
-    const again = act(lost, { type: 'restartArea' }, ctx)
+    const again = act(act(lost, { type: 'restartArea' }, ctx), { type: 'advance' }, ctx)
     expect(battleOf(again)).toMatchObject({ monsterId: 'kinokon-forest', isTutorial: true })
   })
 })
@@ -276,7 +285,6 @@ describe('戦闘（4.4・4.5・4.9）', () => {
       damage: 2,
       kind: 'normal',
       weakness: true,
-      opening: false,
       enemyHpAfter: 2,
       finishing: false,
     })
@@ -284,7 +292,7 @@ describe('戦闘（4.4・4.5・4.9）', () => {
   })
 
   it('不正解：敵の攻撃力ぶん HP が減り、コンボが0になる', () => {
-    let save = start(veteran(), 2)
+    let save = start(veteran(), 4)
     save = turn(save, ctx, true)
     save = turn(save, ctx, true)
     // シードを変えて、2問で倒してしまうと何も確かめずに終わるので、場面を確かめておく
@@ -386,7 +394,7 @@ describe('勝利と成長（4.7）', () => {
 
   it('次のザコに進んでも、HP・MP は回復しない（4.6 の持ち越し）', () => {
     // レベルが上がりきった状態で、レベルアップの回復が起きないようにする
-    const save = act(veteran(1000), { type: 'startArea', areaId: 'forest', seed: 1 }, ctx)
+    const save = start(veteran(1000))
     const peeked = act(save, { type: 'castSpell', spell: 'miyaburu' }, ctx)
     const hurt = act(answerWrong(choose(peeked, ctx), ctx), { type: 'next' }, ctx)
     const won = fightUntilEnd(hurt, ctx, true)
@@ -419,36 +427,6 @@ describe('勝利と成長（4.7）', () => {
 })
 
 describe('ボス戦と敗北（4.5・4.10、D7・D8）', () => {
-  it('コンボ3以上でボス戦に入ると、最初の正解が必殺技（先制必殺技）', () => {
-    const gate = toBossGate(veteran(), ctx)
-    expect(runOf(gate).combo).toBeGreaterThanOrEqual(3)
-    const boss = act(gate, { type: 'advance' }, ctx)
-    expect(battleOf(boss)).toMatchObject({ isBoss: true, openingSpecialPending: true })
-    expect(boss.events[0]).toMatchObject({
-      type: 'battleStart',
-      isBoss: true,
-      openingSpecial: true,
-    })
-  })
-
-  it('先制必殺技は、不正解をはさんでも最初の正解まで残る', () => {
-    const boss = act(toBossGate(veteran(), ctx), { type: 'advance' }, ctx)
-    const missed = turn(boss, ctx, false)
-    expect(battleOf(missed).openingSpecialPending).toBe(true)
-    const genre = nonWeaknessOption(missed)
-    const hit = answerRight(choose(missed, ctx, genre), ctx)
-    const stars = battleOf(hit).current?.question.stars ?? 0
-    expect(hit.events).toContainEqual(
-      expect.objectContaining({
-        type: 'playerAttack',
-        kind: 'special',
-        opening: true,
-        damage: stars * 2,
-      }),
-    )
-    expect(battleOf(hit).openingSpecialPending).toBe(false)
-  })
-
   it('ボスに負けると、与えたダメージに応じた経験値が付く（回復はしない）', () => {
     const boss = act(toBossGate(veteran(), ctx), { type: 'advance' }, ctx)
     const hit = turn(boss, ctx, true, nonWeaknessOption(boss))
@@ -506,24 +484,25 @@ describe('ボス戦と敗北（4.5・4.10、D7・D8）', () => {
     expect(lost.events).toEqual([{ type: 'playerDefeated' }])
   })
 
-  it('もういちど：HP・MP 全快、コンボ0でボス戦から。記録のカウンタは続ける', () => {
+  it('もういちど：HP・MP 全快、コンボ0で、ボスの手前のフィールドから。記録のカウンタとゲージは続ける', () => {
     const lost = fightUntilEnd(
       act(toBossGate(veteran(), ctx), { type: 'advance' }, ctx),
       ctx,
       false,
     )
-    const retry = act(lost, { type: 'retryBoss' }, ctx)
+    const withGauge: Save = { ...lost, run: { ...runOf(lost), gauge: 2 } }
+    const retry = act(withGauge, { type: 'retryBoss' }, ctx)
     const run = runOf(retry)
     const { maxHp, maxMp } = playerLevel(retry.progress.exp, BALANCE)
     expect(run.hp).toBe(maxHp)
     expect(run.mp).toBe(maxMp)
     expect(run.combo).toBe(0)
+    expect(run.gauge).toBe(2)
     expect(run.questionsAnswered).toBe(runOf(lost).questionsAnswered)
-    expect(battleOf(retry)).toMatchObject({
-      isBoss: true,
-      damageDealt: 0,
-      openingSpecialPending: false,
-    })
+    expect(run.battle).toBeNull()
+    expect(retry.events).toEqual([{ type: 'fieldEntered', reasons: ['boss'], learned: [] }])
+    const boss = act(retry, { type: 'advance' }, ctx)
+    expect(battleOf(boss)).toMatchObject({ isBoss: true, damageDealt: 0, prepared: null })
   })
 
   it('入口から：ザコの並びを決め直し、カウンタを0に。直近の問題と連続敗北数は引き継ぐ', () => {
@@ -532,8 +511,10 @@ describe('ボス戦と敗北（4.5・4.10、D7・D8）', () => {
       ctx,
       false,
     )
-    const restart = act(lost, { type: 'restartArea' }, ctx)
+    const withGauge: Save = { ...lost, run: { ...runOf(lost), gauge: 2 } }
+    const restart = act(act(withGauge, { type: 'restartArea' }, ctx), { type: 'advance' }, ctx)
     const run = runOf(restart)
+    expect(run.gauge).toBe(0)
     expect(run.defeatedCount).toBe(0)
     expect(run.questionsAnswered).toBe(0)
     expect(run.damageTaken).toBe(0)
@@ -661,12 +642,9 @@ describe('★の先出し（starPreview。C7）', () => {
       expect(current?.drawnStars).toBe(option.stars)
       const hit = answerRight(asked, preview)
       const attack = hit.events.find((e) => e.type === 'playerAttack')
-      // ダメージは、実際に出た問題の★ × 倍率（弱点・必殺技）
+      // ダメージは、実際に出た問題の★ × 弱点倍率（ため はしていない）
       const multiplier =
-        (attack?.type === 'playerAttack' && attack.weakness ? BALANCE.weaknessMultiplier : 1) *
-        (attack?.type === 'playerAttack' && attack.kind === 'special'
-          ? BALANCE.combo.specialMultiplier
-          : 1)
+        attack?.type === 'playerAttack' && attack.weakness ? BALANCE.weaknessMultiplier : 1
       expect(attack).toMatchObject({ damage: (current?.question.stars ?? 0) * multiplier })
       save = act(hit, { type: 'next' }, preview)
     }
@@ -693,9 +671,16 @@ describe('入力を書き換えない（C4）', () => {
   it('凍結した save とコンテンツで、すべての行動が通る', () => {
     const frozen = createGameContext(deepFreeze(fixtureContent('full')), BALANCE)
     const f = (save: Save, action: Act) => act(deepFreeze(save), action, frozen)
-    let save = f(veteran(22), { type: 'startArea', areaId: 'forest', seed: 5 })
+    let save = f(veteran(45), { type: 'startArea', areaId: 'forest', seed: 5 })
+    // フィールドで いやし
     save = f({ ...save, run: { ...runOf(save), hp: 3 } }, { type: 'castSpell', spell: 'iyashi' })
+    save = f(save, { type: 'advance' })
     save = f(save, { type: 'castSpell', spell: 'miyaburu' })
+    save = f(save, { type: 'castSpell', spell: 'hinotama' })
+    save = f(save, { type: 'chooseGenre', genre: battleOf(save).genreOptions[0]?.genre ?? 'sansu' })
+    save = f(save, { type: 'answer', choice: battleOf(save).current?.question.correct ?? '' })
+    save = f(save, { type: 'next' })
+    save = f({ ...save, run: { ...runOf(save), gauge: 3 } }, { type: 'prepareSpecial' })
     save = f(save, { type: 'chooseGenre', genre: battleOf(save).genreOptions[0]?.genre ?? 'sansu' })
     save = f(save, { type: 'castSpell', spell: 'futatsukeshi' })
     save = f(save, { type: 'answer', choice: battleOf(save).current?.question.correct ?? '' })
@@ -705,14 +690,198 @@ describe('入力を書き換えない（C4）', () => {
     save = f(save, { type: 'advance' })
     save = fightUntilEnd(deepFreeze(save), frozen, false)
     save = f(save, { type: 'restartArea' })
+    save = f(save, { type: 'advance' })
     save = fightUntilEnd(deepFreeze(save), frozen, false)
     save = f(save, { type: 'exit' })
     save = toBossGate(deepFreeze(save), frozen)
     save = f(save, { type: 'advance' })
     save = fightUntilEnd(deepFreeze(save), frozen, false)
     save = f(save, { type: 'retryBoss' })
+    save = f(save, { type: 'advance' })
     save = fightUntilEnd(deepFreeze(save), frozen, true)
     save = f(save, { type: 'next' })
     expect(save.run).toBeNull()
+  })
+})
+
+describe('ひっさつ（ゲージと ため。R1〜R3、M7 の D1〜D4）', () => {
+  const full = (save: Save): Save => ({ ...save, run: { ...runOf(save), gauge: 3 } })
+
+  it('正解でゲージ +1（上限3）。不正解では減らない', () => {
+    let save = start(veteran(), 2)
+    save = answerRight(choose(save, ctx), ctx)
+    expect(runOf(save).gauge).toBe(1)
+    expect(save.events).toContainEqual({ type: 'gaugeChanged', from: 0, to: 1 })
+    save = act(save, { type: 'next' }, ctx)
+    const missed = answerWrong(choose(save, ctx), ctx)
+    expect(runOf(missed).gauge).toBe(1)
+    expect(missed.events.some((e) => e.type === 'gaugeChanged')).toBe(false)
+    const capped = answerRight(choose(full(save), ctx), ctx)
+    expect(runOf(capped).gauge).toBe(3)
+    expect(capped.events.some((e) => e.type === 'gaugeChanged')).toBe(false)
+  })
+
+  it('ためられるのは、ジャンル選択でゲージが満タンのときだけ。枠は1つ', () => {
+    const save = start(veteran())
+    expect(tryAct(save, { type: 'prepareSpecial' }, ctx)).toBe(save)
+    const ready = full(save)
+    const prepared = act(ready, { type: 'prepareSpecial' }, ctx)
+    expect(battleOf(prepared).prepared).toBe('special')
+    expect(runOf(prepared).gauge).toBe(3)
+    expect(prepared.events).toEqual([{ type: 'specialPrepared' }])
+    expect(tryAct(prepared, { type: 'prepareSpecial' }, ctx)).toBe(prepared)
+    // 出題中は ためられない（R1）
+    const asked = choose(ready, ctx)
+    expect(tryAct(asked, { type: 'prepareSpecial' }, ctx)).toBe(asked)
+  })
+
+  it('ためて正解：★ × 弱点倍率 × 2、ゲージは 0', () => {
+    const prepared = act(full(start(veteran(), 3)), { type: 'prepareSpecial' }, ctx)
+    const asked = choose(prepared, ctx, nonWeaknessOption(prepared))
+    const stars = battleOf(asked).current?.question.stars ?? 0
+    const hit = answerRight(asked, ctx)
+    expect(hit.events).toContainEqual(
+      expect.objectContaining({ type: 'playerAttack', kind: 'special', damage: stars * 2 }),
+    )
+    expect(hit.events).toContainEqual({ type: 'gaugeChanged', from: 3, to: 0 })
+    expect(runOf(hit).gauge).toBe(0)
+    expect(battleOf(hit).prepared).toBeNull()
+  })
+
+  it('ためて外すと、ため は消え、ゲージは 0', () => {
+    const prepared = act(full(start(veteran(), 3)), { type: 'prepareSpecial' }, ctx)
+    const missed = answerWrong(choose(prepared, ctx), ctx)
+    expect(missed.events).toContainEqual({ type: 'preparedLost', prepared: 'special' })
+    expect(missed.events).toContainEqual({ type: 'gaugeChanged', from: 3, to: 0 })
+    expect(runOf(missed).gauge).toBe(0)
+    expect(battleOf(missed).prepared).toBeNull()
+  })
+
+  it('ゲージは戦闘をまたいで持ち越し、エリアを出ると消える', () => {
+    const save = full(start(veteran()))
+    const won = fightUntilEnd(save, ctx, true)
+    const next = act(act(won, { type: 'next' }, ctx), { type: 'advance' }, ctx)
+    expect(runOf(next).gauge).toBe(3)
+    const again = start(act(next, { type: 'exit' }, ctx), 2)
+    expect(runOf(again).gauge).toBe(0)
+  })
+})
+
+describe('ひのたま（攻撃の呪文。R1・R2、M7 の D3・D4）', () => {
+  // Lv4（経験値45）で覚える
+  const learned = () => start(veteran(45), 3)
+
+  it('ジャンル選択でだけ唱えられ、MP を払って ため の枠を使う', () => {
+    const save = learned()
+    const cast = act(save, { type: 'castSpell', spell: 'hinotama' }, ctx)
+    expect(battleOf(cast).prepared).toBe('hinotama')
+    expect(runOf(cast).mp).toBe(runOf(save).mp - BALANCE.spells.hinotama.mpCost)
+    expect(cast.events).toEqual([{ type: 'spellCast', spell: 'hinotama' }])
+    // 枠は1つ：もう一度も、ひっさつ も だめ
+    expect(tryAct(cast, { type: 'castSpell', spell: 'hinotama' }, ctx)).toBe(cast)
+    const fullCast: Save = { ...cast, run: { ...runOf(cast), gauge: 3 } }
+    expect(tryAct(fullCast, { type: 'prepareSpecial' }, ctx)).toBe(fullCast)
+    // 出題中は唱えられない
+    const asked = choose(save, ctx)
+    expect(tryAct(asked, { type: 'castSpell', spell: 'hinotama' }, ctx)).toBe(asked)
+    // 覚えていなければ唱えられない（Lv3）
+    const young = start(veteran(22), 3)
+    expect(tryAct(young, { type: 'castSpell', spell: 'hinotama' }, ctx)).toBe(young)
+  })
+
+  it('正解なら ★ × 弱点倍率 ＋ 2（＋2 の案）。ゲージは +1', () => {
+    const cast = act(learned(), { type: 'castSpell', spell: 'hinotama' }, ctx)
+    const asked = choose(cast, ctx, nonWeaknessOption(cast))
+    const stars = battleOf(asked).current?.question.stars ?? 0
+    const hit = answerRight(asked, ctx)
+    expect(hit.events).toContainEqual(
+      expect.objectContaining({ type: 'playerAttack', kind: 'hinotama', damage: stars + 2 }),
+    )
+    expect(runOf(hit).gauge).toBe(1)
+    expect(battleOf(hit).prepared).toBeNull()
+  })
+
+  it('2ばい の案では、弱点でも ★ × 2（重ならない）。弱点の判明は本当の弱点のときだけ', () => {
+    const double = fixtureContext('full', {
+      ...BALANCE,
+      spells: { ...BALANCE.spells, hinotama: { ...BALANCE.spells.hinotama, effect: 'double' } },
+    })
+    const save = start(veteran(45), 3, double)
+    const cast = act(save, { type: 'castSpell', spell: 'hinotama' }, double)
+    const asked = choose(cast, double, nonWeaknessOption(cast))
+    const stars = battleOf(asked).current?.question.stars ?? 0
+    const hit = answerRight(asked, double)
+    expect(hit.events).toContainEqual(
+      expect.objectContaining({ type: 'playerAttack', damage: stars * 2, weakness: false }),
+    )
+    expect(hit.events.some((e) => e.type === 'weaknessRevealed')).toBe(false)
+  })
+
+  it('外すと消え、MP は戻らない。ゲージは減らない', () => {
+    const cast = act(learned(), { type: 'castSpell', spell: 'hinotama' }, ctx)
+    const withGauge: Save = { ...cast, run: { ...runOf(cast), gauge: 2 } }
+    const missed = answerWrong(choose(withGauge, ctx), ctx)
+    expect(missed.events).toContainEqual({ type: 'preparedLost', prepared: 'hinotama' })
+    expect(runOf(missed).mp).toBe(runOf(cast).mp)
+    expect(runOf(missed).gauge).toBe(2)
+    expect(battleOf(missed).prepared).toBeNull()
+  })
+})
+
+describe('フィールド（V6、M7 の D5）', () => {
+  const field = (save: Save) => act(save, { type: 'next' }, ctx)
+
+  it('HP が減っていて いやし を唱えられれば止まる（hurt）。MP がなければ止まらない', () => {
+    // Lv1 の最大HP 10、いやしは5回復。HP 5 以下で止まる
+    const won = fightUntilEnd(start(veteran()), ctx, true)
+    const hurt = field({ ...won, run: { ...runOf(won), hp: 5 } })
+    expect(hurt.events).toEqual([{ type: 'fieldEntered', reasons: ['hurt'], learned: [] }])
+    const scratched = field({ ...won, run: { ...runOf(won), hp: 6 } })
+    expect(scratched.events).toEqual([{ type: 'fieldEntered', reasons: [], learned: [] }])
+    const noMp = field({ ...won, run: { ...runOf(won), hp: 5, mp: 2 } })
+    expect(noMp.events).toEqual([{ type: 'fieldEntered', reasons: [], learned: [] }])
+  })
+
+  it('呪文を覚えた勝利の後は止まる（learned）', () => {
+    const base = fresh()
+    const won = fightUntilEnd(start({ ...base, progress: { ...base.progress, exp: 8 } }), ctx, true)
+    expect(won.events).toContainEqual({ type: 'spellLearned', spell: 'miyaburu' })
+    expect(field(won).events).toEqual([
+      { type: 'fieldEntered', reasons: ['learned'], learned: ['miyaburu'] },
+    ])
+  })
+
+  it('次がボスなら止まる（boss）', () => {
+    const gate = toBossGate(veteran(), ctx)
+    expect(gate.events).toContainEqual(
+      expect.objectContaining({ type: 'fieldEntered', reasons: expect.arrayContaining(['boss']) }),
+    )
+  })
+
+  it('ボスに負けて覚えた呪文は、もういちど の後のフィールドで learned になる', () => {
+    const boss = act(toBossGate(veteran(), ctx), { type: 'advance' }, ctx)
+    const hit = turn(boss, ctx, true, nonWeaknessOption(boss))
+    // Lv2 の手前（経験値9）にして負ける：みやぶる を覚える
+    const almost = { ...hit, progress: { ...hit.progress, exp: 9 } }
+    const lost = fightUntilEnd(almost, ctx, false)
+    expect(lost.events).toContainEqual({ type: 'spellLearned', spell: 'miyaburu' })
+    const retry = act(lost, { type: 'retryBoss' }, ctx)
+    expect(retry.events).toEqual([
+      { type: 'fieldEntered', reasons: ['learned', 'boss'], learned: ['miyaburu'] },
+    ])
+  })
+
+  it('フィールドでは いやし だけを唱えられる（HP が減っているとき）', () => {
+    const won = fightUntilEnd(start(veteran(22)), ctx, true)
+    const at = field({ ...won, run: { ...runOf(won), hp: 3 } })
+    const healed = act(at, { type: 'castSpell', spell: 'iyashi' }, ctx)
+    expect(runOf(healed).hp).toBeGreaterThan(3)
+    expect(runOf(healed).battle).toBeNull()
+    expect(healed.events).toEqual([expect.objectContaining({ type: 'spellCast', spell: 'iyashi' })])
+    expect(tryAct(at, { type: 'castSpell', spell: 'miyaburu' }, ctx)).toBe(at)
+    expect(tryAct(at, { type: 'castSpell', spell: 'futatsukeshi' }, ctx)).toBe(at)
+    expect(tryAct(at, { type: 'prepareSpecial' }, ctx)).toBe(at)
+    const fullHp = field(won)
+    expect(tryAct(fullHp, { type: 'castSpell', spell: 'iyashi' }, ctx)).toBe(fullHp)
   })
 })

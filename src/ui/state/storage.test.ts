@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest'
 import { readyState } from '../../../tests/fixtures/appState.ts'
 import { fixtureContent, fixtureContext } from '../../../tests/fixtures/content.ts'
-import { act, answerWrong, choose, fightUntilEnd, veteran } from '../../../tests/fixtures/play.ts'
+import { answerWrong, choose, enter, fightUntilEnd, veteran } from '../../../tests/fixtures/play.ts'
 import type { Save } from '../../data/saveSchema.ts'
 import { BALANCE } from '../../game/balance.ts'
 import { DEFAULT_DEVICE } from '../device/deviceSettings.ts'
@@ -283,7 +283,7 @@ describe('ファイルからの読み込み（C10）', () => {
 
 describe('再開（C12）と、run を捨てたときの知らせ（D5）', () => {
   /** 出題中・不正解の結果表示・ザコに勝った直後の3つの場面 */
-  const started = () => act(player('a', 30), { type: 'startArea', areaId: 'forest', seed: 2 }, ctx)
+  const started = () => enter(player('a', 30), ctx, 2)
   const scenes: Record<string, Save> = {
     question: choose(started(), ctx),
     result: answerWrong(choose(started(), ctx), ctx),

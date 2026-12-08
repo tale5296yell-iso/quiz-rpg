@@ -40,8 +40,8 @@ describe('呪文の習得（4.8、M2 の D12）', () => {
     expect(learnedSpells(3, BALANCE)).toEqual(['iyashi', 'miyaburu', 'futatsukeshi'])
   })
 
-  it('v0.3 の呪文は、レベルが届いても習得しない', () => {
-    expect(learnedSpells(10, BALANCE)).toEqual(['iyashi', 'miyaburu', 'futatsukeshi'])
+  it('v0.3 の呪文は、レベルが届いても習得しない（v0.2 の ひのたま は習得する）', () => {
+    expect(learnedSpells(10, BALANCE)).toEqual(['iyashi', 'miyaburu', 'futatsukeshi', 'hinotama'])
   })
 
   it('レベルが上がったときに、新しく習得する呪文', () => {

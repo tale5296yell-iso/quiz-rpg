@@ -2,11 +2,13 @@
 // cue は、その時点の敵の HP・主人公の HP・MP を持ち、再生中はその値を表示する
 // （HP バーが「せいかい！」より先に減らないように）。弱点の欄・コンボ・レベルも、再生中は cue の値を出す
 // （「じゃくてんは いきもの！」より先に弱点の欄が変わったり、「たおした！」の間にレベルが上がって見えたりしないように）。
+// ひっさつ のゲージと ため も同じ（「せいかい！」より先にゲージが動かないように。M7 の D13）。
 
 import type { Save } from '../../data/saveSchema.ts'
 import { at } from '../../game/array.ts'
 import type { GameContext } from '../../game/context.ts'
 import { isWeaknessKnown, playerStatus } from '../../game/save.ts'
+import type { PreparedKind } from '../../game/types.ts'
 import { BATTLE } from '../../text/battle.ts'
 import { say } from '../../text/entry.ts'
 import { GENRE_TEXT } from '../../text/names.ts'
@@ -15,12 +17,13 @@ export type CueKind =
   | 'appear'
   | 'bossAppear'
   | 'themeHint'
-  | 'openingReady'
   | 'correct'
   | 'wrong'
   | 'special'
-  | 'super'
-  | 'opening'
+  | 'hinotamaHit'
+  | 'specialPrepared'
+  | 'hinotamaCast'
+  | 'preparedLost'
   | 'attack'
   | 'weaknessHit'
   | 'weaknessRevealed'
@@ -48,6 +51,9 @@ export type Cue = {
   /** 弱点が判明しているか（判明の cue から true） */
   readonly weaknessKnown: boolean
   readonly combo: number
+  /** ひっさつ のゲージと ため */
+  readonly gauge: number
+  readonly prepared: PreparedKind | null
   /** レベルと最大値（再生中は行動の前の値。レベルアップの cue から後の値） */
   readonly level: number
   readonly maxHp: number
@@ -60,6 +66,8 @@ type Values = {
   mp: number
   weaknessKnown: boolean
   combo: number
+  gauge: number
+  prepared: PreparedKind | null
   level: number
   maxHp: number
   maxMp: number
@@ -86,6 +94,8 @@ export function buildTimeline(prev: Save | null, next: Save, ctx: GameContext): 
     mp: prevRun?.mp ?? run?.mp ?? 0,
     weaknessKnown: monsterId === undefined ? false : isWeaknessKnown(prev, monsterId),
     combo: prevRun?.combo ?? 0,
+    gauge: prevRun?.gauge ?? run?.gauge ?? 0,
+    prepared: prevBattle?.prepared ?? null,
     level: status.level,
     maxHp: status.maxHp,
     maxMp: status.maxMp,
@@ -116,6 +126,8 @@ export function buildTimeline(prev: Save | null, next: Save, ctx: GameContext): 
         values.mp = run?.mp ?? values.mp
         values.weaknessKnown = isWeaknessKnown(prev, event.monsterId)
         values.combo = run?.combo ?? 0
+        values.gauge = run?.gauge ?? 0
+        values.prepared = null
         const name = started?.name ?? ''
         if (event.isBoss) push('bossAppear', say(BATTLE.bossAppear, { monster: name }), 'flash')
         else push('appear', say(BATTLE.appear, { monster: name }))
@@ -124,7 +136,6 @@ export function buildTimeline(prev: Save | null, next: Save, ctx: GameContext): 
         if (!event.isBoss && !event.isTutorial && firstOfAttempt && theme !== undefined) {
           push('themeHint', say(BATTLE.themeHint, { genre: genreName(theme) }))
         }
-        if (event.openingSpecial) push('openingReady', say(BATTLE.openingSpecial))
         break
       }
       case 'answered':
@@ -136,9 +147,9 @@ export function buildTimeline(prev: Save | null, next: Save, ctx: GameContext): 
         )
         break
       case 'playerAttack': {
-        if (event.kind === 'super') push('super', say(BATTLE.super), 'flash')
-        else if (event.opening) push('opening', say(BATTLE.opening), 'flash')
-        else if (event.kind === 'special') push('special', say(BATTLE.special), 'flash')
+        if (event.kind === 'special') push('special', say(BATTLE.special), 'flash')
+        else if (event.kind === 'hinotama') push('hinotamaHit', say(BATTLE.hinotamaHit), 'flash')
+        values.prepared = null
         values.enemyHp = event.enemyHpAfter
         push(
           'attack',
@@ -167,6 +178,20 @@ export function buildTimeline(prev: Save | null, next: Save, ctx: GameContext): 
           event.damage,
         )
         break
+      case 'gaugeChanged':
+        values.gauge = event.to
+        break
+      case 'specialPrepared':
+        values.prepared = 'special'
+        push('specialPrepared', say(BATTLE.specialPrepared), 'flash')
+        break
+      case 'preparedLost':
+        values.prepared = null
+        push(
+          'preparedLost',
+          say(event.prepared === 'special' ? BATTLE.specialLost : BATTLE.hinotamaLost),
+        )
+        break
       case 'comboReset':
         values.combo = 0
         if (event.previous >= COMBO_RESET_CUE_MIN) push('comboReset', say(BATTLE.comboReset))
@@ -180,6 +205,9 @@ export function buildTimeline(prev: Save | null, next: Save, ctx: GameContext): 
         } else if (event.spell === 'miyaburu') {
           values.weaknessKnown = true
           push('miyaburu', say(BATTLE.miyaburu, { genre: genreName(event.genre) }), 'flash')
+        } else if (event.spell === 'hinotama') {
+          values.prepared = 'hinotama'
+          push('hinotamaCast', say(BATTLE.hinotamaCast), 'flash')
         } else {
           push('futatsukeshi', say(BATTLE.futatsukeshi))
         }

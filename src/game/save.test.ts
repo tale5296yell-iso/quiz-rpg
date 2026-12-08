@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { fixtureContent, fixtureContext } from '../../tests/fixtures/content.ts'
-import { act, fresh, runOf, veteran } from '../../tests/fixtures/play.ts'
+import { enter, fresh, runOf, veteran } from '../../tests/fixtures/play.ts'
 import type { Save } from '../data/saveSchema.ts'
 import { BALANCE } from './balance.ts'
 import {
@@ -110,7 +110,7 @@ describe('画面向けの読み出し', () => {
   })
 
   it('isHpDanger：HP が敵の攻撃力以下（0 より大きい）', () => {
-    const save = act(veteran(), { type: 'startArea', areaId: 'forest', seed: 1 }, ctx)
+    const save = enter(veteran(), ctx, 1)
     const monster = ctx.index.monsterById.get(runOf(save).battle?.monsterId ?? '')
     const attack = monster?.attack ?? 0
     const at = (hp: number) => ({ ...save, run: { ...runOf(save), hp } })
@@ -131,10 +131,10 @@ describe('resetTutorial', () => {
   })
 
   it('エリアの途中では何もしない（同じ参照を返す）', () => {
-    const inRun = act(
+    const inRun = enter(
       { ...fresh(), tutorial: { firstBattleDone: true, seenTips: ['healIntro'] } },
-      { type: 'startArea', areaId: 'forest', seed: 1 },
       ctx,
+      1,
     )
     expect(resetTutorial(inRun)).toBe(inRun)
   })

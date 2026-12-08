@@ -4,10 +4,13 @@
 
 import { z } from 'zod'
 import {
+  ATTACK_KINDS,
   BATTLE_PHASES,
   BESTIARY_STATUSES,
   DIFFICULTIES,
   DISPLAY_MODES,
+  FIELD_STOP_REASONS,
+  PREPARED_KINDS,
   SPELL_IDS,
   TIP_IDS,
 } from '../game/types.ts'
@@ -19,7 +22,7 @@ const nonEmpty = z.string().min(1)
 export const DifficultySchema = z.enum(DIFFICULTIES)
 export const SpellIdSchema = z.enum(SPELL_IDS)
 
-const attackKind = z.enum(['normal', 'special', 'super'])
+const PreparedKindSchema = z.enum(PREPARED_KINDS)
 
 /** 直前の行動で起きたこと。画面はこれを順に再生する（design.md 8.8） */
 export const GameEventSchema = z.discriminatedUnion('type', [
@@ -29,7 +32,6 @@ export const GameEventSchema = z.discriminatedUnion('type', [
     isBoss: z.boolean(),
     isTutorial: z.boolean(),
     weaknessKnown: z.boolean(),
-    openingSpecial: z.boolean(),
   }),
   z.strictObject({
     type: z.literal('questionShown'),
@@ -47,9 +49,9 @@ export const GameEventSchema = z.discriminatedUnion('type', [
   z.strictObject({
     type: z.literal('playerAttack'),
     damage: count,
-    kind: attackKind,
+    kind: z.enum(ATTACK_KINDS),
+    /** 本当の弱点に当たったか（ひのたま の 2ばい でも、弱点でなければ false） */
     weakness: z.boolean(),
-    opening: z.boolean(),
     enemyHpAfter: count,
     finishing: z.boolean(),
   }),
@@ -61,6 +63,19 @@ export const GameEventSchema = z.discriminatedUnion('type', [
     fatal: z.boolean(),
   }),
   z.strictObject({ type: z.literal('comboReset'), previous: count }),
+  /** ひっさつ を ためた */
+  z.strictObject({ type: z.literal('specialPrepared') }),
+  /** ゲージが変わった（変わらなければ出さない） */
+  z.strictObject({ type: z.literal('gaugeChanged'), from: count, to: count }),
+  /** ためて外した（ため は消える。ひのたま の MP は戻らない） */
+  z.strictObject({ type: z.literal('preparedLost'), prepared: PreparedKindSchema }),
+  /** フィールドに入った。reasons が空なら、画面は止まらずに次の戦闘へ進む（M7 の D5） */
+  z.strictObject({
+    type: z.literal('fieldEntered'),
+    reasons: z.array(z.enum(FIELD_STOP_REASONS)),
+    /** 直前の決着で覚えた呪文（行動の後は events が置き換わるので、ここに写す） */
+    learned: z.array(SpellIdSchema),
+  }),
   z.strictObject({ type: z.literal('tip'), tip: z.enum(TIP_IDS) }),
   z.discriminatedUnion('spell', [
     z.strictObject({ type: z.literal('spellCast'), spell: z.literal('iyashi'), healed: count }),
@@ -74,6 +89,7 @@ export const GameEventSchema = z.discriminatedUnion('type', [
       spell: z.literal('futatsukeshi'),
       removed: z.array(nonEmpty),
     }),
+    z.strictObject({ type: z.literal('spellCast'), spell: z.literal('hinotama') }),
   ]),
   z.strictObject({ type: z.literal('genreOptionsRefreshed') }),
   z.strictObject({ type: z.literal('enemyDefeated'), monsterId: nonEmpty }),
@@ -138,8 +154,8 @@ export const BattleStateSchema = z.strictObject({
   /** この戦闘で出した問題の数 */
   questionCount: count,
   current: CurrentQuestionSchema.nullable(),
-  /** 先制必殺技がまだ残っているか */
-  openingSpecialPending: z.boolean(),
+  /** 次の答えで使う ため（ひっさつ か ひのたま。枠は1つ。M7 の D1） */
+  prepared: PreparedKindSchema.nullable(),
 })
 export type BattleState = z.infer<typeof BattleStateSchema>
 
@@ -151,14 +167,17 @@ export const RunStateSchema = z.strictObject({
   defeatedCount: count,
   hp: count,
   mp: count,
+  /** 連続正解の数（記録と ほめる表示だけに使う。ダメージには効かない） */
   combo: count,
+  /** ひっさつ のゲージ（エリアの中で持ち越す。ボスに負けても残る。M7 の D2） */
+  gauge: count,
   /** エリア内で直近に出した問題（重複回避） */
   recentQuestionIds: z.array(nonEmpty),
   /** 記録用（入口からの1回の挑戦ごと） */
   questionsAnswered: count,
   damageTaken: count,
   bestComboInRun: count,
-  /** 戦闘中なら、その状態。null は「戦闘の間」 */
+  /** 戦闘中なら、その状態。null はフィールド（v0.1 の「戦闘の間」） */
   battle: BattleStateSchema.nullable(),
   rngState: z.int().min(0).max(0xffffffff),
 })
@@ -187,7 +206,7 @@ export const QuestionStatSchema = z
 export const SaveSchema = z.strictObject({
   /** crypto.randomUUID()（作るのは画面の側。ロジックは引数で受け取る） */
   id: nonEmpty,
-  schemaVersion: z.literal(1),
+  schemaVersion: z.literal(2),
   updatedAt: count,
   profile: z.strictObject({
     name: nonEmpty,

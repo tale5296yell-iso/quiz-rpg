@@ -128,8 +128,8 @@ describe('pickQuestion（さんすうはその場で生成する）', () => {
 })
 
 describe('makeGenreOptions（4.3）', () => {
-  it('問題があるジャンルから、重複なしで4つ', () => {
-    const ctx = fixtureContext('full')
+  it('問題があるジャンルから、重複なしで4つ（★の先出しオフなら★を持たない）', () => {
+    const ctx = fixtureContext('full', { ...BALANCE, starPreview: false })
     let rng = seedRng(2)
     for (let i = 0; i < 200; i++) {
       const [options, next] = makeGenreOptions(rng, 'relaxed', null, ctx)

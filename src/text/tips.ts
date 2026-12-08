@@ -21,7 +21,7 @@ export const TUTORIAL = {
 export const TIPS = {
   healIntro: t(
     'bubble',
-    '「いやし」で HPを {回復|かいふく}！ {敵|てき}の {攻撃|こうげき}は {来|こ}ないよ',
+    '{呪文|じゅもん}の「いやし」で HPを {回復|かいふく}！ {敵|てき}は {攻撃|こうげき}しないよ',
   ),
 } as const
 

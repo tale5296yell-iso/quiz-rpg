@@ -33,13 +33,11 @@ describe('BALANCE の整合', () => {
     }
   })
 
-  it('呪文の習得レベルは、定義の順に昇順で、v0.1 の呪文は v0.1 のレベル上限までに覚える', () => {
-    const levels = SPELL_IDS.map((id) => BALANCE.spells[id].learnLevel)
-    expect([...levels].sort((a, b) => a - b)).toEqual(levels)
+  it('実装済みの呪文（v0.3 より前）は、今のレベル上限までに覚える', () => {
     for (const id of SPELL_IDS) {
       const spell = BALANCE.spells[id]
       expect(spell.mpCost).toBeGreaterThan(0)
-      if (spell.since === 'v0.1') {
+      if (spell.since !== 'v0.3') {
         expect(spell.learnLevel).toBeLessThanOrEqual(BALANCE.expTable.length)
       }
     }
@@ -54,12 +52,11 @@ describe('BALANCE の整合', () => {
     }
   })
 
-  it('コンボの区切りと倍率が正しい範囲にある', () => {
-    const { combo } = BALANCE
-    expect(combo.specialEvery).toBeGreaterThanOrEqual(2)
-    expect(combo.superAt).toBeGreaterThan(combo.specialEvery)
-    expect(combo.superMultiplier).toBeGreaterThan(combo.specialMultiplier)
-    expect(combo.specialMultiplier).toBeGreaterThan(1)
+  it('ひっさつ と ひのたま の値が正しい範囲にある', () => {
+    expect(BALANCE.special.gaugeMax).toBeGreaterThanOrEqual(1)
+    expect(BALANCE.special.multiplier).toBeGreaterThan(1)
+    expect(BALANCE.spells.hinotama.plus).toBeGreaterThan(0)
+    expect(BALANCE.spells.hinotama.multiplier).toBeGreaterThan(1)
   })
 
   it('ジャンルの候補の数は、2以上12以下', () => {

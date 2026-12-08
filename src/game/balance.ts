@@ -14,8 +14,8 @@ export type SpellBalance = {
   readonly learnLevel: number
   /** 消費MP */
   readonly mpCost: number
-  /** 最初に入る版（v0.1 の範囲かどうかの判定に使う） */
-  readonly since: 'v0.1' | 'v0.3'
+  /** 最初に入る版。'v0.3' は未実装（習得しない。M2 の D12） */
+  readonly since: 'v0.1' | 'v0.2' | 'v0.3'
 }
 
 /** ゲームのロジックが受け取るバランス設定の型（テストでは値を差し替えて渡せる） */
@@ -23,19 +23,16 @@ export type Balance = {
   readonly difficultyWeights: Readonly<Record<Difficulty, StarWeights>>
   /** 毎ターン表示するジャンルの候補の数 */
   readonly genreChoicesPerTurn: number
-  /** ★の先出し（design.md 4.3。プレイテストで比べる） */
+  /** ★の先出し（design.md 4.3。v0.2 から初期値オン。画面では端末の設定で上書きする） */
   readonly starPreview: boolean
   /** 弱点を突いたときの倍率 */
   readonly weaknessMultiplier: number
-  readonly combo: {
-    /** この倍数のコンボで必殺技 */
-    readonly specialEvery: number
-    readonly specialMultiplier: number
-    /** このコンボで超必殺技（1回だけ） */
-    readonly superAt: number
-    readonly superMultiplier: number
-    /** ボス戦の開始時にこのコンボ以上なら、最初の正解が必殺技（先制必殺技） */
-    readonly bossOpeningMin: number
+  /** ひっさつ（design.md 4.5、M7 の D1〜D3） */
+  readonly special: {
+    /** ゲージの長さ（正解で +1。満タンで ためられる） */
+    readonly gaugeMax: number
+    /** ためて正解したときの倍率 */
+    readonly multiplier: number
   }
   readonly player: {
     readonly baseHp: number
@@ -59,6 +56,12 @@ export type Balance = {
     readonly futatsukeshi: SpellBalance & {
       /** 消すまちがいの数 */
       readonly removeCount: number
+    }
+    readonly hinotama: SpellBalance & {
+      /** 次の正解の強め方（M7 の D3）。plus：★×弱点 ＋ plus。double：★ × multiplier（弱点と重ならない） */
+      readonly effect: 'plus' | 'double'
+      readonly plus: number
+      readonly multiplier: number
     }
   }
   readonly relief: {
@@ -104,14 +107,11 @@ export const BALANCE = {
     challenge: [2, 8, 20, 30, 40],
   },
   genreChoicesPerTurn: 4,
-  starPreview: false,
+  starPreview: true,
   weaknessMultiplier: 2,
-  combo: {
-    specialEvery: 3,
-    specialMultiplier: 2,
-    superAt: 10,
-    superMultiplier: 3,
-    bossOpeningMin: 3,
+  special: {
+    gaugeMax: 3,
+    multiplier: 2,
   },
   player: {
     baseHp: 10,
@@ -127,6 +127,7 @@ export const BALANCE = {
     iyashi: { learnLevel: 1, mpCost: 3, since: 'v0.1', healRate: 0.5 },
     miyaburu: { learnLevel: 2, mpCost: 1, since: 'v0.1' },
     futatsukeshi: { learnLevel: 3, mpCost: 2, since: 'v0.1', removeCount: 2 },
+    hinotama: { learnLevel: 4, mpCost: 2, since: 'v0.2', effect: 'plus', plus: 2, multiplier: 2 },
     yobinaoshi: { learnLevel: 6, mpCost: 1, since: 'v0.3' },
     mamorinotate: { learnLevel: 10, mpCost: 4, since: 'v0.3' },
   },

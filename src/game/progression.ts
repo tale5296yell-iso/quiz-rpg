@@ -39,11 +39,11 @@ export function nextLevelExp(level: number, balance: Balance): number | null {
 }
 
 /**
- * v0.1 で実装する呪文（BALANCE の since が v0.1 のもの。M2 の D12）。
+ * 実装済みの呪文（BALANCE の since が v0.3 より前のもの。M2 の D12、M7 の D10）。
  * v0.3 の呪文は、レベルが届いても習得したことにしない（未実装の呪文を「おぼえた！」と出さないため）。
  */
 export function implementedSpells(balance: Balance): SpellId[] {
-  return SPELL_IDS.filter((id) => balance.spells[id].since === 'v0.1')
+  return SPELL_IDS.filter((id) => balance.spells[id].since !== 'v0.3')
 }
 
 /** そのレベルで習得している呪文（習得レベルの順） */

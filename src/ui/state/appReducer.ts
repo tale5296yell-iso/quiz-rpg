@@ -19,6 +19,7 @@ import { buildTimeline } from '../effects/timeline.ts'
 import { type PlaytestLog, updateLog } from '../playtest/log.ts'
 import { visibleTipIds } from '../view/battleView.ts'
 import { type AppAction, type AppState, currentSave, playKey, readyCtx } from './appState.ts'
+import { shouldAutoAdvance } from './field.ts'
 
 export function initialState(device: DeviceSettings, playtestLog: PlaytestLog): AppState {
   return {
@@ -230,6 +231,11 @@ function reduce(state: AppState, action: AppAction): AppState {
         if (stepped === next) break
         next = stepped
         seq = stepped.eventSeq
+      }
+      // フィールドで止まる理由がなければ、続けて1回だけ advance を当てる（M7 の D5）。
+      // 無効なら（同じ参照）、そのままフィールドで止まり［すすむ］を待つ
+      if (next !== save && shouldAutoAdvance(next)) {
+        next = step(next, { type: 'advance', seq: next.eventSeq }, ctx)
       }
       if (next === save) return state
       // 出ていた説明を、見たことにする（D24）

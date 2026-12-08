@@ -2,7 +2,7 @@
 
 import { describe, expect, it } from 'vitest'
 import { fixtureContext } from '../../../tests/fixtures/content.ts'
-import { act, fightUntilEnd, fresh, runOf } from '../../../tests/fixtures/play.ts'
+import { act, enter, fightUntilEnd, fresh, runOf } from '../../../tests/fixtures/play.ts'
 import type { Save } from '../../data/saveSchema.ts'
 import { outcomeView } from './outcomeView.ts'
 
@@ -14,7 +14,7 @@ function bossBattle(exp: number): Save {
     progress: { ...fresh().progress, exp },
     tutorial: { firstBattleDone: true, seenTips: [] },
   }
-  const entered = act(base, { type: 'startArea', areaId: 'forest', seed: 5 }, ctx)
+  const entered = enter(base, ctx, 5)
   const run = runOf(entered)
   const atBoss: Save = { ...entered, run: { ...run, defeatedCount: 4, battle: null } }
   return act(atBoss, { type: 'advance' }, ctx)
@@ -38,11 +38,7 @@ describe('outcomeView', () => {
   })
 
   it('ザコに勝つと経験値と進み具合が出る。弱点は判明していなければ null', () => {
-    const entered = act(
-      { ...fresh(), tutorial: { firstBattleDone: true, seenTips: [] } },
-      { type: 'startArea', areaId: 'forest', seed: 5 },
-      ctx,
-    )
+    const entered = enter({ ...fresh(), tutorial: { firstBattleDone: true, seenTips: [] } }, ctx, 5)
     const won = fightUntilEnd(entered, ctx, true)
     const v = outcomeView(won, ctx)
     expect(v?.result).toBe('won')

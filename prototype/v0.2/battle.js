@@ -1,5 +1,5 @@
 // 戦闘画面の試作（仮のデータで動く。本体の src/game とはつながない）
-import { CREST, decorateWindows, drawDayForest, drawNightForest, GENRE_ICON, MONSTER_ART } from './art.js'
+import { BACKDROP, CREST, decorateWindows, drawDayForest, drawNightForest, GENRE_ICON, MONSTER_ART } from './art.js'
 import { FOREST_ORDER, GENRES, MONSTERS, QUESTIONS, ruby, SPELLS } from './data.js'
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
@@ -69,6 +69,7 @@ export function startBattle(app, game, opts = {}) {
   <div class="battle">
     <div class="scene">
       <svg class="stage" viewBox="0 0 375 345" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+      <img class="bgimg" alt="" hidden>
       <svg class="grain" viewBox="0 0 375 345" preserveAspectRatio="none" aria-hidden="true"><rect width="375" height="345" filter="url(#fGrain)"/></svg>
       <button class="gear" aria-label="せってい"><span>${ICON.gear}</span></button>
       <div class="prog" aria-label="すすみぐあい"></div>
@@ -181,7 +182,14 @@ export function startBattle(app, game, opts = {}) {
     b.enemy = { id, ...m, maxHp: m.hp }
     b.weakKnown = !!game.zukan[id]
     root.classList.toggle('boss', !!m.boss)
-    if (m.boss) drawNightForest($('.stage'))
+    const bd = m.boss ? null : BACKDROP.forest, bgimg = $('.bgimg')
+    bgimg.hidden = !bd
+    scene.classList.toggle('painted', !!bd)
+    if (bd) {
+      bgimg.src = bd.img
+      bgimg.style.objectPosition = `50% ${bd.y}%`
+      $('.stage').innerHTML = ''
+    } else if (m.boss) drawNightForest($('.stage'))
     else drawDayForest($('.stage'))
     renderProg()
     renderPlate()
@@ -190,7 +198,8 @@ export function startBattle(app, game, opts = {}) {
     tab.hidden = true
     const mon = $('.mon')
     const art = MONSTER_ART[id]
-    mon.innerHTML = art.img ? `<div class="pic"><img src="${art.img}" alt="" draggable="false"></div>` : art.svg
+    const blink = art.blink ? `<img class="blinkimg" src="${art.blink}" alt="" draggable="false" style="--ex:${art.eyes[0]}%;--ey:${art.eyes[1]}%;--erx:${art.eyes[2]}%;--ery:${art.eyes[3]}%">` : ''
+    mon.innerHTML = art.img ? `<div class="pic"><img src="${art.img}" alt="" draggable="false">${blink}</div>` : art.svg
     art.decorate?.(mon)
     sizeMonster()
     b.busy = true

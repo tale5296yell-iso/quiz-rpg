@@ -492,9 +492,13 @@ function decorateKumagon(root) {
   }
 }
 
+/** 戦闘の背景（画像生成の試し）。y は 画像の たての 見せる位置（%） */
+export const BACKDROP = { forest: { img: 'assets/bg-battle-forest.jpg', y: 40 } }
+
 export const MONSTER_ART = {
   // 画像生成で作った絵（試し）。svg の代わりに img を使う
-  kinokon: { img: 'assets/kinokon.png', w: 594, h: 720 },
+  // blink：目を とじた絵。eyes の だ円（%）の 中だけを 一瞬 かさねる
+  kinokon: { img: 'assets/kinokon.png', blink: 'assets/kinokon-blink.png', eyes: [55.6, 47.2, 22, 12], w: 594, h: 720 },
   kinokonSvg: { svg: KINOKON, decorate: decorateKinokon, w: 200, h: 200 },
   mokomoko: { svg: MOKOMOKO, decorate: decorateMokomoko, w: 200, h: 200 },
   kumagon: { svg: KUMAGON, decorate: decorateKumagon, w: 250, h: 240 },

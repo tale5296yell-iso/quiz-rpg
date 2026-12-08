@@ -42,7 +42,7 @@ for (const viewport of VIEWPORTS) {
     let sheetChecked = false
     for (let turn = 0; turn < 12; turn++) {
       await idle(page)
-      if (await page.locator('.msg .rw').isVisible()) break
+      if (await page.locator('.msg-verdict-win').isVisible()) break
       // ジャンル選択
       await expect(page.locator('.gbtn').first()).toBeEnabled()
       await expectLayout(page, 'ジャンル選択')
@@ -72,7 +72,7 @@ for (const viewport of VIEWPORTS) {
       await expect(next).toBeVisible()
       const answerToNext = Date.now() - answeredAt
       await expectLayout(page, '結果表示')
-      if (await page.locator('.msg .rw').isVisible()) {
+      if (await page.locator('.msg-verdict-win').isVisible()) {
         turns.push({ answerToNext, nextToGenre: 0 })
         break
       }
@@ -82,7 +82,7 @@ for (const viewport of VIEWPORTS) {
       await page.locator('.msg-has-next .msg-body').click()
       await idle(page)
       // とどめの後は、倒れる演出の後にザコの勝利のまとめ
-      if (await page.locator('.msg .rw').isVisible()) {
+      if (await page.locator('.msg-verdict-win').isVisible()) {
         turns.push({ answerToNext, nextToGenre: 0 })
         break
       }
@@ -91,7 +91,7 @@ for (const viewport of VIEWPORTS) {
     }
 
     // ザコの勝利のまとめ
-    await expect(page.locator('.msg .rw')).toBeVisible()
+    await expect(page.locator('.msg-verdict-win')).toBeVisible()
     await expectLayout(page, 'ザコの勝利のまとめ')
     await settle(page)
 

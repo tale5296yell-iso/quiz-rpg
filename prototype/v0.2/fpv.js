@@ -280,7 +280,7 @@ export function drawScene(svg, k, opt = {}) {
 }
 
 /* ---------- 画像生成の景色（試し）。区間ごとの絵が そろうまでは 同じ絵を 時間帯の色で 変える ---------- */
-export const PAINTED = { img: 'assets/field-forest-1.jpg', w: 788, h: 1400, vp: { x: 392, y: 700 }, sign: { x: 221, y: 771, w: 82 }, peek: { x: 556, y: 732 } }
+export const PAINTED = { img: 'assets/field-forest-1.jpg', w: 788, h: 1400, vp: { x: 392, y: 700 }, sign: { x: 221, y: 771, w: 80, rot: -7 }, peek: { x: 556, y: 732 } }
 
 /** 画像の景色を描く。返り値は drawScene と同じ形（座標は 画像の座標） */
 export function drawPainted(svg, k, opt = {}) {
@@ -294,7 +294,8 @@ export function drawPainted(svg, k, opt = {}) {
   const out = { vp: P.vp }
   if (k === 0) {
     // 看板の 文字（絵の 看板は 白紙で 作ってもらった）
-    E(svg, 'text', { x: P.sign.x, y: P.sign.y + 8, 'text-anchor': 'middle', 'font-size': 23, 'font-weight': 900, fill: '#4a2a10', textLength: P.sign.w, lengthAdjust: 'spacingAndGlyphs', class: 'signtxt' }).textContent = 'はじまりの森'
+    // 板が 左回りに かたむいているので、文字も 同じだけ 回す
+    E(svg, 'text', { x: 0, y: 8, transform: `translate(${P.sign.x} ${P.sign.y}) rotate(${P.sign.rot})`, 'text-anchor': 'middle', 'font-size': 23, 'font-weight': 900, fill: '#4a2a10', textLength: P.sign.w, lengthAdjust: 'spacingAndGlyphs', class: 'signtxt' }).textContent = 'はじまりの森'
   }
   if (night) {
     // 夜：むらさきを かけて 暗くし、奥に 霧

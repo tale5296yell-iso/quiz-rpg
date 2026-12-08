@@ -111,6 +111,17 @@ ruby rt { font-size: .5em; letter-spacing: 0; font-weight: 700; }
   animation: blink-img 4.3s step-end infinite 1.2s; }
 @keyframes blink-img { 0% { opacity: 0; } 93% { opacity: 1; } 96% { opacity: 0; } }
 .mon.hit .blinkimg, .mon.down .blinkimg { display: none; }
+/* ボスの 腕：肩を 軸に ゆっくり 上げ下げ。こうげきで ふりかぶって ふりおろす */
+.mon .pic img.arm { position: absolute; inset: 0; filter: none; }
+.mon .arm-l { animation: arm-l 2.6s ease-in-out infinite; }
+.mon .arm-r { animation: arm-r 2.6s ease-in-out infinite -1.3s; }
+@keyframes arm-l { 50% { transform: rotate(6deg); } }
+@keyframes arm-r { 50% { transform: rotate(-6deg); } }
+.mon.lunge .arm-l { animation: swing-l .5s ease-in-out; }
+.mon.lunge .arm-r { animation: swing-r .5s ease-in-out; }
+@keyframes swing-l { 35% { transform: rotate(16deg); } 70% { transform: rotate(-8deg); } }
+@keyframes swing-r { 35% { transform: rotate(-16deg); } 70% { transform: rotate(8deg); } }
+.mon.hit img.arm, .mon.down img.arm { transform-origin: 50% 50% !important; }
 /* 背景を 画像にした とき */
 .scene .bgimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .scene.painted .grain { display: none; }
@@ -121,7 +132,7 @@ ruby rt { font-size: .5em; letter-spacing: 0; font-weight: 700; }
 @keyframes appear { from { transform: translateX(-50%) translateY(30px) scale(.6); opacity: 0; } }
 .mon.hit :is(svg, img) { animation: hit .45s; }
 @keyframes hit { 0% { filter: brightness(3); transform: translateX(0); } 20% { transform: translateX(-8px); } 40% { filter: brightness(2.2); transform: translateX(7px); } 60% { transform: translateX(-4px); } 100% { filter: none; transform: none; } }
-.mon.lunge :is(svg, img) { animation: lunge .5s; }
+.mon.lunge svg, .mon.lunge .pic { animation: lunge .5s; }
 @keyframes lunge { 40% { transform: translateY(14px) scale(1.12); } 100% { transform: none; } }
 .mon.down :is(svg, img) { animation: down .9s forwards; }
 @keyframes down { 0% { filter: brightness(2); } 30% { filter: brightness(1.4) saturate(.5); transform: translateY(0); } 100% { filter: brightness(2) saturate(0); transform: translateY(18px) scaleY(.2); opacity: 0; } }

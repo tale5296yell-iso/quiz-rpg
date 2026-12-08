@@ -200,7 +200,9 @@ export function startBattle(app, game, opts = {}) {
     const mon = $('.mon')
     const art = MONSTER_ART[id]
     const blink = art.blink ? `<img class="blinkimg" src="${art.blink}" alt="" draggable="false" style="--ex:${art.eyes[0]}%;--ey:${art.eyes[1]}%;--erx:${art.eyes[2]}%;--ery:${art.eyes[3]}%">` : ''
-    mon.innerHTML = art.img ? `<div class="pic"><img src="${art.img}" alt="" draggable="false">${blink}</div>` : art.svg
+    const pc = (v, n) => `${((v / n) * 100).toFixed(2)}%`
+    const arms = (art.arms ?? []).map((a) => `<img class="arm arm-${a.side}" src="${art.full}" alt="" draggable="false" style="clip-path:polygon(${a.poly.map(([x, y]) => `${pc(x, art.w)} ${pc(y, art.h)}`).join(',')});transform-origin:${pc(a.pivot[0], art.w)} ${pc(a.pivot[1], art.h)}">`).join('')
+    mon.innerHTML = art.img ? `<div class="pic"><img src="${art.img}" alt="" draggable="false">${arms}${blink}</div>` : art.svg
     art.decorate?.(mon)
     sizeMonster()
     b.busy = true

@@ -505,7 +505,14 @@ export const MONSTER_ART = {
   kinokon: { img: 'assets/kinokon.png', blink: 'assets/kinokon-blink.png', eyes: [55.6, 47.2, 22, 12], w: 594, h: 720 },
   kinokonSvg: { svg: KINOKON, decorate: decorateKinokon, w: 200, h: 200 },
   mokomoko: { svg: MOKOMOKO, decorate: decorateMokomoko, w: 200, h: 200 },
-  kumagon: { img: 'assets/kumagon.png', w: 753, h: 800 },
+  // ボス：腕のない絵を 土台にし、元の絵から 腕だけを 切りぬいて 肩を 軸に 動かす（座標は 753×800 の 画像の 座標）
+  kumagon: {
+    img: 'assets/kumagon-noarms.png', full: 'assets/kumagon.png', blink: 'assets/kumagon-blink.png', eyes: [53.5, 15.6, 10.5, 4.6], w: 753, h: 800,
+    arms: [
+      { side: 'l', pivot: [262, 330], poly: [[0, 196], [140, 196], [200, 296], [268, 312], [280, 400], [266, 482], [175, 490], [100, 480], [30, 450], [0, 390]] },
+      { side: 'r', pivot: [530, 330], poly: [[753, 196], [612, 196], [553, 296], [522, 312], [512, 400], [528, 482], [620, 490], [705, 480], [753, 440]] },
+    ],
+  },
   kumagonSvg: { svg: KUMAGON, decorate: decorateKumagon, w: 250, h: 240 },
 }
 

@@ -6,15 +6,21 @@ import {
   containsText,
   DEV_MARKERS,
   entryChunkPaths,
+  hasImmutableAssets,
+  hasNoindex,
+  MAX_CHUNK_BYTES,
   TEST_ONLY_MARKERS,
 } from './lib/check-dist.ts'
 
-const INDEX = '<script type="module" crossorigin src="/assets/index-abc.js"></script>'
+const NOINDEX = '<meta name="robots" content="noindex, nofollow" />'
+const INDEX = `${NOINDEX}<script type="module" crossorigin src="/assets/index-abc.js"></script>`
+const HEADERS = '/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n'
 
 const base = {
   indexHtml: INDEX,
   fixtureMarkers: ['てすと：いきもの'],
   devMarkers: ['じぶんの HP を 1'],
+  headersFile: HEADERS,
 }
 
 describe('containsText', () => {
@@ -29,6 +35,19 @@ describe('containsText', () => {
 describe('entryChunkPaths', () => {
   it('index.html の module の script を読む', () => {
     expect(entryChunkPaths(INDEX)).toEqual(['assets/index-abc.js'])
+  })
+
+  it('先読みする依存のチャンク（modulepreload）も、最初に読むチャンクに数える', () => {
+    const html = `${INDEX}<link rel="modulepreload" crossorigin href="/assets/vendor-1.js">`
+    expect(entryChunkPaths(html)).toEqual(['assets/index-abc.js', 'assets/vendor-1.js'])
+  })
+})
+
+describe('hasNoindex', () => {
+  it('robots の noindex の meta を見つける', () => {
+    expect(hasNoindex(NOINDEX)).toBe(true)
+    expect(hasNoindex('<meta name="robots" content="index">')).toBe(false)
+    expect(hasNoindex('<title>noindex</title>')).toBe(false)
   })
 })
 
@@ -65,6 +84,65 @@ describe('checkDist', () => {
       questionSample: 'もりの もんだい',
     })
     expect(report.errors.join()).toContain('エントリー')
+  })
+
+  it('問題が、先読みする依存のチャンクに入っていてもエラー', () => {
+    const report = checkDist({
+      ...base,
+      indexHtml: `${INDEX}<link rel="modulepreload" href="/assets/vendor-1.js">`,
+      files: [
+        { path: 'assets/index-abc.js', content: 'main' },
+        { path: 'assets/vendor-1.js', content: 'もりの もんだい' },
+      ],
+      questionSample: 'もりの もんだい',
+    })
+    expect(report.errors.join()).toContain('assets/vendor-1.js')
+  })
+
+  it('JS のチャンクが上限を超えたらエラー（CSS などは数えない）', () => {
+    const big = 'a'.repeat(MAX_CHUNK_BYTES + 1)
+    const report = checkDist({
+      ...base,
+      files: [
+        { path: 'assets/index-abc.js', content: big },
+        { path: 'index.html', content: big },
+      ],
+      questionSample: null,
+    })
+    expect(report.errors).toHaveLength(1)
+    expect(report.errors.join()).toContain('assets/index-abc.js')
+  })
+
+  it('noindex の meta と _headers がなければエラー', () => {
+    const report = checkDist({
+      ...base,
+      indexHtml: '<script type="module" src="/assets/index-abc.js"></script>',
+      files: [{ path: 'assets/index-abc.js', content: '' }],
+      questionSample: null,
+      headersFile: null,
+    })
+    expect(report.errors.join()).toContain('noindex')
+    expect(report.errors.join()).toContain('_headers')
+  })
+
+  it('_headers に /assets/* の長いキャッシュがなければエラー', () => {
+    const report = checkDist({
+      ...base,
+      files: [{ path: 'assets/index-abc.js', content: '' }],
+      questionSample: null,
+      headersFile: '/*\n  X-Frame-Options: DENY\n',
+    })
+    expect(report.errors.join()).toContain('キャッシュ')
+  })
+
+  it('immutable が /assets/* の下になければエラー（ほかのパスの下にあっても数えない）', () => {
+    expect(hasImmutableAssets(HEADERS)).toBe(true)
+    expect(hasImmutableAssets(`# コメント\n${HEADERS}`)).toBe(true)
+    expect(
+      hasImmutableAssets(
+        '/assets/*\n  X-Test: 1\n/other/*\n  Cache-Control: max-age=1, immutable\n',
+      ),
+    ).toBe(false)
   })
 
   it('問題が0件なら、確かめを省いたと知らせる', () => {

@@ -1,3 +1,6 @@
-# esbuild（tsx が使う）のビルドスクリプトを許可する
+# 依存パッケージのビルドスクリプトを、1つずつ明示して許可する
 allowBuilds:
+  # tsx が使う
   esbuild: true
+  # wrangler が使う（Workers の実行環境。OS ごとのバイナリを確かめる）。M6 で公開のために入れた
+  workerd: true

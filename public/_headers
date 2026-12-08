@@ -1,0 +1,4 @@
+# Cloudflare Workers の静的配信のヘッダー（M6 の D5）
+# /assets/ のファイル名にはハッシュが付くので、長くキャッシュさせる。index.html は既定（毎回確かめる）のまま
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

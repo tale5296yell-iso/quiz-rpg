@@ -1,13 +1,22 @@
 // 保存先のテスト（M4 の C1・C2・C6〜C8）。テストごとに fake-indexeddb の IDBFactory を作る（global を汚さない）。
 
 import { IDBFactory, IDBKeyRange } from 'fake-indexeddb'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { fixtureContext } from '../../tests/fixtures/content.ts'
 import { act, choose, veteran } from '../../tests/fixtures/play.ts'
 import type { SaveV1 } from '../data/saveSchema.ts'
 import { createSaveDb } from './db.ts'
 import { decodeSave, rawSaveId } from './decode.ts'
-import { createMemoryStore, type OpenOptions, openSaveStore } from './saveStore.ts'
+import {
+  createMemoryStore,
+  isReconnectable,
+  type OpenOptions,
+  openSaveStore,
+  SAVE_TIMEOUT_ERROR,
+  WRITE_TIMEOUT_MS,
+  withReconnect,
+  withTimeout,
+} from './saveStore.ts'
 
 const ctx = fixtureContext('full')
 const DB = 'test-saves'
@@ -107,7 +116,10 @@ describe('openSaveStore（IndexedDB）', () => {
     const count = counter()
     const store = await openSaveStore(options(new IDBFactory(), { persist: count.persist }))
     store.close()
-    await expect(store.put(withId(veteran(0), 'a'))).rejects.toThrow()
+    // 自分で閉じた後は開き直さない（M6 の D7。開き直せば fake-indexeddb では書けてしまうので、reject が開き直さなかった証拠）
+    await expect(store.put(withId(veteran(0), 'a'))).rejects.toMatchObject({
+      name: 'DatabaseClosedError',
+    })
     await expect(store.put(withId(veteran(0), 'a'))).rejects.toThrow()
     expect(count.calls).toBe(0)
   })
@@ -126,7 +138,10 @@ describe('openSaveStore（IndexedDB）', () => {
     newer.dexie.version(2).stores({ saves: 'id', extra: 'id' })
     await newer.dexie.open()
     expect(changed).toBe(1)
-    await expect(store.put(withId(veteran(0), 'a'))).rejects.toThrow()
+    // 新しい版で閉じた後は開き直さない（M6 の D7。開き直そうとすれば、古い版の open の VersionError になる）
+    await expect(store.put(withId(veteran(0), 'a'))).rejects.toMatchObject({
+      name: 'DatabaseClosedError',
+    })
     newer.dexie.close()
   })
 })
@@ -171,5 +186,153 @@ describe('createMemoryStore', () => {
     const rows = await store.loadAll()
     expect(rows).toHaveLength(2)
     expect(rows).toContainEqual(withId(veteran(2), 'a'))
+  })
+})
+
+describe('接続が切れたときの書き直し（M6 の D7）', () => {
+  function named(name: string, inner?: unknown): Error {
+    const error = new Error(name)
+    error.name = name
+    return inner === undefined ? error : Object.assign(error, { inner })
+  }
+
+  it('接続の切れのエラーを見分ける（そのものか、AbortError の inner）', () => {
+    expect(isReconnectable(named('UnknownError'))).toBe(true)
+    expect(isReconnectable(named('InvalidStateError'))).toBe(true)
+    expect(isReconnectable(named('DatabaseClosedError'))).toBe(true)
+    expect(isReconnectable(named('AbortError', named('UnknownError')))).toBe(true)
+    // 開き直しても直らないもの
+    expect(isReconnectable(named('QuotaExceededError'))).toBe(false)
+    expect(isReconnectable(named('AbortError', named('QuotaExceededError')))).toBe(false)
+    expect(isReconnectable(named('AbortError'))).toBe(false)
+    expect(isReconnectable('UnknownError')).toBe(false)
+  })
+
+  function harness(failures: readonly Error[], canReconnect = true) {
+    const queue = [...failures]
+    const written: SaveV1[] = []
+    let reconnects = 0
+    const put = withReconnect(
+      (save) => {
+        const failure = queue.shift()
+        if (failure !== undefined) return Promise.reject(failure)
+        written.push(save)
+        return Promise.resolve()
+      },
+      () => {
+        reconnects++
+        return Promise.resolve()
+      },
+      () => canReconnect,
+      WRITE_TIMEOUT_MS,
+    )
+    return {
+      put,
+      written,
+      get reconnects() {
+        return reconnects
+      },
+    }
+  }
+
+  it('接続が切れて失敗したら、開き直して1回だけ書き直す', async () => {
+    const h = harness([named('AbortError', named('UnknownError'))])
+    const save = withId(veteran(0), 'a')
+    await h.put(save)
+    expect(h.reconnects).toBe(1)
+    expect(h.written).toEqual([save])
+  })
+
+  it('書き直しも失敗したら reject する（2回目は開き直さない）', async () => {
+    const h = harness([named('UnknownError'), named('UnknownError')])
+    await expect(h.put(withId(veteran(0), 'a'))).rejects.toThrow('UnknownError')
+    expect(h.reconnects).toBe(1)
+    expect(h.written).toEqual([])
+  })
+
+  it('容量不足などは開き直さずに reject する', async () => {
+    const h = harness([named('QuotaExceededError')])
+    await expect(h.put(withId(veteran(0), 'a'))).rejects.toThrow('QuotaExceededError')
+    expect(h.reconnects).toBe(0)
+  })
+
+  it('自分で閉じた後（別のタブの新しい版など）は、開き直さない', async () => {
+    const h = harness([named('DatabaseClosedError')], false)
+    await expect(h.put(withId(veteran(0), 'a'))).rejects.toThrow('DatabaseClosedError')
+    expect(h.reconnects).toBe(0)
+  })
+})
+
+describe('書き込みの時間の上限（M6 の D7。エンジニア役の実装レビューの必須1・再レビューの推奨1）', () => {
+  function lost(): Error {
+    const error = new Error('lost')
+    error.name = 'UnknownError'
+    return error
+  }
+
+  it('開き直しの open が応答しないとき、時間切れで reject する（時間切れは開き直しの対象にしない）', async () => {
+    vi.useFakeTimers()
+    try {
+      let reconnects = 0
+      const put = withReconnect(
+        () => Promise.reject(lost()),
+        () => {
+          reconnects++
+          return new Promise(() => undefined)
+        },
+        () => true,
+        WRITE_TIMEOUT_MS,
+      )
+      const settled = expect(put(withId(veteran(0), 'a'))).rejects.toMatchObject({
+        name: SAVE_TIMEOUT_ERROR,
+      })
+      await vi.advanceTimersByTimeAsync(WRITE_TIMEOUT_MS)
+      await settled
+      expect(reconnects).toBe(1)
+      expect(isReconnectable(Object.assign(new Error('t'), { name: SAVE_TIMEOUT_ERROR }))).toBe(
+        false,
+      )
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('時間切れの後に開き直しが遅れて終わっても、古い save は書き直さない（新しい save を上書きしない）', async () => {
+    vi.useFakeTimers()
+    try {
+      const written: SaveV1[] = []
+      let finishReconnect: () => void = () => undefined
+      let calls = 0
+      const put = withReconnect(
+        (save) => {
+          calls++
+          if (calls === 1) return Promise.reject(lost())
+          written.push(save)
+          return Promise.resolve()
+        },
+        () =>
+          new Promise<void>((resolve) => {
+            finishReconnect = resolve
+          }),
+        () => true,
+        WRITE_TIMEOUT_MS,
+      )
+      const old = withId(veteran(0), 'a', 1)
+      const settled = expect(put(old)).rejects.toMatchObject({ name: SAVE_TIMEOUT_ERROR })
+      await vi.advanceTimersByTimeAsync(WRITE_TIMEOUT_MS)
+      await settled
+      // 列が次へ進み、新しい save が書かれた後で、開き直しが終わる
+      const newer = withId(veteran(1), 'a', 2)
+      await put(newer)
+      finishReconnect()
+      await vi.advanceTimersByTimeAsync(0)
+      expect(written).toEqual([newer])
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('時間内に終われば、その値のまま返す', async () => {
+    await expect(withTimeout(Promise.resolve(3), WRITE_TIMEOUT_MS)).resolves.toBe(3)
   })
 })

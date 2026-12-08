@@ -1,6 +1,7 @@
 // 戦闘画面（design.md 6.2・3.2・4.3〜4.13、M3 の 2.4〜2.6）。
 // 見え方は battleView（純粋関数）が決める。演出の再生中は、cue の値（敵の HP・主人公の HP・MP）とメッセージを出す。
 
+import type { ReactNode } from 'react'
 import { toPlainText } from '../../data/furigana.ts'
 import { comboHint } from '../../game/damage.ts'
 import { type GenreId, type SpellId, STARS, type Stars } from '../../game/types.ts'
@@ -95,9 +96,39 @@ export function BattleScreen(props: PlayProps) {
   const cast = (spell: SpellId, via: 'shortcut' | 'menu') =>
     guard(() => sendGame(dispatch, save, [{ type: 'castSpell', spell }], via))
 
+  // 上の段の部品。高い画面ではヘッダーに、短い画面（`short:`。M6 の D6）では敵の舞台の中に置く
+  const settingsButton = (
+    <button
+      type="button"
+      onClick={guard(() => dispatch({ type: 'settings', open: true, now: Date.now() }))}
+      className="text-ui min-h-14 min-w-14 rounded-2xl border-2 border-[var(--wood)] bg-[var(--parchment)] px-2 text-sm font-bold shadow-[0_3px_0_var(--wood-dark)]"
+    >
+      <Ruby text={say(COMMON.settings)} mode={mode} />
+    </button>
+  )
+  // 進み具合（T6）
+  const progress = (
+    <>
+      {view.progress.isBoss
+        ? null
+        : `${progressDots(view.progress.defeated, view.progress.stages)} → `}
+      <Ruby text={say(OUTCOME.boss)} mode={mode} />
+    </>
+  )
+  const weaknessLabel =
+    weakness === null ? (
+      <Ruby text={say(BATTLE.weaknessUnknown)} mode={mode} />
+    ) : (
+      <>
+        <Ruby text={say(BATTLE.weakness)} mode={mode} />：
+        <Ruby text={genreLabel(weakness)} mode={mode} />
+      </>
+    )
+  const weaknessGlow = highlight === 'weaknessField' || revealing ? 'fx-glow' : ''
+
   return (
     <main
-      className={`relative mx-auto flex min-h-dvh w-full max-w-[480px] flex-col gap-1 overflow-x-hidden px-3 pt-1.5 pb-2 ${cue?.effect === 'playerHit' ? 'fx-shake' : ''}`}
+      className={`relative mx-auto flex min-h-dvh w-full max-w-[480px] flex-col gap-1 overflow-x-hidden px-3 pt-1.5 pb-2 short:gap-0.5 short:pt-1 short:pb-0 ${cue?.effect === 'playerHit' ? 'fx-shake' : ''}`}
       key={cue?.effect === 'playerHit' ? `hit-${cueIndex}` : 'battle'}
     >
       {cue?.effect === 'flash' ? (
@@ -107,37 +138,19 @@ export function BattleScreen(props: PlayProps) {
         />
       ) : null}
 
-      {/* 上：せってい・敵の名前・弱点 */}
-      <header className="flex items-center gap-2">
-        <button
-          type="button"
-          onClick={guard(() => dispatch({ type: 'settings', open: true, now: Date.now() }))}
-          className="text-ui min-h-14 min-w-14 rounded-2xl border-2 border-[var(--wood)] bg-[var(--parchment)] px-2 text-sm font-bold shadow-[0_3px_0_var(--wood-dark)]"
-        >
-          <Ruby text={say(COMMON.settings)} mode={mode} />
-        </button>
-        {/* 進み具合（T6）。ヘッダーの高さは変えない */}
+      {/* 上：せってい・敵の名前・弱点（短い画面では敵の舞台の中に置く） */}
+      <header className="flex items-center gap-2 short:hidden">
+        {settingsButton}
+        {/* ヘッダーの高さは変えない */}
         <span className="text-ui text-sm font-bold whitespace-nowrap text-stone-700">
-          {view.progress.isBoss
-            ? null
-            : `${progressDots(view.progress.defeated, view.progress.stages)} → `}
-          <Ruby text={say(OUTCOME.boss)} mode={mode} />
+          {progress}
         </span>
         <div className="flex flex-1 flex-col items-end">
           <span className="text-lg font-bold">
             <Ruby text={view.monster.name} mode={mode} />
           </span>
-          <span
-            className={`text-ui rounded-lg px-1 text-sm font-bold ${highlight === 'weaknessField' || revealing ? 'fx-glow' : ''}`}
-          >
-            {weakness === null ? (
-              <Ruby text={say(BATTLE.weaknessUnknown)} mode={mode} />
-            ) : (
-              <>
-                <Ruby text={say(BATTLE.weakness)} mode={mode} />：
-                <Ruby text={genreLabel(weakness)} mode={mode} />
-              </>
-            )}
+          <span className={`text-ui rounded-lg px-1 text-sm font-bold ${weaknessGlow}`}>
+            {weaknessLabel}
           </span>
         </div>
       </header>
@@ -149,6 +162,12 @@ export function BattleScreen(props: PlayProps) {
         cueIndex={cueIndex}
         bubble={bubble}
         mode={mode}
+        shortTop={{
+          settingsButton,
+          progress,
+          weaknessLabel,
+          weaknessGlow,
+        }}
       />
 
       <MessageBox
@@ -204,7 +223,7 @@ export function BattleScreen(props: PlayProps) {
               disabled={!view.shortcut.castable}
               glow={highlight === 'shortcut'}
               onClick={cast('iyashi', 'shortcut')}
-              className="flex flex-col items-center justify-center py-1 leading-none"
+              className="flex flex-col items-center justify-center py-1 leading-none short:py-0"
             >
               <span>
                 <Ruby text={say(SPELL_TEXT.iyashi.name)} mode={mode} />
@@ -270,41 +289,55 @@ type EnemyPanelProps = {
   readonly cueIndex: number
   readonly bubble: BattleView['bubble']
   readonly mode: PlayProps['mode']
+  /** 短い画面（`short:`）で、ヘッダーの代わりに舞台の中に置く部品（M6 の D6） */
+  readonly shortTop: {
+    readonly settingsButton: ReactNode
+    readonly progress: ReactNode
+    readonly weaknessLabel: ReactNode
+    readonly weaknessGlow: string
+  }
 }
 
-function EnemyPanel({ view, enemyHp, cue, cueIndex, bubble, mode }: EnemyPanelProps) {
+function EnemyPanel({ view, enemyHp, cue, cueIndex, bubble, mode, shortTop }: EnemyPanelProps) {
   const hit = cue?.effect === 'enemyHit'
   const side = bubble !== null && bubble.place === 'enemy' ? bubble : null
   // HP が0なら倒れた見た目（待機の動きを止め、傾けて薄くする。T2）
   const down = enemyHp === 0 && !hit
+  const hpBar = <HpBar label="HP" value={enemyHp} max={view.monster.hp} tone="enemy" />
   return (
-    <section className="stage relative flex flex-col gap-1 rounded-3xl px-3 pt-1.5 pb-1">
-      <div className="relative flex min-h-16 items-center justify-center gap-2">
-        {down && side === null ? (
-          // とどめの一撃の後は、倒れた敵の上に「倒した！」を重ねる（T2。メッセージ欄は解説に使う）。
-          // 吹き出し（チュートリアルの説明など）が出ている間は、重ねずに倒れた見た目だけにする
-          <span className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center">
-            <span className="fx-pop text-ui rounded-xl bg-white/80 px-3 text-2xl font-black text-rose-700">
-              <Ruby text={say(BATTLE.defeatedTag)} mode={mode} />
+    <section className="stage relative flex flex-col gap-1 rounded-3xl px-3 pt-1.5 pb-1 short:gap-0.5 short:px-2 short:pt-0.5 short:pb-0.5">
+      <div className="relative flex min-h-16 items-center justify-center gap-2 short:min-h-14 short:justify-start">
+        {/* 短い画面：左に設定のボタン（高い画面ではヘッダーにある） */}
+        <div className="hidden shrink-0 short:block">{shortTop.settingsButton}</div>
+        {/* 敵の絵と、その上に出すダメージの数字・「倒した！」（短い画面で絵が左に寄っても、絵の上に出す） */}
+        <span className="relative shrink-0">
+          {down && side === null ? (
+            // とどめの一撃の後は、倒れた敵の上に「倒した！」を重ねる（T2。メッセージ欄は解説に使う）。
+            // 吹き出し（チュートリアルの説明など）が出ている間は、重ねずに倒れた見た目だけにする
+            <span className="pointer-events-none absolute top-1/2 left-1/2 z-10 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap short:left-0 short:translate-x-0">
+              <span className="fx-pop text-ui inline-block rounded-xl bg-white/80 px-3 text-2xl font-black text-rose-700">
+                <Ruby text={say(BATTLE.defeatedTag)} mode={mode} />
+              </span>
             </span>
-          </span>
-        ) : null}
-        <span
-          key={hit ? `enemy-${cueIndex}` : 'enemy'}
-          className={`shrink-0 drop-shadow-[0_3px_2px_rgb(0_0_0_/_0.25)] transition-[opacity,transform,filter] duration-500 ${side !== null ? 'text-4xl' : 'text-5xl'} ${hit ? 'fx-shake' : down ? 'rotate-[30deg] opacity-40 grayscale' : 'fx-idle'}`}
-          role="img"
-          aria-label={toPlainText(view.monster.name)}
-        >
-          {view.monster.art.emoji}
-        </span>
-        {hit && cue?.amount !== null && cue?.amount !== undefined ? (
+          ) : null}
           <span
-            key={`dmg-${cueIndex}`}
-            className="fx-float absolute top-0 left-1/2 text-2xl font-black text-rose-600"
+            key={hit ? `enemy-${cueIndex}` : 'enemy'}
+            // 短い画面では小さくする。ボスはザコより1段大きく（登場の「ため」を大きさでも伝える）
+            className={`inline-block drop-shadow-[0_3px_2px_rgb(0_0_0_/_0.25)] transition-[opacity,transform,filter] duration-500 ${view.battle.isBoss ? 'short:text-4xl' : 'short:text-3xl'} ${side !== null ? 'text-4xl' : 'text-5xl'} ${hit ? 'fx-shake' : down ? 'rotate-[30deg] opacity-40 grayscale' : 'fx-idle'}`}
+            role="img"
+            aria-label={toPlainText(view.monster.name)}
           >
-            -{cue.amount}
+            {view.monster.art.emoji}
           </span>
-        ) : null}
+          {hit && cue?.amount !== null && cue?.amount !== undefined ? (
+            <span
+              key={`dmg-${cueIndex}`}
+              className="fx-float absolute top-0 left-1/2 text-2xl font-black text-rose-600"
+            >
+              -{cue.amount}
+            </span>
+          ) : null}
+        </span>
         {side !== null ? (
           // 絵の横に出す（絵を隠さない）
           <Bubble
@@ -314,9 +347,36 @@ function EnemyPanel({ view, enemyHp, cue, cueIndex, bubble, mode }: EnemyPanelPr
             tone={side.id.startsWith('danger') ? 'danger' : 'tip'}
             className="min-w-0 flex-1"
           />
+        ) : (
+          // 短い画面：右に名前・弱点・進み具合と、敵の HP（吹き出しの間は吹き出しに場所を譲る）
+          <div className="hidden min-w-0 flex-1 flex-col items-end leading-tight short:flex">
+            <span className="flex w-full items-baseline justify-between gap-1">
+              <span className="text-ui text-xs font-bold whitespace-nowrap text-stone-700">
+                {shortTop.progress}
+              </span>
+              <span className="text-base font-bold">
+                <Ruby text={view.monster.name} mode={mode} />
+              </span>
+            </span>
+            <span className={`text-ui rounded-lg px-1 text-xs font-bold ${shortTop.weaknessGlow}`}>
+              {shortTop.weaknessLabel}
+            </span>
+            <div className="w-full">{hpBar}</div>
+          </div>
+        )}
+      </div>
+      {/* 敵の HP。短い画面では、吹き出しが出ている間だけ下の段に出し、弱点の欄も添える
+          （T3 は弱点の欄を光らせる。ほかのときは右の欄の中） */}
+      <div className={`flex items-center gap-2 ${side === null ? 'short:hidden' : ''}`}>
+        <div className="min-w-0 flex-1">{hpBar}</div>
+        {side !== null ? (
+          <span
+            className={`text-ui hidden shrink-0 rounded-lg px-1 text-xs font-bold short:inline ${shortTop.weaknessGlow}`}
+          >
+            {shortTop.weaknessLabel}
+          </span>
         ) : null}
       </div>
-      <HpBar label="HP" value={enemyHp} max={view.monster.hp} tone="enemy" />
     </section>
   )
 }
@@ -590,7 +650,7 @@ function PlayerPanel({ view, hp, mp, cue, cueIndex, mode, balance }: PlayerPanel
   const maxMp = cue?.maxMp ?? p.maxMp
   const hint = cue === null ? view.comboHint : comboHint(cue.combo, false, balance)
   return (
-    <section className="panel relative flex flex-col gap-1 rounded-2xl px-3 py-1">
+    <section className="panel relative flex flex-col gap-1 rounded-2xl px-3 py-1 short:gap-0.5 short:py-0.5">
       {(cue?.effect === 'playerHit' || cue?.effect === 'heal') && cue.amount !== null ? (
         <span
           key={`p-${cueIndex}`}
@@ -600,11 +660,12 @@ function PlayerPanel({ view, hp, mp, cue, cueIndex, mode, balance }: PlayerPanel
           {cue.amount}
         </span>
       ) : null}
-      <div className="flex items-baseline justify-between text-sm font-bold">
-        <span>
+      {/* 短い画面では1段目を折り返さない。長い名前は省略して、コンボと予告（11.1）を残す */}
+      <div className="flex items-baseline justify-between gap-1 text-sm font-bold short:whitespace-nowrap">
+        <span className="min-w-0 short:truncate">
           {p.name} <Ruby text={say(COMMON.level, { level })} mode={mode} />
         </span>
-        <span className="text-ui">
+        <span className="text-ui short:shrink-0">
           <Ruby text={say(BATTLE.combo, { n: combo })} mode={mode} />
           {hint.nextSpecial ? (
             <span className="ml-1 text-amber-600">
@@ -617,15 +678,23 @@ function PlayerPanel({ view, hp, mp, cue, cueIndex, mode, balance }: PlayerPanel
           ) : null}
         </span>
       </div>
-      <HpBar
-        label="HP"
-        value={hp}
-        max={maxHp}
-        tone="hp"
-        danger={view.danger && cue === null}
-        dangerLabel={say(BATTLE.dangerLabel)}
-      />
-      <HpBar label="MP" value={mp} max={maxMp} tone="mp" />
+      {/* 短い画面では HP と MP を横に並べて1段にする（M6 の D6。HP の方を広く） */}
+      <div className="flex flex-col gap-1 short:flex-row short:gap-2">
+        <div className="min-w-0 short:flex-[3]">
+          <HpBar
+            label="HP"
+            value={hp}
+            max={maxHp}
+            tone="hp"
+            danger={view.danger && cue === null}
+            dangerLabel={<Ruby text={say(BATTLE.dangerLabel)} mode={mode} />}
+            compactOnShort
+          />
+        </div>
+        <div className="min-w-0 short:flex-[2]">
+          <HpBar label="MP" value={mp} max={maxMp} tone="mp" compactOnShort />
+        </div>
+      </div>
     </section>
   )
 }

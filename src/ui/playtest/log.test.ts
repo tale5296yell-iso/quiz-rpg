@@ -6,10 +6,11 @@ import { fixtureContent } from '../../../tests/fixtures/content.ts'
 import type { SaveV1 } from '../../data/saveSchema.ts'
 import { BALANCE } from '../../game/balance.ts'
 import type { ActionBody } from '../../game/run.ts'
+import type { GenreId, Stars } from '../../game/types.ts'
 import { DEFAULT_DEVICE } from '../device/deviceSettings.ts'
 import { appReducer } from '../state/appReducer.ts'
 import { type AppState, currentSave, playKey, type Via } from '../state/appState.ts'
-import { type LogEntry, type PlayerLog, summarizeLog } from './log.ts'
+import { genreStarTable, type LogEntry, type PlayerLog, summarizeLog } from './log.ts'
 
 let clock = 0
 
@@ -352,5 +353,92 @@ describe('説明の記録（D24・D26）', () => {
     expect(hints).toEqual(
       expect.arrayContaining(['ui:spellHint:miyaburu', 'ui:spellHint:futatsukeshi']),
     )
+  })
+})
+
+describe('プレイテストの記録：2回目のプレイテストのための集計（M6 の D11）', () => {
+  function answer(
+    genre: GenreId,
+    stars: Stars,
+    correct: boolean,
+  ): Extract<LogEntry, { type: 'answer' }> {
+    return {
+      at: 0,
+      starPreview: false,
+      type: 'answer',
+      questionId: `${genre}-x`,
+      genre,
+      stars,
+      correct,
+      seconds: 3,
+      battle: 'zako',
+    }
+  }
+
+  it('ジャンル×★の正解数/出題数を、出題の多い順の表にする（出題のない★は —）', () => {
+    const table = genreStarTable([
+      answer('nazonazo', 3, true),
+      answer('nazonazo', 3, false),
+      answer('nazonazo', 1, true),
+      answer('ikimono', 2, true),
+    ])
+    expect(table).toContain('| ジャンル | ★1 | ★2 | ★3 | ★4 | ★5 |')
+    expect(table).toContain('| nazonazo | 1/1 | — | 1/2 | — | — |')
+    expect(table).toContain('| ikimono | — | 1/1 | — | — | — |')
+    expect(table.indexOf('| nazonazo | 1/1 | — | 1/2 | — | — |')).toBeLessThan(
+      table.indexOf('| ikimono | — | 1/1 | — | — | — |'),
+    )
+    expect(table[0]).toContain('ふたつけしを使った 0問')
+    expect(genreStarTable([])).toEqual(['- ジャンル×★の正解数/出題数：回答なし'])
+  })
+
+  it('ふたつけしを使った問題は表に入れず、数だけを添える（その問題の出題中に使ったものだけ）', () => {
+    const question = (genre: GenreId, stars: Stars): LogEntry => ({
+      at: 0,
+      starPreview: false,
+      type: 'question',
+      questionId: `${genre}-x`,
+      genre,
+      stars,
+    })
+    const futatsukeshi = (phase: 'selectGenre' | 'question'): LogEntry => ({
+      at: 0,
+      starPreview: false,
+      type: 'spell',
+      spell: 'futatsukeshi',
+      via: 'menu',
+      battle: 'zako',
+      phase,
+      hp: 10,
+      maxHp: 10,
+      mp: 5,
+      danger: false,
+    })
+    const table = genreStarTable([
+      question('nazonazo', 3),
+      futatsukeshi('question'),
+      answer('nazonazo', 3, true),
+      // 次の問題には持ち越さない
+      question('nazonazo', 3),
+      answer('nazonazo', 3, false),
+    ])
+    expect(table[0]).toContain('ふたつけしを使った 1問')
+    expect(table).toContain('| nazonazo | — | — | 0/1 | — | — |')
+  })
+
+  it('記録を始めたときの難易度・表示モードと、最後の戦闘の後の Lv を出す', () => {
+    let s = start()
+    expect(playerLog(s).start).toEqual({ difficulty: 'relaxed', display: 'furigana' })
+    expect(summarizeLog(playerLog(s), () => 'T')).toContain(
+      '記録を始めたとき：のんびり・ふりがな、最後の戦闘の後の Lv：—',
+    )
+    s = game(s, [{ type: 'chooseGenre', genre: 'ikimono' }])
+    s = debug(s, withEnemyHp(1))
+    s = answerBy(s, true)
+    s = game(s, [{ type: 'next' }])
+    expect(battle(s).phase).toBe('won')
+    const summary = summarizeLog(playerLog(s), () => 'T')
+    expect(summary).toMatch(/最後の戦闘の後の Lv：\d+/)
+    expect(summary).toContain('| ikimono |')
   })
 })

@@ -44,6 +44,7 @@ function firstQuestionTexts(dir: string): string[] {
 
 function main(): number {
   const indexPath = join(distDir, 'index.html')
+  const headersPath = join(distDir, '_headers')
   if (!existsSync(indexPath)) {
     console.error('dist/index.html がありません（先に vite build を行う）')
     return 1
@@ -66,6 +67,7 @@ function main(): number {
     devMarkers: DEV_MARKERS,
     testOnlyMarkers: TEST_ONLY_MARKERS,
     questionSample: firstQuestionTexts(join(root, PATHS.questions))[0] ?? null,
+    headersFile: existsSync(headersPath) ? readFileSync(headersPath, 'utf8') : null,
   })
   for (const note of report.notes) console.log(`check-dist: ${note}`)
   for (const error of report.errors) console.error(`check-dist: ✗ ${error}`)

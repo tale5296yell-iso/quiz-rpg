@@ -19,7 +19,8 @@
     "approve": "tsx scripts/approve.ts",
     "sim": "tsx scripts/sim.ts",
     "export-text": "tsx scripts/export-text.ts",
-    "check": "pnpm typecheck && pnpm lint && pnpm validate:content && pnpm test && vite build && tsx scripts/check-dist.ts"
+    "check": "pnpm typecheck && pnpm lint && pnpm validate:content && pnpm test && vite build && tsx scripts/check-dist.ts",
+    "release": "pnpm check && wrangler deploy"
   },
   "packageManager": "pnpm@12.26.0",
   "engines": {
@@ -44,6 +45,7 @@
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vite": "^8.4.1",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "wrangler": "4.171.0"
   }
 }

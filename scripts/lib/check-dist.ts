@@ -1,6 +1,7 @@
 // ビルド結果（dist）の検査の判定（M3 の 2.10・C4・C13）。純粋関数（ファイルの読み込みは scripts/check-dist.ts）。
 // - 本番のビルドに、fixtures の問題と、開発用（src/dev）のコードが入っていない
 // - 本番の問題が、index.html から読むエントリーのチャンクではなく、別のチャンクにある（design.md 9.4）
+// - JS のチャンクが大きすぎない。検索よけの meta と、キャッシュのヘッダー（_headers）がある（M6 の D4・D5）
 
 export type DistFile = { readonly path: string; readonly content: string }
 
@@ -40,14 +41,48 @@ export function containsText(content: string, text: string): boolean {
   )
 }
 
-/** index.html が読むエントリーのチャンク（<script type="module" src="...">）のパス（先頭の / を外す） */
+/** JS のチャンクの大きさの上限（バイト。Vite の警告と同じく 1kB＝1000バイトで 500kB。M6 の D5） */
+export const MAX_CHUNK_BYTES = 500_000
+
+/**
+ * index.html が最初に読むチャンクのパス（先頭の / を外す）。
+ * エントリー（<script type="module" src>）と、一緒に先読みする依存のチャンク（<link rel="modulepreload" href>）
+ */
 export function entryChunkPaths(indexHtml: string): string[] {
+  const patterns = [
+    /<script\b[^>]*\btype="module"[^>]*\bsrc="([^"]+)"/g,
+    /<link\b[^>]*\brel="modulepreload"[^>]*\bhref="([^"]+)"/g,
+  ]
   const paths: string[] = []
-  for (const match of indexHtml.matchAll(/<script\b[^>]*\btype="module"[^>]*\bsrc="([^"]+)"/g)) {
-    const src = match[1]
-    if (src !== undefined) paths.push(src.replace(/^\.?\//, ''))
+  for (const pattern of patterns) {
+    for (const match of indexHtml.matchAll(pattern)) {
+      const src = match[1]
+      if (src !== undefined) paths.push(src.replace(/^\.?\//, ''))
+    }
   }
   return paths
+}
+
+/**
+ * _headers で、/assets/* の下（字下げした行）に immutable のキャッシュの指定があるか（M6 の D5）。
+ * 書式：パスの行の後に、字下げした「名前: 値」の行が続く
+ */
+export function hasImmutableAssets(headersFile: string): boolean {
+  let inAssets = false
+  for (const line of headersFile.split(/\r?\n/)) {
+    if (line.trim() === '' || line.trimStart().startsWith('#')) continue
+    if (!/^\s/.test(line)) {
+      inAssets = line.trim() === '/assets/*'
+      continue
+    }
+    if (inAssets && /cache-control:.*\bimmutable\b/i.test(line)) return true
+  }
+  return false
+}
+
+/** index.html に、検索エンジンに載せない meta があるか（M6 の D4） */
+export function hasNoindex(indexHtml: string): boolean {
+  return /<meta\b[^>]*\bname="robots"[^>]*\bcontent="[^"]*\bnoindex\b/.test(indexHtml)
 }
 
 export type DistCheckInput = {
@@ -61,6 +96,8 @@ export type DistCheckInput = {
   readonly testOnlyMarkers?: readonly string[]
   /** 本番の問題の問題文（問題が0件なら null） */
   readonly questionSample: string | null
+  /** dist/_headers の中身（なければ null） */
+  readonly headersFile: string | null
 }
 
 export type DistReport = {
@@ -88,6 +125,23 @@ export function checkDist(input: DistCheckInput): DistReport {
 
   const entries = entryChunkPaths(input.indexHtml)
   if (entries.length === 0) errors.push('index.html にエントリーのチャンクが見つかりません')
+
+  const encoder = new TextEncoder()
+  for (const file of input.files) {
+    if (!file.path.endsWith('.js')) continue
+    const bytes = encoder.encode(file.content).length
+    if (bytes > MAX_CHUNK_BYTES)
+      errors.push(
+        `${file.path} が ${Math.round(bytes / 1000)}kB あります（上限 ${MAX_CHUNK_BYTES / 1000}kB。vite.config.ts の codeSplitting で分ける）`,
+      )
+  }
+  if (!hasNoindex(input.indexHtml))
+    errors.push('index.html に検索よけの meta（robots の noindex）がありません')
+  if (input.headersFile === null) {
+    errors.push('dist/_headers がありません（public/_headers）')
+  } else if (!hasImmutableAssets(input.headersFile)) {
+    errors.push('dist/_headers に /assets/* の長いキャッシュの指定がありません')
+  }
 
   if (input.questionSample === null) {
     notes.push('本番の問題が0件なので、問題のチャンクの確かめを省きました')

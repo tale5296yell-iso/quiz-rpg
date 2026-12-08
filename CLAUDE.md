@@ -27,6 +27,7 @@
 | 画面の文言の一覧 | `pnpm export-text`（`docs/text-v0.1.md` に書き出す） |
 | 下書き → 確認用 TSV | `pnpm export-review <ジャンル> [--date YYYYMMDD] [--dry-run]`（下書きの検査も行う） |
 | 確認済み TSV → 問題 | `pnpm run approve <TSV のパス> [--dry-run]`（`pnpm approve` は pnpm 自身のコマンドになるので、`run` を付ける。ユーザーの指示があったときだけ。`--dry-run` は書き込まない） |
+| 公開（Cloudflare） | `pnpm release`（`pnpm check` の後に `wrangler deploy`。**ユーザーの許可を得てから**。`pnpm deploy` は pnpm 自身のコマンドなので使わない。設定は `wrangler.jsonc`） |
 | バランスのシミュレーション | `pnpm sim [--runs N] [--seed N] [--questions synthetic\|production]`（既定は1000回で約40秒。合格の目安を〇×で出す。途中の確認は --runs を減らす） |
 
 ## 作業のサイクル

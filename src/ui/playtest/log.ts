@@ -8,13 +8,14 @@ import { at } from '../../game/array.ts'
 import type { GameContext } from '../../game/context.ts'
 import { isHpDanger, isWeaknessKnown, lossAdvice, playerStatus } from '../../game/save.ts'
 import { canCast } from '../../game/spells.ts'
-import type {
-  BattlePhase,
-  Difficulty,
-  DisplayMode,
-  GenreId,
-  SpellId,
-  Stars,
+import {
+  type BattlePhase,
+  type Difficulty,
+  type DisplayMode,
+  type GenreId,
+  type SpellId,
+  STARS,
+  type Stars,
 } from '../../game/types.ts'
 import type { CueKind } from '../effects/timeline.ts'
 import {
@@ -26,8 +27,11 @@ import {
 } from '../state/appState.ts'
 import { visibleTipIds } from '../view/battleView.ts'
 
-/** 記録の形の版（2：撤退・結果表示を読んだ秒数を加え、「じつは…」をなくした。M3 の D33） */
-export const LOG_VERSION = 2
+/**
+ * 記録の形の版（2：撤退・結果表示を読んだ秒数を加え、「じつは…」をなくした。M3 の D33。
+ * 3：記録を始めたときの難易度・表示モードを加えた。M6 の D11。家族が遊んでいる間（M6 の段階 C）は上げない）
+ */
+export const LOG_VERSION = 3
 
 /** 回答に時間がかかったとみなす秒数（集計の一覧に出す） */
 export const SLOW_ANSWER_SECONDS = 20
@@ -138,6 +142,11 @@ export type PlayerLog = {
   readonly id: string
   readonly name: string
   readonly createdAt: number
+  /**
+   * 記録を始めたときの難易度・表示モード（M6 の D11）。プレイヤーを作ったときのほか、記録を消した後や
+   * 読み込んだプレイヤーでも、その場で記録が始まるので「作ったとき」とは限らない。途中の変更は setting に残る
+   */
+  readonly start: { readonly difficulty: Difficulty; readonly display: DisplayMode }
   readonly entries: readonly LogEntry[]
   /** 最後にいた画面と時刻（途中でやめたか） */
   readonly last: { readonly screen: string; readonly at: number } | null
@@ -425,6 +434,7 @@ export function updateLog(prev: AppState, action: AppAction, next: AppState): Pl
           id: action.id,
           name: normalizePlayerName(action.name) ?? action.name,
           createdAt: action.now,
+          start: { difficulty: action.difficulty, display: action.display },
           entries: [],
           last: null,
         },
@@ -439,6 +449,7 @@ export function updateLog(prev: AppState, action: AppAction, next: AppState): Pl
     id: save.id,
     name: save.profile.name,
     createdAt: save.profile.createdAt,
+    start: { difficulty: save.profile.difficulty, display: save.profile.display },
     entries: [],
     last: null,
   }
@@ -485,6 +496,66 @@ const PHASE_NAMES: Readonly<Record<BattlePhase | 'interlude', string>> = {
   interlude: '戦闘の間',
 }
 
+const DIFFICULTY_NAMES: Readonly<Record<Difficulty, string>> = {
+  relaxed: 'のんびり',
+  normal: 'ふつう',
+  challenge: '挑戦',
+}
+
+const DISPLAY_NAMES: Readonly<Record<DisplayMode, string>> = {
+  furigana: 'ふりがな',
+  kanji: '漢字だけ',
+}
+
+type AnswerEntry = Extract<LogEntry, { type: 'answer' }>
+
+/** 回答ごとに、その問題の出題中に ふたつけし を使ったか（同じ問題の question の記録の後の spell で分かる） */
+function answersWithFutatsukeshi(
+  entries: readonly LogEntry[],
+): { readonly answer: AnswerEntry; readonly futatsukeshi: boolean }[] {
+  const out: { readonly answer: AnswerEntry; readonly futatsukeshi: boolean }[] = []
+  let used = false
+  for (const entry of entries) {
+    if (entry.type === 'question') used = false
+    else if (entry.type === 'spell' && entry.spell === 'futatsukeshi' && entry.phase === 'question')
+      used = true
+    else if (entry.type === 'answer') {
+      out.push({ answer: entry, futatsukeshi: used })
+      used = false
+    }
+  }
+  return out
+}
+
+/**
+ * ジャンル×★の「正解数/出題数」の表（M6 の D11。なぞなぞの★ごとの正答率や、★とずれる問題の見直しに使う）。
+ * 出題のあったジャンルだけを、出題の多い順に並べる。ふたつけし を使った問題は2択になって正答率が高く出るので、
+ * 表に入れず、数だけを添える（ゲームデザイナー役の実装レビューの推奨2）
+ */
+export function genreStarTable(entries: readonly LogEntry[]): string[] {
+  const all = answersWithFutatsukeshi(entries)
+  if (all.length === 0) return ['- ジャンル×★の正解数/出題数：回答なし']
+  const answers = all.filter((a) => !a.futatsukeshi).map((a) => a.answer)
+  const excluded = all.length - answers.length
+  const genres = [...new Set(answers.map((a) => a.genre))]
+  const count = (genre: GenreId) => answers.filter((a) => a.genre === genre).length
+  genres.sort((a, b) => count(b) - count(a))
+  const rows = genres.map((genre) => {
+    const cells = STARS.map((star) => {
+      const asked = answers.filter((a) => a.genre === genre && a.stars === star)
+      return asked.length === 0 ? '—' : `${asked.filter((a) => a.correct).length}/${asked.length}`
+    })
+    return `| ${genre} | ${cells.join(' | ')} |`
+  })
+  return [
+    `- ジャンル×★の正解数/出題数（ふたつけしを使った ${excluded}問は入れていない）：`,
+    '',
+    `| ジャンル | ${STARS.map((star) => `★${star}`).join(' | ')} |`,
+    `|---|${STARS.map(() => '---|').join('')}`,
+    ...rows,
+  ]
+}
+
 function median(values: readonly number[]): string {
   if (values.length === 0) return '—'
   const sorted = [...values].sort((a, b) => a - b)
@@ -509,6 +580,11 @@ function pick<T extends LogEntry['type']>(
 export function summarizeLog(player: PlayerLog, formatTime: (at: number) => string): string {
   const e = player.entries
   const lines: string[] = [`### ${player.name}（記録 ${formatTime(player.createdAt)} から）`, '']
+  const lastEnd = pick(e, 'battleEnd').at(-1)
+  lines.push(
+    `- 記録を始めたとき：${DIFFICULTY_NAMES[player.start.difficulty]}・${DISPLAY_NAMES[player.start.display]}、最後の戦闘の後の Lv：${lastEnd === undefined ? '—' : lastEnd.level}`,
+  )
+  lines.push('')
 
   // チュートリアル
   const tutorialGenres = pick(e, 'genre').filter((g) => g.battle === 'tutorial')
@@ -639,6 +715,7 @@ export function summarizeLog(player: PlayerLog, formatTime: (at: number) => stri
   lines.push(
     `- 回答に ${SLOW_ANSWER_SECONDS}秒以上かかった問題：${slow.length === 0 ? 'なし' : slow.map(format).join(' / ')}`,
   )
+  lines.push(...genreStarTable(e))
   lines.push('')
 
   // 設定と最後

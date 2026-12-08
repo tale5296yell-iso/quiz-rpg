@@ -5,6 +5,10 @@
   --font-sans: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "BIZ UDPGothic", sans-serif;
 }
 
+/* 縦の短い画面（iPhone の Safari は SE で約 375×550、mini で約 375×635）。戦闘画面を詰める（M6 の D6）。
+   今の組み方の下端（約655px）が収まる高さに余裕をとって 700px。境目はここだけに置き、`short:` で使う */
+@custom-variant short (@media (max-height: 700px));
+
 html {
   -webkit-text-size-adjust: 100%;
   background-color: #dfeec9;

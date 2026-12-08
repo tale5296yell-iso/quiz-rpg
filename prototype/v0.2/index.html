@@ -39,6 +39,12 @@
   </aside>
   <div class="device" id="device"><div class="screen" id="app"></div></div>
 </div>
+<script>
+  // ファイルを直接開くと、モジュールが読み込まれず真っ暗になる。開き方を画面に出す
+  if (location.protocol === 'file:') {
+    document.getElementById('app').innerHTML = '<div style="padding:24px;font-size:15px;line-height:1.9">この試作は 開発サーバーで 開いてください。<br><br>1. PowerShell で <b>pnpm dev</b><br>2. ブラウザで<br><b>http://localhost:5173/prototype/v0.2/</b></div>'
+  }
+</script>
 <script type="module" src="./main.js"></script>
 </body>
 </html>

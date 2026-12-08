@@ -104,7 +104,7 @@
     "attack": 1,
     "exp": 6,
     "weakness": "geijutsu",
-    "art": { "emoji": "🐤" },
+    "art": { "emoji": "🐤", "image": "piyokoro" },
     "description": "あさ いちばんに うたいだす。その うたを きくと、なぜか おどりたくなる。"
   },
   {

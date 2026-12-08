@@ -89,6 +89,17 @@
       ]
     },
     {
+      "set": "piyokoro",
+      "base": "piyokoro.png",
+      "blink": "piyokoro-blink.png",
+      "crop": [
+        377,
+        369,
+        1278,
+        1416
+      ]
+    },
+    {
       "set": "kumagon",
       "base": "kumagon.jpg",
       "blink": "kumagon-blink.jpg",

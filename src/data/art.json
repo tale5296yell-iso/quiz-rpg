@@ -149,6 +149,11 @@
       "kind": "field",
       "vanish": [0.514, 0.524],
       "encounter": [0.75, 0.53]
+    },
+    "forest-field-3": {
+      "kind": "field",
+      "vanish": [0.514, 0.52],
+      "encounter": [0.75, 0.51]
     }
   }
 }

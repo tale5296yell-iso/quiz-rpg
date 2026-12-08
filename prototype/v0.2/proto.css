@@ -44,6 +44,10 @@ ruby rt { font-size: .5em; letter-spacing: 0; font-weight: 700; }
 .boss .win { background: linear-gradient(180deg, rgba(88, 22, 24, .94), rgba(34, 8, 10, .97)) padding-box,
               linear-gradient(180deg, #fff0b8, #e2b24a 30%, #8d5f17 65%, #f3d27a) border-box;
   box-shadow: inset 0 0 0 1px #1a0606, inset 0 0 0 2px #e2a24a66, inset 0 0 30px #ff3a2a33, 0 6px 18px #000b; }
+.boss .over.clear .win { background: linear-gradient(180deg, rgba(26, 52, 66, .94), rgba(11, 26, 36, .96)) padding-box,
+              linear-gradient(180deg, #fff0b8, #e2b24a 30%, #8d5f17 65%, #f3d27a) border-box;
+  box-shadow: inset 0 0 0 1px #0b1a24, inset 0 0 0 2px #c9963f66, 0 6px 18px #000b; }
+.boss .over.clear .gem { fill: url(#gGem); }
 .cn { position: absolute; width: 34px; height: 34px; pointer-events: none; z-index: 1; }
 .cn.tl { left: -7px; top: -7px; } .cn.tr { right: -7px; top: -7px; transform: scaleX(-1); }
 .cn.bl { left: -7px; bottom: -7px; transform: scaleY(-1); } .cn.br { right: -7px; bottom: -7px; transform: scale(-1, -1); }
@@ -302,7 +306,7 @@ ruby rt { font-size: .5em; letter-spacing: 0; font-weight: 700; }
 .spot .badge { position: absolute; top: 6%; left: 50%; transform: translateX(-50%); padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 900; color: #2a1804; white-space: nowrap;
   background: linear-gradient(#ffe08a, #d29a32); border: 1px solid #fff4c8; box-shadow: 0 0 10px #ffc23a; animation: bob 1.4s ease-in-out infinite; }
 @keyframes bob { 50% { transform: translate(-50%, -5px); } }
-.spot .flag { position: absolute; right: 8%; top: 4%; width: 26px; height: 30px; }
+.spot .flag { position: absolute; right: -4%; top: -22%; width: 54px; height: 69px; filter: drop-shadow(0 2px 3px #0008); }
 .sheetm { position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 7; padding: 16px 16px 12px; animation: up .2s ease-out; }
 .sheetm h3 { margin: 0 0 4px; font-size: 20px; text-align: center; color: #fff3c0; }
 .sheetm h3 rt { font-size: 9px; }
@@ -347,6 +351,176 @@ ruby rt { font-size: .5em; letter-spacing: 0; font-weight: 700; }
 .gi .o { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .gi .w { stroke-width: 2.2; }
 
+/* ===== メッセージの整理（見出し・解説・札） ===== */
+.chips { position: absolute; top: -13px; right: 12px; z-index: 2; display: flex; gap: 6px; }
+.chip { display: inline-flex; align-items: center; gap: 4px; padding: 1px 9px 1px 6px; border-radius: 999px; font-size: 12px; font-weight: 900; line-height: 22px; white-space: nowrap; }
+.chip svg { width: 15px; height: 15px; }
+.chip.dg { background: linear-gradient(180deg, #e0485a, #8a1020); color: #fff; border: 1.5px solid #ffd0c8; padding-left: 9px; animation: chipblink 1s ease-in-out infinite; }
+@keyframes chipblink { 50% { box-shadow: 0 0 12px #ff3a3a; filter: brightness(1.25); } }
+.chip.mg { background: linear-gradient(180deg, #3a3a7a, #1a1840); color: #fff3c0; border: 1.5px solid #c9b0ff; box-shadow: 0 0 10px #8a6aff88; }
+.msg .head { font-size: 19px; font-weight: 900; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; line-height: 1.5; }
+.msg .head.ok { color: #9ef0a0; } .msg .head.ng { color: #ffb0a8; }
+.hb { display: inline-block; padding: 0 8px; border-radius: 4px; font-size: 12px; line-height: 20px; font-weight: 900; color: #fff; letter-spacing: .02em; }
+.hb.weak { background: #b0203a; } .hb.sp { background: #b85a0e; } .hb.mg { background: #4a3aa0; } .hb.lost { background: #3a4650; color: #d0dce2; }
+.msg .xp { display: grid; grid-template-columns: 18px 1fr; gap: 6px; margin-top: 7px; padding-top: 7px; border-top: 1px dashed #c99a3f66; font-size: 14px; line-height: 1.7; color: #e4eef2; }
+.msg .xp svg { width: 18px; height: 18px; margin-top: 3px; }
+.msg .rw { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.rc { display: inline-flex; align-items: center; gap: 5px; padding: 2px 10px 2px 6px; border-radius: 999px; background: #0b1a24; border: 1px solid #c99a3f; font-size: 14px; font-weight: 900; color: #fff3c0; }
+.rc svg { width: 18px; height: 18px; }
+.rc.lv { border-color: #9ef0a0; color: #c8ffd0; animation: chipblink 1.2s ease-in-out 2; }
+
+/* ジャンルのボタン：名前と★を2段で */
+.gbtn { display: grid; grid-template-columns: 24px 1fr; grid-template-rows: auto auto; column-gap: 8px; row-gap: 0; justify-content: start; text-align: left; padding: 4px 10px 4px 12px; }
+.gbtn .gi { grid-row: 1 / 3; align-self: center; }
+.gbtn .gname { font-size: 16px; line-height: 1.2; }
+.gstars { font-size: 13px; line-height: 1.1; letter-spacing: 1px; color: #ffd34a; text-shadow: 0 1px 0 #3a2200; }
+.gstars s { color: #4a5a62; text-decoration: none; text-shadow: none; }
+
+/* 呪文のメニュー：たすける／こうげき の2つの組 */
+.sh-top { display: flex; justify-content: space-between; align-items: baseline; margin: 0 4px 2px; }
+.sh-top h3 { margin: 0; }
+.mpnow { font-size: 14px; font-weight: 900; color: #a6dcff; }
+.sgrp { margin: 8px 4px 5px; font-size: 13px; font-weight: 900; color: #ffe2a0; }
+.sgrp small { margin-left: 6px; font-size: 11px; color: #c4d4da; }
+.sheet .list { grid-template-columns: 1fr 1fr; }
+.srow { grid-template-columns: 26px 1fr auto; gap: 6px; padding: 5px 8px; }
+.srow > svg { width: 24px; height: 24px; }
+.srow b { font-size: 15px; line-height: 1.3; } .srow small { font-size: 11px; line-height: 1.35; }
+.srow .mpc small { display: inline; font-size: 9px; margin-right: 1px; color: #a6dcff; }
+.sheet .srow { position: relative; grid-template-columns: 24px 1fr; padding: 5px 8px 5px 7px; }
+.sheet .srow .mpc { position: absolute; top: 3px; right: 6px; font-size: 12px; }
+.sheet .srow b { white-space: nowrap; }
+.sheet .srow small { white-space: nowrap; }
+.hud:has(.sheet), .fhud:has(.sheet) { z-index: 7; }
+.srow.attack { background: linear-gradient(180deg, #3a2f5a, #181232); border-color: #9a84d8; }
+.sheet .back { width: 100%; margin-top: 8px; }
+.short .sheet { padding: 10px 10px 8px; }
+.short .sgrp { margin: 5px 4px 3px; }
+
+/* 攻撃の呪文の演出 */
+.iris-out { position: absolute; inset: 0; background: radial-gradient(circle, transparent 0, transparent 30%, #000 70%); animation: iris .6s ease-out forwards; }
+@keyframes iris { from { opacity: 1; transform: scale(.6); } to { opacity: 0; transform: scale(2.4); } }
+.fireball { position: absolute; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, #fffbe0, #ffd040 25%, #ff6a10 55%, #c01a00 75%, transparent 78%); box-shadow: 0 0 24px 8px #ff6a10aa; animation: fly .5s cubic-bezier(.4, .1, .7, 1) forwards; }
+.fireball.trail { width: 28px; height: 28px; margin: -14px 0 0 -14px; opacity: .6; }
+@keyframes fly { to { transform: translate(var(--tx), var(--ty)) scale(1.4); } }
+.tint { position: absolute; inset: 0; animation: flash .6s ease-out forwards; mix-blend-mode: screen; }
+.tint.fire { background: radial-gradient(circle at 50% 35%, #ff7a1a88, #ff3a0044 60%, transparent); }
+.tint.ice { background: radial-gradient(circle at 50% 35%, #a6dcff88, #2a7ac044 60%, transparent); }
+.tint.thunder { background: #fff6a044; }
+.burst { position: absolute; width: 180px; height: 180px; margin: -90px 0 0 -90px; border-radius: 50%; animation: burst .6s ease-out forwards; }
+.burst.fire { background: radial-gradient(#fffbe0, #ffc23a 25%, #ff5a10 50%, #c01a0066 65%, transparent 72%); }
+.burst.ice { background: radial-gradient(#ffffff, #bfe8ff 25%, #5aa8e0aa 50%, transparent 70%); }
+.burst.thunder { background: radial-gradient(#ffffff, #fff6a0 25%, #ffd040aa 45%, transparent 68%); }
+@keyframes burst { 0% { transform: scale(.2); opacity: 1; } 60% { opacity: .9; } 100% { transform: scale(1.3); opacity: 0; } }
+.ember { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: radial-gradient(#fff6c0, #ff8a1a 50%, transparent 72%); animation: ember .9s ease-out forwards; }
+@keyframes ember { to { transform: translate(var(--dx), calc(var(--dy) - 30px)) scale(.3); opacity: 0; } }
+.icicle { position: absolute; width: 20px; height: 60px; margin-left: -10px; transform: translateY(-180px); opacity: 0; animation: icefall .42s cubic-bezier(.6, 0, 1, 1) forwards; }
+.icicle svg { width: 100%; height: 100%; filter: drop-shadow(0 0 6px #bfe8ff); }
+@keyframes icefall { 0% { transform: translateY(-180px); opacity: 0; } 30% { opacity: 1; } 90% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(6px); opacity: 0; } }
+.shard { position: absolute; width: 6px; height: 14px; background: linear-gradient(#fff, #8ad0ff); clip-path: polygon(50% 0, 100% 100%, 0 100%); transform: rotate(var(--r)); animation: shard .8s ease-out forwards; }
+@keyframes shard { to { transform: translate(var(--dx), var(--dy)) rotate(calc(var(--r) + 180deg)); opacity: 0; } }
+.darken { position: absolute; inset: 0; background: #0a0a20; animation: darken .9s ease-in-out forwards; }
+@keyframes darken { 0% { opacity: 0; } 25%, 60% { opacity: .7; } 100% { opacity: 0; } }
+.bolt-fx { position: absolute; inset: 0; animation: boltfx .5s steps(1) forwards; }
+.bolt-fx svg { position: absolute; left: 0; top: 0; }
+.bolt-fx .b1 { fill: none; stroke: #fff6a0; stroke-width: 12; stroke-linejoin: bevel; opacity: .55; filter: blur(4px); }
+.bolt-fx .b2 { fill: none; stroke: #fff; stroke-width: 4; stroke-linejoin: bevel; }
+@keyframes boltfx { 0% { opacity: 1; } 30% { opacity: .2; } 45% { opacity: 1; } 100% { opacity: 0; } }
+.charge-ring { position: absolute; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; border: 3px solid; animation: ring .9s ease-out forwards; }
+.charge-ring.fire { border-color: #ff8a2a; box-shadow: 0 0 18px #ff6a10, inset 0 0 18px #ff6a10; }
+.charge-ring.ice { border-color: #a6dcff; box-shadow: 0 0 18px #5aa8e0, inset 0 0 18px #5aa8e0; }
+.charge-ring.thunder { border-color: #fff06a; box-shadow: 0 0 18px #ffd040, inset 0 0 18px #ffd040; }
+@keyframes ring { from { transform: scale(1.6); opacity: 0; } 40% { opacity: 1; } to { transform: scale(.3); opacity: 0; } }
+.fizzle { position: absolute; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%; background: radial-gradient(#c4d4da88, transparent 70%); animation: burst .8s ease-out forwards; }
+.dmg.mg-fire { color: #fff0c0; text-shadow: 0 3px 0 #6a1a00, 0 0 16px #ff5a10; }
+.dmg.mg-ice { color: #f0fbff; -webkit-text-stroke-color: #0a3a6a; text-shadow: 0 3px 0 #0a3a6a, 0 0 16px #5aa8e0; }
+.dmg.mg-thunder { color: #fffbd0; -webkit-text-stroke-color: #5a4a00; text-shadow: 0 3px 0 #5a4a00, 0 0 16px #ffe040; }
+
+/* エリアクリア：見出し → 倒した相手 → ごほうび（行）→ 記録（3つの枠） */
+.over.clear { justify-content: center; gap: 10px; }
+.over .subt { font-size: 16px; font-weight: 900; color: #fff; text-shadow: 0 2px 0 #000; animation: fadein .5s .4s both; }
+.over .subt rt { font-size: 9px; }
+.over .win.reward { padding: 12px 14px; display: grid; gap: 8px; line-height: 1.4; }
+.rrow, .rnote, .rgrid { animation: rowin .4s ease-out both; animation-delay: calc(.7s + var(--d) * .35s); }
+@keyframes rowin { from { opacity: 0; transform: translateY(8px); } }
+.rrow { display: grid; grid-template-columns: 28px 1fr auto; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 6px; background: #0b1a24aa; }
+.rrow .ric svg { width: 24px; height: 24px; display: block; }
+.rrow .rl { font-size: 15px; color: #d9e6ea; }
+.rrow .rv { font-size: 20px; font-weight: 900; color: #fff3c0; }
+.rrow.lvup { background: linear-gradient(90deg, #1e5a2e, #0e2a18); border: 1px solid #9ef0a0; }
+.rrow.lvup .rv b { font-size: 26px; color: #c8ffd0; text-shadow: 0 0 10px #46c25a; }
+.rnote { margin: -4px 0 0 44px; font-size: 13px; font-weight: 700; color: #c8ffd0; }
+.rgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 2px; }
+.rgrid div { display: grid; justify-items: center; gap: 1px; padding: 6px 2px 5px; border-radius: 6px; background: #0b1a24; border: 1px solid #5a4a20; }
+.rgrid svg { width: 18px; height: 18px; }
+.rgrid b { font-size: 19px; color: #fff3c0; line-height: 1.2; } .rgrid b small { font-size: 12px; color: #c4d4da; }
+.rgrid span { font-size: 11px; font-weight: 700; color: #c4d4da; white-space: nowrap; }
+.short .over.clear { gap: 6px; padding: 12px 16px; }
+.short .over .title { font-size: 28px; }
+
+/* ===== 地図の描き込みの動き ===== */
+.falls { animation: falls .8s linear infinite; }
+@keyframes falls { 50% { opacity: .6; } }
+.float { animation: float 3s ease-in-out infinite; }
+@keyframes float { 50% { transform: translateY(-4px); } }
+.cloud { animation: cloud 60s linear infinite alternate; }
+@keyframes cloud { to { transform: translateX(40px); } }
+.bird { animation: bird .6s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+@keyframes bird { to { transform: scaleY(.4); } }
+.sail { animation: sail 4s ease-in-out infinite; }
+@keyframes sail { 50% { transform: translate(-5px, 2px) rotate(-4deg); } }
+.beam { transform-box: view-box; animation: beam 4s linear infinite; }
+@keyframes beam { 50% { opacity: .1; } }
+
+/* ===== フィールド（エリアの中を歩く） ===== */
+.field { position: absolute; inset: 0; background: #1a2a1a; overflow: hidden; }
+.fview { position: absolute; inset: 0; overflow: hidden; }
+.fcam { will-change: transform; }
+.fmap { display: block; width: 100%; height: auto; }
+.fvig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 42%, transparent 55%, #04100888 100%); }
+.fhead { position: absolute; left: 0; right: 0; top: 0; height: 60px; z-index: 4; }
+.fhead .gear { left: 2px; top: 2px; }
+.fplate { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; white-space: nowrap;
+  padding: 3px 12px 4px 16px; border-radius: 3px; font-weight: 900; font-size: 15px; letter-spacing: .06em; border: 2px solid transparent;
+  background: linear-gradient(180deg, #1f4252, #0c1e29) padding-box, linear-gradient(180deg, #fff0b8, #d9a440 40%, #8d5f17 70%, #f3d27a) border-box; box-shadow: 0 3px 10px #000a; text-shadow: 0 2px 0 var(--ink); }
+.fplate rt { font-size: 8px; }
+.pips { display: flex; align-items: center; gap: 4px; }
+.pips i { width: 13px; height: 13px; border-radius: 50%; background: #2a3b44; border: 1px solid #6a7a80; font-style: normal; font-size: 9px; line-height: 12px; text-align: center; color: #3a2204; }
+.pips i.done { background: radial-gradient(circle at 35% 30%, #fff3c0, #d29a32); border-color: #7a5013; }
+.pips svg { width: 17px; height: 13px; }
+.fhud { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; display: flex; flex-direction: column; gap: 8px; padding: 0 8px 8px; }
+.fstat { display: grid; grid-template-columns: auto auto 1fr auto 1fr; align-items: center; gap: 4px 8px; padding: 7px 12px; font-size: 13px; font-weight: 700; }
+.fstat .nm { white-space: nowrap; } .fstat .lv { color: var(--gold); margin-left: 4px; }
+.fstat .num { white-space: nowrap; font-size: 13px; } .fstat .num small { font-size: 10px; opacity: .75; }
+.fmsg { min-height: 86px; }
+.fcmd { display: grid; grid-template-columns: 1fr 1fr 1.6fr; gap: 8px; }
+.cbtn.sm { font-size: 14px; gap: 4px; padding: 4px 6px; }
+.cbtn.sm svg { width: 22px; height: 22px; flex: none; }
+.cbtn.big { font-size: 18px; }
+.cbtn.boss { background: linear-gradient(180deg, #ff8a6a, #d8331f 55%, #7a1208); color: #fff4e0; text-shadow: 0 1px 0 #5a0a00; border-color: #ffd0a0; animation: ready 1.2s ease-in-out infinite; }
+.fhero .bob { transform-box: fill-box; transform-origin: 50% 100%; }
+.fhero.walking .bob { animation: hop .32s ease-in-out infinite; }
+@keyframes hop { 50% { transform: translateY(-3px) scaleY(1.03); } }
+.bush.near { transform-box: fill-box; transform-origin: 50% 100%; animation: bushwiggle 2.4s ease-in-out infinite; }
+.bush.rustle { transform-box: fill-box; transform-origin: 50% 100%; animation: rustle .12s linear 5; }
+@keyframes bushwiggle { 0%, 80%, 100% { transform: none; } 85% { transform: rotate(-3deg); } 90% { transform: rotate(3deg); } 95% { transform: rotate(-2deg); } }
+@keyframes rustle { 25% { transform: rotate(-6deg) translateX(-2px); } 75% { transform: rotate(6deg) translateX(2px); } }
+.eyes { animation: blinkeye 3.2s infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes blinkeye { 0%, 92%, 100% { transform: none; } 95% { transform: scaleY(.1); } }
+.bang { transform-box: fill-box; transform-origin: 50% 100%; animation: bang .35s cubic-bezier(.3, 1.8, .5, 1) both; }
+@keyframes bang { from { transform: scale(0); } }
+.pulse { animation: pulse 2.4s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .55; } }
+.flow { animation: flow 1.6s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -40; } }
+.drift { animation: drift 9s ease-in-out infinite alternate; }
+@keyframes drift { to { transform: translateX(30px); } }
+.iris-in { position: absolute; width: 1400px; height: 1400px; margin: -700px 0 0 -700px; border-radius: 50%; box-shadow: 0 0 0 1200px #000; animation: irisin .6s ease-in forwards; }
+@keyframes irisin { to { width: 0; height: 0; margin: 0; } }
+.short .fmsg { min-height: 72px; }
+.short .fstat { padding: 5px 10px; }
+
 /* 短い画面（高さ 600 以下）：メッセージと主人公の欄を詰める */
 .short .hud { gap: 7px; }
 .short .msg { min-height: 96px; font-size: 16px; line-height: 1.75; padding: 12px 16px 9px; }
@@ -359,8 +533,10 @@ ruby rt { font-size: .5em; letter-spacing: 0; font-weight: 700; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   /* 読ませる演出は長さを縮めない（動きだけ止める） */
-  .banner, .cutin, .warn, .over .title { animation: stillfade 1.2s forwards !important; }
+  .banner, .cutin, .warn { animation: stillfade 1.2s forwards !important; }
   .dmg { animation: stilldmg 1.1s forwards !important; }
+  .fireball, .icicle, .ember, .shard { display: none; }
+  .rrow, .rnote, .rgrid, .over .subt { animation: none !important; }
   @keyframes stillfade { 0%, 85% { opacity: 1; } 100% { opacity: 0; } }
   @keyframes stilldmg { 0%, 85% { opacity: 1; transform: translate(-50%, -14px); } 100% { opacity: 0; transform: translate(-50%, -14px); } }
 }

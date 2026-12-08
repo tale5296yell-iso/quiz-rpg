@@ -43,10 +43,27 @@ export const QUESTIONS = [
   { g: 'nazonazo', s: 1, q: 'パンは パンでも {食|た}べられない パンは？', a: 'フライパン', w: ['メロンパン', 'あんパン', 'しょくパン'], x: 'フライパンは りょうりの どうぐ。{食|た}べられないね。' },
 ]
 
+/**
+ * 呪文。kind: help（たすける）／ attack（こうげき）
+ * 攻撃の呪文は「つぎの せいかいを つよくする まほう」。正解しないと ダメージに ならない（柱②：知識が攻める力）。
+ * まちがえると まほうは きえる。数値は仮（v0.2 の計画で sim を回して決める）。
+ */
 export const SPELLS = [
-  { id: 'iyashi', name: 'いやし', mp: 3, desc: 'HPを はんぶん かいふく' },
-  { id: 'miyaburu', name: 'みやぶる', mp: 1, desc: 'てきの じゃくてんが わかる' },
-  { id: 'futatsukeshi', name: 'ふたつけし', mp: 2, desc: 'まちがいを 2つ けす（もんだいの とき）' },
+  { id: 'iyashi', kind: 'help', name: 'いやし', mp: 3, desc: 'HPを かいふく' },
+  { id: 'miyaburu', kind: 'help', name: 'みやぶる', mp: 1, desc: 'じゃくてんを みぬく' },
+  { id: 'futatsukeshi', kind: 'help', name: 'ふたつけし', mp: 2, desc: 'まちがいを 2つ けす' },
+  { id: 'hinotama', kind: 'attack', name: 'ひのたま', mp: 2, add: 2, fx: 'fire', desc: 'せいかいで ＋2' },
+  { id: 'tsurara', kind: 'attack', name: 'つららおとし', mp: 3, add: 3, fx: 'ice', desc: 'せいかいで ＋3' },
+  { id: 'inazuma', kind: 'attack', name: 'いなずま', mp: 5, mul: 2, fx: 'thunder', desc: 'せいかいで ×2' },
+]
+
+/** フィールドを歩くときの ひとこと（区間ごと） */
+export const FIELD_LINES = [
+  'はじまりの{森|もり}に はいった。<br>どこかで ことりが ないている…',
+  'こもれびが きらきら ひかっている。',
+  'みちが ほそく なってきた…',
+  'おおきな {木|き}の ねっこを こえた。',
+  'つめたい かぜが ふいてきた…',
 ]
 
 /** 地図の8エリア（名前と位置は仮。design.md 4.11） x, y は地図の座標（幅375・高さ1000） */

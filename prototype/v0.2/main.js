@@ -1,5 +1,6 @@
 // 試作の入口：画面の切り替えと、仮のゲームの状態
 import { startBattle } from './battle.js'
+import { showField } from './field.js'
 import { showMap, showStatus } from './map.js'
 
 const app = document.getElementById('app')
@@ -10,6 +11,8 @@ const game = {
   combo: 0,
   gauge: 0,
   charged: false,
+  magic: null, // じゅんびした こうげきの まほう（つぎの 正解で とぶ）
+  run: null, // エリアの中の すすみぐあい { at: 節の番号 }
   zukan: {},
   zukanDefeated: {},
   forestCleared: false,
@@ -25,20 +28,24 @@ const game = {
     cleanup?.()
     cleanup = null
     if (name === 'map') showMap(app, game, opts)
+    if (name === 'field') cleanup = showField(app, game, opts)
     if (name === 'battle') {
-      if (opts.fresh || opts.stage === 0) {
+      if (opts.fresh) {
         const h = game.hero
         h.hp = h.maxHp
         h.mp = h.maxMp
         game.combo = 0
         if (!opts.fullGauge) game.gauge = 0
         game.charged = false
+        game.magic = null
+        game.run = { at: Math.max(0, (opts.stage ?? 0)) }
       }
       cleanup = startBattle(app, game, opts)
     }
   },
 }
 let cleanup = null
+window.__game = game // 確かめ用（試作だけ）
 
 /* 画面の大きさ（PC で見るとき） */
 const sizes = document.getElementById('sizes')
@@ -57,6 +64,11 @@ document.getElementById('jumps').onclick = (e) => {
   const j = e.target.closest('button')?.dataset.j
   if (!j) return
   if (j === 'map') game.go('map')
+  if (j === 'field') game.go('field', { fresh: true })
+  if (j === 'preboss') {
+    game.run = { at: 4 }
+    game.go('field', { after: 4 })
+  }
   if (j === 'zako') game.go('battle', { stage: 0, fresh: true })
   if (j === 'boss') game.go('battle', { stage: 4, fresh: true })
   if (j === 'danger') game.go('battle', { stage: 1, danger: true })

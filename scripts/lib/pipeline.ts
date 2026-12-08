@@ -347,15 +347,24 @@ export function planExport(input: ExportInput): ExportPlan | Failure {
     fileName = `${genre}-${input.date}-${n}.tsv`
   }
 
-  const longest = sorted.filter((draft) => {
-    const correct = plainLength(draft.correct) ?? 0
-    return draft.wrong.every((w) => correct > (plainLength(w) ?? 0))
-  }).length
+  const longestIds = sorted
+    .filter((draft) => {
+      const correct = plainLength(draft.correct) ?? 0
+      return draft.wrong.every((w) => correct > (plainLength(w) ?? 0))
+    })
+    .map((draft) => draft.draftId)
+  const longest = longestIds.length
   const warningCount = [...autoWarnings.values()].reduce((sum, list) => sum + list.length, 0)
+  // どの下書きを直せばよいか分かるように、draftId ごとに出す（M5 の D7）
+  const warningLines = sorted.flatMap((draft) =>
+    (autoWarnings.get(draft.draftId) ?? []).map((w) => `  ${draft.draftId} ${w}`),
+  )
   const report = [
     `${sorted.length} 問（${starCountsText(sorted.map((d) => d.stars))}）`,
-    `正解がいちばん長い問題: ${longest}/${sorted.length}（${Math.round((longest / sorted.length) * 100)}%。4択なら 25% 前後が目安。多いと、長さで当てられます）`,
+    `正解がいちばん長い問題: ${longest}/${sorted.length}（${Math.round((longest / sorted.length) * 100)}%。4択なら 25% 前後。30%以下にする。多いと、長さで当てられます）`,
+    ...(longest > 0 ? [`  ${longestIds.join('、')}`] : []),
     `自動の注記: ${warningCount} 件（warn 列に [自動] として書きます）`,
+    ...warningLines,
     ...skippedLine,
     ...brokenLines,
   ]

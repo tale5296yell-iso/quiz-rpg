@@ -2,7 +2,7 @@
 // ユーザーの指示があったときだけ実行する（CLAUDE.md）。指示の前に状態を確かめるときは --dry-run を使う。
 // 検証がすべて通ってから書く。エラーが1件でもあれば、何も書かずに終了コード1。
 //
-// 使い方：pnpm approve <TSV のパス> [--dry-run]
+// 使い方：pnpm run approve <TSV のパス> [--dry-run]
 
 import { readFileSync } from 'node:fs'
 import { basename, join, resolve } from 'node:path'
@@ -70,7 +70,7 @@ function main(): void {
   const tsvPath = parsed.ok ? parsed.args.positional[0] : undefined
   if (!parsed.ok || tsvPath === undefined || parsed.args.positional.length !== 1) {
     if (!parsed.ok) console.error(`エラー: ${parsed.error}`)
-    console.error('使い方: pnpm approve <TSV のパス> [--dry-run]')
+    console.error('使い方: pnpm run approve <TSV のパス> [--dry-run]')
     process.exitCode = 1
     return
   }

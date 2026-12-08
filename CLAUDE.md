@@ -24,7 +24,7 @@
 | コンテンツの検証 | `pnpm validate:content`（エラーがあれば終了コード1） |
 | 全部 | `pnpm check`（型チェック、Lint、コンテンツ検証、テスト、ビルド） |
 | 下書き → 確認用 TSV | `pnpm export-review <ジャンル> [--date YYYYMMDD] [--dry-run]`（下書きの検査も行う） |
-| 確認済み TSV → 問題 | `pnpm approve <TSV のパス> [--dry-run]`（ユーザーの指示があったときだけ。`--dry-run` は書き込まない） |
+| 確認済み TSV → 問題 | `pnpm run approve <TSV のパス> [--dry-run]`（`pnpm approve` は pnpm 自身のコマンドになるので、`run` を付ける。ユーザーの指示があったときだけ。`--dry-run` は書き込まない） |
 | バランスのシミュレーション | `pnpm sim [--runs N] [--seed N] [--questions synthetic\|production]`（既定は1000回で約40秒。合格の目安を〇×で出す。途中の確認は --runs を減らす） |
 
 ## 作業のサイクル
@@ -73,7 +73,7 @@
 - 本番コードでコンテンツを読み込むのは `src/data/load.ts` だけ。検証は `parseContent` を通す。ゲームのロジックは `ctx` でコンテンツを受け取る。
 - テスト用の問題は `tests/fixtures/` に置き、本番のデータに混ぜない。
 - 問題は、ユーザーの確認を経たものだけを `src/data/questions/` に入れる。
-  - Claude は確認用 TSV の `status` 列を埋めない。
+  - Claude は自分の判断で確認用 TSV の `status` 列を埋めない。ユーザーがチャットで判断を伝えたとき（直す問題の指示と、「残りはOK」のひとこと）だけ、それを書き写し、`note` に「チャットで確認」と残す（手順は `content/review/README.md`）。
   - `approve` は、ユーザーの指示があったときだけ実行する。
   - `src/data/questions/*.json`・`retired-ids.json`・`content/approved.json`（取り込み台帳）を手で書き換えない。
   - 下書きは `content/drafts/<ジャンル>-<内容>.json` に、`draftId`（`draft-` で始まる）を付けて書く。NG を受けて直した問題には、**新しい draftId** を付ける（同じ draftId は台帳にあるので取り込まれない）。確認の手順は `content/review/README.md`。確認済みの TSV はコミットする。

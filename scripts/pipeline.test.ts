@@ -148,6 +148,29 @@ describe('export-review', () => {
     expect(readdirSync(join(root, 'content', 'review'))).toEqual([])
   })
 
+  it('報告に、draftId ごとの自動の注記と、正解がいちばん長い問題の draftId を出す', () => {
+    const root = setup()
+    const extra = [
+      {
+        draftId: 'draft-ikimono-x01',
+        genre: 'ikimono',
+        stars: 3,
+        text: '森に すむ いきものは？',
+        correct: 'タヌキ と キツネ',
+        wrong: ['クジラ', 'イルカ', 'サメ'],
+        explanation: 'どちらも {森|もり}で くらすよ。',
+      },
+    ]
+    writeFileSync(join(root, 'content', 'drafts', 'ikimono-extra.json'), JSON.stringify(extra))
+    const result = runExport({ root, genre: 'ikimono', date: DATE, dryRun: true })
+    expect(result.exitCode, result.lines.join('\n')).toBe(0)
+    const text = result.lines.join('\n')
+    expect(text).toContain('正解がいちばん長い問題: 1/4')
+    // 注記の行の一部ではなく、一覧の行として出ること
+    expect(result.lines).toContain('  draft-ikimono-x01')
+    expect(text).toMatch(/ {2}draft-ikimono-x01 text: ふりがなのない漢字があります: 森/)
+  })
+
   it('--dry-run は書き出さない', () => {
     const root = setup()
     const result = runExport({ root, genre: 'ikimono', date: DATE, dryRun: true })

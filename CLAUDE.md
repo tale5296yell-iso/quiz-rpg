@@ -100,7 +100,7 @@
 ### 共通
 
 - 型の逃げ（`any`、不要なキャスト、非null断言）をしない。配列の読み出しで値がない場合は、`src/game/array.ts` の `at` などで扱う。
-- 保存データの形は、公開（M6）より前は自由に変えてよい。公開後は `schemaVersion` を上げ、`migrateSave` と移行のテストを必ず加える。
+- **公開済み（2026-12-08、https://shitteru-quest.kondate-home.workers.dev）**。家族の端末に保存データがある。保存データの形を変えるときは `schemaVersion` を上げ、`migrateSave` と移行のテストを必ず加える。公開の URL（`wrangler.jsonc` の `name`）、DB の名前（`SAVE_DB_NAME`）、localStorage のキーは変えない（変えると家族の保存データが見えなくなる。design.md 8.9 の M6 の D10）。家族がプレイテストで遊んでいる間は、問題・モンスターを変える公開と、プレイテストの記録の版（`LOG_VERSION`）を上げる公開をしない。
 - テストの置き場所：単体テストは対象と同じ場所に `*.test.ts`、fixtures は `tests/fixtures/`、スクリプトのテストは `scripts/*.test.ts`、プロジェクト全体の検査は `tests/`。
 
 ## 進め方の決まり

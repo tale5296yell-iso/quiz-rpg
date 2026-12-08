@@ -946,5 +946,797 @@
     "id": "geijutsu-0025",
     "tsv": "geijutsu-20261208-2.tsv",
     "note": "チャットで確認（2026-12-08、OK）"
+  },
+  "draft-chiri-001": {
+    "status": "OK",
+    "id": "chiri-0001",
+    "tsv": "chiri-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-chiri-002": {
+    "status": "OK",
+    "id": "chiri-0002",
+    "tsv": "chiri-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-chiri-003": {
+    "status": "FIX",
+    "id": "chiri-0003",
+    "tsv": "chiri-20261208.tsv",
+    "note": "AI: 大人が漢字で書く「たてもの」がひらがなのままだったため、{建物|たてもの}に直した"
+  },
+  "draft-chiri-005": {
+    "status": "OK",
+    "id": "chiri-0004",
+    "tsv": "chiri-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-chiri-006": {
+    "status": "FIX",
+    "id": "chiri-0005",
+    "tsv": "chiri-20261208.tsv",
+    "note": "AI: 大人が漢字で書く「たんい」がひらがなのままだったため、{単位|たんい}に直した"
+  },
+  "draft-chiri-007": {
+    "status": "OK",
+    "id": "chiri-0006",
+    "tsv": "chiri-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-chiri-004": {
+    "status": "OK",
+    "id": "chiri-0007",
+    "tsv": "chiri-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-chiri-008": {
+    "status": "OK",
+    "id": "chiri-0008",
+    "tsv": "chiri-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-chiri-009": {
+    "status": "OK",
+    "id": "chiri-0009",
+    "tsv": "chiri-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-chiri-010": {
+    "status": "OK",
+    "id": "chiri-0010",
+    "tsv": "chiri-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-chiri-011": {
+    "status": "OK",
+    "id": "chiri-0011",
+    "tsv": "chiri-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-chiri-012": {
+    "status": "FIX",
+    "id": "chiri-0012",
+    "tsv": "chiri-20261208.tsv",
+    "note": "AI: 解説の「1都〜43県」が017のネタバレになり数え方のルビも不足し、「『都』がつく」も京都府と紛らわしいため、表現を直し{1つ|ひとつ}にルビを付けた"
+  },
+  "draft-chiri-014": {
+    "status": "FIX",
+    "id": "chiri-0013",
+    "tsv": "chiri-20261208.tsv",
+    "note": "AI: 外国の地図の形は★2より★3が適切なため星を上げ、問題文で「の」が続く箇所を整えてヨーロッパの情報を解説に移した"
+  },
+  "draft-chiri-016": {
+    "status": "FIX",
+    "id": "chiri-0014",
+    "tsv": "chiri-20261208.tsv",
+    "note": "AI: 小5社会の内容で選択肢も難しいため★3に上げ、解説の書き出しの正解くり返しと{1年中|いちねんじゅう}のルビ・漢字表記を直した"
+  },
+  "draft-chiri-017": {
+    "status": "FIX",
+    "id": "chiri-0015",
+    "tsv": "chiri-20261208.tsv",
+    "note": "AI: 解説の数え方に数字ごとルビが付いておらず「1都」が「いっと」と読めないため、{1都|いっと}・{1道|いちどう}・{2府|にふ}・{43県|よんじゅうさんけん}に直した"
+  },
+  "draft-chiri-013": {
+    "status": "FIX",
+    "id": "chiri-0016",
+    "tsv": "chiri-20261208.tsv",
+    "note": "AI: 解説の書き出しが正解「滋賀県」のくり返しだったため表現を変え、「6ぶんの1」を{6分の1|ろくぶんのいち}に直した"
+  },
+  "draft-chiri-015": {
+    "status": "OK",
+    "id": "chiri-0017",
+    "tsv": "chiri-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-chiri-018": {
+    "status": "OK",
+    "id": "chiri-0018",
+    "tsv": "chiri-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-chiri-019": {
+    "status": "OK",
+    "id": "chiri-0019",
+    "tsv": "chiri-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-chiri-020": {
+    "status": "OK",
+    "id": "chiri-0020",
+    "tsv": "chiri-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-chiri-021": {
+    "status": "FIX",
+    "id": "chiri-0021",
+    "tsv": "chiri-20261208.tsv",
+    "note": "AI: 大人が漢字で書く「深い」「深さ」「凍りにくい」がひらがなのままだったため、ふりがな付き漢字に直した"
+  },
+  "draft-chiri-022": {
+    "status": "FIX",
+    "id": "chiri-0022",
+    "tsv": "chiri-20261208.tsv",
+    "note": "AI: 「市は？」の問いにwrong1が「東京都」で市ではなく消去法で外せるため、東経135度線から離れた「横浜市」に直した"
+  },
+  "draft-chiri-027": {
+    "status": "FIX",
+    "id": "chiri-0023",
+    "tsv": "chiri-20261208.tsv",
+    "note": "AI: 大人が漢字で書く「別の 呼び名」を漢字に直し、wrong3が「奥羽山脈」だけ形が浮いていたため「西アルプス」にそろえた"
+  },
+  "draft-chiri-023": {
+    "status": "FIX",
+    "id": "chiri-0024",
+    "tsv": "chiri-20261208.tsv",
+    "note": "AI: 「2ばんめ」を{2番目|にばんめ}・{次|つぎ}に直し、解説の標高は3位（3190m）と重なるため北岳の標高に合わせ「やく 3193メートル」に直した"
+  },
+  "draft-chiri-024": {
+    "status": "FIX",
+    "id": "chiri-0025",
+    "tsv": "chiri-20261208.tsv",
+    "note": "AI: 「端」「離れて」を漢字に直し、解説の「東京都の島。東京から〜」が紛らわしいため「東京の 中心から」に直した"
+  },
+  "draft-chiri-025": {
+    "status": "FIX",
+    "id": "chiri-0026",
+    "tsv": "chiri-20261208.tsv",
+    "note": "AI: 大人が漢字で書く「端」「晴れた」がひらがなのままだったため、024とそろえてふりがな付き漢字に直した"
+  },
+  "draft-kotoba-001": {
+    "status": "OK",
+    "id": "kotoba-0001",
+    "tsv": "kotoba-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-kotoba-002": {
+    "status": "FIX",
+    "id": "kotoba-0002",
+    "tsv": "kotoba-20261208.tsv",
+    "note": "AI: 暑い・寒い等の形容詞を漢字表記に揃え、解説の「天気のあつさ」を自然な表現に修正"
+  },
+  "draft-kotoba-003": {
+    "status": "OK",
+    "id": "kotoba-0003",
+    "tsv": "kotoba-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-kotoba-004": {
+    "status": "OK",
+    "id": "kotoba-0004",
+    "tsv": "kotoba-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-kotoba-005": {
+    "status": "OK",
+    "id": "kotoba-0005",
+    "tsv": "kotoba-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-kotoba-006": {
+    "status": "OK",
+    "id": "kotoba-0006",
+    "tsv": "kotoba-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-kotoba-007": {
+    "status": "FIX",
+    "id": "kotoba-0007",
+    "tsv": "kotoba-20261208.tsv",
+    "note": "AI: 誤答が動物の鳴き声で雨の音として不自然なため、天気・自然の擬音語に変更"
+  },
+  "draft-kotoba-008": {
+    "status": "OK",
+    "id": "kotoba-0008",
+    "tsv": "kotoba-20261208.tsv",
+    "note": "AI: 小2配当漢字で小3〜4の正答率が高いため★2→★1／チャットで確認（2026-12-08）：「海」は小2で習う漢字で小1は読めないので、★2 のままにする"
+  },
+  "draft-kotoba-009": {
+    "status": "FIX",
+    "id": "kotoba-0009",
+    "tsv": "kotoba-20261208.tsv",
+    "note": "AI: 低学年〜中学年でも正答率が高く★1目安に合うため★2→★1。美しい等を漢字表記に修正"
+  },
+  "draft-kotoba-010": {
+    "status": "OK",
+    "id": "kotoba-0010",
+    "tsv": "kotoba-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-kotoba-011": {
+    "status": "OK",
+    "id": "kotoba-0011",
+    "tsv": "kotoba-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-kotoba-012": {
+    "status": "FIX",
+    "id": "kotoba-0012",
+    "tsv": "kotoba-20261208.tsv",
+    "note": "AI: 解説冒頭の正解くり返しを修正し、低学年でもよく知る語のため★2→★1"
+  },
+  "draft-kotoba-013": {
+    "status": "OK",
+    "id": "kotoba-0013",
+    "tsv": "kotoba-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-kotoba-014": {
+    "status": "FIX",
+    "id": "kotoba-0014",
+    "tsv": "kotoba-20261208.tsv",
+    "note": "AI: 「しくじる」を低学年にも分かる「失敗 する」に直し、猿・落ちるを漢字表記に統一"
+  },
+  "draft-kotoba-015": {
+    "status": "OK",
+    "id": "kotoba-0015",
+    "tsv": "kotoba-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-kotoba-016": {
+    "status": "FIX",
+    "id": "kotoba-0016",
+    "tsv": "kotoba-20261208.tsv",
+    "note": "AI: 解説の「2わ」を「2{羽|わ}」に、「こと から」の不要な空白を「ことから」に修正"
+  },
+  "draft-kotoba-017": {
+    "status": "FIX",
+    "id": "kotoba-0017",
+    "tsv": "kotoba-20261208.tsv",
+    "note": "AI: 誤答「絵の 具」の語中の不要な空白を削除し「絵の具」に修正"
+  },
+  "draft-kotoba-020": {
+    "status": "FIX",
+    "id": "kotoba-0018",
+    "tsv": "kotoba-20261208.tsv",
+    "note": "AI: 誤答「ゆきくずれ」「せっぽう」は辞書に「雪崩」の読みとして載るため別語に変更"
+  },
+  "draft-kotoba-021": {
+    "status": "OK",
+    "id": "kotoba-0019",
+    "tsv": "kotoba-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-kotoba-018": {
+    "status": "OK",
+    "id": "kotoba-0020",
+    "tsv": "kotoba-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-kotoba-019": {
+    "status": "FIX",
+    "id": "kotoba-0021",
+    "tsv": "kotoba-20261208.tsv",
+    "note": "AI: 選択肢から大人の正答率が高く★3目安に合うため★4→★3。「召し上がる」を漢字表記に"
+  },
+  "draft-kotoba-022": {
+    "status": "OK",
+    "id": "kotoba-0022",
+    "tsv": "kotoba-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-kotoba-024": {
+    "status": "OK",
+    "id": "kotoba-0023",
+    "tsv": "kotoba-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-kotoba-023": {
+    "status": "FIX",
+    "id": "kotoba-0024",
+    "tsv": "kotoba-20261208.tsv",
+    "note": "AI: 不自然な誤答「紙ひこうきを飛ばす」を変更し、正解だけ長くならないよう選択肢を調整"
+  },
+  "draft-kotoba-025": {
+    "status": "FIX",
+    "id": "kotoba-0025",
+    "tsv": "kotoba-20261208.tsv",
+    "note": "AI: 解説「ことば の」の不要な空白を修正し、「証拠」を漢字表記に"
+  },
+  "draft-kotoba-026": {
+    "status": "OK",
+    "id": "kotoba-0026",
+    "tsv": "kotoba-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-eigo-001": {
+    "status": "FIX",
+    "id": "eigo-0001",
+    "tsv": "eigo-20261208.tsv",
+    "note": "AI: 大人が漢字で書く「書く」「同じ」「読み方」を漢字表記へ修正"
+  },
+  "draft-eigo-002": {
+    "status": "FIX",
+    "id": "eigo-0002",
+    "tsv": "eigo-20261208.tsv",
+    "note": "AI: 大人が漢字で書く「犬」「猫」「鳥」「魚」を漢字表記へ修正"
+  },
+  "draft-eigo-003": {
+    "status": "OK",
+    "id": "eigo-0003",
+    "tsv": "eigo-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-eigo-004": {
+    "status": "FIX",
+    "id": "eigo-0004",
+    "tsv": "eigo-20261208.tsv",
+    "note": "AI: 大人が漢字で書く「赤」を漢字表記へ修正"
+  },
+  "draft-eigo-005": {
+    "status": "OK",
+    "id": "eigo-0005",
+    "tsv": "eigo-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-eigo-006": {
+    "status": "FIX",
+    "id": "eigo-0006",
+    "tsv": "eigo-20261208.tsv",
+    "note": "AI: 大人が漢字で書く「意味」「書く」「お礼」を漢字表記へ修正"
+  },
+  "draft-eigo-007": {
+    "status": "FIX",
+    "id": "eigo-0007",
+    "tsv": "eigo-20261208.tsv",
+    "note": "AI: 大人が漢字で書く「何色」「青」「赤」「黄色」「白」を漢字表記へ修正"
+  },
+  "draft-eigo-008": {
+    "status": "FIX",
+    "id": "eigo-0008",
+    "tsv": "eigo-20261208.tsv",
+    "note": "AI: 大人が漢字で書く「同じ」「意味」を漢字表記へ修正"
+  },
+  "draft-eigo-009": {
+    "status": "OK",
+    "id": "eigo-0009",
+    "tsv": "eigo-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-eigo-010": {
+    "status": "OK",
+    "id": "eigo-0010",
+    "tsv": "eigo-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-eigo-011": {
+    "status": "FIX",
+    "id": "eigo-0011",
+    "tsv": "eigo-20261208.tsv",
+    "note": "AI: 大人が漢字で書く「意味」「速い」（他選択肢と表記統一）「反対」を漢字表記へ修正"
+  },
+  "draft-eigo-012": {
+    "status": "OK",
+    "id": "eigo-0012",
+    "tsv": "eigo-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-eigo-013": {
+    "status": "FIX",
+    "id": "eigo-0013",
+    "tsv": "eigo-20261208.tsv",
+    "note": "AI: ハッピーバースデーは低学年でも定番のため★を1へ、「誕生日」「意味」を漢字表記へ修正"
+  },
+  "draft-eigo-014": {
+    "status": "OK",
+    "id": "eigo-0014",
+    "tsv": "eigo-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-eigo-018": {
+    "status": "OK",
+    "id": "eigo-0015",
+    "tsv": "eigo-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-eigo-015": {
+    "status": "FIX",
+    "id": "eigo-0016",
+    "tsv": "eigo-20261208.tsv",
+    "note": "AI: 大人が漢字で書く「全部」を漢字表記へ修正"
+  },
+  "draft-eigo-016": {
+    "status": "FIX",
+    "id": "eigo-0017",
+    "tsv": "eigo-20261208.tsv",
+    "note": "AI: 大人が漢字で書く「何月」を漢字表記へ修正"
+  },
+  "draft-eigo-017": {
+    "status": "FIX",
+    "id": "eigo-0018",
+    "tsv": "eigo-20261208.tsv",
+    "note": "AI: 「きる」は「着る」と紛らわしいため「切る」へ、「猫」「書く」「帽子」「意味」も漢字表記へ修正"
+  },
+  "draft-eigo-020": {
+    "status": "FIX",
+    "id": "eigo-0019",
+    "tsv": "eigo-20261208.tsv",
+    "note": "AI: 過去形は「昔のこと」より「過去の形」が正確のため修正し、「行く」「行った」「普通」を漢字表記へ修正"
+  },
+  "draft-eigo-021": {
+    "status": "FIX",
+    "id": "eigo-0020",
+    "tsv": "eigo-20261208.tsv",
+    "note": "AI: Wednesday には d が2つあり3文字目は真ん中ではないため「最初の d」へ修正、「何曜日」「読む」も漢字表記へ"
+  },
+  "draft-eigo-019": {
+    "status": "FIX",
+    "id": "eigo-0021",
+    "tsv": "eigo-20261208.tsv",
+    "note": "AI: 大人が漢字で書く「2匹」「言い方」「普通」「形」を漢字表記へ修正"
+  },
+  "draft-eigo-022": {
+    "status": "OK",
+    "id": "eigo-0022",
+    "tsv": "eigo-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-eigo-024": {
+    "status": "FIX",
+    "id": "eigo-0023",
+    "tsv": "eigo-20261208.tsv",
+    "note": "AI: 大人が漢字で書く「2匹」「言い方」「1匹」「形」を漢字表記へ修正"
+  },
+  "draft-eigo-023": {
+    "status": "FIX",
+    "id": "eigo-0024",
+    "tsv": "eigo-20261208.tsv",
+    "note": "AI: 大人が漢字で書く「呼び名」「種類」「道具」「仕方」を漢字表記へ修正"
+  },
+  "draft-eigo-025": {
+    "status": "FIX",
+    "id": "eigo-0025",
+    "tsv": "eigo-20261208.tsv",
+    "note": "AI: 大人が漢字で書く「普通」「針」を漢字表記へ修正"
+  },
+  "draft-eigo-026": {
+    "status": "FIX",
+    "id": "eigo-0026",
+    "tsv": "eigo-20261208.tsv",
+    "note": "AI: 正解「よやくする」だけ長くて目立つため「予約する」にし誤答も「〜する」で揃え、「意味」も漢字表記へ修正"
+  },
+  "draft-sports-001": {
+    "status": "OK",
+    "id": "sports-0001",
+    "tsv": "sports-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-sports-002": {
+    "status": "OK",
+    "id": "sports-0002",
+    "tsv": "sports-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-sports-003": {
+    "status": "OK",
+    "id": "sports-0003",
+    "tsv": "sports-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-sports-004": {
+    "status": "FIX",
+    "id": "sports-0004",
+    "tsv": "sports-20261208.tsv",
+    "note": "AI: 解説の「2まい」を漢字ルビ「2{枚|まい}」に修正"
+  },
+  "draft-sports-005": {
+    "status": "FIX",
+    "id": "sports-0005",
+    "tsv": "sports-20261208.tsv",
+    "note": "AI: 「きょうぎ」など大人が漢字で書く語を漢字ルビ化"
+  },
+  "draft-sports-006": {
+    "status": "OK",
+    "id": "sports-0006",
+    "tsv": "sports-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-sports-007": {
+    "status": "FIX",
+    "id": "sports-0007",
+    "tsv": "sports-20261208.tsv",
+    "note": "AI: 「きょうそう」「1〜3ばん」を漢字ルビ化"
+  },
+  "draft-sports-008": {
+    "status": "FIX",
+    "id": "sports-0008",
+    "tsv": "sports-20261208.tsv",
+    "note": "AI: スローインの反例を防ぐよう問題文を具体化。解説頭の正解反復を解消"
+  },
+  "draft-sports-009": {
+    "status": "FIX",
+    "id": "sports-0009",
+    "tsv": "sports-20261208.tsv",
+    "note": "AI: 解説頭の正解反復を解消し、「場所」「以外」を漢字ルビ化"
+  },
+  "draft-sports-010": {
+    "status": "FIX",
+    "id": "sports-0010",
+    "tsv": "sports-20261208.tsv",
+    "note": "AI: 解説の書き出しで正解をくり返さない表現に修正"
+  },
+  "draft-sports-011": {
+    "status": "FIX",
+    "id": "sports-0011",
+    "tsv": "sports-20261208.tsv",
+    "note": "AI: 解説の書き出しで正解「5つ」をくり返さない表現に修正"
+  },
+  "draft-sports-012": {
+    "status": "FIX",
+    "id": "sports-0012",
+    "tsv": "sports-20261208.tsv",
+    "note": "AI: 「関脇」の誤読（せきわけ→せきわき）を修正。解説頭の正解反復を解消し漢字ルビ化／チャットで確認（2026-12-08）：関脇の読みは「せきわけ」なので、AI の読みの直しは取り消した"
+  },
+  "draft-sports-013": {
+    "status": "FIX",
+    "id": "sports-0013",
+    "tsv": "sports-20261208.tsv",
+    "note": "AI: 少年部や海外の黄帯・青帯と紛れないよう「この中でいちばんつよい人」に限定"
+  },
+  "draft-sports-014": {
+    "status": "FIX",
+    "id": "sports-0014",
+    "tsv": "sports-20261208.tsv",
+    "note": "AI: 小学生は8人制のため大会を限定。解説の「1{人|にん}」を「{1人|ひとり}」に修正"
+  },
+  "draft-sports-017": {
+    "status": "FIX",
+    "id": "sports-0015",
+    "tsv": "sports-20261208.tsv",
+    "note": "AI: 解説の「4本の竹をたばねて」を事実に即して「4枚の竹をくみあわせて」に修正"
+  },
+  "draft-sports-018": {
+    "status": "FIX",
+    "id": "sports-0016",
+    "tsv": "sports-20261208.tsv",
+    "note": "AI: 「全部」「3回」を漢字ルビ化し、「1投目」の促音読みを明記"
+  },
+  "draft-sports-015": {
+    "status": "OK",
+    "id": "sports-0017",
+    "tsv": "sports-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-sports-016": {
+    "status": "FIX",
+    "id": "sports-0018",
+    "tsv": "sports-20261208.tsv",
+    "note": "AI: 「距離」「約」「正確」など大人が漢字で書く語を漢字ルビ化"
+  },
+  "draft-sports-019": {
+    "status": "OK",
+    "id": "sports-0019",
+    "tsv": "sports-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-sports-027": {
+    "status": "FIX",
+    "id": "sports-0020",
+    "tsv": "sports-20261208.tsv",
+    "note": "AI: 解説の書き出しで正解「トライ」をくり返さない表現に修正"
+  },
+  "draft-sports-020": {
+    "status": "FIX",
+    "id": "sports-0021",
+    "tsv": "sports-20261208.tsv",
+    "note": "AI: タイブレークは「ゼロ」と呼ぶため問題文を「特別な言葉で」と限定"
+  },
+  "draft-sports-021": {
+    "status": "OK",
+    "id": "sports-0022",
+    "tsv": "sports-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-sports-022": {
+    "status": "OK",
+    "id": "sports-0023",
+    "tsv": "sports-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-sports-023": {
+    "status": "OK",
+    "id": "sports-0024",
+    "tsv": "sports-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-sports-024": {
+    "status": "OK",
+    "id": "sports-0025",
+    "tsv": "sports-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-sports-026": {
+    "status": "OK",
+    "id": "sports-0026",
+    "tsv": "sports-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-sports-025": {
+    "status": "OK",
+    "id": "sports-0027",
+    "tsv": "sports-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-sports-028": {
+    "status": "OK",
+    "id": "sports-0028",
+    "tsv": "sports-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-norimono-001": {
+    "status": "OK",
+    "id": "norimono-0001",
+    "tsv": "norimono-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-norimono-002": {
+    "status": "FIX",
+    "id": "norimono-0002",
+    "tsv": "norimono-20261208.tsv",
+    "note": "AI: タクシー・バスも病院へ行けるため誤答を変更し、「びょうき」を漢字化"
+  },
+  "draft-norimono-003": {
+    "status": "OK",
+    "id": "norimono-0003",
+    "tsv": "norimono-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-norimono-004": {
+    "status": "OK",
+    "id": "norimono-0004",
+    "tsv": "norimono-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-norimono-005": {
+    "status": "FIX",
+    "id": "norimono-0005",
+    "tsv": "norimono-20261208.tsv",
+    "note": "AI: 解説の「あんぜん」を漢字（安全）に修正"
+  },
+  "draft-norimono-006": {
+    "status": "FIX",
+    "id": "norimono-0006",
+    "tsv": "norimono-20261208.tsv",
+    "note": "AI: 解説冒頭の正解くり返しと「スムーズ」を直し、問題文の「うごく」を「通る」に変更"
+  },
+  "draft-norimono-007": {
+    "status": "FIX",
+    "id": "norimono-0007",
+    "tsv": "norimono-20261208.tsv",
+    "note": "AI: 「ふつうの」を足して三輪・補助輪付きを除き、数え方に数字ごとルビを付与"
+  },
+  "draft-norimono-012": {
+    "status": "FIX",
+    "id": "norimono-0008",
+    "tsv": "norimono-20261208.tsv",
+    "note": "AI: 「踏切の前で」と限定し誤答を改善、解説の「あいず・てまえ」を漢字化し表現を平易化"
+  },
+  "draft-norimono-008": {
+    "status": "OK",
+    "id": "norimono-0009",
+    "tsv": "norimono-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-norimono-009": {
+    "status": "FIX",
+    "id": "norimono-0010",
+    "tsv": "norimono-20261208.tsv",
+    "note": "AI: 解説の「とちゅう」を漢字（途中）に修正"
+  },
+  "draft-norimono-010": {
+    "status": "OK",
+    "id": "norimono-0011",
+    "tsv": "norimono-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-norimono-011": {
+    "status": "FIX",
+    "id": "norimono-0012",
+    "tsv": "norimono-20261208.tsv",
+    "note": "AI: 小1〜2でも定着度が高いため★1へ変更し、「しろい」を漢字に修正"
+  },
+  "draft-norimono-013": {
+    "status": "FIX",
+    "id": "norimono-0013",
+    "tsv": "norimono-20261208.tsv",
+    "note": "AI: 「左がわ・右がわ・どちらがわ」の「がわ」を漢字（側）に修正"
+  },
+  "draft-norimono-015": {
+    "status": "FIX",
+    "id": "norimono-0014",
+    "tsv": "norimono-20261208.tsv",
+    "note": "AI: 低学年向けでないため★3へ変更、「12秒」を数字ごとルビにし「最初・旅」を漢字化"
+  },
+  "draft-norimono-014": {
+    "status": "FIX",
+    "id": "norimono-0015",
+    "tsv": "norimono-20261208.tsv",
+    "note": "AI: 名古屋は東海道新幹線の途中駅のため誤答を新潟に変更し、「1964年」を数字ごとルビに修正／チャットで確認（2026-12-08）：年のルビを「1964{年|ねん}」の形にそろえた"
+  },
+  "draft-norimono-016": {
+    "status": "OK",
+    "id": "norimono-0016",
+    "tsv": "norimono-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-norimono-017": {
+    "status": "FIX",
+    "id": "norimono-0017",
+    "tsv": "norimono-20261208.tsv",
+    "note": "AI: パンタグラフは電線に押し当てて集電するため解説を修正し、「道具」を「部品」に変更"
+  },
+  "draft-norimono-018": {
+    "status": "FIX",
+    "id": "norimono-0018",
+    "tsv": "norimono-20261208.tsv",
+    "note": "AI: 海外では配置が逆になるため「日本の」を追加し、「順・大事」を漢字に修正"
+  },
+  "draft-norimono-019": {
+    "status": "FIX",
+    "id": "norimono-0019",
+    "tsv": "norimono-20261208.tsv",
+    "note": "AI: 誤答の「キロ」を「フィート」に変更し、「1時間」の数字ごとルビと「単位・約・速さ」の漢字を修正"
+  },
+  "draft-norimono-020": {
+    "status": "FIX",
+    "id": "norimono-0020",
+    "tsv": "norimono-20261208.tsv",
+    "note": "AI: 東京が選びやすく正答率が高いため★3へ変更、「1927年」のルビ・約の漢字化・会社名削除／チャットで確認（2026-12-08）：時期で変わる語「今の」を外し、年のルビを取り込み済みの問題と同じ「1927{年|ねん}」の形にそろえた"
+  },
+  "draft-norimono-021": {
+    "status": "OK",
+    "id": "norimono-0021",
+    "tsv": "norimono-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-norimono-022": {
+    "status": "OK",
+    "id": "norimono-0022",
+    "tsv": "norimono-20261208.tsv",
+    "note": "AI: OK"
+  },
+  "draft-norimono-023": {
+    "status": "FIX",
+    "id": "norimono-0023",
+    "tsv": "norimono-20261208.tsv",
+    "note": "AI: 向きによる誤解を防ぐため「（左舷）」を追記し、「左側・右側・相手」を漢字に修正"
+  },
+  "draft-norimono-024": {
+    "status": "FIX",
+    "id": "norimono-0024",
+    "tsv": "norimono-20261208.tsv",
+    "note": "AI: 「1863年」を数字ごとルビにし、解説の「最初・煙」を漢字に修正／チャットで確認（2026-12-08）：年のルビを「1863{年|ねん}」の形にそろえた"
+  },
+  "draft-norimono-025": {
+    "status": "FIX",
+    "id": "norimono-0025",
+    "tsv": "norimono-20261208.tsv",
+    "note": "AI: 正解だけ長い選択肢の長さをそろえ、「役目・逆」を漢字に修正"
+  },
+  "draft-norimono-026": {
+    "status": "FIX",
+    "id": "norimono-0026",
+    "tsv": "norimono-20261208.tsv",
+    "note": "AI: 正解だけ小数点付きで目立つため誤答も小数第1位にそろえ、「幅・約・多く」を漢字に修正"
   }
 }

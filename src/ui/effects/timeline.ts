@@ -10,7 +10,6 @@ import { isWeaknessKnown, playerStatus } from '../../game/save.ts'
 import { BATTLE } from '../../text/battle.ts'
 import { say } from '../../text/entry.ts'
 import { GENRE_TEXT } from '../../text/names.ts'
-import { OUTCOME } from '../../text/screens.ts'
 
 export type CueKind =
   | 'appear'
@@ -31,9 +30,6 @@ export type CueKind =
   | 'miyaburu'
   | 'futatsukeshi'
   | 'defeated'
-  | 'expGained'
-  | 'levelUp'
-  | 'bossAhead'
   | 'playerDefeated'
 
 /** 演出の効果（CSS のアニメーションに対応する） */
@@ -43,8 +39,6 @@ export type Cue = {
   readonly kind: CueKind
   /** ふりがな記法つきのメッセージ */
   readonly text: string
-  /** 2行目（小さい字。経験値の cue の「次の レベルまで」、レベルアップの増えた最大値、説明文の弱点） */
-  readonly sub: string | null
   readonly effect: CueEffect
   /** ダメージや回復の数字（浮かせて出す） */
   readonly amount: number | null
@@ -105,14 +99,12 @@ export function buildTimeline(prev: SaveV1 | null, next: SaveV1, ctx: GameContex
     text: string,
     effect: CueEffect = 'none',
     amount: number | null = null,
-    sub: string | null = null,
-  ) => cues.push({ kind, text, sub, effect, amount, ...values })
-  const won = next.events.some((e) => e.type === 'enemyDefeated')
-  const after = playerStatus(next, ctx.balance)
-  const leveledUp = next.events.some((e) => e.type === 'levelUp')
-  // ザコの勝利だけ、経験値・レベルアップ・説明文・ボスまでの残りを戦闘画面で見せる（D31）。
-  // ボスの勝利と敗北は、勝利・敗北の画面に並べて出す（二重に出さない）
-  const zakoWin = won && prevBattle !== null && !prevBattle.isBoss
+  ) => cues.push({ kind, text, effect, amount, ...values })
+  // ザコに勝ったら演出は流さず、戦闘画面のメッセージ欄に結果をまとめて出す（倒した・経験値・レベルアップ・
+  // ボスまでの残り。M3 の D31・10.10。1つずつ流れるより、一度に見て［次へ］で進む方が分かりやすい）
+  const zakoWin =
+    prevBattle !== null && !prevBattle.isBoss && next.events.some((e) => e.type === 'enemyDefeated')
+  if (zakoWin) return []
   const genreName = (genre: keyof typeof GENRE_TEXT) => say(GENRE_TEXT[genre].name)
 
   for (const event of next.events) {
@@ -202,48 +194,10 @@ export function buildTimeline(prev: SaveV1 | null, next: SaveV1, ctx: GameContex
       case 'playerDefeated':
         push('playerDefeated', say(BATTLE.playerDefeated), 'playerHit')
         break
-      case 'expGained':
-        if (!zakoWin) break
-        // レベルが上がるときは「次の レベルまで」を出さない（上がった後の値になり、直後のレベルアップと食い違う）
-        push(
-          'expGained',
-          say(BATTLE.expGained, { exp: event.amount }),
-          'none',
-          null,
-          leveledUp
-            ? null
-            : after.nextLevelExp === null
-              ? say(OUTCOME.maxLevel)
-              : say(OUTCOME.nextLevel, { exp: after.nextLevelExp - after.exp }),
-        )
-        break
-      case 'levelUp': {
-        if (!zakoWin) break
-        // この cue からレベルと最大値が上がる。勝利のレベルアップは HP・MP も回復する（gainExp の heal）
-        values.level = event.to
-        values.maxHp += event.maxHpGain
-        values.maxMp += event.maxMpGain
-        values.hp = Math.min(values.maxHp, values.hp + event.maxHpGain)
-        values.mp = Math.min(values.maxMp, values.mp + event.maxMpGain)
-        push(
-          'levelUp',
-          say(BATTLE.levelUp, { level: event.to }),
-          'flash',
-          event.maxHpGain > 0 ? event.maxHpGain : null,
-          say(OUTCOME.growth, { hp: event.maxHpGain, mp: event.maxMpGain }),
-        )
-        break
-      }
-      // 呪文・クリア（とボスの経験値・レベルアップ）は、勝利・敗北の画面に並べて出す。tip は吹き出しで出す
+      // 経験値・レベルアップ・呪文・クリアは、勝利・敗北の画面（ザコはメッセージ欄）に並べて出す。tip は吹き出しで出す
       default:
         break
     }
-  }
-  // ザコに勝ったとき：ボスまでの残り（戦闘の間の画面の代わり。D31）。
-  // モンスターの説明文は、自動で流れる演出の中では唐突なので出さない（ユーザーの指摘。ボスはクリアの画面、ザコは v0.2 の図鑑）
-  if (zakoWin && run !== null && area !== undefined) {
-    const left = area.stageCount - run.defeatedCount
-    push('bossAhead', left > 0 ? say(BATTLE.bossAhead, { n: left }) : say(BATTLE.bossNext))
   }
   return cues
 }

@@ -12,7 +12,6 @@ import { type PlaytestLog, updateLog } from '../playtest/log.ts'
 import { visibleTipIds } from '../view/battleView.ts'
 import { type AppAction, type AppState, currentSave, playKey, readyCtx } from './appState.ts'
 import { normalizePlayerName } from './playerName.ts'
-import { autoAdvanceOf } from './screen.ts'
 
 export function initialState(device: DeviceSettings, playtestLog: PlaytestLog): AppState {
   return {
@@ -233,27 +232,9 @@ function reduce(state: AppState, action: AppAction): AppState {
   }
 }
 
-function reduceAndLog(state: AppState, action: AppAction): AppState {
+export function appReducer(state: AppState, action: AppAction): AppState {
   const next = reduce(state, action)
   if (next === state) return state
   const playtestLog = updateLog(state, action, next)
   return playtestLog === next.playtestLog ? next : { ...next, playtestLog }
-}
-
-export function appReducer(state: AppState, action: AppAction): AppState {
-  const next = reduceAndLog(state, action)
-  if (next === state) return state
-  // ザコに勝った演出が終わったら（または設定を閉じたら）、続けて次の戦闘へ進む（M3 の D31）。
-  // 同じ reducer の中で行うので、自動の行動も記録を通り、二重に送られても step の seq で1回になる
-  if (action.type !== 'playbackDone' && action.type !== 'settings') return next
-  const auto = autoAdvanceOf(next)
-  const save = currentSave(next)
-  if (auto === null || save === null) return next
-  return reduceAndLog(next, {
-    type: 'game',
-    seq: save.eventSeq,
-    bodies: auto,
-    via: 'auto',
-    now: action.now,
-  })
 }

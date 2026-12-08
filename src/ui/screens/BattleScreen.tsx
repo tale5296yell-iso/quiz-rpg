@@ -15,7 +15,7 @@ import { Modal } from '../components/Modal.tsx'
 import { Ruby } from '../components/Ruby.tsx'
 import type { CueKind } from '../effects/timeline.ts'
 import { type BattleView, battleView, type Highlight } from '../view/battleView.ts'
-import { nextIsBoss } from '../view/outcomeView.ts'
+import { nextIsBoss, type OutcomeView, outcomeView, zakoLeft } from '../view/outcomeView.ts'
 import { type PlayProps, sendGame } from './shared.ts'
 
 /** 手応えの中心の cue（大きく出す） */
@@ -24,18 +24,11 @@ const STRONG_CUES: ReadonlySet<CueKind> = new Set([
   'special',
   'super',
   'opening',
-  'levelUp',
   'bossAppear',
 ])
 
 /** 決着の後の cue（問題の★とジャンルの行を出さない） */
-const AFTER_BATTLE: ReadonlySet<CueKind> = new Set([
-  'defeated',
-  'expGained',
-  'levelUp',
-  'bossAhead',
-  'playerDefeated',
-])
+const AFTER_BATTLE: ReadonlySet<CueKind> = new Set(['defeated', 'playerDefeated'])
 
 type SummaryPart = { readonly text: string; readonly tone: 'strong' | 'weakness' | 'plain' }
 
@@ -97,6 +90,8 @@ export function BattleScreen(props: PlayProps) {
       : bubble?.id === 'spellHintFutatsukeshi'
         ? 'futatsukeshi'
         : null
+  // ザコに勝ったら、メッセージ欄に結果をまとめて出し、［次へ 進む］を待つ（D31・10.10）
+  const win = phase === 'won' && !view.battle.isBoss && !playing ? outcomeView(save, ctx) : null
   const cast = (spell: SpellId, via: 'shortcut' | 'menu') =>
     guard(() => sendGame(dispatch, save, [{ type: 'castSpell', spell }], via))
 
@@ -165,7 +160,7 @@ export function BattleScreen(props: PlayProps) {
         bubble={bubble}
         mode={mode}
         showQuestionId={showQuestionId}
-        cueSub={cue?.sub ?? null}
+        win={win === null ? null : { outcome: win, left: zakoLeft(save, ctx) }}
       />
 
       <ChoiceGrid {...props} view={view} highlight={highlight} />
@@ -184,7 +179,7 @@ export function BattleScreen(props: PlayProps) {
       {phase === 'result' || phase === 'won' || phase === 'lost' ? (
         <div className="grid grid-cols-1">
           {phase === 'won' ? (
-            // ザコに勝ったら自動で次へ進む（D31）。設定を開いていたときなどの逃げ道として残す
+            // ザコに勝ったら、結果のまとめを読んでから次の戦闘へ（D31・10.10）
             <Button
               onClick={guard(() =>
                 sendGame(dispatch, save, [{ type: 'next' }, { type: 'advance' }]),
@@ -333,8 +328,8 @@ type MessageBoxProps = {
   readonly bubble: BattleView['bubble']
   readonly mode: PlayProps['mode']
   readonly showQuestionId: boolean
-  /** cue の2行目（小さい字） */
-  readonly cueSub: string | null
+  /** ザコに勝った結果のまとめ（勝った後で演出がないときだけ） */
+  readonly win: { readonly outcome: OutcomeView; readonly left: number | null } | null
 }
 
 /** メッセージ欄。高さは固定（最長の問題文が入る行数。D17） */
@@ -345,7 +340,7 @@ function MessageBox({
   bubble,
   mode,
   showQuestionId,
-  cueSub,
+  win,
 }: MessageBoxProps) {
   const question = view.question
   const result = view.result
@@ -363,7 +358,10 @@ function MessageBox({
           {question.id}
         </span>
       ) : null}
-      {question !== null && !explaining && (cueKind === null || !AFTER_BATTLE.has(cueKind)) ? (
+      {question !== null &&
+      !explaining &&
+      win === null &&
+      (cueKind === null || !AFTER_BATTLE.has(cueKind)) ? (
         <div className="flex items-center justify-between text-sm font-bold text-stone-600">
           <span>
             <span className="text-amber-500">{starsText(question.stars)}</span>{' '}
@@ -387,12 +385,9 @@ function MessageBox({
           ) : (
             <Ruby text={cueText} mode={mode} />
           )}
-          {cueSub !== null ? (
-            <span className="block text-base font-normal">
-              <Ruby text={cueSub} mode={mode} />
-            </span>
-          ) : null}
         </p>
+      ) : win !== null ? (
+        <WinSummary outcome={win.outcome} left={win.left} mode={mode} />
       ) : explaining && result !== null && question !== null ? (
         <div className="flex flex-col">
           {result.correct ? (
@@ -445,6 +440,65 @@ function MessageBox({
         </p>
       )}
     </section>
+  )
+}
+
+/**
+ * ザコに勝った結果のまとめ（D31・10.10）。倒した → 経験値 →（上がれば）レベルアップと増えた最大値 →
+ * 次のレベルまで → ボスまでの残り。1つずつ流さず一度に見せ、［次へ 進む］で進む
+ */
+function WinSummary({
+  outcome,
+  left,
+  mode,
+}: {
+  readonly outcome: OutcomeView
+  readonly left: number | null
+  readonly mode: PlayProps['mode']
+}) {
+  return (
+    <div className="text-ui ruby-lines flex flex-col gap-0.5">
+      <p className="text-lg font-bold">
+        <Ruby text={say(OUTCOME.defeated, { monster: outcome.monster.name })} mode={mode} />
+      </p>
+      {outcome.exp > 0 ? (
+        <p className="text-base font-bold">
+          <Ruby text={say(OUTCOME.exp, { exp: outcome.exp })} mode={mode} />
+        </p>
+      ) : null}
+      {outcome.levelUp !== null ? (
+        <p className="fx-pop text-lg font-black text-emerald-700">
+          <Ruby text={say(OUTCOME.levelUp, { level: outcome.levelUp.to })} mode={mode} />
+          <span className="block text-sm font-bold">
+            <Ruby
+              text={say(OUTCOME.growth, {
+                hp: outcome.levelUp.maxHpGain,
+                mp: outcome.levelUp.maxMpGain,
+              })}
+              mode={mode}
+            />
+          </span>
+        </p>
+      ) : null}
+      <p className="text-sm text-stone-600">
+        <Ruby
+          text={
+            outcome.toNextLevel === null
+              ? say(OUTCOME.maxLevel)
+              : say(OUTCOME.nextLevel, { exp: outcome.toNextLevel })
+          }
+          mode={mode}
+        />
+      </p>
+      {left !== null ? (
+        <p className="text-base font-bold text-amber-700">
+          <Ruby
+            text={left > 0 ? say(BATTLE.bossAhead, { n: left }) : say(BATTLE.bossNext)}
+            mode={mode}
+          />
+        </p>
+      ) : null}
+    </div>
   )
 }
 
@@ -537,8 +591,7 @@ function PlayerPanel({ view, hp, mp, cue, cueIndex, mode, balance }: PlayerPanel
   const hint = cue === null ? view.comboHint : comboHint(cue.combo, false, balance)
   return (
     <section className="panel relative flex flex-col gap-1 rounded-2xl px-3 py-1">
-      {(cue?.effect === 'playerHit' || cue?.effect === 'heal' || cue?.kind === 'levelUp') &&
-      cue.amount !== null ? (
+      {(cue?.effect === 'playerHit' || cue?.effect === 'heal') && cue.amount !== null ? (
         <span
           key={`p-${cueIndex}`}
           className={`fx-float absolute top-0 left-1/2 text-xl font-black ${cue.effect === 'playerHit' ? 'text-rose-600' : 'text-emerald-600'}`}

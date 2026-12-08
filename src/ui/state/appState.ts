@@ -45,7 +45,7 @@ export type AppState = {
 }
 
 /** 行動を、どこから操作したか（プレイテストの記録に使う） */
-export type Via = 'shortcut' | 'menu' | 'button' | 'auto'
+export type Via = 'shortcut' | 'menu' | 'button'
 
 export type AppAction =
   | { readonly type: 'contentLoaded'; readonly content: Content; readonly balance: Balance }

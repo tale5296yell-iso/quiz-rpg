@@ -25,9 +25,6 @@ const CUE_MS: Readonly<Record<CueKind, number>> = {
   futatsukeshi: 800,
   // とどめの結果表示で「倒した」は見せているので短め（M3 の T2）
   defeated: 700,
-  expGained: 1500,
-  levelUp: 1600,
-  bossAhead: 1100,
   playerDefeated: 1000,
 }
 
@@ -37,7 +34,6 @@ const MIN_MS: Readonly<Partial<Record<CueKind, number>>> = {
   special: 500,
   super: 600,
   opening: 500,
-  levelUp: 650,
   bossAppear: 600,
 }
 
@@ -47,9 +43,6 @@ const READING: ReadonlySet<CueKind> = new Set<CueKind>([
   'openingReady',
   // ボスの前の「ため」（戦闘の間の画面の代わり。T3）
   'bossAppear',
-  'expGained',
-  'levelUp',
-  'bossAhead',
 ])
 
 /** 再生が始まってから、タップを受け付けない時間（回答の連打で最初の手応えを消さない） */
@@ -118,6 +111,8 @@ export function advancePlayback(
 
 /** 読ませたい止まる場面（呪文を覚えた戦闘の間）で、入力を捨てる時間（M3 の T4） */
 export const LONG_INPUT_GUARD_MS = 1200
+/** ザコに勝った結果（メッセージ欄のまとめ）で、入力を捨てる時間（とどめの［次へ］の連打で読み飛ばさないように。M3 の 10.10） */
+export const WIN_INPUT_GUARD_MS = 700
 
 /**
  * 入力を受け付けるか。再生中は受け付けない。場面が切り替わった直後（shownAt から guardMs の間）も捨てる。

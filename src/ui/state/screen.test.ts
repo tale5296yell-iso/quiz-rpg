@@ -6,11 +6,11 @@ import { act, fresh, runOf } from '../../../tests/fixtures/play.ts'
 import type { SaveV1 } from '../../data/saveSchema.ts'
 import { BALANCE } from '../../game/balance.ts'
 import { DEFAULT_DEVICE } from '../device/deviceSettings.ts'
+import { INPUT_GUARD_MS, LONG_INPUT_GUARD_MS, WIN_INPUT_GUARD_MS } from '../effects/playback.ts'
 import { emptyLog } from '../playtest/log.ts'
 import { appReducer, initialState } from './appReducer.ts'
 import type { AppState, Route } from './appState.ts'
-import { playKey } from './appState.ts'
-import { autoAdvanceOf, sceneKey, screenOf } from './screen.ts'
+import { inputGuardMs, sceneKey, screenOf } from './screen.ts'
 
 const ctx = fixtureContext('full')
 
@@ -72,32 +72,21 @@ describe('screenOf', () => {
   })
 })
 
-describe('autoAdvanceOf（D31）', () => {
+describe('inputGuardMs（T4・10.10）', () => {
   const run = runOf(inBattle)
   const battle = run.battle
   if (battle === null) throw new Error('戦闘中ではありません')
   const won: SaveV1 = { ...inBattle, run: { ...run, battle: { ...battle, phase: 'won' } } }
-  const played = (save: SaveV1): AppState => ({
-    ...stateWith(save, 'play'),
-    playedKey: playKey(save),
-  })
 
-  it('ザコに勝ち、再生し終え、モーダルが閉じていれば、次へと前進を返す', () => {
-    expect(autoAdvanceOf(played(won))).toEqual([{ type: 'next' }, { type: 'advance' }])
-  })
-
-  it('再生中・モーダル・呪文の習得・ボス・戦闘中では null', () => {
-    expect(autoAdvanceOf(stateWith(won, 'play'))).toBeNull()
-    expect(autoAdvanceOf({ ...played(won), settingsOpen: true })).toBeNull()
-    expect(autoAdvanceOf({ ...played(won), confirmExit: true })).toBeNull()
-    const learned: SaveV1 = { ...won, events: [{ type: 'spellLearned', spell: 'iyashi' }] }
-    expect(autoAdvanceOf(played(learned))).toBeNull()
+  it('ザコに勝った結果のまとめは少し長く、呪文を覚えた戦闘の間はもっと長い。それ以外はふつう', () => {
+    expect(inputGuardMs(stateWith(won, 'play'), 'battle')).toBe(WIN_INPUT_GUARD_MS)
+    const learned: SaveV1 = { ...won, events: [{ type: 'spellLearned', spell: 'miyaburu' }] }
+    expect(inputGuardMs(stateWith(learned, 'play'), 'victory')).toBe(LONG_INPUT_GUARD_MS)
     const boss: SaveV1 = {
       ...won,
       run: { ...run, battle: { ...battle, phase: 'won', isBoss: true } },
     }
-    expect(autoAdvanceOf(played(boss))).toBeNull()
-    expect(autoAdvanceOf(played(inBattle))).toBeNull()
-    expect(autoAdvanceOf({ ...played(won), route: 'map' })).toBeNull()
+    expect(inputGuardMs(stateWith(boss, 'play'), 'victory')).toBe(INPUT_GUARD_MS)
+    expect(inputGuardMs(stateWith(inBattle, 'play'), 'battle')).toBe(INPUT_GUARD_MS)
   })
 })

@@ -16,7 +16,6 @@ function cue(kind: CueKind): Cue {
   return {
     kind,
     text: '',
-    sub: null,
     effect: 'none',
     amount: null,
     enemyHp: 0,
@@ -86,16 +85,15 @@ describe('cueDuration', () => {
   })
 
   it('読ませる cue は reduced-motion でも縮めない。動きの cue は縮める（T8）', () => {
-    expect(cueDuration('expGained', true)).toBe(cueDuration('expGained', false))
-    expect(cueDuration('levelUp', true)).toBe(cueDuration('levelUp', false))
+    expect(cueDuration('themeHint', true)).toBe(cueDuration('themeHint', false))
     expect(cueDuration('attack', true)).toBeLessThan(cueDuration('attack', false))
     expect(cueDuration('bossAppear', true)).toBe(cueDuration('bossAppear', false))
   })
 
-  it('レベルアップは、連打しても最低時間は残る', () => {
-    const cues = [cue('levelUp'), cue('bossAhead')]
+  it('ボスの登場は、連打しても最低時間は残る', () => {
+    const cues = [cue('bossAppear'), cue('appear')]
     const s0 = startPlayback('k', 0)
     expect(canSkip(s0, cues, SKIP_LOCK_MS)).toBe(false)
-    expect(canSkip(s0, cues, 650)).toBe(true)
+    expect(canSkip(s0, cues, 600)).toBe(true)
   })
 })

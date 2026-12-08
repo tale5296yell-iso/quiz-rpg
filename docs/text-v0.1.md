@@ -157,8 +157,6 @@
 | battle.futatsukeshi | bubble | ふたつけし！ 間違いを 2つ 消した | ふたつけし！ 間違（まちが）いを 2つ 消（け）した | 2／2（上限 2） |
 | battle.defeated | bubble | アイウエオカを 倒した！ | アイウエオカを 倒（たお）した！ | 1／1（上限 2） |
 | battle.playerDefeated | bubble | やられて しまった… | 〃 | 1／1（上限 2） |
-| battle.expGained | bubble | 経験値 +30 | 経験値（けいけんち） +30 | 1／1（上限 2） |
-| battle.levelUp | bubble | レベルアップ！ Lv10 | 〃 | 1／1（上限 2） |
 | battle.bossAhead | bubble | あと 99匹で ボス！ | あと 99匹（ひき）で ボス！ | 1／1（上限 2） |
 | battle.bossNext | bubble | いよいよ ボスだ！ | 〃 | 1／1（上限 2） |
 | battle.defeatedTag | label | 倒した！ | 倒（たお）した！ | 1／1（上限 1） |

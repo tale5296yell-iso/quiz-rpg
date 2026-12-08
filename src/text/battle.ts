@@ -31,9 +31,7 @@ export const BATTLE = {
   futatsukeshi: t('bubble', 'ふたつけし！ {間違|まちが}いを 2つ {消|け}した'),
   defeated: t('bubble', '<monster>を {倒|たお}した！'),
   playerDefeated: t('bubble', 'やられて しまった…'),
-  expGained: t('bubble', '{経験値|けいけんち} +<exp>'),
-  levelUp: t('bubble', 'レベルアップ！ Lv<level>'),
-  /** ザコに勝った後、ボスまでの残り（戦闘の間の画面の代わり。M3 の D31） */
+  /** ザコに勝った結果のまとめの、ボスまでの残り（M3 の D31・10.10） */
   bossAhead: t('bubble', 'あと <n>{匹|ひき}で ボス！'),
   bossNext: t('bubble', 'いよいよ ボスだ！'),
   /** とどめの一撃の結果表示で、要約の末尾に添える */

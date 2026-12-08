@@ -9,11 +9,8 @@ import {
   battleOf,
   choose,
   fresh,
-  runOf,
 } from '../../../tests/fixtures/play.ts'
 import type { SaveV1 } from '../../data/saveSchema.ts'
-import { BATTLE } from '../../text/battle.ts'
-import { say } from '../../text/entry.ts'
 import { buildTimeline } from './timeline.ts'
 
 const ctx = fixtureContext('full')
@@ -125,44 +122,11 @@ describe('buildTimeline', () => {
     return { ...save, progress: { ...save.progress, exp } }
   }
 
-  it('ザコに勝つ：倒した → 経験値（次のレベルまで）→ ボスまでの残り。説明文は出さない（D31）', () => {
-    const before = finishingBlow(enter())
+  it('ザコに勝ったら演出はない（結果はメッセージ欄にまとめて出す。D31・10.10）', () => {
+    const before = finishingBlow(enter(withExp(fresh(), (ctx.balance.expTable[1] ?? 0) - 1)))
     const won = act(before, { type: 'next' }, ctx)
-    const cues = buildTimeline(before, won, ctx)
-    expect(cues.map((c) => c.kind)).toEqual(['defeated', 'expGained', 'bossAhead'])
-    // 倒れた敵を揺らさない（とどめの結果表示で倒れた見た目にしている）
-    expect(cues[0]?.effect).toBe('none')
-    expect(cues[1]?.sub).not.toBeNull()
-  })
-
-  it('レベルアップ：経験値の cue に「次のレベルまで」を出さず、レベルアップの cue から後の値になる', () => {
-    const lv2 = ctx.balance.expTable[1] ?? 0
-    const before = finishingBlow(enter(withExp(fresh(), lv2 - 1)))
-    const won = act(before, { type: 'next' }, ctx)
-    const cues = buildTimeline(before, won, ctx)
-    expect(cues.map((c) => c.kind).slice(0, 3)).toEqual(['defeated', 'expGained', 'levelUp'])
-    const [, exp, levelUp] = cues
-    expect(exp?.sub).toBeNull()
-    expect(exp?.level).toBe(1)
-    expect(levelUp?.level).toBe(2)
-    expect(levelUp?.hp).toBe(runOf(won).hp)
-    expect(levelUp?.mp).toBe(runOf(won).mp)
-    expect(levelUp?.sub).not.toBeNull()
-    expect(levelUp?.amount).toBe((levelUp?.maxHp ?? 0) - (exp?.maxHp ?? 0))
-  })
-
-  it('最後のザコを倒したら「いよいよ ボスだ！」', () => {
-    const before = finishingBlow(enter())
-    const area = ctx.index.areaById.get(runOf(before).areaId)
-    if (area === undefined) throw new Error('エリアがありません')
-    const last: SaveV1 = {
-      ...before,
-      run: { ...runOf(before), defeatedCount: area.stageCount - 1 },
-    }
-    const won = act(last, { type: 'next' }, ctx)
-    const cues = buildTimeline(last, won, ctx)
-    expect(cues.at(-1)?.kind).toBe('bossAhead')
-    expect(cues.at(-1)?.text).toBe(say(BATTLE.bossNext))
+    expect(won.events.map((e) => e.type)).toContain('levelUp')
+    expect(buildTimeline(before, won, ctx)).toEqual([])
   })
 
   it('ボスを倒したときは、倒した の cue だけ（クリアの画面に任せる）', () => {

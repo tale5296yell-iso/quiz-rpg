@@ -7,13 +7,13 @@ import { BALANCE } from '../../game/balance.ts'
 import type { ActionBody } from '../../game/run.ts'
 import { spellsLearnedOnWin } from '../../game/save.ts'
 import { DEFAULT_DEVICE } from '../device/deviceSettings.ts'
-import { INPUT_GUARD_MS, LONG_INPUT_GUARD_MS } from '../effects/playback.ts'
+import { LONG_INPUT_GUARD_MS, WIN_INPUT_GUARD_MS } from '../effects/playback.ts'
 import { emptyLog } from '../playtest/log.ts'
 import { UI_TIP } from '../view/battleView.ts'
 import { appReducer, initialState } from './appReducer.ts'
 import { type AppAction, type AppState, currentSave, isPlaying, playKey } from './appState.ts'
 import { normalizePlayerName } from './playerName.ts'
-import { autoAdvanceOf, inputGuardMs, type Screen, screenOf } from './screen.ts'
+import { inputGuardMs, type Screen, screenOf } from './screen.ts'
 
 let clock = 1_000_000
 
@@ -132,7 +132,8 @@ describe('appReducer：通しの流れ', () => {
     s = turn(s, true, 'ikimono')
     s = fight(s, true)
     expect(battle(s).phase).toBe('won')
-    expect(screen(s)).toBe('victory')
+    // 呪文を覚えていなければ、戦闘画面に結果をまとめて出す（D31・10.10）
+    expect(screen(s)).toBe('battle')
     expect(saveOf(s).tutorial.firstBattleDone).toBe(true)
 
     // 残りのザコ（つぎへ すすむ = next と advance。D2）
@@ -336,44 +337,28 @@ describe('appReducer：その他', () => {
     })
   }
 
-  it('演出があれば、再生が終わるまで再生中。ザコに勝ったら、再生の後に自動で次の戦闘へ（D31）', () => {
+  it('ザコに勝ったら演出なしで戦闘画面に結果を出し、［次へ 進む］で次の戦闘へ（D31・10.10）', () => {
     const won = wonWith(0)
     expect(battle(won).phase).toBe('won')
     expect(spellsLearnedOnWin(saveOf(won))).toEqual([])
-    expect(isPlaying(won)).toBe(true)
     expect(screen(won)).toBe('battle')
-    const key = playKey(saveOf(won))
+    expect(inputGuardMs(won, 'battle')).toBe(WIN_INPUT_GUARD_MS)
+    // 再生済みになっても、自分では進まない
     clock += 1000
-    const done = dispatch(won, { type: 'playbackDone', key, now: clock })
-    // 次の戦闘が始まり、その演出を再生している
-    expect(battle(done).phase).toBe('selectGenre')
-    expect(saveOf(done).eventSeq).toBe(saveOf(won).eventSeq + 2)
-    expect(isPlaying(done)).toBe(true)
+    const done = dispatch(won, { type: 'playbackDone', key: playKey(saveOf(won)), now: clock })
+    expect(battle(done).phase).toBe('won')
     expect(screen(done)).toBe('battle')
-    // 同じ playbackDone をもう一度送っても、1回分しか進まない
-    expect(dispatch(done, { type: 'playbackDone', key, now: clock })).toBe(done)
+    const next = game(done, [{ type: 'next' }, { type: 'advance' }])
+    expect(battle(next).phase).toBe('selectGenre')
+    expect(saveOf(next).eventSeq).toBe(saveOf(won).eventSeq + 2)
   })
 
   it('ザコの勝利で呪文を覚えたら、戦闘の間で止まり、入力止めが長い（T4）', () => {
     const won = wonWith((BALANCE.expTable[1] ?? 0) - 1)
     expect(spellsLearnedOnWin(saveOf(won))).toEqual(['miyaburu'])
-    expect(screen(won)).toBe('battle')
-    clock += 1000
-    const done = dispatch(won, { type: 'playbackDone', key: playKey(saveOf(won)), now: clock })
-    expect(battle(done).phase).toBe('won')
-    expect(screen(done)).toBe('victory')
-    expect(autoAdvanceOf(done)).toBeNull()
-    expect(inputGuardMs(done, 'victory')).toBe(LONG_INPUT_GUARD_MS)
-    expect(inputGuardMs(won, 'battle')).toBe(INPUT_GUARD_MS)
-  })
-
-  it('設定を開いている間は自動で進まず、閉じたら進む', () => {
-    const won = wonWith(0)
-    const opened = dispatch(won, { type: 'settings', open: true, now: clock })
-    const done = dispatch(opened, { type: 'playbackDone', key: playKey(saveOf(won)), now: clock })
-    expect(battle(done).phase).toBe('won')
-    const closed = dispatch(done, { type: 'settings', open: false, now: clock })
-    expect(battle(closed).phase).toBe('selectGenre')
+    expect(battle(won).phase).toBe('won')
+    expect(screen(won)).toBe('victory')
+    expect(inputGuardMs(won, 'victory')).toBe(LONG_INPUT_GUARD_MS)
   })
 
   it('撤退の確かめは設定を開いているときだけ。撤退するとマップへ', () => {

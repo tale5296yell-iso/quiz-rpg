@@ -112,9 +112,15 @@ export function outcomeView(save: SaveV1, ctx: GameContext): OutcomeView | null 
   }
 }
 
-/** 次の戦闘がボスか（ザコをすべて倒した後。［ボスに 挑む］の文言に使う） */
-export function nextIsBoss(save: SaveV1, ctx: GameContext): boolean {
+/** ボスまでに残っているザコの数（run かエリアがなければ null） */
+export function zakoLeft(save: SaveV1, ctx: GameContext): number | null {
   const run = save.run
   const area = run === null ? undefined : ctx.index.areaById.get(run.areaId)
-  return run !== null && area !== undefined && run.defeatedCount >= area.stageCount
+  if (run === null || area === undefined) return null
+  return Math.max(0, area.stageCount - run.defeatedCount)
+}
+
+/** 次の戦闘がボスか（ザコをすべて倒した後。［ボスに 挑む］の文言に使う） */
+export function nextIsBoss(save: SaveV1, ctx: GameContext): boolean {
+  return zakoLeft(save, ctx) === 0
 }

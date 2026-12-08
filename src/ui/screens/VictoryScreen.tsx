@@ -2,7 +2,7 @@
 // ザコに勝ったときは、ふだんは戦闘画面のまま自動で次へ進む（D31）。この画面に来るのは、呪文を覚えたときだけ：
 // 呪文の説明をいちばん上に大きく出し、［次へ 進む］（next と advance）でタップを待つ。ここに出口は置かない
 // （1タップで次の戦闘に入り、撤退はそこで設定から。T4・D32）。
-// 戦闘の間から再開したとき（battle が null）は、進み具合と［次へ 進む］［エリアを 出る］を出す（設定のボタンがないため）。
+// 戦闘の間から再開したとき（battle が null）は、進み具合と［次へ 進む］［設定］を出す（撤退は設定から確かめつき。M4 の D9）。
 // ボスに勝ったら、エリアクリアの結果（記録・しんきろく・図鑑の1行）と［つぎへ］。
 
 import type { SaveV1 } from '../../data/saveSchema.ts'
@@ -167,11 +167,12 @@ export function VictoryScreen({ save, ctx, dispatch, guard }: PlayProps) {
         />
       </Button>
       {view === null ? (
+        // 戦闘の間から再開したとき：撤退は設定から、確かめつき（design.md 4.14、M4 の D9）
         <Button
           variant="secondary"
-          onClick={guard(() => sendGame(dispatch, save, [{ type: 'exit' }]))}
+          onClick={guard(() => dispatch({ type: 'settings', open: true, now: Date.now() }))}
         >
-          <Ruby text={say(OUTCOME.exit)} mode={mode} />
+          <Ruby text={say(COMMON.settings)} mode={mode} />
         </Button>
       ) : null}
     </main>

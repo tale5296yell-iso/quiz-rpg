@@ -1,0 +1,75 @@
+import { describe, expect, it } from 'vitest'
+import { fixtureContext } from '../../tests/fixtures/content.ts'
+import { act, choose, veteran } from '../../tests/fixtures/play.ts'
+import type { SaveV1 } from '../data/saveSchema.ts'
+import { decodeSave, rawSaveId } from './decode.ts'
+
+const ctx = fixtureContext('full')
+
+function inBattle(): SaveV1 {
+  return choose(act(veteran(30), { type: 'startArea', areaId: 'forest', seed: 3 }, ctx), ctx)
+}
+
+/** JSON の往復を通した値（保存先から読んだ値と同じ形） */
+function roundTrip(save: SaveV1): unknown {
+  return JSON.parse(JSON.stringify(save))
+}
+
+describe('decodeSave', () => {
+  it('正しい保存データは、そのまま読める（戦闘の途中も）', () => {
+    const save = inBattle()
+    const result = decodeSave(roundTrip(save), ctx)
+    expect(result).toEqual({ ok: true, save, repairs: [] })
+  })
+
+  it('Zod に落ちるデータは invalid', () => {
+    const save = roundTrip(veteran(0))
+    if (typeof save !== 'object' || save === null) throw new Error('オブジェクトではありません')
+    expect(decodeSave({ ...save, eventSeq: -1 }, ctx)).toEqual({ ok: false, reason: 'invalid' })
+    expect(decodeSave({ ...save, unknownKey: 1 }, ctx)).toEqual({ ok: false, reason: 'invalid' })
+  })
+
+  it('名前の決まり（1〜8文字、記法の記号なし、前後の空白なし）に合わなければ invalid', () => {
+    const base = veteran(0)
+    for (const name of ['{山|やま}', 'ながいながいなまえです', ' たろう', 'a|b']) {
+      const save = { ...base, profile: { ...base.profile, name } }
+      expect(decodeSave(roundTrip(save), ctx)).toEqual({ ok: false, reason: 'invalid' })
+    }
+  })
+
+  it('新しすぎる版・版がないものは、それぞれの理由で読まない', () => {
+    const base = veteran(0)
+    expect(decodeSave({ ...roundTripObject(base), schemaVersion: 2 }, ctx)).toEqual({
+      ok: false,
+      reason: 'newerVersion',
+    })
+    const { schemaVersion: _v, ...noVersion } = base
+    expect(decodeSave(noVersion, ctx)).toEqual({ ok: false, reason: 'noVersion' })
+  })
+
+  it('検証の後で修復する（参照切れの run を捨てる）', () => {
+    const save = inBattle()
+    const run = save.run
+    if (run === null) throw new Error('run がありません')
+    const broken = { ...save, run: { ...run, areaId: 'nowhere' } }
+    const result = decodeSave(roundTrip(broken), ctx)
+    expect(result.ok && result.save.run).toBeNull()
+    expect(result.ok && result.repairs).toEqual(['runDropped'])
+  })
+})
+
+function roundTripObject(save: SaveV1): Record<string, unknown> {
+  const value: unknown = roundTrip(save)
+  if (typeof value !== 'object' || value === null) throw new Error('オブジェクトではありません')
+  return { ...value }
+}
+
+describe('rawSaveId', () => {
+  it('文字列の id を取り出す。なければ null', () => {
+    expect(rawSaveId({ id: 'abc' })).toBe('abc')
+    expect(rawSaveId({ id: 1 })).toBeNull()
+    expect(rawSaveId({ id: '' })).toBeNull()
+    expect(rawSaveId(null)).toBeNull()
+    expect(rawSaveId('x')).toBeNull()
+  })
+})

@@ -1,18 +1,17 @@
 // 画面の操作の列で、作成 → チュートリアル → ボスに負けて再挑戦 → クリア まで通す（M3 の C2・C3・C4・C10）。
 
 import { describe, expect, it } from 'vitest'
-import { fixtureContent } from '../../../tests/fixtures/content.ts'
+import { readyState } from '../../../tests/fixtures/appState.ts'
+import { normalizePlayerName } from '../../data/playerName.ts'
 import type { SaveV1 } from '../../data/saveSchema.ts'
 import { BALANCE } from '../../game/balance.ts'
 import type { ActionBody } from '../../game/run.ts'
 import { spellsLearnedOnWin } from '../../game/save.ts'
 import { DEFAULT_DEVICE } from '../device/deviceSettings.ts'
 import { LONG_INPUT_GUARD_MS, WIN_INPUT_GUARD_MS } from '../effects/playback.ts'
-import { emptyLog } from '../playtest/log.ts'
 import { UI_TIP } from '../view/battleView.ts'
-import { appReducer, initialState } from './appReducer.ts'
+import { appReducer } from './appReducer.ts'
 import { type AppAction, type AppState, currentSave, isPlaying, playKey } from './appState.ts'
-import { normalizePlayerName } from './playerName.ts'
 import { inputGuardMs, type Screen, screenOf } from './screen.ts'
 
 let clock = 1_000_000
@@ -99,12 +98,7 @@ function fight(state: AppState, correct: boolean): AppState {
 }
 
 function ready(): AppState {
-  const loaded = dispatch(initialState(DEFAULT_DEVICE, emptyLog()), {
-    type: 'contentLoaded',
-    content: fixtureContent('full'),
-    balance: BALANCE,
-  })
-  return dispatch(loaded, {
+  return dispatch(readyState(), {
     type: 'createPlayer',
     id: 'p1',
     now: clock,

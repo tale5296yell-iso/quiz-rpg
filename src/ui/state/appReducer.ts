@@ -2,16 +2,23 @@
 // ゲームの行動は step に渡す。ID・時刻・シードは action で受け取る（StrictMode で2回呼ばれても同じ結果）。
 // 無効な操作では、受け取った状態をそのまま（同じ参照で）返す。プレイテストの記録もここで作る（D22）。
 
+import { normalizePlayerName } from '../../data/playerName.ts'
 import type { SaveV1 } from '../../data/saveSchema.ts'
 import { createGameContext } from '../../game/context.ts'
 import { step } from '../../game/run.ts'
-import { markTipSeen, newSave, resetTutorial, setDifficulty, setDisplay } from '../../game/save.ts'
+import {
+  byCreatedAt,
+  markTipSeen,
+  newSave,
+  resetTutorial,
+  setDifficulty,
+  setDisplay,
+} from '../../game/save.ts'
 import type { DeviceSettings } from '../device/deviceSettings.ts'
 import { buildTimeline } from '../effects/timeline.ts'
 import { type PlaytestLog, updateLog } from '../playtest/log.ts'
 import { visibleTipIds } from '../view/battleView.ts'
 import { type AppAction, type AppState, currentSave, playKey, readyCtx } from './appState.ts'
-import { normalizePlayerName } from './playerName.ts'
 
 export function initialState(device: DeviceSettings, playtestLog: PlaytestLog): AppState {
   return {
@@ -26,14 +33,68 @@ export function initialState(device: DeviceSettings, playtestLog: PlaytestLog): 
     playedKey: null,
     transition: null,
     playtestLog,
+    storage: 'loading',
+    failedIds: [],
+    skippedIds: [],
+    droppedRunIds: [],
+    notice: null,
+    importState: null,
+    exported: false,
+  }
+}
+
+/** 場面が変わるときに閉じるもの（モーダル・その場だけの知らせ） */
+const CLOSED = {
+  settingsOpen: false,
+  spellMenuOpen: false,
+  confirmExit: false,
+  notice: null,
+  importState: null,
+  exported: false,
+} as const
+
+function without(ids: readonly string[], id: string): readonly string[] {
+  return ids.includes(id) ? ids.filter((x) => x !== id) : ids
+}
+
+/** 書き込みの結果（M4 の 2.2）。同じ失敗の繰り返しでは同じ参照を返す（effect が回り続けないように） */
+function applyWriteResult(state: AppState, id: string, ok: boolean): AppState {
+  if (state.storage === 'loading' || state.storage === 'unavailable') return state
+  if (ok) {
+    const failedIds = without(state.failedIds, id)
+    if (failedIds === state.failedIds) return state
+    return { ...state, failedIds, storage: failedIds.length === 0 ? 'ready' : 'writeFailed' }
+  }
+  if (state.failedIds.includes(id) && state.storage === 'writeFailed') return state
+  const failedIds = state.failedIds.includes(id) ? state.failedIds : [...state.failedIds, id]
+  return { ...state, failedIds, storage: 'writeFailed' }
+}
+
+/** 読み込んだ保存データを加える・置き換える（M4 の 2.7） */
+function addImported(state: AppState, incoming: SaveV1, runDropped: boolean): AppState {
+  const exists = state.players.some((p) => p.id === incoming.id)
+  const players = exists
+    ? state.players.map((p) => (p.id === incoming.id ? incoming : p))
+    : [...state.players, incoming].sort(byCreatedAt)
+  // 今のプレイヤーを置き換えたら、選び直してもらう（古い save を指す演出の印を残さない）
+  const replacedCurrent = state.currentId === incoming.id
+  return {
+    ...state,
+    ...CLOSED,
+    players,
+    skippedIds: without(state.skippedIds, incoming.id),
+    droppedRunIds: runDropped
+      ? [...without(state.droppedRunIds, incoming.id), incoming.id]
+      : without(state.droppedRunIds, incoming.id),
+    route: 'select',
+    importState: { kind: 'done', name: incoming.profile.name },
+    ...(replacedCurrent ? { currentId: null, playedKey: null, transition: null } : {}),
   }
 }
 
 function replacePlayer(state: AppState, save: SaveV1): AppState {
   return { ...state, players: state.players.map((p) => (p.id === save.id ? save : p)) }
 }
-
-const CLOSED = { settingsOpen: false, spellMenuOpen: false, confirmExit: false } as const
 
 function reduce(state: AppState, action: AppAction): AppState {
   switch (action.type) {
@@ -52,7 +113,52 @@ function reduce(state: AppState, action: AppAction): AppState {
     case 'contentFailed':
       return { ...state, content: { status: 'error', message: action.message } }
 
+    case 'savesLoaded': {
+      if (state.storage !== 'loading') return state
+      return {
+        ...state,
+        players: action.players,
+        storage: action.storage,
+        skippedIds: action.skippedIds,
+        droppedRunIds: action.droppedRunIds,
+      }
+    }
+    case 'writeResult':
+      return applyWriteResult(state, action.id, action.ok)
+
+    case 'importLoaded': {
+      // 保存先を読み終える前は受け付けない（savesLoaded が players を置き換えるため）
+      if (state.storage === 'loading') return state
+      const outcome = action.outcome
+      if (!outcome.ok) return { ...state, importState: { kind: 'error', reason: outcome.reason } }
+      const incoming = outcome.save
+      const runDropped = outcome.runDropped
+      const current = state.players.find((p) => p.id === incoming.id)
+      if (current !== undefined) {
+        return { ...state, importState: { kind: 'confirm', incoming, current, runDropped } }
+      }
+      if (state.skippedIds.includes(incoming.id)) {
+        return {
+          ...state,
+          importState: { kind: 'confirm', incoming, current: 'unreadable', runDropped },
+        }
+      }
+      return addImported(state, incoming, runDropped)
+    }
+    case 'importResolve': {
+      const prompt = state.importState
+      if (prompt === null || prompt.kind !== 'confirm') return state
+      return action.accept
+        ? addImported(state, prompt.incoming, prompt.runDropped)
+        : { ...state, importState: null }
+    }
+    case 'importDismiss':
+      return state.importState === null ? state : { ...state, importState: null }
+    case 'exported':
+      return state.exported ? state : { ...state, exported: true }
+
     case 'createPlayer': {
+      if (state.storage === 'loading') return state
       const name = normalizePlayerName(action.name)
       if (name === null || state.players.some((p) => p.id === action.id)) return state
       const save = newSave({
@@ -77,6 +183,8 @@ function reduce(state: AppState, action: AppAction): AppState {
       const save = state.players.find((p) => p.id === action.id)
       if (save === undefined) return state
       // 直前のイベントを再生し直さない（D23）
+      // 読み込みの修復で run を捨てていたら、このプレイヤーのマップで1回だけ知らせる（M4 の D5）
+      const dropped = state.droppedRunIds.includes(save.id)
       return {
         ...state,
         ...CLOSED,
@@ -84,6 +192,8 @@ function reduce(state: AppState, action: AppAction): AppState {
         route: 'map',
         playedKey: playKey(save),
         transition: null,
+        droppedRunIds: without(state.droppedRunIds, save.id),
+        notice: dropped ? 'runDropped' : null,
       }
     }
 
@@ -160,7 +270,13 @@ function reduce(state: AppState, action: AppAction): AppState {
     case 'settings':
       return state.settingsOpen === action.open
         ? state
-        : { ...state, settingsOpen: action.open, spellMenuOpen: false, confirmExit: false }
+        : {
+            ...state,
+            settingsOpen: action.open,
+            spellMenuOpen: false,
+            confirmExit: false,
+            exported: false,
+          }
     case 'confirmExit':
       if (state.confirmExit === action.open) return state
       // 確かめは設定を開いているときだけ

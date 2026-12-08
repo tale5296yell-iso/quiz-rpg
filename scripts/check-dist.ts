@@ -3,7 +3,13 @@
 
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative, resolve } from 'node:path'
-import { checkDist, DEV_MARKERS, type DistFile, FIXTURE_PATH_MARKER } from './lib/check-dist.ts'
+import {
+  checkDist,
+  DEV_MARKERS,
+  type DistFile,
+  FIXTURE_PATH_MARKER,
+  TEST_ONLY_MARKERS,
+} from './lib/check-dist.ts'
 import { isDirectRun } from './lib/cli.ts'
 import { PATHS } from './lib/paths.ts'
 
@@ -58,6 +64,7 @@ function main(): number {
     files,
     fixtureMarkers: [...fixtureMarkers, FIXTURE_PATH_MARKER],
     devMarkers: DEV_MARKERS,
+    testOnlyMarkers: TEST_ONLY_MARKERS,
     questionSample: firstQuestionTexts(join(root, PATHS.questions))[0] ?? null,
   })
   for (const note of report.notes) console.log(`check-dist: ${note}`)

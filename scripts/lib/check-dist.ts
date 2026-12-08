@@ -7,6 +7,9 @@ export type DistFile = { readonly path: string; readonly content: string }
 /** 開発用パネル（src/dev/DebugPanel.tsx）にしかない文字列。check-dist.test.ts がパネルにあることを確かめる */
 export const DEV_MARKERS: readonly string[] = ['じぶんの HP を 1', 'ボスの まえへ']
 
+/** テストでしか使わないライブラリ（fake-indexeddb）にしかない文字列（M4 の C13） */
+export const TEST_ONLY_MARKERS: readonly string[] = ['internal structured cloning algorithm']
+
 /** fixtures のパス（import.meta.glob が本番に残ると、チャンクの中にパスが残る） */
 export const FIXTURE_PATH_MARKER = 'tests/fixtures/'
 
@@ -54,6 +57,8 @@ export type DistCheckInput = {
   /** fixtures の問題にしかない文字列 */
   readonly fixtureMarkers: readonly string[]
   readonly devMarkers: readonly string[]
+  /** テストでしか使わないライブラリにしかない文字列 */
+  readonly testOnlyMarkers?: readonly string[]
   /** 本番の問題の問題文（問題が0件なら null） */
   readonly questionSample: string | null
 }
@@ -75,6 +80,10 @@ export function checkDist(input: DistCheckInput): DistReport {
   for (const marker of input.devMarkers) {
     for (const file of found(marker))
       errors.push(`${file.path} に開発用のコード（${marker}）が入っています`)
+  }
+  for (const marker of input.testOnlyMarkers ?? []) {
+    for (const file of found(marker))
+      errors.push(`${file.path} にテスト用のライブラリ（${marker}）が入っています`)
   }
 
   const entries = entryChunkPaths(input.indexHtml)

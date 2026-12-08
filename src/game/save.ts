@@ -41,6 +41,11 @@ export function newSave(params: NewSaveParams): SaveV1 {
   }
 }
 
+/** プレイヤーの並び（作った順。同じ時刻なら ID の順）。起動時の読み込みとファイルの読み込みで同じ並びにする（M4） */
+export function byCreatedAt(a: SaveV1, b: SaveV1): number {
+  return a.profile.createdAt - b.profile.createdAt || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)
+}
+
 /** 難易度を変える（戦闘中なら、次の戦闘から反映される。design.md 4.2） */
 export function setDifficulty(save: SaveV1, difficulty: Difficulty): SaveV1 {
   if (save.profile.difficulty === difficulty) return save

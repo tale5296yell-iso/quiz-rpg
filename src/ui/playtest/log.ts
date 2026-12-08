@@ -2,6 +2,7 @@
 // reducer が、操作の前後の状態と操作から記録を作る（無効な操作は reducer が同じ状態を返すので、記録されない）。
 // 保存データとは別に localStorage に持つ（storage.ts）。記録の形を変えたら version を上げる。
 
+import { normalizePlayerName } from '../../data/playerName.ts'
 import type { SaveV1 } from '../../data/saveSchema.ts'
 import { at } from '../../game/array.ts'
 import type { GameContext } from '../../game/context.ts'
@@ -23,7 +24,6 @@ import {
   readyCtx,
   type Via,
 } from '../state/appState.ts'
-import { normalizePlayerName } from '../state/playerName.ts'
 import { visibleTipIds } from '../view/battleView.ts'
 
 /** 記録の形の版（2：撤退・結果表示を読んだ秒数を加え、「じつは…」をなくした。M3 の D33） */

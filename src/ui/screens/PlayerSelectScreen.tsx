@@ -1,10 +1,14 @@
 // プレイヤー選択（design.md 6.1）：名前、Lv、クリアしたエリア、あたらしく つくる。
+// 保存の知らせ、読めないデータの知らせ（一覧の下）、いちばん下の「大人の 人へ」の欄に「ファイルから 読み込む」（M4 の 2.6・D7）。
 
 import { playerStatus } from '../../game/save.ts'
 import { say } from '../../text/entry.ts'
-import { COMMON, SELECT } from '../../text/screens.ts'
+import { COMMON, SELECT, STORAGE } from '../../text/screens.ts'
 import { Button } from '../components/Button.tsx'
+import { ImportButton } from '../components/ImportButton.tsx'
 import { Ruby } from '../components/Ruby.tsx'
+import { ForAdults, StorageNotice } from '../components/StorageNotice.tsx'
+import { hasSkippedSaves } from '../state/storageView.ts'
 import type { ScreenProps } from './shared.ts'
 
 export function PlayerSelectScreen({ state, dispatch, guard, mode }: ScreenProps) {
@@ -14,6 +18,7 @@ export function PlayerSelectScreen({ state, dispatch, guard, mode }: ScreenProps
       <h1 className="text-ui text-2xl font-bold">
         <Ruby text={say(SELECT.heading)} mode={mode} />
       </h1>
+      <StorageNotice state={state} mode={mode} />
       <ul className="flex flex-col gap-3">
         {state.players.map((player) => {
           const level = ctx === null ? 1 : playerStatus(player, ctx.balance).level
@@ -45,6 +50,15 @@ export function PlayerSelectScreen({ state, dispatch, guard, mode }: ScreenProps
           )
         })}
       </ul>
+      {hasSkippedSaves(state) ? (
+        // 子どもが「自分の名前がない」と気づく場所に出す（D3）
+        <p role="status" className="text-ui ruby-lines text-sm text-stone-700">
+          <span aria-hidden="true" className="mr-1">
+            ⚠
+          </span>
+          <Ruby text={say(STORAGE.skipped)} mode={mode} />
+        </p>
+      ) : null}
       <Button
         onClick={guard(() => dispatch({ type: 'navigate', route: 'create', now: Date.now() }))}
       >
@@ -56,6 +70,9 @@ export function PlayerSelectScreen({ state, dispatch, guard, mode }: ScreenProps
       >
         <Ruby text={say(COMMON.back)} mode={mode} />
       </Button>
+      <ForAdults mode={mode}>
+        <ImportButton state={state} dispatch={dispatch} guard={guard} mode={mode} />
+      </ForAdults>
     </main>
   )
 }

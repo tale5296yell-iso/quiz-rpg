@@ -1,0 +1,152 @@
+import { describe, expect, it } from 'vitest'
+import { fixtureContent, fixtureContext } from '../../tests/fixtures/content.ts'
+import { deepFreeze } from '../../tests/fixtures/deepFreeze.ts'
+import { act, choose, runOf, toBossGate, veteran } from '../../tests/fixtures/play.ts'
+import type { SaveV1 } from '../data/saveSchema.ts'
+import type { Area, Content } from '../data/schema.ts'
+import { BALANCE } from './balance.ts'
+import { createGameContext, type GameContext } from './context.ts'
+import { repairSave } from './repair.ts'
+
+const ctx = fixtureContext('full')
+const content = fixtureContent('full')
+
+/** 森の中で、1体目のザコと戦っている途中（出題中）のプレイヤー */
+function inBattle(): SaveV1 {
+  const started = act(veteran(30), { type: 'startArea', areaId: 'forest', seed: 7 }, ctx)
+  return choose(started, ctx)
+}
+
+function forest(c: Content = content): Area {
+  const area = c.areas.find((a) => a.id === 'forest')
+  if (area === undefined) throw new Error('森がありません')
+  return area
+}
+
+/** コンテンツを差し替えた ctx */
+function withContent(change: (c: Content) => Content): GameContext {
+  return createGameContext(change(structuredClone(content)), BALANCE)
+}
+
+function withForest(change: (a: Area) => Area): GameContext {
+  return withContent((c) => ({
+    ...c,
+    areas: c.areas.map((a) => (a.id === 'forest' ? change(a) : a)),
+  }))
+}
+
+function withoutMonster(id: string): GameContext {
+  return withContent((c) => ({ ...c, monsters: c.monsters.filter((m) => m.id !== id) }))
+}
+
+/** run を捨てたとき、ほかの項目が残っていること */
+function expectDropped(before: SaveV1, c: GameContext) {
+  const result = repairSave(before, c)
+  expect(result.repairs).toEqual(['runDropped'])
+  expect(result.save.run).toBeNull()
+  const { run: _run, ...rest } = result.save
+  const { run: _before, ...expected } = before
+  expect(rest).toEqual(expected)
+}
+
+describe('repairSave：参照切れの run を捨てる（R1〜R6）', () => {
+  it('R1：エリアがない', () => {
+    expectDropped(
+      inBattle(),
+      withContent((c) => ({ ...c, areas: [] })),
+    )
+  })
+
+  it('R2：zakoIds の長さが stageCount と違う', () => {
+    expectDropped(
+      inBattle(),
+      withForest((a) => ({ ...a, stageCount: a.stageCount + 1 })),
+    )
+  })
+
+  it('R3：zakoIds の中に存在しないモンスターがある', () => {
+    const save = inBattle()
+    // 戦闘中ではない（2体目以降の）ザコを消す
+    const second = runOf(save).zakoIds[1]
+    if (second === undefined) throw new Error('2体目がいません')
+    expectDropped(save, withoutMonster(second))
+  })
+
+  it('R4：ボスのモンスターがない', () => {
+    expectDropped(inBattle(), withoutMonster(forest().bossId))
+  })
+
+  it('R5：defeatedCount が stageCount より大きい', () => {
+    const save = inBattle()
+    const run = runOf(save)
+    expectDropped({ ...save, run: { ...run, defeatedCount: run.zakoIds.length + 1 } }, ctx)
+  })
+
+  it('R6：戦闘中のモンスターがない', () => {
+    // zakoIds とボスはそろっていて、戦闘中のモンスターだけがない（R3・R4 では見つからない場合）
+    const save = inBattle()
+    const run = runOf(save)
+    const battle = run.battle
+    if (battle === null) throw new Error('戦闘中ではありません')
+    expectDropped(
+      { ...save, run: { ...run, battle: { ...battle, monsterId: 'gone-forest' } } },
+      ctx,
+    )
+  })
+
+  it('ボス戦の直前（戦闘の間）でも、ボスがいなければ捨てる', () => {
+    const gate = toBossGate(veteran(30), ctx)
+    expect(runOf(gate).battle).toBeNull()
+    expectDropped(gate, withoutMonster(forest().bossId))
+  })
+})
+
+describe('repairSave：切り詰め', () => {
+  it('最大値が下がったら、HP・MP を最大値に切り詰める', () => {
+    const save = inBattle()
+    const run = runOf(save)
+    const lower = {
+      ...BALANCE,
+      player: { baseHp: run.hp - 3, hpPerLevel: 0, baseMp: run.mp - 2, mpPerLevel: 0 },
+    }
+    const c = createGameContext(content, lower)
+    const result = repairSave(save, c)
+    expect(result.repairs).toEqual(['hpClamped', 'mpClamped'])
+    const fixed = runOf(result.save)
+    expect(fixed.hp).toBeLessThan(run.hp)
+    expect(fixed.mp).toBeLessThan(run.mp)
+    expect(fixed.battle).toEqual(run.battle)
+  })
+
+  it('モンスターの HP が下がったら、敵の HP をその値に切り詰める', () => {
+    const save = inBattle()
+    const battle = runOf(save).battle
+    if (battle === null) throw new Error('戦闘中ではありません')
+    const c = withContent((x) => ({
+      ...x,
+      monsters: x.monsters.map((m) => (m.id === battle.monsterId ? { ...m, hp: 1 } : m)),
+    }))
+    const result = repairSave(save, c)
+    expect(result.repairs).toEqual(['enemyHpClamped'])
+    expect(runOf(result.save).battle?.enemyHp).toBe(1)
+  })
+
+  it('最大値以下なら、そのまま（同じ参照）', () => {
+    const save = inBattle()
+    const result = repairSave(save, ctx)
+    expect(result.save).toBe(save)
+    expect(result.repairs).toEqual([])
+  })
+
+  it('run がなければ、そのまま（同じ参照）', () => {
+    const save = veteran(10)
+    expect(repairSave(save, ctx).save).toBe(save)
+  })
+
+  it('入力を書き換えない（凍結した値で通る）', () => {
+    const save = deepFreeze(inBattle())
+    const lower = { ...BALANCE, player: { ...BALANCE.player, baseHp: 1, baseMp: 0 } }
+    expect(() => repairSave(save, createGameContext(content, lower))).not.toThrow()
+    expect(() => repairSave(save, withoutMonster(forest().bossId))).not.toThrow()
+  })
+})

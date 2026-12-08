@@ -1,14 +1,17 @@
 // プレイヤー作成（design.md 6.1・4.1）：名前（1〜8文字）、難易度（初期値：のんびり）、表示モード（初期値：ふりがな。D9）。
+// プレイヤーが1人もいないときだけ、いちばん下に「ファイルから 読み込む」（M4 の D7）。
 
 import { type ReactNode, useState } from 'react'
+import { normalizePlayerName, PLAYER_NAME_MAX } from '../../data/playerName.ts'
 import { DIFFICULTIES, DISPLAY_MODES, type Difficulty, type DisplayMode } from '../../game/types.ts'
 import { say } from '../../text/entry.ts'
 import { DIFFICULTY_TEXT, DISPLAY_TEXT } from '../../text/names.ts'
 import { COMMON, CREATE } from '../../text/screens.ts'
 import { Button } from '../components/Button.tsx'
+import { ImportButton } from '../components/ImportButton.tsx'
 import { Ruby } from '../components/Ruby.tsx'
+import { ForAdults } from '../components/StorageNotice.tsx'
 import { newPlayerId } from '../device/ids.ts'
-import { normalizePlayerName, PLAYER_NAME_MAX } from '../state/playerName.ts'
 import type { ScreenProps } from './shared.ts'
 
 type ChoiceProps<T extends string> = {
@@ -48,7 +51,7 @@ function Choice<T extends string>({ options, value, onChange, render, name }: Ch
   )
 }
 
-export function PlayerCreateScreen({ dispatch, guard, mode }: ScreenProps) {
+export function PlayerCreateScreen({ state, dispatch, guard, mode }: ScreenProps) {
   const [name, setName] = useState('')
   const [difficulty, setDifficulty] = useState<Difficulty>('relaxed')
   const [display, setDisplay] = useState<DisplayMode>('furigana')
@@ -135,6 +138,12 @@ export function PlayerCreateScreen({ dispatch, guard, mode }: ScreenProps) {
       >
         <Ruby text={say(COMMON.back)} mode={mode} />
       </Button>
+      {state.players.length === 0 ? (
+        // 別のブラウザで最初に開いたときは、選択の画面を通らないので、ここにも置く（M4 の D7）
+        <ForAdults mode={mode}>
+          <ImportButton state={state} dispatch={dispatch} guard={guard} mode={mode} />
+        </ForAdults>
+      ) : null}
     </main>
   )
 }

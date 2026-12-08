@@ -91,6 +91,11 @@
 - 画面で何を出すかの判断は、`src/ui/state/`・`src/ui/view/`・`src/ui/effects/` の純粋関数に書き、テストする。コンポーネントは表示に徹する。
 - 開発用の機能（`?debug` のパネルなど）と、その文言は `src/dev/` に置く。`src/dev/` は `App.tsx` から動的 import でだけ読む（本番のビルドに入れない。`pnpm check` の最後に検査する）。
 
+### 保存（src/db/）
+
+- `dexie` を import するのは `src/db/` だけ。`src/db/` は `src/ui` を import しない。`migrate.ts`・`decode.ts`・`exportImport.ts` は純粋関数（`tests/architecture.test.ts` が検査する）。
+- 保存は reducer の外（`App.tsx` の effect）で行い、何を書くかは `src/ui/state/persist.ts` の `planWrites` が決める（プレイヤーの `SaveV1` の参照が変わったら書く）。
+
 ### 共通
 
 - 型の逃げ（`any`、不要なキャスト、非null断言）をしない。配列の読み出しで値がない場合は、`src/game/array.ts` の `at` などで扱う。

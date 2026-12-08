@@ -224,6 +224,54 @@ describe('画面のルール', () => {
   })
 })
 
+// ── 保存（M4 の 2.1・C13） ──
+
+const dbDir = join(srcDir, 'db')
+const DEXIE_IMPORT = importOf(String.raw`dexie(?:\/[^'"]*)?['"]`)
+const UI_IMPORT = importOf(String.raw`(?:@\/|(?:\.\.\/)+)ui\/[^'"]*['"]`)
+/** src/db の純粋なファイル（時刻・乱数・ID・ブラウザに依存しない） */
+const PURE_DB_FILES = ['migrate.ts', 'decode.ts', 'exportImport.ts'].map((name) =>
+  join(dbDir, name),
+)
+const PURE_DB_FORBIDDEN = FORBIDDEN.filter(
+  ({ reason }) => !reason.startsWith('src/db・src/ui') && !reason.startsWith('React・Dexie'),
+)
+
+describe('保存のルール', () => {
+  it('dexie を import するのは src/db だけ', () => {
+    const users = srcSources
+      .filter((file) => !file.startsWith(dbDir))
+      .filter((file) => DEXIE_IMPORT.test(codeOf(file)))
+      .map((file) => relative(srcDir, file))
+    expect(users).toEqual([])
+  })
+
+  it('src/db は src/ui を import しない', () => {
+    const users = listFiles(dbDir)
+      .filter(isSource)
+      .filter((file) => UI_IMPORT.test(codeOf(file)))
+      .map((file) => relative(srcDir, file))
+    expect(users).toEqual([])
+  })
+
+  it('src/db の純粋なファイルは、時刻・乱数・ID・Dexie に依存しない', () => {
+    const violations = PURE_DB_FILES.flatMap((file) => {
+      const code = codeOf(file)
+      const found = PURE_DB_FORBIDDEN.filter(({ pattern }) => pattern.test(code)).map(
+        ({ reason }) => `${relative(srcDir, file)}: ${reason}`,
+      )
+      return DEXIE_IMPORT.test(code) ? [...found, `${relative(srcDir, file)}: dexie`] : found
+    })
+    expect(violations).toEqual([])
+  })
+
+  it('検査が import を見つけられる', () => {
+    expect(DEXIE_IMPORT.test("import Dexie from 'dexie'")).toBe(true)
+    expect(UI_IMPORT.test("import { x } from '../ui/state/appState.ts'")).toBe(true)
+    expect(UI_IMPORT.test("import { x } from './uiThing.ts'")).toBe(false)
+  })
+})
+
 describe('検査そのもの', () => {
   it('違反を見つけられる', () => {
     const cases = [

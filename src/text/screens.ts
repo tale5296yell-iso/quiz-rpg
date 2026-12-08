@@ -71,7 +71,6 @@ export const OUTCOME = {
   boss: t('label', 'ボス'),
   advance: t('wide', '{次|つぎ}へ {進|すす}む'),
   advanceBoss: t('wide', 'ボスに {挑|いど}む'),
-  exit: t('wide', 'エリアを {出|で}る'),
   areaCleared: t('bubble', '<area> クリア！'),
   firstClear: t('label', '{初|はじ}めての クリア！'),
   newRecord: t('label', '{新記録|しんきろく}！'),
@@ -124,4 +123,51 @@ export const SETTINGS = {
   ),
   exitStay: t('wide', '{冒険|ぼうけん}を {続|つづ}ける'),
   exitLeave: t('half', '{出|で}る'),
+  /** 撤退の確かめに、保存できているときだけ足す（M4 の D11） */
+  exitResume: t('note', 'やめる ときは {出|で}なくて いいよ。{次|つぎ}も ここから {遊|あそ}べるよ'),
+  /** 保存できているときだけ（M4 の D11） */
+  autoSave: t('note', '{冒険|ぼうけん}は {自動|じどう}で セーブ されるよ'),
+  /** ファイルに書き出す（大人向けの欄。M4 の D7） */
+  export: t('wide', 'ファイルに {書|か}き{出|だ}す'),
+  exported: t('bubble', 'ファイルに {書|か}き{出|だ}したよ'),
+} as const
+
+/** 保存の知らせ（M4 の 2.6）。子ども向けの1行と、大人向けの小さい行 */
+export const STORAGE = {
+  forAdults: t('label', '{大人|おとな}の {人|ひと}へ'),
+  unavailableKid: t('bubble', 'とじると {最初|さいしょ}からに なるよ'),
+  unavailableAdult: t(
+    'note',
+    'ページを {読|よ}み{込|こ}み{直|なお}すか、プライベート ブラウズを やめてください',
+  ),
+  unavailableExport: t(
+    'note',
+    'とじる {前|まえ}に {設定|せってい}から ファイルに {書|か}き{出|だ}せます',
+  ),
+  writeFailedKid: t('bubble', '{保存|ほぞん} できなかったよ'),
+  writeFailedAdult: t('note', '{空|あ}き{容量|ようりょう}を {確|たし}かめてください'),
+  skipped: t(
+    'note',
+    '{読|よ}めない データが あります。{大人|おとな}の {人|ひと}に {知|し}らせてね',
+  ),
+  runDropped: t('note', '{冒険|ぼうけん}は {入口|いりぐち}からに なったよ。レベルは そのままだよ'),
+} as const
+
+/** ファイルからの読み込み（M4 の 2.7） */
+export const IMPORT = {
+  button: t('wide', 'ファイルから {読|よ}み{込|こ}む'),
+  failed: t('note', 'この ファイルは {読|よ}み{込|こ}めません'),
+  newer: t(
+    'note',
+    '{新|あたら}しい {版|はん}の データです。ページを {読|よ}み{込|こ}み{直|なお}してね',
+  ),
+  tooLarge: t('note', 'ファイルが {大|おお}きすぎます'),
+  overwriteTitle: t('bubble', '<name>の データを {上書|うわが}き する？'),
+  now: t('note', 'いま：Lv<level>（<date>）'),
+  incoming: t('note', '{読|よ}み{込|こ}む：Lv<level>（<date>）'),
+  unreadable: t('note', 'この {端末|たんまつ}の データは {読|よ}めません'),
+  older: t('note', '{今|いま}より {前|まえ}の データだよ'),
+  cancel: t('wide', 'やめる'),
+  overwrite: t('half', '{上書|うわが}き する'),
+  done: t('bubble', '<name>の データを {読|よ}み{込|こ}んだよ'),
 } as const

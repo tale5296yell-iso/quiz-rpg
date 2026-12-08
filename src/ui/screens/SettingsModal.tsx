@@ -1,9 +1,11 @@
 // せってい（design.md 4.2・6.1、M3 の 2.4）：難易度（次の戦闘から）、表示モード、タイトルへ、
-// エリアを出る（戦闘中も。いちばん下に間を空けて置き、確かめをはさむ。M3 の D32・T7）。
+// エリアを出る（戦闘中も。間を空けて置き、確かめをはさむ。M3 の D32・T7）、
+// いちばん下の「大人の 人へ」の欄に、ファイルへの書き出し（M4 の D7）。保存の知らせ（M4 の 2.6）。
 // 選んでいるものは「〇」と枠で示す（色だけにしない）。
 
 import type { ReactNode } from 'react'
 import type { SaveV1 } from '../../data/saveSchema.ts'
+import { exportSave } from '../../db/exportImport.ts'
 import { canExit } from '../../game/run.ts'
 import { DIFFICULTIES, DISPLAY_MODES } from '../../game/types.ts'
 import { say } from '../../text/entry.ts'
@@ -12,6 +14,9 @@ import { COMMON, SETTINGS } from '../../text/screens.ts'
 import { Button } from '../components/Button.tsx'
 import { Modal } from '../components/Modal.tsx'
 import { Ruby } from '../components/Ruby.tsx'
+import { ForAdults, StorageNotice } from '../components/StorageNotice.tsx'
+import { dateLabel, downloadText } from '../device/download.ts'
+import { isSaving } from '../state/storageView.ts'
 import { type ScreenProps, sendGame } from './shared.ts'
 
 function Option({
@@ -43,7 +48,8 @@ function ExitConfirm({
   save,
   dispatch,
   guard,
-}: Pick<ScreenProps, 'dispatch' | 'guard'> & { readonly save: SaveV1 }) {
+  saving,
+}: Pick<ScreenProps, 'dispatch' | 'guard'> & { readonly save: SaveV1; readonly saving: boolean }) {
   const mode = save.profile.display
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-stone-900/60 p-4">
@@ -58,6 +64,12 @@ function ExitConfirm({
         <p className="text-ui ruby-lines text-base">
           <Ruby text={say(SETTINGS.exitConfirm)} mode={mode} />
         </p>
+        {saving ? (
+          // 保存できているときだけ（閉じても消えないときだけ言う。M4 の D11）
+          <p className="text-ui ruby-lines text-base font-bold text-emerald-800">
+            <Ruby text={say(SETTINGS.exitResume)} mode={mode} />
+          </p>
+        ) : null}
         <Button onClick={guard(() => dispatch({ type: 'confirmExit', open: false }))}>
           <Ruby text={say(SETTINGS.exitStay)} mode={mode} />
         </Button>
@@ -85,12 +97,24 @@ export function SettingsModal({
   // 遊んでいる最中で、決着した結果表示でなければ出られる（判定は step と同じ canExit）
   const exitable = state.route === 'play' && canExit(save)
   const close = guard(() => dispatch({ type: 'settings', open: false, now: Date.now() }))
+  const saving = isSaving(state)
+  const exportFile = guard(() => {
+    const now = new Date()
+    downloadText(exportSave(save, { exportedAt: now.getTime(), dateLabel: dateLabel(now) }))
+    dispatch({ type: 'exported' })
+  })
   return (
     <Modal
       title={<Ruby text={say(SETTINGS.heading)} mode={mode} />}
       onClose={close}
       closeLabel={<Ruby text={say(COMMON.close)} mode={mode} />}
     >
+      <StorageNotice state={state} mode={mode} />
+      {saving ? (
+        <p className="text-ui ruby-lines text-sm text-stone-700">
+          <Ruby text={say(SETTINGS.autoSave)} mode={mode} />
+        </p>
+      ) : null}
       <section className="flex flex-col gap-2">
         <h3 className="text-ui font-bold">
           <Ruby text={say(SETTINGS.difficulty)} mode={mode} />
@@ -146,7 +170,22 @@ export function SettingsModal({
           <Ruby text={say(SETTINGS.exitArea)} mode={mode} />
         </Button>
       ) : null}
-      {state.confirmExit ? <ExitConfirm save={save} dispatch={dispatch} guard={guard} /> : null}
+      <ForAdults mode={mode}>
+        <Button variant="quiet" onClick={exportFile}>
+          <Ruby text={say(SETTINGS.export)} mode={mode} />
+        </Button>
+        {state.exported ? (
+          <p role="status" className="text-ui text-center text-sm font-bold text-emerald-800">
+            <span aria-hidden="true" className="mr-1">
+              〇
+            </span>
+            <Ruby text={say(SETTINGS.exported)} mode={mode} />
+          </p>
+        ) : null}
+      </ForAdults>
+      {state.confirmExit ? (
+        <ExitConfirm save={save} dispatch={dispatch} guard={guard} saving={saving} />
+      ) : null}
     </Modal>
   )
 }

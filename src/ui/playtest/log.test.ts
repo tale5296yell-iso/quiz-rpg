@@ -1,14 +1,15 @@
 // プレイテストの記録と集計（M3 の 2.9・C3・C12）
 
 import { describe, expect, it } from 'vitest'
+import { readyState } from '../../../tests/fixtures/appState.ts'
 import { fixtureContent } from '../../../tests/fixtures/content.ts'
 import type { SaveV1 } from '../../data/saveSchema.ts'
 import { BALANCE } from '../../game/balance.ts'
 import type { ActionBody } from '../../game/run.ts'
 import { DEFAULT_DEVICE } from '../device/deviceSettings.ts'
-import { appReducer, initialState } from '../state/appReducer.ts'
+import { appReducer } from '../state/appReducer.ts'
 import { type AppState, currentSave, playKey, type Via } from '../state/appState.ts'
-import { emptyLog, type LogEntry, type PlayerLog, summarizeLog } from './log.ts'
+import { type LogEntry, type PlayerLog, summarizeLog } from './log.ts'
 
 let clock = 0
 
@@ -43,11 +44,7 @@ function finishPlayback(state: AppState): AppState {
 
 function start(): AppState {
   clock = 0
-  const loaded = appReducer(initialState(DEFAULT_DEVICE, emptyLog()), {
-    type: 'contentLoaded',
-    content: fixtureContent('full'),
-    balance: BALANCE,
-  })
+  const loaded = readyState()
   const created = appReducer(loaded, {
     type: 'createPlayer',
     id: 'p1',
@@ -219,11 +216,7 @@ describe('プレイテストの記録', () => {
 /** プレイヤーを作り、save を整えてからエリアに入る */
 function startWith(apply: (save: SaveV1) => SaveV1): AppState {
   clock = 0
-  const loaded = appReducer(initialState(DEFAULT_DEVICE, emptyLog()), {
-    type: 'contentLoaded',
-    content: fixtureContent('full'),
-    balance: BALANCE,
-  })
+  const loaded = readyState()
   const created = appReducer(loaded, {
     type: 'createPlayer',
     id: 'p1',

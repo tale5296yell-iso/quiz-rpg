@@ -9,10 +9,12 @@ import {
   COMMON,
   CREATE,
   DEFEAT,
+  IMPORT,
   MAP,
   OUTCOME,
   SELECT,
   SETTINGS,
+  STORAGE,
   TITLE,
 } from './screens.ts'
 import { SPELL_HINT, TIPS, TUTORIAL } from './tips.ts'
@@ -39,6 +41,8 @@ export const PLACEHOLDER_SAMPLES: Readonly<Record<string, string>> = {
   met: '100',
   total: '100',
   known: '100',
+  /** 保存した日時（年/月/日 時:分） */
+  date: '2026/12/31 23:59',
 }
 
 export type CatalogItem = { readonly key: string; readonly entry: TextEntry }
@@ -77,6 +81,8 @@ export const TEXT_CATALOG: readonly CatalogItem[] = [
   ...group('defeat', DEFEAT),
   ...group('afterClear', AFTER_CLEAR),
   ...group('settings', SETTINGS),
+  ...group('storage', STORAGE),
+  ...group('import', IMPORT),
   ...group('battle', BATTLE),
   ...group('tutorial', TUTORIAL),
   ...group('tips', TIPS),

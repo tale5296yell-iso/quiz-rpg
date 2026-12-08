@@ -1,4 +1,4 @@
-// 端末の設定（M3 の 2.8・D5・D28）。保存データ（profile）には入れず、localStorage に持つ。
+// 端末の設定（M3 の 2.8・D5・D28）。保存データ（profile）には入れず、localStorage に持つ（読み書きは deviceStorage.ts）。
 // ★の先出しは ?preview=1・?preview=0 でも切り替えられる（本番ビルドでも効く）。
 
 export type DeviceSettings = {
@@ -9,8 +9,6 @@ export type DeviceSettings = {
 }
 
 export const DEFAULT_DEVICE: DeviceSettings = { starPreview: false, showQuestionId: false }
-
-const STORAGE_KEY = 'shitteru-quest:device:v1'
 
 /** 保存した文字列から読む（壊れていたら既定値） */
 export function parseDeviceSettings(raw: string | null): DeviceSettings {
@@ -36,21 +34,4 @@ export function applyUrlParams(settings: DeviceSettings, search: string): Device
   if (preview === '1') return { ...settings, starPreview: true }
   if (preview === '0') return { ...settings, starPreview: false }
   return settings
-}
-
-/** localStorage から読む（使えない環境では既定値） */
-export function loadDeviceSettings(): DeviceSettings {
-  try {
-    return parseDeviceSettings(window.localStorage.getItem(STORAGE_KEY))
-  } catch {
-    return DEFAULT_DEVICE
-  }
-}
-
-export function saveDeviceSettings(settings: DeviceSettings): void {
-  try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(settings))
-  } catch {
-    // 保存できない環境（一部のプライベートブラウズなど）では、この端末の設定はページを閉じると戻る
-  }
 }

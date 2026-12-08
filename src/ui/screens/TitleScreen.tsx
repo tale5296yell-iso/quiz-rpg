@@ -1,10 +1,12 @@
-// タイトル（design.md 6.1）。ゲーム名の約3秒の長押しで「おとなむけ せってい」を開く（D27）。
+// タイトル（design.md 6.1）。ゲーム名の約3秒の長押しで「おとなむけ せってい」を開く（D27）。保存できないときの知らせ（M4 の 2.6）。
 
 import { useEffect, useRef } from 'react'
 import { say } from '../../text/entry.ts'
 import { COMMON, TITLE } from '../../text/screens.ts'
 import { Button } from '../components/Button.tsx'
 import { Ruby } from '../components/Ruby.tsx'
+import { StorageNotice } from '../components/StorageNotice.tsx'
+import { startRoute } from '../state/storageView.ts'
 import type { ScreenProps } from './shared.ts'
 
 const LONG_PRESS_MS = 3000
@@ -28,10 +30,12 @@ export function TitleScreen({ state, dispatch, guard, mode, onOpenAdmin }: Title
     }, LONG_PRESS_MS)
   }
   const status = state.content.status
+  // 保存先を読み終えるまでは始められない（M4 の 2.6）
+  const ready = status === 'ready' && state.storage !== 'loading'
   const start = guard(() =>
     dispatch({
       type: 'navigate',
-      route: state.players.length === 0 ? 'create' : 'select',
+      route: startRoute(state),
       now: Date.now(),
     }),
   )
@@ -61,10 +65,13 @@ export function TitleScreen({ state, dispatch, guard, mode, onOpenAdmin }: Title
           <Ruby text={say(TITLE.failed)} mode={mode} />
         </p>
       ) : (
-        <Button onClick={start} disabled={status !== 'ready'} className="w-64 text-xl">
-          <Ruby text={say(status === 'ready' ? TITLE.start : COMMON.loading)} mode={mode} />
+        <Button onClick={start} disabled={!ready} className="w-64 text-xl">
+          <Ruby text={say(ready ? TITLE.start : COMMON.loading)} mode={mode} />
         </Button>
       )}
+      <div className="w-full max-w-xs">
+        <StorageNotice state={state} mode={mode} />
+      </div>
     </main>
   )
 }

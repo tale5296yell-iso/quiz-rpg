@@ -1,14 +1,15 @@
-// 冒険マップ（design.md 6.1・4.11・4.14・4.15）：エリア一覧、記録、つづきから、せってい。
+// 冒険マップ（design.md 6.1・4.11・4.14・4.15）：エリア一覧、記録、つづきから、せってい。保存の知らせ（M4 の 2.6・D5）。
 
 import { unlockedAreaIds } from '../../game/progression.ts'
 import { playerStatus } from '../../game/save.ts'
 import { say } from '../../text/entry.ts'
-import { COMMON, MAP } from '../../text/screens.ts'
+import { COMMON, MAP, STORAGE } from '../../text/screens.ts'
 import { Button } from '../components/Button.tsx'
 import { Ruby } from '../components/Ruby.tsx'
+import { StorageNotice } from '../components/StorageNotice.tsx'
 import { enterArea, type PlayProps } from './shared.ts'
 
-export function MapScreen({ save, ctx, dispatch, guard, fixedSeed }: PlayProps) {
+export function MapScreen({ state, save, ctx, dispatch, guard, fixedSeed }: PlayProps) {
   const mode = save.profile.display
   const areas = [...ctx.content.areas].sort((a, b) => a.order - b.order)
   const unlocked = unlockedAreaIds(ctx.content.areas, save.progress.clearedAreaIds)
@@ -34,6 +35,13 @@ export function MapScreen({ save, ctx, dispatch, guard, fixedSeed }: PlayProps) 
           mode={mode}
         />
       </p>
+      <StorageNotice state={state} mode={mode} />
+      {state.notice === 'runDropped' ? (
+        // 読み込みの修復で run を捨てたとき、1回だけ（M4 の D5）
+        <p role="status" className="panel text-ui ruby-lines rounded-2xl px-3 py-2">
+          <Ruby text={say(STORAGE.runDropped)} mode={mode} />
+        </p>
+      ) : null}
       {areas.map((area) => {
         const open = unlocked.includes(area.id)
         const record = save.records[area.id]

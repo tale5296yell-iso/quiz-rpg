@@ -364,11 +364,14 @@ function EnemyPanel({
               label={toPlainText(view.monster.name)}
               still={down || hit}
               className={
-                side !== null
-                  ? 'h-20 w-24 short:h-14 short:w-16'
-                  : view.battle.isBoss
-                    ? 'h-28 w-32 short:h-16 short:w-20'
-                    : 'h-24 w-28 short:h-14 short:w-16'
+                // ザコはボスより ひとまわり小さく（2026-12-09、ユーザーの指摘。高さ ボス:ザコ ≒ 1.5:1）
+                view.battle.isBoss
+                  ? side !== null
+                    ? 'h-20 w-24 short:h-14 short:w-16'
+                    : 'h-28 w-32 short:h-16 short:w-20'
+                  : side !== null
+                    ? 'h-16 w-18 short:h-11 short:w-12'
+                    : 'h-18 w-21 short:h-11 short:w-12'
               }
               emojiClassName={`drop-shadow-[0_3px_2px_rgb(0_0_0_/_0.25)] ${view.battle.isBoss ? 'short:text-4xl' : 'short:text-3xl'} ${side !== null ? 'text-4xl' : 'text-5xl'} ${down ? 'grayscale' : ''}`}
             />

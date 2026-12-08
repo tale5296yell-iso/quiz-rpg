@@ -76,7 +76,7 @@ export default function ArtGallery({ ctx }: Props) {
                     className={
                       boss
                         ? 'h-[240px] w-[340px] object-contain object-bottom'
-                        : 'h-[160px] w-[240px] object-contain object-bottom'
+                        : 'h-[120px] w-[180px] object-contain object-bottom'
                     }
                   />
                 ) : (
@@ -86,7 +86,7 @@ export default function ArtGallery({ ctx }: Props) {
                     label={toPlainText(monster.name)}
                     still={still}
                     showGuides={guides}
-                    className={boss ? 'h-[240px] w-[340px]' : 'h-[160px] w-[240px]'}
+                    className={boss ? 'h-[240px] w-[340px]' : 'h-[120px] w-[180px]'}
                     emojiClassName="text-7xl"
                   />
                 )}

@@ -922,5 +922,29 @@
     "id": "geijutsu-0024",
     "tsv": "geijutsu-20261208.tsv",
     "note": "AI: ★を5→4に変更。「モネの睡蓮」は知名度が高く大人の正答率は5割以上見込めるため"
+  },
+  "draft-nazonazo-030": {
+    "status": "OK",
+    "id": "nazonazo-0028",
+    "tsv": "nazonazo-20261208-2.tsv",
+    "note": "チャットで確認（2026-12-08、OK。ユーザーは「簡単すぎる気がする」と感想。プレイテストの正答率で★を見直す）"
+  },
+  "draft-nazonazo-031": {
+    "status": "OK",
+    "id": "nazonazo-0029",
+    "tsv": "nazonazo-20261208-2.tsv",
+    "note": "チャットで確認（2026-12-08、OK。ユーザーは「簡単すぎる気がする」と感想。プレイテストの正答率で★を見直す）"
+  },
+  "draft-rekishi-026": {
+    "status": "OK",
+    "id": "rekishi-0026",
+    "tsv": "rekishi-20261208-2.tsv",
+    "note": "チャットで確認（2026-12-08、OK）"
+  },
+  "draft-geijutsu-027": {
+    "status": "OK",
+    "id": "geijutsu-0025",
+    "tsv": "geijutsu-20261208-2.tsv",
+    "note": "チャットで確認（2026-12-08、OK）"
   }
 }

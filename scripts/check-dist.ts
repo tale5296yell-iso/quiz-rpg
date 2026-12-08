@@ -8,6 +8,7 @@ import {
   DEV_MARKERS,
   type DistFile,
   FIXTURE_PATH_MARKER,
+  MEDIA_EXTENSIONS,
   TEST_ONLY_MARKERS,
 } from './lib/check-dist.ts'
 import { isDirectRun } from './lib/cli.ts'
@@ -55,6 +56,12 @@ function main(): number {
       path: relative(distDir, path).replaceAll('\\', '/'),
       content: readFileSync(path, 'utf8'),
     }))
+  const media = listFiles(distDir)
+    .filter((path) => MEDIA_EXTENSIONS.some((ext) => path.toLowerCase().endsWith(ext)))
+    .map((path) => ({
+      path: relative(distDir, path).replaceAll('\\', '/'),
+      bytes: statSync(path).size,
+    }))
   const fixtureMarkers = firstQuestionTexts(fixturesDir)
   if (fixtureMarkers.length === 0) {
     console.error('fixtures の問題が読めません（目印を作れない）')
@@ -68,6 +75,7 @@ function main(): number {
     testOnlyMarkers: TEST_ONLY_MARKERS,
     questionSample: firstQuestionTexts(join(root, PATHS.questions))[0] ?? null,
     headersFile: existsSync(headersPath) ? readFileSync(headersPath, 'utf8') : null,
+    media,
   })
   for (const note of report.notes) console.log(`check-dist: ${note}`)
   for (const error of report.errors) console.error(`check-dist: ✗ ${error}`)

@@ -272,6 +272,20 @@ describe('保存のルール', () => {
   })
 })
 
+describe('絵の加工のルール（M8 の C6）', () => {
+  it('sharp を import するのは scripts/art.ts だけ（pnpm check とテストは sharp を読まない）', () => {
+    const root = resolve(import.meta.dirname, '..')
+    const files = ['src', 'scripts', 'tests'].flatMap((dir) =>
+      listFiles(join(root, dir)).filter((file) => /\.tsx?$/.test(file)),
+    )
+    const sharp = importOf(`sharp['"]`)
+    const importers = files
+      .filter((file) => sharp.test(codeOf(file)))
+      .map((file) => relative(root, file).replaceAll('\\', '/'))
+    expect(importers).toEqual(['scripts/art.ts'])
+  })
+})
+
 describe('検査そのもの', () => {
   it('違反を見つけられる', () => {
     const cases = [

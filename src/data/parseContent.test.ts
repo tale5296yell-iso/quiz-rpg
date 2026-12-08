@@ -34,7 +34,7 @@ function monster(id: string, weakness: string, patch: Record<string, unknown> = 
     attack: 1,
     exp: 6,
     weakness,
-    art: { kind: 'emoji', emoji: '🍄' },
+    art: { emoji: '🍄' },
     description: 'せつめい',
     ...patch,
   }
@@ -148,6 +148,68 @@ describe('parseContent：正しいコンテンツ', () => {
   it('genreFromFileName はパスからジャンルを取り出す', () => {
     expect(genreFromFileName('./questions/ikimono.json')).toBe('ikimono')
     expect(genreFromFileName('C:\\data\\questions\\rika.json')).toBe('rika')
+  })
+})
+
+describe('parseContent：絵の参照（M8 の D3）', () => {
+  const ART = {
+    monsters: { t1: { aspect: 0.8 } },
+    backdrops: {
+      'forest-battle': { kind: 'battle', focusY: 0.4 },
+      'forest-field-1': { kind: 'field', vanish: [0.5, 0.5], encounter: [0.7, 0.5] },
+    },
+  }
+  const withArt = (
+    art: unknown,
+    image = 't1',
+    areaArt: unknown = { battle: 'forest-battle', field: ['forest-field-1'] },
+  ) =>
+    raw({
+      monsters: MONSTERS.map((m) => (m.id === 't1' ? { ...m, art: { emoji: '🍄', image } } : m)),
+      areas: [{ ...AREA, art: areaArt }],
+      art,
+    })
+
+  it('art.json がなくても通る（絵文字だけ）', () => {
+    const result = parse(raw())
+    expect(messages(result, 'error')).toEqual([])
+    expect(result.content?.art).toEqual({ monsters: {}, backdrops: {} })
+  })
+
+  it('正しい参照は通り、Content に入る', () => {
+    const result = parse(withArt(ART))
+    expect(messages(result, 'error')).toEqual([])
+    expect(result.content?.art.monsters.t1?.aspect).toBe(0.8)
+  })
+
+  it.each([
+    ['絵の組がない', withArt(ART, 'nai'), '絵の組 nai が art.json にありません'],
+    ['背景がない', withArt(ART, 't1', { battle: 'nai' }), '背景 nai が art.json にありません'],
+    ['戦闘にフィールドの背景', withArt(ART, 't1', { boss: 'forest-field-1' }), 'field の背景です'],
+    [
+      'フィールドに戦闘の背景',
+      withArt(ART, 't1', { field: ['forest-battle'] }),
+      'battle の背景です',
+    ],
+    [
+      'art.json のスキーマ',
+      withArt({ monsters: { t1: {} }, backdrops: {} }),
+      'art.json.monsters.t1',
+    ],
+  ])('%s はエラー', (_label, content, expected) => {
+    expect(messages(parse(content), 'error').join('\n')).toContain(expected)
+  })
+
+  it('使われていない絵の組と背景は警告', () => {
+    const result = parse(
+      withArt({ ...ART, monsters: { ...ART.monsters, extra: { aspect: 1 } } }, 't1', {
+        battle: 'forest-battle',
+      }),
+    )
+    expect(messages(result, 'error')).toEqual([])
+    const warnings = messages(result, 'warning').join('\n')
+    expect(warnings).toContain('art.json monsters.extra')
+    expect(warnings).toContain('art.json backdrops.forest-field-1')
   })
 })
 

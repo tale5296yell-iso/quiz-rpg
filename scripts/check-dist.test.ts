@@ -1,10 +1,12 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { MAX_IMAGE_BYTES, MAX_MEDIA_TOTAL_BYTES } from './lib/art-limits.ts'
 import {
   checkDist,
   containsText,
   DEV_MARKERS,
+  DEV_MARKERS_BY_FILE,
   entryChunkPaths,
   hasImmutableAssets,
   hasNoindex,
@@ -182,11 +184,33 @@ describe('checkDist', () => {
     for (const marker of TEST_ONLY_MARKERS) expect(errors).toContain(marker)
   })
 
-  it('開発用の目印は、開発用パネルの中にある（目印が古くならないように）', () => {
-    const panel = readFileSync(
-      resolve(import.meta.dirname, '..', 'src', 'dev', 'DebugPanel.tsx'),
-      'utf8',
-    )
-    for (const marker of DEV_MARKERS) expect(panel).toContain(marker)
+  it('開発用の目印は、それぞれの開発用のファイルの中にある（目印が古くならないように。M8 の C11）', () => {
+    for (const [file, markers] of Object.entries(DEV_MARKERS_BY_FILE)) {
+      const text = readFileSync(resolve(import.meta.dirname, '..', file), 'utf8')
+      for (const marker of markers) expect(text).toContain(marker)
+    }
+    expect(DEV_MARKERS.length).toBeGreaterThan(2)
+  })
+
+  it('画像と音：1つの上限、合計の上限、加工していない絵（M8 の C7）', () => {
+    const media = {
+      ...base,
+      files: [{ path: 'assets/index-abc.js', content: 'main' }],
+      questionSample: null,
+      media: [{ path: 'assets/kinokon-a1.webp', bytes: 40_000 }],
+    }
+    expect(checkDist(media).errors).toEqual([])
+    const big = checkDist({
+      ...media,
+      media: [{ path: 'assets/big-a1.webp', bytes: MAX_IMAGE_BYTES + 1 }],
+    })
+    expect(big.errors.join('\n')).toContain('big-a1.webp')
+    const many = Array.from({ length: Math.ceil(MAX_MEDIA_TOTAL_BYTES / 200_000) + 1 }, (_, i) => ({
+      path: `assets/a${i}.webp`,
+      bytes: 200_000,
+    }))
+    expect(checkDist({ ...media, media: many }).errors.join('\n')).toContain('合計')
+    const raw = checkDist({ ...media, media: [{ path: 'assets/kinokon-a1.jpg', bytes: 1000 }] })
+    expect(raw.errors.join('\n')).toContain('加工していない絵')
   })
 })

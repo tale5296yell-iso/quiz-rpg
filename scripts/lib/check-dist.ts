@@ -3,10 +3,34 @@
 // - 本番の問題が、index.html から読むエントリーのチャンクではなく、別のチャンクにある（design.md 9.4）
 // - JS のチャンクが大きすぎない。検索よけの meta と、キャッシュのヘッダー（_headers）がある（M6 の D4・D5）
 
-export type DistFile = { readonly path: string; readonly content: string }
+import { MAX_IMAGE_BYTES, MAX_MEDIA_TOTAL_BYTES } from './art-limits.ts'
 
-/** 開発用パネル（src/dev/DebugPanel.tsx）にしかない文字列。check-dist.test.ts がパネルにあることを確かめる */
-export const DEV_MARKERS: readonly string[] = ['じぶんの HP を 1', 'ボスの まえへ']
+export type DistFile = { readonly path: string; readonly content: string }
+/** dist の画像・音のファイル（パスは dist からの相対、区切りは /） */
+export type DistMedia = { readonly path: string; readonly bytes: number }
+
+/** 画像・音として数える拡張子（M8 の D5。M11 で音を足す） */
+export const MEDIA_EXTENSIONS: readonly string[] = [
+  '.webp',
+  '.png',
+  '.jpg',
+  '.jpeg',
+  '.mp3',
+  '.m4a',
+  '.aac',
+]
+/** 元の絵（content/art/raw）の形式。加工した絵は WebP なので、dist にあれば元の絵が入っている */
+const RAW_ART_EXTENSIONS: readonly string[] = ['.png', '.jpg', '.jpeg']
+
+/**
+ * 開発用のコードにしかない文字列。check-dist.test.ts が、それぞれのファイルにあることを確かめる。
+ * DebugPanel（?debug）と、絵の確認の画面 ArtGallery（?art。M8 の C11）
+ */
+export const DEV_MARKERS_BY_FILE: Readonly<Record<string, readonly string[]>> = {
+  'src/dev/DebugPanel.tsx': ['じぶんの HP を 1', 'ボスの まえへ'],
+  'src/dev/ArtGallery.tsx': ['座標を 重ねる'],
+}
+export const DEV_MARKERS: readonly string[] = Object.values(DEV_MARKERS_BY_FILE).flat()
 
 /** テストでしか使わないライブラリ（fake-indexeddb）にしかない文字列（M4 の C13） */
 export const TEST_ONLY_MARKERS: readonly string[] = ['internal structured cloning algorithm']
@@ -98,6 +122,8 @@ export type DistCheckInput = {
   readonly questionSample: string | null
   /** dist/_headers の中身（なければ null） */
   readonly headersFile: string | null
+  /** 画像・音のファイル（M8 の D5） */
+  readonly media?: readonly DistMedia[]
 }
 
 export type DistReport = {
@@ -142,6 +168,26 @@ export function checkDist(input: DistCheckInput): DistReport {
   } else if (!hasImmutableAssets(input.headersFile)) {
     errors.push('dist/_headers に /assets/* の長いキャッシュの指定がありません')
   }
+
+  const media = input.media ?? []
+  let mediaTotal = 0
+  for (const file of media) {
+    mediaTotal += file.bytes
+    if (file.bytes > MAX_IMAGE_BYTES)
+      errors.push(
+        `${file.path} が ${Math.round(file.bytes / 1000)}kB あります（1つの上限 ${MAX_IMAGE_BYTES / 1000}kB）`,
+      )
+    if (RAW_ART_EXTENSIONS.some((ext) => file.path.toLowerCase().endsWith(ext)))
+      errors.push(
+        `${file.path} は加工していない絵です（絵は pnpm art で WebP にして src/assets/art に置く）`,
+      )
+  }
+  if (mediaTotal > MAX_MEDIA_TOTAL_BYTES)
+    errors.push(
+      `画像と音の合計が ${Math.round(mediaTotal / 1000)}kB あります（上限 ${MAX_MEDIA_TOTAL_BYTES / 1000}kB）`,
+    )
+  if (media.length > 0)
+    notes.push(`画像と音：${media.length} 個、合計 ${Math.round(mediaTotal / 1000)}kB`)
 
   if (input.questionSample === null) {
     notes.push('本番の問題が0件なので、問題のチャンクの確かめを省きました')

@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process'
-import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { copyFileSync, cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
@@ -15,13 +15,15 @@ function makeTempDir(): string {
   return dir
 }
 
-/** 本番のモンスターとエリアを写した、正しいコンテンツのフォルダ */
+/** 本番のモンスター・エリア・絵の表と、加工した絵を写した、正しいコンテンツのフォルダ（<一時>/data と <一時>/assets/art） */
 function makeDataDir(): string {
-  const dir = makeTempDir()
-  for (const name of ['monsters.json', 'areas.json', 'retired-ids.json']) {
+  const root = makeTempDir()
+  const dir = join(root, 'data')
+  mkdirSync(join(dir, 'questions'), { recursive: true })
+  for (const name of ['monsters.json', 'areas.json', 'retired-ids.json', 'art.json']) {
     copyFileSync(join(realData, name), join(dir, name))
   }
-  mkdirSync(join(dir, 'questions'))
+  cpSync(join(realData, '..', 'assets', 'art'), join(root, 'assets', 'art'), { recursive: true })
   return dir
 }
 
@@ -62,7 +64,24 @@ describe('validateContentDir', () => {
     const report = validateContentDir(dir)
     expect(report.errors).toEqual([])
     expect(report.warnings).toEqual([])
-    expect(report.files).toBe(4)
+    expect(report.files).toBe(5)
+  })
+
+  it('加工した絵がない・大きさが合わないとエラー（M8 の C7）', () => {
+    const dir = makeDataDir()
+    writeQuestions(dir, 'ikimono', [question])
+    rmSync(join(dir, '..', 'assets', 'art', 'monsters', 'kinokon-blink.webp'))
+    copyFileSync(
+      join(dir, '..', 'assets', 'art', 'monsters', 'kumagon.webp'),
+      join(dir, '..', 'assets', 'art', 'monsters', 'kumagon-blink.webp'),
+    )
+    copyFileSync(
+      join(dir, '..', 'assets', 'art', 'monsters', 'kinokon.webp'),
+      join(dir, '..', 'assets', 'art', 'monsters', 'kumagon-noarms.webp'),
+    )
+    const errors = validateContentDir(dir).errors.join('\n')
+    expect(errors).toContain('kinokon-blink.webp: ファイルがありません')
+    expect(errors).toContain('kumagon-noarms.webp: 組の絵の大きさが違います')
   })
 
   it('枠の集計と、準備状況を返す', () => {

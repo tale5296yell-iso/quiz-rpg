@@ -1,0 +1,142 @@
+import { describe, expect, it } from 'vitest'
+import type { Area, ArtCatalog, Monster } from '../../data/schema.ts'
+import { areaArtUrls, backdropUrl, monsterArtUrls, monsterArtView } from './artView.ts'
+
+const catalog: ArtCatalog = {
+  monsters: {
+    kinokon: { aspect: 0.8, eyes: { x: 0.5, y: 0.4, rx: 0.2, ry: 0.1 } },
+    kumagon: {
+      aspect: 0.9,
+      scale: 0.8,
+      eyes: { x: 0.5, y: 0.2, rx: 0.1, ry: 0.05 },
+      arms: [
+        {
+          side: 'l',
+          pivot: [0.3, 0.4],
+          poly: [
+            [0, 0.2],
+            [0.2, 0.2],
+            [0.3, 0.6],
+          ],
+        },
+      ],
+    },
+    plain: { aspect: 1 },
+  },
+  backdrops: { 'forest-battle': { kind: 'battle', focusY: 0.4 } },
+}
+
+const urls = {
+  'monsters/kinokon': '/assets/kinokon-1.webp',
+  'monsters/kinokon-blink': '/assets/kinokon-blink-1.webp',
+  'monsters/kumagon': '/assets/kumagon-1.webp',
+  'monsters/kumagon-blink': '/assets/kumagon-blink-1.webp',
+  'monsters/kumagon-noarms': '/assets/kumagon-noarms-1.webp',
+  'monsters/plain': '/assets/plain-1.webp',
+  'backdrops/forest-battle': '/assets/forest-battle-1.webp',
+}
+
+describe('monsterArtView（M8 の C9）', () => {
+  it('ザコ：土台とまばたき', () => {
+    const view = monsterArtView({ emoji: '🍄', image: 'kinokon' }, catalog, urls, [])
+    expect(view).toMatchObject({
+      kind: 'image',
+      aspect: 0.8,
+      scale: 1,
+      base: '/assets/kinokon-1.webp',
+      full: null,
+      arms: [],
+      blink: { url: '/assets/kinokon-blink-1.webp' },
+    })
+  })
+
+  it('ボス：土台は腕のない版、腕は元の絵から切る', () => {
+    const view = monsterArtView({ emoji: '🐻', image: 'kumagon' }, catalog, urls, [])
+    expect(view).toMatchObject({
+      kind: 'image',
+      scale: 0.8,
+      base: '/assets/kumagon-noarms-1.webp',
+      full: '/assets/kumagon-1.webp',
+    })
+    expect(view.kind === 'image' ? view.urls.length : 0).toBe(3)
+  })
+
+  it('まばたきも腕もない絵の組', () => {
+    expect(monsterArtView({ emoji: '🍄', image: 'plain' }, catalog, urls, [])).toMatchObject({
+      kind: 'image',
+      blink: null,
+      urls: ['/assets/plain-1.webp'],
+    })
+  })
+
+  it.each([
+    ['絵の組の指定がない', { emoji: '🍄' }, urls, []],
+    ['絵の組が art.json にない', { emoji: '🍄', image: 'nai' }, urls, []],
+    ['URL がない（ファイルがない）', { emoji: '🍄', image: 'kinokon' }, {}, []],
+    [
+      'まばたきの URL だけない',
+      { emoji: '🍄', image: 'kinokon' },
+      { 'monsters/kinokon': '/assets/kinokon-1.webp' },
+      [],
+    ],
+    ['読めなかった', { emoji: '🍄', image: 'kinokon' }, urls, ['/assets/kinokon-blink-1.webp']],
+    [
+      'ボスの腕の元の絵が読めなかった',
+      { emoji: '🍄', image: 'kumagon' },
+      urls,
+      ['/assets/kumagon-1.webp'],
+    ],
+  ] as const)('%s → 絵文字', (_label, art, table, failed) => {
+    expect(monsterArtView(art, catalog, table, failed)).toEqual({ kind: 'emoji', emoji: '🍄' })
+  })
+
+  it('絵文字のときは、先に読む URL もない', () => {
+    expect(monsterArtUrls({ emoji: '🍄' }, catalog, urls)).toEqual([])
+  })
+})
+
+describe('areaArtUrls（M8 の D7）', () => {
+  const monster = (id: string, image?: string): Monster => ({
+    id,
+    baseId: id,
+    name: 'モンス',
+    look: 'cute',
+    hp: 1,
+    attack: 1,
+    exp: 1,
+    weakness: 'ikimono',
+    art: image === undefined ? { emoji: '🍄' } : { emoji: '🍄', image },
+    description: 'せつめい',
+  })
+  const monsterById = new Map(
+    [monster('a', 'kinokon'), monster('b'), monster('boss', 'kumagon')].map((m) => [m.id, m]),
+  )
+  const area: Area = {
+    id: 'forest',
+    order: 1,
+    name: 'もり',
+    theme: ['ikimono'],
+    stageCount: 2,
+    monsterIds: ['a', 'b'],
+    bossId: 'boss',
+    tutorialMonsterId: 'a',
+    art: { battle: 'forest-battle', boss: 'nai' },
+  }
+
+  it('ザコ・ボスの絵と背景を、重なりなしで並べる（ない背景は飛ばす）', () => {
+    expect(areaArtUrls(area, monsterById, catalog, urls)).toEqual([
+      '/assets/kinokon-1.webp',
+      '/assets/kinokon-blink-1.webp',
+      '/assets/kumagon-noarms-1.webp',
+      '/assets/kumagon-1.webp',
+      '/assets/kumagon-blink-1.webp',
+      '/assets/forest-battle-1.webp',
+    ])
+  })
+
+  it('背景の URL', () => {
+    expect(backdropUrl('forest-battle', urls)).toBe('/assets/forest-battle-1.webp')
+    expect(backdropUrl(undefined, urls)).toBeNull()
+    expect(backdropUrl('nai', urls)).toBeNull()
+  })
+})

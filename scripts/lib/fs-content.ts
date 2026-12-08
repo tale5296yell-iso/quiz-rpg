@@ -2,8 +2,11 @@
 // 検査の中身は src/data/parseContent.ts と scripts/lib/pipeline.ts の純粋関数に任せ、ここではファイルだけを扱う。
 
 import { existsSync, readdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { join, relative } from 'node:path'
+import { artNameFromPath } from '../../src/data/art.ts'
 import { genreFromFileName, type RawContent } from '../../src/data/parseContent.ts'
+import type { ArtFile } from './art-files.ts'
+import { webpSize } from './art-image.ts'
 
 export type JsonRead = { ok: true; value: unknown } | { ok: false; error: string }
 
@@ -91,13 +94,34 @@ export function readRawContent(dataDir: string): RawContentRead {
     monsters: readRequired('monsters.json'),
     areas: readRequired('areas.json'),
     retiredIds: readRequired('retired-ids.json'),
+    // 絵の表示のデータ（M8）。なければ絵文字だけで遊ぶ
+    ...(existsSync(join(dataDir, 'art.json')) ? { art: readRequired('art.json') } : {}),
   }
-  const known = new Set(['monsters.json', 'areas.json', 'retired-ids.json'])
+  const known = new Set(['monsters.json', 'areas.json', 'retired-ids.json', 'art.json'])
   for (const name of listJson(dataDir)) {
     if (!known.has(name))
       errors.push(`${name}: 知らないファイルです（src/data に置けるのは決まったファイルだけ）`)
   }
   return { raw, errors, files }
+}
+
+/** 加工した絵（artDir の下の .webp）の一覧。フォルダがなければ空 */
+export function readArtFiles(artDir: string): ArtFile[] {
+  const walk = (dir: string): string[] =>
+    isDirectory(dir)
+      ? readdirSync(dir)
+          .sort()
+          .flatMap((name) => {
+            const path = join(dir, name)
+            return isDirectory(path) ? walk(path) : [path]
+          })
+      : []
+  return walk(artDir).flatMap((path) => {
+    const name = artNameFromPath(relative(artDir, path))
+    if (name === null) return []
+    const bytes = readFileSync(path)
+    return [{ name, bytes: bytes.length, size: webpSize(new Uint8Array(bytes)) }]
+  })
 }
 
 /** 下書きのファイルを読む（キーはファイル名） */

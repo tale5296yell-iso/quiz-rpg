@@ -57,12 +57,83 @@ export const DraftQuestionSchema = z.strictObject({
 })
 export type DraftQuestion = z.infer<typeof DraftQuestionSchema>
 
-/** v0.1 の仮絵（絵文字）。SVG（v0.2〜）は、使うときに加える */
+/** 絵の座標（絵の幅・高さに対する 0〜1 の割合。M8 の D3） */
+const ratio = z.number().min(0).max(1)
+const point = z.tuple([ratio, ratio])
+
+/** 絵の見た目の大きさ（scale）の範囲。小さなモンスターを小さく見せる（M8 の D6） */
+export const ART_SCALE_MIN = 0.3
+export const ART_SCALE_MAX = 1
+/** 看板の傾きの範囲（度） */
+const SIGN_ROTATION_LIMIT = 45
+
+/**
+ * モンスターの絵（design.md 5.6・8.5、M8 の D3）。
+ * emoji は画像がないとき・読めなかったときの絵。image は絵の組の名前（art.json の monsters のキー）
+ */
 export const MonsterArtSchema = z.strictObject({
-  kind: z.literal('emoji'),
   emoji: nonEmpty,
   hue: z.int().min(0).max(359).optional(),
+  image: slug.optional(),
 })
+export type MonsterArt = z.infer<typeof MonsterArtSchema>
+
+/** 目のだ円（まばたきで、目を閉じた絵を重ねる範囲） */
+export const ArtEyesSchema = z.strictObject({
+  x: ratio,
+  y: ratio,
+  rx: ratio.refine((v) => v > 0, '0 より大きくします'),
+  ry: ratio.refine((v) => v > 0, '0 より大きくします'),
+})
+
+/** ボスの腕：元の絵から多角形で切り抜き、pivot（肩）を軸に回す */
+export const ArtArmSchema = z.strictObject({
+  side: z.enum(['l', 'r']),
+  pivot: point,
+  poly: z.array(point).min(3),
+})
+export type ArtArm = z.infer<typeof ArtArmSchema>
+
+/**
+ * 絵の組（art.json の monsters の値）。組の絵はすべて同じ大きさ（pnpm art が同じ範囲で切る）。
+ * aspect は pnpm art が書く（幅÷高さ。validate-content が WebP と照らす）
+ */
+export const ArtSetSchema = z.strictObject({
+  aspect: z.number().positive(),
+  scale: z.number().min(ART_SCALE_MIN).max(ART_SCALE_MAX).optional(),
+  eyes: ArtEyesSchema.optional(),
+  arms: z.array(ArtArmSchema).min(1).optional(),
+  defeated: z.boolean().optional(),
+})
+export type ArtSet = z.infer<typeof ArtSetSchema>
+
+/** 背景。戦闘（focusY：たての見せる位置）と、一人称のフィールド（消失点・看板・出会いの位置） */
+export const BackdropSchema = z.discriminatedUnion('kind', [
+  z.strictObject({ kind: z.literal('battle'), focusY: ratio }),
+  z.strictObject({
+    kind: z.literal('field'),
+    vanish: point,
+    sign: z
+      .strictObject({
+        x: ratio,
+        y: ratio,
+        w: ratio,
+        rot: z.number().min(-SIGN_ROTATION_LIMIT).max(SIGN_ROTATION_LIMIT),
+      })
+      .optional(),
+    encounter: point,
+  }),
+])
+export type Backdrop = z.infer<typeof BackdropSchema>
+
+/** 表示のデータ（src/data/art.json） */
+export const ArtCatalogSchema = z.strictObject({
+  monsters: z.record(slug, ArtSetSchema),
+  backdrops: z.record(slug, BackdropSchema),
+})
+export type ArtCatalog = z.infer<typeof ArtCatalogSchema>
+
+export const EMPTY_ART_CATALOG: ArtCatalog = { monsters: {}, backdrops: {} }
 
 export const MonsterSchema = z.strictObject({
   id: slug,
@@ -98,6 +169,16 @@ export const AreaSchema = z.strictObject({
   tutorialMonsterId: slug.optional(),
   /** 再挑戦時にまれに出る隠しモンスター（v1.0） */
   hiddenMonsterIds: z.array(slug).refine(unique, 'hiddenMonsterIds が重複しています').optional(),
+  /** 背景（art.json の backdrops のキー）。field は道の区間の順（M8 の D3） */
+  art: z
+    .strictObject({
+      battle: slug.optional(),
+      boss: slug.optional(),
+      field: z.array(slug).min(1).optional(),
+    })
+    .optional(),
+  /** 地図の入り口（地図の絵に対する 0〜1。M10 で入れる） */
+  mapPos: z.strictObject({ x: ratio, y: ratio }).optional(),
 })
 export type Area = z.infer<typeof AreaSchema>
 
@@ -131,4 +212,6 @@ export type Content = Readonly<{
   monsters: readonly Monster[]
   areas: readonly Area[]
   retiredIds: readonly string[]
+  /** 絵の表示のデータ（art.json） */
+  art: ArtCatalog
 }>

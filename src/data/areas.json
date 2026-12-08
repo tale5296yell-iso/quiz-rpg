@@ -17,6 +17,11 @@
       "piyokoro-forest"
     ],
     "bossId": "kumagon-forest",
-    "tutorialMonsterId": "kinokon-forest"
+    "tutorialMonsterId": "kinokon-forest",
+    "art": {
+      "battle": "forest-battle",
+      "boss": "forest-lair",
+      "field": ["forest-field-1"]
+    }
   }
 ]

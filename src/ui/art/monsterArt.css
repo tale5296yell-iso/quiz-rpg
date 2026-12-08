@@ -1,0 +1,128 @@
+/* モンスターの絵（M8 の D6。試作 prototype/v0.2/proto.css の .mon .pic まわりを写した）。
+   アニメーションで動かすのは transform と opacity だけ（clip-path・mask-image は固定の値。filter は使わない）。
+   影は動かない層（monster-art-shadow）。tests/monster-art-css.test.ts が @keyframes の中身を検査する */
+
+/* 箱：幅と高さは呼び出し側。絵は箱の両方に収め、下の中央にそろえる */
+.monster-art {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  container-type: size;
+}
+
+.monster-emoji {
+  align-self: center;
+  line-height: 1;
+}
+
+/* 絵の大きさ：箱の幅と、高さ × 比 の小さい方に、見た目の大きさ（scale）をかける */
+.monster-art-frame {
+  position: relative;
+  width: calc(min(100cqw, 100cqh * var(--art-aspect)) * var(--art-scale));
+  aspect-ratio: var(--art-aspect);
+}
+
+.monster-art-shadow {
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  bottom: -3%;
+  height: 9%;
+  border-radius: 50%;
+  background: radial-gradient(rgb(0 0 0 / 0.5), transparent 70%);
+}
+
+.monster-art-pic {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 100%;
+  animation: monster-breathe 2.4s ease-in-out infinite;
+}
+
+.monster-art-pic img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* まばたき：目のまわりだけ、閉じた絵を一瞬かさねる */
+.monster-art-pic img.monster-art-blink {
+  opacity: 0;
+  -webkit-mask-image: radial-gradient(
+    ellipse var(--eye-rx) var(--eye-ry) at var(--eye-x) var(--eye-y),
+    #000 72%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse var(--eye-rx) var(--eye-ry) at var(--eye-x) var(--eye-y),
+    #000 72%,
+    transparent 100%
+  );
+  animation: monster-blink 4.3s step-end infinite 1.2s;
+}
+
+/* ボスの腕：肩を軸に、ゆっくり上げ下げ */
+.monster-art-arm-l {
+  animation: monster-arm-l 2.6s ease-in-out infinite;
+}
+
+.monster-art-arm-r {
+  animation: monster-arm-r 2.6s ease-in-out infinite -1.3s;
+}
+
+.monster-art-guides {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+@keyframes monster-breathe {
+  50% {
+    transform: scale(1.03, 0.97);
+  }
+}
+
+@keyframes monster-blink {
+  0% {
+    opacity: 0;
+  }
+  93% {
+    opacity: 1;
+  }
+  96% {
+    opacity: 0;
+  }
+}
+
+@keyframes monster-arm-l {
+  50% {
+    transform: rotate(6deg);
+  }
+}
+
+@keyframes monster-arm-r {
+  50% {
+    transform: rotate(-6deg);
+  }
+}
+
+/* 止める（still）と、動きを減らす設定：動きをなくし、まばたきの絵は隠したまま */
+.monster-art[data-still] .monster-art-pic,
+.monster-art[data-still] .monster-art-pic img {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .monster-art-pic,
+  .monster-art-pic img {
+    animation: none;
+  }
+}

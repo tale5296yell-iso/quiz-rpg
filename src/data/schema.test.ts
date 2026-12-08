@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   AreaSchema,
+  ArtCatalogSchema,
   DraftQuestionSchema,
   LedgerSchema,
   MonsterSchema,
@@ -26,7 +27,7 @@ const monster = {
   attack: 1,
   exp: 5,
   weakness: 'ikimono',
-  art: { kind: 'emoji', emoji: '🍄' },
+  art: { emoji: '🍄' },
   description: 'もりに いる。',
 }
 
@@ -92,8 +93,9 @@ describe('MonsterSchema', () => {
     ['攻撃力が小数', { attack: 1.5 }],
     ['ID に大文字', { id: 'Kinokon' }],
     ['見た目が一覧にない', { look: 'scary' }],
-    ['絵が SVG（v0.1 では受け付けない）', { art: { kind: 'svg', palette: 'a', parts: [] } }],
-    ['色相が範囲外', { art: { kind: 'emoji', emoji: '🍄', hue: 360 } }],
+    ['絵の形が古い（kind つき）', { art: { kind: 'emoji', emoji: '🍄' } }],
+    ['絵の組の名前に大文字', { art: { emoji: '🍄', image: 'Kinokon' } }],
+    ['色相が範囲外', { art: { emoji: '🍄', hue: 360 } }],
   ])('%s はエラー', (_label, patch) => {
     expect(MonsterSchema.safeParse({ ...monster, ...patch }).success).toBe(false)
   })
@@ -110,8 +112,124 @@ describe('AreaSchema', () => {
     ['ザコの重複', { monsterIds: ['a', 'a'] }],
     ['order が0', { order: 0 }],
     ['未知のキー', { boss: 'x' }],
+    ['背景の知らないキー', { art: { map: 'x' } }],
+    ['フィールドの背景が空', { art: { field: [] } }],
+    ['地図の入り口が範囲外', { mapPos: { x: 0.5, y: 1.5 } }],
   ])('%s はエラー', (_label, patch) => {
     expect(AreaSchema.safeParse({ ...area, ...patch }).success).toBe(false)
+  })
+
+  it('背景と地図の入り口を持てる（M8）', () => {
+    const parsed = AreaSchema.parse({
+      ...area,
+      art: { battle: 'forest-battle', field: ['forest-field-1'] },
+      mapPos: { x: 0.3, y: 0.9 },
+    })
+    expect(parsed.art?.field).toEqual(['forest-field-1'])
+  })
+})
+
+describe('ArtCatalogSchema（M8 の D3）', () => {
+  const catalog = {
+    monsters: {
+      kinokon: { aspect: 0.8, eyes: { x: 0.5, y: 0.4, rx: 0.2, ry: 0.1 } },
+      kumagon: {
+        aspect: 0.9,
+        scale: 1,
+        eyes: { x: 0.5, y: 0.2, rx: 0.1, ry: 0.05 },
+        arms: [
+          {
+            side: 'l',
+            pivot: [0.3, 0.4],
+            poly: [
+              [0, 0.2],
+              [0.2, 0.2],
+              [0.3, 0.6],
+            ],
+          },
+        ],
+        defeated: true,
+      },
+    },
+    backdrops: {
+      'forest-battle': { kind: 'battle', focusY: 0.4 },
+      'forest-field-1': {
+        kind: 'field',
+        vanish: [0.5, 0.5],
+        sign: { x: 0.28, y: 0.55, w: 0.1, rot: -7 },
+        encounter: [0.7, 0.52],
+      },
+    },
+  }
+
+  it('正しい表を受け付ける', () => {
+    expect(ArtCatalogSchema.safeParse(catalog).success).toBe(true)
+  })
+
+  const kinokon = catalog.monsters.kinokon
+  it.each([
+    ['座標が 1 を超える', { ...kinokon, eyes: { ...kinokon.eyes, x: 1.2 } }],
+    ['座標が負', { ...kinokon, eyes: { ...kinokon.eyes, y: -0.1 } }],
+    ['だ円の半径が 0', { ...kinokon, eyes: { ...kinokon.eyes, rx: 0 } }],
+    ['aspect がない', { eyes: kinokon.eyes }],
+    ['scale が小さすぎる', { ...kinokon, scale: 0.1 }],
+    [
+      '多角形の点が2つ',
+      {
+        ...kinokon,
+        arms: [
+          {
+            side: 'l',
+            pivot: [0, 0],
+            poly: [
+              [0, 0],
+              [1, 1],
+            ],
+          },
+        ],
+      },
+    ],
+    [
+      '腕の向きが一覧にない',
+      {
+        ...kinokon,
+        arms: [
+          {
+            side: 'x',
+            pivot: [0, 0],
+            poly: [
+              [0, 0],
+              [1, 1],
+              [0, 1],
+            ],
+          },
+        ],
+      },
+    ],
+    ['知らないキー', { ...kinokon, blink: true }],
+  ])('絵の組：%s はエラー', (_label, set) => {
+    expect(ArtCatalogSchema.safeParse({ ...catalog, monsters: { kinokon: set } }).success).toBe(
+      false,
+    )
+  })
+
+  it.each([
+    ['種類が一覧にない', { kind: 'map', focusY: 0.4 }],
+    ['戦闘の背景にフィールドの座標', { kind: 'battle', focusY: 0.4, vanish: [0.5, 0.5] }],
+    ['フィールドに出会いの位置がない', { kind: 'field', vanish: [0.5, 0.5] }],
+    [
+      '看板の傾きが大きすぎる',
+      {
+        kind: 'field',
+        vanish: [0.5, 0.5],
+        encounter: [0.5, 0.5],
+        sign: { x: 0, y: 0, w: 0.1, rot: 90 },
+      },
+    ],
+  ])('背景：%s はエラー', (_label, backdrop) => {
+    expect(ArtCatalogSchema.safeParse({ ...catalog, backdrops: { a: backdrop } }).success).toBe(
+      false,
+    )
   })
 })
 

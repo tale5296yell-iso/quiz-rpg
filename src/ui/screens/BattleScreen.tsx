@@ -3,6 +3,7 @@
 
 import type { ReactNode } from 'react'
 import { toPlainText } from '../../data/furigana.ts'
+import type { ArtCatalog } from '../../data/schema.ts'
 import { type GenreId, type SpellId, STARS, type Stars } from '../../game/types.ts'
 import { BATTLE } from '../../text/battle.ts'
 import { say } from '../../text/entry.ts'
@@ -12,6 +13,7 @@ import { Bubble } from '../components/Bubble.tsx'
 import { Button } from '../components/Button.tsx'
 import { HpBar } from '../components/HpBar.tsx'
 import { Modal } from '../components/Modal.tsx'
+import { MonsterArt } from '../components/MonsterArt.tsx'
 import { Ruby } from '../components/Ruby.tsx'
 import type { CueKind } from '../effects/timeline.ts'
 import { type BattleView, battleView, type Highlight } from '../view/battleView.ts'
@@ -162,6 +164,7 @@ export function BattleScreen(props: PlayProps) {
 
       <EnemyPanel
         view={view}
+        catalog={ctx.content.art}
         enemyHp={enemyHp}
         cue={cue}
         cueIndex={cueIndex}
@@ -302,6 +305,8 @@ function SpellRow({
 
 type EnemyPanelProps = {
   readonly view: BattleView
+  /** 絵の表示のデータ（art.json。M8） */
+  readonly catalog: ArtCatalog
   readonly enemyHp: number
   readonly cue: PlayProps['cue']
   readonly cueIndex: number
@@ -316,7 +321,16 @@ type EnemyPanelProps = {
   }
 }
 
-function EnemyPanel({ view, enemyHp, cue, cueIndex, bubble, mode, shortTop }: EnemyPanelProps) {
+function EnemyPanel({
+  view,
+  catalog,
+  enemyHp,
+  cue,
+  cueIndex,
+  bubble,
+  mode,
+  shortTop,
+}: EnemyPanelProps) {
   const hit = cue?.effect === 'enemyHit'
   const side = bubble !== null && bubble.place === 'enemy' ? bubble : null
   // HP が0なら倒れた見た目（待機の動きを止め、傾けて薄くする。T2）
@@ -340,12 +354,24 @@ function EnemyPanel({ view, enemyHp, cue, cueIndex, bubble, mode, shortTop }: En
           ) : null}
           <span
             key={hit ? `enemy-${cueIndex}` : 'enemy'}
-            // 短い画面では小さくする。ボスはザコより1段大きく（登場の「ため」を大きさでも伝える）
-            className={`inline-block drop-shadow-[0_3px_2px_rgb(0_0_0_/_0.25)] transition-[opacity,transform,filter] duration-500 ${view.battle.isBoss ? 'short:text-4xl' : 'short:text-3xl'} ${side !== null ? 'text-4xl' : 'text-5xl'} ${hit ? 'fx-shake' : down ? 'rotate-[30deg] opacity-40 grayscale' : 'fx-idle'}`}
-            role="img"
-            aria-label={toPlainText(view.monster.name)}
+            // 短い画面では小さくする。ボスはザコより1段大きく（登場の「ため」を大きさでも伝える）。
+            // 絵（M8）は MonsterArt の箱に収める。被弾（fx-shake）・倒れた見た目は、包む要素に付ける（M9 で作り直す）
+            className={`inline-block transition-[opacity,transform] duration-500 ${hit ? 'fx-shake' : down ? 'rotate-[30deg] opacity-40' : ''}`}
           >
-            {view.monster.art.emoji}
+            <MonsterArt
+              art={view.monster.art}
+              catalog={catalog}
+              label={toPlainText(view.monster.name)}
+              still={down || hit}
+              className={
+                side !== null
+                  ? 'h-20 w-24 short:h-14 short:w-16'
+                  : view.battle.isBoss
+                    ? 'h-28 w-32 short:h-16 short:w-20'
+                    : 'h-24 w-28 short:h-14 short:w-16'
+              }
+              emojiClassName={`drop-shadow-[0_3px_2px_rgb(0_0_0_/_0.25)] ${view.battle.isBoss ? 'short:text-4xl' : 'short:text-3xl'} ${side !== null ? 'text-4xl' : 'text-5xl'} ${down ? 'grayscale' : ''}`}
+            />
           </span>
           {hit && cue?.amount !== null && cue?.amount !== undefined ? (
             <span

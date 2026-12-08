@@ -7,12 +7,14 @@ import { addExp, setEnemyHp, setPlayerHp, skipToBoss } from './debugOps.ts'
 import { NO_DEV_PARAMS, parseDevParams } from './devParams.ts'
 
 describe('parseDevParams', () => {
-  it('開発ビルドで ?seed・?debug・?content を読む', () => {
+  it('開発ビルドで ?seed・?debug・?art・?content を読む', () => {
     expect(parseDevParams('?seed=42&debug&content=fixtures', true)).toEqual({
       seed: 42,
       debug: true,
+      art: false,
       content: 'fixtures-full',
     })
+    expect(parseDevParams('?art', true).art).toBe(true)
     expect(parseDevParams('?content=fixtures-sparse', true).content).toBe('fixtures-sparse')
   })
 

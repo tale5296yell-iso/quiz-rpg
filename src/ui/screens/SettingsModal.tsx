@@ -182,6 +182,9 @@ export function SettingsModal({
             <Ruby text={say(SETTINGS.exported)} mode={mode} />
           </p>
         ) : null}
+        <p className="text-ui text-center text-xs text-stone-600">
+          <Ruby text={say(SETTINGS.artCredit)} mode={mode} />
+        </p>
       </ForAdults>
       {state.confirmExit ? (
         <ExitConfirm save={save} dispatch={dispatch} guard={guard} saving={saving} />

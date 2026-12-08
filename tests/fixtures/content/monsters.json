@@ -8,7 +8,7 @@
     "attack": 1,
     "exp": 5,
     "weakness": "ikimono",
-    "art": { "kind": "emoji", "emoji": "🍄" },
+    "art": { "emoji": "🍄" },
     "description": "{森|もり}の あちこちに ひょっこり はえてくる。どこから きたのかは だれも しらない。"
   },
   {
@@ -20,7 +20,7 @@
     "attack": 1,
     "exp": 6,
     "weakness": "ikimono",
-    "art": { "kind": "emoji", "emoji": "🐑" },
+    "art": { "emoji": "🐑" },
     "description": "ふわふわの けで、どんな こうげきも ぽよんと はねかえす…つもり。"
   },
   {
@@ -32,7 +32,7 @@
     "attack": 2,
     "exp": 7,
     "weakness": "ikimono",
-    "art": { "kind": "emoji", "emoji": "🌰" },
+    "art": { "emoji": "🌰" },
     "description": "あきに なると なかまが どんどん ふえる。ころがって にげるのが とくい。"
   },
   {
@@ -44,7 +44,7 @@
     "attack": 1,
     "exp": 7,
     "weakness": "ikimono",
-    "art": { "kind": "emoji", "emoji": "🌼" },
+    "art": { "emoji": "🌼" },
     "description": "あさは つぼみ、ひるは まんかい。きげんで いろが かわる。"
   },
   {
@@ -56,7 +56,7 @@
     "attack": 1,
     "exp": 6,
     "weakness": "rika",
-    "art": { "kind": "emoji", "emoji": "🐌" },
+    "art": { "emoji": "🐌" },
     "description": "くもりの ひは そわそわ。あしたの てんきが わかるらしい。"
   },
   {
@@ -68,7 +68,7 @@
     "attack": 2,
     "exp": 8,
     "weakness": "nazonazo",
-    "art": { "kind": "emoji", "emoji": "🦉" },
+    "art": { "emoji": "🦉" },
     "description": "よるの {森|もり}で だれかに といかけを しては、ひとりで わらっている。"
   },
   {
@@ -80,7 +80,7 @@
     "attack": 1,
     "exp": 7,
     "weakness": "rekishi",
-    "art": { "kind": "emoji", "emoji": "🐢" },
+    "art": { "emoji": "🐢" },
     "description": "とても ながいき。{森|もり}が できる まえの ことも おぼえている。"
   },
   {
@@ -92,7 +92,7 @@
     "attack": 2,
     "exp": 6,
     "weakness": "sansu",
-    "art": { "kind": "emoji", "emoji": "🐝" },
+    "art": { "emoji": "🐝" },
     "description": "すの へやの かずを いつも かぞえている。かたちにも こだわりが あるらしい。"
   },
   {
@@ -104,7 +104,7 @@
     "attack": 1,
     "exp": 6,
     "weakness": "geijutsu",
-    "art": { "kind": "emoji", "emoji": "🐤" },
+    "art": { "emoji": "🐤" },
     "description": "あさ いちばんに うたいだす。その うたを きくと、なぜか おどりたくなる。"
   },
   {
@@ -116,7 +116,7 @@
     "attack": 3,
     "exp": 30,
     "weakness": "tabemono",
-    "art": { "kind": "emoji", "emoji": "🐻" },
+    "art": { "emoji": "🐻" },
     "description": "{森|もり}の ぬし。おなかが すくと、とたんに きげんが わるくなる。"
   }
 ]

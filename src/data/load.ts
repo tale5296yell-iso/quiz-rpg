@@ -3,10 +3,27 @@
 // 検証は parseContent に任せる（scripts/validate-content.ts と同じ検査）。
 
 import { BALANCE } from '../game/balance.ts'
+import { artNameFromPath } from './art.ts'
 import { genreFromFileName, type Issue, parseContent, type RawContent } from './parseContent.ts'
 import type { Content } from './schema.ts'
 
 const questionModules = import.meta.glob<unknown>('./questions/*.json', { import: 'default' })
+
+/**
+ * 加工した絵（src/assets/art）の「名前 → ハッシュ付きの URL」の表（M8 の D5）。
+ * 名前は art.ts の決まり（例 "monsters/kinokon-blink"）。中身は URL の文字列だけなので eager で読む
+ */
+const artModules = import.meta.glob<string>('../assets/art/**/*.webp', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+})
+export const ART_URLS: Readonly<Record<string, string>> = Object.fromEntries(
+  Object.entries(artModules).flatMap(([path, url]) => {
+    const name = artNameFromPath(path)
+    return name === null ? [] : [[name, url]]
+  }),
+)
 
 /** コンテンツにエラーがあった（ビルド前の検証を通っていれば起きない） */
 export class ContentError extends Error {
@@ -31,12 +48,13 @@ export async function loadRawContent(): Promise<RawContent> {
       async ([path, load]) => [genreFromFileName(path), await load()] as const,
     ),
   )
-  const [monsters, areas, retiredIds] = await Promise.all([
+  const [monsters, areas, retiredIds, art] = await Promise.all([
     import('./monsters.json').then((m) => m.default),
     import('./areas.json').then((m) => m.default),
     import('./retired-ids.json').then((m) => m.default),
+    import('./art.json').then((m) => m.default),
   ])
-  return { questionFiles: Object.fromEntries(questionEntries), monsters, areas, retiredIds }
+  return { questionFiles: Object.fromEntries(questionEntries), monsters, areas, retiredIds, art }
 }
 
 async function loadUncached(): Promise<Content> {
@@ -73,6 +91,7 @@ export async function loadFixtureContent(set: FixtureSet): Promise<Content> {
     import('../../tests/fixtures/content/areas.json').then((m) => m.default),
   ])
   const result = parseContent(
+    // fixtures のモンスターは絵文字だけ（本番の絵の表は使わない）
     { questionFiles: Object.fromEntries(questionEntries), monsters, areas, retiredIds: [] },
     { balance: BALANCE },
   )

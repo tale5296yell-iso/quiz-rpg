@@ -19,6 +19,7 @@
     "approve": "tsx scripts/approve.ts",
     "sim": "tsx scripts/sim.ts",
     "export-text": "tsx scripts/export-text.ts",
+    "art": "tsx scripts/art.ts",
     "check": "pnpm typecheck && pnpm lint && pnpm validate:content && pnpm test && vite build && tsx scripts/check-dist.ts",
     "release": "pnpm check && wrangler deploy"
   },
@@ -41,6 +42,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "fake-indexeddb": "^6.2.9",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",

@@ -4,12 +4,13 @@
 //
 // 使い方：pnpm validate:content [検証するフォルダ（省略時は src/data）]
 
-import { resolve } from 'node:path'
+import { join, resolve } from 'node:path'
 import { parseContent } from '../src/data/parseContent.ts'
 import { BALANCE, type Balance } from '../src/game/balance.ts'
 import { STARS } from '../src/game/types.ts'
+import { checkArtFiles } from './lib/art-files.ts'
 import { isDirectRun } from './lib/cli.ts'
-import { readRawContent } from './lib/fs-content.ts'
+import { readArtFiles, readRawContent } from './lib/fs-content.ts'
 
 export type ValidationReport = {
   readonly files: number
@@ -40,18 +41,32 @@ export function formatCoverage(
   return [`目標: ★1〜★5 = ${target.join('/')}`, header, ...lines]
 }
 
-/** 指定したフォルダのコンテンツを検証する */
-export function validateContentDir(dir: string, balance: Balance = BALANCE): ValidationReport {
+/**
+ * 指定したフォルダのコンテンツを検証する。
+ * 加工した絵（M8 の D5）は artDir（既定はコンテンツのフォルダの隣の assets/art。src/data なら src/assets/art）を見る
+ */
+export function validateContentDir(
+  dir: string,
+  balance: Balance = BALANCE,
+  artDir: string = join(dir, '..', 'assets', 'art'),
+): ValidationReport {
   const read = readRawContent(dir)
   const result = parseContent(read.raw, { balance })
   const format = (issue: (typeof result.issues)[number]) => `${issue.where}: ${issue.message}`
+  // 絵のファイルの検査は、art.json が読めたときだけ（読めなければ parseContent のエラーが出ている）
+  const art =
+    result.content === null ? null : checkArtFiles(result.content.art, readArtFiles(artDir))
   return {
     files: read.files,
     errors: [
       ...read.errors,
       ...result.issues.filter((issue) => issue.level === 'error').map(format),
+      ...(art?.errors ?? []),
     ],
-    warnings: result.issues.filter((issue) => issue.level === 'warning').map(format),
+    warnings: [
+      ...result.issues.filter((issue) => issue.level === 'warning').map(format),
+      ...(art?.warnings ?? []),
+    ],
     coverageLines: formatCoverage(result.coverage, balance),
     readiness: result.readiness,
   }

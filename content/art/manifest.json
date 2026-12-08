@@ -1,0 +1,54 @@
+{
+  "monsters": [
+    {
+      "set": "kinokon",
+      "base": "kinokon.jpg",
+      "blink": "kinokon-blink.jpg",
+      "crop": [
+        407,
+        324,
+        1191,
+        1444
+      ]
+    },
+    {
+      "set": "mokomoko",
+      "base": "mokomoko.png",
+      "blink": "mokomoko-blink.png",
+      "crop": [
+        449,
+        545,
+        1103,
+        1224
+      ]
+    },
+    {
+      "set": "kumagon",
+      "base": "kumagon.jpg",
+      "blink": "kumagon-blink.jpg",
+      "noarms": "kumagon-noarms.jpg",
+      "defeated": "kumagon-defeated.png",
+      "crop": [
+        198,
+        162,
+        1649,
+        1751
+      ],
+      "maxSize": 800
+    }
+  ],
+  "backdrops": [
+    {
+      "name": "forest-battle",
+      "raw": "bg-battle-forest.jpg"
+    },
+    {
+      "name": "forest-lair",
+      "raw": "bg-battle-lair.png"
+    },
+    {
+      "name": "forest-field-1",
+      "raw": "field-forest-1.jpg"
+    }
+  ]
+}

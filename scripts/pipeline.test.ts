@@ -4,6 +4,7 @@
 import { spawnSync } from 'node:child_process'
 import {
   copyFileSync,
+  cpSync,
   existsSync,
   mkdirSync,
   mkdtempSync,
@@ -45,10 +46,14 @@ function setup(retiredIds: string[] = []): string {
   mkdirSync(join(root, 'src', 'data', 'questions'), { recursive: true })
   mkdirSync(join(root, 'content', 'drafts'), { recursive: true })
   mkdirSync(join(root, 'content', 'review'), { recursive: true })
-  for (const name of ['monsters.json', 'areas.json']) {
+  for (const name of ['monsters.json', 'areas.json', 'art.json']) {
     copyFileSync(join(projectRoot, 'src', 'data', name), join(root, 'src', 'data', name))
   }
   writeFileSync(join(root, 'src', 'data', 'retired-ids.json'), JSON.stringify(retiredIds))
+  // 加工した絵（validate-content が art.json と照らす。M8）
+  cpSync(join(projectRoot, 'src', 'assets', 'art'), join(root, 'src', 'assets', 'art'), {
+    recursive: true,
+  })
   copyFileSync(sampleDrafts, join(root, 'content', 'drafts', 'ikimono-sample.json'))
   return root
 }

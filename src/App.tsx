@@ -4,7 +4,7 @@
 
 import { lazy, type ReactNode, Suspense, useEffect, useReducer, useRef, useState } from 'react'
 import { toPlainText } from './data/furigana.ts'
-import { loadContent, loadFixtureContent } from './data/load.ts'
+import { ART_URLS, loadContent, loadFixtureContent } from './data/load.ts'
 import type { Save } from './data/saveSchema.ts'
 import { SAVE_DB_NAME } from './db/db.ts'
 import { loadSaves } from './db/loadSaves.ts'
@@ -13,6 +13,7 @@ import { BALANCE } from './game/balance.ts'
 import { createGameContext } from './game/context.ts'
 import { say } from './text/entry.ts'
 import { COMMON } from './text/screens.ts'
+import { preloadImages } from './ui/art/preload.ts'
 import { ImportDialog } from './ui/components/ImportDialog.tsx'
 import { applyUrlParams } from './ui/device/deviceSettings.ts'
 import { loadDeviceSettings, saveDeviceSettings } from './ui/device/deviceStorage.ts'
@@ -35,11 +36,18 @@ import { currentSave, readyCtx } from './ui/state/appState.ts'
 import { planWrites } from './ui/state/persist.ts'
 import { inputGuardMs, sceneKey, screenOf } from './ui/state/screen.ts'
 import { needsUnloadGuard } from './ui/state/storageView.ts'
+import { areaArtUrls } from './ui/view/artView.ts'
 
 /** 開発用パネル（本番のビルドでは import.meta.env.DEV が false になり、チャンクごと消える。D21） */
 const DebugPanel = import.meta.env.DEV ? lazy(() => import('./dev/DebugPanel.tsx')) : null
+/** 絵の確認の画面（?art。M8 の D9。本番のビルドには入らない） */
+const ArtGallery = import.meta.env.DEV ? lazy(() => import('./dev/ArtGallery.tsx')) : null
 
-type DevOptions = { readonly seed: number | null; readonly debug: boolean }
+type DevOptions = {
+  readonly seed: number | null
+  readonly debug: boolean
+  readonly art: boolean
+}
 
 type ContentSource = 'production' | 'fixtures-full' | 'fixtures-sparse'
 
@@ -61,7 +69,7 @@ function init() {
 
 export function App() {
   const [state, dispatch] = useReducer(appReducer, undefined, init)
-  const [dev, setDev] = useState<DevOptions>({ seed: null, debug: false })
+  const [dev, setDev] = useState<DevOptions>({ seed: null, debug: false, art: false })
   const [adultOpen, setAdultOpen] = useState(false)
 
   // 保存先（M4 の 2.2）。起動の effect が開き、保存の effect が使う
@@ -79,7 +87,7 @@ export function App() {
         const { parseDevParams } = await import('./dev/devParams.ts')
         const params = parseDevParams(window.location.search, true)
         source = params.content
-        if (!cancelled) setDev({ seed: params.seed, debug: params.debug })
+        if (!cancelled) setDev({ seed: params.seed, debug: params.debug, art: params.art })
       }
       const content =
         source === 'production'
@@ -153,6 +161,15 @@ export function App() {
 
   const ctx = readyCtx(state)
   const save = currentSave(state)
+
+  // 進行中のエリアの絵を先に読む（M8 の D7。次の敵は advance で乱数で決まるので、エリアの全部）
+  const runAreaId = save?.run?.areaId ?? null
+  useEffect(() => {
+    if (ctx === null || runAreaId === null) return
+    const area = ctx.index.areaById.get(runAreaId)
+    if (area === undefined) return
+    void preloadImages(areaArtUrls(area, ctx.index.monsterById, ctx.content.art, ART_URLS))
+  }, [ctx, runAreaId])
   const playback = usePlayback(state, dispatch, ctx)
   const screen = screenOf(state, playback.playing)
   const scene = sceneKey(state, screen, playback.playing)
@@ -233,6 +250,11 @@ export function App() {
       ) : null}
       {adultOpen ? (
         <AdultPanel state={state} dispatch={dispatch} onClose={() => setAdultOpen(false)} />
+      ) : null}
+      {ArtGallery !== null && dev.art && ctx !== null ? (
+        <Suspense fallback={null}>
+          <ArtGallery ctx={ctx} />
+        </Suspense>
       ) : null}
       {DebugPanel !== null && dev.debug ? (
         <Suspense fallback={null}>

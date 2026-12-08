@@ -1,0 +1,283 @@
+// 絵の加工（M8 の D4）。元の絵（content/art/raw）から、切り抜き・切り出し・縮小をして WebP を src/assets/art に書く。
+// 加工した絵はコミットする（ビルドの中では加工しない）。sharp を使うのはこのファイルだけ（pnpm check は sharp を読まない）。
+//
+// 使い方：
+//   pnpm art                 すべて加工する
+//   pnpm art kinokon         名前を指定して加工する（絵の組・背景の名前）
+//   pnpm art --check         書き出さず、切り出す範囲（crop の案）とずれだけを報告する
+
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { join, resolve } from 'node:path'
+import { ArtCatalogSchema, type ArtSet } from '../src/data/schema.ts'
+import {
+  anyRegion,
+  cropImage,
+  diffOutside,
+  ellipseRegion,
+  expandRect,
+  fitSize,
+  keyOut,
+  opaqueBounds,
+  polygonRegion,
+  type Rect,
+  type Region,
+  type RgbaImage,
+  rectContains,
+  rectInside,
+  unionRect,
+} from './lib/art-image.ts'
+import { formatCatalogJson } from './lib/art-json.ts'
+import {
+  BACKDROP_MAX_SIZE,
+  BACKDROP_WEBP_QUALITY,
+  CROP_MARGIN,
+  DIFF_ARMS_GROW,
+  DIFF_EYES_GROW,
+  DIFF_WARN_RATIO,
+  MONSTER_MAX_SIZE,
+  MONSTER_WEBP_ALPHA_QUALITY,
+  MONSTER_WEBP_QUALITY,
+} from './lib/art-limits.ts'
+import {
+  checkManifest,
+  type LayerKind,
+  layerOutputName,
+  type ManifestMonster,
+  ManifestSchema,
+  manifestLayers,
+} from './lib/art-manifest.ts'
+import { isDirectRun } from './lib/cli.ts'
+import { readJsonFile } from './lib/fs-content.ts'
+
+const ROOT = resolve(import.meta.dirname, '..')
+const RAW_DIR = join(ROOT, 'content', 'art', 'raw')
+const MANIFEST = join(ROOT, 'content', 'art', 'manifest.json')
+const CATALOG = join(ROOT, 'src', 'data', 'art.json')
+const OUT_DIR = join(ROOT, 'src', 'assets', 'art')
+
+type Sharp = typeof import('sharp')['default']
+
+async function loadRgba(sharp: Sharp, file: string): Promise<RgbaImage> {
+  const { data, info } = await sharp(join(RAW_DIR, file))
+    .ensureAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true })
+  return { width: info.width, height: info.height, data: new Uint8Array(data) }
+}
+
+/** 同じ中身なら書かない（加工のたびに差分が出ないように） */
+function writeIfChanged(path: string, bytes: Uint8Array): boolean {
+  if (existsSync(path)) {
+    const old = readFileSync(path)
+    if (old.length === bytes.length && old.equals(bytes)) return false
+  }
+  writeFileSync(path, bytes)
+  return true
+}
+
+const rectText = (r: Rect) => `[${r.x}, ${r.y}, ${r.w}, ${r.h}]`
+
+/** ずれの確認で除く範囲（目のまわり・腕のまわり） */
+function excludedRegion(kind: LayerKind, set: ArtSet | undefined, aspect: number): Region | null {
+  if (kind === 'blink') {
+    return set?.eyes === undefined ? null : ellipseRegion(set.eyes, DIFF_EYES_GROW)
+  }
+  if (kind === 'noarms') {
+    if (set?.arms === undefined) return null
+    return anyRegion(set.arms.map((arm) => polygonRegion(arm.poly, DIFF_ARMS_GROW, aspect)))
+  }
+  return null
+}
+
+type MonsterResult = {
+  readonly set: string
+  readonly lines: string[]
+  readonly errors: string[]
+  readonly warnings: string[]
+  readonly aspect: number | null
+  readonly written: string[]
+}
+
+async function processMonster(
+  sharp: Sharp,
+  entry: ManifestMonster,
+  set: ArtSet | undefined,
+  check: boolean,
+): Promise<MonsterResult> {
+  const lines: string[] = []
+  const errors: string[] = []
+  const warnings: string[] = []
+  const written: string[] = []
+  const layers = manifestLayers(entry)
+  const images = await Promise.all(layers.map((layer) => loadRgba(sharp, layer.raw)))
+  const first = images[0]
+  if (first === undefined) return { set: entry.set, lines, errors, warnings, aspect: null, written }
+  for (const [i, image] of images.entries()) {
+    if (image.width !== first.width || image.height !== first.height) {
+      errors.push(
+        `${layers[i]?.raw}: 大きさが ${image.width}×${image.height} です（${entry.base} は ${first.width}×${first.height}）`,
+      )
+    }
+  }
+  if (errors.length > 0) return { set: entry.set, lines, errors, warnings, aspect: null, written }
+
+  const keyed = images.map(keyOut)
+  const bounds = keyed.map(opaqueBounds)
+  let union: Rect | null = null
+  for (const [i, b] of bounds.entries()) {
+    if (b === null) errors.push(`${layers[i]?.raw}: 不透明な部分がありません（背景が青くない？）`)
+    else union = union === null ? b : unionRect(union, b)
+  }
+  if (union === null) return { set: entry.set, lines, errors, warnings, aspect: null, written }
+  const proposal = expandRect(union, CROP_MARGIN, first.width, first.height)
+  lines.push(`crop の案（組の範囲の和＋余白 ${CROP_MARGIN}px）: ${rectText(proposal)}`)
+
+  const crop: Rect | null =
+    entry.crop === undefined
+      ? null
+      : { x: entry.crop[0], y: entry.crop[1], w: entry.crop[2], h: entry.crop[3] }
+  if (crop === null) {
+    const message = `manifest に crop がありません。案 ${rectText(proposal)} を書きます`
+    if (check) warnings.push(message)
+    else errors.push(message)
+    return { set: entry.set, lines, errors, warnings, aspect: null, written }
+  }
+  if (!rectInside(crop, first.width, first.height)) {
+    errors.push(`crop ${rectText(crop)} が元の絵（${first.width}×${first.height}）の外に出ています`)
+    return { set: entry.set, lines, errors, warnings, aspect: null, written }
+  }
+  for (const [i, b] of bounds.entries()) {
+    if (b !== null && !rectContains(crop, b)) {
+      errors.push(
+        `${layers[i]?.raw}: 不透明な範囲 ${rectText(b)} が crop ${rectText(crop)} からはみ出しています（作り直すか、crop を広げて art.json の座標を直す）`,
+      )
+    }
+  }
+
+  const cropped = keyed.map((image) => cropImage(image, crop))
+  const base = cropped[0]
+  if (base !== undefined) {
+    for (const [i, layer] of layers.entries()) {
+      const image = cropped[i]
+      if (layer.kind === 'base' || image === undefined) continue
+      const region = excludedRegion(layer.kind, set, crop.w / crop.h)
+      const diff = diffOutside(base, image, region ?? (() => false))
+      const ratio = diff.total === 0 ? 0 : diff.changed / diff.total
+      const what =
+        region === null
+          ? '全体（座標がまだないので、除く範囲なし）'
+          : layer.kind === 'blink'
+            ? '目のまわりの外'
+            : '腕のまわりの外'
+      const where =
+        diff.bounds === null ? '' : `、違う画素の範囲（切り出した絵の px）${rectText(diff.bounds)}`
+      lines.push(`${layer.raw}: ${what}の差 ${(ratio * 100).toFixed(2)}%${where}`)
+      // やられた顔は顔の形が変わるので、警告にしない（M8 の D4）
+      if (layer.kind !== 'defeated' && region !== null && ratio > DIFF_WARN_RATIO) {
+        warnings.push(
+          `${layer.raw}: 土台とずれています（${(ratio * 100).toFixed(2)}%。目安 ${(DIFF_WARN_RATIO * 100).toFixed(1)}% 以下）。作り直しを頼む目安`,
+        )
+      }
+    }
+  }
+  if (errors.length > 0 || check) {
+    return { set: entry.set, lines, errors, warnings, aspect: null, written }
+  }
+
+  const out = fitSize(crop.w, crop.h, entry.maxSize ?? MONSTER_MAX_SIZE)
+  for (const [i, layer] of layers.entries()) {
+    const image = keyed[i]
+    if (image === undefined) continue
+    const bytes = await sharp(Buffer.from(image.data), {
+      raw: { width: image.width, height: image.height, channels: 4 },
+    })
+      .extract({ left: crop.x, top: crop.y, width: crop.w, height: crop.h })
+      .resize(out.width, out.height, { kernel: 'lanczos3' })
+      .webp({ quality: MONSTER_WEBP_QUALITY, alphaQuality: MONSTER_WEBP_ALPHA_QUALITY, effort: 6 })
+      .toBuffer()
+    const name = layerOutputName(entry.set, layer.kind)
+    const path = join(OUT_DIR, 'monsters', `${name}.webp`)
+    if (writeIfChanged(path, bytes)) written.push(`monsters/${name}.webp`)
+    lines.push(`→ monsters/${name}.webp ${out.width}×${out.height} ${bytes.length} バイト`)
+  }
+  return {
+    set: entry.set,
+    lines,
+    errors,
+    warnings,
+    aspect: Math.round((out.width / out.height) * 10000) / 10000,
+    written,
+  }
+}
+
+async function main(): Promise<void> {
+  const args = process.argv.slice(2)
+  const check = args.includes('--check')
+  const names = args.filter((arg) => !arg.startsWith('--'))
+  const pick = (name: string) => names.length === 0 || names.includes(name)
+
+  const manifestRead = readJsonFile(MANIFEST, 'content/art/manifest.json')
+  if (!manifestRead.ok) throw new Error(manifestRead.error)
+  const manifest = ManifestSchema.parse(manifestRead.value)
+  const manifestErrors = checkManifest(manifest)
+  if (manifestErrors.length > 0) throw new Error(manifestErrors.join('\n'))
+  const catalogRead = readJsonFile(CATALOG, 'src/data/art.json')
+  if (!catalogRead.ok) throw new Error(catalogRead.error)
+  const catalog = ArtCatalogSchema.parse(catalogRead.value)
+
+  const sharp: Sharp = (await import('sharp')).default
+  const errors: string[] = []
+  const warnings: string[] = []
+  const written: string[] = []
+  const monsters = { ...catalog.monsters }
+
+  for (const entry of manifest.monsters.filter((m) => pick(m.set))) {
+    const result = await processMonster(sharp, entry, catalog.monsters[entry.set], check)
+    console.log(`■ ${entry.set}`)
+    for (const line of result.lines) console.log(`  ${line}`)
+    errors.push(...result.errors.map((e) => `${entry.set}: ${e}`))
+    warnings.push(...result.warnings.map((w) => `${entry.set}: ${w}`))
+    written.push(...result.written)
+    if (result.aspect !== null) {
+      const { aspect: _old, ...rest } = monsters[entry.set] ?? { aspect: result.aspect }
+      monsters[entry.set] = { aspect: result.aspect, ...rest }
+    }
+  }
+
+  for (const entry of manifest.backdrops.filter((b) => pick(b.name))) {
+    const meta = await sharp(join(RAW_DIR, entry.raw)).metadata()
+    const out = fitSize(meta.width, meta.height, entry.maxSize ?? BACKDROP_MAX_SIZE)
+    console.log(`■ ${entry.name}（背景）`)
+    if (check) {
+      console.log(`  ${entry.raw}: ${meta.width}×${meta.height} → ${out.width}×${out.height}`)
+      continue
+    }
+    const bytes = await sharp(join(RAW_DIR, entry.raw))
+      .resize(out.width, out.height, { kernel: 'lanczos3' })
+      .webp({ quality: BACKDROP_WEBP_QUALITY, effort: 6 })
+      .toBuffer()
+    const path = join(OUT_DIR, 'backdrops', `${entry.name}.webp`)
+    if (writeIfChanged(path, bytes)) written.push(`backdrops/${entry.name}.webp`)
+    console.log(
+      `  → backdrops/${entry.name}.webp ${out.width}×${out.height} ${bytes.length} バイト`,
+    )
+  }
+
+  if (!check) {
+    const next = formatCatalogJson({ ...catalog, monsters })
+    if (next !== readFileSync(CATALOG, 'utf8')) writeFileSync(CATALOG, next)
+  }
+
+  for (const w of warnings) console.warn(`警告: ${w}`)
+  for (const e of errors) console.error(`エラー: ${e}`)
+  console.log(
+    check
+      ? `確かめただけ（書き出していない）。エラー ${errors.length} 件、警告 ${warnings.length} 件`
+      : `書き出し ${written.length} 件（中身が同じものは書かない）。エラー ${errors.length} 件、警告 ${warnings.length} 件`,
+  )
+  if (errors.length > 0) process.exitCode = 1
+}
+
+if (isDirectRun(import.meta.url)) {
+  await main()
+}

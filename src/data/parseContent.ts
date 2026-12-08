@@ -16,7 +16,10 @@ import { findBareKanji, parseFurigana } from './furigana.ts'
 import {
   type Area,
   AreasFileSchema,
+  type ArtCatalog,
+  ArtCatalogSchema,
   type Content,
+  EMPTY_ART_CATALOG,
   type Monster,
   MonstersFileSchema,
   type Question,
@@ -37,6 +40,8 @@ export type RawContent = {
   readonly monsters: unknown
   readonly areas: unknown
   readonly retiredIds: unknown
+  /** 絵の表示のデータ（art.json）。なければ空（絵文字だけで遊ぶ） */
+  readonly art?: unknown
 }
 
 export type GenreCoverage = { readonly genre: HandmadeGenreId; readonly counts: StarCounts }
@@ -235,17 +240,75 @@ export function parseContent(
     checkAreas(areas, monsterById, balance, { error, warning })
   }
 
+  // ── 絵の表示のデータ（art.json。M8 の D3） ──
+  const artParsed =
+    raw.art === undefined
+      ? { success: true as const, data: EMPTY_ART_CATALOG }
+      : ArtCatalogSchema.safeParse(raw.art)
+  const art = artParsed.success ? artParsed.data : EMPTY_ART_CATALOG
+  if (!artParsed.success) schemaErrors('art.json', artParsed.error)
+  checkArt(monsters, areas, art, { error, warning })
+
   // ── 準備状況 ──
   const readiness = computeReadiness(areas, monsterById, questions, balance)
 
   const hasError = issues.some((issue) => issue.level === 'error')
-  const content: Content | null = hasError ? null : { questions, monsters, areas, retiredIds }
+  const content: Content | null = hasError ? null : { questions, monsters, areas, retiredIds, art }
   return { content, issues, coverage: countCoverage(questions), readiness }
 }
 
 type Report = {
   readonly error: (where: string, message: string) => void
   readonly warning: (where: string, message: string) => void
+}
+
+/** モンスター・エリアから art.json への参照（M8 の D3） */
+function checkArt(
+  monsters: readonly Monster[],
+  areas: readonly Area[],
+  art: ArtCatalog,
+  { error, warning }: Report,
+): void {
+  const usedSets = new Set<string>()
+  for (const m of monsters) {
+    const image = m.art.image
+    if (image === undefined) continue
+    usedSets.add(image)
+    if (art.monsters[image] === undefined) {
+      error(`monsters.json ${m.id} art.image`, `絵の組 ${image} が art.json にありません`)
+    }
+  }
+  const usedBackdrops = new Set<string>()
+  for (const area of areas) {
+    const where = `areas.json ${area.id} art`
+    const refs: [string, 'battle' | 'field'][] = [
+      ...(area.art?.battle !== undefined
+        ? [[area.art.battle, 'battle'] as [string, 'battle']]
+        : []),
+      ...(area.art?.boss !== undefined ? [[area.art.boss, 'battle'] as [string, 'battle']] : []),
+      ...(area.art?.field ?? []).map((name): [string, 'field'] => [name, 'field']),
+    ]
+    for (const [name, kind] of refs) {
+      usedBackdrops.add(name)
+      const backdrop = art.backdrops[name]
+      if (backdrop === undefined) {
+        error(where, `背景 ${name} が art.json にありません`)
+      } else if (backdrop.kind !== kind) {
+        error(
+          where,
+          `背景 ${name} は ${backdrop.kind} の背景です（ここには ${kind} の背景を書きます）`,
+        )
+      }
+    }
+  }
+  for (const name of Object.keys(art.monsters)) {
+    if (!usedSets.has(name))
+      warning(`art.json monsters.${name}`, 'どのモンスターも使っていない絵の組です')
+  }
+  for (const name of Object.keys(art.backdrops)) {
+    if (!usedBackdrops.has(name))
+      warning(`art.json backdrops.${name}`, 'どのエリアも使っていない背景です')
+  }
 }
 
 /** エリアとモンスターの参照の整合性と、弱点の割り当てルール（design.md 4.9・7.1・9.2） */

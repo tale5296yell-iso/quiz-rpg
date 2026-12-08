@@ -5,7 +5,9 @@
 // （撤退は設定から確かめつき。M4 の D9）。見た目は M10 で作り直す。
 // ボスに勝ったら、エリアクリアの結果（記録・しんきろく・図鑑の1行）と［つぎへ］。
 
+import { toPlainText } from '../../data/furigana.ts'
 import type { Save } from '../../data/saveSchema.ts'
+import type { ArtCatalog } from '../../data/schema.ts'
 import type { GameContext } from '../../game/context.ts'
 import type { ActionBody } from '../../game/run.ts'
 import { playerStatus } from '../../game/save.ts'
@@ -15,6 +17,7 @@ import { say } from '../../text/entry.ts'
 import { GENRE_TEXT, SPELL_TEXT } from '../../text/names.ts'
 import { COMMON, OUTCOME } from '../../text/screens.ts'
 import { Button } from '../components/Button.tsx'
+import { MonsterArt } from '../components/MonsterArt.tsx'
 import { LearnedSpells, OutcomeList } from '../components/OutcomeList.tsx'
 import { Ruby } from '../components/Ruby.tsx'
 import { nextIsBoss, type OutcomeView, outcomeView } from '../view/outcomeView.ts'
@@ -60,16 +63,22 @@ function Progress({ save, ctx }: { readonly save: Save; readonly ctx: GameContex
 
 function MonsterNote({
   view,
+  catalog,
   mode,
 }: {
   readonly view: OutcomeView
+  readonly catalog: ArtCatalog
   readonly mode: Save['profile']['display']
 }) {
   return (
     <section className="panel flex gap-3 rounded-2xl p-3 text-sm">
-      <span className="text-3xl" aria-hidden="true">
-        {view.monster.art.emoji}
-      </span>
+      <MonsterArt
+        art={view.monster.art}
+        catalog={catalog}
+        label={toPlainText(view.monster.name)}
+        className="h-14 w-14 shrink-0"
+        emojiClassName="text-3xl"
+      />
       <div className="flex flex-col gap-1">
         <span className="text-ui font-bold">
           {view.weakness === null ? (
@@ -144,7 +153,7 @@ export function VictoryScreen({ save, ctx, dispatch, guard }: PlayProps) {
             mode={mode}
           />
         </p>
-        <MonsterNote view={view} mode={mode} />
+        <MonsterNote view={view} catalog={ctx.content.art} mode={mode} />
         <Button onClick={guard(() => sendGame(dispatch, save, [{ type: 'next' }]))}>
           <Ruby text={say(COMMON.next)} mode={mode} />
         </Button>

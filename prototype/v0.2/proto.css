@@ -114,6 +114,9 @@ ruby rt { font-size: .5em; letter-spacing: 0; font-weight: 700; }
 /* 背景を 画像にした とき */
 .scene .bgimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .scene.painted .grain { display: none; }
+.scene .bgtint { display: none; position: absolute; inset: 0; pointer-events: none; }
+.scene.dusk .bgimg { filter: brightness(.62) saturate(.7) contrast(1.05); }
+.scene.dusk .bgtint { display: block; background: radial-gradient(ellipse 70% 55% at 50% 62%, #ff6a3a40, transparent 70%), linear-gradient(180deg, #2a1a4ad0 0%, #3a1a3a90 45%, #1a0a1a60 100%); mix-blend-mode: multiply; }
 .mon.appear { animation: appear .6s cubic-bezier(.3, 1.6, .5, 1) both; }
 @keyframes appear { from { transform: translateX(-50%) translateY(30px) scale(.6); opacity: 0; } }
 .mon.hit :is(svg, img) { animation: hit .45s; }
@@ -518,6 +521,12 @@ ruby rt { font-size: .5em; letter-spacing: 0; font-weight: 700; }
 .bush.rustle { transform-box: fill-box; transform-origin: 50% 100%; animation: rustle .12s linear 5; }
 @keyframes bushwiggle { 0%, 80%, 100% { transform: none; } 85% { transform: rotate(-3deg); } 90% { transform: rotate(3deg); } 95% { transform: rotate(-2deg); } }
 @keyframes rustle { 25% { transform: rotate(-6deg) translateX(-2px); } 75% { transform: rotate(6deg) translateX(2px); } }
+.peek { opacity: 0; transition: opacity .4s; }
+.fpv:not(.in) .peek { opacity: 1; }
+.peek .leafp { opacity: 0; }
+.rustle .leafp, .peek.rustle .leafp { animation: leafp .7s ease-out forwards; }
+@keyframes leafp { 0% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translate(var(--lx), var(--ly)) rotate(var(--lr)); } }
+.signtxt { paint-order: stroke; stroke: #d9a86a; stroke-width: 1; }
 .eyes { animation: blinkeye 3.2s infinite; transform-box: fill-box; transform-origin: center; }
 @keyframes blinkeye { 0%, 92%, 100% { transform: none; } 95% { transform: scaleY(.1); } }
 @keyframes bang { from { transform: scale(0); } }

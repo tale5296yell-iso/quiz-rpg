@@ -278,3 +278,47 @@ export function drawScene(svg, k, opt = {}) {
   out.vp = { x: R(1).x, y: HZ }
   return out
 }
+
+/* ---------- 画像生成の景色（試し）。区間ごとの絵が そろうまでは 同じ絵を 時間帯の色で 変える ---------- */
+export const PAINTED = { img: 'assets/field-forest-1.jpg', w: 788, h: 1400, vp: { x: 392, y: 700 }, sign: { x: 221, y: 771, w: 82 }, peek: { x: 556, y: 732 } }
+
+/** 画像の景色を描く。返り値は drawScene と同じ形（座標は 画像の座標） */
+export function drawPainted(svg, k, opt = {}) {
+  const P = PAINTED, sc = SCENES[k], p = opt.prefix ?? 'a'
+  const night = sc.kind === 'dark' || sc.kind === 'boss'
+  svg.setAttribute('viewBox', `0 0 ${P.w} ${P.h}`)
+  svg.setAttribute('preserveAspectRatio', 'xMidYMid slice')
+  svg.innerHTML = `<defs><filter id="${p}blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
+    <radialGradient id="${p}red"><stop offset="0" stop-color="#ff4a2a" stop-opacity=".75"/><stop offset="1" stop-color="#ff4a2a" stop-opacity="0"/></radialGradient></defs>`
+  E(svg, 'image', { href: P.img, width: P.w, height: P.h })
+  const out = { vp: P.vp }
+  if (k === 0) {
+    // 看板の 文字（絵の 看板は 白紙で 作ってもらった）
+    E(svg, 'text', { x: P.sign.x, y: P.sign.y + 8, 'text-anchor': 'middle', 'font-size': 23, 'font-weight': 900, fill: '#4a2a10', textLength: P.sign.w, lengthAdjust: 'spacingAndGlyphs', class: 'signtxt' }).textContent = 'はじまりの森'
+  }
+  if (night) {
+    // 夜：むらさきを かけて 暗くし、奥に 霧
+    E(svg, 'rect', { width: P.w, height: P.h, fill: '#2a2050', style: 'mix-blend-mode:multiply', opacity: '.82' })
+    E(svg, 'rect', { width: P.w, height: P.h, fill: '#0a0614', opacity: '.25' })
+    E(svg, 'ellipse', { cx: P.vp.x, cy: P.vp.y + 10, rx: 240, ry: 50, fill: '#9a8ac0', opacity: '.22', filter: `url(#${p}blur)` })
+  }
+  if (sc.kind === 'boss') {
+    // 奥の すみか：赤い 光と 目
+    E(svg, 'circle', { cx: P.vp.x, cy: P.vp.y - 30, r: 120, fill: `url(#${p}red)`, class: 'pulse' })
+    const g = E(svg, 'g', { class: 'eyes' })
+    for (const dx of [-14, 14]) E(g, 'ellipse', { cx: P.vp.x + dx, cy: P.vp.y - 34, rx: 7, ry: 4.5, fill: '#ff3a2a' })
+    out.lair = { x: P.vp.x, y: P.vp.y - 34 }
+  }
+  if (opt.bush) {
+    // しげみの すき間から 目が のぞく
+    const q = P.peek, g = E(svg, 'g', { class: 'peek', transform: `translate(${q.x} ${q.y})` })
+    E(g, 'ellipse', { cx: 0, cy: 0, rx: 46, ry: 25, fill: night ? '#020204' : '#0c2412', opacity: '.88', filter: `url(#${p}blur)` })
+    for (const dx of [-16, 16]) {
+      E(g, 'ellipse', { cx: dx, cy: 0, rx: 11, ry: 8, fill: '#fff6a0', class: 'eyes' })
+      E(g, 'circle', { cx: dx + 2, cy: -0.5, r: 4, fill: '#2a1a00' })
+    }
+    for (let j = 0; j < 6; j++) E(g, 'ellipse', { class: 'leafp', cx: 0, cy: 0, rx: 6, ry: 3, fill: pick(['#5aa04a', '#8cc86a', '#3e8a3c']), style: `--lx:${Math.round(rr(-60, 60))}px;--ly:${Math.round(rr(-70, -20))}px;--lr:${Math.round(rr(-180, 180))}deg` })
+    out.bush = { x: q.x, y: q.y - 10 }
+  }
+  return out
+}

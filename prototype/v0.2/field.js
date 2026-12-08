@@ -2,7 +2,7 @@
 import { decorateWindows, f1, rr } from './art.js'
 import { ICON, openSettings, SPELL_ICON, typer } from './battle.js'
 import { FIELD_LINES, ruby, SPELLS } from './data.js'
-import { drawScene, VH, VW } from './fpv.js'
+import { drawPainted, drawScene, VH, VW } from './fpv.js'
 import { showStatus } from './map.js'
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
@@ -10,6 +10,7 @@ const RM = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 const pick2 = (a) => a[Math.floor(Math.random() * a.length)]
 
 /** いまの景色の番号：くさむらで であう景色は 1〜4、ボスの手前は 5 */
+const USE_PAINTED = true
 const sceneFor = (at, encounter) => (encounter ? at + 1 : at >= 4 ? 5 : at)
 
 export function showField(app, game, opts = {}) {
@@ -53,20 +54,25 @@ export function showField(app, game, opts = {}) {
     d.innerHTML = `<svg viewBox="0 0 ${VW} ${VH}" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>`
     view.appendChild(d)
     flip = !flip
-    d.info = drawScene(d.firstChild, k, { prefix: flip ? 'fa' : 'fb', bush })
+    // 画像の景色（試し）。SVG の景色は drawScene に のこしてある
+    d.info = (USE_PAINTED ? drawPainted : drawScene)(d.firstChild, k, { prefix: flip ? 'fa' : 'fb', bush })
     return d
   }
-  /** 景色の座標 → 画面の座標 */
-  const toScreen = (p) => {
-    const vw = view.clientWidth, vh = view.clientHeight, sc = Math.max(vw / VW, vh / VH)
-    return [(vw - VW * sc) / 2 + p.x * sc, p.y * sc]
+  /** 景色の座標 → 画面の座標（その景色の svg の 変換を つかう。動かす前に よぶ） */
+  const toScreen = (p, el = layer) => {
+    const svg = el.firstChild, m = svg.getScreenCTM(), vr = view.getBoundingClientRect()
+    const pt = svg.createSVGPoint()
+    pt.x = p.x
+    pt.y = p.y
+    const q = pt.matrixTransform(m)
+    return [q.x - vr.left, q.y - vr.top]
   }
   const zoomed = (p, o, z) => [o[0] + (p[0] - o[0]) * z, o[1] + (p[1] - o[1]) * z]
   let layer = mkLayer(sceneFor(run.at, false), false)
 
   async function walkTo(k, bush) {
     const old = layer, nl = mkLayer(k, bush)
-    const [vx, vy] = toScreen(nl.info.vp)
+    const [vx, vy] = toScreen(nl.info.vp, nl)
     for (const l of [old, nl]) l.style.transformOrigin = `${f1(vx)}px ${f1(vy)}px`
     layer = nl
     if (RM()) {
@@ -139,7 +145,7 @@ export function showField(app, game, opts = {}) {
     await walkTo(sceneFor(run.at, true), true)
     // くさむらが ゆれる → 近づく → 「！」
     const bush = layer.info.bush
-    layer.querySelector('.bush')?.classList.add('rustle')
+    layer.querySelector('.bush, .peek')?.classList.add('rustle')
     await say('くさむらが ゆれている…')
     await sleep(RM() ? 200 : 300)
     const o = toScreen(bush)

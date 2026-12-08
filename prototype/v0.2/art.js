@@ -493,7 +493,11 @@ function decorateKumagon(root) {
 }
 
 /** 戦闘の背景（画像生成の試し）。y は 画像の たての 見せる位置（%） */
-export const BACKDROP = { forest: { img: 'assets/bg-battle-forest.jpg', y: 40 } }
+export const BACKDROP = {
+  forest: { img: 'assets/bg-battle-forest.jpg', y: 40 },
+  // ボス戦：同じ絵を 夕やみの 色に する（ボス用の背景が できるまでの 代わり）
+  forestBoss: { img: 'assets/bg-battle-forest.jpg', y: 40, tint: 'dusk' },
+}
 
 export const MONSTER_ART = {
   // 画像生成で作った絵（試し）。svg の代わりに img を使う
@@ -501,7 +505,8 @@ export const MONSTER_ART = {
   kinokon: { img: 'assets/kinokon.png', blink: 'assets/kinokon-blink.png', eyes: [55.6, 47.2, 22, 12], w: 594, h: 720 },
   kinokonSvg: { svg: KINOKON, decorate: decorateKinokon, w: 200, h: 200 },
   mokomoko: { svg: MOKOMOKO, decorate: decorateMokomoko, w: 200, h: 200 },
-  kumagon: { svg: KUMAGON, decorate: decorateKumagon, w: 250, h: 240 },
+  kumagon: { img: 'assets/kumagon.png', w: 753, h: 800 },
+  kumagonSvg: { svg: KUMAGON, decorate: decorateKumagon, w: 250, h: 240 },
 }
 
 /* ---------- ジャンルのアイコン（24×24、線の絵） ---------- */

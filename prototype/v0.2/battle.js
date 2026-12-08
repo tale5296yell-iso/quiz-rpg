@@ -69,7 +69,7 @@ export function startBattle(app, game, opts = {}) {
   <div class="battle">
     <div class="scene">
       <svg class="stage" viewBox="0 0 375 345" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
-      <img class="bgimg" alt="" hidden>
+      <img class="bgimg" alt="" hidden><div class="bgtint"></div>
       <svg class="grain" viewBox="0 0 375 345" preserveAspectRatio="none" aria-hidden="true"><rect width="375" height="345" filter="url(#fGrain)"/></svg>
       <button class="gear" aria-label="せってい"><span>${ICON.gear}</span></button>
       <div class="prog" aria-label="すすみぐあい"></div>
@@ -182,9 +182,10 @@ export function startBattle(app, game, opts = {}) {
     b.enemy = { id, ...m, maxHp: m.hp }
     b.weakKnown = !!game.zukan[id]
     root.classList.toggle('boss', !!m.boss)
-    const bd = m.boss ? null : BACKDROP.forest, bgimg = $('.bgimg')
+    const bd = m.boss ? BACKDROP.forestBoss : BACKDROP.forest, bgimg = $('.bgimg')
     bgimg.hidden = !bd
     scene.classList.toggle('painted', !!bd)
+    scene.classList.toggle('dusk', bd?.tint === 'dusk')
     if (bd) {
       bgimg.src = bd.img
       bgimg.style.objectPosition = `50% ${bd.y}%`

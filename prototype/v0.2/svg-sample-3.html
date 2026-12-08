@@ -241,45 +241,37 @@
       <radialGradient id="b-iris" cx=".45" cy=".4" r=".6"><stop offset="0" stop-color="#fff2a0"/><stop offset=".5" stop-color="#ffa21c"/><stop offset="1" stop-color="#a8360a"/></radialGradient>
       <linearGradient id="b-crown" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6c0"/><stop offset=".4" stop-color="#f2c75c"/><stop offset=".75" stop-color="#a86e12"/><stop offset="1" stop-color="#e8b84a"/></linearGradient>
       <radialGradient id="b-nose" cx=".4" cy=".3" r=".7"><stop offset="0" stop-color="#6a4434"/><stop offset="1" stop-color="#1a0e08"/></radialGradient>
-      <clipPath id="b-headclip"><path d="M52 112 C44 66 78 36 120 36 C162 36 196 66 188 112 L196 120 L186 126 L192 136 L180 140 C170 162 146 172 120 172 C94 172 70 162 60 140 L48 136 L54 126 L44 120Z"/></clipPath>
-      <clipPath id="b-bodyclip"><path d="M30 220 C24 170 62 140 120 140 C178 140 216 170 210 220Z"/></clipPath>
+      <clipPath id="b-headclip"><path id="b-headclip-p"/></clipPath>
+      <clipPath id="b-bodyclip"><path id="b-bodyclip-p"/></clipPath>
       <filter id="b-b3" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
       <filter id="b-b6" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="6"/></filter>
-      <filter id="b-furry" x="-8%" y="-8%" width="116%" height="116%">
-        <feTurbulence type="fractalNoise" baseFrequency=".22" numOctaves="2" seed="4" result="t"/>
-        <feDisplacementMap in="SourceGraphic" in2="t" scale="6" xChannelSelector="R" yChannelSelector="G" result="d"/>
-        <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="11" result="t2"/>
-        <feColorMatrix in="t2" type="matrix" values=".33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 0 1" result="g"/>
-        <feComposite in="d" in2="g" operator="arithmetic" k1="0" k2="1" k3=".07" k4="-.035" result="m"/>
-        <feComposite in="m" in2="d" operator="in"/>
-      </filter>
     </defs>
     <ellipse cx="120" cy="140" rx="125" ry="105" fill="url(#n-red)" opacity=".9"/>
     <g id="b-flames"></g>
     <ellipse cx="120" cy="216" rx="100" ry="10" fill="#020604" opacity=".65" filter="url(#b-b3)"/>
     <g class="breathe">
-      <g filter="url(#b-furry)">
-        <path d="M30 222 C24 170 62 140 120 140 C178 140 216 170 210 222Z" fill="url(#b-fur)"/>
+      <g>
+        <path id="b-body" fill="url(#b-fur)"/>
         <g clip-path="url(#b-bodyclip)">
-          <g id="b-bodyfur"></g>
-          <path d="M80 222 C78 186 98 168 120 168 C142 168 162 186 160 222Z" fill="url(#b-belly)"/>
-          <g id="b-bellyfur"></g>
+          <g id="b-bodyclumps"></g>
+          <path id="b-bellyp" fill="url(#b-belly)"/>
+          <g id="b-bellyclumps"></g>
           <ellipse cx="192" cy="200" rx="30" ry="50" fill="#2a0e06" opacity=".5" filter="url(#b-b6)"/>
           <path d="M42 205 C40 178 56 160 78 150" fill="none" stroke="#a9ccff" stroke-width="5" opacity=".45" filter="url(#b-b3)"/>
           <path d="M206 210 C204 190 196 176 184 168" fill="none" stroke="#ff4a2a" stroke-width="6" opacity=".55" filter="url(#b-b3)"/>
         </g>
-        <path d="M30 222 C24 170 62 140 120 140 C178 140 216 170 210 222" fill="none" stroke="#3a1c0e" stroke-width="3.6"/>
+        <path id="b-bodyline" fill="none" stroke="#3a1c0e" stroke-width="3.4" stroke-linejoin="round"/>
         <circle cx="70" cy="50" r="24" fill="url(#b-fur)" stroke="#24120a" stroke-width="4"/><circle cx="170" cy="50" r="24" fill="url(#b-fur)" stroke="#24120a" stroke-width="4"/>
         <circle cx="70" cy="52" r="12" fill="url(#b-ear)"/><circle cx="170" cy="52" r="12" fill="url(#b-ear)"/>
-        <path d="M52 112 C44 66 78 36 120 36 C162 36 196 66 188 112 L196 120 L186 126 L192 136 L180 140 C170 162 146 172 120 172 C94 172 70 162 60 140 L48 136 L54 126 L44 120Z" fill="url(#b-fur)"/>
+        <path id="b-head" fill="url(#b-fur)"/>
         <g clip-path="url(#b-headclip)">
-          <g id="b-headfur"></g>
+          <g id="b-headclumps"></g>
           <ellipse cx="120" cy="180" rx="80" ry="28" fill="#2a0e06" opacity=".55" filter="url(#b-b6)"/>
           <ellipse cx="92" cy="58" rx="30" ry="12" transform="rotate(-18 92 58)" fill="#ffd9a8" opacity=".4" filter="url(#b-b3)"/>
           <path d="M58 104 C54 76 70 54 92 44" fill="none" stroke="#a9ccff" stroke-width="5" opacity=".5" filter="url(#b-b3)"/>
           <path d="M186 116 C190 130 184 146 172 156" fill="none" stroke="#ff4a2a" stroke-width="5" opacity=".5" filter="url(#b-b3)"/>
         </g>
-        <path d="M52 112 C44 66 78 36 120 36 C162 36 196 66 188 112 L196 120 L186 126 L192 136 L180 140 C170 162 146 172 120 172 C94 172 70 162 60 140 L48 136 L54 126 L44 120Z" fill="none" stroke="#3a1c0e" stroke-width="3.6" stroke-linejoin="round"/>
+        <path id="b-headline" fill="none" stroke="#3a1c0e" stroke-width="3.4" stroke-linejoin="round"/>
       </g>
       <ellipse cx="120" cy="136" rx="36" ry="27" fill="url(#b-belly)" stroke="#24120a" stroke-width="3.5"/>
       <ellipse cx="110" cy="128" rx="14" ry="7" fill="#fff8ea" opacity=".5" filter="url(#b-b3)"/>
@@ -303,10 +295,9 @@
         <ellipse class="steam" cx="110" cy="132" rx="6" ry="4" style="--dx:-14px"/>
         <ellipse class="steam" cx="130" cy="132" rx="6" ry="4" style="--dx:14px;animation-delay:-1.2s"/>
       </g>
-      <g filter="url(#b-furry)">
-        <ellipse cx="52" cy="188" rx="28" ry="24" fill="url(#b-fur)" stroke="#24120a" stroke-width="4"/>
-        <ellipse cx="188" cy="188" rx="28" ry="24" fill="url(#b-fur)" stroke="#24120a" stroke-width="4"/>
-      </g>
+      <path id="b-pawL" fill="url(#b-fur)" stroke="#3a1c0e" stroke-width="3.4" stroke-linejoin="round"/>
+      <path id="b-pawR" fill="url(#b-fur)" stroke="#3a1c0e" stroke-width="3.4" stroke-linejoin="round"/>
+      <g id="b-pawclumps"></g>
       <ellipse cx="44" cy="180" rx="9" ry="4" fill="#ffd9a8" opacity=".35"/><ellipse cx="180" cy="180" rx="9" ry="4" fill="#ffd9a8" opacity=".35"/>
       <g fill="#f4ecdc" stroke="#24120a" stroke-width="2" stroke-linejoin="round">
         <path d="M34 174 l-6 -12 l11 7z"/><path d="M47 167 l-2 -13 l9 10z"/><path d="M61 168 l3 -12 l4 13z"/>
@@ -333,7 +324,7 @@
 <div class="note">
   <h2>見本 2 から足したこと</h2>
   ・<b>コードで描く</b>：葉の茂み、樹皮、苔、シダ、草、星、毛並み、キノコのひだと筋を、決まった乱数でプログラムが数百本描く（毎回同じ絵になる）<br>
-  ・<b>質感</b>：紙のような粒子を全体に。クマゴンは輪郭をノイズで揺らして毛のぼさぼさを出す<br>
+  ・<b>質感</b>：紙のような粒子を全体に。クマゴンの毛は描き込まずに示す（輪郭のふさと、光と影の大きな房だけ）<br>
   ・<b>光</b>：木漏れ日の筋、空気の霞、月明かりの縁の光、オーラの赤い照り返し、ボスの目の光、鼻息<br>
   ・<b>UI</b>：唐草の金の角飾りと宝石、窓の上の紋章、目盛りのあるバーと先端の光、炎が流れるゲージ、満タンで雷が走る、ボス戦は窓が赤く染まる
 </div>
@@ -499,22 +490,45 @@
   /* ================= クマゴンの毛並みと炎 ================= */
   {
     R = RNG(13)
-    const fur = (id, cx, cy, rx, ry, n, cols, down = 0) => {
-      const g = document.getElementById(id)
+    // 毛は「描き込まず、示す」：輪郭のふさ（房の先は下へ流れる）＋ 光と影の大きな房を数個だけ
+    const tufted = (cx, cy, rx, ry, a0, a1, n, tlen, sideBoost = 1) => {
+      const P = (a, k = 0) => [cx + Math.cos(a) * (rx + k), cy + Math.sin(a) * (ry + k)]
+      const da = (a1 - a0) / n
+      let [x, y] = P(a0), d = `M${f1(x)} ${f1(y)}`
       for (let i = 0; i < n; i++) {
-        let x, y; do { x = rr(-1, 1); y = rr(-1, 1) } while (x * x + y * y > 1)
-        // 毛は「つむじ（上の1点）」から外向き・下向きに流れる。濃い筋と、その左上に明るい筋を重ねて房の立体感を出す
-        const px = cx + x * rx, py = cy + y * ry, a = Math.atan2(py - (cy - ry * 0.9 - down * 60), px - cx) + rr(-0.3, 0.3), L = rr(5, 10)
-        const ex = px + Math.cos(a) * L, ey = py + Math.sin(a) * L, mx = px + Math.cos(a + 0.35) * L * 0.5, my = py + Math.sin(a + 0.35) * L * 0.5
-        const lit = x + y < -0.2, w = rr(1.2, 2.2)
-        E(g, 'path', { d: `M${f1(px)} ${f1(py)} Q${f1(mx)} ${f1(my)} ${f1(ex)} ${f1(ey)}`, stroke: pick(cols.dark), 'stroke-width': f1(w), 'stroke-linecap': 'round', fill: 'none', opacity: '.55' })
-        if (R() < (lit ? 0.8 : 0.35)) E(g, 'path', { d: `M${f1(px - 1)} ${f1(py - 1)} Q${f1(mx - 1)} ${f1(my - 1)} ${f1(ex - 1)} ${f1(ey - 1.2)}`, stroke: pick(cols.lit), 'stroke-width': f1(w * 0.6), 'stroke-linecap': 'round', fill: 'none', opacity: lit ? '.7' : '.35' })
+        const a = a0 + da * i, t = tlen * rr(0.7, 1.25) * (0.55 + 0.45 * Math.abs(Math.cos(a)) * sideBoost)
+        const [c1x, c1y] = P(a + da * 0.25, t * 0.85), [tx, ty] = P(a + da * 0.7, t), [c2x, c2y] = P(a + da * 0.85, t * 0.15), [bx, by] = P(a + da)
+        const fy = t * 0.35 // 房の先を少し下へ（重力）
+        d += ` Q${f1(c1x)} ${f1(c1y + fy * 0.5)} ${f1(tx)} ${f1(ty + fy)} Q${f1(c2x)} ${f1(c2y)} ${f1(bx)} ${f1(by)}`
       }
+      return d
     }
-    const furCols = { lit: ['#e6a970', '#f0bf86', '#d39a62'], dark: ['#6a3418', '#7a4024', '#56280f'] }
-    fur('b-headfur', 120, 104, 74, 70, 300, furCols)
-    fur('b-bodyfur', 120, 190, 100, 55, 260, furCols, 0.8)
-    fur('b-bellyfur', 120, 200, 42, 36, 90, { lit: ['#fff4e0', '#ffe6c4'], dark: ['#d9a874', '#c48e5a'] }, 0.8)
+    const set = (id, d) => document.getElementById(id).setAttribute('d', d)
+    const head = tufted(120, 104, 70, 64, -Math.PI / 2, Math.PI * 1.5, 30, 9, 1.4) + 'Z'
+    set('b-head', head); set('b-headline', head); set('b-headclip-p', head)
+    const body = tufted(120, 230, 94, 88, Math.PI, Math.PI * 2, 18, 9) + ` L214 240 L26 240Z`
+    set('b-body', body); set('b-bodyclip-p', body); set('b-bodyline', body)
+    set('b-bellyp', tufted(120, 228, 44, 58, Math.PI, Math.PI * 2, 9, 7) + ' L164 240 L76 240Z')
+    set('b-pawL', tufted(52, 190, 27, 23, -Math.PI / 2, Math.PI * 1.5, 14, 5) + 'Z')
+    set('b-pawR', tufted(188, 190, 27, 23, -Math.PI / 2, Math.PI * 1.5, 14, 5) + 'Z')
+    // 房：+x 方向に伸びる葉の形。中に小さく明るい房を重ねる
+    const clump = (id, x, y, len, w, deg, fill, op, inner) => {
+      const g = document.getElementById(id)
+      const sh = (L, W) => `M0 ${f1(-W)} Q${f1(L * 0.55)} ${f1(-W * 0.9)} ${f1(L)} 0 Q${f1(L * 0.5)} ${f1(W * 0.7)} 0 ${f1(W)} Q${f1(-W * 0.6)} 0 0 ${f1(-W)}Z`
+      E(g, 'path', { d: sh(len, w), fill, opacity: op, transform: `translate(${x} ${y}) rotate(${deg})` })
+      if (inner) E(g, 'path', { d: sh(len * 0.55, w * 0.45), fill: inner, opacity: '.6', transform: `translate(${x + 1} ${y - 1}) rotate(${deg})` })
+    }
+    const LIT = '#e0a066', LIT2 = '#f6cf9a', SH = '#4e220e'
+    // 頭：おでこの前髪、光の側（左上）、影の側（右）、ほお
+    ;[[106, 50, 90], [120, 47, 92], [134, 50, 88]].forEach(([x, y, d]) => clump('b-headclumps', x, y, 18, 6, d, LIT, '.55', LIT2))
+    ;[[74, 70, 122], [64, 90, 112], [90, 60, 106]].forEach(([x, y, d]) => clump('b-headclumps', x, y, 20, 6.5, d, LIT, '.5', LIT2))
+    ;[[166, 70, 62], [176, 92, 72], [178, 118, 84]].forEach(([x, y, d]) => clump('b-headclumps', x, y, 20, 6.5, d, SH, '.35'))
+    ;[[60, 126, 140], [180, 128, 42]].forEach(([x, y, d]) => clump('b-headclumps', x, y, 16, 6, d, SH, '.3'))
+    // 体：肩の光と影、胸のふさ
+    ;[[60, 166, 122], [82, 154, 104], [44, 196, 112]].forEach(([x, y, d]) => clump('b-bodyclumps', x, y, 22, 7, d, LIT, '.45', LIT2))
+    ;[[160, 154, 78], [180, 168, 62], [198, 196, 72]].forEach(([x, y, d]) => clump('b-bodyclumps', x, y, 22, 7, d, SH, '.4'))
+    ;[[110, 184, 100], [130, 184, 80], [120, 196, 90], [100, 202, 108], [140, 202, 72]].forEach(([x, y, d]) => clump('b-bellyclumps', x, y, 14, 4.5, d, '#fff4e2', '.55'))
+    ;[[40, 186, 120], [176, 186, 120]].forEach(([x, y, d]) => clump('b-pawclumps', x, y, 12, 4, d, LIT2, '.45'))
     // オーラの炎：体の輪郭に沿って外向きに並べる（奥に大きく暗い炎、手前に小さく明るい芯）
     const fl = document.getElementById('b-flames')
     const flame = (g, h, w, fill) => E(g, 'path', { class: 'flick', style: `animation-delay:${f1(-rr(0, 0.6))}s;animation-duration:${f1(rr(0.4, 0.8))}s`, d: `M${f1(-w)} 0 C${f1(-w * 1.1)} ${f1(-h * 0.45)} ${f1(-w * 0.2)} ${f1(-h * 0.62)} ${f1(rr(-3, 3))} ${f1(-h)} C${f1(w * 0.25)} ${f1(-h * 0.62)} ${f1(w * 1.1)} ${f1(-h * 0.45)} ${f1(w)} 0Z`, fill })

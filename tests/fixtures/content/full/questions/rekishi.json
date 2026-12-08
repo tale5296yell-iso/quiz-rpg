@@ -1,0 +1,47 @@
+[
+  {
+    "id": "rekishi-0001",
+    "genre": "rekishi",
+    "stars": 1,
+    "text": "てすと：れきし ★1 の もんだい（1）",
+    "correct": "せいかい1",
+    "wrong": ["まちがいA1", "まちがいB1", "まちがいC1"],
+    "explanation": "てすとの かいせつ（れきし 1）。"
+  },
+  {
+    "id": "rekishi-0002",
+    "genre": "rekishi",
+    "stars": 2,
+    "text": "てすと：れきし ★2 の もんだい（2）",
+    "correct": "せいかい2",
+    "wrong": ["まちがいA2", "まちがいB2", "まちがいC2"],
+    "explanation": "てすとの かいせつ（れきし 2）。"
+  },
+  {
+    "id": "rekishi-0003",
+    "genre": "rekishi",
+    "stars": 3,
+    "text": "てすと：れきし ★3 の もんだい（3）",
+    "correct": "せいかい3",
+    "wrong": ["まちがいA3", "まちがいB3", "まちがいC3"],
+    "explanation": "てすとの かいせつ（れきし 3）。"
+  },
+  {
+    "id": "rekishi-0004",
+    "genre": "rekishi",
+    "stars": 4,
+    "text": "てすと：れきし ★4 の もんだい（4）",
+    "correct": "せいかい4",
+    "wrong": ["まちがいA4", "まちがいB4", "まちがいC4"],
+    "explanation": "てすとの かいせつ（れきし 4）。"
+  },
+  {
+    "id": "rekishi-0005",
+    "genre": "rekishi",
+    "stars": 5,
+    "text": "てすと：れきし ★5 の もんだい（5）",
+    "correct": "せいかい5",
+    "wrong": ["まちがいA5", "まちがいB5", "まちがいC5"],
+    "explanation": "てすとの かいせつ（れきし 5）。"
+  }
+]

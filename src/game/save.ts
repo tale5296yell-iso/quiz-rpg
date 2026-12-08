@@ -1,0 +1,145 @@
+// 保存データ（SaveV1）を作る関数と、戦闘の外の更新、画面向けの読み出し（design.md 4.1・4.2・4.9・4.13、M2 の 2.1）。
+// 戦闘とエリアの進行による更新は run.ts の step が行う。ここは step を通さない小さな更新だけを置く。
+
+import type { LossStreak, SaveV1 } from '../data/saveSchema.ts'
+import type { Content } from '../data/schema.ts'
+import type { Balance } from './balance.ts'
+import type { GameContext } from './context.ts'
+import { learnedSpells, nextLevelExp, playerLevel } from './progression.ts'
+import type { Difficulty, DisplayMode, SpellId } from './types.ts'
+
+export type NewSaveParams = {
+  /** crypto.randomUUID() など（作るのは画面の側） */
+  readonly id: string
+  /** 作った時刻（ミリ秒。作るのは画面の側） */
+  readonly now: number
+  readonly name: string
+  readonly difficulty: Difficulty
+  readonly display: DisplayMode
+}
+
+/** 新しいプレイヤーの保存データ */
+export function newSave(params: NewSaveParams): SaveV1 {
+  return {
+    id: params.id,
+    schemaVersion: 1,
+    updatedAt: params.now,
+    profile: {
+      name: params.name,
+      difficulty: params.difficulty,
+      display: params.display,
+      createdAt: params.now,
+    },
+    progress: { exp: 0, clearedAreaIds: [], lossStreaks: {} },
+    run: null,
+    bestiary: {},
+    questions: { seenIds: [], stats: {} },
+    records: {},
+    tutorial: { firstBattleDone: false, seenTips: [] },
+    events: [],
+    eventSeq: 0,
+  }
+}
+
+/** 難易度を変える（戦闘中なら、次の戦闘から反映される。design.md 4.2） */
+export function setDifficulty(save: SaveV1, difficulty: Difficulty): SaveV1 {
+  if (save.profile.difficulty === difficulty) return save
+  return { ...save, profile: { ...save.profile, difficulty } }
+}
+
+/** 表示モードを変える（表示だけなので、すぐ反映される。design.md 4.12） */
+export function setDisplay(save: SaveV1, display: DisplayMode): SaveV1 {
+  if (save.profile.display === display) return save
+  return { ...save, profile: { ...save.profile, display } }
+}
+
+/** 説明を見たことを記録する（一度見た説明は繰り返さない。design.md 4.13） */
+export function markTipSeen(save: SaveV1, tipId: string): SaveV1 {
+  if (save.tutorial.seenTips.includes(tipId)) return save
+  return { ...save, tutorial: { ...save.tutorial, seenTips: [...save.tutorial.seenTips, tipId] } }
+}
+
+export type PlayerStatus = {
+  readonly level: number
+  readonly maxHp: number
+  readonly maxMp: number
+  readonly exp: number
+  /** 次のレベルに必要な累計経験値（上限なら null） */
+  readonly nextLevelExp: number | null
+  readonly spells: readonly SpellId[]
+}
+
+export function playerStatus(save: SaveV1, balance: Balance): PlayerStatus {
+  const { level, maxHp, maxMp } = playerLevel(save.progress.exp, balance)
+  return {
+    level,
+    maxHp,
+    maxMp,
+    exp: save.progress.exp,
+    nextLevelExp: nextLevelExp(level, balance),
+    spells: learnedSpells(level, balance),
+  }
+}
+
+const NO_LOSSES: LossStreak = { area: 0, boss: 0 }
+
+export function lossStreakOf(save: SaveV1, areaId: string): LossStreak {
+  return save.progress.lossStreaks[areaId] ?? NO_LOSSES
+}
+
+export type LossAdvice = {
+  /** 「のんびりにしてみる？」と提案する（design.md 4.2） */
+  readonly suggestRelaxed: boolean
+  /** 「もういちど ボスへ」を、おすすめとして強調する（4.10。「入口から」は強調しない） */
+  readonly recommendRetry: boolean
+}
+
+/** 負けた後の提案（連続敗北数による。M2 の D8・D20） */
+export function lossAdvice(save: SaveV1, areaId: string, balance: Balance): LossAdvice {
+  const streak = lossStreakOf(save, areaId)
+  return {
+    suggestRelaxed:
+      streak.area >= balance.relief.suggestRelaxedAfterLosses &&
+      save.profile.difficulty !== 'relaxed',
+    recommendRetry: streak.boss >= balance.relief.recommendRetryAfterBossLosses,
+  }
+}
+
+export type BestiarySummary = {
+  /** 会ったことのあるモンスターの数 */
+  readonly met: number
+  /** 図鑑のモンスターの総数 */
+  readonly total: number
+  /** 弱点が判明したモンスターの数 */
+  readonly weaknessKnown: number
+}
+
+/** 結果画面の1行表示「ずかん 4/10　じゃくてん はっけん 2」（design.md 4.9） */
+export function bestiarySummary(save: SaveV1, content: Content): BestiarySummary {
+  const ids = content.monsters.map((m) => m.id)
+  const entries = ids.flatMap((id) => save.bestiary[id] ?? [])
+  return {
+    met: entries.length,
+    total: ids.length,
+    weaknessKnown: entries.filter((e) => e.status === 'weaknessKnown').length,
+  }
+}
+
+/** 敵の弱点が判明しているか（判明していれば、戦闘画面に最初から表示する） */
+export function isWeaknessKnown(save: SaveV1, monsterId: string): boolean {
+  return save.bestiary[monsterId]?.status === 'weaknessKnown'
+}
+
+/**
+ * HP が危ないか（design.md 4.13：HP が敵の攻撃力以下）。ジャンル選択と出題中だけ。
+ * 危険時の案内（HP バーの点滅、いやしのショートカットを光らせる）に使う。
+ */
+export function isHpDanger(save: SaveV1, ctx: GameContext): boolean {
+  const run = save.run
+  const battle = run?.battle
+  if (run === null || battle === null || battle === undefined) return false
+  if (battle.phase !== 'selectGenre' && battle.phase !== 'question') return false
+  const monster = ctx.index.monsterById.get(battle.monsterId)
+  if (monster === undefined) return false
+  return run.hp > 0 && run.hp <= monster.attack * ctx.balance.danger.hpAtOrBelowEnemyAttackTimes
+}

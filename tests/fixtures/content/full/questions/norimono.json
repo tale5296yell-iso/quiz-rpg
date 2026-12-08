@@ -1,0 +1,47 @@
+[
+  {
+    "id": "norimono-0001",
+    "genre": "norimono",
+    "stars": 1,
+    "text": "てすと：のりもの ★1 の もんだい（1）",
+    "correct": "せいかい1",
+    "wrong": ["まちがいA1", "まちがいB1", "まちがいC1"],
+    "explanation": "てすとの かいせつ（のりもの 1）。"
+  },
+  {
+    "id": "norimono-0002",
+    "genre": "norimono",
+    "stars": 2,
+    "text": "てすと：のりもの ★2 の もんだい（2）",
+    "correct": "せいかい2",
+    "wrong": ["まちがいA2", "まちがいB2", "まちがいC2"],
+    "explanation": "てすとの かいせつ（のりもの 2）。"
+  },
+  {
+    "id": "norimono-0003",
+    "genre": "norimono",
+    "stars": 3,
+    "text": "てすと：のりもの ★3 の もんだい（3）",
+    "correct": "せいかい3",
+    "wrong": ["まちがいA3", "まちがいB3", "まちがいC3"],
+    "explanation": "てすとの かいせつ（のりもの 3）。"
+  },
+  {
+    "id": "norimono-0004",
+    "genre": "norimono",
+    "stars": 4,
+    "text": "てすと：のりもの ★4 の もんだい（4）",
+    "correct": "せいかい4",
+    "wrong": ["まちがいA4", "まちがいB4", "まちがいC4"],
+    "explanation": "てすとの かいせつ（のりもの 4）。"
+  },
+  {
+    "id": "norimono-0005",
+    "genre": "norimono",
+    "stars": 5,
+    "text": "てすと：のりもの ★5 の もんだい（5）",
+    "correct": "せいかい5",
+    "wrong": ["まちがいA5", "まちがいB5", "まちがいC5"],
+    "explanation": "てすとの かいせつ（のりもの 5）。"
+  }
+]

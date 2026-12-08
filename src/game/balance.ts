@@ -64,8 +64,8 @@ export type Balance = {
   readonly relief: {
     /** 同じエリアでこの回数続けて負けたら「のんびり」を提案する */
     readonly suggestRelaxedAfterLosses: number
-    /** ボスにこの回数続けて負けたら「入口から歩いてきたえる」を強調する */
-    readonly recommendWalkAfterBossLosses: number
+    /** ボスにこの回数続けて負けたら「もういちど ボスへ」を強調する（v2.4 の決定。入口からより挑み直す方が越えやすい） */
+    readonly recommendRetryAfterBossLosses: number
   }
   readonly danger: {
     /** HP がこの値 × 敵の攻撃力 以下になったら、危険時の案内を出す */
@@ -130,7 +130,7 @@ export const BALANCE = {
   },
   relief: {
     suggestRelaxedAfterLosses: 2,
-    recommendWalkAfterBossLosses: 2,
+    recommendRetryAfterBossLosses: 2,
   },
   danger: {
     hpAtOrBelowEnemyAttackTimes: 1,

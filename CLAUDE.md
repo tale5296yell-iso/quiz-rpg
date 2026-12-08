@@ -25,8 +25,7 @@
 | 全部 | `pnpm check`（型チェック、Lint、コンテンツ検証、テスト、ビルド） |
 | 下書き → 確認用 TSV | `pnpm export-review <ジャンル> [--date YYYYMMDD] [--dry-run]`（下書きの検査も行う） |
 | 確認済み TSV → 問題 | `pnpm approve <TSV のパス> [--dry-run]`（ユーザーの指示があったときだけ。`--dry-run` は書き込まない） |
-
-`pnpm sim`（バランスのシミュレーション）は M2 で追加する。
+| バランスのシミュレーション | `pnpm sim [--runs N] [--seed N] [--questions synthetic\|production]`（既定は1000回で約40秒。合格の目安を〇×で出す。途中の確認は --runs を減らす） |
 
 ## 作業のサイクル
 
@@ -66,7 +65,7 @@
 - React・Dexie・DOM に依存しない純粋な TypeScript で書く（Biome と `tests/architecture.test.ts` が検査する）。
 - `Math.random`・`Date.now`・`new Date`・`crypto` を使わない。時刻と ID は引数で受け取る。乱数は状態の `rngState` から `src/game/random.ts` で引く。
 - 状態は JSON にできる値だけで作る（`Set`・`Map`・関数・クラスを入れない）。状態を変える関数は、入力を書き換えず、新しいオブジェクトを返す。
-- 数値は `src/game/balance.ts` だけに書く（マジックナンバー禁止）。例外として、モンスターの HP・攻撃力・経験値はコンテンツの JSON に書く。ロジックは `BALANCE` を直接読まず、`ctx` などで `Balance` 型の値を受け取る（テストで差し替えられるように）。
+- 数値は `src/game/balance.ts` だけに書く（マジックナンバー禁止）。例外として、モンスターの HP・攻撃力・経験値はコンテンツの JSON に、さんすうの★ごとの数の範囲は `src/game/sansu/` の名前付きの定数に書く。ロジックは `BALANCE` を直接読まず、`ctx` などで `Balance` 型の値を受け取る（テストで差し替えられるように）。
 - 値の一覧（ジャンル、★、難易度など）は `src/game/types.ts` の定数を正とし、Zod のスキーマもそこから作る。
 
 ### コンテンツ（src/data/、content/）

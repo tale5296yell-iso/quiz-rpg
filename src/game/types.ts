@@ -75,3 +75,21 @@ export const SPELL_IDS = [
   'mamorinotate',
 ] as const
 export type SpellId = (typeof SPELL_IDS)[number]
+
+/** 戦闘の場面（design.md 8.8） */
+export const BATTLE_PHASES = ['selectGenre', 'question', 'result', 'won', 'lost'] as const
+export type BattlePhase = (typeof BATTLE_PHASES)[number]
+
+/** 図鑑の記録の段階（design.md 4.9） */
+export const BESTIARY_STATUSES = ['met', 'weaknessKnown'] as const
+export type BestiaryStatus = (typeof BESTIARY_STATUSES)[number]
+
+/**
+ * ロジックが「説明を出すきっかけ」をイベントで知らせる説明（M2 の D19）。
+ * 文言と、一度見たかどうかの扱いは画面（M3）が決める。
+ */
+export const TIP_IDS = [
+  /** チュートリアル戦で初めてダメージを受けたとき：いやしの説明 */
+  'healIntro',
+] as const
+export type TipId = (typeof TIP_IDS)[number]

@@ -1,0 +1,244 @@
+import { describe, expect, it } from 'vitest'
+import { fixtureContent, fixtureContext } from '../../tests/fixtures/content.ts'
+import type { SaveV1 } from '../data/saveSchema.ts'
+import type { Content, Question } from '../data/schema.ts'
+import { BALANCE, type Balance } from './balance.ts'
+import { createGameContext } from './context.ts'
+import {
+  decideStars,
+  makeGenreOptions,
+  pickHandmadeQuestion,
+  pickQuestion,
+  recordCorrect,
+  recordShown,
+  shuffleChoices,
+  starSearchOrder,
+} from './questionPicker.ts'
+import { seedRng } from './random.ts'
+import { GENRE_IDS } from './types.ts'
+
+const q = (
+  id: string,
+  stars: 1 | 2 | 3 | 4 | 5,
+  genre: Question['genre'] = 'ikimono',
+): Question => ({
+  id,
+  genre,
+  stars,
+  text: `もんだい ${id}`,
+  correct: 'あ',
+  wrong: ['い', 'う', 'え'],
+  explanation: 'かいせつ',
+})
+
+/** 問題だけを差し替えたコンテンツの ctx */
+function ctxWith(questions: Question[], balance: Balance = BALANCE) {
+  const base: Content = fixtureContent('sparse')
+  return createGameContext({ ...base, questions }, balance)
+}
+
+describe('starSearchOrder（近い★の順。同じ距離なら低い★が先）', () => {
+  it('★3 → 3, 2, 4, 1, 5', () => {
+    expect(starSearchOrder(3)).toEqual([3, 2, 4, 1, 5])
+    expect(starSearchOrder(1)).toEqual([1, 2, 3, 4, 5])
+    expect(starSearchOrder(5)).toEqual([5, 4, 3, 2, 1])
+  })
+})
+
+describe('pickHandmadeQuestion（8.7 の手順 (1)〜(4)）', () => {
+  const pick = (
+    questions: Question[],
+    seen: string[],
+    recent: string[],
+    stars: 1 | 2 | 3 | 4 | 5,
+  ) => pickHandmadeQuestion(seedRng(1), 'ikimono', stars, seen, recent, ctxWith(questions))[0]
+
+  it('(1) 同じ★の未出題から選ぶ', () => {
+    const result = pick([q('ikimono-0001', 2), q('ikimono-0002', 3)], [], [], 3)
+    expect(result?.question.id).toBe('ikimono-0002')
+  })
+
+  it('(2) 同じ★がなければ、近い★の未出題（同じ距離なら低い★）', () => {
+    const result = pick([q('ikimono-0001', 2), q('ikimono-0002', 4)], [], [], 3)
+    expect(result?.question.id).toBe('ikimono-0001')
+    // 遠い★の未出題でも、既出のリセットより先に選ぶ
+    const far = pick([q('ikimono-0001', 3), q('ikimono-0002', 5)], ['ikimono-0001'], [], 3)
+    expect(far?.question.id).toBe('ikimono-0002')
+    expect(far?.seenIds).toEqual(['ikimono-0001'])
+  })
+
+  it('(3) すべて既出なら、そのジャンルの既出をリセットし、直近にないものを選ぶ', () => {
+    const questions = [q('ikimono-0001', 3), q('ikimono-0002', 3)]
+    const result = pick(
+      questions,
+      ['ikimono-0001', 'ikimono-0002', 'rika-0001'],
+      ['ikimono-0001'],
+      3,
+    )
+    expect(result?.question.id).toBe('ikimono-0002')
+    // ほかのジャンルの既出は残す
+    expect(result?.seenIds).toEqual(['rika-0001'])
+  })
+
+  it('(4) 直近の制限も外す（止まらない）', () => {
+    const result = pick([q('ikimono-0001', 3)], ['ikimono-0001'], ['ikimono-0001'], 1)
+    expect(result?.question.id).toBe('ikimono-0001')
+  })
+
+  it('ジャンルに問題がなければ null', () => {
+    const [result] = pickHandmadeQuestion(
+      seedRng(1),
+      'chiri',
+      1,
+      [],
+      [],
+      ctxWith([q('ikimono-0001', 1)]),
+    )
+    expect(result).toBeNull()
+  })
+
+  it('sparse（各ジャンル1問）でも、100回続けて出せる', () => {
+    const ctx = fixtureContext('sparse')
+    let seen: readonly string[] = []
+    let recent: string[] = []
+    let rng = seedRng(9)
+    for (let i = 0; i < 100; i++) {
+      const [picked, next] = pickQuestion(rng, 'rika', 5, seen, recent, ctx)
+      rng = next
+      expect(picked).not.toBeNull()
+      if (picked === null) return
+      const recorded = recordShown(
+        { seenIds: [...picked.seenIds], stats: {} },
+        recent,
+        picked.question,
+        BALANCE.recentQuestionWindow,
+      )
+      seen = recorded.questions.seenIds
+      recent = recorded.recentIds
+    }
+  })
+})
+
+describe('pickQuestion（さんすうはその場で生成する）', () => {
+  it('さんすうは問題のファイルがなくても出せる', () => {
+    const [picked] = pickQuestion(seedRng(1), 'sansu', 2, [], [], fixtureContext('sparse'))
+    expect(picked?.question.genre).toBe('sansu')
+    expect(picked?.question.stars).toBe(2)
+  })
+})
+
+describe('makeGenreOptions（4.3）', () => {
+  it('問題があるジャンルから、重複なしで4つ', () => {
+    const ctx = fixtureContext('full')
+    let rng = seedRng(2)
+    for (let i = 0; i < 200; i++) {
+      const [options, next] = makeGenreOptions(rng, 'relaxed', null, ctx)
+      rng = next
+      const genres = options.map((o) => o.genre)
+      expect(genres).toHaveLength(4)
+      expect(new Set(genres).size).toBe(4)
+      expect(options.every((o) => o.stars === undefined && !('stars' in o))).toBe(true)
+    }
+  })
+
+  it('問題のあるジャンルだけが候補に出る。少なければ全部', () => {
+    const ctx = ctxWith([q('ikimono-0001', 1), q('rika-0001', 1, 'rika')])
+    const [options] = makeGenreOptions(seedRng(1), 'relaxed', null, ctx)
+    expect(options.map((o) => o.genre).sort()).toEqual(['ikimono', 'rika', 'sansu'])
+  })
+
+  it('12ジャンルすべてが、いつかは候補に出る', () => {
+    const ctx = fixtureContext('sparse')
+    const seen = new Set<string>()
+    let rng = seedRng(3)
+    for (let i = 0; i < 100; i++) {
+      const [options, next] = makeGenreOptions(rng, 'relaxed', null, ctx)
+      rng = next
+      for (const o of options) seen.add(o.genre)
+    }
+    expect(seen.size).toBe(GENRE_IDS.length)
+  })
+
+  it('チュートリアル戦では、弱点のジャンルが毎回入る', () => {
+    const ctx = fixtureContext('full')
+    let rng = seedRng(4)
+    for (let i = 0; i < 100; i++) {
+      const tutorial = { weakness: 'ikimono' as const, firstQuestion: false, weaknessHit: true }
+      const [options, next] = makeGenreOptions(rng, 'relaxed', tutorial, ctx)
+      rng = next
+      expect(options.map((o) => o.genre)).toContain('ikimono')
+      expect(new Set(options.map((o) => o.genre)).size).toBe(4)
+    }
+  })
+
+  it('★の先出し（starPreview）なら、候補ごとに★を持つ。チュートリアルの1問目は全部★1', () => {
+    const ctx = fixtureContext('full', { ...BALANCE, starPreview: true })
+    const [options] = makeGenreOptions(seedRng(5), 'challenge', null, ctx)
+    expect(options.every((o) => o.stars !== undefined)).toBe(true)
+    const tutorial = { weakness: 'ikimono' as const, firstQuestion: true, weaknessHit: false }
+    const [first] = makeGenreOptions(seedRng(5), 'challenge', tutorial, ctx)
+    expect(first.map((o) => o.stars)).toEqual([1, 1, 1, 1])
+  })
+})
+
+describe('decideStars（チュートリアルの★の固定。D6）', () => {
+  const draws = (tutorial: Parameters<typeof decideStars>[3], genre: 'ikimono' | 'rika') => {
+    let rng = seedRng(6)
+    const stars: number[] = []
+    for (let i = 0; i < 50; i++) {
+      const [s, next] = decideStars(rng, genre, 'challenge', tutorial, BALANCE)
+      rng = next
+      stars.push(s)
+    }
+    return stars
+  }
+
+  it('1問目は、どのジャンルでも★1', () => {
+    expect(
+      new Set(draws({ weakness: 'ikimono', firstQuestion: true, weaknessHit: false }, 'rika')),
+    ).toEqual(new Set([1]))
+  })
+
+  it('弱点に初めて正解するまで、弱点のジャンルは★1。ほかのジャンルと、正解した後は抽選', () => {
+    const before = { weakness: 'ikimono' as const, firstQuestion: false, weaknessHit: false }
+    expect(new Set(draws(before, 'ikimono'))).toEqual(new Set([1]))
+    expect(new Set(draws(before, 'rika')).size).toBeGreaterThan(1)
+    const after = { ...before, weaknessHit: true }
+    expect(new Set(draws(after, 'ikimono')).size).toBeGreaterThan(1)
+  })
+
+  it('チュートリアルでなければ抽選', () => {
+    expect(new Set(draws(null, 'ikimono')).size).toBeGreaterThan(1)
+  })
+})
+
+describe('出題記録（8.7 の手順 6）', () => {
+  const empty: SaveV1['questions'] = { seenIds: [], stats: {} }
+
+  it('seenIds・直近・stats.shown を更新し、直近は window 件に切り詰める', () => {
+    const recent = Array.from({ length: 20 }, (_, i) => `rika-${String(i + 1).padStart(4, '0')}`)
+    const result = recordShown(empty, recent, q('ikimono-0001', 1), 20)
+    expect(result.questions.seenIds).toEqual(['ikimono-0001'])
+    expect(result.questions.stats['ikimono-0001']).toEqual({ shown: 1, correct: 0 })
+    expect(result.recentIds).toHaveLength(20)
+    expect(result.recentIds.at(-1)).toBe('ikimono-0001')
+    expect(result.recentIds[0]).toBe('rika-0002')
+    const correct = recordCorrect(result.questions, q('ikimono-0001', 1))
+    expect(correct.stats['ikimono-0001']).toEqual({ shown: 1, correct: 1 })
+  })
+
+  it('生成した問題は記録しない', () => {
+    const [picked] = pickQuestion(seedRng(1), 'sansu', 1, [], [], fixtureContext('sparse'))
+    if (picked === null) throw new Error('生成できません')
+    const result = recordShown(empty, [], picked.question, 20)
+    expect(result.questions).toBe(empty)
+    expect(result.recentIds).toEqual([])
+    expect(recordCorrect(empty, picked.question)).toBe(empty)
+  })
+
+  it('選択肢のシャッフルは、正解とまちがい3つの並べ替え', () => {
+    const question = q('ikimono-0001', 1)
+    const [order] = shuffleChoices(seedRng(1), question)
+    expect([...order].sort()).toEqual(['あ', 'い', 'う', 'え'])
+  })
+})

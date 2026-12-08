@@ -1,0 +1,57 @@
+import { describe, expect, it } from 'vitest'
+import { fixtureContext } from '../../tests/fixtures/content.ts'
+import { act, battleOf, choose, runOf, veteran } from '../../tests/fixtures/play.ts'
+import type { SaveV1 } from '../data/saveSchema.ts'
+import { BALANCE } from './balance.ts'
+import { canCast, healAmount, spellAvailability } from './spells.ts'
+
+const ctx = fixtureContext('full')
+const start = (save: SaveV1) => act(save, { type: 'startArea', areaId: 'forest', seed: 1 }, ctx)
+
+describe('healAmount（最大HP の50%、切り上げ）', () => {
+  it('Lv1 は5、Lv2（13）は7', () => {
+    expect(healAmount(10, BALANCE)).toBe(5)
+    expect(healAmount(13, BALANCE)).toBe(7)
+  })
+})
+
+describe('canCast・spellAvailability（2.7 の表）', () => {
+  it('Lv3 で3つを習得。v0.3 の呪文は習得しない', () => {
+    const save = start(veteran(22))
+    const status = spellAvailability(save, ctx)
+    expect(status.iyashi.learned && status.miyaburu.learned && status.futatsukeshi.learned).toBe(
+      true,
+    )
+    expect(status.yobinaoshi).toEqual({ learned: false, castable: false })
+    expect(status.mamorinotate).toEqual({ learned: false, castable: false })
+  })
+
+  it('場面ごと：ジャンル選択ではいやし（HP が減っていれば）・みやぶる、出題中は3つ', () => {
+    const save = start(veteran(22))
+    const hurt = { ...save, run: { ...runOf(save), hp: 5 } }
+    expect(canCast(hurt, 'iyashi', ctx)).toBe(true)
+    expect(canCast(hurt, 'miyaburu', ctx)).toBe(true)
+    expect(canCast(hurt, 'futatsukeshi', ctx)).toBe(false)
+    const asked = choose(hurt, ctx)
+    expect(canCast(asked, 'iyashi', ctx)).toBe(true)
+    expect(canCast(asked, 'futatsukeshi', ctx)).toBe(true)
+    const answered = act(
+      asked,
+      { type: 'answer', choice: battleOf(asked).current?.question.correct ?? '' },
+      ctx,
+    )
+    expect(canCast(answered, 'iyashi', ctx)).toBe(false)
+    expect(canCast(answered, 'futatsukeshi', ctx)).toBe(false)
+  })
+
+  it('MP が足りなければ唱えられない', () => {
+    const save = start(veteran(22))
+    const low = { ...save, run: { ...runOf(save), hp: 5, mp: 2 } }
+    expect(canCast(low, 'iyashi', ctx)).toBe(false)
+    expect(canCast(low, 'miyaburu', ctx)).toBe(true)
+  })
+
+  it('戦闘の外では唱えられない', () => {
+    expect(canCast(veteran(22), 'iyashi', ctx)).toBe(false)
+  })
+})

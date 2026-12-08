@@ -1,0 +1,122 @@
+[
+  {
+    "id": "kinokon-forest",
+    "baseId": "kinokon",
+    "name": "キノコン",
+    "look": "cute",
+    "hp": 4,
+    "attack": 1,
+    "exp": 5,
+    "weakness": "ikimono",
+    "art": { "kind": "emoji", "emoji": "🍄" },
+    "description": "{森|もり}の あちこちに ひょっこり はえてくる。どこから きたのかは だれも しらない。"
+  },
+  {
+    "id": "mokomoko-forest",
+    "baseId": "mokomoko",
+    "name": "モコモコ",
+    "look": "cute",
+    "hp": 5,
+    "attack": 1,
+    "exp": 6,
+    "weakness": "ikimono",
+    "art": { "kind": "emoji", "emoji": "🐑" },
+    "description": "ふわふわの けで、どんな こうげきも ぽよんと はねかえす…つもり。"
+  },
+  {
+    "id": "donguri-forest",
+    "baseId": "donguri",
+    "name": "ドングリン",
+    "look": "cute",
+    "hp": 5,
+    "attack": 2,
+    "exp": 7,
+    "weakness": "ikimono",
+    "art": { "kind": "emoji", "emoji": "🌰" },
+    "description": "あきに なると なかまが どんどん ふえる。ころがって にげるのが とくい。"
+  },
+  {
+    "id": "hanapyon-forest",
+    "baseId": "hanapyon",
+    "name": "ハナピョン",
+    "look": "cute",
+    "hp": 6,
+    "attack": 1,
+    "exp": 7,
+    "weakness": "ikimono",
+    "art": { "kind": "emoji", "emoji": "🌼" },
+    "description": "あさは つぼみ、ひるは まんかい。きげんで いろが かわる。"
+  },
+  {
+    "id": "maimain-forest",
+    "baseId": "maimain",
+    "name": "マイマイン",
+    "look": "cute",
+    "hp": 5,
+    "attack": 1,
+    "exp": 6,
+    "weakness": "rika",
+    "art": { "kind": "emoji", "emoji": "🐌" },
+    "description": "くもりの ひは そわそわ。あしたの てんきが わかるらしい。"
+  },
+  {
+    "id": "fukuron-forest",
+    "baseId": "fukuron",
+    "name": "フクロン",
+    "look": "cute",
+    "hp": 6,
+    "attack": 2,
+    "exp": 8,
+    "weakness": "nazonazo",
+    "art": { "kind": "emoji", "emoji": "🦉" },
+    "description": "よるの {森|もり}で だれかに といかけを しては、ひとりで わらっている。"
+  },
+  {
+    "id": "nossori-forest",
+    "baseId": "nossori",
+    "name": "ノッソリ",
+    "look": "cute",
+    "hp": 6,
+    "attack": 1,
+    "exp": 7,
+    "weakness": "rekishi",
+    "art": { "kind": "emoji", "emoji": "🐢" },
+    "description": "とても ながいき。{森|もり}が できる まえの ことも おぼえている。"
+  },
+  {
+    "id": "bunbun-forest",
+    "baseId": "bunbun",
+    "name": "ブンブン",
+    "look": "cute",
+    "hp": 4,
+    "attack": 2,
+    "exp": 6,
+    "weakness": "sansu",
+    "art": { "kind": "emoji", "emoji": "🐝" },
+    "description": "すの へやの かずを いつも かぞえている。かたちにも こだわりが あるらしい。"
+  },
+  {
+    "id": "piyokoro-forest",
+    "baseId": "piyokoro",
+    "name": "ピヨコロ",
+    "look": "cute",
+    "hp": 5,
+    "attack": 1,
+    "exp": 6,
+    "weakness": "geijutsu",
+    "art": { "kind": "emoji", "emoji": "🐤" },
+    "description": "あさ いちばんに うたいだす。その うたを きくと、なぜか おどりたくなる。"
+  },
+  {
+    "id": "kumagon-forest",
+    "baseId": "kumagon",
+    "name": "クマゴン",
+    "look": "mid",
+    "hp": 16,
+    "attack": 3,
+    "exp": 30,
+    "weakness": "tabemono",
+    "art": { "kind": "emoji", "emoji": "🐻" },
+    "description": "{森|もり}の ぬし。おなかが すくと、とたんに きげんが わるくなる。"
+  }
+]

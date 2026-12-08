@@ -1,0 +1,47 @@
+[
+  {
+    "id": "tabemono-0001",
+    "genre": "tabemono",
+    "stars": 1,
+    "text": "てすと：たべもの ★1 の もんだい（1）",
+    "correct": "せいかい1",
+    "wrong": ["まちがいA1", "まちがいB1", "まちがいC1"],
+    "explanation": "てすとの かいせつ（たべもの 1）。"
+  },
+  {
+    "id": "tabemono-0002",
+    "genre": "tabemono",
+    "stars": 2,
+    "text": "てすと：たべもの ★2 の もんだい（2）",
+    "correct": "せいかい2",
+    "wrong": ["まちがいA2", "まちがいB2", "まちがいC2"],
+    "explanation": "てすとの かいせつ（たべもの 2）。"
+  },
+  {
+    "id": "tabemono-0003",
+    "genre": "tabemono",
+    "stars": 3,
+    "text": "てすと：たべもの ★3 の もんだい（3）",
+    "correct": "せいかい3",
+    "wrong": ["まちがいA3", "まちがいB3", "まちがいC3"],
+    "explanation": "てすとの かいせつ（たべもの 3）。"
+  },
+  {
+    "id": "tabemono-0004",
+    "genre": "tabemono",
+    "stars": 4,
+    "text": "てすと：たべもの ★4 の もんだい（4）",
+    "correct": "せいかい4",
+    "wrong": ["まちがいA4", "まちがいB4", "まちがいC4"],
+    "explanation": "てすとの かいせつ（たべもの 4）。"
+  },
+  {
+    "id": "tabemono-0005",
+    "genre": "tabemono",
+    "stars": 5,
+    "text": "てすと：たべもの ★5 の もんだい（5）",
+    "correct": "せいかい5",
+    "wrong": ["まちがいA5", "まちがいB5", "まちがいC5"],
+    "explanation": "てすとの かいせつ（たべもの 5）。"
+  }
+]

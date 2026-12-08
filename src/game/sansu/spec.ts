@@ -1,0 +1,144 @@
+// さんすうの問題の構造（spec）と、答え・表示（design.md 5.4）。
+// 答えは spec から計算するので、必ず正しい。小数は10倍した整数（tenths）で計算し、表示のときに小数に戻す。
+
+export type SansuSpec =
+  | { readonly kind: 'add'; readonly a: number; readonly b: number }
+  | { readonly kind: 'sub'; readonly a: number; readonly b: number }
+  | { readonly kind: 'mul'; readonly a: number; readonly b: number }
+  | { readonly kind: 'div'; readonly a: number; readonly b: number }
+  /** 小数のたし算（a・b は10倍した整数） */
+  | { readonly kind: 'decimalAdd'; readonly a: number; readonly b: number }
+  /** 小数のひき算（a・b は10倍した整数） */
+  | { readonly kind: 'decimalSub'; readonly a: number; readonly b: number }
+  /** 長方形の面積 */
+  | { readonly kind: 'area'; readonly width: number; readonly height: number }
+  /** 定価の percent% 引き */
+  | { readonly kind: 'discount'; readonly price: number; readonly percent: number }
+  /** 速さ × 時間 = 道のり */
+  | { readonly kind: 'distance'; readonly speed: number; readonly hours: number }
+  /** 道のり ÷ 時間 = 速さ */
+  | { readonly kind: 'speed'; readonly distance: number; readonly hours: number }
+  /** 1こ price 円を count こ買って、paid 円はらったときのおつり */
+  | {
+      readonly kind: 'change'
+      readonly price: number
+      readonly count: number
+      readonly paid: number
+    }
+
+/** 小数の問題か（値が10倍した整数） */
+export function isDecimal(spec: SansuSpec): boolean {
+  return spec.kind === 'decimalAdd' || spec.kind === 'decimalSub'
+}
+
+/** 小数を10倍した整数で表すときの倍率 */
+export const TENTHS = 10
+/** 百分率の分母 */
+export const PERCENT = 100
+
+/** 答え（小数の問題は10倍した整数） */
+export function answerOf(spec: SansuSpec): number {
+  switch (spec.kind) {
+    case 'add':
+    case 'decimalAdd':
+      return spec.a + spec.b
+    case 'sub':
+    case 'decimalSub':
+      return spec.a - spec.b
+    case 'mul':
+      return spec.a * spec.b
+    case 'div':
+      return spec.a / spec.b
+    case 'area':
+      return spec.width * spec.height
+    case 'discount':
+      return (spec.price * (PERCENT - spec.percent)) / PERCENT
+    case 'distance':
+      return spec.speed * spec.hours
+    case 'speed':
+      return spec.distance / spec.hours
+    case 'change':
+      return spec.paid - spec.price * spec.count
+  }
+}
+
+/** 10倍した整数を小数の表記にする（3 → "0.3"、15 → "1.5"、20 → "2"） */
+export function formatTenths(value: number): string {
+  const whole = Math.floor(value / TENTHS)
+  const tenth = value % TENTHS
+  return tenth === 0 ? `${whole}` : `${whole}.${tenth}`
+}
+
+/** 値を、その問題の表記にする */
+export function formatValue(spec: SansuSpec, value: number): string {
+  return isDecimal(spec) ? formatTenths(value) : `${value}`
+}
+
+export type SansuText = {
+  readonly text: string
+  readonly explanation: string
+}
+
+/** 問題文と解説（ふりがな記法。記法の外に漢字を残さない） */
+export function renderSansu(spec: SansuSpec): SansuText {
+  const answer = formatValue(spec, answerOf(spec))
+  switch (spec.kind) {
+    case 'add':
+      return {
+        text: `${spec.a} + ${spec.b} は いくつ？`,
+        explanation: `${spec.a} + ${spec.b} = ${answer}`,
+      }
+    case 'sub':
+      return {
+        text: `${spec.a} − ${spec.b} は いくつ？`,
+        explanation: `${spec.a} − ${spec.b} = ${answer}`,
+      }
+    case 'mul':
+      return {
+        text: `${spec.a} × ${spec.b} は いくつ？`,
+        explanation: `${spec.a} × ${spec.b} = ${answer}`,
+      }
+    case 'div':
+      return {
+        text: `${spec.a} ÷ ${spec.b} は いくつ？`,
+        explanation: `${spec.b} × ${answer} = ${spec.a} だから、${spec.a} ÷ ${spec.b} = ${answer}`,
+      }
+    case 'decimalAdd': {
+      const [a, b] = [formatTenths(spec.a), formatTenths(spec.b)]
+      return { text: `${a} + ${b} は いくつ？`, explanation: `${a} + ${b} = ${answer}` }
+    }
+    case 'decimalSub': {
+      const [a, b] = [formatTenths(spec.a), formatTenths(spec.b)]
+      return { text: `${a} − ${b} は いくつ？`, explanation: `${a} − ${b} = ${answer}` }
+    }
+    case 'area':
+      return {
+        text: `たて ${spec.height}cm、よこ ${spec.width}cm の {長方形|ちょうほうけい}の {面積|めんせき}は なん{平方|へいほう}cm？`,
+        explanation: `{面積|めんせき}は たて × よこ。${spec.height} × ${spec.width} = ${answer}`,
+      }
+    case 'discount': {
+      const off = (spec.price * spec.percent) / PERCENT
+      return {
+        text: `${spec.price}{円|えん}の ${spec.percent}%{引|び}きは なん{円|えん}？`,
+        explanation: `${spec.price}{円|えん}の ${spec.percent}%は ${off}{円|えん}。${spec.price} − ${off} = ${answer}`,
+      }
+    }
+    case 'distance':
+      return {
+        text: `{時速|じそく} ${spec.speed}km で ${spec.hours}{時間|じかん} すすむと、なんkm すすむ？`,
+        explanation: `{道|みち}のりは {速|はや}さ × {時間|じかん}。${spec.speed} × ${spec.hours} = ${answer}`,
+      }
+    case 'speed':
+      return {
+        text: `${spec.distance}km を ${spec.hours}{時間|じかん}で すすむ {速|はや}さは、{時速|じそく} なんkm？`,
+        explanation: `{速|はや}さは {道|みち}のり ÷ {時間|じかん}。${spec.distance} ÷ ${spec.hours} = ${answer}`,
+      }
+    case 'change': {
+      const total = spec.price * spec.count
+      return {
+        text: `1こ ${spec.price}{円|えん}の りんごを ${spec.count}こ かって、${spec.paid}{円|えん} はらうと、おつりは なん{円|えん}？`,
+        explanation: `${spec.price} × ${spec.count} = ${total}{円|えん}。${spec.paid} − ${total} = ${answer}`,
+      }
+    }
+  }
+}

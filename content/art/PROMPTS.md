@@ -3,7 +3,7 @@
 背景とモンスターは、ユーザーが画像生成ツール（Gemini）で作る。Claude は、切り抜き・加工（`pnpm art`）・組み込み・UI・演出を受け持つ（design.md 5.6、plan-v0.2.md 5章、M8.md）。
 
 - 試しの4枚（キノコン、戦闘の背景、フィールドの入口、クマゴン）と、その動き用の絵（まばたき・腕のない版）は済み。この文書は、その試しの指示書（`prototype/v0.2/assets/PROMPTS.md` にあったもの）を移して直したもの
-- **進め方**：Claude がチャットで、1枚ずつ「添付する絵」と「貼り付ける指示文」を伝える。ユーザーが Gemini で作り、`content/art/raw/` に置いて、ファイル名をチャットで知らせる。Claude が `pnpm art` で加工して入れ、開発サーバーの `/?art`（絵の確認の画面）と戦闘画面で見せる。OK なら次へ。NG なら、直す点を指示文に足して作り直す
+- **進め方**：**5章を上から順に進める**（手順は5章の冒頭）。できた絵は `content/art/raw/` に置いて、ファイル名をチャットで知らせる。Claude が `pnpm art` で加工して入れ、開発サーバーの `/?art`（絵の確認の画面）と戦闘画面で見せる。OK なら次へ。NG なら、直す点を指示文に足して作り直す
 
 ---
 
@@ -19,15 +19,15 @@
 - `content/art/raw/<ファイル名>` に置く（拡張子は `.png` でも `.jpg` でもよい。Gemini から保存したそのままの絵）。**元の絵は Git に入れる**（作り直しても同じ絵は出ないため）
 - チャットに添付するだけだと、Claude はファイルとして保存できない。PC で作るときは、必ずフォルダに置く
 
-## 3. 共通の指示
+## 3. 共通の文と、選ぶときの目安（共通の文は参考。5章の文には、もう入っている）
 
-### 共通の絵柄（すべての指示文の頭に付ける）
+### 共通の絵柄（5章の文に入っている）
 
 ```
 Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
 ```
 
-### 見本をそろえる1行（2枚目から。見本の絵を添付して、指示文のいちばん頭に付ける）
+### 見本をそろえる1行（5章の文に入っている）
 
 ```
 Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
@@ -35,15 +35,13 @@ Use exactly the same art style as the attached image (outline, shading, colors, 
 
 - 見本の絵：モンスターは **キノコン**（`kinokon.jpg`）、背景は **戦闘の背景**（`bg-battle-forest.jpg`）か **フィールドの入口**（`field-forest-1.jpg`）。各項に書く
 
-### モンスターの背景（モンスターの指示文の最後に付ける）
+### モンスターの背景（5章の文に入っている）
 
 ```
 Background: one flat, solid, pure blue color (#0050FF) only. No gradient, no floor, no cast shadow, no other objects.
 ```
 
-### まばたき用の絵（モンスターごとに1枚。元の絵を作ったチャットの続きで、できた元の絵を添付して、この文をそのまま送る）
-
-ファイル名は `<名前>-blink`（例：`mokomoko-blink.png`）。
+### 目を閉じた絵の文（5章の各モンスターの「-2」に、同じ文を載せてある）
 
 ```
 Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors and the same flat blue background. Change only the eyes: make them gently closed, like happy curved lines. Do not move, redraw or add anything else.
@@ -86,13 +84,24 @@ Edit the attached image. Keep everything exactly the same: the same character, p
 
 ---
 
-## 5. 1枚ずつの指示文
+## 5. 1枚ずつの手順
 
-貼り付けるときは、`Use exactly the same art style as the attached image (outline, shading, colors, level of detail).`・`Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.`・`Background: one flat, solid, pure blue color (#0050FF) only. No gradient, no floor, no cast shadow, no other objects.` を、3章の文に置き換える。
+**上から順に、1つずつ進める。** どの手順も同じ流れ：
+
+1. Gemini を開く（「新しいチャット」か「同じチャットの続き」かは、手順ごとに書いてある）
+2. 「添付」に書いてある絵を、Gemini に添付する
+3. 灰色の枠の文を、右上のコピーのボタンで丸ごとコピーし、Gemini に貼り付けて送る（英語のままでよい。読まなくてよい）
+4. できた絵を保存し、「保存する名前」のとおりに名前を付けて `content/art/raw/` に置く
+5. Claude のチャットに「〇〇を置いた」と送る（何枚かまとめてでもよい）
+
+- 気に入らない絵が出たら、同じ文でもう一度作り直してよい（3章の「選ぶときの目安」）
+- モンスターは2枚1組：**ふつうの絵**と、**目を閉じた絵**（まばたきの動きに使う。ふつうの絵から目だけを閉じたもの）
 
 ### 1. クマゴンの やられた顔（`kumagon-defeated`）
 
-添付：クマゴン（`content/art/raw/kumagon.jpg`。元の絵を作ったチャットの続きなら、それでもよい）
+- Gemini：新しいチャット
+- 添付：クマゴン（`content/art/raw/kumagon.jpg`）
+- 保存する名前：`content/art/raw/kumagon-defeated.png`
 
 ```
 Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors, cape, crown and the same flat blue background. Change only the face: make it look defeated in a funny, kid-friendly way: dizzy swirly eyes, mouth open in a wobbly "oops" shape, one small sweat drop. Do not move, redraw or add anything else.
@@ -102,7 +111,9 @@ Edit the attached image. Keep everything exactly the same: the same character, p
 
 ### 2. ボス戦の背景（ぬしの すみか。`bg-battle-lair`）
 
-添付：戦闘の背景（`content/art/raw/bg-battle-forest.jpg`）
+- Gemini：新しいチャット
+- 添付：戦闘の背景（`content/art/raw/bg-battle-forest.jpg`）
+- 保存する名前：`content/art/raw/bg-battle-lair.png`
 
 ```
 Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
@@ -112,7 +123,11 @@ The lair of the forest's guardian, seen from eye level, at dusk. Vertical 3:4 im
 
 ### 3. モコモコ（`mokomoko`）
 
-添付：キノコン（`content/art/raw/kinokon.jpg`）
+**3-1 ふつうの絵**
+
+- Gemini：新しいチャット
+- 添付：キノコン（`content/art/raw/kinokon.jpg`）
+- 保存する名前：`content/art/raw/mokomoko.png`
 
 ```
 Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
@@ -121,11 +136,23 @@ A single cute, fluffy monster for a kids' RPG: a round puffball body of thick cr
 Background: one flat, solid, pure blue color (#0050FF) only. No gradient, no floor, no cast shadow, no other objects.
 ```
 
-続けて、まばたき用（3章）→ `mokomoko-blink`
+**3-2 目を閉じた絵**
+
+- Gemini：3-1 と**同じチャットの続き**
+- 添付：3-1 でできた絵（`mokomoko.png`）
+- 保存する名前：`content/art/raw/mokomoko-blink.png`
+
+```
+Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors and the same flat blue background. Change only the eyes: make them gently closed, like happy curved lines. Do not move, redraw or add anything else.
+```
 
 ### 4. ドングリン（`donguri`）
 
-添付：キノコン（`content/art/raw/kinokon.jpg`）
+**4-1 ふつうの絵**
+
+- Gemini：新しいチャット
+- 添付：キノコン（`content/art/raw/kinokon.jpg`）
+- 保存する名前：`content/art/raw/donguri.png`
 
 ```
 Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
@@ -134,11 +161,23 @@ A single cute acorn monster for a kids' RPG: a glossy, round brown acorn body wi
 Background: one flat, solid, pure blue color (#0050FF) only. No gradient, no floor, no cast shadow, no other objects.
 ```
 
-続けて、まばたき用 → `donguri-blink`
+**4-2 目を閉じた絵**
+
+- Gemini：4-1 と**同じチャットの続き**
+- 添付：4-1 でできた絵（`donguri.png`）
+- 保存する名前：`content/art/raw/donguri-blink.png`
+
+```
+Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors and the same flat blue background. Change only the eyes: make them gently closed, like happy curved lines. Do not move, redraw or add anything else.
+```
 
 ### 5. ハナピョン（`hanapyon`）
 
-添付：キノコン（`content/art/raw/kinokon.jpg`）
+**5-1 ふつうの絵**
+
+- Gemini：新しいチャット
+- 添付：キノコン（`content/art/raw/kinokon.jpg`）
+- 保存する名前：`content/art/raw/hanapyon.png`
 
 ```
 Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
@@ -147,11 +186,23 @@ A single cute hopping flower sprite for a kids' RPG: a small round leaf-green bo
 Background: one flat, solid, pure blue color (#0050FF) only. No gradient, no floor, no cast shadow, no other objects.
 ```
 
-続けて、まばたき用 → `hanapyon-blink`
+**5-2 目を閉じた絵**
+
+- Gemini：5-1 と**同じチャットの続き**
+- 添付：5-1 でできた絵（`hanapyon.png`）
+- 保存する名前：`content/art/raw/hanapyon-blink.png`
+
+```
+Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors and the same flat blue background. Change only the eyes: make them gently closed, like happy curved lines. Do not move, redraw or add anything else.
+```
 
 ### 6. マイマイン（`maimain`）
 
-添付：キノコン（`content/art/raw/kinokon.jpg`）
+**6-1 ふつうの絵**
+
+- Gemini：新しいチャット
+- 添付：キノコン（`content/art/raw/kinokon.jpg`）
+- 保存する名前：`content/art/raw/maimain.png`
 
 ```
 Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
@@ -160,11 +211,23 @@ A single cute snail monster for a kids' RPG: a soft peach-colored body, a big sw
 Background: one flat, solid, pure blue color (#0050FF) only. No gradient, no floor, no cast shadow, no other objects.
 ```
 
-続けて、まばたき用 → `maimain-blink`
+**6-2 目を閉じた絵**
+
+- Gemini：6-1 と**同じチャットの続き**
+- 添付：6-1 でできた絵（`maimain.png`）
+- 保存する名前：`content/art/raw/maimain-blink.png`
+
+```
+Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors and the same flat blue background. Change only the eyes: make them gently closed, like happy curved lines. Do not move, redraw or add anything else.
+```
 
 ### 7. フクロン（`fukuron`）
 
-添付：キノコン（`content/art/raw/kinokon.jpg`）
+**7-1 ふつうの絵**
+
+- Gemini：新しいチャット
+- 添付：キノコン（`content/art/raw/kinokon.jpg`）
+- 保存する名前：`content/art/raw/fukuron.png`
 
 ```
 Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
@@ -173,11 +236,23 @@ A single cute owl monster for a kids' RPG: a round, plump body of soft brown and
 Background: one flat, solid, pure blue color (#0050FF) only. No gradient, no floor, no cast shadow, no other objects.
 ```
 
-続けて、まばたき用 → `fukuron-blink`
+**7-2 目を閉じた絵**
+
+- Gemini：7-1 と**同じチャットの続き**
+- 添付：7-1 でできた絵（`fukuron.png`）
+- 保存する名前：`content/art/raw/fukuron-blink.png`
+
+```
+Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors and the same flat blue background. Change only the eyes: make them gently closed, like happy curved lines. Do not move, redraw or add anything else.
+```
 
 ### 8. ノッソリ（`nossori`）
 
-添付：キノコン（`content/art/raw/kinokon.jpg`）
+**8-1 ふつうの絵**
+
+- Gemini：新しいチャット
+- 添付：キノコン（`content/art/raw/kinokon.jpg`）
+- 保存する名前：`content/art/raw/nossori.png`
 
 ```
 Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
@@ -186,11 +261,23 @@ A single cute old tortoise monster for a kids' RPG: a big rounded shell covered 
 Background: one flat, solid, pure blue color (#0050FF) only. No gradient, no floor, no cast shadow, no other objects.
 ```
 
-続けて、まばたき用 → `nossori-blink`（眉はそのまま、目だけ閉じる）
+**8-2 目を閉じた絵**
+
+- Gemini：8-1 と**同じチャットの続き**
+- 添付：8-1 でできた絵（`nossori.png`）
+- 保存する名前：`content/art/raw/nossori-blink.png`
+
+```
+Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors and the same flat blue background. Change only the eyes: make them gently closed, like happy curved lines. Do not move, redraw or add anything else.
+```
 
 ### 9. ブンブン（`bunbun`）
 
-添付：キノコン（`content/art/raw/kinokon.jpg`）
+**9-1 ふつうの絵**
+
+- Gemini：新しいチャット
+- 添付：キノコン（`content/art/raw/kinokon.jpg`）
+- 保存する名前：`content/art/raw/bunbun.png`
 
 ```
 Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
@@ -199,11 +286,23 @@ A single cute bumblebee monster for a kids' RPG: a round, fuzzy body with warm y
 Background: one flat, solid, pure blue color (#0050FF) only. No gradient, no floor, no cast shadow, no other objects.
 ```
 
-続けて、まばたき用 → `bunbun-blink`
+**9-2 目を閉じた絵**
+
+- Gemini：9-1 と**同じチャットの続き**
+- 添付：9-1 でできた絵（`bunbun.png`）
+- 保存する名前：`content/art/raw/bunbun-blink.png`
+
+```
+Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors and the same flat blue background. Change only the eyes: make them gently closed, like happy curved lines. Do not move, redraw or add anything else.
+```
 
 ### 10. ピヨコロ（`piyokoro`）
 
-添付：キノコン（`content/art/raw/kinokon.jpg`）
+**10-1 ふつうの絵**
+
+- Gemini：新しいチャット
+- 添付：キノコン（`content/art/raw/kinokon.jpg`）
+- 保存する名前：`content/art/raw/piyokoro.png`
 
 ```
 Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
@@ -212,11 +311,21 @@ A single cute chick monster for a kids' RPG: a perfectly round, fluffy yellow bo
 Background: one flat, solid, pure blue color (#0050FF) only. No gradient, no floor, no cast shadow, no other objects.
 ```
 
-続けて、まばたき用 → `piyokoro-blink`
+**10-2 目を閉じた絵**
+
+- Gemini：10-1 と**同じチャットの続き**
+- 添付：10-1 でできた絵（`piyokoro.png`）
+- 保存する名前：`content/art/raw/piyokoro-blink.png`
+
+```
+Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors and the same flat blue background. Change only the eyes: make them gently closed, like happy curved lines. Do not move, redraw or add anything else.
+```
 
 ### 11. フィールド（小川と橋。`field-forest-2`）
 
-添付：フィールドの入口（`content/art/raw/field-forest-1.jpg`）
+- Gemini：新しいチャット
+- 添付：フィールドの入口（`content/art/raw/field-forest-1.jpg`）
+- 保存する名前：`content/art/raw/field-forest-2.png`
 
 ```
 Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
@@ -226,7 +335,9 @@ The same first-person view as the attached image: the same camera, the same widt
 
 ### 12. フィールド（こけの岩。`field-forest-3`）
 
-添付：フィールドの入口（`content/art/raw/field-forest-1.jpg`）
+- Gemini：新しいチャット
+- 添付：フィールドの入口（`content/art/raw/field-forest-1.jpg`）
+- 保存する名前：`content/art/raw/field-forest-3.png`
 
 ```
 Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
@@ -236,7 +347,9 @@ The same first-person view as the attached image: the same camera, the same widt
 
 ### 13. フィールド（ボスの手前。`field-forest-4`）
 
-添付：フィールドの入口（`content/art/raw/field-forest-1.jpg`）
+- Gemini：新しいチャット
+- 添付：フィールドの入口（`content/art/raw/field-forest-1.jpg`）
+- 保存する名前：`content/art/raw/field-forest-4.png`
 
 ```
 Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
@@ -246,7 +359,9 @@ The same first-person view as the attached image: the same camera, the same widt
 
 ### 14. 地図（`map-world`）
 
-添付：戦闘の背景（`content/art/raw/bg-battle-forest.jpg`。絵柄の見本）
+- Gemini：新しいチャット
+- 添付：戦闘の背景（`content/art/raw/bg-battle-forest.jpg`。絵柄の見本）
+- 保存する名前：`content/art/raw/map-world.png`
 
 ```
 Use exactly the same art style as the attached image (outline, shading, colors, level of detail).

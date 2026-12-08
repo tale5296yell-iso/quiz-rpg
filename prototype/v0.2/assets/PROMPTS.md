@@ -65,6 +65,20 @@ The boss monster of the forest: a big, sturdy bear who guards the forest. Cool a
 Background: one flat, solid, pure blue color (#0050FF) only. No gradient, no floor, no cast shadow, no other objects.
 ```
 
+## 動きのための追加の絵（2026-12-08 に決定：ザコは まばたき、ボスは まばたき＋手足）
+
+### まばたき用（モンスターごとに1枚）
+
+元の絵を添付して（作ったチャットの続きでもよい）、次を送る。ファイル名は `<名前>-blink.png`（例：`kinokon-blink.png`）。目のまわりだけを使うので、ほかが少しずれても かまわない。
+
+```
+Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors and the same flat blue background. Change only the eyes: make them gently closed, like happy curved lines. Do not move, redraw or add anything else.
+```
+
+### ボスの手足用
+
+クマゴンができてから、頼み方を足す（腕のない版など）。
+
 ## できた画像の渡し方
 
 - PC で作業できるときは、`prototype/v0.2/assets/raw/` に上のファイル名で置く（raw は Git に入れない）

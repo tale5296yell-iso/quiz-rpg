@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SVG の見本（しってる！クエスト v0.2）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#1d2147;--win:#232a5c;--gold:#f2c75c;--cream:#fff8e6}
+  body{margin:0;background:#e9e4d6;font-family:"Zen Maru Gothic",sans-serif;color:var(--ink);display:flex;flex-wrap:wrap;gap:24px;justify-content:center;padding:24px}
+  .phone{width:375px;height:550px;border-radius:20px;overflow:hidden;position:relative;box-shadow:0 8px 24px #0003;background:#000}
+  .note{width:375px;font-size:14px;line-height:1.8}
+  .note h2{font-size:18px;margin:0 0 8px}
+  .stage{position:absolute;inset:0 0 auto 0;height:300px}
+  .win{position:absolute;left:10px;right:10px;background:var(--win);color:var(--cream);border-radius:10px;
+       border:3px solid var(--gold);box-shadow:inset 0 0 0 2px var(--win),inset 0 0 0 4px #ffffff40;padding:12px 16px}
+  .msg{bottom:118px;font-size:18px;line-height:1.9;letter-spacing:.04em;min-height:68px}
+  .msg .cursor{display:inline-block;animation:b 1s steps(2) infinite;color:var(--gold)}
+  @keyframes b{50%{opacity:0}}
+  .plate{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:#fff8e6ee;border:2px solid var(--ink);border-radius:999px;padding:2px 14px;font-weight:700;font-size:15px;white-space:nowrap}
+  .hpbar{position:absolute;top:44px;left:50%;transform:translateX(-50%);width:150px;height:10px;border:2px solid var(--ink);border-radius:6px;background:#fff;overflow:hidden}
+  .hpbar i{display:block;height:100%;width:70%;background:#58c46a}
+  .status{bottom:10px;display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;font-size:14px;font-weight:700;padding:10px 14px}
+  .bar{height:9px;border-radius:5px;background:#0006;overflow:hidden;margin-top:3px}
+  .bar i{display:block;height:100%}
+  .sp{grid-column:1/3;display:flex;align-items:center;gap:8px}
+  .sp .g{flex:1;display:flex;gap:4px}
+  .sp .g b{flex:1;height:10px;border-radius:3px;background:#ffffff26;border:1px solid #ffffff40}
+  .sp .g b.on{background:#ffb627;border-color:#ffe08a}
+  .mon{position:absolute;left:50%;top:128px;transform:translateX(-50%);animation:bob 2.4s ease-in-out infinite}
+  @keyframes bob{50%{transform:translate(-50%,-6px)}}
+  @media (prefers-reduced-motion:reduce){.mon,.msg .cursor{animation:none}}
+</style>
+</head>
+<body>
+
+<!-- 1. ザコ：キノコン -->
+<div class="phone" style="background:#a7d86d">
+  <svg class="stage" viewBox="0 0 375 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="375" height="300" fill="#bfe6f5"/>
+    <circle cx="300" cy="62" r="34" fill="#fff4c2"/>
+    <path d="M0 170 Q60 120 120 160 T250 150 T375 140 V300 H0Z" fill="#7cc576"/>
+    <g fill="#3f8a55">
+      <path d="M20 200 l28 -90 l28 90z"/><path d="M60 205 l24 -70 l24 70z"/>
+      <path d="M290 205 l26 -86 l26 86z"/><path d="M325 210 l22 -64 l22 64z"/>
+    </g>
+    <g fill="#6b4a32"><rect x="44" y="198" width="8" height="14"/><rect x="312" y="203" width="8" height="12"/></g>
+    <path d="M0 215 Q190 195 375 215 V300 H0Z" fill="#a7d86d"/>
+    <ellipse cx="187" cy="268" rx="70" ry="12" fill="#5f9e3e" opacity=".55"/>
+    <g fill="#ffffff" opacity=".8"><circle cx="70" cy="240" r="3"/><circle cx="76" cy="236" r="3"/><circle cx="300" cy="250" r="3"/></g>
+  </svg>
+  <div class="plate">キノコン　<span style="font-size:12px">じゃくてん：？</span></div>
+  <div class="hpbar"><i></i></div>
+  <svg class="mon" width="150" height="150" viewBox="0 0 150 150" role="img" aria-label="キノコン">
+    <path d="M52 78 Q48 128 75 132 Q102 128 98 78Z" fill="#fff1d6" stroke="#3a2a2a" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M14 82 Q20 22 75 18 Q130 22 136 82 Q75 96 14 82Z" fill="#e8504f" stroke="#3a2a2a" stroke-width="4" stroke-linejoin="round"/>
+    <g fill="#fff6ea"><ellipse cx="48" cy="46" rx="11" ry="9"/><ellipse cx="92" cy="36" rx="9" ry="7"/><ellipse cx="112" cy="62" rx="8" ry="6"/><ellipse cx="72" cy="66" rx="7" ry="5"/></g>
+    <g fill="#3a2a2a"><ellipse cx="64" cy="104" rx="5" ry="7"/><ellipse cx="86" cy="104" rx="5" ry="7"/></g>
+    <g fill="#fff"><circle cx="66" cy="101" r="2"/><circle cx="88" cy="101" r="2"/></g>
+    <path d="M70 116 Q75 121 80 116" fill="none" stroke="#3a2a2a" stroke-width="3" stroke-linecap="round"/>
+    <g fill="#f7a6a0" opacity=".8"><ellipse cx="56" cy="114" rx="5" ry="3"/><ellipse cx="94" cy="114" rx="5" ry="3"/></g>
+  </svg>
+  <div class="win msg">キノコンが あらわれた！<br>どの ジャンルで たたかう？<span class="cursor">▼</span></div>
+  <div class="win status">
+    <div>ゆうしゃ <span style="color:var(--gold)">Lv 3</span></div><div style="text-align:right">コンボ 2</div>
+    <div>HP 12/16<div class="bar"><i style="width:75%;background:#62d26f"></i></div></div>
+    <div>MP 4/7<div class="bar"><i style="width:57%;background:#5ab8ff"></i></div></div>
+    <div class="sp"><span style="font-size:12px">ひっさつ</span><span class="g"><b class="on"></b><b class="on"></b><b></b></span></div>
+  </div>
+</div>
+
+<!-- 2. ボス：クマゴン -->
+<div class="phone" style="background:#4f8f45">
+  <svg class="stage" viewBox="0 0 375 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="375" height="300" fill="#2f4a5e"/>
+    <g fill="#ffffff" opacity=".7"><circle cx="40" cy="40" r="1.5"/><circle cx="120" cy="25" r="1.2"/><circle cx="330" cy="50" r="1.5"/><circle cx="250" cy="20" r="1"/></g>
+    <circle cx="70" cy="70" r="26" fill="#fdf1b8"/>
+    <path d="M0 180 Q90 130 190 165 T375 150 V300 H0Z" fill="#2d6a4a"/>
+    <g fill="#1e4d37"><path d="M0 230 l40 -130 l40 130z"/><path d="M300 232 l38 -140 l38 140z"/><path d="M250 236 l26 -80 l26 80z"/></g>
+    <path d="M0 225 Q190 205 375 225 V300 H0Z" fill="#4f8f45"/>
+    <ellipse cx="187" cy="278" rx="100" ry="14" fill="#2b5c2a" opacity=".6"/>
+  </svg>
+  <div class="plate" style="background:#ffe9b0">★ ボス　クマゴン</div>
+  <div class="hpbar" style="width:200px"><i style="width:100%;background:#e85b4f"></i></div>
+  <svg class="mon" width="210" height="190" viewBox="0 0 210 190" role="img" aria-label="クマゴン" style="top:92px">
+    <g stroke="#2b1d16" stroke-width="5" stroke-linejoin="round">
+      <circle cx="52" cy="42" r="22" fill="#9a5b34"/><circle cx="158" cy="42" r="22" fill="#9a5b34"/>
+      <circle cx="52" cy="42" r="10" fill="#e9b98a" stroke-width="0"/><circle cx="158" cy="42" r="10" fill="#e9b98a" stroke-width="0"/>
+      <path d="M30 120 Q22 60 105 52 Q188 60 180 120 Q190 182 105 184 Q20 182 30 120Z" fill="#a8653a"/>
+      <ellipse cx="105" cy="138" rx="46" ry="38" fill="#f0c99a"/>
+      <path d="M58 92 L82 100" fill="none"/><path d="M152 92 L128 100" fill="none"/>
+    </g>
+    <g fill="#2b1d16"><ellipse cx="78" cy="108" rx="7" ry="8"/><ellipse cx="132" cy="108" rx="7" ry="8"/></g>
+    <g fill="#fff"><circle cx="80" cy="105" r="2.5"/><circle cx="134" cy="105" r="2.5"/></g>
+    <ellipse cx="105" cy="126" rx="12" ry="8" fill="#2b1d16"/>
+    <path d="M90 144 Q105 136 120 144" fill="none" stroke="#2b1d16" stroke-width="4" stroke-linecap="round"/>
+    <g fill="#fff"><path d="M94 141 l4 7 l4 -8z"/><path d="M108 140 l4 8 l4 -7z"/></g>
+    <path d="M70 52 l10 -18 l12 14 l13 -20 l13 20 l12 -14 l10 18z" fill="#f2c75c" stroke="#2b1d16" stroke-width="4" stroke-linejoin="round"/>
+  </svg>
+  <div class="win msg"><ruby>森<rt style="font-size:9px">もり</rt></ruby>の ぬし クマゴンが<br>あらわれた！<span class="cursor">▼</span></div>
+  <div class="win status">
+    <div>ゆうしゃ <span style="color:var(--gold)">Lv 4</span></div><div style="text-align:right">コンボ 3</div>
+    <div>HP 19/19<div class="bar"><i style="width:100%;background:#62d26f"></i></div></div>
+    <div>MP 9/9<div class="bar"><i style="width:100%;background:#5ab8ff"></i></div></div>
+    <div class="sp"><span style="font-size:12px;color:#ffd36b">ひっさつ OK！</span><span class="g"><b class="on"></b><b class="on"></b><b class="on"></b></span></div>
+  </div>
+</div>
+
+<div class="note">
+  <h2>見本で確かめたいこと</h2>
+  ・Claude が手で描く SVG の絵の水準（ゆるかわの線画＋ベタ塗り）<br>
+  ・背景（森の昼と夜）、敵の名札と HP、メッセージの窓、主人公の欄、ひっさつゲージの雰囲気<br>
+  ・画面は 375×550（iPhone SE の Safari の表示領域）<br>
+  ・試作ではここから、細部（影、ハイライト、表情の差分、攻撃の演出）を足して仕上げる<br>
+</div>
+</body>
+</html>

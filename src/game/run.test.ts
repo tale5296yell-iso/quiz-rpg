@@ -25,7 +25,7 @@ import { BALANCE } from './balance.ts'
 import { createGameContext, type GameContext } from './context.ts'
 import { nextLevelExp, playerLevel } from './progression.ts'
 import { floorByRate } from './rate.ts'
-import { step } from './run.ts'
+import { canExit, step } from './run.ts'
 import { lossAdvice, setDifficulty } from './save.ts'
 import type { GenreId } from './types.ts'
 
@@ -161,7 +161,6 @@ describe('無効な行動（同じ参照を返し、eventSeq も変わらない�
     invalid(save, { type: 'answer', choice: 'せいかい1' })
     invalid(save, { type: 'next' })
     invalid(save, { type: 'advance' })
-    invalid(save, { type: 'exit' })
     invalid(save, { type: 'retryBoss' })
     invalid(save, { type: 'restartArea' })
     invalid(save, { type: 'chooseGenre', genre: genreNotIn(save) })
@@ -590,6 +589,53 @@ describe('撤退と、難易度の変更（4.14・4.2）', () => {
     expect(exited.progress.exp).toBe(5)
     const again = start(exited, 2)
     expect(runOf(again)).toMatchObject({ hp: 10, mp: 5, combo: 0, defeatedCount: 0 })
+  })
+
+  it('戦闘中も撤退できる（ジャンル選択・出題・決着していない結果表示。M3 の D32）', () => {
+    const save = start(veteran(20))
+    const asked = choose(save, ctx)
+    const answered = answerWrong(asked, ctx)
+    expect(battleOf(answered).phase).toBe('result')
+    for (const s of [save, asked, answered]) {
+      expect(canExit(s)).toBe(true)
+      const exited = act(s, { type: 'exit' }, ctx)
+      expect(exited.run).toBeNull()
+      expect(exited.eventSeq).toBe(s.eventSeq + 1)
+      expect(exited.events).toEqual([])
+      // 経験値・記録・図鑑・連続敗北数・クリア済みは変わらない
+      expect(exited.progress).toEqual(s.progress)
+      expect(exited.records).toEqual(s.records)
+      expect(exited.bestiary).toEqual(s.bestiary)
+    }
+  })
+
+  it('決着がついた結果表示（敵か主人公の HP が0）では撤退できない', () => {
+    const save = start(fresh())
+    let won = save
+    for (let i = 0; i < 100 && battleOf(won).enemyHp > 0; i++) {
+      won = answerRight(choose(won, ctx), ctx)
+      if (battleOf(won).enemyHp > 0) won = act(won, { type: 'next' }, ctx)
+    }
+    expect(battleOf(won)).toMatchObject({ phase: 'result', enemyHp: 0 })
+    expect(canExit(won)).toBe(false)
+    expect(step(won, { type: 'exit', seq: won.eventSeq }, ctx)).toBe(won)
+    const dying: SaveV1 = { ...save, run: { ...runOf(save), hp: 1 } }
+    let lost = dying
+    for (let i = 0; i < 100 && runOf(lost).hp > 0; i++) {
+      lost = answerWrong(choose(lost, ctx), ctx)
+      if (runOf(lost).hp > 0) lost = act(lost, { type: 'next' }, ctx)
+    }
+    expect(battleOf(lost)).toMatchObject({ phase: 'result' })
+    expect(canExit(lost)).toBe(false)
+    expect(step(lost, { type: 'exit', seq: lost.eventSeq }, ctx)).toBe(lost)
+    // 「次へ」で勝敗を反映した後は出られる
+    expect(canExit(act(lost, { type: 'next' }, ctx))).toBe(true)
+  })
+
+  it('参照切れの run（エリアがない）からも撤退できる', () => {
+    const save = start(fresh())
+    const broken: SaveV1 = { ...save, run: { ...runOf(save), areaId: 'nowhere' } }
+    expect(act(broken, { type: 'exit' }, ctx).run).toBeNull()
   })
 
   it('難易度を戦闘中に変えても、次の戦闘から反映される', () => {

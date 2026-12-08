@@ -135,6 +135,14 @@ export function bestiarySummary(save: SaveV1, content: Content): BestiarySummary
   }
 }
 
+/**
+ * 直前の行動（ザコやボスへの勝利・ボスへの敗北）で覚えた呪文（M3 の D31）。
+ * 勝利の後の画面で止まるかを決める。events を読むのはここだけにする（M4 では events も保存する）。
+ */
+export function spellsLearnedOnWin(save: SaveV1): SpellId[] {
+  return save.events.flatMap((e) => (e.type === 'spellLearned' ? [e.spell] : []))
+}
+
 /** 敵の弱点が判明しているか（判明していれば、戦闘画面に最初から表示する） */
 export function isWeaknessKnown(save: SaveV1, monsterId: string): boolean {
   return save.bestiary[monsterId]?.status === 'weaknessKnown'

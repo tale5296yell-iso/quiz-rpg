@@ -1,6 +1,8 @@
 // 勝利の画面と「戦闘の間」（design.md 6.1、M3 の D2）。
-// ザコに勝ったら、結果と戦闘の間を1画面にする：［つぎへ すすむ］は next と advance、［エリアを でる］は next と exit。
-// 戦闘の間から再開したとき（battle が null）は、進み具合とボタンだけを出す。
+// ザコに勝ったときは、ふだんは戦闘画面のまま自動で次へ進む（D31）。この画面に来るのは、呪文を覚えたときだけ：
+// 呪文の説明をいちばん上に大きく出し、［次へ 進む］（next と advance）でタップを待つ。ここに出口は置かない
+// （1タップで次の戦闘に入り、撤退はそこで設定から。T4・D32）。
+// 戦闘の間から再開したとき（battle が null）は、進み具合と［次へ 進む］［エリアを 出る］を出す（設定のボタンがないため）。
 // ボスに勝ったら、エリアクリアの結果（記録・しんきろく・図鑑の1行）と［つぎへ］。
 
 import type { SaveV1 } from '../../data/saveSchema.ts'
@@ -13,7 +15,7 @@ import { COMMON, OUTCOME } from '../../text/screens.ts'
 import { Button } from '../components/Button.tsx'
 import { LearnedSpells, OutcomeList } from '../components/OutcomeList.tsx'
 import { Ruby } from '../components/Ruby.tsx'
-import { type OutcomeView, outcomeView } from '../view/outcomeView.ts'
+import { nextIsBoss, type OutcomeView, outcomeView } from '../view/outcomeView.ts'
 import { type PlayProps, sendGame } from './shared.ts'
 
 function Progress({ save, ctx }: { readonly save: SaveV1; readonly ctx: GameContext }) {
@@ -90,11 +92,8 @@ function MonsterNote({
 export function VictoryScreen({ save, ctx, dispatch, guard }: PlayProps) {
   const mode = save.profile.display
   const view = outcomeView(save, ctx)
-  const run = save.run
-  const area = run === null ? undefined : ctx.index.areaById.get(run.areaId)
   // 戦闘の間（battle が null）なら next を送らない
-  const prefix: ActionBody[] = view === null ? [] : [{ type: 'next' }]
-  const nextIsBoss = run !== null && area !== undefined && run.defeatedCount >= area.stageCount
+  const prefix: readonly ActionBody[] = view === null ? [] : [{ type: 'next' }]
 
   if (view?.isBoss) {
     const cleared = view.cleared
@@ -162,15 +161,19 @@ export function VictoryScreen({ save, ctx, dispatch, guard }: PlayProps) {
       ) : null}
       <Progress save={save} ctx={ctx} />
       <Button onClick={guard(() => sendGame(dispatch, save, [...prefix, { type: 'advance' }]))}>
-        <Ruby text={say(nextIsBoss ? OUTCOME.advanceBoss : OUTCOME.advance)} mode={mode} />
+        <Ruby
+          text={say(nextIsBoss(save, ctx) ? OUTCOME.advanceBoss : OUTCOME.advance)}
+          mode={mode}
+        />
       </Button>
-      <Button
-        variant="secondary"
-        onClick={guard(() => sendGame(dispatch, save, [...prefix, { type: 'exit' }]))}
-      >
-        <Ruby text={say(OUTCOME.exit)} mode={mode} />
-      </Button>
-      {view !== null ? <MonsterNote view={view} mode={mode} /> : null}
+      {view === null ? (
+        <Button
+          variant="secondary"
+          onClick={guard(() => sendGame(dispatch, save, [{ type: 'exit' }]))}
+        >
+          <Ruby text={say(OUTCOME.exit)} mode={mode} />
+        </Button>
+      ) : null}
     </main>
   )
 }

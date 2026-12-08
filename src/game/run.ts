@@ -53,19 +53,35 @@ export function step(save: SaveV1, action: Action, ctx: GameContext): SaveV1 {
   return { ...outcome.save, events: [...outcome.events], eventSeq: save.eventSeq + 1 }
 }
 
+/**
+ * エリアを出られるか（撤退。design.md 4.14、M3 の D32）。run があればいつでも出られる（戦闘中も）。
+ * ただし、決着がついた結果表示（敵か主人公の HP が0）では出られない
+ * （「次へ」で勝敗を反映する前に出ると、敗北の記録や勝利の経験値をすり抜けるため）。
+ * 画面も同じ関数で［エリアを 出る］を出すかを決める。
+ */
+export function canExit(save: SaveV1): boolean {
+  const run = save.run
+  if (run === null) return false
+  const battle = run.battle
+  return !(battle !== null && battle.phase === 'result' && (battle.enemyHp === 0 || run.hp === 0))
+}
+
 function apply(save: SaveV1, action: Action, ctx: GameContext): Outcome | null {
   const run = save.run
   if (action.type === 'startArea') {
     return run === null ? startArea(save, action.areaId, action.seed, ctx) : null
   }
   if (run === null) return null
+  // 撤退はエリアやモンスターを引く前に判定する（参照切れの run からも出られるように）
+  if (action.type === 'exit') {
+    return canExit(save) ? { save: { ...save, run: null }, events: [] } : null
+  }
   const area = ctx.index.areaById.get(run.areaId)
   if (area === undefined) return null
   const battle = run.battle
 
   if (battle === null) {
     if (action.type === 'advance') return advance(save, run, area, ctx)
-    if (action.type === 'exit') return { save: { ...save, run: null }, events: [] }
     return null
   }
   const monster = ctx.index.monsterById.get(battle.monsterId)
@@ -92,7 +108,6 @@ function apply(save: SaveV1, action: Action, ctx: GameContext): Outcome | null {
     case 'lost':
       if (action.type === 'retryBoss' && battle.isBoss) return retryBoss(c)
       if (action.type === 'restartArea') return restartArea(c)
-      if (action.type === 'exit') return { save: { ...save, run: null }, events: [] }
       return null
   }
 }

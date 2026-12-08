@@ -13,6 +13,8 @@ export const BATTLE = {
   ),
   chooseGenre: t('bubble', 'ジャンルを {選|えら}ぼう'),
   correct: t('bubble', '〇 {正解|せいかい}！'),
+  /** 結果表示の要約で、必殺技や効果抜群が出たとき（「正解！」を省いて1行に収める） */
+  correctMark: t('label', '〇'),
   wrong: t('bubble', '× {残念|ざんねん}…'),
   answerIs: t('bubble', '{答|こた}えは「<choice>」'),
   /** 不正解の結果表示（「× 残念…」は cue で伝えたので省き、解説の場所を空ける） */
@@ -30,13 +32,17 @@ export const BATTLE = {
   defeated: t('bubble', '<monster>を {倒|たお}した！'),
   playerDefeated: t('bubble', 'やられて しまった…'),
   expGained: t('bubble', '{経験値|けいけんち} +<exp>'),
-  levelUp: t('bubble', 'レベルアップ！'),
+  levelUp: t('bubble', 'レベルアップ！ Lv<level>'),
+  /** ザコに勝った後、ボスまでの残り（戦闘の間の画面の代わり。M3 の D31） */
+  bossAhead: t('bubble', 'あと <n>{匹|ひき}で ボス！'),
+  bossNext: t('bubble', 'いよいよ ボスだ！'),
+  /** とどめの一撃の結果表示で、要約の末尾に添える */
+  defeatedTag: t('label', '{倒|たお}した！'),
   comboReset: t('bubble', 'コンボが {途切|とぎ}れた'),
   areaCleared: t('bubble', '<area> クリア！'),
   combo: t('label', 'コンボ <n>'),
   comboHintSpecial: t('label', 'あと 1{回|かい}で {必殺技|ひっさつわざ}！'),
   comboHintSuper: t('label', '{超必殺|ちょうひっさつ}まで あと <n>{回|かい}'),
-  explain: t('half', '{実|じつ}は…'),
   next: t('wide', '{次|つぎ}へ'),
   spells: t('half', '{呪文|じゅもん}'),
   mpCost: t('label', 'MP <mp>'),

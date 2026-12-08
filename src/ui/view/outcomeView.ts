@@ -10,6 +10,7 @@ import {
   type LossAdvice,
   lossAdvice,
   playerStatus,
+  spellsLearnedOnWin,
 } from '../../game/save.ts'
 import type { GenreId, SpellId } from '../../game/types.ts'
 
@@ -87,7 +88,7 @@ export function outcomeView(save: SaveV1, ctx: GameContext): OutcomeView | null 
             maxHpGain: levelUps.reduce((sum, e) => sum + e.maxHpGain, 0),
             maxMpGain: levelUps.reduce((sum, e) => sum + e.maxMpGain, 0),
           },
-    spellsLearned: eventsOf(events, 'spellLearned').map((e) => e.spell),
+    spellsLearned: spellsLearnedOnWin(save),
     toNextLevel: status.nextLevelExp === null ? null : status.nextLevelExp - status.exp,
     weakness: isWeaknessKnown(save, monster.id) ? monster.weakness : null,
     enemyHpLeft: battle.phase === 'lost' ? battle.enemyHp : null,
@@ -109,4 +110,11 @@ export function outcomeView(save: SaveV1, ctx: GameContext): OutcomeView | null 
     bestiary: { met: summary.met, total: summary.total, known: summary.weaknessKnown },
     advice: lossAdvice(save, area.id, ctx.balance),
   }
+}
+
+/** 次の戦闘がボスか（ザコをすべて倒した後。［ボスに 挑む］の文言に使う） */
+export function nextIsBoss(save: SaveV1, ctx: GameContext): boolean {
+  const run = save.run
+  const area = run === null ? undefined : ctx.index.areaById.get(run.areaId)
+  return run !== null && area !== undefined && run.defeatedCount >= area.stageCount
 }

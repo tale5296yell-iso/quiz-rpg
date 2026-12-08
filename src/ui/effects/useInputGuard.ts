@@ -8,7 +8,11 @@ import { acceptInput } from './playback.ts'
  * scene は場面の識別子（画面・eventSeq・開いているモーダルなど）。描いた時刻は effect で記録するので、
  * 描いた直後（effect の前）のタップと、前の場面で作ったハンドラーのタップは、どちらも捨てる。
  */
-export function useInputGuard(scene: string, playing: boolean): (fn: () => void) => () => void {
+export function useInputGuard(
+  scene: string,
+  playing: boolean,
+  guardMs: number,
+): (fn: () => void) => () => void {
   const shown = useRef<{ readonly scene: string; readonly at: number } | null>(null)
   useEffect(() => {
     shown.current = { scene, at: performance.now() }
@@ -17,8 +21,8 @@ export function useInputGuard(scene: string, playing: boolean): (fn: () => void)
     (fn: () => void) => () => {
       const s = shown.current
       const shownAt = s !== null && s.scene === scene ? s.at : null
-      if (acceptInput(performance.now(), shownAt, playing)) fn()
+      if (acceptInput(performance.now(), shownAt, playing, guardMs)) fn()
     },
-    [scene, playing],
+    [scene, playing, guardMs],
   )
 }

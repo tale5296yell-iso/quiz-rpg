@@ -204,6 +204,16 @@ export function parseContent(
         `名前が長すぎます（${nameLength}文字。目安は${balance.contentLimits.monsterName}文字まで）`,
       )
     }
+    const descriptionLength = plainLength(m.description)
+    if (
+      descriptionLength !== null &&
+      descriptionLength > balance.contentLimits.monsterDescription
+    ) {
+      warning(
+        `${where} description`,
+        `説明文が長すぎます（${descriptionLength}文字。目安は${balance.contentLimits.monsterDescription}文字まで）`,
+      )
+    }
   }
 
   // ── エリア ──

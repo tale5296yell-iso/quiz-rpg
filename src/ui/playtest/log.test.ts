@@ -27,7 +27,18 @@ function game(state: AppState, bodies: ActionBody[], via: Via = 'button', second
     via,
     now: clock,
   })
-  return appReducer(next, { type: 'playbackDone', key: playKey(saveOf(next)) })
+  return finishPlayback(next)
+}
+
+/** 演出を最後まで再生したことにする（自動で次の戦闘へ進んだら、その演出も） */
+function finishPlayback(state: AppState): AppState {
+  let current = state
+  for (let i = 0; i < 10; i++) {
+    const save = currentSave(current)
+    if (save === null || current.playedKey === playKey(save)) return current
+    current = appReducer(current, { type: 'playbackDone', key: playKey(save), now: clock })
+  }
+  throw new Error('再生が終わりません')
 }
 
 function start(): AppState {
@@ -88,6 +99,56 @@ describe('プレイテストの記録', () => {
     expect(summary).toContain(`不正解だった問題：${current.question.id} ★1 ikimono 25秒`)
     expect(summary).toContain(`20秒以上かかった問題：${current.question.id}`)
     expect(summary).toContain('1問目に弱点を選んだ：はい')
+  })
+
+  it('結果表示を見ていた秒数（演出の終わりから次へまで）を、正解・不正解に分けて記録する（D33）', () => {
+    let s = start()
+    s = game(s, [{ type: 'chooseGenre', genre: 'ikimono' }])
+    const current = battle(s).current
+    if (current === null) throw new Error('出題中ではありません')
+    const wrong = current.choiceOrder.find((c) => c !== current.question.correct) ?? ''
+    s = game(s, [{ type: 'answer', choice: wrong }], 'button', 3)
+    s = game(s, [{ type: 'next' }], 'button', 4)
+    expect(entries(s, 'resultRead')).toEqual([
+      expect.objectContaining({ correct: false, seconds: 4 }),
+    ])
+    expect(summarizeLog(playerLog(s), () => 'T')).toContain(
+      '不正解の結果表示を見ていた秒数：中央値 4秒',
+    )
+  })
+
+  it('結果表示の演出が終わらないまま次へ進んだら、前の問題の結果表示と結び付けない', () => {
+    let s = start()
+    s = game(s, [{ type: 'chooseGenre', genre: 'ikimono' }])
+    s = answerBy(s, true)
+    s = game(s, [{ type: 'next' }])
+    expect(entries(s, 'resultRead')).toHaveLength(1)
+    s = game(s, [{ type: 'chooseGenre', genre: 'ikimono' }])
+    // 2問目は演出を終えずに（playbackDone なしで）次へ
+    const current = battle(s).current
+    if (current === null) throw new Error('出題中ではありません')
+    clock += 1000
+    s = appReducer(s, {
+      type: 'game',
+      seq: saveOf(s).eventSeq,
+      bodies: [{ type: 'answer', choice: current.question.correct }],
+      via: 'button',
+      now: clock,
+    })
+    s = game(s, [{ type: 'next' }], 'button', 30)
+    expect(entries(s, 'resultRead')).toHaveLength(1)
+  })
+
+  it('戦闘中の撤退を、場面と何体目かとともに記録する（D33）', () => {
+    let s = start()
+    s = game(s, [{ type: 'chooseGenre', genre: 'ikimono' }])
+    s = game(s, [{ type: 'exit' }])
+    expect(entries(s, 'retreat')).toEqual([
+      expect.objectContaining({ phase: 'question', battle: 'tutorial', defeatedCount: 0 }),
+    ])
+    expect(summarizeLog(playerLog(s), () => 'T')).toContain(
+      'エリアを出た：チュートリアル戦の出題中（0体を倒した後）',
+    )
   })
 
   it('呪文：ショートカットかメニューか、危険時の案内が出ていたか', () => {

@@ -28,7 +28,7 @@ import { TitleScreen } from './ui/screens/TitleScreen.tsx'
 import { VictoryScreen } from './ui/screens/VictoryScreen.tsx'
 import { appReducer, initialState } from './ui/state/appReducer.ts'
 import { currentSave, readyCtx } from './ui/state/appState.ts'
-import { sceneKey, screenOf } from './ui/state/screen.ts'
+import { inputGuardMs, sceneKey, screenOf } from './ui/state/screen.ts'
 
 /** 開発用パネル（本番のビルドでは import.meta.env.DEV が false になり、チャンクごと消える。D21） */
 const DebugPanel = import.meta.env.DEV ? lazy(() => import('./dev/DebugPanel.tsx')) : null
@@ -90,7 +90,7 @@ export function App() {
   const playback = usePlayback(state, dispatch, ctx)
   const screen = screenOf(state, playback.playing)
   const scene = sceneKey(state, screen, playback.playing)
-  const guard = useInputGuard(scene, playback.playing)
+  const guard = useInputGuard(scene, playback.playing, inputGuardMs(state, screen))
   const mode = save?.profile.display ?? 'furigana'
   const base: ScreenProps = { state, dispatch, guard, mode }
 

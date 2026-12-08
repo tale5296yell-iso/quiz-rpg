@@ -5,13 +5,15 @@ import { fixtureContent } from '../../../tests/fixtures/content.ts'
 import type { SaveV1 } from '../../data/saveSchema.ts'
 import { BALANCE } from '../../game/balance.ts'
 import type { ActionBody } from '../../game/run.ts'
+import { spellsLearnedOnWin } from '../../game/save.ts'
 import { DEFAULT_DEVICE } from '../device/deviceSettings.ts'
+import { INPUT_GUARD_MS, LONG_INPUT_GUARD_MS } from '../effects/playback.ts'
 import { emptyLog } from '../playtest/log.ts'
 import { UI_TIP } from '../view/battleView.ts'
 import { appReducer, initialState } from './appReducer.ts'
 import { type AppAction, type AppState, currentSave, isPlaying, playKey } from './appState.ts'
 import { normalizePlayerName } from './playerName.ts'
-import { type Screen, screenOf } from './screen.ts'
+import { autoAdvanceOf, inputGuardMs, type Screen, screenOf } from './screen.ts'
 
 let clock = 1_000_000
 
@@ -43,9 +45,16 @@ function game(
   return finishPlayback(next)
 }
 
+/** 演出を最後まで再生したことにする（自動で次の戦闘へ進んだら、その演出も） */
 function finishPlayback(state: AppState): AppState {
-  const save = currentSave(state)
-  return save === null ? state : dispatch(state, { type: 'playbackDone', key: playKey(save) })
+  let current = state
+  for (let i = 0; i < 10; i++) {
+    const save = currentSave(current)
+    if (save === null || current.playedKey === playKey(save)) return current
+    clock += 1000
+    current = dispatch(current, { type: 'playbackDone', key: playKey(save), now: clock })
+  }
+  throw new Error('再生が終わりません')
 }
 
 function screen(state: AppState): Screen {
@@ -306,26 +315,84 @@ describe('appReducer：その他', () => {
     expect(normalizePlayerName('た{ろ|う}')).toBeNull()
   })
 
-  it('演出があれば、再生が終わるまで再生中。勝利の画面は再生の後', () => {
+  /** 経験値を exp にしてからエリアに入り、とどめの一撃の結果表示まで進める。最後の「次へ」の演出は止めたまま返す */
+  function wonWith(exp: number): AppState {
     let s = enterForest(ready())
-    s = turn(s, true, 'ikimono')
-    // 決着の直前まで進め、最後の next の演出を止めたままにする
-    while (battle(s).phase !== 'result' || (saveOf(s).run?.battle?.enemyHp ?? 1) > 0) {
-      const asked = game(s, [{ type: 'chooseGenre', genre: 'ikimono' }])
-      s = answer(asked, true)
-      if ((saveOf(s).run?.battle?.enemyHp ?? 1) > 0) s = game(s, [{ type: 'next' }])
+    s = dispatch(s, {
+      type: 'debug',
+      apply: (save) => ({ ...save, progress: { ...save.progress, exp } }),
+    })
+    while (battle(s).phase !== 'result' || battle(s).enemyHp > 0) {
+      s = answer(game(s, [{ type: 'chooseGenre', genre: 'ikimono' }]), true)
+      if (battle(s).enemyHp > 0) s = game(s, [{ type: 'next' }])
     }
-    const won = dispatch(s, {
+    clock += 1000
+    return dispatch(s, {
       type: 'game',
       seq: saveOf(s).eventSeq,
       bodies: [{ type: 'next' }],
       via: 'button',
       now: clock,
     })
+  }
+
+  it('演出があれば、再生が終わるまで再生中。ザコに勝ったら、再生の後に自動で次の戦闘へ（D31）', () => {
+    const won = wonWith(0)
     expect(battle(won).phase).toBe('won')
+    expect(spellsLearnedOnWin(saveOf(won))).toEqual([])
     expect(isPlaying(won)).toBe(true)
     expect(screen(won)).toBe('battle')
-    expect(screen(finishPlayback(won))).toBe('victory')
+    const key = playKey(saveOf(won))
+    clock += 1000
+    const done = dispatch(won, { type: 'playbackDone', key, now: clock })
+    // 次の戦闘が始まり、その演出を再生している
+    expect(battle(done).phase).toBe('selectGenre')
+    expect(saveOf(done).eventSeq).toBe(saveOf(won).eventSeq + 2)
+    expect(isPlaying(done)).toBe(true)
+    expect(screen(done)).toBe('battle')
+    // 同じ playbackDone をもう一度送っても、1回分しか進まない
+    expect(dispatch(done, { type: 'playbackDone', key, now: clock })).toBe(done)
+  })
+
+  it('ザコの勝利で呪文を覚えたら、戦闘の間で止まり、入力止めが長い（T4）', () => {
+    const won = wonWith((BALANCE.expTable[1] ?? 0) - 1)
+    expect(spellsLearnedOnWin(saveOf(won))).toEqual(['miyaburu'])
+    expect(screen(won)).toBe('battle')
+    clock += 1000
+    const done = dispatch(won, { type: 'playbackDone', key: playKey(saveOf(won)), now: clock })
+    expect(battle(done).phase).toBe('won')
+    expect(screen(done)).toBe('victory')
+    expect(autoAdvanceOf(done)).toBeNull()
+    expect(inputGuardMs(done, 'victory')).toBe(LONG_INPUT_GUARD_MS)
+    expect(inputGuardMs(won, 'battle')).toBe(INPUT_GUARD_MS)
+  })
+
+  it('設定を開いている間は自動で進まず、閉じたら進む', () => {
+    const won = wonWith(0)
+    const opened = dispatch(won, { type: 'settings', open: true, now: clock })
+    const done = dispatch(opened, { type: 'playbackDone', key: playKey(saveOf(won)), now: clock })
+    expect(battle(done).phase).toBe('won')
+    const closed = dispatch(done, { type: 'settings', open: false, now: clock })
+    expect(battle(closed).phase).toBe('selectGenre')
+  })
+
+  it('撤退の確かめは設定を開いているときだけ。撤退するとマップへ', () => {
+    const s = enterForest(ready())
+    expect(dispatch(s, { type: 'confirmExit', open: true })).toBe(s)
+    const opened = dispatch(s, { type: 'settings', open: true, now: clock })
+    const confirming = dispatch(opened, { type: 'confirmExit', open: true })
+    expect(confirming.confirmExit).toBe(true)
+    const exited = dispatch(confirming, {
+      type: 'game',
+      seq: saveOf(confirming).eventSeq,
+      bodies: [{ type: 'exit' }],
+      via: 'button',
+      now: clock,
+    })
+    expect(saveOf(exited).run).toBeNull()
+    expect(exited.route).toBe('map')
+    expect(exited.settingsOpen).toBe(false)
+    expect(exited.confirmExit).toBe(false)
   })
 
   it('★の先出しを切り替えると、ctx の balance に反映される', () => {

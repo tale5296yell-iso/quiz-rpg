@@ -9,7 +9,8 @@ import { DEFAULT_DEVICE } from '../device/deviceSettings.ts'
 import { emptyLog } from '../playtest/log.ts'
 import { appReducer, initialState } from './appReducer.ts'
 import type { AppState, Route } from './appState.ts'
-import { sceneKey, screenOf } from './screen.ts'
+import { playKey } from './appState.ts'
+import { autoAdvanceOf, sceneKey, screenOf } from './screen.ts'
 
 const ctx = fixtureContext('full')
 
@@ -48,7 +49,15 @@ describe('screenOf', () => {
     if (battle === null) throw new Error('戦闘中ではありません')
     const won: SaveV1 = { ...inBattle, run: { ...run, battle: { ...battle, phase: 'won' } } }
     expect(screenOf(stateWith(won, 'play'), true)).toBe('battle')
-    expect(screenOf(stateWith(won, 'play'), false)).toBe('victory')
+    // ザコの勝利で呪文を覚えていなければ、戦闘画面のまま（自動で次へ。D31）
+    expect(screenOf(stateWith(won, 'play'), false)).toBe('battle')
+    const learned: SaveV1 = { ...won, events: [{ type: 'spellLearned', spell: 'iyashi' }] }
+    expect(screenOf(stateWith(learned, 'play'), false)).toBe('victory')
+    const boss: SaveV1 = {
+      ...inBattle,
+      run: { ...run, battle: { ...battle, phase: 'won', isBoss: true } },
+    }
+    expect(screenOf(stateWith(boss, 'play'), false)).toBe('victory')
     const lost: SaveV1 = { ...inBattle, run: { ...run, battle: { ...battle, phase: 'lost' } } }
     expect(screenOf(stateWith(lost, 'play'), false)).toBe('defeat')
   })
@@ -60,5 +69,35 @@ describe('screenOf', () => {
     expect(sceneKey({ ...state, spellMenuOpen: true }, 'battle', false)).not.toBe(
       sceneKey(state, 'battle', false),
     )
+  })
+})
+
+describe('autoAdvanceOf（D31）', () => {
+  const run = runOf(inBattle)
+  const battle = run.battle
+  if (battle === null) throw new Error('戦闘中ではありません')
+  const won: SaveV1 = { ...inBattle, run: { ...run, battle: { ...battle, phase: 'won' } } }
+  const played = (save: SaveV1): AppState => ({
+    ...stateWith(save, 'play'),
+    playedKey: playKey(save),
+  })
+
+  it('ザコに勝ち、再生し終え、モーダルが閉じていれば、次へと前進を返す', () => {
+    expect(autoAdvanceOf(played(won))).toEqual([{ type: 'next' }, { type: 'advance' }])
+  })
+
+  it('再生中・モーダル・呪文の習得・ボス・戦闘中では null', () => {
+    expect(autoAdvanceOf(stateWith(won, 'play'))).toBeNull()
+    expect(autoAdvanceOf({ ...played(won), settingsOpen: true })).toBeNull()
+    expect(autoAdvanceOf({ ...played(won), confirmExit: true })).toBeNull()
+    const learned: SaveV1 = { ...won, events: [{ type: 'spellLearned', spell: 'iyashi' }] }
+    expect(autoAdvanceOf(played(learned))).toBeNull()
+    const boss: SaveV1 = {
+      ...won,
+      run: { ...run, battle: { ...battle, phase: 'won', isBoss: true } },
+    }
+    expect(autoAdvanceOf(played(boss))).toBeNull()
+    expect(autoAdvanceOf(played(inBattle))).toBeNull()
+    expect(autoAdvanceOf({ ...played(won), route: 'map' })).toBeNull()
   })
 })

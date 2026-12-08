@@ -35,8 +35,8 @@ export type AppState = {
   readonly route: Route
   readonly settingsOpen: boolean
   readonly spellMenuOpen: boolean
-  /** 正解のときの「じつは…」を開いた */
-  readonly explanationOpen: boolean
+  /** 撤退の確かめを開いている（設定のモーダルの上。sceneKey に含めて入力止めを効かせる。M3 の T7） */
+  readonly confirmExit: boolean
   readonly device: DeviceSettings
   /** 再生し終えた演出の key（`save.id:eventSeq`）。D23 */
   readonly playedKey: string | null
@@ -45,7 +45,7 @@ export type AppState = {
 }
 
 /** 行動を、どこから操作したか（プレイテストの記録に使う） */
-export type Via = 'shortcut' | 'menu' | 'button'
+export type Via = 'shortcut' | 'menu' | 'button' | 'auto'
 
 export type AppAction =
   | { readonly type: 'contentLoaded'; readonly content: Content; readonly balance: Balance }
@@ -72,12 +72,12 @@ export type AppAction =
   | { readonly type: 'setDifficulty'; readonly difficulty: Difficulty; readonly now: number }
   | { readonly type: 'setDisplay'; readonly display: DisplayMode; readonly now: number }
   | { readonly type: 'spellMenu'; readonly open: boolean; readonly now: number }
-  | { readonly type: 'revealExplanation'; readonly now: number }
-  | { readonly type: 'settings'; readonly open: boolean }
+  | { readonly type: 'settings'; readonly open: boolean; readonly now: number }
+  | { readonly type: 'confirmExit'; readonly open: boolean }
   | { readonly type: 'resetTutorial'; readonly playerId: string }
   | { readonly type: 'setDevice'; readonly device: DeviceSettings }
   | { readonly type: 'clearLog'; readonly playerId: string | 'all' }
-  | { readonly type: 'playbackDone'; readonly key: string }
+  | { readonly type: 'playbackDone'; readonly key: string; readonly now: number }
   | { readonly type: 'cueSkipped'; readonly cue: CueKind; readonly now: number }
   /** 開発用パネルから（D21）。reducer は src/dev を import しない */
   | { readonly type: 'debug'; readonly apply: (save: SaveV1) => SaveV1 }

@@ -7,7 +7,7 @@ import { type GenreId, type SpellId, STARS, type Stars } from '../../game/types.
 import { BATTLE } from '../../text/battle.ts'
 import { say } from '../../text/entry.ts'
 import { GENRE_TEXT, SPELL_TEXT } from '../../text/names.ts'
-import { COMMON } from '../../text/screens.ts'
+import { COMMON, OUTCOME } from '../../text/screens.ts'
 import { Bubble } from '../components/Bubble.tsx'
 import { Button } from '../components/Button.tsx'
 import { HpBar } from '../components/HpBar.tsx'
@@ -15,19 +15,53 @@ import { Modal } from '../components/Modal.tsx'
 import { Ruby } from '../components/Ruby.tsx'
 import type { CueKind } from '../effects/timeline.ts'
 import { type BattleView, battleView, type Highlight } from '../view/battleView.ts'
+import { nextIsBoss } from '../view/outcomeView.ts'
 import { type PlayProps, sendGame } from './shared.ts'
 
 /** 手応えの中心の cue（大きく出す） */
-const STRONG_CUES: ReadonlySet<CueKind> = new Set(['weaknessHit', 'special', 'super', 'opening'])
+const STRONG_CUES: ReadonlySet<CueKind> = new Set([
+  'weaknessHit',
+  'special',
+  'super',
+  'opening',
+  'levelUp',
+  'bossAppear',
+])
 
-/** 結果表示に残す攻撃の要約（語と語の間は空白で区切る） */
-function attackSummary(attack: NonNullable<NonNullable<BattleView['result']>['attack']>): string {
-  const parts: string[] = []
-  if (attack.kind === 'super') parts.push(say(BATTLE.super))
-  if (attack.kind === 'special') parts.push(say(attack.opening ? BATTLE.opening : BATTLE.special))
-  if (attack.weakness) parts.push(say(BATTLE.weaknessHit))
-  parts.push(say(BATTLE.damage, { damage: attack.damage }))
-  return parts.join(' ')
+/** 決着の後の cue（問題の★とジャンルの行を出さない） */
+const AFTER_BATTLE: ReadonlySet<CueKind> = new Set([
+  'defeated',
+  'expGained',
+  'levelUp',
+  'monsterNote',
+  'bossAhead',
+  'playerDefeated',
+])
+
+type SummaryPart = { readonly text: string; readonly tone: 'strong' | 'weakness' | 'plain' }
+
+/** 結果表示に残す攻撃の要約。手応えの語は色を付けて残す（必殺技は琥珀色、効果抜群は赤） */
+function attackSummary(
+  attack: NonNullable<NonNullable<BattleView['result']>['attack']>,
+): SummaryPart[] {
+  const parts: SummaryPart[] = []
+  if (attack.kind === 'super') parts.push({ text: say(BATTLE.super), tone: 'strong' })
+  if (attack.kind === 'special')
+    parts.push({ text: say(attack.opening ? BATTLE.opening : BATTLE.special), tone: 'strong' })
+  if (attack.weakness) parts.push({ text: say(BATTLE.weaknessHit), tone: 'weakness' })
+  parts.push({ text: say(BATTLE.damage, { damage: attack.damage }), tone: 'plain' })
+  return parts
+}
+
+const TONE_CLASS: Readonly<Record<SummaryPart['tone'], string>> = {
+  strong: 'text-amber-600',
+  weakness: 'text-rose-600',
+  plain: '',
+}
+
+/** 進み具合（●○○○ → ボス）。● は倒したザコ */
+function progressDots(defeated: number, stages: number): string {
+  return '●'.repeat(Math.min(defeated, stages)) + '○'.repeat(Math.max(0, stages - defeated))
 }
 
 function starsText(stars: Stars): string {
@@ -83,11 +117,18 @@ export function BattleScreen(props: PlayProps) {
       <header className="flex items-center gap-2">
         <button
           type="button"
-          onClick={guard(() => dispatch({ type: 'settings', open: true }))}
+          onClick={guard(() => dispatch({ type: 'settings', open: true, now: Date.now() }))}
           className="text-ui min-h-14 min-w-14 rounded-2xl border-2 border-[var(--wood)] bg-[var(--parchment)] px-2 text-sm font-bold shadow-[0_3px_0_var(--wood-dark)]"
         >
           <Ruby text={say(COMMON.settings)} mode={mode} />
         </button>
+        {/* 進み具合（T6）。ヘッダーの高さは変えない */}
+        <span className="text-ui text-sm font-bold whitespace-nowrap text-stone-700">
+          {view.progress.isBoss
+            ? null
+            : `${progressDots(view.progress.defeated, view.progress.stages)} → `}
+          <Ruby text={say(OUTCOME.boss)} mode={mode} />
+        </span>
         <div className="flex flex-1 flex-col items-end">
           <span className="text-lg font-bold">
             <Ruby text={view.monster.name} mode={mode} />
@@ -125,7 +166,7 @@ export function BattleScreen(props: PlayProps) {
         bubble={bubble}
         mode={mode}
         showQuestionId={showQuestionId}
-        explanationOpen={state.explanationOpen}
+        cueSub={cue?.sub ?? null}
       />
 
       <ChoiceGrid {...props} view={view} highlight={highlight} />
@@ -142,21 +183,24 @@ export function BattleScreen(props: PlayProps) {
 
       {/* 下：結果表示の間は［つぎへ］（呪文は唱えられない）。それ以外は いやし・じゅもん */}
       {phase === 'result' || phase === 'won' || phase === 'lost' ? (
-        <div className="grid grid-cols-2 gap-2">
-          {view.result?.correct === true && !state.explanationOpen ? (
+        <div className="grid grid-cols-1">
+          {phase === 'won' ? (
+            // ザコに勝ったら自動で次へ進む（D31）。設定を開いていたときなどの逃げ道として残す
             <Button
-              variant="secondary"
-              onClick={guard(() => dispatch({ type: 'revealExplanation', now: Date.now() }))}
+              onClick={guard(() =>
+                sendGame(dispatch, save, [{ type: 'next' }, { type: 'advance' }]),
+              )}
             >
-              <Ruby text={say(BATTLE.explain)} mode={mode} />
+              <Ruby
+                text={say(nextIsBoss(save, ctx) ? OUTCOME.advanceBoss : OUTCOME.advance)}
+                mode={mode}
+              />
             </Button>
-          ) : null}
-          <Button
-            className={view.result?.correct === true && !state.explanationOpen ? '' : 'col-span-2'}
-            onClick={guard(() => sendGame(dispatch, save, [{ type: 'next' }]))}
-          >
-            <Ruby text={say(BATTLE.next)} mode={mode} />
-          </Button>
+          ) : (
+            <Button onClick={guard(() => sendGame(dispatch, save, [{ type: 'next' }]))}>
+              <Ruby text={say(BATTLE.next)} mode={mode} />
+            </Button>
+          )}
         </div>
       ) : (
         <div className="grid grid-cols-2 gap-2">
@@ -237,12 +281,23 @@ type EnemyPanelProps = {
 function EnemyPanel({ view, enemyHp, cue, cueIndex, bubble, mode }: EnemyPanelProps) {
   const hit = cue?.effect === 'enemyHit'
   const side = bubble !== null && bubble.place === 'enemy' ? bubble : null
+  // HP が0なら倒れた見た目（待機の動きを止め、傾けて薄くする。T2）
+  const down = enemyHp === 0 && !hit
   return (
     <section className="stage relative flex flex-col gap-1 rounded-3xl px-3 pt-1.5 pb-1">
       <div className="relative flex min-h-16 items-center justify-center gap-2">
+        {down && side === null ? (
+          // とどめの一撃の後は、倒れた敵の上に「倒した！」を重ねる（T2。メッセージ欄は解説に使う）。
+          // 吹き出し（チュートリアルの説明など）が出ている間は、重ねずに倒れた見た目だけにする
+          <span className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center">
+            <span className="fx-pop text-ui rounded-xl bg-white/80 px-3 text-2xl font-black text-rose-700">
+              <Ruby text={say(BATTLE.defeatedTag)} mode={mode} />
+            </span>
+          </span>
+        ) : null}
         <span
           key={hit ? `enemy-${cueIndex}` : 'enemy'}
-          className={`shrink-0 drop-shadow-[0_3px_2px_rgb(0_0_0_/_0.25)] ${side !== null ? 'text-4xl' : 'text-5xl'} ${hit ? 'fx-shake' : 'fx-idle'}`}
+          className={`shrink-0 drop-shadow-[0_3px_2px_rgb(0_0_0_/_0.25)] transition-[opacity,transform,filter] duration-500 ${side !== null ? 'text-4xl' : 'text-5xl'} ${hit ? 'fx-shake' : down ? 'rotate-[30deg] opacity-40 grayscale' : 'fx-idle'}`}
           role="img"
           aria-label={toPlainText(view.monster.name)}
         >
@@ -279,7 +334,8 @@ type MessageBoxProps = {
   readonly bubble: BattleView['bubble']
   readonly mode: PlayProps['mode']
   readonly showQuestionId: boolean
-  readonly explanationOpen: boolean
+  /** cue の2行目（小さい字） */
+  readonly cueSub: string | null
 }
 
 /** メッセージ欄。高さは固定（最長の問題文が入る行数。D17） */
@@ -290,13 +346,13 @@ function MessageBox({
   bubble,
   mode,
   showQuestionId,
-  explanationOpen,
+  cueSub,
 }: MessageBoxProps) {
   const question = view.question
   const result = view.result
-  // 解説を出している間は、★とジャンルの行を省いて解説の場所を空ける（解説は上限80字）
-  const explaining =
-    cueText === null && result !== null && (!result.correct || explanationOpen) && question !== null
+  const summary = result?.attack ? attackSummary(result.attack) : []
+  // 結果表示では、正解でも不正解でも解説を出す（D30）。★とジャンルの行を省いて解説の場所を空ける（解説は上限80字）
+  const explaining = cueText === null && result !== null && question !== null
   return (
     <section
       className="relative flex h-[12.5rem] shrink-0 flex-col gap-1 overflow-y-auto overscroll-contain panel rounded-3xl px-3 py-2"
@@ -308,7 +364,7 @@ function MessageBox({
           {question.id}
         </span>
       ) : null}
-      {question !== null && !explaining ? (
+      {question !== null && !explaining && (cueKind === null || !AFTER_BATTLE.has(cueKind)) ? (
         <div className="flex items-center justify-between text-sm font-bold text-stone-600">
           <span>
             <span className="text-amber-500">{starsText(question.stars)}</span>{' '}
@@ -319,7 +375,19 @@ function MessageBox({
           ) : null}
         </div>
       ) : null}
-      {cueText !== null ? (
+      {cueText !== null && cueKind === 'monsterNote' ? (
+        // はじめて倒したモンスターの説明文（D31・T5）。弱点を添える
+        <div className="flex flex-col gap-1">
+          {cueSub !== null ? (
+            <p className="text-ui ruby-lines text-base font-bold">
+              <Ruby text={cueSub} mode={mode} />
+            </p>
+          ) : null}
+          <p className="text-content ruby-lines text-lg">
+            <Ruby text={cueText} mode={mode} />
+          </p>
+        </div>
+      ) : cueText !== null ? (
         <p className="text-ui ruby-lines text-xl font-bold">
           {cueKind !== null && STRONG_CUES.has(cueKind) ? (
             // 手応えの中心の cue は、大きく、色を付けて、ポンと出す（reduced-motion でも大きさと色は残す）
@@ -332,33 +400,48 @@ function MessageBox({
           ) : (
             <Ruby text={cueText} mode={mode} />
           )}
+          {cueSub !== null ? (
+            <span className="block text-base font-normal">
+              <Ruby text={cueSub} mode={mode} />
+            </span>
+          ) : null}
         </p>
       ) : explaining && result !== null && question !== null ? (
-        <div className="flex flex-col gap-1">
-          <p className="text-ui ruby-lines text-base font-bold">
-            <Ruby
-              text={
-                result.correct
-                  ? say(BATTLE.correct)
-                  : say(BATTLE.wrongAnswerIs, { choice: result.correctChoice })
-              }
-              mode={mode}
-            />
-          </p>
+        <div className="flex flex-col">
+          {result.correct ? (
+            // 正解：〇と攻撃の要約を1行で。手応えの語は色付きで残す。必殺技や効果抜群が出たときは
+            // 「正解！」を省いて〇だけにする（1行に収め、解説80字と合わせて欄に入れるため）
+            <p className="text-ui ruby-lines text-base font-bold">
+              <Ruby
+                text={say(
+                  summary.some((part) => part.tone !== 'plain')
+                    ? BATTLE.correctMark
+                    : BATTLE.correct,
+                )}
+                mode={mode}
+              />
+              {summary.length > 0
+                ? summary.map((part) => (
+                    <span key={part.text} className={TONE_CLASS[part.tone]}>
+                      {' '}
+                      <Ruby text={part.text} mode={mode} />
+                    </span>
+                  ))
+                : null}
+            </p>
+          ) : (
+            <p className="text-ui ruby-lines text-base font-bold">
+              <Ruby
+                text={say(BATTLE.wrongAnswerIs, { choice: result.correctChoice })}
+                mode={mode}
+              />
+            </p>
+          )}
           {/* 解説（上限80字）が問題欄に収まるよう、少し小さい字にする。収まらなければ欄の中でスクロールする */}
           <p className="text-content ruby-lines text-[0.9375rem]">
             <Ruby text={question.explanation} mode={mode} />
           </p>
         </div>
-      ) : result?.correct ? (
-        <p className="text-ui ruby-lines text-xl font-bold">
-          <Ruby text={say(BATTLE.correct)} mode={mode} />
-          {result.attack !== null ? (
-            <span className="block text-lg">
-              <Ruby text={attackSummary(result.attack)} mode={mode} />
-            </span>
-          ) : null}
-        </p>
       ) : question !== null ? (
         <p className="text-content ruby-lines text-lg font-bold">
           <Ruby text={question.text} mode={mode} />
@@ -467,12 +550,13 @@ function PlayerPanel({ view, hp, mp, cue, cueIndex, mode, balance }: PlayerPanel
   const hint = cue === null ? view.comboHint : comboHint(cue.combo, false, balance)
   return (
     <section className="panel relative flex flex-col gap-1 rounded-2xl px-3 py-1">
-      {cue?.effect === 'playerHit' || cue?.effect === 'heal' ? (
+      {(cue?.effect === 'playerHit' || cue?.effect === 'heal' || cue?.kind === 'levelUp') &&
+      cue.amount !== null ? (
         <span
           key={`p-${cueIndex}`}
-          className={`fx-float absolute top-0 left-1/2 text-xl font-black ${cue.effect === 'heal' ? 'text-emerald-600' : 'text-rose-600'}`}
+          className={`fx-float absolute top-0 left-1/2 text-xl font-black ${cue.effect === 'playerHit' ? 'text-rose-600' : 'text-emerald-600'}`}
         >
-          {cue.effect === 'heal' ? '+' : '-'}
+          {cue.effect === 'playerHit' ? '-' : '+'}
           {cue.amount}
         </span>
       ) : null}

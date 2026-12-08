@@ -82,6 +82,8 @@ export type Balance = {
     readonly explanation: number
     /** モンスターの名前（表示文字の数） */
     readonly monsterName: number
+    /** モンスターの説明文（表示文字の数。倒したときの cue の欄に収まる長さ。M3 の D31） */
+    readonly monsterDescription: number
   }
   /** 問題数の目標（design.md 5.2。validate-content と approve が不足を表示する） */
   readonly contentTargets: {
@@ -143,6 +145,7 @@ export const BALANCE = {
     choice: 12,
     explanation: 80,
     monsterName: 6,
+    monsterDescription: 45,
   },
   contentTargets: {
     starCounts: [5, 4, 4, 3, 2],

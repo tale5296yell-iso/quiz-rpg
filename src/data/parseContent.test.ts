@@ -309,6 +309,11 @@ describe('parseContent：警告（content は返す）', () => {
       withMonsters(replaceMonster('t1', { name: 'ナガイナマエダヨ' })),
       '名前が長すぎます',
     ],
+    [
+      '17 モンスターの説明文が長い',
+      withMonsters(replaceMonster('t1', { description: 'あ'.repeat(46) })),
+      '説明文が長すぎます',
+    ],
   ]
 
   for (const [label, content, expected] of cases) {

@@ -1,8 +1,10 @@
-// せってい（design.md 4.2・6.1、M3 の 2.4）：難易度（次の戦闘から）、表示モード、タイトルへ。
+// せってい（design.md 4.2・6.1、M3 の 2.4）：難易度（次の戦闘から）、表示モード、タイトルへ、
+// エリアを出る（戦闘中も。いちばん下に間を空けて置き、確かめをはさむ。M3 の D32・T7）。
 // 選んでいるものは「〇」と枠で示す（色だけにしない）。
 
 import type { ReactNode } from 'react'
 import type { SaveV1 } from '../../data/saveSchema.ts'
+import { canExit } from '../../game/run.ts'
 import { DIFFICULTIES, DISPLAY_MODES } from '../../game/types.ts'
 import { say } from '../../text/entry.ts'
 import { DIFFICULTY_TEXT, DISPLAY_TEXT } from '../../text/names.ts'
@@ -10,7 +12,7 @@ import { COMMON, SETTINGS } from '../../text/screens.ts'
 import { Button } from '../components/Button.tsx'
 import { Modal } from '../components/Modal.tsx'
 import { Ruby } from '../components/Ruby.tsx'
-import type { ScreenProps } from './shared.ts'
+import { type ScreenProps, sendGame } from './shared.ts'
 
 function Option({
   selected,
@@ -36,9 +38,53 @@ function Option({
   )
 }
 
-export function SettingsModal({ save, dispatch, guard }: ScreenProps & { readonly save: SaveV1 }) {
+/** 撤退の確かめ（子ども向け。問いを見出しにし、［冒険を 続ける］を大きな主ボタン、［出る］は小さく下に置く） */
+function ExitConfirm({
+  save,
+  dispatch,
+  guard,
+}: Pick<ScreenProps, 'dispatch' | 'guard'> & { readonly save: SaveV1 }) {
   const mode = save.profile.display
-  const close = guard(() => dispatch({ type: 'settings', open: false }))
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-stone-900/60 p-4">
+      <div
+        role="alertdialog"
+        aria-modal="true"
+        className="panel flex w-full max-w-[400px] flex-col gap-3 rounded-2xl p-4"
+      >
+        <h2 className="text-ui text-xl font-black">
+          <Ruby text={say(SETTINGS.exitTitle)} mode={mode} />
+        </h2>
+        <p className="text-ui ruby-lines text-base">
+          <Ruby text={say(SETTINGS.exitConfirm)} mode={mode} />
+        </p>
+        <Button onClick={guard(() => dispatch({ type: 'confirmExit', open: false }))}>
+          <Ruby text={say(SETTINGS.exitStay)} mode={mode} />
+        </Button>
+        <div className="flex justify-end">
+          <Button
+            variant="secondary"
+            className="w-1/2"
+            onClick={guard(() => sendGame(dispatch, save, [{ type: 'exit' }]))}
+          >
+            <Ruby text={say(SETTINGS.exitLeave)} mode={mode} />
+          </Button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export function SettingsModal({
+  state,
+  save,
+  dispatch,
+  guard,
+}: ScreenProps & { readonly save: SaveV1 }) {
+  const mode = save.profile.display
+  // 遊んでいる最中で、決着した結果表示でなければ出られる（判定は step と同じ canExit）
+  const exitable = state.route === 'play' && canExit(save)
+  const close = guard(() => dispatch({ type: 'settings', open: false, now: Date.now() }))
   return (
     <Modal
       title={<Ruby text={say(SETTINGS.heading)} mode={mode} />}
@@ -91,6 +137,16 @@ export function SettingsModal({ save, dispatch, guard }: ScreenProps & { readonl
       >
         <Ruby text={say(SETTINGS.toTitle)} mode={mode} />
       </Button>
+      {exitable ? (
+        <Button
+          variant="secondary"
+          className="mt-6"
+          onClick={guard(() => dispatch({ type: 'confirmExit', open: true }))}
+        >
+          <Ruby text={say(SETTINGS.exitArea)} mode={mode} />
+        </Button>
+      ) : null}
+      {state.confirmExit ? <ExitConfirm save={save} dispatch={dispatch} guard={guard} /> : null}
     </Modal>
   )
 }

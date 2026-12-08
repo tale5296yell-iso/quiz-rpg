@@ -12,6 +12,7 @@ import { type PlaytestLog, updateLog } from '../playtest/log.ts'
 import { visibleTipIds } from '../view/battleView.ts'
 import { type AppAction, type AppState, currentSave, playKey, readyCtx } from './appState.ts'
 import { normalizePlayerName } from './playerName.ts'
+import { autoAdvanceOf } from './screen.ts'
 
 export function initialState(device: DeviceSettings, playtestLog: PlaytestLog): AppState {
   return {
@@ -21,7 +22,7 @@ export function initialState(device: DeviceSettings, playtestLog: PlaytestLog): 
     route: 'title',
     settingsOpen: false,
     spellMenuOpen: false,
-    explanationOpen: false,
+    confirmExit: false,
     device,
     playedKey: null,
     transition: null,
@@ -33,7 +34,7 @@ function replacePlayer(state: AppState, save: SaveV1): AppState {
   return { ...state, players: state.players.map((p) => (p.id === save.id ? save : p)) }
 }
 
-const CLOSED = { settingsOpen: false, spellMenuOpen: false, explanationOpen: false } as const
+const CLOSED = { settingsOpen: false, spellMenuOpen: false, confirmExit: false } as const
 
 function reduce(state: AppState, action: AppAction): AppState {
   switch (action.type) {
@@ -157,12 +158,14 @@ function reduce(state: AppState, action: AppAction): AppState {
 
     case 'spellMenu':
       return state.spellMenuOpen === action.open ? state : { ...state, spellMenuOpen: action.open }
-    case 'revealExplanation':
-      return state.explanationOpen ? state : { ...state, explanationOpen: true }
     case 'settings':
       return state.settingsOpen === action.open
         ? state
-        : { ...state, settingsOpen: action.open, spellMenuOpen: false }
+        : { ...state, settingsOpen: action.open, spellMenuOpen: false, confirmExit: false }
+    case 'confirmExit':
+      if (state.confirmExit === action.open) return state
+      // 確かめは設定を開いているときだけ
+      return action.open && !state.settingsOpen ? state : { ...state, confirmExit: action.open }
 
     case 'resetTutorial': {
       const save = state.players.find((p) => p.id === action.playerId)
@@ -230,9 +233,27 @@ function reduce(state: AppState, action: AppAction): AppState {
   }
 }
 
-export function appReducer(state: AppState, action: AppAction): AppState {
+function reduceAndLog(state: AppState, action: AppAction): AppState {
   const next = reduce(state, action)
   if (next === state) return state
   const playtestLog = updateLog(state, action, next)
   return playtestLog === next.playtestLog ? next : { ...next, playtestLog }
+}
+
+export function appReducer(state: AppState, action: AppAction): AppState {
+  const next = reduceAndLog(state, action)
+  if (next === state) return state
+  // ザコに勝った演出が終わったら（または設定を閉じたら）、続けて次の戦闘へ進む（M3 の D31）。
+  // 同じ reducer の中で行うので、自動の行動も記録を通り、二重に送られても step の seq で1回になる
+  if (action.type !== 'playbackDone' && action.type !== 'settings') return next
+  const auto = autoAdvanceOf(next)
+  const save = currentSave(next)
+  if (auto === null || save === null) return next
+  return reduceAndLog(next, {
+    type: 'game',
+    seq: save.eventSeq,
+    bodies: auto,
+    via: 'auto',
+    now: action.now,
+  })
 }

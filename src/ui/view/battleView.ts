@@ -12,7 +12,7 @@ import type {
 import type { Monster, Question } from '../../data/schema.ts'
 import type { GameContext } from '../../game/context.ts'
 import { type ComboHint, comboHint } from '../../game/damage.ts'
-import { isHpDanger, isWeaknessKnown, playerStatus } from '../../game/save.ts'
+import { isHpDanger, isWeaknessKnown, playerStatus, spellsLearnedOnWin } from '../../game/save.ts'
 import { canCast } from '../../game/spells.ts'
 import type { GenreId, SpellId, Stars } from '../../game/types.ts'
 import { BATTLE } from '../../text/battle.ts'
@@ -106,7 +106,15 @@ export type BattleView = {
     readonly correct: boolean
     readonly correctChoice: string
     readonly attack: AttackSummary | null
+    /** とどめの一撃だった（敵の HP が0。結果表示で倒れた見た目にする。M3 の T2） */
+    readonly defeated: boolean
   } | null
+  /** エリアの進み具合（倒したザコの数、ザコの数、ボス戦か。M3 の T6） */
+  readonly progress: {
+    readonly defeated: number
+    readonly stages: number
+    readonly isBoss: boolean
+  }
   /** 習得した v0.1 の呪文（ショートカットのいやしも含む） */
   readonly spells: readonly SpellButton[]
   readonly shortcut: SpellButton | null
@@ -290,6 +298,7 @@ export function battleView(save: SaveV1, ctx: GameContext): BattleView | null {
         ? {
             correct: answered === current.question.correct,
             correctChoice: current.question.correct,
+            defeated: battle.enemyHp === 0,
             attack:
               attack === undefined
                 ? null
@@ -301,6 +310,11 @@ export function battleView(save: SaveV1, ctx: GameContext): BattleView | null {
                   },
           }
         : null,
+    progress: {
+      defeated: run.defeatedCount,
+      stages: ctx.index.areaById.get(run.areaId)?.stageCount ?? 0,
+      isBoss: battle.isBoss,
+    },
     spells: spellButtons,
     shortcut: spellButtons.find((s) => s.spell === 'iyashi') ?? null,
     bubble: shown,
@@ -316,9 +330,8 @@ export function visibleTipIds(save: SaveV1, ctx: GameContext): string[] {
   const battle = save.run?.battle
   if (battle === null || battle === undefined) return []
   if (battle.phase === 'won' || battle.phase === 'lost') {
-    return save.events
-      .filter((e): e is Extract<GameEvent, { type: 'spellLearned' }> => e.type === 'spellLearned')
-      .map((e) => UI_TIP.spellLearned(e.spell))
+    return spellsLearnedOnWin(save)
+      .map((spell) => UI_TIP.spellLearned(spell))
       .filter((id) => !save.tutorial.seenTips.includes(id))
   }
   const view = battleView(save, ctx)

@@ -22,7 +22,7 @@ export function MapScreen({ save, ctx, dispatch, guard, fixedSeed }: PlayProps) 
         <Button
           variant="secondary"
           className="text-base"
-          onClick={guard(() => dispatch({ type: 'settings', open: true }))}
+          onClick={guard(() => dispatch({ type: 'settings', open: true, now: Date.now() }))}
         >
           <Ruby text={say(COMMON.settings)} mode={mode} />
         </Button>

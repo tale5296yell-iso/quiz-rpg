@@ -66,7 +66,9 @@ export function usePlayback(
   // 描画の中で、今の key の再生かを確かめる（effect で始める前の一瞬も、0番目の cue を出す。D23）
   const current: PlaybackState | null =
     !wanted || key === null || cues.length === 0 ? null : pb !== null && pb.key === key ? pb : null
-  const index = current?.index ?? 0
+  // 最後の cue を出し終えても、再生済み（playedKey）になるまでは最後の cue を出し続ける。
+  // playbackDone は effect から送るので、その間の1フレームに演出の後の画面（ザコの won など）が見えないように
+  const index = Math.min(current?.index ?? 0, cues.length - 1)
   const cue = wanted && key !== null ? cueAt(cues, index) : null
   const playing = cue !== null
 
@@ -75,21 +77,21 @@ export function usePlayback(
     if (!wanted || key === null) return
     if (cues.length === 0) {
       // cue がない（再開など）なら、すぐに再生済みにする
-      dispatch({ type: 'playbackDone', key })
+      dispatch({ type: 'playbackDone', key, now: Date.now() })
       return
     }
     if (pb === null || pb.key !== key) {
       setPb(startPlayback(key, performance.now()))
       return
     }
-    if (pb.index >= cues.length) dispatch({ type: 'playbackDone', key })
+    if (pb.index >= cues.length) dispatch({ type: 'playbackDone', key, now: Date.now() })
   }, [wanted, key, cues, pb, dispatch])
 
   // 時間が来たら、次の cue へ
   useEffect(() => {
     if (current === null || cue === null) return
     const elapsed = performance.now() - current.cueStartedAt
-    const wait = Math.max(0, cueDuration(cue.kind, reduced) - elapsed)
+    const wait = Math.max(0, cueDuration(cue, reduced) - elapsed)
     const timer = window.setTimeout(() => {
       setPb((s) =>
         s === null || s.key !== current.key

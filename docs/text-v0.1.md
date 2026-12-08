@@ -125,6 +125,11 @@
 | settings.difficultyNote | label | 次の 戦いから 変わるよ | 次（つぎ）の 戦（たたか）いから 変（か）わるよ | 1／1（上限 1） |
 | settings.display | label | 文字の 表示 | 文字（もじ）の 表示（ひょうじ） | 1／1（上限 1） |
 | settings.toTitle | wide | タイトルへ | 〃 | 1／1（上限 1） |
+| settings.exitArea | wide | エリアを 出る | エリアを 出（で）る | 1／1（上限 1） |
+| settings.exitTitle | label | エリアを 出る？ | エリアを 出（で）る？ | 1／1（上限 1） |
+| settings.exitConfirm | note | 出ると 進み具合は 最初から。レベルと 経験値は 減らないよ | 出（で）ると 進（すす）み具合（ぐあい）は 最初（さいしょ）から。レベルと 経験値（けいけんち）は 減（へ）らないよ | 3／3（上限 3） |
+| settings.exitStay | wide | 冒険を 続ける | 冒険（ぼうけん）を 続（つづ）ける | 1／1（上限 1） |
+| settings.exitLeave | half | 出る | 出（で）る | 1／1（上限 2） |
 
 ## battle
 
@@ -136,6 +141,7 @@
 | battle.openingSpecial | bubble | コンボの 力で 最初の 攻撃が 必殺技に なる！ | コンボの 力（ちから）で 最初（さいしょ）の 攻撃（こうげき）が 必殺技（ひっさつわざ）に なる！ | 2／2（上限 2） |
 | battle.chooseGenre | bubble | ジャンルを 選ぼう | ジャンルを 選（えら）ぼう | 1／1（上限 2） |
 | battle.correct | bubble | 〇 正解！ | 〇 正解（せいかい）！ | 1／1（上限 2） |
+| battle.correctMark | label | 〇 | 〃 | 1／1（上限 1） |
 | battle.wrong | bubble | × 残念… | × 残念（ざんねん）… | 1／1（上限 2） |
 | battle.answerIs | bubble | 答えは「あいうえおかきくけこさし」 | 答（こた）えは「あいうえおかきくけこさし」 | 2／2（上限 2） |
 | battle.wrongAnswerIs | bubble | × 答えは 「あいうえおかきくけこさし」 | × 答（こた）えは 「あいうえおかきくけこさし」 | 2／2（上限 2） |
@@ -152,13 +158,15 @@
 | battle.defeated | bubble | アイウエオカを 倒した！ | アイウエオカを 倒（たお）した！ | 1／1（上限 2） |
 | battle.playerDefeated | bubble | やられて しまった… | 〃 | 1／1（上限 2） |
 | battle.expGained | bubble | 経験値 +30 | 経験値（けいけんち） +30 | 1／1（上限 2） |
-| battle.levelUp | bubble | レベルアップ！ | 〃 | 1／1（上限 2） |
+| battle.levelUp | bubble | レベルアップ！ Lv10 | 〃 | 1／1（上限 2） |
+| battle.bossAhead | bubble | あと 99匹で ボス！ | あと 99匹（ひき）で ボス！ | 1／1（上限 2） |
+| battle.bossNext | bubble | いよいよ ボスだ！ | 〃 | 1／1（上限 2） |
+| battle.defeatedTag | label | 倒した！ | 倒（たお）した！ | 1／1（上限 1） |
 | battle.comboReset | bubble | コンボが 途切れた | コンボが 途切（とぎ）れた | 1／1（上限 2） |
 | battle.areaCleared | bubble | はじまりの森 クリア！ | はじまりの森（もり） クリア！ | 1／1（上限 2） |
 | battle.combo | label | コンボ 99 | 〃 | 1／1（上限 1） |
 | battle.comboHintSpecial | label | あと 1回で 必殺技！ | あと 1回（かい）で 必殺技（ひっさつわざ）！ | 1／1（上限 1） |
 | battle.comboHintSuper | label | 超必殺まで あと 99回 | 超必殺（ちょうひっさつ）まで あと 99回（かい） | 1／1（上限 1） |
-| battle.explain | half | 実は… | 実（じつ）は… | 1／1（上限 2） |
 | battle.next | wide | 次へ | 次（つぎ）へ | 1／1（上限 1） |
 | battle.spells | half | 呪文 | 呪文（じゅもん） | 1／1（上限 2） |
 | battle.mpCost | label | MP 99 | 〃 | 1／1（上限 1） |

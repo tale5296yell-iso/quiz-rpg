@@ -115,4 +115,13 @@ export const SETTINGS = {
   difficultyNote: t('label', '{次|つぎ}の {戦|たたか}いから {変|か}わるよ'),
   display: t('label', '{文字|もじ}の {表示|ひょうじ}'),
   toTitle: t('wide', 'タイトルへ'),
+  /** 撤退（戦闘中も。M3 の D32） */
+  exitArea: t('wide', 'エリアを {出|で}る'),
+  exitTitle: t('label', 'エリアを {出|で}る？'),
+  exitConfirm: t(
+    'note',
+    '{出|で}ると {進|すす}み{具合|ぐあい}は {最初|さいしょ}から。レベルと {経験値|けいけんち}は {減|へ}らないよ',
+  ),
+  exitStay: t('wide', '{冒険|ぼうけん}を {続|つづ}ける'),
+  exitLeave: t('half', '{出|で}る'),
 } as const

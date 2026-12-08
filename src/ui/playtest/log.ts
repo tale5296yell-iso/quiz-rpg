@@ -3,10 +3,18 @@
 // 保存データとは別に localStorage に持つ（storage.ts）。記録の形を変えたら version を上げる。
 
 import type { SaveV1 } from '../../data/saveSchema.ts'
+import { at } from '../../game/array.ts'
 import type { GameContext } from '../../game/context.ts'
 import { isHpDanger, isWeaknessKnown, lossAdvice, playerStatus } from '../../game/save.ts'
 import { canCast } from '../../game/spells.ts'
-import type { Difficulty, DisplayMode, GenreId, SpellId, Stars } from '../../game/types.ts'
+import type {
+  BattlePhase,
+  Difficulty,
+  DisplayMode,
+  GenreId,
+  SpellId,
+  Stars,
+} from '../../game/types.ts'
 import type { CueKind } from '../effects/timeline.ts'
 import {
   type AppAction,
@@ -18,10 +26,13 @@ import {
 import { normalizePlayerName } from '../state/playerName.ts'
 import { visibleTipIds } from '../view/battleView.ts'
 
-export const LOG_VERSION = 1
+/** 記録の形の版（2：撤退・結果表示を読んだ秒数を加え、「じつは…」をなくした。M3 の D33） */
+export const LOG_VERSION = 2
 
 /** 回答に時間がかかったとみなす秒数（集計の一覧に出す） */
 export const SLOW_ANSWER_SECONDS = 20
+/** 結果表示を「読まずに押した」とみなす秒数 */
+export const QUICK_NEXT_SECONDS = 1
 
 export type BattleKind = 'tutorial' | 'zako' | 'boss'
 
@@ -74,7 +85,22 @@ export type LogEntry = Base &
         readonly seconds: number | null
         readonly battle: BattleKind
       }
-    | { readonly type: 'explanation'; readonly questionId: string }
+    /** 結果表示（正解・不正解と解説）の演出が終わった。読んでいた秒数を測る起点 */
+    | {
+        readonly type: 'resultShown'
+        readonly correct: boolean
+        /** どの問題の結果表示か（「次へ」の記録と結び付ける。再開などで別の問題と結び付かないように） */
+        readonly questionId: string
+      }
+    /** 結果表示で「次へ」を押した。演出が終わってからの秒数（D33） */
+    | { readonly type: 'resultRead'; readonly correct: boolean; readonly seconds: number }
+    /** エリアを出た（撤退）。どの場面で、何体目で（D33） */
+    | {
+        readonly type: 'retreat'
+        readonly phase: BattlePhase | 'interlude'
+        readonly battle: BattleKind | null
+        readonly defeatedCount: number
+      }
     | { readonly type: 'spellMenuClosed' }
     | { readonly type: 'skip'; readonly cue: CueKind }
     | {
@@ -234,6 +260,15 @@ function entriesFor(
           case 'retryBoss':
           case 'restartArea':
           case 'exit':
+            if (body.type === 'exit') {
+              out.push({
+                ...base,
+                type: 'retreat',
+                phase: prevBattle?.phase ?? 'interlude',
+                battle: prevBattle === null ? null : battleKind(before),
+                defeatedCount: before.run?.defeatedCount ?? 0,
+              })
+            }
             if (prevBattle?.phase === 'lost') {
               const advice = lossAdvice(before, before.run?.areaId ?? '', ctx.balance)
               out.push({
@@ -248,6 +283,22 @@ function entriesFor(
             break
           case 'next':
             if (prevBattle?.phase === 'result') {
+              const shown = [...(prev.playtestLog.players[before.id]?.entries ?? [])]
+                .reverse()
+                .find((x) => x.type === 'resultShown')
+              // 同じ問題の結果表示のときだけ（演出が終わらないまま再開した場合などに、前の問題と結び付けない）
+              if (
+                shown !== undefined &&
+                shown.type === 'resultShown' &&
+                shown.questionId === prevBattle.current?.question.id
+              ) {
+                out.push({
+                  ...base,
+                  type: 'resultRead',
+                  correct: shown.correct,
+                  seconds: Math.round((base.at - shown.at) / 100) / 10,
+                })
+              }
               const phase = after.run?.battle?.phase
               if (phase === 'won' || phase === 'lost') {
                 out.push({
@@ -334,10 +385,19 @@ function entriesFor(
     case 'spellMenu':
       if (prev.spellMenuOpen && !action.open) out.push({ ...base, type: 'spellMenuClosed' })
       return out
-    case 'revealExplanation': {
-      const q = before?.run?.battle?.current?.question
-      if (q !== undefined && !prev.explanationOpen)
-        out.push({ ...base, type: 'explanation', questionId: q.id })
+    case 'playbackDone': {
+      // 結果表示の演出が終わった（ここから「次へ」までを、読んでいた時間とみなす）
+      const battle = after?.run?.battle
+      const questionId = battle?.current?.question.id
+      if (battle?.phase === 'result' && after !== null && questionId !== undefined) {
+        const picked = after.events.find((x) => x.type === 'answered')
+        out.push({
+          ...base,
+          type: 'resultShown',
+          correct: picked?.type === 'answered' ? picked.correct : false,
+          questionId,
+        })
+      }
       return out
     }
     case 'cueSkipped':
@@ -408,6 +468,30 @@ const SPELL_NAMES: Readonly<Record<SpellId, string>> = {
 
 function percent(part: number, whole: number): string {
   return whole === 0 ? '—' : `${Math.round((part / whole) * 100)}%`
+}
+
+const BATTLE_NAMES: Readonly<Record<BattleKind, string>> = {
+  tutorial: 'チュートリアル戦',
+  zako: 'ザコ戦',
+  boss: 'ボス戦',
+}
+
+const PHASE_NAMES: Readonly<Record<BattlePhase | 'interlude', string>> = {
+  selectGenre: 'ジャンル選択',
+  question: '出題中',
+  result: '結果表示',
+  won: '勝った後',
+  lost: '負けた後',
+  interlude: '戦闘の間',
+}
+
+function median(values: readonly number[]): string {
+  if (values.length === 0) return '—'
+  const sorted = [...values].sort((a, b) => a - b)
+  const mid = Math.floor(sorted.length / 2)
+  const value =
+    sorted.length % 2 === 1 ? at(sorted, mid) : (at(sorted, mid - 1) + at(sorted, mid)) / 2
+  return `${Math.round(value * 10) / 10}秒`
 }
 
 function minutes(ms: number): string {
@@ -481,6 +565,10 @@ export function summarizeLog(player: PlayerLog, formatTime: (at: number) => stri
   lines.push(
     `- 負けた後の選択：${losses.map((l) => `${l.isBoss ? 'ボス' : 'ザコ'}→${l.choice === 'retryBoss' ? 'もういちど' : l.choice === 'restartArea' ? '入口から' : '出る'}${l.recommendRetry ? '（おすすめ表示）' : ''}`).join('、') || '—'}`,
   )
+  const retreats = pick(e, 'retreat')
+  lines.push(
+    `- エリアを出た：${retreats.map((r) => `${r.battle === null ? '戦闘の間' : `${BATTLE_NAMES[r.battle]}の${PHASE_NAMES[r.phase]}`}（${r.defeatedCount}体を倒した後）`).join('、') || 'なし'}`,
+  )
   const suggested = losses.filter((l) => l.suggestRelaxed).length
   const accepted = pick(e, 'setting').filter((s) => s.suggested).length
   lines.push(`- のんびりの提案：${suggested}回出て、応じた ${accepted}回`)
@@ -499,9 +587,17 @@ export function summarizeLog(player: PlayerLog, formatTime: (at: number) => stri
     `- 森の初クリアまで：${firstStart !== undefined && firstClear !== undefined ? minutes(firstClear.at - firstStart.at) : '—'}、クリア ${clears.length}回`,
   )
   lines.push(
-    `- 回答：${answers.length}問（正解 ${correct.length}・${percent(correct.length, answers.length)}）、` +
-      `「じつは…」を押した ${pick(e, 'explanation').length}回（正解の ${percent(pick(e, 'explanation').length, correct.length)}）`,
+    `- 回答：${answers.length}問（正解 ${correct.length}・${percent(correct.length, answers.length)}）`,
   )
+  // 結果表示（解説）を読んでいた秒数（D30 の効き目。正解でも解説を出す）
+  const reads = pick(e, 'resultRead')
+  for (const isCorrect of [true, false]) {
+    const r = reads.filter((x) => x.correct === isCorrect)
+    lines.push(
+      `- ${isCorrect ? '正解' : '不正解'}の結果表示を見ていた秒数：中央値 ${median(r.map((x) => x.seconds))}、` +
+        `${QUICK_NEXT_SECONDS}秒未満で次へ ${percent(r.filter((x) => x.seconds < QUICK_NEXT_SECONDS).length, r.length)}（${r.length}回）`,
+    )
+  }
   const skips = pick(e, 'skip')
   const skipCounts = new Map<string, number>()
   for (const s of skips) skipCounts.set(s.cue, (skipCounts.get(s.cue) ?? 0) + 1)

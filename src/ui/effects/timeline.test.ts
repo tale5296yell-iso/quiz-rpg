@@ -125,16 +125,14 @@ describe('buildTimeline', () => {
     return { ...save, progress: { ...save.progress, exp } }
   }
 
-  it('ザコに勝つ：倒した → 経験値（次のレベルまで）→ はじめての説明文 → ボスまでの残り（D31）', () => {
+  it('ザコに勝つ：倒した → 経験値（次のレベルまで）→ ボスまでの残り。説明文は出さない（D31）', () => {
     const before = finishingBlow(enter())
     const won = act(before, { type: 'next' }, ctx)
     const cues = buildTimeline(before, won, ctx)
-    expect(cues.map((c) => c.kind)).toEqual(['defeated', 'expGained', 'monsterNote', 'bossAhead'])
+    expect(cues.map((c) => c.kind)).toEqual(['defeated', 'expGained', 'bossAhead'])
     // 倒れた敵を揺らさない（とどめの結果表示で倒れた見た目にしている）
     expect(cues[0]?.effect).toBe('none')
     expect(cues[1]?.sub).not.toBeNull()
-    expect(cues[2]?.text).toBe(ctx.index.monsterById.get(battleOf(before).monsterId)?.description)
-    expect(cues[2]?.sub).not.toBeNull()
   })
 
   it('レベルアップ：経験値の cue に「次のレベルまで」を出さず、レベルアップの cue から後の値になる', () => {
@@ -153,15 +151,6 @@ describe('buildTimeline', () => {
     expect(levelUp?.amount).toBe((levelUp?.maxHp ?? 0) - (exp?.maxHp ?? 0))
   })
 
-  it('図鑑に載っていないザコを倒したときも、説明文を出す', () => {
-    const before = finishingBlow(enter())
-    const monsterId = battleOf(before).monsterId
-    const { [monsterId]: _, ...rest } = before.bestiary
-    const missing: SaveV1 = { ...before, bestiary: rest }
-    const won = act(missing, { type: 'next' }, ctx)
-    expect(buildTimeline(missing, won, ctx).map((c) => c.kind)).toContain('monsterNote')
-  })
-
   it('最後のザコを倒したら「いよいよ ボスだ！」', () => {
     const before = finishingBlow(enter())
     const area = ctx.index.areaById.get(runOf(before).areaId)
@@ -174,17 +163,6 @@ describe('buildTimeline', () => {
     const cues = buildTimeline(last, won, ctx)
     expect(cues.at(-1)?.kind).toBe('bossAhead')
     expect(cues.at(-1)?.text).toBe(say(BATTLE.bossNext))
-  })
-
-  it('2回目に倒したザコでは、説明文を出さない', () => {
-    const before = finishingBlow(enter())
-    const monsterId = battleOf(before).monsterId
-    const seen: SaveV1 = {
-      ...before,
-      bestiary: { ...before.bestiary, [monsterId]: { status: 'met', defeated: 1 } },
-    }
-    const won = act(seen, { type: 'next' }, ctx)
-    expect(buildTimeline(seen, won, ctx).map((c) => c.kind)).not.toContain('monsterNote')
   })
 
   it('ボスを倒したときは、倒した の cue だけ（クリアの画面に任せる）', () => {

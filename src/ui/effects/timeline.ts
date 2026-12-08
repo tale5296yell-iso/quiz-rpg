@@ -33,7 +33,6 @@ export type CueKind =
   | 'defeated'
   | 'expGained'
   | 'levelUp'
-  | 'monsterNote'
   | 'bossAhead'
   | 'playerDefeated'
 
@@ -240,23 +239,11 @@ export function buildTimeline(prev: SaveV1 | null, next: SaveV1, ctx: GameContex
         break
     }
   }
-  // ザコに勝ったとき：はじめて倒したなら説明文、そしてボスまでの残り（戦闘の間の画面の代わり。D31）
-  if (zakoWin && monster !== undefined) {
-    if ((prev.bestiary[monster.id]?.defeated ?? 0) === 0) {
-      push(
-        'monsterNote',
-        monster.description,
-        'none',
-        null,
-        isWeaknessKnown(next, monster.id)
-          ? say(OUTCOME.weakness, { genre: genreName(monster.weakness) })
-          : say(OUTCOME.weaknessUnknown),
-      )
-    }
-    if (run !== null && area !== undefined) {
-      const left = area.stageCount - run.defeatedCount
-      push('bossAhead', left > 0 ? say(BATTLE.bossAhead, { n: left }) : say(BATTLE.bossNext))
-    }
+  // ザコに勝ったとき：ボスまでの残り（戦闘の間の画面の代わり。D31）。
+  // モンスターの説明文は、自動で流れる演出の中では唐突なので出さない（ユーザーの指摘。ボスはクリアの画面、ザコは v0.2 の図鑑）
+  if (zakoWin && run !== null && area !== undefined) {
+    const left = area.stageCount - run.defeatedCount
+    push('bossAhead', left > 0 ? say(BATTLE.bossAhead, { n: left }) : say(BATTLE.bossNext))
   }
   return cues
 }

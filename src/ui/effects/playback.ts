@@ -2,7 +2,6 @@
 // 時刻は引数で受け取る（タイマーと matchMedia は usePlayback が扱う）。
 // 長さは画面の定数で、ゲームのバランスではないので BALANCE に入れない。
 
-import { toPlainText } from '../../data/furigana.ts'
 import type { Cue, CueKind } from './timeline.ts'
 
 /** cue ごとの長さ（ミリ秒） */
@@ -28,8 +27,6 @@ const CUE_MS: Readonly<Record<CueKind, number>> = {
   defeated: 700,
   expGained: 1500,
   levelUp: 1600,
-  // 説明文は字数で長さを決める（monsterNoteDuration）。これは最低の長さ
-  monsterNote: 3000,
   bossAhead: 1100,
   playerDefeated: 1000,
 }
@@ -41,7 +38,6 @@ const MIN_MS: Readonly<Partial<Record<CueKind, number>>> = {
   super: 600,
   opening: 500,
   levelUp: 650,
-  monsterNote: 800,
   bossAppear: 600,
 }
 
@@ -51,7 +47,6 @@ const READING: ReadonlySet<CueKind> = new Set<CueKind>([
   'openingReady',
   // ボスの前の「ため」（戦闘の間の画面の代わり。T3）
   'bossAppear',
-  'monsterNote',
   'expGained',
   'levelUp',
   'bossAhead',
@@ -64,28 +59,9 @@ export const INPUT_GUARD_MS = 400
 /** prefers-reduced-motion のときの、長さの倍率 */
 const REDUCED_RATE = 0.6
 
-/** 説明文の cue の長さ：最低の長さと、字数に比例する長さの大きい方（45字＋弱点で約7秒） */
-const NOTE_BASE_MS = 1200
-const NOTE_MS_PER_CHAR = 120
-
-export function cueDuration(
-  cue: Pick<Cue, 'kind' | 'text' | 'sub'>,
-  reducedMotion: boolean,
-): number {
-  const ms =
-    cue.kind === 'monsterNote'
-      ? Math.max(
-          CUE_MS.monsterNote,
-          NOTE_BASE_MS + NOTE_MS_PER_CHAR * readingLength(cue.text, cue.sub),
-        )
-      : CUE_MS[cue.kind]
-  return reducedMotion && !READING.has(cue.kind) ? Math.round(ms * REDUCED_RATE) : ms
-}
-
-/** 読む字数（ふりがな記法の読みと記号を除いた、表示される文字の数） */
-function readingLength(text: string, sub: string | null): number {
-  const plain = (s: string) => toPlainText(s).replace(/\s/g, '')
-  return [...plain(text)].length + (sub === null ? 0 : [...plain(sub)].length)
+export function cueDuration(kind: CueKind, reducedMotion: boolean): number {
+  const ms = CUE_MS[kind]
+  return reducedMotion && !READING.has(kind) ? Math.round(ms * REDUCED_RATE) : ms
 }
 
 export type PlaybackState = {

@@ -91,7 +91,7 @@ export function usePlayback(
   useEffect(() => {
     if (current === null || cue === null) return
     const elapsed = performance.now() - current.cueStartedAt
-    const wait = Math.max(0, cueDuration(cue, reduced) - elapsed)
+    const wait = Math.max(0, cueDuration(cue.kind, reduced) - elapsed)
     const timer = window.setTimeout(() => {
       setPb((s) =>
         s === null || s.key !== current.key

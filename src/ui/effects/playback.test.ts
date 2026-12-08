@@ -82,28 +82,18 @@ describe('acceptInput（場面が切り替わった直後の入力を捨てる�
 
 describe('cueDuration', () => {
   it('prefers-reduced-motion のときは短い', () => {
-    expect(cueDuration(cue('attack'), true)).toBeLessThan(cueDuration(cue('attack'), false))
+    expect(cueDuration('attack', true)).toBeLessThan(cueDuration('attack', false))
   })
 
   it('読ませる cue は reduced-motion でも縮めない。動きの cue は縮める（T8）', () => {
-    expect(cueDuration(cue('monsterNote'), true)).toBe(cueDuration(cue('monsterNote'), false))
-    expect(cueDuration(cue('levelUp'), true)).toBe(cueDuration(cue('levelUp'), false))
-    expect(cueDuration(cue('attack'), true)).toBeLessThan(cueDuration(cue('attack'), false))
-    expect(cueDuration(cue('bossAppear'), true)).toBe(cueDuration(cue('bossAppear'), false))
+    expect(cueDuration('expGained', true)).toBe(cueDuration('expGained', false))
+    expect(cueDuration('levelUp', true)).toBe(cueDuration('levelUp', false))
+    expect(cueDuration('attack', true)).toBeLessThan(cueDuration('attack', false))
+    expect(cueDuration('bossAppear', true)).toBe(cueDuration('bossAppear', false))
   })
 
-  it('説明文は字数に応じて長くなる（ふりがなの読みと空白は数えない）', () => {
-    const short = { ...cue('monsterNote'), text: 'ちいさい' }
-    const long = { ...cue('monsterNote'), text: 'あ'.repeat(45), sub: '{弱点|じゃくてん}：？' }
-    const ruby = { ...cue('monsterNote'), text: '{森|もり}の あ'.repeat(15) }
-    const plain = { ...cue('monsterNote'), text: '森のあ'.repeat(15) }
-    expect(cueDuration(short, false)).toBe(cueDuration(cue('monsterNote'), false))
-    expect(cueDuration(long, false)).toBeGreaterThan(6000)
-    expect(cueDuration(ruby, false)).toBe(cueDuration(plain, false))
-  })
-
-  it('レベルアップと説明文は、連打しても最低時間は残る', () => {
-    const cues = [cue('levelUp'), cue('monsterNote')]
+  it('レベルアップは、連打しても最低時間は残る', () => {
+    const cues = [cue('levelUp'), cue('bossAhead')]
     const s0 = startPlayback('k', 0)
     expect(canSkip(s0, cues, SKIP_LOCK_MS)).toBe(false)
     expect(canSkip(s0, cues, 650)).toBe(true)

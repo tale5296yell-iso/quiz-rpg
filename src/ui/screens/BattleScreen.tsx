@@ -33,7 +33,6 @@ const AFTER_BATTLE: ReadonlySet<CueKind> = new Set([
   'defeated',
   'expGained',
   'levelUp',
-  'monsterNote',
   'bossAhead',
   'playerDefeated',
 ])
@@ -375,19 +374,7 @@ function MessageBox({
           ) : null}
         </div>
       ) : null}
-      {cueText !== null && cueKind === 'monsterNote' ? (
-        // はじめて倒したモンスターの説明文（D31・T5）。弱点を添える
-        <div className="flex flex-col gap-1">
-          {cueSub !== null ? (
-            <p className="text-ui ruby-lines text-base font-bold">
-              <Ruby text={cueSub} mode={mode} />
-            </p>
-          ) : null}
-          <p className="text-content ruby-lines text-lg">
-            <Ruby text={cueText} mode={mode} />
-          </p>
-        </div>
-      ) : cueText !== null ? (
+      {cueText !== null ? (
         <p className="text-ui ruby-lines text-xl font-bold">
           {cueKind !== null && STRONG_CUES.has(cueKind) ? (
             // 手応えの中心の cue は、大きく、色を付けて、ポンと出す（reduced-motion でも大きさと色は残す）

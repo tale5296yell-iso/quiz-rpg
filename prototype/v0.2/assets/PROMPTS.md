@@ -70,4 +70,6 @@ Background: one flat, solid, pure blue color (#0050FF) only. No gradient, no flo
 - PC で作業できるときは、`prototype/v0.2/assets/raw/` に上のファイル名で置く（raw は Git に入れない）
 - スマホからなら、チャットに添付してもよい（画質が少し落ちることがある。切り抜きのふちが荒れたら、PC から置き直してもらう）
 
+切り抜きは `keyout.ps1`（Windows の .NET だけで動く。青の強さで透明にし、ふちの青みを抜いて、余白を切り、長い辺を 720px にそろえる）。
+
 Claude が、モンスターの青い背景を抜いて透過にし、大きさをそろえて `prototype/v0.2/assets/` に置き、試作のフィールドと戦闘の画面に組み込む。

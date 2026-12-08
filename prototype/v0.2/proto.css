@@ -100,13 +100,18 @@ ruby rt { font-size: .5em; letter-spacing: 0; font-weight: 700; }
 
 .mon { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 2; }
 .mon svg { display: block; width: 100%; height: 100%; overflow: visible; }
+/* 画像の モンスター：まるごと 呼吸・ゆれ・たおれる */
+.mon .pic { position: relative; width: 100%; height: 100%; transform-origin: 50% 100%; animation: breathe-img 2.4s ease-in-out infinite; }
+.mon .pic::before { content: ''; position: absolute; left: 14%; right: 14%; bottom: -3%; height: 9%; border-radius: 50%; background: radial-gradient(#0008, transparent 70%); }
+.mon img { position: relative; display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 0 1px #3a1a0a66); user-select: none; }
+@keyframes breathe-img { 50% { transform: scale(1.03, .97); } }
 .mon.appear { animation: appear .6s cubic-bezier(.3, 1.6, .5, 1) both; }
 @keyframes appear { from { transform: translateX(-50%) translateY(30px) scale(.6); opacity: 0; } }
-.mon.hit svg { animation: hit .45s; }
+.mon.hit :is(svg, img) { animation: hit .45s; }
 @keyframes hit { 0% { filter: brightness(3); transform: translateX(0); } 20% { transform: translateX(-8px); } 40% { filter: brightness(2.2); transform: translateX(7px); } 60% { transform: translateX(-4px); } 100% { filter: none; transform: none; } }
-.mon.lunge svg { animation: lunge .5s; }
+.mon.lunge :is(svg, img) { animation: lunge .5s; }
 @keyframes lunge { 40% { transform: translateY(14px) scale(1.12); } 100% { transform: none; } }
-.mon.down svg { animation: down .9s forwards; }
+.mon.down :is(svg, img) { animation: down .9s forwards; }
 @keyframes down { 0% { filter: brightness(2); } 30% { filter: brightness(1.4) saturate(.5); transform: translateY(0); } 100% { filter: brightness(2) saturate(0); transform: translateY(18px) scaleY(.2); opacity: 0; } }
 .breathe { transform-box: fill-box; transform-origin: 50% 100%; animation: breathe 2.2s ease-in-out infinite; }
 @keyframes breathe { 50% { transform: scale(1.022, .978); } }

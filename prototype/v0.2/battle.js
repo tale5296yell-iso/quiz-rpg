@@ -189,8 +189,9 @@ export function startBattle(app, game, opts = {}) {
     cmd.innerHTML = ''
     tab.hidden = true
     const mon = $('.mon')
-    mon.innerHTML = MONSTER_ART[id].svg
-    MONSTER_ART[id].decorate(mon)
+    const art = MONSTER_ART[id]
+    mon.innerHTML = art.img ? `<div class="pic"><img src="${art.img}" alt="" draggable="false"></div>` : art.svg
+    art.decorate?.(mon)
     sizeMonster()
     b.busy = true
     renderStatus()

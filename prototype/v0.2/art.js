@@ -493,7 +493,9 @@ function decorateKumagon(root) {
 }
 
 export const MONSTER_ART = {
-  kinokon: { svg: KINOKON, decorate: decorateKinokon, w: 200, h: 200 },
+  // 画像生成で作った絵（試し）。svg の代わりに img を使う
+  kinokon: { img: 'assets/kinokon.png', w: 594, h: 720 },
+  kinokonSvg: { svg: KINOKON, decorate: decorateKinokon, w: 200, h: 200 },
   mokomoko: { svg: MOKOMOKO, decorate: decorateMokomoko, w: 200, h: 200 },
   kumagon: { svg: KUMAGON, decorate: decorateKumagon, w: 250, h: 240 },
 }

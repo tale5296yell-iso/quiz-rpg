@@ -32,7 +32,7 @@
     "attack": 2,
     "exp": 7,
     "weakness": "ikimono",
-    "art": { "emoji": "🌰" },
+    "art": { "emoji": "🌰", "image": "donguri" },
     "description": "あきに なると なかまが どんどん ふえる。ころがって にげるのが とくい。"
   },
   {
@@ -44,7 +44,7 @@
     "attack": 1,
     "exp": 7,
     "weakness": "ikimono",
-    "art": { "emoji": "🌼" },
+    "art": { "emoji": "🌼", "image": "hanapyon" },
     "description": "あさは つぼみ、ひるは まんかい。きげんで いろが かわる。"
   },
   {

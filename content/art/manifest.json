@@ -23,6 +23,28 @@
       ]
     },
     {
+      "set": "donguri",
+      "base": "donguri.png",
+      "blink": "donguri-blink.png",
+      "crop": [
+        445,
+        284,
+        1150,
+        1471
+      ]
+    },
+    {
+      "set": "hanapyon",
+      "base": "hanapyon.png",
+      "blink": "hanapyon-blink.png",
+      "crop": [
+        469,
+        239,
+        1000,
+        1535
+      ]
+    },
+    {
       "set": "kumagon",
       "base": "kumagon.jpg",
       "blink": "kumagon-blink.jpg",

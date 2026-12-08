@@ -6,7 +6,6 @@ import { t } from './entry.ts'
 export const BATTLE = {
   appear: t('bubble', '<monster>が {現|あらわ}れた！'),
   bossAppear: t('bubble', 'ボスの <monster>が {現|あらわ}れた！'),
-  themeHint: t('bubble', '<genre>に {弱|よわ}い モンスターが {多|おお}いらしい…'),
   chooseGenre: t('bubble', 'ジャンルを {選|えら}ぼう'),
   correct: t('bubble', '〇 {正解|せいかい}！'),
   /** 結果表示の要約で、必殺技や効果抜群が出たとき（「正解！」を省いて1行に収める） */
@@ -15,19 +14,21 @@ export const BATTLE = {
   answerIs: t('bubble', '{答|こた}えは「<choice>」'),
   /** 不正解の結果表示（「× 残念…」は cue で伝えたので省き、解説の場所を空ける） */
   wrongAnswerIs: t('bubble', '× {答|こた}えは 「<choice>」'),
-  attack: t('bubble', '<name>の {攻撃|こうげき}！ <damage> ダメージ'),
+  /** 攻撃の cue（ダメージの数は画面の数字に任せる。M9 の D6） */
+  attack: t('bubble', '<name>の {攻撃|こうげき}！'),
   special: t('bubble', '{必殺技|ひっさつわざ}！'),
   /** ひのたま が当たった（2ばい でも、こうかばつぐん とは別の見出し。M7 の D10） */
   hinotamaHit: t('bubble', 'ひのたまが きいた！'),
   /** ひっさつ を ためた（R1〜R3） */
   specialPrepared: t('bubble', 'ひっさつを ためた！ {正解|せいかい}で 2{倍|ばい}！'),
-  hinotamaCast: t('bubble', 'ひのたま！ {次|つぎ}の {正解|せいかい}が {強|つよ}く なる'),
+  /** <boost> は「ダメージ +2」など（hinotamaPlus・hinotamaDouble。ユーザーの指摘「どのくらい強くなるか分からない」） */
+  hinotamaCast: t('bubble', 'ひのたま！ {次|つぎ}の {正解|せいかい}で <boost>'),
   specialLost: t('bubble', 'ひっさつは {消|き}えた…'),
   hinotamaLost: t('bubble', 'ひのたまは {消|き}えた…'),
   weaknessHit: t('bubble', '{効果|こうか}{抜群|ばつぐん}！'),
   weaknessRevealed: t('bubble', '{弱点|じゃくてん}は <genre>！'),
   miyaburu: t('bubble', 'みやぶった！ {弱点|じゃくてん}は <genre>'),
-  enemyAttack: t('bubble', '<monster>の {攻撃|こうげき}！ <damage> ダメージ'),
+  enemyAttack: t('bubble', '<monster>の {攻撃|こうげき}！'),
   heal: t('bubble', 'いやし！ HPが <hp> {回復|かいふく}した'),
   futatsukeshi: t('bubble', 'ふたつけし！ {間違|まちが}いを 2つ {消|け}した'),
   defeated: t('bubble', '<monster>を {倒|たお}した！'),
@@ -37,9 +38,9 @@ export const BATTLE = {
   bossNext: t('bubble', 'いよいよ ボスだ！'),
   /** とどめの一撃の結果表示で、要約の末尾に添える */
   defeatedTag: t('label', '{倒|たお}した！'),
-  comboReset: t('bubble', 'コンボが {途切|とぎ}れた'),
   areaCleared: t('bubble', '<area> クリア！'),
-  combo: t('label', 'コンボ <n>'),
+  /** コンボの ほめる表示（戦闘中は数字を出さず、しきい値のときだけ。M9 の D13） */
+  praise: t('label', '<n> れんぞく {正解|せいかい}！'),
   /** ひっさつ のゲージの見出し（ゲージは ■□ の記号で添える。色だけにしない） */
   gauge: t('label', 'ひっさつ'),
   specialButton: t('half', 'ひっさつ'),
@@ -62,6 +63,21 @@ export const BATTLE = {
   reasonQuestionOnly: t('label', '{問題|もんだい}が {出|で}たら {使|つか}える'),
   reasonUsed: t('label', 'もう {使|つか}った'),
   reasonNotNow: t('label', '{今|いま}は {使|つか}えない'),
-  reasonSelectOnly: t('label', 'ジャンルを {選|えら}ぶ ときに {使|つか}える'),
+  reasonSelectOnly: t('label', 'ジャンルを {選|えら}ぶ まえに {使|つか}える'),
   reasonPrepared: t('label', 'もう ためて いる'),
+  /** 出題中などに［ひっさつ］を押したとき（R1。M9 の D8） */
+  specialNotNow: t('label', 'ジャンルを {選|えら}ぶ まえに {使|つか}えるよ'),
+  specialNotFull: t('label', 'ゲージが たまったら {使|つか}えるよ'),
+  /** 窓の上の札（ため の状態） */
+  specialReady: t('label', 'ひっさつ ためちゅう'),
+  hinotamaReady: t('label', 'ひのたま じゅんびOK'),
+  /** 呪文のシート（ひのたま の強さを数で。ユーザーの指摘、2026-12-09） */
+  spellsAttackNote: t('label', '{次|つぎ}の {正解|せいかい}で <boost>'),
+  hinotamaPlus: t('label', 'ダメージ +<n>'),
+  hinotamaDouble: t('label', 'ダメージ <n>{倍|ばい}'),
+  /** ボスの登場の帯 */
+  bossWarn: t('label', 'ボスが くる！'),
+  /** 結果表示の［つぎへ］の上の段：正解の強調 */
+  answerInfo: t('bubble', '〇 {答|こた}え「<choice>」'),
+  cutin: t('label', 'ひっさつわざ！'),
 } as const

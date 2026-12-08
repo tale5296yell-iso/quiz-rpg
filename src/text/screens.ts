@@ -57,10 +57,14 @@ export const OUTCOME = {
   defeated: t('bubble', '<monster>を {倒|たお}した！'),
   exp: t('label', '{経験値|けいけんち} +<exp>'),
   levelUp: t('label', 'レベルアップ！ Lv<level>'),
+  /** クリアの画面（Lv の数は左の印に出す） */
+  levelUpShort: t('label', 'レベルアップ！'),
   growth: t('label', '{最大|さいだい}HP +<hp>　{最大|さいだい}MP +<mp>'),
   nextLevel: t('label', '{次|つぎ}の レベルまで あと <exp>'),
   maxLevel: t('label', '{今|いま}は これが {最高|さいこう} レベル'),
   spellLearned: t('bubble', '{呪文|じゅもん}「<spell>」を {覚|おぼ}えた！'),
+  /** クリアの画面で、一度に2つ以上覚えたとき */
+  spellsLearnedMany: t('bubble', '{呪文|じゅもん}を <n>つ {覚|おぼ}えた！'),
   noAttack: t(
     'note',
     '{呪文|じゅもん}を {使|つか}っても {敵|てき}の {攻撃|こうげき}は {来|こ}ないよ',
@@ -74,10 +78,13 @@ export const OUTCOME = {
   areaCleared: t('bubble', '<area> クリア！'),
   firstClear: t('label', '{初|はじ}めての クリア！'),
   newRecord: t('label', '{新記録|しんきろく}！'),
-  recordCombo: t('label', '{最大|さいだい} コンボ <n>'),
-  recordFewest: t('label', 'クリアまで <n>{問|もん}'),
   recordNoDamage: t('label', 'ノーダメージ クリア'),
   bestiary: t('bubble', '{図鑑|ずかん} <met>/<total>　{弱点|じゃくてん} {発見|はっけん} <known>'),
+  /** クリアの記録の3つの枠の見出し（M9 の D11。ユーザーの指摘で作り直した画面では、図鑑・コンボ・クリアまでの問題数） */
+  gridBestiary: t('label', '{図鑑|ずかん}'),
+  gridCombo: t('label', '{最大|さいだい} コンボ'),
+  gridFewest: t('label', 'クリアまで'),
+  questionsUnit: t('label', '{問|もん}'),
 } as const
 
 export const DEFEAT = {
@@ -113,6 +120,10 @@ export const SETTINGS = {
   difficulty: t('label', '{難|むずか}しさ'),
   difficultyNote: t('label', '{次|つぎ}の {戦|たたか}いから {変|か}わるよ'),
   display: t('label', '{文字|もじ}の {表示|ひょうじ}'),
+  /** 効果音の ON/OFF（端末の設定。M9 の D7） */
+  sound: t('label', '{効果音|こうかおん}'),
+  soundOn: t('half', 'あり'),
+  soundOff: t('half', 'なし'),
   toTitle: t('wide', 'タイトルへ'),
   /** 撤退（戦闘中も。M3 の D32） */
   exitArea: t('wide', 'エリアを {出|で}る'),

@@ -1,0 +1,361 @@
+// アイコン（M9 の D1。試作 prototype/v0.2/battle.js の ICON・SPELL_ICON、art.js の GENRE_ICON・CORNER・CREST を写した）。
+// 色の定義（金・宝石）は SvgDefs が画面の根に1回だけ置く。アイコンは飾りなので aria-hidden（意味は横の文字で伝える）。
+
+import type { ReactNode } from 'react'
+import type { GenreId } from '../../game/types.ts'
+
+/** SVG の色の定義（gGold・gGem・gRuby）。App の根に1回だけ置く */
+export function SvgDefs() {
+  return (
+    <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
+      <defs>
+        <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#fff3c0" />
+          <stop offset=".35" stopColor="#f0c75a" />
+          <stop offset=".7" stopColor="#9a6a1a" />
+          <stop offset="1" stopColor="#f6da86" />
+        </linearGradient>
+        <radialGradient id="gGem" cx=".35" cy=".3" r=".7">
+          <stop offset="0" stopColor="#bdf0ff" />
+          <stop offset=".5" stopColor="#2f8fc0" />
+          <stop offset="1" stopColor="#0c3550" />
+        </radialGradient>
+        <radialGradient id="gRuby" cx=".35" cy=".3" r=".7">
+          <stop offset="0" stopColor="#ffc4c4" />
+          <stop offset=".5" stopColor="#e0283a" />
+          <stop offset="1" stopColor="#5a0610" />
+        </radialGradient>
+      </defs>
+    </svg>
+  )
+}
+
+/** 窓の角の飾り */
+export function CornerOrnament({ corner }: { readonly corner: 'tl' | 'tr' | 'bl' | 'br' }) {
+  return (
+    <svg className={`win-corner ${corner}`} viewBox="0 0 40 40" aria-hidden="true">
+      <path d="M3 37 V12 Q3 3 12 3 H37" fill="none" stroke="url(#gGold)" strokeWidth="2.6" />
+      <path d="M8 34 V14 Q8 8 14 8 H34" fill="none" stroke="#c9963f" strokeWidth="1" opacity=".8" />
+      <path
+        d="M13 13 C21 11 24 21 18 23 C14 24 12.5 19 16 18"
+        fill="none"
+        stroke="url(#gGold)"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
+      <path
+        d="M22 4 C26 9 30 9 34 6"
+        fill="none"
+        stroke="url(#gGold)"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+      />
+      <path
+        d="M4 22 C9 26 9 30 6 34"
+        fill="none"
+        stroke="url(#gGold)"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+      />
+      <path
+        className="win-gem"
+        d="M6 0 L12 6 L6 12 L0 6Z"
+        fill="url(#gGem)"
+        stroke="#3a2608"
+        strokeWidth="1"
+      />
+    </svg>
+  )
+}
+
+/** 窓の上の紋章 */
+export function Crest() {
+  return (
+    <svg className="win-crest" viewBox="0 0 96 20" aria-hidden="true">
+      <path
+        d="M4 12 Q20 2 38 9 L48 4 L58 9 Q76 2 92 12 Q74 8 60 13 L48 19 L36 13 Q22 8 4 12Z"
+        fill="url(#gGold)"
+        stroke="#5a3a0e"
+        strokeWidth="1"
+      />
+      <path
+        className="win-gem"
+        d="M48 3 L54 10 L48 17 L42 10Z"
+        fill="url(#gGem)"
+        stroke="#3a2608"
+        strokeWidth="1"
+      />
+    </svg>
+  )
+}
+
+export type IconName =
+  | 'gear'
+  | 'spell'
+  | 'special'
+  | 'crown'
+  | 'bulb'
+  | 'star'
+  | 'up'
+  | 'book'
+  | 'eye'
+  | 'combo'
+  | 'heal'
+  | 'fire'
+
+const ICONS: Readonly<Record<IconName, { readonly viewBox: string; readonly body: ReactNode }>> = {
+  gear: {
+    viewBox: '0 0 24 24',
+    body: (
+      <g fill="none" stroke="#ffe2a0" strokeWidth="1.8">
+        <circle cx="12" cy="12" r="3.2" />
+        <path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.9 1.9M16.6 16.6l1.9 1.9M5.5 18.5l1.9-1.9M16.6 7.4l1.9-1.9" />
+        <circle cx="12" cy="12" r="6.4" />
+      </g>
+    ),
+  },
+  spell: {
+    viewBox: '0 0 32 32',
+    body: (
+      <>
+        <path d="M6 26 L20 12" stroke="#8a5a2a" strokeWidth="3.4" strokeLinecap="round" />
+        <path d="M6 26 L20 12" stroke="#e0b070" strokeWidth="1.4" strokeLinecap="round" />
+        <path
+          d="M22 4l1.6 4.4L28 10l-4.4 1.6L22 16l-1.6-4.4L16 10l4.4-1.6Z"
+          fill="#fff3b0"
+          stroke="#d29a32"
+          strokeWidth="1"
+        />
+        <circle cx="10" cy="8" r="1.5" fill="#bfe8ff" />
+        <circle cx="27" cy="20" r="1.2" fill="#bfe8ff" />
+      </>
+    ),
+  },
+  special: {
+    viewBox: '0 0 32 32',
+    body: (
+      <>
+        <path d="M8 24 L24 6" stroke="#dfe8f0" strokeWidth="4" strokeLinecap="round" />
+        <path d="M8 24 L24 6" stroke="#fff" strokeWidth="1.4" strokeLinecap="round" />
+        <path d="M5 21l6 6M9 25l-4 3" stroke="#c99a3f" strokeWidth="3" strokeLinecap="round" />
+        <path d="M20 3l1 4 4 1-4 1-1 4-1-4-4-1 4-1Z" fill="#fff3b0" />
+        <path d="M27 12l.7 2.3 2.3.7-2.3.7-.7 2.3-.7-2.3-2.3-.7 2.3-.7Z" fill="#ffc23a" />
+      </>
+    ),
+  },
+  crown: {
+    viewBox: '0 0 16 12',
+    body: (
+      <path
+        d="M1 11 L2 3 L5.5 6.5 L8 1 L10.5 6.5 L14 3 L15 11Z"
+        fill="url(#gGold)"
+        stroke="#4a3008"
+        strokeWidth=".8"
+      />
+    ),
+  },
+  bulb: {
+    viewBox: '0 0 24 24',
+    body: (
+      <path
+        d="M9 18h6M10 21h4M8.5 14.5A6 6 0 1 1 15.5 14.5c-.8.6-1.5 1.6-1.5 2.5h-4c0-.9-.7-1.9-1.5-2.5Z"
+        fill="none"
+        stroke="#ffd34a"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    ),
+  },
+  star: {
+    viewBox: '0 0 24 24',
+    body: (
+      <path
+        d="M12 2.5l2.9 6.2 6.8.7-5.1 4.6 1.5 6.7L12 17.3l-6.1 3.4 1.5-6.7-5.1-4.6 6.8-.7Z"
+        fill="url(#gGold)"
+        stroke="#6a4a10"
+        strokeWidth="1"
+      />
+    ),
+  },
+  up: {
+    viewBox: '0 0 24 24',
+    body: (
+      <>
+        <circle cx="12" cy="12" r="10" fill="#2f8a3f" stroke="#c8ffd0" strokeWidth="1.5" />
+        <path d="M12 6.5l5 5.5h-3v5.5h-4V12H7Z" fill="#fff" />
+      </>
+    ),
+  },
+  book: {
+    viewBox: '0 0 24 24',
+    body: (
+      <path
+        d="M12 6C9 4 5 4 3 5v14c2-1 6-1 9 1 3-2 7-2 9-1V5c-2-1-6-1-9 1Zm0 0v14"
+        fill="none"
+        stroke="#ffe2a0"
+        strokeWidth="1.8"
+        strokeLinejoin="round"
+      />
+    ),
+  },
+  eye: {
+    viewBox: '0 0 24 24',
+    body: (
+      <g fill="none" stroke="#ffe2a0" strokeWidth="1.8">
+        <path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z" />
+        <circle cx="12" cy="12" r="3" />
+      </g>
+    ),
+  },
+  combo: {
+    viewBox: '0 0 24 24',
+    body: (
+      <path
+        d="M13 2 5 14h6l-1 8 8-12h-6Z"
+        fill="none"
+        stroke="#ffe2a0"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
+    ),
+  },
+  heal: {
+    viewBox: '0 0 24 24',
+    body: (
+      <path
+        d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11Z"
+        fill="#7ee08a"
+        stroke="#1a5a2a"
+        strokeWidth="1"
+      />
+    ),
+  },
+  fire: {
+    viewBox: '0 0 24 24',
+    body: (
+      <>
+        <path
+          d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9Z"
+          fill="#ff7a1a"
+          stroke="#7a1a00"
+          strokeWidth="1"
+        />
+        <path
+          d="M12 12c1 2 3 3 3 5a3 3 0 0 1-6 0c0-1 1-2 1.5-2.5.2 1 .8 1.5 1.5 1.5 0-1.5-.5-2.5 0-4Z"
+          fill="#ffe08a"
+        />
+      </>
+    ),
+  },
+}
+
+export function Icon({
+  name,
+  className,
+}: {
+  readonly name: IconName
+  readonly className?: string
+}) {
+  const icon = ICONS[name]
+  return (
+    <svg viewBox={icon.viewBox} className={className} aria-hidden="true">
+      {icon.body}
+    </svg>
+  )
+}
+
+/** 線の絵（.gi .o）と塗り（.gi） */
+const GENRE_BODY: Readonly<Record<GenreId, ReactNode>> = {
+  ikimono: (
+    <>
+      <ellipse cx="12" cy="15.5" rx="5" ry="4.2" />
+      <ellipse cx="6" cy="9.5" rx="2" ry="2.6" />
+      <ellipse cx="10" cy="6" rx="2" ry="2.6" />
+      <ellipse cx="14.5" cy="6" rx="2" ry="2.6" />
+      <ellipse cx="18.5" cy="9.5" rx="2" ry="2.6" />
+    </>
+  ),
+  rika: (
+    <>
+      <path d="M9 3h6M10 3v6l-5.2 9.2A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.8L14 9V3" className="o" />
+      <path d="M7 16h10l1.6 2.8a1 1 0 0 1-.9 1.2H6.3a1 1 0 0 1-.9-1.2Z" />
+    </>
+  ),
+  chiri: (
+    <>
+      <circle cx="12" cy="12" r="8.5" className="o" />
+      <path d="M3.5 12h17M12 3.5c3 3 3 14 0 17M12 3.5c-3 3-3 14 0 17" className="o" />
+    </>
+  ),
+  rekishi: (
+    <>
+      <path d="M3 6.5Q12 4 21 6.5" className="o w" />
+      <path d="M5 10h14M7 6.5V21M17 6.5V21" className="o w" />
+    </>
+  ),
+  sansu: <path d="M6 4v6M3 7h6M15 7h6M4 15l4 4M8 15l-4 4M15 15h6M15 19h6" className="o w" />,
+  kotoba: (
+    <path d="M12 6C9 4 5 4 3 5v14c2-1 6-1 9 1 3-2 7-2 9-1V5c-2-1-6-1-9 1Zm0 0v14" className="o" />
+  ),
+  eigo: (
+    <>
+      <path d="M3 19 7.5 5h1L13 19M4.8 14h6.4" className="o w" />
+      <path d="M15 9.5h3.5a2.5 2.5 0 0 1 0 5H15Zm0 5h4a2.5 2.5 0 0 1 0 5h-4Z" className="o" />
+    </>
+  ),
+  tabemono: (
+    <>
+      <path d="M12 3.5c3 0 9 9.5 8 14-.4 2-2.5 3-8 3s-7.6-1-8-3c-1-4.5 5-14 8-14Z" className="o" />
+      <rect x="8" y="14" width="8" height="6.5" rx="1" />
+    </>
+  ),
+  sports: (
+    <>
+      <circle cx="12" cy="12" r="8.5" className="o" />
+      <path d="m12 8 3.3 2.4-1.3 3.9h-4l-1.3-3.9Z" />
+      <path
+        d="M12 8V3.5M15.3 10.4l4.3-1.4M14 14.3l2.6 3.7M10 14.3 7.4 18M8.7 10.4 4.4 9"
+        className="o"
+      />
+    </>
+  ),
+  norimono: (
+    <>
+      <rect x="5" y="3.5" width="14" height="14" rx="3" className="o" />
+      <path d="M7.5 6.5h9v5h-9Z" />
+      <circle cx="8.5" cy="14.5" r="1.2" />
+      <circle cx="15.5" cy="14.5" r="1.2" />
+      <path d="m8 17.5-2.5 3M16 17.5l2.5 3" className="o" />
+    </>
+  ),
+  geijutsu: (
+    <>
+      <path
+        d="M12 3.5a8.5 8.5 0 1 0 0 17c1.5 0 2-1 1.5-2.2-.6-1.4.3-2.8 1.8-2.8H17a3.5 3.5 0 0 0 3.5-3.5c0-4.7-3.8-8.5-8.5-8.5Z"
+        className="o"
+      />
+      <circle cx="7.5" cy="11" r="1.4" />
+      <circle cx="10" cy="7.3" r="1.4" />
+      <circle cx="14.5" cy="7.3" r="1.4" />
+      <circle cx="17" cy="11" r="1.4" />
+    </>
+  ),
+  nazonazo: (
+    <>
+      <path
+        d="M9 18h6M10 21h4M8.5 14.5A6 6 0 1 1 15.5 14.5c-.8.6-1.5 1.6-1.5 2.5h-4c0-.9-.7-1.9-1.5-2.5Z"
+        className="o"
+      />
+      <path d="M12 7.5v3" className="o w" />
+    </>
+  ),
+}
+
+export function GenreIcon({ genre }: { readonly genre: GenreId }) {
+  return (
+    <svg viewBox="0 0 24 24" className="gi" aria-hidden="true">
+      {GENRE_BODY[genre]}
+    </svg>
+  )
+}

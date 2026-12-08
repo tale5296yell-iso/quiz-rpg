@@ -1,15 +1,33 @@
-// モーダル（設定、じゅもん、隠しパネル、確かめの画面）
+// モーダル（設定、隠しパネル、確かめの画面）。設定は窓の見た目（M9 の D1）、大人の隠しパネルは今の明るい見た目
 
 import type { ReactNode } from 'react'
+import { Window } from './Window.tsx'
 
 export type ModalProps = {
   readonly title: ReactNode
   readonly children: ReactNode
   readonly onClose?: () => void
   readonly closeLabel?: ReactNode
+  /** window：深い藍の窓（子どもが見る画面）。plain：明るい板（大人向け） */
+  readonly tone?: 'window' | 'plain'
 }
 
-export function Modal({ title, children, onClose, closeLabel }: ModalProps) {
+export function Modal({ title, children, onClose, closeLabel, tone = 'plain' }: ModalProps) {
+  if (tone === 'window') {
+    return (
+      <div className="qmodal">
+        <Window className="qmodal-win" role="dialog" ariaModal>
+          <h2 className="qmodal-title">{title}</h2>
+          {children}
+          {onClose !== undefined ? (
+            <button type="button" onClick={onClose} className="cbtn cbtn-primary cbtn-wide">
+              {closeLabel}
+            </button>
+          ) : null}
+        </Window>
+      </div>
+    )
+  }
   return (
     <div className="fixed inset-0 z-40 flex items-end justify-center bg-stone-900/50 sm:items-center">
       <div

@@ -5,6 +5,10 @@ import { App } from './App.tsx'
 import '@fontsource/zen-maru-gothic/400.css'
 import '@fontsource/zen-maru-gothic/700.css'
 import './index.css'
+// 見た目の土台と戦闘の画面・演出（M9 の D1。Tailwind の外）
+import './ui/theme/theme.css'
+import './ui/theme/battle.css'
+import './ui/theme/battleFx.css'
 
 const root = document.getElementById('root')
 if (!root) {

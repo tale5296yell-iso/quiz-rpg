@@ -8,15 +8,15 @@ import type { Save } from '../../data/saveSchema.ts'
 import { at } from '../../game/array.ts'
 import type { GameContext } from '../../game/context.ts'
 import { isWeaknessKnown, playerStatus } from '../../game/save.ts'
-import type { PreparedKind } from '../../game/types.ts'
+import type { AttackKind, PreparedKind } from '../../game/types.ts'
 import { BATTLE } from '../../text/battle.ts'
 import { say } from '../../text/entry.ts'
 import { GENRE_TEXT } from '../../text/names.ts'
+import { hinotamaBoost } from '../view/battleView.ts'
 
 export type CueKind =
   | 'appear'
   | 'bossAppear'
-  | 'themeHint'
   | 'correct'
   | 'wrong'
   | 'special'
@@ -28,7 +28,6 @@ export type CueKind =
   | 'weaknessHit'
   | 'weaknessRevealed'
   | 'enemyAttack'
-  | 'comboReset'
   | 'heal'
   | 'miyaburu'
   | 'futatsukeshi'
@@ -58,6 +57,12 @@ export type Cue = {
   readonly level: number
   readonly maxHp: number
   readonly maxMp: number
+  /** 攻撃の種類（attack の cue だけ。斬り線・火の玉の出し分けに使う） */
+  readonly attackKind: AttackKind | null
+  /** コンボの ほめる表示（「N れんぞく せいかい！」。正解の cue で、しきい値のときだけ。M9 の D13） */
+  readonly praise: number | null
+  /** 文字送りで出す（見出しと手応えの中心の cue は一度に出す。M9 の D3） */
+  readonly typed: boolean
 }
 
 type Values = {
@@ -73,8 +78,27 @@ type Values = {
   maxMp: number
 }
 
-/** コンボが途切れたことを cue にする、途切れる前のコンボの最小 */
-const COMBO_RESET_CUE_MIN = 2
+/** 文字送りで出さない cue（見出しと、手応えの中心の大きな文字） */
+const UNTYPED: ReadonlySet<CueKind> = new Set<CueKind>([
+  'correct',
+  'wrong',
+  'special',
+  'hinotamaHit',
+  'specialPrepared',
+  'weaknessHit',
+  'bossAppear',
+])
+
+/** コンボの ほめる表示を出すしきい値（3・5・10、10 から先は5ごと。M9 の D13） */
+export const COMBO_PRAISE_AT: readonly number[] = [3, 5, 10]
+export const COMBO_PRAISE_EVERY = 5
+
+/** そのコンボで ほめる表示を出すか */
+export function isComboPraise(combo: number): boolean {
+  if (COMBO_PRAISE_AT.includes(combo)) return true
+  const last = COMBO_PRAISE_AT[COMBO_PRAISE_AT.length - 1] ?? 0
+  return combo > last && (combo - last) % COMBO_PRAISE_EVERY === 0
+}
 
 /**
  * 直前の行動の演出。prev は行動の前の save（null なら演出なし：再開やプレイヤーの切り替え）。
@@ -102,14 +126,24 @@ export function buildTimeline(prev: Save | null, next: Save, ctx: GameContext): 
   }
   const monster = monsterId === undefined ? undefined : ctx.index.monsterById.get(monsterId)
   const monsterName = monster?.name ?? ''
-  const area = run === null ? undefined : ctx.index.areaById.get(run.areaId)
   const cues: Cue[] = []
   const push = (
     kind: CueKind,
     text: string,
     effect: CueEffect = 'none',
     amount: number | null = null,
-  ) => cues.push({ kind, text, effect, amount, ...values })
+    extra: { readonly attackKind?: AttackKind; readonly praise?: number } = {},
+  ) =>
+    cues.push({
+      kind,
+      text,
+      effect,
+      amount,
+      ...values,
+      attackKind: extra.attackKind ?? null,
+      praise: extra.praise ?? null,
+      typed: !UNTYPED.has(kind),
+    })
   // ザコに勝ったら演出は流さず、戦闘画面のメッセージ欄に結果をまとめて出す（倒した・経験値・レベルアップ・
   // ボスまでの残り。M3 の D31・10.10。1つずつ流れるより、一度に見て［次へ］で進む方が分かりやすい）
   const zakoWin =
@@ -131,11 +165,7 @@ export function buildTimeline(prev: Save | null, next: Save, ctx: GameContext): 
         const name = started?.name ?? ''
         if (event.isBoss) push('bossAppear', say(BATTLE.bossAppear, { monster: name }), 'flash')
         else push('appear', say(BATTLE.appear, { monster: name }))
-        const firstOfAttempt = run !== null && run.defeatedCount === 0
-        const theme = area?.theme[0]
-        if (!event.isBoss && !event.isTutorial && firstOfAttempt && theme !== undefined) {
-          push('themeHint', say(BATTLE.themeHint, { genre: genreName(theme) }))
-        }
+        // エリアのテーマの一言（「○○に 弱い モンスターが 多いらしい…」）は出さない（ユーザーの指摘で外した、2026-12-09）
         break
       }
       case 'answered':
@@ -144,6 +174,9 @@ export function buildTimeline(prev: Save | null, next: Save, ctx: GameContext): 
         push(
           event.correct ? 'correct' : 'wrong',
           say(event.correct ? BATTLE.correct : BATTLE.wrong),
+          'none',
+          null,
+          event.correct && isComboPraise(event.comboAfter) ? { praise: event.comboAfter } : {},
         )
         break
       case 'playerAttack': {
@@ -151,12 +184,9 @@ export function buildTimeline(prev: Save | null, next: Save, ctx: GameContext): 
         else if (event.kind === 'hinotama') push('hinotamaHit', say(BATTLE.hinotamaHit), 'flash')
         values.prepared = null
         values.enemyHp = event.enemyHpAfter
-        push(
-          'attack',
-          say(BATTLE.attack, { name: playerName, damage: event.damage }),
-          'enemyHit',
-          event.damage,
-        )
+        push('attack', say(BATTLE.attack, { name: playerName }), 'enemyHit', event.damage, {
+          attackKind: event.kind,
+        })
         if (event.weakness) push('weaknessHit', say(BATTLE.weaknessHit), 'flash')
         break
       }
@@ -173,7 +203,7 @@ export function buildTimeline(prev: Save | null, next: Save, ctx: GameContext): 
         values.hp = event.hpAfter
         push(
           'enemyAttack',
-          say(BATTLE.enemyAttack, { monster: monsterName, damage: event.damage }),
+          say(BATTLE.enemyAttack, { monster: monsterName }),
           'playerHit',
           event.damage,
         )
@@ -193,8 +223,8 @@ export function buildTimeline(prev: Save | null, next: Save, ctx: GameContext): 
         )
         break
       case 'comboReset':
+        // 戦闘中はコンボの数字を出さないので、途切れたことも言わない（M9 の D13）
         values.combo = 0
-        if (event.previous >= COMBO_RESET_CUE_MIN) push('comboReset', say(BATTLE.comboReset))
         break
       case 'spellCast': {
         const cost = ctx.balance.spells[event.spell].mpCost
@@ -207,7 +237,11 @@ export function buildTimeline(prev: Save | null, next: Save, ctx: GameContext): 
           push('miyaburu', say(BATTLE.miyaburu, { genre: genreName(event.genre) }), 'flash')
         } else if (event.spell === 'hinotama') {
           values.prepared = 'hinotama'
-          push('hinotamaCast', say(BATTLE.hinotamaCast), 'flash')
+          push(
+            'hinotamaCast',
+            say(BATTLE.hinotamaCast, { boost: hinotamaBoost(ctx.balance) }),
+            'flash',
+          )
         } else {
           push('futatsukeshi', say(BATTLE.futatsukeshi))
         }

@@ -43,6 +43,8 @@ export const PLACEHOLDER_SAMPLES: Readonly<Record<string, string>> = {
   known: '100',
   /** 保存した日時（年/月/日 時:分） */
   date: '2026/12/31 23:59',
+  /** ひのたま の強さ（hinotamaBoost） */
+  boost: 'ダメージ +99',
 }
 
 export type CatalogItem = { readonly key: string; readonly entry: TextEntry }

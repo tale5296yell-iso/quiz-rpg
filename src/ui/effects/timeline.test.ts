@@ -31,10 +31,10 @@ describe('buildTimeline', () => {
     expect(cues.map((c) => c.kind)).toEqual(['appear'])
   })
 
-  it('チュートリアル以外の挑戦の1体目は、テーマの一言を添える', () => {
+  it('チュートリアル以外の挑戦の1体目も、テーマの一言は出さない（ユーザーの指摘で外した）', () => {
     const done: Save = { ...fresh(), tutorial: { firstBattleDone: true, seenTips: [] } }
     const cues = buildTimeline(done, enter(done), ctx)
-    expect(cues.map((c) => c.kind)).toEqual(['appear', 'themeHint'])
+    expect(cues.map((c) => c.kind)).toEqual(['appear'])
   })
 
   it('正解：〇 → こうげき（敵の HP はこうげきの cue で減る）→ こうかばつぐん → 相手の攻撃（交代制）', () => {
@@ -68,7 +68,7 @@ describe('buildTimeline', () => {
     expect(cues.every((c) => c.level === 1)).toBe(true)
   })
 
-  it('不正解のコンボは「コンボが とぎれた」の cue まで残る', () => {
+  it('不正解でコンボが途切れても、cue は出さない（戦闘中はコンボの数字を出さない。M9 の D13）', () => {
     const asked = choose(enter(), ctx, 'ikimono')
     const withCombo: Save = {
       ...asked,
@@ -76,10 +76,32 @@ describe('buildTimeline', () => {
     }
     const answered = answerWrong(withCombo, ctx)
     const cues = buildTimeline(withCombo, answered, ctx)
-    const reset = cues.findIndex((c) => c.kind === 'comboReset')
-    expect(reset).toBeGreaterThan(0)
-    expect(cues.slice(0, reset).every((c) => c.combo === 3)).toBe(true)
-    expect(cues[reset]?.combo).toBe(0)
+    expect(cues.map((c) => c.kind)).toEqual(['wrong', 'enemyAttack'])
+  })
+
+  it('コンボの ほめる表示は、しきい値の正解の cue にだけ付く（M9 の D13）', () => {
+    const asked = choose(enter(), ctx, 'ikimono')
+    const withCombo = (combo: number): Save => ({
+      ...asked,
+      run: asked.run === null ? null : { ...asked.run, combo },
+    })
+    const praiseAfter = (combo: number) =>
+      buildTimeline(withCombo(combo), answerRight(withCombo(combo), ctx), ctx)[0]?.praise
+    expect(praiseAfter(1)).toBeNull()
+    expect(praiseAfter(2)).toBe(3)
+    expect(praiseAfter(4)).toBe(5)
+    expect(praiseAfter(9)).toBe(10)
+    expect(praiseAfter(14)).toBe(15)
+    expect(praiseAfter(12)).toBeNull()
+  })
+
+  it('攻撃の cue は攻撃の種類を持ち、見出しの cue は文字送りしない（M9 の D3・D5）', () => {
+    const asked = choose(enter(), ctx, 'ikimono')
+    const cues = buildTimeline(asked, answerRight(asked, ctx), ctx)
+    expect(cues.find((c) => c.kind === 'attack')?.attackKind).toBe('normal')
+    expect(cues.find((c) => c.kind === 'correct')?.typed).toBe(false)
+    expect(cues.find((c) => c.kind === 'weaknessHit')?.typed).toBe(false)
+    expect(cues.find((c) => c.kind === 'enemyAttack')?.typed).toBe(true)
   })
 
   it('不正解：× → てきの こうげき（主人公の HP はこうげきの cue で減る）', () => {

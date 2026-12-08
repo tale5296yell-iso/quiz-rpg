@@ -1,5 +1,6 @@
 // 戦闘画面に出すものを、保存データから決める純粋関数（design.md 4.3〜4.13、M3 の 2.4・2.5）。
-// 吹き出しは1度に1つ。優先順位：危険時の案内 ＞ いやしの説明 ＞ チュートリアル ＞ 新しい呪文の案内（D25）。
+// 吹き出しは1度に1つ。優先順位：危険時の案内 ＞ いやしの説明 ＞ チュートリアル（T1〜T3）＞ ★の意味（T4）＞
+// はじめての満タン（T5）＞ 新しい呪文の案内（D25、M9 の D9）。
 // 画面が出した説明は、seenTips に画面の ID で記録する（D24）。その判定は visibleTipIds が1か所で行う。
 
 import type { BattleState, GameEvent, GenreOption, RunState, Save } from '../../data/saveSchema.ts'
@@ -25,6 +26,10 @@ export const UI_TIP = {
   healIntroShown: 'ui:healIntroShown',
   /** T3「じゃくてん…2ばい」（弱点にはじめて正解した結果表示で1回だけ。チュートリアル戦に限らない） */
   weaknessDouble: 'ui:weaknessDouble',
+  /** T4「★が 多いほど 難しいけど 強い 攻撃」（M9 の D9） */
+  starMeaning: 'ui:starMeaning',
+  /** T5 はじめてゲージが満タン（M9 の D9） */
+  specialFull: 'ui:specialFull',
   spellLearned: (spell: SpellId) => `ui:spell:${spell}`,
   spellHint: (spell: SpellId) => `ui:spellHint:${spell}`,
 } as const
@@ -39,8 +44,11 @@ export type BubbleId =
   | 'tutorialChooseWeakness'
   | 'tutorialCorrectAttacks'
   | 'tutorialWeaknessDouble'
+  | 'tutorialStarMeaning'
+  | 'specialFull'
   | 'spellHintMiyaburu'
   | 'spellHintFutatsukeshi'
+  | 'spellHintHinotama'
 
 export type Bubble = {
   readonly id: BubbleId
@@ -52,8 +60,17 @@ export type Bubble = {
   readonly tipId: string | null
 }
 
-/** 光らせるもの。危険時・いやしの説明は［じゅもん］を光らせる（ショートカットはなくした。V4） */
-export type Highlight = 'spells' | 'weaknessField' | { readonly genre: GenreId } | null
+/**
+ * 光らせるもの。危険時・いやしの説明は［じゅもん］を光らせる（ショートカットはなくした。V4）。
+ * stars：ジャンルのボタンの★（T4）、special：［ひっさつ］（T5）
+ */
+export type Highlight =
+  | 'spells'
+  | 'weaknessField'
+  | 'stars'
+  | 'special'
+  | { readonly genre: GenreId }
+  | null
 
 export type SpellButton = {
   readonly spell: SpellId
@@ -92,6 +109,14 @@ export type SpecialView = {
   readonly prepared: PreparedKind | null
   /** 今［ひっさつ］を押せる（ジャンル選択で満タン、ため の枠が空き） */
   readonly canPrepare: boolean
+  /**
+   * ［ひっさつ］のボタンの状態（M9 の D8）：ready（押せる）、charged（ためた）、off（押しても ためない）。
+   * off のとき押したら reason を1行出す（出題中なら「ジャンルを えらぶ まえに つかえるよ」）
+   */
+  readonly button: 'ready' | 'charged' | 'off'
+  readonly reason: TextEntry | null
+  /** 光らせない（チュートリアル戦では案内しないので、満タンでも光らせない。M9 の D9） */
+  readonly quiet: boolean
 }
 
 export type BattleView = {
@@ -233,14 +258,44 @@ function bubbleOf(
     }
   }
 
-  // 4. 新しい呪文の案内（D26）
-  for (const spell of ['miyaburu', 'futatsukeshi'] as const) {
+  // T4：★の意味（弱点にはじめて正解した後の、はじめてのジャンル選択。チュートリアル戦で弱点に当てなかった子は、
+  // 次の戦闘の最初のジャンル選択。★の先出しがオフなら出さない。M9 の D9）
+  if (
+    battle.phase === 'selectGenre' &&
+    !seen.includes(UI_TIP.starMeaning) &&
+    battle.genreOptions.some((o) => o.stars !== undefined) &&
+    (seen.includes(UI_TIP.weaknessDouble) || !battle.isTutorial)
+  ) {
+    return {
+      bubble: bubble('tutorialStarMeaning', say(TUTORIAL.starMeaning), place, UI_TIP.starMeaning),
+      highlight: 'stars',
+    }
+  }
+
+  // T5：はじめてゲージが満タン（チュートリアル戦では案内しない。plan-v0.2 2章）
+  if (
+    battle.phase === 'selectGenre' &&
+    !battle.isTutorial &&
+    !seen.includes(UI_TIP.specialFull) &&
+    canPrepareSpecial(save, ctx)
+  ) {
+    return {
+      bubble: bubble('specialFull', say(TIPS.specialFull), place, UI_TIP.specialFull),
+      highlight: 'special',
+    }
+  }
+
+  // 4. 新しい呪文の案内（D26）。ひのたま は、覚えたイベントではなく「習得済みで未読」で出す（M7 の D14）
+  const hints: readonly { spell: SpellId; when: BattleState['phase']; id: BubbleId }[] = [
+    { spell: 'miyaburu', when: 'selectGenre', id: 'spellHintMiyaburu' },
+    { spell: 'futatsukeshi', when: 'question', id: 'spellHintFutatsukeshi' },
+    { spell: 'hinotama', when: 'selectGenre', id: 'spellHintHinotama' },
+  ]
+  for (const { spell, when, id } of hints) {
     const hint = SPELL_HINT[spell]
     const tipId = UI_TIP.spellHint(spell)
     if (hint === undefined || seen.includes(tipId) || !canCast(save, spell, ctx)) continue
-    const when = spell === 'miyaburu' ? 'selectGenre' : 'question'
     if (battle.phase !== when) continue
-    const id: BubbleId = spell === 'miyaburu' ? 'spellHintMiyaburu' : 'spellHintFutatsukeshi'
     return { bubble: bubble(id, say(hint), place, tipId), highlight: 'spells' }
   }
   return { bubble: null, highlight: null }
@@ -294,6 +349,18 @@ export function battleView(save: Save, ctx: GameContext): BattleView | null {
     )
     .sort((a, b) => (a.group === b.group ? 0 : a.group === 'support' ? -1 : 1))
   const { bubble: shown, highlight } = bubbleOf(save, run, battle, monster, ctx)
+  const canPrepare = canPrepareSpecial(save, ctx)
+  const gaugeMax = ctx.balance.special.gaugeMax
+  const specialButton: SpecialView['button'] =
+    battle.prepared === 'special' ? 'charged' : canPrepare ? 'ready' : 'off'
+  const specialReason: TextEntry | null =
+    specialButton !== 'off'
+      ? null
+      : run.gauge < gaugeMax
+        ? BATTLE.specialNotFull
+        : battle.prepared !== null
+          ? BATTLE.reasonPrepared
+          : BATTLE.specialNotNow
   return {
     monster,
     battle,
@@ -310,9 +377,12 @@ export function battleView(save: Save, ctx: GameContext): BattleView | null {
     combo: run.combo,
     special: {
       gauge: run.gauge,
-      gaugeMax: ctx.balance.special.gaugeMax,
+      gaugeMax,
       prepared: battle.prepared,
-      canPrepare: canPrepareSpecial(save, ctx),
+      canPrepare,
+      button: specialButton,
+      reason: specialReason,
+      quiet: battle.isTutorial,
     },
     danger: isHpDanger(save, ctx),
     genres: battle.phase === 'selectGenre' ? genreButtons(battle.genreOptions, weakness) : [],
@@ -360,4 +430,12 @@ export function visibleTipIds(save: Save, ctx: GameContext): string[] {
   const view = battleView(save, ctx)
   const tipId = view?.bubble?.tipId ?? null
   return tipId === null ? [] : [tipId]
+}
+
+/** ひのたま の強さ（「ダメージ +2」「ダメージ 2倍」。呪文のシートと唱えたときの文に入れる） */
+export function hinotamaBoost(balance: GameContext['balance']): string {
+  const h = balance.spells.hinotama
+  return h.effect === 'plus'
+    ? say(BATTLE.hinotamaPlus, { n: h.plus })
+    : say(BATTLE.hinotamaDouble, { n: h.multiplier })
 }

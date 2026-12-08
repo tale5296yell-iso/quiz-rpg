@@ -8,12 +8,18 @@ export type DeviceSettings = {
   readonly starPreview: boolean
   /** 出題中の問題の ID と★を表示する（観察用。D28） */
   readonly showQuestionId: boolean
+  /** 効果音（M9 の D7。既定オン。項目のない設定は既定値で読むので、版は上げない） */
+  readonly sound: boolean
 }
 
 /** 今の保存の形の版 */
 export const DEVICE_SETTINGS_VERSION = 2
 
-export const DEFAULT_DEVICE: DeviceSettings = { starPreview: true, showQuestionId: false }
+export const DEFAULT_DEVICE: DeviceSettings = {
+  starPreview: true,
+  showQuestionId: false,
+  sound: true,
+}
 
 /** 保存する文字列（版つき） */
 export function serializeDeviceSettings(settings: DeviceSettings): string {
@@ -30,6 +36,7 @@ export function parseDeviceSettings(raw: string | null): DeviceSettings {
     if (version !== undefined && version !== DEVICE_SETTINGS_VERSION) return DEFAULT_DEVICE
     const starPreview = 'starPreview' in value ? value.starPreview : undefined
     const showQuestionId = 'showQuestionId' in value ? value.showQuestionId : undefined
+    const sound = 'sound' in value ? value.sound : undefined
     return {
       // 版のない設定（v0.1）の★の先出しは読まず、今の既定値にする
       starPreview:
@@ -38,6 +45,7 @@ export function parseDeviceSettings(raw: string | null): DeviceSettings {
           : DEFAULT_DEVICE.starPreview,
       showQuestionId:
         typeof showQuestionId === 'boolean' ? showQuestionId : DEFAULT_DEVICE.showQuestionId,
+      sound: typeof sound === 'boolean' ? sound : DEFAULT_DEVICE.sound,
     }
   } catch {
     return DEFAULT_DEVICE

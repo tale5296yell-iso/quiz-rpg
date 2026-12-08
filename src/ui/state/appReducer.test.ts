@@ -126,28 +126,20 @@ describe('appReducer：通しの流れ', () => {
     expect(screen(s)).toBe('battle')
     expect(saveOf(s).tutorial.firstBattleDone).toBe(true)
 
-    // 残りのザコ（つぎへ = next。止まる理由がなければ、そのまま次の戦闘。止まったらフィールドで［すすむ］。M7 の D5）
+    // 残りのザコ（つぎへ = next。フィールドでは止まらずに、そのまま次の戦闘。M9 で改めた）
     while (saveOf(s).run?.defeatedCount !== 4) {
       s = game(s, [{ type: 'next' }])
-      if (saveOf(s).run?.battle === null) {
-        expect(screen(s)).toBe('interlude')
-        s = game(s, [{ type: 'advance' }])
-      }
       expect(screen(s)).toBe('battle')
       s = fight(s, true)
     }
-    // ボスの手前のフィールドで止まり、［いどむ］でボスへ
+    // ボスの手前のフィールドでも止まらずに、ボスへ（M9 で改めた）
     s = game(s, [{ type: 'next' }])
-    expect(screen(s)).toBe('interlude')
-    s = game(s, [{ type: 'advance' }])
     expect(battle(s).isBoss).toBe(true)
 
     // ボスに負ける
     s = fight(s, false)
     expect(screen(s)).toBe('defeat')
     s = game(s, [{ type: 'retryBoss' }])
-    expect(screen(s)).toBe('interlude')
-    s = game(s, [{ type: 'advance' }])
     expect(battle(s).isBoss).toBe(true)
     expect(battle(s).phase).toBe('selectGenre')
 
@@ -382,5 +374,11 @@ describe('appReducer：その他', () => {
     const s = ready()
     const on = dispatch(s, { type: 'setDevice', device: { ...DEFAULT_DEVICE, starPreview: true } })
     expect(on.content.status === 'ready' && on.content.ctx.balance.starPreview).toBe(true)
+  })
+
+  it('効果音の ON/OFF だけを切り替えても、捨てずに反映する（M9 の D7）', () => {
+    const s = ready()
+    const off = dispatch(s, { type: 'setDevice', device: { ...s.device, sound: false } })
+    expect(off.device.sound).toBe(false)
   })
 })

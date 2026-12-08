@@ -189,9 +189,7 @@ export function simulateArea(params: SimulateParams): SimResult {
     if (run === null) break
     const battle = run.battle
     if (battle === null) {
-      // フィールド：止まる理由に hurt があれば いやし（M7 の D11）
-      const hurt = save.events.some((e) => e.type === 'fieldEntered' && e.reasons.includes('hurt'))
-      if (hurt && policy.spells !== 'none' && cast('iyashi')) continue
+      // フィールド：画面は止まらずに次の戦闘へ進む（M9 で改めた。回復は戦闘中の いやし だけ）
       doStep({ type: 'advance' })
       continue
     }

@@ -1,0 +1,144 @@
+// 効果音（M9 の D7・C4）
+
+import { describe, expect, it } from 'vitest'
+import { fixtureContext } from '../../../tests/fixtures/content.ts'
+import {
+  act,
+  answerRight,
+  answerWrong,
+  battleOf,
+  choose,
+  enter as enterArea,
+  fresh,
+} from '../../../tests/fixtures/play.ts'
+import type { Save } from '../../data/saveSchema.ts'
+import { buildTimeline } from '../effects/timeline.ts'
+import {
+  cueSfx,
+  ENEMY_ATTACK_SFX_DELAY_MS,
+  SFX,
+  type SfxId,
+  transitionReady,
+  transitionSfx,
+} from './sfx.ts'
+
+const ctx = fixtureContext('full')
+const enter = (save: Save = fresh()) => enterArea(save, ctx, 3)
+
+/** とどめの結果表示まで正解で進めた save（「次へ」の前） */
+function finishingBlow(save: Save): Save {
+  let s = save
+  for (let i = 0; i < 100; i++) {
+    s = answerRight(choose(s, ctx), ctx)
+    if (battleOf(s).enemyHp === 0) return s
+    s = act(s, { type: 'next' }, ctx)
+  }
+  throw new Error('倒せません')
+}
+
+const withExp = (save: Save, exp: number): Save => ({
+  ...save,
+  progress: { ...save.progress, exp },
+})
+
+describe('音のレシピ', () => {
+  it('計画の11種（＋ボスの登場）がそろい、音量と時刻が正しい範囲', () => {
+    const ids: SfxId[] = [
+      'select',
+      'correct',
+      'wrong',
+      'attack',
+      'special',
+      'weakness',
+      'spell',
+      'hit',
+      'levelUp',
+      'victory',
+      'bossVictory',
+      'defeat',
+      'boss',
+    ]
+    expect(Object.keys(SFX).sort()).toEqual([...ids].sort())
+    for (const id of ids) {
+      const tones = SFX[id]
+      expect(tones.length, id).toBeGreaterThan(0)
+      for (const tone of tones) {
+        expect(tone.gain, id).toBeGreaterThan(0)
+        expect(tone.gain, id).toBeLessThanOrEqual(1)
+        expect(tone.at, id).toBeGreaterThanOrEqual(0)
+        expect(tone.dur, id).toBeGreaterThan(0)
+        // 1つの音は2秒以内
+        expect(tone.at + tone.dur, id).toBeLessThan(2)
+      }
+    }
+  })
+})
+
+describe('cueSfx', () => {
+  it('正解 → 正解・攻撃・こうかばつぐん・被弾（被弾は敵が前に出るまで遅らせる）', () => {
+    const asked = choose(enter(), ctx, 'ikimono')
+    const cues = buildTimeline(asked, answerRight(asked, ctx), ctx)
+    const plays = cues.map(cueSfx)
+    expect(plays.map((p) => p?.id ?? null)).toEqual(['correct', 'attack', 'weakness', null, 'hit'])
+    expect(plays[4]?.delayMs).toBe(ENEMY_ATTACK_SFX_DELAY_MS)
+  })
+
+  it('不正解 → 不正解・被弾', () => {
+    const asked = choose(enter(), ctx, 'ikimono')
+    const cues = buildTimeline(asked, answerWrong(asked, ctx), ctx)
+    expect(cues.map((c) => cueSfx(c)?.id ?? null)).toEqual(['wrong', 'hit'])
+  })
+})
+
+describe('transitionSfx', () => {
+  it('ザコの勝利（cue が0件）でも、勝利とレベルアップの音を鳴らす（エンジニア役の必須1）', () => {
+    const before = finishingBlow(enter(withExp(fresh(), (ctx.balance.expTable[1] ?? 0) - 1)))
+    const won = act(before, { type: 'next' }, ctx)
+    expect(buildTimeline(before, won, ctx)).toEqual([])
+    expect(transitionSfx(before, won).map((p) => p.id)).toEqual(['victory', 'levelUp'])
+  })
+
+  it('ボスの勝利はクリアの音', () => {
+    const start = enter()
+    const asBoss: Save = {
+      ...start,
+      run:
+        start.run === null ? null : { ...start.run, battle: { ...battleOf(start), isBoss: true } },
+    }
+    const before = finishingBlow(asBoss)
+    const won = act(before, { type: 'next' }, ctx)
+    expect(transitionSfx(before, won).map((p) => p.id)).toContain('bossVictory')
+  })
+
+  it('敗北の音', () => {
+    let s = choose(enter(), ctx, 'ikimono')
+    for (let i = 0; i < 100; i++) {
+      s = answerWrong(s, ctx)
+      if ((s.run?.hp ?? 0) === 0) break
+      s = choose(act(s, { type: 'next' }, ctx), ctx)
+    }
+    const lost = act(s, { type: 'next' }, ctx)
+    expect(transitionSfx(s, lost).map((p) => p.id)).toEqual(['defeat'])
+  })
+
+  it('再開（transition の from が null）なら鳴らさない', () => {
+    const before = finishingBlow(enter())
+    const won = act(before, { type: 'next' }, ctx)
+    expect(transitionSfx(null, won)).toEqual([])
+  })
+})
+
+describe('transitionReady（結果の音は演出の後。実装レビューの必須）', () => {
+  it('演出が終わって playedKey が追いついたら鳴らす', () => {
+    expect(transitionReady('p:5', 'p:5', 'p:5')).toBe(true)
+  })
+
+  it('演出の再生中（ボスの勝利・敗北など cue のある行動）は、まだ鳴らさない', () => {
+    expect(transitionReady('p:5', 'p:4', 'p:5')).toBe(false)
+  })
+
+  it('再開（transition なし）や、別の行動に進んだ後は鳴らさない', () => {
+    expect(transitionReady(null, 'p:5', 'p:5')).toBe(false)
+    expect(transitionReady('p:5', 'p:6', 'p:6')).toBe(false)
+  })
+})

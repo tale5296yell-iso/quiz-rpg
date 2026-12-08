@@ -21,27 +21,19 @@ import {
 } from '../state/appState.ts'
 import { advancePlayback, cueDuration, type PlaybackState, startPlayback } from './playback.ts'
 import { buildTimeline, type Cue, cueAt } from './timeline.ts'
+import { useReducedMotion } from './useReducedMotion.ts'
 
 export type Playback = {
   /** 再生中か（cue が残っている） */
   readonly playing: boolean
   readonly cue: Cue | null
   readonly cueIndex: number
-  /** 画面をタップした（次の cue へ進める。飛ばせないときは何もしない） */
+  /** 今の cue を出し始めた時刻（performance.now。文字送りの起点。M9 の D3） */
+  readonly cueStartedAt: number | null
+  /** 今の cue の文を、タップで全文出した */
+  readonly revealed: boolean
+  /** 画面をタップした（文字送りの途中なら全文、そうでなければ次の cue へ。飛ばせないときは何もしない） */
   readonly tap: () => void
-}
-
-const REDUCED_QUERY = '(prefers-reduced-motion: reduce)'
-
-function useReducedMotion(): boolean {
-  const [reduced, setReduced] = useState(() => window.matchMedia(REDUCED_QUERY).matches)
-  useEffect(() => {
-    const media = window.matchMedia(REDUCED_QUERY)
-    const onChange = () => setReduced(media.matches)
-    media.addEventListener('change', onChange)
-    return () => media.removeEventListener('change', onChange)
-  }, [])
-  return reduced
 }
 
 export function usePlayback(
@@ -91,7 +83,7 @@ export function usePlayback(
   useEffect(() => {
     if (current === null || cue === null) return
     const elapsed = performance.now() - current.cueStartedAt
-    const wait = Math.max(0, cueDuration(cue.kind, reduced) - elapsed)
+    const wait = Math.max(0, cueDuration(cue.kind, reduced, cue.text, cue.attackKind) - elapsed)
     const timer = window.setTimeout(() => {
       setPb((s) =>
         s === null || s.key !== current.key
@@ -103,19 +95,26 @@ export function usePlayback(
   }, [current, cue, cues, reduced])
 
   // タップは最新の状態で判定する
-  const latest = useRef({ current, cues })
+  const latest = useRef({ current, cues, reduced })
   useLayoutEffect(() => {
-    latest.current = { current, cues }
+    latest.current = { current, cues, reduced }
   })
   const tap = useCallback(() => {
-    const { current: s, cues: list } = latest.current
+    const { current: s, cues: list, reduced: r } = latest.current
     if (s === null) return
-    const result = advancePlayback(s, list, { type: 'tap', now: performance.now() })
+    const result = advancePlayback(s, list, { type: 'tap', now: performance.now(), reduced: r })
     if (result.state === s) return
     setPb(result.state)
     if (result.skipped !== null)
       dispatch({ type: 'cueSkipped', cue: result.skipped, now: Date.now() })
   }, [dispatch])
 
-  return { playing, cue, cueIndex: index, tap }
+  return {
+    playing,
+    cue,
+    cueIndex: index,
+    cueStartedAt: current?.cueStartedAt ?? null,
+    revealed: current?.revealed ?? false,
+    tap,
+  }
 }

@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import type { Area, ArtCatalog, Monster } from '../../data/schema.ts'
-import { areaArtUrls, backdropUrl, monsterArtUrls, monsterArtView } from './artView.ts'
+import {
+  areaArtUrls,
+  backdropUrl,
+  battleBackdrop,
+  DEFAULT_BATTLE_FOCUS_Y,
+  monsterArtUrls,
+  monsterArtView,
+} from './artView.ts'
 
 const catalog: ArtCatalog = {
   monsters: {
@@ -59,6 +66,26 @@ describe('monsterArtView（M8 の C9）', () => {
       full: '/assets/kumagon-1.webp',
     })
     expect(view.kind === 'image' ? view.urls.length : 0).toBe(3)
+  })
+
+  it('ボスのやられた顔：あれば URL を持ち、先に読む URL にも入る。読めなければ null（M9 の D5）', () => {
+    const withFace: ArtCatalog = {
+      ...catalog,
+      monsters: {
+        ...catalog.monsters,
+        kumagon: { ...catalog.monsters.kumagon, aspect: 0.9, defeated: true },
+      },
+    }
+    const faceUrls = { ...urls, 'monsters/kumagon-defeated': '/assets/kumagon-defeated-1.webp' }
+    const view = monsterArtView({ emoji: '🐻', image: 'kumagon' }, withFace, faceUrls, [])
+    expect(view.kind === 'image' ? view.defeated : null).toBe('/assets/kumagon-defeated-1.webp')
+    expect(view.kind === 'image' ? view.urls : []).toContain('/assets/kumagon-defeated-1.webp')
+    const failed = monsterArtView({ emoji: '🐻', image: 'kumagon' }, withFace, faceUrls, [
+      '/assets/kumagon-defeated-1.webp',
+    ])
+    expect(failed.kind === 'image' ? failed.defeated : 'x').toBeNull()
+    const zako = monsterArtView({ emoji: '🍄', image: 'kinokon' }, catalog, urls, [])
+    expect(zako.kind === 'image' ? zako.defeated : 'x').toBeNull()
   })
 
   it('まばたきも腕もない絵の組', () => {
@@ -138,5 +165,38 @@ describe('areaArtUrls（M8 の D7）', () => {
     expect(backdropUrl('forest-battle', urls)).toBe('/assets/forest-battle-1.webp')
     expect(backdropUrl(undefined, urls)).toBeNull()
     expect(backdropUrl('nai', urls)).toBeNull()
+  })
+})
+
+describe('battleBackdrop（M9 の D2）', () => {
+  const make = (art: Area['art']): Area => ({
+    id: 'forest',
+    order: 1,
+    name: 'もり',
+    theme: ['ikimono'],
+    stageCount: 2,
+    monsterIds: ['a'],
+    bossId: 'boss',
+    ...(art === undefined ? {} : { art }),
+  })
+  const area = make({ battle: 'forest-battle', boss: 'forest-boss' })
+  const withBoss: ArtCatalog = {
+    ...catalog,
+    backdrops: { ...catalog.backdrops, 'forest-boss': { kind: 'battle', focusY: 0.7 } },
+  }
+
+  it('ザコ戦は battle、ボス戦は boss の背景と focusY', () => {
+    expect(battleBackdrop(area, false, withBoss)).toEqual({ name: 'forest-battle', focusY: 0.4 })
+    expect(battleBackdrop(area, true, withBoss)).toEqual({ name: 'forest-boss', focusY: 0.7 })
+  })
+
+  it('ボスの背景がなければ battle、art.json になければ既定の位置', () => {
+    const noBoss = make({ battle: 'forest-battle' })
+    expect(battleBackdrop(noBoss, true, catalog).name).toBe('forest-battle')
+    expect(battleBackdrop(area, true, catalog)).toEqual({
+      name: 'forest-boss',
+      focusY: DEFAULT_BATTLE_FOCUS_Y,
+    })
+    expect(battleBackdrop(undefined, false, catalog).name).toBeUndefined()
   })
 })

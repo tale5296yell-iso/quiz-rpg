@@ -1,0 +1,152 @@
+// 戦闘の舞台（M9 の D2・D5）：背景の絵、敵、名札と弱点、敵の HP、進み具合、設定、舞台の上の案内、敵のまわりの演出。
+// 判断は battleView・sceneView（純粋関数）。ここは表示に徹する。
+
+import { toPlainText } from '../../../data/furigana.ts'
+import { ART_URLS } from '../../../data/load.ts'
+import type { ArtCatalog } from '../../../data/schema.ts'
+import type { DisplayMode, GenreId } from '../../../game/types.ts'
+import { BATTLE } from '../../../text/battle.ts'
+import { say } from '../../../text/entry.ts'
+import { GENRE_TEXT } from '../../../text/names.ts'
+import { COMMON, OUTCOME } from '../../../text/screens.ts'
+import { Bar } from '../../components/Bar.tsx'
+import { GenreIcon, Icon } from '../../components/Icon.tsx'
+import { MonsterArt } from '../../components/MonsterArt.tsx'
+import { Ruby } from '../../components/Ruby.tsx'
+import type { Cue } from '../../effects/timeline.ts'
+import { backdropUrl } from '../../view/artView.ts'
+import type { BattleView } from '../../view/battleView.ts'
+import { enemyLook } from '../../view/sceneView.ts'
+import { MonsterFx } from './BattleFx.tsx'
+
+type Props = {
+  readonly view: BattleView
+  readonly catalog: ArtCatalog
+  readonly backdrop: string | undefined
+  /** 背景の見せる位置（art.json の focusY。0〜1） */
+  readonly focusY: number
+  readonly enemyHp: number
+  readonly weakness: GenreId | null
+  readonly cue: Cue | null
+  readonly cueIndex: number
+  readonly mode: DisplayMode
+  readonly onSettings: () => void
+  /** 舞台の上の案内（出題中・結果表示の吹き出し） */
+  readonly tip: { readonly text: string; readonly danger: boolean } | null
+}
+
+export function BattleScene({
+  view,
+  catalog,
+  backdrop,
+  focusY,
+  enemyHp,
+  weakness,
+  cue,
+  cueIndex,
+  mode,
+  onSettings,
+  tip,
+}: Props) {
+  const isBoss = view.battle.isBoss
+  const look = enemyLook(cue, cueIndex, enemyHp, isBoss)
+  const url = backdropUrl(backdrop, ART_URLS)
+  const revealing = cue?.kind === 'weaknessRevealed' || cue?.kind === 'miyaburu'
+  const weaknessGlow = (cue === null && view.highlight === 'weaknessField') || revealing
+  const stages = view.progress.stages
+  const beatenNow = cue === null && enemyHp === 0
+  return (
+    <div className="scene">
+      {url !== null ? (
+        <img
+          className="scene-bg"
+          src={url}
+          alt=""
+          draggable={false}
+          style={{ objectPosition: `50% ${Math.round(focusY * 100)}%` }}
+        />
+      ) : null}
+      <div className="scene-shade" />
+
+      <button
+        type="button"
+        className="scene-gear"
+        onClick={onSettings}
+        aria-label={toPlainText(say(COMMON.settings))}
+      >
+        <span>
+          <Icon name="gear" />
+        </span>
+      </button>
+
+      {/* 名札：名前と弱点（分からなければ「？」。色だけにしない） */}
+      <div className="plate">
+        <span className="plate-name">
+          <Ruby text={view.monster.name} mode={mode} />
+        </span>
+        <span className={`plate-wk ${weaknessGlow ? 'q-glow' : ''}`}>
+          <Ruby text={say(BATTLE.weakness)} mode={mode} />
+          {weakness === null ? (
+            <b>?</b>
+          ) : (
+            <>
+              <b className="known">
+                <GenreIcon genre={weakness} />
+              </b>
+              <Ruby text={say(GENRE_TEXT[weakness].name)} mode={mode} />
+            </>
+          )}
+        </span>
+      </div>
+
+      <div className="ehp">
+        <Bar value={enemyHp} max={view.monster.hp} tone="enemy" lag />
+      </div>
+
+      {/* 進み具合：倒したザコは金、今の位置は白、最後に王冠（ボス）。案内が出ている間は案内に場所を譲る */}
+      {tip !== null ? null : (
+        <div
+          className="prog"
+          role="img"
+          aria-label={`${view.progress.defeated}/${stages} ${toPlainText(say(OUTCOME.boss))}`}
+        >
+          {Array.from({ length: stages }, (_, i) => (
+            <i
+              // biome-ignore lint/suspicious/noArrayIndexKey: ステージの位置そのものが識別子
+              key={i}
+              className={
+                i < view.progress.defeated
+                  ? 'done'
+                  : i === view.progress.defeated && !isBoss
+                    ? 'now'
+                    : ''
+              }
+            />
+          ))}
+          <Icon name="crown" />
+        </div>
+      )}
+
+      <div className={`mon-stage ${isBoss ? 'mon-stage-boss' : ''}`}>
+        <MonsterArt
+          key={look.key}
+          art={view.monster.art}
+          catalog={catalog}
+          label={toPlainText(view.monster.name)}
+          pose={look.pose}
+          face={look.face}
+          still={look.still}
+        />
+        <MonsterFx cue={cue} cueIndex={cueIndex} beaten={beatenNow} />
+      </div>
+
+      {tip !== null ? (
+        <div className="scene-tip">
+          <div className={`qtip ruby-lines ${tip.danger ? 'qtip-danger' : ''}`} role="status">
+            <Ruby text={tip.text} mode={mode} />
+          </div>
+        </div>
+      ) : null}
+    </div>
+  )
+}

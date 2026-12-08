@@ -299,7 +299,8 @@ function reduce(state: AppState, action: AppAction): AppState {
       const device = action.device
       if (
         device.starPreview === state.device.starPreview &&
-        device.showQuestionId === state.device.showQuestionId
+        device.showQuestionId === state.device.showQuestionId &&
+        device.sound === state.device.sound
       ) {
         return state
       }

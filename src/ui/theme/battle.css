@@ -1,0 +1,411 @@
+/* 戦闘画面の組み方（M9 の D2。試作 prototype/v0.2/proto.css の .battle・.scene・.hud を写した）。
+   上の舞台（背景の絵・敵）は残りの高さを全部使い、下の HUD（メッセージ・4択・主人公の欄）は高さを決める。
+   短い画面（高さ 700px 以下。index.css の short と同じ境目）では HUD を詰める */
+
+.q-screen {
+  min-height: 100dvh;
+  background: radial-gradient(ellipse at 50% 20%, #1d3340, #08131b 70%);
+}
+
+.battle {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  overflow: hidden;
+  background: linear-gradient(#3f7430, #12200f 60%);
+}
+.battle.q-boss {
+  background: linear-gradient(#0f2419, #08100c 60%);
+}
+
+/* ---------- 舞台 ---------- */
+.scene {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  container-type: size;
+}
+.scene-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+/* 下の端を HUD になじませる（文字の読みやすさのため） */
+.scene-shade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 40%;
+  pointer-events: none;
+  background: linear-gradient(transparent, rgb(6 14 18 / 0.55));
+}
+
+.scene-gear {
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  z-index: 4;
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.scene-gear > span {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 35% 30%, #2f5566, #0d1f29 70%);
+  border: 1.5px solid #c99a3f;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.6);
+}
+.scene-gear svg {
+  width: 22px;
+  height: 22px;
+}
+
+.prog {
+  position: absolute;
+  right: 8px;
+  top: 64px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: rgb(11 26 36 / 0.8);
+  border: 1px solid #a8842f;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.6);
+}
+.prog i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #2a3b44;
+  border: 1px solid #6a7a80;
+}
+.prog i.done {
+  background: radial-gradient(circle at 35% 30%, #fff3c0, #d29a32);
+  border-color: #7a5013;
+}
+.prog i.now {
+  background: #fff;
+  border-color: #fff;
+  box-shadow: 0 0 6px #fff;
+}
+.prog svg {
+  width: 16px;
+  height: 12px;
+}
+
+/* 名札：名前と弱点 */
+.plate {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100% - 132px);
+  white-space: nowrap;
+  padding: 3px 14px 4px 16px;
+  border-radius: 3px;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.5;
+  border: 2px solid transparent;
+  background:
+    linear-gradient(180deg, #1f4252, #0c1e29) padding-box,
+    linear-gradient(180deg, #fff0b8, #d9a440 40%, #8d5f17 70%, #f3d27a) border-box;
+  box-shadow: 0 3px 10px rgb(0 0 0 / 0.6);
+}
+.plate::before,
+.plate::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  transform: translateY(-50%) rotate(45deg);
+  background: linear-gradient(135deg, #fff3c0, #d29a32 55%, #7a5013);
+  border: 1px solid #4a3008;
+}
+.plate::before {
+  left: -7px;
+}
+.plate::after {
+  right: -7px;
+}
+.q-boss .plate {
+  background:
+    linear-gradient(180deg, #a3282a, #4a0c10) padding-box,
+    linear-gradient(180deg, #fff0b8, #d9a440 40%, #8d5f17 70%, #f3d27a) border-box;
+}
+.plate-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.plate-wk {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: #e9d9b0;
+}
+.plate-wk b {
+  display: grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 2px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: #fff6d6;
+  background: radial-gradient(circle at 35% 30%, #3c6a80, #10242f 70%);
+  border: 1.5px solid #e2b24a;
+}
+.plate-wk b .gi {
+  width: 15px;
+  height: 15px;
+}
+.plate-wk b.known {
+  background: radial-gradient(circle at 35% 30%, #c0455a, #4a0c18 70%);
+}
+
+.ehp {
+  position: absolute;
+  top: 46px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  width: 150px;
+}
+.ehp .qbar {
+  height: 10px;
+  border: 1.5px solid #c99a3f;
+}
+.q-boss .ehp {
+  width: 210px;
+}
+
+/* 敵の絵の箱（D2）。舞台の高さに合わせ、ボス:ザコ ≒ 1.7:1。足元を舞台の下にそろえる */
+/* 足元の高さ：HUD が舞台に 30px 重なるので、その上に間をあける。高い画面ほど上げる（ユーザーの指摘、2026-12-09） */
+.mon-stage {
+  --mon-bottom: clamp(34px, 16cqh, 64px);
+  --mon-h: min(180px, calc((100cqh - 36px - var(--mon-bottom)) * 0.55));
+  position: absolute;
+  left: 50%;
+  bottom: var(--mon-bottom);
+  z-index: 2;
+  height: var(--mon-h);
+  width: min(94cqw, calc(var(--mon-h) * 1.35));
+  transform: translateX(-50%);
+}
+.mon-stage-boss {
+  --mon-h: min(340px, calc(100cqh - 56px - var(--mon-bottom)));
+}
+.mon-stage > .monster-art {
+  width: 100%;
+  height: 100%;
+}
+/* .monster-art は size のコンテナー（monsterArt.css）なので、cqh は箱の高さ */
+.mon-stage .monster-emoji {
+  font-size: 60cqh;
+}
+
+/* 出題中・結果表示の案内（問題を隠さないよう舞台の上の方に出す） */
+.scene-tip {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 64px;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+}
+
+/* ---------- HUD ---------- */
+.hud {
+  position: relative;
+  z-index: 3;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 8px max(8px, env(safe-area-inset-bottom));
+  margin-top: -30px;
+}
+.hud:has(.sheet) {
+  z-index: 7;
+}
+
+.cmd {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: minmax(56px, auto);
+  gap: 8px;
+}
+.cmd-info-empty {
+  visibility: hidden;
+}
+.cmd-info {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 0 12px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 15px;
+  background: rgb(11 26 36 / 0.8);
+  border: 1px dashed #a8842f;
+  text-align: center;
+}
+
+/* 呪文のシート：主人公の欄の上に開く（高さが足りなければシートの中でスクロール） */
+.status-wrap {
+  position: relative;
+}
+.status-wrap > .sheet {
+  left: 0;
+  right: 0;
+  bottom: calc(100% + 8px);
+  max-height: calc(100dvh - 140px);
+  overflow-y: auto;
+}
+.sheet-list {
+  display: grid;
+  gap: 6px;
+}
+.sheet-close {
+  margin-top: 10px;
+}
+
+/* 主人公の欄 */
+.status {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  padding: 9px 10px 10px 14px;
+}
+.status-left {
+  display: grid;
+  gap: 3px;
+  font-size: 13px;
+  font-weight: 700;
+  min-width: 0;
+}
+.status-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+  white-space: nowrap;
+}
+.status-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.status-lv {
+  color: var(--q-gold);
+  margin-left: 4px;
+}
+.status-row {
+  display: grid;
+  grid-template-columns: 66px 1fr;
+  align-items: center;
+  gap: 6px;
+}
+.status-num {
+  font-size: 14px;
+  white-space: nowrap;
+}
+.status-num small {
+  font-size: 10px;
+  opacity: 0.75;
+}
+.status-label {
+  font-size: 12px;
+  white-space: nowrap;
+}
+.status-btns {
+  display: flex;
+  gap: 6px;
+}
+.status-danger {
+  color: #ffd0c8;
+}
+
+/* 短い画面 */
+@media (max-height: 700px) {
+  .hud {
+    gap: 7px;
+  }
+  .msg {
+    height: clamp(118px, 23dvh, 150px);
+    padding: 11px 14px 8px;
+    font-size: 16px;
+    line-height: 1.75;
+  }
+  .status {
+    padding: 6px 8px 7px 12px;
+    gap: 8px;
+  }
+  .status-left {
+    gap: 1px;
+  }
+  .abtn {
+    height: 60px;
+  }
+  .abtn svg {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+/* ---------- 勝利・敗北・クリア・止まるフィールド（D11・D15） ---------- */
+.over-screen .over {
+  max-width: 480px;
+  margin: 0 auto;
+}
+.prog.prog-inline {
+  position: static;
+  align-self: flex-start;
+}
+.prog.prog-inline i {
+  width: 14px;
+  height: 14px;
+}
+.prog.prog-inline svg {
+  width: 22px;
+  height: 16px;
+}
+.over-monster-row {
+  grid-template-columns: 64px 1fr;
+}
+.over-monster-art {
+  width: 64px;
+  height: 64px;
+}
+.over-monster-row .gi {
+  width: 18px;
+  height: 18px;
+  vertical-align: -3px;
+}

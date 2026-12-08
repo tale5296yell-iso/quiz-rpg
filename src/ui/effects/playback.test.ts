@@ -4,18 +4,21 @@ import { describe, expect, it } from 'vitest'
 import {
   acceptInput,
   advancePlayback,
+  CUE_MS,
   canSkip,
   cueDuration,
   INPUT_GUARD_MS,
   SKIP_LOCK_MS,
   startPlayback,
+  TAP_INTERVAL_MS,
+  turnDurationMs,
 } from './playback.ts'
 import type { Cue, CueKind } from './timeline.ts'
 
-function cue(kind: CueKind): Cue {
+function cue(kind: CueKind, text = '', typed = false): Cue {
   return {
     kind,
-    text: '',
+    text,
     effect: 'none',
     amount: null,
     enemyHp: 0,
@@ -28,6 +31,9 @@ function cue(kind: CueKind): Cue {
     level: 1,
     maxHp: 10,
     maxMp: 5,
+    attackKind: null,
+    praise: null,
+    typed,
   }
 }
 
@@ -83,13 +89,19 @@ describe('acceptInput（場面が切り替わった直後の入力を捨てる�
 
 describe('cueDuration', () => {
   it('prefers-reduced-motion のときは短い', () => {
-    expect(cueDuration('attack', true)).toBeLessThan(cueDuration('attack', false))
+    expect(cueDuration('appear', true)).toBeLessThan(cueDuration('appear', false))
   })
 
   it('読ませる cue は reduced-motion でも縮めない。動きの cue は縮める（T8）', () => {
-    expect(cueDuration('themeHint', true)).toBe(cueDuration('themeHint', false))
-    expect(cueDuration('attack', true)).toBeLessThan(cueDuration('attack', false))
+    expect(cueDuration('weaknessHit', true)).toBe(cueDuration('weaknessHit', false))
+    expect(cueDuration('enemyAttack', true)).toBeLessThan(cueDuration('enemyAttack', false))
     expect(cueDuration('bossAppear', true)).toBe(cueDuration('bossAppear', false))
+  })
+
+  it('こうかばつぐん・ひっさつわざ・ひのたま・ダメージの数は reduced-motion でも縮めない（M9 の C3）', () => {
+    for (const kind of ['weaknessHit', 'special', 'hinotamaHit', 'attack'] as const) {
+      expect(cueDuration(kind, true)).toBe(cueDuration(kind, false))
+    }
   })
 
   it('ボスの登場は、連打しても最低時間は残る', () => {
@@ -97,5 +109,67 @@ describe('cueDuration', () => {
     const s0 = startPlayback('k', 0)
     expect(canSkip(s0, cues, SKIP_LOCK_MS)).toBe(false)
     expect(canSkip(s0, cues, 600)).toBe(true)
+  })
+})
+
+describe('文字送りとタップ（M9 の D3）', () => {
+  const typed = [
+    cue('appear', 'あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほ', true),
+    cue('attack'),
+  ]
+
+  it('全文の前のタップは全文を出すだけ。次のタップで次の cue', () => {
+    const s0 = startPlayback('k', 0)
+    const first = advancePlayback(s0, typed, { type: 'tap', now: SKIP_LOCK_MS })
+    expect(first.state.index).toBe(0)
+    expect(first.state.revealed).toBe(true)
+    expect(first.skipped).toBeNull()
+    const second = advancePlayback(first.state, typed, { type: 'tap', now: SKIP_LOCK_MS + 1 })
+    expect(second.state.index).toBe(1)
+    expect(second.skipped).toBe('appear')
+  })
+
+  it('cue が変わると、全文の印は戻る', () => {
+    const s0 = { ...startPlayback('k', 0), revealed: true }
+    const next = advancePlayback(s0, typed, { type: 'tick', now: 2000 })
+    expect(next.state.revealed).toBe(false)
+  })
+
+  it('全文が出た後のタップは、そのまま次の cue へ', () => {
+    const s0 = startPlayback('k', 0)
+    const tapped = advancePlayback(s0, typed, { type: 'tap', now: 5000 })
+    expect(tapped.state.index).toBe(1)
+  })
+
+  it('動きを減らす設定では、文字送りがないので1回のタップで次へ', () => {
+    const s0 = startPlayback('k', 0)
+    const tapped = advancePlayback(s0, typed, { type: 'tap', now: SKIP_LOCK_MS, reduced: true })
+    expect(tapped.state.index).toBe(1)
+  })
+
+  it('文字送りの cue の長さは、全文が出て少し読める長さより短くしない', () => {
+    const long = 'あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめも'
+    expect(cueDuration('attack', false, long)).toBeGreaterThan(CUE_MS.attack)
+    expect(cueDuration('attack', false, 'あ')).toBe(CUE_MS.attack)
+  })
+})
+
+describe('turnDurationMs（M9 の D14）', () => {
+  const turn = [
+    cue('correct'),
+    cue('attack', 'ゆうしゃの こうげき！', true),
+    cue('enemyAttack', 'キノコンの こうげき！', true),
+  ]
+
+  it('飛ばさないときは cue の長さの合計', () => {
+    expect(turnDurationMs(turn, { skip: false, reduced: false })).toBe(
+      CUE_MS.correct + CUE_MS.attack + CUE_MS.enemyAttack,
+    )
+  })
+
+  it('飛ばすときは、最初の cue の受け付けない時間と、タップの回数（文字送りは2回）', () => {
+    expect(turnDurationMs(turn, { skip: true, reduced: false })).toBe(
+      SKIP_LOCK_MS + 2 * TAP_INTERVAL_MS + 2 * TAP_INTERVAL_MS,
+    )
   })
 })

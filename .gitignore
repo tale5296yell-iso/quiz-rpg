@@ -5,6 +5,9 @@ node_modules
 dist
 dist-ssr
 coverage
+# Playwright（pnpm e2e）の書き出し
+test-results
+playwright-report
 *.tsbuildinfo
 
 # ログ

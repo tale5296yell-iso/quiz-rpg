@@ -14,6 +14,7 @@
     "format": "biome check --write .",
     "test": "vitest run",
     "test:watch": "vitest",
+    "e2e": "playwright test",
     "validate:content": "tsx scripts/validate-content.ts",
     "export-review": "tsx scripts/export-review.ts",
     "approve": "tsx scripts/approve.ts",
@@ -36,6 +37,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.10",
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^22.20.7",
     "@types/react": "^19.3.3",

@@ -14,13 +14,15 @@ describe('shouldAutoAdvance', () => {
     expect(shouldAutoAdvance(field)).toBe(true)
   })
 
-  it('止まる理由があれば進まない。戦闘中・run なしも進まない', () => {
+  it('止まる理由（HP が減った）があっても進む。戦闘中・run なしは進まない（M9、ユーザーの指摘）', () => {
     const entered = act(veteran(), { type: 'startArea', areaId: 'forest', seed: 1 }, ctx)
     const battle = act(entered, { type: 'advance' }, ctx)
     expect(shouldAutoAdvance(battle)).toBe(false)
     const won = fightUntilEnd(battle, ctx, true)
     const hurt: Save = { ...won, run: { ...runOf(won), hp: 3 } }
-    expect(shouldAutoAdvance(act(hurt, { type: 'next' }, ctx))).toBe(false)
+    const field = act(hurt, { type: 'next' }, ctx)
+    expect(field.events).toContainEqual(expect.objectContaining({ reasons: ['hurt'] }))
+    expect(shouldAutoAdvance(field)).toBe(true)
     expect(shouldAutoAdvance(veteran())).toBe(false)
   })
 

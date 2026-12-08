@@ -15,6 +15,7 @@ import { Button } from '../components/Button.tsx'
 import { Modal } from '../components/Modal.tsx'
 import { Ruby } from '../components/Ruby.tsx'
 import { ForAdults, StorageNotice } from '../components/StorageNotice.tsx'
+import { Window } from '../components/Window.tsx'
 import { dateLabel, downloadText } from '../device/download.ts'
 import { isSaving } from '../state/storageView.ts'
 import { type ScreenProps, sendGame } from './shared.ts'
@@ -33,10 +34,10 @@ function Option({
       type="button"
       aria-pressed={selected}
       onClick={onClick}
-      className={`text-ui flex min-h-14 items-center gap-2 rounded-2xl border-2 px-3 py-2 text-left ${selected ? 'border-emerald-600 bg-emerald-50' : 'border-[var(--wood)] bg-[var(--parchment)]'}`}
+      className={`cbtn q-option ${selected ? 'q-option-on' : ''}`}
     >
       <span className="flex-1">{children}</span>
-      <span aria-hidden="true" className="w-6 text-center text-lg font-bold text-emerald-700">
+      <span aria-hidden="true" className="q-option-mark">
         {selected ? '〇' : ''}
       </span>
     </button>
@@ -52,13 +53,9 @@ function ExitConfirm({
 }: Pick<ScreenProps, 'dispatch' | 'guard'> & { readonly save: Save; readonly saving: boolean }) {
   const mode = save.profile.display
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-stone-900/60 p-4">
-      <div
-        role="alertdialog"
-        aria-modal="true"
-        className="panel flex w-full max-w-[400px] flex-col gap-3 rounded-2xl p-4"
-      >
-        <h2 className="text-ui text-xl font-black">
+    <div className="qmodal qmodal-top">
+      <Window className="qmodal-win" role="alertdialog" ariaModal>
+        <h2 className="qmodal-title">
           <Ruby text={say(SETTINGS.exitTitle)} mode={mode} />
         </h2>
         <p className="text-ui ruby-lines text-base">
@@ -66,7 +63,7 @@ function ExitConfirm({
         </p>
         {saving ? (
           // 保存できているときだけ（閉じても消えないときだけ言う。M4 の D11）
-          <p className="text-ui ruby-lines text-base font-bold text-emerald-800">
+          <p className="text-ui ruby-lines text-base font-bold text-emerald-300">
             <Ruby text={say(SETTINGS.exitResume)} mode={mode} />
           </p>
         ) : null}
@@ -82,7 +79,7 @@ function ExitConfirm({
             <Ruby text={say(SETTINGS.exitLeave)} mode={mode} />
           </Button>
         </div>
-      </div>
+      </Window>
     </div>
   )
 }
@@ -108,6 +105,7 @@ export function SettingsModal({
       title={<Ruby text={say(SETTINGS.heading)} mode={mode} />}
       onClose={close}
       closeLabel={<Ruby text={say(COMMON.close)} mode={mode} />}
+      tone="window"
     >
       <StorageNotice state={state} mode={mode} />
       {saving ? (
@@ -154,6 +152,26 @@ export function SettingsModal({
             </span>
           </Option>
         ))}
+      </section>
+      <section className="flex flex-col gap-2">
+        <h3 className="text-ui font-bold">
+          <Ruby text={say(SETTINGS.sound)} mode={mode} />
+        </h3>
+        <div className="grid grid-cols-2 gap-2">
+          {[true, false].map((on) => (
+            <Option
+              key={String(on)}
+              selected={state.device.sound === on}
+              onClick={guard(() =>
+                dispatch({ type: 'setDevice', device: { ...state.device, sound: on } }),
+              )}
+            >
+              <span className="block text-lg font-bold">
+                <Ruby text={say(on ? SETTINGS.soundOn : SETTINGS.soundOff)} mode={mode} />
+              </span>
+            </Option>
+          ))}
+        </div>
       </section>
       <Button
         variant="quiet"

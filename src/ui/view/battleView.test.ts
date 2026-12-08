@@ -12,11 +12,12 @@ import {
   fresh,
   runOf,
 } from '../../../tests/fixtures/play.ts'
+import { toPlainText } from '../../data/furigana.ts'
 import type { Save } from '../../data/saveSchema.ts'
 import { BALANCE } from '../../game/balance.ts'
 import { createGameContext } from '../../game/context.ts'
 import { BATTLE } from '../../text/battle.ts'
-import { battleView, UI_TIP, visibleTipIds } from './battleView.ts'
+import { battleView, hinotamaBoost, UI_TIP, visibleTipIds } from './battleView.ts'
 
 const ctx = fixtureContext('full')
 
@@ -146,7 +147,8 @@ describe('吹き出しの優先順位', () => {
     const veteran: Save = {
       ...fresh(),
       progress: { ...fresh().progress, exp: BALANCE.expTable[1] ?? 10 },
-      tutorial: { firstBattleDone: true, seenTips: [] },
+      // ★の意味（T4。M9）は見た後
+      tutorial: { firstBattleDone: true, seenTips: [UI_TIP.starMeaning] },
     }
     const save = enter(veteran)
     const v = view(save)
@@ -154,9 +156,116 @@ describe('吹き出しの優先順位', () => {
     expect(v.highlight).toBe('spells')
     const seen: Save = {
       ...save,
-      tutorial: { ...save.tutorial, seenTips: [UI_TIP.spellHint('miyaburu')] },
+      tutorial: { ...save.tutorial, seenTips: [UI_TIP.starMeaning, UI_TIP.spellHint('miyaburu')] },
     }
     expect(view(seen).bubble).toBeNull()
+  })
+})
+
+describe('M9 の台本（D9）と［ひっさつ］（D8）、ひのたま の確かめ（D10）', () => {
+  const preview = createGameContext(ctx.content, { ...BALANCE, starPreview: true })
+  const noPreview = createGameContext(ctx.content, { ...BALANCE, starPreview: false })
+  /** T4 を見た後のプレイヤー（T4 のテストでは seenTips を空にする） */
+  const veteran = (exp = 0, seenTips: string[] = [UI_TIP.starMeaning]): Save => ({
+    ...fresh(),
+    progress: { ...fresh().progress, exp },
+    tutorial: { firstBattleDone: true, seenTips },
+  })
+  const previewView = (save: Save) => {
+    const v = battleView(save, preview)
+    if (v === null) throw new Error('戦闘中ではありません')
+    return v
+  }
+
+  it('T4：★の先出しのジャンル選択で、まだ見ていなければ★の意味を出し、★を光らせる', () => {
+    const save = enterArea(veteran(0, []), preview, 3)
+    const v = previewView(save)
+    expect(v.bubble?.id).toBe('tutorialStarMeaning')
+    expect(v.highlight).toBe('stars')
+    expect(visibleTipIds(save, preview)).toEqual([UI_TIP.starMeaning])
+  })
+
+  it('T4：★の先出しがオフなら出さない。チュートリアル戦では弱点に正解して T3 を見るまで出さない', () => {
+    expect(battleView(enterArea(veteran(0, []), noPreview, 3), noPreview)?.bubble?.id).not.toBe(
+      'tutorialStarMeaning',
+    )
+    const tutorial = enterArea(fresh(), preview, 3)
+    expect(previewView(tutorial).bubble?.id).toBe('tutorialChooseWeakness')
+    const noWeakness = withRun(tutorial, {
+      battle: {
+        ...battleOf(tutorial),
+        genreOptions: battleOf(tutorial).genreOptions.filter((o) => o.genre !== 'ikimono'),
+      },
+    })
+    expect(previewView(noWeakness).bubble?.id).not.toBe('tutorialStarMeaning')
+    const afterT3: Save = {
+      ...tutorial,
+      tutorial: { ...tutorial.tutorial, seenTips: [UI_TIP.weaknessDouble] },
+    }
+    const t4 = withRun(afterT3, {
+      battle: { ...battleOf(afterT3), weaknessHit: true },
+    })
+    expect(previewView(t4).bubble?.id).toBe('tutorialStarMeaning')
+  })
+
+  it('T5：チュートリアル戦の外で、はじめて満タンのジャンル選択に［ひっさつ］を光らせる', () => {
+    const save = withRun(enter(veteran()), { gauge: BALANCE.special.gaugeMax })
+    const v = view(save)
+    expect(v.bubble?.id).toBe('specialFull')
+    expect(v.highlight).toBe('special')
+    expect(v.special.button).toBe('ready')
+    expect(v.special.quiet).toBe(false)
+  })
+
+  it('T5：チュートリアル戦では案内せず、［ひっさつ］も光らせない（押せはする）', () => {
+    const save = withRun(enter(), { gauge: BALANCE.special.gaugeMax })
+    const v = view(save)
+    expect(v.bubble?.id).not.toBe('specialFull')
+    expect(v.special.button).toBe('ready')
+    expect(v.special.quiet).toBe(true)
+  })
+
+  it('［ひっさつ］：出題中は off で「ジャンルを えらぶ まえに つかえるよ」、満タンでなければ「ゲージが たまったら」', () => {
+    const full = withRun(enter(veteran()), { gauge: BALANCE.special.gaugeMax })
+    const asked = choose(full, ctx)
+    expect(view(asked).special.button).toBe('off')
+    expect(view(asked).special.reason).toBe(BATTLE.specialNotNow)
+    const empty = view(enter(veteran()))
+    expect(empty.special.button).toBe('off')
+    expect(empty.special.reason).toBe(BATTLE.specialNotFull)
+    const charged = act(full, { type: 'prepareSpecial' }, ctx)
+    expect(view(charged).special.button).toBe('charged')
+    expect(view(choose(charged, ctx)).special.button).toBe('charged')
+  })
+
+  it('T6：ひのたま を覚えていて唱えられるジャンル選択で、まだ見ていなければ案内する', () => {
+    const lv4 = veteran(BALANCE.expTable[3] ?? 0, [
+      UI_TIP.starMeaning,
+      UI_TIP.spellHint('miyaburu'),
+      UI_TIP.spellHint('futatsukeshi'),
+    ])
+    const v = view(enter(lv4))
+    expect(v.bubble?.id).toBe('spellHintHinotama')
+    expect(v.highlight).toBe('spells')
+  })
+
+  it('ひのたま の強さを数で出す（「ダメージ +2」「ダメージ 2倍」）', () => {
+    const plus = {
+      ...BALANCE,
+      spells: {
+        ...BALANCE.spells,
+        hinotama: { ...BALANCE.spells.hinotama, effect: 'plus' as const, plus: 2 },
+      },
+    }
+    const double = {
+      ...BALANCE,
+      spells: {
+        ...BALANCE.spells,
+        hinotama: { ...BALANCE.spells.hinotama, effect: 'double' as const, multiplier: 2 },
+      },
+    }
+    expect(toPlainText(hinotamaBoost(plus))).toBe('ダメージ +2')
+    expect(toPlainText(hinotamaBoost(double))).toBe('ダメージ 2倍')
   })
 })
 

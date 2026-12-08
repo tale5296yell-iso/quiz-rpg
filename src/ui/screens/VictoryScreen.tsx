@@ -1,26 +1,33 @@
-// 勝利の画面と「戦闘の間」（design.md 6.1、M3 の D2）。
-// ザコに勝ったときは、ふだんは戦闘画面のまま自動で次へ進む（D31）。この画面に来るのは、呪文を覚えたときだけ：
+// 勝利の画面と「戦闘の間」（design.md 6.1、M3 の D2、M9 の D11・D15）。
+// ザコに勝ったときは、ふだんは戦闘画面のまま結果をまとめる（D31）。この画面に来るのは、呪文を覚えたときだけ：
 // 呪文の説明をいちばん上に大きく出し、［次へ］（next）でタップを待つ。next の後はフィールドで止まる（M7 の D5）。
 // フィールド（battle が null。v0.1 の「戦闘の間」）では、進み具合と、いやし・［すすむ］（advance）・［設定］を出す
-// （撤退は設定から確かめつき。M4 の D9）。見た目は M10 で作り直す。
-// ボスに勝ったら、エリアクリアの結果（記録・しんきろく・図鑑の1行）と［つぎへ］。
+// （撤退は設定から確かめつき。M4 の D9）。見た目は戦闘に合わせるだけで、一人称のフィールドは M10。
+// ボスに勝ったら、クリアの画面：1画面に収め、スクロールさせない（ユーザーの指摘で作り直した、2026-12-09）。
+//   見出し（○○ クリア！）と印（はじめて・ノーダメージ）→ 倒したボスの絵（主役）→ ごほうびの窓1つ
+//   （育ったこと → 覚えた呪文 → 記録の3つの枠。しんきろく は枠に札）→［つぎへ］。
+//   ボスの説明・弱点は図鑑で読む。窓を1つにして、言っていることを「この冒険で 手に入れたもの」にそろえる。
 
+import type { ReactNode } from 'react'
 import { toPlainText } from '../../data/furigana.ts'
 import type { Save } from '../../data/saveSchema.ts'
-import type { ArtCatalog } from '../../data/schema.ts'
 import type { GameContext } from '../../game/context.ts'
 import type { ActionBody } from '../../game/run.ts'
 import { playerStatus } from '../../game/save.ts'
 import { canCast } from '../../game/spells.ts'
 import { BATTLE } from '../../text/battle.ts'
 import { say } from '../../text/entry.ts'
-import { GENRE_TEXT, SPELL_TEXT } from '../../text/names.ts'
+import { SPELL_TEXT } from '../../text/names.ts'
 import { COMMON, OUTCOME } from '../../text/screens.ts'
-import { Button } from '../components/Button.tsx'
+import { Bar } from '../components/Bar.tsx'
+import { CmdButton } from '../components/CmdButton.tsx'
+import { Icon, type IconName } from '../components/Icon.tsx'
 import { MonsterArt } from '../components/MonsterArt.tsx'
-import { LearnedSpells, OutcomeList } from '../components/OutcomeList.tsx'
+import { LearnedSpells, OutcomeList, rowDelay } from '../components/OutcomeList.tsx'
 import { Ruby } from '../components/Ruby.tsx'
+import { Window } from '../components/Window.tsx'
 import { nextIsBoss, type OutcomeView, outcomeView } from '../view/outcomeView.ts'
+import { OverScreen } from './OverScreen.tsx'
 import { type PlayProps, sendGame } from './shared.ts'
 
 function Progress({ save, ctx }: { readonly save: Save; readonly ctx: GameContext }) {
@@ -31,198 +38,331 @@ function Progress({ save, ctx }: { readonly save: Save; readonly ctx: GameContex
   const mode = save.profile.display
   const status = playerStatus(save, ctx.balance)
   return (
-    <section className="panel flex flex-col gap-2 rounded-3xl p-3">
-      <p className="text-ui font-bold">
+    <Window className="reward">
+      <p className="rline">
         <Ruby text={say(OUTCOME.progress)} mode={mode} />
       </p>
-      <ol
-        className="flex items-center gap-2 text-2xl"
-        aria-label={`${run.defeatedCount}/${area.stageCount}`}
+      <div
+        className="prog prog-inline"
+        role="img"
+        aria-label={`${run.defeatedCount}/${area.stageCount} ${toPlainText(say(OUTCOME.boss))}`}
       >
         {Array.from({ length: area.stageCount }, (_, i) => (
-          // 倒したザコは ●、残りは ○（色だけにしない）
-          // biome-ignore lint/suspicious/noArrayIndexKey: ステージの位置そのものが識別子
-          <li key={i}>{i < run.defeatedCount ? '●' : '○'}</li>
+          // 倒したザコは金の玉、今の位置は白い玉、最後に王冠（ボス）
+          <i
+            // biome-ignore lint/suspicious/noArrayIndexKey: ステージの位置そのものが識別子
+            key={i}
+            className={i < run.defeatedCount ? 'done' : i === run.defeatedCount ? 'now' : ''}
+          />
         ))}
-        <li className="text-ui text-base font-bold">
-          → <Ruby text={say(OUTCOME.boss)} mode={mode} />
-        </li>
-      </ol>
-      <p className="flex gap-4 text-sm font-bold">
-        {/* Ruby は文字だけを返すので、span で包まないと gap が効かない */}
-        <span>
-          <Ruby text={say(COMMON.hp, { hp: run.hp, maxHp: status.maxHp })} mode={mode} />
+        <Icon name="crown" />
+      </div>
+      <div className="status-row">
+        <span className="status-num">
+          HP {run.hp}
+          <small>/{status.maxHp}</small>
         </span>
-        <span>
-          <Ruby text={say(COMMON.mp, { mp: run.mp, maxMp: status.maxMp })} mode={mode} />
+        <Bar value={run.hp} max={status.maxHp} tone="hp" />
+      </div>
+      <div className="status-row">
+        <span className="status-num">
+          MP {run.mp}
+          <small>/{status.maxMp}</small>
         </span>
-      </p>
-    </section>
+        <Bar value={run.mp} max={status.maxMp} tone="mp" />
+      </div>
+    </Window>
   )
 }
 
-function MonsterNote({
-  view,
-  catalog,
-  mode,
+/** ごほうびの1行：左に印（Lv・アイコン）、右に見出しと添え書き */
+function GainRow({
+  mark,
+  tone,
+  title,
+  sub,
+  d,
 }: {
-  readonly view: OutcomeView
-  readonly catalog: ArtCatalog
-  readonly mode: Save['profile']['display']
+  readonly mark: ReactNode
+  readonly tone: 'lv' | 'spell' | 'exp'
+  readonly title: ReactNode
+  readonly sub: ReactNode
+  readonly d: number
 }) {
   return (
-    <section className="panel flex gap-3 rounded-2xl p-3 text-sm">
-      <MonsterArt
-        art={view.monster.art}
-        catalog={catalog}
-        label={toPlainText(view.monster.name)}
-        className="h-14 w-14 shrink-0"
-        emojiClassName="text-3xl"
-      />
-      <div className="flex flex-col gap-1">
-        <span className="text-ui font-bold">
-          {view.weakness === null ? (
-            <Ruby text={say(OUTCOME.weaknessUnknown)} mode={mode} />
-          ) : (
-            <Ruby
-              text={say(OUTCOME.weakness, {
-                genre: `${GENRE_TEXT[view.weakness].icon} ${say(GENRE_TEXT[view.weakness].name)}`,
-              })}
-              mode={mode}
-            />
-          )}
-        </span>
-        <span className="text-content ruby-lines">
-          <Ruby text={view.monster.description} mode={mode} />
-        </span>
-      </div>
-    </section>
+    <div className={`clr-gain clr-gain-${tone}`} style={rowDelay(d)}>
+      <span className="clr-mark">{mark}</span>
+      <span className="clr-gain-body">
+        <b className="ruby-lines">{title}</b>
+        <span className="ruby-lines">{sub}</span>
+      </span>
+    </div>
   )
 }
 
-export function VictoryScreen({ save, ctx, dispatch, guard }: PlayProps) {
-  const mode = save.profile.display
-  const view = outcomeView(save, ctx)
-  // フィールド（battle が null）なら advance、勝利の画面なら next だけ（フィールドで止まる。M7 の D5）
-  const proceed: readonly ActionBody[] = view === null ? [{ type: 'advance' }] : [{ type: 'next' }]
-  const status = playerStatus(save, ctx.balance)
-  const iyashi = view === null && status.spells.includes('iyashi')
-
-  if (view?.isBoss) {
-    const cleared = view.cleared
-    return (
-      <main className="mx-auto flex min-h-dvh w-full max-w-[480px] flex-col gap-3 p-4">
-        <h1 className="text-ui ruby-lines text-3xl font-bold">
-          <Ruby text={say(OUTCOME.areaCleared, { area: view.area.name })} mode={mode} />
-        </h1>
-        {cleared?.firstClear ? (
-          <p className="text-ui fx-pop text-2xl font-bold text-amber-600">
-            <Ruby text={say(OUTCOME.firstClear)} mode={mode} />
-          </p>
-        ) : null}
-        <LearnedSpells view={view} mode={mode} />
-        <OutcomeList view={view} mode={mode} />
-        {cleared !== null ? (
-          <ul className="panel text-ui flex flex-col gap-1 rounded-3xl p-3 text-base font-bold">
-            <RecordLine
-              text={say(OUTCOME.recordCombo, { n: cleared.combo })}
-              isNew={cleared.newRecords.includes('bestCombo')}
-              mode={mode}
-            />
-            <RecordLine
-              text={say(OUTCOME.recordFewest, { n: cleared.questions })}
-              isNew={cleared.newRecords.includes('fewestQuestions')}
-              mode={mode}
-            />
-            {cleared.noDamage ? (
-              <RecordLine
-                text={say(OUTCOME.recordNoDamage)}
-                isNew={cleared.newRecords.includes('noDamageClear')}
-                mode={mode}
-              />
-            ) : null}
-          </ul>
-        ) : null}
-        <p className="text-ui text-base font-bold">
-          <Ruby
-            text={say(OUTCOME.bestiary, {
-              met: view.bestiary.met,
-              total: view.bestiary.total,
-              known: view.bestiary.known,
-            })}
-            mode={mode}
-          />
-        </p>
-        <MonsterNote view={view} catalog={ctx.content.art} mode={mode} />
-        <Button onClick={guard(() => sendGame(dispatch, save, [{ type: 'next' }]))}>
-          <Ruby text={say(COMMON.next)} mode={mode} />
-        </Button>
-      </main>
-    )
-  }
-
-  return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-[480px] flex-col gap-3 p-4">
-      {view !== null ? (
-        <>
-          <LearnedSpells view={view} mode={mode} />
-          <h1 className="text-ui ruby-lines text-2xl font-bold">
-            <Ruby text={say(OUTCOME.defeated, { monster: view.monster.name })} mode={mode} />
-          </h1>
-          <OutcomeList view={view} mode={mode} />
-        </>
-      ) : null}
-      <Progress save={save} ctx={ctx} />
-      {iyashi ? (
-        // フィールドで いやし（HP が減っているときだけ押せる。M7 の D4）
-        <Button
-          variant="secondary"
-          disabled={!canCast(save, 'iyashi', ctx)}
-          glow={canCast(save, 'iyashi', ctx)}
-          onClick={guard(() =>
-            sendGame(dispatch, save, [{ type: 'castSpell', spell: 'iyashi' }], 'menu'),
-          )}
-        >
-          <Ruby text={say(SPELL_TEXT.iyashi.name)} mode={mode} />{' '}
-          <Ruby text={say(BATTLE.mpCost, { mp: ctx.balance.spells.iyashi.mpCost })} mode={mode} />
-        </Button>
-      ) : null}
-      <Button onClick={guard(() => sendGame(dispatch, save, proceed))}>
-        <Ruby
-          text={say(nextIsBoss(save, ctx) ? OUTCOME.advanceBoss : OUTCOME.advance)}
-          mode={mode}
-        />
-      </Button>
-      {view === null ? (
-        // 戦闘の間から再開したとき：撤退は設定から、確かめつき（design.md 4.14、M4 の D9）
-        <Button
-          variant="secondary"
-          onClick={guard(() => dispatch({ type: 'settings', open: true, now: Date.now() }))}
-        >
-          <Ruby text={say(COMMON.settings)} mode={mode} />
-        </Button>
-      ) : null}
-    </main>
-  )
-}
-
-function RecordLine({
-  text,
+/** 記録の枠。しんきろく なら札を付けて光らせる */
+function RecordTile({
+  icon,
+  value,
+  label,
   isNew,
   mode,
 }: {
-  readonly text: string
+  readonly icon: IconName
+  readonly value: ReactNode
+  readonly label: string
   readonly isNew: boolean
   readonly mode: Save['profile']['display']
 }) {
   return (
-    <li>
-      <Ruby text={text} mode={mode} />
+    <div className={isNew ? 'rgrid-new' : ''}>
       {isNew ? (
-        <span className="ml-2 rounded bg-amber-400 px-1 text-sm">
+        <em className="clr-new">
           <Ruby text={say(OUTCOME.newRecord)} mode={mode} />
-        </span>
+        </em>
       ) : null}
-    </li>
+      <Icon name={icon} />
+      <b>{value}</b>
+      <span>
+        <Ruby text={label} mode={mode} />
+      </span>
+    </div>
+  )
+}
+
+function ClearScreen({
+  save,
+  ctx,
+  dispatch,
+  guard,
+  view,
+}: PlayProps & { readonly view: OutcomeView }) {
+  const mode = save.profile.display
+  const cleared = view.cleared
+  const records = cleared?.newRecords ?? []
+  const badges = [
+    cleared?.firstClear ? say(OUTCOME.firstClear) : null,
+    cleared?.noDamage ? say(OUTCOME.recordNoDamage) : null,
+  ].filter((text): text is string => text !== null)
+  let d = 0
+  return (
+    <OverScreen area={view.area} isBoss catalog={ctx.content.art} ray>
+      <div className="clr">
+        <header className="clr-head">
+          <h1 className="over-title ruby-lines">
+            <Ruby text={say(OUTCOME.areaCleared, { area: view.area.name })} mode={mode} />
+          </h1>
+          {badges.length > 0 ? (
+            <p className="clr-badges">
+              {badges.map((text) => (
+                <span key={text} className="chip chip-praise">
+                  <Ruby text={text} mode={mode} />
+                </span>
+              ))}
+            </p>
+          ) : null}
+        </header>
+        {/* 主役：倒したボス（場所が余るほど大きく。短い画面では小さく） */}
+        <figure className="clr-hero">
+          <MonsterArt
+            art={view.monster.art}
+            catalog={ctx.content.art}
+            label={toPlainText(view.monster.name)}
+            face="defeated"
+            still
+            className="clr-hero-art"
+            emojiClassName=""
+          />
+          <figcaption className="over-head ruby-lines">
+            <Ruby text={say(OUTCOME.defeated, { monster: view.monster.name })} mode={mode} />
+          </figcaption>
+        </figure>
+        <Window className="reward clr-card">
+          {view.levelUp !== null ? (
+            <GainRow
+              tone="lv"
+              d={d++}
+              mark={
+                <>
+                  <small>Lv</small>
+                  {view.levelUp.to}
+                </>
+              }
+              title={<Ruby text={say(OUTCOME.levelUpShort)} mode={mode} />}
+              sub={
+                <>
+                  <Ruby text={say(OUTCOME.exp, { exp: view.exp })} mode={mode} />
+                  {'　'}
+                  <Ruby
+                    text={say(OUTCOME.growth, {
+                      hp: view.levelUp.maxHpGain,
+                      mp: view.levelUp.maxMpGain,
+                    })}
+                    mode={mode}
+                  />
+                </>
+              }
+            />
+          ) : (
+            <GainRow
+              tone="exp"
+              d={d++}
+              mark={<Icon name="star" />}
+              title={<Ruby text={say(OUTCOME.exp, { exp: view.exp })} mode={mode} />}
+              sub={
+                <Ruby
+                  text={
+                    view.toNextLevel === null
+                      ? say(OUTCOME.maxLevel)
+                      : say(OUTCOME.nextLevel, { exp: view.toNextLevel })
+                  }
+                  mode={mode}
+                />
+              }
+            />
+          )}
+          {view.spellsLearned.length > 1 ? (
+            // 一度に2つ以上覚えたら1行にまとめる（説明は呪文のシートで読む）
+            <GainRow
+              tone="spell"
+              d={d++}
+              mark={<Icon name="spell" />}
+              title={
+                <Ruby
+                  text={say(OUTCOME.spellsLearnedMany, { n: view.spellsLearned.length })}
+                  mode={mode}
+                />
+              }
+              sub={
+                <Ruby
+                  text={view.spellsLearned.map((spell) => say(SPELL_TEXT[spell].name)).join('・')}
+                  mode={mode}
+                />
+              }
+            />
+          ) : null}
+          {view.spellsLearned.length === 1 &&
+            view.spellsLearned.map((spell) => (
+              <GainRow
+                key={spell}
+                tone="spell"
+                d={d++}
+                mark={<Icon name="spell" />}
+                title={
+                  <Ruby
+                    text={say(OUTCOME.spellLearned, { spell: say(SPELL_TEXT[spell].name) })}
+                    mode={mode}
+                  />
+                }
+                sub={<Ruby text={say(SPELL_TEXT[spell].learned)} mode={mode} />}
+              />
+            ))}
+          {cleared !== null ? (
+            <div className="rgrid clr-grid" style={rowDelay(d++)}>
+              <RecordTile
+                icon="book"
+                value={
+                  <>
+                    {view.bestiary.met}
+                    <small>/{view.bestiary.total}</small>
+                  </>
+                }
+                label={say(OUTCOME.gridBestiary)}
+                isNew={false}
+                mode={mode}
+              />
+              <RecordTile
+                icon="combo"
+                value={cleared.combo}
+                label={say(OUTCOME.gridCombo)}
+                isNew={records.includes('bestCombo')}
+                mode={mode}
+              />
+              <RecordTile
+                icon="crown"
+                value={
+                  <>
+                    {cleared.questions}
+                    <small>
+                      <Ruby text={say(OUTCOME.questionsUnit)} mode={mode} />
+                    </small>
+                  </>
+                }
+                label={say(OUTCOME.gridFewest)}
+                isNew={records.includes('fewestQuestions')}
+                mode={mode}
+              />
+            </div>
+          ) : null}
+        </Window>
+        <CmdButton
+          variant="primary"
+          wide
+          go
+          onClick={guard(() => sendGame(dispatch, save, [{ type: 'next' }]))}
+        >
+          <Ruby text={say(COMMON.next)} mode={mode} />
+        </CmdButton>
+      </div>
+    </OverScreen>
+  )
+}
+
+export function VictoryScreen(props: PlayProps) {
+  const { save, ctx, dispatch, guard } = props
+  const mode = save.profile.display
+  const view = outcomeView(save, ctx)
+  if (view?.isBoss) return <ClearScreen {...props} view={view} />
+  // フィールド（battle が null）なら advance、勝利の画面なら next だけ（フィールドで止まる。M7 の D5）
+  const proceed: readonly ActionBody[] = view === null ? [{ type: 'advance' }] : [{ type: 'next' }]
+  const status = playerStatus(save, ctx.balance)
+  const iyashi = view === null && status.spells.includes('iyashi')
+  const area = save.run === null ? undefined : ctx.index.areaById.get(save.run.areaId)
+
+  return (
+    <OverScreen area={area} isBoss={false} catalog={ctx.content.art}>
+      {view !== null ? (
+        <>
+          {/* 倒した → 覚えた呪文 → ごほうび（ユーザーの指摘で「倒した」を先頭に、2026-12-09） */}
+          <h1 className="over-head ruby-lines">
+            <Ruby text={say(OUTCOME.defeated, { monster: view.monster.name })} mode={mode} />
+          </h1>
+          <LearnedSpells view={view} mode={mode} />
+          <OutcomeList view={view} mode={mode} />
+        </>
+      ) : null}
+      {/* 進み具合と HP・MP は、止まるフィールドだけ（いやし を使うか決めるため）。勝利の画面には出さない（ユーザーの指摘） */}
+      {view === null ? <Progress save={save} ctx={ctx} /> : null}
+      {iyashi ? (
+        // フィールドで いやし（HP が減っているときだけ押せる。M7 の D4）
+        <CmdButton
+          disabled={!canCast(save, 'iyashi', ctx)}
+          glow={canCast(save, 'iyashi', ctx) ? 'green' : false}
+          onClick={guard(() =>
+            sendGame(dispatch, save, [{ type: 'castSpell', spell: 'iyashi' }], 'menu'),
+          )}
+        >
+          <Icon name="heal" />
+          <Ruby text={say(SPELL_TEXT.iyashi.name)} mode={mode} />{' '}
+          <Ruby text={say(BATTLE.mpCost, { mp: ctx.balance.spells.iyashi.mpCost })} mode={mode} />
+        </CmdButton>
+      ) : null}
+      <CmdButton variant="primary" wide go onClick={guard(() => sendGame(dispatch, save, proceed))}>
+        <Ruby
+          text={say(nextIsBoss(save, ctx) ? OUTCOME.advanceBoss : OUTCOME.advance)}
+          mode={mode}
+        />
+      </CmdButton>
+      {view === null ? (
+        // 戦闘の間から再開したとき：撤退は設定から、確かめつき（design.md 4.14、M4 の D9）
+        <CmdButton
+          variant="quiet"
+          onClick={guard(() => dispatch({ type: 'settings', open: true, now: Date.now() }))}
+        >
+          <Icon name="gear" />
+          <Ruby text={say(COMMON.settings)} mode={mode} />
+        </CmdButton>
+      ) : null}
+    </OverScreen>
   )
 }

@@ -19,9 +19,16 @@ export const TUTORIAL = {
     'bubble',
     '{弱点|じゃくてん}（{弱|よわ}い ジャンル）だと ダメージ 2{倍|ばい}！',
   ),
+  /** T4：★の意味（★の先出しの判断の前提。「むずかしい」も教える。M9 の D9） */
+  starMeaning: t('bubble', '★が {多|おお}いほど {難|むずか}しいけど {強|つよ}い {攻撃|こうげき}！'),
 } as const
 
 export const TIPS = {
+  /** T5：はじめてゲージが満タン（押してから選ぶ順を伝える。M9 の D9） */
+  specialFull: t(
+    'bubble',
+    '［ひっさつ］を {押|お}してから {得意|とくい}な ジャンルを {選|えら}ぼう！',
+  ),
   healIntro: t(
     'bubble',
     '{呪文|じゅもん}の「いやし」で HPを {回復|かいふく}！ {敵|てき}は {攻撃|こうげき}しないよ',
@@ -32,4 +39,9 @@ export const TIPS = {
 export const SPELL_HINT: Readonly<Partial<Record<SpellId, TextEntry>>> = {
   miyaburu: t('bubble', '{弱点|じゃくてん}が {分|わ}からない ときは「みやぶる」'),
   futatsukeshi: t('bubble', '{分|わ}からない {問題|もんだい}は「ふたつけし」'),
+  /** T6（覚えたイベントではなく、習得済みで未読なら出す。M7 の D14） */
+  hinotama: t(
+    'bubble',
+    'ひのたまを {覚|おぼ}えた！ {次|つぎ}の {正解|せいかい}が {強|つよ}く なる',
+  ),
 }

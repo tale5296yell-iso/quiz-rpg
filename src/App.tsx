@@ -14,6 +14,7 @@ import { createGameContext } from './game/context.ts'
 import { say } from './text/entry.ts'
 import { COMMON } from './text/screens.ts'
 import { preloadImages } from './ui/art/preload.ts'
+import { SvgDefs } from './ui/components/Icon.tsx'
 import { ImportDialog } from './ui/components/ImportDialog.tsx'
 import { applyUrlParams } from './ui/device/deviceSettings.ts'
 import { loadDeviceSettings, saveDeviceSettings } from './ui/device/deviceStorage.ts'
@@ -22,7 +23,7 @@ import { usePlayback } from './ui/effects/usePlayback.ts'
 import { loadPlaytestLog, savePlaytestLog } from './ui/playtest/storage.ts'
 import { AdultPanel } from './ui/screens/AdultPanel.tsx'
 import { AfterClearScreen } from './ui/screens/AfterClearScreen.tsx'
-import { BattleScreen } from './ui/screens/BattleScreen.tsx'
+import { BattleScreen } from './ui/screens/battle/BattleScreen.tsx'
 import { DefeatScreen } from './ui/screens/DefeatScreen.tsx'
 import { MapScreen } from './ui/screens/MapScreen.tsx'
 import { PlayerCreateScreen } from './ui/screens/PlayerCreateScreen.tsx'
@@ -31,6 +32,7 @@ import { SettingsModal } from './ui/screens/SettingsModal.tsx'
 import type { PlayProps, ScreenProps } from './ui/screens/shared.ts'
 import { TitleScreen } from './ui/screens/TitleScreen.tsx'
 import { VictoryScreen } from './ui/screens/VictoryScreen.tsx'
+import { useSfx } from './ui/sound/useSfx.ts'
 import { appReducer, initialState } from './ui/state/appReducer.ts'
 import { currentSave, readyCtx } from './ui/state/appState.ts'
 import { planWrites } from './ui/state/persist.ts'
@@ -47,6 +49,8 @@ type DevOptions = {
   readonly seed: number | null
   readonly debug: boolean
   readonly art: boolean
+  /** ?autonext（正解の結果表示を自動で進める試し。M9 の D6） */
+  readonly autoNextMs: number | null
 }
 
 type ContentSource = 'production' | 'fixtures-full' | 'fixtures-sparse'
@@ -69,7 +73,12 @@ function init() {
 
 export function App() {
   const [state, dispatch] = useReducer(appReducer, undefined, init)
-  const [dev, setDev] = useState<DevOptions>({ seed: null, debug: false, art: false })
+  const [dev, setDev] = useState<DevOptions>({
+    seed: null,
+    debug: false,
+    art: false,
+    autoNextMs: null,
+  })
   const [adultOpen, setAdultOpen] = useState(false)
 
   // 保存先（M4 の 2.2）。起動の effect が開き、保存の effect が使う
@@ -87,7 +96,13 @@ export function App() {
         const { parseDevParams } = await import('./dev/devParams.ts')
         const params = parseDevParams(window.location.search, true)
         source = params.content
-        if (!cancelled) setDev({ seed: params.seed, debug: params.debug, art: params.art })
+        if (!cancelled)
+          setDev({
+            seed: params.seed,
+            debug: params.debug,
+            art: params.art,
+            autoNextMs: params.autoNextMs,
+          })
       }
       const content =
         source === 'production'
@@ -171,6 +186,7 @@ export function App() {
     void preloadImages(areaArtUrls(area, ctx.index.monsterById, ctx.content.art, ART_URLS))
   }, [ctx, runAreaId])
   const playback = usePlayback(state, dispatch, ctx)
+  useSfx(state, playback.cue, playback.cueIndex)
   const screen = screenOf(state, playback.playing)
   const scene = sceneKey(state, screen, playback.playing)
   const guard = useInputGuard(scene, playback.playing, inputGuardMs(state, screen))
@@ -194,6 +210,9 @@ export function App() {
       ctx,
       cue: playback.cue,
       cueIndex: playback.cueIndex,
+      cueStartedAt: playback.cueStartedAt,
+      revealed: playback.revealed,
+      autoNextMs: dev.autoNextMs,
       fixedSeed: dev.seed,
       showQuestionId: dev.debug || state.device.showQuestionId,
     }
@@ -228,6 +247,7 @@ export function App() {
 
   return (
     <>
+      <SvgDefs />
       {body}
       {playback.playing ? (
         // 再生中は、画面のどこをタップしても次の cue へ進める（ボタンには届かない。D10）

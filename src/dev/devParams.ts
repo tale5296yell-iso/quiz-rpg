@@ -3,6 +3,7 @@
 // ?debug：開発用パネル
 // ?art：絵の確認の画面（M8 の D9）
 // ?content=fixtures・?content=fixtures-sparse：本番の問題の代わりに fixtures で遊ぶ（D13）
+// ?autonext=N：正解の結果表示を、演出が終わって N ミリ秒で自動で［次へ］にする（M9 の D6 の試し）
 
 export type ContentSource = 'production' | 'fixtures-full' | 'fixtures-sparse'
 
@@ -12,6 +13,8 @@ export type DevParams = {
   /** 絵の確認の画面 */
   readonly art: boolean
   readonly content: ContentSource
+  /** 正解の結果表示を自動で進めるまでのミリ秒（なければ null） */
+  readonly autoNextMs: number | null
 }
 
 export const NO_DEV_PARAMS: DevParams = {
@@ -19,6 +22,7 @@ export const NO_DEV_PARAMS: DevParams = {
   debug: false,
   art: false,
   content: 'production',
+  autoNextMs: null,
 }
 
 /** URL のパラメータを読む。開発ビルドでなければ、いつも NO_DEV_PARAMS */
@@ -28,6 +32,9 @@ export function parseDevParams(search: string, isDev: boolean): DevParams {
   const seedText = params.get('seed')
   const seed = seedText !== null && /^\d+$/.test(seedText) ? Number(seedText) : null
   const content = params.get('content')
+  const autoNextText = params.get('autonext')
+  const autoNextMs =
+    autoNextText !== null && /^\d+$/.test(autoNextText) ? Number(autoNextText) : null
   return {
     seed: seed !== null && Number.isSafeInteger(seed) ? seed : null,
     debug: params.has('debug'),
@@ -38,5 +45,6 @@ export function parseDevParams(search: string, isDev: boolean): DevParams {
         : content === 'fixtures-sparse'
           ? 'fixtures-sparse'
           : 'production',
+    autoNextMs: autoNextMs !== null && Number.isSafeInteger(autoNextMs) ? autoNextMs : null,
   }
 }

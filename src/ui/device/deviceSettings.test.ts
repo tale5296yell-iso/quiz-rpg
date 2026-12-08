@@ -10,13 +10,18 @@ import {
 
 describe('deviceSettings', () => {
   it('既定では★の先出しはオン', () => {
-    expect(DEFAULT_DEVICE).toEqual({ starPreview: true, showQuestionId: false })
+    expect(DEFAULT_DEVICE).toEqual({ starPreview: true, showQuestionId: false, sound: true })
   })
 
   it('版つきで書き、書いた値をそのまま読む', () => {
-    const off = { starPreview: false, showQuestionId: true }
+    const off = { starPreview: false, showQuestionId: true, sound: false }
     const text = serializeDeviceSettings(off)
-    expect(JSON.parse(text)).toEqual({ v: 2, starPreview: false, showQuestionId: true })
+    expect(JSON.parse(text)).toEqual({
+      v: 2,
+      starPreview: false,
+      showQuestionId: true,
+      sound: false,
+    })
     expect(parseDeviceSettings(text)).toEqual(off)
   })
 
@@ -24,10 +29,20 @@ describe('deviceSettings', () => {
     expect(parseDeviceSettings('{"starPreview":false,"showQuestionId":true}')).toEqual({
       starPreview: true,
       showQuestionId: true,
+      sound: true,
     })
     expect(parseDeviceSettings('{"starPreview":false,"showQuestionId":false}')).toEqual({
       starPreview: true,
       showQuestionId: false,
+      sound: true,
+    })
+  })
+
+  it('効果音の項目がない設定（M9 より前に書いたもの）は、効果音を既定値（オン）で読み、ほかは保つ', () => {
+    expect(parseDeviceSettings('{"v":2,"starPreview":false,"showQuestionId":true}')).toEqual({
+      starPreview: false,
+      showQuestionId: true,
+      sound: true,
     })
   })
 

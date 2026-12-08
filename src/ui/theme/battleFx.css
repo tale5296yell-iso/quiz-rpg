@@ -1,0 +1,974 @@
+/* 戦闘の演出（M9 の D5。試作 prototype/v0.2/proto.css の演出を写し、動かすのは transform と opacity だけに直した）。
+   斬り線は scaleX、白く光るのは白い層の opacity、バーは scaleX。
+   動きを減らす設定では、動き（ゆれ・飛ぶ・弾む）をなくし、読ませるもの（文字・ダメージの数）は出て消えるだけ（bfx-hold）にする */
+
+/* 画面ぜんたいの層（.battle の中） */
+.bfx-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bfx-shake {
+  animation: bfx-shake 0.4s;
+}
+/* 相手の攻撃：敵が前に出てから（monsterArt.css の lunge と同じ 0.25s 後に）ゆれる */
+.bfx-shake-late {
+  animation: bfx-shake 0.4s 0.25s;
+}
+/* ひっさつ：当たった瞬間に大きくゆれる */
+.bfx-shake-big {
+  animation: bfx-shake-big 0.55s 0.3s;
+}
+/* ボスの登場：暗くなって帯が出た後（1.2s）に、白く光って姿を現す */
+.mon-stage-boss .monster-art[data-pose="appear"] .monster-art-frame {
+  animation-delay: 1.2s;
+  animation-fill-mode: both;
+}
+
+.bfx-iris {
+  position: absolute;
+  inset: -50%;
+  background: radial-gradient(circle, transparent 0, transparent 18%, #000 45%);
+  animation: bfx-iris 0.6s ease-out forwards;
+}
+.bfx-flash {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  animation: bfx-flash 0.4s ease-out forwards;
+}
+.bfx-flash-gold {
+  background: #ffd25a;
+}
+.bfx-flash-blue {
+  background: #a6dcff;
+}
+.bfx-red {
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 60px 20px rgb(255 26 26 / 0.7);
+  opacity: 0;
+  animation: bfx-flash 0.6s 0.25s ease-out;
+}
+.bfx-dim {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  animation: bfx-dim 1.9s ease-in-out forwards;
+}
+.bfx-dark {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  animation: bfx-dark 1s ease-in forwards;
+}
+.bfx-warn {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc((100dvh - 395px) * 0.35);
+  height: 72px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(74 0 8 / 0.93) 15%,
+    rgb(74 0 8 / 0.93) 85%,
+    transparent
+  );
+  border-top: 2px solid #ff5a5a;
+  border-bottom: 2px solid #ff5a5a;
+  animation: bfx-warn 1.9s ease-in-out forwards;
+}
+.bfx-warn b {
+  font-size: 30px;
+  letter-spacing: 0.2em;
+  color: #ffe0d8;
+  text-shadow:
+    0 0 14px #ff2a2a,
+    0 3px 0 #3a0000;
+  animation: bfx-blink 0.3s steps(2) 4;
+}
+/* 帯・文字は舞台（画面の高さ − HUD 約395px）の中ほどに出す（メッセージの窓に重ねない） */
+.bfx-banner {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc((100dvh - 395px) * 0.45);
+  text-align: center;
+  white-space: nowrap;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #fff3b0;
+  -webkit-text-stroke: 2px #5a1a00;
+  paint-order: stroke fill;
+  text-shadow:
+    0 4px 0 #5a1a00,
+    0 0 18px #ffb02a;
+  animation: bfx-banner 1.2s ease-out forwards;
+}
+.bfx-banner-weak {
+  color: #fff;
+  -webkit-text-stroke-color: #6a0a18;
+  text-shadow:
+    0 4px 0 #6a0a18,
+    0 0 18px #ff4a6a;
+}
+/* ---------- ひっさつわざ のカットイン（ユーザーの指摘で派手に、2026-12-09。1.4 秒） ----------
+   暗転 → 光の筋が回る → 赤と金の帯が斜めに走り込む（速さの線・光が横切る）→ 文字が1字ずつ叩きつけられる → 金の粒 → 金の光 */
+.bfx-sp-dim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 35%, rgb(40 6 0 / 0.55), rgb(0 0 0 / 0.85));
+  opacity: 0;
+  animation: bfx-sp-dim 1.4s ease-in-out forwards;
+}
+.bfx-sp {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc((100dvh - 395px) * 0.42);
+  height: 0;
+}
+.bfx-sp-rays {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 680px;
+  height: 680px;
+  margin: -340px 0 0 -340px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgb(255 214 110 / 0.42) 0 5deg,
+    transparent 5deg 16deg
+  );
+  -webkit-mask: radial-gradient(closest-side, transparent 8%, #000 22%, transparent 78%);
+  mask: radial-gradient(closest-side, transparent 8%, #000 22%, transparent 78%);
+  opacity: 0;
+  animation: bfx-sp-rays 1.4s ease-out forwards;
+}
+.bfx-sp-band {
+  position: absolute;
+  left: -15%;
+  right: -15%;
+  top: -50px;
+  height: 100px;
+  overflow: hidden;
+  background: linear-gradient(
+    90deg,
+    #2a0300,
+    #9a1200 22%,
+    #e0460a 42%,
+    #ff8a1a 50%,
+    #e0460a 58%,
+    #9a1200 78%,
+    #2a0300
+  );
+  border-top: 4px solid #ffd25a;
+  border-bottom: 4px solid #ffd25a;
+  box-shadow:
+    0 0 26px #ff9a2a,
+    inset 0 0 34px rgb(0 0 0 / 0.55);
+  transform: skewY(-8deg) translateX(110%);
+  animation: bfx-sp-band 1.4s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+}
+.bfx-sp-lines {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 200%;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 38px,
+    rgb(255 240 200 / 0.4) 38px 42px,
+    transparent 42px 70px,
+    rgb(255 255 255 / 0.22) 70px 72px,
+    transparent 72px 92px
+  );
+  animation: bfx-sp-lines 0.3s linear infinite;
+}
+.bfx-sp-shine {
+  position: absolute;
+  top: -30%;
+  bottom: -30%;
+  left: 0;
+  width: 90px;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.9), transparent);
+  transform: skewX(-20deg) translateX(-220px);
+  animation: bfx-sp-shine 1.4s ease-in-out forwards;
+}
+.bfx-sp-stripe {
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  height: 6px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ffd25a 20%,
+    #fff6c0 50%,
+    #ffd25a 80%,
+    transparent
+  );
+  box-shadow: 0 0 12px #ffc23a;
+}
+.bfx-sp-stripe-top {
+  top: -78px;
+  transform: skewY(-8deg) translateX(-120%);
+  animation: bfx-sp-stripe-l 1.4s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+}
+.bfx-sp-stripe-bottom {
+  top: 70px;
+  transform: skewY(-8deg) translateX(120%);
+  animation: bfx-sp-stripe-r 1.4s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+}
+.bfx-sp-text {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -36px;
+  text-align: center;
+  white-space: nowrap;
+  font-size: 48px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  color: #fff6c0;
+  -webkit-text-stroke: 3px #5a0e00;
+  paint-order: stroke fill;
+  text-shadow:
+    0 5px 0 #5a0e00,
+    0 0 18px #ffb02a,
+    0 0 40px #ff5a10;
+  transform: skewY(-8deg);
+  animation: bfx-sp-out 1.4s ease-in forwards;
+}
+.bfx-sp-text span {
+  display: inline-block;
+  opacity: 0;
+  animation: bfx-sp-char 0.3s cubic-bezier(0.2, 1.6, 0.4, 1) forwards;
+  animation-delay: calc(0.2s + var(--i, 0) * 0.05s);
+}
+.bfx-sp-sparks {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 0;
+  height: 0;
+}
+.bfx-sp-flash {
+  opacity: 0;
+  animation: bfx-flash 0.4s ease-out 1.05s forwards;
+}
+/* ひっさつ の当たった瞬間の白い光 */
+.bfx-flash-hit {
+  opacity: 0;
+  animation: bfx-flash-soft 0.35s ease-out 0.32s forwards;
+}
+
+/* 敵のまわり（.mon-stage の中。中心は箱の中心の少し下） */
+.bfx-mon {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 0;
+  height: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.bfx-slash {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 200px;
+  height: 6px;
+  margin: -3px 0 0 -100px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, transparent, #fff 20%, #fff 80%, transparent);
+  box-shadow:
+    0 0 6px #fff6c0,
+    0 0 12px #ffc23a;
+  opacity: 0;
+  transform: rotate(var(--rot)) scaleX(0);
+  animation: bfx-slash 0.36s ease-out forwards;
+  animation-delay: var(--delay, 0s);
+}
+/* ひっさつ の斬り線：金で太く長い */
+.bfx-slash-sp {
+  width: 300px;
+  height: 12px;
+  margin: -6px 0 0 -150px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, transparent, #fff6c0 15%, #fff 50%, #ffd25a 85%, transparent);
+  box-shadow:
+    0 0 10px #fff,
+    0 0 22px #ffc23a,
+    0 0 40px #ff7a1a;
+  animation-duration: 0.4s;
+}
+/* 当たった瞬間に回りに走る光の筋 */
+.bfx-sp-impact {
+  position: absolute;
+  width: 440px;
+  height: 440px;
+  margin: -220px 0 0 -220px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(rgb(255 236 170 / 0.6) 0 4deg, transparent 4deg 14deg);
+  -webkit-mask: radial-gradient(closest-side, transparent 16%, #000 28%, transparent 80%);
+  mask: radial-gradient(closest-side, transparent 16%, #000 28%, transparent 80%);
+  opacity: 0;
+  animation: bfx-sp-impact 0.75s ease-out 0.28s forwards;
+}
+/* 衝撃の輪 */
+.bfx-sp-wave {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  margin: -60px 0 0 -60px;
+  border-radius: 50%;
+  border: 5px solid #ffe08a;
+  box-shadow:
+    0 0 16px #ffc23a,
+    inset 0 0 12px #ffc23a;
+  opacity: 0;
+  animation: bfx-sp-wave 0.6s ease-out forwards;
+  animation-delay: var(--delay, 0s);
+}
+.bfx-burst-gold {
+  width: 230px;
+  height: 230px;
+  margin: -115px 0 0 -115px;
+  background: radial-gradient(
+    #fff,
+    #fff3c0 22%,
+    #ffc23a 42%,
+    rgb(255 122 26 / 0.45) 60%,
+    transparent 72%
+  );
+}
+.bfx-spark-big {
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+}
+.bfx-dmg {
+  position: absolute;
+  left: 0;
+  top: -40px;
+  font-size: 44px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  white-space: nowrap;
+  color: #fff6d0;
+  -webkit-text-stroke: 2px #4a1a00;
+  paint-order: stroke fill;
+  text-shadow:
+    0 3px 0 #4a1a00,
+    0 0 12px #ff9a2a;
+  opacity: 0;
+  animation: bfx-dmg 1.1s ease-out forwards;
+  animation-delay: var(--delay, 0.12s);
+}
+.bfx-dmg-big {
+  font-size: 58px;
+}
+/* ひっさつ のダメージの数：金で大きく、弾む */
+.bfx-dmg-sp {
+  font-size: 74px;
+  color: #fff3a0;
+  -webkit-text-stroke: 3px #6a2a00;
+  text-shadow:
+    0 4px 0 #6a2a00,
+    0 0 18px #ffc23a,
+    0 0 38px #ff7a1a;
+  animation-name: bfx-dmg-sp;
+  animation-duration: 0.95s;
+}
+.bfx-dmg-fire {
+  color: #fff0c0;
+  -webkit-text-stroke-color: #6a1a00;
+  text-shadow:
+    0 3px 0 #6a1a00,
+    0 0 16px #ff5a10;
+}
+.bfx-dmg-me {
+  font-size: 34px;
+  color: #ffd0c8;
+  text-shadow:
+    0 3px 0 #4a0a0a,
+    0 0 12px #ff3a2a;
+}
+.bfx-dmg-heal {
+  font-size: 30px;
+  color: #c8ffd0;
+  -webkit-text-stroke-color: #0a3a14;
+  text-shadow:
+    0 3px 0 #0a3a14,
+    0 0 12px #46c25a;
+}
+.bfx-burst {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  margin: -90px 0 0 -90px;
+  border-radius: 50%;
+  opacity: 0;
+  animation: bfx-burst 0.6s ease-out forwards;
+  animation-delay: var(--delay, 0s);
+}
+.bfx-burst-fire {
+  background: radial-gradient(
+    #fffbe0,
+    #ffc23a 25%,
+    #ff5a10 50%,
+    rgb(192 26 0 / 0.4) 65%,
+    transparent 72%
+  );
+}
+.bfx-burst-spark {
+  background: radial-gradient(#fff, rgb(255 243 192 / 0.8) 30%, transparent 65%);
+}
+.bfx-fireball {
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 40% 40%,
+    #fffbe0,
+    #ffd040 25%,
+    #ff6a10 55%,
+    #c01a00 75%,
+    transparent 78%
+  );
+  box-shadow: 0 0 24px 8px rgb(255 106 16 / 0.6);
+  opacity: 0;
+  animation: bfx-fly 0.5s cubic-bezier(0.4, 0.1, 0.7, 1) forwards;
+  animation-delay: var(--delay, 0s);
+}
+.bfx-fireball-trail {
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+}
+.bfx-particle {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  opacity: 0;
+  animation: bfx-particle 0.9s ease-out forwards;
+  animation-delay: var(--delay, 0s);
+}
+.bfx-ember {
+  background: radial-gradient(#fff6c0, #ff8a1a 50%, transparent 72%);
+}
+.bfx-spark {
+  background: radial-gradient(#fff, #ffe08a 40%, transparent 70%);
+}
+
+/* 主人公の欄のまわり（.status の中） */
+.bfx-me {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+.bfx-me .bfx-dmg {
+  left: 96px;
+  top: -18px;
+}
+.bfx-heal {
+  position: absolute;
+  bottom: 30%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(#fff, #9ef0a0 40%, transparent 70%);
+  opacity: 0;
+  animation: bfx-heal 1s ease-out forwards;
+  animation-delay: var(--delay, 0s);
+}
+.bfx-ring {
+  position: absolute;
+  left: 110px;
+  top: 50%;
+  width: 120px;
+  height: 120px;
+  margin: -60px 0 0 -60px;
+  border-radius: 50%;
+  border: 3px solid #ff8a2a;
+  box-shadow:
+    0 0 18px #ff6a10,
+    inset 0 0 18px #ff6a10;
+  opacity: 0;
+  animation: bfx-ring 0.9s ease-out forwards;
+}
+.bfx-fizzle {
+  position: absolute;
+  right: 40px;
+  top: 50%;
+  width: 60px;
+  height: 60px;
+  margin: -30px 0 0 -30px;
+  border-radius: 50%;
+  background: radial-gradient(rgb(196 212 218 / 0.55), transparent 70%);
+  opacity: 0;
+  animation: bfx-burst 0.8s ease-out forwards;
+}
+
+/* ---------- 動き ---------- */
+@keyframes bfx-shake {
+  20% {
+    transform: translate(-6px, 3px);
+  }
+  40% {
+    transform: translate(5px, -3px);
+  }
+  60% {
+    transform: translate(-4px, 2px);
+  }
+  80% {
+    transform: translate(3px, -1px);
+  }
+}
+@keyframes bfx-shake-big {
+  12% {
+    transform: translate(-12px, 6px);
+  }
+  28% {
+    transform: translate(11px, -7px);
+  }
+  44% {
+    transform: translate(-8px, 5px);
+  }
+  60% {
+    transform: translate(6px, -3px);
+  }
+  78% {
+    transform: translate(-3px, 2px);
+  }
+}
+@keyframes bfx-iris {
+  from {
+    opacity: 1;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+@keyframes bfx-flash {
+  from {
+    opacity: 0.85;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes bfx-dim {
+  0% {
+    opacity: 0;
+  }
+  20%,
+  70% {
+    opacity: 0.65;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes bfx-dark {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.6;
+  }
+}
+@keyframes bfx-warn {
+  0% {
+    transform: scaleY(0);
+  }
+  10% {
+    transform: scaleY(1);
+  }
+  85% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+}
+@keyframes bfx-blink {
+  50% {
+    opacity: 0.4;
+  }
+}
+@keyframes bfx-banner {
+  0% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+  15% {
+    transform: scale(0.95);
+    opacity: 1;
+  }
+  25% {
+    transform: scale(1.05);
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+@keyframes bfx-flash-soft {
+  0% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes bfx-sp-dim {
+  0% {
+    opacity: 0;
+  }
+  12%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes bfx-sp-rays {
+  0% {
+    transform: scale(0.3) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    transform: scale(1) rotate(8deg);
+    opacity: 1;
+  }
+  82% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.25) rotate(45deg);
+    opacity: 0;
+  }
+}
+@keyframes bfx-sp-band {
+  0% {
+    transform: skewY(-8deg) translateX(110%);
+  }
+  14% {
+    transform: skewY(-8deg) translateX(0);
+  }
+  84% {
+    transform: skewY(-8deg) translateX(0);
+    opacity: 1;
+  }
+  100% {
+    transform: skewY(-8deg) translateX(-110%);
+    opacity: 0;
+  }
+}
+@keyframes bfx-sp-lines {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-92px);
+  }
+}
+@keyframes bfx-sp-shine {
+  0%,
+  32% {
+    transform: skewX(-20deg) translateX(-220px);
+  }
+  62%,
+  100% {
+    transform: skewX(-20deg) translateX(900px);
+  }
+}
+@keyframes bfx-sp-stripe-l {
+  0% {
+    transform: skewY(-8deg) translateX(-120%);
+  }
+  16% {
+    transform: skewY(-8deg) translateX(0);
+  }
+  84% {
+    transform: skewY(-8deg) translateX(0);
+    opacity: 1;
+  }
+  100% {
+    transform: skewY(-8deg) translateX(120%);
+    opacity: 0;
+  }
+}
+@keyframes bfx-sp-stripe-r {
+  0% {
+    transform: skewY(-8deg) translateX(120%);
+  }
+  16% {
+    transform: skewY(-8deg) translateX(0);
+  }
+  84% {
+    transform: skewY(-8deg) translateX(0);
+    opacity: 1;
+  }
+  100% {
+    transform: skewY(-8deg) translateX(-120%);
+    opacity: 0;
+  }
+}
+@keyframes bfx-sp-char {
+  0% {
+    transform: translateY(-70px) scale(2.8);
+    opacity: 0;
+  }
+  60% {
+    transform: translateY(5px) scale(0.9);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+@keyframes bfx-sp-out {
+  0%,
+  84% {
+    transform: skewY(-8deg) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: skewY(-8deg) scale(1.35);
+    opacity: 0;
+  }
+}
+@keyframes bfx-sp-impact {
+  0% {
+    transform: scale(0.4) rotate(0deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.5) rotate(22deg);
+    opacity: 0;
+  }
+}
+@keyframes bfx-sp-wave {
+  0% {
+    transform: scale(0.2);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+@keyframes bfx-dmg-sp {
+  0% {
+    transform: translate(-50%, 12px) scale(0.3);
+    opacity: 0;
+  }
+  15% {
+    transform: translate(-50%, -22px) scale(1.5);
+    opacity: 1;
+  }
+  30% {
+    transform: translate(-50%, -12px) scale(0.95);
+    opacity: 1;
+  }
+  42% {
+    transform: translate(-50%, -14px) scale(1.05);
+  }
+  82% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -34px) scale(1);
+    opacity: 0;
+  }
+}
+@keyframes bfx-slash {
+  0% {
+    opacity: 1;
+    transform: rotate(var(--rot)) scaleX(0);
+  }
+  60% {
+    opacity: 1;
+    transform: rotate(var(--rot)) scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--rot)) scaleX(1.05);
+  }
+}
+@keyframes bfx-dmg {
+  0% {
+    transform: translate(-50%, 10px) scale(0.4);
+    opacity: 0;
+  }
+  18% {
+    transform: translate(-50%, -14px) scale(1.25);
+    opacity: 1;
+  }
+  35% {
+    transform: translate(-50%, -8px) scale(1);
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -30px);
+    opacity: 0;
+  }
+}
+@keyframes bfx-burst {
+  0% {
+    transform: scale(0.2);
+    opacity: 1;
+  }
+  60% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.3);
+    opacity: 0;
+  }
+}
+@keyframes bfx-fly {
+  0% {
+    transform: translate(0, 240px) scale(0.7);
+    opacity: 1;
+  }
+  95% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(0, 0) scale(1.4);
+    opacity: 0;
+  }
+}
+@keyframes bfx-particle {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx), var(--dy)) scale(0.3);
+    opacity: 0;
+  }
+}
+@keyframes bfx-heal {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-60px);
+    opacity: 0;
+  }
+}
+@keyframes bfx-ring {
+  from {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  to {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+}
+/* 動きを減らす設定で、読ませるものに使う（出て、しばらく残って、消える） */
+@keyframes bfx-hold {
+  0%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bfx-shake,
+  .bfx-shake-late,
+  .bfx-shake-big,
+  .bfx-sp-rays,
+  .bfx-sp-lines,
+  .bfx-sp-shine,
+  .bfx-sp-stripe,
+  .bfx-sp-impact,
+  .bfx-sp-wave,
+  .bfx-iris,
+  .bfx-slash,
+  .bfx-fireball,
+  .bfx-particle,
+  .bfx-heal,
+  .bfx-ring,
+  .bfx-fizzle,
+  .bfx-burst {
+    animation: none;
+    display: none;
+  }
+  .bfx-warn b {
+    animation: none;
+  }
+  .bfx-flash,
+  .bfx-sp-dim,
+  .bfx-red,
+  .bfx-dim,
+  .bfx-dark {
+    animation: none;
+    opacity: 0;
+  }
+  /* 読ませるもの：長さを縮めず、動かさずに出して消す */
+  .bfx-banner,
+  .bfx-sp-band,
+  .bfx-sp-text,
+  .bfx-warn,
+  .bfx-dmg {
+    animation: bfx-hold 1.2s forwards;
+  }
+  .bfx-dmg {
+    transform: translate(-50%, -14px);
+  }
+  .bfx-sp-band,
+  .bfx-sp-text {
+    transform: skewY(-8deg);
+  }
+  .bfx-sp-text span {
+    animation: none;
+    opacity: 1;
+  }
+}

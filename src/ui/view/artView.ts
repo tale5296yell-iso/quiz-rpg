@@ -6,6 +6,9 @@ import type { Area, ArtCatalog, ArtSet, Monster, MonsterArt } from '../../data/s
 
 export type ArtUrls = Readonly<Record<string, string>>
 
+/** 敵の構え（M9 の D5）：待機・登場・被弾・攻撃（前に出る）・倒れる */
+export type MonsterPose = 'idle' | 'appear' | 'hit' | 'lunge' | 'down'
+
 export type ArmView = {
   readonly side: 'l' | 'r'
   readonly pivot: readonly [number, number]
@@ -26,7 +29,9 @@ export type MonsterArtView =
       readonly full: string | null
       readonly arms: readonly ArmView[]
       readonly blink: { readonly url: string; readonly eyes: NonNullable<ArtSet['eyes']> } | null
-      /** この絵で読む URL の全部 */
+      /** やられた顔（ボス。なければ・読めなければ null。M9 の D5） */
+      readonly defeated: string | null
+      /** この絵で読む URL の全部（やられた顔を含む） */
       readonly urls: readonly string[]
     }
 
@@ -50,10 +55,11 @@ export function monsterArtView(
   const base = url(files.base)
   const full = set.arms !== undefined ? url(files.full) : null
   const blink = url(files.blink)
+  const defeated = url(files.defeated)
   if (base === null) return emoji
   if (set.arms !== undefined && full === null) return emoji
   if (set.eyes !== undefined && blink === null) return emoji
-  const all = [base, full, blink].filter((u): u is string => u !== null)
+  const all = [base, full, blink, defeated].filter((u): u is string => u !== null)
   return {
     kind: 'image',
     aspect: set.aspect,
@@ -62,6 +68,7 @@ export function monsterArtView(
     full,
     arms: set.arms ?? [],
     blink: blink !== null && set.eyes !== undefined ? { url: blink, eyes: set.eyes } : null,
+    defeated,
     urls: [...new Set(all)],
   }
 }
@@ -103,4 +110,20 @@ export function areaArtUrls(
 /** 背景の URL（なければ null） */
 export function backdropUrl(name: string | undefined, urls: ArtUrls): string | null {
   return name === undefined ? null : (urls[backdropFile(name)] ?? null)
+}
+
+/** 戦闘の背景を見せる位置の既定（art.json に focusY がないとき。真ん中より少し上） */
+export const DEFAULT_BATTLE_FOCUS_Y = 0.4
+
+/**
+ * 戦闘の背景（M9 の D2）：ボス戦は boss（なければ battle）、ザコ戦は battle。見せる位置は art.json の focusY
+ */
+export function battleBackdrop(
+  area: Area | undefined,
+  isBoss: boolean,
+  catalog: ArtCatalog,
+): { readonly name: string | undefined; readonly focusY: number } {
+  const name = isBoss ? (area?.art?.boss ?? area?.art?.battle) : area?.art?.battle
+  const found = name === undefined ? undefined : catalog.backdrops[name]
+  return { name, focusY: found?.kind === 'battle' ? found.focusY : DEFAULT_BATTLE_FOCUS_Y }
 }

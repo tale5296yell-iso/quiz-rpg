@@ -1,12 +1,12 @@
-// モンスターの絵（M8 の D6）。待機の動き（呼吸・まばたき・腕の上げ下げ）つき。
-// 判断は artView.ts の純粋関数。ここは表示に徹する。絵がない・読めないときは絵文字に戻る。
+// モンスターの絵（M8 の D6、M9 の D5）。待機の動き（呼吸・まばたき・腕の上げ下げ）と、構え（登場・被弾・攻撃・倒れる）、
+// ボスのやられた顔。判断は artView.ts の純粋関数。ここは表示に徹する。絵がない・読めないときは絵文字に戻る。
 // 箱の幅と高さは呼び出し側（className）が決める。絵は箱の両方に収め、下の中央にそろえる。
 
 import { type CSSProperties, useState } from 'react'
 import { ART_URLS } from '../../data/load.ts'
 import type { ArtCatalog, MonsterArt as MonsterArtData } from '../../data/schema.ts'
 import { failedArtUrls, markArtFailed } from '../art/preload.ts'
-import { type ArmView, monsterArtView } from '../view/artView.ts'
+import { type ArmView, type MonsterPose, monsterArtView } from '../view/artView.ts'
 import '../art/monsterArt.css'
 
 type Props = {
@@ -14,8 +14,12 @@ type Props = {
   readonly catalog: ArtCatalog
   /** 読み上げの名前（ふりがなを外したもの） */
   readonly label: string
-  /** 動きを止める（倒れた見た目など。M9 で被弾・倒れるにも使う） */
+  /** 動きを止める（倒れた見た目・被弾のとき） */
   readonly still?: boolean
+  /** 構え（M9 の D5）。cue ごとに key を変えて描き直すと、動きが始めからになる */
+  readonly pose?: MonsterPose
+  /** 顔（ボスのやられた顔。その絵がなければ normal と同じ） */
+  readonly face?: 'normal' | 'defeated'
   /** 箱の大きさ（幅と高さを必ず決める） */
   readonly className?: string
   /** 絵文字に戻ったときの字の大きさ */
@@ -38,6 +42,8 @@ export function MonsterArt({
   catalog,
   label,
   still = false,
+  pose = 'idle',
+  face = 'normal',
   className = '',
   emojiClassName = 'text-5xl',
   showGuides = false,
@@ -48,22 +54,38 @@ export function MonsterArt({
     markArtFailed(url)
     setBroken((now) => (now.includes(url) ? now : [...now, url]))
   }
+  const poseAttr = pose === 'idle' ? undefined : pose
 
   if (view.kind === 'emoji') {
     return (
-      <span className={`monster-art ${className}`} role="img" aria-label={label}>
-        <span className={`monster-emoji ${still ? '' : 'fx-idle'} ${emojiClassName}`}>
-          {view.emoji}
+      <span
+        className={`monster-art ${className}`}
+        role="img"
+        aria-label={label}
+        data-pose={poseAttr}
+      >
+        <span className="monster-art-frame monster-art-frame-emoji">
+          <span className={`monster-emoji ${still ? '' : 'fx-idle'} ${emojiClassName}`}>
+            {view.emoji}
+          </span>
         </span>
       </span>
     )
   }
 
   const vars = { '--art-aspect': view.aspect, '--art-scale': view.scale } as CSSProperties
+  // やられた顔は1枚で出す（腕・まばたきは重ねず、動きも止める）
+  const defeatedFace = face === 'defeated' ? view.defeated : null
+  const flashMask = defeatedFace ?? view.full ?? view.base
+  const flashStyle = {
+    WebkitMaskImage: `url(${flashMask})`,
+    maskImage: `url(${flashMask})`,
+  } as CSSProperties
   return (
     <span
       className={`monster-art ${className}`}
-      data-still={still ? '' : undefined}
+      data-still={still || defeatedFace !== null ? '' : undefined}
+      data-pose={poseAttr}
       role="img"
       aria-label={label}
       style={vars}
@@ -72,8 +94,12 @@ export function MonsterArt({
         {/* 影は動かない層（M8 の D6） */}
         <span className="monster-art-shadow" />
         <span className="monster-art-pic">
-          <img src={view.base} alt="" draggable={false} onError={onError(view.base)} />
-          {view.full !== null
+          {defeatedFace !== null ? (
+            <img src={defeatedFace} alt="" draggable={false} onError={onError(defeatedFace)} />
+          ) : (
+            <img src={view.base} alt="" draggable={false} onError={onError(view.base)} />
+          )}
+          {defeatedFace === null && view.full !== null
             ? view.arms.map((arm) => (
                 <img
                   key={arm.side}
@@ -86,7 +112,7 @@ export function MonsterArt({
                 />
               ))
             : null}
-          {view.blink !== null ? (
+          {defeatedFace === null && view.blink !== null ? (
             <img
               className="monster-art-blink"
               src={view.blink.url}
@@ -104,6 +130,8 @@ export function MonsterArt({
             />
           ) : null}
         </span>
+        {/* 白く光る層（被弾・倒れる。opacity だけを動かす） */}
+        <span className="monster-art-flash" style={flashStyle} />
         {showGuides ? <Guides view={view} /> : null}
       </span>
     </span>

@@ -344,7 +344,14 @@ describe('説明の記録（D24・D26）', () => {
   })
 
   it('新しい呪文の案内（みやぶる・ふたつけし）は1回だけで、出た場面で操作すると記録する', () => {
-    let s = startWith(level3)
+    // ★の意味（T4。M9 の D9）は先に見たことにする（案内は1度に1つで、T4 が先に出るため）
+    let s = startWith((save) => {
+      const up = level3(save)
+      return {
+        ...up,
+        tutorial: { ...up.tutorial, seenTips: [...up.tutorial.seenTips, 'ui:starMeaning'] },
+      }
+    })
     s = game(s, [{ type: 'chooseGenre', genre: battle(s).genreOptions[0]?.genre ?? 'ikimono' }])
     expect(saveOf(s).tutorial.seenTips).toContain('ui:spellHint:miyaburu')
     s = answerBy(s, true)

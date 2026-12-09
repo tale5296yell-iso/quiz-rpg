@@ -28,21 +28,42 @@ v0.3（[plan-v0.3.md](../plan-v0.3.md)）で いそが Gemini で作る絵の指
 - **見た目の強さをそろえる**：表の上（ステージの手前）ほど小さく弱そう、下（奥）ほど大きく強そう。ボスがいちばん強そう。並べてみて順番がおかしければ知らせてほしい（ステージの割り当てを入れ替える）
 - 背景：文字・象形文字・看板が入っていない
 
+## 1.5 モンスターの強さの決まり（全エリア共通。いそが決めた、2026-12-09）
+
+**エリアが進むほど、ザコもボスも強そうな見た目にしていく。** これからのエリア（4〜16）でモンスターを作るときも、この決まりに従う。
+
+- **エリアの間**：後のエリアのザコは、前のエリアのザコより強そうに。ボスも、前のエリアのボスより大きく強そうに。ただし、となりのエリアどうしで大きな差は付けない（少しずつ上げる）。どのエリアでも、こわすぎず、子どもが「かわいい」か「かっこいい」と感じる範囲に収める
+- **エリアの中**：ステージの手前に出るザコほど小さく弱そうに、奥に出るザコほど大きく強そうに（各エリアの表の「弱そうな順」）
+- **指示文に書くこと**：モンスターの文には必ず「Strength level: …」の1文を入れ、何番目のエリアのモンスターで、前のエリアよりどれくらい強そうかを書く。ボスの文には、前のエリアのボスより強そうに、と書く
+- **見た目の段階の目安**（plan-v0.3 4章の「見た目の傾向」）：
+
+| エリア | 見た目の段階 | 指示文での強さの書き方（例） |
+|---|---|---|
+| 1 はじまりの森 | とてもかわいい | 小さく、やわらかく、弱そう |
+| 2 海辺の洞窟 | かわいい | 森より少し大胆で、がっしり |
+| 3 砂漠の遺跡 | かわいい〜中間 | 少し冒険的で、たくましい（とがった部分、自信のある顔） |
+| 4 果物の島 | かわいい〜中間 | 3と同じくらい |
+| 5〜8 | 中間 | かわいさを残しつつ、かっこよさが半分 |
+| 9〜12 | 中間〜かっこいい | かっこよさが勝つ。よろい・角・鋭い目つきなど |
+| 13〜16 | かっこいい | 力強く、迫力がある（ただし、こわすぎない） |
+
+- **向きとポーズ**：見本として添付するキノコン（ボスはクマゴン）の向き・ポーズをまねさせない。指示文には「添付の見本とちがう向き・ポーズで」と必ず書く（いその工夫。入れないと、同じ向きのモンスターばかりになった）
+
 ---
 
 ## 2. 作る絵の一覧
 
 | まとまり | 中身 | 枚数 | 使うマイルストーン |
 |---|---|---|---|
-| 地図 | 16エリアの広い地図（4K の1枚絵） | 1 | M14 |
-| エリア2 | ザコ9種 × 2枚（ふつう・目を閉じた絵） | 18 | M16 |
+| 地図 | 16エリアの広い地図（4枚。済み） | 4 | M14 |
+| エリア2 | ザコ9種（3体ずつ1枚 × 3）× 2枚（ふつう・目を閉じた絵） | 6 | M16 |
 | | ボス × 4枚（ふつう・目を閉じた・腕のない・やられた顔） | 4 | M16 |
 | | 背景：戦闘・すみか・フィールド4・エリアの窓 | 7 | M16 |
-| エリア3 | エリア2と同じ形 | 29 | M17 |
-| 合計 | | **59** | 1枚5分で約5時間 |
+| エリア3 | エリア2と同じ形 | 17 | M17 |
+| 合計（地図は4枚） | | **38** | 1枚5分で約3時間 |
 
 - 見本として添付する絵は、森の絵（`content/art/raw/` にある）：モンスターは キノコン、ボスは クマゴン、戦闘の背景は `bg-battle-forest.jpg`、フィールドは `field-forest-1.jpg`、エリアの窓は `title.png`、地図は今の `map-world.png`
-- 保存する名前の決まり：ザコは `<名前のローマ字>`、背景は `bg-battle-<エリア>`・`bg-battle-<エリア>-lair`・`field-<エリア>-1〜4`・`sheet-<エリア>`。エリアは `cave`（洞窟）と `ruins`（遺跡）
+- 保存する名前の決まり：ザコは `zako-<エリア>-<1〜3>`（3体ずつ。目を閉じた絵は `-blink`）、ボスは `<名前のローマ字>`、背景は `bg-battle-<エリア>`・`bg-battle-<エリア>-lair`・`field-<エリア>-1〜4`・`sheet-<エリア>`。エリアは `cave`（洞窟）と `ruins`（遺跡）
 
 
 ## 3. エリア2：海辺の洞窟
@@ -78,231 +99,100 @@ v0.3（[plan-v0.3.md](../plan-v0.3.md)）で いそが Gemini で作る絵の指
 - 腕の動き：クマゴンと同じく、腕（ここでは前の2本の足）を切り抜いて肩を軸に回す。そのため「腕のない絵」も作る
 
 
-### 3.3 1枚ずつの手順（エリア2）
+### 3.3 手順（エリア2）
 
-### 1. ヒトデン（`hitoden`）
+ザコは**3体を横に並べた1枚**で作り、その絵の**目だけをまとめて閉じる**（いそと決めた、2026-12-09。やり取りが 18回 → 6回）。横長 16:9 に3体なら、1体が高さ約780px で描け、今の大きさ（長い辺 720px）を保てる。4体以上は1体が小さくなるので入れない。目を閉じた絵は「ふつう」と並べて描かせると位置がずれるので、同じ絵の編集で作る。切り分けは Claude が `pnpm art` で行う（M16 で、1枚の絵から3組を切り出せるようにする）。1枚の3体は「弱そうな順」の表の3つずつ（強さが近いものどうし）。ボスと背景は1枚ずつ（下の手順）。
 
-**1-1 ふつうの絵**
+### 1〜3. ヒトデン・ヤドリン・フグット（`hitoden` `yadorin` `fugutto`）
+
+**1-1 3体のふつうの絵**（左から ヒトデン・ヤドリン・フグット）
 
 - Gemini：新しいチャット
 - 添付：キノコン（`content/art/raw/kinokon.jpg`）
-- 保存する名前：`content/art/raw/hitoden.png`
+- 保存する名前：`content/art/raw/zako-cave-1.jpg`
 
 ```
-Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
+Use exactly the same art style as the attached image (outline, shading, colors, level of detail). Use the attached image only as a style reference: do not copy its character's pose or body direction.
 Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
-A single cute starfish monster for a kids' RPG: a small, soft five-pointed body in warm coral orange with cream polka dots, standing on two of its points like little legs and waving with another, big shiny eyes and a sleepy, easygoing smile, a tiny bit of wet sand on its feet. Do not use any blue, cyan or purple colors on the character. Full body, facing the viewer with a slight three-quarter turn, centered, with plenty of empty space around it. Square 1:1 image.
-Background: one flat, solid, pure blue color (#0050FF) only. No gradient, no floor, no cast shadow, no other objects.
+A character sheet of three different cute monsters for a kids' RPG, side by side in one wide horizontal 16:9 image. Divide the image into three equal columns and put exactly one monster in the center of each column. Each monster is full body, about 75% of the image height, drawn at the same scale and with the same amount of detail as a single character illustration. Give each monster its own pose, body direction and silhouette, different from the attached character and from each other (for example one turned to the left, one facing the front, one turned to the right, with different actions). The monsters must not touch or overlap, and no part of a monster (wings, claws, tails) may cross into the next column; leave a wide gap of empty background (at least 8% of the image width) between them and around the edges.
+Left: a starfish monster: a small, soft five-pointed body in warm coral orange with cream polka dots, standing on two of its points like little legs and waving with another, big shiny eyes and a sleepy, easygoing smile, a tiny bit of wet sand on its feet.
+Center: a hermit crab monster: a small red-orange crab peeking out of a spiral seashell in pale pink and cream that is a little too big for it, one small claw and one bigger claw raised shyly, big shiny eyes on short stalks and a nervous little smile.
+Right: a pufferfish monster: a perfectly round, puffed-up body in pale lemon yellow with a cream belly and soft rounded spikes, tiny fins flapping, puffed cheeks, big shiny eyes and a pouty, proud face, floating in the air as if it were in water.
+Strength level: these monsters live in the second area of the adventure, so they look a little bolder and sturdier than the small monsters of the first (forest) area, while still cute and friendly.
+Do not use any blue, cyan or purple colors on the monsters.
+Background: one flat, solid, pure blue color (#0050FF) only, everywhere around and between the monsters. No gradient, no floor, no cast shadow, no dividing lines, no other objects.
 ```
 
-**1-2 目を閉じた絵**
+**1-2 3体の目を閉じた絵**
 
 - Gemini：1-1 と**同じチャットの続き**
-- 添付：1-1 でできた絵（`hitoden.png`）
-- 保存する名前：`content/art/raw/hitoden-blink.png`
+- 添付：1-1 でできた絵
+- 保存する名前：`content/art/raw/zako-cave-1-blink.jpg`
 
 ```
-Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors and the same flat blue background. Change only the eyes: make them gently closed, like happy curved lines. Do not move, redraw or add anything else.
+Edit the attached image. Keep everything exactly the same: the same three characters, poses, sizes, positions, colors and the same flat blue background. Change only the eyes of all three characters: make them gently closed, like happy curved lines. Do not move, redraw or add anything else.
 ```
 
-### 2. ヤドリン（`yadorin`）
+- **済み（2026-12-09）**：試しで作った。3体とも 650〜780px の高さで描け、目を閉じた絵も目のまわりだけが変わっていた（ずれなし）
 
-**2-1 ふつうの絵**
+### 4〜6. カサクラゲ・プカプカ・アメフラ（`kasakurage` `pukapuka` `amefura`）
+
+**2-1 3体のふつうの絵**（左から カサクラゲ・プカプカ・アメフラ）
 
 - Gemini：新しいチャット
 - 添付：キノコン（`content/art/raw/kinokon.jpg`）
-- 保存する名前：`content/art/raw/yadorin.png`
+- 保存する名前：`content/art/raw/zako-cave-2.jpg`
 
 ```
-Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
+Use exactly the same art style as the attached image (outline, shading, colors, level of detail). Use the attached image only as a style reference: do not copy its character's pose or body direction.
 Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
-A single cute hermit crab monster for a kids' RPG: a small red-orange crab peeking out of a spiral seashell in pale pink and cream that is a little too big for it, one small claw and one bigger claw raised shyly, big shiny eyes on short stalks and a nervous little smile. Do not use any blue, cyan or purple colors on the character. Full body, facing the viewer with a slight three-quarter turn, centered, with plenty of empty space around it. Square 1:1 image.
-Background: one flat, solid, pure blue color (#0050FF) only. No gradient, no floor, no cast shadow, no other objects.
+A character sheet of three different cute monsters for a kids' RPG, side by side in one wide horizontal 16:9 image. Divide the image into three equal columns and put exactly one monster in the center of each column. Each monster is full body, about 75% of the image height, drawn at the same scale and with the same amount of detail as a single character illustration. Give each monster its own pose, body direction and silhouette, different from the attached character and from each other (for example one turned to the left, one facing the front, one turned to the right, with different actions). The monsters must not touch or overlap, and no part of a monster (wings, claws, tails) may cross into the next column; leave a wide gap of empty background (at least 8% of the image width) between them and around the edges.
+Left: a jellyfish monster: a round, soft, fully opaque (not see-through) peach-pink umbrella-shaped bell with a little curled handle on top like a tiny umbrella, short wavy cream-colored tentacles below, big shiny eyes and a gentle smile, floating in the air.
+Center: a sea otter monster: a chubby, fluffy chestnut-brown otter with a cream face, floating on its back with its belly up, holding a small round shell on its tummy with both paws, a kelp-green ribbon tied on its head, big shiny eyes and a cheerful, relaxed smile.
+Right: a sea slug monster: a soft, rounded body in warm reddish brown with pale yellow spots and two little ear-like feelers, a tiny fluffy white raincloud floating above its head dripping a few white raindrops, big shiny eyes and a dreamy smile.
+Strength level: these monsters live in the second area of the adventure, so they look a little bolder and sturdier than the small monsters of the first (forest) area, while still cute and friendly.
+Do not use any blue, cyan or purple colors on the monsters.
+Background: one flat, solid, pure blue color (#0050FF) only, everywhere around and between the monsters. No gradient, no floor, no cast shadow, no dividing lines, no other objects.
 ```
 
-**2-2 目を閉じた絵**
+**2-2 3体の目を閉じた絵**
 
 - Gemini：2-1 と**同じチャットの続き**
-- 添付：2-1 でできた絵（`yadorin.png`）
-- 保存する名前：`content/art/raw/yadorin-blink.png`
+- 添付：2-1 でできた絵
+- 保存する名前：`content/art/raw/zako-cave-2-blink.jpg`
 
 ```
-Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors and the same flat blue background. Change only the eyes: make them gently closed, like happy curved lines. Do not move, redraw or add anything else.
+Edit the attached image. Keep everything exactly the same: the same three characters, poses, sizes, positions, colors and the same flat blue background. Change only the eyes of all three characters: make them gently closed, like happy curved lines. Do not move, redraw or add anything else.
 ```
 
-### 3. フグット（`fugutto`）
+### 7〜9. ハサミン・ヨルパタ・チョウチン（`hasamin` `yorupata` `chouchin`）
 
-**3-1 ふつうの絵**
+**3-1 3体のふつうの絵**（左から ハサミン・ヨルパタ・チョウチン）
 
 - Gemini：新しいチャット
 - 添付：キノコン（`content/art/raw/kinokon.jpg`）
-- 保存する名前：`content/art/raw/fugutto.png`
+- 保存する名前：`content/art/raw/zako-cave-3.jpg`
 
 ```
-Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
+Use exactly the same art style as the attached image (outline, shading, colors, level of detail). Use the attached image only as a style reference: do not copy its character's pose or body direction.
 Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
-A single cute pufferfish monster for a kids' RPG: a perfectly round, puffed-up body in pale lemon yellow with a cream belly and soft rounded spikes, tiny fins flapping, puffed cheeks, big shiny eyes and a pouty, proud face, floating in the air as if it were in water. Do not use any blue, cyan or purple colors on the character. Full body, facing the viewer with a slight three-quarter turn, centered, with plenty of empty space around it. Square 1:1 image.
-Background: one flat, solid, pure blue color (#0050FF) only. No gradient, no floor, no cast shadow, no other objects.
+A character sheet of three different cute monsters for a kids' RPG, side by side in one wide horizontal 16:9 image. Divide the image into three equal columns and put exactly one monster in the center of each column. Each monster is full body, about 75% of the image height, drawn at the same scale and with the same amount of detail as a single character illustration. Give each monster its own pose, body direction and silhouette, different from the attached character and from each other (for example one turned to the left, one facing the front, one turned to the right, with different actions). The monsters must not touch or overlap, and no part of a monster (wings, claws, tails) may cross into the next column; leave a wide gap of empty background (at least 8% of the image width) between them and around the edges.
+Left: a crab monster: a sturdy, rounded bright red crab shell with a pale cream belly, two big chunky claws raised proudly, small pointy legs, big shiny eyes on short stalks and a confident grin. It looks strong for a small monster.
+Center: a cave bat monster: a round, fluffy cocoa-brown body, large warm orange-tan wing membranes spread wide, big pointed ears, two tiny fangs, big shiny golden eyes and a mischievous grin, hanging in the air flapping.
+Right: an anglerfish monster: a round, chunky body in dark reddish brown with a cream belly, a wide grinning mouth with small rounded teeth, a long curved stalk on its forehead ending in a glowing warm yellow light bulb, small fins, big shiny eyes. It looks a bit tough and daring, but still cute. Floating in the air as if it were in water.
+Strength level: these monsters live in the second area of the adventure, so they look a little bolder and sturdier than the small monsters of the first (forest) area, while still cute and friendly. The monsters on this sheet appear in the deeper stages, so they look a little stronger than the earlier monsters of this area, but still friendly for kids.
+Do not use any blue, cyan or purple colors on the monsters.
+Background: one flat, solid, pure blue color (#0050FF) only, everywhere around and between the monsters. No gradient, no floor, no cast shadow, no dividing lines, no other objects.
 ```
 
-**3-2 目を閉じた絵**
+**3-2 3体の目を閉じた絵**
 
 - Gemini：3-1 と**同じチャットの続き**
-- 添付：3-1 でできた絵（`fugutto.png`）
-- 保存する名前：`content/art/raw/fugutto-blink.png`
+- 添付：3-1 でできた絵
+- 保存する名前：`content/art/raw/zako-cave-3-blink.jpg`
 
 ```
-Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors and the same flat blue background. Change only the eyes: make them gently closed, like happy curved lines. Do not move, redraw or add anything else.
-```
-
-### 4. カサクラゲ（`kasakurage`）
-
-**4-1 ふつうの絵**
-
-- Gemini：新しいチャット
-- 添付：キノコン（`content/art/raw/kinokon.jpg`）
-- 保存する名前：`content/art/raw/kasakurage.png`
-
-```
-Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
-Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
-A single cute jellyfish monster for a kids' RPG: a round, soft, semi-opaque peach-pink umbrella-shaped bell with a little curled handle on top like a tiny umbrella, short wavy cream-colored tentacles below, big shiny eyes and a gentle smile, floating in the air. Do not use any blue, cyan or purple colors on the character. Full body, facing the viewer with a slight three-quarter turn, centered, with plenty of empty space around it. Square 1:1 image.
-Background: one flat, solid, pure blue color (#0050FF) only. No gradient, no floor, no cast shadow, no other objects.
-```
-
-**4-2 目を閉じた絵**
-
-- Gemini：4-1 と**同じチャットの続き**
-- 添付：4-1 でできた絵（`kasakurage.png`）
-- 保存する名前：`content/art/raw/kasakurage-blink.png`
-
-```
-Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors and the same flat blue background. Change only the eyes: make them gently closed, like happy curved lines. Do not move, redraw or add anything else.
-```
-
-### 5. プカプカ（`pukapuka`）
-
-**5-1 ふつうの絵**
-
-- Gemini：新しいチャット
-- 添付：キノコン（`content/art/raw/kinokon.jpg`）
-- 保存する名前：`content/art/raw/pukapuka.png`
-
-```
-Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
-Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
-A single cute sea otter monster for a kids' RPG: a chubby, fluffy chestnut-brown otter with a cream face, floating on its back with its belly up, holding a small round shell on its tummy with both paws, a kelp-green ribbon tied on its head, big shiny eyes and a cheerful, relaxed smile. Do not use any blue, cyan or purple colors on the character. Full body, facing the viewer with a slight three-quarter turn, centered, with plenty of empty space around it. Square 1:1 image.
-Background: one flat, solid, pure blue color (#0050FF) only. No gradient, no floor, no cast shadow, no other objects.
-```
-
-**5-2 目を閉じた絵**
-
-- Gemini：5-1 と**同じチャットの続き**
-- 添付：5-1 でできた絵（`pukapuka.png`）
-- 保存する名前：`content/art/raw/pukapuka-blink.png`
-
-```
-Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors and the same flat blue background. Change only the eyes: make them gently closed, like happy curved lines. Do not move, redraw or add anything else.
-```
-
-### 6. アメフラ（`amefura`）
-
-**6-1 ふつうの絵**
-
-- Gemini：新しいチャット
-- 添付：キノコン（`content/art/raw/kinokon.jpg`）
-- 保存する名前：`content/art/raw/amefura.png`
-
-```
-Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
-Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
-A single cute sea slug monster for a kids' RPG: a soft, rounded body in warm reddish brown with pale yellow spots and two little ear-like feelers, a tiny fluffy white raincloud floating above its head dripping a few white raindrops, big shiny eyes and a dreamy smile. Do not use any blue, cyan or purple colors on the character. Full body, facing the viewer with a slight three-quarter turn, centered, with plenty of empty space around it. Square 1:1 image.
-Background: one flat, solid, pure blue color (#0050FF) only. No gradient, no floor, no cast shadow, no other objects.
-```
-
-**6-2 目を閉じた絵**
-
-- Gemini：6-1 と**同じチャットの続き**
-- 添付：6-1 でできた絵（`amefura.png`）
-- 保存する名前：`content/art/raw/amefura-blink.png`
-
-```
-Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors and the same flat blue background. Change only the eyes: make them gently closed, like happy curved lines. Do not move, redraw or add anything else.
-```
-
-### 7. ハサミン（`hasamin`）
-
-**7-1 ふつうの絵**
-
-- Gemini：新しいチャット
-- 添付：キノコン（`content/art/raw/kinokon.jpg`）
-- 保存する名前：`content/art/raw/hasamin.png`
-
-```
-Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
-Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
-A single cute crab monster for a kids' RPG: a sturdy, rounded bright red crab shell with a pale cream belly, two big chunky claws raised proudly, small pointy legs, big shiny eyes on short stalks and a confident grin. It looks strong for a small monster. It looks a little cooler and sturdier than the small monsters, but still friendly for kids. Do not use any blue, cyan or purple colors on the character. Full body, facing the viewer with a slight three-quarter turn, centered, with plenty of empty space around it. Square 1:1 image.
-Background: one flat, solid, pure blue color (#0050FF) only. No gradient, no floor, no cast shadow, no other objects.
-```
-
-**7-2 目を閉じた絵**
-
-- Gemini：7-1 と**同じチャットの続き**
-- 添付：7-1 でできた絵（`hasamin.png`）
-- 保存する名前：`content/art/raw/hasamin-blink.png`
-
-```
-Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors and the same flat blue background. Change only the eyes: make them gently closed, like happy curved lines. Do not move, redraw or add anything else.
-```
-
-### 8. ヨルパタ（`yorupata`）
-
-**8-1 ふつうの絵**
-
-- Gemini：新しいチャット
-- 添付：キノコン（`content/art/raw/kinokon.jpg`）
-- 保存する名前：`content/art/raw/yorupata.png`
-
-```
-Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
-Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
-A single cute cave bat monster for a kids' RPG: a round, fluffy cocoa-brown body, large warm orange-tan wing membranes spread wide, big pointed ears, two tiny fangs, big shiny golden eyes and a mischievous grin, hanging in the air flapping. It looks a little cooler and sturdier than the small monsters, but still friendly for kids. Do not use any blue, cyan or purple colors on the character. Full body, facing the viewer with a slight three-quarter turn, centered, with plenty of empty space around it. Square 1:1 image.
-Background: one flat, solid, pure blue color (#0050FF) only. No gradient, no floor, no cast shadow, no other objects.
-```
-
-**8-2 目を閉じた絵**
-
-- Gemini：8-1 と**同じチャットの続き**
-- 添付：8-1 でできた絵（`yorupata.png`）
-- 保存する名前：`content/art/raw/yorupata-blink.png`
-
-```
-Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors and the same flat blue background. Change only the eyes: make them gently closed, like happy curved lines. Do not move, redraw or add anything else.
-```
-
-### 9. チョウチン（`chouchin`）
-
-**9-1 ふつうの絵**
-
-- Gemini：新しいチャット
-- 添付：キノコン（`content/art/raw/kinokon.jpg`）
-- 保存する名前：`content/art/raw/chouchin.png`
-
-```
-Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
-Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
-A single cute anglerfish monster for a kids' RPG: a round, chunky body in dark reddish brown with a cream belly, a wide grinning mouth with small rounded teeth, a long curved stalk on its forehead ending in a glowing warm yellow light bulb, small fins, big shiny eyes. It looks a bit tough and daring, but still cute. Floating in the air as if it were in water. It looks a little cooler and sturdier than the small monsters, but still friendly for kids. Do not use any blue, cyan or purple colors on the character. Full body, facing the viewer with a slight three-quarter turn, centered, with plenty of empty space around it. Square 1:1 image.
-Background: one flat, solid, pure blue color (#0050FF) only. No gradient, no floor, no cast shadow, no other objects.
-```
-
-**9-2 目を閉じた絵**
-
-- Gemini：9-1 と**同じチャットの続き**
-- 添付：9-1 でできた絵（`chouchin.png`）
-- 保存する名前：`content/art/raw/chouchin-blink.png`
-
-```
-Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors and the same flat blue background. Change only the eyes: make them gently closed, like happy curved lines. Do not move, redraw or add anything else.
+Edit the attached image. Keep everything exactly the same: the same three characters, poses, sizes, positions, colors and the same flat blue background. Change only the eyes of all three characters: make them gently closed, like happy curved lines. Do not move, redraw or add anything else.
 ```
 
 ### 10. オオダコン（ボス。`oodakon`）
@@ -318,7 +208,7 @@ Edit the attached image. Keep everything exactly the same: the same character, p
 ```
 Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
 Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
-The boss monster of the seaside cave: a big, sturdy octopus who guards the cave. Cool and a little imposing, but still friendly for kids (not scary). A big round head in warm coral red with paler cream spots, a small old sea-captain hat in dark brown with a gold shell badge, a short striped scarf (cream and red), glowing amber eyes and a bold grin. It stands on its back tentacles, and its two front tentacles are raised up and to the sides like strong arms, clearly away from the body. Do not use any blue, cyan or purple colors on the character. Full body, facing the viewer with a slight three-quarter turn, centered, with plenty of empty space around it. Square 1:1 image.
+The boss monster of the seaside cave: a big, sturdy octopus who guards the cave. Cool and a little imposing, but still friendly for kids (not scary). A big round head in warm coral red with paler cream spots, a small old sea-captain hat in dark brown with a gold shell badge, a short striped scarf (cream and red), glowing amber eyes and a bold grin. It stands on its back tentacles, and its two front tentacles are raised up and to the sides like strong arms, clearly away from the body. Strength level: this is the guardian of the second area, so it looks bigger, bolder and stronger than the first area's guardian bear (the attached image), while still friendly for kids. Do not use any blue, cyan or purple colors on the character. Full body, in its own pose and body direction, different from the attached character (do not copy its pose), centered, with plenty of empty space around it. Square 1:1 image.
 Background: one flat, solid, pure blue color (#0050FF) only. No gradient, no floor, no cast shadow, no other objects.
 ```
 
@@ -478,231 +368,98 @@ Background outside the panel: one flat, solid, pure blue color (#0050FF) only. N
 - 弱点はテーマ（れきし・ちり）以外。古い言い伝えの「なぞを かける獅子」へのうなずき（大人なら気づく程度。絵には「？」を描かない）
 
 
-### 4.3 1枚ずつの手順（エリア3）
+### 4.3 手順（エリア3）
 
-### 1. トゲポン（`togepon`）
+ザコは**3体を横に並べた1枚**で作り、その絵の**目だけをまとめて閉じる**（いそと決めた、2026-12-09。やり取りが 18回 → 6回）。横長 16:9 に3体なら、1体が高さ約780px で描け、今の大きさ（長い辺 720px）を保てる。4体以上は1体が小さくなるので入れない。目を閉じた絵は「ふつう」と並べて描かせると位置がずれるので、同じ絵の編集で作る。切り分けは Claude が `pnpm art` で行う（M16 で、1枚の絵から3組を切り出せるようにする）。1枚の3体は「弱そうな順」の表の3つずつ（強さが近いものどうし）。ボスと背景は1枚ずつ（下の手順）。
 
-**1-1 ふつうの絵**
+### 1〜3. トゲポン・スナピョン・コロガシ（`togepon` `sunapyon` `korogashi`）
+
+**1-1 3体のふつうの絵**（左から トゲポン・スナピョン・コロガシ）
 
 - Gemini：新しいチャット
 - 添付：キノコン（`content/art/raw/kinokon.jpg`）
-- 保存する名前：`content/art/raw/togepon.png`
+- 保存する名前：`content/art/raw/zako-ruins-1.jpg`
 
 ```
-Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
+Use exactly the same art style as the attached image (outline, shading, colors, level of detail). Use the attached image only as a style reference: do not copy its character's pose or body direction.
 Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
-A single cute cactus monster for a kids' RPG: a small round green cactus body sitting in a little terracotta pot like a hat-shaped base, short soft spines, a tiny pink flower blooming on its head, stubby arms, big shiny eyes and a friendly, slightly prickly smile. Do not use any blue, cyan or purple colors on the character. Full body, facing the viewer with a slight three-quarter turn, centered, with plenty of empty space around it. Square 1:1 image.
-Background: one flat, solid, pure blue color (#0050FF) only. No gradient, no floor, no cast shadow, no other objects.
+A character sheet of three different cute monsters for a kids' RPG, side by side in one wide horizontal 16:9 image. Divide the image into three equal columns and put exactly one monster in the center of each column. Each monster is full body, about 75% of the image height, drawn at the same scale and with the same amount of detail as a single character illustration. Give each monster its own pose, body direction and silhouette, different from the attached character and from each other (for example one turned to the left, one facing the front, one turned to the right, with different actions). The monsters must not touch or overlap, and no part of a monster (wings, claws, tails) may cross into the next column; leave a wide gap of empty background (at least 8% of the image width) between them and around the edges.
+Left: a cactus monster: a small round green cactus body sitting in a little terracotta pot like a hat-shaped base, short soft spines, a tiny pink flower blooming on its head, stubby arms, big shiny eyes and a friendly, slightly prickly smile.
+Center: a jerboa monster: a tiny round sandy-beige body, very long hind legs in mid-hop, a long thin tail with a fluffy white tip, big round ears, big shiny eyes and an excited smile.
+Right: a scarab beetle monster: a round shiny beetle with a warm golden-green shell, standing on its back legs and pushing a ball of sand bigger than itself, little horn on its head, big shiny eyes and a hardworking, determined face.
+Strength level: these monsters live in the third area of the adventure, so they look a bit more adventurous and tougher than the monsters of the first and second areas (slightly sharper details, a more confident expression), while still cute and friendly.
+Do not use any blue, cyan or purple colors on the monsters.
+Background: one flat, solid, pure blue color (#0050FF) only, everywhere around and between the monsters. No gradient, no floor, no cast shadow, no dividing lines, no other objects.
 ```
 
-**1-2 目を閉じた絵**
+**1-2 3体の目を閉じた絵**
 
 - Gemini：1-1 と**同じチャットの続き**
-- 添付：1-1 でできた絵（`togepon.png`）
-- 保存する名前：`content/art/raw/togepon-blink.png`
+- 添付：1-1 でできた絵
+- 保存する名前：`content/art/raw/zako-ruins-1-blink.jpg`
 
 ```
-Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors and the same flat blue background. Change only the eyes: make them gently closed, like happy curved lines. Do not move, redraw or add anything else.
+Edit the attached image. Keep everything exactly the same: the same three characters, poses, sizes, positions, colors and the same flat blue background. Change only the eyes of all three characters: make them gently closed, like happy curved lines. Do not move, redraw or add anything else.
 ```
 
-### 2. スナピョン（`sunapyon`）
+### 4〜6. ナガミミ・マキマキ・コブコブ（`nagamimi` `makimaki` `kobukobu`）
 
-**2-1 ふつうの絵**
+**2-1 3体のふつうの絵**（左から ナガミミ・マキマキ・コブコブ）
 
 - Gemini：新しいチャット
 - 添付：キノコン（`content/art/raw/kinokon.jpg`）
-- 保存する名前：`content/art/raw/sunapyon.png`
+- 保存する名前：`content/art/raw/zako-ruins-2.jpg`
 
 ```
-Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
+Use exactly the same art style as the attached image (outline, shading, colors, level of detail). Use the attached image only as a style reference: do not copy its character's pose or body direction.
 Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
-A single cute jerboa monster for a kids' RPG: a tiny round sandy-beige body, very long hind legs in mid-hop, a long thin tail with a fluffy white tip, big round ears, big shiny eyes and an excited smile. Do not use any blue, cyan or purple colors on the character. Full body, facing the viewer with a slight three-quarter turn, centered, with plenty of empty space around it. Square 1:1 image.
-Background: one flat, solid, pure blue color (#0050FF) only. No gradient, no floor, no cast shadow, no other objects.
+A character sheet of three different cute monsters for a kids' RPG, side by side in one wide horizontal 16:9 image. Divide the image into three equal columns and put exactly one monster in the center of each column. Each monster is full body, about 75% of the image height, drawn at the same scale and with the same amount of detail as a single character illustration. Give each monster its own pose, body direction and silhouette, different from the attached character and from each other (for example one turned to the left, one facing the front, one turned to the right, with different actions). The monsters must not touch or overlap, and no part of a monster (wings, claws, tails) may cross into the next column; leave a wide gap of empty background (at least 8% of the image width) between them and around the edges.
+Left: a desert fox monster: a small cream-and-sand-colored fox with enormous pointed ears (bigger than its head) with pink insides, a fluffy tail, big shiny dark eyes and a curious face, ears turned as if it is listening carefully.
+Center: a little mummy monster: a small round body wrapped in loose cream-white bandages with one bandage end fluttering, only big shiny eyes peeking out between the wraps, tiny arms stretched forward in a playful 'boo' pose, a small golden ring around its neck. Silly and funny, not scary at all.
+Right: a camel monster: a chubby, fluffy light-tan camel with two round humps, a colorful red and yellow woven saddle cloth with tassels on its back, long eyelashes, big shiny eyes and a calm, slightly smug smile, chewing.
+Strength level: these monsters live in the third area of the adventure, so they look a bit more adventurous and tougher than the monsters of the first and second areas (slightly sharper details, a more confident expression), while still cute and friendly.
+Do not use any blue, cyan or purple colors on the monsters.
+Background: one flat, solid, pure blue color (#0050FF) only, everywhere around and between the monsters. No gradient, no floor, no cast shadow, no dividing lines, no other objects.
 ```
 
-**2-2 目を閉じた絵**
+**2-2 3体の目を閉じた絵**
 
 - Gemini：2-1 と**同じチャットの続き**
-- 添付：2-1 でできた絵（`sunapyon.png`）
-- 保存する名前：`content/art/raw/sunapyon-blink.png`
+- 添付：2-1 でできた絵
+- 保存する名前：`content/art/raw/zako-ruins-2-blink.jpg`
 
 ```
-Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors and the same flat blue background. Change only the eyes: make them gently closed, like happy curved lines. Do not move, redraw or add anything else.
+Edit the attached image. Keep everything exactly the same: the same three characters, poses, sizes, positions, colors and the same flat blue background. Change only the eyes of all three characters: make them gently closed, like happy curved lines. Do not move, redraw or add anything else.
 ```
 
-### 3. コロガシ（`korogashi`）
+### 7〜9. ツボット・サソリン・セキゾウ（`tsubotto` `sasorin` `sekizou`）
 
-**3-1 ふつうの絵**
+**3-1 3体のふつうの絵**（左から ツボット・サソリン・セキゾウ）
 
 - Gemini：新しいチャット
 - 添付：キノコン（`content/art/raw/kinokon.jpg`）
-- 保存する名前：`content/art/raw/korogashi.png`
+- 保存する名前：`content/art/raw/zako-ruins-3.jpg`
 
 ```
-Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
+Use exactly the same art style as the attached image (outline, shading, colors, level of detail). Use the attached image only as a style reference: do not copy its character's pose or body direction.
 Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
-A single cute scarab beetle monster for a kids' RPG: a round shiny beetle with a warm golden-green shell, standing on its back legs and pushing a ball of sand bigger than itself, little horn on its head, big shiny eyes and a hardworking, determined face. Do not use any blue, cyan or purple colors on the character. Full body, facing the viewer with a slight three-quarter turn, centered, with plenty of empty space around it. Square 1:1 image.
-Background: one flat, solid, pure blue color (#0050FF) only. No gradient, no floor, no cast shadow, no other objects.
+A character sheet of three different cute monsters for a kids' RPG, side by side in one wide horizontal 16:9 image. Divide the image into three equal columns and put exactly one monster in the center of each column. Each monster is full body, about 75% of the image height, drawn at the same scale and with the same amount of detail as a single character illustration. Give each monster its own pose, body direction and silhouette, different from the attached character and from each other (for example one turned to the left, one facing the front, one turned to the right, with different actions). The monsters must not touch or overlap, and no part of a monster (wings, claws, tails) may cross into the next column; leave a wide gap of empty background (at least 8% of the image width) between them and around the edges.
+Left: a living clay pot monster: a round terracotta jar with simple painted stripes and swirls in cream and dark red (no letters or symbols), two little handles like ears, stubby legs, a lid on its head tilted like a cap, big shiny eyes peeking out from a crack, a sly grin.
+Center: a scorpion monster: a chunky, rounded body in warm amber and reddish brown, two big rounded pincers, a curled tail with a soft rounded tip (not sharp), big shiny eyes and a tough, cocky grin. It looks strong but still cute.
+Right: a stone guardian monster: a sturdy little statue of a sitting desert cat made of warm sandstone, with cracks and a little moss, small golden ear rings and a carved collar with simple geometric patterns (no letters), glowing warm amber eyes that just woke up, one paw raised. It looks ancient and strong, a bit cool, but friendly.
+Strength level: these monsters live in the third area of the adventure, so they look a bit more adventurous and tougher than the monsters of the first and second areas (slightly sharper details, a more confident expression), while still cute and friendly. The monsters on this sheet appear in the deeper stages, so they look a little stronger than the earlier monsters of this area, but still friendly for kids.
+Do not use any blue, cyan or purple colors on the monsters.
+Background: one flat, solid, pure blue color (#0050FF) only, everywhere around and between the monsters. No gradient, no floor, no cast shadow, no dividing lines, no other objects.
 ```
 
-**3-2 目を閉じた絵**
+**3-2 3体の目を閉じた絵**
 
 - Gemini：3-1 と**同じチャットの続き**
-- 添付：3-1 でできた絵（`korogashi.png`）
-- 保存する名前：`content/art/raw/korogashi-blink.png`
+- 添付：3-1 でできた絵
+- 保存する名前：`content/art/raw/zako-ruins-3-blink.jpg`
 
 ```
-Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors and the same flat blue background. Change only the eyes: make them gently closed, like happy curved lines. Do not move, redraw or add anything else.
-```
-
-### 4. ナガミミ（`nagamimi`）
-
-**4-1 ふつうの絵**
-
-- Gemini：新しいチャット
-- 添付：キノコン（`content/art/raw/kinokon.jpg`）
-- 保存する名前：`content/art/raw/nagamimi.png`
-
-```
-Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
-Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
-A single cute desert fox monster for a kids' RPG: a small cream-and-sand-colored fox with enormous pointed ears (bigger than its head) with pink insides, a fluffy tail, big shiny dark eyes and a curious face, ears turned as if it is listening carefully. Do not use any blue, cyan or purple colors on the character. Full body, facing the viewer with a slight three-quarter turn, centered, with plenty of empty space around it. Square 1:1 image.
-Background: one flat, solid, pure blue color (#0050FF) only. No gradient, no floor, no cast shadow, no other objects.
-```
-
-**4-2 目を閉じた絵**
-
-- Gemini：4-1 と**同じチャットの続き**
-- 添付：4-1 でできた絵（`nagamimi.png`）
-- 保存する名前：`content/art/raw/nagamimi-blink.png`
-
-```
-Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors and the same flat blue background. Change only the eyes: make them gently closed, like happy curved lines. Do not move, redraw or add anything else.
-```
-
-### 5. マキマキ（`makimaki`）
-
-**5-1 ふつうの絵**
-
-- Gemini：新しいチャット
-- 添付：キノコン（`content/art/raw/kinokon.jpg`）
-- 保存する名前：`content/art/raw/makimaki.png`
-
-```
-Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
-Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
-A single cute little mummy monster for a kids' RPG: a small round body wrapped in loose cream-white bandages with one bandage end fluttering, only big shiny eyes peeking out between the wraps, tiny arms stretched forward in a playful 'boo' pose, a small golden ring around its neck. Silly and funny, not scary at all. Do not use any blue, cyan or purple colors on the character. Full body, facing the viewer with a slight three-quarter turn, centered, with plenty of empty space around it. Square 1:1 image.
-Background: one flat, solid, pure blue color (#0050FF) only. No gradient, no floor, no cast shadow, no other objects.
-```
-
-**5-2 目を閉じた絵**
-
-- Gemini：5-1 と**同じチャットの続き**
-- 添付：5-1 でできた絵（`makimaki.png`）
-- 保存する名前：`content/art/raw/makimaki-blink.png`
-
-```
-Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors and the same flat blue background. Change only the eyes: make them gently closed, like happy curved lines. Do not move, redraw or add anything else.
-```
-
-### 6. コブコブ（`kobukobu`）
-
-**6-1 ふつうの絵**
-
-- Gemini：新しいチャット
-- 添付：キノコン（`content/art/raw/kinokon.jpg`）
-- 保存する名前：`content/art/raw/kobukobu.png`
-
-```
-Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
-Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
-A single cute camel monster for a kids' RPG: a chubby, fluffy light-tan camel with two round humps, a colorful red and yellow woven saddle cloth with tassels on its back, long eyelashes, big shiny eyes and a calm, slightly smug smile, chewing. It looks a little cooler and sturdier than the small monsters, but still friendly for kids. Do not use any blue, cyan or purple colors on the character. Full body, facing the viewer with a slight three-quarter turn, centered, with plenty of empty space around it. Square 1:1 image.
-Background: one flat, solid, pure blue color (#0050FF) only. No gradient, no floor, no cast shadow, no other objects.
-```
-
-**6-2 目を閉じた絵**
-
-- Gemini：6-1 と**同じチャットの続き**
-- 添付：6-1 でできた絵（`kobukobu.png`）
-- 保存する名前：`content/art/raw/kobukobu-blink.png`
-
-```
-Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors and the same flat blue background. Change only the eyes: make them gently closed, like happy curved lines. Do not move, redraw or add anything else.
-```
-
-### 7. ツボット（`tsubotto`）
-
-**7-1 ふつうの絵**
-
-- Gemini：新しいチャット
-- 添付：キノコン（`content/art/raw/kinokon.jpg`）
-- 保存する名前：`content/art/raw/tsubotto.png`
-
-```
-Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
-Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
-A single cute living clay pot monster for a kids' RPG: a round terracotta jar with simple painted stripes and swirls in cream and dark red (no letters or symbols), two little handles like ears, stubby legs, a lid on its head tilted like a cap, big shiny eyes peeking out from a crack, a sly grin. It looks a little cooler and sturdier than the small monsters, but still friendly for kids. Do not use any blue, cyan or purple colors on the character. Full body, facing the viewer with a slight three-quarter turn, centered, with plenty of empty space around it. Square 1:1 image.
-Background: one flat, solid, pure blue color (#0050FF) only. No gradient, no floor, no cast shadow, no other objects.
-```
-
-**7-2 目を閉じた絵**
-
-- Gemini：7-1 と**同じチャットの続き**
-- 添付：7-1 でできた絵（`tsubotto.png`）
-- 保存する名前：`content/art/raw/tsubotto-blink.png`
-
-```
-Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors and the same flat blue background. Change only the eyes: make them gently closed, like happy curved lines. Do not move, redraw or add anything else.
-```
-
-### 8. サソリン（`sasorin`）
-
-**8-1 ふつうの絵**
-
-- Gemini：新しいチャット
-- 添付：キノコン（`content/art/raw/kinokon.jpg`）
-- 保存する名前：`content/art/raw/sasorin.png`
-
-```
-Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
-Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
-A single cute scorpion monster for a kids' RPG: a chunky, rounded body in warm amber and reddish brown, two big rounded pincers, a curled tail with a soft rounded tip (not sharp), big shiny eyes and a tough, cocky grin. It looks strong but still cute. It looks a little cooler and sturdier than the small monsters, but still friendly for kids. Do not use any blue, cyan or purple colors on the character. Full body, facing the viewer with a slight three-quarter turn, centered, with plenty of empty space around it. Square 1:1 image.
-Background: one flat, solid, pure blue color (#0050FF) only. No gradient, no floor, no cast shadow, no other objects.
-```
-
-**8-2 目を閉じた絵**
-
-- Gemini：8-1 と**同じチャットの続き**
-- 添付：8-1 でできた絵（`sasorin.png`）
-- 保存する名前：`content/art/raw/sasorin-blink.png`
-
-```
-Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors and the same flat blue background. Change only the eyes: make them gently closed, like happy curved lines. Do not move, redraw or add anything else.
-```
-
-### 9. セキゾウ（`sekizou`）
-
-**9-1 ふつうの絵**
-
-- Gemini：新しいチャット
-- 添付：キノコン（`content/art/raw/kinokon.jpg`）
-- 保存する名前：`content/art/raw/sekizou.png`
-
-```
-Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
-Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
-A single stone guardian monster for a kids' RPG: a sturdy little statue of a sitting desert cat made of warm sandstone, with cracks and a little moss, small golden ear rings and a carved collar with simple geometric patterns (no letters), glowing warm amber eyes that just woke up, one paw raised. It looks ancient and strong, a bit cool, but friendly. It looks a little cooler and sturdier than the small monsters, but still friendly for kids. Do not use any blue, cyan or purple colors on the character. Full body, facing the viewer with a slight three-quarter turn, centered, with plenty of empty space around it. Square 1:1 image.
-Background: one flat, solid, pure blue color (#0050FF) only. No gradient, no floor, no cast shadow, no other objects.
-```
-
-**9-2 目を閉じた絵**
-
-- Gemini：9-1 と**同じチャットの続き**
-- 添付：9-1 でできた絵（`sekizou.png`）
-- 保存する名前：`content/art/raw/sekizou-blink.png`
-
-```
-Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors and the same flat blue background. Change only the eyes: make them gently closed, like happy curved lines. Do not move, redraw or add anything else.
+Edit the attached image. Keep everything exactly the same: the same three characters, poses, sizes, positions, colors and the same flat blue background. Change only the eyes of all three characters: make them gently closed, like happy curved lines. Do not move, redraw or add anything else.
 ```
 
 ### 10. シシオウ（ボス。`shishiou`）
@@ -718,7 +475,7 @@ Edit the attached image. Keep everything exactly the same: the same character, p
 ```
 Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
 Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
-The boss monster of the desert ruins: a big, sturdy lion who guards the ancient ruins. Cool and imposing, but still friendly for kids (not scary). Golden-orange fur and a huge fluffy mane, an ancient striped headdress cloth in gold and dark red hanging down to its shoulders, a wide golden collar with simple geometric patterns (no letters), glowing amber eyes and a proud grin. It stands upright on its hind legs, and its two front paws are raised up and to the sides like strong arms, clearly away from the body. Do not use any blue, cyan or purple colors on the character. Full body, facing the viewer with a slight three-quarter turn, centered, with plenty of empty space around it. Square 1:1 image.
+The boss monster of the desert ruins: a big, sturdy lion who guards the ancient ruins. Cool and imposing, but still friendly for kids (not scary). Golden-orange fur and a huge fluffy mane, an ancient striped headdress cloth in gold and dark red hanging down to its shoulders, a wide golden collar with simple geometric patterns (no letters), glowing amber eyes and a proud grin. It stands upright on its hind legs, and its two front paws are raised up and to the sides like strong arms, clearly away from the body. Strength level: this is the guardian of the third area, so it looks more powerful and impressive than the guardians of the first and second areas, while still friendly for kids. Do not use any blue, cyan or purple colors on the character. Full body, in its own pose and body direction, different from the attached character (do not copy its pose), centered, with plenty of empty space around it. Square 1:1 image.
 Background: one flat, solid, pure blue color (#0050FF) only. No gradient, no floor, no cast shadow, no other objects.
 ```
 
@@ -911,6 +668,7 @@ Between the landmarks: green hills, rivers with small wooden bridges where the r
 - つなぎ目は、上下のふちの**雲の帯**で隠す。道は、どの絵でも下のふちの真ん中から入り、上のふちの真ん中から出る
 - 目印の位置はどの絵も同じ（A：左下、B：右、C：左、D：右上）。少しずれてよい。座標は Claude が測る
 - **2〜4枚目は、地域ごとに地面と道を変える**（2026-12-09、いその指摘：最初の2枚目は草原と土の道ばかりで単調だった。雪の村なら雪道、天文台なら高い山の上）。また、1つ前の絵を「その上に続く」と添付すると川や橋の並びまで写されたので、添付は**1枚目を絵柄の見本としてだけ**使い、「並べ方・地形・道の形はまったく別に」と書く
+- **済み（2026-12-09）**：4枚とも届いた（`content/art/raw/map-world-v03-1〜4.jpeg`、各 1530×2720）。いその手元にあり、M14 で取り込む。雲の帯で7%ほど重ねてぼかすと、つないで 1530×約10000 になる（スマホで横約1.3画面・縦約5画面。左右より上下に動かす地図になる）。1枚の版の `map-world-v03.jpeg` は使わない
 - 目安：4か所がすべてあり、それぞれの地域の地面と道がちがう（草原ばかりでない）。上下のふちが雲の帯。道が下の真ん中から上の真ん中へ通っている。文字・数字がない
 
 #### 1枚目（いちばん下：1〜4）（`map-world-v03-1`）
@@ -1047,3 +805,7 @@ Do not draw any fog. No text, no labels, no numbers, no characters, no creatures
 - 2026-12-09：地図を4枚に分けて作る指示文（5.4）を足した。1枚の版（5.2）は試して、せまかった
 - 2026-12-09：5.4 の2〜4枚目を、地域ごとに地面と道を変える文に書き直した（草原ばかりで単調だった）
 - 2026-12-09：5.4 の1枚目も同じ考え方で書き直し、上のふちを雪にして2枚目とつながるようにした
+- 2026-12-09：地図の4枚がそろった
+- 2026-12-09：3体の間のすき間を広く取る文を足した（エリア2の7〜9で、コウモリの羽がとなりの列に入りかけた）
+- 2026-12-09：ザコを「3体を横に並べた1枚＋目だけ閉じる編集」で作る形に書き直した（試しのエリア2の3体で確かめた）
+- 2026-12-09：1.5 モンスターの強さの決まり（全エリア共通）を足し、エリア2・3の文に「Strength level」と、見本とちがう向き・ポーズの文を入れた

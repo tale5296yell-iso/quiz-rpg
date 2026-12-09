@@ -8,6 +8,7 @@
 
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
+import { mapTileFiles } from '../src/data/art.ts'
 import { ArtCatalogSchema, type ArtSet } from '../src/data/schema.ts'
 import {
   anyRegion,
@@ -247,6 +248,44 @@ async function main(): Promise<void> {
   const backdrops = { ...catalog.backdrops }
   for (const entry of manifest.backdrops.filter((b) => pick(b.name))) {
     const meta = await sharp(join(RAW_DIR, entry.raw)).metadata()
+    // 幅ごとに書き出す（地図のタイル。M14 の D3）
+    if (entry.widths !== undefined) {
+      console.log(`■ ${entry.name}（背景・幅 ${entry.widths.join('・')}）`)
+      const known = backdrops[entry.name]
+      const first = entry.widths[0] ?? meta.width
+      const aspect =
+        Math.round((first / Math.round((meta.height * first) / meta.width)) * 10000) / 10000
+      if (known === undefined) {
+        warnings.push(
+          `${entry.name}: art.json に背景の項目がありません（種類と座標を書いてから回します）`,
+        )
+      } else {
+        if (known.kind === 'map')
+          errors.push(
+            `${entry.name}: 地図（kind が map）は絵を持ちません（タイルを mapTile で書きます）`,
+          )
+        else
+          backdrops[entry.name] =
+            known.kind === 'mapTile'
+              ? { ...known, aspect, widths: [...entry.widths] }
+              : { ...known, aspect }
+      }
+      for (const { width, file } of mapTileFiles(entry.name, entry.widths)) {
+        const height = Math.round((meta.height * width) / meta.width)
+        if (check) {
+          console.log(`  ${entry.raw}: ${meta.width}×${meta.height} → ${width}×${height}`)
+          continue
+        }
+        const bytes = await sharp(join(RAW_DIR, entry.raw))
+          .resize(width, height, { kernel: 'lanczos3' })
+          .webp({ quality: BACKDROP_WEBP_QUALITY, effort: 6 })
+          .toBuffer()
+        const path = join(OUT_DIR, `${file}.webp`)
+        if (writeIfChanged(path, bytes)) written.push(`${file}.webp`)
+        console.log(`  → ${file}.webp ${width}×${height} ${bytes.length} バイト`)
+      }
+      continue
+    }
     // 切り抜くもの（ロゴ）：青い背景から透明度を作り、不透明な範囲＋余白で切り出す
     const keyed = entry.cutout === true ? keyOut(await loadRgba(sharp, entry.raw)) : null
     const bounds = keyed === null ? null : opaqueBounds(keyed)
@@ -269,6 +308,10 @@ async function main(): Promise<void> {
     if (known === undefined) {
       warnings.push(
         `${entry.name}: art.json に背景の項目がありません（種類と座標を書いてから回します）`,
+      )
+    } else if (known.kind === 'map') {
+      errors.push(
+        `${entry.name}: 地図（kind が map）は絵を持ちません（タイルを mapTile で書きます）`,
       )
     } else {
       backdrops[entry.name] = {

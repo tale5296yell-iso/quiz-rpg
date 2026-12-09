@@ -33,11 +33,19 @@ export function goalText(goal: NextGoal): string {
 const AREA_THEMES = [
   'forest',
   'cave',
-  'desert',
+  'ruins',
+  'fruit',
   'snow',
+  'festival',
   'factory',
+  'observatory',
   'library',
-  'temple',
+  'volcano',
+  'seatemple',
+  'toyland',
+  'skytemple',
+  'ice',
+  'darkforest',
   'castle',
 ] as const
 type AreaTheme = (typeof AREA_THEMES)[number]
@@ -50,7 +58,7 @@ export function themeOf(id: string): AreaTheme | null {
 const MOTIFS: Readonly<Record<AreaTheme, ReactNode>> = {
   forest: <path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14Zm0 0 8-8" />,
   cave: <path d="M3 14c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0M8 9l4-5 4 5" />,
-  desert: (
+  ruins: (
     <path d="M12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9ZM12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" />
   ),
   snow: <path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 2 3-2M9 20l3-2 3 2" />,
@@ -58,7 +66,21 @@ const MOTIFS: Readonly<Record<AreaTheme, ReactNode>> = {
     <path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7ZM12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" />
   ),
   library: <path d="M3 5.5c3-1 6-1 9 1 3-2 6-2 9-1V19c-3-1-6-1-9 1-3-2-6-2-9-1ZM12 6.5V20" />,
-  temple: <path d="M6 17h12a4 4 0 0 0 0-8 5 5 0 0 0-9.6-1A4.5 4.5 0 0 0 6 17Z" />,
+  skytemple: <path d="M6 17h12a4 4 0 0 0 0-8 5 5 0 0 0-9.6-1A4.5 4.5 0 0 0 6 17Z" />,
+  fruit: <path d="M12 8c-4-2-8 1-7 6s4 7 7 6c3 1 6-1 7-6s-3-8-7-6Zm0 0c0-2 1-4 3-5" />,
+  festival: <path d="M3 6c3 3 6 3 9 0s6-3 9 0M6 7.5V11M12 6v4M18 7.5V11M8 20l4-8 4 8Z" />,
+  observatory: (
+    <path d="M5 19h14M7 19v-6a5 5 0 0 1 10 0v6M12 8l5-4M18 3l.5 1.5L20 5l-1.5.5L18 7l-.5-1.5L16 5l1.5-.5Z" />
+  ),
+  volcano: <path d="M3 20h18l-6-11h-6ZM9 9l1-3M15 9l-1-3M12 6V3" />,
+  seatemple: (
+    <path d="M4 9h16M5 9l7-5 7 5M7 9v8M12 9v8M17 9v8M3 20c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0" />
+  ),
+  toyland: <path d="M4 20V10h4v10M10 20V6h4v14M16 20v-8h4v8M3 20h18M5 10V8M11 6V4M17 12v-2" />,
+  ice: <path d="M12 2l3 5h-6ZM6 20l2-9h8l2 9ZM12 11v9M4 20h16" />,
+  darkforest: (
+    <path d="M6 20v-6M6 14 3 11h2L3 8h2L6 4l1 4h2L7 11h2ZM16 20v-8M16 12l-4-3 2-1-2-2 4-3 4 3-2 2 2 1Z" />
+  ),
   castle: <path d="M3 18h18M4 18 3 8l5 4 4-7 4 7 5-4-1 10" />,
 }
 

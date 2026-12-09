@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { MAX_IMAGE_BYTES, MAX_MEDIA_TOTAL_BYTES } from './lib/art-limits.ts'
+import { MAX_IMAGE_BYTES, MAX_MAP_TILE_BYTES, MAX_MEDIA_TOTAL_BYTES } from './lib/art-limits.ts'
 import {
   checkDist,
   containsText,
@@ -10,6 +10,7 @@ import {
   entryChunkPaths,
   hasImmutableAssets,
   hasNoindex,
+  isMapTilePath,
   MAX_CHUNK_BYTES,
   TEST_ONLY_MARKERS,
 } from './lib/check-dist.ts'

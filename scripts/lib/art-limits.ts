@@ -14,8 +14,18 @@ export const BACKDROP_WEBP_QUALITY = 78
 
 /** 加工した絵の1枚の上限（バイト）。validate-content と check-dist が確かめる */
 export const MAX_IMAGE_BYTES = 300_000
-/** dist の画像と音の合計の上限（バイト）。森の絵 約30枚で約2MB の見込みに余裕を持たせる（M11 で音を足す） */
-export const MAX_MEDIA_TOTAL_BYTES = 4_000_000
+/** 地図のタイル1枚の上限（バイト。M14 の D3）。幅 1530 の4枚が 36〜47万バイト */
+export const MAX_MAP_TILE_BYTES = 500_000
+/**
+ * 地図のタイルの名前の頭。check-dist は dist のハッシュ付きの名前（assets/world-map-1@960-xxxx.webp）でタイルを見分ける。
+ * validate-content は、タイルの名前がこの頭で始まることを確かめる（M14 の D3）
+ */
+export const MAP_TILE_PREFIX = 'world-map-'
+/**
+ * dist の画像と音の合計の上限（バイト）。配る量の上限で、一度に読む量ではない。
+ * M14 で 4MB → 6MB（森の絵 約2.3MB ＋ 地図 約2.7MB）。M16・M17 でエリアの絵を足すときに見直す
+ */
+export const MAX_MEDIA_TOTAL_BYTES = 6_000_000
 
 /** 組の絵の比（aspect）と WebP の幅÷高さの食い違いの許し（割合） */
 export const ASPECT_TOLERANCE = 0.01

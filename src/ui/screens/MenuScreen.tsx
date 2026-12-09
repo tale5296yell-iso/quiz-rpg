@@ -6,18 +6,7 @@ import { ART_URLS } from '../../data/load.ts'
 import type { ArtCatalog } from '../../data/schema.ts'
 import type { DisplayMode } from '../../game/types.ts'
 import { Ruby } from '../components/Ruby.tsx'
-import { backdropUrl } from '../view/artView.ts'
-import { worldMap } from '../view/mapView.ts'
-
-/** 敷く絵：地図（なければタイトル） */
-export function menuBackdropUrl(catalog: ArtCatalog, kind: 'map' | 'title'): string | null {
-  if (kind === 'map') {
-    const map = worldMap(catalog)
-    if (map !== null) return backdropUrl(map.name, ART_URLS)
-  }
-  const title = Object.entries(catalog.backdrops).find(([, b]) => b.kind === 'title')
-  return title === undefined ? null : backdropUrl(title[0], ART_URLS)
-}
+import { menuBackdropUrl } from '../view/mapView.ts'
 
 type Props = {
   readonly catalog: ArtCatalog
@@ -43,7 +32,7 @@ export function MenuScreen({
   className = '',
   corner,
 }: Props) {
-  const url = menuBackdropUrl(catalog, kind)
+  const url = menuBackdropUrl(catalog, kind, ART_URLS)
   return (
     <main className={`q-screen q-root menu-screen ${className}`}>
       <div className="menu-bg" aria-hidden="true">

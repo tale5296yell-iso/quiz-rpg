@@ -195,7 +195,14 @@ describe('ファイルの検査（C7）', () => {
     },
     backdrops: {
       'forest-battle': { kind: 'battle', aspect: 0.75, focusY: 0.4 },
-      'world-map': { kind: 'map', aspect: 0.5625, spots: [{ area: 'forest', x: 0.2, y: 0.9 }] },
+      'world-map-1': { kind: 'mapTile', aspect: 0.5625, widths: [1530, 960] },
+      'world-map': {
+        kind: 'map',
+        tiles: ['world-map-1'],
+        overlap: 0.07,
+        spots: [{ area: 'forest', tile: 0, x: 0.2, y: 0.9 }],
+        road: [],
+      },
     },
   }
   const file = (name: string, patch: Partial<ArtFile> = {}): ArtFile => ({
@@ -208,7 +215,8 @@ describe('ファイルの検査（C7）', () => {
     file('monsters/kinokon'),
     file('monsters/kinokon-blink'),
     file('backdrops/forest-battle', { size: { width: 1050, height: 1400 } }),
-    file('backdrops/world-map', { size: { width: 787, height: 1400 } }),
+    file('backdrops/world-map-1', { size: { width: 1530, height: 2720 }, bytes: 450_000 }),
+    file('backdrops/world-map-1@960', { size: { width: 960, height: 1707 } }),
   ]
 
   it('そろっていれば、エラーも警告もない', () => {
@@ -251,6 +259,23 @@ describe('ファイルの検査（C7）', () => {
         f.name.startsWith('monsters') ? { ...f, size: { width: 720, height: 720 } } : f,
       ),
       'aspect: 0.825 が絵',
+    ],
+    [
+      '地図のタイルの小さい幅がない',
+      ok.filter((f) => f.name !== 'backdrops/world-map-1@960'),
+      'world-map-1@960.webp: ファイルがありません',
+    ],
+    [
+      '地図のタイルの幅が widths と違う',
+      ok.map((f) =>
+        f.name === 'backdrops/world-map-1@960' ? { ...f, size: { width: 900, height: 1600 } } : f,
+      ),
+      '幅が 900px です',
+    ],
+    [
+      '地図のタイルが上限を超える',
+      ok.map((f) => (f.name === 'backdrops/world-map-1' ? { ...f, bytes: 500_001 } : f)),
+      '大きすぎます',
     ],
     [
       'WebP として読めない',

@@ -34,6 +34,15 @@ export const ManifestSchema = z.strictObject({
       cutout: z.literal(true).optional(),
       /** 長い辺（px）。省略時は BACKDROP_MAX_SIZE */
       maxSize: z.int().min(64).optional(),
+      /**
+       * 幅を指定して、幅ごとに書き出す（地図のタイル。M14 の D3）。大きい順。
+       * いちばん大きい幅は <名前>.webp、ほかは <名前>@<幅>.webp。maxSize とは一緒に使わない
+       */
+      widths: z
+        .array(z.int().min(64))
+        .min(1)
+        .refine((w) => w.every((v, i) => i === 0 || v < (w[i - 1] ?? 0)), '幅は大きい順に書きます')
+        .optional(),
     }),
   ),
 })
@@ -68,6 +77,8 @@ export function checkManifest(manifest: Manifest): string[] {
   for (const b of manifest.backdrops) {
     if (seenBackdrops.has(b.name)) errors.push(`backdrops ${b.name}: 名前が重なっています`)
     seenBackdrops.add(b.name)
+    if (b.widths !== undefined && (b.maxSize !== undefined || b.cutout === true))
+      errors.push(`backdrops ${b.name}: widths は maxSize・cutout と一緒に使いません`)
   }
   return errors
 }

@@ -53,6 +53,10 @@ export const MAP = {
   home: t('half', 'タイトル'),
   /** 入り口の札 */
   here: t('label', 'いまここ'),
+  /** 地図を動かした後に、いまここ へ戻るボタン（M14 の D5） */
+  backToHere: t('label', 'いまここへ'),
+  /** 初めて地図を開いた回だけ出す（M14 の D5） */
+  dragHint: t('label', 'ゆびで うごかせるよ'),
   soon: t('label', '{準備中|じゅんびちゅう}'),
   locked: t('label', 'まだ {行|い}けない'),
   /** エリアの窓 */
@@ -158,13 +162,21 @@ export const STAGE = {
 
 /** まだ作っていないエリアの名前（地図の入り口。art.json の spots の仮の ID。design.md 4.11 の案） */
 export const MAP_UPCOMING = {
-  cave: t('label', 'うみべの {洞窟|どうくつ}'),
-  desert: t('label', 'さばくの {遺跡|いせき}'),
-  snow: t('label', 'ゆきやまの {村|むら}'),
+  cave: t('label', '{海辺|うみべ}の {洞窟|どうくつ}'),
+  ruins: t('label', '{砂漠|さばく}の {遺跡|いせき}'),
+  fruit: t('label', '{果物|くだもの}の {島|しま}'),
+  snow: t('label', '{雪山|ゆきやま}の {村|むら}'),
+  festival: t('label', 'お{祭|まつ}りの {町|まち}'),
   factory: t('label', 'からくり {工場|こうじょう}'),
-  library: t('label', 'まほうの {図書館|としょかん}'),
-  temple: t('label', 'そらの {神殿|しんでん}'),
-  castle: t('label', 'まおうの {城|しろ}'),
+  observatory: t('label', '{星|ほし}の {天文台|てんもんだい}'),
+  library: t('label', '{魔法|まほう}の {図書館|としょかん}'),
+  volcano: t('label', '{火山|かざん}の {谷|たに}'),
+  seatemple: t('label', '{海|うみ}の {底|そこ}の {神殿|しんでん}'),
+  toyland: t('label', 'おもちゃの {国|くに}'),
+  skytemple: t('label', '{空|そら}の {神殿|しんでん}'),
+  ice: t('label', '{氷|こおり}の {城塞|じょうさい}'),
+  darkforest: t('label', '{闇|やみ}の {森|もり}'),
+  castle: t('label', '{魔王|まおう}の {城|しろ}'),
 } as const
 
 /** ステータスの画面（M10 の C7） */

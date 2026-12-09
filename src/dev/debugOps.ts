@@ -44,3 +44,19 @@ export function skipToBoss(save: Save, area: Area): Save {
     run: { ...run, stageIndex: last, zakoIds, defeatedCount: stage.zakoCount, battle: null },
   }
 }
+
+/**
+ * まだクリアしていない最初のエリア（order の順）をクリア済みにする（地図の旗・たどった道・霧を確かめる。M14）。
+ * 進行中の run は捨てる。全部クリア済みなら、そのまま
+ */
+export function clearNextArea(save: Save, areas: readonly Area[]): Save {
+  const next = [...areas]
+    .sort((a, b) => a.order - b.order)
+    .find((a) => !save.progress.clearedAreaIds.includes(a.id))
+  if (next === undefined) return save
+  return {
+    ...save,
+    run: null,
+    progress: { ...save.progress, clearedAreaIds: [...save.progress.clearedAreaIds, next.id] },
+  }
+}

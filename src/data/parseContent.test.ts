@@ -218,14 +218,18 @@ describe('parseContent：絵の参照（M8 の D3）', () => {
     expect(messages(parse(content), 'error').join('\n')).toContain(expected)
   })
 
-  describe('地図（M10 の D1）', () => {
-    const map = (spots: readonly string[]) => ({
+  describe('地図（M10 の D1・M14 の D2）', () => {
+    const TILE = { 'world-map-1': { kind: 'mapTile', aspect: 0.5625, widths: [1530, 960] } }
+    const map = (spots: readonly string[], patch: Record<string, unknown> = {}) => ({
       kind: 'map',
-      aspect: 0.5625,
-      spots: spots.map((area, i) => ({ area, x: 0.5, y: 0.9 - i * 0.1 })),
+      tiles: ['world-map-1'],
+      overlap: 0.07,
+      spots: spots.map((area, i) => ({ area, tile: 0, x: 0.5, y: 0.9 - i * 0.1 })),
+      road: spots.slice(1).map(() => [{ tile: 0, x: 0.5, y: 0.5 }]),
+      ...patch,
     })
     const withMap = (backdrops: Record<string, unknown>, areas: unknown[] = [AREA]) =>
-      raw({ areas, art: { ...ART, backdrops: { ...ART.backdrops, ...backdrops } } })
+      raw({ areas, art: { ...ART, backdrops: { ...ART.backdrops, ...TILE, ...backdrops } } })
     const second = { ...AREA, id: 'cave', order: 2 }
 
     it('実在のエリアが order の順に入り口を持てば通り、使っていない背景の警告に出ない', () => {
@@ -242,6 +246,26 @@ describe('parseContent：絵の参照（M8 の D3）', () => {
         'order の順に並んでいません',
       ],
       ['地図が2つ', withMap({ a: map(['forest']), b: map(['forest']) }), '地図は1つだけ置きます'],
+      [
+        'タイルが mapTile でない',
+        withMap({ m: map(['forest'], { tiles: ['forest-battle'] }) }),
+        'mapTile を書きます',
+      ],
+      [
+        '入り口のタイルが範囲の外',
+        withMap({ m: map(['forest'], { spots: [{ area: 'forest', tile: 1, x: 0.5, y: 0.5 }] }) }),
+        'タイルの範囲（0〜0）の外',
+      ],
+      [
+        '道の本数が合わない',
+        withMap({ m: map(['forest', 'cave'], { road: [] }) }),
+        '道は入り口の数 − 1',
+      ],
+      [
+        '道の点のタイルが範囲の外',
+        withMap({ m: map(['forest', 'cave'], { road: [[{ tile: 2, x: 0, y: 0 }]] }) }),
+        'road[0][0]',
+      ],
     ])('%s はエラー', (_label, content, expected) => {
       expect(messages(parse(content), 'error').join('\n')).toContain(expected)
     })

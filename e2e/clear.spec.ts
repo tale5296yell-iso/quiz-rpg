@@ -247,6 +247,8 @@ test('森のクリア（本番のビルド） 375×667', async ({ page }) => {
   await expect(page.locator('.sheetm')).toHaveCount(0)
   await settle(page)
   await expect(page.locator('[data-spot="forest"].spot-flag')).toBeVisible()
+  // たどった道（森 → 洞窟）の点線が1本（M14）
+  await expect(page.locator('.map-road')).toHaveCount(1)
   await page.locator('[data-spot="forest"]').click()
   await expect(page.locator('.stage-screen')).toBeVisible()
   await expect(

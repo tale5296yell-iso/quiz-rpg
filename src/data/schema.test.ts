@@ -246,13 +246,16 @@ describe('ArtCatalogSchema（M8 の D3）', () => {
         sign: { x: 0.28, y: 0.55, w: 0.1, rot: -7 },
         encounter: [0.7, 0.52],
       },
+      'world-map-1': { kind: 'mapTile', aspect: 0.5625, widths: [1530, 960] },
       'world-map': {
         kind: 'map',
-        aspect: 0.5625,
+        tiles: ['world-map-1'],
+        overlap: 0.07,
         spots: [
-          { area: 'forest', x: 0.25, y: 0.9 },
-          { area: 'cave', x: 0.76, y: 0.74 },
+          { area: 'forest', tile: 0, x: 0.25, y: 0.9 },
+          { area: 'cave', tile: 0, x: 0.76, y: 0.74 },
         ],
+        road: [[{ tile: 0, x: 0.5, y: 0.8 }]],
       },
     },
   }
@@ -311,18 +314,31 @@ describe('ArtCatalogSchema（M8 の D3）', () => {
   it.each([
     ['種類が一覧にない', { kind: 'sky', aspect: 1, focusY: 0.4 }],
     ['縦横の比がない', { kind: 'battle', focusY: 0.4 }],
-    ['地図に入り口がない', { kind: 'map', aspect: 0.5, spots: [] }],
+    ['地図に入り口がない', { kind: 'map', tiles: ['t'], overlap: 0.07, spots: [], road: [] }],
     [
       '地図の入り口のエリアが重複',
       {
         kind: 'map',
-        aspect: 0.5,
+        tiles: ['t'],
+        overlap: 0.07,
         spots: [
-          { area: 'forest', x: 0.1, y: 0.1 },
-          { area: 'forest', x: 0.2, y: 0.2 },
+          { area: 'forest', tile: 0, x: 0.1, y: 0.1 },
+          { area: 'forest', tile: 0, x: 0.2, y: 0.2 },
         ],
+        road: [[]],
       },
     ],
+    [
+      '地図の重ねが大きすぎる',
+      {
+        kind: 'map',
+        tiles: ['t'],
+        overlap: 0.5,
+        spots: [{ area: 'forest', tile: 0, x: 0.1, y: 0.1 }],
+        road: [],
+      },
+    ],
+    ['地図のタイルの幅が大きい順でない', { kind: 'mapTile', aspect: 0.5, widths: [960, 1530] }],
     [
       '戦闘の背景にフィールドの座標',
       { kind: 'battle', aspect: 1, focusY: 0.4, vanish: [0.5, 0.5] },

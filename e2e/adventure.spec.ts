@@ -2,7 +2,7 @@
 // fixtures（地図と道の絵がない）で、タイトル → 作成 → 地図（並べた形）→ エリアの窓 → ステータス → 図鑑 →［行く！］→
 // 歩く・出会う → 戦闘 → 道中の再開（開発用の「ボスの まえへ」）→ エリアを出る → 図鑑の詳細 を通し、
 // スクロールなし・押せるもの 56px 以上を測る。上の帯とメッセージの窓の実際の高さが、TS の定数以下であることも測る。
-// 本番のコンテンツ（絵と座標あり）では、地図の画面だけ開き、8つの入り口の点が画面の中で上の帯と重ならないことを測る。
+// 本番のコンテンツ（絵と座標あり）では、地図の画面で、入り口16・開いたときの見え方・ドラッグ・［いまここへ］・焦点での寄せ・タップを確かめる（M14 の D9）。
 
 import { expect, type Page, test } from '@playwright/test'
 import { expectLayout, idle, MIN_TAP, settle, transitionDone, VIEWPORTS } from './helpers.ts'
@@ -154,6 +154,31 @@ for (const viewport of VIEWPORTS) {
   })
 }
 
+/** 入り口の画面の上の位置（px） */
+async function spotRect(page: Page, area: string) {
+  return page.locator(`[data-spot="${area}"]`).evaluate((el) => {
+    const r = el.getBoundingClientRect()
+    return { top: r.top, bottom: r.bottom, left: r.left, right: r.right }
+  })
+}
+
+/** 地図の窓（.map-view）の中に収まり、上の帯と重ならない */
+async function expectInView(page: Page, area: string, what: string): Promise<void> {
+  const r = await spotRect(page, area)
+  const box = await page.locator('.map-view').evaluate((el) => el.getBoundingClientRect())
+  expect(r.top, `${what}：上の帯と重ならない`).toBeGreaterThanOrEqual(MAP_TOP)
+  expect(r.bottom, `${what}：画面の下`).toBeLessThanOrEqual(box.bottom)
+  expect(r.left, `${what}：左`).toBeGreaterThanOrEqual(box.left)
+  expect(r.right, `${what}：右`).toBeLessThanOrEqual(box.right)
+}
+
+/** 地図（.map-world）の transform の縦の値 */
+async function worldY(page: Page): Promise<number> {
+  return page
+    .locator('.map-world')
+    .evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m42)
+}
+
 for (const viewport of VIEWPORTS) {
   test(`地図（本番の絵） ${viewport.width}×${viewport.height}`, async ({ page }) => {
     await page.setViewportSize(viewport)
@@ -161,20 +186,48 @@ for (const viewport of VIEWPORTS) {
     await page.goto('/?seed=1&debug')
     await createPlayer(page)
     await expectLayout(page, '地図（本番の絵）')
-    await expect(page.locator('.spot-pin')).toHaveCount(8)
-    const pins = await page.locator('.spot-pin').evaluateAll((els) =>
-      els.map((e) => {
-        const r = e.getBoundingClientRect()
-        return { top: r.top, bottom: r.bottom, left: r.left, right: r.right }
-      }),
-    )
-    const box = await page.locator('.map-screen').evaluate((el) => el.getBoundingClientRect())
-    for (const [i, p] of pins.entries()) {
-      expect(p.top, `入り口 ${i}：上の帯と重ならない`).toBeGreaterThanOrEqual(MAP_TOP)
-      expect(p.bottom, `入り口 ${i}：画面の下`).toBeLessThanOrEqual(box.bottom)
-      expect(p.left, `入り口 ${i}：左`).toBeGreaterThanOrEqual(box.left)
-      expect(p.right, `入り口 ${i}：右`).toBeLessThanOrEqual(box.right)
-    }
+    await expect(page.locator('[data-spot]')).toHaveCount(16)
+    // 開くと いまここ（森）と次の入り口（洞窟）が窓の中に見える（M14 の D3）
+    await expectInView(page, 'forest', 'いまここ（森）')
+    await expectInView(page, 'cave', '次の入り口（洞窟）')
     await page.screenshot({ path: `test-results/map-${viewport.width}x${viewport.height}.png` })
+
+    // ドラッグで地図が動く。森の入り口の上から始めても、離した後にステージ一覧へは切り替わらない
+    const forest = await spotRect(page, 'forest')
+    const x = (forest.left + forest.right) / 2
+    const y = (forest.top + forest.bottom) / 2
+    const before = await worldY(page)
+    await page.mouse.move(x, y)
+    await page.mouse.down()
+    await page.mouse.move(x, y + 60, { steps: 6 })
+    await page.mouse.move(x, y + 160, { steps: 6 })
+    await page.mouse.up()
+    await settle(page)
+    expect(await worldY(page), 'ドラッグで地図が動く').toBeGreaterThan(before + 50)
+    await expect(page.locator('.stage-screen'), 'ドラッグの後に入り口が押されていない').toHaveCount(
+      0,
+    )
+    await expect(page.locator('.map-world')).toBeVisible()
+
+    // ［いまここへ］で森が窓の中に戻る
+    await page.getByRole('button', { name: 'いまここへ' }).click()
+    await settle(page)
+    await expectInView(page, 'forest', '［いまここへ］の後の森')
+
+    // Tab で画面の外の入り口（魔王の城）に焦点を移すと、地図が寄り、窓はスクロールしない
+    await page.locator('[data-spot="castle"]').focus()
+    await settle(page)
+    await expectInView(page, 'castle', '焦点を移した城')
+    const scroll = await page.evaluate(() => ({
+      view: document.querySelector('.map-view')?.scrollTop ?? -1,
+      screen: document.querySelector('.map-screen')?.scrollTop ?? -1,
+    }))
+    expect(scroll, '地図の窓はスクロールしない').toEqual({ view: 0, screen: 0 })
+
+    // タップで森のステージ一覧へ
+    await page.getByRole('button', { name: 'いまここへ' }).click()
+    await settle(page)
+    await page.locator('[data-spot="forest"]').click()
+    await expect(page.locator('.stage-screen')).toBeVisible()
   })
 }

@@ -238,19 +238,6 @@
   transform-origin: 30% 100%;
   animation: map-raise 0.9s 0.4s ease-out both;
 }
-/* まだ行けない目印の霧 */
-.spot-fog {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 96px;
-  height: 64px;
-  margin: -44px 0 0 -48px;
-  border-radius: 50%;
-  background: radial-gradient(ellipse, rgb(240 246 250 / 0.55), rgb(240 246 250 / 0) 70%);
-  pointer-events: none;
-  animation: map-fog 6s ease-in-out infinite;
-}
 
 /* 地図の絵がないとき（fixtures）：入り口を縦に並べる */
 .map-list {
@@ -288,9 +275,6 @@
   bottom: auto;
   margin: 0;
   transform: none;
-}
-.map-list .spot-fog {
-  display: none;
 }
 
 /* 保存の知らせ（下に重ねる） */
@@ -430,15 +414,6 @@
     transform: translateY(0) scaleY(1);
   }
 }
-@keyframes map-fog {
-  0%,
-  100% {
-    transform: translateX(-6px);
-  }
-  50% {
-    transform: translateX(6px);
-  }
-}
 @keyframes map-sheet {
   from {
     opacity: 0;
@@ -455,626 +430,197 @@
   .spot-chip,
   .spot-cloth,
   .spot-raise .spot-flag-svg,
-  .spot-fog,
-  .sheetm.win {
+  .sheetm.win,
+  .map-hint-finger {
     animation: none;
   }
 }
 
-/* ---------- 地図の絵の上の小さな動き（MapAmbient。ユーザーの要望） ---------- */
-.map-ambient {
+/* ---------- 縦長の地図を動かす窓（M14 の D4〜D8） ---------- */
+.map-view {
   position: absolute;
   inset: 0;
-  pointer-events: none;
   overflow: hidden;
+  touch-action: none;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  cursor: grab;
 }
-.map-ambient > i,
-.map-ambient > span {
+/* スクロールできる箱にしない（焦点の移動・e2e のクリックで勝手にスクロールさせない。M14 の計画レビューの必須）。
+   clip が効かない古い Safari では hidden のまま（MapViewport の onScroll が 0 に戻す） */
+@supports (overflow: clip) {
+  .map-screen,
+  .map-view {
+    overflow: clip;
+  }
+}
+.map-view:active {
+  cursor: grabbing;
+}
+.map-world {
   position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+.map-tile {
+  position: absolute;
+  left: 0;
+  right: 0;
+  background: var(--ground);
+}
+.map-tile img {
   display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
-/* 虹：明るさがゆっくり揺れる */
-.map-rainbow {
-  left: 33%;
-  top: 7%;
-  width: 22%;
-  height: 9%;
-  border-radius: 50% 50% 0 0;
-  background: radial-gradient(
-    ellipse at 50% 100%,
-    transparent 52%,
-    rgb(255 255 255 / 0.35) 60%,
-    transparent 70%
-  );
-  opacity: 0;
-  animation: map-pulse 6s ease-in-out infinite;
+/* 上のタイルの下のふちを、雲の帯の上でぼかして下のタイルに重ねる */
+.map-tile-fade {
+  background: linear-gradient(to top, transparent 0, var(--ground) var(--fade));
+  -webkit-mask-image: linear-gradient(to top, transparent 0, #000 var(--fade));
+  mask-image: linear-gradient(to top, transparent 0, #000 var(--fade));
 }
-/* 煙：丸い煙が3つ、上りながら大きく薄くなる */
-.map-smoke i {
+/* 霧のとばり：錠の入り口の少し下から上。白い雲と溶けないよう、青みのある灰色（計画レビューの参考） */
+.map-fog {
   position: absolute;
-  left: -7px;
-  top: -7px;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgb(250 250 250 / 0.95),
-    rgb(230 230 235 / 0.6) 55%,
-    transparent 72%
+  left: 0;
+  right: 0;
+  top: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgb(70 84 110 / 0) 0,
+    rgb(70 84 110 / 0.5) 90px,
+    rgb(62 76 104 / 0.6) 220px,
+    rgb(56 68 96 / 0.64)
   );
-  opacity: 0;
-  animation: map-smoke 4.2s ease-out infinite;
-  animation-delay: var(--d, 0s);
 }
-.map-smoke i:nth-child(2) {
-  animation-delay: calc(var(--d, 0s) + 1.4s);
+/* たどった道（金の点線） */
+.map-roads {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
 }
-.map-smoke i:nth-child(3) {
-  animation-delay: calc(var(--d, 0s) + 2.8s);
+.map-road,
+.map-road-shade {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
 }
-/* 滝：白いしぶきが上下に揺れて光る */
-.map-fall {
-  width: 16px;
-  height: 22px;
-  margin: -11px 0 0 -8px;
-  border-radius: 50%;
-  background: radial-gradient(ellipse, rgb(255 255 255 / 0.9), transparent 70%);
-  animation: map-fall 1.6s ease-in-out infinite alternate;
+.map-road-shade {
+  stroke: rgb(58 36 8 / 0.55);
+  stroke-width: 7px;
+  stroke-dasharray: 0.1 12;
 }
-/* 川と海のきらめき：十字の光が ときどき瞬く */
-.map-glint {
-  width: 12px;
-  height: 12px;
-  margin: -6px 0 0 -6px;
+.map-road {
+  stroke: #ffd65a;
+  stroke-width: 4.5px;
+  stroke-dasharray: 0.1 12;
+}
+/* 名札は地図の真ん中の側へ伸ばす（右の半分の入り口は左へ。計画レビューの必須1） */
+.spot-side-left .spot-name,
+.spot-side-left .spot-goal {
+  left: auto;
+  right: calc(50% - 16px);
+  transform: none;
+}
+.spot-side-right .spot-name,
+.spot-side-right .spot-goal {
+  left: calc(50% - 16px);
+  transform: none;
+}
+.spot-side-left .spot-chip {
+  left: auto;
+  right: calc(50% - 16px);
+  animation-name: map-bob-side;
+}
+.spot-side-right .spot-chip {
+  left: calc(50% - 16px);
+  animation-name: map-bob-side;
+}
+.spot-side-left .spot-chip,
+.spot-side-right .spot-chip {
+  transform: none;
+}
+@keyframes map-bob-side {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+/* いまここへ */
+.map-here-btn {
+  position: absolute;
+  right: 12px;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 4;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 16px 6px 10px;
+  border: 2px solid transparent;
+  border-radius: 999px;
   background:
-    linear-gradient(90deg, transparent 42%, #fff 50%, transparent 58%),
-    linear-gradient(0deg, transparent 42%, #fff 50%, transparent 58%);
-  border-radius: 50%;
-  opacity: 0;
-  animation: map-glint 3.6s ease-in-out infinite;
+    linear-gradient(180deg, #1f4252, #0c1e29) padding-box,
+    linear-gradient(180deg, #fff0b8, #d9a440 40%, #8d5f17 70%, #f3d27a) border-box;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.55);
+  color: var(--q-cream);
+  font-size: 15px;
+  font-weight: 900;
+  cursor: pointer;
+  touch-action: manipulation;
+  animation: map-sheet 0.25s ease-out both;
 }
-/* 光るもの：にじむ光が脈打つ */
-.map-glow {
+.map-here-btn:active {
+  transform: translateY(2px);
+}
+.map-here-pin {
   width: 26px;
   height: 26px;
-  margin: -13px 0 0 -13px;
-  border-radius: 50%;
-  opacity: 0.4;
-  animation: map-glow 2.4s ease-in-out infinite alternate;
 }
-.map-glow-orb {
-  background: radial-gradient(
-    circle,
-    rgb(220 240 255 / 0.95),
-    rgb(160 200 255 / 0.4) 45%,
-    transparent 70%
-  );
-}
-.map-glow-beacon {
-  width: 34px;
-  height: 34px;
-  margin: -17px 0 0 -17px;
-  background: radial-gradient(
-    circle,
-    rgb(255 245 180 / 0.95),
-    rgb(255 220 120 / 0.4) 45%,
-    transparent 70%
-  );
-  animation-duration: 1.6s;
-}
-.map-glow-crystal {
-  width: 20px;
-  height: 20px;
-  margin: -10px 0 0 -10px;
-  background: radial-gradient(
-    circle,
-    rgb(230 200 255 / 0.95),
-    rgb(170 120 255 / 0.4) 45%,
-    transparent 70%
-  );
-}
-.map-glow-torch {
-  width: 16px;
-  height: 16px;
-  margin: -8px 0 0 -8px;
-  background: radial-gradient(
-    circle,
-    rgb(255 220 140 / 0.95),
-    rgb(255 150 60 / 0.45) 45%,
-    transparent 70%
-  );
-  animation: map-flicker 0.9s ease-in-out infinite alternate;
-}
-/* 森の蛍：ふわふわ漂って明滅する */
-.map-firefly {
-  width: 6px;
-  height: 6px;
-  margin: -3px 0 0 -3px;
-  border-radius: 50%;
-  background: radial-gradient(circle, #fffbd0, rgb(220 255 120 / 0.7) 50%, transparent 72%);
-  opacity: 0;
-  animation: map-firefly 5s ease-in-out infinite;
-}
-/* 雲：空を ゆっくり横切る */
-.map-cloud {
-  top: 2%;
-  left: 0;
-  width: 34%;
-  height: 7%;
-  border-radius: 50%;
-  background:
-    radial-gradient(ellipse at 30% 60%, rgb(255 255 255 / 0.85), transparent 60%),
-    radial-gradient(ellipse at 62% 45%, rgb(255 255 255 / 0.9), transparent 58%),
-    radial-gradient(ellipse at 50% 70%, rgb(255 255 255 / 0.8), transparent 65%);
-  opacity: 0.75;
-  animation: map-cloud 70s linear infinite;
-}
-.map-cloud-2 {
-  top: 9%;
-  width: 26%;
-  height: 5%;
-  opacity: 0.6;
-  animation-duration: 95s;
-  animation-delay: -40s;
-}
-/* 鳥：3羽が羽ばたきながら空を渡る */
-.map-birds {
-  left: 0;
-  top: 13%;
-  width: 40px;
-  height: 20px;
-  animation: map-birds 26s linear infinite;
-}
-.map-birds i {
+/* ゆびで うごかせるよ（セッションで1回） */
+.map-hint {
   position: absolute;
-  width: 10px;
-  height: 5px;
-  border-top: 2px solid #3a3a48;
-  border-radius: 50% 50% 0 0;
-  animation: map-flap 0.5s ease-in-out infinite alternate;
-}
-.map-birds i:nth-child(1) {
-  left: 0;
-  top: 6px;
-}
-.map-birds i:nth-child(2) {
-  left: 13px;
-  top: 0;
-  animation-delay: 0.15s;
-}
-.map-birds i:nth-child(3) {
-  left: 25px;
-  top: 9px;
-  animation-delay: 0.3s;
-}
-
-@keyframes map-pulse {
-  0%,
-  100% {
-    opacity: 0;
-  }
-  50% {
-    opacity: 0.8;
-  }
-}
-@keyframes map-smoke {
-  0% {
-    opacity: 0;
-    transform: translate(0, 0) scale(0.5);
-  }
-  15% {
-    opacity: 0.9;
-  }
-  100% {
-    opacity: 0;
-    transform: translate(10px, -46px) scale(2.2);
-  }
-}
-@keyframes map-fall {
-  from {
-    opacity: 0.35;
-    transform: translateY(-2px) scale(0.9);
-  }
-  to {
-    opacity: 0.9;
-    transform: translateY(3px) scale(1.1);
-  }
-}
-@keyframes map-glint {
-  0%,
-  70%,
-  100% {
-    opacity: 0;
-    transform: scale(0.3) rotate(0deg);
-  }
-  82% {
-    opacity: 1;
-    transform: scale(1.2) rotate(45deg);
-  }
-}
-@keyframes map-glow {
-  from {
-    opacity: 0.3;
-    transform: scale(0.85);
-  }
-  to {
-    opacity: 0.95;
-    transform: scale(1.15);
-  }
-}
-@keyframes map-flicker {
-  0% {
-    opacity: 0.5;
-    transform: scale(0.9);
-  }
-  40% {
-    opacity: 0.95;
-  }
-  70% {
-    opacity: 0.6;
-    transform: scale(1.1);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-@keyframes map-firefly {
-  0%,
-  100% {
-    opacity: 0;
-    transform: translate(0, 0);
-  }
-  25% {
-    opacity: 1;
-    transform: translate(6px, -8px);
-  }
-  50% {
-    opacity: 0.3;
-    transform: translate(-4px, -14px);
-  }
-  75% {
-    opacity: 1;
-    transform: translate(5px, -6px);
-  }
-}
-@keyframes map-cloud {
-  from {
-    transform: translateX(-110%);
-  }
-  to {
-    transform: translateX(310%);
-  }
-}
-@keyframes map-birds {
-  from {
-    transform: translateX(-60px) translateY(0);
-  }
-  50% {
-    transform: translateX(240px) translateY(-14px);
-  }
-  to {
-    transform: translateX(560px) translateY(6px);
-  }
-}
-@keyframes map-flap {
-  from {
-    transform: scaleY(1);
-  }
-  to {
-    transform: scaleY(-0.6);
-  }
-}
-/* ---- 地図ぜんたいの動き（「まだ地味で、ほぼ静止画に見える」との指摘で足した） ---- */
-/* 雲の影：大きくやわらかな影が、地面をゆっくり斜めに横切る */
-.map-shade {
-  left: 0;
-  top: 0;
-  width: 70%;
-  height: 26%;
-  border-radius: 50%;
-  background: radial-gradient(
-    ellipse,
-    rgb(20 30 50 / 0.3),
-    rgb(20 30 50 / 0.14) 45%,
-    transparent 70%
-  );
-  animation: map-shade 48s linear infinite;
-}
-.map-shade-1 {
-  top: 30%;
-}
-.map-shade-2 {
-  top: 55%;
-  width: 60%;
-  animation-duration: 62s;
-  animation-delay: -24s;
-}
-.map-shade-3 {
-  top: 75%;
-  width: 80%;
-  height: 22%;
-  animation-duration: 55s;
-  animation-delay: -40s;
-}
-/* 光の帯：ときどき、地図の上を斜めに光が流れる */
-.map-sweep {
-  left: 0;
-  top: -20%;
-  width: 34%;
-  height: 140%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgb(255 248 220 / 0.22) 40%,
-    rgb(255 252 235 / 0.36) 50%,
-    rgb(255 248 220 / 0.22) 60%,
-    transparent
-  );
-  opacity: 0;
-  animation: map-sweep 11s ease-in-out infinite;
-}
-/* 空の神殿のまわりの雲：ふくらみながら左右に漂う */
-.map-mist {
-  height: 9%;
-  border-radius: 50%;
-  background:
-    radial-gradient(ellipse at 30% 55%, rgb(255 255 255 / 0.75), transparent 62%),
-    radial-gradient(ellipse at 68% 45%, rgb(255 255 255 / 0.7), transparent 60%);
-  animation: map-mist 16s ease-in-out infinite alternate;
-}
-/* 滝の流れ：白い筋が上から下へ落ち続ける */
-.map-stream {
-  width: 10px;
-  margin-left: -5px;
-  overflow: hidden;
-}
-.map-ambient .map-stream i {
-  position: absolute;
-  left: 2px;
-  top: 0;
-  width: 6px;
-  height: 40%;
-  border-radius: 3px;
-  background: linear-gradient(180deg, transparent, rgb(255 255 255 / 0.9), transparent);
-  animation: map-stream 1.2s linear infinite;
-}
-.map-stream i:nth-child(2) {
-  left: 0;
-  animation-delay: 0.4s;
-}
-.map-stream i:nth-child(3) {
-  left: 4px;
-  animation-delay: 0.8s;
-}
-/* 海の波の光：横に長い光が、ゆれながら明滅する */
-.map-wave {
-  left: 74%;
-  top: 70%;
-  width: 22%;
-  height: 1.4%;
-  border-radius: 50%;
-  background: radial-gradient(ellipse, rgb(255 255 255 / 0.75), transparent 70%);
-  opacity: 0;
-  animation: map-wave 4.5s ease-in-out infinite;
-}
-.map-wave-2 {
-  left: 80%;
-  top: 80%;
-  width: 18%;
-  animation-delay: 1.5s;
-}
-.map-wave-3 {
-  left: 70%;
-  top: 92%;
-  width: 26%;
-  animation-delay: 3s;
-}
-/* 灯台の光の筋：灯台の頭から、光が左右へ振れる */
-.map-beam {
-  left: 86.2%;
-  top: 81.5%;
-  width: 26%;
-  height: 6%;
-  transform-origin: 0 50%;
-  clip-path: polygon(0 38%, 100% 0, 100% 100%, 0 62%);
-  background: linear-gradient(
-    90deg,
-    rgb(255 252 215 / 0.95),
-    rgb(255 245 180 / 0.7) 45%,
-    rgb(255 240 160 / 0.3) 80%,
-    transparent
-  );
-  animation: map-beam 5s ease-in-out infinite;
-}
-/* 塔の玉から立ちのぼる光の粒 */
-.map-orb-mote {
-  left: 83.5%;
-  top: 14.8%;
-  width: 6px;
-  height: 6px;
-  margin: -3px 0 0 -3px;
-  border-radius: 50%;
-  background: radial-gradient(circle, #ffffff, rgb(170 210 255 / 0.8) 50%, transparent 72%);
-  opacity: 0;
-  animation: map-orb-mote 3.2s ease-out infinite;
-}
-/* 雪の村に降る雪 */
-.map-snow {
   left: 50%;
-  top: 41%;
-  width: 50%;
-  height: 25%;
-  overflow: hidden;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px 8px 10px;
+  border-radius: 999px;
+  background: rgb(6 16 21 / 0.78);
+  border: 1.5px solid #a8842f;
+  color: var(--q-cream);
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateX(-50%);
 }
-.map-ambient .map-snow i {
-  position: absolute;
-  top: -4%;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #ffffff;
-  box-shadow: 0 0 2px 1px rgb(120 150 190 / 0.6);
-  opacity: 0;
-  animation: map-snow 6s linear infinite;
+.map-hint-finger {
+  width: 26px;
+  height: 26px;
+  animation: map-finger 1.6s ease-in-out infinite;
 }
-.map-snow i:nth-child(3n) {
-  width: 3px;
-  height: 3px;
-}
-/* 森に舞い落ちる葉 */
-.map-leaf {
-  width: 9px;
-  height: 6px;
-  border-radius: 80% 0 80% 0;
-  background: linear-gradient(135deg, #a8d860, #4e8a2c);
-  opacity: 0;
-  animation: map-leaf 9s ease-in-out infinite;
-}
-/* 2つめの鳥の群れ：低いところを、逆向きに渡る */
-.map-birds-2 {
-  top: 36%;
-  animation-name: map-birds-back;
-  animation-duration: 34s;
-  animation-delay: -12s;
-}
-
-@keyframes map-shade {
-  from {
-    transform: translate(-80%, -10%);
-  }
-  to {
-    transform: translate(150%, 12%);
-  }
-}
-@keyframes map-sweep {
-  0%,
-  55% {
-    opacity: 0;
-    transform: translateX(-120%) rotate(18deg);
-  }
-  62% {
-    opacity: 1;
-  }
-  90% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translateX(330%) rotate(18deg);
-  }
-}
-@keyframes map-mist {
-  from {
-    transform: translateX(-6%) scale(1);
-    opacity: 0.55;
-  }
-  to {
-    transform: translateX(10%) scale(1.12);
-    opacity: 0.9;
-  }
-}
-@keyframes map-stream {
-  from {
-    transform: translateY(-110%);
-    opacity: 0;
-  }
-  20% {
-    opacity: 1;
-  }
-  to {
-    transform: translateY(260%);
-    opacity: 0;
-  }
-}
-@keyframes map-wave {
+@keyframes map-finger {
   0%,
   100% {
-    opacity: 0;
-    transform: translateX(0) scaleX(0.6);
+    transform: translateY(6px);
   }
   50% {
-    opacity: 0.9;
-    transform: translateX(-8%) scaleX(1.1);
-  }
-}
-@keyframes map-beam {
-  0%,
-  100% {
-    opacity: 0.15;
-    transform: rotate(-200deg) scaleX(0.7);
-  }
-  50% {
-    opacity: 0.85;
-    transform: rotate(-160deg) scaleX(1);
-  }
-}
-@keyframes map-orb-mote {
-  0% {
-    opacity: 0;
-    transform: translate(0, 0) scale(0.6);
-  }
-  20% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translate(6px, -34px) scale(1.2);
-  }
-}
-@keyframes map-snow {
-  0% {
-    opacity: 0;
-    transform: translate(0, 0);
-  }
-  10% {
-    opacity: 0.95;
-  }
-  50% {
-    transform: translate(8px, 80px);
-  }
-  90% {
-    opacity: 0.9;
-  }
-  100% {
-    opacity: 0;
-    transform: translate(-4px, 160px);
-  }
-}
-@keyframes map-leaf {
-  0% {
-    opacity: 0;
-    transform: translate(0, 0) rotate(0deg);
-  }
-  10% {
-    opacity: 1;
-  }
-  50% {
-    transform: translate(18px, 45px) rotate(160deg);
-  }
-  90% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translate(-6px, 90px) rotate(320deg);
-  }
-}
-@keyframes map-birds-back {
-  from {
-    transform: translateX(560px) translateY(0) scale(-0.8, 0.8);
-  }
-  50% {
-    transform: translateX(260px) translateY(10px) scale(-0.8, 0.8);
-  }
-  to {
-    transform: translateX(-60px) translateY(-4px) scale(-0.8, 0.8);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .map-ambient {
-    display: none;
+    transform: translateY(-6px);
   }
 }
 
@@ -1097,7 +643,7 @@
   --at-tile: rgb(4 22 32 / 0.55);
   --at-line: rgb(120 200 230 / 0.55);
 }
-.sheetm.win.at-desert {
+.sheetm.win.at-ruins {
   --at-bg1: #7e5628;
   --at-bg2: #3a240e;
   --at-frame: linear-gradient(180deg, #fff0b8, #e0aa4a 35%, #8a5a1a 70%, #f3d27a);
@@ -1133,7 +679,7 @@
   --at-tile: rgb(16 8 36 / 0.55);
   --at-line: rgb(190 150 240 / 0.55);
 }
-.sheetm.win.at-temple {
+.sheetm.win.at-skytemple {
   --at-bg1: #3c6ea4;
   --at-bg2: #173356;
   --at-frame: linear-gradient(180deg, #ffffff, #f0dca0 35%, #b08a3a 70%, #fff4c8);
@@ -1150,6 +696,78 @@
   --at-accent: #ff9e8c;
   --at-tile: rgb(26 6 10 / 0.6);
   --at-line: rgb(220 120 110 / 0.55);
+}
+.sheetm.win.at-fruit {
+  --at-bg1: #3f7a3a;
+  --at-bg2: #18361a;
+  --at-frame: linear-gradient(180deg, #fff4c0, #f0a850 35%, #8a4a1a 70%, #ffd890);
+  --at-title: #fff8e0;
+  --at-accent: #ffcf7a;
+  --at-tile: rgb(14 34 12 / 0.55);
+  --at-line: rgb(240 190 110 / 0.55);
+}
+.sheetm.win.at-festival {
+  --at-bg1: #8a2c3c;
+  --at-bg2: #3a0f18;
+  --at-frame: linear-gradient(180deg, #fff0c8, #f0b048 35%, #9a3a2a 70%, #ffd88a);
+  --at-title: #fff0e6;
+  --at-accent: #ffc46a;
+  --at-tile: rgb(40 8 14 / 0.55);
+  --at-line: rgb(250 170 120 / 0.55);
+}
+.sheetm.win.at-observatory {
+  --at-bg1: #28306e;
+  --at-bg2: #0c1030;
+  --at-frame: linear-gradient(180deg, #f4f6ff, #aab4e8 35%, #3c4690 70%, #dfe4ff);
+  --at-title: #f2f4ff;
+  --at-accent: #ffe58a;
+  --at-tile: rgb(6 8 30 / 0.55);
+  --at-line: rgb(170 180 240 / 0.55);
+}
+.sheetm.win.at-volcano {
+  --at-bg1: #7a2a14;
+  --at-bg2: #2c0a04;
+  --at-frame: linear-gradient(180deg, #ffe0a8, #f07a2a 35%, #7a2008 70%, #ffb070);
+  --at-title: #fff0e0;
+  --at-accent: #ffa04a;
+  --at-tile: rgb(30 6 2 / 0.6);
+  --at-line: rgb(250 130 70 / 0.55);
+}
+.sheetm.win.at-seatemple {
+  --at-bg1: #16707a;
+  --at-bg2: #06303a;
+  --at-frame: linear-gradient(180deg, #effffd, #86dcd6 35%, #1e7a7a 70%, #c4f2ee);
+  --at-title: #ecfffd;
+  --at-accent: #9ff0e6;
+  --at-tile: rgb(2 26 30 / 0.55);
+  --at-line: rgb(120 220 210 / 0.55);
+}
+.sheetm.win.at-toyland {
+  --at-bg1: #6a3c8a;
+  --at-bg2: #2a1240;
+  --at-frame: linear-gradient(180deg, #fff6d0, #f8c050 35%, #c0406a 70%, #ffe08a);
+  --at-title: #fff6ff;
+  --at-accent: #ffd06a;
+  --at-tile: rgb(26 8 36 / 0.55);
+  --at-line: rgb(250 170 210 / 0.55);
+}
+.sheetm.win.at-ice {
+  --at-bg1: #3a7aa4;
+  --at-bg2: #123250;
+  --at-frame: linear-gradient(180deg, #ffffff, #bfe6f8 35%, #4a8ab0 70%, #eaf8ff);
+  --at-title: #f4fdff;
+  --at-accent: #bff0ff;
+  --at-tile: rgb(8 26 44 / 0.5);
+  --at-line: rgb(190 235 255 / 0.6);
+}
+.sheetm.win.at-darkforest {
+  --at-bg1: #2e3a40;
+  --at-bg2: #0e1416;
+  --at-frame: linear-gradient(180deg, #e6f0d0, #8aa07a 35%, #34402c 70%, #c8d8b0);
+  --at-title: #eaf6e0;
+  --at-accent: #b8f0a0;
+  --at-tile: rgb(6 12 10 / 0.6);
+  --at-line: rgb(150 200 150 / 0.5);
 }
 .sheetm.win.at {
   background:

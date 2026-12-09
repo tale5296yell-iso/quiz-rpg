@@ -3,7 +3,12 @@
 // - 本番の問題が、index.html から読むエントリーのチャンクではなく、別のチャンクにある（design.md 9.4）
 // - JS のチャンクが大きすぎない。検索よけの meta と、キャッシュのヘッダー（_headers）がある（M6 の D4・D5）
 
-import { MAX_IMAGE_BYTES, MAX_MEDIA_TOTAL_BYTES } from './art-limits.ts'
+import {
+  MAP_TILE_PREFIX,
+  MAX_IMAGE_BYTES,
+  MAX_MAP_TILE_BYTES,
+  MAX_MEDIA_TOTAL_BYTES,
+} from './art-limits.ts'
 
 export type DistFile = { readonly path: string; readonly content: string }
 /** dist の画像・音のファイル（パスは dist からの相対、区切りは /） */
@@ -131,6 +136,12 @@ export type DistReport = {
   readonly notes: readonly string[]
 }
 
+/** dist の地図のタイル（assets/world-map-1-xxxx.webp・assets/world-map-1@960-xxxx.webp。M14 の D3） */
+export function isMapTilePath(path: string): boolean {
+  const file = path.replaceAll('\\', '/').split('/').pop() ?? ''
+  return file.startsWith(MAP_TILE_PREFIX)
+}
+
 export function checkDist(input: DistCheckInput): DistReport {
   const errors: string[] = []
   const notes: string[] = []
@@ -173,9 +184,10 @@ export function checkDist(input: DistCheckInput): DistReport {
   let mediaTotal = 0
   for (const file of media) {
     mediaTotal += file.bytes
-    if (file.bytes > MAX_IMAGE_BYTES)
+    const limit = isMapTilePath(file.path) ? MAX_MAP_TILE_BYTES : MAX_IMAGE_BYTES
+    if (file.bytes > limit)
       errors.push(
-        `${file.path} が ${Math.round(file.bytes / 1000)}kB あります（1つの上限 ${MAX_IMAGE_BYTES / 1000}kB）`,
+        `${file.path} が ${Math.round(file.bytes / 1000)}kB あります（1つの上限 ${limit / 1000}kB）`,
       )
     if (RAW_ART_EXTENSIONS.some((ext) => file.path.toLowerCase().endsWith(ext)))
       errors.push(

@@ -1,9 +1,14 @@
 // 加工した絵のファイルの検査（M8 の D5）。純粋関数：ファイルの一覧（名前・バイト数・WebP の大きさ）を受け取る。
 // validate-content が使う。参照（monsters.json・areas.json → art.json）の検査は parseContent。
 
-import { artSetFileList, backdropFile } from '../../src/data/art.ts'
+import { artSetFileList, backdropFile, mapTileFiles } from '../../src/data/art.ts'
 import type { ArtCatalog } from '../../src/data/schema.ts'
-import { ASPECT_TOLERANCE, MAX_IMAGE_BYTES } from './art-limits.ts'
+import {
+  ASPECT_TOLERANCE,
+  MAP_TILE_PREFIX,
+  MAX_IMAGE_BYTES,
+  MAX_MAP_TILE_BYTES,
+} from './art-limits.ts'
 
 export type ArtFile = {
   /** src/assets/art からの名前（拡張子なし。例 "monsters/kinokon-blink"） */
@@ -54,24 +59,44 @@ export function checkArtFiles(catalog: ArtCatalog, files: readonly ArtFile[]): A
     }
   }
 
+  const mapTileFileNames = new Set<string>()
   for (const [name, backdrop] of Object.entries(catalog.backdrops)) {
-    const file = backdropFile(name)
-    used.add(file)
-    const found = byName.get(file)
-    if (found === undefined) {
-      errors.push(`${where(file)}: ファイルがありません（art.json の背景 ${name}）`)
-      continue
-    }
-    if (found.size === null) {
-      errors.push(`${where(file)}: WebP として読めません`)
-      continue
-    }
-    // 縦横の比（画面に合わせて置く計算に使う。M10 の D1）
-    const actual = found.size.width / found.size.height
-    if (Math.abs(actual - backdrop.aspect) / actual > ASPECT_TOLERANCE) {
+    // 地図は絵のファイルを持たない（タイルの並びだけ。M14 の D2）
+    if (backdrop.kind === 'map') continue
+    if (backdrop.kind === 'mapTile' && !name.startsWith(MAP_TILE_PREFIX)) {
       errors.push(
-        `art.json backdrops.${name}.aspect: ${backdrop.aspect} が絵（${found.size.width}×${found.size.height}＝${actual.toFixed(4)}）と合いません（pnpm art で書き直します）`,
+        `art.json backdrops.${name}: 地図のタイルの名前は ${MAP_TILE_PREFIX} で始めます（check-dist が名前で見分けるため）`,
       )
+    }
+    // 地図のタイルは幅ごとのファイル、ほかは1つ
+    const expected =
+      backdrop.kind === 'mapTile'
+        ? mapTileFiles(name, backdrop.widths)
+        : [{ width: null, file: backdropFile(name) }]
+    for (const { width, file } of expected) {
+      used.add(file)
+      if (backdrop.kind === 'mapTile') mapTileFileNames.add(file)
+      const found = byName.get(file)
+      if (found === undefined) {
+        errors.push(`${where(file)}: ファイルがありません（art.json の背景 ${name}）`)
+        continue
+      }
+      if (found.size === null) {
+        errors.push(`${where(file)}: WebP として読めません`)
+        continue
+      }
+      if (width !== null && found.size.width !== width) {
+        errors.push(
+          `${where(file)}: 幅が ${found.size.width}px です（art.json の widths は ${width}。pnpm art で書き直します）`,
+        )
+      }
+      // 縦横の比（画面に合わせて置く計算に使う。M10 の D1）
+      const actual = found.size.width / found.size.height
+      if (Math.abs(actual - backdrop.aspect) / actual > ASPECT_TOLERANCE) {
+        errors.push(
+          `art.json backdrops.${name}.aspect: ${backdrop.aspect} が絵（${found.size.width}×${found.size.height}＝${actual.toFixed(4)}）と合いません（pnpm art で書き直します）`,
+        )
+      }
     }
   }
 
@@ -81,10 +106,9 @@ export function checkArtFiles(catalog: ArtCatalog, files: readonly ArtFile[]): A
   }
 
   for (const file of files) {
-    if (file.bytes > MAX_IMAGE_BYTES) {
-      errors.push(
-        `${where(file.name)}: 大きすぎます（${file.bytes} バイト。上限 ${MAX_IMAGE_BYTES}）`,
-      )
+    const limit = mapTileFileNames.has(file.name) ? MAX_MAP_TILE_BYTES : MAX_IMAGE_BYTES
+    if (file.bytes > limit) {
+      errors.push(`${where(file.name)}: 大きすぎます（${file.bytes} バイト。上限 ${limit}）`)
     }
     if (!used.has(file.name))
       warnings.push(`${where(file.name)}: art.json のどこからも使われていません`)

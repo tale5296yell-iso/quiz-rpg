@@ -74,7 +74,7 @@ export function TitleScreen({ state, dispatch, guard, onOpenAdmin }: TitleScreen
   const name = toPlainText(say(TITLE.gameName))
   const logo = Object.entries(catalog.backdrops).find(([, b]) => b.kind === 'logo')
   const logoUrl = logo === undefined ? null : backdropUrl(logo[0], ART_URLS)
-  const logoAspect = logo?.[1].aspect ?? 1
+  const logoAspect = logo?.[1].kind === 'logo' ? logo[1].aspect : 1
   const start = guard(() =>
     dispatch({
       type: 'navigate',

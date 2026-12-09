@@ -1,8 +1,10 @@
-// 冒険の地図（design.md 6.1・4.11・4.14、M10 の D1・D5・D6）：地図の絵の上に、道の順の入り口。
-// 上の帯：プレイヤーの札（押すとステータス）・［図鑑］・［設定］。入り口を押すとエリアの窓。
-// 地図の絵がないとき（fixtures）は、入り口を順に並べたボタンで出す。判断は mapView（純粋関数）。
+// 冒険の地図（design.md 6.1・4.11・4.14、M10 の D1・D5・D6、M14）：タイルを積んだ縦長の地図の上に、道の順の入り口。
+// 指・マウス・ホイールで動かす（MapViewport）。行けない所は霧のとばり、クリアした区間に たどった道。
+// 上の帯：プレイヤーの札（押すとステータス）・［図鑑］・［設定］。入り口を押すとステージ一覧（錠・準備中は一言の窓）。
+// 地図の絵がないとき（fixtures）は、入り口を順に並べたボタンで出す。判断は mapView・panView（純粋関数）。
 
 import { type CSSProperties, useState } from 'react'
+import { mapTileFiles } from '../../../data/art.ts'
 import { toPlainText } from '../../../data/furigana.ts'
 import { ART_URLS } from '../../../data/load.ts'
 import { playerStatus } from '../../../game/save.ts'
@@ -11,30 +13,37 @@ import { COMMON, MAP, MAP_UPCOMING, STORAGE } from '../../../text/screens.ts'
 import { Bar } from '../../components/Bar.tsx'
 import { CmdButton } from '../../components/CmdButton.tsx'
 import { Emblem, Icon } from '../../components/Icon.tsx'
-import { PlacedArt } from '../../components/PlacedArt.tsx'
 import { Ruby } from '../../components/Ruby.tsx'
 import { StorageNotice } from '../../components/StorageNotice.tsx'
 import { Window } from '../../components/Window.tsx'
-import { backdropUrl } from '../../view/artView.ts'
 import {
   areaSheet,
+  fogEdge,
+  labelSide,
   MAP_INSETS,
+  type MapLayout,
+  mapLayout,
   mapSpots,
   nextGoal,
-  placeMap,
   type SpotView,
+  tileLoadOrder,
+  traveledRoads,
   worldMap,
 } from '../../view/mapView.ts'
 import type { PlayProps } from '../shared.ts'
 import { AreaSheetWindow, goalText } from './AreaSheet.tsx'
-import { MapAmbient } from './MapAmbient.tsx'
+import { MapViewport } from './MapViewport.tsx'
 
 const UPCOMING_NAMES: Readonly<Record<string, string>> = Object.fromEntries(
   Object.entries(MAP_UPCOMING).map(([id, entry]) => [id, say(entry)]),
 )
 
-/** 小さな動き（MapAmbient）の位置は、この地図の絵に合わせてある */
-const WORLD_MAP_ART = 'world-map'
+/** 霧のとばりの下のふちを、錠の入り口の点からこれだけ下に置く（px。名札と錠も霧の中に入れる） */
+const FOG_BELOW = 64
+/** 先に読むタイルの数（いまここ に近い順。ほかは後から。M14 の D8） */
+const EAGER_TILES = 2
+/** タイルを読み終わるまでの下地の色（下から。草原・雪と工場・夕やみの森・雲の上） */
+const TILE_GROUND = ['#8fbf6a', '#d8e4ea', '#6f6a96', '#7a7f99'] as const
 
 /** 上の帯の高さを画面と共有する（mapView.MAP_INSETS） */
 const MAP_VARS = { '--map-top': `${MAP_INSETS.top}px` } as CSSProperties
@@ -48,9 +57,13 @@ export function MapScreen(props: MapScreenProps) {
   const { state, save, ctx, dispatch, guard, justCleared = false } = props
   const mode = save.profile.display
   const [selected, setSelected] = useState<string | null>(null)
+  const [afterClear, setAfterClear] = useState<string | null>(null)
   const map = worldMap(ctx.content.art)
-  const url = map === null ? null : backdropUrl(map.name, ART_URLS)
+  const layout = map === null ? null : mapLayout(ctx.content.art, map.backdrop)
   const spots = mapSpots(ctx.content.areas, ctx.content.art, save, UPCOMING_NAMES)
+  const hereSpot = spots.find((s) => s.marks.here) ?? null
+  const fogY = fogEdge(spots)
+  const roads = map === null || layout === null ? [] : traveledRoads(spots, map.backdrop, layout)
   const status = playerStatus(save, ctx.balance)
   const hp = save.run?.hp ?? status.maxHp
   const mp = save.run?.mp ?? status.maxMp
@@ -58,6 +71,12 @@ export function MapScreen(props: MapScreenProps) {
   const openSheet = open === null ? null : areaSheet(open)
   const lastCleared = save.progress.clearedAreaIds.at(-1)
   const clearedArea = lastCleared === undefined ? undefined : ctx.index.areaById.get(lastCleared)
+  // クリアした窓を閉じたら、旗の立ったエリアの次の入り口へ寄せる（新しく行ける所を見せる。M14 の D5）
+  const nextAfterClear = spots[spots.findIndex((s) => s.id === afterClear) + 1] ?? null
+  const glideTo =
+    afterClear === null || nextAfterClear?.pos == null
+      ? null
+      : { y: nextAfterClear.pos[1], key: afterClear }
 
   const spotButton = (spot: SpotView, i: number) => {
     // クリア済みで「いまここ」のときは、札の下につぎの目標（D1・D5。窓を開かなくても見える）
@@ -71,7 +90,7 @@ export function MapScreen(props: MapScreenProps) {
       spot.marks.flag ? 'spot-flag' : '',
       spot.marks.soon ? 'spot-soon' : '',
       spot.marks.locked ? 'spot-locked' : '',
-      spot.pos !== null && spot.pos[1] < 0.3 ? 'spot-low' : '',
+      spot.pos === null ? '' : `spot-side-${labelSide(spot.pos)}`,
       justCleared && spot.id === lastCleared ? 'spot-raise' : '',
     ].join(' ')
     return (
@@ -79,6 +98,7 @@ export function MapScreen(props: MapScreenProps) {
         key={spot.id}
         type="button"
         data-spot={spot.id}
+        data-y={spot.pos?.[1]}
         className={classes}
         style={
           spot.pos === null
@@ -92,7 +112,6 @@ export function MapScreen(props: MapScreenProps) {
             : setSelected(spot.id),
         )}
       >
-        {spot.marks.locked ? <span className="spot-fog" aria-hidden="true" /> : null}
         <span className="spot-pin" aria-hidden="true">
           {spot.marks.flag ? <Flag /> : null}
           {spot.marks.locked ? <Lock /> : null}
@@ -119,11 +138,42 @@ export function MapScreen(props: MapScreenProps) {
 
   return (
     <main className="q-screen q-root map-screen" style={MAP_VARS}>
-      {map !== null ? (
-        <PlacedArt url={url} place={(box) => placeMap(box, map.backdrop)} className="map-art">
-          {map.name === WORLD_MAP_ART ? <MapAmbient /> : null}
-          {spots.map(spotButton)}
-        </PlacedArt>
+      {map !== null && layout !== null ? (
+        <MapViewport
+          heightRatio={layout.height}
+          focusY={hereSpot?.pos?.[1] ?? null}
+          memoryKey={save.id}
+          glideTo={glideTo}
+          label={toPlainText(say(MAP.heading))}
+          hereAria={toPlainText(say(MAP.backToHere))}
+          hereLabel={
+            <>
+              <HerePin />
+              <Ruby text={say(MAP.backToHere)} mode={mode} />
+            </>
+          }
+          hint={
+            <>
+              <Finger />
+              <Ruby text={say(MAP.dragHint)} mode={mode} />
+            </>
+          }
+        >
+          {(width) => (
+            <>
+              <MapTiles layout={layout} width={width} focusY={hereSpot?.pos?.[1] ?? 1} />
+              {fogY === null ? null : (
+                <div
+                  className="map-fog"
+                  aria-hidden="true"
+                  style={{ height: fogY * layout.height * width + FOG_BELOW }}
+                />
+              )}
+              <MapRoads roads={roads} heightRatio={layout.height} />
+              {spots.map(spotButton)}
+            </>
+          )}
+        </MapViewport>
       ) : (
         // 地図の絵がないとき（fixtures）：入り口を道の順（下から上）に並べる
         <div className="map-list">{[...spots].reverse().map(spotButton)}</div>
@@ -211,7 +261,10 @@ export function MapScreen(props: MapScreenProps) {
             <CmdButton
               variant="primary"
               wide
-              onClick={guard(() => dispatch({ type: 'navigate', route: 'map', now: Date.now() }))}
+              onClick={guard(() => {
+                setAfterClear(clearedArea.id)
+                dispatch({ type: 'navigate', route: 'map', now: Date.now() })
+              })}
             >
               <Ruby text={say(COMMON.close)} mode={mode} />
             </CmdButton>
@@ -219,6 +272,118 @@ export function MapScreen(props: MapScreenProps) {
         </div>
       ) : null}
     </main>
+  )
+}
+
+/** タイル（下から順。上のタイルが上に重なり、下のふちを fade の高さでぼかす。M14 の D2・D8） */
+function MapTiles({
+  layout,
+  width,
+  focusY,
+}: {
+  readonly layout: MapLayout
+  readonly width: number
+  readonly focusY: number
+}) {
+  const order = tileLoadOrder(layout, focusY)
+  return (
+    <>
+      {layout.tiles.map((tile, i) => {
+        const files = mapTileFiles(tile.name, tile.widths)
+        const srcSet = files.flatMap((f) => {
+          const url = ART_URLS[f.file]
+          return url === undefined ? [] : [`${url} ${f.width}w`]
+        })
+        const smallest = files.at(-1)
+        const src = smallest === undefined ? undefined : ART_URLS[smallest.file]
+        const eager = order.indexOf(i) < EAGER_TILES
+        return (
+          <div
+            key={tile.name}
+            className={`map-tile ${tile.fade > 0 ? 'map-tile-fade' : ''}`}
+            style={
+              {
+                top: tile.top * width,
+                height: tile.height * width,
+                '--fade': `${tile.fade * width}px`,
+                '--ground': TILE_GROUND[i] ?? TILE_GROUND[0],
+              } as CSSProperties
+            }
+          >
+            {src === undefined ? null : (
+              <img
+                src={src}
+                srcSet={srcSet.join(', ')}
+                sizes={`${Math.round(width)}px`}
+                alt=""
+                draggable={false}
+                decoding="async"
+                fetchPriority={eager ? 'high' : 'low'}
+              />
+            )}
+          </div>
+        )
+      })}
+    </>
+  )
+}
+
+/** たどった道（クリアした区間の金の点線。M14 の D7）。点は地図全体の割合 */
+function MapRoads({
+  roads,
+  heightRatio,
+}: {
+  readonly roads: readonly (readonly (readonly [number, number])[])[]
+  readonly heightRatio: number
+}) {
+  if (roads.length === 0) return null
+  const h = heightRatio * 1000
+  const points = (road: readonly (readonly [number, number])[]) =>
+    road.map(([x, y]) => `${(x * 1000).toFixed(1)},${(y * h).toFixed(1)}`).join(' ')
+  return (
+    <svg
+      className="map-roads"
+      viewBox={`0 0 1000 ${h.toFixed(1)}`}
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      {roads.map((road) => (
+        <g key={points(road)}>
+          <polyline className="map-road-shade" points={points(road)} />
+          <polyline className="map-road" points={points(road)} />
+        </g>
+      ))}
+    </svg>
+  )
+}
+
+/** ［いまここへ］の印 */
+function HerePin() {
+  return (
+    <svg className="map-here-pin" viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M12 22s7-7.2 7-12.5A7 7 0 0 0 5 9.5C5 14.8 12 22 12 22Z"
+        fill="url(#gGold)"
+        stroke="#5a3a0e"
+        strokeWidth="1.4"
+      />
+      <circle cx="12" cy="9.5" r="2.6" fill="#fff6d8" stroke="#5a3a0e" strokeWidth="1" />
+    </svg>
+  )
+}
+
+/** 「ゆびで うごかせるよ」の指（上下にゆれる。map.css） */
+function Finger() {
+  return (
+    <svg className="map-hint-finger" viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M9 11V4.5a1.5 1.5 0 0 1 3 0V10l5.2 1.1a2 2 0 0 1 1.6 2.2l-.6 4.6A3 3 0 0 1 15.2 20.5H11a3 3 0 0 1-2.4-1.2L5.4 15a1.6 1.6 0 0 1 2.4-2.1Z"
+        fill="#fff6e6"
+        stroke="#3a2408"
+        strokeWidth="1.4"
+        strokeLinejoin="round"
+      />
+    </svg>
   )
 }
 

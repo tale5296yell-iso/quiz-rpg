@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 import artJson from '../../data/art.json'
 import { ArtCatalogSchema } from '../../data/schema.ts'
 import { FIELD_INSETS, FIELD_MARGIN, fieldNeedPoints, placeField } from './fieldView.ts'
-import { MAP_INSETS, MAP_MARGIN, placeMap, worldMap } from './mapView.ts'
+import { mapLayout, worldMap } from './mapView.ts'
 import { isPointSafe, placeArt } from './placeView.ts'
 
 const catalog = ArtCatalogSchema.parse(artJson)
@@ -41,17 +41,13 @@ describe('placeArt', () => {
   })
 })
 
-describe('本番の地図：8つの入り口が、3つの画面で上の帯の下に入る（C5）', () => {
+describe('本番の地図：タイル4枚・入り口16・道15（M14 の D1・D2）', () => {
   const map = worldMap(catalog)
-  it('地図がある', () => {
-    expect(map?.backdrop.spots).toHaveLength(8)
-  })
-  it.each(BOXES)('%o', (box) => {
-    if (map === null) throw new Error('地図がありません')
-    const p = placeMap(box, map.backdrop)
-    for (const s of map.backdrop.spots) {
-      expect(isPointSafe(box, p, [s.x, s.y], MAP_INSETS, MAP_MARGIN), s.area).toBe(true)
-    }
+  it('地図があり、タイルを積める', () => {
+    expect(map?.backdrop.tiles).toHaveLength(4)
+    expect(map?.backdrop.spots).toHaveLength(16)
+    expect(map?.backdrop.road).toHaveLength(15)
+    expect(map === null ? null : mapLayout(catalog, map.backdrop)).not.toBeNull()
   })
 })
 

@@ -48,6 +48,20 @@ export function backdropFile(name: string): string {
   return `${BACKDROP_ART_DIR}/${name}`
 }
 
+/**
+ * 地図のタイルのファイル（M14 の D3）。いちばん大きい幅は <名前>、ほかは <名前>@<幅>。
+ * widths は大きい順（スキーマが確かめる）
+ */
+export function mapTileFiles(
+  name: string,
+  widths: readonly number[],
+): { readonly width: number; readonly file: string }[] {
+  return widths.map((width, i) => ({
+    width,
+    file: i === 0 ? backdropFile(name) : backdropFile(`${name}@${width}`),
+  }))
+}
+
 /** ファイルのパス（src/assets/art からの相対、/ 区切り）から名前を作る。webp でなければ null */
 export function artNameFromPath(path: string): string | null {
   const normalized = path.replace(/\\/g, '/')

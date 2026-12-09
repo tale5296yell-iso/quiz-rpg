@@ -336,7 +336,39 @@ function checkArt(
       if (i < last) error(where, `エリア ${area.id} の入り口が order の順に並んでいません`)
       last = Math.max(last, i)
     }
+    // タイル（M14 の D2）：どれも mapTile の背景。入り口と道の点のタイルは範囲の中。道は入り口の数 − 1 本
+    const tileCount = backdrop.tiles.length
+    for (const [t, tile] of backdrop.tiles.entries()) {
+      usedBackdrops.add(tile)
+      const found = art.backdrops[tile]
+      if (found === undefined)
+        error(`art.json backdrops.${name}.tiles[${t}]`, `背景 ${tile} がありません`)
+      else if (found.kind !== 'mapTile')
+        error(
+          `art.json backdrops.${name}.tiles[${t}]`,
+          `背景 ${tile} は ${found.kind} の背景です（mapTile を書きます）`,
+        )
+    }
+    for (const [i, spot] of backdrop.spots.entries()) {
+      if (spot.tile >= tileCount)
+        error(`${where}[${i}]`, `tile ${spot.tile} がタイルの範囲（0〜${tileCount - 1}）の外です`)
+    }
+    if (backdrop.road.length !== backdrop.spots.length - 1)
+      error(
+        `art.json backdrops.${name}.road`,
+        `道は入り口の数 − 1（${backdrop.spots.length - 1}）本です（今 ${backdrop.road.length} 本）`,
+      )
+    for (const [i, segment] of backdrop.road.entries()) {
+      for (const [j, point] of segment.entries()) {
+        if (point.tile >= tileCount)
+          error(
+            `art.json backdrops.${name}.road[${i}][${j}]`,
+            `tile ${point.tile} がタイルの範囲（0〜${tileCount - 1}）の外です`,
+          )
+      }
+    }
   }
+  // 地図のタイルは、どれかの地図から使われる（下の「使っていない背景」の警告で知らせる）
   for (const name of Object.keys(art.backdrops)) {
     if (!usedBackdrops.has(name))
       warning(`art.json backdrops.${name}`, 'どのエリアも使っていない背景です')

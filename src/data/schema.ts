@@ -110,9 +110,23 @@ export type ArtSet = z.infer<typeof ArtSetSchema>
 /** 背景の縦横の比（幅÷高さ）。pnpm art が書き、validate-content が WebP と照らす（M10 の D1） */
 const aspect = z.number().positive()
 
-/** 地図の入り口（area はエリアの ID。まだ作っていないエリアの仮の ID も書く。M10 の D1） */
-export const MapSpotSchema = z.strictObject({ area: slug, x: ratio, y: ratio })
+/** 地図のタイルの中の点（tile は下から 0 始まり。x・y はそのタイルの中の 0〜1。M14 の D2） */
+export const MapPointSchema = z.strictObject({ tile: z.int().min(0), x: ratio, y: ratio })
+export type MapPoint = z.infer<typeof MapPointSchema>
+
+/** 地図の入り口（area はエリアの ID。まだ作っていないエリアの仮の ID も書く。M10 の D1・M14 の D2） */
+export const MapSpotSchema = z.strictObject({
+  area: slug,
+  tile: z.int().min(0),
+  x: ratio,
+  y: ratio,
+})
 export type MapSpot = z.infer<typeof MapSpotSchema>
+
+/** タイルを重ねる割合の上限（タイルの高さに対する。M14 の D2） */
+export const MAP_OVERLAP_MAX = 0.2
+/** 画像の書き出しの幅（px） */
+const artWidth = z.int().min(64)
 
 /**
  * 背景。戦闘（focusY：たての見せる位置）と、一人称のフィールド（消失点・看板・出会いの位置）と、
@@ -126,13 +140,29 @@ export const BackdropSchema = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('logo'), aspect }),
   /** エリアの窓の絵（M10。透明な背景の枠と地。地図で入り口を押したときの窓に敷き、文字とボタンは上に重ねる） */
   z.strictObject({ kind: z.literal('sheet'), aspect }),
+  /**
+   * 冒険の地図（M14 の D2）：タイル（mapTile の背景）を下から順に積む。絵のファイルは持たない。
+   * 上のタイルを下のタイルの上に overlap（タイルの高さに対する割合）だけ重ねる。
+   * road[i] は入り口 i から i+1 への道の点（入り口の数 − 1 本）
+   */
   z.strictObject({
     kind: z.literal('map'),
-    aspect,
+    tiles: z.array(slug).min(1),
+    overlap: z.number().min(0).max(MAP_OVERLAP_MAX),
     spots: z
       .array(MapSpotSchema)
       .min(1)
       .refine((spots) => unique(spots.map((s) => s.area)), '入り口のエリアが重複しています'),
+    road: z.array(z.array(MapPointSchema).min(1)),
+  }),
+  /** 地図のタイル1枚（M14 の D3）。widths は書き出した幅（大きい順。pnpm art が書く） */
+  z.strictObject({
+    kind: z.literal('mapTile'),
+    aspect,
+    widths: z
+      .array(artWidth)
+      .min(1)
+      .refine((w) => w.every((v, i) => i === 0 || v < (w[i - 1] ?? 0)), '幅は大きい順に書きます'),
   }),
   z.strictObject({
     kind: z.literal('field'),

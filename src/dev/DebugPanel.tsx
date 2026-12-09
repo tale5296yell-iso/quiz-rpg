@@ -8,7 +8,7 @@ import { TRACK_IDS, type TrackId } from '../ui/sound/bgm/tracks.ts'
 import { setBgmOverride } from '../ui/sound/player.ts'
 import type { AppAction, AppState } from '../ui/state/appState.ts'
 import { currentSave, readyCtx } from '../ui/state/appState.ts'
-import { addExp, setEnemyHp, setPlayerHp, skipToBoss } from './debugOps.ts'
+import { addExp, clearNextArea, setEnemyHp, setPlayerHp, skipToBoss } from './debugOps.ts'
 
 const EXP_STEP = 10
 
@@ -71,6 +71,17 @@ export default function DebugPanel({ state, dispatch }: DebugPanelProps) {
               }}
             >
               ボスの まえへ
+            </button>
+            <button
+              type="button"
+              className={button}
+              disabled={save === null || ctx === null}
+              onClick={() => {
+                if (ctx !== null)
+                  dispatch({ type: 'debug', apply: (s) => clearNextArea(s, ctx.content.areas) })
+              }}
+            >
+              つぎの エリアを クリアずみに
             </button>
           </div>
           <div>

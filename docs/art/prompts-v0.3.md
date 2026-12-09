@@ -597,13 +597,15 @@ The same first-person view as the attached image: the same camera, the same widt
 ```
 Use the same art style and color mood as the attached image (warm storybook fantasy, hand-painted look, soft cel shading, warm dark-brown outlines).
 Create one empty decorative window panel for a game menu, themed as sunny desert ruins. Very wide horizontal image, aspect ratio 2:1 (for example 2048 x 1024). The panel fills almost the whole image, with only a thin empty margin around it.
-The panel: a rounded rectangle board with a THIN frame. The left and right sides of the frame are thin, straight poles, each only about 3% of the image width. The top and bottom sides are also thin poles, each about 6% of the image height. The straight middle parts of all four poles are plain smooth sandstone with only a little carved line along them, with no objects on them. Put the decorations only at the four corners, and keep each one compact (within about 12% of the image width and 20% of the image height from its corner): small golden ornaments and a short striped cloth (gold and dark red) on the two top corners, and a small round cactus with a pink flower and a little pile of sand on the two bottom corners. A small golden sun disk emblem sits at the top center of the frame; keep it small and low (it sticks up no more than about 5% of the image height).
+The panel: a rounded rectangle board with a THIN frame. The left and right sides of the frame are thin, straight poles, each only about 3% of the image width. The top and bottom sides are also thin poles, each about 6% of the image height. The straight middle parts of all four poles are plain smooth sandstone with only a little carved line along them, with no objects on them. Put the decorations only at the four corners, and keep each one compact (within about 12% of the image width and 20% of the image height from its corner): simple carved golden corner pieces with a few small green palm leaves fanning out from behind them on the two top corners (no cloth, no insects or animals), and a small round cactus with a pink flower and a little pile of sand on the two bottom corners. A small golden sun disk emblem sits at the top center of the frame; keep it small and low (it sticks up no more than about 5% of the image height).
 The inside of the panel (about 92% of the width and 80% of the height) is a calm, dark warm-brown surface like shaded sandstone, with a very soft texture and a faint warm light from the top, mostly plain and even, because text and buttons will be placed on top of it. Do not put any objects, patterns, text, letters or symbols inside the panel.
 Use only sandstone beige, warm browns, gold, dark red, a little green and cream. Do not use any blue or cyan in the panel.
 Background outside the panel: one flat, solid, pure blue color (#0050FF) only. No gradient, no scenery, no soft shadow or glow on the background, no other objects, no text, no watermark.
 ```
 
 - 目安：森の窓（`sheet-forest`）と同じく、左右の棒が細く、飾りが4隅に収まり、窓の中がほぼ無地で暗い（白い字が読める）。窓の外は青だけ
+- 実際の作り方（2026-12-09）：最初の文では上の隅の しま模様の布がマフラーに見えたので、同じチャットの編集で布をヤシの葉に、そのあと金の飾りを下の隅と同じ模様に替えた（`sheet-ruins.jpg`）。上の文はその形に直してある
+- 飾りに虫を使わない（いその希望）
 
 
 ---
@@ -815,3 +817,4 @@ Do not draw any fog. No text, no labels, no numbers, no characters, no creatures
 - 2026-12-09：1.5 モンスターの強さの決まり（全エリア共通）を足し、エリア2・3の文に「Strength level」と、見本とちがう向き・ポーズの文を入れた
 - 2026-12-09：やられた顔の汗のしずくを白にした（オオダコンで水色に描かれ、切り抜くと半分透けたため）
 - 2026-12-09：シシオウの①の文を書き直した（クマゴンに似すぎ・飾りが少なかったため）。③④の文も杖・王冠・マントに合わせた
+- 2026-12-09：遺跡の窓の上の隅を、布からヤシの葉と金の飾りに直した。飾りに虫を使わない決まりを足した。エリア2・3の34枚がそろった

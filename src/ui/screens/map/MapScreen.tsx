@@ -76,6 +76,7 @@ export function MapScreen(props: MapScreenProps) {
       <button
         key={spot.id}
         type="button"
+        data-spot={spot.id}
         className={classes}
         style={
           spot.pos === null

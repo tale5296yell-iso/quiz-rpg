@@ -12,6 +12,7 @@ import './ui/theme/battleFx.css'
 import './ui/theme/field.css'
 import './ui/theme/map.css'
 import './ui/theme/menu.css'
+import './ui/theme/transition.css'
 
 const root = document.getElementById('root')
 if (!root) {

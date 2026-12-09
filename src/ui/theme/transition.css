@@ -1,0 +1,267 @@
+/* 画面の切り替えの演出（M10 の実機の指摘、2026-12-09）。種類と長さは src/ui/view/transitionView.ts。
+   App.tsx が画面を .scr で包み、data-tx に「種類-段」（enter-cover など）、--tx-ms に長さを入れる。
+   覆う段（cover）は今の画面を動かして幕を閉じ、見せる段（reveal）は新しい画面を動かして幕を開ける。
+   --tx-origin（画面の中の割合）と --tx-x・--tx-y（幕の中の位置）は、地図の目印の位置（なければ真ん中）。
+   動かすのは transform と opacity だけ */
+
+.scr {
+  display: contents;
+}
+
+/* 幕：切り替えの間のタップを受け止める */
+.tx {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: auto;
+}
+.tx-veil,
+.tx-vignette {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  animation-duration: var(--tx-ms);
+  animation-fill-mode: both;
+}
+.tx-veil {
+  background: #05080c;
+}
+.tx-vignette {
+  background: radial-gradient(
+    circle at var(--tx-x, 50%) var(--tx-y, 50%),
+    transparent 0,
+    transparent 8%,
+    rgb(5 8 12 / 0.75) 30%,
+    #05080c 58%
+  );
+}
+.scr[data-tx] > .q-screen {
+  transform-origin: var(--tx-origin, 50% 50%);
+  animation-duration: var(--tx-ms);
+  animation-fill-mode: both;
+}
+
+/* ---------- 地図 → エリア：目印に近づき、まわりから暗くなる。中では、奥へ進むように開ける ---------- */
+.scr[data-tx="enter-cover"] > .q-screen {
+  animation-name: tx-zoom-in;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.7, 0.45);
+}
+.scr[data-tx="enter-cover"] .tx-vignette {
+  animation-name: tx-in-early;
+}
+.scr[data-tx="enter-cover"] .tx-veil {
+  animation-name: tx-in-late;
+}
+.scr[data-tx="enter-reveal"] > .q-screen {
+  transform-origin: 50% 45%;
+  animation-name: tx-step-in;
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+.scr[data-tx="enter-reveal"] .tx-vignette {
+  animation-name: tx-out;
+  animation-timing-function: ease-in;
+}
+.scr[data-tx="enter-reveal"] .tx-veil {
+  animation-name: tx-out-early;
+}
+
+/* ---------- エリア → 地図：暗くなり、地図はそのエリアの目印から引いて見わたす ---------- */
+.scr[data-tx="exit-cover"] > .q-screen {
+  animation-name: tx-pull;
+  animation-timing-function: ease-in;
+}
+.scr[data-tx="exit-cover"] .tx-veil {
+  animation-name: tx-in;
+  animation-timing-function: ease-in;
+}
+.scr[data-tx="exit-reveal"] > .q-screen {
+  animation-name: tx-zoom-out;
+  animation-timing-function: cubic-bezier(0.15, 0.6, 0.3, 1);
+}
+.scr[data-tx="exit-reveal"] .tx-veil {
+  animation-name: tx-out;
+  animation-timing-function: ease-out;
+}
+
+/* ---------- タイトル → 地図：光に包まれ、空から地図へ降りる ---------- */
+.scr[data-tx^="depart"] .tx-veil {
+  background: #fff3d2;
+}
+.scr[data-tx="depart-cover"] > .q-screen {
+  transform-origin: 50% 40%;
+  animation-name: tx-rise-up;
+  animation-timing-function: ease-in;
+}
+.scr[data-tx="depart-cover"] .tx-veil {
+  animation-name: tx-in;
+  animation-timing-function: ease-in;
+}
+.scr[data-tx="depart-reveal"] > .q-screen {
+  transform-origin: 50% 40%;
+  animation-name: tx-descend;
+  animation-timing-function: cubic-bezier(0.15, 0.6, 0.3, 1);
+}
+.scr[data-tx="depart-reveal"] .tx-veil {
+  animation-name: tx-out;
+  animation-timing-function: ease-out;
+}
+
+/* ---------- 地図 ⇄ 図鑑・ステータス：ページが下から上がる／下がって閉じる ---------- */
+.scr[data-tx="open-cover"] .tx-veil,
+.scr[data-tx="close-cover"] .tx-veil,
+.scr[data-tx="fade-cover"] .tx-veil {
+  animation-name: tx-in;
+}
+.scr[data-tx="open-reveal"] > .q-screen {
+  animation-name: tx-page-up;
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+.scr[data-tx="close-cover"] > .q-screen {
+  animation-name: tx-page-down;
+  animation-timing-function: ease-in;
+}
+.scr[data-tx="open-reveal"] .tx-veil,
+.scr[data-tx="close-reveal"] .tx-veil,
+.scr[data-tx="fade-reveal"] .tx-veil {
+  animation-name: tx-out;
+  animation-timing-function: ease-out;
+}
+
+/* ---------- ボスを倒した後のクリアの画面：白い光から明ける ---------- */
+.scr[data-tx="flash-reveal"] .tx-veil {
+  background: #fffbea;
+  animation-name: tx-out;
+  animation-timing-function: ease-out;
+}
+.scr[data-tx="flash-reveal"] > .q-screen {
+  animation-name: tx-settle;
+  animation-timing-function: ease-out;
+}
+
+@keyframes tx-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes tx-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes tx-in-early {
+  0% {
+    opacity: 0;
+  }
+  72%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes tx-in-late {
+  0%,
+  72% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes tx-out-early {
+  0% {
+    opacity: 1;
+  }
+  45%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes tx-zoom-in {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(2.6);
+  }
+}
+@keyframes tx-step-in {
+  from {
+    transform: scale(1.22);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes tx-pull {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(0.92);
+  }
+}
+@keyframes tx-zoom-out {
+  from {
+    transform: scale(1.8);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes tx-rise-up {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08) translateY(-3%);
+  }
+}
+@keyframes tx-descend {
+  from {
+    transform: scale(1.14) translateY(-4%);
+  }
+  to {
+    transform: scale(1) translateY(0);
+  }
+}
+@keyframes tx-page-up {
+  from {
+    transform: translateY(40px);
+    opacity: 0.4;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@keyframes tx-page-down {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(36px);
+  }
+}
+@keyframes tx-settle {
+  from {
+    transform: scale(1.05);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* 動きを減らす設定：画面は動かさず、覆わずに切り替えて、短く明けるだけ（useScreenTransition が覆う段を飛ばす） */
+@media (prefers-reduced-motion: reduce) {
+  .scr[data-tx] > .q-screen {
+    animation: none;
+  }
+  .tx-vignette {
+    display: none;
+  }
+}

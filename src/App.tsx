@@ -2,7 +2,16 @@
 // 画面の状態（useReducer）、画面の切り替え、演出の再生、
 // 端末の設定とプレイテストの記録の書き込み、開発用パネル（開発ビルドだけ、動的 import）。
 
-import { lazy, type ReactNode, Suspense, useEffect, useReducer, useRef, useState } from 'react'
+import {
+  type CSSProperties,
+  lazy,
+  type ReactNode,
+  Suspense,
+  useEffect,
+  useReducer,
+  useRef,
+  useState,
+} from 'react'
 import { toPlainText } from './data/furigana.ts'
 import { ART_URLS, loadContent, loadFixtureContent } from './data/load.ts'
 import type { Save } from './data/saveSchema.ts'
@@ -20,6 +29,8 @@ import { applyUrlParams } from './ui/device/deviceSettings.ts'
 import { loadDeviceSettings, saveDeviceSettings } from './ui/device/deviceStorage.ts'
 import { useInputGuard } from './ui/effects/useInputGuard.ts'
 import { usePlayback } from './ui/effects/usePlayback.ts'
+import { useReducedMotion } from './ui/effects/useReducedMotion.ts'
+import { useScreenTransition } from './ui/effects/useScreenTransition.ts'
 import { loadPlaytestLog, savePlaytestLog } from './ui/playtest/storage.ts'
 import { AdultPanel } from './ui/screens/AdultPanel.tsx'
 import { BattleScreen } from './ui/screens/battle/BattleScreen.tsx'
@@ -192,9 +203,14 @@ export function App() {
   const screen = screenOf(state, playback.playing)
   const scene = sceneKey(state, screen, playback.playing)
   const guard = useInputGuard(scene, playback.playing, inputGuardMs(state, screen))
+  // 画面の切り替えの演出（ボタンの行動は、今の画面を覆ってから送る）
+  const reduced = useReducedMotion()
+  const transition = useScreenTransition(state, dispatch, screen, reduced)
   // プレイヤーを選ぶ前の画面は ふりがな なし（M10 でユーザーが決めた）
   const mode = save?.profile.display ?? 'kanji'
-  const base: ScreenProps = { state, dispatch, guard, mode }
+  const base: ScreenProps = { state, dispatch: transition.dispatch, guard, mode }
+  const phase = transition.phase
+  const txName = phase === null ? undefined : `${phase.kind}-${phase.stage}`
 
   let body: ReactNode
   if (save === null || ctx === null) {
@@ -259,7 +275,21 @@ export function App() {
   return (
     <>
       <SvgDefs />
-      {body}
+      <div
+        ref={transition.hostRef}
+        className="scr"
+        data-tx={txName}
+        style={phase === null ? undefined : ({ '--tx-ms': `${phase.ms}ms` } as CSSProperties)}
+      >
+        {body}
+        {phase !== null ? (
+          // 幕：切り替えの間のタップを受け止める
+          <div key={phase.key} className="tx" aria-hidden="true">
+            <i className="tx-vignette" />
+            <i className="tx-veil" />
+          </div>
+        ) : null}
+      </div>
       {playback.playing ? (
         // 再生中は、画面のどこをタップしても次の cue へ進める（ボタンには届かない。D10）
         <button

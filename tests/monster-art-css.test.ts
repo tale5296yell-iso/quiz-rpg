@@ -18,6 +18,7 @@ const FILES = {
   field: read('src', 'ui', 'theme', 'field.css'),
   map: read('src', 'ui', 'theme', 'map.css'),
   menu: read('src', 'ui', 'theme', 'menu.css'),
+  transition: read('src', 'ui', 'theme', 'transition.css'),
 } as const
 
 /** @keyframes の名前と中身（入れ子の波かっこを数えて切り出す） */

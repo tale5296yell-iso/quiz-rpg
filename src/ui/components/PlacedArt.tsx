@@ -32,7 +32,9 @@ export function PlacedArt({
     const el = box.current
     if (el === null) return
     const measure = () => {
-      const rect = el.getBoundingClientRect()
+      // 拡大・縮小（画面の切り替えの演出の transform）を含まない、並べたときの大きさで測る。
+      // getBoundingClientRect は拡大の途中の大きさを返し、切り替えの直後に測ると絵が大きいまま残った（2026-12-09）
+      const rect = { width: el.offsetWidth, height: el.offsetHeight }
       setSize((prev) =>
         prev !== null && prev.width === rect.width && prev.height === rect.height
           ? prev

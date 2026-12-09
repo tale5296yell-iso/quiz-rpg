@@ -429,6 +429,27 @@ Background outside the panel: one flat, solid, pure blue color (#0050FF) only. N
 - 目安：窓の中が暗い緑で、ほぼ無地（文字が読める）。枠と飾りは窓のふちだけ。窓の外は青だけ
 - 届くまでは、今の CSS の窓（緑の地と葉の枝）で出す
 
+#### 17 の作り直し（M10 の実機の指摘、2026-12-09）
+
+実機で見ると、窓の中の幅が狭く、文字が詰まっていた。最初の絵は、左右の枠（木と葉）が絵の幅の約8%ずつあり、窓の中身は枠の内側にしか置けない。作り直しでは、横長（2:1）にし、**左右の枠を細く（絵の幅の約3%）**、飾りは4隅だけに寄せる。窓は中身に合わせて縦に伸ばす（4隅は形を保ち、まっすぐな木の棒だけが伸びる）ので、棒の途中には飾りを置かない。
+
+- Gemini：新しいチャット（前の絵の会話は使わない）
+- 添付：タイトル（`content/art/raw/title.png`）
+- 保存する名前：`content/art/raw/sheet-forest.png`（上書き）。置いたら知らせる（切る位置を測り直す）
+
+```
+Use the same art style and color mood as the attached image (warm storybook fantasy, hand-painted look, soft cel shading, warm dark-brown outlines).
+Create one empty decorative window panel for a game menu, themed as a sunny forest. Very wide horizontal image, aspect ratio 2:1 (for example 2048 x 1024). The panel fills almost the whole image, with only a thin empty margin around it.
+The panel: a rounded rectangle board with a THIN frame. The left and right sides of the frame are thin, smooth, straight wooden poles, each only about 3% of the image width. The top and bottom sides are also thin wooden poles, each about 6% of the image height. The straight middle parts of all four poles are plain wood with only a little moss, with no leaves, flowers or objects on them.
+Put the decorations only at the four corners, and keep each one compact (within about 12% of the image width and 20% of the image height from its corner): leafy vine sprigs on the two top corners (they may hang a little outside the frame, but must not cover the inside of the panel), and a few small red mushrooms, tiny white flowers and moss on the two bottom corners. A small golden leaf emblem sits at the top center of the frame; keep it small and low (it sticks up no more than about 5% of the image height).
+The inside of the panel (about 92% of the width and 80% of the height) is a calm, dark forest-green surface with a very soft texture and a faint dappled light from the top, mostly plain and even, because text and buttons will be placed on top of it. Do not put any objects, patterns, text, letters or symbols inside the panel.
+Use only greens, warm wood browns, a little gold and cream. Do not use any blue or cyan in the panel.
+Background outside the panel: one flat, solid, pure blue color (#0050FF) only. No gradient, no scenery, no soft shadow or glow on the background, no other objects, no text, no watermark.
+```
+
+- 目安：左右の木の棒が細い（窓の中が横に広い）。飾りが4隅に収まり、棒の途中にない。2:1 が選べないときは 16:9 でよい
+- 済み（2026-12-09）：2576×1288 で届いた。切り抜いて 1200×586
+
 ---
 
 ## 6. 加工（Claude）

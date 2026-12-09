@@ -1236,7 +1236,7 @@
 /* エリアの窓の絵（M10。ユーザーの要望で、画像生成の1枚絵に）：絵を 9 つに切って窓の枠に敷く（border-image）。
    4隅（ツタ・キノコ・葉の紋章）は形を保ち、木の棒と中の地だけが中身の高さに合わせて伸びる（1枚をそのまま伸ばすと、
    中身の多い窓で絵ぜんたいが縦に伸びた）。CSS の枠・地・4隅の飾り・紋章・葉の枝は出さない。
-   切る位置は絵ごとに決める（森：元の絵 1200×731 で、上 115・左右 200・下 190）。枠の太さは窓の幅（cqw）に比例させ、
+   切る位置は絵ごとに決める（森：1200×586 の絵で、上 300（ツタの下）・左右 80（細い木の棒）・下 181（キノコの上）。中の地は x 73〜1127・y 86〜545）。枠の太さは窓の幅（cqw）に比例させ、
    375px 幅で絵の縮尺がどの部分も同じになるようにする。中身は絵の枠の内側に、ボタンはキノコが見えるよう内へ寄せる */
 .sheetm-wrap {
   container-type: inline-size;
@@ -1254,10 +1254,10 @@
   display: none;
 }
 .sheetm.win.at-forest.sheetm-has-art {
-  border-image-slice: 15.73% 16.67% 26% 16.67% fill;
-  border-image-width: 9.58cqw 16.67cqw 15.83cqw;
-  padding: calc(9.6cqw + 8px) calc(7.9cqw + 6px) calc(6.25cqw + 6px);
+  border-image-slice: 51.19% 6.67% 30.89% 6.67% fill;
+  border-image-width: 25cqw 6.67cqw 15.08cqw;
+  padding: calc(7.2cqw + 8px) calc(6.1cqw + 8px) calc(3.4cqw + 8px);
 }
 .sheetm.win.at-forest.sheetm-has-art .sheetm-btns {
-  margin: 0 calc(8.6cqw - 4px);
+  margin: 0 calc(7.9cqw - 8px);
 }

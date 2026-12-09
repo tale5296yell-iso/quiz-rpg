@@ -64,12 +64,14 @@ function RecordTile({
 }) {
   return (
     <div className={isNew ? 'rgrid-new' : ''}>
+      {/* しんきろく の札は、印の代わりに枠の中に置く（枠の上にはみ出すと、スマホで線と重なって見えた） */}
       {isNew ? (
         <em className="clr-new">
           <Ruby text={say(OUTCOME.newRecord)} mode={mode} />
         </em>
-      ) : null}
-      <Icon name={icon} />
+      ) : (
+        <Icon name={icon} />
+      )}
       <b>{value}</b>
       <span>
         <Ruby text={label} mode={mode} />

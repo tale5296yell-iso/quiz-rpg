@@ -2,7 +2,7 @@
 // 上の舞台（背景・敵）が残りの高さを全部使い、下の HUD（メッセージの窓・4択・主人公の欄）は高さを固定する。
 // 見え方は battleView・sceneView（純粋関数）が決める。演出の再生中は、cue の値（敵の HP・主人公の HP・MP）を出す。
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { GenreId, SpellId } from '../../../game/types.ts'
 import { say } from '../../../text/entry.ts'
 import { isFieldCue } from '../../effects/timeline.ts'
@@ -50,6 +50,15 @@ export function BattleScreen(props: PlayProps) {
   const seq = save.eventSeq
   const playing = cue !== null
   const autoNext = view !== null && autoNextMs !== null && canAutoNext(view, playing)
+  // ミッションの王冠の札と「たっせい！」の知らせ（M13 の 7.2）。演出の再生中は前の値のまま出す
+  // （弱点の判明・ひっさつの斬撃より先に「たっせい！」が出ないように。実装レビューの必須）
+  const missionsLive = {
+    missions: missionsNow(save, ctx),
+    key: save.run === null ? '' : `${save.run.areaId}-${save.run.stageIndex}`,
+  }
+  const shownMissions = useRef(missionsLive)
+  if (!playing) shownMissions.current = missionsLive
+  const { missions, key: missionsKey } = shownMissions.current
 
   useEffect(() => {
     if (note === null) return
@@ -96,8 +105,6 @@ export function BattleScreen(props: PlayProps) {
   const won = phase === 'won' && !isBoss && !playing
   const win = won ? outcomeView(save, ctx) : null
   const area = ctx.index.areaById.get(view.run.areaId)
-  // ミッションの王冠の札（右上の角）と「たっせい！」の知らせ（M13 の 7.2）
-  const missions = missionsNow(save, ctx)
   const backdrop = battleBackdrop(area, isBoss, ctx.content.art)
   const sheetOpen = state.spellMenuOpen && !playing
 
@@ -135,11 +142,7 @@ export function BattleScreen(props: PlayProps) {
           missions === null ? null : (
             <>
               <StageMissionsButton missions={missions} mode={mode} guard={guard} />
-              <MissionToast
-                missions={missions}
-                stageKey={`${view.run.areaId}-${view.run.stageIndex}`}
-                mode={mode}
-              />
+              <MissionToast missions={missions} stageKey={missionsKey} mode={mode} />
             </>
           )
         }

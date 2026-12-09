@@ -214,4 +214,19 @@ describe('checkDist', () => {
     const raw = checkDist({ ...media, media: [{ path: 'assets/kinokon-a1.jpg', bytes: 1000 }] })
     expect(raw.errors.join('\n')).toContain('加工していない絵')
   })
+
+  it('地図のタイルだけ、1つの上限が大きい（M14 の D3）', () => {
+    expect(isMapTilePath('assets/world-map-1-a1b2.webp')).toBe(true)
+    expect(isMapTilePath('dist\\assets\\world-map-3@960-a1b2.webp')).toBe(true)
+    expect(isMapTilePath('assets/kinokon-a1.webp')).toBe(false)
+    const media = {
+      ...base,
+      files: [{ path: 'assets/index-abc.js', content: 'main' }],
+      questionSample: null,
+    }
+    const tile = { path: 'assets/world-map-2-a1.webp', bytes: MAX_IMAGE_BYTES + 1 }
+    expect(checkDist({ ...media, media: [tile] }).errors).toEqual([])
+    const bigTile = { ...tile, bytes: MAX_MAP_TILE_BYTES + 1 }
+    expect(checkDist({ ...media, media: [bigTile] }).errors.join('\n')).toContain('world-map-2')
+  })
 })

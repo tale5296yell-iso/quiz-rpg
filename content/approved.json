@@ -1738,5 +1738,1313 @@
     "id": "norimono-0026",
     "tsv": "norimono-20261208.tsv",
     "note": "AI: 正解だけ小数点付きで目立つため誤答も小数第1位にそろえ、「幅・約・多く」を漢字に修正"
+  },
+  "draft-chiri-101": {
+    "status": "OK",
+    "id": "chiri-0027",
+    "tsv": "chiri-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-chiri-102": {
+    "status": "OK",
+    "id": "chiri-0028",
+    "tsv": "chiri-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-chiri-103": {
+    "status": "OK",
+    "id": "chiri-0029",
+    "tsv": "chiri-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-chiri-104": {
+    "status": "OK",
+    "id": "chiri-0030",
+    "tsv": "chiri-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-chiri-105": {
+    "status": "OK",
+    "id": "chiri-0031",
+    "tsv": "chiri-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-chiri-106": {
+    "status": "OK",
+    "id": "chiri-0032",
+    "tsv": "chiri-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-chiri-107": {
+    "status": "OK",
+    "id": "chiri-0033",
+    "tsv": "chiri-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-chiri-108": {
+    "status": "OK",
+    "id": "chiri-0034",
+    "tsv": "chiri-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-chiri-109": {
+    "status": "OK",
+    "id": "chiri-0035",
+    "tsv": "chiri-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-chiri-110": {
+    "status": "OK",
+    "id": "chiri-0036",
+    "tsv": "chiri-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-chiri-111": {
+    "status": "OK",
+    "id": "chiri-0037",
+    "tsv": "chiri-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-chiri-112": {
+    "status": "OK",
+    "id": "chiri-0038",
+    "tsv": "chiri-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-chiri-113": {
+    "status": "OK",
+    "id": "chiri-0039",
+    "tsv": "chiri-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-chiri-114": {
+    "status": "OK",
+    "id": "chiri-0040",
+    "tsv": "chiri-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-chiri-115": {
+    "status": "OK",
+    "id": "chiri-0041",
+    "tsv": "chiri-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-chiri-116": {
+    "status": "OK",
+    "id": "chiri-0042",
+    "tsv": "chiri-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-chiri-117": {
+    "status": "OK",
+    "id": "chiri-0043",
+    "tsv": "chiri-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-chiri-118": {
+    "status": "OK",
+    "id": "chiri-0044",
+    "tsv": "chiri-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-chiri-119": {
+    "status": "OK",
+    "id": "chiri-0045",
+    "tsv": "chiri-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-chiri-120": {
+    "status": "OK",
+    "id": "chiri-0046",
+    "tsv": "chiri-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-eigo-101": {
+    "status": "OK",
+    "id": "eigo-0027",
+    "tsv": "eigo-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-eigo-102": {
+    "status": "OK",
+    "id": "eigo-0028",
+    "tsv": "eigo-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-eigo-103": {
+    "status": "OK",
+    "id": "eigo-0029",
+    "tsv": "eigo-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-eigo-104": {
+    "status": "OK",
+    "id": "eigo-0030",
+    "tsv": "eigo-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-eigo-110": {
+    "status": "OK",
+    "id": "eigo-0031",
+    "tsv": "eigo-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-eigo-111": {
+    "status": "OK",
+    "id": "eigo-0032",
+    "tsv": "eigo-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-eigo-112": {
+    "status": "OK",
+    "id": "eigo-0033",
+    "tsv": "eigo-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-eigo-113": {
+    "status": "OK",
+    "id": "eigo-0034",
+    "tsv": "eigo-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-eigo-114": {
+    "status": "OK",
+    "id": "eigo-0035",
+    "tsv": "eigo-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-eigo-115": {
+    "status": "OK",
+    "id": "eigo-0036",
+    "tsv": "eigo-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-eigo-116": {
+    "status": "OK",
+    "id": "eigo-0037",
+    "tsv": "eigo-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-eigo-117": {
+    "status": "OK",
+    "id": "eigo-0038",
+    "tsv": "eigo-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-eigo-118": {
+    "status": "OK",
+    "id": "eigo-0039",
+    "tsv": "eigo-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-eigo-119": {
+    "status": "OK",
+    "id": "eigo-0040",
+    "tsv": "eigo-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-eigo-120": {
+    "status": "OK",
+    "id": "eigo-0041",
+    "tsv": "eigo-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-eigo-121": {
+    "status": "OK",
+    "id": "eigo-0042",
+    "tsv": "eigo-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-eigo-122": {
+    "status": "OK",
+    "id": "eigo-0043",
+    "tsv": "eigo-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-eigo-123": {
+    "status": "OK",
+    "id": "eigo-0044",
+    "tsv": "eigo-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-eigo-124": {
+    "status": "OK",
+    "id": "eigo-0045",
+    "tsv": "eigo-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-eigo-125": {
+    "status": "OK",
+    "id": "eigo-0046",
+    "tsv": "eigo-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-eigo-126": {
+    "status": "OK",
+    "id": "eigo-0047",
+    "tsv": "eigo-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-geijutsu-101": {
+    "status": "OK",
+    "id": "geijutsu-0026",
+    "tsv": "geijutsu-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-geijutsu-102": {
+    "status": "OK",
+    "id": "geijutsu-0027",
+    "tsv": "geijutsu-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-geijutsu-103": {
+    "status": "OK",
+    "id": "geijutsu-0028",
+    "tsv": "geijutsu-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-geijutsu-104": {
+    "status": "OK",
+    "id": "geijutsu-0029",
+    "tsv": "geijutsu-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-geijutsu-105": {
+    "status": "OK",
+    "id": "geijutsu-0030",
+    "tsv": "geijutsu-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-geijutsu-106": {
+    "status": "OK",
+    "id": "geijutsu-0031",
+    "tsv": "geijutsu-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-geijutsu-107": {
+    "status": "OK",
+    "id": "geijutsu-0032",
+    "tsv": "geijutsu-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-geijutsu-108": {
+    "status": "OK",
+    "id": "geijutsu-0033",
+    "tsv": "geijutsu-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-geijutsu-109": {
+    "status": "OK",
+    "id": "geijutsu-0034",
+    "tsv": "geijutsu-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-geijutsu-110": {
+    "status": "OK",
+    "id": "geijutsu-0035",
+    "tsv": "geijutsu-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-geijutsu-111": {
+    "status": "OK",
+    "id": "geijutsu-0036",
+    "tsv": "geijutsu-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-geijutsu-112": {
+    "status": "OK",
+    "id": "geijutsu-0037",
+    "tsv": "geijutsu-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-geijutsu-113": {
+    "status": "OK",
+    "id": "geijutsu-0038",
+    "tsv": "geijutsu-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-geijutsu-114": {
+    "status": "OK",
+    "id": "geijutsu-0039",
+    "tsv": "geijutsu-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-geijutsu-115": {
+    "status": "OK",
+    "id": "geijutsu-0040",
+    "tsv": "geijutsu-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-geijutsu-116": {
+    "status": "OK",
+    "id": "geijutsu-0041",
+    "tsv": "geijutsu-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-geijutsu-117": {
+    "status": "OK",
+    "id": "geijutsu-0042",
+    "tsv": "geijutsu-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-geijutsu-118": {
+    "status": "OK",
+    "id": "geijutsu-0043",
+    "tsv": "geijutsu-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-geijutsu-119": {
+    "status": "OK",
+    "id": "geijutsu-0044",
+    "tsv": "geijutsu-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-geijutsu-120": {
+    "status": "OK",
+    "id": "geijutsu-0045",
+    "tsv": "geijutsu-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-geijutsu-121": {
+    "status": "OK",
+    "id": "geijutsu-0046",
+    "tsv": "geijutsu-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-ikimono-101": {
+    "status": "OK",
+    "id": "ikimono-0028",
+    "tsv": "ikimono-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-ikimono-102": {
+    "status": "OK",
+    "id": "ikimono-0029",
+    "tsv": "ikimono-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-ikimono-103": {
+    "status": "OK",
+    "id": "ikimono-0030",
+    "tsv": "ikimono-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-ikimono-104": {
+    "status": "OK",
+    "id": "ikimono-0031",
+    "tsv": "ikimono-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-ikimono-105": {
+    "status": "OK",
+    "id": "ikimono-0032",
+    "tsv": "ikimono-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-ikimono-106": {
+    "status": "OK",
+    "id": "ikimono-0033",
+    "tsv": "ikimono-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-ikimono-107": {
+    "status": "OK",
+    "id": "ikimono-0034",
+    "tsv": "ikimono-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-ikimono-108": {
+    "status": "OK",
+    "id": "ikimono-0035",
+    "tsv": "ikimono-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-ikimono-109": {
+    "status": "OK",
+    "id": "ikimono-0036",
+    "tsv": "ikimono-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-ikimono-110": {
+    "status": "OK",
+    "id": "ikimono-0037",
+    "tsv": "ikimono-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-ikimono-111": {
+    "status": "OK",
+    "id": "ikimono-0038",
+    "tsv": "ikimono-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-ikimono-112": {
+    "status": "OK",
+    "id": "ikimono-0039",
+    "tsv": "ikimono-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-ikimono-113": {
+    "status": "OK",
+    "id": "ikimono-0040",
+    "tsv": "ikimono-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-ikimono-114": {
+    "status": "OK",
+    "id": "ikimono-0041",
+    "tsv": "ikimono-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-ikimono-115": {
+    "status": "OK",
+    "id": "ikimono-0042",
+    "tsv": "ikimono-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-ikimono-116": {
+    "status": "OK",
+    "id": "ikimono-0043",
+    "tsv": "ikimono-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-ikimono-117": {
+    "status": "OK",
+    "id": "ikimono-0044",
+    "tsv": "ikimono-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-ikimono-118": {
+    "status": "OK",
+    "id": "ikimono-0045",
+    "tsv": "ikimono-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-ikimono-119": {
+    "status": "OK",
+    "id": "ikimono-0046",
+    "tsv": "ikimono-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-kotoba-101": {
+    "status": "OK",
+    "id": "kotoba-0027",
+    "tsv": "kotoba-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-kotoba-102": {
+    "status": "OK",
+    "id": "kotoba-0028",
+    "tsv": "kotoba-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-kotoba-103": {
+    "status": "OK",
+    "id": "kotoba-0029",
+    "tsv": "kotoba-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-kotoba-104": {
+    "status": "OK",
+    "id": "kotoba-0030",
+    "tsv": "kotoba-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-kotoba-105": {
+    "status": "OK",
+    "id": "kotoba-0031",
+    "tsv": "kotoba-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-kotoba-106": {
+    "status": "OK",
+    "id": "kotoba-0032",
+    "tsv": "kotoba-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-kotoba-107": {
+    "status": "OK",
+    "id": "kotoba-0033",
+    "tsv": "kotoba-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-kotoba-108": {
+    "status": "OK",
+    "id": "kotoba-0034",
+    "tsv": "kotoba-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-kotoba-109": {
+    "status": "OK",
+    "id": "kotoba-0035",
+    "tsv": "kotoba-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-kotoba-110": {
+    "status": "OK",
+    "id": "kotoba-0036",
+    "tsv": "kotoba-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-kotoba-111": {
+    "status": "OK",
+    "id": "kotoba-0037",
+    "tsv": "kotoba-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-kotoba-112": {
+    "status": "OK",
+    "id": "kotoba-0038",
+    "tsv": "kotoba-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-kotoba-113": {
+    "status": "OK",
+    "id": "kotoba-0039",
+    "tsv": "kotoba-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-kotoba-114": {
+    "status": "OK",
+    "id": "kotoba-0040",
+    "tsv": "kotoba-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-kotoba-115": {
+    "status": "OK",
+    "id": "kotoba-0041",
+    "tsv": "kotoba-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-kotoba-116": {
+    "status": "OK",
+    "id": "kotoba-0042",
+    "tsv": "kotoba-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-kotoba-117": {
+    "status": "OK",
+    "id": "kotoba-0043",
+    "tsv": "kotoba-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-kotoba-118": {
+    "status": "OK",
+    "id": "kotoba-0044",
+    "tsv": "kotoba-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-kotoba-119": {
+    "status": "OK",
+    "id": "kotoba-0045",
+    "tsv": "kotoba-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-kotoba-120": {
+    "status": "OK",
+    "id": "kotoba-0046",
+    "tsv": "kotoba-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-nazonazo-101": {
+    "status": "OK",
+    "id": "nazonazo-0030",
+    "tsv": "nazonazo-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-nazonazo-106": {
+    "status": "OK",
+    "id": "nazonazo-0031",
+    "tsv": "nazonazo-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-nazonazo-107": {
+    "status": "OK",
+    "id": "nazonazo-0032",
+    "tsv": "nazonazo-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-nazonazo-108": {
+    "status": "OK",
+    "id": "nazonazo-0033",
+    "tsv": "nazonazo-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-nazonazo-109": {
+    "status": "OK",
+    "id": "nazonazo-0034",
+    "tsv": "nazonazo-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-nazonazo-110": {
+    "status": "OK",
+    "id": "nazonazo-0035",
+    "tsv": "nazonazo-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-nazonazo-111": {
+    "status": "OK",
+    "id": "nazonazo-0036",
+    "tsv": "nazonazo-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-nazonazo-112": {
+    "status": "OK",
+    "id": "nazonazo-0037",
+    "tsv": "nazonazo-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-nazonazo-113": {
+    "status": "OK",
+    "id": "nazonazo-0038",
+    "tsv": "nazonazo-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-nazonazo-114": {
+    "status": "OK",
+    "id": "nazonazo-0039",
+    "tsv": "nazonazo-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-nazonazo-115": {
+    "status": "OK",
+    "id": "nazonazo-0040",
+    "tsv": "nazonazo-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-nazonazo-116": {
+    "status": "OK",
+    "id": "nazonazo-0041",
+    "tsv": "nazonazo-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-nazonazo-117": {
+    "status": "OK",
+    "id": "nazonazo-0042",
+    "tsv": "nazonazo-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-nazonazo-118": {
+    "status": "OK",
+    "id": "nazonazo-0043",
+    "tsv": "nazonazo-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-nazonazo-119": {
+    "status": "OK",
+    "id": "nazonazo-0044",
+    "tsv": "nazonazo-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-nazonazo-120": {
+    "status": "OK",
+    "id": "nazonazo-0045",
+    "tsv": "nazonazo-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-nazonazo-121": {
+    "status": "OK",
+    "id": "nazonazo-0046",
+    "tsv": "nazonazo-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-nazonazo-122": {
+    "status": "OK",
+    "id": "nazonazo-0047",
+    "tsv": "nazonazo-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-norimono-101": {
+    "status": "OK",
+    "id": "norimono-0027",
+    "tsv": "norimono-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-norimono-102": {
+    "status": "OK",
+    "id": "norimono-0028",
+    "tsv": "norimono-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-norimono-103": {
+    "status": "OK",
+    "id": "norimono-0029",
+    "tsv": "norimono-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-norimono-104": {
+    "status": "OK",
+    "id": "norimono-0030",
+    "tsv": "norimono-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-norimono-105": {
+    "status": "OK",
+    "id": "norimono-0031",
+    "tsv": "norimono-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-norimono-106": {
+    "status": "OK",
+    "id": "norimono-0032",
+    "tsv": "norimono-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-norimono-107": {
+    "status": "OK",
+    "id": "norimono-0033",
+    "tsv": "norimono-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-norimono-108": {
+    "status": "OK",
+    "id": "norimono-0034",
+    "tsv": "norimono-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-norimono-109": {
+    "status": "OK",
+    "id": "norimono-0035",
+    "tsv": "norimono-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-norimono-110": {
+    "status": "OK",
+    "id": "norimono-0036",
+    "tsv": "norimono-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-norimono-111": {
+    "status": "OK",
+    "id": "norimono-0037",
+    "tsv": "norimono-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-norimono-112": {
+    "status": "OK",
+    "id": "norimono-0038",
+    "tsv": "norimono-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-norimono-113": {
+    "status": "OK",
+    "id": "norimono-0039",
+    "tsv": "norimono-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-norimono-114": {
+    "status": "OK",
+    "id": "norimono-0040",
+    "tsv": "norimono-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-norimono-115": {
+    "status": "OK",
+    "id": "norimono-0041",
+    "tsv": "norimono-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-norimono-116": {
+    "status": "OK",
+    "id": "norimono-0042",
+    "tsv": "norimono-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-norimono-117": {
+    "status": "OK",
+    "id": "norimono-0043",
+    "tsv": "norimono-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-norimono-118": {
+    "status": "OK",
+    "id": "norimono-0044",
+    "tsv": "norimono-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-norimono-119": {
+    "status": "OK",
+    "id": "norimono-0045",
+    "tsv": "norimono-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-norimono-120": {
+    "status": "OK",
+    "id": "norimono-0046",
+    "tsv": "norimono-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-rekishi-101": {
+    "status": "OK",
+    "id": "rekishi-0027",
+    "tsv": "rekishi-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-rekishi-102": {
+    "status": "OK",
+    "id": "rekishi-0028",
+    "tsv": "rekishi-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-rekishi-103": {
+    "status": "OK",
+    "id": "rekishi-0029",
+    "tsv": "rekishi-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-rekishi-104": {
+    "status": "OK",
+    "id": "rekishi-0030",
+    "tsv": "rekishi-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-rekishi-105": {
+    "status": "OK",
+    "id": "rekishi-0031",
+    "tsv": "rekishi-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-rekishi-106": {
+    "status": "OK",
+    "id": "rekishi-0032",
+    "tsv": "rekishi-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-rekishi-107": {
+    "status": "OK",
+    "id": "rekishi-0033",
+    "tsv": "rekishi-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-rekishi-108": {
+    "status": "OK",
+    "id": "rekishi-0034",
+    "tsv": "rekishi-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-rekishi-109": {
+    "status": "OK",
+    "id": "rekishi-0035",
+    "tsv": "rekishi-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-rekishi-110": {
+    "status": "OK",
+    "id": "rekishi-0036",
+    "tsv": "rekishi-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-rekishi-111": {
+    "status": "OK",
+    "id": "rekishi-0037",
+    "tsv": "rekishi-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-rekishi-112": {
+    "status": "OK",
+    "id": "rekishi-0038",
+    "tsv": "rekishi-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-rekishi-113": {
+    "status": "OK",
+    "id": "rekishi-0039",
+    "tsv": "rekishi-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-rekishi-114": {
+    "status": "OK",
+    "id": "rekishi-0040",
+    "tsv": "rekishi-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-rekishi-115": {
+    "status": "OK",
+    "id": "rekishi-0041",
+    "tsv": "rekishi-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-rekishi-116": {
+    "status": "OK",
+    "id": "rekishi-0042",
+    "tsv": "rekishi-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-rekishi-117": {
+    "status": "OK",
+    "id": "rekishi-0043",
+    "tsv": "rekishi-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-rekishi-118": {
+    "status": "OK",
+    "id": "rekishi-0044",
+    "tsv": "rekishi-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-rekishi-119": {
+    "status": "OK",
+    "id": "rekishi-0045",
+    "tsv": "rekishi-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-rekishi-120": {
+    "status": "OK",
+    "id": "rekishi-0046",
+    "tsv": "rekishi-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-rika-101": {
+    "status": "OK",
+    "id": "rika-0027",
+    "tsv": "rika-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-rika-102": {
+    "status": "OK",
+    "id": "rika-0028",
+    "tsv": "rika-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-rika-103": {
+    "status": "OK",
+    "id": "rika-0029",
+    "tsv": "rika-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-rika-104": {
+    "status": "OK",
+    "id": "rika-0030",
+    "tsv": "rika-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-rika-105": {
+    "status": "OK",
+    "id": "rika-0031",
+    "tsv": "rika-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-rika-106": {
+    "status": "OK",
+    "id": "rika-0032",
+    "tsv": "rika-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-rika-107": {
+    "status": "OK",
+    "id": "rika-0033",
+    "tsv": "rika-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-rika-108": {
+    "status": "OK",
+    "id": "rika-0034",
+    "tsv": "rika-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-rika-109": {
+    "status": "OK",
+    "id": "rika-0035",
+    "tsv": "rika-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-rika-110": {
+    "status": "OK",
+    "id": "rika-0036",
+    "tsv": "rika-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-rika-111": {
+    "status": "OK",
+    "id": "rika-0037",
+    "tsv": "rika-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-rika-112": {
+    "status": "OK",
+    "id": "rika-0038",
+    "tsv": "rika-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-rika-113": {
+    "status": "OK",
+    "id": "rika-0039",
+    "tsv": "rika-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-rika-114": {
+    "status": "OK",
+    "id": "rika-0040",
+    "tsv": "rika-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-rika-115": {
+    "status": "OK",
+    "id": "rika-0041",
+    "tsv": "rika-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-rika-116": {
+    "status": "OK",
+    "id": "rika-0042",
+    "tsv": "rika-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-rika-117": {
+    "status": "OK",
+    "id": "rika-0043",
+    "tsv": "rika-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-rika-118": {
+    "status": "OK",
+    "id": "rika-0044",
+    "tsv": "rika-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-rika-119": {
+    "status": "OK",
+    "id": "rika-0045",
+    "tsv": "rika-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-rika-120": {
+    "status": "OK",
+    "id": "rika-0046",
+    "tsv": "rika-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-sports-101": {
+    "status": "OK",
+    "id": "sports-0029",
+    "tsv": "sports-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-sports-102": {
+    "status": "OK",
+    "id": "sports-0030",
+    "tsv": "sports-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-sports-103": {
+    "status": "OK",
+    "id": "sports-0031",
+    "tsv": "sports-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-sports-104": {
+    "status": "OK",
+    "id": "sports-0032",
+    "tsv": "sports-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-sports-105": {
+    "status": "OK",
+    "id": "sports-0033",
+    "tsv": "sports-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-sports-106": {
+    "status": "OK",
+    "id": "sports-0034",
+    "tsv": "sports-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-sports-107": {
+    "status": "OK",
+    "id": "sports-0035",
+    "tsv": "sports-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-sports-108": {
+    "status": "OK",
+    "id": "sports-0036",
+    "tsv": "sports-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-sports-109": {
+    "status": "OK",
+    "id": "sports-0037",
+    "tsv": "sports-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-sports-110": {
+    "status": "OK",
+    "id": "sports-0038",
+    "tsv": "sports-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-sports-111": {
+    "status": "OK",
+    "id": "sports-0039",
+    "tsv": "sports-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-sports-112": {
+    "status": "OK",
+    "id": "sports-0040",
+    "tsv": "sports-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-sports-113": {
+    "status": "OK",
+    "id": "sports-0041",
+    "tsv": "sports-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-sports-114": {
+    "status": "OK",
+    "id": "sports-0042",
+    "tsv": "sports-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-sports-115": {
+    "status": "OK",
+    "id": "sports-0043",
+    "tsv": "sports-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-sports-116": {
+    "status": "OK",
+    "id": "sports-0044",
+    "tsv": "sports-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-sports-117": {
+    "status": "OK",
+    "id": "sports-0045",
+    "tsv": "sports-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-sports-118": {
+    "status": "OK",
+    "id": "sports-0046",
+    "tsv": "sports-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-tabemono-101": {
+    "status": "OK",
+    "id": "tabemono-0026",
+    "tsv": "tabemono-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-tabemono-102": {
+    "status": "OK",
+    "id": "tabemono-0027",
+    "tsv": "tabemono-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-tabemono-103": {
+    "status": "OK",
+    "id": "tabemono-0028",
+    "tsv": "tabemono-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-tabemono-104": {
+    "status": "OK",
+    "id": "tabemono-0029",
+    "tsv": "tabemono-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-tabemono-105": {
+    "status": "OK",
+    "id": "tabemono-0030",
+    "tsv": "tabemono-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-tabemono-106": {
+    "status": "OK",
+    "id": "tabemono-0031",
+    "tsv": "tabemono-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-tabemono-107": {
+    "status": "OK",
+    "id": "tabemono-0032",
+    "tsv": "tabemono-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-tabemono-108": {
+    "status": "OK",
+    "id": "tabemono-0033",
+    "tsv": "tabemono-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-tabemono-109": {
+    "status": "OK",
+    "id": "tabemono-0034",
+    "tsv": "tabemono-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-tabemono-110": {
+    "status": "OK",
+    "id": "tabemono-0035",
+    "tsv": "tabemono-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-tabemono-111": {
+    "status": "OK",
+    "id": "tabemono-0036",
+    "tsv": "tabemono-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-tabemono-112": {
+    "status": "OK",
+    "id": "tabemono-0037",
+    "tsv": "tabemono-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-tabemono-113": {
+    "status": "OK",
+    "id": "tabemono-0038",
+    "tsv": "tabemono-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-tabemono-114": {
+    "status": "OK",
+    "id": "tabemono-0039",
+    "tsv": "tabemono-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-tabemono-115": {
+    "status": "OK",
+    "id": "tabemono-0040",
+    "tsv": "tabemono-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-tabemono-116": {
+    "status": "OK",
+    "id": "tabemono-0041",
+    "tsv": "tabemono-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-tabemono-117": {
+    "status": "OK",
+    "id": "tabemono-0042",
+    "tsv": "tabemono-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-tabemono-118": {
+    "status": "OK",
+    "id": "tabemono-0043",
+    "tsv": "tabemono-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-tabemono-119": {
+    "status": "OK",
+    "id": "tabemono-0044",
+    "tsv": "tabemono-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-tabemono-120": {
+    "status": "OK",
+    "id": "tabemono-0045",
+    "tsv": "tabemono-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
+  },
+  "draft-tabemono-121": {
+    "status": "OK",
+    "id": "tabemono-0046",
+    "tsv": "tabemono-20261209.tsv",
+    "note": "チャットで確認：ユーザーの指示（2026-12-09）で目視の確認は省略し、遊びながら直す"
   }
 }

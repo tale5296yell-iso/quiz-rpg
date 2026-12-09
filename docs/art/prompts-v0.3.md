@@ -909,9 +909,9 @@ Between the landmarks: green hills, rivers with small wooden bridges where the r
 
 1枚に16か所を詰めると、目印の間がせまく、広さが出なかった（2026-12-09、いそ）。4枚（1枚に4エリア）に分けて縦につなぐ。1枚ずつは 1530×2720 で、つなぐと 1530×10880、スマホで縦に約5画面。
 - つなぎ目は、上下のふちの**雲の帯**で隠す。道は、どの絵でも下のふちの真ん中から入り、上のふちの真ん中から出る
-- 2〜4枚目は、1つ前の絵を添付して「その上に続く」と頼む（絵柄と色をそろえる）。少しずれても、Claude が雲の帯のところでなじませる
 - 目印の位置はどの絵も同じ（A：左下、B：右、C：左、D：右上）。少しずれてよい。座標は Claude が測る
-- 目安：4か所がすべてあり、間に野山が広がっている。上下のふちが雲の帯。道が下の真ん中から上の真ん中へ通っている。文字・数字がない
+- **2〜4枚目は、地域ごとに地面と道を変える**（2026-12-09、いその指摘：最初の2枚目は草原と土の道ばかりで単調だった。雪の村なら雪道、天文台なら高い山の上）。また、1つ前の絵を「その上に続く」と添付すると川や橋の並びまで写されたので、添付は**1枚目を絵柄の見本としてだけ**使い、「並べ方・地形・道の形はまったく別に」と書く
+- 目安：4か所がすべてあり、それぞれの地域の地面と道がちがう（草原ばかりでない）。上下のふちが雲の帯。道が下の真ん中から上の真ん中へ通っている。文字・数字がない
 
 #### 1枚目（いちばん下：1〜4）（`map-world-v03-1`）
 
@@ -928,17 +928,23 @@ Along the very top edge, draw a soft horizontal band of fluffy white clouds acro
 Do not draw any fog. No text, no labels, no numbers, no characters, no creatures.
 ```
 
+
 #### 2枚目（5〜8）（`map-world-v03-2`）
 
 - Gemini：新しいチャット
-- 添付：1枚目の絵（`map-world-v03-1`。絵柄とつなぎ目の見本）
+- 添付：1枚目の絵（`content/art/raw/map-world-v03-1.jpeg`。絵柄の見本だけ）
 - 保存する名前：`content/art/raw/map-world-v03-2.jpg`
 
 ```
-Use exactly the same art style as the attached image (outline, shading, colors, level of detail). This new image continues the map directly ABOVE the attached image: its bottom edge (cloud band, road at the center) connects to the top edge of the attached image. Do not copy the attached layout.
+Use exactly the same art style as the attached image (outline, shading, colors, level of detail). The attached image shows a different part of the same world: use it only as a style reference. Use a completely different layout, terrain and road shape; do not copy its river, bridges, fields or road.
 Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
-One part of a big illustrated fantasy world map for an adventure game, seen from above at a gentle angle, like a picture-book map. Vertical 9:16 image. This is one of four map pieces that will be stacked vertically to make one long map, so the edges must be easy to connect: a single winding dirt road enters the image at the exact center of the bottom edge and leaves the image at the exact center of the top edge. Only four landmarks in this piece, placed far apart with wide open landscape between them, so the world feels vast: landmark A at about 30% from the left and 80% from the top, landmark B at about 70% from the left and 60% from the top, landmark C at about 30% from the left and 40% from the top, landmark D at about 70% from the left and 20% from the top. The road visits A, B, C, D in this order, zigzagging, with small wooden bridges where it crosses rivers. Each landmark is big and easy to recognize, with clear empty space around it.
-The hills and highlands. Landmark A: a snowy mountain village with round snow houses, pine trees and a snowman, on the edge of snowy mountains. Landmark B: a festival town with colorful tents, strings of paper lanterns, flags and a small Ferris wheel. Landmark C: a brick clockwork factory with big gears, pipes and chimneys puffing white steam, by a river with a water wheel. Landmark D: a white observatory with a big dome and a telescope on a hill, small golden stars twinkling above it. Between them: rolling hills, pine woods, windmills, a big lake, small villages, a waterfall.
+One part of a big illustrated fantasy world map for an adventure game, seen from above at a gentle angle, like a picture-book map. Vertical 9:16 image. This is one of four map pieces that will be stacked vertically to make one long map: a single winding road enters the image at the exact center of the bottom edge and leaves the image at the exact center of the top edge. Only four landmarks in this piece, placed far apart, so the world feels vast: landmark A at about 30% from the left and 80% from the top, landmark B at about 70% from the left and 60% from the top, landmark C at about 30% from the left and 40% from the top, landmark D at about 70% from the left and 20% from the top. The road visits A, B, C, D in this order. Each landmark is big and easy to recognize.
+IMPORTANT: each landmark sits in its own distinct region with its own ground, plants and colors, and the road itself changes to match each region (different surface, width and details). The regions blend into each other with natural transitions. Only small patches of plain green grass; most of the image shows these different kinds of land, so the map feels varied and full of adventure.
+The highlands, rising higher toward the top.
+Region of landmark A (bottom left): a wide snowfield at the foot of tall snowy mountains. All the ground here is white snow. Landmark A is a snowy mountain village with round snow houses, snowy pine trees and a snowman. Here the road is a snowy path with footprints and sled tracks, with a frozen pond and a little wooden sled beside it.
+Region of landmark B (right): a lively festival town on a gentle hill. Landmark B is the festival itself: colorful tents, strings of paper lanterns, flags and a small Ferris wheel. Here the road becomes a colorful cobblestone street lined with stalls and lantern strings.
+Region of landmark C (left): rocky, reddish-brown industrial land with a canal, small rail tracks, stacks of crates and pipes. Landmark C is a brick clockwork factory with big gears and chimneys puffing white steam, and a water wheel on the canal. Here the road becomes a stone-paved road running beside small rail tracks.
+Region of landmark D (top right): a tall, steep rocky mountain peak that rises above a sea of clouds, with a twilight sky full of small stars around it. Landmark D is a white observatory with a big dome and a telescope on the very summit. Here the road becomes a winding stone staircase that zigzags up the cliff to the summit.
 Along the very top edge and the very bottom edge, draw a soft horizontal band of fluffy white clouds across the whole width (about 6% of the image height each); the road passes through the clouds at the center.
 Do not draw any fog. No text, no labels, no numbers, no characters, no creatures.
 ```
@@ -946,14 +952,19 @@ Do not draw any fog. No text, no labels, no numbers, no characters, no creatures
 #### 3枚目（9〜12）（`map-world-v03-3`）
 
 - Gemini：新しいチャット
-- 添付：2枚目の絵（`map-world-v03-2`）
+- 添付：1枚目の絵（`content/art/raw/map-world-v03-1.jpeg`。絵柄の見本だけ）
 - 保存する名前：`content/art/raw/map-world-v03-3.jpg`
 
 ```
-Use exactly the same art style as the attached image (outline, shading, colors, level of detail). This new image continues the map directly ABOVE the attached image: its bottom edge (cloud band, road at the center) connects to the top edge of the attached image. Do not copy the attached layout.
+Use exactly the same art style as the attached image (outline, shading, colors, level of detail). The attached image shows a different part of the same world: use it only as a style reference. Use a completely different layout, terrain and road shape; do not copy its river, bridges, fields or road.
 Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
-One part of a big illustrated fantasy world map for an adventure game, seen from above at a gentle angle, like a picture-book map. Vertical 9:16 image. This is one of four map pieces that will be stacked vertically to make one long map, so the edges must be easy to connect: a single winding dirt road enters the image at the exact center of the bottom edge and leaves the image at the exact center of the top edge. Only four landmarks in this piece, placed far apart with wide open landscape between them, so the world feels vast: landmark A at about 30% from the left and 80% from the top, landmark B at about 70% from the left and 60% from the top, landmark C at about 30% from the left and 40% from the top, landmark D at about 70% from the left and 20% from the top. The road visits A, B, C, D in this order, zigzagging, with small wooden bridges where it crosses rivers. Each landmark is big and easy to recognize, with clear empty space around it.
-Wilder lands, a little more adventurous. Landmark A: a tall magic library shaped like a tower of stacked giant closed books, with glowing round windows. Landmark B: a volcano valley with a smoking volcano and glowing orange lava streams among dark rocks (exciting, not scary). Landmark C: a bay of clear turquoise water with a white temple with columns visible under the water, coral and bubbles around it. Landmark D: a toy land with a castle made of colorful building blocks, giant spinning tops and a little toy train on a track. Between them: rocky hills, deep forests, canyons, rivers, a sea inlet around the underwater temple.
+One part of a big illustrated fantasy world map for an adventure game, seen from above at a gentle angle, like a picture-book map. Vertical 9:16 image. This is one of four map pieces that will be stacked vertically to make one long map: a single winding road enters the image at the exact center of the bottom edge and leaves the image at the exact center of the top edge. Only four landmarks in this piece, placed far apart, so the world feels vast: landmark A at about 30% from the left and 80% from the top, landmark B at about 70% from the left and 60% from the top, landmark C at about 30% from the left and 40% from the top, landmark D at about 70% from the left and 20% from the top. The road visits A, B, C, D in this order. Each landmark is big and easy to recognize.
+IMPORTANT: each landmark sits in its own distinct region with its own ground, plants and colors, and the road itself changes to match each region (different surface, width and details). The regions blend into each other with natural transitions. Only small patches of plain green grass; most of the image shows these different kinds of land, so the map feels varied and full of adventure.
+Wilder, more magical lands.
+Region of landmark A (bottom left): a mystical twilight forest with tall trees, glowing flowers and floating sparkles of light. Landmark A is a tall magic library shaped like a tower of stacked giant closed books, with glowing round windows. Here the road becomes a path of glowing round stepping stones.
+Region of landmark B (right): a volcanic valley of black rock and red earth with steam vents. Landmark B is a smoking volcano with glowing orange lava streams (exciting, not scary). Here the road becomes a path of dark basalt stones with small stone bridges over the lava streams.
+Region of landmark C (left): a bright bay with white sand and clear turquoise water. Landmark C is a white temple with columns, visible under the clear water, with coral and bubbles around it. Here the road becomes a long wooden boardwalk and pier over the water.
+Region of landmark D (top right): a playful toy land with candy-colored rolling hills and a checkerboard meadow. Landmark D is a castle made of colorful building blocks, with giant spinning tops and a little toy train on a track around it. Here the road becomes a colorful road of toy bricks.
 Along the very top edge and the very bottom edge, draw a soft horizontal band of fluffy white clouds across the whole width (about 6% of the image height each); the road passes through the clouds at the center.
 Do not draw any fog. No text, no labels, no numbers, no characters, no creatures.
 ```
@@ -961,14 +972,19 @@ Do not draw any fog. No text, no labels, no numbers, no characters, no creatures
 #### 4枚目（いちばん上：13〜16）（`map-world-v03-4`）
 
 - Gemini：新しいチャット
-- 添付：3枚目の絵（`map-world-v03-3`）
+- 添付：1枚目の絵（`content/art/raw/map-world-v03-1.jpeg`。絵柄の見本だけ）
 - 保存する名前：`content/art/raw/map-world-v03-4.jpg`
 
 ```
-Use exactly the same art style as the attached image (outline, shading, colors, level of detail). This new image continues the map directly ABOVE the attached image: its bottom edge (cloud band, road at the center) connects to the top edge of the attached image. Do not copy the attached layout.
+Use exactly the same art style as the attached image (outline, shading, colors, level of detail). The attached image shows a different part of the same world: use it only as a style reference. Use a completely different layout, terrain and road shape; do not copy its river, bridges, fields or road.
 Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
-One part of a big illustrated fantasy world map for an adventure game, seen from above at a gentle angle, like a picture-book map. Vertical 9:16 image. This is one of four map pieces that will be stacked vertically to make one long map, so the edges must be easy to connect: a single winding dirt road enters the image at the exact center of the bottom edge and leaves the image at the exact center of the top edge. Only four landmarks in this piece, placed far apart with wide open landscape between them, so the world feels vast: landmark A at about 30% from the left and 80% from the top, landmark B at about 70% from the left and 60% from the top, landmark C at about 30% from the left and 40% from the top, landmark D at about 70% from the left and 20% from the top. The road visits A, B, C, D in this order, zigzagging, with small wooden bridges where it crosses rivers. Each landmark is big and easy to recognize, with clear empty space around it.
-The final lands, high and dramatic, a little darker toward the top but still colorful and friendly. Landmark A: a white temple floating on clouds, with small waterfalls falling from it. Landmark B: an ice fortress made of shining pale ice crystals on a glacier. Landmark C: a dark gloomy forest of twisted trees with faint glowing mushrooms. Landmark D: a dark castle on a rocky mountain under a few stormy clouds, a little spooky but not scary; place it near the top center, the end of the road. Between them: high mountains, glaciers, floating rocks, cliffs, clouds.
+One part of a big illustrated fantasy world map for an adventure game, seen from above at a gentle angle, like a picture-book map. Vertical 9:16 image. This is one of four map pieces that will be stacked vertically to make one long map: a single winding road enters the image at the exact center of the bottom edge and leaves the image at the exact center of the top edge. Only four landmarks in this piece, placed far apart, so the world feels vast: landmark A at about 30% from the left and 80% from the top, landmark B at about 70% from the left and 60% from the top, landmark C at about 30% from the left and 40% from the top, landmark D at about 70% from the left and 20% from the top. The road visits A, B, C, D in this order. Each landmark is big and easy to recognize.
+IMPORTANT: each landmark sits in its own distinct region with its own ground, plants and colors, and the road itself changes to match each region (different surface, width and details). The regions blend into each other with natural transitions. Only small patches of plain green grass; most of the image shows these different kinds of land, so the map feels varied and full of adventure.
+The final lands, high and dramatic, a little darker toward the top but still colorful and friendly.
+Region of landmark A (bottom left): a sea of soft clouds with small floating islands. Landmark A is a white temple floating on the clouds, with small waterfalls falling from it. Here the road becomes a gently arching bridge of light that crosses from cloud to cloud.
+Region of landmark B (right): a glacier of shining pale ice and snow under a cold bright sky. Landmark B is an ice fortress made of shining pale ice crystals. Here the road becomes an icy path with carved ice steps.
+Region of landmark C (left): a dark, gloomy forest of twisted trees with deep green and violet shadows and faint glowing mushrooms. Landmark C is the heart of this dark forest, with a twisted old gate of roots. Here the road becomes a narrow path of old mossy stones lit by the glowing mushrooms.
+Region of landmark D (top center): a barren dark rocky mountain under a few stormy clouds. Landmark D is a dark castle on the summit, near the top center, a little spooky but not scary. Here the road becomes a long stone stairway that climbs to the castle gate; it is the end of the road.
 Along the very bottom edge, draw a soft horizontal band of fluffy white clouds across the whole width (about 6% of the image height); the road passes through the clouds at the center. The top of the image ends the world: the castle stands against the sky, with no road leaving the top.
 Do not draw any fog. No text, no labels, no numbers, no characters, no creatures.
 ```
@@ -1022,3 +1038,4 @@ Do not draw any fog. No text, no labels, no numbers, no characters, no creatures
 - 2026-12-09：作成（エリア2・3のザコ18種・ボス2体・背景14枚、広い地図）
 - 2026-12-09：16エリアの名前（ふりがな記法）を 7.1 に足した
 - 2026-12-09：地図を4枚に分けて作る指示文（5.4）を足した。1枚の版（5.2）は試して、せまかった
+- 2026-12-09：5.4 の2〜4枚目を、地域ごとに地面と道を変える文に書き直した（草原ばかりで単調だった）

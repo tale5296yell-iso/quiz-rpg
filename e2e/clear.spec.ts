@@ -98,6 +98,7 @@ test('森のクリア（本番のビルド） 375×667', async ({ page }) => {
 
   let lostOnce = false
   let bossWrong = 0
+  let bossHits = 0
   let answered = 0
   let cleared = false
   for (let step = 0; step < MAX_STEPS && !cleared; step++) {
@@ -177,10 +178,15 @@ test('森のクリア（本番のビルド） 375×667', async ({ page }) => {
       continue
     }
 
-    // 出題中：ボスに負けるまでは外し、それ以外は正解する
+    // 出題中：ボスに負けるまでは外し、それ以外は正解する。
+    // ただし負ける段でも最初の1問だけは正解する（負けたときの経験値は与えたダメージに比例し、0 だと
+    // 「経験値を もらえた！」が出ないため。クマゴンは HP 16 で、1問の正解は多くても 10 なので倒しはしない）
     if ((await page.locator('.cmd .cbtn:enabled').count()) > 0) {
       const correct = await correctAnswer(page, PROD_DB_NAME)
-      if (losing) {
+      if (losing && bossHits === 0) {
+        bossHits++
+        await clickChoice(page, correct)
+      } else if (losing) {
         bossWrong++
         expect(bossWrong, 'ボスに負けるまでに外す問題の数').toBeLessThanOrEqual(MAX_BOSS_WRONG)
         await clickWrongChoice(page, correct)

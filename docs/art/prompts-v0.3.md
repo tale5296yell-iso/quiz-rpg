@@ -240,7 +240,7 @@ Edit the attached image. Keep everything exactly the same: the same character, p
 - 保存する名前：`content/art/raw/oodakon-defeated.png`
 
 ```
-Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors, hat, scarf and the same flat blue background. Change only the face: make it look defeated in a funny, kid-friendly way: dizzy swirly eyes, mouth open in a wobbly "oops" shape, one small sweat drop. Do not move, redraw or add anything else.
+Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors, hat, scarf and the same flat blue background. Change only the face: make it look defeated in a funny, kid-friendly way: dizzy swirly eyes, mouth open in a wobbly "oops" shape, one small white sweat drop (not blue). Do not move, redraw or add anything else.
 ```
 
 - 目安：怖くない・痛そうでない（目が回っている、くらい）。顔のほかが動いていない
@@ -473,13 +473,17 @@ Edit the attached image. Keep everything exactly the same: the same three charac
 - 保存する名前：`content/art/raw/shishiou.png`
 
 ```
-Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
+Use the attached image ONLY as a reference for the drawing style (outline, shading, colors, level of detail). The character must be completely different from the attached one: do not copy its body shape, round belly, pose, framing or composition.
 Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
-The boss monster of the desert ruins: a big, sturdy lion who guards the ancient ruins. Cool and imposing, but still friendly for kids (not scary). Golden-orange fur and a huge fluffy mane, an ancient striped headdress cloth in gold and dark red hanging down to its shoulders, a wide golden collar with simple geometric patterns (no letters), glowing amber eyes and a proud grin. It stands upright on its hind legs, and its two front paws are raised up and to the sides like strong arms, clearly away from the body. Strength level: this is the guardian of the third area, so it looks more powerful and impressive than the guardians of the first and second areas, while still friendly for kids. Do not use any blue, cyan or purple colors on the character. Full body, in its own pose and body direction, different from the attached character (do not copy its pose), centered, with plenty of empty space around it. Square 1:1 image.
+The boss monster of the desert ruins: the lion king who guards the ancient ruins. Majestic, proud and imposing like a ruler, but still friendly for kids (not scary). A tall, strong, heroic body with broad shoulders and a slim waist (not chubby, no big round belly), golden-orange fur and a huge flowing mane.
+Royal outfit and gear: a tall golden crown with a red sun-disk jewel on its forehead, an ancient striped headdress cloth in gold and dark red hanging down to its shoulders, a wide golden collar with simple geometric patterns (no letters), a short dark red cape flowing behind its back, a white and gold wrapped cloth around its waist with a golden belt and a big red gem, golden arm bands.
+Pose: standing tall on its hind legs with its feet apart, body turned three-quarters to the left, head held high, glowing amber eyes and a confident grin. In its right front paw it holds high a golden scepter topped with a sun disk, raised above its head; its left front paw is stretched forward with the palm open in a commanding gesture. Both front paws are clearly away from the body, with blue background visible between the arms and the body.
+Strength level: this is the guardian of the third area, so it looks more powerful and impressive than the guardians of the first and second areas, while still friendly for kids. Do not use any blue, cyan or purple colors on the character or its gear. Full body, centered, about 85% of the image height, with empty space around it. Square 1:1 image.
 Background: one flat, solid, pure blue color (#0050FF) only. No gradient, no floor, no cast shadow, no other objects.
 ```
 
 - 目安：腕（両方の前足）が体から少し離れていて、すき間に青が見える（腕だけを切り抜いて動かすため）
+- 実際の作り方（2026-12-09）：最初の文ではクマゴンに似たポーズ・体つきになり、飾りも少なかったので、上の文（見本は描き方だけ、王冠・杖・マント・腰布、斜め向きのポーズ）に直した。できた絵を同じチャットで2回編集し、胸を白い服で隠し（Edit the attached image. Keep the same character, pose, ... Change only: cover the bare chest and belly with a simple sleeveless white and gold tunic (no realistic muscles visible) ...）、顔を怒った顔にしたものを、いそが選んだ（`shishiou.jpg`）。10-2〜10-4 はこの絵を添付する
 
 **10-2 目を閉じた絵**
 
@@ -496,7 +500,7 @@ Edit the attached image. Keep everything exactly the same: the same character, p
 - 保存する名前：`content/art/raw/shishiou-noarms.png`
 
 ```
-Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors and the same flat blue background. Remove only the two raised front paws completely (from the shoulders), and fill the shoulders and the sides of the body naturally, as if those front paws were not there. Everything else (the body, the face, the clothes and decorations (the headdress, the collar and the tail)) stays exactly as it is. Do not move, redraw or add anything else.
+Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors and the same flat blue background. Remove only the two raised front paws completely (from the shoulders), together with the scepter held in the right paw, and fill the shoulders and the sides of the body naturally, as if those front paws were not there. Everything else (the body, the face, the clothes and decorations (the crown, the headdress, the collar, the tunic, the cape, the waist cloth and the tail)) stays exactly as it is. Do not move, redraw or add anything else.
 ```
 
 - 目安：腕のほかが動いていない。肩のあたりが自然につながっている
@@ -507,7 +511,7 @@ Edit the attached image. Keep everything exactly the same: the same character, p
 - 保存する名前：`content/art/raw/shishiou-defeated.png`
 
 ```
-Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors, headdress, collar and the same flat blue background. Change only the face: make it look defeated in a funny, kid-friendly way: dizzy swirly eyes, mouth open in a wobbly "oops" shape, one small sweat drop. Do not move, redraw or add anything else.
+Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors, crown, headdress, collar, scepter, cape and the same flat blue background. Change only the face: make it look defeated in a funny, kid-friendly way: dizzy swirly eyes, mouth open in a wobbly "oops" shape, one small white sweat drop (not blue). Do not move, redraw or add anything else.
 ```
 
 - 目安：怖くない・痛そうでない（目が回っている、くらい）。顔のほかが動いていない
@@ -809,3 +813,5 @@ Do not draw any fog. No text, no labels, no numbers, no characters, no creatures
 - 2026-12-09：3体の間のすき間を広く取る文を足した（エリア2の7〜9で、コウモリの羽がとなりの列に入りかけた）
 - 2026-12-09：ザコを「3体を横に並べた1枚＋目だけ閉じる編集」で作る形に書き直した（試しのエリア2の3体で確かめた）
 - 2026-12-09：1.5 モンスターの強さの決まり（全エリア共通）を足し、エリア2・3の文に「Strength level」と、見本とちがう向き・ポーズの文を入れた
+- 2026-12-09：やられた顔の汗のしずくを白にした（オオダコンで水色に描かれ、切り抜くと半分透けたため）
+- 2026-12-09：シシオウの①の文を書き直した（クマゴンに似すぎ・飾りが少なかったため）。③④の文も杖・王冠・マントに合わせた

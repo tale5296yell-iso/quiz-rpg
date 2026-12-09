@@ -6,15 +6,8 @@
 import { mapTileFiles } from '../../data/art.ts'
 import type { Save } from '../../data/saveSchema.ts'
 import type { Area, ArtCatalog, Backdrop } from '../../data/schema.ts'
-import type { GameContext } from '../../game/context.ts'
-import { implementedSpells, playerLevel, unlockedAreaIds } from '../../game/progression.ts'
-import {
-  areaBestCombo,
-  areaMonsterIds,
-  areaZakoIds,
-  lastStageIndex,
-  stageRecordOf,
-} from '../../game/stages.ts'
+import { unlockedAreaIds } from '../../game/progression.ts'
+import { areaMonsterIds, areaZakoIds, stageRecordOf } from '../../game/stages.ts'
 import { type ArtUrls, backdropUrl } from './artView.ts'
 import type { Insets } from './placeView.ts'
 
@@ -254,37 +247,6 @@ export function areaBestiary(
     weaknessKnown: entries.filter((e) => e.status === 'weaknessKnown').length,
     total: ids.length,
   }
-}
-
-/** つぎの目標（D5）。最初に当てはまるもの */
-export type NextGoal =
-  | { readonly kind: 'zukan'; readonly left: number }
-  | { readonly kind: 'weakness'; readonly left: number }
-  | { readonly kind: 'spell'; readonly level: number }
-  /** まだ記録のないステージ（0 始まり。M13 の D4） */
-  | { readonly kind: 'stage'; readonly index: number }
-  /** ボスのステージの記録（クリアまでの問題数）がまだない */
-  | { readonly kind: 'boss' }
-  | { readonly kind: 'record'; readonly bestCombo: number }
-
-export function nextGoal(save: Save, area: Area, ctx: GameContext): NextGoal {
-  const zukan = areaBestiary(area, save)
-  if (zukan.met < zukan.total) return { kind: 'zukan', left: zukan.total - zukan.met }
-  if (zukan.weaknessKnown < zukan.total)
-    return { kind: 'weakness', left: zukan.total - zukan.weaknessKnown }
-  const { level } = playerLevel(save.progress.exp, ctx.balance)
-  const upcoming = implementedSpells(ctx.balance)
-    .map((id) => ctx.balance.spells[id].learnLevel)
-    .filter((lv) => lv > level)
-  if (upcoming.length > 0) return { kind: 'spell', level: Math.min(...upcoming) }
-  // 記録の更新はステージの記録で判定する（M13 の D4）
-  const record = save.records[area.id]
-  const last = lastStageIndex(area)
-  for (let i = 0; i < last; i++) {
-    if (stageRecordOf(record, area, i) === null) return { kind: 'stage', index: i }
-  }
-  if ((stageRecordOf(record, area, last)?.fewestQuestions ?? null) === null) return { kind: 'boss' }
-  return { kind: 'record', bestCombo: areaBestCombo(record) }
 }
 
 /** 入り口の窓（まだ行けない・準備中の入り口を押したとき）の中身。遊べる入り口はステージ一覧へ（M13 の D4） */

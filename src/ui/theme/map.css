@@ -330,18 +330,6 @@
   background: linear-gradient(#efffd8, #8ee07a);
   border-color: #2a6a2a;
 }
-.spot-goal {
-  margin-top: 3px;
-  white-space: nowrap;
-  padding: 0 8px 1px;
-  border-radius: 999px;
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 1.6;
-  background: rgb(6 16 21 / 0.78);
-  border: 1px solid #a8842f;
-  color: var(--q-gold);
-}
 /* クリアの旗：点に立つ。布は transform の傾きで はためく */
 .spot-flag-svg {
   position: absolute;
@@ -388,7 +376,6 @@
 .map-list .spot-pin,
 .map-list .spot-name,
 .map-list .spot-chip,
-.map-list .spot-goal,
 .map-list .spot-flag-svg {
   position: relative;
   left: auto;
@@ -449,17 +436,6 @@
   font-weight: 700;
   line-height: 1.8;
   text-align: center;
-}
-.sheetm-goal {
-  align-self: center;
-  padding: 2px 12px;
-  border-radius: 999px;
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1.8;
-  background: rgb(6 16 21 / 0.6);
-  border: 1px solid #a8842f;
-  color: var(--q-gold);
 }
 .recs {
   display: grid;
@@ -889,11 +865,6 @@
   border-color: var(--at-line);
 }
 .sheetm.at .recs b {
-  color: var(--at-accent);
-}
-.sheetm.at .sheetm-goal {
-  background: var(--at-tile);
-  border-color: var(--at-line);
   color: var(--at-accent);
 }
 /* 森：木漏れ日の地（動かない光の斑）と、上の角から垂れる葉の枝 */

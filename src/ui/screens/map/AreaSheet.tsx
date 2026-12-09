@@ -9,25 +9,7 @@ import { COMMON, MAP } from '../../../text/screens.ts'
 import { CmdButton } from '../../components/CmdButton.tsx'
 import { Ruby } from '../../components/Ruby.tsx'
 import { Window } from '../../components/Window.tsx'
-import type { AreaSheet, NextGoal, SpotView } from '../../view/mapView.ts'
-
-/** つぎの目標の1行（ふりがな記法つき） */
-export function goalText(goal: NextGoal): string {
-  switch (goal.kind) {
-    case 'zukan':
-      return say(MAP.goalZukan, { n: goal.left })
-    case 'weakness':
-      return say(MAP.goalWeakness, { n: goal.left })
-    case 'spell':
-      return say(MAP.goalSpell, { level: goal.level })
-    case 'stage':
-      return say(MAP.goalStage, { n: goal.index + 1 })
-    case 'boss':
-      return say(MAP.goalBoss)
-    case 'record':
-      return say(MAP.goalRecord, { n: goal.bestCombo })
-  }
-}
+import type { AreaSheet, SpotView } from '../../view/mapView.ts'
 
 /** エリアごとの窓の意匠（色の組と印。ユーザーの要望で、エリアの特色に合わせた。map.css の at-*） */
 const AREA_THEMES = [

@@ -6,14 +6,12 @@ import { enter, veteran } from '../../../tests/fixtures/play.ts'
 import { backdropFile } from '../../data/art.ts'
 import type { Save } from '../../data/saveSchema.ts'
 import type { Area, ArtCatalog } from '../../data/schema.ts'
-import { areaMonsterIds } from '../../game/stages.ts'
 import {
   areaSheet,
   mapLayout,
   mapPointPos,
   mapSpots,
   menuBackdropUrl,
-  nextGoal,
   tileLoadOrder,
   traveledRoads,
   worldMap,
@@ -112,50 +110,6 @@ describe('areaSheet（入り口の窓）', () => {
   it('名前を伏せた入り口は、窓でも名前を出さない（M14 の実機の指摘）', () => {
     expect(marksOf(veteran(), 'ruins')?.hidden).toBe(true)
     expect(sheetOf(veteran(), 'ruins')).toMatchObject({ kind: 'locked', name: null })
-  })
-})
-
-describe('nextGoal（つぎの目標。D5）', () => {
-  const allIds = areaMonsterIds(forest)
-  const withBestiary = (status: 'met' | 'weaknessKnown', exp: number): Save => ({
-    ...veteran(exp),
-    bestiary: Object.fromEntries(allIds.map((id) => [id, { status, defeated: 1 }])),
-  })
-
-  it('図鑑 → 弱点 → 呪文 → まだのステージ → ボス → 記録 の順（M13 の D4）', () => {
-    expect(nextGoal(veteran(), forest, ctx)).toEqual({ kind: 'zukan', left: allIds.length })
-    expect(nextGoal(withBestiary('met', 0), forest, ctx)).toEqual({
-      kind: 'weakness',
-      left: allIds.length,
-    })
-    expect(nextGoal(withBestiary('weaknessKnown', 0), forest, ctx).kind).toBe('spell')
-    const full = withBestiary('weaknessKnown', 100_000)
-    expect(nextGoal(full, forest, ctx)).toEqual({ kind: 'stage', index: 0 })
-    const rec = {
-      clears: 1,
-      bestCombo: 3,
-      fewestQuestions: 4,
-      noDamageClear: false,
-      missions: [],
-    }
-    const stagesDone: Save = {
-      ...full,
-      records: {
-        forest: {
-          clears: 1,
-          stages: { '0': rec, '1': rec },
-          boss: { ...rec, fewestQuestions: null },
-        },
-      },
-    }
-    expect(nextGoal(stagesDone, forest, ctx)).toEqual({ kind: 'boss' })
-    const allDone: Save = {
-      ...full,
-      records: {
-        forest: { clears: 1, stages: { '0': rec, '1': rec }, boss: { ...rec, bestCombo: 7 } },
-      },
-    }
-    expect(nextGoal(allDone, forest, ctx)).toEqual({ kind: 'record', bestCombo: 7 })
   })
 })
 

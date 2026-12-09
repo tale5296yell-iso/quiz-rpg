@@ -25,7 +25,6 @@ import {
   mapLayout,
   mapPointPos,
   mapSpots,
-  nextGoal,
   revealAfterClear,
   type SpotView,
   spotCritters,
@@ -33,7 +32,7 @@ import {
   worldMap,
 } from '../../view/mapView.ts'
 import type { PlayProps } from '../shared.ts'
-import { AreaSheetWindow, goalText, themeOf } from './AreaSheet.tsx'
+import { AreaSheetWindow, themeOf } from './AreaSheet.tsx'
 import { MapAmbientLayer, MapCloud, MapCritters, MapDefs } from './MapDecor.tsx'
 import { MapEmblem } from './MapEmblem.tsx'
 import { MapViewport } from './MapViewport.tsx'
@@ -111,11 +110,6 @@ export function MapScreen(props: MapScreenProps) {
       : { y: nextAfterClear.pos[1], key: afterClear }
 
   const spotButton = (spot: SpotView, i: number) => {
-    // クリア済みで「いまここ」のときは、札の下につぎの目標（D1・D5。窓を開かなくても見える）
-    const goal =
-      spot.marks.here && spot.marks.flag && spot.area !== undefined
-        ? goalText(nextGoal(save, spot.area, ctx))
-        : null
     const theme = themeOf(spot.id)
     const crowns = spot.area === undefined || !spot.playable ? null : areaCrowns(save, spot.area)
     const revealed = spot.id === revealId
@@ -180,11 +174,6 @@ export function MapScreen(props: MapScreenProps) {
             <Ruby text={sub} mode={mode} />
           </span>
         )}
-        {goal !== null ? (
-          <span className="spot-goal">
-            <Ruby text={goal} mode={mode} />
-          </span>
-        ) : null}
       </button>
     )
   }
@@ -313,9 +302,6 @@ export function MapScreen(props: MapScreenProps) {
             </h2>
             <p className="sheetm-hint ruby-lines">
               <Ruby text={say(MAP.clearedBody)} mode={mode} />
-            </p>
-            <p className="sheetm-goal ruby-lines">
-              <Ruby text={goalText(nextGoal(save, clearedArea, ctx))} mode={mode} />
             </p>
             <CmdButton
               variant="primary"

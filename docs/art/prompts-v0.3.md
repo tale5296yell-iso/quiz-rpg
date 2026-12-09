@@ -905,6 +905,74 @@ Between the landmarks: green hills, rivers with small wooden bridges where the r
 
 
 
+### 5.4 4枚に分けて作る（いそが選んだ形。下から順に）
+
+1枚に16か所を詰めると、目印の間がせまく、広さが出なかった（2026-12-09、いそ）。4枚（1枚に4エリア）に分けて縦につなぐ。1枚ずつは 1530×2720 で、つなぐと 1530×10880、スマホで縦に約5画面。
+- つなぎ目は、上下のふちの**雲の帯**で隠す。道は、どの絵でも下のふちの真ん中から入り、上のふちの真ん中から出る
+- 2〜4枚目は、1つ前の絵を添付して「その上に続く」と頼む（絵柄と色をそろえる）。少しずれても、Claude が雲の帯のところでなじませる
+- 目印の位置はどの絵も同じ（A：左下、B：右、C：左、D：右上）。少しずれてよい。座標は Claude が測る
+- 目安：4か所がすべてあり、間に野山が広がっている。上下のふちが雲の帯。道が下の真ん中から上の真ん中へ通っている。文字・数字がない
+
+#### 1枚目（いちばん下：1〜4）（`map-world-v03-1`）
+
+- Gemini：新しいチャット
+- 添付：今の地図（`map-world-v03.jpeg`。絵柄の見本。並べ方はまねさせない）
+- 保存する名前：`content/art/raw/map-world-v03-1.jpg`
+
+```
+Use exactly the same art style as the attached image (outline, shading, colors, level of detail). The attached image is only a style reference: do not copy its layout.
+Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
+One part of a big illustrated fantasy world map for an adventure game, seen from above at a gentle angle, like a picture-book map. Vertical 9:16 image. This is one of four map pieces that will be stacked vertically to make one long map, so the edges must be easy to connect: a single winding dirt road enters the image at the exact center of the bottom edge and leaves the image at the exact center of the top edge. Only four landmarks in this piece, placed far apart with wide open landscape between them, so the world feels vast: landmark A at about 30% from the left and 80% from the top, landmark B at about 70% from the left and 60% from the top, landmark C at about 30% from the left and 40% from the top, landmark D at about 70% from the left and 20% from the top. The road visits A, B, C, D in this order, zigzagging, with small wooden bridges where it crosses rivers. Each landmark is big and easy to recognize, with clear empty space around it.
+The sunny lowlands and the coast at the start of the journey. Landmark A: a sunny forest with one giant friendly tree that has a little round door. Landmark B: a seaside cave in rocky cliffs by the sea, with glowing pink and amber crystals at its mouth and tide pools in front; the sea fills the right edge around it. Landmark C: a sandy desert with a stepped pyramid, broken pillars and a small oasis with palm trees. Landmark D: a small island in a lake, covered with giant fruit trees (apples, oranges, grapes) and a little round house shaped like a fruit, reached by a wooden bridge. Between them: wide green meadows, flower fields, small farms, a river, a lighthouse on the coast, birds.
+Along the very top edge, draw a soft horizontal band of fluffy white clouds across the whole width (about 6% of the image height); the road passes through the clouds at the center. The bottom edge is plain land (this is the start of the world).
+Do not draw any fog. No text, no labels, no numbers, no characters, no creatures.
+```
+
+#### 2枚目（5〜8）（`map-world-v03-2`）
+
+- Gemini：新しいチャット
+- 添付：1枚目の絵（`map-world-v03-1`。絵柄とつなぎ目の見本）
+- 保存する名前：`content/art/raw/map-world-v03-2.jpg`
+
+```
+Use exactly the same art style as the attached image (outline, shading, colors, level of detail). This new image continues the map directly ABOVE the attached image: its bottom edge (cloud band, road at the center) connects to the top edge of the attached image. Do not copy the attached layout.
+Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
+One part of a big illustrated fantasy world map for an adventure game, seen from above at a gentle angle, like a picture-book map. Vertical 9:16 image. This is one of four map pieces that will be stacked vertically to make one long map, so the edges must be easy to connect: a single winding dirt road enters the image at the exact center of the bottom edge and leaves the image at the exact center of the top edge. Only four landmarks in this piece, placed far apart with wide open landscape between them, so the world feels vast: landmark A at about 30% from the left and 80% from the top, landmark B at about 70% from the left and 60% from the top, landmark C at about 30% from the left and 40% from the top, landmark D at about 70% from the left and 20% from the top. The road visits A, B, C, D in this order, zigzagging, with small wooden bridges where it crosses rivers. Each landmark is big and easy to recognize, with clear empty space around it.
+The hills and highlands. Landmark A: a snowy mountain village with round snow houses, pine trees and a snowman, on the edge of snowy mountains. Landmark B: a festival town with colorful tents, strings of paper lanterns, flags and a small Ferris wheel. Landmark C: a brick clockwork factory with big gears, pipes and chimneys puffing white steam, by a river with a water wheel. Landmark D: a white observatory with a big dome and a telescope on a hill, small golden stars twinkling above it. Between them: rolling hills, pine woods, windmills, a big lake, small villages, a waterfall.
+Along the very top edge and the very bottom edge, draw a soft horizontal band of fluffy white clouds across the whole width (about 6% of the image height each); the road passes through the clouds at the center.
+Do not draw any fog. No text, no labels, no numbers, no characters, no creatures.
+```
+
+#### 3枚目（9〜12）（`map-world-v03-3`）
+
+- Gemini：新しいチャット
+- 添付：2枚目の絵（`map-world-v03-2`）
+- 保存する名前：`content/art/raw/map-world-v03-3.jpg`
+
+```
+Use exactly the same art style as the attached image (outline, shading, colors, level of detail). This new image continues the map directly ABOVE the attached image: its bottom edge (cloud band, road at the center) connects to the top edge of the attached image. Do not copy the attached layout.
+Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
+One part of a big illustrated fantasy world map for an adventure game, seen from above at a gentle angle, like a picture-book map. Vertical 9:16 image. This is one of four map pieces that will be stacked vertically to make one long map, so the edges must be easy to connect: a single winding dirt road enters the image at the exact center of the bottom edge and leaves the image at the exact center of the top edge. Only four landmarks in this piece, placed far apart with wide open landscape between them, so the world feels vast: landmark A at about 30% from the left and 80% from the top, landmark B at about 70% from the left and 60% from the top, landmark C at about 30% from the left and 40% from the top, landmark D at about 70% from the left and 20% from the top. The road visits A, B, C, D in this order, zigzagging, with small wooden bridges where it crosses rivers. Each landmark is big and easy to recognize, with clear empty space around it.
+Wilder lands, a little more adventurous. Landmark A: a tall magic library shaped like a tower of stacked giant closed books, with glowing round windows. Landmark B: a volcano valley with a smoking volcano and glowing orange lava streams among dark rocks (exciting, not scary). Landmark C: a bay of clear turquoise water with a white temple with columns visible under the water, coral and bubbles around it. Landmark D: a toy land with a castle made of colorful building blocks, giant spinning tops and a little toy train on a track. Between them: rocky hills, deep forests, canyons, rivers, a sea inlet around the underwater temple.
+Along the very top edge and the very bottom edge, draw a soft horizontal band of fluffy white clouds across the whole width (about 6% of the image height each); the road passes through the clouds at the center.
+Do not draw any fog. No text, no labels, no numbers, no characters, no creatures.
+```
+
+#### 4枚目（いちばん上：13〜16）（`map-world-v03-4`）
+
+- Gemini：新しいチャット
+- 添付：3枚目の絵（`map-world-v03-3`）
+- 保存する名前：`content/art/raw/map-world-v03-4.jpg`
+
+```
+Use exactly the same art style as the attached image (outline, shading, colors, level of detail). This new image continues the map directly ABOVE the attached image: its bottom edge (cloud band, road at the center) connects to the top edge of the attached image. Do not copy the attached layout.
+Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
+One part of a big illustrated fantasy world map for an adventure game, seen from above at a gentle angle, like a picture-book map. Vertical 9:16 image. This is one of four map pieces that will be stacked vertically to make one long map, so the edges must be easy to connect: a single winding dirt road enters the image at the exact center of the bottom edge and leaves the image at the exact center of the top edge. Only four landmarks in this piece, placed far apart with wide open landscape between them, so the world feels vast: landmark A at about 30% from the left and 80% from the top, landmark B at about 70% from the left and 60% from the top, landmark C at about 30% from the left and 40% from the top, landmark D at about 70% from the left and 20% from the top. The road visits A, B, C, D in this order, zigzagging, with small wooden bridges where it crosses rivers. Each landmark is big and easy to recognize, with clear empty space around it.
+The final lands, high and dramatic, a little darker toward the top but still colorful and friendly. Landmark A: a white temple floating on clouds, with small waterfalls falling from it. Landmark B: an ice fortress made of shining pale ice crystals on a glacier. Landmark C: a dark gloomy forest of twisted trees with faint glowing mushrooms. Landmark D: a dark castle on a rocky mountain under a few stormy clouds, a little spooky but not scary; place it near the top center, the end of the road. Between them: high mountains, glaciers, floating rocks, cliffs, clouds.
+Along the very bottom edge, draw a soft horizontal band of fluffy white clouds across the whole width (about 6% of the image height); the road passes through the clouds at the center. The top of the image ends the world: the castle stands against the sky, with no road leaving the top.
+Do not draw any fog. No text, no labels, no numbers, no characters, no creatures.
+```
+
 ---
 
 ## 6. Claude の側の仕事（絵が届いた後）
@@ -918,7 +986,7 @@ Between the landmarks: green hills, rivers with small wooden bridges where the r
 | # | 質問 | 答え |
 |---|---|---|
 | 1 | 16エリアの顔ぶれと順番は仮案のままでよいか | 仮案のまま（2026-12-09） |
-| 2 | 地図の形 | 縦長 9:16 の 4K（2026-12-09） |
+| 2 | 地図の形 | 縦長 9:16 の 4K（2026-12-09）。Gemini アプリでは 1530×2720 が上限で、1枚では目印がせまかったので、**4枚（1枚に4エリア）に分けて縦につなぐ**（2026-12-09。5.4） |
 | 3 | 16エリアの名前も仮案のままでよいか | 仮案のまま。ただし、ひらがなの所は漢字モードで漢字になるよう、ふりがな記法で書く（2026-12-09） |
 
 ### 7.1 16エリアの名前（ふりがな記法。M14 で `areas.json` と地図に使う）
@@ -953,3 +1021,4 @@ Between the landmarks: green hills, rivers with small wooden bridges where the r
 
 - 2026-12-09：作成（エリア2・3のザコ18種・ボス2体・背景14枚、広い地図）
 - 2026-12-09：16エリアの名前（ふりがな記法）を 7.1 に足した
+- 2026-12-09：地図を4枚に分けて作る指示文（5.4）を足した。1枚の版（5.2）は試して、せまかった

@@ -192,10 +192,12 @@ export const BackdropSchema = z.discriminatedUnion('kind', [
     ambient: z.array(MapAmbientSchema).optional(),
     /** 行けないエリアの目印を覆う雲の絵（mapCloud の背景。入り口の順に使い回す。なければ SVG の雲。M14 の D13） */
     clouds: z.array(slug).optional(),
+    /** まだ行けないエリアの紋章に重ねる錠の絵（mapEmblem の背景。なければ SVG の錠。M14 の D16） */
+    lock: slug.optional(),
   }),
   /** 地図の雲の絵（M14 の D13。青い背景を切り抜く） */
   z.strictObject({ kind: z.literal('mapCloud'), aspect }),
-  /** エリアの紋章の絵（M14 の D16。青い背景を切り抜く） */
+  /** 地図の印の絵：エリアの紋章と錠（M14 の D16。青い背景を切り抜く） */
   z.strictObject({ kind: z.literal('mapEmblem'), aspect }),
   /** 地図のタイル1枚（M14 の D3）。widths は書き出した幅（大きい順。pnpm art が書く） */
   z.strictObject({

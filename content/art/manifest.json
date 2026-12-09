@@ -390,6 +390,12 @@
         1000
       ],
       "maxSize": 256
+    },
+    {
+      "name": "map-lock",
+      "raw": "map-lock.jpg",
+      "cutout": true,
+      "maxSize": 160
     }
   ]
 }

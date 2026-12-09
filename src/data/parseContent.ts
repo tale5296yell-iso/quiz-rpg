@@ -369,6 +369,17 @@ function checkArt(
           `背景 ${spot.emblem} は ${found.kind} の背景です（mapEmblem を書きます）`,
         )
     }
+    if (backdrop.lock !== undefined) {
+      usedBackdrops.add(backdrop.lock)
+      const found = art.backdrops[backdrop.lock]
+      if (found === undefined)
+        error(`art.json backdrops.${name}.lock`, `背景 ${backdrop.lock} がありません`)
+      else if (found.kind !== 'mapEmblem')
+        error(
+          `art.json backdrops.${name}.lock`,
+          `背景 ${backdrop.lock} は ${found.kind} の背景です（mapEmblem を書きます）`,
+        )
+    }
     for (const [i, cloud] of (backdrop.clouds ?? []).entries()) {
       usedBackdrops.add(cloud)
       const found = art.backdrops[cloud]

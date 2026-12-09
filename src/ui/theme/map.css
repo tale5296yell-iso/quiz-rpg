@@ -162,6 +162,16 @@
   background: rgb(0 0 0 / 0.2);
   mask: var(--emblem) center / contain no-repeat;
 }
+/* 錠の絵：紋章の真ん中より少し下に重ねる */
+.emblem-lock-img {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  width: 46%;
+  transform: translate(-50%, -50%);
+  user-select: none;
+  -webkit-user-drag: none;
+}
 .emblem-over {
   position: absolute;
   inset: 0;

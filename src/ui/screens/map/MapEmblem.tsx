@@ -131,9 +131,12 @@ export function MapEmblem({
   theme,
   locked,
   src,
+  lockSrc,
 }: {
   readonly theme: AreaTheme | null
   readonly locked: boolean
+  /** 錠の絵（いそが Gemini で描いた絵）。なければ SVG の錠 */
+  readonly lockSrc: string | null
   /** いそが Gemini で描いた紋章の絵（M14 の D16）。なければ SVG の紋章 */
   readonly src: string | null
 }) {
@@ -148,14 +151,16 @@ export function MapEmblem({
             <span className="emblem-dim" style={maskOf(src)} />
           </>
         ) : null}
-        {locked ? (
+        {!locked ? null : lockSrc !== null ? (
+          <img src={lockSrc} alt="" className="emblem-lock-img" draggable={false} />
+        ) : (
           <svg className="emblem-svg emblem-over" viewBox="-2 -2 68 68" aria-hidden="true">
             <EmblemLock />
           </svg>
-        ) : null}
+        )}
       </>
     )
-  return (
+  const svg = (
     <svg className="emblem-svg" viewBox="-2 -2 68 68" aria-hidden="true">
       {shape === null ? (
         <>
@@ -171,9 +176,17 @@ export function MapEmblem({
           <path d={shape.body} className="emblem-body" />
           <path d={shape.body} className="emblem-shine" />
           {shape.detail === undefined ? null : <g className="emblem-detail">{shape.detail}</g>}
-          {locked ? <EmblemLock /> : null}
+          {locked && lockSrc === null ? <EmblemLock /> : null}
         </>
       )}
     </svg>
+  )
+  return locked && lockSrc !== null ? (
+    <>
+      {svg}
+      <img src={lockSrc} alt="" className="emblem-lock-img" draggable={false} />
+    </>
+  ) : (
+    svg
   )
 }

@@ -68,6 +68,9 @@ export function MapScreen(props: MapScreenProps) {
       return url === undefined ? [] : [[s.area, url] as const]
     }),
   )
+  // 錠の絵（届いていなければ SVG の錠）
+  const lockUrl =
+    map?.backdrop.lock === undefined ? null : (ART_URLS[backdropFile(map.backdrop.lock)] ?? null)
   // 雲の絵（届いていなければ SVG の雲）
   const cloudUrls = (map?.backdrop.clouds ?? []).flatMap((name) => {
     const url = ART_URLS[backdropFile(name)]
@@ -161,6 +164,7 @@ export function MapScreen(props: MapScreenProps) {
             theme={theme}
             locked={spot.marks.locked}
             src={emblemUrls.get(spot.id) ?? null}
+            lockSrc={lockUrl}
           />
         </span>
         <span className="spot-ribbon">

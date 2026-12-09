@@ -349,10 +349,39 @@ function checkArt(
           `背景 ${tile} は ${found.kind} の背景です（mapTile を書きます）`,
         )
     }
+    const outOfTiles = (tile: number) => tile >= tileCount
+    const tileError = (at: string, tile: number) =>
+      error(at, `tile ${tile} がタイルの範囲（0〜${tileCount - 1}）の外です`)
     for (const [i, spot] of backdrop.spots.entries()) {
-      if (spot.tile >= tileCount)
-        error(`${where}[${i}]`, `tile ${spot.tile} がタイルの範囲（0〜${tileCount - 1}）の外です`)
+      if (outOfTiles(spot.tile)) tileError(`${where}[${i}]`, spot.tile)
+      for (const [j, p] of (spot.critters ?? []).entries())
+        if (outOfTiles(p.tile)) tileError(`${where}[${i}].critters[${j}]`, p.tile)
     }
+    for (const [i, spot] of backdrop.spots.entries()) {
+      if (spot.emblem === undefined) continue
+      usedBackdrops.add(spot.emblem)
+      const found = art.backdrops[spot.emblem]
+      if (found === undefined)
+        error(`art.json backdrops.${name}.spots[${i}].emblem`, `背景 ${spot.emblem} がありません`)
+      else if (found.kind !== 'mapEmblem')
+        error(
+          `art.json backdrops.${name}.spots[${i}].emblem`,
+          `背景 ${spot.emblem} は ${found.kind} の背景です（mapEmblem を書きます）`,
+        )
+    }
+    for (const [i, cloud] of (backdrop.clouds ?? []).entries()) {
+      usedBackdrops.add(cloud)
+      const found = art.backdrops[cloud]
+      if (found === undefined)
+        error(`art.json backdrops.${name}.clouds[${i}]`, `背景 ${cloud} がありません`)
+      else if (found.kind !== 'mapCloud')
+        error(
+          `art.json backdrops.${name}.clouds[${i}]`,
+          `背景 ${cloud} は ${found.kind} の背景です（mapCloud を書きます）`,
+        )
+    }
+    for (const [i, a] of (backdrop.ambient ?? []).entries())
+      if (outOfTiles(a.tile)) tileError(`art.json backdrops.${name}.ambient[${i}]`, a.tile)
     if (backdrop.road.length !== backdrop.spots.length - 1)
       error(
         `art.json backdrops.${name}.road`,

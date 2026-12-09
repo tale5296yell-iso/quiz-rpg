@@ -59,6 +59,12 @@ export const MAP = {
   dragHint: t('label', 'ゆびで うごかせるよ'),
   soon: t('label', '{準備中|じゅんびちゅう}'),
   locked: t('label', 'まだ {行|い}けない'),
+  /** まだ行けない入り口のうち、最初の1つより先の名前（M14 の D13） */
+  unknown: t('label', '？？？'),
+  /** はじめてクリアした後、次の入り口の雲が晴れたときの札（M14 の D13） */
+  revealed: t('label', 'ひらけた！'),
+  /** 看板の王冠の数（読み上げ。M14 の D14） */
+  crowns: t('label', '{王冠|おうかん} <got>/<total>'),
   /** エリアの窓 */
   enter: t('half', '{行|い}く！'),
   replay: t('half', 'もう{一度|いちど} {行|い}く'),

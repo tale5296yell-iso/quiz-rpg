@@ -760,6 +760,114 @@ Do not draw any fog. No text, no labels, no numbers, no characters, no creatures
 
 ---
 
+### 5.5 行けないエリアを隠す雲（`map-cloud-1`・`map-cloud-2`。M14 の D13）
+
+地図で、まだ行けないエリアの目印を覆う雲（2026-12-09、いそが選んだ）。今は Claude が円を重ねて描いた仮の雲。形のちがう2枚を作り、向きと大きさを変えて16か所に使い回す。前のエリアをクリアすると、雲が左右に割れて晴れる（左の半分と右の半分が別々に動けるよう、真ん中が少しくびれた形にする）。
+
+- Gemini：新しいチャット（1枚目と2枚目は別のチャット）
+- 添付：地図の1枚目（`content/art/raw/map-world-v03-1.jpeg`。絵柄の見本だけ）
+
+#### 雲の1枚目（`map-cloud-1`）
+
+- 保存する名前：`content/art/raw/map-cloud-1.png`
+
+```
+Use exactly the same art style as the attached image (hand-painted storybook look, soft cel shading, clean warm dark-brown outlines, light painterly texture). Use the attached image only as a style reference; do not copy anything from it.
+Draw ONE big, thick, fluffy cartoon cloud cluster, like the clouds that hide unexplored places on a picture-book fantasy map. Wide horizontal image, aspect ratio 16:10 (for example 1600 x 1000). The cloud fills about 90% of the image width and about 70% of the image height, centered.
+The cloud is made of many round, puffy lobes piled up: big lobes in the middle, smaller lobes toward the left and right ends, and a flatter, slightly heavier bottom. It must be completely opaque (nothing behind it can show through). The cloud has a gentle dip in the middle of its top edge, so it reads as two puffy halves joined in the middle.
+Colors: creamy white on top with soft warm highlights, and soft warm lavender-gray and pale violet shading on the lower parts and between the lobes. Thin warm dark-brown outline around the whole cloud and gentle inner lines between the lobes. Do NOT use any blue, cyan or sky-blue anywhere in the cloud, not even in the shadows.
+Background outside the cloud: one flat, solid, pure blue color (#0050FF) only. No gradient, no sky, no scenery, no shadow or glow on the background, no other objects, no text, no watermark.
+```
+
+#### 雲の2枚目（`map-cloud-2`）
+
+- 保存する名前：`content/art/raw/map-cloud-2.png`
+
+```
+Use exactly the same art style as the attached image (hand-painted storybook look, soft cel shading, clean warm dark-brown outlines, light painterly texture). Use the attached image only as a style reference; do not copy anything from it.
+Draw ONE big, thick, fluffy cartoon cloud cluster, like the clouds that hide unexplored places on a picture-book fantasy map. Wide horizontal image, aspect ratio 16:10 (for example 1600 x 1000). The cloud fills about 90% of the image width and about 70% of the image height, centered.
+The cloud is made of many round, puffy lobes piled up: big lobes in the middle, smaller lobes toward the left and right ends, and a flatter, slightly heavier bottom. It must be completely opaque (nothing behind it can show through). The cloud is a little taller on the left side than on the right side, with a gentle dip slightly right of the middle of its top edge, so it reads as two puffy halves joined there.
+Colors: creamy white on top with soft warm highlights, and soft warm lavender-gray and pale violet shading on the lower parts and between the lobes. Thin warm dark-brown outline around the whole cloud and gentle inner lines between the lobes. Do NOT use any blue, cyan or sky-blue anywhere in the cloud, not even in the shadows.
+Background outside the cloud: one flat, solid, pure blue color (#0050FF) only. No gradient, no sky, no scenery, no shadow or glow on the background, no other objects, no text, no watermark.
+```
+
+- 目安：雲が不透明で、影に青みがない（切り抜きで青を抜くため）。外側の線がある。雲の外は青だけ。真ん中で2つに分けても形になる
+- 取り込み（Claude）：`content/art/manifest.json` に `cutout: true` で足し、地図の雲を絵に差し替える
+
+### 5.6 エリアの紋章（`map-emblems-1〜4`。M14 の D16）
+
+地図の入り口の目印の下に置く、エリアごとに形のちがう紋章（2026-12-09、いそが選んだ）。クリアすると金色に光る「集めたバッジ」になる。今は Claude が描いた仮の SVG。4つずつ4枚に分けて作る（16個を1枚にすると、数や並びが崩れやすい）。絵の中の並びは、左上・右上・左下・右下の順にエリアの順番。
+
+- Gemini：1枚ごとに新しいチャット
+- 添付：1枚目は地図の1枚目（`content/art/raw/map-world-v03-1.jpeg`）だけ。2〜4枚目は、地図の1枚目と、できた紋章の1枚目（`content/art/raw/map-emblems-1.png`）の2つを、この順に添付する（4枚の絵柄をそろえるため）
+- 目安：4つとも形（外の輪郭）がちがい、丸や盾の形になっていない。小さくしても何か分かる。金のふちがある。紋章の外は青だけで、紋章どうしが離れている。文字がない
+- 取り込み（Claude）：`content/art/manifest.json` に足し、1枚から4つを切り出して（`pnpm art` に切り出しを足す）、地図の紋章を絵に差し替える
+
+下の文は、どれもそのまま貼ればよい形（共通の部分も各枚に入れてある）。
+
+#### 1枚目：1〜4（森・洞窟・遺跡・果物）（`map-emblems-1`）
+
+- 保存する名前：`content/art/raw/map-emblems-1.png`
+
+```
+Use exactly the same art style as the attached image (hand-painted storybook look, soft cel shading, clean warm dark-brown outlines, gentle rim light, light painterly texture). Use the attached image only as a style reference; do not copy anything from it.
+Draw a set of FOUR game badge emblems for the areas of a family fantasy quiz RPG, arranged in a 2 x 2 grid. Square image, aspect ratio 1:1 (for example 2048 x 2048). Each emblem sits in the center of its own quarter of the image, about 70% of the quarter's width, with plenty of empty space between them. They must not touch or overlap each other.
+Each emblem is a chunky, collectible badge with its OWN unique outer silhouette (not a circle, not a shield): the shape of the badge itself is the area's symbol. Each badge has a thick warm gold rim, a rich colored face in the area's colors, a soft glossy highlight on the upper left, and a simple raised symbol detail on the face. Bold, simple, readable shapes that still look good at a small size (about 60 px on a phone). Cute and friendly, never scary. Same lighting, outline thickness and level of detail for all four.
+Background: one flat, solid, pure blue color (#0050FF) only, filling everything outside the badges. No gradient, no shadow or glow on the background, no other objects. No text, no letters, no numbers, no watermark. Do not use the same pure blue inside any badge.
+Top left: "Forest" badge shaped like a big green leaf, deep green face with a lighter leaf vein pattern and a tiny acorn.
+Top right: "Seaside cave" badge shaped like a scallop seashell, sea-green and coral-pink face, with a small glowing pink crystal in the middle.
+Bottom left: "Desert ruins" badge shaped like an ancient stone tablet with a rounded arched top, sandy gold-brown face with a carved little pyramid.
+Bottom right: "Fruit island" badge shaped like a red apple with a green leaf on the stem, with a small orange and a bunch of grapes painted on the face.
+```
+
+#### 2枚目：5〜8（雪山・お祭り・工場・天文台）（`map-emblems-2`）
+
+- 保存する名前：`content/art/raw/map-emblems-2.png`
+
+```
+Match the badge style of the second attached image exactly (same gold rim, outline thickness, shading and level of detail).
+Use exactly the same art style as the attached image (hand-painted storybook look, soft cel shading, clean warm dark-brown outlines, gentle rim light, light painterly texture). Use the attached image only as a style reference; do not copy anything from it.
+Draw a set of FOUR game badge emblems for the areas of a family fantasy quiz RPG, arranged in a 2 x 2 grid. Square image, aspect ratio 1:1 (for example 2048 x 2048). Each emblem sits in the center of its own quarter of the image, about 70% of the quarter's width, with plenty of empty space between them. They must not touch or overlap each other.
+Each emblem is a chunky, collectible badge with its OWN unique outer silhouette (not a circle, not a shield): the shape of the badge itself is the area's symbol. Each badge has a thick warm gold rim, a rich colored face in the area's colors, a soft glossy highlight on the upper left, and a simple raised symbol detail on the face. Bold, simple, readable shapes that still look good at a small size (about 60 px on a phone). Cute and friendly, never scary. Same lighting, outline thickness and level of detail for all four.
+Background: one flat, solid, pure blue color (#0050FF) only, filling everything outside the badges. No gradient, no shadow or glow on the background, no other objects. No text, no letters, no numbers, no watermark. Do not use the same pure blue inside any badge.
+Top left: "Snowy village" badge shaped like a six-pointed snowflake, white and pale lavender face with a tiny snow-roofed house in the middle.
+Top right: "Festival town" badge shaped like a round red paper lantern with a golden top and bottom cap and a little tassel, with tiny colorful flag bunting painted on it.
+Bottom left: "Clockwork factory" badge shaped like a big copper gear with eight chunky teeth, warm orange-copper face with a small clock in the middle.
+Bottom right: "Star observatory" badge shaped like a five-pointed star, deep twilight purple face with a small white observatory dome and tiny stars.
+```
+
+#### 3枚目：9〜12（図書館・火山・海の神殿・おもちゃ）（`map-emblems-3`）
+
+- 保存する名前：`content/art/raw/map-emblems-3.png`
+
+```
+Match the badge style of the second attached image exactly (same gold rim, outline thickness, shading and level of detail).
+Use exactly the same art style as the attached image (hand-painted storybook look, soft cel shading, clean warm dark-brown outlines, gentle rim light, light painterly texture). Use the attached image only as a style reference; do not copy anything from it.
+Draw a set of FOUR game badge emblems for the areas of a family fantasy quiz RPG, arranged in a 2 x 2 grid. Square image, aspect ratio 1:1 (for example 2048 x 2048). Each emblem sits in the center of its own quarter of the image, about 70% of the quarter's width, with plenty of empty space between them. They must not touch or overlap each other.
+Each emblem is a chunky, collectible badge with its OWN unique outer silhouette (not a circle, not a shield): the shape of the badge itself is the area's symbol. Each badge has a thick warm gold rim, a rich colored face in the area's colors, a soft glossy highlight on the upper left, and a simple raised symbol detail on the face. Bold, simple, readable shapes that still look good at a small size (about 60 px on a phone). Cute and friendly, never scary. Same lighting, outline thickness and level of detail for all four.
+Background: one flat, solid, pure blue color (#0050FF) only, filling everything outside the badges. No gradient, no shadow or glow on the background, no other objects. No text, no letters, no numbers, no watermark. Do not use the same pure blue inside any badge.
+Top left: "Magic library" badge shaped like an open book seen from the front, purple cover and cream pages with a few glowing magic sparkles above it.
+Top right: "Volcano valley" badge shaped like a big flame, red-orange face with a small dark volcano and a glowing lava line.
+Bottom left: "Temple under the sea" badge shaped like a large pearl bubble with two smaller bubbles attached, aqua-teal face with tiny white temple columns inside the big bubble.
+Bottom right: "Toy kingdom" badge shaped like a chunky toy block seen at an angle, candy-colored faces (pink, yellow, mint) with a little star printed on the front.
+```
+
+#### 4枚目：13〜16（空の神殿・氷・闇の森・魔王の城）（`map-emblems-4`）
+
+- 保存する名前：`content/art/raw/map-emblems-4.png`
+
+```
+Match the badge style of the second attached image exactly (same gold rim, outline thickness, shading and level of detail).
+Use exactly the same art style as the attached image (hand-painted storybook look, soft cel shading, clean warm dark-brown outlines, gentle rim light, light painterly texture). Use the attached image only as a style reference; do not copy anything from it.
+Draw a set of FOUR game badge emblems for the areas of a family fantasy quiz RPG, arranged in a 2 x 2 grid. Square image, aspect ratio 1:1 (for example 2048 x 2048). Each emblem sits in the center of its own quarter of the image, about 70% of the quarter's width, with plenty of empty space between them. They must not touch or overlap each other.
+Each emblem is a chunky, collectible badge with its OWN unique outer silhouette (not a circle, not a shield): the shape of the badge itself is the area's symbol. Each badge has a thick warm gold rim, a rich colored face in the area's colors, a soft glossy highlight on the upper left, and a simple raised symbol detail on the face. Bold, simple, readable shapes that still look good at a small size (about 60 px on a phone). Cute and friendly, never scary. Same lighting, outline thickness and level of detail for all four.
+Background: one flat, solid, pure blue color (#0050FF) only, filling everything outside the badges. No gradient, no shadow or glow on the background, no other objects. No text, no letters, no numbers, no watermark. Do not use the same pure blue inside any badge.
+Top left: "Sky temple" badge shaped like a single white feathered wing, cream and gold face with a tiny floating island temple.
+Top right: "Ice fortress" badge shaped like a tall hexagonal ice crystal, icy pale-lavender and white face with sharp facets and a small sparkle. Keep it lavender-white, not blue.
+Bottom left: "Dark forest" badge shaped like a big crescent moon, deep violet face with a small glowing purple mushroom and two tiny stars.
+Bottom right: "Demon king's castle" badge shaped like a chunky royal crown with three points, dark crimson face with gold trim and a small castle tower silhouette in gold.
+```
+
 ## 6. Claude の側の仕事（絵が届いた後）
 
 - `content/art/manifest.json` にエリア2・3の組（ザコ9・ボス4枚・背景）を足し、`pnpm art` で切り抜く。座標（目のだ円、腕の多角形と軸、背景の消失点・看板・出会いの位置）は `src/data/art.json` に書き、`/?art` で確かめる（M16・M17）
@@ -815,3 +923,5 @@ Do not draw any fog. No text, no labels, no numbers, no characters, no creatures
 - 2026-12-09：1.5 モンスターの強さの決まり（全エリア共通）を足し、エリア2・3の文に「Strength level」と、見本とちがう向き・ポーズの文を入れた
 - 2026-12-09：やられた顔の汗のしずくを白にした（オオダコンで水色に描かれ、切り抜くと半分透けたため）
 - 2026-12-09：シシオウの①の文を書き直した（クマゴンに似すぎ・飾りが少なかったため）。③④の文も杖・王冠・マントに合わせた
+- 2026-12-09：5.5 行けないエリアを隠す雲の指示文を足した（M14 の D13。霧のとばりをやめ、雲で隠して晴らす形に）
+- 2026-12-09：5.6 エリアの紋章の指示文を足した（M14 の D16。入り口を看板から、目印＋紋章のメダルに）

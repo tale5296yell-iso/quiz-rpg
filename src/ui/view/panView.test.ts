@@ -14,9 +14,7 @@ import {
   MAP_MAX_WIDTH,
   mapDisplayWidth,
   panBounds,
-  RUBBER_LIMIT,
   releaseVelocity,
-  rubberPan,
   TAP_SLOP,
   wheelDelta,
 } from './panView.ts'
@@ -25,20 +23,20 @@ const INSETS = { top: 72, bottom: 0 }
 const PHONE = { width: 375, height: 667 }
 
 describe('mapDisplayWidth・panBounds（範囲）', () => {
-  it('地図の幅は画面の 1.2 倍、上限あり', () => {
-    expect(mapDisplayWidth(375)).toBe(450)
+  it('地図の幅は画面の幅と同じ（左右には動かない。M14 の実機の指摘）、上限あり', () => {
+    expect(mapDisplayWidth(375)).toBe(375)
     expect(mapDisplayWidth(2000)).toBe(MAP_MAX_WIDTH)
   })
-  it('地図が窓より広い：左右と上下に動かせる。上の端は帯の下まで', () => {
+  it('地図が窓より広い：左右と上下に動かせる。地図はいつも窓を覆う（上の端も窓の上まで）', () => {
     const b = panBounds(PHONE, { width: 450, height: 3000 }, INSETS)
-    expect(b).toEqual({ minX: -75, maxX: 0, minY: 667 - 3000, maxY: 72 })
+    expect(b).toEqual({ minX: -75, maxX: 0, minY: 667 - 3000, maxY: 0 })
   })
   it('地図が窓より狭い向きは真ん中に固定', () => {
     const b = panBounds({ width: 800, height: 600 }, { width: 760, height: 300 }, INSETS)
     expect(b.minX).toBe(20)
     expect(b.maxX).toBe(20)
     expect(b.minY).toBe(b.maxY)
-    expect(b.minY).toBe(72 + (528 - 300) / 2)
+    expect(b.minY).toBe((600 - 300) / 2)
   })
 })
 
@@ -62,17 +60,8 @@ describe('focusOffset（開いたとき・いまここへ）', () => {
   })
 })
 
-describe('はね返り・慣性', () => {
+describe('範囲・慣性', () => {
   const bounds = { minX: -100, maxX: 0, minY: -1000, maxY: 72 }
-  it('範囲の中はそのまま、外は縮める（RUBBER_LIMIT を超えない）', () => {
-    expect(rubberPan({ x: -50, y: 0 }, bounds, false)).toEqual({ x: -50, y: 0 })
-    const far = rubberPan({ x: 0, y: 72 + 1000 }, bounds, false)
-    expect(far.y).toBeGreaterThan(72)
-    expect(far.y).toBeLessThan(72 + RUBBER_LIMIT)
-  })
-  it('動きを減らす設定では範囲で止める', () => {
-    expect(rubberPan({ x: 0, y: 500 }, bounds, true).y).toBe(72)
-  })
   it('isOutside・clampPan', () => {
     expect(isOutside({ x: 10, y: 0 }, bounds)).toBe(true)
     expect(isOutside({ x: -10, y: 0 }, bounds)).toBe(false)

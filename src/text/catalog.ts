@@ -46,6 +46,8 @@ export const PLACEHOLDER_SAMPLES: Readonly<Record<string, string>> = {
   n: '99',
   met: '100',
   total: '100',
+  /** 取った数（王冠など。M14） */
+  got: '100',
   known: '100',
   /** 保存した日時（年/月/日 時:分） */
   date: '2026/12/31 23:59',

@@ -9,8 +9,6 @@ import type { Area, ArtCatalog } from '../../data/schema.ts'
 import { areaMonsterIds } from '../../game/stages.ts'
 import {
   areaSheet,
-  fogEdge,
-  labelSide,
   mapLayout,
   mapPointPos,
   mapSpots,
@@ -184,29 +182,6 @@ describe('mapLayout・mapPointPos（タイルを積む。M14 の D2）', () => {
   })
 })
 
-describe('fogEdge（霧のとばりの境目。計画レビューの必須2）', () => {
-  const edgeId = (save: Save, areas: readonly Area[] = ctx.content.areas) => {
-    const s = mapSpots(areas, MAP, save, UPCOMING)
-    const y = fogEdge(s)
-    return s.find((x) => x.pos?.[1] === y)?.id ?? null
-  }
-  it('森をクリアしていない：洞窟（錠）から上', () => {
-    expect(edgeId(veteran())).toBe('cave')
-  })
-  it('森をクリアした：洞窟は じゅんびちゅう で霧の外、遺跡から上', () => {
-    expect(edgeId(cleared(veteran()))).toBe('ruins')
-  })
-  it('洞窟に中身がある（M16 相当）・森をクリアしていない：洞窟は錠で霧の中', () => {
-    const cave: Area = { ...forest, id: 'cave', order: 2 }
-    expect(edgeId(veteran(), [forest, cave])).toBe('cave')
-    // 森をクリアすると洞窟は いまここ（遊べる）で霧の外
-    expect(edgeId(cleared(veteran()), [forest, cave])).toBe('ruins')
-  })
-  it('錠の入り口がなければ null', () => {
-    expect(fogEdge([])).toBeNull()
-  })
-})
-
 describe('traveledRoads（たどった道。M14 の D7）', () => {
   const map = worldMap(MAP)
   const layout = map === null ? null : mapLayout(MAP, map.backdrop)
@@ -219,13 +194,6 @@ describe('traveledRoads（たどった道。M14 の D7）', () => {
     expect(roads[0]).toHaveLength(3)
     expect(roads[0]?.[0]?.[0]).toBe(0.2)
     expect(roads[0]?.[2]?.[0]).toBe(0.7)
-  })
-})
-
-describe('labelSide（名札を伸ばす向き。計画レビューの必須1）', () => {
-  it('右の半分の入り口は左へ、左の半分は右へ', () => {
-    expect(labelSide([0.8, 0.5])).toBe('left')
-    expect(labelSide([0.2, 0.5])).toBe('right')
   })
 })
 

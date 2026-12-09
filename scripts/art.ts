@@ -58,8 +58,16 @@ const OUT_DIR = join(ROOT, 'src', 'assets', 'art')
 
 type Sharp = typeof import('sharp')['default']
 
-async function loadRgba(sharp: Sharp, file: string): Promise<RgbaImage> {
-  const { data, info } = await sharp(join(RAW_DIR, file))
+async function loadRgba(
+  sharp: Sharp,
+  file: string,
+  region?: readonly [number, number, number, number],
+): Promise<RgbaImage> {
+  const image = sharp(join(RAW_DIR, file))
+  const { data, info } = await (region === undefined
+    ? image
+    : image.extract({ left: region[0], top: region[1], width: region[2], height: region[3] })
+  )
     .ensureAlpha()
     .raw()
     .toBuffer({ resolveWithObject: true })
@@ -287,7 +295,22 @@ async function main(): Promise<void> {
       continue
     }
     // 切り抜くもの（ロゴ）：青い背景から透明度を作り、不透明な範囲＋余白で切り出す
-    const keyed = entry.cutout === true ? keyOut(await loadRgba(sharp, entry.raw)) : null
+    if (entry.region !== undefined && entry.cutout !== true) {
+      errors.push(`${entry.name}: region は cutout と一緒に書きます`)
+      continue
+    }
+    if (
+      entry.region !== undefined &&
+      (entry.region[0] + entry.region[2] > meta.width ||
+        entry.region[1] + entry.region[3] > meta.height)
+    ) {
+      errors.push(
+        `${entry.name}: region が元の絵（${meta.width}×${meta.height}）からはみ出しています`,
+      )
+      continue
+    }
+    const keyed =
+      entry.cutout === true ? keyOut(await loadRgba(sharp, entry.raw, entry.region)) : null
     const bounds = keyed === null ? null : opaqueBounds(keyed)
     if (keyed !== null && bounds === null) {
       errors.push(`${entry.raw}: 不透明な部分がありません（背景が青くない？）`)

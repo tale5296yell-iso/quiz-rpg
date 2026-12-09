@@ -48,7 +48,7 @@ const AREA_THEMES = [
   'darkforest',
   'castle',
 ] as const
-type AreaTheme = (typeof AREA_THEMES)[number]
+export type AreaTheme = (typeof AREA_THEMES)[number]
 
 export function themeOf(id: string): AreaTheme | null {
   return AREA_THEMES.find((t) => t === id) ?? null

@@ -114,17 +114,34 @@ const aspect = z.number().positive()
 export const MapPointSchema = z.strictObject({ tile: z.int().min(0), x: ratio, y: ratio })
 export type MapPoint = z.infer<typeof MapPointSchema>
 
+/** 入り口のそばで跳ねるモンスターの数の上限（M14 の D15） */
+export const MAP_CRITTERS_MAX = 4
+
+/** 地図の絵の上の小さな動きの種類（M14 の D15）：煙・きらめき・灯り・鳥 */
+export const MAP_AMBIENT_KINDS = ['smoke', 'sparkle', 'glow', 'birds'] as const
+export const MapAmbientSchema = z.strictObject({
+  kind: z.enum(MAP_AMBIENT_KINDS),
+  tile: z.int().min(0),
+  x: ratio,
+  y: ratio,
+})
+export type MapAmbient = z.infer<typeof MapAmbientSchema>
+
 /** 地図の入り口（area はエリアの ID。まだ作っていないエリアの仮の ID も書く。M10 の D1・M14 の D2） */
 export const MapSpotSchema = z.strictObject({
   area: slug,
   tile: z.int().min(0),
   x: ratio,
   y: ratio,
+  /** 出会ったモンスターが跳ねる点（M14 の D15。なければ出さない） */
+  critters: z.array(MapPointSchema).max(MAP_CRITTERS_MAX).optional(),
+  /** エリアの紋章の絵（mapEmblem の背景。M14 の D16。なければ SVG の紋章） */
+  emblem: slug.optional(),
 })
 export type MapSpot = z.infer<typeof MapSpotSchema>
 
 /** タイルを重ねる割合の上限（タイルの高さに対する。M14 の D2） */
-export const MAP_OVERLAP_MAX = 0.2
+export const MAP_OVERLAP_MAX = 0.3
 /** 画像の書き出しの幅（px） */
 const artWidth = z.int().min(64)
 
@@ -153,8 +170,16 @@ export const BackdropSchema = z.discriminatedUnion('kind', [
       .array(MapSpotSchema)
       .min(1)
       .refine((spots) => unique(spots.map((s) => s.area)), '入り口のエリアが重複しています'),
+    /** 入り口 i から i+1 への道の点（本数は入り口の数 − 1） */
     road: z.array(z.array(MapPointSchema).min(1)),
+    ambient: z.array(MapAmbientSchema).optional(),
+    /** 行けないエリアの目印を覆う雲の絵（mapCloud の背景。入り口の順に使い回す。なければ SVG の雲。M14 の D13） */
+    clouds: z.array(slug).optional(),
   }),
+  /** 地図の雲の絵（M14 の D13。青い背景を切り抜く） */
+  z.strictObject({ kind: z.literal('mapCloud'), aspect }),
+  /** エリアの紋章の絵（M14 の D16。青い背景を切り抜く） */
+  z.strictObject({ kind: z.literal('mapEmblem'), aspect }),
   /** 地図のタイル1枚（M14 の D3）。widths は書き出した幅（大きい順。pnpm art が書く） */
   z.strictObject({
     kind: z.literal('mapTile'),

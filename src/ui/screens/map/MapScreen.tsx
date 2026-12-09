@@ -1,10 +1,11 @@
 // 冒険の地図（design.md 6.1・4.11・4.14、M10 の D1・D5・D6、M14）：タイルを積んだ縦長の地図の上に、道の順の入り口。
-// 指・マウス・ホイールで動かす（MapViewport）。行けない所は霧のとばり、クリアした区間に たどった道。
+// 指・マウス・ホイールで動かす（MapViewport）。入り口は看板（印・名前・王冠）。行けない所の目印は雲で覆う。
+// エリアへ向かう道にステージの道しるべの石と、たどった道。出会ったモンスターと小さな動き（M14 の D13〜D15）。
 // 上の帯：プレイヤーの札（押すとステータス）・［図鑑］・［設定］。入り口を押すとステージ一覧（錠・準備中は一言の窓）。
 // 地図の絵がないとき（fixtures）は、入り口を順に並べたボタンで出す。判断は mapView・panView（純粋関数）。
 
 import { type CSSProperties, useState } from 'react'
-import { mapTileFiles } from '../../../data/art.ts'
+import { backdropFile, mapTileFiles } from '../../../data/art.ts'
 import { toPlainText } from '../../../data/furigana.ts'
 import { ART_URLS } from '../../../data/load.ts'
 import { playerStatus } from '../../../game/save.ts'
@@ -17,29 +18,30 @@ import { Ruby } from '../../components/Ruby.tsx'
 import { StorageNotice } from '../../components/StorageNotice.tsx'
 import { Window } from '../../components/Window.tsx'
 import {
+  areaCrowns,
   areaSheet,
-  fogEdge,
-  labelSide,
   MAP_INSETS,
   type MapLayout,
   mapLayout,
+  mapPointPos,
   mapSpots,
   nextGoal,
+  revealAfterClear,
   type SpotView,
+  spotCritters,
   tileLoadOrder,
-  traveledRoads,
   worldMap,
 } from '../../view/mapView.ts'
 import type { PlayProps } from '../shared.ts'
-import { AreaSheetWindow, goalText } from './AreaSheet.tsx'
+import { AreaSheetWindow, goalText, themeOf } from './AreaSheet.tsx'
+import { MapAmbientLayer, MapCloud, MapCritters, MapDefs } from './MapDecor.tsx'
+import { MapEmblem } from './MapEmblem.tsx'
 import { MapViewport } from './MapViewport.tsx'
 
 const UPCOMING_NAMES: Readonly<Record<string, string>> = Object.fromEntries(
   Object.entries(MAP_UPCOMING).map(([id, entry]) => [id, say(entry)]),
 )
 
-/** 霧のとばりの下のふちを、錠の入り口の点からこれだけ下に置く（px。名札と錠も霧の中に入れる） */
-const FOG_BELOW = 64
 /** 先に読むタイルの数（いまここ に近い順。ほかは後から。M14 の D8） */
 const EAGER_TILES = 2
 /** タイルを読み終わるまでの下地の色（下から。草原・雪と工場・夕やみの森・雲の上） */
@@ -60,10 +62,38 @@ export function MapScreen(props: MapScreenProps) {
   const [afterClear, setAfterClear] = useState<string | null>(null)
   const map = worldMap(ctx.content.art)
   const layout = map === null ? null : mapLayout(ctx.content.art, map.backdrop)
+  // エリアの紋章の絵（エリアの ID → URL。なければ SVG の紋章）
+  const emblemUrls = new Map(
+    (map?.backdrop.spots ?? []).flatMap((s) => {
+      const url = s.emblem === undefined ? undefined : ART_URLS[backdropFile(s.emblem)]
+      return url === undefined ? [] : [[s.area, url] as const]
+    }),
+  )
+  // 雲の絵（届いていなければ SVG の雲）
+  const cloudUrls = (map?.backdrop.clouds ?? []).flatMap((name) => {
+    const url = ART_URLS[backdropFile(name)]
+    return url === undefined ? [] : [url]
+  })
   const spots = mapSpots(ctx.content.areas, ctx.content.art, save, UPCOMING_NAMES)
   const hereSpot = spots.find((s) => s.marks.here) ?? null
-  const fogY = fogEdge(spots)
-  const roads = map === null || layout === null ? [] : traveledRoads(spots, map.backdrop, layout)
+  // たどった道・跳ねるモンスター（M14 の D7・D15）
+  const critters = spots.flatMap((spot, i) => {
+    const points = map?.backdrop.spots[i]?.critters ?? []
+    if (layout === null) return []
+    return spotCritters(spot, save, points.length).flatMap((id, k) => {
+      const monster = ctx.index.monsterById.get(id)
+      const point = points[k]
+      const pos = point === undefined ? null : mapPointPos(layout, point)
+      return monster === undefined || pos === null ? [] : [{ pos, monster }]
+    })
+  })
+  const ambient =
+    map === null || layout === null
+      ? []
+      : (map.backdrop.ambient ?? []).flatMap((a) => {
+          const pos = mapPointPos(layout, a)
+          return pos === null ? [] : [{ pos, kind: a.kind }]
+        })
   const status = playerStatus(save, ctx.balance)
   const hp = save.run?.hp ?? status.maxHp
   const mp = save.run?.mp ?? status.maxMp
@@ -73,6 +103,8 @@ export function MapScreen(props: MapScreenProps) {
   const clearedArea = lastCleared === undefined ? undefined : ctx.index.areaById.get(lastCleared)
   // クリアした窓を閉じたら、旗の立ったエリアの次の入り口へ寄せる（新しく行ける所を見せる。M14 の D5）
   const nextAfterClear = spots[spots.findIndex((s) => s.id === afterClear) + 1] ?? null
+  // はじめてクリアした後：次の入り口の雲が晴れる（M14 の D13）
+  const revealId = revealAfterClear(spots, afterClear, save)
   const glideTo =
     afterClear === null || nextAfterClear?.pos == null
       ? null
@@ -84,15 +116,26 @@ export function MapScreen(props: MapScreenProps) {
       spot.marks.here && spot.marks.flag && spot.area !== undefined
         ? goalText(nextGoal(save, spot.area, ctx))
         : null
+    const theme = themeOf(spot.id)
+    const crowns = spot.area === undefined || !spot.playable ? null : areaCrowns(save, spot.area)
+    const revealed = spot.id === revealId
     const classes = [
       'spot',
+      theme === null ? '' : `at-${theme}`,
       spot.marks.here ? 'spot-here' : '',
       spot.marks.flag ? 'spot-flag' : '',
       spot.marks.soon ? 'spot-soon' : '',
       spot.marks.locked ? 'spot-locked' : '',
-      spot.pos === null ? '' : `spot-side-${labelSide(spot.pos)}`,
       justCleared && spot.id === lastCleared ? 'spot-raise' : '',
+      revealed ? 'spot-revealed' : '',
     ].join(' ')
+    const sub = spot.marks.locked
+      ? say(MAP.locked)
+      : spot.marks.soon
+        ? say(MAP.soon)
+        : crowns === null
+          ? null
+          : say(MAP.crowns, { got: crowns.got, total: crowns.total })
     return (
       <button
         key={spot.id}
@@ -112,21 +155,31 @@ export function MapScreen(props: MapScreenProps) {
             : setSelected(spot.id),
         )}
       >
-        <span className="spot-pin" aria-hidden="true">
-          {spot.marks.flag ? <Flag /> : null}
-          {spot.marks.locked ? <Lock /> : null}
-        </span>
-        {spot.marks.here || spot.marks.soon ? (
-          <span className={`spot-chip ${spot.marks.soon ? 'spot-chip-soon' : ''}`}>
-            <Ruby text={say(spot.marks.here ? MAP.here : MAP.soon)} mode={mode} />
+        {spot.marks.flag ? <Flag /> : null}
+        {spot.marks.here || revealed ? (
+          <span className={`spot-chip ${revealed ? 'spot-chip-new' : ''}`}>
+            <Ruby text={say(revealed ? MAP.revealed : MAP.here)} mode={mode} />
           </span>
         ) : null}
-        <span className="spot-name ruby-lines">
-          <Ruby text={spot.name} mode={mode} />
-          {spot.marks.locked ? (
-            <span className="sr-only">{toPlainText(say(MAP.locked))}</span>
-          ) : null}
+        {/* 目印の絵の上は、押せる余白（M14 の D16） */}
+        <span className="spot-medal" aria-hidden="true">
+          <MapEmblem
+            theme={theme}
+            locked={spot.marks.locked}
+            src={emblemUrls.get(spot.id) ?? null}
+          />
         </span>
+        <span className="spot-ribbon">
+          <span className="spot-name ruby-lines">
+            <Ruby text={spot.marks.hidden ? say(MAP.unknown) : spot.name} mode={mode} />
+          </span>
+        </span>
+        {sub === null ? null : (
+          <span className="board-sub ruby-lines">
+            {crowns === null ? null : <Crown />}
+            <Ruby text={sub} mode={mode} />
+          </span>
+        )}
         {goal !== null ? (
           <span className="spot-goal">
             <Ruby text={goal} mode={mode} />
@@ -161,15 +214,21 @@ export function MapScreen(props: MapScreenProps) {
         >
           {(width) => (
             <>
+              <MapDefs />
               <MapTiles layout={layout} width={width} focusY={hereSpot?.pos?.[1] ?? 1} />
-              {fogY === null ? null : (
-                <div
-                  className="map-fog"
-                  aria-hidden="true"
-                  style={{ height: fogY * layout.height * width + FOG_BELOW }}
-                />
+              <MapAmbientLayer items={ambient} />
+              <MapCritters critters={critters} catalog={ctx.content.art} />
+              {spots.map((spot, i) =>
+                spot.pos !== null && (spot.marks.locked || spot.id === revealId) ? (
+                  <MapCloud
+                    key={spot.id}
+                    pos={spot.pos}
+                    index={i}
+                    parting={spot.id === revealId}
+                    src={cloudUrls.length === 0 ? null : (cloudUrls[i % cloudUrls.length] ?? null)}
+                  />
+                ) : null,
               )}
-              <MapRoads roads={roads} heightRatio={layout.height} />
               {spots.map(spotButton)}
             </>
           )}
@@ -328,35 +387,6 @@ function MapTiles({
   )
 }
 
-/** たどった道（クリアした区間の金の点線。M14 の D7）。点は地図全体の割合 */
-function MapRoads({
-  roads,
-  heightRatio,
-}: {
-  readonly roads: readonly (readonly (readonly [number, number])[])[]
-  readonly heightRatio: number
-}) {
-  if (roads.length === 0) return null
-  const h = heightRatio * 1000
-  const points = (road: readonly (readonly [number, number])[]) =>
-    road.map(([x, y]) => `${(x * 1000).toFixed(1)},${(y * h).toFixed(1)}`).join(' ')
-  return (
-    <svg
-      className="map-roads"
-      viewBox={`0 0 1000 ${h.toFixed(1)}`}
-      preserveAspectRatio="none"
-      aria-hidden="true"
-    >
-      {roads.map((road) => (
-        <g key={points(road)}>
-          <polyline className="map-road-shade" points={points(road)} />
-          <polyline className="map-road" points={points(road)} />
-        </g>
-      ))}
-    </svg>
-  )
-}
-
 /** ［いまここへ］の印 */
 function HerePin() {
   return (
@@ -422,20 +452,17 @@ function Flag() {
   )
 }
 
-function Lock() {
+/** 看板の王冠（王冠の数の前） */
+function Crown() {
   return (
-    <svg className="spot-lock" viewBox="0 0 12 12" aria-hidden="true">
-      <rect
-        x="2"
-        y="5"
-        width="8"
-        height="6"
-        rx="1"
-        fill="#d8dde2"
-        stroke="#4a5058"
-        strokeWidth=".6"
+    <svg className="board-crown" viewBox="0 0 16 12" aria-hidden="true">
+      <path
+        d="M1.5 3.5 5 6.5 8 1.5 11 6.5 14.5 3.5 13 10.5H3Z"
+        fill="url(#gGold)"
+        stroke="#5a3a0e"
+        strokeWidth=".9"
+        strokeLinejoin="round"
       />
-      <path d="M4 5V3.5a2 2 0 0 1 4 0V5" stroke="#d8dde2" strokeWidth="1.4" fill="none" />
     </svg>
   )
 }

@@ -107,83 +107,202 @@
   transform: translateY(2px);
 }
 
-/* ---------- 入り口 ---------- */
+/* ---------- 入り口（M14 の D16）：目印の絵の上の押せる余白・エリアの紋章・名前のリボン ---------- */
 .spot {
   position: absolute;
-  z-index: 2;
-  width: 56px;
-  height: 56px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 150px;
   margin: 0;
-  padding: 0;
+  padding: 78px 0 0;
   border: 0;
   background: transparent;
-  transform: translate(-50%, -50%);
+  color: var(--q-cream);
   cursor: pointer;
   touch-action: manipulation;
-  color: var(--q-cream);
+  transform: translate(-50%, -56px);
 }
-.spot-pin {
+.spot-medal {
+  position: relative;
+  display: block;
+  width: 80px;
+  height: 80px;
+}
+.emblem-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+/* 紋章の絵：遊べるエリアは色のまま、まだ行けないエリアは灰色に錠 */
+.emblem-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 3px rgb(0 0 0 / 0.45));
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.spot-locked .emblem-img {
+  filter: grayscale(1) brightness(0.8) drop-shadow(0 3px 3px rgb(0 0 0 / 0.45));
+}
+.emblem-over {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 22px;
-  height: 22px;
-  margin: -11px 0 0 -11px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #fff3c0, #d29a32 60%, #7a5013);
-  border: 2px solid #fff6d8;
-  box-shadow:
-    0 2px 6px rgb(0 0 0 / 0.6),
-    0 0 0 3px rgb(6 16 21 / 0.45);
-  display: grid;
-  place-items: center;
+  inset: 0;
 }
-.spot-locked .spot-pin {
-  background: radial-gradient(circle at 35% 30%, #dfe4e8, #8a949c 60%, #4a5058);
-  border-color: #e8ecef;
+.emblem-edge {
+  fill: none;
+  stroke: #3a2408;
+  stroke-width: 8;
+  stroke-linejoin: round;
 }
-.spot-lock {
-  width: 12px;
-  height: 12px;
+.emblem-body {
+  fill: var(--at-bg1, #2f5a6a);
+  stroke: #f3d27a;
+  stroke-width: 3.5;
+  stroke-linejoin: round;
 }
-/* いまここ：広がる輪 */
-.spot-here .spot-pin::after {
+.emblem-shine {
+  fill: url(#gShine);
+  stroke: none;
+}
+.emblem-detail {
+  fill: none;
+  stroke: var(--at-accent, #ffe9a0);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.emblem-q {
+  fill: #eef1f3;
+  font-size: 28px;
+  font-weight: 900;
+}
+.emblem-lock {
+  filter: drop-shadow(0 2px 1.5px rgb(0 0 0 / 0.55));
+}
+.lock-shackle-edge {
+  fill: none;
+  stroke: #3a2408;
+  stroke-width: 7.4;
+  stroke-linecap: round;
+}
+.lock-shackle {
+  fill: none;
+  stroke: url(#gLockShackle);
+  stroke-width: 4.2;
+  stroke-linecap: round;
+}
+.lock-shackle-shine {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.7);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+}
+.lock-body {
+  fill: url(#gLock);
+  stroke: #3a2408;
+  stroke-width: 2.2;
+}
+.lock-shine {
+  fill: rgb(255 255 255 / 0.45);
+}
+.lock-band {
+  stroke: rgb(90 52 8 / 0.45);
+  stroke-width: 1.2;
+}
+.lock-hole {
+  fill: #3a2408;
+}
+/* まだ行けない：灰色の紋章と錠 */
+.spot-locked .emblem-body {
+  fill: #7c868e;
+  stroke: #e8ecef;
+}
+.spot-locked .emblem-detail {
+  stroke: #b8c0c6;
+}
+/* クリア：金色に光るバッジ */
+.spot-flag .emblem-body {
+  fill: #e0a83a;
+  stroke: #fff3c0;
+}
+.spot-flag .emblem-detail {
+  stroke: #fff6d0;
+}
+.spot-flag .spot-medal::before {
   content: "";
   position: absolute;
-  inset: -8px;
+  inset: -12px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 232 140 / 0.75), transparent 68%);
+  animation: amb-glow 2.4s ease-in-out infinite;
+}
+/* いまここ：紋章のまわりに広がる輪 */
+.spot-here .spot-medal::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
   border-radius: 50%;
   border: 3px solid #fff3a8;
   animation: map-ring 1.6s ease-out infinite;
 }
-.spot-name {
-  position: absolute;
-  left: 50%;
-  top: calc(50% + 14px);
-  transform: translateX(-50%);
+/* 名前のリボン（両端に切れ込み。エリアの色） */
+.spot-ribbon {
+  position: relative;
+  margin-top: -12px;
+  padding: 3px 20px 4px;
   white-space: nowrap;
-  padding: 1px 9px 2px;
-  border-radius: 4px;
-  font-size: 13px;
+  border-top: 2px solid #f3d27a;
+  border-bottom: 2px solid #f3d27a;
+  background: linear-gradient(180deg, var(--at-bg1, #2a4a5a), var(--at-bg2, #10222c));
+  clip-path: polygon(0 0, 100% 0, calc(100% - 11px) 50%, 100% 100%, 0 100%, 11px 50%);
+}
+.spot .spot-name {
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.35;
+  text-shadow:
+    0 1px 0 #000,
+    0 0 4px rgb(0 0 0 / 0.7);
+}
+.spot-locked .spot-ribbon {
+  border-color: #e8ecef;
+  background: linear-gradient(180deg, #56626e, #2a333c);
+}
+.board-sub {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 3px;
+  padding: 0 9px 1px;
+  border-radius: 999px;
+  white-space: nowrap;
+  font-size: 12px;
   font-weight: 700;
   line-height: 1.5;
-  border: 1.5px solid transparent;
-  background:
-    linear-gradient(180deg, #1f4252, #0c1e29) padding-box,
-    linear-gradient(180deg, #fff0b8, #d9a440 40%, #8d5f17 70%, #f3d27a) border-box;
-  box-shadow: 0 2px 6px rgb(0 0 0 / 0.55);
+  color: var(--q-gold);
+  background: rgb(6 16 21 / 0.8);
+  border: 1px solid #a8842f;
 }
-.spot-locked .spot-name {
-  background:
-    linear-gradient(180deg, #2c3a42, #151d22) padding-box,
-    linear-gradient(180deg, #c8ced3, #6a747c) border-box;
-  color: #d8dde0;
+.spot-locked .board-sub {
+  color: #dfe5ea;
+  border-color: #8a949c;
 }
+.board-crown {
+  width: 16px;
+  height: 12px;
+}
+/* 札（いまここ・ひらけた！）：紋章の上 */
 .spot-chip {
   position: absolute;
   left: 50%;
-  bottom: calc(50% + 15px);
+  top: 48px;
   white-space: nowrap;
-  padding: 1px 8px;
+  padding: 1px 9px;
   border-radius: 999px;
   font-size: 12px;
   font-weight: 900;
@@ -196,21 +315,13 @@
   transform: translateX(-50%);
   animation: map-bob 1.4s ease-in-out infinite;
 }
-.spot-chip-soon {
-  color: #f3f6f8;
-  background: linear-gradient(#5a6e7c, #2c3a44);
-  border-color: #c8d2d8;
-  animation: none;
-}
-/* 旗が立っているときは、いまここ の札を旗の上へ */
-.spot-flag .spot-chip {
-  bottom: calc(50% + 40px);
+.spot-chip-new {
+  color: #0e3a1a;
+  background: linear-gradient(#efffd8, #8ee07a);
+  border-color: #2a6a2a;
 }
 .spot-goal {
-  position: absolute;
-  left: 50%;
-  top: calc(50% + 40px);
-  transform: translateX(-50%);
+  margin-top: 3px;
   white-space: nowrap;
   padding: 0 8px 1px;
   border-radius: 999px;
@@ -224,8 +335,8 @@
 /* クリアの旗：点に立つ。布は transform の傾きで はためく */
 .spot-flag-svg {
   position: absolute;
-  left: calc(50% - 5px);
-  bottom: calc(50% - 4px);
+  left: calc(50% + 26px);
+  top: 52px;
   width: 30px;
   height: 38px;
   overflow: visible;
@@ -483,21 +594,6 @@
   -webkit-mask-image: linear-gradient(to top, transparent 0, #000 var(--fade));
   mask-image: linear-gradient(to top, transparent 0, #000 var(--fade));
 }
-/* 霧のとばり：錠の入り口の少し下から上。白い雲と溶けないよう、青みのある灰色（計画レビューの参考） */
-.map-fog {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    to top,
-    rgb(70 84 110 / 0) 0,
-    rgb(70 84 110 / 0.5) 90px,
-    rgb(62 76 104 / 0.6) 220px,
-    rgb(56 68 96 / 0.64)
-  );
-}
 /* たどった道（金の点線） */
 .map-roads {
   position: absolute;
@@ -523,31 +619,6 @@
   stroke: #ffd65a;
   stroke-width: 4.5px;
   stroke-dasharray: 0.1 12;
-}
-/* 名札は地図の真ん中の側へ伸ばす（右の半分の入り口は左へ。計画レビューの必須1） */
-.spot-side-left .spot-name,
-.spot-side-left .spot-goal {
-  left: auto;
-  right: calc(50% - 16px);
-  transform: none;
-}
-.spot-side-right .spot-name,
-.spot-side-right .spot-goal {
-  left: calc(50% - 16px);
-  transform: none;
-}
-.spot-side-left .spot-chip {
-  left: auto;
-  right: calc(50% - 16px);
-  animation-name: map-bob-side;
-}
-.spot-side-right .spot-chip {
-  left: calc(50% - 16px);
-  animation-name: map-bob-side;
-}
-.spot-side-left .spot-chip,
-.spot-side-right .spot-chip {
-  transform: none;
 }
 @keyframes map-bob-side {
   0%,
@@ -625,7 +696,8 @@
 }
 
 /* ---------- エリアの窓の意匠（エリアの特色に合わせた色の組と印。ユーザーの要望） ---------- */
-.sheetm.win.at-forest {
+.sheetm.win.at-forest,
+.spot.at-forest {
   --at-bg1: #2f6233;
   --at-bg2: #10281a;
   --at-frame: linear-gradient(180deg, #f2e2a0, #a8823a 35%, #5c3f18 70%, #d2b264);
@@ -634,7 +706,8 @@
   --at-tile: rgb(10 34 16 / 0.55);
   --at-line: rgb(150 205 110 / 0.55);
 }
-.sheetm.win.at-cave {
+.sheetm.win.at-cave,
+.spot.at-cave {
   --at-bg1: #1f5a70;
   --at-bg2: #0a2633;
   --at-frame: linear-gradient(180deg, #e8faff, #7fc6dc 35%, #2f6a80 70%, #b8e6f2);
@@ -643,7 +716,8 @@
   --at-tile: rgb(4 22 32 / 0.55);
   --at-line: rgb(120 200 230 / 0.55);
 }
-.sheetm.win.at-ruins {
+.sheetm.win.at-ruins,
+.spot.at-ruins {
   --at-bg1: #7e5628;
   --at-bg2: #3a240e;
   --at-frame: linear-gradient(180deg, #fff0b8, #e0aa4a 35%, #8a5a1a 70%, #f3d27a);
@@ -652,7 +726,8 @@
   --at-tile: rgb(40 22 6 / 0.5);
   --at-line: rgb(230 180 100 / 0.55);
 }
-.sheetm.win.at-snow {
+.sheetm.win.at-snow,
+.spot.at-snow {
   --at-bg1: #40688c;
   --at-bg2: #172a40;
   --at-frame: linear-gradient(180deg, #ffffff, #b8d4ea 35%, #5a7a98 70%, #e6f2fc);
@@ -661,7 +736,8 @@
   --at-tile: rgb(10 22 38 / 0.5);
   --at-line: rgb(190 220 245 / 0.55);
 }
-.sheetm.win.at-factory {
+.sheetm.win.at-factory,
+.spot.at-factory {
   --at-bg1: #5c3c26;
   --at-bg2: #26170c;
   --at-frame: linear-gradient(180deg, #f6d0a0, #b87838 35%, #6a3c16 70%, #e2a868);
@@ -670,7 +746,8 @@
   --at-tile: rgb(30 16 6 / 0.55);
   --at-line: rgb(220 150 90 / 0.55);
 }
-.sheetm.win.at-library {
+.sheetm.win.at-library,
+.spot.at-library {
   --at-bg1: #41306e;
   --at-bg2: #170f33;
   --at-frame: linear-gradient(180deg, #f6e8ff, #c49ae8 35%, #5c3a8c 70%, #e6cff8);
@@ -679,7 +756,8 @@
   --at-tile: rgb(16 8 36 / 0.55);
   --at-line: rgb(190 150 240 / 0.55);
 }
-.sheetm.win.at-skytemple {
+.sheetm.win.at-skytemple,
+.spot.at-skytemple {
   --at-bg1: #3c6ea4;
   --at-bg2: #173356;
   --at-frame: linear-gradient(180deg, #ffffff, #f0dca0 35%, #b08a3a 70%, #fff4c8);
@@ -688,7 +766,8 @@
   --at-tile: rgb(10 26 50 / 0.5);
   --at-line: rgb(240 220 150 / 0.6);
 }
-.sheetm.win.at-castle {
+.sheetm.win.at-castle,
+.spot.at-castle {
   --at-bg1: #4c1a24;
   --at-bg2: #17070b;
   --at-frame: linear-gradient(180deg, #f2c48a, #a8662a 35%, #4a1e0c 70%, #d89a5a);
@@ -697,7 +776,8 @@
   --at-tile: rgb(26 6 10 / 0.6);
   --at-line: rgb(220 120 110 / 0.55);
 }
-.sheetm.win.at-fruit {
+.sheetm.win.at-fruit,
+.spot.at-fruit {
   --at-bg1: #3f7a3a;
   --at-bg2: #18361a;
   --at-frame: linear-gradient(180deg, #fff4c0, #f0a850 35%, #8a4a1a 70%, #ffd890);
@@ -706,7 +786,8 @@
   --at-tile: rgb(14 34 12 / 0.55);
   --at-line: rgb(240 190 110 / 0.55);
 }
-.sheetm.win.at-festival {
+.sheetm.win.at-festival,
+.spot.at-festival {
   --at-bg1: #8a2c3c;
   --at-bg2: #3a0f18;
   --at-frame: linear-gradient(180deg, #fff0c8, #f0b048 35%, #9a3a2a 70%, #ffd88a);
@@ -715,7 +796,8 @@
   --at-tile: rgb(40 8 14 / 0.55);
   --at-line: rgb(250 170 120 / 0.55);
 }
-.sheetm.win.at-observatory {
+.sheetm.win.at-observatory,
+.spot.at-observatory {
   --at-bg1: #28306e;
   --at-bg2: #0c1030;
   --at-frame: linear-gradient(180deg, #f4f6ff, #aab4e8 35%, #3c4690 70%, #dfe4ff);
@@ -724,7 +806,8 @@
   --at-tile: rgb(6 8 30 / 0.55);
   --at-line: rgb(170 180 240 / 0.55);
 }
-.sheetm.win.at-volcano {
+.sheetm.win.at-volcano,
+.spot.at-volcano {
   --at-bg1: #7a2a14;
   --at-bg2: #2c0a04;
   --at-frame: linear-gradient(180deg, #ffe0a8, #f07a2a 35%, #7a2008 70%, #ffb070);
@@ -733,7 +816,8 @@
   --at-tile: rgb(30 6 2 / 0.6);
   --at-line: rgb(250 130 70 / 0.55);
 }
-.sheetm.win.at-seatemple {
+.sheetm.win.at-seatemple,
+.spot.at-seatemple {
   --at-bg1: #16707a;
   --at-bg2: #06303a;
   --at-frame: linear-gradient(180deg, #effffd, #86dcd6 35%, #1e7a7a 70%, #c4f2ee);
@@ -742,7 +826,8 @@
   --at-tile: rgb(2 26 30 / 0.55);
   --at-line: rgb(120 220 210 / 0.55);
 }
-.sheetm.win.at-toyland {
+.sheetm.win.at-toyland,
+.spot.at-toyland {
   --at-bg1: #6a3c8a;
   --at-bg2: #2a1240;
   --at-frame: linear-gradient(180deg, #fff6d0, #f8c050 35%, #c0406a 70%, #ffe08a);
@@ -751,7 +836,8 @@
   --at-tile: rgb(26 8 36 / 0.55);
   --at-line: rgb(250 170 210 / 0.55);
 }
-.sheetm.win.at-ice {
+.sheetm.win.at-ice,
+.spot.at-ice {
   --at-bg1: #3a7aa4;
   --at-bg2: #123250;
   --at-frame: linear-gradient(180deg, #ffffff, #bfe6f8 35%, #4a8ab0 70%, #eaf8ff);
@@ -760,7 +846,8 @@
   --at-tile: rgb(8 26 44 / 0.5);
   --at-line: rgb(190 235 255 / 0.6);
 }
-.sheetm.win.at-darkforest {
+.sheetm.win.at-darkforest,
+.spot.at-darkforest {
   --at-bg1: #2e3a40;
   --at-bg2: #0e1416;
   --at-frame: linear-gradient(180deg, #e6f0d0, #8aa07a 35%, #34402c 70%, #c8d8b0);
@@ -878,4 +965,247 @@
 }
 .sheetm.win.at-forest.sheetm-has-art .sheetm-btns {
   margin: 0 calc(7.9cqw - 8px);
+}
+
+/* ---------- 行けない所の雲（M14 の D13）：目印を覆う。はじめてのクリアの後、左右に割れて晴れる ---------- */
+.map-cloud {
+  position: absolute;
+  z-index: 3;
+  width: 56%;
+  transform: translate(-50%, -58%);
+  pointer-events: none;
+}
+/* 形に幅を持たせる（同じ雲のくり返しに見せない） */
+.map-cloud-v1 {
+  width: 62%;
+  transform: translate(-48%, -54%);
+}
+.map-cloud-v2 {
+  width: 50%;
+  transform: translate(-54%, -62%);
+}
+.map-cloud-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.map-cloud-flip .map-cloud-svg {
+  transform: scaleX(-1);
+}
+/* 雲の絵：同じ絵を左右の半分に切って重ねる */
+.map-cloud-art {
+  aspect-ratio: 2.15;
+  filter: drop-shadow(0 6px 6px rgb(28 40 64 / 0.28));
+}
+.map-cloud-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.map-cloud-img.cloud-l {
+  clip-path: inset(0 49.5% 0 0);
+}
+.map-cloud-img.cloud-r {
+  clip-path: inset(0 0 0 49.5%);
+}
+.map-cloud-inner {
+  position: absolute;
+  inset: 0;
+}
+.map-cloud-flip .map-cloud-inner {
+  transform: scaleX(-1);
+}
+/* 絵の雲は横に長いので、SVG の雲より幅を広げて目印を覆う */
+.map-cloud-art.map-cloud-v0 {
+  width: 74%;
+}
+.map-cloud-art.map-cloud-v1 {
+  width: 80%;
+}
+.map-cloud-art.map-cloud-v2 {
+  width: 68%;
+}
+.map-cloud-part .cloud-l {
+  animation: map-cloud-l 1.2s 0.5s ease-in both;
+}
+.map-cloud-part .cloud-r {
+  animation: map-cloud-r 1.2s 0.5s ease-in both;
+}
+.map-cloud-part ellipse {
+  animation: map-fade-out 0.8s 0.5s ease-in both;
+}
+@keyframes map-cloud-l {
+  to {
+    opacity: 0;
+    transform: translateX(-110px);
+  }
+}
+@keyframes map-cloud-r {
+  to {
+    opacity: 0;
+    transform: translateX(110px);
+  }
+}
+@keyframes map-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes map-pop {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ---------- 出会ったモンスター（M14 の D15）：入り口のそばで跳ねる ---------- */
+.map-critter {
+  position: absolute;
+  z-index: 2;
+  width: 46px;
+  height: 46px;
+  margin: -46px 0 0 -23px;
+  pointer-events: none;
+  animation: map-hop 1.8s ease-in-out infinite;
+}
+.map-critter > * {
+  width: 100%;
+  height: 100%;
+}
+@keyframes map-hop {
+  0%,
+  55%,
+  100% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(-9px);
+  }
+}
+
+/* ---------- 絵の上の小さな動き（M14 の D15） ---------- */
+.amb {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+.amb-smoke i {
+  position: absolute;
+  left: -8px;
+  top: -8px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgb(236 236 242 / 0.85);
+  animation: amb-smoke 3s ease-out infinite;
+}
+.amb-smoke i:nth-child(2) {
+  animation-delay: -1s;
+}
+.amb-smoke i:nth-child(3) {
+  animation-delay: -2s;
+}
+@keyframes amb-smoke {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.4);
+  }
+  20% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(8px, -38px) scale(1.7);
+  }
+}
+.amb-glow {
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgb(255 244 180 / 0.95),
+    rgb(255 214 96 / 0.45) 40%,
+    transparent 70%
+  );
+  animation: amb-glow 2.4s ease-in-out infinite;
+}
+@keyframes amb-glow {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.amb-sparkle svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  fill: #fffbe0;
+  animation: amb-twinkle 2.2s ease-in-out infinite;
+}
+@keyframes amb-twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.amb-birds svg {
+  display: block;
+  width: 30px;
+  height: 12px;
+  margin: -6px 0 0 -15px;
+  fill: none;
+  stroke: #3a3a48;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  animation: amb-birds 10s linear infinite;
+}
+@keyframes amb-birds {
+  0% {
+    opacity: 0;
+    transform: translate(-50px, 10px);
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(60px, -14px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spot-here .spot-medal::after,
+  .spot-flag .spot-medal::before,
+  .map-critter,
+  .amb-smoke i,
+  .amb-glow,
+  .amb-sparkle svg,
+  .amb-birds svg,
+  .spot-chip-new {
+    animation: none;
+  }
+  .map-cloud-part {
+    display: none;
+  }
 }

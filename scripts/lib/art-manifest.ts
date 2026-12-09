@@ -32,6 +32,11 @@ export const ManifestSchema = z.strictObject({
       raw: rawFile,
       /** 青い背景を切り抜き、不透明な範囲で切り出す（ロゴ。M10） */
       cutout: z.literal(true).optional(),
+      /**
+       * 元の絵のうち、この範囲（px：x, y, w, h）だけを使う（1枚に4つ並べた紋章を分ける。M14 の D16）。
+       * cutout と一緒に使う
+       */
+      region: z.tuple([px, px, px.min(1), px.min(1)]).optional(),
       /** 長い辺（px）。省略時は BACKDROP_MAX_SIZE */
       maxSize: z.int().min(64).optional(),
       /**

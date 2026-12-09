@@ -142,22 +142,34 @@
     {
       "name": "world-map-1",
       "raw": "map-world-v03-1.jpeg",
-      "widths": [1530, 960]
+      "widths": [
+        1530,
+        960
+      ]
     },
     {
       "name": "world-map-2",
       "raw": "map-world-v03-2.jpeg",
-      "widths": [1530, 960]
+      "widths": [
+        1530,
+        960
+      ]
     },
     {
       "name": "world-map-3",
       "raw": "map-world-v03-3.jpeg",
-      "widths": [1530, 960]
+      "widths": [
+        1530,
+        960
+      ]
     },
     {
       "name": "world-map-4",
       "raw": "map-world-v03-4.jpeg",
-      "widths": [1530, 960]
+      "widths": [
+        1530,
+        960
+      ]
     },
     {
       "name": "title",
@@ -174,6 +186,210 @@
       "raw": "sheet-forest.png",
       "cutout": true,
       "maxSize": 1200
+    },
+    {
+      "name": "map-cloud-1",
+      "raw": "map-cloud-1.jpg",
+      "cutout": true,
+      "maxSize": 800
+    },
+    {
+      "name": "map-cloud-2",
+      "raw": "map-cloud-2.jpg",
+      "cutout": true,
+      "maxSize": 800
+    },
+    {
+      "name": "emblem-forest",
+      "raw": "map-emblems-1.jpg",
+      "cutout": true,
+      "region": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "maxSize": 256
+    },
+    {
+      "name": "emblem-cave",
+      "raw": "map-emblems-1.jpg",
+      "cutout": true,
+      "region": [
+        1000,
+        0,
+        1000,
+        1000
+      ],
+      "maxSize": 256
+    },
+    {
+      "name": "emblem-ruins",
+      "raw": "map-emblems-1.jpg",
+      "cutout": true,
+      "region": [
+        0,
+        1000,
+        1000,
+        1000
+      ],
+      "maxSize": 256
+    },
+    {
+      "name": "emblem-fruit",
+      "raw": "map-emblems-1.jpg",
+      "cutout": true,
+      "region": [
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "maxSize": 256
+    },
+    {
+      "name": "emblem-snow",
+      "raw": "map-emblems-2.jpg",
+      "cutout": true,
+      "region": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "maxSize": 256
+    },
+    {
+      "name": "emblem-festival",
+      "raw": "map-emblems-2.jpg",
+      "cutout": true,
+      "region": [
+        1000,
+        0,
+        1000,
+        1000
+      ],
+      "maxSize": 256
+    },
+    {
+      "name": "emblem-factory",
+      "raw": "map-emblems-2.jpg",
+      "cutout": true,
+      "region": [
+        0,
+        1000,
+        1000,
+        1000
+      ],
+      "maxSize": 256
+    },
+    {
+      "name": "emblem-observatory",
+      "raw": "map-emblems-2.jpg",
+      "cutout": true,
+      "region": [
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "maxSize": 256
+    },
+    {
+      "name": "emblem-library",
+      "raw": "map-emblems-3.jpg",
+      "cutout": true,
+      "region": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "maxSize": 256
+    },
+    {
+      "name": "emblem-volcano",
+      "raw": "map-emblems-3.jpg",
+      "cutout": true,
+      "region": [
+        1000,
+        0,
+        1000,
+        1000
+      ],
+      "maxSize": 256
+    },
+    {
+      "name": "emblem-seatemple",
+      "raw": "map-emblems-3.jpg",
+      "cutout": true,
+      "region": [
+        0,
+        1000,
+        1000,
+        1000
+      ],
+      "maxSize": 256
+    },
+    {
+      "name": "emblem-toyland",
+      "raw": "map-emblems-3.jpg",
+      "cutout": true,
+      "region": [
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "maxSize": 256
+    },
+    {
+      "name": "emblem-skytemple",
+      "raw": "map-emblems-4.jpg",
+      "cutout": true,
+      "region": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "maxSize": 256
+    },
+    {
+      "name": "emblem-ice",
+      "raw": "map-emblems-4.jpg",
+      "cutout": true,
+      "region": [
+        1000,
+        0,
+        1000,
+        1000
+      ],
+      "maxSize": 256
+    },
+    {
+      "name": "emblem-darkforest",
+      "raw": "map-emblems-4.jpg",
+      "cutout": true,
+      "region": [
+        0,
+        1000,
+        1000,
+        1000
+      ],
+      "maxSize": 256
+    },
+    {
+      "name": "emblem-castle",
+      "raw": "map-emblems-4.jpg",
+      "cutout": true,
+      "region": [
+        1000,
+        1000,
+        1000,
+        1000
+      ],
+      "maxSize": 256
     }
   ]
 }

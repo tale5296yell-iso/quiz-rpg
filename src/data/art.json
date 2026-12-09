@@ -189,103 +189,136 @@
     "world-map": {
       "kind": "map",
       "tiles": ["world-map-1", "world-map-2", "world-map-3", "world-map-4"],
-      "overlap": 0.07,
+      "overlap": 0.2,
       "spots": [
         {
           "area": "forest",
           "tile": 0,
           "x": 0.257,
-          "y": 0.762
+          "y": 0.762,
+          "critters": [
+            {
+              "tile": 0,
+              "x": 0.1,
+              "y": 0.86
+            },
+            {
+              "tile": 0,
+              "x": 0.44,
+              "y": 0.9
+            },
+            {
+              "tile": 0,
+              "x": 0.08,
+              "y": 0.68
+            }
+          ],
+          "emblem": "emblem-forest"
         },
         {
           "area": "cave",
           "tile": 0,
           "x": 0.79,
-          "y": 0.6
+          "y": 0.6,
+          "emblem": "emblem-cave"
         },
         {
           "area": "ruins",
           "tile": 0,
           "x": 0.199,
-          "y": 0.381
+          "y": 0.381,
+          "emblem": "emblem-ruins"
         },
         {
           "area": "fruit",
           "tile": 0,
           "x": 0.794,
-          "y": 0.275
+          "y": 0.275,
+          "emblem": "emblem-fruit"
         },
         {
           "area": "snow",
           "tile": 1,
           "x": 0.221,
-          "y": 0.752
+          "y": 0.752,
+          "emblem": "emblem-snow"
         },
         {
           "area": "festival",
           "tile": 1,
           "x": 0.75,
-          "y": 0.588
+          "y": 0.588,
+          "emblem": "emblem-festival"
         },
         {
           "area": "factory",
           "tile": 1,
           "x": 0.266,
-          "y": 0.385
+          "y": 0.385,
+          "emblem": "emblem-factory"
         },
         {
           "area": "observatory",
           "tile": 1,
           "x": 0.768,
-          "y": 0.21
+          "y": 0.21,
+          "emblem": "emblem-observatory"
         },
         {
           "area": "library",
           "tile": 2,
           "x": 0.234,
-          "y": 0.762
+          "y": 0.762,
+          "emblem": "emblem-library"
         },
         {
           "area": "volcano",
           "tile": 2,
           "x": 0.821,
-          "y": 0.552
+          "y": 0.552,
+          "emblem": "emblem-volcano"
         },
         {
           "area": "seatemple",
           "tile": 2,
           "x": 0.199,
-          "y": 0.39
+          "y": 0.39,
+          "emblem": "emblem-seatemple"
         },
         {
           "area": "toyland",
           "tile": 2,
           "x": 0.763,
-          "y": 0.25
+          "y": 0.25,
+          "emblem": "emblem-toyland"
         },
         {
           "area": "skytemple",
           "tile": 3,
           "x": 0.243,
-          "y": 0.719
+          "y": 0.719,
+          "emblem": "emblem-skytemple"
         },
         {
           "area": "ice",
           "tile": 3,
           "x": 0.79,
-          "y": 0.497
+          "y": 0.497,
+          "emblem": "emblem-ice"
         },
         {
           "area": "darkforest",
           "tile": 3,
           "x": 0.294,
-          "y": 0.4
+          "y": 0.4,
+          "emblem": "emblem-darkforest"
         },
         {
           "area": "castle",
           "tile": 3,
           "x": 0.666,
-          "y": 0.169
+          "y": 0.169,
+          "emblem": "emblem-castle"
         }
       ],
       "road": [
@@ -372,26 +405,6 @@
             "y": 0.206
           },
           {
-            "tile": 0,
-            "x": 0.528,
-            "y": 0.169
-          },
-          {
-            "tile": 0,
-            "x": 0.494,
-            "y": 0.113
-          },
-          {
-            "tile": 0,
-            "x": 0.483,
-            "y": 0.037
-          },
-          {
-            "tile": 1,
-            "x": 0.517,
-            "y": 0.988
-          },
-          {
             "tile": 1,
             "x": 0.55,
             "y": 0.887
@@ -468,26 +481,6 @@
             "tile": 1,
             "x": 0.628,
             "y": 0.2
-          },
-          {
-            "tile": 1,
-            "x": 0.539,
-            "y": 0.138
-          },
-          {
-            "tile": 1,
-            "x": 0.506,
-            "y": 0.063
-          },
-          {
-            "tile": 1,
-            "x": 0.517,
-            "y": 0.013
-          },
-          {
-            "tile": 2,
-            "x": 0.583,
-            "y": 0.988
           },
           {
             "tile": 2,
@@ -568,26 +561,6 @@
             "y": 0.219
           },
           {
-            "tile": 2,
-            "x": 0.483,
-            "y": 0.144
-          },
-          {
-            "tile": 2,
-            "x": 0.506,
-            "y": 0.063
-          },
-          {
-            "tile": 2,
-            "x": 0.561,
-            "y": 0.013
-          },
-          {
-            "tile": 3,
-            "x": 0.606,
-            "y": 0.975
-          },
-          {
             "tile": 3,
             "x": 0.55,
             "y": 0.9
@@ -659,7 +632,238 @@
             "y": 0.219
           }
         ]
-      ]
+      ],
+      "ambient": [
+        {
+          "kind": "glow",
+          "tile": 0,
+          "x": 0.898,
+          "y": 0.549
+        },
+        {
+          "kind": "sparkle",
+          "tile": 0,
+          "x": 0.711,
+          "y": 0.595
+        },
+        {
+          "kind": "sparkle",
+          "tile": 0,
+          "x": 0.811,
+          "y": 0.593
+        },
+        {
+          "kind": "glow",
+          "tile": 0,
+          "x": 0.335,
+          "y": 0.741
+        },
+        {
+          "kind": "birds",
+          "tile": 0,
+          "x": 0.607,
+          "y": 0.314
+        },
+        {
+          "kind": "sparkle",
+          "tile": 0,
+          "x": 0.942,
+          "y": 0.703
+        },
+        {
+          "kind": "sparkle",
+          "tile": 0,
+          "x": 0.194,
+          "y": 0.352
+        },
+        {
+          "kind": "glow",
+          "tile": 0,
+          "x": 0.284,
+          "y": 0.754
+        },
+        {
+          "kind": "smoke",
+          "tile": 1,
+          "x": 0.146,
+          "y": 0.303
+        },
+        {
+          "kind": "smoke",
+          "tile": 1,
+          "x": 0.284,
+          "y": 0.314
+        },
+        {
+          "kind": "smoke",
+          "tile": 1,
+          "x": 0.18,
+          "y": 0.694
+        },
+        {
+          "kind": "smoke",
+          "tile": 1,
+          "x": 0.299,
+          "y": 0.685
+        },
+        {
+          "kind": "sparkle",
+          "tile": 1,
+          "x": 0.607,
+          "y": 0.171
+        },
+        {
+          "kind": "sparkle",
+          "tile": 1,
+          "x": 0.903,
+          "y": 0.212
+        },
+        {
+          "kind": "glow",
+          "tile": 1,
+          "x": 0.767,
+          "y": 0.198
+        },
+        {
+          "kind": "glow",
+          "tile": 1,
+          "x": 0.587,
+          "y": 0.502
+        },
+        {
+          "kind": "glow",
+          "tile": 1,
+          "x": 0.718,
+          "y": 0.571
+        },
+        {
+          "kind": "sparkle",
+          "tile": 1,
+          "x": 0.888,
+          "y": 0.481
+        },
+        {
+          "kind": "birds",
+          "tile": 1,
+          "x": 0.364,
+          "y": 0.177
+        },
+        {
+          "kind": "smoke",
+          "tile": 2,
+          "x": 0.837,
+          "y": 0.498
+        },
+        {
+          "kind": "smoke",
+          "tile": 2,
+          "x": 0.704,
+          "y": 0.505
+        },
+        {
+          "kind": "glow",
+          "tile": 2,
+          "x": 0.837,
+          "y": 0.526
+        },
+        {
+          "kind": "sparkle",
+          "tile": 2,
+          "x": 0.146,
+          "y": 0.737
+        },
+        {
+          "kind": "sparkle",
+          "tile": 2,
+          "x": 0.364,
+          "y": 0.683
+        },
+        {
+          "kind": "glow",
+          "tile": 2,
+          "x": 0.231,
+          "y": 0.703
+        },
+        {
+          "kind": "sparkle",
+          "tile": 2,
+          "x": 0.073,
+          "y": 0.492
+        },
+        {
+          "kind": "sparkle",
+          "tile": 2,
+          "x": 0.772,
+          "y": 0.229
+        },
+        {
+          "kind": "birds",
+          "tile": 2,
+          "x": 0.291,
+          "y": 0.191
+        },
+        {
+          "kind": "sparkle",
+          "tile": 2,
+          "x": 0.218,
+          "y": 0.369
+        },
+        {
+          "kind": "glow",
+          "tile": 3,
+          "x": 0.655,
+          "y": 0.137
+        },
+        {
+          "kind": "glow",
+          "tile": 3,
+          "x": 0.231,
+          "y": 0.481
+        },
+        {
+          "kind": "glow",
+          "tile": 3,
+          "x": 0.383,
+          "y": 0.461
+        },
+        {
+          "kind": "sparkle",
+          "tile": 3,
+          "x": 0.813,
+          "y": 0.423
+        },
+        {
+          "kind": "sparkle",
+          "tile": 3,
+          "x": 0.874,
+          "y": 0.56
+        },
+        {
+          "kind": "sparkle",
+          "tile": 3,
+          "x": 0.728,
+          "y": 0.505
+        },
+        {
+          "kind": "glow",
+          "tile": 3,
+          "x": 0.146,
+          "y": 0.519
+        },
+        {
+          "kind": "birds",
+          "tile": 3,
+          "x": 0.364,
+          "y": 0.123
+        },
+        {
+          "kind": "birds",
+          "tile": 3,
+          "x": 0.728,
+          "y": 0.737
+        }
+      ],
+      "clouds": ["map-cloud-1", "map-cloud-2"]
     },
     "title": {
       "kind": "title",
@@ -673,6 +877,78 @@
     "sheet-forest": {
       "kind": "sheet",
       "aspect": 2.0478
+    },
+    "map-cloud-1": {
+      "kind": "mapCloud",
+      "aspect": 2.2161
+    },
+    "map-cloud-2": {
+      "kind": "mapCloud",
+      "aspect": 2.0779
+    },
+    "emblem-forest": {
+      "kind": "mapEmblem",
+      "aspect": 0.8555
+    },
+    "emblem-cave": {
+      "kind": "mapEmblem",
+      "aspect": 1.0449
+    },
+    "emblem-ruins": {
+      "kind": "mapEmblem",
+      "aspect": 0.832
+    },
+    "emblem-fruit": {
+      "kind": "mapEmblem",
+      "aspect": 0.8945
+    },
+    "emblem-snow": {
+      "kind": "mapEmblem",
+      "aspect": 0.8789
+    },
+    "emblem-festival": {
+      "kind": "mapEmblem",
+      "aspect": 0.7578
+    },
+    "emblem-factory": {
+      "kind": "mapEmblem",
+      "aspect": 1
+    },
+    "emblem-observatory": {
+      "kind": "mapEmblem",
+      "aspect": 1.0119
+    },
+    "emblem-library": {
+      "kind": "mapEmblem",
+      "aspect": 1.0667
+    },
+    "emblem-volcano": {
+      "kind": "mapEmblem",
+      "aspect": 0.8477
+    },
+    "emblem-seatemple": {
+      "kind": "mapEmblem",
+      "aspect": 1.094
+    },
+    "emblem-toyland": {
+      "kind": "mapEmblem",
+      "aspect": 0.9414
+    },
+    "emblem-skytemple": {
+      "kind": "mapEmblem",
+      "aspect": 0.918
+    },
+    "emblem-ice": {
+      "kind": "mapEmblem",
+      "aspect": 0.625
+    },
+    "emblem-darkforest": {
+      "kind": "mapEmblem",
+      "aspect": 0.9492
+    },
+    "emblem-castle": {
+      "kind": "mapEmblem",
+      "aspect": 1.1082
     }
   }
 }

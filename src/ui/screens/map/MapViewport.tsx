@@ -32,7 +32,6 @@ import {
   type PointerSample,
   panBounds,
   releaseVelocity,
-  rubberPan,
   type Vec,
   wheelDelta,
 } from '../../view/panView.ts'
@@ -55,7 +54,7 @@ type Anim =
 type Drag = {
   readonly pointerId: number
   readonly start: Vec
-  readonly startOffset: Vec
+  startOffset: Vec
   dragging: boolean
   samples: PointerSample[]
 }
@@ -303,7 +302,14 @@ export function MapViewport(props: MapViewportProps) {
       x: drag.startOffset.x + here.x - drag.start.x,
       y: drag.startOffset.y + here.y - drag.start.y,
     }
-    apply(rubberPan(raw, boundsRef.current, reduced))
+    // 範囲で止める（はね返りはしない。端の外の地の色を見せない。M14 の実機の指摘）。
+    // 止まった分だけ押し始めの基準をずらし、引き返したときにすぐ動くようにする
+    const clamped = clampPan(raw, boundsRef.current)
+    drag.startOffset = {
+      x: drag.startOffset.x + clamped.x - raw.x,
+      y: drag.startOffset.y + clamped.y - raw.y,
+    }
+    apply(clamped)
   }
 
   const endDrag = (e: PointerEvent<HTMLElement>) => {

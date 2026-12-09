@@ -4,7 +4,7 @@
 
 import type { Save } from '../data/saveSchema.ts'
 import type { Area } from '../data/schema.ts'
-import { lastStageIndex, stageAt } from '../game/stages.ts'
+import { areaMonsterIds, lastStageIndex, stageAt } from '../game/stages.ts'
 
 /** じぶんの HP を指定の値にする（危険時の案内や、負けの流れを確かめる） */
 export function setPlayerHp(save: Save, hp: number): Save {
@@ -46,7 +46,8 @@ export function skipToBoss(save: Save, area: Area): Save {
 }
 
 /**
- * まだクリアしていない最初のエリア（order の順）をクリア済みにする（地図の旗・たどった道・霧を確かめる。M14）。
+ * まだクリアしていない最初のエリア（order の順）をクリア済みにする（地図の旗・道しるべ・たどった道・雲を確かめる。M14）。
+ * 記録はステージごとに1回クリア・王冠1つ、エリアのモンスターは出会ったことにする（図鑑に記録があれば そのまま）。
  * 進行中の run は捨てる。全部クリア済みなら、そのまま
  */
 export function clearNextArea(save: Save, areas: readonly Area[]): Save {
@@ -54,9 +55,25 @@ export function clearNextArea(save: Save, areas: readonly Area[]): Save {
     .sort((a, b) => a.order - b.order)
     .find((a) => !save.progress.clearedAreaIds.includes(a.id))
   if (next === undefined) return save
+  const stage = {
+    clears: 1,
+    bestCombo: 3,
+    fewestQuestions: 8,
+    noDamageClear: false,
+    missions: [true, false, false],
+  }
+  const stages = Object.fromEntries(next.stages.slice(0, -1).map((_, i) => [String(i), stage]))
+  const met = Object.fromEntries(
+    areaMonsterIds(next).map((id) => [
+      id,
+      save.bestiary[id] ?? { status: 'met' as const, defeated: 1 },
+    ]),
+  )
   return {
     ...save,
     run: null,
     progress: { ...save.progress, clearedAreaIds: [...save.progress.clearedAreaIds, next.id] },
+    records: { ...save.records, [next.id]: { clears: 1, stages, boss: stage } },
+    bestiary: { ...save.bestiary, ...met },
   }
 }

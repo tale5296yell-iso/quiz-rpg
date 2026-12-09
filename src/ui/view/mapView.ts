@@ -8,7 +8,13 @@ import type { Save } from '../../data/saveSchema.ts'
 import type { Area, ArtCatalog, Backdrop } from '../../data/schema.ts'
 import type { GameContext } from '../../game/context.ts'
 import { implementedSpells, playerLevel, unlockedAreaIds } from '../../game/progression.ts'
-import { areaBestCombo, areaMonsterIds, lastStageIndex, stageRecordOf } from '../../game/stages.ts'
+import {
+  areaBestCombo,
+  areaMonsterIds,
+  areaZakoIds,
+  lastStageIndex,
+  stageRecordOf,
+} from '../../game/stages.ts'
 import { type ArtUrls, backdropUrl } from './artView.ts'
 import type { Insets } from './placeView.ts'
 
@@ -85,8 +91,10 @@ export type SpotMarks = {
   readonly flag: boolean
   /** じゅんびちゅう（まだ作っていないエリアの最初の1つ。遊べるエリアをすべてクリアした後） */
   readonly soon: boolean
-  /** まだ行けない（錠と霧） */
+  /** まだ行けない（錠。目印を雲で覆う。M14 の D13） */
   readonly locked: boolean
+  /** 名前を伏せる（まだ行けない入り口のうち、最初の1つより先。「？？？」。紋章は灰色で見せる。M14 の D13） */
+  readonly hidden: boolean
 }
 
 export type SpotView = {
@@ -134,10 +142,13 @@ export function mapSpots(
   const allCleared = playableIds.length > 0 && playableIds.every((id) => cleared.includes(id))
   const soonId = allCleared ? (order.find((o) => !byId.has(o.id))?.id ?? null) : null
   const nameOf = (id: string) => byId.get(id)?.name ?? upcomingNames[id] ?? id
+  const lockedOf = (id: string) => !playable(id) && id !== soonId
+  const firstLocked = order.find((o) => lockedOf(o.id))?.id ?? null
   return order.map((o, i) => {
     const prev = order[i - 1]
     const isPlayable = playable(o.id)
     const soon = o.id === soonId
+    const locked = lockedOf(o.id)
     return {
       id: o.id,
       name: nameOf(o.id),
@@ -148,21 +159,12 @@ export function mapSpots(
         here: o.id === here,
         flag: cleared.includes(o.id),
         soon,
-        locked: !isPlayable && !soon,
+        locked,
+        hidden: locked && o.id !== firstLocked,
       },
       prevName: prev === undefined || !byId.has(prev.id) ? null : nameOf(prev.id),
     }
   })
-}
-
-/**
- * 霧のとばりの境目（M14 の D6）：いまここ・旗・じゅんびちゅう のどれでもない最初の入り口（錠の入り口）の
- * 高さ（地図の高さに対する割合）。その少し下から上を霧で覆う。錠の入り口がない・位置がなければ null。
- * 「中身がないか」では決めない（じゅんびちゅう の札が霧に入る・中身ができたエリアが霧の外に出るため。計画レビューの必須2）
- */
-export function fogEdge(spots: readonly SpotView[]): number | null {
-  const first = spots.find((s) => !s.marks.here && !s.marks.flag && !s.marks.soon)
-  return first?.pos?.[1] ?? null
 }
 
 /**
@@ -189,6 +191,42 @@ export function traveledRoads(
   return roads
 }
 
+/** エリアの王冠の数（取った・全部。M14 の D14 の看板） */
+export function areaCrowns(
+  save: Save,
+  area: Area,
+): { readonly got: number; readonly total: number } {
+  const record = save.records[area.id]
+  let got = 0
+  let total = 0
+  for (const [k, stage] of area.stages.entries()) {
+    total += stage.missions.length
+    got += (stageRecordOf(record, area, k)?.missions ?? []).filter(Boolean).length
+  }
+  return { got, total }
+}
+
+/** 入り口のそばで跳ねるモンスター（出会ったザコ。points の数まで。M14 の D15） */
+export function spotCritters(spot: SpotView, save: Save, max: number): string[] {
+  if (spot.area === undefined) return []
+  return areaZakoIds(spot.area)
+    .filter((id) => save.bestiary[id] !== undefined)
+    .slice(0, max)
+}
+
+/**
+ * 雲が晴れる入り口（M14 の D13）：はじめてクリアしたエリアの、次の入り口。再挑戦のクリアでは出さない
+ */
+export function revealAfterClear(
+  spots: readonly SpotView[],
+  clearedId: string | null,
+  save: Save,
+): string | null {
+  if (clearedId === null || (save.records[clearedId]?.clears ?? 0) !== 1) return null
+  const i = spots.findIndex((s) => s.id === clearedId)
+  return i < 0 ? null : (spots[i + 1]?.id ?? null)
+}
+
 /** タイルを読む順（見せたい高さ focusY に近いタイルから。focusY は地図の高さに対する割合。M14 の D8） */
 export function tileLoadOrder(layout: MapLayout, focusY: number): number[] {
   const at = focusY * layout.height
@@ -198,11 +236,6 @@ export function tileLoadOrder(layout: MapLayout, focusY: number): number[] {
     .map((tile, i) => ({ i, d: distance(tile) }))
     .sort((a, b) => a.d - b.d || a.i - b.i)
     .map((x) => x.i)
-}
-
-/** 名札を伸ばす向き（地図の真ん中の側へ。右の半分の入り口は左へ。計画レビューの必須1） */
-export function labelSide(pos: readonly [number, number]): 'left' | 'right' {
-  return pos[0] > 0.5 ? 'left' : 'right'
 }
 
 /** エリアの図鑑の数（出会った・弱点が分かった・全部。ボスを含む） */

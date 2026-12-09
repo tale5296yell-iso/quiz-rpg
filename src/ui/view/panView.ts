@@ -14,13 +14,11 @@ export type PanBounds = {
 }
 
 /** 地図の幅＝画面の幅のこの倍（左右に少し動かせる。1.3 だと両端の入り口が窓のふちに付く。M14 の D4） */
-export const MAP_WIDTH_RATIO = 1.2
+export const MAP_WIDTH_RATIO = 1
 /** 地図の幅の上限（px。PC・タブレットでは画面より狭くなり、横は動かさない） */
 export const MAP_MAX_WIDTH = 760
 /** これ以上動いたらドラッグ（px）。未満で離したらタップ。子どもの指のぶれは実機で見る（計画レビューの参考） */
 export const TAP_SLOP = 10
-/** 範囲の外へ引ける量の目安（px。はね返りは控えめ） */
-export const RUBBER_LIMIT = 40
 /** 慣性の減り方（ms。速さが 1/e になるまでの時間） */
 export const INERTIA_TAU = 325
 /** 慣性を止める速さ（px/ms） */
@@ -56,7 +54,8 @@ export function panBounds(view: Size, map: Size, insets: Insets): PanBounds {
     return [viewHi - size, viewLo] as const
   }
   const [minX, maxX] = axis(0, view.width, map.width)
-  const [minY, maxY] = axis(insets.top, view.height - insets.bottom, map.height)
+  // 上の端は窓の上まで（帯は地図の上に重ねる。帯の下に余白を許すと、後ろの地の色が見える。M14 の実機の指摘）
+  const [minY, maxY] = axis(0, view.height - insets.bottom, map.height)
   return { minX, maxX, minY, maxY }
 }
 
@@ -64,22 +63,6 @@ export function clampPan(offset: Vec, bounds: PanBounds): Vec {
   return {
     x: clamp(offset.x, bounds.minX, bounds.maxX),
     y: clamp(offset.y, bounds.minY, bounds.maxY),
-  }
-}
-
-/** 1つの向きの「引くほど重くなる」はね返り。範囲の外の量 d を、RUBBER_LIMIT に近づく量に縮める */
-function rubber1(v: number, lo: number, hi: number, limit: number): number {
-  if (v < lo) return lo - limit * (1 - 1 / (((lo - v) * 0.55) / limit + 1))
-  if (v > hi) return hi + limit * (1 - 1 / (((v - hi) * 0.55) / limit + 1))
-  return v
-}
-
-/** ドラッグ中の表示の位置（範囲の外ははね返りで縮める。動きを減らす設定では範囲で止める） */
-export function rubberPan(raw: Vec, bounds: PanBounds, reduced: boolean): Vec {
-  if (reduced) return clampPan(raw, bounds)
-  return {
-    x: rubber1(raw.x, bounds.minX, bounds.maxX, RUBBER_LIMIT),
-    y: rubber1(raw.y, bounds.minY, bounds.maxY, RUBBER_LIMIT),
   }
 }
 

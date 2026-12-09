@@ -2,10 +2,12 @@ import { describe, expect, it } from 'vitest'
 import { fixtureContext } from '../../tests/fixtures/content.ts'
 import { act, battleOf, choose, enter, runOf, veteran } from '../../tests/fixtures/play.ts'
 import type { Save } from '../data/saveSchema.ts'
-import { BALANCE } from './balance.ts'
+import { BALANCE as REAL_BALANCE } from './balance.ts'
 import { canCast, healAmount, spellAvailability } from './spells.ts'
 
-const ctx = fixtureContext('full')
+// 経験値の数を前提にしたテストなので、必要経験値の表を固定する（本番の表は sim で調整する）
+const BALANCE = { ...REAL_BALANCE, expTable: [0, 10, 22, 45, 70, 100, 140, 190, 250, 320] }
+const ctx = fixtureContext('full', BALANCE)
 const start = (save: Save) => enter(save, ctx, 1)
 
 describe('healAmount（最大HP の50%、切り上げ）', () => {

@@ -2,6 +2,7 @@
 
 import { describe, expect, it } from 'vitest'
 import { BALANCE } from '../game/balance.ts'
+import { areaZakoIds } from '../game/stages.ts'
 import { loadContent, loadRawContent } from './load.ts'
 import { parseContent } from './parseContent.ts'
 
@@ -14,21 +15,32 @@ describe('本番のコンテンツ', () => {
     expect(result.issues.filter((issue) => !issue.where.startsWith('questions/'))).toEqual([])
   })
 
-  it('森のエリアがあり、ザコ9種とボスがいる', async () => {
+  it('森のエリアがあり、5つのステージ（2・2・3・3・4体）にザコ9種と、ボスがいる（M13 の D1）', async () => {
     const content = await loadContent()
     const forest = content.areas.find((area) => area.id === 'forest')
-    expect(forest?.monsterIds).toHaveLength(9)
+    if (forest === undefined) throw new Error('森がありません')
+    expect(forest.stages.map((s) => s.zakoCount)).toEqual([2, 2, 3, 3, 4])
+    expect(areaZakoIds(forest)).toHaveLength(9)
     expect(content.monsters.map((m) => m.id)).toContain(forest?.bossId)
   })
 
-  it('チュートリアルのザコ以外は経験値が6以上（1周目で必ず Lv3 に届く。M1 計画 D13）', async () => {
+  it('ザコの経験値は HP ＋ 攻撃力（design.md 7.2）。奥のステージに出るザコほど強い（M13 の D7）', async () => {
     const content = await loadContent()
     const forest = content.areas.find((area) => area.id === 'forest')
-    const zako = content.monsters.filter(
-      (m) => forest?.monsterIds.includes(m.id) && m.id !== forest.tutorialMonsterId,
+    if (forest === undefined) throw new Error('森がありません')
+    const byId = new Map(content.monsters.map((m) => [m.id, m]))
+    for (const id of areaZakoIds(forest)) {
+      const m = byId.get(id)
+      expect(m?.exp, id).toBe((m?.hp ?? 0) + (m?.attack ?? 0))
+    }
+    // 各ステージのザコの HP の平均は、前のステージ以上
+    const meanHp = forest.stages.map(
+      (s) =>
+        s.monsterIds.reduce((sum, id) => sum + (byId.get(id)?.hp ?? 0), 0) / s.monsterIds.length,
     )
-    expect(zako.length).toBeGreaterThan(0)
-    for (const m of zako) expect(m.exp, m.id).toBeGreaterThanOrEqual(6)
+    for (let i = 1; i < meanHp.length; i++) {
+      expect(meanHp[i], `ステージ${i + 1}`).toBeGreaterThanOrEqual(meanHp[i - 1] ?? 0)
+    }
   })
 
   it('loadContent は2回目も同じ結果を返す', async () => {

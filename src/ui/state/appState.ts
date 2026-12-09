@@ -12,12 +12,16 @@ import type { CueKind } from '../effects/timeline.ts'
 import type { PlaytestLog } from '../playtest/log.ts'
 
 /** run がないときの画面と、遊んでいる最中（play）。play のときだけ run から画面を決める（D20） */
-/** 画面の行き先。afterClear は「クリアした直後の地図」（M10 の D6）。status・zukan は地図から開く（D9） */
+/**
+ * 画面の行き先。afterClear は「クリアした直後の地図」（M10 の D6）。status・zukan は地図から開く（D9）。
+ * stages はエリアのステージ一覧（M13 の D4。どのエリアかは stageAreaId）
+ */
 export type Route =
   | 'title'
   | 'select'
   | 'create'
   | 'map'
+  | 'stages'
   | 'play'
   | 'afterClear'
   | 'status'
@@ -81,6 +85,8 @@ export type AppState = {
   readonly exported: boolean
   readonly currentId: string | null
   readonly route: Route
+  /** ステージ一覧で開いているエリア（route が stages のとき。M13 の D4） */
+  readonly stageAreaId: string | null
   readonly settingsOpen: boolean
   readonly spellMenuOpen: boolean
   /** 撤退の確かめを開いている（設定のモーダルの上。sceneKey に含めて入力止めを効かせる。M3 の T7） */
@@ -125,7 +131,13 @@ export type AppAction =
       readonly display: DisplayMode
     }
   | { readonly type: 'selectPlayer'; readonly id: string; readonly now: number }
-  | { readonly type: 'navigate'; readonly route: Route; readonly now: number }
+  | {
+      readonly type: 'navigate'
+      readonly route: Route
+      readonly now: number
+      /** route が stages のとき、開くエリア */
+      readonly areaId?: string
+    }
   | {
       readonly type: 'game'
       /** 画面が描いたときの eventSeq */

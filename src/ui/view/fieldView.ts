@@ -3,6 +3,7 @@
 // どの道の絵を出すか・絵をどこに置くかを決める。
 
 import type { Area, ArtCatalog, Backdrop } from '../../data/schema.ts'
+import { isLastStage, stageAt } from '../../game/stages.ts'
 import type { ArtPoint, Insets, Placement, Size } from './placeView.ts'
 import { placeArt } from './placeView.ts'
 
@@ -19,26 +20,25 @@ export type FieldScene = {
 }
 
 /**
- * 次の戦闘の前に歩く道の絵。nextIndex は次に戦うザコの番号（倒した数）。stageCount 以上ならボスの手前。
- * 絵が n 枚：ザコの i 体目は field[min(i, n−2)]、i が n−2 を超えたら夕暮れ、ボスは最後の絵。
- * n=1 なら全部その1枚、n=0 なら絵なし
+ * 次の戦闘の前に歩く道の絵（M13 の D1）。絵はステージの field（ステージの中では変えない）。
+ * 前のステージと同じ絵なら夕暮れの色を重ねる。nextIndex は次に戦うザコの番号（そのステージで倒した数）。
+ * 最後のステージでザコを全部倒したらボスの手前（同じ絵に夜の色。夕暮れは重ねない）。絵がなければ null
  */
 export function fieldSceneFor(
   area: Area | undefined,
+  stageIndex: number,
   nextIndex: number,
   catalog: ArtCatalog,
 ): FieldScene {
-  const boss = area !== undefined && nextIndex >= area.stageCount
-  const fields = area?.art?.field ?? []
-  const n = fields.length
-  const pick = (): { name: string | undefined; dusk: boolean } => {
-    if (n === 0) return { name: undefined, dusk: false }
-    if (n === 1) return { name: fields[0], dusk: false }
-    if (boss) return { name: fields[n - 1], dusk: false }
-    const last = n - 2
-    return { name: fields[Math.min(nextIndex, last)], dusk: nextIndex > last }
-  }
-  const { name, dusk } = pick()
+  const stage = area === undefined ? undefined : stageAt(area, stageIndex)
+  const boss =
+    area !== undefined &&
+    stage !== undefined &&
+    isLastStage(area, stageIndex) &&
+    nextIndex >= stage.zakoCount
+  const name = stage?.field
+  const prev = area === undefined ? undefined : stageAt(area, stageIndex - 1)
+  const dusk = !boss && name !== undefined && prev?.field === name
   const found = name === undefined ? undefined : catalog.backdrops[name]
   const backdrop = found?.kind === 'field' ? found : null
   return { name: backdrop === null ? null : (name ?? null), backdrop, dusk, boss }

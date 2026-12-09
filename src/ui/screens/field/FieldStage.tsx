@@ -5,9 +5,10 @@ import type { CSSProperties, ReactNode } from 'react'
 import { toPlainText } from '../../../data/furigana.ts'
 import { ART_URLS } from '../../../data/load.ts'
 import type { Area, ArtCatalog } from '../../../data/schema.ts'
+import { isLastStage, stageAt } from '../../../game/stages.ts'
 import type { DisplayMode } from '../../../game/types.ts'
 import { say } from '../../../text/entry.ts'
-import { OUTCOME } from '../../../text/screens.ts'
+import { OUTCOME, STAGE } from '../../../text/screens.ts'
 import { Icon } from '../../components/Icon.tsx'
 import { PlacedArt } from '../../components/PlacedArt.tsx'
 import { Ruby } from '../../components/Ruby.tsx'
@@ -28,7 +29,9 @@ export const FIELD_VARS = {
 
 type Props = {
   readonly area: Area | undefined
-  /** 次に戦うザコの番号（倒した数）。stageCount 以上ならボスの手前 */
+  /** 今のステージ（0 始まり） */
+  readonly stageIndex: number
+  /** 次に戦うザコの番号（そのステージで倒した数）。最後のステージで zakoCount 以上ならボスの手前 */
   readonly nextIndex: number
   readonly catalog: ArtCatalog
   readonly mode: DisplayMode
@@ -43,6 +46,7 @@ type Props = {
 
 export function FieldStage({
   area,
+  stageIndex,
   nextIndex,
   catalog,
   mode,
@@ -51,7 +55,7 @@ export function FieldStage({
   overlay,
   children,
 }: Props) {
-  const scene = fieldSceneFor(area, nextIndex, catalog)
+  const scene = fieldSceneFor(area, stageIndex, nextIndex, catalog)
   const backdrop = scene.backdrop
   const url = backdrop === null ? null : backdropUrl(scene.name ?? undefined, ART_URLS)
   const vanish = backdrop?.vanish ?? NO_ART_VANISH
@@ -61,7 +65,8 @@ export function FieldStage({
       ? (box: { width: number; height: number }) =>
           placeArt(box, NO_ART_ASPECT, [vanish, encounter], FIELD_INSETS, FIELD_MARGIN)
       : (box: { width: number; height: number }) => placeField(box, backdrop)
-  const stages = area?.stageCount ?? 0
+  const stages = (area === undefined ? undefined : stageAt(area, stageIndex))?.zakoCount ?? 0
+  const last = area === undefined || isLastStage(area, stageIndex)
   return (
     <div className={`field-stage ${scene.boss ? 'field-boss' : ''}`} style={FIELD_VARS}>
       <PlacedArt
@@ -87,7 +92,7 @@ export function FieldStage({
           <div
             className="prog prog-field"
             role="img"
-            aria-label={`${Math.min(nextIndex, stages)}/${stages} ${toPlainText(say(OUTCOME.boss))}`}
+            aria-label={`${Math.min(nextIndex, stages)}/${stages} ${toPlainText(say(last ? OUTCOME.boss : STAGE.clearMark))}`}
           >
             {Array.from({ length: stages }, (_, i) => (
               <i
@@ -96,7 +101,7 @@ export function FieldStage({
                 className={i < nextIndex ? 'done' : i === nextIndex ? 'now' : ''}
               />
             ))}
-            <Icon name="crown" />
+            {last ? <Icon name="crown" /> : <Icon name="flag" />}
           </div>
         </div>
       ) : null}

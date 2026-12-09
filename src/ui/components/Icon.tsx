@@ -129,6 +129,9 @@ export type IconName =
   | 'fire'
   | 'home'
   | 'door'
+  | 'flag'
+  | 'lock'
+  | 'shield'
 
 const ICONS: Readonly<Record<IconName, { readonly viewBox: string; readonly body: ReactNode }>> = {
   home: {
@@ -161,6 +164,44 @@ const ICONS: Readonly<Record<IconName, { readonly viewBox: string; readonly body
         <circle cx="12" cy="12.5" r="0.9" fill="#ffe2a0" />
         <path d="M17.5 9.5 21 12.5l-3.5 3M21 12.5h-5" />
       </g>
+    ),
+  },
+  // ステージクリアの旗（進み具合の帯の最後・ステージ一覧のクリアの印。M13）
+  flag: {
+    viewBox: '0 0 24 24',
+    body: (
+      <g strokeLinejoin="round" strokeLinecap="round">
+        <path d="M6 21V3.5" fill="none" stroke="#ffe2a0" strokeWidth="2" />
+        <path
+          d="M6.6 4.2h11.6l-2.6 4 2.6 4H6.6Z"
+          fill="#e0283a"
+          stroke="#ffe2a0"
+          strokeWidth="1.4"
+        />
+      </g>
+    ),
+  },
+  // まだ行けないステージの錠（M13）
+  lock: {
+    viewBox: '0 0 24 24',
+    body: (
+      <g fill="none" stroke="#d8dde2" strokeWidth="1.8" strokeLinejoin="round">
+        <rect x="5" y="10.5" width="14" height="10" rx="1.6" fill="#4a5058" />
+        <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" />
+      </g>
+    ),
+  },
+  // ノーダメージでクリアした印（ステージ一覧。M13）
+  shield: {
+    viewBox: '0 0 24 24',
+    body: (
+      <path
+        d="M12 2.8 19.5 5.6v5.6c0 4.8-3.2 8.4-7.5 10-4.3-1.6-7.5-5.2-7.5-10V5.6Z"
+        fill="#4a8fd8"
+        stroke="#ffe2a0"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
     ),
   },
   gear: {

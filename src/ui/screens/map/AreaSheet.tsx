@@ -1,18 +1,15 @@
-// エリアの窓（入り口を押したとき。M10 の D1・D4・D5）：名前、テーマの一言、記録、つぎの目標、［閉じる］［行く！］。
-// 窓の色と飾りは、エリアの特色に合わせる（森は緑の地・葉の枝。ユーザーの要望）。
-// じゅんびちゅう・まだ行けない入り口は、その一言と［閉じる］。判断は mapView.areaSheet（純粋関数）。
+// 入り口の窓（M10 の D1・D4・D5）。M13 から、遊べる入り口は窓を出さずにステージ一覧へ切り替える（D4）。
+// ここは、じゅんびちゅう・まだ行けない入り口の一言と［閉じる］。判断は mapView.areaSheet（純粋関数）。
+// 窓の色と飾り（エリアの特色。森は緑の地・葉の枝）とつぎの目標の文は、ステージ一覧の上の帯でも使う。
 
-import type { CSSProperties, ReactNode } from 'react'
-import { ART_URLS } from '../../../data/load.ts'
+import type { ReactNode } from 'react'
+import type { DisplayMode } from '../../../game/types.ts'
 import { say } from '../../../text/entry.ts'
-import { GENRE_TEXT } from '../../../text/names.ts'
 import { COMMON, MAP } from '../../../text/screens.ts'
 import { CmdButton } from '../../components/CmdButton.tsx'
 import { Ruby } from '../../components/Ruby.tsx'
 import { Window } from '../../components/Window.tsx'
-import { areaSheetArt } from '../../view/artView.ts'
-import { areaSheet, type NextGoal, type SpotView } from '../../view/mapView.ts'
-import { enterArea, type PlayProps } from '../shared.ts'
+import type { AreaSheet, NextGoal, SpotView } from '../../view/mapView.ts'
 
 /** つぎの目標の1行（ふりがな記法つき） */
 export function goalText(goal: NextGoal): string {
@@ -23,6 +20,10 @@ export function goalText(goal: NextGoal): string {
       return say(MAP.goalWeakness, { n: goal.left })
     case 'spell':
       return say(MAP.goalSpell, { level: goal.level })
+    case 'stage':
+      return say(MAP.goalStage, { n: goal.index + 1 })
+    case 'boss':
+      return say(MAP.goalBoss)
     case 'record':
       return say(MAP.goalRecord, { n: goal.bestCombo })
   }
@@ -41,7 +42,7 @@ const AREA_THEMES = [
 ] as const
 type AreaTheme = (typeof AREA_THEMES)[number]
 
-function themeOf(id: string): AreaTheme | null {
+export function themeOf(id: string): AreaTheme | null {
   return AREA_THEMES.find((t) => t === id) ?? null
 }
 
@@ -61,7 +62,7 @@ const MOTIFS: Readonly<Record<AreaTheme, ReactNode>> = {
   castle: <path d="M3 18h18M4 18 3 8l5 4 4-7 4 7 5-4-1 10" />,
 }
 
-function Motif({ theme }: { readonly theme: AreaTheme }) {
+export function Motif({ theme }: { readonly theme: AreaTheme }) {
   return (
     <svg className="sheetm-motif" viewBox="0 0 24 24" aria-hidden="true">
       <g
@@ -78,7 +79,7 @@ function Motif({ theme }: { readonly theme: AreaTheme }) {
 }
 
 /** 森の窓の飾り：上の角から垂れる葉の枝 */
-function ForestSprig({ side }: { readonly side: 'l' | 'r' }) {
+export function ForestSprig({ side }: { readonly side: 'l' | 'r' }) {
   return (
     <svg className={`sheetm-sprig sheetm-sprig-${side}`} viewBox="0 0 80 48" aria-hidden="true">
       <path
@@ -108,22 +109,15 @@ function ForestSprig({ side }: { readonly side: 'l' | 'r' }) {
   )
 }
 
-type Props = PlayProps & {
+type Props = {
+  readonly mode: DisplayMode
   readonly spot: SpotView
+  readonly sheet: AreaSheet
   readonly onClose: () => void
 }
 
-export function AreaSheetWindow({ save, ctx, dispatch, guard, fixedSeed, spot, onClose }: Props) {
-  const mode = save.profile.display
-  const sheet = areaSheet(spot, save, ctx)
+export function AreaSheetWindow({ mode, spot, sheet, onClose }: Props) {
   const theme = themeOf(spot.id)
-  // エリアの窓の絵（あれば、CSS の枠・地・葉の枝の代わりに敷く。M10）
-  const art = areaSheetArt(ctx.index.areaById.get(spot.id), ctx.content.art, ART_URLS)
-  const close = (
-    <CmdButton onClick={onClose}>
-      <Ruby text={say(COMMON.close)} mode={mode} />
-    </CmdButton>
-  )
   return (
     <div className="sheetm-wrap">
       {/* 窓の外を押しても閉じる（読み上げでは［閉じる］を使う） */}
@@ -135,12 +129,11 @@ export function AreaSheetWindow({ save, ctx, dispatch, guard, fixedSeed, spot, o
         onClick={onClose}
       />
       <Window
-        className={`sheetm ${theme === null ? '' : `at at-${theme}`} ${art === null ? '' : 'sheetm-has-art'}`}
+        className={`sheetm ${theme === null ? '' : `at at-${theme}`}`}
         role="dialog"
         ariaModal
-        style={art === null ? undefined : ({ '--sheet-url': `url(${art.url})` } as CSSProperties)}
       >
-        {art === null && theme === 'forest' ? (
+        {theme === 'forest' ? (
           <>
             <ForestSprig side="l" />
             <ForestSprig side="r" />
@@ -151,89 +144,23 @@ export function AreaSheetWindow({ save, ctx, dispatch, guard, fixedSeed, spot, o
           <Ruby text={spot.name} mode={mode} />
           {theme === null ? null : <Motif theme={theme} />}
         </h2>
-        {sheet.kind === 'play' ? (
-          <>
-            <p className="sheetm-hint ruby-lines">
-              <Ruby
-                text={say(MAP.theme, {
-                  genre: sheet.theme.map((g) => say(GENRE_TEXT[g].name)).join('・'),
-                })}
-                mode={mode}
-              />
-            </p>
-            <div className="recs">
-              <div>
-                <b>{sheet.record?.clears ?? 0}</b>
-                <Ruby text={say(MAP.recordClears)} mode={mode} />
-              </div>
-              <div>
-                <b>{sheet.record?.bestCombo ?? '-'}</b>
-                <Ruby text={say(MAP.recordCombo)} mode={mode} />
-              </div>
-              <div>
-                <b>{sheet.record?.fewestQuestions ?? '-'}</b>
-                <Ruby text={say(MAP.recordFewest)} mode={mode} />
-              </div>
-              <div>
-                <b>
-                  {sheet.zukan.met}
-                  <small>/{sheet.zukan.total}</small>
-                </b>
-                <Ruby text={say(MAP.recordZukan)} mode={mode} />
-              </div>
-            </div>
-            {sheet.goal !== null ? (
-              <p className="sheetm-goal ruby-lines">
-                <Ruby text={goalText(sheet.goal)} mode={mode} />
-              </p>
-            ) : null}
-            {sheet.blocked ? (
-              <p className="sheetm-hint ruby-lines">
-                <Ruby text={say(MAP.blocked)} mode={mode} />
-              </p>
-            ) : null}
-            <div className="sheetm-btns">
-              {close}
-              <CmdButton
-                variant="primary"
-                go
-                disabled={sheet.blocked}
-                onClick={guard(() =>
-                  sheet.action === 'continue'
-                    ? dispatch({ type: 'navigate', route: 'play', now: Date.now() })
-                    : enterArea(dispatch, save, sheet.area.id, fixedSeed),
-                )}
-              >
-                <Ruby
-                  text={say(
-                    sheet.action === 'continue'
-                      ? MAP.continue
-                      : sheet.action === 'replay'
-                        ? MAP.replay
-                        : MAP.enter,
-                  )}
-                  mode={mode}
-                />
-              </CmdButton>
-            </div>
-          </>
-        ) : (
-          <>
-            <p className="sheetm-hint ruby-lines">
-              <Ruby
-                text={
-                  sheet.kind === 'soon'
-                    ? say(MAP.soonBody)
-                    : sheet.prevName === null
-                      ? say(MAP.lockedFar)
-                      : say(MAP.lockedBody, { area: sheet.prevName })
-                }
-                mode={mode}
-              />
-            </p>
-            <div className="sheetm-btns sheetm-btns-one">{close}</div>
-          </>
-        )}
+        <p className="sheetm-hint ruby-lines">
+          <Ruby
+            text={
+              sheet.kind === 'soon'
+                ? say(MAP.soonBody)
+                : sheet.prevName === null
+                  ? say(MAP.lockedFar)
+                  : say(MAP.lockedBody, { area: sheet.prevName })
+            }
+            mode={mode}
+          />
+        </p>
+        <div className="sheetm-btns sheetm-btns-one">
+          <CmdButton onClick={onClose}>
+            <Ruby text={say(COMMON.close)} mode={mode} />
+          </CmdButton>
+        </div>
       </Window>
     </div>
   )

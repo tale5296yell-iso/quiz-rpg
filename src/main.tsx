@@ -11,6 +11,7 @@ import './ui/theme/battle.css'
 import './ui/theme/battleFx.css'
 import './ui/theme/field.css'
 import './ui/theme/map.css'
+import './ui/theme/stage.css'
 import './ui/theme/menu.css'
 import './ui/theme/transition.css'
 

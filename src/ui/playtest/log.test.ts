@@ -54,7 +54,7 @@ function start(): AppState {
     difficulty: 'relaxed',
     display: 'furigana',
   })
-  return game(created, [{ type: 'startArea', areaId: 'forest', seed: 3 }])
+  return game(created, [{ type: 'startStage', areaId: 'forest', stageIndex: 0, seed: 3 }])
 }
 
 function playerLog(state: AppState): PlayerLog {
@@ -227,7 +227,7 @@ function startWith(apply: (save: Save) => Save): AppState {
     display: 'furigana',
   })
   const prepared = appReducer(created, { type: 'debug', apply })
-  return game(prepared, [{ type: 'startArea', areaId: 'forest', seed: 3 }])
+  return game(prepared, [{ type: 'startStage', areaId: 'forest', stageIndex: 0, seed: 3 }])
 }
 
 /** Lv3（みやぶる・ふたつけしを覚えている）で、チュートリアルを終えたプレイヤー */
@@ -293,7 +293,7 @@ describe('プレイテストの記録：集計の中心の数字', () => {
     s = answerBy(s, false)
     s = game(s, [{ type: 'next' }])
     expect(battle(s).phase).toBe('lost')
-    s = game(s, [{ type: 'restartArea' }])
+    s = game(s, [{ type: 'restartStage' }])
     expect(entries(s, 'loss')).toEqual([
       expect.objectContaining({
         isBoss: false,
@@ -306,11 +306,26 @@ describe('プレイテストの記録：集計の中心の数字', () => {
 
   it('エリアのクリアと、クリア後の選択（もういちど）', () => {
     let s = start()
-    const stageCount = fixtureContent('full').areas[0]?.stageCount ?? 0
+    const area = fixtureContent('full').areas[0]
+    if (area === undefined) throw new Error('エリアがありません')
+    // 最後のステージのザコを全部倒したフィールドへ（開発用の skipToBoss と同じ形）
+    const last = area.stages.length - 1
+    const stage = area.stages[last]
+    if (stage === undefined) throw new Error('ステージがありません')
+    const zakoIds = Array.from({ length: stage.zakoCount }, () => stage.monsterIds[0] ?? '')
     s = debug(s, (save) =>
       save.run === null
         ? save
-        : { ...save, run: { ...save.run, defeatedCount: stageCount, battle: null } },
+        : {
+            ...save,
+            run: {
+              ...save.run,
+              stageIndex: last,
+              zakoIds,
+              defeatedCount: stage.zakoCount,
+              battle: null,
+            },
+          },
     )
     s = game(s, [{ type: 'advance' }])
     expect(battle(s).isBoss).toBe(true)
@@ -322,7 +337,7 @@ describe('プレイテストの記録：集計の中心の数字', () => {
     expect(entries(s, 'areaClear')).toEqual([expect.objectContaining({ areaId: 'forest' })])
     s = game(s, [{ type: 'next' }])
     expect(s.route).toBe('afterClear')
-    s = game(s, [{ type: 'startArea', areaId: 'forest', seed: 4 }])
+    s = game(s, [{ type: 'startStage', areaId: 'forest', stageIndex: 0, seed: 4 }])
     expect(entries(s, 'afterClear')).toEqual([expect.objectContaining({ choice: 'again' })])
   })
 })

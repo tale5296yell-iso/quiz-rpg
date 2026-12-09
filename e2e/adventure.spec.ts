@@ -62,12 +62,14 @@ for (const viewport of VIEWPORTS) {
     await expectLayout(page, '地図')
     expect(await bottomOf(page, '.pchip'), '地図の上の帯').toBeLessThanOrEqual(MAP_TOP)
 
-    // エリアの窓
+    // ステージ一覧（地図の入り口から窓を出さずに切り替える。M13）→［地図へ］
     await page.locator('.map-list button').first().click()
-    await expect(page.locator('.sheetm')).toBeVisible()
+    await expect(page.locator('.stage-screen')).toBeVisible()
+    await transitionDone(page)
     await settle(page)
-    await expectLayout(page, 'エリアの窓')
-    await page.locator('.sheetm .cbtn').first().click()
+    await expectLayout(page, 'ステージ一覧')
+    await page.locator('.stage-btns .cbtn').first().click()
+    await expect(page.locator('.map-screen')).toBeVisible()
     await settle(page)
 
     // ステータス
@@ -90,9 +92,11 @@ for (const viewport of VIEWPORTS) {
 
     // ［行く！］→ 歩く・出会う（上の帯とメッセージの窓の高さを測る）
     await page.locator('.map-list button').first().click()
+    await expect(page.locator('.stage-screen')).toBeVisible()
+    await transitionDone(page)
     await settle(page)
     const goAt = Date.now()
-    await page.locator('.sheetm .cbtn-primary').click()
+    await page.locator('.stage-btns .cbtn-primary').click()
     await expect(page.locator('.field-walk')).toBeVisible()
     await transitionDone(page)
     const top = await page

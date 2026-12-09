@@ -176,6 +176,17 @@ export const MonsterSchema = z.strictObject({
 })
 export type Monster = z.infer<typeof MonsterSchema>
 
+/** エリアの中のステージ（M13 の D1） */
+export const StageSchema = z.strictObject({
+  /** このステージで戦うザコの数 */
+  zakoCount: positiveInt,
+  /** このステージに出るザコ（ステージに入るとき、ここから zakoCount 体を選ぶ） */
+  monsterIds: z.array(slug).min(1).refine(unique, 'monsterIds が重複しています'),
+  /** 道の絵（art.json の backdrops のキー）。前のステージと同じ絵なら夕暮れの色を重ねる */
+  field: slug.optional(),
+})
+export type Stage = z.infer<typeof StageSchema>
+
 export const AreaSchema = z.strictObject({
   id: slug,
   order: positiveInt,
@@ -183,23 +194,21 @@ export const AreaSchema = z.strictObject({
   name: nonEmpty,
   /** 弱点の傾向（説明・ヒント用） */
   theme: z.array(GenreIdSchema).min(1).refine(unique, 'theme が重複しています'),
-  /** ザコの数 */
-  stageCount: positiveInt,
-  /** 回復の泉を置く位置（v0.3〜） */
-  springAfter: positiveInt.optional(),
-  /** 出現するザコ */
-  monsterIds: z.array(slug).min(1).refine(unique, 'monsterIds が重複しています'),
+  /**
+   * ステージ（ザコ数体のまとまり。M13 の D1）。最後のステージの奥にボス。
+   * エリアのザコの一覧は、ステージの monsterIds の和（areaZakoIds）
+   */
+  stages: z.array(StageSchema).min(1),
   bossId: slug,
   /** チュートリアル戦で使うザコ（最初のエリアだけ） */
   tutorialMonsterId: slug.optional(),
   /** 再挑戦時にまれに出る隠しモンスター（v1.0） */
   hiddenMonsterIds: z.array(slug).refine(unique, 'hiddenMonsterIds が重複しています').optional(),
-  /** 背景（art.json の backdrops のキー）。field は道の区間の順（M8 の D3） */
+  /** 背景（art.json の backdrops のキー）。道の絵はステージの field（M13 の D1） */
   art: z
     .strictObject({
       battle: slug.optional(),
       boss: slug.optional(),
-      field: z.array(slug).min(1).optional(),
       /** 地図のエリアの窓の絵（M10。なければ CSS の窓） */
       sheet: slug.optional(),
     })

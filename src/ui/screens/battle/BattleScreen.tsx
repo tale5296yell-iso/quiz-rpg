@@ -8,7 +8,13 @@ import { say } from '../../../text/entry.ts'
 import { isFieldCue } from '../../effects/timeline.ts'
 import { battleBackdrop } from '../../view/artView.ts'
 import { battleView, hinotamaBoost } from '../../view/battleView.ts'
-import { nextIsBoss, nextPrompt, outcomeView, zakoLeft } from '../../view/outcomeView.ts'
+import {
+  inLastStage,
+  nextIsBoss,
+  nextPrompt,
+  outcomeView,
+  zakoLeft,
+} from '../../view/outcomeView.ts'
 import { canAutoNext } from '../../view/sceneView.ts'
 import { FieldWalk } from '../field/FieldWalk.tsx'
 import { type PlayProps, sendGame } from '../shared.ts'
@@ -144,7 +150,13 @@ export function BattleScreen(props: PlayProps) {
             (phase === 'result' || phase === 'won' || phase === 'lost') && !playing
               ? {
                   ...nextPrompt(
-                    won ? { bossNext: nextIsBoss(save, ctx), left: zakoLeft(save, ctx) } : null,
+                    won
+                      ? {
+                          bossNext: nextIsBoss(save, ctx),
+                          left: zakoLeft(save, ctx),
+                          lastStage: inLastStage(save, ctx),
+                        }
+                      : null,
                   ),
                   onNext: guard(() => sendGame(dispatch, save, [{ type: 'next' }])),
                 }

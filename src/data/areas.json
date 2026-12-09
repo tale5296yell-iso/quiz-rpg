@@ -3,25 +3,65 @@
     "id": "forest",
     "order": 1,
     "name": "はじまりの{森|もり}",
-    "theme": ["ikimono"],
-    "stageCount": 4,
-    "monsterIds": [
-      "kinokon-forest",
-      "mokomoko-forest",
-      "donguri-forest",
-      "hanapyon-forest",
-      "maimain-forest",
-      "fukuron-forest",
-      "nossori-forest",
-      "bunbun-forest",
-      "piyokoro-forest"
+    "theme": [
+      "ikimono"
+    ],
+    "stages": [
+      {
+        "zakoCount": 2,
+        "monsterIds": [
+          "kinokon-forest",
+          "mokomoko-forest",
+          "piyokoro-forest"
+        ],
+        "field": "forest-field-1"
+      },
+      {
+        "zakoCount": 2,
+        "monsterIds": [
+          "mokomoko-forest",
+          "piyokoro-forest",
+          "hanapyon-forest",
+          "maimain-forest"
+        ],
+        "field": "forest-field-2"
+      },
+      {
+        "zakoCount": 3,
+        "monsterIds": [
+          "hanapyon-forest",
+          "maimain-forest",
+          "bunbun-forest",
+          "donguri-forest"
+        ],
+        "field": "forest-field-2"
+      },
+      {
+        "zakoCount": 3,
+        "monsterIds": [
+          "bunbun-forest",
+          "donguri-forest",
+          "nossori-forest",
+          "fukuron-forest"
+        ],
+        "field": "forest-field-3"
+      },
+      {
+        "zakoCount": 4,
+        "monsterIds": [
+          "donguri-forest",
+          "nossori-forest",
+          "fukuron-forest",
+          "bunbun-forest"
+        ],
+        "field": "forest-field-4"
+      }
     ],
     "bossId": "kumagon-forest",
     "tutorialMonsterId": "kinokon-forest",
     "art": {
       "battle": "forest-battle",
       "boss": "forest-lair",
-      "field": ["forest-field-1", "forest-field-2", "forest-field-3", "forest-field-4"],
       "sheet": "sheet-forest"
     }
   }

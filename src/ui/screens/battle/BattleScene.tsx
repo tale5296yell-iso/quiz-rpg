@@ -8,7 +8,7 @@ import type { DisplayMode, GenreId } from '../../../game/types.ts'
 import { BATTLE } from '../../../text/battle.ts'
 import { say } from '../../../text/entry.ts'
 import { GENRE_TEXT } from '../../../text/names.ts'
-import { COMMON, OUTCOME } from '../../../text/screens.ts'
+import { COMMON, OUTCOME, STAGE } from '../../../text/screens.ts'
 import { Bar } from '../../components/Bar.tsx'
 import { GenreIcon, Icon } from '../../components/Icon.tsx'
 import { MonsterArt } from '../../components/MonsterArt.tsx'
@@ -103,12 +103,12 @@ export function BattleScene({
         <Bar value={enemyHp} max={view.monster.hp} tone="enemy" lag />
       </div>
 
-      {/* 進み具合：倒したザコは金、今の位置は白、最後に王冠（ボス）。案内が出ている間は案内に場所を譲る */}
+      {/* 進み具合：倒したザコは金、今の位置は白、最後に王冠（ボス）か旗（ステージクリア）。案内が出ている間は案内に場所を譲る */}
       {tip !== null ? null : (
         <div
           className="prog"
           role="img"
-          aria-label={`${view.progress.defeated}/${stages} ${toPlainText(say(OUTCOME.boss))}`}
+          aria-label={`${view.progress.defeated}/${stages} ${toPlainText(say(view.progress.lastStage ? OUTCOME.boss : STAGE.clearMark))}`}
         >
           {Array.from({ length: stages }, (_, i) => (
             <i
@@ -123,7 +123,7 @@ export function BattleScene({
               }
             />
           ))}
-          <Icon name="crown" />
+          {view.progress.lastStage ? <Icon name="crown" /> : <Icon name="flag" />}
         </div>
       )}
 

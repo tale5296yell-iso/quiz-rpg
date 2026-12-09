@@ -1,7 +1,7 @@
 // 勝利・敗北の画面に出すもの（design.md 4.7・4.9・4.10・4.15、M3 の 2.4）。勝利と敗北で共通。
 // ボスに負けても経験値が付き、レベルアップや呪文の習得が起きうる（「負けても育った」を見せる）。
 
-import type { GameEvent, Save } from '../../data/saveSchema.ts'
+import type { GameEvent, RecordField, Save } from '../../data/saveSchema.ts'
 import type { Area, Monster } from '../../data/schema.ts'
 import type { GameContext } from '../../game/context.ts'
 import {
@@ -12,12 +12,11 @@ import {
   playerStatus,
   spellsLearnedOnWin,
 } from '../../game/save.ts'
+import { isLastStage, stageAt, zakoLeftInStage } from '../../game/stages.ts'
 import type { GenreId, SpellId } from '../../game/types.ts'
 import { BATTLE } from '../../text/battle.ts'
 import { say } from '../../text/entry.ts'
 import { OUTCOME } from '../../text/screens.ts'
-
-type RecordField = 'bestCombo' | 'fewestQuestions' | 'noDamageClear'
 
 export type OutcomeView = {
   readonly result: 'won' | 'lost'
@@ -41,7 +40,8 @@ export type OutcomeView = {
   readonly maxHp: number
   readonly mp: number
   readonly maxMp: number
-  /** 倒したザコの数と、ザコの数 */
+  /** 今のステージ（0 始まり）と、そのステージで倒したザコの数・ザコの数 */
+  readonly stageIndex: number
   readonly progress: { readonly defeated: number; readonly stages: number }
   readonly cleared: {
     readonly firstClear: boolean
@@ -75,7 +75,8 @@ export function outcomeView(save: Save, ctx: GameContext): OutcomeView | null {
   const status = playerStatus(save, ctx.balance)
   const levelUps = eventsOf(events, 'levelUp')
   const lastLevelUp = levelUps.at(-1)
-  const cleared = eventsOf(events, 'areaCleared')[0]
+  // ボスならエリアのクリア、ボスのいないステージの最後のザコならステージクリア（記録の欄は同じ形）
+  const cleared = eventsOf(events, 'areaCleared')[0] ?? eventsOf(events, 'stageCleared')[0]
   const summary = bestiarySummary(save, ctx.content)
   return {
     result: battle.phase,
@@ -99,7 +100,11 @@ export function outcomeView(save: Save, ctx: GameContext): OutcomeView | null {
     maxHp: status.maxHp,
     mp: run.mp,
     maxMp: status.maxMp,
-    progress: { defeated: run.defeatedCount, stages: area.stageCount },
+    stageIndex: run.stageIndex,
+    progress: {
+      defeated: run.defeatedCount,
+      stages: stageAt(area, run.stageIndex)?.zakoCount ?? 0,
+    },
     cleared:
       cleared === undefined
         ? null
@@ -115,17 +120,24 @@ export function outcomeView(save: Save, ctx: GameContext): OutcomeView | null {
   }
 }
 
-/** ボスまでに残っているザコの数（run かエリアがなければ null） */
+/** ステージの中で、ボスかステージクリアまでに残っているザコの数（run かエリアがなければ null） */
 export function zakoLeft(save: Save, ctx: GameContext): number | null {
   const run = save.run
   const area = run === null ? undefined : ctx.index.areaById.get(run.areaId)
   if (run === null || area === undefined) return null
-  return Math.max(0, area.stageCount - run.defeatedCount)
+  return zakoLeftInStage(area, run.stageIndex, run.defeatedCount)
 }
 
-/** 次の戦闘がボスか（ザコをすべて倒した後。［ボスに 挑む］の文言に使う） */
+/** 今が最後のステージ（奥にボスがいる）か */
+export function inLastStage(save: Save, ctx: GameContext): boolean {
+  const run = save.run
+  const area = run === null ? undefined : ctx.index.areaById.get(run.areaId)
+  return run !== null && area !== undefined && isLastStage(area, run.stageIndex)
+}
+
+/** 次の戦闘がボスか（最後のステージでザコをすべて倒した後。［ボスに 挑む］の文言に使う） */
 export function nextIsBoss(save: Save, ctx: GameContext): boolean {
-  return zakoLeft(save, ctx) === 0
+  return inLastStage(save, ctx) && zakoLeft(save, ctx) === 0
 }
 
 /**
@@ -134,14 +146,22 @@ export function nextIsBoss(save: Save, ctx: GameContext): boolean {
  * zakoWin はザコに勝ったときだけ渡す
  */
 export function nextPrompt(
-  zakoWin: { readonly bossNext: boolean; readonly left: number | null } | null,
+  zakoWin: {
+    readonly bossNext: boolean
+    readonly left: number | null
+    /** 最後のステージか（ほかのステージでは「あと N匹で ステージ クリア！」。M13 の D4） */
+    readonly lastStage?: boolean
+  } | null,
 ): { readonly label: string; readonly info: string | null } {
   if (zakoWin === null) return { label: say(BATTLE.next), info: null }
+  const last = zakoWin.lastStage ?? true
   const info =
     zakoWin.left === null
       ? null
-      : zakoWin.bossNext || zakoWin.left === 0
+      : zakoWin.bossNext || (last && zakoWin.left === 0)
         ? say(BATTLE.bossNext)
-        : say(BATTLE.bossAhead, { n: zakoWin.left })
+        : zakoWin.left === 0
+          ? null
+          : say(last ? BATTLE.bossAhead : BATTLE.stageAhead, { n: zakoWin.left })
   return { label: say(zakoWin.bossNext ? OUTCOME.advanceBoss : OUTCOME.advance), info }
 }

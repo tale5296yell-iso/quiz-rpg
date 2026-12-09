@@ -39,6 +39,7 @@ export function FieldWalk({ save, ctx, cue, cueIndex, mode }: Props) {
         // cue が変わったら、動きを最初から（同じ種類の cue が続いても）
         key={cueIndex}
         area={area}
+        stageIndex={run.stageIndex}
         nextIndex={run.defeatedCount}
         catalog={ctx.content.art}
         mode={mode}

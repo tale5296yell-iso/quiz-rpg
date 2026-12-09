@@ -36,8 +36,7 @@ const area = {
   order: 1,
   name: 'はじまりの{森|もり}',
   theme: ['ikimono'],
-  stageCount: 4,
-  monsterIds: ['kinokon-forest'],
+  stages: [{ zakoCount: 2, monsterIds: ['kinokon-forest'] }],
   bossId: 'kumagon-forest',
   tutorialMonsterId: 'kinokon-forest',
 }
@@ -108,23 +107,29 @@ describe('AreaSchema', () => {
 
   it.each([
     ['テーマが空', { theme: [] }],
-    ['ザコが空', { monsterIds: [] }],
-    ['ザコの重複', { monsterIds: ['a', 'a'] }],
+    ['ステージが空', { stages: [] }],
+    ['ステージのザコが空', { stages: [{ zakoCount: 1, monsterIds: [] }] }],
+    ['ステージのザコの重複', { stages: [{ zakoCount: 1, monsterIds: ['a', 'a'] }] }],
+    ['ステージのザコの数が0', { stages: [{ zakoCount: 0, monsterIds: ['a'] }] }],
+    ['M13 でやめた stageCount（知らないキー）', { stageCount: 4 }],
+    ['M13 でやめたエリアの monsterIds（知らないキー）', { monsterIds: ['a'] }],
     ['order が0', { order: 0 }],
     ['未知のキー', { boss: 'x' }],
     ['背景の知らないキー', { art: { map: 'x' } }],
-    ['フィールドの背景が空', { art: { field: [] } }],
+    ['M13 でステージに移したフィールドの背景', { art: { field: ['forest-field-1'] } }],
     ['M10 でやめた mapPos（知らないキー）', { mapPos: { x: 0.5, y: 0.5 } }],
   ])('%s はエラー', (_label, patch) => {
     expect(AreaSchema.safeParse({ ...area, ...patch }).success).toBe(false)
   })
 
-  it('背景を持てる（M8。地図の入り口は M10 で art.json へ移した）', () => {
+  it('背景を持てる（M8。道の絵は M13 でステージの field に移した）', () => {
     const parsed = AreaSchema.parse({
       ...area,
-      art: { battle: 'forest-battle', field: ['forest-field-1'] },
+      stages: [{ zakoCount: 2, monsterIds: ['kinokon-forest'], field: 'forest-field-1' }],
+      art: { battle: 'forest-battle' },
     })
-    expect(parsed.art?.field).toEqual(['forest-field-1'])
+    expect(parsed.art?.battle).toBe('forest-battle')
+    expect(parsed.stages[0]?.field).toBe('forest-field-1')
   })
 })
 

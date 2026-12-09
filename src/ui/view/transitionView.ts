@@ -41,7 +41,7 @@ export const TRANSITION_MS: Readonly<Record<TransitionKind, TransitionTiming>> =
 /** 動きを減らす設定のとき：覆わずに切り替え、短く明けるだけ（opacity だけ） */
 export const REDUCED_REVEAL_MS = 200
 
-const PLAY_SCREENS: readonly Screen[] = ['interlude', 'battle', 'victory', 'defeat']
+const PLAY_SCREENS: readonly Screen[] = ['interlude', 'battle', 'victory', 'defeat', 'stageClear']
 const MAP_SCREENS: readonly Screen[] = ['map', 'afterClear']
 const MENU_SCREENS: readonly Screen[] = ['title', 'select', 'create']
 const BOOK_SCREENS: readonly Screen[] = ['status', 'zukan']
@@ -53,8 +53,13 @@ const isMap = (s: Screen) => MAP_SCREENS.includes(s)
 export function transitionFor(from: Screen, to: Screen): TransitionKind | null {
   if (from === to) return null
   if (isMap(from) && isMap(to)) return null
+  // 地図 → ステージ一覧は入り口に寄り、戻るときは引く（M13 の D4）。一覧 → ステージは奥へ進む
+  if (isMap(from) && to === 'stages') return 'enter'
+  if (from === 'stages' && isMap(to)) return 'exit'
+  if (isPlay(from) && to === 'stages') return 'fade'
   if (isPlay(from) && isPlay(to)) {
     if (to === 'victory') return 'flash'
+    if (to === 'stageClear') return 'fade'
     if (to === 'defeat') return 'fade'
     if (from === 'victory' || from === 'defeat') return 'fade'
     return null

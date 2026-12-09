@@ -54,8 +54,10 @@ const AREA = {
   order: 1,
   name: 'はじまりの{森|もり}',
   theme: ['ikimono'],
-  stageCount: 4,
-  monsterIds: ['t1', 't2', 'o1', 'o2', 'o3'],
+  stages: [
+    { zakoCount: 2, monsterIds: ['t1', 't2'] },
+    { zakoCount: 2, monsterIds: ['o1', 'o2', 'o3'] },
+  ],
   bossId: 'boss',
   tutorialMonsterId: 't1',
 }
@@ -167,11 +169,18 @@ describe('parseContent：絵の参照（M8 の D3）', () => {
   const withArt = (
     art: unknown,
     image = 't1',
-    areaArt: unknown = { battle: 'forest-battle', field: ['forest-field-1'] },
+    areaArt: unknown = { battle: 'forest-battle' },
+    field: string | null = 'forest-field-1',
   ) =>
     raw({
       monsters: MONSTERS.map((m) => (m.id === 't1' ? { ...m, art: { emoji: '🍄', image } } : m)),
-      areas: [{ ...AREA, art: areaArt }],
+      areas: [
+        {
+          ...AREA,
+          art: areaArt,
+          stages: AREA.stages.map((st, i) => (i === 0 && field !== null ? { ...st, field } : st)),
+        },
+      ],
       art,
     })
 
@@ -191,11 +200,7 @@ describe('parseContent：絵の参照（M8 の D3）', () => {
     ['絵の組がない', withArt(ART, 'nai'), '絵の組 nai が art.json にありません'],
     ['背景がない', withArt(ART, 't1', { battle: 'nai' }), '背景 nai が art.json にありません'],
     ['戦闘にフィールドの背景', withArt(ART, 't1', { boss: 'forest-field-1' }), 'field の背景です'],
-    [
-      'フィールドに戦闘の背景',
-      withArt(ART, 't1', { field: ['forest-battle'] }),
-      'battle の背景です',
-    ],
+    ['フィールドに戦闘の背景', withArt(ART, 't1', {}, 'forest-battle'), 'battle の背景です'],
     [
       'art.json のスキーマ',
       withArt({ monsters: { t1: {} }, backdrops: {} }),
@@ -236,9 +241,13 @@ describe('parseContent：絵の参照（M8 の D3）', () => {
 
   it('使われていない絵の組と背景は警告', () => {
     const result = parse(
-      withArt({ ...ART, monsters: { ...ART.monsters, extra: { aspect: 1 } } }, 't1', {
-        battle: 'forest-battle',
-      }),
+      withArt(
+        { ...ART, monsters: { ...ART.monsters, extra: { aspect: 1 } } },
+        't1',
+        { battle: 'forest-battle' },
+        // 道の絵を使わないステージ（M13 の D1：道の絵はステージの field）
+        null,
+      ),
     )
     expect(messages(result, 'error')).toEqual([])
     const warnings = messages(result, 'warning').join('\n')
@@ -288,19 +297,33 @@ describe('parseContent：エラー', () => {
     ],
     [
       '7 エリアの order の重複',
-      raw({ areas: [AREA, { ...AREA, id: 'sea', monsterIds: ['x'], bossId: 'y' }] }),
+      raw({
+        areas: [
+          AREA,
+          { ...AREA, id: 'sea', stages: [{ zakoCount: 1, monsterIds: ['x'] }], bossId: 'y' },
+        ],
+      }),
       'order 1 が重複',
     ],
     [
       '7 エリア ID の重複',
-      raw({ areas: [AREA, { ...AREA, order: 2, monsterIds: ['x'], bossId: 'y' }] }),
+      raw({
+        areas: [
+          AREA,
+          { ...AREA, order: 2, stages: [{ zakoCount: 1, monsterIds: ['x'] }], bossId: 'y' },
+        ],
+      }),
       'エリアの ID が重複',
     ],
-    ['8 ないモンスター', withArea({ monsterIds: ['t1', 't2', 'o1', 'o2', 'o3', 'zzz'] }), 'zzz'],
+    [
+      '8 ないモンスター',
+      withArea({ stages: [...AREA.stages, { zakoCount: 1, monsterIds: ['zzz'] }] }),
+      'zzz',
+    ],
     ['8 ないボス', withArea({ bossId: 'zzz' }), 'zzz'],
     [
       '8 ボスがザコにも入っている',
-      withArea({ monsterIds: [...AREA.monsterIds, 'boss'] }),
+      withArea({ stages: [...AREA.stages, { zakoCount: 1, monsterIds: ['boss'] }] }),
       'ボス boss が',
     ],
     [
@@ -308,20 +331,43 @@ describe('parseContent：エラー', () => {
       raw({
         areas: [
           AREA,
-          { ...AREA, id: 'sea', order: 2, tutorialMonsterId: undefined, monsterIds: ['t2'] },
+          {
+            ...AREA,
+            id: 'sea',
+            order: 2,
+            tutorialMonsterId: undefined,
+            stages: [{ zakoCount: 1, monsterIds: ['t2'] }],
+          },
         ],
       }),
       'エリア forest にも出ます',
     ],
     ['9 どこにも出ない', withMonsters([...MONSTERS, monster('lonely', 'rika')]), 'どのエリアにも'],
     [
-      '10 チュートリアルのザコが monsterIds にない',
+      '10 チュートリアルのザコがステージ1にいない',
       withArea({ tutorialMonsterId: 'boss' }),
-      'monsterIds にありません',
+      'ステージ1の monsterIds にありません',
     ],
     [
+      '10 チュートリアルのザコがステージ2にしかいない（M13 の D1）',
+      withArea({
+        stages: [
+          { zakoCount: 2, monsterIds: ['t2', 'o1'] },
+          { zakoCount: 2, monsterIds: ['t1', 'o2', 'o3'] },
+        ],
+      }),
+      'ステージ1の monsterIds にありません',
+    ],
+    ['ステージがない', withArea({ stages: [] }), 'stages'],
+    [
       '10 チュートリアルのザコの弱点がテーマでない',
-      withArea({ tutorialMonsterId: 'o1' }),
+      withArea({
+        tutorialMonsterId: 'o1',
+        stages: [
+          { zakoCount: 2, monsterIds: ['t1', 'o1'] },
+          { zakoCount: 2, monsterIds: ['t2', 'o2', 'o3'] },
+        ],
+      }),
       'テーマではありません',
     ],
     [
@@ -394,7 +440,17 @@ describe('parseContent：警告（content は返す）', () => {
       withMonsters(replaceMonster('boss', { attack: 4 })),
       'ボスの攻撃力（4）',
     ],
-    ['16 Lv2 の必要経験値', withMonsters(replaceMonster('t1', { exp: 4 })), 'Lv2 の必要経験値'],
+    ['16 Lv2 の必要経験値', withMonsters(replaceMonster('t1', { exp: 3 })), 'Lv2 の必要経験値'],
+    [
+      'ステージのザコの種類が zakoCount より少ない（M13 の D1）',
+      withArea({
+        stages: [
+          { zakoCount: 3, monsterIds: ['t1', 't2'] },
+          { zakoCount: 2, monsterIds: ['o1', 'o2', 'o3'] },
+        ],
+      }),
+      '同じザコが重なります',
+    ],
     [
       '17 説明文の記法の外の漢字',
       withMonsters(replaceMonster('t1', { description: '森にいる' })),

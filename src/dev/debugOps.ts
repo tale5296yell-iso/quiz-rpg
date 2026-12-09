@@ -3,6 +3,8 @@
 // 変えるものがなければ、受け取った save をそのまま返す。
 
 import type { Save } from '../data/saveSchema.ts'
+import type { Area } from '../data/schema.ts'
+import { lastStageIndex, stageAt } from '../game/stages.ts'
 
 /** じぶんの HP を指定の値にする（危険時の案内や、負けの流れを確かめる） */
 export function setPlayerHp(save: Save, hp: number): Save {
@@ -24,8 +26,21 @@ export function addExp(save: Save, amount: number): Save {
   return { ...save, progress: { ...save.progress, exp: save.progress.exp + amount } }
 }
 
-/** ボスの前（戦闘の間で、ザコを全部倒した状態）へ */
-export function skipToBoss(save: Save, stageCount: number): Save {
-  if (save.run === null) return save
-  return { ...save, run: { ...save.run, defeatedCount: stageCount, battle: null } }
+/**
+ * ボスの前（最後のステージで、ザコを全部倒したフィールド）へ。ザコの並びも最後のステージの体数にそろえる
+ * （修復の検査で run が捨てられないように）
+ */
+export function skipToBoss(save: Save, area: Area): Save {
+  const run = save.run
+  const last = lastStageIndex(area)
+  const stage = stageAt(area, last)
+  if (run === null || stage === undefined) return save
+  const zakoIds = Array.from(
+    { length: stage.zakoCount },
+    (_, i) => stage.monsterIds[i % stage.monsterIds.length] ?? area.bossId,
+  )
+  return {
+    ...save,
+    run: { ...run, stageIndex: last, zakoIds, defeatedCount: stage.zakoCount, battle: null },
+  }
 }

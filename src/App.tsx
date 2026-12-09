@@ -42,6 +42,8 @@ import { PlayerSelectScreen } from './ui/screens/PlayerSelectScreen.tsx'
 import { SettingsModal } from './ui/screens/SettingsModal.tsx'
 import { StatusScreen } from './ui/screens/StatusScreen.tsx'
 import type { PlayProps, ScreenProps } from './ui/screens/shared.ts'
+import { StageClearScreen } from './ui/screens/stage/StageClearScreen.tsx'
+import { StageSelectScreen } from './ui/screens/stage/StageSelectScreen.tsx'
 import { TitleScreen } from './ui/screens/TitleScreen.tsx'
 import { VictoryScreen } from './ui/screens/VictoryScreen.tsx'
 import { ZukanScreen } from './ui/screens/ZukanScreen.tsx'
@@ -252,6 +254,12 @@ export function App() {
         break
       case 'afterClear':
         body = <MapScreen {...play} justCleared />
+        break
+      case 'stages':
+        body = <StageSelectScreen {...play} />
+        break
+      case 'stageClear':
+        body = <StageClearScreen {...play} />
         break
       case 'status':
         body = <StatusScreen {...play} />

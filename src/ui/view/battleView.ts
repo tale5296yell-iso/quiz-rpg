@@ -8,6 +8,7 @@ import type { Monster, Question } from '../../data/schema.ts'
 import type { GameContext } from '../../game/context.ts'
 import { isHpDanger, isWeaknessKnown, playerStatus, spellsLearnedOnWin } from '../../game/save.ts'
 import { canCast, canPrepareSpecial } from '../../game/spells.ts'
+import { isLastStage, isStageClearScene, stageAt } from '../../game/stages.ts'
 import {
   ATTACK_SPELL_IDS,
   type AttackKind,
@@ -32,6 +33,8 @@ export const UI_TIP = {
   specialFull: 'ui:specialFull',
   spellLearned: (spell: SpellId) => `ui:spell:${spell}`,
   spellHint: (spell: SpellId) => `ui:spellHint:${spell}`,
+  /** はじめてのステージクリアで「HP と MP が元に戻る」（M13 の D4） */
+  stageClear: 'ui:stageClear',
 } as const
 
 /** step が出す、いやしの説明のきっかけ（TIP_IDS） */
@@ -145,11 +148,12 @@ export type BattleView = {
     /** とどめの一撃だった（敵の HP が0。結果表示で倒れた見た目にする。M3 の T2） */
     readonly defeated: boolean
   } | null
-  /** エリアの進み具合（倒したザコの数、ザコの数、ボス戦か。M3 の T6） */
+  /** ステージの進み具合（倒したザコの数、そのステージのザコの数、ボス戦か、最後のステージか。M3 の T6・M13） */
   readonly progress: {
     readonly defeated: number
     readonly stages: number
     readonly isBoss: boolean
+    readonly lastStage: boolean
   }
   /** 習得した呪文（たすける の段が先、こうげき の段が後。いやし は先頭） */
   readonly spells: readonly SpellButton[]
@@ -406,7 +410,14 @@ export function battleView(save: Save, ctx: GameContext): BattleView | null {
         : null,
     progress: {
       defeated: run.defeatedCount,
-      stages: ctx.index.areaById.get(run.areaId)?.stageCount ?? 0,
+      stages: (() => {
+        const area = ctx.index.areaById.get(run.areaId)
+        return (area === undefined ? undefined : stageAt(area, run.stageIndex))?.zakoCount ?? 0
+      })(),
+      lastStage: (() => {
+        const area = ctx.index.areaById.get(run.areaId)
+        return area === undefined || isLastStage(area, run.stageIndex)
+      })(),
       isBoss: battle.isBoss,
     },
     spells: spellButtons,
@@ -423,9 +434,13 @@ export function visibleTipIds(save: Save, ctx: GameContext): string[] {
   const battle = save.run?.battle
   if (battle === null || battle === undefined) return []
   if (battle.phase === 'won' || battle.phase === 'lost') {
-    return spellsLearnedOnWin(save)
-      .map((spell) => UI_TIP.spellLearned(spell))
-      .filter((id) => !save.tutorial.seenTips.includes(id))
+    const area = save.run === null ? undefined : ctx.index.areaById.get(save.run.areaId)
+    const stageClear =
+      area !== undefined && isStageClearScene(save, area) ? [UI_TIP.stageClear] : []
+    return [
+      ...spellsLearnedOnWin(save).map((spell) => UI_TIP.spellLearned(spell)),
+      ...stageClear,
+    ].filter((id) => !save.tutorial.seenTips.includes(id))
   }
   const view = battleView(save, ctx)
   const tipId = view?.bubble?.tipId ?? null

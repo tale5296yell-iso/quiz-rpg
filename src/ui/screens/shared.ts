@@ -46,14 +46,23 @@ export function sendGame(
   dispatch({ type: 'game', seq: save.eventSeq, bodies, via, now: Date.now() })
 }
 
-/** エリアに入る（シードは画面が作る。D11） */
-export function enterArea(
+/**
+ * ステージに入る（シードは画面が作る。D11）。switchRun なら、このエリアの別のステージの run から出てから入る
+ * （M13 の D4。出る → 入るを1回の操作で送る）
+ */
+export function enterStage(
   dispatch: Dispatch<AppAction>,
   save: Save,
   areaId: string,
+  stageIndex: number,
   fixedSeed: number | null,
+  switchRun = false,
 ): void {
-  sendGame(dispatch, save, [
-    { type: 'startArea', areaId, seed: areaSeed(fixedSeed, save.eventSeq) },
-  ])
+  const start: ActionBody = {
+    type: 'startStage',
+    areaId,
+    stageIndex,
+    seed: areaSeed(fixedSeed, save.eventSeq),
+  }
+  sendGame(dispatch, save, switchRun ? [{ type: 'exit' }, start] : [start])
 }

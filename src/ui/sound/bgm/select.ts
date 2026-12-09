@@ -33,6 +33,11 @@ export function bgmOf(screen: Screen, save: Save | null, cue: Cue | null): BgmCh
     case 'status':
     case 'zukan':
       return play('map')
+    // ステージ一覧は地図の曲のまま（地図の続き）。ステージクリアは戦闘の曲のまま（M13 の D4。新しい曲は作らない）
+    case 'stages':
+      return play('map')
+    case 'stageClear':
+      return play('battle')
     case 'defeat':
       return null
     case 'victory':

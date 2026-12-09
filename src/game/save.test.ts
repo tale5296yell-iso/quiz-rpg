@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { fixtureContent, fixtureContext } from '../../tests/fixtures/content.ts'
 import { enter, fresh, runOf, veteran } from '../../tests/fixtures/play.ts'
 import type { Save } from '../data/saveSchema.ts'
-import { BALANCE } from './balance.ts'
+import { BALANCE as REAL_BALANCE } from './balance.ts'
 import {
   bestiarySummary,
   isHpDanger,
@@ -16,7 +16,9 @@ import {
   setDisplay,
 } from './save.ts'
 
-const ctx = fixtureContext('full')
+// 経験値の数を前提にしたテストなので、必要経験値の表を固定する（本番の表は sim で調整する）
+const BALANCE = { ...REAL_BALANCE, expTable: [0, 10, 22, 45, 70, 100, 140, 190, 250, 320] }
+const ctx = fixtureContext('full', BALANCE)
 
 describe('newSave', () => {
   it('ID と時刻を引数で受け取り、経験値0・run なし・チュートリアル未了で作る', () => {

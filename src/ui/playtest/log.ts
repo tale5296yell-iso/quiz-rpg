@@ -115,6 +115,7 @@ export type LogEntry = Base &
     | {
         readonly type: 'loss'
         readonly isBoss: boolean
+        /** restartArea は M13 から「ステージの初めから」（記録の形を変えないよう、名前は残す。LOG_VERSION は上げない） */
         readonly choice: 'retryBoss' | 'restartArea' | 'exit'
         readonly recommendRetry: boolean
         readonly suggestRelaxed: boolean
@@ -202,7 +203,7 @@ function entriesFor(
       const passed = action.bodies.slice(0, after.eventSeq - before.eventSeq)
       for (const body of passed) {
         switch (body.type) {
-          case 'startArea':
+          case 'startStage':
             out.push({ ...base, type: 'areaStart', areaId: body.areaId })
             if (prev.route === 'afterClear')
               out.push({ ...base, type: 'afterClear', choice: 'again' })
@@ -279,7 +280,7 @@ function entriesFor(
             break
           }
           case 'retryBoss':
-          case 'restartArea':
+          case 'restartStage':
           case 'exit':
             if (body.type === 'exit') {
               out.push({
@@ -296,7 +297,7 @@ function entriesFor(
                 ...base,
                 type: 'loss',
                 isBoss: prevBattle.isBoss,
-                choice: body.type,
+                choice: body.type === 'restartStage' ? 'restartArea' : body.type,
                 recommendRetry: advice.recommendRetry,
                 suggestRelaxed: advice.suggestRelaxed,
               })
@@ -654,7 +655,7 @@ export function summarizeLog(player: PlayerLog, formatTime: (at: number) => stri
     `- ボスに負けた：${bossLosses.length}回（Lv ${bossLosses.map((b) => b.level).join('・') || '—'}）、ザコに負けた：${ends.filter((b) => b.battle !== 'boss' && b.result === 'lost').length}回`,
   )
   lines.push(
-    `- 負けた後の選択：${losses.map((l) => `${l.isBoss ? 'ボス' : 'ザコ'}→${l.choice === 'retryBoss' ? 'もういちど' : l.choice === 'restartArea' ? '入口から' : '出る'}${l.recommendRetry ? '（おすすめ表示）' : ''}`).join('、') || '—'}`,
+    `- 負けた後の選択：${losses.map((l) => `${l.isBoss ? 'ボス' : 'ザコ'}→${l.choice === 'retryBoss' ? 'もういちど' : l.choice === 'restartArea' ? 'ステージの初めから' : '出る'}${l.recommendRetry ? '（おすすめ表示）' : ''}`).join('、') || '—'}`,
   )
   const retreats = pick(e, 'retreat')
   lines.push(

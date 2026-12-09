@@ -27,6 +27,7 @@ export function initialState(device: DeviceSettings, playtestLog: PlaytestLog): 
     players: [],
     currentId: null,
     route: 'title',
+    stageAreaId: null,
     settingsOpen: false,
     spellMenuOpen: false,
     confirmExit: false,
@@ -211,6 +212,14 @@ function reduce(state: AppState, action: AppAction): AppState {
         case 'status':
         case 'zukan':
           return save === null ? state : { ...state, ...CLOSED, route: action.route }
+        case 'stages': {
+          // 遊べるエリア（コンテンツにある）だけ。解放の確かめは画面（地図の錠）と step（startStage）が行う
+          const areaId = action.areaId ?? state.stageAreaId
+          const ctx = readyCtx(state)
+          if (save === null || areaId === null || ctx === null) return state
+          if (!ctx.index.areaById.has(areaId)) return state
+          return { ...state, ...CLOSED, route: 'stages', stageAreaId: areaId }
+        }
         case 'play':
           // つづきから（run があるときだけ）
           if (save === null || save.run === null) return state
@@ -225,7 +234,12 @@ function reduce(state: AppState, action: AppAction): AppState {
       if (ctx === null || save === null) return state
       const first = action.bodies[0]
       if (first === undefined) return state
-      if (state.route !== 'play' && first.type !== 'startArea') return state
+      // ステージ一覧から：入る（startStage）か、このエリアの別のステージの run から出て入る（exit → startStage）
+      const fromStages =
+        state.route === 'stages' &&
+        (first.type === 'startStage' ||
+          (first.type === 'exit' && action.bodies[1]?.type === 'startStage'))
+      if (state.route !== 'play' && first.type !== 'startStage' && !fromStages) return state
       let next = save
       let seq = action.seq
       for (const body of action.bodies) {
@@ -244,18 +258,23 @@ function reduce(state: AppState, action: AppAction): AppState {
       for (const tip of visibleTipIds(save, ctx)) next = markTipSeen(next, tip)
       next = { ...next, updatedAt: action.now }
       const prevBattle = save.run?.battle ?? null
+      // ステージクリアの画面から［ステージ一覧へ］（exit）は、そのエリアのステージ一覧へ（M13 の D4）
       const route =
         next.run !== null
           ? 'play'
           : prevBattle?.phase === 'won' && prevBattle.isBoss
             ? 'afterClear'
-            : 'map'
+            : prevBattle?.phase === 'won'
+              ? 'stages'
+              : 'map'
+      const stageAreaId = route === 'stages' ? (save.run?.areaId ?? null) : state.stageAreaId
       const key = playKey(next)
       const cues = buildTimeline(save, next, ctx)
       return {
         ...replacePlayer(state, next),
         ...CLOSED,
         route,
+        stageAreaId,
         playedKey: cues.length === 0 ? key : state.playedKey,
         transition: { key, from: save },
       }

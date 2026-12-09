@@ -4,6 +4,7 @@ import type { BattleState, RunState, Save } from '../../src/data/saveSchema.ts'
 import type { GameContext } from '../../src/game/context.ts'
 import { type ActionBody, step } from '../../src/game/run.ts'
 import { newSave } from '../../src/game/save.ts'
+import { isLastStage, isStageClearScene, stageZakoDone } from '../../src/game/stages.ts'
 import type { GenreId } from '../../src/game/types.ts'
 
 /** seq を除いた行動 */
@@ -29,10 +30,20 @@ export function act(save: Save, action: Act, ctx: GameContext): Save {
 }
 
 /**
- * エリアに入り、フィールドから1体目の戦闘まで進める（M7 の D5。エリアに入るとフィールドから始まる）
+ * ステージに入り、フィールドから1体目の戦闘まで進める（M7 の D5。ステージに入るとフィールドから始まる）
  */
-export function enter(save: Save, ctx: GameContext, seed = 1, areaId = 'forest'): Save {
-  return act(act(save, { type: 'startArea', areaId, seed }, ctx), { type: 'advance' }, ctx)
+export function enter(
+  save: Save,
+  ctx: GameContext,
+  seed = 1,
+  areaId = 'forest',
+  stageIndex = 0,
+): Save {
+  return act(
+    act(save, { type: 'startStage', areaId, stageIndex, seed }, ctx),
+    { type: 'advance' },
+    ctx,
+  )
 }
 
 /** 行動する（無効でも例外にしない） */
@@ -103,15 +114,44 @@ export function veteran(exp = 0): Save {
   }
 }
 
-/** ザコ4体をいつも正解で倒し、ボス戦の直前（ボスの手前のフィールド）まで進める */
+/**
+ * ステージ1からザコをいつも正解で倒して［次の ステージへ］で進み、ボス戦の直前（最後のステージの、
+ * ボスの手前のフィールド）まで進める
+ */
 export function toBossGate(save: Save, ctx: GameContext, seed = 1): Save {
   let current = enter(save, ctx, seed)
-  for (;;) {
+  for (let i = 0; i < 1000; i++) {
     current = fightUntilEnd(current, ctx, true)
-    current = act(current, { type: 'next' }, ctx)
     const run = runOf(current)
     const area = ctx.index.areaById.get(run.areaId)
-    if (area !== undefined && run.defeatedCount >= area.stageCount) return current
+    if (area === undefined) throw new Error('エリアがありません')
+    if (isStageClearScene(current, area)) {
+      current = act(act(current, { type: 'nextStage' }, ctx), { type: 'advance' }, ctx)
+      continue
+    }
+    current = act(current, { type: 'next' }, ctx)
+    const after = runOf(current)
+    if (
+      isLastStage(area, after.stageIndex) &&
+      stageZakoDone(area, after.stageIndex, after.defeatedCount)
+    ) {
+      return current
+    }
     current = act(current, { type: 'advance' }, ctx)
   }
+  throw new Error('ボスの手前に着きません')
+}
+
+/** 今のステージのザコをいつも正解で倒し、ステージクリアの場面（battle が won）まで進める */
+export function toStageClear(save: Save, ctx: GameContext): Save {
+  let current = save
+  for (let i = 0; i < 100; i++) {
+    current = fightUntilEnd(current, ctx, true)
+    const run = runOf(current)
+    const area = ctx.index.areaById.get(run.areaId)
+    if (area === undefined) throw new Error('エリアがありません')
+    if (isStageClearScene(current, area)) return current
+    current = act(act(current, { type: 'next' }, ctx), { type: 'advance' }, ctx)
+  }
+  throw new Error('ステージクリアに着きません')
 }

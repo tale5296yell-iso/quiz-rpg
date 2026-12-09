@@ -3,6 +3,7 @@
 // 勝利・敗北の画面は、演出の再生が終わってから出す（「たおした！」を戦闘画面で見せる）。
 
 import { spellsLearnedOnWin } from '../../game/save.ts'
+import { isStageClearScene } from '../../game/stages.ts'
 import { INPUT_GUARD_MS, LONG_INPUT_GUARD_MS, WIN_INPUT_GUARD_MS } from '../effects/playback.ts'
 import { type AppState, currentSave } from './appState.ts'
 
@@ -11,10 +12,12 @@ export type Screen =
   | 'select'
   | 'create'
   | 'map'
+  | 'stages'
   | 'afterClear'
   | 'status'
   | 'zukan'
   | 'interlude'
+  | 'stageClear'
   | 'battle'
   | 'victory'
   | 'defeat'
@@ -33,6 +36,8 @@ export function screenOf(state: AppState, playing: boolean): Screen {
     case 'status':
     case 'zukan':
       return state.route
+    case 'stages':
+      return state.stageAreaId === null ? 'map' : 'stages'
     case 'play': {
       const run = save.run
       if (run === null) return 'map'
@@ -41,6 +46,9 @@ export function screenOf(state: AppState, playing: boolean): Screen {
       if (battle.phase === 'won') {
         // ザコに勝って呪文を覚えていなければ、戦闘画面のメッセージ欄に結果をまとめて出す（D31・10.10）
         if (playing) return 'battle'
+        // ボスのいないステージの最後のザコ：ステージクリアの画面1枚にまとめる（M13 の D4）
+        const area = state.content.ctx.index.areaById.get(run.areaId)
+        if (area !== undefined && isStageClearScene(save, area)) return 'stageClear'
         return battle.isBoss || spellsLearnedOnWin(save).length > 0 ? 'victory' : 'battle'
       }
       if (battle.phase === 'lost') return playing ? 'battle' : 'defeat'
@@ -77,5 +85,7 @@ export function inputGuardMs(state: AppState, screen: Screen): number {
   if (save === null || battle === null || battle === undefined) return INPUT_GUARD_MS
   if (battle.phase !== 'won' || battle.isBoss) return INPUT_GUARD_MS
   if (screen === 'victory' && spellsLearnedOnWin(save).length > 0) return LONG_INPUT_GUARD_MS
+  // ステージクリア：とどめの連打で［次の ステージへ］に当たらないように
+  if (screen === 'stageClear') return WIN_INPUT_GUARD_MS
   return screen === 'battle' ? WIN_INPUT_GUARD_MS : INPUT_GUARD_MS
 }

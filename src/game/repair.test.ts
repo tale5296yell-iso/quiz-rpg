@@ -57,10 +57,18 @@ describe('repairSave：参照切れの run を捨てる（R1〜R6）', () => {
     )
   })
 
-  it('R2：zakoIds の長さが stageCount と違う', () => {
+  it('R1：ステージがない（ステージが減った）', () => {
+    const save = inBattle()
+    expectDropped({ ...save, run: { ...runOf(save), stageIndex: 5 } }, ctx)
+  })
+
+  it('R2：zakoIds の長さがステージの zakoCount と違う', () => {
     expectDropped(
       inBattle(),
-      withForest((a) => ({ ...a, stageCount: a.stageCount + 1 })),
+      withForest((a) => ({
+        ...a,
+        stages: a.stages.map((s, i) => (i === 0 ? { ...s, zakoCount: s.zakoCount + 1 } : s)),
+      })),
     )
   })
 
@@ -76,7 +84,7 @@ describe('repairSave：参照切れの run を捨てる（R1〜R6）', () => {
     expectDropped(inBattle(), withoutMonster(forest().bossId))
   })
 
-  it('R5：defeatedCount が stageCount より大きい', () => {
+  it('R5：defeatedCount がステージの zakoCount より大きい', () => {
     const save = inBattle()
     const run = runOf(save)
     expectDropped({ ...save, run: { ...run, defeatedCount: run.zakoIds.length + 1 } }, ctx)
@@ -98,6 +106,31 @@ describe('repairSave：参照切れの run を捨てる（R1〜R6）', () => {
     const gate = toBossGate(veteran(30), ctx)
     expect(runOf(gate).battle).toBeNull()
     expectDropped(gate, withoutMonster(forest().bossId))
+  })
+})
+
+describe('repairSave：ステージが減ったとき（M13 の D2）', () => {
+  it('たどり着いたステージと、ステージの記録を範囲の中に切り詰める（run がなくても）', () => {
+    const base = veteran()
+    const record = { clears: 1, bestCombo: 2, fewestQuestions: 5, noDamageClear: false }
+    const save: Save = {
+      ...base,
+      progress: { ...base.progress, reachedStage: { forest: 7, sea: 3 } },
+      records: {
+        forest: { clears: 0, stages: { '0': record, '1': record, '6': record }, boss: null },
+      },
+    }
+    const result = repairSave(save, ctx)
+    expect(result.repairs).toEqual(['stagesClamped'])
+    // fixtures の森は3ステージ（最後は 2）。ほかのエリア（コンテンツにない）はそのまま
+    expect(result.save.progress.reachedStage).toEqual({ forest: 2, sea: 3 })
+    expect(Object.keys(result.save.records.forest?.stages ?? {})).toEqual(['0', '1'])
+  })
+
+  it('範囲の中なら、同じ参照を返す', () => {
+    const base = veteran()
+    const save: Save = { ...base, progress: { ...base.progress, reachedStage: { forest: 1 } } }
+    expect(repairSave(save, ctx).save).toBe(save)
   })
 })
 

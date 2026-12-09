@@ -8,6 +8,7 @@ import { toPlainText } from '../data/furigana.ts'
 import { ART_URLS } from '../data/load.ts'
 import type { Area, Backdrop, Monster } from '../data/schema.ts'
 import type { GameContext } from '../game/context.ts'
+import { areaMonsterIds } from '../game/stages.ts'
 import { MonsterArt } from '../ui/components/MonsterArt.tsx'
 import { backdropUrl } from '../ui/view/artView.ts'
 
@@ -15,8 +16,7 @@ type Props = { readonly ctx: GameContext }
 
 /** モンスターが出るエリアと、ボスかどうか */
 function placeOf(monster: Monster, areas: readonly Area[]): { area: Area | null; boss: boolean } {
-  const area =
-    areas.find((a) => a.bossId === monster.id || a.monsterIds.includes(monster.id)) ?? null
+  const area = areas.find((a) => areaMonsterIds(a).includes(monster.id)) ?? null
   return { area, boss: area?.bossId === monster.id }
 }
 

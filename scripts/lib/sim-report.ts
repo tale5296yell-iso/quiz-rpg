@@ -36,6 +36,10 @@ export type SimOptions = {
 export type ScenarioStats = {
   readonly runs: number
   readonly firstTryClear: number
+  /** ボスへの初挑戦で勝った割合（M13 の D6） */
+  readonly bossFirstTryWin: number
+  /** ステージ1を はじめての挑戦で（負けずに）クリアした割合 */
+  readonly stage1FirstTry: number
   readonly cleared: number
   readonly bossLossMean: number
   /** ボスへの敗北数の分布（0, 1, 2, 3, 4回以上）の割合 */
@@ -49,7 +53,8 @@ export type ScenarioStats = {
   readonly noDamageClear: number
   readonly questionsMean: number
   readonly questionsP90: number
-  readonly firstBossLv3Plus: number
+  /** ボスに着いたときの Lv の平均 */
+  readonly firstBossLevelMean: number
   readonly clearLevelMean: number
   /** レベル → ボス戦の勝ち数と戦った数 */
   readonly bossWinByLevel: ReadonlyMap<number, { readonly won: number; readonly total: number }>
@@ -106,6 +111,8 @@ export function aggregate(results: readonly SimResult[]): ScenarioStats {
   return {
     runs: results.length,
     firstTryClear: rate(results.map((r) => r.firstTryClear)),
+    bossFirstTryWin: rate(results.map((r) => r.bossFirstTryWin)),
+    stage1FirstTry: rate(results.map((r) => (r.zakoLossesByStage[0] ?? 0) === 0)),
     cleared: rate(results.map((r) => r.cleared)),
     bossLossMean: mean(results.map((r) => r.bossLosses)),
     bossLossDist: [
@@ -120,12 +127,15 @@ export function aggregate(results: readonly SimResult[]): ScenarioStats {
     zakoLoss1Plus: rate(results.map((r) => zakoLossesOf(r) >= 1)),
     noDamageClear: rate(
       results.map(
-        (r) => r.cleared && Object.values(r.finalSave.records).some((rec) => rec.noDamageClear),
+        (r) =>
+          r.cleared && Object.values(r.finalSave.records).some((rec) => rec.boss?.noDamageClear),
       ),
     ),
     questionsMean: mean(results.map((r) => r.questions)),
     questionsP90: percentile90(results.map((r) => r.questions)),
-    firstBossLv3Plus: rate(results.map((r) => (r.firstBossLevel ?? 0) >= 3)),
+    firstBossLevelMean: mean(
+      results.flatMap((r) => (r.firstBossLevel === null ? [] : [r.firstBossLevel])),
+    ),
     clearLevelMean: mean(results.flatMap((r) => (r.clearLevel === null ? [] : [r.clearLevel]))),
     bossWinByLevel,
     spellsMean: {
@@ -227,13 +237,15 @@ function row(s: Scenario, st: ScenarioStats): string {
   return [
     scenarioLabel(s).padEnd(16),
     pct(st.firstTryClear).padStart(6),
+    pct(st.bossFirstTryWin).padStart(6),
+    pct(st.stage1FirstTry).padStart(6),
     num(st.bossLossMean).padStart(5),
     dist.padStart(14),
     pct(st.bossLoss3Plus).padStart(6),
     `${num(st.zakoLossMean)}/${pct(st.zakoLoss1Plus)}`.padStart(11),
     pct(st.noDamageClear).padStart(6),
     `${num(st.questionsMean)}/${st.questionsP90}`.padStart(10),
-    pct(st.firstBossLv3Plus).padStart(6),
+    num(st.firstBossLevelMean).padStart(6),
     num(st.clearLevelMean).padStart(5),
     `${num(st.spellsMean.iyashi)}/${num(st.spellsMean.miyaburu)}/${num(st.spellsMean.futatsukeshi)}`.padStart(
       14,
@@ -253,13 +265,15 @@ function row(s: Scenario, st: ScenarioStats): string {
 const HEADER = [
   '想定・難易度・呪文'.padEnd(16),
   '初見ｸﾘｱ',
+  'ﾎﾞｽ初勝',
+  'S1初見',
   'ﾎﾞｽ負',
   '負0/1/2/3/4+(%)',
   '3回以上',
   'ｻﾞｺ負 平均/1回+',
   'ﾉｰﾀﾞﾒ',
   '問題数 平均/90%',
-  '初ﾎﾞｽLv3+',
+  'ﾎﾞｽ着Lv',
   'ｸﾘｱLv',
   'いやし/みやぶる/ふたつけし',
   'ﾁｭｰﾄﾘｱﾙ 弱点/負',
@@ -272,13 +286,22 @@ const HEADER = [
 ].join(' | ')
 
 function metricOf(st: ScenarioStats, metric: Target['metric']): number {
-  if (metric === 'firstTryClear') return st.firstTryClear
-  if (metric === 'bossLoss3Plus') return st.bossLoss3Plus
-  return st.questionsMean
+  switch (metric) {
+    case 'bossFirstTryWin':
+      return st.bossFirstTryWin
+    case 'bossLoss3Plus':
+      return st.bossLoss3Plus
+    case 'stage1FirstTry':
+      return st.stage1FirstTry
+    case 'zakoLossMean':
+      return st.zakoLossMean
+    case 'questionsMean':
+      return st.questionsMean
+  }
 }
 
 function formatMetric(value: number, metric: Target['metric']): string {
-  return metric === 'questionsMean' ? num(value) : pct(value)
+  return metric === 'questionsMean' || metric === 'zakoLossMean' ? num(value) : pct(value)
 }
 
 function rangeText(t: Target): string {

@@ -17,6 +17,7 @@ import { StorageNotice } from '../../components/StorageNotice.tsx'
 import { Window } from '../../components/Window.tsx'
 import { backdropUrl } from '../../view/artView.ts'
 import {
+  areaSheet,
   MAP_INSETS,
   mapSpots,
   nextGoal,
@@ -54,6 +55,7 @@ export function MapScreen(props: MapScreenProps) {
   const hp = save.run?.hp ?? status.maxHp
   const mp = save.run?.mp ?? status.maxMp
   const open = spots.find((s) => s.id === selected) ?? null
+  const openSheet = open === null ? null : areaSheet(open)
   const lastCleared = save.progress.clearedAreaIds.at(-1)
   const clearedArea = lastCleared === undefined ? undefined : ctx.index.areaById.get(lastCleared)
 
@@ -83,7 +85,12 @@ export function MapScreen(props: MapScreenProps) {
             ? { animationDelay: `${i * 60}ms` }
             : { left: `${spot.pos[0] * 100}%`, top: `${spot.pos[1] * 100}%` }
         }
-        onClick={guard(() => setSelected(spot.id))}
+        onClick={guard(() =>
+          // 遊べる入り口は窓を出さずにステージ一覧へ（M13 の D4）。錠・準備中は一言の窓
+          areaSheet(spot) === null
+            ? dispatch({ type: 'navigate', route: 'stages', areaId: spot.id, now: Date.now() })
+            : setSelected(spot.id),
+        )}
       >
         {spot.marks.locked ? <span className="spot-fog" aria-hidden="true" /> : null}
         <span className="spot-pin" aria-hidden="true">
@@ -181,8 +188,13 @@ export function MapScreen(props: MapScreenProps) {
         ) : null}
       </div>
 
-      {open !== null ? (
-        <AreaSheetWindow {...props} spot={open} onClose={guard(() => setSelected(null))} />
+      {open !== null && openSheet !== null ? (
+        <AreaSheetWindow
+          mode={mode}
+          spot={open}
+          sheet={openSheet}
+          onClose={guard(() => setSelected(null))}
+        />
       ) : justCleared && clearedArea !== undefined ? (
         // クリアした直後（D6）：地図の上に1回だけ。［閉じる］で地図（route を map に）
         <div className="sheetm-wrap">

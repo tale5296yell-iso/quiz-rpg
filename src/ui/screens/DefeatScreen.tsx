@@ -62,7 +62,7 @@ export function DefeatScreen({ save, ctx, dispatch, guard }: PlayProps) {
           </div>
           <CmdButton
             wide
-            onClick={guard(() => sendGame(dispatch, save, [{ type: 'restartArea' }]))}
+            onClick={guard(() => sendGame(dispatch, save, [{ type: 'restartStage' }]))}
           >
             <Ruby text={say(DEFEAT.walk)} mode={mode} />
           </CmdButton>
@@ -71,7 +71,7 @@ export function DefeatScreen({ save, ctx, dispatch, guard }: PlayProps) {
         <CmdButton
           variant="primary"
           wide
-          onClick={guard(() => sendGame(dispatch, save, [{ type: 'restartArea' }]))}
+          onClick={guard(() => sendGame(dispatch, save, [{ type: 'restartStage' }]))}
         >
           <Ruby text={say(DEFEAT.restart)} mode={mode} />
         </CmdButton>

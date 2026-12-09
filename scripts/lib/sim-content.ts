@@ -3,6 +3,7 @@
 
 import type { Content, Question } from '../../src/data/schema.ts'
 import type { Balance } from '../../src/game/balance.ts'
+import { areaMonsterIds } from '../../src/game/stages.ts'
 import {
   GENERATED_GENRE_IDS,
   type GenreId,
@@ -18,7 +19,7 @@ const GENERATED: readonly GenreId[] = GENERATED_GENRE_IDS
 export function firstAreaWeaknessGenres(content: Content): GenreId[] {
   const first = [...content.areas].sort((a, b) => a.order - b.order)[0]
   if (first === undefined) return []
-  const ids = new Set([...first.monsterIds, first.bossId])
+  const ids = new Set(areaMonsterIds(first))
   const weaknesses = new Set(content.monsters.filter((m) => ids.has(m.id)).map((m) => m.weakness))
   return HANDMADE_GENRE_IDS.filter((g) => weaknesses.has(g))
 }

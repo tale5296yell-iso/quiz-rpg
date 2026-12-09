@@ -67,7 +67,7 @@ export default function DebugPanel({ state, dispatch }: DebugPanelProps) {
               disabled={area === undefined}
               onClick={() => {
                 if (area !== undefined)
-                  dispatch({ type: 'debug', apply: (s) => skipToBoss(s, area.stageCount) })
+                  dispatch({ type: 'debug', apply: (s) => skipToBoss(s, area) })
               }}
             >
               ボスの まえへ

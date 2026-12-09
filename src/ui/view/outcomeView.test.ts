@@ -14,12 +14,16 @@ const ctx = fixtureContext('full')
 function bossBattle(exp: number): Save {
   const base: Save = {
     ...fresh(),
-    progress: { ...fresh().progress, exp },
+    progress: { ...fresh().progress, exp, reachedStage: { forest: 2 } },
     tutorial: { firstBattleDone: true, seenTips: [] },
   }
-  const entered = enter(base, ctx, 5)
+  // 最後のステージの、ザコを倒しきった後（M13。ボスは最後のステージの奥）
+  const area = ctx.index.areaById.get('forest')
+  const last = area?.stages.at(-1)
+  if (area === undefined || last === undefined) throw new Error('森がありません')
+  const entered = enter(base, ctx, 5, 'forest', area.stages.length - 1)
   const run = runOf(entered)
-  const atBoss: Save = { ...entered, run: { ...run, defeatedCount: 4, battle: null } }
+  const atBoss: Save = { ...entered, run: { ...run, defeatedCount: last.zakoCount, battle: null } }
   return act(atBoss, { type: 'advance' }, ctx)
 }
 
@@ -45,7 +49,7 @@ describe('outcomeView', () => {
     const won = fightUntilEnd(entered, ctx, true)
     const v = outcomeView(won, ctx)
     expect(v?.result).toBe('won')
-    expect(v?.progress).toEqual({ defeated: 1, stages: 4 })
+    expect(v?.progress).toEqual({ defeated: 1, stages: 2 })
     const monster = v?.monster
     const known = monster !== undefined && won.bestiary[monster.id]?.status === 'weaknessKnown'
     expect(v?.weakness).toBe(known ? monster?.weakness : null)

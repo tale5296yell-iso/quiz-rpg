@@ -74,14 +74,14 @@ describe('canAutoNext（?autonext の試し）', () => {
   }
 
   it('正解の結果表示で、吹き出しがなく、再生が終わっていれば進める', () => {
-    const answered = answerRight(choose(enter(seen), ctx, 'ikimono'), ctx)
+    const answered = answerRight(choose(enter(seen), ctx), ctx)
     if (battleOf(answered).enemyHp === 0) return
     expect(canAutoNext(view(answered), false)).toBe(true)
     expect(canAutoNext(view(answered), true)).toBe(false)
   })
 
   it('不正解・ジャンル選択では進めない', () => {
-    const wrong = answerWrong(choose(enter(seen), ctx, 'ikimono'), ctx)
+    const wrong = answerWrong(choose(enter(seen), ctx), ctx)
     expect(canAutoNext(view(wrong), false)).toBe(false)
     expect(canAutoNext(view(act(wrong, { type: 'next' }, ctx)), false)).toBe(false)
   })

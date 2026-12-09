@@ -5,6 +5,7 @@ import type { Save } from '../data/saveSchema.ts'
 import type { GameContext } from './context.ts'
 import { playerLevel } from './progression.ts'
 import { canCast, healAmount } from './spells.ts'
+import { isLastStage, stageZakoDone } from './stages.ts'
 import { FIELD_STOP_REASONS, type FieldStopReason, type SpellId } from './types.ts'
 
 /**
@@ -12,7 +13,7 @@ import { FIELD_STOP_REASONS, type FieldStopReason, type SpellId } from './types.
  * save はフィールドに入った後（run.battle が null）。learned は直前の決着で覚えた呪文。
  * - hurt：HP ≦ 最大HP − いやしの回復量 で、いやし を唱えられる（MP がなければ止めない）
  * - learned：呪文を覚えた
- * - boss：次がボス
+ * - boss：次がボス（最後のステージのザコをすべて倒した）
  */
 export function fieldStopReasons(
   save: Save,
@@ -26,7 +27,10 @@ export function fieldStopReasons(
   const has: Record<FieldStopReason, boolean> = {
     hurt: run.hp <= maxHp - healAmount(maxHp, ctx.balance) && canCast(save, 'iyashi', ctx),
     learned: learned.length > 0,
-    boss: area !== undefined && run.defeatedCount >= area.stageCount,
+    boss:
+      area !== undefined &&
+      isLastStage(area, run.stageIndex) &&
+      stageZakoDone(area, run.stageIndex, run.defeatedCount),
   }
   return FIELD_STOP_REASONS.filter((reason) => has[reason])
 }

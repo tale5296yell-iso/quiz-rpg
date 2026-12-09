@@ -41,9 +41,11 @@ describe('debugOps', () => {
     expect(addExp(save, 10).progress.exp).toBe(10)
   })
 
-  it('ボスの前（戦闘の間で、ザコを全部倒した状態）へ。advance でボス戦になる', () => {
-    const skipped = skipToBoss(save, 4)
-    expect(runOf(skipped)).toMatchObject({ defeatedCount: 4, battle: null })
+  it('ボスの前（最後のステージで、ザコを全部倒したフィールド）へ。advance でボス戦になる', () => {
+    const area = ctx.index.areaById.get('forest')
+    if (area === undefined) throw new Error('森がありません')
+    const skipped = skipToBoss(save, area)
+    expect(runOf(skipped)).toMatchObject({ stageIndex: 2, defeatedCount: 1, battle: null })
     const boss = act(skipped, { type: 'advance' }, ctx)
     expect(runOf(boss).battle?.isBoss).toBe(true)
   })

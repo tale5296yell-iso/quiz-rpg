@@ -24,6 +24,11 @@ export const SpellIdSchema = z.enum(SPELL_IDS)
 
 const PreparedKindSchema = z.enum(PREPARED_KINDS)
 
+/** 記録の項目（4.15） */
+export const RECORD_FIELDS = ['bestCombo', 'fewestQuestions', 'noDamageClear'] as const
+export type RecordField = (typeof RECORD_FIELDS)[number]
+const RecordFieldSchema = z.enum(RECORD_FIELDS)
+
 /** 直前の行動で起きたこと。画面はこれを順に再生する（design.md 8.8） */
 export const GameEventSchema = z.discriminatedUnion('type', [
   z.strictObject({
@@ -110,9 +115,19 @@ export const GameEventSchema = z.discriminatedUnion('type', [
   z.strictObject({
     type: z.literal('areaCleared'),
     areaId: nonEmpty,
+    /** 今回はじめてエリアをクリアした（clearedAreaIds に新しく入った） */
     firstClear: z.boolean(),
-    /** 更新した記録の項目（「しんきろく！」の表示に使う） */
-    newRecords: z.array(z.enum(['bestCombo', 'fewestQuestions', 'noDamageClear'])),
+    /** 更新した記録の項目（ボスのステージの記録。「しんきろく！」の表示に使う） */
+    newRecords: z.array(RecordFieldSchema),
+  }),
+  /** ボスのいないステージをクリアした（M13 の D3） */
+  z.strictObject({
+    type: z.literal('stageCleared'),
+    areaId: nonEmpty,
+    stageIndex: count,
+    /** このステージをはじめてクリアした */
+    firstClear: z.boolean(),
+    newRecords: z.array(RecordFieldSchema),
   }),
 ])
 export type GameEvent = z.infer<typeof GameEventSchema>
@@ -161,19 +176,21 @@ export type BattleState = z.infer<typeof BattleStateSchema>
 
 export const RunStateSchema = z.strictObject({
   areaId: nonEmpty,
-  /** この挑戦で戦うザコの並び（長さ stageCount） */
+  /** 今いるステージ（0 始まり。M13 の D2） */
+  stageIndex: count,
+  /** このステージで戦うザコの並び（長さ zakoCount） */
   zakoIds: z.array(nonEmpty),
-  /** 倒したザコの数。stageCount と等しければ次はボス */
+  /** このステージで倒したザコの数。zakoCount と等しければ、ステージクリアか（最後のステージなら）次はボス */
   defeatedCount: count,
   hp: count,
   mp: count,
   /** 連続正解の数（記録と ほめる表示だけに使う。ダメージには効かない） */
   combo: count,
-  /** ひっさつ のゲージ（エリアの中で持ち越す。ボスに負けても残る。M7 の D2） */
+  /** ひっさつ のゲージ（ステージの中で持ち越す。ステージの頭で 0。ボスに負けても残る。M7 の D2・M13 の D3） */
   gauge: count,
-  /** エリア内で直近に出した問題（重複回避） */
+  /** 直近に出した問題（重複回避。［つぎの ステージへ］では引き継ぐ） */
   recentQuestionIds: z.array(nonEmpty),
-  /** 記録用（入口からの1回の挑戦ごと） */
+  /** 記録用（ステージの頭からの1回の挑戦ごと） */
   questionsAnswered: count,
   damageTaken: count,
   bestComboInRun: count,
@@ -183,11 +200,23 @@ export const RunStateSchema = z.strictObject({
 })
 export type RunState = z.infer<typeof RunStateSchema>
 
-export const AreaRecordSchema = z.strictObject({
+/** ステージの記録（4.15。M13 の D2） */
+export const StageRecordSchema = z.strictObject({
   clears: count,
   bestCombo: count,
   fewestQuestions: count.nullable(),
   noDamageClear: z.boolean(),
+})
+export type StageRecord = z.infer<typeof StageRecordSchema>
+
+/** エリアの記録（M13 の D2）。ボスのステージの記録は、位置によらない boss の枠に置く */
+export const AreaRecordSchema = z.strictObject({
+  /** エリアのクリア回数（ボスを倒した回数） */
+  clears: count,
+  /** ボスのいないステージの記録。キーはステージの番号（"0"〜）。まだクリアしていなければキーなし */
+  stages: z.record(z.string(), StageRecordSchema),
+  /** 最後のステージ（ボスのステージ）の記録 */
+  boss: StageRecordSchema.nullable(),
 })
 export type AreaRecord = z.infer<typeof AreaRecordSchema>
 
@@ -206,7 +235,7 @@ export const QuestionStatSchema = z
 export const SaveSchema = z.strictObject({
   /** crypto.randomUUID()（作るのは画面の側。ロジックは引数で受け取る） */
   id: nonEmpty,
-  schemaVersion: z.literal(2),
+  schemaVersion: z.literal(3),
   updatedAt: count,
   profile: z.strictObject({
     name: nonEmpty,
@@ -221,6 +250,11 @@ export const SaveSchema = z.strictObject({
     clearedAreaIds: z.array(nonEmpty),
     /** キーはエリアID */
     lossStreaks: z.record(z.string(), LossStreakSchema),
+    /**
+     * キーはエリアID。たどり着いた一番奥のステージの番号（0 始まり）。ない＝ステージ1だけ。
+     * クリア済みのエリアは、これを見ずに全ステージを選べる（M13 の D2）
+     */
+    reachedStage: z.record(z.string(), count),
   }),
   run: RunStateSchema.nullable(),
   bestiary: z.record(

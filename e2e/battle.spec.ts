@@ -23,7 +23,7 @@ for (const viewport of VIEWPORTS) {
     await page.setViewportSize(viewport)
     await page.goto('/?content=fixtures&seed=1&debug')
 
-    // タイトル → 新しいプレイヤー → 地図（fixtures は絵がないので並べた形）→ 森の窓 →［行く！］→ 歩く・出会う
+    // タイトル → 新しいプレイヤー → 地図（fixtures は絵がないので並べた形）→ 森のステージ一覧 →［行く！］→ 歩く・出会う
     await settle(page)
     await page.locator('main button').first().click()
     await page.locator('input').first().fill('テスト')
@@ -31,8 +31,9 @@ for (const viewport of VIEWPORTS) {
     await page.locator('main button').filter({ hasText: 'これで' }).click()
     await settle(page)
     await page.locator('.map-list button').first().click()
+    await expect(page.locator('.stage-screen')).toBeVisible()
     await settle(page)
-    await page.locator('.sheetm .cbtn-primary').click()
+    await page.locator('.stage-btns .cbtn-primary').click()
 
     await expect(page.locator('.battle')).toBeVisible()
     await idle(page)

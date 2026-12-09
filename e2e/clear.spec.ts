@@ -1,6 +1,6 @@
-// 森のクリアの通し（M12 の D2・C1）：本番のビルド（vite preview）で、新しいプレイヤー → 地図 → 森 →
-// チュートリアル戦 → ザコ → ボスにわざと外して負ける →［もう一度 ボスへ］→ 歩いて出会う → 正解してクリア →
-// 地図に旗・森の窓に記録が1回、を通す。開発用の機能（?content=fixtures・?seed・?debug）は本番に入らないので使わない。
+// 森のクリアの通し（M12 の D2・C1、M13 でステージ制に）：本番のビルド（vite preview）で、新しいプレイヤー →
+// 地図 → 森のステージ一覧 → チュートリアル戦 → ザコ → ステージクリア →［次の ステージへ］…→ 最後のステージの
+// ボスにわざと外して負ける →［もう一度 ボスへ］→ 正解してクリア → 地図に旗・ステージ一覧のボスに記録、を通す。開発用の機能（?content=fixtures・?seed・?debug）は本番に入らないので使わない。
 // 本物の問題・絵・チャンクの分け方で通ることを確かめる（design.md 4.10・4.11、11.1 の v0.1 の完了条件の1つ目）。
 //
 // 乱数は回ごとに変わる（?seed なし）。ジャンル・問題・負けるまでの問題数が毎回違っても通るよう、
@@ -14,6 +14,7 @@ import {
   clickChoice,
   clickWrongChoice,
   correctAnswer,
+  expectLayout,
   OVERLAY,
   PROD_DB_NAME,
   settle,
@@ -21,8 +22,8 @@ import {
 } from './helpers.ts'
 
 const SHOTS = 'test-results/clear'
-/** 1手ずつ進める回数の上限（ザコ・ボス・負け・再挑戦を合わせても、ふつうは 150 手ほど） */
-const MAX_STEPS = 600
+/** 1手ずつ進める回数の上限（5ステージのザコ・ボス・負け・再挑戦を合わせて、ふつうは 450 手ほど。M13 の D8） */
+const MAX_STEPS = 1800
 /** ボスに負けるまでに外す問題の上限 */
 const MAX_BOSS_WRONG = 60
 /** 演出を飛ばしきるまでの上限 */
@@ -92,13 +93,16 @@ test('森のクリア（本番のビルド） 375×667', async ({ page }) => {
   await settle(page)
   await shotOnce('02-map')
 
-  // 森の入り口（いまここ）→ エリアの窓 →［行く！］
+  // 森の入り口（いまここ）→ ステージ一覧（窓は出ない。M13）→［行く！］
   await page.locator('[data-spot="forest"]').click()
-  await expect(page.locator('.sheetm')).toBeVisible()
+  await expect(page.locator('.stage-screen')).toBeVisible()
+  await transitionDone(page)
   await settle(page)
-  await page.locator('.sheetm .cbtn-primary').click()
+  await shotOnce('02-stages')
+  await page.locator('.stage-btns .cbtn-primary').click()
 
   let lostOnce = false
+  let stageClears = 0
   let bossWrong = 0
   let bossHits = 0
   let specialTries = 0
@@ -122,15 +126,26 @@ test('森のクリア（本番のビルド） 375×667', async ({ page }) => {
       ).toBeVisible()
       const retry = page.locator('.over-lose .cbtn').filter({ hasText: 'ボスへ' })
       await expect(retry).toBeVisible()
-      await expect(page.locator('.over-lose .cbtn').filter({ hasText: '鍛える' })).toBeVisible()
+      await expect(page.locator('.over-lose .cbtn').filter({ hasText: 'ステージの' })).toBeVisible()
       await retry.click()
       lostOnce = true
       await settle(page)
       continue
     }
 
+    // ステージクリアの画面 →［次の ステージへ］（M13）
+    if (await page.locator('.stc').isVisible()) {
+      await page.waitForTimeout(LONG_GUARD_MS)
+      await shotOnce('05-stage-clear')
+      if (stageClears === 0) await expectLayout(page, 'ステージクリア')
+      await page.locator('.stc-btns .cbtn-primary').click()
+      stageClears++
+      await settle(page)
+      continue
+    }
+
     // クリアの画面 →［次へ］で地図へ
-    if (await page.locator('.clr').isVisible()) {
+    if (await page.locator('.clr:not(.stc)').isVisible()) {
       await page.waitForTimeout(CLEAR_ROWS_MS)
       await shotOnce('07-clear')
       await page.locator('.over-screen .cbtn-primary').last().click()
@@ -216,9 +231,10 @@ test('森のクリア（本番のビルド） 375×667', async ({ page }) => {
 
   expect(cleared, `森をクリアして地図に戻る（${MAX_STEPS} 手以内）`).toBe(true)
   expect(lostOnce, 'ボスに一度負けた').toBe(true)
+  expect(stageClears, 'ボスの前のステージを順にクリアした').toBe(4)
 
   // クリアの後の地図：まず「クリア！」の窓が開く（次の エリアは 準備中・つぎの目標）→［閉じる］→
-  // 森に旗、森の窓の記録が1回
+  // 森に旗。森のステージ一覧では、ボスのカードが選ばれていて、クリアの印と記録（何問でクリア）が出る
   await transitionDone(page)
   await settle(page)
   await page.waitForTimeout(LONG_GUARD_MS)
@@ -230,8 +246,12 @@ test('森のクリア（本番のビルド） 375×667', async ({ page }) => {
   await settle(page)
   await expect(page.locator('[data-spot="forest"].spot-flag')).toBeVisible()
   await page.locator('[data-spot="forest"]').click()
-  await expect(page.locator('.sheetm')).toBeVisible()
-  await expect(page.locator('.sheetm .recs b').first()).toHaveText('1')
+  await expect(page.locator('.stage-screen')).toBeVisible()
+  await expect(
+    page.locator('.stage-card-boss.stage-card-cleared.stage-card-selected'),
+  ).toBeVisible()
+  await expect(page.locator('.stage-card-boss .stage-card-rec').first()).toContainText(/\d/)
+  await shotOnce('09-stages-after')
 
   expect(errors, 'ページの例外').toEqual([])
   // 記録（合否にしない）：通しの時間と答えた問題の数（演出はタップで飛ばしている）

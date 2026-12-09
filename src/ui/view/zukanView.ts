@@ -3,6 +3,7 @@
 
 import type { Save } from '../../data/saveSchema.ts'
 import type { Area, Monster } from '../../data/schema.ts'
+import { areaMonsterIds } from '../../game/stages.ts'
 import type { GenreId } from '../../game/types.ts'
 
 export type ZukanState = 'unseen' | 'met' | 'weaknessKnown'
@@ -50,7 +51,7 @@ export function zukanAreas(
   return [...areas]
     .sort((a, b) => a.order - b.order)
     .map((area) => {
-      const ids = [...new Set([...area.monsterIds, area.bossId])]
+      const ids = areaMonsterIds(area)
       const entries = ids.flatMap((id) => {
         const monster = monsterById.get(id)
         return monster === undefined ? [] : [zukanEntry(monster, id === area.bossId, save)]

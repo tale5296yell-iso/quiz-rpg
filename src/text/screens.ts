@@ -63,13 +63,17 @@ export const MAP = {
   theme: t('bubble', '<genre>に {弱|よわ}い モンスターが {多|おお}い みたい'),
   recordClears: t('label', 'クリア'),
   recordCombo: t('label', '{最大|さいだい} コンボ'),
-  recordFewest: t('label', 'クリアまでの {問題|もんだい}'),
+  /** 何問でクリアしたか（いちばん少ない数。ユーザーの指摘で「クリアまでの問題」から改めた） */
+  recordFewest: t('label', '{何|なん}{問|もん}で クリア'),
   recordZukan: t('label', '{図鑑|ずかん}'),
   /** つぎの目標（D5） */
   goalZukan: t('label', '{次|つぎ}の {目標|もくひょう}：{図鑑|ずかん} あと <n>{匹|ひき}'),
   goalWeakness: t('label', '{次|つぎ}の {目標|もくひょう}：{弱点|じゃくてん} あと <n>{匹|ひき}'),
   goalSpell: t('label', '{次|つぎ}の {目標|もくひょう}：Lv<level>で {呪文|じゅもん}'),
   goalRecord: t('label', '{次|つぎ}の {目標|もくひょう}：コンボ <n>{超|ご}え'),
+  /** まだ記録のないステージ（M13 の D4） */
+  goalStage: t('label', '{次|つぎ}の {目標|もくひょう}：ステージ <n> クリア'),
+  goalBoss: t('label', '{次|つぎ}の {目標|もくひょう}：ボスを {倒|たお}す'),
   soonBody: t(
     'note',
     '{続|つづ}きは {準備中|じゅんびちゅう}！ {新|あたら}しい エリアを {作|つく}って いるよ',
@@ -85,6 +89,37 @@ export const MAP = {
   clearedTitle: t('bubble', '<area> クリア！'),
   clearedBody: t('note', '{次|つぎ}の エリアは {準備中|じゅんびちゅう}だよ。{待|ま}っててね'),
   changePlayer: t('wide', 'プレイヤーを {変|か}える'),
+} as const
+
+/** ステージ一覧とステージクリアの画面（M13 の D4） */
+export const STAGE = {
+  /** ステージの札・見出し */
+  name: t('label', 'ステージ <n>'),
+  bossStage: t('label', 'ボスの ステージ'),
+  /** カードの下の行：まだクリアしていない・まだ行けない */
+  notCleared: t('label', 'まだ クリア して いないよ'),
+  locked: t('label', '{前|まえ}の ステージを クリアしてね'),
+  /** カードの下の行：記録（何問でクリアしたか・最大コンボ） */
+  rowFewest: t('label', '<n>{問|もん}で クリア'),
+  rowCombo: t('label', 'コンボ <n>'),
+  /** カードの札：次に遊ぶステージ・続きのあるステージ */
+  nextBadge: t('label', 'つぎは ここ'),
+  hereBadge: t('label', '{続|つづ}き'),
+  /** 錠の札の読み上げ */
+  lockedMark: t('label', 'まだ {行|い}けない'),
+  clearedMark: t('label', 'クリア {済|ず}み'),
+  noDamageMark: t('label', 'ノーダメージ'),
+  /** 一覧の下のボタン */
+  back: t('half', '{地図|ちず}へ'),
+  /** 進み具合の帯の最後の旗の読み上げ */
+  clearMark: t('label', 'ステージ クリア'),
+  /** ステージクリアの画面 */
+  cleared: t('bubble', 'ステージ <n> クリア！'),
+  defeatedCount: t('label', '{倒|たお}した {数|かず} <n>'),
+  nextStage: t('wide', '{次|つぎ}の ステージへ'),
+  toList: t('wide', 'ステージ {一覧|いちらん}へ'),
+  /** はじめてのステージクリアで1回だけ（M13 の D4） */
+  healTip: t('note', 'ステージを クリアすると HPと MPが {元|もと}に {戻|もど}るよ'),
 } as const
 
 /** まだ作っていないエリアの名前（地図の入り口。art.json の spots の仮の ID。design.md 4.11 の案） */
@@ -154,7 +189,7 @@ export const OUTCOME = {
   /** クリアの記録の3つの枠の見出し（M9 の D11。ユーザーの指摘で作り直した画面では、図鑑・コンボ・クリアまでの問題数） */
   gridBestiary: t('label', '{図鑑|ずかん}'),
   gridCombo: t('label', '{最大|さいだい} コンボ'),
-  gridFewest: t('label', 'クリアまで'),
+  gridFewest: t('label', '{何|なん}{問|もん}で クリア'),
   questionsUnit: t('label', '{問|もん}'),
 } as const
 
@@ -165,8 +200,10 @@ export const DEFEAT = {
   /** ボスに負けても経験値をもらえたとき（「負けても育った」を因果で伝える） */
   expFromBoss: t('bubble', '{戦|たたか}った ぶん {経験値|けいけんち}を もらえた！'),
   retryBoss: t('wide', 'もう{一度|いちど} ボスへ'),
-  walk: t('wide', '{入口|いりぐち}から {鍛|きた}える'),
-  restart: t('wide', 'もう{一度|いちど} {初|はじ}めから'),
+  /** ボスに負けた後：最後のステージの頭から（M13 の D3。「入口から 鍛える」の場所） */
+  walk: t('wide', '{最後|さいご}の ステージの {初|はじ}めから'),
+  /** ザコに負けた後：今のステージの頭から（M13 の D3） */
+  restart: t('wide', 'ステージの {初|はじ}めから'),
   exit: t('wide', 'エリアを {出|で}る'),
   recommended: t('label', 'おすすめ'),
   suggestRelaxed: t('bubble', '{難|むずか}しさを「のんびり」に してみる？'),
@@ -193,7 +230,7 @@ export const SETTINGS = {
   exitTitle: t('label', 'エリアを {出|で}る？'),
   exitConfirm: t(
     'note',
-    '{出|で}ると {進|すす}み{具合|ぐあい}は {最初|さいしょ}から。レベルと {経験値|けいけんち}は {減|へ}らないよ',
+    '{出|で}ると この ステージは {初|はじ}めから。レベルと {経験値|けいけんち}は {減|へ}らないよ',
   ),
   exitStay: t('wide', '{冒険|ぼうけん}を {続|つづ}ける'),
   exitLeave: t('half', '{出|で}る'),
@@ -230,7 +267,10 @@ export const STORAGE = {
     'note',
     '{読|よ}めない データが あります。{大人|おとな}の {人|ひと}に {知|し}らせてね',
   ),
-  runDropped: t('note', '{冒険|ぼうけん}は {入口|いりぐち}からに なったよ。レベルは そのままだよ'),
+  runDropped: t(
+    'note',
+    '{冒険|ぼうけん}は ステージの {初|はじ}めからに なったよ。レベルは そのままだよ',
+  ),
 } as const
 
 /** ファイルからの読み込み（M4 の 2.7） */

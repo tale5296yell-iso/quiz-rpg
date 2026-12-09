@@ -1,8 +1,17 @@
-// エリアの進行と戦闘の状態遷移（design.md 3.2・4章・8.8、M2 の 2.3・D1〜D10・D16・D18・D19、M7 の D1〜D5）。
+// エリアの進行と戦闘の状態遷移（design.md 3.2・4章・8.8、M2 の 2.3・D1〜D10・D16・D18・D19、M7 の D1〜D5、M13 の D3）。
+// エリアはステージ（ザコ数体のまとまり）に分かれる。ステージの頭で HP・MP 全快、最後のステージの奥にボス。
 // step は保存データ（Save）を受け取り、新しい保存データを返す純粋関数。入力は書き換えない。
 // 無効な行動では、受け取った save をそのまま（同じ参照で）返す。
 
-import type { AreaRecord, BattleState, GameEvent, RunState, Save } from '../data/saveSchema.ts'
+import type {
+  AreaRecord,
+  BattleState,
+  GameEvent,
+  RecordField,
+  RunState,
+  Save,
+  StageRecord,
+} from '../data/saveSchema.ts'
 import type { Area, Monster } from '../data/schema.ts'
 import { at } from './array.ts'
 import type { GameContext } from './context.ts'
@@ -22,12 +31,18 @@ import { nextInt, type RngState, seedRng, shuffle } from './random.ts'
 import { floorByRate } from './rate.ts'
 import { lossStreakOf, spellsLearnedIn } from './save.ts'
 import { canCast, canPrepareSpecial, healAmount, pickRemovedChoices } from './spells.ts'
+import { isLastStage, reachableStageIndex, stageAt, stageZakoDone } from './stages.ts'
 import type { GenreId, SpellId } from './types.ts'
 
 /** プレイヤーの行動。seq は、画面が見ていた save.eventSeq（D18） */
 /** 行動の中身（seq を除いた部分） */
 export type ActionBody =
-  | { readonly type: 'startArea'; readonly areaId: string; readonly seed: number }
+  | {
+      readonly type: 'startStage'
+      readonly areaId: string
+      readonly stageIndex: number
+      readonly seed: number
+    }
   | { readonly type: 'advance' }
   | { readonly type: 'exit' }
   | { readonly type: 'chooseGenre'; readonly genre: GenreId }
@@ -36,7 +51,10 @@ export type ActionBody =
   | { readonly type: 'prepareSpecial' }
   | { readonly type: 'next' }
   | { readonly type: 'retryBoss' }
-  | { readonly type: 'restartArea' }
+  /** 今のステージの頭から（ザコに負けた後。ボスに負けた後の「さいごの ステージの はじめから」） */
+  | { readonly type: 'restartStage' }
+  /** ステージクリアの後、次のステージの頭へ */
+  | { readonly type: 'nextStage' }
 
 /** 行動。画面が見ていた eventSeq を seq に入れる（D18） */
 export type Action = { readonly seq: number } & ActionBody
@@ -70,8 +88,10 @@ export function canExit(save: Save): boolean {
 
 function apply(save: Save, action: Action, ctx: GameContext): Outcome | null {
   const run = save.run
-  if (action.type === 'startArea') {
-    return run === null ? startArea(save, action.areaId, action.seed, ctx) : null
+  if (action.type === 'startStage') {
+    return run === null
+      ? startStage(save, action.areaId, action.stageIndex, action.seed, ctx)
+      : null
   }
   if (run === null) return null
   // 撤退はエリアやモンスターを引く前に判定する（参照切れの run からも出られるように）
@@ -104,15 +124,22 @@ function apply(save: Save, action: Action, ctx: GameContext): Outcome | null {
       return null
     case 'result':
       return action.type === 'next' ? resolveResult(c) : null
-    case 'won':
+    case 'won': {
+      // ステージクリア（ボスのいないステージの最後のザコ）：［つぎの ステージへ］か、出る（exit）だけ
+      const stageClear =
+        !battle.isBoss &&
+        !isLastStage(area, run.stageIndex) &&
+        stageZakoDone(area, run.stageIndex, run.defeatedCount)
+      if (stageClear) return action.type === 'nextStage' ? nextStage(c) : null
       if (action.type !== 'next') return null
       // ザコならフィールド、ボスならエリアを終える（クリアの反映は won に入るときに済んでいる）
       return battle.isBoss
         ? { save: { ...save, run: null }, events: [] }
         : enterField(save, run, spellsLearnedIn(save.events), ctx)
+    }
     case 'lost':
       if (action.type === 'retryBoss' && battle.isBoss) return retryBoss(c)
-      if (action.type === 'restartArea') return restartArea(c)
+      if (action.type === 'restartStage') return restartStage(c)
       return null
   }
 }
@@ -126,32 +153,49 @@ type BattleCtx = {
   readonly ctx: GameContext
 }
 
-// ── エリアの開始と、挑戦の作り直し ──
+// ── ステージの開始と、挑戦の作り直し ──
 
-function startArea(save: Save, areaId: string, seed: number, ctx: GameContext): Outcome | null {
+/**
+ * ステージに入る（地図のステージ一覧から）。エリアが解放済みで、たどり着いたステージまで
+ * （クリア済みのエリアは全部）入れる（M13 の D3）
+ */
+function startStage(
+  save: Save,
+  areaId: string,
+  stageIndex: number,
+  seed: number,
+  ctx: GameContext,
+): Outcome | null {
   const area = ctx.index.areaById.get(areaId)
   if (area === undefined) return null
   if (!unlockedAreaIds(ctx.content.areas, save.progress.clearedAreaIds).includes(areaId)) {
     return null
   }
+  if (stageAt(area, stageIndex) === undefined) return null
+  if (stageIndex > reachableStageIndex(save, area)) return null
   if (!Number.isFinite(seed)) return null
-  return beginAttempt(save, area, seedRng(seed), [], [], ctx)
+  return beginStage(save, area, stageIndex, seedRng(seed), [], [], ctx)
 }
 
-/** 入口からの新しい挑戦（HP・MP 全快、コンボ・ゲージ 0、ザコの並びを決め、フィールドから始める） */
-function beginAttempt(
+/**
+ * ステージの頭からの新しい挑戦（HP・MP 全快、コンボ・ゲージ 0、記録用の数 0、
+ * ザコの並びを決め、フィールドから始める。M13 の D3 のリセットの表）
+ */
+function beginStage(
   save: Save,
   area: Area,
+  stageIndex: number,
   rng: RngState,
   recentQuestionIds: readonly string[],
   learned: readonly SpellId[],
   ctx: GameContext,
 ): Outcome | null {
-  const [zakoIds, r1] = pickZakoIds(rng, save, area, ctx)
+  const [zakoIds, r1] = pickZakoIds(rng, save, area, stageIndex, ctx)
   const { maxHp, maxMp } = playerLevel(save.progress.exp, ctx.balance)
   if (zakoIds[0] === undefined) return null
   const run: RunState = {
     areaId: area.id,
+    stageIndex,
     zakoIds,
     defeatedCount: 0,
     hp: maxHp,
@@ -192,22 +236,27 @@ function enterField(
 }
 
 /**
- * ザコの並び（D5）。チュートリアル戦がまだなら、1体目はチュートリアルのザコ。
- * 残りは、図鑑で未遭遇のザコを優先して、重複なしで選ぶ（種類が足りなければ重複を許す）。
+ * ステージのザコの並び（M2 の D5 をステージの中で行う。M13 の D3）。チュートリアル戦がまだで、
+ * ステージ1なら、1体目はチュートリアルのザコ。残りは、そのステージに出るザコから、図鑑で未遭遇のザコを
+ * 優先して、重複なしで選ぶ（種類が足りなければ重複を許す）。
  */
 function pickZakoIds(
   rng: RngState,
   save: Save,
   area: Area,
+  stageIndex: number,
   ctx: GameContext,
 ): [string[], RngState] {
+  const stage = stageAt(area, stageIndex)
+  if (stage === undefined) return [[], rng]
   const tutorialId =
     !save.tutorial.firstBattleDone &&
+    stageIndex === 0 &&
     area.tutorialMonsterId !== undefined &&
-    area.monsterIds.includes(area.tutorialMonsterId)
+    stage.monsterIds.includes(area.tutorialMonsterId)
       ? area.tutorialMonsterId
       : null
-  const rest = area.monsterIds.filter((id) => id !== tutorialId && ctx.index.monsterById.has(id))
+  const rest = stage.monsterIds.filter((id) => id !== tutorialId && ctx.index.monsterById.has(id))
   const [unmet, r1] = shuffle(
     rng,
     rest.filter((id) => save.bestiary[id] === undefined),
@@ -216,7 +265,7 @@ function pickZakoIds(
     r1,
     rest.filter((id) => save.bestiary[id] !== undefined),
   )
-  const needed = area.stageCount - (tutorialId === null ? 0 : 1)
+  const needed = stage.zakoCount - (tutorialId === null ? 0 : 1)
   const [chosen, r3] = shuffle(r2, [...unmet, ...met].slice(0, needed))
   let state = r3
   const all = tutorialId === null ? rest : [tutorialId, ...rest]
@@ -229,8 +278,11 @@ function pickZakoIds(
 }
 
 function advance(save: Save, run: RunState, area: Area, ctx: GameContext): Outcome | null {
-  if (run.defeatedCount >= area.stageCount) {
-    return startBattle(save, run, area, area.bossId, true, ctx)
+  if (stageZakoDone(area, run.stageIndex, run.defeatedCount)) {
+    // 最後のステージならボス。ほかのステージはステージクリアで止まっている（ここには来ない）
+    return isLastStage(area, run.stageIndex)
+      ? startBattle(save, run, area, area.bossId, true, ctx)
+      : null
   }
   const next = run.zakoIds[run.defeatedCount]
   if (next === undefined) return null
@@ -244,13 +296,31 @@ function retryBoss(c: BattleCtx): Outcome {
   return enterField(c.save, run, spellsLearnedIn(c.save.events), c.ctx)
 }
 
-function restartArea(c: BattleCtx): Outcome | null {
-  return beginAttempt(
+/** 今のステージの頭から（負けた後） */
+function restartStage(c: BattleCtx): Outcome | null {
+  return beginStage(
     c.save,
     c.area,
+    c.run.stageIndex,
     c.run.rngState,
     c.run.recentQuestionIds,
     spellsLearnedIn(c.save.events),
+    c.ctx,
+  )
+}
+
+/**
+ * ステージクリアの後、次のステージの頭へ。直近の問題は引き継ぐ（同じ問題が続かないように）。
+ * 覚えた呪文はステージクリアの画面で知らせたので、フィールドでは止めない
+ */
+function nextStage(c: BattleCtx): Outcome | null {
+  return beginStage(
+    c.save,
+    c.area,
+    c.run.stageIndex + 1,
+    c.run.rngState,
+    c.run.recentQuestionIds,
+    [],
     c.ctx,
   )
 }
@@ -279,6 +349,7 @@ function startBattle(
   const isTutorial =
     !isBoss &&
     !save.tutorial.firstBattleDone &&
+    run.stageIndex === 0 &&
     run.defeatedCount === 0 &&
     area.tutorialMonsterId === monsterId
   const difficulty = save.profile.difficulty
@@ -604,51 +675,92 @@ function win(c: BattleCtx): Outcome {
   const events: GameEvent[] = [{ type: 'enemyDefeated', monsterId: c.monster.id }, ...gained.events]
   const battle: BattleState = { ...c.battle, phase: 'won' }
 
+  const areaId = c.area.id
+  const areaRecord: AreaRecord = gained.save.records[areaId] ?? {
+    clears: 0,
+    stages: {},
+    boss: null,
+  }
+
   if (!c.battle.isBoss) {
+    const defeatedCount = gained.run.defeatedCount + 1
+    const base: Save = {
+      ...gained.save,
+      tutorial: c.battle.isTutorial
+        ? { ...gained.save.tutorial, firstBattleDone: true }
+        : gained.save.tutorial,
+      run: { ...gained.run, defeatedCount, battle },
+    }
+    const stageIndex = gained.run.stageIndex
+    if (isLastStage(c.area, stageIndex) || !stageZakoDone(c.area, stageIndex, defeatedCount)) {
+      return { save: base, events }
+    }
+    // ステージクリア（M13 の D3）：たどり着いたステージを進め、ステージの記録を更新する
+    const key = String(stageIndex)
+    const previous = areaRecord.stages[key]
+    const { record, newRecords } = updateRecord(previous ?? null, gained.run)
+    const reached = base.progress.reachedStage[areaId] ?? 0
+    events.push({
+      type: 'stageCleared',
+      areaId,
+      stageIndex,
+      // 初めてのクリア：まだ たどり着いていないステージで、エリアもクリアしていない
+      // （v2 から移したクリア済みのプレイヤーは、ステージの記録がなくても初めてではない）
+      firstClear: stageIndex >= reached && !base.progress.clearedAreaIds.includes(areaId),
+      newRecords,
+    })
     return {
       save: {
-        ...gained.save,
-        tutorial: c.battle.isTutorial
-          ? { ...gained.save.tutorial, firstBattleDone: true }
-          : gained.save.tutorial,
-        run: { ...gained.run, defeatedCount: gained.run.defeatedCount + 1, battle },
+        ...base,
+        progress: {
+          ...base.progress,
+          reachedStage: {
+            ...base.progress.reachedStage,
+            [areaId]: Math.max(reached, stageIndex + 1),
+          },
+        },
+        records: {
+          ...base.records,
+          [areaId]: { ...areaRecord, stages: { ...areaRecord.stages, [key]: record } },
+        },
       },
       events,
     }
   }
 
-  // ボス：エリアクリア（記録、クリア済み、連続敗北数を0に）
-  const areaId = c.area.id
-  const previous = gained.save.records[areaId]
-  const { record, newRecords } = updateRecord(previous, gained.run)
+  // ボス：エリアクリア（ボスのステージの記録、クリア回数、クリア済み、連続敗北数を0に）
+  const { record, newRecords } = updateRecord(areaRecord.boss, gained.run)
   const otherStreaks = Object.fromEntries(
     Object.entries(gained.save.progress.lossStreaks).filter(([id]) => id !== areaId),
   )
   const cleared = gained.save.progress.clearedAreaIds
-  events.push({ type: 'areaCleared', areaId, firstClear: previous === undefined, newRecords })
+  // はじめてのクリアは「今回 clearedAreaIds に新しく入ったか」（記録はステージ1のクリアでできるため）
+  const firstClear = !cleared.includes(areaId)
+  events.push({ type: 'areaCleared', areaId, firstClear, newRecords })
   return {
     save: {
       ...gained.save,
       progress: {
         ...gained.save.progress,
-        clearedAreaIds: cleared.includes(areaId) ? cleared : [...cleared, areaId],
+        clearedAreaIds: firstClear ? [...cleared, areaId] : cleared,
         lossStreaks: otherStreaks,
       },
-      records: { ...gained.save.records, [areaId]: record },
+      records: {
+        ...gained.save.records,
+        [areaId]: { ...areaRecord, clears: areaRecord.clears + 1, boss: record },
+      },
       run: { ...gained.run, battle },
     },
     events,
   }
 }
 
-type RecordField = 'bestCombo' | 'fewestQuestions' | 'noDamageClear'
-
-/** エリア記録の更新（4.15。カウンタは入口からの1回の挑戦ごと。D10） */
+/** ステージの記録の更新（4.15。カウンタはステージの頭からの1回の挑戦ごと。M2 の D10・M13 の D2） */
 function updateRecord(
-  previous: AreaRecord | undefined,
+  previous: StageRecord | null,
   run: RunState,
-): { record: AreaRecord; newRecords: RecordField[] } {
-  const prev: AreaRecord = previous ?? {
+): { record: StageRecord; newRecords: RecordField[] } {
+  const prev: StageRecord = previous ?? {
     clears: 0,
     bestCombo: 0,
     fewestQuestions: null,

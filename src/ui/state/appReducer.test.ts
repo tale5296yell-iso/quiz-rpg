@@ -105,7 +105,7 @@ function ready(): AppState {
 }
 
 function enterForest(state: AppState): AppState {
-  return game(state, [{ type: 'startArea', areaId: 'forest', seed: 7 }])
+  return game(state, [{ type: 'startStage', areaId: 'forest', stageIndex: 0, seed: 7 }])
 }
 
 describe('appReducer：通しの流れ', () => {
@@ -126,14 +126,23 @@ describe('appReducer：通しの流れ', () => {
     expect(screen(s)).toBe('battle')
     expect(saveOf(s).tutorial.firstBattleDone).toBe(true)
 
-    // 残りのザコ（つぎへ = next。フィールドでは止まらずに、そのまま次の戦闘。M9 で改めた）
-    while (saveOf(s).run?.defeatedCount !== 4) {
-      s = game(s, [{ type: 'next' }])
+    // 残りのザコ（つぎへ = next。フィールドでは止まらずに、そのまま次の戦闘。M9 で改めた）。
+    // ステージの最後のザコに勝つとステージクリアの画面、［次の ステージへ］（nextStage。M13）。
+    // 最後のステージの手前のフィールドでも止まらずに、ボスへ（M9 で改めた）
+    let stageClears = 0
+    for (let i = 0; i < 20; i += 1) {
+      if (screen(s) === 'stageClear') {
+        stageClears += 1
+        s = game(s, [{ type: 'nextStage' }])
+        if (saveOf(s).run?.battle === null) s = game(s, [{ type: 'advance' }])
+      } else {
+        s = game(s, [{ type: 'next' }])
+      }
+      if (battle(s).isBoss) break
       expect(screen(s)).toBe('battle')
       s = fight(s, true)
     }
-    // ボスの手前のフィールドでも止まらずに、ボスへ（M9 で改めた）
-    s = game(s, [{ type: 'next' }])
+    expect(stageClears).toBe(2)
     expect(battle(s).isBoss).toBe(true)
 
     // ボスに負ける
@@ -152,17 +161,18 @@ describe('appReducer：通しの流れ', () => {
     expect(saveOf(s).progress.clearedAreaIds).toEqual(['forest'])
 
     // もういちど もりへ
-    s = game(s, [{ type: 'startArea', areaId: 'forest', seed: 8 }])
+    s = game(s, [{ type: 'startStage', areaId: 'forest', stageIndex: 0, seed: 8 }])
     expect(screen(s)).toBe('battle')
     expect(battle(s).isTutorial).toBe(false)
   })
 
-  it('ザコに勝って［エリアを でる］（next と exit）でマップへ。つづきからはない', () => {
+  it('ザコに勝って［エリアを でる］（next と exit）でステージ一覧へ。つづきからはない', () => {
     let s = enterForest(ready())
     s = fight(s, true)
     s = game(s, [{ type: 'next' }, { type: 'exit' }])
     expect(saveOf(s).run).toBeNull()
-    expect(screen(s)).toBe('map')
+    expect(screen(s)).toBe('stages')
+    expect(s.stageAreaId).toBe('forest')
   })
 })
 

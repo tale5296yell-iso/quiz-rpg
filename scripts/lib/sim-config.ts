@@ -182,18 +182,27 @@ export type Target = {
   readonly label: string
   readonly player: PlayerId
   readonly difficulty: Difficulty
-  readonly metric: 'firstTryClear' | 'bossLoss3Plus' | 'questionsMean'
+  readonly metric:
+    | 'bossFirstTryWin'
+    | 'bossLoss3Plus'
+    | 'questionsMean'
+    | 'stage1FirstTry'
+    | 'zakoLossMean'
   readonly min?: number
   readonly max?: number
 }
 
+// ステージ制の合格の目安（M13 の D6。design.md 7.3）
 export const TARGETS: readonly Target[] = [
   {
-    label: '初見クリア率',
+    // 今までの「初見クリア率」を、ステージ制でいちばん近い所（ボスへの初挑戦）に移した
+    // 下限 50% から下げた（2026-12-09、ユーザーの指示：ボスの前のステージはザコ4匹のまま。子どものクリア率は
+    // 低めでよい。結局は問題の難しさ次第）。3回以上負ける割合（下の目安）で、やり直しが続きすぎないかを見る
+    label: 'ボスへの初挑戦で勝つ割合',
     player: 'mid',
     difficulty: 'relaxed',
-    metric: 'firstTryClear',
-    min: 0.5,
+    metric: 'bossFirstTryWin',
+    min: 0.2,
     max: 0.7,
   },
   {
@@ -211,19 +220,34 @@ export const TARGETS: readonly Target[] = [
     max: 0.15,
   },
   {
+    label: 'ステージ1を はじめての挑戦で クリアする割合',
+    player: 'low',
+    difficulty: 'relaxed',
+    metric: 'stage1FirstTry',
+    min: 0.9,
+  },
+  {
+    label: 'ザコに負ける回数（平均。チュートリアル戦を除く）',
+    player: 'low',
+    difficulty: 'relaxed',
+    metric: 'zakoLossMean',
+    max: 1,
+  },
+  {
     // v2.4 の決定で上限をなくした。森では大人は負けなくてよく、手応えは記録（ノーダメージなど）で作る
-    label: '初見クリア率',
+    label: 'ボスへの初挑戦で勝つ割合',
     player: 'adult',
     difficulty: 'challenge',
-    metric: 'firstTryClear',
+    metric: 'bossFirstTryWin',
     min: 0.85,
   },
   {
+    // 14体＋ボス。1問20秒として 30分（M13 の D6）
     label: 'クリアまでの問題数（平均）',
     player: 'mid',
     difficulty: 'relaxed',
     metric: 'questionsMean',
-    max: 50,
+    max: 90,
   },
 ]
 

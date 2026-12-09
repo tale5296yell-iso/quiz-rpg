@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { fixtureContext } from '../../../tests/fixtures/content.ts'
 import { veteran } from '../../../tests/fixtures/play.ts'
 import type { Save } from '../../data/saveSchema.ts'
+import { areaZakoIds } from '../../game/stages.ts'
 import { zukanAreas } from './zukanView.ts'
 
 const ctx = fixtureContext('full')
@@ -11,7 +12,7 @@ const ctx = fixtureContext('full')
 describe('zukanAreas', () => {
   const area = ctx.content.areas[0]
   if (area === undefined) throw new Error('エリアがありません')
-  const [first, second] = area.monsterIds
+  const [first, second] = areaZakoIds(area)
   if (first === undefined || second === undefined) throw new Error('ザコがいません')
   const save: Save = {
     ...veteran(),
@@ -23,7 +24,7 @@ describe('zukanAreas', () => {
   const [forest] = zukanAreas(ctx.content.areas, ctx.index.monsterById, save)
 
   it('埋まり具合（ボスを含む）と並び（ザコ → ボス）', () => {
-    expect(forest?.total).toBe(area.monsterIds.length + 1)
+    expect(forest?.total).toBe(areaZakoIds(area).length + 1)
     expect(forest?.met).toBe(2)
     expect(forest?.weaknessKnown).toBe(1)
     expect(forest?.entries.at(-1)).toMatchObject({ isBoss: true, state: 'unseen' })

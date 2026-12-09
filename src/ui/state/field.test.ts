@@ -10,12 +10,20 @@ const ctx = fixtureContext('full')
 
 describe('shouldAutoAdvance', () => {
   it('エリアに入った直後（止まる理由なし）は進む', () => {
-    const field = act(veteran(), { type: 'startArea', areaId: 'forest', seed: 1 }, ctx)
+    const field = act(
+      veteran(),
+      { type: 'startStage', areaId: 'forest', stageIndex: 0, seed: 1 },
+      ctx,
+    )
     expect(shouldAutoAdvance(field)).toBe(true)
   })
 
   it('止まる理由（HP が減った）があっても進む。戦闘中・run なしは進まない（M9、ユーザーの指摘）', () => {
-    const entered = act(veteran(), { type: 'startArea', areaId: 'forest', seed: 1 }, ctx)
+    const entered = act(
+      veteran(),
+      { type: 'startStage', areaId: 'forest', stageIndex: 0, seed: 1 },
+      ctx,
+    )
     const battle = act(entered, { type: 'advance' }, ctx)
     expect(shouldAutoAdvance(battle)).toBe(false)
     const won = fightUntilEnd(battle, ctx, true)
@@ -27,7 +35,11 @@ describe('shouldAutoAdvance', () => {
   })
 
   it('フィールドでも fieldEntered がなければ（いやし の後・読み込んだ直後）進まない', () => {
-    const entered = act(veteran(), { type: 'startArea', areaId: 'forest', seed: 1 }, ctx)
+    const entered = act(
+      veteran(),
+      { type: 'startStage', areaId: 'forest', stageIndex: 0, seed: 1 },
+      ctx,
+    )
     expect(shouldAutoAdvance({ ...entered, events: [] })).toBe(false)
   })
 })

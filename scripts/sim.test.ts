@@ -76,6 +76,8 @@ describe('集計と判定', () => {
       firstTryClear: bossLosses + zakoLosses === 0,
       bossLosses,
       zakoLosses,
+      zakoLossesByStage: [zakoLosses],
+      bossFirstTryWin: bossLosses === 0,
       questions: 10,
       firstBossLevel: 3,
       clearLevel: 3,
@@ -98,11 +100,18 @@ describe('集計と判定', () => {
     expect(stats.zakoLossMean).toBe(0.75)
     expect(stats.zakoLoss1Plus).toBe(0.5)
     expect(stats.noDamageClear).toBe(0)
+    expect(stats.bossFirstTryWin).toBe(0.25)
+    expect(stats.stage1FirstTry).toBe(0.5)
   })
 
   it('目安の範囲の内外を〇×にする', () => {
-    const stats = (firstTryClear: number, bossLoss3Plus = 0): ScenarioStats =>
-      ({ ...aggregate([]), firstTryClear, bossLoss3Plus }) satisfies ScenarioStats
+    const stats = (bossFirstTryWin: number, bossLoss3Plus = 0): ScenarioStats =>
+      ({
+        ...aggregate([]),
+        bossFirstTryWin,
+        bossLoss3Plus,
+        stage1FirstTry: 1,
+      }) satisfies ScenarioStats
     const judged = judge(
       scenarios('production')
         .filter((s) => s.group === 'judge')
@@ -112,12 +121,14 @@ describe('集計と判定', () => {
         })),
     )
     const first = judged.find(
-      (j) => j.target.metric === 'firstTryClear' && j.target.player === 'mid',
+      (j) => j.target.metric === 'bossFirstTryWin' && j.target.player === 'mid',
     )
     const adult = judged.find((j) => j.target.player === 'adult')
-    const lowBoss = judged.find((j) => j.target.player === 'low')
+    const lowBoss = judged.find(
+      (j) => j.target.player === 'low' && j.target.metric === 'bossLoss3Plus',
+    )
     expect(first?.pass).toBe(true)
-    // 大人の初見クリア率は 85% 以上なら合格（上限なし）
+    // 大人のボスへの初挑戦で勝つ割合は 85% 以上なら合格（上限なし）
     expect(adult?.pass).toBe(true)
     expect(lowBoss?.pass).toBe(false)
   })

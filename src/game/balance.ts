@@ -119,7 +119,7 @@ export const BALANCE = {
     baseMp: 5,
     mpPerLevel: 1,
   },
-  expTable: [0, 10, 22, 45, 70, 100, 140, 190, 250, 320],
+  expTable: [0, 8, 24, 45, 70, 98, 135, 180, 235, 300],
   bossDefeatExpRate: 1,
   recentQuestionWindow: 20,
   sansuMaxRetries: 20,

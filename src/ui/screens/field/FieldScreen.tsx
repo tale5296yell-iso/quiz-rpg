@@ -29,7 +29,13 @@ export function FieldScreen({ save, ctx, dispatch, guard }: PlayProps) {
   const castable = canCast(save, 'iyashi', ctx)
   return (
     <main className="q-screen q-root field-screen">
-      <FieldStage area={area} nextIndex={run.defeatedCount} catalog={ctx.content.art} mode={mode}>
+      <FieldStage
+        area={area}
+        stageIndex={run.stageIndex}
+        nextIndex={run.defeatedCount}
+        catalog={ctx.content.art}
+        mode={mode}
+      >
         <div className="field-hud field-hud-resume">
           <Window className="field-status" boss={boss}>
             <p className="field-status-name">

@@ -3,6 +3,7 @@
 
 import { artSetFiles, backdropFile } from '../../data/art.ts'
 import type { Area, ArtCatalog, ArtSet, Monster, MonsterArt } from '../../data/schema.ts'
+import { areaMonsterIds } from '../../game/stages.ts'
 
 export type ArtUrls = Readonly<Record<string, string>>
 
@@ -91,14 +92,13 @@ export function areaArtUrls(
 ): string[] {
   const monsterIds = [
     ...(area.tutorialMonsterId !== undefined ? [area.tutorialMonsterId] : []),
-    ...area.monsterIds,
-    area.bossId,
+    ...areaMonsterIds(area),
   ]
   const monsterUrls = monsterIds.flatMap((id) => {
     const monster = monsterById.get(id)
     return monster === undefined ? [] : monsterArtUrls(monster.art, catalog, urls)
   })
-  const backdrops = [area.art?.battle, area.art?.boss, ...(area.art?.field ?? [])]
+  const backdrops = [area.art?.battle, area.art?.boss, ...area.stages.map((s) => s.field)]
     .filter((name): name is string => name !== undefined)
     .flatMap((name) => {
       const found = urls[backdropFile(name)]

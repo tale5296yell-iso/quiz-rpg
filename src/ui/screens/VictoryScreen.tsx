@@ -24,7 +24,7 @@ import { OverScreen } from './OverScreen.tsx'
 import { type PlayProps, sendGame } from './shared.ts'
 
 /** ごほうびの1行：左に印（Lv・アイコン）、右に見出しと添え書き */
-function GainRow({
+export function GainRow({
   mark,
   tone,
   title,
@@ -49,7 +49,7 @@ function GainRow({
 }
 
 /** 記録の枠。しんきろく なら札を付けて光らせる */
-function RecordTile({
+export function RecordTile({
   icon,
   value,
   label,

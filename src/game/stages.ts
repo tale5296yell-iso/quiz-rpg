@@ -1,0 +1,82 @@
+// エリアの中のステージ（M13 の D1〜D3）。純粋関数。
+// ステージ＝ザコ数体のまとまり。最後のステージの奥にボス。番号は 0 始まり。
+
+import type { AreaRecord, Save, StageRecord } from '../data/saveSchema.ts'
+import type { Area, Stage } from '../data/schema.ts'
+
+/** エリアのザコの一覧（ステージの monsterIds の和。ステージの順に、初めて出た順） */
+export function areaZakoIds(area: Area): string[] {
+  return [...new Set(area.stages.flatMap((s) => s.monsterIds))]
+}
+
+/** エリアのモンスター（ザコの一覧とボス。図鑑の数に使う） */
+export function areaMonsterIds(area: Area): string[] {
+  return [...new Set([...areaZakoIds(area), area.bossId])]
+}
+
+/** 最後のステージ（ボスのステージ）の番号 */
+export function lastStageIndex(area: Area): number {
+  return area.stages.length - 1
+}
+
+export function stageAt(area: Area, index: number): Stage | undefined {
+  return Number.isInteger(index) && index >= 0 ? area.stages[index] : undefined
+}
+
+export function isLastStage(area: Area, index: number): boolean {
+  return index === lastStageIndex(area)
+}
+
+/**
+ * 選べる一番奥のステージ。クリア済みのエリアは全部（保存を見ずに計算。M13 の D2）。
+ * まだのエリアは、たどり着いた記録（なければステージ1）。ステージが減っても範囲の中に収める
+ */
+export function reachableStageIndex(save: Save, area: Area): number {
+  const last = lastStageIndex(area)
+  if (save.progress.clearedAreaIds.includes(area.id)) return last
+  const reached = save.progress.reachedStage[area.id] ?? 0
+  return Math.max(0, Math.min(reached, last))
+}
+
+/** run が今のステージのザコをすべて倒したか（次はステージクリアかボス） */
+export function stageZakoDone(area: Area, stageIndex: number, defeatedCount: number): boolean {
+  const stage = stageAt(area, stageIndex)
+  return stage !== undefined && defeatedCount >= stage.zakoCount
+}
+
+/** ステージクリアの場面か（ボスのいないステージの最後のザコを倒した後。run.battle が won） */
+export function isStageClearScene(save: Save, area: Area): boolean {
+  const run = save.run
+  if (run === null || run.battle === null) return false
+  const { battle } = run
+  return (
+    battle.phase === 'won' &&
+    !battle.isBoss &&
+    !isLastStage(area, run.stageIndex) &&
+    stageZakoDone(area, run.stageIndex, run.defeatedCount)
+  )
+}
+
+/** ステージの中で、ボス（最後のステージ）かステージクリアまで残っているザコの数 */
+export function zakoLeftInStage(area: Area, stageIndex: number, defeatedCount: number): number {
+  const stage = stageAt(area, stageIndex)
+  return stage === undefined ? 0 : Math.max(0, stage.zakoCount - defeatedCount)
+}
+
+/** エリアの最大コンボ（全ステージとボスのステージの記録の最大。記録がなければ 0。M13 の D4） */
+export function areaBestCombo(record: AreaRecord | undefined): number {
+  if (record === undefined) return 0
+  const all = [...Object.values(record.stages), ...(record.boss === null ? [] : [record.boss])]
+  return Math.max(0, ...all.map((r) => r.bestCombo))
+}
+
+/** ステージの記録（ボスのステージは boss の枠。まだなければ null） */
+export function stageRecordOf(
+  record: AreaRecord | undefined,
+  area: Area,
+  index: number,
+): StageRecord | null {
+  if (record === undefined) return null
+  if (isLastStage(area, index)) return record.boss
+  return record.stages[String(index)] ?? null
+}

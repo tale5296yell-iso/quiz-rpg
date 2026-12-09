@@ -16,12 +16,13 @@ import {
   fresh,
   runOf,
   toBossGate,
+  toStageClear,
   tryAct,
   turn,
   veteran,
 } from '../../tests/fixtures/play.ts'
 import type { Save } from '../data/saveSchema.ts'
-import { BALANCE } from './balance.ts'
+import { BALANCE as REAL_BALANCE } from './balance.ts'
 import { createGameContext, type GameContext } from './context.ts'
 import { nextLevelExp, playerLevel } from './progression.ts'
 import { floorByRate } from './rate.ts'
@@ -29,10 +30,16 @@ import { canExit, step } from './run.ts'
 import { lossAdvice, setDifficulty } from './save.ts'
 import type { GenreId } from './types.ts'
 
-const ctx = fixtureContext('full')
+// 経験値の数を前提にしたテストなので、必要経験値の表を固定する（本番の表は sim で調整する）
+const BALANCE = { ...REAL_BALANCE, expTable: [0, 10, 22, 45, 70, 100, 140, 190, 250, 320] }
+const ctx = fixtureContext('full', BALANCE)
 /** エリアに入り、フィールドから1体目の戦闘まで進める */
 const start = (save: Save, seed = 1, c: GameContext = ctx) =>
-  act(act(save, { type: 'startArea', areaId: 'forest', seed }, c), { type: 'advance' }, c)
+  act(
+    act(save, { type: 'startStage', areaId: 'forest', stageIndex: 0, seed }, c),
+    { type: 'advance' },
+    c,
+  )
 
 /** 候補にない、問題のあるジャンル */
 function genreNotIn(save: Save): GenreId {
@@ -53,7 +60,11 @@ function nonWeaknessOption(save: Save): GenreId {
 
 describe('エリアの開始', () => {
   it('フィールドから始まり、止まる理由はない（HP・MP 全快、次はザコ。M7 の D5）', () => {
-    const field = act(fresh(), { type: 'startArea', areaId: 'forest', seed: 1 }, ctx)
+    const field = act(
+      fresh(),
+      { type: 'startStage', areaId: 'forest', stageIndex: 0, seed: 1 },
+      ctx,
+    )
     expect(runOf(field).battle).toBeNull()
     expect(field.eventSeq).toBe(1)
     expect(field.events).toEqual([{ type: 'fieldEntered', reasons: [], learned: [] }])
@@ -66,8 +77,10 @@ describe('エリアの開始', () => {
     expect(run.mp).toBe(5)
     expect(run.combo).toBe(0)
     expect(run.gauge).toBe(0)
-    expect(run.zakoIds).toHaveLength(4)
-    expect(new Set(run.zakoIds).size).toBe(4)
+    expect(run.stageIndex).toBe(0)
+    // fixtures の森のステージ1はザコ2体
+    expect(run.zakoIds).toHaveLength(2)
+    expect(new Set(run.zakoIds).size).toBe(2)
     expect(run.zakoIds[0]).toBe('kinokon-forest')
     const battle = battleOf(save)
     expect(battle).toMatchObject({
@@ -89,14 +102,8 @@ describe('エリアの開始', () => {
     ])
   })
 
-  it('図鑑で未遭遇のザコを優先して選ぶ（D5）', () => {
-    const met = [
-      'kinokon-forest',
-      'mokomoko-forest',
-      'donguri-forest',
-      'hanapyon-forest',
-      'maimain-forest',
-    ]
+  it('ステージに出るザコの中から、図鑑で未遭遇のザコを優先して選ぶ（D5・M13 の D3）', () => {
+    const met = ['kinokon-forest', 'mokomoko-forest']
     const base = veteran()
     const save = {
       ...base,
@@ -104,18 +111,32 @@ describe('エリアの開始', () => {
     }
     for (const seed of [1, 2, 3, 4, 5]) {
       const ids = runOf(start(save, seed)).zakoIds
-      expect([...ids].sort()).toEqual(
-        ['bunbun-forest', 'fukuron-forest', 'nossori-forest', 'piyokoro-forest'].sort(),
-      )
+      expect(ids).toHaveLength(2)
+      expect(ids).toContain('piyokoro-forest')
+      // ステージ1に出ないザコは選ばない
+      for (const id of ids) {
+        expect(['kinokon-forest', 'mokomoko-forest', 'piyokoro-forest']).toContain(id)
+      }
     }
   })
 
-  it('ザコの種類が stageCount より少なければ、足りない分だけ重複を許す', () => {
+  it('ステージのザコの種類が zakoCount より少なければ、足りない分だけ重複を許す', () => {
     const content = fixtureContent('full')
     const area = content.areas[0]
     if (area === undefined) throw new Error('エリアがありません')
     const small = createGameContext(
-      { ...content, areas: [{ ...area, monsterIds: ['kinokon-forest', 'mokomoko-forest'] }] },
+      {
+        ...content,
+        areas: [
+          {
+            ...area,
+            stages: [
+              { zakoCount: 4, monsterIds: ['kinokon-forest', 'mokomoko-forest'] },
+              ...area.stages.slice(1),
+            ],
+          },
+        ],
+      },
       BALANCE,
     )
     const ids = runOf(start(veteran(), 1, small)).zakoIds
@@ -151,10 +172,13 @@ describe('無効な行動（同じ参照を返し、eventSeq も変わらない�
     )
   })
 
-  it('run があるときの startArea、存在しない・解放されていないエリア', () => {
+  it('run があるときの startStage、存在しない・解放されていないエリア、たどり着いていないステージ', () => {
     const save = start(fresh())
-    invalid(save, { type: 'startArea', areaId: 'forest', seed: 1 })
-    invalid(fresh(), { type: 'startArea', areaId: 'nowhere', seed: 1 })
+    invalid(save, { type: 'startStage', areaId: 'forest', stageIndex: 0, seed: 1 })
+    invalid(fresh(), { type: 'startStage', areaId: 'nowhere', stageIndex: 0, seed: 1 })
+    invalid(fresh(), { type: 'startStage', areaId: 'forest', stageIndex: 1, seed: 1 })
+    invalid(fresh(), { type: 'startStage', areaId: 'forest', stageIndex: -1, seed: 1 })
+    invalid(fresh(), { type: 'startStage', areaId: 'forest', stageIndex: 9, seed: 1 })
     const content = fixtureContent('full')
     const forest = content.areas[0]
     if (forest === undefined) throw new Error('エリアがありません')
@@ -162,7 +186,7 @@ describe('無効な行動（同じ参照を返し、eventSeq も変わらない�
       { ...content, areas: [forest, { ...forest, id: 'sea', order: 2 }] },
       BALANCE,
     )
-    invalid(fresh(), { type: 'startArea', areaId: 'sea', seed: 1 }, twoAreas)
+    invalid(fresh(), { type: 'startStage', areaId: 'sea', stageIndex: 0, seed: 1 }, twoAreas)
   })
 
   it('その場面で許されない行動', () => {
@@ -171,7 +195,8 @@ describe('無効な行動（同じ参照を返し、eventSeq も変わらない�
     invalid(save, { type: 'next' })
     invalid(save, { type: 'advance' })
     invalid(save, { type: 'retryBoss' })
-    invalid(save, { type: 'restartArea' })
+    invalid(save, { type: 'restartStage' })
+    invalid(save, { type: 'nextStage' })
     invalid(save, { type: 'chooseGenre', genre: genreNotIn(save) })
     const asked = choose(save, ctx)
     invalid(asked, { type: 'chooseGenre', genre: 'ikimono' })
@@ -263,7 +288,7 @@ describe('チュートリアル戦（D6・D19）', () => {
   it('負けたら、入口からの次の挑戦の1体目もチュートリアル戦', () => {
     const lost = fightUntilEnd(start(fresh()), ctx, false)
     expect(lost.tutorial.firstBattleDone).toBe(false)
-    const again = act(act(lost, { type: 'restartArea' }, ctx), { type: 'advance' }, ctx)
+    const again = act(act(lost, { type: 'restartStage' }, ctx), { type: 'advance' }, ctx)
     expect(battleOf(again)).toMatchObject({ monsterId: 'kinokon-forest', isTutorial: true })
   })
 })
@@ -359,7 +384,15 @@ describe('戦闘（4.4・4.5・4.9）', () => {
     const area = content.areas[0]
     if (area === undefined) throw new Error('エリアがありません')
     const onlyKinokon = createGameContext(
-      { ...content, areas: [{ ...area, monsterIds: ['kinokon-forest'] }] },
+      {
+        ...content,
+        areas: [
+          {
+            ...area,
+            stages: [{ zakoCount: 2, monsterIds: ['kinokon-forest'] }, ...area.stages.slice(1)],
+          },
+        ],
+      },
       BALANCE,
     )
     const met = start(exited, 1, onlyKinokon)
@@ -549,7 +582,7 @@ describe('ボス戦と敗北（4.5・4.10、D7・D8）', () => {
       false,
     )
     const withGauge: Save = { ...lost, run: { ...runOf(lost), gauge: 2 } }
-    const restart = act(act(withGauge, { type: 'restartArea' }, ctx), { type: 'advance' }, ctx)
+    const restart = act(act(withGauge, { type: 'restartStage' }, ctx), { type: 'advance' }, ctx)
     const run = runOf(restart)
     expect(run.gauge).toBe(0)
     expect(run.defeatedCount).toBe(0)
@@ -586,10 +619,12 @@ describe('ボス戦と敗北（4.5・4.10、D7・D8）', () => {
     expect(won.progress.lossStreaks).toEqual({})
     const record = won.records.forest
     expect(record?.clears).toBe(1)
+    // ボスのステージの記録は boss の枠（M13 の D2）。ほかのステージはステージクリアのときに付いている
+    expect(Object.keys(record?.stages ?? {}).sort()).toEqual(['0', '1'])
     // 交代制なので、正解だけでも相手の番でダメージを受ける（ノーダメージは一撃で倒し続けたときだけ）
     const noDamage = runOf(won).damageTaken === 0
-    expect(record?.noDamageClear).toBe(noDamage)
-    expect(record?.fewestQuestions).toBe(runOf(won).questionsAnswered)
+    expect(record?.boss?.noDamageClear).toBe(noDamage)
+    expect(record?.boss?.fewestQuestions).toBe(runOf(won).questionsAnswered)
     expect(won.events).toContainEqual({
       type: 'areaCleared',
       areaId: 'forest',
@@ -600,6 +635,129 @@ describe('ボス戦と敗北（4.5・4.10、D7・D8）', () => {
     })
     const done = act(won, { type: 'next' }, ctx)
     expect(done.run).toBeNull()
+    // 2回目のクリアは firstClear が false、クリア回数は 2
+    const again = fightUntilEnd(act(toBossGate(done, ctx, 2), { type: 'advance' }, ctx), ctx, true)
+    expect(again.records.forest?.clears).toBe(2)
+    expect(again.events).toContainEqual(
+      expect.objectContaining({ type: 'areaCleared', firstClear: false }),
+    )
+  })
+})
+
+describe('ステージ（M13 の D3）', () => {
+  it('ボスのいないステージの最後のザコを倒すとステージクリア（たどり着いたステージ・記録）', () => {
+    const cleared = toStageClear(start(fresh()), ctx)
+    const run = runOf(cleared)
+    expect(run.stageIndex).toBe(0)
+    expect(run.defeatedCount).toBe(2)
+    expect(battleOf(cleared).phase).toBe('won')
+    expect(cleared.progress.reachedStage).toEqual({ forest: 1 })
+    const record = cleared.records.forest
+    expect(record?.clears).toBe(0)
+    expect(record?.boss).toBeNull()
+    expect(record?.stages['0']).toMatchObject({
+      clears: 1,
+      fewestQuestions: run.questionsAnswered,
+      bestCombo: run.bestComboInRun,
+    })
+    expect(cleared.events).toContainEqual(
+      expect.objectContaining({
+        type: 'stageCleared',
+        areaId: 'forest',
+        stageIndex: 0,
+        firstClear: true,
+      }),
+    )
+    // 2回目と、クリア済みのエリア（v2 から移したプレイヤーはステージの記録がない）では初めてではない
+    const again = toStageClear(start(act(cleared, { type: 'exit' }, ctx)), ctx)
+    expect(again.events).toContainEqual(
+      expect.objectContaining({ type: 'stageCleared', firstClear: false }),
+    )
+    const migrated: Save = {
+      ...veteran(),
+      progress: { ...veteran().progress, clearedAreaIds: ['forest'] },
+    }
+    expect(toStageClear(start(migrated), ctx).events).toContainEqual(
+      expect.objectContaining({ type: 'stageCleared', firstClear: false }),
+    )
+    // ステージクリアの場面では next・advance は無効。nextStage か exit だけ
+    expect(tryAct(cleared, { type: 'next' }, ctx)).toBe(cleared)
+    expect(tryAct(cleared, { type: 'advance' }, ctx)).toBe(cleared)
+    expect(canExit(cleared)).toBe(true)
+  })
+
+  it('［次の ステージへ］：次のステージの頭（全快・ゲージとコンボ 0・記録用の数 0）。直近の問題は引き継ぐ', () => {
+    const cleared = toStageClear(start(veteran()), ctx)
+    const hurt: Save = { ...cleared, run: { ...runOf(cleared), hp: 3, mp: 1, gauge: 2, combo: 4 } }
+    const next = act(hurt, { type: 'nextStage' }, ctx)
+    const run = runOf(next)
+    const { maxHp, maxMp } = playerLevel(next.progress.exp, BALANCE)
+    expect(run).toMatchObject({
+      stageIndex: 1,
+      defeatedCount: 0,
+      hp: maxHp,
+      mp: maxMp,
+      gauge: 0,
+      combo: 0,
+      questionsAnswered: 0,
+      damageTaken: 0,
+      bestComboInRun: 0,
+      battle: null,
+    })
+    expect(run.zakoIds).toHaveLength(1)
+    expect(run.recentQuestionIds).toEqual(runOf(cleared).recentQuestionIds)
+    // 覚えた呪文はステージクリアの画面で知らせたので、フィールドでは止めない
+    expect(next.events).toEqual([{ type: 'fieldEntered', reasons: [], learned: [] }])
+  })
+
+  it('ステージクリアの後に出ても、たどり着いたステージは残り、そこから入れる（その先は入れない）', () => {
+    const exited = act(toStageClear(start(fresh()), ctx), { type: 'exit' }, ctx)
+    expect(exited.run).toBeNull()
+    expect(exited.progress.reachedStage).toEqual({ forest: 1 })
+    const second = act(
+      exited,
+      { type: 'startStage', areaId: 'forest', stageIndex: 1, seed: 3 },
+      ctx,
+    )
+    expect(runOf(second).stageIndex).toBe(1)
+    expect(
+      tryAct(exited, { type: 'startStage', areaId: 'forest', stageIndex: 2, seed: 3 }, ctx),
+    ).toBe(exited)
+  })
+
+  it('ザコに負けたら、そのステージの頭（全快）から。連続敗北数はエリアの単位で数える', () => {
+    const second = act(
+      act(toStageClear(start(veteran()), ctx), { type: 'nextStage' }, ctx),
+      { type: 'advance' },
+      ctx,
+    )
+    const lost = fightUntilEnd(second, ctx, false)
+    expect(battleOf(lost).phase).toBe('lost')
+    expect(lost.progress.lossStreaks.forest).toEqual({ area: 1, boss: 0 })
+    const again = act(lost, { type: 'restartStage' }, ctx)
+    const { maxHp } = playerLevel(again.progress.exp, BALANCE)
+    expect(runOf(again)).toMatchObject({ stageIndex: 1, defeatedCount: 0, hp: maxHp })
+    expect(again.progress.lossStreaks.forest).toEqual({ area: 1, boss: 0 })
+  })
+
+  it('ボスに負けたら「さいごの ステージの はじめから」で、最後のステージの頭へ', () => {
+    const lost = fightUntilEnd(
+      act(toBossGate(veteran(), ctx), { type: 'advance' }, ctx),
+      ctx,
+      false,
+    )
+    const again = act(lost, { type: 'restartStage' }, ctx)
+    const run = runOf(again)
+    expect(run.stageIndex).toBe(2)
+    expect(run.defeatedCount).toBe(0)
+    expect(run.battle).toBeNull()
+  })
+
+  it('クリア済みのエリアは、たどり着いた記録がなくても全ステージに入れる（移行した保存データ。D2）', () => {
+    const base = veteran()
+    const cleared: Save = { ...base, progress: { ...base.progress, clearedAreaIds: ['forest'] } }
+    const last = act(cleared, { type: 'startStage', areaId: 'forest', stageIndex: 2, seed: 1 }, ctx)
+    expect(runOf(last).stageIndex).toBe(2)
   })
 })
 
@@ -717,7 +875,7 @@ describe('入力を書き換えない（C4）', () => {
   it('凍結した save とコンテンツで、すべての行動が通る', () => {
     const frozen = createGameContext(deepFreeze(fixtureContent('full')), BALANCE)
     const f = (save: Save, action: Act) => act(deepFreeze(save), action, frozen)
-    let save = f(veteran(45), { type: 'startArea', areaId: 'forest', seed: 5 })
+    let save = f(veteran(45), { type: 'startStage', areaId: 'forest', stageIndex: 0, seed: 5 })
     // フィールドで いやし
     save = f({ ...save, run: { ...runOf(save), hp: 3 } }, { type: 'castSpell', spell: 'iyashi' })
     save = f(save, { type: 'advance' })
@@ -735,7 +893,7 @@ describe('入力を書き換えない（C4）', () => {
     save = f(save, { type: 'next' })
     save = f(save, { type: 'advance' })
     save = fightUntilEnd(deepFreeze(save), frozen, false)
-    save = f(save, { type: 'restartArea' })
+    save = f(save, { type: 'restartStage' })
     save = f(save, { type: 'advance' })
     save = fightUntilEnd(deepFreeze(save), frozen, false)
     save = f(save, { type: 'exit' })

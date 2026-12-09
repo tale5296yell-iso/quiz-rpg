@@ -1,5 +1,6 @@
 // 1エリアを自動で遊ぶ（design.md 7.3・10章、M2 の 2.8）。テストと pnpm sim で共用する。
 // 新しいプレイヤー（またはテストが渡した save）から始め、エリアを初めてクリアするまで、step を呼び続ける。
+// ステージ制（M13 の D6）：ステージ1から順に［つぎの ステージへ］で進む。ザコに負けたら同じステージの頭から。
 // プレイヤーの動きは、ゲームの乱数とは別の乱数で決める（ゲームの展開を変えないように）。
 
 import type { Save } from '../data/saveSchema.ts'
@@ -12,6 +13,7 @@ import { nextFloat, nextInt, type RngState, seedRng } from './random.ts'
 import { type ActionBody, step } from './run.ts'
 import { isHpDanger, isWeaknessKnown, lossStreakOf, newSave } from './save.ts'
 import { canCast, canPrepareSpecial } from './spells.ts'
+import { isStageClearScene } from './stages.ts'
 import type { GenreId, PreparedKind, SpellId, Stars } from './types.ts'
 
 /** 出題された問題を「知っている」確率（知らなければ、残っている選択肢から当てずっぽう） */
@@ -41,8 +43,8 @@ export type SimPolicy = {
    */
   readonly spells: 'use' | 'healOnly' | 'none'
   /**
-   * ボスに負けたとき：もういちど（4.10 のおすすめ）／連敗が recommendRetryAfterBossLosses に達したら入口から
-   * （v2.3 までのおすすめ。比べるために残す）
+   * ボスに負けたとき：もういちど（4.10 のおすすめ）／連敗が recommendRetryAfterBossLosses に達したら
+   * さいごの ステージの はじめから（v2.3 までのおすすめ「入口から」の読み替え。比べるために残す）
    */
   readonly afterBossLoss: 'retry' | 'walkAfterStreak'
   /**
@@ -69,6 +71,10 @@ export type SimResult = {
   readonly firstTryClear: boolean
   readonly bossLosses: number
   readonly zakoLosses: number
+  /** ステージごとの、ザコに負けた回数（index = ステージの番号。最後のステージはボスの前のザコだけ） */
+  readonly zakoLossesByStage: readonly number[]
+  /** ボスへの初挑戦で勝った */
+  readonly bossFirstTryWin: boolean
   /** 初クリアまでに答えた問題の数（すべての挑戦の合計。チュートリアル戦を含み、呪文は含めない） */
   readonly questions: number
   readonly firstBossLevel: number | null
@@ -154,6 +160,7 @@ export function simulateArea(params: SimulateParams): SimResult {
   let firstBossLevel: number | null = null
   let bossLosses = 0
   let zakoLosses = 0
+  const zakoLossesByStage: number[] = []
   let questions = 0
   let clearLevel: number | null = null
   const bossBattles: BossBattle[] = []
@@ -168,6 +175,12 @@ export function simulateArea(params: SimulateParams): SimResult {
   let cleared = false
 
   const level = () => playerLevel(save.progress.exp, balance).level
+  const areaOf = () => {
+    const found = ctx.index.areaById.get(areaId)
+    if (found === undefined) throw new Error(`エリアがありません: ${areaId}`)
+    return found
+  }
+  const area = areaOf
   const cast = (spell: SpellId): boolean => {
     if (!canCast(save, spell, ctx)) return false
     const run = save.run
@@ -182,7 +195,7 @@ export function simulateArea(params: SimulateParams): SimResult {
   }
   const preparedNow = (): PreparedKind | null => save.run?.battle?.prepared ?? null
 
-  doStep({ type: 'startArea', areaId, seed: params.seed })
+  doStep({ type: 'startStage', areaId, stageIndex: 0, seed: params.seed })
 
   while (!cleared && questions < maxQuestions) {
     const run = save.run
@@ -278,7 +291,7 @@ export function simulateArea(params: SimulateParams): SimResult {
           clearLevel = level()
           cleared = true
         }
-        doStep({ type: 'next' })
+        doStep({ type: isStageClearScene(save, area()) ? 'nextStage' : 'next' })
         break
       case 'lost':
         if (battle.isTutorial) tutorialLosses += 1
@@ -288,10 +301,11 @@ export function simulateArea(params: SimulateParams): SimResult {
           const walk =
             policy.afterBossLoss === 'walkAfterStreak' &&
             lossStreakOf(save, areaId).boss >= balance.relief.recommendRetryAfterBossLosses
-          doStep({ type: walk ? 'restartArea' : 'retryBoss' })
+          doStep({ type: walk ? 'restartStage' : 'retryBoss' })
         } else {
           zakoLosses += 1
-          doStep({ type: 'restartArea' })
+          zakoLossesByStage[run.stageIndex] = (zakoLossesByStage[run.stageIndex] ?? 0) + 1
+          doStep({ type: 'restartStage' })
         }
         break
     }
@@ -302,6 +316,11 @@ export function simulateArea(params: SimulateParams): SimResult {
     firstTryClear: cleared && bossLosses === 0 && zakoLosses === 0,
     bossLosses,
     zakoLosses,
+    zakoLossesByStage: Array.from(
+      { length: areaOf().stages.length },
+      (_, i) => zakoLossesByStage[i] ?? 0,
+    ),
+    bossFirstTryWin: bossBattles[0]?.won === true,
     questions,
     firstBossLevel,
     clearLevel,

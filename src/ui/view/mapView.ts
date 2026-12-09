@@ -6,7 +6,7 @@ import type { Save } from '../../data/saveSchema.ts'
 import type { Area, ArtCatalog, Backdrop } from '../../data/schema.ts'
 import type { GameContext } from '../../game/context.ts'
 import { implementedSpells, playerLevel, unlockedAreaIds } from '../../game/progression.ts'
-import type { GenreId } from '../../game/types.ts'
+import { areaBestCombo, areaMonsterIds, lastStageIndex, stageRecordOf } from '../../game/stages.ts'
 import type { Insets, Placement, Size } from './placeView.ts'
 import { placeArt } from './placeView.ts'
 
@@ -117,7 +117,7 @@ export function areaBestiary(
   area: Area,
   save: Save,
 ): { readonly met: number; readonly weaknessKnown: number; readonly total: number } {
-  const ids = [...new Set([...area.monsterIds, area.bossId])]
+  const ids = areaMonsterIds(area)
   const entries = ids.flatMap((id) => save.bestiary[id] ?? [])
   return {
     met: entries.length,
@@ -131,6 +131,10 @@ export type NextGoal =
   | { readonly kind: 'zukan'; readonly left: number }
   | { readonly kind: 'weakness'; readonly left: number }
   | { readonly kind: 'spell'; readonly level: number }
+  /** まだ記録のないステージ（0 始まり。M13 の D4） */
+  | { readonly kind: 'stage'; readonly index: number }
+  /** ボスのステージの記録（クリアまでの問題数）がまだない */
+  | { readonly kind: 'boss' }
   | { readonly kind: 'record'; readonly bestCombo: number }
 
 export function nextGoal(save: Save, area: Area, ctx: GameContext): NextGoal {
@@ -143,45 +147,25 @@ export function nextGoal(save: Save, area: Area, ctx: GameContext): NextGoal {
     .map((id) => ctx.balance.spells[id].learnLevel)
     .filter((lv) => lv > level)
   if (upcoming.length > 0) return { kind: 'spell', level: Math.min(...upcoming) }
-  return { kind: 'record', bestCombo: save.records[area.id]?.bestCombo ?? 0 }
+  // 記録の更新はステージの記録で判定する（M13 の D4）
+  const record = save.records[area.id]
+  const last = lastStageIndex(area)
+  for (let i = 0; i < last; i++) {
+    if (stageRecordOf(record, area, i) === null) return { kind: 'stage', index: i }
+  }
+  if ((stageRecordOf(record, area, last)?.fewestQuestions ?? null) === null) return { kind: 'boss' }
+  return { kind: 'record', bestCombo: areaBestCombo(record) }
 }
 
-/** エリアの窓（入り口を押したとき）の中身 */
+/** 入り口の窓（まだ行けない・準備中の入り口を押したとき）の中身。遊べる入り口はステージ一覧へ（M13 の D4） */
 export type AreaSheet =
-  | {
-      readonly kind: 'play'
-      readonly area: Area
-      /** テーマのジャンル（「○○に よわい モンスターが おおい みたい」。M10 の D4 で B） */
-      readonly theme: readonly GenreId[]
-      readonly record: Save['records'][string] | null
-      readonly zukan: ReturnType<typeof areaBestiary>
-      /** つぎの目標（クリア済みのときだけ） */
-      readonly goal: NextGoal | null
-      /** 主なボタン：続きから／いく（はじめて）／もういちど いく（クリア済み） */
-      readonly action: 'continue' | 'enter' | 'replay'
-      /** ほかのエリアに進行中の run があって入れない */
-      readonly blocked: boolean
-    }
   | { readonly kind: 'soon'; readonly name: string }
   | { readonly kind: 'locked'; readonly name: string; readonly prevName: string | null }
 
-export function areaSheet(spot: SpotView, save: Save, ctx: GameContext): AreaSheet {
-  const area = spot.area
-  if (area === undefined || !spot.playable) {
-    return spot.marks.soon
-      ? { kind: 'soon', name: spot.name }
-      : { kind: 'locked', name: spot.name, prevName: spot.prevName }
-  }
-  const cleared = save.progress.clearedAreaIds.includes(area.id)
-  const runHere = save.run?.areaId === area.id
-  return {
-    kind: 'play',
-    area,
-    theme: area.theme,
-    record: save.records[area.id] ?? null,
-    zukan: areaBestiary(area, save),
-    goal: cleared ? nextGoal(save, area, ctx) : null,
-    action: runHere ? 'continue' : cleared ? 'replay' : 'enter',
-    blocked: save.run !== null && !runHere,
-  }
+/** 入り口を押したときの窓（遊べる入り口なら null：窓を出さずにステージ一覧へ切り替える） */
+export function areaSheet(spot: SpotView): AreaSheet | null {
+  if (spot.area !== undefined && spot.playable) return null
+  return spot.marks.soon
+    ? { kind: 'soon', name: spot.name }
+    : { kind: 'locked', name: spot.name, prevName: spot.prevName }
 }

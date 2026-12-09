@@ -37,6 +37,8 @@ export const BATTLE = {
   /** ザコに勝った結果のまとめの、ボスまでの残り（M3 の D31・10.10） */
   bossAhead: t('bubble', 'あと <n>{匹|ひき}で ボス！'),
   bossNext: t('bubble', 'いよいよ ボスだ！'),
+  /** ボスのいないステージで、ステージクリアまでの残り（M13 の D4） */
+  stageAhead: t('bubble', 'あと <n>{匹|ひき}で ステージ クリア！'),
   areaCleared: t('bubble', '<area> クリア！'),
   /** コンボの ほめる表示（戦闘中は数字を出さず、しきい値のときだけ。M9 の D13） */
   praise: t('label', '<n> れんぞく {正解|せいかい}！'),

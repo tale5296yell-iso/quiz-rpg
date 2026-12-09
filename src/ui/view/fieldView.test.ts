@@ -20,39 +20,52 @@ const catalog: ArtCatalog = {
     }),
   ),
 }
-const area = (fields: string[]): Area => ({
+/** ステージごとの道の絵（undefined なら絵なし）。どのステージもザコ2体 */
+const area = (fields: (string | undefined)[]): Area => ({
   id: 'forest',
   order: 1,
   name: 'もり',
   theme: ['ikimono'],
-  stageCount: 4,
-  monsterIds: ['a'],
+  stages: fields.map((field) =>
+    field === undefined
+      ? { zakoCount: 2, monsterIds: ['a'] }
+      : { zakoCount: 2, monsterIds: ['a'], field },
+  ),
   bossId: 'b',
-  art: { field: fields },
 })
 
-describe('fieldSceneFor', () => {
-  const four = area(['f1', 'f2', 'f3', 'f4'])
-  it('森（ザコ4・絵4）：入口 → 小川 → こけ → こけ（夕暮れ）→ ボスの手前', () => {
-    const scenes = [0, 1, 2, 3, 4].map((i) => fieldSceneFor(four, i, catalog))
+describe('fieldSceneFor（M13 の D1：道の絵はステージの field）', () => {
+  // 森：入口 → 小川 → 小川（夕暮れ）→ こけ → ボスの手前
+  const forest = area(['f1', 'f2', 'f2', 'f3', 'f4'])
+  it('ステージの中では同じ絵。前のステージと同じ絵なら夕暮れ', () => {
+    const scenes = [0, 1, 2, 3, 4].map((stage) => fieldSceneFor(forest, stage, 1, catalog))
     expect(scenes.map((s) => [s.name, s.dusk, s.boss])).toEqual([
       ['f1', false, false],
       ['f2', false, false],
+      ['f2', true, false],
       ['f3', false, false],
-      ['f3', true, false],
-      ['f4', false, true],
+      ['f4', false, false],
     ])
+    expect(fieldSceneFor(forest, 0, 0, catalog).name).toBe('f1')
   })
 
-  it('絵が1枚なら全部その絵、0枚・エリアなしなら絵なし', () => {
-    const one = area(['f2'])
-    expect([0, 3, 4].map((i) => fieldSceneFor(one, i, catalog).name)).toEqual(['f2', 'f2', 'f2'])
-    expect(fieldSceneFor(area([]), 0, catalog)).toMatchObject({ name: null, backdrop: null })
-    expect(fieldSceneFor(undefined, 0, catalog).name).toBeNull()
+  it('最後のステージでザコを全部倒したらボスの手前（夕暮れは重ねない）', () => {
+    expect(fieldSceneFor(forest, 4, 2, catalog)).toMatchObject({
+      name: 'f4',
+      boss: true,
+      dusk: false,
+    })
+    // 最後でないステージでは、ザコを全部倒してもボスではない
+    expect(fieldSceneFor(forest, 1, 2, catalog).boss).toBe(false)
   })
 
-  it('art.json にない絵は絵なし', () => {
-    expect(fieldSceneFor(area(['nai']), 0, catalog).name).toBeNull()
+  it('絵のないステージ・エリアなし・art.json にない絵は、絵なし', () => {
+    expect(fieldSceneFor(area([undefined]), 0, 0, catalog)).toMatchObject({
+      name: null,
+      backdrop: null,
+    })
+    expect(fieldSceneFor(undefined, 0, 0, catalog).name).toBeNull()
+    expect(fieldSceneFor(area(['nai']), 0, 0, catalog).name).toBeNull()
   })
 })
 

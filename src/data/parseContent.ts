@@ -2,6 +2,7 @@
 // Vite にも fs にも依存しない。読み込み口は src/data/load.ts（画面）と scripts/validate-content.ts（検証）。
 
 import type { Balance } from '../game/balance.ts'
+import { areaZakoIds } from '../game/stages.ts'
 import {
   GENERATED_GENRE_IDS,
   GENRE_IDS,
@@ -286,7 +287,9 @@ function checkArt(
         ? [[area.art.battle, 'battle'] as [string, 'battle']]
         : []),
       ...(area.art?.boss !== undefined ? [[area.art.boss, 'battle'] as [string, 'battle']] : []),
-      ...(area.art?.field ?? []).map((name): [string, 'field'] => [name, 'field']),
+      ...area.stages.flatMap((stage): [string, 'field'][] =>
+        stage.field === undefined ? [] : [[stage.field, 'field']],
+      ),
       ...(area.art?.sheet !== undefined ? [[area.art.sheet, 'sheet'] as [string, 'sheet']] : []),
     ]
     for (const [name, kind] of refs) {
@@ -352,7 +355,8 @@ function checkAreas(
 
   for (const area of areas) {
     const where = `areas.json ${area.id}`
-    for (const id of [...area.monsterIds, area.bossId]) {
+    const zakoIds = areaZakoIds(area)
+    for (const id of [...zakoIds, area.bossId]) {
       if (!monsterById.has(id)) {
         error(where, `モンスター ${id} が monsters.json にありません`)
       }
@@ -367,13 +371,25 @@ function checkAreas(
       if (!monsterById.has(id)) error(where, `隠しモンスター ${id} が monsters.json にありません`)
       used.add(id)
     }
-    if (area.monsterIds.includes(area.bossId)) {
-      error(where, `ボス ${area.bossId} が、ザコ（monsterIds）にも入っています`)
+    if (zakoIds.includes(area.bossId)) {
+      error(where, `ボス ${area.bossId} が、ザコ（ステージの monsterIds）にも入っています`)
     }
+    // ステージ（M13 の D1）：ザコの種類が足りなければ警告（ロジックは重複を許す）
+    area.stages.forEach((stage, i) => {
+      if (stage.monsterIds.length < stage.zakoCount) {
+        warning(
+          `${where} stages[${i}]`,
+          `ザコ ${stage.zakoCount} 体に対して、出るザコが ${stage.monsterIds.length} 種です（同じザコが重なります）`,
+        )
+      }
+    })
     if (area.tutorialMonsterId !== undefined) {
       const tutorial = monsterById.get(area.tutorialMonsterId)
-      if (!area.monsterIds.includes(area.tutorialMonsterId)) {
-        error(where, `チュートリアルのザコ ${area.tutorialMonsterId} が monsterIds にありません`)
+      if (!(area.stages[0]?.monsterIds ?? []).includes(area.tutorialMonsterId)) {
+        error(
+          where,
+          `チュートリアルのザコ ${area.tutorialMonsterId} が、ステージ1の monsterIds にありません`,
+        )
       } else if (tutorial !== undefined && !area.theme.includes(tutorial.weakness)) {
         error(
           where,
@@ -383,7 +399,7 @@ function checkAreas(
     }
 
     // 弱点の割り当てルール（4.9）
-    const zako = area.monsterIds.flatMap((id) => monsterById.get(id) ?? [])
+    const zako = zakoIds.flatMap((id) => monsterById.get(id) ?? [])
     const theme: readonly GenreId[] = area.theme
     const themeCount = zako.filter((m) => theme.includes(m.weakness)).length
     const ratio = zako.length === 0 ? 0 : themeCount / zako.length
@@ -427,7 +443,9 @@ function checkAreas(
       `ボスの攻撃力（${boss.attack}）で、レベルアップ時の最大HPの増加（${balance.player.hpPerLevel}）が割り切れません（design.md 7.1）`,
     )
   }
-  const zakoExp = first.monsterIds.flatMap((id) => monsterById.get(id)?.exp ?? [])
+  const zakoExp = (first.stages[0]?.monsterIds ?? []).flatMap(
+    (id) => monsterById.get(id)?.exp ?? [],
+  )
   const lv2 = balance.expTable[1]
   if (zakoExp.length > 0 && lv2 !== undefined && lv2 > Math.min(...zakoExp) * 2) {
     warning(
@@ -451,7 +469,7 @@ function computeReadiness(
     GENERATED.includes(genre) || (countByGenre.get(genre) ?? 0) > 0
 
   for (const area of [...areas].sort((a, b) => a.order - b.order)) {
-    const ids = [...area.monsterIds, area.bossId]
+    const ids = [...areaZakoIds(area), area.bossId]
     const missing = new Map<GenreId, string[]>()
     for (const id of ids) {
       const m = monsterById.get(id)

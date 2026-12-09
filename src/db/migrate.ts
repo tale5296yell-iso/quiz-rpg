@@ -2,10 +2,10 @@
 // schemaVersion を見て、1段ずつ新しい形に変える。
 // 形を変えるときは、CURRENT_SCHEMA_VERSION を上げ、MIGRATIONS[旧版] に「旧版 → 旧版+1」の関数を足し、テストを加える。
 // 移行の関数は unknown を受け取って unknown を返す（結果は、この後で Zod が検証する）。入力は書き換えない。
-// v2（M7）は M12 の公開まで確定しない。それまでに v2 の形を変えるときは、版を上げずに MIGRATIONS[1] とテストを直す（M7 の D7）。
+// v2 は M12 で公開して確定した。v3（M13）は M13 の公開まで確定しない。それまでに v3 の形を変えるときは、版を上げずに MIGRATIONS[2] とテストを直す。
 
 /** 今のアプリが書く保存データの版（saveSchema.ts の schemaVersion と同じ） */
-export const CURRENT_SCHEMA_VERSION = 2
+export const CURRENT_SCHEMA_VERSION = 3
 
 export type Migration = (raw: unknown) => unknown
 
@@ -62,7 +62,37 @@ function migrateV1toV2(raw: unknown): unknown {
   }
 }
 
-export const MIGRATIONS: MigrationTable = { 1: migrateV1toV2 }
+/** v2 のエリアの記録（{ clears, bestCombo, fewestQuestions, noDamageClear }）を v3 の形にする */
+function migrateRecordV2(record: unknown): unknown {
+  if (!isObject(record)) return record
+  return {
+    clears: record.clears,
+    stages: {},
+    // 今の記録はボスのステージの記録に移す。最少問題数は新しいルールで届かないので取り直す（M13 の D2）
+    boss: {
+      clears: record.clears,
+      bestCombo: record.bestCombo,
+      fewestQuestions: null,
+      noDamageClear: record.noDamageClear,
+    },
+  }
+}
+
+/**
+ * v2 → v3（M13：エリアの中のステージ）。コンテンツを見ずに書ける形にした（M13 の D2）。
+ * reachedStage は空（クリア済みのエリアは計算で全ステージ）。記録はボスのステージの枠へ（最少問題数は null）。
+ * 進行中の run は捨てる（地図から入り直すと、ステージ一覧で一番奥が選ばれている）。run を捨てるので events も空に
+ */
+function migrateV2toV3(raw: unknown): unknown {
+  if (!isObject(raw)) return raw
+  const progress = isObject(raw.progress) ? { ...raw.progress, reachedStage: {} } : raw.progress
+  const records = isObject(raw.records)
+    ? Object.fromEntries(Object.entries(raw.records).map(([id, r]) => [id, migrateRecordV2(r)]))
+    : raw.records
+  return { ...raw, schemaVersion: 3, progress, records, run: null, events: [] }
+}
+
+export const MIGRATIONS: MigrationTable = { 1: migrateV1toV2, 2: migrateV2toV3 }
 
 export type MigrateFailure = 'notObject' | 'noVersion' | 'newerVersion' | 'noMigration' | 'invalid'
 

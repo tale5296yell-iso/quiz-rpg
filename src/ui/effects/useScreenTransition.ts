@@ -43,7 +43,8 @@ function spotTargets(kind: TransitionKind, areaId: string | null): readonly stri
   return kind === 'enter' ? ['.sheetm', ...spot] : spot
 }
 
-const areaOf = (state: AppState): string | null => currentSave(state)?.run?.areaId ?? null
+const areaOf = (state: AppState): string | null =>
+  currentSave(state)?.run?.areaId ?? (state.route === 'stages' ? state.stageAreaId : null)
 
 /**
  * 寄る先（targets の最初に見つかった要素の真ん中）を、画面の要素の中での割合と、画面の上での位置で CSS の変数に書く。

@@ -1,0 +1,43 @@
+# e2e（Playwright）は手動でだけ回す（2026-12-09、ユーザーの指示）。毎プッシュでは重く、無料枠も使うため。
+# 回すのは、ユーザーに頼まれたときと、公開（pnpm release）の前。
+#   gh workflow run e2e.yml --ref <ブランチ名>   （--ref を省くと main）
+#   gh run list --workflow e2e.yml               （結果を見る。落ちたら gh run view <番号> --log-failed）
+# GitHub の画面の Actions → e2e → Run workflow からも回せる。
+# 本番のビルドに対する e2e（M12 の D2）も含むので、pnpm build をしてから回す。
+
+name: e2e
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: e2e-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # package.json の packageManager（pnpm の版）を使う
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - name: ビルド（本番のビルドに対する e2e で dist を使う）
+        run: pnpm build
+      - name: e2e の準備（Chromium）
+        run: pnpm exec playwright install --with-deps chromium
+      - name: e2e
+        run: pnpm e2e
+      # 落ちたときだけでなく、いつも残す（M12 の D2：森のクリアの通しの画面写真を、いそがブラウザで見て確かめる）
+      - name: e2e の記録と画面写真を残す
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-results
+          path: test-results
+          retention-days: 7
+          if-no-files-found: ignore

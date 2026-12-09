@@ -915,19 +915,26 @@ Between the landmarks: green hills, rivers with small wooden bridges where the r
 
 #### 1枚目（いちばん下：1〜4）（`map-world-v03-1`）
 
+作り直し（2026-12-09、いそ）：最初の1枚目は草原と土の道ばかりで、2枚目（下が雪原）ともつながらなかった。2〜4枚目と同じく地域ごとに地面と道を変え、上のふちの近くを雪にした。
+
 - Gemini：新しいチャット
-- 添付：今の地図（`map-world-v03.jpeg`。絵柄の見本。並べ方はまねさせない）
-- 保存する名前：`content/art/raw/map-world-v03-1.jpg`
+- 添付：2枚目の絵（`content/art/raw/map-world-v03-2.jpeg`。絵柄の見本だけ）
+- 保存する名前：`content/art/raw/map-world-v03-1.jpg`（上書き）
 
 ```
-Use exactly the same art style as the attached image (outline, shading, colors, level of detail). The attached image is only a style reference: do not copy its layout.
+Use exactly the same art style as the attached image (outline, shading, colors, level of detail). The attached image shows a different part of the same world: use it only as a style reference. Use a completely different layout, terrain and road shape; do not copy it.
 Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
-One part of a big illustrated fantasy world map for an adventure game, seen from above at a gentle angle, like a picture-book map. Vertical 9:16 image. This is one of four map pieces that will be stacked vertically to make one long map, so the edges must be easy to connect: a single winding dirt road enters the image at the exact center of the bottom edge and leaves the image at the exact center of the top edge. Only four landmarks in this piece, placed far apart with wide open landscape between them, so the world feels vast: landmark A at about 30% from the left and 80% from the top, landmark B at about 70% from the left and 60% from the top, landmark C at about 30% from the left and 40% from the top, landmark D at about 70% from the left and 20% from the top. The road visits A, B, C, D in this order, zigzagging, with small wooden bridges where it crosses rivers. Each landmark is big and easy to recognize, with clear empty space around it.
-The sunny lowlands and the coast at the start of the journey. Landmark A: a sunny forest with one giant friendly tree that has a little round door. Landmark B: a seaside cave in rocky cliffs by the sea, with glowing pink and amber crystals at its mouth and tide pools in front; the sea fills the right edge around it. Landmark C: a sandy desert with a stepped pyramid, broken pillars and a small oasis with palm trees. Landmark D: a small island in a lake, covered with giant fruit trees (apples, oranges, grapes) and a little round house shaped like a fruit, reached by a wooden bridge. Between them: wide green meadows, flower fields, small farms, a river, a lighthouse on the coast, birds.
+One part of a big illustrated fantasy world map for an adventure game, seen from above at a gentle angle, like a picture-book map. Vertical 9:16 image. This is one of four map pieces that will be stacked vertically to make one long map: a single winding road enters the image at the exact center of the bottom edge and leaves the image at the exact center of the top edge. Only four landmarks in this piece, placed far apart, so the world feels vast: landmark A at about 30% from the left and 80% from the top, landmark B at about 70% from the left and 60% from the top, landmark C at about 30% from the left and 40% from the top, landmark D at about 70% from the left and 20% from the top. The road visits A, B, C, D in this order. Each landmark is big and easy to recognize.
+IMPORTANT: each landmark sits in its own distinct region with its own ground, plants and colors, and the road itself changes to match each region (different surface, width and details). The regions blend into each other with natural transitions. Only small patches of plain green grass; most of the image shows these different kinds of land, so the map feels varied and full of adventure.
+The sunny lowlands and the coast at the start of the journey, getting cooler toward the top.
+Region of landmark A (bottom left): a lush, sunny green forest with big round trees, ferns, mushrooms and flowers. Landmark A is one giant friendly tree with a little round door. Here the road is a soft forest trail with roots, fallen leaves and small stepping logs.
+Region of landmark B (right): a rocky coast with sandy beaches and sea cliffs; the sea fills the right edge. Landmark B is a seaside cave in the cliffs, with glowing pink and amber crystals at its mouth and tide pools in front, and a lighthouse nearby. Here the road becomes a sandy beach path with shells, then a wooden boardwalk along the cliffs.
+Region of landmark C (left): a golden desert with soft sand dunes, cacti and an oasis with palm trees. Landmark C is a stepped pyramid with broken pillars around it. Here the road becomes a sandy track marked by small stones and old pillars.
+Region of landmark D (right): a calm blue lake surrounded by orchards and flower meadows. Landmark D is a small island in the lake, covered with giant fruit trees (apples, oranges, grapes) and a little round house shaped like a fruit. Here the road becomes a long wooden bridge across the lake.
+Above landmark D, near the top edge, the land turns cooler: the road climbs into hills with pine trees and the first patches of snow, and just below the top cloud band the ground is covered with snow (it continues into a snowy area in the next piece).
 Along the very top edge, draw a soft horizontal band of fluffy white clouds across the whole width (about 6% of the image height); the road passes through the clouds at the center. The bottom edge is plain land (this is the start of the world).
 Do not draw any fog. No text, no labels, no numbers, no characters, no creatures.
 ```
-
 
 #### 2枚目（5〜8）（`map-world-v03-2`）
 
@@ -1039,3 +1046,4 @@ Do not draw any fog. No text, no labels, no numbers, no characters, no creatures
 - 2026-12-09：16エリアの名前（ふりがな記法）を 7.1 に足した
 - 2026-12-09：地図を4枚に分けて作る指示文（5.4）を足した。1枚の版（5.2）は試して、せまかった
 - 2026-12-09：5.4 の2〜4枚目を、地域ごとに地面と道を変える文に書き直した（草原ばかりで単調だった）
+- 2026-12-09：5.4 の1枚目も同じ考え方で書き直し、上のふちを雪にして2枚目とつながるようにした

@@ -9,7 +9,7 @@
     "exp": 5,
     "weakness": "ikimono",
     "art": { "emoji": "🍄", "image": "kinokon" },
-    "description": "{森|もり}の あちこちに ひょっこり はえてくる。どこから きたのかは だれも しらない。"
+    "description": "{森|もり}の あちこちに ひょっこり {生|は}えてくる。どこから {来|き}たのかは {誰|だれ}も {知|し}らない。"
   },
   {
     "id": "mokomoko-forest",
@@ -21,7 +21,7 @@
     "exp": 6,
     "weakness": "ikimono",
     "art": { "emoji": "🐑", "image": "mokomoko" },
-    "description": "ふわふわの けで、どんな こうげきも ぽよんと はねかえす…つもり。"
+    "description": "ふわふわの {毛|け}で、どんな {攻撃|こうげき}も ぽよんと {跳|は}ね{返|かえ}す…つもり。"
   },
   {
     "id": "donguri-forest",
@@ -33,7 +33,7 @@
     "exp": 7,
     "weakness": "ikimono",
     "art": { "emoji": "🌰", "image": "donguri" },
-    "description": "あきに なると なかまが どんどん ふえる。ころがって にげるのが とくい。"
+    "description": "{秋|あき}に なると {仲間|なかま}が どんどん {増|ふ}える。{転|ころ}がって {逃|に}げるのが {得意|とくい}。"
   },
   {
     "id": "hanapyon-forest",
@@ -45,7 +45,7 @@
     "exp": 7,
     "weakness": "ikimono",
     "art": { "emoji": "🌼", "image": "hanapyon" },
-    "description": "あさは つぼみ、ひるは まんかい。きげんで いろが かわる。"
+    "description": "{朝|あさ}は つぼみ、{昼|ひる}は {満開|まんかい}。{機嫌|きげん}で {色|いろ}が {変|か}わる。"
   },
   {
     "id": "maimain-forest",
@@ -57,7 +57,7 @@
     "exp": 6,
     "weakness": "rika",
     "art": { "emoji": "🐌", "image": "maimain" },
-    "description": "くもりの ひは そわそわ。あしたの てんきが わかるらしい。"
+    "description": "{曇|くも}りの {日|ひ}は そわそわ。{明日|あした}の {天気|てんき}が {分|わ}かるらしい。"
   },
   {
     "id": "fukuron-forest",
@@ -69,7 +69,7 @@
     "exp": 8,
     "weakness": "nazonazo",
     "art": { "emoji": "🦉", "image": "fukuron" },
-    "description": "よるの {森|もり}で だれかに といかけを しては、ひとりで わらっている。"
+    "description": "{夜|よる}の {森|もり}で {誰|だれ}かに {問|と}いかけを しては、{一人|ひとり}で {笑|わら}っている。"
   },
   {
     "id": "nossori-forest",
@@ -81,7 +81,7 @@
     "exp": 7,
     "weakness": "rekishi",
     "art": { "emoji": "🐢", "image": "nossori" },
-    "description": "とても ながいき。{森|もり}が できる まえの ことも おぼえている。"
+    "description": "とても {長生|ながい}き。{森|もり}が できる {前|まえ}の ことも {覚|おぼ}えている。"
   },
   {
     "id": "bunbun-forest",
@@ -93,7 +93,7 @@
     "exp": 6,
     "weakness": "sansu",
     "art": { "emoji": "🐝", "image": "bunbun" },
-    "description": "すの へやの かずを いつも かぞえている。かたちにも こだわりが あるらしい。"
+    "description": "{巣|す}の {部屋|へや}の {数|かず}を いつも {数|かぞ}えている。{形|かたち}にも こだわりが あるらしい。"
   },
   {
     "id": "piyokoro-forest",
@@ -105,7 +105,7 @@
     "exp": 6,
     "weakness": "geijutsu",
     "art": { "emoji": "🐤", "image": "piyokoro" },
-    "description": "あさ いちばんに うたいだす。その うたを きくと、なぜか おどりたくなる。"
+    "description": "{朝|あさ} {一番|いちばん}に {歌|うた}いだす。その {歌|うた}を {聞|き}くと、なぜか {踊|おど}りたくなる。"
   },
   {
     "id": "kumagon-forest",
@@ -117,6 +117,6 @@
     "exp": 30,
     "weakness": "tabemono",
     "art": { "emoji": "🐻", "image": "kumagon" },
-    "description": "{森|もり}の ぬし。おなかが すくと、とたんに きげんが わるくなる。"
+    "description": "{森|もり}の {主|ぬし}。おなかが すくと、とたんに {機嫌|きげん}が {悪|わる}くなる。"
   }
 ]

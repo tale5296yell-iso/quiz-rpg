@@ -90,15 +90,35 @@
   flex: none;
   padding: 0 6px;
 }
-/* クリアの画面：枠の中に1行ずつ */
-.mission-list-clear > li {
-  padding: 4px 10px;
+/* クリアの画面：1枚の板に3行を詰めて並べる（レベルアップ・呪文の行が出る初めてのクリアでも、375×550 でスクロールしないように） */
+.mission-list-clear {
+  gap: 2px;
+  padding: 5px 10px;
   border-radius: 6px;
   background: rgb(11 26 36 / 0.66);
 }
+.mission-list-clear > li {
+  font-size: 13px;
+  line-height: 1.5;
+}
 .mission-list-clear .crown {
-  width: 24px;
-  height: 24px;
+  width: 18px;
+  height: 18px;
+}
+.mission-list-clear .clr-new {
+  font-size: 9px;
+  line-height: 1.5;
+}
+/* いちばん低い画面（375×550）：板の余白も詰める */
+@media (max-height: 600px) {
+  .mission-list-clear {
+    gap: 0;
+    padding: 2px 10px;
+  }
+  .over-screen .clr-card {
+    gap: 5px;
+    padding: 8px;
+  }
 }
 
 /* ステージのカード（縦に並べる。ユーザーの指摘で、道のように並べた丸い札から改めた）。

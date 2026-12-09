@@ -1053,7 +1053,7 @@
 .clr {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
   height: calc(100dvh - 40px);
   min-height: 500px;
   max-height: 820px;
@@ -1080,7 +1080,8 @@
 .clr-hero {
   position: relative;
   flex: 1 1 0;
-  min-height: 96px;
+  /* 375×667 の初めてのクリア（レベルアップ・呪文・ミッションの行）でも収まる高さ */
+  min-height: 84px;
   margin: 0;
   display: flex;
   flex-direction: column;
@@ -1209,8 +1210,9 @@
   /* 画面の文字の影（下に 2px の濃い影）を受け継ぐと、明るい札の上で字が二重にぶれて見えた（ユーザーの指摘） */
   text-shadow: none;
 }
-/* 短い画面：余白を詰め、印を小さくする（ボスの絵は余った高さで先に小さくなる） */
-@media (max-height: 600px) {
+/* 短い画面：余白を詰め、印を小さくする（ボスの絵は余った高さで先に小さくなる）。
+   375×667 でも、初めてのクリア（レベルアップ・呪文・ミッションの行）が収まるよう 700px 以下に効かせる */
+@media (max-height: 700px) {
   .over-screen .over {
     padding-block: 12px;
   }
@@ -1222,14 +1224,15 @@
   .clr-head .over-title {
     font-size: 24px;
   }
+  /* 行の多い初めてのクリア（レベルアップ・呪文・ミッション）では、ボスの絵は「倒した！」の一言だけになるまで縮む */
   .clr-hero {
-    min-height: 64px;
+    min-height: 40px;
   }
   .clr-hero .over-head {
     font-size: 16px;
   }
   .clr-card {
-    gap: 8px;
+    gap: 6px;
     padding: 10px;
   }
   .clr-gain {

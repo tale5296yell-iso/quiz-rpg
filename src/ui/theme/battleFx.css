@@ -85,7 +85,7 @@
   animation: bfx-warn 1.9s ease-in-out forwards;
 }
 .bfx-warn b {
-  font-size: 30px;
+  font-size: 24px;
   letter-spacing: 0.2em;
   color: #ffe0d8;
   text-shadow:
@@ -93,6 +93,8 @@
     0 3px 0 #3a0000;
   animation: bfx-blink 0.3s steps(2) 4;
 }
+/* 字の大きさは、ふつうの文（17px）と釣り合うよう抑えた（ユーザーの指摘、2026-12-09）。
+   ボスの警告 30→24、効果抜群の帯 30→22、ひっさつのカットイン 48→34、ダメージの数 44/58/74→34/40/48、受けたダメージ 34→28、回復 30→26 */
 /* 帯・文字は舞台（画面の高さ − HUD 約395px）の中ほどに出す（メッセージの窓に重ねない） */
 .bfx-banner {
   position: absolute;
@@ -101,7 +103,7 @@
   top: calc((100dvh - 395px) * 0.45);
   text-align: center;
   white-space: nowrap;
-  font-size: 30px;
+  font-size: 22px;
   font-weight: 700;
   letter-spacing: 0.06em;
   color: #fff3b0;
@@ -233,10 +235,10 @@
   position: absolute;
   left: 0;
   right: 0;
-  top: -36px;
+  top: -26px;
   text-align: center;
   white-space: nowrap;
-  font-size: 48px;
+  font-size: 34px;
   font-weight: 700;
   letter-spacing: 0.04em;
   line-height: 1.5;
@@ -361,8 +363,8 @@
 .bfx-dmg {
   position: absolute;
   left: 0;
-  top: -40px;
-  font-size: 44px;
+  top: -32px;
+  font-size: 34px;
   font-weight: 700;
   letter-spacing: -1px;
   white-space: nowrap;
@@ -377,11 +379,11 @@
   animation-delay: var(--delay, 0.12s);
 }
 .bfx-dmg-big {
-  font-size: 58px;
+  font-size: 40px;
 }
 /* ひっさつ のダメージの数：金で大きく、弾む */
 .bfx-dmg-sp {
-  font-size: 74px;
+  font-size: 48px;
   color: #fff3a0;
   -webkit-text-stroke: 3px #6a2a00;
   text-shadow:
@@ -399,14 +401,14 @@
     0 0 16px #ff5a10;
 }
 .bfx-dmg-me {
-  font-size: 34px;
+  font-size: 28px;
   color: #ffd0c8;
   text-shadow:
     0 3px 0 #4a0a0a,
     0 0 12px #ff3a2a;
 }
 .bfx-dmg-heal {
-  font-size: 30px;
+  font-size: 26px;
   color: #c8ffd0;
   -webkit-text-stroke-color: #0a3a14;
   text-shadow:

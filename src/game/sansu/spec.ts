@@ -25,16 +25,47 @@ export type SansuSpec =
       readonly count: number
       readonly paid: number
     }
+  /** 大きな数のかけ算（2桁×2桁、3桁×2桁） */
+  | { readonly kind: 'mulLarge'; readonly a: number; readonly b: number }
+  /** 4桁のひき算 */
+  | { readonly kind: 'subLarge'; readonly a: number; readonly b: number }
+  /** 小数 × 1桁の整数（a は10倍した整数） */
+  | { readonly kind: 'decimalMul'; readonly a: number; readonly b: number }
+  /** 定価の p1% 引きから、さらに p2% 引き */
+  | {
+      readonly kind: 'discountTwice'
+      readonly price: number
+      readonly p1: number
+      readonly p2: number
+    }
+  /** 時速（km）を秒速（m）に直す */
+  | { readonly kind: 'kmhToMps'; readonly kmh: number }
+  /** 4つの数の平均 */
+  | { readonly kind: 'average'; readonly values: readonly number[] }
 
 /** 小数の問題か（値が10倍した整数） */
 export function isDecimal(spec: SansuSpec): boolean {
-  return spec.kind === 'decimalAdd' || spec.kind === 'decimalSub'
+  return spec.kind === 'decimalAdd' || spec.kind === 'decimalSub' || spec.kind === 'decimalMul'
 }
 
 /** 小数を10倍した整数で表すときの倍率 */
 export const TENTHS = 10
 /** 百分率の分母 */
 export const PERCENT = 100
+/** 1km のメートル */
+export const METERS_PER_KM = 1000
+/** 1時間の秒 */
+export const SECONDS_PER_HOUR = 3600
+
+/** 数の合計 */
+export function sumOf(values: readonly number[]): number {
+  return values.reduce((s, v) => s + v, 0)
+}
+
+/** 2回の割引の、1回目の後の値段 */
+export function afterFirstDiscount(spec: { readonly price: number; readonly p1: number }): number {
+  return (spec.price * (PERCENT - spec.p1)) / PERCENT
+}
 
 /** 答え（小数の問題は10倍した整数） */
 export function answerOf(spec: SansuSpec): number {
@@ -59,6 +90,17 @@ export function answerOf(spec: SansuSpec): number {
       return spec.distance / spec.hours
     case 'change':
       return spec.paid - spec.price * spec.count
+    case 'mulLarge':
+    case 'decimalMul':
+      return spec.a * spec.b
+    case 'subLarge':
+      return spec.a - spec.b
+    case 'discountTwice':
+      return (afterFirstDiscount(spec) * (PERCENT - spec.p2)) / PERCENT
+    case 'kmhToMps':
+      return (spec.kmh * METERS_PER_KM) / SECONDS_PER_HOUR
+    case 'average':
+      return sumOf(spec.values) / spec.values.length
   }
 }
 
@@ -140,5 +182,40 @@ export function renderSansu(spec: SansuSpec): SansuText {
         explanation: `${spec.price} × ${spec.count} = ${total}{円|えん}。${spec.paid} − ${total} = ${answer}`,
       }
     }
+    case 'mulLarge': {
+      const ones = spec.b % TENTHS
+      const tens = spec.b - ones
+      return {
+        text: `${spec.a} × ${spec.b} は いくつ？`,
+        explanation: `${spec.a} × ${tens} = ${spec.a * tens}、${spec.a} × ${ones} = ${spec.a * ones}。あわせて ${answer}`,
+      }
+    }
+    case 'subLarge':
+      return {
+        text: `${spec.a} − ${spec.b} は いくつ？`,
+        explanation: `${spec.a} − ${spec.b} = ${answer}`,
+      }
+    case 'decimalMul': {
+      const a = formatTenths(spec.a)
+      return {
+        text: `${a} × ${spec.b} は いくつ？`,
+        explanation: `${spec.a} × ${spec.b} = ${spec.a * spec.b} だから、${a} × ${spec.b} = ${answer}`,
+      }
+    }
+    case 'discountTwice':
+      return {
+        text: `${spec.price}{円|えん}の ${spec.p1}%{引|び}きから、さらに ${spec.p2}%{引|び}きすると なん{円|えん}？`,
+        explanation: `${spec.p1}%{引|び}きで ${afterFirstDiscount(spec)}{円|えん}。その ${spec.p2}%{引|び}きで ${answer}{円|えん}`,
+      }
+    case 'kmhToMps':
+      return {
+        text: `{時速|じそく} ${spec.kmh}km は、{秒速|びょうそく} なんm？`,
+        explanation: `1{時間|じかん}は 3600{秒|びょう}。${spec.kmh * METERS_PER_KM}m ÷ 3600 = ${answer}`,
+      }
+    case 'average':
+      return {
+        text: `${spec.values.join('、')} の 4つの {数|かず}の {平均|へいきん}は？`,
+        explanation: `ぜんぶ たすと ${sumOf(spec.values)}。${sumOf(spec.values)} ÷ ${spec.values.length} = ${answer}`,
+      }
   }
 }

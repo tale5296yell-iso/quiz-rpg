@@ -5,6 +5,13 @@ import type { Question } from '../../data/schema.ts'
 import type { Balance } from '../balance.ts'
 import type { RngState } from '../random.ts'
 import type { Stars } from '../types.ts'
+import {
+  type FractionSpec,
+  formatFraction,
+  fractionAnswer,
+  pickWrongFractions,
+  renderFraction,
+} from './fraction.ts'
 import { pickWrongValues } from './mistakes.ts'
 import { answerOf, formatValue, renderSansu, type SansuSpec } from './spec.ts'
 import { generateStar1 } from './star1.ts'
@@ -13,11 +20,15 @@ import { generateStar3 } from './star3.ts'
 import { generateStar4 } from './star4.ts'
 import { generateStar5 } from './star5.ts'
 
+export type { FractionSpec } from './fraction.ts'
 export type { SansuSpec } from './spec.ts'
+
+/** 生成器が作る問題の構造（整数・小数の問題と、分数の問題） */
+export type AnySansuSpec = SansuSpec | FractionSpec
 
 export type GeneratedSansu = {
   readonly question: Question
-  readonly spec: SansuSpec
+  readonly spec: AnySansuSpec
   readonly next: RngState
 }
 
@@ -56,8 +67,29 @@ export function questionFromSpec(
   }
 }
 
+function questionFromFraction(
+  spec: FractionSpec,
+  wrong: readonly [string, string, string],
+  stars: Stars,
+): Question {
+  const { text, explanation } = renderFraction(spec)
+  return {
+    id: generatedQuestionId(stars),
+    genre: 'sansu',
+    stars,
+    text,
+    correct: formatFraction(fractionAnswer(spec)),
+    wrong: [wrong[0], wrong[1], wrong[2]],
+    explanation,
+  }
+}
+
 export function generateSansu(rng: RngState, stars: Stars, balance: Balance): GeneratedSansu {
   const [spec, r1] = GENERATORS[stars](rng)
+  if (spec.kind === 'fractionAdd') {
+    const [wrong, r2] = pickWrongFractions(r1, spec)
+    return { question: questionFromFraction(spec, wrong, stars), spec, next: r2 }
+  }
   const [wrong, r2] = pickWrongValues(r1, spec, balance.sansuMaxRetries)
   return { question: questionFromSpec(spec, wrong, stars), spec, next: r2 }
 }

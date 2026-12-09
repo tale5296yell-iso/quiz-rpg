@@ -4,7 +4,7 @@
 
 import { at } from '../array.ts'
 import { nextInt, type RngResult, type RngState } from '../random.ts'
-import { answerOf, PERCENT, type SansuSpec, TENTHS } from './spec.ts'
+import { afterFirstDiscount, answerOf, PERCENT, type SansuSpec, sumOf, TENTHS } from './spec.ts'
 
 /** まちがいの選択肢の数（Question.wrong の長さ） */
 const WRONG_COUNT = 3
@@ -63,6 +63,11 @@ function nearValues(x: number): number[] {
   return x >= BASE ? [...near, x + BASE, x - BASE] : near
 }
 
+/** 1の位が正解と同じものだけ残す（1の位だけ計算して選べないように。★4・★5） */
+function sameOnes(x: number, values: readonly number[]): number[] {
+  return values.filter((v) => Number.isInteger(v) && v % BASE === x % BASE)
+}
+
 /** 計算ミスの候補（重複や不正な値を含んでよい。選ぶ側で除く） */
 export function mistakeCandidates(spec: SansuSpec): number[] {
   const x = answerOf(spec)
@@ -112,6 +117,68 @@ export function mistakeCandidates(spec: SansuSpec): number[] {
     case 'change': {
       const total = spec.price * spec.count
       return [total, x + spec.price, x - spec.price, x + BASE, x - BASE, spec.paid - spec.price]
+    }
+    case 'mulLarge': {
+      // 2段目の部分積を、位をずらさずに足す（23 × 47 → 23 × 7 + 23 × 4）
+      const ones = spec.b % BASE
+      const tens = (spec.b - ones) / BASE
+      return sameOnes(x, [
+        spec.a * ones + spec.a * tens,
+        x + BASE,
+        x - BASE,
+        x + 2 * BASE,
+        x - 2 * BASE,
+        x + BASE * BASE,
+        x - BASE * BASE,
+        x + BASE * spec.a,
+        x - BASE * spec.a,
+      ])
+    }
+    case 'subLarge':
+      return sameOnes(x, [
+        subtractWithoutBorrow(spec.a, spec.b),
+        x + BASE,
+        x - BASE,
+        x + BASE * BASE,
+        x - BASE * BASE,
+        x + BASE * BASE * BASE,
+        x - BASE * BASE * BASE,
+        x + 2 * BASE * BASE,
+        x - 2 * BASE * BASE,
+      ])
+    case 'decimalMul':
+      // 10倍した整数で。±1.0、±2.0、小数点の位置ちがい（10倍）、繰り上がりの忘れ
+      return sameOnes(x, [
+        x + BASE,
+        x - BASE,
+        x + 2 * BASE,
+        x - 2 * BASE,
+        x + 3 * BASE,
+        x * TENTHS,
+        multiplyWithoutCarry(spec.a, spec.b),
+      ])
+    case 'discountTwice': {
+      const first = afterFirstDiscount(spec)
+      // 割合をまとめて引く（20%引きの10%引き → 30%引き）、1回だけ引く
+      return [
+        (spec.price * (PERCENT - spec.p1 - spec.p2)) / PERCENT,
+        first,
+        (spec.price * (PERCENT - spec.p2)) / PERCENT,
+        x + BASE * BASE,
+        x - BASE * BASE,
+        x + BASE,
+        x - BASE,
+      ]
+    }
+    case 'kmhToMps': {
+      const step = 5
+      return [x + step, x - step, x + 2 * step, x - 2 * step, spec.kmh / 6, x + 2, x - 2].filter(
+        (v) => v > 0,
+      )
+    }
+    case 'average': {
+      const total = sumOf(spec.values)
+      return [...near, total / (spec.values.length - 1), x + 5, x - 5]
     }
   }
 }

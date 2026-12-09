@@ -46,6 +46,12 @@ import {
   ManifestSchema,
   manifestLayers,
 } from './lib/art-manifest.ts'
+import {
+  clearOutsideColumns,
+  cutColumns,
+  opaqueColumns,
+  proposeColumnRanges,
+} from './lib/art-sheet.ts'
 import { isDirectRun } from './lib/cli.ts'
 import { readJsonFile } from './lib/fs-content.ts'
 
@@ -98,11 +104,67 @@ type MonsterResult = {
   readonly written: string[]
 }
 
+/** 1枚に何体も描いた絵で、この組が左から何体目か（index は 0 から） */
+type SheetSlot = { readonly index: number; readonly count: number }
+
+/**
+ * 1枚に何体も描いた絵から、この組の範囲（clipX）の外を透明にする。
+ * clipX がない（--check では案の範囲で続ける）・体を切っているときは、エラーを足して null を返す
+ */
+function clipSheet(
+  entry: ManifestMonster,
+  layers: readonly { raw: string }[],
+  keyed: readonly RgbaImage[],
+  slot: SheetSlot,
+  check: boolean,
+  out: { lines: string[]; errors: string[]; warnings: string[] },
+): RgbaImage[] | null {
+  const columns = keyed.map(opaqueColumns)
+  const proposal = proposeColumnRanges(columns, slot.count)
+  const range = proposal?.ranges[slot.index]
+  if (proposal === null || range === undefined) {
+    out.errors.push(
+      `${entry.base}: 体と体のすき間が ${slot.count - 1} か所 見つかりません（体どうしが重なっている？）`,
+    )
+    return null
+  }
+  const gapText = proposal.gaps.map(([a, b]) => `${a}〜${b - 1}（${b - a}px）`).join('・')
+  out.lines.push(
+    `clipX の案（${slot.count}体のうち左から ${slot.index + 1}体目。すき間 ${gapText} の真ん中で分ける）: [${range[0]}, ${range[1]}]`,
+  )
+  if (entry.clipX === undefined) {
+    const message = `manifest に clipX がありません。案 [${range[0]}, ${range[1]}] を書きます`
+    // --check では案の範囲で続け、crop の案も出す
+    if (!check) {
+      out.errors.push(message)
+      return null
+    }
+    out.warnings.push(message)
+  }
+  const clip = entry.clipX ?? range
+  const width = keyed[0]?.width ?? 0
+  if (clip[1] > width) {
+    out.errors.push(`clipX [${clip[0]}, ${clip[1]}] が元の絵の幅（${width}）の外に出ています`)
+    return null
+  }
+  for (const [i, c] of columns.entries()) {
+    const cut = cutColumns(c, clip)
+    if (cut.length > 0) {
+      out.errors.push(
+        `${layers[i]?.raw}: clipX の境 x=${cut.join('・')} に体がかかっています（すき間の中で分ける。案 [${range[0]}, ${range[1]}]）`,
+      )
+    }
+  }
+  if (out.errors.length > 0) return null
+  return keyed.map((image) => clearOutsideColumns(image, clip))
+}
+
 async function processMonster(
   sharp: Sharp,
   entry: ManifestMonster,
   set: ArtSet | undefined,
   check: boolean,
+  slot: SheetSlot | null,
 ): Promise<MonsterResult> {
   const lines: string[] = []
   const errors: string[] = []
@@ -121,7 +183,12 @@ async function processMonster(
   }
   if (errors.length > 0) return { set: entry.set, lines, errors, warnings, aspect: null, written }
 
-  const keyed = images.map(keyOut)
+  const keyedAll = images.map(keyOut)
+  const keyed =
+    slot === null
+      ? keyedAll
+      : clipSheet(entry, layers, keyedAll, slot, check, { lines, errors, warnings })
+  if (keyed === null) return { set: entry.set, lines, errors, warnings, aspect: null, written }
   const bounds = keyed.map(opaqueBounds)
   let union: Rect | null = null
   for (const [i, b] of bounds.entries()) {
@@ -232,7 +299,10 @@ async function main(): Promise<void> {
   const monsters = { ...catalog.monsters }
 
   for (const entry of manifest.monsters.filter((m) => pick(m.set))) {
-    const result = await processMonster(sharp, entry, catalog.monsters[entry.set], check)
+    // 同じ絵を土台にする組が2つ以上あれば、1枚に何体も描いた絵（並び順が左から右）
+    const sheet = manifest.monsters.filter((m) => m.base === entry.base)
+    const slot = sheet.length < 2 ? null : { index: sheet.indexOf(entry), count: sheet.length }
+    const result = await processMonster(sharp, entry, catalog.monsters[entry.set], check, slot)
     console.log(`■ ${entry.set}`)
     for (const line of result.lines) console.log(`  ${line}`)
     errors.push(...result.errors.map((e) => `${entry.set}: ${e}`))

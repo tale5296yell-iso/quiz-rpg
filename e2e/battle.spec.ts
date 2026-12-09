@@ -33,8 +33,9 @@ for (const viewport of VIEWPORTS) {
     await page.locator('.map-list button').first().click()
     await expect(page.locator('.stage-screen')).toBeVisible()
     await settle(page)
-    // 選んであるカード（最初は一番奥）をもう一度 押すと始まる（M13 の 7.2）
+    // 光っているカード（最初は一番奥）を押すと札が開き、［スタート！］で始まる（M13 の 7.2）
     await page.locator('.stage-card-selected').click()
+    await page.locator('.msheet .cbtn-primary').click()
 
     await expect(page.locator('.battle')).toBeVisible()
     await idle(page)

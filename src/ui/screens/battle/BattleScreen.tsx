@@ -16,8 +16,10 @@ import {
   zakoLeft,
 } from '../../view/outcomeView.ts'
 import { canAutoNext } from '../../view/sceneView.ts'
+import { missionsNow } from '../../view/stageView.ts'
 import { FieldWalk } from '../field/FieldWalk.tsx'
 import { type PlayProps, sendGame } from '../shared.ts'
+import { MissionToast, StageMissionsButton } from '../stage/Missions.tsx'
 import { ScreenFx } from './BattleFx.tsx'
 import { BattleScene } from './BattleScene.tsx'
 import { CommandGrid } from './CommandGrid.tsx'
@@ -94,6 +96,8 @@ export function BattleScreen(props: PlayProps) {
   const won = phase === 'won' && !isBoss && !playing
   const win = won ? outcomeView(save, ctx) : null
   const area = ctx.index.areaById.get(view.run.areaId)
+  // ミッションの王冠の札（右上の角）と「たっせい！」の知らせ（M13 の 7.2）
+  const missions = missionsNow(save, ctx)
   const backdrop = battleBackdrop(area, isBoss, ctx.content.art)
   const sheetOpen = state.spellMenuOpen && !playing
 
@@ -127,6 +131,18 @@ export function BattleScreen(props: PlayProps) {
         mode={mode}
         onSettings={guard(() => dispatch({ type: 'settings', open: true, now: Date.now() }))}
         tip={tipOf('enemy')}
+        corner={
+          missions === null ? null : (
+            <>
+              <StageMissionsButton missions={missions} mode={mode} guard={guard} />
+              <MissionToast
+                missions={missions}
+                stageKey={`${view.run.areaId}-${view.run.stageIndex}`}
+                mode={mode}
+              />
+            </>
+          )
+        }
       />
       <div className="hud">
         <MessageWindow

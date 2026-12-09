@@ -1,6 +1,7 @@
 // 戦闘の舞台（M9 の D2・D5）：背景の絵、敵、名札と弱点、敵の HP、進み具合、設定、舞台の上の案内、敵のまわりの演出。
 // 判断は battleView・sceneView（純粋関数）。ここは表示に徹する。
 
+import type { ReactNode } from 'react'
 import { toPlainText } from '../../../data/furigana.ts'
 import { ART_URLS } from '../../../data/load.ts'
 import type { ArtCatalog } from '../../../data/schema.ts'
@@ -33,6 +34,8 @@ type Props = {
   readonly onSettings: () => void
   /** 舞台の上の案内（出題中・結果表示の吹き出し） */
   readonly tip: { readonly text: string; readonly danger: boolean } | null
+  /** 右上の角に置くもの（ミッションの王冠の札と「たっせい！」の知らせ。M13 の 7.2） */
+  readonly corner?: ReactNode
 }
 
 export function BattleScene({
@@ -47,6 +50,7 @@ export function BattleScene({
   mode,
   onSettings,
   tip,
+  corner,
 }: Props) {
   const isBoss = view.battle.isBoss
   const look = enemyLook(cue, cueIndex, enemyHp, isBoss)
@@ -78,6 +82,8 @@ export function BattleScene({
           <Icon name="gear" />
         </span>
       </button>
+
+      {corner}
 
       {/* 名札：名前と弱点（分からなければ「？」。色だけにしない） */}
       <div className="plate">

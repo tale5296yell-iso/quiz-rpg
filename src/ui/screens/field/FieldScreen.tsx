@@ -15,7 +15,9 @@ import { Icon } from '../../components/Icon.tsx'
 import { Ruby } from '../../components/Ruby.tsx'
 import { Window } from '../../components/Window.tsx'
 import { nextIsBoss } from '../../view/outcomeView.ts'
+import { missionsNow } from '../../view/stageView.ts'
 import { type PlayProps, sendGame } from '../shared.ts'
+import { StageMissionsButton } from '../stage/Missions.tsx'
 import { FieldStage } from './FieldStage.tsx'
 
 export function FieldScreen({ save, ctx, dispatch, guard }: PlayProps) {
@@ -23,6 +25,8 @@ export function FieldScreen({ save, ctx, dispatch, guard }: PlayProps) {
   if (run === null) return null
   const mode = save.profile.display
   const area = ctx.index.areaById.get(run.areaId)
+  // ミッションの王冠の札（上の帯の右。M13 の 7.2）
+  const missions = missionsNow(save, ctx)
   const status = playerStatus(save, ctx.balance)
   const boss = nextIsBoss(save, ctx)
   const iyashi = status.spells.includes('iyashi')
@@ -35,6 +39,11 @@ export function FieldScreen({ save, ctx, dispatch, guard }: PlayProps) {
         nextIndex={run.defeatedCount}
         catalog={ctx.content.art}
         mode={mode}
+        topRight={
+          missions === null ? null : (
+            <StageMissionsButton missions={missions} mode={mode} guard={guard} />
+          )
+        }
       >
         <div className="field-hud field-hud-resume">
           <Window className="field-status" boss={boss}>

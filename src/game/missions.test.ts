@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { RunState, StageAnswer } from '../data/saveSchema.ts'
 import type { Mission } from '../data/schema.ts'
-import { missionDone, updateMissions } from './missions.ts'
+import { countMet, missionDone, missionProgress, updateMissions } from './missions.ts'
 
 const answer = (patch: Partial<StageAnswer> = {}): StageAnswer => ({
   genre: 'ikimono',
@@ -128,5 +128,26 @@ describe('updateMissions', () => {
       done: [true, true, true],
       newMissions: [],
     })
+  })
+})
+
+describe('missionProgress（道中の進み具合）', () => {
+  it('数えるもの・残りの問題数・間違えたか・HP', () => {
+    const run = runWith([answer({ weakness: true }), answer({ correct: false, weakness: true })], {
+      hp: 10,
+    })
+    expect(missionProgress({ kind: 'weakness', count: 3 }, run, 30)).toEqual({
+      kind: 'count',
+      now: 1,
+      need: 3,
+    })
+    expect(missionProgress({ kind: 'quick', questions: 5 }, run, 30)).toEqual({
+      kind: 'left',
+      left: 3,
+    })
+    expect(missionProgress({ kind: 'noMiss' }, run, 30)).toEqual({ kind: 'noMiss', ok: false })
+    expect(missionProgress({ kind: 'keepHp' }, run, 30)).toEqual({ kind: 'hp', ok: false })
+    expect(countMet(missionProgress({ kind: 'weakness', count: 1 }, run, 30))).toBe(true)
+    expect(countMet(missionProgress({ kind: 'noMiss' }, runWith([]), 30))).toBe(false)
   })
 })

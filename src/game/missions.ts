@@ -51,3 +51,46 @@ export function updateMissions(
   })
   return { done, newMissions }
 }
+
+/**
+ * ステージの途中の進み具合（道中のミッションの札。M13 の 7.2）。王冠はクリアしたときに確定する。
+ * - count：回数を数えるもの（いま now、要る need）
+ * - left：「○問 以内」の残り（0 以下は、もう取れない）
+ * - noMiss：まだ間違えていないか
+ * - hp：いまの HP が半分 以上か（いやし で戻せる）
+ */
+export type MissionProgress =
+  | { readonly kind: 'count'; readonly now: number; readonly need: number }
+  | { readonly kind: 'left'; readonly left: number }
+  | { readonly kind: 'noMiss'; readonly ok: boolean }
+  | { readonly kind: 'hp'; readonly ok: boolean }
+
+export function missionProgress(mission: Mission, run: RunState, maxHp: number): MissionProgress {
+  const corrects = run.stageAnswers.filter((a) => a.correct)
+  const count = (now: number, need: number): MissionProgress => ({ kind: 'count', now, need })
+  switch (mission.kind) {
+    case 'noMiss':
+      return { kind: 'noMiss', ok: run.stageAnswers.every((a) => a.correct) }
+    case 'quick':
+      return { kind: 'left', left: mission.questions - run.questionsAnswered }
+    case 'combo':
+      return count(run.bestComboInRun, mission.combo)
+    case 'weakness':
+      return count(corrects.filter((a) => a.weakness).length, mission.count)
+    case 'stars':
+      return count(corrects.filter((a) => a.stars >= mission.stars).length, mission.count)
+    case 'genre':
+      return count(corrects.filter((a) => a.genre === mission.genre).length, mission.count)
+    case 'variety':
+      return count(new Set(corrects.map((a) => a.genre)).size, mission.count)
+    case 'special':
+      return count(corrects.filter((a) => a.special).length, mission.count)
+    case 'keepHp':
+      return { kind: 'hp', ok: run.hp * 2 >= maxHp }
+  }
+}
+
+/** 回数を数えるミッションを、このステージで もう満たした（「ミッション たっせい！」の知らせに使う） */
+export function countMet(progress: MissionProgress): boolean {
+  return progress.kind === 'count' && progress.now >= progress.need
+}

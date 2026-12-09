@@ -42,6 +42,8 @@ type Props = {
   /** 絵の上に重ねるもの（引数は消失点と出会いの位置。0〜1） */
   readonly overlay?: (points: { vanish: ArtPoint; encounter: ArtPoint }) => ReactNode
   readonly children?: ReactNode
+  /** 上の帯の右（ミッションの王冠の札と「たっせい！」の知らせ。M13 の 7.2） */
+  readonly topRight?: ReactNode
 }
 
 export function FieldStage({
@@ -54,6 +56,7 @@ export function FieldStage({
   focus = 'vanish',
   overlay,
   children,
+  topRight,
 }: Props) {
   const scene = fieldSceneFor(area, stageIndex, nextIndex, catalog)
   const backdrop = scene.backdrop
@@ -103,6 +106,7 @@ export function FieldStage({
             ))}
             {last ? <Icon name="crown" /> : <Icon name="flag" />}
           </div>
+          {topRight}
         </div>
       ) : null}
       {children}

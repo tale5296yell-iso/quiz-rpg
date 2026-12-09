@@ -117,9 +117,24 @@ export const STAGE = {
   missionKeepHp: t('label', 'HPを {半分|はんぶん} {残|のこ}して クリア'),
   /** ミッションの見出し（選んだカードの下） */
   missionsHead: t('label', 'ミッション'),
-  /** 選んだカードの下の一言：もう一度 押すと始まる */
-  tapToStart: t('label', 'もう {一度|いちど} タップで スタート'),
-  tapToContinue: t('label', 'もう {一度|いちど} タップで {続|つづ}きから'),
+  /** ステージの札の記録の見出し */
+  recordsHead: t('label', '{記録|きろく}'),
+  /** ステージの札（カードを押すと開く）の始めるボタン */
+  start: t('half', 'スタート！'),
+  /** ミッションの札を開くボタンの読み上げ（戦闘・フィールドの王冠の札） */
+  missionsOpen: t('label', 'ミッションを {見|み}る'),
+  /** 道中の進み具合（王冠はクリアしたときに決まる） */
+  progressCount: t('label', '<n>/<total>'),
+  progressMet: t('label', 'たっせい！'),
+  progressLeft: t('label', 'あと <n>{問|もん}'),
+  progressOver: t('label', 'ざんねん'),
+  progressNoMissOk: t('label', 'いまの ところ ◯'),
+  progressHpOk: t('label', 'いまの HPなら ◯'),
+  progressHpLow: t('label', 'HPを {回復|かいふく}しよう'),
+  /** 数えるミッションを満たした瞬間の知らせ */
+  metToast: t('label', 'ミッション たっせい！'),
+  /** 道中の札の下の一言 */
+  progressNote: t('note', '{王冠|おうかん}は ステージを クリアすると もらえるよ'),
   /** ステージクリアの画面で、新しく取った王冠の札 */
   missionNew: t('label', 'ゲット！'),
   /** カードの王冠の読み上げ */

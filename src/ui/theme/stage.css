@@ -142,44 +142,6 @@
   display: flex;
   flex-direction: column;
 }
-/* 選んだカードの下に開くミッション（ユーザーの指摘：カードとすぐ下のカードの間に出す） */
-.stage-panel {
-  display: grid;
-  gap: 4px;
-  margin: -6px 10px 0;
-  padding: 12px 12px 8px;
-  border: 1px solid rgb(255 226 160 / 0.45);
-  border-top: none;
-  border-radius: 0 0 12px 12px;
-  background: rgb(8 16 12 / 0.86);
-  animation: stage-panel-open 0.22s ease-out both;
-}
-@keyframes stage-panel-open {
-  from {
-    opacity: 0;
-    transform: translateY(-6px);
-  }
-}
-.stage-panel-head {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: #e9c97a;
-}
-.stage-panel-hint {
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1.6;
-  text-align: center;
-  color: #c4d4da;
-}
-.stage-panel-go {
-  color: #ffe08a;
-  animation: q-pulse 1.6s ease-in-out infinite;
-}
-.stage-panel-go::before {
-  content: "▶ ";
-}
 .stage-card {
   position: relative;
   flex: none;
@@ -400,8 +362,320 @@
   .stage-card {
     transition: none;
   }
-  .stage-panel,
-  .stage-panel-go {
+  .msheet,
+  .msheet-win,
+  .msheet-closing,
+  .msheet-closing .msheet-win,
+  .mtoast {
     animation: none;
   }
+}
+
+/* ---------- ミッションの札（M13 の 7.2）：画面の真ん中に ふわっと出て、［✕］か外を押すと ふわっと消える ---------- */
+.msheet .msheet-win {
+  max-width: 360px;
+  box-shadow:
+    inset 0 0 0 1px #0a1a22,
+    inset 0 0 0 2px rgb(240 199 90 / 0.35),
+    0 0 26px rgb(240 199 90 / 0.18),
+    0 10px 30px rgb(0 0 0 / 0.75);
+  gap: 10px;
+  padding: 14px 16px 16px;
+  animation: msheet-in 0.22s cubic-bezier(0.2, 1.3, 0.5, 1) both;
+}
+@keyframes msheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.92);
+  }
+}
+.msheet.msheet-closing {
+  animation: msheet-fade-out 0.18s ease-in both;
+}
+.msheet.msheet-closing .msheet-win {
+  animation: msheet-out 0.18s ease-in both;
+}
+@keyframes msheet-out {
+  to {
+    opacity: 0;
+    transform: translateY(6px) scale(0.95);
+  }
+}
+@keyframes msheet-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+.msheet-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  margin: -14px -16px 0;
+  padding: 0 60px;
+  border-bottom: 1px solid rgb(240 199 90 / 0.35);
+}
+.msheet-title {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+  color: #fff3c0;
+}
+.msheet-x.qmodal-x {
+  right: 0;
+  z-index: 2;
+}
+/* 見出しに敷く絵（カードと同じ道の絵・ボスの絵）。下へ向けて窓の色に溶かし、金の線で区切る */
+.msheet-head.msheet-head-art {
+  min-height: 84px;
+  overflow: hidden;
+  border-radius: 3px 3px 0 0;
+  border-bottom: 1px solid rgb(240 199 90 / 0.7);
+  box-shadow: 0 1px 0 rgb(0 0 0 / 0.55);
+}
+.msheet-banner {
+  position: absolute;
+  inset: 0;
+}
+.msheet-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgb(6 20 10 / 0.75), rgb(6 20 10 / 0.15) 60%, rgb(6 20 10 / 0.45)),
+    linear-gradient(180deg, rgb(6 20 10 / 0.1), rgb(14 30 40 / 0.85));
+}
+.msheet-banner-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.msheet-banner-locked {
+  filter: grayscale(0.7) brightness(0.55);
+}
+.msheet-banner-boss {
+  position: absolute;
+  right: 16%;
+  bottom: -32%;
+  height: 150%;
+  width: auto;
+}
+.msheet-head-art .msheet-title {
+  font-size: 21px;
+  text-shadow:
+    0 2px 0 var(--q-ink),
+    0 0 10px rgb(0 0 0 / 0.8);
+}
+/* 見出しの左の印（カードと同じ番号の丸。ボスは赤） */
+.msheet-mark {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  z-index: 1;
+  transform: translateY(-50%);
+  filter: drop-shadow(0 2px 4px rgb(0 0 0 / 0.7));
+}
+.msheet-head > .msheet-mark > svg {
+  display: block;
+  width: 28px;
+  height: 22px;
+}
+.msheet-num-boss.stage-card-num {
+  border-color: #e0a066;
+  background: radial-gradient(circle at 35% 30%, #9a3a24, #3a0f08 75%);
+}
+/* 飾りの見出し：金の線・菱形（エリアの札では葉の飾り） */
+.msheet-divider {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #e9c97a;
+}
+.msheet-divider::before,
+.msheet-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(233 201 122 / 0.75));
+}
+.msheet-divider::after {
+  background: linear-gradient(270deg, transparent, rgb(233 201 122 / 0.75));
+}
+.msheet-gem {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  background: linear-gradient(135deg, #fff3c0, #d29a32);
+  transform: rotate(45deg);
+  box-shadow: 0 0 4px rgb(255 214 110 / 0.6);
+}
+.msheet-divider .sheetm-motif {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: #a8d08a;
+}
+/* 札の中のミッション：1行ずつ板に。道中は右に いまの進み具合 */
+.mission-list-sheet {
+  gap: 6px;
+}
+.mission-list-sheet > li {
+  min-height: 40px;
+  padding: 2px 10px;
+  border-radius: 8px;
+  border: 1px solid rgb(201 162 74 / 0.25);
+  border-left: 3px solid rgb(201 162 74 / 0.45);
+  background: linear-gradient(90deg, rgb(22 44 54 / 0.9), rgb(11 26 36 / 0.7));
+  font-size: 15px;
+}
+/* 取ったミッションは金の地（王冠の金と合わせる） */
+.mission-list-sheet > li.mission-done {
+  border-color: rgb(240 199 90 / 0.5);
+  border-left-color: #f0c75a;
+  background: linear-gradient(90deg, rgb(96 68 14 / 0.6), rgb(11 26 36 / 0.7));
+}
+.mission-list-sheet .crown {
+  width: 22px;
+  height: 22px;
+}
+.mission-prog {
+  flex: none;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #c4d4da;
+  background: rgb(255 255 255 / 0.08);
+  white-space: nowrap;
+}
+.mission-prog-good {
+  color: #2a1a00;
+  background: linear-gradient(180deg, #fff0b0, #f0c040);
+  text-shadow: none;
+}
+.mission-prog-bad {
+  color: #ffb4a8;
+  background: rgb(160 40 30 / 0.35);
+}
+.msheet-rec {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffe9a8;
+}
+/* 記録は小さな金縁の札 */
+.msheet-rec > span {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 12px;
+  border-radius: 999px;
+  border: 1px solid rgb(201 162 74 / 0.55);
+  background: rgb(11 26 36 / 0.8);
+}
+.msheet .msheet-rec svg {
+  width: 16px;
+  height: 16px;
+  margin-right: 4px;
+  vertical-align: -3px;
+}
+.msheet-note {
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  color: #c4d4da;
+}
+
+/* 道中の王冠の札（戦闘の右上・フィールドの上の帯）。押せる範囲は 56px 四方 */
+.mbtn {
+  display: grid;
+  place-items: center;
+  min-width: 56px;
+  height: 56px;
+  padding: 0;
+  cursor: pointer;
+}
+.mbtn > span {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  padding: 6px 8px;
+  border-radius: 999px;
+  background: rgb(11 26 36 / 0.82);
+  border: 1.5px solid #c99a3f;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.6);
+}
+.mbtn .crown {
+  width: 13px;
+  height: 13px;
+}
+.mbtn:active > span {
+  transform: scale(0.94);
+}
+/* 戦闘：左上の歯車と対になる右上の角 */
+.scene .mbtn {
+  position: absolute;
+  right: 2px;
+  top: 2px;
+  z-index: 4;
+}
+/* 数えるミッションを満たした瞬間の知らせ（押せない。上の真ん中に2秒） */
+.mtoast {
+  position: absolute;
+  left: 50%;
+  /* 名札・敵の HP・右の進み具合の印より下 */
+  top: 96px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: calc(100% - 24px);
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1.5px solid #f0c75a;
+  background: linear-gradient(180deg, rgb(60 40 8 / 0.95), rgb(30 20 4 / 0.95));
+  box-shadow: 0 0 14px rgb(255 210 90 / 0.55);
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffe9a8;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateX(-50%);
+  animation: mtoast 2.4s ease-out both;
+}
+.mtoast .crown {
+  width: 18px;
+  height: 18px;
+}
+@keyframes mtoast {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -8px) scale(0.9);
+  }
+  12%,
+  80% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -4px);
+  }
+}
+/* フィールド：上の帯の右に、進み具合の印と王冠の札を並べる */
+.field-top > .prog-field {
+  margin-left: auto;
+}
+.field-top > .mbtn {
+  margin-right: -8px;
 }

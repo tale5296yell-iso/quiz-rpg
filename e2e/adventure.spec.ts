@@ -90,14 +90,15 @@ for (const viewport of VIEWPORTS) {
     await page.locator('.menu-foot .cbtn').click()
     await settle(page)
 
-    // 選んであるカードを押す → 歩く・出会う（上の帯とメッセージの窓の高さを測る）
+    // 光っているカードを押し、札の［スタート！］→ 歩く・出会う（上の帯とメッセージの窓の高さを測る）
     await page.locator('.map-list button').first().click()
     await expect(page.locator('.stage-screen')).toBeVisible()
     await transitionDone(page)
     await settle(page)
     const goAt = Date.now()
-    // 選んであるカード（最初は一番奥）をもう一度 押すと始まる（M13 の 7.2）
+    // 光っているカード（最初は一番奥）を押すと札が開き、［スタート！］で始まる（M13 の 7.2）
     await page.locator('.stage-card-selected').click()
+    await page.locator('.msheet .cbtn-primary').click()
     await expect(page.locator('.field-walk')).toBeVisible()
     await transitionDone(page)
     const top = await page

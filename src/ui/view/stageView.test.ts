@@ -6,6 +6,8 @@ import { act, enter, runOf, toStageClear, veteran } from '../../../tests/fixture
 import type { Save } from '../../data/saveSchema.ts'
 import {
   missionsAfterClear,
+  missionsNow,
+  newlyMet,
   stageAction,
   stageClearSummary,
   stageMissions,
@@ -115,5 +117,26 @@ describe('stageMissions・missionsAfterClear（M13 の 7.2）', () => {
     expect(missionsAfterClear(enter(veteran(), ctx), ctx)).toBeNull()
     const out = act(cleared, { type: 'exit' }, ctx)
     expect(view(out).stages[0]?.missions.map((m) => m.done)).toEqual(crowns)
+  })
+})
+
+describe('missionsNow・newlyMet（道中の王冠の札。M13 の 7.2）', () => {
+  it('いまのステージのミッションと進み具合。run がなければ null', () => {
+    const now = missionsNow(enter(veteran(), ctx), ctx)
+    expect(now?.map((m) => m.mission)).toEqual(forest.stages[0]?.missions)
+    // まだ答えていない：数えるものは 0、間違えていない
+    expect(now?.[0]?.progress).toEqual({ kind: 'count', now: 0, need: 1 })
+    expect(now?.[1]?.progress).toEqual({ kind: 'noMiss', ok: true })
+    expect(missionsNow(veteran(), ctx)).toBeNull()
+  })
+
+  it('数えるものが いま満たされ、まだ王冠を取っていないときだけ知らせる', () => {
+    const base = missionsNow(enter(veteran(), ctx), ctx) ?? []
+    const met = base.map((m, i) => (i === 0 ? { ...m, met: true } : m))
+    expect(newlyMet(base, met)).toEqual([0])
+    expect(newlyMet(met, met)).toEqual([])
+    const owned = met.map((m, i) => (i === 0 ? { ...m, done: true } : m))
+    expect(newlyMet(base, owned)).toEqual([])
+    expect(newlyMet(null, met)).toEqual([])
   })
 })

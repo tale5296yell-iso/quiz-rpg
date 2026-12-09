@@ -5,6 +5,8 @@
 import type { Save, StageRecord } from '../../data/saveSchema.ts'
 import type { Area, Mission } from '../../data/schema.ts'
 import type { GameContext } from '../../game/context.ts'
+import { countMet, type MissionProgress, missionProgress } from '../../game/missions.ts'
+import { playerLevel } from '../../game/progression.ts'
 import { canExit } from '../../game/run.ts'
 import {
   isLastStage,
@@ -158,4 +160,40 @@ export function missionsAfterClear(save: Save, ctx: GameContext): readonly Missi
   }
   const rec = stageRecordOf(save.records[area.id], area, run.stageIndex)
   return stageMissions(rec, stage.missions, event.newMissions)
+}
+
+export type MissionNow = MissionView & {
+  /** いまの挑戦での進み具合 */
+  readonly progress: MissionProgress
+  /** 回数を数えるミッションを、この挑戦で もう満たした */
+  readonly met: boolean
+}
+
+/**
+ * ステージの途中のミッション（戦闘・フィールドの王冠の札。M13 の 7.2）。王冠は保存したもの、進み具合はいまの挑戦。
+ * run がなければ null
+ */
+export function missionsNow(save: Save, ctx: GameContext): readonly MissionNow[] | null {
+  const run = save.run
+  const area = run === null ? undefined : ctx.index.areaById.get(run.areaId)
+  const stage = area === undefined || run === null ? undefined : stageAt(area, run.stageIndex)
+  if (run === null || area === undefined || stage === undefined) return null
+  const rec = stageRecordOf(save.records[area.id], area, run.stageIndex)
+  const { maxHp } = playerLevel(save.progress.exp, ctx.balance)
+  return stageMissions(rec, stage.missions).map((m) => {
+    const progress = missionProgress(m.mission, run, maxHp)
+    return { ...m, progress, met: countMet(progress) }
+  })
+}
+
+/**
+ * 「ミッション たっせい！」を出すミッションの番号：前は満たしていなかった、まだ王冠を取っていない、数えるもの。
+ * before・after は missionsNow の met（同じステージの続き。ステージが変わったら呼ばない）
+ */
+export function newlyMet(
+  before: readonly MissionNow[] | null,
+  after: readonly MissionNow[] | null,
+): number[] {
+  if (before === null || after === null || before.length !== after.length) return []
+  return after.flatMap((m, i) => (m.met && !m.done && before[i]?.met === false ? [i] : []))
 }

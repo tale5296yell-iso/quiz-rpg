@@ -1,7 +1,43 @@
 // Playwright（M9 の D12）。`pnpm e2e` で開発サーバー（5173）に当てる。`pnpm check` には入れない。
 // 開発サーバーが動いていれば、それを使う（Vite は同じプロジェクトで2つ目を起こせない）。
+// 森のクリアの通し（e2e/clear.spec.ts。M12 の D2）だけは、本番のビルドを vite preview（4173）で配って当てる。
+// dist が要るので、手元では先に `pnpm build`。dist がなければ（CI を除き）本番の project を外す。
 
+import { existsSync } from 'node:fs'
 import { defineConfig, devices } from '@playwright/test'
+
+const DEV_URL = 'http://localhost:5173'
+const PROD_URL = 'http://localhost:4173'
+const CLEAR_SPEC = /clear\.spec\.ts/
+const withProduction = process.env.CI !== undefined || existsSync('dist/index.html')
+
+/**
+ * 端末の設定。BGM は切っておく（曲の書き出しが CPU を使い、時間を測るテストが揺れないように。M11 の 3.1）。
+ * ★の先出しはオン（clear.spec は★がいちばん多いジャンルを選ぶ）。
+ * キーと形は src/ui/device/ の deviceStorage.ts・deviceSettings.ts と同じ
+ */
+function deviceState(origin: string) {
+  return {
+    cookies: [],
+    origins: [
+      {
+        origin,
+        localStorage: [
+          {
+            name: 'shitteru-quest:device:v1',
+            value: JSON.stringify({
+              v: 2,
+              starPreview: true,
+              showQuestionId: false,
+              sound: true,
+              bgm: false,
+            }),
+          },
+        ],
+      },
+    ],
+  }
+}
 
 export default defineConfig({
   testDir: './e2e',
@@ -9,37 +45,43 @@ export default defineConfig({
   workers: 1,
   timeout: 120_000,
   reporter: 'list',
-  use: {
-    baseURL: 'http://localhost:5173',
-    trace: 'off',
-    // BGM は切っておく（曲の書き出しが CPU を使い、時間を測るテストが揺れないように。M11 の 3.1）。
-    // 端末の設定のキーと形は src/ui/device/ の deviceStorage.ts・deviceSettings.ts と同じ
-    storageState: {
-      cookies: [],
-      origins: [
-        {
-          origin: 'http://localhost:5173',
-          localStorage: [
-            {
-              name: 'shitteru-quest:device:v1',
-              value: JSON.stringify({
-                v: 2,
-                starPreview: true,
-                showQuestionId: false,
-                sound: true,
-                bgm: false,
-              }),
-            },
-          ],
-        },
-      ],
+  use: { trace: 'off' },
+  projects: [
+    {
+      name: 'chromium',
+      testIgnore: CLEAR_SPEC,
+      use: { ...devices['Desktop Chrome'], baseURL: DEV_URL, storageState: deviceState(DEV_URL) },
     },
-  },
-  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
-  webServer: {
-    command: 'pnpm dev --port 5173 --strictPort',
-    url: 'http://localhost:5173',
-    reuseExistingServer: true,
-    timeout: 60_000,
-  },
+    ...(withProduction
+      ? [
+          {
+            name: 'production',
+            testMatch: CLEAR_SPEC,
+            use: {
+              ...devices['Desktop Chrome'],
+              baseURL: PROD_URL,
+              storageState: deviceState(PROD_URL),
+            },
+          },
+        ]
+      : []),
+  ],
+  webServer: [
+    {
+      command: 'pnpm dev --port 5173 --strictPort',
+      url: DEV_URL,
+      reuseExistingServer: true,
+      timeout: 60_000,
+    },
+    ...(withProduction
+      ? [
+          {
+            command: 'pnpm preview --port 4173 --strictPort',
+            url: PROD_URL,
+            reuseExistingServer: true,
+            timeout: 60_000,
+          },
+        ]
+      : []),
+  ],
 })

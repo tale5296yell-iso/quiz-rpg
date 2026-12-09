@@ -1,0 +1,268 @@
+{
+  "id": "v2-production-cleared",
+  "schemaVersion": 2,
+  "updatedAt": 0,
+  "profile": {
+    "name": "テスト",
+    "difficulty": "relaxed",
+    "display": "kanji",
+    "createdAt": 0
+  },
+  "progress": {
+    "exp": 55,
+    "clearedAreaIds": ["forest"],
+    "lossStreaks": {}
+  },
+  "run": {
+    "areaId": "forest",
+    "zakoIds": ["maimain-forest", "fukuron-forest", "mokomoko-forest", "piyokoro-forest"],
+    "defeatedCount": 0,
+    "hp": 40,
+    "mp": 8,
+    "combo": 2,
+    "gauge": 2,
+    "recentQuestionIds": ["geijutsu-0027", "nazonazo-0007", "geijutsu-0035"],
+    "questionsAnswered": 2,
+    "damageTaken": 2,
+    "bestComboInRun": 2,
+    "battle": {
+      "monsterId": "maimain-forest",
+      "isBoss": false,
+      "isTutorial": false,
+      "enemyHp": 3,
+      "damageDealt": 2,
+      "weaknessHit": false,
+      "difficulty": "relaxed",
+      "phase": "question",
+      "genreOptions": [
+        {
+          "genre": "geijutsu",
+          "stars": 3
+        },
+        {
+          "genre": "rika",
+          "stars": 2
+        },
+        {
+          "genre": "sports",
+          "stars": 1
+        },
+        {
+          "genre": "chiri",
+          "stars": 4
+        }
+      ],
+      "questionCount": 3,
+      "current": {
+        "question": {
+          "id": "geijutsu-0035",
+          "genre": "geijutsu",
+          "stars": 3,
+          "text": "{面|めん}を つけて まう、{室町時代|むろまちじだい}に できた {日本|にほん}の {劇|げき}は？",
+          "correct": "{能|のう}",
+          "wrong": ["{歌舞伎|かぶき}", "{落語|らくご}", "{狂言|きょうげん}"],
+          "explanation": "{観阿弥|かんあみ}と {世阿弥|ぜあみ}の {親子|おやこ}が {大成|たいせい}したよ。"
+        },
+        "drawnStars": 3,
+        "choiceOrder": ["{落語|らくご}", "{能|のう}", "{狂言|きょうげん}", "{歌舞伎|かぶき}"],
+        "removed": [],
+        "answered": null
+      },
+      "prepared": null
+    },
+    "rngState": 2455825185
+  },
+  "bestiary": {
+    "kinokon-forest": {
+      "status": "met",
+      "defeated": 1
+    },
+    "donguri-forest": {
+      "status": "met",
+      "defeated": 1
+    },
+    "hanapyon-forest": {
+      "status": "met",
+      "defeated": 1
+    },
+    "bunbun-forest": {
+      "status": "met",
+      "defeated": 1
+    },
+    "kumagon-forest": {
+      "status": "met",
+      "defeated": 1
+    },
+    "maimain-forest": {
+      "status": "met",
+      "defeated": 0
+    }
+  },
+  "questions": {
+    "seenIds": [
+      "norimono-0030",
+      "nazonazo-0004",
+      "norimono-0009",
+      "tabemono-0027",
+      "eigo-0019",
+      "sports-0007",
+      "tabemono-0028",
+      "geijutsu-0009",
+      "norimono-0029",
+      "eigo-0009",
+      "rika-0033",
+      "tabemono-0012",
+      "tabemono-0015",
+      "norimono-0004",
+      "rika-0030",
+      "rika-0005",
+      "geijutsu-0033",
+      "rika-0006",
+      "nazonazo-0014",
+      "sports-0020",
+      "rika-0002",
+      "eigo-0030",
+      "geijutsu-0001",
+      "chiri-0012",
+      "chiri-0033",
+      "geijutsu-0027",
+      "nazonazo-0007",
+      "geijutsu-0035"
+    ],
+    "stats": {
+      "norimono-0030": {
+        "shown": 1,
+        "correct": 1
+      },
+      "nazonazo-0004": {
+        "shown": 1,
+        "correct": 1
+      },
+      "norimono-0009": {
+        "shown": 1,
+        "correct": 1
+      },
+      "tabemono-0027": {
+        "shown": 1,
+        "correct": 1
+      },
+      "eigo-0019": {
+        "shown": 1,
+        "correct": 1
+      },
+      "sports-0007": {
+        "shown": 1,
+        "correct": 1
+      },
+      "tabemono-0028": {
+        "shown": 1,
+        "correct": 1
+      },
+      "geijutsu-0009": {
+        "shown": 1,
+        "correct": 1
+      },
+      "norimono-0029": {
+        "shown": 1,
+        "correct": 1
+      },
+      "eigo-0009": {
+        "shown": 1,
+        "correct": 1
+      },
+      "rika-0033": {
+        "shown": 1,
+        "correct": 0
+      },
+      "tabemono-0012": {
+        "shown": 1,
+        "correct": 0
+      },
+      "tabemono-0015": {
+        "shown": 1,
+        "correct": 0
+      },
+      "norimono-0004": {
+        "shown": 1,
+        "correct": 0
+      },
+      "rika-0030": {
+        "shown": 1,
+        "correct": 0
+      },
+      "rika-0005": {
+        "shown": 1,
+        "correct": 0
+      },
+      "geijutsu-0033": {
+        "shown": 1,
+        "correct": 0
+      },
+      "rika-0006": {
+        "shown": 1,
+        "correct": 1
+      },
+      "nazonazo-0014": {
+        "shown": 1,
+        "correct": 1
+      },
+      "sports-0020": {
+        "shown": 1,
+        "correct": 1
+      },
+      "rika-0002": {
+        "shown": 1,
+        "correct": 1
+      },
+      "eigo-0030": {
+        "shown": 1,
+        "correct": 1
+      },
+      "geijutsu-0001": {
+        "shown": 1,
+        "correct": 1
+      },
+      "chiri-0012": {
+        "shown": 1,
+        "correct": 1
+      },
+      "chiri-0033": {
+        "shown": 1,
+        "correct": 1
+      },
+      "geijutsu-0027": {
+        "shown": 1,
+        "correct": 1
+      },
+      "nazonazo-0007": {
+        "shown": 1,
+        "correct": 1
+      },
+      "geijutsu-0035": {
+        "shown": 1,
+        "correct": 0
+      }
+    }
+  },
+  "records": {
+    "forest": {
+      "clears": 1,
+      "bestCombo": 13,
+      "fewestQuestions": 30,
+      "noDamageClear": false
+    }
+  },
+  "tutorial": {
+    "firstBattleDone": true,
+    "seenTips": ["healIntro"]
+  },
+  "events": [
+    {
+      "type": "questionShown",
+      "genre": "geijutsu",
+      "drawnStars": 3,
+      "stars": 3
+    }
+  ],
+  "eventSeq": 112
+}

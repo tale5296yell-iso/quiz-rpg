@@ -14,6 +14,9 @@ export const MIN_TAP = 56
 
 export const DB_NAME = 'shitteru-quest-dev-fixtures-full'
 
+/** 本番の保存先の名前（src/db/db.ts の SAVE_DB_NAME と同じ。M12 の clear.spec が本番のビルドで読む） */
+export const PROD_DB_NAME = 'shitteru-quest'
+
 /** 再生中の全面のボタン（タップで進む） */
 export const OVERLAY = 'button.fixed.inset-0'
 
@@ -37,8 +40,8 @@ export async function idle(page: Page): Promise<void> {
   await expect(page.locator(OVERLAY)).toHaveCount(0, { timeout: 15_000 })
 }
 
-/** 出題中の問題の正解（ふりがな記法を外したもの） */
-export async function correctAnswer(page: Page): Promise<string> {
+/** 出題中の問題の正解（ふりがな記法を外したもの）。dbName は本番のビルドなら PROD_DB_NAME */
+export async function correctAnswer(page: Page, dbName: string = DB_NAME): Promise<string> {
   return page.evaluate(async (dbName) => {
     const db = await new Promise<IDBDatabase>((resolve, reject) => {
       const req = indexedDB.open(dbName)
@@ -56,7 +59,7 @@ export async function correctAnswer(page: Page): Promise<string> {
     if (match?.[1] === undefined) throw new Error('出題中の問題が保存に見つからない')
     const raw: string = JSON.parse(`"${match[1]}"`)
     return raw.replace(/\{([^|}]+)\|[^}]+\}/g, '$1')
-  }, DB_NAME)
+  }, dbName)
 }
 
 /** ふりがなを除いたボタンの文字で、選択肢のボタンを押す */
@@ -69,6 +72,20 @@ export async function clickChoice(page: Page, plain: string): Promise<void> {
     })
   }, plain)
   expect(index, `選択肢「${plain}」`).toBeGreaterThanOrEqual(0)
+  await page.locator('.cmd .cbtn').nth(index).click()
+}
+
+/** 正解でない選択肢を1つ押す（わざと外す。M12 の clear.spec でボスに負けるため） */
+export async function clickWrongChoice(page: Page, correct: string): Promise<void> {
+  const index = await page.locator('.cmd .cbtn').evaluateAll((buttons, want) => {
+    return buttons.findIndex((b) => {
+      if ((b as HTMLButtonElement).disabled) return false
+      const copy = b.cloneNode(true) as HTMLElement
+      for (const rt of copy.querySelectorAll('rt, .cbtn-mark')) rt.remove()
+      return (copy.textContent ?? '').replace(/\s+/g, '') !== want.replace(/\s+/g, '')
+    })
+  }, correct)
+  expect(index, `正解「${correct}」でない選択肢`).toBeGreaterThanOrEqual(0)
   await page.locator('.cmd .cbtn').nth(index).click()
 }
 

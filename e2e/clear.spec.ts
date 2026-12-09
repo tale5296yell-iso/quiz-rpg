@@ -1,0 +1,223 @@
+// 森のクリアの通し（M12 の D2・C1）：本番のビルド（vite preview）で、新しいプレイヤー → 地図 → 森 →
+// チュートリアル戦 → ザコ → ボスにわざと外して負ける →［もう一度 ボスへ］→ 歩いて出会う → 正解してクリア →
+// 地図に旗・森の窓に記録が1回、を通す。開発用の機能（?content=fixtures・?seed・?debug）は本番に入らないので使わない。
+// 本物の問題・絵・チャンクの分け方で通ることを確かめる（design.md 4.10・4.11、11.1 の v0.1 の完了条件の1つ目）。
+//
+// 乱数は回ごとに変わる（?seed なし）。ジャンル・問題・負けるまでの問題数が毎回違っても通るよう、
+// 画面に今出ているものを見て1手ずつ進める（上限を超えたら失敗）。演出はタップで飛ばす。
+// 主な場面の画面写真を test-results/clear/ に残す（GitHub Actions はいつも残す）。
+//
+// 手元で回すとき：先に `pnpm build`（dist が要る）→ `pnpm e2e --project production`
+
+import { expect, type Page, test } from '@playwright/test'
+import {
+  clickChoice,
+  clickWrongChoice,
+  correctAnswer,
+  OVERLAY,
+  PROD_DB_NAME,
+  settle,
+  transitionDone,
+} from './helpers.ts'
+
+const SHOTS = 'test-results/clear'
+/** 1手ずつ進める回数の上限（ザコ・ボス・負け・再挑戦を合わせても、ふつうは 150 手ほど） */
+const MAX_STEPS = 600
+/** ボスに負けるまでに外す問題の上限 */
+const MAX_BOSS_WRONG = 60
+/** 演出を飛ばしきるまでの上限 */
+const SKIP_LIMIT_MS = 30_000
+/** 勝利・敗北の画面は入力を捨てる時間が長い（playback.ts の LONG_INPUT_GUARD_MS） */
+const LONG_GUARD_MS = 1300
+/** クリアの画面の行が順に出る演出を待つ */
+const CLEAR_ROWS_MS = 2500
+
+/** 再生中の演出をタップで飛ばし、入力を受け付けるまで待つ */
+async function skipPlayback(page: Page): Promise<void> {
+  const overlay = page.locator(OVERLAY)
+  const until = Date.now() + SKIP_LIMIT_MS
+  while ((await overlay.count()) > 0) {
+    if (Date.now() > until) throw new Error('演出が終わらない')
+    await overlay
+      .first()
+      .click({ timeout: 1000 })
+      .catch(() => undefined)
+    await page.waitForTimeout(150)
+  }
+  await settle(page)
+}
+
+/** ★がいちばん多いジャンルのボタンの番号（★の先出しはオン。e2e の端末の設定） */
+async function mostStars(page: Page): Promise<number> {
+  return page.locator('.gbtn').evaluateAll((buttons) => {
+    let best = 0
+    let bestStars = -1
+    buttons.forEach((b, i) => {
+      const label = b.querySelector('.q-stars')?.getAttribute('aria-label') ?? ''
+      const stars = Number(label.replace('★', '')) || 0
+      if (stars > bestStars) {
+        best = i
+        bestStars = stars
+      }
+    })
+    return best
+  })
+}
+
+test('森のクリア（本番のビルド） 375×667', async ({ page }) => {
+  test.setTimeout(10 * 60_000)
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  await page.setViewportSize({ width: 375, height: 667 })
+  const startedAt = Date.now()
+  const taken = new Set<string>()
+  const shotOnce = async (name: string) => {
+    if (taken.has(name)) return
+    taken.add(name)
+    await page.screenshot({ path: `${SHOTS}/${name}.png` })
+  }
+
+  // タイトル → 作成（名前だけ入れる。難しさは初期値の「のんびり」）→ 地図
+  await page.goto('/')
+  await settle(page)
+  await page.locator('main button').first().click()
+  await settle(page)
+  await page.locator('input').first().fill('テスト')
+  await settle(page)
+  await shotOnce('01-create')
+  await page.locator('main button').filter({ hasText: 'これで' }).click()
+  await expect(page.locator('.map-screen')).toBeVisible()
+  await settle(page)
+  await shotOnce('02-map')
+
+  // 森の入り口（いまここ）→ エリアの窓 →［行く！］
+  await page.locator('[data-spot="forest"]').click()
+  await expect(page.locator('.sheetm')).toBeVisible()
+  await settle(page)
+  await page.locator('.sheetm .cbtn-primary').click()
+
+  let lostOnce = false
+  let bossWrong = 0
+  let answered = 0
+  let cleared = false
+  for (let step = 0; step < MAX_STEPS && !cleared; step++) {
+    // 道中は一度だけ写して、演出を飛ばす
+    if (await page.locator('.field-walk').isVisible()) await shotOnce('03-field')
+    if ((await page.locator(OVERLAY).count()) > 0) {
+      await skipPlayback(page)
+      continue
+    }
+
+    // 負けの画面：経験値をもらえたこと（負けても育った）と、2つの選択が出る →［もう一度 ボスへ］
+    if (await page.locator('.over-lose').isVisible()) {
+      expect(lostOnce, 'ボスに負けるのは1回だけ').toBe(false)
+      await page.waitForTimeout(LONG_GUARD_MS)
+      await shotOnce('06-defeat')
+      await expect(
+        page.locator('.over-lose .over-sub').filter({ hasText: 'もらえた' }),
+      ).toBeVisible()
+      const retry = page.locator('.over-lose .cbtn').filter({ hasText: 'ボスへ' })
+      await expect(retry).toBeVisible()
+      await expect(page.locator('.over-lose .cbtn').filter({ hasText: '鍛える' })).toBeVisible()
+      await retry.click()
+      lostOnce = true
+      await settle(page)
+      continue
+    }
+
+    // クリアの画面 →［次へ］で地図へ
+    if (await page.locator('.clr').isVisible()) {
+      await page.waitForTimeout(CLEAR_ROWS_MS)
+      await shotOnce('07-clear')
+      await page.locator('.over-screen .cbtn-primary').last().click()
+      await expect(page.locator('.map-screen')).toBeVisible({ timeout: 15_000 })
+      cleared = true
+      continue
+    }
+
+    // 呪文を覚えたザコの勝利の画面（戦闘の間で止まる）
+    if (await page.locator('.over-screen').isVisible()) {
+      await page.waitForTimeout(LONG_GUARD_MS)
+      await page.locator('.over-screen .cbtn-primary').last().click()
+      await settle(page)
+      continue
+    }
+
+    const battle = page.locator('.battle')
+    if (!(await battle.isVisible())) {
+      await page.waitForTimeout(200)
+      continue
+    }
+    const boss = await page.locator('.battle.q-boss').isVisible()
+    const losing = boss && !lostOnce
+
+    // ジャンル選択
+    if ((await page.locator('.gbtn:enabled').count()) > 0) {
+      await shotOnce(boss ? '05-boss' : '04-zako')
+      // 勝つ段のボス戦：ゲージが満たんなら［ひっさつ］をためてから選ぶ（★1 が続くと2回目も負けうるため）
+      const ready = page.locator('.status-btns .abtn-ready')
+      if (boss && !losing && (await ready.count()) > 0) {
+        await ready.click()
+        await settle(page)
+        continue
+      }
+      const glowing = page.locator('.gbtn.q-glow:enabled')
+      if ((await glowing.count()) > 0) {
+        // チュートリアルの弱点など、光っているジャンル
+        await glowing.first().click()
+      } else if (losing) {
+        await page.locator('.gbtn').first().click()
+      } else {
+        await page
+          .locator('.gbtn')
+          .nth(await mostStars(page))
+          .click()
+      }
+      await settle(page)
+      continue
+    }
+
+    // 出題中：ボスに負けるまでは外し、それ以外は正解する
+    if ((await page.locator('.cmd .cbtn:enabled').count()) > 0) {
+      const correct = await correctAnswer(page, PROD_DB_NAME)
+      if (losing) {
+        bossWrong++
+        expect(bossWrong, 'ボスに負けるまでに外す問題の数').toBeLessThanOrEqual(MAX_BOSS_WRONG)
+        await clickWrongChoice(page, correct)
+      } else {
+        await clickChoice(page, correct)
+      }
+      answered++
+      await settle(page)
+      continue
+    }
+
+    // 結果表示・ザコの勝利のまとめ・負けの結果：メッセージの窓をタップで次へ
+    const next = page.locator('.msg-has-next .msg-body')
+    if (await next.isVisible()) {
+      await next.click()
+      await settle(page)
+      continue
+    }
+    await page.waitForTimeout(200)
+  }
+
+  expect(cleared, `森をクリアして地図に戻る（${MAX_STEPS} 手以内）`).toBe(true)
+  expect(lostOnce, 'ボスに一度負けた').toBe(true)
+
+  // クリアの後の地図：森に旗、森の窓の記録が1回
+  await transitionDone(page)
+  await settle(page)
+  await page.waitForTimeout(LONG_GUARD_MS)
+  await shotOnce('08-map-after')
+  await expect(page.locator('[data-spot="forest"].spot-flag')).toBeVisible()
+  await page.locator('[data-spot="forest"]').click()
+  await expect(page.locator('.sheetm')).toBeVisible()
+  await expect(page.locator('.sheetm .recs b').first()).toHaveText('1')
+
+  expect(errors, 'ページの例外').toEqual([])
+  // 記録（合否にしない）：通しの時間と答えた問題の数（演出はタップで飛ばしている）
+  console.log(
+    JSON.stringify({ totalMs: Date.now() - startedAt, answered, bossWrong, shots: [...taken] }),
+  )
+})

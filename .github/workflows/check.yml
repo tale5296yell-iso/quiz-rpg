@@ -34,10 +34,12 @@ jobs:
         run: pnpm exec playwright install --with-deps chromium
       - name: e2e
         run: pnpm e2e
-      - name: e2e が落ちたら、記録を残す
-        if: failure()
+      # 落ちたときだけでなく、いつも残す（M12 の D2：森のクリアの通しの画面写真を、いそがブラウザで見て確かめる）
+      - name: e2e の記録と画面写真を残す
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: e2e-results
           path: test-results
           retention-days: 7
+          if-no-files-found: ignore

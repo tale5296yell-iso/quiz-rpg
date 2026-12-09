@@ -57,20 +57,21 @@
 | map.zukan | half | 図鑑 | 図鑑（ずかん） | 1／1（上限 2） |
 | map.home | half | タイトル | 〃 | 1／1（上限 2） |
 | map.here | label | いまここ | 〃 | 1／1（上限 1） |
+| map.backToHere | label | いまここへ | 〃 | 1／1（上限 1） |
+| map.dragHint | label | ゆびで うごかせるよ | 〃 | 1／1（上限 1） |
 | map.soon | label | 準備中 | 準備中（じゅんびちゅう） | 1／1（上限 1） |
 | map.locked | label | まだ 行けない | まだ 行（い）けない | 1／1（上限 1） |
+| map.unknown | label | ？？？ | 〃 | 1／1（上限 1） |
+| map.revealed | label | ひらけた！ | 〃 | 1／1（上限 1） |
+| map.crowns | label | 王冠 100/100 | 王冠（おうかん） 100/100 | 1／1（上限 1） |
 | map.enter | half | 行く！ | 行（い）く！ | 1／1（上限 2） |
 | map.replay | half | もう一度 行く | もう一度（いちど） 行（い）く | 1／1（上限 2） |
 | map.continue | half | 続きから | 続（つづ）きから | 1／1（上限 2） |
 | map.theme | bubble | 乗り物・しくみに 弱い モンスターが 多い みたい | 乗（の）り物（もの）・しくみに 弱（よわ）い モンスターが 多（おお）い みたい | 2／2（上限 2） |
 | map.recordClears | label | クリア | 〃 | 1／1（上限 1） |
 | map.recordCombo | label | 最大 コンボ | 最大（さいだい） コンボ | 1／1（上限 1） |
-| map.recordFewest | label | クリアまでの 問題 | クリアまでの 問題（もんだい） | 1／1（上限 1） |
+| map.recordFewest | label | 何問で クリア | 何（なん）問（もん）で クリア | 1／1（上限 1） |
 | map.recordZukan | label | 図鑑 | 図鑑（ずかん） | 1／1（上限 1） |
-| map.goalZukan | label | 次の 目標：図鑑 あと 99匹 | 次（つぎ）の 目標（もくひょう）：図鑑（ずかん） あと 99匹（ひき） | 1／1（上限 1） |
-| map.goalWeakness | label | 次の 目標：弱点 あと 99匹 | 次（つぎ）の 目標（もくひょう）：弱点（じゃくてん） あと 99匹（ひき） | 1／1（上限 1） |
-| map.goalSpell | label | 次の 目標：Lv10で 呪文 | 次（つぎ）の 目標（もくひょう）：Lv10で 呪文（じゅもん） | 1／1（上限 1） |
-| map.goalRecord | label | 次の 目標：コンボ 99超え | 次（つぎ）の 目標（もくひょう）：コンボ 99超（ご）え | 1／1（上限 1） |
 | map.soonBody | note | 続きは 準備中！ 新しい エリアを 作って いるよ | 続（つづ）きは 準備中（じゅんびちゅう）！ 新（あたら）しい エリアを 作（つく）って いるよ | 2／2（上限 3） |
 | map.lockedBody | note | まだ 行けないよ。はじまりの森の ぬしを 倒すと 道が 開くよ | まだ 行（い）けないよ。はじまりの森（もり）の ぬしを 倒（たお）すと 道（みち）が 開（ひら）くよ | 2／2（上限 3） |
 | map.lockedFar | note | まだ 行けないよ。この 先は 準備中だよ | まだ 行（い）けないよ。この 先（さき）は 準備中（じゅんびちゅう）だよ | 2／2（上限 3） |
@@ -78,6 +79,53 @@
 | map.clearedTitle | bubble | はじまりの森 クリア！ | はじまりの森（もり） クリア！ | 1／1（上限 2） |
 | map.clearedBody | note | 次の エリアは 準備中だよ。待っててね | 次（つぎ）の エリアは 準備中（じゅんびちゅう）だよ。待（ま）っててね | 2／2（上限 3） |
 | map.changePlayer | wide | プレイヤーを 変える | プレイヤーを 変（か）える | 1／1（上限 1） |
+
+## stage
+
+| キー | 種類 | 漢字モード | ふりがな | 行数 |
+|---|---|---|---|---|
+| stage.name | label | ステージ 99 | 〃 | 1／1（上限 1） |
+| stage.bossStage | label | ボスの ステージ | 〃 | 1／1（上限 1） |
+| stage.notCleared | label | まだ クリア して いないよ | 〃 | 1／1（上限 1） |
+| stage.locked | label | 前の ステージを クリアしてね | 前（まえ）の ステージを クリアしてね | 1／1（上限 1） |
+| stage.rowFewest | label | 99問で クリア | 99問（もん）で クリア | 1／1（上限 1） |
+| stage.rowCombo | label | コンボ 99 | 〃 | 1／1（上限 1） |
+| stage.nextBadge | label | つぎは ここ | 〃 | 1／1（上限 1） |
+| stage.hereBadge | label | 続き | 続（つづ）き | 1／1（上限 1） |
+| stage.missionNoMiss | label | 間違えずに クリア | 間違（まちが）えずに クリア | 1／1（上限 1） |
+| stage.missionQuick | label | 99問 以内で クリア | 99問（もん） 以内（いない）で クリア | 1／1（上限 1） |
+| stage.missionCombo | label | コンボ 99を 出す | コンボ 99を 出（だ）す | 1／1（上限 1） |
+| stage.missionWeakness | label | 弱点で 99回 攻撃 | 弱点（じゃくてん）で 99回（かい） 攻撃（こうげき） | 1／1（上限 1） |
+| stage.missionStars | label | ★5 以上に 99問 正解 | ★5 以上（いじょう）に 99問（もん） 正解（せいかい） | 1／1（上限 1） |
+| stage.missionGenre | label | 乗り物・しくみに 99問 正解 | 乗（の）り物（もの）・しくみに 99問（もん） 正解（せいかい） | 1／1（上限 1） |
+| stage.missionVariety | label | 99種類の ジャンルで 正解 | 99種類（しゅるい）の ジャンルで 正解（せいかい） | 1／1（上限 1） |
+| stage.missionSpecial | label | ひっさつで 99回 攻撃 | ひっさつで 99回（かい） 攻撃（こうげき） | 1／1（上限 1） |
+| stage.missionKeepHp | label | HPを 半分 残して クリア | HPを 半分（はんぶん） 残（のこ）して クリア | 1／1（上限 1） |
+| stage.missionsHead | label | ミッション | 〃 | 1／1（上限 1） |
+| stage.recordsHead | label | 記録 | 記録（きろく） | 1／1（上限 1） |
+| stage.start | half | スタート！ | 〃 | 1／1（上限 2） |
+| stage.missionsOpen | label | ミッションを 見る | ミッションを 見（み）る | 1／1（上限 1） |
+| stage.progressCount | label | 99/100 | 〃 | 1／1（上限 1） |
+| stage.progressMet | label | たっせい！ | 〃 | 1／1（上限 1） |
+| stage.progressLeft | label | あと 99問 | あと 99問（もん） | 1／1（上限 1） |
+| stage.progressOver | label | ざんねん | 〃 | 1／1（上限 1） |
+| stage.progressNoMissOk | label | いまの ところ ◯ | 〃 | 1／1（上限 1） |
+| stage.progressHpOk | label | いまの HPなら ◯ | 〃 | 1／1（上限 1） |
+| stage.progressHpLow | label | HPを 回復しよう | HPを 回復（かいふく）しよう | 1／1（上限 1） |
+| stage.metToast | label | ミッション たっせい！ | 〃 | 1／1（上限 1） |
+| stage.progressNote | note | 王冠は ステージを クリアすると もらえるよ | 王冠（おうかん）は ステージを クリアすると もらえるよ | 2／2（上限 3） |
+| stage.missionNew | label | ゲット！ | 〃 | 1／1（上限 1） |
+| stage.crownsLabel | label | 王冠 99こ | 王冠（おうかん） 99こ | 1／1（上限 1） |
+| stage.lockedMark | label | まだ 行けない | まだ 行（い）けない | 1／1（上限 1） |
+| stage.clearedMark | label | クリア 済み | クリア 済（ず）み | 1／1（上限 1） |
+| stage.noDamageMark | label | ノーダメージ | 〃 | 1／1（上限 1） |
+| stage.back | half | 地図へ | 地図（ちず）へ | 1／1（上限 2） |
+| stage.clearMark | label | ステージ クリア | 〃 | 1／1（上限 1） |
+| stage.cleared | bubble | ステージ 99 クリア！ | 〃 | 1／1（上限 2） |
+| stage.defeatedCount | label | 倒した 数 99 | 倒（たお）した 数（かず） 99 | 1／1（上限 1） |
+| stage.nextStage | wide | 次の ステージへ | 次（つぎ）の ステージへ | 1／1（上限 1） |
+| stage.toList | wide | ステージ 一覧へ | ステージ 一覧（いちらん）へ | 1／1（上限 1） |
+| stage.healTip | note | ステージを クリアすると HPと MPが 元に 戻るよ | ステージを クリアすると HPと MPが 元（もと）に 戻（もど）るよ | 2／2（上限 3） |
 
 ## outcome
 
@@ -110,7 +158,7 @@
 | outcome.bestiary | bubble | 図鑑 100/100　弱点 発見 100 | 図鑑（ずかん） 100/100　弱点（じゃくてん） 発見（はっけん） 100 | 1／1（上限 2） |
 | outcome.gridBestiary | label | 図鑑 | 図鑑（ずかん） | 1／1（上限 1） |
 | outcome.gridCombo | label | 最大 コンボ | 最大（さいだい） コンボ | 1／1（上限 1） |
-| outcome.gridFewest | label | クリアまで | 〃 | 1／1（上限 1） |
+| outcome.gridFewest | label | 何問で クリア | 何（なん）問（もん）で クリア | 1／1（上限 1） |
 | outcome.questionsUnit | label | 問 | 問（もん） | 1／1（上限 1） |
 
 ## defeat
@@ -122,8 +170,8 @@
 | defeat.keepGrowth | note | レベルと 経験値は 減らないよ | レベルと 経験値（けいけんち）は 減（へ）らないよ | 1／1（上限 3） |
 | defeat.expFromBoss | bubble | 戦った ぶん 経験値を もらえた！ | 戦（たたか）った ぶん 経験値（けいけんち）を もらえた！ | 1／1（上限 2） |
 | defeat.retryBoss | wide | もう一度 ボスへ | もう一度（いちど） ボスへ | 1／1（上限 1） |
-| defeat.walk | wide | 入口から 鍛える | 入口（いりぐち）から 鍛（きた）える | 1／1（上限 1） |
-| defeat.restart | wide | もう一度 初めから | もう一度（いちど） 初（はじ）めから | 1／1（上限 1） |
+| defeat.walk | wide | 最後の ステージの 初めから | 最後（さいご）の ステージの 初（はじ）めから | 1／1（上限 1） |
+| defeat.restart | wide | ステージの 初めから | ステージの 初（はじ）めから | 1／1（上限 1） |
 | defeat.exit | wide | エリアを 出る | エリアを 出（で）る | 1／1（上限 1） |
 | defeat.recommended | label | おすすめ | 〃 | 1／1（上限 1） |
 | defeat.suggestRelaxed | bubble | 難しさを「のんびり」に してみる？ | 難（むずか）しさを「のんびり」に してみる？ | 2／2（上限 2） |
@@ -134,13 +182,21 @@
 
 | キー | 種類 | 漢字モード | ふりがな | 行数 |
 |---|---|---|---|---|
-| mapUpcoming.cave | label | うみべの 洞窟 | うみべの 洞窟（どうくつ） | 1／1（上限 1） |
-| mapUpcoming.desert | label | さばくの 遺跡 | さばくの 遺跡（いせき） | 1／1（上限 1） |
-| mapUpcoming.snow | label | ゆきやまの 村 | ゆきやまの 村（むら） | 1／1（上限 1） |
+| mapUpcoming.cave | label | 海辺の 洞窟 | 海辺（うみべ）の 洞窟（どうくつ） | 1／1（上限 1） |
+| mapUpcoming.ruins | label | 砂漠の 遺跡 | 砂漠（さばく）の 遺跡（いせき） | 1／1（上限 1） |
+| mapUpcoming.fruit | label | 果物の 島 | 果物（くだもの）の 島（しま） | 1／1（上限 1） |
+| mapUpcoming.snow | label | 雪山の 村 | 雪山（ゆきやま）の 村（むら） | 1／1（上限 1） |
+| mapUpcoming.festival | label | お祭りの 町 | お祭（まつ）りの 町（まち） | 1／1（上限 1） |
 | mapUpcoming.factory | label | からくり 工場 | からくり 工場（こうじょう） | 1／1（上限 1） |
-| mapUpcoming.library | label | まほうの 図書館 | まほうの 図書館（としょかん） | 1／1（上限 1） |
-| mapUpcoming.temple | label | そらの 神殿 | そらの 神殿（しんでん） | 1／1（上限 1） |
-| mapUpcoming.castle | label | まおうの 城 | まおうの 城（しろ） | 1／1（上限 1） |
+| mapUpcoming.observatory | label | 星の 天文台 | 星（ほし）の 天文台（てんもんだい） | 1／1（上限 1） |
+| mapUpcoming.library | label | 魔法の 図書館 | 魔法（まほう）の 図書館（としょかん） | 1／1（上限 1） |
+| mapUpcoming.volcano | label | 火山の 谷 | 火山（かざん）の 谷（たに） | 1／1（上限 1） |
+| mapUpcoming.seatemple | label | 海の 底の 神殿 | 海（うみ）の 底（そこ）の 神殿（しんでん） | 1／1（上限 1） |
+| mapUpcoming.toyland | label | おもちゃの 国 | おもちゃの 国（くに） | 1／1（上限 1） |
+| mapUpcoming.skytemple | label | 空の 神殿 | 空（そら）の 神殿（しんでん） | 1／1（上限 1） |
+| mapUpcoming.ice | label | 氷の 城塞 | 氷（こおり）の 城塞（じょうさい） | 1／1（上限 1） |
+| mapUpcoming.darkforest | label | 闇の 森 | 闇（やみ）の 森（もり） | 1／1（上限 1） |
+| mapUpcoming.castle | label | 魔王の 城 | 魔王（まおう）の 城（しろ） | 1／1（上限 1） |
 
 ## status
 
@@ -189,6 +245,7 @@
 | settings.difficulty | label | 難しさ | 難（むずか）しさ | 1／1（上限 1） |
 | settings.difficultyNote | label | 次の 戦いから 変わるよ | 次（つぎ）の 戦（たたか）いから 変（か）わるよ | 1／1（上限 1） |
 | settings.display | label | 文字の 表示 | 文字（もじ）の 表示（ひょうじ） | 1／1（上限 1） |
+| settings.bgm | label | 音楽 | 音楽（おんがく） | 1／1（上限 1） |
 | settings.sound | label | 効果音 | 効果音（こうかおん） | 1／1（上限 1） |
 | settings.soundOn | half | あり | 〃 | 1／1（上限 2） |
 | settings.soundOff | half | なし | 〃 | 1／1（上限 2） |
@@ -196,7 +253,7 @@
 | settings.exitAreaSub | label | 地図に 戻る | 地図（ちず）に 戻（もど）る | 1／1（上限 1） |
 | settings.changePlayerSub | label | ほかの 人と 交代 | ほかの 人（ひと）と 交代（こうたい） | 1／1（上限 1） |
 | settings.exitTitle | label | エリアを 出る？ | エリアを 出（で）る？ | 1／1（上限 1） |
-| settings.exitConfirm | note | 出ると 進み具合は 最初から。レベルと 経験値は 減らないよ | 出（で）ると 進（すす）み具合（ぐあい）は 最初（さいしょ）から。レベルと 経験値（けいけんち）は 減（へ）らないよ | 3／3（上限 3） |
+| settings.exitConfirm | note | 出ると この ステージは 初めから。レベルと 経験値は 減らないよ | 出（で）ると この ステージは 初（はじ）めから。レベルと 経験値（けいけんち）は 減（へ）らないよ | 3／3（上限 3） |
 | settings.exitStay | wide | 冒険を 続ける | 冒険（ぼうけん）を 続（つづ）ける | 1／1（上限 1） |
 | settings.exitLeave | half | 出る | 出（で）る | 1／1（上限 2） |
 | settings.exitResume | note | やめる ときは 出なくて いいよ。次も ここから 遊べるよ | やめる ときは 出（で）なくて いいよ。次（つぎ）も ここから 遊（あそ）べるよ | 2／2（上限 3） |
@@ -216,7 +273,7 @@
 | storage.writeFailedKid | bubble | 保存 できなかったよ | 保存（ほぞん） できなかったよ | 1／1（上限 2） |
 | storage.writeFailedAdult | note | ページを 読み込み直すか、空き容量を 確かめてください | ページを 読（よ）み込（こ）み直（なお）すか、空（あ）き容量（ようりょう）を 確（たし）かめてください | 3／3（上限 3） |
 | storage.skipped | note | 読めない データが あります。大人の 人に 知らせてね | 読（よ）めない データが あります。大人（おとな）の 人（ひと）に 知（し）らせてね | 2／2（上限 3） |
-| storage.runDropped | note | 冒険は 入口からに なったよ。レベルは そのままだよ | 冒険（ぼうけん）は 入口（いりぐち）からに なったよ。レベルは そのままだよ | 2／2（上限 3） |
+| storage.runDropped | note | 冒険は ステージの 初めからに なったよ。レベルは そのままだよ | 冒険（ぼうけん）は ステージの 初（はじ）めからに なったよ。レベルは そのままだよ | 2／2（上限 3） |
 
 ## import
 
@@ -264,6 +321,7 @@
 | battle.playerDefeated | bubble | やられて しまった… | 〃 | 1／1（上限 2） |
 | battle.bossAhead | bubble | あと 99匹で ボス！ | あと 99匹（ひき）で ボス！ | 1／1（上限 2） |
 | battle.bossNext | bubble | いよいよ ボスだ！ | 〃 | 1／1（上限 2） |
+| battle.stageAhead | bubble | あと 99匹で ステージ クリア！ | あと 99匹（ひき）で ステージ クリア！ | 1／1（上限 2） |
 | battle.areaCleared | bubble | はじまりの森 クリア！ | はじまりの森（もり） クリア！ | 1／1（上限 2） |
 | battle.praise | label | 99 れんぞく 正解！ | 99 れんぞく 正解（せいかい）！ | 1／1（上限 1） |
 | battle.gauge | label | ひっさつ | 〃 | 1／1（上限 1） |

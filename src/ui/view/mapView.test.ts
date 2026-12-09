@@ -8,10 +8,12 @@ import type { Save } from '../../data/saveSchema.ts'
 import type { Area, ArtCatalog } from '../../data/schema.ts'
 import {
   areaSheet,
+  holdReveal,
   mapLayout,
   mapPointPos,
   mapSpots,
   menuBackdropUrl,
+  revealAfterClear,
   tileLoadOrder,
   traveledRoads,
   worldMap,
@@ -82,6 +84,30 @@ describe('mapSpots（入り口の印）', () => {
     const s = spots(veteran(), { monsters: {}, backdrops: {} })
     expect(s.map((x) => [x.id, x.pos])).toEqual([['forest', null]])
     expect(s[0]?.marks.here).toBe(true)
+  })
+})
+
+describe('revealAfterClear・holdReveal（雲が晴れる。M14 の D13）', () => {
+  const firstClear = (save: Save): Save => ({
+    ...cleared(save),
+    records: {
+      ...save.records,
+      forest: { stages: {}, boss: null, ...save.records.forest, clears: 1 },
+    },
+  })
+
+  it('はじめてクリアしたときだけ、次の入り口が晴れる', () => {
+    const save = firstClear(veteran())
+    expect(revealAfterClear(spots(save), 'forest', save)).toBe('cave')
+    expect(revealAfterClear(spots(save), null, save)).toBeNull()
+  })
+
+  it('クリアの窓を閉じるまで、晴れる予定の入り口は 雲の下のまま（色・名前を見せない。実装レビューの必須）', () => {
+    const all = spots(firstClear(veteran()))
+    expect(all.find((x) => x.id === 'cave')?.marks.soon).toBe(true)
+    const held = holdReveal(all, 'cave').find((x) => x.id === 'cave')
+    expect(held?.marks).toMatchObject({ locked: true, hidden: true, soon: false })
+    expect(holdReveal(all, null)).toBe(all)
   })
 })
 

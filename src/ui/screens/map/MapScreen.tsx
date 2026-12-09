@@ -20,6 +20,7 @@ import { Window } from '../../components/Window.tsx'
 import {
   areaCrowns,
   areaSheet,
+  holdReveal,
   MAP_INSETS,
   type MapLayout,
   mapLayout,
@@ -76,7 +77,15 @@ export function MapScreen(props: MapScreenProps) {
     const url = ART_URLS[backdropFile(name)]
     return url === undefined ? [] : [url]
   })
-  const spots = mapSpots(ctx.content.areas, ctx.content.art, save, UPCOMING_NAMES)
+  const lastCleared = save.progress.clearedAreaIds.at(-1)
+  const allSpots = mapSpots(ctx.content.areas, ctx.content.art, save, UPCOMING_NAMES)
+  // はじめてクリアした直後：クリアの窓を閉じるまで、晴れる予定の入り口は雲の下のまま（M14 の D13）
+  const spots = holdReveal(
+    allSpots,
+    justCleared && afterClear === null
+      ? revealAfterClear(allSpots, lastCleared ?? null, save)
+      : null,
+  )
   const hereSpot = spots.find((s) => s.marks.here) ?? null
   // たどった道・跳ねるモンスター（M14 の D7・D15）
   const critters = spots.flatMap((spot, i) => {
@@ -101,7 +110,6 @@ export function MapScreen(props: MapScreenProps) {
   const mp = save.run?.mp ?? status.maxMp
   const open = spots.find((s) => s.id === selected) ?? null
   const openSheet = open === null ? null : areaSheet(open)
-  const lastCleared = save.progress.clearedAreaIds.at(-1)
   const clearedArea = lastCleared === undefined ? undefined : ctx.index.areaById.get(lastCleared)
   // クリアした窓を閉じたら、旗の立ったエリアの次の入り口へ寄せる（新しく行ける所を見せる。M14 の D5）
   const nextAfterClear = spots[spots.findIndex((s) => s.id === afterClear) + 1] ?? null

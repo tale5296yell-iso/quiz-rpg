@@ -243,6 +243,8 @@ test('森のクリア（本番のビルド） 375×667', async ({ page }) => {
   await shotOnce('08-map-after')
   const clearedSheet = page.locator('.sheetm').filter({ hasText: 'クリア' })
   await expect(clearedSheet).toBeVisible()
+  // 窓が出ている間は、晴れる予定の洞窟は雲の下のまま（名前を伏せる。M14 の実装レビューの必須）
+  await expect(page.locator('[data-spot="cave"]')).toContainText('？？？')
   await clearedSheet.locator('.cbtn').last().click()
   await expect(page.locator('.sheetm')).toHaveCount(0)
   await settle(page)

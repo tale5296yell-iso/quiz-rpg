@@ -221,6 +221,23 @@ export function revealAfterClear(
   return i < 0 ? null : (spots[i + 1]?.id ?? null)
 }
 
+/**
+ * 晴れる前の入り口を、まだ行けない見た目のまま描く（M14 の実装レビューの必須）。
+ * はじめてクリアした直後は、クリアの窓を閉じるまで次の入り口の雲を割らない。その間に、色の紋章や名前が見えないように
+ */
+export function holdReveal(spots: readonly SpotView[], holdId: string | null): readonly SpotView[] {
+  if (holdId === null) return spots
+  return spots.map((s) =>
+    s.id === holdId
+      ? {
+          ...s,
+          playable: false,
+          marks: { ...s.marks, here: false, flag: false, soon: false, locked: true, hidden: true },
+        }
+      : s,
+  )
+}
+
 /** タイルを読む順（見せたい高さ focusY に近いタイルから。focusY は地図の高さに対する割合。M14 の D8） */
 export function tileLoadOrder(layout: MapLayout, focusY: number): number[] {
   const at = focusY * layout.height

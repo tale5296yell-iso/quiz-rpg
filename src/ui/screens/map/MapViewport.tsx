@@ -136,7 +136,8 @@ export function MapViewport(props: MapViewportProps) {
       const anim = animRef.current
       if (anim === null) return
       if (anim.kind === 'inertia') {
-        const dt = Math.min(now - anim.last, 64)
+        // rAF の時刻は performance.now() より前になりうる（負の dt で逆に戻らないように）
+        const dt = Math.max(0, Math.min(now - anim.last, 64))
         anim.last = now
         const step = inertiaStep(offsetRef.current, anim.velocity, dt, boundsRef.current)
         anim.velocity = step.velocity

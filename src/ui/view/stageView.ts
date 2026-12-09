@@ -3,17 +3,18 @@
 // ステージは縦に並べたカードで見せる（ユーザーの指摘で、道のように並べた丸い札から改めた）
 
 import type { Save, StageRecord } from '../../data/saveSchema.ts'
-import type { Area } from '../../data/schema.ts'
+import type { Area, Mission } from '../../data/schema.ts'
 import type { GameContext } from '../../game/context.ts'
 import { canExit } from '../../game/run.ts'
 import {
   isLastStage,
   isStageClearScene,
   reachableStageIndex,
+  stageAt,
   stageRecordOf,
 } from '../../game/stages.ts'
 import type { GenreId } from '../../game/types.ts'
-import { areaBestiary, type NextGoal, nextGoal } from './mapView.ts'
+import { areaBestiary } from './mapView.ts'
 
 export type StageChip = {
   readonly index: number
@@ -30,14 +31,42 @@ export type StageChip = {
   /** 次に遊ぶステージ（たどり着いた一番奥で、まだクリアしていない） */
   readonly next: boolean
   readonly record: StageRecord | null
+  /** ミッションの王冠3つ */
+  readonly missions: readonly MissionView[]
+}
+
+export type MissionView = {
+  readonly mission: Mission
+  /** 王冠を取った */
+  readonly done: boolean
+  /** いまのクリアで新しく取った（ステージクリア・エリアクリアの画面だけ） */
+  readonly isNew: boolean
+}
+
+/**
+ * ステージのミッション（M13 の 7.2。王冠3つ。テーマはステージごとにコンテンツで決める）。
+ * 「○問 以内」は保存した王冠のほか、最少問題数が上限 以内でも取ったことにする（v3 から移した記録・上限を緩めたとき）。
+ * 一度 取った王冠は消えない
+ */
+export function stageMissions(
+  record: StageRecord | null,
+  missions: readonly Mission[],
+  newMissions: readonly number[] = [],
+): readonly MissionView[] {
+  const fewest = record?.fewestQuestions ?? null
+  return missions.map((mission, i) => ({
+    mission,
+    done:
+      (record?.missions[i] ?? false) ||
+      (mission.kind === 'quick' && fewest !== null && fewest <= mission.questions),
+    isNew: newMissions.includes(i),
+  }))
 }
 
 export type StageSelectView = {
   readonly area: Area
   /** テーマのジャンル（「○○に よわい モンスターが おおい みたい」） */
   readonly theme: readonly GenreId[]
-  /** つぎの目標（クリア済みのエリアだけ） */
-  readonly goal: NextGoal | null
   readonly clears: number
   readonly zukan: ReturnType<typeof areaBestiary>
   readonly stages: readonly StageChip[]
@@ -49,7 +78,7 @@ export type StageSelectView = {
   readonly blocked: boolean
 }
 
-export function stageSelectView(save: Save, area: Area, ctx: GameContext): StageSelectView {
+export function stageSelectView(save: Save, area: Area): StageSelectView {
   const areaCleared = save.progress.clearedAreaIds.includes(area.id)
   const reachable = reachableStageIndex(save, area)
   const record = save.records[area.id]
@@ -67,12 +96,12 @@ export function stageSelectView(save: Save, area: Area, ctx: GameContext): Stage
       noDamage: rec?.noDamageClear ?? false,
       next: index === reachable && !cleared,
       record: rec,
+      missions: stageMissions(rec, stage.missions),
     }
   })
   return {
     area,
     theme: area.theme,
-    goal: areaCleared ? nextGoal(save, area, ctx) : null,
     clears: record?.clears ?? 0,
     zukan: areaBestiary(area, save),
     stages,
@@ -110,4 +139,23 @@ export function stageClearSummary(
   // ザコの経験値は倒せば必ず付くので、このステージのザコの経験値の和（M13 の D4）
   const exp = run.zakoIds.reduce((sum, id) => sum + (ctx.index.monsterById.get(id)?.exp ?? 0), 0)
   return { defeated: run.defeatedCount, exp }
+}
+
+/**
+ * クリアした直後のミッション（ステージクリア・エリアクリアの画面）。いまのクリアで新しく取った王冠に印。
+ * クリアの場面でなければ null
+ */
+export function missionsAfterClear(save: Save, ctx: GameContext): readonly MissionView[] | null {
+  const run = save.run
+  const area = run === null ? undefined : ctx.index.areaById.get(run.areaId)
+  const stage = area === undefined || run === null ? undefined : stageAt(area, run.stageIndex)
+  if (run === null || area === undefined || stage === undefined || run.battle?.phase !== 'won') {
+    return null
+  }
+  const event = save.events.find((e) => e.type === 'stageCleared' || e.type === 'areaCleared')
+  if (event === undefined || (event.type !== 'stageCleared' && event.type !== 'areaCleared')) {
+    return null
+  }
+  const rec = stageRecordOf(save.records[area.id], area, run.stageIndex)
+  return stageMissions(rec, stage.missions, event.newMissions)
 }

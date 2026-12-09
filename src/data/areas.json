@@ -14,7 +14,21 @@
           "mokomoko-forest",
           "piyokoro-forest"
         ],
-        "field": "forest-field-1"
+        "field": "forest-field-1",
+        "missions": [
+          {
+            "kind": "weakness",
+            "count": 1
+          },
+          {
+            "kind": "noMiss"
+          },
+          {
+            "kind": "stars",
+            "stars": 3,
+            "count": 1
+          }
+        ]
       },
       {
         "zakoCount": 2,
@@ -24,7 +38,22 @@
           "hanapyon-forest",
           "maimain-forest"
         ],
-        "field": "forest-field-2"
+        "field": "forest-field-2",
+        "missions": [
+          {
+            "kind": "variety",
+            "count": 3
+          },
+          {
+            "kind": "genre",
+            "genre": "ikimono",
+            "count": 2
+          },
+          {
+            "kind": "quick",
+            "questions": 5
+          }
+        ]
       },
       {
         "zakoCount": 3,
@@ -34,7 +63,20 @@
           "bunbun-forest",
           "donguri-forest"
         ],
-        "field": "forest-field-2"
+        "field": "forest-field-2",
+        "missions": [
+          {
+            "kind": "special",
+            "count": 1
+          },
+          {
+            "kind": "weakness",
+            "count": 3
+          },
+          {
+            "kind": "keepHp"
+          }
+        ]
       },
       {
         "zakoCount": 3,
@@ -44,7 +86,21 @@
           "nossori-forest",
           "fukuron-forest"
         ],
-        "field": "forest-field-3"
+        "field": "forest-field-3",
+        "missions": [
+          {
+            "kind": "combo",
+            "combo": 5
+          },
+          {
+            "kind": "stars",
+            "stars": 3,
+            "count": 2
+          },
+          {
+            "kind": "noMiss"
+          }
+        ]
       },
       {
         "zakoCount": 4,
@@ -54,7 +110,22 @@
           "fukuron-forest",
           "bunbun-forest"
         ],
-        "field": "forest-field-4"
+        "field": "forest-field-4",
+        "missions": [
+          {
+            "kind": "stars",
+            "stars": 4,
+            "count": 2
+          },
+          {
+            "kind": "combo",
+            "combo": 8
+          },
+          {
+            "kind": "quick",
+            "questions": 15
+          }
+        ]
       }
     ],
     "bossId": "kumagon-forest",

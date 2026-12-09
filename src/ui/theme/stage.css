@@ -34,37 +34,136 @@
   font-size: 14px;
   line-height: 1.6;
 }
-.stage-head .sheetm-goal {
-  font-size: 13px;
+
+/* ---------- ミッションの王冠（M13 の 7.2）：取った王冠は金に光り、まだの王冠は暗く沈む ---------- */
+.crown {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+}
+.crown svg {
+  width: 100%;
+  height: 100%;
+}
+.crown-done {
+  color: #ffd84d;
+  filter: drop-shadow(0 0 4px rgb(255 214 80 / 0.75)) drop-shadow(0 1px 1px rgb(0 0 0 / 0.8));
+}
+/* まだの王冠：塗らずに輪郭だけ（色だけでなく形でも分ける） */
+.crown-empty {
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.8));
+}
+.crown-empty path {
+  fill: rgb(0 0 0 / 0.35);
+  stroke: rgb(255 255 255 / 0.55);
+}
+.crown-row {
+  display: flex;
+  gap: 1px;
+}
+/* ミッションの一覧（王冠と文を1行ずつ。選んだカードの下・クリアの画面） */
+.mission-list {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mission-list > li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
   line-height: 1.6;
+  color: #c4d4da;
+}
+.mission-list > li.mission-done {
+  color: #ffe9a8;
+}
+.mission-list .mission-text {
+  flex: 1;
+  min-width: 0;
+}
+.mission-list .clr-new {
+  flex: none;
+  padding: 0 6px;
+}
+/* クリアの画面：枠の中に1行ずつ */
+.mission-list-clear > li {
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgb(11 26 36 / 0.66);
+}
+.mission-list-clear .crown {
+  width: 24px;
+  height: 24px;
 }
 
 /* ステージのカード（縦に並べる。ユーザーの指摘で、道のように並べた丸い札から改めた）。
-   余った高さを等分し、ボスのカードは少し大きく。カードは縦56px以上 */
+   カードは縦58px（ボスは68px）。選んだカードの下にミッションが開く。収まらなければ一覧だけスクロールする */
 .stage-list {
   flex: 1 1 0;
   min-height: 0;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
+  /* ステージ1が一番下、ボスが一番上（下から登る。ユーザーの指摘） */
+  flex-direction: column-reverse;
+  justify-content: flex-start;
   gap: 6px;
   margin: 0;
-  padding: 0 2px;
+  padding: 4px 4px;
   list-style: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 .stage-list > li {
+  flex: none;
   display: flex;
-  flex: 1 1 0;
-  min-height: 56px;
-  max-height: 80px;
+  flex-direction: column;
 }
-.stage-list > li:last-child {
-  flex-grow: 1.3;
-  max-height: 100px;
+/* 選んだカードの下に開くミッション（ユーザーの指摘：カードとすぐ下のカードの間に出す） */
+.stage-panel {
+  display: grid;
+  gap: 4px;
+  margin: -6px 10px 0;
+  padding: 12px 12px 8px;
+  border: 1px solid rgb(255 226 160 / 0.45);
+  border-top: none;
+  border-radius: 0 0 12px 12px;
+  background: rgb(8 16 12 / 0.86);
+  animation: stage-panel-open 0.22s ease-out both;
+}
+@keyframes stage-panel-open {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+.stage-panel-head {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #e9c97a;
+}
+.stage-panel-hint {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.6;
+  text-align: center;
+  color: #c4d4da;
+}
+.stage-panel-go {
+  color: #ffe08a;
+  animation: q-pulse 1.6s ease-in-out infinite;
+}
+.stage-panel-go::before {
+  content: "▶ ";
 }
 .stage-card {
   position: relative;
-  flex: 1;
+  flex: none;
+  height: 58px;
   display: grid;
   grid-template-columns: 44px 1fr auto;
   align-items: center;
@@ -130,6 +229,12 @@
   gap: 2px;
   min-width: 0;
 }
+.stage-card-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
 .stage-card-name {
   font-size: 17px;
   line-height: 1.5;
@@ -155,18 +260,14 @@
   width: 15px;
   height: 15px;
 }
-.stage-card-marks {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-.stage-card-marks > svg {
-  width: 22px;
-  height: 22px;
-  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.8));
+.stage-card-bossmark {
+  white-space: nowrap;
+  font-size: 13px;
+  line-height: 1.2;
+  color: #ffe08a;
 }
 .stage-card-badge {
-  padding: 3px 9px;
+  padding: 1px 8px;
   border-radius: 999px;
   background: #ffe08a;
   color: #3a2408;
@@ -175,6 +276,8 @@
   line-height: 1.4;
   white-space: nowrap;
   box-shadow: 0 2px 0 rgb(0 0 0 / 0.45);
+  /* 明るい札の上の濃い字なので、画面の文字の影を受け継がない（受け継ぐと二重にぶれて見える） */
+  text-shadow: none;
 }
 .stage-card-selected {
   border-color: #ffe08a;
@@ -208,6 +311,7 @@
 .stage-card-boss {
   border-color: #d08a52;
   background: #2c0f08;
+  height: 68px;
 }
 .stage-card-boss::after {
   background: linear-gradient(
@@ -240,17 +344,11 @@
 .stage-card-boss.stage-card-locked .stage-card-art {
   filter: grayscale(0.6) brightness(0.45);
 }
-.stage-note {
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1.7;
-  text-align: center;
-}
 .stage-btns {
   flex: none;
   display: grid;
-  grid-template-columns: 1fr 1.5fr;
-  gap: 8px;
+  grid-template-columns: minmax(0, 220px);
+  justify-content: start;
 }
 .stage-btns .cbtn svg {
   width: 20px;
@@ -281,5 +379,9 @@
 @media (prefers-reduced-motion: reduce) {
   .stage-card {
     transition: none;
+  }
+  .stage-panel,
+  .stage-panel-go {
+    animation: none;
   }
 }

@@ -93,13 +93,14 @@ test('森のクリア（本番のビルド） 375×667', async ({ page }) => {
   await settle(page)
   await shotOnce('02-map')
 
-  // 森の入り口（いまここ）→ ステージ一覧（窓は出ない。M13）→［行く！］
+  // 森の入り口（いまここ）→ ステージ一覧（窓は出ない。M13）→ 選んであるカードを押す
   await page.locator('[data-spot="forest"]').click()
   await expect(page.locator('.stage-screen')).toBeVisible()
   await transitionDone(page)
   await settle(page)
   await shotOnce('02-stages')
-  await page.locator('.stage-btns .cbtn-primary').click()
+  // 選んであるカード（最初は一番奥）をもう一度 押すと始まる（M13 の 7.2）
+  await page.locator('.stage-card-selected').click()
 
   let lostOnce = false
   let stageClears = 0

@@ -2,7 +2,7 @@
 // - reachedStage は空（クリア済みのエリアは計算で全ステージ。まだのエリアはステージ1から）
 // - 記録は、クリア回数はそのまま、ボスのステージの枠に { clears, bestCombo, noDamageClear } を移し、最少問題数は null
 // - 進行中の run は捨て、events も空に
-// v1 の見本（13個）も v1 → v2 → v3 で読めることを確かめる。
+// v1 の見本（13個）も v1 → … → 今の版で読めることを確かめる。v3 → v4 は tests/migrate-v3.test.ts。
 
 import { readdirSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
@@ -51,9 +51,9 @@ const v2 = deepFreeze({
 
 describe('migrateSave：v2 → v3', () => {
   it('決めた所だけを変え、ほかはそのまま（入力は書き換えない）', () => {
-    const result = migrateSave(v2)
+    // v2 → v3 の1段だけを見る（今の版までの移行は、下で SaveSchema に通す）
+    const result = migrateSave(v2, { current: 3 })
     if (!result.ok) throw new Error(result.reason)
-    expect(CURRENT_SCHEMA_VERSION).toBe(3)
     expect(result.raw).toEqual({
       ...v2,
       schemaVersion: 3,
@@ -73,7 +73,9 @@ describe('migrateSave：v2 → v3', () => {
         },
       },
     })
-    expect(SaveSchema.safeParse(result.raw).success).toBe(true)
+    const latest = migrateSave(v2)
+    if (!latest.ok) throw new Error(latest.reason)
+    expect(SaveSchema.safeParse(latest.raw).success).toBe(true)
   })
 
   it('記録がなければ空のまま。オブジェクトでない所は触らない（検証が落とす）', () => {
@@ -84,7 +86,7 @@ describe('migrateSave：v2 → v3', () => {
   })
 })
 
-describe('v1 の見本 → v3（v1 → v2 → v3）', () => {
+describe('v1 の見本 → 今の版（v1 → v2 → v3 → v4）', () => {
   const DIR = resolve('tests/fixtures/saves/v1')
   const files = readdirSync(DIR).filter((f) => f.endsWith('.json'))
   const ctxOf = (file: string): GameContext =>

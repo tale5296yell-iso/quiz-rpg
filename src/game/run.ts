@@ -12,11 +12,12 @@ import type {
   Save,
   StageRecord,
 } from '../data/saveSchema.ts'
-import type { Area, Monster } from '../data/schema.ts'
+import type { Area, Mission, Monster } from '../data/schema.ts'
 import { at } from './array.ts'
 import type { GameContext } from './context.ts'
 import { attackDamage, attackKindOf } from './damage.ts'
 import { fieldStopReasons } from './field.ts'
+import { updateMissions } from './missions.ts'
 import { learnedSpells, playerLevel, spellsLearnedBetween, unlockedAreaIds } from './progression.ts'
 import {
   decideStars,
@@ -206,6 +207,7 @@ function beginStage(
     questionsAnswered: 0,
     damageTaken: 0,
     bestComboInRun: 0,
+    stageAnswers: [],
     battle: null,
     rngState: r1,
   }
@@ -477,7 +479,21 @@ function answer(c: BattleCtx, choice: string): Outcome | null {
   if (!current.choiceOrder.includes(choice) || current.removed.includes(choice)) return null
   const { question } = current
   const correct = choice === question.correct
-  const base: RunState = { ...c.run, questionsAnswered: c.run.questionsAnswered + 1 }
+  const base: RunState = {
+    ...c.run,
+    questionsAnswered: c.run.questionsAnswered + 1,
+    // ミッションの判定用の記録（M13 の 7.2）
+    stageAnswers: [
+      ...c.run.stageAnswers,
+      {
+        genre: question.genre,
+        stars: question.stars,
+        correct,
+        weakness: question.genre === c.monster.weakness,
+        special: c.battle.prepared === 'special',
+      },
+    ],
+  }
   const answeredCurrent = { ...current, answered: choice }
 
   // ため は答えで必ず使い切る（正解なら効き、不正解なら消える。R2）
@@ -698,7 +714,12 @@ function win(c: BattleCtx): Outcome {
     // ステージクリア（M13 の D3）：たどり着いたステージを進め、ステージの記録を更新する
     const key = String(stageIndex)
     const previous = areaRecord.stages[key]
-    const { record, newRecords } = updateRecord(previous ?? null, gained.run)
+    const { record, newRecords, newMissions } = updateRecord(
+      previous ?? null,
+      gained.run,
+      stageAt(c.area, stageIndex)?.missions ?? [],
+      playerLevel(gained.save.progress.exp, c.ctx.balance).maxHp,
+    )
     const reached = base.progress.reachedStage[areaId] ?? 0
     events.push({
       type: 'stageCleared',
@@ -708,6 +729,7 @@ function win(c: BattleCtx): Outcome {
       // （v2 から移したクリア済みのプレイヤーは、ステージの記録がなくても初めてではない）
       firstClear: stageIndex >= reached && !base.progress.clearedAreaIds.includes(areaId),
       newRecords,
+      newMissions,
     })
     return {
       save: {
@@ -729,14 +751,19 @@ function win(c: BattleCtx): Outcome {
   }
 
   // ボス：エリアクリア（ボスのステージの記録、クリア回数、クリア済み、連続敗北数を0に）
-  const { record, newRecords } = updateRecord(areaRecord.boss, gained.run)
+  const { record, newRecords, newMissions } = updateRecord(
+    areaRecord.boss,
+    gained.run,
+    stageAt(c.area, gained.run.stageIndex)?.missions ?? [],
+    playerLevel(gained.save.progress.exp, c.ctx.balance).maxHp,
+  )
   const otherStreaks = Object.fromEntries(
     Object.entries(gained.save.progress.lossStreaks).filter(([id]) => id !== areaId),
   )
   const cleared = gained.save.progress.clearedAreaIds
   // はじめてのクリアは「今回 clearedAreaIds に新しく入ったか」（記録はステージ1のクリアでできるため）
   const firstClear = !cleared.includes(areaId)
-  events.push({ type: 'areaCleared', areaId, firstClear, newRecords })
+  events.push({ type: 'areaCleared', areaId, firstClear, newRecords, newMissions })
   return {
     save: {
       ...gained.save,
@@ -755,16 +782,22 @@ function win(c: BattleCtx): Outcome {
   }
 }
 
-/** ステージの記録の更新（4.15。カウンタはステージの頭からの1回の挑戦ごと。M2 の D10・M13 の D2） */
+/**
+ * ステージの記録の更新（4.15。カウンタはステージの頭からの1回の挑戦ごと。M2 の D10・M13 の D2）。
+ * ミッションの王冠も、ここで取る。一度 取った王冠は消えない（M13 の 7.2。判定は missions.ts）
+ */
 function updateRecord(
   previous: StageRecord | null,
   run: RunState,
-): { record: StageRecord; newRecords: RecordField[] } {
+  missions: readonly Mission[],
+  maxHp: number,
+): { record: StageRecord; newRecords: RecordField[]; newMissions: number[] } {
   const prev: StageRecord = previous ?? {
     clears: 0,
     bestCombo: 0,
     fewestQuestions: null,
     noDamageClear: false,
+    missions: [],
   }
   const newRecords: RecordField[] = []
   if (run.bestComboInRun > prev.bestCombo) newRecords.push('bestCombo')
@@ -773,6 +806,7 @@ function updateRecord(
   }
   const noDamage = run.damageTaken === 0
   if (noDamage && !prev.noDamageClear) newRecords.push('noDamageClear')
+  const crowns = updateMissions(prev.missions, missions, run, maxHp)
   return {
     record: {
       clears: prev.clears + 1,
@@ -782,8 +816,10 @@ function updateRecord(
           ? run.questionsAnswered
           : Math.min(prev.fewestQuestions, run.questionsAnswered),
       noDamageClear: prev.noDamageClear || noDamage,
+      missions: crowns.done,
     },
     newRecords,
+    newMissions: crowns.newMissions,
   }
 }
 

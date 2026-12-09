@@ -20,8 +20,10 @@ import { LearnedSpells, OutcomeList, rowDelay } from '../components/OutcomeList.
 import { Ruby } from '../components/Ruby.tsx'
 import { Window } from '../components/Window.tsx'
 import { nextIsBoss, type OutcomeView, outcomeView } from '../view/outcomeView.ts'
+import { missionsAfterClear } from '../view/stageView.ts'
 import { OverScreen } from './OverScreen.tsx'
 import { type PlayProps, sendGame } from './shared.ts'
+import { MissionList } from './stage/Missions.tsx'
 
 /** ごほうびの1行：左に印（Lv・アイコン）、右に見出しと添え書き */
 export function GainRow({
@@ -90,6 +92,7 @@ function ClearScreen({
   const mode = save.profile.display
   const cleared = view.cleared
   const records = cleared?.newRecords ?? []
+  const missions = missionsAfterClear(save, ctx)
   const badges = [
     cleared?.firstClear ? say(OUTCOME.firstClear) : null,
     cleared?.noDamage ? say(OUTCOME.recordNoDamage) : null,
@@ -229,7 +232,7 @@ function ClearScreen({
                 mode={mode}
               />
               <RecordTile
-                icon="crown"
+                icon="flag"
                 value={
                   <>
                     {cleared.questions}
@@ -243,6 +246,15 @@ function ClearScreen({
                 mode={mode}
               />
             </div>
+          ) : null}
+          {/* ボスのステージのミッションの王冠3つ（M13 の 7.2） */}
+          {missions !== null ? (
+            <MissionList
+              missions={missions}
+              mode={mode}
+              className="mission-list-clear rline"
+              style={rowDelay(d++)}
+            />
           ) : null}
         </Window>
         <CmdButton

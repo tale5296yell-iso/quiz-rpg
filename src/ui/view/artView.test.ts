@@ -144,7 +144,17 @@ describe('areaArtUrls（M8 の D7）', () => {
     order: 1,
     name: 'もり',
     theme: ['ikimono'],
-    stages: [{ zakoCount: 2, monsterIds: ['a', 'b'] }],
+    stages: [
+      {
+        zakoCount: 2,
+        monsterIds: ['a', 'b'],
+        missions: [
+          { kind: 'noMiss' },
+          { kind: 'quick', questions: 9 },
+          { kind: 'combo', combo: 2 },
+        ],
+      },
+    ],
     bossId: 'boss',
     tutorialMonsterId: 'a',
     art: { battle: 'forest-battle', boss: 'nai' },
@@ -174,7 +184,17 @@ describe('battleBackdrop（M9 の D2）', () => {
     order: 1,
     name: 'もり',
     theme: ['ikimono'],
-    stages: [{ zakoCount: 2, monsterIds: ['a'] }],
+    stages: [
+      {
+        zakoCount: 2,
+        monsterIds: ['a'],
+        missions: [
+          { kind: 'noMiss' },
+          { kind: 'quick', questions: 9 },
+          { kind: 'combo', combo: 2 },
+        ],
+      },
+    ],
     bossId: 'boss',
     ...(art === undefined ? {} : { art }),
   })
@@ -209,7 +229,17 @@ describe('areaSheetArt（エリアの窓の絵。M10）', () => {
     order: 1,
     name: 'もり',
     theme: ['ikimono'],
-    stages: [{ zakoCount: 2, monsterIds: ['a'] }],
+    stages: [
+      {
+        zakoCount: 2,
+        monsterIds: ['a'],
+        missions: [
+          { kind: 'noMiss' },
+          { kind: 'quick', questions: 9 },
+          { kind: 'combo', combo: 2 },
+        ],
+      },
+    ],
     bossId: 'boss',
     ...(sheet === undefined ? {} : { art: { sheet } }),
   })

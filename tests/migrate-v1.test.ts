@@ -174,11 +174,13 @@ describe('v1 のイベントの変換（19種。M7 の D6・D7）', () => {
     same({ type: 'areaCleared', areaId: 'forest', firstClear: true, newRecords: ['bestCombo'] }),
   ]
 
-  it('表のとおりに変換し、今のイベントとして検証を通る（v3 でもイベントの形は v2 と同じ）', () => {
+  it('表のとおりに変換し、今のイベントとして検証を通る（v4 でクリアのイベントに newMissions が加わった）', () => {
     expect(cases).toHaveLength(19)
     for (const [v1, v2] of cases) {
       expect(migrateEventV1(deepFreeze(v1))).toEqual(v2)
-      const save = SaveSchema.shape.events.safeParse([v2])
+      // v2 → v3 はイベントを捨てるが、形の確かめでは v4 の項目を足して今の形として読む
+      const now = v2.type === 'areaCleared' ? { ...v2, newMissions: [] } : v2
+      const save = SaveSchema.shape.events.safeParse([now])
       expect(save.success).toBe(true)
     }
   })

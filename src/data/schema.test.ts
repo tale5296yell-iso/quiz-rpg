@@ -36,7 +36,13 @@ const area = {
   order: 1,
   name: 'はじまりの{森|もり}',
   theme: ['ikimono'],
-  stages: [{ zakoCount: 2, monsterIds: ['kinokon-forest'] }],
+  stages: [
+    {
+      zakoCount: 2,
+      monsterIds: ['kinokon-forest'],
+      missions: [{ kind: 'noMiss' }, { kind: 'quick', questions: 9 }, { kind: 'combo', combo: 2 }],
+    },
+  ],
   bossId: 'kumagon-forest',
   tutorialMonsterId: 'kinokon-forest',
 }
@@ -108,9 +114,74 @@ describe('AreaSchema', () => {
   it.each([
     ['テーマが空', { theme: [] }],
     ['ステージが空', { stages: [] }],
-    ['ステージのザコが空', { stages: [{ zakoCount: 1, monsterIds: [] }] }],
-    ['ステージのザコの重複', { stages: [{ zakoCount: 1, monsterIds: ['a', 'a'] }] }],
-    ['ステージのザコの数が0', { stages: [{ zakoCount: 0, monsterIds: ['a'] }] }],
+    [
+      'ステージのザコが空',
+      {
+        stages: [
+          {
+            zakoCount: 1,
+            monsterIds: [],
+            missions: [
+              { kind: 'noMiss' },
+              { kind: 'quick', questions: 9 },
+              { kind: 'combo', combo: 2 },
+            ],
+          },
+        ],
+      },
+    ],
+    [
+      'ステージのザコの重複',
+      {
+        stages: [
+          {
+            zakoCount: 1,
+            monsterIds: ['a', 'a'],
+            missions: [
+              { kind: 'noMiss' },
+              { kind: 'quick', questions: 9 },
+              { kind: 'combo', combo: 2 },
+            ],
+          },
+        ],
+      },
+    ],
+    [
+      'ステージのザコの数が0',
+      {
+        stages: [
+          {
+            zakoCount: 0,
+            monsterIds: ['a'],
+            missions: [
+              { kind: 'noMiss' },
+              { kind: 'quick', questions: 9 },
+              { kind: 'combo', combo: 2 },
+            ],
+          },
+        ],
+      },
+    ],
+    [
+      'ミッションが2つ',
+      {
+        stages: [
+          { zakoCount: 1, monsterIds: ['a'], missions: [{ kind: 'noMiss' }, { kind: 'keepHp' }] },
+        ],
+      },
+    ],
+    [
+      'ミッションの問題数が0',
+      {
+        stages: [
+          {
+            zakoCount: 1,
+            monsterIds: ['a'],
+            missions: [{ kind: 'noMiss' }, { kind: 'keepHp' }, { kind: 'quick', questions: 0 }],
+          },
+        ],
+      },
+    ],
     ['M13 でやめた stageCount（知らないキー）', { stageCount: 4 }],
     ['M13 でやめたエリアの monsterIds（知らないキー）', { monsterIds: ['a'] }],
     ['order が0', { order: 0 }],
@@ -125,7 +196,18 @@ describe('AreaSchema', () => {
   it('背景を持てる（M8。道の絵は M13 でステージの field に移した）', () => {
     const parsed = AreaSchema.parse({
       ...area,
-      stages: [{ zakoCount: 2, monsterIds: ['kinokon-forest'], field: 'forest-field-1' }],
+      stages: [
+        {
+          zakoCount: 2,
+          monsterIds: ['kinokon-forest'],
+          missions: [
+            { kind: 'noMiss' },
+            { kind: 'quick', questions: 9 },
+            { kind: 'combo', combo: 2 },
+          ],
+          field: 'forest-field-1',
+        },
+      ],
       art: { battle: 'forest-battle' },
     })
     expect(parsed.art?.battle).toBe('forest-battle')

@@ -55,8 +55,16 @@ const AREA = {
   name: 'はじまりの{森|もり}',
   theme: ['ikimono'],
   stages: [
-    { zakoCount: 2, monsterIds: ['t1', 't2'] },
-    { zakoCount: 2, monsterIds: ['o1', 'o2', 'o3'] },
+    {
+      zakoCount: 2,
+      monsterIds: ['t1', 't2'],
+      missions: [{ kind: 'noMiss' }, { kind: 'quick', questions: 9 }, { kind: 'combo', combo: 2 }],
+    },
+    {
+      zakoCount: 2,
+      monsterIds: ['o1', 'o2', 'o3'],
+      missions: [{ kind: 'noMiss' }, { kind: 'quick', questions: 9 }, { kind: 'combo', combo: 2 }],
+    },
   ],
   bossId: 'boss',
   tutorialMonsterId: 't1',
@@ -300,7 +308,22 @@ describe('parseContent：エラー', () => {
       raw({
         areas: [
           AREA,
-          { ...AREA, id: 'sea', stages: [{ zakoCount: 1, monsterIds: ['x'] }], bossId: 'y' },
+          {
+            ...AREA,
+            id: 'sea',
+            stages: [
+              {
+                zakoCount: 1,
+                monsterIds: ['x'],
+                missions: [
+                  { kind: 'noMiss' },
+                  { kind: 'quick', questions: 9 },
+                  { kind: 'combo', combo: 2 },
+                ],
+              },
+            ],
+            bossId: 'y',
+          },
         ],
       }),
       'order 1 が重複',
@@ -310,20 +333,61 @@ describe('parseContent：エラー', () => {
       raw({
         areas: [
           AREA,
-          { ...AREA, order: 2, stages: [{ zakoCount: 1, monsterIds: ['x'] }], bossId: 'y' },
+          {
+            ...AREA,
+            order: 2,
+            stages: [
+              {
+                zakoCount: 1,
+                monsterIds: ['x'],
+                missions: [
+                  { kind: 'noMiss' },
+                  { kind: 'quick', questions: 9 },
+                  { kind: 'combo', combo: 2 },
+                ],
+              },
+            ],
+            bossId: 'y',
+          },
         ],
       }),
       'エリアの ID が重複',
     ],
     [
       '8 ないモンスター',
-      withArea({ stages: [...AREA.stages, { zakoCount: 1, monsterIds: ['zzz'] }] }),
+      withArea({
+        stages: [
+          ...AREA.stages,
+          {
+            zakoCount: 1,
+            monsterIds: ['zzz'],
+            missions: [
+              { kind: 'noMiss' },
+              { kind: 'quick', questions: 9 },
+              { kind: 'combo', combo: 2 },
+            ],
+          },
+        ],
+      }),
       'zzz',
     ],
     ['8 ないボス', withArea({ bossId: 'zzz' }), 'zzz'],
     [
       '8 ボスがザコにも入っている',
-      withArea({ stages: [...AREA.stages, { zakoCount: 1, monsterIds: ['boss'] }] }),
+      withArea({
+        stages: [
+          ...AREA.stages,
+          {
+            zakoCount: 1,
+            monsterIds: ['boss'],
+            missions: [
+              { kind: 'noMiss' },
+              { kind: 'quick', questions: 9 },
+              { kind: 'combo', combo: 2 },
+            ],
+          },
+        ],
+      }),
       'ボス boss が',
     ],
     [
@@ -336,7 +400,17 @@ describe('parseContent：エラー', () => {
             id: 'sea',
             order: 2,
             tutorialMonsterId: undefined,
-            stages: [{ zakoCount: 1, monsterIds: ['t2'] }],
+            stages: [
+              {
+                zakoCount: 1,
+                monsterIds: ['t2'],
+                missions: [
+                  { kind: 'noMiss' },
+                  { kind: 'quick', questions: 9 },
+                  { kind: 'combo', combo: 2 },
+                ],
+              },
+            ],
           },
         ],
       }),
@@ -352,8 +426,24 @@ describe('parseContent：エラー', () => {
       '10 チュートリアルのザコがステージ2にしかいない（M13 の D1）',
       withArea({
         stages: [
-          { zakoCount: 2, monsterIds: ['t2', 'o1'] },
-          { zakoCount: 2, monsterIds: ['t1', 'o2', 'o3'] },
+          {
+            zakoCount: 2,
+            monsterIds: ['t2', 'o1'],
+            missions: [
+              { kind: 'noMiss' },
+              { kind: 'quick', questions: 9 },
+              { kind: 'combo', combo: 2 },
+            ],
+          },
+          {
+            zakoCount: 2,
+            monsterIds: ['t1', 'o2', 'o3'],
+            missions: [
+              { kind: 'noMiss' },
+              { kind: 'quick', questions: 9 },
+              { kind: 'combo', combo: 2 },
+            ],
+          },
         ],
       }),
       'ステージ1の monsterIds にありません',
@@ -364,8 +454,24 @@ describe('parseContent：エラー', () => {
       withArea({
         tutorialMonsterId: 'o1',
         stages: [
-          { zakoCount: 2, monsterIds: ['t1', 'o1'] },
-          { zakoCount: 2, monsterIds: ['t2', 'o2', 'o3'] },
+          {
+            zakoCount: 2,
+            monsterIds: ['t1', 'o1'],
+            missions: [
+              { kind: 'noMiss' },
+              { kind: 'quick', questions: 9 },
+              { kind: 'combo', combo: 2 },
+            ],
+          },
+          {
+            zakoCount: 2,
+            monsterIds: ['t2', 'o2', 'o3'],
+            missions: [
+              { kind: 'noMiss' },
+              { kind: 'quick', questions: 9 },
+              { kind: 'combo', combo: 2 },
+            ],
+          },
         ],
       }),
       'テーマではありません',
@@ -445,8 +551,24 @@ describe('parseContent：警告（content は返す）', () => {
       'ステージのザコの種類が zakoCount より少ない（M13 の D1）',
       withArea({
         stages: [
-          { zakoCount: 3, monsterIds: ['t1', 't2'] },
-          { zakoCount: 2, monsterIds: ['o1', 'o2', 'o3'] },
+          {
+            zakoCount: 3,
+            monsterIds: ['t1', 't2'],
+            missions: [
+              { kind: 'noMiss' },
+              { kind: 'quick', questions: 9 },
+              { kind: 'combo', combo: 2 },
+            ],
+          },
+          {
+            zakoCount: 2,
+            monsterIds: ['o1', 'o2', 'o3'],
+            missions: [
+              { kind: 'noMiss' },
+              { kind: 'quick', questions: 9 },
+              { kind: 'combo', combo: 2 },
+            ],
+          },
         ],
       }),
       '同じザコが重なります',

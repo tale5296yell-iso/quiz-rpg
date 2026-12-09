@@ -112,7 +112,13 @@ describe('repairSave：参照切れの run を捨てる（R1〜R6）', () => {
 describe('repairSave：ステージが減ったとき（M13 の D2）', () => {
   it('たどり着いたステージと、ステージの記録を範囲の中に切り詰める（run がなくても）', () => {
     const base = veteran()
-    const record = { clears: 1, bestCombo: 2, fewestQuestions: 5, noDamageClear: false }
+    const record = {
+      clears: 1,
+      bestCombo: 2,
+      fewestQuestions: 5,
+      noDamageClear: false,
+      missions: [],
+    }
     const save: Save = {
       ...base,
       progress: { ...base.progress, reachedStage: { forest: 7, sea: 3 } },

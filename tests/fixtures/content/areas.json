@@ -7,15 +7,57 @@
     "stages": [
       {
         "zakoCount": 2,
-        "monsterIds": ["kinokon-forest", "mokomoko-forest", "piyokoro-forest"]
+        "monsterIds": ["kinokon-forest", "mokomoko-forest", "piyokoro-forest"],
+        "missions": [
+          {
+            "kind": "weakness",
+            "count": 1
+          },
+          {
+            "kind": "noMiss"
+          },
+          {
+            "kind": "stars",
+            "stars": 3,
+            "count": 1
+          }
+        ]
       },
       {
         "zakoCount": 1,
-        "monsterIds": ["hanapyon-forest", "maimain-forest", "bunbun-forest"]
+        "monsterIds": ["hanapyon-forest", "maimain-forest", "bunbun-forest"],
+        "missions": [
+          {
+            "kind": "genre",
+            "genre": "ikimono",
+            "count": 2
+          },
+          {
+            "kind": "combo",
+            "combo": 3
+          },
+          {
+            "kind": "quick",
+            "questions": 5
+          }
+        ]
       },
       {
         "zakoCount": 1,
-        "monsterIds": ["donguri-forest", "fukuron-forest", "nossori-forest"]
+        "monsterIds": ["donguri-forest", "fukuron-forest", "nossori-forest"],
+        "missions": [
+          {
+            "kind": "special",
+            "count": 1
+          },
+          {
+            "kind": "weakness",
+            "count": 3
+          },
+          {
+            "kind": "keepHp"
+          }
+        ]
       }
     ],
     "bossId": "kumagon-forest",

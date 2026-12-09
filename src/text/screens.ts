@@ -105,6 +105,25 @@ export const STAGE = {
   /** カードの札：次に遊ぶステージ・続きのあるステージ */
   nextBadge: t('label', 'つぎは ここ'),
   hereBadge: t('label', '{続|つづ}き'),
+  /** ミッション（王冠3つ。M13 の 7.2） */
+  missionNoMiss: t('label', '{間違|まちが}えずに クリア'),
+  missionQuick: t('label', '<n>{問|もん} {以内|いない}で クリア'),
+  missionCombo: t('label', 'コンボ <n>を {出|だ}す'),
+  missionWeakness: t('label', '{弱点|じゃくてん}で <n>{回|かい} {攻撃|こうげき}'),
+  missionStars: t('label', '★<s> {以上|いじょう}に <n>{問|もん} {正解|せいかい}'),
+  missionGenre: t('label', '<genre>に <n>{問|もん} {正解|せいかい}'),
+  missionVariety: t('label', '<n>{種類|しゅるい}の ジャンルで {正解|せいかい}'),
+  missionSpecial: t('label', 'ひっさつで <n>{回|かい} {攻撃|こうげき}'),
+  missionKeepHp: t('label', 'HPを {半分|はんぶん} {残|のこ}して クリア'),
+  /** ミッションの見出し（選んだカードの下） */
+  missionsHead: t('label', 'ミッション'),
+  /** 選んだカードの下の一言：もう一度 押すと始まる */
+  tapToStart: t('label', 'もう {一度|いちど} タップで スタート'),
+  tapToContinue: t('label', 'もう {一度|いちど} タップで {続|つづ}きから'),
+  /** ステージクリアの画面で、新しく取った王冠の札 */
+  missionNew: t('label', 'ゲット！'),
+  /** カードの王冠の読み上げ */
+  crownsLabel: t('label', '{王冠|おうかん} <n>こ'),
   /** 錠の札の読み上げ */
   lockedMark: t('label', 'まだ {行|い}けない'),
   clearedMark: t('label', 'クリア {済|ず}み'),

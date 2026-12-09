@@ -1206,6 +1206,8 @@
   font-weight: 700;
   line-height: 1.6;
   white-space: nowrap;
+  /* 画面の文字の影（下に 2px の濃い影）を受け継ぐと、明るい札の上で字が二重にぶれて見えた（ユーザーの指摘） */
+  text-shadow: none;
 }
 /* 短い画面：余白を詰め、印を小さくする（ボスの絵は余った高さで先に小さくなる） */
 @media (max-height: 600px) {

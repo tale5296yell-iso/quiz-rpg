@@ -34,6 +34,8 @@ export const PLACEHOLDER_SAMPLES: Readonly<Record<string, string>> = {
   spell: 'まもりのたて',
   /** 選択肢（12文字まで。BALANCE.contentLimits.choice） */
   choice: 'あいうえおかきくけこさし',
+  /** ★の数（ミッション「★<s> 以上に…」） */
+  s: '5',
   damage: '30',
   exp: '30',
   hp: '99',

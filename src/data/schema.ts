@@ -177,6 +177,32 @@ export const MonsterSchema = z.strictObject({
 export type Monster = z.infer<typeof MonsterSchema>
 
 /** エリアの中のステージ（M13 の D1） */
+/**
+ * ステージのミッション（M13 の 7.2。王冠1つずつ）。テーマを9つ決めておき、ステージごとに合うものを3つ当てはめる
+ * （ユーザーの指摘：全ステージで同じ3つにしない。クリアそのものは王冠にしない）。判定は src/game/missions.ts
+ */
+export const MissionSchema = z.discriminatedUnion('kind', [
+  /** 間違えずに クリア */
+  z.strictObject({ kind: z.literal('noMiss') }),
+  /** questions 問 以内で クリア（ボスのステージはボス戦を含む） */
+  z.strictObject({ kind: z.literal('quick'), questions: positiveInt }),
+  /** コンボ combo を 出す */
+  z.strictObject({ kind: z.literal('combo'), combo: positiveInt }),
+  /** 弱点で count 回 攻撃 */
+  z.strictObject({ kind: z.literal('weakness'), count: positiveInt }),
+  /** ★stars 以上に count 問 正解 */
+  z.strictObject({ kind: z.literal('stars'), stars: StarsSchema, count: positiveInt }),
+  /** genre に count 問 正解 */
+  z.strictObject({ kind: z.literal('genre'), genre: GenreIdSchema, count: positiveInt }),
+  /** count 種類の ジャンルで 正解 */
+  z.strictObject({ kind: z.literal('variety'), count: positiveInt }),
+  /** ひっさつで count 回 攻撃 */
+  z.strictObject({ kind: z.literal('special'), count: positiveInt }),
+  /** HP を 半分 以上 残して クリア */
+  z.strictObject({ kind: z.literal('keepHp') }),
+])
+export type Mission = z.infer<typeof MissionSchema>
+
 export const StageSchema = z.strictObject({
   /** このステージで戦うザコの数 */
   zakoCount: positiveInt,
@@ -184,6 +210,8 @@ export const StageSchema = z.strictObject({
   monsterIds: z.array(slug).min(1).refine(unique, 'monsterIds が重複しています'),
   /** 道の絵（art.json の backdrops のキー）。前のステージと同じ絵なら夕暮れの色を重ねる */
   field: slug.optional(),
+  /** ミッション（3つ。M13 の 7.2） */
+  missions: z.array(MissionSchema).length(3),
 })
 export type Stage = z.infer<typeof StageSchema>
 

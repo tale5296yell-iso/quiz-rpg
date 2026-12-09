@@ -39,7 +39,7 @@ describe('decodeSave', () => {
 
   it('新しすぎる版・版がないものは、それぞれの理由で読まない', () => {
     const base = veteran(0)
-    expect(decodeSave({ ...roundTripObject(base), schemaVersion: 4 }, ctx)).toEqual({
+    expect(decodeSave({ ...roundTripObject(base), schemaVersion: 5 }, ctx)).toEqual({
       ok: false,
       reason: 'newerVersion',
     })

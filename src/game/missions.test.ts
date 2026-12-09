@@ -1,0 +1,132 @@
+import { describe, expect, it } from 'vitest'
+import type { RunState, StageAnswer } from '../data/saveSchema.ts'
+import type { Mission } from '../data/schema.ts'
+import { missionDone, updateMissions } from './missions.ts'
+
+const answer = (patch: Partial<StageAnswer> = {}): StageAnswer => ({
+  genre: 'ikimono',
+  stars: 2,
+  correct: true,
+  weakness: false,
+  special: false,
+  ...patch,
+})
+
+const runWith = (answers: StageAnswer[], patch: Partial<RunState> = {}): RunState => ({
+  areaId: 'forest',
+  stageIndex: 0,
+  zakoIds: ['a'],
+  defeatedCount: 1,
+  hp: 20,
+  mp: 5,
+  combo: 0,
+  gauge: 0,
+  recentQuestionIds: [],
+  questionsAnswered: answers.length,
+  damageTaken: 0,
+  bestComboInRun: 0,
+  stageAnswers: answers,
+  battle: null,
+  rngState: 1,
+  ...patch,
+})
+
+describe('missionDone（M13 の 7.2）', () => {
+  it.each<[string, Mission, RunState, boolean]>([
+    ['間違えずに：全部 正解', { kind: 'noMiss' }, runWith([answer(), answer()]), true],
+    [
+      '間違えずに：1問 不正解',
+      { kind: 'noMiss' },
+      runWith([answer(), answer({ correct: false })]),
+      false,
+    ],
+    ['○問 以内：ちょうど', { kind: 'quick', questions: 2 }, runWith([answer(), answer()]), true],
+    ['○問 以内：超えた', { kind: 'quick', questions: 1 }, runWith([answer(), answer()]), false],
+    ['コンボ', { kind: 'combo', combo: 3 }, runWith([], { bestComboInRun: 3 }), true],
+    ['コンボ：足りない', { kind: 'combo', combo: 3 }, runWith([], { bestComboInRun: 2 }), false],
+    [
+      '弱点で攻撃：不正解は数えない',
+      { kind: 'weakness', count: 2 },
+      runWith([answer({ weakness: true }), answer({ weakness: true, correct: false })]),
+      false,
+    ],
+    [
+      '弱点で攻撃',
+      { kind: 'weakness', count: 2 },
+      runWith([answer({ weakness: true }), answer({ weakness: true })]),
+      true,
+    ],
+    [
+      '★○ 以上に正解：★の高い問題も数える',
+      { kind: 'stars', stars: 3, count: 2 },
+      runWith([answer({ stars: 3 }), answer({ stars: 5 }), answer({ stars: 2 })]),
+      true,
+    ],
+    [
+      '★○ 以上に正解：足りない',
+      { kind: 'stars', stars: 4, count: 2 },
+      runWith([answer({ stars: 4 }), answer({ stars: 5, correct: false })]),
+      false,
+    ],
+    [
+      'ジャンルに正解',
+      { kind: 'genre', genre: 'rika', count: 1 },
+      runWith([answer({ genre: 'rika' })]),
+      true,
+    ],
+    [
+      'ジャンルに正解：ほかのジャンル',
+      { kind: 'genre', genre: 'rika', count: 1 },
+      runWith([answer({ genre: 'sansu' })]),
+      false,
+    ],
+    [
+      'いろいろな ジャンル：同じジャンルは1つ',
+      { kind: 'variety', count: 3 },
+      runWith([answer({ genre: 'rika' }), answer({ genre: 'rika' }), answer({ genre: 'sansu' })]),
+      false,
+    ],
+    [
+      'いろいろな ジャンル',
+      { kind: 'variety', count: 3 },
+      runWith([answer({ genre: 'rika' }), answer({ genre: 'kotoba' }), answer({ genre: 'sansu' })]),
+      true,
+    ],
+    [
+      'ひっさつ：外した ひっさつ は数えない',
+      { kind: 'special', count: 1 },
+      runWith([answer({ special: true, correct: false })]),
+      false,
+    ],
+    ['ひっさつ', { kind: 'special', count: 1 }, runWith([answer({ special: true })]), true],
+    ['HP を半分：ちょうど半分', { kind: 'keepHp' }, runWith([], { hp: 15 }), true],
+    ['HP を半分：足りない', { kind: 'keepHp' }, runWith([], { hp: 14 }), false],
+  ])('%s', (_label, mission, run, expected) => {
+    expect(missionDone(mission, run, 30)).toBe(expected)
+  })
+})
+
+describe('updateMissions', () => {
+  it('一度 取った王冠は消えない。新しく取った番号だけを知らせる。保存が短ければ まだ', () => {
+    const missions: Mission[] = [
+      { kind: 'noMiss' },
+      { kind: 'quick', questions: 1 },
+      { kind: 'keepHp' },
+    ]
+    const run = runWith([answer(), answer()], { hp: 30 })
+    expect(updateMissions([], missions, run, 30)).toEqual({
+      done: [true, false, true],
+      newMissions: [0, 2],
+    })
+    expect(updateMissions([false, true], missions, run, 30)).toEqual({
+      done: [true, true, true],
+      newMissions: [0, 2],
+    })
+    expect(
+      updateMissions([true, true, true], missions, runWith([answer({ correct: false })]), 30),
+    ).toEqual({
+      done: [true, true, true],
+      newMissions: [],
+    })
+  })
+})

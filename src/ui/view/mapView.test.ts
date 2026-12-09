@@ -104,7 +104,13 @@ describe('nextGoal（つぎの目標。D5）', () => {
     expect(nextGoal(withBestiary('weaknessKnown', 0), forest, ctx).kind).toBe('spell')
     const full = withBestiary('weaknessKnown', 100_000)
     expect(nextGoal(full, forest, ctx)).toEqual({ kind: 'stage', index: 0 })
-    const rec = { clears: 1, bestCombo: 3, fewestQuestions: 4, noDamageClear: false }
+    const rec = {
+      clears: 1,
+      bestCombo: 3,
+      fewestQuestions: 4,
+      noDamageClear: false,
+      missions: [],
+    }
     const stagesDone: Save = {
       ...full,
       records: {

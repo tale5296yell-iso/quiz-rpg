@@ -28,8 +28,25 @@ const area = (fields: (string | undefined)[]): Area => ({
   theme: ['ikimono'],
   stages: fields.map((field) =>
     field === undefined
-      ? { zakoCount: 2, monsterIds: ['a'] }
-      : { zakoCount: 2, monsterIds: ['a'], field },
+      ? {
+          zakoCount: 2,
+          monsterIds: ['a'],
+          missions: [
+            { kind: 'noMiss' },
+            { kind: 'quick', questions: 9 },
+            { kind: 'combo', combo: 2 },
+          ],
+        }
+      : {
+          zakoCount: 2,
+          monsterIds: ['a'],
+          missions: [
+            { kind: 'noMiss' },
+            { kind: 'quick', questions: 9 },
+            { kind: 'combo', combo: 2 },
+          ],
+          field,
+        },
   ),
   bossId: 'b',
 })

@@ -1,4 +1,4 @@
-// v2 の保存データ（M10 の公開から家族の端末にある形）を、今の版（v3）で読めることの確かめ（M12 の D3・C5、M13 の D2）。
+// v2 の保存データ（M10 の公開から家族の端末にある形）を、今の版（v4）で読めることの確かめ（M12 の D3・C5、M13 の D2）。
 // 見本（tests/fixtures/saves/v2）は M12 で、本番のコンテンツとゲームのコードで架空のプレイヤーを遊ばせて作った
 // （森をボスに一度負けてクリアし、2周目の3問目の出題中）。家族の書き出した JSON はリポジトリに入れない。
 // 見本そのものを正とし、作り直さない（今の版で読めなくなったら、それは家族のデータが読めなくなること）。
@@ -36,13 +36,13 @@ function load(file: string): Json {
   return raw
 }
 
-describe('v2 の見本を今の版（v3）で読む', () => {
+describe('v2 の見本を今の版（v4）で読む', () => {
   it('見本が1個ある', () => {
     expect(files).toEqual(['production-cleared-question.json'])
   })
 
   for (const file of files) {
-    it(`${file}：v3 に移行して読める。経験値・図鑑・クリアは同じ、進行中の挑戦は捨て、森は全ステージを選べる`, () => {
+    it(`${file}：v4 に移行して読める。経験値・図鑑・クリアは同じ、進行中の挑戦は捨て、森は全ステージを選べる`, () => {
       const raw = deepFreeze(load(file))
       expect(raw.schemaVersion).toBe(2)
       const decoded = decodeSave(raw, production)
@@ -81,6 +81,8 @@ describe('v2 の見本を今の版（v3）で読む', () => {
           bestCombo: before.bestCombo,
           fewestQuestions: null,
           noDamageClear: before.noDamageClear,
+          // v4 のミッションの王冠は「まだ」（M13 の 7.2）
+          missions: [],
         },
       })
 

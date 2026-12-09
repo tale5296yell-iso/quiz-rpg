@@ -1,5 +1,5 @@
 // ステージクリアの画面（M13 の D4）。ボスのいないステージの最後のザコに勝ったら、勝利のまとめの代わりにこの1枚を出す。
-// 見出し（ステージ N クリア！）と印 → ごほうびの窓（経験値・レベル・覚えた呪文・はじめての説明・記録の3つの枠）
+// 見出し（ステージ N クリア！）と印 → ごほうびの窓（経験値・レベル・覚えた呪文・はじめての説明・ミッションの王冠3つ）
 // → ［次の ステージへ］（大きく）と［ステージ 一覧へ］。クリアの画面（VictoryScreen の ClearScreen）を小さくした形。
 
 import { say } from '../../../text/entry.ts'
@@ -12,18 +12,19 @@ import { Ruby } from '../../components/Ruby.tsx'
 import { Window } from '../../components/Window.tsx'
 import { UI_TIP } from '../../view/battleView.ts'
 import { outcomeView } from '../../view/outcomeView.ts'
-import { stageClearSummary } from '../../view/stageView.ts'
+import { missionsAfterClear, stageClearSummary } from '../../view/stageView.ts'
 import { OverScreen } from '../OverScreen.tsx'
 import { type PlayProps, sendGame } from '../shared.ts'
-import { GainRow, RecordTile } from '../VictoryScreen.tsx'
+import { GainRow } from '../VictoryScreen.tsx'
+import { MissionList } from './Missions.tsx'
 
 export function StageClearScreen({ save, ctx, dispatch, guard }: PlayProps) {
   const mode = save.profile.display
   const view = outcomeView(save, ctx)
   const summary = stageClearSummary(save, ctx)
+  const missions = missionsAfterClear(save, ctx)
   if (view === null || summary === null) return null
   const cleared = view.cleared
-  const records = cleared?.newRecords ?? []
   const badges = [
     cleared?.firstClear ? say(OUTCOME.firstClear) : null,
     cleared?.noDamage ? say(OUTCOME.recordNoDamage) : null,
@@ -115,37 +116,14 @@ export function StageClearScreen({ save, ctx, dispatch, guard }: PlayProps) {
               <Ruby text={say(STAGE.healTip)} mode={mode} />
             </p>
           ) : null}
-          {cleared !== null ? (
-            <div className="rgrid clr-grid" style={rowDelay(d++)}>
-              <RecordTile
-                icon="combo"
-                value={cleared.combo}
-                label={say(OUTCOME.gridCombo)}
-                isNew={records.includes('bestCombo')}
-                mode={mode}
-              />
-              <RecordTile
-                icon="crown"
-                value={
-                  <>
-                    {cleared.questions}
-                    <small>
-                      <Ruby text={say(OUTCOME.questionsUnit)} mode={mode} />
-                    </small>
-                  </>
-                }
-                label={say(OUTCOME.gridFewest)}
-                isNew={records.includes('fewestQuestions')}
-                mode={mode}
-              />
-              <RecordTile
-                icon="shield"
-                value={cleared.noDamage ? '〇' : '－'}
-                label={say(STAGE.noDamageMark)}
-                isNew={records.includes('noDamageClear')}
-                mode={mode}
-              />
-            </div>
+          {/* ミッションの王冠3つ（新しく取った王冠に「ゲット！」。M13 の 7.2） */}
+          {missions !== null ? (
+            <MissionList
+              missions={missions}
+              mode={mode}
+              className="mission-list-clear rline"
+              style={rowDelay(d++)}
+            />
           ) : null}
         </Window>
         <div className="stc-btns">

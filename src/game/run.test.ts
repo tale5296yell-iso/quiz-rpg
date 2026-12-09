@@ -24,6 +24,7 @@ import {
 import type { Save } from '../data/saveSchema.ts'
 import { BALANCE as REAL_BALANCE } from './balance.ts'
 import { createGameContext, type GameContext } from './context.ts'
+import { missionDone } from './missions.ts'
 import { nextLevelExp, playerLevel } from './progression.ts'
 import { floorByRate } from './rate.ts'
 import { canExit, step } from './run.ts'
@@ -131,7 +132,15 @@ describe('エリアの開始', () => {
           {
             ...area,
             stages: [
-              { zakoCount: 4, monsterIds: ['kinokon-forest', 'mokomoko-forest'] },
+              {
+                zakoCount: 4,
+                monsterIds: ['kinokon-forest', 'mokomoko-forest'],
+                missions: [
+                  { kind: 'noMiss' },
+                  { kind: 'quick', questions: 9 },
+                  { kind: 'combo', combo: 2 },
+                ],
+              },
               ...area.stages.slice(1),
             ],
           },
@@ -389,7 +398,18 @@ describe('戦闘（4.4・4.5・4.9）', () => {
         areas: [
           {
             ...area,
-            stages: [{ zakoCount: 2, monsterIds: ['kinokon-forest'] }, ...area.stages.slice(1)],
+            stages: [
+              {
+                zakoCount: 2,
+                monsterIds: ['kinokon-forest'],
+                missions: [
+                  { kind: 'noMiss' },
+                  { kind: 'quick', questions: 9 },
+                  { kind: 'combo', combo: 2 },
+                ],
+              },
+              ...area.stages.slice(1),
+            ],
           },
         ],
       },
@@ -623,15 +643,19 @@ describe('ボス戦と敗北（4.5・4.10、D7・D8）', () => {
     expect(Object.keys(record?.stages ?? {}).sort()).toEqual(['0', '1'])
     // 交代制なので、正解だけでも相手の番でダメージを受ける（ノーダメージは一撃で倒し続けたときだけ）
     const noDamage = runOf(won).damageTaken === 0
+    // ミッションの王冠（M13 の 7.2）：最後のステージの missions を、勝ったときの run で判定する
+    const bossMissions = ctx.index.areaById.get('forest')?.stages.at(-1)?.missions ?? []
+    const { maxHp } = playerLevel(won.progress.exp, ctx.balance)
+    const crowns = bossMissions.map((m) => missionDone(m, runOf(won), maxHp))
     expect(record?.boss?.noDamageClear).toBe(noDamage)
+    expect(record?.boss?.missions).toEqual(crowns)
     expect(record?.boss?.fewestQuestions).toBe(runOf(won).questionsAnswered)
     expect(won.events).toContainEqual({
       type: 'areaCleared',
       areaId: 'forest',
       firstClear: true,
-      newRecords: noDamage
-        ? ['bestCombo', 'fewestQuestions', 'noDamageClear']
-        : ['bestCombo', 'fewestQuestions'],
+      newRecords: ['bestCombo', 'fewestQuestions', ...(noDamage ? ['noDamageClear'] : [])],
+      newMissions: crowns.flatMap((done, i) => (done ? [i] : [])),
     })
     const done = act(won, { type: 'next' }, ctx)
     expect(done.run).toBeNull()
@@ -684,6 +708,36 @@ describe('ステージ（M13 の D3）', () => {
     expect(tryAct(cleared, { type: 'next' }, ctx)).toBe(cleared)
     expect(tryAct(cleared, { type: 'advance' }, ctx)).toBe(cleared)
     expect(canExit(cleared)).toBe(true)
+  })
+
+  it('ミッション（M13 の 7.2）：答えた問題を記録し、クリアで王冠を取る。一度 取った王冠は消えない', () => {
+    // いつも正解：fixtures のステージ1の2つめは「間違えずに クリア」
+    const perfect = toStageClear(start(veteran()), ctx)
+    const run = runOf(perfect)
+    expect(run.stageAnswers).toHaveLength(run.questionsAnswered)
+    expect(run.stageAnswers.every((a) => a.correct)).toBe(true)
+    const missions = ctx.index.areaById.get('forest')?.stages[0]?.missions ?? []
+    const { maxHp } = playerLevel(perfect.progress.exp, ctx.balance)
+    const crowns = missions.map((m) => missionDone(m, run, maxHp))
+    expect(missions[1]).toEqual({ kind: 'noMiss' })
+    expect(crowns[1]).toBe(true)
+    expect(perfect.records.forest?.stages['0']?.missions).toEqual(crowns)
+    expect(perfect.events).toContainEqual(
+      expect.objectContaining({
+        type: 'stageCleared',
+        newMissions: crowns.flatMap((done, i) => (done ? [i] : [])),
+      }),
+    )
+    // 1問まちがえてからクリア：その王冠は取れないが、前に取った王冠は残る（新しい王冠の知らせもない）
+    const again = start(act(perfect, { type: 'exit' }, ctx))
+    const missed = act(answerWrong(choose(again, ctx), ctx), { type: 'next' }, ctx)
+    expect(runOf(missed).stageAnswers.at(-1)?.correct).toBe(false)
+    const cleared = toStageClear(missed, ctx)
+    expect(cleared.records.forest?.stages['0']?.missions[1]).toBe(true)
+    const event = cleared.events.find((e) => e.type === 'stageCleared')
+    expect(event?.type === 'stageCleared' ? event.newMissions : []).not.toContain(1)
+    // ステージの頭（つぎの ステージ・やり直し）で、答えた問題の記録は空に戻る
+    expect(runOf(act(cleared, { type: 'nextStage' }, ctx)).stageAnswers).toEqual([])
   })
 
   it('［次の ステージへ］：次のステージの頭（全快・ゲージとコンボ 0・記録用の数 0）。直近の問題は引き継ぐ', () => {

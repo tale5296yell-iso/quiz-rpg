@@ -1,36 +1,45 @@
 // ステージ一覧の画面（M13 の D4）。地図の入り口を押すと、エリアの窓の代わりにこの画面へ切り替わる。
-// 上の帯：エリアの名前・テーマの一言・つぎの目標（エリアの窓の中身を移した）。
+// 上の帯：エリアの名前・テーマの一言（エリアの窓の中身を移した。つぎの目標は地図の下の帯にあるので、ここには出さない）。
 // 真ん中：ステージを縦に並べたカード（ユーザーの指摘で、道のように並べた丸い札から改めた。モバイルの RPG・
 //   パズルで定番の「章・ステージのカードの一覧」）。カードには、そのステージの道の絵を敷き、番号・クリアの印・
 //   記録（何問でクリア・コンボ）・次に遊ぶ所の札を入れる。最後はボスのカード（ボスの絵がのぞく。まだ行けなければ影）。
-//   たどり着いた所まで押せ、まだの所は錠。押すと選ぶだけ（誤タップで始まらないように）。
+//   1回目のタップで選ぶ（枠が光り、カードの下にミッションが開く）。選んだカードをもう一度タップすると始まる
+//   （ユーザーの指摘：［行く！］を押す手間をなくす）。まだの所も選べてミッションは見えるが、始まらない。
 //   最初は一番奥（このエリアに run があれば、そのステージ）。
-// 下：［地図へ］［行く！／続きから］。判断は stageView（純粋関数）。
-// 背景はエリアの戦闘の背景（カードが読めるよう暗くする）。375×550 でスクロールしない。
+// 下：［地図へ］。判断は stageView（純粋関数）。
+// 背景はエリアの戦闘の背景（カードが読めるよう暗くする）。カードが収まらなければ一覧だけスクロールする（選んだカードを見える所へ）。
 
-import { type CSSProperties, useState } from 'react'
+import { type CSSProperties, useEffect, useRef, useState } from 'react'
 import { toPlainText } from '../../../data/furigana.ts'
 import { ART_URLS } from '../../../data/load.ts'
 import { say } from '../../../text/entry.ts'
 import { GENRE_TEXT } from '../../../text/names.ts'
-import { MAP, STAGE } from '../../../text/screens.ts'
+import { MAP, OUTCOME, STAGE } from '../../../text/screens.ts'
 import { CmdButton } from '../../components/CmdButton.tsx'
 import { Icon } from '../../components/Icon.tsx'
 import { Ruby } from '../../components/Ruby.tsx'
 import { Window } from '../../components/Window.tsx'
 import { areaSheetArt, backdropUrl, battleBackdrop, monsterArtView } from '../../view/artView.ts'
 import { type StageChip, stageAction, stageSelectView } from '../../view/stageView.ts'
-import { ForestSprig, goalText, Motif, themeOf } from '../map/AreaSheet.tsx'
+import { ForestSprig, Motif, themeOf } from '../map/AreaSheet.tsx'
 import { enterStage, type PlayProps } from '../shared.ts'
+import { CrownRow, crownsLabel, MissionList } from './Missions.tsx'
 
 export function StageSelectScreen(props: PlayProps) {
   const { state, save, ctx, dispatch, guard, fixedSeed } = props
   const mode = save.profile.display
   const area = state.stageAreaId === null ? undefined : ctx.index.areaById.get(state.stageAreaId)
-  const view = area === undefined ? null : stageSelectView(save, area, ctx)
+  const view = area === undefined ? null : stageSelectView(save, area)
   const [selected, setSelected] = useState<number | null>(null)
+  const listRef = useRef<HTMLOListElement>(null)
+  const index = selected ?? view?.defaultIndex ?? 0
+  // 選んだカード（と下のミッション）を見える所へ
+  useEffect(() => {
+    const li = listRef.current?.querySelector<HTMLElement>(`[data-li="${index}"]`)
+    li?.scrollIntoView?.({ block: 'nearest' })
+  }, [index])
   if (area === undefined || view === null) return null
-  const index = selected ?? view.defaultIndex
+  const cardField = area.stages[0]?.field
   const action = stageAction(view, index, save)
   const theme = themeOf(area.id)
   const sheetArt = areaSheetArt(area, ctx.content.art, ART_URLS)
@@ -46,6 +55,20 @@ export function StageSelectScreen(props: PlayProps) {
     else if (action === 'enter' || action === 'switch')
       enterStage(dispatch, save, area.id, index, fixedSeed, action === 'switch')
   }
+  // 1回目は選ぶ、選んだカードをもう一度で始める
+  const tap = (i: number) => {
+    if (i === index) go()
+    else setSelected(i)
+  }
+  const hint = !view.stages[index]?.reachable
+    ? say(STAGE.locked)
+    : view.blocked
+      ? say(MAP.blocked)
+      : action === 'continue'
+        ? say(STAGE.tapToContinue)
+        : action === 'none'
+          ? null
+          : say(STAGE.tapToStart)
 
   return (
     <main className="q-screen q-root stage-screen">
@@ -88,24 +111,20 @@ export function StageSelectScreen(props: PlayProps) {
               mode={mode}
             />
           </p>
-          {view.goal !== null ? (
-            <p className="sheetm-goal ruby-lines">
-              <Ruby text={goalText(view.goal)} mode={mode} />
-            </p>
-          ) : null}
         </Window>
 
-        {/* ステージのカード（上から順に。最後がボス） */}
-        <ol className="stage-list">
+        {/* ステージのカード（下から上へ登る：ステージ1が一番下、ボスが一番上。ユーザーの指摘）。
+            ボスでないカードの絵は、エリアの最初のステージの道の絵にそろえる（ユーザーの指摘） */}
+        <ol className="stage-list" ref={listRef}>
           {view.stages.map((chip) => {
             const art = chip.boss
               ? backdropUrl(bossBackdrop.name, ART_URLS)
-              : backdropUrl(chip.field, ART_URLS)
+              : backdropUrl(cardField, ART_URLS)
             const focusY = chip.boss
               ? bossBackdrop.focusY
-              : fieldFocusY(chip.field, ctx.content.art.backdrops)
+              : fieldFocusY(cardField, ctx.content.art.backdrops)
             return (
-              <li key={chip.index}>
+              <li key={chip.index} data-li={chip.index}>
                 <StageCard
                   chip={chip}
                   art={art}
@@ -113,26 +132,35 @@ export function StageSelectScreen(props: PlayProps) {
                   bossUrl={chip.boss && bossArt?.kind === 'image' ? bossArt.base : null}
                   selected={chip.index === index}
                   here={chip.index === view.runStageIndex}
+                  hint={chip.index === index ? hint : null}
                   mode={mode}
-                  onSelect={guard(() => setSelected(chip.index))}
+                  onSelect={guard(() => tap(chip.index))}
                 />
+                {/* 選んだカードの下に開くミッション（ユーザーの指摘） */}
+                {chip.index === index ? (
+                  <div className="stage-panel">
+                    <p className="stage-panel-head ruby-lines">
+                      <Ruby text={say(STAGE.missionsHead)} mode={mode} />
+                    </p>
+                    <MissionList missions={chip.missions} mode={mode} />
+                    {hint !== null ? (
+                      <p
+                        className={`stage-panel-hint ruby-lines ${action === 'none' ? '' : 'stage-panel-go'}`}
+                      >
+                        <Ruby text={hint} mode={mode} />
+                      </p>
+                    ) : null}
+                  </div>
+                ) : null}
               </li>
             )
           })}
         </ol>
 
-        {view.blocked ? (
-          <p className="stage-note ruby-lines">
-            <Ruby text={say(MAP.blocked)} mode={mode} />
-          </p>
-        ) : null}
         <div className="stage-btns">
           <CmdButton onClick={guard(toMap)}>
             <Icon name="home" />
             <Ruby text={say(STAGE.back)} mode={mode} />
-          </CmdButton>
-          <CmdButton variant="primary" go disabled={action === 'none'} onClick={guard(go)}>
-            <Ruby text={say(action === 'continue' ? MAP.continue : MAP.enter)} mode={mode} />
           </CmdButton>
         </div>
       </div>
@@ -149,7 +177,7 @@ function fieldFocusY(
   return found?.kind === 'field' ? found.vanish[1] : 0.5
 }
 
-/** ステージのカード：道の絵・番号（ボスは王冠、まだなら錠）・名前・記録か一言・クリアの印・札 */
+/** ステージのカード：道の絵・番号（ボスは「ボス」、まだなら錠）・名前と札・記録か一言・ミッションの王冠3つ */
 function StageCard({
   chip,
   art,
@@ -157,6 +185,7 @@ function StageCard({
   bossUrl,
   selected,
   here,
+  hint,
   mode,
   onSelect,
 }: {
@@ -166,6 +195,8 @@ function StageCard({
   readonly bossUrl: string | null
   readonly selected: boolean
   readonly here: boolean
+  /** 選んだカードの一言（もう一度 タップで…。読み上げに足す） */
+  readonly hint: string | null
   readonly mode: PlayProps['mode']
   readonly onSelect: () => void
 }) {
@@ -182,7 +213,7 @@ function StageCard({
   const marks = [
     chip.reachable ? null : say(STAGE.lockedMark),
     chip.cleared ? say(STAGE.clearedMark) : null,
-    chip.noDamage ? say(STAGE.noDamageMark) : null,
+    crownsLabel(chip.missions),
     rec === null || rec.fewestQuestions === null
       ? null
       : say(STAGE.rowFewest, { n: rec.fewestQuestions }),
@@ -201,7 +232,12 @@ function StageCard({
       data-stage={chip.index}
       className={classes}
       aria-pressed={selected}
-      aria-label={[label, ...(badge === null ? [] : [badge]), ...marks]
+      aria-label={[
+        label,
+        ...(badge === null ? [] : [badge]),
+        ...marks,
+        ...(hint === null ? [] : [hint]),
+      ]
         .map((t) => toPlainText(t))
         .join(' ')}
       onClick={onSelect}
@@ -227,15 +263,24 @@ function StageCard({
         {!chip.reachable ? (
           <Icon name="lock" />
         ) : chip.boss ? (
-          <Icon name="crown" />
+          <b className="stage-card-bossmark ruby-lines">
+            <Ruby text={say(OUTCOME.boss)} mode={mode} />
+          </b>
         ) : (
           <b>{chip.index + 1}</b>
         )}
       </span>
       <span className="stage-card-text" aria-hidden="true">
-        <b className="stage-card-name ruby-lines">
-          <Ruby text={label} mode={mode} />
-        </b>
+        <span className="stage-card-head">
+          <b className="stage-card-name ruby-lines">
+            <Ruby text={label} mode={mode} />
+          </b>
+          {badge !== null ? (
+            <span className="stage-card-badge ruby-lines">
+              <Ruby text={badge} mode={mode} />
+            </span>
+          ) : null}
+        </span>
         <span className="stage-card-sub ruby-lines">
           {sub !== null ? (
             <Ruby text={sub} mode={mode} />
@@ -254,15 +299,7 @@ function StageCard({
           ) : null}
         </span>
       </span>
-      <span className="stage-card-marks" aria-hidden="true">
-        {badge !== null ? (
-          <span className="stage-card-badge ruby-lines">
-            <Ruby text={badge} mode={mode} />
-          </span>
-        ) : null}
-        {chip.noDamage ? <Icon name="shield" /> : null}
-        {chip.cleared ? <Icon name={chip.boss ? 'crown' : 'flag'} /> : null}
-      </span>
+      <CrownRow missions={chip.missions} />
     </button>
   )
 }

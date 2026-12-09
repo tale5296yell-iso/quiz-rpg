@@ -4,13 +4,19 @@ import { describe, expect, it } from 'vitest'
 import { fixtureContext } from '../../../tests/fixtures/content.ts'
 import { act, enter, runOf, toStageClear, veteran } from '../../../tests/fixtures/play.ts'
 import type { Save } from '../../data/saveSchema.ts'
-import { stageAction, stageClearSummary, stageSelectView } from './stageView.ts'
+import {
+  missionsAfterClear,
+  stageAction,
+  stageClearSummary,
+  stageMissions,
+  stageSelectView,
+} from './stageView.ts'
 
 const ctx = fixtureContext('full')
 const forest = ctx.index.areaById.get('forest')
 if (forest === undefined) throw new Error('森がありません')
 
-const view = (save: Save) => stageSelectView(save, forest, ctx)
+const view = (save: Save) => stageSelectView(save, forest)
 
 describe('stageSelectView', () => {
   it('はじめて：ステージ1だけ選べて「つぎは ここ」。ほかは錠。最初はステージ1を選ぶ', () => {
@@ -21,7 +27,6 @@ describe('stageSelectView', () => {
       [false, false, false, true],
     ])
     expect(v.defaultIndex).toBe(0)
-    expect(v.goal).toBeNull()
   })
 
   it('ステージ1をクリアして出ると、ステージ2まで選べ、一番奥が選ばれる。記録が付く', () => {
@@ -39,7 +44,6 @@ describe('stageSelectView', () => {
     const v = view({ ...base, progress: { ...base.progress, clearedAreaIds: ['forest'] } })
     expect(v.stages.every((s) => s.reachable && s.cleared && !s.next)).toBe(true)
     expect(v.defaultIndex).toBe(2)
-    expect(v.goal).not.toBeNull()
   })
 
   it('このエリアの冒険の途中なら、そのステージが選ばれ［続きから］', () => {
@@ -75,5 +79,41 @@ describe('stageClearSummary', () => {
     const exp = run.zakoIds.reduce((sum, id) => sum + (ctx.index.monsterById.get(id)?.exp ?? 0), 0)
     expect(stageClearSummary(cleared, ctx)).toEqual({ defeated: 2, exp })
     expect(stageClearSummary(enter(veteran(), ctx), ctx)).toBeNull()
+  })
+})
+
+describe('stageMissions・missionsAfterClear（M13 の 7.2）', () => {
+  const rec = {
+    clears: 1,
+    bestCombo: 3,
+    fewestQuestions: 6,
+    noDamageClear: false,
+    missions: [false, true],
+  }
+  const missions = [
+    { kind: 'noMiss' },
+    { kind: 'combo', combo: 3 },
+    { kind: 'quick', questions: 4 },
+  ] as const
+
+  it('保存した王冠を出す（短ければ まだ）。「○問 以内」は最少問題数が上限 以内でも取ったことにする', () => {
+    expect(stageMissions(null, missions).map((m) => m.done)).toEqual([false, false, false])
+    expect(stageMissions(rec, missions).map((m) => m.done)).toEqual([false, true, false])
+    const loose = [missions[0], missions[1], { kind: 'quick', questions: 6 }] as const
+    expect(stageMissions(rec, loose).map((m) => m.done)).toEqual([false, true, true])
+    expect(stageMissions(rec, missions, [1]).map((m) => m.isNew)).toEqual([false, true, false])
+  })
+
+  it('クリアした直後：新しく取った王冠に印。一覧のカードにも同じ王冠が付く', () => {
+    const cleared = toStageClear(enter(veteran(), ctx), ctx)
+    const after = missionsAfterClear(cleared, ctx)
+    const crowns = cleared.records.forest?.stages['0']?.missions ?? []
+    expect(after?.map((m) => m.done)).toEqual(crowns)
+    // はじめてのクリアなので、取った王冠はみな新しい
+    expect(after?.map((m) => m.isNew)).toEqual(crowns)
+    expect(after?.map((m) => m.mission)).toEqual(forest.stages[0]?.missions)
+    expect(missionsAfterClear(enter(veteran(), ctx), ctx)).toBeNull()
+    const out = act(cleared, { type: 'exit' }, ctx)
+    expect(view(out).stages[0]?.missions.map((m) => m.done)).toEqual(crowns)
   })
 })

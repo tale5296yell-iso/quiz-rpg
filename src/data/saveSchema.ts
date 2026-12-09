@@ -119,6 +119,8 @@ export const GameEventSchema = z.discriminatedUnion('type', [
     firstClear: z.boolean(),
     /** 更新した記録の項目（ボスのステージの記録。「しんきろく！」の表示に使う） */
     newRecords: z.array(RecordFieldSchema),
+    /** 今回 新しく取ったミッションの王冠（ステージの missions の番号） */
+    newMissions: z.array(count),
   }),
   /** ボスのいないステージをクリアした（M13 の D3） */
   z.strictObject({
@@ -128,6 +130,7 @@ export const GameEventSchema = z.discriminatedUnion('type', [
     /** このステージをはじめてクリアした */
     firstClear: z.boolean(),
     newRecords: z.array(RecordFieldSchema),
+    newMissions: z.array(count),
   }),
 ])
 export type GameEvent = z.infer<typeof GameEventSchema>
@@ -174,6 +177,18 @@ export const BattleStateSchema = z.strictObject({
 })
 export type BattleState = z.infer<typeof BattleStateSchema>
 
+/** ステージで答えた1問（ミッションの判定用。M13 の 7.2） */
+export const StageAnswerSchema = z.strictObject({
+  genre: GenreIdSchema,
+  stars: StarsSchema,
+  correct: z.boolean(),
+  /** 相手の弱点のジャンルだった */
+  weakness: z.boolean(),
+  /** ひっさつ を ためて答えた */
+  special: z.boolean(),
+})
+export type StageAnswer = z.infer<typeof StageAnswerSchema>
+
 export const RunStateSchema = z.strictObject({
   areaId: nonEmpty,
   /** 今いるステージ（0 始まり。M13 の D2） */
@@ -194,6 +209,8 @@ export const RunStateSchema = z.strictObject({
   questionsAnswered: count,
   damageTaken: count,
   bestComboInRun: count,
+  /** このステージで答えた問題（ミッションの判定に使う。ステージの頭で空。M13 の 7.2） */
+  stageAnswers: z.array(StageAnswerSchema),
   /** 戦闘中なら、その状態。null はフィールド（v0.1 の「戦闘の間」） */
   battle: BattleStateSchema.nullable(),
   rngState: z.int().min(0).max(0xffffffff),
@@ -206,6 +223,11 @@ export const StageRecordSchema = z.strictObject({
   bestCombo: count,
   fewestQuestions: count.nullable(),
   noDamageClear: z.boolean(),
+  /**
+   * ミッションの王冠（ステージの missions と同じ並び。true は取った。一度 取った王冠は消えない。M13 の 7.2）。
+   * 短ければ、足りない分は まだ
+   */
+  missions: z.array(z.boolean()),
 })
 export type StageRecord = z.infer<typeof StageRecordSchema>
 
@@ -235,7 +257,7 @@ export const QuestionStatSchema = z
 export const SaveSchema = z.strictObject({
   /** crypto.randomUUID()（作るのは画面の側。ロジックは引数で受け取る） */
   id: nonEmpty,
-  schemaVersion: z.literal(3),
+  schemaVersion: z.literal(4),
   updatedAt: count,
   profile: z.strictObject({
     name: nonEmpty,

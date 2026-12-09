@@ -66,7 +66,17 @@ describe('解放済みのエリア（4.11）', () => {
     order,
     name: id,
     theme: ['ikimono'],
-    stages: [{ zakoCount: 4, monsterIds: ['a'] }],
+    stages: [
+      {
+        zakoCount: 4,
+        monsterIds: ['a'],
+        missions: [
+          { kind: 'noMiss' },
+          { kind: 'quick', questions: 9 },
+          { kind: 'combo', combo: 2 },
+        ],
+      },
+    ],
     bossId: 'b',
   })
   const areas = [area('sea', 2), area('forest', 1), area('desert', 3)]

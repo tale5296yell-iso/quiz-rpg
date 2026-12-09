@@ -2,10 +2,11 @@
 // schemaVersion を見て、1段ずつ新しい形に変える。
 // 形を変えるときは、CURRENT_SCHEMA_VERSION を上げ、MIGRATIONS[旧版] に「旧版 → 旧版+1」の関数を足し、テストを加える。
 // 移行の関数は unknown を受け取って unknown を返す（結果は、この後で Zod が検証する）。入力は書き換えない。
-// v2 は M12 で公開して確定した。v3（M13）は M13 の公開まで確定しない。それまでに v3 の形を変えるときは、版を上げずに MIGRATIONS[2] とテストを直す。
+// v2 は M12 で公開して確定した。v3 は M13 の仮公開（2026-12-09、版 a8e5f4e5）で家族の端末に入りうるので確定した。
+// v4（M13 のミッション）は M13 の本公開まで確定しない。それまでに v4 の形を変えるときは、版を上げずに MIGRATIONS[3] とテストを直す。
 
 /** 今のアプリが書く保存データの版（saveSchema.ts の schemaVersion と同じ） */
-export const CURRENT_SCHEMA_VERSION = 3
+export const CURRENT_SCHEMA_VERSION = 4
 
 export type Migration = (raw: unknown) => unknown
 
@@ -92,7 +93,50 @@ function migrateV2toV3(raw: unknown): unknown {
   return { ...raw, schemaVersion: 3, progress, records, run: null, events: [] }
 }
 
-export const MIGRATIONS: MigrationTable = { 1: migrateV1toV2, 2: migrateV2toV3 }
+/** v3 のステージの記録に、ミッションの王冠（まだ 1つも取っていない）を足す */
+function migrateStageRecordV3(record: unknown): unknown {
+  return isObject(record) ? { ...record, missions: [] } : record
+}
+
+/** v3 のクリアのイベントに、新しく取った王冠（なし）を足す */
+function migrateEventV3(event: unknown): unknown {
+  return isObject(event) && (event.type === 'stageCleared' || event.type === 'areaCleared')
+    ? { ...event, newMissions: [] }
+    : event
+}
+
+/**
+ * v3 → v4（M13 のミッション。王冠3つ）。コンテンツを見ずに書ける形にした。
+ * 記録の王冠は「まだ」（「○問 以内」の王冠は、画面が最少問題数からも出す）。
+ * 進行中の run には、このステージで答えた問題の記録（空）を足す（v3 は記録していないので、ここからの分で判定する）。
+ * クリアのイベントには、新しく取った王冠（なし）を足す
+ */
+function migrateV3toV4(raw: unknown): unknown {
+  if (!isObject(raw)) return raw
+  const records = isObject(raw.records)
+    ? Object.fromEntries(
+        Object.entries(raw.records).map(([id, r]) => [
+          id,
+          isObject(r)
+            ? {
+                ...r,
+                stages: isObject(r.stages)
+                  ? Object.fromEntries(
+                      Object.entries(r.stages).map(([k, s]) => [k, migrateStageRecordV3(s)]),
+                    )
+                  : r.stages,
+                boss: migrateStageRecordV3(r.boss),
+              }
+            : r,
+        ]),
+      )
+    : raw.records
+  const run = isObject(raw.run) ? { ...raw.run, stageAnswers: [] } : raw.run
+  const events = Array.isArray(raw.events) ? raw.events.map(migrateEventV3) : raw.events
+  return { ...raw, schemaVersion: 4, records, run, events }
+}
+
+export const MIGRATIONS: MigrationTable = { 1: migrateV1toV2, 2: migrateV2toV3, 3: migrateV3toV4 }
 
 export type MigrateFailure = 'notObject' | 'noVersion' | 'newerVersion' | 'noMigration' | 'invalid'
 

@@ -67,7 +67,7 @@ describe('読み込みのエラー', () => {
 
   it('新しすぎる版は newer、決まりに合わない保存データは failed', () => {
     const save = veteran(0)
-    const newer = { app: 'shitteru-quest', kind: 'save', save: { ...save, schemaVersion: 4 } }
+    const newer = { app: 'shitteru-quest', kind: 'save', save: { ...save, schemaVersion: 5 } }
     expect(parseImportText(JSON.stringify(newer), ctx)).toEqual({ ok: false, reason: 'newer' })
     const badName = { ...save, profile: { ...save.profile, name: '{a|あ}' } }
     expect(parseImportText(exportSave(badName, meta).text, ctx)).toEqual({

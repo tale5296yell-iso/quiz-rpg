@@ -959,7 +959,7 @@ Do not draw any fog. No text, no labels, no numbers, no characters, no creatures
 #### 3枚目（9〜12）（`map-world-v03-3`）
 
 - Gemini：新しいチャット
-- 添付：1枚目の絵（`content/art/raw/map-world-v03-1.jpeg`。絵柄の見本だけ）
+- 添付：2枚目の絵（`content/art/raw/map-world-v03-2.jpeg`。絵柄の見本だけ。となりの絵なので色合いがそろいやすい）
 - 保存する名前：`content/art/raw/map-world-v03-3.jpg`
 
 ```
@@ -979,7 +979,7 @@ Do not draw any fog. No text, no labels, no numbers, no characters, no creatures
 #### 4枚目（いちばん上：13〜16）（`map-world-v03-4`）
 
 - Gemini：新しいチャット
-- 添付：1枚目の絵（`content/art/raw/map-world-v03-1.jpeg`。絵柄の見本だけ）
+- 添付：3枚目の絵（`content/art/raw/map-world-v03-3.jpeg`。絵柄の見本だけ）
 - 保存する名前：`content/art/raw/map-world-v03-4.jpg`
 
 ```

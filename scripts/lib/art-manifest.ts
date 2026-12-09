@@ -23,6 +23,11 @@ export const ManifestSchema = z.strictObject({
       crop: z.tuple([px, px, px.min(1), px.min(1)]).optional(),
       /** 長い辺（px）。省略時は MONSTER_MAX_SIZE */
       maxSize: z.int().min(64).optional(),
+      /**
+       * 1枚に何体も描いた絵（ザコの3体並び）で、この組が使う横の範囲（元の絵の px：x0 以上 x1 未満）。
+       * 範囲の外は透明にしてから切り出す。同じ絵を使う組は、manifest の並び順が左から右（pnpm art --check が案を出す）
+       */
+      clipX: z.tuple([px, px.min(1)]).optional(),
     }),
   ),
   backdrops: z.array(
@@ -77,6 +82,35 @@ export function checkManifest(manifest: Manifest): string[] {
   for (const m of manifest.monsters) {
     if (seen.has(m.set)) errors.push(`monsters ${m.set}: 名前が重なっています`)
     seen.add(m.set)
+  }
+  // 1枚の絵から何体も切り出す組（土台の絵が同じ組）
+  const sheets = new Map<string, ManifestMonster[]>()
+  for (const m of manifest.monsters) sheets.set(m.base, [...(sheets.get(m.base) ?? []), m])
+  for (const [base, group] of sheets) {
+    if (group.length < 2) continue
+    const first = group[0]
+    for (const m of group) {
+      if (m.clipX !== undefined && m.clipX[0] >= m.clipX[1]) {
+        errors.push(`monsters ${m.set}: clipX の左が右以上です`)
+      }
+      if (
+        first !== undefined &&
+        (m.blink !== first.blink || m.noarms !== first.noarms || m.defeated !== first.defeated)
+      ) {
+        errors.push(
+          `monsters ${m.set}: ${base} から切り出す組は、ほかの絵（blink など）も同じ1枚を使います`,
+        )
+      }
+    }
+    const clips = group.flatMap((m) => (m.clipX === undefined ? [] : [{ set: m.set, x: m.clipX }]))
+    for (const [i, a] of clips.entries()) {
+      const b = clips[i + 1]
+      if (b !== undefined && b.x[0] < a.x[1]) {
+        errors.push(
+          `monsters ${b.set}: clipX が ${a.set} と重なっているか、左から右の順になっていません`,
+        )
+      }
+    }
   }
   const seenBackdrops = new Set<string>()
   for (const b of manifest.backdrops) {

@@ -597,13 +597,15 @@ The same first-person view as the attached image: the same camera, the same widt
 ```
 Use the same art style and color mood as the attached image (warm storybook fantasy, hand-painted look, soft cel shading, warm dark-brown outlines).
 Create one empty decorative window panel for a game menu, themed as sunny desert ruins. Very wide horizontal image, aspect ratio 2:1 (for example 2048 x 1024). The panel fills almost the whole image, with only a thin empty margin around it.
-The panel: a rounded rectangle board with a THIN frame. The left and right sides of the frame are thin, straight poles, each only about 3% of the image width. The top and bottom sides are also thin poles, each about 6% of the image height. The straight middle parts of all four poles are plain smooth sandstone with only a little carved line along them, with no objects on them. Put the decorations only at the four corners, and keep each one compact (within about 12% of the image width and 20% of the image height from its corner): small golden ornaments and a short striped cloth (gold and dark red) on the two top corners, and a small round cactus with a pink flower and a little pile of sand on the two bottom corners. A small golden sun disk emblem sits at the top center of the frame; keep it small and low (it sticks up no more than about 5% of the image height).
+The panel: a rounded rectangle board with a THIN frame. The left and right sides of the frame are thin, straight poles, each only about 3% of the image width. The top and bottom sides are also thin poles, each about 6% of the image height. The straight middle parts of all four poles are plain smooth sandstone with only a little carved line along them, with no objects on them. Put the decorations only at the four corners, and keep each one compact (within about 12% of the image width and 20% of the image height from its corner): simple carved golden corner pieces with a few small green palm leaves fanning out from behind them on the two top corners (no cloth, no insects or animals), and a small round cactus with a pink flower and a little pile of sand on the two bottom corners. A small golden sun disk emblem sits at the top center of the frame; keep it small and low (it sticks up no more than about 5% of the image height).
 The inside of the panel (about 92% of the width and 80% of the height) is a calm, dark warm-brown surface like shaded sandstone, with a very soft texture and a faint warm light from the top, mostly plain and even, because text and buttons will be placed on top of it. Do not put any objects, patterns, text, letters or symbols inside the panel.
 Use only sandstone beige, warm browns, gold, dark red, a little green and cream. Do not use any blue or cyan in the panel.
 Background outside the panel: one flat, solid, pure blue color (#0050FF) only. No gradient, no scenery, no soft shadow or glow on the background, no other objects, no text, no watermark.
 ```
 
 - 目安：森の窓（`sheet-forest`）と同じく、左右の棒が細く、飾りが4隅に収まり、窓の中がほぼ無地で暗い（白い字が読める）。窓の外は青だけ
+- 実際の作り方（2026-12-09）：最初の文では上の隅の しま模様の布がマフラーに見えたので、同じチャットの編集で布をヤシの葉に、そのあと金の飾りを下の隅と同じ模様に替えた（`sheet-ruins.jpg`）。上の文はその形に直してある
+- 飾りに虫を使わない（いその希望）
 
 
 ---
@@ -892,6 +894,63 @@ Background: one flat, solid, pure blue color (#0050FF) only, filling everything 
 - 地図は `pnpm art` で長い辺の上限を2つ（例：2560px と 4096px）書き出し、入り口16の座標と道を `art.json` に書く（M14）
 - モンスターの名前の重なりの確かめ、図鑑の説明文、HP・攻撃・経験値、仮の絵文字は M16・M17 で決める
 
+### 6.1 M16・M17 への申し送り（絵がそろった時点の状態、2026-12-09）
+
+**置き場所とコミット**
+- 34枚は PC の `content/art/raw/` にある（プロジェクトファイル `art/raw/` にも同じもの）。**まだ git に入っていない**。M16・M17 で使う分を、いその許可を得てコミットする
+- 拡張子は jpg と png が混ざっている（Gemini の保存のまま）。manifest にはファイル名を正確に書く。一覧：
+  - エリア2：`zako-cave-1〜3.jpg`・`zako-cave-1〜3-blink.jpg`、`oodakon.jpg`・`-blink.jpg`・`-noarms.jpg`・`-defeated.jpg`、`bg-battle-cave.png`・`bg-battle-cave-lair.jpg`、`field-cave-1.png`・`-2.png`・`-3.jpg`・`-4.png`、`sheet-cave.png`
+  - エリア3：`zako-ruins-1.png`・`-1-blink.jpg`・`-2.png`・`-2-blink.jpg`・`-3.jpg`・`-3-blink.jpg`、`shishiou.jpg`・`-blink.jpg`・`-noarms.png`・`-defeated.jpg`、`bg-battle-ruins.jpg`・`bg-battle-ruins-lair.jpg`、`field-ruins-1〜4.jpg`、`sheet-ruins.jpg`
+
+**ザコ（3体を1枚に描いた絵）**
+- 1枚は 2720×1530（16:9）。左・中・右の3列に1体ずつ。左から 3.1・4.1 の表の並び（例：`zako-cave-1` は ヒトデン・ヤドリン・フグット）
+- `pnpm art` に「1枚の絵から3組を切り出す」仕組みが要る。列の境（906px・1813px）で機械的に切らず、体のある範囲で切る（はみ出している絵がある）。目を閉じた絵（`-blink`）は同じ範囲で切る（位置のずれは測って、どれもなかった）
+- **→ 仕組みは入れた（2026-12-09、M16 の前倒し。プロジェクトのスレッドで作った）。M16 は作り直さず、下の手順で使う**
+  - manifest の `monsters` の組に `clipX: [x0, x1]`（この組が使う横の範囲、元の絵の px）を書く。同じ絵（`base`）を使う3組を、**左から右の順に並べて書く**と、1枚に3体の絵として扱う。範囲の外は透明にしてから、いつもの crop・縮小をする
+  - `clipX` がないと、`pnpm art --check` が案を出す（組の絵すべてで体のない縦の列＝すき間を探し、広い2つの真ん中で分ける）。案の範囲で crop の案も出る。境に体がかかっていればエラー
+  - 18組すべて、プロジェクトファイル `art/raw/` の絵で試した。エラー0件、目で見て18体ともとなりの体が入らず欠けもなかった（見本：プロジェクトファイル `art/preview/zako-split-test.jpg`）。`zako-cave-3` の 15px のすき間も切れた
+  - 試したときの値（そのまま manifest の `monsters` の最後に足せる。`set` の名前は 3.1・4.1 の英字。M16 でモンスターの id を変えたら `set` も合わせる）。M16 ではエリア2の9組だけを足し、エリア3の9組は M17 で足す：
+
+```json
+    { "set": "hitoden", "base": "zako-cave-1.jpg", "blink": "zako-cave-1-blink.jpg", "clipX": [0, 928], "crop": [92, 363, 767, 807] },
+    { "set": "yadorin", "base": "zako-cave-1.jpg", "blink": "zako-cave-1-blink.jpg", "clipX": [928, 1798], "crop": [998, 374, 761, 807] },
+    { "set": "fugutto", "base": "zako-cave-1.jpg", "blink": "zako-cave-1-blink.jpg", "clipX": [1798, 2720], "crop": [1838, 429, 792, 673] },
+    { "set": "kasakurage", "base": "zako-cave-2.jpg", "blink": "zako-cave-2-blink.jpg", "clipX": [0, 900], "crop": [143, 294, 691, 972] },
+    { "set": "pukapuka", "base": "zako-cave-2.jpg", "blink": "zako-cave-2-blink.jpg", "clipX": [900, 1824], "crop": [967, 264, 818, 993] },
+    { "set": "amefura", "base": "zako-cave-2.jpg", "blink": "zako-cave-2-blink.jpg", "clipX": [1824, 2720], "crop": [1863, 238, 713, 1033] },
+    { "set": "hasamin", "base": "zako-cave-3.jpg", "blink": "zako-cave-3-blink.jpg", "clipX": [0, 833], "crop": [89, 432, 742, 703] },
+    { "set": "yorupata", "base": "zako-cave-3.jpg", "blink": "zako-cave-3-blink.jpg", "clipX": [833, 1890], "crop": [835, 395, 1060, 712] },
+    { "set": "chouchin", "base": "zako-cave-3.jpg", "blink": "zako-cave-3-blink.jpg", "clipX": [1890, 2720], "crop": [1886, 452, 769, 641] },
+    { "set": "togepon", "base": "zako-ruins-1.png", "blink": "zako-ruins-1-blink.jpg", "clipX": [0, 905], "crop": [92, 341, 741, 893] },
+    { "set": "sunapyon", "base": "zako-ruins-1.png", "blink": "zako-ruins-1-blink.jpg", "clipX": [905, 1779], "crop": [978, 283, 783, 966] },
+    { "set": "korogashi", "base": "zako-ruins-1.png", "blink": "zako-ruins-1-blink.jpg", "clipX": [1779, 2720], "crop": [1797, 364, 832, 869] },
+    { "set": "nagamimi", "base": "zako-ruins-2.png", "blink": "zako-ruins-2-blink.jpg", "clipX": [0, 970], "crop": [116, 306, 807, 945] },
+    { "set": "makimaki", "base": "zako-ruins-2.png", "blink": "zako-ruins-2-blink.jpg", "clipX": [970, 1758], "crop": [1018, 335, 728, 911] },
+    { "set": "kobukobu", "base": "zako-ruins-2.png", "blink": "zako-ruins-2-blink.jpg", "clipX": [1758, 2720], "crop": [1770, 318, 851, 938] },
+    { "set": "tsubotto", "base": "zako-ruins-3.jpg", "blink": "zako-ruins-3-blink.jpg", "clipX": [0, 879], "crop": [81, 353, 766, 833] },
+    { "set": "sasorin", "base": "zako-ruins-3.jpg", "blink": "zako-ruins-3-blink.jpg", "clipX": [879, 1848], "crop": [912, 352, 895, 842] },
+    { "set": "sekizou", "base": "zako-ruins-3.jpg", "blink": "zako-ruins-3-blink.jpg", "clipX": [1848, 2720], "crop": [1889, 338, 749, 852] }
+```
+
+  - 足した後は `pnpm art --check <set の名前>` で確かめてから `pnpm art <set の名前>` で書き出す。目のだ円（`art.json` の `eyes`）はまだないので、書き出しの後に `/?art` で決める（森と同じ）。目の座標が入るまで、目を閉じた絵の差は「全体の差」として 0.5〜1.9% と出るが、警告にはならない
+  - 加工のコード：`scripts/art.ts` の `clipSheet`、計算は `scripts/lib/art-sheet.ts`、テストは `scripts/art-sheet.test.ts`
+- 体と体のすき間（横方向。Claude が測った値）：`zako-cave-3` は 14〜28px と狭い（ハサミン・ヨルパタ・チョウチン）。`zako-ruins-1` は 160・58px、`zako-ruins-2` は 117・47px、`zako-ruins-3` は 88・104px。狭い所は切り出しの範囲を `--check` で確かめる
+- チョウチン（`zako-cave-3` の右）の電球の光は半分透ける。いそと許容した
+
+**ボス**
+- 2枚とも 2048×2048（1:1）。森のクマゴンと大きさが違えば、出力の上限（800px）で合わせる
+- noarms は、持っている武器ごと腕を消してある（オオダコンは三叉の槍、シシオウは杖）。腕の層を切り出すとき、武器も腕の層に含める（腕の多角形を武器まで広げる）
+- オオダコンの defeated の汗のしずくは水色で、切り抜くと半分透ける（いそと許容。気になれば汗だけ消す編集で直せる）。シシオウの汗は白で透けない
+- シシオウは最初の文から2回編集した版（胸に白い服、怒った顔）。目のだ円は今の顔に合わせる
+
+**背景・フィールド・窓**
+- 戦闘の背景4枚は 1752×2336（3:4）で、森と同じ。地面は上から約57〜65%
+- フィールド8枚は 1530×2720（9:16）。森（1449×2576）より大きいが、縦横比は同じ。`pnpm art` で森と同じ大きさにそろえる
+- `field-ruins-4` の入り口と柱に、象形文字のような小さな模様がある（読めない。許容）
+- `bg-battle-ruins-lair` は全体が黄土色なので、金色のシシオウが溶け込まないか、画面で確かめる
+- `sheet-cave` は窓の中が青っぽい（b − max(r,g) が最大45、透け始めの50より下）。切り抜きの青み抜きで暗い海の緑になり、透けない（Claude が同じ式で試した）。`sheet-ruins` は茶色で問題なし
+- 窓（`sheet-*`）は M13 からステージ一覧の背景に使う（エリアの窓は廃止された）
+
 ## 7. いそに決めてもらったこと・残っている質問
 
 | # | 質問 | 答え |
@@ -937,10 +996,13 @@ Background: one flat, solid, pure blue color (#0050FF) only, filling everything 
 - 2026-12-09：5.4 の1枚目も同じ考え方で書き直し、上のふちを雪にして2枚目とつながるようにした
 - 2026-12-09：地図の4枚がそろった
 - 2026-12-09：3体の間のすき間を広く取る文を足した（エリア2の7〜9で、コウモリの羽がとなりの列に入りかけた）
+- 2026-12-09：6.1 に、ザコの切り出しの仕組み（`clipX`）を入れたことと、18組の値を足した（M16 の前倒し）
 - 2026-12-09：ザコを「3体を横に並べた1枚＋目だけ閉じる編集」で作る形に書き直した（試しのエリア2の3体で確かめた）
 - 2026-12-09：1.5 モンスターの強さの決まり（全エリア共通）を足し、エリア2・3の文に「Strength level」と、見本とちがう向き・ポーズの文を入れた
 - 2026-12-09：やられた顔の汗のしずくを白にした（オオダコンで水色に描かれ、切り抜くと半分透けたため）
 - 2026-12-09：シシオウの①の文を書き直した（クマゴンに似すぎ・飾りが少なかったため）。③④の文も杖・王冠・マントに合わせた
+- 2026-12-09：遺跡の窓の上の隅を、布からヤシの葉と金の飾りに直した。飾りに虫を使わない決まりを足した。エリア2・3の34枚がそろった
+- 2026-12-09：6.1 に M16・M17 への申し送り（ファイルの一覧、ザコの切り出し、武器ごとの腕、測った値）を足した
 - 2026-12-09：5.5 行けないエリアを隠す雲の指示文を足した（M14 の D13。霧のとばりをやめ、雲で隠して晴らす形に）
 - 2026-12-09：5.6 エリアの紋章の指示文を足した（M14 の D16。入り口を看板から、目印＋紋章のメダルに）
 - 2026-12-10：5.7 まだ行けないエリアの錠の指示文を足した（M14 の D16）。雲・紋章の指示文を、手で差し替えずにそのまま貼れる形に直した

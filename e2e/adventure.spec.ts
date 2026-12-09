@@ -154,11 +154,12 @@ for (const viewport of VIEWPORTS) {
   })
 }
 
-/** 入り口の画面の上の位置（px） */
+/** 入り口の画面の上の位置（px）。上の端は見えている紋章の上（ボタンは紋章の上に透明な押せる余白を持つ。M14 の D16） */
 async function spotRect(page: Page, area: string) {
   return page.locator(`[data-spot="${area}"]`).evaluate((el) => {
     const r = el.getBoundingClientRect()
-    return { top: r.top, bottom: r.bottom, left: r.left, right: r.right }
+    const medal = el.querySelector('.spot-medal')?.getBoundingClientRect() ?? r
+    return { top: medal.top, bottom: r.bottom, left: r.left, right: r.right }
   })
 }
 

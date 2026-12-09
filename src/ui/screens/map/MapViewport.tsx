@@ -272,6 +272,8 @@ export function MapViewport(props: MapViewportProps) {
 
   const onPointerDown = (e: PointerEvent<HTMLElement>) => {
     if (!e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0)) return
+    // ［いまここへ］は地図の外のボタン：押し始めを地図の操作にしない（慣性の最中でも1回で寄せる。M14 の e2e で見つけた）
+    if (e.target instanceof Element && e.target.closest('.map-here-btn') !== null) return
     // 慣性・寄せる動きの最中のタップは「止める」だけ（入り口は押さない）
     const wasMoving = animRef.current !== null
     stopAnim()

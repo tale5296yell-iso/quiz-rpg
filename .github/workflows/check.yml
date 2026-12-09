@@ -1,0 +1,43 @@
+# 全部の確認（pnpm check と e2e）を、GitHub のマシンで回す（2026-12-09、ユーザーの指示）。
+# この PC はメモリが少なく、全部を回すと遅く、時間切れで落ちることがあったため。
+# PC では、型チェックと、変えたところの単体テストだけを回す。結果は gh（GitHub の CLI）で読む。
+# 公開（pnpm release）は、今までどおり PC から、ユーザーの許可を得て行う。
+
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# 同じブランチで新しく押したら、古い方は止める
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # package.json の packageManager（pnpm の版）を使う
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - name: pnpm check（型チェック・Lint・コンテンツ検証・単体テスト・ビルド・ビルド結果の検査）
+        run: pnpm check
+      - name: e2e の準備（Chromium）
+        run: pnpm exec playwright install --with-deps chromium
+      - name: e2e
+        run: pnpm e2e
+      - name: e2e が落ちたら、記録を残す
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-results
+          path: test-results
+          retention-days: 7

@@ -118,7 +118,24 @@ export type MapPoint = z.infer<typeof MapPointSchema>
 export const MAP_CRITTERS_MAX = 4
 
 /** 地図の絵の上の小さな動きの種類（M14 の D15）：煙・きらめき・灯り・鳥 */
-export const MAP_AMBIENT_KINDS = ['smoke', 'sparkle', 'glow', 'birds'] as const
+/**
+ * 絵の上の小さな動きの種類（M14 の D15）。smoke〜birds は1か所の動き、
+ * snow 以降はエリアに粒を舞わせる動き（雪・火の粉・葉・花びら・泡・紙ふぶき・ほたる・光の粒。M14 の実機の指摘）
+ */
+export const MAP_AMBIENT_KINDS = [
+  'smoke',
+  'sparkle',
+  'glow',
+  'birds',
+  'snow',
+  'embers',
+  'leaves',
+  'petals',
+  'bubbles',
+  'confetti',
+  'fireflies',
+  'motes',
+] as const
 export const MapAmbientSchema = z.strictObject({
   kind: z.enum(MAP_AMBIENT_KINDS),
   tile: z.int().min(0),

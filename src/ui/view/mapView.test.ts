@@ -108,6 +108,11 @@ describe('areaSheet（入り口の窓）', () => {
       prevName: forest.name,
     })
   })
+
+  it('名前を伏せた入り口は、窓でも名前を出さない（M14 の実機の指摘）', () => {
+    expect(marksOf(veteran(), 'ruins')?.hidden).toBe(true)
+    expect(sheetOf(veteran(), 'ruins')).toMatchObject({ kind: 'locked', name: null })
+  })
 })
 
 describe('nextGoal（つぎの目標。D5）', () => {

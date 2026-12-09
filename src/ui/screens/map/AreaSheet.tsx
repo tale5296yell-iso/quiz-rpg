@@ -139,7 +139,8 @@ type Props = {
 }
 
 export function AreaSheetWindow({ mode, spot, sheet, onClose }: Props) {
-  const theme = themeOf(spot.id)
+  // 名前を伏せた入り口は、エリアの色と印も出さない
+  const theme = sheet.name === null ? null : themeOf(spot.id)
   return (
     <div className="sheetm-wrap">
       {/* 窓の外を押しても閉じる（読み上げでは［閉じる］を使う） */}
@@ -163,7 +164,7 @@ export function AreaSheetWindow({ mode, spot, sheet, onClose }: Props) {
         ) : null}
         <h2 className="sheetm-title ruby-lines">
           {theme === null ? null : <Motif theme={theme} />}
-          <Ruby text={spot.name} mode={mode} />
+          <Ruby text={sheet.name ?? say(MAP.unknown)} mode={mode} />
           {theme === null ? null : <Motif theme={theme} />}
         </h2>
         <p className="sheetm-hint ruby-lines">

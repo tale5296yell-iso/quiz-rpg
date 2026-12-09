@@ -1203,7 +1203,233 @@
   }
 }
 
+/* ---------- エリアに粒を舞わせる動き（M14 の実機の指摘）：箱の中に粒を散らし、transform と opacity だけで動かす ---------- */
+/* 雲（z-index 3）より手前、入り口（4。後に描く）より後ろ。まだ行けないエリアでも、雲の上に雪や火の粉が舞う */
+.amb-fx {
+  position: absolute;
+  z-index: 4;
+  width: 180px;
+  height: 140px;
+  margin: -70px 0 0 -90px;
+  pointer-events: none;
+}
+.amb-fx i {
+  position: absolute;
+  display: block;
+  opacity: 0;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+/* 雪：白い粒がゆっくり落ちる */
+.amb-snow i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgb(110 130 170 / 0.45),
+    0 1px 3px rgb(60 80 120 / 0.45);
+  animation-name: amb-fall;
+}
+.amb-snow i:nth-child(3n) {
+  width: 5px;
+  height: 5px;
+}
+@keyframes amb-fall {
+  0% {
+    opacity: 0;
+    transform: translate(0, -40px);
+  }
+  15%,
+  80% {
+    opacity: 0.95;
+  }
+  50% {
+    transform: translate(9px, 10px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-3px, 60px);
+  }
+}
+/* 火の粉：赤い粒が揺れながら昇る */
+.amb-embers i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff3a0 20%, #ff8a1f 50%, rgb(255 60 0 / 0) 75%);
+  animation-name: amb-rise;
+  animation-timing-function: ease-out;
+}
+.amb-embers i:nth-child(2n) {
+  width: 5px;
+  height: 5px;
+}
+@keyframes amb-rise {
+  0% {
+    opacity: 0;
+    transform: translate(0, 40px) scale(1);
+  }
+  15% {
+    opacity: 1;
+  }
+  50% {
+    transform: translate(-7px, -5px) scale(0.85);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(6px, -55px) scale(0.4);
+  }
+}
+/* 葉っぱ・花びら：くるくる回りながら舞い落ちる */
+.amb-leaves i,
+.amb-petals i {
+  width: 9px;
+  height: 6px;
+  border-radius: 0 100% 0 100%;
+  background: linear-gradient(135deg, #9bd35a, #4f8f2a);
+  animation-name: amb-flutter;
+}
+.amb-leaves i:nth-child(2n) {
+  background: linear-gradient(135deg, #f2c14e, #c77a1f);
+}
+.amb-petals i {
+  width: 7px;
+  height: 6px;
+  border-radius: 60% 0 60% 0;
+  background: linear-gradient(135deg, #ffe0ec, #f59ac0);
+}
+@keyframes amb-flutter {
+  0% {
+    opacity: 0;
+    transform: translate(0, -40px) rotate(0deg);
+  }
+  15%,
+  80% {
+    opacity: 0.95;
+  }
+  35% {
+    transform: translate(14px, -10px) rotate(120deg);
+  }
+  70% {
+    transform: translate(-8px, 25px) rotate(250deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(10px, 55px) rotate(360deg);
+  }
+}
+/* 泡：輪が揺れながら昇る */
+.amb-bubbles i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1.5px solid rgb(255 255 255 / 0.85);
+  background: radial-gradient(
+    circle at 35% 35%,
+    rgb(255 255 255 / 0.7) 15%,
+    rgb(180 240 240 / 0.15) 40%
+  );
+  animation-name: amb-bubble;
+  animation-timing-function: ease-in;
+}
+.amb-bubbles i:nth-child(3n) {
+  width: 5px;
+  height: 5px;
+}
+@keyframes amb-bubble {
+  0% {
+    opacity: 0;
+    transform: translate(0, 40px);
+  }
+  15%,
+  85% {
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate(5px, -5px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-3px, -50px);
+  }
+}
+/* 紙ふぶき：色とりどりの紙が回りながら落ちる */
+.amb-confetti i {
+  width: 8px;
+  height: 4px;
+  background: #ff5d73;
+  animation-name: amb-flutter;
+}
+.amb-confetti i:nth-child(4n + 1) {
+  background: #ffd23f;
+}
+.amb-confetti i:nth-child(4n + 2) {
+  background: #3ec1d3;
+}
+.amb-confetti i:nth-child(4n + 3) {
+  background: #8fd14f;
+}
+/* ほたる：黄緑の光が、ふわふわ動きながら明滅する */
+.amb-fireflies i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #f6ffb0 25%,
+    rgb(190 255 90 / 0.6) 45%,
+    rgb(190 255 90 / 0) 72%
+  );
+  animation-name: amb-firefly;
+  animation-timing-function: ease-in-out;
+}
+@keyframes amb-firefly {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  25% {
+    opacity: 1;
+    transform: translate(10px, -8px);
+  }
+  50% {
+    opacity: 0.3;
+    transform: translate(-6px, -14px);
+  }
+  75% {
+    opacity: 1;
+    transform: translate(-12px, 2px);
+  }
+}
+/* 光の粒（魔法）：金と紫の粒が、ゆっくり昇りながら瞬く */
+.amb-motes i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #fffbe0 25%,
+    rgb(255 214 96 / 0.6) 45%,
+    rgb(255 214 96 / 0) 72%
+  );
+  animation-name: amb-rise;
+  animation-timing-function: ease-in-out;
+}
+.amb-motes i:nth-child(2n) {
+  background: radial-gradient(
+    circle,
+    #fbeaff 25%,
+    rgb(200 140 255 / 0.65) 45%,
+    rgb(200 140 255 / 0) 72%
+  );
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .amb-fx {
+    display: none;
+  }
   .spot-here .spot-medal::after,
   .spot-flag .spot-medal::before,
   .map-critter,

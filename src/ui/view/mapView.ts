@@ -162,7 +162,11 @@ export function mapSpots(
         locked,
         hidden: locked && o.id !== firstLocked,
       },
-      prevName: prev === undefined || !byId.has(prev.id) ? null : nameOf(prev.id),
+      // 前の入り口の名前を伏せていれば、窓でも出さない
+      prevName:
+        prev === undefined || !byId.has(prev.id) || (lockedOf(prev.id) && prev.id !== firstLocked)
+          ? null
+          : nameOf(prev.id),
     }
   })
 }
@@ -286,14 +290,19 @@ export function nextGoal(save: Save, area: Area, ctx: GameContext): NextGoal {
 /** 入り口の窓（まだ行けない・準備中の入り口を押したとき）の中身。遊べる入り口はステージ一覧へ（M13 の D4） */
 export type AreaSheet =
   | { readonly kind: 'soon'; readonly name: string }
-  | { readonly kind: 'locked'; readonly name: string; readonly prevName: string | null }
+  | {
+      readonly kind: 'locked'
+      /** 名前を伏せた入り口は null（「？？？」。紋章の色と印も出さない） */
+      readonly name: string | null
+      readonly prevName: string | null
+    }
 
 /** 入り口を押したときの窓（遊べる入り口なら null：窓を出さずにステージ一覧へ切り替える） */
 export function areaSheet(spot: SpotView): AreaSheet | null {
   if (spot.area !== undefined && spot.playable) return null
   return spot.marks.soon
     ? { kind: 'soon', name: spot.name }
-    : { kind: 'locked', name: spot.name, prevName: spot.prevName }
+    : { kind: 'locked', name: spot.marks.hidden ? null : spot.name, prevName: spot.prevName }
 }
 
 /** メニューの画面に敷く絵：地図（いちばん下のタイルの、いちばん小さい幅の絵。M14 の D2）。なければタイトル */

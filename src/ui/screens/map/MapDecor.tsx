@@ -181,6 +181,30 @@ export function MapCritters({
 }
 
 /** 絵の上の小さな動き（煙・きらめき・灯り・鳥。M14 の D15） */
+/** 粒を舞わせる動きの、粒の数と1回の長さ（秒） */
+const PARTICLES: Partial<
+  Record<MapAmbient['kind'], { readonly count: number; readonly sec: number }>
+> = {
+  snow: { count: 14, sec: 6 },
+  embers: { count: 12, sec: 3.2 },
+  leaves: { count: 5, sec: 7 },
+  petals: { count: 6, sec: 6.5 },
+  bubbles: { count: 6, sec: 4.5 },
+  confetti: { count: 9, sec: 5 },
+  fireflies: { count: 7, sec: 5.5 },
+  motes: { count: 7, sec: 5 },
+}
+
+/** 粒の並び（乱数を使わず、番号から散らす。描き直しても同じ） */
+function particleStyle(i: number, count: number, sec: number): CSSProperties {
+  return {
+    left: `${((i * 37 + 11) % 97) + 1.5}%`,
+    top: `${((i * 53 + 23) % 80) + 10}%`,
+    animationDuration: `${(sec * (0.8 + ((i * 7) % 5) * 0.1)).toFixed(2)}s`,
+    animationDelay: `${(-(sec * i) / count).toFixed(2)}s`,
+  }
+}
+
 export function MapAmbientLayer({
   items,
 }: {
@@ -188,30 +212,47 @@ export function MapAmbientLayer({
 }) {
   return (
     <>
-      {items.map(({ pos, kind }, i) => (
-        <span
-          key={`${kind}-${pos[0]}-${pos[1]}`}
-          className={`amb amb-${kind}`}
-          style={{ ...at(pos), animationDelay: `${(i % 5) * -0.7}s` }}
-          aria-hidden="true"
-        >
-          {kind === 'smoke' ? (
-            <>
-              <i />
-              <i />
-              <i />
-            </>
-          ) : kind === 'birds' ? (
-            <svg viewBox="0 0 40 16" aria-hidden="true">
-              <path d="M2 9q5-6 9 0q4-6 9 0M22 5q4-4 7 0q3-4 7 0" />
-            </svg>
-          ) : kind === 'sparkle' ? (
-            <svg viewBox="0 0 20 20" aria-hidden="true">
-              <path d="M10 0l2 8 8 2-8 2-2 8-2-8-8-2 8-2Z" />
-            </svg>
-          ) : null}
-        </span>
-      ))}
+      {items.map(({ pos, kind }, i) => {
+        const fx = PARTICLES[kind]
+        if (fx !== undefined)
+          return (
+            <span
+              key={`${kind}-${pos[0]}-${pos[1]}`}
+              className={`amb-fx amb-${kind}`}
+              style={at(pos)}
+              aria-hidden="true"
+            >
+              {Array.from({ length: fx.count }, (_, n) => (
+                // biome-ignore lint/suspicious/noArrayIndexKey: 粒は番号で決まり、並びは変わらない
+                <i key={n} style={particleStyle(n, fx.count, fx.sec)} />
+              ))}
+            </span>
+          )
+        return (
+          <span
+            key={`${kind}-${pos[0]}-${pos[1]}`}
+            className={`amb amb-${kind}`}
+            style={{ ...at(pos), animationDelay: `${(i % 5) * -0.7}s` }}
+            aria-hidden="true"
+          >
+            {kind === 'smoke' ? (
+              <>
+                <i />
+                <i />
+                <i />
+              </>
+            ) : kind === 'birds' ? (
+              <svg viewBox="0 0 40 16" aria-hidden="true">
+                <path d="M2 9q5-6 9 0q4-6 9 0M22 5q4-4 7 0q3-4 7 0" />
+              </svg>
+            ) : kind === 'sparkle' ? (
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M10 0l2 8 8 2-8 2-2 8-2-8-8-2 8-2Z" />
+              </svg>
+            ) : null}
+          </span>
+        )
+      })}
     </>
   )
 }

@@ -232,6 +232,27 @@ describe('parseContent：絵の参照（M8 の D3）', () => {
       raw({ areas, art: { ...ART, backdrops: { ...ART.backdrops, ...TILE, ...backdrops } } })
     const second = { ...AREA, id: 'cave', order: 2 }
 
+    it('雲・紋章・錠の絵を指せば通り、使っていない背景の警告に出ない（M14 の D13・D16）', () => {
+      const result = parse(
+        withMap({
+          'world-map': map(['forest'], {
+            spots: [{ area: 'forest', tile: 0, x: 0.5, y: 0.5, emblem: 'emblem-forest' }],
+            clouds: ['map-cloud-1'],
+            lock: 'map-lock',
+            ambient: [{ kind: 'embers', tile: 0, x: 0.5, y: 0.5 }],
+          }),
+          'map-cloud-1': { kind: 'mapCloud', aspect: 2 },
+          'emblem-forest': { kind: 'mapEmblem', aspect: 1 },
+          'map-lock': { kind: 'mapEmblem', aspect: 0.75 },
+        }),
+      )
+      expect(messages(result, 'error')).toEqual([])
+      const warnings = messages(result, 'warning').join('\n')
+      for (const name of ['map-cloud-1', 'emblem-forest', 'map-lock']) {
+        expect(warnings).not.toContain(name)
+      }
+    })
+
     it('実在のエリアが order の順に入り口を持てば通り、使っていない背景の警告に出ない', () => {
       const result = parse(withMap({ 'world-map': map(['forest', 'cave', 'castle']) }))
       expect(messages(result, 'error')).toEqual([])
@@ -265,6 +286,46 @@ describe('parseContent：絵の参照（M8 の D3）', () => {
         '道の点のタイルが範囲の外',
         withMap({ m: map(['forest', 'cave'], { road: [[{ tile: 2, x: 0, y: 0 }]] }) }),
         'road[0][0]',
+      ],
+      [
+        '跳ねるザコの点のタイルが範囲の外（M14 の D15）',
+        withMap({
+          m: map(['forest'], {
+            spots: [
+              { area: 'forest', tile: 0, x: 0.5, y: 0.5, critters: [{ tile: 3, x: 0, y: 0 }] },
+            ],
+          }),
+        }),
+        'critters[0]',
+      ],
+      [
+        '動きのタイルが範囲の外（M14 の D15）',
+        withMap({ m: map(['forest'], { ambient: [{ kind: 'snow', tile: 1, x: 0, y: 0 }] }) }),
+        'ambient[0]',
+      ],
+      [
+        '雲がない（M14 の D13）',
+        withMap({ m: map(['forest'], { clouds: ['no-cloud'] }) }),
+        '背景 no-cloud がありません',
+      ],
+      [
+        '雲が mapCloud でない',
+        withMap({ m: map(['forest'], { clouds: ['world-map-1'] }) }),
+        'mapCloud を書きます',
+      ],
+      [
+        '紋章が mapEmblem でない（M14 の D16）',
+        withMap({
+          m: map(['forest'], {
+            spots: [{ area: 'forest', tile: 0, x: 0.5, y: 0.5, emblem: 'world-map-1' }],
+          }),
+        }),
+        'mapEmblem を書きます',
+      ],
+      [
+        '錠がない（M14 の D16）',
+        withMap({ m: map(['forest'], { lock: 'no-lock' }) }),
+        '背景 no-lock がありません',
       ],
     ])('%s はエラー', (_label, content, expected) => {
       expect(messages(parse(content), 'error').join('\n')).toContain(expected)

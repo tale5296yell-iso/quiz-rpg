@@ -187,6 +187,9 @@ for (const viewport of VIEWPORTS) {
     await createPlayer(page)
     await expectLayout(page, '地図（本番の絵）')
     await expect(page.locator('[data-spot]')).toHaveCount(16)
+    // 入り口はすべて紋章を持つ。行けないエリアは名前を伏せる（M14 の D16・実機の指摘）
+    await expect(page.locator('.spot-medal')).toHaveCount(16)
+    await expect(page.locator('[data-spot="cave"]')).toContainText('？？？')
     // 開くと いまここ（森）と次の入り口（洞窟）が窓の中に見える（M14 の D3）
     await expectInView(page, 'forest', 'いまここ（森）')
     await expectInView(page, 'cave', '次の入り口（洞窟）')

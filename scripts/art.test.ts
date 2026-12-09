@@ -329,8 +329,30 @@ describe('加工の設定（manifest）', () => {
     ['知らないキー', { ...manifest, extra: 1 }],
     ['crop の幅が 0', { ...manifest, monsters: [{ ...manifest.monsters[0], crop: [0, 0, 0, 4] }] }],
     ['元の絵のファイル名に大文字', { ...manifest, backdrops: [{ name: 'a', raw: 'A.jpg' }] }],
+    [
+      'region の幅が 0（M14 の D16）',
+      {
+        ...manifest,
+        backdrops: [{ name: 'a', raw: 'a.jpg', cutout: true, region: [0, 0, 0, 10] }],
+      },
+    ],
   ])('%s はエラー', (_label, value) => {
     expect(ManifestSchema.safeParse(value).success).toBe(false)
+  })
+
+  it('1枚の絵の一部を切り抜く（紋章。M14 の D16）', () => {
+    const parsed = ManifestSchema.parse({
+      ...manifest,
+      backdrops: [
+        {
+          name: 'emblem-forest',
+          raw: 'map-emblems-1.jpg',
+          cutout: true,
+          region: [0, 0, 1000, 1000],
+        },
+      ],
+    })
+    expect(parsed.backdrops[0]?.region).toEqual([0, 0, 1000, 1000])
   })
 
   it('名前の重なり', () => {

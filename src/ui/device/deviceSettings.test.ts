@@ -10,17 +10,23 @@ import {
 
 describe('deviceSettings', () => {
   it('既定では★の先出しはオン', () => {
-    expect(DEFAULT_DEVICE).toEqual({ starPreview: true, showQuestionId: false, sound: true })
+    expect(DEFAULT_DEVICE).toEqual({
+      starPreview: true,
+      showQuestionId: false,
+      sound: true,
+      bgm: true,
+    })
   })
 
   it('版つきで書き、書いた値をそのまま読む', () => {
-    const off = { starPreview: false, showQuestionId: true, sound: false }
+    const off = { starPreview: false, showQuestionId: true, sound: false, bgm: true }
     const text = serializeDeviceSettings(off)
     expect(JSON.parse(text)).toEqual({
       v: 2,
       starPreview: false,
       showQuestionId: true,
       sound: false,
+      bgm: true,
     })
     expect(parseDeviceSettings(text)).toEqual(off)
   })
@@ -30,11 +36,13 @@ describe('deviceSettings', () => {
       starPreview: true,
       showQuestionId: true,
       sound: true,
+      bgm: true,
     })
     expect(parseDeviceSettings('{"starPreview":false,"showQuestionId":false}')).toEqual({
       starPreview: true,
       showQuestionId: false,
       sound: true,
+      bgm: true,
     })
   })
 
@@ -43,6 +51,22 @@ describe('deviceSettings', () => {
       starPreview: false,
       showQuestionId: true,
       sound: true,
+      bgm: true,
+    })
+  })
+
+  it('BGM の項目がない設定（M11 より前に書いたもの）は、効果音と同じ値で読む', () => {
+    const v2 = (rest: string) => `{"v":2,"starPreview":true,"showQuestionId":false,${rest}}`
+    expect(parseDeviceSettings(v2('"sound":false'))).toMatchObject({ sound: false, bgm: false })
+    expect(parseDeviceSettings(v2('"sound":true'))).toMatchObject({ sound: true, bgm: true })
+    // BGM だけ切る・効果音だけ切る、の両方を保つ
+    expect(parseDeviceSettings(v2('"sound":true,"bgm":false'))).toMatchObject({
+      sound: true,
+      bgm: false,
+    })
+    expect(parseDeviceSettings(v2('"sound":false,"bgm":true'))).toMatchObject({
+      sound: false,
+      bgm: true,
     })
   })
 

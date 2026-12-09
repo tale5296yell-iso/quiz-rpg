@@ -4,6 +4,8 @@
 import { type Dispatch, useState } from 'react'
 import { summarizeLog } from '../ui/playtest/log.ts'
 import { formatLogTime } from '../ui/playtest/storage.ts'
+import { TRACK_IDS, type TrackId } from '../ui/sound/bgm/tracks.ts'
+import { setBgmOverride } from '../ui/sound/player.ts'
 import type { AppAction, AppState } from '../ui/state/appState.ts'
 import { currentSave, readyCtx } from '../ui/state/appState.ts'
 import { addExp, setEnemyHp, setPlayerHp, skipToBoss } from './debugOps.ts'
@@ -17,6 +19,7 @@ export type DebugPanelProps = {
 
 export default function DebugPanel({ state, dispatch }: DebugPanelProps) {
   const [open, setOpen] = useState(false)
+  const [listening, setListening] = useState<TrackId | null>(null)
   const save = currentSave(state)
   const ctx = readyCtx(state)
   const area =
@@ -69,6 +72,34 @@ export default function DebugPanel({ state, dispatch }: DebugPanelProps) {
             >
               ボスの まえへ
             </button>
+          </div>
+          <div>
+            <div className="mb-1">BGM を きく（いま：{listening ?? 'ばめんの きょく'}）</div>
+            <div className="grid grid-cols-3 gap-1">
+              {TRACK_IDS.map((id) => (
+                <button
+                  key={id}
+                  type="button"
+                  className={button}
+                  onClick={() => {
+                    setListening(id)
+                    setBgmOverride(id)
+                  }}
+                >
+                  {id}
+                </button>
+              ))}
+              <button
+                type="button"
+                className={button}
+                onClick={() => {
+                  setListening(null)
+                  setBgmOverride(undefined)
+                }}
+              >
+                もどす
+              </button>
+            </div>
           </div>
           <details>
             <summary>直前のイベント（eventSeq {save?.eventSeq ?? '-'}）</summary>

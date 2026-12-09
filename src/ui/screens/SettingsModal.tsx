@@ -213,6 +213,24 @@ export function SettingsModal({
       </section>
       <section className="menu-sec">
         <h3 className="menu-sec-head">
+          <Ruby text={say(SETTINGS.bgm)} mode={mode} />
+        </h3>
+        <div className="menu-opts">
+          {[true, false].map((on) => (
+            <Option
+              key={String(on)}
+              selected={state.device.bgm === on}
+              onClick={guard(() =>
+                dispatch({ type: 'setDevice', device: { ...state.device, bgm: on } }),
+              )}
+            >
+              <Ruby text={say(on ? SETTINGS.soundOn : SETTINGS.soundOff)} mode={mode} />
+            </Option>
+          ))}
+        </div>
+      </section>
+      <section className="menu-sec">
+        <h3 className="menu-sec-head">
           <Ruby text={say(SETTINGS.sound)} mode={mode} />
         </h3>
         <div className="menu-opts">

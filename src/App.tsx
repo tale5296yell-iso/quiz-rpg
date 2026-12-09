@@ -45,6 +45,7 @@ import type { PlayProps, ScreenProps } from './ui/screens/shared.ts'
 import { TitleScreen } from './ui/screens/TitleScreen.tsx'
 import { VictoryScreen } from './ui/screens/VictoryScreen.tsx'
 import { ZukanScreen } from './ui/screens/ZukanScreen.tsx'
+import { useBgm } from './ui/sound/useBgm.ts'
 import { useSfx } from './ui/sound/useSfx.ts'
 import { appReducer, initialState } from './ui/state/appReducer.ts'
 import { currentSave, readyCtx } from './ui/state/appState.ts'
@@ -201,6 +202,7 @@ export function App() {
   const playback = usePlayback(state, dispatch, ctx)
   useSfx(state, playback.cue, playback.cueIndex)
   const screen = screenOf(state, playback.playing)
+  useBgm(state, screen, playback.cue)
   const scene = sceneKey(state, screen, playback.playing)
   const guard = useInputGuard(scene, playback.playing, inputGuardMs(state, screen))
   // 画面の切り替えの演出（ボタンの行動は、今の画面を覆ってから送る）

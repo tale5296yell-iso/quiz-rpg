@@ -6,6 +6,7 @@ import { EMPTY_ART_CATALOG } from '../../data/schema.ts'
 import { playerStatus } from '../../game/save.ts'
 import { say } from '../../text/entry.ts'
 import { COMMON, SELECT, STORAGE } from '../../text/screens.ts'
+import { BgmToggle } from '../components/BgmToggle.tsx'
 import { CmdButton } from '../components/CmdButton.tsx'
 import { Emblem } from '../components/Icon.tsx'
 import { ImportButton } from '../components/ImportButton.tsx'
@@ -22,6 +23,7 @@ export function PlayerSelectScreen({ state, dispatch, guard, mode }: ScreenProps
     <MenuScreen
       catalog={ctx?.content.art ?? EMPTY_ART_CATALOG}
       kind="title"
+      corner={<BgmToggle state={state} dispatch={dispatch} guard={guard} mode={mode} />}
       heading={say(SELECT.heading)}
       mode={mode}
       footer={

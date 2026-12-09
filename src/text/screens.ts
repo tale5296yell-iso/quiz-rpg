@@ -179,6 +179,8 @@ export const SETTINGS = {
   difficulty: t('label', '{難|むずか}しさ'),
   difficultyNote: t('label', '{次|つぎ}の {戦|たたか}いから {変|か}わるよ'),
   display: t('label', '{文字|もじ}の {表示|ひょうじ}'),
+  /** BGM の ON/OFF（端末の設定。M11 の D7。選択・作成の画面の右上にも出す） */
+  bgm: t('label', '{音楽|おんがく}'),
   /** 効果音の ON/OFF（端末の設定。M9 の D7） */
   sound: t('label', '{効果音|こうかおん}'),
   soundOn: t('half', 'あり'),

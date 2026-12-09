@@ -5,28 +5,33 @@
 import { useEffect, useRef } from 'react'
 import type { Cue } from '../effects/timeline.ts'
 import { type AppState, currentSave, playKey } from '../state/appState.ts'
-import { isAudioRunning, playSfx, setSoundEnabled, unlockAudio } from './player.ts'
+import { duckBgm, isAudioRunning, playSfx, setSoundEnabled, unlockAudio } from './player.ts'
 import { cueSfx, transitionReady, transitionSfx } from './sfx.ts'
 
 const UNLOCK_EVENTS = ['pointerup', 'click', 'keydown'] as const
+/** 結果の音の間、BGM を下げておく時間（ミリ秒。レベルアップの音の終わりまで。M11 の D5） */
+const DUCK_MS = 1500
 
 export function useSfx(state: AppState, cue: Cue | null, cueIndex: number): void {
   const on = state.device.sound
+  const anyOn = on || state.device.bgm
 
-  // オン・オフと、ユーザーの操作での鳴らし始め（running になるまで毎回試す）
   useEffect(() => {
     setSoundEnabled(on)
-    if (!on) return
+  }, [on])
+
+  // ユーザーの操作での鳴らし始めと再開。効果音か BGM がオンの間は待ち受けを外さない
+  // （iOS で裏から戻ったときや電話の着信の後に止まったままになったら、次のタップで再開するため。M11 の D6）
+  useEffect(() => {
+    if (!anyOn) return
     const unlock = () => {
-      unlockAudio()
-      if (isAudioRunning()) remove()
-    }
-    const remove = () => {
-      for (const type of UNLOCK_EVENTS) window.removeEventListener(type, unlock, true)
+      if (!isAudioRunning()) unlockAudio()
     }
     for (const type of UNLOCK_EVENTS) window.addEventListener(type, unlock, true)
-    return remove
-  }, [on])
+    return () => {
+      for (const type of UNLOCK_EVENTS) window.removeEventListener(type, unlock, true)
+    }
+  }, [anyOn])
 
   // cue の音（同じ cue で2回鳴らさない）
   const save = currentSave(state)
@@ -50,8 +55,11 @@ export function useSfx(state: AppState, cue: Cue | null, cueIndex: number): void
     if (!transitionReady(transition.key, played, playKey(save))) return
     if (lastTransition.current === transition.key) return
     lastTransition.current = transition.key
-    for (const play of transitionSfx(transition.from, save)) playSfx(play.id, play.delayMs)
-  }, [transition, save, played])
+    const plays = transitionSfx(transition.from, save)
+    // 結果の音の間は BGM を下げる（ファンファーレが曲に埋もれないように。M11 の D5）
+    if (plays.length > 0 && on) duckBgm(DUCK_MS)
+    for (const play of plays) playSfx(play.id, play.delayMs)
+  }, [transition, save, played, on])
 }
 
 /** 決定の音（入力を受け付けたとき。useInputGuard から呼ぶ） */

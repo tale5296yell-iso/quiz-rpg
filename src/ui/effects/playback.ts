@@ -8,10 +8,11 @@ import { type Cue, type CueKind, FIELD_CUES, isFieldCue } from './timeline.ts'
 
 /** cue ごとの長さ（ミリ秒。M9 の D5・D6 で演出に合わせて見直した） */
 export const CUE_MS: Readonly<Record<CueKind, number>> = {
-  // 道中（M10 の D3）：入口の歩き（看板と名札）は長く、2回目からは短く
-  walkIn: 1800,
-  walk: 1000,
-  walkBoss: 1000,
+  // 道中（M10 の D3）。M11 でユーザーの指示により、歩きを 3 秒に延ばした（道中の曲から戦闘の曲へ切り替えても
+  // 違和感がないように。タップで飛ばせる）。ボスの手前の walkBoss も道中の曲を流すので同じ長さ（ユーザーの指摘）
+  walkIn: 3000,
+  walk: 3000,
+  walkBoss: 3000,
   // しげみが ゆれて「！」→ 白い光 → 丸く閉じる
   encounter: 1100,
   // ぬしの すみかに ふみこむ（ボスの登場の前の「ため」）

@@ -12,6 +12,28 @@ export default defineConfig({
   use: {
     baseURL: 'http://localhost:5173',
     trace: 'off',
+    // BGM は切っておく（曲の書き出しが CPU を使い、時間を測るテストが揺れないように。M11 の 3.1）。
+    // 端末の設定のキーと形は src/ui/device/ の deviceStorage.ts・deviceSettings.ts と同じ
+    storageState: {
+      cookies: [],
+      origins: [
+        {
+          origin: 'http://localhost:5173',
+          localStorage: [
+            {
+              name: 'shitteru-quest:device:v1',
+              value: JSON.stringify({
+                v: 2,
+                starPreview: true,
+                showQuestionId: false,
+                sound: true,
+                bgm: false,
+              }),
+            },
+          ],
+        },
+      ],
+    },
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: {

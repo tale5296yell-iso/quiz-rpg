@@ -100,8 +100,10 @@
 }
 
 /* ---------- 歩く・出会う・すみかに ふみこむ（D2・D3） ---------- */
-.fw-walk-in {
-  animation: fw-walk 1.8s ease-in-out forwards;
+.fw-walk-in,
+.fw-walk-long {
+  /* M11：3 秒（playback.ts の CUE_MS.walkIn・walk と同じ）。一歩ずつ上下しながら奥へ寄る */
+  animation: fw-walk-long 3s ease-in-out forwards;
 }
 .fw-walk {
   animation: fw-walk 1s ease-in-out forwards;
@@ -228,6 +230,35 @@
   animation: fw-redflash 1.6s ease-out forwards;
 }
 
+@keyframes fw-walk-long {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  12.5% {
+    transform: translateY(-0.6%) scale(1.02);
+  }
+  25% {
+    transform: translateY(0) scale(1.04);
+  }
+  37.5% {
+    transform: translateY(-0.6%) scale(1.06);
+  }
+  50% {
+    transform: translateY(0) scale(1.08);
+  }
+  62.5% {
+    transform: translateY(-0.6%) scale(1.1);
+  }
+  75% {
+    transform: translateY(0) scale(1.12);
+  }
+  87.5% {
+    transform: translateY(-0.6%) scale(1.14);
+  }
+  100% {
+    transform: translateY(0) scale(1.16);
+  }
+}
 @keyframes fw-walk {
   0% {
     transform: translateY(0) scale(1);
@@ -356,6 +387,7 @@
 /* 動きを減らす設定：寄る・ゆれる・弾む・光をなくし、目と「！」と文は同じ長さで出す（読ませる演出） */
 @media (prefers-reduced-motion: reduce) {
   .fw-walk-in,
+  .fw-walk-long,
   .fw-walk,
   .fw-approach,
   .fw-plunge,

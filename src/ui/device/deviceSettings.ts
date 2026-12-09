@@ -10,6 +10,11 @@ export type DeviceSettings = {
   readonly showQuestionId: boolean
   /** 効果音（M9 の D7。既定オン。項目のない設定は既定値で読むので、版は上げない） */
   readonly sound: boolean
+  /**
+   * BGM（M11 の D7。既定オン）。項目のない設定（M11 より前の端末）は sound と同じ値で読む
+   * （効果音を切っていた端末で、公開の後に急に曲が鳴り出さないように）。版は上げない
+   */
+  readonly bgm: boolean
 }
 
 /** 今の保存の形の版 */
@@ -19,6 +24,7 @@ export const DEFAULT_DEVICE: DeviceSettings = {
   starPreview: true,
   showQuestionId: false,
   sound: true,
+  bgm: true,
 }
 
 /** 保存する文字列（版つき） */
@@ -37,6 +43,8 @@ export function parseDeviceSettings(raw: string | null): DeviceSettings {
     const starPreview = 'starPreview' in value ? value.starPreview : undefined
     const showQuestionId = 'showQuestionId' in value ? value.showQuestionId : undefined
     const sound = 'sound' in value ? value.sound : undefined
+    const bgm = 'bgm' in value ? value.bgm : undefined
+    const soundOn = typeof sound === 'boolean' ? sound : DEFAULT_DEVICE.sound
     return {
       // 版のない設定（v0.1）の★の先出しは読まず、今の既定値にする
       starPreview:
@@ -45,7 +53,8 @@ export function parseDeviceSettings(raw: string | null): DeviceSettings {
           : DEFAULT_DEVICE.starPreview,
       showQuestionId:
         typeof showQuestionId === 'boolean' ? showQuestionId : DEFAULT_DEVICE.showQuestionId,
-      sound: typeof sound === 'boolean' ? sound : DEFAULT_DEVICE.sound,
+      sound: soundOn,
+      bgm: typeof bgm === 'boolean' ? bgm : soundOn,
     }
   } catch {
     return DEFAULT_DEVICE

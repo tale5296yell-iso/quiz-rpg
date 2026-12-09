@@ -1,0 +1,496 @@
+// BGM の曲（M11 の D2・D4）。純粋なデータ。
+// 曲は Claude がこのリポジトリで新しく書いた（既存の作品の旋律・進行・伴奏の型を写していない）。
+// 雰囲気は王道のファンタジー RPG（ユーザーの指示）：旅立ちのファンファーレのタイトル、行進の地図、はずむ森（道中）、
+// 速い刻みの戦闘、激しいボス、達成感のクリア。すべて 4/4 拍子。
+
+import type { InstrumentId } from './instruments.ts'
+import { chordPart, joinParts, stretch, thirdBelow, transpose } from './score.ts'
+
+export const TRACK_IDS = ['title', 'map', 'forest', 'battle', 'boss', 'clear'] as const
+export type TrackId = (typeof TRACK_IDS)[number]
+
+export type PartDef = {
+  readonly inst: InstrumentId
+  /** 音量（0〜1。曲の中での釣り合い） */
+  readonly gain: number
+  readonly notes: string
+}
+
+export type TrackDef = {
+  /** 1分あたりの拍（4分音符）の数 */
+  readonly bpm: number
+  /** 1小節の刻みの数（8 なら 8分音符） */
+  readonly stepsPerBar: number
+  /** 小節の数（前奏を含む） */
+  readonly bars: number
+  /** 前奏の小節の数（最初の1回だけ鳴り、2周目からはその後をくり返す。なければ 0） */
+  readonly introBars?: number
+  readonly parts: readonly PartDef[]
+}
+
+/** 1小節の拍の数（4/4） */
+export const BEATS_PER_BAR = 4
+
+function barSeconds(track: TrackDef): number {
+  return (BEATS_PER_BAR * 60) / track.bpm
+}
+
+/** 前奏の長さ（秒。ループの頭の位置） */
+export function introSeconds(track: TrackDef): number {
+  return (track.introBars ?? 0) * barSeconds(track)
+}
+
+/** くり返す部分の長さ（秒） */
+export function loopSeconds(track: TrackDef): number {
+  return (track.bars - (track.introBars ?? 0)) * barSeconds(track)
+}
+
+/** 前奏とくり返す部分を合わせた長さ（秒） */
+export function totalSeconds(track: TrackDef): number {
+  return track.bars * barSeconds(track)
+}
+
+/** 1刻みの長さ（秒） */
+export function stepSeconds(track: TrackDef): number {
+  return (BEATS_PER_BAR * 60) / track.bpm / track.stepsPerBar
+}
+
+/** n 小節の休み */
+function rest(bars: number, stepsPerBar: number): string {
+  return Array.from({ length: bars }, () => Array(stepsPerBar).fill('.').join(' ')).join(' | ')
+}
+
+const S = 8
+
+// ---- タイトル：はじまりの大地（ニ長調・116bpm）。壮大さを軸に（M11 でユーザーの指示で書き直した 4回目）：
+// 旋律は長くのばす大きな音と大きな跳躍。ホルンと金管に、弦を1オクターブ下で重ねる。16分音符のハープが上下に流れ続ける。
+// 長調の外の和音（B♭ → C）を経て主和音（D）に戻るところが見せ場（最高音、シンバル、金管の和音、ティンパニの連打）。
+// 前奏の2小節（付点の呼びかけとティンパニの連打）は最初の1回だけ。参考の作品の旋律は写していない ----
+const T = 16
+const TITLE_PROG = 'D | A | D | Bm | G | A | D | F#m | G | A | Bb | C | D | Bm | Em | G | A | A'
+const TITLE_LEAD = joinParts(
+  // 前奏：堂々とした付点の呼びかけ → 属和音へ
+  'A4 - - A4 D5 - - - F#5 - - F#5 A5 - - -',
+  'E6 - - - C#6 - - - A5 - - - - - - -',
+  // 主題（8分音符で書いて16分の格子に広げる）
+  stretch(
+    joinParts(
+      'D5 - - - A5 - F#5 A5',
+      'D6 - - - - - C#6 B5',
+      'B5 - - A5 G5 - D5 -',
+      'E5 - - - - - . .',
+      'F#5 - - - A5 - D6 -',
+      'C#6 - - - - - B5 A5',
+      'B5 - - - D6 - - B5',
+      'A5 - - - - - . .',
+      'D6 - - - F6 - - D6',
+      'E6 - - - - - C6 -',
+      'F#6 - - - - - - -',
+      'D6 - - - B5 - - -',
+      'G5 - - - B5 - E6 -',
+      'D6 - - - - - B5 -',
+      'C#6 - - - E6 - - -',
+      'A5 - - - - - . .',
+    ),
+    2,
+  ),
+)
+const TITLE: TrackDef = {
+  bpm: 116,
+  stepsPerBar: T,
+  bars: 18,
+  introBars: 2,
+  parts: [
+    { inst: 'horn', gain: 0.4, notes: TITLE_LEAD },
+    { inst: 'brass', gain: 0.26, notes: TITLE_LEAD },
+    // 弦が1オクターブ下で旋律を支える
+    { inst: 'strings', gain: 0.22, notes: transpose(TITLE_LEAD, -12) },
+    {
+      inst: 'strings',
+      gain: 0.14,
+      notes: chordPart(TITLE_PROG, T, 'chord - - - - - - - - - - - - - - -', 3),
+    },
+    // 16分音符のハープが上下に流れる
+    {
+      inst: 'harp',
+      gain: 0.17,
+      notes: chordPart(TITLE_PROG, T, '1 3 5 8 10 12 10 8 5 8 10 12 10 8 5 3', 3),
+    },
+    {
+      inst: 'bass',
+      gain: 0.38,
+      notes: chordPart(TITLE_PROG, T, '1 - - - - - - - 1 - - - 5 - - -', 2),
+    },
+    // 見せ場の金管の和音（B♭ → C → D）
+    {
+      inst: 'brass',
+      gain: 0.18,
+      notes: joinParts(
+        rest(10, T),
+        chordPart('Bb | C | D', T, 'chord - - - - - - - chord - - - - - - -', 3),
+        rest(5, T),
+      ),
+    },
+    {
+      inst: 'timpani',
+      gain: 0.45,
+      notes: joinParts(
+        'D2 - - D2 D2 - - - D2 - - D2 D2 - - -',
+        'A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 - -',
+        'D2 - - - - - - - . . . . . . . .',
+        rest(2, T),
+        '. . . . . . . . A1 A1 A1 A1 A1 A1 A1 A1',
+        'D2 - - - - - - - . . . . . . . .',
+        rest(2, T),
+        '. . . . . . . . A1 A1 A1 A1 A1 A1 A1 A1',
+        'Bb1 - - - - - - - . . . . . . . .',
+        'C2 - - - - - - - C2 C2 C2 C2 C2 C2 C2 C2',
+        'D2 - - - - - - - . . . . . . . .',
+        rest(4, T),
+        'A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 A1 - -',
+      ),
+    },
+    {
+      inst: 'drums',
+      gain: 0.28,
+      notes: joinParts(
+        'c . . . . . . . . . . . . . . .',
+        '. . . . . . . . s s s s s s s s',
+        'c . . . . . . . k . . . . . . .',
+        repeatBar('k . . . . . . . k . . . . . s .', 2),
+        'k . . . . . . . s s s s s s s s',
+        'c . . . . . . . k . . . . . . .',
+        repeatBar('k . . . . . . . k . . . . . s .', 2),
+        'k . . . . . . . s s s s s s s s',
+        'c . . . . . . . k . . . . . . .',
+        'k . . . . . . . s s s s s s s s',
+        'c . . . . . . . k . . . . . . .',
+        repeatBar('k . . . . . . . k . . . . . s .', 4),
+        'k . . . . . . . s s s s s s s s',
+      ),
+    },
+    {
+      inst: 'celesta',
+      gain: 0.12,
+      notes: joinParts(
+        rest(5, T),
+        '. . . . . . . . A5 . C#6 . E6 . A6 .',
+        rest(3, T),
+        '. . . . . . . . A5 . C#6 . E6 . A6 .',
+        rest(8, T),
+      ),
+    },
+  ],
+}
+
+// ---- 地図：旅の途中（ト長調。軽い行進） ----
+const MAP_PROG = 'G | Em | C | D | G | Em | Am D | G | C | D | Bm | Em | C | D | Am | D7'
+const MAP: TrackDef = {
+  bpm: 108,
+  stepsPerBar: S,
+  bars: 16,
+  parts: [
+    {
+      inst: 'oboe',
+      gain: 0.45,
+      notes: joinParts(
+        'D5 - G5 - B5 - A5 G5',
+        'E5 - - - G5 - - -',
+        'E5 - G5 - C6 - B5 A5',
+        'A5 - - - F#5 - - -',
+        'D5 - G5 - B5 - D6 -',
+        'E6 - D6 - B5 - G5 -',
+        'A5 - C6 - F#5 - A5 -',
+        'G5 - - - - - . .',
+        rest(8, S),
+      ),
+    },
+    {
+      inst: 'flute',
+      gain: 0.48,
+      notes: joinParts(
+        rest(8, S),
+        'E5 - - G5 C6 - - -',
+        'D6 - - C6 A5 - - -',
+        'B5 - - A5 F#5 - D5 -',
+        'G5 - - F#5 E5 - - -',
+        'C6 - B5 - A5 - G5 -',
+        'F#5 - G5 - A5 - D5 -',
+        'C6 - - - A5 - E5 -',
+        'A5 - - - F#5 - E5 -',
+      ),
+    },
+    { inst: 'pizz', gain: 0.32, notes: chordPart(MAP_PROG, S, '1 . 5 . 8 . 5 .', 3) },
+    { inst: 'bass', gain: 0.36, notes: chordPart(MAP_PROG, S, '1 - - - 5 - - -', 2) },
+    { inst: 'strings', gain: 0.12, notes: chordPart(MAP_PROG, S, 'chord - - - chord - - -', 3) },
+    { inst: 'drums', gain: 0.28, notes: repeatBar('k . h . s . h .', 16) },
+  ],
+}
+
+// ---- 森：森の冒険（イ短調。はずむが、急かさない中くらいのテンポ。問題を考える間ずっと流れる） ----
+const FOREST_PROG = 'Am | F | G | C | Am | F | G | E | F | G | Em | Am | Dm | G | C | E'
+const FOREST: TrackDef = {
+  bpm: 104,
+  stepsPerBar: S,
+  bars: 16,
+  parts: [
+    {
+      inst: 'flute',
+      gain: 0.48,
+      notes: joinParts(
+        'A4 - C5 E5 - - D5 C5',
+        'D5 - C5 A4 - - . .',
+        'B4 - D5 G5 - - F5 E5',
+        'E5 - - D5 C5 - - -',
+        'A4 - C5 E5 - - A5 G5',
+        'F5 - E5 C5 - - A4 C5',
+        'D5 - - - G5 - F5 D5',
+        'E5 - - - G#4 - B4 -',
+        'C5 - - A4 F5 - - -',
+        'D5 - - B4 G5 - - -',
+        'E5 - G5 - B5 - A5 G5',
+        'A5 - - - E5 - - -',
+        'F5 - E5 - D5 - A4 -',
+        'B4 - C5 - D5 - G5 -',
+        'E5 - - - C5 - E5 G5',
+        'B4 - - - G#4 - - -',
+      ),
+    },
+    { inst: 'harp', gain: 0.18, notes: chordPart(FOREST_PROG, S, '1 5 8 5 10 5 8 5', 3) },
+    { inst: 'bass', gain: 0.38, notes: chordPart(FOREST_PROG, S, '1 . . 1 . . 5 .', 2) },
+    { inst: 'strings', gain: 0.11, notes: chordPart(FOREST_PROG, S, 'chord - - - - - - -', 3) },
+    { inst: 'drums', gain: 0.26, notes: repeatBar('k . h k s . h .', 16) },
+  ],
+}
+
+// ---- 戦闘：ザコとの戦い（ホ短調。速い刻みと金管の旋律。全エリアで共通。M11 でユーザーの指示で道中の曲と分けた） ----
+const BATTLE_PROG = 'Em | C | D | Em | Em | C | Am | B | C | D | Bm | Em | Am | C | D | B'
+const BATTLE: TrackDef = {
+  bpm: 150,
+  stepsPerBar: S,
+  bars: 16,
+  parts: [
+    {
+      inst: 'brass',
+      gain: 0.36,
+      notes: joinParts(
+        'E5 - - B4 E5 - G5 -',
+        'G5 - E5 - C5 - E5 -',
+        'F#5 - - D5 A5 - - -',
+        'G5 - F#5 - E5 - - -',
+        'B5 - - G5 E5 - B4 -',
+        'C5 - E5 - G5 - C6 -',
+        'B5 - A5 - E5 - C5 -',
+        'D#5 - - - F#5 - - -',
+        'E5 - - - G5 - - E5',
+        'F#5 - - - A5 - - F#5',
+        'D5 - F#5 - B5 - A5 -',
+        'G5 - - - E5 - - -',
+        'A4 - C5 - E5 - A5 -',
+        'G5 - E5 - C5 - G4 -',
+        'F#4 - A4 - D5 - F#5 -',
+        'B5 - - - D#5 - F#5 -',
+      ),
+    },
+    { inst: 'cello', gain: 0.32, notes: chordPart(BATTLE_PROG, S, '1 1 8 1 1 1 8 1', 2) },
+    { inst: 'strings', gain: 0.12, notes: chordPart(BATTLE_PROG, S, 'chord - - - chord - - -', 3) },
+    {
+      inst: 'timpani',
+      gain: 0.45,
+      notes: chordPart(BATTLE_PROG, S, '1 . . . . . . .', 2),
+    },
+    { inst: 'drums', gain: 0.32, notes: repeatBar('k h s h k k s h', 16) },
+  ],
+}
+
+// ---- ボス：ぬしとの戦い（ニ短調。16分音符の低い弦の刻み、裏で打つ金管、太鼓の連打で激しく。M11 でユーザーの指示で激しくした） ----
+const B16 = 16
+const BOSS_PROG = 'Dm | Dm | Bb | C | Dm | Dm | Eb | A | Gm | Gm | Bb | A | Dm | Bb | Eb | A'
+const BOSS: TrackDef = {
+  bpm: 168,
+  stepsPerBar: B16,
+  bars: 16,
+  parts: [
+    {
+      inst: 'horn',
+      gain: 0.5,
+      notes: stretch(
+        joinParts(
+          'D5 - - D5 F5 - A5 -',
+          'C#6 - D6 - A5 - - -',
+          'Bb5 - A5 - G5 - F5 -',
+          'E5 - - - G5 - - -',
+          'D5 - - D5 F5 - A5 -',
+          'D6 - C6 - A5 - F5 -',
+          'G5 - - - Bb5 - - -',
+          'A5 - - - C#6 - E6 -',
+          'D6 - - Bb5 G5 - - -',
+          'A5 - Bb5 - C6 - D6 -',
+          'F6 - - D6 Bb5 - - -',
+          'E6 - - C#6 A5 - - -',
+          'F6 - E6 - D6 - A5 -',
+          'Bb5 - A5 - G5 - F5 -',
+          'G5 - Bb5 - Eb6 - - -',
+          'C#6 - - - E6 - - -',
+        ),
+        2,
+      ),
+    },
+    {
+      inst: 'cello',
+      gain: 0.3,
+      notes: chordPart(BOSS_PROG, B16, '1 1 8 1 1 1 8 1 1 1 8 1 5 1 8 1', 2),
+    },
+    {
+      inst: 'brass',
+      gain: 0.12,
+      notes: chordPart(BOSS_PROG, B16, 'chord . . chord . . chord . . . chord . chord . . .', 4),
+    },
+    {
+      inst: 'strings',
+      gain: 0.1,
+      notes: chordPart(BOSS_PROG, B16, 'chord - - - - - - - chord - - - - - - -', 3),
+    },
+    {
+      inst: 'timpani',
+      gain: 0.42,
+      notes: chordPart(BOSS_PROG, B16, '1 . . . . . . . 1 . . . 1 . 1 .', 2),
+    },
+    { inst: 'drums', gain: 0.34, notes: repeatBar('k h k h s h k h k h k h s h s s', 16) },
+  ],
+}
+
+// ---- クリア：勝利のファンファーレ（ハ長調・144bpm・3連符の格子）。
+// 前奏の4小節は最初の1回だけ：駆け上がる金管 → 高い音へ → 主和音を長くのばす「到達の瞬間」（シンバル＋ティンパニの連打）。
+// 主題は はずむ行進で、金管とホルンの3度の重ね、句の頭ごとにシンバル、高い音で終止。
+// M11 でユーザーの指示で「クリアした感」が出るように書き直した。有名な勝利の曲の旋律やリズムの型は写さず、新しく書いた ----
+const V = 12
+const CLEAR_PROG = 'C | F G | G | C | C | F | G | C | Am | Dm | G | C | F | G | Em Am | Dm G'
+const CLEAR_LEAD = joinParts(
+  // 前奏
+  'G4 C5 E5 G5 - - E5 G5 - C6 - -',
+  'A5 - - C6 - - B5 - - D6 - -',
+  'B5 - - D6 - - G6 - - F6 - -',
+  'E6 - - - - - - - - - - -',
+  // 主題
+  'E5 - G5 C6 - - G5 - C6 E6 - -',
+  'F6 - - E6 - D6 C6 - - A5 - -',
+  'B5 - - G5 - B5 D6 - - G6 - -',
+  'E6 - - - - - C6 - - . . .',
+  'C6 - B5 A5 - - E5 - A5 C6 - -',
+  'F6 - - E6 - - D6 - - A5 - -',
+  'B5 - C6 D6 - - G5 - B5 D6 - -',
+  'C6 - - - - - E6 - - G6 - -',
+  'A6 - - G6 - F6 E6 - - C6 - -',
+  'D6 - - B5 - D6 G6 - - F6 - -',
+  'E6 - - B5 - - C6 - - E6 - -',
+  'D6 - - F6 - - G6 - - B5 - -',
+)
+const CLEAR: TrackDef = {
+  bpm: 144,
+  stepsPerBar: V,
+  bars: 16,
+  introBars: 4,
+  parts: [
+    { inst: 'brass', gain: 0.38, notes: CLEAR_LEAD },
+    // 3度下の重ね（祝う感じ）
+    { inst: 'horn', gain: 0.3, notes: thirdBelow(CLEAR_LEAD) },
+    // 裏で打つ和音（2拍目と4拍目、跳ねて）。前奏の終わりは のばす
+    {
+      inst: 'brass',
+      gain: 0.14,
+      notes: joinParts(
+        chordPart('C | F G | G', V, '. . . chord - . . . . chord . chord', 4),
+        'C4+E4+G4+C5 - - - - - - - - - - -',
+        chordPart(
+          'C | F | G | C | Am | Dm | G | C | F | G | Em Am | Dm G',
+          V,
+          '. . . chord - . . . . chord . chord',
+          4,
+        ),
+      ),
+    },
+    { inst: 'pizz', gain: 0.32, notes: chordPart(CLEAR_PROG, V, '1 . . 8 . -5 5 . . 8 . 5', 2) },
+    { inst: 'bass', gain: 0.3, notes: chordPart(CLEAR_PROG, V, '1 - . . . . 5 - . . . .', 2) },
+    {
+      inst: 'strings',
+      gain: 0.14,
+      notes: chordPart(CLEAR_PROG, V, 'chord - - - - - chord - - - - -', 3),
+    },
+    {
+      inst: 'timpani',
+      gain: 0.45,
+      notes: joinParts(
+        'C2 . . . . . C2 . C2 C2 - -',
+        'F1 - - - - - G1 . G1 G1 - -',
+        'G1 . . G1 . . G1 G1 G1 G1 G1 G1',
+        'C2 C2 C2 C2 C2 C2 C2 C2 C2 C2 - -',
+        rest(3, V),
+        'C2 . . . . . . . . . . .',
+        rest(3, V),
+        'C2 . . . . . . . . . . .',
+        rest(3, V),
+        '. . . . . . G1 . G1 G1 G1 G1',
+      ),
+    },
+    {
+      inst: 'drums',
+      gain: 0.3,
+      notes: joinParts(
+        'c . . s . s k . . s s s',
+        'k . . s . s k . . s . s',
+        'k . . s . s s s s s s s',
+        'c . . . . . . . . s s s',
+        'c . h s . h k . h s . h',
+        repeatBar('k . h s . h k . h s . h', 2),
+        'c . h s . h k . s s s s',
+        'c . h s . h k . h s . h',
+        repeatBar('k . h s . h k . h s . h', 2),
+        'c . h s . h k . s s s s',
+        'c . h s . h k . h s . h',
+        repeatBar('k . h s . h k . h s . h', 2),
+        'k . h s . h k . s s s s',
+      ),
+    },
+    {
+      inst: 'celesta',
+      gain: 0.13,
+      notes: joinParts(
+        rest(3, V),
+        '. . . G6 . . C7 . . . . .',
+        rest(3, V),
+        '. . . . . . G6 . . C7 . .',
+        rest(3, V),
+        '. . . . . . G6 . . C7 . .',
+        rest(4, V),
+      ),
+    },
+  ],
+}
+
+/** 同じ1小節を n 回くり返す */
+function repeatBar(bar: string, bars: number): string {
+  return Array.from({ length: bars }, () => bar).join(' | ')
+}
+
+export const TRACKS: Readonly<Record<TrackId, TrackDef>> = {
+  title: TITLE,
+  map: MAP,
+  forest: FOREST,
+  battle: BATTLE,
+  boss: BOSS,
+  clear: CLEAR,
+}
+
+/** エリアの曲（エリアの ID から引く。森以外のエリアは、そのエリアを作るときに足す） */
+export const AREA_TRACKS: Readonly<Record<string, TrackId>> = { forest: 'forest' }
+
+/** 次に要りそうな曲（先に書き出しておく。D1）。エリアに入ると 3 秒で戦闘の曲に変わるので、地図で両方を作っておく */
+export const NEXT_TRACKS: Readonly<Record<TrackId, readonly TrackId[]>> = {
+  title: ['map'],
+  map: ['forest', 'battle'],
+  forest: ['battle', 'boss'],
+  battle: ['boss'],
+  boss: ['clear'],
+  clear: [],
+}

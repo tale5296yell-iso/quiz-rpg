@@ -21,8 +21,8 @@ type Props = {
 /** cue ごとの、道の絵の動き */
 const MOTION: Readonly<Record<string, string>> = {
   walkIn: 'fw-walk-in',
-  walk: 'fw-walk',
-  walkBoss: 'fw-walk',
+  walk: 'fw-walk-long',
+  walkBoss: 'fw-walk-long',
   encounter: 'fw-approach',
   lair: 'fw-plunge',
 }

@@ -1,0 +1,106 @@
+// どの曲を鳴らすか（M11 の D3・C1）
+
+import { describe, expect, it } from 'vitest'
+import { fixtureContext } from '../../../../tests/fixtures/content.ts'
+import { battleOf, enter, fresh, runOf } from '../../../../tests/fixtures/play.ts'
+import type { Save } from '../../../data/saveSchema.ts'
+import type { Cue, CueKind } from '../../effects/timeline.ts'
+import { BOSS_BGM_DELAY_MS, bgmOf, CLEAR_BGM_DELAY_MS } from './select.ts'
+
+const ctx = fixtureContext('full')
+
+const cue = (kind: CueKind): Cue => ({
+  kind,
+  text: '',
+  effect: 'none',
+  amount: null,
+  enemyHp: 1,
+  hp: 1,
+  mp: 0,
+  weaknessKnown: false,
+  combo: 0,
+  gauge: 0,
+  prepared: null,
+  level: 1,
+  maxHp: 1,
+  maxMp: 0,
+  attackKind: null,
+  praise: null,
+  typed: false,
+})
+
+/** 森のザコ戦 */
+const zako = enter(fresh(), ctx)
+
+/** 森のボス戦 */
+const boss: Save = (() => {
+  const run = runOf(zako)
+  return { ...zako, run: { ...run, battle: { ...battleOf(zako), isBoss: true } } }
+})()
+
+const fieldOnly: Save = { ...zako, run: { ...runOf(zako), battle: null } }
+
+describe('bgmOf', () => {
+  it('タイトル・選択・作成は title', () => {
+    for (const screen of ['title', 'select', 'create'] as const) {
+      expect(bgmOf(screen, null, null)).toEqual({ id: 'title', delayMs: 0 })
+    }
+  })
+
+  it('地図・ステータス・図鑑は map', () => {
+    for (const screen of ['map', 'afterClear', 'status', 'zukan'] as const) {
+      expect(bgmOf(screen, zako, null)).toEqual({ id: 'map', delayMs: 0 })
+    }
+  })
+
+  it('道中（歩く間・道中の再開の画面）はエリアの曲', () => {
+    expect(bgmOf('interlude', fieldOnly, null)).toEqual({ id: 'forest', delayMs: 0 })
+    expect(bgmOf('battle', zako, cue('walkIn'))).toEqual({ id: 'forest', delayMs: 0 })
+    expect(bgmOf('battle', zako, cue('walk'))).toEqual({ id: 'forest', delayMs: 0 })
+  })
+
+  it('出会いの「！」から、ザコ戦は戦闘の曲', () => {
+    expect(bgmOf('battle', zako, cue('encounter'))).toEqual({ id: 'battle', delayMs: 0 })
+    expect(bgmOf('battle', zako, cue('appear'))).toEqual({ id: 'battle', delayMs: 0 })
+    expect(bgmOf('battle', zako, null)).toEqual({ id: 'battle', delayMs: 0 })
+  })
+
+  it('ザコを倒しても、勝利のまとめ・呪文を覚えた画面でも、戦闘の曲のまま', () => {
+    expect(bgmOf('battle', zako, cue('defeated'))).toEqual({ id: 'battle', delayMs: 0 })
+    expect(bgmOf('victory', zako, null)).toEqual({ id: 'battle', delayMs: 0 })
+  })
+
+  it('ボスの手前の歩きは道中の曲、すみかに ふみこむ瞬間は無音、登場から boss（うなりの後に入る）', () => {
+    expect(bgmOf('battle', boss, cue('walkBoss'))).toEqual({ id: 'forest', delayMs: 0 })
+    expect(bgmOf('battle', boss, cue('lair'))).toBeNull()
+    expect(bgmOf('battle', boss, cue('bossAppear'))).toEqual({
+      id: 'boss',
+      delayMs: BOSS_BGM_DELAY_MS,
+    })
+    expect(bgmOf('battle', boss, null)).toEqual({ id: 'boss', delayMs: 0 })
+  })
+
+  it('とどめ・負けの直前の cue では曲が消えない（結果が先に分からない）', () => {
+    for (const kind of ['correct', 'wrong', 'attack', 'weaknessHit', 'enemyAttack'] as const) {
+      expect(bgmOf('battle', boss, cue(kind))?.id).toBe('boss')
+      expect(bgmOf('battle', zako, cue(kind))?.id).toBe('battle')
+    }
+  })
+
+  it('ボスを倒した cue・負けた cue で無音、敗北の画面も無音', () => {
+    expect(bgmOf('battle', boss, cue('defeated'))).toBeNull()
+    expect(bgmOf('battle', boss, cue('playerDefeated'))).toBeNull()
+    expect(bgmOf('battle', zako, cue('playerDefeated'))).toBeNull()
+    expect(bgmOf('defeat', boss, null)).toBeNull()
+  })
+
+  it('クリアの画面は clear（ファンファーレの後に入る）', () => {
+    expect(bgmOf('victory', boss, null)).toEqual({ id: 'clear', delayMs: CLEAR_BGM_DELAY_MS })
+  })
+
+  it('曲のないエリアの道中は無音（戦闘の曲は全エリアで共通）', () => {
+    const lake: Save = { ...zako, run: { ...runOf(zako), areaId: 'lake' } }
+    expect(bgmOf('battle', lake, cue('walk'))).toBeNull()
+    expect(bgmOf('battle', lake, null)).toEqual({ id: 'battle', delayMs: 0 })
+  })
+})

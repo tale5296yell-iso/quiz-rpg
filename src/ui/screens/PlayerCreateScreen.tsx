@@ -8,6 +8,7 @@ import { DIFFICULTIES, DISPLAY_MODES, type Difficulty, type DisplayMode } from '
 import { say } from '../../text/entry.ts'
 import { DIFFICULTY_TEXT, DISPLAY_TEXT } from '../../text/names.ts'
 import { COMMON, CREATE } from '../../text/screens.ts'
+import { BgmToggle } from '../components/BgmToggle.tsx'
 import { CmdButton } from '../components/CmdButton.tsx'
 import { ImportButton } from '../components/ImportButton.tsx'
 import { Ruby } from '../components/Ruby.tsx'
@@ -75,6 +76,7 @@ export function PlayerCreateScreen({ state, dispatch, guard, mode }: ScreenProps
       heading={say(CREATE.heading)}
       mode={mode}
       className="create-screen"
+      corner={<BgmToggle state={state} dispatch={dispatch} guard={guard} mode={mode} />}
       footer={
         <>
           <CmdButton variant="primary" wide go onClick={create} disabled={!valid}>

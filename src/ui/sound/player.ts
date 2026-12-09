@@ -1,33 +1,120 @@
-// 効果音を Web Audio で鳴らす（M9 の D7）。何を鳴らすかは sfx.ts の純粋関数が決め、ここは音を作るだけ。
-// AudioContext は、音がオンのときだけ、ユーザーの操作（pointerup・click・keydown）の中で作り・再開する
-// （タッチの pointerdown はブラウザが「ユーザーの操作」とみなさず、iPhone で鳴らないため。エンジニア役の必須2）。
+// 効果音と BGM を Web Audio で鳴らす（M9 の D7、M11）。何を鳴らすかは sfx.ts・bgm/select.ts の純粋関数が決め、
+// ここは音を作るだけ。AudioContext は効果音と BGM で1つを共有し、どちらかがオンのときだけ、
+// ユーザーの操作（pointerup・click・keydown）の中で作り・再開する
+// （タッチの pointerdown はブラウザが「ユーザーの操作」とみなさず、iPhone で鳴らないため。M9 のエンジニア役の必須2）。
+// BGM は「望む曲」と「今鳴っている曲」を別々に持ち、契機のたびに reconcile で合わせる（M11 の D9）。
 
+import { planBgm, shouldRender } from './bgm/reconcile.ts'
+import { renderTrack } from './bgm/render.ts'
+import type { BgmChoice } from './bgm/select.ts'
+import { BGM_SAMPLE_RATE } from './bgm/synth.ts'
+import { introSeconds, NEXT_TRACKS, TRACKS, type TrackId } from './bgm/tracks.ts'
 import { SFX, SFX_VOLUME, type SfxId, type Tone } from './sfx.ts'
 
+/** BGM の全体の音量（効果音 SFX_VOLUME より小さく。ユーザーが聞いて決める。M11 の J1） */
+export const BGM_VOLUME = 0.16
+/** 曲を止めるときのフェードアウト・始めるときのフェードイン（秒。M11 の D3） */
+const BGM_FADE_OUT = 0.6
+const BGM_FADE_IN = 0.3
+/** 結果の音の間、BGM を下げる割合と、戻すまでの時間（M11 の D5） */
+const DUCK_LEVEL = 0.3
+const DUCK_RAMP = 0.08
+const DUCK_RELEASE = 0.4
+
 let audio: AudioContext | null = null
-let enabled = false
+let sfxOn = false
+let bgmOn = false
 let noiseBuffer: AudioBuffer | null = null
 
-export function setSoundEnabled(on: boolean): void {
-  enabled = on
-  if (!on && audio !== null && audio.state === 'running') void audio.suspend()
+// ---- AudioContext ----
+
+/**
+ * iOS 17〜 の Safari で、音の扱いを「ambient」にする（無音スイッチで消え、ほかのアプリの音楽を止めない。M11 の D6）。
+ * AudioContext を作る前に設定する。DOM の型にないので、in で絞り込む
+ */
+function preferAmbient(): void {
+  try {
+    const nav: object = navigator
+    if (!('audioSession' in nav)) return
+    const session = nav.audioSession
+    if (typeof session === 'object' && session !== null && 'type' in session) {
+      session.type = 'ambient'
+    }
+  } catch {
+    // 設定できなくても鳴らせる
+  }
+}
+
+let bgmBus: GainNode | null = null
+let duckGain: GainNode | null = null
+
+function createAudio(): AudioContext | null {
+  const Ctor: typeof AudioContext | undefined = window.AudioContext
+  if (Ctor === undefined) return null
+  preferAmbient()
+  const ctx = new Ctor()
+  duckGain = ctx.createGain()
+  duckGain.connect(ctx.destination)
+  bgmBus = ctx.createGain()
+  bgmBus.gain.value = BGM_VOLUME
+  bgmBus.connect(duckGain)
+  ctx.onstatechange = () => reconcile()
+  return ctx
+}
+
+function isRunning(): boolean {
+  return audio !== null && audio.state === 'running'
 }
 
 /** 鳴らせる状態か（作ってあり、動いている） */
 export function isAudioRunning(): boolean {
-  return audio !== null && audio.state === 'running'
+  return isRunning()
 }
 
-/** ユーザーの操作の中で呼ぶ：なければ作り、止まっていれば再開する。音がオフなら何もしない */
-export function unlockAudio(): void {
-  if (!enabled) return
-  if (audio === null) {
-    const Ctor: typeof AudioContext | undefined = window.AudioContext
-    if (Ctor === undefined) return
-    audio = new Ctor()
-  }
-  if (audio.state !== 'running') void audio.resume()
+function anyOn(): boolean {
+  return sfxOn || bgmOn
 }
+
+/** ユーザーの操作の中で呼ぶ：なければ作り、止まっていれば再開する。音も BGM もオフ・画面が隠れているなら何もしない */
+export function unlockAudio(): void {
+  if (!anyOn()) return
+  if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return
+  if (audio === null) audio = createAudio()
+  if (audio !== null && audio.state !== 'running') void audio.resume().catch(() => undefined)
+}
+
+/** 両方オフなら、鳴っている曲を止めてから休ませる（フェードの途中で時間が止まって残らないように） */
+function sleepIfIdle(): void {
+  if (anyOn()) return
+  stopCurrent(true)
+  if (isRunning()) void audio?.suspend()
+}
+
+export function setSoundEnabled(on: boolean): void {
+  sfxOn = on
+  sleepIfIdle()
+}
+
+export function setBgmEnabled(on: boolean): void {
+  bgmOn = on
+  sleepIfIdle()
+  reconcile()
+}
+
+/** 画面が隠れた・見えた（M11 の D6） */
+export function setPageHidden(hidden: boolean): void {
+  if (audio === null) return
+  if (hidden) {
+    stopCurrent(true)
+    // 再開の途中で隠れたときも止める（state を見ずに suspend。閉じたものは除く）
+    if (audio.state !== 'closed') void audio.suspend().catch(() => undefined)
+    return
+  }
+  // 戻ったら再開を試す（iOS で効かないときは、次のタップの unlockAudio で再開する）。running になれば reconcile が鳴らす
+  if (anyOn() && audio.state !== 'running') void audio.resume().catch(() => undefined)
+}
+
+// ---- 効果音 ----
 
 function noise(ctx: AudioContext): AudioBuffer {
   if (noiseBuffer !== null) return noiseBuffer
@@ -68,7 +155,171 @@ function playTone(ctx: AudioContext, tone: Tone, start: number): void {
 
 /** 効果音を鳴らす。音がオフ・まだ鳴らせない（最初の操作の前）なら何もしない */
 export function playSfx(id: SfxId, delayMs = 0): void {
-  if (!enabled || audio === null || audio.state !== 'running') return
+  if (!sfxOn || audio === null || audio.state !== 'running') return
   const start = audio.currentTime + delayMs / 1000
   for (const tone of SFX[id]) playTone(audio, tone, start)
+}
+
+// ---- BGM ----
+
+type Playing = {
+  readonly id: TrackId
+  readonly source: AudioBufferSourceNode
+  readonly gain: GainNode
+}
+
+let desired: BgmChoice = null
+/** 開発用のパネルで聞く曲（undefined なら使わない。null なら無音） */
+let override: TrackId | null | undefined
+let current: Playing | null = null
+/** 書き出した波形（AudioContext ができる前にも作れるよう、波形のまま持つ） */
+const samples = new Map<TrackId, Float32Array>()
+/** 鳴らすときに波形から作った音（作ったら波形は捨てる） */
+const buffers = new Map<TrackId, AudioBuffer>()
+/** 書き出し中・書き出した曲（失敗した曲も残し、何度も書き出し直さない） */
+const renders = new Map<TrackId, Promise<boolean>>()
+
+function wanted(): BgmChoice {
+  if (override === undefined) return desired
+  return override === null ? null : { id: override, delayMs: 0 }
+}
+
+function isReady(id: TrackId): boolean {
+  return buffers.has(id) || samples.has(id)
+}
+
+function render(id: TrackId): Promise<boolean> {
+  const known = renders.get(id)
+  if (known !== undefined) return known
+  const promise = renderTrack(id)
+    .then((wave) => {
+      if (wave === null) return false
+      samples.set(id, wave)
+      return true
+    })
+    .catch(() => false)
+  renders.set(id, promise)
+  return promise
+}
+
+function bufferOf(ctx: AudioContext, id: TrackId): AudioBuffer | null {
+  const made = buffers.get(id)
+  if (made !== undefined) return made
+  const wave = samples.get(id)
+  if (wave === undefined) return null
+  try {
+    const buffer = ctx.createBuffer(1, wave.length, BGM_SAMPLE_RATE)
+    buffer.getChannelData(0).set(wave)
+    buffers.set(id, buffer)
+    samples.delete(id)
+    return buffer
+  } catch {
+    return null
+  }
+}
+
+function stopCurrent(immediate: boolean): void {
+  if (current === null || audio === null) return
+  const { source, gain } = current
+  current = null
+  if (immediate) {
+    try {
+      source.stop()
+    } catch {
+      // すでに止まっている
+    }
+    source.disconnect()
+    return
+  }
+  const now = audio.currentTime
+  gain.gain.cancelScheduledValues(now)
+  gain.gain.setValueAtTime(gain.gain.value, now)
+  gain.gain.linearRampToValueAtTime(0, now + BGM_FADE_OUT)
+  source.stop(now + BGM_FADE_OUT + 0.05)
+}
+
+function startTrack(choice: NonNullable<BgmChoice>): void {
+  if (audio === null || bgmBus === null) return
+  const buffer = bufferOf(audio, choice.id)
+  if (buffer === null) return
+  const source = audio.createBufferSource()
+  source.buffer = buffer
+  source.loop = true
+  // 前奏のある曲は、2周目から前奏の後をくり返す（synth.ts と同じ標本の位置に丸める）
+  source.loopStart = Math.round(introSeconds(TRACKS[choice.id]) * BGM_SAMPLE_RATE) / BGM_SAMPLE_RATE
+  source.loopEnd = buffer.duration
+  const gain = audio.createGain()
+  const now = audio.currentTime
+  const start = now + choice.delayMs / 1000
+  gain.gain.setValueAtTime(0.0001, now)
+  gain.gain.setValueAtTime(0.0001, start)
+  gain.gain.exponentialRampToValueAtTime(1, start + BGM_FADE_IN)
+  source.connect(gain)
+  gain.connect(bgmBus)
+  source.start(start)
+  current = { id: choice.id, source, gain }
+}
+
+/** 望む状態に合わせる（契機：曲の指定・オンオフ・書き出しの完了・AudioContext の状態の変化） */
+function reconcile(): void {
+  const want = wanted()
+  const wantId = want?.id ?? null
+  if (wantId !== null && shouldRender(bgmOn, wantId, renders.has(wantId))) {
+    void render(wantId).then((ok) => {
+      // 望む曲が書き出せたら、次に要りそうな曲を先に書き出す（D1。Worker が1つずつ順に作る）
+      if (ok && bgmOn && wanted()?.id === wantId)
+        for (const next of NEXT_TRACKS[wantId]) void render(next)
+      reconcile()
+    })
+  }
+  const plan = planBgm({
+    enabled: bgmOn,
+    // 隠れている間は鳴らさない（再開が隠れた後に終わっても、裏で曲が鳴り出さないように）
+    running:
+      isRunning() && !(typeof document !== 'undefined' && document.visibilityState === 'hidden'),
+    desired: wantId,
+    ready: wantId !== null && isReady(wantId),
+    current: current?.id ?? null,
+  })
+  switch (plan) {
+    case 'none':
+      return
+    case 'stop':
+      stopCurrent(false)
+      return
+    case 'start':
+    case 'switch':
+      stopCurrent(false)
+      if (want !== null) startTrack(want)
+      return
+  }
+}
+
+/** 今の場面の曲を指定する（useBgm から） */
+export function setBgm(choice: BgmChoice): void {
+  desired = choice
+  reconcile()
+}
+
+/** 今鳴っている曲（開発用のパネルと確かめに使う） */
+export function currentBgmId(): TrackId | null {
+  return current?.id ?? null
+}
+
+/** 開発用：曲を選んで聞く（undefined で元に戻す）。本番の画面からは呼ばない */
+export function setBgmOverride(id: TrackId | null | undefined): void {
+  override = id
+  reconcile()
+}
+
+/** 結果の音（勝利・レベルアップ・敗北）の間、BGM を下げる（M11 の D5） */
+export function duckBgm(ms: number): void {
+  if (audio === null || duckGain === null || !isRunning()) return
+  const now = audio.currentTime
+  const g = duckGain.gain
+  g.cancelScheduledValues(now)
+  g.setValueAtTime(g.value, now)
+  g.linearRampToValueAtTime(DUCK_LEVEL, now + DUCK_RAMP)
+  g.setValueAtTime(DUCK_LEVEL, now + ms / 1000)
+  g.linearRampToValueAtTime(1, now + ms / 1000 + DUCK_RELEASE)
 }

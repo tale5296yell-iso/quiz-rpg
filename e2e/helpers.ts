@@ -21,7 +21,16 @@ export const OVERLAY = 'button.fixed.inset-0'
 const GUARD_WAIT_MS = 600
 
 export async function settle(page: Page): Promise<void> {
+  await transitionDone(page)
   await page.waitForTimeout(GUARD_WAIT_MS)
+}
+
+/**
+ * 画面の切り替えの演出（useScreenTransition）が終わるまで待つ。演出の間は画面が拡大・縮小されているので、
+ * 大きさを測る前に待つ（拡大の途中に測ると、高さが大きく出る）
+ */
+export async function transitionDone(page: Page): Promise<void> {
+  await expect(page.locator('.tx')).toHaveCount(0, { timeout: 15_000 })
 }
 
 export async function idle(page: Page): Promise<void> {

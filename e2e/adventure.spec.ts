@@ -5,7 +5,7 @@
 // 本番のコンテンツ（絵と座標あり）では、地図の画面だけ開き、8つの入り口の点が画面の中で上の帯と重ならないことを測る。
 
 import { expect, type Page, test } from '@playwright/test'
-import { expectLayout, idle, MIN_TAP, settle, VIEWPORTS } from './helpers.ts'
+import { expectLayout, idle, MIN_TAP, settle, transitionDone, VIEWPORTS } from './helpers.ts'
 
 /** src/ui/view/mapView.ts の MAP_INSETS.top・fieldView.ts の FIELD_INSETS と同じ値 */
 const MAP_TOP = 72
@@ -94,6 +94,7 @@ for (const viewport of VIEWPORTS) {
     const goAt = Date.now()
     await page.locator('.sheetm .cbtn-primary').click()
     await expect(page.locator('.field-walk')).toBeVisible()
+    await transitionDone(page)
     const top = await page
       .locator('.field-plate')
       .evaluate((el) => el.getBoundingClientRect().bottom)

@@ -779,6 +779,35 @@ Do not draw any fog. No text, no labels, no numbers, no characters, no creatures
 **ザコ（3体を1枚に描いた絵）**
 - 1枚は 2720×1530（16:9）。左・中・右の3列に1体ずつ。左から 3.1・4.1 の表の並び（例：`zako-cave-1` は ヒトデン・ヤドリン・フグット）
 - `pnpm art` に「1枚の絵から3組を切り出す」仕組みが要る。列の境（906px・1813px）で機械的に切らず、体のある範囲で切る（はみ出している絵がある）。目を閉じた絵（`-blink`）は同じ範囲で切る（位置のずれは測って、どれもなかった）
+- **→ 仕組みは入れた（2026-12-09、M16 の前倒し。プロジェクトのスレッドで作った）。M16 は作り直さず、下の手順で使う**
+  - manifest の `monsters` の組に `clipX: [x0, x1]`（この組が使う横の範囲、元の絵の px）を書く。同じ絵（`base`）を使う3組を、**左から右の順に並べて書く**と、1枚に3体の絵として扱う。範囲の外は透明にしてから、いつもの crop・縮小をする
+  - `clipX` がないと、`pnpm art --check` が案を出す（組の絵すべてで体のない縦の列＝すき間を探し、広い2つの真ん中で分ける）。案の範囲で crop の案も出る。境に体がかかっていればエラー
+  - 18組すべて、プロジェクトファイル `art/raw/` の絵で試した。エラー0件、目で見て18体ともとなりの体が入らず欠けもなかった（見本：プロジェクトファイル `art/preview/zako-split-test.jpg`）。`zako-cave-3` の 15px のすき間も切れた
+  - 試したときの値（そのまま manifest の `monsters` の最後に足せる。`set` の名前は 3.1・4.1 の英字。M16 でモンスターの id を変えたら `set` も合わせる）。M16 ではエリア2の9組だけを足し、エリア3の9組は M17 で足す：
+
+```json
+    { "set": "hitoden", "base": "zako-cave-1.jpg", "blink": "zako-cave-1-blink.jpg", "clipX": [0, 928], "crop": [92, 363, 767, 807] },
+    { "set": "yadorin", "base": "zako-cave-1.jpg", "blink": "zako-cave-1-blink.jpg", "clipX": [928, 1798], "crop": [998, 374, 761, 807] },
+    { "set": "fugutto", "base": "zako-cave-1.jpg", "blink": "zako-cave-1-blink.jpg", "clipX": [1798, 2720], "crop": [1838, 429, 792, 673] },
+    { "set": "kasakurage", "base": "zako-cave-2.jpg", "blink": "zako-cave-2-blink.jpg", "clipX": [0, 900], "crop": [143, 294, 691, 972] },
+    { "set": "pukapuka", "base": "zako-cave-2.jpg", "blink": "zako-cave-2-blink.jpg", "clipX": [900, 1824], "crop": [967, 264, 818, 993] },
+    { "set": "amefura", "base": "zako-cave-2.jpg", "blink": "zako-cave-2-blink.jpg", "clipX": [1824, 2720], "crop": [1863, 238, 713, 1033] },
+    { "set": "hasamin", "base": "zako-cave-3.jpg", "blink": "zako-cave-3-blink.jpg", "clipX": [0, 833], "crop": [89, 432, 742, 703] },
+    { "set": "yorupata", "base": "zako-cave-3.jpg", "blink": "zako-cave-3-blink.jpg", "clipX": [833, 1890], "crop": [835, 395, 1060, 712] },
+    { "set": "chouchin", "base": "zako-cave-3.jpg", "blink": "zako-cave-3-blink.jpg", "clipX": [1890, 2720], "crop": [1886, 452, 769, 641] },
+    { "set": "togepon", "base": "zako-ruins-1.png", "blink": "zako-ruins-1-blink.jpg", "clipX": [0, 905], "crop": [92, 341, 741, 893] },
+    { "set": "sunapyon", "base": "zako-ruins-1.png", "blink": "zako-ruins-1-blink.jpg", "clipX": [905, 1779], "crop": [978, 283, 783, 966] },
+    { "set": "korogashi", "base": "zako-ruins-1.png", "blink": "zako-ruins-1-blink.jpg", "clipX": [1779, 2720], "crop": [1797, 364, 832, 869] },
+    { "set": "nagamimi", "base": "zako-ruins-2.png", "blink": "zako-ruins-2-blink.jpg", "clipX": [0, 970], "crop": [116, 306, 807, 945] },
+    { "set": "makimaki", "base": "zako-ruins-2.png", "blink": "zako-ruins-2-blink.jpg", "clipX": [970, 1758], "crop": [1018, 335, 728, 911] },
+    { "set": "kobukobu", "base": "zako-ruins-2.png", "blink": "zako-ruins-2-blink.jpg", "clipX": [1758, 2720], "crop": [1770, 318, 851, 938] },
+    { "set": "tsubotto", "base": "zako-ruins-3.jpg", "blink": "zako-ruins-3-blink.jpg", "clipX": [0, 879], "crop": [81, 353, 766, 833] },
+    { "set": "sasorin", "base": "zako-ruins-3.jpg", "blink": "zako-ruins-3-blink.jpg", "clipX": [879, 1848], "crop": [912, 352, 895, 842] },
+    { "set": "sekizou", "base": "zako-ruins-3.jpg", "blink": "zako-ruins-3-blink.jpg", "clipX": [1848, 2720], "crop": [1889, 338, 749, 852] }
+```
+
+  - 足した後は `pnpm art --check <set の名前>` で確かめてから `pnpm art <set の名前>` で書き出す。目のだ円（`art.json` の `eyes`）はまだないので、書き出しの後に `/?art` で決める（森と同じ）。目の座標が入るまで、目を閉じた絵の差は「全体の差」として 0.5〜1.9% と出るが、警告にはならない
+  - 加工のコード：`scripts/art.ts` の `clipSheet`、計算は `scripts/lib/art-sheet.ts`、テストは `scripts/art-sheet.test.ts`
 - 体と体のすき間（横方向。Claude が測った値）：`zako-cave-3` は 14〜28px と狭い（ハサミン・ヨルパタ・チョウチン）。`zako-ruins-1` は 160・58px、`zako-ruins-2` は 117・47px、`zako-ruins-3` は 88・104px。狭い所は切り出しの範囲を `--check` で確かめる
 - チョウチン（`zako-cave-3` の右）の電球の光は半分透ける。いそと許容した
 
@@ -841,6 +870,7 @@ Do not draw any fog. No text, no labels, no numbers, no characters, no creatures
 - 2026-12-09：5.4 の1枚目も同じ考え方で書き直し、上のふちを雪にして2枚目とつながるようにした
 - 2026-12-09：地図の4枚がそろった
 - 2026-12-09：3体の間のすき間を広く取る文を足した（エリア2の7〜9で、コウモリの羽がとなりの列に入りかけた）
+- 2026-12-09：6.1 に、ザコの切り出しの仕組み（`clipX`）を入れたことと、18組の値を足した（M16 の前倒し）
 - 2026-12-09：ザコを「3体を横に並べた1枚＋目だけ閉じる編集」で作る形に書き直した（試しのエリア2の3体で確かめた）
 - 2026-12-09：1.5 モンスターの強さの決まり（全エリア共通）を足し、エリア2・3の文に「Strength level」と、見本とちがう向き・ポーズの文を入れた
 - 2026-12-09：やられた顔の汗のしずくを白にした（オオダコンで水色に描かれ、切り抜くと半分透けたため）

@@ -351,8 +351,9 @@ M0 は計画どおり、ゲームデザイナー役の実装レビューは行�
 
 - **常用漢字の統一**（別のスレッド、PR 5）は、ユーザーが main に取り込み、M11 と合わせてプッシュした（`3e65e36`）。手元に早送りで取り込み、ID・台帳・検証・保存の読み込みに食い違いがないことを確かめた（M12.md 10章の 2）
 - 作ったもの：`e2e/clear.spec.ts`（本番のビルドで森のクリア。ボスに一度負けて再挑戦）、`playwright.config.ts` の本番の project（4173）、CI で e2e の写真をいつも残す、`tests/saves-v2.test.ts` と v2 の見本、家族向けの案内の書き直し、規約の再確認（M12.md 7.4）、design.md v2.16（8.9 の Q1）、plan-v0.2 v2.2（M12 の読み替え）
-- 確かめたこと：型チェック、Lint（変えたファイル）、`tests/saves-v2.test.ts`・`tests/migrate-v1.test.ts`、`validate:content`。**e2e（clear.spec）はまだ一度も回していない**（GitHub Actions で回す。プッシュの許可待ち）
-- 残り：プッシュ → GitHub Actions の `pnpm check`・e2e（clear.spec の時間と写真、check-dist の出力から 7.2 の性能の数値）→ ユーザーの実機の確かめ（D5）と直し → 実装レビュー（エンジニア役1体、必須だけ）→ 公開・`v0.2` のタグ（それぞれ許可を得て）→ 7.5 の完成の姿の確かめ、design.md 11.2 → v0.3 の M13 への引き継ぎ
+- 確かめたこと：型チェック、Lint（変えたファイル）、`tests/saves-v2.test.ts`・`tests/migrate-v1.test.ts`、`validate:content`。プッシュ済み（`377627d`・`e85c863`・`de59be6`）。GitHub Actions の `pnpm check` は通った。森のクリアの e2e は2回落ち、どちらも e2e の書き方の誤りだったので直した（M12.md 10章の 8）
+- **GitHub Actions の回し方が変わった**（PR 7、2026-12-09）：プッシュと PR では `pnpm check` だけ。`docs/`・`*.md` だけの変更では何も回らない。**e2e は手動だけ**：プッシュの後に `gh workflow run e2e.yml --ref <ブランチ名>` で回し、`gh run list --workflow=e2e.yml`・`gh run view <番号> --log-failed` で読む（写真は成果物 `e2e-results`）。画面に関わる変更の後と、公開の前には必ず回す。M12.md の C1・C2 はこの手動の e2e で確かめる。`/milestone` の手順（7）にも書いた
+- 残り：手動の e2e（森のクリアを含む）が通るのを確かめる → 公開（ユーザーの許可済み、2026-12-09）→ ユーザーの実機の確かめ（D5）と直し → 実装レビュー（エンジニア役1体、必須だけ）→ 最後の公開・`v0.2` のタグ（それぞれ許可を得て）→ 7.2 の性能の数値、7.5 の完成の姿の確かめ、design.md 11.2 → v0.3 の M13（[plans/M13.md](plans/M13.md)・[plan-v0.3.md](plan-v0.3.md)）への引き継ぎ
 
 ### 次のセッションへの引き継ぎ（2026-12-09、M11 の途中）
 

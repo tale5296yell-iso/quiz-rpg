@@ -217,11 +217,17 @@ test('森のクリア（本番のビルド） 375×667', async ({ page }) => {
   expect(cleared, `森をクリアして地図に戻る（${MAX_STEPS} 手以内）`).toBe(true)
   expect(lostOnce, 'ボスに一度負けた').toBe(true)
 
-  // クリアの後の地図：森に旗、森の窓の記録が1回
+  // クリアの後の地図：まず「クリア！」の窓が開く（次の エリアは 準備中・つぎの目標）→［閉じる］→
+  // 森に旗、森の窓の記録が1回
   await transitionDone(page)
   await settle(page)
   await page.waitForTimeout(LONG_GUARD_MS)
   await shotOnce('08-map-after')
+  const clearedSheet = page.locator('.sheetm').filter({ hasText: 'クリア' })
+  await expect(clearedSheet).toBeVisible()
+  await clearedSheet.locator('.cbtn').last().click()
+  await expect(page.locator('.sheetm')).toHaveCount(0)
+  await settle(page)
   await expect(page.locator('[data-spot="forest"].spot-flag')).toBeVisible()
   await page.locator('[data-spot="forest"]').click()
   await expect(page.locator('.sheetm')).toBeVisible()

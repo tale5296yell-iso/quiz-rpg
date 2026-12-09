@@ -240,7 +240,7 @@ Edit the attached image. Keep everything exactly the same: the same character, p
 - 保存する名前：`content/art/raw/oodakon-defeated.png`
 
 ```
-Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors, hat, scarf and the same flat blue background. Change only the face: make it look defeated in a funny, kid-friendly way: dizzy swirly eyes, mouth open in a wobbly "oops" shape, one small sweat drop. Do not move, redraw or add anything else.
+Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors, hat, scarf and the same flat blue background. Change only the face: make it look defeated in a funny, kid-friendly way: dizzy swirly eyes, mouth open in a wobbly "oops" shape, one small white sweat drop (not blue). Do not move, redraw or add anything else.
 ```
 
 - 目安：怖くない・痛そうでない（目が回っている、くらい）。顔のほかが動いていない
@@ -507,7 +507,7 @@ Edit the attached image. Keep everything exactly the same: the same character, p
 - 保存する名前：`content/art/raw/shishiou-defeated.png`
 
 ```
-Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors, headdress, collar and the same flat blue background. Change only the face: make it look defeated in a funny, kid-friendly way: dizzy swirly eyes, mouth open in a wobbly "oops" shape, one small sweat drop. Do not move, redraw or add anything else.
+Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors, headdress, collar and the same flat blue background. Change only the face: make it look defeated in a funny, kid-friendly way: dizzy swirly eyes, mouth open in a wobbly "oops" shape, one small white sweat drop (not blue). Do not move, redraw or add anything else.
 ```
 
 - 目安：怖くない・痛そうでない（目が回っている、くらい）。顔のほかが動いていない
@@ -809,3 +809,4 @@ Do not draw any fog. No text, no labels, no numbers, no characters, no creatures
 - 2026-12-09：3体の間のすき間を広く取る文を足した（エリア2の7〜9で、コウモリの羽がとなりの列に入りかけた）
 - 2026-12-09：ザコを「3体を横に並べた1枚＋目だけ閉じる編集」で作る形に書き直した（試しのエリア2の3体で確かめた）
 - 2026-12-09：1.5 モンスターの強さの決まり（全エリア共通）を足し、エリア2・3の文に「Strength level」と、見本とちがう向き・ポーズの文を入れた
+- 2026-12-09：やられた顔の汗のしずくを白にした（オオダコンで水色に描かれ、切り抜くと半分透けたため）

@@ -868,6 +868,24 @@ Bottom left: "Dark forest" badge shaped like a big crescent moon, deep violet fa
 Bottom right: "Demon king's castle" badge shaped like a chunky royal crown with three points, dark crimson face with gold trim and a small castle tower silhouette in gold.
 ```
 
+### 5.7 まだ行けないエリアの錠（`map-lock`。M14 の D16）
+
+まだ行けないエリアの灰色の紋章に重ねる錠（2026-12-10、いそが「錠だけ絵柄がちがうのが嫌」と頼んだ）。今は Claude が描いた仮の SVG。紋章と同じ絵柄の、真ちゅうの錠を1つ描く。
+
+- Gemini：新しいチャット
+- 添付（この順に2つ）：地図の1枚目（`content/art/raw/map-world-v03-1.jpeg`）、紋章の1枚目（`content/art/raw/map-emblems-1.jpg`）
+- 保存する名前：`content/art/raw/map-lock.png`
+- 目安：錠が1つだけ。つる（上の半円）と本体が同じ金の色。茶色の外側の線がある。鍵穴がはっきり見える。錠の外は青だけ。文字がない
+- 取り込み（Claude）：`content/art/manifest.json` に `cutout: true` で足し、地図の錠を絵に差し替える
+
+```
+Match the badge style of the second attached image exactly (same gold color, outline thickness, shading and level of detail).
+Use exactly the same art style as the attached images (hand-painted storybook look, soft cel shading, clean warm dark-brown outlines, gentle rim light, light painterly texture). Use the attached images only as a style reference; do not copy anything from them.
+Draw ONE cute, chunky golden padlock icon for a family fantasy quiz RPG, shown straight from the front. Square image, aspect ratio 1:1 (for example 1024 x 1024). The padlock is centered and fills about 70% of the image height.
+The padlock has a thick rounded shackle (the arch on top) and a rounded rectangular body. The shackle and the body are made of the SAME warm polished gold-brass metal with the same color, shading and highlights, so they clearly look like one object. A soft glossy highlight on the upper left of the body and along the shackle. A large, clear dark keyhole in the middle of the body. A thick warm dark-brown outline around the whole padlock. Bold, simple shape that still reads well at a small size (about 36 px on a phone). Friendly, not scary.
+Background: one flat, solid, pure blue color (#0050FF) only, filling everything outside the padlock. No gradient, no shadow or glow on the background, no other objects. No text, no letters, no numbers, no watermark. Do not use any blue inside the padlock.
+```
+
 ## 6. Claude の側の仕事（絵が届いた後）
 
 - `content/art/manifest.json` にエリア2・3の組（ザコ9・ボス4枚・背景）を足し、`pnpm art` で切り抜く。座標（目のだ円、腕の多角形と軸、背景の消失点・看板・出会いの位置）は `src/data/art.json` に書き、`/?art` で確かめる（M16・M17）
@@ -925,3 +943,4 @@ Bottom right: "Demon king's castle" badge shaped like a chunky royal crown with 
 - 2026-12-09：シシオウの①の文を書き直した（クマゴンに似すぎ・飾りが少なかったため）。③④の文も杖・王冠・マントに合わせた
 - 2026-12-09：5.5 行けないエリアを隠す雲の指示文を足した（M14 の D13。霧のとばりをやめ、雲で隠して晴らす形に）
 - 2026-12-09：5.6 エリアの紋章の指示文を足した（M14 の D16。入り口を看板から、目印＋紋章のメダルに）
+- 2026-12-10：5.7 まだ行けないエリアの錠の指示文を足した（M14 の D16）。雲・紋章の指示文を、手で差し替えずにそのまま貼れる形に直した

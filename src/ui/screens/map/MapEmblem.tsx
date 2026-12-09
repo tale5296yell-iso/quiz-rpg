@@ -2,7 +2,7 @@
 // クリアすると金色に光る（集めたバッジ）。仮の絵（SVG）。いそが Gemini で描いた紋章が届いたら差し替える。
 // 形は 64×64 の中。色はエリアの色の組（map.css の at-*）。
 
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import type { AreaTheme } from './AreaSheet.tsx'
 
 /** 歯車・星などの、角の数のある形 */
@@ -103,6 +103,11 @@ const SHAPES: Readonly<Record<AreaTheme, { readonly body: string; readonly detai
     },
   }
 
+/** 紋章の形で切り抜くための変数（灰色の層に使う） */
+function maskOf(src: string): CSSProperties {
+  return { '--emblem': `url("${src}")` } as CSSProperties
+}
+
 /** 錠（まだ行けないエリアの紋章に重ねる） */
 function EmblemLock() {
   return (
@@ -137,6 +142,12 @@ export function MapEmblem({
     return (
       <>
         <img src={src} alt="" className="emblem-img" draggable={false} />
+        {locked ? (
+          <>
+            <span className="emblem-gray" style={maskOf(src)} />
+            <span className="emblem-dim" style={maskOf(src)} />
+          </>
+        ) : null}
         {locked ? (
           <svg className="emblem-svg emblem-over" viewBox="-2 -2 68 68" aria-hidden="true">
             <EmblemLock />

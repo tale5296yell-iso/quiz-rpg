@@ -142,12 +142,25 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 3px 3px rgb(0 0 0 / 0.45));
   user-select: none;
   -webkit-user-drag: none;
 }
-.spot-locked .emblem-img {
-  filter: grayscale(1) brightness(0.8) drop-shadow(0 3px 3px rgb(0 0 0 / 0.45));
+/* 灰色にする層：紋章の形で切り抜いた灰色を、色だけ置き換える重ね方で重ねる（filter を使わない） */
+.spot-medal {
+  isolation: isolate;
+}
+.emblem-gray {
+  position: absolute;
+  inset: 0;
+  background: #6f6f6f;
+  mix-blend-mode: color;
+  mask: var(--emblem) center / contain no-repeat;
+}
+.emblem-dim {
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 0.2);
+  mask: var(--emblem) center / contain no-repeat;
 }
 .emblem-over {
   position: absolute;
@@ -180,9 +193,6 @@
   fill: #eef1f3;
   font-size: 28px;
   font-weight: 900;
-}
-.emblem-lock {
-  filter: drop-shadow(0 2px 1.5px rgb(0 0 0 / 0.55));
 }
 .lock-shackle-edge {
   fill: none;
@@ -996,7 +1006,6 @@
 /* 雲の絵：同じ絵を左右の半分に切って重ねる */
 .map-cloud-art {
   aspect-ratio: 2.15;
-  filter: drop-shadow(0 6px 6px rgb(28 40 64 / 0.28));
 }
 .map-cloud-img {
   position: absolute;

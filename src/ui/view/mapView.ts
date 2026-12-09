@@ -86,7 +86,7 @@ export type SpotMarks = {
   readonly soon: boolean
   /** まだ行けない（錠。目印を雲で覆う。M14 の D13） */
   readonly locked: boolean
-  /** 名前を伏せる（まだ行けない入り口のうち、最初の1つより先。「？？？」。紋章は灰色で見せる。M14 の D13） */
+  /** 名前を伏せる（まだ行けない入り口はすべて「？？？」。紋章は灰色で見せる。M14 の D13・実機の指摘） */
   readonly hidden: boolean
 }
 
@@ -136,7 +136,6 @@ export function mapSpots(
   const soonId = allCleared ? (order.find((o) => !byId.has(o.id))?.id ?? null) : null
   const nameOf = (id: string) => byId.get(id)?.name ?? upcomingNames[id] ?? id
   const lockedOf = (id: string) => !playable(id) && id !== soonId
-  const firstLocked = order.find((o) => lockedOf(o.id))?.id ?? null
   return order.map((o, i) => {
     const prev = order[i - 1]
     const isPlayable = playable(o.id)
@@ -153,13 +152,11 @@ export function mapSpots(
         flag: cleared.includes(o.id),
         soon,
         locked,
-        hidden: locked && o.id !== firstLocked,
+        hidden: locked,
       },
       // 前の入り口の名前を伏せていれば、窓でも出さない
       prevName:
-        prev === undefined || !byId.has(prev.id) || (lockedOf(prev.id) && prev.id !== firstLocked)
-          ? null
-          : nameOf(prev.id),
+        prev === undefined || !byId.has(prev.id) || lockedOf(prev.id) ? null : nameOf(prev.id),
     }
   })
 }

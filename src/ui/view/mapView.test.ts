@@ -102,13 +102,15 @@ describe('areaSheet（入り口の窓）', () => {
     expect(sheetOf(cleared(veteran()), 'cave')).toEqual({ kind: 'soon', name: 'どうくつ' })
     expect(sheetOf(veteran(), 'cave')).toEqual({
       kind: 'locked',
-      name: 'どうくつ',
+      name: null,
       prevName: forest.name,
     })
   })
 
-  it('名前を伏せた入り口は、窓でも名前を出さない（M14 の実機の指摘）', () => {
+  it('まだ行けない入り口は、すべて名前を伏せ、窓でも出さない（M14 の実機の指摘）', () => {
+    expect(marksOf(veteran(), 'cave')?.hidden).toBe(true)
     expect(marksOf(veteran(), 'ruins')?.hidden).toBe(true)
+    expect(marksOf(veteran(), 'forest')?.hidden).toBe(false)
     expect(sheetOf(veteran(), 'ruins')).toMatchObject({ kind: 'locked', name: null })
   })
 })

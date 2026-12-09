@@ -61,6 +61,8 @@ export default defineConfig({
               ...devices['Desktop Chrome'],
               baseURL: PROD_URL,
               storageState: deviceState(PROD_URL),
+              // 1つの操作の上限。止まったときに、10分の時間切れではなく、止まった操作で落ちるように
+              actionTimeout: 15_000,
             },
           },
         ]

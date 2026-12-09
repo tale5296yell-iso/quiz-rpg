@@ -27,6 +27,8 @@ const MAX_STEPS = 600
 const MAX_BOSS_WRONG = 60
 /** 演出を飛ばしきるまでの上限 */
 const SKIP_LIMIT_MS = 30_000
+/** 勝つ段のボス戦で［ひっさつ］を押す回数の上限 */
+const MAX_SPECIAL_TRIES = 2
 /** 勝利・敗北の画面は入力を捨てる時間が長い（playback.ts の LONG_INPUT_GUARD_MS） */
 const LONG_GUARD_MS = 1300
 /** クリアの画面の行が順に出る演出を待つ */
@@ -99,6 +101,7 @@ test('森のクリア（本番のビルド） 375×667', async ({ page }) => {
   let lostOnce = false
   let bossWrong = 0
   let bossHits = 0
+  let specialTries = 0
   let answered = 0
   let cleared = false
   for (let step = 0; step < MAX_STEPS && !cleared; step++) {
@@ -156,9 +159,12 @@ test('森のクリア（本番のビルド） 375×667', async ({ page }) => {
     if ((await page.locator('.gbtn:enabled').count()) > 0) {
       await shotOnce(boss ? '05-boss' : '04-zako')
       // 勝つ段のボス戦：ゲージが満たんなら［ひっさつ］をためてから選ぶ（★1 が続くと2回目も負けうるため）
+      // ボタンは はずむ動き（transform をくり返す）なので、止まるのを待たずに押す（待つと止まらない）。
+      // 押しても ためた状態にならないときに同じ所を回らないよう、押すのは2回まで
       const ready = page.locator('.status-btns .abtn-ready')
-      if (boss && !losing && (await ready.count()) > 0) {
-        await ready.click()
+      if (boss && !losing && specialTries < MAX_SPECIAL_TRIES && (await ready.count()) > 0) {
+        specialTries++
+        await ready.click({ force: true })
         await settle(page)
         continue
       }

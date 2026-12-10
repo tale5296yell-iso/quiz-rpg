@@ -2,10 +2,50 @@ import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
+import { VitePWA } from 'vite-plugin-pwa'
+import { PWA_ICONS, PWA_PRECACHE_GLOBS } from './scripts/lib/pwa-files.ts'
+
+/** 画面の地の色（src/index.css の body）。manifest とアドレスバーの色にも使う */
+const GROUND = '#08131b'
 
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => ({
-  plugins: [react(), tailwindcss()],
+  plugins: [
+    react(),
+    tailwindcss(),
+    // PWA（M18 の D9。design.md 8.10）：ホーム画面に追加して全画面で開き、1回開いたら電波がなくても遊べる。
+    // 新しい版は自動で切り替えず、知らせてから（registerType: 'prompt'。src/ui/pwa/）。開発サーバーでは入れない
+    VitePWA({
+      registerType: 'prompt',
+      injectRegister: false,
+      // manifest のアイコンはプラグインが先に保存の一覧に足す。iPhone のアイコンは manifest にないので、ここで足す
+      includeAssets: [PWA_ICONS.appleTouch],
+      manifest: {
+        name: 'ISO QUEST',
+        short_name: 'ISO QUEST',
+        lang: 'ja',
+        start_url: '/',
+        scope: '/',
+        display: 'standalone',
+        orientation: 'portrait',
+        theme_color: GROUND,
+        background_color: GROUND,
+        icons: [
+          { src: PWA_ICONS.icon192, sizes: '192x192', type: 'image/png' },
+          { src: PWA_ICONS.icon512, sizes: '512x512', type: 'image/png' },
+          { src: PWA_ICONS.maskable512, sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+        ],
+      },
+      workbox: {
+        // 拡張子ではっきり書く。_headers（Cloudflare に上がらない）と woff（woff2 で足りる）を入れない（M18 の計画レビュー）
+        globPatterns: [...PWA_PRECACHE_GLOBS],
+        // いちばん大きいファイル（地図の絵・入口の JS）が入るように。check-dist が「配るファイルがすべて入った」を確かめる
+        maximumFileSizeToCacheInBytes: 5_000_000,
+        navigateFallback: '/index.html',
+        cleanupOutdatedCaches: true,
+      },
+    }),
+  ],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),

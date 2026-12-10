@@ -122,3 +122,107 @@ export async function expectLayout(page: Page, scene: string): Promise<void> {
   expect(layout.scrollX, `${scene}：横のスクロール`).toBeLessThanOrEqual(0)
   expect(layout.small, `${scene}：56px より低いボタン`).toEqual([])
 }
+
+// ---- 開発サーバー・本番のコンテンツで、開発用パネルを使う e2e（cave・ruins・bosses）の共通部分（M18 で移した） ----
+
+/** 開発用パネルの開け閉めのボタン */
+const DEBUG_TOGGLE = '.fixed.right-1 button'
+/** 開いた知らせの窓を閉じる上限（エリアの知らせ・呪文とレベルの知らせ） */
+const MAX_SHEETS = 10
+
+/** タイトル → 作成（名前「テスト」、ほかは初期値）→ 地図 */
+export async function createPlayer(page: Page): Promise<void> {
+  await settle(page)
+  await page.locator('main button').first().click()
+  await settle(page)
+  await page.locator('input').first().fill('テスト')
+  await settle(page)
+  await page.locator('main button').filter({ hasText: 'これで' }).click()
+  await expect(page.locator('.map-screen')).toBeVisible()
+  await settle(page)
+}
+
+/** 開発用パネルを開き、ボタンを n 回押して閉じる */
+export async function debugPress(page: Page, name: string | RegExp, times = 1): Promise<void> {
+  await page.locator(DEBUG_TOGGLE).first().click()
+  for (let i = 0; i < times; i++) await page.getByRole('button', { name }).click()
+  await page.locator(DEBUG_TOGGLE).first().click()
+  await settle(page)
+}
+
+/** 地図の上の知らせの窓を、なくなるまで閉じる */
+export async function closeSheets(page: Page): Promise<void> {
+  for (let i = 0; i < MAX_SHEETS && (await page.locator('.sheetm').count()) > 0; i++) {
+    await page.locator('.sheetm .cbtn').last().click()
+    await settle(page)
+  }
+  await expect(page.locator('.sheetm')).toHaveCount(0)
+}
+
+export type PlayOptions = {
+  /** 着いたら止める画面（例：ステージクリアの `.stc-btns`） */
+  readonly until: string
+  /** 1手ずつ進める回数の上限 */
+  readonly maxSteps: number
+  /** ジャンル選択のたびに上書きで撮る画面写真のパス（なければ撮らない） */
+  readonly battleShot?: string
+}
+
+/**
+ * 1手ずつ進める：演出はタップで飛ばし、ジャンルは光っているもの（なければ1つ目）、答えは正解。
+ * 呪文を覚えたザコの勝利の画面は［次へ］、道中の再開の画面（開発用パネルの［ボスの まえへ］の後など）は［進む］。
+ * `until` の画面が出たら true、上限まで出なければ false
+ */
+export async function playUntil(page: Page, options: PlayOptions): Promise<boolean> {
+  for (let step = 0; step < options.maxSteps; step++) {
+    if ((await page.locator(OVERLAY).count()) > 0) {
+      await page
+        .locator(OVERLAY)
+        .first()
+        .click({ timeout: 1000 })
+        .catch(() => undefined)
+      await page.waitForTimeout(150)
+      continue
+    }
+    // いくつ当たってもよいように first（ジャンルのボタンは4つ当たる。isVisible は2つ以上で例外になる）
+    if (await page.locator(options.until).first().isVisible()) return true
+    if (await page.locator('.over-screen').isVisible()) {
+      await page.waitForTimeout(1300)
+      await page.locator('.over-screen .cbtn-primary').last().click()
+      await settle(page)
+      continue
+    }
+    const go = page.locator('.field-screen .field-go')
+    if (await go.isVisible()) {
+      await idle(page)
+      await settle(page)
+      await go.click()
+      await settle(page)
+      continue
+    }
+    if (!(await page.locator('.battle').isVisible())) {
+      await page.waitForTimeout(200)
+      continue
+    }
+    if ((await page.locator('.gbtn:enabled').count()) > 0) {
+      if (options.battleShot !== undefined) await page.screenshot({ path: options.battleShot })
+      const glowing = page.locator('.gbtn.q-glow:enabled')
+      await ((await glowing.count()) > 0 ? glowing.first() : page.locator('.gbtn').first()).click()
+      await settle(page)
+      continue
+    }
+    if ((await page.locator('.cmd .cbtn:enabled').count()) > 0) {
+      await clickChoice(page, await correctAnswer(page, PROD_DB_NAME))
+      await settle(page)
+      continue
+    }
+    const next = page.locator('.msg-has-next .msg-body')
+    if (await next.isVisible()) {
+      await next.click()
+      await settle(page)
+      continue
+    }
+    await page.waitForTimeout(200)
+  }
+  return false
+}

@@ -15,6 +15,7 @@ import { ImportButton } from '../components/ImportButton.tsx'
 import { Ruby } from '../components/Ruby.tsx'
 import { StorageNotice } from '../components/StorageNotice.tsx'
 import { Window } from '../components/Window.tsx'
+import { MoveHint } from '../pwa/MoveHint.tsx'
 import { hasSkippedSaves } from '../state/storageView.ts'
 import { MenuScreen } from './MenuScreen.tsx'
 import type { ScreenProps } from './shared.ts'
@@ -43,6 +44,7 @@ export function PlayerSelectScreen({ state, dispatch, guard, mode }: ScreenProps
           <summary className="adults-fold-head">
             <Ruby text={say(STORAGE.forAdults)} mode={mode} />
           </summary>
+          <MoveHint state={state} mode={mode} />
           <ImportButton state={state} dispatch={dispatch} guard={guard} mode={mode} />
         </details>
       }

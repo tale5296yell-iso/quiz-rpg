@@ -1,6 +1,7 @@
 // Playwright（M9 の D12）。`pnpm e2e` で開発サーバー（5173）に当てる。`pnpm check` には入れない。
 // 開発サーバーが動いていれば、それを使う（Vite は同じプロジェクトで2つ目を起こせない）。
-// 森のクリアの通し（e2e/clear.spec.ts。M12 の D2）だけは、本番のビルドを vite preview（4173）で配って当てる。
+// 森のクリアの通し（e2e/clear.spec.ts。M12 の D2）と、起動と地図の重さ（e2e/perf.spec.ts。M18 の D2）と、
+// アプリ（PWA）の電波なしの起動（e2e/pwa.spec.ts。M18 の D9）だけは、本番のビルドを vite preview（4173）で配って当てる。
 // dist が要るので、手元では先に `pnpm build`。dist がなければ（CI を除き）本番の project を外す。
 
 import { existsSync } from 'node:fs'
@@ -8,7 +9,8 @@ import { defineConfig, devices } from '@playwright/test'
 
 const DEV_URL = 'http://localhost:5173'
 const PROD_URL = 'http://localhost:4173'
-const CLEAR_SPEC = /clear\.spec\.ts/
+/** 本番のビルドに当てる spec。開発サーバーの project からは外す（両方で同じ正規表現を使う。M18 の計画レビュー） */
+const PROD_SPECS = /(clear|perf|pwa)\.spec\.ts/
 const withProduction = process.env.CI !== undefined || existsSync('dist/index.html')
 
 /**
@@ -49,20 +51,23 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
-      testIgnore: CLEAR_SPEC,
+      testIgnore: PROD_SPECS,
       use: { ...devices['Desktop Chrome'], baseURL: DEV_URL, storageState: deviceState(DEV_URL) },
     },
     ...(withProduction
       ? [
           {
             name: 'production',
-            testMatch: CLEAR_SPEC,
+            testMatch: PROD_SPECS,
             use: {
               ...devices['Desktop Chrome'],
               baseURL: PROD_URL,
               storageState: deviceState(PROD_URL),
               // 1つの操作の上限。止まったときに、10分の時間切れではなく、止まった操作で落ちるように
               actionTimeout: 15_000,
+              // Service Worker を止める（先に保存する約15MB の通信が、時間の測りと操作に混ざらないように。
+              // M18 の D9）。pwa.spec.ts だけ test.use で許す
+              serviceWorkers: 'block' as const,
             },
           },
         ]

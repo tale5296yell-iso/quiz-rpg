@@ -15,6 +15,7 @@ import { Ruby } from '../components/Ruby.tsx'
 import { ForAdults } from '../components/StorageNotice.tsx'
 import { Window } from '../components/Window.tsx'
 import { newPlayerId } from '../device/ids.ts'
+import { MoveHint } from '../pwa/MoveHint.tsx'
 import { MenuScreen } from './MenuScreen.tsx'
 import type { ScreenProps } from './shared.ts'
 
@@ -154,6 +155,7 @@ export function PlayerCreateScreen({ state, dispatch, guard, mode }: ScreenProps
       {state.players.length === 0 ? (
         // 別のブラウザで最初に開いたときは、選択の画面を通らないので、ここにも置く（M4 の D7）
         <ForAdults mode={mode}>
+          <MoveHint state={state} mode={mode} />
           <ImportButton state={state} dispatch={dispatch} guard={guard} mode={mode} />
         </ForAdults>
       ) : null}

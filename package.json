@@ -21,6 +21,7 @@
     "sim": "tsx scripts/sim.ts",
     "export-text": "tsx scripts/export-text.ts",
     "art": "tsx scripts/art.ts",
+    "pwa-icons": "tsx scripts/pwa-icons.ts",
     "check": "pnpm typecheck && pnpm lint && pnpm validate:content && pnpm test && vite build && tsx scripts/check-dist.ts",
     "release": "pnpm check && wrangler deploy"
   },
@@ -49,7 +50,9 @@
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vite": "^8.4.1",
+    "vite-plugin-pwa": "2.0.0",
     "vitest": "^5.1.2",
+    "workbox-window": "7.4.1",
     "wrangler": "4.171.0"
   }
 }

@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { MAX_IMAGE_BYTES, MAX_MAP_TILE_BYTES, MAX_MEDIA_TOTAL_BYTES } from './lib/art-limits.ts'
 import {
   checkDist,
+  checkPwa,
   containsText,
   DEV_MARKERS,
   DEV_MARKERS_BY_FILE,
@@ -12,8 +13,10 @@ import {
   hasNoindex,
   isMapTilePath,
   MAX_CHUNK_BYTES,
+  precacheUrls,
   TEST_ONLY_MARKERS,
 } from './lib/check-dist.ts'
+import { isPrecacheExempt, MAX_PWA_ICON_BYTES } from './lib/pwa-files.ts'
 
 const NOINDEX = '<meta name="robots" content="noindex, nofollow" />'
 const INDEX = `${NOINDEX}<script type="module" crossorigin src="/assets/index-abc.js"></script>`
@@ -228,5 +231,88 @@ describe('checkDist', () => {
     expect(checkDist({ ...media, media: [tile] }).errors).toEqual([])
     const bigTile = { ...tile, bytes: MAX_MAP_TILE_BYTES + 1 }
     expect(checkDist({ ...media, media: [bigTile] }).errors.join('\n')).toContain('world-map-2')
+  })
+})
+
+describe('PWA（M18 の D9）', () => {
+  const sw = (urls: readonly string[]) =>
+    `precacheAndRoute([${urls.map((u) => `{url:"${u}",revision:null}`).join(',')}],{})`
+  const icons = ['pwa-192.png', 'pwa-512.png', 'maskable-512.png', 'apple-touch-icon.png']
+  const served = [
+    'index.html',
+    'manifest.webmanifest',
+    'assets/index-a1.js',
+    'assets/f-a1.woff2',
+    ...icons,
+  ]
+  const allFiles = [...served, '_headers', 'sw.js', 'workbox-a1b2.js', 'assets/f-a1.woff']
+
+  it('Service Worker の一覧を読む', () => {
+    expect(precacheUrls(sw(['index.html', 'assets/a.js']))).toEqual(['index.html', 'assets/a.js'])
+  })
+
+  it('配るファイルがすべて先に保存され、manifest とアイコンがあれば、エラーなし', () => {
+    const report = checkPwa({ swContent: sw(served), hasManifest: true, allFiles })
+    expect(report.errors).toEqual([])
+    expect(isPrecacheExempt('_headers')).toBe(true)
+    expect(isPrecacheExempt('assets/f-a1.woff')).toBe(true)
+    expect(isPrecacheExempt('assets/f-a1.woff2')).toBe(false)
+  })
+
+  it('先に保存の一覧に、dist にないファイルがあればエラー', () => {
+    const text = checkPwa({
+      swContent: sw([...served, 'assets/gone-a1.js']),
+      hasManifest: true,
+      allFiles,
+    }).errors.join('\n')
+    expect(text).toContain('assets/gone-a1.js が先に保存の一覧にあるのに、dist にありません')
+  })
+
+  it('先に保存の一覧に、同じファイルが2回あればエラー', () => {
+    const text = checkPwa({
+      swContent: sw([...served, 'pwa-192.png']),
+      hasManifest: true,
+      allFiles,
+    }).errors.join('\n')
+    expect(text).toContain('pwa-192.png が先に保存の一覧に2回')
+  })
+
+  it('Service Worker・manifest・アイコンがなければエラー', () => {
+    const files = allFiles.filter((f) => f !== 'apple-touch-icon.png')
+    const text = checkPwa({ swContent: null, hasManifest: false, allFiles: files }).errors.join(
+      '\n',
+    )
+    expect(text).toContain('sw.js')
+    expect(text).toContain('manifest.webmanifest')
+    expect(text).toContain('apple-touch-icon.png')
+  })
+
+  it('先に保存の一覧に、配るファイルが抜けている・_headers や woff が入っていればエラー', () => {
+    const missing = served.filter((f) => f !== 'assets/f-a1.woff2')
+    expect(
+      checkPwa({ swContent: sw(missing), hasManifest: true, allFiles }).errors.join('\n'),
+    ).toContain('assets/f-a1.woff2')
+    const extra = [...served, '_headers', 'assets/f-a1.woff']
+    const text = checkPwa({ swContent: sw(extra), hasManifest: true, allFiles }).errors.join('\n')
+    expect(text).toContain('_headers')
+    expect(text).toContain('assets/f-a1.woff')
+  })
+
+  it('アイコンの PNG は、加工していない絵の検査と合計から外し、別の上限で見る', () => {
+    const media = {
+      ...base,
+      files: [{ path: 'assets/index-abc.js', content: 'main' }],
+      questionSample: null,
+    }
+    const icon = { path: 'apple-touch-icon.png', bytes: 9000 }
+    expect(checkDist({ ...media, media: [icon] }).errors).toEqual([])
+    const big = { ...icon, bytes: MAX_PWA_ICON_BYTES + 1 }
+    expect(checkDist({ ...media, media: [big] }).errors.join('\n')).toContain('アイコンの上限')
+    // 決まった名前でなければ、今までどおり加工していない絵
+    const other = { path: 'assets/icon.png', bytes: 9000 }
+    expect(checkDist({ ...media, media: [other] }).errors.join('\n')).toContain('加工していない絵')
+    // 合計の上限ぎりぎりでも、アイコンは数えない
+    const full = { path: 'assets/a.webp', bytes: MAX_MEDIA_TOTAL_BYTES }
+    expect(checkDist({ ...media, media: [full, icon] }).errors.join('\n')).not.toContain('合計')
   })
 })

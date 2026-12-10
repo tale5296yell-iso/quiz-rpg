@@ -936,6 +936,39 @@ The padlock has a thick rounded shackle (the arch on top) and a rounded rectangu
 Background: one flat, solid, pure blue color (#0050FF) only, filling everything outside the padlock. No gradient, no shadow or glow on the background, no other objects. No text, no letters, no numbers, no watermark. Do not use any blue inside the padlock.
 ```
 
+### 5.8 アプリ（PWA）のアイコン（M18 の D9）
+
+ホーム画面に追加したときのアイコン（2026-12-11、いそが「アプリ化してほしい」と頼み、アイコンは いそが Gemini で作ると決めた）。いその希望は「RPG 感とクイズの要素が上手く入ったアイコン」で、下の2案を書いた。**その後、いそが「やはりキノコンでいい」と決め、キノコンの絵（夜の青の背景、手をふる）を作って届けた**（2026-12-11。`content/art/raw/app-icon.jpg`、2048×2048。`pnpm pwa-icons content/art/raw/app-icon.jpg` で取り込み済み）。下の2案は、作り直すときのために残す。iPhone はホーム画面に追加したときのアイコンを覚えたままなので、家族に追加してもらう前に差し替える。
+
+- Gemini：新しいチャット
+- 添付：地図の紋章の1枚目（`content/art/raw/map-emblems-1.jpg`）。金のふちの、ころんとしたバッジの絵柄の手本
+- 保存する名前：`content/art/raw/app-icon.jpg`（または .png）
+- 案は2つ（両方作って見比べてもよい）。**案A（おすすめ）**：冒険者の盾の真ん中に、大きく浮き彫りの金の「？」、後ろで剣が斜めに交わる（盾と剣が RPG、「？」がクイズ。1つのかたまりなので 60px でも読める。地図の紋章とそろう）。**案B**：開いた宝箱から、光とともに金の「？」が飛び出す（答えるとごほうびのわくわく感。絵が込み入るぶん、小さくしたときは案A に劣る）
+- 目安（M18 の計画レビュー）：「？」がはっきり読める。**「？」のほかに文字を入れない**。**背景は1色で、四すみまで塗る**（透明は iPhone で黒になる）。角を丸めない（端末が丸める）。絵は**中央の約6割**に（Android は丸や角丸に切り抜く）。60px ほどに縮めて、何の絵か分かる
+- 取り込み（Claude）：`pnpm pwa-icons <絵>` で、192・512・maskable 512・iPhone 用 180 を `public/` に書き出し直す（背景の色は絵の左上のすみから取る。maskable は 0.85 に縮める）
+
+#### 案A：冒険者の盾に、金の「？」
+
+```
+Use exactly the same art style as the attached image (chunky storybook badges with thick polished gold rims, soft cel shading, clean warm dark-brown outlines, gentle highlights, light painterly texture). Use the attached image only as a style reference; do not copy any of its badges.
+Draw an app icon for a family fantasy quiz RPG. Square image, aspect ratio 1:1 (1024 x 1024).
+Subject: ONE chunky heroic shield badge, seen straight from the front, with a thick polished gold rim. The shield face is deep royal blue. In the center of the shield, a large, bold, embossed golden question mark "?" with a soft glow, taking up most of the shield face. Behind the shield, one simple sword crosses diagonally, with only the gold hilt showing at the upper left and the blade tip at the lower right.
+Composition: the shield and sword together are centered and fill only about 60% of the image, with generous empty space on every side (the icon will be cropped into a circle and rounded square).
+Background: one flat, solid deep night blue color (#08131B) filling the whole square to every edge, with at most a very soft, subtle warm glow behind the subject. No border, no frame, no rounded corners, no other objects.
+No text, no letters, no numbers other than the single question mark, no watermark. Bold, simple shapes that still read clearly at a very small size (about 60 px).
+```
+
+#### 案B：宝箱から飛び出す「？」
+
+```
+Use exactly the same art style as the attached image (chunky storybook badges with thick polished gold rims, soft cel shading, clean warm dark-brown outlines, gentle highlights, light painterly texture). Use the attached image only as a style reference; do not copy any of its badges.
+Draw an app icon for a family fantasy quiz RPG. Square image, aspect ratio 1:1 (1024 x 1024).
+Subject: ONE cute, chunky wooden treasure chest with gold trim, seen from the front and slightly above, with its lid open. Bursting out of the chest, a large, bold golden question mark "?" rises up with warm golden light and a few small sparkles. The question mark is the biggest and brightest part of the picture.
+Composition: the chest and the question mark together are centered and fill only about 60% of the image, with generous empty space on every side (the icon will be cropped into a circle and rounded square).
+Background: one flat, solid deep night blue color (#08131B) filling the whole square to every edge, with at most a very soft, subtle warm glow behind the subject. No border, no frame, no rounded corners, no other objects.
+No text, no letters, no numbers other than the single question mark, no watermark. Bold, simple shapes that still read clearly at a very small size (about 60 px).
+```
+
 ## 6. Claude の側の仕事（絵が届いた後）
 
 - `content/art/manifest.json` にエリア2・3の組（ザコ9・ボス4枚・背景）を足し、`pnpm art` で切り抜く。座標（目のだ円、腕の多角形と軸、背景の消失点・看板・出会いの位置）は `src/data/art.json` に書き、`/?art` で確かめる（M16・M17）

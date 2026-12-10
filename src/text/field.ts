@@ -1,13 +1,17 @@
 // 道中（一人称のフィールド）の文言（M10 の D2・D3）。分かち書き。大人が漢字で書く語は漢字＋ふりがな。
 
-import { t } from './entry.ts'
+import { type TextEntry, t } from './entry.ts'
 
 export const FIELD = {
   /** エリアに入った最初の歩き（看板にエリアの名前） */
   walkIn: t('bubble', '<area>に やってきた！'),
-  /** 2回目からの歩き（進み具合で順に選ぶ。fieldView.walkLineIndex） */
+  /** ステージ2 からの最初の歩き（ステージの名前。M16 の実機の指摘） */
+  walkStage: t('bubble', '<stage>に たどりついた！'),
+  /** 道中の上の帯（いまのステージ） */
+  stageProgress: t('label', 'ステージ <n>/<total>'),
+  /** 2回目からの歩き（エリアの言葉と合わせて、ステージと進み具合で選ぶ。fieldView.walkLineIndex） */
   walk0: t('bubble', '{奥|おく}へ {進|すす}んだ…'),
-  walk1: t('bubble', 'ずんずん {進|すす}む…'),
+  walk1: t('bubble', 'どんどん {進|すす}む…'),
   walk2: t('bubble', '{道|みち}を {進|すす}んだ…'),
   /** ボスの手前の歩き（奥に赤い目） */
   walkBoss: t('bubble', '{道|みち}の {先|さき}に {大|おお}きな {影|かげ}が…'),
@@ -19,3 +23,37 @@ export const FIELD = {
   advance: t('wide', '{進|すす}む'),
   advanceBoss: t('wide', 'ボスに {挑|いど}む'),
 } as const
+
+/**
+ * エリアごとの道中の言葉（M16 の実機の指摘「言葉の バリエーションが 少ない」）。
+ * walk* は FIELD の walk0〜2 と合わせて選ぶ。encounter は、そのエリアの出会いの一言（なければ FIELD.encounter）
+ */
+export const FIELD_AREA: Readonly<Record<string, Readonly<Record<string, TextEntry>>>> = {
+  forest: {
+    walk3: t('bubble', '{木|こ}もれ{日|び}の {下|した}を {進|すす}む…'),
+    walk4: t('bubble', '{葉|は}っぱが かさかさと {鳴|な}った…'),
+    walk5: t('bubble', '{小鳥|ことり}の {声|こえ}が きこえる…'),
+    walk6: t('bubble', '{草|くさ}を かきわけて {進|すす}む…'),
+  },
+  cave: {
+    walk3: t('bubble', 'ぽちゃん… しずくの {音|おと}が ひびく'),
+    walk4: t('bubble', '{波|なみ}の {音|おと}が {近|ちか}づいて きた…'),
+    walk5: t('bubble', 'ひんやりした {風|かぜ}が ふいて きた…'),
+    walk6: t('bubble', '{水|みず}たまりを よけて {進|すす}む…'),
+    encounter: t('bubble', '{岩|いわ}かげから なにかが {飛|と}び{出|だ}して きた！'),
+  },
+}
+
+/** そのエリアの歩く言葉（共通の3つ＋エリアの言葉） */
+export function walkLinesOf(areaId: string): readonly TextEntry[] {
+  const area = FIELD_AREA[areaId] ?? {}
+  const own = Object.entries(area)
+    .filter(([key]) => key.startsWith('walk'))
+    .map(([, entry]) => entry)
+  return [FIELD.walk0, FIELD.walk1, FIELD.walk2, ...own]
+}
+
+/** そのエリアの出会いの一言 */
+export function encounterLineOf(areaId: string): TextEntry {
+  return FIELD_AREA[areaId]?.encounter ?? FIELD.encounter
+}

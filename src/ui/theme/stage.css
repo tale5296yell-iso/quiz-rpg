@@ -421,6 +421,14 @@
   padding: 0 60px;
   border-bottom: 1px solid rgb(240 199 90 / 0.35);
 }
+/* ステージの札の見出しの、ステージの名前（M16 の実機の指摘） */
+.msheet-stage-name {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.72em;
+  font-weight: 700;
+  opacity: 0.85;
+}
 .msheet-title {
   position: relative;
   z-index: 1;
@@ -470,7 +478,15 @@
   height: 150%;
   width: auto;
 }
-.msheet-head-art .msheet-title {
+.msheet-head-art /* ステージの札の見出しの、ステージの名前（M16 の実機の指摘） */
+.msheet-stage-name {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.72em;
+  font-weight: 700;
+  opacity: 0.85;
+}
+.msheet-title {
   font-size: 21px;
   text-shadow:
     0 2px 0 var(--q-ink),

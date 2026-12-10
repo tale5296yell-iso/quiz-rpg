@@ -96,4 +96,21 @@ describe('地図の入り口の名前（M10 の D1）', () => {
     expect(map).not.toBeNull()
     expect(missing).toEqual([])
   })
+
+  it('本番のステージは全部 名前を持ち、道中の一言（bubble）と札（label）に収まる（M16 の実機の指摘）', () => {
+    for (const area of areasJson) {
+      for (const [i, stage] of area.stages.entries()) {
+        const name = 'name' in stage && typeof stage.name === 'string' ? stage.name : ''
+        expect(name, `${area.id} のステージ${i + 1}`).not.toBe('')
+        const parsed = parseFurigana(name)
+        expect(parsed.ok && findBareKanji(parsed.segs), `${area.id} のステージ${i + 1}`).toEqual([])
+        for (const mode of ['kanji', 'furigana'] as const) {
+          const said = fill('<stage>に たどりついた！', { stage: name })
+          const { perLine, maxLines } = TEXT_LAYOUT.bubble
+          expect(countLines(said, perLine, mode), name).toBeLessThanOrEqual(maxLines)
+          expect(countLines(name, TEXT_LAYOUT.label.perLine, mode), name).toBeLessThanOrEqual(1)
+        }
+      }
+    }
+  })
 })

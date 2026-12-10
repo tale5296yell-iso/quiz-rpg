@@ -265,3 +265,29 @@ describe('pendingAreaOpen・openedByClear（行けるように なった！。M1
     expect(openedByClear(openSpots(save), null, save)).toBeNull()
   })
 })
+
+describe('いまここ は最後に入ったエリア（M16 の実機の指摘）', () => {
+  const { tutorialMonsterId: _t, ...forestRest } = forest
+  const cave: Area = { ...forestRest, id: 'cave', order: 2, name: 'どうくつ' }
+  const areas = [forest, cave]
+  const hereOf = (save: Save) =>
+    mapSpots(areas, MAP, save, { ruins: 'いせき' }).find((s) => s.marks.here)?.id
+  const both = (lastAreaId: string | null): Save => {
+    const save = cleared(veteran())
+    return { ...save, progress: { ...save.progress, lastAreaId } }
+  }
+
+  it('洞窟まで行けても、最後に森で遊んだら いまここ は森', () => {
+    expect(hereOf(both('forest'))).toBe('forest')
+    expect(hereOf(both('cave'))).toBe('cave')
+  })
+
+  it('まだ記録がなければ、今までどおり まだクリアしていない遊べるエリア', () => {
+    expect(hereOf(both(null))).toBe('cave')
+  })
+
+  it('ステージを始めると、そのエリアが記録される', () => {
+    const entered = enter(veteran(), ctx)
+    expect(entered.progress.lastAreaId).toBe('forest')
+  })
+})

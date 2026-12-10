@@ -104,9 +104,12 @@ export function placeField(box: Size, backdrop: FieldBackdrop): Placement {
 }
 
 /** 歩く文の候補の数（進み具合で順に選ぶ。乱数は使わない） */
-export const WALK_LINE_COUNT = 3
-
-/** 何番目の歩く文を出すか */
-export function walkLineIndex(nextIndex: number): number {
-  return ((nextIndex % WALK_LINE_COUNT) + WALK_LINE_COUNT) % WALK_LINE_COUNT
+/**
+ * 何番目の歩く文を出すか（count 個の中から）。ステージごとに始まりをずらし、同じステージの中では順に進む
+ * （M16 の実機の指摘：どのステージでも同じ言葉が並ばないように）
+ */
+export function walkLineIndex(nextIndex: number, stageIndex: number, count: number): number {
+  if (count <= 0) return 0
+  const i = stageIndex * 2 + nextIndex - 1
+  return ((i % count) + count) % count
 }

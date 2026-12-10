@@ -175,7 +175,12 @@ function startStage(
   if (stageAt(area, stageIndex) === undefined) return null
   if (stageIndex > reachableStageIndex(save, area)) return null
   if (!Number.isFinite(seed)) return null
-  return beginStage(save, area, stageIndex, seedRng(seed), [], [], ctx)
+  // 最後に入ったエリア（地図の いまここ。M16 の実機の指摘）
+  const entered: Save =
+    save.progress.lastAreaId === areaId
+      ? save
+      : { ...save, progress: { ...save.progress, lastAreaId: areaId } }
+  return beginStage(entered, area, stageIndex, seedRng(seed), [], [], ctx)
 }
 
 /**

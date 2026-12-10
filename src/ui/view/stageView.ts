@@ -20,6 +20,8 @@ import { areaBestiary } from './mapView.ts'
 
 export type StageChip = {
   readonly index: number
+  /** ステージの名前（ふりがな記法つき。なければ null） */
+  readonly name: string | null
   /** 最後のステージ（奥にボス） */
   readonly boss: boolean
   /** 道の絵（art.json の backdrops のキー。なければ undefined） */
@@ -91,6 +93,7 @@ export function stageSelectView(save: Save, area: Area): StageSelectView {
     const cleared = rec !== null || areaCleared
     return {
       index,
+      name: stage.name ?? null,
       boss: isLastStage(area, index),
       field: stage.fields?.[0],
       reachable: index <= reachable,

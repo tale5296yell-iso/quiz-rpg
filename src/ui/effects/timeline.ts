@@ -12,13 +12,10 @@ import { isRareMonster } from '../../game/stages.ts'
 import type { AttackKind, PreparedKind } from '../../game/types.ts'
 import { BATTLE } from '../../text/battle.ts'
 import { say } from '../../text/entry.ts'
-import { FIELD } from '../../text/field.ts'
+import { encounterLineOf, FIELD, walkLinesOf } from '../../text/field.ts'
 import { GENRE_TEXT } from '../../text/names.ts'
 import { hinotamaBoost } from '../view/battleView.ts'
 import { walkLineIndex } from '../view/fieldView.ts'
-
-/** 2回目からの歩く文（進み具合で順に。fieldView.WALK_LINE_COUNT と同じ数） */
-const WALK_LINES = [FIELD.walk0, FIELD.walk1, FIELD.walk2] as const
 
 export type CueKind =
   // 道中（M10 の D2）：次の戦闘の頭に、歩く → 出会う（ボスは すみかに ふみこむ）
@@ -213,9 +210,25 @@ export function buildTimeline(prev: Save | null, next: Save, ctx: GameContext): 
           push('walkBoss', say(FIELD.walkBoss))
           push('lair', say(FIELD.lair), 'flash')
         } else {
-          if (walkedIndex === 0) push('walkIn', say(FIELD.walkIn, { area: areaName }))
-          else push('walk', say(WALK_LINES[walkLineIndex(walkedIndex)] ?? FIELD.walk0))
-          push('encounter', say(FIELD.encounter), 'flash')
+          const areaId = run?.areaId ?? ''
+          const lines = walkLinesOf(areaId)
+          const stageIndex = run?.stageIndex ?? 0
+          const stageName =
+            run === null ? '' : (ctx.index.areaById.get(run.areaId)?.stages[stageIndex]?.name ?? '')
+          // 最初の歩き：ステージ1は「エリアに やってきた」、2 からは「ステージの名前に たどりついた」（M16 の実機の指摘）
+          if (walkedIndex === 0)
+            push(
+              'walkIn',
+              stageIndex === 0 || stageName === ''
+                ? say(FIELD.walkIn, { area: areaName })
+                : say(FIELD.walkStage, { stage: stageName }),
+            )
+          else
+            push(
+              'walk',
+              say(lines[walkLineIndex(walkedIndex, stageIndex, lines.length)] ?? FIELD.walk0),
+            )
+          push('encounter', say(encounterLineOf(areaId)), 'flash')
         }
         if (event.isBoss) push('bossAppear', say(BATTLE.bossAppear, { monster: name }), 'flash')
         else push('appear', say(rare ? BATTLE.rareAppear : BATTLE.appear, { monster: name }))

@@ -126,7 +126,7 @@
   animation: fw-plunge 1.6s ease-in forwards;
 }
 
-/* しげみ：葉が散る、すき間に光る目、「！」 */
+/* しげみ：葉が散る、集中線、モンスターの影絵が跳ね出す、「！」（M16 の実機の指摘で、光る目をやめた） */
 .fw-bush {
   position: absolute;
   width: 0;
@@ -163,14 +163,12 @@
   --fw-dy: 14px;
   animation-delay: 0.08s;
 }
-.fw-eyes,
 .fw-redeyes {
   position: absolute;
   display: flex;
   gap: 7px;
   transform: translate(-50%, -50%);
 }
-.fw-eyes i,
 .fw-redeyes i {
   display: block;
   width: 7px;
@@ -179,11 +177,57 @@
   background: radial-gradient(circle at 40% 35%, #fff, #ffe86a 45%, #c98a10);
   box-shadow: 0 0 8px #ffe86a;
 }
-.fw-eyes {
-  left: 0;
-  top: 0;
+/* 集中線：出会いの位置に向かう白い線（固定の conic-gradient を、opacity と scale だけで動かす） */
+.fw-speedlines {
+  position: absolute;
+  left: -70vmax;
+  top: -70vmax;
+  width: 140vmax;
+  height: 140vmax;
+  background: repeating-conic-gradient(
+    rgb(255 255 255 / 0) 0deg 5deg,
+    rgb(255 255 255 / 0.75) 5deg 6.2deg
+  );
+  -webkit-mask-image: radial-gradient(circle, transparent 0, transparent 10%, #000 26%);
+  mask-image: radial-gradient(circle, transparent 0, transparent 10%, #000 26%);
   opacity: 0;
-  animation: fw-show 0.2s 0.2s ease-out forwards;
+  transform: scale(1.4);
+  animation: fw-speed 0.9s 0.15s ease-out forwards;
+}
+/* モンスターの影絵：絵の形の mask（図鑑の未遭遇と同じ見た目）。足もとを出会いの位置に置き、しげみから跳ね出す */
+.fw-shadow {
+  position: absolute;
+  left: -48px;
+  bottom: 0;
+  width: 96px;
+  background: #1c1424;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center bottom;
+  mask-position: center bottom;
+  opacity: 0;
+  transform-origin: 50% 100%;
+  transform: translateY(24px) scale(0.5);
+  animation: fw-shadow 0.55s 0.2s cubic-bezier(0.2, 1.4, 0.4, 1) forwards;
+}
+.fw-shadow-emoji {
+  left: -24px;
+  width: 48px;
+  font-size: 56px;
+  line-height: 1;
+  text-align: center;
+  color: #1c1424;
+  background: none;
+}
+/* レアの影は金を帯びる */
+.fw-rare .fw-shadow {
+  background: linear-gradient(to bottom, #8a6510, #2a1c08);
+}
+.fw-rare .fw-shadow-emoji {
+  background: none;
+  color: #6a4a08;
 }
 .fw-redeyes {
   gap: 9px;
@@ -195,10 +239,11 @@
   background: radial-gradient(circle at 40% 35%, #fff, #ff5a4a 45%, #8a0a10);
   box-shadow: 0 0 10px #ff3a3a;
 }
+/* 「！」は影絵の右上（影絵に重ねない） */
 .fw-bang {
   position: absolute;
-  left: -14px;
-  top: -64px;
+  left: 34px;
+  top: -136px;
   width: 28px;
   font-size: 40px;
   font-weight: 900;
@@ -223,7 +268,7 @@
 .fw-sparkles {
   position: absolute;
   left: 0;
-  top: -40px;
+  top: -60px;
 }
 .fw-sparkles i {
   position: absolute;
@@ -379,6 +424,30 @@
     transform: translate(var(--fw-dx), var(--fw-dy)) rotate(160deg);
   }
 }
+@keyframes fw-speed {
+  0% {
+    opacity: 0;
+    transform: scale(1.4);
+  }
+  30% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0.55;
+    transform: scale(0.96);
+  }
+}
+@keyframes fw-shadow {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.5);
+  }
+  100% {
+    opacity: 0.95;
+    transform: translateY(-10px) scale(1);
+  }
+}
 @keyframes fw-show {
   to {
     opacity: 1;
@@ -452,6 +521,108 @@
   }
 }
 
+/* 道中の上の帯：いまのステージと、倒した数の点（M16 の実機の指摘） */
+.fw-progress {
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 0px) + 10px);
+  left: 50%;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgb(20 14 30 / 0.62);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+.fw-progress-dots {
+  display: flex;
+  gap: 5px;
+}
+.fw-dot {
+  display: block;
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid #fff;
+  border-radius: 50%;
+}
+.fw-dot-done {
+  border-color: #ffd76a;
+  background: #ffd76a;
+}
+.fw-dot-boss {
+  width: 11px;
+  height: 11px;
+  border-color: #ff7a6a;
+  border-radius: 2px;
+  background: #b0281a;
+  transform: rotate(45deg);
+}
+/* ステージに入ったときの札（看板のように上から出て、少し残って消える。walkIn の 3 秒の中） */
+.fw-stage-card {
+  position: absolute;
+  top: 26%;
+  left: 50%;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 180px;
+  padding: 10px 22px 12px;
+  border: 3px solid #7a5a2a;
+  border-radius: 10px;
+  background: linear-gradient(to bottom, #fff7de, #efd9a6);
+  box-shadow:
+    0 4px 0 #5a3e16,
+    0 8px 18px rgb(0 0 0 / 0.4);
+  color: #4a3010;
+  text-align: center;
+  opacity: 0;
+  transform: translate(-50%, -70%);
+  animation: fw-stage-card 2.8s ease-out forwards;
+}
+.fw-stage-card-boss {
+  border-color: #7a1a14;
+  background: linear-gradient(to bottom, #fbe3d8, #e3b09c);
+  box-shadow:
+    0 4px 0 #5a120c,
+    0 8px 18px rgb(0 0 0 / 0.45);
+  color: #5a120c;
+}
+.fw-stage-card-no {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.fw-stage-card-name {
+  font-size: 21px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+@keyframes fw-stage-card {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -70%);
+  }
+  12% {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+  82% {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -46%);
+  }
+}
+
 /* 動きを減らす設定：寄る・ゆれる・弾む・光をなくし、目と「！」と文は同じ長さで出す（読ませる演出） */
 @media (prefers-reduced-motion: reduce) {
   .fw-walk-in,
@@ -472,10 +643,17 @@
   .fw-redflash {
     display: none;
   }
-  .fw-eyes,
-  .fw-bang {
+  .fw-bang,
+  .fw-shadow,
+  .fw-stage-card {
     animation: none;
     opacity: 1;
+  }
+  .fw-shadow {
+    transform: translateY(-10px);
+  }
+  .fw-speedlines {
+    display: none;
   }
   /* 動きを減らす設定では、きらめきは動かさず光らせるだけ */
   .fw-sparkles i {

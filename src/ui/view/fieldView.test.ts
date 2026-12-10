@@ -115,7 +115,10 @@ describe('fieldDepthScale', () => {
 })
 
 describe('walkLineIndex', () => {
-  it('進み具合で順に選ぶ', () => {
-    expect([0, 1, 2, 3].map(walkLineIndex)).toEqual([0, 1, 2, 0])
+  it('同じステージの中では順に、ステージが変わると始まりがずれる（M16 の実機の指摘）', () => {
+    expect([1, 2, 3].map((i) => walkLineIndex(i, 0, 7))).toEqual([0, 1, 2])
+    expect([1, 2, 3].map((i) => walkLineIndex(i, 1, 7))).toEqual([2, 3, 4])
+    expect(walkLineIndex(4, 3, 7)).toBe(2)
+    expect(walkLineIndex(1, 0, 0)).toBe(0)
   })
 })

@@ -280,6 +280,11 @@ export const MissionSchema = z.discriminatedUnion('kind', [
 export type Mission = z.infer<typeof MissionSchema>
 
 export const StageSchema = z.strictObject({
+  /**
+   * ステージの名前（ふりがな記法つき。道中の札・ステージの札。M16 の実機の指摘）。
+   * 本番のデータでは全部のステージに書く（text.test.ts が確かめる）。テスト用のデータでは省いてよい
+   */
+  name: nonEmpty.optional(),
   /** このステージで戦うザコの数 */
   zakoCount: positiveInt,
   /** このステージに出るザコ（ステージに入るとき、ここから zakoCount 体を選ぶ） */

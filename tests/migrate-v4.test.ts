@@ -82,7 +82,13 @@ describe('v4 の見本を今の版（v5）で読む', () => {
 
       // 決めた所の外は同じ
       expect(save.profile).toEqual(raw.profile)
-      expect(save.progress).toEqual(raw.progress)
+      // v6 で lastAreaId（進行中の run のエリア）を足した
+      const runArea =
+        isObject(raw.run) && typeof raw.run.areaId === 'string' ? raw.run.areaId : null
+      expect(save.progress).toEqual({
+        ...(isObject(raw.progress) ? raw.progress : {}),
+        lastAreaId: runArea,
+      })
       expect(save.bestiary).toEqual(raw.bestiary)
       expect(save.records).toEqual(raw.records)
       expect(save.tutorial).toEqual(raw.tutorial)

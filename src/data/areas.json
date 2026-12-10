@@ -8,6 +8,7 @@
     ],
     "stages": [
       {
+        "name": "{森|もり}の {入|い}り{口|ぐち}",
         "zakoCount": 2,
         "monsterIds": [
           "kinokon-forest",
@@ -30,6 +31,7 @@
         ]
       },
       {
+        "name": "{木|こ}もれ{日|び}の {小道|こみち}",
         "zakoCount": 2,
         "monsterIds": [
           "mokomoko-forest",
@@ -55,6 +57,7 @@
         ]
       },
       {
+        "name": "{小川|おがわ}の {橋|はし}",
         "zakoCount": 3,
         "monsterIds": [
           "hanapyon-forest",
@@ -79,6 +82,7 @@
         ]
       },
       {
+        "name": "{深|ふか}い {森|もり}の {奥|おく}",
         "zakoCount": 3,
         "monsterIds": [
           "bunbun-forest",
@@ -104,6 +108,7 @@
         ]
       },
       {
+        "name": "{夕|ゆう}やみの {大木|たいぼく}",
         "zakoCount": 4,
         "monsterIds": [
           "donguri-forest",
@@ -146,6 +151,7 @@
     ],
     "stages": [
       {
+        "name": "{波|なみ}{打|う}ちぎわ",
         "zakoCount": 2,
         "monsterIds": [
           "hitoden-cave",
@@ -168,6 +174,7 @@
         ]
       },
       {
+        "name": "ほら{穴|あな}の {入|い}り{口|ぐち}",
         "zakoCount": 3,
         "monsterIds": [
           "yadorin-cave",
@@ -193,6 +200,7 @@
         ]
       },
       {
+        "name": "{水晶|すいしょう}の {水|みず}べ",
         "zakoCount": 3,
         "monsterIds": [
           "kasakurage-cave",
@@ -217,6 +225,7 @@
         ]
       },
       {
+        "name": "{水|みず}の {上|うえ}の {桟橋|さんばし}",
         "zakoCount": 4,
         "monsterIds": [
           "amefura-cave",
@@ -241,6 +250,7 @@
         ]
       },
       {
+        "name": "{沈|しず}んだ {船|ふね}の ねぐら",
         "zakoCount": 4,
         "monsterIds": [
           "hasamin-cave",

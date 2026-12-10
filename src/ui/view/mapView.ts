@@ -126,9 +126,12 @@ export function mapSpots(
   const cleared = save.progress.clearedAreaIds
   const playable = (id: string) => byId.has(id) && unlocked.includes(id)
   const playableIds = order.map((o) => o.id).filter(playable)
-  // いまここ：①進行中の run ②まだクリアしていない遊べるエリア ③遊べるエリアのうち最後のもの
+  // いまここ：①進行中の run ②最後に入ったエリア（遊べるとき。M16 の実機の指摘）
+  // ③まだクリアしていない遊べるエリア ④遊べるエリアのうち最後のもの
+  const last = save.progress.lastAreaId
   const here =
     save.run?.areaId ??
+    (last !== null && playable(last) ? last : undefined) ??
     playableIds.find((id) => !cleared.includes(id)) ??
     playableIds[playableIds.length - 1] ??
     null

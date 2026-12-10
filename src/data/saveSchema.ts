@@ -276,7 +276,7 @@ export const QuestionStatSchema = z
 export const SaveSchema = z.strictObject({
   /** crypto.randomUUID()（作るのは画面の側。ロジックは引数で受け取る） */
   id: nonEmpty,
-  schemaVersion: z.literal(5),
+  schemaVersion: z.literal(6),
   updatedAt: count,
   profile: z.strictObject({
     name: nonEmpty,
@@ -296,6 +296,8 @@ export const SaveSchema = z.strictObject({
      * クリア済みのエリアは、これを見ずに全ステージを選べる（M13 の D2）
      */
     reachedStage: z.record(z.string(), count),
+    /** 最後にステージを始めたエリア（地図の いまここ。M16 の実機の指摘、v6）。まだなければ null */
+    lastAreaId: nonEmpty.nullable(),
   }),
   run: RunStateSchema.nullable(),
   bestiary: z.record(

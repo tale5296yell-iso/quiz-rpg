@@ -3,7 +3,7 @@
 
 import { BATTLE } from './battle.ts'
 import type { TextEntry } from './entry.ts'
-import { FIELD } from './field.ts'
+import { FIELD, FIELD_AREA } from './field.ts'
 import { DIFFICULTY_TEXT, DISPLAY_TEXT, GENRE_TEXT, SPELL_TEXT } from './names.ts'
 import {
   COMMON,
@@ -30,6 +30,8 @@ export const PLACEHOLDER_SAMPLES: Readonly<Record<string, string>> = {
   /** モンスターの名前（6文字まで。BALANCE.contentLimits.monsterName） */
   monster: 'アイウエオカ',
   area: 'はじまりの{森|もり}',
+  /** ステージの名前（areas.json のいちばん長いもの） */
+  stage: '{水|みず}の {上|うえ}の {桟橋|さんばし}',
   genre: '{乗|の}り{物|もの}・しくみ',
   spell: 'まもりのたて',
   /** 選択肢（12文字まで。BALANCE.contentLimits.choice） */
@@ -94,6 +96,7 @@ export const TEXT_CATALOG: readonly CatalogItem[] = [
   ...group('status', STATUS),
   ...group('zukan', ZUKAN),
   ...group('field', FIELD),
+  ...nested('fieldArea', FIELD_AREA),
   ...group('settings', SETTINGS),
   ...group('storage', STORAGE),
   ...group('import', IMPORT),

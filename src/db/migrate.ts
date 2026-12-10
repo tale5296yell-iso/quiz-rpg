@@ -4,11 +4,12 @@
 // 移行の関数は unknown を受け取って unknown を返す（結果は、この後で Zod が検証する）。入力は書き換えない。
 // v2 は M12 で公開して確定した。v3 は M13 の仮公開（2026-12-09、版 a8e5f4e5）で家族の端末に入りうるので確定した。
 // v4（M13 のミッション）も M13 の2回目の仮公開（2026-12-09、版 a6ab8763）で家族の端末に入りうるので確定した。
-// v5（M15：まもりのたて・よびなおし・ボスの ためる攻撃）は、仮公開したら確定する。その後に形を変えるときは
-// v6 に上げ、MIGRATIONS[5] とテストを足す。
+// v5（M15：まもりのたて・よびなおし・ボスの ためる攻撃）は M15 の仮公開で確定した。
+// v6（M16 の実機の指摘：最後に入ったエリア）は、仮公開したら確定する。その後に形を変えるときは
+// v7 に上げ、MIGRATIONS[6] とテストを足す。
 
 /** 今のアプリが書く保存データの版（saveSchema.ts の schemaVersion と同じ） */
-export const CURRENT_SCHEMA_VERSION = 5
+export const CURRENT_SCHEMA_VERSION = 6
 
 export type Migration = (raw: unknown) => unknown
 
@@ -164,11 +165,23 @@ function migrateV4toV5(raw: unknown): unknown {
   return { ...raw, schemaVersion: 5, run, events }
 }
 
+/**
+ * v5 → v6（M16 の実機の指摘：地図の いまここ を「最後に入ったエリア」に）。進み具合に lastAreaId を足す。
+ * 進行中の run があればそのエリア、なければ null（null のときの いまここ は今までの決め方のまま）
+ */
+function migrateV5toV6(raw: unknown): unknown {
+  if (!isObject(raw)) return raw
+  const lastAreaId = isObject(raw.run) && typeof raw.run.areaId === 'string' ? raw.run.areaId : null
+  const progress = isObject(raw.progress) ? { ...raw.progress, lastAreaId } : raw.progress
+  return { ...raw, schemaVersion: 6, progress }
+}
+
 export const MIGRATIONS: MigrationTable = {
   1: migrateV1toV2,
   2: migrateV2toV3,
   3: migrateV3toV4,
   4: migrateV4toV5,
+  5: migrateV5toV6,
 }
 
 export type MigrateFailure = 'notObject' | 'noVersion' | 'newerVersion' | 'noMigration' | 'invalid'

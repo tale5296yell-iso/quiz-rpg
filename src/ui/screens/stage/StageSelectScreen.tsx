@@ -146,12 +146,21 @@ export function StageSelectScreen(props: PlayProps) {
         <MissionSheet
           key={sheetChip.index}
           title={
-            <Ruby
-              text={
-                sheetChip.boss ? say(STAGE.bossStage) : say(STAGE.name, { n: sheetChip.index + 1 })
-              }
-              mode={mode}
-            />
+            <>
+              <Ruby
+                text={
+                  sheetChip.boss
+                    ? say(STAGE.bossStage)
+                    : say(STAGE.name, { n: sheetChip.index + 1 })
+                }
+                mode={mode}
+              />
+              {sheetChip.name !== null ? (
+                <span className="msheet-stage-name">
+                  <Ruby text={sheetChip.name} mode={mode} />
+                </span>
+              ) : null}
+            </>
           }
           onClose={() => setOpen(null)}
           banner={

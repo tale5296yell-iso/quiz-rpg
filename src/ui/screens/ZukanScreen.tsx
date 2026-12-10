@@ -31,7 +31,7 @@ function Shadow({ art, catalog }: { readonly art: MonsterArtData; readonly catal
       </span>
     )
   }
-  const mask = `url("${view.base}")`
+  const mask = `url("${view.still}")`
   return (
     <span
       className="zk-shadow"

@@ -51,7 +51,7 @@ export function StageSelectScreen(props: PlayProps) {
     focusY: chip.boss ? bossBackdrop.focusY : fieldFocusY(cardField, ctx.content.art.backdrops),
   })
   const bossUrlOf = (chip: StageChip) =>
-    chip.boss && bossArt?.kind === 'image' ? bossArt.base : null
+    chip.boss && bossArt?.kind === 'image' ? bossArt.still : null
   const toMap = () => dispatch({ type: 'navigate', route: 'map', now: Date.now() })
   const go = () => {
     if (action === 'continue') dispatch({ type: 'navigate', route: 'play', now: Date.now() })

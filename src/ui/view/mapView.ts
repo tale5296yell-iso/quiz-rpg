@@ -203,7 +203,10 @@ export function areaCrowns(
   return { got, total }
 }
 
-/** 入り口のそばで跳ねるモンスター（出会ったザコ。points の数まで。M14 の D15） */
+/** 入り口のそばで跳ねるモンスターは1エリアに1匹（多いとごちゃつく。M18 の後の実機の指摘） */
+export const CRITTERS_PER_SPOT = 1
+
+/** 入り口のそばで跳ねるモンスター（出会ったザコ。max まで。M14 の D15） */
 export function spotCritters(spot: SpotView, save: Save, max: number): string[] {
   if (spot.area === undefined) return []
   return areaZakoIds(spot.area)

@@ -349,7 +349,8 @@
    リボンは深い赤（どの地の色の上でも見える） */
 .spot-clear {
   position: absolute;
-  right: -6px;
+  /* リボンの右の端の斜めから少し内へ（M18 の後の実機の指摘） */
+  right: 10px;
   top: -15px;
   z-index: 2;
   width: 24px;

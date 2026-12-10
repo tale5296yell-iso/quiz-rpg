@@ -21,6 +21,7 @@ import { Window } from '../../components/Window.tsx'
 import {
   areaCrowns,
   areaSheet,
+  CRITTERS_PER_SPOT,
   holdReveal,
   MAP_INSETS,
   type MapLayout,
@@ -94,7 +95,7 @@ export function MapScreen(props: MapScreenProps) {
   const critters = spots.flatMap((spot, i) => {
     const points = map?.backdrop.spots[i]?.critters ?? []
     if (layout === null) return []
-    return spotCritters(spot, save, points.length).flatMap((id, k) => {
+    return spotCritters(spot, save, Math.min(points.length, CRITTERS_PER_SPOT)).flatMap((id, k) => {
       const monster = ctx.index.monsterById.get(id)
       const point = points[k]
       const pos = point === undefined ? null : mapPointPos(layout, point)

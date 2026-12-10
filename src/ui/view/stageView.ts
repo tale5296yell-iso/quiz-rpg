@@ -88,7 +88,7 @@ export type StageSelectView = {
 }
 
 /**
- * テーマの一言（「歴史・地理に 弱い モンスターが 多い みたい」）。テーマが2つ以上なら「・」でつなぐ（M17 の D4。遺跡が初めて）
+ * テーマの一言（「歴史・地理に 弱い 敵が 多いよ」）。テーマが2つ以上なら「・」でつなぐ（M17 の D4。遺跡が初めて）
  */
 export function themeHint(theme: readonly GenreId[]): string {
   return say(MAP.theme, { genre: theme.map((g) => say(GENRE_TEXT[g].name)).join('・') })

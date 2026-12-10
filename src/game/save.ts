@@ -22,7 +22,7 @@ export type NewSaveParams = {
 export function newSave(params: NewSaveParams): Save {
   return {
     id: params.id,
-    schemaVersion: 4,
+    schemaVersion: 5,
     updatedAt: params.now,
     profile: {
       name: params.name,
@@ -159,15 +159,82 @@ export function isWeaknessKnown(save: Save, monsterId: string): boolean {
 }
 
 /**
+ * 次の敵の攻撃の量（ためていれば つよい こうげき。たてで防ぐ前の量。M15 の D2）。戦闘中でなければ null
+ */
+export function nextEnemyAttack(save: Save, ctx: GameContext): number | null {
+  const battle = save.run?.battle
+  if (battle === null || battle === undefined) return null
+  const monster = ctx.index.monsterById.get(battle.monsterId)
+  if (monster === undefined) return null
+  return monster.attack * (battle.charging ? ctx.balance.bossCharge.multiplier : 1)
+}
+
+/**
  * HP が危ないか（design.md 4.13：HP が敵の攻撃力以下）。ジャンル選択と出題中だけ。
  * 危険時の案内（HP バーの点滅、［じゅもん］を光らせる）に使う。
+ * ボスが ためていれば つよい こうげき の量で、たてが立っていれば危なくない（次の攻撃は 0。M15 の D2）
  */
 export function isHpDanger(save: Save, ctx: GameContext): boolean {
   const run = save.run
   const battle = run?.battle
   if (run === null || battle === null || battle === undefined) return false
   if (battle.phase !== 'selectGenre' && battle.phase !== 'question') return false
-  const monster = ctx.index.monsterById.get(battle.monsterId)
-  if (monster === undefined) return false
-  return run.hp > 0 && run.hp <= monster.attack * ctx.balance.danger.hpAtOrBelowEnemyAttackTimes
+  if (battle.shield) return false
+  const attack = nextEnemyAttack(save, ctx)
+  if (attack === null) return false
+  return run.hp > 0 && run.hp <= attack * ctx.balance.danger.hpAtOrBelowEnemyAttackTimes
+}
+
+// ── 今のプレイヤーへの知らせ（M15 の D4） ──
+
+/** 呪文を知らせた（覚えた）印。seenTips に入れる。戦闘で覚えたときも付ける */
+export function learnedTipId(spell: SpellId): string {
+  return `learned:${spell}`
+}
+
+/** 表を伸ばしてレベルが上がったことを知らせた印 */
+export const LEVEL_NOTICE_TIP = 'levelCapRaised'
+
+export type SpellNotice = {
+  /** まだ知らせていない、覚えている呪文（v0.3 で入った呪文だけ） */
+  readonly spells: readonly SpellId[]
+  /** M14 までの上限を越えて上がったレベル（知らせ済み・越えていなければ null） */
+  readonly level: number | null
+}
+
+/** 地図で出す「おぼえた！」の知らせ（なければ null） */
+export function pendingSpellNotice(save: Save, balance: Balance): SpellNotice | null {
+  const { level } = playerLevel(save.progress.exp, balance)
+  const seen = save.tutorial.seenTips
+  const spells = learnedSpells(level, balance).filter(
+    (id) => balance.spells[id].since === 'v0.3' && !seen.includes(learnedTipId(id)),
+  )
+  const levelUp =
+    level > balance.previousMaxLevel && !seen.includes(LEVEL_NOTICE_TIP) ? level : null
+  if (spells.length === 0 && levelUp === null) return null
+  return { spells, level: levelUp }
+}
+
+/** 知らせを見た（知らせた呪文とレベルの印を付ける） */
+export function markNoticeSeen(save: Save, notice: SpellNotice): Save {
+  const ids = [
+    ...notice.spells.map(learnedTipId),
+    ...(notice.level === null ? [] : [LEVEL_NOTICE_TIP]),
+  ]
+  return ids.reduce(markTipSeen, save)
+}
+
+/**
+ * 経験値が増えたときに付ける印（戦闘で覚えた v0.3 の呪文・上限を越えたレベル）。
+ * 勝利の画面で知らせたので、地図で重ねて知らせない
+ */
+export function noticeTipsOnLevelUp(
+  learned: readonly SpellId[],
+  level: number,
+  balance: Balance,
+): string[] {
+  return [
+    ...learned.filter((id) => balance.spells[id].since === 'v0.3').map(learnedTipId),
+    ...(level > balance.previousMaxLevel ? [LEVEL_NOTICE_TIP] : []),
+  ]
 }

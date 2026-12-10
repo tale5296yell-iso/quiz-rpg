@@ -186,7 +186,9 @@ describe('parseContent：絵の参照（M8 の D3）', () => {
         {
           ...AREA,
           art: areaArt,
-          stages: AREA.stages.map((st, i) => (i === 0 && field !== null ? { ...st, field } : st)),
+          stages: AREA.stages.map((st, i) =>
+            i === 0 && field !== null ? { ...st, fields: [field] } : st,
+          ),
         },
       ],
       art,
@@ -627,9 +629,9 @@ describe('parseContent：警告（content は返す）', () => {
       'rika に 2 種',
     ],
     [
-      '15 ボスの攻撃力と HP の増加',
-      withMonsters(replaceMonster('boss', { attack: 4 })),
-      'ボスの攻撃力（4）',
+      '15 ボスの攻撃力が、レベルごとの最大HPの増え（6）を越える（M15 の D5。全エリアのボス）',
+      withMonsters(replaceMonster('boss', { attack: 7 })),
+      'ボス boss の攻撃力（7）',
     ],
     ['16 Lv2 の必要経験値', withMonsters(replaceMonster('t1', { exp: 3 })), 'Lv2 の必要経験値'],
     [
@@ -687,6 +689,19 @@ describe('parseContent：警告（content は返す）', () => {
       ).toBe(true)
     })
   }
+
+  it('ボスの攻撃力が 6 以下なら、割り切れなくても警告しない（M15 の D5。割り切れる決まりを外した）', () => {
+    const result = parse(withMonsters(replaceMonster('boss', { attack: 4 })))
+    expect(messages(result, 'warning')).toEqual([])
+  })
+
+  it('ためる攻撃（charge）はボスだけ。ザコに付けるとエラー（M15 の D2）', () => {
+    expect(
+      messages(parse(withMonsters(replaceMonster('boss', { charge: true }))), 'error'),
+    ).toEqual([])
+    const zako = messages(parse(withMonsters(replaceMonster('t1', { charge: true }))), 'error')
+    expect(zako.join('\n')).toContain('ザコ t1 に charge があります')
+  })
 
   it('弱点の割合の範囲は balance で差し替えられる', () => {
     const balance: Balance = {

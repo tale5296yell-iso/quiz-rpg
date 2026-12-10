@@ -193,25 +193,29 @@ describe('AreaSchema', () => {
     expect(AreaSchema.safeParse({ ...area, ...patch }).success).toBe(false)
   })
 
-  it('背景を持てる（M8。道の絵は M13 でステージの field に移した）', () => {
+  const stage = {
+    zakoCount: 2,
+    monsterIds: ['kinokon-forest'],
+    missions: [{ kind: 'noMiss' }, { kind: 'quick', questions: 9 }, { kind: 'combo', combo: 2 }],
+  }
+
+  it('背景を持てる（M8。道の絵は M13 でステージに、M15 で並び fields に）', () => {
     const parsed = AreaSchema.parse({
       ...area,
-      stages: [
-        {
-          zakoCount: 2,
-          monsterIds: ['kinokon-forest'],
-          missions: [
-            { kind: 'noMiss' },
-            { kind: 'quick', questions: 9 },
-            { kind: 'combo', combo: 2 },
-          ],
-          field: 'forest-field-1',
-        },
-      ],
+      stages: [{ ...stage, fields: ['forest-field-1', 'forest-field-2'] }],
       art: { battle: 'forest-battle' },
     })
     expect(parsed.art?.battle).toBe('forest-battle')
-    expect(parsed.stages[0]?.field).toBe('forest-field-1')
+    expect(parsed.stages[0]?.fields).toEqual(['forest-field-1', 'forest-field-2'])
+  })
+
+  it('道の絵の並びは1枚以上。古い field は読まない（M15 の D7）', () => {
+    expect(AreaSchema.safeParse({ ...area, stages: [{ ...stage, fields: [] }] }).success).toBe(
+      false,
+    )
+    expect(
+      AreaSchema.safeParse({ ...area, stages: [{ ...stage, field: 'forest-field-1' }] }).success,
+    ).toBe(false)
   })
 })
 

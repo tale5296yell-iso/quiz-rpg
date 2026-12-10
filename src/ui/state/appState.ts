@@ -153,6 +153,8 @@ export type AppAction =
   | { readonly type: 'settings'; readonly open: boolean; readonly now: number }
   | { readonly type: 'confirmExit'; readonly open: boolean }
   | { readonly type: 'resetTutorial'; readonly playerId: string }
+  /** 地図の「おぼえた！」の知らせを閉じた（M15 の D4） */
+  | { readonly type: 'spellNoticeSeen'; readonly now: number }
   | { readonly type: 'setDevice'; readonly device: DeviceSettings }
   | { readonly type: 'clearLog'; readonly playerId: string | 'all' }
   | { readonly type: 'playbackDone'; readonly key: string; readonly now: number }

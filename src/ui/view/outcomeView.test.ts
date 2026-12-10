@@ -42,6 +42,12 @@ describe('outcomeView', () => {
     expect(v?.levelUp?.to).toBe(3)
     expect(v?.spellsLearned).toEqual(['futatsukeshi'])
     expect(v?.enemyHpLeft).toBeGreaterThan(0)
+    // 敗北の画面の主役「ここまで 削った」（M15 の D8）
+    const hp = v?.monster.hp ?? 0
+    expect(v?.dealtRatio).toBeCloseTo((hp - (v?.enemyHpLeft ?? 0)) / hp)
+    // 次のレベルまでのバー（今のレベルの中の進み。0〜1）
+    expect(v?.levelProgress).toBeGreaterThanOrEqual(0)
+    expect(v?.levelProgress).toBeLessThan(1)
   })
 
   it('ザコに勝つと経験値と進み具合が出る。弱点は判明していなければ null', () => {
@@ -50,6 +56,8 @@ describe('outcomeView', () => {
     const v = outcomeView(won, ctx)
     expect(v?.result).toBe('won')
     expect(v?.progress).toEqual({ defeated: 1, stages: 2 })
+    // 勝ったときは削った割合を出さない
+    expect(v?.dealtRatio).toBeNull()
     const monster = v?.monster
     const known = monster !== undefined && won.bestiary[monster.id]?.status === 'weaknessKnown'
     expect(v?.weakness).toBe(known ? monster?.weakness : null)

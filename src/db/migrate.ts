@@ -4,10 +4,11 @@
 // 移行の関数は unknown を受け取って unknown を返す（結果は、この後で Zod が検証する）。入力は書き換えない。
 // v2 は M12 で公開して確定した。v3 は M13 の仮公開（2026-12-09、版 a8e5f4e5）で家族の端末に入りうるので確定した。
 // v4（M13 のミッション）も M13 の2回目の仮公開（2026-12-09、版 a6ab8763）で家族の端末に入りうるので確定した。
-// 形を変えるときは v5 に上げ、MIGRATIONS[4] とテストを足す（実装レビューの必須）。
+// v5（M15：まもりのたて・よびなおし・ボスの ためる攻撃）は、仮公開したら確定する。その後に形を変えるときは
+// v6 に上げ、MIGRATIONS[5] とテストを足す。
 
 /** 今のアプリが書く保存データの版（saveSchema.ts の schemaVersion と同じ） */
-export const CURRENT_SCHEMA_VERSION = 4
+export const CURRENT_SCHEMA_VERSION = 5
 
 export type Migration = (raw: unknown) => unknown
 
@@ -137,7 +138,38 @@ function migrateV3toV4(raw: unknown): unknown {
   return { ...raw, schemaVersion: 4, records, run, events }
 }
 
-export const MIGRATIONS: MigrationTable = { 1: migrateV1toV2, 2: migrateV2toV3, 3: migrateV3toV4 }
+/** v4 の敵の攻撃のイベントに、つよい こうげき・たての印（なし）を足す（M15 の D6） */
+function migrateEventV4(event: unknown): unknown {
+  return isObject(event) && event.type === 'enemyAttack'
+    ? { ...event, charged: false, shielded: false, blocked: 0 }
+    : event
+}
+
+/**
+ * v4 → v5（M15：まもりのたて・よびなおし・ボスの ためる攻撃）。コンテンツを見ずに書ける形。
+ * 戦闘には、たて なし・よびなおし 未使用・敵の番 0・ためていない を足す（v4 の戦闘のボスは森で、ためる攻撃がない）。
+ * 敵の攻撃のイベントには、つよい こうげき でない・たてで防いでいない を足す（イベントは strictObject なので埋める）
+ */
+function migrateV4toV5(raw: unknown): unknown {
+  if (!isObject(raw)) return raw
+  const run = isObject(raw.run)
+    ? {
+        ...raw.run,
+        battle: isObject(raw.run.battle)
+          ? { ...raw.run.battle, shield: false, rerolled: false, enemyTurns: 0, charging: false }
+          : raw.run.battle,
+      }
+    : raw.run
+  const events = Array.isArray(raw.events) ? raw.events.map(migrateEventV4) : raw.events
+  return { ...raw, schemaVersion: 5, run, events }
+}
+
+export const MIGRATIONS: MigrationTable = {
+  1: migrateV1toV2,
+  2: migrateV2toV3,
+  3: migrateV3toV4,
+  4: migrateV4toV5,
+}
 
 export type MigrateFailure = 'notObject' | 'noVersion' | 'newerVersion' | 'noMigration' | 'invalid'
 

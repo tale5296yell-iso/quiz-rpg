@@ -34,7 +34,8 @@ export function remainingWrongChoices(save: Save): string[] {
 
 /**
  * その呪文を、今この場面で唱えられるか。
- * フィールド（run.battle が null）では いやし だけ。ひのたま は ジャンル選択のときだけで、ため の枠が空いているとき（R1・R2）
+ * フィールド（run.battle が null）では いやし だけ。ひのたま は ジャンル選択のときだけで、ため の枠が空いているとき（R1・R2）。
+ * よびなおし・まもりのたて は ジャンル選択のときだけ（M15 の D1・D2）
  */
 export function canCast(save: Save, spell: SpellId, ctx: GameContext): boolean {
   const run = save.run
@@ -61,9 +62,18 @@ export function canCast(save: Save, spell: SpellId, ctx: GameContext): boolean {
         battle.current.removed.length === 0 &&
         remainingWrongChoices(save).length >= ctx.balance.spells.futatsukeshi.removeCount
       )
-    default:
-      // よびなおし・まもりのたては v0.3 で実装する（習得もしない。D12）
-      return false
+    case 'yobinaoshi':
+      // ジャンル選択のとき、1ターンに1回。チュートリアル戦では弱点の候補が消えるので唱えない。
+      // 引き直しても同じ4つにしかならないとき（出せるジャンルが候補の数以下）も唱えない（M15 の D1）
+      return (
+        inSelect &&
+        !battle.isTutorial &&
+        !battle.rerolled &&
+        ctx.index.availableGenres.length > ctx.balance.genreChoicesPerTurn
+      )
+    case 'mamorinotate':
+      // ジャンル選択のとき、たてが立っていないとき（M15 の D2）
+      return inSelect && !battle.isTutorial && !battle.shield
   }
 }
 

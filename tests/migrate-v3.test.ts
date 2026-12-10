@@ -40,14 +40,17 @@ function toV3(save: ReturnType<typeof veteran>): unknown {
 
 describe('migrateSave：v3 → v4', () => {
   it('ステージの記録に王冠（まだ）を足し、ほかはそのまま。今の形として読める', () => {
-    expect(CURRENT_SCHEMA_VERSION).toBe(4)
-    // ステージ1をクリアして、ステージ2の途中（run あり）
+    // ステージ1をクリアして、ステージ2の途中（run あり。フィールドなので戦闘の v5 の項目はない）
     const cleared = toStageClear(enter(veteran(), ctx), ctx)
     const playing = act(cleared, { type: 'nextStage' }, ctx)
     const v3 = toV3(playing)
-    const result = migrateSave(v3)
+    const result = migrateSave(v3, { current: 4 })
     if (!result.ok) throw new Error(result.reason)
-    expect(SaveSchema.safeParse(result.raw).success).toBe(true)
+    expect(CURRENT_SCHEMA_VERSION).toBeGreaterThan(4)
+    // v4 の形の確かめは、今の版（v5）まで移して行う
+    const now = migrateSave(v3)
+    if (!now.ok) throw new Error(now.reason)
+    expect(SaveSchema.safeParse(now.raw).success).toBe(true)
     const decoded = decodeSave(v3, ctx)
     if (!decoded.ok) throw new Error(decoded.reason)
     const save = decoded.save

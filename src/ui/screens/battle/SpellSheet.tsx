@@ -7,19 +7,11 @@ import { say } from '../../../text/entry.ts'
 import { SPELL_TEXT } from '../../../text/names.ts'
 import { COMMON } from '../../../text/screens.ts'
 import { CmdButton } from '../../components/CmdButton.tsx'
-import { Icon, type IconName } from '../../components/Icon.tsx'
+import { Icon } from '../../components/Icon.tsx'
 import { Ruby } from '../../components/Ruby.tsx'
+import { SPELL_ICON } from '../../components/SpellCard.tsx'
 import { Window } from '../../components/Window.tsx'
 import type { BattleView } from '../../view/battleView.ts'
-
-const SPELL_ICON: Readonly<Record<SpellId, IconName>> = {
-  iyashi: 'heal',
-  miyaburu: 'eye',
-  futatsukeshi: 'book',
-  hinotama: 'fire',
-  mamorinotate: 'star',
-  yobinaoshi: 'bulb',
-}
 
 type Props = {
   readonly view: BattleView

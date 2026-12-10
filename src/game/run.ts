@@ -30,7 +30,7 @@ import {
 } from './questionPicker.ts'
 import { nextInt, type RngState, seedRng, shuffle } from './random.ts'
 import { floorByRate } from './rate.ts'
-import { lossStreakOf, spellsLearnedIn } from './save.ts'
+import { lossStreakOf, noticeTipsOnLevelUp, spellsLearnedIn } from './save.ts'
 import { canCast, canPrepareSpecial, healAmount, pickRemovedChoices } from './spells.ts'
 import { isLastStage, reachableStageIndex, stageAt, stageZakoDone } from './stages.ts'
 import type { GenreId, SpellId } from './types.ts'
@@ -368,6 +368,10 @@ function startBattle(
     questionCount: 0,
     current: null,
     prepared: null,
+    shield: false,
+    rerolled: false,
+    enemyTurns: 0,
+    charging: false,
   }
   const [genreOptions, rng] = makeGenreOptions(
     run.rngState,
@@ -542,6 +546,7 @@ function answer(c: BattleCtx, choice: string): Outcome | null {
           bestComboInRun: Math.max(base.bestComboInRun, comboAfter),
           battle: {
             ...c.battle,
+            ...turn?.battle,
             phase: 'result',
             current: answeredCurrent,
             enemyHp,
@@ -575,7 +580,13 @@ function answer(c: BattleCtx, choice: string): Outcome | null {
       combo: 0,
       gauge,
       damageTaken: base.damageTaken + turn.taken,
-      battle: { ...c.battle, phase: 'result', current: answeredCurrent, prepared: null },
+      battle: {
+        ...c.battle,
+        ...turn.battle,
+        phase: 'result',
+        current: answeredCurrent,
+        prepared: null,
+      },
     },
   }
   return { save, events }
@@ -583,27 +594,57 @@ function answer(c: BattleCtx, choice: string): Outcome | null {
 
 /**
  * 相手の番（交代制。M7 の D15）：相手の攻撃と、いやしの説明のきっかけ。
- * 答えの後、相手が生きていれば正解・不正解にかかわらず呼ぶ
+ * 答えの後、相手が生きていれば正解・不正解にかかわらず呼ぶ。
+ * ためる攻撃のボス（M15 の D2）は、every 回ごとに1回 ためて（その番は攻撃しない）、次の番に 攻撃力 × multiplier。
+ * まもりのたて が立っていれば、次の攻撃を1回 0 にして消える（ためる番では消えない）。
+ * taken は「受けた攻撃の量」（たてで防いだ分も数える。ノーダメージの記録を MP で買えないように）
  */
 function enemyTurn(c: BattleCtx): {
   hpAfter: number
   taken: number
   events: GameEvent[]
   tutorial: Save['tutorial']
+  battle: Pick<BattleState, 'enemyTurns' | 'charging' | 'shield'>
 } {
-  const hpAfter = Math.max(0, c.run.hp - c.monster.attack)
+  const enemyTurns = c.battle.enemyTurns + 1
+  const { every, multiplier } = c.ctx.balance.bossCharge
+  const chargeNow =
+    c.monster.charge === true && !c.battle.charging && enemyTurns % every === every - 1
+  if (chargeNow) {
+    return {
+      hpAfter: c.run.hp,
+      taken: 0,
+      events: [{ type: 'enemyCharge' }],
+      tutorial: c.save.tutorial,
+      battle: { enemyTurns, charging: true, shield: c.battle.shield },
+    }
+  }
+  const charged = c.battle.charging
+  const raw = c.monster.attack * (charged ? multiplier : 1)
+  const shielded = c.battle.shield
+  const damage = shielded ? 0 : raw
+  const hpAfter = Math.max(0, c.run.hp - damage)
   const events: GameEvent[] = [
-    { type: 'enemyAttack', damage: c.monster.attack, hpAfter, fatal: hpAfter === 0 },
+    {
+      type: 'enemyAttack',
+      damage,
+      hpAfter,
+      fatal: hpAfter === 0,
+      charged,
+      shielded,
+      blocked: shielded ? raw : 0,
+    },
   ]
   const showHealIntro = shouldShowHealIntro(c, hpAfter)
   if (showHealIntro) events.push({ type: 'tip', tip: 'healIntro' })
   return {
     hpAfter,
-    taken: c.run.hp - hpAfter,
+    taken: Math.min(c.run.hp, raw),
     events,
     tutorial: showHealIntro
       ? { ...c.save.tutorial, seenTips: [...c.save.tutorial.seenTips, 'healIntro'] }
       : c.save.tutorial,
+    battle: { enemyTurns, charging: false, shield: false },
   }
 }
 
@@ -637,6 +678,7 @@ function gainExp(
   const events: GameEvent[] = [{ type: 'expGained', amount, reason }]
   const hpGain = after.maxHp - before.maxHp
   const mpGain = after.maxMp - before.maxMp
+  let tutorial = save.tutorial
   if (after.level > before.level) {
     events.push({
       type: 'levelUp',
@@ -645,12 +687,18 @@ function gainExp(
       maxHpGain: hpGain,
       maxMpGain: mpGain,
     })
-    for (const spell of spellsLearnedBetween(before.level, after.level, ctx.balance)) {
+    const learned = spellsLearnedBetween(before.level, after.level, ctx.balance)
+    for (const spell of learned) {
       events.push({ type: 'spellLearned', spell })
     }
+    // 勝利の画面で知らせるので、地図の「おぼえた！」には出さない（M15 の D4）
+    const tips = noticeTipsOnLevelUp(learned, after.level, ctx.balance).filter(
+      (id) => !tutorial.seenTips.includes(id),
+    )
+    if (tips.length > 0) tutorial = { ...tutorial, seenTips: [...tutorial.seenTips, ...tips] }
   }
   return {
-    save: { ...save, progress: { ...save.progress, exp } },
+    save: { ...save, tutorial, progress: { ...save.progress, exp } },
     run: heal ? { ...run, hp: run.hp + hpGain, mp: run.mp + mpGain } : run,
     events,
   }
@@ -673,7 +721,14 @@ function resolveResult(c: BattleCtx): Outcome | null {
       run: {
         ...c.run,
         rngState: rng,
-        battle: { ...c.battle, phase: 'selectGenre', genreOptions, current: null },
+        // よびなおし は1ターンに1回（新しいターンで、また使える。M15 の D1）
+        battle: {
+          ...c.battle,
+          phase: 'selectGenre',
+          genreOptions,
+          current: null,
+          rerolled: false,
+        },
       },
     },
     events: [],
@@ -931,7 +986,34 @@ function castSpell(c: BattleCtx, spell: SpellId): Outcome | null {
         events: [{ type: 'spellCast', spell, removed }],
       }
     }
-    default:
-      return null
+    case 'yobinaoshi': {
+      // ジャンルの候補を、今の4つ以外から引き直す（足りなければ今のジャンルも。M15 の D1）
+      const [genreOptions, rng] = makeGenreOptions(
+        c.run.rngState,
+        c.battle.difficulty,
+        tutorialStarsOf(c.battle, c.monster),
+        { seenIds: c.save.questions.seenIds, recentIds: c.run.recentQuestionIds },
+        c.ctx,
+        c.battle.genreOptions.map((o) => o.genre),
+      )
+      return {
+        save: {
+          ...c.save,
+          run: {
+            ...c.run,
+            mp,
+            rngState: rng,
+            battle: { ...c.battle, genreOptions, rerolled: true },
+          },
+        },
+        events: [{ type: 'spellCast', spell }, { type: 'genreOptionsRefreshed' }],
+      }
+    }
+    case 'mamorinotate':
+      // 次の敵の攻撃を1回 0 にする（ためる番では消えない。M15 の D2）
+      return {
+        save: { ...c.save, run: { ...c.run, mp, battle: { ...c.battle, shield: true } } },
+        events: [{ type: 'spellCast', spell }],
+      }
   }
 }

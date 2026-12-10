@@ -90,6 +90,10 @@ export const MAP = {
   /** クリアした直後に地図の上に1回出す（D6） */
   clearedTitle: t('bubble', '<area> クリア！'),
   clearedBody: t('note', '{次|つぎ}の エリアは {準備中|じゅんびちゅう}だよ。{待|ま}っててね'),
+  /** 今のプレイヤーへの知らせ（M15 の D4）：新しい呪文と、上がったレベルの上限 */
+  spellNoticeTitle: t('bubble', '{新|あたら}しい {呪文|じゅもん}を {覚|おぼ}えた！'),
+  levelNoticeTitle: t('bubble', 'レベルの {上限|じょうげん}が {上|あ}がった！'),
+  levelNotice: t('note', 'Lv<level>に なったよ。もっと {強|つよ}く なれる！'),
   changePlayer: t('wide', 'プレイヤーを {変|か}える'),
 } as const
 
@@ -240,6 +244,9 @@ export const OUTCOME = {
 export const DEFEAT = {
   lost: t('bubble', 'やられて しまった…'),
   bossHpLeft: t('label', 'ボスの {残|のこ}り HP <hp>'),
+  /** 敗北の画面の主役（M15 の D8）：ボスは「ここまで 削った」のバー、ザコはそのステージで倒した数 */
+  dealt: t('label', 'ここまで {削|けず}った！'),
+  zakoDefeated: t('label', 'この ステージで <n>{匹|ひき} {倒|たお}した'),
   keepGrowth: t('note', 'レベルと {経験値|けいけんち}は {減|へ}らないよ'),
   /** ボスに負けても経験値をもらえたとき（「負けても育った」を因果で伝える） */
   expFromBoss: t('bubble', '{戦|たたか}った ぶん {経験値|けいけんち}を もらえた！'),

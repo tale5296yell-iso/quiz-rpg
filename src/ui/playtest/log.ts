@@ -635,7 +635,10 @@ export function summarizeLog(player: PlayerLog, formatTime: (at: number) => stri
       `- ${SPELL_NAMES[spell]}：${spells.filter((s) => s.spell === spell).length}回 / 機会 ${opp.filter((o) => o.spell === spell).length}`,
     )
   }
-  lines.push(`- ${SPELL_NAMES.hinotama}：${spells.filter((s) => s.spell === 'hinotama').length}回`)
+  // ひのたま と、v0.3 の呪文（M15）は回数だけ
+  for (const spell of ['hinotama', 'yobinaoshi', 'mamorinotate'] as const) {
+    lines.push(`- ${SPELL_NAMES[spell]}：${spells.filter((s) => s.spell === spell).length}回`)
+  }
   lines.push(`- ひっさつを ためた：${pick(e, 'special').length}回`)
   lines.push(`- じゅもんメニューを開いて、唱えずに閉じた：${pick(e, 'spellMenuClosed').length}回`)
   lines.push(

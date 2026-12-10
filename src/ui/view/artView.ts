@@ -98,7 +98,11 @@ export function areaArtUrls(
     const monster = monsterById.get(id)
     return monster === undefined ? [] : monsterArtUrls(monster.art, catalog, urls)
   })
-  const backdrops = [area.art?.battle, area.art?.boss, ...area.stages.map((s) => s.field)]
+  const backdrops = [
+    area.art?.battle,
+    area.art?.boss,
+    ...area.stages.flatMap((s) => s.fields ?? []),
+  ]
     .filter((name): name is string => name !== undefined)
     .flatMap((name) => {
       const found = urls[backdropFile(name)]

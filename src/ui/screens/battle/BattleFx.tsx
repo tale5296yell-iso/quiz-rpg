@@ -84,6 +84,22 @@ export function ScreenFx({
     case 'enemyAttack':
       body = <i className="bfx-red" />
       break
+    // ボスの ためる攻撃とたて（M15 の D2）
+    case 'enemyStrong':
+      body = <i className="bfx-red bfx-red-strong" />
+      break
+    case 'enemyCharge':
+      body = <i className="bfx-charge-dim" />
+      break
+    case 'shieldBlock':
+      body = (
+        <i className="bfx-flash bfx-flash-blue" style={{ animationDelay: '0.25s', opacity: 0 }} />
+      )
+      break
+    case 'shieldCast':
+    case 'yobinaoshi':
+      body = <i className="bfx-flash bfx-flash-blue" />
+      break
     case 'attack':
       // ひっさつ の当たった瞬間：白く光る
       body = cue.attackKind === 'special' ? <i className="bfx-flash bfx-flash-hit" /> : null
@@ -221,6 +237,14 @@ export function MonsterFx({
         </>
       )
     }
+  } else if (cue.kind === 'enemyCharge') {
+    // 赤い気が外から集まる
+    body = (
+      <>
+        <i className="bfx-charge-aura" />
+        {particles('bfx-gather', 110, 90, 0, 0.1)}
+      </>
+    )
   } else if (cue.kind === 'defeated') {
     body = (
       <>
@@ -247,7 +271,19 @@ export function StatusFx({
 }) {
   if (cue === null) return null
   let body: ReactNode = null
-  if (cue.kind === 'enemyAttack' && cue.amount !== null) {
+  if (cue.kind === 'shieldCast') {
+    body = <i className="bfx-shield" />
+  } else if (cue.kind === 'shieldBlock') {
+    // 敵が前に出た後に たてが光り、ダメージの数の代わりに「ふせいだ！」
+    body = (
+      <>
+        <i className="bfx-shield bfx-shield-block" />
+        <b className="bfx-dmg bfx-dmg-block" style={delay(0.3)}>
+          {toPlainText(say(BATTLE.blocked))}
+        </b>
+      </>
+    )
+  } else if ((cue.kind === 'enemyAttack' || cue.kind === 'enemyStrong') && cue.amount !== null) {
     body = (
       <b className="bfx-dmg bfx-dmg-me" style={delay(0.3)}>
         {cue.amount}

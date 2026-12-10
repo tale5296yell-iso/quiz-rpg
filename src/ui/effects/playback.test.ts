@@ -28,6 +28,8 @@ function cue(kind: CueKind, text = '', typed = false): Cue {
     combo: 0,
     gauge: 0,
     prepared: null,
+    shield: false,
+    charging: false,
     level: 1,
     maxHp: 10,
     maxMp: 5,

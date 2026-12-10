@@ -21,6 +21,8 @@ const cue = (kind: CueKind): Cue => ({
   combo: 0,
   gauge: 0,
   prepared: null,
+  shield: false,
+  charging: false,
   level: 1,
   maxHp: 1,
   maxMp: 0,

@@ -52,6 +52,7 @@ export type QuestionHistory = {
  * チュートリアル戦では、弱点のジャンル（問題があれば）を必ず入れる。
  * ★の先出しなら、候補ごとに★も決める。見せる★は、抽選した★から 問題を選ぶ手順 (1)〜(4) で実際に出る★にする
  * （ボタンの★と出る問題の★を必ずそろえる。★5 を見尽くしたジャンルで ★2 が出て、ひっさつが 4 しか入らなかった。ユーザーの指摘）
+ * avoid のジャンルは、ほかで足りなければ使う（よびなおし で今の4つ以外から引き直す。M15 の D1）
  */
 export function makeGenreOptions(
   rng: RngState,
@@ -59,6 +60,7 @@ export function makeGenreOptions(
   tutorial: TutorialStars | null,
   history: QuestionHistory,
   ctx: GameContext,
+  avoid: readonly GenreId[] = [],
 ): RngResult<GenreOption[]> {
   const available = ctx.index.availableGenres
   const count = Math.min(ctx.balance.genreChoicesPerTurn, available.length)
@@ -71,9 +73,16 @@ export function makeGenreOptions(
     genres = ordered
     state = r2
   } else {
-    const [picked, r1] = sample(state, available, count)
-    genres = picked
-    state = r1
+    const fresh = available.filter((g) => !avoid.includes(g))
+    const [picked, r1] = sample(state, fresh, Math.min(count, fresh.length))
+    const [extra, r2] = sample(
+      r1,
+      available.filter((g) => avoid.includes(g)),
+      count - picked.length,
+    )
+    const [ordered, r3] = extra.length === 0 ? [picked, r2] : shuffle(r2, [...picked, ...extra])
+    genres = ordered
+    state = r3
   }
   if (!ctx.balance.starPreview) {
     return [genres.map((genre) => ({ genre })), state]

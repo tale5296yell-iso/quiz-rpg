@@ -14,7 +14,7 @@
           "mokomoko-forest",
           "piyokoro-forest"
         ],
-        "field": "forest-field-1",
+        "fields": ["forest-field-1"],
         "missions": [
           {
             "kind": "weakness",
@@ -38,7 +38,7 @@
           "hanapyon-forest",
           "maimain-forest"
         ],
-        "field": "forest-field-2",
+        "fields": ["forest-field-1", "forest-field-2"],
         "missions": [
           {
             "kind": "variety",
@@ -63,7 +63,7 @@
           "bunbun-forest",
           "donguri-forest"
         ],
-        "field": "forest-field-2",
+        "fields": ["forest-field-2"],
         "missions": [
           {
             "kind": "special",
@@ -86,7 +86,7 @@
           "nossori-forest",
           "fukuron-forest"
         ],
-        "field": "forest-field-3",
+        "fields": ["forest-field-2", "forest-field-3"],
         "missions": [
           {
             "kind": "combo",
@@ -110,7 +110,7 @@
           "fukuron-forest",
           "bunbun-forest"
         ],
-        "field": "forest-field-4",
+        "fields": ["forest-field-3", "forest-field-4"],
         "missions": [
           {
             "kind": "stars",

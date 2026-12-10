@@ -470,6 +470,18 @@
   padding-left: 9px;
   animation: q-blink 1s ease-in-out infinite;
 }
+/* ボスが ためている（M15 の D2）：赤い縁で点滅させず、色と文字で示す */
+.chip-charge {
+  background: linear-gradient(180deg, #7a1a3a, #3a0818);
+  color: #ffe0e0;
+  border: 1.5px solid #ff7a8a;
+}
+/* まもりのたてが立っている（青） */
+.chip-shield {
+  background: linear-gradient(180deg, #2a6ab0, #0f2c5a);
+  color: #e6f4ff;
+  border: 1.5px solid #a6dcff;
+}
 .chip-magic {
   background: linear-gradient(180deg, #3a3a7a, #1a1840);
   color: #fff3c0;
@@ -736,7 +748,7 @@
   left: 8px;
   right: 8px;
   z-index: 6;
-  padding: 14px 12px 12px;
+  padding: 10px 12px 10px;
   animation: q-rise 0.18s ease-out;
 }
 .sheet-top {
@@ -752,7 +764,7 @@
   color: #a6dcff;
 }
 .sheet-group {
-  margin: 8px 4px 5px;
+  margin: 6px 4px 4px;
   font-size: 13px;
   color: #ffe2a0;
 }
@@ -1349,6 +1361,10 @@
   .over-ray,
   .clr-hero-art,
   .clr-gain,
+  .clr-spells,
+  .nlv,
+  .clr-medals i,
+  .dealt-bar i,
   .rrow,
   .rnote,
   .rgrid,
@@ -1359,5 +1375,235 @@
   .qbar-fill,
   .qbar-lag {
     transition: none;
+  }
+}
+
+/* ---------- 呪文の札（M15 の D8・D4）：勝利の画面の主役・ごほうびの窓の中・地図の知らせ ---------- */
+.scard-list {
+  display: grid;
+  gap: 10px;
+  margin: 4px 0 12px;
+}
+.scard {
+  color: #fff8e6;
+}
+.scard-big {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px 12px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #3a3a7a, #1a1840);
+  border: 2px solid #c9b0ff;
+  box-shadow:
+    0 0 0 2px rgb(20 10 40 / 0.6),
+    0 0 18px rgb(201 176 255 / 0.55);
+}
+.scard-head {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+}
+.scard-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #fff6c0, #ffc23a 55%, #a8620f);
+  color: #3a1a00;
+}
+.scard-icon svg {
+  width: 24px;
+  height: 24px;
+}
+.scard-name {
+  font-size: 20px;
+  letter-spacing: 0.04em;
+  color: #fff3a0;
+}
+.scard-mp {
+  font-size: 13px;
+  font-weight: 700;
+  color: #c9e6ff;
+  white-space: nowrap;
+}
+.scard-body {
+  font-size: 15px;
+  line-height: 1.5;
+}
+.scard-when {
+  justify-self: start;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: rgb(255 255 255 / 0.12);
+  color: #e6dcff;
+}
+.scard-note {
+  font-size: 13px;
+  color: #d6cfee;
+}
+.scard-small {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgb(58 58 122 / 0.85);
+  border: 1.5px solid #c9b0ff;
+}
+.scard-small .scard-icon {
+  width: 28px;
+  height: 28px;
+}
+.scard-small .scard-icon svg {
+  width: 17px;
+  height: 17px;
+}
+.scard-small .scard-name {
+  font-size: 16px;
+}
+
+/* ---------- 4つの結果の画面の共通の部品（M15 の D8。components/Reward.tsx） ---------- */
+/* 次のレベルまで：数と、今のレベルの中の進みのバー */
+.nlv {
+  display: grid;
+  gap: 4px;
+  padding: 2px 4px 0;
+  animation: q-row-in 0.4s ease-out both;
+  animation-delay: calc(0.7s + var(--d, 0) * 0.3s);
+}
+.nlv-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #c4d4da;
+}
+.nlv-bar {
+  position: relative;
+  display: block;
+  height: 8px;
+  border-radius: 999px;
+  background: #0b1a24;
+  border: 1px solid #5a4a20;
+  overflow: hidden;
+}
+.nlv-bar i {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transform: scaleX(var(--p, 0));
+  background: linear-gradient(90deg, #f0c75a, #fff3b0);
+}
+/* ごほうびの窓の中の、覚えた呪文の小さな札 */
+.clr-spells {
+  display: grid;
+  gap: 6px;
+  animation: q-row-in 0.4s ease-out both;
+  animation-delay: calc(0.7s + var(--d, 0) * 0.3s);
+}
+/* 主役：覚えた呪文の札（大） */
+.clr-hero-spell {
+  flex: 0 0 auto;
+  justify-content: center;
+  gap: 10px;
+  container-type: normal;
+  align-items: stretch;
+}
+.clr-hero-spell::before {
+  display: none;
+}
+.clr-hero-spell .scard-big {
+  animation: q-pop-in 0.6s 0.2s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+/* 主役：倒した数のメダル（ステージクリア・ザコに負けたとき） */
+.clr-hero-medals,
+.clr-hero-dealt {
+  flex: 0 0 auto;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px 0;
+  container-type: normal;
+}
+.clr-hero-medals::before,
+.clr-hero-dealt::before {
+  display: none;
+}
+.clr-medals {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.clr-medals i {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #0b1a24;
+  border: 2px solid #5a4a20;
+  color: #5a4a20;
+  animation: q-pop-in 0.5s ease-out both;
+  animation-delay: calc(0.3s + var(--i, 0) * 0.12s);
+}
+.clr-medals i.on {
+  background: radial-gradient(circle at 40% 35%, #fff6c0, #ffc23a 55%, #a8620f);
+  border-color: #fff3b0;
+  color: #5a2a00;
+  box-shadow: 0 0 10px rgb(255 214 110 / 0.5);
+}
+.clr-hero-medals .clr-medals svg {
+  width: 22px;
+  height: 22px;
+}
+/* 主役：ボスに負けたとき「ここまで 削った！」のバー（赤から金へ） */
+.dealt-bar {
+  position: relative;
+  display: block;
+  width: min(300px, 100%);
+  height: 16px;
+  border-radius: 999px;
+  background: #2a0a10;
+  border: 2px solid #c9a040;
+  overflow: hidden;
+}
+.dealt-bar i {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transform: scaleX(var(--p, 0));
+  background: linear-gradient(90deg, #ff7a3a, #ffd25a);
+  animation: dealt-fill 0.9s 0.4s ease-out both;
+}
+.dealt-sub {
+  font-size: 13px;
+  font-weight: 700;
+  color: #c4d4da;
+}
+@keyframes dealt-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+/* 敗北の画面：ボタンを縦に並べる */
+.clr.dft {
+  gap: 10px;
+}
+@media (max-height: 700px) {
+  .clr-medals i {
+    width: 32px;
+    height: 32px;
+  }
+  .clr-medals i svg {
+    width: 18px;
+    height: 18px;
+  }
+  .clr-hero-spell .scard-big {
+    padding: 8px 12px;
+    gap: 4px;
   }
 }

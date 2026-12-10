@@ -288,7 +288,7 @@ function checkArt(
         : []),
       ...(area.art?.boss !== undefined ? [[area.art.boss, 'battle'] as [string, 'battle']] : []),
       ...area.stages.flatMap((stage): [string, 'field'][] =>
-        stage.field === undefined ? [] : [[stage.field, 'field']],
+        (stage.fields ?? []).map((name): [string, 'field'] => [name, 'field']),
       ),
       ...(area.art?.sheet !== undefined ? [[area.art.sheet, 'sheet'] as [string, 'sheet']] : []),
     ]
@@ -486,6 +486,17 @@ function checkAreas(
     if (boss !== undefined && theme.includes(boss.weakness)) {
       warning(where, `ボス ${boss.id} の弱点（${boss.weakness}）が、テーマのジャンルです`)
     }
+    // 7.1（M15 の D5）：レベルが1つ上がるたびに、ボスに耐えられる回数が1回以上増える
+    if (boss !== undefined && boss.attack > balance.player.hpPerLevel) {
+      warning(
+        where,
+        `ボス ${boss.id} の攻撃力（${boss.attack}）が、レベルアップ時の最大HPの増加（${balance.player.hpPerLevel}）を越えています（design.md 7.1）`,
+      )
+    }
+    // ためる攻撃はボスだけ（M15 の D2）
+    for (const m of zako) {
+      if (m.charge === true) error(where, `ザコ ${m.id} に charge があります（ボスだけに付けます）`)
+    }
     const others = zako.filter((m) => !theme.includes(m.weakness))
     const counts = new Map<GenreId, number>()
     for (const m of others) counts.set(m.weakness, (counts.get(m.weakness) ?? 0) + 1)
@@ -507,13 +518,6 @@ function checkAreas(
   const where = `areas.json ${first.id}`
   if (first.tutorialMonsterId === undefined) {
     error(where, '最初のエリアには tutorialMonsterId が必要です')
-  }
-  const boss = monsterById.get(first.bossId)
-  if (boss !== undefined && balance.player.hpPerLevel % boss.attack !== 0) {
-    warning(
-      where,
-      `ボスの攻撃力（${boss.attack}）で、レベルアップ時の最大HPの増加（${balance.player.hpPerLevel}）が割り切れません（design.md 7.1）`,
-    )
   }
   const zakoExp = (first.stages[0]?.monsterIds ?? []).flatMap(
     (id) => monsterById.get(id)?.exp ?? [],

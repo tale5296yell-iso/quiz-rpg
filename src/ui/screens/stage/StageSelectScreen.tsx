@@ -36,7 +36,7 @@ export function StageSelectScreen(props: PlayProps) {
   const [open, setOpen] = useState<number | null>(null)
   if (area === undefined || view === null) return null
   const index = open ?? selected ?? view.defaultIndex
-  const cardField = area.stages[0]?.field
+  const cardField = area.stages[0]?.fields?.[0]
   const action = stageAction(view, index, save)
   const theme = themeOf(area.id)
   const sheetArt = areaSheetArt(area, ctx.content.art, ART_URLS)

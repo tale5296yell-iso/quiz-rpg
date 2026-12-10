@@ -14,7 +14,10 @@ export type SpellBalance = {
   readonly learnLevel: number
   /** 消費MP */
   readonly mpCost: number
-  /** 最初に入る版。'v0.3' は未実装（習得しない。M2 の D12） */
+  /**
+   * 最初に入る版。M15 で v0.3 の呪文も実装した（M2 の D12 の「v0.3 は習得しない」はなくした）。
+   * 'v0.3' の呪文は、M15 の前に習得 Lv を越えていたプレイヤーに地図で知らせる（M15 の D4）
+   */
   readonly since: 'v0.1' | 'v0.2' | 'v0.3'
 }
 
@@ -40,8 +43,21 @@ export type Balance = {
     readonly baseMp: number
     readonly mpPerLevel: number
   }
-  /** 累計の必要経験値。index = レベル - 1。v0.1 のレベル上限は、この配列の長さ */
+  /** 累計の必要経験値。index = レベル - 1。レベルの上限は、この配列の長さ */
   readonly expTable: readonly number[]
+  /**
+   * M14 までのレベルの上限（表が Lv10 までだった）。これを越えたプレイヤーには、地図で「レベルが 上がった」を
+   * 1回知らせる（表を伸ばして、貯まっていた経験値がレベルに変わるため。M15 の D4）
+   */
+  readonly previousMaxLevel: number
+  /**
+   * ボスの ためる攻撃（monsters.json の charge が true のボスだけ。M15 の D2）。
+   * 敵の番を数え、every 回ごとに1回 ためて（その番は攻撃しない）、次の番に 攻撃力 × multiplier
+   */
+  readonly bossCharge: {
+    readonly every: number
+    readonly multiplier: number
+  }
   /** ボス敗北時の経験値 = ボスの経験値 × 与ダメ ÷ 最大HP × この値（切り捨て） */
   readonly bossDefeatExpRate: number
   /** エリア内で同じ問題を出さない、直近の問題数 */
@@ -119,7 +135,9 @@ export const BALANCE = {
     baseMp: 5,
     mpPerLevel: 1,
   },
-  expTable: [0, 8, 24, 45, 70, 98, 135, 180, 235, 300],
+  expTable: [0, 8, 24, 45, 70, 98, 135, 180, 235, 300, 380, 470, 570, 680, 800],
+  previousMaxLevel: 10,
+  bossCharge: { every: 4, multiplier: 3 },
   bossDefeatExpRate: 1,
   recentQuestionWindow: 20,
   sansuMaxRetries: 20,

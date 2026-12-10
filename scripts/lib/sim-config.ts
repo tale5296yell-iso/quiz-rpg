@@ -62,6 +62,17 @@ export type Scenario = {
   readonly policy: Omit<SimPolicy, 'knowledge'>
   /** BALANCE を差し替える項目（ボス敗北時の経験値なし、★の先出しなど） */
   readonly balance?: Partial<Pick<Balance, 'bossDefeatExpRate' | 'starPreview'>>
+  /** ボスの ためる攻撃を外す（参考の行「ためる攻撃なし」。M15 の D9） */
+  readonly noCharge?: boolean
+}
+
+/** sim で遊ばせるエリア（森 → 仮のエリア2 → 仮のエリア3 と続けて遊ぶ。M15 の D9。scripts/lib/sim-areas.ts） */
+export const SIM_AREA_IDS = ['forest', 'cave', 'ruins'] as const
+export type SimAreaId = (typeof SIM_AREA_IDS)[number]
+export const SIM_AREA_LABELS: Readonly<Record<SimAreaId, string>> = {
+  forest: '森',
+  cave: 'エリア2（仮）',
+  ruins: 'エリア3（仮）',
 }
 
 /**
@@ -73,6 +84,9 @@ export const KID_POLICY: Omit<SimPolicy, 'knowledge'> = {
   afterBossLoss: 'retry',
   special: 'whenFull',
   attackSpell: 'whenever',
+  // M15：ボスが ためたら たて、候補がどれも★3 以上なら よびなおし（どちらも いやし の MP を残すとき）
+  shield: 'whenCharging',
+  reroll: 'noEasy',
 }
 
 /** 大人の方針：知っている中で最大の★（期待ダメージが最大）、★3 以上で ひっさつ、ひのたま は使わない */
@@ -82,6 +96,9 @@ export const ADULT_POLICY: Omit<SimPolicy, 'knowledge'> = {
   afterBossLoss: 'retry',
   special: 'whenFullStar3',
   attackSpell: 'none',
+  // M15：ボスが ためたら たて、弱点が判明していて候補にないなら よびなおし
+  shield: 'whenCharging',
+  reroll: 'noWeakness',
 }
 
 export const policyOf = (player: PlayerId) => (player === 'adult' ? ADULT_POLICY : KID_POLICY)
@@ -95,6 +112,10 @@ export const REF = {
   bestHinotama: '最善＋ひのたま',
   reserveHeal: 'ひのたまは いやし分を残す',
   previewOff: '★の先出しオフ',
+  noShield: '救済の比較：たてなし',
+  alwaysShield: '毎回たて',
+  noReroll: 'よびなおしなし',
+  noCharge: 'ためる攻撃なし',
 } as const
 
 const PLAYER_IDS: readonly PlayerId[] = ['low', 'mid', 'adult']
@@ -167,6 +188,18 @@ export function scenarios(questions: 'synthetic' | 'production'): Scenario[] {
       ref('ボス敗北時の経験値なし', p, { balance: { bossDefeatExpRate: 0 } }),
     ]),
     ref('ジャンルをランダムに選ぶ', 'mid', { policy: { ...KID_POLICY, genreChoice: 'random' } }),
+    // M15：まもりのたて・よびなおし・ためる攻撃（エリア2・3 で意味がある。D9）
+    ...(['low', 'mid'] as const).map((p) =>
+      ref(REF.noShield, p, { policy: { ...KID_POLICY, shield: 'none' } }),
+    ),
+    ref(REF.alwaysShield, 'mid', { policy: { ...KID_POLICY, shield: 'always' } }),
+    ref(REF.noCharge, 'mid', { noCharge: true }),
+    ref(REF.noReroll, 'mid', { policy: { ...KID_POLICY, reroll: 'none' } }),
+    ref(REF.noReroll, 'adult', {
+      difficulty: 'challenge',
+      policy: { ...ADULT_POLICY, reroll: 'none' },
+    }),
+    ref('よびなおしあり（大人・ちょうせん）', 'adult', { difficulty: 'challenge' }),
   ]
   if (questions === 'synthetic') {
     reference.push(
@@ -188,8 +221,13 @@ export type Target = {
     | 'questionsMean'
     | 'stage1FirstTry'
     | 'zakoLossMean'
+    | 'zakoBattleQuestionsMean'
+    | 'stageQuestionsMean'
+    | 'firstBossLevelMean'
   readonly min?: number
   readonly max?: number
+  /** どのエリアの目安か（省略すると森。M15 の D9） */
+  readonly area?: SimAreaId
 }
 
 // ステージ制の合格の目安（M13 の D6。design.md 7.3）
@@ -249,6 +287,100 @@ export const TARGETS: readonly Target[] = [
     metric: 'questionsMean',
     max: 90,
   },
+  // 森のボスに着く Lv の目安（M15 の D3。表を Lv15 まで延ばしたので、エリアごとの目安を置く）
+  {
+    label: 'ボスに着く Lv（平均）',
+    player: 'mid',
+    difficulty: 'relaxed',
+    metric: 'firstBossLevelMean',
+    min: 5,
+    max: 7,
+  },
+  // エリア2・3（仮。M15 の D9。design.md 7.3）
+  ...(['cave', 'ruins'] as const).flatMap((area): Target[] => [
+    {
+      label: 'ボスへの初挑戦で勝つ割合',
+      player: 'mid',
+      difficulty: 'relaxed',
+      metric: 'bossFirstTryWin',
+      min: 0.2,
+      max: 0.7,
+      area,
+    },
+    {
+      label: 'ボスに3回以上負ける割合',
+      player: 'mid',
+      difficulty: 'relaxed',
+      metric: 'bossLoss3Plus',
+      max: 0.1,
+      area,
+    },
+    {
+      label: 'ボスに3回以上負ける割合',
+      player: 'low',
+      difficulty: 'relaxed',
+      metric: 'bossLoss3Plus',
+      max: 0.15,
+      area,
+    },
+    {
+      label: 'ステージ1を はじめての挑戦で クリアする割合',
+      player: 'low',
+      difficulty: 'relaxed',
+      metric: 'stage1FirstTry',
+      min: 0.9,
+      area,
+    },
+    {
+      label: 'ザコに負ける回数（平均）',
+      player: 'low',
+      difficulty: 'relaxed',
+      metric: 'zakoLossMean',
+      max: 1.5,
+      area,
+    },
+    {
+      label: 'ボスへの初挑戦で勝つ割合',
+      player: 'adult',
+      difficulty: 'challenge',
+      metric: 'bossFirstTryWin',
+      min: 0.85,
+      area,
+    },
+    {
+      label: 'クリアまでの問題数（平均）',
+      player: 'mid',
+      difficulty: 'relaxed',
+      metric: 'questionsMean',
+      max: area === 'cave' ? 125 : 160,
+      area,
+    },
+    {
+      label: 'ザコ1戦の問題数（平均）',
+      player: 'mid',
+      difficulty: 'relaxed',
+      metric: 'zakoBattleQuestionsMean',
+      max: 7,
+      area,
+    },
+    {
+      label: '1ステージの問題数（平均）',
+      player: 'mid',
+      difficulty: 'relaxed',
+      metric: 'stageQuestionsMean',
+      max: 30,
+      area,
+    },
+    {
+      label: 'ボスに着く Lv（平均）',
+      player: 'mid',
+      difficulty: 'relaxed',
+      metric: 'firstBossLevelMean',
+      min: area === 'cave' ? 8 : 11,
+      max: area === 'cave' ? 10 : 13,
+      area,
+    },
+  ]),
 ]
 
 export const SIM_DEFAULTS = {

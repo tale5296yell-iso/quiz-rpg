@@ -247,6 +247,8 @@ export const MonsterSchema = z.strictObject({
   art: MonsterArtSchema,
   /** 図鑑の説明文（ふりがな記法つき） */
   description: nonEmpty,
+  /** ためる攻撃をする（ボスだけ。間隔と強さは BALANCE.bossCharge。M15 の D2） */
+  charge: z.literal(true).optional(),
 })
 export type Monster = z.infer<typeof MonsterSchema>
 
@@ -282,8 +284,11 @@ export const StageSchema = z.strictObject({
   zakoCount: positiveInt,
   /** このステージに出るザコ（ステージに入るとき、ここから zakoCount 体を選ぶ） */
   monsterIds: z.array(slug).min(1).refine(unique, 'monsterIds が重複しています'),
-  /** 道の絵（art.json の backdrops のキー）。前のステージと同じ絵なら夕暮れの色を重ねる */
-  field: slug.optional(),
+  /**
+   * 道の絵（art.json の backdrops のキー）の並び。i 体目の前の道は fields[floor(i × 枚数 ÷ zakoCount)]、
+   * ボスの手前は最後の絵（倒すたびに道が進む。M15 の D7）
+   */
+  fields: z.array(slug).min(1).optional(),
   /** ミッション（3つ。M13 の 7.2） */
   missions: z.array(MissionSchema).length(3),
 })

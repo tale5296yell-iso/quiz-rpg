@@ -8,13 +8,14 @@ import { type CSSProperties, useState } from 'react'
 import { backdropFile, mapTileFiles } from '../../../data/art.ts'
 import { toPlainText } from '../../../data/furigana.ts'
 import { ART_URLS } from '../../../data/load.ts'
-import { playerStatus } from '../../../game/save.ts'
+import { pendingSpellNotice, playerStatus } from '../../../game/save.ts'
 import { say } from '../../../text/entry.ts'
 import { COMMON, MAP, MAP_UPCOMING, STORAGE } from '../../../text/screens.ts'
 import { Bar } from '../../components/Bar.tsx'
 import { CmdButton } from '../../components/CmdButton.tsx'
 import { Emblem, Icon } from '../../components/Icon.tsx'
 import { Ruby } from '../../components/Ruby.tsx'
+import { SpellCard } from '../../components/SpellCard.tsx'
 import { StorageNotice } from '../../components/StorageNotice.tsx'
 import { Window } from '../../components/Window.tsx'
 import {
@@ -108,6 +109,11 @@ export function MapScreen(props: MapScreenProps) {
   const status = playerStatus(save, ctx.balance)
   const hp = save.run?.hp ?? status.maxHp
   const mp = save.run?.mp ?? status.maxMp
+  // 今のプレイヤーへの「おぼえた！」の知らせ（進行中の run がなく、ほかの窓が出ていないとき。M15 の D4）
+  const spellNotice =
+    save.run === null && !justCleared && state.notice !== 'runDropped'
+      ? pendingSpellNotice(save, ctx.balance)
+      : null
   const open = spots.find((s) => s.id === selected) ?? null
   const openSheet = open === null ? null : areaSheet(open)
   const clearedArea = lastCleared === undefined ? undefined : ctx.index.areaById.get(lastCleared)
@@ -322,6 +328,44 @@ export function MapScreen(props: MapScreenProps) {
                 setAfterClear(clearedArea.id)
                 dispatch({ type: 'navigate', route: 'map', now: Date.now() })
               })}
+            >
+              <Ruby text={say(COMMON.close)} mode={mode} />
+            </CmdButton>
+          </Window>
+        </div>
+      ) : spellNotice !== null ? (
+        <div className="sheetm-wrap">
+          <Window className="sheetm" crest role="dialog">
+            <h2 className="sheetm-title ruby-lines">
+              <Ruby
+                text={say(
+                  spellNotice.spells.length > 0 ? MAP.spellNoticeTitle : MAP.levelNoticeTitle,
+                )}
+                mode={mode}
+              />
+            </h2>
+            {spellNotice.spells.length > 0 ? (
+              <div className="scard-list">
+                {spellNotice.spells.map((spell) => (
+                  <SpellCard
+                    key={spell}
+                    spell={spell}
+                    mpCost={ctx.balance.spells[spell].mpCost}
+                    mode={mode}
+                    size="big"
+                  />
+                ))}
+              </div>
+            ) : null}
+            {spellNotice.level !== null ? (
+              <p className="sheetm-hint ruby-lines">
+                <Ruby text={say(MAP.levelNotice, { level: spellNotice.level })} mode={mode} />
+              </p>
+            ) : null}
+            <CmdButton
+              variant="primary"
+              wide
+              onClick={guard(() => dispatch({ type: 'spellNoticeSeen', now: Date.now() }))}
             >
               <Ruby text={say(COMMON.close)} mode={mode} />
             </CmdButton>

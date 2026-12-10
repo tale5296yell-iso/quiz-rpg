@@ -92,7 +92,7 @@ export function stageSelectView(save: Save, area: Area): StageSelectView {
     return {
       index,
       boss: isLastStage(area, index),
-      field: stage.field,
+      field: stage.fields?.[0],
       reachable: index <= reachable,
       cleared,
       noDamage: rec?.noDamageClear ?? false,

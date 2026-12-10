@@ -4,6 +4,7 @@
 import type { GameEvent, RecordField, Save } from '../../data/saveSchema.ts'
 import type { Area, Monster } from '../../data/schema.ts'
 import type { GameContext } from '../../game/context.ts'
+import { levelProgress } from '../../game/progression.ts'
 import {
   bestiarySummary,
   isWeaknessKnown,
@@ -32,10 +33,14 @@ export type OutcomeView = {
   readonly spellsLearned: readonly SpellId[]
   /** 次のレベルまでの経験値（上限なら null） */
   readonly toNextLevel: number | null
+  /** 今のレベルの中の進み（0〜1。上限なら null。「次のレベルまで」のバー。M15 の D8） */
+  readonly levelProgress: number | null
   /** 判明している弱点（判明していなければ null。4.9） */
   readonly weakness: GenreId | null
   /** 負けたときの、敵の残り HP */
   readonly enemyHpLeft: number | null
+  /** 負けたときに、敵の HP を削った割合（0〜1。敗北の画面の主役のバー。M15 の D8） */
+  readonly dealtRatio: number | null
   readonly hp: number
   readonly maxHp: number
   readonly mp: number
@@ -94,8 +99,12 @@ export function outcomeView(save: Save, ctx: GameContext): OutcomeView | null {
           },
     spellsLearned: spellsLearnedOnWin(save),
     toNextLevel: status.nextLevelExp === null ? null : status.nextLevelExp - status.exp,
+    levelProgress:
+      status.nextLevelExp === null ? null : levelProgress(save.progress.exp, ctx.balance),
     weakness: isWeaknessKnown(save, monster.id) ? monster.weakness : null,
     enemyHpLeft: battle.phase === 'lost' ? battle.enemyHp : null,
+    dealtRatio:
+      battle.phase === 'lost' && monster.hp > 0 ? (monster.hp - battle.enemyHp) / monster.hp : null,
     hp: run.hp,
     maxHp: status.maxHp,
     mp: run.mp,

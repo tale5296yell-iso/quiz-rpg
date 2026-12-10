@@ -51,22 +51,34 @@ export const DISPLAY_TEXT: Readonly<
 }
 
 export const SPELL_TEXT: Readonly<
-  Record<SpellId, { readonly name: TextEntry; readonly learned: TextEntry }>
+  Record<
+    SpellId,
+    {
+      readonly name: TextEntry
+      readonly learned: TextEntry
+      /** 使える場面（呪文の札。M15 の D8） */
+      readonly when: TextEntry
+    }
+  >
 > = {
   iyashi: {
     name: t('half', 'いやし'),
+    when: t('label', '{戦|たたか}いの {中|なか}で いつでも'),
     learned: t('note', 'HPが {減|へ}ったら「いやし」で {回復|かいふく} できるよ'),
   },
   miyaburu: {
     name: t('half', 'みやぶる'),
+    when: t('label', '{戦|たたか}いの {中|なか}で いつでも'),
     learned: t('note', '{敵|てき}の {弱点|じゃくてん}が {分|わ}かる {呪文|じゅもん} だよ'),
   },
   futatsukeshi: {
     name: t('half', 'ふたつけし'),
+    when: t('label', '{問題|もんだい}が {出|で}たら'),
     learned: t('note', '{間違|まちが}いの {答|こた}えを 2つ {消|け}す {呪文|じゅもん} だよ'),
   },
   hinotama: {
     name: t('half', 'ひのたま'),
+    when: t('label', 'ジャンルを {選|えら}ぶ とき'),
     learned: t(
       'note',
       '{次|つぎ}の {正解|せいかい}の {攻撃|こうげき}を {強|つよ}く する {呪文|じゅもん}。ジャンルを {選|えら}ぶ ときに {使|つか}う',
@@ -74,13 +86,18 @@ export const SPELL_TEXT: Readonly<
   },
   yobinaoshi: {
     name: t('half', 'よびなおし'),
-    learned: t('note', 'ジャンルを {選|えら}び{直|なお}せる {呪文|じゅもん} だよ'),
+    when: t('label', 'ジャンルを {選|えら}ぶ とき'),
+    learned: t(
+      'note',
+      'ジャンルの {候補|こうほ}を ぜんぶ {入|い}れかえる {呪文|じゅもん}。1ターンに 1{回|かい}',
+    ),
   },
   mamorinotate: {
     name: t('half', 'まもりのたて'),
+    when: t('label', 'ジャンルを {選|えら}ぶ とき'),
     learned: t(
       'note',
-      '{次|つぎ}に {間違|まちが}えても ダメージを {受|う}けない {呪文|じゅもん} だよ',
+      '{敵|てき}の {次|つぎ}の {攻撃|こうげき}を 1{回|かい} ふせぐ。つよい こうげきも ふせげる',
     ),
   },
 }

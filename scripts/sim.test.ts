@@ -33,9 +33,26 @@ describe('runSim', () => {
     expect(first).toContain('■ 合格の目安')
     expect(first).toContain('チュートリアルの重要度')
     expect(first).toContain('■ 参考のシナリオ')
-    // 判定は v0.1 の形（11ジャンル）だけで、7.3 の5項目と、M7 の基準（救済1つ・★1 の悪用2つ）。1回目のプレイテストの形は参考
-    expect(first.match(/^ {4}[〇×] /gmu)).toHaveLength(TARGETS.length + 3)
+    // 判定は v0.1 の形（11ジャンル）だけで、森の目安と、M7 の基準（救済1つ・★1 の悪用2つ）。1回目のプレイテストの形は参考
+    const forestTargets = TARGETS.filter((t) => (t.area ?? 'forest') === 'forest')
+    expect(first.match(/^ {4}[〇×] /gmu)).toHaveLength(forestTargets.length + 3)
     expect(first).toContain('■ 参考の組（判定しない）')
+  }, 60_000)
+
+  it('エリア2・3 は森から続けて遊び、エリアごとに判定する（M15 の D9）', () => {
+    const out = runSim({
+      base: productionContent(),
+      balance: BALANCE,
+      questions: 'synthetic',
+      runs: 2,
+      seed: 1,
+      maxQuestions: 300,
+      only: '中学年・のんびり・呪文あり',
+      areas: ['forest', 'cave', 'ruins'],
+    })
+    expect(out).toContain('【エリア2（仮）】')
+    expect(out).toContain('【エリア3（仮）】')
+    expect(out).toContain('ボスに着く Lv')
   }, 60_000)
 })
 
@@ -82,7 +99,17 @@ describe('集計と判定', () => {
       firstBossLevel: 3,
       clearLevel: 3,
       bossBattles: [],
-      spellsCast: { iyashi: 0, miyaburu: 0, futatsukeshi: 0, hinotama: 0 },
+      spellsCast: {
+        iyashi: 0,
+        miyaburu: 0,
+        futatsukeshi: 0,
+        hinotama: 0,
+        yobinaoshi: 0,
+        mamorinotate: 0,
+      },
+      zakoBattleQuestions: [3, 5],
+      questionsByStage: [10],
+      shieldBlocks: 0,
       special: { prepared: 0, lost: 0, total: 0 },
       chosenStars: [0, 0, 0, 0, 0],
       bossWinQuestions: null,
@@ -102,6 +129,9 @@ describe('集計と判定', () => {
     expect(stats.noDamageClear).toBe(0)
     expect(stats.bossFirstTryWin).toBe(0.25)
     expect(stats.stage1FirstTry).toBe(0.5)
+    // テンポ（M15 の D9）：ザコ1戦・1ステージの問題数
+    expect(stats.zakoBattleQuestionsMean).toBe(4)
+    expect(stats.stageQuestionsMean).toBe(10)
   })
 
   it('目安の範囲の内外を〇×にする', () => {
@@ -117,6 +147,7 @@ describe('集計と判定', () => {
         .filter((s) => s.group === 'judge')
         .map((scenario) => ({
           scenario,
+          area: 'forest' as const,
           stats: stats(scenario.player === 'mid' ? 0.6 : 0.99, scenario.player === 'low' ? 0.2 : 0),
         })),
     )

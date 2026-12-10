@@ -50,6 +50,8 @@ export function StatusWindow({
   const maxHp = cue?.maxHp ?? p.maxHp
   const maxMp = cue?.maxMp ?? p.maxMp
   const danger = view.danger && !playing
+  // まもりのたて（再生中は cue の値。張った cue・防いだ cue に合わせて出し入れする。M15 の D2）
+  const shield = cue?.shield ?? view.shield
   const special = view.special
   const button = playing && special.button === 'ready' ? 'off' : special.button
   const specialClass =
@@ -63,7 +65,7 @@ export function StatusWindow({
   return (
     <div className="status-wrap">
       {sheet}
-      <Window className="status" boss={boss}>
+      <Window className={`status ${shield ? 'status-shield' : ''}`} boss={boss}>
         <div className="status-left">
           <div className="status-top">
             <span className="status-name">
@@ -72,6 +74,12 @@ export function StatusWindow({
                 <Ruby text={say(COMMON.level, { level })} mode={mode} />
               </span>
             </span>
+            {shield ? (
+              <span className="status-shield-mark">
+                <Icon name="shield" />
+                <Ruby text={say(BATTLE.shieldLabel)} mode={mode} />
+              </span>
+            ) : null}
             {danger ? (
               <span className="status-danger">
                 <Ruby text={say(BATTLE.dangerLabel)} mode={mode} />

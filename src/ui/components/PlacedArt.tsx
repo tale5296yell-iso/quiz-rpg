@@ -16,6 +16,8 @@ type Props = {
   readonly frameClassName?: string
   /** 絵の枠の transform-origin（絵の上の点。0〜1） */
   readonly origin?: readonly [number, number]
+  /** 絵と重ねたものを、絵の上の点を中心に拡大する（道の奥へ寄る。M15 の D7）。1 なら何もしない */
+  readonly depth?: { readonly scale: number; readonly origin: readonly [number, number] }
 }
 
 export function PlacedArt({
@@ -25,6 +27,7 @@ export function PlacedArt({
   children,
   frameClassName = '',
   origin,
+  depth,
 }: Props) {
   const box = useRef<HTMLDivElement>(null)
   const [size, setSize] = useState<Size | null>(null)
@@ -67,8 +70,27 @@ export function PlacedArt({
               : {}),
           }}
         >
-          {url !== null ? <img className="placed-img" src={url} alt="" draggable={false} /> : null}
-          {children}
+          {depth !== undefined && depth.scale !== 1 ? (
+            <div
+              className="placed-depth"
+              style={{
+                transform: `scale(${depth.scale})`,
+                transformOrigin: `${depth.origin[0] * 100}% ${depth.origin[1] * 100}%`,
+              }}
+            >
+              {url !== null ? (
+                <img className="placed-img" src={url} alt="" draggable={false} />
+              ) : null}
+              {children}
+            </div>
+          ) : (
+            <>
+              {url !== null ? (
+                <img className="placed-img" src={url} alt="" draggable={false} />
+              ) : null}
+              {children}
+            </>
+          )}
         </div>
       ) : null}
     </div>

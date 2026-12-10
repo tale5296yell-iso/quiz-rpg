@@ -368,10 +368,12 @@
 }
 .sheet-list {
   display: grid;
-  gap: 6px;
+  gap: 4px;
 }
+/* 呪文が6つ並んでも 375×667 で収まるよう、余白を詰める（M15）。幅は横いっぱい */
 .sheet-close {
-  margin-top: 10px;
+  width: 100%;
+  margin-top: 8px;
 }
 
 /* 主人公の欄 */
@@ -427,6 +429,23 @@
 }
 .status-danger {
   color: #ffd0c8;
+}
+/* まもりのたてが立っている（M15 の D2）：欄の内側に青い縁と、名前の横に たての印 */
+.status-shield {
+  box-shadow:
+    inset 0 0 0 2px #7cc4ff,
+    inset 0 0 14px rgb(124 196 255 / 0.45);
+}
+.status-shield-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: #a6dcff;
+  font-size: 12px;
+}
+.status-shield-mark svg {
+  width: 14px;
+  height: 14px;
 }
 
 /* 短い画面 */

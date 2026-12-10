@@ -3,6 +3,7 @@ import { fixtureContext } from '../../tests/fixtures/content.ts'
 import { choose, enter, veteran } from '../../tests/fixtures/play.ts'
 import type { Save } from '../data/saveSchema.ts'
 import { decodeSave, rawSaveId } from './decode.ts'
+import { CURRENT_SCHEMA_VERSION } from './migrate.ts'
 
 const ctx = fixtureContext('full')
 
@@ -39,7 +40,9 @@ describe('decodeSave', () => {
 
   it('新しすぎる版・版がないものは、それぞれの理由で読まない', () => {
     const base = veteran(0)
-    expect(decodeSave({ ...roundTripObject(base), schemaVersion: 5 }, ctx)).toEqual({
+    expect(
+      decodeSave({ ...roundTripObject(base), schemaVersion: CURRENT_SCHEMA_VERSION + 1 }, ctx),
+    ).toEqual({
       ok: false,
       reason: 'newerVersion',
     })

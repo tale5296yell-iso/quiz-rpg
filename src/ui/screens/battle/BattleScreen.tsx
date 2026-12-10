@@ -90,17 +90,8 @@ export function BattleScreen(props: PlayProps) {
     bubble !== null && bubble.place === place
       ? { text: bubble.text, danger: bubble.id.startsWith('danger') }
       : null
-  // 新しい呪文の案内が出ているときは、シートの中でもその呪文を光らせる。危険時は いやし
-  const glowSpell: SpellId | null =
-    bubble?.id === 'spellHintMiyaburu'
-      ? 'miyaburu'
-      : bubble?.id === 'spellHintFutatsukeshi'
-        ? 'futatsukeshi'
-        : bubble?.id === 'spellHintHinotama'
-          ? 'hinotama'
-          : highlight === 'spells' && view.danger
-            ? 'iyashi'
-            : null
+  // 案内が出ているときは、シートの中でもその呪文を光らせる（新しい呪文・危険時・ためる攻撃。battleView が決める）
+  const glowSpell: SpellId | null = playing ? null : view.glowSpell
   // ザコに勝ったら、メッセージの窓に結果をまとめて出し、［次へ 進む］を待つ（M3 の D31）
   const won = phase === 'won' && !isBoss && !playing
   const win = won ? outcomeView(save, ctx) : null
@@ -161,6 +152,9 @@ export function BattleScreen(props: PlayProps) {
           chips={{
             danger: view.danger && !playing && phase !== 'result',
             prepared: view.special.prepared,
+            // ためている・たてが立っている（再生中は cue の値。ためる cue より先に札が出ないように）
+            charging: (cue?.charging ?? view.charging) && phase !== 'won' && phase !== 'lost',
+            shield: cue?.shield ?? view.shield,
             // 行動が進んだら消す
             note: note !== null && note.seq === seq ? note.text : null,
           }}

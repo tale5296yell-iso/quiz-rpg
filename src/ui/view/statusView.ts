@@ -2,10 +2,10 @@
 
 import type { Save } from '../../data/saveSchema.ts'
 import type { GameContext } from '../../game/context.ts'
-import { implementedSpells } from '../../game/progression.ts'
+import { levelProgress } from '../../game/progression.ts'
 import { bestiarySummary, playerStatus } from '../../game/save.ts'
 import { areaBestCombo } from '../../game/stages.ts'
-import type { SpellId } from '../../game/types.ts'
+import { SPELL_IDS, type SpellId } from '../../game/types.ts'
 
 export type StatusView = {
   readonly level: number
@@ -34,16 +34,12 @@ export type StatusView = {
 
 export function statusView(save: Save, ctx: GameContext): StatusView {
   const status = playerStatus(save, ctx.balance)
-  const start = ctx.balance.expTable[status.level - 1] ?? 0
   const next = status.nextLevelExp
-  const expRate =
-    next === null ? 1 : Math.min(1, Math.max(0, (status.exp - start) / Math.max(1, next - start)))
-  const spells = implementedSpells(ctx.balance)
-    .map((id) => {
-      const level = ctx.balance.spells[id].learnLevel
-      return { id, level, learned: level <= status.level }
-    })
-    .sort((a, b) => a.level - b.level)
+  const expRate = levelProgress(status.exp, ctx.balance)
+  const spells = SPELL_IDS.map((id) => {
+    const level = ctx.balance.spells[id].learnLevel
+    return { id, level, learned: level <= status.level }
+  }).sort((a, b) => a.level - b.level)
   const zukan = bestiarySummary(save, ctx.content)
   const bestCombo = Math.max(0, ...Object.values(save.records).map(areaBestCombo))
   return {

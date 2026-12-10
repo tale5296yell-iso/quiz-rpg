@@ -359,6 +359,9 @@ describe('戦闘（4.4・4.5・4.9）', () => {
       damage: 1,
       hpAfter: maxHp - 1,
       fatal: false,
+      charged: false,
+      shielded: false,
+      blocked: 0,
     })
     expect(runOf(hit)).toMatchObject({ hp: maxHp - 1, damageTaken: 1 })
     const finish = answerRight(choose(act(hit, { type: 'next' }, ctx), ctx, 'ikimono'), ctx)
@@ -371,7 +374,15 @@ describe('戦闘（4.4・4.5・4.9）', () => {
     const save = choose(start(fresh()), ctx, 'ikimono')
     const low: Save = { ...save, run: { ...runOf(save), hp: 1 } }
     const hit = answerRight(low, ctx)
-    expect(hit.events).toContainEqual({ type: 'enemyAttack', damage: 1, hpAfter: 0, fatal: true })
+    expect(hit.events).toContainEqual({
+      type: 'enemyAttack',
+      damage: 1,
+      hpAfter: 0,
+      fatal: true,
+      charged: false,
+      shielded: false,
+      blocked: 0,
+    })
     expect(battleOf(act(hit, { type: 'next' }, ctx)).phase).toBe('lost')
   })
 

@@ -59,6 +59,18 @@ export type SimPolicy = {
    * - reserveHeal：いやしの分の MP が残るときだけ
    */
   readonly attackSpell?: 'none' | 'whenever' | 'reserveHeal'
+  /**
+   * まもりのたて（spells が use のときだけ。省略すると none。M15 の D2）
+   * - whenCharging：ボスが ためていて、唱えた後に いやし の MP が残るとき
+   * - always：唱えられれば毎回（参考の行「毎回たて」）
+   */
+  readonly shield?: 'none' | 'whenCharging' | 'always'
+  /**
+   * よびなおし（spells が use のときだけ。省略すると none。M15 の D1。唱えた後に いやし の MP が残るときだけ）
+   * - noWeakness：弱点が判明していて、候補にないとき（大人の悪用の見積もり）
+   * - noEasy：★が見えて、候補の★がどれも3以上のとき（子どもの素朴な使い方）
+   */
+  readonly reroll?: 'none' | 'noWeakness' | 'noEasy'
   /** 知らない問題の答え方（省略すると random。wrong は通しテストで「いつも不正解」を作るため） */
   readonly guess?: 'random' | 'wrong'
 }
@@ -80,7 +92,13 @@ export type SimResult = {
   readonly firstBossLevel: number | null
   readonly clearLevel: number | null
   readonly bossBattles: readonly BossBattle[]
-  readonly spellsCast: Readonly<Record<'iyashi' | 'miyaburu' | 'futatsukeshi' | 'hinotama', number>>
+  readonly spellsCast: Readonly<Record<SpellId, number>>
+  /** ザコ戦ごとの問題数（チュートリアル戦を除く。テンポの目安。M15 の D9） */
+  readonly zakoBattleQuestions: readonly number[]
+  /** ステージごとの、初クリアまでに答えた問題の数（負けてやり直した分を含む。最後のステージはボス戦を含む） */
+  readonly questionsByStage: readonly number[]
+  /** たてで防いだ回数（M15 の D2） */
+  readonly shieldBlocks: number
   /** ひっさつ を ためた回数と、ため（ひっさつ・ひのたま）を外して失った回数 */
   readonly special: { readonly prepared: number; readonly lost: number; readonly total: number }
   /** 選んだ候補の★の数（index = ★ - 1。★が見えるときだけ数える） */
@@ -164,7 +182,17 @@ export function simulateArea(params: SimulateParams): SimResult {
   let questions = 0
   let clearLevel: number | null = null
   const bossBattles: BossBattle[] = []
-  const spellsCast = { iyashi: 0, miyaburu: 0, futatsukeshi: 0, hinotama: 0 }
+  const spellsCast: Record<SpellId, number> = {
+    iyashi: 0,
+    miyaburu: 0,
+    futatsukeshi: 0,
+    hinotama: 0,
+    yobinaoshi: 0,
+    mamorinotate: 0,
+  }
+  const zakoBattleQuestions: number[] = []
+  const questionsByStage: number[] = []
+  let shieldBlocks = 0
   const special = { prepared: 0, lost: 0, total: 0 }
   const chosenStars: [number, number, number, number, number] = [0, 0, 0, 0, 0]
   let bossWinQuestions: number | null = null
@@ -189,8 +217,7 @@ export function simulateArea(params: SimulateParams): SimResult {
       return false
     }
     doStep({ type: 'castSpell', spell })
-    if (spell === 'iyashi' || spell === 'miyaburu' || spell === 'futatsukeshi')
-      spellsCast[spell] += 1
+    spellsCast[spell] += 1
     return true
   }
   const preparedNow = (): PreparedKind | null => save.run?.battle?.prepared ?? null
@@ -211,9 +238,28 @@ export function simulateArea(params: SimulateParams): SimResult {
 
     switch (battle.phase) {
       case 'selectGenre': {
+        // まもりのたて：ボスが ためていたら張る（危険時の いやし より先。M15 の D2）
+        const shieldPolicy = policy.spells === 'use' ? (policy.shield ?? 'none') : 'none'
+        if (shieldPolicy === 'always' && canCast(save, 'mamorinotate', ctx)) {
+          doStep({ type: 'castSpell', spell: 'mamorinotate' })
+          spellsCast.mamorinotate += 1
+          continue
+        }
+        if (shieldPolicy === 'whenCharging' && battle.charging && cast('mamorinotate')) continue
         if (policy.spells !== 'none' && isHpDanger(save, ctx) && cast('iyashi')) continue
         if (policy.spells === 'use' && !isWeaknessKnown(save, monster.id) && cast('miyaburu')) {
           continue
+        }
+        // よびなおし（M15 の D1）
+        const reroll = policy.spells === 'use' ? (policy.reroll ?? 'none') : 'none'
+        if (reroll !== 'none') {
+          const offered = battle.genreOptions
+          const want =
+            reroll === 'noWeakness'
+              ? isWeaknessKnown(save, monster.id) &&
+                !offered.some((o) => o.genre === monster.weakness)
+              : offered.every((o) => o.stars !== undefined && o.stars >= 3)
+          if (want && cast('yobinaoshi')) continue
         }
         const options = battle.genreOptions
         // チュートリアル戦は弱点が必ず候補にあるので数えない
@@ -275,6 +321,8 @@ export function simulateArea(params: SimulateParams): SimResult {
           doStep({ type: 'answer', choice: pick(remaining) })
         }
         questions += 1
+        questionsByStage[run.stageIndex] = (questionsByStage[run.stageIndex] ?? 0) + 1
+        if (save.events.some((e) => e.type === 'enemyAttack' && e.shielded)) shieldBlocks += 1
         if (save.events.some((e) => e.type === 'preparedLost')) special.lost += 1
         if (battle.isTutorial && save.events.some((e) => e.type === 'playerAttack' && e.weakness)) {
           tutorialWeaknessHit = true
@@ -285,6 +333,7 @@ export function simulateArea(params: SimulateParams): SimResult {
         doStep({ type: 'next' })
         break
       case 'won':
+        if (!battle.isBoss && !battle.isTutorial) zakoBattleQuestions.push(battle.questionCount)
         if (battle.isBoss) {
           bossBattles.push({ level: levelAtBattleStart, won: true })
           bossWinQuestions = battle.questionCount
@@ -294,6 +343,7 @@ export function simulateArea(params: SimulateParams): SimResult {
         doStep({ type: isStageClearScene(save, area()) ? 'nextStage' : 'next' })
         break
       case 'lost':
+        if (!battle.isBoss && !battle.isTutorial) zakoBattleQuestions.push(battle.questionCount)
         if (battle.isTutorial) tutorialLosses += 1
         if (battle.isBoss) {
           bossLosses += 1
@@ -326,6 +376,12 @@ export function simulateArea(params: SimulateParams): SimResult {
     clearLevel,
     bossBattles,
     spellsCast,
+    zakoBattleQuestions,
+    questionsByStage: Array.from(
+      { length: areaOf().stages.length },
+      (_, i) => questionsByStage[i] ?? 0,
+    ),
+    shieldBlocks,
     special,
     chosenStars,
     bossWinQuestions,

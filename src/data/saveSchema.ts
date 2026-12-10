@@ -63,10 +63,19 @@ export const GameEventSchema = z.discriminatedUnion('type', [
   z.strictObject({ type: z.literal('weaknessRevealed'), by: z.enum(['answer', 'spell']) }),
   z.strictObject({
     type: z.literal('enemyAttack'),
+    /** 受けたダメージ（たてで防いだら 0） */
     damage: count,
     hpAfter: count,
     fatal: z.boolean(),
+    /** ボスの つよい こうげき（ためた次の番。M15 の D2） */
+    charged: z.boolean(),
+    /** まもりのたて で防いだ */
+    shielded: z.boolean(),
+    /** たてで防いだ量（防がなければ 0） */
+    blocked: count,
   }),
+  /** ボスが ちからを ためた（この番は攻撃しない。次の番に つよい こうげき。M15 の D2） */
+  z.strictObject({ type: z.literal('enemyCharge') }),
   z.strictObject({ type: z.literal('comboReset'), previous: count }),
   /** ひっさつ を ためた */
   z.strictObject({ type: z.literal('specialPrepared') }),
@@ -95,6 +104,8 @@ export const GameEventSchema = z.discriminatedUnion('type', [
       removed: z.array(nonEmpty),
     }),
     z.strictObject({ type: z.literal('spellCast'), spell: z.literal('hinotama') }),
+    z.strictObject({ type: z.literal('spellCast'), spell: z.literal('yobinaoshi') }),
+    z.strictObject({ type: z.literal('spellCast'), spell: z.literal('mamorinotate') }),
   ]),
   z.strictObject({ type: z.literal('genreOptionsRefreshed') }),
   z.strictObject({ type: z.literal('enemyDefeated'), monsterId: nonEmpty }),
@@ -174,6 +185,14 @@ export const BattleStateSchema = z.strictObject({
   current: CurrentQuestionSchema.nullable(),
   /** 次の答えで使う ため（ひっさつ か ひのたま。枠は1つ。M7 の D1） */
   prepared: PreparedKindSchema.nullable(),
+  /** まもりのたて が立っている（次の敵の攻撃を1回 0 に。M15 の D2） */
+  shield: z.boolean(),
+  /** このターンに よびなおし を使った（1ターンに1回。答えると false。M15 の D1） */
+  rerolled: z.boolean(),
+  /** この戦闘で来た敵の番の数（ためる攻撃の間隔を数える） */
+  enemyTurns: count,
+  /** ボスが ちからを ためている（次の敵の番が つよい こうげき） */
+  charging: z.boolean(),
 })
 export type BattleState = z.infer<typeof BattleStateSchema>
 
@@ -257,7 +276,7 @@ export const QuestionStatSchema = z
 export const SaveSchema = z.strictObject({
   /** crypto.randomUUID()（作るのは画面の側。ロジックは引数で受け取る） */
   id: nonEmpty,
-  schemaVersion: z.literal(4),
+  schemaVersion: z.literal(5),
   updatedAt: count,
   profile: z.strictObject({
     name: nonEmpty,

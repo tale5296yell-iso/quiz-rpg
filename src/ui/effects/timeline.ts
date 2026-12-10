@@ -39,6 +39,12 @@ export type CueKind =
   | 'weaknessHit'
   | 'weaknessRevealed'
   | 'enemyAttack'
+  // ボスの ためる攻撃とたて（M15 の D2）：ためる番・つよい こうげき・たてで防いだ・たてを張った
+  | 'enemyCharge'
+  | 'enemyStrong'
+  | 'shieldBlock'
+  | 'shieldCast'
+  | 'yobinaoshi'
   | 'heal'
   | 'miyaburu'
   | 'futatsukeshi'
@@ -64,6 +70,9 @@ export type Cue = {
   /** ひっさつ のゲージと ため */
   readonly gauge: number
   readonly prepared: PreparedKind | null
+  /** まもりのたてが立っている・ボスが ためている（札と主人公の欄の印。M15 の D2） */
+  readonly shield: boolean
+  readonly charging: boolean
   /** レベルと最大値（再生中は行動の前の値。レベルアップの cue から後の値） */
   readonly level: number
   readonly maxHp: number
@@ -84,6 +93,8 @@ type Values = {
   combo: number
   gauge: number
   prepared: PreparedKind | null
+  shield: boolean
+  charging: boolean
   level: number
   maxHp: number
   maxMp: number
@@ -140,6 +151,8 @@ export function buildTimeline(prev: Save | null, next: Save, ctx: GameContext): 
     combo: prevRun?.combo ?? 0,
     gauge: prevRun?.gauge ?? run?.gauge ?? 0,
     prepared: prevBattle?.prepared ?? null,
+    shield: prevBattle?.shield ?? false,
+    charging: prevBattle?.charging ?? false,
     level: status.level,
     maxHp: status.maxHp,
     maxMp: status.maxMp,
@@ -182,6 +195,8 @@ export function buildTimeline(prev: Save | null, next: Save, ctx: GameContext): 
         values.combo = run?.combo ?? 0
         values.gauge = run?.gauge ?? 0
         values.prepared = null
+        values.shield = false
+        values.charging = false
         const name = started?.name ?? ''
         // 道中（M10 の D2）：battleStart は、いつもフィールドを歩いてきた後（自動の［すすむ］か、再開の［すすむ］）
         const walkedIndex = run?.defeatedCount ?? 0
@@ -232,12 +247,23 @@ export function buildTimeline(prev: Save | null, next: Save, ctx: GameContext): 
         break
       case 'enemyAttack':
         values.hp = event.hpAfter
-        push(
-          'enemyAttack',
-          say(BATTLE.enemyAttack, { monster: monsterName }),
-          'playerHit',
-          event.damage,
-        )
+        values.charging = false
+        if (event.shielded) {
+          // たてで防いだ（敵は前に出るが、HP は減らない。毎回出す。M15 の D2）
+          values.shield = false
+          push('shieldBlock', say(BATTLE.shieldBlock))
+        } else {
+          push(
+            event.charged ? 'enemyStrong' : 'enemyAttack',
+            say(event.charged ? BATTLE.enemyStrong : BATTLE.enemyAttack, { monster: monsterName }),
+            'playerHit',
+            event.damage,
+          )
+        }
+        break
+      case 'enemyCharge':
+        values.charging = true
+        push('enemyCharge', say(BATTLE.enemyCharge, { monster: monsterName }))
         break
       case 'gaugeChanged':
         values.gauge = event.to
@@ -273,6 +299,11 @@ export function buildTimeline(prev: Save | null, next: Save, ctx: GameContext): 
             say(BATTLE.hinotamaCast, { boost: hinotamaBoost(ctx.balance) }),
             'flash',
           )
+        } else if (event.spell === 'mamorinotate') {
+          values.shield = true
+          push('shieldCast', say(BATTLE.shieldCast), 'flash')
+        } else if (event.spell === 'yobinaoshi') {
+          push('yobinaoshi', say(BATTLE.yobinaoshi), 'flash')
         } else {
           push('futatsukeshi', say(BATTLE.futatsukeshi))
         }

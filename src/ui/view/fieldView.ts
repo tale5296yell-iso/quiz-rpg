@@ -9,20 +9,43 @@ import { placeArt } from './placeView.ts'
 
 type FieldBackdrop = Extract<Backdrop, { kind: 'field' }>
 
+/** 道に重ねる時刻の色（エリアの最初から最後へ進む。ボスの手前は夜。動かない層の色。filter は使わない） */
+export type FieldTint = 'none' | 'noon' | 'dusk' | 'night'
+
 export type FieldScene = {
   /** 道の絵（art.json の backdrops のキー）。絵がなければ null（道の色のグラデーションだけ） */
   readonly name: string | null
   readonly backdrop: FieldBackdrop | null
-  /** 夕暮れの色を重ねる（同じ絵の2回目。動かない層の色。filter は使わない） */
-  readonly dusk: boolean
+  /** 時刻の色 */
+  readonly tint: FieldTint
+  /** 同じ絵が続いた数（0 から）。1つごとに消失点へ少し寄って、奥へ進んだように見せる */
+  readonly step: number
   /** ボスの手前 */
   readonly boss: boolean
 }
 
+/** 同じ絵が続くとき、1つごとに寄る量と、寄る回数の上限（出会いの位置が帯の下に隠れないように） */
+export const FIELD_DEPTH_STEP = 0.04
+export const FIELD_DEPTH_MAX_STEPS = 3
+/** エリアの道のりのうち、昼すぎ・夕方の色に変わる所（0〜1） */
+export const FIELD_TINT_AT = { noon: 0.34, dusk: 0.67 } as const
+
+/** 同じ絵が続いた数から、寄る倍率 */
+export function fieldDepthScale(step: number): number {
+  return 1 + Math.min(Math.max(0, step), FIELD_DEPTH_MAX_STEPS) * FIELD_DEPTH_STEP
+}
+
+/** ステージの中で、i 体目の前の道の絵の番号（fields の添字。M15 の D7） */
+export function fieldIndexAt(count: number, zakoCount: number, i: number): number {
+  if (count <= 1 || zakoCount <= 0) return 0
+  return Math.min(count - 1, Math.floor((Math.min(i, zakoCount - 1) * count) / zakoCount))
+}
+
 /**
- * 次の戦闘の前に歩く道の絵（M13 の D1）。絵はステージの field（ステージの中では変えない）。
- * 前のステージと同じ絵なら夕暮れの色を重ねる。nextIndex は次に戦うザコの番号（そのステージで倒した数）。
- * 最後のステージでザコを全部倒したらボスの手前（同じ絵に夜の色。夕暮れは重ねない）。絵がなければ null
+ * 次の戦闘の前に歩く道の絵（M13 の D1、M15 の D7）。nextIndex は次に戦うザコの番号（そのステージで倒した数）。
+ * 絵はステージの fields を倒した数で進め（i 体目は fields[floor(i × 枚数 ÷ ザコの数)]）、同じ絵が続けば奥へ寄る。
+ * 時刻の色は、エリアの道のり（前のステージのザコの数＋倒した数 ÷ エリアのザコの数）で 朝 → 昼すぎ → 夕方。
+ * 最後のステージでザコを全部倒したらボスの手前（最後の絵に夜の色）。絵がなければ null
  */
 export function fieldSceneFor(
   area: Area | undefined,
@@ -31,17 +54,36 @@ export function fieldSceneFor(
   catalog: ArtCatalog,
 ): FieldScene {
   const stage = area === undefined ? undefined : stageAt(area, stageIndex)
+  const zakoCount = stage?.zakoCount ?? 0
   const boss =
     area !== undefined &&
     stage !== undefined &&
     isLastStage(area, stageIndex) &&
-    nextIndex >= stage.zakoCount
-  const name = stage?.field
-  const prev = area === undefined ? undefined : stageAt(area, stageIndex - 1)
-  const dusk = !boss && name !== undefined && prev?.field === name
+    nextIndex >= zakoCount
+  const fields = stage?.fields ?? []
+  const index = boss ? fields.length - 1 : fieldIndexAt(fields.length, zakoCount, nextIndex)
+  const name = fields[index]
+  // 同じ絵が続いた数：この絵が始まった番号から数える（ボスの手前は、最後の絵の続き）
+  const first = Array.from({ length: zakoCount }, (_, i) => i).find(
+    (i) => fieldIndexAt(fields.length, zakoCount, i) === index,
+  )
+  const step = first === undefined ? 0 : Math.max(0, nextIndex - first)
+  const before =
+    area === undefined
+      ? 0
+      : area.stages.slice(0, Math.max(0, stageIndex)).reduce((sum, s) => sum + s.zakoCount, 0)
+  const total = area === undefined ? 0 : area.stages.reduce((sum, s) => sum + s.zakoCount, 0)
+  const progress = total === 0 ? 0 : (before + Math.min(nextIndex, zakoCount)) / total
+  const tint: FieldTint = boss
+    ? 'night'
+    : progress >= FIELD_TINT_AT.dusk
+      ? 'dusk'
+      : progress >= FIELD_TINT_AT.noon
+        ? 'noon'
+        : 'none'
   const found = name === undefined ? undefined : catalog.backdrops[name]
   const backdrop = found?.kind === 'field' ? found : null
-  return { name: backdrop === null ? null : (name ?? null), backdrop, dusk, boss }
+  return { name: backdrop === null ? null : (name ?? null), backdrop, tint, step, boss }
 }
 
 /** 道の画面の上の帯（エリアの名札・進み具合）と、下のメッセージの窓の高さ（px。CSS 変数で画面と共有する） */

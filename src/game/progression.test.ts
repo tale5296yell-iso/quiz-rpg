@@ -4,6 +4,7 @@ import { BALANCE, type Balance } from './balance.ts'
 import {
   learnedSpells,
   levelFromExp,
+  levelProgress,
   nextLevelExp,
   playerLevel,
   spellsLearnedBetween,
@@ -42,8 +43,25 @@ describe('呪文の習得（4.8、M2 の D12）', () => {
     expect(learnedSpells(3, BALANCE)).toEqual(['iyashi', 'miyaburu', 'futatsukeshi'])
   })
 
-  it('v0.3 の呪文は、レベルが届いても習得しない（v0.2 の ひのたま は習得する）', () => {
-    expect(learnedSpells(10, BALANCE)).toEqual(['iyashi', 'miyaburu', 'futatsukeshi', 'hinotama'])
+  it('v0.3 の呪文も習得する（M15 で実装した。よびなおし Lv6・まもりのたて Lv10）', () => {
+    expect(learnedSpells(5, BALANCE)).toEqual(['iyashi', 'miyaburu', 'futatsukeshi', 'hinotama'])
+    expect(learnedSpells(10, BALANCE)).toEqual([
+      'iyashi',
+      'miyaburu',
+      'futatsukeshi',
+      'hinotama',
+      'yobinaoshi',
+      'mamorinotate',
+    ])
+    expect(spellsLearnedBetween(5, 10, BALANCE)).toEqual(['yobinaoshi', 'mamorinotate'])
+  })
+
+  it('レベルの表は Lv15 まで（M15 の D3）。今のレベルの中の進み', () => {
+    expect(BALANCE.expTable).toHaveLength(15)
+    expect(levelFromExp(10_000, BALANCE)).toBe(15)
+    expect(levelProgress(300, BALANCE)).toBe(0)
+    expect(levelProgress(340, BALANCE)).toBeCloseTo(0.5)
+    expect(levelProgress(10_000, BALANCE)).toBe(1)
   })
 
   it('レベルが上がったときに、新しく習得する呪文', () => {

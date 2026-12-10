@@ -34,7 +34,7 @@ export function enemyLook(
     if (cue.effect === 'enemyHit') {
       return { pose: 'hit', face: 'normal', still: true, key: `hit-${cueIndex}` }
     }
-    if (cue.kind === 'enemyAttack') {
+    if (cue.kind === 'enemyAttack' || cue.kind === 'enemyStrong' || cue.kind === 'shieldBlock') {
       return { pose: 'lunge', face: 'normal', still: false, key: `lunge-${cueIndex}` }
     }
     if (cue.kind === 'defeated') return { pose: 'down', face, still: true, key: 'down' }

@@ -54,6 +54,17 @@
     / 100% 50% no-repeat,
     linear-gradient(#9fd3ef, #d7edd0 42%, #5c9a44 50%, #2f5c24);
 }
+/* 道の奥へ寄る（同じ絵が続くとき。M15 の D7）。絵と重ねたものを一緒に拡大する */
+.placed-depth {
+  position: absolute;
+  inset: 0;
+}
+/* 時刻の色（エリアの道のりで 朝 → 昼すぎ → 夕方。ボスの手前は夜。M15 の D7） */
+.field-noon {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgb(255 226 150 / 0.14), rgb(255 190 110 / 0.1));
+}
 .field-dusk {
   position: absolute;
   inset: 0;

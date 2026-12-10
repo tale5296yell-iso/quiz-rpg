@@ -36,6 +36,12 @@ export const CUE_MS: Readonly<Record<CueKind, number>> = {
   weaknessRevealed: 1100,
   // 0.25 秒の間 → 敵が前に出る → 赤いふちとゆれ → ダメージの数（M9 の D6）
   enemyAttack: 1000,
+  // ボスが ちからを ためる（赤い気が集まる）→ 次の番に つよい こうげき（大きなゆれ）。たてで防ぐ（M15 の D2）
+  enemyCharge: 1300,
+  enemyStrong: 1200,
+  shieldBlock: 1200,
+  shieldCast: 1000,
+  yobinaoshi: 900,
   heal: 900,
   miyaburu: 1100,
   futatsukeshi: 800,
@@ -52,6 +58,8 @@ export const MIN_MS: Readonly<Partial<Record<CueKind, number>>> = {
   // ため の文は、連打で読み飛ばさない
   specialPrepared: 1000,
   hinotamaCast: 800,
+  // つよい こうげき の予告は、連打で読み飛ばさない
+  enemyCharge: 700,
 }
 
 /**
@@ -68,6 +76,8 @@ const READING: ReadonlySet<CueKind> = new Set<CueKind>([
   'specialPrepared',
   'hinotamaCast',
   'hinotamaHit',
+  // ためる攻撃の予告（読ませる）
+  'enemyCharge',
   // ダメージの数を出す
   'attack',
 ])

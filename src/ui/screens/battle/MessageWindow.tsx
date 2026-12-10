@@ -49,6 +49,10 @@ type Props = {
   readonly chips: {
     readonly danger: boolean
     readonly prepared: PreparedKind | null
+    /** ボスが ためている（「つよい こうげきが くる！」。M15 の D2） */
+    readonly charging: boolean
+    /** まもりのたてが立っている */
+    readonly shield: boolean
     /** 一言（［ひっさつ］を押せないときの理由など） */
     readonly note: string | null
   }
@@ -114,6 +118,18 @@ export function MessageWindow({
           <span className="chip chip-special">
             <Icon name="special" />
             <Ruby text={say(BATTLE.specialReady)} mode={mode} />
+          </span>
+        ) : null}
+        {chips.shield ? (
+          <span className="chip chip-shield">
+            <Icon name="shield" />
+            <Ruby text={say(BATTLE.shieldLabel)} mode={mode} />
+          </span>
+        ) : null}
+        {chips.charging ? (
+          <span className="chip chip-charge" role="status">
+            <Icon name="special" />
+            <Ruby text={say(BATTLE.chargeLabel)} mode={mode} />
           </span>
         ) : null}
         {chips.danger ? (

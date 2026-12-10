@@ -1,6 +1,7 @@
 // 戦闘画面に出すものを、保存データから決める純粋関数（design.md 4.3〜4.13、M3 の 2.4・2.5）。
-// 吹き出しは1度に1つ。優先順位：危険時の案内 ＞ いやしの説明 ＞ チュートリアル（T1〜T3）＞ ★の意味（T4）＞
-// はじめての満タン（T5）＞ 新しい呪文の案内（D25、M9 の D9）。
+// 吹き出しは1度に1つ。優先順位：危険時の案内 ＞ ボスの ためる攻撃の案内（M15 の D2）＞ いやしの説明 ＞
+// チュートリアル（T1〜T3）＞ ★の意味（T4）＞ はじめての満タン（T5）＞ 新しい呪文の案内（D25、M9 の D9）。
+// 「つよい こうげきが くる！」の札は吹き出しと別に、ためている間ずっと出す。
 // 画面が出した説明は、seenTips に画面の ID で記録する（D24）。その判定は visibleTipIds が1か所で行う。
 
 import type { BattleState, GameEvent, GenreOption, RunState, Save } from '../../data/saveSchema.ts'
@@ -35,6 +36,9 @@ export const UI_TIP = {
   spellHint: (spell: SpellId) => `ui:spellHint:${spell}`,
   /** はじめてのステージクリアで「HP と MP が元に戻る」（M13 の D4） */
   stageClear: 'ui:stageClear',
+  /** ボスが はじめて ためたときの案内（たてなし／たてあり。M15 の D2） */
+  chargeIntro: 'ui:chargeIntro',
+  chargeShield: 'ui:chargeShield',
 } as const
 
 /** step が出す、いやしの説明のきっかけ（TIP_IDS） */
@@ -43,6 +47,9 @@ const HEAL_INTRO = 'healIntro'
 export type BubbleId =
   | 'danger'
   | 'dangerNoMp'
+  | 'dangerCharge'
+  | 'chargeIntro'
+  | 'chargeShield'
   | 'healIntro'
   | 'tutorialChooseWeakness'
   | 'tutorialCorrectAttacks'
@@ -138,6 +145,12 @@ export type BattleView = {
   readonly combo: number
   readonly special: SpecialView
   readonly danger: boolean
+  /** ボスが ためている（次の敵の番は つよい こうげき。M15 の D2） */
+  readonly charging: boolean
+  /** まもりのたてが立っている */
+  readonly shield: boolean
+  /** 光らせる呪文（シートの中。新しい呪文の案内・危険時・ためる攻撃の案内） */
+  readonly glowSpell: SpellId | null
   readonly genres: readonly GenreButton[]
   readonly question: Question | null
   readonly choices: readonly ChoiceButton[]
@@ -185,12 +198,21 @@ function spellReason(save: Save, spell: SpellId, ctx: GameContext): TextEntry | 
     if (battle.phase !== 'selectGenre') return BATTLE.reasonSelectOnly
     if (battle.prepared !== null) return BATTLE.reasonPrepared
   }
+  if (spell === 'yobinaoshi' || spell === 'mamorinotate') {
+    if (battle.phase !== 'selectGenre') return BATTLE.reasonSelectOnly
+    if (battle.isTutorial) return BATTLE.reasonNotNow
+    if (spell === 'yobinaoshi' && battle.rerolled) return BATTLE.reasonUsed
+    if (spell === 'yobinaoshi') return BATTLE.reasonFewGenres
+    if (battle.shield) return BATTLE.reasonShieldUp
+  }
   return BATTLE.reasonNotNow
 }
 
 function bubble(id: BubbleId, text: string, place: Bubble['place'], tipId: string | null): Bubble {
   return { id, text, place, tipId }
 }
+
+type Shown = { bubble: Bubble | null; highlight: Highlight; glow?: SpellId }
 
 /** 吹き出しと、光らせるもの（優先順位どおりに1つだけ） */
 function bubbleOf(
@@ -199,17 +221,49 @@ function bubbleOf(
   battle: BattleState,
   monster: Monster,
   ctx: GameContext,
-): { bubble: Bubble | null; highlight: Highlight } {
+): Shown {
   const seen = save.tutorial.seenTips
   const { spells } = playerStatus(save, ctx.balance)
   const place: Bubble['place'] = battle.phase === 'selectGenre' ? 'message' : 'enemy'
+  const canShield = canCast(save, 'mamorinotate', ctx)
 
-  // 1. 危険時の案内（毎回）
+  // 1. 危険時の案内（毎回）。ボスが ためていて たてを唱えられるなら、たてを勧める（M15 の D2）
   if (isHpDanger(save, ctx)) {
+    if (battle.charging && canShield) {
+      return {
+        bubble: bubble('dangerCharge', say(BATTLE.dangerCharge), place, null),
+        highlight: 'spells',
+        glow: 'mamorinotate',
+      }
+    }
     const canHeal = spells.includes('iyashi') && run.mp >= ctx.balance.spells.iyashi.mpCost
     return canHeal
-      ? { bubble: bubble('danger', say(BATTLE.danger), place, null), highlight: 'spells' }
+      ? {
+          bubble: bubble('danger', say(BATTLE.danger), place, null),
+          highlight: 'spells',
+          glow: 'iyashi',
+        }
       : { bubble: bubble('dangerNoMp', say(BATTLE.dangerNoMp), place, null), highlight: null }
+  }
+
+  // 1.5 ボスが はじめて ためたジャンル選択（1回ずつ。M15 の D2）。たてを唱えられれば たて、
+  // たてを覚えていなければ いやし で そなえる案内
+  if (battle.phase === 'selectGenre' && battle.charging && !battle.shield) {
+    if (canShield && !seen.includes(UI_TIP.chargeShield)) {
+      return {
+        bubble: bubble('chargeShield', say(BATTLE.chargeShield), place, UI_TIP.chargeShield),
+        highlight: 'spells',
+        glow: 'mamorinotate',
+      }
+    }
+    if (!spells.includes('mamorinotate') && !seen.includes(UI_TIP.chargeIntro)) {
+      const canHeal = canCast(save, 'iyashi', ctx)
+      return {
+        bubble: bubble('chargeIntro', say(BATTLE.chargeIntro), place, UI_TIP.chargeIntro),
+        highlight: canHeal ? 'spells' : null,
+        ...(canHeal ? { glow: 'iyashi' as const } : {}),
+      }
+    }
   }
 
   // 2. いやしの説明（step が healIntro を出した後の、次のジャンル選択。D3）
@@ -300,7 +354,7 @@ function bubbleOf(
     const tipId = UI_TIP.spellHint(spell)
     if (hint === undefined || seen.includes(tipId) || !canCast(save, spell, ctx)) continue
     if (battle.phase !== when) continue
-    return { bubble: bubble(id, say(hint), place, tipId), highlight: 'spells' }
+    return { bubble: bubble(id, say(hint), place, tipId), highlight: 'spells', glow: spell }
   }
   return { bubble: null, highlight: null }
 }
@@ -352,7 +406,7 @@ export function battleView(save: Save, ctx: GameContext): BattleView | null {
       }),
     )
     .sort((a, b) => (a.group === b.group ? 0 : a.group === 'support' ? -1 : 1))
-  const { bubble: shown, highlight } = bubbleOf(save, run, battle, monster, ctx)
+  const { bubble: shown, highlight, glow } = bubbleOf(save, run, battle, monster, ctx)
   const canPrepare = canPrepareSpecial(save, ctx)
   const gaugeMax = ctx.balance.special.gaugeMax
   const specialButton: SpecialView['button'] =
@@ -389,6 +443,9 @@ export function battleView(save: Save, ctx: GameContext): BattleView | null {
       quiet: battle.isTutorial,
     },
     danger: isHpDanger(save, ctx),
+    charging: battle.charging,
+    shield: battle.shield,
+    glowSpell: glow ?? null,
     genres: battle.phase === 'selectGenre' ? genreButtons(battle.genreOptions, weakness) : [],
     question: current?.question ?? null,
     choices,

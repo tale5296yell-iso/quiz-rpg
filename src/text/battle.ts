@@ -30,6 +30,12 @@ export const BATTLE = {
   weaknessRevealed: t('bubble', '{弱点|じゃくてん}は <genre>！'),
   miyaburu: t('bubble', 'みやぶった！ {弱点|じゃくてん}は <genre>'),
   enemyAttack: t('bubble', '<monster>の {攻撃|こうげき}！'),
+  /** ボスの ためる攻撃（M15 の D2）：ためる番・次の番の強い攻撃・たてで防いだ */
+  enemyCharge: t('bubble', '<monster>は ちからを ためている！'),
+  enemyStrong: t('bubble', '<monster>の つよい こうげき！'),
+  shieldBlock: t('bubble', 'まもりのたてが ふせいだ！'),
+  shieldCast: t('bubble', 'まもりのたて！ {次|つぎ}の こうげきを ふせぐ'),
+  yobinaoshi: t('bubble', 'よびなおし！ ジャンルが かわった'),
   heal: t('bubble', 'いやし！ HPが <hp> {回復|かいふく}した'),
   futatsukeshi: t('bubble', 'ふたつけし！ {間違|まちが}いを 2つ {消|け}した'),
   defeated: t('bubble', '<monster>を {倒|たお}した！'),
@@ -57,6 +63,18 @@ export const BATTLE = {
   dangerLabel: t('label', '{危|あぶ}ない！'),
   danger: t('bubble', '{危|あぶ}ない！ {呪文|じゅもん}の「いやし」を {使|つか}おう'),
   dangerNoMp: t('bubble', '{危|あぶ}ない！ {気|き}を つけて'),
+  /** 危険で、ボスがためていて、たてを唱えられるとき（M15 の D2） */
+  dangerCharge: t('bubble', '{危|あぶ}ない！ まもりのたてで ふせごう'),
+  /** ボスがためているときの案内（たてを覚えていない／覚えている。M15 の D2） */
+  chargeIntro: t('bubble', 'つよい こうげきが くる！ HPを {回復|かいふく}して そなえよう'),
+  chargeShield: t('bubble', 'つよい こうげきが くる！ まもりのたてで ふせげるよ'),
+  /** 窓の上の札（ためている・たてが立っている） */
+  chargeLabel: t('label', 'つよい こうげきが くる！'),
+  shieldLabel: t('label', 'まもりのたて'),
+  /** たてで防いだときの、ダメージの数の代わり */
+  blocked: t('label', 'ふせいだ！'),
+  reasonShieldUp: t('label', 'もう たてが ある'),
+  reasonFewGenres: t('label', 'ほかの ジャンルが ない'),
   reasonMp: t('label', 'MPが {足|た}りない'),
   reasonHpFull: t('label', 'HPは {満|まん}タン'),
   reasonKnown: t('label', '{弱点|じゃくてん}は もう {分|わ}かってる'),

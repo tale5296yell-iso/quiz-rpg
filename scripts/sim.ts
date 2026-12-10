@@ -4,13 +4,14 @@
 // 使い方：pnpm sim [--runs 1000] [--seed 1] [--questions synthetic|production]
 //   [--set spells.hinotama.learnLevel=4,spells.hinotama.effect=double]（BALANCE の一部を差し替える。M7 の D11）
 //   [--only <文字列>]（シナリオの名前・条件にこの文字列を含むものだけ回す）
+//   [--area forest|cave|ruins|all]（集計するエリア。既定は森だけ。エリア2・3 は仮の値で、森から続けて遊ぶ。M15 の D9）
 
 import { resolve } from 'node:path'
 import { parseContent } from '../src/data/parseContent.ts'
 import { BALANCE } from '../src/game/balance.ts'
 import { isDirectRun, parseArgs } from './lib/cli.ts'
 import { readRawContent } from './lib/fs-content.ts'
-import { SIM_DEFAULTS } from './lib/sim-config.ts'
+import { SIM_AREA_IDS, SIM_DEFAULTS, type SimAreaId } from './lib/sim-config.ts'
 import { runSim } from './lib/sim-report.ts'
 import { applySets } from './lib/sim-set.ts'
 
@@ -23,7 +24,7 @@ function positiveInt(value: string | undefined, fallback: number, name: string):
 
 function main(): void {
   const parsed = parseArgs(process.argv.slice(2), {
-    valueOptions: ['runs', 'seed', 'questions', 'set', 'only'],
+    valueOptions: ['runs', 'seed', 'questions', 'set', 'only', 'area'],
     flagOptions: [],
     repeatable: ['set'],
   })
@@ -36,6 +37,16 @@ function main(): void {
   const questions = values.get('questions') ?? 'synthetic'
   if (questions !== 'synthetic' && questions !== 'production') {
     console.error(`--questions は synthetic か production にします: ${questions}`)
+    process.exitCode = 1
+    return
+  }
+  const areaArg = values.get('area') ?? 'forest'
+  const areaIds: readonly string[] = SIM_AREA_IDS
+  const isArea = (a: string): a is SimAreaId => areaIds.includes(a)
+  const areas: SimAreaId[] | null =
+    areaArg === 'all' ? [...SIM_AREA_IDS] : isArea(areaArg) ? [areaArg] : null
+  if (areas === null) {
+    console.error(`--area は ${SIM_AREA_IDS.join('・')}・all のどれかにします: ${areaArg}`)
     process.exitCode = 1
     return
   }
@@ -63,6 +74,7 @@ function main(): void {
       runs: positiveInt(values.get('runs'), SIM_DEFAULTS.runs, 'runs'),
       seed: positiveInt(values.get('seed'), SIM_DEFAULTS.seed, 'seed'),
       maxQuestions: SIM_DEFAULTS.maxQuestions,
+      areas,
       ...(values.get('only') === undefined ? {} : { only: values.get('only') }),
     }),
   )

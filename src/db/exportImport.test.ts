@@ -9,6 +9,7 @@ import {
   parseImportText,
   safeFileNamePart,
 } from './exportImport.ts'
+import { CURRENT_SCHEMA_VERSION } from './migrate.ts'
 
 const ctx = fixtureContext('full')
 const meta = { exportedAt: 1_765_000_000_000, dateLabel: '20261208' }
@@ -67,7 +68,11 @@ describe('読み込みのエラー', () => {
 
   it('新しすぎる版は newer、決まりに合わない保存データは failed', () => {
     const save = veteran(0)
-    const newer = { app: 'shitteru-quest', kind: 'save', save: { ...save, schemaVersion: 5 } }
+    const newer = {
+      app: 'shitteru-quest',
+      kind: 'save',
+      save: { ...save, schemaVersion: CURRENT_SCHEMA_VERSION + 1 },
+    }
     expect(parseImportText(JSON.stringify(newer), ctx)).toEqual({ ok: false, reason: 'newer' })
     const badName = { ...save, profile: { ...save.profile, name: '{a|あ}' } }
     expect(parseImportText(exportSave(badName, meta).text, ctx)).toEqual({

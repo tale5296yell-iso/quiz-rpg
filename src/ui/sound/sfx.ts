@@ -136,7 +136,15 @@ export function cueSfx(cue: Cue): SfxPlay | null {
     case 'heal':
     case 'miyaburu':
     case 'futatsukeshi':
+    case 'shieldCast':
+    case 'yobinaoshi':
       return play('spell')
+    case 'enemyCharge':
+      return play('boss')
+    case 'enemyStrong':
+      return play('hit', ENEMY_ATTACK_SFX_DELAY_MS)
+    case 'shieldBlock':
+      return play('weakness', ENEMY_ATTACK_SFX_DELAY_MS)
     case 'attack':
       return play('attack')
     case 'weaknessHit':

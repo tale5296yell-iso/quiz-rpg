@@ -13,7 +13,13 @@ import { Icon } from '../../components/Icon.tsx'
 import { PlacedArt } from '../../components/PlacedArt.tsx'
 import { Ruby } from '../../components/Ruby.tsx'
 import { backdropUrl } from '../../view/artView.ts'
-import { FIELD_INSETS, FIELD_MARGIN, fieldSceneFor, placeField } from '../../view/fieldView.ts'
+import {
+  FIELD_INSETS,
+  FIELD_MARGIN,
+  fieldDepthScale,
+  fieldSceneFor,
+  placeField,
+} from '../../view/fieldView.ts'
 import { type ArtPoint, placeArt } from '../../view/placeView.ts'
 
 /** 絵がないときの道（縦長）と、その消失点・出会いの位置 */
@@ -78,8 +84,10 @@ export function FieldStage({
         className="field-art"
         frameClassName={`${backdrop === null ? 'field-noart' : ''} ${motion}`}
         origin={focus === 'encounter' ? encounter : vanish}
+        depth={{ scale: fieldDepthScale(scene.step), origin: vanish }}
       >
-        {scene.dusk ? <div className="field-dusk" aria-hidden="true" /> : null}
+        {scene.tint === 'noon' ? <div className="field-noon" aria-hidden="true" /> : null}
+        {scene.tint === 'dusk' ? <div className="field-dusk" aria-hidden="true" /> : null}
         {scene.boss ? <div className="field-night" aria-hidden="true" /> : null}
         {overlay?.({ vanish, encounter })}
       </PlacedArt>

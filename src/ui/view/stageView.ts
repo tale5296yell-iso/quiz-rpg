@@ -16,6 +16,9 @@ import {
   stageRecordOf,
 } from '../../game/stages.ts'
 import type { GenreId } from '../../game/types.ts'
+import { say } from '../../text/entry.ts'
+import { GENRE_TEXT } from '../../text/names.ts'
+import { MAP } from '../../text/screens.ts'
 import { areaBestiary } from './mapView.ts'
 
 export type StageChip = {
@@ -71,6 +74,8 @@ export type StageSelectView = {
   readonly area: Area
   /** テーマのジャンル（「○○に よわい モンスターが おおい みたい」） */
   readonly theme: readonly GenreId[]
+  /** テーマの一言（ふりがな記法。themeHint） */
+  readonly themeHint: string
   readonly clears: number
   readonly zukan: ReturnType<typeof areaBestiary>
   readonly stages: readonly StageChip[]
@@ -80,6 +85,13 @@ export type StageSelectView = {
   readonly runStageIndex: number | null
   /** ほかのエリアに進行中の run があって入れない */
   readonly blocked: boolean
+}
+
+/**
+ * テーマの一言（「歴史・地理に 弱い モンスターが 多い みたい」）。テーマが2つ以上なら「・」でつなぐ（M17 の D4。遺跡が初めて）
+ */
+export function themeHint(theme: readonly GenreId[]): string {
+  return say(MAP.theme, { genre: theme.map((g) => say(GENRE_TEXT[g].name)).join('・') })
 }
 
 export function stageSelectView(save: Save, area: Area): StageSelectView {
@@ -107,6 +119,7 @@ export function stageSelectView(save: Save, area: Area): StageSelectView {
   return {
     area,
     theme: area.theme,
+    themeHint: themeHint(area.theme),
     clears: record?.clears ?? 0,
     zukan: areaBestiary(area, save),
     stages,

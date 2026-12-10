@@ -264,6 +264,37 @@ describe('pendingAreaOpen・openedByClear（行けるように なった！。M1
     // 再挑戦のクリアでは晴れないので付けない
     expect(openedByClear(openSpots(save), null, save)).toBeNull()
   })
+
+  describe('遺跡が遊べるようになった（M17 の D4）', () => {
+    const ruins: Area = { ...forestRest, id: 'ruins', order: 3, name: 'いせき' }
+    const three = [forest, cave, ruins]
+    const spots3 = (save: Save) => mapSpots(three, MAP, save, {})
+    const bothCleared = (save: Save): Save => ({
+      ...save,
+      progress: { ...save.progress, clearedAreaIds: ['forest', 'cave'] },
+      records: { ...save.records, cave: { stages: {}, boss: null, clears: 1 } },
+    })
+
+    it('前から洞窟をクリアしていて、遺跡をまだ遊んでいなければ、遺跡を1回だけ知らせる', () => {
+      const save = bothCleared(veteran())
+      expect(pendingAreaOpen(spots3(save), save)?.id).toBe('ruins')
+      const seen: Save = {
+        ...save,
+        tutorial: { ...save.tutorial, seenTips: [...save.tutorial.seenTips, areaOpenTip('ruins')] },
+      }
+      expect(pendingAreaOpen(spots3(seen), seen)).toBeNull()
+    })
+
+    it('森だけクリアした人には、遺跡ではなく洞窟を知らせる', () => {
+      const save = cleared(veteran())
+      expect(pendingAreaOpen(spots3(save), save)?.id).toBe('cave')
+    })
+
+    it('M17 の後に洞窟をはじめてクリアした人は、雲が晴れるときに遺跡へ印を付ける（2回出さない）', () => {
+      const save = bothCleared(cleared(veteran()))
+      expect(openedByClear(spots3(save), 'cave', save)).toBe('ruins')
+    })
+  })
 })
 
 describe('いまここ は最後に入ったエリア（M16 の実機の指摘）', () => {

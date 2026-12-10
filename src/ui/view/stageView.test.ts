@@ -4,6 +4,8 @@ import { describe, expect, it } from 'vitest'
 import { fixtureContext } from '../../../tests/fixtures/content.ts'
 import { act, enter, runOf, toStageClear, veteran } from '../../../tests/fixtures/play.ts'
 import type { Save } from '../../data/saveSchema.ts'
+import { DISPLAY_MODES } from '../../game/types.ts'
+import { countLines, TEXT_LAYOUT } from '../../text/layout.ts'
 import {
   missionsAfterClear,
   missionsNow,
@@ -12,6 +14,7 @@ import {
   stageClearSummary,
   stageMissions,
   stageSelectView,
+  themeHint,
 } from './stageView.ts'
 
 const ctx = fixtureContext('full')
@@ -54,6 +57,20 @@ describe('stageSelectView', () => {
     expect(v.runStageIndex).toBe(0)
     expect(v.defaultIndex).toBe(0)
     expect(stageAction(v, 0, playing)).toBe('continue')
+  })
+})
+
+describe('themeHint（M17 の D4）', () => {
+  it('テーマが2つなら「・」でつなぎ、吹き出しの字数と行数に収まる（遺跡：歴史・地理）', () => {
+    const hint = themeHint(['rekishi', 'chiri'])
+    expect(hint).toContain('{歴史|れきし}・{地理|ちり}に')
+    const { perLine, maxLines } = TEXT_LAYOUT.bubble
+    for (const mode of DISPLAY_MODES)
+      expect(countLines(hint, perLine, mode)).toBeLessThanOrEqual(maxLines)
+  })
+
+  it('テーマが1つなら、そのジャンルだけ', () => {
+    expect(themeHint(['rika'])).toContain('{理科|りか}に')
   })
 })
 

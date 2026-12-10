@@ -55,6 +55,12 @@ describe('ためている間の案内（battleView）', () => {
     expect(seen?.charging).toBe(true)
   })
 
+  it('前のボス（洞窟）で たて なしの案内（chargeIntro）だけを見た人も、たてを覚えた後のボス（遺跡）で たて の案内を1回見る（M17 の D2）', () => {
+    // 案内の判断はエリアによらない（ボスの charge と、覚えた呪文と、seenTips だけを見る）。森のボスを遺跡のボスの代わりに使う
+    const save = seeAll(afterTurns(300, every - 1), [UI_TIP.chargeIntro])
+    expect(battleView(save, ctx)?.bubble?.id).toBe('chargeShield')
+  })
+
   it('たてを覚えていなければ、いやし が むだなく効く HP なら いやし で そなえる案内', () => {
     // Lv9（たては Lv10）。最大HP の半分（いやしの回復量）まで減らす。つよい こうげき（9）では倒れない
     const save = afterTurns(235, every - 1)

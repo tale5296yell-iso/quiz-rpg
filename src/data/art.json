@@ -270,6 +270,142 @@
         }
       ],
       "defeated": true
+    },
+    "togepon": {
+      "aspect": 0.8292,
+      "eyes": {
+        "x": 0.477,
+        "y": 0.347,
+        "rx": 0.223,
+        "ry": 0.087
+      }
+    },
+    "sunapyon": {
+      "aspect": 0.8111,
+      "eyes": {
+        "x": 0.3,
+        "y": 0.35,
+        "rx": 0.199,
+        "ry": 0.076
+      }
+    },
+    "korogashi": {
+      "aspect": 0.9569,
+      "eyes": {
+        "x": 0.492,
+        "y": 0.341,
+        "rx": 0.164,
+        "ry": 0.102
+      }
+    },
+    "nagamimi": {
+      "aspect": 0.8542,
+      "eyes": {
+        "x": 0.283,
+        "y": 0.418,
+        "rx": 0.21,
+        "ry": 0.125
+      }
+    },
+    "makimaki": {
+      "aspect": 0.7986,
+      "eyes": {
+        "x": 0.468,
+        "y": 0.3,
+        "rx": 0.255,
+        "ry": 0.098
+      }
+    },
+    "kobukobu": {
+      "aspect": 0.9069,
+      "eyes": {
+        "x": 0.789,
+        "y": 0.178,
+        "rx": 0.143,
+        "ry": 0.129
+      }
+    },
+    "tsubotto": {
+      "aspect": 0.9194,
+      "eyes": {
+        "x": 0.504,
+        "y": 0.443,
+        "rx": 0.218,
+        "ry": 0.112
+      }
+    },
+    "sasorin": {
+      "aspect": 1.0635,
+      "eyes": {
+        "x": 0.438,
+        "y": 0.462,
+        "rx": 0.198,
+        "ry": 0.137
+      }
+    },
+    "sekizou": {
+      "aspect": 0.8792,
+      "eyes": {
+        "x": 0.577,
+        "y": 0.302,
+        "rx": 0.244,
+        "ry": 0.105
+      }
+    },
+    "kirariza": {
+      "aspect": 0.8389,
+      "eyes": {
+        "x": 0.711,
+        "y": 0.201,
+        "rx": 0.237,
+        "ry": 0.119
+      }
+    },
+    "shishiou": {
+      "aspect": 0.8238,
+      "eyes": {
+        "x": 0.49,
+        "y": 0.253,
+        "rx": 0.078,
+        "ry": 0.07
+      },
+      "arms": [
+        {
+          "side": "l",
+          "pivot": [0.33, 0.41],
+          "poly": [
+            [0, 0],
+            [0.37, 0],
+            [0.37, 0.16],
+            [0.33, 0.22],
+            [0.36, 0.3],
+            [0.375, 0.44],
+            [0.33, 0.475],
+            [0.24, 0.465],
+            [0.14, 0.455],
+            [0.08, 0.49],
+            [0, 0.49]
+          ]
+        },
+        {
+          "side": "r",
+          "pivot": [0.67, 0.46],
+          "poly": [
+            [0.645, 0.4],
+            [0.72, 0.385],
+            [0.84, 0.455],
+            [0.92, 0.455],
+            [1, 0.465],
+            [1, 0.57],
+            [0.9, 0.635],
+            [0.8, 0.605],
+            [0.72, 0.6],
+            [0.66, 0.58],
+            [0.635, 0.5]
+          ]
+        }
+      ],
+      "defeated": true
     }
   },
   "backdrops": {
@@ -367,7 +503,6 @@
           "tile": 0,
           "x": 0.79,
           "y": 0.6,
-          "emblem": "emblem-cave",
           "critters": [
             {
               "tile": 0,
@@ -379,13 +514,26 @@
               "x": 0.64,
               "y": 0.75
             }
-          ]
+          ],
+          "emblem": "emblem-cave"
         },
         {
           "area": "ruins",
           "tile": 0,
           "x": 0.199,
           "y": 0.381,
+          "critters": [
+            {
+              "tile": 0,
+              "x": 0.41,
+              "y": 0.42
+            },
+            {
+              "tile": 0,
+              "x": 0.52,
+              "y": 0.45
+            }
+          ],
           "emblem": "emblem-ruins"
         },
         {
@@ -1213,6 +1361,44 @@
     "sheet-cave": {
       "kind": "sheet",
       "aspect": 2.0374
+    },
+    "ruins-battle": {
+      "kind": "battle",
+      "aspect": 0.75,
+      "focusY": 0.4
+    },
+    "ruins-lair": {
+      "kind": "battle",
+      "aspect": 0.75,
+      "focusY": 0.4
+    },
+    "ruins-field-1": {
+      "kind": "field",
+      "aspect": 0.5621,
+      "vanish": [0.5, 0.5],
+      "encounter": [0.76, 0.57]
+    },
+    "ruins-field-2": {
+      "kind": "field",
+      "aspect": 0.5621,
+      "vanish": [0.53, 0.52],
+      "encounter": [0.78, 0.62]
+    },
+    "ruins-field-3": {
+      "kind": "field",
+      "aspect": 0.5621,
+      "vanish": [0.5, 0.52],
+      "encounter": [0.68, 0.58]
+    },
+    "ruins-field-4": {
+      "kind": "field",
+      "aspect": 0.5621,
+      "vanish": [0.5, 0.5],
+      "encounter": [0.74, 0.6]
+    },
+    "sheet-ruins": {
+      "kind": "sheet",
+      "aspect": 2.1164
     },
     "map-cloud-1": {
       "kind": "mapCloud",

@@ -14,7 +14,6 @@ import { type CSSProperties, useState } from 'react'
 import { toPlainText } from '../../../data/furigana.ts'
 import { ART_URLS } from '../../../data/load.ts'
 import { say } from '../../../text/entry.ts'
-import { GENRE_TEXT } from '../../../text/names.ts'
 import { MAP, OUTCOME, STAGE } from '../../../text/screens.ts'
 import { CmdButton } from '../../components/CmdButton.tsx'
 import { Icon } from '../../components/Icon.tsx'
@@ -102,12 +101,7 @@ export function StageSelectScreen(props: PlayProps) {
             {theme === null ? null : <Motif theme={theme} />}
           </h1>
           <p className="sheetm-hint ruby-lines">
-            <Ruby
-              text={say(MAP.theme, {
-                genre: view.theme.map((g) => say(GENRE_TEXT[g].name)).join('・'),
-              })}
-              mode={mode}
-            />
+            <Ruby text={view.themeHint} mode={mode} />
           </p>
         </Window>
 

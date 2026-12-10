@@ -16300,5 +16300,227 @@
     "id": "tabemono-0246",
     "tsv": "tabemono-20261210.tsv",
     "note": "チャットで確認：目視省略の指示（2026-12-09、いその指示で目視の確認は省略し、遊びながら直す）"
+  },
+  "draft-chiri-601": {
+    "status": "OK",
+    "id": "chiri-0247",
+    "tsv": "chiri-20261211.tsv",
+    "note": "チャットで確認：見直しで外した問題の入れ替え（いそがカードで全部OK）"
+  },
+  "draft-chiri-602": {
+    "status": "OK",
+    "id": "chiri-0248",
+    "tsv": "chiri-20261211.tsv",
+    "note": "チャットで確認：見直しで外した問題の入れ替え（いそがカードで全部OK）"
+  },
+  "draft-eigo-601": {
+    "status": "OK",
+    "id": "eigo-0253",
+    "tsv": "eigo-20261211.tsv",
+    "note": "チャットで確認：見直しで外した問題の入れ替え（いそがカードで全部OK）"
+  },
+  "draft-eigo-602": {
+    "status": "OK",
+    "id": "eigo-0254",
+    "tsv": "eigo-20261211.tsv",
+    "note": "チャットで確認：見直しで外した問題の入れ替え（いそがカードで全部OK）"
+  },
+  "draft-eigo-603": {
+    "status": "OK",
+    "id": "eigo-0255",
+    "tsv": "eigo-20261211.tsv",
+    "note": "チャットで確認：見直しで外した問題の入れ替え（いそがカードで全部OK）"
+  },
+  "draft-eigo-604": {
+    "status": "OK",
+    "id": "eigo-0256",
+    "tsv": "eigo-20261211.tsv",
+    "note": "チャットで確認：見直しで外した問題の入れ替え（いそがカードで全部OK）"
+  },
+  "draft-eigo-605": {
+    "status": "OK",
+    "id": "eigo-0257",
+    "tsv": "eigo-20261211.tsv",
+    "note": "チャットで確認：見直しで外した問題の入れ替え（いそがカードで全部OK）"
+  },
+  "draft-eigo-606": {
+    "status": "OK",
+    "id": "eigo-0258",
+    "tsv": "eigo-20261211.tsv",
+    "note": "チャットで確認：見直しで外した問題の入れ替え（いそがカードで全部OK）"
+  },
+  "draft-eigo-607": {
+    "status": "OK",
+    "id": "eigo-0259",
+    "tsv": "eigo-20261211.tsv",
+    "note": "チャットで確認：見直しで外した問題の入れ替え（いそがカードで全部OK）"
+  },
+  "draft-geijutsu-601": {
+    "status": "OK",
+    "id": "geijutsu-0247",
+    "tsv": "geijutsu-20261211.tsv",
+    "note": "チャットで確認：見直しで外した問題の入れ替え（いそがカードで全部OK）"
+  },
+  "draft-ikimono-601": {
+    "status": "OK",
+    "id": "ikimono-0247",
+    "tsv": "ikimono-20261211.tsv",
+    "note": "チャットで確認：見直しで外した問題の入れ替え（いそがカードで全部OK）"
+  },
+  "draft-ikimono-602": {
+    "status": "OK",
+    "id": "ikimono-0248",
+    "tsv": "ikimono-20261211.tsv",
+    "note": "チャットで確認：見直しで外した問題の入れ替え（いそがカードで全部OK）"
+  },
+  "draft-ikimono-603": {
+    "status": "OK",
+    "id": "ikimono-0249",
+    "tsv": "ikimono-20261211.tsv",
+    "note": "チャットで確認：見直しで外した問題の入れ替え（いそがカードで全部OK）"
+  },
+  "draft-kotoba-601": {
+    "status": "OK",
+    "id": "kotoba-0247",
+    "tsv": "kotoba-20261211.tsv",
+    "note": "チャットで確認：見直しで外した問題の入れ替え（いそがカードで全部OK）"
+  },
+  "draft-nazonazo-601": {
+    "status": "OK",
+    "id": "nazonazo-0252",
+    "tsv": "nazonazo-20261211.tsv",
+    "note": "チャットで確認：見直しで外した問題の入れ替え（いそがカードで全部OK）"
+  },
+  "draft-nazonazo-602": {
+    "status": "OK",
+    "id": "nazonazo-0253",
+    "tsv": "nazonazo-20261211.tsv",
+    "note": "チャットで確認：見直しで外した問題の入れ替え（いそがカードで全部OK）"
+  },
+  "draft-nazonazo-603": {
+    "status": "OK",
+    "id": "nazonazo-0254",
+    "tsv": "nazonazo-20261211.tsv",
+    "note": "チャットで確認：見直しで外した問題の入れ替え（いそがカードで全部OK）"
+  },
+  "draft-nazonazo-604": {
+    "status": "OK",
+    "id": "nazonazo-0255",
+    "tsv": "nazonazo-20261211.tsv",
+    "note": "チャットで確認：見直しで外した問題の入れ替え（いそがカードで全部OK）"
+  },
+  "draft-nazonazo-605": {
+    "status": "OK",
+    "id": "nazonazo-0256",
+    "tsv": "nazonazo-20261211.tsv",
+    "note": "チャットで確認：見直しで外した問題の入れ替え（いそがカードで全部OK）"
+  },
+  "draft-nazonazo-606": {
+    "status": "OK",
+    "id": "nazonazo-0257",
+    "tsv": "nazonazo-20261211.tsv",
+    "note": "チャットで確認：見直しで外した問題の入れ替え（いそがカードで全部OK）"
+  },
+  "draft-nazonazo-607": {
+    "status": "OK",
+    "id": "nazonazo-0258",
+    "tsv": "nazonazo-20261211.tsv",
+    "note": "チャットで確認：見直しで外した問題の入れ替え（いそがカードで全部OK）"
+  },
+  "draft-rekishi-601": {
+    "status": "OK",
+    "id": "rekishi-0247",
+    "tsv": "rekishi-20261211.tsv",
+    "note": "チャットで確認：見直しで外した問題の入れ替え（いそがカードで全部OK）"
+  },
+  "draft-rekishi-602": {
+    "status": "OK",
+    "id": "rekishi-0248",
+    "tsv": "rekishi-20261211.tsv",
+    "note": "チャットで確認：見直しで外した問題の入れ替え（いそがカードで全部OK）"
+  },
+  "draft-rekishi-603": {
+    "status": "OK",
+    "id": "rekishi-0249",
+    "tsv": "rekishi-20261211.tsv",
+    "note": "チャットで確認：見直しで外した問題の入れ替え（いそがカードで全部OK）"
+  },
+  "draft-rekishi-604": {
+    "status": "OK",
+    "id": "rekishi-0250",
+    "tsv": "rekishi-20261211.tsv",
+    "note": "チャットで確認：見直しで外した問題の入れ替え（いそがカードで全部OK）"
+  },
+  "draft-rika-601": {
+    "status": "OK",
+    "id": "rika-0247",
+    "tsv": "rika-20261211.tsv",
+    "note": "チャットで確認：見直しで外した問題の入れ替え（いそがカードで全部OK）"
+  },
+  "draft-sports-601": {
+    "status": "OK",
+    "id": "sports-0247",
+    "tsv": "sports-20261211.tsv",
+    "note": "チャットで確認：見直しで外した問題の入れ替え（いそがカードで全部OK）"
+  },
+  "draft-sports-602": {
+    "status": "OK",
+    "id": "sports-0248",
+    "tsv": "sports-20261211.tsv",
+    "note": "チャットで確認：見直しで外した問題の入れ替え（いそがカードで全部OK）"
+  },
+  "draft-sports-603": {
+    "status": "OK",
+    "id": "sports-0249",
+    "tsv": "sports-20261211.tsv",
+    "note": "チャットで確認：見直しで外した問題の入れ替え（いそがカードで全部OK）"
+  },
+  "draft-sports-604": {
+    "status": "OK",
+    "id": "sports-0250",
+    "tsv": "sports-20261211.tsv",
+    "note": "チャットで確認：見直しで外した問題の入れ替え（いそがカードで全部OK）"
+  },
+  "draft-sports-605": {
+    "status": "OK",
+    "id": "sports-0251",
+    "tsv": "sports-20261211.tsv",
+    "note": "チャットで確認：見直しで外した問題の入れ替え（いそがカードで全部OK）"
+  },
+  "draft-tabemono-601": {
+    "status": "OK",
+    "id": "tabemono-0247",
+    "tsv": "tabemono-20261211.tsv",
+    "note": "チャットで確認：見直しで外した問題の入れ替え（いそがカードで全部OK）"
+  },
+  "draft-tabemono-602": {
+    "status": "OK",
+    "id": "tabemono-0248",
+    "tsv": "tabemono-20261211.tsv",
+    "note": "チャットで確認：見直しで外した問題の入れ替え（いそがカードで全部OK）"
+  },
+  "draft-tabemono-603": {
+    "status": "OK",
+    "id": "tabemono-0249",
+    "tsv": "tabemono-20261211.tsv",
+    "note": "チャットで確認：見直しで外した問題の入れ替え（いそがカードで全部OK）"
+  },
+  "draft-tabemono-604": {
+    "status": "OK",
+    "id": "tabemono-0250",
+    "tsv": "tabemono-20261211.tsv",
+    "note": "チャットで確認：見直しで外した問題の入れ替え（いそがカードで全部OK）"
+  },
+  "draft-tabemono-605": {
+    "status": "OK",
+    "id": "tabemono-0251",
+    "tsv": "tabemono-20261211.tsv",
+    "note": "チャットで確認：見直しで外した問題の入れ替え（いそがカードで全部OK）"
+  },
+  "draft-tabemono-606": {
+    "status": "OK",
+    "id": "tabemono-0252",
+    "tsv": "tabemono-20261211.tsv",
+    "note": "チャットで確認：見直しで外した問題の入れ替え（いそがカードで全部OK）"
   }
 }

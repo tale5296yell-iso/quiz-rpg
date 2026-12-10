@@ -135,8 +135,9 @@ test('森のクリア（本番のビルド） 375×667', async ({ page }) => {
       continue
     }
 
-    // ステージクリアの画面 →［次の ステージへ］（M13）
-    if (await page.locator('.stc').isVisible()) {
+    // ステージクリアの画面 →［次の ステージへ］（M13）。M15 から、呪文を覚えたザコの勝利・敗北の画面にも
+    // .stc が付く（同じ骨組み）ので、ステージクリアだけにあるボタンの並び .stc-btns で見分ける
+    if (await page.locator('.stc-btns').isVisible()) {
       await page.waitForTimeout(LONG_GUARD_MS)
       await shotOnce('05-stage-clear')
       if (stageClears === 0) await expectLayout(page, 'ステージクリア')

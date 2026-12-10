@@ -77,6 +77,20 @@ describe('ためている間の案内（battleView）', () => {
     expect(after?.shield).toBe(true)
     expect(after?.bubble?.id).not.toBe('chargeShield')
   })
+
+  it('たてを唱えると いやし の分の MP が残らないときは、たてを勧めない（危険時は いやし。M15 の実装レビュー）', () => {
+    const save = afterTurns(300, every - 1)
+    const { mamorinotate, iyashi } = BALANCE.spells
+    const mp = mamorinotate.mpCost + iyashi.mpCost - 1
+    const low: Save = { ...save, run: { ...runOf(save), hp: 4, mp } }
+    const view = battleView(low, ctx)
+    expect(view?.danger).toBe(true)
+    expect(view?.bubble?.id).toBe('danger')
+    expect(view?.glowSpell).toBe('iyashi')
+    // 危なくないときも、はじめての たて の案内は出さない（MP が足りるまで待つ）
+    const calm = battleView({ ...save, run: { ...runOf(save), mp } }, ctx)
+    expect(calm?.bubble?.id).not.toBe('chargeShield')
+  })
 })
 
 describe('演出の列（timeline）', () => {

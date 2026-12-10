@@ -8,7 +8,7 @@ import type { BattleState, GameEvent, GenreOption, RunState, Save } from '../../
 import type { Monster, Question } from '../../data/schema.ts'
 import type { GameContext } from '../../game/context.ts'
 import { isHpDanger, isWeaknessKnown, playerStatus, spellsLearnedOnWin } from '../../game/save.ts'
-import { canCast, canPrepareSpecial } from '../../game/spells.ts'
+import { canCast, canPrepareSpecial, shieldAdvised } from '../../game/spells.ts'
 import { isLastStage, isStageClearScene, stageAt } from '../../game/stages.ts'
 import {
   ATTACK_SPELL_IDS,
@@ -225,9 +225,10 @@ function bubbleOf(
   const seen = save.tutorial.seenTips
   const { spells } = playerStatus(save, ctx.balance)
   const place: Bubble['place'] = battle.phase === 'selectGenre' ? 'message' : 'enemy'
-  const canShield = canCast(save, 'mamorinotate', ctx)
+  // たてを勧めるのは、唱えた後も いやし の分の MP が残るときだけ（sim のボットと同じ判断）
+  const canShield = shieldAdvised(save, ctx)
 
-  // 1. 危険時の案内（毎回）。ボスが ためていて たてを唱えられるなら、たてを勧める（M15 の D2）
+  // 1. 危険時の案内（毎回）。ボスが ためていて たてを勧められるなら、たてを勧める（M15 の D2）
   if (isHpDanger(save, ctx)) {
     if (battle.charging && canShield) {
       return {

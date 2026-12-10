@@ -33,6 +33,18 @@ export function remainingWrongChoices(save: Save): string[] {
 }
 
 /**
+ * まもりのたて を勧めてよいか（画面の案内と sim のボットで同じ判断にする。M15 の実装レビューの必須）。
+ * 唱えられて、唱えた後も いやし 1回分の MP が残るとき。残らなければ、HP の低いときは いやし の方が良い手
+ * （たてで1回防いでも、その後の攻撃を いやし なしで受け続けることになる）
+ */
+export function shieldAdvised(save: Save, ctx: GameContext): boolean {
+  const run = save.run
+  if (run === null || !canCast(save, 'mamorinotate', ctx)) return false
+  const { spells } = ctx.balance
+  return run.mp - spells.mamorinotate.mpCost >= spells.iyashi.mpCost
+}
+
+/**
  * その呪文を、今この場面で唱えられるか。
  * フィールド（run.battle が null）では いやし だけ。ひのたま は ジャンル選択のときだけで、ため の枠が空いているとき（R1・R2）。
  * よびなおし・まもりのたて は ジャンル選択のときだけ（M15 の D1・D2）

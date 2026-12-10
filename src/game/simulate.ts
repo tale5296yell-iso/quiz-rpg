@@ -12,7 +12,7 @@ import { playerLevel } from './progression.ts'
 import { nextFloat, nextInt, type RngState, seedRng } from './random.ts'
 import { type ActionBody, step } from './run.ts'
 import { isHpDanger, isWeaknessKnown, lossStreakOf, newSave } from './save.ts'
-import { canCast, canPrepareSpecial } from './spells.ts'
+import { canCast, canPrepareSpecial, shieldAdvised } from './spells.ts'
 import { isStageClearScene } from './stages.ts'
 import type { GenreId, PreparedKind, SpellId, Stars } from './types.ts'
 
@@ -250,7 +250,13 @@ export function simulateArea(params: SimulateParams): SimResult {
           spellsCast.mamorinotate += 1
           continue
         }
-        if (shieldPolicy === 'whenCharging' && battle.charging && cast('mamorinotate')) continue
+        if (
+          shieldPolicy === 'whenCharging' &&
+          battle.charging &&
+          shieldAdvised(save, ctx) &&
+          cast('mamorinotate')
+        )
+          continue
         if (policy.spells !== 'none' && isHpDanger(save, ctx) && cast('iyashi')) continue
         if (policy.spells === 'use' && !isWeaknessKnown(save, monster.id) && cast('miyaburu')) {
           continue

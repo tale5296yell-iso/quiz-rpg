@@ -1323,6 +1323,7 @@ function step(save: SaveV1, action: Action, ctx: GameContext): SaveV1
   - **v3 → v4 の移行**（`MIGRATIONS[3]`）：ステージの記録に `missions: []`（王冠は まだ）、run に `stageAnswers: []`、クリアのイベントに `newMissions: []`。v3 は仮公開で家族の端末に入りうるので、版を上げた（`tests/migrate-v3.test.ts`）
   - 修復（`repair.ts`）：`stageIndex` がステージの範囲の外、または `zakoIds`・`defeatedCount` がそのステージと合わなければ run を捨てる（付け替えるとザコを飛ばした run ができるため）。`reachedStage` と記録の `stages` は範囲の外だけ切り詰める
   - 王冠は「ステージの missions の何番目か」で保存する。公開した後に、あるステージの missions の並びや中身を変えるときは、保存の王冠の扱い（移行か repair で消す）も一緒に決める（取った王冠が別のミッションのものとして出ないように。M13 の実装レビュー）
+    - **M15 で森のミッションを入れ替えたときは、取った王冠を消さない**（ユーザーが決めた、2026-12-10）。前に取った王冠は、同じ番目の新しいミッションの王冠として残る。子どもが がっかりしないことを優先した（新しいミッションの多くは前より取りやすい）
   - v0.2 の版に戻すと、v3 以降の保存は「新しすぎる版」として読めない（消しはしない。上の決まり）
 - **v4 → v5（M15）**：`run.battle` があれば `shield: false`・`rerolled: false`・`enemyTurns: 0`・`charging: false` を足す（v4 の戦闘のボスは森なので、数え始めが 0 でよい）。`events` の `enemyAttack` に `charged: false`・`shielded: false`・`blocked: 0` を足す。ほかは変えない。v4 の見本5つ（`tests/fixtures/saves/v4/`。M15 の最初に v4 のコードで作った）を `tests/migrate-v4.test.ts` で読む。v5 は仮公開で家族の端末に入ったので、この後に形を変えるなら v6 に上げる
   - **端末設定の版**：`{ v: 2, ... }` で保存する。版のない設定（v0.1）は、★の先出しを既定（オン）として読む（v0.1 の既定オフのまま残った値で、新しい既定を上書きしないため）。

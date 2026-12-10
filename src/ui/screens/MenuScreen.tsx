@@ -20,6 +20,8 @@ type Props = {
   readonly className?: string
   /** 右上に置くもの（選択・作成の画面の「おんがく」の切り替え。M11 の D7） */
   readonly corner?: ReactNode
+  /** 左上に置くもの（プレイヤー選択の［タイトル］。M16 の実機の指摘で、下の［戻る］から移した） */
+  readonly cornerLeft?: ReactNode
 }
 
 export function MenuScreen({
@@ -31,6 +33,7 @@ export function MenuScreen({
   footer,
   className = '',
   corner,
+  cornerLeft,
 }: Props) {
   const url = menuBackdropUrl(catalog, kind, ART_URLS)
   return (
@@ -48,6 +51,9 @@ export function MenuScreen({
         {footer !== undefined ? <div className="menu-foot">{footer}</div> : null}
       </div>
       {corner !== undefined ? <div className="menu-corner">{corner}</div> : null}
+      {cornerLeft !== undefined ? (
+        <div className="menu-corner menu-corner-left">{cornerLeft}</div>
+      ) : null}
     </main>
   )
 }

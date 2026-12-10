@@ -193,12 +193,15 @@ export function MapScreen(props: MapScreenProps) {
             src={emblemUrls.get(spot.id) ?? null}
             lockSrc={lockUrl}
           />
-          {spot.marks.flag ? <ClearMedal /> : null}
         </span>
-        <span className="spot-ribbon">
-          <span className="spot-name ruby-lines">
-            <Ruby text={spot.marks.hidden ? say(MAP.unknown) : spot.name} mode={mode} />
+        {/* 名前のリボン（切れ込みの clip-path の外にメダルを出すため、包みに入れる） */}
+        <span className="spot-ribbon-wrap">
+          <span className="spot-ribbon">
+            <span className="spot-name ruby-lines">
+              <Ruby text={spot.marks.hidden ? say(MAP.unknown) : spot.name} mode={mode} />
+            </span>
           </span>
+          {spot.marks.flag ? <ClearMedal /> : null}
         </span>
         {sub === null ? null : (
           <span className="board-sub ruby-lines">
@@ -500,7 +503,7 @@ function Finger() {
   )
 }
 
-/** クリアの金のメダル（紋章の右上に重ねる。旗をやめた：M16 の実機の指摘。map.css） */
+/** クリアの金のメダル（名前のリボンの右上に小さく。旗をやめた：M16 の実機の指摘。map.css） */
 function ClearMedal() {
   return (
     <svg className="spot-clear" viewBox="0 0 40 46" aria-hidden="true">

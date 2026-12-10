@@ -680,6 +680,84 @@
   color: #ffe2a0;
   font-weight: 700;
 }
+/* ［新しく 作る］（遊び手がいるとき）：一覧の最後の、点線の控えめな行（M16 の実機の指摘） */
+.sel-row.sel-new.cbtn {
+  min-height: 56px;
+  justify-content: center;
+  border: 2px dashed rgb(240 199 90 / 0.6);
+  background: rgb(6 16 21 / 0.35);
+  box-shadow: none;
+  color: #ffe2a0;
+}
+.sel-new-plus {
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1;
+}
+.sel-new-text {
+  font-size: 17px;
+  font-weight: 700;
+}
+/* プレイヤー選択：見出しと窓を、上下の余白の真ん中より少し上に（auto の余白で。中身が多ければ上から並んでスクロール） */
+.sel-screen .menu-content > :first-child {
+  margin-top: auto;
+}
+.sel-screen .menu-content > :last-child {
+  margin-bottom: auto;
+}
+.sel-screen .menu-content {
+  padding-top: 64px;
+  padding-bottom: 8vh;
+}
+.menu-head.sel-head {
+  padding: 0 0 2px;
+}
+/* 左上の［タイトル］（右上の「音楽」と対。M16 の実機の指摘で、下の［戻る］から移した） */
+.menu-corner-left {
+  right: auto;
+  left: 6px;
+}
+.bgm-toggle.menu-home {
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  padding: 4px 10px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.menu-home svg {
+  width: 20px;
+  height: 20px;
+}
+/* 「大人の 人へ」：ふだんは1行にたたむ。押すと［ファイルから 読み込む］が開く */
+.adults-fold {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.adults-fold-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 56px;
+  list-style: none;
+  font-size: 14px;
+  font-weight: 700;
+  color: #c4d4da;
+  cursor: pointer;
+}
+.adults-fold-head::-webkit-details-marker {
+  display: none;
+}
+/* 開く・閉じるを、色ではなく向きの変わる印でも示す */
+.adults-fold-head::after {
+  content: "▸";
+  font-size: 12px;
+}
+.adults-fold[open] > .adults-fold-head::after {
+  content: "▾";
+}
 
 /* ---------- プレイヤーの作成 ---------- */
 .create-win.win {

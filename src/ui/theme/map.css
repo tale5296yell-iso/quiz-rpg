@@ -273,9 +273,12 @@
   animation: map-ring 1.6s ease-out infinite;
 }
 /* 名前のリボン（両端に切れ込み。エリアの色） */
-.spot-ribbon {
+.spot-ribbon-wrap {
   position: relative;
   margin-top: -12px;
+}
+.spot-ribbon {
+  position: relative;
   padding: 3px 20px 4px;
   white-space: nowrap;
   border-top: 2px solid #f3d27a;
@@ -342,14 +345,15 @@
   background: linear-gradient(#efffd8, #8ee07a);
   border-color: #2a6a2a;
 }
-/* クリアの金のメダル：紋章の右上に重ねる（旗をやめた。M16 の実機の指摘）。リボンは深い赤（どの地の色の上でも見える） */
+/* クリアの金のメダル：名前のリボンの右上に小さく（旗をやめた。紋章に重ねたら大きく浮いた。M16 の実機の指摘）。
+   リボンは深い赤（どの地の色の上でも見える） */
 .spot-clear {
   position: absolute;
-  right: -22px;
-  top: -4px;
+  right: -6px;
+  top: -15px;
   z-index: 2;
-  width: 46px;
-  height: 53px;
+  width: 24px;
+  height: 28px;
   overflow: visible;
 }
 .spot-clear-ribbon {

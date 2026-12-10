@@ -169,7 +169,11 @@ export function growthRows(
     ) : null
   const spells =
     options.spells && view.spellsLearned.length > 0 ? (
-      <div key="spells" className="clr-spells" style={rowDelay(d++)}>
+      <div
+        key="spells"
+        className={view.spellsLearned.length > 1 ? 'clr-spells clr-spells-multi' : 'clr-spells'}
+        style={rowDelay(d++)}
+      >
         {view.spellsLearned.map((spell) => (
           <SpellCard
             key={spell}

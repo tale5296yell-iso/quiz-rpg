@@ -1,0 +1,100 @@
+[
+  {
+    "draftId": "draft-eigo-601",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "「{私|わたし}は {泳|およ}げる」は「I （ ） swim.」。（ ）に {入|はい}るのは？",
+    "correct": "can",
+    "wrong": [
+      "will",
+      "must",
+      "do"
+    ],
+    "explanation": "「〜できる」が can。will は「〜する つもり」、must は「〜しなければ ならない」だよ。",
+    "warn": ""
+  },
+  {
+    "draftId": "draft-eigo-602",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "「{宿題|しゅくだい}」は {英語|えいご}で {何|なん}と {言|い}う？",
+    "correct": "homework",
+    "wrong": [
+      "housework",
+      "homeroom",
+      "homestay"
+    ],
+    "explanation": "{家|いえ}で する {勉強|べんきょう}だから home と work。housework は {家事|かじ}の ことだよ。",
+    "warn": ""
+  },
+  {
+    "draftId": "draft-eigo-603",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "{英語|えいご}の「thirteen」は いくつ？",
+    "correct": "13",
+    "wrong": [
+      "30",
+      "3",
+      "33"
+    ],
+    "explanation": "13から 19までは、{終|お}わりに teen が つくよ。30は thirty と {書|か}くんだ。",
+    "warn": ""
+  },
+  {
+    "draftId": "draft-eigo-604",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "「I don't know.」は どんな {意味|いみ}？",
+    "correct": "{分|わ}からない",
+    "wrong": [
+      "{行|い}かない",
+      "{好|す}きじゃない",
+      "{聞|き}こえない"
+    ],
+    "explanation": "know は「{知|し}って いる」。don't が つくと「{知|し}らない」に なるんだ。",
+    "warn": ""
+  },
+  {
+    "draftId": "draft-eigo-605",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "「Turn off the light.」は どんな {意味|いみ}？",
+    "correct": "{明|あ}かりを {消|け}して",
+    "wrong": [
+      "{明|あ}かりを つけて",
+      "{明|あ}かりを {持|も}って きて",
+      "{窓|まど}を {閉|し}めて"
+    ],
+    "explanation": "つける ときは turn on。テレビや ラジオにも {使|つか}う {言|い}い{方|かた}だよ。",
+    "warn": ""
+  },
+  {
+    "draftId": "draft-eigo-606",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "{英語|えいご}の「always」は どんな {意味|いみ}？",
+    "correct": "いつも",
+    "wrong": [
+      "{時々|ときどき}",
+      "すぐに",
+      "{一度|いちど}だけ"
+    ],
+    "explanation": "{時々|ときどき}は sometimes。{回数|かいすう}の {多|おお}さを {表|あらわ}す {言葉|ことば}の {仲間|なかま}だよ。",
+    "warn": ""
+  },
+  {
+    "draftId": "draft-eigo-607",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "「Good job!」は どんな {意味|いみ}？",
+    "correct": "よく できたね",
+    "wrong": [
+      "がんばってね",
+      "{気|き}を つけてね",
+      "また {明日|あした}ね"
+    ],
+    "explanation": "job は「{仕事|しごと}」。「いい {仕事|しごと}を したね」と {褒|ほ}める {言葉|ことば}なんだ。",
+    "warn": ""
+  }
+]

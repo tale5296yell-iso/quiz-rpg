@@ -13,6 +13,7 @@ import {
 } from './lib/check-dist.ts'
 import { isDirectRun } from './lib/cli.ts'
 import { PATHS } from './lib/paths.ts'
+import { PWA_MANIFEST_FILE, PWA_SW_FILE } from './lib/pwa-files.ts'
 
 const root = resolve(import.meta.dirname, '..')
 const distDir = join(root, 'dist')
@@ -62,6 +63,12 @@ function main(): number {
       path: relative(distDir, path).replaceAll('\\', '/'),
       bytes: statSync(path).size,
     }))
+  const swPath = join(distDir, PWA_SW_FILE)
+  const pwa = {
+    swContent: existsSync(swPath) ? readFileSync(swPath, 'utf8') : null,
+    hasManifest: existsSync(join(distDir, PWA_MANIFEST_FILE)),
+    allFiles: listFiles(distDir).map((path) => relative(distDir, path).replaceAll('\\', '/')),
+  }
   const fixtureMarkers = firstQuestionTexts(fixturesDir)
   if (fixtureMarkers.length === 0) {
     console.error('fixtures の問題が読めません（目印を作れない）')
@@ -76,6 +83,7 @@ function main(): number {
     questionSample: firstQuestionTexts(join(root, PATHS.questions))[0] ?? null,
     headersFile: existsSync(headersPath) ? readFileSync(headersPath, 'utf8') : null,
     media,
+    pwa,
   })
   for (const note of report.notes) console.log(`check-dist: ${note}`)
   for (const error of report.errors) console.error(`check-dist: ✗ ${error}`)

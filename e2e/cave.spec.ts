@@ -3,41 +3,20 @@
 // 洞窟の入り口 → ステージ一覧 → ステージ1 を通してステージクリアまで進める。
 // 乱数は ?seed=1 で固める。レアは単体テストで確かめ、ここでは扱わない（出ても同じ手順で進む）。
 
-import { expect, type Page, test } from '@playwright/test'
+import { expect, test } from '@playwright/test'
 import {
-  clickChoice,
-  correctAnswer,
-  OVERLAY,
-  PROD_DB_NAME,
+  createPlayer,
+  debugPress,
+  playUntil,
   settle,
   transitionDone,
   VIEWPORTS,
 } from './helpers.ts'
 
-const DEBUG_TOGGLE = '.fixed.right-1 button'
 /** 森のボスに着くころの Lv（6）まで。けいけんち +10 を押す回数（累計 100 で Lv6） */
 const EXP_CLICKS = 10
 /** 1手ずつ進める回数の上限（ザコ2体のステージ1。ふつうは 40 手ほど） */
 const MAX_STEPS = 300
-
-async function createPlayer(page: Page): Promise<void> {
-  await settle(page)
-  await page.locator('main button').first().click()
-  await settle(page)
-  await page.locator('input').first().fill('テスト')
-  await settle(page)
-  await page.locator('main button').filter({ hasText: 'これで' }).click()
-  await expect(page.locator('.map-screen')).toBeVisible()
-  await settle(page)
-}
-
-/** 開発用パネルを開き、ボタンを n 回押して閉じる */
-async function debugPress(page: Page, name: string | RegExp, times = 1): Promise<void> {
-  await page.locator(DEBUG_TOGGLE).first().click()
-  for (let i = 0; i < times; i++) await page.getByRole('button', { name }).click()
-  await page.locator(DEBUG_TOGGLE).first().click()
-  await settle(page)
-}
 
 test('海辺の洞窟のステージ1 375×667', async ({ page }) => {
   test.setTimeout(5 * 60_000)
@@ -80,52 +59,12 @@ test('海辺の洞窟のステージ1 375×667', async ({ page }) => {
   await page.locator('.stage-card').first().click()
   await page.locator('.msheet .cbtn-primary').click()
 
-  let cleared = false
-  for (let step = 0; step < MAX_STEPS && !cleared; step++) {
-    if ((await page.locator(OVERLAY).count()) > 0) {
-      await page
-        .locator(OVERLAY)
-        .first()
-        .click({ timeout: 1000 })
-        .catch(() => undefined)
-      await page.waitForTimeout(150)
-      continue
-    }
-    if (await page.locator('.stc-btns').isVisible()) {
-      await page.screenshot({ path: 'test-results/cave/04-stage-clear.png' })
-      cleared = true
-      break
-    }
-    if (await page.locator('.over-screen').isVisible()) {
-      await page.waitForTimeout(1300)
-      await page.locator('.over-screen .cbtn-primary').last().click()
-      await settle(page)
-      continue
-    }
-    if (!(await page.locator('.battle').isVisible())) {
-      await page.waitForTimeout(200)
-      continue
-    }
-    if ((await page.locator('.gbtn:enabled').count()) > 0) {
-      await page.screenshot({ path: 'test-results/cave/03-battle.png' })
-      const glowing = page.locator('.gbtn.q-glow:enabled')
-      await ((await glowing.count()) > 0 ? glowing.first() : page.locator('.gbtn').first()).click()
-      await settle(page)
-      continue
-    }
-    if ((await page.locator('.cmd .cbtn:enabled').count()) > 0) {
-      await clickChoice(page, await correctAnswer(page, PROD_DB_NAME))
-      await settle(page)
-      continue
-    }
-    const next = page.locator('.msg-has-next .msg-body')
-    if (await next.isVisible()) {
-      await next.click()
-      await settle(page)
-      continue
-    }
-    await page.waitForTimeout(200)
-  }
+  const cleared = await playUntil(page, {
+    until: '.stc-btns',
+    maxSteps: MAX_STEPS,
+    battleShot: 'test-results/cave/03-battle.png',
+  })
+  if (cleared) await page.screenshot({ path: 'test-results/cave/04-stage-clear.png' })
   expect(cleared, `洞窟のステージ1をクリアする（${MAX_STEPS} 手以内）`).toBe(true)
   expect(errors, 'ページの例外').toEqual([])
 })

@@ -334,6 +334,20 @@ export const STORAGE = {
   ),
 } as const
 
+/** アプリ（PWA）の知らせ（M18 の D9）。「版」「更新」は子どもに通じにくいので使わない */
+export const PWA = {
+  /** 新しい版が届いた（冒険の途中と、保存できていないときは出さない。pwaView.shouldOfferUpdate） */
+  updateTitle: t('bubble', 'ゲームが {新|あたら}しく なったよ'),
+  updateNow: t('wide', '{新|あたら}しく する'),
+  updateLater: t('wide', 'あとで'),
+  /** iPhone のホーム画面のアプリで、プレイヤーが0人のとき（大人向けの欄。pwaView.showMoveHint） */
+  moveHint: t('note', 'Safari で {遊|あそ}んで いた データは、{移|うつ}せます'),
+  moveHow: t(
+    'note',
+    'Safari で {開|ひら}いた ゲームの ⚙ で 1{人|り}ずつ {書|か}き{出|だ}して、ここで {読|よ}み{込|こ}んでね',
+  ),
+} as const
+
 /** ファイルからの読み込み（M4 の 2.7） */
 export const IMPORT = {
   button: t('wide', 'ファイルから {読|よ}み{込|こ}む'),

@@ -9,6 +9,14 @@ import {
   MAX_MAP_TILE_BYTES,
   MAX_MEDIA_TOTAL_BYTES,
 } from './art-limits.ts'
+import {
+  isPrecacheExempt,
+  isPwaIcon,
+  MAX_PWA_ICON_BYTES,
+  PWA_ICONS,
+  PWA_MANIFEST_FILE,
+  PWA_SW_FILE,
+} from './pwa-files.ts'
 
 export type DistFile = { readonly path: string; readonly content: string }
 /** dist の画像・音のファイル（パスは dist からの相対、区切りは /） */
@@ -129,6 +137,58 @@ export type DistCheckInput = {
   readonly headersFile: string | null
   /** 画像・音のファイル（M8 の D5） */
   readonly media?: readonly DistMedia[]
+  /** PWA（M18 の D9）。なければ PWA の検査を省く（古いテストの入力のため） */
+  readonly pwa?: PwaInput
+}
+
+export type PwaInput = {
+  /** dist/sw.js の中身（なければ null） */
+  readonly swContent: string | null
+  /** dist/manifest.webmanifest があるか */
+  readonly hasManifest: boolean
+  /** dist の全部のファイル（パスは dist からの相対、区切りは /） */
+  readonly allFiles: readonly string[]
+}
+
+/** Service Worker（workbox の generateSW）が先に保存するファイルの一覧（`url:"..."` を拾う） */
+export function precacheUrls(swContent: string): string[] {
+  return [...swContent.matchAll(/\burl:\s*"([^"]+)"/g)].flatMap((m) =>
+    m[1] === undefined ? [] : [m[1].replace(/^\.?\//, '')],
+  )
+}
+
+/** PWA の検査：Service Worker と manifest がある、配るファイルがすべて先に保存され、配らないものは入っていない */
+export function checkPwa(input: PwaInput): DistReport {
+  const errors: string[] = []
+  const notes: string[] = []
+  if (!input.hasManifest) errors.push(`dist/${PWA_MANIFEST_FILE} がありません（vite-plugin-pwa）`)
+  for (const icon of Object.values(PWA_ICONS)) {
+    if (!input.allFiles.includes(icon)) errors.push(`dist/${icon} がありません（pnpm pwa-icons）`)
+  }
+  if (input.swContent === null) {
+    errors.push(`dist/${PWA_SW_FILE} がありません（vite-plugin-pwa）`)
+    return { errors, notes }
+  }
+  const urls = precacheUrls(input.swContent)
+  const cached = new Set(urls)
+  // 同じファイルが2回あると、版の値が食い違ったときに Service Worker の登録が止まる（workbox）。重なりもなくしておく
+  const twice = urls.filter((url, i) => urls.indexOf(url) !== i)
+  for (const url of new Set(twice)) errors.push(`${url} が先に保存の一覧に2回あります`)
+  if (cached.size === 0) errors.push(`dist/${PWA_SW_FILE} に先に保存するファイルの一覧がありません`)
+  const missing = input.allFiles.filter((f) => !isPrecacheExempt(f) && !cached.has(f))
+  for (const file of missing.slice(0, 10))
+    errors.push(`${file} が先に保存の一覧にありません（vite.config.ts の globPatterns）`)
+  if (missing.length > 10)
+    errors.push(`ほかに ${missing.length - 10} 個が先に保存の一覧にありません`)
+  for (const url of cached) {
+    if (isPrecacheExempt(url))
+      errors.push(`${url} が先に保存の一覧に入っています（配らない・要らないもの）`)
+    // dist にないものが1つでも入ると、本番で 404 になり、先に保存が全部失敗して Service Worker が入らない
+    else if (!input.allFiles.includes(url))
+      errors.push(`${url} が先に保存の一覧にあるのに、dist にありません`)
+  }
+  notes.push(`PWA：先に保存するファイル ${cached.size} 個`)
+  return { errors, notes }
 }
 
 export type DistReport = {
@@ -183,6 +243,14 @@ export function checkDist(input: DistCheckInput): DistReport {
   const media = input.media ?? []
   let mediaTotal = 0
   for (const file of media) {
+    // PWA のアイコン（dist の直下の決まった名前の PNG）は、加工していない絵の検査と合計から外し、別の上限で見る（M18 の D9）
+    if (isPwaIcon(file.path)) {
+      if (file.bytes > MAX_PWA_ICON_BYTES)
+        errors.push(
+          `${file.path} が ${Math.round(file.bytes / 1000)}kB あります（アイコンの上限 ${MAX_PWA_ICON_BYTES / 1000}kB）`,
+        )
+      continue
+    }
     mediaTotal += file.bytes
     const limit = isMapTilePath(file.path) ? MAX_MAP_TILE_BYTES : MAX_IMAGE_BYTES
     if (file.bytes > limit)
@@ -215,6 +283,11 @@ export function checkDist(input: DistCheckInput): DistReport {
     } else {
       notes.push(`問題は別のチャンク（${holders.join('、')}）にあります`)
     }
+  }
+  if (input.pwa !== undefined) {
+    const pwa = checkPwa(input.pwa)
+    errors.push(...pwa.errors)
+    notes.push(...pwa.notes)
   }
   return { errors, notes }
 }

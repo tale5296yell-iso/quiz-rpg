@@ -32,6 +32,7 @@ import { usePlayback } from './ui/effects/usePlayback.ts'
 import { useReducedMotion } from './ui/effects/useReducedMotion.ts'
 import { useScreenTransition } from './ui/effects/useScreenTransition.ts'
 import { loadPlaytestLog, savePlaytestLog } from './ui/playtest/storage.ts'
+import { UpdatePrompt } from './ui/pwa/UpdatePrompt.tsx'
 import { AdultPanel } from './ui/screens/AdultPanel.tsx'
 import { BattleScreen } from './ui/screens/battle/BattleScreen.tsx'
 import { DefeatScreen } from './ui/screens/DefeatScreen.tsx'
@@ -322,6 +323,14 @@ export function App() {
       {adultOpen ? (
         <AdultPanel state={state} dispatch={dispatch} onClose={() => setAdultOpen(false)} />
       ) : null}
+      <UpdatePrompt
+        state={state}
+        screen={screen}
+        playing={playback.playing}
+        panelOpen={adultOpen}
+        guard={guard}
+        mode={mode}
+      />
       {ArtGallery !== null && dev.art && ctx !== null ? (
         <Suspense fallback={null}>
           <ArtGallery ctx={ctx} />

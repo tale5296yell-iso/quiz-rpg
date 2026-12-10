@@ -6,6 +6,16 @@
     <!-- 家族向け。検索エンジンに載せない（M6 の D4） -->
     <meta name="robots" content="noindex, nofollow" />
     <title>ISO QUEST</title>
+    <!-- PWA（M18 の D9）。manifest と Service Worker は vite-plugin-pwa が足す。
+         iPhone は manifest のアイコンを使わないので apple-touch-icon。上の帯は不透明（default）にして、
+         全画面でも中身が時刻や切り欠きの下にもぐらないように（M18 の計画レビュー） -->
+    <meta name="theme-color" content="#08131b" />
+    <link rel="icon" href="/pwa-192.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="ISO QUEST" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   </head>
   <body>
     <div id="root"></div>

@@ -273,7 +273,7 @@ describe('保存のルール', () => {
 })
 
 describe('絵の加工のルール（M8 の C6）', () => {
-  it('sharp を import するのは scripts/art.ts だけ（pnpm check とテストは sharp を読まない）', () => {
+  it('sharp を import するのは、手で回す絵のスクリプト（scripts/art.ts と PWA のアイコンの scripts/pwa-icons.ts。M18）だけ（pnpm check とテストは sharp を読まない）', () => {
     const root = resolve(import.meta.dirname, '..')
     const files = ['src', 'scripts', 'tests'].flatMap((dir) =>
       listFiles(join(root, dir)).filter((file) => /\.tsx?$/.test(file)),
@@ -282,7 +282,7 @@ describe('絵の加工のルール（M8 の C6）', () => {
     const importers = files
       .filter((file) => sharp.test(codeOf(file)))
       .map((file) => relative(root, file).replaceAll('\\', '/'))
-    expect(importers).toEqual(['scripts/art.ts'])
+    expect(importers).toEqual(['scripts/art.ts', 'scripts/pwa-icons.ts'])
   })
 })
 

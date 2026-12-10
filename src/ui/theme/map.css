@@ -957,6 +957,15 @@
 .sheetm.win.at-forest.sheetm-has-art .sheetm-btns {
   margin: 0 calc(7.9cqw - 8px);
 }
+/* 洞窟（M16。1200×589：上 200（貝と星の飾りの下）・左右 80（木の棒）・下 176（水晶の上）。中の地は x 60〜1140・y 73〜526） */
+.sheetm.win.at-cave.sheetm-has-art {
+  border-image-slice: 33.96% 6.67% 29.88% 6.67% fill;
+  border-image-width: 16.67cqw 6.67cqw 14.67cqw;
+  padding: calc(6.2cqw + 8px) calc(5.4cqw + 8px) calc(5.4cqw + 8px);
+}
+.sheetm.win.at-cave.sheetm-has-art .sheetm-btns {
+  margin: 0 calc(9cqw - 8px);
+}
 
 /* ---------- 行けない所の雲（M14 の D13）：目印を覆う。はじめてのクリアの後、左右に割れて晴れる ---------- */
 .map-cloud {

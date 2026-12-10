@@ -4,6 +4,18 @@
 .stage-screen {
   position: relative;
   overflow: hidden;
+  /* エリアごとの色（既定は森。st-<エリア> で差し替える。M16 の実機の指摘） */
+  --st-card: #12301c;
+  --st-shade: 6 20 10;
+  --st-num: #4b7f4f;
+  --st-sub: #d6ecbc;
+}
+/* 海辺の洞窟：深い海の青緑 */
+.stage-screen.st-cave {
+  --st-card: #0c2a38;
+  --st-shade: 3 16 26;
+  --st-num: #3d8aa8;
+  --st-sub: #c6ecf7;
 }
 .stage-body {
   position: relative;
@@ -26,6 +38,9 @@
 }
 .stage-head.sheetm.win.at-forest.sheetm-has-art {
   padding: calc(7.2cqw + 4px) calc(6.1cqw + 8px) calc(3.4cqw + 4px);
+}
+.stage-head.sheetm.win.at-cave.sheetm-has-art {
+  padding: calc(6.2cqw + 4px) calc(5.4cqw + 8px) calc(5.4cqw + 4px);
 }
 .stage-head .sheetm-title {
   font-size: 19px;
@@ -161,7 +176,7 @@
   overflow: hidden;
   border-radius: 14px;
   border: 2px solid rgb(255 226 160 / 0.4);
-  background: #12301c;
+  background: var(--st-card);
   color: var(--q-cream);
   text-align: left;
   box-shadow: 0 3px 0 rgb(0 0 0 / 0.55);
@@ -184,9 +199,9 @@
   inset: 0;
   background: linear-gradient(
     90deg,
-    rgb(6 20 10 / 0.94) 0%,
-    rgb(6 20 10 / 0.78) 42%,
-    rgb(6 20 10 / 0.2) 100%
+    rgb(var(--st-shade) / 0.94) 0%,
+    rgb(var(--st-shade) / 0.78) 42%,
+    rgb(var(--st-shade) / 0.2) 100%
   );
 }
 .stage-card > :not(.stage-card-art) {
@@ -200,7 +215,7 @@
   height: 44px;
   border-radius: 50%;
   border: 2px solid #c9a24a;
-  background: radial-gradient(circle at 35% 30%, #4b7f4f, #12301c 75%);
+  background: radial-gradient(circle at 35% 30%, var(--st-num), var(--st-card) 75%);
   color: #fff3c0;
 }
 .stage-card-num b {
@@ -236,7 +251,7 @@
   font-size: 13px;
   font-weight: 700;
   line-height: 1.6;
-  color: #d6ecbc;
+  color: var(--st-sub);
   text-shadow: 0 1px 2px rgb(0 0 0 / 0.8);
 }
 .stage-card-rec {

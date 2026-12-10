@@ -14,7 +14,8 @@ import { STAGE } from '../../../text/screens.ts'
 import { Ruby } from '../../components/Ruby.tsx'
 import { Window } from '../../components/Window.tsx'
 import type { Cue } from '../../effects/timeline.ts'
-import { monsterArtView } from '../../view/artView.ts'
+import { areaSheetArt, monsterArtView } from '../../view/artView.ts'
+import { themeOf } from '../map/AreaSheet.tsx'
 import { FieldStage } from './FieldStage.tsx'
 
 type Props = {
@@ -42,6 +43,9 @@ export function FieldWalk({ save, ctx, cue, cueIndex, mode }: Props) {
   const boss = kind === 'walkBoss' || kind === 'lair'
   const stage = area?.stages[run.stageIndex]
   const lastStage = area !== undefined && isLastStage(area, run.stageIndex)
+  // ステージの札は、エリアの窓と同じ絵を使う（エリアの雰囲気に合わせる。M16 の実機の指摘）
+  const theme = area === undefined ? null : themeOf(area.id)
+  const cardArt = areaSheetArt(area, ctx.content.art, ART_URLS)
   const stageLabel = lastStage ? say(STAGE.bossStage) : say(STAGE.name, { n: run.stageIndex + 1 })
   // 出会いの影絵（M16 の実機の指摘：光る目をやめ、出てくるモンスター本人の形の影を見せる）
   const monster = ctx.index.monsterById.get(run.battle?.monsterId ?? '')
@@ -119,7 +123,7 @@ export function FieldWalk({ save, ctx, cue, cueIndex, mode }: Props) {
       >
         {kind === 'encounter' ? <div className="fw-flash" aria-hidden="true" /> : null}
         {kind === 'lair' ? <div className="fw-redflash" aria-hidden="true" /> : null}
-        {/* 道中の上の帯：いまのステージと、倒した数（M16 の実機の指摘） */}
+        {/* いまのステージ（エリアの名札の下。M16 の実機の指摘） */}
         {area !== undefined && stage !== undefined ? (
           <div className="fw-progress" aria-hidden="true">
             <span className="fw-progress-label">
@@ -131,21 +135,20 @@ export function FieldWalk({ save, ctx, cue, cueIndex, mode }: Props) {
                 mode={mode}
               />
             </span>
-            <span className="fw-progress-dots">
-              {Array.from({ length: stage.zakoCount }, (_, i) => (
-                <i
-                  // biome-ignore lint/suspicious/noArrayIndexKey: 並びが変わらない点の列
-                  key={i}
-                  className={i < run.defeatedCount ? 'fw-dot fw-dot-done' : 'fw-dot'}
-                />
-              ))}
-              {lastStage ? <i className="fw-dot fw-dot-boss" /> : null}
-            </span>
           </div>
         ) : null}
         {/* ステージに入ったときの札（看板のように出て、消える） */}
         {kind === 'walkIn' ? (
-          <div className={`fw-stage-card ${lastStage ? 'fw-stage-card-boss' : ''}`}>
+          <div
+            className={`fw-stage-card ${lastStage ? 'fw-stage-card-boss' : ''} ${
+              cardArt === null || theme === null ? '' : `fw-card-art at-${theme}`
+            }`}
+            style={
+              cardArt === null
+                ? undefined
+                : ({ '--sheet-url': `url(${cardArt.url})` } as CSSProperties)
+            }
+          >
             <span className="fw-stage-card-no">
               <Ruby text={stageLabel} mode={mode} />
             </span>

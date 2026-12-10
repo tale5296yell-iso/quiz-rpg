@@ -42,9 +42,13 @@ export function PlayerSelectScreen({ state, dispatch, guard, mode }: ScreenProps
           <ul className="sel-list">
             {state.players.map((player) => {
               const level = ctx === null ? 1 : playerStatus(player, ctx.balance).level
+              // クリアしたエリアのうち、一番奥のもの1つだけ（全部並べると行が縦に伸びる。M16 の実機の指摘）
               const cleared = player.progress.clearedAreaIds
-                .map((id) => ctx?.index.areaById.get(id)?.name)
-                .filter((name): name is string => name !== undefined)
+                .map((id) => ctx?.index.areaById.get(id))
+                .filter((area) => area !== undefined)
+                .sort((a, b) => b.order - a.order)
+                .slice(0, 1)
+                .map((area) => area.name)
               return (
                 <li key={player.id}>
                   <button

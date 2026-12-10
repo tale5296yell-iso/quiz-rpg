@@ -197,9 +197,9 @@
 /* モンスターの影絵：絵の形の mask（図鑑の未遭遇と同じ見た目）。足もとを出会いの位置に置き、しげみから跳ね出す */
 .fw-shadow {
   position: absolute;
-  left: -48px;
+  left: -32px;
   bottom: 0;
-  width: 96px;
+  width: 64px;
   background: #1c1424;
   -webkit-mask-size: contain;
   mask-size: contain;
@@ -213,9 +213,9 @@
   animation: fw-shadow 0.55s 0.2s cubic-bezier(0.2, 1.4, 0.4, 1) forwards;
 }
 .fw-shadow-emoji {
-  left: -24px;
-  width: 48px;
-  font-size: 56px;
+  left: -20px;
+  width: 40px;
+  font-size: 40px;
   line-height: 1;
   text-align: center;
   color: #1c1424;
@@ -242,8 +242,8 @@
 /* 「！」は影絵の右上（影絵に重ねない） */
 .fw-bang {
   position: absolute;
-  left: 34px;
-  top: -136px;
+  left: 22px;
+  top: -100px;
   width: 28px;
   font-size: 40px;
   font-weight: 900;
@@ -268,7 +268,7 @@
 .fw-sparkles {
   position: absolute;
   left: 0;
-  top: -60px;
+  top: -44px;
 }
 .fw-sparkles i {
   position: absolute;
@@ -521,46 +521,19 @@
   }
 }
 
-/* 道中の上の帯：いまのステージと、倒した数の点（M16 の実機の指摘） */
+/* いまのステージ：エリアの名札のすぐ下に小さく（右上の進み具合と重ねない。M16 の実機の指摘） */
 .fw-progress {
   position: absolute;
-  top: calc(env(safe-area-inset-top, 0px) + 10px);
-  left: 50%;
+  top: calc(var(--field-top) - 2px);
+  left: 14px;
   z-index: 4;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 4px 12px;
+  padding: 1px 10px;
   border-radius: 999px;
-  background: rgb(20 14 30 / 0.62);
-  color: #fff;
+  background: rgb(14 26 34 / 0.72);
+  color: #fff3c0;
   font-size: 13px;
   font-weight: 700;
   white-space: nowrap;
-  transform: translateX(-50%);
-}
-.fw-progress-dots {
-  display: flex;
-  gap: 5px;
-}
-.fw-dot {
-  display: block;
-  width: 9px;
-  height: 9px;
-  border: 1.5px solid #fff;
-  border-radius: 50%;
-}
-.fw-dot-done {
-  border-color: #ffd76a;
-  background: #ffd76a;
-}
-.fw-dot-boss {
-  width: 11px;
-  height: 11px;
-  border-color: #ff7a6a;
-  border-radius: 2px;
-  background: #b0281a;
-  transform: rotate(45deg);
 }
 /* ステージに入ったときの札（看板のように上から出て、少し残って消える。walkIn の 3 秒の中） */
 .fw-stage-card {
@@ -582,6 +555,8 @@
     0 8px 18px rgb(0 0 0 / 0.4);
   color: #4a3010;
   text-align: center;
+  /* 明るい札の上では、全体の黒い文字の影が二重に見える（実機の指摘）ので消す */
+  text-shadow: none;
   opacity: 0;
   transform: translate(-50%, -70%);
   animation: fw-stage-card 2.8s ease-out forwards;
@@ -603,6 +578,48 @@
   font-size: 21px;
   font-weight: 900;
   white-space: nowrap;
+}
+/* エリアの窓の絵を敷いた札（窓と同じ 9 つ切り。幅 280px に合わせて枠の太さを px で書く。
+   中は暗い地なので、字は窓の見出しと同じ明るい色にし、全体の文字の影を戻す） */
+.fw-stage-card.fw-card-art {
+  justify-content: center;
+  width: 280px;
+  min-width: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  border-image-source: var(--sheet-url);
+  border-image-repeat: stretch;
+  color: var(--at-title, #fff3c0);
+  text-shadow:
+    0 2px 0 rgb(0 0 0 / 0.7),
+    0 0 8px rgb(0 0 0 / 0.5);
+}
+.fw-card-art .fw-stage-card-no {
+  color: var(--at-accent, #ffe2a0);
+}
+/* 森（窓の絵 1200×586：上 300・左右 80・下 181）。字の色は窓の見出しと同じ（map.css の at-forest） */
+.fw-stage-card.fw-card-art.at-forest {
+  --at-title: #f4ffd2;
+  --at-accent: #c8ee8e;
+  min-height: 124px;
+  border-image-slice: 51.19% 6.67% 30.89% 6.67% fill;
+  border-image-width: 70px 19px 42px;
+  padding: 30px 26px 22px;
+}
+/* 洞窟（窓の絵 1200×589：上 200・左右 80・下 176）。字の色は map.css の at-cave と同じ */
+.fw-stage-card.fw-card-art.at-cave {
+  --at-title: #e8fbff;
+  --at-accent: #8fe3ff;
+  min-height: 108px;
+  border-image-slice: 33.96% 6.67% 29.88% 6.67% fill;
+  border-image-width: 47px 19px 41px;
+  padding: 26px 24px 24px;
+}
+/* ボスのステージは名前を赤みに */
+.fw-card-art.fw-stage-card-boss .fw-stage-card-name {
+  color: #ffc2b0;
 }
 @keyframes fw-stage-card {
   0% {

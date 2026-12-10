@@ -36,6 +36,9 @@
 ### 1.5 背景
 
 - manifest の `backdrops` に `<エリア>-battle`・`<エリア>-lair`・`<エリア>-field-1〜4`・`sheet-<エリア>`（窓。`cutout: true`・`maxSize: 1200`）
+- **窓の絵**（`sheet-<エリア>`）は、絵ごとに切る位置（上の飾りの下・左右の棒・下の飾りの上）を測って、`map.css` の `.sheetm.win.at-<エリア>.sheetm-has-art`（border-image の slice・width・padding）と `stage.css` の `.stage-head` に書く。書かないと窓が出ない（M16 の実機の指摘）。道中のステージの札（`field.css` の `.fw-stage-card.fw-card-art.at-<エリア>`）にも、同じ絵の切り方を px で書く（幅 280px 換算。字の色も窓とそろえる）
+- **ステージ一覧の色**：`stage.css` の `.stage-screen.st-<エリア>` に、カードの地・影・番号・下の行の色の変数を書く（書かないと森の緑）
+- **地図の跳ねるモンスター**（`critters`）は、紋章と名前の札（入り口の点の下 約 0.11）にかからない所に置く
 - 背景は長い辺 1400px にそろうので、フィールドの大きさを手で合わせなくてよい
 - `art.json` の `backdrops` に種類と座標を書く：戦闘・すみかは `{ kind: 'battle', aspect: 0.75, focusY: 0.4 }`、フィールドは `vanish`（道の消失点）と `encounter`（出会いの位置）、窓は `{ kind: 'sheet', aspect }`。座標は格子を重ねた画像で目で決め、`/?art` と道中で確かめる
 - `art.json` は Biome の整形の対象外。数・文字列の配列は1行で書く（今の書き方に合わせる）

@@ -69,7 +69,7 @@ export function StageSelectScreen(props: PlayProps) {
   const note = !sheetChip?.reachable ? say(STAGE.locked) : view.blocked ? say(MAP.blocked) : null
 
   return (
-    <main className="q-screen q-root stage-screen">
+    <main className={`q-screen q-root stage-screen ${theme === null ? '' : `st-${theme}`}`}>
       <div className="over-bg" aria-hidden="true">
         {bgUrl !== null ? (
           <img

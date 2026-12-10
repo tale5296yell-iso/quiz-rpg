@@ -52,7 +52,9 @@ export function FieldWalk({ save, ctx, cue, cueIndex, mode }: Props) {
   const art =
     monster === undefined ? null : monsterArtView(monster.art, ctx.content.art, ART_URLS, [])
   const shadow =
-    art === null || art.kind === 'emoji' ? null : { mask: `url("${art.base}")`, aspect: art.aspect }
+    art === null || art.kind === 'emoji'
+      ? null
+      : { mask: `url("${art.still}")`, aspect: art.aspect }
   return (
     <div className={`field-walk ${boss ? 'field-walk-boss' : ''}`}>
       <FieldStage

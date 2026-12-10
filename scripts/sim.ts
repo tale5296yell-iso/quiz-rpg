@@ -4,7 +4,7 @@
 // 使い方：pnpm sim [--runs 1000] [--seed 1] [--questions synthetic|production]
 //   [--set spells.hinotama.learnLevel=4,spells.hinotama.effect=double]（BALANCE の一部を差し替える。M7 の D11）
 //   [--only <文字列>]（シナリオの名前・条件にこの文字列を含むものだけ回す）
-//   [--area forest|cave|ruins|all]（集計するエリア。既定は森だけ。エリア2・3 は仮の値で、森から続けて遊ぶ。M15 の D9）
+//   [--area forest|cave|ruins|all]（集計するエリア。既定は森だけ。エリア2・3 は森から続けて遊ぶ。M15 の D9）
 
 import { resolve } from 'node:path'
 import { parseContent } from '../src/data/parseContent.ts'

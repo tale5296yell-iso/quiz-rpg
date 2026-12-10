@@ -617,6 +617,15 @@
   border-image-width: 47px 19px 41px;
   padding: 26px 24px 24px;
 }
+/* 遺跡（窓の絵 1200×567：上 200・左右 80・下 137）。字の色は map.css の at-ruins と同じ */
+.fw-stage-card.fw-card-art.at-ruins {
+  --at-title: #fff2cc;
+  --at-accent: #ffd27a;
+  min-height: 108px;
+  border-image-slice: 35.27% 6.67% 24.16% 6.67% fill;
+  border-image-width: 47px 19px 32px;
+  padding: 26px 24px 20px;
+}
 /* ボスのステージは名前を赤みに */
 .fw-card-art.fw-stage-card-boss .fw-stage-card-name {
   color: #ffc2b0;

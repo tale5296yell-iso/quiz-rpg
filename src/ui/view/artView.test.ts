@@ -53,6 +53,7 @@ describe('monsterArtView（M8 の C9）', () => {
       scale: 1,
       base: '/assets/kinokon-1.webp',
       full: null,
+      still: '/assets/kinokon-1.webp',
       arms: [],
       blink: { url: '/assets/kinokon-blink-1.webp' },
     })
@@ -65,6 +66,8 @@ describe('monsterArtView（M8 の C9）', () => {
       scale: 0.8,
       base: '/assets/kumagon-noarms-1.webp',
       full: '/assets/kumagon-1.webp',
+      // 止まった1枚絵（ステージ一覧・影絵・図鑑の影）は腕ありの元の絵（M17 の実機の指摘）
+      still: '/assets/kumagon-1.webp',
     })
     expect(view.kind === 'image' ? view.urls.length : 0).toBe(3)
   })

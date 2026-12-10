@@ -6,7 +6,7 @@ import type { Balance } from '../../src/game/balance.ts'
 import { createGameContext, type GameContext } from '../../src/game/context.ts'
 import { newSave } from '../../src/game/save.ts'
 import { type SimResult, simulateArea } from '../../src/game/simulate.ts'
-import { withoutCharge, withSimAreas } from './sim-areas.ts'
+import { withoutCharge } from './sim-areas.ts'
 import {
   DIFFICULTY_LABELS,
   GENRE_SET_LABELS,
@@ -228,13 +228,11 @@ function contextFor(
   options: SimOptions,
   cache: Map<string, GameContext>,
 ): GameContext {
-  const multi = (options.areas ?? ['forest']).some((a) => a !== 'forest')
-  const key = JSON.stringify([s.genreSet, s.stock, s.balance ?? {}, s.noCharge ?? false, multi])
+  const key = JSON.stringify([s.genreSet, s.stock, s.balance ?? {}, s.noCharge ?? false])
   const cached = cache.get(key)
   if (cached !== undefined) return cached
   const balance: Balance = { ...options.balance, ...s.balance }
-  // 仮のエリア2・3 は、森の外を集計するときだけ足す（森だけの結果を今までと同じにする）
-  const base = multi ? withSimAreas(options.base) : options.base
+  const base = options.base
   const withQuestions =
     s.genreSet === 'production' ? base : syntheticContent(base, s.genreSet, s.stock, balance)
   const content = s.noCharge === true ? withoutCharge(withQuestions) : withQuestions

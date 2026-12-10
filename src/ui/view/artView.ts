@@ -28,6 +28,11 @@ export type MonsterArtView =
       readonly base: string
       /** 腕を切り抜く元の絵（腕がなければ null） */
       readonly full: string | null
+      /**
+       * 動かない1枚絵として出すときの絵（ステージ一覧のボス・出会いの影絵・図鑑の影）。
+       * 腕があれば腕ありの元の絵、なければ土台（M17 の実機の指摘：腕のない絵が出ていた）
+       */
+      readonly still: string
       readonly arms: readonly ArmView[]
       readonly blink: { readonly url: string; readonly eyes: NonNullable<ArtSet['eyes']> } | null
       /** やられた顔（ボス。なければ・読めなければ null。M9 の D5） */
@@ -67,6 +72,7 @@ export function monsterArtView(
     scale: set.scale ?? 1,
     base,
     full,
+    still: full ?? base,
     arms: set.arms ?? [],
     blink: blink !== null && set.eyes !== undefined ? { url: blink, eyes: set.eyes } : null,
     defeated,

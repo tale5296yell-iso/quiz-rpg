@@ -282,5 +282,146 @@
       "boss": "cave-lair",
       "sheet": "sheet-cave"
     }
+  },
+  {
+    "id": "ruins",
+    "order": 3,
+    "name": "{砂漠|さばく}の {遺跡|いせき}",
+    "theme": [
+      "rekishi",
+      "chiri"
+    ],
+    "stages": [
+      {
+        "name": "{砂丘|さきゅう}の {入|い}り{口|ぐち}",
+        "zakoCount": 3,
+        "monsterIds": [
+          "togepon-ruins",
+          "sunapyon-ruins",
+          "korogashi-ruins"
+        ],
+        "fields": ["ruins-field-1"],
+        "missions": [
+          {
+            "kind": "keepHp"
+          },
+          {
+            "kind": "weakness",
+            "count": 1
+          },
+          {
+            "kind": "variety",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "name": "オアシスの ほとり",
+        "zakoCount": 3,
+        "monsterIds": [
+          "sunapyon-ruins",
+          "korogashi-ruins",
+          "nagamimi-ruins",
+          "makimaki-ruins"
+        ],
+        "fields": ["ruins-field-1", "ruins-field-2"],
+        "missions": [
+          {
+            "kind": "combo",
+            "combo": 4
+          },
+          {
+            "kind": "special",
+            "count": 1
+          },
+          {
+            "kind": "quick",
+            "questions": 20
+          }
+        ]
+      },
+      {
+        "name": "ヤシの {木|こ}かげ",
+        "zakoCount": 3,
+        "monsterIds": [
+          "nagamimi-ruins",
+          "makimaki-ruins",
+          "kobukobu-ruins",
+          "tsubotto-ruins"
+        ],
+        "fields": ["ruins-field-2"],
+        "missions": [
+          {
+            "kind": "variety",
+            "count": 4
+          },
+          {
+            "kind": "weakness",
+            "count": 2
+          },
+          {
+            "kind": "stars",
+            "stars": 2,
+            "count": 3
+          }
+        ]
+      },
+      {
+        "name": "{柱|はしら}の {並|なら}ぶ {道|みち}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "kobukobu-ruins",
+          "tsubotto-ruins",
+          "sasorin-ruins",
+          "sekizou-ruins"
+        ],
+        "fields": ["ruins-field-2", "ruins-field-3"],
+        "missions": [
+          {
+            "kind": "combo",
+            "combo": 5
+          },
+          {
+            "kind": "variety",
+            "count": 5
+          },
+          {
+            "kind": "quick",
+            "questions": 28
+          }
+        ]
+      },
+      {
+        "name": "{獅子|しし}の {門|もん}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "tsubotto-ruins",
+          "sasorin-ruins",
+          "sekizou-ruins",
+          "kobukobu-ruins"
+        ],
+        "fields": ["ruins-field-3", "ruins-field-4"],
+        "missions": [
+          {
+            "kind": "combo",
+            "combo": 8
+          },
+          {
+            "kind": "weakness",
+            "count": 5
+          },
+          {
+            "kind": "keepHp"
+          }
+        ]
+      }
+    ],
+    "bossId": "shishiou-ruins",
+    "rareMonsterId": "kirariza-ruins",
+    "art": {
+      "battle": "ruins-battle",
+      "boss": "ruins-lair",
+      "sheet": "sheet-ruins"
+    }
   }
 ]

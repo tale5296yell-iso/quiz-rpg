@@ -66,13 +66,13 @@ export type Scenario = {
   readonly noCharge?: boolean
 }
 
-/** sim で遊ばせるエリア（森 → 仮のエリア2 → 仮のエリア3 と続けて遊ぶ。M15 の D9。scripts/lib/sim-areas.ts） */
+/** sim で遊ばせるエリア（森 → 洞窟 → 遺跡 と続けて遊ぶ。M15 の D9。本物の値は M16・M17） */
 export const SIM_AREA_IDS = ['forest', 'cave', 'ruins'] as const
 export type SimAreaId = (typeof SIM_AREA_IDS)[number]
 export const SIM_AREA_LABELS: Readonly<Record<SimAreaId, string>> = {
   forest: '森',
   cave: 'エリア2（海辺の洞窟）',
-  ruins: 'エリア3（仮）',
+  ruins: 'エリア3（砂漠の遺跡）',
 }
 
 /**
@@ -303,16 +303,17 @@ export const TARGETS: readonly Target[] = [
     min: 5,
     max: 7,
   },
-  // エリア2・3（M15 の D9。design.md 7.3）。洞窟は M16 で本物の値になった
+  // エリア2・3（M15 の D9。design.md 7.3）。洞窟は M16、遺跡は M17 で本物の値になった
   ...(['cave', 'ruins'] as const).flatMap((area): Target[] => [
     {
       label: 'ボスへの初挑戦で勝つ割合',
       player: 'mid',
       difficulty: 'relaxed',
       metric: 'bossFirstTryWin',
-      // 洞窟は下限を 5% に見直した（M16 の Q10 の③、いそが決めた）：子どものボットが ひのたま で MP を使い切る形の値で、
-      // いやしだけなら 100%。救済は「3回以上負ける割合」で見る（森の 17.5% を このままにした前例と同じ）。遺跡は M17 で決める
-      min: area === 'cave' ? 0.05 : 0.2,
+      // 下限を 5% に見直した（洞窟は M16 の Q10 の③、遺跡は M17 の Q1 の A。いそが決めた）：子どものボットが ひのたま で
+      // MP を使い切る形の値で、いやしだけなら 100%。救済は「3回以上負ける割合」で見る（森の 17.5% を このままにした前例と同じ）。
+      // 遺跡は、教えどおりに遊べば勝てること（ひのたまで いやし の分を残す 60% 以上・ためる攻撃なし 20% 前後）も確かめた（M17.md の D6）
+      min: 0.05,
       max: 0.7,
       area,
     },

@@ -951,6 +951,40 @@ Background: one flat, solid, pure blue color (#0050FF) only, filling everything 
 - `sheet-cave` は窓の中が青っぽい（b − max(r,g) が最大45、透け始めの50より下）。切り抜きの青み抜きで暗い海の緑になり、透けない（Claude が同じ式で試した）。`sheet-ruins` は茶色で問題なし
 - 窓（`sheet-*`）は M13 からステージ一覧の背景に使う（エリアの窓は廃止された）
 
+### 6.2 レアモンスター3種（`rare-sheet`。2026-12-10）
+
+**案（いそが出先で作り始めた。名前・弱点は仮。M16 の計画で決める）**
+- 左：ヨツバン（森）。四つ葉のクローバーの妖精。弱点の案は なぞなぞ
+- 中：シンジュン（海辺の洞窟）。大きな真珠を抱えた貝。弱点の案は げいじゅつ
+- 右：キラリザ（砂漠の遺跡）。背中に宝石が並んだ金色のトカゲ。弱点の案は さんすう
+- 3種とも、金のふち光と小さな金のきらめきで、ふつうのザコと見分けられるようにした。M14.md 2章の5 のとおり、森・洞窟の2種は M16、遺跡の1種は M17 で入れる
+
+**作った絵**：`rare-sheet.jpg`・`rare-sheet-blink.jpg`（2720×1530。プロジェクトファイル `art/raw/`。PC の `content/art/raw/` へは PC がつながったら送る。**git にはまだ入っていない**）
+- 体のある横の範囲（Claude が測った値）：左 148〜786、中 983〜1746、右 1898〜2573。すき間は 197px・152px で広い。目を閉じた絵は目のまわりだけが変わり、位置のずれはない
+- `clipX` の案：`yotsuban` [0, 884]、`shinjun` [884, 1822]、`kirariza` [1822, 2720]（すき間の真ん中）。crop は `pnpm art --check` の案を使う
+- 真珠は虹色の光沢で、ごく一部に青みがある。切り抜いて透けないか `/?art` で確かめる
+- きらめき（小さな金の星）は体から離れて浮いている。crop に入れるか消すかは M16 で決める
+
+**①の文**（キノコンの絵を見本に添付する。保存名 `rare-sheet`）
+
+```
+Use exactly the same art style as the attached image (outline, shading, colors, level of detail). Use the attached image only as a style reference: do not copy its character's pose or body direction.
+Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
+A character sheet of three different cute RARE monsters for a kids' RPG, side by side in one wide horizontal 16:9 image. Divide the image into three equal columns and put exactly one monster in the center of each column. Each monster is full body, about 75% of the image height, drawn at the same scale and with the same amount of detail as a single character illustration. Give each monster its own pose, body direction and silhouette, different from the attached character and from each other (for example one turned to the left, one facing the front, one turned to the right, with different actions). The monsters must not touch or overlap, and no part of a monster may cross into the next column; leave a wide gap of empty background (at least 8% of the image width) between them and around the edges.
+These are rare, lucky monsters that players are excited to find: each one looks precious like a little treasure, with a soft golden rim light and a few tiny golden sparkles floating close around its body.
+Left: a four-leaf clover sprite: a small round soft leaf-green body, a big four-leaf clover growing on its head with golden edges, tiny leaf arms, big shiny eyes and a shy, happy smile, floating a little above the ground.
+Center: a pearl clam monster: a round clam shell in warm cream and coral pink with gold edges, opened a little, holding a big glowing pearl in shimmering cream, pink and gold, big shiny eyes peeking out from inside the shell and a proud smile.
+Right: a jewel lizard monster: a small chubby golden-yellow lizard with a row of shiny round gems (red, green and amber) along its back, a curled tail, big shiny eyes and a playful grin, standing on its hind legs.
+Do not use any blue, cyan or purple colors on the monsters.
+Background: one flat, solid, pure blue color (#0050FF) only, everywhere around and between the monsters. No gradient, no floor, no cast shadow, no dividing lines, no other objects.
+```
+
+**②の文**（同じチャットの続きで、①の絵を添付する。保存名 `rare-sheet-blink`）
+
+```
+Edit the attached image. Keep everything exactly the same: the same three characters, poses, sizes, positions, colors, sparkles and the same flat blue background. Change only the eyes of all three characters: make them gently closed, like happy curved lines. Do not move, redraw or add anything else.
+```
+
 ## 7. いそに決めてもらったこと・残っている質問
 
 | # | 質問 | 答え |
@@ -1006,3 +1040,4 @@ Background: one flat, solid, pure blue color (#0050FF) only, filling everything 
 - 2026-12-09：5.5 行けないエリアを隠す雲の指示文を足した（M14 の D13。霧のとばりをやめ、雲で隠して晴らす形に）
 - 2026-12-09：5.6 エリアの紋章の指示文を足した（M14 の D16。入り口を看板から、目印＋紋章のメダルに）
 - 2026-12-10：5.7 まだ行けないエリアの錠の指示文を足した（M14 の D16）。雲・紋章の指示文を、手で差し替えずにそのまま貼れる形に直した
+- 2026-12-10：6.2 レアモンスター3種（ヨツバン・シンジュン・キラリザ）の文と、できた絵の測った値を足した

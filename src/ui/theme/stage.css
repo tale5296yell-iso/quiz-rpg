@@ -50,8 +50,9 @@
   padding: calc(6.2cqw + 4px) calc(5.4cqw + 8px) calc(5.4cqw + 4px);
 }
 .stage-head.sheetm.win.at-ruins.sheetm-has-art {
-  /* 下の角のサボテン（下から 約11cqw）に一言が重ならないよう、下を広く空ける */
-  padding: calc(6.8cqw + 4px) calc(6.5cqw + 8px) calc(10.5cqw + 2px);
+  /* 窓の高さを森・洞窟とそろえる（M18 の後の実機の指摘。下を 10.5cqw 空けていて、遺跡だけ約20px 高かった）。
+     一言は1行で真ん中に短く収まり、下の角のサボテン（左右の端から 8〜13%）には届かない */
+  padding: calc(6.8cqw + 4px) calc(6.5cqw + 8px) calc(5cqw + 4px);
 }
 .stage-head .sheetm-title {
   font-size: 19px;

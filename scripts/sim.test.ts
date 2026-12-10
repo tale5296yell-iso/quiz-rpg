@@ -110,6 +110,7 @@ describe('集計と判定', () => {
       zakoBattleQuestions: [3, 5],
       questionsByStage: [10],
       shieldBlocks: 0,
+      missionsByStage: [[true, false, false]],
       special: { prepared: 0, lost: 0, total: 0 },
       chosenStars: [0, 0, 0, 0, 0],
       bossWinQuestions: null,

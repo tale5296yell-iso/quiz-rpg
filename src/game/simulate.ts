@@ -99,6 +99,11 @@ export type SimResult = {
   readonly questionsByStage: readonly number[]
   /** たてで防いだ回数（M15 の D2） */
   readonly shieldBlocks: number
+  /**
+   * ステージごとの、初めてクリアしたときに取ったミッションの王冠（index = ステージの番号。最後はボスのステージ）。
+   * sim のボットはミッションをねらわないので、達成率は低めの見積もり
+   */
+  readonly missionsByStage: readonly (readonly boolean[])[]
   /** ひっさつ を ためた回数と、ため（ひっさつ・ひのたま）を外して失った回数 */
   readonly special: { readonly prepared: number; readonly lost: number; readonly total: number }
   /** 選んだ候補の★の数（index = ★ - 1。★が見えるときだけ数える） */
@@ -382,6 +387,11 @@ export function simulateArea(params: SimulateParams): SimResult {
       (_, i) => questionsByStage[i] ?? 0,
     ),
     shieldBlocks,
+    missionsByStage: areaOf().stages.map((stage, i) => {
+      const record = save.records[areaId]
+      const rec = i === areaOf().stages.length - 1 ? record?.boss : record?.stages[String(i)]
+      return stage.missions.map((_, k) => rec?.missions[k] ?? false)
+    }),
     special,
     chosenStars,
     bossWinQuestions,

@@ -21,12 +21,11 @@
             "count": 1
           },
           {
-            "kind": "noMiss"
+            "kind": "keepHp"
           },
           {
-            "kind": "stars",
-            "stars": 3,
-            "count": 1
+            "kind": "combo",
+            "combo": 3
           }
         ]
       },
@@ -45,13 +44,13 @@
             "count": 3
           },
           {
-            "kind": "genre",
-            "genre": "ikimono",
-            "count": 2
+            "kind": "quick",
+            "questions": 10
           },
           {
-            "kind": "quick",
-            "questions": 5
+            "kind": "stars",
+            "stars": 2,
+            "count": 2
           }
         ]
       },
@@ -70,11 +69,12 @@
             "count": 1
           },
           {
-            "kind": "weakness",
-            "count": 3
+            "kind": "variety",
+            "count": 4
           },
           {
-            "kind": "keepHp"
+            "kind": "weakness",
+            "count": 2
           }
         ]
       },
@@ -94,11 +94,12 @@
           },
           {
             "kind": "stars",
-            "stars": 3,
-            "count": 2
+            "stars": 2,
+            "count": 3
           },
           {
-            "kind": "noMiss"
+            "kind": "quick",
+            "questions": 14
           }
         ]
       },
@@ -113,17 +114,16 @@
         "fields": ["forest-field-3", "forest-field-4"],
         "missions": [
           {
-            "kind": "stars",
-            "stars": 4,
-            "count": 2
-          },
-          {
             "kind": "combo",
-            "combo": 8
+            "combo": 6
           },
           {
-            "kind": "quick",
-            "questions": 15
+            "kind": "keepHp"
+          },
+          {
+            "kind": "stars",
+            "stars": 3,
+            "count": 2
           }
         ]
       }

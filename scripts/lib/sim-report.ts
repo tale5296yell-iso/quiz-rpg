@@ -1,7 +1,7 @@
 // pnpm sim の本体：シナリオを回し、集計し、合格の目安を判定して、表の文字列を返す（M2 の 2.8）。
 // 時刻などを出力に入れず、同じ引数なら同じ出力にする。
 
-import type { Content } from '../../src/data/schema.ts'
+import type { Content, Mission } from '../../src/data/schema.ts'
 import type { Balance } from '../../src/game/balance.ts'
 import { createGameContext, type GameContext } from '../../src/game/context.ts'
 import { newSave } from '../../src/game/save.ts'
@@ -82,6 +82,8 @@ export type ScenarioStats = {
   /** 1ステージの問題数の平均（初クリアまで。負けてやり直した分を含む）と、いちばん多いステージの平均 */
   readonly stageQuestionsMean: number
   readonly stageQuestionsMax: number
+  /** ステージごと・ミッションごとの、初めてのクリアで王冠を取った割合（クリアした回のうち） */
+  readonly missionRates: readonly (readonly number[])[]
   /** ひっさつ を ためた回数の平均 */
   readonly specialMean: number
   /** ため（ひっさつ・ひのたま）を外して失った割合 */
@@ -167,6 +169,13 @@ export function aggregate(results: readonly SimResult[]): ScenarioStats {
     shieldBlocksMean: mean(results.map((r) => r.shieldBlocks)),
     zakoBattleQuestionsMean: mean(results.flatMap((r) => r.zakoBattleQuestions)),
     stageQuestionsMean: mean(results.flatMap((r) => (r.cleared ? r.questionsByStage : []))),
+    missionRates: (() => {
+      const cleared = results.filter((r) => r.cleared)
+      const shape = cleared[0]?.missionsByStage ?? []
+      return shape.map((stage, i) =>
+        stage.map((_, k) => rate(cleared.map((r) => r.missionsByStage[i]?.[k] ?? false))),
+      )
+    })(),
     stageQuestionsMax: (() => {
       const cleared = results.filter((r) => r.cleared)
       const stages = cleared[0]?.questionsByStage.length ?? 0
@@ -548,6 +557,30 @@ export function newSpellCriteria(all: readonly Ran[]): string[] {
   return lines
 }
 
+/** ミッションの短い名前（sim の表に使う） */
+export function missionLabel(m: Mission): string {
+  switch (m.kind) {
+    case 'noMiss':
+      return '間違えずに'
+    case 'quick':
+      return `${m.questions}問以内`
+    case 'combo':
+      return `コンボ${m.combo}`
+    case 'weakness':
+      return `弱点で${m.count}回`
+    case 'stars':
+      return `★${m.stars}以上に${m.count}問`
+    case 'genre':
+      return `${m.genre}に${m.count}問`
+    case 'variety':
+      return `${m.count}種類のジャンル`
+    case 'special':
+      return `ひっさつ${m.count}回`
+    case 'keepHp':
+      return 'HP半分以上'
+  }
+}
+
 /** pnpm sim の出力の全文 */
 export function runSim(options: SimOptions): string {
   const cache = new Map<string, GameContext>()
@@ -639,6 +672,30 @@ export function runSim(options: SimOptions): string {
           .map(([lv, w]) => `Lv${lv} ${pct(w.won / w.total)}(${w.total})`)
           .join('  ')
         lines.push(`    ${scenarioLabel(r.scenario).padEnd(16)} ${levels}`)
+      }
+      // ミッションの達成率（初めてのクリアで王冠を取った割合。ボットはミッションをねらわないので低めの見積もり）
+      const areaDef = options.base.areas.find((a) => a.id === area)
+      const missionRows = judgeResults.filter(
+        (x) => x.scenario.genreSet === set && x.scenario.policy.spells === 'use',
+      )
+      if (areaDef !== undefined && missionRows.length > 0) {
+        lines.push(
+          '',
+          '  ミッションの達成率（呪文あり。初めてのクリアで王冠を取った割合。ボットはミッションをねらわない）',
+        )
+        areaDef.stages.forEach((stage, i) => {
+          const name = i === areaDef.stages.length - 1 ? 'ボスのステージ' : `ステージ${i + 1}`
+          lines.push(`    ${name}（ザコ ${stage.zakoCount}）`)
+          stage.missions.forEach((m, k) => {
+            const cells = missionRows
+              .map(
+                (x) =>
+                  `${PLAYERS[x.scenario.player].label}・${DIFFICULTY_LABELS[x.scenario.difficulty]} ${pct(x.stats.missionRates[i]?.[k] ?? 0)}`,
+              )
+              .join('  ')
+            lines.push(`      ${missionLabel(m).padEnd(14)} ${cells}`)
+          })
+        })
       }
     }
 

@@ -507,6 +507,8 @@ function ClearMedal() {
       {/* リボンの2本の帯（エリアの色。端に切れ込み） */}
       <path className="spot-clear-ribbon" d="M9 22 L4 44 L9.5 40 L13.5 45 L18 25Z" />
       <path className="spot-clear-ribbon" d="M31 22 L36 44 L30.5 40 L26.5 45 L22 25Z" />
+      {/* メダルの影（地図の CSS では filter を使わない決まりなので、絵の中に描く） */}
+      <circle cx="20.5" cy="20" r="16.5" fill="#000" opacity=".4" />
       {/* メダル：外の金の輪、内の一段暗い金、浮き彫りの星、つや */}
       <circle cx="20" cy="18" r="16" fill="url(#gGold)" stroke="#5a3a0e" strokeWidth="1.6" />
       <circle cx="20" cy="18" r="11.5" fill="#d29a32" stroke="#fff3c0" strokeWidth="1.2" />

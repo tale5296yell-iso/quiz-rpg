@@ -351,7 +351,6 @@
   width: 46px;
   height: 53px;
   overflow: visible;
-  filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.55));
 }
 .spot-clear-ribbon {
   fill: #b8322a;

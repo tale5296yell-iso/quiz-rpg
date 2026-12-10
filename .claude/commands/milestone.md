@@ -5,6 +5,7 @@ argument-hint: マイルストーンの番号（例: 1）
 
 マイルストーン M$ARGUMENTS を進めます。次の順で進めてください。進み具合は作業リストで示してください。
 
+0. **最新にする（毎回・最初に必ず）**：`git status` で手元の変更を確かめてから、`git pull origin main` する。手元に未コミットの変更があって pull とぶつかる場合や、pull でコンフリクトが出た場合は、何も直さず（stash や reset もしない。pull が途中で止まったら `git merge --abort` で元に戻すだけ）その状態をユーザーに知らせて指示を待つ。クラウドの並行作業で main に入った計画書・文書を取り込むため（2026-12-10、ユーザーの指示）。
 1. **読む**：`CLAUDE.md`、`docs/PROGRESS.md`、`docs/plan-v0.1.md`（M$ARGUMENTS の中身と完了条件、5章の対応表）、design.md の関係する節を読む。
 2. **計画**：`docs/plans/M$ARGUMENTS.md` に詳細計画を書く。次を含める。
    - 作るもの（ファイルと中身）、やらないこと

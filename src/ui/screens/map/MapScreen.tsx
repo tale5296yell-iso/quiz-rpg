@@ -180,7 +180,6 @@ export function MapScreen(props: MapScreenProps) {
             : setSelected(spot.id),
         )}
       >
-        {spot.marks.flag ? <Flag /> : null}
         {spot.marks.here || revealed ? (
           <span className={`spot-chip ${revealed ? 'spot-chip-new' : ''}`}>
             <Ruby text={say(revealed ? MAP.revealed : MAP.here)} mode={mode} />
@@ -194,6 +193,7 @@ export function MapScreen(props: MapScreenProps) {
             src={emblemUrls.get(spot.id) ?? null}
             lockSrc={lockUrl}
           />
+          {spot.marks.flag ? <ClearMedal /> : null}
         </span>
         <span className="spot-ribbon">
           <span className="spot-name ruby-lines">
@@ -500,37 +500,37 @@ function Finger() {
   )
 }
 
-/** クリアの旗（試作の旗。はためきは transform の傾き。map.css） */
-function Flag() {
+/** クリアの金のメダル（紋章の右上に重ねる。旗をやめた：M16 の実機の指摘。map.css） */
+function ClearMedal() {
   return (
-    <svg className="spot-flag-svg" viewBox="0 0 44 56" aria-hidden="true">
-      <ellipse cx="10" cy="52" rx="10" ry="2.6" fill="#000" opacity=".3" />
-      <path d="M2 51 L4 45 H16 L18 51Z" fill="#c8bfae" stroke="#4a4236" strokeWidth="1" />
-      <rect
-        x="8.6"
-        y="6"
-        width="2.8"
-        height="40"
-        rx="1.2"
-        fill="#8a5a2a"
-        stroke="#3a2008"
-        strokeWidth=".6"
+    <svg className="spot-clear" viewBox="0 0 40 46" aria-hidden="true">
+      {/* リボンの2本の帯（エリアの色。端に切れ込み） */}
+      <path className="spot-clear-ribbon" d="M9 22 L4 44 L9.5 40 L13.5 45 L18 25Z" />
+      <path className="spot-clear-ribbon" d="M31 22 L36 44 L30.5 40 L26.5 45 L22 25Z" />
+      {/* メダル：外の金の輪、内の一段暗い金、浮き彫りの星、つや */}
+      <circle cx="20" cy="18" r="16" fill="url(#gGold)" stroke="#5a3a0e" strokeWidth="1.6" />
+      <circle cx="20" cy="18" r="11.5" fill="#d29a32" stroke="#fff3c0" strokeWidth="1.2" />
+      <path
+        d="M20 9.5 l2.6 5.4 5.9 .7 -4.4 4 1.2 5.8 -5.3 -3 -5.3 3 1.2 -5.8 -4.4 -4 5.9 -.7Z"
+        fill="#fff3c0"
+        stroke="#7a4a0e"
+        strokeWidth="1"
+        strokeLinejoin="round"
       />
-      <circle cx="10" cy="5" r="3.4" fill="url(#gGold)" stroke="#5a3a0e" strokeWidth=".8" />
-      <g className="spot-cloth">
-        <path
-          d="M11 8 C17 4 23 11 31 7 C33 7 36 6 38 7 C36 12 37 18 38 22 C31 22 25 26 17 23 C14 22 12 22 11 23Z"
-          fill="#e0283a"
-          stroke="#5a0610"
-          strokeWidth="1"
-        />
-        <path
-          d="M23 10.5 l1.5 3.3 3.6.3 -2.7 2.4 .8 3.5 -3.2-1.9 -3.2 1.9 .8-3.5 -2.7-2.4 3.6-.3Z"
-          fill="url(#gGold)"
-          stroke="#6a3a08"
-          strokeWidth=".7"
-        />
-      </g>
+      <path
+        d="M9 12 A12 12 0 0 1 17 5"
+        fill="none"
+        stroke="#fff"
+        strokeWidth="1.8"
+        opacity=".75"
+        strokeLinecap="round"
+      />
+      {/* ときどき光る、きらめき */}
+      <path
+        className="spot-clear-glint"
+        d="M33 3 l1.2 3.3 3.3 1.2 -3.3 1.2 -1.2 3.3 -1.2 -3.3 -3.3 -1.2 3.3 -1.2Z"
+        fill="#fff"
+      />
     </svg>
   )
 }

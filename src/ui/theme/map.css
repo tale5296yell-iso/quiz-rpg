@@ -256,6 +256,8 @@
 .spot-flag .spot-medal::before {
   content: "";
   position: absolute;
+  /* 紋章の後ろに敷く（前に出すと紋章が白っぽくなる。M16 の実機の指摘） */
+  z-index: -1;
   inset: -12px;
   border-radius: 50%;
   background: radial-gradient(circle, rgb(255 232 140 / 0.75), transparent 68%);
@@ -340,22 +342,54 @@
   background: linear-gradient(#efffd8, #8ee07a);
   border-color: #2a6a2a;
 }
-/* クリアの旗：点に立つ。布は transform の傾きで はためく */
-.spot-flag-svg {
+/* クリアの金のメダル：紋章の右上に重ねる（旗をやめた。M16 の実機の指摘）。リボンは深い赤（どの地の色の上でも見える） */
+.spot-clear {
   position: absolute;
-  left: calc(50% + 22px);
-  top: 54px;
-  width: 30px;
-  height: 38px;
+  right: -22px;
+  top: -4px;
+  z-index: 2;
+  width: 46px;
+  height: 53px;
   overflow: visible;
+  filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.55));
 }
-.spot-cloth {
-  transform-origin: 11px 15px;
-  animation: map-wave 1.6s ease-in-out infinite;
+.spot-clear-ribbon {
+  fill: #b8322a;
+  stroke: #4a0c08;
+  stroke-width: 1;
+  stroke-linejoin: round;
 }
-.spot-raise .spot-flag-svg {
-  transform-origin: 30% 100%;
-  animation: map-raise 0.9s 0.4s ease-out both;
+.spot-clear-glint {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spot-glint 3.6s ease-in-out infinite;
+}
+@keyframes spot-glint {
+  0%,
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  80% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+/* クリアした直後：メダルが ぽんと付く */
+.spot-raise .spot-clear {
+  animation: spot-clear-pop 0.6s 0.4s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+}
+@keyframes spot-clear-pop {
+  from {
+    opacity: 0;
+    transform: scale(2.2) rotate(-20deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
 }
 
 /* 地図の絵がないとき（fixtures）：入り口を縦に並べる */
@@ -385,8 +419,7 @@
 }
 .map-list .spot-pin,
 .map-list .spot-name,
-.map-list .spot-chip,
-.map-list .spot-flag-svg {
+.map-list .spot-chip {
   position: relative;
   left: auto;
   top: auto;
@@ -502,25 +535,6 @@
     transform: translateX(-50%) translateY(-4px);
   }
 }
-@keyframes map-wave {
-  0%,
-  100% {
-    transform: skewY(0deg) scaleX(1);
-  }
-  50% {
-    transform: skewY(-6deg) scaleX(0.94);
-  }
-}
-@keyframes map-raise {
-  from {
-    opacity: 0;
-    transform: translateY(14px) scaleY(0.2);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scaleY(1);
-  }
-}
 @keyframes map-sheet {
   from {
     opacity: 0;
@@ -535,8 +549,8 @@
 @media (prefers-reduced-motion: reduce) {
   .spot-here .spot-pin::after,
   .spot-chip,
-  .spot-cloth,
-  .spot-raise .spot-flag-svg,
+  .spot-clear-glint,
+  .spot-raise .spot-clear,
   .sheetm.win,
   .map-hint-finger {
     animation: none;

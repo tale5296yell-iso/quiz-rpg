@@ -3,7 +3,8 @@
 
 import type { Save } from '../../data/saveSchema.ts'
 import type { Area, Monster } from '../../data/schema.ts'
-import { areaMonsterIds } from '../../game/stages.ts'
+import { unlockedAreaIds } from '../../game/progression.ts'
+import { areaMonsterIds, areaRareIds } from '../../game/stages.ts'
 import type { GenreId } from '../../game/types.ts'
 
 export type ZukanState = 'unseen' | 'met' | 'weaknessKnown'
@@ -12,6 +13,8 @@ export type ZukanEntry = {
   readonly monster: Monster
   readonly state: ZukanState
   readonly isBoss: boolean
+  /** エリアのレアモンスター（金の枠。M16 の D3） */
+  readonly isRare: boolean
   readonly defeated: number
   /** 弱点（分かっていなければ null） */
   readonly weakness: GenreId | null
@@ -26,9 +29,17 @@ export type ZukanArea = {
   readonly total: number
   /** ザコ（areas.json の並び）→ ボス */
   readonly entries: readonly ZukanEntry[]
+  /** レアモンスター（ページの最後に金の枠で。上の数には入れず、別に数える。M16 の D3） */
+  readonly rare: readonly ZukanEntry[]
+  readonly rareMet: number
 }
 
-export function zukanEntry(monster: Monster, isBoss: boolean, save: Save): ZukanEntry {
+export function zukanEntry(
+  monster: Monster,
+  isBoss: boolean,
+  save: Save,
+  isRare = false,
+): ZukanEntry {
   const record = save.bestiary[monster.id]
   const state: ZukanState = record === undefined ? 'unseen' : record.status
   const known = state === 'weaknessKnown'
@@ -36,6 +47,7 @@ export function zukanEntry(monster: Monster, isBoss: boolean, save: Save): Zukan
     monster,
     state,
     isBoss,
+    isRare,
     defeated: record?.defeated ?? 0,
     weakness: known ? monster.weakness : null,
     description: known ? monster.description : null,
@@ -48,7 +60,10 @@ export function zukanAreas(
   monsterById: ReadonlyMap<string, Monster>,
   save: Save,
 ): ZukanArea[] {
+  // まだ行けないエリアのページは出さない（地図で名前を伏せるのとそろえる。M14 の D16・M16 の実装レビュー）
+  const unlocked = unlockedAreaIds(areas, save.progress.clearedAreaIds)
   return [...areas]
+    .filter((area) => unlocked.includes(area.id))
     .sort((a, b) => a.order - b.order)
     .map((area) => {
       const ids = areaMonsterIds(area)
@@ -56,12 +71,18 @@ export function zukanAreas(
         const monster = monsterById.get(id)
         return monster === undefined ? [] : [zukanEntry(monster, id === area.bossId, save)]
       })
+      const rare = areaRareIds(area).flatMap((id) => {
+        const monster = monsterById.get(id)
+        return monster === undefined ? [] : [zukanEntry(monster, false, save, true)]
+      })
       return {
         area,
         met: entries.filter((e) => e.state !== 'unseen').length,
         weaknessKnown: entries.filter((e) => e.state === 'weaknessKnown').length,
         total: entries.length,
         entries,
+        rare,
+        rareMet: rare.filter((e) => e.state !== 'unseen').length,
       }
     })
 }

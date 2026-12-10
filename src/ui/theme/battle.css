@@ -521,3 +521,67 @@
   height: 18px;
   vertical-align: -3px;
 }
+
+/* レアモンスター（M16 の D3）：敵のまわりに金のきらめきを小さく続ける。動かすのは transform と opacity だけ */
+.mon-rare {
+  position: absolute;
+  inset: -6% -4% 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.mon-rare i {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  background: radial-gradient(circle, #fff 0, #ffe27a 35%, transparent 70%);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  opacity: 0;
+  animation: mon-rare-twinkle 2.4s ease-in-out infinite;
+}
+.mon-rare i:nth-child(1) {
+  left: 8%;
+  top: 18%;
+}
+.mon-rare i:nth-child(2) {
+  left: 88%;
+  top: 10%;
+  animation-delay: 0.5s;
+}
+.mon-rare i:nth-child(3) {
+  left: 94%;
+  top: 62%;
+  animation-delay: 1s;
+}
+.mon-rare i:nth-child(4) {
+  left: 4%;
+  top: 70%;
+  animation-delay: 1.5s;
+}
+.mon-rare i:nth-child(5) {
+  left: 52%;
+  top: 0;
+  animation-delay: 1.9s;
+}
+@keyframes mon-rare-twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.4) rotate(0deg);
+  }
+  20% {
+    opacity: 1;
+    transform: scale(1.1) rotate(30deg);
+  }
+  45% {
+    opacity: 0;
+    transform: scale(0.6) rotate(60deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* 動かさず、光らせるだけ */
+  .mon-rare i {
+    animation: none;
+    opacity: 0.85;
+  }
+}

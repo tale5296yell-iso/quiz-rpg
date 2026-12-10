@@ -29,6 +29,7 @@ const cue = (kind: CueKind): Cue => ({
   attackKind: null,
   praise: null,
   typed: false,
+  rare: false,
 })
 
 /** 森のザコ戦 */

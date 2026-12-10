@@ -58,6 +58,13 @@ export type Balance = {
     readonly every: number
     readonly multiplier: number
   }
+  /**
+   * レアモンスター（M16 の D3）。ステージの頭でザコの並びを決めるとき、この割合で1体をエリアのレアに入れ替える
+   * （1ステージに多くて1体。いその決定：いつも約5%、エリアをクリアした後も変えない）
+   */
+  readonly rare: {
+    readonly chancePerStage: number
+  }
   /** ボス敗北時の経験値 = ボスの経験値 × 与ダメ ÷ 最大HP × この値（切り捨て） */
   readonly bossDefeatExpRate: number
   /** エリア内で同じ問題を出さない、直近の問題数 */
@@ -138,6 +145,7 @@ export const BALANCE = {
   expTable: [0, 8, 24, 45, 70, 98, 135, 180, 235, 300, 380, 470, 570, 680, 800],
   previousMaxLevel: 10,
   bossCharge: { every: 4, multiplier: 3 },
+  rare: { chancePerStage: 0.05 },
   bossDefeatExpRate: 1,
   recentQuestionWindow: 20,
   sansuMaxRetries: 20,

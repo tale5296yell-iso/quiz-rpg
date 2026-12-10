@@ -6,7 +6,7 @@
 import type { InstrumentId } from './instruments.ts'
 import { chordPart, joinParts, stretch, thirdBelow, transpose } from './score.ts'
 
-export const TRACK_IDS = ['title', 'map', 'forest', 'battle', 'boss', 'clear'] as const
+export const TRACK_IDS = ['title', 'map', 'forest', 'cave', 'battle', 'boss', 'clear'] as const
 export type TrackId = (typeof TRACK_IDS)[number]
 
 export type PartDef = {
@@ -263,6 +263,67 @@ const FOREST: TrackDef = {
   ],
 }
 
+// ---- 洞窟：海辺のほら穴（ニ短調・96bpm。M16 の D5）。ゆったりした波のうねり（ハープの上り下りの分散和音）、
+// ときどき落ちるしずく（チェレスタの高い1音）。ソの和音（長調）で、短調の中に少しふしぎな明るさ。
+// 森（イ短調・104bpm・はずむ）より遅く、刻みを減らして、考える間の邪魔をしない ----
+const CAVE_PROG = 'Dm | Bb | C | Dm | Dm | G | Bb | A | F | C | Dm | Bb | Gm | C | A | A'
+const CAVE: TrackDef = {
+  bpm: 96,
+  stepsPerBar: S,
+  bars: 16,
+  parts: [
+    {
+      inst: 'flute',
+      gain: 0.44,
+      notes: joinParts(
+        'A4 - - D5 F5 - E5 D5',
+        'D5 - - - F5 - - -',
+        'E5 - - G5 - - E5 C5',
+        'D5 - - - - - . .',
+        'A4 - - D5 F5 - A5 -',
+        'B5 - - - G5 - D5 -',
+        'F5 - - D5 Bb4 - D5 -',
+        'E5 - - - C#5 - - -',
+        'C5 - - F5 A5 - - -',
+        'G5 - - E5 C5 - - -',
+        'F5 - - E5 D5 - A4 -',
+        'D5 - - - Bb4 - - -',
+        'G4 - Bb4 - D5 - G5 -',
+        'E5 - - - G5 - - -',
+        'A5 - - - E5 - C#5 -',
+        'A4 - - - - - . .',
+      ),
+    },
+    {
+      // しずく：小節の後ろの方に、ときどき高い1音
+      inst: 'celesta',
+      gain: 0.2,
+      notes: joinParts(
+        '. . . . . . A6 .',
+        rest(1, S),
+        '. . . . . . G6 .',
+        rest(1, S),
+        '. . . . . . D6 .',
+        '. . . . . B6 . .',
+        rest(1, S),
+        '. . . . . . E6 .',
+        '. . . . . . C6 .',
+        rest(1, S),
+        '. . . . . . A6 .',
+        '. . . . F6 . . .',
+        rest(1, S),
+        '. . . . . . G6 .',
+        rest(1, S),
+        '. . . . . . E6 .',
+      ),
+    },
+    { inst: 'harp', gain: 0.2, notes: chordPart(CAVE_PROG, S, '1 5 8 10 12 10 8 5', 3) },
+    { inst: 'bass', gain: 0.36, notes: chordPart(CAVE_PROG, S, '1 - - - - - 5 -', 2) },
+    { inst: 'strings', gain: 0.13, notes: chordPart(CAVE_PROG, S, 'chord - - - - - - -', 3) },
+    { inst: 'drums', gain: 0.18, notes: repeatBar('k . . . h . . .', 16) },
+  ],
+}
+
 // ---- 戦闘：ザコとの戦い（ホ短調。速い刻みと金管の旋律。全エリアで共通。M11 でユーザーの指示で道中の曲と分けた） ----
 const BATTLE_PROG = 'Em | C | D | Em | Em | C | Am | B | C | D | Bm | Em | Am | C | D | B'
 const BATTLE: TrackDef = {
@@ -477,19 +538,22 @@ export const TRACKS: Readonly<Record<TrackId, TrackDef>> = {
   title: TITLE,
   map: MAP,
   forest: FOREST,
+  cave: CAVE,
   battle: BATTLE,
   boss: BOSS,
   clear: CLEAR,
 }
 
 /** エリアの曲（エリアの ID から引く。森以外のエリアは、そのエリアを作るときに足す） */
-export const AREA_TRACKS: Readonly<Record<string, TrackId>> = { forest: 'forest' }
+export const AREA_TRACKS: Readonly<Record<string, TrackId>> = { forest: 'forest', cave: 'cave' }
 
 /** 次に要りそうな曲（先に書き出しておく。D1）。エリアに入ると 3 秒で戦闘の曲に変わるので、地図で両方を作っておく */
 export const NEXT_TRACKS: Readonly<Record<TrackId, readonly TrackId[]>> = {
   title: ['map'],
-  map: ['forest', 'battle'],
+  // 地図からはどのエリアにも入れるので、エリアの曲を両方先に作る（M16 の計画レビュー）
+  map: ['forest', 'cave', 'battle'],
   forest: ['battle', 'boss'],
+  cave: ['battle', 'boss'],
   battle: ['boss'],
   boss: ['clear'],
   clear: [],

@@ -28,7 +28,7 @@ import {
   shuffleChoices,
   type TutorialStars,
 } from './questionPicker.ts'
-import { nextInt, type RngState, seedRng, shuffle } from './random.ts'
+import { nextFloat, nextInt, type RngState, seedRng, shuffle } from './random.ts'
 import { floorByRate } from './rate.ts'
 import { lossStreakOf, noticeTipsOnLevelUp, spellsLearnedIn } from './save.ts'
 import { canCast, canPrepareSpecial, healAmount, pickRemovedChoices } from './spells.ts'
@@ -275,6 +275,18 @@ function pickZakoIds(
     const [index, next] = nextInt(state, 0, all.length - 1)
     state = next
     chosen.push(at(all, index))
+  }
+  // レアモンスター（M16 の D3）：レアがあり、コンテンツにあるエリアだけ乱数を引く（ほかのエリアの乱数の流れを変えない）。
+  // 当たれば、チュートリアルのザコ以外の1体（ランダムな位置）と入れ替える。1ステージに多くて1体
+  const rareId = area.rareMonsterId
+  if (rareId !== undefined && ctx.index.monsterById.has(rareId) && chosen.length > 0) {
+    const [roll, r4] = nextFloat(state)
+    state = r4
+    if (roll < ctx.balance.rare.chancePerStage) {
+      const [slot, r5] = nextInt(state, 0, chosen.length - 1)
+      state = r5
+      chosen[slot] = rareId
+    }
   }
   return [tutorialId === null ? chosen : [tutorialId, ...chosen], state]
 }

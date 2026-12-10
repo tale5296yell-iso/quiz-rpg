@@ -8,8 +8,8 @@ import type { BattleState, GameEvent, GenreOption, RunState, Save } from '../../
 import type { Monster, Question } from '../../data/schema.ts'
 import type { GameContext } from '../../game/context.ts'
 import { isHpDanger, isWeaknessKnown, playerStatus, spellsLearnedOnWin } from '../../game/save.ts'
-import { canCast, canPrepareSpecial, shieldAdvised } from '../../game/spells.ts'
-import { isLastStage, isStageClearScene, stageAt } from '../../game/stages.ts'
+import { canCast, canPrepareSpecial, healAmount, shieldAdvised } from '../../game/spells.ts'
+import { isLastStage, isRareMonster, isStageClearScene, stageAt } from '../../game/stages.ts'
 import {
   ATTACK_SPELL_IDS,
   type AttackKind,
@@ -149,6 +149,8 @@ export type BattleView = {
   readonly charging: boolean
   /** まもりのたてが立っている */
   readonly shield: boolean
+  /** 相手がエリアのレアモンスター（戦闘中、まわりに金のきらめき。M16 の D3） */
+  readonly rare: boolean
   /** 光らせる呪文（シートの中。新しい呪文の案内・危険時・ためる攻撃の案内） */
   readonly glowSpell: SpellId | null
   readonly genres: readonly GenreButton[]
@@ -208,6 +210,12 @@ function spellReason(save: Save, spell: SpellId, ctx: GameContext): TextEntry | 
   return BATTLE.reasonNotNow
 }
 
+/** いやしが むだなく効く HP か（回復量の分だけ減っている。4.13 のいやしの説明と同じ考え方） */
+function healIsWorthIt(save: Save, run: RunState, ctx: GameContext): boolean {
+  const { maxHp } = playerStatus(save, ctx.balance)
+  return run.hp <= maxHp - healAmount(maxHp, ctx.balance)
+}
+
 function bubble(id: BubbleId, text: string, place: Bubble['place'], tipId: string | null): Bubble {
   return { id, text, place, tipId }
 }
@@ -258,12 +266,18 @@ function bubbleOf(
       }
     }
     if (!spells.includes('mamorinotate') && !seen.includes(UI_TIP.chargeIntro)) {
-      const canHeal = canCast(save, 'iyashi', ctx)
-      return {
-        bubble: bubble('chargeIntro', say(BATTLE.chargeIntro), place, UI_TIP.chargeIntro),
-        highlight: canHeal ? 'spells' : null,
-        ...(canHeal ? { glow: 'iyashi' as const } : {}),
-      }
+      // いやし を勧めるのは、むだなく効く HP のときだけ（4.13。満タン近くで MP を使い切らせない。M16 の計画レビューの必須）
+      const healNow = canCast(save, 'iyashi', ctx) && healIsWorthIt(save, run, ctx)
+      return healNow
+        ? {
+            bubble: bubble('chargeIntro', say(BATTLE.chargeIntro), place, UI_TIP.chargeIntro),
+            highlight: 'spells',
+            glow: 'iyashi',
+          }
+        : {
+            bubble: bubble('chargeIntro', say(BATTLE.chargeBrace), place, UI_TIP.chargeIntro),
+            highlight: null,
+          }
     }
   }
 
@@ -446,6 +460,10 @@ export function battleView(save: Save, ctx: GameContext): BattleView | null {
     danger: isHpDanger(save, ctx),
     charging: battle.charging,
     shield: battle.shield,
+    rare: (() => {
+      const area = ctx.index.areaById.get(run.areaId)
+      return area !== undefined && isRareMonster(area, monster.id)
+    })(),
     glowSpell: glow ?? null,
     genres: battle.phase === 'selectGenre' ? genreButtons(battle.genreOptions, weakness) : [],
     question: current?.question ?? null,

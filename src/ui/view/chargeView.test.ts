@@ -55,13 +55,26 @@ describe('ためている間の案内（battleView）', () => {
     expect(seen?.charging).toBe(true)
   })
 
-  it('たてを覚えていなければ、いやし で そなえる案内', () => {
-    // Lv9（たては Lv10）で HP を減らして いやし を唱えられるように
+  it('たてを覚えていなければ、いやし が むだなく効く HP なら いやし で そなえる案内', () => {
+    // Lv9（たては Lv10）。最大HP の半分（いやしの回復量）まで減らす。つよい こうげき（9）では倒れない
     const save = afterTurns(235, every - 1)
-    const hurt: Save = { ...save, run: { ...runOf(save), hp: runOf(save).hp - 1 } }
+    const maxHp = runOf(save).hp
+    const hurt: Save = { ...save, run: { ...runOf(save), hp: Math.floor(maxHp / 2) } }
     const view = battleView(hurt, ctx)
+    expect(view?.danger).toBe(false)
     expect(view?.bubble?.id).toBe('chargeIntro')
+    expect(view?.bubble?.text).toContain('そなえよう')
     expect(view?.glowSpell).toBe('iyashi')
+  })
+
+  it('HP が多い（いやしが むだになる）ときは、身構えさせる文だけで、どの呪文も光らせない（M16 の計画レビューの必須）', () => {
+    const save = afterTurns(235, every - 1)
+    const slightly: Save = { ...save, run: { ...runOf(save), hp: runOf(save).hp - 1 } }
+    const view = battleView(slightly, ctx)
+    expect(view?.bubble?.id).toBe('chargeIntro')
+    expect(view?.bubble?.text).toContain('{減|へ}ったら')
+    expect(view?.glowSpell).toBeNull()
+    expect(view?.highlight).toBeNull()
   })
 
   it('危険で、たてを唱えられるときは、危険時の案内を たて にする。たてを張ったら危なくない', () => {

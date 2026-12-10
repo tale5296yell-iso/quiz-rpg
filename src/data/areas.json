@@ -129,11 +129,148 @@
       }
     ],
     "bossId": "kumagon-forest",
+    "rareMonsterId": "yotsuban-forest",
     "tutorialMonsterId": "kinokon-forest",
     "art": {
       "battle": "forest-battle",
       "boss": "forest-lair",
       "sheet": "sheet-forest"
+    }
+  },
+  {
+    "id": "cave",
+    "order": 2,
+    "name": "{海辺|うみべ}の {洞窟|どうくつ}",
+    "theme": [
+      "rika"
+    ],
+    "stages": [
+      {
+        "zakoCount": 2,
+        "monsterIds": [
+          "hitoden-cave",
+          "yadorin-cave",
+          "fugutto-cave"
+        ],
+        "fields": ["cave-field-1"],
+        "missions": [
+          {
+            "kind": "weakness",
+            "count": 1
+          },
+          {
+            "kind": "keepHp"
+          },
+          {
+            "kind": "combo",
+            "combo": 3
+          }
+        ]
+      },
+      {
+        "zakoCount": 3,
+        "monsterIds": [
+          "yadorin-cave",
+          "fugutto-cave",
+          "kasakurage-cave",
+          "pukapuka-cave"
+        ],
+        "fields": ["cave-field-1", "cave-field-2"],
+        "missions": [
+          {
+            "kind": "variety",
+            "count": 3
+          },
+          {
+            "kind": "combo",
+            "combo": 4
+          },
+          {
+            "kind": "stars",
+            "stars": 2,
+            "count": 3
+          }
+        ]
+      },
+      {
+        "zakoCount": 3,
+        "monsterIds": [
+          "kasakurage-cave",
+          "pukapuka-cave",
+          "amefura-cave",
+          "hasamin-cave"
+        ],
+        "fields": ["cave-field-2"],
+        "missions": [
+          {
+            "kind": "special",
+            "count": 1
+          },
+          {
+            "kind": "variety",
+            "count": 4
+          },
+          {
+            "kind": "quick",
+            "questions": 18
+          }
+        ]
+      },
+      {
+        "zakoCount": 4,
+        "monsterIds": [
+          "amefura-cave",
+          "hasamin-cave",
+          "yorupata-cave",
+          "chouchin-cave"
+        ],
+        "fields": ["cave-field-2", "cave-field-3"],
+        "missions": [
+          {
+            "kind": "combo",
+            "combo": 5
+          },
+          {
+            "kind": "special",
+            "count": 2
+          },
+          {
+            "kind": "quick",
+            "questions": 26
+          }
+        ]
+      },
+      {
+        "zakoCount": 4,
+        "monsterIds": [
+          "hasamin-cave",
+          "yorupata-cave",
+          "chouchin-cave",
+          "amefura-cave"
+        ],
+        "fields": ["cave-field-3", "cave-field-4"],
+        "missions": [
+          {
+            "kind": "combo",
+            "combo": 6
+          },
+          {
+            "kind": "keepHp"
+          },
+          {
+            "kind": "stars",
+            "stars": 3,
+            "count": 3
+          }
+        ]
+      }
+    ],
+    "bossId": "oodakon-cave",
+    "rareMonsterId": "shinjun-cave",
+    "art": {
+      "battle": "cave-battle",
+      "boss": "cave-lair",
+      "sheet": "sheet-cave"
     }
   }
 ]

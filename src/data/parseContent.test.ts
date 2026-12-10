@@ -700,7 +700,101 @@ describe('parseContent：警告（content は返す）', () => {
       messages(parse(withMonsters(replaceMonster('boss', { charge: true }))), 'error'),
     ).toEqual([])
     const zako = messages(parse(withMonsters(replaceMonster('t1', { charge: true }))), 'error')
-    expect(zako.join('\n')).toContain('ザコ t1 に charge があります')
+    expect(zako.join('\n')).toContain('ボスでないモンスター t1 に charge があります')
+  })
+
+  it('レアにも charge は付けられない（M16 で検査を広げた）', () => {
+    const rare = monster('r1', 'rika', { charge: true })
+    const result = parse(withMonsters([...MONSTERS, rare], { rareMonsterId: 'r1' }))
+    expect(messages(result, 'error').join('\n')).toContain(
+      'ボスでないモンスター r1 に charge があります',
+    )
+  })
+})
+
+describe('parseContent：レアモンスター（M16 の D3）', () => {
+  const rare = monster('r1', 'rika', { exp: 18 })
+
+  it('ステージに出ないレアは、エリアの rareMonsterId で使われていればエラーにならない', () => {
+    const result = parse(withMonsters([...MONSTERS, rare], { rareMonsterId: 'r1' }))
+    expect(messages(result, 'error')).toEqual([])
+    expect(messages(result, 'warning')).toEqual([])
+  })
+
+  it('レアは弱点の割合（4.9）に数えない', () => {
+    // テーマ（いきもの）以外の弱点のレアを足しても、割合の警告が変わらない
+    const result = parse(
+      withMonsters([...MONSTERS, monster('r1', 'nazonazo')], { rareMonsterId: 'r1' }),
+    )
+    expect(messages(result, 'warning')).toEqual([])
+  })
+
+  it('monsters.json にないレアはエラー', () => {
+    const result = parse(withArea({ rareMonsterId: 'nai' }))
+    expect(messages(result, 'error').join('\n')).toContain(
+      'レアモンスター nai が monsters.json にありません',
+    )
+  })
+
+  it('エリアのザコ・ボスをレアにするとエラー', () => {
+    expect(messages(parse(withArea({ rareMonsterId: 'o1' })), 'error').join('\n')).toContain(
+      'レアモンスター o1 が、エリア forest のザコかボスにもなっています',
+    )
+    expect(messages(parse(withArea({ rareMonsterId: 'boss' })), 'error').join('\n')).toContain(
+      'レアモンスター boss が、エリア forest のザコかボスにもなっています',
+    )
+  })
+
+  it('ほかのエリアのザコをレアにするとエラー', () => {
+    const other = {
+      ...AREA,
+      id: 'cave',
+      order: 2,
+      tutorialMonsterId: undefined,
+      stages: [{ ...AREA.stages[0], monsterIds: ['c1', 'c2'] }],
+      bossId: 'cboss',
+      rareMonsterId: 't1',
+    }
+    const ms = [
+      ...MONSTERS,
+      monster('c1', 'ikimono'),
+      monster('c2', 'ikimono'),
+      monster('cboss', 'sansu', { hp: 16, attack: 3 }),
+    ]
+    const result = parse(raw({ monsters: ms, areas: [AREA, other] }))
+    expect(messages(result, 'error').join('\n')).toContain(
+      'レアモンスター t1 が、エリア forest のザコかボスにもなっています',
+    )
+  })
+
+  it('同じレアを2つのエリアで使うとエラー', () => {
+    const other = {
+      ...AREA,
+      id: 'cave',
+      order: 2,
+      tutorialMonsterId: undefined,
+      stages: [{ ...AREA.stages[0], monsterIds: ['c1', 'c2'] }],
+      bossId: 'cboss',
+      rareMonsterId: 'r1',
+    }
+    const ms = [
+      ...MONSTERS,
+      rare,
+      monster('c1', 'ikimono'),
+      monster('c2', 'ikimono'),
+      monster('cboss', 'sansu', { hp: 16, attack: 3 }),
+    ]
+    const result = parse(raw({ monsters: ms, areas: [{ ...AREA, rareMonsterId: 'r1' }, other] }))
+    expect(messages(result, 'error').join('\n')).toContain(
+      'レアモンスター r1 が、エリア forest のレアにもなっています',
+    )
+  })
+
+  it('レアの弱点のジャンルに問題がなければ、遊べない理由に出る（computeReadiness）', () => {
+    const result = parse(
+      withMonsters([...MONSTERS, monster('r1', 'eigo')], { rareMonsterId: 'r1' }),
+    )
+    expect(result.readiness.join('\n')).toContain('r1')
   })
 
   it('弱点の割合の範囲は balance で差し替えられる', () => {

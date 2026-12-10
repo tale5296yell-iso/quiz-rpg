@@ -12,7 +12,7 @@ import { playerLevel } from './progression.ts'
 import { nextFloat, nextInt, type RngState, seedRng } from './random.ts'
 import { type ActionBody, step } from './run.ts'
 import { isHpDanger, isWeaknessKnown, lossStreakOf, newSave } from './save.ts'
-import { canCast, canPrepareSpecial, shieldAdvised } from './spells.ts'
+import { canCast, canPrepareSpecial, healAmount, shieldAdvised } from './spells.ts'
 import { isStageClearScene } from './stages.ts'
 import type { GenreId, PreparedKind, SpellId, Stars } from './types.ts'
 
@@ -71,6 +71,11 @@ export type SimPolicy = {
    * - noEasy：★が見えて、候補の★がどれも3以上のとき（子どもの素朴な使い方）
    */
   readonly reroll?: 'none' | 'noWeakness' | 'noEasy'
+  /**
+   * ボスが ためたら、いやし が むだなく効く HP（最大HP − 回復量 以下）なら いやし（spells が use のとき。省略すると false）。
+   * 画面の ためる攻撃の案内（battleView の chargeIntro）に従う子の参考の行（M16 の D6）
+   */
+  readonly chargeHeal?: boolean
   /** 知らない問題の答え方（省略すると random。wrong は通しテストで「いつも不正解」を作るため） */
   readonly guess?: 'random' | 'wrong'
 }
@@ -225,6 +230,11 @@ export function simulateArea(params: SimulateParams): SimResult {
     spellsCast[spell] += 1
     return true
   }
+  /** いやし が むだなく効く HP か（battleView の healIsWorthIt と同じ判断） */
+  const healWorthIt = (): boolean => {
+    const maxHp = playerLevel(save.progress.exp, balance).maxHp
+    return (save.run?.hp ?? maxHp) <= maxHp - healAmount(maxHp, balance)
+  }
   const preparedNow = (): PreparedKind | null => save.run?.battle?.prepared ?? null
 
   doStep({ type: 'startStage', areaId, stageIndex: 0, seed: params.seed })
@@ -258,6 +268,14 @@ export function simulateArea(params: SimulateParams): SimResult {
         )
           continue
         if (policy.spells !== 'none' && isHpDanger(save, ctx) && cast('iyashi')) continue
+        if (
+          policy.spells === 'use' &&
+          policy.chargeHeal === true &&
+          battle.charging &&
+          healWorthIt() &&
+          cast('iyashi')
+        )
+          continue
         if (policy.spells === 'use' && !isWeaknessKnown(save, monster.id) && cast('miyaburu')) {
           continue
         }

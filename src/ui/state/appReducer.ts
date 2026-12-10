@@ -20,6 +20,7 @@ import type { DeviceSettings } from '../device/deviceSettings.ts'
 import { buildTimeline } from '../effects/timeline.ts'
 import { type PlaytestLog, updateLog } from '../playtest/log.ts'
 import { visibleTipIds } from '../view/battleView.ts'
+import { areaOpenTip } from '../view/mapView.ts'
 import { type AppAction, type AppState, currentSave, playKey, readyCtx } from './appState.ts'
 import { shouldAutoAdvance } from './field.ts'
 
@@ -269,7 +270,11 @@ function reduce(state: AppState, action: AppAction): AppState {
             : prevBattle?.phase === 'won'
               ? 'stages'
               : 'map'
-      const stageAreaId = route === 'stages' ? (save.run?.areaId ?? null) : state.stageAreaId
+      // afterClear でも、勝ったエリアを持つ（地図のクリアの窓が、やり直しのクリアでも そのエリアを指すように。M16 の実装レビューの必須）
+      const stageAreaId =
+        route === 'stages' || route === 'afterClear'
+          ? (save.run?.areaId ?? null)
+          : state.stageAreaId
       const key = playKey(next)
       const cues = buildTimeline(save, next, ctx)
       return {
@@ -325,6 +330,14 @@ function reduce(state: AppState, action: AppAction): AppState {
       const notice = pendingSpellNotice(save, ctx.balance)
       if (notice === null) return state
       return replacePlayer(state, { ...markNoticeSeen(save, notice), updatedAt: action.now })
+    }
+
+    case 'areaOpenSeen': {
+      const save = currentSave(state)
+      const ctx = readyCtx(state)
+      if (save === null || ctx === null || !ctx.index.areaById.has(action.areaId)) return state
+      const marked = markTipSeen(save, areaOpenTip(action.areaId))
+      return marked === save ? state : replacePlayer(state, { ...marked, updatedAt: action.now })
     }
 
     case 'setDevice': {

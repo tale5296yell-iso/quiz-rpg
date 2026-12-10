@@ -61,7 +61,7 @@ export type Scenario = {
   readonly stock: Stock
   readonly policy: Omit<SimPolicy, 'knowledge'>
   /** BALANCE を差し替える項目（ボス敗北時の経験値なし、★の先出しなど） */
-  readonly balance?: Partial<Pick<Balance, 'bossDefeatExpRate' | 'starPreview'>>
+  readonly balance?: Partial<Pick<Balance, 'bossDefeatExpRate' | 'starPreview' | 'rare'>>
   /** ボスの ためる攻撃を外す（参考の行「ためる攻撃なし」。M15 の D9） */
   readonly noCharge?: boolean
 }
@@ -71,7 +71,7 @@ export const SIM_AREA_IDS = ['forest', 'cave', 'ruins'] as const
 export type SimAreaId = (typeof SIM_AREA_IDS)[number]
 export const SIM_AREA_LABELS: Readonly<Record<SimAreaId, string>> = {
   forest: '森',
-  cave: 'エリア2（仮）',
+  cave: 'エリア2（海辺の洞窟）',
   ruins: 'エリア3（仮）',
 }
 
@@ -116,6 +116,8 @@ export const REF = {
   alwaysShield: '毎回たて',
   noReroll: 'よびなおしなし',
   noCharge: 'ためる攻撃なし',
+  chargeHeal: 'ためたら いやし（案内に従う）',
+  noRare: 'レアなし',
 } as const
 
 const PLAYER_IDS: readonly PlayerId[] = ['low', 'mid', 'adult']
@@ -194,6 +196,11 @@ export function scenarios(questions: 'synthetic' | 'production'): Scenario[] {
     ),
     ref(REF.alwaysShield, 'mid', { policy: { ...KID_POLICY, shield: 'always' } }),
     ref(REF.noCharge, 'mid', { noCharge: true }),
+    // M16 の D6：直した ためる攻撃の案内に従う子と、レアの経験値の効き目（ボスに着く Lv を比べる）
+    ref(REF.chargeHeal, 'mid', { policy: { ...KID_POLICY, chargeHeal: true } }),
+    ...(['low', 'mid'] as const).map((p) =>
+      ref(REF.noRare, p, { balance: { rare: { chancePerStage: 0 } } }),
+    ),
     ref(REF.noReroll, 'mid', { policy: { ...KID_POLICY, reroll: 'none' } }),
     ref(REF.noReroll, 'adult', {
       difficulty: 'challenge',
@@ -296,14 +303,16 @@ export const TARGETS: readonly Target[] = [
     min: 5,
     max: 7,
   },
-  // エリア2・3（仮。M15 の D9。design.md 7.3）
+  // エリア2・3（M15 の D9。design.md 7.3）。洞窟は M16 で本物の値になった
   ...(['cave', 'ruins'] as const).flatMap((area): Target[] => [
     {
       label: 'ボスへの初挑戦で勝つ割合',
       player: 'mid',
       difficulty: 'relaxed',
       metric: 'bossFirstTryWin',
-      min: 0.2,
+      // 洞窟は下限を 5% に見直した（M16 の Q10 の③、いそが決めた）：子どものボットが ひのたま で MP を使い切る形の値で、
+      // いやしだけなら 100%。救済は「3回以上負ける割合」で見る（森の 17.5% を このままにした前例と同じ）。遺跡は M17 で決める
+      min: area === 'cave' ? 0.05 : 0.2,
       max: 0.7,
       area,
     },

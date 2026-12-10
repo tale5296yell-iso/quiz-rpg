@@ -134,6 +134,16 @@ export function BattleScene({
       )}
 
       <div className={`mon-stage ${isBoss ? 'mon-stage-boss' : ''}`}>
+        {/* レアモンスター（M16 の D3）：まわりに金のきらめきを小さく続ける（倒れたら消す） */}
+        {view.rare && !beatenNow ? (
+          <span className="mon-rare" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+            <i />
+            <i />
+          </span>
+        ) : null}
         <MonsterArt
           key={look.key}
           art={view.monster.art}

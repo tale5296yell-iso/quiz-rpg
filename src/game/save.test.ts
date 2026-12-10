@@ -106,6 +106,7 @@ describe('画面向けの読み出し', () => {
       met: 2,
       total: 10,
       weaknessKnown: 1,
+      rare: { met: 0, total: 0 },
     })
     expect(isWeaknessKnown(save, 'kinokon-forest')).toBe(true)
     expect(isWeaknessKnown(save, 'mokomoko-forest')).toBe(false)

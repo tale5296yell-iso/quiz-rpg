@@ -236,7 +236,7 @@ test('森のクリア（本番のビルド） 375×667', async ({ page }) => {
   expect(lostOnce, 'ボスに一度負けた').toBe(true)
   expect(stageClears, 'ボスの前のステージを順にクリアした').toBe(4)
 
-  // クリアの後の地図：まず「クリア！」の窓が開く（次の エリアは 準備中）→［閉じる］→
+  // クリアの後の地図：まず「クリア！」の窓が開く（次の エリアに 行けるように なった）→［閉じる］→
   // 森に旗。森のステージ一覧では、ボスのカードが選ばれていて、クリアの印と記録（何問でクリア）が出る
   await transitionDone(page)
   await settle(page)
@@ -250,8 +250,10 @@ test('森のクリア（本番のビルド） 375×667', async ({ page }) => {
   await expect(page.locator('.sheetm')).toHaveCount(0)
   await settle(page)
   await expect(page.locator('[data-spot="forest"].spot-flag')).toBeVisible()
-  // 洞窟は 準備中（名前が見える）、その先の行けないエリアは名前を伏せる（M14 の実機の指摘）
-  await expect(page.locator('[data-spot="cave"]')).toContainText('準備中')
+  // 洞窟は行ける（名前が見え、準備中の札はない。M16）。その先の行けないエリアは名前を伏せる（M14 の実機の指摘）。
+  // はじめてのクリアの窓を閉じたので、「行けるように なった！」の窓は重ねて出ない（M16 の D4）
+  await expect(page.locator('[data-spot="cave"]')).toContainText('洞窟')
+  await expect(page.locator('[data-spot="cave"]')).not.toContainText('準備中')
   await expect(page.locator('[data-spot="ruins"]')).toContainText('？？？')
   await page.locator('[data-spot="forest"]').click()
   await expect(page.locator('.stage-screen')).toBeVisible()

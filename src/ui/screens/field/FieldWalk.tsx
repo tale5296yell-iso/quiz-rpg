@@ -59,7 +59,7 @@ export function FieldWalk({ save, ctx, cue, cueIndex, mode }: Props) {
             ) : null}
             {kind === 'encounter' ? (
               <span
-                className="fw-bush"
+                className={cue.rare ? 'fw-bush fw-rare' : 'fw-bush'}
                 aria-hidden="true"
                 style={{ left: `${encounter[0] * 100}%`, top: `${encounter[1] * 100}%` }}
               >
@@ -72,6 +72,15 @@ export function FieldWalk({ save, ctx, cue, cueIndex, mode }: Props) {
                   <i />
                 </span>
                 <b className="fw-bang">！</b>
+                {/* レアモンスター（M16 の D3）：金の「！」と、まわりのきらめき */}
+                {cue.rare ? (
+                  <span className="fw-sparkles" aria-hidden="true">
+                    <i />
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                ) : null}
                 {/* 出会いの位置を中心に丸く閉じる → 次の cue（appear）で丸く開く */}
                 <span className="fw-close" />
               </span>

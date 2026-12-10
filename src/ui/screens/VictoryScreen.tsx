@@ -147,7 +147,11 @@ export function VictoryScreen(props: PlayProps) {
     <OverScreen area={area} isBoss={false} catalog={ctx.content.art} ray>
       <div className="clr stc">
         {/* 倒した → 主役：覚えた呪文の札 → ごほうびの窓（ユーザーの指摘で「倒した」を先頭に、2026-12-09） */}
-        <RewardHead title={say(OUTCOME.defeated, { monster: view.monster.name })} mode={mode} />
+        <RewardHead
+          title={say(OUTCOME.defeated, { monster: view.monster.name })}
+          badges={view.rare ? [say(OUTCOME.rareBadge)] : []}
+          mode={mode}
+        />
         <div className="clr-hero clr-hero-spell">
           {view.spellsLearned.map((spell, i) => (
             <SpellCard

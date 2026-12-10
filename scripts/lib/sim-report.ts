@@ -77,6 +77,8 @@ export type ScenarioStats = {
   }
   /** たてで防いだ回数の平均 */
   readonly shieldBlocksMean: number
+  /** 初クリアまで（クリアしなければ止めた所まで）に、そのエリアのレアに出会った割合（M16 の D6。レアのないエリアは 0） */
+  readonly rareMetRate: number
   /** ザコ1戦の問題数の平均（チュートリアル戦を除く。テンポ。M15 の D9） */
   readonly zakoBattleQuestionsMean: number
   /** 1ステージの問題数の平均（初クリアまで。負けてやり直した分を含む）と、いちばん多いステージの平均 */
@@ -167,6 +169,7 @@ export function aggregate(results: readonly SimResult[]): ScenarioStats {
       mamorinotate: mean(results.map((r) => r.spellsCast.mamorinotate)),
     },
     shieldBlocksMean: mean(results.map((r) => r.shieldBlocks)),
+    rareMetRate: 0,
     zakoBattleQuestionsMean: mean(results.flatMap((r) => r.zakoBattleQuestions)),
     stageQuestionsMean: mean(results.flatMap((r) => (r.cleared ? r.questionsByStage : []))),
     missionRates: (() => {
@@ -281,7 +284,13 @@ export function runScenario(
   return new Map(
     wanted.flatMap((area) => {
       const results = byArea.get(area)
-      return results === undefined ? [] : [[area, aggregate(results)] as const]
+      if (results === undefined) return []
+      const rareId = ctx.index.areaById.get(area)?.rareMonsterId
+      const rareMetRate =
+        rareId === undefined
+          ? 0
+          : rate(results.map((r) => r.finalSave.bestiary[rareId] !== undefined))
+      return [[area, { ...aggregate(results), rareMetRate }] as const]
     }),
   )
 }
@@ -672,6 +681,16 @@ export function runSim(options: SimOptions): string {
           .map(([lv, w]) => `Lv${lv} ${pct(w.won / w.total)}(${w.total})`)
           .join('  ')
         lines.push(`    ${scenarioLabel(r.scenario).padEnd(16)} ${levels}`)
+      }
+      // レアに出会った割合（M16 の D6。初クリアまで。ステージに入るたび BALANCE.rare.chancePerStage）
+      const rareRows = judgeResults.filter(
+        (x) => x.scenario.genreSet === set && x.scenario.policy.spells === 'use',
+      )
+      if (rareRows.some((x) => x.stats.rareMetRate > 0)) {
+        lines.push('', '  レアに出会った割合（呪文あり。初クリアまで）')
+        lines.push(
+          `    ${rareRows.map((x) => `${PLAYERS[x.scenario.player].label}・${DIFFICULTY_LABELS[x.scenario.difficulty]} ${pct(x.stats.rareMetRate)}`).join('  ')}`,
+        )
       }
       // ミッションの達成率（初めてのクリアで王冠を取った割合。ボットはミッションをねらわないので低めの見積もり）
       const areaDef = options.base.areas.find((a) => a.id === area)

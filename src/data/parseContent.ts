@@ -2,7 +2,7 @@
 // Vite にも fs にも依存しない。読み込み口は src/data/load.ts（画面）と scripts/validate-content.ts（検証）。
 
 import type { Balance } from '../game/balance.ts'
-import { areaZakoIds } from '../game/stages.ts'
+import { areaRareIds, areaZakoIds } from '../game/stages.ts'
 import {
   GENERATED_GENRE_IDS,
   GENRE_IDS,
@@ -493,10 +493,6 @@ function checkAreas(
         `ボス ${boss.id} の攻撃力（${boss.attack}）が、レベルアップ時の最大HPの増加（${balance.player.hpPerLevel}）を越えています（design.md 7.1）`,
       )
     }
-    // ためる攻撃はボスだけ（M15 の D2）
-    for (const m of zako) {
-      if (m.charge === true) error(where, `ザコ ${m.id} に charge があります（ボスだけに付けます）`)
-    }
     const others = zako.filter((m) => !theme.includes(m.weakness))
     const counts = new Map<GenreId, number>()
     for (const m of others) counts.set(m.weakness, (counts.get(m.weakness) ?? 0) + 1)
@@ -506,6 +502,35 @@ function checkAreas(
         warning(where, `テーマ以外のザコの弱点が ${genre} に ${count} 種かたよっています`)
       }
     }
+  }
+
+  // レアモンスター（M16 の D3）：どのエリアのザコ・ボスでもなく、ほかのエリアのレアでもない
+  const rareIn = new Map<string, string>()
+  for (const area of areas) {
+    const id = area.rareMonsterId
+    if (id === undefined) continue
+    const where = `areas.json ${area.id}`
+    if (!monsterById.has(id)) error(where, `レアモンスター ${id} が monsters.json にありません`)
+    const asNormal = appearsIn.get(id)
+    if (asNormal !== undefined)
+      error(where, `レアモンスター ${id} が、エリア ${asNormal} のザコかボスにもなっています`)
+    const other = rareIn.get(id)
+    if (other !== undefined)
+      error(where, `レアモンスター ${id} が、エリア ${other} のレアにもなっています`)
+    if ((area.hiddenMonsterIds ?? []).includes(id))
+      error(where, `レアモンスター ${id} が、隠しモンスターにも入っています`)
+    rareIn.set(id, area.id)
+    used.add(id)
+  }
+
+  // ためる攻撃はボスだけ（M15 の D2。M16 でレア・隠しモンスターにも広げた）
+  const bossIds = new Set(areas.map((a) => a.bossId))
+  for (const m of monsterById.values()) {
+    if (m.charge === true && !bossIds.has(m.id))
+      error(
+        `monsters.json ${m.id}`,
+        `ボスでないモンスター ${m.id} に charge があります（ボスだけに付けます）`,
+      )
   }
 
   for (const id of monsterById.keys()) {
@@ -545,7 +570,7 @@ function computeReadiness(
     GENERATED.includes(genre) || (countByGenre.get(genre) ?? 0) > 0
 
   for (const area of [...areas].sort((a, b) => a.order - b.order)) {
-    const ids = [...areaZakoIds(area), area.bossId]
+    const ids = [...areaZakoIds(area), area.bossId, ...areaRareIds(area)]
     const missing = new Map<GenreId, string[]>()
     for (const id of ids) {
       const m = monsterById.get(id)

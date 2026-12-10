@@ -52,6 +52,7 @@ export function RewardHead({
 export function clearBadges(view: OutcomeView): string[] {
   const cleared = view.cleared
   return [
+    view.rare ? say(OUTCOME.rareBadge) : null,
     cleared?.firstClear ? say(OUTCOME.firstClear) : null,
     cleared?.noDamage ? say(OUTCOME.recordNoDamage) : null,
   ].filter((text): text is string => text !== null)

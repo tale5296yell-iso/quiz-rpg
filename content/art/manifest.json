@@ -112,9 +112,28 @@
         1751
       ],
       "maxSize": 800
-    }
+    },
+    { "set": "hitoden", "base": "zako-cave-1.jpg", "blink": "zako-cave-1-blink.jpg", "clipX": [0, 928], "crop": [92, 363, 767, 807] },
+    { "set": "yadorin", "base": "zako-cave-1.jpg", "blink": "zako-cave-1-blink.jpg", "clipX": [928, 1798], "crop": [998, 374, 761, 807] },
+    { "set": "fugutto", "base": "zako-cave-1.jpg", "blink": "zako-cave-1-blink.jpg", "clipX": [1798, 2720], "crop": [1838, 429, 792, 673] },
+    { "set": "kasakurage", "base": "zako-cave-2.jpg", "blink": "zako-cave-2-blink.jpg", "clipX": [0, 900], "crop": [143, 294, 691, 972] },
+    { "set": "pukapuka", "base": "zako-cave-2.jpg", "blink": "zako-cave-2-blink.jpg", "clipX": [900, 1824], "crop": [967, 264, 818, 993] },
+    { "set": "amefura", "base": "zako-cave-2.jpg", "blink": "zako-cave-2-blink.jpg", "clipX": [1824, 2720], "crop": [1863, 238, 713, 1033] },
+    { "set": "hasamin", "base": "zako-cave-3.jpg", "blink": "zako-cave-3-blink.jpg", "clipX": [0, 833], "crop": [89, 432, 742, 703] },
+    { "set": "yorupata", "base": "zako-cave-3.jpg", "blink": "zako-cave-3-blink.jpg", "clipX": [833, 1890], "crop": [835, 395, 1060, 712] },
+    { "set": "chouchin", "base": "zako-cave-3.jpg", "blink": "zako-cave-3-blink.jpg", "clipX": [1890, 2720], "crop": [1886, 452, 769, 641] },
+    { "set": "yotsuban", "base": "rare-sheet.jpg", "blink": "rare-sheet-blink.jpg", "clipX": [0, 884], "crop": [137, 322, 662, 878] },
+    { "set": "shinjun", "base": "rare-sheet.jpg", "blink": "rare-sheet-blink.jpg", "clipX": [884, 1822], "crop": [972, 378, 786, 828] },
+    { "set": "oodakon", "base": "oodakon.jpg", "blink": "oodakon-blink.jpg", "noarms": "oodakon-noarms.jpg", "defeated": "oodakon-defeated.jpg", "crop": [161, 113, 1653, 1789], "maxSize": 800 }
   ],
   "backdrops": [
+    { "name": "cave-battle", "raw": "bg-battle-cave.png" },
+    { "name": "cave-lair", "raw": "bg-battle-cave-lair.jpg" },
+    { "name": "cave-field-1", "raw": "field-cave-1.png" },
+    { "name": "cave-field-2", "raw": "field-cave-2.png" },
+    { "name": "cave-field-3", "raw": "field-cave-3.jpg" },
+    { "name": "cave-field-4", "raw": "field-cave-4.png" },
+    { "name": "sheet-cave", "raw": "sheet-cave.png", "cutout": true, "maxSize": 1200 },
     {
       "name": "forest-battle",
       "raw": "bg-battle-forest.jpg"

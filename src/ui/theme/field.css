@@ -212,6 +212,63 @@
   transform-origin: 50% 100%;
   animation: fw-bang 0.5s 0.35s ease-out forwards;
 }
+/* レアモンスターの出会い（M16 の D3）：「！」を金色に、まわりに金のきらめき。動かすのは transform と opacity だけ */
+.fw-rare .fw-bang {
+  color: #ffe27a;
+  text-shadow:
+    0 3px 0 #a86a00,
+    0 0 14px rgb(255 214 90 / 0.9),
+    0 0 4px #fff;
+}
+.fw-sparkles {
+  position: absolute;
+  left: 0;
+  top: -40px;
+}
+.fw-sparkles i {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  background: radial-gradient(circle, #fff 0, #ffe27a 35%, transparent 70%);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  opacity: 0;
+  animation: fw-sparkle 0.9s ease-out infinite;
+}
+.fw-sparkles i:nth-child(1) {
+  left: -34px;
+  top: -14px;
+  animation-delay: 0.35s;
+}
+.fw-sparkles i:nth-child(2) {
+  left: 30px;
+  top: -26px;
+  animation-delay: 0.5s;
+}
+.fw-sparkles i:nth-child(3) {
+  left: 38px;
+  top: 14px;
+  animation-delay: 0.65s;
+}
+.fw-sparkles i:nth-child(4) {
+  left: -28px;
+  top: 22px;
+  animation-delay: 0.8s;
+}
+@keyframes fw-sparkle {
+  0% {
+    opacity: 0;
+    transform: scale(0.3) rotate(0deg);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1.2) rotate(45deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.6) rotate(90deg);
+  }
+}
 /* 出会いの位置を中心に丸く閉じる（終わりの 0.25 秒） */
 .fw-close {
   position: absolute;
@@ -419,5 +476,10 @@
   .fw-bang {
     animation: none;
     opacity: 1;
+  }
+  /* 動きを減らす設定では、きらめきは動かさず光らせるだけ */
+  .fw-sparkles i {
+    animation: none;
+    opacity: 0.9;
   }
 }

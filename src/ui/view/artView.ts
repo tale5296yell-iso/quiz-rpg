@@ -3,7 +3,7 @@
 
 import { artSetFiles, backdropFile } from '../../data/art.ts'
 import type { Area, ArtCatalog, ArtSet, Monster, MonsterArt } from '../../data/schema.ts'
-import { areaMonsterIds } from '../../game/stages.ts'
+import { areaMonsterIds, areaRareIds } from '../../game/stages.ts'
 
 export type ArtUrls = Readonly<Record<string, string>>
 
@@ -93,6 +93,8 @@ export function areaArtUrls(
   const monsterIds = [
     ...(area.tutorialMonsterId !== undefined ? [area.tutorialMonsterId] : []),
     ...areaMonsterIds(area),
+    // レアの絵も先読みする（金の出会いで絵が遅れないように。M16 の D3）
+    ...areaRareIds(area),
   ]
   const monsterUrls = monsterIds.flatMap((id) => {
     const monster = monsterById.get(id)

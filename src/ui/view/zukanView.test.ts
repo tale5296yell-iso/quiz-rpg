@@ -39,3 +39,23 @@ describe('zukanAreas', () => {
     expect(known?.description).toBe(known?.monster.description)
   })
 })
+
+describe('まだ行けないエリア（M16 の実装レビュー）', () => {
+  const forest = ctx.content.areas[0]
+  if (forest === undefined) throw new Error('エリアがありません')
+  const { tutorialMonsterId: _t, ...rest } = forest
+  const areas = [forest, { ...rest, id: 'cave', order: 2, name: 'どうくつ' }]
+
+  it('前のエリアをクリアするまで、次のエリアのページは出さない', () => {
+    const before = zukanAreas(areas, ctx.index.monsterById, veteran())
+    expect(before.map((a) => a.area.id)).toEqual(['forest'])
+    const cleared: Save = {
+      ...veteran(),
+      progress: { ...veteran().progress, clearedAreaIds: ['forest'] },
+    }
+    expect(zukanAreas(areas, ctx.index.monsterById, cleared).map((a) => a.area.id)).toEqual([
+      'forest',
+      'cave',
+    ])
+  })
+})

@@ -6,6 +6,7 @@ import type { Content } from '../data/schema.ts'
 import type { Balance } from './balance.ts'
 import type { GameContext } from './context.ts'
 import { learnedSpells, nextLevelExp, playerLevel } from './progression.ts'
+import { areaRareIds } from './stages.ts'
 import type { Difficulty, DisplayMode, SpellId } from './types.ts'
 
 export type NewSaveParams = {
@@ -127,16 +128,24 @@ export type BestiarySummary = {
   readonly total: number
   /** 弱点が判明したモンスターの数 */
   readonly weaknessKnown: number
+  /** レアモンスター（M16 の D3）。上の数には入れず、別に数える（出会った数・エリアのレアの数） */
+  readonly rare: { readonly met: number; readonly total: number }
 }
 
 /** 結果画面の1行表示「ずかん 4/10　じゃくてん はっけん 2」（design.md 4.9） */
 export function bestiarySummary(save: Save, content: Content): BestiarySummary {
-  const ids = content.monsters.map((m) => m.id)
+  // レアは運しだいで出会うので、全体の数に入れない（埋まらない図鑑にしない。M16 の計画レビューの必須）
+  const rareIds = new Set(content.areas.flatMap(areaRareIds))
+  const ids = content.monsters.map((m) => m.id).filter((id) => !rareIds.has(id))
   const entries = ids.flatMap((id) => save.bestiary[id] ?? [])
   return {
     met: entries.length,
     total: ids.length,
     weaknessKnown: entries.filter((e) => e.status === 'weaknessKnown').length,
+    rare: {
+      met: [...rareIds].filter((id) => save.bestiary[id] !== undefined).length,
+      total: rareIds.size,
+    },
   }
 }
 

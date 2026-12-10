@@ -1099,3 +1099,47 @@
     display: none;
   }
 }
+
+/* 図鑑のレアモンスター（M16 の D3）：金の枠と札。出会う前も札は出す */
+.zk-tile-rare {
+  border: 2px solid #ffd76a;
+  background: linear-gradient(180deg, #5a4718, #241a06);
+  box-shadow:
+    0 0 0 1px #7a5a10 inset,
+    0 0 10px rgb(255 214 90 / 0.45);
+}
+.zk-tile-rare.zk-tile-unseen {
+  border-style: solid;
+  background: linear-gradient(180deg, #3a2e10, #120d03);
+}
+.zk-rare-tag {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 16px;
+  white-space: nowrap;
+  color: #3a2600;
+  background: linear-gradient(#fff0a8, #e8b030);
+  border: 1px solid #fff6d0;
+}
+.zk-rare-count {
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffe27a;
+}
+.zk-rare-detail-tag {
+  color: #3a2600;
+  background: linear-gradient(#fff0a8, #e8b030);
+  border-color: #fff6d0;
+}
+.st-rare {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: #ffe27a;
+}

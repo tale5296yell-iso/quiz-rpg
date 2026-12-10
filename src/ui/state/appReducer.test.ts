@@ -159,6 +159,8 @@ describe('appReducer：通しの流れ', () => {
     expect(saveOf(s).run).toBeNull()
     expect(screen(s)).toBe('afterClear')
     expect(saveOf(s).progress.clearedAreaIds).toEqual(['forest'])
+    // 地図のクリアの窓は、勝ったエリアを指す（clearedAreaIds の最後ではない。M16 の実装レビューの必須）
+    expect(s.stageAreaId).toBe('forest')
 
     // もういちど もりへ
     s = game(s, [{ type: 'startStage', areaId: 'forest', stageIndex: 0, seed: 8 }])

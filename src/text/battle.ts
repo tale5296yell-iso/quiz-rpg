@@ -5,6 +5,8 @@ import { t } from './entry.ts'
 
 export const BATTLE = {
   appear: t('bubble', '<monster>が {現|あらわ}れた！'),
+  /** レアモンスターの出会い（M16 の D3） */
+  rareAppear: t('bubble', 'めずらしい モンスター <monster>が {現|あらわ}れた！'),
   bossAppear: t('bubble', 'ボスの <monster>が {現|あらわ}れた！'),
   /** ジャンル選択の窓（「選ぼう」だけでは淡白、との指摘で、選ぶと攻撃になることまで言う） */
   chooseGenre: t('bubble', 'ジャンルを {選|えら}んで {攻撃|こうげき}だ！'),
@@ -67,6 +69,8 @@ export const BATTLE = {
   dangerCharge: t('bubble', '{危|あぶ}ない！ まもりのたてで ふせごう'),
   /** ボスがためているときの案内（たてを覚えていない／覚えている。M15 の D2） */
   chargeIntro: t('bubble', 'つよい こうげきが くる！ HPを {回復|かいふく}して そなえよう'),
+  /** いやしが まだ むだになるとき（HP が多い）は、身構えさせるだけ（M16） */
+  chargeBrace: t('bubble', 'つよい こうげきが くる！ HPが {減|へ}ったら {回復|かいふく}しよう'),
   chargeShield: t('bubble', 'つよい こうげきが くる！ まもりのたてで ふせげるよ'),
   /** 窓の上の札（ためている・たてが立っている） */
   chargeLabel: t('label', 'つよい こうげきが くる！'),

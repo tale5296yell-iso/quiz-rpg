@@ -8,6 +8,7 @@ import type { Save } from '../../data/saveSchema.ts'
 import { at } from '../../game/array.ts'
 import type { GameContext } from '../../game/context.ts'
 import { isWeaknessKnown, playerStatus } from '../../game/save.ts'
+import { isRareMonster } from '../../game/stages.ts'
 import type { AttackKind, PreparedKind } from '../../game/types.ts'
 import { BATTLE } from '../../text/battle.ts'
 import { say } from '../../text/entry.ts'
@@ -83,6 +84,8 @@ export type Cue = {
   readonly praise: number | null
   /** 文字送りで出す（見出しと手応えの中心の cue は一度に出す。M9 の D3） */
   readonly typed: boolean
+  /** 相手がエリアのレアモンスター（金の「！」・きらめき・あらわれた の文と音。M16 の D3） */
+  readonly rare: boolean
 }
 
 type Values = {
@@ -159,6 +162,9 @@ export function buildTimeline(prev: Save | null, next: Save, ctx: GameContext): 
   }
   const monster = monsterId === undefined ? undefined : ctx.index.monsterById.get(monsterId)
   const monsterName = monster?.name ?? ''
+  const runArea = run === null ? undefined : ctx.index.areaById.get(run.areaId)
+  const rareOf = (id: string) => runArea !== undefined && isRareMonster(runArea, id)
+  let rare = monsterId !== undefined && rareOf(monsterId)
   const cues: Cue[] = []
   const push = (
     kind: CueKind,
@@ -176,6 +182,7 @@ export function buildTimeline(prev: Save | null, next: Save, ctx: GameContext): 
       attackKind: extra.attackKind ?? null,
       praise: extra.praise ?? null,
       typed: !UNTYPED.has(kind),
+      rare,
     })
   // ザコに勝ったら演出は流さず、戦闘画面のメッセージ欄に結果をまとめて出す（倒した・経験値・レベルアップ・
   // ボスまでの残り。M3 の D31・10.10。1つずつ流れるより、一度に見て［次へ］で進む方が分かりやすい）
@@ -197,6 +204,7 @@ export function buildTimeline(prev: Save | null, next: Save, ctx: GameContext): 
         values.prepared = null
         values.shield = false
         values.charging = false
+        rare = rareOf(event.monsterId)
         const name = started?.name ?? ''
         // 道中（M10 の D2）：battleStart は、いつもフィールドを歩いてきた後（自動の［すすむ］か、再開の［すすむ］）
         const walkedIndex = run?.defeatedCount ?? 0
@@ -210,7 +218,7 @@ export function buildTimeline(prev: Save | null, next: Save, ctx: GameContext): 
           push('encounter', say(FIELD.encounter), 'flash')
         }
         if (event.isBoss) push('bossAppear', say(BATTLE.bossAppear, { monster: name }), 'flash')
-        else push('appear', say(BATTLE.appear, { monster: name }))
+        else push('appear', say(rare ? BATTLE.rareAppear : BATTLE.appear, { monster: name }))
         // エリアのテーマの一言（「○○に 弱い モンスターが 多いらしい…」）は出さない（ユーザーの指摘で外した、2026-12-09）
         break
       }

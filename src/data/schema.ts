@@ -309,7 +309,12 @@ export const AreaSchema = z.strictObject({
   bossId: slug,
   /** チュートリアル戦で使うザコ（最初のエリアだけ） */
   tutorialMonsterId: slug.optional(),
-  /** 再挑戦時にまれに出る隠しモンスター（v1.0） */
+  /**
+   * レアモンスター（M16 の D3）。ステージの頭でザコを選ぶとき、BALANCE.rare.chancePerStage の割合で1体と入れ替わる。
+   * ステージの monsterIds には入れない。図鑑のエリア・全体の数には数えず、「レア n/M」と別に数える
+   */
+  rareMonsterId: slug.optional(),
+  /** 再挑戦時にまれに出る隠しモンスター（v1.0。レアとは別の枠） */
   hiddenMonsterIds: z.array(slug).refine(unique, 'hiddenMonsterIds が重複しています').optional(),
   /** 背景（art.json の backdrops のキー）。道の絵はステージの field（M13 の D1） */
   art: z

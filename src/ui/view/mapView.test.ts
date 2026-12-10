@@ -7,12 +7,15 @@ import { backdropFile } from '../../data/art.ts'
 import type { Save } from '../../data/saveSchema.ts'
 import type { Area, ArtCatalog } from '../../data/schema.ts'
 import {
+  areaOpenTip,
   areaSheet,
   holdReveal,
   mapLayout,
   mapPointPos,
   mapSpots,
   menuBackdropUrl,
+  openedByClear,
+  pendingAreaOpen,
   revealAfterClear,
   tileLoadOrder,
   traveledRoads,
@@ -210,5 +213,55 @@ describe('menuBackdropUrl', () => {
     }
     expect(menuBackdropUrl(noMap, 'map', urls)).toBe('title.webp')
     expect(menuBackdropUrl({ monsters: {}, backdrops: {} }, 'map', urls)).toBeNull()
+  })
+})
+
+describe('pendingAreaOpen・openedByClear（行けるように なった！。M16 の D4）', () => {
+  // 洞窟が遊べるコンテンツ（森を写した2つ目のエリア。地図の入り口の判断だけに使う）
+  const { tutorialMonsterId: _t, ...forestRest } = forest
+  const cave: Area = { ...forestRest, id: 'cave', order: 2, name: 'どうくつ' }
+  const areas = [forest, cave]
+  const openSpots = (save: Save) => mapSpots(areas, MAP, save, { ruins: 'いせき' })
+  const firstClear = (save: Save): Save => ({
+    ...cleared(save),
+    records: { ...save.records, forest: { stages: {}, boss: null, clears: 1 } },
+  })
+
+  it('前から森をクリアしていて、洞窟をまだ遊んでいなければ、洞窟を1回だけ知らせる', () => {
+    const save = cleared(veteran())
+    expect(pendingAreaOpen(openSpots(save), save)?.id).toBe('cave')
+    const seen: Save = {
+      ...save,
+      tutorial: { ...save.tutorial, seenTips: [...save.tutorial.seenTips, areaOpenTip('cave')] },
+    }
+    expect(pendingAreaOpen(openSpots(seen), seen)).toBeNull()
+  })
+
+  it('洞窟を遊んだ人には、チュートリアルのリセットで印が消えても出ない（records を見る）', () => {
+    const save: Save = {
+      ...cleared(veteran()),
+      records: { cave: { stages: {}, boss: null, clears: 0 } },
+      tutorial: { firstBattleDone: false, seenTips: [] },
+    }
+    expect(pendingAreaOpen(openSpots(save), save)).toBeNull()
+  })
+
+  it('森をクリアしていなければ出ない', () => {
+    expect(pendingAreaOpen(openSpots(veteran()), veteran())).toBeNull()
+  })
+
+  it('はじめてのクリアで晴れる遊べる入り口（洞窟）には印を付ける。遊べない入り口（遺跡）には付けない（計画レビューの必須）', () => {
+    const save = firstClear(veteran())
+    expect(openedByClear(openSpots(save), 'forest', save)).toBe('cave')
+    // 洞窟をはじめてクリアすると遺跡の雲は晴れるが、遺跡はまだない（準備中）ので印を付けない
+    const caveFirst: Save = {
+      ...save,
+      progress: { ...save.progress, clearedAreaIds: ['forest', 'cave'] },
+      records: { ...save.records, cave: { stages: {}, boss: null, clears: 1 } },
+    }
+    expect(revealAfterClear(openSpots(caveFirst), 'cave', caveFirst)).toBe('ruins')
+    expect(openedByClear(openSpots(caveFirst), 'cave', caveFirst)).toBeNull()
+    // 再挑戦のクリアでは晴れないので付けない
+    expect(openedByClear(openSpots(save), null, save)).toBeNull()
   })
 })

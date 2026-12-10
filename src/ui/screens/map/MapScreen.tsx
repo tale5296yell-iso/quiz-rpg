@@ -27,6 +27,8 @@ import {
   mapLayout,
   mapPointPos,
   mapSpots,
+  openedByClear,
+  pendingAreaOpen,
   revealAfterClear,
   type SpotView,
   spotCritters,
@@ -78,14 +80,14 @@ export function MapScreen(props: MapScreenProps) {
     const url = ART_URLS[backdropFile(name)]
     return url === undefined ? [] : [url]
   })
-  const lastCleared = save.progress.clearedAreaIds.at(-1)
+  // いまクリアしたエリア（ボスに勝ったエリア）。clearedAreaIds の最後は「最後にはじめてクリアしたエリア」なので、
+  // やり直しのクリアでは別のエリアを指す（M16 の実装レビューの必須）
+  const lastCleared = justCleared ? state.stageAreaId : null
   const allSpots = mapSpots(ctx.content.areas, ctx.content.art, save, UPCOMING_NAMES)
   // はじめてクリアした直後：クリアの窓を閉じるまで、晴れる予定の入り口は雲の下のまま（M14 の D13）
   const spots = holdReveal(
     allSpots,
-    justCleared && afterClear === null
-      ? revealAfterClear(allSpots, lastCleared ?? null, save)
-      : null,
+    justCleared && afterClear === null ? revealAfterClear(allSpots, lastCleared, save) : null,
   )
   const hereSpot = spots.find((s) => s.marks.here) ?? null
   // たどった道・跳ねるモンスター（M14 の D7・D15）
@@ -109,22 +111,34 @@ export function MapScreen(props: MapScreenProps) {
   const status = playerStatus(save, ctx.balance)
   const hp = save.run?.hp ?? status.maxHp
   const mp = save.run?.mp ?? status.maxMp
-  // 今のプレイヤーへの「おぼえた！」の知らせ（進行中の run がなく、ほかの窓が出ていないとき。M15 の D4）
-  const spellNotice =
-    save.run === null && !justCleared && state.notice !== 'runDropped'
-      ? pendingSpellNotice(save, ctx.balance)
-      : null
+  // 地図の知らせ（進行中の run がなく、クリアの窓・読み込みの修復の知らせが出ていないとき）。
+  // 「行けるように なった！」（M16 の D4）を先に、その後に「おぼえた！」（M15 の D4）
+  const quiet = save.run === null && !justCleared && state.notice !== 'runDropped'
+  const areaOpen = quiet ? pendingAreaOpen(spots, save) : null
+  const spellNotice = quiet && areaOpen === null ? pendingSpellNotice(save, ctx.balance) : null
   const open = spots.find((s) => s.id === selected) ?? null
   const openSheet = open === null ? null : areaSheet(open)
-  const clearedArea = lastCleared === undefined ? undefined : ctx.index.areaById.get(lastCleared)
+  const clearedArea = lastCleared === null ? undefined : ctx.index.areaById.get(lastCleared)
   // クリアした窓を閉じたら、旗の立ったエリアの次の入り口へ寄せる（新しく行ける所を見せる。M14 の D5）
   const nextAfterClear = spots[spots.findIndex((s) => s.id === afterClear) + 1] ?? null
   // はじめてクリアした後：次の入り口の雲が晴れる（M14 の D13）
   const revealId = revealAfterClear(spots, afterClear, save)
+  // 寄せる先：クリアの窓を閉じた後は次の入り口、「行けるように なった！」のときはその入り口
   const glideTo =
-    afterClear === null || nextAfterClear?.pos == null
-      ? null
-      : { y: nextAfterClear.pos[1], key: afterClear }
+    afterClear !== null && nextAfterClear?.pos != null
+      ? { y: nextAfterClear.pos[1], key: afterClear }
+      : areaOpen?.pos != null
+        ? { y: areaOpen.pos[1], key: `open:${areaOpen.id}` }
+        : null
+  // はじめてのクリアで、次の入り口が遊べるか（クリアの窓の文を変える。M16）
+  const openedNow = justCleared ? openedByClear(allSpots, lastCleared, save) : null
+  // クリアの窓の文：はじめてのクリアで次が遊べる → 行けるように なった、次がまだない → 準備中、
+  // やり直しのクリアで次がもう遊べる → 文なし（M16 の実装レビューの必須）
+  const nextPlayable =
+    clearedArea !== undefined &&
+    (allSpots[allSpots.findIndex((s) => s.id === clearedArea.id) + 1]?.playable ?? false)
+  const clearedBody =
+    openedNow !== null ? MAP.clearedBodyOpen : nextPlayable ? null : MAP.clearedBody
 
   const spotButton = (spot: SpotView, i: number) => {
     const theme = themeOf(spot.id)
@@ -318,16 +332,43 @@ export function MapScreen(props: MapScreenProps) {
             <h2 className="sheetm-title ruby-lines">
               <Ruby text={say(MAP.clearedTitle, { area: clearedArea.name })} mode={mode} />
             </h2>
-            <p className="sheetm-hint ruby-lines">
-              <Ruby text={say(MAP.clearedBody)} mode={mode} />
-            </p>
+            {clearedBody !== null && (
+              <p className="sheetm-hint ruby-lines">
+                <Ruby text={say(clearedBody)} mode={mode} />
+              </p>
+            )}
             <CmdButton
               variant="primary"
               wide
               onClick={guard(() => {
                 setAfterClear(clearedArea.id)
+                // 雲が晴れる遊べる入り口には、同じ操作の中で「行けるように なった！」の印を付ける
+                // （後から付けると、雲の演出に知らせが重なる。M16 の計画レビューの必須）
+                if (openedNow !== null)
+                  dispatch({ type: 'areaOpenSeen', areaId: openedNow, now: Date.now() })
                 dispatch({ type: 'navigate', route: 'map', now: Date.now() })
               })}
+            >
+              <Ruby text={say(COMMON.close)} mode={mode} />
+            </CmdButton>
+          </Window>
+        </div>
+      ) : areaOpen !== null ? (
+        // 前からクリアしていたプレイヤーへ：新しいエリアに行けるようになった（M16 の D4）
+        <div className="sheetm-wrap">
+          <Window className="sheetm" crest role="dialog">
+            <h2 className="sheetm-title ruby-lines">
+              <Ruby text={say(MAP.areaOpenTitle, { area: areaOpen.name })} mode={mode} />
+            </h2>
+            <p className="sheetm-hint ruby-lines">
+              <Ruby text={say(MAP.areaOpenBody)} mode={mode} />
+            </p>
+            <CmdButton
+              variant="primary"
+              wide
+              onClick={guard(() =>
+                dispatch({ type: 'areaOpenSeen', areaId: areaOpen.id, now: Date.now() }),
+              )}
             >
               <Ruby text={say(COMMON.close)} mode={mode} />
             </CmdButton>

@@ -62,7 +62,7 @@ function Tile({
   return (
     <button
       type="button"
-      className={`zk-tile ${unseen ? 'zk-tile-unseen' : ''} ${entry.isBoss ? 'zk-tile-boss' : ''}`}
+      className={`zk-tile ${unseen ? 'zk-tile-unseen' : ''} ${entry.isBoss ? 'zk-tile-boss' : ''} ${entry.isRare ? 'zk-tile-rare' : ''}`}
       onClick={onOpen}
     >
       <span className="zk-art">
@@ -80,6 +80,12 @@ function Tile({
       <span className="zk-name ruby-lines">
         <Ruby text={unseen ? say(ZUKAN.unseen) : entry.monster.name} mode={mode} />
       </span>
+      {/* レアの札（出会う前から出す。色だけにしない。M16 の D3） */}
+      {entry.isRare ? (
+        <span className="zk-rare-tag">
+          <Ruby text={say(ZUKAN.rareTag)} mode={mode} />
+        </span>
+      ) : null}
       {unseen ? null : (
         // 弱点の印：分かっていればジャンルのアイコン、まだなら「？」（色だけにしない）
         <span className={`zk-wk ${entry.weakness === null ? '' : 'zk-wk-known'}`}>
@@ -94,8 +100,10 @@ export function ZukanScreen({ save, ctx, dispatch, guard }: PlayProps) {
   const mode = save.profile.display
   const areas = zukanAreas(ctx.content.areas, ctx.index.monsterById, save)
   const [open, setOpen] = useState<string | null>(null)
-  const [note, setNote] = useState(false)
-  const entry = areas.flatMap((a) => a.entries).find((e) => e.monster.id === open) ?? null
+  // 出会う前のモンスターを押したときの一言（ふつう・レア）。出したエリアの下に出す
+  const [note, setNote] = useState<{ readonly area: string; readonly rare: boolean } | null>(null)
+  const entry =
+    areas.flatMap((a) => [...a.entries, ...a.rare]).find((e) => e.monster.id === open) ?? null
   const back = guard(() => dispatch({ type: 'navigate', route: 'map', now: Date.now() }))
   return (
     <MenuScreen
@@ -118,12 +126,20 @@ export function ZukanScreen({ save, ctx, dispatch, guard }: PlayProps) {
               {area.met}
               <small>/{area.total}</small>
             </b>
+            {area.rare.length > 0 ? (
+              <span className="zk-rare-count">
+                <Ruby
+                  text={say(ZUKAN.rareCount, { met: area.rareMet, total: area.rare.length })}
+                  mode={mode}
+                />
+              </span>
+            ) : null}
             <span className="zk-known">
               <Ruby text={say(ZUKAN.weaknessCount, { known: area.weaknessKnown })} mode={mode} />
             </span>
           </p>
           <div className="zk-grid">
-            {area.entries.map((e) => (
+            {[...area.entries, ...area.rare].map((e) => (
               <Tile
                 key={e.monster.id}
                 entry={e}
@@ -131,19 +147,19 @@ export function ZukanScreen({ save, ctx, dispatch, guard }: PlayProps) {
                 mode={mode}
                 onOpen={guard(() => {
                   if (e.state === 'unseen') {
-                    setNote(true)
+                    setNote({ area: area.area.id, rare: e.isRare })
                     setOpen(null)
                   } else {
-                    setNote(false)
+                    setNote(null)
                     setOpen(e.monster.id)
                   }
                 })}
               />
             ))}
           </div>
-          {note ? (
+          {note !== null && note.area === area.area.id ? (
             <p className="zk-note ruby-lines" role="status">
-              <Ruby text={say(ZUKAN.unseenTap)} mode={mode} />
+              <Ruby text={say(note.rare ? ZUKAN.rareUnseenTap : ZUKAN.unseenTap)} mode={mode} />
             </p>
           ) : null}
         </Window>
@@ -171,6 +187,11 @@ export function ZukanScreen({ save, ctx, dispatch, guard }: PlayProps) {
               {entry.isBoss ? (
                 <span className="zk-boss-tag">
                   <Ruby text={say(OUTCOME.boss)} mode={mode} />
+                </span>
+              ) : null}
+              {entry.isRare ? (
+                <span className="zk-boss-tag zk-rare-detail-tag">
+                  <Ruby text={say(ZUKAN.rareTag)} mode={mode} />
                 </span>
               ) : null}
             </h2>

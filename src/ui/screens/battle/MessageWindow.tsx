@@ -13,7 +13,7 @@ import { TypeText } from '../../components/TypeText.tsx'
 import { Window } from '../../components/Window.tsx'
 import type { Cue, CueKind } from '../../effects/timeline.ts'
 import type { BattleView } from '../../view/battleView.ts'
-import type { OutcomeView } from '../../view/outcomeView.ts'
+import { defeatedHeadline, type OutcomeView } from '../../view/outcomeView.ts'
 
 /** 手応えの中心の cue（大きく、色を付けて、ポンと出す。5.7） */
 const STRONG: ReadonlySet<CueKind> = new Set<CueKind>([
@@ -288,7 +288,7 @@ function WinSummary({
     <>
       <div className="msg-result">
         <span className="msg-verdict msg-verdict-win">
-          <Ruby text={say(OUTCOME.defeated, { monster: outcome.monster.name })} mode={mode} />
+          <Ruby text={defeatedHeadline(outcome)} mode={mode} />
         </span>
         {outcome.exp > 0 ? (
           <div className="msg-ans">

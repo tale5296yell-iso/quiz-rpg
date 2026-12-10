@@ -90,6 +90,11 @@ export const MAP = {
   /** クリアした直後に地図の上に1回出す（D6） */
   clearedTitle: t('bubble', '<area> クリア！'),
   clearedBody: t('note', '{次|つぎ}の エリアは {準備中|じゅんびちゅう}だよ。{待|ま}っててね'),
+  /** 次のエリアが遊べるとき（M16） */
+  clearedBodyOpen: t('note', '{次|つぎ}の エリアに {行|い}けるように なったよ'),
+  /** 前からクリアしていたプレイヤーへの知らせ（M16 の D4） */
+  areaOpenTitle: t('bubble', '<area>に {行|い}けるように なった！'),
+  areaOpenBody: t('note', '{入|い}り{口|ぐち}を {押|お}すと ステージを {選|えら}べるよ'),
   /** 今のプレイヤーへの知らせ（M15 の D4）：新しい呪文と、上がったレベルの上限 */
   spellNoticeTitle: t('bubble', '{新|あたら}しい {呪文|じゅもん}を {覚|おぼ}えた！'),
   levelNoticeTitle: t('bubble', 'レベルの {上限|じょうげん}が {上|あ}がった！'),
@@ -164,7 +169,6 @@ export const STAGE = {
 
 /** まだ作っていないエリアの名前（地図の入り口。art.json の spots の仮の ID。design.md 4.11 の案） */
 export const MAP_UPCOMING = {
-  cave: t('label', '{海辺|うみべ}の {洞窟|どうくつ}'),
   ruins: t('label', '{砂漠|さばく}の {遺跡|いせき}'),
   fruit: t('label', '{果物|くだもの}の {島|しま}'),
   snow: t('label', '{雪山|ゆきやま}の {村|むら}'),
@@ -200,10 +204,17 @@ export const ZUKAN = {
   unseenTap: t('bubble', 'まだ {出会|であ}って いないよ'),
   defeatedCount: t('label', '{倒|たお}した {数|かず} <n>'),
   descLocked: t('note', '{弱点|じゃくてん}が {分|わ}かると {説明|せつめい}が {読|よ}めるよ'),
+  /** レアモンスター（M16 の D3）：金の枠の札、エリアの見出しの数、出会う前に押したとき */
+  rareTag: t('label', 'めずらしい'),
+  rareCount: t('label', 'レア <met>/<total>'),
+  rareUnseenTap: t('bubble', 'めったに {出会|であ}えない モンスター。どこかで {会|あ}えるかも'),
 } as const
 
 export const OUTCOME = {
   defeated: t('bubble', '<monster>を {倒|たお}した！'),
+  /** レアモンスターを倒したとき（M16 の D3）：メッセージ欄の見出しと、勝利の画面の札 */
+  rareDefeated: t('bubble', 'めずらしい モンスターを {倒|たお}した！'),
+  rareBadge: t('label', 'めずらしい！'),
   exp: t('label', '{経験値|けいけんち} +<exp>'),
   levelUp: t('label', 'レベルアップ！ Lv<level>'),
   /** クリアの画面（Lv の数は左の印に出す） */

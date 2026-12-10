@@ -13,7 +13,7 @@ import {
   playerStatus,
   spellsLearnedOnWin,
 } from '../../game/save.ts'
-import { isLastStage, stageAt, zakoLeftInStage } from '../../game/stages.ts'
+import { isLastStage, isRareMonster, stageAt, zakoLeftInStage } from '../../game/stages.ts'
 import type { GenreId, SpellId } from '../../game/types.ts'
 import { BATTLE } from '../../text/battle.ts'
 import { say } from '../../text/entry.ts'
@@ -22,6 +22,8 @@ import { OUTCOME } from '../../text/screens.ts'
 export type OutcomeView = {
   readonly result: 'won' | 'lost'
   readonly monster: Monster
+  /** 倒したのがエリアのレアモンスター（M16 の D3。「めずらしい モンスターを たおした！」と札） */
+  readonly rare: boolean
   readonly area: Area
   readonly isBoss: boolean
   readonly exp: number
@@ -67,6 +69,13 @@ function eventsOf<T extends GameEvent['type']>(
   return events.filter((e): e is Extract<GameEvent, { type: T }> => e.type === type)
 }
 
+/** 倒したときの見出し（レアなら「めずらしい モンスターを たおした！」。M16 の D3） */
+export function defeatedHeadline(view: Pick<OutcomeView, 'monster' | 'rare'>): string {
+  return view.rare
+    ? say(OUTCOME.rareDefeated)
+    : say(OUTCOME.defeated, { monster: view.monster.name })
+}
+
 /** 勝利・敗北の画面の見え方（決着の場面でなければ null） */
 export function outcomeView(save: Save, ctx: GameContext): OutcomeView | null {
   const run = save.run
@@ -86,6 +95,7 @@ export function outcomeView(save: Save, ctx: GameContext): OutcomeView | null {
   return {
     result: battle.phase,
     monster,
+    rare: battle.phase === 'won' && isRareMonster(area, monster.id),
     area,
     isBoss: battle.isBoss,
     exp: eventsOf(events, 'expGained').reduce((sum, e) => sum + e.amount, 0),

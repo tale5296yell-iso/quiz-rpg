@@ -221,6 +221,41 @@ export function revealAfterClear(
   return i < 0 ? null : (spots[i + 1]?.id ?? null)
 }
 
+/** 「行けるように なった！」の印（seenTips。保存の形は変えない。M16 の D4） */
+export function areaOpenTip(areaId: string): string {
+  return `open:${areaId}`
+}
+
+/**
+ * 前から1つ前のエリアをクリアしていたプレイヤーに、新しく遊べるようになったエリアを1回だけ知らせる（M16 の D4）。
+ * 「1つ前の入り口がクリア済み・その入り口が遊べる・まだ遊んでいない（records がない）・印がない」ときの入り口。
+ * records を見るので、チュートリアルのリセットで seenTips が空になっても、遊んだ人には出ない
+ */
+export function pendingAreaOpen(spots: readonly SpotView[], save: Save): SpotView | null {
+  const cleared = save.progress.clearedAreaIds
+  for (const [i, spot] of spots.entries()) {
+    const prev = spots[i - 1]
+    if (prev === undefined || !cleared.includes(prev.id) || !spot.playable) continue
+    if (save.records[spot.id] !== undefined) continue
+    if (save.tutorial.seenTips.includes(areaOpenTip(spot.id))) continue
+    return spot
+  }
+  return null
+}
+
+/**
+ * はじめてクリアして雲が晴れる入り口のうち、遊べるもの（クリアの窓を閉じるときに「行けるように なった！」の印を
+ * 付ける。まだ遊べない入り口（準備中）には付けない：付けると、遊べるようになったときに知らせが出ない。M16 の D4）
+ */
+export function openedByClear(
+  spots: readonly SpotView[],
+  clearedId: string | null,
+  save: Save,
+): string | null {
+  const id = revealAfterClear(spots, clearedId, save)
+  return id !== null && spots.find((s) => s.id === id)?.playable === true ? id : null
+}
+
 /**
  * 晴れる前の入り口を、まだ行けない見た目のまま描く（M14 の実装レビューの必須）。
  * はじめてクリアした直後は、クリアの窓を閉じるまで次の入り口の雲を割らない。その間に、色の紋章や名前が見えないように

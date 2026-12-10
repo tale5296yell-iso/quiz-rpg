@@ -171,6 +171,20 @@ describe('areaArtUrls（M8 の D7）', () => {
     ])
   })
 
+  it('レアモンスターの絵も先読みする（M16 の D3）', () => {
+    // ザコ・ボスは絵文字だけにして、レアの絵（kumagon）だけが URL になるようにする
+    const byId = new Map<string, Monster>([
+      ['a', monster('a')],
+      ['b', monster('b')],
+      ['boss', monster('boss')],
+      ['rare', monster('rare', 'kumagon')],
+    ])
+    expect(areaArtUrls({ ...area, rareMonsterId: 'rare' }, byId, catalog, urls)).toContain(
+      '/assets/kumagon-1.webp',
+    )
+    expect(areaArtUrls(area, byId, catalog, urls)).not.toContain('/assets/kumagon-1.webp')
+  })
+
   it('背景の URL', () => {
     expect(backdropUrl('forest-battle', urls)).toBe('/assets/forest-battle-1.webp')
     expect(backdropUrl(undefined, urls)).toBeNull()

@@ -8,6 +8,7 @@ import { BALANCE } from '../src/game/balance.ts'
 import { newSave } from '../src/game/save.ts'
 import type { SimResult } from '../src/game/simulate.ts'
 import { readRawContent } from './lib/fs-content.ts'
+import { withSimAreas } from './lib/sim-areas.ts'
 import { scenarios, TARGETS } from './lib/sim-config.ts'
 import { firstAreaWeaknessGenres, syntheticQuestions } from './lib/sim-content.ts'
 import { aggregate, judge, percentile90, runSim, type ScenarioStats } from './lib/sim-report.ts'
@@ -50,10 +51,20 @@ describe('runSim', () => {
       only: '中学年・のんびり・呪文あり',
       areas: ['forest', 'cave', 'ruins'],
     })
-    expect(out).toContain('【エリア2（仮）】')
+    expect(out).toContain('【エリア2（海辺の洞窟）】')
     expect(out).toContain('【エリア3（仮）】')
     expect(out).toContain('ボスに着く Lv')
   }, 60_000)
+})
+
+describe('仮のエリア（M16 の D6）', () => {
+  it('本物の洞窟（order 2）があれば、仮のエリア2 は足さず、まだない遺跡（order 3）だけを足す', () => {
+    const areas = withSimAreas(productionContent()).areas
+    expect(areas.filter((a) => a.order === 2).map((a) => [a.id, a.bossId])).toEqual([
+      ['cave', 'oodakon-cave'],
+    ])
+    expect(areas.filter((a) => a.order === 3)).toHaveLength(1)
+  })
 })
 
 describe('シナリオ', () => {

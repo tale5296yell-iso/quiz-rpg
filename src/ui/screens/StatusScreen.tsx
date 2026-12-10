@@ -5,7 +5,7 @@
 import type { CSSProperties } from 'react'
 import { say } from '../../text/entry.ts'
 import { SPELL_TEXT } from '../../text/names.ts'
-import { COMMON, OUTCOME, STATUS } from '../../text/screens.ts'
+import { COMMON, OUTCOME, STATUS, ZUKAN } from '../../text/screens.ts'
 import { Bar } from '../components/Bar.tsx'
 import { CmdButton } from '../components/CmdButton.tsx'
 import { Emblem, Icon } from '../components/Icon.tsx'
@@ -78,6 +78,14 @@ export function StatusScreen({ save, ctx, dispatch, guard }: PlayProps) {
               <small>/{v.zukanTotal}</small>
             </b>
             <Ruby text={say(STATUS.zukan)} mode={mode} />
+            {v.zukanRare.total > 0 ? (
+              <span className="st-rare">
+                <Ruby
+                  text={say(ZUKAN.rareCount, { met: v.zukanRare.met, total: v.zukanRare.total })}
+                  mode={mode}
+                />
+              </span>
+            ) : null}
           </div>
           <div>
             <b>{v.weaknessKnown}</b>

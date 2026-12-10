@@ -14,6 +14,19 @@ export function areaMonsterIds(area: Area): string[] {
   return [...new Set([...areaZakoIds(area), area.bossId])]
 }
 
+/**
+ * エリアのレアモンスター（0か1要素。M16 の D3）。絵の先読み・/?art・コンテンツの検査では入れ、
+ * 図鑑の数・入り口のそばのザコ・弱点の割合には入れない（呼び出し元ごとに決める）
+ */
+export function areaRareIds(area: Area): string[] {
+  return area.rareMonsterId === undefined ? [] : [area.rareMonsterId]
+}
+
+/** そのモンスターがエリアのレアか（保存の形を変えないため、その都度求める。M16 の D3） */
+export function isRareMonster(area: Area, monsterId: string): boolean {
+  return area.rareMonsterId !== undefined && area.rareMonsterId === monsterId
+}
+
 /** 最後のステージ（ボスのステージ）の番号 */
 export function lastStageIndex(area: Area): number {
   return area.stages.length - 1

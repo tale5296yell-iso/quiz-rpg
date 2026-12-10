@@ -85,7 +85,7 @@ export type AppState = {
   readonly exported: boolean
   readonly currentId: string | null
   readonly route: Route
-  /** ステージ一覧で開いているエリア（route が stages のとき。M13 の D4） */
+  /** ステージ一覧で開いているエリア（route が stages のとき。M13 の D4）。route が afterClear のときは、ボスに勝ったエリア（M16） */
   readonly stageAreaId: string | null
   readonly settingsOpen: boolean
   readonly spellMenuOpen: boolean
@@ -155,6 +155,11 @@ export type AppAction =
   | { readonly type: 'resetTutorial'; readonly playerId: string }
   /** 地図の「おぼえた！」の知らせを閉じた（M15 の D4） */
   | { readonly type: 'spellNoticeSeen'; readonly now: number }
+  /**
+   * 「行けるように なった！」の印を付ける（M16 の D4）。地図の知らせを閉じたときと、はじめてのクリアの窓を閉じたとき
+   * （雲が晴れる遊べる入り口。地図への navigate と同じ操作の中で）
+   */
+  | { readonly type: 'areaOpenSeen'; readonly areaId: string; readonly now: number }
   | { readonly type: 'setDevice'; readonly device: DeviceSettings }
   | { readonly type: 'clearLog'; readonly playerId: string | 'all' }
   | { readonly type: 'playbackDone'; readonly key: string; readonly now: number }

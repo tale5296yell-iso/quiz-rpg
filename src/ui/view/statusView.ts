@@ -27,6 +27,8 @@ export type StatusView = {
   }[]
   readonly zukanMet: number
   readonly zukanTotal: number
+  /** レアモンスター（全体の数には入れず、別に数える。レアのないコンテンツでは total 0。M16 の D3） */
+  readonly zukanRare: { readonly met: number; readonly total: number }
   readonly weaknessKnown: number
   /** エリアの記録の中の さいだい コンボ */
   readonly bestCombo: number
@@ -54,6 +56,7 @@ export function statusView(save: Save, ctx: GameContext): StatusView {
     spells,
     zukanMet: zukan.met,
     zukanTotal: zukan.total,
+    zukanRare: zukan.rare,
     weaknessKnown: zukan.weaknessKnown,
     bestCombo,
   }

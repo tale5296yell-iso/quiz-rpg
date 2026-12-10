@@ -36,6 +36,7 @@ function cue(kind: CueKind, text = '', typed = false): Cue {
     attackKind: null,
     praise: null,
     typed,
+    rare: false,
   }
 }
 

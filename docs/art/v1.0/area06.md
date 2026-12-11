@@ -5,6 +5,21 @@
 - 緑の背景（#00FF00）で作る絵：`zako-festival-1`、`rare-festival`（青を使う子がいるため。緑は使わない。取り込みでは緑を抜く。README の「緑の背景」）
 - 枚数：ザコ 3枚×2（目閉じは一括）、ぬし 4枚、レア 2枚、背景 7枚
 
+## 完成（2026-12-11）
+
+19枚すべてそろった。PC の `content/art/raw/` とプロジェクトファイル `art/raw/` に置いてある（**未コミット・manifest 未登録**）。取り込み（manifest への登録・`clipX` の測定・コミット）は、エリア6を入れるマイルストーンで行う（[../../area-howto.md](../../area-howto.md) の 1章）。
+
+| 種類 | 保存名 | メモ |
+|---|---|---|
+| ザコ | `zako-festival-1`・`-blink` | 緑の背景 |
+| ザコ | `zako-festival-2`・`-blink` | スクイオのポイの膜が少し青みがかっていて、切り抜きで半分透ける（k≥50 が約4,700px）。薄い紙なので、そのまま使う |
+| ザコ | `zako-festival-3`・`-blink` | |
+| ぬし | `mikeondo`・`-blink`・`-noarms`・`-defeated` | 1回目は扇子の柄が旭日旗に似ていたので、同じチャットの続きで「柄を花火と青海波（せいがいは）の模様に変える」編集をした版。扇子の柄は、放射状の線を避けるよう指示に書くとよい |
+| レア | `rare-festival`・`-blink` | 緑の背景（キンギョン） |
+| 背景 | `bg-battle-festival`・`bg-battle-festival-lair` | |
+| 背景 | `field-festival-1`〜`4` | 2枚目は屋台の通りをやめて盆踊りのやぐらの広場にし、「殺風景」と言われて にぎやかさを足す編集をした版（下の 4-4）。3・4枚目も最初から小物を多めに書いた文（下の 4-5・4-6） |
+| 窓 | `sheet-festival` | |
+
 ## 1. ザコ（3体ずつ1枚。目を閉じた絵も一括で出る）
 
 どれも **新しいチャット**で、見本に `content/art/raw/kinokon.jpg`（キノコン） を添付する。2枚出たら、1枚目を `zako-festival-<番号>`、2枚目（目を閉じた絵）を `zako-festival-<番号>-blink` で保存する。
@@ -141,7 +156,13 @@ The same first-person view as the attached image: the same camera, the same widt
 ```
 Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
 Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
-The same first-person view as the attached image: the same camera, the same width and shape of the path, and the vanishing point at the same position (about 50% from the top, center). Vertical 9:16 image. The festival street: the path runs between food stalls with striped roofs, shallow goldfish-scooping tubs, hanging masks and pinwheels on the stalls, glowing paper lanterns. Keep the bottom third simple (only the path and the ground) because game buttons will cover it. No signpost, no characters, no creatures, no text.
+The same first-person view as the attached image: the same camera, the same width and shape of the path, and the vanishing point at the same position (about 50% from the top, center). Vertical 9:16 image. A bon-dance festival plaza at dusk: the path leads to a tall wooden bon-dance tower with red-and-white striped cloth in the center of an open grassy plaza, many strings of glowing red and warm-white paper lanterns stretched from the tower to wooden poles. On the left side of the path, a shallow wooden goldfish-scooping pool with small orange goldfish and paper scoops; on the right side, a round wooden tub of colorful water balloons. Open and airy (do not wall in the sides of the path). Pink and orange dusk sky. Keep the bottom third simple (only the path and the ground) because game buttons will cover it. No signpost, no characters, no creatures, no text.
+```
+
+1枚目が「殺風景」だったので、**同じチャットの続きで1枚目を添付**して、にぎやかさを足した（これを採用）。
+
+```
+Edit the attached image. Keep the same camera, the same path shape and position, the vanishing point, the goldfish pool on the left, the water-balloon pool on the right, the bon-dance tower and the lantern strings exactly as they are. Make the plaza feel lively and festive by adding: a far-distance low row of small festival food stalls with warm lights and striped roofs, and a few town rooftops behind them (do not line the sides of the path); a red bench with a big red parasol, a stand of colorful spinning pinwheels, a few wooden barrels and a stack of festival drums; scattered colorful paper confetti and small flowers on the grass; two or three small early fireworks in the pink dusk sky. Keep the bottom third simple (only the path and the ground). No characters, no creatures, no text.
 ```
 
 ### 4-5. フィールド3（`field-festival-3`）
@@ -151,8 +172,10 @@ The same first-person view as the attached image: the same camera, the same widt
 ```
 Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
 Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
-The same first-person view as the attached image: the same camera, the same width and shape of the path, and the vanishing point at the same position (about 50% from the top, center). Vertical 9:16 image. By the river at dusk: the path follows a calm river where many small glowing paper lanterns float on the water, a little wooden bridge, willow trees, an orange and pink sky. Keep the bottom third simple (only the path and the ground) because game buttons will cover it. No signpost, no characters, no creatures, no text.
+The same first-person view as the attached image: the same camera, the same width and shape of the path, and the vanishing point at the same position (about 50% from the top, center). Vertical 9:16 image. A festive riverside at dusk: the path runs forward along the right bank of a wide, calm river on the left, open and airy (do not wall in the sides of the path). Many small glowing paper lanterns in red, orange and warm white float on the river and reflect on the water. A little arched red wooden bridge crosses the river in the middle distance, with a string of paper lanterns along its railing. Two or three soft willow trees on the banks, a few river stones, a small wooden boat dock with a wooden bucket of extra floating lanterns, tall grass and small flowers. In the far distance: a low row of tiny festival stalls with warm lights and a few town rooftops. Orange and pink dusk sky with two or three small early fireworks. Keep the bottom third simple (only the path and the ground) because game buttons will cover it. No signpost, no characters, no creatures, no text.
 ```
+
+できた絵は、奥で道が右へ曲がって少し右寄りに消えたが、手前の道は見本と同じ形なので採用した。
 
 ### 4-6. フィールド4（`field-festival-4`）
 
@@ -161,7 +184,7 @@ The same first-person view as the attached image: the same camera, the same widt
 ```
 Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
 Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
-The same first-person view as the attached image: the same camera, the same width and shape of the path, and the vanishing point at the same position (about 50% from the top, center). Vertical 9:16 image. At night: the path leads to long stone steps up to the shrine, lined with glowing paper lanterns, a red shrine gate at the top, big colorful fireworks in the night sky. Keep the bottom third simple (only the path and the ground) because game buttons will cover it. No signpost, no characters, no creatures, no text.
+The same first-person view as the attached image: the same camera, the same width and shape of the path, and the vanishing point at the same position (about 50% from the top, center). Vertical 9:16 image. A festival night, bright and warm, not dark or scary: the path leads straight ahead to wide, gentle stone steps going up a small hill to a shrine, open and airy (do not wall in the sides of the path). Glowing red and warm-white paper lanterns on wooden poles line both sides of the steps, a big red shrine gate stands at the top of the steps, and a small shrine roof with a warm light peeks out behind it. Around the bottom of the steps: a pair of friendly round stone lantern posts, a few small festival stalls with warm lights set back far to the sides, a wooden barrel, small flowers and tall grass. The deep navy-purple night sky is full of big, colorful fireworks (red, gold, pink, green) that light up the scene warmly, with a few soft clouds. Keep the bottom third simple (only the path and the ground) because game buttons will cover it. No signpost, no characters, no creatures, no text.
 ```
 
 ### 4-7. エリアの窓（`sheet-festival`）

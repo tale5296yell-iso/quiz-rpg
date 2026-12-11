@@ -14,7 +14,7 @@ export function useBgm(state: AppState, screen: Screen, cue: Cue | null): void {
     setBgmEnabled(on)
   }, [on])
 
-  const choice = bgmOf(screen, currentSave(state), cue)
+  const choice = bgmOf(screen, currentSave(state), cue, state.stageAreaId)
   const id = choice?.id ?? null
   const delayMs = choice?.delayMs ?? 0
   useEffect(() => {

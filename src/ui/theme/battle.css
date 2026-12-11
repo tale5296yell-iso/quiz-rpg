@@ -217,8 +217,30 @@
   width: min(94cqw, calc(var(--mon-h) * 1.35));
   transform: translateX(-50%);
 }
+/* ぬしは大きく：舞台の高さいっぱいより大きくし、足もとは仲間の帯の後ろに隠す（収まりきらない大きさに見せる。
+   ぬしは等身が高く、全身を収めると顔が小さく こぢんまり見えた。いその指摘 2026-12-11）。
+   絵の上端を名札・HP ゲージのすぐ下にそろえ、上げられるだけ上げる（下を隠しすぎない。同日の指摘）。
+   背の高い画面では、下が仲間の帯から浮かないよう、少なくとも帯の後ろに入る所まで下げる。
+   後ろに うっすら暗い気配（動かさない） */
 .mon-stage-boss {
-  --mon-h: min(340px, calc(100cqh - 56px - var(--mon-bottom)));
+  /* ぬしごとの寄り方（BattleScene の BOSS_FRAMING。--boss-zoom は高さの倍率） */
+  --mon-h: calc(min(420px, calc(100cqh - 40px)) * var(--boss-zoom, 0.855));
+  /* HP ゲージの下端（56px）から 10px あける。設定ボタン（58px まで）・進み具合の札とも重ならない */
+  --boss-top: 66px;
+  top: max(var(--boss-top), calc(100cqh - 16px - var(--mon-h)));
+  bottom: auto;
+  width: min(108cqw, calc(var(--mon-h) * 1.2));
+}
+.mon-stage-boss::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 8%;
+  width: 120%;
+  height: 80%;
+  transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgb(60 8 30 / 0.45), transparent);
+  pointer-events: none;
 }
 .mon-stage > .monster-art {
   width: 100%;
@@ -708,42 +730,6 @@
   border-color: var(--q-gold);
   box-shadow: 0 0 10px rgb(240 199 90 / 0.8);
 }
-/* 輪：正解の数の粒（〇）。粒は顔のまわりに並べ、満ちるときは順に光る（U3） */
-.face-ring {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-.face-ring i {
-  position: absolute;
-  left: calc(50% - 4px);
-  top: calc(50% - 4px);
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #1a2a32;
-  border: 1.5px solid #c4d4da;
-  transform-origin: 50% 50%;
-}
-/* 光った粒：金の層を opacity で重ねる（動かすのは opacity だけ） */
-.face-ring i::after {
-  content: "";
-  position: absolute;
-  inset: -1.5px;
-  border-radius: 50%;
-  background: var(--q-gold);
-  border: 1.5px solid #fff0b8;
-  box-shadow: 0 0 6px rgb(240 199 90 / 0.9);
-  opacity: 0;
-  transition: opacity 0.25s ease-out;
-  transition-delay: var(--d, 0ms);
-}
-.face-ring i.on::after {
-  opacity: 1;
-}
-.face-ring i {
-  translate: 0 0;
-}
 /* 得意のジャンル（案 d）：顔の左上の丸い台 */
 .face-fav {
   position: absolute;
@@ -834,7 +820,6 @@
   inset: 0;
   background: rgb(8 16 22 / 0.62);
 }
-.face-out .face-ring,
 .face-out .face-fav {
   opacity: 0.4;
 }
@@ -891,9 +876,6 @@
   .face-jump,
   .face-jump-big {
     animation: none;
-  }
-  .face-ring i {
-    transition: none;
   }
 }
 
@@ -1321,8 +1303,7 @@
   opacity: 0.4;
 }
 @media (prefers-reduced-motion: reduce) {
-  .face-meter-seg,
-  .face-ring i::after {
+  .face-meter-seg {
     transition: none;
   }
   .face-meter-full .face-meter-flash {

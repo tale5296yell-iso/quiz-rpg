@@ -260,7 +260,7 @@ test('森のクリア（本番のビルド） 375×667', async ({ page }) => {
       // 最初のザコの勝利のまとめ＝知恵比べの勝ち：「キノコンが なかまに なった！」と、なかまの帯に顔が1つ（M19 の D9）
       if (!joinedSeen && (await page.locator('.msg-verdict-win').isVisible())) {
         joinedSeen = true
-        await expect(page.locator('.msg-verdict-win')).toContainText('なかまに')
+        await expect(page.locator('.msg-verdict-win')).toContainText('仲間に')
         await expect(page.locator(PARTY_FACE)).toHaveCount(1)
         await shotOnce('04-joined')
       }

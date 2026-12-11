@@ -2,7 +2,7 @@
 // 進み具合、設定、舞台の上の案内、敵のまわりの演出。仲間の顔は舞台に重ねず、すぐ下の なかまの帯に出す。
 // 判断は battleView・sceneView（純粋関数）。ここは表示に徹する。
 
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import { toPlainText } from '../../../data/furigana.ts'
 import { ART_URLS } from '../../../data/load.ts'
 import type { ArtCatalog } from '../../../data/schema.ts'
@@ -37,6 +37,21 @@ type Props = {
   readonly tip: { readonly text: string; readonly danger: boolean } | null
   /** 右上の角に置くもの（ミッションの王冠の札と「たっせい！」の知らせ。M13 の 7.2） */
   readonly corner?: ReactNode
+}
+
+/**
+ * ぬしごとの寄り方（絵ごとに体の形が違うため。いその指摘 2026-12-11：シシオウは等身が高く、同じ寄り方では顔が小さかった）。
+ * zoom は絵の高さの倍率。書いていない ぬしは 0.855（いその指摘 2026-12-11：少し大きすぎた。0.95 → その0.9倍）。
+ * 上端は名札・HP ゲージのすぐ下にそろえる（battle.css の .mon-stage-boss）
+ */
+const BOSS_FRAMING: Readonly<Record<string, { readonly zoom: number }>> = {
+  shishiou: { zoom: 1.12 },
+}
+
+function bossFraming(baseId: string): CSSProperties | undefined {
+  const f = BOSS_FRAMING[baseId]
+  if (f === undefined) return undefined
+  return { '--boss-zoom': String(f.zoom) } as CSSProperties
 }
 
 export function BattleScene({
@@ -182,6 +197,7 @@ export function BattleScene({
 
       <div
         className={`mon-stage ${isBoss ? 'mon-stage-boss' : ''} ${look.join === 'joining' ? 'mon-join' : ''} ${look.join === 'gone' ? 'mon-gone' : ''}`}
+        style={isBoss ? bossFraming(view.monster.baseId) : undefined}
       >
         {/* レアモンスター（M16 の D3）：まわりに金のきらめきを小さく続ける（倒れたら消す） */}
         {view.rare && !beatenNow ? (

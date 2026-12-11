@@ -118,11 +118,11 @@ test('ステージの札で つれていく 仲間を選ぶ 375×667', async ({ 
   await expect(picks.nth(0)).toHaveAttribute('aria-pressed', 'false')
   await expect(fourth).toHaveAttribute('aria-pressed', 'true')
 
-  // 全員外すと［スタート！］の代わりに「なかまを えらんでね」
+  // 全員外すと［スタート！］の代わりに「仲間を 選んでね」
   for (const i of [1, 2, 3]) await picks.nth(i).click()
   await expect(on).toHaveCount(0)
   await expect(sheet.locator('.cbtn-primary')).toHaveCount(0)
-  await expect(sheet.locator('.msheet-note')).toContainText('えらんでね')
+  await expect(sheet.locator('.msheet-note')).toContainText('選んでね')
 
   // 2匹を選んで始めると、なかまの帯に その2匹の顔が出る
   await picks.nth(1).click()

@@ -55,7 +55,8 @@ export function PartyRow({ members, catalog, cue, cueIndex, mode, onFace, sweepC
   return (
     <div className={`party party-${members.length}`}>
       {members.map((m) => {
-        // 再生中は cue の HP と貯まり（攻撃の cue の後に輪が満ちる）。粒は弧の行き先に置く（弧が届いた粒が光る）
+        // 再生中は cue の HP と貯まり（攻撃の cue の後に輪が満ちる）。
+        // 顔のまわりの粒は外した（光の輪と、顔を押したときの「あと ○回」で足りる。いその指摘 2026-12-11）
         const live = cue?.members.find((x) => x.id === m.id)
         const hp = live?.hp ?? m.hp
         const wait = Math.min(live?.cooldown ?? m.need - m.filled, m.need)
@@ -121,23 +122,6 @@ export function PartyRow({ members, catalog, cue, cueIndex, mode, onFace, sweepC
                   ))}
                   <circle className="face-meter-flash" cx="30" cy="30" r="27" />
                 </svg>
-              ) : null}
-              {m.need > 0 ? (
-                <span className="face-ring" aria-hidden="true">
-                  {Array.from({ length: m.need }, (_, i) => (
-                    <i
-                      // biome-ignore lint/suspicious/noArrayIndexKey: 粒の位置そのものが識別子
-                      key={i}
-                      className={i < filled ? 'on' : ''}
-                      style={
-                        {
-                          transform: `rotate(${Math.round((360 / m.need) * (i + 1))}deg) translateY(-27px)`,
-                          '--d': `${(i - (filled - 2)) * 220}ms`,
-                        } as CSSProperties
-                      }
-                    />
-                  ))}
-                </span>
               ) : null}
               {/* ねらわれた子の上にダメージの数（敵が前に出た後。M19 の D11） */}
               {hit && cue?.amount !== null && cue?.amount !== undefined ? (

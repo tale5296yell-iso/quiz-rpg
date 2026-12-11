@@ -5,6 +5,7 @@
 //   pnpm art                 すべて加工する
 //   pnpm art kinokon         名前を指定して加工する（絵の組・背景の名前）
 //   pnpm art --check         書き出さず、切り出す範囲（crop の案）とずれだけを報告する
+//   pnpm art --layer=noarms oodakon   書き出す層を1種類に絞る（ほかの層の元の絵を差し替え中のときなど）
 
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
@@ -41,6 +42,7 @@ import {
 } from './lib/art-limits.ts'
 import {
   checkManifest,
+  LAYER_KINDS,
   type LayerKind,
   layerOutputName,
   type ManifestMonster,
@@ -91,6 +93,34 @@ function writeIfChanged(path: string, bytes: Uint8Array): boolean {
 }
 
 const rectText = (r: Rect) => `[${r.x}, ${r.y}, ${r.w}, ${r.h}]`
+
+/**
+ * 腕のない絵の、腕を切り出す範囲（arms の poly）の外を、土台の絵で埋める（M19、いその指摘 2026-12-11）。
+ * 腕は poly の形で切り出して重ねるので、腕のない絵で消した所が poly の外にあると、そこが背景（穴）に見えた
+ * （オオダコンの右腕の付け根・杖の柄）。poly の外は動かないので、土台の絵と同じでよい
+ */
+function fillOutsideArms(
+  base: RgbaImage,
+  noarms: RgbaImage,
+  set: ArtSet | undefined,
+  crop: Rect,
+): RgbaImage {
+  if (set?.arms === undefined || base.width !== noarms.width || base.height !== noarms.height) {
+    return noarms
+  }
+  const region = anyRegion(set.arms.map((arm) => polygonRegion(arm.poly, 0, crop.w / crop.h)))
+  const data = new Uint8Array(noarms.data)
+  for (let y = 0; y < noarms.height; y++) {
+    for (let x = 0; x < noarms.width; x++) {
+      const u = (x + 0.5 - crop.x) / crop.w
+      const v = (y + 0.5 - crop.y) / crop.h
+      if (region(u, v)) continue
+      const i = (y * noarms.width + x) * 4
+      data.set(base.data.subarray(i, i + 4), i)
+    }
+  }
+  return { width: noarms.width, height: noarms.height, data }
+}
 
 /** ずれの確認で除く範囲（目のまわり・腕のまわり） */
 function excludedRegion(kind: LayerKind, set: ArtSet | undefined, aspect: number): Region | null {
@@ -174,6 +204,8 @@ async function processMonster(
   set: ArtSet | undefined,
   check: boolean,
   slot: SheetSlot | null,
+  /** 書き出す層（null ならすべて） */
+  onlyLayer: LayerKind | null = null,
 ): Promise<MonsterResult> {
   const lines: string[] = []
   const errors: string[] = []
@@ -262,8 +294,14 @@ async function processMonster(
 
   const out = fitSize(crop.w, crop.h, entry.maxSize ?? MONSTER_MAX_SIZE)
   for (const [i, layer] of layers.entries()) {
-    const image = keyed[i]
-    if (image === undefined) continue
+    if (onlyLayer !== null && layer.kind !== onlyLayer) continue
+    const keyedImage = keyed[i]
+    const baseImage = keyed[0]
+    if (keyedImage === undefined) continue
+    const image =
+      layer.kind === 'noarms' && baseImage !== undefined
+        ? fillOutsideArms(baseImage, keyedImage, set, crop)
+        : keyedImage
     const bytes = await sharp(Buffer.from(image.data), {
       raw: { width: image.width, height: image.height, channels: 4 },
     })
@@ -290,6 +328,11 @@ async function main(): Promise<void> {
   const args = process.argv.slice(2)
   const check = args.includes('--check')
   const names = args.filter((arg) => !arg.startsWith('--'))
+  const layerArg = args.find((arg) => arg.startsWith('--layer='))?.slice('--layer='.length) ?? null
+  const onlyLayer = LAYER_KINDS.find((kind) => kind === layerArg) ?? null
+  if (layerArg !== null && onlyLayer === null) {
+    throw new Error(`--layer は ${LAYER_KINDS.join('・')} のどれかにします: ${layerArg}`)
+  }
   const pick = (name: string) => names.length === 0 || names.includes(name)
 
   const manifestRead = readJsonFile(MANIFEST, 'content/art/manifest.json')
@@ -311,7 +354,14 @@ async function main(): Promise<void> {
     // 同じ絵を土台にする組が2つ以上あれば、1枚に何体も描いた絵（並び順が左から右）
     const sheet = manifest.monsters.filter((m) => m.base === entry.base)
     const slot = sheet.length < 2 ? null : { index: sheet.indexOf(entry), count: sheet.length }
-    const result = await processMonster(sharp, entry, catalog.monsters[entry.set], check, slot)
+    const result = await processMonster(
+      sharp,
+      entry,
+      catalog.monsters[entry.set],
+      check,
+      slot,
+      onlyLayer,
+    )
     console.log(`■ ${entry.set}`)
     for (const line of result.lines) console.log(`  ${line}`)
     errors.push(...result.errors.map((e) => `${entry.set}: ${e}`))

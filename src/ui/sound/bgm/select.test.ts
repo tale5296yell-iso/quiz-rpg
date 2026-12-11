@@ -51,6 +51,11 @@ describe('bgmOf', () => {
     }
   })
 
+  it('ステージ一覧は、そのエリアの曲（エリアが分からなければ map）', () => {
+    expect(bgmOf('stages', zako, null, 'forest')).toEqual({ id: 'forest', delayMs: 0 })
+    expect(bgmOf('stages', zako, null, null)).toEqual({ id: 'map', delayMs: 0 })
+  })
+
   it('地図・ステータス・図鑑は map', () => {
     for (const screen of ['map', 'afterClear', 'status', 'zukan'] as const) {
       expect(bgmOf(screen, zako, null)).toEqual({ id: 'map', delayMs: 0 })

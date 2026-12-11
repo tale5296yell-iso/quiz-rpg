@@ -604,6 +604,25 @@
 }
 .msg-result-row + .msg-xp {
   margin-top: 2px;
+  /* 問題の解説は少し小さく、行を詰める（長い解説でも窓に収まるように。いその指摘 2026-12-11） */
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+.msg-result-row + .msg-xp svg {
+  margin-top: 3px;
+}
+/* 正誤の札・答えの札・答えも一段小さく（いその指摘 2026-12-11：結果の文字が ぜんぶ大きい） */
+.msg-result-row .msg-verdict {
+  padding: 0 10px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.msg-result-row .msg-ans small {
+  font-size: 11px;
+}
+.msg-result-row .msg-ans b {
+  font-size: 17px;
+  line-height: 1.4;
 }
 .msg-verdict {
   display: inline-flex;

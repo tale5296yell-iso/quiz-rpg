@@ -1,11 +1,11 @@
 // 洞窟と遺跡のボス（M18 の D1）：開発サーバー・本番のコンテンツで、開発用パネルから前のエリアをクリア済みにし、
-// 仲間（キノコン）を1匹足して、ボスに着くころの Lv まで経験値を足し、ステージ1から［ボスの まえへ］でボスの直前に飛び、
+// 仲間を3匹（顔ぶれの上限。キノコン・モコモコ・…）足して、ボスに着くころの Lv まで経験値を足し、ステージ1から［ボスの まえへ］でボスの直前に飛び、
 // ボスを倒してエリアをクリアする。M19 から主人公は戦わず、仲間0匹では知恵比べのないステージを始められない（D9）。
 // クリアの後の地図で、次のエリアへの流れ（洞窟）と、遊べるエリアをすべてクリアした後の「準備中」（遺跡）を確かめる。
 // 森のボスは clear.spec.ts（本番のビルド、知恵比べから）。乱数は ?seed=1 で固める。
-// 答えは正解だけ。仲間の スキル・いその スキルは使わない（ボスの ためる攻撃は キノコンが受ける。キノコンは HP の型が
-// ふつう（24 ＋ 6/Lv）なので Lv10 で最大HP 78、Lv12 で 90。ためる攻撃は 洞窟 3 × 3 ＝ 9、遺跡 4 × 3 ＝ 12。
-// 難しさは「のんびり」なので、敵の強さの倍率は 1。balance.ts の party.hpTypes・enemyScale）
+// 答えは正解だけ。仲間の スキル・いその スキルは使わない。M19 で ぬしを強くしたので、仲間1匹では ぬしに負けて
+// ［もう一度］を繰り返し、上限の手数で終わらなかった（2026-12-11 の e2e）。ぬしに着くころの顔ぶれ（3匹）で戦う。
+// 難しさは「のんびり」なので、敵の強さの倍率は 1（balance.ts の enemyScale）
 
 import { expect, type Page, test } from '@playwright/test'
 import {
@@ -19,6 +19,8 @@ import {
 } from './helpers.ts'
 
 /** 1手ずつ進める回数の上限（ボス1体。ふつうは 60 手ほど） */
+/** 足す仲間の数（顔ぶれの上限） */
+const PARTY = 3
 const MAX_STEPS = 400
 /** 勝利・敗北の画面は入力を捨てる時間が長い（playback.ts の LONG_INPUT_GUARD_MS） */
 const LONG_GUARD_MS = 1300
@@ -39,7 +41,7 @@ const CAVE: BossCase = { area: 'cave', name: '洞窟', clearBefore: 1, expClicks
 const RUINS: BossCase = { area: 'ruins', name: '遺跡', clearBefore: 2, expClicks: 47 }
 
 /**
- * 新しいプレイヤー → 前のエリアをクリア済みに・仲間（キノコン）・経験値 → エリアのステージ1 → ボスの直前 →
+ * 新しいプレイヤー → 前のエリアをクリア済みに・仲間3匹・経験値 → エリアのステージ1 → ボスの直前 →
  * ボスを倒してクリアの画面 → 地図
  */
 async function clearArea(page: Page, c: BossCase): Promise<void> {
@@ -48,8 +50,8 @@ async function clearArea(page: Page, c: BossCase): Promise<void> {
   await page.goto('/?seed=1&debug')
   await createPlayer(page)
   await debugPress(page, 'つぎの エリアを クリアずみに', c.clearBefore)
-  // 経験値は仲間にだけ付くので、仲間が先
-  await addCompanions(page)
+  // 経験値は仲間にだけ付くので、仲間が先（3匹とも顔ぶれに入る。経験値は仲間みんなに付く）
+  await addCompanions(page, PARTY)
   await debugPress(page, /けいけんち \+/, c.expClicks)
   await closeSheets(page)
 

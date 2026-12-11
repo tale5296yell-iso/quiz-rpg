@@ -98,7 +98,7 @@ for (const viewport of VIEWPORTS) {
 
     // ザコの勝利のまとめ（知恵比べの勝ち：「キノコンが なかまに なった！」。なかまの帯に顔が1つ）
     await expect(page.locator('.msg-verdict-win')).toBeVisible()
-    await expect(page.locator('.msg-verdict-win')).toContainText('なかまに')
+    await expect(page.locator('.msg-verdict-win')).toContainText('仲間に')
     await expect(page.locator(PARTY_FACE)).toHaveCount(1)
     await expectLayout(page, 'ザコの勝利のまとめ')
     await settle(page)

@@ -22,7 +22,13 @@ export const CLEAR_BGM_DELAY_MS = 1300
 
 const play = (id: TrackId, delayMs = 0): BgmChoice => ({ id, delayMs })
 
-export function bgmOf(screen: Screen, save: Save | null, cue: Cue | null): BgmChoice {
+export function bgmOf(
+  screen: Screen,
+  save: Save | null,
+  cue: Cue | null,
+  /** ステージ一覧のエリア（AppState の stageAreaId） */
+  stageAreaId: string | null = null,
+): BgmChoice {
   switch (screen) {
     case 'title':
     case 'select':
@@ -33,9 +39,12 @@ export function bgmOf(screen: Screen, save: Save | null, cue: Cue | null): BgmCh
     case 'status':
     case 'zukan':
       return play('map')
-    // ステージ一覧は地図の曲のまま（地図の続き）。ステージクリアは戦闘の曲のまま（M13 の D4。新しい曲は作らない）
-    case 'stages':
-      return play('map')
+    // ステージ一覧は、そのエリアの曲（エリアに入った気分を出す。いその指摘 2026-12-11。M13 の D4 では地図の曲だった）。
+    // ステージクリアは戦闘の曲のまま（M13 の D4。新しい曲は作らない）
+    case 'stages': {
+      const area = stageAreaId === null ? undefined : AREA_TRACKS[stageAreaId]
+      return play(area ?? 'map')
+    }
     case 'stageClear':
       return play('battle')
     case 'defeat':

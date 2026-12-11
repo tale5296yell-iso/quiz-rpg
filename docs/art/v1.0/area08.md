@@ -82,10 +82,10 @@ Edit the attached image. Keep everything exactly the same: the same character, p
 
 ### 2-3. やられた顔（`tenmon-defeated`）
 
-同じチャットの続きで、**2-1 の1枚目を添付**する。
+同じチャットの続きで、**2-1 の1枚目を添付**する。ぐるぐる目にせず、役と性格に合わせた負け顔にする。汗は白（水色・青にしない）。
 
 ```
-Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors, beard, horns, robe, pendant, glasses, scroll, telescope and the same flat green background. Change only the face: make it look defeated in a funny, kid-friendly way: dizzy swirly eyes, mouth open in a wobbly "oops" shape, one small light blue sweat drop. Do not move, redraw or add anything else.
+Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors, beard, horns, robe, pendant, glasses, scroll, telescope and the same flat green background. Change only the face: the calm, thoughtful face of a wise old master accepting defeat: eyes half closed, eyebrows slightly lowered, a small peaceful smile under the long beard, as if nodding "I see". It looks like it lost a fair match: not hurt, not crying, not scary, and not silly (no swirly eyes). Add one small sweat drop on the forehead, drawn in pure white (not light blue, not blue). Do not move, redraw or add anything else.
 ```
 
 ## 3. レア：ナガレリス（`rare-observatory`・`rare-observatory-blink`）

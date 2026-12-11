@@ -1329,83 +1329,238 @@
   grid-template-columns: 1fr;
 }
 .next-card {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  align-items: center;
+  gap: 14px;
+  min-height: calc(2 * var(--cmd-row) + 8px);
+  padding: 12px 16px 26px 14px;
+  overflow: hidden;
+  animation: q-row-in 0.3s ease-out both;
+}
+/* 場面の色：窓の地に、うっすら色の光を重ねる（倒した＝金、敵の番＝赤、次へ進む＝青） */
+.next-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+}
+.next-card-win::before {
+  background:
+    repeating-conic-gradient(
+      from 0deg at 52px 50%,
+      rgb(255 215 106 / 0.13) 0deg 9deg,
+      transparent 9deg 22deg
+    ),
+    radial-gradient(circle at 52px 50%, rgb(255 205 90 / 0.35), transparent 62%);
+}
+.next-card-enemy::before {
+  background: radial-gradient(circle at 52px 50%, rgb(255 70 70 / 0.32), transparent 60%);
+}
+.next-card-go::before {
+  background: radial-gradient(circle at 52px 50%, rgb(120 200 255 / 0.28), transparent 60%);
+}
+.next-card:has(.next-card-hit:active) {
+  transform: translateY(2px);
+}
+.next-card-hit {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.next-card-hit:focus-visible {
+  outline: 3px solid #ffd76a;
+  outline-offset: -4px;
+}
+/* 左の大きな絵（敵の顔・旗・王冠） */
+.next-card-lead {
   position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, #3d6676, #10222c 75%);
+  border: 2.5px solid #c99a3f;
+  box-shadow:
+    0 0 0 3px rgb(0 0 0 / 0.45),
+    0 4px 10px rgb(0 0 0 / 0.6);
+}
+.next-card-lead > :first-child {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 50%;
+}
+.next-card-lead > svg {
+  width: 40px;
+  height: 40px;
+  color: #ffd76a;
+}
+.next-card-enemy .next-card-lead {
+  background: radial-gradient(circle at 50% 35%, #7a3036, #2a0c0f 75%);
+  border-color: #ff8a8a;
+  box-shadow:
+    0 0 0 3px rgb(0 0 0 / 0.45),
+    0 0 16px rgb(255 80 80 / 0.55);
+}
+.next-card-win .next-card-lead {
+  border-color: #ffd76a;
+  box-shadow:
+    0 0 0 3px rgb(0 0 0 / 0.45),
+    0 0 18px rgb(255 210 100 / 0.7);
+}
+.next-card-go .next-card-lead {
+  background: radial-gradient(circle at 50% 35%, #2f6a86, #0c2230 75%);
+  border-color: #9fd4ff;
+}
+.next-card-badge {
+  position: absolute;
+  right: -6px;
+  bottom: -4px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff3c0, #d29a32);
+  border: 2px solid #7a5013;
+  box-shadow: 0 2px 4px rgb(0 0 0 / 0.6);
+}
+.next-card-badge svg {
+  width: 18px;
+  height: 18px;
+  color: #5a3a08;
+}
+/* 右：見出し・下の段・一言 */
+.next-card-main {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  justify-content: center;
-  gap: 4px;
-  min-height: calc(2 * var(--cmd-row) + 8px);
-  padding: 10px 18px 28px;
-  border-radius: 8px;
-  text-align: left;
-  color: var(--q-cream);
-  text-shadow: 0 2px 0 var(--q-ink);
-  background: linear-gradient(180deg, #2c5568, #13303f 55%, #0c2230);
-  border: 1.5px solid #c99a3f;
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.2),
-    inset 0 -3px 0 rgb(0 0 0 / 0.33),
-    0 3px 0 #04090c;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  animation: q-row-in 0.3s ease-out both;
-}
-.next-card:active {
-  transform: translateY(2px);
-}
-.next-card:focus-visible {
-  outline: 3px solid #ffd76a;
-  outline-offset: 2px;
-}
-.next-card-win {
-  background: linear-gradient(180deg, #6a4a12, #3a2608 60%, #241604);
-  border-color: #ffd76a;
-}
-.next-card-enemy {
-  background: linear-gradient(180deg, #6a1f24, #3a0f14 60%, #24080b);
-  border-color: #e0727a;
-}
-.next-card-head {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.next-card-head svg {
-  flex: none;
-  width: 24px;
-  height: 24px;
-  color: #ffd76a;
-}
-.next-card-enemy .next-card-head svg {
-  color: #ff8a8a;
+  gap: 6px;
+  min-width: 0;
 }
 .next-card-title {
-  font-size: 22px;
+  font-size: 21px;
   font-weight: 800;
   line-height: 1.3;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
 }
 .next-card-win .next-card-title {
   color: #ffe08a;
 }
+.next-card-enemy .next-card-title {
+  color: #ffd2d2;
+}
 .next-card-sub {
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
-  line-height: 1.4;
+  line-height: 1.35;
   color: #e4eef2;
 }
 .next-card-enemy .next-card-sub {
   color: #ffb4b8;
 }
+.next-card-win .next-card-sub {
+  color: #fff0c0;
+}
+.next-card-faces {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.next-card-arrow {
+  font-size: 18px;
+  color: #ff8a8a;
+}
+.next-card-shield svg {
+  width: 26px;
+  height: 26px;
+  color: #9fd4ff;
+}
+.next-card-face {
+  position: relative;
+  display: inline-block;
+}
+.next-card-face-pic {
+  display: block;
+  width: 36px;
+  height: 36px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, #3d6676, #10222c 75%);
+  border: 2px solid #c99a3f;
+}
+.next-card-face-pic .face-emoji {
+  font-size: 22px;
+}
+.next-card-face-mark {
+  position: absolute;
+  right: -5px;
+  top: -5px;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 800;
+  line-height: 1;
+  text-shadow: none;
+  color: #fff;
+  background: #6a7a80;
+  border: 1.5px solid #fff;
+}
+.next-card-face-hit .next-card-face-pic {
+  border-color: #ff6a6a;
+  box-shadow: 0 0 8px rgb(255 80 80 / 0.8);
+}
+.next-card-face-hit .next-card-face-mark {
+  background: #d8343c;
+}
+.next-card-face-cover .next-card-face-mark {
+  background: #2f7bbf;
+}
+.next-card-face-cheer .next-card-face-pic {
+  border-color: #ffd76a;
+}
+.next-card-face-cheer .next-card-face-mark {
+  color: #5a3a08;
+  background: radial-gradient(circle at 35% 30%, #fff3c0, #d29a32);
+  border-color: #7a5013;
+}
+/* 次へ進む：進み具合の丸を大きめに */
+.prog.prog-card {
+  position: static;
+  padding: 5px 10px;
+  gap: 7px;
+}
+.prog.prog-card i {
+  width: 13px;
+  height: 13px;
+}
+.prog.prog-card svg {
+  width: 20px;
+  height: 15px;
+}
 .next-card-more {
   position: absolute;
+  z-index: 1;
   right: 16px;
-  bottom: 8px;
+  bottom: 6px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.08em;
   color: #ffd76a;
@@ -1413,6 +1568,36 @@
 @media (prefers-reduced-motion: reduce) {
   .next-card {
     animation: none;
+  }
+}
+
+/* 短い画面：札の段が低くなるので、絵と顔を小さく、余白を詰める（375×550 で収める） */
+@media (max-height: 700px) {
+  .next-card {
+    grid-template-columns: 62px 1fr;
+    gap: 12px;
+    padding: 8px 14px 22px 12px;
+  }
+  .next-card-lead {
+    width: 62px;
+    height: 62px;
+  }
+  .next-card-lead > svg {
+    width: 32px;
+    height: 32px;
+  }
+  .next-card-main {
+    gap: 4px;
+  }
+  .next-card-title {
+    font-size: 19px;
+  }
+  .next-card-face-pic {
+    width: 30px;
+    height: 30px;
+  }
+  .next-card-more {
+    bottom: 4px;
   }
 }
 

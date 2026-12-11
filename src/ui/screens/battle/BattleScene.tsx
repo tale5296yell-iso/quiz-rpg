@@ -83,7 +83,6 @@ export function BattleScene({
   // 敵の得意（N13）：再生中は cue の値（判明の cue より先に変わらないように）
   const favorite =
     cue === null ? view.enemyFavorite : cue.favoriteKnown ? view.monster.favorite : null
-  const stages = view.progress.stages
   // 知恵比べは倒さないので、倒れたときの光の粒は出さない
   const beatenNow = cue === null && enemyHp === 0 && !view.battle.isTutorial
   return (
@@ -172,28 +171,7 @@ export function BattleScene({
       )}
 
       {/* 進み具合：倒したザコは金、今の位置は白、最後に王冠（ボス）か旗（ステージクリア）。案内が出ている間は案内に場所を譲る */}
-      {tip !== null ? null : (
-        <div
-          className="prog"
-          role="img"
-          aria-label={`${view.progress.defeated}/${stages} ${toPlainText(say(view.progress.lastStage ? OUTCOME.boss : STAGE.clearMark))}`}
-        >
-          {Array.from({ length: stages }, (_, i) => (
-            <i
-              // biome-ignore lint/suspicious/noArrayIndexKey: ステージの位置そのものが識別子
-              key={i}
-              className={
-                i < view.progress.defeated
-                  ? 'done'
-                  : i === view.progress.defeated && !isBoss
-                    ? 'now'
-                    : ''
-              }
-            />
-          ))}
-          {view.progress.lastStage ? <Icon name="crown" /> : <Icon name="flag" />}
-        </div>
-      )}
+      {tip !== null ? null : <ProgressPips view={view} />}
 
       <div
         className={`mon-stage ${isBoss ? 'mon-stage-boss' : ''} ${look.join === 'joining' ? 'mon-join' : ''} ${look.join === 'gone' ? 'mon-gone' : ''}`}
@@ -228,6 +206,39 @@ export function BattleScene({
           </div>
         </div>
       ) : null}
+    </div>
+  )
+}
+
+/** 進み具合の丸：倒したザコは金、今の位置は白、最後に王冠（ボス）か旗（ステージクリア）。次の札（NextCard）でも使う */
+export function ProgressPips({
+  view,
+  className = '',
+}: {
+  readonly view: BattleView
+  readonly className?: string
+}) {
+  const stages = view.progress.stages
+  return (
+    <div
+      className={`prog ${className}`}
+      role="img"
+      aria-label={`${view.progress.defeated}/${stages} ${toPlainText(say(view.progress.lastStage ? OUTCOME.boss : STAGE.clearMark))}`}
+    >
+      {Array.from({ length: stages }, (_, i) => (
+        <i
+          // biome-ignore lint/suspicious/noArrayIndexKey: ステージの位置そのものが識別子
+          key={i}
+          className={
+            i < view.progress.defeated
+              ? 'done'
+              : i === view.progress.defeated && !view.battle.isBoss
+                ? 'now'
+                : ''
+          }
+        />
+      ))}
+      {view.progress.lastStage ? <Icon name="crown" /> : <Icon name="flag" />}
     </div>
   )
 }

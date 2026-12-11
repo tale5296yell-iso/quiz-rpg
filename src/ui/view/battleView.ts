@@ -7,7 +7,7 @@
 import type { BattleState, GameEvent, GenreOption, RunState, Save } from '../../data/saveSchema.ts'
 import type { Monster, Question } from '../../data/schema.ts'
 import type { GameContext } from '../../game/context.ts'
-import { enemyStats, sweepComing } from '../../game/enemy.ts'
+import { enemyStats, isChargeTurn, sweepComing } from '../../game/enemy.ts'
 import { activeFavorites, companionInfo, isFainted, isPassiveSkill } from '../../game/party.ts'
 import {
   dangerMemberIds,
@@ -186,6 +186,8 @@ export type BattleView = {
   readonly charging: boolean
   /** 次の敵の番は ぬしの全体攻撃（予告の札。M19、いその決定 2026-12-11） */
   readonly sweepComing: boolean
+  /** 次の敵の番は ぬしが ちからを ためる番（攻撃しない。次の札で、狙われる仲間を出さない） */
+  readonly chargeTurnComing: boolean
   /** まもりのたてが立っている */
   readonly shield: boolean
   /** 相手がエリアのレアモンスター（戦闘中、まわりに金のきらめき。M16 の D3） */
@@ -562,6 +564,7 @@ export function battleView(save: Save, ctx: GameContext): BattleView | null {
     danger: isHpDanger(save, ctx),
     charging: battle.charging,
     sweepComing: sweepComing(monster, battle.enemyTurns, battle.charging, ctx.balance),
+    chargeTurnComing: isChargeTurn(monster, battle.enemyTurns + 1, battle.charging, ctx.balance),
     shield: battle.shield,
     rare: area !== undefined && isRareMonster(area, monster.id),
     glowSpell: shown.glow ?? null,

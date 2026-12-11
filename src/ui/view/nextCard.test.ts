@@ -5,37 +5,61 @@ const base: NextCardInput = {
   phase: 'result',
   defeated: false,
   monster: 'クマゴン',
-  incoming: null,
+  incoming: 'normal',
+  coverBy: null,
+  shield: false,
   prompt: { label: '{次|つぎ}へ {進|すす}む', info: 'あと 2{匹|ひき}で ボス！' },
+  bossNext: false,
 }
 
 describe('nextCard（結果表示・決着の後の次の札）', () => {
-  it('とどめの一撃なら、金の札で「倒した！」', () => {
+  it('とどめの一撃なら、金の札で「倒した！」と仲間の顔。攻撃の予告は出さない', () => {
     const card = nextCard({ ...base, defeated: true, incoming: 'sweep' })
-    expect(card?.tone).toBe('win')
-    expect(card?.title).toContain('クマゴンを')
+    expect(card).toMatchObject({ tone: 'win', lead: 'enemy', row: { kind: 'party' } })
     expect(card?.title).toContain('{倒|たお}した')
-    // 倒したら、次の攻撃の予告は出さない
-    expect(card?.sub).toBeNull()
+    expect(card?.title).not.toContain('{全体|ぜんたい}')
   })
 
-  it('倒していなければ、赤い札で敵の番。攻撃の予告を添える', () => {
-    expect(nextCard(base)).toMatchObject({ tone: 'enemy', sub: null })
-    expect(nextCard(base)?.title).toContain('クマゴンの')
-    expect(nextCard({ ...base, incoming: 'sweep' })?.sub).toContain('{全体|ぜんたい}')
-    expect(nextCard({ ...base, incoming: 'charge' })?.sub).toContain('{強|つよ}い')
+  it('ふつうの攻撃なら、だれか1匹を狙う', () => {
+    const card = nextCard(base)
+    expect(card).toMatchObject({ tone: 'enemy', row: { kind: 'aim', aim: 'one', shield: false } })
+    expect(card?.title).toContain('クマゴンの {攻撃|こうげき}')
+    expect(card?.sub).toContain('1{匹|ぴき}')
   })
 
-  it('倒した後のまとめなら、青い札で次の行き先と残り', () => {
-    expect(nextCard({ ...base, phase: 'won' })).toMatchObject({
-      tone: 'go',
-      title: base.prompt.label,
-      sub: base.prompt.info,
+  it('全体攻撃・強い攻撃は見出しで分かる。全体攻撃は全員を狙う', () => {
+    const sweep = nextCard({ ...base, incoming: 'sweep' })
+    expect(sweep?.title).toContain('{全体|ぜんたい}')
+    expect(sweep?.row).toMatchObject({ kind: 'aim', aim: 'all' })
+    expect(nextCard({ ...base, incoming: 'strong' })?.title).toContain('{強|つよ}い')
+  })
+
+  it('かばう・まもりのたては、狙いの一言に出す', () => {
+    const cover = nextCard({ ...base, incoming: 'sweep', coverBy: 'キノコン' })
+    expect(cover?.row).toMatchObject({ kind: 'aim', aim: 'cover' })
+    expect(cover?.sub).toContain('キノコンが かばう')
+    const shield = nextCard({ ...base, shield: true })
+    expect(shield?.row).toMatchObject({ kind: 'aim', shield: true })
+    expect(shield?.sub).toContain('まもりのたて')
+  })
+
+  it('ためる番は攻撃しないので、狙いを出さない', () => {
+    expect(nextCard({ ...base, incoming: 'charge' })).toMatchObject({
+      tone: 'enemy',
+      sub: null,
+      row: { kind: 'none' },
     })
   })
 
-  it('負けたら、次へだけ', () => {
-    expect(nextCard({ ...base, phase: 'lost' })).toMatchObject({ tone: 'enemy', sub: null })
+  it('倒した後のまとめなら、青い札で次の行き先・残り・進み具合。次がボスなら王冠', () => {
+    expect(nextCard({ ...base, phase: 'won' })).toMatchObject({
+      tone: 'go',
+      lead: 'flag',
+      title: base.prompt.label,
+      sub: base.prompt.info,
+      row: { kind: 'progress' },
+    })
+    expect(nextCard({ ...base, phase: 'won', bossNext: true })?.lead).toBe('crown')
   })
 
   it('ジャンル選び・出題中は札を出さない', () => {

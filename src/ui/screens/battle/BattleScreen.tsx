@@ -119,16 +119,11 @@ export function BattleScreen(props: PlayProps) {
 
   // 結果表示・決着の後の［次へ］（窓を押す）と、4択の段に出す「次の札」（押した後に起きることを先に見せる。
   // 窓の高さは ほかの場面とそろえる。M19、いその案 2026-12-11）
+  const bossNext = won && nextIsBoss(save, ctx)
   const prompt =
     (phase === 'result' || phase === 'won' || phase === 'lost') && !playing
       ? nextPrompt(
-          won
-            ? {
-                bossNext: nextIsBoss(save, ctx),
-                left: zakoLeft(save, ctx),
-                lastStage: inLastStage(save, ctx),
-              }
-            : null,
+          won ? { bossNext, left: zakoLeft(save, ctx), lastStage: inLastStage(save, ctx) } : null,
         )
       : null
   const defeatedNow = view.result?.defeated ?? false
@@ -139,8 +134,20 @@ export function BattleScreen(props: PlayProps) {
           phase,
           defeated: defeatedNow,
           monster: view.monster.name,
-          incoming: view.sweepComing ? 'sweep' : view.charging ? 'charge' : null,
+          incoming: view.sweepComing
+            ? 'sweep'
+            : view.charging
+              ? 'strong'
+              : view.chargeTurnComing
+                ? 'charge'
+                : 'normal',
+          coverBy:
+            view.coverBy === null
+              ? null
+              : (view.members.find((m) => m.id === view.coverBy)?.monster.name ?? null),
+          shield: view.shield,
           prompt,
+          bossNext,
         })
   const onNext = guard(() => sendGame(dispatch, save, [{ type: 'next' }]))
 
@@ -295,7 +302,7 @@ export function BattleScreen(props: PlayProps) {
           next={prompt === null ? null : { ...prompt, onNext }}
         />
         {card !== null ? (
-          <NextCard card={card} mode={mode} onNext={onNext} />
+          <NextCard card={card} view={view} catalog={ctx.content.art} mode={mode} onNext={onNext} />
         ) : (
           <CommandGrid
             view={view}

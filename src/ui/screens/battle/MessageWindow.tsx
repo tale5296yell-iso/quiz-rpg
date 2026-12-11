@@ -65,8 +65,8 @@ type Props = {
   /** 行動ごとに文字送りを始めからにする */
   readonly seq: number
   /**
-   * 結果表示・決着の後の［次へ］：窓ぜんたいが押せる場所になり、右下に「次へ ▼」、左下に一言
-   * （ボタンをなくした。ユーザーの指摘）。演出の後だけ渡す
+   * 結果表示・決着の後の［次へ］：窓ぜんたいが押せる場所になる（ボタンをなくした。ユーザーの指摘）。
+   * 「次へ ▼」と一言（ボスまでの残り）は、4択の段の「次の札」に出す（NextCard。M19、いその案 2026-12-11）。演出の後だけ渡す
    */
   readonly next: {
     readonly label: string
@@ -166,22 +166,20 @@ export function MessageWindow({
           mode={mode}
           win={win}
           catalog={catalog}
-          winInfo={next?.info ?? null}
           tip={tip}
           carry={carry}
           seq={seq}
         />
       </div>
       {next !== null ? (
-        // 窓ぜんたいを覆う透明なボタン（RPG の窓の ▼。押せることは点滅する ▼ と文言で示す）
-        <button type="button" className="msg-next" onClick={next.onNext}>
-          <span className="msg-next-label">
-            <Ruby text={next.label} mode={mode} />
-            <i className="msg-next-arrow" aria-hidden="true">
-              ▼
-            </i>
-          </span>
-        </button>
+        // 窓ぜんたいを覆う透明な押し場所（「次へ ▼」は4択の段の次の札に出す。キーボードと読み上げは札のボタンを使う）
+        <button
+          type="button"
+          className="msg-next"
+          onClick={next.onNext}
+          tabIndex={-1}
+          aria-hidden="true"
+        />
       ) : null}
     </Window>
   )
@@ -195,7 +193,6 @@ function Body({
   mode,
   win,
   catalog,
-  winInfo,
   tip,
   carry,
   seq,
@@ -211,9 +208,7 @@ function Body({
   | 'tip'
   | 'carry'
   | 'seq'
-> & {
-  readonly winInfo: string | null
-}) {
+> & {}) {
   const question = view.question
   const result = view.result
   if (cue !== null) {
@@ -249,7 +244,7 @@ function Body({
       </p>
     )
   }
-  if (win !== null) return <WinSummary outcome={win} info={winInfo} mode={mode} catalog={catalog} />
+  if (win !== null) return <WinSummary outcome={win} mode={mode} catalog={catalog} />
   if (result !== null && question !== null) {
     return (
       <ResultBody
@@ -359,13 +354,11 @@ function ResultBody({
  */
 function WinSummary({
   outcome,
-  info,
   mode,
   catalog,
 }: {
   readonly catalog: ArtCatalog
   readonly outcome: OutcomeView
-  readonly info: string | null
   readonly mode: DisplayMode
 }) {
   return (
@@ -393,37 +386,55 @@ function WinSummary({
           </div>
         ) : null}
       </div>
-      {/* 仲間ごとの レベルアップ（窓の高さは固定。つれていけるのは3匹なので、3匹まで。M19 の D12） */}
-      {outcome.levelUps.slice(0, 3).map((u) => (
-        <div key={u.id} className="msg-xp msg-xp-lv">
-          {u.monster === null ? (
-            <Icon name="up" />
-          ) : (
-            <span className="msg-xp-face">
-              <MonsterFace
-                art={u.monster.art}
-                catalog={catalog}
-                label={toPlainText(u.monster.name)}
-                className="face-art face-emoji"
-              />
+      {/* 仲間ごとの レベルアップ。2匹以上は顔と Lv を横に並べた1行（窓の高さを ほかの場面とそろえた。M19、2026-12-11） */}
+      {outcome.levelUps.length >= 2 ? (
+        <div className="msg-xp msg-xp-lv msg-xp-many">
+          <span className="ruby-lines">
+            <Ruby text={say(OUTCOME.levelUpMany)} mode={mode} />
+          </span>
+          {outcome.levelUps.slice(0, 3).map((u) => (
+            <span key={u.id} className="msg-xp-up">
+              {u.monster === null ? (
+                <Icon name="up" />
+              ) : (
+                <span className="msg-xp-face">
+                  <MonsterFace
+                    art={u.monster.art}
+                    catalog={catalog}
+                    label={toPlainText(u.monster.name)}
+                    className="face-art face-emoji"
+                  />
+                </span>
+              )}
+              <b>Lv{u.to}</b>
             </span>
-          )}
-          <span className="ruby-lines">
-            <Ruby
-              text={`${say(OUTCOME.memberLevelUp, { monster: u.name, level: u.to })} ${say(OUTCOME.growth, { hp: u.maxHpGain })}`}
-              mode={mode}
-            />
-          </span>
-        </div>
-      ))}
-      {info !== null ? (
-        <div className="msg-xp msg-xp-em">
-          <Icon name="crown" />
-          <span className="ruby-lines">
-            <Ruby text={info} mode={mode} />
-          </span>
+          ))}
         </div>
       ) : null}
+      {outcome.levelUps.length >= 2
+        ? null
+        : outcome.levelUps.map((u) => (
+            <div key={u.id} className="msg-xp msg-xp-lv">
+              {u.monster === null ? (
+                <Icon name="up" />
+              ) : (
+                <span className="msg-xp-face">
+                  <MonsterFace
+                    art={u.monster.art}
+                    catalog={catalog}
+                    label={toPlainText(u.monster.name)}
+                    className="face-art face-emoji"
+                  />
+                </span>
+              )}
+              <span className="ruby-lines">
+                <Ruby
+                  text={`${say(OUTCOME.memberLevelUp, { monster: u.name, level: u.to })} ${say(OUTCOME.growth, { hp: u.maxHpGain })}`}
+                  mode={mode}
+                />
+              </span>
+            </div>
+          ))}
     </>
   )
 }

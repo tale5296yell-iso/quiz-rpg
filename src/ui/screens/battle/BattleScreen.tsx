@@ -7,6 +7,7 @@ import type { GenreId, SpellId } from '../../../game/types.ts'
 import { isFieldCue } from '../../effects/timeline.ts'
 import { battleBackdrop } from '../../view/artView.ts'
 import { battleView } from '../../view/battleView.ts'
+import { nextCard } from '../../view/nextCard.ts'
 import {
   inLastStage,
   nextIsBoss,
@@ -23,6 +24,7 @@ import { ScreenFx } from './BattleFx.tsx'
 import { BattleScene } from './BattleScene.tsx'
 import { CommandGrid } from './CommandGrid.tsx'
 import { MessageWindow, type ResultCarry } from './MessageWindow.tsx'
+import { NextCard } from './NextCard.tsx'
 import { MemberSheet, PartyRow } from './PartyRow.tsx'
 import { SpellSheet } from './SpellSheet.tsx'
 import { StatusWindow } from './StatusWindow.tsx'
@@ -115,6 +117,33 @@ export function BattleScreen(props: PlayProps) {
       ? (view.members.find((m) => m.id === memberOpen.id) ?? null)
       : null
 
+  // 結果表示・決着の後の［次へ］（窓を押す）と、4択の段に出す「次の札」（押した後に起きることを先に見せる。
+  // 窓の高さは ほかの場面とそろえる。M19、いその案 2026-12-11）
+  const prompt =
+    (phase === 'result' || phase === 'won' || phase === 'lost') && !playing
+      ? nextPrompt(
+          won
+            ? {
+                bossNext: nextIsBoss(save, ctx),
+                left: zakoLeft(save, ctx),
+                lastStage: inLastStage(save, ctx),
+              }
+            : null,
+        )
+      : null
+  const defeatedNow = view.result?.defeated ?? false
+  const card =
+    prompt === null
+      ? null
+      : nextCard({
+          phase,
+          defeated: defeatedNow,
+          monster: view.monster.name,
+          incoming: view.sweepComing ? 'sweep' : view.charging ? 'charge' : null,
+          prompt,
+        })
+  const onNext = guard(() => sendGame(dispatch, save, [{ type: 'next' }]))
+
   // 帯に出す仲間（再生中は cue の顔ぶれ。知恵比べで「なかまに なった！」より先に顔が出ないように）
   const shownMembers =
     cue === null ? view.members : view.members.filter((m) => cue.members.some((x) => x.id === m.id))
@@ -158,7 +187,13 @@ export function BattleScreen(props: PlayProps) {
             party={
               <PartyRow
                 members={shownMembers}
-                sweepComing={view.sweepComing && !playing && phase !== 'won' && phase !== 'lost'}
+                sweepComing={
+                  view.sweepComing &&
+                  !playing &&
+                  phase !== 'won' &&
+                  phase !== 'lost' &&
+                  !defeatedNow
+                }
                 catalog={ctx.content.art}
                 cue={cue}
                 cueIndex={cueIndex}
@@ -240,56 +275,55 @@ export function BattleScreen(props: PlayProps) {
             danger: view.danger && !playing && phase !== 'result',
             prepared: cue === null ? (view.prepared?.kind ?? null) : (cue.prepared?.kind ?? null),
             // ためている・たてが立っている（再生中は cue の値。ためる cue より先に札が出ないように）
-            charging: (cue?.charging ?? view.charging) && phase !== 'won' && phase !== 'lost',
+            // 結果表示の間は、予告は「次の札」の中に出す（倒したら出さない）
+            charging:
+              (cue?.charging ?? view.charging) &&
+              phase !== 'won' &&
+              phase !== 'lost' &&
+              (phase !== 'result' || playing),
             // 全体攻撃の予告：予告の cue が流れ終わってから出す
-            sweepComing: view.sweepComing && !playing && phase !== 'won' && phase !== 'lost',
+            sweepComing:
+              view.sweepComing &&
+              !playing &&
+              phase !== 'won' &&
+              phase !== 'lost' &&
+              phase !== 'result',
             shield: cue?.shield ?? view.shield,
             note: null,
           }}
           seq={seq}
-          next={
-            (phase === 'result' || phase === 'won' || phase === 'lost') && !playing
-              ? {
-                  ...nextPrompt(
-                    won
-                      ? {
-                          bossNext: nextIsBoss(save, ctx),
-                          left: zakoLeft(save, ctx),
-                          lastStage: inLastStage(save, ctx),
-                        }
-                      : null,
-                  ),
-                  onNext: guard(() => sendGame(dispatch, save, [{ type: 'next' }])),
-                }
-              : null
-          }
+          next={prompt === null ? null : { ...prompt, onNext }}
         />
-        <CommandGrid
-          view={view}
-          playing={playing && !quick}
-          highlight={highlight}
-          mode={mode}
-          onGenre={(genre: GenreId) =>
-            quick
-              ? () => {
-                  finishPlayback()
-                  sendGame(dispatch, save, [{ type: 'chooseGenre', genre }])
-                }
-              : guard(() => sendGame(dispatch, save, [{ type: 'chooseGenre', genre }]), {
-                  silent: true,
-                })
-          }
-          onAnswer={(choice: string) =>
-            quick
-              ? () => {
-                  finishPlayback()
-                  sendGame(dispatch, save, [{ type: 'answer', choice }])
-                }
-              : guard(() => sendGame(dispatch, save, [{ type: 'answer', choice }]), {
-                  silent: true,
-                })
-          }
-        />
+        {card !== null ? (
+          <NextCard card={card} mode={mode} onNext={onNext} />
+        ) : (
+          <CommandGrid
+            view={view}
+            playing={playing && !quick}
+            highlight={highlight}
+            mode={mode}
+            onGenre={(genre: GenreId) =>
+              quick
+                ? () => {
+                    finishPlayback()
+                    sendGame(dispatch, save, [{ type: 'chooseGenre', genre }])
+                  }
+                : guard(() => sendGame(dispatch, save, [{ type: 'chooseGenre', genre }]), {
+                    silent: true,
+                  })
+            }
+            onAnswer={(choice: string) =>
+              quick
+                ? () => {
+                    finishPlayback()
+                    sendGame(dispatch, save, [{ type: 'answer', choice }])
+                  }
+                : guard(() => sendGame(dispatch, save, [{ type: 'answer', choice }]), {
+                    silent: true,
+                  })
+            }
+          />
+        )}
       </div>
       <ScreenFx cue={cue} cueIndex={cueIndex} mode={mode} />
       {/* 道中（M10 の D2）：次の戦闘の頭の cue の間は、全面に一人称の道を出す */}

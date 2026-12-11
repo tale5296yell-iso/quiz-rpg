@@ -76,6 +76,8 @@ for (const viewport of VIEWPORTS) {
       await idle(page)
       const next = page.locator('.msg-next')
       await expect(next).toBeVisible()
+      // 4択の段には「次の札」（押した後に起きること。窓の高さは ほかの場面とそろえる。M19、2026-12-11）
+      await expect(page.locator('.next-card')).toBeVisible()
       const answerToNext = Date.now() - answeredAt
       await expectLayout(page, '結果表示')
       if (await page.locator('.msg-verdict-win').isVisible()) {

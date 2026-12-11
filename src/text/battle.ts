@@ -35,6 +35,8 @@ export const BATTLE = {
   heal: t('bubble', 'いやし！ {仲間|なかま}の HPが <hp> {回復|かいふく}'),
   futatsukeshi: t('bubble', 'ふたつけし！ {間違|まちが}いを 2つ {消|け}した'),
   defeated: t('bubble', '<monster>を {倒|たお}した！'),
+  /** 結果表示の次の札（不正解の後は敵の番。M19、いその案 2026-12-11） */
+  enemyTurn: t('bubble', '<monster>の {番|ばん}'),
   playerDefeated: t('bubble', 'みんな {気絶|きぜつ}した…'),
   /** ザコに勝った結果のまとめの、ボスまでの残り（M3 の D31・10.10） */
   bossAhead: t('bubble', 'あと <n>{匹|ひき}で ボス！'),

@@ -13,7 +13,6 @@ import { Ruby } from '../../components/Ruby.tsx'
 import { Window } from '../../components/Window.tsx'
 import type { BattleView, MemberView } from '../../view/battleView.ts'
 import type { NextCardView } from '../../view/nextCard.ts'
-import { ProgressPips } from './BattleScene.tsx'
 
 export function NextCard({
   card,
@@ -40,67 +39,77 @@ export function NextCard({
           <Ruby text={card.title} mode={mode} />
         </span>
         <span className="nc-stage" aria-hidden="true">
-          <span className="nc-lead">
-            {card.lead === 'enemy' ? (
-              <MonsterFace
-                art={view.monster.art}
-                catalog={catalog}
-                label={toPlainText(view.monster.name)}
-                className="face-art face-emoji"
-              />
-            ) : (
-              <Icon name={card.lead} />
-            )}
-            {card.tone === 'win' ? (
-              <i className="nc-mark nc-mark-crown">
-                <Icon name="crown" />
-              </i>
-            ) : null}
-          </span>
-          <span className="nc-mid">
-            {row.kind === 'progress' ? <ProgressPips view={view} className="prog-card" /> : null}
-            {row.kind === 'aim' ? (
-              <>
-                {card.tag !== null ? (
-                  <span className="nc-tag ruby-lines">
+          {row.kind === 'progress' ? (
+            <Road
+              view={view}
+              end={card.lead === 'enemy' ? 'flag' : card.lead}
+              tag={card.tag}
+              mode={mode}
+            />
+          ) : (
+            <>
+              <span className="nc-lead">
+                {card.lead === 'enemy' ? (
+                  <MonsterFace
+                    art={view.monster.art}
+                    catalog={catalog}
+                    label={toPlainText(view.monster.name)}
+                    className="face-art face-emoji"
+                  />
+                ) : (
+                  <Icon name={card.lead} />
+                )}
+                {card.tone === 'win' ? (
+                  <i className="nc-mark nc-mark-crown">
+                    <Icon name="crown" />
+                  </i>
+                ) : null}
+              </span>
+              <span className="nc-mid">
+                {row.kind === 'aim' ? (
+                  <>
+                    {card.tag !== null ? (
+                      <span className="nc-tag ruby-lines">
+                        <Ruby text={card.tag} mode={mode} />
+                      </span>
+                    ) : null}
+                    {/* だれか1匹は破線、全員（かばう も まとめて受ける）は実線：色だけで分けない */}
+                    <span className={`nc-arrow ${row.aim === 'one' ? 'nc-arrow-dash' : ''}`} />
+                  </>
+                ) : null}
+                {row.kind === 'win' && card.tag !== null ? (
+                  <span className="nc-tag nc-tag-win ruby-lines">
                     <Ruby text={card.tag} mode={mode} />
                   </span>
                 ) : null}
-                {/* だれか1匹は破線、全員（かばう も まとめて受ける）は実線：色だけで分けない */}
-                <span className={`nc-arrow ${row.aim === 'one' ? 'nc-arrow-dash' : ''}`} />
-              </>
-            ) : null}
-            {row.kind === 'win' && card.tag !== null ? (
-              <span className="nc-tag nc-tag-win ruby-lines">
-                <Ruby text={card.tag} mode={mode} />
               </span>
-            ) : null}
-          </span>
-          {row.kind === 'aim' || row.kind === 'win' ? (
-            <span className="nc-right">
-              {row.kind === 'aim' && row.shield ? (
-                <span className="nc-shield">
-                  <Icon name="shield" />
+              {row.kind === 'aim' || row.kind === 'win' ? (
+                <span className="nc-right">
+                  {row.kind === 'aim' && row.shield ? (
+                    <span className="nc-shield">
+                      <Icon name="shield" />
+                    </span>
+                  ) : null}
+                  {(row.kind === 'win' ? active : targets).map((m) => (
+                    <Face
+                      key={m.id}
+                      member={m}
+                      catalog={catalog}
+                      mark={
+                        row.kind === 'win'
+                          ? 'cheer'
+                          : row.aim === 'one'
+                            ? 'maybe'
+                            : row.aim === 'cover'
+                              ? 'cover'
+                              : 'hit'
+                      }
+                    />
+                  ))}
                 </span>
               ) : null}
-              {(row.kind === 'win' ? active : targets).map((m) => (
-                <Face
-                  key={m.id}
-                  member={m}
-                  catalog={catalog}
-                  mark={
-                    row.kind === 'win'
-                      ? 'cheer'
-                      : row.aim === 'one'
-                        ? 'maybe'
-                        : row.aim === 'cover'
-                          ? 'cover'
-                          : 'hit'
-                  }
-                />
-              ))}
-            </span>
-          ) : null}
+            </>
+          )}
         </span>
         <span className="nc-foot">
           <span className="nc-foot-text ruby-lines">
@@ -145,6 +154,58 @@ function Face({
       <i className="nc-mark">
         {mark === 'maybe' ? '?' : mark === 'hit' ? '!' : mark === 'cover' ? '◆' : '★'}
       </i>
+    </span>
+  )
+}
+
+/**
+ * 次へ進むの道のり（デザイナー役の再レビューの1案。いその指摘 2026-12-11）：
+ * 倒したザコ（金・✓）━ 今の位置（白く光る）- - - これから（灰）- - - 終点（旗か王冠の大きな丸）。
+ * 通った区間は実線、これからの区間は破線（敵の番の矢印と同じ描き方）。残りの札は今の位置の次の区間の上
+ */
+function Road({
+  view,
+  end,
+  tag,
+  mode,
+}: {
+  readonly view: BattleView
+  readonly end: 'flag' | 'crown'
+  readonly tag: string | null
+  readonly mode: DisplayMode
+}) {
+  const { defeated, stages } = view.progress
+  const pips = Array.from({ length: stages }, (_, i) =>
+    i < defeated ? 'done' : i === defeated ? 'now' : 'todo',
+  )
+  // 札を載せる区間：今の位置のすぐ後（今の位置がない＝全部倒したなら、終点の前）
+  const nowAt = pips.indexOf('now')
+  const tagAt = nowAt === -1 ? stages : nowAt + 1
+  const segment = (i: number, solid: boolean) => (
+    <span
+      key={`s${i}`}
+      className={`nc-seg ${solid ? '' : 'nc-seg-dash'} ${i === stages ? 'nc-seg-last' : ''}`}
+    >
+      {i === tagAt && tag !== null ? (
+        <span className="nc-tag nc-tag-road ruby-lines">
+          <Ruby text={tag} mode={mode} />
+        </span>
+      ) : null}
+    </span>
+  )
+  return (
+    <span className="nc-road">
+      {pips.map((kind, i) => [
+        i === 0 ? null : segment(i, kind === 'done'),
+        // biome-ignore lint/suspicious/noArrayIndexKey: 道の位置そのものが識別子
+        <span key={`p${i}`} className={`nc-pip nc-pip-${kind}`}>
+          {kind === 'done' ? '✓' : null}
+        </span>,
+      ])}
+      {segment(stages, false)}
+      <span className={`nc-road-end ${nowAt === -1 ? 'nc-road-end-now' : ''}`}>
+        <Icon name={end} />
+      </span>
     </span>
   )
 }

@@ -120,11 +120,11 @@ export function BattleScreen(props: PlayProps) {
   // 結果表示・決着の後の［次へ］（窓を押す）と、4択の段に出す「次の札」（押した後に起きることを先に見せる。
   // 窓の高さは ほかの場面とそろえる。M19、いその案 2026-12-11）
   const bossNext = won && nextIsBoss(save, ctx)
+  const left = won ? zakoLeft(save, ctx) : null
+  const lastStage = inLastStage(save, ctx)
   const prompt =
     (phase === 'result' || phase === 'won' || phase === 'lost') && !playing
-      ? nextPrompt(
-          won ? { bossNext, left: zakoLeft(save, ctx), lastStage: inLastStage(save, ctx) } : null,
-        )
+      ? nextPrompt(won ? { bossNext, left, lastStage } : null)
       : null
   const defeatedNow = view.result?.defeated ?? false
   const card =
@@ -148,6 +148,8 @@ export function BattleScreen(props: PlayProps) {
           shield: view.shield,
           prompt,
           bossNext,
+          left,
+          lastStage,
         })
   const onNext = guard(() => sendGame(dispatch, save, [{ type: 'next' }]))
 

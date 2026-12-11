@@ -1556,19 +1556,117 @@
 .nc-face-cheer .nc-face-pic {
   border-color: #ffd76a;
 }
-/* 次へ進む：進み具合の丸を大きく（中段の中央と右をまとめて使う） */
-.prog.prog-card {
-  position: static;
-  padding: 6px 12px;
-  gap: 9px;
+/* 次へ進む：道のり一列。倒した＝金の丸に✓、今＝白く光る、これから＝灰、終点＝旗か王冠の大きな丸。
+   通った区間は実線、これからは破線（色だけで分けない）。残りの札は線の上 */
+.nc-road {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  height: 60px;
 }
-.prog.prog-card i {
-  width: 18px;
-  height: 18px;
+.nc-pip {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1;
+  text-shadow: none;
+  color: #5a3a08;
+  background: #2a3b44;
+  border: 2px solid #6a7a80;
 }
-.prog.prog-card svg {
+.nc-pip-done {
+  background: radial-gradient(circle at 35% 30%, #fff3c0, #d29a32);
+  border-color: #7a5013;
+}
+.nc-pip-now {
   width: 26px;
-  height: 20px;
+  height: 26px;
+  background: #fff;
+  border-color: #fff;
+  box-shadow: 0 0 10px #fff;
+}
+.nc-seg {
+  position: relative;
+  flex: 1;
+  min-width: 10px;
+  height: 0;
+  margin: 0 3px;
+  border-top: 2px solid #e0b44c;
+}
+.nc-seg.nc-seg-dash {
+  border-top: 2px dashed #9fd4ff;
+}
+.nc-tag.nc-tag-road {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  color: #e4f3ff;
+  border-color: rgb(159 212 255 / 0.7);
+  background: rgb(8 24 34 / 0.85);
+}
+/* 最後の区間の札は、右端を区間の右端にそろえる（終点の大きな丸にかけない） */
+.nc-seg-last .nc-tag.nc-tag-road {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+.nc-road-end {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, #2f6a86, #0c2230 75%);
+  border: 2px solid #9fd4ff;
+  box-shadow: 0 3px 8px rgb(0 0 0 / 0.5);
+}
+.nc-road-end svg {
+  width: 30px;
+  height: 30px;
+  color: #ffd76a;
+}
+.nc-road-end.nc-road-end-now {
+  width: 60px;
+  height: 60px;
+  border-color: #ffd76a;
+  box-shadow: 0 0 14px rgb(255 210 100 / 0.7);
+}
+@media (max-height: 700px) {
+  .nc-road {
+    height: 48px;
+  }
+  .nc-pip {
+    width: 18px;
+    height: 18px;
+    font-size: 11px;
+  }
+  .nc-pip-now {
+    width: 20px;
+    height: 20px;
+  }
+  .nc-road-end,
+  .nc-road-end.nc-road-end-now {
+    width: 44px;
+    height: 44px;
+  }
+  .nc-road-end svg {
+    width: 24px;
+    height: 24px;
+  }
+  /* 低い画面では、札を小さくして線のすぐ上に（丸を隠さず、見出しにもかけない） */
+  .nc-tag.nc-tag-road {
+    bottom: 11px;
+    padding: 0 6px;
+    font-size: 11px;
+  }
 }
 /* 下段：左に一言、右に「次へ ▼」（同じ基準線） */
 .nc-foot {
@@ -1625,10 +1723,6 @@
   .nc-shield svg {
     width: 26px;
     height: 26px;
-  }
-  .prog.prog-card i {
-    width: 14px;
-    height: 14px;
   }
 }
 

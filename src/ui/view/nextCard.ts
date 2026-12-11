@@ -12,7 +12,7 @@ import { say } from '../../text/entry.ts'
 /** 札の色：倒した＝金、敵の番＝赤、次へ進む＝青 */
 export type NextCardTone = 'win' | 'enemy' | 'go'
 
-/** 中段の左の大きな絵 */
+/** 中段の左の大きな絵（次へ進むでは、道の終点の絵） */
 export type NextCardLead = 'enemy' | 'flag' | 'crown'
 
 /**
@@ -54,8 +54,12 @@ export type NextCardInput = {
   readonly shield: boolean
   /** ボスまでの残りなど、まとめの一言（outcomeView の nextPrompt） */
   readonly prompt: { readonly label: string; readonly info: string | null }
-  /** 次はボス戦か（旗の代わりに王冠） */
+  /** 次はボス戦か（終点の王冠を光らせる） */
   readonly bossNext: boolean
+  /** ステージのザコの残り（outcomeView の zakoLeft） */
+  readonly left: number | null
+  /** 最後のステージ（奥にボスがいる）か。終点が王冠か旗か */
+  readonly lastStage: boolean
 }
 
 /** 結果表示・決着の後でなければ null */
@@ -74,13 +78,14 @@ export function nextCard(input: NextCardInput): NextCardView | null {
   }
   if (input.phase === 'result') return enemyCard(input, label)
   if (input.phase === 'won') {
+    // 道のり一列（デザイナー役の再レビューの1案）：旗は道の終点に1つだけ。残りは道の上の札に
     return {
       tone: 'go',
-      lead: input.bossNext ? 'crown' : 'flag',
+      lead: input.lastStage ? 'crown' : 'flag',
       title: input.prompt.label,
       row: { kind: 'progress' },
-      tag: null,
-      foot: input.prompt.info,
+      tag: roadTag(input),
+      foot: null,
       label,
     }
   }
@@ -135,4 +140,11 @@ function enemyCard(input: NextCardInput, label: string): NextCardView {
     foot: null,
     label,
   }
+}
+
+/** 道の上の札：次がボス・ボスまでの残り・ステージクリアまでの残り（まとめの一言 nextPrompt と同じ決め方） */
+function roadTag(input: NextCardInput): string | null {
+  if (input.bossNext || (input.lastStage && input.left === 0)) return say(BATTLE.roadBoss)
+  if (input.left === null || input.left === 0) return null
+  return say(input.lastStage ? BATTLE.roadLeftBoss : BATTLE.roadLeftClear, { n: input.left })
 }

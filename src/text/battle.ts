@@ -44,6 +44,10 @@ export const BATTLE = {
   aimShield: t('label', 'たてで {防|ふせ}ぐ'),
   /** 次の札のとどめ：敵と仲間の間の札 */
   winTag: t('label', '{勝|か}ち！'),
+  /** 次の札の次へ進む：道の上の札（残り。M19、いその指摘 2026-12-11） */
+  roadBoss: t('label', 'つぎは ボス！'),
+  roadLeftBoss: t('label', 'あと <n>{匹|ひき}で ボス'),
+  roadLeftClear: t('label', 'あと <n>{匹|ひき}で クリア'),
   playerDefeated: t('bubble', 'みんな {気絶|きぜつ}した…'),
   /** ザコに勝った結果のまとめの、ボスまでの残り（M3 の D31・10.10） */
   bossAhead: t('bubble', 'あと <n>{匹|ひき}で ボス！'),

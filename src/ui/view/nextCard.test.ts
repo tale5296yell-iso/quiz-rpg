@@ -10,6 +10,8 @@ const base: NextCardInput = {
   shield: false,
   prompt: { label: '{次|つぎ}へ {進|すす}む', info: 'あと 2{匹|ひき}で ボス！' },
   bossNext: false,
+  left: 2,
+  lastStage: true,
 }
 
 describe('nextCard（結果表示・決着の後の次の札）', () => {
@@ -52,15 +54,20 @@ describe('nextCard（結果表示・決着の後の次の札）', () => {
     })
   })
 
-  it('倒した後のまとめなら、青い札で次の行き先・残り・進み具合。次がボスなら王冠', () => {
+  it('倒した後のまとめなら、青い札で次の行き先と道のり。残りは道の上の札', () => {
     expect(nextCard({ ...base, phase: 'won' })).toMatchObject({
       tone: 'go',
-      lead: 'flag',
+      lead: 'crown',
       title: base.prompt.label,
-      foot: base.prompt.info,
+      tag: 'あと 2{匹|ひき}で ボス',
+      foot: null,
       row: { kind: 'progress' },
     })
-    expect(nextCard({ ...base, phase: 'won', bossNext: true })?.lead).toBe('crown')
+    expect(nextCard({ ...base, phase: 'won', bossNext: true, left: 0 })?.tag).toBe('つぎは ボス！')
+    // ボスのいないステージは旗、残りはクリアまで
+    const stage = nextCard({ ...base, phase: 'won', lastStage: false, left: 1 })
+    expect(stage).toMatchObject({ lead: 'flag', tag: 'あと 1{匹|ひき}で クリア' })
+    expect(nextCard({ ...base, phase: 'won', lastStage: false, left: 0 })?.tag).toBeNull()
   })
 
   it('ジャンル選び・出題中は札を出さない', () => {

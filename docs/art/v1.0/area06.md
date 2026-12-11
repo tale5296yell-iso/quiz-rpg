@@ -1,14 +1,15 @@
 # エリア6 お祭りの町 の絵の指示文（`festival`）
 
 - 使い方・共通の決まりは [README.md](README.md)。顔ぶれ（名前・弱点・得意）は [../../monster-roster.md](../../monster-roster.md) の「エリア6」の表。ここの名前はすべて仮
-- 主な色（3体1枚の組の中で重ならないように決めた）：ピンクと白／オレンジと白／灰とクリーム → 茶と赤／茶と赤白／黒白と金 → 白黒と赤／赤と緑と金／黒茶と赤白
+- 主な色（3体1枚の組の中で重ならないように決めた）：ピンクと白／オレンジと白／灰と水色 → 茶と赤／茶と赤白／黒白と金 → 白黒と赤／赤と緑と金／黒茶と赤白
+- 緑の背景（#00FF00）で作る絵：`zako-festival-1`、`rare-festival`（青を使う子がいるため。緑は使わない。取り込みでは緑を抜く。README の「緑の背景」）
 - 枚数：ザコ 3枚×2（目閉じは一括）、ぬし 4枚、レア 2枚、背景 7枚
 
 ## 1. ザコ（3体ずつ1枚。目を閉じた絵も一括で出る）
 
 どれも **新しいチャット**で、見本に `content/art/raw/kinokon.jpg`（キノコン） を添付する。2枚出たら、1枚目を `zako-festival-<番号>`、2枚目（目を閉じた絵）を `zako-festival-<番号>-blink` で保存する。
 
-### 1-1. ワタパカ・コンメン・ヨーヨン（`zako-festival-1`。左から `watapaka` `konmen` `yoyon`）
+### 1-1. ワタパカ・コンメン・ヨーヨン（`zako-festival-1`。左から `watapaka` `konmen` `yoyon`）：**緑の背景**
 
 ```
 Use exactly the same art style as the attached image (outline, shading, colors, level of detail). Use the attached image only as a style reference: do not copy its character's pose or body direction.
@@ -16,10 +17,10 @@ Style: an original, bright storybook-fantasy look for a family quiz RPG played o
 A character sheet of three different original animal monsters from a Japanese summer festival town for a kids' RPG, side by side in one wide horizontal 16:9 image. Each one is a real animal with a fun twist from this place, not an object with a face. All designs are original. Every animal has the correct number of legs, arms and wings for its kind, and no extra limbs. Divide the image into three equal columns and put exactly one monster in the center of each column. Each monster is full body, about 75% of the image height, drawn at the same scale and with the same amount of detail as a single character illustration. Give each monster its own pose, body direction and silhouette, different from the attached character and from each other (for example one turned to the left, one facing the front, one turned to the right, with different actions). The monsters must not touch or overlap, and no part of a monster (tails, wings, horns, tools) may cross into the next column; leave a wide gap of empty background (at least 8% of the image width) between them and around the edges.
 Left: a baby alpaca with fluffy pink-and-white fur like cotton candy, holding a big stick of pink cotton candy, a little red festival ribbon on its ear, happy bouncy pose.
 Center: a little fox with orange-and-white fur, a white festival mask with simple red patterns pushed up on top of its head, standing on one leg with a sly, mysterious smile.
-Right: a baby harbor seal with cream-gray spotted fur, bouncing a red-and-yellow patterned water-balloon yo-yo on a rubber band, playful face.
+Right: a baby harbor seal with cream-gray spotted fur, wearing a light blue summer kimono-style vest with white wave patterns, bouncing a bright blue-and-white patterned water-balloon yo-yo on a rubber band, playful face.
 Strength level: these monsters live in the sixth area of a sixteen-area adventure, so they look a little tougher and more confident than the monsters of the area before: half cute and half cool (bolder shapes, a bit more gear, confident faces), never scary. They are the weakest monsters of this area: the lightest bodies and the least gear.
-Do not use any blue, cyan or purple colors on the monsters. Shade white or pale fur and feathers with warm cream and light warm gray, never with blue.
-Background: one flat, solid, pure blue color (#0050FF) only, everywhere around and between the monsters. No gradient, no floor, no cast shadow, no dividing lines, no other objects.
+Do not use any green, lime or yellow-green colors on the monsters (blue, teal, gold, white and warm colors are fine). Keep the edges clean, with no green glow or green tint on the outlines.
+Background: one flat, solid, pure green color (#00FF00) only, everywhere around and between the monsters. No gradient, no floor, no cast shadow, no dividing lines, no other objects.
 After you finish this image, also give me a second image: an edit of that exact same image where only the eyes of all three characters are gently closed, like happy curved lines. Everything else in the second image (characters, poses, sizes, positions, colors, background) must stay exactly the same as the first.
 ```
 
@@ -87,17 +88,17 @@ Edit the attached image. Keep everything exactly the same: the same character, p
 Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors, headband, festival coat, sash, fan, bell and the same flat blue background. Change only the face: make it look defeated in a funny, kid-friendly way: dizzy swirly eyes, mouth open in a wobbly "oops" shape, one small white sweat drop (not blue). Do not move, redraw or add anything else.
 ```
 
-## 3. レア：キンギョン（`rare-festival`・`rare-festival-blink`）
+## 3. レア：キンギョン（`rare-festival`・`rare-festival-blink`）：**緑の背景**
 
 **新しいチャット**で、見本に `content/art/raw/kinokon.jpg`（キノコン） を添付する。1体を1枚（1:1）。
 
 ```
 Use exactly the same art style as the attached image (outline, shading, colors, level of detail). Use the attached image only as a style reference: do not copy its character's pose or body direction. The design is original.
 Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
-One rare, lucky monster from a Japanese summer festival town that players are excited to find: a small golden goldfish with long flowing golden-orange fins, floating in the air inside a clear round water bubble (draw the bubble as clear water with soft white highlights and a faint warm golden reflection, with no blue tint), big shiny eyes and a curious smile. It looks precious like a little treasure, with a soft golden rim light and a few tiny golden sparkles floating close around its body. Rare monsters stay small, cute and delicate in every area. It has the correct number of legs, arms and wings for its kind.
+One rare, lucky monster from a Japanese summer festival town that players are excited to find: a small golden goldfish with long flowing golden-orange fins, floating in the air inside a clear round water bubble with a soft light-blue tint and white highlights, big shiny eyes and a curious smile. It looks precious like a little treasure, with a soft golden rim light and a few tiny golden sparkles floating close around its body. Rare monsters stay small, cute and delicate in every area. It has the correct number of legs, arms and wings for its kind.
 Full body, centered, about 70% of the image height, with empty space around it. Square 1:1 image.
-Do not use any blue, cyan or purple colors on the monster. Shade white or pale fur and feathers with warm cream and light warm gray, never with blue.
-Background: one flat, solid, pure blue color (#0050FF) only. No gradient, no floor, no cast shadow, no other objects.
+Do not use any green, lime or yellow-green colors on the monster (blue, teal, gold, white and warm colors are fine). Keep the edges clean, with no green glow or green tint on the outlines.
+Background: one flat, solid, pure green color (#00FF00) only. No gradient, no floor, no cast shadow, no other objects.
 After you finish this image, also give me a second image: an edit of that exact same image where only the eyes are gently closed, like happy curved lines. Everything else in the second image (character, pose, size, position, colors, background) must stay exactly the same as the first.
 ```
 

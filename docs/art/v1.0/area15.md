@@ -1,26 +1,27 @@
 # エリア15 闇の森 の絵の指示文（`darkforest`）
 
 - 使い方・共通の決まりは [README.md](README.md)。顔ぶれ（名前・弱点・得意）は [../../monster-roster.md](../../monster-roster.md) の「エリア15」の表。ここの名前はすべて仮
-- 主な色（3体1枚の組の中で重ならないように決めた）：黒と温かいランタン／黒と金の目／赤茶と金緑の火 → 茶と大きな金の目／炭色と白い顔／こげ茶と光るキノコ → 黒と金の目／黒と金の目／茶と苔と灯り
-- 注意：顔ぶれ表ではキツネビは「青い炎」だが、青は切り抜きで透けるので、**金と黄緑のきつね火**に変えた。黒い子が多いので、ランタン・目・キノコの灯りで色を足している
+- 主な色（3体1枚の組の中で重ならないように決めた）：黒と温かいランタン／黒と金の目／赤茶と青い火 → 茶と大きな金の目／炭色と白い顔／こげ茶と光るキノコ → 黒と金の目／黒と金の目／茶と苔と灯り
+- 注意：キツネビは顔ぶれ表どおり青い炎（1組目は緑の背景で作る）。黒い子が多いので、ランタン・目・キノコの灯りで色を足している
+- 緑の背景（#00FF00）で作る絵：`zako-darkforest-1`（青を使う子がいるため。緑は使わない。取り込みでは緑を抜く。README の「緑の背景」）
 - 枚数：ザコ 3枚×2（目閉じは一括）、ぬし 4枚、レア 2枚、背景 7枚
 
 ## 1. ザコ（3体ずつ1枚。目を閉じた絵も一括で出る）
 
 どれも **新しいチャット**で、見本に `content/art/raw/kinokon.jpg`（キノコン） を添付する。2枚出たら、1枚目を `zako-darkforest-<番号>`、2枚目（目を閉じた絵）を `zako-darkforest-<番号>-blink` で保存する。
 
-### 1-1. ヤミネコ・クロミミ・キツネビ（`zako-darkforest-1`。左から `yamineko` `kuromimi` `kitsunebi`）
+### 1-1. ヤミネコ・クロミミ・キツネビ（`zako-darkforest-1`。左から `yamineko` `kuromimi` `kitsunebi`）：**緑の背景**
 
 ```
 Use exactly the same art style as the attached image (outline, shading, colors, level of detail). Use the attached image only as a style reference: do not copy its character's pose or body direction.
 Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
 A character sheet of three different original animal monsters from a deep, quiet dark forest for a kids' RPG, side by side in one wide horizontal 16:9 image. Each one is a real animal with a fun twist from this place, not an object with a face. All designs are original. Every animal has the correct number of legs, arms and wings for its kind, and no extra limbs. Divide the image into three equal columns and put exactly one monster in the center of each column. Each monster is full body, about 75% of the image height, drawn at the same scale and with the same amount of detail as a single character illustration. Give each monster its own pose, body direction and silhouette, different from the attached character and from each other (for example one turned to the left, one facing the front, one turned to the right, with different actions). The monsters must not touch or overlap, and no part of a monster (tails, wings, horns, tools) may cross into the next column; leave a wide gap of empty background (at least 8% of the image width) between them and around the edges.
 Left: a black cat with sleek fur and big golden eyes, carrying a small glowing warm-yellow lantern on a stick, a mysterious little smile.
-Center: a black rabbit with long ears, amber eyes and a white tail, sitting alertly among a few glowing mushrooms, a quiet clever look.
-Right: a fox with dark reddish-brown fur and several soft floating flames in pale gold and yellow-green around it (no blue), a sly confident look.
+Center: a black rabbit with long ears, amber eyes and a white tail, sitting alertly among a few glowing warm-yellow mushrooms, a quiet clever look.
+Right: a fox with dark reddish-brown fur and several soft floating will-o'-the-wisp flames in bright blue and pale aqua around it, a sly confident look.
 Strength level: these monsters live in the fifteenth area of a sixteen-area adventure, near the end, so they look powerful and impressive: heroic, cool and strong, clearly tougher than the monsters of the area before, but still friendly for kids and never scary. They are the weakest monsters of this area: the lightest bodies and the least gear.
-Do not use any blue, cyan or purple colors on the monsters. Shade white or pale fur and feathers with warm cream and light warm gray, never with blue.
-Background: one flat, solid, pure blue color (#0050FF) only, everywhere around and between the monsters. No gradient, no floor, no cast shadow, no dividing lines, no other objects.
+Do not use any green, lime or yellow-green colors on the monsters (blue, teal, gold, white and warm colors are fine). Keep the edges clean, with no green glow or green tint on the outlines.
+Background: one flat, solid, pure green color (#00FF00) only, everywhere around and between the monsters. No gradient, no floor, no cast shadow, no dividing lines, no other objects.
 After you finish this image, also give me a second image: an edit of that exact same image where only the eyes of all three characters are gently closed, like happy curved lines. Everything else in the second image (characters, poses, sizes, positions, colors, background) must stay exactly the same as the first.
 ```
 

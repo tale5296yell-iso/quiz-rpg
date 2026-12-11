@@ -1,7 +1,8 @@
 # エリア8 星の天文台 の絵の指示文（`observatory`）
 
 - 使い方・共通の決まりは [README.md](README.md)。顔ぶれ（名前・弱点・得意）は [../../monster-roster.md](../../monster-roster.md) の「エリア8」の表。ここの名前はすべて仮
-- 主な色（3体1枚の組の中で重ならないように決めた）：クリームと金／薄茶と真ちゅう／砂色と真ちゅう → 温かい灰と金／黒と白と金／黒白黄と金 → クリームと金／深緑と金／黒とクリーム
+- 主な色（3体1枚の組の中で重ならないように決めた）：クリームと金／薄茶と真ちゅう／砂色と真ちゅう → 温かい灰と金／紺と白と金の星／黒白黄と金 → クリームと金／青と金／黒とクリーム
+- 緑の背景（#00FF00）で作る絵：`zako-observatory-2`、`zako-observatory-3`、`tenmon`（青を使う子がいるため。緑は使わない。取り込みでは緑を抜く。README の「緑の背景」）
 - 枚数：ザコ 3枚×2（目閉じは一括）、ぬし 4枚、レア 2枚、背景 7枚
 
 ## 1. ザコ（3体ずつ1枚。目を閉じた絵も一括で出る）
@@ -23,39 +24,39 @@ Background: one flat, solid, pure blue color (#0050FF) only, everywhere around a
 After you finish this image, also give me a second image: an edit of that exact same image where only the eyes of all three characters are gently closed, like happy curved lines. Everything else in the second image (characters, poses, sizes, positions, colors, background) must stay exactly the same as the first.
 ```
 
-### 1-2. ツキボエ・ユメバク・リングペン（`zako-observatory-2`。左から `tsukiboe` `yumebaku` `ringupen`）
+### 1-2. ツキボエ・ユメバク・リングペン（`zako-observatory-2`。左から `tsukiboe` `yumebaku` `ringupen`）：**緑の背景**
 
 ```
 Use exactly the same art style as the attached image (outline, shading, colors, level of detail). Use the attached image only as a style reference: do not copy its character's pose or body direction.
 Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
 A character sheet of three different original animal monsters from a starry hilltop observatory at night for a kids' RPG, side by side in one wide horizontal 16:9 image. Each one is a real animal with a fun twist from this place, not an object with a face. All designs are original. Every animal has the correct number of legs, arms and wings for its kind, and no extra limbs. Divide the image into three equal columns and put exactly one monster in the center of each column. Each monster is full body, about 75% of the image height, drawn at the same scale and with the same amount of detail as a single character illustration. Give each monster its own pose, body direction and silhouette, different from the attached character and from each other (for example one turned to the left, one facing the front, one turned to the right, with different actions). The monsters must not touch or overlap, and no part of a monster (tails, wings, horns, tools) may cross into the next column; leave a wide gap of empty background (at least 8% of the image width) between them and around the edges.
 Left: a wolf with warm silver-gray and cream fur, a small golden crescent-moon pendant on its chest, head raised high and howling with its eyes open and shining.
-Center: a tapir with a charcoal-black front half and a white back half, tiny golden stars sprinkled on its black fur like a night sky, a dreamy calm face.
+Center: a tapir with a deep midnight-blue front half and a white back half, tiny golden stars sprinkled on its midnight-blue fur like a night sky, a dreamy calm face.
 Right: a penguin with black, white and yellow feathers wearing a golden ring around its waist like a swim ring, shaped like the ring of a planet, flapping happily.
 Strength level: these monsters live in the eighth area of a sixteen-area adventure, so they look a little tougher and more confident than the monsters of the area before: half cute and half cool (bolder shapes, a bit more gear, confident faces), never scary. They are the middle monsters of this area: a little bigger and better equipped than the first group.
-Do not use any blue, cyan or purple colors on the monsters. Shade white or pale fur and feathers with warm cream and light warm gray, never with blue.
-Background: one flat, solid, pure blue color (#0050FF) only, everywhere around and between the monsters. No gradient, no floor, no cast shadow, no dividing lines, no other objects.
+Do not use any green, lime or yellow-green colors on the monsters (blue, teal, gold, white and warm colors are fine). Keep the edges clean, with no green glow or green tint on the outlines.
+Background: one flat, solid, pure green color (#00FF00) only, everywhere around and between the monsters. No gradient, no floor, no cast shadow, no dividing lines, no other objects.
 After you finish this image, also give me a second image: an edit of that exact same image where only the eyes of all three characters are gently closed, like happy curved lines. Everything else in the second image (characters, poses, sizes, positions, colors, background) must stay exactly the same as the first.
 ```
 
-### 1-3. ホシウマ・ホシクジャク・ツキノワ（`zako-observatory-3`。左から `hoshiuma` `hoshikujaku` `tsukinowa`）
+### 1-3. ホシウマ・ホシクジャク・ツキノワ（`zako-observatory-3`。左から `hoshiuma` `hoshikujaku` `tsukinowa`）：**緑の背景**
 
 ```
 Use exactly the same art style as the attached image (outline, shading, colors, level of detail). Use the attached image only as a style reference: do not copy its character's pose or body direction.
 Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
 A character sheet of three different original animal monsters from a starry hilltop observatory at night for a kids' RPG, side by side in one wide horizontal 16:9 image. Each one is a real animal with a fun twist from this place, not an object with a face. All designs are original. Every animal has the correct number of legs, arms and wings for its kind, and no extra limbs. Divide the image into three equal columns and put exactly one monster in the center of each column. Each monster is full body, about 75% of the image height, drawn at the same scale and with the same amount of detail as a single character illustration. Give each monster its own pose, body direction and silhouette, different from the attached character and from each other (for example one turned to the left, one facing the front, one turned to the right, with different actions). The monsters must not touch or overlap, and no part of a monster (tails, wings, horns, tools) may cross into the next column; leave a wide gap of empty background (at least 8% of the image width) between them and around the edges.
 Left: a horse with cream-white coat and golden star-shaped spots, a flowing golden mane and tail, rearing up proudly.
-Center: a peacock with deep green and gold feathers, its big open tail fan covered with golden star patterns instead of eye spots (no blue), proud pose.
+Center: a peacock with royal blue and turquoise feathers, its big open tail fan in deep blue with golden star patterns instead of eye spots, proud pose.
 Right: a big Asian black bear with a bright cream crescent-moon mark on its chest, a brass star-chart bag over its shoulder, standing on its hind legs, strong and steady.
 Strength level: these monsters live in the eighth area of a sixteen-area adventure, so they look a little tougher and more confident than the monsters of the area before: half cute and half cool (bolder shapes, a bit more gear, confident faces), never scary. They are the strongest small monsters of this area: the biggest bodies and the most gear, clearly stronger-looking than the other monsters of this area.
-Do not use any blue, cyan or purple colors on the monsters. Shade white or pale fur and feathers with warm cream and light warm gray, never with blue.
-Background: one flat, solid, pure blue color (#0050FF) only, everywhere around and between the monsters. No gradient, no floor, no cast shadow, no dividing lines, no other objects.
+Do not use any green, lime or yellow-green colors on the monsters (blue, teal, gold, white and warm colors are fine). Keep the edges clean, with no green glow or green tint on the outlines.
+Background: one flat, solid, pure green color (#00FF00) only, everywhere around and between the monsters. No gradient, no floor, no cast shadow, no dividing lines, no other objects.
 After you finish this image, also give me a second image: an edit of that exact same image where only the eyes of all three characters are gently closed, like happy curved lines. Everything else in the second image (characters, poses, sizes, positions, colors, background) must stay exactly the same as the first.
 ```
 
 ## 2. ぬし（4枚1組）
 
-### 2-1. テンモン（`tenmon`・`tenmon-blink`）
+### 2-1. テンモン（`tenmon`・`tenmon-blink`）：**緑の背景**
 
 **新しいチャット**で、見本に `content/art/raw/kumagon.jpg`（クマゴン） を添付する。2枚出たら1枚目を `tenmon`、2枚目を `tenmon-blink` で保存する。
 
@@ -63,11 +64,11 @@ After you finish this image, also give me a second image: an edit of that exact 
 Use the attached image ONLY as a reference for the drawing style (outline, shading, colors, level of detail). The character must be completely different from the attached one: do not copy its body shape, pose, framing or composition. The design is original.
 Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
 The guardian (boss monster) of a starry hilltop observatory at night: the wise master of the starry observatory, who watches the stars every night. A big old goat with long cream-white fur, a very long white beard, curled golden-brown horns and calm, wise eyes.
-Outfit and gear: a long dark red robe with golden star and moon embroidery that covers the whole body, a round golden star pendant, small round glasses. The upper body is fully clothed (no bare chest or belly).
+Outfit and gear: a long deep midnight-blue robe with golden star and moon embroidery that covers the whole body, a round golden star pendant, small round glasses. The upper body is fully clothed (no bare chest or belly).
 Pose: standing tall on its hind legs, body turned three-quarters to the right, raising an open star-chart scroll high in one hand and a long brass telescope high in the other. Both arms are clearly away from the body, with blue background visible between the arms and the body.
 Strength level: this is the guardian of the eighth area of a sixteen-area adventure, so it looks bigger, more impressive and more powerful than the guardian of the area before, and clearly bigger and more imposing than every small monster of its own area. Still friendly for kids, never scary. It looks perfect under a night sky.
-Do not use any blue, cyan or purple colors on the character or its gear. Full body, centered, about 85% of the image height, with empty space around it. Square 1:1 image.
-Background: one flat, solid, pure blue color (#0050FF) only. No gradient, no floor, no cast shadow, no other objects.
+Do not use any green, lime or yellow-green colors on the character or its gear (blue, gold, white and warm colors are fine), and keep the edges clean with no green glow. Full body, centered, about 85% of the image height, with empty space around it. Square 1:1 image.
+Background: one flat, solid, pure green color (#00FF00) only. No gradient, no floor, no cast shadow, no other objects.
 After you finish this image, also give me a second image: an edit of that exact same image where only the eyes are gently closed, like happy curved lines. Everything else in the second image (character, pose, size, position, colors, background) must stay exactly the same as the first.
 ```
 
@@ -76,7 +77,7 @@ After you finish this image, also give me a second image: an edit of that exact 
 同じチャットの続きで、**2-1 の1枚目（目を開けた絵）を添付**する。
 
 ```
-Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors and the same flat blue background. Remove only the two raised arms completely (from the shoulders), together with the star-chart scroll and the telescope, and fill the shoulders and the sides of the body naturally, as if those arms were not there. Everything else (the face, the beard, the horns, the robe, the pendant, the glasses and the legs) stays exactly as it is. Do not move, redraw or add anything else.
+Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors and the same flat green background. Remove only the two raised arms completely (from the shoulders), together with the star-chart scroll and the telescope, and fill the shoulders and the sides of the body naturally, as if those arms were not there. Everything else (the face, the beard, the horns, the robe, the pendant, the glasses and the legs) stays exactly as it is. Do not move, redraw or add anything else.
 ```
 
 ### 2-3. やられた顔（`tenmon-defeated`）
@@ -84,7 +85,7 @@ Edit the attached image. Keep everything exactly the same: the same character, p
 同じチャットの続きで、**2-1 の1枚目を添付**する。
 
 ```
-Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors, beard, horns, robe, pendant, glasses, scroll, telescope and the same flat blue background. Change only the face: make it look defeated in a funny, kid-friendly way: dizzy swirly eyes, mouth open in a wobbly "oops" shape, one small white sweat drop (not blue). Do not move, redraw or add anything else.
+Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors, beard, horns, robe, pendant, glasses, scroll, telescope and the same flat green background. Change only the face: make it look defeated in a funny, kid-friendly way: dizzy swirly eyes, mouth open in a wobbly "oops" shape, one small light blue sweat drop. Do not move, redraw or add anything else.
 ```
 
 ## 3. レア：ナガレリス（`rare-observatory`・`rare-observatory-blink`）

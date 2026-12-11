@@ -2,6 +2,7 @@
 
 - 使い方・共通の決まりは [README.md](README.md)。顔ぶれ（名前・弱点・得意）は [../../monster-roster.md](../../monster-roster.md) の「エリア9」の表。ここの名前はすべて仮
 - 主な色（3体1枚の組の中で重ならないように決めた）：灰茶と赤／黒白と金／三毛と金 → 白と黒と赤／緑と茶／灰白黒と赤 → 茶とクリームと赤／金茶と金／灰とこげ茶
+- 緑の背景（#00FF00）で作る絵：`rare-library`（青を使う子がいるため。緑は使わない。取り込みでは緑を抜く。README の「緑の背景」）
 - 枚数：ザコ 3枚×2（目閉じは一括）、ぬし 4枚、レア 2枚、背景 7枚
 
 ## 1. ザコ（3体ずつ1枚。目を閉じた絵も一括で出る）
@@ -87,17 +88,17 @@ Edit the attached image. Keep everything exactly the same: the same character, p
 Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors, glasses, hat, robe, key, book, quill pen and the same flat blue background. Change only the face: make it look defeated in a funny, kid-friendly way: dizzy swirly eyes, mouth open in a wobbly "oops" shape, one small white sweat drop (not blue). Do not move, redraw or add anything else.
 ```
 
-## 3. レア：ルミフェレ（`rare-library`・`rare-library-blink`）
+## 3. レア：ルミフェレ（`rare-library`・`rare-library-blink`）：**緑の背景**
 
 **新しいチャット**で、見本に `content/art/raw/kinokon.jpg`（キノコン） を添付する。1体を1枚（1:1）。
 
 ```
 Use exactly the same art style as the attached image (outline, shading, colors, level of detail). Use the attached image only as a style reference: do not copy its character's pose or body direction. The design is original.
 Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
-One rare, lucky monster from a magical library that players are excited to find: a small white ferret with soft golden glowing swirl patterns on its body that look like magical runes (not real letters), a long fluffy tail, big shiny eyes and a curious, playful face. It looks precious like a little treasure, with a soft golden rim light and a few tiny golden sparkles floating close around its body. Rare monsters stay small, cute and delicate in every area. It has the correct number of legs, arms and wings for its kind.
+One rare, lucky monster from a magical library that players are excited to find: a small white ferret with soft glowing light-blue swirl patterns on its body that look like magical runes (not real letters), a long fluffy tail, big shiny eyes and a curious, playful face. It looks precious like a little treasure, with a soft golden rim light and a few tiny golden sparkles floating close around its body. Rare monsters stay small, cute and delicate in every area. It has the correct number of legs, arms and wings for its kind.
 Full body, centered, about 70% of the image height, with empty space around it. Square 1:1 image.
-Do not use any blue, cyan or purple colors on the monster. Shade white or pale fur and feathers with warm cream and light warm gray, never with blue.
-Background: one flat, solid, pure blue color (#0050FF) only. No gradient, no floor, no cast shadow, no other objects.
+Do not use any green, lime or yellow-green colors on the monster (blue, teal, gold, white and warm colors are fine). Keep the edges clean, with no green glow or green tint on the outlines.
+Background: one flat, solid, pure green color (#00FF00) only. No gradient, no floor, no cast shadow, no other objects.
 After you finish this image, also give me a second image: an edit of that exact same image where only the eyes are gently closed, like happy curved lines. Everything else in the second image (character, pose, size, position, colors, background) must stay exactly the same as the first.
 ```
 

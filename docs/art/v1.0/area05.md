@@ -1,7 +1,8 @@
 # エリア5 雪山の村 の絵の指示文（`snow`）
 
 - 使い方・共通の決まりは [README.md](README.md)。顔ぶれ（名前・弱点・得意）は [../../monster-roster.md](../../monster-roster.md) の「エリア5」の表。ここの名前はすべて仮
-- 主な色（3体1枚の組の中で重ならないように決めた）：白と赤／茶とわら色／灰茶と赤 → 白と金／金茶とオレンジ／こげ茶と白 → こげ茶と赤／黒茶とクリーム／クリームと黒のもよう
+- 主な色（3体1枚の組の中で重ならないように決めた）：白と赤／茶とわら色／灰茶と赤 → 白と金／金茶とオレンジ／こげ茶と水色 → こげ茶と赤／黒茶とクリーム／クリームと黒のもよう
+- 緑の背景（#00FF00）で作る絵：`zako-snow-2`、`rare-snow`（青を使う子がいるため。緑は使わない。取り込みでは緑を抜く。README の「緑の背景」）
 - 枚数：ザコ 3枚×2（目閉じは一括）、ぬし 4枚、レア 2枚、背景 7枚
 
 ## 1. ザコ（3体ずつ1枚。目を閉じた絵も一括で出る）
@@ -23,7 +24,7 @@ Background: one flat, solid, pure blue color (#0050FF) only, everywhere around a
 After you finish this image, also give me a second image: an edit of that exact same image where only the eyes of all three characters are gently closed, like happy curved lines. Everything else in the second image (characters, poses, sizes, positions, colors, background) must stay exactly the same as the first.
 ```
 
-### 1-2. フユバネ・ヤマネル・ツノシカ（`zako-snow-2`。左から `fuyubane` `yamaneru` `tsunoshika`）
+### 1-2. フユバネ・ヤマネル・ツノシカ（`zako-snow-2`。左から `fuyubane` `yamaneru` `tsunoshika`）：**緑の背景**
 
 ```
 Use exactly the same art style as the attached image (outline, shading, colors, level of detail). Use the attached image only as a style reference: do not copy its character's pose or body direction.
@@ -31,10 +32,10 @@ Style: an original, bright storybook-fantasy look for a family quiz RPG played o
 A character sheet of three different original animal monsters from a snowy mountain village for a kids' RPG, side by side in one wide horizontal 16:9 image. Each one is a real animal with a fun twist from this place, not an object with a face. All designs are original. Every animal has the correct number of legs, arms and wings for its kind, and no extra limbs. Divide the image into three equal columns and put exactly one monster in the center of each column. Each monster is full body, about 75% of the image height, drawn at the same scale and with the same amount of detail as a single character illustration. Give each monster its own pose, body direction and silhouette, different from the attached character and from each other (for example one turned to the left, one facing the front, one turned to the right, with different actions). The monsters must not touch or overlap, and no part of a monster (tails, wings, horns, tools) may cross into the next column; leave a wide gap of empty background (at least 8% of the image width) between them and around the edges.
 Left: a rock ptarmigan bird in pure white winter feathers with a small red eyebrow patch, a string of little golden sleigh bells around its neck, standing proudly on its two feet with its wings a little open.
 Center: a dormouse with golden-brown fur and a big fluffy tail, wearing a striped orange-and-cream knitted hat with a pompom, hugging a big acorn-shaped pillow, eyes open with a dreamy, sleepy smile.
-Right: a Japanese serow (a mountain goat-antelope) with thick dark gray-brown fur and short pointed horns decorated with sparkling white-and-gold snowflake ornaments, standing tall on its four legs with a calm, artistic look.
+Right: a Japanese serow (a mountain goat-antelope) with thick dark gray-brown fur and short pointed horns decorated with sparkling pale icy-blue and white snowflake ornaments, a light blue knitted scarf, standing tall on its four legs with a calm, artistic look.
 Strength level: these monsters live in the fifth area of a sixteen-area adventure, so they look a little tougher and more confident than the monsters of the area before: half cute and half cool (bolder shapes, a bit more gear, confident faces), never scary. They are the middle monsters of this area: a little bigger and better equipped than the first group.
-Do not use any blue, cyan or purple colors on the monsters. Shade white or pale fur and feathers with warm cream and light warm gray, never with blue.
-Background: one flat, solid, pure blue color (#0050FF) only, everywhere around and between the monsters. No gradient, no floor, no cast shadow, no dividing lines, no other objects.
+Do not use any green, lime or yellow-green colors on the monsters (blue, teal, gold, white and warm colors are fine). Keep the edges clean, with no green glow or green tint on the outlines.
+Background: one flat, solid, pure green color (#00FF00) only, everywhere around and between the monsters. No gradient, no floor, no cast shadow, no dividing lines, no other objects.
 After you finish this image, also give me a second image: an edit of that exact same image where only the eyes of all three characters are gently closed, like happy curved lines. Everything else in the second image (characters, poses, sizes, positions, colors, background) must stay exactly the same as the first.
 ```
 
@@ -87,17 +88,17 @@ Edit the attached image. Keep everything exactly the same: the same character, p
 Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors, jacket, barrel, scarf, lantern and the same flat blue background. Change only the face: make it look defeated in a funny, kid-friendly way: dizzy swirly eyes, mouth open in a wobbly "oops" shape, one small white sweat drop (not blue). Do not move, redraw or add anything else.
 ```
 
-## 3. レア：ギンミミ（`rare-snow`・`rare-snow-blink`）
+## 3. レア：ギンミミ（`rare-snow`・`rare-snow-blink`）：**緑の背景**
 
 **新しいチャット**で、見本に `content/art/raw/kinokon.jpg`（キノコン） を添付する。1体を1枚（1:1）。
 
 ```
 Use exactly the same art style as the attached image (outline, shading, colors, level of detail). Use the attached image only as a style reference: do not copy its character's pose or body direction. The design is original.
 Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
-One rare, lucky monster from a snowy mountain village that players are excited to find: a small silver-white rabbit with long ears whose tips sparkle with tiny ice-crystal ornaments drawn in white and pale gold (no blue), a soft fluffy tail, big shiny eyes and a cheerful greeting smile, one paw raised to say hello. It looks precious like a little treasure, with a soft golden rim light and a few tiny golden sparkles floating close around its body. Rare monsters stay small, cute and delicate in every area. It has the correct number of legs, arms and wings for its kind.
+One rare, lucky monster from a snowy mountain village that players are excited to find: a small silver-white rabbit with long ears whose tips sparkle with tiny pale icy-blue ice-crystal ornaments, a soft fluffy tail, big shiny eyes and a cheerful greeting smile, one paw raised to say hello. It looks precious like a little treasure, with a soft golden rim light and a few tiny golden sparkles floating close around its body. Rare monsters stay small, cute and delicate in every area. It has the correct number of legs, arms and wings for its kind.
 Full body, centered, about 70% of the image height, with empty space around it. Square 1:1 image.
-Do not use any blue, cyan or purple colors on the monster. Shade white or pale fur and feathers with warm cream and light warm gray, never with blue.
-Background: one flat, solid, pure blue color (#0050FF) only. No gradient, no floor, no cast shadow, no other objects.
+Do not use any green, lime or yellow-green colors on the monster (blue, teal, gold, white and warm colors are fine). Keep the edges clean, with no green glow or green tint on the outlines.
+Background: one flat, solid, pure green color (#00FF00) only. No gradient, no floor, no cast shadow, no other objects.
 After you finish this image, also give me a second image: an edit of that exact same image where only the eyes are gently closed, like happy curved lines. Everything else in the second image (character, pose, size, position, colors, background) must stay exactly the same as the first.
 ```
 

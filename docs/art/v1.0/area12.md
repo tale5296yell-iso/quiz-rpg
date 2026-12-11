@@ -82,10 +82,10 @@ Edit the attached image. Keep everything exactly the same: the same character, p
 
 ### 2-3. やられた顔（`nikoperi-defeated`）
 
-同じチャットの続きで、**2-1 の1枚目を添付**する。ぐるぐる目にせず、役と性格に合わせた負け顔にする。汗は白（水色・青にしない）。
+同じチャットの続きで、**2-1 の1枚目を添付**する。全ぬし共通の文（「負けたー」と目をぎゅっとつぶった顔。汗は白）。
 
 ```
-Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors, beak pouch, apron, scarf, badge, toy airplane, toy hammer and the same flat blue background. Change only the face: the comically shocked face of a jolly toymaker: eyes wide open, beak wide open in a surprised laugh, the beak pouch sagging, feathers on its head standing up. It looks like it lost a fair match: not hurt, not crying, not scary, and not silly (no swirly eyes). Add one small sweat drop on the forehead, drawn in pure white (not light blue, not blue). Do not move, redraw or add anything else.
+Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors, all of its clothes, items and accessories and the same flat blue background. Change only the face: a classic "I lost!" defeated face: both eyes squeezed tightly shut (drawn as simple curved lines), eyebrows tilted up in a troubled way, mouth open in a wobbly, frustrated "aww" shape. It looks like it lost a fair match: not hurt, not crying, not scary, and no swirly eyes. Add one small sweat drop on the forehead, drawn in pure white (not light blue, not blue). Do not move, redraw or add anything else.
 ```
 
 ## 3. レア：メリーゴー（`rare-toy`・`rare-toy-blink`）

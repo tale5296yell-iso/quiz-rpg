@@ -83,10 +83,10 @@ Edit the attached image. Keep everything exactly the same: the same character, p
 
 ### 2-3. やられた顔（`shizumori-defeated`）
 
-同じチャットの続きで、**2-1 の1枚目を添付**する。ぐるぐる目にせず、役と性格に合わせた負け顔にする。汗は白（水色・青にしない）。
+同じチャットの続きで、**2-1 の1枚目を添付**する。全ぬし共通の文（「負けたー」と目をぎゅっとつぶった顔。汗は白）。
 
 ```
-Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors, mossy cloak, necklace, pendant, roots and the same flat blue background. Change only the face: the quiet, gentle face of an old forest guardian: the big amber eyes half closed and soft, the feathers over its brows drooping slightly, a calm, accepting look. It looks like it lost a fair match: not hurt, not crying, not scary, and not silly (no swirly eyes). Add one small sweat drop on the forehead, drawn in pure white (not light blue, not blue). Do not move, redraw or add anything else.
+Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors, all of its clothes, items and accessories and the same flat blue background. Change only the face: a classic "I lost!" defeated face: both eyes squeezed tightly shut (drawn as simple curved lines), eyebrows tilted up in a troubled way, mouth open in a wobbly, frustrated "aww" shape. It looks like it lost a fair match: not hurt, not crying, not scary, and no swirly eyes. Add one small sweat drop on the forehead, drawn in pure white (not light blue, not blue). Do not move, redraw or add anything else.
 ```
 
 ## 3. レア：ヒカリモンガ（`rare-darkforest`・`rare-darkforest-blink`）

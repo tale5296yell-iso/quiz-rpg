@@ -28,6 +28,10 @@ export type PlayProps = ScreenProps & {
   readonly cueStartedAt: number | null
   /** 今の cue の文を、タップで全文出した */
   readonly revealed: boolean
+  /** 再生中でも、ジャンル・答えを押してよい（スキル・呪文の知らせだけが残っている） */
+  readonly interruptible: boolean
+  /** 再生を今すぐ終える */
+  readonly finishPlayback: () => void
   /** 開発用の ?autonext（正解の結果表示を自動で進める試し。M9 の D6。なければ null） */
   readonly autoNextMs: number | null
   /** 開発ビルドの ?seed（なければ null） */
@@ -56,6 +60,7 @@ export function enterStage(
   areaId: string,
   stageIndex: number,
   fixedSeed: number | null,
+  party: readonly string[],
   switchRun = false,
 ): void {
   const start: ActionBody = {
@@ -63,6 +68,7 @@ export function enterStage(
     areaId,
     stageIndex,
     seed: areaSeed(fixedSeed, save.eventSeq),
+    party: [...party],
   }
   sendGame(dispatch, save, switchRun ? [{ type: 'exit' }, start] : [start])
 }

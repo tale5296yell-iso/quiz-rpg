@@ -236,6 +236,8 @@ export function App() {
       cueIndex: playback.cueIndex,
       cueStartedAt: playback.cueStartedAt,
       revealed: playback.revealed,
+      interruptible: playback.interruptible,
+      finishPlayback: playback.finish,
       autoNextMs: dev.autoNextMs,
       fixedSeed: dev.seed,
       showQuestionId: dev.debug || state.device.showQuestionId,

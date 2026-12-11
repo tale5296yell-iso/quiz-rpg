@@ -1,26 +1,42 @@
-// 戦闘画面に出すものを、保存データから決める純粋関数（design.md 4.3〜4.13、M3 の 2.4・2.5）。
+// 戦闘画面に出すものを、保存データから決める純粋関数（design.md 4.3〜4.13、M3 の 2.4・2.5、M19 の D11・D12）。
 // 吹き出しは1度に1つ。優先順位：危険時の案内 ＞ ボスの ためる攻撃の案内（M15 の D2）＞ いやしの説明 ＞
-// チュートリアル（T1〜T3）＞ ★の意味（T4）＞ はじめての満タン（T5）＞ 新しい呪文の案内（D25、M9 の D9）。
+// チュートリアル（T1〜T3）＞ ★の意味（T4）＞ 仲間の スキルの初回（T5 の後継）＞ 新しい いそ の スキルの案内（D25）。
 // 「つよい こうげきが くる！」の札は吹き出しと別に、ためている間ずっと出す。
 // 画面が出した説明は、seenTips に画面の ID で記録する（D24）。その判定は visibleTipIds が1か所で行う。
 
 import type { BattleState, GameEvent, GenreOption, RunState, Save } from '../../data/saveSchema.ts'
 import type { Monster, Question } from '../../data/schema.ts'
 import type { GameContext } from '../../game/context.ts'
-import { isHpDanger, isWeaknessKnown, playerStatus, spellsLearnedOnWin } from '../../game/save.ts'
-import { canCast, canPrepareSpecial, healAmount, shieldAdvised } from '../../game/spells.ts'
+import { enemyStats, isChargeTurn, sweepComing } from '../../game/enemy.ts'
+import { activeFavorites, companionInfo, isFainted, isPassiveSkill } from '../../game/party.ts'
+import {
+  dangerMemberIds,
+  isFavoriteKnown,
+  isHpDanger,
+  isWeaknessKnown,
+  spellsLearnedOnWin,
+} from '../../game/save.ts'
+import { type SkillBlock, skillStatus } from '../../game/skills.ts'
+import {
+  canCast,
+  healAmount,
+  learnedSpellsOf,
+  shieldAdvised,
+  spellCooldownOf,
+} from '../../game/spells.ts'
 import { isLastStage, isRareMonster, isStageClearScene, stageAt } from '../../game/stages.ts'
 import {
-  ATTACK_SPELL_IDS,
   type AttackKind,
+  type CompanionSkillId,
   type GenreId,
   type PreparedKind,
+  SPELL_IDS,
   type SpellId,
   type Stars,
 } from '../../game/types.ts'
 import { BATTLE } from '../../text/battle.ts'
-import { say, type TextEntry } from '../../text/entry.ts'
-import { GENRE_TEXT } from '../../text/names.ts'
+import { say } from '../../text/entry.ts'
+import { COMPANION_SKILL_TEXT, GENRE_TEXT } from '../../text/names.ts'
 import { SPELL_HINT, TIPS, TUTORIAL } from '../../text/tips.ts'
 
 /** 画面が seenTips に記録する説明の ID */
@@ -30,11 +46,11 @@ export const UI_TIP = {
   weaknessDouble: 'ui:weaknessDouble',
   /** T4「★が 多いほど 難しいけど 強い 攻撃」（M9 の D9） */
   starMeaning: 'ui:starMeaning',
-  /** T5 はじめてゲージが満タン（M9 の D9） */
-  specialFull: 'ui:specialFull',
+  /** T5 の後継：はじめて仲間の スキルが使えるようになった（M19 の D12） */
+  skillFirst: 'ui:skillFirst',
   spellLearned: (spell: SpellId) => `ui:spell:${spell}`,
   spellHint: (spell: SpellId) => `ui:spellHint:${spell}`,
-  /** はじめてのステージクリアで「HP と MP が元に戻る」（M13 の D4） */
+  /** はじめてのステージクリアで「HP が元に戻る」（M13 の D4） */
   stageClear: 'ui:stageClear',
   /** ボスが はじめて ためたときの案内（たてなし／たてあり。M15 の D2） */
   chargeIntro: 'ui:chargeIntro',
@@ -46,7 +62,7 @@ const HEAL_INTRO = 'healIntro'
 
 export type BubbleId =
   | 'danger'
-  | 'dangerNoMp'
+  | 'dangerWait'
   | 'dangerCharge'
   | 'chargeIntro'
   | 'chargeShield'
@@ -55,10 +71,9 @@ export type BubbleId =
   | 'tutorialCorrectAttacks'
   | 'tutorialWeaknessDouble'
   | 'tutorialStarMeaning'
-  | 'specialFull'
+  | 'skillFirst'
   | 'spellHintMiyaburu'
   | 'spellHintFutatsukeshi'
-  | 'spellHintHinotama'
 
 export type Bubble = {
   readonly id: BubbleId
@@ -71,25 +86,53 @@ export type Bubble = {
 }
 
 /**
- * 光らせるもの。危険時・いやしの説明は［じゅもん］を光らせる（ショートカットはなくした。V4）。
- * stars：ジャンルのボタンの★（T4）、special：［ひっさつ］（T5）
+ * 光らせるもの。spells：［スキル］、stars：ジャンルのボタンの★（T4）、member：仲間の顔（スキルの初回）
  */
 export type Highlight =
   | 'spells'
   | 'weaknessField'
   | 'stars'
-  | 'special'
   | { readonly genre: GenreId }
+  | { readonly member: string }
   | null
 
+/** いそ の スキルのボタン（M19 の D6。クールタイムは答えた回数で減る） */
 export type SpellButton = {
   readonly spell: SpellId
   readonly castable: boolean
-  /** 押せない理由（押せるなら null） */
-  readonly reason: TextEntry | null
-  readonly mpCost: number
-  /** ［じゅもん］の段（たすける／こうげき。M7 の D4） */
-  readonly group: 'support' | 'attack'
+  /** 押せない理由（押せるなら null。ふりがな記法つき） */
+  readonly reason: string | null
+  /** あと何回 答えたら使えるか（0 なら待ちなし）と、使った後の待ちの長さ */
+  readonly wait: number
+  readonly waitMax: number
+}
+
+/** 仲間の顔の欄（M19 の D11。クールタイムは正解の数で減る） */
+export type MemberView = {
+  readonly id: string
+  readonly monster: Monster
+  readonly level: number
+  readonly hp: number
+  readonly maxHp: number
+  readonly fainted: boolean
+  /** 次の敵の攻撃で倒れうる（HP のバーを赤く） */
+  readonly danger: boolean
+  readonly favorite: GenreId
+  readonly skill: CompanionSkillId
+  /** 輪の粒：満ちた数と、全部の数（つれているだけで効く子は 0・0） */
+  readonly filled: number
+  readonly need: number
+  /**
+   * 顔の下の札：ready（OK!）・wait（せいかい あと N）・charged（ため中）・covering（かばう 中）・
+   * fainted（きぜつ）・passive（つれているだけで効く）
+   */
+  readonly state: 'ready' | 'wait' | 'charged' | 'covering' | 'fainted' | 'passive'
+  /** 今 押して使える */
+  readonly usable: boolean
+  /** 使えない理由（ふりがな記法つき。使えるなら null） */
+  readonly reason: string | null
+  /** そっと光らせる（使えるのに放っておいた・スキルの初回の案内） */
+  readonly glow: boolean
 }
 
 export type GenreButton = {
@@ -97,6 +140,10 @@ export type GenreButton = {
   readonly stars: Stars | null
   /** 判明している弱点のジャンル */
   readonly isWeakness: boolean
+  /** 気絶していない つれている子の得意（＋1） */
+  readonly isFavorite: boolean
+  /** 判明している敵の得意（−1。N13） */
+  readonly isResisted: boolean
 }
 
 export type ChoiceButton = {
@@ -109,24 +156,11 @@ export type ChoiceButton = {
 export type AttackSummary = {
   readonly damage: number
   readonly kind: AttackKind
+  /** ため を出した仲間の ID（ため でなければ null） */
+  readonly by: string | null
   readonly weakness: boolean
-}
-
-/** ひっさつ のゲージと［ひっさつ］のボタン（M7 の D13） */
-export type SpecialView = {
-  readonly gauge: number
-  readonly gaugeMax: number
-  readonly prepared: PreparedKind | null
-  /** 今［ひっさつ］を押せる（ジャンル選択で満タン、ため の枠が空き） */
-  readonly canPrepare: boolean
-  /**
-   * ［ひっさつ］のボタンの状態（M9 の D8）：ready（押せる）、charged（ためた）、off（押しても ためない）。
-   * off のとき押したら reason を1行出す（出題中なら「ジャンルを えらぶ まえに つかえるよ」）
-   */
-  readonly button: 'ready' | 'charged' | 'off'
-  readonly reason: TextEntry | null
-  /** 光らせない（チュートリアル戦では案内しないので、満タンでも光らせない。M9 の D9） */
-  readonly quiet: boolean
+  readonly favorite: boolean
+  readonly resisted: boolean
 }
 
 export type BattleView = {
@@ -134,24 +168,31 @@ export type BattleView = {
   readonly battle: BattleState
   readonly run: RunState
   readonly weakness: GenreId | null
-  readonly player: {
-    readonly name: string
-    readonly level: number
-    readonly hp: number
-    readonly maxHp: number
-    readonly mp: number
-    readonly maxMp: number
-  }
+  /** 判明している敵の得意（N13） */
+  readonly enemyFavorite: GenreId | null
+  /** 敵の HP のバーの最大（難易度の倍率の後。知恵比べでは勝つのに要る正解の数） */
+  readonly enemyMaxHp: number
+  /** 知恵比べ：あと何問 正解で勝つか（知恵比べでなければ null） */
+  readonly tutorialLeft: number | null
+  readonly playerName: string
+  readonly members: readonly MemberView[]
   readonly combo: number
-  readonly special: SpecialView
+  /** 次の正解に乗る ため（2ばい・ほしあげ）と、出した仲間 */
+  readonly prepared: { readonly kind: PreparedKind; readonly by: string } | null
+  /** かばう を出している仲間 */
+  readonly coverBy: string | null
   readonly danger: boolean
   /** ボスが ためている（次の敵の番は つよい こうげき。M15 の D2） */
   readonly charging: boolean
+  /** 次の敵の番は ぬしの全体攻撃（予告の札。M19、いその決定 2026-12-11） */
+  readonly sweepComing: boolean
+  /** 次の敵の番は ぬしが ちからを ためる番（攻撃しない。次の札で、狙われる仲間を出さない） */
+  readonly chargeTurnComing: boolean
   /** まもりのたてが立っている */
   readonly shield: boolean
   /** 相手がエリアのレアモンスター（戦闘中、まわりに金のきらめき。M16 の D3） */
   readonly rare: boolean
-  /** 光らせる呪文（シートの中。新しい呪文の案内・危険時・ためる攻撃の案内） */
+  /** 光らせる いそ の スキル（窓の中。新しいスキルの案内・危険時・ためる攻撃の案内） */
   readonly glowSpell: SpellId | null
   readonly genres: readonly GenreButton[]
   readonly question: Question | null
@@ -170,7 +211,7 @@ export type BattleView = {
     readonly isBoss: boolean
     readonly lastStage: boolean
   }
-  /** 習得した呪文（たすける の段が先、こうげき の段が後。いやし は先頭） */
+  /** 覚えた いそ の スキル（知恵比べでは空） */
   readonly spells: readonly SpellButton[]
   readonly bubble: Bubble | null
   readonly highlight: Highlight
@@ -183,37 +224,63 @@ function findEvent<T extends GameEvent['type']>(
   return events.find((e): e is Extract<GameEvent, { type: T }> => e.type === type)
 }
 
-function spellReason(save: Save, spell: SpellId, ctx: GameContext): TextEntry | null {
+function spellReason(save: Save, spell: SpellId, ctx: GameContext): string | null {
   if (canCast(save, spell, ctx)) return null
   const run = save.run
   const battle = run?.battle
-  if (run === null || battle === null || battle === undefined) return BATTLE.reasonNotNow
-  if (battle.phase !== 'selectGenre' && battle.phase !== 'question') return BATTLE.reasonNotNow
-  if (run.mp < ctx.balance.spells[spell].mpCost) return BATTLE.reasonMp
-  if (spell === 'iyashi') return BATTLE.reasonHpFull
-  if (spell === 'miyaburu') return BATTLE.reasonKnown
+  if (run === null || battle === null || battle === undefined) return say(BATTLE.reasonNotNow)
+  if (battle.phase !== 'selectGenre' && battle.phase !== 'question') return say(BATTLE.reasonNotNow)
+  const wait = spellCooldownOf(save, spell)
+  if (wait > 0) return say(BATTLE.spellWaitNote, { n: wait })
+  if (spell === 'iyashi') return say(BATTLE.reasonHpFull)
+  if (spell === 'miyaburu') return say(BATTLE.reasonKnown)
   if (spell === 'futatsukeshi') {
-    if (battle.phase === 'selectGenre') return BATTLE.reasonQuestionOnly
-    if ((battle.current?.removed.length ?? 0) > 0) return BATTLE.reasonUsed
-  }
-  if (spell === 'hinotama') {
-    if (battle.phase !== 'selectGenre') return BATTLE.reasonSelectOnly
-    if (battle.prepared !== null) return BATTLE.reasonPrepared
+    if (battle.phase === 'selectGenre') return say(BATTLE.reasonQuestionOnly)
+    if ((battle.current?.removed.length ?? 0) > 0) return say(BATTLE.reasonUsed)
   }
   if (spell === 'yobinaoshi' || spell === 'mamorinotate') {
-    if (battle.phase !== 'selectGenre') return BATTLE.reasonSelectOnly
-    if (battle.isTutorial) return BATTLE.reasonNotNow
-    if (spell === 'yobinaoshi' && battle.rerolled) return BATTLE.reasonUsed
-    if (spell === 'yobinaoshi') return BATTLE.reasonFewGenres
-    if (battle.shield) return BATTLE.reasonShieldUp
+    if (battle.phase !== 'selectGenre') return say(BATTLE.reasonSelectOnly)
+    if (battle.isTutorial) return say(BATTLE.reasonNotNow)
+    if (spell === 'yobinaoshi' && battle.rerolled) return say(BATTLE.reasonUsed)
+    if (spell === 'yobinaoshi') return say(BATTLE.reasonFewGenres)
+    if (battle.shield) return say(BATTLE.reasonShieldUp)
   }
-  return BATTLE.reasonNotNow
+  return say(BATTLE.reasonNotNow)
 }
 
-/** いやしが むだなく効く HP か（回復量の分だけ減っている。4.13 のいやしの説明と同じ考え方） */
+/** 仲間の スキルを使えない理由（ふりがな記法つき） */
+function skillReason(block: SkillBlock, skill: CompanionSkillId, cooldown: number): string {
+  switch (block) {
+    case 'passive':
+      return say(BATTLE.reasonPassive)
+    case 'fainted':
+      return say(BATTLE.faintedLabel)
+    case 'cooldown':
+      return say(BATTLE.memberWaitNote, { n: cooldown })
+    case 'used':
+      return say(BATTLE.reasonUsed)
+    case 'slot':
+      return say(BATTLE.reasonPrepared)
+    case 'noEffect':
+      return say(BATTLE.reasonNoEffect)
+    case 'phase':
+      // ため の型・とくいよび は、ジャンルを選ぶ前だけ
+      return skill === 'cover' || skill === 'quickRead' || skill === 'resetAllies'
+        ? say(BATTLE.reasonNotNow)
+        : say(BATTLE.reasonSelectOnly)
+    case 'tutorial':
+      return say(BATTLE.reasonNotNow)
+  }
+}
+
+/** いやしが むだなく効く HP の子がいるか（回復量の分だけ減っている。4.13 のいやしの説明と同じ考え方） */
 function healIsWorthIt(save: Save, run: RunState, ctx: GameContext): boolean {
-  const { maxHp } = playerStatus(save, ctx.balance)
-  return run.hp <= maxHp - healAmount(maxHp, ctx.balance)
+  return run.members.some((m) => {
+    const info = companionInfo(save, m.id, ctx)
+    return (
+      info !== null && !isFainted(m) && m.hp <= info.maxHp - healAmount(info.maxHp, ctx.balance)
+    )
+  })
 }
 
 function bubble(id: BubbleId, text: string, place: Bubble['place'], tipId: string | null): Bubble {
@@ -228,12 +295,13 @@ function bubbleOf(
   run: RunState,
   battle: BattleState,
   monster: Monster,
+  members: readonly MemberView[],
   ctx: GameContext,
 ): Shown {
   const seen = save.tutorial.seenTips
-  const { spells } = playerStatus(save, ctx.balance)
+  const learned = learnedSpellsOf(save, ctx.balance)
   const place: Bubble['place'] = battle.phase === 'selectGenre' ? 'message' : 'enemy'
-  // たてを勧めるのは、唱えた後も いやし の分の MP が残るときだけ（sim のボットと同じ判断）
+  // たてを勧めるのは、たてが使えて、いやし も すぐ使えるときだけ（sim のボットと同じ判断）
   const canShield = shieldAdvised(save, ctx)
 
   // 1. 危険時の案内（毎回）。ボスが ためていて たてを勧められるなら、たてを勧める（M15 の D2）
@@ -245,18 +313,16 @@ function bubbleOf(
         glow: 'mamorinotate',
       }
     }
-    const canHeal = spells.includes('iyashi') && run.mp >= ctx.balance.spells.iyashi.mpCost
-    return canHeal
+    return canCast(save, 'iyashi', ctx)
       ? {
           bubble: bubble('danger', say(BATTLE.danger), place, null),
           highlight: 'spells',
           glow: 'iyashi',
         }
-      : { bubble: bubble('dangerNoMp', say(BATTLE.dangerNoMp), place, null), highlight: null }
+      : { bubble: bubble('dangerWait', say(BATTLE.dangerWait), place, null), highlight: null }
   }
 
-  // 1.5 ボスが はじめて ためたジャンル選択（1回ずつ。M15 の D2）。たてを唱えられれば たて、
-  // たてを覚えていなければ いやし で そなえる案内
+  // 1.5 ボスが はじめて ためたジャンル選択（1回ずつ。M15 の D2）
   if (battle.phase === 'selectGenre' && battle.charging && !battle.shield) {
     if (canShield && !seen.includes(UI_TIP.chargeShield)) {
       return {
@@ -265,8 +331,8 @@ function bubbleOf(
         glow: 'mamorinotate',
       }
     }
-    if (!spells.includes('mamorinotate') && !seen.includes(UI_TIP.chargeIntro)) {
-      // いやし を勧めるのは、むだなく効く HP のときだけ（4.13。満タン近くで MP を使い切らせない。M16 の計画レビューの必須）
+    if (!learned.includes('mamorinotate') && !seen.includes(UI_TIP.chargeIntro)) {
+      // いやし を勧めるのは、むだなく効く HP のときだけ（4.13。M16 の計画レビューの必須）
       const healNow = canCast(save, 'iyashi', ctx) && healIsWorthIt(save, run, ctx)
       return healNow
         ? {
@@ -294,7 +360,7 @@ function bubbleOf(
     }
   }
 
-  // 3. チュートリアル（T1〜T4。D25）
+  // 3. チュートリアル（知恵比べ。T1・T2。D25・M19 の D9）
   if (battle.isTutorial) {
     const weakness = monster.weakness
     if (battle.phase === 'selectGenre' && !battle.weaknessHit) {
@@ -307,14 +373,12 @@ function bubbleOf(
       }
     }
     if (battle.phase === 'question' && battle.questionCount === 1) {
-      return {
-        bubble: bubble('tutorialCorrectAttacks', say(TUTORIAL.correctAttacks), place, null),
-        highlight: null,
-      }
+      const text = say(TUTORIAL.correctAttacks, { n: ctx.balance.tutorial.correctToWin })
+      return { bubble: bubble('tutorialCorrectAttacks', text, place, null), highlight: null }
     }
   }
 
-  // T3：弱点にはじめて正解した結果表示（1回だけ。チュートリアル戦で弱点に当てなかった子にも出す）
+  // T3：弱点にはじめて正解した結果表示（1回だけ）
   if (
     battle.phase === 'result' &&
     findEvent(save.events, 'playerAttack')?.weakness === true &&
@@ -331,8 +395,7 @@ function bubbleOf(
     }
   }
 
-  // T4：★の意味（弱点にはじめて正解した後の、はじめてのジャンル選択。チュートリアル戦で弱点に当てなかった子は、
-  // 次の戦闘の最初のジャンル選択。★の先出しがオフなら出さない。M9 の D9）
+  // T4：★の意味（M9 の D9）
   if (
     battle.phase === 'selectGenre' &&
     !seen.includes(UI_TIP.starMeaning) &&
@@ -345,24 +408,24 @@ function bubbleOf(
     }
   }
 
-  // T5：はじめてゲージが満タン（チュートリアル戦では案内しない。plan-v0.2 2章）
+  // T5 の後継：はじめて仲間の スキルが使えるようになったジャンル選択（M19 の D12）
+  const firstUsable = members.find((m) => m.usable)
   if (
     battle.phase === 'selectGenre' &&
     !battle.isTutorial &&
-    !seen.includes(UI_TIP.specialFull) &&
-    canPrepareSpecial(save, ctx)
+    !seen.includes(UI_TIP.skillFirst) &&
+    firstUsable !== undefined
   ) {
     return {
-      bubble: bubble('specialFull', say(TIPS.specialFull), place, UI_TIP.specialFull),
-      highlight: 'special',
+      bubble: bubble('skillFirst', say(TIPS.skillFirst), place, UI_TIP.skillFirst),
+      highlight: { member: firstUsable.id },
     }
   }
 
-  // 4. 新しい呪文の案内（D26）。ひのたま は、覚えたイベントではなく「習得済みで未読」で出す（M7 の D14）
+  // 4. 新しい いそ の スキルの案内（D26）
   const hints: readonly { spell: SpellId; when: BattleState['phase']; id: BubbleId }[] = [
     { spell: 'miyaburu', when: 'selectGenre', id: 'spellHintMiyaburu' },
     { spell: 'futatsukeshi', when: 'question', id: 'spellHintFutatsukeshi' },
-    { spell: 'hinotama', when: 'selectGenre', id: 'spellHintHinotama' },
   ]
   for (const { spell, when, id } of hints) {
     const hint = SPELL_HINT[spell]
@@ -374,12 +437,68 @@ function bubbleOf(
   return { bubble: null, highlight: null }
 }
 
-function genreButtons(options: readonly GenreOption[], weakness: GenreId | null): GenreButton[] {
+function genreButtons(
+  options: readonly GenreOption[],
+  weakness: GenreId | null,
+  favorites: readonly GenreId[],
+  enemyFavorite: GenreId | null,
+): GenreButton[] {
   return options.map((o) => ({
     genre: o.genre,
     stars: o.stars ?? null,
     isWeakness: weakness !== null && o.genre === weakness,
+    isFavorite: favorites.includes(o.genre),
+    isResisted: enemyFavorite !== null && o.genre === enemyFavorite,
   }))
+}
+
+/** 顔の欄（つれている順） */
+function memberViews(
+  save: Save,
+  run: RunState,
+  battle: BattleState,
+  ctx: GameContext,
+): MemberView[] {
+  const danger = dangerMemberIds(save, ctx)
+  const idle = run.readyIdle >= ctx.balance.party.idleGlowTurns
+  return run.members.flatMap((m): MemberView[] => {
+    const info = companionInfo(save, m.id, ctx)
+    if (info === null) return []
+    const skill = info.monster.skill
+    const passive = isPassiveSkill(skill)
+    const fainted = isFainted(m)
+    const status = skillStatus(save, m.id, ctx)
+    const state: MemberView['state'] = fainted
+      ? 'fainted'
+      : passive
+        ? 'passive'
+        : battle.prepared?.by === m.id
+          ? 'charged'
+          : battle.cover?.by === m.id
+            ? 'covering'
+            : m.cooldown > 0
+              ? 'wait'
+              : 'ready'
+    return [
+      {
+        id: m.id,
+        monster: info.monster,
+        level: info.level,
+        hp: m.hp,
+        maxHp: info.maxHp,
+        fainted,
+        danger: danger.includes(m.id),
+        favorite: info.monster.favorite,
+        skill,
+        filled: passive ? 0 : info.cooldown - Math.min(m.cooldown, info.cooldown),
+        need: passive ? 0 : info.cooldown,
+        state,
+        usable: status.usable,
+        reason: status.usable ? null : skillReason(status.reason, skill, m.cooldown),
+        glow: status.usable && idle,
+      },
+    ]
+  })
 }
 
 /** 戦闘画面の見え方。戦闘中でなければ null */
@@ -389,8 +508,8 @@ export function battleView(save: Save, ctx: GameContext): BattleView | null {
   if (run === null || battle === null || battle === undefined) return null
   const monster = ctx.index.monsterById.get(battle.monsterId)
   if (monster === undefined) return null
-  const status = playerStatus(save, ctx.balance)
   const weakness = isWeaknessKnown(save, monster.id) ? monster.weakness : null
+  const enemyFavorite = isFavoriteKnown(save, monster.id) ? monster.favorite : null
   const current = battle.current
   const answered = current?.answered ?? null
   const choices: ChoiceButton[] =
@@ -409,63 +528,56 @@ export function battleView(save: Save, ctx: GameContext): BattleView | null {
                   : null,
         }))
   const attack = findEvent(save.events, 'playerAttack')
-  const attackSpells: readonly SpellId[] = ATTACK_SPELL_IDS
-  const spellButtons: SpellButton[] = status.spells
-    .map(
-      (spell): SpellButton => ({
+  const learned = learnedSpellsOf(save, ctx.balance)
+  const spellButtons: SpellButton[] = battle.isTutorial
+    ? []
+    : SPELL_IDS.filter((spell) => learned.includes(spell)).map((spell) => ({
         spell,
         castable: canCast(save, spell, ctx),
         reason: spellReason(save, spell, ctx),
-        mpCost: ctx.balance.spells[spell].mpCost,
-        group: attackSpells.includes(spell) ? 'attack' : 'support',
-      }),
-    )
-    .sort((a, b) => (a.group === b.group ? 0 : a.group === 'support' ? -1 : 1))
-  const { bubble: shown, highlight, glow } = bubbleOf(save, run, battle, monster, ctx)
-  const canPrepare = canPrepareSpecial(save, ctx)
-  const gaugeMax = ctx.balance.special.gaugeMax
-  const specialButton: SpecialView['button'] =
-    battle.prepared === 'special' ? 'charged' : canPrepare ? 'ready' : 'off'
-  const specialReason: TextEntry | null =
-    specialButton !== 'off'
-      ? null
-      : run.gauge < gaugeMax
-        ? BATTLE.specialNotFull
-        : battle.prepared !== null
-          ? BATTLE.reasonPrepared
-          : BATTLE.specialNotNow
+        wait: spellCooldownOf(save, spell),
+        waitMax: ctx.balance.spells[spell].cooldown,
+      }))
+  const members = memberViews(save, run, battle, ctx)
+  const shown = bubbleOf(save, run, battle, monster, members, ctx)
+  const highlightMember =
+    shown.highlight !== null && typeof shown.highlight === 'object' && 'member' in shown.highlight
+      ? shown.highlight.member
+      : null
+  const area = ctx.index.areaById.get(run.areaId)
   return {
     monster,
     battle,
     run,
     weakness,
-    player: {
-      name: save.profile.name,
-      level: status.level,
-      hp: run.hp,
-      maxHp: status.maxHp,
-      mp: run.mp,
-      maxMp: status.maxMp,
-    },
+    enemyFavorite,
+    enemyMaxHp: battle.isTutorial
+      ? ctx.balance.tutorial.correctToWin
+      : enemyStats(monster, battle.difficulty, ctx.balance).hp,
+    tutorialLeft: battle.isTutorial ? battle.enemyHp : null,
+    playerName: save.profile.name,
+    members: members.map((m) => (m.id === highlightMember ? { ...m, glow: true } : m)),
     combo: run.combo,
-    special: {
-      gauge: run.gauge,
-      gaugeMax,
-      prepared: battle.prepared,
-      canPrepare,
-      button: specialButton,
-      reason: specialReason,
-      quiet: battle.isTutorial,
-    },
+    prepared:
+      battle.prepared === null ? null : { kind: battle.prepared.kind, by: battle.prepared.by },
+    // かばう の子が気絶していたら、敵の番では かばわない（run.ts の enemyTurn は気絶した子を除く。実装レビュー）
+    coverBy: coverer(battle.cover, members),
     danger: isHpDanger(save, ctx),
     charging: battle.charging,
+    sweepComing: sweepComing(monster, battle.enemyTurns, battle.charging, ctx.balance),
+    chargeTurnComing: isChargeTurn(monster, battle.enemyTurns + 1, battle.charging, ctx.balance),
     shield: battle.shield,
-    rare: (() => {
-      const area = ctx.index.areaById.get(run.areaId)
-      return area !== undefined && isRareMonster(area, monster.id)
-    })(),
-    glowSpell: glow ?? null,
-    genres: battle.phase === 'selectGenre' ? genreButtons(battle.genreOptions, weakness) : [],
+    rare: area !== undefined && isRareMonster(area, monster.id),
+    glowSpell: shown.glow ?? null,
+    genres:
+      battle.phase === 'selectGenre'
+        ? genreButtons(
+            battle.genreOptions,
+            weakness,
+            battle.isTutorial ? [] : activeFavorites(run.members, ctx),
+            enemyFavorite,
+          )
+        : [],
     question: current?.question ?? null,
     choices,
     result:
@@ -480,31 +592,33 @@ export function battleView(save: Save, ctx: GameContext): BattleView | null {
                 : {
                     damage: attack.damage,
                     kind: attack.kind,
+                    by: attack.by,
                     weakness: attack.weakness,
+                    favorite: attack.favorite,
+                    resisted: attack.resisted,
                   },
           }
         : null,
     progress: {
       defeated: run.defeatedCount,
-      stages: (() => {
-        const area = ctx.index.areaById.get(run.areaId)
-        return (area === undefined ? undefined : stageAt(area, run.stageIndex))?.zakoCount ?? 0
-      })(),
-      lastStage: (() => {
-        const area = ctx.index.areaById.get(run.areaId)
-        return area === undefined || isLastStage(area, run.stageIndex)
-      })(),
+      stages: (area === undefined ? undefined : stageAt(area, run.stageIndex))?.zakoCount ?? 0,
+      lastStage: area === undefined || isLastStage(area, run.stageIndex),
       isBoss: battle.isBoss,
     },
     spells: spellButtons,
-    bubble: shown,
-    highlight,
+    bubble: shown.bubble,
+    highlight: shown.highlight,
   }
+}
+
+/** 仲間の スキルの名前（ふりがな記法つき） */
+export function skillName(skill: CompanionSkillId): string {
+  return say(COMPANION_SKILL_TEXT[skill].name)
 }
 
 /**
  * 今の画面に出ている、seenTips に記録する説明の ID（D24）。画面と reducer の両方がこれを使う。
- * 戦闘中は吹き出し、勝利・敗北の画面では覚えた呪文の説明。
+ * 戦闘中は吹き出し、勝利・敗北の画面では覚えたスキルの説明。
  */
 export function visibleTipIds(save: Save, ctx: GameContext): string[] {
   const battle = save.run?.battle
@@ -523,10 +637,8 @@ export function visibleTipIds(save: Save, ctx: GameContext): string[] {
   return tipId === null ? [] : [tipId]
 }
 
-/** ひのたま の強さ（「ダメージ +2」「ダメージ 2倍」。呪文のシートと唱えたときの文に入れる） */
-export function hinotamaBoost(balance: GameContext['balance']): string {
-  const h = balance.spells.hinotama
-  return h.effect === 'plus'
-    ? say(BATTLE.hinotamaPlus, { n: h.plus })
-    : say(BATTLE.hinotamaDouble, { n: h.multiplier })
+/** 敵の番で かばう 仲間（気絶していない子だけ。run.ts の enemyTurn と同じ決め方） */
+function coverer(cover: BattleState['cover'], members: readonly MemberView[]): string | null {
+  if (cover === null) return null
+  return members.some((m) => m.id === cover.by && !m.fainted) ? cover.by : null
 }

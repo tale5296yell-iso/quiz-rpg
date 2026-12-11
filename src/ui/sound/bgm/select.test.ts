@@ -15,18 +15,19 @@ const cue = (kind: CueKind): Cue => ({
   effect: 'none',
   amount: null,
   enemyHp: 1,
-  hp: 1,
-  mp: 0,
+  members: [],
+  targets: [],
+  targetAmounts: [],
   weaknessKnown: false,
+  favoriteKnown: false,
   combo: 0,
-  gauge: 0,
   prepared: null,
   shield: false,
   charging: false,
-  level: 1,
-  maxHp: 1,
-  maxMp: 0,
   attackKind: null,
+  favorite: false,
+  attacker: null,
+  attackStyle: null,
   praise: null,
   typed: false,
   rare: false,
@@ -48,6 +49,11 @@ describe('bgmOf', () => {
     for (const screen of ['title', 'select', 'create'] as const) {
       expect(bgmOf(screen, null, null)).toEqual({ id: 'title', delayMs: 0 })
     }
+  })
+
+  it('ステージ一覧は、そのエリアの曲（エリアが分からなければ map）', () => {
+    expect(bgmOf('stages', zako, null, 'forest')).toEqual({ id: 'forest', delayMs: 0 })
+    expect(bgmOf('stages', zako, null, null)).toEqual({ id: 'map', delayMs: 0 })
   })
 
   it('地図・ステータス・図鑑は map', () => {

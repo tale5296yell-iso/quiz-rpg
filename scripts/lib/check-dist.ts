@@ -40,7 +40,7 @@ const RAW_ART_EXTENSIONS: readonly string[] = ['.png', '.jpg', '.jpeg']
  * DebugPanel（?debug）と、絵の確認の画面 ArtGallery（?art。M8 の C11）
  */
 export const DEV_MARKERS_BY_FILE: Readonly<Record<string, readonly string[]>> = {
-  'src/dev/DebugPanel.tsx': ['じぶんの HP を 1', 'ボスの まえへ'],
+  'src/dev/DebugPanel.tsx': ['なかまの HP を 1', 'ボスの まえへ'],
   'src/dev/ArtGallery.tsx': ['座標を 重ねる'],
 }
 export const DEV_MARKERS: readonly string[] = Object.values(DEV_MARKERS_BY_FILE).flat()

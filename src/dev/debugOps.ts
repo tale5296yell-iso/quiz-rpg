@@ -5,11 +5,50 @@
 import type { Save } from '../data/saveSchema.ts'
 import type { Area } from '../data/schema.ts'
 import { areaMonsterIds, lastStageIndex, stageAt } from '../game/stages.ts'
+import { PARTY_SIZE_MAX } from '../game/types.ts'
 
-/** じぶんの HP を指定の値にする（危険時の案内や、負けの流れを確かめる） */
-export function setPlayerHp(save: Save, hp: number): Save {
-  if (save.run === null || save.run.hp === hp) return save
-  return { ...save, run: { ...save.run, hp } }
+/** つれている仲間の HP を指定の値にする（気絶している子は そのまま。危険時の案内や、負けの流れを確かめる） */
+export function setMembersHp(save: Save, hp: number): Save {
+  const run = save.run
+  if (run === null || run.members.every((m) => m.hp === 0 || m.hp === hp)) return save
+  return {
+    ...save,
+    run: { ...run, members: run.members.map((m) => (m.hp === 0 ? m : { ...m, hp })) },
+  }
+}
+
+/** 仲間のスキルと いそ の スキルの待ちを 0 にする（スキルの演出を確かめる。M19 の D16） */
+export function fillSkills(save: Save): Save {
+  const run = save.run
+  if (run === null) return save
+  return {
+    ...save,
+    run: {
+      ...run,
+      members: run.members.map((m) => ({ ...m, cooldown: 0 })),
+      spellCooldowns: {},
+    },
+  }
+}
+
+/**
+ * 仲間を1匹足す（candidates の中で、まだ仲間でない最初の子。顔ぶれに空きがあれば入れる。M19 の D16）。
+ * 進行中の run の顔ぶれは変えない（次のステージから）
+ */
+export function addCompanion(save: Save, candidates: readonly string[]): Save {
+  const owned = new Set(save.progress.companions.map((c) => c.id))
+  const id = candidates.find((c) => !owned.has(c))
+  if (id === undefined) return save
+  const party =
+    save.progress.party.length < PARTY_SIZE_MAX ? [...save.progress.party, id] : save.progress.party
+  return {
+    ...save,
+    progress: {
+      ...save.progress,
+      companions: [...save.progress.companions, { id, exp: 0 }],
+      party,
+    },
+  }
 }
 
 /** てきの HP を指定の値にする（次の正解で倒せるように） */
@@ -20,10 +59,16 @@ export function setEnemyHp(save: Save, hp: number): Save {
   return { ...save, run: { ...save.run, battle: { ...battle, enemyHp: hp } } }
 }
 
-/** 経験値を足す（レベルと呪文の表示を確かめる） */
+/** 仲間みんなに経験値を足す（レベルと進化の表示を確かめる） */
 export function addExp(save: Save, amount: number): Save {
-  if (amount === 0) return save
-  return { ...save, progress: { ...save.progress, exp: save.progress.exp + amount } }
+  if (amount === 0 || save.progress.companions.length === 0) return save
+  return {
+    ...save,
+    progress: {
+      ...save.progress,
+      companions: save.progress.companions.map((c) => ({ ...c, exp: c.exp + amount })),
+    },
+  }
 }
 
 /**
@@ -31,16 +76,41 @@ export function addExp(save: Save, amount: number): Save {
  * （修復の検査で run が捨てられないように）
  */
 export function skipToBoss(save: Save, area: Area): Save {
-  const run = save.run
   const last = lastStageIndex(area)
   const stage = stageAt(area, last)
-  if (run === null || stage === undefined) return save
+  if (stage === undefined) return save
+  // ボスのステージの鍵を外す：前のステージを クリアしたことにする（記録があれば そのまま。いその指摘 2026-12-11）
+  const record = save.records[area.id] ?? { clears: 0, stages: {}, boss: null }
+  const cleared = {
+    clears: 1,
+    bestCombo: 3,
+    fewestQuestions: 8,
+    noDamageClear: false,
+    missions: [true, false, false],
+  }
+  const stages = Object.fromEntries(
+    Array.from({ length: last }, (_, i) => [String(i), record.stages[String(i)] ?? cleared]),
+  )
+  const unlocked: Save = {
+    ...save,
+    records: { ...save.records, [area.id]: { ...record, stages } },
+    progress: {
+      ...save.progress,
+      reachedStage: {
+        ...save.progress.reachedStage,
+        [area.id]: Math.max(save.progress.reachedStage[area.id] ?? 0, last),
+      },
+    },
+  }
+  // ステージの外（ステージを選ぶ画面）からなら、鍵を外すだけ（ボスのステージに入ってから、もう一度押す）
+  const run = save.run
+  if (run === null || run.areaId !== area.id) return unlocked
   const zakoIds = Array.from(
     { length: stage.zakoCount },
     (_, i) => stage.monsterIds[i % stage.monsterIds.length] ?? area.bossId,
   )
   return {
-    ...save,
+    ...unlocked,
     run: { ...run, stageIndex: last, zakoIds, defeatedCount: stage.zakoCount, battle: null },
   }
 }
@@ -66,7 +136,7 @@ export function clearNextArea(save: Save, areas: readonly Area[]): Save {
   const met = Object.fromEntries(
     areaMonsterIds(next).map((id) => [
       id,
-      save.bestiary[id] ?? { status: 'met' as const, defeated: 1 },
+      save.bestiary[id] ?? { status: 'met' as const, defeated: 1, favoriteKnown: false },
     ]),
   )
   return {

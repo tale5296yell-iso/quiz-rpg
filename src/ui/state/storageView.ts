@@ -2,7 +2,7 @@
 
 import type { Save } from '../../data/saveSchema.ts'
 import type { Balance } from '../../game/balance.ts'
-import { playerStatus } from '../../game/save.ts'
+import { highestCompanionLevel } from '../../game/party.ts'
 import type { TextEntry } from '../../text/entry.ts'
 import { STORAGE } from '../../text/screens.ts'
 import type { AppState } from './appState.ts'
@@ -70,7 +70,7 @@ export type ImportConfirmView = {
 }
 
 function summary(save: Save, balance: Balance): SaveSummary {
-  return { level: playerStatus(save, balance).level, updatedAt: save.updatedAt }
+  return { level: highestCompanionLevel(save, balance) ?? 1, updatedAt: save.updatedAt }
 }
 
 /** 上書きの確かめに出すもの（M4 の 2.7） */

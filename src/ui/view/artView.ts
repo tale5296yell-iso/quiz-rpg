@@ -156,3 +156,61 @@ export function areaSheetArt(
   if (backdrop === undefined || backdrop.kind !== 'sheet' || url === null) return null
   return { url, aspect: backdrop.aspect }
 }
+
+/** 顔の丸（仲間の顔・ごほうびの印など）の絵の出し方：背景の大きさと位置（%）。M19 の D11 */
+export type MonsterFaceView =
+  | { readonly kind: 'emoji'; readonly emoji: string }
+  | {
+      readonly kind: 'image'
+      readonly url: string
+      /** background-size の横幅（丸の幅に対する %） */
+      readonly sizePct: number
+      /** background-position（%） */
+      readonly xPct: number
+      readonly yPct: number
+    }
+
+/** 顔の幅（絵の幅に対する割合）は、目の幅の何倍か・下限・上限 */
+const FACE_PER_EYES = 4
+const FACE_MIN = 0.5
+const FACE_MAX = 1
+/** 顔の中心は、目の中心から目の高さの何倍下か */
+const FACE_BELOW_EYES = 0.6
+
+/**
+ * 顔の丸に出す範囲（画像は増やさず、今の絵から切り出す。M19 の D11・【M18 後 ④】）。
+ * 目の位置（まばたきの eyes）から顔の幅と中心を決め、その中心が丸の中心に来る背景の位置を出す。
+ * 目のデータがなければ、絵の全体を丸に収める
+ */
+export function monsterFaceView(
+  art: MonsterArt,
+  catalog: ArtCatalog,
+  urls: ArtUrls,
+  failed: readonly string[],
+): MonsterFaceView {
+  const view = monsterArtView(art, catalog, urls, failed)
+  if (view.kind === 'emoji') return view
+  const set = art.image === undefined ? undefined : catalog.monsters[art.image]
+  const eyes = set?.eyes
+  if (eyes === undefined) {
+    // 全体を収める（幅か高さの長い方を丸に合わせ、下の中央にそろえる）
+    const sizePct = view.aspect >= 1 ? 100 : 100 * view.aspect
+    return { kind: 'image', url: view.still, sizePct, xPct: 50, yPct: 100 }
+  }
+  const width = Math.min(FACE_MAX, Math.max(FACE_MIN, eyes.rx * FACE_PER_EYES))
+  const cx = eyes.x
+  const cy = eyes.y + eyes.ry * FACE_BELOW_EYES
+  // 絵の大きさ（丸の幅を1として）：横 zx、縦 zy
+  const zx = 1 / width
+  const zy = zx / view.aspect
+  // 背景の位置 p は「絵の p の点を丸の p の点に重ねる」ので、絵の c の点が丸の中心に来る p を解く
+  const place = (c: number, z: number) =>
+    z <= 1 ? 50 : Math.min(100, Math.max(0, ((c * z - 0.5) / (z - 1)) * 100))
+  return {
+    kind: 'image',
+    url: view.still,
+    sizePct: zx * 100,
+    xPct: place(cx, zx),
+    yPct: place(cy, zy),
+  }
+}

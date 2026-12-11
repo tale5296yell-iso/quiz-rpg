@@ -3,7 +3,16 @@
 
 import { describe, expect, it } from 'vitest'
 import { fixtureContent } from '../../tests/fixtures/content.ts'
-import { act, battleOf, fightUntilEnd, fresh, runOf, veteran } from '../../tests/fixtures/play.ts'
+import {
+  act,
+  battleOf,
+  FIRST_COMPANION,
+  fightUntilEnd,
+  fresh,
+  runOf,
+  startAction,
+  veteran,
+} from '../../tests/fixtures/play.ts'
 import { type Save, SaveSchema } from '../data/saveSchema.ts'
 import type { Monster } from '../data/schema.ts'
 import { BALANCE } from './balance.ts'
@@ -20,6 +29,10 @@ const RARE: Monster = {
   attack: 1,
   exp: 18,
   weakness: 'nazonazo',
+  favorite: 'rika',
+  skill: 'shards',
+  hpType: 'frail',
+  attackStyle: 'strike',
   art: { emoji: '🍀' },
   description: 'めずらしい',
 }
@@ -45,7 +58,7 @@ const explorer = (): Save => {
 }
 
 const startStage = (save: Save, ctx: GameContext, stageIndex: number, seed: number) =>
-  act(save, { type: 'startStage', areaId: 'forest', stageIndex, seed }, ctx)
+  act(save, startAction(save, seed, 'forest', stageIndex), ctx)
 
 describe('レアの出方（pickZakoIds）', () => {
   it('割合 1 なら、ステージの並びのちょうど1体がレアになる', () => {
@@ -118,10 +131,11 @@ describe('レアとの戦いと保存（保存の形は v5 のまま）', () => 
     expect(battleOf(save).monsterId).toBe(RARE.id)
     expect(ids).toContain(RARE.id)
     expect(SaveSchema.safeParse(save).success).toBe(true)
-    const expBefore = save.progress.exp
+    const expOf = (s: Save) => s.progress.companions.find((c) => c.id === FIRST_COMPANION)?.exp ?? 0
+    const expBefore = expOf(save)
     save = fightUntilEnd(save, ctx, true)
     expect(save.bestiary[RARE.id]?.defeated).toBe(1)
-    expect(save.progress.exp - expBefore).toBe(RARE.exp)
+    expect(expOf(save) - expBefore).toBe(RARE.exp)
     expect(SaveSchema.safeParse(save).success).toBe(true)
   })
 
@@ -138,7 +152,7 @@ describe('図鑑の数（レアは数えない）', () => {
     const ctx = rareContext(1)
     const save: Save = {
       ...explorer(),
-      bestiary: { [RARE.id]: { status: 'met', defeated: 1 } },
+      bestiary: { [RARE.id]: { status: 'met', defeated: 1, favoriteKnown: false } },
     }
     const summary = bestiarySummary(save, ctx.content)
     const plain = bestiarySummary(veteran(), createGameContext(base, BALANCE).content)

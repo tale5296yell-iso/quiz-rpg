@@ -1,15 +1,9 @@
-// 経験値から、レベル・最大HP・最大MP・習得した呪文を計算する（design.md 4.7・7.1）。
-// 保存するのは経験値だけ。ここで求める値は保存しない（8.5）。
+// 経験値から仲間のレベルを、倒した ぬし の数から いそ の スキルを計算する（design.md 4.7・7.1、M19 の N3・N7）。
+// 保存するのは経験値と クリア済みのエリアだけ。ここで求める値は保存しない（8.5）。
 
 import type { Area } from '../data/schema.ts'
 import type { Balance } from './balance.ts'
 import { SPELL_IDS, type SpellId } from './types.ts'
-
-export type PlayerLevel = {
-  readonly level: number
-  readonly maxHp: number
-  readonly maxMp: number
-}
 
 /** 累計経験値からレベルを求める（上限は expTable の長さ） */
 export function levelFromExp(exp: number, balance: Balance): number {
@@ -18,19 +12,6 @@ export function levelFromExp(exp: number, balance: Balance): number {
     if (exp >= need) level = index + 1
   })
   return level
-}
-
-export function maxHpAt(level: number, balance: Balance): number {
-  return balance.player.baseHp + balance.player.hpPerLevel * (level - 1)
-}
-
-export function maxMpAt(level: number, balance: Balance): number {
-  return balance.player.baseMp + balance.player.mpPerLevel * (level - 1)
-}
-
-export function playerLevel(exp: number, balance: Balance): PlayerLevel {
-  const level = levelFromExp(exp, balance)
-  return { level, maxHp: maxHpAt(level, balance), maxMp: maxMpAt(level, balance) }
 }
 
 /** 次のレベルに必要な累計経験値（上限のレベルなら null） */
@@ -47,16 +28,16 @@ export function levelProgress(exp: number, balance: Balance): number {
   return Math.min(1, Math.max(0, (exp - start) / Math.max(1, next - start)))
 }
 
-/** そのレベルで習得している呪文（習得レベルの順。M15 で v0.3 の呪文も実装した） */
-export function learnedSpells(level: number, balance: Balance): SpellId[] {
-  return SPELL_IDS.filter((id) => balance.spells[id].learnLevel <= level).sort(
-    (a, b) => balance.spells[a].learnLevel - balance.spells[b].learnLevel,
+/** ぬし を clears 匹 倒したときに覚えている いそ の スキル（覚える順。M19 の K2） */
+export function learnedSpells(clears: number, balance: Balance): SpellId[] {
+  return SPELL_IDS.filter((id) => balance.spells[id].learnAfterClears <= clears).sort(
+    (a, b) => balance.spells[a].learnAfterClears - balance.spells[b].learnAfterClears,
   )
 }
 
-/** レベルが from から to に上がったときに、新しく習得する呪文 */
+/** ぬし の数が from から to に増えたときに、新しく覚える スキル */
 export function spellsLearnedBetween(from: number, to: number, balance: Balance): SpellId[] {
-  return learnedSpells(to, balance).filter((id) => balance.spells[id].learnLevel > from)
+  return learnedSpells(to, balance).filter((id) => balance.spells[id].learnAfterClears > from)
 }
 
 /**

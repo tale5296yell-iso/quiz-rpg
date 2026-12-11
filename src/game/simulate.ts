@@ -1,5 +1,6 @@
 // 1エリアを自動で遊ぶ（design.md 7.3・10章、M2 の 2.8）。テストと pnpm sim で共用する。
 // 新しいプレイヤー（またはテストが渡した save）から始め、エリアを初めてクリアするまで、step を呼び続ける。
+// 戦うのは仲間（M19）。新しいプレイヤーは知恵比べでキノコンを仲間にして進む（顔ぶれ first）。
 // ステージ制（M13 の D6）：ステージ1から順に［つぎの ステージへ］で進む。ザコに負けたら同じステージの頭から。
 // プレイヤーの動きは、ゲームの乱数とは別の乱数で決める（ゲームの展開を変えないように）。
 
@@ -7,14 +8,16 @@ import type { Save } from '../data/saveSchema.ts'
 import type { Monster } from '../data/schema.ts'
 import { at } from './array.ts'
 import type { GameContext } from './context.ts'
-import { attackDamage } from './damage.ts'
-import { playerLevel } from './progression.ts'
+import { partyAttack } from './damage.ts'
+import { sweepComing } from './enemy.ts'
+import { activeMembers, companionInfo, highestCompanionLevel } from './party.ts'
 import { nextFloat, nextInt, type RngState, seedRng } from './random.ts'
 import { type ActionBody, step } from './run.ts'
-import { isHpDanger, isWeaknessKnown, lossStreakOf, newSave } from './save.ts'
-import { canCast, canPrepareSpecial, healAmount, shieldAdvised } from './spells.ts'
+import { isFavoriteKnown, isHpDanger, isWeaknessKnown, lossStreakOf, newSave } from './save.ts'
+import { skillStatus } from './skills.ts'
+import { canCast, healAmount, shieldAdvised } from './spells.ts'
 import { isStageClearScene } from './stages.ts'
-import type { GenreId, PreparedKind, SpellId, Stars } from './types.ts'
+import type { GenreId, SpellId, Stars } from './types.ts'
 
 /** 出題された問題を「知っている」確率（知らなければ、残っている選択肢から当てずっぽう） */
 export type Knowledge = (question: { readonly stars: Stars; readonly isBoss: boolean }) => number
@@ -36,8 +39,8 @@ export type SimPolicy = {
     | 'weaknessElseLowest'
     | 'bestExpected'
   /**
-   * - use：HP が危なければいやし、弱点が未判明ならみやぶる、知らない問題ならふたつけし。
-   *   みやぶる・ふたつけしは、唱えた後にいやしの分の MP が残るときだけ
+   * いそ の スキル
+   * - use：HP が危なければいやし、弱点が未判明ならみやぶる、知らない問題ならふたつけし
    * - healOnly：いやしだけ
    * - none：使わない
    */
@@ -48,25 +51,20 @@ export type SimPolicy = {
    */
   readonly afterBossLoss: 'retry' | 'walkAfterStreak'
   /**
-   * ひっさつ（M7 の D11。省略すると none）
-   * - whenFull：満タンですぐ ためる
-   * - whenFullStar3：満タンで、選ぶ候補の★が3以上なら ためる（★が見えなければ whenFull と同じ）
+   * 仲間の スキル（M19 の D13。省略すると asap）
+   * - asap：使えたら すぐ使う（大人・中学年）
+   * - late：使えるのに idleGlowTurns 回 放っておいて、顔が光ってから使う（低学年）
+   * - none：使わない
    */
-  readonly special?: 'none' | 'whenFull' | 'whenFullStar3'
-  /**
-   * ひのたま（spells が use のときだけ。省略すると none）
-   * - whenever：MP が足りれば使う（いやしの分を残さない）
-   * - reserveHeal：いやしの分の MP が残るときだけ
-   */
-  readonly attackSpell?: 'none' | 'whenever' | 'reserveHeal'
+  readonly skills?: 'asap' | 'late' | 'none'
   /**
    * まもりのたて（spells が use のときだけ。省略すると none。M15 の D2）
-   * - whenCharging：ボスが ためていて、唱えた後に いやし の MP が残るとき
+   * - whenCharging：ボスが ためていて、いやし も すぐ使えるとき
    * - always：唱えられれば毎回（参考の行「毎回たて」）
    */
   readonly shield?: 'none' | 'whenCharging' | 'always'
   /**
-   * よびなおし（spells が use のときだけ。省略すると none。M15 の D1。唱えた後に いやし の MP が残るときだけ）
+   * よびなおし（spells が use のときだけ。省略すると none。M15 の D1）
    * - noWeakness：弱点が判明していて、候補にないとき（大人の悪用の見積もり）
    * - noEasy：★が見えて、候補の★がどれも3以上のとき（子どもの素朴な使い方）
    */
@@ -92,8 +90,9 @@ export type SimResult = {
   readonly zakoLossesByStage: readonly number[]
   /** ボスへの初挑戦で勝った */
   readonly bossFirstTryWin: boolean
-  /** 初クリアまでに答えた問題の数（すべての挑戦の合計。チュートリアル戦を含み、呪文は含めない） */
+  /** 初クリアまでに答えた問題の数（すべての挑戦の合計。チュートリアル戦を含み、スキルは含めない） */
   readonly questions: number
+  /** ボスに着いたときの、仲間の いちばん高い Lv（M19 の D13 の B：キノコンの Lv で読む） */
   readonly firstBossLevel: number | null
   readonly clearLevel: number | null
   readonly bossBattles: readonly BossBattle[]
@@ -109,8 +108,8 @@ export type SimResult = {
    * sim のボットはミッションをねらわないので、達成率は低めの見積もり
    */
   readonly missionsByStage: readonly (readonly boolean[])[]
-  /** ひっさつ を ためた回数と、ため（ひっさつ・ひのたま）を外して失った回数 */
-  readonly special: { readonly prepared: number; readonly lost: number; readonly total: number }
+  /** 仲間の スキルを使った回数と、ため を外して失った回数（total は ため を乗せて答えた数） */
+  readonly skills: { readonly used: number; readonly lost: number; readonly total: number }
   /** 選んだ候補の★の数（index = ★ - 1。★が見えるときだけ数える） */
   readonly chosenStars: readonly [number, number, number, number, number]
   /** 勝ったボス戦の問題数（クリアしなければ null） */
@@ -139,6 +138,8 @@ export type SimulateParams = {
   readonly maxQuestions: number
   /** 始める save（省略すると新しいプレイヤー） */
   readonly save?: Save
+  /** つれていく仲間（省略すると save の前回の顔ぶれ。仲間がまだいなければ空＝知恵比べから） */
+  readonly party?: readonly string[]
   /** step のたびに呼ぶ（テストで、途中の状態を確かめるため） */
   readonly onStep?: (save: Save) => Save
 }
@@ -171,7 +172,7 @@ export function simulateArea(params: SimulateParams): SimResult {
     for (const event of save.events) {
       // ボス戦の開始時のレベル（レベル別の勝率に使う）
       if (event.type === 'battleStart' && event.isBoss) {
-        levelAtBattleStart = playerLevel(save.progress.exp, balance).level
+        levelAtBattleStart = level()
         firstBossLevel ??= levelAtBattleStart
       }
       // 抽選した★と、実際に出した★（在庫による★のずれ）
@@ -196,14 +197,13 @@ export function simulateArea(params: SimulateParams): SimResult {
     iyashi: 0,
     miyaburu: 0,
     futatsukeshi: 0,
-    hinotama: 0,
     yobinaoshi: 0,
     mamorinotate: 0,
   }
   const zakoBattleQuestions: number[] = []
   const questionsByStage: number[] = []
   let shieldBlocks = 0
-  const special = { prepared: 0, lost: 0, total: 0 }
+  const skills = { used: 0, lost: 0, total: 0 }
   const chosenStars: [number, number, number, number, number] = [0, 0, 0, 0, 0]
   let bossWinQuestions: number | null = null
   let tutorialWeaknessHit = false
@@ -212,7 +212,7 @@ export function simulateArea(params: SimulateParams): SimResult {
   const weaknessOffered = { turns: 0, offered: 0 }
   let cleared = false
 
-  const level = () => playerLevel(save.progress.exp, balance).level
+  const level = () => highestCompanionLevel(save, balance) ?? 1
   const areaOf = () => {
     const found = ctx.index.areaById.get(areaId)
     if (found === undefined) throw new Error(`エリアがありません: ${areaId}`)
@@ -221,23 +221,35 @@ export function simulateArea(params: SimulateParams): SimResult {
   const area = areaOf
   const cast = (spell: SpellId): boolean => {
     if (!canCast(save, spell, ctx)) return false
-    const run = save.run
-    const reserve = balance.spells.iyashi.mpCost
-    if (spell !== 'iyashi' && run !== null && run.mp - balance.spells[spell].mpCost < reserve) {
-      return false
-    }
     doStep({ type: 'castSpell', spell })
     spellsCast[spell] += 1
     return true
   }
-  /** いやし が むだなく効く HP か（battleView の healIsWorthIt と同じ判断） */
-  const healWorthIt = (): boolean => {
-    const maxHp = playerLevel(save.progress.exp, balance).maxHp
-    return (save.run?.hp ?? maxHp) <= maxHp - healAmount(maxHp, balance)
+  /** いやし が むだなく効く HP の子がいるか（battleView の healIsWorthIt と同じ判断） */
+  const healWorthIt = (): boolean =>
+    activeMembers(save.run?.members ?? []).some((m) => {
+      const info = companionInfo(save, m.id, ctx)
+      return info !== null && m.hp <= info.maxHp - healAmount(info.maxHp, balance)
+    })
+  const preparedNow = () => save.run?.battle?.prepared ?? null
+  /** 仲間のスキルを、方針に合わせて使えるだけ使う（使ったら true） */
+  const trySkills = (): boolean => {
+    const mode = policy.skills ?? 'asap'
+    const run = save.run
+    if (mode === 'none' || run === null) return false
+    if (mode === 'late' && run.readyIdle < balance.party.idleGlowTurns) return false
+    for (const m of run.members) {
+      if (!skillStatus(save, m.id, ctx).usable) continue
+      doStep({ type: 'useSkill', companionId: m.id })
+      skills.used += 1
+      return true
+    }
+    return false
   }
-  const preparedNow = (): PreparedKind | null => save.run?.battle?.prepared ?? null
 
-  doStep({ type: 'startStage', areaId, stageIndex: 0, seed: params.seed })
+  const startParty =
+    params.party ?? (save.progress.companions.length === 0 ? [] : save.progress.party)
+  doStep({ type: 'startStage', areaId, stageIndex: 0, seed: params.seed, party: startParty })
 
   while (!cleared && questions < maxQuestions) {
     const run = save.run
@@ -260,9 +272,11 @@ export function simulateArea(params: SimulateParams): SimResult {
           spellsCast.mamorinotate += 1
           continue
         }
+        // 全体攻撃の予告が出ているときも張る（M19、いその決定 2026-12-11）
         if (
           shieldPolicy === 'whenCharging' &&
-          battle.charging &&
+          (battle.charging ||
+            sweepComing(monster, battle.enemyTurns, battle.charging, ctx.balance)) &&
           shieldAdvised(save, ctx) &&
           cast('mamorinotate')
         )
@@ -296,37 +310,13 @@ export function simulateArea(params: SimulateParams): SimResult {
           weaknessOffered.turns += 1
           if (options.some((o) => o.genre === monster.weakness)) weaknessOffered.offered += 1
         }
-        // 1. 候補を決める → 2. 満タンなら ひっさつ → 3. 枠が空なら ひのたま → 4. ため の効果込みで選び直す
-        const first = chooseGenre(options, monster, battle.isTutorial, battle.isBoss)
+        // 仲間のスキル（ため・とくいよび など）を先に使い、ため の効果込みで候補を選ぶ
+        if (trySkills()) continue
         const starsOf = (g: GenreId) => options.find((o) => o.genre === g)?.stars
-        const policySpecial = policy.special ?? 'none'
-        if (policySpecial !== 'none' && canPrepareSpecial(save, ctx)) {
-          const stars = starsOf(first)
-          if (policySpecial === 'whenFull' || stars === undefined || stars >= 3) {
-            doStep({ type: 'prepareSpecial' })
-            special.prepared += 1
-          }
-        }
-        const attack = policy.attackSpell ?? 'none'
-        if (
-          policy.spells === 'use' &&
-          attack !== 'none' &&
-          preparedNow() === null &&
-          canCast(save, 'hinotama', ctx)
-        ) {
-          const left = (save.run?.mp ?? 0) - balance.spells.hinotama.mpCost
-          if (attack === 'whenever' || left >= balance.spells.iyashi.mpCost) {
-            doStep({ type: 'castSpell', spell: 'hinotama' })
-            spellsCast.hinotama += 1
-          }
-        }
-        const genre =
-          preparedNow() === null
-            ? first
-            : chooseGenre(options, monster, battle.isTutorial, battle.isBoss)
+        const genre = chooseGenre(options, monster, battle.isTutorial, battle.isBoss)
         const chosen = starsOf(genre)
         if (chosen !== undefined) chosenStars[chosen - 1] = at(chosenStars, chosen - 1) + 1
-        if (preparedNow() !== null) special.total += 1
+        if (preparedNow() !== null) skills.total += 1
         doStep({ type: 'chooseGenre', genre })
         break
       }
@@ -334,6 +324,7 @@ export function simulateArea(params: SimulateParams): SimResult {
         const current = battle.current
         if (current === null) throw new Error('出題中なのに問題がありません')
         if (policy.spells !== 'none' && isHpDanger(save, ctx) && cast('iyashi')) continue
+        if (trySkills()) continue
         const knows =
           random() < policy.knowledge({ stars: current.question.stars, isBoss: battle.isBoss })
         if (knows) {
@@ -352,8 +343,12 @@ export function simulateArea(params: SimulateParams): SimResult {
         questions += 1
         questionsByStage[run.stageIndex] = (questionsByStage[run.stageIndex] ?? 0) + 1
         if (save.events.some((e) => e.type === 'enemyAttack' && e.shielded)) shieldBlocks += 1
-        if (save.events.some((e) => e.type === 'preparedLost')) special.lost += 1
-        if (battle.isTutorial && save.events.some((e) => e.type === 'playerAttack' && e.weakness)) {
+        if (save.events.some((e) => e.type === 'preparedLost')) skills.lost += 1
+        if (
+          battle.isTutorial &&
+          current.question.genre === monster.weakness &&
+          save.events.some((e) => e.type === 'tutorialPoint')
+        ) {
           tutorialWeaknessHit = true
         }
         break
@@ -416,7 +411,7 @@ export function simulateArea(params: SimulateParams): SimResult {
       const rec = i === areaOf().stages.length - 1 ? record?.boss : record?.stages[String(i)]
       return stage.missions.map((_, k) => rec?.missions[k] ?? false)
     }),
-    special,
+    skills,
     chosenStars,
     bossWinQuestions,
     tutorial: { weaknessHit: tutorialWeaknessHit, losses: tutorialLosses },
@@ -464,12 +459,24 @@ export function simulateArea(params: SimulateParams): SimResult {
       case 'bestExpected': {
         if (withStars.length !== options.length) return byWeakness()
         const prepared = preparedNow()
+        const attackers = activeMembers(save.run?.members ?? []).map((m) => ({
+          id: m.id,
+          genre: ctx.index.monsterById.get(m.id)?.favorite,
+        }))
+        const resistKnown = isFavoriteKnown(save, monster.id)
+        // 仲間は1匹ずつ攻撃するので、合計の見込みで比べる（M19 の N17）
         const value = (o: { genre: GenreId; stars: Stars }) =>
           policy.knowledge({ stars: o.stars, isBoss }) *
-          attackDamage(
-            { stars: o.stars, weakness: known && o.genre === monster.weakness, prepared },
+          partyAttack(
+            {
+              stars: o.stars,
+              weakness: known && o.genre === monster.weakness,
+              resisted: resistKnown && o.genre === monster.favorite,
+              prepared,
+              attackers: attackers.map((a) => ({ id: a.id, favorite: a.genre === o.genre })),
+            },
             balance,
-          )
+          ).total
         const best = Math.max(...withStars.map(value))
         return pick(withStars.filter((o) => value(o) === best).map((o) => o.genre))
       }

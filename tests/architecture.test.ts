@@ -139,6 +139,16 @@ describe('src/game のルール', () => {
       .map((file) => relative(gameDir, file))
     expect(users).toEqual([])
   })
+
+  it('敵の素の HP・攻撃力（monster.hp・.attack）を読むのは enemy.ts と parseContent.ts だけ（難易度の倍率を通す。M19 の D13）', () => {
+    const RAW_STATS = /\b(monster|boss|rare|enemy)\??\.(hp|attack)\b/
+    const allowed = ['src/game/enemy.ts', 'src/data/parseContent.ts']
+    const readers = srcSources
+      .map((file) => relative(resolve('.'), file).replaceAll('\\', '/'))
+      .filter((file) => !allowed.includes(file))
+      .filter((file) => RAW_STATS.test(codeOf(file)))
+    expect(readers).toEqual([])
+  })
 })
 
 describe('コンテンツの読み込み口', () => {

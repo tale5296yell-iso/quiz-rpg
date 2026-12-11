@@ -1,4 +1,4 @@
-// 呪文の札（M15 の D8・D4）：アイコン・名前・効果・使える場面・消費MP。
+// いそ の スキルの札（M15 の D8・D4、M19 の D6）：アイコン・名前・効果・使える場面・使った後の待ち。
 // 勝利の画面の主役（big：光る縁）、ごほうびの窓の中（small：1行）、地図の「おぼえた！」の知らせで使う。
 
 import type { CSSProperties } from 'react'
@@ -9,19 +9,19 @@ import { SPELL_TEXT } from '../../text/names.ts'
 import { Icon, type IconName } from './Icon.tsx'
 import { Ruby } from './Ruby.tsx'
 
-/** 呪文のアイコン（［じゅもん］のシートと同じ） */
+/** いそ の スキルのアイコン（［スキル］の窓と同じ） */
 export const SPELL_ICON: Readonly<Record<SpellId, IconName>> = {
   iyashi: 'heal',
   miyaburu: 'eye',
   futatsukeshi: 'book',
-  hinotama: 'fire',
   yobinaoshi: 'bulb',
   mamorinotate: 'shield',
 }
 
 type Props = {
   readonly spell: SpellId
-  readonly mpCost: number
+  /** 使った後の待ち（答える回数） */
+  readonly cooldown: number
   readonly mode: DisplayMode
   readonly size: 'big' | 'small'
   /** 札の下に添える一言（「こうげきは しないよ」など。big のときだけ） */
@@ -29,7 +29,7 @@ type Props = {
   readonly style?: CSSProperties
 }
 
-export function SpellCard({ spell, mpCost, mode, size, note, style }: Props) {
+export function SpellCard({ spell, cooldown, mode, size, note, style }: Props) {
   const text = SPELL_TEXT[spell]
   if (size === 'small') {
     return (
@@ -41,7 +41,7 @@ export function SpellCard({ spell, mpCost, mode, size, note, style }: Props) {
           <Ruby text={say(text.name)} mode={mode} />
         </b>
         <span className="scard-mp">
-          <Ruby text={say(BATTLE.mpCost, { mp: mpCost })} mode={mode} />
+          <Ruby text={say(BATTLE.spellCooldown, { n: cooldown })} mode={mode} />
         </span>
       </div>
     )
@@ -56,7 +56,7 @@ export function SpellCard({ spell, mpCost, mode, size, note, style }: Props) {
           <Ruby text={say(text.name)} mode={mode} />
         </b>
         <span className="scard-mp">
-          <Ruby text={say(BATTLE.mpCost, { mp: mpCost })} mode={mode} />
+          <Ruby text={say(BATTLE.spellCooldown, { n: cooldown })} mode={mode} />
         </span>
       </div>
       <p className="scard-body ruby-lines">

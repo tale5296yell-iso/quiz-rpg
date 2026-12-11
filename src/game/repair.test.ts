@@ -1,7 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import { fixtureContent, fixtureContext } from '../../tests/fixtures/content.ts'
 import { deepFreeze } from '../../tests/fixtures/deepFreeze.ts'
-import { choose, enter, runOf, toBossGate, veteran } from '../../tests/fixtures/play.ts'
+import {
+  choose,
+  enter,
+  FIRST_COMPANION,
+  runOf,
+  toBossGate,
+  veteran,
+} from '../../tests/fixtures/play.ts'
 import type { Save } from '../data/saveSchema.ts'
 import type { Area, Content } from '../data/schema.ts'
 import { BALANCE } from './balance.ts'
@@ -141,20 +148,35 @@ describe('repairSave：ステージが減ったとき（M13 の D2）', () => {
 })
 
 describe('repairSave：切り詰め', () => {
-  it('最大値が下がったら、HP・MP を最大値に切り詰める', () => {
+  it('仲間の最大HP・要る正解の数が下がったら、その値に切り詰める', () => {
     const save = inBattle()
     const run = runOf(save)
     const lower = {
       ...BALANCE,
-      player: { baseHp: run.hp - 3, hpPerLevel: 0, baseMp: run.mp - 2, mpPerLevel: 0 },
+      party: {
+        ...BALANCE.party,
+        hpTypes: { ...BALANCE.party.hpTypes, normal: { base: 3, perLevel: 0 } },
+        skills: {
+          ...BALANCE.party.skills,
+          double: { ...BALANCE.party.skills.double, cooldown: 1 },
+        },
+      },
     }
-    const c = createGameContext(content, lower)
-    const result = repairSave(save, c)
-    expect(result.repairs).toEqual(['hpClamped', 'mpClamped'])
-    const fixed = runOf(result.save)
-    expect(fixed.hp).toBeLessThan(run.hp)
-    expect(fixed.mp).toBeLessThan(run.mp)
-    expect(fixed.battle).toEqual(run.battle)
+    const result = repairSave(save, createGameContext(content, lower))
+    expect(result.repairs).toEqual(['hpClamped', 'cooldownClamped'])
+    expect(runOf(result.save).members).toEqual([{ id: FIRST_COMPANION, hp: 3, cooldown: 1 }])
+    expect(runOf(result.save).battle).toEqual(run.battle)
+  })
+
+  it('いそ の スキルの待ちを、表の値に切り詰める（覚えていなければ 0）', () => {
+    const save = inBattle()
+    const waiting: Save = {
+      ...save,
+      run: { ...runOf(save), spellCooldowns: { iyashi: 99, mamorinotate: 2 } },
+    }
+    const result = repairSave(waiting, ctx)
+    expect(result.repairs).toEqual(['spellCooldownClamped'])
+    expect(runOf(result.save).spellCooldowns).toEqual({ iyashi: BALANCE.spells.iyashi.cooldown })
   })
 
   it('モンスターの HP が下がったら、敵の HP をその値に切り詰める', () => {
@@ -184,58 +206,78 @@ describe('repairSave：切り詰め', () => {
 
   it('入力を書き換えない（凍結した値で通る）', () => {
     const save = deepFreeze(inBattle())
-    const lower = { ...BALANCE, player: { ...BALANCE.player, baseHp: 1, baseMp: 0 } }
+    const lower = {
+      ...BALANCE,
+      party: {
+        ...BALANCE.party,
+        hpTypes: { ...BALANCE.party.hpTypes, normal: { base: 1, perLevel: 0 } },
+      },
+    }
     expect(() => repairSave(save, createGameContext(content, lower))).not.toThrow()
     expect(() => repairSave(save, withoutMonster(forest().bossId))).not.toThrow()
   })
 })
 
-describe('repairSave：ゲージと ため（M7 の D7）', () => {
-  it('ゲージを gaugeMax に切り詰める', () => {
-    const save = inBattle()
-    const over: Save = { ...save, run: { ...runOf(save), gauge: 9 } }
-    const result = repairSave(over, ctx)
-    expect(result.repairs).toEqual(['gaugeClamped'])
-    expect(result.save.run?.gauge).toBe(BALANCE.special.gaugeMax)
+describe('repairSave：顔ぶれ・ため・かばう（M19）', () => {
+  it('顔ぶれから、仲間にいない子・コンテンツにいない子を取り除く', () => {
+    const v = veteran()
+    const odd: Save = { ...v, progress: { ...v.progress, party: [FIRST_COMPANION, 'nobody'] } }
+    const result = repairSave(odd, ctx)
+    expect(result.repairs).toEqual(['partyClamped'])
+    expect(result.save.progress.party).toEqual([FIRST_COMPANION])
   })
 
-  it('ひのたま を覚えていないのに ため ていたら捨てる（MP は戻さない）', () => {
-    const save = inBattle()
-    const run = runOf(save)
-    if (run.battle === null) throw new Error('戦闘中ではありません')
-    const prepared: Save = {
-      ...save,
-      run: { ...run, battle: { ...run.battle, prepared: 'hinotama' } },
-    }
-    const result = repairSave(prepared, ctx)
-    expect(result.repairs).toEqual(['preparedDropped'])
-    expect(result.save.run?.battle?.prepared).toBeNull()
-    expect(result.save.run?.mp).toBe(run.mp)
-  })
-
-  it('ゲージが足りないのに ひっさつ を ため ていたら捨てる（gaugeMax を上げた場合）', () => {
-    const save = inBattle()
-    const run = runOf(save)
-    if (run.battle === null) throw new Error('戦闘中ではありません')
-    const prepared: Save = {
-      ...save,
-      run: { ...run, gauge: 3, battle: { ...run.battle, prepared: 'special' } },
-    }
-    expect(repairSave(prepared, ctx).repairs).toEqual([])
-    const longer = fixtureContext('full', {
-      ...BALANCE,
-      special: { ...BALANCE.special, gaugeMax: 4 },
-    })
-    expect(repairSave(prepared, longer).repairs).toEqual(['preparedDropped'])
-  })
-
-  it('ジャンル選択・出題中以外で ため があれば捨てる', () => {
+  it('ため・かばう の主が顔ぶれにいなければ捨てる', () => {
     const save = inBattle()
     const run = runOf(save)
     if (run.battle === null) throw new Error('戦闘中ではありません')
     const odd: Save = {
       ...save,
-      run: { ...run, gauge: 3, battle: { ...run.battle, phase: 'result', prepared: 'special' } },
+      run: {
+        ...run,
+        battle: {
+          ...run.battle,
+          prepared: { kind: 'double', by: 'nobody', power: 2, left: 1, keepOnMiss: false },
+          cover: { by: 'nobody', left: 1 },
+        },
+      },
+    }
+    const result = repairSave(odd, ctx)
+    expect(result.repairs).toEqual(['preparedDropped', 'coverDropped'])
+    expect(result.save.run?.battle).toMatchObject({ prepared: null, cover: null })
+  })
+
+  it('結果表示でも決着前なら ため を残す（なんどでも・ほしあげ）', () => {
+    const save = inBattle()
+    const run = runOf(save)
+    if (run.battle === null) throw new Error('戦闘中ではありません')
+    const odd: Save = {
+      ...save,
+      run: {
+        ...run,
+        battle: {
+          ...run.battle,
+          phase: 'result',
+          prepared: { kind: 'double', by: FIRST_COMPANION, power: 2, left: 1, keepOnMiss: true },
+        },
+      },
+    }
+    expect(repairSave(odd, ctx).repairs).toEqual([])
+  })
+  it('決着の後（won）に ため があれば捨てる', () => {
+    const save = inBattle()
+    const run = runOf(save)
+    if (run.battle === null) throw new Error('戦闘中ではありません')
+    const odd: Save = {
+      ...save,
+      run: {
+        ...run,
+        battle: {
+          ...run.battle,
+          phase: 'won',
+          prepared: { kind: 'double', by: FIRST_COMPANION, power: 2, left: 1, keepOnMiss: false },
+        },
+      },
     }
     expect(repairSave(odd, ctx).repairs).toEqual(['preparedDropped'])
   })

@@ -1,11 +1,13 @@
-// エリアの進行と戦闘の状態遷移（design.md 3.2・4章・8.8、M2 の 2.3・D1〜D10・D16・D18・D19、M7 の D1〜D5、M13 の D3）。
-// エリアはステージ（ザコ数体のまとまり）に分かれる。ステージの頭で HP・MP 全快、最後のステージの奥にボス。
+// エリアの進行と戦闘の状態遷移（design.md 3.2・4章・8.8、M2 の 2.3、M7 の D1〜D5、M13 の D3、M19 の D2〜D9）。
+// エリアはステージ（ザコ数体のまとまり）に分かれる。ステージの頭で仲間は全快、最後のステージの奥にボス。
+// 戦うのは仲間（つれていく3匹まで）。いそ は クイズに答え、スキルで支える（M19 の N1・N3）。
 // step は保存データ（Save）を受け取り、新しい保存データを返す純粋関数。入力は書き換えない。
 // 無効な行動では、受け取った save をそのまま（同じ参照で）返す。
 
 import type {
   AreaRecord,
   BattleState,
+  CurrentQuestion,
   GameEvent,
   RecordField,
   RunState,
@@ -15,10 +17,30 @@ import type {
 import type { Area, Mission, Monster } from '../data/schema.ts'
 import { at } from './array.ts'
 import type { GameContext } from './context.ts'
-import { attackDamage, attackKindOf } from './damage.ts'
+import { attackKindOf, partyAttack } from './damage.ts'
+import {
+  damageRange,
+  enemyStats,
+  isChargeTurn,
+  isSweepTurn,
+  sweepBase,
+  sweepComing,
+} from './enemy.ts'
 import { fieldStopReasons } from './field.ts'
 import { updateMissions } from './missions.ts'
-import { learnedSpells, playerLevel, spellsLearnedBetween, unlockedAreaIds } from './progression.ts'
+import {
+  activeMembers,
+  allFainted,
+  companionInfo,
+  freshMembers,
+  healedMembers,
+  isFainted,
+  isPassiveSkill,
+  type Member,
+  partyHpTotals,
+  victoryExp,
+} from './party.ts'
+import { spellsLearnedBetween, unlockedAreaIds } from './progression.ts'
 import {
   decideStars,
   makeGenreOptions,
@@ -30,12 +52,12 @@ import {
 } from './questionPicker.ts'
 import { nextFloat, nextInt, type RngState, seedRng, shuffle } from './random.ts'
 import { floorByRate } from './rate.ts'
-import { lossStreakOf, noticeTipsOnLevelUp, spellsLearnedIn } from './save.ts'
-import { canCast, canPrepareSpecial, healAmount, pickRemovedChoices } from './spells.ts'
+import { lossStreakOf } from './save.ts'
+import { applyFavoriteCall, resetTargets, skillStatus } from './skills.ts'
+import { canCast, healAmount, learnedSpellsOf, pickRemovedChoices } from './spells.ts'
 import { isLastStage, reachableStageIndex, stageAt, stageZakoDone } from './stages.ts'
-import type { GenreId, SpellId } from './types.ts'
+import { type GenreId, PARTY_SIZE_MAX, SPELL_IDS, type SpellId } from './types.ts'
 
-/** プレイヤーの行動。seq は、画面が見ていた save.eventSeq（D18） */
 /** 行動の中身（seq を除いた部分） */
 export type ActionBody =
   | {
@@ -43,13 +65,16 @@ export type ActionBody =
       readonly areaId: string
       readonly stageIndex: number
       readonly seed: number
+      /** つれていく仲間（3匹まで。ステージの札で選ぶ。M19 の D10） */
+      readonly party: readonly string[]
     }
   | { readonly type: 'advance' }
   | { readonly type: 'exit' }
   | { readonly type: 'chooseGenre'; readonly genre: GenreId }
   | { readonly type: 'answer'; readonly choice: string }
   | { readonly type: 'castSpell'; readonly spell: SpellId }
-  | { readonly type: 'prepareSpecial' }
+  /** 仲間の スキルを使う（M19 の D7） */
+  | { readonly type: 'useSkill'; readonly companionId: string }
   | { readonly type: 'next' }
   | { readonly type: 'retryBoss' }
   /** 今のステージの頭から（ザコに負けた後。ボスに負けた後の「さいごの ステージの はじめから」） */
@@ -76,22 +101,25 @@ export function step(save: Save, action: Action, ctx: GameContext): Save {
 
 /**
  * エリアを出られるか（撤退。design.md 4.14、M3 の D32）。run があればいつでも出られる（戦闘中も）。
- * ただし、決着がついた結果表示（敵か主人公の HP が0）では出られない
+ * ただし、決着がついた結果表示（敵の HP が0か、仲間が全員 気絶）では出られない
  * （「次へ」で勝敗を反映する前に出ると、敗北の記録や勝利の経験値をすり抜けるため）。
- * 画面も同じ関数で［エリアを 出る］を出すかを決める。
  */
 export function canExit(save: Save): boolean {
   const run = save.run
   if (run === null) return false
   const battle = run.battle
-  return !(battle !== null && battle.phase === 'result' && (battle.enemyHp === 0 || run.hp === 0))
+  return !(
+    battle !== null &&
+    battle.phase === 'result' &&
+    (battle.enemyHp === 0 || allFainted(run.members))
+  )
 }
 
 function apply(save: Save, action: Action, ctx: GameContext): Outcome | null {
   const run = save.run
   if (action.type === 'startStage') {
     return run === null
-      ? startStage(save, action.areaId, action.stageIndex, action.seed, ctx)
+      ? startStage(save, action.areaId, action.stageIndex, action.seed, action.party, ctx)
       : null
   }
   if (run === null) return null
@@ -103,7 +131,7 @@ function apply(save: Save, action: Action, ctx: GameContext): Outcome | null {
   if (area === undefined) return null
   const battle = run.battle
 
-  // フィールド：次の戦闘へ進むか、いやし を唱える（M7 の D4・D5）
+  // フィールド：次の戦闘へ進むか、いやし を使う（M7 の D4・D5）
   if (battle === null) {
     if (action.type === 'advance') return advance(save, run, area, ctx)
     if (action.type === 'castSpell') return castInField(save, run, action.spell, ctx)
@@ -117,11 +145,12 @@ function apply(save: Save, action: Action, ctx: GameContext): Outcome | null {
     case 'selectGenre':
       if (action.type === 'chooseGenre') return chooseGenre(c, action.genre)
       if (action.type === 'castSpell') return castSpell(c, action.spell)
-      if (action.type === 'prepareSpecial') return prepareSpecial(c)
+      if (action.type === 'useSkill') return applySkill(c, action.companionId)
       return null
     case 'question':
       if (action.type === 'answer') return answer(c, action.choice)
       if (action.type === 'castSpell') return castSpell(c, action.spell)
+      if (action.type === 'useSkill') return applySkill(c, action.companionId)
       return null
     case 'result':
       return action.type === 'next' ? resolveResult(c) : null
@@ -136,7 +165,7 @@ function apply(save: Save, action: Action, ctx: GameContext): Outcome | null {
       // ザコならフィールド、ボスならエリアを終える（クリアの反映は won に入るときに済んでいる）
       return battle.isBoss
         ? { save: { ...save, run: null }, events: [] }
-        : enterField(save, run, spellsLearnedIn(save.events), ctx)
+        : enterField(save, run, ctx)
     }
     case 'lost':
       if (action.type === 'retryBoss' && battle.isBoss) return retryBoss(c)
@@ -157,6 +186,35 @@ type BattleCtx = {
 // ── ステージの開始と、挑戦の作り直し ──
 
 /**
+ * 知恵比べ（チュートリアル戦）のザコ。チュートリアル戦がまだで、ステージ1で、そのステージに出るザコなら、その ID
+ */
+export function tutorialZakoId(save: Save, area: Area, stageIndex: number): string | null {
+  const stage = stageAt(area, stageIndex)
+  if (stage === undefined) return null
+  return !save.tutorial.firstBattleDone &&
+    stageIndex === 0 &&
+    area.tutorialMonsterId !== undefined &&
+    stage.monsterIds.includes(area.tutorialMonsterId)
+    ? area.tutorialMonsterId
+    : null
+}
+
+/** 顔ぶれとして受け付けられるか（3匹以下・重複なし・仲間にいる子・コンテンツにいる子） */
+function validParty(save: Save, party: readonly string[], ctx: GameContext): boolean {
+  if (party.length > PARTY_SIZE_MAX) return false
+  if (new Set(party).size !== party.length) return false
+  const ids = save.progress.companions.map((c) => c.id)
+  return party.every((id) => ids.includes(id) && ctx.index.monsterById.has(id))
+}
+
+/**
+ * 顔ぶれが空のまま、そのステージを始められるか（仲間がまだいなくて、1体目が知恵比べのときだけ。M19 の D9）
+ */
+export function canStartWithoutParty(save: Save, area: Area, stageIndex: number): boolean {
+  return save.progress.companions.length === 0 && tutorialZakoId(save, area, stageIndex) !== null
+}
+
+/**
  * ステージに入る（地図のステージ一覧から）。エリアが解放済みで、たどり着いたステージまで
  * （クリア済みのエリアは全部）入れる（M13 の D3）
  */
@@ -165,6 +223,7 @@ function startStage(
   areaId: string,
   stageIndex: number,
   seed: number,
+  party: readonly string[],
   ctx: GameContext,
 ): Outcome | null {
   const area = ctx.index.areaById.get(areaId)
@@ -175,17 +234,19 @@ function startStage(
   if (stageAt(area, stageIndex) === undefined) return null
   if (stageIndex > reachableStageIndex(save, area)) return null
   if (!Number.isFinite(seed)) return null
-  // 最後に入ったエリア（地図の いまここ。M16 の実機の指摘）
-  const entered: Save =
-    save.progress.lastAreaId === areaId
-      ? save
-      : { ...save, progress: { ...save.progress, lastAreaId: areaId } }
-  return beginStage(entered, area, stageIndex, seedRng(seed), [], [], ctx)
+  if (!validParty(save, party, ctx)) return null
+  if (party.length === 0 && !canStartWithoutParty(save, area, stageIndex)) return null
+  // 最後に入ったエリア（地図の いまここ）と、今回の顔ぶれ（次の札の初めの顔ぶれ）
+  const entered: Save = {
+    ...save,
+    progress: { ...save.progress, lastAreaId: areaId, party: [...party] },
+  }
+  return beginStage(entered, area, stageIndex, seedRng(seed), [], ctx)
 }
 
 /**
- * ステージの頭からの新しい挑戦（HP・MP 全快、コンボ・ゲージ 0、記録用の数 0、
- * ザコの並びを決め、フィールドから始める。M13 の D3 のリセットの表）
+ * ステージの頭からの新しい挑戦（仲間は全快、スキルは要る正解の数から、いそ の スキルは すぐ使える、
+ * コンボ 0、記録用の数 0、ザコの並びを決め、フィールドから始める。M13 の D3・M19 の D6）
  */
 function beginStage(
   save: Save,
@@ -193,21 +254,21 @@ function beginStage(
   stageIndex: number,
   rng: RngState,
   recentQuestionIds: readonly string[],
-  learned: readonly SpellId[],
   ctx: GameContext,
 ): Outcome | null {
   const [zakoIds, r1] = pickZakoIds(rng, save, area, stageIndex, ctx)
-  const { maxHp, maxMp } = playerLevel(save.progress.exp, ctx.balance)
   if (zakoIds[0] === undefined) return null
   const run: RunState = {
     areaId: area.id,
     stageIndex,
     zakoIds,
     defeatedCount: 0,
-    hp: maxHp,
-    mp: maxMp,
+    members: freshMembers(save, save.progress.party, ctx),
+    startExp: save.progress.companions.map((c) => ({ id: c.id, exp: c.exp })),
+    spellCooldowns: {},
+    skillUses: 0,
+    readyIdle: 0,
     combo: 0,
-    gauge: 0,
     recentQuestionIds: [...recentQuestionIds],
     questionsAnswered: 0,
     damageTaken: 0,
@@ -216,35 +277,18 @@ function beginStage(
     battle: null,
     rngState: r1,
   }
-  return enterField(save, run, learned, ctx)
+  return enterField(save, run, ctx)
 }
 
-/**
- * フィールドに入る（run.battle を null に）。止まる理由は fieldEntered で画面と sim に伝える（M7 の D5）。
- * learned は直前の決着（勝利・ボスへの敗北）で覚えた呪文
- */
-function enterField(
-  save: Save,
-  run: RunState,
-  learned: readonly SpellId[],
-  ctx: GameContext,
-): Outcome {
+/** フィールドに入る（run.battle を null に）。止まる理由は fieldEntered で画面と sim に伝える（M7 の D5） */
+function enterField(save: Save, run: RunState, ctx: GameContext): Outcome {
   const next: Save = { ...save, run: { ...run, battle: null } }
-  return {
-    save: next,
-    events: [
-      {
-        type: 'fieldEntered',
-        reasons: fieldStopReasons(next, learned, ctx),
-        learned: [...learned],
-      },
-    ],
-  }
+  return { save: next, events: [{ type: 'fieldEntered', reasons: fieldStopReasons(next, ctx) }] }
 }
 
 /**
- * ステージのザコの並び（M2 の D5 をステージの中で行う。M13 の D3）。チュートリアル戦がまだで、
- * ステージ1なら、1体目はチュートリアルのザコ。残りは、そのステージに出るザコから、図鑑で未遭遇のザコを
+ * ステージのザコの並び（M2 の D5 をステージの中で行う。M13 の D3）。知恵比べがまだで、
+ * ステージ1なら、1体目は知恵比べのザコ。残りは、そのステージに出るザコから、図鑑で未遭遇のザコを
  * 優先して、重複なしで選ぶ（種類が足りなければ重複を許す）。
  */
 function pickZakoIds(
@@ -256,13 +300,7 @@ function pickZakoIds(
 ): [string[], RngState] {
   const stage = stageAt(area, stageIndex)
   if (stage === undefined) return [[], rng]
-  const tutorialId =
-    !save.tutorial.firstBattleDone &&
-    stageIndex === 0 &&
-    area.tutorialMonsterId !== undefined &&
-    stage.monsterIds.includes(area.tutorialMonsterId)
-      ? area.tutorialMonsterId
-      : null
+  const tutorialId = tutorialZakoId(save, area, stageIndex)
   const rest = stage.monsterIds.filter((id) => id !== tutorialId && ctx.index.monsterById.has(id))
   const [unmet, r1] = shuffle(
     rng,
@@ -282,7 +320,7 @@ function pickZakoIds(
     chosen.push(at(all, index))
   }
   // レアモンスター（M16 の D3）：レアがあり、コンテンツにあるエリアだけ乱数を引く（ほかのエリアの乱数の流れを変えない）。
-  // 当たれば、チュートリアルのザコ以外の1体（ランダムな位置）と入れ替える。1ステージに多くて1体
+  // 当たれば、知恵比べのザコ以外の1体（ランダムな位置）と入れ替える。1ステージに多くて1体
   const rareId = area.rareMonsterId
   if (rareId !== undefined && ctx.index.monsterById.has(rareId) && chosen.length > 0) {
     const [roll, r4] = nextFloat(state)
@@ -308,11 +346,18 @@ function advance(save: Save, run: RunState, area: Area, ctx: GameContext): Outco
   return startBattle(save, run, area, next, false, ctx)
 }
 
-/** ボスに再挑戦（HP・MP 全快、コンボ 0。ゲージは残す（救済。R3）。ボスの手前のフィールドから） */
+/**
+ * ボスに再挑戦（仲間は全快して気絶から戻る。いそ の スキルは すぐ使える。コンボ 0。
+ * 仲間のスキルの貯まりは残す（救済。v0.3 までのゲージと同じ）。ボスの手前のフィールドから）
+ */
 function retryBoss(c: BattleCtx): Outcome {
-  const { maxHp, maxMp } = playerLevel(c.save.progress.exp, c.ctx.balance)
-  const run: RunState = { ...c.run, hp: maxHp, mp: maxMp, combo: 0 }
-  return enterField(c.save, run, spellsLearnedIn(c.save.events), c.ctx)
+  const run: RunState = {
+    ...c.run,
+    members: healedMembers(c.save, c.run.members, c.ctx),
+    spellCooldowns: {},
+    combo: 0,
+  }
+  return enterField(c.save, run, c.ctx)
 }
 
 /** 今のステージの頭から（負けた後） */
@@ -323,15 +368,11 @@ function restartStage(c: BattleCtx): Outcome | null {
     c.run.stageIndex,
     c.run.rngState,
     c.run.recentQuestionIds,
-    spellsLearnedIn(c.save.events),
     c.ctx,
   )
 }
 
-/**
- * ステージクリアの後、次のステージの頭へ。直近の問題は引き継ぐ（同じ問題が続かないように）。
- * 覚えた呪文はステージクリアの画面で知らせたので、フィールドでは止めない
- */
+/** ステージクリアの後、次のステージの頭へ。直近の問題は引き継ぐ（同じ問題が続かないように） */
 function nextStage(c: BattleCtx): Outcome | null {
   return beginStage(
     c.save,
@@ -339,7 +380,6 @@ function nextStage(c: BattleCtx): Outcome | null {
     c.run.stageIndex + 1,
     c.run.rngState,
     c.run.recentQuestionIds,
-    [],
     c.ctx,
   )
 }
@@ -366,17 +406,16 @@ function startBattle(
   const monster = ctx.index.monsterById.get(monsterId)
   if (monster === undefined) return null
   const isTutorial =
-    !isBoss &&
-    !save.tutorial.firstBattleDone &&
-    run.stageIndex === 0 &&
-    run.defeatedCount === 0 &&
-    area.tutorialMonsterId === monsterId
+    !isBoss && run.defeatedCount === 0 && tutorialZakoId(save, area, run.stageIndex) === monsterId
   const difficulty = save.profile.difficulty
   const battle: BattleState = {
     monsterId,
     isBoss,
     isTutorial,
-    enemyHp: monster.hp,
+    // 知恵比べは HP の代わりに「あと ○問」（M19 の D9）
+    enemyHp: isTutorial
+      ? ctx.balance.tutorial.correctToWin
+      : enemyStats(monster, difficulty, ctx.balance).hp,
     damageDealt: 0,
     weaknessHit: false,
     difficulty,
@@ -385,6 +424,8 @@ function startBattle(
     questionCount: 0,
     current: null,
     prepared: null,
+    cover: null,
+    skillUsers: [],
     shield: false,
     rerolled: false,
     enemyTurns: 0,
@@ -403,7 +444,10 @@ function startBattle(
       ...save,
       bestiary:
         known === undefined
-          ? { ...save.bestiary, [monsterId]: { status: 'met', defeated: 0 } }
+          ? {
+              ...save.bestiary,
+              [monsterId]: { status: 'met', defeated: 0, favoriteKnown: false },
+            }
           : save.bestiary,
       run: { ...run, rngState: rng, battle: { ...battle, genreOptions } },
     },
@@ -494,72 +538,134 @@ function chooseGenre(c: BattleCtx, genre: GenreId): Outcome | null {
   }
 }
 
+/** いそ の スキルの残りを by だけ戻す（0 になったものは消す。M19 の D6） */
+function tickSpells(cooldowns: RunState['spellCooldowns'], by: number): RunState['spellCooldowns'] {
+  const next: RunState['spellCooldowns'] = {}
+  for (const spell of SPELL_IDS) {
+    const rest = (cooldowns[spell] ?? 0) - by
+    if (rest > 0) next[spell] = rest
+  }
+  return next
+}
+
+/** 正解で、気絶していない子のスキルを進める（その子の得意のジャンルなら2つ。M19 の D7） */
+function tickMembers(members: readonly Member[], genre: GenreId, ctx: GameContext): Member[] {
+  return members.map((m) => {
+    if (isFainted(m) || m.cooldown === 0) return m
+    const favorite = ctx.index.monsterById.get(m.id)?.favorite === genre
+    return { ...m, cooldown: Math.max(0, m.cooldown - (favorite ? 2 : 1)) }
+  })
+}
+
+/** 使えるのに使わなかった ジャンル選択を数える（顔を光らせる案内。M19 の D12） */
+function nextReadyIdle(c: BattleCtx): number {
+  const ready = c.run.members.some((m) => {
+    if (isFainted(m) || m.cooldown > 0) return false
+    const skill = c.ctx.index.monsterById.get(m.id)?.skill
+    return skill !== undefined && !isPassiveSkill(skill)
+  })
+  return ready && c.battle.skillUsers.length === 0 ? c.run.readyIdle + 1 : 0
+}
+
 function answer(c: BattleCtx, choice: string): Outcome | null {
   const current = c.battle.current
   if (current === null || current.answered !== null) return null
   if (!current.choiceOrder.includes(choice) || current.removed.includes(choice)) return null
   const { question } = current
   const correct = choice === question.correct
+  const weakness = question.genre === c.monster.weakness
   const base: RunState = {
     ...c.run,
     questionsAnswered: c.run.questionsAnswered + 1,
+    spellCooldowns: tickSpells(c.run.spellCooldowns, 1),
+    readyIdle: c.battle.isTutorial ? c.run.readyIdle : nextReadyIdle(c),
     // ミッションの判定用の記録（M13 の 7.2）
     stageAnswers: [
       ...c.run.stageAnswers,
-      {
-        genre: question.genre,
-        stars: question.stars,
-        correct,
-        weakness: question.genre === c.monster.weakness,
-        special: c.battle.prepared === 'special',
-      },
+      { genre: question.genre, stars: question.stars, correct, weakness },
     ],
   }
-  const answeredCurrent = { ...current, answered: choice }
+  const answeredCurrent: CurrentQuestion = { ...current, answered: choice }
+  if (c.battle.isTutorial) {
+    return answerTutorial(c, base, answeredCurrent, choice, correct, weakness)
+  }
 
-  // ため は答えで必ず使い切る（正解なら効き、不正解なら消える。R2）
-  const prepared = c.battle.prepared
-  const gaugeMax = c.ctx.balance.special.gaugeMax
+  const entry = c.save.bestiary[c.monster.id] ?? {
+    status: 'met',
+    defeated: 0,
+    favoriteKnown: false,
+  }
 
   if (correct) {
     const comboAfter = c.run.combo + 1
-    const weakness = question.genre === c.monster.weakness
-    const damage = attackDamage({ stars: question.stars, weakness, prepared }, c.ctx.balance)
-    // ひっさつ を使ったら 0、それ以外は +1（上限 gaugeMax）
-    const gauge = prepared === 'special' ? 0 : Math.min(gaugeMax, c.run.gauge + 1)
+    const resisted = question.genre === c.monster.favorite
+    const prepared = c.battle.prepared
+    // 仲間は1匹ずつ攻撃する（M19 の N17）
+    const attack = partyAttack(
+      {
+        stars: question.stars,
+        weakness,
+        resisted,
+        prepared,
+        attackers: activeMembers(c.run.members).map((m) => ({
+          id: m.id,
+          favorite: c.ctx.index.monsterById.get(m.id)?.favorite === question.genre,
+        })),
+      },
+      c.ctx.balance,
+    )
+    const damage = attack.total
+    const favorite = attack.hits.some((h) => h.favorite)
     const enemyHp = Math.max(0, c.battle.enemyHp - damage)
-    const entry = c.save.bestiary[c.monster.id] ?? { status: 'met', defeated: 0 }
-    const reveal = weakness && entry.status !== 'weaknessKnown'
+    // ため は正解で1つ使う（2問とも効くものは残る。敵を倒したら消える）
+    const preparedAfter =
+      prepared === null || prepared.left <= 1 || enemyHp === 0
+        ? null
+        : { ...prepared, left: prepared.left - 1 }
+    const revealWeakness = weakness && entry.status !== 'weaknessKnown'
+    const revealFavorite = resisted && !entry.favoriteKnown
     const events: GameEvent[] = [
       { type: 'answered', correct, choice, correctChoice: question.correct, comboAfter },
       {
         type: 'playerAttack',
         damage,
         kind: attackKindOf(prepared),
+        by: prepared?.by ?? null,
         weakness,
+        favorite,
+        resisted,
+        hits: [...attack.hits],
         enemyHpAfter: enemyHp,
         finishing: enemyHp === 0,
       },
     ]
-    if (reveal) events.push({ type: 'weaknessRevealed', by: 'answer' })
-    if (gauge !== c.run.gauge) events.push({ type: 'gaugeChanged', from: c.run.gauge, to: gauge })
+    if (revealWeakness) events.push({ type: 'weaknessRevealed', by: 'answer' })
+    if (revealFavorite) events.push({ type: 'favoriteRevealed', by: 'answer' })
+    const ticked: RunState = { ...base, members: tickMembers(c.run.members, question.genre, c.ctx) }
     // 交代制：とどめを刺さなければ、相手の番が来る（M7 の D15）
-    const turn = enemyHp === 0 ? null : enemyTurn(c)
+    const turn = enemyHp === 0 ? null : enemyTurn(c, ticked)
     if (turn !== null) events.push(...turn.events)
+    const afterTurn = turn?.run ?? ticked
     return {
       save: {
         ...c.save,
         questions: recordCorrect(c.save.questions, question),
-        bestiary: reveal
-          ? { ...c.save.bestiary, [c.monster.id]: { ...entry, status: 'weaknessKnown' } }
-          : c.save.bestiary,
+        bestiary:
+          revealWeakness || revealFavorite
+            ? {
+                ...c.save.bestiary,
+                [c.monster.id]: {
+                  ...entry,
+                  status: revealWeakness ? 'weaknessKnown' : entry.status,
+                  favoriteKnown: entry.favoriteKnown || revealFavorite,
+                },
+              }
+            : c.save.bestiary,
         tutorial: turn?.tutorial ?? c.save.tutorial,
         run: {
-          ...base,
-          hp: turn?.hpAfter ?? base.hp,
-          damageTaken: base.damageTaken + (turn?.taken ?? 0),
+          ...afterTurn,
+          damageTaken: afterTurn.damageTaken + (turn?.taken ?? 0),
           combo: comboAfter,
-          gauge,
           bestComboInRun: Math.max(base.bestComboInRun, comboAfter),
           battle: {
             ...c.battle,
@@ -569,7 +675,7 @@ function answer(c: BattleCtx, choice: string): Outcome | null {
             enemyHp,
             damageDealt: c.battle.damageDealt + damage,
             weaknessHit: c.battle.weaknessHit || weakness,
-            prepared: null,
+            prepared: preparedAfter,
           },
         },
       },
@@ -582,105 +688,244 @@ function answer(c: BattleCtx, choice: string): Outcome | null {
     { type: 'answered', correct, choice, correctChoice: question.correct, comboAfter: 0 },
   ]
   if (c.run.combo > 0) events.push({ type: 'comboReset', previous: c.run.combo })
-  // ゲージは不正解では減らない。ひっさつ を ためて外したときだけ 0（R3）
-  const gauge = prepared === 'special' ? 0 : c.run.gauge
-  if (prepared !== null) events.push({ type: 'preparedLost', prepared })
-  if (gauge !== c.run.gauge) events.push({ type: 'gaugeChanged', from: c.run.gauge, to: gauge })
-  const turn = enemyTurn(c)
+  // ため は外すと消える（なんどでも は、正解するまで残る）
+  const prepared = c.battle.prepared
+  const keep = prepared?.keepOnMiss === true
+  if (prepared !== null && !keep) events.push({ type: 'preparedLost', prepared: prepared.kind })
+  const turn = enemyTurn(c, base)
   events.push(...turn.events)
-  const save: Save = {
-    ...c.save,
-    tutorial: turn.tutorial,
-    run: {
-      ...base,
-      hp: turn.hpAfter,
-      combo: 0,
-      gauge,
-      damageTaken: base.damageTaken + turn.taken,
-      battle: {
-        ...c.battle,
-        ...turn.battle,
-        phase: 'result',
-        current: answeredCurrent,
-        prepared: null,
+  return {
+    save: {
+      ...c.save,
+      tutorial: turn.tutorial,
+      run: {
+        ...turn.run,
+        combo: 0,
+        damageTaken: turn.run.damageTaken + turn.taken,
+        battle: {
+          ...c.battle,
+          ...turn.battle,
+          phase: 'result',
+          current: answeredCurrent,
+          prepared: keep ? prepared : null,
+        },
       },
     },
+    events,
   }
-  return { save, events }
 }
 
 /**
- * 相手の番（交代制。M7 の D15）：相手の攻撃と、いやしの説明のきっかけ。
- * 答えの後、相手が生きていれば正解・不正解にかかわらず呼ぶ。
- * ためる攻撃のボス（M15 の D2）は、every 回ごとに1回 ためて（その番は攻撃しない）、次の番に 攻撃力 × multiplier。
- * まもりのたて が立っていれば、次の攻撃を1回 0 にして消える（ためる番では消えない）。
- * taken は「受けた攻撃の量」（たてで防いだ分も数える。ノーダメージの記録を MP で買えないように）
+ * 知恵比べの答え（M19 の D9）。正解で「あと ○問」が1つ減る（弱点でも1つ。弱点は図鑑に記録する）。
+ * 敵の番はなく、負けもない
  */
-function enemyTurn(c: BattleCtx): {
-  hpAfter: number
+function answerTutorial(
+  c: BattleCtx,
+  base: RunState,
+  answeredCurrent: CurrentQuestion,
+  choice: string,
+  correct: boolean,
+  weakness: boolean,
+): Outcome {
+  const question = answeredCurrent.question
+  if (!correct) {
+    const events: GameEvent[] = [
+      { type: 'answered', correct, choice, correctChoice: question.correct, comboAfter: 0 },
+    ]
+    if (c.run.combo > 0) events.push({ type: 'comboReset', previous: c.run.combo })
+    return {
+      save: {
+        ...c.save,
+        run: {
+          ...base,
+          combo: 0,
+          battle: { ...c.battle, phase: 'result', current: answeredCurrent },
+        },
+      },
+      events,
+    }
+  }
+  const comboAfter = c.run.combo + 1
+  const left = Math.max(0, c.battle.enemyHp - 1)
+  const entry = c.save.bestiary[c.monster.id] ?? {
+    status: 'met',
+    defeated: 0,
+    favoriteKnown: false,
+  }
+  const reveal = weakness && entry.status !== 'weaknessKnown'
+  const events: GameEvent[] = [
+    { type: 'answered', correct, choice, correctChoice: question.correct, comboAfter },
+    { type: 'tutorialPoint', left },
+  ]
+  if (reveal) events.push({ type: 'weaknessRevealed', by: 'answer' })
+  return {
+    save: {
+      ...c.save,
+      questions: recordCorrect(c.save.questions, question),
+      bestiary: reveal
+        ? { ...c.save.bestiary, [c.monster.id]: { ...entry, status: 'weaknessKnown' } }
+        : c.save.bestiary,
+      run: {
+        ...base,
+        combo: comboAfter,
+        bestComboInRun: Math.max(base.bestComboInRun, comboAfter),
+        battle: {
+          ...c.battle,
+          phase: 'result',
+          current: answeredCurrent,
+          enemyHp: left,
+          weaknessHit: c.battle.weaknessHit || weakness,
+        },
+      },
+    },
+    events,
+  }
+}
+
+/**
+ * 相手の番（交代制。M7 の D15・M19 の D5）：相手の攻撃と、いやしの説明のきっかけ。
+ * 攻撃は、かばう が立っていれば その子に、なければ 気絶していない子から乱数で1匹に当てる。
+ * 全体攻撃の強敵（monster.sweep）は、気絶していない全員に当てる（たては全員を守る）。かばう が立っていれば、
+ * その子が全員の分をまとめて受ける（攻撃力 × 気絶していない数。いその決定 2026-12-11「それも含めて戦略」）。
+ * ためる攻撃のボス（M15 の D2）は、every 回ごとに1回 ためて（その番は攻撃しない）、次の番に 攻撃力 × multiplier。
+ * まもりのたて が立っていれば、次の攻撃を1回 0 にして消える（かばう は減らさない）。
+ * taken は「受けた攻撃の量」（たてで防いだ分も数える。ノーダメージの記録を スキルで買えないように）
+ */
+function enemyTurn(
+  c: BattleCtx,
+  run: RunState,
+): {
+  run: RunState
   taken: number
   events: GameEvent[]
   tutorial: Save['tutorial']
-  battle: Pick<BattleState, 'enemyTurns' | 'charging' | 'shield'>
+  battle: Pick<BattleState, 'enemyTurns' | 'charging' | 'shield' | 'cover'>
 } {
   const enemyTurns = c.battle.enemyTurns + 1
-  const { every, multiplier } = c.ctx.balance.bossCharge
-  const chargeNow =
-    c.monster.charge === true && !c.battle.charging && enemyTurns % every === every - 1
-  if (chargeNow) {
-    return {
-      hpAfter: c.run.hp,
-      taken: 0,
-      events: [{ type: 'enemyCharge' }],
-      tutorial: c.save.tutorial,
-      battle: { enemyTurns, charging: true, shield: c.battle.shield },
-    }
+  const { multiplier } = c.ctx.balance.bossCharge
+  const chargeNow = isChargeTurn(c.monster, enemyTurns, c.battle.charging, c.ctx.balance)
+  const unchanged = {
+    run,
+    taken: 0,
+    tutorial: c.save.tutorial,
+    battle: { enemyTurns, charging: chargeNow, shield: c.battle.shield, cover: c.battle.cover },
   }
+  if (chargeNow) return { ...unchanged, events: [{ type: 'enemyCharge' }] }
+  const active = activeMembers(run.members)
+  if (active.length === 0) return { ...unchanged, events: [] }
+
   const charged = c.battle.charging
-  const raw = c.monster.attack * (charged ? multiplier : 1)
+  const attack = enemyStats(c.monster, c.battle.difficulty, c.ctx.balance).attack
+  const raw = attack * (charged ? multiplier : 1)
   const shielded = c.battle.shield
-  const damage = shielded ? 0 : raw
-  const hpAfter = Math.max(0, c.run.hp - damage)
+  const cover = c.battle.cover
+  // 全体攻撃は ときどき（every 回ごと。いその決定 2026-12-11）
+  const sweep = isSweepTurn(c.monster, enemyTurns, charged, c.ctx.balance)
+  let rng = run.rngState
+  let targets: Member[]
+  let coverAfter: BattleState['cover'] = null
+  let covered = false
+  // 全体攻撃を かばう で受けると、全員の分をまとめて受ける
+  let times = 1
+  const coverer = cover === null ? undefined : active.find((m) => m.id === cover.by)
+  if (cover !== null && coverer !== undefined) {
+    targets = [coverer]
+    if (sweep) times = active.length
+    // たてで防いだ番は、かばう を減らさない
+    covered = !shielded
+    coverAfter = !covered ? cover : cover.left > 1 ? { ...cover, left: cover.left - 1 } : null
+  } else if (sweep) {
+    targets = active
+  } else {
+    const [index, next] = nextInt(rng, 0, active.length - 1)
+    rng = next
+    targets = [at(active, index)]
+  }
+  // 全体攻撃は1匹ぶんを強める（予告があるので。いその決定 2026-12-11）
+  const base = sweep ? sweepBase(raw, c.ctx.balance) : raw
+  // ゆれ：1匹ぶんずつ引く（全体攻撃は それぞれ別。かばう で まとめて受けたら、受けた分の数だけ引いて足す）
+  const { low, high } = damageRange(base, c.ctx.balance)
+  const rolled: number[] = []
+  for (const _target of targets) {
+    let sum = 0
+    for (let k = 0; k < times; k++) {
+      const [v, next] = nextInt(rng, low, high)
+      rng = next
+      sum += v
+    }
+    rolled.push(sum)
+  }
+  const hits = targets.map((t, i) => {
+    const damage = shielded ? 0 : at(rolled, i)
+    const hpAfter = Math.max(0, t.hp - damage)
+    return { targetId: t.id, damage, hpAfter, fainted: hpAfter === 0 }
+  })
+  const damage = Math.max(0, ...hits.map((h) => h.damage))
+  const members = run.members.map((m) => {
+    const hit = hits.find((h) => h.targetId === m.id)
+    return hit === undefined ? m : { ...m, hp: hit.hpAfter }
+  })
   const events: GameEvent[] = [
     {
       type: 'enemyAttack',
+      hits,
+      sweep,
+      covered,
       damage,
-      hpAfter,
-      fatal: hpAfter === 0,
+      fatal: allFainted(members),
       charged,
       shielded,
-      blocked: shielded ? raw : 0,
+      blocked: shielded ? rolled.reduce((sum, v) => sum + v, 0) : 0,
     },
   ]
-  const showHealIntro = shouldShowHealIntro(c, hpAfter)
+  // 次の番が全体攻撃なら予告する（かばう・たて を使う間をつくる）
+  if (!allFainted(members) && sweepComing(c.monster, enemyTurns, false, c.ctx.balance)) {
+    events.push({ type: 'sweepWarning' })
+  }
+  const afterRun: RunState = { ...run, members, rngState: rng }
+  const showHealIntro = hits.some((h) =>
+    shouldShowHealIntro(c, afterRun, h.targetId, h.hpAfter, attack),
+  )
   if (showHealIntro) events.push({ type: 'tip', tip: 'healIntro' })
   return {
-    hpAfter,
-    taken: Math.min(c.run.hp, raw),
+    run: afterRun,
+    taken: targets.reduce((sum, t, i) => sum + Math.min(t.hp, at(rolled, i)), 0),
     events,
     tutorial: showHealIntro
       ? { ...c.save.tutorial, seenTips: [...c.save.tutorial.seenTips, 'healIntro'] }
       : c.save.tutorial,
-    battle: { enemyTurns, charging: false, shield: false },
+    battle: { enemyTurns, charging: false, shield: false, cover: coverAfter },
   }
 }
 
 /**
- * いやしの説明のきっかけを出すか（D19）。いやしが回復量どおりに効く HP まで初めて減ったときに1回だけ出す
- * （満タン近くで唱えて MP をむだにする使い方を教えないため）。危険時の案内（4.13）が出る場面では、
+ * いやしの説明のきっかけを出すか（D19・M19 の D12）。いやしが回復量どおりに効く HP まで、誰かが初めて減ったときに1回だけ
+ * （満タン近くで使って むだにする使い方を教えないため）。危険時の案内（4.13）が出る場面では、
  * そちらがいやしを勧めるので出さない。出したら seenTips に記録する
  */
-function shouldShowHealIntro(c: BattleCtx, hpAfter: number): boolean {
+function shouldShowHealIntro(
+  c: BattleCtx,
+  run: RunState,
+  targetId: string,
+  hpAfter: number,
+  attack: number,
+): boolean {
   const { balance } = c.ctx
   if (c.save.tutorial.seenTips.includes('healIntro')) return false
-  const { level, maxHp } = playerLevel(c.save.progress.exp, balance)
-  if (!learnedSpells(level, balance).includes('iyashi')) return false
-  if (c.run.mp < balance.spells.iyashi.mpCost) return false
-  const danger = c.monster.attack * balance.danger.hpAtOrBelowEnemyAttackTimes
-  return hpAfter > danger && hpAfter <= maxHp - healAmount(maxHp, balance)
+  if (hpAfter === 0) return false
+  if (!learnedSpellsOf(c.save, balance).includes('iyashi')) return false
+  if ((run.spellCooldowns.iyashi ?? 0) > 0) return false
+  const info = companionInfo(c.save, targetId, c.ctx)
+  if (info === null) return false
+  const danger = attack * balance.danger.hpAtOrBelowEnemyAttackTimes
+  return hpAfter > danger && hpAfter <= info.maxHp - healAmount(info.maxHp, balance)
 }
 
-/** 経験値を足す。heal なら、レベルアップで増えた最大HP・MP の分だけ回復する（4.7） */
+/**
+ * 経験値を足す（M19 の D4）。つれている子（気絶している子も）は全部、つれていない仲間は notTakenExpRate（切り捨て）。
+ * けいけんアップ の子をつれていれば、先に倍にする。heal なら、レベルアップで増えた最大HP の分だけ回復する
+ * （気絶している子は 0 のまま）。進化したら、スキルの残りを短い方に切り詰める
+ */
 function gainExp(
   save: Save,
   run: RunState,
@@ -689,42 +934,49 @@ function gainExp(
   heal: boolean,
   ctx: GameContext,
 ): { save: Save; run: RunState; events: GameEvent[] } {
-  const before = playerLevel(save.progress.exp, ctx.balance)
-  const exp = save.progress.exp + amount
-  const after = playerLevel(exp, ctx.balance)
-  const events: GameEvent[] = [{ type: 'expGained', amount, reason }]
-  const hpGain = after.maxHp - before.maxHp
-  const mpGain = after.maxMp - before.maxMp
-  let tutorial = save.tutorial
-  if (after.level > before.level) {
+  const { balance } = ctx
+  const full = victoryExp(save, run.members, amount, ctx)
+  // 経験値が0なら expGained を出さない（画面に「0 けいけんち」と出さないため）
+  if (full === 0) return { save, run, events: [] }
+  const half = floorByRate(full, balance.party.notTakenExpRate)
+  const taken = new Set(run.members.map((m) => m.id))
+  const events: GameEvent[] = [{ type: 'expGained', amount: full, reason }]
+  const companions = save.progress.companions.map((c) => ({
+    ...c,
+    exp: c.exp + (taken.has(c.id) ? full : half),
+  }))
+  const after: Save = { ...save, progress: { ...save.progress, companions } }
+  let members = run.members
+  for (const companion of save.progress.companions) {
+    const beforeInfo = companionInfo(save, companion.id, ctx)
+    const afterInfo = companionInfo(after, companion.id, ctx)
+    if (beforeInfo === null || afterInfo === null || afterInfo.level <= beforeInfo.level) continue
+    const gain = afterInfo.maxHp - beforeInfo.maxHp
     events.push({
       type: 'levelUp',
-      from: before.level,
-      to: after.level,
-      maxHpGain: hpGain,
-      maxMpGain: mpGain,
+      companionId: companion.id,
+      from: beforeInfo.level,
+      to: afterInfo.level,
+      maxHpGain: gain,
+      evolved: afterInfo.evolved && !beforeInfo.evolved,
     })
-    const learned = spellsLearnedBetween(before.level, after.level, ctx.balance)
-    for (const spell of learned) {
-      events.push({ type: 'spellLearned', spell })
-    }
-    // 勝利の画面で知らせるので、地図の「おぼえた！」には出さない（M15 の D4）
-    const tips = noticeTipsOnLevelUp(learned, after.level, ctx.balance).filter(
-      (id) => !tutorial.seenTips.includes(id),
+    members = members.map((m) =>
+      m.id !== companion.id
+        ? m
+        : {
+            ...m,
+            hp: heal && m.hp > 0 ? m.hp + gain : m.hp,
+            cooldown: Math.min(m.cooldown, afterInfo.cooldown),
+          },
     )
-    if (tips.length > 0) tutorial = { ...tutorial, seenTips: [...tutorial.seenTips, ...tips] }
   }
-  return {
-    save: { ...save, tutorial, progress: { ...save.progress, exp } },
-    run: heal ? { ...run, hp: run.hp + hpGain, mp: run.mp + mpGain } : run,
-    events,
-  }
+  return { save: after, run: { ...run, members }, events }
 }
 
 /** 結果表示の次へ：決着がついていれば反映し、ついていなければ次のターン */
 function resolveResult(c: BattleCtx): Outcome | null {
   if (c.battle.enemyHp === 0) return win(c)
-  if (c.run.hp === 0) return lose(c)
+  if (allFainted(c.run.members)) return lose(c)
   const [genreOptions, rng] = makeGenreOptions(
     c.run.rngState,
     c.battle.difficulty,
@@ -738,13 +990,14 @@ function resolveResult(c: BattleCtx): Outcome | null {
       run: {
         ...c.run,
         rngState: rng,
-        // よびなおし は1ターンに1回（新しいターンで、また使える。M15 の D1）
+        // よびなおし は1ターンに1回、仲間のスキルは1匹1ターン1回（新しいターンで、また使える）
         battle: {
           ...c.battle,
           phase: 'selectGenre',
           genreOptions,
           current: null,
           rerolled: false,
+          skillUsers: [],
         },
       },
     },
@@ -752,15 +1005,63 @@ function resolveResult(c: BattleCtx): Outcome | null {
   }
 }
 
+/**
+ * 知恵比べに勝った（M19 の D9）。はじめてなら キノコン が仲間に（companionJoined）。
+ * 顔ぶれが空なら キノコン を足し、このステージの残りの並びから知恵比べのザコを外す（同じステージの別のザコで埋める）
+ */
+function joinTutorialMonster(c: BattleCtx): { save: Save; run: RunState; events: GameEvent[] } {
+  const id = c.monster.id
+  const events: GameEvent[] = []
+  let save = c.save
+  if (!save.progress.companions.some((x) => x.id === id)) {
+    save = {
+      ...save,
+      progress: { ...save.progress, companions: [...save.progress.companions, { id, exp: 0 }] },
+    }
+    events.push({ type: 'companionJoined', companionId: id })
+  }
+  let run = c.run
+  if (run.members.length === 0) {
+    if (save.progress.party.length === 0) {
+      save = { ...save, progress: { ...save.progress, party: [id] } }
+    }
+    run = { ...run, members: freshMembers(save, [id], c.ctx) }
+  }
+  const stage = stageAt(c.area, run.stageIndex)
+  const others = (stage?.monsterIds ?? []).filter((m) => m !== id && c.ctx.index.monsterById.has(m))
+  let rng = run.rngState
+  const zakoIds = run.zakoIds.map((z, i) => {
+    if (i <= run.defeatedCount || z !== id || others.length === 0) return z
+    const [index, next] = nextInt(rng, 0, others.length - 1)
+    rng = next
+    return at(others, index)
+  })
+  return { save, run: { ...run, zakoIds, rngState: rng }, events }
+}
+
 /** 勝利の反映（経験値はここで1回だけ付く。D4） */
 function win(c: BattleCtx): Outcome {
-  const entry = c.save.bestiary[c.monster.id] ?? { status: 'met', defeated: 0 }
-  const withBestiary: Save = {
-    ...c.save,
-    bestiary: { ...c.save.bestiary, [c.monster.id]: { ...entry, defeated: entry.defeated + 1 } },
+  const joined = c.battle.isTutorial
+    ? joinTutorialMonster(c)
+    : { save: c.save, run: c.run, events: [] }
+  const entry = joined.save.bestiary[c.monster.id] ?? {
+    status: 'met',
+    defeated: 0,
+    favoriteKnown: false,
   }
-  const gained = gainExp(withBestiary, c.run, c.monster.exp, 'victory', true, c.ctx)
-  const events: GameEvent[] = [{ type: 'enemyDefeated', monsterId: c.monster.id }, ...gained.events]
+  const withBestiary: Save = {
+    ...joined.save,
+    bestiary: {
+      ...joined.save.bestiary,
+      [c.monster.id]: { ...entry, defeated: entry.defeated + 1 },
+    },
+  }
+  const gained = gainExp(withBestiary, joined.run, c.monster.exp, 'victory', true, c.ctx)
+  const events: GameEvent[] = [
+    { type: 'enemyDefeated', monsterId: c.monster.id },
+    ...joined.events,
+    ...gained.events,
+  ]
   const battle: BattleState = { ...c.battle, phase: 'won' }
 
   const areaId = c.area.id
@@ -769,6 +1070,7 @@ function win(c: BattleCtx): Outcome {
     stages: {},
     boss: null,
   }
+  const partyHp = partyHpTotals(gained.save, gained.run.members, c.ctx)
 
   if (!c.battle.isBoss) {
     const defeatedCount = gained.run.defeatedCount + 1
@@ -790,7 +1092,7 @@ function win(c: BattleCtx): Outcome {
       previous ?? null,
       gained.run,
       stageAt(c.area, stageIndex)?.missions ?? [],
-      playerLevel(gained.save.progress.exp, c.ctx.balance).maxHp,
+      partyHp,
     )
     const reached = base.progress.reachedStage[areaId] ?? 0
     events.push({
@@ -798,7 +1100,6 @@ function win(c: BattleCtx): Outcome {
       areaId,
       stageIndex,
       // 初めてのクリア：まだ たどり着いていないステージで、エリアもクリアしていない
-      // （v2 から移したクリア済みのプレイヤーは、ステージの記録がなくても初めてではない）
       firstClear: stageIndex >= reached && !base.progress.clearedAreaIds.includes(areaId),
       newRecords,
       newMissions,
@@ -827,7 +1128,7 @@ function win(c: BattleCtx): Outcome {
     areaRecord.boss,
     gained.run,
     stageAt(c.area, gained.run.stageIndex)?.missions ?? [],
-    playerLevel(gained.save.progress.exp, c.ctx.balance).maxHp,
+    partyHp,
   )
   const otherStreaks = Object.fromEntries(
     Object.entries(gained.save.progress.lossStreaks).filter(([id]) => id !== areaId),
@@ -836,6 +1137,12 @@ function win(c: BattleCtx): Outcome {
   // はじめてのクリアは「今回 clearedAreaIds に新しく入ったか」（記録はステージ1のクリアでできるため）
   const firstClear = !cleared.includes(areaId)
   events.push({ type: 'areaCleared', areaId, firstClear, newRecords, newMissions })
+  // ぬしに勝つごとに、いそ が スキルを1つ覚える（M19 の N7）
+  if (firstClear) {
+    for (const spell of spellsLearnedBetween(cleared.length, cleared.length + 1, c.ctx.balance)) {
+      events.push({ type: 'spellLearned', spell })
+    }
+  }
   return {
     save: {
       ...gained.save,
@@ -862,7 +1169,7 @@ function updateRecord(
   previous: StageRecord | null,
   run: RunState,
   missions: readonly Mission[],
-  maxHp: number,
+  partyHp: { readonly hp: number; readonly maxHp: number },
 ): { record: StageRecord; newRecords: RecordField[]; newMissions: number[] } {
   const prev: StageRecord = previous ?? {
     clears: 0,
@@ -878,7 +1185,7 @@ function updateRecord(
   }
   const noDamage = run.damageTaken === 0
   if (noDamage && !prev.noDamageClear) newRecords.push('noDamageClear')
-  const crowns = updateMissions(prev.missions, missions, run, maxHp)
+  const crowns = updateMissions(prev.missions, missions, run, partyHp)
   return {
     record: {
       clears: prev.clears + 1,
@@ -910,48 +1217,139 @@ function lose(c: BattleCtx): Outcome {
     },
   }
   const battle: BattleState = { ...c.battle, phase: 'lost' }
-  const events: GameEvent[] = [{ type: 'playerDefeated' }]
   const amount = c.battle.isBoss
     ? floorByRate(
         c.monster.exp * c.battle.damageDealt,
         c.ctx.balance.bossDefeatExpRate,
-        c.monster.hp,
+        enemyStats(c.monster, c.battle.difficulty, c.ctx.balance).hp,
       )
     : 0
-  // 経験値が0なら expGained を出さない（画面に「0 けいけんち」と出さないため）
-  if (amount === 0) {
-    return { save: { ...withStreak, run: { ...c.run, battle } }, events }
-  }
   const gained = gainExp(withStreak, c.run, amount, 'bossDefeat', false, c.ctx)
   return {
     save: { ...gained.save, run: { ...gained.run, battle } },
-    events: [...events, ...gained.events],
+    events: [{ type: 'playerDefeated' }, ...gained.events],
   }
 }
 
-// ── ひっさつ と 呪文 ──
+// ── 仲間のスキル と いそ の スキル ──
 
-/** ひっさつ を ためる（ジャンル選択のとき、ゲージが満タン、枠が空いているとき。R1〜R3） */
-function prepareSpecial(c: BattleCtx): Outcome | null {
-  if (!canPrepareSpecial(c.save, c.ctx)) return null
+/** 仲間の スキルを使う（M19 の D7）。使えなければ null */
+function applySkill(c: BattleCtx, companionId: string): Outcome | null {
+  if (!skillStatus(c.save, companionId, c.ctx).usable) return null
+  const info = companionInfo(c.save, companionId, c.ctx)
+  if (info === null) return null
+  const skills = c.ctx.balance.party.skills
+  const skill = info.monster.skill
+  let run: RunState = {
+    ...c.run,
+    skillUses: c.run.skillUses + 1,
+    readyIdle: 0,
+    members: c.run.members.map((m) =>
+      m.id === companionId ? { ...m, cooldown: info.cooldown } : m,
+    ),
+  }
+  let battle: BattleState = { ...c.battle, skillUsers: [...c.battle.skillUsers, companionId] }
+  const events: GameEvent[] = [{ type: 'companionSkill', companionId, skill }]
+  switch (skill) {
+    case 'double':
+    case 'persistDouble':
+      battle = {
+        ...battle,
+        prepared: {
+          kind: 'double',
+          by: companionId,
+          power: skills[skill].power,
+          left: 1,
+          keepOnMiss: skill === 'persistDouble',
+        },
+      }
+      break
+    case 'starUp':
+      battle = {
+        ...battle,
+        prepared: {
+          kind: 'starUp',
+          by: companionId,
+          power: skills.starUp.power,
+          left: info.evolved ? skills.starUp.evolvedUses : skills.starUp.uses,
+          keepOnMiss: false,
+        },
+      }
+      break
+    case 'favoriteCall':
+    case 'favoriteStar': {
+      const result = applyFavoriteCall(
+        run.rngState,
+        c.save,
+        run,
+        battle,
+        skills[skill].starBoost,
+        skill === 'favoriteStar',
+        c.ctx,
+      )
+      if (result === null) return null
+      const [genreOptions, rng] = result
+      run = { ...run, rngState: rng }
+      battle = { ...battle, genreOptions }
+      events.push({ type: 'genreOptionsRefreshed' })
+      break
+    }
+    case 'quickRead': {
+      const s = skills.quickRead
+      run = {
+        ...run,
+        spellCooldowns: tickSpells(run.spellCooldowns, info.evolved ? s.evolvedAmount : s.amount),
+      }
+      break
+    }
+    case 'cover': {
+      const s = skills.cover
+      battle = {
+        ...battle,
+        cover: { by: companionId, left: info.evolved ? s.evolvedTimes : s.times },
+      }
+      break
+    }
+    case 'resetAllies': {
+      const targets = resetTargets(c.run, companionId, c.ctx)
+      run = {
+        ...run,
+        members: run.members.map((m) => (targets.includes(m.id) ? { ...m, cooldown: 0 } : m)),
+      }
+      break
+    }
+    case 'shards':
+    case 'expUp':
+      return null
+  }
+  return { save: { ...c.save, run: { ...run, battle } }, events }
+}
+
+/** いそ の スキルを使ったら、その クールタイムを待つ（M19 の D6） */
+function startCooldown(run: RunState, spell: SpellId, ctx: GameContext): RunState {
   return {
-    save: { ...c.save, run: { ...c.run, battle: { ...c.battle, prepared: 'special' } } },
-    events: [{ type: 'specialPrepared' }],
+    ...run,
+    spellCooldowns: { ...run.spellCooldowns, [spell]: ctx.balance.spells[spell].cooldown },
   }
 }
 
-/** いやし（HP を最大HP の healRate だけ回復。最大HP で止める） */
+/** いやし（気絶していない子の HP を、それぞれ最大HP の healRate だけ回復。最大HP で止める。気絶した子は起こさない） */
 function heal(save: Save, run: RunState, ctx: GameContext): Outcome {
-  const { maxHp } = playerLevel(save.progress.exp, ctx.balance)
-  const hp = Math.min(maxHp, run.hp + healAmount(maxHp, ctx.balance))
-  const mp = run.mp - ctx.balance.spells.iyashi.mpCost
+  let healed = 0
+  const members = run.members.map((m) => {
+    const info = companionInfo(save, m.id, ctx)
+    if (isFainted(m) || info === null) return m
+    const hp = Math.min(info.maxHp, m.hp + healAmount(info.maxHp, ctx.balance))
+    healed += hp - m.hp
+    return { ...m, hp }
+  })
   return {
-    save: { ...save, run: { ...run, mp, hp } },
-    events: [{ type: 'spellCast', spell: 'iyashi', healed: hp - run.hp }],
+    save: { ...save, run: startCooldown({ ...run, members }, 'iyashi', ctx) },
+    events: [{ type: 'spellCast', spell: 'iyashi', healed }],
   }
 }
 
-/** フィールドで唱える（いやし だけ。M7 の D4） */
+/** フィールドで使う（いやし だけ。M7 の D4） */
 function castInField(save: Save, run: RunState, spell: SpellId, ctx: GameContext): Outcome | null {
   if (spell !== 'iyashi' || !canCast(save, spell, ctx)) return null
   return heal(save, run, ctx)
@@ -959,31 +1357,30 @@ function castInField(save: Save, run: RunState, spell: SpellId, ctx: GameContext
 
 function castSpell(c: BattleCtx, spell: SpellId): Outcome | null {
   if (!canCast(c.save, spell, c.ctx)) return null
-  const mp = c.run.mp - c.ctx.balance.spells[spell].mpCost
+  const run = startCooldown(c.run, spell, c.ctx)
   switch (spell) {
     case 'iyashi':
       return heal(c.save, c.run, c.ctx)
-    case 'hinotama':
-      // 次の正解を強くする（ため の枠を使う。外すと消え、MP は戻らない。R2）
-      return {
-        save: {
-          ...c.save,
-          run: { ...c.run, mp, battle: { ...c.battle, prepared: 'hinotama' } },
-        },
-        events: [{ type: 'spellCast', spell }],
-      }
     case 'miyaburu': {
-      const entry = c.save.bestiary[c.monster.id] ?? { status: 'met', defeated: 0 }
+      // 弱点と、敵の得意が分かる（M19 の K13）
+      const entry = c.save.bestiary[c.monster.id] ?? {
+        status: 'met',
+        defeated: 0,
+        favoriteKnown: false,
+      }
+      const events: GameEvent[] = [{ type: 'spellCast', spell, genre: c.monster.weakness }]
+      if (entry.status !== 'weaknessKnown') events.push({ type: 'weaknessRevealed', by: 'spell' })
+      if (!entry.favoriteKnown) events.push({ type: 'favoriteRevealed', by: 'spell' })
       return {
         save: {
           ...c.save,
-          bestiary: { ...c.save.bestiary, [c.monster.id]: { ...entry, status: 'weaknessKnown' } },
-          run: { ...c.run, mp },
+          bestiary: {
+            ...c.save.bestiary,
+            [c.monster.id]: { ...entry, status: 'weaknessKnown', favoriteKnown: true },
+          },
+          run,
         },
-        events: [
-          { type: 'spellCast', spell, genre: c.monster.weakness },
-          { type: 'weaknessRevealed', by: 'spell' },
-        ],
+        events,
       }
     }
     case 'futatsukeshi': {
@@ -994,8 +1391,7 @@ function castSpell(c: BattleCtx, spell: SpellId): Outcome | null {
         save: {
           ...c.save,
           run: {
-            ...c.run,
-            mp,
+            ...run,
             rngState: rng,
             battle: { ...c.battle, current: { ...current, removed } },
           },
@@ -1016,12 +1412,7 @@ function castSpell(c: BattleCtx, spell: SpellId): Outcome | null {
       return {
         save: {
           ...c.save,
-          run: {
-            ...c.run,
-            mp,
-            rngState: rng,
-            battle: { ...c.battle, genreOptions, rerolled: true },
-          },
+          run: { ...run, rngState: rng, battle: { ...c.battle, genreOptions, rerolled: true } },
         },
         events: [{ type: 'spellCast', spell }, { type: 'genreOptionsRefreshed' }],
       }
@@ -1029,7 +1420,7 @@ function castSpell(c: BattleCtx, spell: SpellId): Outcome | null {
     case 'mamorinotate':
       // 次の敵の攻撃を1回 0 にする（ためる番では消えない。M15 の D2）
       return {
-        save: { ...c.save, run: { ...c.run, mp, battle: { ...c.battle, shield: true } } },
+        save: { ...c.save, run: { ...run, battle: { ...c.battle, shield: true } } },
         events: [{ type: 'spellCast', spell }],
       }
   }

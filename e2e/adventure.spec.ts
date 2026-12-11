@@ -1,6 +1,7 @@
 // 冒険の画面の計測（M10 の D8・C5）。
 // fixtures（地図と道の絵がない）で、タイトル → 作成 → 地図（並べた形）→ エリアの窓 → ステータス → 図鑑 →［行く！］→
-// 歩く・出会う → 戦闘 → 道中の再開（開発用の「ボスの まえへ」）→ エリアを出る → 図鑑の詳細 を通し、
+// 歩く・出会う → 戦闘（1体目は知恵比べ。M19 の D9）→ 道中の再開（開発用の「ボスの まえへ」。仲間はまだ0匹なので、
+// 再開の窓に仲間の HP の行は出ない）→ エリアを出る → 図鑑の詳細 を通し、
 // スクロールなし・押せるもの 56px 以上を測る。上の帯とメッセージの窓の実際の高さが、TS の定数以下であることも測る。
 // 本番のコンテンツ（絵と座標あり）では、地図の画面で、入り口16・開いたときの見え方・ドラッグ・［いまここへ］・焦点での寄せ・タップを確かめる（M14 の D9）。
 
@@ -214,7 +215,7 @@ for (const viewport of VIEWPORTS) {
     await expect(page.locator('.map-world')).toBeVisible()
 
     // ［いまここへ］で森が窓の中に戻る
-    await page.getByRole('button', { name: 'いまここへ' }).click()
+    await page.getByRole('button', { name: '今ここへ' }).click()
     await settle(page)
     await expectInView(page, 'forest', '［いまここへ］の後の森')
 
@@ -229,7 +230,7 @@ for (const viewport of VIEWPORTS) {
     expect(scroll, '地図の窓はスクロールしない').toEqual({ view: 0, screen: 0 })
 
     // タップで森のステージ一覧へ
-    await page.getByRole('button', { name: 'いまここへ' }).click()
+    await page.getByRole('button', { name: '今ここへ' }).click()
     await settle(page)
     await page.locator('[data-spot="forest"]').click()
     await expect(page.locator('.stage-screen')).toBeVisible()

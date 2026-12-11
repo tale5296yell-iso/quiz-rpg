@@ -1,7 +1,8 @@
-// 戦闘の舞台（M9 の D2・D5）：背景の絵、敵、名札と弱点、敵の HP、進み具合、設定、舞台の上の案内、敵のまわりの演出。
+// 戦闘の舞台（M9 の D2・D5、M19 の D11）：背景の絵、敵、名札と弱点・とくい、敵の HP（知恵比べは「あと ○問」）、
+// 進み具合、設定、舞台の上の案内、敵のまわりの演出。仲間の顔は舞台に重ねず、すぐ下の なかまの帯に出す。
 // 判断は battleView・sceneView（純粋関数）。ここは表示に徹する。
 
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import { toPlainText } from '../../../data/furigana.ts'
 import { ART_URLS } from '../../../data/load.ts'
 import type { ArtCatalog } from '../../../data/schema.ts'
@@ -38,6 +39,21 @@ type Props = {
   readonly corner?: ReactNode
 }
 
+/**
+ * ぬしごとの寄り方（絵ごとに体の形が違うため。いその指摘 2026-12-11：シシオウは等身が高く、同じ寄り方では顔が小さかった）。
+ * zoom は絵の高さの倍率。書いていない ぬしは 0.855（いその指摘 2026-12-11：少し大きすぎた。0.95 → その0.9倍）。
+ * 上端は名札・HP ゲージのすぐ下にそろえる（battle.css の .mon-stage-boss）
+ */
+const BOSS_FRAMING: Readonly<Record<string, { readonly zoom: number }>> = {
+  shishiou: { zoom: 1.12 },
+}
+
+function bossFraming(baseId: string): CSSProperties | undefined {
+  const f = BOSS_FRAMING[baseId]
+  if (f === undefined) return undefined
+  return { '--boss-zoom': String(f.zoom) } as CSSProperties
+}
+
 export function BattleScene({
   view,
   catalog,
@@ -53,12 +69,22 @@ export function BattleScene({
   corner,
 }: Props) {
   const isBoss = view.battle.isBoss
-  const look = enemyLook(cue, cueIndex, enemyHp, isBoss)
+  const look = enemyLook(
+    cue,
+    cueIndex,
+    enemyHp,
+    isBoss,
+    view.battle.isTutorial,
+    view.battle.phase === 'won',
+  )
   const url = backdropUrl(backdrop, ART_URLS)
   const revealing = cue?.kind === 'weaknessRevealed' || cue?.kind === 'miyaburu'
   const weaknessGlow = (cue === null && view.highlight === 'weaknessField') || revealing
-  const stages = view.progress.stages
-  const beatenNow = cue === null && enemyHp === 0
+  // 敵の得意（N13）：再生中は cue の値（判明の cue より先に変わらないように）
+  const favorite =
+    cue === null ? view.enemyFavorite : cue.favoriteKnown ? view.monster.favorite : null
+  // 知恵比べは倒さないので、倒れたときの光の粒は出さない
+  const beatenNow = cue === null && enemyHp === 0 && !view.battle.isTutorial
   return (
     <div className="scene">
       {url !== null ? (
@@ -99,41 +125,58 @@ export function BattleScene({
               <b className="known">
                 <GenreIcon genre={weakness} />
               </b>
-              <Ruby text={say(GENRE_TEXT[weakness].name)} mode={mode} />
+              <span className="sr-only">{toPlainText(say(GENRE_TEXT[weakness].name))}</span>
             </>
           )}
         </span>
+        {view.tutorialLeft === null ? (
+          <span className="plate-wk plate-fav">
+            <Ruby text={say(BATTLE.favorite)} mode={mode} />
+            {favorite === null ? (
+              <b>?</b>
+            ) : (
+              <>
+                <b className="known">
+                  <GenreIcon genre={favorite} />
+                </b>
+                <span className="sr-only">{toPlainText(say(GENRE_TEXT[favorite].name))}</span>
+              </>
+            )}
+          </span>
+        ) : null}
       </div>
 
-      <div className="ehp">
-        <Bar value={enemyHp} max={view.monster.hp} tone="enemy" lag />
-      </div>
-
-      {/* 進み具合：倒したザコは金、今の位置は白、最後に王冠（ボス）か旗（ステージクリア）。案内が出ている間は案内に場所を譲る */}
-      {tip !== null ? null : (
+      {view.tutorialLeft === null ? (
+        <div className="ehp">
+          <Bar value={enemyHp} max={view.enemyMaxHp} tone="enemy" lag />
+        </div>
+      ) : (
+        // 知恵比べ（M19 の D9）：HP のバーの代わりに「あと ○問」の印（〇〇〇。残りは白、取った分は金）
         <div
-          className="prog"
+          className="ehp ehp-quiz"
           role="img"
-          aria-label={`${view.progress.defeated}/${stages} ${toPlainText(say(view.progress.lastStage ? OUTCOME.boss : STAGE.clearMark))}`}
+          aria-label={toPlainText(say(BATTLE.tutorialLeft, { n: enemyHp }))}
         >
-          {Array.from({ length: stages }, (_, i) => (
+          {Array.from({ length: view.enemyMaxHp }, (_, i) => (
             <i
-              // biome-ignore lint/suspicious/noArrayIndexKey: ステージの位置そのものが識別子
+              // biome-ignore lint/suspicious/noArrayIndexKey: 印の位置そのものが識別子
               key={i}
-              className={
-                i < view.progress.defeated
-                  ? 'done'
-                  : i === view.progress.defeated && !isBoss
-                    ? 'now'
-                    : ''
-              }
+              className={i < view.enemyMaxHp - enemyHp ? 'done' : ''}
             />
           ))}
-          {view.progress.lastStage ? <Icon name="crown" /> : <Icon name="flag" />}
+          <small>
+            <Ruby text={say(BATTLE.tutorialLeft, { n: enemyHp })} mode={mode} />
+          </small>
         </div>
       )}
 
-      <div className={`mon-stage ${isBoss ? 'mon-stage-boss' : ''}`}>
+      {/* 進み具合：倒したザコは金、今の位置は白、最後に王冠（ボス）か旗（ステージクリア）。案内が出ている間は案内に場所を譲る */}
+      {tip !== null ? null : <ProgressPips view={view} />}
+
+      <div
+        className={`mon-stage ${isBoss ? 'mon-stage-boss' : ''} ${look.join === 'joining' ? 'mon-join' : ''} ${look.join === 'gone' ? 'mon-gone' : ''}`}
+        style={isBoss ? bossFraming(view.monster.baseId) : undefined}
+      >
         {/* レアモンスター（M16 の D3）：まわりに金のきらめきを小さく続ける（倒れたら消す） */}
         {view.rare && !beatenNow ? (
           <span className="mon-rare" aria-hidden="true">
@@ -163,6 +206,39 @@ export function BattleScene({
           </div>
         </div>
       ) : null}
+    </div>
+  )
+}
+
+/** 進み具合の丸：倒したザコは金、今の位置は白、最後に王冠（ボス）か旗（ステージクリア） */
+function ProgressPips({
+  view,
+  className = '',
+}: {
+  readonly view: BattleView
+  readonly className?: string
+}) {
+  const stages = view.progress.stages
+  return (
+    <div
+      className={`prog ${className}`}
+      role="img"
+      aria-label={`${view.progress.defeated}/${stages} ${toPlainText(say(view.progress.lastStage ? OUTCOME.boss : STAGE.clearMark))}`}
+    >
+      {Array.from({ length: stages }, (_, i) => (
+        <i
+          // biome-ignore lint/suspicious/noArrayIndexKey: ステージの位置そのものが識別子
+          key={i}
+          className={
+            i < view.progress.defeated
+              ? 'done'
+              : i === view.progress.defeated && !view.battle.isBoss
+                ? 'now'
+                : ''
+          }
+        />
+      ))}
+      {view.progress.lastStage ? <Icon name="crown" /> : <Icon name="flag" />}
     </div>
   )
 }

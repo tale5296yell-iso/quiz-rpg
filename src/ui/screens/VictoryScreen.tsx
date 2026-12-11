@@ -4,7 +4,9 @@
 // 再開したときのフィールド（battle が null）は field/FieldScreen.tsx（M10）。
 // ボスに勝ったら、クリアの画面：1画面に収め、スクロールさせない（ユーザーの指摘で作り直した、2026-12-09）。
 //   見出し（○○ クリア！）と印（はじめて・ノーダメージ）→ 倒したボスの絵（主役）→ ごほうびの窓1つ
-//   （育ったこと → 覚えた呪文（小さな札）→ 次のレベルまで（バー）→ 記録の3つの枠。しんきろく は枠に札）→［つぎへ］。
+//   （育ったこと → 覚えた呪文（小さな札）→ 次のレベルまで（バー）→ 記録の3つの枠。しんきろく は枠に札）。
+//   ［次へ］のボタンの段はなくし、窓ぜんたいを押して進む（右下に「次へ ▼」。ボスの絵を大きく残して
+//   1画面に収めるため。いその指摘 2026-12-11）。
 //   ボスの説明・弱点は図鑑で読む。窓を1つにして、言っていることを「この冒険で 手に入れたもの」にそろえる。
 
 import { toPlainText } from '../../data/furigana.ts'
@@ -42,7 +44,8 @@ function ClearScreen({
   const growth = growthRows(view, mode, {
     exp: view.exp,
     spells: true,
-    mpCost: (spell) => ctx.balance.spells[spell].mpCost,
+    cooldown: (spell) => ctx.balance.spells[spell].cooldown,
+    catalog: ctx.content.art,
   })
   let d = growth.next
   return (
@@ -68,7 +71,12 @@ function ClearScreen({
             <Ruby text={say(OUTCOME.defeated, { monster: view.monster.name })} mode={mode} />
           </figcaption>
         </figure>
-        <RewardCard>
+        <RewardCard
+          next={{
+            label: <Ruby text={say(COMMON.next)} mode={mode} />,
+            onNext: guard(() => sendGame(dispatch, save, [{ type: 'next' }])),
+          }}
+        >
           {growth.rows}
           {cleared !== null ? (
             <div className="rgrid clr-grid" style={rowDelay(d++)}>
@@ -117,14 +125,6 @@ function ClearScreen({
             />
           ) : null}
         </RewardCard>
-        <CmdButton
-          variant="primary"
-          wide
-          go
-          onClick={guard(() => sendGame(dispatch, save, [{ type: 'next' }]))}
-        >
-          <Ruby text={say(COMMON.next)} mode={mode} />
-        </CmdButton>
       </div>
     </OverScreen>
   )
@@ -141,7 +141,8 @@ export function VictoryScreen(props: PlayProps) {
   const growth = growthRows(view, mode, {
     exp: view.exp,
     spells: false,
-    mpCost: (spell) => ctx.balance.spells[spell].mpCost,
+    cooldown: (spell) => ctx.balance.spells[spell].cooldown,
+    catalog: ctx.content.art,
   })
   return (
     <OverScreen area={area} isBoss={false} catalog={ctx.content.art} ray>
@@ -157,7 +158,7 @@ export function VictoryScreen(props: PlayProps) {
             <SpellCard
               key={spell}
               spell={spell}
-              mpCost={ctx.balance.spells[spell].mpCost}
+              cooldown={ctx.balance.spells[spell].cooldown}
               mode={mode}
               size="big"
               note={i === view.spellsLearned.length - 1 ? say(OUTCOME.noAttack) : undefined}

@@ -3,7 +3,7 @@
    短い画面（高さ 700px 以下。index.css の short と同じ境目）では HUD を詰める */
 
 .q-screen {
-  min-height: 100dvh;
+  min-height: var(--app-h, 100dvh);
   background: radial-gradient(ellipse at 50% 20%, #1d3340, #08131b 70%);
 }
 
@@ -11,7 +11,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  height: 100dvh;
+  height: var(--app-h, 100dvh);
   width: 100%;
   max-width: 480px;
   margin: 0 auto;
@@ -207,7 +207,8 @@
 /* 足元の高さ：HUD が舞台に 30px 重なるので、その上に間をあける。高い画面ほど上げる（ユーザーの指摘、2026-12-09） */
 .mon-stage {
   --mon-bottom: clamp(34px, 16cqh, 64px);
-  --mon-h: min(180px, calc((100cqh - 36px - var(--mon-bottom)) * 0.55));
+  /* ザコはもう少し小さく（いその指摘、2026-12-11。0.55・180px → 0.5・164px） */
+  --mon-h: min(164px, calc((100cqh - 36px - var(--mon-bottom)) * 0.5));
   position: absolute;
   left: 50%;
   bottom: var(--mon-bottom);
@@ -216,8 +217,30 @@
   width: min(94cqw, calc(var(--mon-h) * 1.35));
   transform: translateX(-50%);
 }
+/* ぬしは大きく：舞台の高さいっぱいより大きくし、足もとは仲間の帯の後ろに隠す（収まりきらない大きさに見せる。
+   ぬしは等身が高く、全身を収めると顔が小さく こぢんまり見えた。いその指摘 2026-12-11）。
+   絵の上端を名札・HP ゲージのすぐ下にそろえ、上げられるだけ上げる（下を隠しすぎない。同日の指摘）。
+   背の高い画面では、下が仲間の帯から浮かないよう、少なくとも帯の後ろに入る所まで下げる。
+   後ろに うっすら暗い気配（動かさない） */
 .mon-stage-boss {
-  --mon-h: min(340px, calc(100cqh - 56px - var(--mon-bottom)));
+  /* ぬしごとの寄り方（BattleScene の BOSS_FRAMING。--boss-zoom は高さの倍率） */
+  --mon-h: calc(min(420px, calc(100cqh - 40px)) * var(--boss-zoom, 0.855));
+  /* HP ゲージの下端（56px）から 10px あける。設定ボタン（58px まで）・進み具合の札とも重ならない */
+  --boss-top: 66px;
+  top: max(var(--boss-top), calc(100cqh - 16px - var(--mon-h)));
+  bottom: auto;
+  width: min(108cqw, calc(var(--mon-h) * 1.2));
+}
+.mon-stage-boss::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 8%;
+  width: 120%;
+  height: 80%;
+  transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgb(60 8 30 / 0.45), transparent);
+  pointer-events: none;
 }
 .mon-stage > .monster-art {
   width: 100%;
@@ -250,12 +273,17 @@
   padding: 0 8px max(8px, env(safe-area-inset-bottom));
   margin-top: -30px;
 }
+/* スキル・呪文の知らせの途中は、4択を押せるよう、再生中の全面のボタン（z-index 30）より上に出す
+   （顔・スキルのボタンは再生中は押せない。いその指摘 2026-12-11、実装レビュー（EN）の必須） */
+.hud.hud-quick {
+  z-index: 31;
+}
 .hud:has(.sheet) {
   z-index: 7;
 }
 
 /* ジャンル選択・出題中（ユーザーの指摘）：この場面の主役は4つのボタン。メッセージの窓は問題文が3行（短い画面は2行）
-   収まる高さまで低くし、ボタンを大きくする。結果表示では4択の段を消して、窓をその分まで伸ばす（下の .msg-has-next）。
+   収まる高さまで低くし、ボタンを大きくする。結果表示でも窓は伸ばさず、4択の段に「次の札」を出す（下の .next-card）。
    --msg-q：この場面の窓の高さ、--cmd-row：ボタン1段の高さ、--hud-gap：HUD の段の間 */
 .hud {
   --msg-q: clamp(140px, 21dvh, 170px);
@@ -291,16 +319,41 @@
 .cmd .cbtn {
   font-size: 18px;
 }
+/* 答えの4択は ふわっと出る（ジャンルから問題に変わったことが目でわかるように。押せるのは出てから約0.45秒後。
+   いその指摘 2026-12-11：ジャンルを2回押して誤答した） */
+.cmd-answers .cbtn {
+  animation: cmd-answer-in 0.32s ease-out both;
+}
+.cmd-answers .cbtn:nth-child(2) {
+  animation-delay: 0.04s;
+}
+.cmd-answers .cbtn:nth-child(3) {
+  animation-delay: 0.08s;
+}
+.cmd-answers .cbtn:nth-child(4) {
+  animation-delay: 0.12s;
+}
+@keyframes cmd-answer-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cmd-answers .cbtn {
+    animation: none;
+  }
+}
 /* 結果表示・決着の後の［次へ］（ユーザーの指摘でボタンをなくした）：4択の段を消し、メッセージの窓をその高さ（56px×2＋すき間）まで
    伸ばして、窓ぜんたいを押せる場所にする。右下に「次へ ▼」（▼ が点滅して下へ弾む）。
    HUD 全体の高さは変わらない（敵の絵の大きさが揺れない） */
-.hud:has(.msg-has-next) .msg {
-  height: calc(var(--msg-q) + 2 * var(--cmd-row) + 8px + var(--hud-gap));
-}
 .msg-has-next .msg-body {
   position: relative;
   z-index: 2;
-  padding-bottom: 30px;
   cursor: pointer;
 }
 .msg-next {
@@ -359,11 +412,16 @@
 .status-wrap {
   position: relative;
 }
+/* 窓の下の端は、帯の下の段（メッセージの窓＋ボタン2段）の下の端にそろえる。短ければその段をちょうど覆い、
+   長ければ上へ伸びて舞台に重なる（下にはみ出して［もどる］が見切れていた。いその指摘、2026-12-11） */
 .status-wrap > .sheet {
+  --below: calc(var(--msg-q) + 2 * var(--cmd-row) + 8px + 2 * var(--hud-gap));
   left: 0;
   right: 0;
-  bottom: calc(100% + 8px);
-  max-height: calc(100dvh - 140px);
+  top: auto;
+  bottom: calc(-1 * var(--below));
+  min-height: calc(var(--below) - 6px);
+  max-height: calc(var(--app-h, 100dvh) - 16px);
   overflow-y: auto;
 }
 .sheet-list {
@@ -460,9 +518,6 @@
     --hud-gap: 7px;
   }
   /* 結果表示：上限いっぱいの答え（12字）と解説（80字）が 375×550 で収まるよう、少し詰める */
-  .msg-has-next .msg-body {
-    padding-bottom: 26px;
-  }
   .msg-result {
     gap: 6px;
   }
@@ -584,4 +639,1164 @@
     animation: none;
     opacity: 0.85;
   }
+}
+
+/* ---------- 仲間の顔の欄（M19 の D11。配置 B：舞台の左下に横に並べる） ---------- */
+/* なかまの帯：顔の並び（左）と［スキル］（右） */
+.pband {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px 4px 6px;
+}
+/* メッセージの窓の上にはみ出すジャンルの札・あぶない！の札と重ならないよう、帯の下をあける */
+.hud > .status-wrap {
+  margin-bottom: 8px;
+}
+.pband-skill {
+  position: relative;
+  height: 64px;
+}
+.pband-count {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  display: grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  border-radius: 10px;
+  font-size: 12px;
+  color: var(--q-ink);
+  background: var(--q-ok);
+  border: 1.5px solid #fff;
+  text-shadow: none;
+  line-height: 1;
+}
+.party {
+  display: flex;
+  justify-content: space-around;
+  gap: 4px;
+  min-width: 0;
+}
+.face-col {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 76px;
+  min-width: 0;
+}
+.face {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  min-height: 56px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+.face:disabled {
+  cursor: default;
+}
+.face-pic {
+  position: absolute;
+  inset: 6px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, #3d6676, #10222c 75%);
+  border: 2px solid #a8842f;
+}
+.face-art {
+  width: 100%;
+  height: 100%;
+}
+.face-emoji {
+  font-size: 30px;
+}
+.face-ready .face-pic {
+  border-color: var(--q-gold);
+  box-shadow: 0 0 10px rgb(240 199 90 / 0.8);
+}
+/* 得意のジャンル（案 d）：顔の左上の丸い台 */
+.face-fav {
+  position: absolute;
+  left: -2px;
+  top: -2px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #2f6a55, #0c2a20 70%);
+  border: 1.5px solid #e9d9b0;
+}
+.face-fav .gi {
+  width: 16px;
+  height: 16px;
+}
+.face-fav-inline {
+  position: static;
+  display: inline-grid;
+  vertical-align: middle;
+  margin-right: 4px;
+}
+.face-chip {
+  position: absolute;
+  top: 46px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+  padding: 0 6px;
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.6;
+  white-space: nowrap;
+  color: #e9d9b0;
+  background: rgb(6 16 21 / 0.82);
+  border: 1px solid #6c5a2e;
+  /* 札の地は明るいことがある（OK! の金）。窓の字の影を受け継ぐと二重に見える */
+  text-shadow: none;
+}
+/* 全体攻撃の予告中に かばう している子：みんなの分を受ける（危ない色） */
+.face-chip-warn {
+  color: #fff;
+  background: #c8323c;
+  border-color: #ff9a9a;
+  text-shadow: none;
+}
+.face-chip-ok {
+  color: var(--q-ink);
+  background: var(--q-gold);
+  border-color: #fff0b8;
+}
+.face-hp {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  padding: 0 2px;
+}
+.face-hp .qbar {
+  height: 6px;
+}
+.face-num {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--q-cream);
+}
+.face-num small {
+  font-size: 9px;
+  opacity: 0.8;
+}
+.face-lv {
+  margin-left: 4px;
+  color: var(--q-gold);
+  opacity: 1 !important;
+}
+.face-danger .face-num {
+  color: #ffd0c8;
+}
+/* 気絶：灰色にして「きぜつ」の札 */
+.face-out .face-pic::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(8 16 22 / 0.62);
+}
+.face-out .face-fav {
+  opacity: 0.4;
+}
+/* 被弾（ねらわれた子が揺れる）・正解の攻撃（順に跳ねる。得意の子は大きく） */
+.face-hit {
+  animation: face-shake 0.45s ease-in-out 0.3s both;
+}
+/* 1匹ずつ攻撃する（N17）：その子の cue の頭で跳ね、早めに頂点へ（敵に当たる演出と同時に見えるように。
+   「そろって攻撃」のころの、2匹目・3匹目の時間差は外した。いその指摘、2026-12-11） */
+.face-jump {
+  animation: face-jump 0.36s ease-out both;
+}
+.face-jump-big {
+  animation: face-jump-big 0.48s ease-out both;
+}
+@keyframes face-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-5px);
+  }
+  40% {
+    transform: translateX(5px);
+  }
+  60% {
+    transform: translateX(-3px);
+  }
+  80% {
+    transform: translateX(3px);
+  }
+}
+@keyframes face-jump {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(-8px);
+  }
+}
+@keyframes face-jump-big {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  30% {
+    transform: translateY(-16px) scale(1.1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .face-hit,
+  .face-jump,
+  .face-jump-big {
+    animation: none;
+  }
+}
+
+/* 敵の得意（N13）：名札の弱点の横 */
+.plate-fav b.known {
+  background: radial-gradient(circle at 35% 30%, #2f6a55, #0c2a20 70%);
+}
+/* 知恵比べの「あと ○問」（HP のバーの代わり） */
+.ehp-quiz {
+  width: auto !important;
+  padding: 3px 10px;
+  border-radius: 12px;
+  background: rgb(6 16 21 / 0.78);
+  border: 1.5px solid #c99a3f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--q-cream);
+}
+.ehp-quiz i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background: rgb(6 16 21 / 0.6);
+}
+.ehp-quiz i.done {
+  background: var(--q-gold);
+  border-color: #fff0b8;
+}
+.ehp-quiz small {
+  margin-left: 4px;
+  font-size: 12px;
+  text-shadow: 0 1px 2px #000;
+}
+
+/* ジャンルのボタンの ＋1（仲間の得意）・−1（敵の得意） */
+.gbtn-mod {
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+}
+.gbtn-mod-up {
+  color: var(--q-ok);
+}
+.gbtn-mod-down {
+  color: var(--q-ng);
+}
+
+/* いそ の欄：覚えたスキルのアイコン（待ちがあれば時計の印と数。U2） */
+.pskills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.pskill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 28px;
+  padding: 0 6px;
+  border-radius: 14px;
+  border: 1.5px solid var(--q-gold);
+  background: linear-gradient(180deg, #24495a, #0e2330);
+}
+.pskill > svg {
+  width: 20px;
+  height: 20px;
+}
+.pskill-wait {
+  border-color: #5b6a70;
+  background: #142128;
+}
+.pskill-wait > svg:first-child {
+  opacity: 0.45;
+}
+.pskill-wait-num {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #c4d4da;
+}
+.pskill-wait-num svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* スキルの窓（2段。U4・U5）：1段目はボタンの並び、2段目は説明と［つかう］［もどる］ */
+.sheet-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: 6px;
+}
+.sbtn {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 6px;
+  align-items: center;
+  min-height: 56px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  text-align: left;
+  color: var(--q-cream);
+  background: linear-gradient(180deg, #24495a, #0e2330);
+  border: 1.5px solid #a8842f;
+  cursor: pointer;
+}
+.sbtn > svg {
+  grid-row: span 2;
+  width: 24px;
+  height: 24px;
+}
+.sbtn b {
+  font-size: 15px;
+  line-height: 1.3;
+}
+.sbtn-wait {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #c4d4da;
+}
+.sbtn-wait svg {
+  width: 12px;
+  height: 12px;
+}
+.sbtn-dim {
+  opacity: 0.6;
+}
+.msheet-lv {
+  font-size: 13px;
+}
+.msheet-icon svg {
+  width: 22px;
+  height: 22px;
+  vertical-align: middle;
+}
+.msheet-fav,
+.msheet-skill,
+.msheet-desc,
+.msheet-when,
+.msheet-reason {
+  margin: 6px 4px 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--q-cream);
+}
+.msheet-skill b {
+  color: var(--q-gold);
+  font-size: 16px;
+}
+.msheet-when {
+  font-size: 13px;
+  color: #c4d4da;
+}
+.msheet-reason {
+  color: #ffe2a0;
+  font-size: 13px;
+}
+.sheet-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+.sheet-actions > :only-child {
+  grid-column: span 2;
+}
+
+/* フィールド（再開）の仲間の行 */
+.field-member .status-num {
+  font-size: 13px;
+}
+.field-member-hp {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+}
+.gbtn-name .gbtn-mod {
+  margin-left: 4px;
+  vertical-align: 2px;
+}
+.face-dmg {
+  position: absolute;
+  left: 50%;
+  top: -6px;
+  animation-delay: 0.3s;
+}
+
+/* 知恵比べで仲間に なる（M19 の D9）：舞台の敵は跳ねてから、小さくなって下の なかまの帯へ入る。帯の顔は ぽんと出る */
+.mon-join {
+  animation: mon-join 1.5s ease-in both;
+}
+.mon-gone {
+  visibility: hidden;
+}
+@keyframes mon-join {
+  0% {
+    transform: translateX(-50%);
+    opacity: 1;
+  }
+  25% {
+    transform: translateX(-50%) translateY(-14%);
+    opacity: 1;
+  }
+  45% {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-50%) translateY(85%) scale(0.2);
+    opacity: 0;
+  }
+}
+.face-join .face {
+  animation: face-join 0.6s ease-out 1.1s both;
+}
+@keyframes face-join {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.18);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mon-join {
+    animation: none;
+    opacity: 0;
+  }
+  .face-join .face {
+    animation: none;
+  }
+}
+
+/* 仲間の窓（M19 の D11。いその指摘で作り直し）：見出し → とくい の欄 → スキル の欄 */
+.mhead {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  margin: 0 2px 6px;
+}
+.mhead-pic {
+  width: 52px;
+  height: 52px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, #3d6676, #10222c 75%);
+  border: 2px solid #a8842f;
+}
+.mhead-body {
+  display: grid;
+  gap: 4px;
+}
+.mhead-name {
+  font-size: 17px;
+  color: var(--q-cream);
+}
+.mhead-name small {
+  margin-left: 8px;
+  font-size: 13px;
+  color: var(--q-gold);
+}
+.msec {
+  margin-top: 6px;
+  padding: 6px 10px 8px;
+  border-radius: 8px;
+  background: rgb(6 16 21 / 0.45);
+  border: 1px solid rgb(201 154 63 / 0.45);
+}
+.msec-head {
+  display: inline-block;
+  margin: 0 0 4px;
+  padding: 0 8px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.7;
+  color: var(--q-ink);
+  background: var(--q-gold);
+  /* 窓の字の影を受け継ぐと、金の札の上で二重に見える（いその指摘） */
+  text-shadow: none;
+}
+.msec-row {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+}
+.face-fav.msec-icon {
+  position: static;
+  width: 32px;
+  height: 32px;
+}
+.face-fav.msec-icon .gi {
+  width: 20px;
+  height: 20px;
+}
+.msec-text {
+  display: grid;
+  gap: 2px;
+  color: var(--q-cream);
+}
+.msec-text b {
+  font-size: 16px;
+}
+.msec-text small {
+  font-size: 13px;
+  line-height: 1.6;
+  font-weight: 700;
+  color: #c4d4da;
+}
+.msec-skill {
+  color: var(--q-gold);
+  font-size: 18px !important;
+}
+.msec-ready {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffe2a0;
+}
+.msec-ready-ok {
+  color: var(--q-ok);
+}
+.msec-dots {
+  display: inline-flex;
+  gap: 4px;
+}
+.msec-dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid #c4d4da;
+  background: #1a2a32;
+}
+.msec-dots i.on {
+  background: var(--q-gold);
+  border-color: #fff0b8;
+}
+
+/* スキルの溜まりのゲージ（輪の粒の下。上から時計回りに、溜まった分だけ金の弧が伸びる。満ちたら一度光る。いその要望） */
+.face-meter {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  transform: rotate(-90deg);
+}
+.face-meter circle {
+  fill: none;
+  stroke-width: 4;
+}
+.face-meter-track {
+  stroke: rgb(11 26 36 / 0.85);
+}
+/* 1問ぶんの弧：芯の金と、そのまわりの太い半透明の弧（ぼんやりした光。filter を使わず重ねて作る） */
+.face-meter-seg {
+  stroke: var(--q-gold);
+  stroke-linecap: round;
+  opacity: 0;
+  transition: opacity 0.35s ease-out;
+  transition-delay: var(--d, 0ms);
+}
+.face-meter-seg.on {
+  opacity: 1;
+}
+.face-meter circle.face-meter-halo {
+  stroke: rgb(255 214 110 / 0.16);
+  stroke-width: 11;
+}
+.face-meter circle.face-meter-glow {
+  stroke: rgb(255 226 140 / 0.32);
+  stroke-width: 7;
+}
+.face-meter circle.face-meter-core {
+  stroke: var(--q-gold);
+  stroke-width: 3.5;
+}
+/* 満ちたとき：白い輪が一度光る（opacity だけ） */
+.face-meter circle.face-meter-flash {
+  stroke: #fffbe0;
+  stroke-width: 6;
+  opacity: 0;
+}
+.face-meter-full .face-meter-flash {
+  animation: face-meter-flash 0.9s ease-out 0.6s both;
+}
+@keyframes face-meter-flash {
+  0% {
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.face-out .face-meter {
+  opacity: 0.4;
+}
+@media (prefers-reduced-motion: reduce) {
+  .face-meter-seg {
+    transition: none;
+  }
+  .face-meter-full .face-meter-flash {
+    animation: none;
+  }
+}
+
+/* いそのスキルの窓の2段目：見出しの丸にスキルのアイコン（仲間の窓の顔の位置） */
+.mhead-pic.mhead-spell {
+  display: grid;
+  place-items: center;
+  color: var(--q-gold);
+}
+.mhead-spell svg {
+  width: 28px;
+  height: 28px;
+}
+.mhead-sub {
+  font-size: 12px;
+  color: #c4d4da;
+}
+.msec-text .msec-sub {
+  color: var(--q-gold);
+}
+
+/* 結果表示・決着の後の「次の札」（M19、いその案 2026-12-11）：メッセージの窓の高さは ほかの場面とそろえ、
+   4択の段（2段＋すき間）に1枚の札を出す。押した後に起きることを先に見せ、右下に「次へ ▼」。
+   色で場面を分け（倒した＝金、敵の番＝赤、次へ進む＝青）、見出しの字でも分かるようにする */
+.cmd.cmd-next {
+  grid-template-columns: 1fr;
+}
+.next-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: calc(2 * var(--cmd-row) + 8px);
+  padding: 10px 16px 8px;
+  animation: q-row-in 0.3s ease-out both;
+}
+/* 場面の色：窓の地の中央に、うっすら色の光（倒した＝金の放射、敵の番＝赤、次へ進む＝青） */
+.next-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+}
+.next-card-win::before {
+  background:
+    repeating-conic-gradient(
+      from 0deg at 50% 58%,
+      rgb(255 215 106 / 0.09) 0deg 9deg,
+      transparent 9deg 22deg
+    ),
+    radial-gradient(ellipse at 50% 58%, rgb(255 205 90 / 0.24), transparent 65%);
+}
+.next-card-enemy::before {
+  background: radial-gradient(ellipse at 50% 58%, rgb(255 70 70 / 0.2), transparent 65%);
+}
+.next-card-go::before {
+  background: radial-gradient(ellipse at 50% 58%, rgb(120 200 255 / 0.18), transparent 65%);
+}
+.next-card:has(.next-card-hit:active) {
+  transform: translateY(2px);
+}
+.next-card-hit {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.next-card-hit:focus-visible {
+  outline: 3px solid #ffd76a;
+  outline-offset: -4px;
+}
+.next-card > span {
+  position: relative;
+  z-index: 1;
+}
+/* 上段：見出し（中央、1行） */
+.nc-title {
+  align-self: center;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: 0.03em;
+  text-align: center;
+}
+.next-card-win .nc-title {
+  color: #ffe08a;
+}
+.next-card-enemy .nc-title {
+  color: #ffd2d2;
+}
+/* 中段：左の大きな絵 → 中央の札 → 右の顔。縦の中心をそろえる */
+.nc-stage {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 60px;
+}
+/* ザコへの とどめ：仲間の顔を真ん中に、顔の下に経験値、Lv が上がる子は緑の一言（いその案 2026-12-11） */
+.nc-gains {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 22px;
+}
+.nc-gain {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 64px;
+}
+.nc-gain .nc-face-pic {
+  width: 52px;
+  height: 52px;
+}
+.nc-gain .nc-face-pic .face-emoji {
+  font-size: 30px;
+}
+.nc-gain-exp {
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #ffe08a;
+}
+.nc-gain-lv {
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.5;
+  white-space: nowrap;
+  color: #10301a;
+  text-shadow: none;
+  background: linear-gradient(180deg, #d8ffe0, #7fe39a);
+  border: 1px solid #2f7a45;
+}
+.nc-gain-up .nc-face-pic {
+  border-color: #7fe39a;
+  box-shadow: 0 0 10px rgb(127 227 154 / 0.7);
+}
+/* 中段が絵だけ（知恵比べ・全員気絶・ためる番）のときは、絵を中央に */
+.nc-stage.nc-stage-solo {
+  justify-content: center;
+}
+.nc-stage-solo .nc-mid {
+  display: none;
+}
+.nc-lead {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, #3d6676, #10222c 75%);
+  border: 2px solid #c99a3f;
+  box-shadow: 0 3px 8px rgb(0 0 0 / 0.5);
+}
+.nc-lead > :first-child {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 50%;
+}
+.nc-lead > svg {
+  width: 32px;
+  height: 32px;
+  color: #ffd76a;
+}
+.next-card-enemy .nc-lead {
+  background: radial-gradient(circle at 50% 35%, #7a3036, #2a0c0f 75%);
+  border-color: #ff8a8a;
+}
+.next-card-win .nc-lead {
+  border-color: #ffd76a;
+  box-shadow: 0 0 14px rgb(255 210 100 / 0.6);
+}
+.next-card-go .nc-lead {
+  background: radial-gradient(circle at 50% 35%, #2f6a86, #0c2230 75%);
+  border-color: #9fd4ff;
+}
+.nc-mid {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+/* 矢印の上の札（狙い）と、とどめの「勝ち！」 */
+.nc-tag {
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+  color: #ffd2d2;
+  background: rgb(0 0 0 / 0.35);
+  border: 1px solid rgb(255 138 138 / 0.6);
+}
+.nc-tag.nc-tag-win {
+  padding: 3px 12px;
+  font-size: 15px;
+  color: #3a2608;
+  text-shadow: none;
+  background: linear-gradient(180deg, #fff3c0, #e0aa3e);
+  border: 1.5px solid #7a5013;
+}
+/* 線の矢印：だれか1匹は破線、全員は実線（色だけで分けない）。先は三角 */
+.nc-arrow {
+  position: relative;
+  align-self: stretch;
+  height: 0;
+  margin-right: 8px;
+  border-top: 2px solid #ff8a8a;
+}
+.nc-arrow.nc-arrow-dash {
+  border-top-style: dashed;
+}
+.nc-arrow::after {
+  content: "";
+  position: absolute;
+  right: -9px;
+  top: -7px;
+  border-left: 10px solid #ff8a8a;
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+}
+.nc-right {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.nc-shield svg {
+  display: block;
+  width: 32px;
+  height: 32px;
+  color: #9fd4ff;
+}
+.nc-face {
+  position: relative;
+  display: inline-block;
+}
+.nc-face-pic {
+  display: block;
+  width: 44px;
+  height: 44px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, #3d6676, #10222c 75%);
+  border: 2px solid #c99a3f;
+}
+.nc-face-pic .face-emoji {
+  font-size: 26px;
+}
+/* 印は顔の内側の右下（見出しに食い込ませない） */
+.nc-mark {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 800;
+  line-height: 1;
+  text-shadow: none;
+  color: #fff;
+  background: #6a7a80;
+  border: 1.5px solid #fff;
+}
+.nc-mark svg {
+  width: 13px;
+  height: 13px;
+}
+.nc-mark.nc-mark-crown,
+.nc-face-cheer .nc-mark {
+  color: #5a3a08;
+  background: radial-gradient(circle at 35% 30%, #fff3c0, #d29a32);
+  border-color: #7a5013;
+}
+.nc-face-hit .nc-face-pic {
+  border-color: #ff6a6a;
+  box-shadow: 0 0 8px rgb(255 80 80 / 0.7);
+}
+.nc-face-hit .nc-mark {
+  background: #d8343c;
+}
+.nc-face-cover .nc-mark {
+  background: #2f7bbf;
+}
+.nc-face-cheer .nc-face-pic {
+  border-color: #ffd76a;
+}
+/* 次へ進む：道のり一列。倒した＝金の丸に✓、今＝白く光る、これから＝灰、終点＝旗か王冠の大きな丸。
+   通った区間は実線、これからは破線（色だけで分けない）。残りの札は線の上 */
+.nc-road {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  height: 60px;
+}
+.nc-pip {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1;
+  text-shadow: none;
+  color: #5a3a08;
+  background: #2a3b44;
+  border: 2px solid #6a7a80;
+}
+.nc-pip-done {
+  background: radial-gradient(circle at 35% 30%, #fff3c0, #d29a32);
+  border-color: #7a5013;
+}
+.nc-pip-now {
+  width: 26px;
+  height: 26px;
+  background: #fff;
+  border-color: #fff;
+  box-shadow: 0 0 10px #fff;
+}
+.nc-seg {
+  position: relative;
+  flex: 1;
+  min-width: 10px;
+  height: 0;
+  margin: 0 3px;
+  border-top: 2px solid #e0b44c;
+}
+.nc-seg.nc-seg-dash {
+  border-top: 2px dashed #9fd4ff;
+}
+.nc-tag.nc-tag-road {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  color: #e4f3ff;
+  border-color: rgb(159 212 255 / 0.7);
+  background: rgb(8 24 34 / 0.85);
+}
+/* 最後の区間の札は、右端を区間の右端にそろえる（終点の大きな丸にかけない） */
+.nc-seg-last .nc-tag.nc-tag-road {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+.nc-road-end {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, #2f6a86, #0c2230 75%);
+  border: 2px solid #9fd4ff;
+  box-shadow: 0 3px 8px rgb(0 0 0 / 0.5);
+}
+.nc-road-end svg {
+  width: 30px;
+  height: 30px;
+  color: #ffd76a;
+}
+.nc-road-end.nc-road-end-now {
+  width: 60px;
+  height: 60px;
+  border-color: #ffd76a;
+  box-shadow: 0 0 14px rgb(255 210 100 / 0.7);
+}
+@media (max-height: 700px) {
+  .nc-road {
+    height: 48px;
+  }
+  .nc-pip {
+    width: 18px;
+    height: 18px;
+    font-size: 11px;
+  }
+  .nc-pip-now {
+    width: 20px;
+    height: 20px;
+  }
+  .nc-road-end,
+  .nc-road-end.nc-road-end-now {
+    width: 44px;
+    height: 44px;
+  }
+  .nc-road-end svg {
+    width: 24px;
+    height: 24px;
+  }
+  /* 低い画面では、札を小さくして線のすぐ上に（丸を隠さず、見出しにもかけない） */
+  .nc-tag.nc-tag-road {
+    bottom: 11px;
+    padding: 0 6px;
+    font-size: 11px;
+  }
+}
+/* 下段：左に一言、右に「次へ ▼」（同じ基準線） */
+.nc-foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 20px;
+}
+.nc-foot-text {
+  font-size: 14px;
+  font-weight: 700;
+  color: #e4eef2;
+}
+.nc-more {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #ffd76a;
+}
+@media (prefers-reduced-motion: reduce) {
+  .next-card {
+    animation: none;
+  }
+}
+/* 短い画面：札の段が低くなるので、絵と顔を小さく、余白を詰める（375×550 で収める） */
+@media (max-height: 700px) {
+  .next-card {
+    gap: 3px;
+    padding: 6px 14px 5px;
+  }
+  .nc-title {
+    font-size: 18px;
+  }
+  .nc-stage {
+    min-height: 48px;
+  }
+  .nc-lead {
+    width: 48px;
+    height: 48px;
+  }
+  .nc-lead > svg {
+    width: 26px;
+    height: 26px;
+  }
+  .nc-face-pic {
+    width: 36px;
+    height: 36px;
+  }
+  .nc-shield svg {
+    width: 26px;
+    height: 26px;
+  }
+  .nc-gain .nc-face-pic {
+    width: 38px;
+    height: 38px;
+  }
+  .nc-gain-exp {
+    font-size: 14px;
+  }
+}
+
+/* 倒した後のまとめ：2匹以上のレベルアップは、顔と Lv を横に並べた1行（窓の高さを ほかの場面とそろえた） */
+.msg-xp.msg-xp-many {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  color: #b8ffc6;
+}
+.msg-xp-up {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.msg-xp-up b {
+  font-size: 13px;
 }

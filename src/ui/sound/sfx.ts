@@ -10,7 +10,7 @@ export type SfxId =
   | 'correct'
   | 'wrong'
   | 'attack'
-  | 'special'
+  | 'power'
   | 'weakness'
   | 'spell'
   | 'hit'
@@ -57,8 +57,8 @@ export const SFX: Readonly<Record<SfxId, readonly Tone[]>> = {
   wrong: [note('square', 330, 0, 0.13, 0.2), note('square', 247, 0.12, 0.24, 0.2)],
   // 攻撃：シュッ（ノイズ）と低い音
   attack: [note('noise', 0, 0, 0.12, 0.45), note('triangle', 240, 0.04, 0.12, 0.5, 110)],
-  // ひっさつ：ためて上がる音 → 強い斬撃
-  special: [
+  // スキル・ため の攻撃・仲間に なった：ためて上がる音 → 強い斬撃
+  power: [
     note('sawtooth', 220, 0, 0.3, 0.18, 880),
     note('noise', 0, 0.28, 0.18, 0.6),
     note('square', 110, 0.28, 0.2, 0.25, 55),
@@ -137,11 +137,10 @@ export function cueSfx(cue: Cue): SfxPlay | null {
       return play('correct')
     case 'wrong':
       return play('wrong')
-    case 'special':
-    case 'specialPrepared':
-      return play('special')
-    case 'hinotamaHit':
-    case 'hinotamaCast':
+    case 'skill':
+    case 'preparedHit':
+    case 'joined':
+      return play('power')
     case 'heal':
     case 'miyaburu':
     case 'futatsukeshi':
@@ -149,17 +148,22 @@ export function cueSfx(cue: Cue): SfxPlay | null {
     case 'yobinaoshi':
       return play('spell')
     case 'enemyCharge':
+    case 'sweepWarning':
       return play('boss')
     case 'enemyStrong':
       return play('hit', ENEMY_ATTACK_SFX_DELAY_MS)
     case 'shieldBlock':
       return play('weakness', ENEMY_ATTACK_SFX_DELAY_MS)
     case 'attack':
+    case 'attackNext':
       return play('attack')
     case 'weaknessHit':
       return play('weakness')
     case 'enemyAttack':
+    case 'sweep':
       return play('hit', ENEMY_ATTACK_SFX_DELAY_MS)
+    case 'tutorialGiveUp':
+      return play('weakness')
     case 'encounter':
       return play('encounter')
     case 'appear':
@@ -169,6 +173,11 @@ export function cueSfx(cue: Cue): SfxPlay | null {
     case 'walkBoss':
     case 'lair':
     case 'preparedLost':
+    case 'resisted':
+    case 'favoriteRevealed':
+    case 'tutorialPoint':
+    case 'covered':
+    case 'fainted':
     case 'weaknessRevealed':
     case 'defeated':
     case 'playerDefeated':

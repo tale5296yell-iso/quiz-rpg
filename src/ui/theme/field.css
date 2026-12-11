@@ -163,19 +163,143 @@
   --fw-dy: 14px;
   animation-delay: 0.08s;
 }
-.fw-redeyes {
+/* ぬしの気配（いその指摘 2026-12-11：赤い目をやめた）。空が暗くなり（fw-dusk）、道の先の靄の向こうに ぬしの影が
+   浮かび上がり（fw-boss-sil。絵の形の mask。ふちを少しぼかす）、足もとから靄が満ちる（fw-mist）。
+   walkBoss（3 秒）で浮かび、lair（1.6 秒）で影が迫って靄が濃くなる。動かすのは transform と opacity だけ */
+.fw-dusk {
   position: absolute;
-  display: flex;
-  gap: 7px;
-  transform: translate(-50%, -50%);
+  inset: -10%;
+  background: radial-gradient(
+    ellipse 70% 60% at 50% 42%,
+    transparent 20%,
+    rgb(14 6 24 / 0.82) 100%
+  );
+  opacity: 0;
+  animation: fw-fade-in 2.6s 0.2s ease-in forwards;
+  pointer-events: none;
 }
-.fw-redeyes i {
-  display: block;
-  width: 7px;
-  height: 9px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 40% 35%, #fff, #ffe86a 45%, #c98a10);
-  box-shadow: 0 0 8px #ffe86a;
+.fw-dusk-lair {
+  opacity: 1;
+  animation: none;
+}
+.fw-boss {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.fw-boss-sil {
+  position: absolute;
+  left: -66px;
+  bottom: -4px;
+  width: 132px;
+  background: linear-gradient(to bottom, #241430, #0c0612);
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center bottom;
+  mask-position: center bottom;
+  opacity: 0;
+  transform-origin: 50% 100%;
+  transform: scale(0.7);
+  animation: fw-boss-rise 2.6s 0.3s ease-out forwards;
+}
+.fw-boss-lair .fw-boss-sil {
+  opacity: 0.86;
+  transform: scale(1.08);
+  animation: fw-boss-loom 1.6s ease-in forwards;
+}
+@keyframes fw-boss-rise {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  45% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 0.86;
+    transform: scale(1.08);
+  }
+}
+@keyframes fw-boss-loom {
+  0% {
+    opacity: 0.86;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 0.95;
+    transform: scale(1.5);
+  }
+}
+@keyframes fw-fade-in {
+  to {
+    opacity: 1;
+  }
+}
+/* 靄：横に長い白い帯を2枚、別の向きにゆっくり流す（足もとから満ちる） */
+.fw-mist {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.fw-mist i {
+  position: absolute;
+  left: -40%;
+  width: 180%;
+  height: 60%;
+  bottom: -12%;
+  opacity: 0;
+}
+.fw-mist-a {
+  background:
+    radial-gradient(ellipse 34% 42% at 25% 60%, rgb(240 236 248 / 0.8), transparent 72%),
+    radial-gradient(ellipse 30% 36% at 60% 70%, rgb(240 236 248 / 0.7), transparent 72%),
+    radial-gradient(ellipse 28% 32% at 92% 55%, rgb(240 236 248 / 0.65), transparent 72%);
+  animation: fw-mist-a 3.2s ease-out forwards;
+}
+.fw-mist .fw-mist-b {
+  /* 奥の靄は、ぬしの足もと（道の奥）の高さに */
+  bottom: 30%;
+  height: 34%;
+  background:
+    radial-gradient(ellipse 24% 30% at 38% 62%, rgb(226 218 240 / 0.7), transparent 72%),
+    radial-gradient(ellipse 22% 26% at 62% 58%, rgb(226 218 240 / 0.65), transparent 72%);
+  animation: fw-mist-b 3.2s 0.3s ease-out forwards;
+}
+.fw-mist-lair .fw-mist-a,
+.fw-mist-lair .fw-mist-b {
+  opacity: 1;
+  animation: fw-mist-thick 1.6s ease-in forwards;
+}
+@keyframes fw-mist-a {
+  from {
+    opacity: 0;
+    transform: translate(-6%, 18%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(4%, 0);
+  }
+}
+@keyframes fw-mist-b {
+  from {
+    opacity: 0;
+    transform: translate(8%, 22%);
+  }
+  to {
+    opacity: 0.9;
+    transform: translate(-4%, 0);
+  }
+}
+@keyframes fw-mist-thick {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(0, -18%) scale(1.25);
+  }
 }
 /* 集中線：出会いの位置に向かう白い線（固定の conic-gradient を、opacity と scale だけで動かす） */
 .fw-speedlines {
@@ -197,9 +321,10 @@
 /* モンスターの影絵：絵の形の mask（図鑑の未遭遇と同じ見た目）。足もとを出会いの位置に置き、しげみから跳ね出す */
 .fw-shadow {
   position: absolute;
-  left: -32px;
+  /* ザコの絵と合わせて少し小さく（いその指摘、2026-12-11。64px → 58px） */
+  left: -29px;
   bottom: 0;
-  width: 64px;
+  width: 58px;
   background: #1c1424;
   -webkit-mask-size: contain;
   mask-size: contain;
@@ -228,16 +353,6 @@
 .fw-rare .fw-shadow-emoji {
   background: none;
   color: #6a4a08;
-}
-.fw-redeyes {
-  gap: 9px;
-  animation: fw-pulse 1.2s ease-in-out infinite;
-}
-.fw-redeyes i {
-  width: 6px;
-  height: 6px;
-  background: radial-gradient(circle at 40% 35%, #fff, #ff5a4a 45%, #8a0a10);
-  box-shadow: 0 0 10px #ff3a3a;
 }
 /* 「！」は影絵の右上（影絵に重ねない） */
 .fw-bang {
@@ -453,15 +568,6 @@
     opacity: 1;
   }
 }
-@keyframes fw-pulse {
-  0%,
-  100% {
-    opacity: 0.55;
-  }
-  50% {
-    opacity: 1;
-  }
-}
 @keyframes fw-bang {
   0% {
     opacity: 0;
@@ -660,8 +766,20 @@
   .fw-flash,
   .fw-close,
   .fw-redflash,
-  .fw-redeyes {
+  .fw-dusk,
+  .fw-mist i {
     animation: none;
+  }
+  /* 動きを減らす設定：ぬしの気配は動かさず、出したままにする */
+  .fw-dusk,
+  .fw-mist i {
+    opacity: 1;
+  }
+  .fw-boss-sil,
+  .fw-boss-lair .fw-boss-sil {
+    animation: none;
+    opacity: 0.86;
+    transform: none;
   }
   .fw-leaf,
   .fw-flash,

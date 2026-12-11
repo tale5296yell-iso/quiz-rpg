@@ -1,0 +1,204 @@
+// 仲間のスキル（M19 の D7、docs/monster-roster.md の 3章・5章）。使えるかの判断と、効き目（状態の変え方）。
+// 純粋関数。クールタイムを戻す・使った回数を数えるのは run.ts の step が行う。
+// 決まり：1匹1ターン1回（battle.skillUsers）。ため の枠は1つ。知恵比べでは使えない。気絶した子は使えない。
+
+import type { BattleState, GenreOption, RunState, Save } from '../data/saveSchema.ts'
+import type { GameContext } from './context.ts'
+import { activeFavorites, companionInfo, isFainted, isPassiveSkill } from './party.ts'
+import { decideStars, resolveStars } from './questionPicker.ts'
+import { nextInt, type RngState } from './random.ts'
+import { type GenreId, STARS, type Stars } from './types.ts'
+
+/** 使えない理由（画面の窓に出す） */
+export type SkillBlock =
+  /** つれているだけで効く（ボタンにしない） */
+  | 'passive'
+  | 'fainted'
+  /** 正解の数が足りない */
+  | 'cooldown'
+  /** このターンに もう使った */
+  | 'used'
+  /** ため の枠が埋まっている */
+  | 'slot'
+  /** 今の場面では使えない（出題中など） */
+  | 'phase'
+  /** 押しても何も起きない */
+  | 'noEffect'
+  | 'tutorial'
+
+export type SkillStatus =
+  | { readonly usable: true }
+  | { readonly usable: false; readonly reason: SkillBlock }
+
+const MAX_STARS: Stars = STARS[STARS.length - 1] ?? 5
+
+function capStars(stars: number): Stars {
+  return STARS.find((s) => s === Math.min(MAX_STARS, stars)) ?? MAX_STARS
+}
+
+/** その子のスキルを、今この場面で使えるか */
+export function skillStatus(save: Save, companionId: string, ctx: GameContext): SkillStatus {
+  const run = save.run
+  const battle = run?.battle
+  const member = run?.members.find((m) => m.id === companionId)
+  const info = companionInfo(save, companionId, ctx)
+  if (run === null || run === undefined || member === undefined || info === null) {
+    return { usable: false, reason: 'phase' }
+  }
+  const skill = info.monster.skill
+  if (isPassiveSkill(skill)) return { usable: false, reason: 'passive' }
+  if (isFainted(member)) return { usable: false, reason: 'fainted' }
+  if (battle === null || battle === undefined) return { usable: false, reason: 'phase' }
+  if (battle.isTutorial) return { usable: false, reason: 'tutorial' }
+  if (member.cooldown > 0) return { usable: false, reason: 'cooldown' }
+  if (battle.skillUsers.includes(companionId)) return { usable: false, reason: 'used' }
+  const inSelect = battle.phase === 'selectGenre'
+  const inQuestion = battle.phase === 'question' && battle.current?.answered === null
+  switch (skill) {
+    case 'double':
+    case 'starUp':
+    case 'persistDouble':
+      // ため は ジャンル選択のときだけ（問題を見てから強い問題にだけ乗せる使い方をさせない）
+      if (!inSelect) return { usable: false, reason: 'phase' }
+      return battle.prepared === null ? { usable: true } : { usable: false, reason: 'slot' }
+    case 'favoriteCall':
+    case 'favoriteStar':
+      if (!inSelect) return { usable: false, reason: 'phase' }
+      return favoritePlan(run, battle, ctx) === null
+        ? { usable: false, reason: 'noEffect' }
+        : { usable: true }
+    case 'quickRead':
+      if (!inSelect && !inQuestion) return { usable: false, reason: 'phase' }
+      return Object.values(run.spellCooldowns).some((n) => (n ?? 0) > 0)
+        ? { usable: true }
+        : { usable: false, reason: 'noEffect' }
+    case 'cover':
+      if (!inSelect && !inQuestion) return { usable: false, reason: 'phase' }
+      return battle.cover === null ? { usable: true } : { usable: false, reason: 'noEffect' }
+    case 'resetAllies':
+      if (!inSelect && !inQuestion) return { usable: false, reason: 'phase' }
+      return resetTargets(run, companionId, ctx).length > 0
+        ? { usable: true }
+        : { usable: false, reason: 'noEffect' }
+  }
+}
+
+/**
+ * ちえのおしえ で クールタイムを 0 に戻せる子（気絶していない、ほかの子。戻す技を持つ子には効かない）。
+ * 戻す技どうしの使い回しを止める（docs/monster-roster.md 3章）
+ */
+export function resetTargets(run: RunState, by: string, ctx: GameContext): string[] {
+  return run.members
+    .filter((m) => m.id !== by && !isFainted(m) && m.cooldown > 0)
+    .filter((m) => ctx.index.monsterById.get(m.id)?.skill !== 'resetAllies')
+    .map((m) => m.id)
+}
+
+/**
+ * とくいよび・8ほんあし で、どの候補をどう変えるか（効き目がなければ null）。
+ * - 候補に得意（気絶していない つれている子の誰かの得意）がなければ、得意でない候補の1つを、候補にない得意のジャンルに入れ替える
+ *   （8ほんあし は、入れ替えた候補の★も ＋starBoost）
+ * - 候補に もう得意があれば、その中で★の いちばん低い候補の★を ＋starBoost（★5 なら効き目なし）
+ * 位置と、入れ替えるジャンルは乱数で決めるので、ここでは「入れ替えるか、上げるか」だけを返す
+ */
+type FavoritePlan =
+  | { readonly kind: 'replace'; readonly targets: readonly number[]; readonly genres: GenreId[] }
+  | { readonly kind: 'boost'; readonly index: number }
+
+function favoritePlan(run: RunState, battle: BattleState, ctx: GameContext): FavoritePlan | null {
+  const favorites = activeFavorites(run.members, ctx).filter((g) =>
+    ctx.index.availableGenres.includes(g),
+  )
+  if (favorites.length === 0) return null
+  const options = battle.genreOptions
+  const inOptions = options
+    .map((o, index) => ({ o, index }))
+    .filter(({ o }) => favorites.includes(o.genre))
+  if (inOptions.length === 0) {
+    const genres = favorites.filter((g) => !options.some((o) => o.genre === g))
+    const targets = options.map((_o, index) => index)
+    return genres.length === 0 || targets.length === 0 ? null : { kind: 'replace', targets, genres }
+  }
+  const lowest = [...inOptions]
+    .filter(({ o }) => (o.stars ?? 1) < MAX_STARS)
+    .sort((a, b) => (a.o.stars ?? 1) - (b.o.stars ?? 1))[0]
+  return lowest === undefined ? null : { kind: 'boost', index: lowest.index }
+}
+
+/** 候補の★を引く（★の先出しがなければ、ここで決めて持たせる） */
+function optionStars(
+  rng: RngState,
+  option: GenreOption,
+  save: Save,
+  run: RunState,
+  battle: BattleState,
+  ctx: GameContext,
+): [Stars, RngState] {
+  if (option.stars !== undefined) return [option.stars, rng]
+  const [drawn, next] = decideStars(rng, option.genre, battle.difficulty, null, ctx.balance)
+  return [
+    resolveStars(option.genre, drawn, save.questions.seenIds, run.recentQuestionIds, ctx),
+    next,
+  ]
+}
+
+function boostedStars(
+  genre: GenreId,
+  stars: Stars,
+  boost: number,
+  save: Save,
+  run: RunState,
+  ctx: GameContext,
+): Stars {
+  const target = capStars(stars + boost)
+  const resolved = resolveStars(genre, target, save.questions.seenIds, run.recentQuestionIds, ctx)
+  // 出せる問題が近い★にしかなければ、それでも元より下げない
+  return resolved > stars ? resolved : target
+}
+
+/**
+ * とくいよび（boostOnReplace が false）・8ほんあし（true）の効き目。新しい候補と乱数を返す（効き目がなければ null）
+ */
+export function applyFavoriteCall(
+  rng: RngState,
+  save: Save,
+  run: RunState,
+  battle: BattleState,
+  starBoost: number,
+  boostOnReplace: boolean,
+  ctx: GameContext,
+): [GenreOption[], RngState] | null {
+  const plan = favoritePlan(run, battle, ctx)
+  if (plan === null) return null
+  const options = [...battle.genreOptions]
+  let state = rng
+  if (plan.kind === 'boost') {
+    const option = options[plan.index]
+    if (option === undefined) return null
+    const [stars, r1] = optionStars(state, option, save, run, battle, ctx)
+    state = r1
+    options[plan.index] = {
+      genre: option.genre,
+      stars: boostedStars(option.genre, stars, starBoost, save, run, ctx),
+    }
+    return [options, state]
+  }
+  const [slotIndex, r1] = nextInt(state, 0, plan.targets.length - 1)
+  const [genreIndex, r2] = nextInt(r1, 0, plan.genres.length - 1)
+  state = r2
+  const slot = plan.targets[slotIndex]
+  const genre = plan.genres[genreIndex]
+  if (slot === undefined || genre === undefined) return null
+  const preview = ctx.balance.starPreview || boostOnReplace
+  if (!preview) {
+    options[slot] = { genre }
+    return [options, state]
+  }
+  const [stars, r3] = optionStars(state, { genre }, save, run, battle, ctx)
+  state = r3
+  options[slot] = {
+    genre,
+    stars: boostOnReplace ? boostedStars(genre, stars, starBoost, save, run, ctx) : stars,
+  }
+  return [options, state]
+}

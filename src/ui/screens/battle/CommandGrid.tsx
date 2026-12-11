@@ -2,6 +2,7 @@
 // 結果表示・決着の後は出さない（［次へ］はメッセージの窓をタップ。窓がこの段の高さまで伸びる。ユーザーの指摘）。
 // 再生中の入力は App の全面のボタンが受けるので、ここは見た目だけ disabled にする。
 
+import { useEffect, useState } from 'react'
 import type { DisplayMode } from '../../../game/types.ts'
 import { BATTLE } from '../../../text/battle.ts'
 import { say } from '../../../text/entry.ts'
@@ -20,14 +21,55 @@ type Props = {
   readonly onAnswer: (choice: string) => () => void
 }
 
-export function CommandGrid({ view, playing, highlight, mode, onGenre, onAnswer }: Props) {
+/**
+ * 答えの4択が出てから、押せるようになるまで（ミリ秒）。ジャンルを2回続けて押すと、2回目が同じ場所に出た答えに当たって
+ * 誤答になった（いその指摘 2026-12-11）。その間に4択は ふわっと出てくる（問題に変わったことが目でわかる）
+ */
+const ANSWER_ARM_MS = 450
+
+/** 出てから ANSWER_ARM_MS たつまで false（問題ごとに key で作り直す） */
+function useArmed(): boolean {
+  const [armed, setArmed] = useState(false)
+  useEffect(() => {
+    const timer = setTimeout(() => setArmed(true), ANSWER_ARM_MS)
+    return () => clearTimeout(timer)
+  }, [])
+  return armed
+}
+
+export function CommandGrid(props: Props) {
+  const phase = props.view.battle.phase
+  if (phase === 'question') {
+    // 問題ごとに作り直す（押せるまでの時間と、出てくる動きを問題ごとに始めから）
+    return <AnswerGrid key={props.view.question?.id ?? ''} {...props} />
+  }
+  return <Grid {...props} armed />
+}
+
+function AnswerGrid(props: Props) {
+  const armed = useArmed()
+  return <Grid {...props} armed={armed} />
+}
+
+function Grid({
+  view,
+  playing,
+  highlight,
+  mode,
+  onGenre,
+  onAnswer,
+  armed,
+}: Props & { readonly armed: boolean }) {
   const phase = view.battle.phase
   if (phase === 'selectGenre') {
     return (
       <div className="cmd">
         {view.genres.map((g) => {
           const glow =
-            highlight !== null && typeof highlight === 'object' && highlight.genre === g.genre
+            highlight !== null &&
+            typeof highlight === 'object' &&
+            'genre' in highlight &&
+            highlight.genre === g.genre
           return (
             <button
               key={g.genre}
@@ -44,6 +86,9 @@ export function CommandGrid({ view, playing, highlight, mode, onGenre, onAnswer 
                     <Ruby text={say(BATTLE.weakness)} mode={mode} />
                   </span>
                 ) : null}
+                {/* 仲間の得意は ＋1、敵の得意は −1（M19 の D8・N13。字で添え、色だけにしない） */}
+                {g.isFavorite ? <span className="gbtn-mod gbtn-mod-up">+1</span> : null}
+                {g.isResisted ? <span className="gbtn-mod gbtn-mod-down">−1</span> : null}
               </span>
               {g.stars !== null ? (
                 <span className={highlight === 'stars' ? 'q-glow' : ''}>
@@ -59,7 +104,10 @@ export function CommandGrid({ view, playing, highlight, mode, onGenre, onAnswer 
   if ((phase === 'result' || phase === 'won' || phase === 'lost') && !playing) return null
   const answered = phase !== 'question'
   return (
-    <div className="cmd">
+    <div
+      className={`cmd ${phase === 'question' ? 'cmd-answers' : ''}`}
+      data-armed={armed ? 'true' : 'false'}
+    >
       {view.choices.map((c) => {
         const tone =
           c.mark === 'correct'
@@ -78,7 +126,7 @@ export function CommandGrid({ view, playing, highlight, mode, onGenre, onAnswer 
             className={`cbtn ${tone}`}
             disabled={answered || c.removed || playing}
             aria-hidden={c.removed ? true : undefined}
-            onClick={onAnswer(c.text)}
+            onClick={armed ? onAnswer(c.text) : undefined}
           >
             {c.mark !== null ? (
               <span className="cbtn-mark" role="img" aria-label={c.mark === 'correct' ? '〇' : '×'}>

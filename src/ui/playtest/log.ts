@@ -6,7 +6,8 @@ import { normalizePlayerName } from '../../data/playerName.ts'
 import type { Save } from '../../data/saveSchema.ts'
 import { at } from '../../game/array.ts'
 import type { GameContext } from '../../game/context.ts'
-import { isHpDanger, isWeaknessKnown, lossAdvice, playerStatus } from '../../game/save.ts'
+import { highestCompanionLevel, partyHpTotals } from '../../game/party.ts'
+import { isHpDanger, isWeaknessKnown, lossAdvice } from '../../game/save.ts'
 import { canCast } from '../../game/spells.ts'
 import {
   type BattlePhase,
@@ -30,10 +31,12 @@ import { visibleTipIds } from '../view/battleView.ts'
 /**
  * 記録の形の版（2：撤退・結果表示を読んだ秒数を加え、「じつは…」をなくした。M3 の D33。
  * 3：記録を始めたときの難易度・表示モードを加えた。M6 の D11。
- * 4：いやしのショートカットをなくし、フィールドで唱えた呪文と、ひっさつ を ためた記録を加えた。M7 の D9。
- * 家族の正式なプレイテストは M6 で終えたので上げた。公開は M12）
+ * 4：いやしのショートカットをなくし、フィールドで唱えた呪文と、大技を ためた記録を加えた。M7 の D9。
+ * 家族の正式なプレイテストは M6 で終えたので上げた。公開は M12。
+ * 5：仲間が戦う形（M19 の D15）。大技・MP をなくし、仲間のスキルを使った記録（skill）を加えた。
+ * HP は つれている仲間の合計。危険時の案内は いやし の待ちがないか）
  */
-export const LOG_VERSION = 4
+export const LOG_VERSION = 5
 
 /** 回答に時間がかかったとみなす秒数（集計の一覧に出す） */
 export const SLOW_ANSWER_SECONDS = 20
@@ -53,16 +56,17 @@ export type LogEntry = Base &
         readonly battle: BattleKind
         /** field はフィールド（戦闘の外。いやし だけ） */
         readonly phase: 'selectGenre' | 'question' | 'field'
+        /** つれている仲間の HP の合計 */
         readonly hp: number
         readonly maxHp: number
-        readonly mp: number
         /** 危険時の案内が出ていた */
         readonly danger: boolean
       }
     | { readonly type: 'opportunity'; readonly spell: 'miyaburu' | 'futatsukeshi' }
-    /** ひっさつ を ためた */
-    | { readonly type: 'special'; readonly battle: BattleKind }
-    | { readonly type: 'danger'; readonly mpEnough: boolean }
+    /** 仲間の スキルを使った（M19） */
+    | { readonly type: 'skill'; readonly companionId: string; readonly battle: BattleKind }
+    /** healReady：いやし を覚えていて、待ちがなく唱えられた */
+    | { readonly type: 'danger'; readonly healReady: boolean }
     | { readonly type: 'tip'; readonly tip: string }
     | {
         readonly type: 'genre'
@@ -208,8 +212,13 @@ function entriesFor(
             if (prev.route === 'afterClear')
               out.push({ ...base, type: 'afterClear', choice: 'again' })
             break
-          case 'prepareSpecial':
-            out.push({ ...base, type: 'special', battle: battleKind(before) })
+          case 'useSkill':
+            out.push({
+              ...base,
+              type: 'skill',
+              companionId: body.companionId,
+              battle: battleKind(before),
+            })
             break
           case 'castSpell': {
             const phase =
@@ -219,7 +228,7 @@ function entriesFor(
                   ? prevBattle.phase
                   : null
             if (before.run !== null && phase !== null) {
-              const status = playerStatus(before, ctx.balance)
+              const totals = partyHpTotals(before, before.run.members, ctx)
               out.push({
                 ...base,
                 type: 'spell',
@@ -227,9 +236,8 @@ function entriesFor(
                 via: action.via,
                 battle: battleKind(before),
                 phase,
-                hp: before.run?.hp ?? 0,
-                maxHp: status.maxHp,
-                mp: before.run?.mp ?? 0,
+                hp: totals.hp,
+                maxHp: totals.maxHp,
                 danger: isHpDanger(before, ctx),
               })
             }
@@ -328,7 +336,7 @@ function entriesFor(
                   type: 'battleEnd',
                   result: phase,
                   battle: battleKind(before),
-                  level: playerStatus(after, ctx.balance).level,
+                  level: highestCompanionLevel(after, ctx.balance) ?? 1,
                 })
               }
             }
@@ -378,9 +386,7 @@ function entriesFor(
         out.push({
           ...base,
           type: 'danger',
-          mpEnough:
-            (after.run?.mp ?? 0) >= ctx.balance.spells.iyashi.mpCost &&
-            canCast(after, 'iyashi', ctx),
+          healReady: canCast(after, 'iyashi', ctx),
         })
       }
       for (const tip of visibleTipIds(before, ctx)) out.push({ ...base, type: 'tip', tip })
@@ -487,7 +493,6 @@ const SPELL_NAMES: Readonly<Record<SpellId, string>> = {
   miyaburu: 'みやぶる',
   futatsukeshi: 'ふたつけし',
   yobinaoshi: 'よびなおし',
-  hinotama: 'ひのたま',
   mamorinotate: 'まもりのたて',
 }
 
@@ -625,7 +630,7 @@ export function summarizeLog(player: PlayerLog, formatTime: (at: number) => stri
   const opp = pick(e, 'opportunity')
   const dangers = pick(e, 'danger')
   const iyashi = spells.filter((s) => s.spell === 'iyashi')
-  lines.push('**呪文**')
+  lines.push('**スキル**')
   lines.push(
     `- いやし：${iyashi.length}回（フィールド ${iyashi.filter((s) => s.phase === 'field').length}）、` +
       `危険時に唱えた ${iyashi.filter((s) => s.danger).length}回、HP 満タンの半分より上で唱えた ${iyashi.filter((s) => s.hp * 2 > s.maxHp).length}回`,
@@ -635,14 +640,14 @@ export function summarizeLog(player: PlayerLog, formatTime: (at: number) => stri
       `- ${SPELL_NAMES[spell]}：${spells.filter((s) => s.spell === spell).length}回 / 機会 ${opp.filter((o) => o.spell === spell).length}`,
     )
   }
-  // ひのたま と、v0.3 の呪文（M15）は回数だけ
-  for (const spell of ['hinotama', 'yobinaoshi', 'mamorinotate'] as const) {
+  // v0.3 のスキル（M15）は回数だけ
+  for (const spell of ['yobinaoshi', 'mamorinotate'] as const) {
     lines.push(`- ${SPELL_NAMES[spell]}：${spells.filter((s) => s.spell === spell).length}回`)
   }
-  lines.push(`- ひっさつを ためた：${pick(e, 'special').length}回`)
-  lines.push(`- じゅもんメニューを開いて、唱えずに閉じた：${pick(e, 'spellMenuClosed').length}回`)
+  lines.push(`- 仲間の スキルを使った：${pick(e, 'skill').length}回`)
+  lines.push(`- スキルの窓を開いて、使わずに閉じた：${pick(e, 'spellMenuClosed').length}回`)
   lines.push(
-    `- 危険時の案内：${dangers.length}ターン（MP が足りた ${dangers.filter((d) => d.mpEnough).length}）、` +
+    `- 危険時の案内：${dangers.length}ターン（いやし を唱えられた ${dangers.filter((d) => d.healReady).length}）、` +
       `案内の後にいやし ${iyashi.filter((s) => s.danger).length}回`,
   )
   const tips = pick(e, 'tip').map((t) => t.tip)

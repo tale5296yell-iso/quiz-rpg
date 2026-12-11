@@ -5,6 +5,7 @@ import {
   acceptInput,
   advancePlayback,
   CUE_MS,
+  canInterrupt,
   canSkip,
   cueDuration,
   INPUT_GUARD_MS,
@@ -22,18 +23,19 @@ function cue(kind: CueKind, text = '', typed = false): Cue {
     effect: 'none',
     amount: null,
     enemyHp: 0,
-    hp: 0,
-    mp: 0,
+    members: [],
+    targets: [],
+    targetAmounts: [],
     weaknessKnown: false,
+    favoriteKnown: false,
     combo: 0,
-    gauge: 0,
     prepared: null,
     shield: false,
     charging: false,
-    level: 1,
-    maxHp: 10,
-    maxMp: 5,
     attackKind: null,
+    favorite: false,
+    attacker: null,
+    attackStyle: null,
     praise: null,
     typed,
     rare: false,
@@ -126,8 +128,8 @@ describe('cueDuration', () => {
     expect(cueDuration('bossAppear', true)).toBe(cueDuration('bossAppear', false))
   })
 
-  it('こうかばつぐん・ひっさつわざ・ひのたま・ダメージの数は reduced-motion でも縮めない（M9 の C3）', () => {
-    for (const kind of ['weaknessHit', 'special', 'hinotamaHit', 'attack'] as const) {
+  it('こうかばつぐん・仲間のスキル・仲間に なった・ダメージの数は reduced-motion でも縮めない（M9 の C3）', () => {
+    for (const kind of ['weaknessHit', 'skill', 'joined', 'attack'] as const) {
       expect(cueDuration(kind, true)).toBe(cueDuration(kind, false))
     }
   })
@@ -199,5 +201,17 @@ describe('turnDurationMs（M9 の D14）', () => {
     expect(turnDurationMs(turn, { skip: true, reduced: false })).toBe(
       SKIP_LOCK_MS + 2 * TAP_INTERVAL_MS + 2 * TAP_INTERVAL_MS,
     )
+  })
+})
+
+describe('canInterrupt（スキル・呪文の知らせの途中で、ジャンル・答えを押せる）', () => {
+  it('残りがスキル・呪文の知らせだけなら押せる', () => {
+    expect(canInterrupt([cue('skill')], 0)).toBe(true)
+    expect(canInterrupt([cue('heal'), cue('shieldCast')], 1)).toBe(true)
+  })
+  it('攻撃や敵の番が残っていれば押せない。終わっていれば押せない', () => {
+    expect(canInterrupt([cue('skill'), cue('enemyAttack')], 0)).toBe(false)
+    expect(canInterrupt(CUES, 0)).toBe(false)
+    expect(canInterrupt([cue('skill')], 1)).toBe(false)
   })
 })

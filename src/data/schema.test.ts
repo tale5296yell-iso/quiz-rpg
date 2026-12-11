@@ -27,6 +27,10 @@ const monster = {
   attack: 1,
   exp: 5,
   weakness: 'ikimono',
+  favorite: 'tabemono',
+  skill: 'double',
+  hpType: 'normal',
+  attackStyle: 'strike',
   art: { emoji: '🍄' },
   description: 'もりに いる。',
 }

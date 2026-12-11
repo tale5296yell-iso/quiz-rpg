@@ -2,8 +2,16 @@
 
 import { describe, expect, it } from 'vitest'
 import { fixtureContext } from '../../tests/fixtures/content.ts'
-import { act, enter, fresh, runOf } from '../../tests/fixtures/play.ts'
-import { addExp, setEnemyHp, setPlayerHp, skipToBoss } from './debugOps.ts'
+import { act, enter, FIRST_COMPANION, fresh, runOf, veteran } from '../../tests/fixtures/play.ts'
+import type { Save } from '../data/saveSchema.ts'
+import {
+  addCompanion,
+  addExp,
+  fillSkills,
+  setEnemyHp,
+  setMembersHp,
+  skipToBoss,
+} from './debugOps.ts'
 import { NO_DEV_PARAMS, parseDevParams } from './devParams.ts'
 
 describe('parseDevParams', () => {
@@ -33,12 +41,40 @@ describe('parseDevParams', () => {
 
 describe('debugOps', () => {
   const ctx = fixtureContext('full')
-  const save = enter(fresh(), ctx, 1)
+  const save = enter(veteran(), ctx, 1)
 
-  it('HP・敵の HP・経験値を書き換える', () => {
-    expect(runOf(setPlayerHp(save, 1)).hp).toBe(1)
+  it('仲間の HP・敵の HP・仲間の経験値を書き換える', () => {
+    expect(runOf(setMembersHp(save, 1)).members.map((m) => m.hp)).toEqual([1])
     expect(runOf(setEnemyHp(save, 1)).battle?.enemyHp).toBe(1)
-    expect(addExp(save, 10).progress.exp).toBe(10)
+    expect(addExp(save, 10).progress.companions).toEqual([{ id: FIRST_COMPANION, exp: 10 }])
+  })
+
+  it('気絶している子の HP は そのまま', () => {
+    const run = runOf(save)
+    const fainted = { ...save, run: { ...run, members: run.members.map((m) => ({ ...m, hp: 0 })) } }
+    expect(setMembersHp(fainted, 5)).toBe(fainted)
+  })
+
+  it('スキルの待ちを 0 にする', () => {
+    const run = runOf(save)
+    const waiting = {
+      ...save,
+      run: {
+        ...run,
+        members: run.members.map((m) => ({ ...m, cooldown: 3 })),
+        spellCooldowns: { iyashi: 2 },
+      },
+    }
+    const filled = runOf(fillSkills(waiting))
+    expect(filled.members.map((m) => m.cooldown)).toEqual([0])
+    expect(filled.spellCooldowns).toEqual({})
+  })
+
+  it('まだ仲間でない子を1匹足し、空きがあれば顔ぶれに入れる', () => {
+    const added = addCompanion(save, [FIRST_COMPANION, 'other'])
+    expect(added.progress.companions.map((c) => c.id)).toEqual([FIRST_COMPANION, 'other'])
+    expect(added.progress.party).toEqual([FIRST_COMPANION, 'other'])
+    expect(addCompanion(save, [FIRST_COMPANION])).toBe(save)
   })
 
   it('ボスの前（最後のステージで、ザコを全部倒したフィールド）へ。advance でボス戦になる', () => {
@@ -50,8 +86,19 @@ describe('debugOps', () => {
     expect(runOf(boss).battle?.isBoss).toBe(true)
   })
 
+  it('ステージの外からは、ボスのステージの鍵を外すだけ（前のステージを クリアしたことにする）', () => {
+    const area = ctx.index.areaById.get('forest')
+    if (area === undefined) throw new Error('森がありません')
+    const outside: Save = { ...save, run: null }
+    const unlocked = skipToBoss(outside, area)
+    expect(unlocked.run).toBeNull()
+    expect(Object.keys(unlocked.records.forest?.stages ?? {})).toEqual(['0', '1'])
+    expect(unlocked.progress.reachedStage.forest).toBe(2)
+  })
+
   it('変えるものがなければ同じ参照を返す', () => {
     expect(addExp(save, 0)).toBe(save)
-    expect(setPlayerHp(fresh(), 1).run).toBeNull()
+    expect(addExp(fresh(), 10).progress.companions).toEqual([])
+    expect(setMembersHp(fresh(), 1).run).toBeNull()
   })
 })

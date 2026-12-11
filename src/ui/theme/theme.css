@@ -280,7 +280,7 @@
   text-shadow: none;
 }
 
-/* ---------- 行動のボタン（じゅもん・ひっさつ） ---------- */
+/* ---------- 行動のボタン（スキル） ---------- */
 .abtn {
   position: relative;
   width: 66px;
@@ -345,7 +345,7 @@
   border-color: #ffd0a0;
 }
 
-/* ---------- バー（HP・MP・ひっさつ・敵の HP）。伸び縮みは scaleX ---------- */
+/* ---------- バー（仲間の HP・敵の HP）。伸び縮みは scaleX ---------- */
 .qbar {
   position: relative;
   height: 9px;
@@ -381,9 +381,6 @@
 .qbar-hp .qbar-fill {
   background: linear-gradient(#a6f59a, #47c24e 55%, #23852f);
 }
-.qbar-mp .qbar-fill {
-  background: linear-gradient(#b5e4ff, #3f9cf0 55%, #2063b8);
-}
 .qbar-enemy .qbar-fill {
   background: linear-gradient(#b8f59a, #4cc24e 55%, #26872f);
 }
@@ -395,57 +392,6 @@
   background: linear-gradient(#ffb0a0, #e5402f 55%, #a51f1a);
   animation: q-blink 0.7s steps(2) infinite;
 }
-/* ひっさつ のゲージ：3つの区切り、満タンで光る。流れる模様は上の層を横に動かす */
-.qbar-special {
-  height: 12px;
-  border-color: #a8842f;
-}
-.qbar-special .qbar-fill {
-  background: linear-gradient(90deg, #9a2408, #ff6a18 45%, #ffc23a 85%, #fff1a0);
-  overflow: hidden;
-}
-.qbar-special .qbar-fill::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: -28px;
-  right: 0;
-  background: repeating-linear-gradient(
-    115deg,
-    rgb(255 255 255 / 0.22) 0 5px,
-    transparent 5px 13px
-  );
-  animation: q-flow 1s linear infinite;
-}
-.qbar-ticks {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-.qbar-ticks i {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  background: #a8842f;
-}
-.qbar-full {
-  border-color: #ffe08a;
-  overflow: visible;
-}
-.qbar-full::after {
-  content: "";
-  position: absolute;
-  inset: -3px;
-  border-radius: 4px;
-  pointer-events: none;
-  box-shadow:
-    0 0 10px #ffc23a,
-    0 0 18px rgb(255 122 26 / 0.55);
-  animation: q-pulse 1.2s ease-in-out infinite;
-}
-
 /* ---------- 札 ---------- */
 .chip {
   position: relative;
@@ -487,7 +433,7 @@
   color: #fff3c0;
   border: 1.5px solid #c9b0ff;
 }
-.chip-special {
+.chip-power {
   background: linear-gradient(180deg, #ff8a5a, #a8240f);
   color: #fff4e0;
   border: 1.5px solid #ffd0a0;
@@ -506,7 +452,7 @@
   animation: q-pop 0.4s cubic-bezier(0.3, 1.6, 0.5, 1) both;
 }
 
-/* 結果の見出しに添える札（こうかばつぐん・ひっさつ など） */
+/* 結果の見出しに添える札（こうかばつぐん など） */
 .hb {
   display: inline-block;
   padding: 0 8px;
@@ -518,9 +464,6 @@
 }
 .hb-weak {
   background: #b0203a;
-}
-.hb-special {
-  background: #b85a0e;
 }
 .hb-magic {
   background: #4a3aa0;
@@ -579,9 +522,35 @@
   position: absolute;
   top: -13px;
   right: 12px;
+  left: 12px;
   z-index: 2;
   display: flex;
+  justify-content: flex-end;
   gap: 6px;
+  pointer-events: none;
+}
+/* 札は窓の幅に収める（入りきらなければ文を … で切る。いその指摘 2026-12-11） */
+.msg-chips .chip {
+  min-width: 0;
+  flex: 0 1 auto;
+}
+.msg-chips .chip > :not(svg) {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* 札が3つ以上：小さくして並べる */
+.msg-chips-many {
+  gap: 4px;
+}
+.msg-chips-many .chip {
+  padding: 0 7px 0 5px;
+  font-size: 11px;
+  line-height: 20px;
+}
+.msg-chips-many .chip svg {
+  width: 13px;
+  height: 13px;
 }
 .msg-head {
   display: flex;
@@ -610,6 +579,50 @@
   padding-bottom: 10px;
   margin-bottom: 8px;
   border-bottom: 1px dashed rgb(201 153 63 / 0.45);
+}
+/* 問題の結果は、正誤の札と答えを1行に並べる（解説を1行ぶん上げ、1行の解説ならスクロールなしで見えるように。
+   いその指摘 2026-12-11）。長い答えは右の欄の中で折り返す */
+.msg-result-row {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  margin-top: 2px;
+  padding-bottom: 6px;
+  margin-bottom: 4px;
+}
+.msg-result-row .msg-verdict {
+  flex: none;
+}
+.msg-result-row .msg-ans {
+  flex: 1 1 auto;
+  min-width: 0;
+  align-self: center;
+  grid-template-columns: auto 1fr;
+}
+.msg-result-row .msg-ans small {
+  padding: 0 6px;
+}
+.msg-result-row + .msg-xp {
+  margin-top: 2px;
+  /* 問題の解説は少し小さく、行を詰める（長い解説でも窓に収まるように。いその指摘 2026-12-11） */
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+.msg-result-row + .msg-xp svg {
+  margin-top: 3px;
+}
+/* 正誤の札・答えの札・答えも一段小さく（いその指摘 2026-12-11：結果の文字が ぜんぶ大きい） */
+.msg-result-row .msg-verdict {
+  padding: 0 10px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.msg-result-row .msg-ans small {
+  font-size: 11px;
+}
+.msg-result-row .msg-ans b {
+  font-size: 17px;
+  line-height: 1.4;
 }
 .msg-verdict {
   display: inline-flex;
@@ -890,7 +903,7 @@
   align-items: stretch;
   /* 窓と窓のあいだ（ユーザーの指摘で広げた、2026-12-09） */
   gap: 20px;
-  min-height: 100dvh;
+  min-height: var(--app-h, 100dvh);
   padding: 20px 16px;
 }
 .over-title {
@@ -1062,13 +1075,14 @@
 
 /* ---------- クリアの画面（1画面に収める。ユーザーの指摘で作り直した、2026-12-09） ----------
    見出し → 倒したボス（主役。余った高さを全部もらう）→ ごほうびの窓1つ → ［つぎへ］ */
+/* 1画面に収める。ただし行が多い（3匹のレベルアップ・呪文・ミッション）ときは、ボスの絵を最低の高さで残し、
+   はみ出した分は下へ送る（絵が点になるより良い。いその指摘 2026-12-11） */
 .clr {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  height: calc(100dvh - 40px);
-  min-height: 500px;
-  max-height: 820px;
+  min-height: calc(var(--app-h, 100dvh) - 40px);
+  max-height: none;
 }
 .clr-head {
   display: grid;
@@ -1092,8 +1106,9 @@
 .clr-hero {
   position: relative;
   flex: 1 1 0;
-  /* 375×667 の初めてのクリア（レベルアップ・呪文・ミッションの行）でも収まる高さ */
-  min-height: 84px;
+  /* 行が多くても、ボスが見える高さを残す（いその指摘 2026-12-11。点のように小さかった）。ふだんは残りの高さを全部使う。
+     下限は、行がいちばん多いとき（3匹のレベルアップ・ミッション）でも1画面に収まる高さ（同日、［次へ］の段をなくした） */
+  min-height: 140px;
   margin: 0;
   display: flex;
   flex-direction: column;
@@ -1131,6 +1146,16 @@
 .clr-card {
   gap: 10px;
   padding: 14px;
+}
+/* 窓ぜんたいを押して次へ（ボタンの段をなくした。いその指摘 2026-12-11）。押し場所は行の上に重ね、右下の「次へ ▼」の分だけ下をあける */
+/* 短い画面の .clr-card の余白より強く（右下の「次へ ▼」の分） */
+.clr-card.clr-card-next {
+  padding-bottom: 24px;
+  cursor: pointer;
+}
+.clr-card-next .clr-next {
+  z-index: 5;
+  padding: 0 14px 3px;
 }
 .clr-gain {
   display: grid;
@@ -1230,15 +1255,13 @@
   }
   .over-screen .clr {
     gap: 8px;
-    height: calc(100dvh - 24px);
-    min-height: 0;
+    min-height: calc(var(--app-h, 100dvh) - 24px);
   }
   .clr-head .over-title {
     font-size: 24px;
   }
-  /* 行の多い初めてのクリア（レベルアップ・呪文・ミッション）では、ボスの絵は「倒した！」の一言だけになるまで縮む */
   .clr-hero {
-    min-height: 40px;
+    min-height: 130px;
   }
   .clr-hero .over-head {
     font-size: 16px;
@@ -1349,8 +1372,6 @@
   .abtn-ready::before,
   .abtn-charged::before,
   .qbar-danger .qbar-fill,
-  .qbar-special .qbar-fill::before,
-  .qbar-full::after,
   .chip-danger,
   .chip-praise,
   .msg-strong,
@@ -1634,5 +1655,163 @@
   .clr-hero-spell .scard-big {
     padding: 8px 12px;
     gap: 4px;
+  }
+}
+
+/* レベルアップの行の印：上がった子の顔と、新しい Lv の札（M19。いその要望） */
+.clr-gain-lv .clr-mark.clr-mark-face {
+  display: block;
+  position: relative;
+  width: 52px;
+  height: 52px;
+  overflow: visible;
+  background: radial-gradient(circle at 50% 35%, #3d6676, #10222c 75%);
+}
+.clr-mark-face .face-art {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+}
+.clr-face-lv {
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 1px 6px;
+  border-radius: 8px;
+  font-size: 11px;
+  line-height: 1.3;
+  white-space: nowrap;
+  color: #fff;
+  background: #2f8a45;
+  border: 1.5px solid #c8ffd0;
+  text-shadow: none;
+}
+.msg-xp-face {
+  display: inline-block;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, #3d6676, #10222c 75%);
+  border: 1.5px solid #c8ffd0;
+}
+
+/* 2匹以上のレベルアップ：顔を横に並べた1行（いその指摘。クリアの画面がはみ出さないように） */
+.clr-gain.clr-lvmany {
+  display: block;
+  padding-bottom: 10px;
+}
+.clr-lvmany-title {
+  display: block;
+  text-align: center;
+  font-size: 17px;
+  color: #eaffe9;
+}
+.clr-lvmany-list {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.clr-lvmany-item {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 104px;
+}
+.clr-lvmany-item .clr-mark-face {
+  margin-bottom: 6px;
+}
+.clr-lvmany-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+}
+.clr-lvmany-sub {
+  font-size: 11px;
+  color: #c8ffd0;
+  white-space: nowrap;
+}
+/* 全員が上がったときの、次のレベルまで（顔の下にまとめる。いその指摘 2026-12-11） */
+.clr-lvmany-next {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  width: 100%;
+  margin-top: 4px;
+}
+.clr-lvmany-next .nlv-bar {
+  width: 100%;
+}
+.clr-lvmany-next .nlv-rest {
+  font-size: 11px;
+}
+/* 顔の下に次のレベルまでをまとめたときは、全体を詰める（クリアの画面を1画面に収める） */
+.clr-lvmany-merged {
+  padding: 6px 8px 8px;
+}
+.clr-lvmany-merged .clr-lvmany-title {
+  font-size: 15px;
+  line-height: 1.3;
+}
+.clr-lvmany-merged .clr-lvmany-list {
+  margin-top: 4px;
+}
+.clr-lvmany-merged .clr-lvmany-item {
+  gap: 0;
+}
+.clr-lvmany-merged .clr-mark-face {
+  width: 42px;
+  height: 42px;
+  margin-bottom: 7px;
+}
+.clr-lvmany-merged .clr-lvmany-name {
+  font-size: 12px;
+  line-height: 1.35;
+}
+.clr-lvmany-merged .clr-lvmany-sub,
+.clr-lvmany-merged .nlv-rest {
+  line-height: 1.25;
+}
+
+/* 次のレベルまで：2匹以上は横に並べた1段（いその指摘。クリアの画面がはみ出さないように） */
+.nlv-many {
+  display: flex;
+  gap: 10px;
+  padding: 2px 4px 0;
+  animation: q-row-in 0.4s ease-out both;
+  animation-delay: calc(0.7s + var(--d, 0) * 0.3s);
+}
+.nlv.nlv-compact {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0;
+  animation: none;
+  text-align: center;
+}
+.nlv-compact .nlv-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nlv-rest {
+  font-size: 12px;
+  font-weight: 700;
+  color: #c4d4da;
+}
+
+/* いちばん低い画面（600px 以下。375×550）：ボスの絵の場所の下限をなくし、残った高さで出す（行を1画面に収めるのを先に。
+   下限があると［次へ］の窓がはみ出した。2026-12-11） */
+@media (max-height: 600px) {
+  .clr-hero {
+    min-height: 0;
   }
 }

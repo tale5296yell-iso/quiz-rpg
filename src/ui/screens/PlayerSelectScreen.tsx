@@ -5,7 +5,7 @@
 // 押すと開く1行にたたみ、遊び手がいれば［新しく 作る］は一覧の最後の点線の行にした（いなければ金の大きなボタン）。
 
 import { EMPTY_ART_CATALOG } from '../../data/schema.ts'
-import { playerStatus } from '../../game/save.ts'
+import { highestCompanionLevel } from '../../game/party.ts'
 import { say } from '../../text/entry.ts'
 import { COMMON, MAP, SELECT, STORAGE } from '../../text/screens.ts'
 import { BgmToggle } from '../components/BgmToggle.tsx'
@@ -58,7 +58,7 @@ export function PlayerSelectScreen({ state, dispatch, guard, mode }: ScreenProps
         <Window className="sel-win">
           <ul className="sel-list">
             {state.players.map((player) => {
-              const level = ctx === null ? 1 : playerStatus(player, ctx.balance).level
+              const level = ctx === null ? 1 : (highestCompanionLevel(player, ctx.balance) ?? 1)
               // クリアしたエリアのうち、一番奥のもの1つだけ（全部並べると行が縦に伸びる。M16 の実機の指摘）
               const cleared = player.progress.clearedAreaIds
                 .map((id) => ctx?.index.areaById.get(id))

@@ -5,7 +5,8 @@ import type { LossStreak, Save } from '../data/saveSchema.ts'
 import type { Content } from '../data/schema.ts'
 import type { Balance } from './balance.ts'
 import type { GameContext } from './context.ts'
-import { learnedSpells, nextLevelExp, playerLevel } from './progression.ts'
+import { damageRange, enemyStats, sweepBase, sweepComing } from './enemy.ts'
+import { activeMembers } from './party.ts'
 import { areaRareIds } from './stages.ts'
 import type { Difficulty, DisplayMode, SpellId } from './types.ts'
 
@@ -23,7 +24,7 @@ export type NewSaveParams = {
 export function newSave(params: NewSaveParams): Save {
   return {
     id: params.id,
-    schemaVersion: 6,
+    schemaVersion: 7,
     updatedAt: params.now,
     profile: {
       name: params.name,
@@ -31,7 +32,14 @@ export function newSave(params: NewSaveParams): Save {
       display: params.display,
       createdAt: params.now,
     },
-    progress: { exp: 0, clearedAreaIds: [], lossStreaks: {}, reachedStage: {}, lastAreaId: null },
+    progress: {
+      companions: [],
+      party: [],
+      clearedAreaIds: [],
+      lossStreaks: {},
+      reachedStage: {},
+      lastAreaId: null,
+    },
     run: null,
     bestiary: {},
     questions: { seenIds: [], stats: {} },
@@ -73,28 +81,6 @@ export function resetTutorial(save: Save): Save {
   if (save.run !== null) return save
   if (!save.tutorial.firstBattleDone && save.tutorial.seenTips.length === 0) return save
   return { ...save, tutorial: { firstBattleDone: false, seenTips: [] } }
-}
-
-export type PlayerStatus = {
-  readonly level: number
-  readonly maxHp: number
-  readonly maxMp: number
-  readonly exp: number
-  /** 次のレベルに必要な累計経験値（上限なら null） */
-  readonly nextLevelExp: number | null
-  readonly spells: readonly SpellId[]
-}
-
-export function playerStatus(save: Save, balance: Balance): PlayerStatus {
-  const { level, maxHp, maxMp } = playerLevel(save.progress.exp, balance)
-  return {
-    level,
-    maxHp,
-    maxMp,
-    exp: save.progress.exp,
-    nextLevelExp: nextLevelExp(level, balance),
-    spells: learnedSpells(level, balance),
-  }
 }
 
 const NO_LOSSES: LossStreak = { area: 0, boss: 0 }
@@ -167,83 +153,54 @@ export function isWeaknessKnown(save: Save, monsterId: string): boolean {
   return save.bestiary[monsterId]?.status === 'weaknessKnown'
 }
 
-/**
- * 次の敵の攻撃の量（ためていれば つよい こうげき。たてで防ぐ前の量。M15 の D2）。戦闘中でなければ null
- */
-export function nextEnemyAttack(save: Save, ctx: GameContext): number | null {
-  const battle = save.run?.battle
-  if (battle === null || battle === undefined) return null
-  const monster = ctx.index.monsterById.get(battle.monsterId)
-  if (monster === undefined) return null
-  return monster.attack * (battle.charging ? ctx.balance.bossCharge.multiplier : 1)
+/** 敵の得意が分かっているか（M19 の N13・K13） */
+export function isFavoriteKnown(save: Save, monsterId: string): boolean {
+  return save.bestiary[monsterId]?.favoriteKnown === true
 }
 
 /**
- * HP が危ないか（design.md 4.13：HP が敵の攻撃力以下）。ジャンル選択と出題中だけ。
- * 危険時の案内（HP バーの点滅、［じゅもん］を光らせる）に使う。
+ * 次の敵の攻撃で、1匹が受けうる いちばん大きい量（難易度の倍率の後。ためていれば つよい こうげき、
+ * 全体攻撃の予告中なら 全体攻撃の1匹ぶん、ゆれの上限まで。たてで防ぐ前の量。M15 の D2・M19 の D13）。
+ * 戦闘中でなければ、知恵比べなら null。全体攻撃なら sweep が true（かばう の子は 全員の分を受ける）
+ */
+export function nextEnemyAttack(
+  save: Save,
+  ctx: GameContext,
+): { readonly perHit: number; readonly sweep: boolean } | null {
+  const battle = save.run?.battle
+  if (battle === null || battle === undefined || battle.isTutorial) return null
+  const monster = ctx.index.monsterById.get(battle.monsterId)
+  if (monster === undefined) return null
+  const { attack } = enemyStats(monster, battle.difficulty, ctx.balance)
+  const raw = attack * (battle.charging ? ctx.balance.bossCharge.multiplier : 1)
+  const sweep = sweepComing(monster, battle.enemyTurns, battle.charging, ctx.balance)
+  const base = sweep ? sweepBase(raw, ctx.balance) : raw
+  return { perHit: damageRange(base, ctx.balance).high, sweep }
+}
+
+/** HP が危ない仲間（気絶していない子のうち、HP が 敵の攻撃力 × 倍 以下。M19 の D5） */
+export function dangerMemberIds(save: Save, ctx: GameContext): string[] {
+  const run = save.run
+  const battle = run?.battle
+  if (run === null || battle === null || battle === undefined) return []
+  if (battle.phase !== 'selectGenre' && battle.phase !== 'question') return []
+  if (battle.shield) return []
+  const next = nextEnemyAttack(save, ctx)
+  if (next === null) return []
+  const limit = next.perHit * ctx.balance.danger.hpAtOrBelowEnemyAttackTimes
+  const active = activeMembers(run.members)
+  // 全体攻撃を かばう で受ける子は、全員の分を受ける（いその決定 2026-12-11）
+  const coverBy = next.sweep ? (battle.cover?.by ?? null) : null
+  return active
+    .filter((m) => m.hp <= (m.id === coverBy ? limit * active.length : limit))
+    .map((m) => m.id)
+}
+
+/**
+ * HP が危ないか（design.md 4.13：誰かの HP が敵の攻撃力以下）。ジャンル選択と出題中だけ。
+ * 危険時の案内（HP バーの点滅、［スキル］を光らせる）に使う。
  * ボスが ためていれば つよい こうげき の量で、たてが立っていれば危なくない（次の攻撃は 0。M15 の D2）
  */
 export function isHpDanger(save: Save, ctx: GameContext): boolean {
-  const run = save.run
-  const battle = run?.battle
-  if (run === null || battle === null || battle === undefined) return false
-  if (battle.phase !== 'selectGenre' && battle.phase !== 'question') return false
-  if (battle.shield) return false
-  const attack = nextEnemyAttack(save, ctx)
-  if (attack === null) return false
-  return run.hp > 0 && run.hp <= attack * ctx.balance.danger.hpAtOrBelowEnemyAttackTimes
-}
-
-// ── 今のプレイヤーへの知らせ（M15 の D4） ──
-
-/** 呪文を知らせた（覚えた）印。seenTips に入れる。戦闘で覚えたときも付ける */
-export function learnedTipId(spell: SpellId): string {
-  return `learned:${spell}`
-}
-
-/** 表を伸ばしてレベルが上がったことを知らせた印 */
-export const LEVEL_NOTICE_TIP = 'levelCapRaised'
-
-export type SpellNotice = {
-  /** まだ知らせていない、覚えている呪文（v0.3 で入った呪文だけ） */
-  readonly spells: readonly SpellId[]
-  /** M14 までの上限を越えて上がったレベル（知らせ済み・越えていなければ null） */
-  readonly level: number | null
-}
-
-/** 地図で出す「おぼえた！」の知らせ（なければ null） */
-export function pendingSpellNotice(save: Save, balance: Balance): SpellNotice | null {
-  const { level } = playerLevel(save.progress.exp, balance)
-  const seen = save.tutorial.seenTips
-  const spells = learnedSpells(level, balance).filter(
-    (id) => balance.spells[id].since === 'v0.3' && !seen.includes(learnedTipId(id)),
-  )
-  const levelUp =
-    level > balance.previousMaxLevel && !seen.includes(LEVEL_NOTICE_TIP) ? level : null
-  if (spells.length === 0 && levelUp === null) return null
-  return { spells, level: levelUp }
-}
-
-/** 知らせを見た（知らせた呪文とレベルの印を付ける） */
-export function markNoticeSeen(save: Save, notice: SpellNotice): Save {
-  const ids = [
-    ...notice.spells.map(learnedTipId),
-    ...(notice.level === null ? [] : [LEVEL_NOTICE_TIP]),
-  ]
-  return ids.reduce(markTipSeen, save)
-}
-
-/**
- * 経験値が増えたときに付ける印（戦闘で覚えた v0.3 の呪文・上限を越えたレベル）。
- * 勝利の画面で知らせたので、地図で重ねて知らせない
- */
-export function noticeTipsOnLevelUp(
-  learned: readonly SpellId[],
-  level: number,
-  balance: Balance,
-): string[] {
-  return [
-    ...learned.filter((id) => balance.spells[id].since === 'v0.3').map(learnedTipId),
-    ...(level > balance.previousMaxLevel ? [LEVEL_NOTICE_TIP] : []),
-  ]
+  return dangerMemberIds(save, ctx).length > 0
 }

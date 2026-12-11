@@ -9,6 +9,7 @@ import {
   type GenreId,
   HANDMADE_GENRE_IDS,
   type HandmadeGenreId,
+  PARTY_SIZE_MAX,
   type StarCounts,
   type Stars,
 } from '../game/types.ts'
@@ -200,6 +201,10 @@ export function parseContent(
       error(where, 'モンスターの ID が重複しています')
     } else {
       monsterById.set(m.id, m)
+    }
+    // 得意は弱点と別のジャンル（敵のときと仲間のときで話が合わなくなる。M19 の D3）
+    if (m.favorite === m.weakness) {
+      error(where, `得意（${m.favorite}）が弱点と同じです`)
     }
     checkNotation(`${where} name`, m.name)
     checkNotation(`${where} description`, m.description)
@@ -486,12 +491,17 @@ function checkAreas(
     if (boss !== undefined && theme.includes(boss.weakness)) {
       warning(where, `ボス ${boss.id} の弱点（${boss.weakness}）が、テーマのジャンルです`)
     }
-    // 7.1（M15 の D5）：レベルが1つ上がるたびに、ボスに耐えられる回数が1回以上増える
-    if (boss !== undefined && boss.attack > balance.player.hpPerLevel) {
-      warning(
-        where,
-        `ボス ${boss.id} の攻撃力（${boss.attack}）が、レベルアップ時の最大HPの増加（${balance.player.hpPerLevel}）を越えています（design.md 7.1）`,
-      )
+    // 7.1（M15 の D5・M19 の D5・N17）：つれている仲間（最大 PARTY_SIZE_MAX 匹。ふつう の型）が1つずつレベルを上げると、
+    // ボスに耐えられる回数が1回以上増える（3匹で受けるので、3匹ぶんの HP の伸びと比べる。N17 で敵の攻撃力を上げた）。
+    // 難易度の倍率は、選んだ人の歯ごたえなので入れない（のんびり＝倍率1 の攻撃力で確かめる）
+    if (boss !== undefined) {
+      const growth = balance.party.hpTypes.normal.perLevel * PARTY_SIZE_MAX
+      if (boss.attack > growth) {
+        warning(
+          where,
+          `ボス ${boss.id} の攻撃力（${boss.attack}）が、ふつう の仲間 ${PARTY_SIZE_MAX}匹の レベルアップ時の最大HPの増加（${growth}）を越えています（design.md 7.1）`,
+        )
+      }
     }
     const others = zako.filter((m) => !theme.includes(m.weakness))
     const counts = new Map<GenreId, number>()

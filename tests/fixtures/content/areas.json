@@ -47,7 +47,7 @@
         "monsterIds": ["donguri-forest", "fukuron-forest", "nossori-forest"],
         "missions": [
           {
-            "kind": "special",
+            "kind": "skill",
             "count": 1
           },
           {

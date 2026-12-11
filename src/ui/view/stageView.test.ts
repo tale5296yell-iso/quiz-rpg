@@ -2,19 +2,30 @@
 
 import { describe, expect, it } from 'vitest'
 import { fixtureContext } from '../../../tests/fixtures/content.ts'
-import { act, enter, runOf, toStageClear, veteran } from '../../../tests/fixtures/play.ts'
+import {
+  act,
+  enter,
+  FIRST_COMPANION,
+  fresh,
+  runOf,
+  toStageClear,
+  veteran,
+} from '../../../tests/fixtures/play.ts'
 import type { Save } from '../../data/saveSchema.ts'
-import { DISPLAY_MODES } from '../../game/types.ts'
+import { DISPLAY_MODES, PARTY_SIZE_MAX } from '../../game/types.ts'
 import { countLines, TEXT_LAYOUT } from '../../text/layout.ts'
 import {
   missionsAfterClear,
   missionsNow,
   newlyMet,
+  partyPickView,
+  pickRefused,
   stageAction,
   stageClearSummary,
   stageMissions,
   stageSelectView,
   themeHint,
+  togglePick,
 } from './stageView.ts'
 
 const ctx = fixtureContext('full')
@@ -155,5 +166,39 @@ describe('missionsNow・newlyMet（道中の王冠の札。M13 の 7.2）', () =
     const owned = met.map((m, i) => (i === 0 ? { ...m, done: true } : m))
     expect(newlyMet(base, owned)).toEqual([])
     expect(newlyMet(null, met)).toEqual([])
+  })
+})
+
+describe('顔ぶれの選び方（M19 の D10）', () => {
+  const four = ['kinokon-forest', 'mokomoko-forest', 'piyokoro-forest', 'hanapyon-forest']
+
+  it('顔を押すと、選んでいれば外し、空きがあれば足す', () => {
+    expect(togglePick(['a'], 'a')).toEqual([])
+    expect(togglePick(['a'], 'b')).toEqual(['a', 'b'])
+  })
+
+  it('満員のときに、まだ入っていない子を押すと入れられない（pickRefused。知らせを出す）', () => {
+    const full = four.slice(0, PARTY_SIZE_MAX)
+    const outside = four[PARTY_SIZE_MAX] ?? ''
+    expect(pickRefused(full, outside)).toBe(true)
+    expect(togglePick(full, outside)).toEqual(full)
+    // 入っている子を押すのは外すだけ。空きがあれば断らない
+    expect(pickRefused(full, full[0] ?? '')).toBe(false)
+    expect(pickRefused(full.slice(1), outside)).toBe(false)
+  })
+
+  it('仲間の一覧と前回の顔ぶれ。仲間が1匹だけで空なら、その子を入れる。0匹なら欄なしで知恵比べに入れる', () => {
+    const three = four.slice(0, PARTY_SIZE_MAX)
+    const v = partyPickView(veteran(0, three), forest, 0, null, ctx)
+    expect(v.list.map((p) => [p.id, p.picked])).toEqual(three.map((id) => [id, true]))
+    // 選び直した顔ぶれ（持っていない子は外す）
+    const picked = partyPickView(veteran(0, three), forest, 0, [three[1] ?? '', 'nobody'], ctx)
+    expect(picked.party).toEqual([three[1]])
+    expect(v.max).toBe(PARTY_SIZE_MAX)
+    const one = { ...veteran(), progress: { ...veteran().progress, party: [] } }
+    expect(partyPickView(one, forest, 0, null, ctx).party).toEqual([FIRST_COMPANION])
+    const none = partyPickView(fresh(), forest, 0, null, ctx)
+    expect(none.list).toEqual([])
+    expect(none.canStart).toBe(true)
   })
 })

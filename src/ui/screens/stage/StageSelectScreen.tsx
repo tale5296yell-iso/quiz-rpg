@@ -3,7 +3,8 @@
 // 真ん中：ステージを縦に並べたカード（ユーザーの指摘で、道のように並べた丸い札から改めた。モバイルの RPG・
 //   パズルで定番の「章・ステージのカードの一覧」）。カードには、そのステージの道の絵を敷き、番号・クリアの印・
 //   記録（何問でクリア・コンボ）・次に遊ぶ所の札を入れる。最後はボスのカード（ボスの絵がのぞく。まだ行けなければ影）。
-//   カードを押すと、画面の真ん中に「ステージの札」が ふわっと開く（ミッション3つ・記録・［スタート！］）。
+//   カードを押すと、画面の真ん中に「ステージの札」が ふわっと開く（ミッション3つ・記録・つれていく 仲間・［スタート！］。
+//   仲間の欄は M19 の D10：顔を押して3匹まで選ぶ。前回の顔ぶれが入っている）。
 //   ［✕］か札の外を押すと閉じる（ユーザーの指摘：カードの下に開く板は大きすぎた。2回目に押すのは大きなボタン）。
 //   まだの所も札は開いてミッションは見えるが、ボタンの代わりに一言。光っているカードは、最後に押したカード
 //   （最初は一番奥。このエリアに run があれば、そのステージ）。
@@ -14,13 +15,23 @@ import { type CSSProperties, useState } from 'react'
 import { toPlainText } from '../../../data/furigana.ts'
 import { ART_URLS } from '../../../data/load.ts'
 import { say } from '../../../text/entry.ts'
+import { COMPANION_SKILL_TEXT } from '../../../text/names.ts'
 import { MAP, OUTCOME, STAGE } from '../../../text/screens.ts'
 import { CmdButton } from '../../components/CmdButton.tsx'
-import { Icon } from '../../components/Icon.tsx'
+import { GenreIcon, Icon } from '../../components/Icon.tsx'
+import { MonsterFace } from '../../components/MonsterFace.tsx'
 import { Ruby } from '../../components/Ruby.tsx'
 import { Window } from '../../components/Window.tsx'
 import { areaSheetArt, backdropUrl, battleBackdrop, monsterArtView } from '../../view/artView.ts'
-import { type StageChip, stageAction, stageSelectView } from '../../view/stageView.ts'
+import {
+  type PartyPick,
+  partyPickView,
+  pickRefused,
+  type StageChip,
+  stageAction,
+  stageSelectView,
+  togglePick,
+} from '../../view/stageView.ts'
 import { ForestSprig, Motif, themeOf } from '../map/AreaSheet.tsx'
 import { enterStage, type PlayProps } from '../shared.ts'
 import { CrownRow, crownsLabel, MissionList, MissionSheet, SheetDivider } from './Missions.tsx'
@@ -33,10 +44,18 @@ export function StageSelectScreen(props: PlayProps) {
   const [selected, setSelected] = useState<number | null>(null)
   // 開いている札（ステージの番号。null は閉じている）
   const [open, setOpen] = useState<number | null>(null)
+  // 選んでいる顔ぶれ（null は前回の顔ぶれのまま。表示だけの一時的な状態。［スタート！］で送る）
+  const [picked, setPicked] = useState<readonly string[] | null>(null)
+  // 満員のときに押した子（知らせを出す。どの札で押したかも持つ）
+  const [refused, setRefused] = useState<{ readonly stage: number; readonly id: string } | null>(
+    null,
+  )
+  const refusedId = refused !== null && refused.stage === (open ?? -1) ? refused.id : null
   if (area === undefined || view === null) return null
   const index = open ?? selected ?? view.defaultIndex
   const cardField = area.stages[0]?.fields?.[0]
   const action = stageAction(view, index, save)
+  const pick = partyPickView(save, area, index, picked, ctx)
   const theme = themeOf(area.id)
   const sheetArt = areaSheetArt(area, ctx.content.art, ART_URLS)
   const backdrop = battleBackdrop(area, false, ctx.content.art)
@@ -56,7 +75,7 @@ export function StageSelectScreen(props: PlayProps) {
   const go = () => {
     if (action === 'continue') dispatch({ type: 'navigate', route: 'play', now: Date.now() })
     else if (action === 'enter' || action === 'switch')
-      enterStage(dispatch, save, area.id, index, fixedSeed, action === 'switch')
+      enterStage(dispatch, save, area.id, index, fixedSeed, pick.party, action === 'switch')
   }
   // カードを押すと札を開く（光るカードも、押したカードにする）
   const tap = (i: number) => {
@@ -188,7 +207,44 @@ export function StageSelectScreen(props: PlayProps) {
               </span>
             </p>
           ) : null}
-          {note !== null || action === 'none' ? (
+          {/* つれていく 仲間（続きから遊ぶときと、仲間0匹のときは出さない） */}
+          {action !== 'continue' && note === null && pick.list.length > 0 ? (
+            <>
+              <SheetDivider
+                label={`${say(STAGE.partyHead)} ${say(STAGE.partyCount, { n: pick.party.length, max: pick.max })}`}
+                mode={mode}
+              />
+              {refusedId !== null ? (
+                <p className="pick-full ruby-lines" role="status">
+                  <Ruby text={say(STAGE.partyFull, { max: pick.max })} mode={mode} />
+                </p>
+              ) : null}
+              <div className={`pick-list ${refusedId !== null ? 'pick-list-full' : ''}`}>
+                {pick.list.map((m) => (
+                  <PickFace
+                    key={m.id}
+                    member={m}
+                    catalog={ctx.content.art}
+                    mode={mode}
+                    refused={refusedId === m.id}
+                    onToggle={guard(() => {
+                      if (pickRefused(pick.party, m.id)) {
+                        setRefused({ stage: open ?? -1, id: m.id })
+                        return
+                      }
+                      setRefused(null)
+                      setPicked(togglePick(pick.party, m.id))
+                    })}
+                  />
+                ))}
+              </div>
+            </>
+          ) : null}
+          {action !== 'continue' && note === null && !pick.canStart ? (
+            <p className="msheet-note ruby-lines">
+              <Ruby text={say(STAGE.partyEmpty)} mode={mode} />
+            </p>
+          ) : note !== null || action === 'none' ? (
             note !== null ? (
               <p className="msheet-note ruby-lines">
                 <Ruby text={note} mode={mode} />
@@ -381,6 +437,50 @@ function StageCard({
         </span>
       </span>
       <CrownRow missions={chip.missions} />
+    </button>
+  )
+}
+
+/** 顔ぶれの1匹：顔・Lv・得意のアイコン・スキルの名前。押すと入れる・外す（選んだ子は〇の印。色だけにしない） */
+function PickFace({
+  member,
+  catalog,
+  mode,
+  refused,
+  onToggle,
+}: {
+  readonly member: PartyPick
+  /** 満員で入れられなかった子（橙の枠で揺れる） */
+  readonly refused: boolean
+  readonly catalog: PlayProps['ctx']['content']['art']
+  readonly mode: PlayProps['mode']
+  readonly onToggle: () => void
+}) {
+  return (
+    <button
+      type="button"
+      className={`pick ${member.picked ? 'pick-on' : ''} ${refused ? 'pick-refused' : ''}`}
+      aria-pressed={member.picked}
+      onClick={onToggle}
+    >
+      <span className="pick-pic">
+        <MonsterFace
+          art={member.art}
+          catalog={catalog}
+          label={toPlainText(member.name)}
+          className="face-art face-emoji"
+        />
+        <span className="face-fav">
+          <GenreIcon genre={member.favorite} />
+        </span>
+        {member.picked ? <span className="pick-check" aria-hidden="true" /> : null}
+      </span>
+      <span className="pick-name ruby-lines">
+        <Ruby text={member.name} mode={mode} />
+      </span>
+      <small className="pick-sub ruby-lines">
+        Lv{member.level} <Ruby text={say(COMPANION_SKILL_TEXT[member.skill].name)} mode={mode} />
+      </small>
     </button>
   )
 }

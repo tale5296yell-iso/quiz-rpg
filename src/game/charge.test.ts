@@ -1,4 +1,4 @@
-// M15：ボスの ためる攻撃・まもりのたて・よびなおし・「おぼえた！」の知らせ（D1〜D4）
+// M15：ボスの ためる攻撃・まもりのたて・よびなおし（D1・D2）。M19：MP をクールタイムに、覚えるのは ぬしの数で
 
 import { describe, expect, it } from 'vitest'
 import { fixtureContent, fixtureContext } from '../../tests/fixtures/content.ts'
@@ -9,7 +9,7 @@ import {
   battleOf,
   choose,
   enter,
-  fightUntilEnd,
+  FIRST_COMPANION,
   fresh,
   runOf,
   toBossGate,
@@ -18,18 +18,11 @@ import {
 import type { GameEvent, Save } from '../data/saveSchema.ts'
 import { BALANCE } from './balance.ts'
 import { createGameContext } from './context.ts'
-import {
-  isHpDanger,
-  LEVEL_NOTICE_TIP,
-  learnedTipId,
-  markNoticeSeen,
-  nextEnemyAttack,
-  pendingSpellNotice,
-} from './save.ts'
+import { isHpDanger, nextEnemyAttack } from './save.ts'
 import { canCast } from './spells.ts'
 
 const plain = fixtureContext('full')
-/** 森のボス（攻撃力 3）に ためる攻撃を付けたコンテンツ */
+/** 森のボス（攻撃力 3）に ためる攻撃を付けたコンテンツ（敵の攻撃の ゆれは 0） */
 const charging = (() => {
   const content = fixtureContent('full')
   return createGameContext(
@@ -39,15 +32,23 @@ const charging = (() => {
         m.id === 'kumagon-forest' ? { ...m, charge: true as const } : m,
       ),
     },
-    BALANCE,
+    // ゆれを外して、量を決まった値で確かめる
+    { ...BALANCE, enemyDamageSpread: 0 },
   )
 })()
 const { every, multiplier } = BALANCE.bossCharge
 
-/** Lv10（たてを覚えている）で、ボス戦のジャンル選択まで */
-function bossBattle(ctx: typeof plain, exp = 300): Save {
-  return act(toBossGate(veteran(exp), ctx), { type: 'advance' }, ctx)
+/** 倒した ぬし の数（clears。1 で まもりのたて、3 で よびなおし を覚えている）で、ボス戦のジャンル選択まで */
+function bossBattle(ctx: typeof plain, clears = 3): Save {
+  const v = veteran(300)
+  const save: Save = {
+    ...v,
+    progress: { ...v.progress, clearedAreaIds: ['a', 'b', 'c'].slice(0, clears) },
+  }
+  return act(toBossGate(save, ctx), { type: 'advance' }, ctx)
 }
+
+const hpOf = (save: Save) => runOf(save).members.find((m) => m.id === FIRST_COMPANION)?.hp ?? -1
 
 /** ジャンルを選んで まちがえる（相手の番が来る）。結果表示のまま返す */
 function miss(save: Save, ctx: typeof plain): Save {
@@ -95,8 +96,14 @@ describe('ボスの ためる攻撃（M15 の D2）', () => {
     let save = bossBattle(charging)
     for (let i = 0; i < every - 1; i++) save = act(miss(save, charging), { type: 'next' }, charging)
     expect(battleOf(save).charging).toBe(true)
-    expect(nextEnemyAttack(save, charging)).toBe(3 * multiplier)
-    const low: Save = { ...save, run: { ...runOf(save), hp: 3 * multiplier } }
+    expect(nextEnemyAttack(save, charging)?.perHit).toBe(3 * multiplier)
+    const low: Save = {
+      ...save,
+      run: {
+        ...runOf(save),
+        members: runOf(save).members.map((m) => ({ ...m, hp: 3 * multiplier })),
+      },
+    }
     expect(isHpDanger(low, charging)).toBe(true)
     const shielded = act(low, { type: 'castSpell', spell: 'mamorinotate' }, charging)
     expect(isHpDanger(shielded, charging)).toBe(false)
@@ -107,10 +114,9 @@ describe('まもりのたて（M15 の D2）', () => {
   it('次の敵の攻撃を1回 0 に。ためる番では消えず、つよい こうげき を防ぐ。受けた攻撃の量には数える', () => {
     let save = bossBattle(charging)
     for (let i = 0; i < every - 2; i++) save = act(miss(save, charging), { type: 'next' }, charging)
-    const mpBefore = runOf(save).mp
     save = act(save, { type: 'castSpell', spell: 'mamorinotate' }, charging)
     expect(battleOf(save).shield).toBe(true)
-    expect(runOf(save).mp).toBe(mpBefore - BALANCE.spells.mamorinotate.mpCost)
+    expect(runOf(save).spellCooldowns.mamorinotate).toBe(BALANCE.spells.mamorinotate.cooldown)
     expect(save.events).toEqual([{ type: 'spellCast', spell: 'mamorinotate' }])
     // ためる番：たては残る
     save = miss(save, charging)
@@ -118,90 +124,65 @@ describe('まもりのたて（M15 の D2）', () => {
     expect(battleOf(save).shield).toBe(true)
     save = act(save, { type: 'next' }, charging)
     // つよい こうげき を防ぐ
-    const hp = runOf(save).hp
+    const hp = hpOf(save)
     const taken = runOf(save).damageTaken
     save = miss(save, charging)
     expect(enemyEvents(save)).toEqual([
       {
         type: 'enemyAttack',
+        hits: [{ targetId: FIRST_COMPANION, damage: 0, hpAfter: hp, fainted: false }],
+        sweep: false,
+        covered: false,
         damage: 0,
-        hpAfter: hp,
         fatal: false,
         charged: true,
         shielded: true,
         blocked: 3 * multiplier,
       },
     ])
-    expect(runOf(save).hp).toBe(hp)
-    // ノーダメージの記録は、たてで防いだ攻撃も受けたと数える（MP で買えないように）
+    expect(hpOf(save)).toBe(hp)
+    // ノーダメージの記録は、たてで防いだ攻撃も受けたと数える（スキルで買えないように）
     expect(runOf(save).damageTaken).toBe(taken + 3 * multiplier)
     expect(battleOf(save).shield).toBe(false)
   })
 
-  it('唱えられるのは ジャンル選択のときだけ・たてが立っていないとき・Lv10 から', () => {
+  it('使えるのは ジャンル選択のときだけ・たてが立っていないとき・森の ぬし を倒してから', () => {
     const save = bossBattle(plain)
     expect(canCast(save, 'mamorinotate', plain)).toBe(true)
     const up = act(save, { type: 'castSpell', spell: 'mamorinotate' }, plain)
     expect(canCast(up, 'mamorinotate', plain)).toBe(false)
     expect(canCast(choose(save, plain), 'mamorinotate', plain)).toBe(false)
-    expect(canCast(bossBattle(plain, 235), 'mamorinotate', plain)).toBe(false)
+    expect(canCast(bossBattle(plain, 0), 'mamorinotate', plain)).toBe(false)
   })
 })
 
 describe('よびなおし（M15 の D1）', () => {
   it('候補を今の4つ以外から引き直し、1ターンに1回。次のターンでまた使える', () => {
-    const save = bossBattle(plain, 98)
+    const save = bossBattle(plain)
     const before = battleOf(save).genreOptions.map((o) => o.genre)
     expect(canCast(save, 'yobinaoshi', plain)).toBe(true)
     const rerolled = act(save, { type: 'castSpell', spell: 'yobinaoshi' }, plain)
     const after = battleOf(rerolled).genreOptions.map((o) => o.genre)
     expect(after).toHaveLength(before.length)
     expect(after.filter((g) => before.includes(g))).toEqual([])
-    expect(runOf(rerolled).mp).toBe(runOf(save).mp - BALANCE.spells.yobinaoshi.mpCost)
+    expect(runOf(rerolled).spellCooldowns.yobinaoshi).toBe(BALANCE.spells.yobinaoshi.cooldown)
     expect(rerolled.events.map((e) => e.type)).toEqual(['spellCast', 'genreOptionsRefreshed'])
     expect(canCast(rerolled, 'yobinaoshi', plain)).toBe(false)
-    // 答えて次のターン
+    // 答えて次のターン：1ターン1回の印は消えるが、クールタイムを待つ
     const next = act(answerRight(choose(rerolled, plain), plain), { type: 'next' }, plain)
     expect(battleOf(next).rerolled).toBe(false)
-    expect(canCast(next, 'yobinaoshi', plain)).toBe(true)
+    const waited: Save = { ...next, run: { ...runOf(next), spellCooldowns: {} } }
+    expect(canCast(waited, 'yobinaoshi', plain)).toBe(true)
   })
 
-  it('チュートリアル戦では唱えられない（リセットで高い Lv でも入るため。弱点の候補が消えないように）', () => {
-    const save: Save = { ...enter(fresh(), plain), progress: { ...fresh().progress, exp: 300 } }
+  it('知恵比べ（チュートリアル戦）では使えない（弱点の候補が消えないように）', () => {
+    const entered = enter(fresh(), plain)
+    const save: Save = {
+      ...entered,
+      progress: { ...entered.progress, clearedAreaIds: ['a', 'b', 'c'] },
+    }
     expect(battleOf(save).isTutorial).toBe(true)
     expect(canCast(save, 'yobinaoshi', plain)).toBe(false)
     expect(canCast(save, 'mamorinotate', plain)).toBe(false)
-  })
-})
-
-describe('「おぼえた！」の知らせ（M15 の D4）', () => {
-  it('M15 の前に習得 Lv を越えていたプレイヤーに、呪文と上がったレベルを1回知らせる', () => {
-    const save = veteran(420)
-    const notice = pendingSpellNotice(save, BALANCE)
-    expect(notice).toEqual({ spells: ['yobinaoshi', 'mamorinotate'], level: 11 })
-    if (notice === null) throw new Error('知らせがありません')
-    const seen = markNoticeSeen(save, notice)
-    expect(seen.tutorial.seenTips).toEqual([
-      learnedTipId('yobinaoshi'),
-      learnedTipId('mamorinotate'),
-      LEVEL_NOTICE_TIP,
-    ])
-    expect(pendingSpellNotice(seen, BALANCE)).toBeNull()
-  })
-
-  it('Lv10 まで（表の上限の内）なら、レベルの行は出さない。v0.2 までの呪文は知らせない', () => {
-    expect(pendingSpellNotice(veteran(98), BALANCE)).toEqual({
-      spells: ['yobinaoshi'],
-      level: null,
-    })
-    expect(pendingSpellNotice(veteran(97), BALANCE)).toBeNull()
-  })
-
-  it('戦闘で覚えたときは印を付けるので、地図の知らせは出ない', () => {
-    // 経験値 97（Lv5、Lv6 まであと 1）でザコに勝つ
-    const won = fightUntilEnd(enter(veteran(97), plain), plain, true)
-    expect(won.events).toContainEqual({ type: 'spellLearned', spell: 'yobinaoshi' })
-    expect(won.tutorial.seenTips).toContain(learnedTipId('yobinaoshi'))
-    expect(pendingSpellNotice(won, BALANCE)).toBeNull()
   })
 })

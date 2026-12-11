@@ -17,8 +17,8 @@ describe('zukanAreas', () => {
   const save: Save = {
     ...veteran(),
     bestiary: {
-      [first]: { status: 'met', defeated: 2 },
-      [second]: { status: 'weaknessKnown', defeated: 1 },
+      [first]: { status: 'met', defeated: 2, favoriteKnown: false },
+      [second]: { status: 'weaknessKnown', defeated: 1, favoriteKnown: false },
     },
   }
   const [forest] = zukanAreas(ctx.content.areas, ctx.index.monsterById, save)

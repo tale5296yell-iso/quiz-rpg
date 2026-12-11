@@ -3,7 +3,15 @@
 // 本番の問題だけの決まり（ID の形式、ファイルとジャンルの一致など）は parseContent.ts が検査する。
 
 import { z } from 'zod'
-import { GENRE_IDS, MONSTER_LOOKS, QUESTION_FLAGS, STARS } from '../game/types.ts'
+import {
+  ATTACK_STYLES,
+  COMPANION_SKILL_IDS,
+  GENRE_IDS,
+  HP_TYPES,
+  MONSTER_LOOKS,
+  QUESTION_FLAGS,
+  STARS,
+} from '../game/types.ts'
 
 // 検証のメッセージを日本語にする（validate-content・approve の表示のため）
 z.config(z.locales.ja())
@@ -244,11 +252,27 @@ export const MonsterSchema = z.strictObject({
   attack: positiveInt,
   exp: positiveInt,
   weakness: GenreIdSchema,
+  /**
+   * 得意ジャンル（M19 の D3・N13）。仲間のときは、このジャンルの正解で ＋1。敵のときは、このジャンルの正解で −1。
+   * 弱点と同じジャンルにはしない（parseContent がエラーにする）
+   */
+  favorite: GenreIdSchema,
+  /** 仲間のときのスキル（M19 の D7） */
+  skill: z.enum(COMPANION_SKILL_IDS),
+  /** 仲間のときの HP の伸び方の型（M19 の N2） */
+  hpType: z.enum(HP_TYPES),
+  /** 仲間のときの攻撃の演出（M19 の N17。キャラの特徴に合わせる） */
+  attackStyle: z.enum(ATTACK_STYLES),
   art: MonsterArtSchema,
   /** 図鑑の説明文（ふりがな記法つき） */
   description: nonEmpty,
   /** ためる攻撃をする（ボスだけ。間隔と強さは BALANCE.bossCharge。M15 の D2） */
   charge: z.literal(true).optional(),
+  /**
+   * 全体攻撃（強敵だけ）：攻撃が、気絶していない仲間の全員に当たる（M19、いその決定 2026-12-11「強敵は全体攻撃してくるのは全然あり」）。
+   * 1匹のときは今までと同じで、つれている数が多いほど受ける量の合計が増える
+   */
+  sweep: z.literal(true).optional(),
 })
 export type Monster = z.infer<typeof MonsterSchema>
 
@@ -272,9 +296,9 @@ export const MissionSchema = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('genre'), genre: GenreIdSchema, count: positiveInt }),
   /** count 種類の ジャンルで 正解 */
   z.strictObject({ kind: z.literal('variety'), count: positiveInt }),
-  /** ひっさつで count 回 攻撃 */
-  z.strictObject({ kind: z.literal('special'), count: positiveInt }),
-  /** HP を 半分 以上 残して クリア */
+  /** 仲間の スキルを count 回 使う（M19 の D14。v0.3 までの「大技で ○回」の位置） */
+  z.strictObject({ kind: z.literal('skill'), count: positiveInt }),
+  /** 仲間の HP の合計を、最大HP の合計の 半分 以上 残して クリア */
   z.strictObject({ kind: z.literal('keepHp') }),
 ])
 export type Mission = z.infer<typeof MissionSchema>

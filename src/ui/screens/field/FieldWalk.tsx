@@ -48,7 +48,9 @@ export function FieldWalk({ save, ctx, cue, cueIndex, mode }: Props) {
   const cardArt = areaSheetArt(area, ctx.content.art, ART_URLS)
   const stageLabel = lastStage ? say(STAGE.bossStage) : say(STAGE.name, { n: run.stageIndex + 1 })
   // 出会いの影絵（M16 の実機の指摘：光る目をやめ、出てくるモンスター本人の形の影を見せる）
-  const monster = ctx.index.monsterById.get(run.battle?.monsterId ?? '')
+  const monster = ctx.index.monsterById.get(
+    run.battle?.monsterId ?? (boss && area !== undefined ? area.bossId : ''),
+  )
   const art =
     monster === undefined ? null : monsterArtView(monster.art, ctx.content.art, ART_URLS, [])
   const shadow =
@@ -70,14 +72,39 @@ export function FieldWalk({ save, ctx, cue, cueIndex, mode }: Props) {
         overlay={({ vanish, encounter }) => (
           <>
             {boss ? (
-              <span
-                className="fw-redeyes"
-                aria-hidden="true"
-                style={{ left: `${vanish[0] * 100}%`, top: `${vanish[1] * 100}%` }}
-              >
-                <i />
-                <i />
-              </span>
+              // ぬしの気配（いその指摘 2026-12-11：赤い目は安っぽい）。靄が足もとから満ち、空が暗くなり、
+              // 道の先の靄の向こうに ぬしの大きな影が浮かび上がる。すみかに ふみこむ（lair）で影が迫る
+              <>
+                <span
+                  className={`fw-dusk ${kind === 'lair' ? 'fw-dusk-lair' : ''}`}
+                  aria-hidden="true"
+                />
+                <span
+                  className={`fw-boss ${kind === 'lair' ? 'fw-boss-lair' : ''}`}
+                  aria-hidden="true"
+                  style={{ left: `${vanish[0] * 100}%`, top: `${vanish[1] * 100}%` }}
+                >
+                  {shadow !== null ? (
+                    <span
+                      className="fw-boss-sil"
+                      style={
+                        {
+                          aspectRatio: String(shadow.aspect),
+                          maskImage: shadow.mask,
+                          WebkitMaskImage: shadow.mask,
+                        } as CSSProperties
+                      }
+                    />
+                  ) : null}
+                </span>
+                <span
+                  className={`fw-mist ${kind === 'lair' ? 'fw-mist-lair' : ''}`}
+                  aria-hidden="true"
+                >
+                  <i className="fw-mist-a" />
+                  <i className="fw-mist-b" />
+                </span>
+              </>
             ) : null}
             {kind === 'encounter' ? (
               <span

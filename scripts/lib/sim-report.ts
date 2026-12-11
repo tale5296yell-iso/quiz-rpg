@@ -1,6 +1,7 @@
 // pnpm sim の本体：シナリオを回し、集計し、合格の目安を判定して、表の文字列を返す（M2 の 2.8）。
 // 時刻などを出力に入れず、同じ引数なら同じ出力にする。
 
+import type { Save } from '../../src/data/saveSchema.ts'
 import type { Content, Mission } from '../../src/data/schema.ts'
 import type { Balance } from '../../src/game/balance.ts'
 import { createGameContext, type GameContext } from '../../src/game/context.ts'
@@ -8,11 +9,15 @@ import { newSave } from '../../src/game/save.ts'
 import { type SimResult, simulateArea } from '../../src/game/simulate.ts'
 import { withoutCharge } from './sim-areas.ts'
 import {
+  ADDED_SKILL_ORDER,
+  BEST_EXP_RUNS,
+  BEST_GROUPS,
   DIFFICULTY_LABELS,
   GENRE_SET_LABELS,
   type GenreSet,
   JUDGED_SETS,
   knowledgeOf,
+  PARTY_SIZE_BY_AREA,
   PLAYERS,
   REF,
   type Scenario,
@@ -71,7 +76,6 @@ export type ScenarioStats = {
     readonly iyashi: number
     readonly miyaburu: number
     readonly futatsukeshi: number
-    readonly hinotama: number
     readonly yobinaoshi: number
     readonly mamorinotate: number
   }
@@ -86,9 +90,9 @@ export type ScenarioStats = {
   readonly stageQuestionsMax: number
   /** ステージごと・ミッションごとの、初めてのクリアで王冠を取った割合（クリアした回のうち） */
   readonly missionRates: readonly (readonly number[])[]
-  /** ひっさつ を ためた回数の平均 */
-  readonly specialMean: number
-  /** ため（ひっさつ・ひのたま）を外して失った割合 */
+  /** 仲間の スキルを使った回数の平均 */
+  readonly skillsMean: number
+  /** ため（2ばい・ほしあげ）を外して失った割合 */
   readonly preparedLostRate: number
   /** 選んだ候補が★1 だった割合（★が見えるときだけ） */
   readonly star1Rate: number
@@ -102,6 +106,8 @@ export type ScenarioStats = {
   readonly starMismatch: number
   readonly weaknessOffered: number
   readonly capped: number
+  /** best の顔ぶれで選んだ組の名前（first では なし） */
+  readonly partyLabel?: string
 }
 
 const mean = (values: readonly number[]) =>
@@ -164,7 +170,6 @@ export function aggregate(results: readonly SimResult[]): ScenarioStats {
       iyashi: mean(results.map((r) => r.spellsCast.iyashi)),
       miyaburu: mean(results.map((r) => r.spellsCast.miyaburu)),
       futatsukeshi: mean(results.map((r) => r.spellsCast.futatsukeshi)),
-      hinotama: mean(results.map((r) => r.spellsCast.hinotama)),
       yobinaoshi: mean(results.map((r) => r.spellsCast.yobinaoshi)),
       mamorinotate: mean(results.map((r) => r.spellsCast.mamorinotate)),
     },
@@ -189,10 +194,10 @@ export function aggregate(results: readonly SimResult[]): ScenarioStats {
         ),
       )
     })(),
-    specialMean: mean(results.map((r) => r.special.prepared)),
+    skillsMean: mean(results.map((r) => r.skills.used)),
     preparedLostRate: (() => {
-      const total = results.reduce((sum, r) => sum + r.special.total, 0)
-      return total === 0 ? 0 : results.reduce((sum, r) => sum + r.special.lost, 0) / total
+      const total = results.reduce((sum, r) => sum + r.skills.total, 0)
+      return total === 0 ? 0 : results.reduce((sum, r) => sum + r.skills.lost, 0) / total
     })(),
     star1Rate: (() => {
       const total = results.reduce((sum, r) => sum + r.chosenStars.reduce((a, b) => a + b, 0), 0)
@@ -250,6 +255,7 @@ export function runScenario(
   options: SimOptions,
   ctx: GameContext,
 ): Map<SimAreaId, ScenarioStats> {
+  if (s.party === 'best') return runBest(s, options, ctx)
   const wanted = options.areas ?? ['forest']
   const last = Math.max(...wanted.map((a) => SIM_AREA_IDS.indexOf(a)))
   const chain = SIM_AREA_IDS.slice(0, last + 1).filter((id) => ctx.index.areaById.has(id))
@@ -272,7 +278,7 @@ export function runScenario(
         seed: (runSeed(options.seed, i) + k * AREA_SEED_STEP) >>> 0,
         areaId,
         maxQuestions: options.maxQuestions,
-        save,
+        save: withAddedCompanions(save, ctx, chain, areaId),
       })
       byArea.set(areaId, [...(byArea.get(areaId) ?? []), result])
       if (!result.cleared) break
@@ -293,12 +299,165 @@ export function runScenario(
   )
 }
 
+/**
+ * エリアの頭で、PARTY_SIZE_BY_AREA の数まで仲間を足す（M19 の N17。呼び笛で仲間が増える前提）。
+ * そのエリアまでのザコから ADDED_SKILL_ORDER の順に選び、経験値は今いる仲間のいちばん多い子にそろえる。
+ * 森の頭（まだ仲間がいない）は、知恵比べで仲間になる子（area.tutorialMonsterId）を先に入れてから足す
+ * （仲間がいると、知恵比べで入った子は顔ぶれに入らないため。森のステージ1から2匹になる近似）
+ */
+export function withAddedCompanions(
+  save: Save,
+  ctx: GameContext,
+  chain: readonly SimAreaId[],
+  area: SimAreaId,
+): Save {
+  const want = PARTY_SIZE_BY_AREA[area]
+  const first = ctx.index.areaById.get(area)?.tutorialMonsterId
+  const joinsLater =
+    save.progress.companions.length === 0 && !save.tutorial.firstBattleDone && first !== undefined
+  const upto = chain.slice(0, chain.indexOf(area) + 1)
+  const zako = [
+    ...new Set(
+      upto.flatMap((id) => ctx.index.areaById.get(id)?.stages.flatMap((st) => st.monsterIds) ?? []),
+    ),
+  ]
+  const owned = save.progress.companions.map((c) => c.id)
+  const exp = Math.max(0, ...save.progress.companions.map((c) => c.exp))
+  const added: string[] = joinsLater ? [first] : []
+  for (const skill of ADDED_SKILL_ORDER) {
+    if (save.progress.party.length + added.length >= want) break
+    const id = zako.find(
+      (m) =>
+        !owned.includes(m) && !added.includes(m) && ctx.index.monsterById.get(m)?.skill === skill,
+    )
+    if (id !== undefined) added.push(id)
+  }
+  if (added.length === 0) return save
+  return {
+    ...save,
+    progress: {
+      ...save.progress,
+      companions: [...save.progress.companions, ...added.map((id) => ({ id, exp }))],
+      party: [...save.progress.party, ...added],
+    },
+  }
+}
+
+/** シナリオの難易度の新しいプレイヤー */
+const freshFor = (s: Scenario): Save =>
+  newSave({ id: 'sim', now: 0, name: 'sim', difficulty: s.difficulty, display: 'kanji' })
+
+/** first（実態の顔ぶれ）で、そのエリアに着いたときの仲間の経験値の平均（best の開始の経験値。D13） */
+function arrivalExp(
+  s: Scenario,
+  options: SimOptions,
+  ctx: GameContext,
+  chain: readonly SimAreaId[],
+): Map<SimAreaId, number> {
+  const policy = { ...s.policy, knowledge: knowledgeOf(s.player) }
+  const sums = new Map<SimAreaId, number[]>()
+  for (let i = 0; i < Math.min(options.runs, BEST_EXP_RUNS); i++) {
+    let save = freshFor(s)
+    for (const [k, areaId] of chain.entries()) {
+      const exp = Math.max(0, ...save.progress.companions.map((c) => c.exp))
+      sums.set(areaId, [...(sums.get(areaId) ?? []), exp])
+      const result = simulateArea({
+        ctx,
+        policy,
+        seed: (runSeed(options.seed, i) + k * AREA_SEED_STEP) >>> 0,
+        areaId,
+        maxQuestions: options.maxQuestions,
+        save: withAddedCompanions(save, ctx, chain, areaId),
+      })
+      if (!result.cleared) break
+      save = result.finalSave
+    }
+  }
+  return new Map([...sums.entries()].map(([a, v]) => [a, Math.floor(mean(v))]))
+}
+
+/** そのエリアで組めるなら、組の仲間の ID（スキルの型ごとに、そのエリアまでのザコ・前の ぬし から最初の子） */
+function groupMembers(
+  ctx: GameContext,
+  chain: readonly SimAreaId[],
+  area: SimAreaId,
+  slots: (typeof BEST_GROUPS)[number]['slots'],
+): string[] | null {
+  const upto = chain.slice(0, chain.indexOf(area) + 1)
+  const areas = upto.flatMap((id) => ctx.index.areaById.get(id) ?? [])
+  const zako = [...new Set(areas.flatMap((a) => a.stages.flatMap((st) => st.monsterIds)))]
+  const bosses = areas.slice(0, -1).map((a) => a.bossId)
+  const picked: string[] = []
+  for (const slot of slots) {
+    const pool = slot === 'boss' ? bosses : zako
+    const id = pool.find(
+      (m) =>
+        !picked.includes(m) && (slot === 'boss' || ctx.index.monsterById.get(m)?.skill === slot),
+    )
+    if (id === undefined) return null
+    picked.push(id)
+  }
+  return picked
+}
+
+/**
+ * best（参考）：エリアごとに開始の save を作り（前のエリアまでクリア・チュートリアル済み・候補の仲間は全員同じ経験値）、
+ * 組ごとに回して、ボス初挑戦の勝率がいちばん高い組を採る（M19 の D13。計画レビュー（EN）の必須4）
+ */
+function runBest(
+  s: Scenario,
+  options: SimOptions,
+  ctx: GameContext,
+): Map<SimAreaId, ScenarioStats> {
+  const wanted = options.areas ?? ['forest']
+  const last = Math.max(...wanted.map((a) => SIM_AREA_IDS.indexOf(a)))
+  const chain = SIM_AREA_IDS.slice(0, last + 1).filter((id) => ctx.index.areaById.has(id))
+  const exps = arrivalExp(s, options, ctx, chain)
+  const policy = { ...s.policy, knowledge: knowledgeOf(s.player) }
+  const out = new Map<SimAreaId, ScenarioStats>()
+  for (const area of wanted) {
+    if (!chain.includes(area)) continue
+    const exp = exps.get(area) ?? 0
+    let best: ScenarioStats | null = null
+    for (const group of BEST_GROUPS) {
+      const members = groupMembers(ctx, chain, area, group.slots)
+      if (members === null) continue
+      const base = freshFor(s)
+      const start: Save = {
+        ...base,
+        progress: {
+          ...base.progress,
+          companions: members.map((id) => ({ id, exp })),
+          party: members,
+          clearedAreaIds: chain.slice(0, chain.indexOf(area)),
+        },
+        tutorial: { ...base.tutorial, firstBattleDone: true },
+      }
+      const results = Array.from({ length: options.runs }, (_, i) =>
+        simulateArea({
+          ctx,
+          policy,
+          seed: (runSeed(options.seed, i) + chain.indexOf(area) * AREA_SEED_STEP) >>> 0,
+          areaId: area,
+          maxQuestions: options.maxQuestions,
+          save: start,
+        }),
+      )
+      const stats = { ...aggregate(results), partyLabel: group.label }
+      if (best === null || stats.bossFirstTryWin > best.bossFirstTryWin) best = stats
+    }
+    if (best !== null) out.set(area, best)
+  }
+  return out
+}
+
 const pct = (x: number) => `${(x * 100).toFixed(1)}%`
 const num = (x: number) => x.toFixed(1)
 
 export function scenarioLabel(s: Scenario): string {
-  const spells = { use: '呪文あり', healOnly: 'いやしだけ', none: '呪文なし' }[s.policy.spells]
-  return `${PLAYERS[s.player].label}・${DIFFICULTY_LABELS[s.difficulty]}・${spells}`
+  const spells = { use: 'スキルあり', healOnly: 'いやしだけ', none: 'スキルなし' }[s.policy.spells]
+  const party = s.party === 'best' ? '・3匹' : ''
+  return `${PLAYERS[s.player].label}・${DIFFICULTY_LABELS[s.difficulty]}・${spells}${party}`
 }
 
 function row(s: Scenario, st: ScenarioStats): string {
@@ -322,7 +481,7 @@ function row(s: Scenario, st: ScenarioStats): string {
     `${pct(st.tutorialWeaknessHit)}/${num(st.tutorialLossMean)}`.padStart(12),
     `${num(st.drawnStarsMean)}→${num(st.shownStarsMean)}(${pct(st.starMismatch)})`.padStart(16),
     pct(st.weaknessOffered).padStart(6),
-    `${num(st.specialMean)}/${num(st.spellsMean.hinotama)}/${pct(st.preparedLostRate)}`.padStart(
+    `${num(st.skillsMean)}/${pct(st.preparedLostRate)}${st.partyLabel === undefined ? '' : ` ${st.partyLabel}`}`.padStart(
       16,
     ),
     pct(st.star1Rate).padStart(6),
@@ -338,7 +497,7 @@ function row(s: Scenario, st: ScenarioStats): string {
 }
 
 const HEADER = [
-  '想定・難易度・呪文'.padEnd(16),
+  '想定・難易度・スキル'.padEnd(16),
   '初見ｸﾘｱ',
   'ﾎﾞｽ初勝',
   'S1初見',
@@ -354,7 +513,7 @@ const HEADER = [
   'ﾁｭｰﾄﾘｱﾙ 弱点/負',
   '★ 抽選→出題(ずれ)',
   '弱点候補',
-  'ひっさつ/ひのたま/外し',
+  '仲間ｽｷﾙ/外し(組)',
   '★1選択',
   'ﾎﾞｽ問題/2問内',
   'ｻﾞｺ1戦/1ｽﾃｰｼﾞ/最大',
@@ -415,7 +574,7 @@ export type Judgement = {
   readonly genreSet: GenreSet
   readonly value: number
   readonly pass: boolean
-  /** 同じ条件で、呪文をいやしだけにしたときの値（参考。判定には使わない） */
+  /** 同じ条件で、いそ の スキルを いやしだけにしたときの値（参考。判定には使わない） */
   readonly healOnlyValue: number | null
 }
 
@@ -434,6 +593,7 @@ export function judge(results: readonly Ran[]): Judgement[] {
             r.scenario.genreSet === genreSet &&
             r.scenario.player === target.player &&
             r.scenario.difficulty === target.difficulty &&
+            r.scenario.party !== 'best' &&
             r.scenario.policy.spells === spells,
         )
       const found = find('use')
@@ -454,55 +614,64 @@ function diffSe(p1: number, p2: number, n: number): number {
   return Math.sqrt((p1 * (1 - p1) + p2 * (1 - p2)) / Math.max(1, n))
 }
 
-/** 救済の許容（低学年・のんびりの「ボスに3回以上負ける割合」の悪化の上限。M7 の D11） */
+/** 救済の許容（「ボスに3回以上負ける割合」の悪化の上限。M7 の D11） */
 const RELIEF_MAX_WORSE = 0.02
-/** ★1 の悪用の許容（大人で、★最小＋ひのたま が 最善＋ひのたま より少なくてよい問題数。M7 の D10） */
-const ABUSE_MAX_FEWER = 0.5
+/** 3匹（best）・大人・ちょうせん の ボス初挑戦の勝率の目安（K8。N16 で参考にした。合否に使わない） */
+const BEST_RANGE = { min: 0.5, max: 0.75 } as const
 
 /**
- * ひっさつ・ひのたま の基準（〇×の行。森）。
- * - 救済：低学年・のんびりで、ひのたま あり（判定の行）が なし（参考の行）より悪くならない（＋2pt 以内）
- * - ★1 の悪用：大人の「★最小＋ひのたま」の問題数が「最善＋ひのたま」より 0.5問を超えて少なくならない
+ * 仲間の基準（M19 の D13・N16）。
+ * - 奥ほど辛く：実態の顔ぶれ（first）・中学年・のんびり の ボス初挑戦の勝率が、森 ≧ 洞窟 ≧ 遺跡（〇×）
+ * - 3匹（best）の勝率（参考。K8 の 50〜75%）と、選んだ組
+ * - 仲間の スキルの効き目：中学年・のんびり あり − なし（参考）
  */
-export function specialCriteria(all: readonly Ran[]): string[] {
-  const results = all.filter((r) => r.area === 'forest')
+export function partyCriteria(all: readonly Ran[]): string[] {
   const lines: string[] = []
-  const judged = results.find(
-    (r) =>
-      r.scenario.group === 'judge' &&
-      JUDGED_SETS.includes(r.scenario.genreSet) &&
-      r.scenario.player === 'low' &&
-      r.scenario.difficulty === 'relaxed' &&
-      r.scenario.policy.spells === 'use',
-  )
-  const ref = (note: string, player: Scenario['player'], difficulty: Scenario['difficulty']) =>
-    results.find(
+  const judged = (area: SimAreaId) =>
+    all.find(
       (r) =>
-        r.scenario.group === 'reference' &&
-        r.scenario.note === note &&
-        r.scenario.player === player &&
-        r.scenario.difficulty === difficulty,
+        r.area === area &&
+        r.scenario.group === 'judge' &&
+        JUDGED_SETS.includes(r.scenario.genreSet) &&
+        r.scenario.player === 'mid' &&
+        r.scenario.difficulty === 'relaxed' &&
+        r.scenario.policy.spells === 'use',
     )
-  const without = ref(REF.noHinotama, 'low', 'relaxed')
-  if (judged !== undefined && without !== undefined) {
-    const a = judged.stats.bossLoss3Plus
-    const b = without.stats.bossLoss3Plus
-    const se = diffSe(a, b, Math.min(judged.stats.runs, without.stats.runs))
-    const pass = a - b <= RELIEF_MAX_WORSE + 1e-9
+  const chain = SIM_AREA_IDS.map(judged)
+  if (chain.every((r) => r !== undefined)) {
+    const rates = chain.map((r) => r?.stats.bossFirstTryWin ?? 0)
+    const pass = rates.every((x, i) => i === 0 || x <= (rates[i - 1] ?? 0) + 1e-9)
     lines.push(
-      `${pass ? '〇' : '×'} 救済：低学年・のんびりの3回以上負ける割合 ひのたまあり ${pct(a)} − なし ${pct(b)} = ${((a - b) * 100).toFixed(1)}pt（標準誤差 ${(se * 100).toFixed(1)}pt。+2pt 以内）`,
+      `${pass ? '〇' : '×'} 奥ほど辛く（N16）：実態の顔ぶれ・中学年・のんびり の ボス初挑戦 ${rates.map((x, i) => `${SIM_AREA_LABELS[SIM_AREA_IDS[i] ?? 'forest']} ${pct(x)}`).join(' ≧ ')}`,
     )
   }
-  for (const difficulty of ['relaxed', 'challenge'] as const) {
-    const lowest = ref(REF.lowestHinotama, 'adult', difficulty)
-    const best = ref(REF.bestHinotama, 'adult', difficulty)
-    if (lowest === undefined || best === undefined) continue
-    const a = lowest.stats.questionsMean
-    const b = best.stats.questionsMean
-    const pass = a >= b - ABUSE_MAX_FEWER - 1e-9
-    lines.push(
-      `${pass ? '〇' : '×'} ★1 の悪用：大人・${DIFFICULTY_LABELS[difficulty]}の問題数 ★最小＋ひのたま ${num(a)} ／ 最善＋ひのたま ${num(b)}（差 ${num(a - b)}。−0.5 より少なくならない）`,
+  const ref = (area: SimAreaId, note: string, player: Scenario['player']) =>
+    all.find(
+      (r) =>
+        r.area === area &&
+        r.scenario.group === 'reference' &&
+        r.scenario.note === note &&
+        r.scenario.player === player,
     )
+  for (const area of SIM_AREA_IDS) {
+    for (const player of ['adult', 'mid'] as const) {
+      const best = ref(area, REF.best, player)
+      if (best === undefined) continue
+      const range =
+        player === 'adult'
+          ? `（K8 の目安 ${pct(BEST_RANGE.min)}〜${pct(BEST_RANGE.max)}。合否に使わない）`
+          : ''
+      lines.push(
+        `・ 3匹（${SIM_AREA_LABELS[area]}）：${PLAYERS[player].label}・${DIFFICULTY_LABELS[best.scenario.difficulty]} の ボス初挑戦 ${pct(best.stats.bossFirstTryWin)}、3回以上負ける ${pct(best.stats.bossLoss3Plus)}（組：${best.stats.partyLabel ?? '-'}）${range}`,
+      )
+    }
+    const a = judged(area)
+    const b = ref(area, REF.noSkills, 'mid')
+    if (a !== undefined && b !== undefined) {
+      lines.push(
+        `・ 仲間の スキルの効き目（${SIM_AREA_LABELS[area]}）：中学年・のんびり あり − なし　初挑戦で勝つ ${signed((a.stats.bossFirstTryWin - b.stats.bossFirstTryWin) * 100)}pt、問題数 ${signed(a.stats.questionsMean - b.stats.questionsMean)}`,
+      )
+    }
   }
   return lines
 }
@@ -581,10 +750,10 @@ export function missionLabel(m: Mission): string {
       return `${m.genre}に${m.count}問`
     case 'variety':
       return `${m.count}種類のジャンル`
-    case 'special':
-      return `ひっさつ${m.count}回`
+    case 'skill':
+      return `仲間のスキル${m.count}回`
     case 'keepHp':
-      return 'HP半分以上'
+      return '仲間のHP半分以上'
   }
 }
 
@@ -606,20 +775,17 @@ export function runSim(options: SimOptions): string {
   const lines: string[] = []
   lines.push(
     `pnpm sim（シード ${options.seed}、各シナリオ ${options.runs} 回、打ち切り ${options.maxQuestions} 問${only === undefined ? '' : `、絞り込み「${only}」`}、エリア ${areas.map((a) => SIM_AREA_LABELS[a]).join('・')}）`,
-    '方針（★の先出しオン）：子どもは★がいちばん低い候補・満タンですぐ ひっさつ・MP があれば ひのたま、',
-    '  大人は期待ダメージが最大の候補・★3 以上で ひっさつ。ボスに負けたら「もういちど」、難易度は変えない',
+    '方針（★の先出しオン）：子どもは★がいちばん低い候補、大人は期待ダメージが最大の候補。仲間の スキルは使えたら すぐ',
+    '  （低学年は顔が光ってから）。顔ぶれは森2匹・洞窟と遺跡3匹（エリアの頭で足す。N17）。ボスに負けたら「もういちど」、難易度は変えない',
     '',
-    '■ 合格の目安（design.md 7.3。呪文ありで判定し、いやしだけの値を参考に並べる）',
+    '■ 合格の目安（design.md 7.3。いそ の スキルありで判定し、いやしだけの値を参考に並べる）',
   )
   const judgements = judge(results)
-  const criteria = specialCriteria(results)
+  const criteria = partyCriteria(results)
   const spellCriteria = newSpellCriteria(results)
   if (criteria.length > 0) {
-    // 先に出す（合格の目安の見出しの下に、ひっさつ・ひのたま の基準を並べる）
-    lines.push(
-      '  [ひっさつ・ひのたま の基準（M7 の D10・D11）]',
-      ...criteria.map((c) => `    ${c}`),
-    )
+    // 先に出す（合格の目安の見出しの下に、仲間の基準を並べる）
+    lines.push('  [仲間の基準（M19 の D13・N16）]', ...criteria.map((c) => `    ${c}`))
   }
   if (spellCriteria.length > 0) {
     lines.push(
@@ -645,10 +811,7 @@ export function runSim(options: SimOptions): string {
       for (const r of judgeResults.filter((x) => x.scenario.genreSet === set)) {
         lines.push(`  ${row(r.scenario, r.stats)}`)
       }
-      lines.push(
-        '',
-        '  チュートリアルの重要度（呪文あり − 呪文なし）：初見クリア率 ／ 3回以上負ける割合',
-      )
+      lines.push('', '  いそ の スキルの重要度（あり − なし）：初見クリア率 ／ 3回以上負ける割合')
       for (const r of judgeResults.filter(
         (x) => x.scenario.genreSet === set && x.scenario.policy.spells === 'use',
       )) {
@@ -667,7 +830,7 @@ export function runSim(options: SimOptions): string {
           `    ${who.padEnd(10)} ${d1 >= 0 ? '+' : ''}${d1.toFixed(1)}pt ／ ${d2 >= 0 ? '+' : ''}${d2.toFixed(1)}pt`,
         )
       }
-      lines.push('', '  レベル別のボス戦の勝率（のんびり）')
+      lines.push('', '  キノコンの レベル別のボス戦の勝率（のんびり）')
       for (const r of judgeResults.filter(
         (x) =>
           x.scenario.genreSet === set &&
@@ -685,7 +848,7 @@ export function runSim(options: SimOptions): string {
         (x) => x.scenario.genreSet === set && x.scenario.policy.spells === 'use',
       )
       if (rareRows.some((x) => x.stats.rareMetRate > 0)) {
-        lines.push('', '  レアに出会った割合（呪文あり。初クリアまで）')
+        lines.push('', '  レアに出会った割合（スキルあり。初クリアまで）')
         lines.push(
           `    ${rareRows.map((x) => `${PLAYERS[x.scenario.player].label}・${DIFFICULTY_LABELS[x.scenario.difficulty]} ${pct(x.stats.rareMetRate)}`).join('  ')}`,
         )
@@ -698,7 +861,7 @@ export function runSim(options: SimOptions): string {
       if (areaDef !== undefined && missionRows.length > 0) {
         lines.push(
           '',
-          '  ミッションの達成率（呪文あり。初めてのクリアで王冠を取った割合。ボットはミッションをねらわない）',
+          '  ミッションの達成率（スキルあり。初めてのクリアで王冠を取った割合。ボットはミッションをねらわない）',
         )
         areaDef.stages.forEach((stage, i) => {
           const name = i === areaDef.stages.length - 1 ? 'ボスのステージ' : `ステージ${i + 1}`

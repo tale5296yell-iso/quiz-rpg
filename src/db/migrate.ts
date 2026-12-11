@@ -9,7 +9,9 @@
 // v7 に上げ、MIGRATIONS[6] とテストを足す。
 
 /** 今のアプリが書く保存データの版（saveSchema.ts の schemaVersion と同じ） */
-export const CURRENT_SCHEMA_VERSION = 6
+// v6 → v7（M19 の仲間が戦う形）は移行しない（M19 の N14、いその決定 2026-12-11。今は いそ のテストプレイだけ）。
+// v6 以前の保存は「読めない保存データ」になる（消さない）。家族の端末の v6 をどうするかは、公開の前に M20 で決め直す
+export const CURRENT_SCHEMA_VERSION = 7
 
 export type Migration = (raw: unknown) => unknown
 

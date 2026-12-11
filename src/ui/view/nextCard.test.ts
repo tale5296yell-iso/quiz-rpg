@@ -13,18 +13,19 @@ const base: NextCardInput = {
 }
 
 describe('nextCard（結果表示・決着の後の次の札）', () => {
-  it('とどめの一撃なら、金の札で「倒した！」と仲間の顔。攻撃の予告は出さない', () => {
+  it('とどめの一撃なら、金の札で「倒した！」、中央に「勝ち！」と仲間の顔。攻撃の予告は出さない', () => {
     const card = nextCard({ ...base, defeated: true, incoming: 'sweep' })
-    expect(card).toMatchObject({ tone: 'win', lead: 'enemy', row: { kind: 'party' } })
+    expect(card).toMatchObject({ tone: 'win', lead: 'enemy', row: { kind: 'win' } })
+    expect(card?.tag).toContain('{勝|か}ち')
     expect(card?.title).toContain('{倒|たお}した')
     expect(card?.title).not.toContain('{全体|ぜんたい}')
   })
 
-  it('ふつうの攻撃なら、だれか1匹を狙う', () => {
+  it('ふつうの攻撃なら、だれか1匹を狙う（矢印の札は「だれかに」）', () => {
     const card = nextCard(base)
     expect(card).toMatchObject({ tone: 'enemy', row: { kind: 'aim', aim: 'one', shield: false } })
     expect(card?.title).toContain('クマゴンの {攻撃|こうげき}')
-    expect(card?.sub).toContain('1{匹|ぴき}')
+    expect(card?.tag).toBe('だれかに')
   })
 
   it('全体攻撃・強い攻撃は見出しで分かる。全体攻撃は全員を狙う', () => {
@@ -37,16 +38,16 @@ describe('nextCard（結果表示・決着の後の次の札）', () => {
   it('かばう・まもりのたては、狙いの一言に出す', () => {
     const cover = nextCard({ ...base, incoming: 'sweep', coverBy: 'キノコン' })
     expect(cover?.row).toMatchObject({ kind: 'aim', aim: 'cover' })
-    expect(cover?.sub).toContain('キノコンが かばう')
+    expect(cover?.tag).toContain('キノコンが かばう')
     const shield = nextCard({ ...base, shield: true })
     expect(shield?.row).toMatchObject({ kind: 'aim', shield: true })
-    expect(shield?.sub).toContain('まもりのたて')
+    expect(shield?.tag).toContain('{防|ふせ}ぐ')
   })
 
   it('ためる番は攻撃しないので、狙いを出さない', () => {
     expect(nextCard({ ...base, incoming: 'charge' })).toMatchObject({
       tone: 'enemy',
-      sub: null,
+      tag: null,
       row: { kind: 'none' },
     })
   })
@@ -56,7 +57,7 @@ describe('nextCard（結果表示・決着の後の次の札）', () => {
       tone: 'go',
       lead: 'flag',
       title: base.prompt.label,
-      sub: base.prompt.info,
+      foot: base.prompt.info,
       row: { kind: 'progress' },
     })
     expect(nextCard({ ...base, phase: 'won', bossNext: true })?.lead).toBe('crown')

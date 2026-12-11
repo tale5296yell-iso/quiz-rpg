@@ -1,7 +1,8 @@
 // 結果表示・決着の後の「次の札」（M19、いその案 2026-12-11）。
 // メッセージの窓の高さは ほかの場面とそろえ、4択の段に1枚の大きな札を出して、押した後に起きることを先に見せる。
-// 見出しだけの札は質素だった（いその指摘）ので、左に大きな絵（敵の顔・旗・王冠）、右に見出しと、
-// 敵の番なら「狙われる仲間の顔」、とどめなら「仲間の顔」、次へ進むなら「進み具合の丸」を並べる。
+// 形は「対決の一列」（デザイナー役のA案。いその決定 2026-12-11）：
+//   上段＝見出し（中央）、中段＝左の大きな絵 → 中央の札（矢印・勝ち！）→ 右（狙われる仲間・仲間・進み具合）、
+//   下段＝左に一言（ボスまでの残り）、右に「次へ ▼」。
 // 札を押しても、窓を押しても次へ進む。ここは中身を決めるだけ（表示は screens/battle/NextCard.tsx）。
 
 import type { BattlePhase } from '../../game/types.ts'
@@ -11,29 +12,31 @@ import { say } from '../../text/entry.ts'
 /** 札の色：倒した＝金、敵の番＝赤、次へ進む＝青 */
 export type NextCardTone = 'win' | 'enemy' | 'go'
 
-/** 札の左の大きな絵 */
+/** 中段の左の大きな絵 */
 export type NextCardLead = 'enemy' | 'flag' | 'crown'
 
 /**
- * 札の下の段：
- * aim＝敵の番で狙われる仲間（one＝だれか1匹、all＝全員、cover＝かばう仲間だけ）、
- * party＝とどめの後の仲間の顔、progress＝進み具合の丸、none＝出さない
+ * 中段の中央と右：
+ * aim＝敵 → 仲間 の矢印（one＝だれか1匹で破線、all＝全員で実線、cover＝かばう仲間だけ）と狙われる仲間、
+ * win＝「勝ち！」の札と仲間の顔、progress＝進み具合の丸、none＝出さない
  */
 export type NextCardRow =
   | { readonly kind: 'aim'; readonly aim: 'one' | 'all' | 'cover'; readonly shield: boolean }
-  | { readonly kind: 'party' }
+  | { readonly kind: 'win' }
   | { readonly kind: 'progress' }
   | { readonly kind: 'none' }
 
 export type NextCardView = {
   readonly tone: NextCardTone
   readonly lead: NextCardLead
-  /** 押した後に起きること */
+  /** 上段の見出し：押した後に起きること */
   readonly title: string
-  /** 下の段に添える一言（狙い・まもりのたて・ボスまでの残り） */
-  readonly sub: string | null
   readonly row: NextCardRow
-  /** 右下の ▼ の横の文言 */
+  /** 中段の中央の札の文言（狙い・勝ち！） */
+  readonly tag: string | null
+  /** 下段の左の一言（ボスまでの残り） */
+  readonly foot: string | null
+  /** 下段の右の ▼ の横の文言 */
   readonly label: string
 }
 
@@ -63,8 +66,9 @@ export function nextCard(input: NextCardInput): NextCardView | null {
       tone: 'win',
       lead: 'enemy',
       title: say(BATTLE.defeated, { monster: input.monster }),
-      sub: say(BATTLE.winCheer),
-      row: { kind: 'party' },
+      row: { kind: 'win' },
+      tag: say(BATTLE.winTag),
+      foot: null,
       label,
     }
   }
@@ -74,13 +78,22 @@ export function nextCard(input: NextCardInput): NextCardView | null {
       tone: 'go',
       lead: input.bossNext ? 'crown' : 'flag',
       title: input.prompt.label,
-      sub: input.prompt.info,
       row: { kind: 'progress' },
+      tag: null,
+      foot: input.prompt.info,
       label,
     }
   }
   if (input.phase === 'lost') {
-    return { tone: 'enemy', lead: 'flag', title: label, sub: null, row: { kind: 'none' }, label }
+    return {
+      tone: 'enemy',
+      lead: 'flag',
+      title: label,
+      row: { kind: 'none' },
+      tag: null,
+      foot: null,
+      label,
+    }
   }
   return null
 }
@@ -93,8 +106,9 @@ function enemyCard(input: NextCardInput, label: string): NextCardView {
       tone: 'enemy',
       lead: 'enemy',
       title: say(BATTLE.enemyTurn, { monster }),
-      sub: null,
       row: { kind: 'none' },
+      tag: null,
+      foot: null,
       label,
     }
   }
@@ -105,7 +119,7 @@ function enemyCard(input: NextCardInput, label: string): NextCardView {
         ? say(BATTLE.enemyStrong, { monster })
         : say(BATTLE.enemyAttack, { monster })
   const aim = input.coverBy !== null ? 'cover' : input.incoming === 'sweep' ? 'all' : 'one'
-  const sub = input.shield
+  const tag = input.shield
     ? say(BATTLE.aimShield)
     : aim === 'cover'
       ? say(BATTLE.aimCover, { name: input.coverBy ?? '' })
@@ -116,8 +130,9 @@ function enemyCard(input: NextCardInput, label: string): NextCardView {
     tone: 'enemy',
     lead: 'enemy',
     title,
-    sub,
     row: { kind: 'aim', aim, shield: input.shield },
+    tag,
+    foot: null,
     label,
   }
 }

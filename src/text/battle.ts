@@ -37,13 +37,13 @@ export const BATTLE = {
   defeated: t('bubble', '<monster>を {倒|たお}した！'),
   /** 結果表示の次の札（不正解の後は敵の番。M19、いその案 2026-12-11） */
   enemyTurn: t('bubble', '<monster>の {番|ばん}'),
-  /** 次の札の敵の番（押した後の攻撃の予告と、狙われる仲間。M19、いその指摘 2026-12-11） */
-  aimOne: t('label', 'だれか 1{匹|ぴき}を ねらう'),
-  aimAll: t('label', '{全員|ぜんいん}を ねらう！'),
+  /** 次の札の敵の番：敵 → 仲間 の矢印の上の札（狙い。M19、いその指摘 2026-12-11） */
+  aimOne: t('label', 'だれかに'),
+  aimAll: t('label', 'みんなに'),
   aimCover: t('label', '<name>が かばう'),
-  aimShield: t('label', 'まもりのたてが {防|ふせ}ぐ'),
-  /** 次の札のとどめ（仲間の顔の横） */
-  winCheer: t('label', 'みんなの {勝|か}ち！'),
+  aimShield: t('label', 'たてで {防|ふせ}ぐ'),
+  /** 次の札のとどめ：敵と仲間の間の札 */
+  winTag: t('label', '{勝|か}ち！'),
   playerDefeated: t('bubble', 'みんな {気絶|きぜつ}した…'),
   /** ザコに勝った結果のまとめの、ボスまでの残り（M3 の D31・10.10） */
   bossAhead: t('bubble', 'あと <n>{匹|ひき}で ボス！'),

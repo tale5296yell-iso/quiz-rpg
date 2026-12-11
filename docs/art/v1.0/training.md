@@ -5,6 +5,39 @@
 - 青を使わないので、背景は青（#0050FF）。目を閉じた絵も一括で出る（2枚目を `-blink` で保存）
 - 大きさは段ごとに 55% → 70% → 85%（育ったのが見て分かるように）
 
+## 完成（2026-12-11）
+
+3段6枚がそろった。PC の `content/art/raw/` とプロジェクトファイル `art/raw/` に置いてある（**未コミット・manifest 未登録**）。どれも 2048×2048、青の背景、目を閉じた絵とのずれは目のまわりだけ。
+
+| 段 | 保存名 | メモ |
+|---|---|---|
+| 1 タマゴン | `training1.jpg`・`training1-blink.jpg` | 下の文のまま |
+| 2 ヒナゴン | `training2.jpg`・`training2-blink.jpg` | 下の文のまま |
+| 3 キンオウ | `training3.jpg`・`training3-blink.jpg` | 下の文で作った後、同じチャットで2回直した（下の「キンオウの直し」） |
+
+### M20 への引き継ぎ
+
+- 取り込みは M20（D7）で行う。manifest に3組（`training1`〜`3`、それぞれ `base` と `blink`）を足し、`pnpm art --check` → `pnpm art`。元の絵6枚をコミットする（いその許可を得てから）
+- 3段とも1体ずつの1:1の絵（`clipX` は要らない）。大きさは段ごとに 55%・70%・85% で描いてあるので、`maxSize` をそろえれば育った大きさの差がそのまま出る
+- `art.json` では、段ごとの絵を、どのエリアの `training<段>-<エリア>` からも同じ画像で指す（M20.md D7「絵は段ごとに1つ」）
+
+### キンオウの直し（実際に使った文）
+
+1回目の絵は形と顔がよかったが、最終進化として飾りが足りない（いそ）ので、同じチャットで次の文を出した。
+
+```
+Edit the attached image. Keep the same character, face, pose, size, position, wing shape, colors and the same flat blue background. This is the final evolution, so make it look more magnificent by adding a few golden ornaments only:
+- a small golden crown (a simple circlet with three short points and a small red gem) sitting on its head in front of the crest feathers;
+- the golden eggshell charm on its neck is now set in an ornate round golden medallion with a small red gem, and the cord is replaced by a fine golden chain (keep the eggshell shape visible in the center);
+- the tips of the big wing feathers have warm red-orange edges and a simple golden pattern;
+- two long, elegant ornamental tail plumes curving out from the tail, golden with warm red-orange tips, each with a small golden ring near the end;
+- a thin golden band on each leg, above the feet.
+Keep it friendly, cute and noble, never scary. Do not use any blue, cyan or purple colors on the monster. Do not move, redraw or add anything else.
+After you finish this image, also give me a second image: an edit of that exact same image where only the eyes are gently closed, like happy curved lines. Everything else in the second image (character, pose, size, position, colors, background) must stay exactly the same as the first.
+```
+
+その後、いそがカードで選び、**王冠を消して、とさかの先を赤オレンジにした版**を最終にした（2回目の編集。文の形は上と同じで「Remove only the crown, and give the tips of the crest feathers warm red-orange tips」の内容）。メダル・翼の先・飾り羽・足の金の輪は残した。
+
 ## 1段目：タマゴン（`training1`・`training1-blink`）
 
 **新しいチャット**で、見本に `content/art/raw/kinokon.jpg`（キノコン）を添付する。

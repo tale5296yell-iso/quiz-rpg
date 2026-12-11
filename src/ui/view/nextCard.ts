@@ -4,6 +4,8 @@
 //   上段＝見出し（中央）、中段＝左の大きな絵 → 中央の札（矢印・勝ち！）→ 右（狙われる仲間・仲間・進み具合）、
 //   下段＝左に一言（ボスまでの残り）、右に「次へ ▼」。
 // 札を押しても、窓を押しても次へ進む。ここは中身を決めるだけ（表示は screens/battle/NextCard.tsx）。
+// M20 の D17（いその決定 P5）：札を出すのは とどめ（ザコ・ボス・知恵比べの最後）だけ。敵の番・次へ進む・負けは
+// bare（札を出さず、4択の段は空けて、右下の「次へ ▼」だけ）。全体攻撃の予告は、ジャンルを選ぶときの窓と敵の番の後の一言で出ている。
 
 import type { VictoryGain } from '../../game/party.ts'
 import type { BattlePhase } from '../../game/types.ts'
@@ -41,6 +43,10 @@ export type NextCardView = {
   readonly foot: string | null
   /** 下段の右の ▼ の横の文言 */
   readonly label: string
+  /** 札を出さず「次へ ▼」だけ（D17） */
+  readonly bare: boolean
+  /** ザコへの とどめで、この戦闘で集めた ほしのかけら（D2。0 なら null） */
+  readonly shards: number | null
 }
 
 export type NextCardInput = {
@@ -68,14 +74,31 @@ export type NextCardInput = {
   /** 仲間が全員気絶した（次へで負けに進む。敵の番はない） */
   readonly partyDown: boolean
   /** ザコへの とどめ：つれている子ごとの見込みと、倒した後の残り（outcomeView の zakoWinPreview）。ほかは null */
-  readonly zakoWin: { readonly gains: readonly VictoryGain[]; readonly left: number } | null
+  readonly zakoWin: {
+    readonly gains: readonly VictoryGain[]
+    readonly left: number
+    /** この戦闘で集めた ほしのかけら（battle.shardsGained。D2） */
+    readonly shards: number
+  } | null
   /** 珍しいモンスター（見出しを変える） */
   readonly rare: boolean
 }
 
-/** 結果表示・決着の後でなければ null */
+/** 札を出す形の既定（bare でない・かけらなし） */
+const BASE = { bare: false, shards: null } as const
+
+/** 結果表示・決着の後でなければ null。とどめ以外は bare（D17） */
 export function nextCard(input: NextCardInput): NextCardView | null {
+  const card = fullCard(input)
+  if (card === null) return null
+  const keep =
+    input.phase === 'result' && input.defeated && (card.row.kind !== 'none' || card.tone === 'win')
+  return keep ? card : { ...card, bare: true, shards: null }
+}
+
+function fullCard(input: NextCardInput): NextCardView | null {
   const label = say(BATTLE.next)
+
   if (input.phase === 'result' && input.tutorialLeft !== null) return tutorialCard(input, label)
   // ザコへの とどめ（いその案 2026-12-11）：仲間の顔を真ん中に、顔の下に経験値と上がった Lv。
   // 倒した後のまとめは出さず、この札から次の場面へ進む。左下にステージの残り
@@ -90,6 +113,8 @@ export function nextCard(input: NextCardInput): NextCardView | null {
       tag: null,
       foot: roadTag({ ...input, bossNext: false, left: input.zakoWin.left }),
       label,
+      ...BASE,
+      shards: input.zakoWin.shards > 0 ? input.zakoWin.shards : null,
     }
   }
   if (input.phase === 'result' && input.defeated) {
@@ -101,6 +126,7 @@ export function nextCard(input: NextCardInput): NextCardView | null {
       tag: say(BATTLE.winTag),
       foot: null,
       label,
+      ...BASE,
     }
   }
   if (input.phase === 'result' && input.partyDown) {
@@ -112,6 +138,7 @@ export function nextCard(input: NextCardInput): NextCardView | null {
       tag: null,
       foot: null,
       label,
+      ...BASE,
     }
   }
   if (input.phase === 'result') return enemyCard(input, label)
@@ -125,6 +152,7 @@ export function nextCard(input: NextCardInput): NextCardView | null {
       tag: roadTag(input),
       foot: null,
       label,
+      ...BASE,
     }
   }
   if (input.phase === 'lost') {
@@ -136,6 +164,7 @@ export function nextCard(input: NextCardInput): NextCardView | null {
       tag: null,
       foot: null,
       label,
+      ...BASE,
     }
   }
   return null
@@ -152,6 +181,7 @@ function tutorialCard(input: NextCardInput, label: string): NextCardView {
       tag: null,
       foot: null,
       label,
+      ...BASE,
     }
   }
   return {
@@ -162,6 +192,7 @@ function tutorialCard(input: NextCardInput, label: string): NextCardView {
     tag: null,
     foot: say(BATTLE.tutorialLeft, { n: input.tutorialLeft ?? 0 }),
     label,
+    ...BASE,
   }
 }
 
@@ -177,6 +208,7 @@ function enemyCard(input: NextCardInput, label: string): NextCardView {
       tag: null,
       foot: null,
       label,
+      ...BASE,
     }
   }
   const title =
@@ -201,6 +233,7 @@ function enemyCard(input: NextCardInput, label: string): NextCardView {
     tag,
     foot: null,
     label,
+    ...BASE,
   }
 }
 

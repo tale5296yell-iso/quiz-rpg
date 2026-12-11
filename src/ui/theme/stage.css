@@ -841,3 +841,80 @@
     animation: none;
   }
 }
+
+/* 顔ぶれを選ぶ窓（M20 の D8）：札には3つの枠だけ。押すと窓が開く */
+.pp-slots {
+  display: grid;
+  grid-template-columns: repeat(3, 84px);
+  justify-content: center;
+  gap: 8px;
+  margin: 4px 0 8px;
+}
+.pp-slot-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 72px;
+  border-radius: 8px;
+  border: 2px dashed #8aa0a8;
+  background: rgb(6 16 21 / 0.35);
+  color: #d8e4e8;
+  font-size: 26px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pick-compact {
+  min-height: 72px;
+}
+.pp-modal {
+  z-index: 46;
+}
+.pp-win {
+  max-height: 92dvh;
+}
+.pp-order {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.pp-order-btn {
+  min-height: 44px;
+  border-radius: 10px;
+  border: 1.5px solid #5b6a70;
+  background: rgb(6 16 21 / 0.55);
+  color: var(--q-cream);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pp-order-on {
+  border-color: var(--q-gold);
+  background: linear-gradient(180deg, #3a5a3a, #10261a);
+}
+.pp-list {
+  max-height: 42dvh;
+  overflow-y: auto;
+  padding: 6px 2px;
+}
+.pick-bond {
+  color: #ffd45a;
+}
+.pick-gold {
+  box-shadow: 0 0 0 2px #e8b84a inset;
+}
+.pick-mark {
+  margin-top: 1px;
+  padding: 0 6px;
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.5;
+  background: #ffe27a;
+  color: #4a3000;
+  /* 明るい地の札：まわりの字の影を受け継ぐと二重に見える */
+  text-shadow: none;
+}
+.pick-mark-weak {
+  background: #d7dde0;
+  color: #34414a;
+}

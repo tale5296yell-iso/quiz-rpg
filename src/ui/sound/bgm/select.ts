@@ -38,6 +38,7 @@ export function bgmOf(
     case 'afterClear':
     case 'status':
     case 'zukan':
+    case 'companions':
       return play('map')
     // ステージ一覧は、そのエリアの曲（エリアに入った気分を出す。いその指摘 2026-12-11。M13 の D4 では地図の曲だった）。
     // ステージクリアは戦闘の曲のまま（M13 の D4。新しい曲は作らない）

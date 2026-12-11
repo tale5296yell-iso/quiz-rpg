@@ -1292,3 +1292,32 @@
   height: 12px;
   vertical-align: -1px;
 }
+
+/* 仲間の一覧（M20 の D8） */
+.cp-shards {
+  margin: 0 0 6px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffe27a;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.8);
+}
+.cp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  gap: 6px;
+}
+.cp-card {
+  width: auto;
+}
+.cp-lv {
+  margin-left: 6px;
+  font-size: 14px;
+}
+.cp-gold {
+  box-shadow: 0 0 0 3px #e8b84a;
+}
+.zk-mate-tag {
+  background: #3a7a4a;
+  color: #fff3c0;
+}

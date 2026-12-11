@@ -45,7 +45,7 @@ export function addCompanion(save: Save, candidates: readonly string[]): Save {
     ...save,
     progress: {
       ...save.progress,
-      companions: [...save.progress.companions, { id, exp: 0 }],
+      companions: [...save.progress.companions, { id, exp: 0, visits: 1 }],
       party,
     },
   }
@@ -145,5 +145,58 @@ export function clearNextArea(save: Save, areas: readonly Area[]): Save {
     progress: { ...save.progress, clearedAreaIds: [...save.progress.clearedAreaIds, next.id] },
     records: { ...save.records, [next.id]: { clears: 1, stages, boss: stage } },
     bestiary: { ...save.bestiary, ...met },
+  }
+}
+
+// ── 呼び笛（M20 の D13） ──
+
+/** ほしのかけらを足す */
+export function addShards(save: Save, amount: number): Save {
+  return { ...save, progress: { ...save.progress, shards: save.progress.shards + amount } }
+}
+
+/** 笛を もらった ことにする（母の窓を飛ばす） */
+export function giveWhistle(save: Save): Save {
+  if (save.progress.whistle.given) return save
+  return {
+    ...save,
+    progress: { ...save.progress, whistle: { ...save.progress.whistle, given: true } },
+  }
+}
+
+/** このエリアのザコ・レアを みな倒したことにする（笛の候補をそろえる） */
+export function defeatAreaMonsters(save: Save, area: Area): Save {
+  const ids = [...areaMonsterIds(area).filter((id) => id !== area.bossId)]
+  if (area.rareMonsterId !== undefined && !ids.includes(area.rareMonsterId))
+    ids.push(area.rareMonsterId)
+  const bestiary = { ...save.bestiary }
+  for (const id of ids) {
+    const entry = bestiary[id] ?? { status: 'met' as const, defeated: 0, favoriteKnown: false }
+    bestiary[id] = { ...entry, defeated: Math.max(1, entry.defeated) }
+  }
+  return { ...save, bestiary }
+}
+
+/** 次の笛で ぬしが来るように、天井を上限にする（ぬしに勝った後だけ効く） */
+export function pityToLimit(save: Save, areaId: string, limit: number): Save {
+  const { whistle } = save.progress
+  return {
+    ...save,
+    progress: {
+      ...save.progress,
+      whistle: { ...whistle, pity: { ...whistle.pity, [areaId]: limit } },
+    },
+  }
+}
+
+/** 仲間みんなの来た回数を ＋1（仲よし★を上げる） */
+export function addVisits(save: Save): Save {
+  if (save.progress.companions.length === 0) return save
+  return {
+    ...save,
+    progress: {
+      ...save.progress,
+      companions: save.progress.companions.map((c) => ({ ...c, visits: c.visits + 1 })),
+    },
   }
 }

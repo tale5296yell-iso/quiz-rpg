@@ -5,6 +5,7 @@
 import type { Save, StageRecord } from '../../data/saveSchema.ts'
 import type { Area, Mission, Monster } from '../../data/schema.ts'
 import type { GameContext } from '../../game/context.ts'
+import { defeatExp } from '../../game/growth.ts'
 import { countMet, type MissionProgress, missionProgress } from '../../game/missions.ts'
 import { companionInfo, partyHpTotals } from '../../game/party.ts'
 import { canExit, canStartWithoutParty } from '../../game/run.ts'
@@ -155,7 +156,10 @@ export function stageClearSummary(
   const area = run === null ? undefined : ctx.index.areaById.get(run.areaId)
   if (run === null || area === undefined || !isStageClearScene(save, area)) return null
   // ザコの経験値は倒せば必ず付くので、このステージのザコの経験値の和（M13 の D4）
-  const exp = run.zakoIds.reduce((sum, id) => sum + (ctx.index.monsterById.get(id)?.exp ?? 0), 0)
+  const exp = run.zakoIds.reduce((sum, id) => {
+    const m = ctx.index.monsterById.get(id)
+    return sum + (m === undefined ? 0 : defeatExp(m, area, ctx.balance))
+  }, 0)
   return { defeated: run.defeatedCount, exp }
 }
 
@@ -223,6 +227,26 @@ export type PartyPick = {
   readonly favorite: GenreId
   readonly skill: CompanionSkillId
   readonly picked: boolean
+  /** 仲よし★（M20 の D4） */
+  readonly bond: 1 | 2 | 3
+  /** おすすめ：エリアのテーマ（見出しの一言のジャンル）を得意にしている（M20 の D8） */
+  readonly recommended: boolean
+  /** まだ よわい：顔ぶれ（いなければ仲間）のいちばん高い Lv の半分より下（M20 の D8） */
+  readonly weak: boolean
+}
+
+/** 顔ぶれを選ぶ窓の並べ方（M20 の D8）：レベルの高い順・おすすめ（得意が合う子が先、その中は Lv の高い順） */
+export type PickOrder = 'level' | 'recommend'
+
+export function sortPicks(list: readonly PartyPick[], order: PickOrder): PartyPick[] {
+  const byLevel = (a: PartyPick, b: PartyPick) => b.level - a.level
+  return [...list].sort((a, b) =>
+    order === 'recommend' && a.recommended !== b.recommended
+      ? a.recommended
+        ? -1
+        : 1
+      : byLevel(a, b),
+  )
 }
 
 /**
@@ -245,21 +269,24 @@ export function partyPickView(
   const owned = save.progress.companions.map((c) => c.id)
   const base = (picked ?? save.progress.party).filter((id) => owned.includes(id))
   const party = base.length === 0 && owned.length === 1 ? owned.slice(0, 1) : base
-  const list = owned.flatMap((id) => {
+  const infos = owned.flatMap((id) => {
     const info = companionInfo(save, id, ctx)
-    if (info === null) return []
-    return [
-      {
-        id,
-        name: info.monster.name,
-        art: info.monster.art,
-        level: info.level,
-        favorite: info.monster.favorite,
-        skill: info.monster.skill,
-        picked: party.includes(id),
-      },
-    ]
+    return info === null ? [] : [info]
   })
+  const levels = infos.filter((i) => party.includes(i.id)).map((i) => i.level)
+  const top = Math.max(1, ...(levels.length > 0 ? levels : infos.map((i) => i.level)))
+  const list = infos.map((info) => ({
+    id: info.id,
+    name: info.monster.name,
+    art: info.monster.art,
+    level: info.level,
+    favorite: info.monster.favorite,
+    skill: info.monster.skill,
+    picked: party.includes(info.id),
+    bond: info.bond,
+    recommended: area.theme.includes(info.monster.favorite),
+    weak: info.level * 2 < top,
+  }))
   return {
     list,
     party,

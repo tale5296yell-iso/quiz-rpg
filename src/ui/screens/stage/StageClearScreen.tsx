@@ -2,9 +2,14 @@
 // ボスのいないステージの最後のザコに勝ったら、勝利のまとめの代わりにこの1枚を出す。
 // 見出し（ステージ N クリア！）と印 → 主役：倒した数のメダル → ごほうびの窓（経験値・レベル・覚えた呪文・次のレベルまで・
 // はじめての説明・ミッションの王冠3つ）→ ［次の ステージへ］（大きく）と［ステージ 一覧へ］。
+// M20 の D7：森のステージ1のクリアで、まだ笛をもらっていなければ、ボタンを押したときに先に母の窓 → 1回目の笛。
+// 笛の結果の窓を閉じたら、押したボタンの行き先へ進む（笛で events が置き換わり、まとめは出せなくなるため）。
+// D3：笛をもらっていて かけらが足りれば「笛が 吹けるよ（ステージ一覧で）」の一言。
 
+import { useEffect, useState } from 'react'
+import type { ActionBody } from '../../../game/run.ts'
 import { say } from '../../../text/entry.ts'
-import { STAGE } from '../../../text/screens.ts'
+import { STAGE, WHISTLE } from '../../../text/screens.ts'
 import { CmdButton } from '../../components/CmdButton.tsx'
 import {
   clearBadges,
@@ -14,22 +19,50 @@ import {
   rowDelay,
 } from '../../components/Reward.tsx'
 import { Ruby } from '../../components/Ruby.tsx'
+import { areaSeed } from '../../device/ids.ts'
+import { playKey } from '../../state/appState.ts'
 import { UI_TIP } from '../../view/battleView.ts'
 import { outcomeView, stageLevelUps } from '../../view/outcomeView.ts'
 import { missionsAfterClear, stageClearSummary } from '../../view/stageView.ts'
+import { firstWhistlePrompt, stageClearWhistleHint } from '../../view/whistleView.ts'
 import { OverScreen } from '../OverScreen.tsx'
 import { type PlayProps, sendGame } from '../shared.ts'
+import { WhistleGift } from '../whistle/WhistleGift.tsx'
 import { MissionList } from './Missions.tsx'
 
-export function StageClearScreen({ save, ctx, dispatch, guard }: PlayProps) {
+export function StageClearScreen({ state, save, ctx, dispatch, guard, fixedSeed }: PlayProps) {
   const mode = save.profile.display
+  // 母の窓の後に進む先（押したボタン）。笛の結果を見終えたら送る
+  const [pending, setPending] = useState<ActionBody | null>(null)
+  const giftOpen = pending !== null && firstWhistlePrompt(save, ctx)
+  const whistleDone = pending !== null && !giftOpen && state.whistleSeen === playKey(save)
+  useEffect(() => {
+    if (!whistleDone || pending === null) return
+    setPending(null)
+    sendGame(dispatch, save, [pending])
+  }, [whistleDone, pending, dispatch, save])
+  const press = (body: ActionBody) => {
+    if (firstWhistlePrompt(save, ctx)) setPending(body)
+    else sendGame(dispatch, save, [body])
+  }
+  const gift = giftOpen ? (
+    <WhistleGift
+      mode={mode}
+      onBlow={guard(() =>
+        sendGame(dispatch, save, [
+          { type: 'firstWhistle', seed: areaSeed(fixedSeed, save.eventSeq) },
+        ]),
+      )}
+    />
+  ) : null
   const base = outcomeView(save, ctx)
   // レベルアップは、このステージで上がった子ぜんぶ（最後の戦闘の分だけでなく。いその指摘）
   const view =
     base === null ? null : { ...base, levelUps: stageLevelUps(save, ctx) ?? base.levelUps }
   const summary = stageClearSummary(save, ctx)
   const missions = missionsAfterClear(save, ctx)
-  if (view === null || summary === null) return null
+  if (view === null || summary === null) return gift
+  const hint = stageClearWhistleHint(save, view.area, ctx)
   // はじめてのステージクリアで1回だけ「HP と MP が元に戻る」（見たことは reducer が次の行動で記録する）
   const showTip = !save.tutorial.seenTips.includes(UI_TIP.stageClear)
   const growth = growthRows(view, mode, {
@@ -66,18 +99,19 @@ export function StageClearScreen({ save, ctx, dispatch, guard }: PlayProps) {
           ) : null}
         </RewardCard>
         <div className="stc-btns">
-          <CmdButton
-            variant="primary"
-            wide
-            go
-            onClick={guard(() => sendGame(dispatch, save, [{ type: 'nextStage' }]))}
-          >
+          <CmdButton variant="primary" wide go onClick={guard(() => press({ type: 'nextStage' }))}>
             <Ruby text={say(STAGE.nextStage)} mode={mode} />
           </CmdButton>
-          <CmdButton wide onClick={guard(() => sendGame(dispatch, save, [{ type: 'exit' }]))}>
+          <CmdButton wide onClick={guard(() => press({ type: 'exit' }))}>
             <Ruby text={say(STAGE.toList)} mode={mode} />
           </CmdButton>
+          {hint ? (
+            <p className="stage-clear-whistle ruby-lines">
+              <Ruby text={say(WHISTLE.clearHint)} mode={mode} />
+            </p>
+          ) : null}
         </div>
+        {gift}
       </div>
     </OverScreen>
   )

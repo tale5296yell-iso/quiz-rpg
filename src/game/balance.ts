@@ -4,7 +4,15 @@
 // docs/PROGRESS.md も同じ作業の中で直す。
 // ロジックはこの BALANCE を直接 import せず、Balance 型の値を ctx などで受け取る（tests/architecture.test.ts が検査する）。
 
-import type { Difficulty, HpType, SpellId, StarCounts, Stars } from './types.ts'
+import type {
+  BondStar2Kind,
+  CompanionSkillId,
+  Difficulty,
+  HpType,
+  SpellId,
+  StarCounts,
+  Stars,
+} from './types.ts'
 
 /** ★1〜★5 の出現の重み（合計100） */
 export type StarWeights = readonly [number, number, number, number, number]
@@ -79,8 +87,62 @@ export type Balance = {
     readonly idleGlowTurns: number
     readonly skills: CompanionSkillsBalance
   }
-  /** 累計の必要経験値（仲間ごと）。index = レベル - 1。レベルの上限は、この配列の長さ */
+  /**
+   * 累計の必要経験値（仲間ごと）。index = レベル - 1。レベルの上限は、この配列の長さ（M20 の P4 で Lv60）。
+   * Lv15 までは M19 の値。Lv16 から先は scripts/lib/exp-table.ts の計算で作った（M20 の D6）
+   */
   readonly expTable: readonly number[]
+  /** 呼び笛と ほしのかけら（M20 の D2・D3） */
+  readonly whistle: {
+    /** 笛1回に使う かけら */
+    readonly cost: number
+    /** 正解1つの かけら（★によらない） */
+    readonly shardsPerCorrect: number
+    /** ミッションの王冠を はじめて取ったときの かけら（1つにつき） */
+    readonly shardsFirstMission: number
+    /** レアに勝ったときの かけら */
+    readonly shardsRareWin: number
+    /** ぬしに勝った後、笛で ぬしが来る確率 */
+    readonly bossChance: number
+    /** ぬしが来ないまま この回数 吹いたら、次は必ず ぬし（来ないまま10回 → 11回目） */
+    readonly pityLimit: number
+    /** 来る子の重み（ザコ1匹あたり・レア1匹あたり） */
+    readonly zakoWeight: number
+    readonly rareWeight: number
+    /**
+     * 新しく来た子の Lv（エリアの並びの順。そのエリアの入口の Lv。いその決定 2026-12-11）。
+     * scripts/lib/exp-table.ts の joinLevels で計算する（テストが一致を確かめる）。並びより先のエリアは最後の値
+     */
+    readonly joinLevels: readonly number[]
+  }
+  /** 仲間の育ち（M20 の D4・D5） */
+  readonly growth: {
+    /** レアに勝ったときの経験値に掛ける倍率（コンテンツの exp はザコの約3倍。掛けて約5倍。P7） */
+    readonly rareExpMultiplier: number
+    /** ダブりの経験値 ＝ 笛を吹いたエリアのザコの経験値の平均 × この数（切り捨て。K3） */
+    readonly duplicateBattles: number
+    /** レベルの上限の子にダブりが来たときの かけら */
+    readonly maxLevelDuplicateShards: number
+  }
+  /** 仲よし★（来た回数。M20 の D4） */
+  readonly bond: {
+    /** ★2・★3 になる来た回数 */
+    readonly star2Visits: number
+    readonly star3Visits: number
+    /** ★3 の子が また来たときの かけら */
+    readonly star3DuplicateShards: number
+    /** ★2 の cooldown：クールタイムを この数 短くし、この下限より短くしない */
+    readonly cooldownCut: number
+    readonly cooldownMin: number
+    /** ★3 の最大HP の上乗せの割合（★2 が maxHp の型は ★2 でも。切り上げ） */
+    readonly maxHpRate: number
+    /** ★2 の shards：かけらあつめ の量に足す数 */
+    readonly shardsBonus: number
+    /** ★2 の expRate：けいけんアップ の倍率に足す数 */
+    readonly expRateBonus: number
+    /** ★2 の効き目（型で決める。K1） */
+    readonly star2: Readonly<Record<CompanionSkillId, BondStar2Kind>>
+  }
   /**
    * ボスの ためる攻撃（monsters.json の charge が true のボスだけ。M15 の D2）。
    * 敵の番を数え、every 回ごとに1回 ためて（その番は攻撃しない）、次の番に 攻撃力 × multiplier
@@ -205,7 +267,55 @@ export const BALANCE = {
       expUp: { rate: 1.2, evolvedRate: 1.5 },
     },
   },
-  expTable: [0, 8, 24, 45, 70, 98, 135, 180, 235, 300, 380, 470, 570, 680, 800],
+  // Lv15 までは M19。Lv16〜60 は scripts/lib/exp-table.ts（EXP_TABLE_PLAN。エリア16 のぬしに1周ずつで Lv37、6周で Lv47。仮。K15）
+  expTable: [
+    0, 8, 24, 45, 70, 98, 135, 180, 235, 300, 380, 470, 570, 680, 800, 970, 1170, 1390, 1630, 1890,
+    2180, 2500, 2850, 3250, 3670, 4150, 4670, 5260, 5890, 6600, 7380, 8240, 9190, 10240, 11400,
+    12670, 14080, 15520, 16990, 18490, 20020, 21580, 23170, 24790, 26440, 28120, 29840, 31590,
+    33370, 35190, 37050, 38940, 40870, 42840, 44850, 46900, 48990, 51120, 53290, 55510,
+  ],
+  whistle: {
+    // 森の初クリアで約3回（M20 の sim：30 だと約4回。いその決定 2026-12-11）
+    cost: 40,
+    shardsPerCorrect: 1,
+    shardsFirstMission: 5,
+    shardsRareWin: 10,
+    bossChance: 0.03,
+    pityLimit: 10,
+    zakoWeight: 2,
+    rareWeight: 1,
+    joinLevels: [1, 6, 10, 12, 15, 17, 19, 20, 22, 24, 26, 28, 30, 31, 33, 35],
+  },
+  growth: {
+    // レアの exp（ザコの平均の約2.7〜2.9倍）× 1.75 ≒ ザコの約5倍（P7）
+    rareExpMultiplier: 1.75,
+    // ザコ5戦分（いその決定 2026-12-11）
+    duplicateBattles: 5,
+    maxLevelDuplicateShards: 10,
+  },
+  bond: {
+    star2Visits: 2,
+    star3Visits: 4,
+    star3DuplicateShards: 10,
+    cooldownCut: 1,
+    cooldownMin: 2,
+    maxHpRate: 0.1,
+    shardsBonus: 1,
+    expRateBonus: 0.1,
+    // とくいよび は進化で 2 になり、★2 の −1 で下限を割るので、初めから最大HP（K1 の たたき台）
+    star2: {
+      double: 'cooldown',
+      starUp: 'cooldown',
+      favoriteCall: 'maxHp',
+      quickRead: 'cooldown',
+      cover: 'cooldown',
+      persistDouble: 'cooldown',
+      favoriteStar: 'cooldown',
+      resetAllies: 'cooldown',
+      shards: 'shards',
+      expUp: 'expRate',
+    },
+  },
   bossCharge: { every: 4, multiplier: 3 },
   bossSweep: { every: 3, multiplier: 1.5 },
   enemyDamageSpread: 0.2,

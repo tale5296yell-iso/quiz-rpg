@@ -7,6 +7,7 @@ import { FIELD, FIELD_AREA } from './field.ts'
 import { DIFFICULTY_TEXT, DISPLAY_TEXT, GENRE_TEXT, SPELL_TEXT } from './names.ts'
 import {
   COMMON,
+  COMPANIONS,
   CREATE,
   DEFEAT,
   IMPORT,
@@ -20,6 +21,7 @@ import {
   STATUS,
   STORAGE,
   TITLE,
+  WHISTLE,
   ZUKAN,
 } from './screens.ts'
 import { SPELL_HINT, TIPS, TUTORIAL } from './tips.ts'
@@ -99,6 +101,8 @@ export const TEXT_CATALOG: readonly CatalogItem[] = [
   ...group('mapUpcoming', MAP_UPCOMING),
   ...group('status', STATUS),
   ...group('zukan', ZUKAN),
+  ...group('whistle', WHISTLE),
+  ...group('companions', COMPANIONS),
   ...group('field', FIELD),
   ...nested('fieldArea', FIELD_AREA),
   ...group('settings', SETTINGS),

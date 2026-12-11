@@ -137,6 +137,14 @@ export const STAGE = {
   partyEmpty: t('label', '{仲間|なかま}を {選|えら}んでね'),
   /** 満員で別の子を押したとき（選んでいる子が光る） */
   partyFull: t('bubble', '<max>{匹|ひき}まで！ {誰|だれ}かを {外|はず}してから {選|えら}んでね'),
+  /** 顔ぶれを選ぶ窓（M20 の D8）。札には選んだ3匹の枠だけ。枠を押すと開く */
+  pickTitle: t('label', '{連|つ}れていく {仲間|なかま}を {選|えら}ぶ'),
+  pickSlot: t('label', '{仲間|なかま}を {選|えら}ぶ'),
+  orderLevel: t('half', 'レベル{順|じゅん}'),
+  orderRecommend: t('half', 'おすすめ'),
+  recommendMark: t('label', 'おすすめ'),
+  weakMark: t('label', 'まだ {弱|よわ}い'),
+  pickDone: t('wide', 'これで {決|き}める'),
   /** ミッションの札を開くボタンの読み上げ（戦闘・フィールドの王冠の札） */
   missionsOpen: t('label', 'ミッションを {見|み}る'),
   /** 道中の進み具合（王冠はクリアしたときに決まる） */
@@ -384,4 +392,53 @@ export const IMPORT = {
   cancel: t('wide', 'やめる'),
   overwrite: t('half', '{上書|うわが}き する'),
   done: t('bubble', '<name>の データを {読|よ}み{込|こ}んだよ'),
+} as const
+
+/** 呼び笛（M20 の D3・D7・D9）。案内の文は K8 で いそに見せる */
+export const WHISTLE = {
+  /** ステージ一覧の笛のボタン */
+  button: t('half', '{呼|よ}び{笛|ぶえ}'),
+  shards: t('label', 'ほしのかけら <n>'),
+  /** 笛のボタンの下：かけらが足りない・ほかのエリアの続きがある */
+  need: t('label', 'あと <n>こ'),
+  runBlocked: t('label', '{続|つづ}きを {終|お}えてからね'),
+  /** ステージクリアの画面の一言 */
+  clearHint: t('label', '{笛|ふえ}が {吹|ふ}けるよ（ステージ{一覧|いちらん}で）'),
+  /** 母の窓（1回目の笛。story.md 5章。M22 のプロローグで置き換える） */
+  giftTitle: t('bubble', 'お{母|かあ}さんから {呼|よ}び{笛|ぶえ}を もらった！'),
+  giftLine: t(
+    'note',
+    '「お{父|とう}さんも この {笛|ふえ}で {仲間|なかま}を {呼|よ}んで いたのよ」',
+  ),
+  giftBlow: t('half', '{吹|ふ}いて みる'),
+  /** 演出の一言 */
+  calling: t('bubble', '{誰|だれ}か {来|く}るよ…！'),
+  /** 結果の窓 */
+  joined: t('bubble', '<monster>が {仲間|なかま}に なった！'),
+  bossJoined: t('bubble', 'ぬしの <monster>が {来|き}て くれた！'),
+  again: t('bubble', '<monster>が また {遊|あそ}びに {来|き}た！'),
+  level: t('label', 'Lv<n>で {来|き}たよ'),
+  exp: t('label', '{経験値|けいけんち} ＋<n>'),
+  levelUp: t('label', 'レベルが {上|あ}がった！ Lv<n>'),
+  bondUp: t('label', '{仲|なか}よし ★<n>に なった！'),
+  bondNext: t('label', 'あと <n>{回|かい} {来|く}ると ★<s>'),
+  shardsGained: t('label', 'ほしのかけら ＋<n>'),
+  partyIn: t('label', '{連|つ}れていく {仲間|なかま}に {入|はい}ったよ'),
+  /** 1回目の笛の後の案内（1回） */
+  guide: t('note', 'ほしのかけらが <n>こ たまったら、ステージ{一覧|いちらん}で また {吹|ふ}けるよ'),
+  ok: t('wide', 'やったね！'),
+} as const
+
+/** 仲間の一覧（M20 の D8）。地図の上の帯から開く */
+export const COMPANIONS = {
+  heading: t('label', '{仲間|なかま}'),
+  mapButton: t('label', '{仲間|なかま}'),
+  empty: t('bubble', '{仲間|なかま}は まだ いないよ'),
+  count: t('label', '<n>{匹|ひき}'),
+  maxHp: t('label', '{最大|さいだい}HP <n>'),
+  bondHead: t('label', '{仲|なか}よし'),
+  bondMax: t('label', '{仲|なか}よし ★3！'),
+  inParty: t('label', '{連|つ}れている'),
+  /** 図鑑の詳しい窓の札（仲間になっている子） */
+  zukanTag: t('label', '{仲間|なかま}'),
 } as const

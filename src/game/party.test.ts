@@ -73,7 +73,11 @@ function withCompanions(
   return {
     ...save,
     profile: { ...save.profile, difficulty },
-    progress: { ...save.progress, companions: [...companions], party: [...partyIds] },
+    progress: {
+      ...save.progress,
+      companions: companions.map((c) => ({ ...c, visits: 1 })),
+      party: [...partyIds],
+    },
   }
 }
 
@@ -138,6 +142,10 @@ describe('最大HP・進化・クールタイム（純粋関数）', () => {
       maxHp: companionMaxHp(monster, evolveLevel, BALANCE),
       cooldown: double.evolvedCooldown,
       evolved: true,
+      visits: 1,
+      bond: 1,
+      shardsAmount: 0,
+      expRate: 1,
     })
     expect(companionInfo(save, 'nobody', ctx)).toBeNull()
   })

@@ -8,23 +8,22 @@
 //   ［✕］か札の外を押すと閉じる（ユーザーの指摘：カードの下に開く板は大きすぎた。2回目に押すのは大きなボタン）。
 //   まだの所も札は開いてミッションは見えるが、ボタンの代わりに一言。光っているカードは、最後に押したカード
 //   （最初は一番奥。このエリアに run があれば、そのステージ）。
-// 下：［地図へ］。判断は stageView（純粋関数）。
+// 下：［地図へ］と［呼び笛］（M20 の D3。笛をもらっていて、このエリアで倒した子がいるとき。かけらの数と、吹けない理由）。
+// 判断は stageView・whistleView（純粋関数）。
 // 背景はエリアの戦闘の背景（カードが読めるよう暗くする）。375×550 でスクロールしない。
 
 import { type CSSProperties, useState } from 'react'
 import { toPlainText } from '../../../data/furigana.ts'
 import { ART_URLS } from '../../../data/load.ts'
 import { say } from '../../../text/entry.ts'
-import { COMPANION_SKILL_TEXT } from '../../../text/names.ts'
-import { MAP, OUTCOME, STAGE } from '../../../text/screens.ts'
+import { MAP, OUTCOME, STAGE, WHISTLE } from '../../../text/screens.ts'
 import { CmdButton } from '../../components/CmdButton.tsx'
-import { GenreIcon, Icon } from '../../components/Icon.tsx'
-import { MonsterFace } from '../../components/MonsterFace.tsx'
+import { Icon } from '../../components/Icon.tsx'
 import { Ruby } from '../../components/Ruby.tsx'
 import { Window } from '../../components/Window.tsx'
+import { areaSeed } from '../../device/ids.ts'
 import { areaSheetArt, backdropUrl, battleBackdrop, monsterArtView } from '../../view/artView.ts'
 import {
-  type PartyPick,
   partyPickView,
   pickRefused,
   type StageChip,
@@ -32,9 +31,12 @@ import {
   stageSelectView,
   togglePick,
 } from '../../view/stageView.ts'
+import { whistleButtonView } from '../../view/whistleView.ts'
 import { ForestSprig, Motif, themeOf } from '../map/AreaSheet.tsx'
-import { enterStage, type PlayProps } from '../shared.ts'
+import { enterStage, type PlayProps, sendGame } from '../shared.ts'
+import { WhistleIcon } from '../whistle/WhistleIcon.tsx'
 import { CrownRow, crownsLabel, MissionList, MissionSheet, SheetDivider } from './Missions.tsx'
+import { PartyPicker, PickFace } from './PartyPicker.tsx'
 
 export function StageSelectScreen(props: PlayProps) {
   const { state, save, ctx, dispatch, guard, fixedSeed } = props
@@ -50,6 +52,8 @@ export function StageSelectScreen(props: PlayProps) {
   const [refused, setRefused] = useState<{ readonly stage: number; readonly id: string } | null>(
     null,
   )
+  // 顔ぶれを選ぶ窓（M20 の D8）
+  const [pickerOpen, setPickerOpen] = useState(false)
   const refusedId = refused !== null && refused.stage === (open ?? -1) ? refused.id : null
   if (area === undefined || view === null) return null
   const index = open ?? selected ?? view.defaultIndex
@@ -72,6 +76,11 @@ export function StageSelectScreen(props: PlayProps) {
   const bossUrlOf = (chip: StageChip) =>
     chip.boss && bossArt?.kind === 'image' ? bossArt.still : null
   const toMap = () => dispatch({ type: 'navigate', route: 'map', now: Date.now() })
+  const whistle = whistleButtonView(save, area, ctx)
+  const blow = () =>
+    sendGame(dispatch, save, [
+      { type: 'blowWhistle', areaId: area.id, seed: areaSeed(fixedSeed, save.eventSeq) },
+    ])
   const go = () => {
     if (action === 'continue') dispatch({ type: 'navigate', route: 'play', now: Date.now() })
     else if (action === 'enter' || action === 'switch')
@@ -151,6 +160,32 @@ export function StageSelectScreen(props: PlayProps) {
             <Icon name="home" />
             <Ruby text={say(STAGE.back)} mode={mode} />
           </CmdButton>
+          {whistle !== null ? (
+            <CmdButton
+              variant={whistle.block === null ? 'primary' : undefined}
+              disabled={whistle.block !== null}
+              glow={whistle.block === null}
+              className="stage-whistle"
+              onClick={guard(blow)}
+            >
+              <span className="stage-whistle-main">
+                <WhistleIcon />
+                <Ruby text={say(WHISTLE.button)} mode={mode} />
+              </span>
+              <span className="stage-whistle-note ruby-lines">
+                <Ruby
+                  text={
+                    whistle.block === 'run'
+                      ? say(WHISTLE.runBlocked)
+                      : whistle.block === 'shards'
+                        ? say(WHISTLE.need, { n: whistle.need })
+                        : say(WHISTLE.shards, { n: whistle.shards })
+                  }
+                  mode={mode}
+                />
+              </span>
+            </CmdButton>
+          ) : null}
         </div>
       </div>
 
@@ -214,29 +249,33 @@ export function StageSelectScreen(props: PlayProps) {
                 label={`${say(STAGE.partyHead)} ${say(STAGE.partyCount, { n: pick.party.length, max: pick.max })}`}
                 mode={mode}
               />
-              {refusedId !== null ? (
-                <p className="pick-full ruby-lines" role="status">
-                  <Ruby text={say(STAGE.partyFull, { max: pick.max })} mode={mode} />
-                </p>
-              ) : null}
-              <div className={`pick-list ${refusedId !== null ? 'pick-list-full' : ''}`}>
-                {pick.list.map((m) => (
-                  <PickFace
-                    key={m.id}
-                    member={m}
-                    catalog={ctx.content.art}
-                    mode={mode}
-                    refused={refusedId === m.id}
-                    onToggle={guard(() => {
-                      if (pickRefused(pick.party, m.id)) {
-                        setRefused({ stage: open ?? -1, id: m.id })
-                        return
-                      }
-                      setRefused(null)
-                      setPicked(togglePick(pick.party, m.id))
-                    })}
-                  />
-                ))}
+              {/* 選んだ3匹の枠だけ（M20 の D8）。どれを押しても、選ぶ窓が開く */}
+              <div className="pp-slots pp-slots-sheet">
+                {Array.from({ length: pick.max }, (_, i) => {
+                  const m = pick.list.find((x) => x.id === pick.party[i])
+                  return m === undefined ? (
+                    <button
+                      // biome-ignore lint/suspicious/noArrayIndexKey: 空いた枠は位置で区別する
+                      key={`empty-${i}`}
+                      type="button"
+                      className="pp-slot pp-slot-empty"
+                      aria-label={toPlainText(say(STAGE.pickSlot))}
+                      onClick={guard(() => setPickerOpen(true))}
+                    >
+                      ＋
+                    </button>
+                  ) : (
+                    <PickFace
+                      key={m.id}
+                      member={m}
+                      catalog={ctx.content.art}
+                      mode={mode}
+                      refused={false}
+                      compact
+                      onToggle={guard(() => setPickerOpen(true))}
+                    />
+                  )
+                })}
               </div>
             </>
           ) : null}
@@ -256,6 +295,28 @@ export function StageSelectScreen(props: PlayProps) {
             </CmdButton>
           )}
         </MissionSheet>
+      ) : null}
+      {pickerOpen && sheetChip !== undefined ? (
+        <PartyPicker
+          list={pick.list}
+          party={pick.party}
+          max={pick.max}
+          refusedId={refusedId}
+          catalog={ctx.content.art}
+          mode={mode}
+          onToggle={(id) => {
+            if (pickRefused(pick.party, id)) {
+              setRefused({ stage: open ?? -1, id })
+              return
+            }
+            setRefused(null)
+            setPicked(togglePick(pick.party, id))
+          }}
+          onClose={() => {
+            setRefused(null)
+            setPickerOpen(false)
+          }}
+        />
       ) : null}
     </main>
   )
@@ -437,50 +498,6 @@ function StageCard({
         </span>
       </span>
       <CrownRow missions={chip.missions} />
-    </button>
-  )
-}
-
-/** 顔ぶれの1匹：顔・Lv・得意のアイコン・スキルの名前。押すと入れる・外す（選んだ子は〇の印。色だけにしない） */
-function PickFace({
-  member,
-  catalog,
-  mode,
-  refused,
-  onToggle,
-}: {
-  readonly member: PartyPick
-  /** 満員で入れられなかった子（橙の枠で揺れる） */
-  readonly refused: boolean
-  readonly catalog: PlayProps['ctx']['content']['art']
-  readonly mode: PlayProps['mode']
-  readonly onToggle: () => void
-}) {
-  return (
-    <button
-      type="button"
-      className={`pick ${member.picked ? 'pick-on' : ''} ${refused ? 'pick-refused' : ''}`}
-      aria-pressed={member.picked}
-      onClick={onToggle}
-    >
-      <span className="pick-pic">
-        <MonsterFace
-          art={member.art}
-          catalog={catalog}
-          label={toPlainText(member.name)}
-          className="face-art face-emoji"
-        />
-        <span className="face-fav">
-          <GenreIcon genre={member.favorite} />
-        </span>
-        {member.picked ? <span className="pick-check" aria-hidden="true" /> : null}
-      </span>
-      <span className="pick-name ruby-lines">
-        <Ruby text={member.name} mode={mode} />
-      </span>
-      <small className="pick-sub ruby-lines">
-        Lv{member.level} <Ruby text={say(COMPANION_SKILL_TEXT[member.skill].name)} mode={mode} />
-      </small>
     </button>
   )
 }

@@ -16,6 +16,7 @@ export type Screen =
   | 'afterClear'
   | 'status'
   | 'zukan'
+  | 'companions'
   | 'interlude'
   | 'stageClear'
   | 'battle'
@@ -35,6 +36,7 @@ export function screenOf(state: AppState, playing: boolean): Screen {
     case 'afterClear':
     case 'status':
     case 'zukan':
+    case 'companions':
       return state.route
     case 'stages':
       return state.stageAreaId === null ? 'map' : 'stages'

@@ -6,6 +6,7 @@ import type { GameEvent, RecordField, Save } from '../../data/saveSchema.ts'
 import type { Area, Monster } from '../../data/schema.ts'
 import type { GameContext } from '../../game/context.ts'
 import { enemyStats } from '../../game/enemy.ts'
+import { defeatExp } from '../../game/growth.ts'
 import { companionExp, companionInfo, type VictoryGain, victoryGains } from '../../game/party.ts'
 import { levelProgress, nextLevelExp } from '../../game/progression.ts'
 import {
@@ -275,7 +276,7 @@ export function zakoWinPreview(
   const left = zakoLeftInStage(area, run.stageIndex, run.defeatedCount + 1)
   const lastStage = isLastStage(area, run.stageIndex)
   return {
-    gains: victoryGains(save, run.members, monster.exp, ctx),
+    gains: victoryGains(save, run.members, defeatExp(monster, area, ctx.balance), ctx),
     left,
     lastStage,
     skipSummary: lastStage || left > 0,

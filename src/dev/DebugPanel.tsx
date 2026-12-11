@@ -11,8 +11,13 @@ import { currentSave, readyCtx } from '../ui/state/appState.ts'
 import {
   addCompanion,
   addExp,
+  addShards,
+  addVisits,
   clearNextArea,
+  defeatAreaMonsters,
   fillSkills,
+  giveWhistle,
+  pityToLimit,
   setEnemyHp,
   setMembersHp,
   skipToBoss,
@@ -117,6 +122,57 @@ export default function DebugPanel({ state, dispatch }: DebugPanelProps) {
               }}
             >
               つぎの エリアを クリアずみに
+            </button>
+          </div>
+          <div className="grid grid-cols-2 gap-1">
+            <button
+              type="button"
+              className={button}
+              disabled={save === null}
+              onClick={() => dispatch({ type: 'debug', apply: (s) => addShards(s, 40) })}
+            >
+              かけら +40（いま {save?.progress.shards ?? '-'}）
+            </button>
+            <button
+              type="button"
+              className={button}
+              disabled={save === null || save.progress.whistle.given}
+              onClick={() => dispatch({ type: 'debug', apply: giveWhistle })}
+            >
+              ふえを もらった ことに
+            </button>
+            <button
+              type="button"
+              className={button}
+              disabled={area === undefined}
+              onClick={() => {
+                if (area !== undefined)
+                  dispatch({ type: 'debug', apply: (s) => defeatAreaMonsters(s, area) })
+              }}
+            >
+              この エリアの 子を たおした ことに
+            </button>
+            <button
+              type="button"
+              className={button}
+              disabled={area === undefined || ctx === null}
+              onClick={() => {
+                if (area !== undefined && ctx !== null)
+                  dispatch({
+                    type: 'debug',
+                    apply: (s) => pityToLimit(s, area.id, ctx.balance.whistle.pityLimit),
+                  })
+              }}
+            >
+              つぎの ふえで ぬし（クリア後）
+            </button>
+            <button
+              type="button"
+              className={button}
+              disabled={save === null}
+              onClick={() => dispatch({ type: 'debug', apply: addVisits })}
+            >
+              なかよし（きた かいすう +1）
             </button>
           </div>
           <div>

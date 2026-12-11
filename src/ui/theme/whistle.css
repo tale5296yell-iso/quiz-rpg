@@ -1,0 +1,310 @@
+/* 呼び笛（M20 の D7・D9）。動かすのは transform と opacity だけ（影絵の filter は止まったまま）。 */
+
+.wh-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgb(8 12 30 / 0.88);
+  animation: q-fade 0.25s ease-out;
+}
+.wh-overlay.wh-dark {
+  background: rgb(2 2 8 / 0.95);
+}
+
+.wh-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* 予兆の光 */
+.wh-light {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 320px;
+  height: 320px;
+  margin: -200px 0 0 -160px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 255 255 / 0.85) 0%, rgb(255 255 255 / 0) 65%);
+  opacity: 0;
+  animation: wh-light 1.2s ease-in-out infinite alternate;
+}
+.wh-rainbow .wh-light {
+  background: conic-gradient(
+    from 0deg,
+    rgb(255 120 120 / 0.7),
+    rgb(255 220 110 / 0.7),
+    rgb(140 240 150 / 0.7),
+    rgb(120 200 255 / 0.7),
+    rgb(200 140 255 / 0.7),
+    rgb(255 120 120 / 0.7)
+  );
+  -webkit-mask: radial-gradient(circle, #000 0%, transparent 66%);
+  mask: radial-gradient(circle, #000 0%, transparent 66%);
+}
+.wh-dark .wh-light {
+  background: radial-gradient(circle, rgb(170 40 60 / 0.6) 0%, rgb(0 0 0 / 0) 65%);
+  animation-name: wh-light-dark;
+}
+@keyframes wh-light {
+  from {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+@keyframes wh-light-dark {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: translateX(0) scale(1);
+  }
+  25% {
+    opacity: 0.8;
+    transform: translateX(-4px) scale(1.04);
+  }
+  75% {
+    opacity: 0.8;
+    transform: translateX(4px) scale(1.04);
+  }
+}
+
+/* 来る子：影絵の層を opacity で消して、絵を見せる */
+.wh-art {
+  position: relative;
+  display: block;
+  width: 220px;
+  height: 220px;
+  margin-top: -40px;
+}
+.wh-art-color,
+.wh-art-shadow {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.9s ease-out;
+}
+.wh-art-shadow {
+  filter: brightness(0) drop-shadow(0 0 8px rgb(255 255 255 / 0.7));
+}
+.wh-call .wh-art-color {
+  opacity: 0;
+}
+.wh-call .wh-art-shadow {
+  opacity: 0;
+  animation: wh-shadow-in 1.2s ease-out 0.3s forwards;
+}
+.wh-reveal .wh-art-color {
+  opacity: 1;
+}
+.wh-reveal .wh-art-shadow {
+  opacity: 0;
+}
+@keyframes wh-shadow-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 0.95;
+    transform: scale(1);
+  }
+}
+.wh-art-box {
+  width: 220px;
+  height: 220px;
+}
+
+.wh-whistle {
+  margin-top: 8px;
+  animation: wh-blow 0.5s ease-in-out infinite alternate;
+}
+.wh-reveal .wh-whistle {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+@keyframes wh-blow {
+  from {
+    transform: rotate(-8deg) scale(1);
+  }
+  to {
+    transform: rotate(6deg) scale(1.08);
+  }
+}
+.wh-icon {
+  width: 72px;
+  height: 45px;
+}
+.wh-calling {
+  margin-top: 10px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff3c0;
+}
+
+/* 動きを減らす：光の揺れと笛の揺れをなくす */
+.wh-reduced .wh-light,
+.wh-reduced .wh-whistle,
+.wh-reduced .wh-art-shadow {
+  animation: none;
+}
+.wh-reduced.wh-call .wh-art-shadow {
+  opacity: 0.95;
+}
+.wh-reduced .wh-light {
+  opacity: 0.6;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wh-light,
+  .wh-whistle,
+  .wh-art-shadow {
+    animation: none;
+  }
+}
+
+/* 結果の窓 */
+.wh-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 400px;
+  padding: 16px;
+  color: var(--q-cream);
+  animation: q-fade 0.25s ease-out;
+}
+.wh-result-art {
+  width: 160px;
+  height: 160px;
+}
+.wh-result-art .wh-art-box {
+  width: 160px;
+  height: 160px;
+}
+.wh-result-title {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 700;
+  text-align: center;
+  color: #fff3c0;
+}
+.wh-result-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 17px;
+  text-align: center;
+}
+.wh-result-guide {
+  margin: 4px 0;
+  font-size: 15px;
+  text-align: center;
+  color: #c4d4da;
+}
+
+/* 母の窓 */
+.wh-gift {
+  z-index: 44;
+}
+.wh-gift-win {
+  align-items: center;
+  text-align: center;
+}
+.wh-gift-icon .wh-icon {
+  width: 96px;
+  height: 60px;
+}
+.wh-gift-line {
+  margin: 0 0 6px;
+  font-size: 17px;
+}
+
+/* ステージ一覧の笛のボタン（2行目に かけらの数か、吹けない理由） */
+.cbtn.stage-whistle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  line-height: 1.15;
+}
+.stage-whistle-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.stage-whistle-note {
+  font-size: 13px;
+  font-weight: 700;
+  opacity: 0.9;
+}
+.stage-clear-whistle {
+  margin: 6px 0 0;
+  font-size: 15px;
+  text-align: center;
+  color: #fff3c0;
+}
+.stage-btns:has(.stage-whistle) {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  justify-content: stretch;
+  align-items: start;
+  gap: 8px;
+}
+.stage-btns .stage-whistle .wh-icon {
+  width: 30px;
+  height: 19px;
+  vertical-align: -3px;
+}
+
+/* 戦闘の下の段（D17）：とどめ以外は札を出さず、右下に「次へ ▼」だけ */
+.cmd-next-bare {
+  position: relative;
+}
+.next-card-hit.nc-bare {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 0 18px 52px 0;
+  border: 0;
+  background: transparent;
+  color: #fff3c0;
+  font-size: 18px;
+  font-weight: 700;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.9);
+  cursor: pointer;
+}
+.nc-shards {
+  margin-right: 8px;
+  color: #ffe27a;
+}
+
+/* 文言は分かち書きの切れ目で折り返す（.text-ui と同じ。M3 の D16） */
+.wh-overlay,
+.wh-gift,
+.stage-whistle,
+.stage-clear-whistle,
+.nc-shards {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}

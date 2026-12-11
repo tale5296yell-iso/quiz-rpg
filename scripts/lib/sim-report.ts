@@ -5,8 +5,12 @@ import type { Save } from '../../src/data/saveSchema.ts'
 import type { Content, Mission } from '../../src/data/schema.ts'
 import type { Balance } from '../../src/game/balance.ts'
 import { createGameContext, type GameContext } from '../../src/game/context.ts'
+import { levelFromExp } from '../../src/game/progression.ts'
+import { nextInt, seedRng } from '../../src/game/random.ts'
+import { step } from '../../src/game/run.ts'
 import { newSave } from '../../src/game/save.ts'
-import { type SimResult, simulateArea } from '../../src/game/simulate.ts'
+import { type SimResult, simulateArea, topParty } from '../../src/game/simulate.ts'
+import { whistleBlock } from '../../src/game/whistle.ts'
 import { withoutCharge } from './sim-areas.ts'
 import {
   ADDED_SKILL_ORDER,
@@ -256,6 +260,7 @@ export function runScenario(
   ctx: GameContext,
 ): Map<SimAreaId, ScenarioStats> {
   if (s.party === 'best') return runBest(s, options, ctx)
+  const byWhistle = s.party === 'whistle'
   const wanted = options.areas ?? ['forest']
   const last = Math.max(...wanted.map((a) => SIM_AREA_IDS.indexOf(a)))
   const chain = SIM_AREA_IDS.slice(0, last + 1).filter((id) => ctx.index.areaById.has(id))
@@ -269,17 +274,44 @@ export function runScenario(
     display: 'kanji',
   })
   const byArea = new Map<SimAreaId, SimResult[]>()
+  // 笛の行：エリアの頭で吹いた回数・顔ぶれの数・顔ぶれの いちばん低い Lv、クリアしたときの かけら（M20 の D12）
+  const notes = new Map<
+    SimAreaId,
+    { blows: number[]; size: number[]; low: number[]; shards: number[] }
+  >()
   for (let i = 0; i < options.runs; i++) {
     let save = fresh
     for (const [k, areaId] of chain.entries()) {
+      const head = byWhistle
+        ? withWhistles(save, ctx, chain, areaId, (runSeed(options.seed, i) + k) >>> 0)
+        : { save: withAddedCompanions(save, ctx, chain, areaId), party: undefined, blows: 0 }
       const result = simulateArea({
         ctx,
         policy,
         seed: (runSeed(options.seed, i) + k * AREA_SEED_STEP) >>> 0,
         areaId,
         maxQuestions: options.maxQuestions,
-        save: withAddedCompanions(save, ctx, chain, areaId),
+        save: head.save,
+        ...(head.party === undefined ? {} : { party: head.party }),
+        whistle: byWhistle,
       })
+      if (byWhistle) {
+        const n = notes.get(areaId) ?? { blows: [], size: [], low: [], shards: [] }
+        // 顔ぶれと いちばん低い Lv は、エリアを終えたとき（ぬしに勝った／打ち切り）の値
+        const end = result.finalSave
+        n.blows.push(head.blows + result.whistleBlows)
+        n.size.push(end.progress.party.length)
+        n.low.push(
+          Math.min(
+            ...end.progress.party.map((id) =>
+              levelFromExp(end.progress.companions.find((c) => c.id === id)?.exp ?? 0, ctx.balance),
+            ),
+            99,
+          ),
+        )
+        n.shards.push(result.finalSave.progress.shards)
+        notes.set(areaId, n)
+      }
       byArea.set(areaId, [...(byArea.get(areaId) ?? []), result])
       if (!result.cleared) break
       save = result.finalSave
@@ -294,7 +326,21 @@ export function runScenario(
         rareId === undefined
           ? 0
           : rate(results.map((r) => r.finalSave.bestiary[rareId] !== undefined))
-      return [[area, { ...aggregate(results), rareMetRate }] as const]
+      const n = notes.get(area)
+      const partyLabel =
+        n === undefined
+          ? undefined
+          : `笛${num(mean(n.blows))}回 ${num(mean(n.size))}匹 ｸﾘｱ時の低Lv${num(mean(n.low.filter((x) => x < 99)))} ｸﾘｱ時かけら${num(mean(n.shards))}`
+      return [
+        [
+          area,
+          {
+            ...aggregate(results),
+            rareMetRate,
+            ...(partyLabel === undefined ? {} : { partyLabel }),
+          },
+        ] as const,
+      ]
     }),
   )
 }
@@ -337,10 +383,45 @@ export function withAddedCompanions(
     ...save,
     progress: {
       ...save.progress,
-      companions: [...save.progress.companions, ...added.map((id) => ({ id, exp }))],
+      companions: [...save.progress.companions, ...added.map((id) => ({ id, exp, visits: 1 }))],
       party: [...save.progress.party, ...added],
     },
   }
+}
+
+/**
+ * 笛の行（M20 の D12）：エリアの頭（ステージ一覧）で、かけらが足りるだけ、前のエリアまでの いちばん後のエリアで吹き、
+ * Lv の高い順に3匹を顔ぶれにする。森の頭では吹かない（1回目の笛は simulateArea がステージ1のクリアで吹く）
+ */
+export function withWhistles(
+  save: Save,
+  ctx: GameContext,
+  chain: readonly SimAreaId[],
+  area: SimAreaId,
+  seed: number,
+): { save: Save; party: string[] | undefined; blows: number } {
+  let current = save
+  const blowAt = chain
+    .slice(0, chain.indexOf(area))
+    .reverse()
+    .map((id) => ctx.index.areaById.get(id))
+    .find((a) => a !== undefined && whistleBlock(current, a, ctx) !== 'noCandidate')
+  let rng = seedRng(seed)
+  let blows = 0
+  while (blowAt !== undefined && whistleBlock(current, blowAt, ctx) === null) {
+    const [roll, next] = nextInt(rng, 0, 2 ** 30)
+    rng = next
+    const blown = step(
+      current,
+      { type: 'blowWhistle', areaId: blowAt.id, seed: roll, seq: current.eventSeq },
+      ctx,
+    )
+    if (blown === current) break
+    current = blown
+    blows += 1
+  }
+  const party = current.progress.companions.length === 0 ? undefined : topParty(current)
+  return { save: current, party, blows }
 }
 
 /** シナリオの難易度の新しいプレイヤー */
@@ -427,7 +508,7 @@ function runBest(
         ...base,
         progress: {
           ...base.progress,
-          companions: members.map((id) => ({ id, exp })),
+          companions: members.map((id) => ({ id, exp, visits: 1 })),
           party: members,
           clearedAreaIds: chain.slice(0, chain.indexOf(area)),
         },

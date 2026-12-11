@@ -155,7 +155,14 @@ export function BattleScreen(props: PlayProps) {
           lastStage,
           tutorialLeft: view.tutorialLeft,
           partyDown: view.members.length > 0 && view.members.every((m) => m.fainted),
-          zakoWin: winPreview === null ? null : { gains: winPreview.gains, left: winPreview.left },
+          zakoWin:
+            winPreview === null
+              ? null
+              : {
+                  gains: winPreview.gains,
+                  left: winPreview.left,
+                  shards: save.run?.battle?.shardsGained ?? 0,
+                },
           rare: view.rare,
         })
   // ザコへの とどめは、倒した後のまとめを飛ばして次の場面へ（1回の［次へ］。ステージクリアになるときは飛ばさない）

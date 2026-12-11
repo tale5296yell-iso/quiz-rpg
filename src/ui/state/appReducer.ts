@@ -4,8 +4,9 @@
 
 import { normalizePlayerName } from '../../data/playerName.ts'
 import type { Save } from '../../data/saveSchema.ts'
+import type { GameContext } from '../../game/context.ts'
 import { createGameContext } from '../../game/context.ts'
-import { step } from '../../game/run.ts'
+import { type ActionBody, step } from '../../game/run.ts'
 import {
   byCreatedAt,
   markTipSeen,
@@ -34,6 +35,7 @@ export function initialState(device: DeviceSettings, playtestLog: PlaytestLog): 
     confirmExit: false,
     device,
     playedKey: null,
+    whistleSeen: null,
     transition: null,
     playtestLog,
     storage: 'loading',
@@ -97,6 +99,29 @@ function addImported(state: AppState, incoming: Save, runDropped: boolean): AppS
 
 function replacePlayer(state: AppState, save: Save): AppState {
   return { ...state, players: state.players.map((p) => (p.id === save.id ? save : p)) }
+}
+
+/**
+ * 笛を吹く（M20 の D3・D7）。画面は元のまま（地図・ステージ一覧・ステージクリアの場面）。
+ * 結果は whistleSeen が今の key と違う間、どの画面の上にも笛の演出として出る
+ */
+function blowFrom(
+  state: AppState,
+  save: Save,
+  body: ActionBody,
+  seq: number,
+  now: number,
+  ctx: GameContext,
+): AppState {
+  const next = step(save, { ...body, seq }, ctx)
+  if (next === save) return state
+  const stamped = { ...next, updatedAt: now }
+  // ステージクリアの場面では、再生の印も進める（cue はないので、再生し直さない）
+  return {
+    ...replacePlayer(state, stamped),
+    ...CLOSED,
+    playedKey: state.route === 'play' ? playKey(stamped) : state.playedKey,
+  }
 }
 
 function reduce(state: AppState, action: AppAction): AppState {
@@ -178,6 +203,7 @@ function reduce(state: AppState, action: AppAction): AppState {
         currentId: save.id,
         route: 'map',
         playedKey: playKey(save),
+        whistleSeen: playKey(save),
         transition: null,
       }
     }
@@ -194,6 +220,7 @@ function reduce(state: AppState, action: AppAction): AppState {
         currentId: save.id,
         route: 'map',
         playedKey: playKey(save),
+        whistleSeen: playKey(save),
         transition: null,
         droppedRunIds: without(state.droppedRunIds, save.id),
         notice: dropped ? 'runDropped' : null,
@@ -212,6 +239,7 @@ function reduce(state: AppState, action: AppAction): AppState {
         case 'afterClear':
         case 'status':
         case 'zukan':
+        case 'companions':
           return save === null ? state : { ...state, ...CLOSED, route: action.route }
         case 'stages': {
           // 遊べるエリア（コンテンツにある）だけ。解放の確かめは画面（地図の錠）と step（startStage）が行う
@@ -240,6 +268,15 @@ function reduce(state: AppState, action: AppAction): AppState {
         state.route === 'stages' &&
         (first.type === 'startStage' ||
           (first.type === 'exit' && action.bodies[1]?.type === 'startStage'))
+      // 笛（M20 の D3・D7）：ステージ一覧・地図から吹く。1回目の笛は ステージクリアの場面（play）からも
+      const whistle =
+        action.bodies.length === 1 &&
+        (first.type === 'blowWhistle' || first.type === 'firstWhistle') &&
+        (state.route === 'stages' ||
+          state.route === 'map' ||
+          (first.type === 'firstWhistle' && state.route === 'play'))
+      if (whistle) return blowFrom(state, save, first, action.seq, action.now, ctx)
+      if (first.type === 'blowWhistle' || first.type === 'firstWhistle') return state
       if (state.route !== 'play' && first.type !== 'startStage' && !fromStages) return state
       let next = save
       let seq = action.seq
@@ -360,6 +397,9 @@ function reduce(state: AppState, action: AppAction): AppState {
       )
       return { ...state, playtestLog: { ...state.playtestLog, players } }
     }
+
+    case 'whistleSeen':
+      return state.whistleSeen === action.key ? state : { ...state, whistleSeen: action.key }
 
     case 'playbackDone': {
       const save = currentSave(state)

@@ -24,7 +24,7 @@ export type NewSaveParams = {
 export function newSave(params: NewSaveParams): Save {
   return {
     id: params.id,
-    schemaVersion: 7,
+    schemaVersion: 8,
     updatedAt: params.now,
     profile: {
       name: params.name,
@@ -39,6 +39,8 @@ export function newSave(params: NewSaveParams): Save {
       lossStreaks: {},
       reachedStage: {},
       lastAreaId: null,
+      shards: 0,
+      whistle: { given: false, pity: {} },
     },
     run: null,
     bestiary: {},

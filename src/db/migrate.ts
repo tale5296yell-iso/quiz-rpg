@@ -10,8 +10,9 @@
 
 /** 今のアプリが書く保存データの版（saveSchema.ts の schemaVersion と同じ） */
 // v6 → v7（M19 の仲間が戦う形）は移行しない（M19 の N14、いその決定 2026-12-11。今は いそ のテストプレイだけ）。
-// v6 以前の保存は「読めない保存データ」になる（消さない）。家族の端末の v6 をどうするかは、公開の前に M20 で決め直す
-export const CURRENT_SCHEMA_VERSION = 7
+// v6 以前の保存は「読めない保存データ」になる（消さない）。家族の端末の v6 も移行しない（M20 の P3、いその決定 2026-12-11：作り直してもらう）。
+// v7 → v8（M20 の呼び笛）は移行する（いその手元と仮公開の URL に v7 の保存がある）
+export const CURRENT_SCHEMA_VERSION = 8
 
 export type Migration = (raw: unknown) => unknown
 
@@ -178,12 +179,37 @@ function migrateV5toV6(raw: unknown): unknown {
   return { ...raw, schemaVersion: 6, progress }
 }
 
+/**
+ * v7 → v8（M20 の呼び笛）。かけら 0、笛は まだ もらっていない（次に地図を開くと母の窓が出る）、天井は空、
+ * 仲間の来た回数は 1、戦闘の途中なら この戦闘の かけら 0。BALANCE もコンテンツも読まない
+ */
+function migrateV7toV8(raw: unknown): unknown {
+  if (!isObject(raw)) return raw
+  const progress = isObject(raw.progress)
+    ? {
+        ...raw.progress,
+        shards: 0,
+        whistle: { given: false, pity: {} },
+        companions: Array.isArray(raw.progress.companions)
+          ? raw.progress.companions.map((c) => (isObject(c) ? { ...c, visits: 1 } : c))
+          : raw.progress.companions,
+      }
+    : raw.progress
+  const run =
+    isObject(raw.run) && isObject(raw.run.battle)
+      ? { ...raw.run, battle: { ...raw.run.battle, shardsGained: 0 } }
+      : raw.run
+  return { ...raw, schemaVersion: 8, progress, run }
+}
+
 export const MIGRATIONS: MigrationTable = {
   1: migrateV1toV2,
   2: migrateV2toV3,
   3: migrateV3toV4,
   4: migrateV4toV5,
   5: migrateV5toV6,
+  // 6 → 7 は作らない（M19 の N14・M20 の P3）
+  7: migrateV7toV8,
 }
 
 export type MigrateFailure = 'notObject' | 'noVersion' | 'newerVersion' | 'noMigration' | 'invalid'

@@ -104,6 +104,18 @@ export const PASSIVE_SKILL_IDS = ['shards', 'expUp'] as const satisfies readonly
 export type PassiveSkillId = (typeof PASSIVE_SKILL_IDS)[number]
 export type ActiveSkillId = Exclude<CompanionSkillId, PassiveSkillId>
 
+/**
+ * 仲よし★2 の効き目の種類（M20 の D4・K1。型で決める）
+ * - cooldown：クールタイムが短くなる／maxHp：最大HP が上がる（★2 で −1 すると下限を割る型）
+ * - shards：かけらあつめ の量が増える／expRate：けいけんアップ の倍率が上がる
+ */
+export const BOND_STAR2_KINDS = ['cooldown', 'maxHp', 'shards', 'expRate'] as const
+export type BondStar2Kind = (typeof BOND_STAR2_KINDS)[number]
+
+/** 笛で来た子の種類（M20 の D3） */
+export const WHISTLE_KINDS = ['zako', 'rare', 'boss'] as const
+export type WhistleKind = (typeof WHISTLE_KINDS)[number]
+
 /** 仲間の HP の伸び方の型（じょうぶ・ふつう・きゃしゃ。M19 の N2・D4） */
 export const HP_TYPES = ['sturdy', 'normal', 'frail'] as const
 export type HpType = (typeof HP_TYPES)[number]

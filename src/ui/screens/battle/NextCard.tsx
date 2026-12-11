@@ -10,7 +10,7 @@ import type { VictoryGain } from '../../../game/party.ts'
 import type { DisplayMode } from '../../../game/types.ts'
 import { BATTLE } from '../../../text/battle.ts'
 import { say } from '../../../text/entry.ts'
-import { OUTCOME } from '../../../text/screens.ts'
+import { OUTCOME, WHISTLE } from '../../../text/screens.ts'
 import { Icon } from '../../components/Icon.tsx'
 import { MonsterFace } from '../../components/MonsterFace.tsx'
 import { Ruby } from '../../components/Ruby.tsx'
@@ -31,6 +31,22 @@ export function NextCard({
   readonly mode: DisplayMode
   readonly onNext: () => void
 }) {
+  // D17：とどめ以外は札を出さず、右下の「次へ ▼」だけ（窓を押しても進む）
+  if (card.bare) {
+    return (
+      <div className="cmd cmd-next cmd-next-bare">
+        <button
+          type="button"
+          className="next-card-hit nc-bare"
+          aria-label={`${toPlainText(card.title)} ${toPlainText(card.label)}`}
+          onClick={onNext}
+        >
+          <Ruby text={card.label} mode={mode} />
+          <i className="msg-next-arrow">▼</i>
+        </button>
+      </div>
+    )
+  }
   const row = card.row
   const active = view.members.filter((m) => !m.fainted)
   // 狙われる仲間：かばう なら その仲間だけ、ほかは全員（だれか1匹は「？」、全体攻撃は「！」）
@@ -122,6 +138,11 @@ export function NextCard({
         </span>
         <span className="nc-foot">
           <span className="nc-foot-text ruby-lines">
+            {card.shards !== null ? (
+              <span className="nc-shards">
+                <Ruby text={say(WHISTLE.shardsGained, { n: card.shards })} mode={mode} />
+              </span>
+            ) : null}
             {card.foot !== null ? <Ruby text={card.foot} mode={mode} /> : null}
           </span>
           <span className="nc-more" aria-hidden="true">

@@ -27,6 +27,7 @@ import {
   sweepComing,
 } from './enemy.ts'
 import { fieldStopReasons } from './field.ts'
+import { defeatExp } from './growth.ts'
 import { updateMissions } from './missions.ts'
 import {
   activeMembers,
@@ -55,8 +56,21 @@ import { floorByRate } from './rate.ts'
 import { lossStreakOf } from './save.ts'
 import { applyFavoriteCall, resetTargets, skillStatus } from './skills.ts'
 import { canCast, healAmount, learnedSpellsOf, pickRemovedChoices } from './spells.ts'
-import { isLastStage, reachableStageIndex, stageAt, stageZakoDone } from './stages.ts'
+import {
+  isLastStage,
+  isRareMonster,
+  reachableStageIndex,
+  stageAt,
+  stageZakoDone,
+} from './stages.ts'
 import { type GenreId, PARTY_SIZE_MAX, SPELL_IDS, type SpellId } from './types.ts'
+import {
+  arrive,
+  firstWhistleArea,
+  firstWhistleReady,
+  rollWhistle,
+  whistleBlock,
+} from './whistle.ts'
 
 /** 行動の中身（seq を除いた部分） */
 export type ActionBody =
@@ -81,6 +95,10 @@ export type ActionBody =
   | { readonly type: 'restartStage' }
   /** ステージクリアの後、次のステージの頭へ */
   | { readonly type: 'nextStage' }
+  /** 呼び笛を吹く（ステージ一覧から。run がないときだけ。seed は画面が作る。M20 の D3） */
+  | { readonly type: 'blowWhistle'; readonly areaId: string; readonly seed: number }
+  /** 1回目の笛（母の窓から。かけらを使わない。森のステージ1のクリアの後。M20 の D7） */
+  | { readonly type: 'firstWhistle'; readonly seed: number }
 
 /** 行動。画面が見ていた eventSeq を seq に入れる（D18） */
 export type Action = { readonly seq: number } & ActionBody
@@ -117,6 +135,9 @@ export function canExit(save: Save): boolean {
 
 function apply(save: Save, action: Action, ctx: GameContext): Outcome | null {
   const run = save.run
+  // 笛は run の有無より前に扱う（1回目の笛はステージクリアの場面でも受け付ける。M20 の D3・D7）
+  if (action.type === 'blowWhistle') return blowWhistle(save, action.areaId, action.seed, ctx)
+  if (action.type === 'firstWhistle') return firstWhistle(save, action.seed, ctx)
   if (action.type === 'startStage') {
     return run === null
       ? startStage(save, action.areaId, action.stageIndex, action.seed, action.party, ctx)
@@ -172,6 +193,41 @@ function apply(save: Save, action: Action, ctx: GameContext): Outcome | null {
       if (action.type === 'restartStage') return restartStage(c)
       return null
   }
+}
+
+// ── 呼び笛（M20 の D3・D7） ──
+
+/** 笛を吹く。かけらを引き、来た子を仲間に入れる（1つの状態の変化。乱数は画面の seed。run の乱数は動かさない） */
+function blowWhistle(save: Save, areaId: string, seed: number, ctx: GameContext): Outcome | null {
+  const area = ctx.index.areaById.get(areaId)
+  if (area === undefined || !Number.isFinite(seed)) return null
+  if (whistleBlock(save, area, ctx) !== null) return null
+  const rolled = rollWhistle(seedRng(seed), save, area, ctx, false)
+  if (rolled === null) return null
+  const paid: Save = {
+    ...save,
+    progress: { ...save.progress, shards: save.progress.shards - ctx.balance.whistle.cost },
+  }
+  const out = arrive(paid, area, rolled.id, rolled.kind, false, ctx)
+  return { save: out.save, events: [out.event] }
+}
+
+/** 1回目の笛（かけらを使わず、天井も動かさない。まだ仲間でない子が来る） */
+function firstWhistle(save: Save, seed: number, ctx: GameContext): Outcome | null {
+  if (!Number.isFinite(seed) || !firstWhistleReady(save, ctx)) return null
+  const area = firstWhistleArea(ctx)
+  if (area === undefined) return null
+  const rolled = rollWhistle(seedRng(seed), save, area, ctx, true)
+  if (rolled === null) return null
+  const out = arrive(save, area, rolled.id, rolled.kind, true, ctx)
+  return { save: out.save, events: [out.event] }
+}
+
+/** かけらを足す */
+function addShards(save: Save, amount: number): Save {
+  return amount <= 0
+    ? save
+    : { ...save, progress: { ...save.progress, shards: save.progress.shards + amount } }
 }
 
 type BattleCtx = {
@@ -430,6 +486,7 @@ function startBattle(
     rerolled: false,
     enemyTurns: 0,
     charging: false,
+    shardsGained: 0,
   }
   const [genreOptions, rng] = makeGenreOptions(
     run.rngState,
@@ -646,9 +703,10 @@ function answer(c: BattleCtx, choice: string): Outcome | null {
     const turn = enemyHp === 0 ? null : enemyTurn(c, ticked)
     if (turn !== null) events.push(...turn.events)
     const afterTurn = turn?.run ?? ticked
+    const perCorrect = c.ctx.balance.whistle.shardsPerCorrect
     return {
       save: {
-        ...c.save,
+        ...addShards(c.save, perCorrect),
         questions: recordCorrect(c.save.questions, question),
         bestiary:
           revealWeakness || revealFavorite
@@ -676,6 +734,7 @@ function answer(c: BattleCtx, choice: string): Outcome | null {
             damageDealt: c.battle.damageDealt + damage,
             weaknessHit: c.battle.weaknessHit || weakness,
             prepared: preparedAfter,
+            shardsGained: c.battle.shardsGained + perCorrect,
           },
         },
       },
@@ -758,9 +817,10 @@ function answerTutorial(
     { type: 'tutorialPoint', left },
   ]
   if (reveal) events.push({ type: 'weaknessRevealed', by: 'answer' })
+  const perCorrect = c.ctx.balance.whistle.shardsPerCorrect
   return {
     save: {
-      ...c.save,
+      ...addShards(c.save, perCorrect),
       questions: recordCorrect(c.save.questions, question),
       bestiary: reveal
         ? { ...c.save.bestiary, [c.monster.id]: { ...entry, status: 'weaknessKnown' } }
@@ -775,6 +835,7 @@ function answerTutorial(
           current: answeredCurrent,
           enemyHp: left,
           weaknessHit: c.battle.weaknessHit || weakness,
+          shardsGained: c.battle.shardsGained + perCorrect,
         },
       },
     },
@@ -1016,7 +1077,10 @@ function joinTutorialMonster(c: BattleCtx): { save: Save; run: RunState; events:
   if (!save.progress.companions.some((x) => x.id === id)) {
     save = {
       ...save,
-      progress: { ...save.progress, companions: [...save.progress.companions, { id, exp: 0 }] },
+      progress: {
+        ...save.progress,
+        companions: [...save.progress.companions, { id, exp: 0, visits: 1 }],
+      },
     }
     events.push({ type: 'companionJoined', companionId: id })
   }
@@ -1056,12 +1120,24 @@ function win(c: BattleCtx): Outcome {
       [c.monster.id]: { ...entry, defeated: entry.defeated + 1 },
     },
   }
-  const gained = gainExp(withBestiary, joined.run, c.monster.exp, 'victory', true, c.ctx)
+  const amount = defeatExp(c.monster, c.area, c.ctx.balance)
+  const rare = isRareMonster(c.area, c.monster.id)
+  const rareShards = rare ? c.ctx.balance.whistle.shardsRareWin : 0
+  const raw = gainExp(
+    addShards(withBestiary, rareShards),
+    joined.run,
+    amount,
+    'victory',
+    true,
+    c.ctx,
+  )
   const events: GameEvent[] = [
     { type: 'enemyDefeated', monsterId: c.monster.id },
     ...joined.events,
-    ...gained.events,
+    ...raw.events,
   ]
+  if (rareShards > 0) events.push({ type: 'shardsGained', amount: rareShards, reason: 'rare' })
+  const gained = raw
   const battle: BattleState = { ...c.battle, phase: 'won' }
 
   const areaId = c.area.id
@@ -1095,6 +1171,8 @@ function win(c: BattleCtx): Outcome {
       partyHp,
     )
     const reached = base.progress.reachedStage[areaId] ?? 0
+    const bonus = clearShards(c, gained.save, gained.run, newMissions.length)
+    events.push(...bonus.events)
     events.push({
       type: 'stageCleared',
       areaId,
@@ -1109,6 +1187,7 @@ function win(c: BattleCtx): Outcome {
         ...base,
         progress: {
           ...base.progress,
+          shards: base.progress.shards + bonus.amount,
           reachedStage: {
             ...base.progress.reachedStage,
             [areaId]: Math.max(reached, stageIndex + 1),
@@ -1136,6 +1215,8 @@ function win(c: BattleCtx): Outcome {
   const cleared = gained.save.progress.clearedAreaIds
   // はじめてのクリアは「今回 clearedAreaIds に新しく入ったか」（記録はステージ1のクリアでできるため）
   const firstClear = !cleared.includes(areaId)
+  const bonus = clearShards(c, gained.save, gained.run, newMissions.length)
+  events.push(...bonus.events)
   events.push({ type: 'areaCleared', areaId, firstClear, newRecords, newMissions })
   // ぬしに勝つごとに、いそ が スキルを1つ覚える（M19 の N7）
   if (firstClear) {
@@ -1150,6 +1231,7 @@ function win(c: BattleCtx): Outcome {
         ...gained.save.progress,
         clearedAreaIds: firstClear ? [...cleared, areaId] : cleared,
         lossStreaks: otherStreaks,
+        shards: gained.save.progress.shards + bonus.amount,
       },
       records: {
         ...gained.save.records,
@@ -1159,6 +1241,27 @@ function win(c: BattleCtx): Outcome {
     },
     events,
   }
+}
+
+/**
+ * ステージ（ボスのステージを含む）をクリアしたときの かけら（M20 の D2・D5）：
+ * はじめて取った王冠1つにつき shardsFirstMission、つれている かけらあつめ の子1匹ずつの量（気絶していても効く）
+ */
+function clearShards(
+  c: BattleCtx,
+  save: Save,
+  run: RunState,
+  newMissionCount: number,
+): { amount: number; events: GameEvent[] } {
+  const events: GameEvent[] = []
+  const mission = newMissionCount * c.ctx.balance.whistle.shardsFirstMission
+  if (mission > 0) events.push({ type: 'shardsGained', amount: mission, reason: 'mission' })
+  const collector = run.members.reduce(
+    (sum, m) => sum + (companionInfo(save, m.id, c.ctx)?.shardsAmount ?? 0),
+    0,
+  )
+  if (collector > 0) events.push({ type: 'shardsGained', amount: collector, reason: 'collector' })
+  return { amount: mission + collector, events }
 }
 
 /**

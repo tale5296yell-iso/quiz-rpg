@@ -123,7 +123,7 @@ export function veteran(exp = 0, party: readonly string[] = [FIRST_COMPANION]): 
     ...save,
     progress: {
       ...save.progress,
-      companions: party.map((id) => ({ id, exp })),
+      companions: party.map((id) => ({ id, exp, visits: 1 })),
       party: [...party],
     },
     tutorial: { ...save.tutorial, firstBattleDone: true },

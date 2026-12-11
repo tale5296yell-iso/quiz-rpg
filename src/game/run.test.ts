@@ -266,7 +266,7 @@ describe('知恵比べ（M19 の N8・D9）', () => {
     const won = fightUntilEnd(start(fresh()), ctx, true)
     expect(battleOf(won).phase).toBe('won')
     expect(won.events).toContainEqual({ type: 'companionJoined', companionId: KINOKON })
-    expect(won.progress.companions).toEqual([{ id: KINOKON, exp: 5 }])
+    expect(won.progress.companions).toEqual([{ id: KINOKON, exp: 5, visits: 1 }])
     expect(won.progress.party).toEqual([KINOKON])
     expect(won.tutorial.firstBattleDone).toBe(true)
     const run = runOf(won)
@@ -642,8 +642,8 @@ describe('勝利と成長（4.7、M19 の D4）', () => {
     const exp = ctx.index.monsterById.get(battleOf(won).monsterId)?.exp ?? 0
     expect(won.events).toContainEqual({ type: 'expGained', amount: exp, reason: 'victory' })
     expect(won.progress.companions).toEqual([
-      { id: KINOKON, exp },
-      { id: 'piyokoro-forest', exp: Math.floor(exp / 2) },
+      { id: KINOKON, exp, visits: 1 },
+      { id: 'piyokoro-forest', exp: Math.floor(exp / 2), visits: 1 },
     ])
   })
 

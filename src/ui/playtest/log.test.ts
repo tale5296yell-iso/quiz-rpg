@@ -241,7 +241,7 @@ function withCompanion(save: Save, exp = 0): Save {
     ...save,
     progress: {
       ...save.progress,
-      companions: [{ id: FIRST_COMPANION, exp }],
+      companions: [{ id: FIRST_COMPANION, exp, visits: 1 }],
       party: [FIRST_COMPANION],
     },
     tutorial: { ...save.tutorial, firstBattleDone: true },

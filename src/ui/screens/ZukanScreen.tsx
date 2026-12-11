@@ -6,11 +6,12 @@ import { type CSSProperties, useState } from 'react'
 import { toPlainText } from '../../data/furigana.ts'
 import { ART_URLS } from '../../data/load.ts'
 import type { ArtCatalog, MonsterArt as MonsterArtData } from '../../data/schema.ts'
+import { bondOf } from '../../game/party.ts'
 import type { DisplayMode } from '../../game/types.ts'
 import { BATTLE } from '../../text/battle.ts'
 import { say } from '../../text/entry.ts'
 import { GENRE_TEXT } from '../../text/names.ts'
-import { COMMON, OUTCOME, ZUKAN } from '../../text/screens.ts'
+import { COMMON, COMPANIONS, OUTCOME, ZUKAN } from '../../text/screens.ts'
 import { CmdButton } from '../components/CmdButton.tsx'
 import { GenreIcon } from '../components/Icon.tsx'
 import { MonsterArt } from '../components/MonsterArt.tsx'
@@ -105,6 +106,9 @@ export function ZukanScreen({ save, ctx, dispatch, guard }: PlayProps) {
   const entry =
     areas.flatMap((a) => [...a.entries, ...a.rare]).find((e) => e.monster.id === open) ?? null
   const back = guard(() => dispatch({ type: 'navigate', route: 'map', now: Date.now() }))
+  const mate =
+    entry === null ? undefined : save.progress.companions.find((c) => c.id === entry.monster.id)
+  const bond = mate === undefined ? null : bondOf(mate.visits, ctx.balance)
   return (
     <MenuScreen
       catalog={ctx.content.art}
@@ -192,6 +196,13 @@ export function ZukanScreen({ save, ctx, dispatch, guard }: PlayProps) {
               {entry.isRare ? (
                 <span className="zk-boss-tag zk-rare-detail-tag">
                   <Ruby text={say(ZUKAN.rareTag)} mode={mode} />
+                </span>
+              ) : null}
+              {/* 仲間になっている子：「仲間」の札と仲よし★（M20 の D10） */}
+              {bond !== null ? (
+                <span className="zk-boss-tag zk-mate-tag">
+                  <Ruby text={say(COMPANIONS.zukanTag)} mode={mode} />
+                  {bond > 1 ? ` ${'★'.repeat(bond)}` : ''}
                 </span>
               ) : null}
             </h2>

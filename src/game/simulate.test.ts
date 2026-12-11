@@ -33,7 +33,7 @@ describe('simulateArea', () => {
       0,
     )
     expect(defeated.reduce((sum, [, e]) => sum + e.defeated, 0)).toBe(5)
-    expect(save.progress.companions).toEqual([{ id: FIRST_COMPANION, exp: expected }])
+    expect(save.progress.companions).toEqual([{ id: FIRST_COMPANION, exp: expected, visits: 1 }])
     expect(result.tutorial).toEqual({ weaknessHit: true, losses: 0 })
     expect(result.firstBossLevel).toBeGreaterThan(1)
   })

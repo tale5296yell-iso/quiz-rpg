@@ -9,7 +9,7 @@ import { backdropFile, mapTileFiles } from '../../../data/art.ts'
 import { toPlainText } from '../../../data/furigana.ts'
 import { ART_URLS } from '../../../data/load.ts'
 import { say } from '../../../text/entry.ts'
-import { COMMON, MAP, MAP_UPCOMING, STORAGE } from '../../../text/screens.ts'
+import { COMMON, COMPANIONS, MAP, MAP_UPCOMING, STORAGE } from '../../../text/screens.ts'
 import { CmdButton } from '../../components/CmdButton.tsx'
 import { Emblem, Icon } from '../../components/Icon.tsx'
 import { Ruby } from '../../components/Ruby.tsx'
@@ -285,6 +285,18 @@ export function MapScreen(props: MapScreenProps) {
             </span>
           </span>
         </button>
+        {save.progress.companions.length > 0 ? (
+          <button
+            type="button"
+            className="hbtn"
+            onClick={guard(() =>
+              dispatch({ type: 'navigate', route: 'companions', now: Date.now() }),
+            )}
+          >
+            <Icon name="star" />
+            <Ruby text={say(COMPANIONS.mapButton)} mode={mode} />
+          </button>
+        ) : null}
         <button
           type="button"
           className="hbtn"

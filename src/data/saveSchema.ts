@@ -15,6 +15,7 @@ import {
   PREPARED_KINDS,
   SPELL_IDS,
   TIP_IDS,
+  WHISTLE_KINDS,
 } from '../game/types.ts'
 import { GenreIdSchema, QuestionSchema, StarsSchema } from './schema.ts'
 
@@ -122,6 +123,30 @@ export const GameEventSchema = z.discriminatedUnion('type', [
   }),
   /** 知恵比べに勝って、はじめて仲間に なった（M19 の D9） */
   z.strictObject({ type: z.literal('companionJoined'), companionId: nonEmpty }),
+  /**
+   * 呼び笛を吹いた（M20 の D3・D7）。来た子・新しい子か・ダブりの経験値・上がった Lv・仲よし★の変化・もらった かけら。
+   * first は1回目の笛（母の窓から。かけらを使わない）
+   */
+  z.strictObject({
+    type: z.literal('whistleBlown'),
+    areaId: nonEmpty,
+    companionId: nonEmpty,
+    kind: z.enum(WHISTLE_KINDS),
+    first: z.boolean(),
+    isNew: z.boolean(),
+    expGained: count,
+    shardsGained: count,
+    levelFrom: z.int().min(1),
+    levelTo: z.int().min(1),
+    bondFrom: z.int().min(1),
+    bondTo: z.int().min(1),
+  }),
+  /** ほしのかけらを もらった（王冠の はじめて・レアに勝った・かけらあつめ。正解の分は battle.shardsGained で数える。M20 の D2） */
+  z.strictObject({
+    type: z.literal('shardsGained'),
+    amount: z.int().min(1),
+    reason: z.enum(['mission', 'rare', 'collector']),
+  }),
   /** フィールドに入った。reasons が空なら、画面は止まらずに次の戦闘へ進む（M7 の D5） */
   z.strictObject({
     type: z.literal('fieldEntered'),
@@ -246,6 +271,8 @@ export const BattleStateSchema = z.strictObject({
   enemyTurns: count,
   /** ボスが ちからを ためている（次の敵の番が つよい こうげき） */
   charging: z.boolean(),
+  /** この戦闘の正解で もらった ほしのかけら（勝ち・負けの画面に1戦ごとにまとめて出す。M20 の D2） */
+  shardsGained: count,
 })
 export type BattleState = z.infer<typeof BattleStateSchema>
 
@@ -342,7 +369,7 @@ export const QuestionStatSchema = z
 export const SaveSchema = z.strictObject({
   /** crypto.randomUUID()（作るのは画面の側。ロジックは引数で受け取る） */
   id: nonEmpty,
-  schemaVersion: z.literal(7),
+  schemaVersion: z.literal(8),
   updatedAt: count,
   profile: z.strictObject({
     name: nonEmpty,
@@ -355,7 +382,14 @@ export const SaveSchema = z.strictObject({
      * 仲間（来た順）。レベル・最大HP は保存せず、exp から計算する（M19 の D2・D4）
      */
     companions: z
-      .array(z.strictObject({ id: nonEmpty, exp: count }))
+      .array(
+        z.strictObject({
+          id: nonEmpty,
+          exp: count,
+          /** 来た回数（笛のダブりで増える。仲よし★。M20 の D4） */
+          visits: z.int().min(1),
+        }),
+      )
       .refine((cs) => unique(cs.map((c) => c.id)), '仲間が重複しています'),
     /** つれていく仲間（前回の顔ぶれ。3匹以下・重複なし） */
     party: z.array(nonEmpty).max(PARTY_SIZE_MAX).refine(unique, '顔ぶれが重複しています'),
@@ -370,6 +404,16 @@ export const SaveSchema = z.strictObject({
     reachedStage: z.record(z.string(), count),
     /** 最後にステージを始めたエリア（地図の いまここ。M16 の実機の指摘、v6）。まだなければ null */
     lastAreaId: nonEmpty.nullable(),
+    /** ほしのかけら（M20 の D2。上限なし） */
+    shards: count,
+    /**
+     * 呼び笛（M20 の D3・D7）。given は1回目の笛を吹いた（母から笛をもらった）。
+     * pity はエリアごとの、ぬしに勝った後 ぬしが来なかった回数（天井）
+     */
+    whistle: z.strictObject({
+      given: z.boolean(),
+      pity: z.record(z.string(), count),
+    }),
   }),
   run: RunStateSchema.nullable(),
   bestiary: z.record(

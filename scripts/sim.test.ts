@@ -119,6 +119,7 @@ describe('集計と判定', () => {
       stars: { drawnSum: 0, shownSum: 0, mismatches: 0, count: 0 },
       weaknessOffered: { turns: 0, offered: 0 },
       capped: false,
+      whistleBlows: 0,
       finalSave: newSave({ id: 's', now: 0, name: 's', difficulty: 'relaxed', display: 'kanji' }),
     })
     const stats = aggregate([result(0, 2), result(1, 0), result(3, 0), result(5, 1)])

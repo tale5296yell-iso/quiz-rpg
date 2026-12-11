@@ -560,7 +560,8 @@ export function battleView(save: Save, ctx: GameContext): BattleView | null {
     combo: run.combo,
     prepared:
       battle.prepared === null ? null : { kind: battle.prepared.kind, by: battle.prepared.by },
-    coverBy: battle.cover?.by ?? null,
+    // かばう の子が気絶していたら、敵の番では かばわない（run.ts の enemyTurn は気絶した子を除く。実装レビュー）
+    coverBy: coverer(battle.cover, members),
     danger: isHpDanger(save, ctx),
     charging: battle.charging,
     sweepComing: sweepComing(monster, battle.enemyTurns, battle.charging, ctx.balance),
@@ -634,4 +635,10 @@ export function visibleTipIds(save: Save, ctx: GameContext): string[] {
   const view = battleView(save, ctx)
   const tipId = view?.bubble?.tipId ?? null
   return tipId === null ? [] : [tipId]
+}
+
+/** 敵の番で かばう 仲間（気絶していない子だけ。run.ts の enemyTurn と同じ決め方） */
+function coverer(cover: BattleState['cover'], members: readonly MemberView[]): string | null {
+  if (cover === null) return null
+  return members.some((m) => m.id === cover.by && !m.fainted) ? cover.by : null
 }

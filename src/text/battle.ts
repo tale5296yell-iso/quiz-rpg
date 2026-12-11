@@ -46,6 +46,9 @@ export const BATTLE = {
   winTag: t('label', '{勝|か}ち！'),
   /** 次の札の次へ進む：道の上の札（残り。M19、いその指摘 2026-12-11） */
   roadBoss: t('label', 'つぎは ボス！'),
+  /** 次の札の知恵比べ（敵の番はない。最後の正解の後は仲間になる。M19 の実装レビュー） */
+  tutorialNext: t('bubble', '{次|つぎ}の {問題|もんだい}へ'),
+  joinNext: t('bubble', '<monster>が {仲間|なかま}に なる！'),
   roadLeftBoss: t('label', 'あと <n>{匹|ひき}で ボス'),
   roadLeftClear: t('label', 'あと <n>{匹|ひき}で クリア'),
   playerDefeated: t('bubble', 'みんな {気絶|きぜつ}した…'),

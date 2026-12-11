@@ -12,6 +12,8 @@ const base: NextCardInput = {
   bossNext: false,
   left: 2,
   lastStage: true,
+  tutorialLeft: null,
+  partyDown: false,
 }
 
 describe('nextCard（結果表示・決着の後の次の札）', () => {
@@ -68,6 +70,24 @@ describe('nextCard（結果表示・決着の後の次の札）', () => {
     const stage = nextCard({ ...base, phase: 'won', lastStage: false, left: 1 })
     expect(stage).toMatchObject({ lead: 'flag', tag: 'あと 1{匹|ひき}で クリア' })
     expect(nextCard({ ...base, phase: 'won', lastStage: false, left: 0 })?.tag).toBeNull()
+  })
+
+  it('知恵比べは敵の番がないので、次の問題へ（残りの数）。最後の正解の後は仲間になる', () => {
+    const next = nextCard({ ...base, tutorialLeft: 2 })
+    expect(next).toMatchObject({ tone: 'go', row: { kind: 'none' } })
+    expect(next?.title).toContain('{問題|もんだい}')
+    expect(next?.foot).toContain('2')
+    const join = nextCard({ ...base, tutorialLeft: 0, defeated: true })
+    expect(join).toMatchObject({ tone: 'win', row: { kind: 'none' } })
+    expect(join?.title).toContain('{仲間|なかま}に なる')
+  })
+
+  it('仲間が全員気絶したら、敵の攻撃は出さない（次へで負け）', () => {
+    const card = nextCard({ ...base, partyDown: true, incoming: 'sweep' })
+    expect(card).toMatchObject({ tone: 'enemy', row: { kind: 'none' } })
+    expect(card?.title).toContain('{気絶|きぜつ}')
+    // 倒していれば勝ちが先（次へで勝ちに進む）
+    expect(nextCard({ ...base, partyDown: true, defeated: true })?.tone).toBe('win')
   })
 
   it('ジャンル選び・出題中は札を出さない', () => {

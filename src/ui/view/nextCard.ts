@@ -60,11 +60,16 @@ export type NextCardInput = {
   readonly left: number | null
   /** 最後のステージ（奥にボスがいる）か。終点が王冠か旗か */
   readonly lastStage: boolean
+  /** 知恵比べなら、仲間になるまでの残りの問題の数（敵の番はない） */
+  readonly tutorialLeft: number | null
+  /** 仲間が全員気絶した（次へで負けに進む。敵の番はない） */
+  readonly partyDown: boolean
 }
 
 /** 結果表示・決着の後でなければ null */
 export function nextCard(input: NextCardInput): NextCardView | null {
   const label = say(BATTLE.next)
+  if (input.phase === 'result' && input.tutorialLeft !== null) return tutorialCard(input, label)
   if (input.phase === 'result' && input.defeated) {
     return {
       tone: 'win',
@@ -72,6 +77,17 @@ export function nextCard(input: NextCardInput): NextCardView | null {
       title: say(BATTLE.defeated, { monster: input.monster }),
       row: { kind: 'win' },
       tag: say(BATTLE.winTag),
+      foot: null,
+      label,
+    }
+  }
+  if (input.phase === 'result' && input.partyDown) {
+    return {
+      tone: 'enemy',
+      lead: 'enemy',
+      title: say(BATTLE.playerDefeated),
+      row: { kind: 'none' },
+      tag: null,
       foot: null,
       label,
     }
@@ -101,6 +117,30 @@ export function nextCard(input: NextCardInput): NextCardView | null {
     }
   }
   return null
+}
+
+/** 知恵比べ：敵の番はないので、次の問題へ（残りの数を添える）。最後の正解の後は仲間になる */
+function tutorialCard(input: NextCardInput, label: string): NextCardView {
+  if (input.defeated) {
+    return {
+      tone: 'win',
+      lead: 'enemy',
+      title: say(BATTLE.joinNext, { monster: input.monster }),
+      row: { kind: 'none' },
+      tag: null,
+      foot: null,
+      label,
+    }
+  }
+  return {
+    tone: 'go',
+    lead: 'enemy',
+    title: say(BATTLE.tutorialNext),
+    row: { kind: 'none' },
+    tag: null,
+    foot: say(BATTLE.tutorialLeft, { n: input.tutorialLeft ?? 0 }),
+    label,
+  }
 }
 
 function enemyCard(input: NextCardInput, label: string): NextCardView {

@@ -210,8 +210,8 @@ export function BattleScene({
   )
 }
 
-/** 進み具合の丸：倒したザコは金、今の位置は白、最後に王冠（ボス）か旗（ステージクリア）。次の札（NextCard）でも使う */
-export function ProgressPips({
+/** 進み具合の丸：倒したザコは金、今の位置は白、最後に王冠（ボス）か旗（ステージクリア） */
+function ProgressPips({
   view,
   className = '',
 }: {

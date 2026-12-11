@@ -38,7 +38,10 @@ export function NextCard({
         <span className="nc-title ruby-lines">
           <Ruby text={card.title} mode={mode} />
         </span>
-        <span className="nc-stage" aria-hidden="true">
+        <span
+          className={`nc-stage ${row.kind === 'none' ? 'nc-stage-solo' : ''}`}
+          aria-hidden="true"
+        >
           {row.kind === 'progress' ? (
             <Road
               view={view}

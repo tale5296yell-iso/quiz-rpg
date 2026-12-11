@@ -1402,6 +1402,13 @@
   gap: 8px;
   min-height: 60px;
 }
+/* 中段が絵だけ（知恵比べ・全員気絶・ためる番）のときは、絵を中央に */
+.nc-stage.nc-stage-solo {
+  justify-content: center;
+}
+.nc-stage-solo .nc-mid {
+  display: none;
+}
 .nc-lead {
   position: relative;
   flex: none;

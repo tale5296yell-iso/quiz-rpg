@@ -150,6 +150,8 @@ export function BattleScreen(props: PlayProps) {
           bossNext,
           left,
           lastStage,
+          tutorialLeft: view.tutorialLeft,
+          partyDown: view.members.length > 0 && view.members.every((m) => m.fainted),
         })
   const onNext = guard(() => sendGame(dispatch, save, [{ type: 'next' }]))
 

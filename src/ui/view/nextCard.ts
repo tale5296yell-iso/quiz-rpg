@@ -5,9 +5,11 @@
 //   下段＝左に一言（ボスまでの残り）、右に「次へ ▼」。
 // 札を押しても、窓を押しても次へ進む。ここは中身を決めるだけ（表示は screens/battle/NextCard.tsx）。
 
+import type { VictoryGain } from '../../game/party.ts'
 import type { BattlePhase } from '../../game/types.ts'
 import { BATTLE } from '../../text/battle.ts'
 import { say } from '../../text/entry.ts'
+import { OUTCOME } from '../../text/screens.ts'
 
 /** 札の色：倒した＝金、敵の番＝赤、次へ進む＝青 */
 export type NextCardTone = 'win' | 'enemy' | 'go'
@@ -23,6 +25,7 @@ export type NextCardLead = 'enemy' | 'flag' | 'crown'
 export type NextCardRow =
   | { readonly kind: 'aim'; readonly aim: 'one' | 'all' | 'cover'; readonly shield: boolean }
   | { readonly kind: 'win' }
+  | { readonly kind: 'gain'; readonly gains: readonly VictoryGain[] }
   | { readonly kind: 'progress' }
   | { readonly kind: 'none' }
 
@@ -64,12 +67,31 @@ export type NextCardInput = {
   readonly tutorialLeft: number | null
   /** 仲間が全員気絶した（次へで負けに進む。敵の番はない） */
   readonly partyDown: boolean
+  /** ザコへの とどめ：つれている子ごとの見込みと、倒した後の残り（outcomeView の zakoWinPreview）。ほかは null */
+  readonly zakoWin: { readonly gains: readonly VictoryGain[]; readonly left: number } | null
+  /** 珍しいモンスター（見出しを変える） */
+  readonly rare: boolean
 }
 
 /** 結果表示・決着の後でなければ null */
 export function nextCard(input: NextCardInput): NextCardView | null {
   const label = say(BATTLE.next)
   if (input.phase === 'result' && input.tutorialLeft !== null) return tutorialCard(input, label)
+  // ザコへの とどめ（いその案 2026-12-11）：仲間の顔を真ん中に、顔の下に経験値と上がった Lv。
+  // 倒した後のまとめは出さず、この札から次の場面へ進む。左下にステージの残り
+  if (input.phase === 'result' && input.defeated && input.zakoWin !== null) {
+    return {
+      tone: 'win',
+      lead: 'enemy',
+      title: input.rare
+        ? say(OUTCOME.rareDefeated)
+        : say(BATTLE.defeated, { monster: input.monster }),
+      row: { kind: 'gain', gains: input.zakoWin.gains },
+      tag: null,
+      foot: roadTag({ ...input, bossNext: false, left: input.zakoWin.left }),
+      label,
+    }
+  }
   if (input.phase === 'result' && input.defeated) {
     return {
       tone: 'win',

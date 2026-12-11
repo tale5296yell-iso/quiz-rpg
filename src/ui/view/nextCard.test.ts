@@ -14,6 +14,8 @@ const base: NextCardInput = {
   lastStage: true,
   tutorialLeft: null,
   partyDown: false,
+  zakoWin: null,
+  rare: false,
 }
 
 describe('nextCard（結果表示・決着の後の次の札）', () => {
@@ -88,6 +90,22 @@ describe('nextCard（結果表示・決着の後の次の札）', () => {
     expect(card?.title).toContain('{気絶|きぜつ}')
     // 倒していれば勝ちが先（次へで勝ちに進む）
     expect(nextCard({ ...base, partyDown: true, defeated: true })?.tone).toBe('win')
+  })
+
+  it('ザコへの とどめは、仲間ごとの経験値と上がる Lv、左下にステージの残り', () => {
+    const gains = [
+      { id: 'a', exp: 9, levelTo: null },
+      { id: 'b', exp: 9, levelTo: 4 },
+    ]
+    const card = nextCard({ ...base, defeated: true, zakoWin: { gains, left: 1 } })
+    expect(card).toMatchObject({ tone: 'win', row: { kind: 'gain', gains }, tag: null })
+    expect(card?.foot).toBe('あと 1{匹|ひき}で ボス')
+    expect(nextCard({ ...base, defeated: true, zakoWin: { gains, left: 0 } })?.foot).toBe(
+      'つぎは ボス！',
+    )
+    expect(
+      nextCard({ ...base, defeated: true, rare: true, zakoWin: { gains, left: 1 } })?.title,
+    ).toContain('{珍|めずら}しい')
   })
 
   it('ジャンル選び・出題中は札を出さない', () => {

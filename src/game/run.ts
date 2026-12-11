@@ -32,13 +32,13 @@ import {
   activeMembers,
   allFainted,
   companionInfo,
-  expRateOf,
   freshMembers,
   healedMembers,
   isFainted,
   isPassiveSkill,
   type Member,
   partyHpTotals,
+  victoryExp,
 } from './party.ts'
 import { spellsLearnedBetween, unlockedAreaIds } from './progression.ts'
 import {
@@ -935,7 +935,7 @@ function gainExp(
   ctx: GameContext,
 ): { save: Save; run: RunState; events: GameEvent[] } {
   const { balance } = ctx
-  const full = floorByRate(amount, expRateOf(save, run.members, ctx))
+  const full = victoryExp(save, run.members, amount, ctx)
   // 経験値が0なら expGained を出さない（画面に「0 けいけんち」と出さないため）
   if (full === 0) return { save, run, events: [] }
   const half = floorByRate(full, balance.party.notTakenExpRate)

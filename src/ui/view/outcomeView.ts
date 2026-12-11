@@ -6,7 +6,7 @@ import type { GameEvent, RecordField, Save } from '../../data/saveSchema.ts'
 import type { Area, Monster } from '../../data/schema.ts'
 import type { GameContext } from '../../game/context.ts'
 import { enemyStats } from '../../game/enemy.ts'
-import { companionExp, companionInfo } from '../../game/party.ts'
+import { companionExp, companionInfo, type VictoryGain, victoryGains } from '../../game/party.ts'
 import { levelProgress, nextLevelExp } from '../../game/progression.ts'
 import {
   bestiarySummary,
@@ -246,4 +246,38 @@ export function nextPrompt(
           ? null
           : say(last ? BATTLE.bossAhead : BATTLE.stageAhead, { n: zakoWin.left })
   return { label: say(zakoWin.bossNext ? OUTCOME.advanceBoss : OUTCOME.advance), info }
+}
+
+/**
+ * ザコへの とどめの結果表示で、次の札に出す見込み（いその案 2026-12-11：倒した後のまとめを出さず、1回の［次へ］で進む）。
+ * gains はつれている子ごとの経験値と上がる Lv（勝ちの処理と同じ式）、left は倒した後のステージの残り。
+ * skipSummary は、倒した後のまとめを飛ばして次の場面へ進んでよいか（ステージクリアになるときは、
+ * ［次へ］の2回目でステージクリアの画面が出るので飛ばさない）。ボス・知恵比べ・とどめでないときは null
+ */
+export function zakoWinPreview(
+  save: Save,
+  ctx: GameContext,
+): {
+  readonly gains: readonly VictoryGain[]
+  readonly left: number
+  readonly lastStage: boolean
+  readonly skipSummary: boolean
+} | null {
+  const run = save.run
+  const battle = run?.battle
+  if (run === null || battle === null || battle === undefined) return null
+  if (battle.phase !== 'result' || battle.enemyHp !== 0 || battle.isBoss || battle.isTutorial) {
+    return null
+  }
+  const monster = ctx.index.monsterById.get(battle.monsterId)
+  const area = ctx.index.areaById.get(run.areaId)
+  if (monster === undefined || area === undefined) return null
+  const left = zakoLeftInStage(area, run.stageIndex, run.defeatedCount + 1)
+  const lastStage = isLastStage(area, run.stageIndex)
+  return {
+    gains: victoryGains(save, run.members, monster.exp, ctx),
+    left,
+    lastStage,
+    skipSummary: lastStage || left > 0,
+  }
 }

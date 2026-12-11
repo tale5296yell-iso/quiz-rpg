@@ -14,6 +14,7 @@ import {
   nextPrompt,
   outcomeView,
   zakoLeft,
+  zakoWinPreview,
 } from '../../view/outcomeView.ts'
 import { canAutoNext } from '../../view/sceneView.ts'
 import { missionsNow } from '../../view/stageView.ts'
@@ -127,6 +128,8 @@ export function BattleScreen(props: PlayProps) {
       ? nextPrompt(won ? { bossNext, left, lastStage } : null)
       : null
   const defeatedNow = view.result?.defeated ?? false
+  // ザコへの とどめの見込み（仲間ごとの経験値・上がる Lv・倒した後の残り。いその案 2026-12-11）
+  const winPreview = prompt === null ? null : zakoWinPreview(save, ctx)
   const card =
     prompt === null
       ? null
@@ -152,8 +155,17 @@ export function BattleScreen(props: PlayProps) {
           lastStage,
           tutorialLeft: view.tutorialLeft,
           partyDown: view.members.length > 0 && view.members.every((m) => m.fainted),
+          zakoWin: winPreview === null ? null : { gains: winPreview.gains, left: winPreview.left },
+          rare: view.rare,
         })
-  const onNext = guard(() => sendGame(dispatch, save, [{ type: 'next' }]))
+  // ザコへの とどめは、倒した後のまとめを飛ばして次の場面へ（1回の［次へ］。ステージクリアになるときは飛ばさない）
+  const onNext = guard(() =>
+    sendGame(
+      dispatch,
+      save,
+      winPreview?.skipSummary === true ? [{ type: 'next' }, { type: 'next' }] : [{ type: 'next' }],
+    ),
+  )
 
   // 帯に出す仲間（再生中は cue の顔ぶれ。知恵比べで「なかまに なった！」より先に顔が出ないように）
   const shownMembers =

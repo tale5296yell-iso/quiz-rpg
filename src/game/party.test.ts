@@ -27,6 +27,7 @@ import {
   isEvolved,
   type Member,
   skillCooldown,
+  victoryGains,
 } from './party.ts'
 import { HP_TYPES } from './types.ts'
 
@@ -265,6 +266,27 @@ describe('経験値の配り方と けいけんアップ（expRateOf）', () => 
     expect(gainedOf(won)).toBe(Math.floor(monster.exp * expUp.rate))
     // 気絶していても、つれている子は全部もらう
     expect(expOf(won, EXP_UP)).toBe(Math.floor(monster.exp * expUp.rate))
+  })
+
+  it('victoryGains（次の札の見込み）は、勝った後に実際に足される経験値と上がる Lv に一致する', () => {
+    const save = withCompanions(
+      [
+        { id: FIRST_COMPANION, exp: expAt(2) - 1 },
+        { id: EXP_UP, exp: 0 },
+      ],
+      [FIRST_COMPANION, EXP_UP],
+    )
+    const before = finishingBlow(save)
+    const monster = monsterOf(battleOf(before).monsterId)
+    const gains = victoryGains(before, runOf(before).members, monster.exp, ctx)
+    const won = act(before, { type: 'next' }, ctx)
+    for (const g of gains) {
+      expect((expOf(won, g.id) ?? 0) - (expOf(before, g.id) ?? 0)).toBe(g.exp)
+      const up = won.events.find((e) => e.type === 'levelUp' && e.companionId === g.id)
+      expect(up?.type === 'levelUp' ? up.to : null).toBe(g.levelTo)
+    }
+    // あと1で Lv2 の子は上がる
+    expect(gains.find((g) => g.id === FIRST_COMPANION)?.levelTo).toBe(2)
   })
 
   it('つれていない けいけんアップ は効かない', () => {

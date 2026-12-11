@@ -6,7 +6,11 @@
 
 import { toPlainText } from '../../../data/furigana.ts'
 import type { ArtCatalog } from '../../../data/schema.ts'
+import type { VictoryGain } from '../../../game/party.ts'
 import type { DisplayMode } from '../../../game/types.ts'
+import { BATTLE } from '../../../text/battle.ts'
+import { say } from '../../../text/entry.ts'
+import { OUTCOME } from '../../../text/screens.ts'
 import { Icon } from '../../components/Icon.tsx'
 import { MonsterFace } from '../../components/MonsterFace.tsx'
 import { Ruby } from '../../components/Ruby.tsx'
@@ -42,7 +46,9 @@ export function NextCard({
           className={`nc-stage ${row.kind === 'none' ? 'nc-stage-solo' : ''}`}
           aria-hidden="true"
         >
-          {row.kind === 'progress' ? (
+          {row.kind === 'gain' ? (
+            <Gains gains={row.gains} view={view} catalog={catalog} mode={mode} />
+          ) : row.kind === 'progress' ? (
             <Road
               view={view}
               end={card.lead === 'enemy' ? 'flag' : card.lead}
@@ -209,6 +215,53 @@ function Road({
       <span className={`nc-road-end ${nowAt === -1 ? 'nc-road-end-now' : ''}`}>
         <Icon name={end} />
       </span>
+    </span>
+  )
+}
+
+/**
+ * ザコへの とどめ（いその案 2026-12-11）：つれている子の顔を真ん中に並べ、顔の下に もらう経験値、
+ * Lv が上がる子は その下に緑で「Lv○に アップ！」（3匹とも同じ量なので、差は Lv で見せる）
+ */
+function Gains({
+  gains,
+  view,
+  catalog,
+  mode,
+}: {
+  readonly gains: readonly VictoryGain[]
+  readonly view: BattleView
+  readonly catalog: ArtCatalog
+  readonly mode: DisplayMode
+}) {
+  return (
+    <span className="nc-gains">
+      {gains.map((g) => {
+        const member = view.members.find((m) => m.id === g.id)
+        if (member === undefined) return null
+        return (
+          <span key={g.id} className={`nc-gain ${g.levelTo !== null ? 'nc-gain-up' : ''}`}>
+            <span className="nc-face nc-face-cheer">
+              <span className="nc-face-pic">
+                <MonsterFace
+                  art={member.monster.art}
+                  catalog={catalog}
+                  label={toPlainText(member.monster.name)}
+                  className="face-art face-emoji"
+                />
+              </span>
+            </span>
+            <span className="nc-gain-exp">
+              <Ruby text={say(OUTCOME.expValue, { exp: g.exp })} mode={mode} />
+            </span>
+            {g.levelTo !== null ? (
+              <span className="nc-gain-lv ruby-lines">
+                <Ruby text={say(BATTLE.gainLevelUp, { level: g.levelTo })} mode={mode} />
+              </span>
+            ) : null}
+          </span>
+        )
+      })}
     </span>
   )
 }

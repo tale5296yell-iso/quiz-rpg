@@ -48,6 +48,8 @@ export const BATTLE = {
   roadBoss: t('label', 'つぎは ボス！'),
   /** 次の札の知恵比べ（敵の番はない。最後の正解の後は仲間になる。M19 の実装レビュー） */
   tutorialNext: t('bubble', '{次|つぎ}の {問題|もんだい}へ'),
+  /** ザコを倒した札：顔の下の、上がった Lv（いその案 2026-12-11） */
+  gainLevelUp: t('label', 'Lv<level>に アップ！'),
   joinNext: t('bubble', '<monster>が {仲間|なかま}に なる！'),
   roadLeftBoss: t('label', 'あと <n>{匹|ひき}で ボス'),
   roadLeftClear: t('label', 'あと <n>{匹|ひき}で クリア'),

@@ -6,6 +6,7 @@ import type { Monster } from '../data/schema.ts'
 import type { Balance } from './balance.ts'
 import type { GameContext } from './context.ts'
 import { levelFromExp } from './progression.ts'
+import { floorByRate } from './rate.ts'
 import {
   type ActiveSkillId,
   type CompanionSkillId,
@@ -138,6 +139,37 @@ export function expRateOf(save: Save, members: readonly Member[], ctx: GameConte
     rate = Math.max(rate, info.evolved ? s.evolvedRate : s.rate)
   }
   return rate
+}
+
+/** 勝ったときに、つれている子が1匹ずつ もらう経験値（けいけんアップ の倍率を乗せて切り捨て。run.ts の gainExp と同じ） */
+export function victoryExp(
+  save: Save,
+  members: readonly Member[],
+  amount: number,
+  ctx: GameContext,
+): number {
+  return floorByRate(amount, expRateOf(save, members, ctx))
+}
+
+/** 勝ったときの見込み：つれている子ごとの経験値と、上がった後の Lv（上がらなければ null）。結果表示の次の札が使う */
+export type VictoryGain = {
+  readonly id: string
+  readonly exp: number
+  readonly levelTo: number | null
+}
+
+export function victoryGains(
+  save: Save,
+  members: readonly Member[],
+  amount: number,
+  ctx: GameContext,
+): readonly VictoryGain[] {
+  const exp = victoryExp(save, members, amount, ctx)
+  return members.map((m) => {
+    const before = companionLevel(save, m.id, ctx.balance)
+    const after = levelFromExp(companionExp(save, m.id) + exp, ctx.balance)
+    return { id: m.id, exp, levelTo: after > before ? after : null }
+  })
 }
 
 /** 仲間の中で、いちばん高い Lv（仲間がいなければ null。プレイヤーの選択の画面） */

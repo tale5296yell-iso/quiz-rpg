@@ -42,7 +42,8 @@ function ClearScreen({
   const growth = growthRows(view, mode, {
     exp: view.exp,
     spells: true,
-    mpCost: (spell) => ctx.balance.spells[spell].mpCost,
+    cooldown: (spell) => ctx.balance.spells[spell].cooldown,
+    catalog: ctx.content.art,
   })
   let d = growth.next
   return (
@@ -141,7 +142,8 @@ export function VictoryScreen(props: PlayProps) {
   const growth = growthRows(view, mode, {
     exp: view.exp,
     spells: false,
-    mpCost: (spell) => ctx.balance.spells[spell].mpCost,
+    cooldown: (spell) => ctx.balance.spells[spell].cooldown,
+    catalog: ctx.content.art,
   })
   return (
     <OverScreen area={area} isBoss={false} catalog={ctx.content.art} ray>
@@ -157,7 +159,7 @@ export function VictoryScreen(props: PlayProps) {
             <SpellCard
               key={spell}
               spell={spell}
-              mpCost={ctx.balance.spells[spell].mpCost}
+              cooldown={ctx.balance.spells[spell].cooldown}
               mode={mode}
               size="big"
               note={i === view.spellsLearned.length - 1 ? say(OUTCOME.noAttack) : undefined}

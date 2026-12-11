@@ -43,8 +43,10 @@ function spotTargets(kind: TransitionKind, areaId: string | null): readonly stri
   return kind === 'enter' ? ['.sheetm', ...spot] : spot
 }
 
+// ステージを選ぶ画面へは、押したエリアへ寄る（途中の冒険が別のエリアに残っていても。いその指摘 2026-12-11：
+// どのエリアを押しても、続きの残る洞窟へ寄っていた）
 const areaOf = (state: AppState): string | null =>
-  currentSave(state)?.run?.areaId ?? (state.route === 'stages' ? state.stageAreaId : null)
+  state.route === 'stages' ? state.stageAreaId : (currentSave(state)?.run?.areaId ?? null)
 
 /**
  * 寄る先（targets の最初に見つかった要素の真ん中）を、画面の要素の中での割合と、画面の上での位置で CSS の変数に書く。

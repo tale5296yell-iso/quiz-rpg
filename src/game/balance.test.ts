@@ -33,30 +33,38 @@ describe('BALANCE の整合', () => {
     }
   })
 
-  it('実装済みの呪文（v0.3 より前）は、今のレベル上限までに覚える', () => {
+  it('いそ の スキルは、クールタイムが1以上で、はじめの2つ（いやし・みやぶる）は はじめから覚えている（M19 の K2）', () => {
     for (const id of SPELL_IDS) {
-      const spell = BALANCE.spells[id]
-      expect(spell.mpCost).toBeGreaterThan(0)
-      if (spell.since !== 'v0.3') {
-        expect(spell.learnLevel).toBeLessThanOrEqual(BALANCE.expTable.length)
+      expect(BALANCE.spells[id].cooldown).toBeGreaterThanOrEqual(1)
+    }
+    expect(BALANCE.spells.iyashi.learnAfterClears).toBe(0)
+    expect(BALANCE.spells.miyaburu.learnAfterClears).toBe(0)
+  })
+
+  it('仲間のスキルは、進化すると クールタイムが短くなるか変わらない（N12）', () => {
+    for (const skill of Object.values(BALANCE.party.skills)) {
+      if ('cooldown' in skill) {
+        expect(skill.cooldown).toBeGreaterThanOrEqual(1)
+        expect(skill.evolvedCooldown).toBeLessThanOrEqual(skill.cooldown)
       }
     }
   })
 
-  it('Lv1 で使える呪文の消費MPが、Lv1 の最大MP以下', () => {
-    for (const id of SPELL_IDS) {
-      const spell = BALANCE.spells[id]
-      if (spell.learnLevel === 1) {
-        expect(spell.mpCost).toBeLessThanOrEqual(BALANCE.player.baseMp)
-      }
-    }
+  it('HP の型は じょうぶ ≧ ふつう ≧ きゃしゃ（base と perLevel の両方）', () => {
+    const { sturdy, normal, frail } = BALANCE.party.hpTypes
+    expect(sturdy.base).toBeGreaterThanOrEqual(normal.base)
+    expect(normal.base).toBeGreaterThanOrEqual(frail.base)
+    expect(sturdy.perLevel).toBeGreaterThanOrEqual(normal.perLevel)
+    expect(normal.perLevel).toBeGreaterThanOrEqual(frail.perLevel)
   })
 
-  it('ひっさつ と ひのたま の値が正しい範囲にある', () => {
-    expect(BALANCE.special.gaugeMax).toBeGreaterThanOrEqual(1)
-    expect(BALANCE.special.multiplier).toBeGreaterThan(1)
-    expect(BALANCE.spells.hinotama.plus).toBeGreaterThan(0)
-    expect(BALANCE.spells.hinotama.multiplier).toBeGreaterThan(1)
+  it('敵の強さの倍率は、のんびり が 1 で、難易度が上がるほど下がらない（M19 の D13）', () => {
+    const { relaxed, normal, challenge } = BALANCE.enemyScale
+    expect(relaxed).toEqual({ hp: 1, attack: 1 })
+    expect(normal.hp).toBeGreaterThanOrEqual(relaxed.hp)
+    expect(challenge.hp).toBeGreaterThanOrEqual(normal.hp)
+    expect(normal.attack).toBeGreaterThanOrEqual(relaxed.attack)
+    expect(challenge.attack).toBeGreaterThanOrEqual(normal.attack)
   })
 
   it('ジャンルの候補の数は、2以上12以下', () => {

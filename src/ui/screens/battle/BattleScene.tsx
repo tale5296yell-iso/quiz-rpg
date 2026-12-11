@@ -1,4 +1,5 @@
-// 戦闘の舞台（M9 の D2・D5）：背景の絵、敵、名札と弱点、敵の HP、進み具合、設定、舞台の上の案内、敵のまわりの演出。
+// 戦闘の舞台（M9 の D2・D5、M19 の D11）：背景の絵、敵、名札と弱点・とくい、敵の HP（知恵比べは「あと ○問」）、
+// 進み具合、設定、舞台の上の案内、敵のまわりの演出。仲間の顔は舞台に重ねず、すぐ下の なかまの帯に出す。
 // 判断は battleView・sceneView（純粋関数）。ここは表示に徹する。
 
 import type { ReactNode } from 'react'
@@ -53,12 +54,23 @@ export function BattleScene({
   corner,
 }: Props) {
   const isBoss = view.battle.isBoss
-  const look = enemyLook(cue, cueIndex, enemyHp, isBoss)
+  const look = enemyLook(
+    cue,
+    cueIndex,
+    enemyHp,
+    isBoss,
+    view.battle.isTutorial,
+    view.battle.phase === 'won',
+  )
   const url = backdropUrl(backdrop, ART_URLS)
   const revealing = cue?.kind === 'weaknessRevealed' || cue?.kind === 'miyaburu'
   const weaknessGlow = (cue === null && view.highlight === 'weaknessField') || revealing
+  // 敵の得意（N13）：再生中は cue の値（判明の cue より先に変わらないように）
+  const favorite =
+    cue === null ? view.enemyFavorite : cue.favoriteKnown ? view.monster.favorite : null
   const stages = view.progress.stages
-  const beatenNow = cue === null && enemyHp === 0
+  // 知恵比べは倒さないので、倒れたときの光の粒は出さない
+  const beatenNow = cue === null && enemyHp === 0 && !view.battle.isTutorial
   return (
     <div className="scene">
       {url !== null ? (
@@ -99,15 +111,50 @@ export function BattleScene({
               <b className="known">
                 <GenreIcon genre={weakness} />
               </b>
-              <Ruby text={say(GENRE_TEXT[weakness].name)} mode={mode} />
+              <span className="sr-only">{toPlainText(say(GENRE_TEXT[weakness].name))}</span>
             </>
           )}
         </span>
+        {view.tutorialLeft === null ? (
+          <span className="plate-wk plate-fav">
+            <Ruby text={say(BATTLE.favorite)} mode={mode} />
+            {favorite === null ? (
+              <b>?</b>
+            ) : (
+              <>
+                <b className="known">
+                  <GenreIcon genre={favorite} />
+                </b>
+                <span className="sr-only">{toPlainText(say(GENRE_TEXT[favorite].name))}</span>
+              </>
+            )}
+          </span>
+        ) : null}
       </div>
 
-      <div className="ehp">
-        <Bar value={enemyHp} max={view.monster.hp} tone="enemy" lag />
-      </div>
+      {view.tutorialLeft === null ? (
+        <div className="ehp">
+          <Bar value={enemyHp} max={view.enemyMaxHp} tone="enemy" lag />
+        </div>
+      ) : (
+        // 知恵比べ（M19 の D9）：HP のバーの代わりに「あと ○問」の印（〇〇〇。残りは白、取った分は金）
+        <div
+          className="ehp ehp-quiz"
+          role="img"
+          aria-label={toPlainText(say(BATTLE.tutorialLeft, { n: enemyHp }))}
+        >
+          {Array.from({ length: view.enemyMaxHp }, (_, i) => (
+            <i
+              // biome-ignore lint/suspicious/noArrayIndexKey: 印の位置そのものが識別子
+              key={i}
+              className={i < view.enemyMaxHp - enemyHp ? 'done' : ''}
+            />
+          ))}
+          <small>
+            <Ruby text={say(BATTLE.tutorialLeft, { n: enemyHp })} mode={mode} />
+          </small>
+        </div>
+      )}
 
       {/* 進み具合：倒したザコは金、今の位置は白、最後に王冠（ボス）か旗（ステージクリア）。案内が出ている間は案内に場所を譲る */}
       {tip !== null ? null : (
@@ -133,7 +180,9 @@ export function BattleScene({
         </div>
       )}
 
-      <div className={`mon-stage ${isBoss ? 'mon-stage-boss' : ''}`}>
+      <div
+        className={`mon-stage ${isBoss ? 'mon-stage-boss' : ''} ${look.join === 'joining' ? 'mon-join' : ''} ${look.join === 'gone' ? 'mon-gone' : ''}`}
+      >
         {/* レアモンスター（M16 の D3）：まわりに金のきらめきを小さく続ける（倒れたら消す） */}
         {view.rare && !beatenNow ? (
           <span className="mon-rare" aria-hidden="true">

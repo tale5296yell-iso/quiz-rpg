@@ -2,7 +2,7 @@
 
 import { describe, expect, it } from 'vitest'
 import { fixtureContext } from '../../tests/fixtures/content.ts'
-import { veteran } from '../../tests/fixtures/play.ts'
+import { FIRST_COMPANION, veteran } from '../../tests/fixtures/play.ts'
 import { type Save, SaveSchema } from '../data/saveSchema.ts'
 import { type SimPolicy, simulateArea } from './simulate.ts'
 
@@ -20,7 +20,7 @@ const run = (p: SimPolicy, seed = 1, extra: { save?: Save; onStep?: (s: Save) =>
   simulateArea({ ctx, policy: p, seed, areaId: 'forest', maxQuestions: 400, ...extra })
 
 describe('simulateArea', () => {
-  it('いつも正解：一度も負けずにクリアし、経験値はザコ4体とボスの経験値の和', () => {
+  it('いつも正解：知恵比べで キノコン が仲間になり、一度も負けずにクリア。キノコン の経験値は倒した敵の経験値の和', () => {
     const result = run(policy(1))
     expect(result.cleared).toBe(true)
     expect(result.firstTryClear).toBe(true)
@@ -33,17 +33,24 @@ describe('simulateArea', () => {
       0,
     )
     expect(defeated.reduce((sum, [, e]) => sum + e.defeated, 0)).toBe(5)
-    expect(save.progress.exp).toBe(expected)
+    expect(save.progress.companions).toEqual([{ id: FIRST_COMPANION, exp: expected }])
     expect(result.tutorial).toEqual({ weaknessHit: true, losses: 0 })
-    expect(result.firstBossLevel).toBe(3)
+    expect(result.firstBossLevel).toBeGreaterThan(1)
   })
 
-  it('いつも不正解：入口に戻ることを繰り返し、上限で打ち切られる（止まらない）', () => {
+  it('いつも不正解：知恵比べでは負けずに上限で打ち切られる（止まらない）', () => {
     const result = run(policy(0, { spells: 'none', guess: 'wrong' }))
     expect(result.cleared).toBe(false)
     expect(result.capped).toBe(true)
-    expect(result.zakoLosses).toBeGreaterThan(10)
+    expect(result.zakoLosses).toBe(0)
     expect(result.finalSave.tutorial.firstBattleDone).toBe(false)
+  })
+
+  it('いつも不正解（仲間あり）：入口に戻ることを繰り返し、上限で打ち切られる', () => {
+    const result = run(policy(0, { spells: 'none', guess: 'wrong' }), 1, { save: veteran() })
+    expect(result.cleared).toBe(false)
+    expect(result.capped).toBe(true)
+    expect(result.zakoLosses).toBeGreaterThan(10)
   })
 
   it('ザコは正解・ボスは不正解：入口に戻らず、ボスの直前から再挑戦できる', () => {

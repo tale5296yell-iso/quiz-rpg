@@ -197,9 +197,10 @@
 /* モンスターの影絵：絵の形の mask（図鑑の未遭遇と同じ見た目）。足もとを出会いの位置に置き、しげみから跳ね出す */
 .fw-shadow {
   position: absolute;
-  left: -32px;
+  /* ザコの絵と合わせて少し小さく（いその指摘、2026-12-11。64px → 58px） */
+  left: -29px;
   bottom: 0;
-  width: 64px;
+  width: 58px;
   background: #1c1424;
   -webkit-mask-size: contain;
   mask-size: contain;

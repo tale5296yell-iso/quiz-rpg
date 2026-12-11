@@ -1,0 +1,308 @@
+{
+  "id": "v2-production-cleared",
+  "schemaVersion": 6,
+  "updatedAt": 0,
+  "profile": {
+    "name": "テスト",
+    "difficulty": "relaxed",
+    "display": "kanji",
+    "createdAt": 0
+  },
+  "progress": {
+    "exp": 55,
+    "clearedAreaIds": ["forest"],
+    "lossStreaks": {},
+    "reachedStage": {},
+    "lastAreaId": "forest"
+  },
+  "run": {
+    "areaId": "forest",
+    "stageIndex": 4,
+    "zakoIds": ["fukuron-forest", "nossori-forest", "bunbun-forest", "donguri-forest"],
+    "defeatedCount": 0,
+    "hp": 40,
+    "mp": 8,
+    "combo": 0,
+    "gauge": 0,
+    "recentQuestionIds": ["eigo-0027"],
+    "questionsAnswered": 1,
+    "damageTaken": 2,
+    "bestComboInRun": 0,
+    "stageAnswers": [
+      {
+        "genre": "eigo",
+        "stars": 1,
+        "correct": false,
+        "weakness": false,
+        "special": false
+      }
+    ],
+    "battle": {
+      "monsterId": "fukuron-forest",
+      "isBoss": false,
+      "isTutorial": false,
+      "enemyHp": 7,
+      "damageDealt": 0,
+      "weaknessHit": false,
+      "difficulty": "relaxed",
+      "phase": "result",
+      "genreOptions": [
+        {
+          "genre": "eigo",
+          "stars": 1
+        },
+        {
+          "genre": "sports",
+          "stars": 2
+        },
+        {
+          "genre": "tabemono",
+          "stars": 1
+        },
+        {
+          "genre": "norimono",
+          "stars": 4
+        }
+      ],
+      "questionCount": 1,
+      "current": {
+        "question": {
+          "id": "eigo-0027",
+          "genre": "eigo",
+          "stars": 1,
+          "text": "「{星|ほし}」は {英語|えいご}で {何|なん}と {言|い}う？",
+          "correct": "スター",
+          "wrong": ["ムーン", "サン", "スカイ"],
+          "explanation": "ムーンは {月|つき}、サンは {太陽|たいよう}、スカイは {空|そら}の ことだよ。"
+        },
+        "drawnStars": 1,
+        "choiceOrder": ["ムーン", "サン", "スター", "スカイ"],
+        "removed": [],
+        "answered": "ムーン"
+      },
+      "prepared": null,
+      "shield": false,
+      "rerolled": false,
+      "enemyTurns": 0,
+      "charging": false
+    },
+    "rngState": 1007906559
+  },
+  "bestiary": {
+    "kinokon-forest": {
+      "status": "met",
+      "defeated": 1
+    },
+    "donguri-forest": {
+      "status": "met",
+      "defeated": 1
+    },
+    "hanapyon-forest": {
+      "status": "met",
+      "defeated": 1
+    },
+    "bunbun-forest": {
+      "status": "met",
+      "defeated": 1
+    },
+    "kumagon-forest": {
+      "status": "met",
+      "defeated": 1
+    },
+    "maimain-forest": {
+      "status": "met",
+      "defeated": 0
+    },
+    "fukuron-forest": {
+      "status": "met",
+      "defeated": 0
+    }
+  },
+  "questions": {
+    "seenIds": [
+      "norimono-0030",
+      "nazonazo-0004",
+      "norimono-0009",
+      "tabemono-0027",
+      "eigo-0019",
+      "sports-0007",
+      "tabemono-0028",
+      "geijutsu-0009",
+      "norimono-0029",
+      "eigo-0009",
+      "rika-0033",
+      "tabemono-0012",
+      "tabemono-0015",
+      "norimono-0004",
+      "rika-0030",
+      "rika-0005",
+      "geijutsu-0033",
+      "rika-0006",
+      "nazonazo-0014",
+      "sports-0020",
+      "rika-0002",
+      "eigo-0030",
+      "geijutsu-0001",
+      "chiri-0012",
+      "chiri-0033",
+      "geijutsu-0027",
+      "nazonazo-0007",
+      "geijutsu-0035",
+      "eigo-0027"
+    ],
+    "stats": {
+      "norimono-0030": {
+        "shown": 1,
+        "correct": 1
+      },
+      "nazonazo-0004": {
+        "shown": 1,
+        "correct": 1
+      },
+      "norimono-0009": {
+        "shown": 1,
+        "correct": 1
+      },
+      "tabemono-0027": {
+        "shown": 1,
+        "correct": 1
+      },
+      "eigo-0019": {
+        "shown": 1,
+        "correct": 1
+      },
+      "sports-0007": {
+        "shown": 1,
+        "correct": 1
+      },
+      "tabemono-0028": {
+        "shown": 1,
+        "correct": 1
+      },
+      "geijutsu-0009": {
+        "shown": 1,
+        "correct": 1
+      },
+      "norimono-0029": {
+        "shown": 1,
+        "correct": 1
+      },
+      "eigo-0009": {
+        "shown": 1,
+        "correct": 1
+      },
+      "rika-0033": {
+        "shown": 1,
+        "correct": 0
+      },
+      "tabemono-0012": {
+        "shown": 1,
+        "correct": 0
+      },
+      "tabemono-0015": {
+        "shown": 1,
+        "correct": 0
+      },
+      "norimono-0004": {
+        "shown": 1,
+        "correct": 0
+      },
+      "rika-0030": {
+        "shown": 1,
+        "correct": 0
+      },
+      "rika-0005": {
+        "shown": 1,
+        "correct": 0
+      },
+      "geijutsu-0033": {
+        "shown": 1,
+        "correct": 0
+      },
+      "rika-0006": {
+        "shown": 1,
+        "correct": 1
+      },
+      "nazonazo-0014": {
+        "shown": 1,
+        "correct": 1
+      },
+      "sports-0020": {
+        "shown": 1,
+        "correct": 1
+      },
+      "rika-0002": {
+        "shown": 1,
+        "correct": 1
+      },
+      "eigo-0030": {
+        "shown": 1,
+        "correct": 1
+      },
+      "geijutsu-0001": {
+        "shown": 1,
+        "correct": 1
+      },
+      "chiri-0012": {
+        "shown": 1,
+        "correct": 1
+      },
+      "chiri-0033": {
+        "shown": 1,
+        "correct": 1
+      },
+      "geijutsu-0027": {
+        "shown": 1,
+        "correct": 1
+      },
+      "nazonazo-0007": {
+        "shown": 1,
+        "correct": 1
+      },
+      "geijutsu-0035": {
+        "shown": 1,
+        "correct": 0
+      },
+      "eigo-0027": {
+        "shown": 1,
+        "correct": 0
+      }
+    }
+  },
+  "records": {
+    "forest": {
+      "clears": 1,
+      "stages": {},
+      "boss": {
+        "clears": 1,
+        "bestCombo": 13,
+        "fewestQuestions": null,
+        "noDamageClear": false,
+        "missions": []
+      }
+    }
+  },
+  "tutorial": {
+    "firstBattleDone": true,
+    "seenTips": ["healIntro"]
+  },
+  "events": [
+    {
+      "type": "answered",
+      "correct": false,
+      "choice": "ムーン",
+      "correctChoice": "スター",
+      "comboAfter": 0
+    },
+    {
+      "type": "enemyAttack",
+      "damage": 2,
+      "hpAfter": 40,
+      "fatal": false,
+      "charged": false,
+      "shielded": false,
+      "blocked": 0
+    }
+  ],
+  "eventSeq": 116
+}

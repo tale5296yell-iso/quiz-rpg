@@ -1,21 +1,24 @@
 // イベントの列を「表示の区切り（cue）」の列にする（design.md 8.8、M3 の 2.6）。純粋関数。
-// cue は、その時点の敵の HP・主人公の HP・MP を持ち、再生中はその値を表示する
-// （HP バーが「せいかい！」より先に減らないように）。弱点の欄・コンボ・レベルも、再生中は cue の値を出す
-// （「じゃくてんは いきもの！」より先に弱点の欄が変わったり、「たおした！」の間にレベルが上がって見えたりしないように）。
-// ひっさつ のゲージと ため も同じ（「せいかい！」より先にゲージが動かないように。M7 の D13）。
+// cue は、その時点の敵の HP・仲間ごとの HP とスキルの貯まりを持ち、再生中はその値を表示する
+// （HP バーが「せいかい！」より先に減らないように）。弱点・とくいの欄・コンボも、再生中は cue の値を出す
+// （「じゃくてんは いきもの！」より先に弱点の欄が変わらないように）。
+// 仲間の スキルの輪は、攻撃の cue の後に満ちる（M19 の U3：正解の攻撃の後に、輪が順に貯まる）。
 
-import type { Save } from '../../data/saveSchema.ts'
+import type { RunState, Save } from '../../data/saveSchema.ts'
 import { at } from '../../game/array.ts'
 import type { GameContext } from '../../game/context.ts'
-import { isWeaknessKnown, playerStatus } from '../../game/save.ts'
+import { enemyStats } from '../../game/enemy.ts'
+import { isFavoriteKnown, isWeaknessKnown } from '../../game/save.ts'
 import { isRareMonster } from '../../game/stages.ts'
-import type { AttackKind, PreparedKind } from '../../game/types.ts'
-import { BATTLE } from '../../text/battle.ts'
+import type { AttackKind, AttackStyle, PreparedKind } from '../../game/types.ts'
+import { BATTLE, BOSS_SWEEP } from '../../text/battle.ts'
 import { say } from '../../text/entry.ts'
 import { encounterLineOf, FIELD, walkLinesOf } from '../../text/field.ts'
-import { GENRE_TEXT } from '../../text/names.ts'
-import { hinotamaBoost } from '../view/battleView.ts'
+import { COMPANION_SKILL_TEXT, GENRE_TEXT } from '../../text/names.ts'
 import { walkLineIndex } from '../view/fieldView.ts'
+
+/** cue の時点の仲間（顔の欄の HP と スキルの貯まり） */
+export type CueMember = RunState['members'][number]
 
 export type CueKind =
   // 道中（M10 の D2）：次の戦闘の頭に、歩く → 出会う（ボスは すみかに ふみこむ）
@@ -28,15 +31,27 @@ export type CueKind =
   | 'bossAppear'
   | 'correct'
   | 'wrong'
-  | 'special'
-  | 'hinotamaHit'
-  | 'specialPrepared'
-  | 'hinotamaCast'
+  // 仲間の スキル（M19 の D7）：使った・ため が きいた・ため が消えた
+  | 'skill'
+  | 'preparedHit'
   | 'preparedLost'
   | 'attack'
+  // 2匹目からの攻撃（1匹ずつ攻撃する。短い。M19 の N17）
+  | 'attackNext'
   | 'weaknessHit'
+  | 'resisted'
   | 'weaknessRevealed'
+  | 'favoriteRevealed'
+  // 知恵比べ（M19 の D9）：あと ○問・まいった・仲間に なった
+  | 'tutorialPoint'
+  | 'tutorialGiveUp'
+  | 'joined'
   | 'enemyAttack'
+  // 敵の番（M19 の D5）：全体攻撃・かばった・気絶した
+  | 'sweep'
+  | 'sweepWarning'
+  | 'covered'
+  | 'fainted'
   // ボスの ためる攻撃とたて（M15 の D2）：ためる番・つよい こうげき・たてで防いだ・たてを張った
   | 'enemyCharge'
   | 'enemyStrong'
@@ -50,7 +65,7 @@ export type CueKind =
   | 'playerDefeated'
 
 /** 演出の効果（CSS のアニメーションに対応する） */
-export type CueEffect = 'enemyHit' | 'playerHit' | 'flash' | 'heal' | 'none'
+export type CueEffect = 'enemyHit' | 'memberHit' | 'flash' | 'heal' | 'none'
 
 export type Cue = {
   readonly kind: CueKind
@@ -60,23 +75,28 @@ export type Cue = {
   /** ダメージや回復の数字（浮かせて出す） */
   readonly amount: number | null
   readonly enemyHp: number
-  readonly hp: number
-  readonly mp: number
-  /** 弱点が判明しているか（判明の cue から true） */
+  /** 仲間の HP と スキルの貯まり（つれている順） */
+  readonly members: readonly CueMember[]
+  /** memberHit で揺らす仲間（ねらわれた子。全体攻撃なら全員） */
+  readonly targets: readonly string[]
+  /** targets と同じ並びで、1匹ずつ受けたダメージ（全体攻撃は それぞれ違う） */
+  readonly targetAmounts: readonly number[]
+  /** 弱点・敵の得意が判明しているか（判明の cue から true） */
   readonly weaknessKnown: boolean
+  readonly favoriteKnown: boolean
   readonly combo: number
-  /** ひっさつ のゲージと ため */
-  readonly gauge: number
-  readonly prepared: PreparedKind | null
-  /** まもりのたてが立っている・ボスが ためている（札と主人公の欄の印。M15 の D2） */
+  /** 次の正解に乗る ため と、出した仲間 */
+  readonly prepared: { readonly kind: PreparedKind; readonly by: string } | null
+  /** まもりのたてが立っている・ボスが ためている（札の印。M15 の D2） */
   readonly shield: boolean
   readonly charging: boolean
-  /** レベルと最大値（再生中は行動の前の値。レベルアップの cue から後の値） */
-  readonly level: number
-  readonly maxHp: number
-  readonly maxMp: number
-  /** 攻撃の種類（attack の cue だけ。斬り線・火の玉の出し分けに使う） */
+  /** 攻撃の種類（attack の cue だけ） */
   readonly attackKind: AttackKind | null
+  /** 答えたジャンルが、攻撃した子の得意だった（attack・attackNext の cue だけ。その子が大きく跳ねる） */
+  readonly favorite: boolean
+  /** 攻撃した仲間と、その子の攻撃の演出（attack・attackNext の cue だけ。M19 の N17） */
+  readonly attacker: string | null
+  readonly attackStyle: AttackStyle | null
   /** コンボの ほめる表示（「N れんぞく せいかい！」。正解の cue で、しきい値のときだけ。M9 の D13） */
   readonly praise: number | null
   /** 文字送りで出す（見出しと手応えの中心の cue は一度に出す。M9 の D3） */
@@ -87,17 +107,13 @@ export type Cue = {
 
 type Values = {
   enemyHp: number
-  hp: number
-  mp: number
+  members: CueMember[]
   weaknessKnown: boolean
+  favoriteKnown: boolean
   combo: number
-  gauge: number
-  prepared: PreparedKind | null
+  prepared: { readonly kind: PreparedKind; readonly by: string } | null
   shield: boolean
   charging: boolean
-  level: number
-  maxHp: number
-  maxMp: number
 }
 
 /** 道中の cue（全面に道を出す。1回のタップでまとめて飛ばす。M10 の D2・D3） */
@@ -113,9 +129,10 @@ const UNTYPED: ReadonlySet<CueKind> = new Set<CueKind>([
   ...FIELD_CUES,
   'correct',
   'wrong',
-  'special',
-  'hinotamaHit',
-  'specialPrepared',
+  // 1匹ずつの攻撃は短いので、名前は一度に出す（M19 の N17）
+  'attack',
+  'attackNext',
+  'preparedHit',
   'weaknessHit',
   'bossAppear',
 ])
@@ -138,27 +155,26 @@ export function isComboPraise(combo: number): boolean {
 export function buildTimeline(prev: Save | null, next: Save, ctx: GameContext): Cue[] {
   if (prev === null || next.events.length === 0) return []
   const run = next.run
-  const playerName = next.profile.name
   const prevRun = prev.run
   const prevBattle = prevRun?.battle ?? null
   const monsterId = run?.battle?.monsterId ?? prevBattle?.monsterId
-  const status = playerStatus(prev, ctx.balance)
   const values: Values = {
     enemyHp: prevBattle?.enemyHp ?? 0,
-    hp: prevRun?.hp ?? run?.hp ?? 0,
-    mp: prevRun?.mp ?? run?.mp ?? 0,
+    members: [...(prevRun?.members ?? run?.members ?? [])],
     weaknessKnown: monsterId === undefined ? false : isWeaknessKnown(prev, monsterId),
+    favoriteKnown: monsterId === undefined ? false : isFavoriteKnown(prev, monsterId),
     combo: prevRun?.combo ?? 0,
-    gauge: prevRun?.gauge ?? run?.gauge ?? 0,
     prepared: prevBattle?.prepared ?? null,
     shield: prevBattle?.shield ?? false,
     charging: prevBattle?.charging ?? false,
-    level: status.level,
-    maxHp: status.maxHp,
-    maxMp: status.maxMp,
   }
+  /** 行動の後の仲間（スキルの貯まり・回復の後の HP を写すとき） */
+  const after = run?.members ?? []
+  const nameOf = (id: string) => ctx.index.monsterById.get(id)?.name ?? ''
   const monster = monsterId === undefined ? undefined : ctx.index.monsterById.get(monsterId)
   const monsterName = monster?.name ?? ''
+  /** ぬしの全体攻撃の予告と技の名前（いその要望 2026-12-11） */
+  const sweepMove = monster === undefined ? undefined : BOSS_SWEEP[monster.baseId]
   const runArea = run === null ? undefined : ctx.index.areaById.get(run.areaId)
   const rareOf = (id: string) => runArea !== undefined && isRareMonster(runArea, id)
   let rare = monsterId !== undefined && rareOf(monsterId)
@@ -168,7 +184,15 @@ export function buildTimeline(prev: Save | null, next: Save, ctx: GameContext): 
     text: string,
     effect: CueEffect = 'none',
     amount: number | null = null,
-    extra: { readonly attackKind?: AttackKind; readonly praise?: number } = {},
+    extra: {
+      readonly attackKind?: AttackKind
+      readonly praise?: number
+      readonly targets?: readonly string[]
+      readonly targetAmounts?: readonly number[]
+      readonly favorite?: boolean
+      readonly attacker?: string
+      readonly attackStyle?: AttackStyle
+    } = {},
   ) =>
     cues.push({
       kind,
@@ -176,7 +200,13 @@ export function buildTimeline(prev: Save | null, next: Save, ctx: GameContext): 
       effect,
       amount,
       ...values,
+      members: [...values.members],
+      targets: extra.targets ?? [],
+      targetAmounts: extra.targetAmounts ?? [],
       attackKind: extra.attackKind ?? null,
+      favorite: extra.favorite ?? false,
+      attacker: extra.attacker ?? null,
+      attackStyle: extra.attackStyle ?? null,
       praise: extra.praise ?? null,
       typed: !UNTYPED.has(kind),
       rare,
@@ -185,19 +215,26 @@ export function buildTimeline(prev: Save | null, next: Save, ctx: GameContext): 
   // ボスまでの残り。M3 の D31・10.10。1つずつ流れるより、一度に見て［次へ］で進む方が分かりやすい）
   const zakoWin =
     prevBattle !== null && !prevBattle.isBoss && next.events.some((e) => e.type === 'enemyDefeated')
-  if (zakoWin) return []
+  // 例外：知恵比べで仲間に なるときは「なかまに なった！」を流す（舞台の子が下の なかまの帯へ入る。M19 の D9）
+  const joinedNow = next.events.some((e) => e.type === 'companionJoined')
+  if (zakoWin && !joinedNow) return []
   const genreName = (genre: keyof typeof GENRE_TEXT) => say(GENRE_TEXT[genre].name)
 
   for (const event of next.events) {
     switch (event.type) {
       case 'battleStart': {
         const started = ctx.index.monsterById.get(event.monsterId)
-        values.enemyHp = started?.hp ?? 0
-        values.hp = run?.hp ?? values.hp
-        values.mp = run?.mp ?? values.mp
+        const battle = run?.battle
+        values.enemyHp =
+          battle?.isTutorial === true
+            ? ctx.balance.tutorial.correctToWin
+            : started === undefined || battle === null || battle === undefined
+              ? 0
+              : enemyStats(started, battle.difficulty, ctx.balance).hp
+        values.members = [...after]
         values.weaknessKnown = isWeaknessKnown(prev, event.monsterId)
+        values.favoriteKnown = isFavoriteKnown(prev, event.monsterId)
         values.combo = run?.combo ?? 0
-        values.gauge = run?.gauge ?? 0
         values.prepared = null
         values.shield = false
         values.charging = false
@@ -247,16 +284,52 @@ export function buildTimeline(prev: Save | null, next: Save, ctx: GameContext): 
         )
         break
       case 'playerAttack': {
-        if (event.kind === 'special') push('special', say(BATTLE.special), 'flash')
-        else if (event.kind === 'hinotama') push('hinotamaHit', say(BATTLE.hinotamaHit), 'flash')
-        values.prepared = null
-        values.enemyHp = event.enemyHpAfter
-        push('attack', say(BATTLE.attack, { name: playerName }), 'enemyHit', event.damage, {
-          attackKind: event.kind,
+        if (event.by !== null && event.kind !== 'normal') {
+          const by = run?.members.find((m) => m.id === event.by) ?? null
+          const skill = by === null ? undefined : ctx.index.monsterById.get(by.id)?.skill
+          if (skill !== undefined)
+            push(
+              'preparedHit',
+              say(BATTLE.preparedHit, { skill: say(COMPANION_SKILL_TEXT[skill].name) }),
+              'flash',
+            )
+        }
+        values.prepared = run?.battle?.prepared ?? null
+        // 仲間は1匹ずつ攻撃する（M19 の N17）。敵の HP は1匹ぶんずつ減る。
+        // 倒し切ったら、残りの子の攻撃は出さない（倒れた敵を叩き続けて見えないように）
+        let hp = values.enemyHp
+        event.hits.forEach((hit, i) => {
+          if (i > 0 && hp <= event.enemyHpAfter) return
+          hp = Math.max(event.enemyHpAfter, hp - hit.damage)
+          values.enemyHp = hp
+          push(
+            i === 0 ? 'attack' : 'attackNext',
+            say(BATTLE.attack, { name: nameOf(hit.by) }),
+            'enemyHit',
+            hit.damage,
+            {
+              attackKind: event.kind,
+              favorite: hit.favorite,
+              attacker: hit.by,
+              attackStyle: ctx.index.monsterById.get(hit.by)?.attackStyle ?? 'strike',
+            },
+          )
         })
+        values.enemyHp = event.enemyHpAfter
         if (event.weakness) push('weaknessHit', say(BATTLE.weaknessHit), 'flash')
+        if (event.resisted) push('resisted', say(BATTLE.resisted))
+        // 攻撃の後に、仲間の スキルの輪が満ちる（U3）
+        values.members = values.members.map((m) => ({
+          ...m,
+          cooldown: after.find((a) => a.id === m.id)?.cooldown ?? m.cooldown,
+        }))
         break
       }
+      case 'tutorialPoint':
+        values.enemyHp = event.left
+        if (event.left > 0) push('tutorialPoint', say(BATTLE.tutorialPoint, { n: event.left }))
+        else push('tutorialGiveUp', say(BATTLE.tutorialGiveUp, { monster: monsterName }), 'flash')
+        break
       case 'weaknessRevealed':
         values.weaknessKnown = true
         if (event.by === 'answer' && monster !== undefined) {
@@ -266,60 +339,98 @@ export function buildTimeline(prev: Save | null, next: Save, ctx: GameContext): 
           )
         }
         break
-      case 'enemyAttack':
-        values.hp = event.hpAfter
+      case 'favoriteRevealed':
+        values.favoriteKnown = true
+        if (event.by === 'answer' && monster !== undefined) {
+          push(
+            'favoriteRevealed',
+            say(BATTLE.favoriteRevealed, { genre: genreName(monster.favorite) }),
+          )
+        }
+        break
+      case 'enemyAttack': {
         values.charging = false
         if (event.shielded) {
           // たてで防いだ（敵は前に出るが、HP は減らない。毎回出す。M15 の D2）
           values.shield = false
           push('shieldBlock', say(BATTLE.shieldBlock))
-        } else {
-          push(
-            event.charged ? 'enemyStrong' : 'enemyAttack',
-            say(event.charged ? BATTLE.enemyStrong : BATTLE.enemyAttack, { monster: monsterName }),
-            'playerHit',
-            event.damage,
-          )
+          break
         }
+        const targets = event.hits.map((h) => h.targetId)
+        if (event.covered) push('covered', say(BATTLE.covered, { name: nameOf(targets[0] ?? '') }))
+        values.members = values.members.map((m) => {
+          const hit = event.hits.find((h) => h.targetId === m.id)
+          return hit === undefined ? m : { ...m, hp: hit.hpAfter }
+        })
+        const text = event.sweep
+          ? (sweepMove?.attack ?? BATTLE.sweep)
+          : event.charged
+            ? BATTLE.enemyStrong
+            : BATTLE.enemyAttack
+        push(
+          event.sweep ? 'sweep' : event.charged ? 'enemyStrong' : 'enemyAttack',
+          say(text, { monster: monsterName }),
+          'memberHit',
+          event.damage,
+          { targets, targetAmounts: event.hits.map((h) => h.damage) },
+        )
+        for (const hit of event.hits) {
+          if (hit.fainted) push('fainted', say(BATTLE.fainted, { name: nameOf(hit.targetId) }))
+        }
+        break
+      }
+      case 'sweepWarning':
+        push('sweepWarning', say(sweepMove?.warn ?? BATTLE.sweepWarning, { monster: monsterName }))
         break
       case 'enemyCharge':
         values.charging = true
         push('enemyCharge', say(BATTLE.enemyCharge, { monster: monsterName }))
         break
-      case 'gaugeChanged':
-        values.gauge = event.to
-        break
-      case 'specialPrepared':
-        values.prepared = 'special'
-        push('specialPrepared', say(BATTLE.specialPrepared), 'flash')
-        break
-      case 'preparedLost':
-        values.prepared = null
+      case 'companionSkill':
+        values.prepared = run?.battle?.prepared ?? null
+        values.members = values.members.map((m) => ({
+          ...m,
+          cooldown: after.find((a) => a.id === m.id)?.cooldown ?? m.cooldown,
+        }))
         push(
-          'preparedLost',
-          say(event.prepared === 'special' ? BATTLE.specialLost : BATTLE.hinotamaLost),
+          'skill',
+          say(BATTLE.skillUsed, {
+            name: nameOf(event.companionId),
+            skill: say(COMPANION_SKILL_TEXT[event.skill].name),
+          }),
+          'flash',
         )
+        break
+      case 'preparedLost': {
+        const by = values.prepared?.by
+        const skill = by === undefined ? undefined : ctx.index.monsterById.get(by)?.skill
+        values.prepared = null
+        if (skill !== undefined)
+          push(
+            'preparedLost',
+            say(BATTLE.preparedLost, { skill: say(COMPANION_SKILL_TEXT[skill].name) }),
+          )
+        break
+      }
+      case 'companionJoined':
+        values.members = [...after]
+        push('joined', say(BATTLE.joined, { monster: nameOf(event.companionId) }), 'flash')
         break
       case 'comboReset':
         // 戦闘中はコンボの数字を出さないので、途切れたことも言わない（M9 の D13）
         values.combo = 0
         break
       case 'spellCast': {
-        const cost = ctx.balance.spells[event.spell].mpCost
-        values.mp = Math.max(0, values.mp - cost)
         if (event.spell === 'iyashi') {
-          values.hp += event.healed
+          values.members = values.members.map((m) => ({
+            ...m,
+            hp: after.find((a) => a.id === m.id)?.hp ?? m.hp,
+          }))
           push('heal', say(BATTLE.heal, { hp: event.healed }), 'heal', event.healed)
         } else if (event.spell === 'miyaburu') {
           values.weaknessKnown = true
+          values.favoriteKnown = true
           push('miyaburu', say(BATTLE.miyaburu, { genre: genreName(event.genre) }), 'flash')
-        } else if (event.spell === 'hinotama') {
-          values.prepared = 'hinotama'
-          push(
-            'hinotamaCast',
-            say(BATTLE.hinotamaCast, { boost: hinotamaBoost(ctx.balance) }),
-            'flash',
-          )
         } else if (event.spell === 'mamorinotate') {
           values.shield = true
           push('shieldCast', say(BATTLE.shieldCast), 'flash')
@@ -331,15 +442,17 @@ export function buildTimeline(prev: Save | null, next: Save, ctx: GameContext): 
         break
       }
       case 'enemyDefeated': {
+        // 知恵比べは倒さない（「まいった！」→ 仲間に なる。M19 の D9）
+        if (prevBattle?.isTutorial === true) break
         const defeated = ctx.index.monsterById.get(event.monsterId)
         // 敵はとどめの結果表示で倒れた見た目になっているので、揺らさない（起き上がって見えないように）
         push('defeated', say(BATTLE.defeated, { monster: defeated?.name ?? '' }))
         break
       }
       case 'playerDefeated':
-        push('playerDefeated', say(BATTLE.playerDefeated), 'playerHit')
+        push('playerDefeated', say(BATTLE.playerDefeated))
         break
-      // 経験値・レベルアップ・呪文・クリアは、勝利・敗北の画面（ザコはメッセージ欄）に並べて出す。tip は吹き出しで出す
+      // 経験値・レベルアップ・スキル・クリアは、勝利・敗北の画面（ザコはメッセージ欄）に並べて出す。tip は吹き出しで出す
       default:
         break
     }

@@ -1,15 +1,17 @@
-// ステータスの画面（M10 の C7・D9。ユーザーの要望1）：Lv・HP・MP・経験値と次まで、記録（図鑑・弱点・コンボ）、
-// 覚えた呪文と まだの呪文。375×550 でスクロールしないよう、記録は主人公の窓の下の段に置く。
+// ステータスの画面（M10 の C7・D9。ユーザーの要望1、M19 の D12）：いそ の名前と記録（図鑑・弱点・コンボ）、
+// いそ の スキル（覚えたもの・まだのもの）、仲間ごとの欄（顔・得意・名前・Lv・HP・スキル・次の Lv まで）。
 // 判断は statusView（純粋関数）。地図の上の帯のプレイヤーの札から開き、［戻る］で地図へ。
 
-import type { CSSProperties } from 'react'
+import { toPlainText } from '../../data/furigana.ts'
 import { say } from '../../text/entry.ts'
-import { SPELL_TEXT } from '../../text/names.ts'
+import { COMPANION_SKILL_TEXT, SPELL_TEXT } from '../../text/names.ts'
 import { COMMON, OUTCOME, STATUS, ZUKAN } from '../../text/screens.ts'
 import { Bar } from '../components/Bar.tsx'
 import { CmdButton } from '../components/CmdButton.tsx'
-import { Emblem, Icon } from '../components/Icon.tsx'
+import { Emblem, GenreIcon, Icon } from '../components/Icon.tsx'
+import { MonsterFace } from '../components/MonsterFace.tsx'
 import { Ruby } from '../components/Ruby.tsx'
+import { SPELL_ICON } from '../components/SpellCard.tsx'
 import { Window } from '../components/Window.tsx'
 import { statusView } from '../view/statusView.ts'
 import { MenuScreen } from './MenuScreen.tsx'
@@ -35,42 +37,8 @@ export function StatusScreen({ save, ctx, dispatch, guard }: PlayProps) {
           <Emblem />
           <div className="st-hero-text">
             <b>{save.profile.name}</b>
-            <span className="st-lv">Lv {v.level}</span>
           </div>
         </div>
-        <div className="st-row">
-          <span className="st-key">HP</span>
-          <Bar value={v.hp} max={v.maxHp} tone="hp" />
-          <span className="st-val">
-            {v.hp}
-            <small>/{v.maxHp}</small>
-          </span>
-        </div>
-        <div className="st-row">
-          <span className="st-key">MP</span>
-          <Bar value={v.mp} max={v.maxMp} tone="mp" />
-          <span className="st-val">
-            {v.mp}
-            <small>/{v.maxMp}</small>
-          </span>
-        </div>
-        <div className="st-row">
-          <span className="st-key">
-            <Ruby text={say(STATUS.exp)} mode={mode} />
-          </span>
-          <span className="st-exp" style={{ '--ratio': v.expRate } as CSSProperties}>
-            <i />
-          </span>
-          <span className="st-val">{v.exp}</span>
-        </div>
-        <p className="st-next ruby-lines">
-          <Ruby
-            text={
-              v.toNext === null ? say(OUTCOME.maxLevel) : say(OUTCOME.nextLevel, { exp: v.toNext })
-            }
-            mode={mode}
-          />
-        </p>
         <div className="st-recs">
           <div>
             <b>
@@ -96,11 +64,8 @@ export function StatusScreen({ save, ctx, dispatch, guard }: PlayProps) {
             <Ruby text={say(STATUS.bestCombo)} mode={mode} />
           </div>
         </div>
-      </Window>
-
-      <Window className="st-win">
         <p className="st-sec ruby-lines">
-          <Ruby text={say(STATUS.spells)} mode={mode} />
+          <Ruby text={say(STATUS.spells, { name: save.profile.name })} mode={mode} />
         </p>
         <ul className="st-spells">
           {v.spells.map((s) => (
@@ -108,24 +73,81 @@ export function StatusScreen({ save, ctx, dispatch, guard }: PlayProps) {
               <span className="st-spell-name">
                 {s.learned ? (
                   <>
-                    <Icon
-                      name={s.id === 'hinotama' ? 'fire' : s.id === 'iyashi' ? 'heal' : 'spell'}
-                    />
+                    <Icon name={SPELL_ICON[s.id]} />
                     <Ruby text={say(SPELL_TEXT[s.id].name)} mode={mode} />
                   </>
                 ) : (
-                  <Ruby text={say(STATUS.notYet, { level: s.level })} mode={mode} />
+                  <Ruby text={say(STATUS.notYet, { n: s.clears })} mode={mode} />
                 )}
               </span>
               {s.learned ? (
-                <span className="st-mp">MP {ctx.balance.spells[s.id].mpCost}</span>
-              ) : (
-                <span className="st-mp">？？？</span>
-              )}
+                <span className="st-mp">
+                  <Icon name="clock" />
+                  {s.cooldown}
+                </span>
+              ) : null}
             </li>
           ))}
         </ul>
       </Window>
+
+      {v.members.length > 0 ? (
+        <Window className="st-win">
+          <p className="st-sec ruby-lines">
+            <Ruby text={say(STATUS.members)} mode={mode} />
+          </p>
+          <ul className="st-members">
+            {v.members.map((m) => (
+              <li key={m.id} className="st-member">
+                <span className="st-member-pic">
+                  <MonsterFace
+                    art={m.monster.art}
+                    catalog={ctx.content.art}
+                    label={toPlainText(m.monster.name)}
+                    className="face-art face-emoji"
+                  />
+                  <span className="face-fav">
+                    <GenreIcon genre={m.monster.favorite} />
+                  </span>
+                </span>
+                <span className="st-member-body">
+                  <span className="st-member-head">
+                    <b className="ruby-lines">
+                      <Ruby text={m.monster.name} mode={mode} />
+                    </b>
+                    <span className="st-lv">Lv {m.level}</span>
+                    {m.inParty ? (
+                      <span className="st-party ruby-lines">
+                        <Ruby text={say(STATUS.inParty)} mode={mode} />
+                      </span>
+                    ) : null}
+                  </span>
+                  <span className="st-row">
+                    <span className="st-key">HP</span>
+                    <Bar value={m.hp} max={m.maxHp} tone="hp" />
+                    <span className="st-val">
+                      {m.hp}
+                      <small>/{m.maxHp}</small>
+                    </span>
+                  </span>
+                  <span className="st-member-skill ruby-lines">
+                    <Ruby text={say(COMPANION_SKILL_TEXT[m.monster.skill].name)} mode={mode} />
+                    {'　'}
+                    <Ruby
+                      text={
+                        m.toNext === null
+                          ? say(OUTCOME.maxLevel)
+                          : say(OUTCOME.nextLevel, { exp: m.toNext })
+                      }
+                      mode={mode}
+                    />
+                  </span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </Window>
+      ) : null}
     </MenuScreen>
   )
 }

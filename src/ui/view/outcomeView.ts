@@ -1,16 +1,18 @@
-// 勝利・敗北の画面に出すもの（design.md 4.7・4.9・4.10・4.15、M3 の 2.4）。勝利と敗北で共通。
-// ボスに負けても経験値が付き、レベルアップや呪文の習得が起きうる（「負けても育った」を見せる）。
+// 勝利・敗北の画面に出すもの（design.md 4.7・4.9・4.10・4.15、M3 の 2.4、M19 の D12）。勝利と敗北で共通。
+// 経験値は仲間がもらう。ボスに負けても経験値が付き、レベルアップが起きうる（「負けても育った」を見せる）。
+// いそ の スキルは ぬしに勝ったときに覚える（N7）。
 
 import type { GameEvent, RecordField, Save } from '../../data/saveSchema.ts'
 import type { Area, Monster } from '../../data/schema.ts'
 import type { GameContext } from '../../game/context.ts'
-import { levelProgress } from '../../game/progression.ts'
+import { enemyStats } from '../../game/enemy.ts'
+import { companionExp, companionInfo } from '../../game/party.ts'
+import { levelProgress, nextLevelExp } from '../../game/progression.ts'
 import {
   bestiarySummary,
   isWeaknessKnown,
   type LossAdvice,
   lossAdvice,
-  playerStatus,
   spellsLearnedOnWin,
 } from '../../game/save.ts'
 import { isLastStage, isRareMonster, stageAt, zakoLeftInStage } from '../../game/stages.ts'
@@ -26,27 +28,38 @@ export type OutcomeView = {
   readonly rare: boolean
   readonly area: Area
   readonly isBoss: boolean
+  /** つれている仲間が もらった経験値 */
   readonly exp: number
-  readonly levelUp: {
+  /** レベルが上がった仲間（仲間ごとに1つ。つれていない仲間も含む） */
+  readonly levelUps: readonly {
+    readonly id: string
+    readonly name: string
+    /** その子（レベルアップの行に絵を出す。いその要望） */
+    readonly monster: Monster | null
     readonly to: number
     readonly maxHpGain: number
-    readonly maxMpGain: number
-  } | null
+    /** スキルが つよく なった（Lv10。N12） */
+    readonly evolved: boolean
+  }[]
+  /** 知恵比べに勝って仲間になった子（なければ null。M19 の D9） */
+  readonly joined: Monster | null
   readonly spellsLearned: readonly SpellId[]
-  /** 次のレベルまでの経験値（上限なら null） */
-  readonly toNextLevel: number | null
-  /** 今のレベルの中の進み（0〜1。上限なら null。「次のレベルまで」のバー。M15 の D8） */
-  readonly levelProgress: number | null
+  /** つれている仲間（HP・Lv・次のレベルまで。上限なら toNext・progress は null。M15 の D8） */
+  readonly members: readonly {
+    readonly id: string
+    readonly monster: Monster
+    readonly level: number
+    readonly hp: number
+    readonly maxHp: number
+    readonly toNext: number | null
+    readonly progress: number | null
+  }[]
   /** 判明している弱点（判明していなければ null。4.9） */
   readonly weakness: GenreId | null
   /** 負けたときの、敵の残り HP */
   readonly enemyHpLeft: number | null
   /** 負けたときに、敵の HP を削った割合（0〜1。敗北の画面の主役のバー。M15 の D8） */
   readonly dealtRatio: number | null
-  readonly hp: number
-  readonly maxHp: number
-  readonly mp: number
-  readonly maxMp: number
   /** 今のステージ（0 始まり）と、そのステージで倒したザコの数・ザコの数 */
   readonly stageIndex: number
   readonly progress: { readonly defeated: number; readonly stages: number }
@@ -76,6 +89,41 @@ export function defeatedHeadline(view: Pick<OutcomeView, 'monster' | 'rare'>): s
     : say(OUTCOME.defeated, { monster: view.monster.name })
 }
 
+type LevelUp = OutcomeView['levelUps'][number]
+
+/**
+ * このステージで上がったレベル（ステージクリアの画面。途中の戦闘で上がった子も出す。いその指摘）。
+ * ステージの頭の経験値（run.startExp）と今を比べる。頭の記録が無ければ null（最後の戦闘の分だけ出す）
+ */
+export function stageLevelUps(save: Save, ctx: GameContext): readonly LevelUp[] | null {
+  const run = save.run
+  if (run === null || run.startExp.length === 0) return null
+  const start = new Map(run.startExp.map((c) => [c.id, c.exp]))
+  // ステージの頭の経験値に戻した保存（companionInfo でその時のレベルと最大HP を読む）
+  const before: Save = {
+    ...save,
+    progress: {
+      ...save.progress,
+      companions: save.progress.companions.map((c) => ({ ...c, exp: start.get(c.id) ?? c.exp })),
+    },
+  }
+  return save.progress.companions.flatMap((c): LevelUp[] => {
+    const was = companionInfo(before, c.id, ctx)
+    const now = companionInfo(save, c.id, ctx)
+    if (was === null || now === null || now.level <= was.level) return []
+    return [
+      {
+        id: c.id,
+        name: now.monster.name,
+        monster: now.monster,
+        to: now.level,
+        maxHpGain: now.maxHp - was.maxHp,
+        evolved: now.evolved && !was.evolved,
+      },
+    ]
+  })
+}
+
 /** 勝利・敗北の画面の見え方（決着の場面でなければ null） */
 export function outcomeView(save: Save, ctx: GameContext): OutcomeView | null {
   const run = save.run
@@ -86,9 +134,10 @@ export function outcomeView(save: Save, ctx: GameContext): OutcomeView | null {
   const area = ctx.index.areaById.get(run.areaId)
   if (monster === undefined || area === undefined) return null
   const events = save.events
-  const status = playerStatus(save, ctx.balance)
   const levelUps = eventsOf(events, 'levelUp')
-  const lastLevelUp = levelUps.at(-1)
+  const joinedId = eventsOf(events, 'companionJoined')[0]?.companionId
+  const enemyMaxHp = enemyStats(monster, battle.difficulty, ctx.balance).hp
+  const nameOf = (id: string) => ctx.index.monsterById.get(id)?.name ?? ''
   // ボスならエリアのクリア、ボスのいないステージの最後のザコならステージクリア（記録の欄は同じ形）
   const cleared = eventsOf(events, 'areaCleared')[0] ?? eventsOf(events, 'stageCleared')[0]
   const summary = bestiarySummary(save, ctx.content)
@@ -99,26 +148,40 @@ export function outcomeView(save: Save, ctx: GameContext): OutcomeView | null {
     area,
     isBoss: battle.isBoss,
     exp: eventsOf(events, 'expGained').reduce((sum, e) => sum + e.amount, 0),
-    levelUp:
-      lastLevelUp === undefined
-        ? null
-        : {
-            to: lastLevelUp.to,
-            maxHpGain: levelUps.reduce((sum, e) => sum + e.maxHpGain, 0),
-            maxMpGain: levelUps.reduce((sum, e) => sum + e.maxMpGain, 0),
-          },
+    levelUps: [...new Set(levelUps.map((e) => e.companionId))].map((id) => {
+      const mine = levelUps.filter((e) => e.companionId === id)
+      return {
+        id,
+        name: nameOf(id),
+        monster: ctx.index.monsterById.get(id) ?? null,
+        to: mine.at(-1)?.to ?? 1,
+        maxHpGain: mine.reduce((sum, e) => sum + e.maxHpGain, 0),
+        evolved: mine.some((e) => e.evolved),
+      }
+    }),
+    joined: joinedId === undefined ? null : (ctx.index.monsterById.get(joinedId) ?? null),
     spellsLearned: spellsLearnedOnWin(save),
-    toNextLevel: status.nextLevelExp === null ? null : status.nextLevelExp - status.exp,
-    levelProgress:
-      status.nextLevelExp === null ? null : levelProgress(save.progress.exp, ctx.balance),
+    members: run.members.flatMap((m) => {
+      const info = companionInfo(save, m.id, ctx)
+      if (info === null) return []
+      const exp = companionExp(save, m.id)
+      const next = nextLevelExp(info.level, ctx.balance)
+      return [
+        {
+          id: m.id,
+          monster: info.monster,
+          level: info.level,
+          hp: m.hp,
+          maxHp: info.maxHp,
+          toNext: next === null ? null : next - exp,
+          progress: next === null ? null : levelProgress(exp, ctx.balance),
+        },
+      ]
+    }),
     weakness: isWeaknessKnown(save, monster.id) ? monster.weakness : null,
     enemyHpLeft: battle.phase === 'lost' ? battle.enemyHp : null,
     dealtRatio:
-      battle.phase === 'lost' && monster.hp > 0 ? (monster.hp - battle.enemyHp) / monster.hp : null,
-    hp: run.hp,
-    maxHp: status.maxHp,
-    mp: run.mp,
-    maxMp: status.maxMp,
+      battle.phase === 'lost' && enemyMaxHp > 0 ? (enemyMaxHp - battle.enemyHp) / enemyMaxHp : null,
     stageIndex: run.stageIndex,
     progress: {
       defeated: run.defeatedCount,

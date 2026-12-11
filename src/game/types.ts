@@ -66,44 +66,73 @@ export type Difficulty = (typeof DIFFICULTIES)[number]
 export const DISPLAY_MODES = ['kanji', 'furigana'] as const
 export type DisplayMode = (typeof DISPLAY_MODES)[number]
 
-/** 呪文。名前はすべて仮（design.md 4.8） */
+/**
+ * いそ の スキル（v0.3 までの呪文。名前はすべて仮。design.md 4.8、M19 の D6）。
+ * MP はなく、使うと クールタイム（答えた回数）を待つ。いそは攻撃のスキルを持たない（ひのたま は仲間のスキルへ。M19 の K2）
+ */
 export const SPELL_IDS = [
   'iyashi',
   'miyaburu',
   'futatsukeshi',
-  'hinotama',
   'yobinaoshi',
   'mamorinotate',
 ] as const
 export type SpellId = (typeof SPELL_IDS)[number]
 
-/** たすける呪文（［じゅもん］の上の段。design.md 4.8） */
-export const SUPPORT_SPELL_IDS = [
-  'iyashi',
-  'miyaburu',
-  'futatsukeshi',
-  'yobinaoshi',
-  'mamorinotate',
-] as const satisfies readonly SpellId[]
+/**
+ * 仲間のスキル（M19 の D7、docs/monster-roster.md の 3章・5章。ランク1の型と、ぬし3種の技、レアの2つ）。
+ * - double：2ばい／starUp：ほしあげ／favoriteCall：とくいよび／quickRead：はやよみ／cover：かばう
+ * - persistDouble：なんどでも（クマゴン）／favoriteStar：8ほんあし（オオダコン）／resetAllies：ちえのおしえ（シシオウ）
+ * - shards：かけらあつめ／expUp：けいけんアップ（レア。ボタンにせず、つれているだけで効く）
+ */
+export const COMPANION_SKILL_IDS = [
+  'double',
+  'starUp',
+  'favoriteCall',
+  'quickRead',
+  'cover',
+  'persistDouble',
+  'favoriteStar',
+  'resetAllies',
+  'shards',
+  'expUp',
+] as const
+export type CompanionSkillId = (typeof COMPANION_SKILL_IDS)[number]
 
-/** こうげきの呪文（次の正解を強くする。ため の枠を ひっさつ と取り合う。M7 の D4） */
-export const ATTACK_SPELL_IDS = ['hinotama'] as const satisfies readonly SpellId[]
-export type AttackSpellId = (typeof ATTACK_SPELL_IDS)[number]
+/** つれているだけで効くスキル（ボタンにしない。クールタイムなし） */
+export const PASSIVE_SKILL_IDS = ['shards', 'expUp'] as const satisfies readonly CompanionSkillId[]
+export type PassiveSkillId = (typeof PASSIVE_SKILL_IDS)[number]
+export type ActiveSkillId = Exclude<CompanionSkillId, PassiveSkillId>
 
-/** ため（次の答えで使う準備）の種類。枠は1つ（M7 の D1） */
-export const PREPARED_KINDS = ['special', 'hinotama'] as const
+/** 仲間の HP の伸び方の型（じょうぶ・ふつう・きゃしゃ。M19 の N2・D4） */
+export const HP_TYPES = ['sturdy', 'normal', 'frail'] as const
+export type HpType = (typeof HP_TYPES)[number]
+
+/** 仲間の攻撃の演出の種類（M19 の N17。斬る・打つ・火・水・風・草花・雷・光） */
+export const ATTACK_STYLES = [
+  'slash',
+  'strike',
+  'fire',
+  'water',
+  'wind',
+  'leaf',
+  'spark',
+  'light',
+] as const
+export type AttackStyle = (typeof ATTACK_STYLES)[number]
+
+/** ため（次の正解に乗せる強化）の種類。枠は1つで、どれも仲間のスキル（M19 の D2・D8） */
+export const PREPARED_KINDS = ['double', 'starUp'] as const
 export type PreparedKind = (typeof PREPARED_KINDS)[number]
 
-/** 正解したときの攻撃の種類 */
-export const ATTACK_KINDS = ['normal', 'special', 'hinotama'] as const
+/** 正解したときの攻撃の種類（ため がなければ normal） */
+export const ATTACK_KINDS = ['normal', 'double', 'starUp'] as const
 export type AttackKind = (typeof ATTACK_KINDS)[number]
 
 /** フィールドで止まる理由（この順に並べる。M7 の D5） */
 export const FIELD_STOP_REASONS = [
-  /** HP が減っていて、いやし を唱えられる */
+  /** 仲間の HP が減っていて、いやし を使える */
   'hurt',
-  /** 直前の決着で呪文を覚えた */
-  'learned',
   /** 次がボス */
   'boss',
 ] as const
@@ -126,3 +155,6 @@ export const TIP_IDS = [
   'healIntro',
 ] as const
 export type TipId = (typeof TIP_IDS)[number]
+
+/** つれていける仲間の数の上限（保存の形の決まりでもあるので、BALANCE ではなくここに置く。M19 の D2） */
+export const PARTY_SIZE_MAX = 3

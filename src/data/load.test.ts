@@ -24,15 +24,13 @@ describe('本番のコンテンツ', () => {
     expect(content.monsters.map((m) => m.id)).toContain(forest?.bossId)
   })
 
-  it('ザコの経験値は HP ＋ 攻撃力（design.md 7.2）。奥のステージに出るザコほど強い（M13 の D7）', async () => {
+  // 経験値は「HP ＋ 攻撃力」（design.md 7.2）で決めた v2.23 の値のまま。N17（仲間が1匹ずつ攻撃）で HP・攻撃力を
+  // 上げても、経験値は変えない（レベルの上がり方を変えないため）。なので、ここでは等しさを確かめない
+  it('奥のステージに出るザコほど強い（M13 の D7）', async () => {
     const content = await loadContent()
     const forest = content.areas.find((area) => area.id === 'forest')
     if (forest === undefined) throw new Error('森がありません')
     const byId = new Map(content.monsters.map((m) => [m.id, m]))
-    for (const id of areaZakoIds(forest)) {
-      const m = byId.get(id)
-      expect(m?.exp, id).toBe((m?.hp ?? 0) + (m?.attack ?? 0))
-    }
     // 各ステージのザコの HP の平均は、前のステージ以上
     const meanHp = forest.stages.map(
       (s) =>

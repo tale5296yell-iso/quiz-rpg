@@ -31,11 +31,12 @@ describe('runSim', () => {
     const first = runSim(options)
     expect(runSim(options)).toBe(first)
     expect(first).toContain('■ 合格の目安')
-    expect(first).toContain('チュートリアルの重要度')
+    expect(first).toContain('スキルの重要度')
     expect(first).toContain('■ 参考のシナリオ')
-    // 判定は v0.1 の形（11ジャンル）だけで、森の目安と、M7 の基準（救済1つ・★1 の悪用2つ）。1回目のプレイテストの形は参考
+    // 判定は v0.1 の形（11ジャンル）だけで、森の目安。「奥ほど辛く」は3エリアそろったときだけ。1回目のプレイテストの形は参考
     const forestTargets = TARGETS.filter((t) => (t.area ?? 'forest') === 'forest')
-    expect(first.match(/^ {4}[〇×] /gmu)).toHaveLength(forestTargets.length + 3)
+    expect(first.match(/^ {4}[〇×] /gmu)).toHaveLength(forestTargets.length)
+    expect(first).toContain('3匹（森）')
     expect(first).toContain('■ 参考の組（判定しない）')
   }, 60_000)
 
@@ -47,19 +48,20 @@ describe('runSim', () => {
       runs: 2,
       seed: 1,
       maxQuestions: 300,
-      only: '中学年・のんびり・呪文あり',
+      only: '中学年・のんびり・スキルあり',
       areas: ['forest', 'cave', 'ruins'],
     })
     expect(out).toContain('【エリア2（海辺の洞窟）】')
     expect(out).toContain('【エリア3（砂漠の遺跡）】')
-    expect(out).toContain('ボスに着く Lv')
+    expect(out).toContain('ﾎﾞｽ着Lv')
   }, 60_000)
 })
 
 describe('シナリオ', () => {
-  it('判定のシナリオは、2つの組 × 想定3 × 難易度3 × 呪文（あり・いやしだけ・なし）', () => {
+  it('判定のシナリオは、2つの組 × 想定3 × 難易度3 × いそ の スキル（あり・いやしだけ・なし）。顔ぶれは first', () => {
     const judge = scenarios('synthetic').filter((s) => s.group === 'judge')
     expect(judge).toHaveLength(2 * 3 * 3 * 3)
+    expect(judge.every((s) => s.party === undefined)).toBe(true)
     expect(scenarios('production').filter((s) => s.group === 'judge')).toHaveLength(3 * 3 * 3)
   })
 })
@@ -103,7 +105,6 @@ describe('集計と判定', () => {
         iyashi: 0,
         miyaburu: 0,
         futatsukeshi: 0,
-        hinotama: 0,
         yobinaoshi: 0,
         mamorinotate: 0,
       },
@@ -111,7 +112,7 @@ describe('集計と判定', () => {
       questionsByStage: [10],
       shieldBlocks: 0,
       missionsByStage: [[true, false, false]],
-      special: { prepared: 0, lost: 0, total: 0 },
+      skills: { used: 0, lost: 0, total: 0 },
       chosenStars: [0, 0, 0, 0, 0],
       bossWinQuestions: null,
       tutorial: { weaknessHit: true, losses: 0 },
@@ -149,18 +150,23 @@ describe('集計と判定', () => {
         .map((scenario) => ({
           scenario,
           area: 'forest' as const,
-          stats: stats(scenario.player === 'mid' ? 0.6 : 0.99, scenario.player === 'low' ? 0.2 : 0),
+          stats: stats(
+            scenario.player === 'mid' ? 0.6 : 0.99,
+            scenario.player === 'low' ? 0.25 : 0,
+          ),
         })),
     )
     const first = judged.find(
       (j) => j.target.metric === 'bossFirstTryWin' && j.target.player === 'mid',
     )
-    const adult = judged.find((j) => j.target.player === 'adult')
+    const adult = judged.find(
+      (j) => j.target.player === 'adult' && j.target.metric === 'bossLoss3Plus',
+    )
     const lowBoss = judged.find(
       (j) => j.target.player === 'low' && j.target.metric === 'bossLoss3Plus',
     )
     expect(first?.pass).toBe(true)
-    // 大人のボスへの初挑戦で勝つ割合は 85% 以上なら合格（上限なし）
+    // 大人・ちょうせん は、3回以上負ける割合だけを見る（M19 の D13）
     expect(adult?.pass).toBe(true)
     expect(lowBoss?.pass).toBe(false)
   })

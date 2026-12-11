@@ -1,26 +1,41 @@
-// 呪文を唱えられるかどうか、ひっさつ を ためられるかどうか、効果の量（design.md 4.5・4.8、M2 の 2.7、M7 の D4）。
-// 呪文を唱えてもターンは消費しない（敵は攻撃しない）。効果がない場面では唱えられない。
-// 状態の書き換え（MP を減らす、図鑑に記録するなど）は run.ts の step が行う。
+// いそ の スキル（v0.3 までの呪文）を使えるか、効き目の量（design.md 4.8、M19 の D6）。
+// MP はなく、使うと クールタイム（答えた回数）を待つ。覚えているかは、倒した ぬし の数から決める（N7）。
+// 使っても ターンは消費しない（敵は攻撃しない）。効き目がない場面では使えない。
+// 状態の書き換え（クールタイム、図鑑に記録するなど）は run.ts の step が行う。
 
 import type { Save } from '../data/saveSchema.ts'
 import type { Balance } from './balance.ts'
 import type { GameContext } from './context.ts'
-import { learnedSpells, playerLevel } from './progression.ts'
+import { enemyStats } from './enemy.ts'
+import { activeMembers, companionInfo } from './party.ts'
+import { learnedSpells } from './progression.ts'
 import { type RngResult, type RngState, sample } from './random.ts'
 import { ceilByRate } from './rate.ts'
-import { isWeaknessKnown } from './save.ts'
+import { isFavoriteKnown, isWeaknessKnown } from './save.ts'
 import type { SpellId } from './types.ts'
 
 export type SpellStatus = {
-  /** 習得している */
+  /** 覚えている */
   readonly learned: boolean
-  /** 今この場面で唱えられる */
+  /** 今この場面で使える */
   readonly castable: boolean
+  /** 使えるまでの残り（答えた回数。0 は待たない） */
+  readonly cooldown: number
 }
 
 /** いやしの回復量（最大HPの healRate、切り上げ。最大HPで止めるのは呼ぶ側） */
 export function healAmount(maxHp: number, balance: Balance): number {
   return ceilByRate(maxHp, balance.spells.iyashi.healRate)
+}
+
+/** 覚えている いそ の スキル */
+export function learnedSpellsOf(save: Save, balance: Balance): SpellId[] {
+  return learnedSpells(save.progress.clearedAreaIds.length, balance)
+}
+
+/** その スキルの残り（答えた回数） */
+export function spellCooldownOf(save: Save, spell: SpellId): number {
+  return save.run?.spellCooldowns[spell] ?? 0
 }
 
 /** まだ消していない、まちがいの選択肢 */
@@ -32,40 +47,47 @@ export function remainingWrongChoices(save: Save): string[] {
   )
 }
 
-/**
- * まもりのたて を勧めてよいか（画面の案内と sim のボットで同じ判断にする。M15 の実装レビューの必須）。
- * 唱えられて、唱えた後も いやし 1回分の MP が残るとき。残らなければ、HP の低いときは いやし の方が良い手
- * （たてで1回防いでも、その後の攻撃を いやし なしで受け続けることになる）
- */
-export function shieldAdvised(save: Save, ctx: GameContext): boolean {
+/** 気絶していない子のうち、HP が減っている子がいる（いやし が効く） */
+export function anyoneHurt(save: Save, ctx: GameContext): boolean {
   const run = save.run
-  if (run === null || !canCast(save, 'mamorinotate', ctx)) return false
-  const { spells } = ctx.balance
-  return run.mp - spells.mamorinotate.mpCost >= spells.iyashi.mpCost
+  if (run === null) return false
+  return activeMembers(run.members).some((m) => {
+    const info = companionInfo(save, m.id, ctx)
+    return info !== null && m.hp < info.maxHp
+  })
 }
 
 /**
- * その呪文を、今この場面で唱えられるか。
- * フィールド（run.battle が null）では いやし だけ。ひのたま は ジャンル選択のときだけで、ため の枠が空いているとき（R1・R2）。
- * よびなおし・まもりのたて は ジャンル選択のときだけ（M15 の D1・D2）
+ * まもりのたて を勧めてよいか（画面の案内と sim のボットで同じ判断にする。M15 の実装レビューの必須）。
+ * 使えて、いやし も すぐ使えるとき（いやし が待ちなら、HP の低いときは いやし を待つより たてを先に、とは言わない）
+ */
+export function shieldAdvised(save: Save, ctx: GameContext): boolean {
+  return canCast(save, 'mamorinotate', ctx) && spellCooldownOf(save, 'iyashi') === 0
+}
+
+/**
+ * その スキルを、今この場面で使えるか。
+ * フィールド（run.battle が null）では いやし だけ。知恵比べ（チュートリアル戦）では使えない。
+ * よびなおし・まもりのたて は ジャンル選択のときだけ、ふたつけし は出題中だけ（M15 の D1・D2）
  */
 export function canCast(save: Save, spell: SpellId, ctx: GameContext): boolean {
   const run = save.run
   if (run === null) return false
-  const { level, maxHp } = playerLevel(save.progress.exp, ctx.balance)
-  if (!learnedSpells(level, ctx.balance).includes(spell)) return false
-  if (run.mp < ctx.balance.spells[spell].mpCost) return false
+  if (!learnedSpellsOf(save, ctx.balance).includes(spell)) return false
+  if (spellCooldownOf(save, spell) > 0) return false
   const battle = run.battle
-  if (battle === null) return spell === 'iyashi' && run.hp < maxHp
+  if (battle === null) return spell === 'iyashi' && anyoneHurt(save, ctx)
+  if (battle.isTutorial) return false
   const inSelect = battle.phase === 'selectGenre'
   const inQuestion = battle.phase === 'question'
   switch (spell) {
     case 'iyashi':
-      return (inSelect || inQuestion) && run.hp < maxHp
-    case 'hinotama':
-      return inSelect && battle.prepared === null
+      return (inSelect || inQuestion) && anyoneHurt(save, ctx)
     case 'miyaburu':
-      return (inSelect || inQuestion) && !isWeaknessKnown(save, battle.monsterId)
+      return (
+        (inSelect || inQuestion) &&
+        (!isWeaknessKnown(save, battle.monsterId) || !isFavoriteKnown(save, battle.monsterId))
+      )
     case 'futatsukeshi':
       return (
         inQuestion &&
@@ -75,47 +97,30 @@ export function canCast(save: Save, spell: SpellId, ctx: GameContext): boolean {
         remainingWrongChoices(save).length >= ctx.balance.spells.futatsukeshi.removeCount
       )
     case 'yobinaoshi':
-      // ジャンル選択のとき、1ターンに1回。チュートリアル戦では弱点の候補が消えるので唱えない。
-      // 引き直しても同じ4つにしかならないとき（出せるジャンルが候補の数以下）も唱えない（M15 の D1）
+      // ジャンル選択のとき、1ターンに1回。引き直しても同じ4つにしかならないとき（出せるジャンルが候補の数以下）は使わない
       return (
         inSelect &&
-        !battle.isTutorial &&
         !battle.rerolled &&
         ctx.index.availableGenres.length > ctx.balance.genreChoicesPerTurn
       )
     case 'mamorinotate':
       // ジャンル選択のとき、たてが立っていないとき（M15 の D2）
-      return inSelect && !battle.isTutorial && !battle.shield
+      return inSelect && !battle.shield
   }
 }
 
-/**
- * ひっさつ を ためられるか（ジャンル選択のときだけ、ゲージが満タンで、ため の枠が空いているとき。R1〜R3）
- */
-export function canPrepareSpecial(save: Save, ctx: GameContext): boolean {
-  const run = save.run
-  const battle = run?.battle
-  if (run === null || battle === null || battle === undefined) return false
-  return (
-    battle.phase === 'selectGenre' &&
-    battle.prepared === null &&
-    run.gauge >= ctx.balance.special.gaugeMax
-  )
-}
-
-/** 呪文ごとの「習得しているか・唱えられるか」（画面のボタンに使う） */
+/** スキルごとの「覚えているか・使えるか・残り」（画面のボタンに使う） */
 export function spellAvailability(save: Save, ctx: GameContext): Record<SpellId, SpellStatus> {
-  const { level } = playerLevel(save.progress.exp, ctx.balance)
-  const learned = learnedSpells(level, ctx.balance)
+  const learned = learnedSpellsOf(save, ctx.balance)
   const entry = (spell: SpellId): SpellStatus => ({
     learned: learned.includes(spell),
     castable: canCast(save, spell, ctx),
+    cooldown: spellCooldownOf(save, spell),
   })
   return {
     iyashi: entry('iyashi'),
     miyaburu: entry('miyaburu'),
     futatsukeshi: entry('futatsukeshi'),
-    hinotama: entry('hinotama'),
     yobinaoshi: entry('yobinaoshi'),
     mamorinotate: entry('mamorinotate'),
   }
@@ -128,4 +133,13 @@ export function pickRemovedChoices(
   balance: Balance,
 ): RngResult<string[]> {
   return sample(rng, remainingWrongChoices(save), balance.spells.futatsukeshi.removeCount)
+}
+
+/** 今の敵の攻撃力（難易度の倍率を掛けた後。戦闘中でなければ null） */
+export function currentEnemyAttack(save: Save, ctx: GameContext): number | null {
+  const battle = save.run?.battle
+  if (battle === null || battle === undefined || battle.isTutorial) return null
+  const monster = ctx.index.monsterById.get(battle.monsterId)
+  if (monster === undefined) return null
+  return enemyStats(monster, battle.difficulty, ctx.balance).attack
 }

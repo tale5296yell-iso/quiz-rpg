@@ -77,6 +77,12 @@ function wordWidths(segs: readonly Seg[], mode: Mode): number[] {
  * overflow-wrap: anywhere と同じく途中で折り返す。不正な記法なら例外。
  */
 export function countLines(text: string, perLine: number, mode: Mode): number {
+  // \n は改行（.ruby-lines の white-space: pre-line）。区切った段ごとに数えて足す
+  if (text.includes('\n')) {
+    return text
+      .split('\n')
+      .reduce((sum, part) => sum + Math.max(1, countLines(part, perLine, mode)), 0)
+  }
   const parsed = parseFurigana(text)
   if (!parsed.ok) throw new Error(`ふりがな記法の誤り: ${parsed.error.message}`)
   let lines = 0

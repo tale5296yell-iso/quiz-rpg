@@ -117,7 +117,7 @@ export function Emblem() {
 export type IconName =
   | 'gear'
   | 'spell'
-  | 'special'
+  | 'power'
   | 'crown'
   | 'bulb'
   | 'star'
@@ -132,6 +132,8 @@ export type IconName =
   | 'flag'
   | 'lock'
   | 'shield'
+  /** いそ の スキルの待ち（答える回数で減る。M19 の D11。字の絵文字にしない） */
+  | 'clock'
 
 const ICONS: Readonly<Record<IconName, { readonly viewBox: string; readonly body: ReactNode }>> = {
   home: {
@@ -204,6 +206,15 @@ const ICONS: Readonly<Record<IconName, { readonly viewBox: string; readonly body
       />
     ),
   },
+  clock: {
+    viewBox: '0 0 24 24',
+    body: (
+      <g fill="none" stroke="#ffe2a0" strokeWidth="2" strokeLinecap="round">
+        <circle cx="12" cy="12" r="8.4" />
+        <path d="M12 7.4V12l3.2 2" />
+      </g>
+    ),
+  },
   gear: {
     viewBox: '0 0 24 24',
     body: (
@@ -231,7 +242,7 @@ const ICONS: Readonly<Record<IconName, { readonly viewBox: string; readonly body
       </>
     ),
   },
-  special: {
+  power: {
     viewBox: '0 0 32 32',
     body: (
       <>

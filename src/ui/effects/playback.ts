@@ -22,16 +22,21 @@ export const CUE_MS: Readonly<Record<CueKind, number>> = {
   bossAppear: 2000,
   correct: 500,
   wrong: 700,
-  // カットイン「ひっさつわざ！」（暗転 → 帯と光の筋 → 文字が1字ずつ叩きつけられる → 金の光。ユーザーの指摘で派手に、2026-12-09）
-  special: 1400,
-  // 火の玉が飛ぶ
-  hinotamaHit: 600,
-  // 「ひっさつを ためた！ 正解で 2倍！」を読める長さ（ユーザーの指摘「一瞬すぎて読めない」、2026-12-09）
-  specialPrepared: 1800,
-  hinotamaCast: 1400,
+  // 仲間の スキル（M19 の D7）：使った子が光る → 名前と スキル（読める長さ）。ため が きいた・消えた
+  skill: 1400,
+  preparedHit: 700,
   preparedLost: 800,
+  // 敵の得意で「いまひとつ…」・得意が分かった（N13）
+  resisted: 800,
+  favoriteRevealed: 1100,
+  // 知恵比べ（D9）：あと ○問・まいった・仲間に なった
+  tutorialPoint: 900,
+  tutorialGiveUp: 1200,
+  joined: 1600,
   // 斬り線 → 敵がはねる → ダメージの数
   attack: 900,
+  // 2匹目からの攻撃：顔が跳ねる → 攻撃の演出 → ダメージの数（短く。M19 の N17）
+  attackNext: 550,
   weaknessHit: 900,
   weaknessRevealed: 1100,
   // 0.25 秒の間 → 敵が前に出る → 赤いふちとゆれ → ダメージの数（M9 の D6）
@@ -39,6 +44,12 @@ export const CUE_MS: Readonly<Record<CueKind, number>> = {
   // ボスが ちからを ためる（赤い気が集まる）→ 次の番に つよい こうげき（大きなゆれ）。たてで防ぐ（M15 の D2）
   enemyCharge: 1300,
   enemyStrong: 1200,
+  // 全体攻撃（全員の顔が揺れる）・かばった・気絶した（D5）
+  sweep: 1200,
+  // 全体攻撃の予告（読ませる。M19、いその決定 2026-12-11）
+  sweepWarning: 1300,
+  covered: 900,
+  fainted: 1000,
   shieldBlock: 1200,
   shieldCast: 1000,
   yobinaoshi: 900,
@@ -53,18 +64,18 @@ export const CUE_MS: Readonly<Record<CueKind, number>> = {
 /** 飛ばせるまでの最低時間（手応えの中心の cue。D10） */
 export const MIN_MS: Readonly<Partial<Record<CueKind, number>>> = {
   weaknessHit: 600,
-  special: 500,
   bossAppear: 600,
-  // ため の文は、連打で読み飛ばさない
-  specialPrepared: 1000,
-  hinotamaCast: 800,
-  // つよい こうげき の予告は、連打で読み飛ばさない
+  // スキルの名前と、仲間になった知らせは、連打で読み飛ばさない
+  skill: 800,
+  joined: 1000,
+  // つよい こうげき・全体攻撃の予告は、連打で読み飛ばさない
   enemyCharge: 700,
+  sweepWarning: 700,
 }
 
 /**
  * 読ませる cue。prefers-reduced-motion でも長さを縮めない（縮めるのは動きだけ。M3 の T8）。
- * 手応えの中心（こうかばつぐん・ひっさつわざ・ダメージの数）も縮めない（M9 の C3・D5。実装レビューの必須）
+ * 手応えの中心（こうかばつぐん・ため の攻撃・ダメージの数）も縮めない（M9 の C3・D5。実装レビューの必須）
  */
 const READING: ReadonlySet<CueKind> = new Set<CueKind>([
   // 道中は動きを止めても、絵と文を同じ長さで出す（M10 の D2）
@@ -72,14 +83,14 @@ const READING: ReadonlySet<CueKind> = new Set<CueKind>([
   // ボスの登場の「ため」（T3）
   'bossAppear',
   'weaknessHit',
-  'special',
-  'specialPrepared',
-  'hinotamaCast',
-  'hinotamaHit',
-  // ためる攻撃の予告（読ませる）
+  'skill',
+  'joined',
+  // ためる攻撃・全体攻撃の予告（読ませる）
   'enemyCharge',
+  'sweepWarning',
   // ダメージの数を出す
   'attack',
+  'attackNext',
 ])
 
 /** 再生が始まってから、タップを受け付けない時間（回答の連打で最初の手応えを消さない） */
@@ -92,8 +103,10 @@ const REDUCED_RATE = 0.6
 /** 文字送りの cue で、全文が出てから読む時間の下限 */
 const AFTER_TYPED_MS = 300
 
-/** ひっさつ の攻撃（斬り線5本 → 衝撃の輪・光の筋 → 大きなダメージの数）。ふつうの攻撃より長い */
-export const SPECIAL_ATTACK_MS = 1300
+/** ため（2ばい・ほしあげ）の乗った攻撃（大きな斬り線 → 大きなダメージの数）。ふつうの攻撃より長い */
+export const PREPARED_ATTACK_MS = 1200
+/** ため の乗った攻撃の、2匹目から */
+export const PREPARED_NEXT_MS = 800
 
 /** cue の長さ。文字送りの cue は、全文が出てから少し読める長さより短くしない（M9 の D3） */
 export function cueDuration(
@@ -102,10 +115,34 @@ export function cueDuration(
   text?: string,
   attackKind?: AttackKind | null,
 ): number {
-  const ms = kind === 'attack' && attackKind === 'special' ? SPECIAL_ATTACK_MS : CUE_MS[kind]
+  const strong = attackKind !== undefined && attackKind !== null && attackKind !== 'normal'
+  const ms =
+    kind === 'attack' && strong
+      ? PREPARED_ATTACK_MS
+      : kind === 'attackNext' && strong
+        ? PREPARED_NEXT_MS
+        : CUE_MS[kind]
   const base = reducedMotion && !READING.has(kind) ? Math.round(ms * REDUCED_RATE) : ms
   if (text === undefined) return base
   return Math.max(base, typeDurationMs(text, reducedMotion) + AFTER_TYPED_MS)
+}
+
+/**
+ * 途中でジャンル・答えを押してよい cue（スキル・呪文を使った知らせだけ。押したら残りを飛ばして行動を送る）。
+ * 答えの二重送りの心配がないので、待たせない（いその指摘 2026-12-11「ボタンが反応しないのは地味にストレス」）
+ */
+const INTERRUPTIBLE: ReadonlySet<CueKind> = new Set<CueKind>([
+  'skill',
+  'heal',
+  'miyaburu',
+  'shieldCast',
+  'yobinaoshi',
+  'futatsukeshi',
+])
+
+/** index から後の cue が、どれも途中で押してよいものか */
+export function canInterrupt(cues: readonly Cue[], index: number): boolean {
+  return index < cues.length && cues.slice(index).every((c) => INTERRUPTIBLE.has(c.kind))
 }
 
 export type PlaybackState = {

@@ -12,21 +12,57 @@ export type EnemyLook = {
   readonly still: boolean
   /** 構えを動き直させる key（cue ごとに変わる動きだけ cue の番号を含める） */
   readonly key: string
+  /**
+   * 知恵比べで仲間に なる動き（M19 の D9）。joining：跳ねてから、下の なかまの帯へ小さくなって入る。
+   * gone：もう帯に入った（舞台に出さない）。それ以外は null
+   */
+  readonly join: 'joining' | 'gone' | null
 }
 
 /**
  * 敵の見た目。cue の再生中は cue で決め、再生していなければ HP で決める。
  * ザコはとどめの結果表示で倒れて消える。ボスはとどめの結果表示でやられた顔になり（腕・まばたきを止める）、
- * 「倒した」の cue で倒れて消える（M9 の D5）
+ * 「倒した」の cue で倒れて消える（M9 の D5）。知恵比べの敵は倒れない：「まいった！」でひるみ、
+ * 「なかまに なった！」で下の なかまの帯へ入る（M19 の D9）
  */
 export function enemyLook(
   cue: Cue | null,
   cueIndex: number,
   enemyHp: number,
   isBoss: boolean,
+  tutorial = false,
+  /** 知恵比べに勝ちが決まった（仲間に なった後。舞台に出さない） */
+  joined = false,
 ): EnemyLook {
   const beaten = enemyHp === 0
   const face = isBoss && beaten ? 'defeated' : 'normal'
+  if (tutorial) {
+    if (cue?.kind === 'tutorialGiveUp')
+      return { pose: 'hit', face: 'normal', still: true, key: `giveup-${cueIndex}`, join: null }
+    if (cue?.kind === 'joined')
+      return {
+        pose: 'idle',
+        face: 'normal',
+        still: false,
+        key: `join-${cueIndex}`,
+        join: 'joining',
+      }
+    // 「まいった！」の後、［次へ］で仲間に なるまでは舞台に残る
+    if (beaten && joined && cue === null)
+      return { pose: 'idle', face: 'normal', still: true, key: 'gone', join: 'gone' }
+    if (beaten) return { pose: 'idle', face: 'normal', still: false, key: 'stay', join: null }
+  }
+  const look = baseLook(cue, cueIndex, beaten, face, isBoss)
+  return { ...look, join: null }
+}
+
+function baseLook(
+  cue: Cue | null,
+  cueIndex: number,
+  beaten: boolean,
+  face: 'normal' | 'defeated',
+  isBoss: boolean,
+): Omit<EnemyLook, 'join'> {
   if (cue !== null) {
     if (cue.kind === 'appear' || cue.kind === 'bossAppear') {
       return { pose: 'appear', face: 'normal', still: false, key: `appear-${cueIndex}` }

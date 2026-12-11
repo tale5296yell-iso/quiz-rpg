@@ -3,7 +3,14 @@
 
 import { describe, expect, it } from 'vitest'
 import { fixtureContent } from '../../../tests/fixtures/content.ts'
-import { act, battleOf, fightUntilEnd, runOf, veteran } from '../../../tests/fixtures/play.ts'
+import {
+  act,
+  battleOf,
+  fightUntilEnd,
+  runOf,
+  startAction,
+  veteran,
+} from '../../../tests/fixtures/play.ts'
 import type { Save } from '../../data/saveSchema.ts'
 import type { Monster } from '../../data/schema.ts'
 import { BALANCE } from '../../game/balance.ts'
@@ -27,6 +34,10 @@ const RARE: Monster = {
   attack: 1,
   exp: 18,
   weakness: 'nazonazo',
+  favorite: 'tabemono',
+  skill: 'double',
+  hpType: 'normal',
+  attackStyle: 'strike',
   art: { emoji: '🍀' },
   description: 'めずらしい',
 }
@@ -46,7 +57,7 @@ const explorer = (): Save => {
 
 /** レアの戦闘の頭（ステージ1、チュートリアル済み。割合 1 なのでどちらかがレア） */
 function toRareBattle(): { prev: Save; save: Save } {
-  let save = act(explorer(), { type: 'startStage', areaId: 'forest', stageIndex: 0, seed: 3 }, ctx)
+  let save = act(explorer(), startAction(explorer(), 3), ctx)
   for (let i = 0; i < 5; i++) {
     const prev = save
     save = act(save, { type: 'advance' }, ctx)
@@ -64,18 +75,14 @@ describe('出会いの演出（timeline・音・戦闘中のきらめき）', ()
     const appear = cues.find((c) => c.kind === 'appear')
     expect(encounter?.rare).toBe(true)
     expect(appear?.rare).toBe(true)
-    expect(appear?.text).toContain('めずらしい')
+    expect(appear?.text).toContain('{珍|めずら}しい')
     expect(appear === undefined ? null : cueSfx(appear)).toEqual({ id: 'rare', delayMs: 0 })
     expect(battleView(save, ctx)?.rare).toBe(true)
   })
 
   it('ふつうのザコの あらわれた は今のまま（音なし）', () => {
     const plain = createGameContext(base, BALANCE)
-    const prev = act(
-      explorer(),
-      { type: 'startStage', areaId: 'forest', stageIndex: 0, seed: 3 },
-      plain,
-    )
+    const prev = act(explorer(), startAction(explorer(), 3), plain)
     const save = act(prev, { type: 'advance' }, plain)
     const appear = buildTimeline(prev, save, plain).find((c) => c.kind === 'appear')
     expect(appear?.rare).toBe(false)
@@ -100,7 +107,7 @@ describe('倒したときの見出しと札（3通り）', () => {
   it('ふつうのザコなら、見出しは「〇〇を たおした！」で札もない（レアのないコンテンツで1戦する）', () => {
     const plain = createGameContext(base, BALANCE)
     const entered = act(
-      act(explorer(), { type: 'startStage', areaId: 'forest', stageIndex: 0, seed: 3 }, plain),
+      act(explorer(), startAction(explorer(), 3), plain),
       { type: 'advance' },
       plain,
     )
@@ -123,7 +130,10 @@ describe('図鑑（金の枠と「レア n/M」。エリア・全体の数には
   })
 
   it('出会った後：レアは 1/1、ステータスの全体の数は変わらず、レアは別に数える', () => {
-    const met: Save = { ...explorer(), bestiary: { [RARE.id]: { status: 'met', defeated: 1 } } }
+    const met: Save = {
+      ...explorer(),
+      bestiary: { [RARE.id]: { status: 'met', defeated: 1, favoriteKnown: false } },
+    }
     const forest = zukanAreas(ctx.content.areas, ctx.index.monsterById, met)[0]
     expect(forest?.rareMet).toBe(1)
     expect(forest?.met).toBe(0)
@@ -137,10 +147,6 @@ describe('図鑑（金の枠と「レア n/M」。エリア・全体の数には
     const forest = zukanAreas(plain.content.areas, plain.index.monsterById, explorer())[0]
     expect(forest?.rare).toEqual([])
     expect(statusView(explorer(), plain).zukanRare).toEqual({ met: 0, total: 0 })
-    expect(
-      runOf(
-        act(explorer(), { type: 'startStage', areaId: 'forest', stageIndex: 0, seed: 1 }, plain),
-      ).zakoIds,
-    ).not.toContain(RARE.id)
+    expect(runOf(act(explorer(), startAction(explorer(), 1), plain)).zakoIds).not.toContain(RARE.id)
   })
 })

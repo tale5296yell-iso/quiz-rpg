@@ -34,6 +34,10 @@ function monster(id: string, weakness: string, patch: Record<string, unknown> = 
     attack: 1,
     exp: 6,
     weakness,
+    favorite: weakness === 'tabemono' ? 'sansu' : 'tabemono',
+    skill: 'double',
+    hpType: 'normal',
+    attackStyle: 'strike',
     art: { emoji: '🍄' },
     description: 'せつめい',
     ...patch,
@@ -629,9 +633,9 @@ describe('parseContent：警告（content は返す）', () => {
       'rika に 2 種',
     ],
     [
-      '15 ボスの攻撃力が、レベルごとの最大HPの増え（6）を越える（M15 の D5。全エリアのボス）',
-      withMonsters(replaceMonster('boss', { attack: 7 })),
-      'ボス boss の攻撃力（7）',
+      '15 ボスの攻撃力が、3匹ぶんの レベルごとの最大HPの増え（18）を越える（M15 の D5・M19 の N17。全エリアのボス）',
+      withMonsters(replaceMonster('boss', { attack: 19 })),
+      'ボス boss の攻撃力（19）',
     ],
     ['16 Lv2 の必要経験値', withMonsters(replaceMonster('t1', { exp: 3 })), 'Lv2 の必要経験値'],
     [

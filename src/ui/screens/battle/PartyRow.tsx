@@ -1,0 +1,290 @@
+import type { CSSProperties } from 'react'
+// 仲間の顔の欄（M19 の D11。なかまの帯の中に横に並べる。敵のすぐ下）と、顔を押したときの窓。
+// 顔のまわりの輪は、仲間の スキルの貯まり（正解の数の粒。得意で2つ）。顔の左上に得意のジャンルのアイコン（案 d）。
+// 顔の下の端に札（OK!・ため中・かばう・きぜつ のときだけ。残りの数は輪で見せる）、その下に HP のバーと数。
+// Lv は顔を押した窓にだけ出す（U1）。
+// 判断は battleView（純粋関数）。再生中は cue の HP と貯まりを出す（攻撃の後に輪が満ちる。U3）。
+
+import { toPlainText } from '../../../data/furigana.ts'
+import type { ArtCatalog } from '../../../data/schema.ts'
+import type { DisplayMode } from '../../../game/types.ts'
+import { BATTLE } from '../../../text/battle.ts'
+import { say } from '../../../text/entry.ts'
+import { COMPANION_SKILL_TEXT, GENRE_TEXT } from '../../../text/names.ts'
+import { Bar } from '../../components/Bar.tsx'
+import { CmdButton } from '../../components/CmdButton.tsx'
+import { GenreIcon } from '../../components/Icon.tsx'
+import { MonsterFace } from '../../components/MonsterFace.tsx'
+import { Ruby } from '../../components/Ruby.tsx'
+import { Window } from '../../components/Window.tsx'
+import type { Cue } from '../../effects/timeline.ts'
+import type { MemberView } from '../../view/battleView.ts'
+
+type RowProps = {
+  readonly members: readonly MemberView[]
+  readonly catalog: ArtCatalog
+  readonly cue: Cue | null
+  readonly cueIndex: number
+  readonly mode: DisplayMode
+  readonly onFace: (id: string) => () => void
+  /** 次の敵の番は全体攻撃（かばう している子の札を「まとめて」にする。いその指摘 2026-12-11） */
+  readonly sweepComing: boolean
+}
+
+/** 顔の札の文（ふりがな記法つき） */
+function chipText(m: MemberView, wait: number, sweepComing: boolean): string {
+  switch (m.state) {
+    case 'fainted':
+      return say(BATTLE.faintedLabel)
+    case 'charged':
+      return say(BATTLE.memberCharged)
+    case 'covering':
+      // 全体攻撃の予告中は、その子が みんなの分を まとめて受ける
+      return sweepComing ? say(BATTLE.coverAllLabel) : say(COMPANION_SKILL_TEXT.cover.name)
+    case 'passive':
+      return ''
+    case 'wait':
+    case 'ready':
+      return wait > 0 ? '' : say(BATTLE.memberReady)
+  }
+}
+
+export function PartyRow({ members, catalog, cue, cueIndex, mode, onFace, sweepComing }: RowProps) {
+  if (members.length === 0) return null
+  const playing = cue !== null
+  return (
+    <div className={`party party-${members.length}`}>
+      {members.map((m) => {
+        // 再生中は cue の HP と貯まり（攻撃の cue の後に輪が満ちる）。粒は弧の行き先に置く（弧が届いた粒が光る）
+        const live = cue?.members.find((x) => x.id === m.id)
+        const hp = live?.hp ?? m.hp
+        const wait = Math.min(live?.cooldown ?? m.need - m.filled, m.need)
+        const filled = m.need - wait
+        const fainted = hp <= 0
+        const hit = cue?.effect === 'memberHit' && cue.targets.includes(m.id)
+        // 1匹ずつ攻撃する：攻撃した子だけが跳ねる（得意なら大きく。M19 の N17）
+        const jump =
+          (cue?.kind === 'attack' || cue?.kind === 'attackNext') && cue.attacker === m.id
+            ? cue.favorite
+              ? 'face-jump-big'
+              : 'face-jump'
+            : ''
+        const chip = fainted ? say(BATTLE.faintedLabel) : chipText(m, wait, sweepComing)
+        // 知恵比べで仲間に なった瞬間：帯に ぽんと入る（M19 の D9）
+        const joining = cue?.kind === 'joined'
+        const ready = !fainted && m.need > 0 && wait === 0
+        return (
+          <div
+            key={m.id}
+            className={`face-col ${joining ? 'face-join' : ''} ${fainted ? 'face-out' : ''} ${m.danger && !playing ? 'face-danger' : ''}`}
+          >
+            <button
+              type="button"
+              className={`face ${ready ? 'face-ready' : ''} ${m.glow && !playing ? 'q-glow' : ''} ${hit ? 'face-hit' : ''} ${jump}`}
+              // 演出の key を変えて、跳ね・揺れを cue ごとに始めから
+              key={`${m.id}-${hit || jump !== '' ? cueIndex : 'idle'}`}
+              disabled={playing || fainted}
+              onClick={onFace(m.id)}
+              aria-label={`${toPlainText(m.monster.name)} ${toPlainText(chip)}`}
+            >
+              <span className="face-pic">
+                <MonsterFace
+                  art={m.monster.art}
+                  catalog={catalog}
+                  label={toPlainText(m.monster.name)}
+                  className="face-art face-emoji"
+                />
+              </span>
+              {m.need > 0 ? (
+                // スキルの溜まりのゲージ（いその要望）：1問ぶんずつの弧を、溜まった順に出す（粒と同じ時機）。
+                // 満ちたら白い輪が一度光る。動かすのは opacity だけ（古い端末で重くしない。plan-v0.2 8章）
+                <svg
+                  className={`face-meter ${ready ? 'face-meter-full' : ''}`}
+                  viewBox="0 0 60 60"
+                  aria-hidden="true"
+                >
+                  <circle className="face-meter-track" cx="30" cy="30" r="27" pathLength={100} />
+                  {Array.from({ length: m.need }, (_, i) => (
+                    // 1問ぶんの弧。太い半透明の弧を重ねて、ぼんやり光って見せる（filter は使わない）
+                    <g
+                      // biome-ignore lint/suspicious/noArrayIndexKey: 弧の位置そのものが識別子
+                      key={i}
+                      className={`face-meter-seg ${i < filled ? 'on' : ''}`}
+                      strokeDasharray={`${100 / m.need} 100`}
+                      strokeDashoffset={-(100 / m.need) * i}
+                      style={{ '--d': `${(i - (filled - 2)) * 220}ms` } as CSSProperties}
+                    >
+                      <circle className="face-meter-halo" cx="30" cy="30" r="27" pathLength={100} />
+                      <circle className="face-meter-glow" cx="30" cy="30" r="27" pathLength={100} />
+                      <circle className="face-meter-core" cx="30" cy="30" r="27" pathLength={100} />
+                    </g>
+                  ))}
+                  <circle className="face-meter-flash" cx="30" cy="30" r="27" />
+                </svg>
+              ) : null}
+              {m.need > 0 ? (
+                <span className="face-ring" aria-hidden="true">
+                  {Array.from({ length: m.need }, (_, i) => (
+                    <i
+                      // biome-ignore lint/suspicious/noArrayIndexKey: 粒の位置そのものが識別子
+                      key={i}
+                      className={i < filled ? 'on' : ''}
+                      style={
+                        {
+                          transform: `rotate(${Math.round((360 / m.need) * (i + 1))}deg) translateY(-27px)`,
+                          '--d': `${(i - (filled - 2)) * 220}ms`,
+                        } as CSSProperties
+                      }
+                    />
+                  ))}
+                </span>
+              ) : null}
+              {/* ねらわれた子の上にダメージの数（敵が前に出た後。M19 の D11） */}
+              {hit && cue?.amount !== null && cue?.amount !== undefined ? (
+                <b className="bfx-dmg bfx-dmg-me face-dmg" aria-hidden="true">
+                  {cue.targetAmounts[cue.targets.indexOf(m.id)] ?? cue.amount}
+                </b>
+              ) : null}
+              <span className="face-fav" title={toPlainText(say(GENRE_TEXT[m.favorite].name))}>
+                <GenreIcon genre={m.favorite} />
+              </span>
+            </button>
+            {chip === '' ? null : (
+              <span
+                className={`face-chip ${ready ? 'face-chip-ok' : ''} ${m.state === 'covering' && sweepComing ? 'face-chip-warn' : ''}`}
+              >
+                <Ruby text={chip} mode={mode} />
+              </span>
+            )}
+            <span className="face-hp">
+              <Bar value={hp} max={m.maxHp} tone="hp" danger={m.danger && !playing} />
+              <span className="face-num">
+                {hp}
+                <small>/{m.maxHp}</small>
+              </span>
+            </span>
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+
+type SheetProps = {
+  readonly member: MemberView
+  readonly catalog: ArtCatalog
+  readonly mode: DisplayMode
+  readonly boss: boolean
+  readonly onUse: () => void
+  readonly onClose: () => void
+}
+
+/**
+ * 顔を押したときの窓（M19 の D11。いその指摘で作り直した）：3段に分ける。
+ * 見出し（顔・名前・Lv・HP）→「とくい」の欄（ジャンルと、その意味）→「スキル」の欄（名前・効き目・使えるまでの粒）。
+ * 欄ごとに見出しの札を付け、「2ばい」がスキルの名前だと分かるようにする。いそ の スキルの窓とそろえる（U5）
+ */
+export function MemberSheet({ member, catalog, mode, boss, onUse, onClose }: SheetProps) {
+  const skill = COMPANION_SKILL_TEXT[member.skill]
+  const genre = say(GENRE_TEXT[member.favorite].name)
+  return (
+    <Window className="sheet msheet" boss={boss} role="dialog">
+      <div className="mhead">
+        <span className="mhead-pic">
+          <MonsterFace
+            art={member.monster.art}
+            catalog={catalog}
+            label={toPlainText(member.monster.name)}
+            className="face-art face-emoji"
+          />
+        </span>
+        <span className="mhead-body">
+          <b className="mhead-name">
+            <Ruby text={member.monster.name} mode={mode} />
+            <small>
+              <Ruby text={say(BATTLE.level, { n: member.level })} mode={mode} />
+            </small>
+          </b>
+          <span className="face-hp">
+            <Bar value={member.hp} max={member.maxHp} tone="hp" danger={member.danger} />
+            <span className="face-num">
+              {member.hp}
+              <small>/{member.maxHp}</small>
+            </span>
+          </span>
+        </span>
+      </div>
+
+      <section className="msec">
+        <h3 className="msec-head">
+          <Ruby text={say(BATTLE.favorite)} mode={mode} />
+        </h3>
+        <div className="msec-row">
+          <span className="face-fav msec-icon">
+            <GenreIcon genre={member.favorite} />
+          </span>
+          <span className="msec-text">
+            <b>
+              <Ruby text={genre} mode={mode} />
+            </b>
+            <small className="ruby-lines">
+              <Ruby text={say(BATTLE.favoriteNote, { genre })} mode={mode} />
+            </small>
+          </span>
+        </div>
+      </section>
+
+      <section className="msec">
+        <h3 className="msec-head">
+          <Ruby text={say(BATTLE.skillHead)} mode={mode} />
+        </h3>
+        <div className="msec-text">
+          <b className="msec-skill">
+            <Ruby text={say(skill.name)} mode={mode} />
+          </b>
+          <small className="ruby-lines">
+            <Ruby text={say(skill.note)} mode={mode} />
+          </small>
+        </div>
+        {member.need > 0 ? (
+          <div className={`msec-ready ${member.usable ? 'msec-ready-ok' : ''}`}>
+            <span className="msec-dots" aria-hidden="true">
+              {Array.from({ length: member.need }, (_, i) => (
+                <i
+                  // biome-ignore lint/suspicious/noArrayIndexKey: 粒の位置そのものが識別子
+                  key={i}
+                  className={i < member.filled ? 'on' : ''}
+                />
+              ))}
+            </span>
+            <span className="ruby-lines">
+              <Ruby
+                text={
+                  member.usable
+                    ? say(BATTLE.memberReadyNote)
+                    : (member.reason ?? say(BATTLE.memberReadyNote))
+                }
+                mode={mode}
+              />
+            </span>
+          </div>
+        ) : member.reason !== null ? (
+          <p className="msec-ready ruby-lines">
+            <Ruby text={member.reason} mode={mode} />
+          </p>
+        ) : null}
+      </section>
+
+      <div className="sheet-actions">
+        <CmdButton variant="quiet" onClick={onClose}>
+          <Ruby text={say(BATTLE.back)} mode={mode} />
+        </CmdButton>
+        {member.usable ? (
+          <CmdButton onClick={onUse}>
+            <Ruby text={say(BATTLE.use)} mode={mode} />
+          </CmdButton>
+        ) : null}
+      </div>
+    </Window>
+  )
+}

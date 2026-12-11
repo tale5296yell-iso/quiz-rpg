@@ -2,7 +2,7 @@
 // 本番のモンスター・エリア（src/data）と、sim 専用の合成の問題で、想定プレイヤーごとに森を遊ばせて集計する。
 //
 // 使い方：pnpm sim [--runs 1000] [--seed 1] [--questions synthetic|production]
-//   [--set spells.hinotama.learnLevel=4,spells.hinotama.effect=double]（BALANCE の一部を差し替える。M7 の D11）
+//   [--set spells.iyashi.cooldown=6,enemyScale.challenge.hp=1.4]（BALANCE の一部を差し替える。パスは scripts/lib/sim-set.ts）
 //   [--only <文字列>]（シナリオの名前・条件にこの文字列を含むものだけ回す）
 //   [--area forest|cave|ruins|all]（集計するエリア。既定は森だけ。エリア2・3 は森から続けて遊ぶ。M15 の D9）
 

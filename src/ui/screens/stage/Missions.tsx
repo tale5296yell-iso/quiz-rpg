@@ -36,8 +36,8 @@ export function missionText(mission: Mission): string {
       })
     case 'variety':
       return say(STAGE.missionVariety, { n: mission.count })
-    case 'special':
-      return say(STAGE.missionSpecial, { n: mission.count })
+    case 'skill':
+      return say(STAGE.missionSkill, { n: mission.count })
     case 'keepHp':
       return say(STAGE.missionKeepHp)
   }

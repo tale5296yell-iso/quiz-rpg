@@ -1,11 +1,15 @@
 // 洞窟と遺跡のボス（M18 の D1）：開発サーバー・本番のコンテンツで、開発用パネルから前のエリアをクリア済みにし、
-// ボスに着くころの Lv まで経験値を足して、ステージ1から［ボスの まえへ］でボスの直前に飛び、ボスを倒してエリアをクリアする。
+// 仲間（キノコン）を1匹足して、ボスに着くころの Lv まで経験値を足し、ステージ1から［ボスの まえへ］でボスの直前に飛び、
+// ボスを倒してエリアをクリアする。M19 から主人公は戦わず、仲間0匹では知恵比べのないステージを始められない（D9）。
 // クリアの後の地図で、次のエリアへの流れ（洞窟）と、遊べるエリアをすべてクリアした後の「準備中」（遺跡）を確かめる。
-// 森のボスは clear.spec.ts（本番のビルド、チュートリアルから）。乱数は ?seed=1 で固める。
-// 答えは正解だけ。ひっさつ・呪文は使わない（ボスの ためる攻撃は受ける。Lv10 で最大HP 78、ためる攻撃は 3 × 3 ＝ 9）
+// 森のボスは clear.spec.ts（本番のビルド、知恵比べから）。乱数は ?seed=1 で固める。
+// 答えは正解だけ。仲間の スキル・いその スキルは使わない（ボスの ためる攻撃は キノコンが受ける。キノコンは HP の型が
+// ふつう（24 ＋ 6/Lv）なので Lv10 で最大HP 78、Lv12 で 90。ためる攻撃は 洞窟 3 × 3 ＝ 9、遺跡 4 × 3 ＝ 12。
+// 難しさは「のんびり」なので、敵の強さの倍率は 1。balance.ts の party.hpTypes・enemyScale）
 
 import { expect, type Page, test } from '@playwright/test'
 import {
+  addCompanions,
   closeSheets,
   createPlayer,
   debugPress,
@@ -27,20 +31,25 @@ type BossCase = {
   readonly name: string
   /** ［つぎの エリアを クリアずみに］を押す回数 */
   readonly clearBefore: number
-  /** けいけんち +10 を押す回数（洞窟 Lv10・累計 300、遺跡 Lv12・累計 470。M17.md 11章のボスに着く Lv） */
+  /** なかまに けいけんち +10 を押す回数（洞窟 Lv10・累計 300、遺跡 Lv12・累計 470。M17.md 11章のボスに着く Lv） */
   readonly expClicks: number
 }
 
 const CAVE: BossCase = { area: 'cave', name: '洞窟', clearBefore: 1, expClicks: 30 }
 const RUINS: BossCase = { area: 'ruins', name: '遺跡', clearBefore: 2, expClicks: 47 }
 
-/** 新しいプレイヤー → 前のエリアをクリア済みに・経験値 → エリアのステージ1 → ボスの直前 → ボスを倒してクリアの画面 → 地図 */
+/**
+ * 新しいプレイヤー → 前のエリアをクリア済みに・仲間（キノコン）・経験値 → エリアのステージ1 → ボスの直前 →
+ * ボスを倒してクリアの画面 → 地図
+ */
 async function clearArea(page: Page, c: BossCase): Promise<void> {
   const shots = `test-results/bosses/${c.area}`
   await page.setViewportSize({ width: 375, height: 667 })
   await page.goto('/?seed=1&debug')
   await createPlayer(page)
   await debugPress(page, 'つぎの エリアを クリアずみに', c.clearBefore)
+  // 経験値は仲間にだけ付くので、仲間が先
+  await addCompanions(page)
   await debugPress(page, /けいけんち \+/, c.expClicks)
   await closeSheets(page)
 

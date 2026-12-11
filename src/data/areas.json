@@ -68,7 +68,7 @@
         "fields": ["forest-field-2"],
         "missions": [
           {
-            "kind": "special",
+            "kind": "skill",
             "count": 1
           },
           {
@@ -211,7 +211,7 @@
         "fields": ["cave-field-2"],
         "missions": [
           {
-            "kind": "special",
+            "kind": "skill",
             "count": 1
           },
           {
@@ -240,7 +240,7 @@
             "combo": 5
           },
           {
-            "kind": "special",
+            "kind": "skill",
             "count": 2
           },
           {
@@ -331,7 +331,7 @@
             "combo": 4
           },
           {
-            "kind": "special",
+            "kind": "skill",
             "count": 1
           },
           {

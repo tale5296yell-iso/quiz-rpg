@@ -8,7 +8,15 @@ import { TRACK_IDS, type TrackId } from '../ui/sound/bgm/tracks.ts'
 import { setBgmOverride } from '../ui/sound/player.ts'
 import type { AppAction, AppState } from '../ui/state/appState.ts'
 import { currentSave, readyCtx } from '../ui/state/appState.ts'
-import { addExp, clearNextArea, setEnemyHp, setPlayerHp, skipToBoss } from './debugOps.ts'
+import {
+  addCompanion,
+  addExp,
+  clearNextArea,
+  fillSkills,
+  setEnemyHp,
+  setMembersHp,
+  skipToBoss,
+} from './debugOps.ts'
 
 const EXP_STEP = 10
 
@@ -22,10 +30,9 @@ export default function DebugPanel({ state, dispatch }: DebugPanelProps) {
   const [listening, setListening] = useState<TrackId | null>(null)
   const save = currentSave(state)
   const ctx = readyCtx(state)
-  const area =
-    save?.run === null || save === null || ctx === null
-      ? undefined
-      : ctx.index.areaById.get(save.run.areaId)
+  // 進行中のステージのエリア。なければ、ステージを選ぶ画面で開いているエリア（ボスの まえへ で鍵を外す）
+  const areaId = save?.run?.areaId ?? (state.route === 'stages' ? state.stageAreaId : null) ?? null
+  const area = areaId === null || ctx === null ? undefined : ctx.index.areaById.get(areaId)
   const log = save === null ? undefined : state.playtestLog.players[save.id]
   const button =
     'min-h-10 rounded border border-stone-400 bg-white px-2 text-xs disabled:opacity-40'
@@ -41,9 +48,37 @@ export default function DebugPanel({ state, dispatch }: DebugPanelProps) {
               type="button"
               className={button}
               disabled={save?.run == null}
-              onClick={() => dispatch({ type: 'debug', apply: (s) => setPlayerHp(s, 1) })}
+              onClick={() => dispatch({ type: 'debug', apply: (s) => setMembersHp(s, 1) })}
             >
-              じぶんの HP を 1
+              なかまの HP を 1
+            </button>
+            <button
+              type="button"
+              className={button}
+              disabled={save?.run == null}
+              onClick={() => dispatch({ type: 'debug', apply: fillSkills })}
+            >
+              スキルを みたす
+            </button>
+            <button
+              type="button"
+              className={button}
+              disabled={save === null || ctx === null}
+              onClick={() => {
+                if (ctx !== null)
+                  dispatch({
+                    type: 'debug',
+                    apply: (s) =>
+                      addCompanion(
+                        s,
+                        ctx.content.monsters
+                          .filter((m) => !ctx.content.areas.some((x) => x.bossId === m.id))
+                          .map((m) => m.id),
+                      ),
+                  })
+              }}
+            >
+              なかまを たす
             </button>
             <button
               type="button"
@@ -59,7 +94,7 @@ export default function DebugPanel({ state, dispatch }: DebugPanelProps) {
               disabled={save === null}
               onClick={() => dispatch({ type: 'debug', apply: (s) => addExp(s, EXP_STEP) })}
             >
-              けいけんち +{EXP_STEP}
+              なかまに けいけんち +{EXP_STEP}
             </button>
             <button
               type="button"

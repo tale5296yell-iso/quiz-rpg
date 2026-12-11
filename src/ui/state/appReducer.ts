@@ -8,10 +8,8 @@ import { createGameContext } from '../../game/context.ts'
 import { step } from '../../game/run.ts'
 import {
   byCreatedAt,
-  markNoticeSeen,
   markTipSeen,
   newSave,
-  pendingSpellNotice,
   resetTutorial,
   setDifficulty,
   setDisplay,
@@ -321,15 +319,6 @@ function reduce(state: AppState, action: AppAction): AppState {
       if (save === undefined) return state
       const reset = resetTutorial(save)
       return reset === save ? state : replacePlayer(state, reset)
-    }
-
-    case 'spellNoticeSeen': {
-      const save = currentSave(state)
-      const ctx = readyCtx(state)
-      if (save === null || ctx === null) return state
-      const notice = pendingSpellNotice(save, ctx.balance)
-      if (notice === null) return state
-      return replacePlayer(state, { ...markNoticeSeen(save, notice), updatedAt: action.now })
     }
 
     case 'areaOpenSeen': {

@@ -8,7 +8,6 @@ import { STAGE } from '../../../text/screens.ts'
 import { CmdButton } from '../../components/CmdButton.tsx'
 import {
   clearBadges,
-  DefeatedMedals,
   growthRows,
   RewardCard,
   RewardHead,
@@ -16,7 +15,7 @@ import {
 } from '../../components/Reward.tsx'
 import { Ruby } from '../../components/Ruby.tsx'
 import { UI_TIP } from '../../view/battleView.ts'
-import { outcomeView } from '../../view/outcomeView.ts'
+import { outcomeView, stageLevelUps } from '../../view/outcomeView.ts'
 import { missionsAfterClear, stageClearSummary } from '../../view/stageView.ts'
 import { OverScreen } from '../OverScreen.tsx'
 import { type PlayProps, sendGame } from '../shared.ts'
@@ -24,7 +23,10 @@ import { MissionList } from './Missions.tsx'
 
 export function StageClearScreen({ save, ctx, dispatch, guard }: PlayProps) {
   const mode = save.profile.display
-  const view = outcomeView(save, ctx)
+  const base = outcomeView(save, ctx)
+  // レベルアップは、このステージで上がった子ぜんぶ（最後の戦闘の分だけでなく。いその指摘）
+  const view =
+    base === null ? null : { ...base, levelUps: stageLevelUps(save, ctx) ?? base.levelUps }
   const summary = stageClearSummary(save, ctx)
   const missions = missionsAfterClear(save, ctx)
   if (view === null || summary === null) return null
@@ -33,7 +35,8 @@ export function StageClearScreen({ save, ctx, dispatch, guard }: PlayProps) {
   const growth = growthRows(view, mode, {
     exp: summary.exp,
     spells: true,
-    mpCost: (spell) => ctx.balance.spells[spell].mpCost,
+    cooldown: (spell) => ctx.balance.spells[spell].cooldown,
+    catalog: ctx.content.art,
   })
   let d = growth.next
   return (
@@ -44,12 +47,7 @@ export function StageClearScreen({ save, ctx, dispatch, guard }: PlayProps) {
           badges={clearBadges(view)}
           mode={mode}
         />
-        <DefeatedMedals
-          count={summary.defeated}
-          total={summary.defeated}
-          caption={say(STAGE.defeatedCount, { n: summary.defeated })}
-          mode={mode}
-        />
+        {/* 倒した数の丸は出さない（下のボタンが見切れてスクロールが要ったため。いその指摘 2026-12-11） */}
         <RewardCard>
           {growth.rows}
           {showTip ? (

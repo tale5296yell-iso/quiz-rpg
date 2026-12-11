@@ -30,7 +30,7 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  height: 100dvh;
+  height: var(--app-h, 100dvh);
   max-width: 480px;
   margin: 0 auto;
   padding: max(10px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom));
@@ -728,4 +728,116 @@
 }
 .field-top > .mbtn {
   margin-right: -8px;
+}
+
+/* ステージの札の「つれていく 仲間」（M19 の D10）：顔を押して3匹まで選ぶ。選んだ子は金の縁と〇の印 */
+.pick-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 4px 0 8px;
+}
+.pick {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  width: 84px;
+  min-height: 56px;
+  padding: 4px 2px 5px;
+  border-radius: 8px;
+  color: var(--q-cream);
+  background: rgb(6 16 21 / 0.55);
+  border: 1.5px solid #5b6a70;
+  cursor: pointer;
+}
+.pick-on {
+  border-color: var(--q-gold);
+  background: linear-gradient(180deg, #3a5a3a, #10261a);
+}
+.pick-pic {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  overflow: visible;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, #3d6676, #10222c 75%);
+}
+.pick-pic .face-art {
+  border-radius: 50%;
+  overflow: hidden;
+}
+.pick-pic .face-fav {
+  width: 20px;
+  height: 20px;
+  left: -6px;
+  top: -4px;
+}
+.pick-pic .face-fav .gi {
+  width: 13px;
+  height: 13px;
+}
+.pick-check {
+  position: absolute;
+  right: -6px;
+  top: -4px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 3px solid var(--q-gold);
+  background: rgb(6 16 21 / 0.85);
+}
+.pick-name {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.pick-sub {
+  font-size: 10px;
+  line-height: 1.3;
+  color: #c4d4da;
+}
+
+/* 顔ぶれが満員のときに別の子を押した：一言と、押した子に橙の枠（揺れる）、選んでいる子が光る（いその指摘） */
+.pick-full {
+  width: fit-content;
+  max-width: 100%;
+  margin: 2px auto 8px;
+  padding: 6px 12px;
+  border-radius: 12px;
+  border: 2px solid #ff8a5c;
+  background: #ffe9c9;
+  color: #5a2a0a;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  /* 明るい地の札：まわりの字の影を受け継ぐと二重に見える */
+  text-shadow: none;
+  animation: q-row-in 0.25s ease-out both;
+}
+.pick.pick-refused {
+  outline: 3px solid #ff8a5c;
+  outline-offset: 1px;
+  animation: pick-refused-shake 0.4s ease-in-out both;
+}
+.pick-list-full .pick.pick-on {
+  box-shadow: 0 0 0 3px rgb(255 220 120 / 0.9);
+}
+@keyframes pick-refused-shake {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  25% {
+    translate: -4px 0;
+  }
+  75% {
+    translate: 4px 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pick.pick-refused {
+    animation: none;
+  }
 }

@@ -1,23 +1,30 @@
-// 読み込んだ保存データの修復（design.md 8.9、M4 の 2.4・D4）。純粋関数。
+// 読み込んだ保存データの修復（design.md 8.9、M4 の 2.4・D4、M19 の D2）。純粋関数。
 // コンテンツの更新で、保存した run が参照するものが消えたら run を捨てる（撤退と同じ扱い）。
 // ステージが減ったら、たどり着いたステージとステージの記録を範囲の中に切り詰める（M13 の D2）。
-// run が残るときは、HP・MP・敵の HP・ゲージを最大値に切り詰める（BALANCE やコンテンツの変更で最大値が下がった場合）。
-// ため（prepared）が今の決まりで成り立たなければ捨てる（MP は戻さない。M7 の D7）。
+// 顔ぶれ（progress.party）から、仲間にいない子・コンテンツにいない子を取り除く。
+// run が残るときは、仲間の HP・スキルの残り・いそ の スキルの残り・敵の HP を最大値に切り詰める
+// （BALANCE やコンテンツの変更で最大値が下がった場合）。ため・かばう が今の顔ぶれで成り立たなければ捨てる。
 
-import type { Save } from '../data/saveSchema.ts'
+import type { RunState, Save } from '../data/saveSchema.ts'
 import type { GameContext } from './context.ts'
-import { learnedSpells, playerLevel } from './progression.ts'
+import { enemyStats } from './enemy.ts'
+import { companionInfo } from './party.ts'
+import { learnedSpellsOf } from './spells.ts'
 import { lastStageIndex, stageAt } from './stages.ts'
+import { PARTY_SIZE_MAX, SPELL_IDS } from './types.ts'
 
 export type RepairKind =
   | 'runDropped'
   | 'hpClamped'
-  | 'mpClamped'
+  | 'cooldownClamped'
+  | 'spellCooldownClamped'
   | 'enemyHpClamped'
-  | 'gaugeClamped'
   | 'preparedDropped'
+  | 'coverDropped'
   /** たどり着いたステージ・ステージの記録を、今のステージの数に切り詰めた */
   | 'stagesClamped'
+  /** 顔ぶれから、いない子を取り除いた */
+  | 'partyClamped'
 
 export type RepairResult = {
   /** 直すところがなければ、受け取った save と同じ参照 */
@@ -42,7 +49,12 @@ function hasBrokenReference(save: Save, ctx: GameContext): boolean {
   if (run.zakoIds.some((id) => !monsters.has(id))) return true // R3
   if (!monsters.has(area.bossId)) return true // R4
   if (run.defeatedCount > stage.zakoCount) return true // R5
-  return run.battle !== null && !monsters.has(run.battle.monsterId) // R6
+  if (run.battle !== null && !monsters.has(run.battle.monsterId)) return true // R6
+  // R7：顔ぶれが、仲間にいない・コンテンツにいない・重複・多すぎる（M19 の D2）
+  const ids = run.members.map((m) => m.id)
+  const companions = save.progress.companions.map((c) => c.id)
+  if (ids.length > PARTY_SIZE_MAX || new Set(ids).size !== ids.length) return true
+  return ids.some((id) => !companions.includes(id) || !monsters.has(id))
 }
 
 /** たどり着いたステージとステージの記録を、今のコンテンツのステージの数に切り詰める */
@@ -74,10 +86,25 @@ function clampStages(save: Save, ctx: GameContext): Save {
   return changed ? { ...save, progress: { ...save.progress, reachedStage }, records } : save
 }
 
+/** 顔ぶれから、仲間にいない子・コンテンツにいない子を取り除く */
+function clampParty(save: Save, ctx: GameContext): Save {
+  const companions = save.progress.companions.map((c) => c.id)
+  const party = save.progress.party.filter(
+    (id) => companions.includes(id) && ctx.index.monsterById.has(id),
+  )
+  return party.length === save.progress.party.length
+    ? save
+    : { ...save, progress: { ...save.progress, party } }
+}
+
 export function repairSave(save: Save, ctx: GameContext): RepairResult {
-  const clamped = clampStages(save, ctx)
-  const head: RepairKind[] = clamped === save ? [] : ['stagesClamped']
-  const result = repairRun(clamped, ctx)
+  const stages = clampStages(save, ctx)
+  const party = clampParty(stages, ctx)
+  const head: RepairKind[] = [
+    ...(stages === save ? [] : (['stagesClamped'] as const)),
+    ...(party === stages ? [] : (['partyClamped'] as const)),
+  ]
+  const result = repairRun(party, ctx)
   if (head.length === 0) return result
   return { save: result.save, repairs: [...head, ...result.repairs] }
 }
@@ -89,34 +116,56 @@ function repairRun(save: Save, ctx: GameContext): RepairResult {
     return { save: { ...save, run: null }, repairs: ['runDropped'] }
   }
   const repairs: RepairKind[] = []
-  const { level, maxHp, maxMp } = playerLevel(save.progress.exp, ctx.balance)
-  const { gaugeMax } = ctx.balance.special
-  const hp = Math.min(run.hp, maxHp)
-  const mp = Math.min(run.mp, maxMp)
-  const gauge = Math.min(run.gauge, gaugeMax)
-  if (hp !== run.hp) repairs.push('hpClamped')
-  if (mp !== run.mp) repairs.push('mpClamped')
-  if (gauge !== run.gauge) repairs.push('gaugeClamped')
+  const add = (kind: RepairKind) => {
+    if (!repairs.includes(kind)) repairs.push(kind)
+  }
+  const members = run.members.map((m) => {
+    const info = companionInfo(save, m.id, ctx)
+    if (info === null) return m
+    const hp = Math.min(m.hp, info.maxHp)
+    const cooldown = Math.min(m.cooldown, info.cooldown)
+    if (hp !== m.hp) add('hpClamped')
+    if (cooldown !== m.cooldown) add('cooldownClamped')
+    return hp === m.hp && cooldown === m.cooldown ? m : { ...m, hp, cooldown }
+  })
+  const learned = learnedSpellsOf(save, ctx.balance)
+  const spellCooldowns: RunState['spellCooldowns'] = {}
+  for (const spell of SPELL_IDS) {
+    const left = run.spellCooldowns[spell]
+    if (left === undefined) continue
+    const clamped = learned.includes(spell) ? Math.min(left, ctx.balance.spells[spell].cooldown) : 0
+    if (clamped !== left) add('spellCooldownClamped')
+    if (clamped > 0) spellCooldowns[spell] = clamped
+  }
   let battle = run.battle
   if (battle !== null) {
     const monster = ctx.index.monsterById.get(battle.monsterId)
-    if (monster !== undefined && battle.enemyHp > monster.hp) {
-      battle = { ...battle, enemyHp: monster.hp }
-      repairs.push('enemyHpClamped')
+    const maxEnemyHp =
+      monster === undefined
+        ? battle.enemyHp
+        : battle.isTutorial
+          ? ctx.balance.tutorial.correctToWin
+          : enemyStats(monster, battle.difficulty, ctx.balance).hp
+    if (battle.enemyHp > maxEnemyHp) {
+      battle = { ...battle, enemyHp: maxEnemyHp }
+      add('enemyHpClamped')
     }
+    const ids = members.map((m) => m.id)
     const prepared = battle.prepared
-    const canHold = battle.phase === 'selectGenre' || battle.phase === 'question'
-    const valid =
-      prepared === null ||
-      (canHold &&
-        (prepared === 'special'
-          ? gauge >= gaugeMax
-          : learnedSpells(level, ctx.balance).includes('hinotama')))
-    if (!valid) {
+    // ため は、なんどでも（keepOnMiss）や ほしあげ（left）で結果表示の後も残る。捨てるのは決着の後だけ（M19）
+    const settled =
+      battle.phase === 'won' ||
+      battle.phase === 'lost' ||
+      (battle.phase === 'result' && battle.enemyHp === 0)
+    if (prepared !== null && (settled || !ids.includes(prepared.by))) {
       battle = { ...battle, prepared: null }
-      repairs.push('preparedDropped')
+      add('preparedDropped')
+    }
+    if (battle.cover !== null && !ids.includes(battle.cover.by)) {
+      battle = { ...battle, cover: null }
+      add('coverDropped')
     }
   }
   if (repairs.length === 0) return { save, repairs }
-  return { save: { ...save, run: { ...run, hp, mp, gauge, battle } }, repairs }
+  return { save: { ...save, run: { ...run, members, spellCooldowns, battle } }, repairs }
 }

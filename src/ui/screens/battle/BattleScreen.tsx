@@ -1,13 +1,12 @@
 // 戦闘画面（design.md 6.2・3.2・4.3〜4.13、M9 の D2〜D10）。
-// 上の舞台（背景・敵）が残りの高さを全部使い、下の HUD（メッセージの窓・4択・主人公の欄）は高さを固定する。
-// 見え方は battleView・sceneView（純粋関数）が決める。演出の再生中は、cue の値（敵の HP・主人公の HP・MP）を出す。
+// 上の舞台（背景・敵・仲間の顔）が残りの高さを全部使い、下の HUD（メッセージの窓・4択・いその欄）は高さを固定する。
+// 見え方は battleView・sceneView（純粋関数）が決める。演出の再生中は、cue の値（敵の HP・仲間の HP と貯まり）を出す。
 
 import { useEffect, useRef, useState } from 'react'
 import type { GenreId, SpellId } from '../../../game/types.ts'
-import { say } from '../../../text/entry.ts'
 import { isFieldCue } from '../../effects/timeline.ts'
 import { battleBackdrop } from '../../view/artView.ts'
-import { battleView, hinotamaBoost } from '../../view/battleView.ts'
+import { battleView } from '../../view/battleView.ts'
 import {
   inLastStage,
   nextIsBoss,
@@ -23,12 +22,10 @@ import { MissionToast, StageMissionsButton } from '../stage/Missions.tsx'
 import { ScreenFx } from './BattleFx.tsx'
 import { BattleScene } from './BattleScene.tsx'
 import { CommandGrid } from './CommandGrid.tsx'
-import { MessageWindow } from './MessageWindow.tsx'
+import { MessageWindow, type ResultCarry } from './MessageWindow.tsx'
+import { MemberSheet, PartyRow } from './PartyRow.tsx'
 import { SpellSheet } from './SpellSheet.tsx'
 import { StatusWindow } from './StatusWindow.tsx'
-
-/** ［ひっさつ］を押せないときの一言を出しておく長さ（M9 の D8） */
-const NOTE_MS = 2000
 
 export function BattleScreen(props: PlayProps) {
   const {
@@ -40,18 +37,35 @@ export function BattleScreen(props: PlayProps) {
     cueIndex,
     cueStartedAt,
     revealed,
+    interruptible,
+    finishPlayback,
     autoNextMs,
     showQuestionId,
     state,
   } = props
   const view = battleView(save, ctx)
-  // ［ひっさつ］を押せないときの一言（表示だけの一時的な状態。ゲームの状態は変えない）
-  const [note, setNote] = useState<{ readonly text: string; readonly seq: number } | null>(null)
+  // 顔を押して開いた仲間の窓（表示だけの一時的な状態。行動が進んだら閉じる）
+  const [memberOpen, setMemberOpen] = useState<{
+    readonly id: string
+    readonly seq: number
+  } | null>(null)
   const seq = save.eventSeq
   const playing = cue !== null
-  const autoNext = view !== null && autoNextMs !== null && canAutoNext(view, playing)
+  // 正解のあと（とどめでない・全員 気絶していない・案内がない）は、結果で止まらずに次のジャンル選びへ進む。
+  // 答えと解説は、次のジャンル選びの窓に残す（学びが要るのは間違えたとき。いその決定 2026-12-11）。
+  // 開発用の ?autonext=N は、待つ時間を N ミリ秒にする
+  const autoNext =
+    view !== null &&
+    canAutoNext(view, playing) &&
+    view.members.some((m) => m.hp > 0) &&
+    view.battle.phase === 'result'
+  const [carry, setCarry] = useState<{ readonly seq: number; readonly body: ResultCarry } | null>(
+    null,
+  )
+  const carryQuestion = autoNext ? (view?.question ?? null) : null
+  const carryChoice = autoNext ? (view?.result?.correctChoice ?? null) : null
   // ミッションの王冠の札と「たっせい！」の知らせ（M13 の 7.2）。演出の再生中は前の値のまま出す
-  // （弱点の判明・ひっさつの斬撃より先に「たっせい！」が出ないように。実装レビューの必須）
+  // （弱点の判明・ため の攻撃の斬撃より先に「たっせい！」が出ないように。実装レビューの必須）
   const missionsLive = {
     missions: missionsNow(save, ctx),
     key: save.run === null ? '' : `${save.run.areaId}-${save.run.stageIndex}`,
@@ -60,22 +74,18 @@ export function BattleScreen(props: PlayProps) {
   if (!playing) shownMissions.current = missionsLive
   const { missions, key: missionsKey } = shownMissions.current
 
-  useEffect(() => {
-    if (note === null) return
-    const timer = setTimeout(() => setNote(null), NOTE_MS)
-    return () => clearTimeout(timer)
-  }, [note])
-
   // 開発用の ?autonext：正解の結果表示を、演出が終わって N ミリ秒で自動で［次へ］（M9 の D6 の試し）
   useEffect(() => {
-    if (!autoNext || autoNextMs === null) return
-    const timer = setTimeout(
-      () =>
-        dispatch({ type: 'game', seq, bodies: [{ type: 'next' }], via: 'button', now: Date.now() }),
-      autoNextMs,
-    )
+    if (!autoNext || carryQuestion === null || carryChoice === null) return
+    const timer = setTimeout(() => {
+      setCarry({
+        seq,
+        body: { correctChoice: carryChoice, explanation: carryQuestion.explanation },
+      })
+      dispatch({ type: 'game', seq, bodies: [{ type: 'next' }], via: 'button', now: Date.now() })
+    }, autoNextMs ?? 0)
     return () => clearTimeout(timer)
-  }, [autoNext, autoNextMs, dispatch, seq])
+  }, [autoNext, autoNextMs, carryChoice, carryQuestion, dispatch, seq])
 
   if (view === null) return null
   const mode = save.profile.display
@@ -94,24 +104,26 @@ export function BattleScreen(props: PlayProps) {
   const glowSpell: SpellId | null = playing ? null : view.glowSpell
   // ザコに勝ったら、メッセージの窓に結果をまとめて出し、［次へ 進む］を待つ（M3 の D31）
   const won = phase === 'won' && !isBoss && !playing
+  // スキル・呪文の知らせの途中でも、ジャンル・答えを押せる（残りを飛ばして送る。いその指摘 2026-12-11）
+  const quick = playing && interruptible && (phase === 'selectGenre' || phase === 'question')
   const win = won ? outcomeView(save, ctx) : null
   const area = ctx.index.areaById.get(view.run.areaId)
   const backdrop = battleBackdrop(area, isBoss, ctx.content.art)
   const sheetOpen = state.spellMenuOpen && !playing
+  const member =
+    memberOpen !== null && memberOpen.seq === seq && !playing
+      ? (view.members.find((m) => m.id === memberOpen.id) ?? null)
+      : null
 
+  // 帯に出す仲間（再生中は cue の顔ぶれ。知恵比べで「なかまに なった！」より先に顔が出ないように）
+  const shownMembers =
+    cue === null ? view.members : view.members.filter((m) => cue.members.some((x) => x.id === m.id))
   const closeSheet = guard(() => dispatch({ type: 'spellMenu', open: false, now: Date.now() }))
-  const onSpecial = guard(() => {
-    if (view.special.button === 'ready') {
-      sendGame(dispatch, save, [{ type: 'prepareSpecial' }])
-    } else if (view.special.reason !== null) {
-      setNote({ text: say(view.special.reason), seq })
-    }
-  })
-  // ゆれ：相手の攻撃（敵が前に出た後）と、ひっさつの斬撃
+  // ゆれ：全体攻撃（敵が前に出た後）と、ため の乗った攻撃
   const shake =
-    cue?.effect === 'playerHit'
+    cue?.kind === 'sweep' || cue?.kind === 'enemyStrong'
       ? 'bfx-shake-late'
-      : cue?.kind === 'attack' && cue.attackKind === 'special'
+      : cue?.kind === 'attack' && cue.attackKind !== null && cue.attackKind !== 'normal'
         ? 'bfx-shake-big'
         : ''
 
@@ -138,9 +150,78 @@ export function BattleScreen(props: PlayProps) {
           )
         }
       />
-      <div className="hud">
+      <div className={`hud ${quick ? 'hud-quick' : ''}`}>
+        {/* なかまの帯：敵のすぐ下（いその要望。M19 の D11 の作り直し）。知恵比べでは、仲間に なるまで出さない */}
+        {view.tutorialLeft !== null && shownMembers.length === 0 ? null : (
+          <StatusWindow
+            view={view}
+            party={
+              <PartyRow
+                members={shownMembers}
+                sweepComing={view.sweepComing && !playing && phase !== 'won' && phase !== 'lost'}
+                catalog={ctx.content.art}
+                cue={cue}
+                cueIndex={cueIndex}
+                mode={mode}
+                onFace={(id) =>
+                  guard(() => {
+                    if (state.spellMenuOpen)
+                      dispatch({ type: 'spellMenu', open: false, now: Date.now() })
+                    setMemberOpen({ id, seq })
+                  })
+                }
+              />
+            }
+            cue={cue}
+            cueIndex={cueIndex}
+            mode={mode}
+            boss={isBoss}
+            spellsGlow={highlight === 'spells'}
+            onSpells={guard(() => {
+              setMemberOpen(null)
+              dispatch({ type: 'spellMenu', open: !state.spellMenuOpen, now: Date.now() })
+            })}
+            sheet={
+              member !== null ? (
+                <MemberSheet
+                  member={member}
+                  catalog={ctx.content.art}
+                  mode={mode}
+                  boss={isBoss}
+                  onClose={guard(() => setMemberOpen(null))}
+                  onUse={guard(
+                    () => {
+                      setMemberOpen(null)
+                      sendGame(
+                        dispatch,
+                        save,
+                        [{ type: 'useSkill', companionId: member.id }],
+                        'menu',
+                      )
+                    },
+                    { silent: true },
+                  )}
+                />
+              ) : sheetOpen ? (
+                <SpellSheet
+                  view={view}
+                  mode={mode}
+                  boss={isBoss}
+                  glow={glowSpell}
+                  onCast={(spell) =>
+                    guard(() => sendGame(dispatch, save, [{ type: 'castSpell', spell }], 'menu'), {
+                      silent: true,
+                    })
+                  }
+                  onClose={closeSheet}
+                />
+              ) : null
+            }
+          />
+        )}
         <MessageWindow
           view={view}
+          catalog={ctx.content.art}
           cue={cue}
           cueStartedAt={cueStartedAt}
           revealed={revealed}
@@ -149,14 +230,21 @@ export function BattleScreen(props: PlayProps) {
           showQuestionId={showQuestionId}
           win={win}
           tip={tipOf('message')}
+          carry={
+            // 次へ進んだ直後の1手（ジャンル選び）の間だけ残す。何か行動したら消す
+            carry !== null && carry.seq + 1 === seq && phase === 'selectGenre' && !playing
+              ? carry.body
+              : null
+          }
           chips={{
             danger: view.danger && !playing && phase !== 'result',
-            prepared: view.special.prepared,
+            prepared: cue === null ? (view.prepared?.kind ?? null) : (cue.prepared?.kind ?? null),
             // ためている・たてが立っている（再生中は cue の値。ためる cue より先に札が出ないように）
             charging: (cue?.charging ?? view.charging) && phase !== 'won' && phase !== 'lost',
+            // 全体攻撃の予告：予告の cue が流れ終わってから出す
+            sweepComing: view.sweepComing && !playing && phase !== 'won' && phase !== 'lost',
             shield: cue?.shield ?? view.shield,
-            // 行動が進んだら消す
-            note: note !== null && note.seq === seq ? note.text : null,
+            note: null,
           }}
           seq={seq}
           next={
@@ -178,46 +266,28 @@ export function BattleScreen(props: PlayProps) {
         />
         <CommandGrid
           view={view}
-          playing={playing}
+          playing={playing && !quick}
           highlight={highlight}
           mode={mode}
           onGenre={(genre: GenreId) =>
-            guard(() => sendGame(dispatch, save, [{ type: 'chooseGenre', genre }]), {
-              silent: true,
-            })
+            quick
+              ? () => {
+                  finishPlayback()
+                  sendGame(dispatch, save, [{ type: 'chooseGenre', genre }])
+                }
+              : guard(() => sendGame(dispatch, save, [{ type: 'chooseGenre', genre }]), {
+                  silent: true,
+                })
           }
           onAnswer={(choice: string) =>
-            guard(() => sendGame(dispatch, save, [{ type: 'answer', choice }]), { silent: true })
-          }
-        />
-        <StatusWindow
-          view={view}
-          cue={cue}
-          cueIndex={cueIndex}
-          mode={mode}
-          boss={isBoss}
-          spellsGlow={highlight === 'spells'}
-          specialGlow={highlight === 'special'}
-          onSpells={guard(() =>
-            dispatch({ type: 'spellMenu', open: !state.spellMenuOpen, now: Date.now() }),
-          )}
-          onSpecial={onSpecial}
-          sheet={
-            sheetOpen ? (
-              <SpellSheet
-                view={view}
-                mode={mode}
-                boss={isBoss}
-                glow={glowSpell}
-                boost={hinotamaBoost(ctx.balance)}
-                onCast={(spell) =>
-                  guard(() => sendGame(dispatch, save, [{ type: 'castSpell', spell }], 'menu'), {
-                    silent: true,
-                  })
+            quick
+              ? () => {
+                  finishPlayback()
+                  sendGame(dispatch, save, [{ type: 'answer', choice }])
                 }
-                onClose={closeSheet}
-              />
-            ) : null
+              : guard(() => sendGame(dispatch, save, [{ type: 'answer', choice }]), {
+                  silent: true,
+                })
           }
         />
       </div>

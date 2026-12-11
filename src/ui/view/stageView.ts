@@ -3,11 +3,11 @@
 // ステージは縦に並べたカードで見せる（ユーザーの指摘で、道のように並べた丸い札から改めた）
 
 import type { Save, StageRecord } from '../../data/saveSchema.ts'
-import type { Area, Mission } from '../../data/schema.ts'
+import type { Area, Mission, Monster } from '../../data/schema.ts'
 import type { GameContext } from '../../game/context.ts'
 import { countMet, type MissionProgress, missionProgress } from '../../game/missions.ts'
-import { playerLevel } from '../../game/progression.ts'
-import { canExit } from '../../game/run.ts'
+import { companionInfo, partyHpTotals } from '../../game/party.ts'
+import { canExit, canStartWithoutParty } from '../../game/run.ts'
 import {
   isLastStage,
   isStageClearScene,
@@ -15,7 +15,7 @@ import {
   stageAt,
   stageRecordOf,
 } from '../../game/stages.ts'
-import type { GenreId } from '../../game/types.ts'
+import { type CompanionSkillId, type GenreId, PARTY_SIZE_MAX } from '../../game/types.ts'
 import { say } from '../../text/entry.ts'
 import { GENRE_TEXT } from '../../text/names.ts'
 import { MAP } from '../../text/screens.ts'
@@ -195,9 +195,9 @@ export function missionsNow(save: Save, ctx: GameContext): readonly MissionNow[]
   const stage = area === undefined || run === null ? undefined : stageAt(area, run.stageIndex)
   if (run === null || area === undefined || stage === undefined) return null
   const rec = stageRecordOf(save.records[area.id], area, run.stageIndex)
-  const { maxHp } = playerLevel(save.progress.exp, ctx.balance)
+  const party = partyHpTotals(save, run.members, ctx)
   return stageMissions(rec, stage.missions).map((m) => {
-    const progress = missionProgress(m.mission, run, maxHp)
+    const progress = missionProgress(m.mission, run, party)
     return { ...m, progress, met: countMet(progress) }
   })
 }
@@ -212,4 +212,88 @@ export function newlyMet(
 ): number[] {
   if (before === null || after === null || before.length !== after.length) return []
   return after.flatMap((m, i) => (m.met && !m.done && before[i]?.met === false ? [i] : []))
+}
+
+/** ステージの札の「つれていく 仲間」の1匹（M19 の D10） */
+export type PartyPick = {
+  readonly id: string
+  readonly name: string
+  readonly art: Monster['art']
+  readonly level: number
+  readonly favorite: GenreId
+  readonly skill: CompanionSkillId
+  readonly picked: boolean
+}
+
+/**
+ * ステージの札の顔ぶれ（M19 の D10）：仲間（なった順）と、選んでいるか。picked が null なら前回の顔ぶれ
+ * （`progress.party`。持っていない子は外す）。仲間が1匹だけで空なら、その子を入れる。
+ * 仲間が0匹なら欄を出さない（list が空）。canStart は［スタート！］を押せるか（空でも知恵比べなら押せる）
+ */
+export function partyPickView(
+  save: Save,
+  area: Area,
+  stageIndex: number,
+  picked: readonly string[] | null,
+  ctx: GameContext,
+): {
+  readonly list: readonly PartyPick[]
+  readonly party: readonly string[]
+  readonly max: number
+  readonly canStart: boolean
+} {
+  const owned = save.progress.companions.map((c) => c.id)
+  const base = (picked ?? save.progress.party).filter((id) => owned.includes(id))
+  const party = base.length === 0 && owned.length === 1 ? owned.slice(0, 1) : base
+  const list = owned.flatMap((id) => {
+    const info = companionInfo(save, id, ctx)
+    if (info === null) return []
+    return [
+      {
+        id,
+        name: info.monster.name,
+        art: info.monster.art,
+        level: info.level,
+        favorite: info.monster.favorite,
+        skill: info.monster.skill,
+        picked: party.includes(id),
+      },
+    ]
+  })
+  return {
+    list,
+    party,
+    max: PARTY_SIZE_MAX,
+    canStart: party.length > 0 || canStartWithoutParty(save, area, stageIndex),
+  }
+}
+
+/** 顔を押したときの次の顔ぶれ（選んでいれば外す。満員なら足さない） */
+export function togglePick(party: readonly string[], id: string): string[] {
+  if (party.includes(id)) return party.filter((x) => x !== id)
+  return party.length >= PARTY_SIZE_MAX ? [...party] : [...party, id]
+}
+
+/** 顔ぶれが満員で、まだ入っていない子を押した（入れられない。知らせを出す。いその指摘） */
+export function pickRefused(party: readonly string[], id: string): boolean {
+  return !party.includes(id) && party.length >= PARTY_SIZE_MAX
+}
+
+/** run の仲間（フィールドの画面の顔と HP。M19 の D12）。run がなければ空 */
+export function runMembers(
+  save: Save,
+  ctx: GameContext,
+): readonly {
+  readonly id: string
+  readonly monster: Monster
+  readonly level: number
+  readonly hp: number
+  readonly maxHp: number
+}[] {
+  return (save.run?.members ?? []).flatMap((m) => {
+    const info = companionInfo(save, m.id, ctx)
+    return info === null
+      ? []
+      : [{ id: m.id, monster: info.monster, level: info.level, hp: m.hp, maxHp: info.maxHp }]
+  })
 }

@@ -1,13 +1,16 @@
 // メッセージの窓（M9 の D3・D11）：cue の文（文字送り）、問題、結果と解説、ジャンル選択の案内、ザコの勝利のまとめ。
 // 窓の上の左にジャンルと★の札、右に「あぶない！」・ため・一言の札。高さは固定（6.3）。
 
+import { toPlainText } from '../../../data/furigana.ts'
+import type { ArtCatalog } from '../../../data/schema.ts'
 import type { DisplayMode, GenreId, PreparedKind, Stars } from '../../../game/types.ts'
 import { STARS } from '../../../game/types.ts'
 import { BATTLE } from '../../../text/battle.ts'
 import { say } from '../../../text/entry.ts'
-import { GENRE_TEXT } from '../../../text/names.ts'
+import { COMPANION_SKILL_TEXT, GENRE_TEXT } from '../../../text/names.ts'
 import { OUTCOME } from '../../../text/screens.ts'
 import { GenreIcon, Icon } from '../../components/Icon.tsx'
+import { MonsterFace } from '../../components/MonsterFace.tsx'
 import { Ruby } from '../../components/Ruby.tsx'
 import { TypeText } from '../../components/TypeText.tsx'
 import { Window } from '../../components/Window.tsx'
@@ -16,13 +19,7 @@ import type { BattleView } from '../../view/battleView.ts'
 import { defeatedHeadline, type OutcomeView } from '../../view/outcomeView.ts'
 
 /** 手応えの中心の cue（大きく、色を付けて、ポンと出す。5.7） */
-const STRONG: ReadonlySet<CueKind> = new Set<CueKind>([
-  'weaknessHit',
-  'special',
-  'hinotamaHit',
-  'specialPrepared',
-  'bossAppear',
-])
+const STRONG: ReadonlySet<CueKind> = new Set<CueKind>(['weaknessHit', 'preparedHit', 'bossAppear'])
 
 export function StarsText({ stars }: { readonly stars: Stars }) {
   return (
@@ -35,6 +32,8 @@ export function StarsText({ stars }: { readonly stars: Stars }) {
 
 type Props = {
   readonly view: BattleView
+  /** 仲間の絵（ザコの勝利のまとめで、レベルが上がった子の顔を出す） */
+  readonly catalog: ArtCatalog
   readonly cue: Cue | null
   readonly cueStartedAt: number | null
   readonly revealed: boolean
@@ -43,6 +42,11 @@ type Props = {
   readonly showQuestionId: boolean
   /** ザコの勝利のまとめ（勝った後で演出がないときだけ） */
   readonly win: OutcomeView | null
+  /**
+   * 正解のあと、止まらずに次のジャンル選びへ進んだとき、窓に残す前の問題の答えと解説
+   * （学びが要るのは間違えたとき。正解なら止めずに読めるようにする。いその決定 2026-12-11）
+   */
+  readonly carry: ResultCarry | null
   /** ジャンル選択の窓に出す案内（吹き出し） */
   readonly tip: { readonly text: string; readonly danger: boolean } | null
   /** 窓の上の札 */
@@ -51,9 +55,11 @@ type Props = {
     readonly prepared: PreparedKind | null
     /** ボスが ためている（「つよい こうげきが くる！」。M15 の D2） */
     readonly charging: boolean
+    /** 次の敵の番は全体攻撃（「全体攻撃が 来る！」） */
+    readonly sweepComing: boolean
     /** まもりのたてが立っている */
     readonly shield: boolean
-    /** 一言（［ひっさつ］を押せないときの理由など） */
+    /** 一言（スキルを使えないときの理由など） */
     readonly note: string | null
   }
   /** 行動ごとに文字送りを始めからにする */
@@ -71,6 +77,7 @@ type Props = {
 
 export function MessageWindow({
   view,
+  catalog,
   cue,
   cueStartedAt,
   revealed,
@@ -79,6 +86,7 @@ export function MessageWindow({
   showQuestionId,
   win,
   tip,
+  carry,
   chips,
   seq,
   next,
@@ -103,21 +111,19 @@ export function MessageWindow({
           <StarsText stars={tab.stars} />
         </div>
       ) : null}
-      <div className="msg-chips">
+      <div className={`msg-chips ${chipCount(chips) >= 3 ? 'msg-chips-many' : ''}`}>
         {chips.note !== null ? (
           <span className="chip chip-note" role="status">
             <Ruby text={chips.note} mode={mode} />
           </span>
         ) : null}
-        {chips.prepared === 'hinotama' ? (
-          <span className="chip chip-magic">
-            <Icon name="fire" />
-            <Ruby text={say(BATTLE.hinotamaReady)} mode={mode} />
-          </span>
-        ) : chips.prepared === 'special' ? (
-          <span className="chip chip-special">
-            <Icon name="special" />
-            <Ruby text={say(BATTLE.specialReady)} mode={mode} />
+        {chips.prepared !== null ? (
+          <span className="chip chip-power">
+            <Icon name="power" />
+            <Ruby
+              text={`${say(COMPANION_SKILL_TEXT[chips.prepared].name)} ${say(BATTLE.memberCharged)}`}
+              mode={mode}
+            />
           </span>
         ) : null}
         {chips.shield ? (
@@ -128,8 +134,14 @@ export function MessageWindow({
         ) : null}
         {chips.charging ? (
           <span className="chip chip-charge" role="status">
-            <Icon name="special" />
+            <Icon name="power" />
             <Ruby text={say(BATTLE.chargeLabel)} mode={mode} />
+          </span>
+        ) : null}
+        {chips.sweepComing ? (
+          <span className="chip chip-charge" role="status">
+            <Icon name="power" />
+            <Ruby text={say(BATTLE.sweepLabel)} mode={mode} />
           </span>
         ) : null}
         {chips.danger ? (
@@ -153,8 +165,10 @@ export function MessageWindow({
           revealed={revealed}
           mode={mode}
           win={win}
+          catalog={catalog}
           winInfo={next?.info ?? null}
           tip={tip}
+          carry={carry}
           seq={seq}
         />
       </div>
@@ -180,10 +194,24 @@ function Body({
   revealed,
   mode,
   win,
+  catalog,
   winInfo,
   tip,
+  carry,
   seq,
-}: Pick<Props, 'view' | 'cue' | 'cueStartedAt' | 'revealed' | 'mode' | 'win' | 'tip' | 'seq'> & {
+}: Pick<
+  Props,
+  | 'view'
+  | 'catalog'
+  | 'cue'
+  | 'cueStartedAt'
+  | 'revealed'
+  | 'mode'
+  | 'win'
+  | 'tip'
+  | 'carry'
+  | 'seq'
+> & {
   readonly winInfo: string | null
 }) {
   const question = view.question
@@ -221,32 +249,15 @@ function Body({
       </p>
     )
   }
-  if (win !== null) return <WinSummary outcome={win} info={winInfo} mode={mode} />
+  if (win !== null) return <WinSummary outcome={win} info={winInfo} mode={mode} catalog={catalog} />
   if (result !== null && question !== null) {
     return (
-      <>
-        {/* 結果は 正誤・答え・解説 の3つだけ（ダメージ・効果抜群・倒した の札は出さない。ユーザーの指摘）。
-            点線の上が結果（正誤の札 → 答え。長い答えは折り返す）、点線の下が解説 */}
-        <div className="msg-result">
-          <span className={`msg-verdict ${result.correct ? 'msg-verdict-ok' : 'msg-verdict-ng'}`}>
-            <Ruby text={say(result.correct ? BATTLE.correct : BATTLE.wrong)} mode={mode} />
-          </span>
-          <div className="msg-ans">
-            <small>
-              <Ruby text={say(BATTLE.answer)} mode={mode} />
-            </small>
-            <b className="ruby-lines">
-              <Ruby text={result.correctChoice} mode={mode} />
-            </b>
-          </div>
-        </div>
-        <div className="msg-xp">
-          <Icon name="bulb" />
-          <span className="ruby-lines">
-            <Ruby text={question.explanation} mode={mode} />
-          </span>
-        </div>
-      </>
+      <ResultBody
+        correct={result.correct}
+        correctChoice={result.correctChoice}
+        explanation={question.explanation}
+        mode={mode}
+      />
     )
   }
   if (question !== null) {
@@ -263,23 +274,96 @@ function Body({
       </p>
     )
   }
+  // 正解のあとは止まらずにジャンル選びへ。前の問題の答えと解説を残す（ジャンルを選ぶまで読める）
+  if (carry !== null) {
+    return (
+      <ResultBody
+        correct
+        correctChoice={carry.correctChoice}
+        explanation={carry.explanation}
+        mode={mode}
+      />
+    )
+  }
   return (
     <p className="ruby-lines">
-      <TypeText key={`choose-${seq}`} text={say(BATTLE.chooseGenre)} mode={mode} />
+      <TypeText
+        key={`choose-${seq}`}
+        text={say(view.battle.isTutorial ? BATTLE.chooseGenreTutorial : BATTLE.chooseGenre)}
+        mode={mode}
+      />
     </p>
+  )
+}
+
+/** 窓の上に並ぶ札の数（3つ以上なら札を小さくする。いその指摘 2026-12-11：スキルを重ねると見切れた） */
+function chipCount(chips: Props['chips']): number {
+  return [
+    chips.note !== null,
+    chips.prepared !== null,
+    chips.shield,
+    chips.charging,
+    chips.sweepComing,
+    chips.danger,
+  ].filter(Boolean).length
+}
+
+/** 前の問題の答えと解説（正解のあと、止まらずに次のジャンル選びへ進んだときに窓に残す） */
+export type ResultCarry = { readonly correctChoice: string; readonly explanation: string }
+
+/**
+ * 結果は 正誤・答え・解説 の3つだけ（ダメージ・効果抜群・倒した の札は出さない。ユーザーの指摘）。
+ * 点線の上が結果（正誤の札 → 答え。長い答えは折り返す）、点線の下が解説
+ */
+function ResultBody({
+  correct,
+  correctChoice,
+  explanation,
+  mode,
+}: {
+  readonly correct: boolean
+  readonly correctChoice: string
+  readonly explanation: string
+  readonly mode: DisplayMode
+}) {
+  return (
+    <>
+      <div className="msg-result msg-result-row">
+        <span className={`msg-verdict ${correct ? 'msg-verdict-ok' : 'msg-verdict-ng'}`}>
+          <Ruby text={say(correct ? BATTLE.correct : BATTLE.wrong)} mode={mode} />
+        </span>
+        <div className="msg-ans">
+          <small>
+            <Ruby text={say(BATTLE.answer)} mode={mode} />
+          </small>
+          <b className="ruby-lines">
+            <Ruby text={correctChoice} mode={mode} />
+          </b>
+        </div>
+      </div>
+      <div className="msg-xp">
+        <Icon name="bulb" />
+        <span className="ruby-lines">
+          <Ruby text={explanation} mode={mode} />
+        </span>
+      </div>
+    </>
   )
 }
 
 /**
  * ザコの勝利のまとめ（M3 の D31、M9 の D11）。結果表示と同じ組み方にそろえた（ユーザーの指摘）：
  * 点線の上が結果（「倒した！」の札 → 経験値・レベルの札と金の値）、点線の下が 印＋一言 の行
- * （上がれば最大値の増え、次のレベルまで（レベルアップしたときも消さない。救済の「あと少しで強くなる」）、ボスまでの残り）
+ * （上がれば最大値の増え、ボスまでの残り）。「次の レベルまで あと ○」は毎回出すとうるさいので出さない（いその指摘、2026-12-11。
+ * 次のレベルまでは ステータスの画面で見られる）
  */
 function WinSummary({
   outcome,
   info,
   mode,
+  catalog,
 }: {
+  readonly catalog: ArtCatalog
   readonly outcome: OutcomeView
   readonly info: string | null
   readonly mode: DisplayMode
@@ -288,7 +372,15 @@ function WinSummary({
     <>
       <div className="msg-result">
         <span className="msg-verdict msg-verdict-win">
-          <Ruby text={defeatedHeadline(outcome)} mode={mode} />
+          {/* 知恵比べに勝って仲間に なった（M19 の D9） */}
+          <Ruby
+            text={
+              outcome.joined !== null
+                ? say(BATTLE.joined, { monster: outcome.joined.name })
+                : defeatedHeadline(outcome)
+            }
+            mode={mode}
+          />
         </span>
         {outcome.exp > 0 ? (
           <div className="msg-ans">
@@ -300,44 +392,30 @@ function WinSummary({
             </b>
           </div>
         ) : null}
-        {outcome.levelUp !== null ? (
-          <div className="msg-ans msg-ans-lv">
-            <small>
-              <Ruby text={say(OUTCOME.levelTag)} mode={mode} />
-            </small>
-            <b>
-              <Ruby text={say(OUTCOME.levelValue, { level: outcome.levelUp.to })} mode={mode} />
-            </b>
-          </div>
-        ) : null}
       </div>
-      {outcome.levelUp !== null ? (
-        <div className="msg-xp">
-          <Icon name="up" />
+      {/* 仲間ごとの レベルアップ（窓の高さは固定。つれていけるのは3匹なので、3匹まで。M19 の D12） */}
+      {outcome.levelUps.slice(0, 3).map((u) => (
+        <div key={u.id} className="msg-xp msg-xp-lv">
+          {u.monster === null ? (
+            <Icon name="up" />
+          ) : (
+            <span className="msg-xp-face">
+              <MonsterFace
+                art={u.monster.art}
+                catalog={catalog}
+                label={toPlainText(u.monster.name)}
+                className="face-art face-emoji"
+              />
+            </span>
+          )}
           <span className="ruby-lines">
             <Ruby
-              text={say(OUTCOME.growth, {
-                hp: outcome.levelUp.maxHpGain,
-                mp: outcome.levelUp.maxMpGain,
-              })}
+              text={`${say(OUTCOME.memberLevelUp, { monster: u.name, level: u.to })} ${say(OUTCOME.growth, { hp: u.maxHpGain })}`}
               mode={mode}
             />
           </span>
         </div>
-      ) : null}
-      <div className="msg-xp">
-        <Icon name="star" />
-        <span className="ruby-lines">
-          <Ruby
-            text={
-              outcome.toNextLevel === null
-                ? say(OUTCOME.maxLevel)
-                : say(OUTCOME.nextLevel, { exp: outcome.toNextLevel })
-            }
-            mode={mode}
-          />
-        </span>
-      </div>
+      ))}
       {info !== null ? (
         <div className="msg-xp msg-xp-em">
           <Icon name="crown" />

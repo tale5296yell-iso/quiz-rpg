@@ -186,7 +186,7 @@
 /* ---------- タイトル ---------- */
 .title-screen {
   position: relative;
-  height: 100dvh;
+  height: var(--app-h, 100dvh);
   width: 100%;
   max-width: 480px;
   margin: 0 auto;
@@ -477,7 +477,7 @@
   }
   100% {
     opacity: 0;
-    transform: translate(-6px, -100dvh);
+    transform: translate(-6px, calc(-1 * var(--app-h, 100dvh)));
   }
 }
 @keyframes title-leaf {
@@ -529,7 +529,7 @@
 /* ---------- 地図・タイトルの絵を敷いた画面 ---------- */
 .menu-screen {
   position: relative;
-  height: 100dvh;
+  height: var(--app-h, 100dvh);
   width: 100%;
   max-width: 480px;
   margin: 0 auto;
@@ -1107,7 +1107,7 @@
 /* ---------- 道中で再開したとき ---------- */
 .field-screen {
   position: relative;
-  height: 100dvh;
+  height: var(--app-h, 100dvh);
   width: 100%;
   max-width: 480px;
   margin: 0 auto;
@@ -1209,6 +1209,7 @@
   color: #3a2600;
   background: linear-gradient(#fff0a8, #e8b030);
   border: 1px solid #fff6d0;
+  text-shadow: none;
 }
 .zk-rare-count {
   font-size: 13px;
@@ -1225,4 +1226,69 @@
   font-size: 11px;
   font-weight: 700;
   color: #ffe27a;
+}
+
+/* ステータスの仲間の欄（M19 の D12） */
+.st-members {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.st-member {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 8px;
+  align-items: center;
+}
+.st-member-pic {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, #3d6676, #10222c 75%);
+}
+.st-member-pic .face-art {
+  border-radius: 50%;
+  overflow: hidden;
+}
+.st-member-pic .face-fav {
+  width: 20px;
+  height: 20px;
+  left: -4px;
+  top: -4px;
+}
+.st-member-pic .face-fav .gi {
+  width: 13px;
+  height: 13px;
+}
+.st-member-body {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.st-member-head {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.st-party {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 0 5px;
+  border-radius: 6px;
+  background: var(--q-gold);
+  color: var(--q-ink);
+  /* 明るい地の札：窓の字の影を受け継ぐと二重に見える */
+  text-shadow: none;
+}
+.st-member-skill {
+  font-size: 11px;
+  color: #c4d4da;
+}
+.st-mp svg {
+  width: 12px;
+  height: 12px;
+  vertical-align: -1px;
 }

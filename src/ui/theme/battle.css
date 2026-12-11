@@ -3,7 +3,7 @@
    短い画面（高さ 700px 以下。index.css の short と同じ境目）では HUD を詰める */
 
 .q-screen {
-  min-height: 100dvh;
+  min-height: var(--app-h, 100dvh);
   background: radial-gradient(ellipse at 50% 20%, #1d3340, #08131b 70%);
 }
 
@@ -11,7 +11,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  height: 100dvh;
+  height: var(--app-h, 100dvh);
   width: 100%;
   max-width: 480px;
   margin: 0 auto;
@@ -207,7 +207,8 @@
 /* 足元の高さ：HUD が舞台に 30px 重なるので、その上に間をあける。高い画面ほど上げる（ユーザーの指摘、2026-12-09） */
 .mon-stage {
   --mon-bottom: clamp(34px, 16cqh, 64px);
-  --mon-h: min(180px, calc((100cqh - 36px - var(--mon-bottom)) * 0.55));
+  /* ザコはもう少し小さく（いその指摘、2026-12-11。0.55・180px → 0.5・164px） */
+  --mon-h: min(164px, calc((100cqh - 36px - var(--mon-bottom)) * 0.5));
   position: absolute;
   left: 50%;
   bottom: var(--mon-bottom);
@@ -250,6 +251,11 @@
   padding: 0 8px max(8px, env(safe-area-inset-bottom));
   margin-top: -30px;
 }
+/* スキル・呪文の知らせの途中は、4択を押せるよう、再生中の全面のボタン（z-index 30）より上に出す
+   （顔・スキルのボタンは再生中は押せない。いその指摘 2026-12-11、実装レビュー（EN）の必須） */
+.hud.hud-quick {
+  z-index: 31;
+}
 .hud:has(.sheet) {
   z-index: 7;
 }
@@ -290,6 +296,35 @@
 }
 .cmd .cbtn {
   font-size: 18px;
+}
+/* 答えの4択は ふわっと出る（ジャンルから問題に変わったことが目でわかるように。押せるのは出てから約0.45秒後。
+   いその指摘 2026-12-11：ジャンルを2回押して誤答した） */
+.cmd-answers .cbtn {
+  animation: cmd-answer-in 0.32s ease-out both;
+}
+.cmd-answers .cbtn:nth-child(2) {
+  animation-delay: 0.04s;
+}
+.cmd-answers .cbtn:nth-child(3) {
+  animation-delay: 0.08s;
+}
+.cmd-answers .cbtn:nth-child(4) {
+  animation-delay: 0.12s;
+}
+@keyframes cmd-answer-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cmd-answers .cbtn {
+    animation: none;
+  }
 }
 /* 結果表示・決着の後の［次へ］（ユーザーの指摘でボタンをなくした）：4択の段を消し、メッセージの窓をその高さ（56px×2＋すき間）まで
    伸ばして、窓ぜんたいを押せる場所にする。右下に「次へ ▼」（▼ が点滅して下へ弾む）。
@@ -359,11 +394,16 @@
 .status-wrap {
   position: relative;
 }
+/* 窓の下の端は、帯の下の段（メッセージの窓＋ボタン2段）の下の端にそろえる。短ければその段をちょうど覆い、
+   長ければ上へ伸びて舞台に重なる（下にはみ出して［もどる］が見切れていた。いその指摘、2026-12-11） */
 .status-wrap > .sheet {
+  --below: calc(var(--msg-q) + 2 * var(--cmd-row) + 8px + 2 * var(--hud-gap));
   left: 0;
   right: 0;
-  bottom: calc(100% + 8px);
-  max-height: calc(100dvh - 140px);
+  top: auto;
+  bottom: calc(-1 * var(--below));
+  min-height: calc(var(--below) - 6px);
+  max-height: calc(var(--app-h, 100dvh) - 16px);
   overflow-y: auto;
 }
 .sheet-list {
@@ -584,4 +624,726 @@
     animation: none;
     opacity: 0.85;
   }
+}
+
+/* ---------- 仲間の顔の欄（M19 の D11。配置 B：舞台の左下に横に並べる） ---------- */
+/* なかまの帯：顔の並び（左）と［スキル］（右） */
+.pband {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px 4px 6px;
+}
+/* メッセージの窓の上にはみ出すジャンルの札・あぶない！の札と重ならないよう、帯の下をあける */
+.hud > .status-wrap {
+  margin-bottom: 8px;
+}
+.pband-skill {
+  position: relative;
+  height: 64px;
+}
+.pband-count {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  display: grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  border-radius: 10px;
+  font-size: 12px;
+  color: var(--q-ink);
+  background: var(--q-ok);
+  border: 1.5px solid #fff;
+  text-shadow: none;
+  line-height: 1;
+}
+.party {
+  display: flex;
+  justify-content: space-around;
+  gap: 4px;
+  min-width: 0;
+}
+.face-col {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 76px;
+  min-width: 0;
+}
+.face {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  min-height: 56px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+.face:disabled {
+  cursor: default;
+}
+.face-pic {
+  position: absolute;
+  inset: 6px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, #3d6676, #10222c 75%);
+  border: 2px solid #a8842f;
+}
+.face-art {
+  width: 100%;
+  height: 100%;
+}
+.face-emoji {
+  font-size: 30px;
+}
+.face-ready .face-pic {
+  border-color: var(--q-gold);
+  box-shadow: 0 0 10px rgb(240 199 90 / 0.8);
+}
+/* 輪：正解の数の粒（〇）。粒は顔のまわりに並べ、満ちるときは順に光る（U3） */
+.face-ring {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.face-ring i {
+  position: absolute;
+  left: calc(50% - 4px);
+  top: calc(50% - 4px);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #1a2a32;
+  border: 1.5px solid #c4d4da;
+  transform-origin: 50% 50%;
+}
+/* 光った粒：金の層を opacity で重ねる（動かすのは opacity だけ） */
+.face-ring i::after {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  border-radius: 50%;
+  background: var(--q-gold);
+  border: 1.5px solid #fff0b8;
+  box-shadow: 0 0 6px rgb(240 199 90 / 0.9);
+  opacity: 0;
+  transition: opacity 0.25s ease-out;
+  transition-delay: var(--d, 0ms);
+}
+.face-ring i.on::after {
+  opacity: 1;
+}
+.face-ring i {
+  translate: 0 0;
+}
+/* 得意のジャンル（案 d）：顔の左上の丸い台 */
+.face-fav {
+  position: absolute;
+  left: -2px;
+  top: -2px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #2f6a55, #0c2a20 70%);
+  border: 1.5px solid #e9d9b0;
+}
+.face-fav .gi {
+  width: 16px;
+  height: 16px;
+}
+.face-fav-inline {
+  position: static;
+  display: inline-grid;
+  vertical-align: middle;
+  margin-right: 4px;
+}
+.face-chip {
+  position: absolute;
+  top: 46px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+  padding: 0 6px;
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.6;
+  white-space: nowrap;
+  color: #e9d9b0;
+  background: rgb(6 16 21 / 0.82);
+  border: 1px solid #6c5a2e;
+  /* 札の地は明るいことがある（OK! の金）。窓の字の影を受け継ぐと二重に見える */
+  text-shadow: none;
+}
+/* 全体攻撃の予告中に かばう している子：みんなの分を受ける（危ない色） */
+.face-chip-warn {
+  color: #fff;
+  background: #c8323c;
+  border-color: #ff9a9a;
+  text-shadow: none;
+}
+.face-chip-ok {
+  color: var(--q-ink);
+  background: var(--q-gold);
+  border-color: #fff0b8;
+}
+.face-hp {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  padding: 0 2px;
+}
+.face-hp .qbar {
+  height: 6px;
+}
+.face-num {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--q-cream);
+}
+.face-num small {
+  font-size: 9px;
+  opacity: 0.8;
+}
+.face-lv {
+  margin-left: 4px;
+  color: var(--q-gold);
+  opacity: 1 !important;
+}
+.face-danger .face-num {
+  color: #ffd0c8;
+}
+/* 気絶：灰色にして「きぜつ」の札 */
+.face-out .face-pic::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(8 16 22 / 0.62);
+}
+.face-out .face-ring,
+.face-out .face-fav {
+  opacity: 0.4;
+}
+/* 被弾（ねらわれた子が揺れる）・正解の攻撃（順に跳ねる。得意の子は大きく） */
+.face-hit {
+  animation: face-shake 0.45s ease-in-out 0.3s both;
+}
+/* 1匹ずつ攻撃する（N17）：その子の cue の頭で跳ね、早めに頂点へ（敵に当たる演出と同時に見えるように。
+   「そろって攻撃」のころの、2匹目・3匹目の時間差は外した。いその指摘、2026-12-11） */
+.face-jump {
+  animation: face-jump 0.36s ease-out both;
+}
+.face-jump-big {
+  animation: face-jump-big 0.48s ease-out both;
+}
+@keyframes face-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-5px);
+  }
+  40% {
+    transform: translateX(5px);
+  }
+  60% {
+    transform: translateX(-3px);
+  }
+  80% {
+    transform: translateX(3px);
+  }
+}
+@keyframes face-jump {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(-8px);
+  }
+}
+@keyframes face-jump-big {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  30% {
+    transform: translateY(-16px) scale(1.1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .face-hit,
+  .face-jump,
+  .face-jump-big {
+    animation: none;
+  }
+  .face-ring i {
+    transition: none;
+  }
+}
+
+/* 敵の得意（N13）：名札の弱点の横 */
+.plate-fav b.known {
+  background: radial-gradient(circle at 35% 30%, #2f6a55, #0c2a20 70%);
+}
+/* 知恵比べの「あと ○問」（HP のバーの代わり） */
+.ehp-quiz {
+  width: auto !important;
+  padding: 3px 10px;
+  border-radius: 12px;
+  background: rgb(6 16 21 / 0.78);
+  border: 1.5px solid #c99a3f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--q-cream);
+}
+.ehp-quiz i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background: rgb(6 16 21 / 0.6);
+}
+.ehp-quiz i.done {
+  background: var(--q-gold);
+  border-color: #fff0b8;
+}
+.ehp-quiz small {
+  margin-left: 4px;
+  font-size: 12px;
+  text-shadow: 0 1px 2px #000;
+}
+
+/* ジャンルのボタンの ＋1（仲間の得意）・−1（敵の得意） */
+.gbtn-mod {
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+}
+.gbtn-mod-up {
+  color: var(--q-ok);
+}
+.gbtn-mod-down {
+  color: var(--q-ng);
+}
+
+/* いそ の欄：覚えたスキルのアイコン（待ちがあれば時計の印と数。U2） */
+.pskills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.pskill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 28px;
+  padding: 0 6px;
+  border-radius: 14px;
+  border: 1.5px solid var(--q-gold);
+  background: linear-gradient(180deg, #24495a, #0e2330);
+}
+.pskill > svg {
+  width: 20px;
+  height: 20px;
+}
+.pskill-wait {
+  border-color: #5b6a70;
+  background: #142128;
+}
+.pskill-wait > svg:first-child {
+  opacity: 0.45;
+}
+.pskill-wait-num {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #c4d4da;
+}
+.pskill-wait-num svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* スキルの窓（2段。U4・U5）：1段目はボタンの並び、2段目は説明と［つかう］［もどる］ */
+.sheet-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: 6px;
+}
+.sbtn {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 6px;
+  align-items: center;
+  min-height: 56px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  text-align: left;
+  color: var(--q-cream);
+  background: linear-gradient(180deg, #24495a, #0e2330);
+  border: 1.5px solid #a8842f;
+  cursor: pointer;
+}
+.sbtn > svg {
+  grid-row: span 2;
+  width: 24px;
+  height: 24px;
+}
+.sbtn b {
+  font-size: 15px;
+  line-height: 1.3;
+}
+.sbtn-wait {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #c4d4da;
+}
+.sbtn-wait svg {
+  width: 12px;
+  height: 12px;
+}
+.sbtn-dim {
+  opacity: 0.6;
+}
+.msheet-lv {
+  font-size: 13px;
+}
+.msheet-icon svg {
+  width: 22px;
+  height: 22px;
+  vertical-align: middle;
+}
+.msheet-fav,
+.msheet-skill,
+.msheet-desc,
+.msheet-when,
+.msheet-reason {
+  margin: 6px 4px 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--q-cream);
+}
+.msheet-skill b {
+  color: var(--q-gold);
+  font-size: 16px;
+}
+.msheet-when {
+  font-size: 13px;
+  color: #c4d4da;
+}
+.msheet-reason {
+  color: #ffe2a0;
+  font-size: 13px;
+}
+.sheet-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+.sheet-actions > :only-child {
+  grid-column: span 2;
+}
+
+/* フィールド（再開）の仲間の行 */
+.field-member .status-num {
+  font-size: 13px;
+}
+.field-member-hp {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+}
+.gbtn-name .gbtn-mod {
+  margin-left: 4px;
+  vertical-align: 2px;
+}
+.face-dmg {
+  position: absolute;
+  left: 50%;
+  top: -6px;
+  animation-delay: 0.3s;
+}
+
+/* 知恵比べで仲間に なる（M19 の D9）：舞台の敵は跳ねてから、小さくなって下の なかまの帯へ入る。帯の顔は ぽんと出る */
+.mon-join {
+  animation: mon-join 1.5s ease-in both;
+}
+.mon-gone {
+  visibility: hidden;
+}
+@keyframes mon-join {
+  0% {
+    transform: translateX(-50%);
+    opacity: 1;
+  }
+  25% {
+    transform: translateX(-50%) translateY(-14%);
+    opacity: 1;
+  }
+  45% {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-50%) translateY(85%) scale(0.2);
+    opacity: 0;
+  }
+}
+.face-join .face {
+  animation: face-join 0.6s ease-out 1.1s both;
+}
+@keyframes face-join {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.18);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mon-join {
+    animation: none;
+    opacity: 0;
+  }
+  .face-join .face {
+    animation: none;
+  }
+}
+
+/* 仲間の窓（M19 の D11。いその指摘で作り直し）：見出し → とくい の欄 → スキル の欄 */
+.mhead {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  margin: 0 2px 6px;
+}
+.mhead-pic {
+  width: 52px;
+  height: 52px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, #3d6676, #10222c 75%);
+  border: 2px solid #a8842f;
+}
+.mhead-body {
+  display: grid;
+  gap: 4px;
+}
+.mhead-name {
+  font-size: 17px;
+  color: var(--q-cream);
+}
+.mhead-name small {
+  margin-left: 8px;
+  font-size: 13px;
+  color: var(--q-gold);
+}
+.msec {
+  margin-top: 6px;
+  padding: 6px 10px 8px;
+  border-radius: 8px;
+  background: rgb(6 16 21 / 0.45);
+  border: 1px solid rgb(201 154 63 / 0.45);
+}
+.msec-head {
+  display: inline-block;
+  margin: 0 0 4px;
+  padding: 0 8px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.7;
+  color: var(--q-ink);
+  background: var(--q-gold);
+  /* 窓の字の影を受け継ぐと、金の札の上で二重に見える（いその指摘） */
+  text-shadow: none;
+}
+.msec-row {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+}
+.face-fav.msec-icon {
+  position: static;
+  width: 32px;
+  height: 32px;
+}
+.face-fav.msec-icon .gi {
+  width: 20px;
+  height: 20px;
+}
+.msec-text {
+  display: grid;
+  gap: 2px;
+  color: var(--q-cream);
+}
+.msec-text b {
+  font-size: 16px;
+}
+.msec-text small {
+  font-size: 13px;
+  line-height: 1.6;
+  font-weight: 700;
+  color: #c4d4da;
+}
+.msec-skill {
+  color: var(--q-gold);
+  font-size: 18px !important;
+}
+.msec-ready {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffe2a0;
+}
+.msec-ready-ok {
+  color: var(--q-ok);
+}
+.msec-dots {
+  display: inline-flex;
+  gap: 4px;
+}
+.msec-dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid #c4d4da;
+  background: #1a2a32;
+}
+.msec-dots i.on {
+  background: var(--q-gold);
+  border-color: #fff0b8;
+}
+
+/* スキルの溜まりのゲージ（輪の粒の下。上から時計回りに、溜まった分だけ金の弧が伸びる。満ちたら一度光る。いその要望） */
+.face-meter {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  transform: rotate(-90deg);
+}
+.face-meter circle {
+  fill: none;
+  stroke-width: 4;
+}
+.face-meter-track {
+  stroke: rgb(11 26 36 / 0.85);
+}
+/* 1問ぶんの弧：芯の金と、そのまわりの太い半透明の弧（ぼんやりした光。filter を使わず重ねて作る） */
+.face-meter-seg {
+  stroke: var(--q-gold);
+  stroke-linecap: round;
+  opacity: 0;
+  transition: opacity 0.35s ease-out;
+  transition-delay: var(--d, 0ms);
+}
+.face-meter-seg.on {
+  opacity: 1;
+}
+.face-meter circle.face-meter-halo {
+  stroke: rgb(255 214 110 / 0.16);
+  stroke-width: 11;
+}
+.face-meter circle.face-meter-glow {
+  stroke: rgb(255 226 140 / 0.32);
+  stroke-width: 7;
+}
+.face-meter circle.face-meter-core {
+  stroke: var(--q-gold);
+  stroke-width: 3.5;
+}
+/* 満ちたとき：白い輪が一度光る（opacity だけ） */
+.face-meter circle.face-meter-flash {
+  stroke: #fffbe0;
+  stroke-width: 6;
+  opacity: 0;
+}
+.face-meter-full .face-meter-flash {
+  animation: face-meter-flash 0.9s ease-out 0.6s both;
+}
+@keyframes face-meter-flash {
+  0% {
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.face-out .face-meter {
+  opacity: 0.4;
+}
+@media (prefers-reduced-motion: reduce) {
+  .face-meter-seg,
+  .face-ring i::after {
+    transition: none;
+  }
+  .face-meter-full .face-meter-flash {
+    animation: none;
+  }
+}
+
+/* いそのスキルの窓の2段目：見出しの丸にスキルのアイコン（仲間の窓の顔の位置） */
+.mhead-pic.mhead-spell {
+  display: grid;
+  place-items: center;
+  color: var(--q-gold);
+}
+.mhead-spell svg {
+  width: 28px;
+  height: 28px;
+}
+.mhead-sub {
+  font-size: 12px;
+  color: #c4d4da;
+}
+.msec-text .msec-sub {
+  color: var(--q-gold);
 }

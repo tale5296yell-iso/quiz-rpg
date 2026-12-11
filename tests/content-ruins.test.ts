@@ -10,6 +10,7 @@ import { SaveSchema } from '../src/data/saveSchema.ts'
 import { BALANCE } from '../src/game/balance.ts'
 import { bestiarySummary, newSave } from '../src/game/save.ts'
 import { areaRareIds } from '../src/game/stages.ts'
+import { PARTY_SIZE_MAX } from '../src/game/types.ts'
 
 const parsed = parseContent(readRawContent(resolve('src/data')).raw, { balance: BALANCE })
 const content = (() => {
@@ -41,22 +42,25 @@ describe('砂漠の遺跡（M17 の D2・D3）', () => {
     expect(areaRareIds(ruins)).toEqual(['kirariza-ruins'])
   })
 
-  it('シシオウは ためる攻撃を持ち、攻撃力はレベルごとの最大HPの増え以下（7.1）', () => {
+  it('シシオウは ためる攻撃と全体攻撃を持ち、攻撃力は ふつう の仲間 3匹の レベルごとの最大HPの増え以下（7.1・N17）', () => {
     const boss = monster('shishiou-ruins')
     expect(boss.charge).toBe(true)
-    expect(boss.attack).toBeLessThanOrEqual(BALANCE.player.hpPerLevel)
+    expect(boss.sweep).toBe(true)
+    expect(boss.attack).toBeLessThanOrEqual(BALANCE.party.hpTypes.normal.perLevel * PARTY_SIZE_MAX)
   })
 
-  it('ザコの経験値は HP＋攻撃力、攻撃力3は奥の1種だけ（D6 の値の決まり）', () => {
+  // 経験値は M17 の値のまま（N16・N17 で HP・攻撃力を上げても変えない）ので、「経験値＝HP＋攻撃力」は確かめない
+  it('ザコは9種。いちばん攻撃力が高いのは奥のセキゾウだけ（M19 の N16）', () => {
     const zako = [...new Set(ruins.stages.flatMap((s) => s.monsterIds))].map(monster)
     expect(zako).toHaveLength(9)
-    for (const m of zako) expect(m.exp).toBe(m.hp + m.attack)
-    expect(zako.filter((m) => m.attack >= 3).map((m) => m.id)).toEqual(['sekizou-ruins'])
+    const top = Math.max(...zako.map((m) => m.attack))
+    expect(zako.filter((m) => m.attack === top).map((m) => m.id)).toEqual(['sekizou-ruins'])
   })
 
-  it('キラリザの経験値は HP＋攻撃力の約3倍（M16 の2章の5）', () => {
+  it('キラリザの経験値は、遺跡のどのザコよりも多い（出会えたら うれしい。M16 の2章の5）', () => {
     const rare = monster('kirariza-ruins')
-    expect(rare.exp / (rare.hp + rare.attack)).toBeCloseTo(3, 0)
+    const zako = [...new Set(ruins.stages.flatMap((s) => s.monsterIds))].map(monster)
+    for (const m of zako) expect(rare.exp, m.id).toBeGreaterThan(m.exp)
   })
 })
 
@@ -72,10 +76,13 @@ describe('レアモンスターの数（M17 の D3）', () => {
     expect(bestiarySummary(save, content).rare).toEqual({ met: 0, total: 3 })
     const met = {
       ...save,
-      bestiary: { ...save.bestiary, 'kirariza-ruins': { status: 'met' as const, defeated: 1 } },
+      bestiary: {
+        ...save.bestiary,
+        'kirariza-ruins': { status: 'met' as const, defeated: 1, favoriteKnown: false },
+      },
     }
     expect(bestiarySummary(met, content).rare).toEqual({ met: 1, total: 3 })
-    // 遺跡のレアに出会った保存も、保存の形（v6）を通る
+    // 遺跡のレアに出会った保存も、保存の形（v7）を通る
     expect(SaveSchema.safeParse(met).success).toBe(true)
   })
 })

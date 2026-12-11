@@ -1,7 +1,7 @@
-// 演出の cue（M3 の 2.6・C8）
+// 演出の cue（M3 の 2.6・C8、M19 の仲間が戦う形）
 
 import { describe, expect, it } from 'vitest'
-import { fixtureContext } from '../../../tests/fixtures/content.ts'
+import { fixtureContent, fixtureContext } from '../../../tests/fixtures/content.ts'
 import {
   act,
   answerRight,
@@ -9,17 +9,40 @@ import {
   battleOf,
   choose,
   enter as enterArea,
+  FIRST_COMPANION,
   fightUntilEnd,
   fresh,
+  runOf,
   toBossGate,
+  veteran,
 } from '../../../tests/fixtures/play.ts'
 import type { Save } from '../../data/saveSchema.ts'
+import { BALANCE } from '../../game/balance.ts'
+import { createGameContext } from '../../game/context.ts'
 import { buildTimeline } from './timeline.ts'
 
 const ctx = fixtureContext('full')
 
-function enter(save: Save = fresh()): Save {
-  return enterArea(save, ctx, 3)
+/** 種 7 は、森の1体目（モコモコ）の弱点 ikimono が最初の候補に出る */
+function enter(save: Save = veteran()): Save {
+  return enterArea(save, ctx, 7)
+}
+
+/** 仲間の HP をみな hp にした save */
+function withMembersHp(save: Save, hp: number): Save {
+  const run = runOf(save)
+  return { ...save, run: { ...run, members: run.members.map((m) => ({ ...m, hp })) } }
+}
+
+/** とどめの結果表示まで正解で進め、その save（「次へ」の前）を返す */
+function finishingBlow(save: Save): Save {
+  let s = save
+  for (let i = 0; i < 100; i++) {
+    s = answerRight(choose(s, ctx), ctx)
+    if (battleOf(s).enemyHp === 0) return s
+    s = act(s, { type: 'next' }, ctx)
+  }
+  throw new Error('倒せません')
 }
 
 describe('buildTimeline', () => {
@@ -27,21 +50,21 @@ describe('buildTimeline', () => {
     expect(buildTimeline(null, enter(), ctx)).toEqual([])
   })
 
-  it('チュートリアル戦の開始は、入口の歩き → 出会い → あらわれた（M10 の D2。テーマの一言は出さない）', () => {
+  it('知恵比べの開始は、入口の歩き → 出会い → あらわれた（M10 の D2。テーマの一言は出さない）', () => {
     const before = fresh()
     const cues = buildTimeline(before, enter(before), ctx)
     expect(cues.map((c) => c.kind)).toEqual(['walkIn', 'encounter', 'appear'])
     expect(cues[0]?.typed).toBe(false)
   })
 
-  it('チュートリアル以外の挑戦の1体目も、テーマの一言は出さない（ユーザーの指摘で外した）', () => {
-    const done: Save = { ...fresh(), tutorial: { firstBattleDone: true, seenTips: [] } }
+  it('知恵比べの後の挑戦の1体目も、テーマの一言は出さない（ユーザーの指摘で外した）', () => {
+    const done = veteran()
     const cues = buildTimeline(done, enter(done), ctx)
     expect(cues.map((c) => c.kind)).toEqual(['walkIn', 'encounter', 'appear'])
   })
 
   it('2体目からは短い歩き、ボスは ボスの手前の歩き → すみか → ボスの登場（M10 の D2）', () => {
-    const done: Save = { ...fresh(), tutorial: { firstBattleDone: true, seenTips: [] } }
+    const done = veteran()
     const won = fightUntilEnd(enter(done), ctx, true)
     const next = act(act(won, { type: 'next' }, ctx), { type: 'advance' }, ctx)
     expect(buildTimeline(won, next, ctx).map((c) => c.kind)).toEqual([
@@ -60,9 +83,7 @@ describe('buildTimeline', () => {
 
   it('正解：〇 → こうげき（敵の HP はこうげきの cue で減る）→ こうかばつぐん → 相手の攻撃（交代制）', () => {
     const asked = choose(enter(), ctx, 'ikimono')
-    const current = battleOf(asked).current
-    if (current === null) throw new Error('出題中ではありません')
-    const answered = act(asked, { type: 'answer', choice: current.question.correct }, ctx)
+    const answered = answerRight(asked, ctx)
     const cues = buildTimeline(asked, answered, ctx)
     expect(cues.map((c) => c.kind)).toEqual([
       'correct',
@@ -77,35 +98,81 @@ describe('buildTimeline', () => {
     expect(cues[1]?.amount).toBe(hpBefore - battleOf(answered).enemyHp)
   })
 
+  it('仲間は1匹ずつ攻撃する：1匹目は attack、2匹目から attackNext。敵の HP は1匹ぶんずつ減る（M19 の N17）', () => {
+    const party = [FIRST_COMPANION, 'mokomoko-forest', 'donguri-forest']
+    const entered = enter(veteran(0, party))
+    // 1回では倒れないよう、敵の HP を多くしておく
+    const run = runOf(entered)
+    const battle = battleOf(entered)
+    const roomy: Save = { ...entered, run: { ...run, battle: { ...battle, enemyHp: 99 } } }
+    const asked = choose(roomy, ctx, 'ikimono')
+    const answered = answerRight(asked, ctx)
+    const cues = buildTimeline(asked, answered, ctx)
+    const hits = cues.filter((c) => c.kind === 'attack' || c.kind === 'attackNext')
+    expect(hits.map((c) => c.kind)).toEqual(['attack', 'attackNext', 'attackNext'])
+    expect(hits.map((c) => c.attacker)).toEqual(party)
+    expect(hits.every((c) => c.attackStyle === 'strike')).toBe(true)
+    const total = hits.reduce((sum, c) => sum + (c.amount ?? 0), 0)
+    expect(total).toBe(battleOf(asked).enemyHp - battleOf(answered).enemyHp)
+    expect(hits.at(-1)?.enemyHp).toBe(battleOf(answered).enemyHp)
+  })
+
+  it('倒し切ったら、残りの子の攻撃は出さない（M19 の N17）', () => {
+    const party = [FIRST_COMPANION, 'mokomoko-forest', 'donguri-forest']
+    const entered = enter(veteran(0, party))
+    const run = runOf(entered)
+    const battle = battleOf(entered)
+    const last: Save = { ...entered, run: { ...run, battle: { ...battle, enemyHp: 1 } } }
+    const asked = choose(last, ctx, 'ikimono')
+    const cues = buildTimeline(asked, answerRight(asked, ctx), ctx)
+    expect(cues.filter((c) => c.kind === 'attack' || c.kind === 'attackNext')).toHaveLength(1)
+  })
+
+  it('ぬしの全体攻撃：1つ前の番に ぬしごとの予告、全体攻撃の番は ぬしごとの技の名前（いその決定 2026-12-11）', () => {
+    const content = fixtureContent('full')
+    const sweepCtx = createGameContext(
+      {
+        ...content,
+        monsters: content.monsters.map((m) =>
+          m.id === 'kumagon-forest' ? { ...m, sweep: true } : m,
+        ),
+      },
+      BALANCE,
+    )
+    const gate = toBossGate(veteran(), sweepCtx)
+    const boss = act(gate, { type: 'advance' }, sweepCtx)
+    const withTurns = (turns: number): Save => {
+      const run = runOf(boss)
+      return { ...boss, run: { ...run, battle: { ...battleOf(boss), enemyTurns: turns } } }
+    }
+    const every = BALANCE.bossSweep.every
+    const warnAsked = choose(withTurns(every - 2), sweepCtx)
+    const warn = buildTimeline(warnAsked, answerWrong(warnAsked, sweepCtx), sweepCtx)
+    expect(warn.map((c) => c.kind)).toContain('sweepWarning')
+    expect(warn.find((c) => c.kind === 'sweepWarning')?.text).toContain('{腕|うで}')
+    const sweepAsked = choose(withTurns(every - 1), sweepCtx)
+    const sweep = buildTimeline(sweepAsked, answerWrong(sweepAsked, sweepCtx), sweepCtx)
+    expect(sweep.find((c) => c.kind === 'sweep')?.text).toContain('{大暴|おおあば}れ')
+  })
+
   it('弱点の欄は「じゃくてんは …！」の cue で判明に変わる（それより前の cue では「？」のまま）', () => {
     const asked = choose(enter(), ctx, 'ikimono')
-    const current = battleOf(asked).current
-    if (current === null) throw new Error('出題中ではありません')
-    const answered = act(asked, { type: 'answer', choice: current.question.correct }, ctx)
-    const cues = buildTimeline(asked, answered, ctx)
+    const cues = buildTimeline(asked, answerRight(asked, ctx), ctx)
     expect(cues.map((c) => c.weaknessKnown)).toEqual([false, false, false, true, true])
-    // コンボは正解の cue から増える。レベルは再生中は行動の前の値
+    // コンボは正解の cue から増える
     expect(cues[0]?.combo).toBe(1)
-    expect(cues.every((c) => c.level === 1)).toBe(true)
   })
 
   it('不正解でコンボが途切れても、cue は出さない（戦闘中はコンボの数字を出さない。M9 の D13）', () => {
     const asked = choose(enter(), ctx, 'ikimono')
-    const withCombo: Save = {
-      ...asked,
-      run: asked.run === null ? null : { ...asked.run, combo: 3 },
-    }
-    const answered = answerWrong(withCombo, ctx)
-    const cues = buildTimeline(withCombo, answered, ctx)
+    const withCombo: Save = { ...asked, run: { ...runOf(asked), combo: 3 } }
+    const cues = buildTimeline(withCombo, answerWrong(withCombo, ctx), ctx)
     expect(cues.map((c) => c.kind)).toEqual(['wrong', 'enemyAttack'])
   })
 
   it('コンボの ほめる表示は、しきい値の正解の cue にだけ付く（M9 の D13）', () => {
     const asked = choose(enter(), ctx, 'ikimono')
-    const withCombo = (combo: number): Save => ({
-      ...asked,
-      run: asked.run === null ? null : { ...asked.run, combo },
-    })
+    const withCombo = (combo: number): Save => ({ ...asked, run: { ...runOf(asked), combo } })
     const praiseAfter = (combo: number) =>
       buildTimeline(withCombo(combo), answerRight(withCombo(combo), ctx), ctx)[0]?.praise
     expect(praiseAfter(1)).toBeNull()
@@ -125,23 +192,37 @@ describe('buildTimeline', () => {
     expect(cues.find((c) => c.kind === 'enemyAttack')?.typed).toBe(true)
   })
 
-  it('不正解：× → てきの こうげき（主人公の HP はこうげきの cue で減る）', () => {
+  it('不正解：× → てきの こうげき（仲間の HP はこうげきの cue で減り、ねらわれた子を揺らす）', () => {
     const asked = choose(enter(), ctx, 'ikimono')
     const answered = answerWrong(asked, ctx)
     const cues = buildTimeline(asked, answered, ctx)
     expect(cues.map((c) => c.kind)).toEqual(['wrong', 'enemyAttack'])
-    expect(cues[0]?.hp).toBe(asked.run?.hp)
-    expect(cues[1]?.hp).toBe(answered.run?.hp)
+    expect(cues[0]?.members).toEqual(runOf(asked).members)
+    expect(cues[1]?.members.map((m) => m.hp)).toEqual(runOf(answered).members.map((m) => m.hp))
+    expect(cues[1]?.effect).toBe('memberHit')
+    expect(cues[1]?.targets).toEqual([FIRST_COMPANION])
   })
 
-  it('呪文：いやしは MP が減り、HP が増える', () => {
-    const asked = choose(enter(), ctx, 'ikimono')
-    const hurt: Save = { ...asked, run: asked.run === null ? null : { ...asked.run, hp: 2 } }
-    const healed = act(hurt, { type: 'castSpell', spell: 'iyashi' }, ctx)
-    const cues = buildTimeline(hurt, healed, ctx)
+  it('仲間が気絶すると「きぜつ」の cue、全員 気絶なら「次へ」で負けの cue（M19 の D5）', () => {
+    const asked = choose(withMembersHp(enter(), 1), ctx)
+    const answered = answerWrong(asked, ctx)
+    expect(buildTimeline(asked, answered, ctx).map((c) => c.kind)).toEqual([
+      'wrong',
+      'enemyAttack',
+      'fainted',
+    ])
+    const lost = act(answered, { type: 'next' }, ctx)
+    expect(battleOf(lost).phase).toBe('lost')
+    expect(buildTimeline(answered, lost, ctx).map((c) => c.kind)).toEqual(['playerDefeated'])
+  })
+
+  it('いやし：仲間の HP が増える', () => {
+    const asked = choose(withMembersHp(enter(), 2), ctx, 'ikimono')
+    const healed = act(asked, { type: 'castSpell', spell: 'iyashi' }, ctx)
+    const cues = buildTimeline(asked, healed, ctx)
     expect(cues.map((c) => c.kind)).toEqual(['heal'])
-    expect(cues[0]?.hp).toBe(healed.run?.hp)
-    expect(cues[0]?.mp).toBe(healed.run?.mp)
+    expect(cues[0]?.members.map((m) => m.hp)).toEqual(runOf(healed).members.map((m) => m.hp))
+    expect(runOf(healed).members[0]?.hp ?? 0).toBeGreaterThan(2)
   })
 
   it('結果表示の「つぎへ」で次のターンに進むだけなら、cue はない', () => {
@@ -151,40 +232,44 @@ describe('buildTimeline', () => {
     expect(buildTimeline(answered, next, ctx)).toEqual([])
   })
 
-  /** とどめの結果表示まで正解で進め、その save（「次へ」の前）を返す */
-  function finishingBlow(save: Save): Save {
-    let s = save
-    for (let i = 0; i < 100; i++) {
-      s = answerRight(choose(s, ctx), ctx)
-      if (battleOf(s).enemyHp === 0) return s
-      s = act(s, { type: 'next' }, ctx)
+  it('知恵比べ：正解は「あと ○問」、敵の番はない。3問目で「まいった」、次へで「なかまに なった」だけ（M19 の D9）', () => {
+    let s = enter(fresh())
+    expect(battleOf(s).isTutorial).toBe(true)
+    const kinds: string[][] = []
+    for (let i = 0; i < 3; i++) {
+      const asked = choose(s, ctx)
+      s = answerRight(asked, ctx)
+      kinds.push(buildTimeline(asked, s, ctx).map((c) => c.kind))
+      if (i < 2) s = act(s, { type: 'next' }, ctx)
     }
-    throw new Error('倒せません')
-  }
-
-  /** 経験値を exp にした save */
-  function withExp(save: Save, exp: number): Save {
-    return { ...save, progress: { ...save.progress, exp } }
-  }
+    expect(kinds).toEqual([
+      ['correct', 'tutorialPoint'],
+      ['correct', 'tutorialPoint'],
+      ['correct', 'tutorialGiveUp'],
+    ])
+    const won = act(s, { type: 'next' }, ctx)
+    expect(won.events.some((e) => e.type === 'companionJoined')).toBe(true)
+    const cues = buildTimeline(s, won, ctx)
+    expect(cues.map((c) => c.kind)).toEqual(['joined'])
+    expect(cues[0]?.members.map((m) => m.id)).toEqual([FIRST_COMPANION])
+  })
 
   it('ザコに勝ったら演出はない（結果はメッセージ欄にまとめて出す。D31・10.10）', () => {
-    const before = finishingBlow(enter(withExp(fresh(), (ctx.balance.expTable[1] ?? 0) - 1)))
+    const before = finishingBlow(enter(veteran((ctx.balance.expTable[1] ?? 0) - 1)))
     const won = act(before, { type: 'next' }, ctx)
     expect(won.events.map((e) => e.type)).toContain('levelUp')
     expect(buildTimeline(before, won, ctx)).toEqual([])
   })
 
   it('ボスを倒したときは、倒した の cue だけ（クリアの画面に任せる）', () => {
-    const start = enter(withExp(fresh(), (ctx.balance.expTable[1] ?? 0) - 1))
+    const start = enter(veteran((ctx.balance.expTable[1] ?? 0) - 1))
     const asBoss: Save = {
       ...start,
-      run:
-        start.run === null ? null : { ...start.run, battle: { ...battleOf(start), isBoss: true } },
+      run: { ...runOf(start), battle: { ...battleOf(start), isBoss: true } },
     }
     const before = finishingBlow(asBoss)
     const won = act(before, { type: 'next' }, ctx)
-    const kinds = buildTimeline(before, won, ctx).map((c) => c.kind)
     // 経験値・レベルアップ・説明文・残りは出さない（クリアの画面に並べて出す）
-    expect(kinds).toEqual(['defeated'])
+    expect(buildTimeline(before, won, ctx).map((c) => c.kind)).toEqual(['defeated'])
   })
 })

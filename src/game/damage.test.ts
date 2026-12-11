@@ -1,41 +1,116 @@
 import { describe, expect, it } from 'vitest'
-import { BALANCE, type Balance } from './balance.ts'
-import { attackDamage, attackKindOf } from './damage.ts'
+import { BALANCE } from './balance.ts'
+import { attackDamage, attackKindOf, partyAttack } from './damage.ts'
 
-const withHinotama = (effect: 'plus' | 'double'): Balance => ({
-  ...BALANCE,
-  spells: { ...BALANCE.spells, hinotama: { ...BALANCE.spells.hinotama, effect } },
-})
+const hit = (
+  stars: number,
+  opts: Partial<{
+    weakness: boolean
+    favorite: boolean
+    resisted: boolean
+    prepared: { kind: 'double' | 'starUp'; power: number } | null
+  }> = {},
+) =>
+  attackDamage(
+    {
+      stars,
+      weakness: opts.weakness ?? false,
+      favorite: opts.favorite ?? false,
+      resisted: opts.resisted ?? false,
+      prepared: opts.prepared ?? null,
+    },
+    BALANCE,
+  )
 
-describe('attackDamage（design.md 4.4、M7 の D3）', () => {
+describe('attackDamage（design.md 4.4、M19 の D8）', () => {
   it('通常：★ × 弱点倍率', () => {
-    expect(attackDamage({ stars: 3, weakness: false, prepared: null }, BALANCE)).toBe(3)
-    expect(attackDamage({ stars: 3, weakness: true, prepared: null }, BALANCE)).toBe(6)
+    expect(hit(3)).toBe(3)
+    expect(hit(3, { weakness: true })).toBe(6)
   })
 
-  it('ひっさつ：★ × 弱点倍率 × 2。最大は ★ × 4（★4・弱点でボスの HP 16）', () => {
-    expect(attackDamage({ stars: 3, weakness: false, prepared: 'special' }, BALANCE)).toBe(6)
-    expect(attackDamage({ stars: 4, weakness: true, prepared: 'special' }, BALANCE)).toBe(16)
-    expect(attackDamage({ stars: 5, weakness: true, prepared: 'special' }, BALANCE)).toBe(20)
+  it('得意が合えば ＋1（弱点の倍の後に足す）、敵の得意なら −1（下限 0）', () => {
+    expect(hit(2, { favorite: true })).toBe(3)
+    expect(hit(2, { weakness: true, favorite: true })).toBe(5)
+    expect(hit(2, { resisted: true })).toBe(1)
+    expect(hit(1, { resisted: true })).toBe(0)
+    // 仲間の得意と敵の得意が同じジャンルなら、打ち消し合う
+    expect(hit(2, { favorite: true, resisted: true })).toBe(2)
   })
 
-  it('ひのたま（＋2）：★ × 弱点倍率 ＋ 2（＋2 は弱点で倍にならない）', () => {
-    const b = withHinotama('plus')
-    expect(attackDamage({ stars: 1, weakness: false, prepared: 'hinotama' }, b)).toBe(3)
-    expect(attackDamage({ stars: 3, weakness: true, prepared: 'hinotama' }, b)).toBe(8)
+  it('2ばい：式 (1) の全体を power 倍（ぬし の なんどでも も同じ形）', () => {
+    expect(hit(3, { prepared: { kind: 'double', power: 2 } })).toBe(6)
+    expect(hit(3, { weakness: true, favorite: true, prepared: { kind: 'double', power: 2 } })).toBe(
+      14,
+    )
+    expect(hit(1, { resisted: true, prepared: { kind: 'double', power: 2 } })).toBe(0)
   })
 
-  it('ひのたま（2ばい）：★ × 2。弱点と重ならない', () => {
-    const b = withHinotama('double')
-    expect(attackDamage({ stars: 1, weakness: false, prepared: 'hinotama' }, b)).toBe(2)
-    expect(attackDamage({ stars: 3, weakness: true, prepared: 'hinotama' }, b)).toBe(6)
+  it('ほしあげ：★ を ＋power で数える（★5 まで）', () => {
+    expect(hit(2, { prepared: { kind: 'starUp', power: 1 } })).toBe(3)
+    expect(hit(2, { weakness: true, prepared: { kind: 'starUp', power: 1 } })).toBe(6)
+    expect(hit(5, { prepared: { kind: 'starUp', power: 1 } })).toBe(5)
   })
 })
 
 describe('attackKindOf', () => {
   it('ため がなければ通常、あればその種類', () => {
     expect(attackKindOf(null)).toBe('normal')
-    expect(attackKindOf('special')).toBe('special')
-    expect(attackKindOf('hinotama')).toBe('hinotama')
+    expect(attackKindOf({ kind: 'double', power: 2 })).toBe('double')
+    expect(attackKindOf({ kind: 'starUp', power: 1 })).toBe('starUp')
+  })
+})
+
+describe('partyAttack（仲間は1匹ずつ攻撃する。M19 の N17）', () => {
+  const attackers = [
+    { id: 'a', favorite: true },
+    { id: 'b', favorite: false },
+    { id: 'c', favorite: false },
+  ]
+  const fav = BALANCE.party.favoriteBonus
+  const resist = BALANCE.enemyFavoriteResist
+
+  it('1匹ずつ ★ × 弱点倍率 を出し、得意の子だけ ＋1。合計が入る', () => {
+    const r = partyAttack(
+      { stars: 2, weakness: true, resisted: false, prepared: null, attackers },
+      BALANCE,
+    )
+    const base = 2 * BALANCE.weaknessMultiplier
+    expect(r.hits.map((h) => h.damage)).toEqual([base + fav, base, base])
+    expect(r.hits.map((h) => h.by)).toEqual(['a', 'b', 'c'])
+    expect(r.total).toBe(3 * base + fav)
+  })
+
+  it('敵の得意の −1 は1匹ずつから引く（下限 0）', () => {
+    const r = partyAttack(
+      { stars: 1, weakness: false, resisted: true, prepared: null, attackers },
+      BALANCE,
+    )
+    expect(r.hits.map((h) => h.damage)).toEqual([
+      Math.max(0, 1 + fav - resist),
+      Math.max(0, 1 - resist),
+      Math.max(0, 1 - resist),
+    ])
+  })
+
+  it('2ばい は全員の攻撃に効く', () => {
+    const prepared = { kind: 'double' as const, power: 2 }
+    const plain = partyAttack(
+      { stars: 3, weakness: false, resisted: false, prepared: null, attackers },
+      BALANCE,
+    )
+    const doubled = partyAttack(
+      { stars: 3, weakness: false, resisted: false, prepared, attackers },
+      BALANCE,
+    )
+    expect(doubled.total).toBe(plain.total * 2)
+  })
+
+  it('攻撃する子がいなければ 0', () => {
+    expect(
+      partyAttack(
+        { stars: 5, weakness: true, resisted: false, prepared: null, attackers: [] },
+        BALANCE,
+      ).total,
+    ).toBe(0)
   })
 })

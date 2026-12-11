@@ -12,14 +12,13 @@ export const COMMON = {
   skip: t('label', 'タップで {進|すす}む'),
   level: t('label', 'Lv<level>'),
   hp: t('label', 'HP <hp>/<maxHp>'),
-  mp: t('label', 'MP <mp>/<maxMp>'),
 } as const
 
 export const TITLE = {
   /** ゲーム名（M10 でユーザーが決めた。公開の URL・保存の名前は shitteru-quest のまま） */
   gameName: t('label', 'ISO QUEST'),
   /** サブタイトル（クイズの要素。仮。ユーザーが変えてよい） */
-  subtitle: t('label', 'クイズで たたかう {大冒険|だいぼうけん}'),
+  subtitle: t('label', 'クイズで {戦|たたか}う {大冒険|だいぼうけん}'),
   start: t('wide', '{始|はじ}める'),
   /** 大人向け（読み込みの失敗） */
   failed: t(
@@ -29,7 +28,7 @@ export const TITLE = {
 } as const
 
 export const SELECT = {
-  heading: t('label', 'だれが {遊|あそ}ぶ？'),
+  heading: t('label', '{誰|だれ}が {遊|あそ}ぶ？'),
   newPlayer: t('wide', '{新|あたら}しく {作|つく}る'),
   cleared: t('label', '<area> クリア'),
 } as const
@@ -52,17 +51,17 @@ export const MAP = {
   /** タイトルへ戻る（ユーザーの要望） */
   home: t('half', 'タイトル'),
   /** 入り口の札 */
-  here: t('label', 'いまここ'),
+  here: t('label', '{今|いま}ここ'),
   /** 地図を動かした後に、いまここ へ戻るボタン（M14 の D5） */
-  backToHere: t('label', 'いまここへ'),
+  backToHere: t('label', '{今|いま}ここへ'),
   /** 初めて地図を開いた回だけ出す（M14 の D5） */
-  dragHint: t('label', 'ゆびで うごかせるよ'),
+  dragHint: t('label', '{指|ゆび}で {動|うご}かせるよ'),
   soon: t('label', '{準備中|じゅんびちゅう}'),
   locked: t('label', 'まだ {行|い}けない'),
   /** まだ行けない入り口の名前（すべて伏せる。M14 の D13） */
   unknown: t('label', '？？？'),
   /** はじめてクリアした後、次の入り口の雲が晴れたときの札（M14 の D13） */
-  revealed: t('label', 'ひらけた！'),
+  revealed: t('label', '{開|ひら}けた！'),
   /** 看板の王冠の数（読み上げ。M14 の D14） */
   crowns: t('label', '{王冠|おうかん} <got>/<total>'),
   /** エリアの窓 */
@@ -86,20 +85,19 @@ export const MAP = {
   ),
   /** 1つ前のエリアも まだ作っていないとき（ない ぬしを探させない。実装レビューの推奨） */
   lockedFar: t('note', 'まだ {行|い}けないよ。この {先|さき}は {準備中|じゅんびちゅう}だよ'),
-  blocked: t('note', 'ほかの エリアの {冒険|ぼうけん}が {続|つづ}いて いるよ'),
+  blocked: t('note', '{他|ほか}の エリアの {冒険|ぼうけん}が {続|つづ}いて いるよ'),
   /** クリアした直後に地図の上に1回出す（D6） */
   clearedTitle: t('bubble', '<area> クリア！'),
   clearedBody: t('note', '{次|つぎ}の エリアは {準備中|じゅんびちゅう}だよ。{待|ま}っててね'),
   /** 次のエリアが遊べるとき（M16） */
-  clearedBodyOpen: t('note', '{次|つぎ}の エリアに {行|い}けるように なったよ'),
+  // 次のエリアの名前を入れる（「〇〇 クリア！」の下で、クリアしたエリアに行けると読めたため。いその指摘 2026-12-11）
+  clearedBodyOpen: t('note', '{次|つぎ}は <area>！ {行|い}けるように なったよ'),
   /** 前からクリアしていたプレイヤーへの知らせ（M16 の D4） */
   areaOpenTitle: t('bubble', '<area>に {行|い}けるように なった！'),
   areaOpenBody: t('note', '{入|い}り{口|ぐち}を {押|お}すと ステージを {選|えら}べるよ'),
-  /** 今のプレイヤーへの知らせ（M15 の D4）：新しい呪文と、上がったレベルの上限 */
-  spellNoticeTitle: t('bubble', '{新|あたら}しい {呪文|じゅもん}を {覚|おぼ}えた！'),
-  levelNoticeTitle: t('bubble', 'レベルの {上限|じょうげん}が {上|あ}がった！'),
-  levelNotice: t('note', 'Lv<level>に なったよ。もっと {強|つよ}く なれる！'),
   changePlayer: t('wide', 'プレイヤーを {変|か}える'),
+  /** 上の帯の主人公の札（M19：いそ は HP・Lv を持たない） */
+  companions: t('label', '{仲間|なかま} <n>{匹|ひき}'),
 } as const
 
 /** ステージ一覧とステージクリアの画面（M13 の D4） */
@@ -114,7 +112,7 @@ export const STAGE = {
   rowFewest: t('label', '<n>{問|もん}で クリア'),
   rowCombo: t('label', 'コンボ <n>'),
   /** カードの札：次に遊ぶステージ・続きのあるステージ */
-  nextBadge: t('label', 'つぎは ここ'),
+  nextBadge: t('label', '{次|つぎ}は ここ'),
   hereBadge: t('label', '{続|つづ}き'),
   /** ミッション（王冠3つ。M13 の 7.2） */
   missionNoMiss: t('label', '{間違|まちが}えずに クリア'),
@@ -124,7 +122,7 @@ export const STAGE = {
   missionStars: t('label', '★<s> {以上|いじょう}に <n>{問|もん} {正解|せいかい}'),
   missionGenre: t('label', '<genre>に <n>{問|もん} {正解|せいかい}'),
   missionVariety: t('label', '<n>{種類|しゅるい}の ジャンルで {正解|せいかい}'),
-  missionSpecial: t('label', 'ひっさつで <n>{回|かい} {攻撃|こうげき}'),
+  missionSkill: t('label', '{仲間|なかま}の スキルを <n>{回|かい} {使|つか}う'),
   missionKeepHp: t('label', 'HPを {半分|はんぶん} {残|のこ}して クリア'),
   /** ミッションの見出し（選んだカードの下） */
   missionsHead: t('label', 'ミッション'),
@@ -132,24 +130,31 @@ export const STAGE = {
   recordsHead: t('label', '{記録|きろく}'),
   /** ステージの札（カードを押すと開く）の始めるボタン */
   start: t('half', 'スタート！'),
+  /** ステージの札の「つれていく 仲間」（M19 の D10。押して3匹まで選ぶ） */
+  partyHead: t('label', '{連|つ}れていく {仲間|なかま}'),
+  partyCount: t('label', '<n>/<max>'),
+  /** 顔ぶれが空（［スタート！］の代わり） */
+  partyEmpty: t('label', '{仲間|なかま}を {選|えら}んでね'),
+  /** 満員で別の子を押したとき（選んでいる子が光る） */
+  partyFull: t('bubble', '<max>{匹|ひき}まで！ {誰|だれ}かを {外|はず}してから {選|えら}んでね'),
   /** ミッションの札を開くボタンの読み上げ（戦闘・フィールドの王冠の札） */
   missionsOpen: t('label', 'ミッションを {見|み}る'),
   /** 道中の進み具合（王冠はクリアしたときに決まる） */
   progressCount: t('label', '<n>/<total>'),
-  progressMet: t('label', 'たっせい！'),
+  progressMet: t('label', '{達成|たっせい}！'),
   progressLeft: t('label', 'あと <n>{問|もん}'),
-  progressOver: t('label', 'ざんねん'),
-  progressNoMissOk: t('label', 'いまの ところ ◯'),
-  progressHpOk: t('label', 'いまの HPなら ◯'),
+  progressOver: t('label', '{残念|ざんねん}'),
+  progressNoMissOk: t('label', '{今|いま}の ところ ◯'),
+  progressHpOk: t('label', '{今|いま}の HPなら ◯'),
   progressHpLow: t('label', 'HPを {回復|かいふく}しよう'),
   /** 数えるミッションを満たした瞬間の知らせ */
-  metToast: t('label', 'ミッション たっせい！'),
+  metToast: t('label', 'ミッション {達成|たっせい}！'),
   /** 道中の札の下の一言 */
   progressNote: t('note', '{王冠|おうかん}は ステージを クリアすると もらえるよ'),
   /** ステージクリアの画面で、新しく取った王冠の札 */
   missionNew: t('label', 'ゲット！'),
   /** カードの王冠の読み上げ */
-  crownsLabel: t('label', '{王冠|おうかん} <n>こ'),
+  crownsLabel: t('label', '{王冠|おうかん} <n>{個|こ}'),
   /** 錠の札の読み上げ */
   lockedMark: t('label', 'まだ {行|い}けない'),
   clearedMark: t('label', 'クリア {済|ず}み'),
@@ -160,11 +165,10 @@ export const STAGE = {
   clearMark: t('label', 'ステージ クリア'),
   /** ステージクリアの画面 */
   cleared: t('bubble', 'ステージ <n> クリア！'),
-  defeatedCount: t('label', '{倒|たお}した {数|かず} <n>'),
   nextStage: t('wide', '{次|つぎ}の ステージへ'),
   toList: t('wide', 'ステージ {一覧|いちらん}へ'),
   /** はじめてのステージクリアで1回だけ（M13 の D4） */
-  healTip: t('note', 'ステージを クリアすると HPと MPが {元|もと}に {戻|もど}るよ'),
+  healTip: t('note', 'ステージを クリアすると {仲間|なかま}の HPが {元|もと}に {戻|もど}るよ'),
 } as const
 
 /** まだ作っていないエリアの名前（地図の入り口。art.json の spots の仮の ID。design.md 4.11 の案） */
@@ -188,8 +192,12 @@ export const MAP_UPCOMING = {
 export const STATUS = {
   heading: t('label', 'ステータス'),
   exp: t('label', '{経験値|けいけんち}'),
-  spells: t('label', '{覚|おぼ}えた {呪文|じゅもん}'),
-  notYet: t('label', 'Lv<level>で {覚|おぼ}える'),
+  spells: t('label', '<name>の スキル'),
+  /** まだ覚えていないスキル（ぬしを倒した数で覚える。N7） */
+  notYet: t('label', 'ぬしを <n>{体|たい} {倒|たお}すと {覚|おぼ}える'),
+  members: t('label', '{仲間|なかま}'),
+  /** 前回つれていった子の札 */
+  inParty: t('label', '{連|つ}れている'),
   zukan: t('label', '{図鑑|ずかん}'),
   weaknessFound: t('label', '{弱点|じゃくてん} {発見|はっけん}'),
   bestCombo: t('label', '{最大|さいだい} コンボ'),
@@ -204,7 +212,7 @@ export const ZUKAN = {
   defeatedCount: t('label', '{倒|たお}した {数|かず} <n>'),
   descLocked: t('note', '{弱点|じゃくてん}が {分|わ}かると {説明|せつめい}が {読|よ}めるよ'),
   /** レアモンスター（M16 の D3）：金の枠の札、エリアの見出しの数、出会う前に押したとき */
-  rareTag: t('label', 'めずらしい'),
+  rareTag: t('label', '{珍|めずら}しい'),
   rareCount: t('label', 'レア <met>/<total>'),
   rareUnseenTap: t('bubble', 'めったに {出会|であ}えない モンスター。どこかで {会|あ}えるかも'),
 } as const
@@ -212,8 +220,8 @@ export const ZUKAN = {
 export const OUTCOME = {
   defeated: t('bubble', '<monster>を {倒|たお}した！'),
   /** レアモンスターを倒したとき（M16 の D3）：メッセージ欄の見出しと、勝利の画面の札 */
-  rareDefeated: t('bubble', 'めずらしい モンスターを {倒|たお}した！'),
-  rareBadge: t('label', 'めずらしい！'),
+  rareDefeated: t('bubble', '{珍|めずら}しい モンスターを {倒|たお}した！'),
+  rareBadge: t('label', '{珍|めずら}しい！'),
   exp: t('label', '{経験値|けいけんち} +<exp>'),
   levelUp: t('label', 'レベルアップ！ Lv<level>'),
   /** クリアの画面（Lv の数は左の印に出す） */
@@ -223,12 +231,23 @@ export const OUTCOME = {
   expValue: t('label', '+<exp>'),
   levelTag: t('label', 'レベル'),
   levelValue: t('label', 'Lv<level>に アップ！'),
-  growth: t('label', '{最大|さいだい}HP +<hp>　{最大|さいだい}MP +<mp>'),
+  growth: t('label', '{最大|さいだい}HP +<hp>'),
+  /** 仲間の レベルアップ（M19 の D12。仲間ごとに1行） */
+  memberLevelUp: t('label', '<monster> Lv<level>に アップ！'),
+  /** 2匹以上が同時に上がったときの見出し（顔を横に並べる） */
+  levelUpMany: t('label', 'レベル アップ！'),
+  /** 顔の下の一言：スキルが進化した（N12。短く） */
+  evolvedShort: t('label', 'スキル {強|つよ}く！'),
+  /** Lv10 で スキルが 進化した（N12） */
+  evolved: t('label', 'スキルが {強|つよ}く なった！'),
   nextLevel: t('label', '{次|つぎ}の レベルまで あと <exp>'),
   maxLevel: t('label', '{今|いま}は これが {最高|さいこう} レベル'),
-  spellLearned: t('bubble', '{呪文|じゅもん}「<spell>」を {覚|おぼ}えた！'),
+  /** 2匹以上を横に並べるときの短い形（名前の下に棒、その下に この一言） */
+  nextLevelShort: t('label', 'あと <exp>'),
+  maxLevelShort: t('label', '{最高|さいこう} レベル'),
+  spellLearned: t('bubble', 'スキル「<spell>」を {覚|おぼ}えた！'),
   /** クリアの画面で、一度に2つ以上覚えたとき */
-  spellsLearnedMany: t('bubble', '{呪文|じゅもん}を <n>つ {覚|おぼ}えた！'),
+  spellsLearnedMany: t('bubble', 'スキルを <n>つ {覚|おぼ}えた！'),
   noAttack: t(
     'note',
     '{呪文|じゅもん}を {使|つか}っても {敵|てき}の {攻撃|こうげき}は {来|こ}ないよ',
@@ -259,7 +278,7 @@ export const DEFEAT = {
   zakoDefeated: t('label', 'この ステージで <n>{匹|ひき} {倒|たお}した'),
   keepGrowth: t('note', 'レベルと {経験値|けいけんち}は {減|へ}らないよ'),
   /** ボスに負けても経験値をもらえたとき（「負けても育った」を因果で伝える） */
-  expFromBoss: t('bubble', '{戦|たたか}った ぶん {経験値|けいけんち}を もらえた！'),
+  expFromBoss: t('bubble', '{戦|たたか}った {分|ぶん} {経験値|けいけんち}を もらえた！'),
   retryBoss: t('wide', 'もう{一度|いちど} ボスへ'),
   /** ボスに負けた後：最後のステージの頭から（M13 の D3。「入口から 鍛える」の場所） */
   walk: t('wide', '{最後|さいご}の ステージの {初|はじ}めから'),
@@ -287,7 +306,7 @@ export const SETTINGS = {
   exitArea: t('wide', 'エリアを {出|で}る'),
   exitAreaSub: t('label', '{地図|ちず}に {戻|もど}る'),
   /** 地図などから開いたとき */
-  changePlayerSub: t('label', 'ほかの {人|ひと}と {交代|こうたい}'),
+  changePlayerSub: t('label', '{他|ほか}の {人|ひと}と {交代|こうたい}'),
   exitTitle: t('label', 'エリアを {出|で}る？'),
   exitConfirm: t(
     'note',
@@ -309,14 +328,14 @@ export const SETTINGS = {
 /** 保存の知らせ（M4 の 2.6）。子ども向けの1行と、大人向けの小さい行 */
 export const STORAGE = {
   forAdults: t('label', '{大人|おとな}の {人|ひと}へ'),
-  unavailableKid: t('bubble', 'とじると {最初|さいしょ}からに なるよ'),
+  unavailableKid: t('bubble', '{閉|と}じると {最初|さいしょ}からに なるよ'),
   unavailableAdult: t(
     'note',
     'ページを {読|よ}み{込|こ}み{直|なお}すか、プライベート ブラウズを やめてください',
   ),
   unavailableExport: t(
     'note',
-    'とじる {前|まえ}に {設定|せってい}から ファイルに {書|か}き{出|だ}せます',
+    '{閉|と}じる {前|まえ}に {設定|せってい}から ファイルに {書|か}き{出|だ}せます',
   ),
   writeFailedKid: t('bubble', '{保存|ほぞん} できなかったよ'),
   // Safari の接続の切れは、開き直して1回書き直しても直らなければ、読み込み直しが効く（M6 の D7）
@@ -358,7 +377,7 @@ export const IMPORT = {
   ),
   tooLarge: t('note', 'ファイルが {大|おお}きすぎます'),
   overwriteTitle: t('bubble', '<name>の データを {上書|うわが}き する？'),
-  now: t('note', 'いま：Lv<level>（<date>）'),
+  now: t('note', '{今|いま}：Lv<level>（<date>）'),
   incoming: t('note', '{読|よ}み{込|こ}む：Lv<level>（<date>）'),
   unreadable: t('note', 'この {端末|たんまつ}の データは {読|よ}めません'),
   older: t('note', '{今|いま}より {前|まえ}の データだよ'),

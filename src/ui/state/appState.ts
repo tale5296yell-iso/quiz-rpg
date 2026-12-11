@@ -154,7 +154,6 @@ export type AppAction =
   | { readonly type: 'confirmExit'; readonly open: boolean }
   | { readonly type: 'resetTutorial'; readonly playerId: string }
   /** 地図の「おぼえた！」の知らせを閉じた（M15 の D4） */
-  | { readonly type: 'spellNoticeSeen'; readonly now: number }
   /**
    * 「行けるように なった！」の印を付ける（M16 の D4）。地図の知らせを閉じたときと、はじめてのクリアの窓を閉じたとき
    * （雲が晴れる遊べる入り口。地図への navigate と同じ操作の中で）

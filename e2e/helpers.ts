@@ -62,8 +62,14 @@ export async function correctAnswer(page: Page, dbName: string = DB_NAME): Promi
   }, dbName)
 }
 
+/** 答えの4択が押せるようになるまで待つ（出てから約0.45秒は押せない。ジャンルの2回押しで誤答しないように。M19） */
+async function waitArmed(page: Page): Promise<void> {
+  await page.locator('.cmd[data-armed="true"]').waitFor()
+}
+
 /** ふりがなを除いたボタンの文字で、選択肢のボタンを押す */
 export async function clickChoice(page: Page, plain: string): Promise<void> {
+  await waitArmed(page)
   const index = await page.locator('.cmd .cbtn').evaluateAll((buttons, want) => {
     return buttons.findIndex((b) => {
       const copy = b.cloneNode(true) as HTMLElement
@@ -77,6 +83,7 @@ export async function clickChoice(page: Page, plain: string): Promise<void> {
 
 /** 正解でない選択肢を1つ押す（わざと外す。M12 の clear.spec でボスに負けるため） */
 export async function clickWrongChoice(page: Page, correct: string): Promise<void> {
+  await waitArmed(page)
   const index = await page.locator('.cmd .cbtn').evaluateAll((buttons, want) => {
     return buttons.findIndex((b) => {
       if ((b as HTMLButtonElement).disabled) return false
@@ -127,8 +134,11 @@ export async function expectLayout(page: Page, scene: string): Promise<void> {
 
 /** 開発用パネルの開け閉めのボタン */
 const DEBUG_TOGGLE = '.fixed.right-1 button'
-/** 開いた知らせの窓を閉じる上限（エリアの知らせ・呪文とレベルの知らせ） */
+/** 開いた知らせの窓を閉じる上限（エリアの知らせなど。M19 で「おぼえた！」の知らせはなくなった） */
 const MAX_SHEETS = 10
+
+/** なかまの帯の顔（src/ui/screens/battle/PartyRow.tsx。M19 の D11） */
+export const PARTY_FACE = '.party .face'
 
 /** タイトル → 作成（名前「テスト」、ほかは初期値）→ 地図 */
 export async function createPlayer(page: Page): Promise<void> {
@@ -148,6 +158,16 @@ export async function debugPress(page: Page, name: string | RegExp, times = 1): 
   for (let i = 0; i < times; i++) await page.getByRole('button', { name }).click()
   await page.locator(DEBUG_TOGGLE).first().click()
   await settle(page)
+}
+
+/**
+ * 開発用パネルの［なかまを たす］を n 回押す（M19 の D16）。ぬし でないモンスターを、コンテンツの並び順に
+ * まだ仲間でない子から1匹ずつ足し、顔ぶれに空きがあれば入れる（本番のコンテンツでは キノコン → モコモコ → …）。
+ * 仲間が0匹だと、知恵比べのないステージは始められない（M19 の D9）ので、洞窟・遺跡の e2e は先にこれを押す。
+ * ［なかまに けいけんち +10］は仲間にだけ足すので、経験値より先に押す
+ */
+export async function addCompanions(page: Page, n = 1): Promise<void> {
+  await debugPress(page, 'なかまを たす', n)
 }
 
 /** 地図の上の知らせの窓を、なくなるまで閉じる */
@@ -170,7 +190,8 @@ export type PlayOptions = {
 
 /**
  * 1手ずつ進める：演出はタップで飛ばし、ジャンルは光っているもの（なければ1つ目）、答えは正解。
- * 呪文を覚えたザコの勝利の画面は［次へ］、道中の再開の画面（開発用パネルの［ボスの まえへ］の後など）は［進む］。
+ * 仲間の スキル・いその スキルは使わない。
+ * 勝利・敗北の画面は［次へ］・［もう一度］、道中の再開の画面（開発用パネルの［ボスの まえへ］の後など）は［進む］。
  * `until` の画面が出たら true、上限まで出なければ false
  */
 export async function playUntil(page: Page, options: PlayOptions): Promise<boolean> {

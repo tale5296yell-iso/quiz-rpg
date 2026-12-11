@@ -255,3 +255,16 @@
     animation: monster-fade 0.6s forwards;
   }
 }
+
+/* 顔の丸（M19 の D11）：今の絵の顔のあたりを背景として切り出す。大きさと位置は monsterFaceView */
+.monster-face {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-repeat: no-repeat;
+}
+.monster-face-emoji {
+  display: grid;
+  place-items: center;
+  line-height: 1;
+}

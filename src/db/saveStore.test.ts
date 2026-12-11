@@ -71,7 +71,7 @@ describe('openSaveStore（IndexedDB）', () => {
     const rows = await store.loadAll()
     expect(rows).toHaveLength(2)
     const a = rows.find((r) => rawSaveId(r) === 'a')
-    expect(a).toMatchObject({ id: 'a', updatedAt: 3, progress: { exp: 9 } })
+    expect(a).toMatchObject({ id: 'a', updatedAt: 3, progress: { companions: [{ exp: 9 }] } })
     store.close()
   })
 
@@ -79,7 +79,9 @@ describe('openSaveStore（IndexedDB）', () => {
     const store = await openSaveStore(options(new IDBFactory()))
     const writes = [1, 2, 3, 4, 5].map((n) => store.put(withId(veteran(n), 'a', n)))
     await Promise.all(writes)
-    expect(await store.loadAll()).toMatchObject([{ updatedAt: 5, progress: { exp: 5 } }])
+    expect(await store.loadAll()).toMatchObject([
+      { updatedAt: 5, progress: { companions: [{ exp: 5 }] } },
+    ])
     store.close()
   })
 
@@ -157,7 +159,9 @@ describe('openSaveStore（開けないとき）', () => {
     const store = await openSaveStore({ dbName: DB, indexedDB: failing, persist: count.persist })
     expect(store.kind).toBe('memory')
     await store.put(withId(veteran(3), 'a'))
-    expect(await store.loadAll()).toMatchObject([{ id: 'a', progress: { exp: 3 } }])
+    expect(await store.loadAll()).toMatchObject([
+      { id: 'a', progress: { companions: [{ exp: 3 }] } },
+    ])
     expect(count.calls).toBe(0)
   })
 
@@ -172,7 +176,9 @@ describe('openSaveStore（開けないとき）', () => {
     })
     expect(store.kind).toBe('memory')
     await store.put(withId(veteran(4), 'a'))
-    expect(await store.loadAll()).toMatchObject([{ id: 'a', progress: { exp: 4 } }])
+    expect(await store.loadAll()).toMatchObject([
+      { id: 'a', progress: { companions: [{ exp: 4 }] } },
+    ])
     expect(count.calls).toBe(0)
   })
 })

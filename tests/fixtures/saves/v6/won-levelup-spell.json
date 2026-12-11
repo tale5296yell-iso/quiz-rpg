@@ -1,0 +1,324 @@
+{
+  "id": "v2-production-cleared",
+  "schemaVersion": 6,
+  "updatedAt": 0,
+  "profile": {
+    "name": "テスト",
+    "difficulty": "relaxed",
+    "display": "kanji",
+    "createdAt": 0
+  },
+  "progress": {
+    "exp": 49,
+    "clearedAreaIds": ["forest"],
+    "lossStreaks": {},
+    "reachedStage": {},
+    "lastAreaId": "forest"
+  },
+  "run": {
+    "areaId": "forest",
+    "stageIndex": 0,
+    "zakoIds": ["piyokoro-forest", "mokomoko-forest"],
+    "defeatedCount": 1,
+    "hp": 41,
+    "mp": 8,
+    "combo": 2,
+    "gauge": 2,
+    "recentQuestionIds": ["sports-0116", "rika-0137"],
+    "questionsAnswered": 2,
+    "damageTaken": 1,
+    "bestComboInRun": 2,
+    "stageAnswers": [
+      {
+        "genre": "sports",
+        "stars": 2,
+        "correct": true,
+        "weakness": false,
+        "special": false
+      },
+      {
+        "genre": "rika",
+        "stars": 3,
+        "correct": true,
+        "weakness": false,
+        "special": false
+      }
+    ],
+    "battle": {
+      "monsterId": "piyokoro-forest",
+      "isBoss": false,
+      "isTutorial": false,
+      "enemyHp": 0,
+      "damageDealt": 5,
+      "weaknessHit": false,
+      "difficulty": "relaxed",
+      "phase": "won",
+      "genreOptions": [
+        {
+          "genre": "rika",
+          "stars": 3
+        },
+        {
+          "genre": "rekishi",
+          "stars": 1
+        },
+        {
+          "genre": "nazonazo",
+          "stars": 1
+        },
+        {
+          "genre": "geijutsu",
+          "stars": 2
+        }
+      ],
+      "questionCount": 2,
+      "current": {
+        "question": {
+          "id": "rika-0137",
+          "genre": "rika",
+          "stars": 3,
+          "text": "{地面|じめん}の {近|ちか}くに できた {雲|くも}のような もので、{遠|とお}くが {見|み}えにくく なるのは？",
+          "correct": "{霧|きり}",
+          "wrong": ["ひょう", "{露|つゆ}", "{霜|しも}"],
+          "explanation": "{雲|くも}と {霧|きり}は {同|おな}じ {小|ちい}さな {水|みず}の {粒|つぶ}。{地面|じめん}に {接|せっ}して いるのが {霧|きり}なんだ。"
+        },
+        "drawnStars": 3,
+        "choiceOrder": ["{霧|きり}", "ひょう", "{霜|しも}", "{露|つゆ}"],
+        "removed": [],
+        "answered": "{霧|きり}"
+      },
+      "prepared": null,
+      "shield": false,
+      "rerolled": false,
+      "enemyTurns": 0,
+      "charging": false
+    },
+    "rngState": 248188491
+  },
+  "bestiary": {
+    "kinokon-forest": {
+      "status": "met",
+      "defeated": 1
+    },
+    "donguri-forest": {
+      "status": "met",
+      "defeated": 1
+    },
+    "hanapyon-forest": {
+      "status": "met",
+      "defeated": 1
+    },
+    "bunbun-forest": {
+      "status": "met",
+      "defeated": 1
+    },
+    "kumagon-forest": {
+      "status": "met",
+      "defeated": 1
+    },
+    "maimain-forest": {
+      "status": "met",
+      "defeated": 0
+    },
+    "piyokoro-forest": {
+      "status": "met",
+      "defeated": 1
+    }
+  },
+  "questions": {
+    "seenIds": [
+      "norimono-0030",
+      "nazonazo-0004",
+      "norimono-0009",
+      "tabemono-0027",
+      "eigo-0019",
+      "sports-0007",
+      "tabemono-0028",
+      "geijutsu-0009",
+      "norimono-0029",
+      "eigo-0009",
+      "rika-0033",
+      "tabemono-0012",
+      "tabemono-0015",
+      "norimono-0004",
+      "rika-0030",
+      "rika-0005",
+      "geijutsu-0033",
+      "rika-0006",
+      "nazonazo-0014",
+      "sports-0020",
+      "rika-0002",
+      "eigo-0030",
+      "geijutsu-0001",
+      "chiri-0012",
+      "chiri-0033",
+      "geijutsu-0027",
+      "nazonazo-0007",
+      "geijutsu-0035",
+      "sports-0116",
+      "rika-0137"
+    ],
+    "stats": {
+      "norimono-0030": {
+        "shown": 1,
+        "correct": 1
+      },
+      "nazonazo-0004": {
+        "shown": 1,
+        "correct": 1
+      },
+      "norimono-0009": {
+        "shown": 1,
+        "correct": 1
+      },
+      "tabemono-0027": {
+        "shown": 1,
+        "correct": 1
+      },
+      "eigo-0019": {
+        "shown": 1,
+        "correct": 1
+      },
+      "sports-0007": {
+        "shown": 1,
+        "correct": 1
+      },
+      "tabemono-0028": {
+        "shown": 1,
+        "correct": 1
+      },
+      "geijutsu-0009": {
+        "shown": 1,
+        "correct": 1
+      },
+      "norimono-0029": {
+        "shown": 1,
+        "correct": 1
+      },
+      "eigo-0009": {
+        "shown": 1,
+        "correct": 1
+      },
+      "rika-0033": {
+        "shown": 1,
+        "correct": 0
+      },
+      "tabemono-0012": {
+        "shown": 1,
+        "correct": 0
+      },
+      "tabemono-0015": {
+        "shown": 1,
+        "correct": 0
+      },
+      "norimono-0004": {
+        "shown": 1,
+        "correct": 0
+      },
+      "rika-0030": {
+        "shown": 1,
+        "correct": 0
+      },
+      "rika-0005": {
+        "shown": 1,
+        "correct": 0
+      },
+      "geijutsu-0033": {
+        "shown": 1,
+        "correct": 0
+      },
+      "rika-0006": {
+        "shown": 1,
+        "correct": 1
+      },
+      "nazonazo-0014": {
+        "shown": 1,
+        "correct": 1
+      },
+      "sports-0020": {
+        "shown": 1,
+        "correct": 1
+      },
+      "rika-0002": {
+        "shown": 1,
+        "correct": 1
+      },
+      "eigo-0030": {
+        "shown": 1,
+        "correct": 1
+      },
+      "geijutsu-0001": {
+        "shown": 1,
+        "correct": 1
+      },
+      "chiri-0012": {
+        "shown": 1,
+        "correct": 1
+      },
+      "chiri-0033": {
+        "shown": 1,
+        "correct": 1
+      },
+      "geijutsu-0027": {
+        "shown": 1,
+        "correct": 1
+      },
+      "nazonazo-0007": {
+        "shown": 1,
+        "correct": 1
+      },
+      "geijutsu-0035": {
+        "shown": 1,
+        "correct": 0
+      },
+      "sports-0116": {
+        "shown": 1,
+        "correct": 1
+      },
+      "rika-0137": {
+        "shown": 1,
+        "correct": 1
+      }
+    }
+  },
+  "records": {
+    "forest": {
+      "clears": 1,
+      "stages": {},
+      "boss": {
+        "clears": 1,
+        "bestCombo": 13,
+        "fewestQuestions": null,
+        "noDamageClear": false,
+        "missions": []
+      }
+    }
+  },
+  "tutorial": {
+    "firstBattleDone": true,
+    "seenTips": ["healIntro"]
+  },
+  "events": [
+    {
+      "type": "enemyDefeated",
+      "monsterId": "piyokoro-forest"
+    },
+    {
+      "type": "expGained",
+      "amount": 5,
+      "reason": "victory"
+    },
+    {
+      "type": "levelUp",
+      "from": 3,
+      "to": 4,
+      "maxHpGain": 6,
+      "maxMpGain": 1
+    },
+    {
+      "type": "spellLearned",
+      "spell": "hinotama"
+    }
+  ],
+  "eventSeq": 120
+}

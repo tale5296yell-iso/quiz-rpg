@@ -3,30 +3,27 @@
 
 import type { Save } from '../data/saveSchema.ts'
 import type { GameContext } from './context.ts'
-import { playerLevel } from './progression.ts'
+import { activeMembers, companionInfo } from './party.ts'
 import { canCast, healAmount } from './spells.ts'
 import { isLastStage, stageZakoDone } from './stages.ts'
-import { FIELD_STOP_REASONS, type FieldStopReason, type SpellId } from './types.ts'
+import { FIELD_STOP_REASONS, type FieldStopReason } from './types.ts'
 
 /**
  * フィールドで止まる理由（FIELD_STOP_REASONS の順。空なら止まらない）。
- * save はフィールドに入った後（run.battle が null）。learned は直前の決着で覚えた呪文。
- * - hurt：HP ≦ 最大HP − いやしの回復量 で、いやし を唱えられる（MP がなければ止めない）
- * - learned：呪文を覚えた
+ * save はフィールドに入った後（run.battle が null）。
+ * - hurt：気絶していない子の誰かが HP ≦ 最大HP − いやしの回復量 で、いやし を使える
  * - boss：次がボス（最後のステージのザコをすべて倒した）
  */
-export function fieldStopReasons(
-  save: Save,
-  learned: readonly SpellId[],
-  ctx: GameContext,
-): FieldStopReason[] {
+export function fieldStopReasons(save: Save, ctx: GameContext): FieldStopReason[] {
   const run = save.run
   if (run === null || run.battle !== null) return []
   const area = ctx.index.areaById.get(run.areaId)
-  const { maxHp } = playerLevel(save.progress.exp, ctx.balance)
+  const hurt = activeMembers(run.members).some((m) => {
+    const info = companionInfo(save, m.id, ctx)
+    return info !== null && m.hp <= info.maxHp - healAmount(info.maxHp, ctx.balance)
+  })
   const has: Record<FieldStopReason, boolean> = {
-    hurt: run.hp <= maxHp - healAmount(maxHp, ctx.balance) && canCast(save, 'iyashi', ctx),
-    learned: learned.length > 0,
+    hurt: hurt && canCast(save, 'iyashi', ctx),
     boss:
       area !== undefined &&
       isLastStage(area, run.stageIndex) &&

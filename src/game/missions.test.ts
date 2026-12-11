@@ -1,26 +1,31 @@
 import { describe, expect, it } from 'vitest'
 import type { RunState, StageAnswer } from '../data/saveSchema.ts'
 import type { Mission } from '../data/schema.ts'
-import { countMet, missionDone, missionProgress, updateMissions } from './missions.ts'
+import { countMet, missionDone, missionProgress, type PartyHp, updateMissions } from './missions.ts'
 
 const answer = (patch: Partial<StageAnswer> = {}): StageAnswer => ({
   genre: 'ikimono',
   stars: 2,
   correct: true,
   weakness: false,
-  special: false,
   ...patch,
 })
 
-const runWith = (answers: StageAnswer[], patch: Partial<RunState> = {}): RunState => ({
+/** 顔ぶれは1匹（最大HP 30）。hp を渡すと、その子の HP にする */
+const runWith = (
+  answers: StageAnswer[],
+  { hp = 20, ...patch }: Partial<RunState> & { hp?: number } = {},
+): RunState => ({
   areaId: 'forest',
   stageIndex: 0,
   zakoIds: ['a'],
   defeatedCount: 1,
-  hp: 20,
-  mp: 5,
+  members: [{ id: 'a', hp, cooldown: 0 }],
+  startExp: [],
+  spellCooldowns: {},
+  skillUses: 0,
+  readyIdle: 0,
   combo: 0,
-  gauge: 0,
   recentQuestionIds: [],
   questionsAnswered: answers.length,
   damageTaken: 0,
@@ -31,7 +36,13 @@ const runWith = (answers: StageAnswer[], patch: Partial<RunState> = {}): RunStat
   ...patch,
 })
 
-describe('missionDone（M13 の 7.2）', () => {
+/** 顔ぶれの HP の合計（最大HP 30 の1匹） */
+const hpOf = (run: RunState): PartyHp => ({
+  hp: run.members.reduce((sum, m) => sum + m.hp, 0),
+  maxHp: 30,
+})
+
+describe('missionDone（M13 の 7.2・M19 の D14）', () => {
   it.each<[string, Mission, RunState, boolean]>([
     ['間違えずに：全部 正解', { kind: 'noMiss' }, runWith([answer(), answer()]), true],
     [
@@ -92,17 +103,12 @@ describe('missionDone（M13 の 7.2）', () => {
       runWith([answer({ genre: 'rika' }), answer({ genre: 'kotoba' }), answer({ genre: 'sansu' })]),
       true,
     ],
-    [
-      'ひっさつ：外した ひっさつ は数えない',
-      { kind: 'special', count: 1 },
-      runWith([answer({ special: true, correct: false })]),
-      false,
-    ],
-    ['ひっさつ', { kind: 'special', count: 1 }, runWith([answer({ special: true })]), true],
+    ['仲間の スキル：使っていない', { kind: 'skill', count: 1 }, runWith([answer()]), false],
+    ['仲間の スキル', { kind: 'skill', count: 2 }, runWith([], { skillUses: 2 }), true],
     ['HP を半分：ちょうど半分', { kind: 'keepHp' }, runWith([], { hp: 15 }), true],
     ['HP を半分：足りない', { kind: 'keepHp' }, runWith([], { hp: 14 }), false],
   ])('%s', (_label, mission, run, expected) => {
-    expect(missionDone(mission, run, 30)).toBe(expected)
+    expect(missionDone(mission, run, hpOf(run))).toBe(expected)
   })
 })
 
@@ -114,16 +120,21 @@ describe('updateMissions', () => {
       { kind: 'keepHp' },
     ]
     const run = runWith([answer(), answer()], { hp: 30 })
-    expect(updateMissions([], missions, run, 30)).toEqual({
+    expect(updateMissions([], missions, run, hpOf(run))).toEqual({
       done: [true, false, true],
       newMissions: [0, 2],
     })
-    expect(updateMissions([false, true], missions, run, 30)).toEqual({
+    expect(updateMissions([false, true], missions, run, hpOf(run))).toEqual({
       done: [true, true, true],
       newMissions: [0, 2],
     })
     expect(
-      updateMissions([true, true, true], missions, runWith([answer({ correct: false })]), 30),
+      updateMissions(
+        [true, true, true],
+        missions,
+        runWith([answer({ correct: false })]),
+        hpOf(runWith([answer({ correct: false })])),
+      ),
     ).toEqual({
       done: [true, true, true],
       newMissions: [],
@@ -136,18 +147,23 @@ describe('missionProgress（道中の進み具合）', () => {
     const run = runWith([answer({ weakness: true }), answer({ correct: false, weakness: true })], {
       hp: 10,
     })
-    expect(missionProgress({ kind: 'weakness', count: 3 }, run, 30)).toEqual({
+    expect(missionProgress({ kind: 'weakness', count: 3 }, run, hpOf(run))).toEqual({
       kind: 'count',
       now: 1,
       need: 3,
     })
-    expect(missionProgress({ kind: 'quick', questions: 5 }, run, 30)).toEqual({
+    expect(missionProgress({ kind: 'quick', questions: 5 }, run, hpOf(run))).toEqual({
       kind: 'left',
       left: 3,
     })
-    expect(missionProgress({ kind: 'noMiss' }, run, 30)).toEqual({ kind: 'noMiss', ok: false })
-    expect(missionProgress({ kind: 'keepHp' }, run, 30)).toEqual({ kind: 'hp', ok: false })
-    expect(countMet(missionProgress({ kind: 'weakness', count: 1 }, run, 30))).toBe(true)
-    expect(countMet(missionProgress({ kind: 'noMiss' }, runWith([]), 30))).toBe(false)
+    expect(missionProgress({ kind: 'noMiss' }, run, hpOf(run))).toEqual({
+      kind: 'noMiss',
+      ok: false,
+    })
+    expect(missionProgress({ kind: 'keepHp' }, run, hpOf(run))).toEqual({ kind: 'hp', ok: false })
+    expect(countMet(missionProgress({ kind: 'weakness', count: 1 }, run, hpOf(run)))).toBe(true)
+    expect(countMet(missionProgress({ kind: 'noMiss' }, runWith([]), hpOf(runWith([]))))).toBe(
+      false,
+    )
   })
 })

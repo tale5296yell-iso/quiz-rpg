@@ -8,6 +8,7 @@ import {
   DEFAULT_BATTLE_FOCUS_Y,
   monsterArtUrls,
   monsterArtView,
+  monsterFaceView,
 } from './artView.ts'
 
 const catalog: ArtCatalog = {
@@ -136,6 +137,10 @@ describe('areaArtUrls（M8 の D7）', () => {
     attack: 1,
     exp: 1,
     weakness: 'ikimono',
+    favorite: 'tabemono',
+    skill: 'double',
+    hpType: 'normal',
+    attackStyle: 'strike',
     art: image === undefined ? { emoji: '🍄' } : { emoji: '🍄', image },
     description: 'せつめい',
   })
@@ -278,5 +283,52 @@ describe('areaSheetArt（エリアの窓の絵。M10）', () => {
     expect(areaSheetArt(area('sheet-forest'), catalog, sheetUrls)).toBeNull()
     expect(areaSheetArt(area('forest-battle'), withSheet, urls)).toBeNull()
     expect(areaSheetArt(area('sheet-forest'), withSheet, urls)).toBeNull()
+  })
+})
+
+describe('monsterFaceView（仲間の顔の丸。M19 の D11）', () => {
+  it('絵がない・読めないときは絵文字', () => {
+    expect(monsterFaceView({ emoji: '🍄' }, catalog, urls, [])).toEqual({
+      kind: 'emoji',
+      emoji: '🍄',
+    })
+    expect(
+      monsterFaceView({ emoji: '🍄', image: 'kinokon' }, catalog, urls, ['/assets/kinokon-1.webp']),
+    ).toEqual({ kind: 'emoji', emoji: '🍄' })
+  })
+
+  it('目の位置があれば、目の中心の少し下を丸の中心に寄せて大きく出す', () => {
+    // キノコン：目の幅 rx 0.2 → 顔の幅 0.8（0.5〜1 の中）、横の倍率 1.25、縦の倍率 1.25 ÷ 0.8 ＝ 1.5625。
+    // 中心は x 0.5、y 0.4 ＋ 0.1 × 0.6 ＝ 0.46。位置は (c × z − 0.5) ÷ (z − 1) × 100
+    const view = monsterFaceView({ emoji: '🍄', image: 'kinokon' }, catalog, urls, [])
+    if (view.kind !== 'image') throw new Error('絵になりません')
+    expect(view.url).toBe('/assets/kinokon-1.webp')
+    expect(view.sizePct).toBeCloseTo(125)
+    expect(view.xPct).toBeCloseTo(50)
+    expect(view.yPct).toBeCloseTo(((0.46 * 1.5625 - 0.5) / 0.5625) * 100)
+  })
+
+  it('顔の幅は 0.5 より小さくしない（目の小さいボスでも大きくしすぎない）。位置は 0〜100', () => {
+    // クマゴン：rx 0.1 → 0.4 だが 0.5 に収める。横の倍率 2、縦 2 ÷ 0.9
+    const view = monsterFaceView({ emoji: '🐻', image: 'kumagon' }, catalog, urls, [])
+    if (view.kind !== 'image') throw new Error('絵になりません')
+    // 腕のある絵は、腕ありの元の絵（still）
+    expect(view.url).toBe('/assets/kumagon-1.webp')
+    expect(view.sizePct).toBeCloseTo(200)
+    expect(view.xPct).toBeCloseTo(50)
+    const zy = 2 / 0.9
+    expect(view.yPct).toBeCloseTo((((0.2 + 0.05 * 0.6) * zy - 0.5) / (zy - 1)) * 100)
+    expect(view.yPct).toBeGreaterThanOrEqual(0)
+    expect(view.yPct).toBeLessThanOrEqual(100)
+  })
+
+  it('目の位置がない絵は、全体を収めて下の中央にそろえる', () => {
+    expect(monsterFaceView({ emoji: '❓', image: 'plain' }, catalog, urls, [])).toEqual({
+      kind: 'image',
+      url: '/assets/plain-1.webp',
+      sizePct: 100,
+      xPct: 50,
+      yPct: 100,
+    })
   })
 })

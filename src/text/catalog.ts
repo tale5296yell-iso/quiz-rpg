@@ -1,7 +1,7 @@
 // 画面の文言の一覧（M3 の 2.12）。text.test.ts の検査と、pnpm export-text（ユーザーの確認用）に使う。
 // 差し込みの見本は、いちばん長くなる値にする（行数の検査を最悪の長さで行うため）。
 
-import { BATTLE } from './battle.ts'
+import { BATTLE, BOSS_SWEEP } from './battle.ts'
 import type { TextEntry } from './entry.ts'
 import { FIELD, FIELD_AREA } from './field.ts'
 import { DIFFICULTY_TEXT, DISPLAY_TEXT, GENRE_TEXT, SPELL_TEXT } from './names.ts'
@@ -30,6 +30,10 @@ export const PLACEHOLDER_SAMPLES: Readonly<Record<string, string>> = {
   name: 'ああああああああ',
   /** モンスターの名前（6文字まで。BALANCE.contentLimits.monsterName） */
   monster: 'アイウエオカ',
+  /** 仲間の スキルの名前（M19。いちばん長い「けいけんアップ」の7文字） */
+  skill: 'アイウエオカキ',
+  /** 顔ぶれの上限（PARTY_SIZE_MAX） */
+  max: '3',
   area: 'はじまりの{森|もり}',
   /** ステージの名前（areas.json のいちばん長いもの） */
   stage: '{水|みず}の {上|うえ}の {桟橋|さんばし}',
@@ -44,7 +48,6 @@ export const PLACEHOLDER_SAMPLES: Readonly<Record<string, string>> = {
   hp: '99',
   maxHp: '99',
   mp: '99',
-  maxMp: '99',
   level: '10',
   n: '99',
   met: '100',
@@ -103,6 +106,7 @@ export const TEXT_CATALOG: readonly CatalogItem[] = [
   ...group('import', IMPORT),
   ...group('pwa', PWA),
   ...group('battle', BATTLE),
+  ...nested('bossSweep', BOSS_SWEEP),
   ...group('tutorial', TUTORIAL),
   ...group('tips', TIPS),
   ...group('spellHint', definedOnly(SPELL_HINT)),

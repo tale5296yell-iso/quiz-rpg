@@ -7,9 +7,11 @@ import {
   ATTACK_KINDS,
   BATTLE_PHASES,
   BESTIARY_STATUSES,
+  COMPANION_SKILL_IDS,
   DIFFICULTIES,
   DISPLAY_MODES,
   FIELD_STOP_REASONS,
+  PARTY_SIZE_MAX,
   PREPARED_KINDS,
   SPELL_IDS,
   TIP_IDS,
@@ -23,6 +25,7 @@ export const DifficultySchema = z.enum(DIFFICULTIES)
 export const SpellIdSchema = z.enum(SPELL_IDS)
 
 const PreparedKindSchema = z.enum(PREPARED_KINDS)
+const unique = (ids: readonly string[]) => new Set(ids).size === ids.length
 
 /** 記録の項目（4.15） */
 export const RECORD_FIELDS = ['bestCombo', 'fewestQuestions', 'noDamageClear'] as const
@@ -55,17 +58,47 @@ export const GameEventSchema = z.discriminatedUnion('type', [
     type: z.literal('playerAttack'),
     damage: count,
     kind: z.enum(ATTACK_KINDS),
-    /** 本当の弱点に当たったか（ひのたま の 2ばい でも、弱点でなければ false） */
+    /** ため を使った仲間（ため がなければ null。M19 の D2） */
+    by: nonEmpty.nullable(),
+    /** 本当の弱点に当たったか */
     weakness: z.boolean(),
+    /** 答えたジャンルが、攻撃した子の誰かの得意だった（その子だけ ＋1。M19 の D8・N17） */
+    favorite: z.boolean(),
+    /** 1匹ずつの攻撃（攻撃した順。damage はこの合計。M19 の N17） */
+    hits: z.array(z.strictObject({ by: nonEmpty, damage: count, favorite: z.boolean() })),
+    /** 答えたジャンルが、敵の得意だった（−1。M19 の N13） */
+    resisted: z.boolean(),
     enemyHpAfter: count,
     finishing: z.boolean(),
   }),
+  /** 知恵比べで正解した（「あと ○問」が減った。M19 の D9） */
+  z.strictObject({ type: z.literal('tutorialPoint'), left: count }),
   z.strictObject({ type: z.literal('weaknessRevealed'), by: z.enum(['answer', 'spell']) }),
+  /** 敵の得意が分かった（その得意で正解したか、みやぶる。M19 の K13） */
+  z.strictObject({ type: z.literal('favoriteRevealed'), by: z.enum(['answer', 'spell']) }),
   z.strictObject({
     type: z.literal('enemyAttack'),
-    /** 受けたダメージ（たてで防いだら 0） */
+    /**
+     * 当たった仲間と、受けたダメージ・受けた後の HP・気絶したか（ふつうは1匹。全体攻撃なら気絶していない全員。M19 の D5）。
+     * ダメージは1匹ずつ ゆれを引く（いその決定 2026-12-11「全体攻撃は それぞれで乱数」）
+     */
+    hits: z
+      .array(
+        z.strictObject({
+          targetId: nonEmpty,
+          damage: count,
+          hpAfter: count,
+          fainted: z.boolean(),
+        }),
+      )
+      .min(1),
+    /** 全体攻撃だった */
+    sweep: z.boolean(),
+    /** かばう で、この子が代わりに受けた */
+    covered: z.boolean(),
+    /** 受けたダメージの いちばん大きい値（1匹ずつは hits の damage。たてで防いだら 0） */
     damage: count,
-    hpAfter: count,
+    /** 全員 気絶した（負け） */
     fatal: z.boolean(),
     /** ボスの つよい こうげき（ためた次の番。M15 の D2） */
     charged: z.boolean(),
@@ -76,19 +109,23 @@ export const GameEventSchema = z.discriminatedUnion('type', [
   }),
   /** ボスが ちからを ためた（この番は攻撃しない。次の番に つよい こうげき。M15 の D2） */
   z.strictObject({ type: z.literal('enemyCharge') }),
+  /** 次の番は全体攻撃（予告。M19、いその決定 2026-12-11） */
+  z.strictObject({ type: z.literal('sweepWarning') }),
   z.strictObject({ type: z.literal('comboReset'), previous: count }),
-  /** ひっさつ を ためた */
-  z.strictObject({ type: z.literal('specialPrepared') }),
-  /** ゲージが変わった（変わらなければ出さない） */
-  z.strictObject({ type: z.literal('gaugeChanged'), from: count, to: count }),
-  /** ためて外した（ため は消える。ひのたま の MP は戻らない） */
+  /** ためて外した（ため は消える。スキルの クールタイムは戻らない） */
   z.strictObject({ type: z.literal('preparedLost'), prepared: PreparedKindSchema }),
+  /** 仲間が スキルを 使った（M19 の D7） */
+  z.strictObject({
+    type: z.literal('companionSkill'),
+    companionId: nonEmpty,
+    skill: z.enum(COMPANION_SKILL_IDS),
+  }),
+  /** 知恵比べに勝って、はじめて仲間に なった（M19 の D9） */
+  z.strictObject({ type: z.literal('companionJoined'), companionId: nonEmpty }),
   /** フィールドに入った。reasons が空なら、画面は止まらずに次の戦闘へ進む（M7 の D5） */
   z.strictObject({
     type: z.literal('fieldEntered'),
     reasons: z.array(z.enum(FIELD_STOP_REASONS)),
-    /** 直前の決着で覚えた呪文（行動の後は events が置き換わるので、ここに写す） */
-    learned: z.array(SpellIdSchema),
   }),
   z.strictObject({ type: z.literal('tip'), tip: z.enum(TIP_IDS) }),
   z.discriminatedUnion('spell', [
@@ -103,7 +140,6 @@ export const GameEventSchema = z.discriminatedUnion('type', [
       spell: z.literal('futatsukeshi'),
       removed: z.array(nonEmpty),
     }),
-    z.strictObject({ type: z.literal('spellCast'), spell: z.literal('hinotama') }),
     z.strictObject({ type: z.literal('spellCast'), spell: z.literal('yobinaoshi') }),
     z.strictObject({ type: z.literal('spellCast'), spell: z.literal('mamorinotate') }),
   ]),
@@ -117,10 +153,12 @@ export const GameEventSchema = z.discriminatedUnion('type', [
   }),
   z.strictObject({
     type: z.literal('levelUp'),
+    companionId: nonEmpty,
     from: z.int().min(1),
     to: z.int().min(1),
     maxHpGain: count,
-    maxMpGain: count,
+    /** スキルが進化した（Lv が evolveLevel に届いた。M19 の N12） */
+    evolved: z.boolean(),
   }),
   z.strictObject({ type: z.literal('spellLearned'), spell: SpellIdSchema }),
   z.strictObject({
@@ -183,8 +221,23 @@ export const BattleStateSchema = z.strictObject({
   /** この戦闘で出した問題の数 */
   questionCount: count,
   current: CurrentQuestionSchema.nullable(),
-  /** 次の答えで使う ため（ひっさつ か ひのたま。枠は1つ。M7 の D1） */
-  prepared: PreparedKindSchema.nullable(),
+  /**
+   * 次の答えで使う ため（仲間のスキル。枠は1つ。M19 の D2）。by は ためた子、power は倍率か★の足し、
+   * left は効く残りの正解の数（正解で 1 減り、0 で消える）。まちがえたら消える（keepOnMiss なら残る。なんどでも）
+   */
+  prepared: z
+    .strictObject({
+      kind: PreparedKindSchema,
+      by: nonEmpty,
+      power: z.int().min(1),
+      left: z.int().min(1),
+      keepOnMiss: z.boolean(),
+    })
+    .nullable(),
+  /** かばう：次の敵の攻撃を、by の子が代わりに受ける（残り left 回。M19 の D7） */
+  cover: z.strictObject({ by: nonEmpty, left: z.int().min(1) }).nullable(),
+  /** このターンに スキルを使った仲間（1匹1ターン1回。答えると空。docs/monster-roster.md 3章） */
+  skillUsers: z.array(nonEmpty),
   /** まもりのたて が立っている（次の敵の攻撃を1回 0 に。M15 の D2） */
   shield: z.boolean(),
   /** このターンに よびなおし を使った（1ターンに1回。答えると false。M15 の D1） */
@@ -203,8 +256,6 @@ export const StageAnswerSchema = z.strictObject({
   correct: z.boolean(),
   /** 相手の弱点のジャンルだった */
   weakness: z.boolean(),
-  /** ひっさつ を ためて答えた */
-  special: z.boolean(),
 })
 export type StageAnswer = z.infer<typeof StageAnswerSchema>
 
@@ -216,12 +267,27 @@ export const RunStateSchema = z.strictObject({
   zakoIds: z.array(nonEmpty),
   /** このステージで倒したザコの数。zakoCount と等しければ、ステージクリアか（最後のステージなら）次はボス */
   defeatedCount: count,
-  hp: count,
-  mp: count,
+  /**
+   * このステージの顔ぶれ（ステージの頭で progress.party から写す。M19 の D2）。hp が 0 の子は気絶。
+   * cooldown は、その子のスキルが使えるまでに要る正解の数（0 で使える）
+   */
+  members: z
+    .array(z.strictObject({ id: nonEmpty, hp: count, cooldown: count }))
+    .max(PARTY_SIZE_MAX)
+    .refine((ms) => unique(ms.map((m) => m.id)), '顔ぶれが重複しています'),
+  /**
+   * ステージの頭の、仲間ごとの経験値（ステージクリアの画面で、このステージで上がったレベルを出す。いその指摘）。
+   * 欄の無い保存は空として読む
+   */
+  startExp: z.array(z.strictObject({ id: nonEmpty, exp: count })).default([]),
+  /** いそ の スキルの残り（答えた回数。ないキーは使える。M19 の D6） */
+  spellCooldowns: z.partialRecord(SpellIdSchema, count),
+  /** このステージで仲間の スキルを使った回数（ミッション。M19 の D14） */
+  skillUses: count,
+  /** 使える仲間のスキルを使わずに過ぎた ジャンル選択の数（光らせる案内。M19 の D12） */
+  readyIdle: count,
   /** 連続正解の数（記録と ほめる表示だけに使う。ダメージには効かない） */
   combo: count,
-  /** ひっさつ のゲージ（ステージの中で持ち越す。ステージの頭で 0。ボスに負けても残る。M7 の D2・M13 の D3） */
-  gauge: count,
   /** 直近に出した問題（重複回避。［つぎの ステージへ］では引き継ぐ） */
   recentQuestionIds: z.array(nonEmpty),
   /** 記録用（ステージの頭からの1回の挑戦ごと） */
@@ -276,7 +342,7 @@ export const QuestionStatSchema = z
 export const SaveSchema = z.strictObject({
   /** crypto.randomUUID()（作るのは画面の側。ロジックは引数で受け取る） */
   id: nonEmpty,
-  schemaVersion: z.literal(6),
+  schemaVersion: z.literal(7),
   updatedAt: count,
   profile: z.strictObject({
     name: nonEmpty,
@@ -285,9 +351,15 @@ export const SaveSchema = z.strictObject({
     createdAt: count,
   }),
   progress: z.strictObject({
-    /** レベル・最大HP/MP・呪文は保存せず、exp から計算する */
-    exp: count,
-    /** 解放済みのエリアは、クリア済みから計算する */
+    /**
+     * 仲間（来た順）。レベル・最大HP は保存せず、exp から計算する（M19 の D2・D4）
+     */
+    companions: z
+      .array(z.strictObject({ id: nonEmpty, exp: count }))
+      .refine((cs) => unique(cs.map((c) => c.id)), '仲間が重複しています'),
+    /** つれていく仲間（前回の顔ぶれ。3匹以下・重複なし） */
+    party: z.array(nonEmpty).max(PARTY_SIZE_MAX).refine(unique, '顔ぶれが重複しています'),
+    /** 解放済みのエリアは、クリア済みから計算する。いその スキルも、ここの数から計算する（M19 の N7） */
     clearedAreaIds: z.array(nonEmpty),
     /** キーはエリアID */
     lossStreaks: z.record(z.string(), LossStreakSchema),
@@ -302,7 +374,12 @@ export const SaveSchema = z.strictObject({
   run: RunStateSchema.nullable(),
   bestiary: z.record(
     z.string(),
-    z.strictObject({ status: z.enum(BESTIARY_STATUSES), defeated: count }),
+    z.strictObject({
+      status: z.enum(BESTIARY_STATUSES),
+      defeated: count,
+      /** 敵の得意が分かった（M19 の N13・K13） */
+      favoriteKnown: z.boolean(),
+    }),
   ),
   questions: z.strictObject({
     /** 今の周回で出題済みの問題（ジャンルごとにリセットされる） */

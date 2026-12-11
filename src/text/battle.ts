@@ -1,15 +1,17 @@
 // 戦闘の文言（design.md 3.2・4.4〜4.10、M3 の 2.4・2.6）。
-// 呪文の名前とつながる語（いやし、みやぶった、ふたつけし）は、ボタンの名前と同じ ひらがなにする。
+// スキルの名前とつながる語（いやし、みやぶった、ふたつけし）は、ボタンの名前と同じ ひらがなにする。
 
-import { t } from './entry.ts'
+import { type TextEntry, t } from './entry.ts'
 
 export const BATTLE = {
   appear: t('bubble', '<monster>が {現|あらわ}れた！'),
   /** レアモンスターの出会い（M16 の D3） */
-  rareAppear: t('bubble', 'めずらしい モンスター <monster>が {現|あらわ}れた！'),
+  rareAppear: t('bubble', '{珍|めずら}しい モンスター <monster>が {現|あらわ}れた！'),
   bossAppear: t('bubble', 'ボスの <monster>が {現|あらわ}れた！'),
   /** ジャンル選択の窓（「選ぼう」だけでは淡白、との指摘で、選ぶと攻撃になることまで言う） */
   chooseGenre: t('bubble', 'ジャンルを {選|えら}んで {攻撃|こうげき}だ！'),
+  /** 知恵比べ（最初のザコ戦。攻撃はない。M19 の D9）のジャンル選択 */
+  chooseGenreTutorial: t('bubble', 'ジャンルを {選|えら}んで {答|こた}えよう！'),
   correct: t('bubble', '〇 {正解|せいかい}！'),
   /** 結果表示の要約で、必殺技や効果抜群が出たとき（「正解！」を省いて1行に収める） */
   correctMark: t('label', '〇'),
@@ -19,29 +21,21 @@ export const BATTLE = {
   wrongAnswerIs: t('bubble', '× {答|こた}えは 「<choice>」'),
   /** 攻撃の cue（ダメージの数は画面の数字に任せる。M9 の D6） */
   attack: t('bubble', '<name>の {攻撃|こうげき}！'),
-  special: t('bubble', '{必殺技|ひっさつわざ}！'),
-  /** ひのたま が当たった（2ばい でも、こうかばつぐん とは別の見出し。M7 の D10） */
-  hinotamaHit: t('bubble', 'ひのたまが きいた！'),
-  /** ひっさつ を ためた（R1〜R3） */
-  specialPrepared: t('bubble', 'ひっさつを ためた！ {正解|せいかい}で 2{倍|ばい}！'),
-  /** <boost> は「ダメージ +2」など（hinotamaPlus・hinotamaDouble。ユーザーの指摘「どのくらい強くなるか分からない」） */
-  hinotamaCast: t('bubble', 'ひのたま！ {次|つぎ}の {正解|せいかい}で <boost>'),
-  specialLost: t('bubble', 'ひっさつは {消|き}えた…'),
-  hinotamaLost: t('bubble', 'ひのたまは {消|き}えた…'),
+  /** 2匹以上で攻撃したときの主語 */
   weaknessHit: t('bubble', '{効果|こうか}{抜群|ばつぐん}！'),
   weaknessRevealed: t('bubble', '{弱点|じゃくてん}は <genre>！'),
   miyaburu: t('bubble', 'みやぶった！ {弱点|じゃくてん}は <genre>'),
   enemyAttack: t('bubble', '<monster>の {攻撃|こうげき}！'),
   /** ボスの ためる攻撃（M15 の D2）：ためる番・次の番の強い攻撃・たてで防いだ */
-  enemyCharge: t('bubble', '<monster>は ちからを ためている！'),
-  enemyStrong: t('bubble', '<monster>の つよい こうげき！'),
-  shieldBlock: t('bubble', 'まもりのたてが ふせいだ！'),
-  shieldCast: t('bubble', 'まもりのたて！ {次|つぎ}の こうげきを ふせぐ'),
-  yobinaoshi: t('bubble', 'よびなおし！ ジャンルが かわった'),
-  heal: t('bubble', 'いやし！ HPが <hp> {回復|かいふく}した'),
+  enemyCharge: t('bubble', '<monster>は {力|ちから}を ためている！'),
+  enemyStrong: t('bubble', '<monster>の {強|つよ}い {攻撃|こうげき}！'),
+  shieldBlock: t('bubble', 'まもりのたてが {防|ふせ}いだ！'),
+  shieldCast: t('bubble', 'まもりのたて！ {次|つぎ}の {攻撃|こうげき}を {防|ふせ}ぐ'),
+  yobinaoshi: t('bubble', 'よびなおし！ ジャンルが {変|か}わった'),
+  heal: t('bubble', 'いやし！ {仲間|なかま}の HPが <hp> {回復|かいふく}'),
   futatsukeshi: t('bubble', 'ふたつけし！ {間違|まちが}いを 2つ {消|け}した'),
   defeated: t('bubble', '<monster>を {倒|たお}した！'),
-  playerDefeated: t('bubble', 'やられて しまった…'),
+  playerDefeated: t('bubble', 'みんな {気絶|きぜつ}した…'),
   /** ザコに勝った結果のまとめの、ボスまでの残り（M3 の D31・10.10） */
   bossAhead: t('bubble', 'あと <n>{匹|ひき}で ボス！'),
   bossNext: t('bubble', 'いよいよ ボスだ！'),
@@ -49,58 +43,119 @@ export const BATTLE = {
   stageAhead: t('bubble', 'あと <n>{匹|ひき}で ステージ クリア！'),
   areaCleared: t('bubble', '<area> クリア！'),
   /** コンボの ほめる表示（戦闘中は数字を出さず、しきい値のときだけ。M9 の D13） */
-  praise: t('label', '<n> れんぞく {正解|せいかい}！'),
-  /** ひっさつ のゲージの見出し（ゲージは ■□ の記号で添える。色だけにしない） */
-  gauge: t('label', 'ひっさつ'),
-  specialButton: t('half', 'ひっさつ'),
-  specialCharged: t('half', 'ためちゅう'),
-  /** 呪文の一覧の段の見出し（M7 の D4） */
-  spellsSupport: t('label', 'たすける'),
-  spellsAttack: t('label', 'こうげき'),
+  praise: t('label', '<n> {連続|れんぞく} {正解|せいかい}！'),
   next: t('wide', '{次|つぎ}へ'),
-  spells: t('half', '{呪文|じゅもん}'),
-  mpCost: t('label', 'MP <mp>'),
+  /** 仲間の スキル（M19 の D7・D11）。<name> は仲間の名前、<skill> は スキルの名前 */
+  skillUsed: t('bubble', '<name>の <skill>！'),
+  preparedHit: t('bubble', '<skill>が {効|き}いた！'),
+  preparedLost: t('bubble', '<skill>は {消|き}えた…'),
+  /** 答えたジャンルが、仲間の得意（＋1）／敵の得意（−1。N13） */
+  favoriteHit: t('label', '{得意|とくい}！'),
+  resisted: t('bubble', 'いまひとつ…'),
+  favoriteRevealed: t('bubble', '{得意|とくい}は <genre>！'),
+  favorite: t('label', '{得意|とくい}'),
+  /** 仲間の窓の「とくい」の欄の説明（M19 の D11。いその指摘で、とくいの意味を書く） */
+  favoriteNote: t('note', '<genre>の {問題|もんだい}に {正解|せいかい}すると ダメージ +1'),
+  /** 仲間の窓の「スキル」の欄の見出し */
+  skillHead: t('label', 'スキル'),
+  /** 仲間の窓：スキルが いま使える */
+  memberReadyNote: t('label', '{今|いま} {使|つか}えるよ！'),
+  /** いそのスキルの窓の2段目の見出し（仲間の窓の「とくい」「スキル」と同じ札） */
+  effectHead: t('label', '{効果|こうか}'),
+  cooldownHead: t('label', 'クールタイム'),
+  favoriteUnknown: t('label', '{得意|とくい} ？'),
+  /** 敵の番（N1・全体攻撃・かばう） */
+  sweep: t('bubble', '<monster>の {全体|ぜんたい} {攻撃|こうげき}！'),
+  /** 全体攻撃の予告（ぬしごとの文がないときの代わり）と、予告の札 */
+  sweepWarning: t('bubble', '<monster>は {大技|おおわざ}の {構|かま}えだ！'),
+  sweepLabel: t('label', '{全体|ぜんたい} {攻撃|こうげき}が {来|く}る！'),
+  /** 全体攻撃の予告中に かばう している子の顔の札（その子が みんなの分を受ける。実装レビュー（GD）の必須2） */
+  coverAllLabel: t('label', 'まとめて'),
+  covered: t('bubble', '<name>が かばった！'),
+  fainted: t('bubble', '<name>は {気絶|きぜつ}した！'),
+  faintedLabel: t('label', '{気絶|きぜつ}'),
+  /** 知恵比べ（N8・D9） */
+  tutorialLeft: t('label', 'あと <n>{問|もん}'),
+  tutorialPoint: t('bubble', 'あと <n>{問|もん}で {勝|か}ち！'),
+  tutorialGiveUp: t('bubble', '<monster>「まいった！」'),
+  joined: t('bubble', '<monster>が {仲間|なかま}に なった！'),
+  /** 顔の札と、顔を押した窓（D11。仲間は正解の数、いそ は答えた回数で減る。「ターン」の字は出さない） */
+  level: t('label', 'Lv<n>'),
+  memberWait: t('label', '{正解|せいかい} あと<n>'),
+  memberReady: t('label', 'OK!'),
+  memberCharged: t('label', 'ため{中|ちゅう}'),
+  memberWaitNote: t('note', 'あと <n>{問|もん} {正解|せいかい}で {使|つか}えるよ'),
+  /** <name> は プレイヤーの名前 */
+  playerSkills: t('label', '<name>の スキル'),
+  spellWait: t('label', 'あと <n>{回|かい}'),
+  /** スキルの札：使った後の待ち */
+  spellCooldown: t('label', '{使|つか}うと <n>{回|かい} {待|ま}つ'),
+  spellWaitNote: t('note', '<n>{回|かい} {答|こた}えたら {使|つか}えるよ'),
+  use: t('half', '{使|つか}う'),
+  back: t('half', '{戻|もど}る'),
+  reasonNoEffect: t('label', '{今|いま}は {効|き}き{目|め}が ない'),
+  reasonPassive: t('label', '{連|つ}れて いるだけで {効|き}く'),
+  spells: t('half', 'スキル'),
   weakness: t('label', '{弱点|じゃくてん}'),
   weaknessUnknown: t('label', '{弱点|じゃくてん} ？'),
   dangerLabel: t('label', '{危|あぶ}ない！'),
-  danger: t('bubble', '{危|あぶ}ない！ {呪文|じゅもん}の「いやし」を {使|つか}おう'),
-  dangerNoMp: t('bubble', '{危|あぶ}ない！ {気|き}を つけて'),
+  danger: t('bubble', '{危|あぶ}ない！ スキルの「いやし」を {使|つか}おう'),
+  /** 危ないが、いやし が まだ使えない（クールタイム中・覚えていない） */
+  dangerWait: t('bubble', '{危|あぶ}ない！ {気|き}を {付|つ}けて'),
   /** 危険で、ボスがためていて、たてを唱えられるとき（M15 の D2） */
-  dangerCharge: t('bubble', '{危|あぶ}ない！ まもりのたてで ふせごう'),
+  dangerCharge: t('bubble', '{危|あぶ}ない！ まもりのたてで {防|ふせ}ごう'),
   /** ボスがためているときの案内（たてを覚えていない／覚えている。M15 の D2） */
-  chargeIntro: t('bubble', 'つよい こうげきが くる！ HPを {回復|かいふく}して そなえよう'),
+  chargeIntro: t(
+    'bubble',
+    '{強|つよ}い {攻撃|こうげき}が {来|く}る！ HPを {回復|かいふく}して {備|そな}えよう',
+  ),
   /** いやしが まだ むだになるとき（HP が多い）は、身構えさせるだけ（M16） */
-  chargeBrace: t('bubble', 'つよい こうげきが くる！ HPが {減|へ}ったら {回復|かいふく}しよう'),
-  chargeShield: t('bubble', 'つよい こうげきが くる！ まもりのたてで ふせげるよ'),
+  chargeBrace: t(
+    'bubble',
+    '{強|つよ}い {攻撃|こうげき}が {来|く}る！ HPが {減|へ}ったら {回復|かいふく}しよう',
+  ),
+  chargeShield: t(
+    'bubble',
+    '{強|つよ}い {攻撃|こうげき}が {来|く}る！ まもりのたてで {防|ふせ}げるよ',
+  ),
   /** 窓の上の札（ためている・たてが立っている） */
-  chargeLabel: t('label', 'つよい こうげきが くる！'),
+  chargeLabel: t('label', '{強|つよ}い {攻撃|こうげき}が {来|く}る！'),
   shieldLabel: t('label', 'まもりのたて'),
   /** たてで防いだときの、ダメージの数の代わり */
-  blocked: t('label', 'ふせいだ！'),
+  blocked: t('label', '{防|ふせ}いだ！'),
   reasonShieldUp: t('label', 'もう たてが ある'),
-  reasonFewGenres: t('label', 'ほかの ジャンルが ない'),
-  reasonMp: t('label', 'MPが {足|た}りない'),
+  reasonFewGenres: t('label', '{他|ほか}の ジャンルが ない'),
   reasonHpFull: t('label', 'HPは {満|まん}タン'),
   reasonKnown: t('label', '{弱点|じゃくてん}は もう {分|わ}かってる'),
   reasonQuestionOnly: t('label', '{問題|もんだい}が {出|で}たら {使|つか}える'),
   reasonUsed: t('label', 'もう {使|つか}った'),
   reasonNotNow: t('label', '{今|いま}は {使|つか}えない'),
-  reasonSelectOnly: t('label', 'ジャンルを {選|えら}ぶ まえに {使|つか}える'),
+  reasonSelectOnly: t('label', 'ジャンルを {選|えら}ぶ {前|まえ}に {使|つか}える'),
   reasonPrepared: t('label', 'もう ためて いる'),
-  /** 出題中などに［ひっさつ］を押したとき（R1。M9 の D8） */
-  specialNotNow: t('label', 'ジャンルを {選|えら}ぶ まえに {使|つか}えるよ'),
-  specialNotFull: t('label', 'ゲージが たまったら {使|つか}えるよ'),
-  /** 窓の上の札（ため の状態） */
-  specialReady: t('label', 'ひっさつ ためちゅう'),
-  hinotamaReady: t('label', 'ひのたま じゅんびOK'),
-  /** 呪文のシート（ひのたま の強さを数で。ユーザーの指摘、2026-12-09） */
-  spellsAttackNote: t('label', '{次|つぎ}の {正解|せいかい}で <boost>'),
-  hinotamaPlus: t('label', 'ダメージ +<n>'),
-  hinotamaDouble: t('label', 'ダメージ <n>{倍|ばい}'),
   /** ボスの登場の帯 */
-  bossWarn: t('label', 'ボスが くる！'),
+  bossWarn: t('label', 'ボスが {来|く}る！'),
   /** 結果表示の［つぎへ］の上の段：正解の強調 */
   /** 結果の見出しの、正解・残念の横に出す答えの見出し（ユーザーの指摘で、下の段から窓の中へ移した） */
   answer: t('label', '{答|こた}え'),
-  cutin: t('label', 'ひっさつわざ！'),
 } as const
+
+/**
+ * ぬしの全体攻撃の予告と技の名前（baseId ごと。いその要望 2026-12-11「ボスの特徴が出るような攻撃」）。
+ * ないぬしは BATTLE.sweepWarning・BATTLE.sweep を使う
+ */
+export const BOSS_SWEEP: Readonly<
+  Record<string, { readonly warn: TextEntry; readonly attack: TextEntry }>
+> = {
+  kumagon: {
+    warn: t('bubble', '<monster>が {大|おお}きく {腕|うで}を {振|ふ}り{上|あ}げた！'),
+    attack: t('bubble', '<monster>の {大暴|おおあば}れ！'),
+  },
+  oodakon: {
+    warn: t('bubble', '<monster>が {墨|すみ}を ためている…'),
+    attack: t('bubble', '<monster>の {墨|すみ} まき{散|ち}らし！'),
+  },
+  shishiou: {
+    warn: t('bubble', '<monster>が {大|おお}きく {息|いき}を {吸|す}った！'),
+    attack: t('bubble', '<monster>の {炎|ほのお}の {息|いき}！'),
+  },
+}

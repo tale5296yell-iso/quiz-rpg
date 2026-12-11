@@ -10,7 +10,10 @@ import type { GenreId } from '../../src/game/types.ts'
 /** seq を除いた行動 */
 export type Act = ActionBody
 
-/** 新しいプレイヤー（チュートリアル未了、のんびり） */
+/** 最初の仲間（知恵比べで来る子） */
+export const FIRST_COMPANION = 'kinokon-forest'
+
+/** 新しいプレイヤー（チュートリアル未了、仲間なし、のんびり） */
 export function fresh(overrides: Partial<Pick<Save, 'profile'>> = {}): Save {
   const save = newSave({
     id: 'test',
@@ -29,6 +32,16 @@ export function act(save: Save, action: Act, ctx: GameContext): Save {
   return next
 }
 
+/** ステージに入る行動（顔ぶれは前回のまま。仲間がいなければ空＝知恵比べ） */
+export function startAction(
+  save: Save,
+  seed = 1,
+  areaId = 'forest',
+  stageIndex = 0,
+): Extract<Act, { type: 'startStage' }> {
+  return { type: 'startStage', areaId, stageIndex, seed, party: save.progress.party }
+}
+
 /**
  * ステージに入り、フィールドから1体目の戦闘まで進める（M7 の D5。ステージに入るとフィールドから始まる）
  */
@@ -39,11 +52,7 @@ export function enter(
   areaId = 'forest',
   stageIndex = 0,
 ): Save {
-  return act(
-    act(save, { type: 'startStage', areaId, stageIndex, seed }, ctx),
-    { type: 'advance' },
-    ctx,
-  )
+  return act(act(save, startAction(save, seed, areaId, stageIndex), ctx), { type: 'advance' }, ctx)
 }
 
 /** 行動する（無効でも例外にしない） */
@@ -104,12 +113,19 @@ export function fightUntilEnd(save: Save, ctx: GameContext, correct: boolean): S
   throw new Error('決着がつきません')
 }
 
-/** チュートリアル戦を終えたプレイヤー（森に入る前の状態。経験値を足せる） */
-export function veteran(exp = 0): Save {
+/**
+ * 知恵比べを終えたプレイヤー（森に入る前の状態）。仲間は キノコン（経験値 exp）だけで、顔ぶれも キノコン。
+ * party を渡すと、その子たちを同じ経験値で仲間にして つれていく
+ */
+export function veteran(exp = 0, party: readonly string[] = [FIRST_COMPANION]): Save {
   const save = fresh()
   return {
     ...save,
-    progress: { ...save.progress, exp },
+    progress: {
+      ...save.progress,
+      companions: party.map((id) => ({ id, exp })),
+      party: [...party],
+    },
     tutorial: { ...save.tutorial, firstBattleDone: true },
   }
 }

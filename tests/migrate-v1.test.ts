@@ -1,20 +1,13 @@
 // v1 の保存データ（v0.1 で家族の端末に残っている形）から v2 への移行の1段（M7 の D7）。
 // 見本（tests/fixtures/saves/v1）は M7 の最初に v1 のコードで作り、その時点の SaveV1Schema と decodeSave を通した。
 // v1 のスキーマはもうコードにないので、見本そのものを正とする。
-// M13 で保存の形が v3 になったので、ここは v1 → v2 の1段だけを確かめる（v1 → v2 → v3 で読めることは migrate-v2.test.ts）。
+// ここは v1 → v2 の1段だけを確かめる。M19 の v7 では v6 以前を読まない（N14。tests/migrate-v6.test.ts）。
 
 import { readdirSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { readRawContent } from '../scripts/lib/fs-content.ts'
-import { parseContent } from '../src/data/parseContent.ts'
-import { SaveSchema } from '../src/data/saveSchema.ts'
-import { decodeSave } from '../src/db/decode.ts'
 import { parseImportText } from '../src/db/exportImport.ts'
-import { CURRENT_SCHEMA_VERSION, migrateEventV1, migrateSave } from '../src/db/migrate.ts'
-import { BALANCE } from '../src/game/balance.ts'
-import { createGameContext, type GameContext } from '../src/game/context.ts'
-import { playerLevel } from '../src/game/progression.ts'
+import { migrateEventV1, migrateSave } from '../src/db/migrate.ts'
 import { fixtureContext } from './fixtures/content.ts'
 import { deepFreeze } from './fixtures/deepFreeze.ts'
 
@@ -22,14 +15,6 @@ const DIR = resolve('tests/fixtures/saves/v1')
 const files = readdirSync(DIR).filter((f) => f.endsWith('.json'))
 
 const fixtures = fixtureContext('full')
-const production = (() => {
-  const read = readRawContent(resolve('src/data'))
-  const parsed = parseContent(read.raw, { balance: BALANCE })
-  if (parsed.content === null) throw new Error('本番のコンテンツが読めません')
-  return createGameContext(parsed.content, BALANCE)
-})()
-const ctxOf = (file: string): GameContext =>
-  file.startsWith('production-') ? production : fixtures
 
 type Json = Record<string, unknown>
 const isObject = (v: unknown): v is Json => typeof v === 'object' && v !== null && !Array.isArray(v)
@@ -57,8 +42,7 @@ describe('v1 の見本 → v2', () => {
   })
 
   for (const file of files) {
-    it(`${file}：v1 → v2 の1段で、決めた所の外は同じ。v3 まで読める`, () => {
-      const ctx = ctxOf(file)
+    it(`${file}：v1 → v2 の1段で、決めた所の外は同じ`, () => {
       const raw = deepFreeze(load(file))
       expect(raw.schemaVersion).toBe(1)
 
@@ -79,22 +63,14 @@ describe('v1 の見本 → v2', () => {
       }
       const events = Array.isArray(raw.events) ? raw.events : []
       expect(v2.events).toEqual(events.map(migrateEventV1))
-
-      // 今の版まで移行して、検証・修復を通る（v2 → v3 の中身は migrate-v2.test.ts）
-      const decoded = decodeSave(raw, ctx)
-      if (!decoded.ok) throw new Error(`読めません: ${decoded.reason}`)
-      expect(decoded.save.schemaVersion).toBe(CURRENT_SCHEMA_VERSION)
-      expect(playerLevel(decoded.save.progress.exp, BALANCE)).toEqual(
-        playerLevel(Number(isObject(raw.progress) ? raw.progress.exp : -1), BALANCE),
-      )
     })
   }
 
-  it('v1 の書き出しファイルを読み込める', () => {
+  it('v1 の書き出しファイルは、v7 では読み込めない（M19 の N14）', () => {
     const raw = load('interlude.json')
     const text = JSON.stringify({ app: 'shitteru-quest', kind: 'save', exportedAt: 0, save: raw })
     const result = parseImportText(text, fixtures)
-    expect(result.ok).toBe(true)
+    expect(result.ok).toBe(false)
   })
 })
 
@@ -174,19 +150,10 @@ describe('v1 のイベントの変換（19種。M7 の D6・D7）', () => {
     same({ type: 'areaCleared', areaId: 'forest', firstClear: true, newRecords: ['bestCombo'] }),
   ]
 
-  it('表のとおりに変換し、今のイベントとして検証を通る（v4 でクリアのイベントに newMissions、v5 で敵の攻撃に たて・ためる の印が加わった）', () => {
+  it('表のとおりに変換する（今の版で読む確かめは外した。M19 の N14）', () => {
     expect(cases).toHaveLength(19)
     for (const [v1, v2] of cases) {
       expect(migrateEventV1(deepFreeze(v1))).toEqual(v2)
-      // v2 → v3 はイベントを捨てるが、形の確かめでは v4・v5 の項目を足して今の形として読む
-      const now =
-        v2.type === 'areaCleared'
-          ? { ...v2, newMissions: [] }
-          : v2.type === 'enemyAttack'
-            ? { ...v2, charged: false, shielded: false, blocked: 0 }
-            : v2
-      const save = SaveSchema.shape.events.safeParse([now])
-      expect(save.success).toBe(true)
     }
   })
 })

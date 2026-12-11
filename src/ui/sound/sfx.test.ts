@@ -10,6 +10,8 @@ import {
   choose,
   enter as enterArea,
   fresh,
+  runOf,
+  veteran,
 } from '../../../tests/fixtures/play.ts'
 import type { Save } from '../../data/saveSchema.ts'
 import { buildTimeline } from '../effects/timeline.ts'
@@ -23,7 +25,8 @@ import {
 } from './sfx.ts'
 
 const ctx = fixtureContext('full')
-const enter = (save: Save = fresh()) => enterArea(save, ctx, 3)
+// 種 7 は、森の1体目（モコモコ）の弱点 ikimono が最初の候補に出る
+const enter = (save: Save = veteran()) => enterArea(save, ctx, 7)
 
 /** とどめの結果表示まで正解で進めた save（「次へ」の前） */
 function finishingBlow(save: Save): Save {
@@ -36,11 +39,6 @@ function finishingBlow(save: Save): Save {
   throw new Error('倒せません')
 }
 
-const withExp = (save: Save, exp: number): Save => ({
-  ...save,
-  progress: { ...save.progress, exp },
-})
-
 describe('音のレシピ', () => {
   it('計画の11種（＋ボスの登場）がそろい、音量と時刻が正しい範囲', () => {
     const ids: SfxId[] = [
@@ -48,7 +46,7 @@ describe('音のレシピ', () => {
       'correct',
       'wrong',
       'attack',
-      'special',
+      'power',
       'weakness',
       'spell',
       'hit',
@@ -94,7 +92,7 @@ describe('cueSfx', () => {
 
 describe('transitionSfx', () => {
   it('ザコの勝利（cue が0件）でも、勝利とレベルアップの音を鳴らす（エンジニア役の必須1）', () => {
-    const before = finishingBlow(enter(withExp(fresh(), (ctx.balance.expTable[1] ?? 0) - 1)))
+    const before = finishingBlow(enter(veteran((ctx.balance.expTable[1] ?? 0) - 1)))
     const won = act(before, { type: 'next' }, ctx)
     expect(buildTimeline(before, won, ctx)).toEqual([])
     expect(transitionSfx(before, won).map((p) => p.id)).toEqual(['victory', 'levelUp'])
@@ -113,14 +111,21 @@ describe('transitionSfx', () => {
   })
 
   it('敗北の音', () => {
-    let s = choose(enter(), ctx, 'ikimono')
+    let s = choose(enter(), ctx)
     for (let i = 0; i < 100; i++) {
       s = answerWrong(s, ctx)
-      if ((s.run?.hp ?? 0) === 0) break
+      if (runOf(s).members.every((m) => m.hp === 0)) break
       s = choose(act(s, { type: 'next' }, ctx), ctx)
     }
     const lost = act(s, { type: 'next' }, ctx)
     expect(transitionSfx(s, lost).map((p) => p.id)).toEqual(['defeat'])
+  })
+
+  it('知恵比べの勝ち（仲間に なった）でも勝利の音', () => {
+    const before = finishingBlow(enter(fresh()))
+    const won = act(before, { type: 'next' }, ctx)
+    expect(won.events.some((e) => e.type === 'companionJoined')).toBe(true)
+    expect(transitionSfx(before, won).map((p) => p.id)).toContain('victory')
   })
 
   it('再開（transition の from が null）なら鳴らさない', () => {

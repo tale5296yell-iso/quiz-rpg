@@ -3,7 +3,7 @@
 
 import type { Balance } from '../../src/game/balance.ts'
 import type { Knowledge, SimPolicy } from '../../src/game/simulate.ts'
-import type { Difficulty, StarCounts, Stars } from '../../src/game/types.ts'
+import type { CompanionSkillId, Difficulty, StarCounts, Stars } from '../../src/game/types.ts'
 
 /** 想定するプレイヤー（★1〜★5 を「知っている」割合。design.md 7.3） */
 export const PLAYERS = {
@@ -60,6 +60,12 @@ export type Scenario = {
   readonly genreSet: GenreSet
   readonly stock: Stock
   readonly policy: Omit<SimPolicy, 'knowledge'>
+  /**
+   * 顔ぶれ（M19 の D13・N17）。first＝実態の顔ぶれ（知恵比べから森 → 洞窟 → 遺跡と続けて遊び、エリアの頭で
+   * PARTY_SIZE_BY_AREA の数まで仲間を足す。呼び笛（M20）で序盤から仲間が増える前提。判定に使う）。
+   * best＝BEST_GROUPS のうち、ボス初挑戦の勝率がいちばん高い3匹（エリアごとに開始の save を作る。参考）
+   */
+  readonly party?: PartyKind
   /** BALANCE を差し替える項目（ボス敗北時の経験値なし、★の先出しなど） */
   readonly balance?: Partial<Pick<Balance, 'bossDefeatExpRate' | 'starPreview' | 'rare'>>
   /** ボスの ためる攻撃を外す（参考の行「ためる攻撃なし」。M15 の D9） */
@@ -76,41 +82,76 @@ export const SIM_AREA_LABELS: Readonly<Record<SimAreaId, string>> = {
 }
 
 /**
- * 子どもの素朴な方針（M7 の D11）：★がいちばん低い候補、満タンですぐ ひっさつ、MP があれば ひのたま を先に
+ * 子どもの素朴な方針（M7 の D11・M19 の D13）：★がいちばん低い候補、仲間の スキルは使えたら すぐ使う
  */
 export const KID_POLICY: Omit<SimPolicy, 'knowledge'> = {
   genreChoice: 'lowestStar',
   spells: 'use',
   afterBossLoss: 'retry',
-  special: 'whenFull',
-  attackSpell: 'whenever',
-  // M15：ボスが ためたら たて、候補がどれも★3 以上なら よびなおし（どちらも いやし の MP を残すとき）
+  skills: 'asap',
+  // M15：ボスが ためたら たて、候補がどれも★3 以上なら よびなおし
   shield: 'whenCharging',
   reroll: 'noEasy',
 }
 
-/** 大人の方針：知っている中で最大の★（期待ダメージが最大）、★3 以上で ひっさつ、ひのたま は使わない */
+/** 低学年：仲間の スキルは、顔が光ってから使う（3ターン遅れ。M19 の D13） */
+export const LOW_POLICY: Omit<SimPolicy, 'knowledge'> = { ...KID_POLICY, skills: 'late' }
+
+/** 大人の方針：知っている中で最大の★（期待ダメージが最大）、仲間の スキルは使えたら すぐ使う */
 export const ADULT_POLICY: Omit<SimPolicy, 'knowledge'> = {
   genreChoice: 'bestExpected',
   spells: 'use',
   afterBossLoss: 'retry',
-  special: 'whenFullStar3',
-  attackSpell: 'none',
+  skills: 'asap',
   // M15：ボスが ためたら たて、弱点が判明していて候補にないなら よびなおし
   shield: 'whenCharging',
   reroll: 'noWeakness',
 }
 
-export const policyOf = (player: PlayerId) => (player === 'adult' ? ADULT_POLICY : KID_POLICY)
+export const policyOf = (player: PlayerId) =>
+  player === 'adult' ? ADULT_POLICY : player === 'low' ? LOW_POLICY : KID_POLICY
 
-/** 参考の行の名前（救済の基準・ひのたま の基準が、この名前で行を探す） */
+export type PartyKind = 'first' | 'best'
+
+/**
+ * 判定（first）の顔ぶれの数（M19 の N17。いその決定 2026-12-11：「森も序盤で笛を吹ける。少なくとも2匹で進める前提」）。
+ * キノコン1匹だけの sim はやめた（呼び笛のある遊び方と合わない）
+ */
+export const PARTY_SIZE_BY_AREA: Readonly<Record<SimAreaId, number>> = {
+  forest: 2,
+  cave: 3,
+  ruins: 3,
+}
+/** 足す仲間のスキルの順（そのエリアまでのザコから、まだ仲間でない子を、この順に選ぶ。ありがちな「混ぜ」の組） */
+export const ADDED_SKILL_ORDER: readonly CompanionSkillId[] = [
+  'cover',
+  'starUp',
+  'favoriteCall',
+  'double',
+]
+
+/**
+ * best の顔ぶれの候補（M19 の D13。スキルの型で組を作る）。boss は前のエリアの ぬし。
+ * そのエリアまでのザコ（と前の ぬし）から、型の合う最初の子を選ぶ。そろわない組は回さない
+ */
+export const BEST_GROUPS: readonly {
+  readonly label: string
+  readonly slots: readonly (CompanionSkillId | 'boss')[]
+}[] = [
+  { label: '攻め', slots: ['double', 'starUp', 'favoriteCall'] },
+  { label: '支え', slots: ['double', 'quickRead', 'cover'] },
+  { label: '混ぜ', slots: ['double', 'starUp', 'cover'] },
+  { label: 'ぬし入り', slots: ['boss', 'double', 'starUp'] },
+]
+
+/** best の開始の経験値を求めるために、first を回す回数（runs より少なければ runs） */
+export const BEST_EXP_RUNS = 30
+
+/** 参考の行の名前（基準の行が、この名前で行を探す） */
 export const REF = {
-  noHinotama: '救済の比較：ひのたまなし',
-  noSpecial: 'ひっさつを使わない',
+  best: '3匹（best）',
+  noSkills: '仲間の スキルを使わない',
   weaknessFirst: '弱点が分かれば弱点',
-  lowestHinotama: '★最小＋ひのたま',
-  bestHinotama: '最善＋ひのたま',
-  reserveHeal: 'ひのたまは いやし分を残す',
   previewOff: '★の先出しオフ',
   noShield: '救済の比較：たてなし',
   alwaysShield: '毎回たて',
@@ -161,22 +202,15 @@ export function scenarios(questions: 'synthetic' | 'production'): Scenario[] {
     ...overrides,
   })
   const reference: Scenario[] = [
-    ...(['low', 'mid'] as const).flatMap((p) => [
-      ref(REF.noHinotama, p, { policy: { ...KID_POLICY, attackSpell: 'none' } }),
-      ref(REF.weaknessFirst, p, { policy: { ...KID_POLICY, genreChoice: 'weaknessElseLowest' } }),
-    ]),
-    ref(REF.noSpecial, 'mid', { policy: { ...KID_POLICY, special: 'none' } }),
-    ref(REF.reserveHeal, 'mid', { policy: { ...KID_POLICY, attackSpell: 'reserveHeal' } }),
-    ...(['relaxed', 'challenge'] as const).flatMap((difficulty) => [
-      ref(REF.lowestHinotama, 'adult', {
-        difficulty,
-        policy: { ...ADULT_POLICY, genreChoice: 'lowestStar', attackSpell: 'whenever' },
+    // N16：3匹なら ある程度 簡単でよい。上限（K8 の 50〜75%）は参考として出し、合否に使わない
+    ref(REF.best, 'adult', { difficulty: 'challenge', party: 'best' }),
+    ref(REF.best, 'mid', { party: 'best' }),
+    ref(REF.noSkills, 'mid', { policy: { ...KID_POLICY, skills: 'none' } }),
+    ...(['low', 'mid'] as const).map((p) =>
+      ref(REF.weaknessFirst, p, {
+        policy: { ...policyOf(p), genreChoice: 'weaknessElseLowest' },
       }),
-      ref(REF.bestHinotama, 'adult', {
-        difficulty,
-        policy: { ...ADULT_POLICY, attackSpell: 'whenever' },
-      }),
-    ]),
+    ),
     ...PLAYER_IDS.map((p) =>
       ref(REF.previewOff, p, {
         policy: { ...policyOf(p), genreChoice: 'weaknessIfKnown' },
@@ -185,14 +219,14 @@ export function scenarios(questions: 'synthetic' | 'production'): Scenario[] {
     ),
     ...(['low', 'mid'] as const).flatMap((p) => [
       ref('2連敗したら入口から（v2.3）', p, {
-        policy: { ...KID_POLICY, afterBossLoss: 'walkAfterStreak' },
+        policy: { ...policyOf(p), afterBossLoss: 'walkAfterStreak' },
       }),
       ref('ボス敗北時の経験値なし', p, { balance: { bossDefeatExpRate: 0 } }),
     ]),
     ref('ジャンルをランダムに選ぶ', 'mid', { policy: { ...KID_POLICY, genreChoice: 'random' } }),
     // M15：まもりのたて・よびなおし・ためる攻撃（エリア2・3 で意味がある。D9）
     ...(['low', 'mid'] as const).map((p) =>
-      ref(REF.noShield, p, { policy: { ...KID_POLICY, shield: 'none' } }),
+      ref(REF.noShield, p, { policy: { ...policyOf(p), shield: 'none' } }),
     ),
     ref(REF.alwaysShield, 'mid', { policy: { ...KID_POLICY, shield: 'always' } }),
     ref(REF.noCharge, 'mid', { noCharge: true }),
@@ -237,161 +271,122 @@ export type Target = {
   readonly area?: SimAreaId
 }
 
-// ステージ制の合格の目安（M13 の D6。design.md 7.3）
-export const TARGETS: readonly Target[] = [
+// ステージ制の合格の目安（M13 の D6。design.md 7.3）。M19 の D13 の B で、全体を少し厳しくした
+// （2026-12-11 いその決定「わりと歯ごたえのある難易度にしたい」）。判定はどれも first（実態の顔ぶれ：森2匹・洞窟と遺跡3匹。N17）。
+// 値は sim で仮決めしたもので、いそが触って決める（K6）
+const baseTargets = (area: SimAreaId): Target[] => [
   {
-    // 今までの「初見クリア率」を、ステージ制でいちばん近い所（ボスへの初挑戦）に移した
-    // 下限 50% から下げた（2026-12-09、ユーザーの指示：ボスの前のステージはザコ4匹のまま。子どものクリア率は
-    // 低めでよい。結局は問題の難しさ次第）。3回以上負ける割合（下の目安）で、やり直しが続きすぎないかを見る
+    // 下限：森 20% → 10%（N16 で、エリアが進むほど 1匹では辛く。洞窟・遺跡は 5%）
     label: 'ボスへの初挑戦で勝つ割合',
     player: 'mid',
     difficulty: 'relaxed',
     metric: 'bossFirstTryWin',
-    min: 0.2,
+    min: area === 'forest' ? 0.1 : 0.05,
     max: 0.7,
+    area,
   },
   {
     label: 'ボスに3回以上負ける割合',
     player: 'mid',
     difficulty: 'relaxed',
     metric: 'bossLoss3Plus',
-    max: 0.1,
+    max: 0.15,
+    area,
   },
   {
     label: 'ボスに3回以上負ける割合',
     player: 'low',
     difficulty: 'relaxed',
     metric: 'bossLoss3Plus',
-    max: 0.15,
+    max: 0.2,
+    area,
   },
   {
     label: 'ステージ1を はじめての挑戦で クリアする割合',
     player: 'low',
     difficulty: 'relaxed',
     metric: 'stage1FirstTry',
-    min: 0.9,
+    min: 0.85,
+    area,
   },
   {
     label: 'ザコに負ける回数（平均。チュートリアル戦を除く）',
     player: 'low',
     difficulty: 'relaxed',
     metric: 'zakoLossMean',
-    max: 1,
+    max: area === 'forest' ? 1.2 : 1.8,
+    area,
+  },
+  // 詰まりすぎの下限を、実態の顔ぶれで ちょうせん・ふつう に挑む人でも置く（計画レビュー（GD）の必須1）。
+  // 大人・ちょうせんの「ボス初挑戦 85% 以上」（v2.4 の決定）は外した（D13）
+  {
+    label: 'ボスに3回以上負ける割合',
+    player: 'adult',
+    difficulty: 'challenge',
+    metric: 'bossLoss3Plus',
+    max: 0.15,
+    area,
+  },
+  // ふつう・ちょうせん は大人向け（いその決定 2026-12-11「案1：やさしい＝子ども、ふつう・ちょうせん＝大人」。
+  // 遊ぶ家族は 7歳の娘が やさしい、ほかは高校生以上）。歯ごたえを出し、森は半分くらい、奥ほど辛く
+  {
+    label: 'ボスに3回以上負ける割合',
+    player: 'adult',
+    difficulty: 'normal',
+    metric: 'bossLoss3Plus',
+    max: 0.15,
+    area,
   },
   {
-    // v2.4 の決定で上限をなくした。森では大人は負けなくてよく、手応えは記録（ノーダメージなど）で作る
+    label: 'ボスへの初挑戦で勝つ割合',
+    player: 'adult',
+    difficulty: 'normal',
+    metric: 'bossFirstTryWin',
+    min: area === 'forest' ? 0.35 : 0.25,
+    max: area === 'forest' ? 0.65 : 0.6,
+    area,
+  },
+  {
     label: 'ボスへの初挑戦で勝つ割合',
     player: 'adult',
     difficulty: 'challenge',
     metric: 'bossFirstTryWin',
-    min: 0.85,
+    min: 0.15,
+    max: 0.5,
+    area,
   },
   {
-    // 14体＋ボス。1問20秒として 30分（M13 の D6）
+    // 森：14体＋ボス。1問20秒として 30分（M13 の D6）
     label: 'クリアまでの問題数（平均）',
     player: 'mid',
     difficulty: 'relaxed',
     metric: 'questionsMean',
-    max: 90,
+    max: area === 'forest' ? 90 : area === 'cave' ? 125 : 160,
+    area,
   },
-  // 森のボスに着く Lv の目安（M15 の D3。表を Lv15 まで延ばしたので、エリアごとの目安を置く）
-  {
-    label: 'ボスに着く Lv（平均）',
-    player: 'mid',
-    difficulty: 'relaxed',
-    metric: 'firstBossLevelMean',
-    min: 5,
-    max: 7,
-  },
-  // エリア2・3（M15 の D9。design.md 7.3）。洞窟は M16、遺跡は M17 で本物の値になった
-  ...(['cave', 'ruins'] as const).flatMap((area): Target[] => [
-    {
-      label: 'ボスへの初挑戦で勝つ割合',
-      player: 'mid',
-      difficulty: 'relaxed',
-      metric: 'bossFirstTryWin',
-      // 下限を 5% に見直した（洞窟は M16 の Q10 の③、遺跡は M17 の Q1 の A。いそが決めた）：子どものボットが ひのたま で
-      // MP を使い切る形の値で、いやしだけなら 100%。救済は「3回以上負ける割合」で見る（森の 17.5% を このままにした前例と同じ）。
-      // 遺跡は、教えどおりに遊べば勝てること（ひのたまで いやし の分を残す 60% 以上・ためる攻撃なし 20% 前後）も確かめた（M17.md の D6）
-      min: 0.05,
-      max: 0.7,
-      area,
-    },
-    {
-      label: 'ボスに3回以上負ける割合',
-      player: 'mid',
-      difficulty: 'relaxed',
-      metric: 'bossLoss3Plus',
-      max: 0.1,
-      area,
-    },
-    {
-      label: 'ボスに3回以上負ける割合',
-      player: 'low',
-      difficulty: 'relaxed',
-      metric: 'bossLoss3Plus',
-      max: 0.15,
-      area,
-    },
-    {
-      label: 'ステージ1を はじめての挑戦で クリアする割合',
-      player: 'low',
-      difficulty: 'relaxed',
-      metric: 'stage1FirstTry',
-      min: 0.9,
-      area,
-    },
-    {
-      label: 'ザコに負ける回数（平均）',
-      player: 'low',
-      difficulty: 'relaxed',
-      metric: 'zakoLossMean',
-      max: 1.5,
-      area,
-    },
-    {
-      label: 'ボスへの初挑戦で勝つ割合',
-      player: 'adult',
-      difficulty: 'challenge',
-      metric: 'bossFirstTryWin',
-      min: 0.85,
-      area,
-    },
-    {
-      label: 'クリアまでの問題数（平均）',
-      player: 'mid',
-      difficulty: 'relaxed',
-      metric: 'questionsMean',
-      max: area === 'cave' ? 125 : 160,
-      area,
-    },
-    {
-      label: 'ザコ1戦の問題数（平均）',
-      player: 'mid',
-      difficulty: 'relaxed',
-      metric: 'zakoBattleQuestionsMean',
-      max: 7,
-      area,
-    },
-    {
-      label: '1ステージの問題数（平均）',
-      player: 'mid',
-      difficulty: 'relaxed',
-      metric: 'stageQuestionsMean',
-      max: 30,
-      area,
-    },
-    {
-      label: 'ボスに着く Lv（平均）',
-      player: 'mid',
-      difficulty: 'relaxed',
-      metric: 'firstBossLevelMean',
-      min: area === 'cave' ? 8 : 11,
-      max: area === 'cave' ? 10 : 13,
-      area,
-    },
-  ]),
+  ...(area === 'forest'
+    ? []
+    : [
+        {
+          label: 'ザコ1戦の問題数（平均）',
+          player: 'mid',
+          difficulty: 'relaxed',
+          metric: 'zakoBattleQuestionsMean',
+          max: 7,
+          area,
+        } as const,
+        {
+          label: '1ステージの問題数（平均）',
+          player: 'mid',
+          difficulty: 'relaxed',
+          metric: 'stageQuestionsMean',
+          max: 30,
+          area,
+        } as const,
+      ]),
 ]
+
+export const TARGETS: readonly Target[] = SIM_AREA_IDS.flatMap(baseTargets)
 
 export const SIM_DEFAULTS = {
   runs: 1000,

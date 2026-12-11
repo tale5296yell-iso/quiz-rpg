@@ -3,8 +3,8 @@
 import { describe, expect, it } from 'vitest'
 import { readyState } from '../../../tests/fixtures/appState.ts'
 import { fixtureContent } from '../../../tests/fixtures/content.ts'
+import { FIRST_COMPANION } from '../../../tests/fixtures/play.ts'
 import type { Save } from '../../data/saveSchema.ts'
-import { BALANCE } from '../../game/balance.ts'
 import type { ActionBody } from '../../game/run.ts'
 import type { GenreId, Stars } from '../../game/types.ts'
 import { DEFAULT_DEVICE } from '../device/deviceSettings.ts'
@@ -43,6 +43,13 @@ function finishPlayback(state: AppState): AppState {
   throw new Error('再生が終わりません')
 }
 
+/** 森のステージ1に入る（顔ぶれは前回のまま。仲間がいなければ知恵比べ） */
+function enterStage(state: AppState, seed: number): AppState {
+  const party = saveOf(state).progress.party
+  return game(state, [{ type: 'startStage', areaId: 'forest', stageIndex: 0, seed, party }])
+}
+
+/** 知恵比べ（最初の戦闘）から始めるプレイヤー */
 function start(): AppState {
   clock = 0
   const loaded = readyState()
@@ -54,7 +61,7 @@ function start(): AppState {
     difficulty: 'relaxed',
     display: 'furigana',
   })
-  return game(created, [{ type: 'startStage', areaId: 'forest', stageIndex: 0, seed: 3 }])
+  return enterStage(created, 3)
 }
 
 function playerLog(state: AppState): PlayerLog {
@@ -149,20 +156,18 @@ describe('プレイテストの記録', () => {
     )
   })
 
-  it('呪文：唱えた場面と、危険時の案内が出ていたか', () => {
-    let s = start()
-    s = game(s, [{ type: 'chooseGenre', genre: 'ikimono' }])
-    const hurt = appReducer(s, {
-      type: 'debug',
-      apply: (save) => ({ ...save, run: save.run === null ? null : { ...save.run, hp: 1 } }),
-    })
-    s = game(hurt, [{ type: 'castSpell', spell: 'iyashi' }], 'menu')
+  it('いその スキル：使った場面と、危険時の案内が出ていたか', () => {
+    let s = startWith(withCompanion)
+    s = game(s, [{ type: 'chooseGenre', genre: battle(s).genreOptions[0]?.genre ?? 'ikimono' }])
+    s = debug(s, withHp(1))
+    s = game(s, [{ type: 'castSpell', spell: 'iyashi' }], 'menu')
     expect(entries(s, 'spell')[0]).toMatchObject({
       spell: 'iyashi',
       via: 'menu',
       danger: true,
       phase: 'question',
-      battle: 'tutorial',
+      battle: 'zako',
+      hp: 1,
     })
     expect(summarizeLog(playerLog(s), () => 'T')).toContain(
       'いやし：1回（フィールド 0）、危険時に唱えた 1回',
@@ -227,27 +232,38 @@ function startWith(apply: (save: Save) => Save): AppState {
     display: 'furigana',
   })
   const prepared = appReducer(created, { type: 'debug', apply })
-  return game(prepared, [{ type: 'startStage', areaId: 'forest', stageIndex: 0, seed: 3 }])
+  return enterStage(prepared, 3)
 }
 
-/** Lv3（みやぶる・ふたつけしを覚えている）で、チュートリアルを終えたプレイヤー */
-function level3(save: Save): Save {
+/** 知恵比べを終えて キノコン（経験値 exp）を つれているプレイヤー */
+function withCompanion(save: Save, exp = 0): Save {
   return {
     ...save,
-    progress: { ...save.progress, exp: BALANCE.expTable[2] ?? 0 },
+    progress: {
+      ...save.progress,
+      companions: [{ id: FIRST_COMPANION, exp }],
+      party: [FIRST_COMPANION],
+    },
     tutorial: { ...save.tutorial, firstBattleDone: true },
   }
+}
+
+/** ぬしを2回 倒した（みやぶる・ふたつけしを覚えている）、仲間のいるプレイヤー */
+function twoClears(save: Save): Save {
+  const up = withCompanion(save)
+  return { ...up, progress: { ...up.progress, clearedAreaIds: ['forest', 'cave'] } }
 }
 
 function debug(state: AppState, apply: (save: Save) => Save): AppState {
   return appReducer(state, { type: 'debug', apply })
 }
 
+/** つれている仲間の HP をみな hp にする */
 function withHp(hp: number) {
-  return (save: Save): Save => ({
-    ...save,
-    run: save.run === null ? null : { ...save.run, hp },
-  })
+  return (save: Save): Save =>
+    save.run === null
+      ? save
+      : { ...save, run: { ...save.run, members: save.run.members.map((m) => ({ ...m, hp })) } }
 }
 
 function withEnemyHp(hp: number) {
@@ -269,8 +285,8 @@ function answerBy(state: AppState, correct: boolean): AppState {
 }
 
 describe('プレイテストの記録：集計の中心の数字', () => {
-  it('呪文の機会：みやぶるは戦闘の始まり、ふたつけしは出題ごとに数える', () => {
-    let s = startWith(level3)
+  it('いその スキルの機会：みやぶるは戦闘の始まり、ふたつけしは出題ごとに数える', () => {
+    let s = startWith(twoClears)
     expect(entries(s, 'opportunity').map((e) => e.spell)).toEqual(['miyaburu'])
     s = game(s, [{ type: 'chooseGenre', genre: battle(s).genreOptions[0]?.genre ?? 'ikimono' }])
     expect(entries(s, 'opportunity').map((e) => e.spell)).toEqual(['miyaburu', 'futatsukeshi'])
@@ -278,17 +294,17 @@ describe('プレイテストの記録：集計の中心の数字', () => {
   })
 
   it('危険時の案内：危ない HP でジャンル選択に入ったターンを数える', () => {
-    let s = start()
-    s = game(s, [{ type: 'chooseGenre', genre: 'ikimono' }])
+    let s = startWith(withCompanion)
+    s = game(s, [{ type: 'chooseGenre', genre: battle(s).genreOptions[0]?.genre ?? 'ikimono' }])
     s = answerBy(s, false)
     s = debug(s, withHp(1))
     s = game(s, [{ type: 'next' }])
-    expect(entries(s, 'danger')).toEqual([expect.objectContaining({ mpEnough: true })])
+    expect(entries(s, 'danger')).toEqual([expect.objectContaining({ healReady: true })])
   })
 
   it('敗北の後の選択と、そのときのおすすめ・のんびりの提案の有無', () => {
-    let s = start()
-    s = game(s, [{ type: 'chooseGenre', genre: 'ikimono' }])
+    let s = startWith(withCompanion)
+    s = game(s, [{ type: 'chooseGenre', genre: battle(s).genreOptions[0]?.genre ?? 'ikimono' }])
     s = debug(s, withHp(1))
     s = answerBy(s, false)
     s = game(s, [{ type: 'next' }])
@@ -305,63 +321,60 @@ describe('プレイテストの記録：集計の中心の数字', () => {
   })
 
   it('エリアのクリアと、クリア後の選択（もういちど）', () => {
-    let s = start()
-    const area = fixtureContent('full').areas[0]
-    if (area === undefined) throw new Error('エリアがありません')
-    // 最後のステージのザコを全部倒したフィールドへ（開発用の skipToBoss と同じ形）
-    const last = area.stages.length - 1
-    const stage = area.stages[last]
-    if (stage === undefined) throw new Error('ステージがありません')
-    const zakoIds = Array.from({ length: stage.zakoCount }, () => stage.monsterIds[0] ?? '')
-    s = debug(s, (save) =>
-      save.run === null
-        ? save
-        : {
-            ...save,
-            run: {
-              ...save.run,
-              stageIndex: last,
-              zakoIds,
-              defeatedCount: stage.zakoCount,
-              battle: null,
-            },
-          },
-    )
-    s = game(s, [{ type: 'advance' }])
-    expect(battle(s).isBoss).toBe(true)
-    s = game(s, [{ type: 'chooseGenre', genre: battle(s).genreOptions[0]?.genre ?? 'ikimono' }])
-    s = debug(s, withEnemyHp(1))
-    s = answerBy(s, true)
-    s = game(s, [{ type: 'next' }])
-    expect(battle(s).phase).toBe('won')
+    let s = winBoss(startWith(withCompanion))
     expect(entries(s, 'areaClear')).toEqual([expect.objectContaining({ areaId: 'forest' })])
     s = game(s, [{ type: 'next' }])
     expect(s.route).toBe('afterClear')
-    s = game(s, [{ type: 'startStage', areaId: 'forest', stageIndex: 0, seed: 4 }])
+    s = enterStage(s, 4)
     expect(entries(s, 'afterClear')).toEqual([expect.objectContaining({ choice: 'again' })])
   })
 })
 
+/** 最後のステージのザコを全部倒したフィールドへ進め（開発用の skipToBoss と同じ形）、ボスに勝った画面まで */
+function winBoss(state: AppState): AppState {
+  let s = state
+  const area = fixtureContent('full').areas[0]
+  if (area === undefined) throw new Error('エリアがありません')
+  const last = area.stages.length - 1
+  const stage = area.stages[last]
+  if (stage === undefined) throw new Error('ステージがありません')
+  const zakoIds = Array.from({ length: stage.zakoCount }, () => stage.monsterIds[0] ?? '')
+  s = debug(s, (save) =>
+    save.run === null
+      ? save
+      : {
+          ...save,
+          run: {
+            ...save.run,
+            stageIndex: last,
+            zakoIds,
+            defeatedCount: stage.zakoCount,
+            battle: null,
+          },
+        },
+  )
+  s = game(s, [{ type: 'advance' }])
+  expect(battle(s).isBoss).toBe(true)
+  s = game(s, [{ type: 'chooseGenre', genre: battle(s).genreOptions[0]?.genre ?? 'ikimono' }])
+  s = debug(s, withEnemyHp(1))
+  s = answerBy(s, true)
+  s = game(s, [{ type: 'next' }])
+  expect(battle(s).phase).toBe('won')
+  return s
+}
+
 describe('説明の記録（D24・D26）', () => {
-  it('呪文を覚えた勝利の画面で次の操作をすると、覚えた呪文の説明を見たことにする', () => {
-    let s = startWith((save) => ({
-      ...save,
-      progress: { ...save.progress, exp: (BALANCE.expTable[1] ?? 1) - 1 },
-    }))
-    s = game(s, [{ type: 'chooseGenre', genre: 'ikimono' }])
-    s = debug(s, withEnemyHp(1))
-    s = answerBy(s, true)
-    s = game(s, [{ type: 'next' }])
-    expect(battle(s).phase).toBe('won')
+  it('いその スキルを覚えた勝利の画面（ぬしに勝った）で次の操作をすると、覚えた スキルの説明を見たことにする', () => {
+    let s = winBoss(startWith(withCompanion))
     expect(saveOf(s).events.some((e) => e.type === 'spellLearned')).toBe(true)
     s = game(s, [{ type: 'next' }])
-    expect(saveOf(s).tutorial.seenTips).toContain('ui:spell:miyaburu')
+    expect(saveOf(s).tutorial.seenTips).toContain('ui:spell:mamorinotate')
   })
 
   it('新しい呪文の案内（みやぶる・ふたつけし）は1回だけで、出た場面で操作すると記録する', () => {
     // ★の意味（T4。M9 の D9）は先に見たことにする（案内は1度に1つで、T4 が先に出るため）
     let s = startWith((save) => {
-      const up = level3(save)
+      const up = twoClears(save)
       return {
         ...up,
         tutorial: { ...up.tutorial, seenTips: [...up.tutorial.seenTips, 'ui:starMeaning'] },
@@ -433,7 +446,6 @@ describe('プレイテストの記録：2回目のプレイテストのための
       phase,
       hp: 10,
       maxHp: 10,
-      mp: 5,
       danger: false,
     })
     const table = genreStarTable([

@@ -1,22 +1,30 @@
-// 勝利・敗北の画面の見え方（M3 の 2.4・C11）
+// 勝利・敗北の画面の見え方（M3 の 2.4・C11、M19 の D12）
 
 import { describe, expect, it } from 'vitest'
 import { fixtureContext } from '../../../tests/fixtures/content.ts'
-import { act, enter, fightUntilEnd, fresh, runOf } from '../../../tests/fixtures/play.ts'
+import {
+  act,
+  enter,
+  FIRST_COMPANION,
+  fightUntilEnd,
+  fresh,
+  runOf,
+  veteran,
+} from '../../../tests/fixtures/play.ts'
 import type { Save } from '../../data/saveSchema.ts'
 import { BATTLE } from '../../text/battle.ts'
 import { say } from '../../text/entry.ts'
 import { OUTCOME } from '../../text/screens.ts'
-import { nextPrompt, outcomeView } from './outcomeView.ts'
+import { nextPrompt, outcomeView, stageLevelUps } from './outcomeView.ts'
 
 const ctx = fixtureContext('full')
 
+/** Lv2 の直前の経験値 */
+const justBeforeLv2 = (ctx.balance.expTable[1] ?? 0) - 1
+
 function bossBattle(exp: number): Save {
-  const base: Save = {
-    ...fresh(),
-    progress: { ...fresh().progress, exp, reachedStage: { forest: 2 } },
-    tutorial: { firstBattleDone: true, seenTips: [] },
-  }
+  const vet = veteran(exp)
+  const base: Save = { ...vet, progress: { ...vet.progress, reachedStage: { forest: 2 } } }
   // 最後のステージの、ザコを倒しきった後（M13。ボスは最後のステージの奥）
   const area = ctx.index.areaById.get('forest')
   const last = area?.stages.at(-1)
@@ -28,9 +36,8 @@ function bossBattle(exp: number): Save {
 }
 
 describe('outcomeView', () => {
-  it('ボスに負けても経験値が付き、レベルアップと覚えた呪文が出る（負けても育った）', () => {
-    // Lv2 の直前（経験値 21）で、ボスに少しダメージを与えてから負ける
-    let save = bossBattle(21)
+  it('ボスに負けても仲間に経験値が付き、仲間ごとのレベルアップが出る（負けても育った）', () => {
+    let save = bossBattle(justBeforeLv2)
     const run = runOf(save)
     const battle = run.battle
     if (battle === null) throw new Error('戦闘中ではありません')
@@ -39,23 +46,30 @@ describe('outcomeView', () => {
     const v = outcomeView(lost, ctx)
     expect(v?.result).toBe('lost')
     expect(v?.exp).toBeGreaterThan(0)
-    expect(v?.levelUp?.to).toBe(3)
-    expect(v?.spellsLearned).toEqual(['futatsukeshi'])
+    expect(v?.levelUps.map((l) => [l.id, l.monster?.id, l.to])).toEqual([
+      [FIRST_COMPANION, FIRST_COMPANION, 2],
+    ])
+    expect(v?.levelUps[0]?.maxHpGain).toBeGreaterThanOrEqual(0)
+    // いその スキルは ぬしに勝ったときだけ覚える（N7）
+    expect(v?.spellsLearned).toEqual([])
     expect(v?.enemyHpLeft).toBeGreaterThan(0)
+    // 仲間はみな気絶している（全滅で負け）
+    expect(v?.members.map((m) => m.hp)).toEqual([0])
     // 敗北の画面の主役「ここまで 削った」（M15 の D8）
     const hp = v?.monster.hp ?? 0
     expect(v?.dealtRatio).toBeCloseTo((hp - (v?.enemyHpLeft ?? 0)) / hp)
     // 次のレベルまでのバー（今のレベルの中の進み。0〜1）
-    expect(v?.levelProgress).toBeGreaterThanOrEqual(0)
-    expect(v?.levelProgress).toBeLessThan(1)
+    const progress = v?.members[0]?.progress ?? -1
+    expect(progress).toBeGreaterThanOrEqual(0)
+    expect(progress).toBeLessThan(1)
   })
 
   it('ザコに勝つと経験値と進み具合が出る。弱点は判明していなければ null', () => {
-    const entered = enter({ ...fresh(), tutorial: { firstBattleDone: true, seenTips: [] } }, ctx, 5)
-    const won = fightUntilEnd(entered, ctx, true)
+    const won = fightUntilEnd(enter(veteran(), ctx, 5), ctx, true)
     const v = outcomeView(won, ctx)
     expect(v?.result).toBe('won')
     expect(v?.progress).toEqual({ defeated: 1, stages: 2 })
+    expect(v?.joined).toBeNull()
     // 勝ったときは削った割合を出さない
     expect(v?.dealtRatio).toBeNull()
     const monster = v?.monster
@@ -63,8 +77,34 @@ describe('outcomeView', () => {
     expect(v?.weakness).toBe(known ? monster?.weakness : null)
   })
 
+  it('知恵比べに勝つと、仲間に なった子が出る（M19 の D9）', () => {
+    const before = fightUntilEnd(enter(fresh(), ctx, 5), ctx, true)
+    expect(outcomeView(before, ctx)?.joined?.id).toBe(FIRST_COMPANION)
+  })
+
   it('戦闘中は null', () => {
     expect(outcomeView(bossBattle(0), ctx)).toBeNull()
+  })
+})
+
+describe('stageLevelUps（ステージで上がったレベル。いその指摘）', () => {
+  it('ステージの頭の経験値と比べて、上がった仲間を出す', () => {
+    const entered = enter(veteran(justBeforeLv2), ctx, 5)
+    expect(runOf(entered).startExp).toEqual([{ id: FIRST_COMPANION, exp: justBeforeLv2 }])
+    // 戦う前は、上がった子はいない
+    expect(stageLevelUps(entered, ctx)).toEqual([])
+    const won = fightUntilEnd(entered, ctx, true)
+    const ups = stageLevelUps(won, ctx)
+    expect(ups?.map((u) => [u.id, u.monster?.id, u.to])).toEqual([
+      [FIRST_COMPANION, FIRST_COMPANION, 2],
+    ])
+  })
+
+  it('ステージの頭の記録が無ければ null', () => {
+    const entered = enter(veteran(), ctx, 5)
+    const noStart: Save = { ...entered, run: { ...runOf(entered), startExp: [] } }
+    expect(stageLevelUps(noStart, ctx)).toBeNull()
+    expect(stageLevelUps(fresh(), ctx)).toBeNull()
   })
 })
 

@@ -4,7 +4,7 @@
 
 import type { CSSProperties, ReactNode } from 'react'
 import { toPlainText } from '../../../data/furigana.ts'
-import type { DisplayMode } from '../../../game/types.ts'
+import type { AttackStyle, DisplayMode } from '../../../game/types.ts'
 import { BATTLE } from '../../../text/battle.ts'
 import { say } from '../../../text/entry.ts'
 import { Ruby } from '../../components/Ruby.tsx'
@@ -36,6 +36,103 @@ function particles(
 
 const delay = (s: number) => ({ '--delay': `${s}s` }) as CSSProperties
 
+/**
+ * 仲間の攻撃の演出（M19 の N17。モンスターの特徴に合わせて8種類）。動かすのは transform と opacity だけ。
+ * strong（ため の乗った攻撃）なら大きく・数を多く
+ */
+function styleFx(style: AttackStyle, strong: boolean): ReactNode {
+  const big = strong ? ' bfx-st-big' : ''
+  switch (style) {
+    case 'slash':
+      return [38, -36, ...(strong ? [4, 72] : [])].map((rot, i) => (
+        <i
+          key={rot}
+          className={`bfx-slash ${strong ? 'bfx-slash-sp' : ''}`}
+          style={{ '--rot': `${rot}deg`, '--delay': `${i * 0.07}s` } as CSSProperties}
+        />
+      ))
+    case 'strike':
+      return (
+        <>
+          <i className={`bfx-st-ring${big}`} />
+          {[0, 60, 120, 180, 240, 300].map((rot) => (
+            <i key={rot} className="bfx-st-ray" style={{ '--rot': `${rot}deg` } as CSSProperties} />
+          ))}
+          {particles('bfx-spark', 60, 50, 0, 0.05)}
+        </>
+      )
+    case 'fire':
+      return (
+        <>
+          {[
+            { x: -26, at: 0 },
+            { x: 22, at: 0.06 },
+            { x: 0, at: 0.12 },
+          ].map((f) => (
+            <i
+              key={f.x}
+              className={`bfx-st-flame${big}`}
+              style={{ '--x': `${f.x}px`, '--delay': `${f.at}s` } as CSSProperties}
+            />
+          ))}
+          {particles('bfx-ember', 70, 80, 30, 0.1)}
+        </>
+      )
+    case 'water':
+      return (
+        <>
+          <i className={`bfx-st-splash${big}`} />
+          <i className={`bfx-st-splash${big}`} style={delay(0.12)} />
+          {particles('bfx-drop', 80, 60, -10, 0.05)}
+        </>
+      )
+    case 'wind':
+      return [-24, 0, 24].map((y, i) => (
+        <i
+          key={y}
+          className={`bfx-st-gust${big}`}
+          style={{ '--y': `${y}px`, '--delay': `${i * 0.07}s` } as CSSProperties}
+        />
+      ))
+    case 'leaf':
+      return (
+        <>
+          {[0, 1, 2, 3, 4, 5].map((k) => (
+            <i
+              key={k}
+              className={`bfx-st-leaf${big}`}
+              style={
+                {
+                  '--sx': `${k % 2 === 0 ? -110 : 110}px`,
+                  '--sy': `${(k - 2.5) * 22}px`,
+                  '--rot': `${k * 70}deg`,
+                  '--delay': `${k * 0.04}s`,
+                } as CSSProperties
+              }
+            />
+          ))}
+          {particles('bfx-petal', 60, 50, 0, 0.25)}
+        </>
+      )
+    case 'spark':
+      return (
+        <>
+          <svg className={`bfx-st-bolt${big}`} viewBox="0 0 60 120" aria-hidden="true">
+            <polyline points="34,0 18,52 32,52 14,120 46,40 30,40 42,0" />
+          </svg>
+          {particles('bfx-volt', 70, 60, 0, 0.08)}
+        </>
+      )
+    case 'light':
+      return (
+        <>
+          <i className={`bfx-st-glow${big}`} />
+          {particles('bfx-star', 80, 70, 0, 0.06)}
+        </>
+      )
+  }
+}
+
 /** 画面ぜんたいの演出（アイリス・フラッシュ・カットイン・帯・赤いふち） */
 export function ScreenFx({
   cue,
@@ -65,9 +162,6 @@ export function ScreenFx({
         </>
       )
       break
-    case 'special':
-      body = <SpecialCutin />
-      break
     case 'weaknessHit':
       body = (
         <div className="bfx-banner bfx-banner-weak">
@@ -75,7 +169,10 @@ export function ScreenFx({
         </div>
       )
       break
-    case 'specialPrepared':
+    // 仲間の スキル・知恵比べの「まいった！」・仲間に なった（M19）
+    case 'skill':
+    case 'tutorialGiveUp':
+    case 'joined':
       body = <i className="bfx-flash bfx-flash-gold" />
       break
     case 'miyaburu':
@@ -86,6 +183,7 @@ export function ScreenFx({
       break
     // ボスの ためる攻撃とたて（M15 の D2）
     case 'enemyStrong':
+    case 'sweep':
       body = <i className="bfx-red bfx-red-strong" />
       break
     case 'enemyCharge':
@@ -101,8 +199,11 @@ export function ScreenFx({
       body = <i className="bfx-flash bfx-flash-blue" />
       break
     case 'attack':
-      // ひっさつ の当たった瞬間：白く光る
-      body = cue.attackKind === 'special' ? <i className="bfx-flash bfx-flash-hit" /> : null
+      // ため（2ばい・ほしあげ）の当たった瞬間：白く光る
+      body =
+        cue.attackKind !== null && cue.attackKind !== 'normal' ? (
+          <i className="bfx-flash bfx-flash-hit" />
+        ) : null
       break
     case 'playerDefeated':
       body = <i className="bfx-dark" />
@@ -115,45 +216,6 @@ export function ScreenFx({
     <div className="bfx-layer" key={`screen-${cueIndex}`} aria-hidden="true">
       {body}
     </div>
-  )
-}
-
-/**
- * ひっさつわざ のカットイン（ユーザーの指摘で派手に、2026-12-09）：
- * 暗転 → 後ろで光の筋が回る → 赤と金の帯が斜めに走り込む（速さの線・光が横切る）→
- * 文字が1字ずつ叩きつけられる → 金の粒が散る → 帯が抜けて金の光
- */
-function SpecialCutin() {
-  // 文字はひらがなだけ（ふりがなはない）。1字ずつ時間をずらして出す
-  const chars = Array.from(toPlainText(say(BATTLE.cutin)))
-  return (
-    <>
-      <i className="bfx-sp-dim" />
-      <div className="bfx-sp">
-        <i className="bfx-sp-rays" />
-        <i className="bfx-sp-stripe bfx-sp-stripe-top" />
-        <div className="bfx-sp-band">
-          <i className="bfx-sp-lines" />
-          <i className="bfx-sp-shine" />
-        </div>
-        <i className="bfx-sp-stripe bfx-sp-stripe-bottom" />
-        <b className="bfx-sp-text" aria-hidden="true">
-          {chars.map((c, i) => (
-            <span
-              // biome-ignore lint/suspicious/noArrayIndexKey: 文字の並びは固定
-              key={i}
-              style={{ '--i': i } as CSSProperties}
-            >
-              {c}
-            </span>
-          ))}
-        </b>
-        <span className="bfx-sp-sparks">
-          {particles('bfx-spark bfx-spark-big', 170, 90, 0, 0.55)}
-        </span>
-      </div>
-      <i className="bfx-flash bfx-flash-gold bfx-sp-flash" />
-    </>
   )
 }
 
@@ -176,67 +238,30 @@ export function MonsterFx({
     ) : null
   }
   let body: ReactNode = null
-  if (cue.kind === 'hinotamaHit') {
-    body = (
-      <>
-        <i className="bfx-fireball" />
-        <i className="bfx-fireball bfx-fireball-trail" style={delay(0.05)} />
-        <i className="bfx-fireball bfx-fireball-trail" style={delay(0.1)} />
-      </>
-    )
-  } else if (cue.kind === 'attack') {
+  if (cue.kind === 'attack' || cue.kind === 'attackNext') {
     const kind = cue.attackKind ?? 'normal'
     const amount = cue.amount ?? 0
-    if (kind === 'hinotama') {
-      body = (
-        <>
-          <i className="bfx-burst bfx-burst-fire" />
-          {particles('bfx-ember', 90, 70, 20)}
-          <b className="bfx-dmg bfx-dmg-big bfx-dmg-fire">{amount}</b>
-        </>
-      )
-    } else {
-      const special = kind === 'special'
-      // ひっさつ は金の太い斬り線を5本、交差させて重ねる
-      const slashes = special
-        ? [
-            { rot: 38, at: 0 },
-            { rot: -36, at: 0.06 },
-            { rot: 4, at: 0.12 },
-            { rot: 72, at: 0.18 },
-            { rot: -70, at: 0.24 },
-          ]
-        : [
-            { rot: 38, at: 0 },
-            { rot: -36, at: 0.08 },
-          ]
-      body = (
-        <>
-          {special ? (
-            <>
-              <i className="bfx-sp-impact" />
-              <i className="bfx-sp-wave" style={delay(0.3)} />
-              <i className="bfx-sp-wave" style={delay(0.44)} />
-              <i className="bfx-burst bfx-burst-gold" style={delay(0.3)} />
-              {particles('bfx-spark bfx-spark-big', 130, 100, 10, 0.32)}
-            </>
-          ) : null}
-          {slashes.map((s) => (
-            <i
-              key={s.rot}
-              className={`bfx-slash ${special ? 'bfx-slash-sp' : ''}`}
-              style={{ '--rot': `${s.rot}deg`, '--delay': `${s.at}s` } as CSSProperties}
-            />
-          ))}
-          <b
-            className={`bfx-dmg ${special ? 'bfx-dmg-big bfx-dmg-sp' : ''}`}
-            style={delay(special ? 0.36 : 0.15)}
-          >
-            {amount}
-          </b>
-        </>
-      )
-    }
+    const strong = kind !== 'normal'
+    body = (
+      <>
+        {/* ため（2ばい・ほしあげ）の乗った攻撃は、金の衝撃を重ねる */}
+        {strong ? (
+          <>
+            <i className="bfx-sp-impact" />
+            <i className="bfx-sp-wave" style={delay(0.3)} />
+            <i className="bfx-burst bfx-burst-gold" style={delay(0.3)} />
+            {particles('bfx-spark bfx-spark-big', 130, 100, 10, 0.32)}
+          </>
+        ) : null}
+        {styleFx(cue.attackStyle ?? 'strike', strong)}
+        <b
+          className={`bfx-dmg ${strong ? 'bfx-dmg-big bfx-dmg-sp' : ''}`}
+          style={delay(strong ? 0.36 : 0.2)}
+        >
+          {amount}
+        </b>
+      </>
+    )
   } else if (cue.kind === 'enemyCharge') {
     // 赤い気が外から集まる
     body = (
@@ -261,7 +286,7 @@ export function MonsterFx({
   )
 }
 
-/** 主人公の欄の演出（被弾の数・いやしの光・ため の輪・消えた ため） */
+/** いそ の欄の演出（たて・いやしの光・消えた ため。仲間の被弾の数は顔の上に出す） */
 export function StatusFx({
   cue,
   cueIndex,
@@ -283,12 +308,6 @@ export function StatusFx({
         </b>
       </>
     )
-  } else if ((cue.kind === 'enemyAttack' || cue.kind === 'enemyStrong') && cue.amount !== null) {
-    body = (
-      <b className="bfx-dmg bfx-dmg-me" style={delay(0.3)}>
-        {cue.amount}
-      </b>
-    )
   } else if (cue.kind === 'heal' && cue.amount !== null) {
     body = (
       <>
@@ -303,8 +322,6 @@ export function StatusFx({
         <b className="bfx-dmg bfx-dmg-heal">+{cue.amount}</b>
       </>
     )
-  } else if (cue.kind === 'hinotamaCast') {
-    body = <i className="bfx-ring" />
   } else if (cue.kind === 'preparedLost') {
     body = <i className="bfx-fizzle" />
   }

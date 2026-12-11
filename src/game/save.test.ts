@@ -10,7 +10,6 @@ import {
   lossAdvice,
   markTipSeen,
   newSave,
-  playerStatus,
   resetTutorial,
   setDifficulty,
   setDisplay,
@@ -21,7 +20,7 @@ const BALANCE = { ...REAL_BALANCE, expTable: [0, 10, 22, 45, 70, 100, 140, 190, 
 const ctx = fixtureContext('full', BALANCE)
 
 describe('newSave', () => {
-  it('ID と時刻を引数で受け取り、経験値0・run なし・チュートリアル未了で作る', () => {
+  it('ID と時刻を引数で受け取り、仲間なし・run なし・チュートリアル未了で作る', () => {
     const save = newSave({
       id: 'x',
       now: 123,
@@ -33,7 +32,8 @@ describe('newSave', () => {
       id: 'x',
       updatedAt: 123,
       profile: { name: 'はなこ', difficulty: 'relaxed', display: 'furigana', createdAt: 123 },
-      progress: { exp: 0, clearedAreaIds: [], lossStreaks: {} },
+      schemaVersion: 7,
+      progress: { companions: [], party: [], clearedAreaIds: [], lossStreaks: {} },
       run: null,
       tutorial: { firstBattleDone: false, seenTips: [] },
       eventSeq: 0,
@@ -55,17 +55,6 @@ describe('戦闘の外の更新', () => {
 })
 
 describe('画面向けの読み出し', () => {
-  it('playerStatus', () => {
-    expect(playerStatus(veteran(22), BALANCE)).toEqual({
-      level: 3,
-      maxHp: 36,
-      maxMp: 7,
-      exp: 22,
-      nextLevelExp: 45,
-      spells: ['iyashi', 'miyaburu', 'futatsukeshi'],
-    })
-  })
-
   it('lossAdvice：エリアの連敗でのんびりを提案（のんびりなら出さない）、ボスの連敗で「もういちど」を強調', () => {
     const base = setDifficulty(fresh(), 'normal')
     const withStreak = (area: number, boss: number): Save => ({
@@ -97,9 +86,9 @@ describe('画面向けの読み出し', () => {
     const save: Save = {
       ...fresh(),
       bestiary: {
-        'kinokon-forest': { status: 'weaknessKnown', defeated: 2 },
-        'mokomoko-forest': { status: 'met', defeated: 0 },
-        'removed-monster': { status: 'met', defeated: 1 },
+        'kinokon-forest': { status: 'weaknessKnown', defeated: 2, favoriteKnown: false },
+        'mokomoko-forest': { status: 'met', defeated: 0, favoriteKnown: false },
+        'removed-monster': { status: 'met', defeated: 1, favoriteKnown: false },
       },
     }
     expect(bestiarySummary(save, fixtureContent('full'))).toEqual({
@@ -112,11 +101,14 @@ describe('画面向けの読み出し', () => {
     expect(isWeaknessKnown(save, 'mokomoko-forest')).toBe(false)
   })
 
-  it('isHpDanger：HP が敵の攻撃力以下（0 より大きい）', () => {
+  it('isHpDanger：気絶していない誰かの HP が敵の攻撃力以下', () => {
     const save = enter(veteran(), ctx, 1)
     const monster = ctx.index.monsterById.get(runOf(save).battle?.monsterId ?? '')
     const attack = monster?.attack ?? 0
-    const at = (hp: number) => ({ ...save, run: { ...runOf(save), hp } })
+    const at = (hp: number) => ({
+      ...save,
+      run: { ...runOf(save), members: runOf(save).members.map((m) => ({ ...m, hp })) },
+    })
     expect(isHpDanger(at(attack), ctx)).toBe(true)
     expect(isHpDanger(at(attack + 1), ctx)).toBe(false)
     expect(isHpDanger(at(0), ctx)).toBe(false)
@@ -135,7 +127,7 @@ describe('resetTutorial', () => {
 
   it('エリアの途中では何もしない（同じ参照を返す）', () => {
     const inRun = enter(
-      { ...fresh(), tutorial: { firstBattleDone: true, seenTips: ['healIntro'] } },
+      { ...veteran(), tutorial: { firstBattleDone: true, seenTips: ['healIntro'] } },
       ctx,
       1,
     )

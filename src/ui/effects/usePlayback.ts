@@ -19,7 +19,13 @@ import {
   isPlaying,
   playKey,
 } from '../state/appState.ts'
-import { advancePlayback, cueDuration, type PlaybackState, startPlayback } from './playback.ts'
+import {
+  advancePlayback,
+  canInterrupt,
+  cueDuration,
+  type PlaybackState,
+  startPlayback,
+} from './playback.ts'
 import { buildTimeline, type Cue, cueAt } from './timeline.ts'
 import { useReducedMotion } from './useReducedMotion.ts'
 
@@ -34,6 +40,10 @@ export type Playback = {
   readonly revealed: boolean
   /** 画面をタップした（文字送りの途中なら全文、そうでなければ次の cue へ。飛ばせないときは何もしない） */
   readonly tap: () => void
+  /** 残りの cue が、途中でジャンル・答えを押してよいものだけか（playback.ts の canInterrupt） */
+  readonly interruptible: boolean
+  /** 再生を今すぐ終える（途中でジャンル・答えを押したとき） */
+  readonly finish: () => void
 }
 
 export function usePlayback(
@@ -109,8 +119,17 @@ export function usePlayback(
       dispatch({ type: 'cueSkipped', cue: result.skipped, now: Date.now() })
   }, [dispatch])
 
+  const finish = useCallback(() => {
+    const { current: s, cues: list } = latest.current
+    if (s === null) return
+    dispatch({ type: 'playbackDone', key: s.key, now: Date.now() })
+    setPb({ ...s, index: list.length })
+  }, [dispatch])
+
   return {
     playing,
+    interruptible: playing && current !== null && canInterrupt(cues, index),
+    finish,
     cue,
     cueIndex: index,
     cueStartedAt: current?.cueStartedAt ?? null,

@@ -33,7 +33,8 @@ export function DefeatScreen({ save, ctx, dispatch, guard }: PlayProps) {
   const growth = growthRows(view, mode, {
     exp: view.exp,
     spells: true,
-    mpCost: (spell) => ctx.balance.spells[spell].mpCost,
+    cooldown: (spell) => ctx.balance.spells[spell].cooldown,
+    catalog: ctx.content.art,
   })
   return (
     <OverScreen area={view.area} isBoss={view.isBoss} catalog={ctx.content.art} lose>

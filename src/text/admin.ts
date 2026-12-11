@@ -2,7 +2,7 @@
 // （text.test.ts のふりがなの検査の対象外。画面では文字のまま出す）。
 
 export const ADMIN = {
-  heading: 'おとなむけ せってい',
+  heading: '大人向け設定',
   close: '閉じる',
   starPreview: '★の先出し（ジャンルの候補に★を表示する）',
   showQuestionId: '問題の ID と★を表示する（観察用）',

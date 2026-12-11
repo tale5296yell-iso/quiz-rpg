@@ -5,6 +5,22 @@
 - 緑の背景（#00FF00）で作る絵：`zako-snow-2`、`rare-snow`（青を使う子がいるため。緑は使わない。取り込みでは緑を抜く。README の「緑の背景」）
 - 枚数：ザコ 3枚×2（目閉じは一括）、ぬし 4枚、レア 2枚、背景 7枚
 
+## 完成（2026-12-11）
+
+19枚すべてそろった。PC の `content/art/raw/` とプロジェクトファイル `art/raw/` に置いてある（**未コミット・manifest 未登録**）。取り込み（manifest への登録・`clipX` の測定・コミット）は、エリア5を入れるマイルストーンで行う（[../../area-howto.md](../../area-howto.md) の 1章）。
+
+| 種類 | 保存名 | メモ |
+|---|---|---|
+| ザコ | `zako-snow-1`・`-blink` | |
+| ザコ | `zako-snow-2`・`-blink` | 緑の背景。ヤマネルをヤマネらしく直した版。`-blink` は尾を直した版 |
+| ザコ | `zako-snow-3`・`-blink` | |
+| ぬし | `yukiosa`・`-blink`・`-noarms`・`-defeated` | `-noarms` は袖ごと腕を消した版。`-defeated` は共通の「負けたー」の文 |
+| レア | `rare-snow`・`-blink` | 緑の背景（ギンミミ） |
+| 背景 | `bg-battle-snow`・`bg-battle-snow-lair` | 戦闘は「村はずれの雪の山道」に直した（下の 4-1 は直した文） |
+| 背景 | `field-snow-1`〜`4` | 3枚目は木の枠をやめて開けた湯の谷に直した（下の 4-5 は直した文） |
+| 窓 | `sheet-snow` | |
+
+
 ## 1. ザコ（3体ずつ1枚。目を閉じた絵も一括で出る）
 
 どれも **新しいチャット**で、見本に `content/art/raw/kinokon.jpg`（キノコン） を添付する。2枚出たら、1枚目を `zako-snow-<番号>`、2枚目（目を閉じた絵）を `zako-snow-<番号>-blink` で保存する。
@@ -111,7 +127,7 @@ After you finish this image, also give me a second image: an edit of that exact 
 ```
 Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
 Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
-The same camera height and the same layout as the attached image, but in a snowy mountain village in the morning. A wide open snowy square in the center, old wooden houses with thick snow on their thatched roofs on both sides, snowy pine trees, a small stone lantern with a cap of snow, white mountains in the back under a clear warm sky. Vertical 3:4 image. The ground line is at about 65% from the top. Keep the center empty because a monster will stand there. No characters, no creatures, no text.
+The same camera height and the same layout as the attached image, but on a snowy mountain path outside a village in the morning. A wide open snowy clearing in the center, surrounded by snowy pine trees and soft snowdrifts, a few rocks capped with snow, an old wooden signpost with snow on top at one side. Far in the back, a tiny snowy village with a few small roofs and thin chimney smoke, and white mountains under a clear warm sky. No houses near the clearing. Vertical 3:4 image. The ground line is at about 65% from the top. Keep the center empty because a monster will stand there. No characters, no creatures, no text.
 ```
 
 ### 4-2. ぬし戦の背景（`bg-battle-snow-lair`）
@@ -151,7 +167,7 @@ The same first-person view as the attached image: the same camera, the same widt
 ```
 Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
 Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
-The same first-person view as the attached image: the same camera, the same width and shape of the path, and the vanishing point at the same position (about 50% from the top, center). Vertical 9:16 image. Hot springs: the path passes by steaming hot-spring pools among snowy rocks with a low bamboo fence, white steam rising into the cold air, snowy trees. Keep the bottom third simple (only the path and the ground) because game buttons will cover it. No signpost, no characters, no creatures, no text.
+The same first-person view as the attached image: the same camera, the same width and shape of the path, and the vanishing point at the same position (about 50% from the top, center). Vertical 9:16 image. An open hot-spring valley with almost no trees near the path: the path is a stone-paved walkway that runs between two large, wide hot-spring pools on the left and right, each pool filling most of the middle part of its side, with turquoise water, big rounded snowy rocks around the edges, and thick, fluffy white steam clouds rising high into the air. A small wooden bathhouse with a snowy roof and a warm lantern stands at the edge of one pool, and a bamboo water spout pours hot water into the other. Gentle snowy hills and white mountains in the back, seen through soft steam. Do not frame the image with big trees on both sides. Keep the bottom third simple (only the path and the ground) because game buttons will cover it. No signpost, no characters, no creatures, no text.
 ```
 
 ### 4-6. フィールド4（`field-snow-4`）

@@ -1,74 +1,75 @@
 # エリア14 氷の城塞 の絵の指示文（`ice`）
 
 - 使い方・共通の決まりは [README.md](README.md)。顔ぶれ（名前・弱点・得意）は [../../monster-roster.md](../../monster-roster.md) の「エリア14」の表。ここの名前はすべて仮
-- 主な色（3体1枚の組の中で重ならないように決めた）：黒白黄と銀／白と銀／灰と銀 → こげ茶と銀／白と金／茶と銀 → 茶と銀と赤／白と銀と金／赤茶の毛と銀
-- 注意：氷はふつう水色に描かれるが、切り抜きで透けるので、**氷はすべて白・銀・薄い金で描く**と文に入れてある。水色に描かれたら、その部分だけ白と銀に直す編集を出す
+- 主な色（3体1枚の組の中で重ならないように決めた）：黒白黄と水色の氷／白と水色／灰と水色 → こげ茶と水色／白と水色と金／茶と水色 → 茶と水色と赤／白と水色／赤茶の毛と銀
+- 注意：氷は水色で描く（緑の背景で作るので青を使える）。そのかわり緑を使わない
+- 緑の背景（#00FF00）で作る絵：`zako-ice-1`、`zako-ice-2`、`zako-ice-3`、`shizukazuno`、`rare-ice`（青を使う子がいるため。緑は使わない。取り込みでは緑を抜く。README の「緑の背景」）
 - 枚数：ザコ 3枚×2（目閉じは一括）、ぬし 4枚、レア 2枚、背景 7枚
 
 ## 1. ザコ（3体ずつ1枚。目を閉じた絵も一括で出る）
 
 どれも **新しいチャット**で、見本に `content/art/raw/kinokon.jpg`（キノコン） を添付する。2枚出たら、1枚目を `zako-ice-<番号>`、2枚目（目を閉じた絵）を `zako-ice-<番号>-blink` で保存する。
 
-### 1-1. ヨロイペン・コオリギツネ・タテアザラシ（`zako-ice-1`。左から `yoroipen` `koorigitsune` `tateazarashi`）
+### 1-1. ヨロイペン・コオリギツネ・タテアザラシ（`zako-ice-1`。左から `yoroipen` `koorigitsune` `tateazarashi`）：**緑の背景**
 
 ```
 Use exactly the same art style as the attached image (outline, shading, colors, level of detail). Use the attached image only as a style reference: do not copy its character's pose or body direction.
 Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
 A character sheet of three different original animal monsters from a frozen ice fortress for a kids' RPG, side by side in one wide horizontal 16:9 image. Each one is a real animal with a fun twist from this place, not an object with a face. All designs are original. Every animal has the correct number of legs, arms and wings for its kind, and no extra limbs. Divide the image into three equal columns and put exactly one monster in the center of each column. Each monster is full body, about 75% of the image height, drawn at the same scale and with the same amount of detail as a single character illustration. Give each monster its own pose, body direction and silhouette, different from the attached character and from each other (for example one turned to the left, one facing the front, one turned to the right, with different actions). The monsters must not touch or overlap, and no part of a monster (tails, wings, horns, tools) may cross into the next column; leave a wide gap of empty background (at least 8% of the image width) between them and around the edges.
-Left: a penguin with black, white and yellow feathers wearing armor made of ice (drawn in white and silver, no blue), holding a small ice spear, brave marching pose.
-Center: an arctic fox with white fur wearing an ice helmet (drawn in white and silver, no blue), a fluffy tail, sharp clever eyes, leaping.
-Right: a seal with warm gray spotted fur holding up a round shield made of ice (drawn in white and silver, no blue), sturdy defensive pose.
+Left: a penguin with black, white and yellow feathers wearing armor made of ice (clear pale icy blue with white highlights), holding a small ice spear, brave marching pose.
+Center: an arctic fox with white fur wearing an ice helmet (clear pale icy blue with white highlights), a fluffy tail, sharp clever eyes, leaping.
+Right: a seal with warm gray spotted fur holding up a round shield made of ice (clear pale icy blue with white highlights), sturdy defensive pose.
 Strength level: these monsters live in the fourteenth area of a sixteen-area adventure, near the end, so they look powerful and impressive: heroic, cool and strong, clearly tougher than the monsters of the area before, but still friendly for kids and never scary. They are the weakest monsters of this area: the lightest bodies and the least gear.
-Do not use any blue, cyan or purple colors on the monsters. Shade white or pale fur and feathers with warm cream and light warm gray, never with blue.
-Background: one flat, solid, pure blue color (#0050FF) only, everywhere around and between the monsters. No gradient, no floor, no cast shadow, no dividing lines, no other objects.
+Do not use any green, lime or yellow-green colors on the monsters (blue, teal, gold, white and warm colors are fine). Keep the edges clean, with no green glow or green tint on the outlines.
+Background: one flat, solid, pure green color (#00FF00) only, everywhere around and between the monsters. No gradient, no floor, no cast shadow, no dividing lines, no other objects.
 After you finish this image, also give me a second image: an edit of that exact same image where only the eyes of all three characters are gently closed, like happy curved lines. Everything else in the second image (characters, poses, sizes, positions, colors, background) must stay exactly the same as the first.
 ```
 
-### 1-2. キバウチ・ユミテン・フブキヅノ（`zako-ice-2`。左から `kibauchi` `yumiten` `fubukizuno`）
+### 1-2. キバウチ・ユミテン・フブキヅノ（`zako-ice-2`。左から `kibauchi` `yumiten` `fubukizuno`）：**緑の背景**
 
 ```
 Use exactly the same art style as the attached image (outline, shading, colors, level of detail). Use the attached image only as a style reference: do not copy its character's pose or body direction.
 Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
 A character sheet of three different original animal monsters from a frozen ice fortress for a kids' RPG, side by side in one wide horizontal 16:9 image. Each one is a real animal with a fun twist from this place, not an object with a face. All designs are original. Every animal has the correct number of legs, arms and wings for its kind, and no extra limbs. Divide the image into three equal columns and put exactly one monster in the center of each column. Each monster is full body, about 75% of the image height, drawn at the same scale and with the same amount of detail as a single character illustration. Give each monster its own pose, body direction and silhouette, different from the attached character and from each other (for example one turned to the left, one facing the front, one turned to the right, with different actions). The monsters must not touch or overlap, and no part of a monster (tails, wings, horns, tools) may cross into the next column; leave a wide gap of empty background (at least 8% of the image width) between them and around the edges.
-Left: a walrus with warm brown skin and long cream tusks, holding a big hammer made of ice (drawn in white and silver, no blue), a strong confident stance.
-Center: a white marten with a long slim body holding a bow made of ice (drawn in white, silver and pale gold, no blue), aiming carefully, cool focused eyes.
-Right: a big bighorn sheep with brown fur and huge curled horns, wearing armor made of ice (drawn in white and silver, no blue), charging forward.
+Left: a walrus with warm brown skin and long cream tusks, holding a big hammer made of ice (clear pale icy blue with white highlights), a strong confident stance.
+Center: a white marten with a long slim body holding a bow made of ice (clear pale icy blue with white highlights), aiming carefully, cool focused eyes.
+Right: a big bighorn sheep with brown fur and huge curled horns, wearing armor made of ice (clear pale icy blue with white highlights), charging forward.
 Strength level: these monsters live in the fourteenth area of a sixteen-area adventure, near the end, so they look powerful and impressive: heroic, cool and strong, clearly tougher than the monsters of the area before, but still friendly for kids and never scary. They are the middle monsters of this area: a little bigger and better equipped than the first group.
-Do not use any blue, cyan or purple colors on the monsters. Shade white or pale fur and feathers with warm cream and light warm gray, never with blue.
-Background: one flat, solid, pure blue color (#0050FF) only, everywhere around and between the monsters. No gradient, no floor, no cast shadow, no dividing lines, no other objects.
+Do not use any green, lime or yellow-green colors on the monsters (blue, teal, gold, white and warm colors are fine). Keep the edges clean, with no green glow or green tint on the outlines.
+Background: one flat, solid, pure green color (#00FF00) only, everywhere around and between the monsters. No gradient, no floor, no cast shadow, no dividing lines, no other objects.
 After you finish this image, also give me a second image: an edit of that exact same image where only the eyes of all three characters are gently closed, like happy curved lines. Everything else in the second image (characters, poses, sizes, positions, colors, background) must stay exactly the same as the first.
 ```
 
-### 1-3. ツノナイト・ヒョウガグマ・オオキバ（`zako-ice-3`。左から `tsunonaito` `hyougaguma` `ookiba`）
+### 1-3. ツノナイト・ヒョウガグマ・オオキバ（`zako-ice-3`。左から `tsunonaito` `hyougaguma` `ookiba`）：**緑の背景**
 
 ```
 Use exactly the same art style as the attached image (outline, shading, colors, level of detail). Use the attached image only as a style reference: do not copy its character's pose or body direction.
 Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
 A character sheet of three different original animal monsters from a frozen ice fortress for a kids' RPG, side by side in one wide horizontal 16:9 image. Each one is a real animal with a fun twist from this place, not an object with a face. All designs are original. Every animal has the correct number of legs, arms and wings for its kind, and no extra limbs. Divide the image into three equal columns and put exactly one monster in the center of each column. Each monster is full body, about 75% of the image height, drawn at the same scale and with the same amount of detail as a single character illustration. Give each monster its own pose, body direction and silhouette, different from the attached character and from each other (for example one turned to the left, one facing the front, one turned to the right, with different actions). The monsters must not touch or overlap, and no part of a monster (tails, wings, horns, tools) may cross into the next column; leave a wide gap of empty background (at least 8% of the image width) between them and around the edges.
-Left: a reindeer knight with brown fur and big antlers made of ice (drawn in white and silver, no blue), a silver saddle cloth with red trim, rearing up bravely.
-Center: a big polar bear in heavy glacier armor (drawn in white, silver and pale gold, no blue), standing on its hind legs with a powerful stance.
+Left: a reindeer knight with brown fur and big antlers made of ice (clear pale icy blue with white highlights), a silver saddle cloth with red trim, rearing up bravely.
+Center: a big polar bear in heavy glacier armor (clear pale icy blue with white highlights), standing on its hind legs with a powerful stance.
 Right: a huge woolly mammoth with long reddish-brown fur and long curved tusks with silver caps, guarding a gate with silver armor on its head, mighty and calm.
 Strength level: these monsters live in the fourteenth area of a sixteen-area adventure, near the end, so they look powerful and impressive: heroic, cool and strong, clearly tougher than the monsters of the area before, but still friendly for kids and never scary. They are the strongest small monsters of this area: the biggest bodies and the most gear, clearly stronger-looking than the other monsters of this area.
-Do not use any blue, cyan or purple colors on the monsters. Shade white or pale fur and feathers with warm cream and light warm gray, never with blue.
-Background: one flat, solid, pure blue color (#0050FF) only, everywhere around and between the monsters. No gradient, no floor, no cast shadow, no dividing lines, no other objects.
+Do not use any green, lime or yellow-green colors on the monsters (blue, teal, gold, white and warm colors are fine). Keep the edges clean, with no green glow or green tint on the outlines.
+Background: one flat, solid, pure green color (#00FF00) only, everywhere around and between the monsters. No gradient, no floor, no cast shadow, no dividing lines, no other objects.
 After you finish this image, also give me a second image: an edit of that exact same image where only the eyes of all three characters are gently closed, like happy curved lines. Everything else in the second image (characters, poses, sizes, positions, colors, background) must stay exactly the same as the first.
 ```
 
 ## 2. ぬし（4枚1組）
 
-### 2-1. シズカヅノ（`shizukazuno`・`shizukazuno-blink`）
+### 2-1. シズカヅノ（`shizukazuno`・`shizukazuno-blink`）：**緑の背景**
 
 **新しいチャット**で、見本に `content/art/raw/kumagon.jpg`（クマゴン） を添付する。2枚出たら1枚目を `shizukazuno`、2枚目を `shizukazuno-blink` で保存する。
 
 ```
 Use the attached image ONLY as a reference for the drawing style (outline, shading, colors, level of detail). The character must be completely different from the attached one: do not copy its body shape, pose, framing or composition. The design is original.
 Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
-The guardian (boss monster) of a frozen ice fortress: the calm, ice-cool master of the ice fortress, whom the hero's father could never beat. A huge white moose with a long face, big antlers made of ice (drawn in white, silver and pale gold, no blue), and calm, cool, focused eyes.
+The guardian (boss monster) of a frozen ice fortress: the calm, ice-cool master of the ice fortress, whom the hero's father could never beat. A huge white moose with a long face, big antlers made of ice (clear pale icy blue with white highlights), and calm, cool, focused eyes.
 Outfit and gear: a long dark red cloak with a silver clasp and silver trim, a silver chest plate covering the chest, silver bands on its arms. The upper body is fully clothed (no bare chest or belly).
-Pose: standing tall on its hind legs, body turned three-quarters to the right, raising a long ice staff (drawn in white and silver, no blue) in one hand and the other hand raised with the palm open in a calm, controlled gesture. Both arms are clearly away from the body, with blue background visible between the arms and the body.
-Strength level: this is the guardian of the fourteenth area of a sixteen-area adventure, so it looks bigger, more impressive and more powerful than the guardian of the area before, and clearly bigger and more imposing than every small monster of its own area. Still friendly for kids, never scary. Its face stays calm and cool, never angry. Draw all ice in white, silver and pale gold, never blue.
-Do not use any blue, cyan or purple colors on the character or its gear. Full body, centered, about 85% of the image height, with empty space around it. Square 1:1 image.
-Background: one flat, solid, pure blue color (#0050FF) only. No gradient, no floor, no cast shadow, no other objects.
+Pose: standing tall on its hind legs, body turned three-quarters to the right, raising a long ice staff (clear pale icy blue with white highlights) in one hand and the other hand raised with the palm open in a calm, controlled gesture. Both arms are clearly away from the body, with blue background visible between the arms and the body.
+Strength level: this is the guardian of the fourteenth area of a sixteen-area adventure, so it looks bigger, more impressive and more powerful than the guardian of the area before, and clearly bigger and more imposing than every small monster of its own area. Still friendly for kids, never scary. Its face stays calm and cool, never angry.
+Do not use any green, lime or yellow-green colors on the character or its gear (blue, gold, white and warm colors are fine), and keep the edges clean with no green glow. Full body, centered, about 85% of the image height, with empty space around it. Square 1:1 image.
+Background: one flat, solid, pure green color (#00FF00) only. No gradient, no floor, no cast shadow, no other objects.
 After you finish this image, also give me a second image: an edit of that exact same image where only the eyes are gently closed, like happy curved lines. Everything else in the second image (character, pose, size, position, colors, background) must stay exactly the same as the first.
 ```
 
@@ -77,7 +78,7 @@ After you finish this image, also give me a second image: an edit of that exact 
 同じチャットの続きで、**2-1 の1枚目（目を開けた絵）を添付**する。
 
 ```
-Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors and the same flat blue background. Remove only the two raised arms completely (from the shoulders), together with the ice staff, and fill the shoulders and the sides of the body naturally, as if those arms were not there. Everything else (the face, the antlers, the cloak, the chest plate and the legs) stays exactly as it is. Do not move, redraw or add anything else.
+Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors and the same flat green background. Remove only the two raised arms completely (from the shoulders), together with the ice staff, and fill the shoulders and the sides of the body naturally, as if those arms were not there. Everything else (the face, the antlers, the cloak, the chest plate and the legs) stays exactly as it is. Do not move, redraw or add anything else.
 ```
 
 ### 2-3. やられた顔（`shizukazuno-defeated`）
@@ -85,20 +86,20 @@ Edit the attached image. Keep everything exactly the same: the same character, p
 同じチャットの続きで、**2-1 の1枚目を添付**する。
 
 ```
-Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors, antlers, cloak, chest plate, ice staff and the same flat blue background. Change only the face: make it look defeated in a funny, kid-friendly way: dizzy swirly eyes, mouth open in a wobbly "oops" shape, one small white sweat drop (not blue). Do not move, redraw or add anything else.
+Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors, antlers, cloak, chest plate, ice staff and the same flat green background. Change only the face: make it look defeated in a funny, kid-friendly way: dizzy swirly eyes, mouth open in a wobbly "oops" shape, one small light blue sweat drop. Do not move, redraw or add anything else.
 ```
 
-## 3. レア：キラオコ（`rare-ice`・`rare-ice-blink`）
+## 3. レア：キラオコ（`rare-ice`・`rare-ice-blink`）：**緑の背景**
 
 **新しいチャット**で、見本に `content/art/raw/kinokon.jpg`（キノコン） を添付する。1体を1枚（1:1）。
 
 ```
 Use exactly the same art style as the attached image (outline, shading, colors, level of detail). Use the attached image only as a style reference: do not copy its character's pose or body direction. The design is original.
 Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
-One rare, lucky monster from a frozen ice fortress that players are excited to find: a small white ermine with a tiny sparkling crown of clear diamonds (drawn with white and gold sparkles, no blue), a black tail tip, standing up proudly with a sweet smile. It looks precious like a little treasure, with a soft golden rim light and a few tiny golden sparkles floating close around its body. Rare monsters stay small, cute and delicate in every area. It has the correct number of legs, arms and wings for its kind.
+One rare, lucky monster from a frozen ice fortress that players are excited to find: a small white ermine with a tiny sparkling crown of pale icy-blue crystals, a black tail tip, standing up proudly with a sweet smile. It looks precious like a little treasure, with a soft golden rim light and a few tiny golden sparkles floating close around its body. Rare monsters stay small, cute and delicate in every area. It has the correct number of legs, arms and wings for its kind.
 Full body, centered, about 70% of the image height, with empty space around it. Square 1:1 image.
-Do not use any blue, cyan or purple colors on the monster. Shade white or pale fur and feathers with warm cream and light warm gray, never with blue.
-Background: one flat, solid, pure blue color (#0050FF) only. No gradient, no floor, no cast shadow, no other objects.
+Do not use any green, lime or yellow-green colors on the monster (blue, teal, gold, white and warm colors are fine). Keep the edges clean, with no green glow or green tint on the outlines.
+Background: one flat, solid, pure green color (#00FF00) only. No gradient, no floor, no cast shadow, no other objects.
 After you finish this image, also give me a second image: an edit of that exact same image where only the eyes are gently closed, like happy curved lines. Everything else in the second image (character, pose, size, position, colors, background) must stay exactly the same as the first.
 ```
 

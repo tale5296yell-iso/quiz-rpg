@@ -1,8 +1,9 @@
 # エリア16 魔王の城 の絵の指示文（`castle`）
 
 - 使い方・共通の決まりは [README.md](README.md)。顔ぶれ（名前・弱点・得意）は [../../monster-roster.md](../../monster-roster.md) の「エリア16」の表。ここの名前はすべて仮
-- 主な色（3体1枚の組の中で重ならないように決めた）：緑と赤と金／茶と赤と鉄／灰の石 → 黒茶と赤い旗／茶と赤のマント／赤茶のうろこと鉄 → 灰と金の盾／金茶と黒い鎧と金／白と金の燭台
+- 主な色（3体1枚の組の中で重ならないように決めた）：緑と赤と金／茶と赤と鉄／灰の石 → 黒茶と赤い旗／茶と青いマント／赤茶のうろこと鉄 → 灰と金の盾／金茶と黒い鎧と金／白と金の燭台
 - 注意：ガーゴヤギは石像の翼のヤギ。狛犬や妖怪の姿にしない（顔ぶれ表 8章）。カンムリジシは、シシオウ（エリア3）と見分けがつくよう、鎧の騎士で王冠は小さく、と書いた
+- 緑の背景（#00FF00）で作る絵：`zako-castle-2`（青を使う子がいるため。緑は使わない。取り込みでは緑を抜く。README の「緑の背景」）
 - 枚数：ザコ 3枚×2（目閉じは一括）、ぬし 4枚、レア 2枚、背景 7枚（ぬしは姿が決まってから。下の 4）
 
 ## 1. ザコ（3体ずつ1枚。目を閉じた絵も一括で出る）
@@ -24,18 +25,18 @@ Background: one flat, solid, pure blue color (#0050FF) only, everywhere around a
 After you finish this image, also give me a second image: an edit of that exact same image where only the eyes of all three characters are gently closed, like happy curved lines. Everything else in the second image (characters, poses, sizes, positions, colors, background) must stay exactly the same as the first.
 ```
 
-### 1-2. ハタノシシ・マントワシ・リュウヘイ（`zako-castle-2`。左から `hatanoshishi` `mantowashi` `ryuhei`）
+### 1-2. ハタノシシ・マントワシ・リュウヘイ（`zako-castle-2`。左から `hatanoshishi` `mantowashi` `ryuhei`）：**緑の背景**
 
 ```
 Use exactly the same art style as the attached image (outline, shading, colors, level of detail). Use the attached image only as a style reference: do not copy its character's pose or body direction.
 Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
 A character sheet of three different original animal monsters from the demon king's grand castle for a kids' RPG, side by side in one wide horizontal 16:9 image. Each one is a real animal with a fun twist from this place, not an object with a face. All designs are original. Every animal has the correct number of legs, arms and wings for its kind, and no extra limbs. Divide the image into three equal columns and put exactly one monster in the center of each column. Each monster is full body, about 75% of the image height, drawn at the same scale and with the same amount of detail as a single character illustration. Give each monster its own pose, body direction and silhouette, different from the attached character and from each other (for example one turned to the left, one facing the front, one turned to the right, with different actions). The monsters must not touch or overlap, and no part of a monster (tails, wings, horns, tools) may cross into the next column; leave a wide gap of empty background (at least 8% of the image width) between them and around the edges.
 Left: a wild boar with dark brown bristly fur wearing iron armor, holding up a tall castle banner on a pole with a simple red-and-gold pattern (no letters), a bold march.
-Center: an eagle knight with brown feathers wearing silver armor and a long red cape with a simple golden crest, wings half open, a noble look.
+Center: an eagle knight with brown feathers wearing silver armor and a long royal blue cape with a simple golden crest, wings half open, a noble look.
 Right: a dragon soldier with dark red scales and a cream belly, wearing iron armor and a horned helmet, holding a long halberd, a strong confident stance (not scary).
 Strength level: these monsters live in the sixteenth area of a sixteen-area adventure, near the end, so they look powerful and impressive: heroic, cool and strong, clearly tougher than the monsters of the area before, but still friendly for kids and never scary. These are the strongest-looking monsters of the whole adventure. They are the middle monsters of this area: a little bigger and better equipped than the first group.
-Do not use any blue, cyan or purple colors on the monsters. Shade white or pale fur and feathers with warm cream and light warm gray, never with blue.
-Background: one flat, solid, pure blue color (#0050FF) only, everywhere around and between the monsters. No gradient, no floor, no cast shadow, no dividing lines, no other objects.
+Do not use any green, lime or yellow-green colors on the monsters (blue, teal, gold, white and warm colors are fine). Keep the edges clean, with no green glow or green tint on the outlines.
+Background: one flat, solid, pure green color (#00FF00) only, everywhere around and between the monsters. No gradient, no floor, no cast shadow, no dividing lines, no other objects.
 After you finish this image, also give me a second image: an edit of that exact same image where only the eyes of all three characters are gently closed, like happy curved lines. Everything else in the second image (characters, poses, sizes, positions, colors, background) must stay exactly the same as the first.
 ```
 

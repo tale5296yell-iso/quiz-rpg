@@ -1,7 +1,8 @@
 # エリア12 おもちゃの国 の絵の指示文（`toy`）
 
 - 使い方・共通の決まりは [README.md](README.md)。顔ぶれ（名前・弱点・得意）は [../../monster-roster.md](../../monster-roster.md) の「エリア12」の表。ここの名前はすべて仮
-- 主な色（3体1枚の組の中で重ならないように決めた）：黒白と赤黄／赤茶と木／黄とブリキ → 黒白と赤黄／灰と原色の積み木／緑と赤 → ピンクと赤金／茶とブリキ／茶とつぎはぎ
+- 主な色（3体1枚の組の中で重ならないように決めた）：黒白と赤黄／赤茶と木／黄とブリキ → 黒白と赤黄／灰と原色の積み木／緑と赤 → ピンクと赤金／青いブリキと赤／茶とつぎはぎ
+- 緑の背景（#00FF00）で作る絵：`zako-toy-3`（青を使う子がいるため。緑は使わない。取り込みでは緑を抜く。README の「緑の背景」）
 - 枚数：ザコ 3枚×2（目閉じは一括）、ぬし 4枚、レア 2枚、背景 7枚
 
 ## 1. ザコ（3体ずつ1枚。目を閉じた絵も一括で出る）
@@ -38,18 +39,18 @@ Background: one flat, solid, pure blue color (#0050FF) only, everywhere around a
 After you finish this image, also give me a second image: an edit of that exact same image where only the eyes of all three characters are gently closed, like happy curved lines. Everything else in the second image (characters, poses, sizes, positions, colors, background) must stay exactly the same as the first.
 ```
 
-### 1-3. キシャブー・ブリキナイト・ツギハギ（`zako-toy-3`。左から `kishabu` `burikinaito` `tsugihagi`）
+### 1-3. キシャブー・ブリキナイト・ツギハギ（`zako-toy-3`。左から `kishabu` `burikinaito` `tsugihagi`）：**緑の背景**
 
 ```
 Use exactly the same art style as the attached image (outline, shading, colors, level of detail). Use the attached image only as a style reference: do not copy its character's pose or body direction.
 Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
 A character sheet of three different original animal monsters from a cheerful toy kingdom for a kids' RPG, side by side in one wide horizontal 16:9 image. Each one is a real animal with a fun twist from this place, not an object with a face. All designs are original. Every animal has the correct number of legs, arms and wings for its kind, and no extra limbs. Divide the image into three equal columns and put exactly one monster in the center of each column. Each monster is full body, about 75% of the image height, drawn at the same scale and with the same amount of detail as a single character illustration. Give each monster its own pose, body direction and silhouette, different from the attached character and from each other (for example one turned to the left, one facing the front, one turned to the right, with different actions). The monsters must not touch or overlap, and no part of a monster (tails, wings, horns, tools) may cross into the next column; leave a wide gap of empty background (at least 8% of the image width) between them and around the edges.
 Left: a pink pig riding a red-and-gold toy steam locomotive with small wheels, pulling the whistle cord, a confident grin.
-Center: an echidna wearing shiny tin-plate knight armor with a red plume, holding a toy wooden sword and a round tin shield, its spines sticking out of the armor, a brave pose.
-Right: a big strong bear with brown fur and a few stitched patches, wearing a long patchwork cape of colorful fabrics, standing tall with a strong, warm smile.
+Center: an echidna wearing shiny blue-painted tin-plate knight armor with a red plume, holding a toy wooden sword and a round blue tin shield with a yellow star, its spines sticking out of the armor, a brave pose.
+Right: a big strong bear with brown fur and a few stitched patches, wearing a long patchwork cape of red, yellow, orange and cream fabrics, standing tall with a strong, warm smile.
 Strength level: these monsters live in the twelfth area of a sixteen-area adventure, so cool now wins over cute: sharp confident eyes, armor, horns or gear, strong poses, clearly tougher than the monsters of the area before, but still friendly for kids and never scary. The mood is cheerful and playful, but they must not look weaker than the monsters of the eleventh area. They are the strongest small monsters of this area: the biggest bodies and the most gear, clearly stronger-looking than the other monsters of this area.
-Do not use any blue, cyan or purple colors on the monsters. Shade white or pale fur and feathers with warm cream and light warm gray, never with blue.
-Background: one flat, solid, pure blue color (#0050FF) only, everywhere around and between the monsters. No gradient, no floor, no cast shadow, no dividing lines, no other objects.
+Do not use any green, lime or yellow-green colors on the monsters (blue, teal, gold, white and warm colors are fine). Keep the edges clean, with no green glow or green tint on the outlines.
+Background: one flat, solid, pure green color (#00FF00) only, everywhere around and between the monsters. No gradient, no floor, no cast shadow, no dividing lines, no other objects.
 After you finish this image, also give me a second image: an edit of that exact same image where only the eyes of all three characters are gently closed, like happy curved lines. Everything else in the second image (characters, poses, sizes, positions, colors, background) must stay exactly the same as the first.
 ```
 

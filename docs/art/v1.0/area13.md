@@ -1,25 +1,26 @@
 # エリア13 空の神殿 の絵の指示文（`sky`）
 
 - 使い方・共通の決まりは [README.md](README.md)。顔ぶれ（名前・弱点・得意）は [../../monster-roster.md](../../monster-roster.md) の「エリア13」の表。ここの名前はすべて仮
-- 主な色（3体1枚の組の中で重ならないように決めた）：黒白と赤と金／オレンジのしまと白い翼／白と金 → 金茶と白／白と金の竪琴／黒白と青銅 → 温かい灰と金の稲妻／金茶と金／白と金の角
+- 主な色（3体1枚の組の中で重ならないように決めた）：青と白と赤／オレンジのしまと白い翼／白と金 → 金茶と白／白と金の竪琴／黒白と青銅 → 温かい灰と金の稲妻／金茶と金／白と金の角
+- 緑の背景（#00FF00）で作る絵：`zako-sky-1`（青を使う子がいるため。緑は使わない。取り込みでは緑を抜く。README の「緑の背景」）
 - 枚数：ザコ 3枚×2（目閉じは一括）、ぬし 4枚、レア 2枚、背景 7枚
 
 ## 1. ザコ（3体ずつ1枚。目を閉じた絵も一括で出る）
 
 どれも **新しいチャット**で、見本に `content/art/raw/kinokon.jpg`（キノコン） を添付する。2枚出たら、1枚目を `zako-sky-<番号>`、2枚目（目を閉じた絵）を `zako-sky-<番号>-blink` で保存する。
 
-### 1-1. ソラツバメ・ツバサネコ・ハネウマ（`zako-sky-1`。左から `soratsubame` `tsubasaneko` `haneuma`）
+### 1-1. ソラツバメ・ツバサネコ・ハネウマ（`zako-sky-1`。左から `soratsubame` `tsubasaneko` `haneuma`）：**緑の背景**
 
 ```
 Use exactly the same art style as the attached image (outline, shading, colors, level of detail). Use the attached image only as a style reference: do not copy its character's pose or body direction.
 Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
 A character sheet of three different original animal monsters from a temple high above the clouds for a kids' RPG, side by side in one wide horizontal 16:9 image. Each one is a real animal with a fun twist from this place, not an object with a face. All designs are original. Every animal has the correct number of legs, arms and wings for its kind, and no extra limbs. Divide the image into three equal columns and put exactly one monster in the center of each column. Each monster is full body, about 75% of the image height, drawn at the same scale and with the same amount of detail as a single character illustration. Give each monster its own pose, body direction and silhouette, different from the attached character and from each other (for example one turned to the left, one facing the front, one turned to the right, with different actions). The monsters must not touch or overlap, and no part of a monster (tails, wings, horns, tools) may cross into the next column; leave a wide gap of empty background (at least 8% of the image width) between them and around the edges.
-Left: a swallow with glossy black back feathers, a white belly and a red throat, a golden temple emblem necklace, swooping fast with sharp confident eyes.
+Left: a swallow with glossy deep blue back feathers, a white belly and a red throat, a golden temple emblem necklace, swooping fast with sharp confident eyes.
 Center: a big cat with orange tabby fur and two large white feathered wings on its back, four legs and two wings, leaping from a pillar with a bold grin.
 Right: a horse with a white coat, a flowing golden mane and two large white feathered wings, four legs and two wings, rearing up heroically.
 Strength level: these monsters live in the thirteenth area of a sixteen-area adventure, near the end, so they look powerful and impressive: heroic, cool and strong, clearly tougher than the monsters of the area before, but still friendly for kids and never scary. They are the weakest monsters of this area: the lightest bodies and the least gear.
-Do not use any blue, cyan or purple colors on the monsters. Shade white or pale fur and feathers with warm cream and light warm gray, never with blue.
-Background: one flat, solid, pure blue color (#0050FF) only, everywhere around and between the monsters. No gradient, no floor, no cast shadow, no dividing lines, no other objects.
+Do not use any green, lime or yellow-green colors on the monsters (blue, teal, gold, white and warm colors are fine). Keep the edges clean, with no green glow or green tint on the outlines.
+Background: one flat, solid, pure green color (#00FF00) only, everywhere around and between the monsters. No gradient, no floor, no cast shadow, no dividing lines, no other objects.
 After you finish this image, also give me a second image: an edit of that exact same image where only the eyes of all three characters are gently closed, like happy curved lines. Everything else in the second image (characters, poses, sizes, positions, colors, background) must stay exactly the same as the first.
 ```
 

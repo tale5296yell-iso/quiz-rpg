@@ -1106,8 +1106,9 @@
 .clr-hero {
   position: relative;
   flex: 1 1 0;
-  /* 行が多くても、ボスが見える高さを残す（いその指摘 2026-12-11。点のように小さかった） */
-  min-height: 190px;
+  /* 行が多くても、ボスが見える高さを残す（いその指摘 2026-12-11。点のように小さかった）。ふだんは残りの高さを全部使う。
+     下限は、行がいちばん多いとき（3匹のレベルアップ・ミッション）でも1画面に収まる高さ（同日、［次へ］の段をなくした） */
+  min-height: 140px;
   margin: 0;
   display: flex;
   flex-direction: column;
@@ -1145,6 +1146,16 @@
 .clr-card {
   gap: 10px;
   padding: 14px;
+}
+/* 窓ぜんたいを押して次へ（ボタンの段をなくした。いその指摘 2026-12-11）。押し場所は行の上に重ね、右下の「次へ ▼」の分だけ下をあける */
+/* 短い画面の .clr-card の余白より強く（右下の「次へ ▼」の分） */
+.clr-card.clr-card-next {
+  padding-bottom: 24px;
+  cursor: pointer;
+}
+.clr-card-next .clr-next {
+  z-index: 5;
+  padding: 0 14px 3px;
 }
 .clr-gain {
   display: grid;
@@ -1250,7 +1261,7 @@
     font-size: 24px;
   }
   .clr-hero {
-    min-height: 160px;
+    min-height: 130px;
   }
   .clr-hero .over-head {
     font-size: 16px;
@@ -1728,6 +1739,47 @@
   font-size: 11px;
   color: #c8ffd0;
   white-space: nowrap;
+}
+/* 全員が上がったときの、次のレベルまで（顔の下にまとめる。いその指摘 2026-12-11） */
+.clr-lvmany-next {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  width: 100%;
+  margin-top: 4px;
+}
+.clr-lvmany-next .nlv-bar {
+  width: 100%;
+}
+.clr-lvmany-next .nlv-rest {
+  font-size: 11px;
+}
+/* 顔の下に次のレベルまでをまとめたときは、全体を詰める（クリアの画面を1画面に収める） */
+.clr-lvmany-merged {
+  padding: 6px 8px 8px;
+}
+.clr-lvmany-merged .clr-lvmany-title {
+  font-size: 15px;
+  line-height: 1.3;
+}
+.clr-lvmany-merged .clr-lvmany-list {
+  margin-top: 4px;
+}
+.clr-lvmany-merged .clr-lvmany-item {
+  gap: 0;
+}
+.clr-lvmany-merged .clr-mark-face {
+  width: 42px;
+  height: 42px;
+  margin-bottom: 7px;
+}
+.clr-lvmany-merged .clr-lvmany-name {
+  font-size: 12px;
+  line-height: 1.35;
+}
+.clr-lvmany-merged .clr-lvmany-sub,
+.clr-lvmany-merged .nlv-rest {
+  line-height: 1.25;
 }
 
 /* 次のレベルまで：2匹以上は横に並べた1段（いその指摘。クリアの画面がはみ出さないように） */

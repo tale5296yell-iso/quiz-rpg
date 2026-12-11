@@ -79,7 +79,7 @@ async function clearArea(page: Page, c: BossCase): Promise<void> {
   expect(cleared, `${c.name}のボスを倒してクリアの画面（${MAX_STEPS} 手以内）`).toBe(true)
   await page.waitForTimeout(CLEAR_ROWS_MS)
   await page.screenshot({ path: `${shots}-02-clear.png` })
-  await page.locator('.over-screen .cbtn-primary').last().click()
+  await page.locator('.clr-next').click()
   await expect(page.locator('.map-screen')).toBeVisible({ timeout: 15_000 })
   await transitionDone(page)
   await settle(page)

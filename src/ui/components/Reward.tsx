@@ -92,6 +92,29 @@ export function GainRow({
 }
 
 /** 次のレベルまで：仲間ごとの数と、今のレベルの中の進みのバー（育つ実感を目に見える形に。M15 の D8） */
+type Member = OutcomeView['members'][number]
+
+/** 次のレベルまでの一言（短い形は「あと N」） */
+function nextRest(member: Member, short: boolean): string {
+  return member.toNext === null
+    ? say(short ? OUTCOME.maxLevelShort : OUTCOME.maxLevel)
+    : say(short ? OUTCOME.nextLevelShort : OUTCOME.nextLevel, { exp: member.toNext })
+}
+
+/** 今のレベルの中の進みのバー */
+function LevelBar({ progress }: { readonly progress: number }) {
+  return (
+    <span
+      className="nlv-bar"
+      role="img"
+      aria-label={`${Math.round(progress * 100)}%`}
+      style={{ '--p': progress } as CSSProperties}
+    >
+      <i />
+    </span>
+  )
+}
+
 export function NextLevelBar({
   member,
   mode,
@@ -105,10 +128,7 @@ export function NextLevelBar({
   readonly compact?: boolean
 }) {
   const progress = member.progress
-  const rest =
-    member.toNext === null
-      ? say(compact ? OUTCOME.maxLevelShort : OUTCOME.maxLevel)
-      : say(compact ? OUTCOME.nextLevelShort : OUTCOME.nextLevel, { exp: member.toNext })
+  const rest = nextRest(member, compact)
   return (
     <div className={compact ? 'nlv nlv-compact' : 'nlv'} style={compact ? undefined : rowDelay(d)}>
       <span className="nlv-label ruby-lines">
@@ -122,16 +142,7 @@ export function NextLevelBar({
           </>
         )}
       </span>
-      {progress === null ? null : (
-        <span
-          className="nlv-bar"
-          role="img"
-          aria-label={`${Math.round(progress * 100)}%`}
-          style={{ '--p': progress } as CSSProperties}
-        >
-          <i />
-        </span>
-      )}
+      {progress === null ? null : <LevelBar progress={progress} />}
       {compact ? (
         <span className="nlv-rest ruby-lines">
           <Ruby text={rest} mode={mode} />
@@ -168,11 +179,18 @@ export function growthRows(
         title={<Ruby text={say(OUTCOME.exp, { exp: options.exp })} mode={mode} />}
       />
     ) : null
+  // 2匹以上が上がり、つれている全員が上がったら、次のレベルまでのバーも顔の下にまとめる（同じ顔ぶれを2段に並べない。
+  // クリアの画面を1画面に収める。いその指摘 2026-12-11）
+  const merged =
+    view.levelUps.length >= 2 &&
+    view.members.length === view.levelUps.length &&
+    view.members.every((m) => view.levelUps.some((u) => u.id === m.id))
   const levels =
     view.levelUps.length >= 2 ? (
       <LevelUpMany
         key="lv-many"
         ups={view.levelUps}
+        members={merged ? view.members : []}
         mode={mode}
         catalog={options.catalog}
         d={d++}
@@ -249,16 +267,15 @@ export function growthRows(
       </div>
     ) : null
   // 2匹以上なら、名前・棒・「あと N」を横に並べた1段にする（クリアの画面がはみ出さないように。いその指摘）
-  const next =
-    view.members.length >= 2 ? (
-      <div key="next-many" className="nlv-many" style={rowDelay(d++)}>
-        {view.members.map((m) => (
-          <NextLevelBar key={`next-${m.id}`} member={m} mode={mode} d={0} compact />
-        ))}
-      </div>
-    ) : (
-      view.members.map((m) => <NextLevelBar key={`next-${m.id}`} member={m} mode={mode} d={d++} />)
-    )
+  const next = merged ? null : view.members.length >= 2 ? (
+    <div key="next-many" className="nlv-many" style={rowDelay(d++)}>
+      {view.members.map((m) => (
+        <NextLevelBar key={`next-${m.id}`} member={m} mode={mode} d={0} compact />
+      ))}
+    </div>
+  ) : (
+    view.members.map((m) => <NextLevelBar key={`next-${m.id}`} member={m} mode={mode} d={d++} />)
+  )
   return {
     rows: (
       <>
@@ -274,8 +291,32 @@ export function growthRows(
 }
 
 /** ごほうびの窓（1つだけ） */
-export function RewardCard({ children }: { readonly children: ReactNode }) {
-  return <Window className="reward clr-card">{children}</Window>
+/** 窓ぜんたいを押して次へ進む（クリアの画面。ボタンの段をなくした。いその指摘 2026-12-11） */
+export type CardNext = { readonly label: ReactNode; readonly onNext: () => void }
+
+export function RewardCard({
+  children,
+  next = null,
+}: {
+  readonly children: ReactNode
+  readonly next?: CardNext | null
+}) {
+  return (
+    <Window className={`reward clr-card ${next === null ? '' : 'clr-card-next'}`}>
+      {children}
+      {next === null ? null : (
+        // 窓ぜんたいを覆う透明なボタン（戦闘の窓の［次へ ▼］と同じ作り。battle.css の .msg-next）
+        <button type="button" className="msg-next clr-next" onClick={next.onNext}>
+          <span className="msg-next-label">
+            {next.label}
+            <i className="msg-next-arrow" aria-hidden="true">
+              ▼
+            </i>
+          </span>
+        </button>
+      )}
+    </Window>
+  )
 }
 
 /** 記録の枠。しんきろく なら札を付けて光らせる */
@@ -381,45 +422,63 @@ export function DealtBar({
  */
 function LevelUpMany({
   ups,
+  members,
   mode,
   catalog,
   d,
 }: {
   readonly ups: OutcomeView['levelUps']
+  /** 顔の下に次のレベルまでを出す仲間（空なら出さない） */
+  readonly members: OutcomeView['members']
   readonly mode: DisplayMode
   readonly catalog: ArtCatalog
   readonly d: number
 }) {
   return (
-    <div className="clr-gain clr-gain-lv clr-lvmany" style={rowDelay(d)}>
+    <div
+      className={`clr-gain clr-gain-lv clr-lvmany ${members.length > 0 ? 'clr-lvmany-merged' : ''}`}
+      style={rowDelay(d)}
+    >
       <b className="clr-lvmany-title ruby-lines">
         <Ruby text={say(OUTCOME.levelUpMany)} mode={mode} />
       </b>
       <ul className="clr-lvmany-list">
-        {ups.map((u) => (
-          <li key={u.id} className="clr-lvmany-item">
-            <span className="clr-mark clr-mark-face">
-              {u.monster === null ? null : (
-                <MonsterFace
-                  art={u.monster.art}
-                  catalog={catalog}
-                  label={toPlainText(u.monster.name)}
-                  className="face-art face-emoji"
+        {ups.map((u) => {
+          const member = members.find((m) => m.id === u.id)
+          return (
+            <li key={u.id} className="clr-lvmany-item">
+              <span className="clr-mark clr-mark-face">
+                {u.monster === null ? null : (
+                  <MonsterFace
+                    art={u.monster.art}
+                    catalog={catalog}
+                    label={toPlainText(u.monster.name)}
+                    className="face-art face-emoji"
+                  />
+                )}
+                <b className="clr-face-lv">Lv{u.to}</b>
+              </span>
+              <span className="clr-lvmany-name ruby-lines">
+                <Ruby text={u.name} mode={mode} />
+              </span>
+              <span className="clr-lvmany-sub ruby-lines">
+                <Ruby
+                  text={say(u.evolved ? OUTCOME.evolvedShort : OUTCOME.growth, { hp: u.maxHpGain })}
+                  mode={mode}
                 />
+              </span>
+              {member === undefined ? null : (
+                // 次のレベルまで（全員が上がったときだけ、ここにまとめる）
+                <span className="clr-lvmany-next">
+                  {member.progress === null ? null : <LevelBar progress={member.progress} />}
+                  <span className="nlv-rest ruby-lines">
+                    <Ruby text={nextRest(member, true)} mode={mode} />
+                  </span>
+                </span>
               )}
-              <b className="clr-face-lv">Lv{u.to}</b>
-            </span>
-            <span className="clr-lvmany-name ruby-lines">
-              <Ruby text={u.name} mode={mode} />
-            </span>
-            <span className="clr-lvmany-sub ruby-lines">
-              <Ruby
-                text={say(u.evolved ? OUTCOME.evolvedShort : OUTCOME.growth, { hp: u.maxHpGain })}
-                mode={mode}
-              />
-            </span>
-          </li>
-        ))}
+            </li>
+          )
+        })}
       </ul>
     </div>
   )

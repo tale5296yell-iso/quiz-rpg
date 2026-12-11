@@ -168,7 +168,7 @@ test('森のクリア（本番のビルド） 375×667', async ({ page }) => {
     if (await page.locator('.clr:not(.stc)').isVisible()) {
       await page.waitForTimeout(CLEAR_ROWS_MS)
       await shotOnce('07-clear')
-      await page.locator('.over-screen .cbtn-primary').last().click()
+      await page.locator('.clr-next').click()
       await expect(page.locator('.map-screen')).toBeVisible({ timeout: 15_000 })
       cleared = true
       continue
@@ -293,7 +293,7 @@ test('森のクリア（本番のビルド） 375×667', async ({ page }) => {
   await settle(page)
   await expect(page.locator('[data-spot="forest"].spot-flag')).toBeVisible()
   // 地図の上の札は、いその Lv・HP の代わりに仲間の数（M19 の D12）
-  await expect(page.locator('.pchip')).toContainText(/なかま\s*1/)
+  await expect(page.locator('.pchip')).toContainText(/仲間\s*1/)
   // 洞窟は行ける（名前が見え、準備中の札はない。M16）。その先の行けないエリアは名前を伏せる（M14 の実機の指摘）。
   // はじめてのクリアの窓を閉じたので、「行けるように なった！」の窓は重ねて出ない（M16 の D4）
   await expect(page.locator('[data-spot="cave"]')).toContainText('洞窟')

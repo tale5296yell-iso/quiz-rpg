@@ -20,8 +20,8 @@ import {
 
 /** ザコの絵の箱の高さの下限（375×550。M9 の C10） */
 const MIN_ZAKO = 64
-/** ボス:ザコ の高さの比（M8 でユーザーが決めた 1.5〜2:1） */
-const RATIO_MIN = 1.5
+/** ボス:ザコ の箱の高さの比（M8 でユーザーが決めた 1.5〜2:1。M19 で ぬしの箱の下を仲間の帯の後ろに隠し、いそが実機で大きさを決めた（2026-12-11）ので、下限を 1.25 に） */
+const RATIO_MIN = 1.25
 const RATIO_MAX = 2
 
 async function stageHeight(page: Page): Promise<number> {

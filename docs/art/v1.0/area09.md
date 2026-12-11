@@ -82,10 +82,10 @@ Edit the attached image. Keep everything exactly the same: the same character, p
 
 ### 2-3. やられた顔（`shokan-defeated`）
 
-同じチャットの続きで、**2-1 の1枚目を添付**する。
+同じチャットの続きで、**2-1 の1枚目を添付**する。ぐるぐる目にせず、役と性格に合わせた負け顔にする。汗は白（水色・青にしない）。
 
 ```
-Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors, glasses, hat, robe, key, book, quill pen and the same flat blue background. Change only the face: make it look defeated in a funny, kid-friendly way: dizzy swirly eyes, mouth open in a wobbly "oops" shape, one small white sweat drop (not blue). Do not move, redraw or add anything else.
+Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors, glasses, hat, robe, key, book, quill pen and the same flat blue background. Change only the face: the flustered face of a great scholar who has just lost: eyes wide open behind the round glasses, eyebrows raised high, mouth open in surprise, as if saying "that is not in any book!". It looks like it lost a fair match: not hurt, not crying, not scary, and not silly (no swirly eyes). Add one small sweat drop on the forehead, drawn in pure white (not light blue, not blue). Do not move, redraw or add anything else.
 ```
 
 ## 3. レア：ルミフェレ（`rare-library`・`rare-library-blink`）：**緑の背景**

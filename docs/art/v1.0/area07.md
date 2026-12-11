@@ -82,10 +82,10 @@ Edit the attached image. Keep everything exactly the same: the same character, p
 
 ### 2-3. やられた顔（`takumin-defeated`）
 
-同じチャットの続きで、**2-1 の1枚目を添付**する。
+同じチャットの続きで、**2-1 の1枚目を添付**する。ぐるぐる目にせず、役と性格に合わせた負け顔にする。汗は白（水色・青にしない）。
 
 ```
-Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors, goggles, apron, tool belt, hammer, wrench and the same flat blue background. Change only the face: make it look defeated in a funny, kid-friendly way: dizzy swirly eyes, mouth open in a wobbly "oops" shape, one small white sweat drop (not blue). Do not move, redraw or add anything else.
+Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors, goggles, apron, tool belt, hammer, wrench and the same flat blue background. Change only the face: the stunned, impressed face of a master craftsman who has just been beaten: eyes wide open in surprise, eyebrows raised high, mouth open in a small "O", ears pressed back. It looks like it lost a fair match: not hurt, not crying, not scary, and not silly (no swirly eyes). Add one small sweat drop on the forehead, drawn in pure white (not light blue, not blue). Do not move, redraw or add anything else.
 ```
 
 ## 3. レア：オルゴリ（`rare-factory`・`rare-factory-blink`）

@@ -82,10 +82,10 @@ Edit the attached image. Keep everything exactly the same: the same character, p
 
 ### 2-3. やられた顔（`mikeondo-defeated`）
 
-同じチャットの続きで、**2-1 の1枚目を添付**する。
+同じチャットの続きで、**2-1 の1枚目を添付**する。ぐるぐる目にせず、役と性格に合わせた負け顔にする。汗は白（水色・青にしない）。
 
 ```
-Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors, headband, festival coat, sash, fan, bell and the same flat blue background. Change only the face: make it look defeated in a funny, kid-friendly way: dizzy swirly eyes, mouth open in a wobbly "oops" shape, one small white sweat drop (not blue). Do not move, redraw or add anything else.
+Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors, headband, festival coat, sash, fan, bell and the same flat blue background. Change only the face: the big theatrical "you got me!" face of a cheerful festival host who has lost: eyes squeezed shut, mouth wide open in a big laugh, whiskers drooping, ears tipped back. It looks like it lost a fair match: not hurt, not crying, not scary, and not silly (no swirly eyes). Add one small sweat drop on the forehead, drawn in pure white (not light blue, not blue). Do not move, redraw or add anything else.
 ```
 
 ## 3. レア：キンギョン（`rare-festival`・`rare-festival-blink`）：**緑の背景**

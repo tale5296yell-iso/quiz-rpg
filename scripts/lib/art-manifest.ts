@@ -33,6 +33,14 @@ export const ManifestSchema = z.strictObject({
        * 範囲の外は透明にしてから切り出す。同じ絵を使う組は、manifest の並び順が左から右（pnpm art --check が案を出す）
        */
       clipX: z.tuple([px, px.min(1)]).optional(),
+      /**
+       * 体のまわりに半透明の光のふちがある絵の、光の色（#rrggbb。レアの金の光）。
+       * 光に混ざった背景の青を取り除いて、この色の半透明にする。書かないと、光が灰色がかって見える
+       */
+      glow: z
+        .string()
+        .regex(/^#[0-9a-f]{6}$/, '光の色は #rrggbb（英小文字）で書きます')
+        .optional(),
     }),
   ),
   backdrops: z.array(

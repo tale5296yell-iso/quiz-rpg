@@ -619,7 +619,7 @@ Background outside the panel: one flat, solid, pure blue color (#0050FF) only. N
 
 - テーマ：南の果物の島。弱点の傾向は **たべもの・いきもの**（design.md 4章の表）
 - **v0.3 では使わない**。v1.0 の計画でエリア4を入れるときに読む。名前・弱点・出るステージは仮で、v1.0 の計画で決める（名前の重なりもそのとき調べる）
-- 絵は17枚そろっている（PC の `content/art/raw/`・プロジェクトファイル `art/raw/`。git にはまだ入っていない）：`zako-fruit-1〜3.jpg`・各 `-blink.jpg`、`kabaron.jpg`・`-blink`・`-noarms`・`-defeated`（どれも .jpg）、`bg-battle-fruit.jpg`・`bg-battle-fruit-lair.jpg`、`field-fruit-1〜4.jpg`、`sheet-fruit.jpg`
+- 絵は17枚そろっている（PC の `content/art/raw/`・プロジェクトファイル `art/raw/`。2026-12-13 にコミットした）：`zako-fruit-1〜3.jpg`・各 `-blink.jpg`、`kabaron.jpg`・`-blink`・`-noarms`・`-defeated`（どれも .jpg）、`bg-battle-fruit.jpg`・`bg-battle-fruit-lair.jpg`、`field-fruit-1〜4.jpg`、`sheet-fruit.jpg`
 
 **作り方で分かったこと（これからのエリアでも守る）**
 - **果物そのものに顔と手足を付けた形はやめる**（いそが「工夫がない」と却下。モモはお尻に見え、イチゴのつぶつぶは苦手）。**「その土地の生き物＋テーマの物のひとひねり」**にする（エリア2・3と同じ考え方）
@@ -982,7 +982,7 @@ No text, no letters, no numbers other than the single question mark, no watermar
 ### 6.1 M16・M17 への申し送り（絵がそろった時点の状態、2026-12-09）
 
 **置き場所とコミット**
-- 34枚は PC の `content/art/raw/` にある（プロジェクトファイル `art/raw/` にも同じもの）。**まだ git に入っていない**。M16・M17 で使う分を、いその許可を得てコミットする
+- 34枚は PC の `content/art/raw/` にある（プロジェクトファイル `art/raw/` にも同じもの）。**すべて git に入った**（M16・M17 と 2026-12-13）
 - 拡張子は jpg と png が混ざっている（Gemini の保存のまま）。manifest にはファイル名を正確に書く。一覧：
   - エリア2：`zako-cave-1〜3.jpg`・`zako-cave-1〜3-blink.jpg`、`oodakon.jpg`・`-blink.jpg`・`-noarms.jpg`・`-defeated.jpg`、`bg-battle-cave.png`・`bg-battle-cave-lair.jpg`、`field-cave-1.png`・`-2.png`・`-3.jpg`・`-4.png`、`sheet-cave.png`
   - エリア3：`zako-ruins-1.png`・`-1-blink.jpg`・`-2.png`・`-2-blink.jpg`・`-3.jpg`・`-3-blink.jpg`、`shishiou.jpg`・`-blink.jpg`・`-noarms.png`・`-defeated.jpg`、`bg-battle-ruins.jpg`・`bg-battle-ruins-lair.jpg`、`field-ruins-1〜4.jpg`、`sheet-ruins.jpg`
@@ -1044,11 +1044,12 @@ No text, no letters, no numbers other than the single question mark, no watermar
 - 右：キラリザ（砂漠の遺跡）。背中に宝石が並んだ金色のトカゲ。弱点の案は さんすう
 - 3種とも、金のふち光と小さな金のきらめきで、ふつうのザコと見分けられるようにした。M14.md 2章の5 のとおり、森・洞窟の2種は M16、遺跡の1種は M17 で入れる
 
-**作った絵**：`rare-sheet.jpg`・`rare-sheet-blink.jpg`（2720×1530。プロジェクトファイル `art/raw/`。PC の `content/art/raw/` へは PC がつながったら送る。**git にはまだ入っていない**）
+**作った絵**：`rare-sheet.jpg`・`rare-sheet-blink.jpg`（2720×1530。プロジェクトファイル `art/raw/`。`content/art/raw/` にコミット済み）
 - 体のある横の範囲（Claude が測った値）：左 148〜786、中 983〜1746、右 1898〜2573。すき間は 197px・152px で広い。目を閉じた絵は目のまわりだけが変わり、位置のずれはない
 - `clipX` の案：`yotsuban` [0, 884]、`shinjun` [884, 1822]、`kirariza` [1822, 2720]（すき間の真ん中）。crop は `pnpm art --check` の案を使う
 - 真珠は虹色の光沢で、ごく一部に青みがある。切り抜いて透けないか `/?art` で確かめる
 - きらめき（小さな金の星）は体から離れて浮いている。crop に入れるか消すかは M16 で決める
+- **金の光のふちが付いた版に差しかえた（いそ、2026-12-13）**：光は半透明なので、前の抜き方では背景の青が混ざって灰色に見えた。manifest に `"glow": "#ffe296"`（光の色）を足し、青を取り除いて金色に戻した（area-howto.md の 1.2）。薄い光まで入るように crop を広げた（ヨツバン [127, 288, 674, 940]・シンジュン [952, 342, 820, 899]・キラリザ [1851, 353, 743, 892]。`clipX` は同じ。`art.json` の目の位置は、同じ場所を指すように計算し直した）
 
 **①の文**（キノコンの絵を見本に添付する。保存名 `rare-sheet`）
 

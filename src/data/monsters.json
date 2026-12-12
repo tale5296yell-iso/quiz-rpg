@@ -13,7 +13,7 @@
     "hpType": "normal",
     "attackStyle": "leaf",
     "art": { "emoji": "🍄", "image": "kinokon" },
-    "description": "{森|もり}の あちこちに ひょっこり {生|は}えてくる。どこから {来|き}たのかは {誰|だれ}も {知|し}らない。"
+    "description": "{森|もり}の あちこちに ひょっこり {生|は}えてくる。{雨|あめ}が {降|ふ}った {次|つぎ}の {日|ひ}は、とくに {元気|げんき}。"
   },
   {
     "id": "mokomoko-forest",
@@ -29,7 +29,7 @@
     "hpType": "sturdy",
     "attackStyle": "strike",
     "art": { "emoji": "🐑", "image": "mokomoko" },
-    "description": "ふわふわの {毛|け}で、どんな {攻撃|こうげき}も ぽよんと {跳|は}ね{返|かえ}す…つもり。"
+    "description": "ふわふわの {毛|け}が {自慢|じまん}。さわると {気持|きも}ちよくて、{誰|だれ}でも {眠|ねむ}く なってしまう。"
   },
   {
     "id": "donguri-forest",
@@ -45,7 +45,7 @@
     "hpType": "normal",
     "attackStyle": "strike",
     "art": { "emoji": "🌰", "image": "donguri" },
-    "description": "{秋|あき}に なると {仲間|なかま}が どんどん {増|ふ}える。{転|ころ}がって {逃|に}げるのが {得意|とくい}。"
+    "description": "{秋|あき}に なると {木|き}の {上|うえ}から {落|お}ちてくる。{坂道|さかみち}を {見|み}つけると、すぐ {転|ころ}がって {遊|あそ}ぶ。"
   },
   {
     "id": "hanapyon-forest",
@@ -61,7 +61,7 @@
     "hpType": "frail",
     "attackStyle": "leaf",
     "art": { "emoji": "🌼", "image": "hanapyon" },
-    "description": "{朝|あさ}は つぼみ、{昼|ひる}は {満開|まんかい}。{機嫌|きげん}で {色|いろ}が {変|か}わる。"
+    "description": "{頭|あたま}の {花|はな}は、お{昼|ひる}に なると {満開|まんかい}。お{日|ひ}さまの {下|した}で はね{回|まわ}るのが {大好|だいす}き。"
   },
   {
     "id": "maimain-forest",
@@ -77,7 +77,7 @@
     "hpType": "sturdy",
     "attackStyle": "water",
     "art": { "emoji": "🐌", "image": "maimain" },
-    "description": "{曇|くも}りの {日|ひ}は そわそわ。{明日|あした}の {天気|てんき}が {分|わ}かるらしい。"
+    "description": "{背中|せなか}の {殻|から}は {自分|じぶん}の {家|いえ}。{雨|あめ}が {降|ふ}ると うれしくて、{散歩|さんぽ}に {出|で}かける。"
   },
   {
     "id": "fukuron-forest",
@@ -93,7 +93,7 @@
     "hpType": "frail",
     "attackStyle": "wind",
     "art": { "emoji": "🦉", "image": "fukuron" },
-    "description": "{夜|よる}の {森|もり}で {誰|だれ}かに {問|と}いかけを しては、{一人|ひとり}で {笑|わら}っている。"
+    "description": "{昼|ひる}は うとうと、{夜|よる}に なると {元気|げんき}。{暗|くら}い {森|もり}でも {遠|とお}くまで よく {見|み}える。"
   },
   {
     "id": "nossori-forest",
@@ -109,7 +109,7 @@
     "hpType": "sturdy",
     "attackStyle": "strike",
     "art": { "emoji": "🐢", "image": "nossori" },
-    "description": "とても {長生|ながい}き。{森|もり}が できる {前|まえ}の ことも {覚|おぼ}えている。"
+    "description": "とても {長生|ながい}き。じっと している {間|あいだ}に、{背中|せなか}に {花|はな}が {咲|さ}いてしまった。"
   },
   {
     "id": "bunbun-forest",
@@ -125,7 +125,7 @@
     "hpType": "frail",
     "attackStyle": "slash",
     "art": { "emoji": "🐝", "image": "bunbun" },
-    "description": "{巣|す}の {部屋|へや}の {数|かず}を いつも {数|かぞ}えている。{形|かたち}にも こだわりが あるらしい。"
+    "description": "とても {働|はたら}き{者|もの}。{花|はな}から {花|はな}へ {飛|と}び{回|まわ}って、{甘|あま}い みつを {集|あつ}めている。"
   },
   {
     "id": "piyokoro-forest",
@@ -141,7 +141,7 @@
     "hpType": "frail",
     "attackStyle": "wind",
     "art": { "emoji": "🐤", "image": "piyokoro" },
-    "description": "{朝|あさ} {一番|いちばん}に {歌|うた}いだす。その {歌|うた}を {聞|き}くと、なぜか {踊|おど}りたくなる。"
+    "description": "{森|もり}で {一番|いちばん}の {早起|はやお}き。みんなを {起|お}こそうと、{朝|あさ}から {元気|げんき}に {鳴|な}いている。"
   },
   {
     "id": "kumagon-forest",
@@ -165,8 +165,8 @@
     "baseId": "hitoden",
     "name": "ヒトデン",
     "look": "cute",
-    "hp": 15,
-    "attack": 4,
+    "hp": 11,
+    "attack": 6,
     "exp": 7,
     "weakness": "rika",
     "favorite": "sansu",
@@ -174,15 +174,15 @@
     "hpType": "normal",
     "attackStyle": "light",
     "art": { "emoji": "⭐", "image": "hitoden" },
-    "description": "{潮|しお}が ひくと {岩|いわ}の {上|うえ}で ひなたぼっこ。{月|つき}と {潮|しお}の {話|はなし}が {大好|だいす}き。"
+    "description": "{潮|しお}が ひくと、{岩|いわ}の {上|うえ}で のんびり お{昼寝|ひるね}。{起|お}きている ときも、{少|すこ}し {眠|ねむ}そう。"
   },
   {
     "id": "yadorin-cave",
     "baseId": "yadorin",
     "name": "ヤドリン",
     "look": "cute",
-    "hp": 18,
-    "attack": 4,
+    "hp": 13,
+    "attack": 6,
     "exp": 8,
     "weakness": "kotoba",
     "favorite": "ikimono",
@@ -190,15 +190,15 @@
     "hpType": "sturdy",
     "attackStyle": "strike",
     "art": { "emoji": "🐚", "image": "yadorin" },
-    "description": "はずかしがりや。{引|ひ}っ{越|こ}しの あいさつは、いつも ていねいに {言|い}う。"
+    "description": "{恥|は}ずかしがりや。びっくり すると、すぐに {貝|かい}がらの {中|なか}へ {隠|かく}れてしまう。"
   },
   {
     "id": "fugutto-cave",
     "baseId": "fugutto",
     "name": "フグット",
     "look": "cute",
-    "hp": 18,
-    "attack": 4,
+    "hp": 13,
+    "attack": 6,
     "exp": 8,
     "weakness": "eigo",
     "favorite": "sports",
@@ -206,15 +206,15 @@
     "hpType": "frail",
     "attackStyle": "water",
     "art": { "emoji": "🐡", "image": "fugutto" },
-    "description": "すぐ ぷうっと ふくれる。ふくれると なぜか「アングリー！」と さけぶ。"
+    "description": "{驚|おどろ}くと、ぷうっと ふくらむ。まんまるに なると、しばらく もとに {戻|もど}れない。"
   },
   {
     "id": "kasakurage-cave",
     "baseId": "kasakurage",
     "name": "カサクラゲ",
     "look": "cute",
-    "hp": 21,
-    "attack": 4,
+    "hp": 15,
+    "attack": 6,
     "exp": 9,
     "weakness": "rika",
     "favorite": "geijutsu",
@@ -222,15 +222,15 @@
     "hpType": "frail",
     "attackStyle": "spark",
     "art": { "emoji": "🌂", "image": "kasakurage" },
-    "description": "{雨|あめ}の {日|ひ}に {元気|げんき}に なる。{空|そら}の {雲|くも}の {動|うご}きを いつも {見|み}ている。"
+    "description": "{雨|あめ}がさに そっくり。{雨|あめ}の {日|ひ}は {海|うみ}の {上|うえ}まで のぼってきて、うれしそうに {踊|おど}る。"
   },
   {
     "id": "pukapuka-cave",
     "baseId": "pukapuka",
     "name": "プカプカ",
     "look": "cute",
-    "hp": 21,
-    "attack": 6,
+    "hp": 15,
+    "attack": 8,
     "exp": 9,
     "weakness": "tabemono",
     "favorite": "norimono",
@@ -238,15 +238,15 @@
     "hpType": "normal",
     "attackStyle": "water",
     "art": { "emoji": "🌊", "image": "pukapuka" },
-    "description": "あおむけで ぷかぷか。おなかの {上|うえ}で {貝|かい}を わって、おいしく いただく。"
+    "description": "あおむけで、ぷかぷか {海|うみ}に {浮|う}かぶ。お{気|き}に{入|い}りの {貝|かい}がらは、いつも {手放|てばな}さない。"
   },
   {
     "id": "amefura-cave",
     "baseId": "amefura",
     "name": "アメフラ",
     "look": "cute",
-    "hp": 24,
-    "attack": 6,
+    "hp": 17,
+    "attack": 8,
     "exp": 10,
     "weakness": "rika",
     "favorite": "nazonazo",
@@ -254,15 +254,15 @@
     "hpType": "normal",
     "attackStyle": "water",
     "art": { "emoji": "☔", "image": "amefura" },
-    "description": "{頭|あたま}の {上|うえ}の {雨雲|あまぐも}は {友|とも}だち。{水|みず}が {空|そら}へ のぼる わけを {知|し}っている。"
+    "description": "{頭|あたま}の {上|うえ}の {小|ちい}さな {雨雲|あまぐも}と いつも いっしょ。うれしいと {雨|あめ}が {少|すこ}し {強|つよ}く なる。"
   },
   {
     "id": "hasamin-cave",
     "baseId": "hasamin",
     "name": "ハサミン",
     "look": "cute",
-    "hp": 24,
-    "attack": 6,
+    "hp": 17,
+    "attack": 8,
     "exp": 10,
     "weakness": "sansu",
     "favorite": "kotoba",
@@ -270,15 +270,15 @@
     "hpType": "sturdy",
     "attackStyle": "slash",
     "art": { "emoji": "🦀", "image": "hasamin" },
-    "description": "いばりんぼう。{横歩|よこある}きを しながら、{足|あし}の {数|かず}を いつも かぞえている。"
+    "description": "いばりんぼう。かっこよく {前|まえ}へ {進|すす}みたいのに、どうしても {横|よこ}に {歩|ある}いてしまう。"
   },
   {
     "id": "yorupata-cave",
     "baseId": "yorupata",
     "name": "ヨルパタ",
     "look": "cute",
-    "hp": 27,
-    "attack": 6,
+    "hp": 19,
+    "attack": 8,
     "exp": 11,
     "weakness": "geijutsu",
     "favorite": "rika",
@@ -286,15 +286,15 @@
     "hpType": "frail",
     "attackStyle": "wind",
     "art": { "emoji": "🦇", "image": "yorupata" },
-    "description": "{声|こえ}の ひびきで {道|みち}を {知|し}る。{洞窟|どうくつ}で {歌|うた}うと いい {音|おと}が する らしい。"
+    "description": "{暗|くら}い {洞窟|どうくつ}でも {迷|まよ}わない。はね{返|かえ}ってくる {自分|じぶん}の {声|こえ}で、{道|みち}が {分|わ}かる。"
   },
   {
     "id": "chouchin-cave",
     "baseId": "chouchin",
     "name": "チョウチン",
     "look": "cute",
-    "hp": 30,
-    "attack": 6,
+    "hp": 21,
+    "attack": 8,
     "exp": 12,
     "weakness": "rika",
     "favorite": "chiri",
@@ -302,12 +302,12 @@
     "hpType": "normal",
     "attackStyle": "spark",
     "art": { "emoji": "🏮", "image": "chouchin" },
-    "description": "{暗|くら}い {海|うみ}の {案内役|あんないやく}。{頭|あたま}の {明|あ}かりが なぜ {光|ひか}るのか、{自分|じぶん}でも ふしぎ。"
+    "description": "{顔|かお}は {少|すこ}し {怖|こわ}いけれど、とても {親切|しんせつ}。{頭|あたま}の {明|あ}かりで {道|みち}を {教|おし}えてくれる。"
   },
   {
     "id": "oodakon-cave",
     "baseId": "oodakon",
-    "name": "オオダコン",
+    "name": "エイゴン",
     "look": "mid",
     "hp": 84,
     "attack": 6,
@@ -317,9 +317,9 @@
     "skill": "favoriteStar",
     "hpType": "sturdy",
     "attackStyle": "water",
-    "art": { "emoji": "🐙", "image": "oodakon" },
+    "art": { "emoji": "🐟", "image": "eigon" },
     "sweep": true,
-    "description": "{沈|しず}んだ {船|ふね}の {船長|せんちょう}を {気|き}どる {洞窟|どうくつ}の {主|ぬし}。{古|ふる}い {帽子|ぼうし}が ごじまん。",
+    "description": "{洞窟|どうくつ}の {主|ぬし}。{沈|しず}んだ {船|ふね}の {船長|せんちょう}に なりきって いる。{毎朝|まいあさ}、{海|うみ}で {朝日|あさひ}に {向|む}かって {跳|と}ぶ。",
     "charge": true
   },
   {
@@ -336,15 +336,15 @@
     "hpType": "frail",
     "attackStyle": "leaf",
     "art": { "emoji": "🍀", "image": "yotsuban" },
-    "description": "{見|み}つけると いいことが ある、と うわさの {妖精|ようせい}。なぞかけが {大好|だいす}き。"
+    "description": "{四|よ}つ{葉|ば}の クローバーの {妖精|ようせい}。{見|み}つけた {人|ひと}には いいことが ある、と いわれている。"
   },
   {
     "id": "shinjun-cave",
     "baseId": "shinjun",
     "name": "シンジュン",
     "look": "cute",
-    "hp": 21,
-    "attack": 4,
+    "hp": 15,
+    "attack": 6,
     "exp": 27,
     "weakness": "geijutsu",
     "favorite": "rekishi",
@@ -352,15 +352,15 @@
     "hpType": "frail",
     "attackStyle": "light",
     "art": { "emoji": "🔮", "image": "shinjun" },
-    "description": "{大|おお}きな {真珠|しんじゅ}を {大事|だいじ}に {抱|かか}えた {貝|かい}。きれいな ものを {見|み}る {目|め}が ある。"
+    "description": "{大|おお}きな {真珠|しんじゅ}を {大事|だいじ}に {抱|かか}えた {貝|かい}。お{願|ねが}いすると、{少|すこ}しだけ {見|み}せてくれる。"
   },
   {
     "id": "togepon-ruins",
     "baseId": "togepon",
     "name": "トゲポン",
     "look": "cute",
-    "hp": 18,
-    "attack": 4,
+    "hp": 13,
+    "attack": 6,
     "exp": 8,
     "weakness": "chiri",
     "favorite": "rika",
@@ -368,15 +368,15 @@
     "hpType": "sturdy",
     "attackStyle": "slash",
     "art": { "emoji": "🌵", "image": "togepon" },
-    "description": "{水|みず}が なくても へっちゃら。{世界|せかい}の {暑|あつ}い {土地|とち}を よく {知|し}っている。"
+    "description": "{水|みず}が なくても へっちゃら。{頭|あたま}の {花|はな}が {咲|さ}くと、うれしくて みんなに {見|み}せて {回|まわ}る。"
   },
   {
     "id": "sunapyon-ruins",
     "baseId": "sunapyon",
     "name": "スナピョン",
     "look": "cute",
-    "hp": 21,
-    "attack": 4,
+    "hp": 15,
+    "attack": 6,
     "exp": 9,
     "weakness": "sports",
     "favorite": "chiri",
@@ -384,15 +384,15 @@
     "hpType": "frail",
     "attackStyle": "wind",
     "art": { "emoji": "🐭", "image": "sunapyon" },
-    "description": "{砂|すな}の {上|うえ}を ぴょんぴょん {走|はし}り{回|まわ}る。かけっこなら {負|ま}けない。"
+    "description": "{長|なが}い {足|あし}で、{砂|すな}の {上|うえ}を ぴょんぴょん はねる。かけっこなら {誰|だれ}にも {負|ま}けない。"
   },
   {
     "id": "korogashi-ruins",
     "baseId": "korogashi",
     "name": "コロガシ",
     "look": "cute",
-    "hp": 21,
-    "attack": 6,
+    "hp": 15,
+    "attack": 8,
     "exp": 9,
     "weakness": "rekishi",
     "favorite": "sports",
@@ -400,15 +400,15 @@
     "hpType": "normal",
     "attackStyle": "strike",
     "art": { "emoji": "🐞", "image": "korogashi" },
-    "description": "{砂|すな}の {玉|たま}を ころがす はたらき{者|もの}。むかしは {神|かみ}さまの {使|つか}いだった らしい。"
+    "description": "{朝|あさ}から {晩|ばん}まで、{砂|すな}の {玉|たま}を {転|ころ}がして いる。{夢|ゆめ}は、{自分|じぶん}より {大|おお}きな {玉|たま}を {作|つく}る こと。"
   },
   {
     "id": "nagamimi-ruins",
     "baseId": "nagamimi",
     "name": "ナガミミ",
     "look": "cute",
-    "hp": 24,
-    "attack": 6,
+    "hp": 17,
+    "attack": 8,
     "exp": 10,
     "weakness": "eigo",
     "favorite": "kotoba",
@@ -416,15 +416,15 @@
     "hpType": "frail",
     "attackStyle": "fire",
     "art": { "emoji": "🦊", "image": "nagamimi" },
-    "description": "{大|おお}きな {耳|みみ}で {遠|とお}い {国|くに}の {話|はなし}も {聞|き}き{取|と}る。あいさつは「ハロー」。"
+    "description": "{大|おお}きな {耳|みみ}で、{遠|とお}くの {小|ちい}さな {音|おと}も {聞|き}き{取|と}る。ないしょ{話|ばなし}も {全部|ぜんぶ} {聞|き}こえている。"
   },
   {
     "id": "makimaki-ruins",
     "baseId": "makimaki",
     "name": "マキマキ",
     "look": "cute",
-    "hp": 24,
-    "attack": 6,
+    "hp": 17,
+    "attack": 8,
     "exp": 10,
     "weakness": "kotoba",
     "favorite": "nazonazo",
@@ -432,15 +432,15 @@
     "hpType": "normal",
     "attackStyle": "light",
     "art": { "emoji": "👻", "image": "makimaki" },
-    "description": "いたずら{好|ず}き。「ばあ！」と おどかした {後|あと}、だじゃれを {言|い}って にげていく。"
+    "description": "いたずら{好|ず}きな {小|ちい}さな ミイラ。ほどけた {包帯|ほうたい}を {自分|じぶん}で {踏|ふ}んで、よく {転|ころ}ぶ。"
   },
   {
     "id": "kobukobu-ruins",
     "baseId": "kobukobu",
     "name": "コブコブ",
     "look": "cute",
-    "hp": 27,
-    "attack": 6,
+    "hp": 19,
+    "attack": 8,
     "exp": 11,
     "weakness": "chiri",
     "favorite": "norimono",
@@ -448,15 +448,15 @@
     "hpType": "sturdy",
     "attackStyle": "strike",
     "art": { "emoji": "🐫", "image": "kobukobu" },
-    "description": "{旅|たび}の {名人|めいじん}。{砂漠|さばく}の {道|みち}も {遠|とお}い {町|まち}の {名前|なまえ}も {知|し}っている。"
+    "description": "{水|みず}を {飲|の}まなくても、{何日|なんにち}も {砂漠|さばく}を {歩|ある}ける。{旅人|たびびと}たちの たのもしい {味方|みかた}。"
   },
   {
     "id": "tsubotto-ruins",
     "baseId": "tsubotto",
     "name": "ツボット",
     "look": "cute",
-    "hp": 27,
-    "attack": 6,
+    "hp": 19,
+    "attack": 8,
     "exp": 11,
     "weakness": "geijutsu",
     "favorite": "tabemono",
@@ -464,15 +464,15 @@
     "hpType": "sturdy",
     "attackStyle": "fire",
     "art": { "emoji": "🏺", "image": "tsubotto" },
-    "description": "{自分|じぶん}の もようが {自慢|じまん}。{色|いろ}の {組|く}み{合|あ}わせには うるさい。"
+    "description": "{古|ふる}い つぼの {中|なか}に {誰|だれ}かが いる。のぞきこむと、{恥|は}ずかしがって ふたを {閉|し}める。"
   },
   {
     "id": "sasorin-ruins",
     "baseId": "sasorin",
     "name": "サソリン",
     "look": "cute",
-    "hp": 30,
-    "attack": 6,
+    "hp": 21,
+    "attack": 8,
     "exp": 12,
     "weakness": "sansu",
     "favorite": "ikimono",
@@ -480,15 +480,15 @@
     "hpType": "normal",
     "attackStyle": "slash",
     "art": { "emoji": "🦂", "image": "sasorin" },
-    "description": "{強気|つよき}な {性格|せいかく}。はさみと しっぽを {使|つか}って {数|かず}を かぞえる。"
+    "description": "{強|つよ}そうに {見|み}えるけれど、とても {仲間思|なかまおも}い。{困|こま}って いる {子|こ}が いると、すぐ {助|たす}けに {行|い}く。"
   },
   {
     "id": "sekizou-ruins",
     "baseId": "sekizou",
     "name": "セキゾウ",
     "look": "cute",
-    "hp": 30,
-    "attack": 8,
+    "hp": 21,
+    "attack": 11,
     "exp": 13,
     "weakness": "rekishi",
     "favorite": "sansu",
@@ -496,7 +496,7 @@
     "hpType": "sturdy",
     "attackStyle": "strike",
     "art": { "emoji": "🗿", "image": "sekizou" },
-    "description": "{何千年|なんぜんねん}も {遺跡|いせき}を {見守|みまも}ってきた。{王|おう}さまたちの {昔話|むかしばなし}に くわしい。"
+    "description": "{何千年|なんぜんねん}も {遺跡|いせき}を {見守|みまも}ってきた {石|いし}の ネコ。{夜|よる}に なると こっそり {散歩|さんぽ}する。"
   },
   {
     "id": "shishiou-ruins",
@@ -513,7 +513,7 @@
     "attackStyle": "fire",
     "art": { "emoji": "🦁", "image": "shishiou" },
     "sweep": true,
-    "description": "{遺跡|いせき}の {主|ぬし}。{門|もん}を {通|とお}る {者|もの}に、ひねった {問|と}いかけを する。",
+    "description": "{遺跡|いせき}の {主|ぬし}。{昔|むかし}の {話|はなし}を {始|はじ}めると、{日|ひ}が {暮|く}れるまで {終|お}わらない。",
     "charge": true
   },
   {
@@ -521,8 +521,8 @@
     "baseId": "kirariza",
     "name": "キラリザ",
     "look": "cute",
-    "hp": 24,
-    "attack": 4,
+    "hp": 17,
+    "attack": 6,
     "exp": 30,
     "weakness": "sansu",
     "favorite": "geijutsu",
@@ -530,6 +530,6 @@
     "hpType": "frail",
     "attackStyle": "light",
     "art": { "emoji": "🦎", "image": "kirariza" },
-    "description": "{背中|せなか}の {宝石|ほうせき}を {毎日|まいにち} かぞえている。{数|かず}が {合|あ}うと ごきげん。"
+    "description": "{背中|せなか}に {本物|ほんもの}の {宝石|ほうせき}が ついている。{晴|は}れた {日|ひ}は、きらきら {光|ひか}って まぶしい。"
   }
 ]

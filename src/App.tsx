@@ -360,7 +360,12 @@ export function App() {
         />
       ) : null}
       {adultOpen ? (
-        <AdultPanel state={state} dispatch={dispatch} onClose={() => setAdultOpen(false)} />
+        <AdultPanel
+          state={state}
+          dispatch={dispatch}
+          onClose={() => setAdultOpen(false)}
+          balance={ctx?.balance ?? null}
+        />
       ) : null}
       <UpdatePrompt
         state={state}

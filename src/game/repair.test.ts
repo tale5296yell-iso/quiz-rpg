@@ -219,6 +219,28 @@ describe('repairSave：切り詰め', () => {
 })
 
 describe('repairSave：顔ぶれ・ため・かばう（M19）', () => {
+  it('笛の天井から、ないエリアを除き、上限に切り詰める（M20 の D11）', () => {
+    const v = veteran()
+    const areaId = ctx.content.areas[0]?.id ?? ''
+    const limit = ctx.balance.whistle.pityLimit
+    const odd: Save = {
+      ...v,
+      progress: {
+        ...v.progress,
+        whistle: { given: true, pity: { [areaId]: limit + 5, nowhere: 3 } },
+      },
+    }
+    const result = repairSave(odd, ctx)
+    expect(result.repairs).toEqual(['pityClamped'])
+    expect(result.save.progress.whistle.pity).toEqual({ [areaId]: limit })
+    // 直すところがなければ同じ参照
+    const ok: Save = {
+      ...v,
+      progress: { ...v.progress, whistle: { given: true, pity: { [areaId]: 1 } } },
+    }
+    expect(repairSave(ok, ctx).save).toBe(ok)
+  })
+
   it('顔ぶれから、仲間にいない子・コンテンツにいない子を取り除く', () => {
     const v = veteran()
     const odd: Save = { ...v, progress: { ...v.progress, party: [FIRST_COMPANION, 'nobody'] } }

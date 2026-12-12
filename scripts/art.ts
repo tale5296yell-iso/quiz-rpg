@@ -66,12 +66,21 @@ const OUT_DIR = join(ROOT, 'src', 'assets', 'art')
 
 type Sharp = typeof import('sharp')['default']
 
+/** 元の絵の背景の青（指示文の #0050FF） */
+const KEY_BLUE = '#0050ff'
+
 async function loadRgba(
   sharp: Sharp,
   file: string,
   region?: readonly [number, number, number, number],
+  /** 回す角度（度。時計回りが正）。広がったすみは背景と同じ青で埋める（この後の keyOut で透明になる） */
+  rotate = 0,
 ): Promise<RgbaImage> {
-  const image = sharp(join(RAW_DIR, file))
+  const path = join(RAW_DIR, file)
+  const image =
+    rotate === 0
+      ? sharp(path)
+      : sharp(await sharp(path).rotate(rotate, { background: KEY_BLUE }).png().toBuffer())
   const { data, info } = await (region === undefined
     ? image
     : image.extract({ left: region[0], top: region[1], width: region[2], height: region[3] })
@@ -212,7 +221,9 @@ async function processMonster(
   const warnings: string[] = []
   const written: string[] = []
   const layers = manifestLayers(entry)
-  const images = await Promise.all(layers.map((layer) => loadRgba(sharp, layer.raw)))
+  const images = await Promise.all(
+    layers.map((layer) => loadRgba(sharp, layer.raw, undefined, entry.rotate)),
+  )
   const first = images[0]
   if (first === undefined) return { set: entry.set, lines, errors, warnings, aspect: null, written }
   for (const [i, image] of images.entries()) {

@@ -1,0 +1,82 @@
+// 仲間の口ぐせと、ぬしが笛で来たときのせりふ（M20 の K10・T12）。
+// 口ぐせは、見た目・すむ場所・性格から書く。得意や弱点のジャンルに寄せない（無理に入れると意味が通らなくなる。いその指摘 2026-12-12）。
+// ぬしの笛のせりふの正は docs/plans/M20-text-reviewed.md（レビュー済みの版）。
+// キーは monsters.json の baseId（どのエリアの同じ子にも同じ口ぐせ）。
+
+import { type TextEntry, t } from './entry.ts'
+
+/** 口ぐせ（笛の結果の窓と、仲間の詳しい窓に出す） */
+export const CATCHPHRASE: Readonly<Record<string, TextEntry>> = {
+  // はじまりの森
+  kinokon: t('bubble', 'ぼくの {赤|あか}い かさ、すてきでしょ？'),
+  mokomoko: t('bubble', '{寒|さむ}い {日|ひ}は ぼくに くっついて いいよ'),
+  piyokoro: t('bubble', 'おはよう！ {今日|きょう}は {何|なに}して {遊|あそ}ぶ？'),
+  hanapyon: t('bubble', '{見|み}て {見|み}て！ {頭|あたま}の お{花|はな}が {満開|まんかい}だよ'),
+  maimain: t('bubble', '{急|いそ}がなくて いいよ。ゆっくり {行|い}こう'),
+  bunbun: t('bubble', '{花|はな}の みつ、{少|すこ}しなら {分|わ}けて やるぜ'),
+  donguri: t('bubble', 'ころころ {転|ころ}がるの、{楽|たの}しいよ！'),
+  nossori: t('bubble', 'ほっほ。{長生|ながい}きすると いい ことが あるのう'),
+  fukuron: t('bubble', 'ホーホー。{夜|よる}の {森|もり}なら {任|まか}せて'),
+  yotsuban: t('bubble', 'わたしを {見|み}つけるなんて、{運|うん}が いいね'),
+  kumagon: t('bubble', '{腹|はら}が へったな。{木|き}の{実|み}でも {食|く}うか？'),
+  // 海辺の洞窟
+  hitoden: t('bubble', '{空|そら}の {星|ほし}じゃ ないよ。{海|うみ}の {星|ほし}だよ'),
+  yadorin: t('bubble', 'あの……{仲良|なかよ}く してくれると うれしいな'),
+  fugutto: t('bubble', '{怒|おこ}って ないよ。ふくらんで いるだけ！'),
+  kasakurage: t('bubble', 'いっしょに ふわふわ しようよ'),
+  pukapuka: t('bubble', 'この {貝|かい}がら、ぼくの {宝物|たからもの}なんだ'),
+  amefura: t('bubble', '{雨雲|あまぐも}さんも いっしょに {行|い}って いい？'),
+  hasamin: t('bubble', 'おれさまの はさみは {世界|せかい}で {一番|いちばん}だ！'),
+  yorupata: t('bubble', '{逆|さか}さまに ぶら{下|さ}がると {落|お}ち{着|つ}くんだ'),
+  chouchin: t('bubble', '{暗|くら}い {所|ところ}は ぼくが {照|て}らして あげる'),
+  shinjun: t('bubble', 'そっと {見|み}てね。{大事|だいじ}な {真珠|しんじゅ}なの'),
+  oodakon: t('bubble', 'わはは！ この {船長|せんちょう}に ついて {来|こ}い！'),
+  // 砂漠の遺跡
+  togepon: t('bubble', 'とげは あるけど、{怖|こわ}くないよ！'),
+  sunapyon: t('bubble', 'ぴょーんと {跳|と}んで、どこへでも {行|い}けるよ！'),
+  korogashi: t('bubble', 'もっと {大|おお}きな {玉|たま}を {作|つく}って みせるぞ'),
+  nagamimi: t('bubble', 'しっ……{遠|とお}くで {足音|あしおと}が するよ'),
+  makimaki: t('bubble', 'ばあっ！ えへへ、びっくり した？'),
+  kobukobu: t('bubble', '{疲|つか}れたら、わたしの {背中|せなか}に {乗|の}ってね'),
+  tsubotto: t('bubble', 'つぼの {中|なか}は ないしょ。のぞかないでね'),
+  sasorin: t('bubble', '{困|こま}ったら すぐ {呼|よ}びな。かけつけるぜ'),
+  sekizou: t('bubble', 'ずっと {座|すわ}ってたから、{足|あし}が しびれたよ'),
+  kirariza: t('bubble', '{背中|せなか}の {宝石|ほうせき}、{毎朝|まいあさ} {磨|みが}いて いるの'),
+  shishiou: t('bubble', 'よく {来|き}たな。まあ {座|すわ}って {話|はなし}を {聞|き}け'),
+}
+
+/** ぬしが笛で来たときのせりふ（T12。父との思い出。first は新しく来たとき、again はダブり） */
+export const BOSS_WHISTLE_LINE: Readonly<
+  Record<string, { readonly first: TextEntry; readonly again: TextEntry }>
+> = {
+  kumagon: {
+    first: t(
+      'bubble',
+      'その {笛|ふえ}の {音|ね}……あいつの {笛|ふえ}だな。{遊|あそ}びに {行|い}ってやる',
+    ),
+    again: t('bubble', 'また {呼|よ}んだか。{何度|なんど}でも {来|き}てやるぞ'),
+  },
+  oodakon: {
+    first: t('bubble', 'なつかしい {音|ね}だ。{次|つぎ}は おまえと {朝日|あさひ}を {見|み}るか'),
+    again: t('bubble', '{夜明|よあ}けまで つきあうぞ'),
+  },
+  shishiou: {
+    first: t(
+      'bubble',
+      'あいつの {笛|ふえ}じゃな。よし、{話|はなし}の {続|つづ}きを しに {行|い}こう',
+    ),
+    again: t('bubble', '{長|なが}い {話|はなし}に なるぞ。{最後|さいご}まで {聞|き}け'),
+  },
+}
+
+/** 口ぐせ（baseId から。ない子は null） */
+export function catchphraseOf(baseId: string): TextEntry | null {
+  return Object.hasOwn(CATCHPHRASE, baseId) ? (CATCHPHRASE[baseId] ?? null) : null
+}
+
+/** 笛の結果の窓のせりふ：ぬしは思い出のせりふ（1回目・2回目から）、ほかは口ぐせ */
+export function whistleLineOf(baseId: string, isNew: boolean): TextEntry | null {
+  const boss = Object.hasOwn(BOSS_WHISTLE_LINE, baseId) ? BOSS_WHISTLE_LINE[baseId] : undefined
+  if (boss !== undefined) return isNew ? boss.first : boss.again
+  return catchphraseOf(baseId)
+}

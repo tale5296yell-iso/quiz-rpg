@@ -4,7 +4,7 @@
 
 import { toPlainText } from '../../data/furigana.ts'
 import { say } from '../../text/entry.ts'
-import { COMPANION_SKILL_TEXT, SPELL_TEXT } from '../../text/names.ts'
+import { companionSkillName, SPELL_TEXT } from '../../text/names.ts'
 import { COMMON, OUTCOME, STATUS, ZUKAN } from '../../text/screens.ts'
 import { Bar } from '../components/Bar.tsx'
 import { CmdButton } from '../components/CmdButton.tsx'
@@ -131,7 +131,7 @@ export function StatusScreen({ save, ctx, dispatch, guard }: PlayProps) {
                     </span>
                   </span>
                   <span className="st-member-skill ruby-lines">
-                    <Ruby text={say(COMPANION_SKILL_TEXT[m.monster.skill].name)} mode={mode} />
+                    <Ruby text={say(companionSkillName(m.monster.skill, m.evolved))} mode={mode} />
                     {'　'}
                     <Ruby
                       text={

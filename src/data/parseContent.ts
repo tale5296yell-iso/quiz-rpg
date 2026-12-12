@@ -321,6 +321,13 @@ function checkArt(
   const logos = Object.entries(art.backdrops).filter(([, b]) => b.kind === 'logo')
   if (logos.length > 1) error('art.json backdrops', 'ロゴは1つだけ置きます')
   for (const [name] of logos) usedBackdrops.add(name)
+  // 呼び笛の絵（M20 の K7）：名前は whistle に決めてある（画面が名前で引く）
+  for (const [name, b] of Object.entries(art.backdrops)) {
+    if (b.kind !== 'whistle') continue
+    if (name !== 'whistle')
+      error(`art.json backdrops.${name}`, '呼び笛の絵の名前は whistle にします')
+    usedBackdrops.add(name)
+  }
   // 地図（M10 の D1）：多くても1つ。実在のエリアはすべて入り口があり、order の順に並ぶ。なし（fixtures）は許す
   const maps = Object.entries(art.backdrops).filter(([, b]) => b.kind === 'map')
   if (maps.length > 1)

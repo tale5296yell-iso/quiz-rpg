@@ -95,9 +95,9 @@ export function resetTargets(run: RunState, by: string, ctx: GameContext): strin
 }
 
 /**
- * とくいよび・8ほんあし で、どの候補をどう変えるか（効き目がなければ null）。
+ * とくいよび・みちしお で、どの候補をどう変えるか（効き目がなければ null）。
  * - 候補に得意（気絶していない つれている子の誰かの得意）がなければ、得意でない候補の1つを、候補にない得意のジャンルに入れ替える
- *   （8ほんあし は、入れ替えた候補の★も ＋starBoost）
+ *   （みちしお は、入れ替えた候補の★も ＋starBoost）
  * - 候補に もう得意があれば、その中で★の いちばん低い候補の★を ＋starBoost（★5 なら効き目なし）
  * 位置と、入れ替えるジャンルは乱数で決めるので、ここでは「入れ替えるか、上げるか」だけを返す
  */
@@ -157,7 +157,7 @@ function boostedStars(
 }
 
 /**
- * とくいよび（boostOnReplace が false）・8ほんあし（true）の効き目。新しい候補と乱数を返す（効き目がなければ null）
+ * とくいよび（boostOnReplace が false）・みちしお（true）の効き目。新しい候補と乱数を返す（効き目がなければ null）
  */
 export function applyFavoriteCall(
   rng: RngState,

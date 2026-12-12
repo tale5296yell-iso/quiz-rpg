@@ -58,7 +58,7 @@ test('海辺の洞窟のステージ1 375×667', async ({ page }) => {
   await settle(page)
   await page.screenshot({ path: 'test-results/cave/02-stages.png' })
   await page.locator('.stage-card').first().click()
-  await expect(page.locator('.msheet .pick-on')).toHaveCount(1)
+  await expect(page.locator('.msheet .pp-slots-sheet .pick-on')).toHaveCount(1)
   await page.locator('.msheet .cbtn-primary').click()
 
   const cleared = await playUntil(page, {
@@ -92,19 +92,25 @@ test('ステージの札で つれていく 仲間を選ぶ 375×667', async ({ 
   await settle(page)
   await page.locator('.stage-card').first().click()
 
-  // 「つれていく なかま」の欄：4匹の顔。前回の顔ぶれ（はじめの3匹）に〇の印
+  // 札の「つれていく なかま」は、選んだ3匹の枠だけ（M20 の D8）。どれを押しても、選ぶ窓が開く
   const sheet = page.locator('.msheet')
-  const picks = sheet.locator('.pick')
-  const on = sheet.locator('.pick-on')
+  await expect(sheet.locator('.pp-slots-sheet .pick')).toHaveCount(3)
+  await sheet.locator('.pp-slots-sheet .pick').first().click()
+  const picker = page.locator('.pp-modal')
+  await expect(picker).toBeVisible()
+
+  // 選ぶ窓：4匹の顔。前回の顔ぶれ（はじめの3匹）に〇の印
+  const picks = picker.locator('.pp-list .pick')
+  const on = picker.locator('.pp-list .pick-on')
   await expect(picks).toHaveCount(COMPANIONS)
   await expect(on).toHaveCount(3)
   const fourth = picks.nth(3)
   await expect(fourth).toHaveAttribute('aria-pressed', 'false')
   await page.screenshot({ path: 'test-results/cave/05-pick.png' })
 
-  // 満員で4匹目を押すと、入らずに「3ひきまで！」の知らせ（押した子に橙の枠）
+  // 満員で4匹目を押すと、入らずに「3匹まで！」の知らせ（押した子に橙の枠）
   await fourth.click()
-  await expect(sheet.locator('.pick-full')).toBeVisible()
+  await expect(picker.locator('.pick-full')).toBeVisible()
   await expect(fourth).toHaveClass(/pick-refused/)
   await expect(on).toHaveCount(3)
   await page.screenshot({ path: 'test-results/cave/06-pick-full.png' })
@@ -112,22 +118,27 @@ test('ステージの札で つれていく 仲間を選ぶ 375×667', async ({ 
   // 1匹目を外すと知らせが消え、4匹目を入れられる
   await picks.nth(0).click()
   await expect(on).toHaveCount(2)
-  await expect(sheet.locator('.pick-full')).toHaveCount(0)
+  await expect(picker.locator('.pick-full')).toHaveCount(0)
   await fourth.click()
   await expect(on).toHaveCount(3)
   await expect(picks.nth(0)).toHaveAttribute('aria-pressed', 'false')
   await expect(fourth).toHaveAttribute('aria-pressed', 'true')
 
-  // 全員外すと［スタート！］の代わりに「仲間を 選んでね」
+  // 全員外して窓を閉じると、札は［スタート！］の代わりに「仲間を 選んでね」
   for (const i of [1, 2, 3]) await picks.nth(i).click()
   await expect(on).toHaveCount(0)
+  await picker.locator('.cbtn-primary').click()
+  await expect(picker).toHaveCount(0)
   await expect(sheet.locator('.cbtn-primary')).toHaveCount(0)
   await expect(sheet.locator('.msheet-note')).toContainText('選んでね')
 
   // 2匹を選んで始めると、なかまの帯に その2匹の顔が出る
+  await sheet.locator('.pp-slots-sheet .pp-slot-empty').first().click()
   await picks.nth(1).click()
   await picks.nth(3).click()
   await expect(on).toHaveCount(2)
+  await picker.locator('.cbtn-primary').click()
+  await expect(picker).toHaveCount(0)
   await sheet.locator('.cbtn-primary').click()
   expect(await playUntil(page, { until: '.gbtn:enabled', maxSteps: MAX_STEPS })).toBe(true)
   await expect(page.locator(PARTY_FACE)).toHaveCount(2)

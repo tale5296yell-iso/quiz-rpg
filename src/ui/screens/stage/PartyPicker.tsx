@@ -1,18 +1,19 @@
 // 顔ぶれを選ぶ窓（M20 の D8）。ステージの札の3つの枠を押すと開く。
 // 上：選んだ3匹（押すと外す）。真ん中：並べ方（レベル順・おすすめ）。下：仲間ぜんぶ（押して選ぶ・外す。スクロールしてよい）。
-// おすすめの子には「おすすめ」、ずっと Lv の低い子には「まだ 弱い」の印（判断は stageView）。
+// おすすめの子には「おすすめ」の印（判断は stageView）。「まだ 弱い」の印は出さない（いその指摘 2026-12-12）。
 
 import { useState } from 'react'
 import { toPlainText } from '../../../data/furigana.ts'
 import type { ArtCatalog } from '../../../data/schema.ts'
 import type { DisplayMode } from '../../../game/types.ts'
 import { say } from '../../../text/entry.ts'
-import { COMPANION_SKILL_TEXT } from '../../../text/names.ts'
+import { companionSkillName } from '../../../text/names.ts'
 import { COMMON, STAGE } from '../../../text/screens.ts'
 import { CmdButton } from '../../components/CmdButton.tsx'
 import { GenreIcon } from '../../components/Icon.tsx'
 import { MonsterFace } from '../../components/MonsterFace.tsx'
 import { Ruby } from '../../components/Ruby.tsx'
+import { useLongPress } from '../../components/useLongPress.ts'
 import { Window } from '../../components/Window.tsx'
 import { type PartyPick, type PickOrder, sortPicks } from '../../view/stageView.ts'
 
@@ -24,6 +25,7 @@ export function PartyPicker({
   catalog,
   mode,
   onToggle,
+  onDetail,
   onClose,
 }: {
   readonly list: readonly PartyPick[]
@@ -33,6 +35,8 @@ export function PartyPicker({
   readonly catalog: ArtCatalog
   readonly mode: DisplayMode
   readonly onToggle: (id: string) => void
+  /** 長押しで、その子の詳しい窓を開く（いその指摘 2026-12-12） */
+  readonly onDetail: (id: string) => void
   readonly onClose: () => void
 }) {
   const [order, setOrder] = useState<PickOrder>('recommend')
@@ -70,6 +74,7 @@ export function PartyPicker({
                 refused={false}
                 compact
                 onToggle={() => onToggle(m.id)}
+                onDetail={() => onDetail(m.id)}
               />
             ),
           )}
@@ -96,6 +101,9 @@ export function PartyPicker({
             </button>
           ))}
         </div>
+        <p className="pp-hold-hint ruby-lines">
+          <Ruby text={say(STAGE.pickHoldHint)} mode={mode} />
+        </p>
         <div className={`pick-list pp-list ${refusedId !== null ? 'pick-list-full' : ''}`}>
           {sortPicks(list, order).map((m) => (
             <PickFace
@@ -105,6 +113,7 @@ export function PartyPicker({
               mode={mode}
               refused={refusedId === m.id}
               onToggle={() => onToggle(m.id)}
+              onDetail={() => onDetail(m.id)}
             />
           ))}
         </div>
@@ -124,6 +133,7 @@ export function PickFace({
   refused,
   compact = false,
   onToggle,
+  onDetail,
 }: {
   readonly member: PartyPick
   /** 満員で入れられなかった子（橙の枠で揺れる） */
@@ -133,13 +143,17 @@ export function PickFace({
   /** 札の3つの枠（名前とスキルを省く） */
   readonly compact?: boolean
   readonly onToggle: () => void
+  /** 長押しで詳しい窓を開く（無ければ長押しは何もしない） */
+  readonly onDetail?: () => void
 }) {
+  const press = useLongPress(onDetail, onToggle)
   return (
     <button
       type="button"
-      className={`pick ${member.picked ? 'pick-on' : ''} ${refused ? 'pick-refused' : ''} ${compact ? 'pick-compact' : ''} ${member.bond >= 3 ? 'pick-gold' : ''}`}
+      className={`pick ${member.picked ? 'pick-on' : ''} ${refused ? 'pick-refused' : ''} ${compact ? 'pick-compact' : ''} ${member.watching ? 'pick-watching' : ''}`}
       aria-pressed={member.picked}
-      onClick={onToggle}
+      disabled={member.watching}
+      {...press}
     >
       <span className="pick-pic">
         <MonsterFace
@@ -156,19 +170,24 @@ export function PickFace({
       <span className="pick-name ruby-lines">
         <Ruby text={member.name} mode={mode} />
       </span>
-      <small className="pick-sub ruby-lines">
+      {/* 1行目は Lv と仲よしの★、2行目はスキル（行を分ける。いその指摘 2026-12-12） */}
+      <small className="pick-sub">
         Lv{member.level}
         {member.bond > 1 ? <span className="pick-bond"> {'★'.repeat(member.bond)}</span> : null}
-        {compact ? null : (
-          <>
-            {' '}
-            <Ruby text={say(COMPANION_SKILL_TEXT[member.skill].name)} mode={mode} />
-          </>
-        )}
       </small>
-      {!compact && (member.recommended || member.weak) ? (
-        <small className={`pick-mark ${member.weak ? 'pick-mark-weak' : ''} ruby-lines`}>
-          <Ruby text={say(member.weak ? STAGE.weakMark : STAGE.recommendMark)} mode={mode} />
+      {compact ? null : (
+        <small className="pick-skill ruby-lines">
+          <Ruby text={say(companionSkillName(member.skill, member.evolved))} mode={mode} />
+        </small>
+      )}
+      {member.watching ? (
+        <small className="pick-mark pick-mark-watch ruby-lines">
+          <Ruby text={say(STAGE.watchMark)} mode={mode} />
+        </small>
+      ) : !compact && member.recommended && !member.weak ? (
+        // 「まだ 弱い」の札は出さない（いその指摘 2026-12-12。レベルの数字で分かる）
+        <small className="pick-mark ruby-lines">
+          <Ruby text={say(STAGE.recommendMark)} mode={mode} />
         </small>
       ) : null}
     </button>

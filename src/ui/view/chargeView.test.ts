@@ -117,7 +117,7 @@ describe('ためている間の案内（battleView）', () => {
     const waiting: Save = { ...save, run: { ...runOf(save), spellCooldowns: { iyashi: 2 } } }
     const view = battleView(withHp(waiting, 4), ctx)
     expect(view?.danger).toBe(true)
-    expect(view?.bubble?.id).toBe('dangerWait')
+    expect(view?.bubble).toBeNull()
     expect(view?.glowSpell).toBeNull()
     // 危なくないときも、はじめての たて の案内は出さない（いやし が使えるまで待つ）
     expect(battleView(waiting, ctx)?.bubble?.id).not.toBe('chargeShield')

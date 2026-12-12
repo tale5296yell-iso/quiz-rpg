@@ -40,6 +40,8 @@ const BALANCE = {
   ...REAL_BALANCE,
   expTable: [0, 10, 22, 45, 70, 100, 140, 190, 250, 320],
   enemyDamageSpread: 0,
+  // 表が Lv10 までなので、進化も Lv10 に固定する（本番は Lv25。M20 の いその決定）
+  party: { ...REAL_BALANCE.party, evolveLevel: 10 },
 }
 const ctx = fixtureContext('full', BALANCE)
 const NORMAL_LV1 = BALANCE.party.hpTypes.normal.base
@@ -516,7 +518,7 @@ describe('仲間の スキル（M19 の D7、docs/monster-roster.md 3章）', ()
     expect(battleOf(kept).prepared).toMatchObject({ kind: 'double', keepOnMiss: true })
   })
 
-  it('ほしあげ：★ を1つ上に数える。進化（Lv10）すると2回の正解まで効く', () => {
+  it('ほしあげ：★ を1つ上に数える。進化（evolveLevel）すると2回の正解まで効く', () => {
     const donguri = 'donguri-forest'
     const used = act(
       ready(start(veteran(0, [donguri]), 4)),
@@ -525,7 +527,7 @@ describe('仲間の スキル（M19 の D7、docs/monster-roster.md 3章）', ()
     )
     expect(battleOf(used).prepared).toMatchObject({ kind: 'starUp', power: 1, left: 1 })
     const evolved = act(
-      ready(start(veteran(320, [donguri]), 4)),
+      ready(start(veteran(BALANCE.expTable[BALANCE.party.evolveLevel - 1] ?? 0, [donguri]), 4)),
       { type: 'useSkill', companionId: donguri },
       ctx,
     )
@@ -728,6 +730,7 @@ describe('ステージ（M13 の D3、M19 の D14）', () => {
       skillUses: 0,
       questionsAnswered: 0,
       stageAnswers: [],
+      stageShards: 0,
     })
   })
 })

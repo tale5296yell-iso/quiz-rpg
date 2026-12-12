@@ -61,6 +61,7 @@ import {
   isRareMonster,
   reachableStageIndex,
   stageAt,
+  stagePartyIds,
   stageZakoDone,
 } from './stages.ts'
 import { type GenreId, PARTY_SIZE_MAX, SPELL_IDS, type SpellId } from './types.ts'
@@ -319,7 +320,16 @@ function beginStage(
     stageIndex,
     zakoIds,
     defeatedCount: 0,
-    members: freshMembers(save, save.progress.party, ctx),
+    members: freshMembers(
+      save,
+      stagePartyIds(
+        save.progress.party,
+        save.progress.companions.map((c) => c.id),
+        area,
+        stageIndex,
+      ),
+      ctx,
+    ),
     startExp: save.progress.companions.map((c) => ({ id: c.id, exp: c.exp })),
     spellCooldowns: {},
     skillUses: 0,
@@ -330,6 +340,7 @@ function beginStage(
     damageTaken: 0,
     bestComboInRun: 0,
     stageAnswers: [],
+    stageShards: 0,
     battle: null,
     rngState: r1,
   }
@@ -722,6 +733,7 @@ function answer(c: BattleCtx, choice: string): Outcome | null {
         tutorial: turn?.tutorial ?? c.save.tutorial,
         run: {
           ...afterTurn,
+          stageShards: afterTurn.stageShards + perCorrect,
           damageTaken: afterTurn.damageTaken + (turn?.taken ?? 0),
           combo: comboAfter,
           bestComboInRun: Math.max(base.bestComboInRun, comboAfter),
@@ -827,6 +839,7 @@ function answerTutorial(
         : c.save.bestiary,
       run: {
         ...base,
+        stageShards: base.stageShards + perCorrect,
         combo: comboAfter,
         bestComboInRun: Math.max(base.bestComboInRun, comboAfter),
         battle: {
@@ -1137,7 +1150,7 @@ function win(c: BattleCtx): Outcome {
     ...raw.events,
   ]
   if (rareShards > 0) events.push({ type: 'shardsGained', amount: rareShards, reason: 'rare' })
-  const gained = raw
+  const gained = { ...raw, run: { ...raw.run, stageShards: raw.run.stageShards + rareShards } }
   const battle: BattleState = { ...c.battle, phase: 'won' }
 
   const areaId = c.area.id
@@ -1197,6 +1210,12 @@ function win(c: BattleCtx): Outcome {
           ...base.records,
           [areaId]: { ...areaRecord, stages: { ...areaRecord.stages, [key]: record } },
         },
+        run: {
+          ...gained.run,
+          defeatedCount,
+          battle,
+          stageShards: gained.run.stageShards + bonus.amount,
+        },
       },
       events,
     }
@@ -1237,7 +1256,7 @@ function win(c: BattleCtx): Outcome {
         ...gained.save.records,
         [areaId]: { ...areaRecord, clears: areaRecord.clears + 1, boss: record },
       },
-      run: { ...gained.run, battle },
+      run: { ...gained.run, battle, stageShards: gained.run.stageShards + bonus.amount },
     },
     events,
   }

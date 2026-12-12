@@ -4,6 +4,7 @@
 import type { ReactNode } from 'react'
 import { ART_URLS } from '../../data/load.ts'
 import type { Area, ArtCatalog } from '../../data/schema.ts'
+import { tapAdvances } from '../effects/tapAnywhere.ts'
 import { backdropUrl, battleBackdrop } from '../view/artView.ts'
 
 type Props = {
@@ -15,13 +16,33 @@ type Props = {
   readonly lose?: boolean
   /** 光の筋（クリア） */
   readonly ray?: boolean
+  /** ［次へ］が1つだけの画面：どこを押しても進む（ボタン・窓の中は除く。tapAnywhere.ts） */
+  readonly onTap?: () => void
 }
 
-export function OverScreen({ area, isBoss, catalog, children, lose = false, ray = false }: Props) {
+export function OverScreen({
+  area,
+  isBoss,
+  catalog,
+  children,
+  lose = false,
+  ray = false,
+  onTap,
+}: Props) {
   const backdrop = battleBackdrop(area, isBoss, catalog)
   const url = backdropUrl(backdrop.name, ART_URLS)
   return (
-    <main className={`q-screen q-root over-screen ${isBoss ? 'q-boss' : ''}`}>
+    // biome-ignore lint/a11y/useKeyWithClickEvents: キーボードでは画面の［次へ］のボタンを使う（ここは押せる場所を広げる補い）
+    <main
+      className={`q-screen q-root over-screen ${isBoss ? 'q-boss' : ''}`}
+      onClick={
+        onTap === undefined
+          ? undefined
+          : (e) => {
+              if (tapAdvances(e.target instanceof Element ? e.target : null)) onTap()
+            }
+      }
+    >
       <div className="over-bg" aria-hidden="true">
         {url !== null ? (
           <img

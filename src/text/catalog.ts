@@ -2,9 +2,16 @@
 // 差し込みの見本は、いちばん長くなる値にする（行数の検査を最悪の長さで行うため）。
 
 import { BATTLE, BOSS_SWEEP } from './battle.ts'
+import { BOSS_WHISTLE_LINE, CATCHPHRASE } from './companions.ts'
 import type { TextEntry } from './entry.ts'
 import { FIELD, FIELD_AREA } from './field.ts'
-import { DIFFICULTY_TEXT, DISPLAY_TEXT, GENRE_TEXT, SPELL_TEXT } from './names.ts'
+import {
+  COMPANION_SKILL_TEXT,
+  DIFFICULTY_TEXT,
+  DISPLAY_TEXT,
+  GENRE_TEXT,
+  SPELL_TEXT,
+} from './names.ts'
 import {
   COMMON,
   COMPANIONS,
@@ -34,6 +41,11 @@ export const PLACEHOLDER_SAMPLES: Readonly<Record<string, string>> = {
   monster: 'アイウエオカ',
   /** 仲間の スキルの名前（M19。いちばん長い「けいけんアップ」の7文字） */
   skill: 'アイウエオカキ',
+  /** 進化した スキルの名前（M20 の K9。いちばん長い「おおいなる ちえのおしえ」の 5＋6文字） */
+  newSkill: 'アイウエオ アイウエオカ',
+  /** 仲よしで短くなる クールタイム（正解の数） */
+  from: '9',
+  to: '9',
   /** 顔ぶれの上限（PARTY_SIZE_MAX） */
   max: '3',
   area: 'はじまりの{森|もり}',
@@ -111,6 +123,8 @@ export const TEXT_CATALOG: readonly CatalogItem[] = [
   ...group('pwa', PWA),
   ...group('battle', BATTLE),
   ...nested('bossSweep', BOSS_SWEEP),
+  ...group('catchphrase', CATCHPHRASE),
+  ...nested('bossWhistle', BOSS_WHISTLE_LINE),
   ...group('tutorial', TUTORIAL),
   ...group('tips', TIPS),
   ...group('spellHint', definedOnly(SPELL_HINT)),
@@ -118,4 +132,12 @@ export const TEXT_CATALOG: readonly CatalogItem[] = [
   ...nested('difficulty', DIFFICULTY_TEXT),
   ...nested('display', DISPLAY_TEXT),
   ...nested('spell', SPELL_TEXT),
+  ...Object.entries(COMPANION_SKILL_TEXT).flatMap(([id, v]) => [
+    { key: `companionSkill.${id}.name`, entry: v.name },
+    { key: `companionSkill.${id}.evolvedName`, entry: v.evolvedName },
+    { key: `companionSkill.${id}.note`, entry: v.note },
+    ...(v.evolvedNote === undefined
+      ? []
+      : [{ key: `companionSkill.${id}.evolvedNote`, entry: v.evolvedNote }]),
+  ]),
 ]

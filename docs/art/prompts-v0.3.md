@@ -197,6 +197,8 @@ Edit the attached image. Keep everything exactly the same: the same three charac
 
 ### 10. オオダコン（ボス。`oodakon`）
 
+> **描き直しの指示文は [v1.0/boss-02-03-redraw.md](v1.0/boss-02-03-redraw.md)**（2026-12-12）。下は今の絵を作ったときの記録
+
 ボスは4枚1組：ふつうの絵・目を閉じた絵・腕のない絵（腕を振る動きの土台）・やられた顔。2〜4 は、1 でできた絵を添付して**同じチャットの続き**で作る。
 
 **10-1 ふつうの絵**
@@ -463,6 +465,8 @@ Edit the attached image. Keep everything exactly the same: the same three charac
 ```
 
 ### 10. シシオウ（ボス。`shishiou`）
+
+> **描き直しの指示文は [v1.0/boss-02-03-redraw.md](v1.0/boss-02-03-redraw.md)**（2026-12-12）。下は今の絵を作ったときの記録
 
 ボスは4枚1組：ふつうの絵・目を閉じた絵・腕のない絵（腕を振る動きの土台）・やられた顔。2〜4 は、1 でできた絵を添付して**同じチャットの続き**で作る。
 

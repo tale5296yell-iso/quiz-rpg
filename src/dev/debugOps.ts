@@ -4,8 +4,10 @@
 
 import type { Save } from '../data/saveSchema.ts'
 import type { Area } from '../data/schema.ts'
-import { areaMonsterIds, lastStageIndex, stageAt } from '../game/stages.ts'
+import type { GameContext } from '../game/context.ts'
+import { areaMonsterIds, isRareMonster, lastStageIndex, stageAt } from '../game/stages.ts'
 import { PARTY_SIZE_MAX } from '../game/types.ts'
+import { arrive } from '../game/whistle.ts'
 
 /** つれている仲間の HP を指定の値にする（気絶している子は そのまま。危険時の案内や、負けの流れを確かめる） */
 export function setMembersHp(save: Save, hp: number): Save {
@@ -197,6 +199,36 @@ export function addVisits(save: Save): Save {
     progress: {
       ...save.progress,
       companions: save.progress.companions.map((c) => ({ ...c, visits: c.visits + 1 })),
+    },
+  }
+}
+
+/**
+ * 笛で この子を呼んだことにする（かけらを使わず、演出も出す。めずらしい子・ぬしの演出を確かめるため。D13）。
+ * 出来事を残すので、reducer には keepEvents を付けて送る
+ */
+export function whistleFor(save: Save, area: Area, id: string, ctx: GameContext): Save {
+  const kind = id === area.bossId ? 'boss' : isRareMonster(area, id) ? 'rare' : 'zako'
+  const out = arrive(
+    { ...save, progress: { ...save.progress, whistle: { ...save.progress.whistle, given: true } } },
+    area,
+    id,
+    kind,
+    false,
+    ctx,
+  )
+  return { ...out.save, events: [out.event] }
+}
+
+/** 仲間みんなを その Lv にする（進化した名前などを確かめるため。D13） */
+export function setCompanionsLevel(save: Save, level: number, expTable: readonly number[]): Save {
+  const exp = expTable[Math.min(level, expTable.length) - 1] ?? 0
+  if (save.progress.companions.length === 0) return save
+  return {
+    ...save,
+    progress: {
+      ...save.progress,
+      companions: save.progress.companions.map((c) => ({ ...c, exp })),
     },
   }
 }

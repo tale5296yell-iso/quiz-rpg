@@ -242,6 +242,30 @@
   background: radial-gradient(closest-side, rgb(60 8 30 / 0.45), transparent);
   pointer-events: none;
 }
+/* 負けた ぬし（全ぬし共通。いその指摘 2026-12-12「ポーズがそのままで顔だけやられている」）：沈んで傾き、
+   崩れ落ちたように見せる。振り上げた手足は、下の仲間の帯の後ろに隠れる。絵は描き分けない */
+.mon-stage-boss .monster-art[data-face="defeated"] .monster-art-pic {
+  transform-origin: 50% 60%;
+  transform: var(--boss-slump, translateY(30%) rotate(8deg) scale(1.02, 0.94));
+  animation: boss-slump 0.8s cubic-bezier(0.4, 0, 0.3, 1.25);
+}
+/* 「倒した」で消えるときは、沈んだ形のまま消える（もう一度沈まない） */
+.mon-stage-boss .monster-art[data-face="defeated"][data-pose="down"] .monster-art-pic {
+  animation: none;
+}
+@keyframes boss-slump {
+  0% {
+    transform: none;
+  }
+  35% {
+    transform: translateY(-3%) rotate(-5deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mon-stage-boss .monster-art[data-face="defeated"] .monster-art-pic {
+    animation: none;
+  }
+}
 .mon-stage > .monster-art {
   width: 100%;
   height: 100%;
@@ -1799,4 +1823,152 @@
 }
 .msg-xp-up b {
   font-size: 13px;
+}
+
+/* ── ザコへの とどめの札（UI レビュー 2026-12-12）：かけらは顔の列の右に絵と数で、下段は進み具合と次へだけ。
+   Lv の札は顔の下のふちに重ねる。字はすべて14px以上 ── */
+.nc-gains {
+  gap: 14px;
+}
+.nc-gain {
+  min-width: 60px;
+}
+.nc-gain-shard {
+  position: relative;
+  min-width: 52px;
+  padding-left: 14px;
+}
+.nc-gain-shard::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  border-left: 1.5px dashed rgb(255 215 106 / 0.5);
+}
+.nc-shard-pic {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 224 120 / 0.45), rgb(255 224 120 / 0) 68%);
+}
+.nc-shard-pic svg {
+  width: 40px;
+  height: 40px;
+}
+.nc-shard-value {
+  color: #fff1b8;
+}
+.nc-gain .nc-face {
+  display: block;
+  position: relative;
+}
+.nc-gain-lv {
+  position: absolute;
+  left: 50%;
+  bottom: -10px;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+  padding: 0 6px 0 3px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.35;
+  white-space: nowrap;
+  color: #10301a;
+  text-shadow: none;
+  background: linear-gradient(180deg, #d8ffe0, #7fe39a);
+  border: 1px solid #2f7a45;
+}
+.nc-gain-lv * {
+  text-shadow: none;
+}
+.nc-gain-lv svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+.nc-gains:has(.nc-gain-up) .nc-gain-exp {
+  margin-top: 10px;
+}
+.nc-foot {
+  align-items: center;
+  min-height: 22px;
+  padding-left: 6px;
+}
+.nc-foot-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  color: #fff3c0;
+}
+.nc-foot-text svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.nc-more {
+  font-size: 14px;
+}
+@media (max-height: 700px) {
+  .nc-shard-pic {
+    width: 38px;
+    height: 38px;
+  }
+  .nc-shard-pic svg {
+    width: 30px;
+    height: 30px;
+  }
+  .nc-gain-lv {
+    bottom: -9px;
+  }
+  .nc-gains:has(.nc-gain-up) .nc-gain-exp {
+    margin-top: 9px;
+  }
+}
+
+/* いそのスキルの一覧：押すとすぐ使う、長押しで説明（いその指摘 2026-12-12）。見出しの右に案内 */
+.sheet-hold-hint {
+  font-size: 14px;
+  color: #c4d4da;
+}
+.sbtn {
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+
+/* 名札：名前を省略しない（弱点と得意の両方が分かると 5文字の名前が「オオダコ…」になった。いその指摘 2026-12-12）。
+   丸の幅を「？」と絵でそろえ、すき間を詰めて、6文字の名前まで入るようにする */
+.scene .plate {
+  gap: 7px;
+  padding: 3px 11px 4px 12px;
+}
+.scene .plate-name {
+  flex: none;
+}
+.scene .plate-wk {
+  gap: 3px;
+}
+.scene .plate-wk b {
+  width: 22px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0;
+}
+@media (max-width: 350px) {
+  .scene .plate {
+    gap: 4px;
+    padding: 3px 9px 4px 10px;
+    font-size: 13px;
+  }
+  .scene .plate-wk {
+    gap: 2px;
+    font-size: 10px;
+  }
 }

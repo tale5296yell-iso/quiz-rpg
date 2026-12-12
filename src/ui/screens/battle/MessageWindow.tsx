@@ -7,7 +7,7 @@ import type { DisplayMode, GenreId, PreparedKind, Stars } from '../../../game/ty
 import { STARS } from '../../../game/types.ts'
 import { BATTLE } from '../../../text/battle.ts'
 import { say } from '../../../text/entry.ts'
-import { COMPANION_SKILL_TEXT, GENRE_TEXT } from '../../../text/names.ts'
+import { companionSkillName, GENRE_TEXT } from '../../../text/names.ts'
 import { OUTCOME } from '../../../text/screens.ts'
 import { GenreIcon, Icon } from '../../components/Icon.tsx'
 import { MonsterFace } from '../../components/MonsterFace.tsx'
@@ -53,6 +53,8 @@ type Props = {
   readonly chips: {
     readonly danger: boolean
     readonly prepared: PreparedKind | null
+    /** ためた子が進化している（名前を進化した名前で出す。M20 の K9） */
+    readonly preparedEvolved: boolean
     /** ボスが ためている（「つよい こうげきが くる！」。M15 の D2） */
     readonly charging: boolean
     /** 次の敵の番は全体攻撃（「全体攻撃が 来る！」） */
@@ -121,7 +123,7 @@ export function MessageWindow({
           <span className="chip chip-power">
             <Icon name="power" />
             <Ruby
-              text={`${say(COMPANION_SKILL_TEXT[chips.prepared].name)} ${say(BATTLE.memberCharged)}`}
+              text={`${say(companionSkillName(chips.prepared, chips.preparedEvolved))} ${say(BATTLE.memberCharged)}`}
               mode={mode}
             />
           </span>
@@ -153,11 +155,9 @@ export function MessageWindow({
       {showQuestionId && tab !== null && question !== null ? (
         <span className="msg-qid">{question.id}</span>
       ) : null}
-      {/* 本文は［次へ］の透明なボタンより上に置き、長い解説でもスクロールできるようにする。本文をタップしても次へ
-          （キーボードと読み上げは、下の［次へ］のボタンで操作する） */}
-      {/* biome-ignore lint/a11y/useKeyWithClickEvents: キーボードでは下の［次へ］のボタンを使う */}
-      {/* biome-ignore lint/a11y/noStaticElementInteractions: 同上（本文のタップは、窓ぜんたいを押せる場所にするための補い） */}
-      <div className="msg-body" onClick={next?.onNext}>
+      {/* 本文は［次へ］の透明なボタンより上に置き、長い解説でもスクロールできるようにする。本文をタップしたときの
+          ［次へ］は、戦闘の画面ぜんたいで受ける（BattleScreen・tapAnywhere.ts。ここで受けると二重になる） */}
+      <div className="msg-body">
         <Body
           view={view}
           cue={cue}

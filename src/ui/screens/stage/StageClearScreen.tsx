@@ -4,7 +4,7 @@
 // はじめての説明・ミッションの王冠3つ）→ ［次の ステージへ］（大きく）と［ステージ 一覧へ］。
 // M20 の D7：森のステージ1のクリアで、まだ笛をもらっていなければ、ボタンを押したときに先に母の窓 → 1回目の笛。
 // 笛の結果の窓を閉じたら、押したボタンの行き先へ進む（笛で events が置き換わり、まとめは出せなくなるため）。
-// D3：笛をもらっていて かけらが足りれば「笛が 吹けるよ（ステージ一覧で）」の一言。
+// D3：笛をもらっていて かけらが足りれば「笛で 呼べるよ（ステージ一覧で）」の一言。
 
 import { useEffect, useState } from 'react'
 import type { ActionBody } from '../../../game/run.ts'
@@ -28,6 +28,7 @@ import { firstWhistlePrompt, stageClearWhistleHint } from '../../view/whistleVie
 import { OverScreen } from '../OverScreen.tsx'
 import { type PlayProps, sendGame } from '../shared.ts'
 import { WhistleGift } from '../whistle/WhistleGift.tsx'
+import { WhistleIcon } from '../whistle/WhistleIcon.tsx'
 import { MissionList } from './Missions.tsx'
 
 export function StageClearScreen({ state, save, ctx, dispatch, guard, fixedSeed }: PlayProps) {
@@ -70,6 +71,8 @@ export function StageClearScreen({ state, save, ctx, dispatch, guard, fixedSeed 
     spells: true,
     cooldown: (spell) => ctx.balance.spells[spell].cooldown,
     catalog: ctx.content.art,
+    shards: view.stageShards,
+    stage: true,
   })
   let d = growth.next
   return (
@@ -102,11 +105,17 @@ export function StageClearScreen({ state, save, ctx, dispatch, guard, fixedSeed 
           <CmdButton variant="primary" wide go onClick={guard(() => press({ type: 'nextStage' }))}>
             <Ruby text={say(STAGE.nextStage)} mode={mode} />
           </CmdButton>
-          <CmdButton wide onClick={guard(() => press({ type: 'exit' }))}>
+          {/* 笛が吹けるときは、［ステージ一覧へ］に笛の絵と吹き出しを付けて目立たせる（いその指摘「全く目に入らない」2026-12-12） */}
+          <CmdButton
+            wide
+            className={hint ? 'stc-to-list stc-to-list-whistle' : 'stc-to-list'}
+            onClick={guard(() => press({ type: 'exit' }))}
+          >
+            {hint ? <WhistleIcon className="stc-btn-whistle" /> : null}
             <Ruby text={say(STAGE.toList)} mode={mode} />
           </CmdButton>
           {hint ? (
-            <p className="stage-clear-whistle ruby-lines">
+            <p className="stage-clear-whistle stc-whistle-tip ruby-lines" role="status">
               <Ruby text={say(WHISTLE.clearHint)} mode={mode} />
             </p>
           ) : null}

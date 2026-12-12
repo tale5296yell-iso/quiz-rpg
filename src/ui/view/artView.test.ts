@@ -6,6 +6,7 @@ import {
   backdropUrl,
   battleBackdrop,
   DEFAULT_BATTLE_FOCUS_Y,
+  hasLowFace,
   monsterArtUrls,
   monsterArtView,
   monsterFaceView,
@@ -306,6 +307,37 @@ describe('monsterFaceView（仲間の顔の丸。M19 の D11）', () => {
     expect(view.sizePct).toBeCloseTo(125)
     expect(view.xPct).toBeCloseTo(50)
     expect(view.yPct).toBeCloseTo(((0.46 * 1.5625 - 0.5) / 0.5625) * 100)
+  })
+
+  it('やられた顔は、切り出す位置は同じで絵だけ替わる。その絵がなければ ふつうの顔', () => {
+    const faceCatalog: ArtCatalog = {
+      ...catalog,
+      monsters: {
+        ...catalog.monsters,
+        kumagon: { ...catalog.monsters.kumagon, aspect: 0.9, defeated: true },
+      },
+    }
+    const faceUrls = { ...urls, 'monsters/kumagon-defeated': '/assets/kumagon-defeated-1.webp' }
+    const bear = { emoji: '🐻', image: 'kumagon' }
+    const normal = monsterFaceView(bear, faceCatalog, faceUrls, [])
+    expect(monsterFaceView(bear, faceCatalog, faceUrls, [], 'defeated')).toEqual({
+      ...normal,
+      url: '/assets/kumagon-defeated-1.webp',
+    })
+    expect(monsterFaceView(bear, catalog, urls, [], 'defeated')).toEqual(
+      monsterFaceView(bear, catalog, urls, []),
+    )
+  })
+
+  it('顔が絵の下のほうにあるか（hasLowFace）。目の位置がなければ、下とみなさない', () => {
+    const low: ArtCatalog = {
+      ...catalog,
+      monsters: { ray: { aspect: 1, eyes: { x: 0.8, y: 0.64, rx: 0.1, ry: 0.1 } } },
+    }
+    expect(hasLowFace({ emoji: '🐟', image: 'ray' }, low)).toBe(true)
+    expect(hasLowFace({ emoji: '🐻', image: 'kumagon' }, catalog)).toBe(false)
+    expect(hasLowFace({ emoji: '❓', image: 'plain' }, catalog)).toBe(false)
+    expect(hasLowFace({ emoji: '❓' }, catalog)).toBe(false)
   })
 
   it('顔の幅は 0.5 より小さくしない（目の小さいボスでも大きくしすぎない）。位置は 0〜100', () => {

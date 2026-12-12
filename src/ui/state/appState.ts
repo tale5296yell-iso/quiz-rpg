@@ -170,7 +170,8 @@ export type AppAction =
   | { readonly type: 'whistleSeen'; readonly key: string }
   | { readonly type: 'cueSkipped'; readonly cue: CueKind; readonly now: number }
   /** 開発用パネルから（D21）。reducer は src/dev を import しない */
-  | { readonly type: 'debug'; readonly apply: (save: Save) => Save }
+  /** 開発用の操作。keepEvents なら出来事を残す（笛の演出を出すため。M20 の D13） */
+  | { readonly type: 'debug'; readonly apply: (save: Save) => Save; readonly keepEvents?: boolean }
 
 /** 演出の key */
 export function playKey(save: Save): string {

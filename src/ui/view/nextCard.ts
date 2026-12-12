@@ -47,6 +47,8 @@ export type NextCardView = {
   readonly bare: boolean
   /** ザコへの とどめで、この戦闘で集めた ほしのかけら（D2。0 なら null） */
   readonly shards: number | null
+  /** 下段の左の一言の前の絵（ザコへの とどめで、ボスに向かうなら王冠、ステージクリアに向かうなら旗。UI レビュー 2026-12-12） */
+  readonly footIcon: 'flag' | 'crown' | null
 }
 
 export type NextCardInput = {
@@ -85,7 +87,7 @@ export type NextCardInput = {
 }
 
 /** 札を出す形の既定（bare でない・かけらなし） */
-const BASE = { bare: false, shards: null } as const
+const BASE = { bare: false, shards: null, footIcon: null } as const
 
 /** 結果表示・決着の後でなければ null。とどめ以外は bare（D17） */
 export function nextCard(input: NextCardInput): NextCardView | null {
@@ -93,7 +95,7 @@ export function nextCard(input: NextCardInput): NextCardView | null {
   if (card === null) return null
   const keep =
     input.phase === 'result' && input.defeated && (card.row.kind !== 'none' || card.tone === 'win')
-  return keep ? card : { ...card, bare: true, shards: null }
+  return keep ? card : { ...card, bare: true, shards: null, footIcon: null }
 }
 
 function fullCard(input: NextCardInput): NextCardView | null {
@@ -103,6 +105,7 @@ function fullCard(input: NextCardInput): NextCardView | null {
   // ザコへの とどめ（いその案 2026-12-11）：仲間の顔を真ん中に、顔の下に経験値と上がった Lv。
   // 倒した後のまとめは出さず、この札から次の場面へ進む。左下にステージの残り
   if (input.phase === 'result' && input.defeated && input.zakoWin !== null) {
+    const foot = roadTag({ ...input, bossNext: false, left: input.zakoWin.left })
     return {
       tone: 'win',
       lead: 'enemy',
@@ -111,10 +114,11 @@ function fullCard(input: NextCardInput): NextCardView | null {
         : say(BATTLE.defeated, { monster: input.monster }),
       row: { kind: 'gain', gains: input.zakoWin.gains },
       tag: null,
-      foot: roadTag({ ...input, bossNext: false, left: input.zakoWin.left }),
+      foot,
       label,
       ...BASE,
       shards: input.zakoWin.shards > 0 ? input.zakoWin.shards : null,
+      footIcon: foot === null ? null : input.lastStage ? 'crown' : 'flag',
     }
   }
   if (input.phase === 'result' && input.defeated) {

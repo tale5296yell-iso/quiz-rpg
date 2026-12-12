@@ -45,7 +45,7 @@ export type CompanionSkillsBalance = {
   readonly cover: SkillCooldown & { readonly times: number; readonly evolvedTimes: number }
   /** なんどでも（クマゴン）：次の正解 × power。まちがえても消えず、正解するまで残る */
   readonly persistDouble: SkillCooldown & { readonly power: number }
-  /** 8ほんあし（オオダコン）：候補の1つを得意のジャンルにし、その★を ＋starBoost */
+  /** みちしお（エイゴン）：候補の1つを得意のジャンルにし、その★を ＋starBoost */
   readonly favoriteStar: SkillCooldown & { readonly starBoost: number }
   /** ちえのおしえ（シシオウ）：ほかの仲間の クールタイムを 0 に（戻す技を持つ子には効かない） */
   readonly resetAllies: SkillCooldown
@@ -252,7 +252,7 @@ export const BALANCE = {
     },
     favoriteBonus: 1,
     notTakenExpRate: 0.5,
-    evolveLevel: 10,
+    evolveLevel: 25,
     idleGlowTurns: 3,
     skills: {
       double: { cooldown: 4, evolvedCooldown: 3, power: 2 },

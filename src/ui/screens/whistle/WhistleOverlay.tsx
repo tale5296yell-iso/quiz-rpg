@@ -1,12 +1,16 @@
 // 呼び笛の演出と結果の窓（M20 の D9）。どの画面の上にも重ねる（App が出す）。
-// 流れ：予兆の光（ふつう白・レア虹・ぬしは暗く）→ 影絵 → 絵（opacity で入れ替える）→ 結果の窓。
-// 1回目の笛は飛ばせない。2回目からはタップで結果の窓へ。動きを減らす設定では、光の揺れをなくし、影絵 → 絵 の切り替えだけ。
+// 流れは試作（artifact HABstE6GM7s2t3K3Gmtqcq。いそ「意外と良い」）のとおり：吹いたエリアの道の絵を舞台に、
+// 笛 → 道の奥へ（ズームと霧）→ 予兆（ふつう白・レア虹と金の霧・ぬしは暗く揺れる）→ 影絵が奥から近づく
+// → 光って目を閉じた絵 → ぱちっと目が開く → 結果（舞台の上に札）。
+// 1回目の笛は飛ばせない。2回目からは舞台を押すと結果へ。動きを減らす設定では、影絵 → 目を閉じた絵 → 結果 だけ。
 // 状態はすでに保存済み（吹いた時点）。ここは見せるだけ。閉じると whistleSeen。
 
-import { useEffect, useState } from 'react'
+import { type CSSProperties, useEffect, useMemo, useState } from 'react'
 import { toPlainText } from '../../../data/furigana.ts'
+import { ART_URLS } from '../../../data/load.ts'
 import type { ArtCatalog } from '../../../data/schema.ts'
 import type { DisplayMode } from '../../../game/types.ts'
+import { whistleLineOf } from '../../../text/companions.ts'
 import { say } from '../../../text/entry.ts'
 import { COMMON, WHISTLE } from '../../../text/screens.ts'
 import { CmdButton } from '../../components/CmdButton.tsx'
@@ -14,16 +18,20 @@ import { MonsterArt } from '../../components/MonsterArt.tsx'
 import { Ruby } from '../../components/Ruby.tsx'
 import { Window } from '../../components/Window.tsx'
 import { useReducedMotion } from '../../effects/useReducedMotion.ts'
-import { playSfx } from '../../sound/player.ts'
-import { type WhistleResult, whistleGlow } from '../../view/whistleView.ts'
+import { duckBgm, playSfx } from '../../sound/player.ts'
+import { backdropUrl } from '../../view/artView.ts'
+import {
+  type WhistleLine,
+  type WhistlePhase,
+  type WhistleResult,
+  whistleResultLines,
+  whistleTimeline,
+} from '../../view/whistleView.ts'
 import { WhistleIcon } from './WhistleIcon.tsx'
+import { type SparkBurst, type SparkEmit, WhistleSparks } from './WhistleSparks.tsx'
 
-type Phase = 'call' | 'reveal' | 'result'
-
-/** 各場面の長さ（ms）。ぬしは予兆を長く */
-const CALL_MS = { zako: 1500, rare: 1900, boss: 2400 } as const
-const REVEAL_MS = 1100
-const REDUCED_MS = 500
+/** 笛から出る音符（試作の6つ） */
+const NOTES = [0, 1, 2, 3, 4, 5] as const
 
 export function WhistleOverlay({
   result,
@@ -37,47 +45,130 @@ export function WhistleOverlay({
   readonly onDone: () => void
 }) {
   const reduced = useReducedMotion()
-  const [phase, setPhase] = useState<Phase>('call')
-  // 音（M20 の D9）：吹いたとき笛、影絵が出たとき来る子の音（ぬしは低いうなり・レアはきらきら）、結果で ファンファーレ
+  const timeline = useMemo(
+    () => whistleTimeline(result.kind, result.upgrade, reduced),
+    [result.kind, result.upgrade, reduced],
+  )
+  const [step, setStep] = useState(0)
+  const phase: WhistlePhase = timeline[step]?.phase ?? 'result'
+  const kind = result.kind
   useEffect(() => {
-    if (phase === 'call') playSfx('whistle')
-    else if (phase === 'reveal')
-      playSfx(result.kind === 'boss' ? 'boss' : result.kind === 'rare' ? 'rare' : 'encounter')
-    else playSfx(result.isNew ? 'whistleJoin' : 'levelUp')
-  }, [phase, result.kind, result.isNew])
-  useEffect(() => {
+    const ms = timeline[step]?.ms ?? 0
     if (phase === 'result') return
-    const ms = reduced ? REDUCED_MS : phase === 'call' ? CALL_MS[result.kind] : REVEAL_MS
-    const timer = window.setTimeout(() => setPhase(phase === 'call' ? 'reveal' : 'result'), ms)
+    const timer = window.setTimeout(() => setStep(step + 1), ms)
     return () => window.clearTimeout(timer)
-  }, [phase, reduced, result.kind])
+  }, [step, phase, timeline])
+  // 音（D9）：吹いたとき笛、予兆で来る子の音（ぬしは低いうなり・レアはきらきら）、目が開いたら ファンファーレ
+  useEffect(() => {
+    if (phase === 'blow') playSfx('whistle')
+    // ぬしは予兆から目が開くまで 曲を下げる（試作「音楽が止まり 空が暗くなる」。D9）
+    if (phase === 'omen' && kind === 'boss') duckBgm(4300)
+    if (phase === 'omen')
+      playSfx(kind === 'boss' ? 'boss' : kind === 'rare' && !result.upgrade ? 'rare' : 'encounter')
+    else if (phase === 'up') playSfx('rare')
+    else if (phase === 'approach' && kind === 'boss' && !reduced)
+      for (const i of [1, 2, 3]) playSfx('hit', (2050 * i) / 3 - 300)
+    else if (phase === 'open') playSfx(result.isNew ? 'whistleJoin' : 'levelUp')
+  }, [phase, kind, result.upgrade, result.isNew, reduced])
   const skip = () => {
-    if (!result.first && phase !== 'result') setPhase('result')
+    if (!result.first && phase !== 'result') setStep(timeline.length - 1)
   }
-  const glow = whistleGlow(result.kind)
+  // 光の粒（試作）：予兆で流し、笛と目が開いたときに はじける
+  const emit: SparkEmit | null =
+    phase === 'omen'
+      ? kind === 'boss'
+        ? { color: 'red', speed: 2.4, rate: 3 }
+        : kind === 'rare' && !result.upgrade
+          ? { color: 'rainbow', speed: 2.2, rate: 3 }
+          : { color: 'white', speed: kind === 'rare' ? 2.2 : 1.4, rate: 2 }
+      : phase === 'up' || (phase === 'approach' && kind === 'rare')
+        ? { color: 'rainbow', speed: 2.6, rate: 4 }
+        : phase === 'approach' && kind === 'boss'
+          ? { color: 'red', speed: 2.4, rate: 2 }
+          : null
+  const burst: SparkBurst | null =
+    phase === 'blow'
+      ? { key: 'blow', color: 'white', speed: 3, count: 24, y: 0.56 }
+      : phase === 'up'
+        ? { key: 'up', color: 'rainbow', speed: 6, count: 90, y: 0.5 }
+        : phase === 'open' || phase === 'result'
+          ? {
+              key: 'open',
+              color: kind === 'rare' ? 'rainbow' : kind === 'boss' ? 'gold' : 'white',
+              speed: kind === 'zako' ? 4 : 7,
+              count: kind === 'zako' ? 60 : 140,
+              y: 0.6,
+            }
+          : null
+  const fieldUrl = backdropUrl(result.field ?? undefined, ART_URLS)
   const name = result.monster.name
   const label = toPlainText(name)
   const headline = !result.isNew
     ? say(WHISTLE.again, { monster: name })
-    : result.kind === 'boss'
+    : kind === 'boss'
       ? say(WHISTLE.bossJoined, { monster: name })
       : say(WHISTLE.joined, { monster: name })
-  const lines: string[] = []
-  if (result.isNew) {
-    lines.push(say(WHISTLE.level, { n: result.levelTo }))
-    if (result.inParty) lines.push(say(WHISTLE.partyIn))
-  } else {
-    if (result.expGained > 0) lines.push(say(WHISTLE.exp, { n: result.expGained }))
-    if (result.levelTo > result.levelFrom) lines.push(say(WHISTLE.levelUp, { n: result.levelTo }))
-    if (result.bondTo > result.bondFrom) lines.push(say(WHISTLE.bondUp, { n: result.bondTo }))
-    else if (result.nextBondIn !== null)
-      lines.push(say(WHISTLE.bondNext, { n: result.nextBondIn, s: result.bondTo + 1 }))
-  }
-  if (result.shardsGained > 0) lines.push(say(WHISTLE.shardsGained, { n: result.shardsGained }))
+  const lines = whistleResultLines(result)
+  // 口ぐせ（ぬしは父との思い出のせりふ。K10・T12）
+  const quote = whistleLineOf(result.monster.baseId, result.isNew)
+
+  const deep = phase !== 'blow'
+  const shown = phase === 'closed' || phase === 'open' || phase === 'result'
+  const banner = kind === 'boss' ? WHISTLE.bossBanner : kind === 'rare' ? WHISTLE.rareBanner : null
+  const stage = (
+    <>
+      <span className="wh-bg" aria-hidden="true">
+        {fieldUrl !== null ? <img src={fieldUrl} alt="" draggable={false} /> : null}
+      </span>
+      <span className="wh-fog" aria-hidden="true" />
+      <span className="wh-dim" aria-hidden="true" />
+      <span className="wh-rays" aria-hidden="true" />
+      <span className={`wh-mon ${shown ? '' : 'wh-mon-shadow'}`} aria-hidden="true">
+        <MonsterArt
+          art={result.monster.art}
+          catalog={catalog}
+          label={label}
+          still
+          className="wh-mon-art"
+        />
+      </span>
+      <WhistleSparks emit={emit} burst={burst} disabled={reduced} />
+      <span className="wh-flash" aria-hidden="true" />
+      {phase === 'blow' ? (
+        <span className="wh-whistle" aria-hidden="true">
+          <WhistleIcon />
+          {NOTES.map((i) => (
+            <i
+              key={i}
+              className="wh-note"
+              style={{ '--i': i, '--dx': `${(i % 2 ? 1 : -1) * (20 + i * 9)}px` } as CSSProperties}
+            >
+              {i % 2 ? '♪' : '♫'}
+            </i>
+          ))}
+        </span>
+      ) : null}
+      {phase === 'peer' || phase === 'omen' || phase === 'up' ? (
+        <span className="wh-calling ruby-lines">
+          <Ruby text={say(WHISTLE.calling)} mode={mode} />
+        </span>
+      ) : null}
+      {banner !== null && (phase === 'open' || phase === 'result') ? (
+        <span className={`wh-banner ${kind === 'boss' ? 'wh-banner-boss' : ''}`}>
+          <Ruby text={say(banner)} mode={mode} />
+        </span>
+      ) : null}
+      {!result.first && phase !== 'result' ? (
+        <span className="wh-hint">
+          <Ruby text={say(WHISTLE.skipHint)} mode={mode} />
+        </span>
+      ) : null}
+    </>
+  )
 
   return (
     <div
-      className={`wh-overlay wh-${glow} wh-${phase} ${reduced ? 'wh-reduced' : ''}`}
+      className={`wh-overlay wh-k-${kind} wh-p-${phase} ${deep ? 'wh-deep' : ''} ${result.upgrade ? 'wh-up' : ''} ${reduced ? 'wh-reduced' : ''}`}
       role="dialog"
       aria-modal="true"
       aria-label={toPlainText(say(WHISTLE.calling))}
@@ -89,70 +180,65 @@ export function WhistleOverlay({
           onClick={skip}
           aria-label={toPlainText(say(COMMON.skip))}
         >
-          <span className="wh-light" aria-hidden="true" />
-          <span className="wh-art" aria-hidden="true">
-            <span className="wh-art-color">
-              <MonsterArt
-                art={result.monster.art}
-                catalog={catalog}
-                label={label}
-                still
-                className="wh-art-box"
-              />
-            </span>
-            <span className="wh-art-shadow">
-              <MonsterArt
-                art={result.monster.art}
-                catalog={catalog}
-                label={label}
-                still
-                className="wh-art-box"
-              />
-            </span>
-          </span>
-          <span className="wh-whistle" aria-hidden="true">
-            <WhistleIcon />
-          </span>
-          <span className="wh-calling ruby-lines">
-            <Ruby text={say(WHISTLE.calling)} mode={mode} />
-          </span>
+          {stage}
         </button>
       ) : (
-        <Window
-          className={`wh-card ${result.kind === 'boss' ? 'wh-card-boss' : ''}`}
-          ariaLive="polite"
-        >
-          <div className="wh-result-art">
-            <MonsterArt
-              art={result.monster.art}
-              catalog={catalog}
-              label={label}
-              still
-              className="wh-art-box"
-            />
-          </div>
-          <h2 className="wh-result-title ruby-lines">
-            <Ruby text={headline} mode={mode} />
-          </h2>
-          {lines.length > 0 ? (
-            <ul className="wh-result-lines">
-              {lines.map((line) => (
-                <li key={line} className="ruby-lines">
-                  <Ruby text={line} mode={mode} />
-                </li>
-              ))}
-            </ul>
-          ) : null}
-          {result.first ? (
-            <p className="wh-result-guide ruby-lines">
-              <Ruby text={say(WHISTLE.guide, { n: result.cost })} mode={mode} />
+        <div className="wh-stage">
+          {stage}
+          {/* 結果：上から 帯・モンスター・せりふの吹き出し・窓 の4段（grid）。モンスターと窓は重ならない（UI レビュー 2026-12-12） */}
+          {quote !== null ? (
+            <p className="wh-say ruby-lines">
+              <Ruby text={say(quote)} mode={mode} />
             </p>
           ) : null}
-          <CmdButton variant="primary" wide onClick={onDone}>
-            <Ruby text={say(WHISTLE.ok)} mode={mode} />
-          </CmdButton>
-        </Window>
+          <Window boss={kind === 'boss'} className="wh-card" ariaLive="polite">
+            <h2 className="wh-result-title ruby-lines">
+              <Ruby text={headline} mode={mode} />
+            </h2>
+            {lines.length > 0 ? (
+              <ul className="wh-result-lines">
+                {lines.map((line, i) => (
+                  <li
+                    key={line.kind}
+                    className={`wh-chip ruby-lines ${line.hi ? 'wh-chip-hi' : ''}`}
+                    style={{ '--i': i } as CSSProperties}
+                  >
+                    <Ruby text={lineText(line)} mode={mode} />
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+            {result.first ? (
+              <p className="wh-result-guide ruby-lines">
+                <Ruby text={say(WHISTLE.guide, { n: result.cost })} mode={mode} />
+              </p>
+            ) : null}
+            <CmdButton variant="primary" wide onClick={onDone}>
+              <Ruby text={say(WHISTLE.ok)} mode={mode} />
+            </CmdButton>
+          </Window>
+        </div>
       )}
     </div>
   )
+}
+
+/** 結果の札の文（何を出すかは whistleResultLines が決める） */
+function lineText(line: WhistleLine): string {
+  switch (line.kind) {
+    case 'level':
+      return say(WHISTLE.level, { n: line.n })
+    case 'partyIn':
+      return say(WHISTLE.partyIn)
+    case 'exp':
+      return say(WHISTLE.exp, { n: line.n })
+    case 'levelUp':
+      return say(WHISTLE.levelUp, { n: line.n })
+    case 'bondUp':
+      return say(WHISTLE.bondUp, { n: line.n })
+    case 'bondNext':
+      return say(WHISTLE.bondNext, { n: line.n, s: line.s })
+    case 'shards':
+      return say(WHISTLE.shardsGained, { n: line.n })
+  }
 }

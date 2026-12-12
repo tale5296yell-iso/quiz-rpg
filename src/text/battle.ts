@@ -34,7 +34,8 @@ export const BATTLE = {
   yobinaoshi: t('bubble', 'よびなおし！ ジャンルが {変|か}わった'),
   heal: t('bubble', 'いやし！ {仲間|なかま}の HPが <hp> {回復|かいふく}'),
   futatsukeshi: t('bubble', 'ふたつけし！ {間違|まちが}いを 2つ {消|け}した'),
-  defeated: t('bubble', '<monster>を {倒|たお}した！'),
+  /** 勝ちの見出し（「まいった」は分かりにくかった。いその選択 2026-12-12：「勝った」。物語の決まりで「倒した」は使わない） */
+  defeated: t('bubble', '<monster>に {勝|か}った！'),
   /** 結果表示の次の札（不正解の後は敵の番。M19、いその案 2026-12-11） */
   enemyTurn: t('bubble', '<monster>の {番|ばん}'),
   /** 次の札の敵の番：敵 → 仲間 の矢印の上の札（狙い。M19、いその指摘 2026-12-11） */
@@ -50,6 +51,8 @@ export const BATTLE = {
   tutorialNext: t('bubble', '{次|つぎ}の {問題|もんだい}へ'),
   /** ザコを倒した札：顔の下の、上がった Lv（いその案 2026-12-11） */
   gainLevelUp: t('label', 'Lv<level>に アップ！'),
+  /** とどめの札の顔の下に重ねる短い札（↑の絵と一緒に。読み上げは gainLevelUp。UI レビュー 2026-12-12） */
+  gainLevelShort: t('label', 'Lv<level>'),
   joinNext: t('bubble', '<monster>が {仲間|なかま}に なる！'),
   roadLeftBoss: t('label', 'あと <n>{匹|ひき}で ボス'),
   roadLeftClear: t('label', 'あと <n>{匹|ひき}で クリア'),
@@ -105,6 +108,8 @@ export const BATTLE = {
   memberWaitNote: t('note', 'あと <n>{問|もん} {正解|せいかい}で {使|つか}えるよ'),
   /** <name> は プレイヤーの名前 */
   playerSkills: t('label', '<name>の スキル'),
+  /** スキルの一覧の案内（押すとすぐ使う・長押しで説明。いその指摘 2026-12-12） */
+  skillHoldHint: t('label', '{長押|ながお}しで せつめい'),
   spellWait: t('label', 'あと <n>{回|かい}'),
   /** スキルの札：使った後の待ち */
   spellCooldown: t('label', '{使|つか}うと <n>{回|かい} {待|ま}つ'),
@@ -118,8 +123,6 @@ export const BATTLE = {
   weaknessUnknown: t('label', '{弱点|じゃくてん} ？'),
   dangerLabel: t('label', '{危|あぶ}ない！'),
   danger: t('bubble', '{危|あぶ}ない！ スキルの「いやし」を {使|つか}おう'),
-  /** 危ないが、いやし が まだ使えない（クールタイム中・覚えていない） */
-  dangerWait: t('bubble', '{危|あぶ}ない！ {気|き}を {付|つ}けて'),
   /** 危険で、ボスがためていて、たてを唱えられるとき（M15 の D2） */
   dangerCharge: t('bubble', '{危|あぶ}ない！ まもりのたてで {防|ふせ}ごう'),
   /** ボスがためているときの案内（たてを覚えていない／覚えている。M15 の D2） */
@@ -168,9 +171,10 @@ export const BOSS_SWEEP: Readonly<
     warn: t('bubble', '<monster>が {大|おお}きく {腕|うで}を {振|ふ}り{上|あ}げた！'),
     attack: t('bubble', '<monster>の {大暴|おおあば}れ！'),
   },
+  // エイゴン（内部の id は oodakon のまま）
   oodakon: {
-    warn: t('bubble', '<monster>が {墨|すみ}を ためている…'),
-    attack: t('bubble', '<monster>の {墨|すみ} まき{散|ち}らし！'),
+    warn: t('bubble', '<monster>が {大|おお}きく ひれを {広|ひろ}げた！'),
+    attack: t('bubble', '<monster>の {大波|おおなみ}！'),
   },
   shishiou: {
     warn: t('bubble', '<monster>が {大|おお}きく {息|いき}を {吸|す}った！'),

@@ -3,17 +3,32 @@
 import { describe, expect, it } from 'vitest'
 import { readyState } from '../../../tests/fixtures/appState.ts'
 import { fixtureContext } from '../../../tests/fixtures/content.ts'
-import { act, enter, FIRST_COMPANION, toStageClear, veteran } from '../../../tests/fixtures/play.ts'
+import {
+  act,
+  answerRight,
+  battleOf,
+  choose,
+  enter,
+  FIRST_COMPANION,
+  runOf,
+  toStageClear,
+  veteran,
+} from '../../../tests/fixtures/play.ts'
 import type { Save } from '../../data/saveSchema.ts'
 import { BALANCE } from '../../game/balance.ts'
+import { createGameContext } from '../../game/context.ts'
+import { companionInfo } from '../../game/party.ts'
 import { appReducer } from '../state/appReducer.ts'
 import { type AppState, currentSave, playKey } from '../state/appState.ts'
-import { companionsView } from './companionsView.ts'
+import { bondSteps, companionsView } from './companionsView.ts'
+import { zakoWinPreview } from './outcomeView.ts'
 import { type PartyPick, sortPicks } from './stageView.ts'
 import {
   firstWhistlePrompt,
   stageClearWhistleHint,
   whistleButtonView,
+  whistleConfirmView,
+  whistleResultLines,
   whistleResultView,
 } from './whistleView.ts'
 
@@ -58,6 +73,14 @@ describe('笛のボタン（ステージ一覧）', () => {
     expect(whistleButtonView(ready(COST), forest, ctx)).toMatchObject({ block: null, need: 0 })
   })
 
+  it('吹く前の確かめの窓：かけらの前と後、来るかも しれない子（勝った子だけ）', () => {
+    const v = whistleConfirmView(ready(COST + 5), forest, ctx)
+    expect(v).toMatchObject({ cost: COST, from: COST + 5, to: 5 })
+    const beaten = Object.keys(ready(COST).bestiary)
+    expect(v.faces.length).toBeGreaterThan(0)
+    for (const m of v.faces) expect(beaten.includes(m.id) || m.id === forest.bossId).toBe(true)
+  })
+
   it('ステージクリアの一言は、笛をもらっていて かけらが足り、候補がいるとき', () => {
     expect(stageClearWhistleHint(ready(COST), forest, ctx)).toBe(true)
     expect(stageClearWhistleHint(ready(COST - 1), forest, ctx)).toBe(false)
@@ -72,6 +95,30 @@ describe('笛の結果の窓と whistleSeen', () => {
     expect(result).toMatchObject({ isNew: true, first: false, kind: 'zako' })
     expect(whistleResultView(blown, playKey(blown), ctx)).toBeNull()
     expect(whistleResultView(ready(COST), null, ctx)).toBeNull()
+  })
+
+  it('結果の札：新しく来た子は Lv（金）と顔ぶれ入り、ダブりは経験値・レベルアップ（金）・仲よし', () => {
+    const blown = act(ready(COST), { type: 'blowWhistle', areaId: 'forest', seed: 1 }, ctx)
+    const result = whistleResultView(blown, null, ctx)
+    if (result === null) throw new Error('結果がない')
+    const fresh = whistleResultLines(result)
+    expect(fresh[0]).toMatchObject({ kind: 'level', hi: true })
+    const again = whistleResultLines({
+      ...result,
+      isNew: false,
+      expGained: 30,
+      levelFrom: 3,
+      levelTo: 4,
+      bondFrom: 1,
+      bondTo: 1,
+      nextBondIn: 2,
+      shardsGained: 0,
+    })
+    expect(again.map((l) => [l.kind, l.hi])).toEqual([
+      ['exp', false],
+      ['levelUp', true],
+      ['bondNext', false],
+    ])
   })
 
   it('1回目の笛の窓（母の窓）は、森のステージ1のクリアの場面で出る', () => {
@@ -133,10 +180,12 @@ describe('顔ぶれを選ぶ窓の並べ方と、仲間の一覧（D8）', () =>
     level,
     favorite: 'ikimono',
     skill: 'double',
+    evolved: false,
     picked: false,
     bond: 1,
     recommended,
     weak: false,
+    watching: false,
   })
 
   it('おすすめは得意が合う子が先、その中は Lv の高い順。レベル順は Lv だけ', () => {
@@ -155,5 +204,80 @@ describe('顔ぶれを選ぶ窓の並べ方と、仲間の一覧（D8）', () =>
       bond: 1,
       nextBondIn: BALANCE.bond.star2Visits - 1,
     })
+    // スキルの欄：何回 正解するたびに使えるか（仲よしで短くなった後の値）
+    const first = view.groups[0]?.cards[0]
+    expect(first?.skillEvery).toBe(
+      first === undefined ? null : companionInfo(save, first.id, ctx)?.cooldown,
+    )
+    expect(first?.skillEvery).toBeGreaterThan(0)
+  })
+})
+
+describe('大人向けの欄の確率（D3。実装レビューの必須）', () => {
+  it('ぬしの確率・天井・めずらしい子の来やすさを BALANCE から出す', async () => {
+    const { whistleOddsText } = await import('../screens/AdultPanel.tsx')
+    const text = whistleOddsText(BALANCE)
+    expect(text).toContain(`${BALANCE.whistle.bossChance * 100}%`)
+    expect(text).toContain(`${BALANCE.whistle.pityLimit}回`)
+    expect(text).toContain('半分')
+    expect(text).not.toMatch(/ガチャ|くじ/)
+  })
+})
+
+describe('ザコへの とどめの札の ほしのかけら（D2。実装レビューの再レビューの必須）', () => {
+  /** 敵の HP を 1 にして正解し、とどめの「結果」の場面にする */
+  function finishing(save: Save, monsterId?: string): Save {
+    const asked = choose(save, ctx)
+    const run = runOf(asked)
+    const battle = battleOf(asked)
+    const patched: Save = {
+      ...asked,
+      run: {
+        ...run,
+        battle: { ...battle, enemyHp: 1, monsterId: monsterId ?? battle.monsterId },
+      },
+    }
+    return answerRight(patched, ctx)
+  }
+
+  it('ふつうのザコへの とどめで、この戦闘の正解の数だけ出る', () => {
+    const done = finishing(enter(veteran(0), ctx, 2))
+    expect(battleOf(done)).toMatchObject({ phase: 'result', enemyHp: 0 })
+    expect(zakoWinPreview(done, ctx)?.shards).toBe(battleOf(done).shardsGained)
+    expect(battleOf(done).shardsGained).toBeGreaterThan(0)
+  })
+
+  it('レアへの とどめでは、レアの分（＋10）も足して見込む', () => {
+    // テスト用の森にはレアがないので、森のザコ1匹をレアにした文脈で見る
+    const rare = 'mokomoko-forest'
+    const rareCtx = createGameContext(
+      {
+        ...ctx.content,
+        areas: ctx.content.areas.map((a) =>
+          a.id === 'forest' ? { ...a, rareMonsterId: rare } : a,
+        ),
+      },
+      BALANCE,
+    )
+    const done = finishing(enter(veteran(0), ctx, 2), rare)
+    expect(zakoWinPreview(done, rareCtx)?.shards).toBe(
+      battleOf(done).shardsGained + BALANCE.whistle.shardsRareWin,
+    )
+  })
+})
+
+describe('仲よしの段（いその指摘：何が強くなったか分からない）', () => {
+  it('★2 は型の効き目を数字で見せ、届いたか・あと何回かを出す', () => {
+    const kinokon = ctx.index.monsterById.get('kinokon-forest')
+    if (kinokon === undefined) throw new Error('キノコンがいない')
+    const { cooldown } = BALANCE.party.skills.double
+    const steps = bondSteps(kinokon, 1, BALANCE.bond.star2Visits, ctx)
+    expect(steps.map((s) => [s.star, s.reached, s.left])).toEqual([
+      [1, true, null],
+      [2, true, null],
+      [3, false, BALANCE.bond.star3Visits - BALANCE.bond.star2Visits],
+    ])
+    expect(steps[1]?.effect).toEqual({ kind: 'cooldown', from: cooldown, to: cooldown - 1 })
+    expect(steps[2]?.effect).toEqual({ kind: 'star3', percent: 10 })
   })
 })

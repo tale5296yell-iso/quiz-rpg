@@ -377,7 +377,17 @@ const baseTargets = (area: SimAreaId): Target[] => [
           player: 'mid',
           difficulty: 'relaxed',
           metric: 'zakoBattleQuestionsMean',
-          max: 7,
+          // ザコ戦のテンポ（docs/tempo-zako.md、いその決定 2026-12-11）：7 → 5.5
+          max: 5.5,
+          area,
+        } as const,
+        {
+          // 大人のザコ1戦（docs/tempo-zako.md。見込み 3.0〜3.1）
+          label: 'ザコ1戦の問題数（平均）',
+          player: 'adult',
+          difficulty: 'normal',
+          metric: 'zakoBattleQuestionsMean',
+          max: 3.5,
           area,
         } as const,
         {

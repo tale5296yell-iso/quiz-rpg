@@ -41,6 +41,9 @@ export function firstWhistleReady(save: Save, ctx: GameContext): boolean {
     (save.progress.reachedStage[area.id] ?? 0) >= 1 ||
     save.progress.clearedAreaIds.includes(area.id)
   if (!cleared) return false
+  // 来る子がいないときは出さない（閉じるボタンのない窓が出続けないように。M20 の実装レビュー）。
+  // まだ仲間でない子がいなければ rollWhistle が全員から選ぶので、候補が1匹でもいればよい
+  if (whistleCandidates(save, area, ctx).length === 0) return false
   const run = save.run
   if (run === null) return true
   const runArea = ctx.index.areaById.get(run.areaId)
@@ -59,9 +62,11 @@ export function whistleBlock(save: Save, area: Area, ctx: GameContext): WhistleB
 }
 
 /** 笛で新しく来た子の Lv（そのエリアの入口の Lv。エリアの並びより先は最後の値） */
-export function joinLevel(area: Area, ctx: GameContext): number {
+export function joinLevel(area: Area, ctx: GameContext, kind: WhistleKind = 'zako'): number {
   const { joinLevels } = ctx.balance.whistle
-  const index = ctx.content.areas.findIndex((a) => a.id === area.id)
+  // ぬしは、そのぬしに勝った後にだけ来るので、次のエリアの入口の Lv（倒したころの Lv）で来る
+  // （M20 の実装レビューの必須、いその決定 2026-12-11。最後のエリアは表の最後の値）
+  const index = ctx.content.areas.findIndex((a) => a.id === area.id) + (kind === 'boss' ? 1 : 0)
   const level = joinLevels[Math.max(0, index)] ?? joinLevels.at(-1) ?? 1
   return Math.min(Math.max(1, level), ctx.balance.expTable.length)
 }
@@ -141,7 +146,7 @@ export function arrive(
   }
   const existing = save.progress.companions.find((c) => c.id === id)
   if (existing === undefined) {
-    const level = joinLevel(area, ctx)
+    const level = joinLevel(area, ctx, kind)
     const exp = balance.expTable[level - 1] ?? 0
     const party =
       save.progress.party.length < PARTY_SIZE_MAX

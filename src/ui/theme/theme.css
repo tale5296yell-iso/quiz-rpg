@@ -990,7 +990,6 @@
 }
 .rrow,
 .rnote,
-.rgrid,
 .rline {
   animation: q-row-in 0.4s ease-out both;
   animation-delay: calc(0.7s + var(--d, 0) * 0.35s);
@@ -1036,43 +1035,6 @@
   font-size: 15px;
   font-weight: 700;
 }
-.rgrid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
-}
-.rgrid > div {
-  display: grid;
-  justify-items: center;
-  gap: 1px;
-  padding: 6px 2px 5px;
-  border-radius: 6px;
-  background: #0b1a24;
-  border: 1px solid #5a4a20;
-}
-.rgrid svg {
-  width: 18px;
-  height: 18px;
-}
-.rgrid b {
-  font-size: 19px;
-  color: #fff3c0;
-  line-height: 1.2;
-}
-.rgrid b small {
-  font-size: 12px;
-  color: #c4d4da;
-}
-.rgrid span {
-  font-size: 11px;
-  font-weight: 700;
-  color: #c4d4da;
-  white-space: nowrap;
-}
-.rgrid-new {
-  border-color: #ffe08a;
-}
-
 /* ---------- クリアの画面（1画面に収める。ユーザーの指摘で作り直した、2026-12-09） ----------
    見出し → 倒したボス（主役。余った高さを全部もらう）→ ごほうびの窓1つ → ［つぎへ］ */
 /* 1画面に収める。ただし行が多い（3匹のレベルアップ・呪文・ミッション）ときは、ボスの絵を最低の高さで残し、
@@ -1128,15 +1090,6 @@
   transform: translateX(-50%);
   background: radial-gradient(closest-side, rgb(255 214 110 / 0.35), transparent);
   pointer-events: none;
-}
-.clr-hero-art {
-  width: calc(100cqh - 34px);
-  height: calc(100cqh - 34px);
-  max-width: 100%;
-  animation: q-pop-in 0.6s 0.2s cubic-bezier(0.3, 1.6, 0.5, 1) both;
-}
-.clr-hero-art .monster-emoji {
-  font-size: 60cqh;
 }
 .clr-hero .over-head {
   font-size: 19px;
@@ -1223,14 +1176,6 @@
   line-height: 1.7;
   color: #c4d4da;
 }
-.clr-grid > div {
-  position: relative;
-  align-content: center;
-}
-.clr-grid .rgrid-new {
-  background: linear-gradient(180deg, #3a2c08, #0b1a24);
-  box-shadow: 0 0 10px rgb(255 214 110 / 0.45);
-}
 /* 印（18px）の場所に収める */
 .clr-new {
   display: block;
@@ -1291,6 +1236,9 @@
   line-height: 1.9;
   color: #3a2204;
   text-shadow: none;
+  /* 分かち書きの語の途中で折り返さない（M20：はじめての気絶の長い案内で「回|して」と切れた） */
+  word-break: keep-all;
+  overflow-wrap: anywhere;
   background: linear-gradient(180deg, #fffbe8, #fbecc0);
   border: 2px solid #d29a32;
   box-shadow: 0 4px 12px rgb(0 0 0 / 0.5);
@@ -1380,7 +1328,6 @@
   .over-title,
   .over-sub,
   .over-ray,
-  .clr-hero-art,
   .clr-gain,
   .clr-spells,
   .nlv,
@@ -1388,7 +1335,6 @@
   .dealt-bar i,
   .rrow,
   .rnote,
-  .rgrid,
   .rline,
   .qtip {
     animation: none;
@@ -1814,4 +1760,35 @@
   .clr-hero {
     min-height: 0;
   }
+}
+/* スキルが進化した行（M20 の K9）：新しい名前を1行で */
+.clr-evolved {
+  display: block;
+  margin-top: 2px;
+  color: #ffe08a;
+}
+
+/* レベルアップの顔が多いとき（仲間全員の経験値・ダブりなどで4匹以上上がる）：折り返して並べ、窓を押し広げない
+   （いその指摘 2026-12-12「クリア画面崩れまくってる」。5匹で窓の右へはみ出し、下の段も押し出していた） */
+.clr-lvmany-list {
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+.clr-lvmany-item {
+  flex: 0 1 72px;
+  max-width: 88px;
+}
+.clr-lvmany-name,
+.clr-lvmany-sub {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.clr-lvmany-name {
+  font-size: 12px;
+}
+.reward.clr-card,
+.reward.clr-card > * {
+  min-width: 0;
+  max-width: 100%;
 }

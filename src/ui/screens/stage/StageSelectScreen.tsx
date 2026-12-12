@@ -22,7 +22,14 @@ import { Icon } from '../../components/Icon.tsx'
 import { Ruby } from '../../components/Ruby.tsx'
 import { Window } from '../../components/Window.tsx'
 import { areaSeed } from '../../device/ids.ts'
-import { areaSheetArt, backdropUrl, battleBackdrop, monsterArtView } from '../../view/artView.ts'
+import {
+  areaSheetArt,
+  backdropUrl,
+  battleBackdrop,
+  hasLowFace,
+  monsterArtView,
+} from '../../view/artView.ts'
+import { companionsView } from '../../view/companionsView.ts'
 import {
   partyPickView,
   pickRefused,
@@ -31,9 +38,11 @@ import {
   stageSelectView,
   togglePick,
 } from '../../view/stageView.ts'
-import { whistleButtonView } from '../../view/whistleView.ts'
+import { whistleButtonView, whistleConfirmView } from '../../view/whistleView.ts'
+import { CompanionDetail } from '../CompanionDetail.tsx'
 import { ForestSprig, Motif, themeOf } from '../map/AreaSheet.tsx'
 import { enterStage, type PlayProps, sendGame } from '../shared.ts'
+import { WhistleConfirmSheet } from '../whistle/WhistleConfirmSheet.tsx'
 import { WhistleIcon } from '../whistle/WhistleIcon.tsx'
 import { CrownRow, crownsLabel, MissionList, MissionSheet, SheetDivider } from './Missions.tsx'
 import { PartyPicker, PickFace } from './PartyPicker.tsx'
@@ -54,6 +63,10 @@ export function StageSelectScreen(props: PlayProps) {
   )
   // 顔ぶれを選ぶ窓（M20 の D8）
   const [pickerOpen, setPickerOpen] = useState(false)
+  /** 選ぶ窓で長押しした子（詳しい窓を重ねて開く。いその指摘 2026-12-12） */
+  const [detailId, setDetailId] = useState<string | null>(null)
+  /** 笛を吹く前の確かめの窓（いその指摘 2026-12-12：押すとすぐ吹けて、誤タップが怖い） */
+  const [confirmBlow, setConfirmBlow] = useState(false)
   const refusedId = refused !== null && refused.stage === (open ?? -1) ? refused.id : null
   if (area === undefined || view === null) return null
   const index = open ?? selected ?? view.defaultIndex
@@ -68,6 +81,7 @@ export function StageSelectScreen(props: PlayProps) {
   const boss = ctx.index.monsterById.get(area.bossId)
   const bossArt =
     boss === undefined ? null : monsterArtView(boss.art, ctx.content.art, ART_URLS, [])
+  const bossLow = boss !== undefined && hasLowFace(boss.art, ctx.content.art)
   // カードと札の絵（ボスでないステージは、エリアの最初のステージの道の絵にそろえる）
   const artOf = (chip: StageChip) => ({
     art: chip.boss ? backdropUrl(bossBackdrop.name, ART_URLS) : backdropUrl(cardField, ART_URLS),
@@ -92,6 +106,15 @@ export function StageSelectScreen(props: PlayProps) {
     setOpen(i)
   }
   const sheetChip = open === null ? undefined : view.stages[open]
+  // 長押しした子の詳しい窓。「連れている」の札は、いま選んでいる顔ぶれで決める
+  const detailBase =
+    detailId === null
+      ? null
+      : (companionsView(save, ctx)
+          .groups.flatMap((g) => g.cards)
+          .find((c) => c.id === detailId) ?? null)
+  const detailCard =
+    detailBase === null ? null : { ...detailBase, inParty: pick.party.includes(detailBase.id) }
   // 札の下の一言（始められないとき）
   const note = !sheetChip?.reachable ? say(STAGE.locked) : view.blocked ? say(MAP.blocked) : null
 
@@ -145,6 +168,7 @@ export function StageSelectScreen(props: PlayProps) {
                   art={art}
                   focusY={focusY}
                   bossUrl={bossUrlOf(chip)}
+                  bossLow={bossLow}
                   selected={chip.index === index}
                   here={chip.index === view.runStageIndex}
                   mode={mode}
@@ -166,7 +190,7 @@ export function StageSelectScreen(props: PlayProps) {
               disabled={whistle.block !== null}
               glow={whistle.block === null}
               className="stage-whistle"
-              onClick={guard(blow)}
+              onClick={guard(() => setConfirmBlow(true))}
             >
               <span className="stage-whistle-main">
                 <WhistleIcon />
@@ -212,7 +236,12 @@ export function StageSelectScreen(props: PlayProps) {
           }
           onClose={() => setOpen(null)}
           banner={
-            <SheetBanner chip={sheetChip} {...artOf(sheetChip)} bossUrl={bossUrlOf(sheetChip)} />
+            <SheetBanner
+              chip={sheetChip}
+              {...artOf(sheetChip)}
+              bossUrl={bossUrlOf(sheetChip)}
+              bossLow={bossLow}
+            />
           }
           mark={<StageMark chip={sheetChip} mode={mode} />}
         >
@@ -316,6 +345,28 @@ export function StageSelectScreen(props: PlayProps) {
             setRefused(null)
             setPickerOpen(false)
           }}
+          onDetail={setDetailId}
+        />
+      ) : null}
+      {pickerOpen && detailCard !== null ? (
+        <CompanionDetail
+          card={detailCard}
+          catalog={ctx.content.art}
+          mode={mode}
+          className="pp-detail"
+          onClose={() => setDetailId(null)}
+        />
+      ) : null}
+      {confirmBlow && whistle !== null && whistle.block === null ? (
+        <WhistleConfirmSheet
+          view={whistleConfirmView(save, area, ctx)}
+          catalog={ctx.content.art}
+          mode={mode}
+          onCancel={() => setConfirmBlow(false)}
+          onGo={guard(() => {
+            setConfirmBlow(false)
+            blow()
+          })}
         />
       ) : null}
     </main>
@@ -328,11 +379,14 @@ function SheetBanner({
   art,
   focusY,
   bossUrl,
+  bossLow,
 }: {
   readonly chip: StageChip
   readonly art: string | null
   readonly focusY: number
   readonly bossUrl: string | null
+  /** ぬしの顔が絵の下のほうにある（下を切らずに全身を入れる） */
+  readonly bossLow: boolean
 }) {
   return (
     <>
@@ -347,7 +401,7 @@ function SheetBanner({
       ) : null}
       {bossUrl !== null ? (
         <img
-          className={`msheet-banner-boss ${chip.reachable ? '' : 'stage-card-shadow'}`}
+          className={`msheet-banner-boss ${bossLow ? 'msheet-banner-boss-low' : ''} ${chip.reachable ? '' : 'stage-card-shadow'}`}
           src={bossUrl}
           alt=""
           draggable={false}
@@ -389,6 +443,7 @@ function StageCard({
   art,
   focusY,
   bossUrl,
+  bossLow,
   selected,
   here,
   mode,
@@ -398,6 +453,8 @@ function StageCard({
   readonly art: string | null
   readonly focusY: number
   readonly bossUrl: string | null
+  /** ぬしの顔が絵の下のほうにある（下を切らずに全身を入れる） */
+  readonly bossLow: boolean
   readonly selected: boolean
   readonly here: boolean
   readonly mode: PlayProps['mode']
@@ -451,7 +508,7 @@ function StageCard({
       ) : null}
       {bossUrl !== null ? (
         <img
-          className={`stage-card-boss-art ${chip.reachable ? '' : 'stage-card-shadow'}`}
+          className={`stage-card-boss-art ${bossLow ? 'stage-card-boss-art-low' : ''} ${chip.reachable ? '' : 'stage-card-shadow'}`}
           src={bossUrl}
           alt=""
           draggable={false}

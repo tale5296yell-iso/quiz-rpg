@@ -31,6 +31,7 @@ const runWith = (
   damageTaken: 0,
   bestComboInRun: 0,
   stageAnswers: answers,
+  stageShards: 0,
   battle: null,
   rngState: 1,
   ...patch,

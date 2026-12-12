@@ -323,6 +323,9 @@ export const RunStateSchema = z.strictObject({
   bestComboInRun: count,
   /** このステージで答えた問題（ミッションの判定に使う。ステージの頭で空。M13 の 7.2） */
   stageAnswers: z.array(StageAnswerSchema),
+  /** このステージで もらった ほしのかけら（正解・レア・王冠・かけらあつめ）。クリア・負けの画面に出す（M20 の D2） */
+  // 仮公開1回目（v8 で この欄がなかった）の、ステージの途中の保存も読めるように、なければ 0
+  stageShards: count.default(0),
   /** 戦闘中なら、その状態。null はフィールド（v0.1 の「戦闘の間」） */
   battle: BattleStateSchema.nullable(),
   rngState: z.int().min(0).max(0xffffffff),

@@ -86,9 +86,9 @@ export function inputGuardMs(state: AppState, screen: Screen): number {
   const battle = save?.run?.battle
   if (save === null || battle === null || battle === undefined) return INPUT_GUARD_MS
   if (battle.phase !== 'won') return INPUT_GUARD_MS
-  // スキルを覚えるのは ぬしに勝ったときだけ（M19 の D6）なので、ボスの判定より先に見る
-  if (screen === 'victory' && spellsLearnedOnWin(save).length > 0) return LONG_INPUT_GUARD_MS
+  // ぬしのクリアの画面は、枚ごとに自分で止める（BossClearScreen.tsx）
   if (battle.isBoss) return INPUT_GUARD_MS
+  if (screen === 'victory' && spellsLearnedOnWin(save).length > 0) return LONG_INPUT_GUARD_MS
   // ステージクリア：とどめの連打で［次の ステージへ］に当たらないように
   if (screen === 'stageClear') return WIN_INPUT_GUARD_MS
   return screen === 'battle' ? WIN_INPUT_GUARD_MS : INPUT_GUARD_MS

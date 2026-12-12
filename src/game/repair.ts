@@ -2,6 +2,7 @@
 // コンテンツの更新で、保存した run が参照するものが消えたら run を捨てる（撤退と同じ扱い）。
 // ステージが減ったら、たどり着いたステージとステージの記録を範囲の中に切り詰める（M13 の D2）。
 // 顔ぶれ（progress.party）から、仲間にいない子・コンテンツにいない子を取り除く。
+// 笛の天井から、ないエリアを除き、上限に切り詰める（M20 の D11）。
 // run が残るときは、仲間の HP・スキルの残り・いそ の スキルの残り・敵の HP を最大値に切り詰める
 // （BALANCE やコンテンツの変更で最大値が下がった場合）。ため・かばう が今の顔ぶれで成り立たなければ捨てる。
 
@@ -25,6 +26,8 @@ export type RepairKind =
   | 'stagesClamped'
   /** 顔ぶれから、いない子を取り除いた */
   | 'partyClamped'
+  /** 笛の天井から、ないエリアを除き、上限に切り詰めた（M20 の D11） */
+  | 'pityClamped'
 
 export type RepairResult = {
   /** 直すところがなければ、受け取った save と同じ参照 */
@@ -97,14 +100,42 @@ function clampParty(save: Save, ctx: GameContext): Save {
     : { ...save, progress: { ...save.progress, party } }
 }
 
+/**
+ * 笛の天井（エリアごと）から、今のコンテンツにないエリアを除き、上限（pityLimit）に切り詰める（M20 の D11）。
+ * かけら・来た回数・shardsGained の下限は保存の形の検査（Zod）が守る
+ */
+function clampPity(save: Save, ctx: GameContext): Save {
+  const { pity } = save.progress.whistle
+  const limit = ctx.balance.whistle.pityLimit
+  let changed = false
+  const next: Record<string, number> = {}
+  for (const [areaId, n] of Object.entries(pity)) {
+    if (!ctx.index.areaById.has(areaId)) {
+      changed = true
+      continue
+    }
+    const v = Math.min(n, limit)
+    if (v !== n) changed = true
+    next[areaId] = v
+  }
+  return changed
+    ? {
+        ...save,
+        progress: { ...save.progress, whistle: { ...save.progress.whistle, pity: next } },
+      }
+    : save
+}
+
 export function repairSave(save: Save, ctx: GameContext): RepairResult {
   const stages = clampStages(save, ctx)
   const party = clampParty(stages, ctx)
+  const pity = clampPity(party, ctx)
   const head: RepairKind[] = [
     ...(stages === save ? [] : (['stagesClamped'] as const)),
     ...(party === stages ? [] : (['partyClamped'] as const)),
+    ...(pity === party ? [] : (['pityClamped'] as const)),
   ]
-  const result = repairRun(party, ctx)
+  const result = repairRun(pity, ctx)
   if (head.length === 0) return result
   return { save: result.save, repairs: [...head, ...result.repairs] }
 }

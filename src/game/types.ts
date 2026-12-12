@@ -82,7 +82,7 @@ export type SpellId = (typeof SPELL_IDS)[number]
 /**
  * 仲間のスキル（M19 の D7、docs/monster-roster.md の 3章・5章。ランク1の型と、ぬし3種の技、レアの2つ）。
  * - double：2ばい／starUp：ほしあげ／favoriteCall：とくいよび／quickRead：はやよみ／cover：かばう
- * - persistDouble：なんどでも（クマゴン）／favoriteStar：8ほんあし（オオダコン）／resetAllies：ちえのおしえ（シシオウ）
+ * - persistDouble：なんどでも（クマゴン）／favoriteStar：みちしお（エイゴン）／resetAllies：ちえのおしえ（シシオウ）
  * - shards：かけらあつめ／expUp：けいけんアップ（レア。ボタンにせず、つれているだけで効く）
  */
 export const COMPANION_SKILL_IDS = [

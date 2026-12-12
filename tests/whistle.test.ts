@@ -12,7 +12,7 @@ import { defeatExp, duplicateExp } from '../src/game/growth.ts'
 import { bondOf, companionInfo } from '../src/game/party.ts'
 import { levelFromExp } from '../src/game/progression.ts'
 import { seedRng } from '../src/game/random.ts'
-import { isStageClearScene } from '../src/game/stages.ts'
+import { isStageClearScene, stagePartyIds, watchingId } from '../src/game/stages.ts'
 import {
   firstWhistleReady,
   rollWhistle,
@@ -169,6 +169,8 @@ describe('笛を吹く（D3）', () => {
     const sure = blow(cleared(BALANCE.whistle.pityLimit))
     expect(lastWhistle(sure)).toMatchObject({ kind: 'boss', companionId: forest.bossId })
     expect(sure.progress.whistle.pity.forest).toBe(0)
+    // ぬしは次のエリアの入口の Lv（森のぬしは洞窟の入口の Lv）で来る（実装レビューの必須、いその決定）
+    expect(lastWhistle(sure).levelTo).toBe(BALANCE.whistle.joinLevels[1])
     // 9回の後（10回目）は確率。来なければ ＋1
     let counted = false
     for (let seed = 1; seed < 50 && !counted; seed++) {
@@ -262,12 +264,19 @@ describe('1回目の笛（D7・P6）', () => {
   })
 
   it('run がないときも（地図・ステージ一覧から）。戦闘の途中では出ない', () => {
+    const base = veteran(0)
     const cleared = {
-      ...veteran(0),
-      progress: { ...veteran(0).progress, reachedStage: { forest: 1 } },
+      ...base,
+      bestiary: {
+        ...base.bestiary,
+        'mokomoko-forest': { status: 'met' as const, defeated: 1, favoriteKnown: false },
+      },
+      progress: { ...base.progress, reachedStage: { forest: 1 } },
     }
     expect(firstWhistleReady(cleared, ctx)).toBe(true)
     expect(firstWhistleReady(choose(enter(cleared, ctx), ctx), ctx)).toBe(false)
+    // 来る子（まだ仲間でない、倒した子）がいなければ出さない（閉じられない窓が出続けないように）
+    expect(firstWhistleReady({ ...cleared, bestiary: base.bestiary }, ctx)).toBe(false)
   })
 
   it('知恵比べの前は出ない', () => {
@@ -284,6 +293,8 @@ describe('ほしのかけら（D2）とレアの経験値（D5）', () => {
     save = act(save, { type: 'answer', choice: current.question.correct }, ctx)
     expect(save.progress.shards).toBe(BALANCE.whistle.shardsPerCorrect)
     expect(battleOf(save).shardsGained).toBe(BALANCE.whistle.shardsPerCorrect)
+    // このステージで もらった数（クリア・負けの画面に出す）にも入る（実装レビューの必須）
+    expect(runOf(save).stageShards).toBe(BALANCE.whistle.shardsPerCorrect)
   })
 
   it('レアの経験値はザコの約5倍（コンテンツの exp × rareExpMultiplier）', () => {
@@ -301,5 +312,19 @@ describe('ほしのかけら（D2）とレアの経験値（D5）', () => {
 
   it('経験値の上限は Lv60', () => {
     expect(levelFromExp(Number.MAX_SAFE_INTEGER, BALANCE)).toBe(60)
+  })
+})
+
+describe('ぬしのステージに、その ぬし本人を連れていかない（story.md 14.3 の T1）', () => {
+  it('ぬしのステージだけ外す。外して空になるなら、ほかの仲間を1匹', () => {
+    const last = forest.stages.length - 1
+    const boss = forest.bossId
+    expect(watchingId(forest, last)).toBe(boss)
+    expect(watchingId(forest, 0)).toBeNull()
+    expect(stagePartyIds([boss, FIRST_COMPANION], [FIRST_COMPANION, boss], forest, last)).toEqual([
+      FIRST_COMPANION,
+    ])
+    expect(stagePartyIds([boss], [FIRST_COMPANION, boss], forest, last)).toEqual([FIRST_COMPANION])
+    expect(stagePartyIds([boss], [FIRST_COMPANION, boss], forest, 0)).toEqual([boss])
   })
 })

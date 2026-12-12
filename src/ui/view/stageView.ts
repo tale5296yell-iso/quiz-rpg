@@ -15,6 +15,7 @@ import {
   reachableStageIndex,
   stageAt,
   stageRecordOf,
+  watchingId,
 } from '../../game/stages.ts'
 import { type CompanionSkillId, type GenreId, PARTY_SIZE_MAX } from '../../game/types.ts'
 import { say } from '../../text/entry.ts'
@@ -226,6 +227,8 @@ export type PartyPick = {
   readonly level: number
   readonly favorite: GenreId
   readonly skill: CompanionSkillId
+  /** スキルが進化した（M20 の K9。名前を変えて見せる） */
+  readonly evolved: boolean
   readonly picked: boolean
   /** 仲よし★（M20 の D4） */
   readonly bond: 1 | 2 | 3
@@ -233,6 +236,8 @@ export type PartyPick = {
   readonly recommended: boolean
   /** まだ よわい：顔ぶれ（いなければ仲間）のいちばん高い Lv の半分より下（M20 の D8） */
   readonly weak: boolean
+  /** きょうは みてるよ：このステージの ぬし本人。連れていけない（story.md 14.3 の T1） */
+  readonly watching: boolean
 }
 
 /** 顔ぶれを選ぶ窓の並べ方（M20 の D8）：レベルの高い順・おすすめ（得意が合う子が先、その中は Lv の高い順） */
@@ -267,7 +272,8 @@ export function partyPickView(
   readonly canStart: boolean
 } {
   const owned = save.progress.companions.map((c) => c.id)
-  const base = (picked ?? save.progress.party).filter((id) => owned.includes(id))
+  const watching = watchingId(area, stageIndex)
+  const base = (picked ?? save.progress.party).filter((id) => owned.includes(id) && id !== watching)
   const party = base.length === 0 && owned.length === 1 ? owned.slice(0, 1) : base
   const infos = owned.flatMap((id) => {
     const info = companionInfo(save, id, ctx)
@@ -282,10 +288,12 @@ export function partyPickView(
     level: info.level,
     favorite: info.monster.favorite,
     skill: info.monster.skill,
+    evolved: info.evolved,
     picked: party.includes(info.id),
     bond: info.bond,
     recommended: area.theme.includes(info.monster.favorite),
     weak: info.level * 2 < top,
+    watching: info.id === watching,
   }))
   return {
     list,
@@ -316,11 +324,21 @@ export function runMembers(
   readonly level: number
   readonly hp: number
   readonly maxHp: number
+  readonly evolved: boolean
 }[] {
   return (save.run?.members ?? []).flatMap((m) => {
     const info = companionInfo(save, m.id, ctx)
     return info === null
       ? []
-      : [{ id: m.id, monster: info.monster, level: info.level, hp: m.hp, maxHp: info.maxHp }]
+      : [
+          {
+            id: m.id,
+            monster: info.monster,
+            level: info.level,
+            hp: m.hp,
+            maxHp: info.maxHp,
+            evolved: info.evolved,
+          },
+        ]
   })
 }

@@ -1,6 +1,21 @@
-// 呼び笛の絵（仮。K7：いそが絵を作るか、この SVG を本番にするかを決める）。色は木と金。
+// 呼び笛の絵（M20 の K7：いそが Gemini で作った絵。art.json の whistle）。絵がなければ SVG（木と金）。
+
+import { ART_URLS } from '../../../data/load.ts'
+import { backdropUrl } from '../../view/artView.ts'
+
+const WHISTLE_URL = backdropUrl('whistle', ART_URLS)
 
 export function WhistleIcon({ className = '' }: { readonly className?: string }) {
+  if (WHISTLE_URL !== null)
+    return (
+      <img
+        className={`wh-icon wh-icon-img ${className}`}
+        src={WHISTLE_URL}
+        alt=""
+        aria-hidden="true"
+        draggable={false}
+      />
+    )
   return (
     <svg
       className={`wh-icon ${className}`}

@@ -46,8 +46,8 @@ export function bondOf(visits: number, balance: Balance): 1 | 2 | 3 {
   return 1
 }
 
-/** 仲よし★2 の効き目の種類（型で決まる。K1） */
-function star2Kind(monster: Monster, balance: Balance) {
+/** 仲よし★2 の効き目の種類（型で決まる。K1。画面の説明も読む） */
+export function star2Kind(monster: Monster, balance: Balance) {
   return balance.bond.star2[monster.skill]
 }
 
@@ -57,7 +57,12 @@ function bondHpSteps(monster: Monster, bond: number, balance: Balance): number {
 }
 
 /** 仲よし★で短くなった クールタイム（★2 が cooldown の型だけ。下限 cooldownMin。もとが下限より短ければ そのまま） */
-function bondCooldown(base: number, monster: Monster, bond: number, balance: Balance): number {
+export function bondCooldown(
+  base: number,
+  monster: Monster,
+  bond: number,
+  balance: Balance,
+): number {
   if (bond < 2 || star2Kind(monster, balance) !== 'cooldown' || base === 0) return base
   return Math.max(Math.min(base, balance.bond.cooldownMin), base - balance.bond.cooldownCut)
 }

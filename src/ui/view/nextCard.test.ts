@@ -19,11 +19,11 @@ const base: NextCardInput = {
 }
 
 describe('nextCard（結果表示・決着の後の次の札）', () => {
-  it('とどめの一撃なら、金の札で「倒した！」、中央に「勝ち！」と仲間の顔。攻撃の予告は出さない', () => {
+  it('とどめの一撃なら、金の札で「〇〇に 勝った！」、中央に「勝ち！」と仲間の顔。攻撃の予告は出さない', () => {
     const card = nextCard({ ...base, defeated: true, incoming: 'sweep' })
     expect(card).toMatchObject({ tone: 'win', lead: 'enemy', row: { kind: 'win' } })
     expect(card?.tag).toContain('{勝|か}ち')
-    expect(card?.title).toContain('{倒|たお}した')
+    expect(card?.title).toContain('勝')
     expect(card?.title).not.toContain('{全体|ぜんたい}')
   })
 
@@ -107,6 +107,16 @@ describe('nextCard（結果表示・決着の後の次の札）', () => {
       nextCard({ ...base, defeated: true, rare: true, zakoWin: { gains, left: 1, shards: 0 } })
         ?.title,
     ).toContain('{珍|めずら}しい')
+  })
+
+  it('下段の絵：ボスに向かうなら王冠、ステージクリアに向かうなら旗（UI レビュー 2026-12-12）', () => {
+    const zakoWin = { gains: [], left: 1, shards: 0 }
+    expect(nextCard({ ...base, defeated: true, zakoWin })?.footIcon).toBe(
+      base.lastStage ? 'crown' : 'flag',
+    )
+    expect(nextCard({ ...base, defeated: true, lastStage: true, zakoWin })?.footIcon).toBe('crown')
+    expect(nextCard({ ...base, defeated: true, lastStage: false, zakoWin })?.footIcon).toBe('flag')
+    expect(nextCard({ ...base, defeated: false })?.footIcon ?? null).toBeNull()
   })
 
   it('ジャンル選び・出題中は札を出さない', () => {

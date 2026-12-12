@@ -22,6 +22,27 @@ export const OVERLAY = 'button.fixed.inset-0'
 
 /** 場面が切り替わった直後は入力を捨てる（useInputGuard）。押す前に待つ */
 const GUARD_WAIT_MS = 600
+/** ぬしのクリアの画面：1枚が出そろうまで待つ時間と、枚数の上限 */
+const CLEAR_PAGE_MS = 2500
+const MAX_CLEAR_PAGES = 3
+
+/**
+ * ぬしのクリアの画面を［次へ］で最後の枚まで送り、地図へ出る（M20：はじめては 勝った → もらった もの → 新しい スキル、
+ * 2回目からは1枚）。行が順に出る間に押すと全部出るだけなので、出そろうのを待ってから押す。shot は枚ごとに呼ぶ
+ */
+export async function passBossClear(
+  page: Page,
+  shot: (index: number) => Promise<unknown>,
+): Promise<void> {
+  for (let i = 0; i < MAX_CLEAR_PAGES; i++) {
+    await page.waitForTimeout(CLEAR_PAGE_MS)
+    await shot(i)
+    const last = (await page.locator('.bc .msg-next-label').innerText()).includes('地図')
+    await page.locator('.bc .clr-next').click()
+    if (last) break
+  }
+  await expect(page.locator('.map-screen')).toBeVisible({ timeout: 15_000 })
+}
 
 export async function settle(page: Page): Promise<void> {
   await transitionDone(page)
@@ -170,6 +191,24 @@ export async function addCompanions(page: Page, n = 1): Promise<void> {
   await debugPress(page, 'なかまを たす', n)
 }
 
+/**
+ * 母の窓（笛をもらう）が出ていれば、［吹いてみる］→ 1回目の笛の演出（飛ばせない）→ 結果の［よろしくね！］まで進める（M20 の D7）。
+ * 森のステージ1のクリアで［次の ステージへ］などを押した後に出る。出ていなければ何もしないで false
+ */
+export async function blowFirstWhistle(page: Page): Promise<boolean> {
+  const gift = page.locator('.wh-gift')
+  if (!(await gift.isVisible())) return false
+  await page.waitForTimeout(GUARD_WAIT_MS)
+  await gift.locator('.cbtn-primary').click()
+  const ok = page.locator('.wh-card .cbtn-primary')
+  await expect(ok).toBeVisible({ timeout: 20_000 })
+  await page.waitForTimeout(GUARD_WAIT_MS)
+  await ok.click()
+  await expect(page.locator('.wh-overlay')).toHaveCount(0)
+  await settle(page)
+  return true
+}
+
 /** 地図の上の知らせの窓を、なくなるまで閉じる */
 export async function closeSheets(page: Page): Promise<void> {
   for (let i = 0; i < MAX_SHEETS && (await page.locator('.sheetm').count()) > 0; i++) {
@@ -196,6 +235,7 @@ export type PlayOptions = {
  */
 export async function playUntil(page: Page, options: PlayOptions): Promise<boolean> {
   for (let step = 0; step < options.maxSteps; step++) {
+    if (await blowFirstWhistle(page)) continue
     if ((await page.locator(OVERLAY).count()) > 0) {
       await page
         .locator(OVERLAY)

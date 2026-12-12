@@ -355,6 +355,16 @@ describe('加工の設定（manifest）', () => {
     expect(parsed.backdrops[0]?.region).toEqual([0, 0, 1000, 1000])
   })
 
+  it('絵を回す設定（rotate）は、1枚から何体も切り出す設定（clipX）と一緒に使わない', () => {
+    const ray = { set: 'eigon', base: 'eigon.jpg', rotate: -10 }
+    const only = (monster: object) =>
+      checkManifest(ManifestSchema.parse({ monsters: [monster], backdrops: [] }))
+    expect(only(ray)).toEqual([])
+    expect(only({ ...ray, clipX: [0, 900] })).toEqual([
+      'monsters eigon: rotate は clipX と一緒に使いません',
+    ])
+  })
+
   it('名前の重なり', () => {
     const parsed = ManifestSchema.parse({
       ...manifest,

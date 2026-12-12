@@ -170,6 +170,15 @@ export type MonsterFaceView =
       readonly yPct: number
     }
 
+/** 目がこれより下にある絵は「顔が下にある」（エイゴン）。下を切って大きく見せる所では、全身を入れる */
+const LOW_FACE_Y = 0.5
+
+/** 顔が絵の下のほうにあるか（ステージ一覧のぬしのカードと札の見出し。M20） */
+export function hasLowFace(art: MonsterArt, catalog: ArtCatalog): boolean {
+  const eyes = art.image === undefined ? undefined : catalog.monsters[art.image]?.eyes
+  return eyes !== undefined && eyes.y > LOW_FACE_Y
+}
+
 /** 顔の幅（絵の幅に対する割合）は、目の幅の何倍か・下限・上限 */
 const FACE_PER_EYES = 4
 const FACE_MIN = 0.5
@@ -187,15 +196,18 @@ export function monsterFaceView(
   catalog: ArtCatalog,
   urls: ArtUrls,
   failed: readonly string[],
+  face: 'normal' | 'defeated' = 'normal',
 ): MonsterFaceView {
   const view = monsterArtView(art, catalog, urls, failed)
   if (view.kind === 'emoji') return view
+  // やられた顔は、ふつうの絵と同じ構図・同じ大きさなので、目の位置もそのまま使える
+  const url = face === 'defeated' ? (view.defeated ?? view.still) : view.still
   const set = art.image === undefined ? undefined : catalog.monsters[art.image]
   const eyes = set?.eyes
   if (eyes === undefined) {
     // 全体を収める（幅か高さの長い方を丸に合わせ、下の中央にそろえる）
     const sizePct = view.aspect >= 1 ? 100 : 100 * view.aspect
-    return { kind: 'image', url: view.still, sizePct, xPct: 50, yPct: 100 }
+    return { kind: 'image', url, sizePct, xPct: 50, yPct: 100 }
   }
   const width = Math.min(FACE_MAX, Math.max(FACE_MIN, eyes.rx * FACE_PER_EYES))
   const cx = eyes.x
@@ -208,7 +220,7 @@ export function monsterFaceView(
     z <= 1 ? 50 : Math.min(100, Math.max(0, ((c * z - 0.5) / (z - 1)) * 100))
   return {
     kind: 'image',
-    url: view.still,
+    url,
     sizePct: zx * 100,
     xPct: place(cx, zx),
     yPct: place(cy, zy),

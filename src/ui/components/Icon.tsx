@@ -134,6 +134,10 @@ export type IconName =
   | 'shield'
   /** いそ の スキルの待ち（答える回数で減る。M19 の D11。字の絵文字にしない） */
   | 'clock'
+  /** 星の かけら（星の先が欠けた結晶。経験値の星と形で見分ける。UI レビュー 2026-12-12） */
+  | 'shard'
+  /** 仲間の印（図鑑の一覧・見出し・詳しい窓。クリーム色のハート。UI デザイナーの案 2026-12-12） */
+  | 'mate'
 
 const ICONS: Readonly<Record<IconName, { readonly viewBox: string; readonly body: ReactNode }>> = {
   home: {
@@ -276,6 +280,38 @@ const ICONS: Readonly<Record<IconName, { readonly viewBox: string; readonly body
         strokeLinecap="round"
         strokeLinejoin="round"
       />
+    ),
+  },
+  mate: {
+    viewBox: '3 4 18 18',
+    body: (
+      <path
+        d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11Z"
+        fill="#fff3c0"
+      />
+    ),
+  },
+  shard: {
+    viewBox: '0 0 24 24',
+    body: (
+      <g strokeLinejoin="round">
+        <path d="M11.5 2.2 6 10.2l6.6 11.6-1.3-11.3Z" fill="#fff1b8" />
+        <path d="M11.5 2.2 18.2 9.4l-5.6 12.4-1.3-11.3Z" fill="#f0c24f" />
+        <path
+          d="M6 10.2 11.3 10.5 18.2 9.4"
+          fill="none"
+          stroke="#fff8d8"
+          strokeWidth=".9"
+          opacity=".85"
+        />
+        <path
+          d="M11.5 2.2 18.2 9.4l-5.6 12.4L6 10.2Z"
+          fill="none"
+          stroke="#7a5013"
+          strokeWidth="1.2"
+        />
+        <path d="M19.2 1.6l.7 1.7 1.7.7-1.7.7-.7 1.7-.7-1.7-1.7-.7 1.7-.7Z" fill="#fff" />
+      </g>
     ),
   },
   star: {

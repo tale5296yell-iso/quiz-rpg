@@ -195,10 +195,13 @@ function migrateV7toV8(raw: unknown): unknown {
           : raw.progress.companions,
       }
     : raw.progress
-  const run =
-    isObject(raw.run) && isObject(raw.run.battle)
-      ? { ...raw.run, battle: { ...raw.run.battle, shardsGained: 0 } }
-      : raw.run
+  const run = isObject(raw.run)
+    ? {
+        ...raw.run,
+        stageShards: 0,
+        battle: isObject(raw.run.battle) ? { ...raw.run.battle, shardsGained: 0 } : raw.run.battle,
+      }
+    : raw.run
   return { ...raw, schemaVersion: 8, progress, run }
 }
 

@@ -6,6 +6,7 @@ import type { GameContext } from '../../game/context.ts'
 import { bondOf } from '../../game/party.ts'
 import type { WhistleKind } from '../../game/types.ts'
 import {
+  bossBeaten,
   firstWhistleReady,
   type WhistleBlock,
   whistleBlock,
@@ -31,7 +32,31 @@ export function whistleButtonView(save: Save, area: Area, ctx: GameContext): Whi
   return { shards, cost, block, need: Math.max(0, cost - shards) }
 }
 
-/** ステージクリアの画面の一言「笛が 吹けるよ（ステージ一覧で）」（D3：笛をもらっていて、かけらが足り、候補がいる） */
+/** 笛を吹く前の確かめの窓（誤タップを防ぐ一手間。いその指摘 2026-12-12） */
+export type WhistleConfirm = {
+  readonly cost: number
+  /** 吹く前と後の かけらの数 */
+  readonly from: number
+  readonly to: number
+  /** 来るかも しれない子（そのエリアで勝ったザコ・レア、ぬしに勝っていれば ぬし。勝った子だけなので、驚きは減らない） */
+  readonly faces: readonly Monster[]
+}
+
+export function whistleConfirmView(save: Save, area: Area, ctx: GameContext): WhistleConfirm {
+  const cost = ctx.balance.whistle.cost
+  const from = save.progress.shards
+  const ids = [
+    ...whistleCandidates(save, area, ctx),
+    ...(bossBeaten(save, area) ? [area.bossId] : []),
+  ]
+  const faces = ids.flatMap((id) => {
+    const m = ctx.index.monsterById.get(id)
+    return m === undefined ? [] : [m]
+  })
+  return { cost, from, to: Math.max(0, from - cost), faces }
+}
+
+/** ステージクリアの画面の一言「笛で 呼べるよ（ステージ一覧で）」（D3：笛をもらっていて、かけらが足り、候補がいる） */
 export function stageClearWhistleHint(save: Save, area: Area, ctx: GameContext): boolean {
   return (
     save.progress.whistle.given &&
@@ -64,6 +89,10 @@ export type WhistleResult = {
   readonly inParty: boolean
   /** 1回目の笛で来たとき、次に吹ける かけらの数（案内に出す） */
   readonly cost: number
+  /** 演出の舞台：吹いたエリアの道の絵（art.json の backdrops のキー。なければ null） */
+  readonly field: string | null
+  /** めずらしい子の「格上げ」（白い光から途中で虹に変わる。試作の いそ の好み。key から決まる） */
+  readonly upgrade: boolean
 }
 
 export function whistleResultView(
@@ -97,10 +126,97 @@ export function whistleResultView(
     nextBondIn: bond >= 3 ? null : (bond === 1 ? star2Visits : star3Visits) - visits,
     inParty: event.isNew && save.progress.party.includes(event.companionId),
     cost: ctx.balance.whistle.cost,
+    field: whistleField(ctx.index.areaById.get(event.areaId), event.kind),
+    upgrade: event.kind === 'rare' && rareUpgrade(key),
   }
+}
+
+/**
+ * 演出の舞台の道の絵（M20 の D9。試作の「道の奥から だれかが来る」）：エリアの道の絵の3枚目（奥の道）。
+ * ぬしは いちばん奥（ぬしの手前の道）。道の絵がないエリアは null（暗い地のまま）
+ */
+export function whistleField(area: Area | undefined, kind: WhistleKind): string | null {
+  if (area === undefined) return null
+  const fields = [...new Set(area.stages.flatMap((s) => s.fields ?? []))]
+  if (fields.length === 0) return null
+  return fields[kind === 'boss' ? fields.length - 1 : Math.min(2, fields.length - 1)] ?? null
+}
+
+/** めずらしい子の格上げ（5回に3回。key の文字から決める。画面だけの演出なので乱数の状態を使わない） */
+export function rareUpgrade(key: string): boolean {
+  let h = 0
+  for (const ch of key) h = (h * 31 + (ch.codePointAt(0) ?? 0)) % 1000003
+  return h % 5 < 3
+}
+
+/** 演出の場面（試作の流れ）。blow 笛 → peer 道の奥へ → omen 予兆 →（up 格上げ）→ approach 影絵が近づく → closed 光って目を閉じた絵 → open 目が開く → result */
+export type WhistlePhase =
+  | 'blow'
+  | 'peer'
+  | 'omen'
+  | 'up'
+  | 'approach'
+  | 'closed'
+  | 'open'
+  | 'result'
+
+/** 場面と長さ（ms）の並び。最後は result（長さなし）。動きを減らす設定では 影絵 → 目を閉じた絵 → 結果 だけ、短く */
+export function whistleTimeline(
+  kind: WhistleKind,
+  upgrade: boolean,
+  reduced: boolean,
+): readonly { readonly phase: WhistlePhase; readonly ms: number }[] {
+  if (reduced)
+    return [
+      { phase: 'approach', ms: 500 },
+      { phase: 'closed', ms: 300 },
+      { phase: 'open', ms: 200 },
+      { phase: 'result', ms: 0 },
+    ]
+  const omen = kind === 'boss' ? 1850 : kind === 'rare' && upgrade ? 800 : 1000
+  return [
+    { phase: 'blow', ms: 1100 },
+    { phase: 'peer', ms: 900 },
+    { phase: 'omen', ms: omen },
+    ...(kind === 'rare' && upgrade ? [{ phase: 'up' as const, ms: 900 }] : []),
+    { phase: 'approach', ms: kind === 'boss' ? 2050 : 1450 },
+    { phase: 'closed', ms: 520 },
+    { phase: 'open', ms: 400 },
+    { phase: 'result', ms: 0 },
+  ]
 }
 
 /** 笛の予兆の光（D9）：ふつうは白、レアは虹、ぬしは暗く */
 export function whistleGlow(kind: WhistleKind): 'white' | 'rainbow' | 'dark' {
   return kind === 'boss' ? 'dark' : kind === 'rare' ? 'rainbow' : 'white'
+}
+
+/** 笛の結果の窓に並べる札1つ（文は画面が src/text から引く）。hi は金の札（大事な知らせ） */
+export type WhistleLine =
+  | { readonly kind: 'level'; readonly n: number; readonly hi: true }
+  | { readonly kind: 'partyIn'; readonly hi: false }
+  | { readonly kind: 'exp'; readonly n: number; readonly hi: false }
+  | { readonly kind: 'levelUp'; readonly n: number; readonly hi: true }
+  | { readonly kind: 'bondUp'; readonly n: number; readonly hi: true }
+  | { readonly kind: 'bondNext'; readonly n: number; readonly s: number; readonly hi: false }
+  | { readonly kind: 'shards'; readonly n: number; readonly hi: false }
+
+/**
+ * 笛の結果の札（UI レビュー 2026-12-12）。新しく来た子は「Lv○で 来たよ」と顔ぶれ入り、
+ * ダブりは 経験値・レベルアップ・仲よし★（上がった／あと何回）。かけらは どちらでも
+ */
+export function whistleResultLines(r: WhistleResult): WhistleLine[] {
+  const lines: WhistleLine[] = []
+  if (r.isNew) {
+    lines.push({ kind: 'level', n: r.levelTo, hi: true })
+    if (r.inParty) lines.push({ kind: 'partyIn', hi: false })
+  } else {
+    if (r.expGained > 0) lines.push({ kind: 'exp', n: r.expGained, hi: false })
+    if (r.levelTo > r.levelFrom) lines.push({ kind: 'levelUp', n: r.levelTo, hi: true })
+    if (r.bondTo > r.bondFrom) lines.push({ kind: 'bondUp', n: r.bondTo, hi: true })
+    else if (r.nextBondIn !== null)
+      lines.push({ kind: 'bondNext', n: r.nextBondIn, s: r.bondTo + 1, hi: false })
+  }
+  if (r.shardsGained > 0) lines.push({ kind: 'shards', n: r.shardsGained, hi: false })
+  return lines
 }

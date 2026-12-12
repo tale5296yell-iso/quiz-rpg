@@ -419,7 +419,11 @@ function reduce(state: AppState, action: AppAction): AppState {
       const applied = action.apply(save)
       if (applied === save) return state
       // 画面に残っている古い操作を無効にするため、eventSeq を進める（D21）
-      const next: Save = { ...applied, events: [], eventSeq: save.eventSeq + 1 }
+      const next: Save = {
+        ...applied,
+        events: action.keepEvents === true ? applied.events : [],
+        eventSeq: save.eventSeq + 1,
+      }
       return {
         ...replacePlayer(state, next),
         ...CLOSED,

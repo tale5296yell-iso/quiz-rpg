@@ -9,7 +9,8 @@ import { expect, type Page, test } from '@playwright/test'
 import { expectLayout, idle, MIN_TAP, settle, transitionDone, VIEWPORTS } from './helpers.ts'
 
 /** src/ui/view/mapView.ts の MAP_INSETS.top・fieldView.ts の FIELD_INSETS と同じ値 */
-const MAP_TOP = 72
+/** 地図の下の帯の高さ（mapView.MAP_INSETS.bottom。2026-12-12 に上の帯から下の帯へ移した） */
+const MAP_BOTTOM = 76
 const FIELD_TOP = 64
 const FIELD_BOTTOM = 150
 
@@ -20,14 +21,6 @@ async function debugAction(page: Page, name: string): Promise<void> {
   await page.getByRole('button', { name }).click()
   await page.locator(DEBUG_TOGGLE).first().click()
   await settle(page)
-}
-
-/** 要素の下端（px） */
-async function bottomOf(page: Page, selector: string): Promise<number> {
-  return page
-    .locator(selector)
-    .first()
-    .evaluate((el) => el.getBoundingClientRect().bottom)
 }
 
 /** 新しいプレイヤーを作って地図まで（作成の画面は、窓の中のスクロールを許す。押すものだけ測る） */
@@ -61,7 +54,9 @@ for (const viewport of VIEWPORTS) {
 
     // 地図（並べた形）
     await expectLayout(page, '地図')
-    expect(await bottomOf(page, '.pchip'), '地図の上の帯').toBeLessThanOrEqual(MAP_TOP)
+    // 下の帯：画面の下の端に、高さ MAP_BOTTOM ほど
+    const tabs = await page.locator('.map-tabs').evaluate((el) => el.getBoundingClientRect())
+    expect(tabs.top, '地図の下の帯').toBeGreaterThanOrEqual(viewport.height - MAP_BOTTOM - 1)
 
     // ステージ一覧（地図の入り口から窓を出さずに切り替える。M13）→［地図へ］
     await page.locator('.map-list button').first().click()
@@ -74,7 +69,7 @@ for (const viewport of VIEWPORTS) {
     await settle(page)
 
     // ステータス
-    await page.locator('.pchip').click()
+    await page.locator('.mtab-me').click()
     await expect(page.locator('.st-win').first()).toBeVisible()
     await settle(page)
     await expectLayout(page, 'ステータス')
@@ -82,7 +77,7 @@ for (const viewport of VIEWPORTS) {
     await settle(page)
 
     // 図鑑（まだ だれにも 出会っていない）
-    await page.locator('.hbtn').filter({ hasText: '図鑑' }).click()
+    await page.locator('.mtab').filter({ hasText: '図鑑' }).click()
     await expect(page.locator('.zk-grid')).toBeVisible()
     await settle(page)
     await page.locator('.zk-tile').first().click()
@@ -146,7 +141,7 @@ for (const viewport of VIEWPORTS) {
     await page.locator('.qmodal-top .cbtn').last().click()
     await expect(page.locator('.map-screen')).toBeVisible()
     await settle(page)
-    await page.locator('.hbtn').filter({ hasText: '図鑑' }).click()
+    await page.locator('.mtab').filter({ hasText: '図鑑' }).click()
     await settle(page)
     await page.locator('.zk-tile:not(.zk-tile-unseen)').first().click()
     await expect(page.locator('.zk-detail')).toBeVisible()
@@ -164,12 +159,12 @@ async function spotRect(page: Page, area: string) {
   })
 }
 
-/** 地図の窓（.map-view）の中に収まり、上の帯と重ならない */
+/** 地図の窓（.map-view）の中に収まり、下の帯と重ならない */
 async function expectInView(page: Page, area: string, what: string): Promise<void> {
   const r = await spotRect(page, area)
   const box = await page.locator('.map-view').evaluate((el) => el.getBoundingClientRect())
-  expect(r.top, `${what}：上の帯と重ならない`).toBeGreaterThanOrEqual(MAP_TOP)
-  expect(r.bottom, `${what}：画面の下`).toBeLessThanOrEqual(box.bottom)
+  expect(r.top, `${what}：上`).toBeGreaterThanOrEqual(box.top)
+  expect(r.bottom, `${what}：下の帯と重ならない`).toBeLessThanOrEqual(box.bottom - MAP_BOTTOM)
   expect(r.left, `${what}：左`).toBeGreaterThanOrEqual(box.left)
   expect(r.right, `${what}：右`).toBeLessThanOrEqual(box.right)
 }

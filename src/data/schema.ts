@@ -180,6 +180,8 @@ export const BackdropSchema = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('title'), aspect, focusY: ratio }),
   /** ゲーム名のロゴ（M10。透明な背景。タイトルの空に重ねる） */
   z.strictObject({ kind: z.literal('logo'), aspect }),
+  /** 呼び笛の絵（M20 の K7。透明な背景。ボタン・母の窓・笛の演出に出す。なければ SVG） */
+  z.strictObject({ kind: z.literal('whistle'), aspect }),
   /** エリアの窓の絵（M10。透明な背景の枠と地。地図で入り口を押したときの窓に敷き、文字とボタンは上に重ねる） */
   z.strictObject({ kind: z.literal('sheet'), aspect }),
   /**

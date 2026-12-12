@@ -13,6 +13,14 @@ import {
   renderFraction,
 } from './fraction.ts'
 import { pickWrongValues } from './mistakes.ts'
+import {
+  formatPuzzleValue,
+  isPuzzleSpec,
+  type PuzzleSpec,
+  pickWrongPuzzle,
+  puzzleAnswer,
+  renderPuzzle,
+} from './puzzle.ts'
 import { answerOf, formatValue, renderSansu, type SansuSpec } from './spec.ts'
 import { generateStar1 } from './star1.ts'
 import { generateStar2 } from './star2.ts'
@@ -21,10 +29,11 @@ import { generateStar4 } from './star4.ts'
 import { generateStar5 } from './star5.ts'
 
 export type { FractionSpec } from './fraction.ts'
+export type { PuzzleSpec } from './puzzle.ts'
 export type { SansuSpec } from './spec.ts'
 
-/** 生成器が作る問題の構造（整数・小数の問題と、分数の問題） */
-export type AnySansuSpec = SansuSpec | FractionSpec
+/** 生成器が作る問題の構造（整数・小数の問題、分数の問題、ひらめき型の問題） */
+export type AnySansuSpec = SansuSpec | FractionSpec | PuzzleSpec
 
 export type GeneratedSansu = {
   readonly question: Question
@@ -84,11 +93,32 @@ function questionFromFraction(
   }
 }
 
+function questionFromPuzzle(
+  spec: PuzzleSpec,
+  wrong: readonly [string, string, string],
+  stars: Stars,
+): Question {
+  const { text, explanation } = renderPuzzle(spec)
+  return {
+    id: generatedQuestionId(stars),
+    genre: 'sansu',
+    stars,
+    text,
+    correct: formatPuzzleValue(spec, puzzleAnswer(spec)),
+    wrong: [wrong[0], wrong[1], wrong[2]],
+    explanation,
+  }
+}
+
 export function generateSansu(rng: RngState, stars: Stars, balance: Balance): GeneratedSansu {
   const [spec, r1] = GENERATORS[stars](rng)
   if (spec.kind === 'fractionAdd') {
     const [wrong, r2] = pickWrongFractions(r1, spec)
     return { question: questionFromFraction(spec, wrong, stars), spec, next: r2 }
+  }
+  if (isPuzzleSpec(spec)) {
+    const [wrong, r2] = pickWrongPuzzle(r1, spec, balance.sansuMaxRetries)
+    return { question: questionFromPuzzle(spec, wrong, stars), spec, next: r2 }
   }
   const [wrong, r2] = pickWrongValues(r1, spec, balance.sansuMaxRetries)
   return { question: questionFromSpec(spec, wrong, stars), spec, next: r2 }

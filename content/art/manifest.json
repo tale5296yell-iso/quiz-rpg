@@ -124,7 +124,7 @@
     { "set": "chouchin", "base": "zako-cave-3.jpg", "blink": "zako-cave-3-blink.jpg", "clipX": [1890, 2720], "crop": [1886, 452, 769, 641] },
     { "set": "yotsuban", "base": "rare-sheet.jpg", "blink": "rare-sheet-blink.jpg", "clipX": [0, 884], "crop": [137, 322, 662, 878] },
     { "set": "shinjun", "base": "rare-sheet.jpg", "blink": "rare-sheet-blink.jpg", "clipX": [884, 1822], "crop": [972, 378, 786, 828] },
-    { "set": "oodakon", "base": "oodakon.jpg", "blink": "oodakon-blink.jpg", "noarms": "oodakon-noarms.jpg", "defeated": "oodakon-defeated.jpg", "crop": [161, 113, 1653, 1789], "maxSize": 800 },
+    { "set": "eigon", "base": "eigon.jpg", "blink": "eigon-blink.jpg", "defeated": "eigon-defeated.jpg", "rotate": -10, "crop": [303, 346, 1748, 1651], "maxSize": 800 },
     { "set": "togepon", "base": "zako-ruins-1.png", "blink": "zako-ruins-1-blink.jpg", "clipX": [0, 905], "crop": [92, 341, 741, 893] },
     { "set": "sunapyon", "base": "zako-ruins-1.png", "blink": "zako-ruins-1-blink.jpg", "clipX": [905, 1779], "crop": [978, 283, 783, 966] },
     { "set": "korogashi", "base": "zako-ruins-1.png", "blink": "zako-ruins-1-blink.jpg", "clipX": [1779, 2720], "crop": [1797, 364, 832, 869] },
@@ -135,7 +135,7 @@
     { "set": "sasorin", "base": "zako-ruins-3.jpg", "blink": "zako-ruins-3-blink.jpg", "clipX": [879, 1848], "crop": [912, 352, 895, 842] },
     { "set": "sekizou", "base": "zako-ruins-3.jpg", "blink": "zako-ruins-3-blink.jpg", "clipX": [1848, 2720], "crop": [1889, 338, 749, 852] },
     { "set": "kirariza", "base": "rare-sheet.jpg", "blink": "rare-sheet-blink.jpg", "clipX": [1822, 2720], "crop": [1887, 389, 698, 832] },
-    { "set": "shishiou", "base": "shishiou.jpg", "blink": "shishiou-blink.jpg", "noarms": "shishiou-noarms.png", "defeated": "shishiou-defeated.jpg", "crop": [234, 81, 1556, 1889], "maxSize": 800 }
+    { "set": "shishiou", "base": "shishiou-v2.jpg", "blink": "shishiou-v2-blink.jpg", "defeated": "shishiou-v2-defeated.jpg", "crop": [44, 138, 1943, 1849], "maxSize": 800 }
   ],
   "backdrops": [
     { "name": "ruins-battle", "raw": "bg-battle-ruins.jpg" },
@@ -433,6 +433,12 @@
       "raw": "map-lock.jpg",
       "cutout": true,
       "maxSize": 160
+    },
+    {
+      "name": "whistle",
+      "raw": "whistle.jpg",
+      "cutout": true,
+      "maxSize": 320
     }
   ]
 }

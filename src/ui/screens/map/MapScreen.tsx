@@ -4,12 +4,12 @@
 // 上の帯：プレイヤーの札（押すとステータス）・［図鑑］・［設定］。入り口を押すとステージ一覧（錠・準備中は一言の窓）。
 // 地図の絵がないとき（fixtures）は、入り口を順に並べたボタンで出す。判断は mapView・panView（純粋関数）。
 
-import { type CSSProperties, useState } from 'react'
+import { type CSSProperties, useEffect, useState } from 'react'
 import { backdropFile, mapTileFiles } from '../../../data/art.ts'
 import { toPlainText } from '../../../data/furigana.ts'
 import { ART_URLS } from '../../../data/load.ts'
 import { say } from '../../../text/entry.ts'
-import { COMMON, MAP, MAP_UPCOMING, STORAGE } from '../../../text/screens.ts'
+import { COMMON, COMPANIONS, MAP, MAP_UPCOMING, SETTINGS, STORAGE } from '../../../text/screens.ts'
 import { CmdButton } from '../../components/CmdButton.tsx'
 import { Emblem, Icon } from '../../components/Icon.tsx'
 import { Ruby } from '../../components/Ruby.tsx'
@@ -45,11 +45,13 @@ const UPCOMING_NAMES: Readonly<Record<string, string>> = Object.fromEntries(
 
 /** 先に読むタイルの数（いまここ に近い順。ほかは後から。M14 の D8） */
 const EAGER_TILES = 2
+/** 2回目からのクリアで、旗が立つ動き（map.css の spot-raise。0.4秒待って0.6秒）を見せる時間（ミリ秒） */
+const FLAG_RAISE_MS = 1200
 /** タイルを読み終わるまでの下地の色（下から。草原・雪と工場・夕やみの森・雲の上） */
 const TILE_GROUND = ['#8fbf6a', '#d8e4ea', '#6f6a96', '#7a7f99'] as const
 
-/** 上の帯の高さを画面と共有する（mapView.MAP_INSETS） */
-const MAP_VARS = { '--map-top': `${MAP_INSETS.top}px` } as CSSProperties
+/** 下の帯の高さを画面と共有する（mapView.MAP_INSETS） */
+const MAP_VARS = { '--map-bottom': `${MAP_INSETS.bottom}px` } as CSSProperties
 
 export type MapScreenProps = PlayProps & {
   /** ボスに勝ってクリアした直後（route が afterClear。D6） */
@@ -126,13 +128,20 @@ export function MapScreen(props: MapScreenProps) {
         : null
   // はじめてのクリアで、次の入り口が遊べるか（クリアの窓の文を変える。M16）
   const openedNow = justCleared ? openedByClear(allSpots, lastCleared, save) : null
-  // クリアの窓の文：はじめてのクリアで次が遊べる → 行けるように なった、次がまだない → 準備中、
-  // やり直しのクリアで次がもう遊べる → 文なし（M16 の実装レビューの必須）
-  const nextPlayable =
-    clearedArea !== undefined &&
-    (allSpots[allSpots.findIndex((s) => s.id === clearedArea.id) + 1]?.playable ?? false)
-  const clearedBody =
-    openedNow !== null ? MAP.clearedBodyOpen : nextPlayable ? null : MAP.clearedBody
+  // クリアの窓は、はじめてのクリアだけ（次が遊べる → 行けるように なった、まだない → 準備中）。
+  // 2回目からは窓を出さず、旗が立つのを見せてから、ふつうの地図に戻す（M20）
+  const firstClear = revealAfterClear(allSpots, lastCleared, save) !== null
+  const clearedAgain = clearedArea !== undefined && !firstClear
+  // メニューを開いている間は待つ（地図へ戻すと、開いた窓まで閉じてしまうため）
+  const waitForMenu = state.settingsOpen
+  useEffect(() => {
+    if (!clearedAgain || waitForMenu) return
+    const timer = window.setTimeout(
+      () => dispatch({ type: 'navigate', route: 'map', now: Date.now() }),
+      FLAG_RAISE_MS,
+    )
+    return () => window.clearTimeout(timer)
+  }, [clearedAgain, waitForMenu, dispatch])
 
   const spotButton = (spot: SpotView, i: number) => {
     const theme = themeOf(spot.id)
@@ -257,51 +266,62 @@ export function MapScreen(props: MapScreenProps) {
       )}
 
       {/* 上の帯 */}
-      <header className="map-head">
+      {/* 下の帯（親指の届く所）：自分・仲間・図鑑・メニュー。タイトルはメニューの窓の中（いその指摘・UI レビュー 2026-12-12） */}
+      <nav className="map-tabs">
         <button
           type="button"
-          className="hbtn"
-          onClick={guard(() => dispatch({ type: 'navigate', route: 'title', now: Date.now() }))}
-        >
-          <Icon name="home" />
-          <Ruby text={say(MAP.home)} mode={mode} />
-        </button>
-        <button
-          type="button"
-          className="pchip"
+          className="mtab mtab-me"
           onClick={guard(() => dispatch({ type: 'navigate', route: 'status', now: Date.now() }))}
-          aria-label={toPlainText(say(MAP.status))}
+          aria-label={`${save.profile.name} ${toPlainText(say(MAP.status))}`}
         >
-          <span className="pchip-crest" aria-hidden="true">
+          <span className="mtab-icon" aria-hidden="true">
             <Emblem />
           </span>
-          <span className="pchip-body">
-            <b>{save.profile.name}</b>
-            <span className="pchip-sub ruby-lines">
-              <Ruby
-                text={say(MAP.companions, { n: save.progress.companions.length })}
-                mode={mode}
-              />
+          <b className="mtab-label mtab-name">{save.profile.name}</b>
+        </button>
+        {save.progress.companions.length > 0 ? (
+          <button
+            type="button"
+            className="mtab mtab-party"
+            onClick={guard(() =>
+              dispatch({ type: 'navigate', route: 'companions', now: Date.now() }),
+            )}
+            aria-label={toPlainText(say(MAP.companions, { n: save.progress.companions.length }))}
+          >
+            <span className="mtab-icon" aria-hidden="true">
+              <Icon name="star" />
+              <span className="mtab-badge">{save.progress.companions.length}</span>
             </span>
+            <span className="mtab-label ruby-lines">
+              <Ruby text={say(COMPANIONS.mapButton)} mode={mode} />
+            </span>
+          </button>
+        ) : null}
+        <button
+          type="button"
+          className="mtab"
+          onClick={guard(() => dispatch({ type: 'navigate', route: 'zukan', now: Date.now() }))}
+        >
+          <span className="mtab-icon" aria-hidden="true">
+            <Icon name="book" />
+          </span>
+          <span className="mtab-label ruby-lines">
+            <Ruby text={say(MAP.zukan)} mode={mode} />
           </span>
         </button>
         <button
           type="button"
-          className="hbtn"
-          onClick={guard(() => dispatch({ type: 'navigate', route: 'zukan', now: Date.now() }))}
-        >
-          <Icon name="book" />
-          <Ruby text={say(MAP.zukan)} mode={mode} />
-        </button>
-        <button
-          type="button"
-          className="hbtn"
+          className="mtab"
           onClick={guard(() => dispatch({ type: 'settings', open: true, now: Date.now() }))}
-          aria-label={toPlainText(say(COMMON.settings))}
         >
-          <Icon name="gear" />
+          <span className="mtab-icon" aria-hidden="true">
+            <Icon name="gear" />
+          </span>
+          <span className="mtab-label ruby-lines">
+            <Ruby text={say(SETTINGS.heading)} mode={mode} />
+          </span>
         </button>
-      </header>
+      </nav>
 
       <div className="map-notice">
         <StorageNotice state={state} mode={mode} />
@@ -322,23 +342,28 @@ export function MapScreen(props: MapScreenProps) {
           sheet={openSheet}
           onClose={guard(() => setSelected(null))}
         />
-      ) : justCleared && clearedArea !== undefined ? (
+      ) : firstClear && clearedArea !== undefined ? (
         // クリアした直後（D6）：地図の上に1回だけ。［閉じる］で地図（route を map に）
         <div className="sheetm-wrap">
           <Window className="sheetm" crest>
             <h2 className="sheetm-title ruby-lines">
-              <Ruby text={say(MAP.clearedTitle, { area: clearedArea.name })} mode={mode} />
+              <Ruby
+                text={
+                  openedNow === null
+                    ? say(MAP.clearedSoonTitle)
+                    : say(MAP.clearedOpenTitle, {
+                        area: allSpots.find((s) => s.id === openedNow)?.name ?? '',
+                      })
+                }
+                mode={mode}
+              />
             </h2>
-            {clearedBody !== null && (
-              <p className="sheetm-hint ruby-lines">
-                <Ruby
-                  text={say(clearedBody, {
-                    area: allSpots.find((s) => s.id === openedNow)?.name ?? '',
-                  })}
-                  mode={mode}
-                />
-              </p>
-            )}
+            <p className="sheetm-hint ruby-lines">
+              <Ruby
+                text={say(openedNow === null ? MAP.clearedSoonBody : MAP.clearedOpenBody)}
+                mode={mode}
+              />
+            </p>
             <CmdButton
               variant="primary"
               wide

@@ -21,6 +21,8 @@ export type SfxId =
   | 'boss'
   | 'encounter'
   | 'rare'
+  | 'whistle'
+  | 'whistleJoin'
 
 export type Wave = 'sine' | 'square' | 'triangle' | 'sawtooth' | 'noise'
 
@@ -110,6 +112,22 @@ export const SFX: Readonly<Record<SfxId, readonly Tone[]>> = {
     note('triangle', 1568, 0.14, 0.08, 0.4),
     note('triangle', 2093, 0.21, 0.3, 0.35),
     note('sine', 3136, 0.25, 0.25, 0.12),
+  ],
+  // 呼び笛（M20 の D9）：ピロロ…と上がって震える笛の音
+  whistle: [
+    note('sine', 1568, 0, 0.18, 0.35, 1760),
+    note('sine', 1760, 0.16, 0.14, 0.35, 1568),
+    note('sine', 1568, 0.28, 0.14, 0.35, 1760),
+    note('sine', 1760, 0.4, 0.45, 0.4, 2093),
+    note('triangle', 784, 0, 0.85, 0.12),
+  ],
+  // 笛で仲間が来た（M20 の D9）：明るい和音のファンファーレ
+  whistleJoin: [
+    note('triangle', 784, 0, 0.12, 0.4),
+    note('triangle', 988, 0.1, 0.12, 0.4),
+    note('triangle', 1175, 0.2, 0.12, 0.4),
+    note('triangle', 1568, 0.3, 0.45, 0.45),
+    note('sine', 2349, 0.34, 0.4, 0.12),
   ],
   // ボスの登場：低いうなり
   boss: [

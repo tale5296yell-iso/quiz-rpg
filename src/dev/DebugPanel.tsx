@@ -2,6 +2,7 @@
 // App.tsx から動的 import する。文言は子どもに見せないので、ここに直接書く（src/text の検査の対象外）。
 
 import { type Dispatch, useState } from 'react'
+import { areaMonsterIds } from '../game/stages.ts'
 import { summarizeLog } from '../ui/playtest/log.ts'
 import { formatLogTime } from '../ui/playtest/storage.ts'
 import { TRACK_IDS, type TrackId } from '../ui/sound/bgm/tracks.ts'
@@ -11,11 +12,18 @@ import { currentSave, readyCtx } from '../ui/state/appState.ts'
 import {
   addCompanion,
   addExp,
+  addShards,
+  addVisits,
   clearNextArea,
+  defeatAreaMonsters,
   fillSkills,
+  giveWhistle,
+  pityToLimit,
+  setCompanionsLevel,
   setEnemyHp,
   setMembersHp,
   skipToBoss,
+  whistleFor,
 } from './debugOps.ts'
 
 const EXP_STEP = 10
@@ -28,6 +36,7 @@ export type DebugPanelProps = {
 export default function DebugPanel({ state, dispatch }: DebugPanelProps) {
   const [open, setOpen] = useState(false)
   const [listening, setListening] = useState<TrackId | null>(null)
+  const [callId, setCallId] = useState('')
   const save = currentSave(state)
   const ctx = readyCtx(state)
   // 進行中のステージのエリア。なければ、ステージを選ぶ画面で開いているエリア（ボスの まえへ で鍵を外す）
@@ -117,6 +126,124 @@ export default function DebugPanel({ state, dispatch }: DebugPanelProps) {
               }}
             >
               つぎの エリアを クリアずみに
+            </button>
+          </div>
+          <div className="grid grid-cols-2 gap-1">
+            <button
+              type="button"
+              className={button}
+              disabled={save === null}
+              onClick={() => dispatch({ type: 'debug', apply: (s) => addShards(s, 40) })}
+            >
+              かけら +40（いま {save?.progress.shards ?? '-'}）
+            </button>
+            <button
+              type="button"
+              className={button}
+              disabled={save === null || save.progress.whistle.given}
+              onClick={() => dispatch({ type: 'debug', apply: giveWhistle })}
+            >
+              ふえを もらった ことに
+            </button>
+            <button
+              type="button"
+              className={button}
+              disabled={area === undefined}
+              onClick={() => {
+                if (area !== undefined)
+                  dispatch({ type: 'debug', apply: (s) => defeatAreaMonsters(s, area) })
+              }}
+            >
+              この エリアの 子を たおした ことに
+            </button>
+            <button
+              type="button"
+              className={button}
+              disabled={area === undefined || ctx === null}
+              onClick={() => {
+                if (area !== undefined && ctx !== null)
+                  dispatch({
+                    type: 'debug',
+                    apply: (s) => pityToLimit(s, area.id, ctx.balance.whistle.pityLimit),
+                  })
+              }}
+            >
+              つぎの ふえで ぬし（クリア後）
+            </button>
+            <button
+              type="button"
+              className={button}
+              disabled={save === null}
+              onClick={() => dispatch({ type: 'debug', apply: addVisits })}
+            >
+              なかよし（きた かいすう +1）
+            </button>
+            <button
+              type="button"
+              className={button}
+              disabled={save === null || ctx === null}
+              onClick={() => {
+                if (ctx !== null)
+                  dispatch({
+                    type: 'debug',
+                    apply: (s) =>
+                      setCompanionsLevel(s, ctx.balance.party.evolveLevel, ctx.balance.expTable),
+                  })
+              }}
+            >
+              なかまを Lv{ctx?.balance.party.evolveLevel ?? '-'}（しんか）に
+            </button>
+            <button
+              type="button"
+              className={button}
+              disabled={save === null || ctx === null}
+              onClick={() => {
+                if (ctx !== null)
+                  dispatch({
+                    type: 'debug',
+                    apply: (s) => setCompanionsLevel(s, 1, ctx.balance.expTable),
+                  })
+              }}
+            >
+              なかまを Lv1 に
+            </button>
+          </div>
+          <div className="grid grid-cols-[1fr_auto] gap-1">
+            <select
+              className={button}
+              value={callId}
+              disabled={area === undefined}
+              onChange={(e) => setCallId(e.target.value)}
+            >
+              <option value="">ふえで よぶ 子（ステージ一覧で）</option>
+              {area === undefined || ctx === null
+                ? null
+                : [
+                    ...new Set([
+                      ...areaMonsterIds(area),
+                      ...(area.rareMonsterId === undefined ? [] : [area.rareMonsterId]),
+                    ]),
+                  ].map((id) => (
+                    <option key={id} value={id}>
+                      {id === area.bossId ? 'ぬし：' : id === area.rareMonsterId ? 'レア：' : ''}
+                      {ctx.index.monsterById.get(id)?.name ?? id}
+                    </option>
+                  ))}
+            </select>
+            <button
+              type="button"
+              className={button}
+              disabled={area === undefined || ctx === null || callId === '' || save?.run != null}
+              onClick={() => {
+                if (area !== undefined && ctx !== null && callId !== '')
+                  dispatch({
+                    type: 'debug',
+                    apply: (s) => whistleFor(s, area, callId, ctx),
+                    keepEvents: true,
+                  })
+              }}
+            >
+              よぶ
             </button>
           </div>
           <div>

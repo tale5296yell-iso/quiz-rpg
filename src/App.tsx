@@ -27,6 +27,7 @@ import { SvgDefs } from './ui/components/Icon.tsx'
 import { ImportDialog } from './ui/components/ImportDialog.tsx'
 import { applyUrlParams } from './ui/device/deviceSettings.ts'
 import { loadDeviceSettings, saveDeviceSettings } from './ui/device/deviceStorage.ts'
+import { areaSeed } from './ui/device/ids.ts'
 import { useInputGuard } from './ui/effects/useInputGuard.ts'
 import { usePlayback } from './ui/effects/usePlayback.ts'
 import { useReducedMotion } from './ui/effects/useReducedMotion.ts'
@@ -35,6 +36,7 @@ import { loadPlaytestLog, savePlaytestLog } from './ui/playtest/storage.ts'
 import { UpdatePrompt } from './ui/pwa/UpdatePrompt.tsx'
 import { AdultPanel } from './ui/screens/AdultPanel.tsx'
 import { BattleScreen } from './ui/screens/battle/BattleScreen.tsx'
+import { CompanionsScreen } from './ui/screens/CompanionsScreen.tsx'
 import { DefeatScreen } from './ui/screens/DefeatScreen.tsx'
 import { FieldScreen } from './ui/screens/field/FieldScreen.tsx'
 import { MapScreen } from './ui/screens/map/MapScreen.tsx'
@@ -43,10 +45,13 @@ import { PlayerSelectScreen } from './ui/screens/PlayerSelectScreen.tsx'
 import { SettingsModal } from './ui/screens/SettingsModal.tsx'
 import { StatusScreen } from './ui/screens/StatusScreen.tsx'
 import type { PlayProps, ScreenProps } from './ui/screens/shared.ts'
+import { sendGame } from './ui/screens/shared.ts'
 import { StageClearScreen } from './ui/screens/stage/StageClearScreen.tsx'
 import { StageSelectScreen } from './ui/screens/stage/StageSelectScreen.tsx'
 import { TitleScreen } from './ui/screens/TitleScreen.tsx'
 import { VictoryScreen } from './ui/screens/VictoryScreen.tsx'
+import { WhistleGift } from './ui/screens/whistle/WhistleGift.tsx'
+import { WhistleOverlay } from './ui/screens/whistle/WhistleOverlay.tsx'
 import { ZukanScreen } from './ui/screens/ZukanScreen.tsx'
 import { useBgm } from './ui/sound/useBgm.ts'
 import { useSfx } from './ui/sound/useSfx.ts'
@@ -56,6 +61,7 @@ import { planWrites } from './ui/state/persist.ts'
 import { inputGuardMs, sceneKey, screenOf } from './ui/state/screen.ts'
 import { needsUnloadGuard } from './ui/state/storageView.ts'
 import { areaArtUrls } from './ui/view/artView.ts'
+import { firstWhistlePrompt, whistleResultView } from './ui/view/whistleView.ts'
 
 /** 開発用パネル（本番のビルドでは import.meta.env.DEV が false になり、チャンクごと消える。D21） */
 const DebugPanel = import.meta.env.DEV ? lazy(() => import('./dev/DebugPanel.tsx')) : null
@@ -216,6 +222,15 @@ export function App() {
   const base: ScreenProps = { state, dispatch: transition.dispatch, guard, mode }
   const phase = transition.phase
   const txName = phase === null ? undefined : `${phase.kind}-${phase.stage}`
+  // 呼び笛（M20 の D7・D9）：結果がまだ見られていなければ演出を重ねる。地図・ステージ一覧では、1回目の笛の窓
+  const whistle =
+    save === null || ctx === null ? null : whistleResultView(save, state.whistleSeen, ctx)
+  const gift =
+    whistle === null &&
+    save !== null &&
+    ctx !== null &&
+    (screen === 'map' || screen === 'stages') &&
+    firstWhistlePrompt(save, ctx)
 
   let body: ReactNode
   if (save === null || ctx === null) {
@@ -270,6 +285,9 @@ export function App() {
       case 'zukan':
         body = <ZukanScreen {...play} />
         break
+      case 'companions':
+        body = <CompanionsScreen {...play} />
+        break
       case 'battle':
         body = <BattleScreen {...play} />
         break
@@ -312,6 +330,25 @@ export function App() {
           onClick={playback.tap}
         />
       ) : null}
+      {gift && save !== null ? (
+        <WhistleGift
+          mode={mode}
+          onBlow={guard(() =>
+            sendGame(dispatch, save, [
+              { type: 'firstWhistle', seed: areaSeed(dev.seed, save.eventSeq) },
+            ]),
+          )}
+        />
+      ) : null}
+      {whistle !== null && ctx !== null ? (
+        <WhistleOverlay
+          key={whistle.key}
+          result={whistle}
+          catalog={ctx.content.art}
+          mode={mode}
+          onDone={() => dispatch({ type: 'whistleSeen', key: whistle.key })}
+        />
+      ) : null}
       {state.settingsOpen && save !== null ? <SettingsModal {...base} save={save} /> : null}
       {state.content.status === 'ready' ? (
         <ImportDialog
@@ -323,7 +360,12 @@ export function App() {
         />
       ) : null}
       {adultOpen ? (
-        <AdultPanel state={state} dispatch={dispatch} onClose={() => setAdultOpen(false)} />
+        <AdultPanel
+          state={state}
+          dispatch={dispatch}
+          onClose={() => setAdultOpen(false)}
+          balance={ctx?.balance ?? null}
+        />
       ) : null}
       <UpdatePrompt
         state={state}

@@ -82,7 +82,7 @@ export type SpellId = (typeof SPELL_IDS)[number]
 /**
  * 仲間のスキル（M19 の D7、docs/monster-roster.md の 3章・5章。ランク1の型と、ぬし3種の技、レアの2つ）。
  * - double：2ばい／starUp：ほしあげ／favoriteCall：とくいよび／quickRead：はやよみ／cover：かばう
- * - persistDouble：なんどでも（クマゴン）／favoriteStar：8ほんあし（オオダコン）／resetAllies：ちえのおしえ（シシオウ）
+ * - persistDouble：なんどでも（クマゴン）／favoriteStar：みちしお（エイゴン）／resetAllies：ちえのおしえ（シシオウ）
  * - shards：かけらあつめ／expUp：けいけんアップ（レア。ボタンにせず、つれているだけで効く）
  */
 export const COMPANION_SKILL_IDS = [
@@ -103,6 +103,18 @@ export type CompanionSkillId = (typeof COMPANION_SKILL_IDS)[number]
 export const PASSIVE_SKILL_IDS = ['shards', 'expUp'] as const satisfies readonly CompanionSkillId[]
 export type PassiveSkillId = (typeof PASSIVE_SKILL_IDS)[number]
 export type ActiveSkillId = Exclude<CompanionSkillId, PassiveSkillId>
+
+/**
+ * 仲よし★2 の効き目の種類（M20 の D4・K1。型で決める）
+ * - cooldown：クールタイムが短くなる／maxHp：最大HP が上がる（★2 で −1 すると下限を割る型）
+ * - shards：かけらあつめ の量が増える／expRate：けいけんアップ の倍率が上がる
+ */
+export const BOND_STAR2_KINDS = ['cooldown', 'maxHp', 'shards', 'expRate'] as const
+export type BondStar2Kind = (typeof BOND_STAR2_KINDS)[number]
+
+/** 笛で来た子の種類（M20 の D3） */
+export const WHISTLE_KINDS = ['zako', 'rare', 'boss'] as const
+export type WhistleKind = (typeof WHISTLE_KINDS)[number]
 
 /** 仲間の HP の伸び方の型（じょうぶ・ふつう・きゃしゃ。M19 の N2・D4） */
 export const HP_TYPES = ['sturdy', 'normal', 'frail'] as const

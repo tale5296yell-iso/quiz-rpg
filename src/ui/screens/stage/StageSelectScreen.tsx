@@ -8,23 +8,29 @@
 //   ［✕］か札の外を押すと閉じる（ユーザーの指摘：カードの下に開く板は大きすぎた。2回目に押すのは大きなボタン）。
 //   まだの所も札は開いてミッションは見えるが、ボタンの代わりに一言。光っているカードは、最後に押したカード
 //   （最初は一番奥。このエリアに run があれば、そのステージ）。
-// 下：［地図へ］。判断は stageView（純粋関数）。
+// 下：［地図へ］と［呼び笛］（M20 の D3。笛をもらっていて、このエリアで倒した子がいるとき。かけらの数と、吹けない理由）。
+// 判断は stageView・whistleView（純粋関数）。
 // 背景はエリアの戦闘の背景（カードが読めるよう暗くする）。375×550 でスクロールしない。
 
 import { type CSSProperties, useState } from 'react'
 import { toPlainText } from '../../../data/furigana.ts'
 import { ART_URLS } from '../../../data/load.ts'
 import { say } from '../../../text/entry.ts'
-import { COMPANION_SKILL_TEXT } from '../../../text/names.ts'
-import { MAP, OUTCOME, STAGE } from '../../../text/screens.ts'
+import { MAP, OUTCOME, STAGE, WHISTLE } from '../../../text/screens.ts'
 import { CmdButton } from '../../components/CmdButton.tsx'
-import { GenreIcon, Icon } from '../../components/Icon.tsx'
-import { MonsterFace } from '../../components/MonsterFace.tsx'
+import { Icon } from '../../components/Icon.tsx'
 import { Ruby } from '../../components/Ruby.tsx'
 import { Window } from '../../components/Window.tsx'
-import { areaSheetArt, backdropUrl, battleBackdrop, monsterArtView } from '../../view/artView.ts'
+import { areaSeed } from '../../device/ids.ts'
 import {
-  type PartyPick,
+  areaSheetArt,
+  backdropUrl,
+  battleBackdrop,
+  hasLowFace,
+  monsterArtView,
+} from '../../view/artView.ts'
+import { companionsView } from '../../view/companionsView.ts'
+import {
   partyPickView,
   pickRefused,
   type StageChip,
@@ -32,9 +38,14 @@ import {
   stageSelectView,
   togglePick,
 } from '../../view/stageView.ts'
+import { whistleButtonView, whistleConfirmView } from '../../view/whistleView.ts'
+import { CompanionDetail } from '../CompanionDetail.tsx'
 import { ForestSprig, Motif, themeOf } from '../map/AreaSheet.tsx'
-import { enterStage, type PlayProps } from '../shared.ts'
+import { enterStage, type PlayProps, sendGame } from '../shared.ts'
+import { WhistleConfirmSheet } from '../whistle/WhistleConfirmSheet.tsx'
+import { WhistleIcon } from '../whistle/WhistleIcon.tsx'
 import { CrownRow, crownsLabel, MissionList, MissionSheet, SheetDivider } from './Missions.tsx'
+import { PartyPicker, PickFace } from './PartyPicker.tsx'
 
 export function StageSelectScreen(props: PlayProps) {
   const { state, save, ctx, dispatch, guard, fixedSeed } = props
@@ -50,6 +61,12 @@ export function StageSelectScreen(props: PlayProps) {
   const [refused, setRefused] = useState<{ readonly stage: number; readonly id: string } | null>(
     null,
   )
+  // 顔ぶれを選ぶ窓（M20 の D8）
+  const [pickerOpen, setPickerOpen] = useState(false)
+  /** 選ぶ窓で長押しした子（詳しい窓を重ねて開く。いその指摘 2026-12-12） */
+  const [detailId, setDetailId] = useState<string | null>(null)
+  /** 笛を吹く前の確かめの窓（いその指摘 2026-12-12：押すとすぐ吹けて、誤タップが怖い） */
+  const [confirmBlow, setConfirmBlow] = useState(false)
   const refusedId = refused !== null && refused.stage === (open ?? -1) ? refused.id : null
   if (area === undefined || view === null) return null
   const index = open ?? selected ?? view.defaultIndex
@@ -64,6 +81,7 @@ export function StageSelectScreen(props: PlayProps) {
   const boss = ctx.index.monsterById.get(area.bossId)
   const bossArt =
     boss === undefined ? null : monsterArtView(boss.art, ctx.content.art, ART_URLS, [])
+  const bossLow = boss !== undefined && hasLowFace(boss.art, ctx.content.art)
   // カードと札の絵（ボスでないステージは、エリアの最初のステージの道の絵にそろえる）
   const artOf = (chip: StageChip) => ({
     art: chip.boss ? backdropUrl(bossBackdrop.name, ART_URLS) : backdropUrl(cardField, ART_URLS),
@@ -72,6 +90,11 @@ export function StageSelectScreen(props: PlayProps) {
   const bossUrlOf = (chip: StageChip) =>
     chip.boss && bossArt?.kind === 'image' ? bossArt.still : null
   const toMap = () => dispatch({ type: 'navigate', route: 'map', now: Date.now() })
+  const whistle = whistleButtonView(save, area, ctx)
+  const blow = () =>
+    sendGame(dispatch, save, [
+      { type: 'blowWhistle', areaId: area.id, seed: areaSeed(fixedSeed, save.eventSeq) },
+    ])
   const go = () => {
     if (action === 'continue') dispatch({ type: 'navigate', route: 'play', now: Date.now() })
     else if (action === 'enter' || action === 'switch')
@@ -83,6 +106,15 @@ export function StageSelectScreen(props: PlayProps) {
     setOpen(i)
   }
   const sheetChip = open === null ? undefined : view.stages[open]
+  // 長押しした子の詳しい窓。「連れている」の札は、いま選んでいる顔ぶれで決める
+  const detailBase =
+    detailId === null
+      ? null
+      : (companionsView(save, ctx)
+          .groups.flatMap((g) => g.cards)
+          .find((c) => c.id === detailId) ?? null)
+  const detailCard =
+    detailBase === null ? null : { ...detailBase, inParty: pick.party.includes(detailBase.id) }
   // 札の下の一言（始められないとき）
   const note = !sheetChip?.reachable ? say(STAGE.locked) : view.blocked ? say(MAP.blocked) : null
 
@@ -136,6 +168,7 @@ export function StageSelectScreen(props: PlayProps) {
                   art={art}
                   focusY={focusY}
                   bossUrl={bossUrlOf(chip)}
+                  bossLow={bossLow}
                   selected={chip.index === index}
                   here={chip.index === view.runStageIndex}
                   mode={mode}
@@ -151,6 +184,32 @@ export function StageSelectScreen(props: PlayProps) {
             <Icon name="home" />
             <Ruby text={say(STAGE.back)} mode={mode} />
           </CmdButton>
+          {whistle !== null ? (
+            <CmdButton
+              variant={whistle.block === null ? 'primary' : undefined}
+              disabled={whistle.block !== null}
+              glow={whistle.block === null}
+              className="stage-whistle"
+              onClick={guard(() => setConfirmBlow(true))}
+            >
+              <span className="stage-whistle-main">
+                <WhistleIcon />
+                <Ruby text={say(WHISTLE.button)} mode={mode} />
+              </span>
+              <span className="stage-whistle-note ruby-lines">
+                <Ruby
+                  text={
+                    whistle.block === 'run'
+                      ? say(WHISTLE.runBlocked)
+                      : whistle.block === 'shards'
+                        ? say(WHISTLE.need, { n: whistle.need })
+                        : say(WHISTLE.shards, { n: whistle.shards })
+                  }
+                  mode={mode}
+                />
+              </span>
+            </CmdButton>
+          ) : null}
         </div>
       </div>
 
@@ -177,7 +236,12 @@ export function StageSelectScreen(props: PlayProps) {
           }
           onClose={() => setOpen(null)}
           banner={
-            <SheetBanner chip={sheetChip} {...artOf(sheetChip)} bossUrl={bossUrlOf(sheetChip)} />
+            <SheetBanner
+              chip={sheetChip}
+              {...artOf(sheetChip)}
+              bossUrl={bossUrlOf(sheetChip)}
+              bossLow={bossLow}
+            />
           }
           mark={<StageMark chip={sheetChip} mode={mode} />}
         >
@@ -214,29 +278,33 @@ export function StageSelectScreen(props: PlayProps) {
                 label={`${say(STAGE.partyHead)} ${say(STAGE.partyCount, { n: pick.party.length, max: pick.max })}`}
                 mode={mode}
               />
-              {refusedId !== null ? (
-                <p className="pick-full ruby-lines" role="status">
-                  <Ruby text={say(STAGE.partyFull, { max: pick.max })} mode={mode} />
-                </p>
-              ) : null}
-              <div className={`pick-list ${refusedId !== null ? 'pick-list-full' : ''}`}>
-                {pick.list.map((m) => (
-                  <PickFace
-                    key={m.id}
-                    member={m}
-                    catalog={ctx.content.art}
-                    mode={mode}
-                    refused={refusedId === m.id}
-                    onToggle={guard(() => {
-                      if (pickRefused(pick.party, m.id)) {
-                        setRefused({ stage: open ?? -1, id: m.id })
-                        return
-                      }
-                      setRefused(null)
-                      setPicked(togglePick(pick.party, m.id))
-                    })}
-                  />
-                ))}
+              {/* 選んだ3匹の枠だけ（M20 の D8）。どれを押しても、選ぶ窓が開く */}
+              <div className="pp-slots pp-slots-sheet">
+                {Array.from({ length: pick.max }, (_, i) => {
+                  const m = pick.list.find((x) => x.id === pick.party[i])
+                  return m === undefined ? (
+                    <button
+                      // biome-ignore lint/suspicious/noArrayIndexKey: 空いた枠は位置で区別する
+                      key={`empty-${i}`}
+                      type="button"
+                      className="pp-slot pp-slot-empty"
+                      aria-label={toPlainText(say(STAGE.pickSlot))}
+                      onClick={guard(() => setPickerOpen(true))}
+                    >
+                      ＋
+                    </button>
+                  ) : (
+                    <PickFace
+                      key={m.id}
+                      member={m}
+                      catalog={ctx.content.art}
+                      mode={mode}
+                      refused={false}
+                      compact
+                      onToggle={guard(() => setPickerOpen(true))}
+                    />
+                  )
+                })}
               </div>
             </>
           ) : null}
@@ -257,6 +325,50 @@ export function StageSelectScreen(props: PlayProps) {
           )}
         </MissionSheet>
       ) : null}
+      {pickerOpen && sheetChip !== undefined ? (
+        <PartyPicker
+          list={pick.list}
+          party={pick.party}
+          max={pick.max}
+          refusedId={refusedId}
+          catalog={ctx.content.art}
+          mode={mode}
+          onToggle={(id) => {
+            if (pickRefused(pick.party, id)) {
+              setRefused({ stage: open ?? -1, id })
+              return
+            }
+            setRefused(null)
+            setPicked(togglePick(pick.party, id))
+          }}
+          onClose={() => {
+            setRefused(null)
+            setPickerOpen(false)
+          }}
+          onDetail={setDetailId}
+        />
+      ) : null}
+      {pickerOpen && detailCard !== null ? (
+        <CompanionDetail
+          card={detailCard}
+          catalog={ctx.content.art}
+          mode={mode}
+          className="pp-detail"
+          onClose={() => setDetailId(null)}
+        />
+      ) : null}
+      {confirmBlow && whistle !== null && whistle.block === null ? (
+        <WhistleConfirmSheet
+          view={whistleConfirmView(save, area, ctx)}
+          catalog={ctx.content.art}
+          mode={mode}
+          onCancel={() => setConfirmBlow(false)}
+          onGo={guard(() => {
+            setConfirmBlow(false)
+            blow()
+          })}
+        />
+      ) : null}
     </main>
   )
 }
@@ -267,11 +379,14 @@ function SheetBanner({
   art,
   focusY,
   bossUrl,
+  bossLow,
 }: {
   readonly chip: StageChip
   readonly art: string | null
   readonly focusY: number
   readonly bossUrl: string | null
+  /** ぬしの顔が絵の下のほうにある（下を切らずに全身を入れる） */
+  readonly bossLow: boolean
 }) {
   return (
     <>
@@ -286,7 +401,7 @@ function SheetBanner({
       ) : null}
       {bossUrl !== null ? (
         <img
-          className={`msheet-banner-boss ${chip.reachable ? '' : 'stage-card-shadow'}`}
+          className={`msheet-banner-boss ${bossLow ? 'msheet-banner-boss-low' : ''} ${chip.reachable ? '' : 'stage-card-shadow'}`}
           src={bossUrl}
           alt=""
           draggable={false}
@@ -328,6 +443,7 @@ function StageCard({
   art,
   focusY,
   bossUrl,
+  bossLow,
   selected,
   here,
   mode,
@@ -337,6 +453,8 @@ function StageCard({
   readonly art: string | null
   readonly focusY: number
   readonly bossUrl: string | null
+  /** ぬしの顔が絵の下のほうにある（下を切らずに全身を入れる） */
+  readonly bossLow: boolean
   readonly selected: boolean
   readonly here: boolean
   readonly mode: PlayProps['mode']
@@ -390,7 +508,7 @@ function StageCard({
       ) : null}
       {bossUrl !== null ? (
         <img
-          className={`stage-card-boss-art ${chip.reachable ? '' : 'stage-card-shadow'}`}
+          className={`stage-card-boss-art ${bossLow ? 'stage-card-boss-art-low' : ''} ${chip.reachable ? '' : 'stage-card-shadow'}`}
           src={bossUrl}
           alt=""
           draggable={false}
@@ -437,50 +555,6 @@ function StageCard({
         </span>
       </span>
       <CrownRow missions={chip.missions} />
-    </button>
-  )
-}
-
-/** 顔ぶれの1匹：顔・Lv・得意のアイコン・スキルの名前。押すと入れる・外す（選んだ子は〇の印。色だけにしない） */
-function PickFace({
-  member,
-  catalog,
-  mode,
-  refused,
-  onToggle,
-}: {
-  readonly member: PartyPick
-  /** 満員で入れられなかった子（橙の枠で揺れる） */
-  readonly refused: boolean
-  readonly catalog: PlayProps['ctx']['content']['art']
-  readonly mode: PlayProps['mode']
-  readonly onToggle: () => void
-}) {
-  return (
-    <button
-      type="button"
-      className={`pick ${member.picked ? 'pick-on' : ''} ${refused ? 'pick-refused' : ''}`}
-      aria-pressed={member.picked}
-      onClick={onToggle}
-    >
-      <span className="pick-pic">
-        <MonsterFace
-          art={member.art}
-          catalog={catalog}
-          label={toPlainText(member.name)}
-          className="face-art face-emoji"
-        />
-        <span className="face-fav">
-          <GenreIcon genre={member.favorite} />
-        </span>
-        {member.picked ? <span className="pick-check" aria-hidden="true" /> : null}
-      </span>
-      <span className="pick-name ruby-lines">
-        <Ruby text={member.name} mode={mode} />
-      </span>
-      <small className="pick-sub ruby-lines">
-        Lv{member.level} <Ruby text={say(COMPANION_SKILL_TEXT[member.skill].name)} mode={mode} />
-      </small>
     </button>
   )
 }

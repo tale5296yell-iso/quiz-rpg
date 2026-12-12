@@ -16,6 +16,8 @@ export type ZukanEntry = {
   /** エリアのレアモンスター（金の枠。M16 の D3） */
   readonly isRare: boolean
   readonly defeated: number
+  /** 仲間になっている（一覧の札。仲間は一度なったら外れない） */
+  readonly isMate: boolean
   /** 弱点（分かっていなければ null） */
   readonly weakness: GenreId | null
   /** 説明文（弱点が分かった後だけ。分かる前は null） */
@@ -32,6 +34,9 @@ export type ZukanArea = {
   /** レアモンスター（ページの最後に金の枠で。上の数には入れず、別に数える。M16 の D3） */
   readonly rare: readonly ZukanEntry[]
   readonly rareMet: number
+  /** 仲間の数と、仲間になる子の数（レアも入れた、タイルの数） */
+  readonly mates: number
+  readonly mateTotal: number
 }
 
 export function zukanEntry(
@@ -49,6 +54,7 @@ export function zukanEntry(
     isBoss,
     isRare,
     defeated: record?.defeated ?? 0,
+    isMate: save.progress.companions.some((c) => c.id === monster.id),
     weakness: known ? monster.weakness : null,
     description: known ? monster.description : null,
   }
@@ -83,6 +89,8 @@ export function zukanAreas(
         entries,
         rare,
         rareMet: rare.filter((e) => e.state !== 'unseen').length,
+        mates: [...entries, ...rare].filter((e) => e.isMate).length,
+        mateTotal: entries.length + rare.length,
       }
     })
 }

@@ -2,6 +2,7 @@
 // ★の先出し、問題の ID の表示、チュートリアルを見た記録のリセット、プレイテストの記録（集計・コピー・消去）。
 
 import { type Dispatch, useState } from 'react'
+import type { Balance } from '../../game/balance.ts'
 import { ADMIN } from '../../text/admin.ts'
 import { ConfirmDialog, Modal } from '../components/Modal.tsx'
 import type { DeviceSettings } from '../device/deviceSettings.ts'
@@ -57,9 +58,18 @@ export type AdultPanelProps = {
   readonly state: AppState
   readonly dispatch: Dispatch<AppAction>
   readonly onClose: () => void
+  /** コンテンツを読み込む前は null（確率の欄を出さない） */
+  readonly balance: Balance | null
 }
 
-export function AdultPanel({ state, dispatch, onClose }: AdultPanelProps) {
+/** 呼び笛の確率の文（M20 の D3）。数は BALANCE から作り、文に直書きしない */
+export function whistleOddsText(balance: Balance): string {
+  const w = balance.whistle
+  const share = w.rareWeight * 2 === w.zakoWeight ? '半分' : `${w.rareWeight}/${w.zakoWeight}`
+  return ADMIN.whistleOdds(Math.round(w.bossChance * 1000) / 10, w.pityLimit, share)
+}
+
+export function AdultPanel({ state, dispatch, onClose, balance }: AdultPanelProps) {
   const [confirm, setConfirm] = useState<Confirm | null>(null)
   const [selectedLog, setSelectedLog] = useState<string | null>(null)
   const [copied, setCopied] = useState(false)
@@ -100,6 +110,13 @@ export function AdultPanel({ state, dispatch, onClose }: AdultPanelProps) {
         value={state.device.showQuestionId}
         onChange={(v) => setDevice({ showQuestionId: v })}
       />
+
+      {balance !== null ? (
+        <section className="flex flex-col gap-2">
+          <h3 className="font-bold">{ADMIN.whistleHeading}</h3>
+          <p className="text-sm">{whistleOddsText(balance)}</p>
+        </section>
+      ) : null}
 
       <section className="flex flex-col gap-2">
         <h3 className="font-bold">{ADMIN.resetTutorialHeading}</h3>

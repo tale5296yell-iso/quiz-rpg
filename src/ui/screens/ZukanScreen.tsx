@@ -6,13 +6,14 @@ import { type CSSProperties, useState } from 'react'
 import { toPlainText } from '../../data/furigana.ts'
 import { ART_URLS } from '../../data/load.ts'
 import type { ArtCatalog, MonsterArt as MonsterArtData } from '../../data/schema.ts'
+import { bondOf } from '../../game/party.ts'
 import type { DisplayMode } from '../../game/types.ts'
 import { BATTLE } from '../../text/battle.ts'
 import { say } from '../../text/entry.ts'
 import { GENRE_TEXT } from '../../text/names.ts'
-import { COMMON, OUTCOME, ZUKAN } from '../../text/screens.ts'
+import { COMMON, COMPANIONS, OUTCOME, ZUKAN } from '../../text/screens.ts'
 import { CmdButton } from '../components/CmdButton.tsx'
-import { GenreIcon } from '../components/Icon.tsx'
+import { GenreIcon, Icon } from '../components/Icon.tsx'
 import { MonsterArt } from '../components/MonsterArt.tsx'
 import { Ruby } from '../components/Ruby.tsx'
 import { Window } from '../components/Window.tsx'
@@ -92,6 +93,13 @@ function Tile({
           {entry.weakness === null ? '?' : <GenreIcon genre={entry.weakness} />}
         </span>
       )}
+      {/* 仲間の札：小さすぎて読めないので、ここだけ ふりがなを付けない（見出しの数のほうに付く） */}
+      {entry.isMate ? (
+        <span className="zk-mate">
+          <Icon name="mate" />
+          <Ruby text={say(COMPANIONS.zukanTag)} mode="kanji" />
+        </span>
+      ) : null}
     </button>
   )
 }
@@ -105,6 +113,9 @@ export function ZukanScreen({ save, ctx, dispatch, guard }: PlayProps) {
   const entry =
     areas.flatMap((a) => [...a.entries, ...a.rare]).find((e) => e.monster.id === open) ?? null
   const back = guard(() => dispatch({ type: 'navigate', route: 'map', now: Date.now() }))
+  const mate =
+    entry === null ? undefined : save.progress.companions.find((c) => c.id === entry.monster.id)
+  const bond = mate === undefined ? null : bondOf(mate.visits, ctx.balance)
   return (
     <MenuScreen
       catalog={ctx.content.art}
@@ -134,9 +145,16 @@ export function ZukanScreen({ save, ctx, dispatch, guard }: PlayProps) {
                 />
               </span>
             ) : null}
-            <span className="zk-known">
-              <Ruby text={say(ZUKAN.weaknessCount, { known: area.weaknessKnown })} mode={mode} />
-            </span>
+            {/* 仲間の数（1匹もいない間は出さない） */}
+            {area.mates > 0 ? (
+              <span className="zk-mate-count">
+                <Icon name="mate" />
+                <Ruby
+                  text={say(ZUKAN.mateCount, { n: area.mates, total: area.mateTotal })}
+                  mode={mode}
+                />
+              </span>
+            ) : null}
           </p>
           <div className="zk-grid">
             {[...area.entries, ...area.rare].map((e) => (
@@ -194,21 +212,32 @@ export function ZukanScreen({ save, ctx, dispatch, guard }: PlayProps) {
                   <Ruby text={say(ZUKAN.rareTag)} mode={mode} />
                 </span>
               ) : null}
+              {/* 仲間になっている子：「仲間」の札と仲よし★（M20 の D10） */}
+              {bond !== null ? (
+                <span className="zk-boss-tag zk-mate-tag">
+                  <Icon name="mate" />
+                  <Ruby text={say(COMPANIONS.zukanTag)} mode={mode} />
+                  {bond > 1 ? ` ${'★'.repeat(bond)}` : ''}
+                </span>
+              ) : null}
             </h2>
-            <p className="zk-detail-row ruby-lines">
-              <Ruby text={say(BATTLE.weakness)} mode={mode} />{' '}
-              {entry.weakness === null ? (
-                <b>?</b>
-              ) : (
-                <>
-                  <GenreIcon genre={entry.weakness} />
-                  <Ruby text={say(GENRE_TEXT[entry.weakness].name)} mode={mode} />
-                </>
-              )}
-              <span className="zk-defeated">
+            {/* 弱点と勝った数：同じ箱・同じ字体で縦に並べる（仲間の窓とそろえる。UI レビューの補足 2026-12-12） */}
+            <div className="cp-stats zk-stats">
+              <p className="zk-detail-row ruby-lines">
+                <Ruby text={say(BATTLE.weakness)} mode={mode} />{' '}
+                {entry.weakness === null ? (
+                  <b>?</b>
+                ) : (
+                  <>
+                    <GenreIcon genre={entry.weakness} />
+                    <Ruby text={say(GENRE_TEXT[entry.weakness].name)} mode={mode} />
+                  </>
+                )}
+              </p>
+              <p className="ruby-lines">
                 <Ruby text={say(ZUKAN.defeatedCount, { n: entry.defeated })} mode={mode} />
-              </span>
-            </p>
+              </p>
+            </div>
             <p
               className={`zk-desc ruby-lines ${entry.description === null ? 'zk-desc-locked' : ''}`}
             >

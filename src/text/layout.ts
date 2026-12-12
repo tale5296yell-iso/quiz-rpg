@@ -15,6 +15,8 @@ export type TextKind =
   | 'half'
   /** 見出し・ラベル（1行） */
   | 'label'
+  /** 敵の上に1回だけ出す長めの案内（4行まで。M20：はじめての気絶） */
+  | 'guide'
 
 export const TEXT_LAYOUT: Readonly<Record<TextKind, { perLine: number; maxLines: number }>> = {
   bubble: { perLine: 16, maxLines: 2 },
@@ -22,6 +24,7 @@ export const TEXT_LAYOUT: Readonly<Record<TextKind, { perLine: number; maxLines:
   wide: { perLine: 15, maxLines: 1 },
   half: { perLine: 7, maxLines: 2 },
   label: { perLine: 16, maxLines: 1 },
+  guide: { perLine: 16, maxLines: 4 },
 }
 
 /** 半角の空白の幅（全角1文字を1とする） */

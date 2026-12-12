@@ -175,7 +175,7 @@ describe('吹き出しの優先順位', () => {
   it('いやし が待ちのときの危険時の案内は、いやしを勧めない（M19 の D6）', () => {
     const hurt = withMembers(enter(veteran()), { [FIRST_COMPANION]: { hp: 1 } })
     const v = view(withRun(hurt, { spellCooldowns: { iyashi: 3 } }))
-    expect(v.bubble?.id).toBe('dangerWait')
+    expect(v.bubble).toBeNull()
     expect(v.highlight).toBeNull()
     expect(v.glowSpell).toBeNull()
   })
@@ -286,6 +286,18 @@ describe('仲間の顔の欄（M19 の D11・D12）', () => {
     }
     expect(view(seen).bubble).toBeNull()
     expect(view(seen).members[0]?.glow).toBe(false)
+  })
+
+  it('仲間が はじめて気絶した後のジャンル選択で、敵の上に1回だけ案内する（M20）', () => {
+    const save = withMembers(enter(calm()), { [FIRST_COMPANION]: { hp: 0 } })
+    const v = view(save)
+    expect(v.members[0]?.fainted).toBe(true)
+    expect(v.bubble).toMatchObject({ id: 'faintFirst', place: 'enemy', tipId: UI_TIP.faintFirst })
+    const seen: Save = {
+      ...save,
+      tutorial: { ...save.tutorial, seenTips: [...save.tutorial.seenTips, UI_TIP.faintFirst] },
+    }
+    expect(view(seen).bubble?.id).not.toBe('faintFirst')
   })
 
   it('ため（2ばい）は ジャンル選択のときだけ。使うと「ため中」になり、次の正解に乗る', () => {

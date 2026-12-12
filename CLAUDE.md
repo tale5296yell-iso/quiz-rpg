@@ -123,7 +123,7 @@
 - 公開（Cloudflare へのデプロイ）と GitHub へのプッシュは、ユーザーの許可を得てから行う。
 - 依存パッケージは、使うマイルストーンで入れる（plan-v0.1.md 4.4）。
 - セッションの中から別のセッションを開かない（2026-12-09、ユーザーの指示。PC のメモリが少なく、入れ子のセッションは親も子も動いたまま残る）。マイルストーンごとに新しいセッションで始め、終わりに `docs/PROGRESS.md` と `docs/plans/M<n>.md` へ、次のセッションが読むだけで続けられる引き継ぎを書く。
-- 全部の確認（`pnpm check`・e2e）は GitHub Actions で回す（2026-12-09、ユーザーの指示。PC で回すとメモリが尽きて時間切れで落ちる）。PC では型チェックと、変えたところの単体テスト（`pnpm vitest run <パス>`）だけを回す。プッシュ（main と PR）すると `.github/workflows/check.yml`（`pnpm check`）が回るので、結果を `gh run list`・`gh run view --log-failed` で読む。文書（`docs/`・`*.md`）だけの変更では回らない。e2e は毎回は回さず、ユーザーに頼まれたときと公開の前に `gh workflow run e2e.yml --ref <ブランチ名>` で手動で回す（`.github/workflows/e2e.yml`。2026-12-09、ユーザーの指示。無料枠の節約）。
+- 全部の確認（`pnpm check`・e2e）は GitHub Actions で回す（2026-12-09、ユーザーの指示。PC で回すとメモリが尽きて時間切れで落ちる）。PC では型チェックと、変えたところの単体テスト（`pnpm vitest run <パス>`）だけを回す。プッシュ（main と PR）すると `.github/workflows/check.yml`（`pnpm check`）が回るので、結果を `gh run list`・`gh run view --log-failed` で読む。文書（`docs/`・`*.md`）だけの変更では回らない。e2e は毎回は回さず、ユーザーに頼まれたときと公開の前に `gh workflow run e2e.yml --ref <ブランチ名>` で手動で回す（`.github/workflows/e2e.yml`。2026-12-09、ユーザーの指示。無料枠の節約）。落ちたテストを直した後は `-f spec="battle clear"` のように、そのファイルだけを回す。全部を回すのは main に入れる前と公開の前の1回（2026-12-12、ユーザーの指示。テストは品質を保ったまま短く）。画面の大きさごとに遊び直すテストは書かず、`atEachViewport` で1回のプレイの中で測る。
 
 ## この PC での注意（Windows・PowerShell 5.1）
 

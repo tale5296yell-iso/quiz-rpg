@@ -19,6 +19,11 @@ export const ManifestSchema = z.strictObject({
       blink: rawFile.optional(),
       noarms: rawFile.optional(),
       defeated: rawFile.optional(),
+      /**
+       * 切り抜く前に、組の絵をすべて同じ角度だけ回す（度。時計回りが正）。顔が下にあって、戦闘で仲間の帯に
+       * 隠れる絵を起こす（M20、エイゴン）。crop は回した後の絵の px で書く。clipX とは一緒に使わない
+       */
+      rotate: z.number().min(-45).max(45).optional(),
       /** 切り出す範囲（元の絵の px：x, y, w, h）。一度決めたら固定する（pnpm art --check が案を出す） */
       crop: z.tuple([px, px, px.min(1), px.min(1)]).optional(),
       /** 長い辺（px）。省略時は MONSTER_MAX_SIZE */
@@ -82,6 +87,8 @@ export function checkManifest(manifest: Manifest): string[] {
   for (const m of manifest.monsters) {
     if (seen.has(m.set)) errors.push(`monsters ${m.set}: 名前が重なっています`)
     seen.add(m.set)
+    if (m.rotate !== undefined && m.clipX !== undefined)
+      errors.push(`monsters ${m.set}: rotate は clipX と一緒に使いません`)
   }
   // 1枚の絵から何体も切り出す組（土台の絵が同じ組）
   const sheets = new Map<string, ManifestMonster[]>()

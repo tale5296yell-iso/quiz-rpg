@@ -1,6 +1,9 @@
 # e2e（Playwright）は手動でだけ回す（2026-12-09、ユーザーの指示）。毎プッシュでは重く、無料枠も使うため。
 # 回すのは、ユーザーに頼まれたときと、公開（pnpm release）の前。
-#   gh workflow run e2e.yml --ref <ブランチ名>   （--ref を省くと main）
+#   gh workflow run e2e.yml --ref <ブランチ名>                      （全部。--ref を省くと main）
+#   gh workflow run e2e.yml --ref <ブランチ名> -f spec="battle clear"  （名前の合うファイルだけ）
+# 無料枠を使いすぎないよう、落ちたテストを直した後は spec で そのファイルだけを回し、
+# 全部を回すのは main に入れる前と公開の前の1回にする（2026-12-12、いその依頼）。
 #   gh run list --workflow e2e.yml               （結果を見る。落ちたら gh run view <番号> --log-failed）
 # GitHub の画面の Actions → e2e → Run workflow からも回せる。
 # 本番のビルドに対する e2e（M12 の D2）も含むので、pnpm build をしてから回す。
@@ -9,6 +12,12 @@ name: e2e
 
 on:
   workflow_dispatch:
+    inputs:
+      spec:
+        description: 回すテストのファイル名（空なら全部。空白で区切る。例 battle clear）
+        required: false
+        default: ""
+        type: string
 
 concurrency:
   group: e2e-${{ github.ref }}
@@ -30,8 +39,24 @@ jobs:
         run: pnpm build
       - name: e2e の準備（Chromium）
         run: pnpm exec playwright install --with-deps chromium
+      # 2本ずつ同時に回す。時間を測る perf だけは、ほかのテストの重さが混ざらないように後から1本で回す。
+      # perf の結果も test-results/ に残すため、記録の置き場所（--output）を分ける（回すたびに空にされるため）
       - name: e2e
-        run: pnpm e2e
+        env:
+          SPEC: ${{ inputs.spec }}
+        run: |
+          failed=0
+          if [ -z "$SPEC" ]; then
+            mapfile -t files < <(ls e2e/*.spec.ts | grep -v perf)
+            pnpm exec playwright test "${files[@]}" --workers=2 || failed=1
+            pnpm exec playwright test perf --output=test-results/perf-run || failed=1
+          else
+            read -ra files <<< "$SPEC"
+            workers=2
+            case " $SPEC " in *perf*) workers=1 ;; esac
+            pnpm exec playwright test "${files[@]}" --workers="$workers" || failed=1
+          fi
+          exit "$failed"
       # 落ちたときだけでなく、いつも残す（M12 の D2：森のクリアの通しの画面写真を、いそがブラウザで見て確かめる）
       - name: e2e の記録と画面写真を残す
         if: always()

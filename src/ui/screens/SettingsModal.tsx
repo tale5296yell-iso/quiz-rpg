@@ -157,13 +157,23 @@ export function SettingsModal({
         />
       ) : inArea ? null : (
         // 戦闘の結果の場面など、エリアの中で出られないときは出さない（実装レビューの推奨）
-        <MenuAction
-          tone="normal"
-          icon={<Emblem />}
-          title={<Ruby text={say(MAP.changePlayer)} mode={mode} />}
-          sub={<Ruby text={say(SETTINGS.changePlayerSub)} mode={mode} />}
-          onClick={guard(() => dispatch({ type: 'navigate', route: 'select', now: Date.now() }))}
-        />
+        <>
+          <MenuAction
+            tone="normal"
+            icon={<Emblem />}
+            title={<Ruby text={say(MAP.changePlayer)} mode={mode} />}
+            sub={<Ruby text={say(SETTINGS.changePlayerSub)} mode={mode} />}
+            onClick={guard(() => dispatch({ type: 'navigate', route: 'select', now: Date.now() }))}
+          />
+          {/* タイトルへ（地図の上の帯から移した。UI レビュー 2026-12-12） */}
+          <MenuAction
+            tone="normal"
+            icon={<Icon name="home" />}
+            title={<Ruby text={say(SETTINGS.toTitle)} mode={mode} />}
+            sub={<Ruby text={say(SETTINGS.toTitleSub)} mode={mode} />}
+            onClick={guard(() => dispatch({ type: 'navigate', route: 'title', now: Date.now() }))}
+          />
+        </>
       )}
       <StorageNotice state={state} mode={mode} />
       {saving ? (

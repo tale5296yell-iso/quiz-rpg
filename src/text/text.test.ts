@@ -4,11 +4,16 @@ import { describe, expect, it } from 'vitest'
 import areasJson from '../data/areas.json'
 import artJson from '../data/art.json'
 import { findBareKanji, parseFurigana } from '../data/furigana.ts'
+import monstersJson from '../data/monsters.json'
 import { ArtCatalogSchema } from '../data/schema.ts'
+import { BALANCE } from '../game/balance.ts'
+import type { CompanionSkillId } from '../game/types.ts'
 import { worldMap } from '../ui/view/mapView.ts'
 import { PLACEHOLDER_SAMPLES, TEXT_CATALOG } from './catalog.ts'
+import { BOSS_WHISTLE_LINE, CATCHPHRASE } from './companions.ts'
 import { fill, placeholdersOf } from './entry.ts'
 import { countLines, TEXT_LAYOUT } from './layout.ts'
+import { COMPANION_SKILL_TEXT, companionSkillName, companionSkillNote } from './names.ts'
 import { MAP_UPCOMING } from './screens.ts'
 
 const filled = TEXT_CATALOG.map((item) => ({
@@ -63,6 +68,11 @@ describe('画面の文言', () => {
     const keys = TEXT_CATALOG.map((item) => item.key)
     expect(new Set(keys).size).toBe(keys.length)
   })
+
+  it('呼び笛を くじ引きの言葉で呼ばない（M20 の D2：ガチャ・くじ の字を使わない）', () => {
+    const hits = TEXT_CATALOG.filter((item) => /ガチャ|がちゃ|くじ/.test(item.entry.text))
+    expect(hits.map((item) => item.key)).toEqual([])
+  })
 })
 
 describe('countLines（単語単位の折り返し）', () => {
@@ -112,5 +122,40 @@ describe('地図の入り口の名前（M10 の D1）', () => {
         }
       }
     }
+  })
+})
+
+describe('口ぐせ・ぬしの笛のせりふ（M20 の K10・T12）', () => {
+  it('どのモンスターにも口ぐせがあり、余分な口ぐせはない', () => {
+    const ids = new Set(monstersJson.map((m) => m.baseId))
+    expect(new Set(Object.keys(CATCHPHRASE))).toEqual(ids)
+  })
+  it('どのぬしにも笛のせりふ（1回目と2回目から）がある', () => {
+    const bosses = areasJson.map((a) => monstersJson.find((m) => m.id === a.bossId)?.baseId)
+    expect(new Set(Object.keys(BOSS_WHISTLE_LINE))).toEqual(new Set(bosses))
+  })
+})
+
+describe('進化した スキルの名前（M20 の K9）', () => {
+  it('どのスキルにも元と違う進化した名前があり、早く使える一言は ぬしの技の3つだけ', () => {
+    for (const [id, v] of Object.entries(COMPANION_SKILL_TEXT)) {
+      expect(v.evolvedName.text, id).not.toBe(v.name.text)
+    }
+    const faster = Object.entries(COMPANION_SKILL_TEXT)
+      .filter(([, v]) => v.faster === true)
+      .map(([id]) => id)
+    expect(faster.sort()).toEqual(['favoriteStar', 'persistDouble', 'resetAllies'])
+    expect(companionSkillName('double', false)).toBe(COMPANION_SKILL_TEXT.double.name)
+    expect(companionSkillName('double', true)).toBe(COMPANION_SKILL_TEXT.double.evolvedName)
+  })
+
+  it('説明に書いた数は BALANCE と同じ。進化で数が変わるものは、進化した後の説明に変わる', () => {
+    const { starUp, quickRead, cover } = BALANCE.party.skills
+    const note = (id: CompanionSkillId, evolved: boolean) => companionSkillNote(id, evolved).text
+    expect(note('quickRead', false)).toContain(`${quickRead.amount}{回分`)
+    expect(note('quickRead', true)).toContain(`${quickRead.evolvedAmount}{回分`)
+    expect(note('starUp', true)).toContain(`${starUp.evolvedUses}{問`)
+    expect(note('cover', true)).toContain(`${cover.evolvedTimes}{回`)
+    expect(note('double', true)).toBe(note('double', false))
   })
 })

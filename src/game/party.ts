@@ -6,7 +6,7 @@ import type { Monster } from '../data/schema.ts'
 import type { Balance } from './balance.ts'
 import type { GameContext } from './context.ts'
 import { levelFromExp } from './progression.ts'
-import { floorByRate } from './rate.ts'
+import { ceilByRate, floorByRate } from './rate.ts'
 import {
   type ActiveSkillId,
   type CompanionSkillId,
@@ -39,6 +39,34 @@ export function skillCooldown(skill: CompanionSkillId, level: number, balance: B
   return isEvolved(level, balance) ? s.evolvedCooldown : s.cooldown
 }
 
+/** 仲よし★（来た回数から。1〜3。M20 の D4） */
+export function bondOf(visits: number, balance: Balance): 1 | 2 | 3 {
+  if (visits >= balance.bond.star3Visits) return 3
+  if (visits >= balance.bond.star2Visits) return 2
+  return 1
+}
+
+/** 仲よし★2 の効き目の種類（型で決まる。K1。画面の説明も読む） */
+export function star2Kind(monster: Monster, balance: Balance) {
+  return balance.bond.star2[monster.skill]
+}
+
+/** 仲よし★で最大HP が上がる段の数（★3 で1つ、★2 が maxHp の型は ★2 でも1つ） */
+function bondHpSteps(monster: Monster, bond: number, balance: Balance): number {
+  return (bond >= 3 ? 1 : 0) + (bond >= 2 && star2Kind(monster, balance) === 'maxHp' ? 1 : 0)
+}
+
+/** 仲よし★で短くなった クールタイム（★2 が cooldown の型だけ。下限 cooldownMin。もとが下限より短ければ そのまま） */
+export function bondCooldown(
+  base: number,
+  monster: Monster,
+  bond: number,
+  balance: Balance,
+): number {
+  if (bond < 2 || star2Kind(monster, balance) !== 'cooldown' || base === 0) return base
+  return Math.max(Math.min(base, balance.bond.cooldownMin), base - balance.bond.cooldownCut)
+}
+
 /** 仲間の経験値（いなければ 0） */
 export function companionExp(save: Save, id: string): number {
   return save.progress.companions.find((c) => c.id === id)?.exp ?? 0
@@ -48,27 +76,58 @@ export function companionLevel(save: Save, id: string, balance: Balance): number
   return levelFromExp(companionExp(save, id), balance)
 }
 
-/** 仲間1匹の、今の値 */
+/** 仲間1匹の、今の値（★と効き目は、ここ1か所で求める。M20 の D4、計画レビュー EN 参考1） */
 export type CompanionInfo = {
   readonly id: string
   readonly monster: Monster
   readonly level: number
+  /** 来た回数と仲よし★（M20 の D4） */
+  readonly visits: number
+  readonly bond: 1 | 2 | 3
+  /** 仲よし★の上乗せを入れた最大HP */
   readonly maxHp: number
+  /** 仲よし★で短くなった クールタイム（つれているだけで効くスキルは 0） */
   readonly cooldown: number
   readonly evolved: boolean
+  /** かけらあつめ：ステージクリアで もらう かけら（ほかの型は 0） */
+  readonly shardsAmount: number
+  /** けいけんアップ：経験値の倍率（ほかの型は 1） */
+  readonly expRate: number
 }
 
 export function companionInfo(save: Save, id: string, ctx: GameContext): CompanionInfo | null {
   const monster = ctx.index.monsterById.get(id)
   if (monster === undefined) return null
-  const level = companionLevel(save, id, ctx.balance)
+  const { balance } = ctx
+  const level = companionLevel(save, id, balance)
+  const visits = save.progress.companions.find((c) => c.id === id)?.visits ?? 1
+  const bond = bondOf(visits, balance)
+  const evolved = isEvolved(level, balance)
+  const star2 = bond >= 2 ? star2Kind(monster, balance) : null
+  const shards = balance.party.skills.shards
+  const expUp = balance.party.skills.expUp
   return {
     id,
     monster,
     level,
-    maxHp: companionMaxHp(monster, level, ctx.balance),
-    cooldown: skillCooldown(monster.skill, level, ctx.balance),
-    evolved: isEvolved(level, ctx.balance),
+    visits,
+    bond,
+    maxHp: ceilByRate(
+      companionMaxHp(monster, level, balance),
+      1 + balance.bond.maxHpRate * bondHpSteps(monster, bond, balance),
+    ),
+    cooldown: bondCooldown(skillCooldown(monster.skill, level, balance), monster, bond, balance),
+    evolved,
+    shardsAmount:
+      monster.skill !== 'shards'
+        ? 0
+        : (evolved ? shards.evolvedAmount : shards.amount) +
+          (star2 === 'shards' ? balance.bond.shardsBonus : 0),
+    expRate:
+      monster.skill !== 'expUp'
+        ? 1
+        : (evolved ? expUp.evolvedRate : expUp.rate) +
+          (star2 === 'expRate' ? balance.bond.expRateBonus : 0),
   }
 }
 
@@ -133,10 +192,7 @@ export function partyHpTotals(
 export function expRateOf(save: Save, members: readonly Member[], ctx: GameContext): number {
   let rate = 1
   for (const m of members) {
-    const info = companionInfo(save, m.id, ctx)
-    if (info === null || info.monster.skill !== 'expUp') continue
-    const s = ctx.balance.party.skills.expUp
-    rate = Math.max(rate, info.evolved ? s.evolvedRate : s.rate)
+    rate = Math.max(rate, companionInfo(save, m.id, ctx)?.expRate ?? 1)
   }
   return rate
 }

@@ -3,6 +3,9 @@
 
 import { expect, type Page } from '@playwright/test'
 
+export type Viewport = { readonly width: number; readonly height: number }
+
+/** 測る画面の大きさ。先頭が、遊び進めるときの大きさ */
 export const VIEWPORTS = [
   { width: 375, height: 667 },
   { width: 375, height: 550 },
@@ -22,6 +25,30 @@ export const OVERLAY = 'button.fixed.inset-0'
 
 /** 場面が切り替わった直後は入力を捨てる（useInputGuard）。押す前に待つ */
 const GUARD_WAIT_MS = 600
+/** ぬしのクリアの画面：1枚が出そろうまで待つ時間と、枚数の上限 */
+const CLEAR_PAGE_MS = 2500
+const MAX_CLEAR_PAGES = 3
+
+/**
+ * ぬしのクリアの画面を［次へ］で最後の枚まで送り、地図へ出る（M20：はじめては 勝った → もらった もの → 新しい スキル、
+ * 2回目からは1枚）。行が順に出る間に押すと全部出るだけなので、出そろうのを待ってから押す。shot は枚ごとに呼ぶ
+ */
+export async function passBossClear(
+  page: Page,
+  shot: (index: number) => Promise<unknown>,
+): Promise<void> {
+  for (let i = 0; i < MAX_CLEAR_PAGES; i++) {
+    await page.waitForTimeout(CLEAR_PAGE_MS)
+    await shot(i)
+    const last = (await page.locator('.bc .msg-next-label').innerText()).includes('地図')
+    const next = page.locator('.bc .clr-next')
+    // 開発用の版では、パネルのボタンが右下の［次へ］に重なるので、キーで押す。本番の版（clear.spec）は指で押す
+    if ((await page.locator(DEBUG_TOGGLE).count()) > 0) await next.press('Enter')
+    else await next.click()
+    if (last) break
+  }
+  await expect(page.locator('.map-screen')).toBeVisible({ timeout: 15_000 })
+}
 
 export async function settle(page: Page): Promise<void> {
   await transitionDone(page)
@@ -130,6 +157,31 @@ export async function expectLayout(page: Page, scene: string): Promise<void> {
   expect(layout.small, `${scene}：56px より低いボタン`).toEqual([])
 }
 
+/** 画面の大きさを変えた後、配置が落ち着くまでの時間 */
+const RESIZE_MS = 150
+
+/**
+ * 今の場面のまま、画面の大きさを順に変えて調べ、先頭の大きさに戻す。大きさごとに初めから遊び直さずに済むので、
+ * 調べる中身は同じで時間が約3分の1になる（2026-12-12、テストを短くするため）
+ */
+export async function atEachViewport(
+  page: Page,
+  check: (viewport: Viewport, label: string) => Promise<void>,
+): Promise<void> {
+  for (const viewport of VIEWPORTS) {
+    await page.setViewportSize(viewport)
+    await page.waitForTimeout(RESIZE_MS)
+    await check(viewport, `${viewport.width}×${viewport.height}`)
+  }
+  await page.setViewportSize(VIEWPORTS[0])
+  await page.waitForTimeout(RESIZE_MS)
+}
+
+/** 3つの画面の大きさで、スクロールなし・押せるもの 56px 以上を確かめる */
+export async function expectLayoutEverywhere(page: Page, scene: string): Promise<void> {
+  await atEachViewport(page, (_, label) => expectLayout(page, `${scene}（${label}）`))
+}
+
 // ---- 開発サーバー・本番のコンテンツで、開発用パネルを使う e2e（cave・ruins・bosses）の共通部分（M18 で移した） ----
 
 /** 開発用パネルの開け閉めのボタン */
@@ -170,6 +222,24 @@ export async function addCompanions(page: Page, n = 1): Promise<void> {
   await debugPress(page, 'なかまを たす', n)
 }
 
+/**
+ * 母の窓（笛をもらう）が出ていれば、［吹いてみる］→ 1回目の笛の演出（飛ばせない）→ 結果の［よろしくね！］まで進める（M20 の D7）。
+ * 森のステージ1のクリアで［次の ステージへ］などを押した後に出る。出ていなければ何もしないで false
+ */
+export async function blowFirstWhistle(page: Page): Promise<boolean> {
+  const gift = page.locator('.wh-gift')
+  if (!(await gift.isVisible())) return false
+  await page.waitForTimeout(GUARD_WAIT_MS)
+  await gift.locator('.cbtn-primary').click()
+  const ok = page.locator('.wh-card .cbtn-primary')
+  await expect(ok).toBeVisible({ timeout: 20_000 })
+  await page.waitForTimeout(GUARD_WAIT_MS)
+  await ok.click()
+  await expect(page.locator('.wh-overlay')).toHaveCount(0)
+  await settle(page)
+  return true
+}
+
 /** 地図の上の知らせの窓を、なくなるまで閉じる */
 export async function closeSheets(page: Page): Promise<void> {
   for (let i = 0; i < MAX_SHEETS && (await page.locator('.sheetm').count()) > 0; i++) {
@@ -196,6 +266,7 @@ export type PlayOptions = {
  */
 export async function playUntil(page: Page, options: PlayOptions): Promise<boolean> {
   for (let step = 0; step < options.maxSteps; step++) {
+    if (await blowFirstWhistle(page)) continue
     if ((await page.locator(OVERLAY).count()) > 0) {
       await page
         .locator(OVERLAY)

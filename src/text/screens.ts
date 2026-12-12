@@ -81,17 +81,18 @@ export const MAP = {
   ),
   lockedBody: t(
     'note',
-    'まだ {行|い}けないよ。<area>の ぬしを {倒|たお}すと {道|みち}が {開|ひら}くよ',
+    'まだ {行|い}けないよ。<area>の ぬしに {勝|か}つと {道|みち}が {開|ひら}くよ',
   ),
   /** 1つ前のエリアも まだ作っていないとき（ない ぬしを探させない。実装レビューの推奨） */
   lockedFar: t('note', 'まだ {行|い}けないよ。この {先|さき}は {準備中|じゅんびちゅう}だよ'),
   blocked: t('note', '{他|ほか}の エリアの {冒険|ぼうけん}が {続|つづ}いて いるよ'),
   /** クリアした直後に地図の上に1回出す（D6） */
-  clearedTitle: t('bubble', '<area> クリア！'),
-  clearedBody: t('note', '{次|つぎ}の エリアは {準備中|じゅんびちゅう}だよ。{待|ま}っててね'),
+  // はじめてのクリアだけ。「クリア！」はクリアの画面で出したので、次のエリアを主役にする（M20）
+  clearedSoonTitle: t('bubble', '{次|つぎ}の エリアは {準備中|じゅんびちゅう}だよ'),
+  clearedSoonBody: t('note', '{待|ま}っててね'),
   /** 次のエリアが遊べるとき（M16） */
-  // 次のエリアの名前を入れる（「〇〇 クリア！」の下で、クリアしたエリアに行けると読めたため。いその指摘 2026-12-11）
-  clearedBodyOpen: t('note', '{次|つぎ}は <area>！ {行|い}けるように なったよ'),
+  clearedOpenTitle: t('bubble', '{次|つぎ}は <area>！'),
+  clearedOpenBody: t('note', '{行|い}けるように なったよ'),
   /** 前からクリアしていたプレイヤーへの知らせ（M16 の D4） */
   areaOpenTitle: t('bubble', '<area>に {行|い}けるように なった！'),
   areaOpenBody: t('note', '{入|い}り{口|ぐち}を {押|お}すと ステージを {選|えら}べるよ'),
@@ -137,6 +138,18 @@ export const STAGE = {
   partyEmpty: t('label', '{仲間|なかま}を {選|えら}んでね'),
   /** 満員で別の子を押したとき（選んでいる子が光る） */
   partyFull: t('bubble', '<max>{匹|ひき}まで！ {誰|だれ}かを {外|はず}してから {選|えら}んでね'),
+  /** 顔ぶれを選ぶ窓（M20 の D8）。札には選んだ3匹の枠だけ。枠を押すと開く */
+  pickTitle: t('label', '{連|つ}れていく {仲間|なかま}を {選|えら}ぶ'),
+  /** 顔ぶれを選ぶ窓：長押しで詳しい窓が開く案内（いその指摘 2026-12-12） */
+  pickHoldHint: t('label', '{長押|ながお}しで くわしく {見|み}られるよ'),
+  pickSlot: t('label', '{仲間|なかま}を {選|えら}ぶ'),
+  orderLevel: t('half', 'レベル{順|じゅん}'),
+  orderRecommend: t('half', 'おすすめ'),
+  recommendMark: t('label', 'おすすめ'),
+  weakMark: t('label', 'まだ {弱|よわ}い'),
+  /** ぬしのステージで、その ぬし本人（連れていけない。story.md 14.3 の T1） */
+  watchMark: t('label', 'きょうは みてるよ'),
+  pickDone: t('wide', 'これで {決|き}める'),
   /** ミッションの札を開くボタンの読み上げ（戦闘・フィールドの王冠の札） */
   missionsOpen: t('label', 'ミッションを {見|み}る'),
   /** 道中の進み具合（王冠はクリアしたときに決まる） */
@@ -194,7 +207,7 @@ export const STATUS = {
   exp: t('label', '{経験値|けいけんち}'),
   spells: t('label', '<name>の スキル'),
   /** まだ覚えていないスキル（ぬしを倒した数で覚える。N7） */
-  notYet: t('label', 'ぬしを <n>{体|たい} {倒|たお}すと {覚|おぼ}える'),
+  notYet: t('label', 'ぬし <n>{体|たい}に {勝|か}つと {覚|おぼ}える'),
   members: t('label', '{仲間|なかま}'),
   /** 前回つれていった子の札 */
   inParty: t('label', '{連|つ}れている'),
@@ -207,9 +220,11 @@ export const STATUS = {
 export const ZUKAN = {
   heading: t('label', 'モンスター {図鑑|ずかん}'),
   weaknessCount: t('label', '{弱点|じゃくてん} <known>'),
+  /** エリアの見出しの仲間の数（いその要望 2026-12-12） */
+  mateCount: t('label', '{仲間|なかま} <n>/<total>'),
   unseen: t('label', '？？？'),
   unseenTap: t('bubble', 'まだ {出会|であ}って いないよ'),
-  defeatedCount: t('label', '{倒|たお}した {数|かず} <n>'),
+  defeatedCount: t('label', '{勝|か}った {数|かず} <n>'),
   descLocked: t('note', '{弱点|じゃくてん}が {分|わ}かると {説明|せつめい}が {読|よ}めるよ'),
   /** レアモンスター（M16 の D3）：金の枠の札、エリアの見出しの数、出会う前に押したとき */
   rareTag: t('label', '{珍|めずら}しい'),
@@ -218,9 +233,10 @@ export const ZUKAN = {
 } as const
 
 export const OUTCOME = {
-  defeated: t('bubble', '<monster>を {倒|たお}した！'),
+  /** 勝ちの見出し（「まいった」は分かりにくかった。いその選択 2026-12-12：「勝った」。物語の決まりで「倒した」は使わない） */
+  defeated: t('bubble', '<monster>に {勝|か}った！'),
   /** レアモンスターを倒したとき（M16 の D3）：メッセージ欄の見出しと、勝利の画面の札 */
-  rareDefeated: t('bubble', '{珍|めずら}しい モンスターを {倒|たお}した！'),
+  rareDefeated: t('bubble', '{珍|めずら}しい モンスターに {勝|か}った！'),
   rareBadge: t('label', '{珍|めずら}しい！'),
   exp: t('label', '{経験値|けいけんち} +<exp>'),
   levelUp: t('label', 'レベルアップ！ Lv<level>'),
@@ -229,6 +245,8 @@ export const OUTCOME = {
   /** 戦闘画面のザコの勝利のまとめ（結果表示と同じ「札＋金の値」の形） */
   expTag: t('label', '{経験値|けいけんち}'),
   expValue: t('label', '+<exp>'),
+  /** とどめの札の かけらの絵の下の数（経験値の +N と形をそろえる。UI レビュー 2026-12-12） */
+  shardsValue: t('label', '+<n>'),
   levelTag: t('label', 'レベル'),
   levelValue: t('label', 'Lv<level>に アップ！'),
   growth: t('label', '{最大|さいだい}HP +<hp>'),
@@ -238,8 +256,12 @@ export const OUTCOME = {
   levelUpMany: t('label', 'レベル アップ！'),
   /** 顔の下の一言：スキルが進化した（N12。短く） */
   evolvedShort: t('label', 'スキル {強|つよ}く！'),
-  /** Lv10 で スキルが 進化した（N12） */
+  /** Lv25 で スキルが 進化した（N12。M20 で Lv10 → 25、いその決定） */
   evolved: t('label', 'スキルが {強|つよ}く なった！'),
+  /** 進化した名前（K9）：「スキルが またすぐ 2ばいに なった！」 */
+  evolvedTo: t('bubble', 'スキルが <newSkill>に なった！'),
+  /** ぬしの技の進化（名前の「大いなる」だけでは伝わらないので1行足す。K9 のレビュー） */
+  evolvedFaster: t('label', '{早|はや}く {使|つか}える ように なった'),
   nextLevel: t('label', '{次|つぎ}の レベルまで あと <exp>'),
   maxLevel: t('label', '{今|いま}は これが {最高|さいこう} レベル'),
   /** 2匹以上を横に並べるときの短い形（名前の下に棒、その下に この一言） */
@@ -259,15 +281,17 @@ export const OUTCOME = {
   advance: t('wide', '{次|つぎ}へ {進|すす}む'),
   advanceBoss: t('wide', 'ボスに {挑|いど}む'),
   areaCleared: t('bubble', '<area> クリア！'),
+  /** ぬしのクリアの画面（M20 の作り直し）：エリアの名前の下に大きく */
+  clearWord: t('label', 'クリア！'),
+  gainsHeading: t('label', 'もらった もの'),
+  newSpell: t('label', '{新|あたら}しい スキル！'),
+  toMap: t('label', '{地図|ちず}へ'),
+  recordCombo: t('label', '{最大|さいだい} コンボ <n>'),
+  recordFewest: t('label', '<n>{問|もん}で クリア'),
   firstClear: t('label', '{初|はじ}めての クリア！'),
   newRecord: t('label', '{新記録|しんきろく}！'),
   recordNoDamage: t('label', 'ノーダメージ クリア'),
   bestiary: t('bubble', '{図鑑|ずかん} <met>/<total>　{弱点|じゃくてん} {発見|はっけん} <known>'),
-  /** クリアの記録の3つの枠の見出し（M9 の D11。ユーザーの指摘で作り直した画面では、図鑑・コンボ・クリアまでの問題数） */
-  gridBestiary: t('label', '{図鑑|ずかん}'),
-  gridCombo: t('label', '{最大|さいだい} コンボ'),
-  gridFewest: t('label', '{何|なん}{問|もん}で クリア'),
-  questionsUnit: t('label', '{問|もん}'),
 } as const
 
 export const DEFEAT = {
@@ -275,10 +299,10 @@ export const DEFEAT = {
   bossHpLeft: t('label', 'ボスの {残|のこ}り HP <hp>'),
   /** 敗北の画面の主役（M15 の D8）：ボスは「ここまで 削った」のバー、ザコはそのステージで倒した数 */
   dealt: t('label', 'ここまで {削|けず}った！'),
-  zakoDefeated: t('label', 'この ステージで <n>{匹|ひき} {倒|たお}した'),
+  zakoDefeated: t('label', 'この ステージで <n>{匹|ひき}に {勝|か}った'),
   keepGrowth: t('note', 'レベルと {経験値|けいけんち}は {減|へ}らないよ'),
   /** ボスに負けても経験値をもらえたとき（「負けても育った」を因果で伝える） */
-  expFromBoss: t('bubble', '{戦|たたか}った {分|ぶん} {経験値|けいけんち}を もらえた！'),
+  expFromBoss: t('bubble', '{戦|たたか}った {分|ぶん}の {経験値|けいけんち}を もらえた！'),
   retryBoss: t('wide', 'もう{一度|いちど} ボスへ'),
   /** ボスに負けた後：最後のステージの頭から（M13 の D3。「入口から 鍛える」の場所） */
   walk: t('wide', '{最後|さいご}の ステージの {初|はじ}めから'),
@@ -307,6 +331,9 @@ export const SETTINGS = {
   exitAreaSub: t('label', '{地図|ちず}に {戻|もど}る'),
   /** 地図などから開いたとき */
   changePlayerSub: t('label', '{他|ほか}の {人|ひと}と {交代|こうたい}'),
+  /** タイトルへ（地図の上の帯から、メニューの窓へ移した。UI レビュー 2026-12-12） */
+  toTitle: t('wide', 'タイトルに {戻|もど}る'),
+  toTitleSub: t('label', '{始|はじ}めの {画面|がめん}へ'),
   exitTitle: t('label', 'エリアを {出|で}る？'),
   exitConfirm: t(
     'note',
@@ -384,4 +411,93 @@ export const IMPORT = {
   cancel: t('wide', 'やめる'),
   overwrite: t('half', '{上書|うわが}き する'),
   done: t('bubble', '<name>の データを {読|よ}み{込|こ}んだよ'),
+} as const
+
+/** 呼び笛（M20 の D3・D7・D9）。案内の文は K8 で いそに見せる */
+export const WHISTLE = {
+  /** ステージ一覧の笛のボタン */
+  button: t('half', '{呼|よ}び{笛|ぶえ}'),
+  shards: t('label', '{星|ほし}の かけら <n>'),
+  /** 笛のボタンの下：かけらが足りない・ほかのエリアの続きがある */
+  need: t('label', 'かけら あと <n>こ'),
+  /** 吹く前の確かめの窓（誤タップを防ぐ一手間。いその指摘 2026-12-12） */
+  confirmTitle: t('wide', '{呼|よ}び{笛|ぶえ}を {吹|ふ}く？'),
+  confirmCost: t('label', '{星|ほし}の かけらを <n>こ {使|つか}うよ'),
+  confirmWho: t('label', '{来|く}るかも しれない {仲間|なかま}'),
+  confirmGo: t('half', '{吹|ふ}く！'),
+  confirmCancel: t('half', 'やめる'),
+  runBlocked: t('label', '{続|つづ}きを {終|お}えてからね'),
+  /** ステージクリアの画面の一言 */
+  clearHint: t('label', '{笛|ふえ}で {呼|よ}べるよ（ステージ{一覧|いちらん}で）'),
+  /** 母の窓（1回目の笛。story.md 5章。M22 のプロローグで置き換える） */
+  giftTitle: t('bubble', 'お{母|かあ}さんから {呼|よ}び{笛|ぶえ}を もらった！'),
+  giftLine: t(
+    'note',
+    '「お{父|とう}さんも この {笛|ふえ}で {仲間|なかま}を {呼|よ}んで いたのよ」',
+  ),
+  giftBlow: t('half', '{吹|ふ}いて みる'),
+  /** 演出の一言 */
+  calling: t('bubble', '{誰|だれ}か {来|く}るよ…！'),
+  /** 演出の帯（試作）：めずらしい子・ぬし */
+  rareBanner: t('label', 'めずらしい モンスター！'),
+  bossBanner: t('label', 'ぬしが {来|き}た！！'),
+  /** 2回目から：演出を飛ばせる */
+  skipHint: t('label', 'タップで とばす'),
+  /** 結果の窓 */
+  joined: t('bubble', '<monster>が {仲間|なかま}に なった！'),
+  bossJoined: t('bubble', 'ぬしの <monster>が {来|き}て くれた！'),
+  /** ダブり（「また」は同じ1匹に読めるので省いた。いその指摘 2026-12-12） */
+  again: t('bubble', '<monster>が {遊|あそ}びに {来|き}た！'),
+  level: t('label', 'Lv<n>で {来|き}たよ'),
+  exp: t('label', '{経験値|けいけんち} ＋<n>'),
+  levelUp: t('label', 'レベルが {上|あ}がった！ Lv<n>'),
+  bondUp: t('label', '{仲|なか}よし ★<n>に なった！'),
+  bondNext: t('label', 'あと <n>{回|かい} {来|く}ると ★<s>'),
+  shardsGained: t('label', '{星|ほし}の かけら ＋<n>'),
+  shardsLabel: t('label', '{星|ほし}の かけら'),
+  partyIn: t('label', '{連|つ}れていく {仲間|なかま}に {入|はい}ったよ'),
+  /** 1回目の笛の後の案内（1回）。物語の場面の文なので「こめる・友だち」のまま（story.md 14.3 の T14。いその決定） */
+  guide: t(
+    'note',
+    '{星|ほし}の かけらを <n>こ こめると、{笛|ふえ}の {音|おと}が {遠|とお}くの {友|とも}だちまで とどくよ',
+  ),
+  /** 結果の窓のボタン（いその決定 2026-12-12：「おめでとう！」から「よろしくね！」へ） */
+  ok: t('wide', 'よろしくね！'),
+} as const
+
+/** 仲間の一覧（M20 の D8）。地図の上の帯から開く */
+export const COMPANIONS = {
+  heading: t('label', '{仲間|なかま}'),
+  mapButton: t('label', '{仲間|なかま}'),
+  empty: t('bubble', '{仲間|なかま}は まだ いないよ'),
+  count: t('label', '<n>{匹|ひき}'),
+  maxHp: t('label', '{最大|さいだい}HP <n>'),
+  /** スキルの欄：何回 正解するたびに使えるか（いその指摘 2026-12-12） */
+  skillEvery: t('label', '{正解|せいかい} <n>{回|かい}ごとに {使|つか}える'),
+  bondHead: t('label', '{仲|なか}よし'),
+  bondMax: t('label', '{仲|なか}よし ★3！'),
+  /** 仲よしの欄（いその指摘で作り直した 2026-12-12）：何か・段ごとに何が強くなるか */
+  bondAbout: t(
+    'bubble',
+    '{笛|ふえ}で {同|おな}じ {子|こ}が {来|く}るたびに {仲|なか}よしが {深|ふか}まるよ',
+  ),
+  bondJoined: t('bubble', '{仲間|なかま}に なった'),
+  bondCooldown: t(
+    'bubble',
+    'スキルが たまるまでの {正解|せいかい}が <from>{回|かい} → <to>{回|かい}',
+  ),
+  bondMaxHp: t('bubble', '{最大|さいだい}HP ＋<n>%'),
+  bondShards: t('bubble', 'かけらあつめの かけら ＋<n>'),
+  bondExpRate: t('bubble', 'けいけんアップの {倍率|ばいりつ} ＋<n>'),
+  /** ★3（金のふちは やめた。選んだ印と見分けにくく、ごほうび感もないため。いその指摘 2026-12-12） */
+  bondStar3: t('bubble', '{最大|さいだい}HP ＋<n>%'),
+  /** 届いた段の札（いその選択 2026-12-12：「〇 達成」） */
+  bondReached: t('label', '〇 {達成|たっせい}'),
+  bondLeft: t('label', 'あと <n>{回|かい}'),
+  bondAfter: t('bubble', '★3に なった {後|あと}も、{来|く}るたびに {星|ほし}の かけら ＋<n>'),
+  /** 最大HP の横：仲よしで増えた分 */
+  maxHpBonus: t('label', '（{仲|なか}よし ＋<n>）'),
+  inParty: t('label', '{連|つ}れている'),
+  /** 図鑑の詳しい窓の札（仲間になっている子） */
+  zukanTag: t('label', '{仲間|なかま}'),
 } as const

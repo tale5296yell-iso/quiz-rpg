@@ -40,6 +40,18 @@ describe('zukanAreas', () => {
   })
 })
 
+describe('仲間の印（いその要望 2026-12-12）', () => {
+  it('仲間になっている子だけに印が付き、見出しの数はレアも入れて数える', () => {
+    const [forest] = zukanAreas(ctx.content.areas, ctx.index.monsterById, veteran())
+    const all = [...(forest?.entries ?? []), ...(forest?.rare ?? [])]
+    const owned = veteran().progress.companions.map((c) => c.id)
+    const mates = all.filter((e) => e.isMate).map((e) => e.monster.id)
+    expect(mates).toEqual(all.map((e) => e.monster.id).filter((id) => owned.includes(id)))
+    expect(forest?.mates).toBe(mates.length)
+    expect(forest?.mateTotal).toBe(all.length)
+  })
+})
+
 describe('まだ行けないエリア（M16 の実装レビュー）', () => {
   const forest = ctx.content.areas[0]
   if (forest === undefined) throw new Error('エリアがありません')

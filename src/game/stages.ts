@@ -93,3 +93,29 @@ export function stageRecordOf(
   if (isLastStage(area, index)) return record.boss
   return record.stages[String(index)] ?? null
 }
+
+/**
+ * ぬしのステージ（最後のステージ）では、そのエリアの ぬしを連れていかない（味方と敵に同じ子が並ばないように。
+ * story.md 14.3 の T1。画面では「きょうは みてるよ」）。ほかのステージでは null
+ */
+export function watchingId(area: Area, stageIndex: number): string | null {
+  return isLastStage(area, stageIndex) ? area.bossId : null
+}
+
+/**
+ * そのステージで実際に連れていく顔ぶれ（party から 見ている ぬしを外す）。外して空になったら、
+ * ぬしでない仲間を1匹（なった順）入れる（ぬしだけを連れて次のステージへ進んだときに、顔ぶれが空にならないように）
+ */
+export function stagePartyIds(
+  party: readonly string[],
+  ownedIds: readonly string[],
+  area: Area,
+  stageIndex: number,
+): string[] {
+  const watching = watchingId(area, stageIndex)
+  if (watching === null) return [...party]
+  const ids = party.filter((id) => id !== watching)
+  if (ids.length > 0 || party.length === 0) return ids
+  const other = ownedIds.find((id) => id !== watching)
+  return other === undefined ? [] : [other]
+}

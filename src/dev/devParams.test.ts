@@ -46,7 +46,9 @@ describe('debugOps', () => {
   it('仲間の HP・敵の HP・仲間の経験値を書き換える', () => {
     expect(runOf(setMembersHp(save, 1)).members.map((m) => m.hp)).toEqual([1])
     expect(runOf(setEnemyHp(save, 1)).battle?.enemyHp).toBe(1)
-    expect(addExp(save, 10).progress.companions).toEqual([{ id: FIRST_COMPANION, exp: 10 }])
+    expect(addExp(save, 10).progress.companions).toEqual([
+      { id: FIRST_COMPANION, exp: 10, visits: 1 },
+    ])
   })
 
   it('気絶している子の HP は そのまま', () => {

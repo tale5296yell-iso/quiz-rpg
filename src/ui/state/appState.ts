@@ -26,6 +26,8 @@ export type Route =
   | 'afterClear'
   | 'status'
   | 'zukan'
+  /** 仲間の一覧（M20 の D8） */
+  | 'companions'
 
 export type ContentState =
   | { readonly status: 'loading' }
@@ -94,6 +96,8 @@ export type AppState = {
   readonly device: DeviceSettings
   /** 再生し終えた演出の key（`save.id:eventSeq`）。D23 */
   readonly playedKey: string | null
+  /** 見終えた笛の結果の key（`save.id:eventSeq`。M20 の D3・D9。whistleBlown のある save で違えば、笛の演出を出す） */
+  readonly whistleSeen: string | null
   readonly transition: Transition | null
   readonly playtestLog: PlaytestLog
 }
@@ -162,9 +166,12 @@ export type AppAction =
   | { readonly type: 'setDevice'; readonly device: DeviceSettings }
   | { readonly type: 'clearLog'; readonly playerId: string | 'all' }
   | { readonly type: 'playbackDone'; readonly key: string; readonly now: number }
+  /** 笛の演出と結果の窓を閉じた（M20 の D9） */
+  | { readonly type: 'whistleSeen'; readonly key: string }
   | { readonly type: 'cueSkipped'; readonly cue: CueKind; readonly now: number }
   /** 開発用パネルから（D21）。reducer は src/dev を import しない */
-  | { readonly type: 'debug'; readonly apply: (save: Save) => Save }
+  /** 開発用の操作。keepEvents なら出来事を残す（笛の演出を出すため。M20 の D13） */
+  | { readonly type: 'debug'; readonly apply: (save: Save) => Save; readonly keepEvents?: boolean }
 
 /** 演出の key */
 export function playKey(save: Save): string {

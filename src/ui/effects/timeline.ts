@@ -8,13 +8,14 @@ import type { RunState, Save } from '../../data/saveSchema.ts'
 import { at } from '../../game/array.ts'
 import type { GameContext } from '../../game/context.ts'
 import { enemyStats } from '../../game/enemy.ts'
+import { companionLevel, isEvolved } from '../../game/party.ts'
 import { isFavoriteKnown, isWeaknessKnown } from '../../game/save.ts'
 import { isRareMonster } from '../../game/stages.ts'
-import type { AttackKind, AttackStyle, PreparedKind } from '../../game/types.ts'
+import type { AttackKind, AttackStyle, CompanionSkillId, PreparedKind } from '../../game/types.ts'
 import { BATTLE, BOSS_SWEEP } from '../../text/battle.ts'
 import { say } from '../../text/entry.ts'
 import { encounterLineOf, FIELD, walkLinesOf } from '../../text/field.ts'
-import { COMPANION_SKILL_TEXT, GENRE_TEXT } from '../../text/names.ts'
+import { companionSkillName, GENRE_TEXT } from '../../text/names.ts'
 import { walkLineIndex } from '../view/fieldView.ts'
 
 /** cue の時点の仲間（顔の欄の HP と スキルの貯まり） */
@@ -153,6 +154,9 @@ export function isComboPraise(combo: number): boolean {
  * 戦闘のイベントがなければ空の列を返す。
  */
 export function buildTimeline(prev: Save | null, next: Save, ctx: GameContext): Cue[] {
+  // 仲間の スキルの名前（Lv25 で進化した子は進化した名前。M20 の K9）
+  const skillOf = (id: string, skill: CompanionSkillId) =>
+    say(companionSkillName(skill, isEvolved(companionLevel(next, id, ctx.balance), ctx.balance)))
   if (prev === null || next.events.length === 0) return []
   const run = next.run
   const prevRun = prev.run
@@ -290,7 +294,7 @@ export function buildTimeline(prev: Save | null, next: Save, ctx: GameContext): 
           if (skill !== undefined)
             push(
               'preparedHit',
-              say(BATTLE.preparedHit, { skill: say(COMPANION_SKILL_TEXT[skill].name) }),
+              say(BATTLE.preparedHit, { skill: by === null ? '' : skillOf(by.id, skill) }),
               'flash',
             )
         }
@@ -396,7 +400,7 @@ export function buildTimeline(prev: Save | null, next: Save, ctx: GameContext): 
           'skill',
           say(BATTLE.skillUsed, {
             name: nameOf(event.companionId),
-            skill: say(COMPANION_SKILL_TEXT[event.skill].name),
+            skill: skillOf(event.companionId, event.skill),
           }),
           'flash',
         )
@@ -408,7 +412,7 @@ export function buildTimeline(prev: Save | null, next: Save, ctx: GameContext): 
         if (skill !== undefined)
           push(
             'preparedLost',
-            say(BATTLE.preparedLost, { skill: say(COMPANION_SKILL_TEXT[skill].name) }),
+            say(BATTLE.preparedLost, { skill: by === undefined ? '' : skillOf(by, skill) }),
           )
         break
       }

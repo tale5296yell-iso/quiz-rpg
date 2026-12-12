@@ -15,7 +15,7 @@ import type { Save } from '../../data/saveSchema.ts'
 import { BATTLE } from '../../text/battle.ts'
 import { say } from '../../text/entry.ts'
 import { OUTCOME } from '../../text/screens.ts'
-import { nextPrompt, outcomeView, stageLevelUps } from './outcomeView.ts'
+import { nextPrompt, outcomeView, partyColumns, stageLevelUps } from './outcomeView.ts'
 
 const ctx = fixtureContext('full')
 
@@ -100,6 +100,21 @@ describe('stageLevelUps（ステージで上がったレベル。いその指摘
     ])
   })
 
+  it('控えの子（連れていない子）は、上がっても出さない（いその指摘 2026-12-12）', () => {
+    const won = fightUntilEnd(enter(veteran(justBeforeLv2), ctx, 5), ctx, true)
+    const other = ctx.content.monsters.find((m) => m.id !== FIRST_COMPANION)?.id ?? ''
+    const run = runOf(won)
+    const benched: Save = {
+      ...won,
+      progress: {
+        ...won.progress,
+        companions: [...won.progress.companions, { id: other, exp: 9999, visits: 1 }],
+      },
+      run: { ...run, startExp: [...run.startExp, { id: other, exp: 0 }] },
+    }
+    expect(stageLevelUps(benched, ctx)?.map((u) => u.id)).toEqual([FIRST_COMPANION])
+  })
+
   it('ステージの頭の記録が無ければ null', () => {
     const entered = enter(veteran(), ctx, 5)
     const noStart: Save = { ...entered, run: { ...runOf(entered), startExp: [] } }
@@ -123,5 +138,39 @@ describe('nextPrompt（窓をタップして次へ）', () => {
       label: say(OUTCOME.advanceBoss),
       info: say(BATTLE.bossNext),
     })
+  })
+})
+
+describe('partyColumns（ステージクリアの仲間の列。1画面に収める）', () => {
+  const mon = ctx.content.monsters[0]
+  if (mon === undefined) throw new Error('モンスターがない')
+  const member = (id: string) => ({
+    id,
+    monster: mon,
+    level: 2,
+    hp: 10,
+    maxHp: 10,
+    toNext: 5,
+    progress: 0.5,
+  })
+  const up = (id: string) => ({
+    id,
+    name: mon.name,
+    monster: mon,
+    to: 2,
+    maxHpGain: 3,
+    evolved: false,
+  })
+  it('2匹以上つれていて、だれかが上がったら、全員を並べ、上がった子に up を付ける', () => {
+    const cols = partyColumns({ members: [member('a'), member('b')], levelUps: [up('b')] })
+    expect(cols?.map((c) => [c.member.id, c.up !== null])).toEqual([
+      ['a', false],
+      ['b', true],
+    ])
+  })
+  it('1匹だけ・だれも上がらない・つれていない子が上がった、なら null', () => {
+    expect(partyColumns({ members: [member('a')], levelUps: [up('a')] })).toBeNull()
+    expect(partyColumns({ members: [member('a'), member('b')], levelUps: [] })).toBeNull()
+    expect(partyColumns({ members: [member('a'), member('b')], levelUps: [up('c')] })).toBeNull()
   })
 })

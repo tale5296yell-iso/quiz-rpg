@@ -13,12 +13,14 @@ type Props = {
   readonly catalog: ArtCatalog
   /** 読み上げの名前 */
   readonly label: string
+  /** 顔（ぬしのやられた顔。その絵がなければ normal と同じ） */
+  readonly face?: 'normal' | 'defeated'
   readonly className?: string
 }
 
-export function MonsterFace({ art, catalog, label, className = '' }: Props) {
+export function MonsterFace({ art, catalog, label, face = 'normal', className = '' }: Props) {
   const [broken, setBroken] = useState<readonly string[]>([])
-  const view = monsterFaceView(art, catalog, ART_URLS, [...failedArtUrls(), ...broken])
+  const view = monsterFaceView(art, catalog, ART_URLS, [...failedArtUrls(), ...broken], face)
   const url = view.kind === 'image' ? view.url : null
   // 背景の絵は onError が取れないので、同じ URL を画像として読んで確かめる
   useEffect(() => {

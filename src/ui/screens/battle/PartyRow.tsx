@@ -10,7 +10,12 @@ import type { ArtCatalog } from '../../../data/schema.ts'
 import type { DisplayMode } from '../../../game/types.ts'
 import { BATTLE } from '../../../text/battle.ts'
 import { say } from '../../../text/entry.ts'
-import { COMPANION_SKILL_TEXT, GENRE_TEXT } from '../../../text/names.ts'
+import {
+  COMPANION_SKILL_TEXT,
+  companionSkillName,
+  companionSkillNote,
+  GENRE_TEXT,
+} from '../../../text/names.ts'
 import { Bar } from '../../components/Bar.tsx'
 import { CmdButton } from '../../components/CmdButton.tsx'
 import { GenreIcon } from '../../components/Icon.tsx'
@@ -169,7 +174,6 @@ type SheetProps = {
  * 欄ごとに見出しの札を付け、「2ばい」がスキルの名前だと分かるようにする。いそ の スキルの窓とそろえる（U5）
  */
 export function MemberSheet({ member, catalog, mode, boss, onUse, onClose }: SheetProps) {
-  const skill = COMPANION_SKILL_TEXT[member.skill]
   const genre = say(GENRE_TEXT[member.favorite].name)
   return (
     <Window className="sheet msheet" boss={boss} role="dialog">
@@ -224,10 +228,10 @@ export function MemberSheet({ member, catalog, mode, boss, onUse, onClose }: She
         </h3>
         <div className="msec-text">
           <b className="msec-skill">
-            <Ruby text={say(skill.name)} mode={mode} />
+            <Ruby text={say(companionSkillName(member.skill, member.evolved))} mode={mode} />
           </b>
           <small className="ruby-lines">
-            <Ruby text={say(skill.note)} mode={mode} />
+            <Ruby text={say(companionSkillNote(member.skill, member.evolved))} mode={mode} />
           </small>
         </div>
         {member.need > 0 ? (

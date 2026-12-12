@@ -24,7 +24,8 @@ export function worldMap(
 }
 
 /** 地図の上の帯（プレイヤーの札・ずかん・せってい）の高さ（px。CSS 変数で画面と共有する）。下は帯がない */
-export const MAP_INSETS: Insets = { top: 72, bottom: 0 }
+/** 地図の下の帯（自分・仲間・図鑑・メニュー）の高さ（px。安全域は含まない）。上は帯がない（UI レビュー 2026-12-12：親指の届く下へ） */
+export const MAP_INSETS: Insets = { top: 0, bottom: 76 }
 
 /** 地図のタイル1枚の置き場所（長さはすべて地図の幅を 1 とした単位） */
 export type MapTileView = {

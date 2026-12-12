@@ -54,12 +54,12 @@ describe('いそ の スキルの習得（M19 の N7・K2：ぬしに勝つご�
     expect(spellsLearnedBetween(2, 2, BALANCE)).toEqual([])
   })
 
-  it('レベルの表は Lv15 まで（M15 の D3）。今のレベルの中の進み', () => {
-    expect(BALANCE.expTable).toHaveLength(15)
-    expect(levelFromExp(10_000, BALANCE)).toBe(15)
+  it('レベルの表は Lv60 まで（M20 の P4）。今のレベルの中の進み', () => {
+    expect(BALANCE.expTable).toHaveLength(60)
+    expect(levelFromExp(1_000_000, BALANCE)).toBe(60)
     expect(levelProgress(300, BALANCE)).toBe(0)
     expect(levelProgress(340, BALANCE)).toBeCloseTo(0.5)
-    expect(levelProgress(10_000, BALANCE)).toBe(1)
+    expect(levelProgress(1_000_000, BALANCE)).toBe(1)
   })
 
   it('差し替えた balance の覚える順に従う', () => {

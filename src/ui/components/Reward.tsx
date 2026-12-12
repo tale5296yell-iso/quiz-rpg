@@ -7,13 +7,14 @@
 
 import type { CSSProperties, ReactNode } from 'react'
 import { toPlainText } from '../../data/furigana.ts'
-import type { ArtCatalog } from '../../data/schema.ts'
+import type { ArtCatalog, Monster } from '../../data/schema.ts'
 import type { DisplayMode } from '../../game/types.ts'
 import { BATTLE } from '../../text/battle.ts'
 import { say } from '../../text/entry.ts'
-import { OUTCOME } from '../../text/screens.ts'
-import type { OutcomeView } from '../view/outcomeView.ts'
-import { Icon, type IconName } from './Icon.tsx'
+import { COMPANION_SKILL_TEXT } from '../../text/names.ts'
+import { OUTCOME, WHISTLE } from '../../text/screens.ts'
+import { type OutcomeView, type PartyColumn, partyColumns } from '../view/outcomeView.ts'
+import { Icon } from './Icon.tsx'
 import { MonsterFace } from './MonsterFace.tsx'
 import { Ruby } from './Ruby.tsx'
 import { SpellCard } from './SpellCard.tsx'
@@ -165,6 +166,10 @@ export function growthRows(
     readonly cooldown: (spell: OutcomeView['spellsLearned'][number]) => number
     /** 仲間の絵（レベルアップの行に顔を出す） */
     readonly catalog: ArtCatalog
+    /** このステージで もらった ほしのかけら（0 なら行を出さない。M20 の D2） */
+    readonly shards?: number
+    /** ステージクリア：経験値と かけらを1段に、レベルアップと次のレベルまでを「仲間の列」1つに（1画面に収める。いその指摘 2026-12-12） */
+    readonly stage?: boolean
   },
   start = 0,
 ): { rows: ReactNode; next: number } {
@@ -179,6 +184,30 @@ export function growthRows(
         title={<Ruby text={say(OUTCOME.exp, { exp: options.exp })} mode={mode} />}
       />
     ) : null
+  const shards = options.shards ?? 0
+  const shardsRow =
+    shards > 0 ? (
+      <GainRow
+        key="shards"
+        tone="exp"
+        d={d++}
+        mark={<Icon name="shard" />}
+        title={<Ruby text={say(WHISTLE.shardsGained, { n: shards })} mode={mode} />}
+      />
+    ) : null
+  const columns = options.stage === true ? partyColumns(view) : null
+  const gains =
+    options.stage === true && expRow !== null && shardsRow !== null ? (
+      <div key="gains" className="clr-gain-pair" style={rowDelay(start)}>
+        {expRow}
+        {shardsRow}
+      </div>
+    ) : (
+      <>
+        {expRow}
+        {shardsRow}
+      </>
+    )
   // 2匹以上が上がり、つれている全員が上がったら、次のレベルまでのバーも顔の下にまとめる（同じ顔ぶれを2段に並べない。
   // クリアの画面を1画面に収める。いその指摘 2026-12-11）
   const merged =
@@ -186,7 +215,9 @@ export function growthRows(
     view.members.length === view.levelUps.length &&
     view.members.every((m) => view.levelUps.some((u) => u.id === m.id))
   const levels =
-    view.levelUps.length >= 2 ? (
+    columns !== null ? (
+      <PartyStrip key="party" columns={columns} mode={mode} catalog={options.catalog} d={d++} />
+    ) : view.levelUps.length >= 2 ? (
       <LevelUpMany
         key="lv-many"
         ups={view.levelUps}
@@ -227,12 +258,7 @@ export function growthRows(
           sub={
             <>
               <Ruby text={say(OUTCOME.growth, { hp: u.maxHpGain })} mode={mode} />
-              {u.evolved ? (
-                <>
-                  {'　'}
-                  <Ruby text={say(OUTCOME.evolved)} mode={mode} />
-                </>
-              ) : null}
+              {u.evolved ? <EvolvedLines monster={u.monster} mode={mode} /> : null}
             </>
           }
         />
@@ -267,19 +293,20 @@ export function growthRows(
       </div>
     ) : null
   // 2匹以上なら、名前・棒・「あと N」を横に並べた1段にする（クリアの画面がはみ出さないように。いその指摘）
-  const next = merged ? null : view.members.length >= 2 ? (
-    <div key="next-many" className="nlv-many" style={rowDelay(d++)}>
-      {view.members.map((m) => (
-        <NextLevelBar key={`next-${m.id}`} member={m} mode={mode} d={0} compact />
-      ))}
-    </div>
-  ) : (
-    view.members.map((m) => <NextLevelBar key={`next-${m.id}`} member={m} mode={mode} d={d++} />)
-  )
+  const next =
+    columns !== null || merged ? null : view.members.length >= 2 ? (
+      <div key="next-many" className="nlv-many" style={rowDelay(d++)}>
+        {view.members.map((m) => (
+          <NextLevelBar key={`next-${m.id}`} member={m} mode={mode} d={0} compact />
+        ))}
+      </div>
+    ) : (
+      view.members.map((m) => <NextLevelBar key={`next-${m.id}`} member={m} mode={mode} d={d++} />)
+    )
   return {
     rows: (
       <>
-        {expRow}
+        {gains}
         {levels}
         {joined}
         {spells}
@@ -316,38 +343,6 @@ export function RewardCard({
         </button>
       )}
     </Window>
-  )
-}
-
-/** 記録の枠。しんきろく なら札を付けて光らせる */
-export function RecordTile({
-  icon,
-  value,
-  label,
-  isNew,
-  mode,
-}: {
-  readonly icon: IconName
-  readonly value: ReactNode
-  readonly label: string
-  readonly isNew: boolean
-  readonly mode: DisplayMode
-}) {
-  return (
-    <div className={isNew ? 'rgrid-new' : ''}>
-      {/* しんきろく の札は、印の代わりに枠の中に置く（枠の上にはみ出すと、スマホで線と重なって見えた） */}
-      {isNew ? (
-        <em className="clr-new">
-          <Ruby text={say(OUTCOME.newRecord)} mode={mode} />
-        </em>
-      ) : (
-        <Icon name={icon} />
-      )}
-      <b>{value}</b>
-      <span>
-        <Ruby text={label} mode={mode} />
-      </span>
-    </div>
   )
 }
 
@@ -420,6 +415,62 @@ export function DealtBar({
  * 2匹以上のレベルアップを1行に：見出し「レベル アップ！」の下に、上がった子の顔（Lv の札）・名前・増えた最大HP を横に並べる
  * （1匹ずつの行だと、クリアの画面がはみ出してボタンが隠れる。いその指摘）
  */
+/** 仲間の列（ステージクリア）：顔と Lv・名前・（上がった子は 最大HP +N）・バー・あと N（UI レビュー 2026-12-12） */
+function PartyStrip({
+  columns,
+  mode,
+  catalog,
+  d,
+}: {
+  readonly columns: readonly PartyColumn[]
+  readonly mode: DisplayMode
+  readonly catalog: ArtCatalog
+  readonly d: number
+}) {
+  return (
+    <div className="clr-gain clr-gain-lv clr-party" style={rowDelay(d)}>
+      <b className="clr-lvmany-title ruby-lines">
+        <Ruby text={say(OUTCOME.levelUpMany)} mode={mode} />
+      </b>
+      <ul className="clr-party-list">
+        {columns.map(({ member, up }) => (
+          <li
+            key={member.id}
+            className={up === null ? 'clr-party-item' : 'clr-party-item clr-party-up'}
+          >
+            <span className="clr-mark clr-mark-face">
+              <MonsterFace
+                art={member.monster.art}
+                catalog={catalog}
+                label={toPlainText(member.monster.name)}
+                className="face-art face-emoji"
+              />
+              <b className="clr-face-lv">Lv{member.level}</b>
+            </span>
+            <span className="clr-lvmany-name ruby-lines">
+              <Ruby text={member.monster.name} mode={mode} />
+            </span>
+            {up === null ? null : (
+              <span className="clr-party-gain ruby-lines">
+                <Ruby
+                  text={say(up.evolved ? OUTCOME.evolvedShort : OUTCOME.growth, {
+                    hp: up.maxHpGain,
+                  })}
+                  mode={mode}
+                />
+              </span>
+            )}
+            {member.progress === null ? null : <LevelBar progress={member.progress} />}
+            <span className="nlv-rest ruby-lines">
+              <Ruby text={nextRest(member, true)} mode={mode} />
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
 function LevelUpMany({
   ups,
   members,
@@ -481,5 +532,34 @@ function LevelUpMany({
         })}
       </ul>
     </div>
+  )
+}
+
+/** スキルが進化した行（M20 の K9）：新しい名前。ぬしの技は「早く 使える ように なった」も */
+export function EvolvedLines({
+  monster,
+  mode,
+}: {
+  readonly monster: Monster | null
+  readonly mode: DisplayMode
+}) {
+  if (monster === null)
+    return (
+      <>
+        {'　'}
+        <Ruby text={say(OUTCOME.evolved)} mode={mode} />
+      </>
+    )
+  const text = COMPANION_SKILL_TEXT[monster.skill]
+  return (
+    <span className="clr-evolved ruby-lines">
+      <Ruby text={say(OUTCOME.evolvedTo, { newSkill: say(text.evolvedName) })} mode={mode} />
+      {text.faster === true ? (
+        <>
+          <br />
+          <Ruby text={say(OUTCOME.evolvedFaster)} mode={mode} />
+        </>
+      ) : null}
+    </span>
   )
 }

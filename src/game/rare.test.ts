@@ -135,7 +135,8 @@ describe('レアとの戦いと保存（保存の形は v5 のまま）', () => 
     const expBefore = expOf(save)
     save = fightUntilEnd(save, ctx, true)
     expect(save.bestiary[RARE.id]?.defeated).toBe(1)
-    expect(expOf(save) - expBefore).toBe(RARE.exp)
+    // レアの経験値は約5倍（M20 の P7）
+    expect(expOf(save) - expBefore).toBe(Math.floor(RARE.exp * BALANCE.growth.rareExpMultiplier))
     expect(SaveSchema.safeParse(save).success).toBe(true)
   })
 

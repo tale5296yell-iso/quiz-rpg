@@ -18,6 +18,16 @@ import { skillStatus } from './skills.ts'
 import { canCast, healAmount, shieldAdvised } from './spells.ts'
 import { isStageClearScene } from './stages.ts'
 import type { GenreId, SpellId, Stars } from './types.ts'
+import { PARTY_SIZE_MAX } from './types.ts'
+import { firstWhistleReady, whistleBlock } from './whistle.ts'
+
+/** 笛の行の顔ぶれ：経験値の多い順に3匹（M20 の D12） */
+export function topParty(save: Save): string[] {
+  return [...save.progress.companions]
+    .sort((a, b) => b.exp - a.exp)
+    .slice(0, PARTY_SIZE_MAX)
+    .map((c) => c.id)
+}
 
 /** 出題された問題を「知っている」確率（知らなければ、残っている選択肢から当てずっぽう） */
 export type Knowledge = (question: { readonly stars: Stars; readonly isBoss: boolean }) => number
@@ -126,6 +136,8 @@ export type SimResult = {
   readonly weaknessOffered: { readonly turns: number; readonly offered: number }
   /** maxQuestions に達して止めた */
   readonly capped: boolean
+  /** 笛の行：エリアの途中（ステージ一覧へ戻って）吹いた回数 */
+  readonly whistleBlows: number
   readonly finalSave: Save
 }
 
@@ -140,6 +152,12 @@ export type SimulateParams = {
   readonly save?: Save
   /** つれていく仲間（省略すると save の前回の顔ぶれ。仲間がまだいなければ空＝知恵比べから） */
   readonly party?: readonly string[]
+  /**
+   * 笛の行（M20 の D12）：ステージクリアの場面で1回目の笛を出せるなら吹く（来た子は顔ぶれに空きがあれば入る）。
+   * その後、かけらが足りれば ステージ一覧へ戻って（exit）今のエリアで吹けるだけ吹き、経験値の多い3匹で次のステージへ。
+   * seed は policy の乱数から引く
+   */
+  readonly whistle?: boolean
   /** step のたびに呼ぶ（テストで、途中の状態を確かめるため） */
   readonly onStep?: (save: Save) => Save
 }
@@ -211,6 +229,7 @@ export function simulateArea(params: SimulateParams): SimResult {
   const stars = { drawnSum: 0, shownSum: 0, mismatches: 0, count: 0 }
   const weaknessOffered = { turns: 0, offered: 0 }
   let cleared = false
+  let whistleBlows = 0
 
   const level = () => highestCompanionLevel(save, balance) ?? 1
   const areaOf = () => {
@@ -364,6 +383,31 @@ export function simulateArea(params: SimulateParams): SimResult {
           clearLevel = level()
           cleared = true
         }
+        if (params.whistle === true && firstWhistleReady(save, ctx)) {
+          doStep({ type: 'firstWhistle', seed: Math.floor(random() * 2 ** 31) })
+        }
+        if (
+          params.whistle === true &&
+          !battle.isBoss &&
+          isStageClearScene(save, area()) &&
+          save.progress.shards >= balance.whistle.cost &&
+          whistleBlock({ ...save, run: null }, area(), ctx) === null
+        ) {
+          const nextIndex = run.stageIndex + 1
+          doStep({ type: 'exit' })
+          while (whistleBlock(save, area(), ctx) === null) {
+            doStep({ type: 'blowWhistle', areaId, seed: Math.floor(random() * 2 ** 31) })
+            whistleBlows += 1
+          }
+          doStep({
+            type: 'startStage',
+            areaId,
+            stageIndex: nextIndex,
+            seed: Math.floor(random() * 2 ** 31),
+            party: topParty(save),
+          })
+          break
+        }
         doStep({ type: isStageClearScene(save, area()) ? 'nextStage' : 'next' })
         break
       case 'lost':
@@ -418,6 +462,7 @@ export function simulateArea(params: SimulateParams): SimResult {
     stars,
     weaknessOffered,
     capped: !cleared,
+    whistleBlows,
     finalSave: save,
   }
 

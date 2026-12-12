@@ -14,6 +14,7 @@
 
 import { expect, type Page, test } from '@playwright/test'
 import {
+  blowFirstWhistle,
   clickChoice,
   clickWrongChoice,
   correctAnswer,
@@ -21,6 +22,7 @@ import {
   OVERLAY,
   PARTY_FACE,
   PROD_DB_NAME,
+  passBossClear,
   settle,
   transitionDone,
 } from './helpers.ts'
@@ -36,8 +38,6 @@ const SKIP_LIMIT_MS = 30_000
 const MAX_SKILL_TRIES = 2
 /** 勝利・敗北の画面は入力を捨てる時間が長い（playback.ts の LONG_INPUT_GUARD_MS） */
 const LONG_GUARD_MS = 1300
-/** クリアの画面の行が順に出る演出を待つ */
-const CLEAR_ROWS_MS = 2500
 
 /** 再生中の演出をタップで飛ばし、入力を受け付けるまで待つ */
 async function skipPlayback(page: Page): Promise<void> {
@@ -127,11 +127,19 @@ test('森のクリア（本番のビルド） 375×667', async ({ page }) => {
   // 知恵比べの画面（1問目のジャンル選択）と、キノコンが なかまに なったまとめを、それぞれ1回確かめたか
   let quizSeen = false
   let joinedSeen = false
+  let whistled = false
   for (let step = 0; step < MAX_STEPS && !cleared; step++) {
     // 道中は一度だけ写して、演出を飛ばす
     if (await page.locator('.field-walk').isVisible()) await shotOnce('03-field')
     if ((await page.locator(OVERLAY).count()) > 0) {
       await skipPlayback(page)
+      continue
+    }
+
+    // 森のステージ1のクリアの後：母の窓 → 1回目の笛（M20 の D7）。2匹目の仲間が来る
+    if (await blowFirstWhistle(page)) {
+      whistled = true
+      await shotOnce('05b-first-whistle')
       continue
     }
 
@@ -165,11 +173,8 @@ test('森のクリア（本番のビルド） 375×667', async ({ page }) => {
     }
 
     // クリアの画面 →［次へ］で地図へ
-    if (await page.locator('.clr:not(.stc)').isVisible()) {
-      await page.waitForTimeout(CLEAR_ROWS_MS)
-      await shotOnce('07-clear')
-      await page.locator('.clr-next').click()
-      await expect(page.locator('.map-screen')).toBeVisible({ timeout: 15_000 })
+    if (await page.locator('.bc').isVisible()) {
+      await passBossClear(page, (i) => shotOnce(`07-clear-${i + 1}`))
       cleared = true
       continue
     }
@@ -278,13 +283,13 @@ test('森のクリア（本番のビルド） 375×667', async ({ page }) => {
   expect(joinedSeen, 'キノコンが なかまに なった').toBe(true)
   expect(skillTries, '勝つ段のボス戦で、仲間の顔を押して スキルの窓を開いた').toBeGreaterThan(0)
 
-  // クリアの後の地図：まず「クリア！」の窓が開く（次の エリアに 行けるように なった）→［閉じる］→
+  // クリアの後の地図：まず「次は 海辺の 洞窟！」の窓が開く（行けるように なった）→［閉じる］→
   // 森に旗。森のステージ一覧では、ボスのカードが選ばれていて、クリアの印と記録（何問でクリア）が出る
   await transitionDone(page)
   await settle(page)
   await page.waitForTimeout(LONG_GUARD_MS)
   await shotOnce('08-map-after')
-  const clearedSheet = page.locator('.sheetm').filter({ hasText: 'クリア' })
+  const clearedSheet = page.locator('.sheetm').filter({ hasText: '洞窟' })
   await expect(clearedSheet).toBeVisible()
   // 窓が出ている間は、晴れる予定の洞窟は雲の下のまま（名前を伏せる。M14 の実装レビューの必須）
   await expect(page.locator('[data-spot="cave"]')).toContainText('？？？')
@@ -292,8 +297,10 @@ test('森のクリア（本番のビルド） 375×667', async ({ page }) => {
   await expect(page.locator('.sheetm')).toHaveCount(0)
   await settle(page)
   await expect(page.locator('[data-spot="forest"].spot-flag')).toBeVisible()
-  // 地図の上の札は、いその Lv・HP の代わりに仲間の数（M19 の D12）
-  await expect(page.locator('.pchip')).toContainText(/仲間\s*1/)
+  // 地図の下の帯の［仲間］に、仲間の数の札（M19 の D12。2026-12-12 に上の帯から下の帯へ）
+  // 知恵比べのキノコンと、1回目の笛で来た子の2匹（M20 の D7）
+  expect(whistled, '母の窓から1回目の笛を吹いた').toBe(true)
+  await expect(page.locator('.mtab-party .mtab-badge')).toHaveText('2')
   // 洞窟は行ける（名前が見え、準備中の札はない。M16）。その先の行けないエリアは名前を伏せる（M14 の実機の指摘）。
   // はじめてのクリアの窓を閉じたので、「行けるように なった！」の窓は重ねて出ない（M16 の D4）
   await expect(page.locator('[data-spot="cave"]')).toContainText('洞窟')

@@ -10,7 +10,7 @@ import type { VictoryGain } from '../../../game/party.ts'
 import type { DisplayMode } from '../../../game/types.ts'
 import { BATTLE } from '../../../text/battle.ts'
 import { say } from '../../../text/entry.ts'
-import { OUTCOME } from '../../../text/screens.ts'
+import { OUTCOME, WHISTLE } from '../../../text/screens.ts'
 import { Icon } from '../../components/Icon.tsx'
 import { MonsterFace } from '../../components/MonsterFace.tsx'
 import { Ruby } from '../../components/Ruby.tsx'
@@ -31,6 +31,29 @@ export function NextCard({
   readonly mode: DisplayMode
   readonly onNext: () => void
 }) {
+  // D17：とどめ以外は札を出さず、右下の「次へ ▼」だけ（窓を押しても進む）
+  if (card.bare) {
+    return (
+      <div className="cmd cmd-next cmd-next-bare">
+        <button
+          type="button"
+          className="next-card-hit nc-bare"
+          aria-label={[
+            card.title,
+            card.shards !== null ? say(WHISTLE.shardsGained, { n: card.shards }) : null,
+            card.label,
+          ]
+            .filter((t): t is string => t !== null)
+            .map(toPlainText)
+            .join(' ')}
+          onClick={onNext}
+        >
+          <Ruby text={card.label} mode={mode} />
+          <i className="msg-next-arrow">▼</i>
+        </button>
+      </div>
+    )
+  }
   const row = card.row
   const active = view.members.filter((m) => !m.fainted)
   // 狙われる仲間：かばう なら その仲間だけ、ほかは全員（だれか1匹は「？」、全体攻撃は「！」）
@@ -47,7 +70,13 @@ export function NextCard({
           aria-hidden="true"
         >
           {row.kind === 'gain' ? (
-            <Gains gains={row.gains} view={view} catalog={catalog} mode={mode} />
+            <Gains
+              gains={row.gains}
+              shards={card.shards}
+              view={view}
+              catalog={catalog}
+              mode={mode}
+            />
           ) : row.kind === 'progress' ? (
             <Road
               view={view}
@@ -121,7 +150,9 @@ export function NextCard({
           )}
         </span>
         <span className="nc-foot">
+          {/* 下段は「進み具合」と「次へ」だけ。かけらは顔の列の右へ（UI レビュー 2026-12-12） */}
           <span className="nc-foot-text ruby-lines">
+            {card.footIcon !== null ? <Icon name={card.footIcon} /> : null}
             {card.foot !== null ? <Ruby text={card.foot} mode={mode} /> : null}
           </span>
           <span className="nc-more" aria-hidden="true">
@@ -225,11 +256,14 @@ function Road({
  */
 function Gains({
   gains,
+  shards,
   view,
   catalog,
   mode,
 }: {
   readonly gains: readonly VictoryGain[]
+  /** この戦闘で集めた 星の かけら（顔の列の右に、絵と数で。0 なら null） */
+  readonly shards: number | null
   readonly view: BattleView
   readonly catalog: ArtCatalog
   readonly mode: DisplayMode
@@ -250,18 +284,30 @@ function Gains({
                   className="face-art face-emoji"
                 />
               </span>
+              {/* 上がった Lv は顔の下のふちに重ねる（↑の絵と文字。色だけに頼らない） */}
+              {g.levelTo !== null ? (
+                <span className="nc-gain-lv">
+                  <Icon name="up" />
+                  <Ruby text={say(BATTLE.gainLevelShort, { level: g.levelTo })} mode={mode} />
+                </span>
+              ) : null}
             </span>
             <span className="nc-gain-exp">
               <Ruby text={say(OUTCOME.expValue, { exp: g.exp })} mode={mode} />
             </span>
-            {g.levelTo !== null ? (
-              <span className="nc-gain-lv ruby-lines">
-                <Ruby text={say(BATTLE.gainLevelUp, { level: g.levelTo })} mode={mode} />
-              </span>
-            ) : null}
           </span>
         )
       })}
+      {shards !== null ? (
+        <span className="nc-gain nc-gain-shard">
+          <span className="nc-shard-pic">
+            <Icon name="shard" />
+          </span>
+          <span className="nc-gain-exp nc-shard-value">
+            <Ruby text={say(OUTCOME.shardsValue, { n: shards })} mode={mode} />
+          </span>
+        </span>
+      ) : null}
     </span>
   )
 }

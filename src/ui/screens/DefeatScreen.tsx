@@ -35,6 +35,7 @@ export function DefeatScreen({ save, ctx, dispatch, guard }: PlayProps) {
     spells: true,
     cooldown: (spell) => ctx.balance.spells[spell].cooldown,
     catalog: ctx.content.art,
+    shards: view.stageShards,
   })
   return (
     <OverScreen area={view.area} isBoss={view.isBoss} catalog={ctx.content.art} lose>

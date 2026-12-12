@@ -23,6 +23,8 @@ export type StatusMember = {
   readonly toNext: number | null
   /** つれている（前回の顔ぶれ） */
   readonly inParty: boolean
+  /** スキルが進化した（M20 の K9） */
+  readonly evolved: boolean
 }
 
 export type StatusView = {
@@ -63,6 +65,7 @@ export function statusView(save: Save, ctx: GameContext): StatusView {
         level: info.level,
         hp: inRun?.hp ?? info.maxHp,
         maxHp: info.maxHp,
+        evolved: info.evolved,
         expRate: levelProgress(exp, ctx.balance),
         toNext: next === null ? null : Math.max(0, next - exp),
         inParty: save.progress.party.includes(c.id),

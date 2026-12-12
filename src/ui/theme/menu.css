@@ -1292,3 +1292,411 @@
   height: 12px;
   vertical-align: -1px;
 }
+
+/* 仲間の一覧（M20 の D8） */
+.cp-shards {
+  margin: 0 0 6px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffe27a;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.8);
+}
+.cp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  gap: 6px;
+}
+.cp-card {
+  width: auto;
+}
+.cp-lv {
+  margin-left: 6px;
+  font-size: 14px;
+}
+.cp-gold {
+  box-shadow: 0 0 0 3px #e8b84a;
+}
+.zk-mate-tag {
+  background: #3a7a4a;
+  color: #fff3c0;
+}
+/* 仲間の詳しい窓の口ぐせ（M20 の K10） */
+.cp-quote {
+  margin: 2px 0 8px;
+  text-align: center;
+  line-height: 1.5;
+}
+.cp-quote::before {
+  content: "「";
+}
+.cp-quote::after {
+  content: "」";
+}
+/* 仲間の詳しい窓（M20）：画面の高さに収める。入らなければ窓の中でスクロール（いその写真：絵が上に見切れた） */
+.zk-detail-wrap:has(.cp-detail) {
+  padding-top: max(8px, env(safe-area-inset-top));
+}
+.cp-detail.win {
+  max-height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  gap: 8px;
+}
+.cp-detail .zk-detail-art {
+  flex: none;
+  height: 110px;
+}
+@media (max-height: 760px) {
+  .cp-detail .zk-detail-art {
+    height: 80px;
+  }
+}
+/* 仲よしの欄（M20。いその指摘「何か・何が強くなったか分からない」で作り直した）：★3つ・一言・段の一覧 */
+.cp-bond-stars {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: 2px;
+  line-height: 1;
+}
+.cp-star-on {
+  color: var(--q-gold);
+}
+.cp-star-off {
+  color: #5d6b73;
+}
+.cp-bond-about {
+  margin: 4px 0 6px;
+  font-size: 14px;
+  color: #c4d4da;
+}
+.cp-bond-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cp-bond-steps li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.cp-step-on {
+  background: rgb(255 215 100 / 0.12);
+  color: var(--q-cream);
+}
+.cp-step-off {
+  background: rgb(255 255 255 / 0.04);
+  color: #8fa0a8;
+}
+.cp-step-star {
+  min-width: 2.2em;
+  color: var(--q-gold);
+}
+.cp-step-off .cp-step-star {
+  color: #7d8a91;
+}
+.cp-step-state {
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.cp-step-on .cp-step-state {
+  color: #9be29b;
+}
+.cp-bond-after {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: #ffe08a;
+}
+.cp-hp-bonus {
+  margin-left: 4px;
+  font-size: 13px;
+  color: #9be29b;
+}
+/* 分かち書きの空白で折り返す（「正解 4／回」のように言葉の途中で切らない） */
+.cp-step-text,
+.cp-bond-about,
+.cp-detail .msec-text small {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+/* 仲間の詳しい窓（UI レビュー 2026-12-12）：文字は4段（名前20／値17／本文15／札・状態13）、
+   色は 金＝見出し・クリーム＝中身・#c4d4da＝補足・緑＝届いた。すべて .cp-detail の下に限る（戦闘の顔の窓・図鑑には効かない） */
+.cp-detail.win {
+  gap: 10px;
+}
+.cp-detail .msec {
+  margin-top: 0;
+  padding: 8px 12px 10px;
+}
+.cp-detail .cp-lv {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--q-cream);
+}
+.cp-detail .zk-boss-tag {
+  padding: 0 10px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+.cp-detail .cp-quote {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.6;
+  color: #c4d4da;
+}
+/* HP と次のレベル：同じ箱・同じ字体で縦に並べる（いその指摘「離れている・字体がバラバラ」） */
+.cp-stats {
+  display: grid;
+  gap: 2px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgb(6 16 21 / 0.45);
+  border: 1px solid rgb(201 154 63 / 0.45);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--q-cream);
+}
+.cp-stats p {
+  margin: 0;
+}
+.cp-detail .cp-hp-bonus {
+  margin-left: 6px;
+  font-size: inherit;
+  color: var(--q-ok);
+}
+.cp-detail .msec-head {
+  margin-bottom: 6px;
+  padding: 0 10px;
+  font-size: 13px;
+}
+.cp-detail .msec-text {
+  gap: 4px;
+}
+/* 値：得意のジャンル名とスキル名を同じ字体に（.msec-skill のもとの指定が !important なので、上書きにも要る） */
+.cp-detail .msec-text b,
+.cp-detail .msec-skill {
+  font-size: 17px !important;
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--q-cream);
+}
+.cp-detail .msec-text small,
+.cp-detail .cp-bond-about,
+.cp-detail .cp-bond-after,
+.cp-detail .cp-bond-steps li {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.55;
+}
+.cp-detail .msec-text small,
+.cp-detail .cp-bond-about {
+  color: #c4d4da;
+}
+.cp-detail .cp-bond-about {
+  margin: 6px 0 8px;
+}
+.cp-detail .cp-bond-after {
+  margin: 8px 0 0;
+  color: var(--q-cream);
+}
+.cp-detail .cp-bond-steps li {
+  padding: 8px 10px;
+}
+.cp-detail .cp-step-state {
+  font-size: 13px;
+}
+.cp-detail .cp-step-on .cp-step-state {
+  color: var(--q-ok);
+}
+.cp-bond-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cp-bond-head .msec-head {
+  margin: 0;
+}
+.cp-detail .cp-bond-stars {
+  font-size: 20px;
+}
+/* 窓の枠は止め、中身（.cp-scroll）だけをスクロールする（飾りの角が中身と一緒に動かないように） */
+.cp-detail.win {
+  overflow: hidden;
+}
+.cp-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.cp-detail .cmd-btn,
+.cp-detail > button {
+  flex: none;
+}
+/* 図鑑の詳しい窓（仲間の窓とそろえる。UI レビューの補足 2026-12-12）：本文 15／札 13、説明の箱も同じ枠 */
+.zk-stats .zk-detail-row {
+  gap: 4px 6px;
+}
+.zk-detail:not(.cp-detail) .zk-boss-tag {
+  padding: 0 10px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+.zk-detail:not(.cp-detail) .zk-desc {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgb(201 154 63 / 0.45);
+  background: rgb(6 16 21 / 0.45);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--q-cream);
+}
+.zk-detail:not(.cp-detail) .zk-desc-locked {
+  color: #c4d4da;
+}
+
+/* 仲間の画面の かけらの数：かけらの絵を添える（クリアの窓・とどめの札と同じ絵。いその指摘 2026-12-12） */
+.cp-shards {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.cp-shards svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+
+/* 明るい金の札（図鑑の詳しい窓の「珍しい」）：窓の字の影を受け継ぐと二重に見える（いその指摘 2026-12-12） */
+.zk-rare-detail-tag {
+  text-shadow: none;
+}
+/* 仲間の詳しい窓：何回 正解するたびに使えるか（字だけ。本文と同じ 15px） */
+.cp-detail .msec-ready {
+  display: block;
+  margin-top: 8px;
+  font-size: 15px;
+  color: var(--q-cream);
+}
+
+/* 図鑑の一覧の「仲間」の札（いその要望・UI デザイナーの案 2026-12-12）：名前の下に、ハートと字。
+   右上は弱点、上のふちは「珍しい」、枠の色はボスが使っているので、空いている下に置く。
+   場所は全部のタイルで空けておき、仲間かどうかで高さを変えない */
+.zk-tile {
+  min-height: 96px;
+}
+.zk-mate {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  height: 16px;
+  margin-top: auto;
+  padding: 0 6px;
+  border-radius: 999px;
+  border: 1px solid #a9d8a8;
+  background: #2f6b40;
+  color: #fff3c0;
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1;
+  white-space: nowrap;
+  text-shadow: none;
+}
+.zk-mate svg {
+  flex: none;
+  width: 11px;
+  height: 11px;
+}
+/* エリアの見出しの仲間の数（右寄せ） */
+.zk-mate-count {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  margin-left: auto;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.zk-mate-count svg {
+  flex: none;
+  align-self: center;
+  width: 12px;
+  height: 12px;
+}
+/* 詳しい窓の「仲間」の札：一覧と同じハートと色 */
+.zk-mate-tag {
+  background: #2f6b40;
+}
+/* 絵（svg）は block なので、札を横並びにしないと ハートの前後で札が割れる（いその指摘 2026-12-12） */
+.zk-mate-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+}
+.zk-mate-tag svg {
+  flex: none;
+  width: 13px;
+  height: 13px;
+}
+
+/* ステータスのスキル（いその指摘 2026-12-12）：待ちの時計と数を横に並べ（絵が block なので縦に分かれていた）、
+   6文字の名前（まもりのたて）が1行に入る大きさにする */
+.st-spells li {
+  padding: 4px 6px;
+  font-size: 14px;
+}
+.st-spell-name {
+  white-space: nowrap;
+}
+.st-mp {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+}
+.st-mp svg {
+  width: 13px;
+  height: 13px;
+}
+/* まだ覚えていないスキルの案内は、横いっぱいの1行 */
+.st-spells .st-spell-no {
+  grid-column: 1 / -1;
+}
+.st-spell-no .st-spell-name {
+  line-height: 1.8;
+  white-space: normal;
+}
+/* メニューの難しさ（3つ並び）：「のんびり」が「のんび／り」と折れないようにする（2026-12-12） */
+.menu-opts-3 .q-option {
+  padding: 4px 4px 4px 7px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.menu-opts-3 .q-option-mark {
+  width: 14px;
+  font-size: 13px;
+}
+@media (max-width: 350px) {
+  .menu-opts-3 .q-option {
+    padding: 4px 2px 4px 4px;
+    font-size: 13px;
+  }
+}

@@ -4,6 +4,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import type { GenreId, SpellId } from '../../../game/types.ts'
+import { tapAdvances } from '../../effects/tapAnywhere.ts'
 import { isFieldCue } from '../../effects/timeline.ts'
 import { battleBackdrop } from '../../view/artView.ts'
 import { battleView } from '../../view/battleView.ts'
@@ -155,7 +156,14 @@ export function BattleScreen(props: PlayProps) {
           lastStage,
           tutorialLeft: view.tutorialLeft,
           partyDown: view.members.length > 0 && view.members.every((m) => m.fainted),
-          zakoWin: winPreview === null ? null : { gains: winPreview.gains, left: winPreview.left },
+          zakoWin:
+            winPreview === null
+              ? null
+              : {
+                  gains: winPreview.gains,
+                  left: winPreview.left,
+                  shards: winPreview.shards,
+                },
           rare: view.rare,
         })
   // ザコへの とどめは、倒した後のまとめを飛ばして次の場面へ（1回の［次へ］。ステージクリアになるときは飛ばさない）
@@ -180,7 +188,18 @@ export function BattleScreen(props: PlayProps) {
         : ''
 
   return (
-    <main className={`q-screen q-root battle ${isBoss ? 'q-boss' : ''} ${shake}`}>
+    // 答え合わせ・とどめの間は、画面のどこを押しても［次へ］（ボタン・窓の中は除く。tapAnywhere.ts。いその要望）
+    // biome-ignore lint/a11y/useKeyWithClickEvents: キーボードでは［次へ］のボタン（メッセージの窓・下の札）を使う
+    <main
+      className={`q-screen q-root battle ${isBoss ? 'q-boss' : ''} ${shake}`}
+      onClick={
+        prompt === null
+          ? undefined
+          : (e) => {
+              if (tapAdvances(e.target instanceof Element ? e.target : null)) onNext()
+            }
+      }
+    >
       <BattleScene
         view={view}
         catalog={ctx.content.art}
@@ -297,6 +316,10 @@ export function BattleScreen(props: PlayProps) {
           chips={{
             danger: view.danger && !playing && phase !== 'result',
             prepared: cue === null ? (view.prepared?.kind ?? null) : (cue.prepared?.kind ?? null),
+            preparedEvolved:
+              view.members.find(
+                (m) => m.id === (cue === null ? view.prepared?.by : cue.prepared?.by),
+              )?.evolved ?? false,
             // ためている・たてが立っている（再生中は cue の値。ためる cue より先に札が出ないように）
             // 結果表示の間は、予告は「次の札」の中に出す（倒したら出さない）
             charging:

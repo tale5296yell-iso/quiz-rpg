@@ -13,6 +13,7 @@ import {
   closeSheets,
   createPlayer,
   debugPress,
+  passBossClear,
   playUntil,
   settle,
   transitionDone,
@@ -24,8 +25,6 @@ const PARTY = 3
 const MAX_STEPS = 400
 /** 勝利・敗北の画面は入力を捨てる時間が長い（playback.ts の LONG_INPUT_GUARD_MS） */
 const LONG_GUARD_MS = 1300
-/** クリアの画面の行が出そろうまで（clear.spec.ts と同じ） */
-const CLEAR_ROWS_MS = 2500
 
 type BossCase = {
   readonly area: string
@@ -72,15 +71,12 @@ async function clearArea(page: Page, c: BossCase): Promise<void> {
 
   // ［進む］→ すみか → ボス戦 → クリアの画面
   const cleared = await playUntil(page, {
-    until: '.clr:not(.stc)',
+    until: '.bc',
     maxSteps: MAX_STEPS,
     battleShot: `${shots}-01-boss.png`,
   })
   expect(cleared, `${c.name}のボスを倒してクリアの画面（${MAX_STEPS} 手以内）`).toBe(true)
-  await page.waitForTimeout(CLEAR_ROWS_MS)
-  await page.screenshot({ path: `${shots}-02-clear.png` })
-  await page.locator('.clr-next').click()
-  await expect(page.locator('.map-screen')).toBeVisible({ timeout: 15_000 })
+  await passBossClear(page, (i) => page.screenshot({ path: `${shots}-02-clear-${i + 1}.png` }))
   await transitionDone(page)
   await settle(page)
   await page.waitForTimeout(LONG_GUARD_MS)
@@ -93,11 +89,11 @@ test('洞窟のボスを倒して、遺跡に行けるようになる 375×667',
   page.on('pageerror', (e) => errors.push(e.message))
   await clearArea(page, CAVE)
 
-  // クリアの窓：「海辺の 洞窟 クリア！」と「次の エリアに 行けるように なったよ」（clearedBodyOpen）。
+  // 地図の窓（はじめてのクリアだけ）：「次は 砂漠の 遺跡！」と「行けるように なったよ」（clearedOpenTitle）。
   // 窓が出ている間は、晴れる予定の遺跡は雲の下のまま（holdReveal）
-  const sheet = page.locator('.sheetm').filter({ hasText: 'クリア' })
+  const sheet = page.locator('.sheetm')
   await expect(sheet).toBeVisible()
-  await expect(sheet).toContainText('洞窟')
+  await expect(sheet).toContainText('遺跡')
   await expect(sheet).toContainText(/行けるように\s*なったよ/)
   await expect(page.locator('[data-spot="ruins"]')).toContainText('？？？')
   await sheet.locator('.cbtn').last().click()
@@ -139,11 +135,10 @@ test('遺跡のボスを倒すと、次のエリアは準備中 375×667', async
   page.on('pageerror', (e) => errors.push(e.message))
   await clearArea(page, RUINS)
 
-  // クリアの窓：「砂漠の 遺跡 クリア！」と「次の エリアは 準備中だよ」（clearedBody）
-  const sheet = page.locator('.sheetm').filter({ hasText: 'クリア' })
+  // 地図の窓：「次の エリアは 準備中だよ」（clearedSoonTitle）
+  const sheet = page.locator('.sheetm')
   await expect(sheet).toBeVisible()
-  await expect(sheet).toContainText('遺跡')
-  await expect(sheet).toContainText(/準備中だよ/)
+  await expect(sheet).toContainText('準備中')
   await sheet.locator('.cbtn').last().click()
   await expect(page.locator('.sheetm')).toHaveCount(0)
   await settle(page)

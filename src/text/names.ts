@@ -65,83 +65,168 @@ export const SPELL_TEXT: Readonly<
 > = {
   iyashi: {
     name: t('half', 'いやし'),
-    when: t('label', '{戦|たたか}いの {中|なか}で いつでも'),
-    learned: t('note', '{仲間|なかま}の HPを {回復|かいふく} する スキル だよ'),
+    when: t('label', 'いつでも {使|つか}える'),
+    learned: t(
+      'note',
+      '{仲間|なかま} {全員|ぜんいん}の HPを {回復|かいふく}する。{気絶|きぜつ}した {仲間|なかま}には {効|き}かない',
+    ),
   },
   miyaburu: {
     name: t('half', 'みやぶる'),
-    when: t('label', '{戦|たたか}いの {中|なか}で いつでも'),
-    learned: t('note', '{敵|てき}の {弱点|じゃくてん}と {得意|とくい}が {分|わ}かる スキル だよ'),
+    when: t('label', 'いつでも {使|つか}える'),
+    learned: t(
+      'note',
+      '{敵|てき}の {弱点|じゃくてん}ジャンルと {得意|とくい}ジャンルが {分|わ}かる',
+    ),
   },
   futatsukeshi: {
     name: t('half', 'ふたつけし'),
     when: t('label', '{問題|もんだい}が {出|で}たら'),
-    learned: t('note', '{間違|まちが}いの {答|こた}えを 2つ {消|け}す スキル だよ'),
+    learned: t('note', '4つの {答|こた}えから {間違|まちが}いを 2つ {消|け}す'),
   },
   yobinaoshi: {
     name: t('half', 'よびなおし'),
     when: t('label', 'ジャンルを {選|えら}ぶ とき'),
-    learned: t('note', 'ジャンルの {候補|こうほ}を {全部|ぜんぶ} {入|い}れ{替|か}える スキル'),
+    learned: t('note', '{選|えら}べる ジャンルを {全部|ぜんぶ} {入|い}れ{替|か}える'),
   },
   mamorinotate: {
     name: t('half', 'まもりのたて'),
     when: t('label', 'ジャンルを {選|えら}ぶ とき'),
     learned: t(
       'note',
-      '{敵|てき}の {次|つぎ}の {攻撃|こうげき}を 1{回|かい} {防|ふせ}ぐ。{強|つよ}い {攻撃|こうげき}も {防|ふせ}げる',
+      '{敵|てき}の {次|つぎ}の {攻撃|こうげき}を {防|ふせ}ぐ。{力|ちから}を ためた {強|つよ}い {攻撃|こうげき}も {防|ふせ}げる',
     ),
   },
 }
 
-/** 仲間の スキル（M19 の D7）。note は顔を押した窓の説明（3行まで） */
+/**
+ * 仲間の スキル（M19 の D7）。説明の書き方（いその指摘・日本語のプロ役のレビュー 2026-12-12）：
+ * 「何が・いつ・どうなるか」だけを書き、「得意を呼ぶ」のような物語の言い方を混ぜない。「候補」は「選べる ジャンル」。
+ * 「次の 問題に 正解すると」は次の1問だけ、「次に 正解すると」は正解するまで残る、の使い分け。読点は使わない（分かち書きで足りる）。
+ * note は顔を押した窓の説明（3行まで）。
+ * evolvedName は Lv が evolveLevel（25）に届いて強くなった後の名前（M20 の K9。文は M20-evolved-skill-names.md のレビュー済みの版）。
+ * 前の言葉（またすぐ・どんどん・もっと・たっぷり・スーパー）は かなのまま、後ろは今の名前のまま。
+ * faster：進化で「早く使える」ようになる ぬしの技（名前の「大いなる」だけでは伝わらないので、レベルアップの窓に1行足す）
+ */
 export const COMPANION_SKILL_TEXT: Readonly<
-  Record<CompanionSkillId, { readonly name: TextEntry; readonly note: TextEntry }>
+  Record<
+    CompanionSkillId,
+    {
+      readonly name: TextEntry
+      readonly evolvedName: TextEntry
+      readonly note: TextEntry
+      /** 進化で効き目の数が変わる スキルの、進化した後の説明（なければ note のまま） */
+      readonly evolvedNote?: TextEntry
+      readonly faster?: true
+    }
+  >
 > = {
   double: {
     name: t('half', '2ばい'),
+    evolvedName: t('half', 'またすぐ 2ばい'),
     note: t(
       'note',
-      '{使|つか}うと、{次|つぎ}に {正解|せいかい}した ときの ダメージが 2{倍|ばい}に なる',
+      '{次|つぎ}の {問題|もんだい}に {正解|せいかい}すると ダメージが 2{倍|ばい}に なる',
     ),
   },
   starUp: {
     name: t('half', 'ほしあげ'),
-    note: t('note', '{次|つぎ}の {正解|せいかい}の ★を 1つ {上|うえ}に {数|かぞ}える'),
+    evolvedName: t('half', '2{回|かい} ほしあげ'),
+    note: t(
+      'note',
+      '{次|つぎ}の {問題|もんだい}に {正解|せいかい}すると ダメージが ★1つ{分|ぶん} {増|ふ}える',
+    ),
+    evolvedNote: t(
+      'note',
+      '{次|つぎ}の 2{問|もん}は {正解|せいかい}すると ダメージが ★1つ{分|ぶん} {増|ふ}える',
+    ),
   },
   favoriteCall: {
     name: t('half', 'とくいよび'),
-    note: t('note', 'ジャンルの {候補|こうほ}に {仲間|なかま}の {得意|とくい}を {呼|よ}ぶ'),
+    evolvedName: t('half', 'どんどん とくいよび'),
+    note: t(
+      'note',
+      '{選|えら}べる ジャンルの 1つを {仲間|なかま}の {得意|とくい}ジャンルに {変|か}える。もう あれば ★を 1つ {増|ふ}やす',
+    ),
   },
   quickRead: {
     name: t('half', 'はやよみ'),
-    note: t('note', '［スキル］の クールタイムを {減|へ}らす'),
+    evolvedName: t('half', 'もっと はやよみ'),
+    note: t(
+      'note',
+      'プレイヤーの スキル {全部|ぜんぶ}の クールタイムを 2{回分|かいぶん} {減|へ}らす',
+    ),
+    evolvedNote: t(
+      'note',
+      'プレイヤーの スキル {全部|ぜんぶ}の クールタイムを 3{回分|かいぶん} {減|へ}らす',
+    ),
   },
   cover: {
     name: t('half', 'かばう'),
+    evolvedName: t('half', '2{回|かい} かばう'),
     // 全体攻撃では みんなの分を まとめて受ける（いその決定 2026-12-11。画面にも書く。実装レビュー（GD）の必須2）
     note: t(
       'note',
-      '{次|つぎ}の {敵|てき}の {攻撃|こうげき}を {代|か}わりに {受|う}ける。{全体|ぜんたい} {攻撃|こうげき}なら {全員|ぜんいん}の {分|ぶん}を ひとりで {受|う}ける',
+      '{敵|てき}の {次|つぎ}の {攻撃|こうげき}を {代|か}わりに {受|う}ける。{全体攻撃|ぜんたいこうげき}は {全員|ぜんいん}の {分|ぶん}を 1{匹|ぴき}で {受|う}ける',
+    ),
+    evolvedNote: t(
+      'note',
+      '{敵|てき}の {攻撃|こうげき}を 2{回|かい} {代|か}わりに {受|う}ける。{全体攻撃|ぜんたいこうげき}は {全員|ぜんいん}の {分|ぶん}を 1{匹|ぴき}で {受|う}ける',
     ),
   },
   persistDouble: {
     name: t('half', 'なんどでも'),
-    note: t('note', '{次|つぎ}の {正解|せいかい}が 2{倍|ばい}。{間違|まちが}えても {消|き}えない'),
+    evolvedName: t('half', '{大|おお}いなる なんどでも'),
+    faster: true,
+    note: t(
+      'note',
+      '{次|つぎ}に {正解|せいかい}すると ダメージが 2{倍|ばい}に なる。{間違|まちが}えても {効果|こうか}は {消|き}えない',
+    ),
   },
   favoriteStar: {
-    name: t('half', '8ほんあし'),
-    note: t('note', '{仲間|なかま}の {得意|とくい}を {呼|よ}んで、その ★を 1つ {上|うえ}に'),
+    name: t('half', 'みちしお'),
+    evolvedName: t('half', '{大|おお}いなる みちしお'),
+    faster: true,
+    note: t(
+      'note',
+      '{選|えら}べる ジャンルの 1つを {仲間|なかま}の {得意|とくい}ジャンルに {変|か}えて ★も 1つ {増|ふ}やす',
+    ),
   },
   resetAllies: {
     name: t('half', 'ちえのおしえ'),
-    note: t('note', '{他|ほか}の {仲間|なかま}の スキルを すぐ {使|つか}えるように する'),
+    evolvedName: t('half', '{大|おお}いなる ちえのおしえ'),
+    faster: true,
+    note: t(
+      'note',
+      '{他|ほか}の {仲間|なかま} {全員|ぜんいん}の スキルを すぐ {使|つか}えるように する',
+    ),
   },
   shards: {
     name: t('half', 'かけらあつめ'),
-    note: t('note', '{連|つ}れて いるだけで {星|ほし}の かけらが {増|ふ}える'),
+    evolvedName: t('half', 'たっぷり かけらあつめ'),
+    note: t(
+      'note',
+      '{連|つ}れて いると ステージ クリアで もらえる {星|ほし}の かけらが {増|ふ}える',
+    ),
   },
   expUp: {
     name: t('half', 'けいけんアップ'),
-    note: t('note', '{連|つ}れて いるだけで {経験値|けいけんち}が {増|ふ}える'),
+    evolvedName: t('half', 'スーパー けいけんアップ'),
+    note: t(
+      'note',
+      '{連|つ}れて いると {戦|たたか}いで もらえる {経験値|けいけんち}が {増|ふ}える',
+    ),
   },
+}
+
+/** 仲間の スキルの名前（進化していれば進化した名前。M20 の K9） */
+export function companionSkillName(skill: CompanionSkillId, evolved: boolean): TextEntry {
+  const text = COMPANION_SKILL_TEXT[skill]
+  return evolved ? text.evolvedName : text.name
+}
+
+/** 仲間の スキルの説明（進化で数が変わるものは、進化した後の説明） */
+export function companionSkillNote(skill: CompanionSkillId, evolved: boolean): TextEntry {
+  const text = COMPANION_SKILL_TEXT[skill]
+  return evolved ? (text.evolvedNote ?? text.note) : text.note
 }

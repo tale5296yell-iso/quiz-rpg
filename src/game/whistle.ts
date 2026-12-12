@@ -1,0 +1,215 @@
+// 呼び笛（M20 の D3・D4・D7）。来る子の決め方・ぬしの天井・1回目の笛・ダブりと仲よし★。純粋関数。
+// 笛の結果（かけらを引く・来た子を足す／ダブりの経験値・天井）は1つの状態の変化にし、吹いた時点で保存する。
+// 演出は画面が whistleBlown のイベントを見せるだけ（途中で閉じても来た子は残る）。
+
+import type { GameEvent, Save } from '../data/saveSchema.ts'
+import type { Area } from '../data/schema.ts'
+import type { GameContext } from './context.ts'
+import { addCompanionExp, duplicateExp, isMaxLevel } from './growth.ts'
+import { bondOf } from './party.ts'
+import { levelFromExp } from './progression.ts'
+import { nextFloat, type RngState } from './random.ts'
+import { areaRareIds, areaZakoIds, isRareMonster, isStageClearScene } from './stages.ts'
+import { PARTY_SIZE_MAX, type WhistleKind } from './types.ts'
+
+/** 笛の候補：そのエリアで倒したことのあるザコ・レア（ぬしは大当たりで別に引く） */
+export function whistleCandidates(save: Save, area: Area, ctx: GameContext): string[] {
+  return [...areaZakoIds(area), ...areaRareIds(area)].filter(
+    (id) => ctx.index.monsterById.has(id) && (save.bestiary[id]?.defeated ?? 0) > 0,
+  )
+}
+
+/** そのエリアのぬしに勝ったか（ぬしが笛で来るのは、その後だけ） */
+export function bossBeaten(save: Save, area: Area): boolean {
+  return save.progress.clearedAreaIds.includes(area.id)
+}
+
+/** 1回目の笛を出すエリア（知恵比べのエリア＝森） */
+export function firstWhistleArea(ctx: GameContext): Area | undefined {
+  return ctx.content.areas.find((a) => a.tutorialMonsterId !== undefined)
+}
+
+/**
+ * 1回目の笛（母の窓）を出せるか（M20 の D7・P6）。笛をまだもらっていない・知恵比べ済み・
+ * 森のステージ1をクリアしている・「run がない か ステージクリアの場面」
+ */
+export function firstWhistleReady(save: Save, ctx: GameContext): boolean {
+  if (save.progress.whistle.given || !save.tutorial.firstBattleDone) return false
+  const area = firstWhistleArea(ctx)
+  if (area === undefined) return false
+  const cleared =
+    (save.progress.reachedStage[area.id] ?? 0) >= 1 ||
+    save.progress.clearedAreaIds.includes(area.id)
+  if (!cleared) return false
+  // 来る子がいないときは出さない（閉じるボタンのない窓が出続けないように。M20 の実装レビュー）。
+  // まだ仲間でない子がいなければ rollWhistle が全員から選ぶので、候補が1匹でもいればよい
+  if (whistleCandidates(save, area, ctx).length === 0) return false
+  const run = save.run
+  if (run === null) return true
+  const runArea = ctx.index.areaById.get(run.areaId)
+  return runArea !== undefined && isStageClearScene(save, runArea)
+}
+
+/** 笛を吹けない理由（吹けるなら null）。ステージ一覧のボタンが使う（M20 の D3） */
+export type WhistleBlock = 'notGiven' | 'noCandidate' | 'run' | 'shards'
+
+export function whistleBlock(save: Save, area: Area, ctx: GameContext): WhistleBlock | null {
+  if (!save.progress.whistle.given) return 'notGiven'
+  if (whistleCandidates(save, area, ctx).length === 0) return 'noCandidate'
+  if (save.run !== null) return 'run'
+  if (save.progress.shards < ctx.balance.whistle.cost) return 'shards'
+  return null
+}
+
+/** 笛で新しく来た子の Lv（そのエリアの入口の Lv。エリアの並びより先は最後の値） */
+export function joinLevel(area: Area, ctx: GameContext, kind: WhistleKind = 'zako'): number {
+  const { joinLevels } = ctx.balance.whistle
+  // ぬしは、そのぬしに勝った後にだけ来るので、次のエリアの入口の Lv（倒したころの Lv）で来る
+  // （M20 の実装レビューの必須、いその決定 2026-12-11。最後のエリアは表の最後の値）
+  const index = ctx.content.areas.findIndex((a) => a.id === area.id) + (kind === 'boss' ? 1 : 0)
+  const level = joinLevels[Math.max(0, index)] ?? joinLevels.at(-1) ?? 1
+  return Math.min(Math.max(1, level), ctx.balance.expTable.length)
+}
+
+/** 重みつきで1つ選ぶ（重みの合計が 0 なら null） */
+function pickWeighted(
+  rng: RngState,
+  items: readonly { readonly id: string; readonly weight: number }[],
+): [string | null, RngState] {
+  const total = items.reduce((s, it) => s + it.weight, 0)
+  if (total <= 0) return [null, rng]
+  const [roll, next] = nextFloat(rng)
+  let left = roll * total
+  for (const it of items) {
+    left -= it.weight
+    if (left < 0) return [it.id, next]
+  }
+  return [items.at(-1)?.id ?? null, next]
+}
+
+/**
+ * 笛で来る子を決める（M20 の D3）。ぬしに勝っていれば、天井に届いていれば ぬし、でなければ bossChance で ぬし。
+ * それ以外は候補から重み（ザコ・レア）で1匹。onlyNew（1回目の笛）なら、まだ仲間でない子から（いなければ全員から）
+ */
+export function rollWhistle(
+  rng: RngState,
+  save: Save,
+  area: Area,
+  ctx: GameContext,
+  onlyNew: boolean,
+): { readonly id: string; readonly kind: WhistleKind; readonly rng: RngState } | null {
+  const { balance } = ctx
+  let r = rng
+  if (!onlyNew && bossBeaten(save, area) && ctx.index.monsterById.has(area.bossId)) {
+    const pity = save.progress.whistle.pity[area.id] ?? 0
+    if (pity >= balance.whistle.pityLimit) return { id: area.bossId, kind: 'boss', rng: r }
+    const [roll, next] = nextFloat(r)
+    r = next
+    if (roll < balance.whistle.bossChance) return { id: area.bossId, kind: 'boss', rng: r }
+  }
+  const all = whistleCandidates(save, area, ctx)
+  const owned = new Set(save.progress.companions.map((c) => c.id))
+  const fresh = all.filter((id) => !owned.has(id))
+  const pool = onlyNew && fresh.length > 0 ? fresh : all
+  const [id, next] = pickWeighted(
+    r,
+    pool.map((m) => ({
+      id: m,
+      weight: isRareMonster(area, m) ? balance.whistle.rareWeight : balance.whistle.zakoWeight,
+    })),
+  )
+  if (id === null) return null
+  return { id, kind: isRareMonster(area, id) ? 'rare' : 'zako', rng: next }
+}
+
+/**
+ * 来た子を仲間に入れる（新しい子は そのエリアの入口の Lv・来た回数1・顔ぶれに空きがあれば入れる。ダブりは経験値か かけら と来た回数 ＋1）。
+ * 天井：ぬしに勝った後の笛なら、ぬしが来たら 0、来なければ ＋1（1回目の笛は動かさない）
+ */
+export function arrive(
+  save: Save,
+  area: Area,
+  id: string,
+  kind: WhistleKind,
+  first: boolean,
+  ctx: GameContext,
+): { readonly save: Save; readonly event: GameEvent } {
+  const { balance } = ctx
+  const pity = save.progress.whistle.pity
+  const nextPity =
+    first || !bossBeaten(save, area)
+      ? pity
+      : { ...pity, [area.id]: kind === 'boss' ? 0 : (pity[area.id] ?? 0) + 1 }
+  const withPity: Save = {
+    ...save,
+    progress: { ...save.progress, whistle: { given: true, pity: nextPity } },
+  }
+  const existing = save.progress.companions.find((c) => c.id === id)
+  if (existing === undefined) {
+    const level = joinLevel(area, ctx, kind)
+    const exp = balance.expTable[level - 1] ?? 0
+    const party =
+      save.progress.party.length < PARTY_SIZE_MAX
+        ? [...save.progress.party, id]
+        : save.progress.party
+    return {
+      save: {
+        ...withPity,
+        progress: {
+          ...withPity.progress,
+          companions: [...withPity.progress.companions, { id, exp, visits: 1 }],
+          party,
+        },
+      },
+      event: {
+        type: 'whistleBlown',
+        areaId: area.id,
+        companionId: id,
+        kind,
+        first,
+        isNew: true,
+        expGained: 0,
+        shardsGained: 0,
+        levelFrom: level,
+        levelTo: level,
+        bondFrom: 1,
+        bondTo: 1,
+      },
+    }
+  }
+  // ダブり：来た回数 ＋1。上限の子は かけら、ほかは経験値。★3 の後なら かけらも
+  const bondFrom = bondOf(existing.visits, balance)
+  const visits = existing.visits + 1
+  const bondTo = bondOf(visits, balance)
+  const atMax = isMaxLevel(existing.exp, balance)
+  const exp = atMax ? 0 : duplicateExp(area, ctx)
+  const shards =
+    (atMax ? balance.growth.maxLevelDuplicateShards : 0) +
+    (bondFrom >= 3 ? balance.bond.star3DuplicateShards : 0)
+  const counted: Save = {
+    ...withPity,
+    progress: {
+      ...withPity.progress,
+      shards: withPity.progress.shards + shards,
+      companions: withPity.progress.companions.map((c) => (c.id === id ? { ...c, visits } : c)),
+    },
+  }
+  const grown = addCompanionExp(counted, id, exp, balance)
+  return {
+    save: grown.save,
+    event: {
+      type: 'whistleBlown',
+      areaId: area.id,
+      companionId: id,
+      kind,
+      first,
+      isNew: false,
+      expGained: exp,
+      shardsGained: shards,
+      levelFrom: levelFromExp(existing.exp, balance),
+      levelTo: grown.levelTo,
+      bondFrom,
+      bondTo,
+    },
+  }
+}

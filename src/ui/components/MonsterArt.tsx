@@ -86,6 +86,7 @@ export function MonsterArt({
       className={`monster-art ${className}`}
       data-still={still || defeatedFace !== null ? '' : undefined}
       data-pose={poseAttr}
+      data-face={defeatedFace !== null ? 'defeated' : undefined}
       role="img"
       aria-label={label}
       style={vars}

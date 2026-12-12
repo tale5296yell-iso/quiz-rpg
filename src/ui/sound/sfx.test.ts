@@ -57,6 +57,8 @@ describe('音のレシピ', () => {
       'rare',
       'defeat',
       'boss',
+      'whistle',
+      'whistleJoin',
     ]
     expect(Object.keys(SFX).sort()).toEqual([...ids].sort())
     for (const id of ids) {

@@ -1,0 +1,32 @@
+{
+  "id": "test",
+  "schemaVersion": 7,
+  "updatedAt": 0,
+  "profile": {
+    "name": "テスト",
+    "difficulty": "relaxed",
+    "display": "kanji",
+    "createdAt": 0
+  },
+  "progress": {
+    "companions": [],
+    "party": [],
+    "clearedAreaIds": [],
+    "lossStreaks": {},
+    "reachedStage": {},
+    "lastAreaId": null
+  },
+  "run": null,
+  "bestiary": {},
+  "questions": {
+    "seenIds": [],
+    "stats": {}
+  },
+  "records": {},
+  "tutorial": {
+    "firstBattleDone": false,
+    "seenTips": []
+  },
+  "events": [],
+  "eventSeq": 0
+}

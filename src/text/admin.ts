@@ -26,5 +26,11 @@ export const ADMIN = {
   logDeleteAllConfirm: 'すべての記録を消します。元に戻せません。よろしいですか？',
   yes: 'はい',
   no: 'いいえ',
+  /** 呼び笛の確率（M20 の D3。親が確かめられるように。数は BALANCE から） */
+  whistleHeading: '呼び笛で来る仲間の確率',
+  whistleOdds: (bossPercent: number, pity: number, rareShare: string) =>
+    `ぬし（そのエリアのぬしに勝った後だけ）：${bossPercent}%。${pity}回 続けて来なければ、次は必ず ぬし。` +
+    `ほかは、そのエリアで勝ったモンスターから選ばれます（めずらしい子は、ふつうの子の ${rareShare} の来やすさ）。` +
+    '1回目の笛は、まだ仲間でない子から。',
   contentError: 'コンテンツの読み込みに失敗しました。開発者に知らせてください。',
 } as const

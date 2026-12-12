@@ -48,6 +48,8 @@ export const UI_TIP = {
   starMeaning: 'ui:starMeaning',
   /** T5 の後継：はじめて仲間の スキルが使えるようになった（M19 の D12） */
   skillFirst: 'ui:skillFirst',
+  /** 仲間が はじめて気絶した（M20。1回だけ） */
+  faintFirst: 'ui:faintFirst',
   spellLearned: (spell: SpellId) => `ui:spell:${spell}`,
   spellHint: (spell: SpellId) => `ui:spellHint:${spell}`,
   /** はじめてのステージクリアで「HP が元に戻る」（M13 の D4） */
@@ -62,7 +64,6 @@ const HEAL_INTRO = 'healIntro'
 
 export type BubbleId =
   | 'danger'
-  | 'dangerWait'
   | 'dangerCharge'
   | 'chargeIntro'
   | 'chargeShield'
@@ -72,6 +73,7 @@ export type BubbleId =
   | 'tutorialWeaknessDouble'
   | 'tutorialStarMeaning'
   | 'skillFirst'
+  | 'faintFirst'
   | 'spellHintMiyaburu'
   | 'spellHintFutatsukeshi'
 
@@ -119,6 +121,8 @@ export type MemberView = {
   readonly danger: boolean
   readonly favorite: GenreId
   readonly skill: CompanionSkillId
+  /** スキルが進化した（Lv25。名前を変えて見せる。M20 の K9） */
+  readonly evolved: boolean
   /** 輪の粒：満ちた数と、全部の数（つれているだけで効く子は 0・0） */
   readonly filled: number
   readonly need: number
@@ -304,6 +308,18 @@ function bubbleOf(
   // たてを勧めるのは、たてが使えて、いやし も すぐ使えるときだけ（sim のボットと同じ判断）
   const canShield = shieldAdvised(save, ctx)
 
+  // 0. 仲間が はじめて気絶した後のジャンル選択（1回だけ。敵の上に出す。M20）
+  if (
+    battle.phase === 'selectGenre' &&
+    !seen.includes(UI_TIP.faintFirst) &&
+    members.some((m) => m.fainted)
+  ) {
+    return {
+      bubble: bubble('faintFirst', say(TIPS.faintFirst), 'enemy', UI_TIP.faintFirst),
+      highlight: null,
+    }
+  }
+
   // 1. 危険時の案内（毎回）。ボスが ためていて たてを勧められるなら、たてを勧める（M15 の D2）
   if (isHpDanger(save, ctx)) {
     if (battle.charging && canShield) {
@@ -319,7 +335,9 @@ function bubbleOf(
           highlight: 'spells',
           glow: 'iyashi',
         }
-      : { bubble: bubble('dangerWait', say(BATTLE.dangerWait), place, null), highlight: null }
+      : // いやし が使えないときは何も言わない（「危ない！ 気を 付けて」は何に気を付けるか分からず、することもない。
+        // 危ない子は HP の赤と「危ない！」の札で分かる。いその指摘 2026-12-12）
+        { bubble: null, highlight: null }
   }
 
   // 1.5 ボスが はじめて ためたジャンル選択（1回ずつ。M15 の D2）
@@ -490,6 +508,7 @@ function memberViews(
         danger: danger.includes(m.id),
         favorite: info.monster.favorite,
         skill,
+        evolved: info.evolved,
         filled: passive ? 0 : info.cooldown - Math.min(m.cooldown, info.cooldown),
         need: passive ? 0 : info.cooldown,
         state,

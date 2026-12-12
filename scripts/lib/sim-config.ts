@@ -111,7 +111,8 @@ export const ADULT_POLICY: Omit<SimPolicy, 'knowledge'> = {
 export const policyOf = (player: PlayerId) =>
   player === 'adult' ? ADULT_POLICY : player === 'low' ? LOW_POLICY : KID_POLICY
 
-export type PartyKind = 'first' | 'best'
+/** whistle＝顔ぶれを笛で決める（M20 の D12。歯ごたえを見る行。合否に使わない） */
+export type PartyKind = 'first' | 'best' | 'whistle'
 
 /**
  * 判定（first）の顔ぶれの数（M19 の N17。いその決定 2026-12-11：「森も序盤で笛を吹ける。少なくとも2匹で進める前提」）。
@@ -159,6 +160,7 @@ export const REF = {
   noCharge: 'ためる攻撃なし',
   chargeHeal: 'ためたら いやし（案内に従う）',
   noRare: 'レアなし',
+  whistle: '笛で仲間（whistle）',
 } as const
 
 const PLAYER_IDS: readonly PlayerId[] = ['low', 'mid', 'adult']
@@ -205,6 +207,9 @@ export function scenarios(questions: 'synthetic' | 'production'): Scenario[] {
     // N16：3匹なら ある程度 簡単でよい。上限（K8 の 50〜75%）は参考として出し、合否に使わない
     ref(REF.best, 'adult', { difficulty: 'challenge', party: 'best' }),
     ref(REF.best, 'mid', { party: 'best' }),
+    // M20 の D12：笛で顔ぶれを決める（エリアの頭で吹けるだけ吹き、Lv の高い3匹）
+    ...(['low', 'mid'] as const).map((p) => ref(REF.whistle, p, { party: 'whistle' })),
+    ref(REF.whistle, 'adult', { difficulty: 'challenge', party: 'whistle' }),
     ref(REF.noSkills, 'mid', { policy: { ...KID_POLICY, skills: 'none' } }),
     ...(['low', 'mid'] as const).map((p) =>
       ref(REF.weaknessFirst, p, {
@@ -372,7 +377,17 @@ const baseTargets = (area: SimAreaId): Target[] => [
           player: 'mid',
           difficulty: 'relaxed',
           metric: 'zakoBattleQuestionsMean',
-          max: 7,
+          // ザコ戦のテンポ（docs/tempo-zako.md、いその決定 2026-12-11）：7 → 5.5
+          max: 5.5,
+          area,
+        } as const,
+        {
+          // 大人のザコ1戦（docs/tempo-zako.md。見込み 3.0〜3.1）
+          label: 'ザコ1戦の問題数（平均）',
+          player: 'adult',
+          difficulty: 'normal',
+          metric: 'zakoBattleQuestionsMean',
+          max: 3.5,
           area,
         } as const,
         {

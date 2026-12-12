@@ -6,6 +6,7 @@ import type { GameEvent, RecordField, Save } from '../../data/saveSchema.ts'
 import type { Area, Monster } from '../../data/schema.ts'
 import type { GameContext } from '../../game/context.ts'
 import { enemyStats } from '../../game/enemy.ts'
+import { defeatExp } from '../../game/growth.ts'
 import { companionExp, companionInfo, type VictoryGain, victoryGains } from '../../game/party.ts'
 import { levelProgress, nextLevelExp } from '../../game/progression.ts'
 import {
@@ -30,6 +31,8 @@ export type OutcomeView = {
   readonly isBoss: boolean
   /** つれている仲間が もらった経験値 */
   readonly exp: number
+  /** このステージで もらった ほしのかけら（クリア・負けの画面に出す。M20 の D2） */
+  readonly stageShards: number
   /** レベルが上がった仲間（仲間ごとに1つ。つれていない仲間も含む） */
   readonly levelUps: readonly {
     readonly id: string
@@ -107,7 +110,10 @@ export function stageLevelUps(save: Save, ctx: GameContext): readonly LevelUp[] 
       companions: save.progress.companions.map((c) => ({ ...c, exp: start.get(c.id) ?? c.exp })),
     },
   }
+  // 連れている子だけ（控えの子は出さない。いその指摘 2026-12-12）
+  const taken = new Set(run.members.map((m) => m.id))
   return save.progress.companions.flatMap((c): LevelUp[] => {
+    if (!taken.has(c.id)) return []
     const was = companionInfo(before, c.id, ctx)
     const now = companionInfo(save, c.id, ctx)
     if (was === null || now === null || now.level <= was.level) return []
@@ -134,7 +140,9 @@ export function outcomeView(save: Save, ctx: GameContext): OutcomeView | null {
   const area = ctx.index.areaById.get(run.areaId)
   if (monster === undefined || area === undefined) return null
   const events = save.events
-  const levelUps = eventsOf(events, 'levelUp')
+  // レベルアップは連れている子だけ（控えの子も経験値の半分で上がるが、ステージの中では入れ替えられないので出さない。いその指摘 2026-12-12）
+  const taken = new Set(run.members.map((m) => m.id))
+  const levelUps = eventsOf(events, 'levelUp').filter((e) => taken.has(e.companionId))
   const joinedId = eventsOf(events, 'companionJoined')[0]?.companionId
   const enemyMaxHp = enemyStats(monster, battle.difficulty, ctx.balance).hp
   const nameOf = (id: string) => ctx.index.monsterById.get(id)?.name ?? ''
@@ -148,6 +156,7 @@ export function outcomeView(save: Save, ctx: GameContext): OutcomeView | null {
     area,
     isBoss: battle.isBoss,
     exp: eventsOf(events, 'expGained').reduce((sum, e) => sum + e.amount, 0),
+    stageShards: run.stageShards,
     levelUps: [...new Set(levelUps.map((e) => e.companionId))].map((id) => {
       const mine = levelUps.filter((e) => e.companionId === id)
       return {
@@ -262,6 +271,8 @@ export function zakoWinPreview(
   readonly left: number
   readonly lastStage: boolean
   readonly skipSummary: boolean
+  /** この戦闘で もらう ほしのかけら（正解の分と、レアならその分。とどめの札に出す。M20 の D2） */
+  readonly shards: number
 } | null {
   const run = save.run
   const battle = run?.battle
@@ -275,9 +286,34 @@ export function zakoWinPreview(
   const left = zakoLeftInStage(area, run.stageIndex, run.defeatedCount + 1)
   const lastStage = isLastStage(area, run.stageIndex)
   return {
-    gains: victoryGains(save, run.members, monster.exp, ctx),
+    gains: victoryGains(save, run.members, defeatExp(monster, area, ctx.balance), ctx),
     left,
     lastStage,
     skipSummary: lastStage || left > 0,
+    shards:
+      battle.shardsGained +
+      (isRareMonster(area, monster.id) ? ctx.balance.whistle.shardsRareWin : 0),
   }
+}
+
+/** 仲間の列の1マス（ステージクリア。つれている子ごと。上がった子には上がった分） */
+export type PartyColumn = {
+  readonly member: OutcomeView['members'][number]
+  readonly up: OutcomeView['levelUps'][number] | null
+}
+
+/**
+ * ステージクリアの「仲間の列」：2匹以上つれていて、だれかのレベルが上がったら、つれている子を全員1列に並べる
+ * （レベルアップの箱と次のレベルまでのバーを1段にまとめ、1画面に収める。いその指摘 2026-12-12 と UI レビュー）。
+ * 当たらない（1匹だけ・だれも上がらない・つれていない子が上がった）なら null（今までの行）
+ */
+export function partyColumns(
+  view: Pick<OutcomeView, 'members' | 'levelUps'>,
+): readonly PartyColumn[] | null {
+  if (view.members.length < 2 || view.levelUps.length === 0) return null
+  if (!view.levelUps.every((u) => view.members.some((m) => m.id === u.id))) return null
+  return view.members.map((member) => ({
+    member,
+    up: view.levelUps.find((u) => u.id === member.id) ?? null,
+  }))
 }

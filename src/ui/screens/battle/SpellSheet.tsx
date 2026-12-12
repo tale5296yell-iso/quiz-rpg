@@ -1,5 +1,6 @@
-// いそ の スキルの窓（M19 の D11・U4・U5）：2段。［スキル］→ スキルのボタンの一覧（アイコン・名前・待ち）→
-// 1つを押すと、そのスキルの説明と［つかう］［もどる］。説明は一度に全部出さない（U4）。
+// いそ の スキルの窓（M19 の D11・U4・U5）：［スキル］→ スキルのボタンの一覧（アイコン・名前・待ち）。
+// 使えるスキルは押すとすぐ使う。長押し（か、使えないスキルを押す）と、そのスキルの説明と［つかう］［もどる］
+// （いその指摘 2026-12-12「2回タップが要る。長押しで説明、普通のタップは即決定」）。説明は一度に全部出さない（U4）。
 // 顔を押した窓（MemberSheet）と同じ形にそろえる。
 
 import { useState } from 'react'
@@ -12,6 +13,7 @@ import { CmdButton } from '../../components/CmdButton.tsx'
 import { Icon } from '../../components/Icon.tsx'
 import { Ruby } from '../../components/Ruby.tsx'
 import { SPELL_ICON } from '../../components/SpellCard.tsx'
+import { useLongPress } from '../../components/useLongPress.ts'
 import { Window } from '../../components/Window.tsx'
 import type { BattleView } from '../../view/battleView.ts'
 
@@ -113,31 +115,60 @@ export function SpellSheet({ view, mode, boss, glow, onCast, onClose }: Props) {
     <Window className="sheet" boss={boss} role="dialog">
       <div className="sheet-top">
         <Ruby text={say(BATTLE.playerSkills, { name: view.playerName })} mode={mode} />
+        <small className="sheet-hold-hint ruby-lines">
+          <Ruby text={say(BATTLE.skillHoldHint)} mode={mode} />
+        </small>
       </div>
       <div className="sheet-grid">
         {view.spells.map((s) => (
-          <button
+          <SpellButton
             key={s.spell}
-            type="button"
-            className={`sbtn ${s.castable ? '' : 'sbtn-dim'} ${glow === s.spell && s.castable ? 'q-glow q-glow-green' : ''}`}
-            onClick={() => setPicked(s.spell)}
-          >
-            <Icon name={SPELL_ICON[s.spell]} />
-            <b>
-              <Ruby text={say(SPELL_TEXT[s.spell].name)} mode={mode} />
-            </b>
-            {s.wait > 0 ? (
-              <small className="sbtn-wait">
-                <Icon name="clock" />
-                <Ruby text={say(BATTLE.spellWait, { n: s.wait })} mode={mode} />
-              </small>
-            ) : null}
-          </button>
+            spell={s}
+            glow={glow === s.spell && s.castable}
+            mode={mode}
+            onCast={onCast(s.spell)}
+            onDetail={() => setPicked(s.spell)}
+          />
         ))}
       </div>
       <CmdButton variant="quiet" wide onClick={onClose} className="sheet-close">
         <Ruby text={say(COMMON.close)} mode={mode} />
       </CmdButton>
     </Window>
+  )
+}
+
+/** スキルのボタン：使えるなら押すとすぐ使う、長押しで説明。使えないなら押すと説明（なぜ使えないかが分かる） */
+function SpellButton({
+  spell,
+  glow,
+  mode,
+  onCast,
+  onDetail,
+}: {
+  readonly spell: BattleView['spells'][number]
+  readonly glow: boolean
+  readonly mode: DisplayMode
+  readonly onCast: () => void
+  readonly onDetail: () => void
+}) {
+  const press = useLongPress(onDetail, spell.castable ? onCast : onDetail)
+  return (
+    <button
+      type="button"
+      className={`sbtn ${spell.castable ? '' : 'sbtn-dim'} ${glow ? 'q-glow q-glow-green' : ''}`}
+      {...press}
+    >
+      <Icon name={SPELL_ICON[spell.spell]} />
+      <b>
+        <Ruby text={say(SPELL_TEXT[spell.spell].name)} mode={mode} />
+      </b>
+      {spell.wait > 0 ? (
+        <small className="sbtn-wait">
+          <Icon name="clock" />
+          <Ruby text={say(BATTLE.spellWait, { n: spell.wait })} mode={mode} />
+        </small>
+      ) : null}
+    </button>
   )
 }

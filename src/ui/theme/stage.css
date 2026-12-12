@@ -341,13 +341,31 @@
   border-color: #ffe08a;
   background: radial-gradient(circle at 35% 30%, #8a3f2c, #2c0f08 75%);
 }
+/* 「続き」「次は ここ」の札は右上へ（名前の横だと、ぬしの顔に重なる） */
+.stage-card.stage-card-boss > .stage-card-text {
+  /* 札の位置を、文字の枠でなくカードから決める */
+  position: static;
+}
+.stage-card-boss .stage-card-badge {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  z-index: 2;
+}
 .stage-card-boss-art {
   position: absolute;
-  right: 18%;
+  /* 顔が、ステージの名前と王冠の間に来る位置 */
+  right: 8%;
   bottom: -28%;
   height: 135%;
   width: auto;
   pointer-events: none;
+}
+/* 顔が絵の下のほうにある ぬし（エイゴン）：下を切らずに全身を入れ、顔が王冠の左に来るように寄せる */
+.stage-card-boss-art.stage-card-boss-art-low {
+  right: 21%;
+  bottom: -3%;
+  height: 106%;
 }
 .stage-card .stage-card-boss-art {
   position: absolute;
@@ -506,6 +524,10 @@
   bottom: -32%;
   height: 150%;
   width: auto;
+}
+.msheet-banner-boss.msheet-banner-boss-low {
+  bottom: -4%;
+  height: 112%;
 }
 .msheet-head-art /* ステージの札の見出しの、ステージの名前（M16 の実機の指摘） */
 .msheet-stage-name {
@@ -838,6 +860,304 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .pick.pick-refused {
+    animation: none;
+  }
+}
+
+/* 顔ぶれを選ぶ窓（M20 の D8）：札には3つの枠だけ。押すと窓が開く */
+.pp-slots {
+  display: grid;
+  grid-template-columns: repeat(3, 84px);
+  justify-content: center;
+  gap: 8px;
+  margin: 4px 0 8px;
+}
+.pp-slot-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 72px;
+  border-radius: 8px;
+  border: 2px dashed #8aa0a8;
+  background: rgb(6 16 21 / 0.35);
+  color: #d8e4e8;
+  font-size: 26px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pick-compact {
+  min-height: 72px;
+}
+.pp-modal {
+  z-index: 46;
+}
+.pp-win {
+  max-height: 92dvh;
+}
+.pp-order {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.pp-order-btn {
+  min-height: 44px;
+  border-radius: 10px;
+  border: 1.5px solid #5b6a70;
+  background: rgb(6 16 21 / 0.55);
+  color: var(--q-cream);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pp-order-on {
+  border-color: var(--q-gold);
+  background: linear-gradient(180deg, #3a5a3a, #10261a);
+}
+.pp-list {
+  max-height: 42dvh;
+  overflow-y: auto;
+  padding: 6px 2px;
+}
+.pick-bond {
+  color: #ffd45a;
+}
+.pick-gold {
+  box-shadow: 0 0 0 2px #e8b84a inset;
+}
+.pick-mark {
+  margin-top: 1px;
+  padding: 0 6px;
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.5;
+  background: #ffe27a;
+  color: #4a3000;
+  /* 明るい地の札：まわりの字の影を受け継ぐと二重に見える */
+  text-shadow: none;
+}
+.pick-mark-weak {
+  background: #d7dde0;
+  color: #34414a;
+}
+
+/* ぬしのステージの ぬし本人（連れていけない。story.md 14.3 の T1） */
+.pick-watching {
+  opacity: 0.55;
+  cursor: default;
+}
+.pick-mark-watch {
+  background: #4a5560;
+  color: #fff3c0;
+}
+/* 選ぶ窓の見出しを1行に（「選／ぶ」と折り返した。いその指摘 2026-12-12）。右の×と重ならないよう左右をあける */
+.pp-modal .qmodal-title {
+  padding: 0 44px;
+  white-space: nowrap;
+  font-size: clamp(16px, 4.6vw, 19px);
+}
+
+/* 選ぶ札：Lv と★の行と、スキルの行を分ける（いその指摘 2026-12-12）。スキルの名前は1行に収めて折り返さない */
+.pick-sub {
+  white-space: nowrap;
+}
+.pick-skill {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 10px;
+  line-height: 1.3;
+  color: #9fe0b4;
+}
+
+/* 選ぶ窓：長押しの案内と、重ねて開く仲間の詳しい窓（いその指摘 2026-12-12） */
+.pp-hold-hint {
+  margin: 0;
+  font-size: 14px;
+  text-align: center;
+  color: #c4d4da;
+}
+.pick {
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+.sheetm-wrap.pp-detail {
+  position: fixed;
+  z-index: 48;
+}
+
+/* ---------- ステージクリアを1画面に（いその指摘 2026-12-12「縦に長い」、UI レビュー） ---------- */
+/* 経験値と 星のかけらを1段に（入らなければ折り返す） */
+.clr-gain-pair {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 2px 14px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: rgb(11 26 36 / 0.66);
+  animation: q-row-in 0.4s ease-out both;
+  animation-delay: calc(0.7s + var(--d, 0) * 0.3s);
+}
+.clr-gain-pair > .clr-gain {
+  grid-template-columns: 28px auto;
+  gap: 6px;
+  padding: 0;
+  background: none;
+  border: 0;
+  animation: none;
+}
+.clr-gain-pair .clr-mark {
+  width: 28px;
+  height: 28px;
+  border-width: 1.5px;
+}
+.clr-gain-pair .clr-mark svg {
+  width: 18px;
+  height: 18px;
+}
+.clr-gain-pair .clr-gain-body b {
+  font-size: 15px;
+  white-space: nowrap;
+}
+/* 仲間の列：上がった子は緑の枠と「最大HP +N」、全員に次のレベルまでのバー */
+.clr-gain.clr-party {
+  display: block;
+  padding: 6px 6px 8px;
+}
+.clr-party .clr-lvmany-title {
+  display: block;
+  font-size: 16px;
+  line-height: 1.4;
+  text-align: center;
+  color: #eaffe9;
+}
+.clr-party-list {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 6px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.clr-party-item {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto auto;
+  justify-items: center;
+  min-width: 0;
+  padding: 5px 4px 3px;
+  border-radius: 8px;
+}
+.clr-party-up {
+  background: rgb(158 240 160 / 0.14);
+  box-shadow: inset 0 0 0 1.5px rgb(200 255 208 / 0.7);
+}
+.clr-party .clr-mark.clr-mark-face {
+  width: 44px;
+  height: 44px;
+  margin-bottom: 9px;
+}
+.clr-party .clr-face-lv {
+  bottom: -9px;
+  font-size: 14px;
+  line-height: 1.2;
+}
+.clr-party-item:not(.clr-party-up) .clr-face-lv {
+  background: #10222c;
+  border-color: #6a8a96;
+}
+.clr-party .clr-lvmany-name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #fff;
+}
+.clr-party-gain {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.6;
+  white-space: nowrap;
+  color: #c8ffd0;
+}
+.clr-party .nlv-bar {
+  width: 100%;
+  align-self: end;
+  margin-top: 2px;
+}
+.clr-party .nlv-rest {
+  font-size: 14px;
+  line-height: 1.6;
+}
+/* ミッション：字を 14px に、行を少し詰める */
+.stc .mission-list-clear {
+  gap: 0;
+  padding: 4px 8px;
+}
+.stc .mission-list-clear > li {
+  font-size: 14px;
+  line-height: 1.5;
+}
+.stc .mission-list-clear .mission-text {
+  line-height: 1.9;
+}
+.stc .mission-list-clear .clr-new {
+  padding: 0 6px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.stc .clr-badges .chip {
+  font-size: 14px;
+}
+/* 笛の吹き出し：1行の高さに（笛の絵はボタンに付いている） */
+.stc .stc-whistle-tip {
+  margin-top: 10px;
+  padding: 0 14px;
+  font-size: 15px;
+  line-height: 1.9;
+}
+/* 背の高い画面：間延びしないよう、すき間と顔を大きく */
+@media (min-height: 780px) {
+  .over-screen .clr.stc {
+    gap: 16px;
+  }
+  .stc .clr-card {
+    gap: 10px;
+    padding: 14px 10px;
+  }
+  .clr-party .clr-mark.clr-mark-face {
+    width: 52px;
+    height: 52px;
+  }
+  .clr-gain-pair {
+    padding: 6px 10px;
+  }
+  .stc .mission-list-clear {
+    gap: 2px;
+    padding: 6px 10px;
+  }
+}
+@media (min-height: 780px) and (min-width: 400px) {
+  .clr-gain-pair > .clr-gain {
+    grid-template-columns: 32px auto;
+  }
+  .clr-gain-pair .clr-mark {
+    width: 32px;
+    height: 32px;
+  }
+  .clr-gain-pair .clr-gain-body b {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .clr-gain-pair {
     animation: none;
   }
 }

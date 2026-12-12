@@ -2169,6 +2169,7 @@ function step(save: SaveV1, action: Action, ctx: GameContext): SaveV1
 - 7.1：`expTable` の Lv16〜60（計算で作った表）、入口の Lv、`BALANCE.whistle`・`growth`・`bond` の値。7.7 に M20 の sim の行（`first` は下限のまま、`whistle` は歯ごたえの行）。**結果は記録の sim の後に入れる**
 - 8.4：BALANCE の写しに `whistle`・`growth`・`bond`・`evolveLevel` 25・60段の表。8.5：保存 v8 の形とイベント（`whistleBlown`・`shardsGained`）。8.8：行動 `blowWhistle`・`firstWhistle`、`whistle.ts`・`growth.ts`
 - 8.9：v7 → v8 の移行、修復の `pityClamped`、家族の v6 は移行しない、公開は M21 の後
+- 5.4：さんすう★3〜5 をひらめき型に（#56。クラウドの並行作業、いその決定 2026-12-12）
 - 13.2・14章：呼び笛は M20 で入れた。用語（呼び笛・ほしのかけら・ダブり・仲よし★・入口の Lv・進化・まいった）
 
 ### v2.25（2026-12-11）M19 の仮公開を触った直し

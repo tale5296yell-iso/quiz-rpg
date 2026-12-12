@@ -7,7 +7,7 @@ import { QuestionSchema } from '../../data/schema.ts'
 import { BALANCE } from '../balance.ts'
 import { seedRng } from '../random.ts'
 import { STARS, type Stars } from '../types.ts'
-import type { AnySansuSpec } from './index.ts'
+import type { AnySansuSpec, PuzzleSpec } from './index.ts'
 import { generateSansu, isGeneratedQuestionId } from './index.ts'
 import {
   addWithoutCarry,
@@ -16,6 +16,7 @@ import {
   pickWrongValues,
   subtractWithoutBorrow,
 } from './mistakes.ts'
+import { daysLaterAfter, hikiAfter, honAfter, isPuzzleSpec, puzzleTraps } from './puzzle.ts'
 
 /** spec から期待する答えの表記を、文字列の小数計算で求める（生成器と別の計算） */
 function expectedAnswer(spec: AnySansuSpec): string {
@@ -80,6 +81,101 @@ function expectedAnswer(spec: AnySansuSpec): string {
       }
       throw new Error('分数の答えが見つからない')
     }
+    default:
+      return expectedPuzzleAnswer(spec)
+  }
+}
+
+const WEEKDAY_NAMES = ['日', '月', '火', '水', '木', '金', '土']
+
+/** ひらめき型の答え。数え上げ・別の式で求める（生成器と別の計算） */
+function expectedPuzzleAnswer(spec: PuzzleSpec): string {
+  const range = (n: number) => Array.from({ length: n }, (_, i) => i + 1)
+  const angle = (minuteHandDeg: number, hourHandDeg: number) => {
+    const d = Math.abs(minuteHandDeg - hourHandDeg)
+    return String(Math.min(d, 360 - d))
+  }
+  switch (spec.kind) {
+    case 'seqStep':
+      return String(spec.first + 4 * spec.step)
+    case 'seqGrow': {
+      // 1, 2, 4, 7, 11 の次（差は gap, gap+1, …）
+      let v = spec.first
+      for (let i = 0; i < 5; i++) v += spec.gap + i
+      return String(v)
+    }
+    case 'seqFib': {
+      const t = [spec.a, spec.b]
+      for (let i = 2; i < 7; i++) t.push((t[i - 2] ?? 0) + (t[i - 1] ?? 0))
+      return String(t[6])
+    }
+    case 'seqDouble':
+      return String(spec.first * 32)
+    case 'seqSquare':
+      return String((spec.n + 4) ** 2)
+    case 'powerTwo':
+      return String(range(spec.count).reduce((v) => v * 2, 1))
+    case 'repeatAdd':
+      return String(range(spec.count).reduce((v) => v + spec.base, 0))
+    case 'mul25x4':
+      return String(25 * spec.k * 4)
+    case 'mul25':
+      return String(25 * 4 * spec.j)
+    case 'mul125x8':
+      return String(125 * spec.k * 8)
+    case 'diffSquares':
+      return String((spec.n - 1) * (spec.n + 1))
+    case 'sumTo':
+      return String(range(spec.n).reduce((s, v) => s + v, 0))
+    case 'mul99':
+      return String(spec.a * 99)
+    case 'weekday': {
+      const name = WEEKDAY_NAMES[(spec.today + spec.days) % 7]
+      return `{${name}曜日|${{ 日: 'にち', 月: 'げつ', 火: 'か', 水: 'すい', 木: 'もく', 金: 'きん', 土: 'ど' }[name ?? '日']}ようび}`
+    }
+    case 'clockHour':
+      return angle(0, (spec.hour % 12) * 30)
+    case 'clockHalf':
+      return angle(180, (spec.hour % 12) * 30 + 15)
+    case 'treeLine': {
+      // 0m から道のはしまで、gap おきの位置を数える
+      const length = spec.gap * spec.spaces
+      let count = 0
+      for (let p = 0; p <= length; p += spec.gap) count++
+      return String(count)
+    }
+    case 'treeCircle':
+      return String((spec.gap * spec.spaces) / spec.gap)
+    case 'cutLog':
+      return String((spec.pieces - 1) * spec.seconds)
+    case 'estimate': {
+      // 選択肢の中で、本当の積にいちばん近いものを選ぶ（解く人と同じやり方）
+      const product = spec.a * spec.b
+      const digits = String(product).length - 1
+      const rounded = Math.round(product / 10 ** digits) * 10 ** digits
+      return String(rounded)
+    }
+    case 'multiples':
+      return String(range(spec.limit).filter((v) => v % spec.k === 0).length)
+    case 'multiplesBoth':
+      return String(range(spec.limit).filter((v) => v % spec.a === 0 && v % spec.b === 0).length)
+    case 'craneTurtle': {
+      // カメの数を 0 から順に試す
+      const legs = 2 * (spec.animals - spec.turtles) + 4 * spec.turtles
+      const t = range(spec.animals).find((c) => 2 * (spec.animals - c) + 4 * c === legs)
+      return String(t)
+    }
+    case 'age': {
+      const child = spec.childThen - spec.years
+      const parent = spec.times * spec.childThen - spec.years
+      const y = range(60).find((n) => parent + n === spec.times * (child + n))
+      return String(y)
+    }
+    case 'meet': {
+      const around = (spec.v1 + spec.v2) * spec.minutes
+      const m = range(60).find((n) => (spec.v1 + spec.v2) * n >= around)
+      return String(m)
+    }
   }
 }
 
@@ -103,8 +199,8 @@ describe.each(STARS)('★%i の生成器（1万件）', (stars: Stars) => {
       const choices = [question.correct, ...question.wrong]
       expect(new Set(choices).size).toBe(4)
       for (const choice of choices) {
-        // 負の数や、誤差のある小数（0.30000000000000004 など）がない
-        expect(choice).toMatch(/^\d+(\.\d)?$|^\d+\/\d+$/)
+        // 負の数や、誤差のある小数（0.30000000000000004 など）がない（曜日の問題は曜日の名前）
+        expect(choice).toMatch(/^\d+(\.\d)?$|^\d+\/\d+$|^\{.曜日\|.+ようび\}$/)
       }
       expect(question.stars).toBe(stars)
       expect(question.genre).toBe('sansu')
@@ -119,8 +215,10 @@ describe.each(STARS)('★%i の生成器（1万件）', (stars: Stars) => {
     let rng = seedRng(stars * 1000 + 11)
     const ranks = [0, 0, 0, 0]
     for (let i = 0; i < N; i++) {
-      const { question, next } = generateSansu(rng, stars, BALANCE)
+      const { question, spec, next } = generateSansu(rng, stars, BALANCE)
       rng = next
+      // 曜日は大きさの順がない
+      if (spec.kind === 'weekday') continue
       const x = choiceValue(question.correct)
       const wrong = question.wrong.map(choiceValue)
       const isFraction = question.correct.includes('/')
@@ -135,9 +233,10 @@ describe.each(STARS)('★%i の生成器（1万件）', (stars: Stars) => {
       const rank = wrong.filter((w) => w < x).length
       ranks[rank] = (ranks[rank] ?? 0) + 1
     }
+    const counted = ranks.reduce((s, v) => s + v, 0)
     for (const count of ranks) {
-      expect(count / N).toBeGreaterThanOrEqual(0.15)
-      expect(count / N).toBeLessThanOrEqual(0.35)
+      expect(count / counted).toBeGreaterThanOrEqual(0.15)
+      expect(count / counted).toBeLessThanOrEqual(0.35)
     }
   })
 })
@@ -165,23 +264,44 @@ describe('計算ミスの道具', () => {
     for (const w of wrong) expect(w === 0 || w >= 4).toBe(true)
   })
 
-  it('★4・★5 の筆算の問題は、まちがいの1の位が正解とそろう（1の位だけで選べない）', () => {
-    for (const stars of [4, 5] as const) {
+  it('ひらめき型は、考え方のまちがい（罠）がたいてい選択肢に入る', () => {
+    const counts = new Map<string, { readonly total: number; readonly withTrap: number }>()
+    for (const stars of [3, 4, 5] as const) {
       let rng = seedRng(stars * 31)
-      for (let i = 0; i < 2000; i++) {
+      for (let i = 0; i < 6000; i++) {
         const { question, spec, next } = generateSansu(rng, stars, BALANCE)
         rng = next
-        if (spec.kind !== 'mulLarge' && spec.kind !== 'subLarge' && spec.kind !== 'decimalMul') {
-          continue
-        }
-        // 小数の答えが整数になったとき（3.5 × 4 = 14）は、選択肢もすべて整数の表記になる
-        if (spec.kind === 'decimalMul' && !question.correct.includes('.')) continue
-        const last = question.correct.slice(-1)
-        // 足りずに「正解 ± k」で埋めたもの以外は、1の位がそろう。ほとんどすべてで成り立つことを見る
-        const same = question.wrong.filter((w) => w.slice(-1) === last).length
-        expect(same).toBeGreaterThanOrEqual(2)
+        if (!isPuzzleSpec(spec)) continue
+        const traps = puzzleTraps(spec).filter((t) => Number.isInteger(t) && t >= 0)
+        if (traps.length === 0) continue
+        const has = traps.some((t) => question.wrong.includes(String(t)))
+        const c = counts.get(spec.kind) ?? { total: 0, withTrap: 0 }
+        counts.set(spec.kind, { total: c.total + 1, withTrap: c.withTrap + (has ? 1 : 0) })
       }
     }
+    expect(counts.size).toBeGreaterThan(15)
+    for (const [kind, c] of counts) {
+      // 罠の向きが正解の順位の手がかりにならないよう、いつもは入れない（mistakes.ts）。それでも半分以上は入る
+      expect(c.withTrap / c.total, kind).toBeGreaterThanOrEqual(0.5)
+    }
+  })
+
+  it('数＋「本」「日後」のルビは、数に合わせて読みを変える', () => {
+    expect(honAfter(3)).toBe('3{本|ぼん}')
+    expect(honAfter(6)).toBe('6{本|ぽん}')
+    expect(honAfter(8)).toBe('8{本|ぽん}')
+    expect(honAfter(10)).toBe('10{本|ぽん}')
+    expect(honAfter(12)).toBe('12{本|ほん}')
+    expect(honAfter(23)).toBe('23{本|ぼん}')
+    expect(hikiAfter(6)).toBe('6ぴき')
+    expect(hikiAfter(3)).toBe('3びき')
+    expect(hikiAfter(5)).toBe('5ひき')
+    expect(daysLaterAfter(8)).toBe('8{日後|かご}')
+    expect(daysLaterAfter(11)).toBe('11{日後|にちご}')
+    expect(daysLaterAfter(14)).toBe('14{日後|かご}')
+    expect(daysLaterAfter(20)).toBe('20{日後|かご}')
+    expect(daysLaterAfter(34)).toBe('34{日後|かご}')
+    expect(daysLaterAfter(100)).toBe('100{日後|にちご}')
   })
 
   it('同じシードなら同じ問題', () => {

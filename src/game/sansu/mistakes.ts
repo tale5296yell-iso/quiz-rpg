@@ -189,8 +189,21 @@ export function pickWrongValues(
   spec: SansuSpec,
   maxRetries: number,
 ): RngResult<readonly [number, number, number]> {
-  const answer = answerOf(spec)
-  const candidates = mistakeCandidates(spec)
+  return pickWrongNumbers(rng, answerOf(spec), mistakeCandidates(spec), [], maxRetries)
+}
+
+/**
+ * 正解 answer に対するまちがいの選択肢を、候補から3つ選ぶ。
+ * keys（考え方のまちがいから来る「罠」）は、正解より小さい選択肢の数の決めに合う限り、先に入れる
+ * （ひらめき型の問題。puzzle.ts）
+ */
+export function pickWrongNumbers(
+  rng: RngState,
+  answer: number,
+  candidates: readonly number[],
+  keys: readonly number[],
+  maxRetries: number,
+): RngResult<readonly [number, number, number]> {
   const chosen: number[] = []
   // 正解をはさんで同じだけ離れた2つ（x − 1 と x + 1、x − 10 と x + 10 など）を並べると、「真ん中が正解」と分かってしまう
   const usable = (value: number) =>
@@ -206,6 +219,10 @@ export function pickWrongValues(
     value < answer
       ? chosen.filter((v) => v < answer).length < below
       : chosen.filter((v) => v > answer).length < WRONG_COUNT - below
+  // 罠は、決めた数に合う限り先に入れる（いつも入れると、罠の向きが「正解はいちばん大きくない」などの手がかりになる）
+  for (const key of keys) {
+    if (chosen.length < WRONG_COUNT && usable(key) && fits(key)) chosen.push(key)
+  }
   let state = afterBelow
   // 1周目は決めた数に合うものだけ、2周目は数を気にせず選ぶ
   for (const strict of [true, false]) {

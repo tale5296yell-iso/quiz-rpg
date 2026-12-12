@@ -3,6 +3,9 @@
 import {
   DIFF_ALPHA_TOLERANCE,
   DIFF_COLOR_TOLERANCE,
+  GLOW_BACKGROUND_SAMPLE,
+  GLOW_MIN,
+  GLOW_TOLERANCE,
   KEY_LOW,
   KEY_RANGE,
   OPAQUE_ALPHA,
@@ -42,15 +45,94 @@ export function keyOut(image: RgbaImage): RgbaImage {
   return { width: image.width, height: image.height, data }
 }
 
-/** 不透明な画素（透明度 > OPAQUE_ALPHA）を囲む長方形。1つもなければ null */
-export function opaqueBounds(image: RgbaImage): Rect | null {
+/** #rrggbb を [r, g, b] に */
+function hexRgb(hex: string): readonly [number, number, number] {
+  const n = Number.parseInt(hex.slice(1), 16)
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255]
+}
+
+/** 左上の小さな四角の平均の色（背景の色） */
+function backgroundRgb(image: RgbaImage): readonly [number, number, number] {
+  const w = Math.min(GLOW_BACKGROUND_SAMPLE, image.width)
+  const h = Math.min(GLOW_BACKGROUND_SAMPLE, image.height)
+  let r = 0
+  let g = 0
+  let b = 0
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const i = (y * image.width + x) * 4
+      r += image.data[i] ?? 0
+      g += image.data[i + 1] ?? 0
+      b += image.data[i + 2] ?? 0
+    }
+  }
+  const n = w * h
+  return [r / n, g / n, b / n]
+}
+
+/**
+ * 青い背景を抜き、体のまわりの半透明の光を、混ざった青を取り除いて glow の色の半透明にした絵（入力は書き換えない）。
+ * 光とみなすのは、絵の外の背景からつながっていて、背景と光を混ぜた色に近い（または青がいちばん強い）画素だけ。
+ * 体の中の金色や青みは、輪郭の線で外と分かれているので変わらない。
+ */
+export function keyOutGlow(image: RgbaImage, glow: string): RgbaImage {
+  const { width, height } = image
+  const keyed = keyOut(image)
+  const [br, bg, bb] = backgroundRgb(image)
+  const [fr, fg, fb] = hexRgb(glow)
+  const vr = fr - br
+  const vg = fg - bg
+  const vb = fb - bb
+  const length2 = vr * vr + vg * vg + vb * vb
+  if (length2 === 0 || width === 0 || height === 0) return keyed
+  const total = width * height
+  const visited = new Uint8Array(total)
+  const stack = new Int32Array(total)
+  let top = 0
+
+  /** まだ見ていない画素が光か背景なら、色を直して次に広げる */
+  const visit = (p: number): void => {
+    if (visited[p] === 1) return
+    visited[p] = 1
+    const i = p * 4
+    const r = image.data[i] ?? 0
+    const g = image.data[i + 1] ?? 0
+    const b = image.data[i + 2] ?? 0
+    const dr = r - br
+    const dg = g - bg
+    const db = b - bb
+    const share = (dr * vr + dg * vg + db * vb) / length2
+    const off = Math.hypot(dr - share * vr, dg - share * vg, db - share * vb)
+    if (off > GLOW_TOLERANCE && b <= Math.max(r, g)) return
+    const a = share < GLOW_MIN ? 0 : Math.min(1, share)
+    keyed.data[i] = fr
+    keyed.data[i + 1] = fg
+    keyed.data[i + 2] = fb
+    keyed.data[i + 3] = Math.round(a * 255)
+    stack[top++] = p
+  }
+
+  visit(0)
+  while (top > 0) {
+    const p = stack[--top] ?? 0
+    const x = p % width
+    if (x > 0) visit(p - 1)
+    if (x < width - 1) visit(p + 1)
+    if (p >= width) visit(p - width)
+    if (p < total - width) visit(p + width)
+  }
+  return keyed
+}
+
+/** 見える画素（透明度 > minAlpha。省略時は不透明な所だけ）を囲む長方形。1つもなければ null */
+export function opaqueBounds(image: RgbaImage, minAlpha: number = OPAQUE_ALPHA): Rect | null {
   let minX = image.width
   let minY = image.height
   let maxX = -1
   let maxY = -1
   for (let y = 0; y < image.height; y++) {
     for (let x = 0; x < image.width; x++) {
-      if ((image.data[(y * image.width + x) * 4 + 3] ?? 0) > OPAQUE_ALPHA) {
+      if ((image.data[(y * image.width + x) * 4 + 3] ?? 0) > minAlpha) {
         if (x < minX) minX = x
         if (x > maxX) maxX = x
         if (y < minY) minY = y

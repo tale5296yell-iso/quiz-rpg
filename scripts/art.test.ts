@@ -11,6 +11,7 @@ import {
   expandRect,
   fitSize,
   keyOut,
+  keyOutGlow,
   keyPixel,
   opaqueBounds,
   polygonRegion,
@@ -21,7 +22,7 @@ import {
   webpSize,
 } from './lib/art-image.ts'
 import { formatCatalogJson } from './lib/art-json.ts'
-import { DIFF_WARN_RATIO, MAX_IMAGE_BYTES } from './lib/art-limits.ts'
+import { DIFF_WARN_RATIO, GLOW_ALPHA, MAX_IMAGE_BYTES } from './lib/art-limits.ts'
 import {
   checkManifest,
   layerOutputName,
@@ -67,6 +68,46 @@ describe('切り抜き', () => {
     const before = new Uint8Array(image.data)
     keyOut(image)
     expect(image.data).toEqual(before)
+  })
+})
+
+describe('光のふちのある絵の切り抜き（manifest の glow）', () => {
+  const GOLD = [255, 226, 150] as const
+  /** 背景の青に、金を share（0〜1）だけ混ぜた色 */
+  const mixed = (share: number) => BLUE.map((c, i) => Math.round(c + ((GOLD[i] ?? 0) - c) * share))
+  /** 60×60。体（24〜39）のまわりを、半分透けた金の光（20〜43）が囲む。体の中に青みの点が1つ。左上の16pxは背景だけ */
+  const image = picture(60, 60, [
+    { x: 20, y: 20, w: 24, h: 24, color: mixed(0.5) },
+    { x: 24, y: 24, w: 16, h: 16 },
+    { x: 32, y: 32, w: 1, h: 1, color: mixed(0.5) },
+  ])
+  const at = (img: RgbaImage, x: number, y: number) => [
+    ...img.data.subarray((y * img.width + x) * 4, (y * img.width + x) * 4 + 4),
+  ]
+
+  it('光は、青を取り除いて金色の半透明になる。背景は透明、体はそのまま', () => {
+    const out = keyOutGlow(image, '#ffe296')
+    const [r, g, b, alpha] = at(out, 22, 22)
+    expect([r, g, b]).toEqual([...GOLD])
+    expect(Math.abs((alpha ?? 0) - 128)).toBeLessThanOrEqual(2)
+    expect(at(out, 2, 2)[3]).toBe(0)
+    expect(at(out, 26, 26)).toEqual([...RED, 255])
+  })
+
+  it('体の中の色は、外とつながっていないので変えない（ふつうの切り抜きと同じ）', () => {
+    expect(at(keyOutGlow(image, '#ffe296'), 32, 32)).toEqual(at(keyOut(image), 32, 32))
+  })
+
+  it('範囲は、薄い光まで含めて測れる（crop で光が切れるのに気づくため）', () => {
+    const faint = keyOutGlow(
+      picture(60, 60, [
+        { x: 20, y: 20, w: 24, h: 24, color: mixed(0.2) },
+        { x: 24, y: 24, w: 16, h: 16 },
+      ]),
+      '#ffe296',
+    )
+    expect(opaqueBounds(faint)).toEqual({ x: 24, y: 24, w: 16, h: 16 })
+    expect(opaqueBounds(faint, GLOW_ALPHA)).toEqual({ x: 20, y: 20, w: 24, h: 24 })
   })
 })
 

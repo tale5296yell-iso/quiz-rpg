@@ -19,6 +19,7 @@ import {
   expandRect,
   fitSize,
   keyOut,
+  keyOutGlow,
   opaqueBounds,
   polygonRegion,
   type Rect,
@@ -36,9 +37,11 @@ import {
   DIFF_ARMS_GROW,
   DIFF_EYES_GROW,
   DIFF_WARN_RATIO,
+  GLOW_ALPHA,
   MONSTER_MAX_SIZE,
   MONSTER_WEBP_ALPHA_QUALITY,
   MONSTER_WEBP_QUALITY,
+  OPAQUE_ALPHA,
 } from './lib/art-limits.ts'
 import {
   checkManifest,
@@ -235,13 +238,19 @@ async function processMonster(
   }
   if (errors.length > 0) return { set: entry.set, lines, errors, warnings, aspect: null, written }
 
-  const keyedAll = images.map(keyOut)
+  const { glow } = entry
+  const keyedAll = images.map((image) =>
+    glow === undefined ? keyOut(image) : keyOutGlow(image, glow),
+  )
   const keyed =
     slot === null
       ? keyedAll
       : clipSheet(entry, layers, keyedAll, slot, check, { lines, errors, warnings })
   if (keyed === null) return { set: entry.set, lines, errors, warnings, aspect: null, written }
-  const bounds = keyed.map(opaqueBounds)
+  // 光のふちがある絵は、薄い光まで範囲に入れる（crop で光が切れたら、下でエラーになる）
+  const bounds = keyed.map((image) =>
+    opaqueBounds(image, glow === undefined ? OPAQUE_ALPHA : GLOW_ALPHA),
+  )
   let union: Rect | null = null
   for (const [i, b] of bounds.entries()) {
     if (b === null) errors.push(`${layers[i]?.raw}: 不透明な部分がありません（背景が青くない？）`)

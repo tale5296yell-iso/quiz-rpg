@@ -5,6 +5,8 @@
 
 ## レア：ハナドリ（`rare-fruit`・`rare-fruit-blink`）
 
+**取り込み（いその指示 2026-12-13）**：絵2枚は `content/art/raw/` にある（コミット済み、背景は青）。manifest には、ハナドリをモンスターに足すときに入れる。光のふちがある絵なので、manifest に `"glow": "#ffe296"` を書く（area-howto.md の 1.2。光が crop で切れていれば `pnpm art` がエラーで知らせる）
+
 **新しいチャット**で、見本に `content/art/raw/kinokon.jpg`（キノコン） を添付する。
 
 ```

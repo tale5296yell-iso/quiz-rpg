@@ -7,7 +7,7 @@
 
 ## 完成（2026-12-11）
 
-19枚すべてそろった。PC の `content/art/raw/` とプロジェクトファイル `art/raw/` に置いてある（**未コミット・manifest 未登録**）。取り込み（manifest への登録・`clipX` の測定・コミット）は、エリア5を入れるマイルストーンで行う（[../../area-howto.md](../../area-howto.md) の 1章）。
+19枚すべてそろった。PC の `content/art/raw/` とプロジェクトファイル `art/raw/` に置いてある（2026-12-13 にコミットした。**manifest 未登録**）。取り込み（manifest への登録・`clipX` の測定）は、エリア5を入れるマイルストーンで行う（[../../area-howto.md](../../area-howto.md) の 1章）。
 
 | 種類 | 保存名 | メモ |
 |---|---|---|
@@ -105,6 +105,8 @@ Edit the attached image. Keep everything exactly the same: the same character, p
 ```
 
 ## 3. レア：ギンミミ（`rare-snow`・`rare-snow-blink`）：**緑の背景**
+
+**取り込み（いその指示 2026-12-13）**：絵2枚は `content/art/raw/` にある（コミット済み、**背景は緑**）。manifest には、ギンミミをモンスターに足すときに入れる。今の `pnpm art` は青しか抜けないので、緑を抜く処理（README の「緑の背景」）が先に要る。光のふちがある絵なので、manifest に `"glow": "#ffe296"` を書く（area-howto.md の 1.2。光が crop で切れていれば `pnpm art` がエラーで知らせる）
 
 **新しいチャット**で、見本に `content/art/raw/kinokon.jpg`（キノコン） を添付する。1体を1枚（1:1）。
 

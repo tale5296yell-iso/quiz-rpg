@@ -42,6 +42,17 @@ export const KEY_RANGE = 80
 /** 「不透明」とみなす透明度（0〜255）。範囲の計算に使う */
 export const OPAQUE_ALPHA = 128
 
+/**
+ * 光のふちの付いた絵の切り抜き（manifest の glow。レアの金の光）。背景と光の色を混ぜた色からの離れ方が
+ * GLOW_TOLERANCE 以下の画素を光とみなす。GLOW_MIN より薄い光は、圧縮のむらなので消す（0〜1）
+ */
+export const GLOW_TOLERANCE = 48
+export const GLOW_MIN = 0.06
+/** 光のある絵の範囲の計算で「見える」とみなす透明度（0〜255）。光が切れないように、薄い所まで含める */
+export const GLOW_ALPHA = 12
+/** 背景の色を測る左上の四角の一辺（px） */
+export const GLOW_BACKGROUND_SAMPLE = 16
+
 /** ずれの確認：画素が「違う」とみなす差（透明度・色の 0〜255 の差） */
 export const DIFF_ALPHA_TOLERANCE = 64
 export const DIFF_COLOR_TOLERANCE = 48

@@ -1,5 +1,5 @@
 // 仲間の育ち（M20 の D4・D5）。倒したときの経験値の量、笛のダブりの経験値、1匹に経験値を足す。純粋関数。
-// 経験値を増やす道（レア・ダブり。M21 で実・修行）は、ここを通す。
+// 経験値を増やす道（レア・ダブり。M21 で修行）は、ここを通す。
 
 import type { Save } from '../data/saveSchema.ts'
 import type { Area, Monster } from '../data/schema.ts'

@@ -1,5 +1,5 @@
 // 海辺の洞窟のステージ1（M16 の D7）：開発サーバー・本番のコンテンツで、開発用パネルから森をクリア済みにし、
-// 仲間（キノコン）を足して、経験値を足して（森のボスに着くころの Lv）から、地図の「行けるように なった！」の窓を閉じ、
+// 仲間3匹を足して、経験値を足して（森のボスに着くころの Lv）から、地図の「行けるように なった！」の窓を閉じ、
 // 洞窟の入り口 → ステージ一覧 → ステージ1 を通してステージクリアまで進める。
 // M19 から主人公は戦わず、仲間0匹では知恵比べのないステージを始められない（D9）ので、先に［なかまを たす］を押す。
 // ステージの札で つれていく 仲間を選ぶ所（M19 の D10・D18）も、ここで確かめる。
@@ -8,6 +8,7 @@
 import { expect, test } from '@playwright/test'
 import {
   addCompanions,
+  atEachViewport,
   closeSheets,
   createPlayer,
   debugPress,
@@ -22,6 +23,8 @@ import {
 const EXP_CLICKS = 10
 /** 1手ずつ進める回数の上限（ザコ2体のステージ1。ふつうは 40 手ほど） */
 const MAX_STEPS = 300
+/** ステージ1に挑む仲間の数（顔ぶれの上限。洞窟のザコは3匹で挑む強さ。M20 で攻撃力を ×1.4 にした） */
+const PARTY = 3
 /** 顔ぶれを選ぶテストで足す仲間の数（顔ぶれの上限 3 より1匹多い） */
 const COMPANIONS = 4
 
@@ -36,9 +39,9 @@ test('海辺の洞窟のステージ1 375×667', async ({ page }) => {
   // 新しいプレイヤーには、洞窟は ？？？（M14 のまま）
   await expect(page.locator('[data-spot="cave"]')).toContainText('？？？')
 
-  // 森をクリア済みにして、仲間（キノコン）を足し、経験値を足す（経験値は仲間にだけ付くので、仲間が先）
+  // 森をクリア済みにして、仲間3匹を足し、経験値を足す（経験値は仲間にだけ付くので、仲間が先）
   await debugPress(page, 'つぎの エリアを クリアずみに')
-  await addCompanions(page)
+  await addCompanions(page, PARTY)
   await debugPress(page, /けいけんち \+/, EXP_CLICKS)
 
   // 前から森をクリアしていたプレイヤーへの知らせ（M16 の D4）を閉じる
@@ -49,7 +52,7 @@ test('海辺の洞窟のステージ1 375×667', async ({ page }) => {
   // 閉じた知らせは2回出ない（1回だけの判断は mapView.test.ts で確かめる）
   await closeSheets(page)
 
-  // 洞窟の入り口（名前が見える）→ ステージ一覧 → ステージ1（仲間が1匹なら、札で選ばなくても その子が入る）
+  // 洞窟の入り口（名前が見える）→ ステージ一覧 → ステージ1（札で選ばなくても、空きのある顔ぶれに3匹とも入っている）
   const cave = page.locator('[data-spot="cave"]')
   await expect(cave).toContainText('洞窟')
   await cave.click()
@@ -58,7 +61,7 @@ test('海辺の洞窟のステージ1 375×667', async ({ page }) => {
   await settle(page)
   await page.screenshot({ path: 'test-results/cave/02-stages.png' })
   await page.locator('.stage-card').first().click()
-  await expect(page.locator('.msheet .pp-slots-sheet .pick-on')).toHaveCount(1)
+  await expect(page.locator('.msheet .pp-slots-sheet .pick-on')).toHaveCount(PARTY)
   await page.locator('.msheet .cbtn-primary').click()
 
   const cleared = await playUntil(page, {
@@ -146,17 +149,21 @@ test('ステージの札で つれていく 仲間を選ぶ 375×667', async ({ 
   expect(errors, 'ページの例外').toEqual([])
 })
 
-for (const viewport of VIEWPORTS) {
-  test(`洞窟の入り口が押せる ${viewport.width}×${viewport.height}`, async ({ page }) => {
-    await page.setViewportSize(viewport)
-    await page.goto('/?seed=1&debug')
-    await createPlayer(page)
-    await debugPress(page, 'つぎの エリアを クリアずみに')
-    await page.locator('.sheetm .cbtn').last().click()
-    await settle(page)
+test('洞窟の入り口が押せる（3つの画面の大きさ）', async ({ page }) => {
+  await page.setViewportSize(VIEWPORTS[0])
+  await page.goto('/?seed=1&debug')
+  await createPlayer(page)
+  await debugPress(page, 'つぎの エリアを クリアずみに')
+  await page.locator('.sheetm .cbtn').last().click()
+  await settle(page)
+  await atEachViewport(page, async () => {
     const cave = page.locator('[data-spot="cave"]')
     await cave.scrollIntoViewIfNeeded()
     await cave.click()
     await expect(page.locator('.stage-screen')).toBeVisible()
+    await settle(page)
+    await page.locator('.stage-btns .cbtn').first().click()
+    await expect(page.locator('.map-screen')).toBeVisible()
+    await settle(page)
   })
-}
+})

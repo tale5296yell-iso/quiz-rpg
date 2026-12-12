@@ -8,6 +8,7 @@
 import { expect, test } from '@playwright/test'
 import {
   addCompanions,
+  atEachViewport,
   closeSheets,
   createPlayer,
   debugPress,
@@ -70,16 +71,20 @@ test('砂漠の遺跡のステージ1 375×667', async ({ page }) => {
   expect(errors, 'ページの例外').toEqual([])
 })
 
-for (const viewport of VIEWPORTS) {
-  test(`遺跡の入り口が押せる ${viewport.width}×${viewport.height}`, async ({ page }) => {
-    await page.setViewportSize(viewport)
-    await page.goto('/?seed=1&debug')
-    await createPlayer(page)
-    await debugPress(page, 'つぎの エリアを クリアずみに', 2)
-    await closeSheets(page)
+test('遺跡の入り口が押せる（3つの画面の大きさ）', async ({ page }) => {
+  await page.setViewportSize(VIEWPORTS[0])
+  await page.goto('/?seed=1&debug')
+  await createPlayer(page)
+  await debugPress(page, 'つぎの エリアを クリアずみに', 2)
+  await closeSheets(page)
+  await atEachViewport(page, async () => {
     const ruins = page.locator('[data-spot="ruins"]')
     await ruins.scrollIntoViewIfNeeded()
     await ruins.click()
     await expect(page.locator('.stage-screen')).toBeVisible()
+    await settle(page)
+    await page.locator('.stage-btns .cbtn').first().click()
+    await expect(page.locator('.map-screen')).toBeVisible()
+    await settle(page)
   })
-}
+})

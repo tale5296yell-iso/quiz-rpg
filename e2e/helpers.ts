@@ -3,6 +3,9 @@
 
 import { expect, type Page } from '@playwright/test'
 
+export type Viewport = { readonly width: number; readonly height: number }
+
+/** 測る画面の大きさ。先頭が、遊び進めるときの大きさ */
 export const VIEWPORTS = [
   { width: 375, height: 667 },
   { width: 375, height: 550 },
@@ -38,7 +41,10 @@ export async function passBossClear(
     await page.waitForTimeout(CLEAR_PAGE_MS)
     await shot(i)
     const last = (await page.locator('.bc .msg-next-label').innerText()).includes('地図')
-    await page.locator('.bc .clr-next').click()
+    const next = page.locator('.bc .clr-next')
+    // 開発用の版では、パネルのボタンが右下の［次へ］に重なるので、キーで押す。本番の版（clear.spec）は指で押す
+    if ((await page.locator(DEBUG_TOGGLE).count()) > 0) await next.press('Enter')
+    else await next.click()
     if (last) break
   }
   await expect(page.locator('.map-screen')).toBeVisible({ timeout: 15_000 })
@@ -149,6 +155,31 @@ export async function expectLayout(page: Page, scene: string): Promise<void> {
   expect(layout.scrollY, `${scene}：縦のスクロール`).toBeLessThanOrEqual(0)
   expect(layout.scrollX, `${scene}：横のスクロール`).toBeLessThanOrEqual(0)
   expect(layout.small, `${scene}：56px より低いボタン`).toEqual([])
+}
+
+/** 画面の大きさを変えた後、配置が落ち着くまでの時間 */
+const RESIZE_MS = 150
+
+/**
+ * 今の場面のまま、画面の大きさを順に変えて調べ、先頭の大きさに戻す。大きさごとに初めから遊び直さずに済むので、
+ * 調べる中身は同じで時間が約3分の1になる（2026-12-12、テストを短くするため）
+ */
+export async function atEachViewport(
+  page: Page,
+  check: (viewport: Viewport, label: string) => Promise<void>,
+): Promise<void> {
+  for (const viewport of VIEWPORTS) {
+    await page.setViewportSize(viewport)
+    await page.waitForTimeout(RESIZE_MS)
+    await check(viewport, `${viewport.width}×${viewport.height}`)
+  }
+  await page.setViewportSize(VIEWPORTS[0])
+  await page.waitForTimeout(RESIZE_MS)
+}
+
+/** 3つの画面の大きさで、スクロールなし・押せるもの 56px 以上を確かめる */
+export async function expectLayoutEverywhere(page: Page, scene: string): Promise<void> {
+  await atEachViewport(page, (_, label) => expectLayout(page, `${scene}（${label}）`))
 }
 
 // ---- 開発サーバー・本番のコンテンツで、開発用パネルを使う e2e（cave・ruins・bosses）の共通部分（M18 で移した） ----

@@ -15,6 +15,9 @@ describe('画面のどこを押しても［次へ］', () => {
     expect(OWN_TAP_SELECTOR).toContain('button')
     expect(OWN_TAP_SELECTOR).toContain('[role="dialog"]')
   })
+  it('窓の外の暗い所（窓を閉じる所）でも進まない。戦闘中に開くミッションの窓は、外側に .qmodal を持つ', () => {
+    expect(OWN_TAP_SELECTOR.split(', ')).toContain('.qmodal')
+  })
   it('押された所が分からなければ進まない', () => {
     expect(tapAdvances(null)).toBe(false)
   })

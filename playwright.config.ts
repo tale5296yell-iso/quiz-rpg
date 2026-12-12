@@ -11,6 +11,8 @@ const DEV_URL = 'http://localhost:5173'
 const PROD_URL = 'http://localhost:4173'
 /** 本番のビルドに当てる spec。開発サーバーの project からは外す（両方で同じ正規表現を使う。M18 の計画レビュー） */
 const PROD_SPECS = /(clear|perf|pwa)\.spec\.ts/
+/** 1つの操作の上限。止まったときに、テスト全体の時間切れ（5〜10分）まで待たず、止まった操作で落ちるように */
+const ACTION_TIMEOUT_MS = 15_000
 const withProduction = process.env.CI !== undefined || existsSync('dist/index.html')
 
 /**
@@ -52,7 +54,12 @@ export default defineConfig({
     {
       name: 'chromium',
       testIgnore: PROD_SPECS,
-      use: { ...devices['Desktop Chrome'], baseURL: DEV_URL, storageState: deviceState(DEV_URL) },
+      use: {
+        ...devices['Desktop Chrome'],
+        baseURL: DEV_URL,
+        storageState: deviceState(DEV_URL),
+        actionTimeout: ACTION_TIMEOUT_MS,
+      },
     },
     ...(withProduction
       ? [
@@ -63,8 +70,7 @@ export default defineConfig({
               ...devices['Desktop Chrome'],
               baseURL: PROD_URL,
               storageState: deviceState(PROD_URL),
-              // 1つの操作の上限。止まったときに、10分の時間切れではなく、止まった操作で落ちるように
-              actionTimeout: 15_000,
+              actionTimeout: ACTION_TIMEOUT_MS,
               // Service Worker を止める（先に保存する約15MB の通信が、時間の測りと操作に混ざらないように。
               // M18 の D9）。pwa.spec.ts だけ test.use で許す
               serviceWorkers: 'block' as const,

@@ -132,14 +132,16 @@ export function MapScreen(props: MapScreenProps) {
   // 2回目からは窓を出さず、旗が立つのを見せてから、ふつうの地図に戻す（M20）
   const firstClear = revealAfterClear(allSpots, lastCleared, save) !== null
   const clearedAgain = clearedArea !== undefined && !firstClear
+  // メニューを開いている間は待つ（地図へ戻すと、開いた窓まで閉じてしまうため）
+  const waitForMenu = state.settingsOpen
   useEffect(() => {
-    if (!clearedAgain) return
+    if (!clearedAgain || waitForMenu) return
     const timer = window.setTimeout(
       () => dispatch({ type: 'navigate', route: 'map', now: Date.now() }),
       FLAG_RAISE_MS,
     )
     return () => window.clearTimeout(timer)
-  }, [clearedAgain, dispatch])
+  }, [clearedAgain, waitForMenu, dispatch])
 
   const spotButton = (spot: SpotView, i: number) => {
     const theme = themeOf(spot.id)

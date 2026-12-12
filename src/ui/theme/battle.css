@@ -1072,7 +1072,10 @@
   grid-column: span 2;
 }
 
-/* フィールド（再開）の仲間の行 */
+/* フィールド（再開）の仲間の行。名前の欄は、いちばん長い名前＋Lv が入る幅（どの行も棒の頭をそろえる） */
+.field-member {
+  grid-template-columns: 106px 1fr;
+}
 .field-member .status-num {
   font-size: 13px;
 }

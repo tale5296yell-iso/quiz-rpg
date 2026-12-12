@@ -1,9 +1,11 @@
-// ★5：2回の割引、速さの単位の直し、平均、3桁×2桁（design.md 5.4）
+// ★5：ひらめき型が中心。2回の割引・速さの単位の直し・平均を少し残す（design.md 5.4。
+// 2026-12-12 いその決定で、筆算だけの 3桁×2桁は外した）
 
 import { nextInt, type RngResult, type RngState } from '../random.ts'
 import { choose, intStep } from './pick.ts'
+import type { PuzzleSpec } from './puzzle.ts'
+import { generatePuzzleStar5 } from './puzzleGen.ts'
 import type { SansuSpec } from './spec.ts'
-import { notMultipleOfTen } from './star4.ts'
 
 /** 定価（円。100円きざみ。割合が10%きざみなので、2回引いても整数になる） */
 const PRICE = { min: 1000, max: 5000, step: 100 } as const
@@ -19,13 +21,25 @@ const AVERAGE = { min: 40, max: 90 } as const
 const SPREAD = 12
 /** 平均をとる数の個数 */
 const COUNT = 4
-/** 3桁・2桁の数 */
-const THREE_DIGITS = { min: 101, max: 998 } as const
-const TWO_DIGITS = { min: 11, max: 98 } as const
+/** 今までの型とひらめき型の割合（今までの型 3 : ひらめき型 7） */
+const KINDS = [
+  'discountTwice',
+  'kmhToMps',
+  'average',
+  'puzzle',
+  'puzzle',
+  'puzzle',
+  'puzzle',
+  'puzzle',
+  'puzzle',
+  'puzzle',
+] as const
 
-export function generateStar5(rng: RngState): RngResult<SansuSpec> {
-  const [kind, r1] = choose(rng, ['discountTwice', 'kmhToMps', 'average', 'mulLarge'] as const)
+export function generateStar5(rng: RngState): RngResult<SansuSpec | PuzzleSpec> {
+  const [kind, r1] = choose(rng, KINDS)
   switch (kind) {
+    case 'puzzle':
+      return generatePuzzleStar5(r1)
     case 'discountTwice': {
       const [price, r2] = intStep(r1, PRICE.min, PRICE.max, PRICE.step)
       const [p1, r3] = choose(r2, PERCENTS)
@@ -48,11 +62,6 @@ export function generateStar5(rng: RngState): RngResult<SansuSpec> {
       // 4つ目で合計を平均 × 4 にそろえる（答えが整数になる）
       values.push(avg * COUNT - values.reduce((s, v) => s + v, 0))
       return [{ kind, values }, state]
-    }
-    case 'mulLarge': {
-      const [a, r2] = notMultipleOfTen(r1, THREE_DIGITS.min, THREE_DIGITS.max)
-      const [b, r3] = notMultipleOfTen(r2, TWO_DIGITS.min, TWO_DIGITS.max)
-      return [{ kind, a, b }, r3]
     }
   }
 }

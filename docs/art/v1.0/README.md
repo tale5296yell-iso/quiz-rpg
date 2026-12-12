@@ -80,6 +80,19 @@
 - **キンギョン（6）**：水の玉は水色を薄く。緑の背景の絵
 - 測ってたしかめるときは、青の背景なら k = b − max(r,g)、緑の背景なら k = g − max(r,b) が 50 以上の画素が体の中にないかを見る（50 未満なら透けない）
 
+## レアの金の光（2026-12-12、いその決定）
+
+レアは、ひと目で「めずらしい」と分かるよう、**はっきりした金の光**をまとわせる。ハナドリ（エリア4）で試して決め、ほかのレアもそろえることにした。各エリアのレアの文は、この書き方に直してある（「a clearly visible warm golden glow outlining its whole body … 8 to 12 bigger, brighter golden sparkles」）。
+
+作った後で光が弱いとき、または前に作ったレアに足すときは、**新しいチャットで、目を開けた絵と目を閉じた絵の2枚をこの順に添付**して、次の文を貼る（背景が緑の絵は、`flat blue background` を `flat green (#00FF00) background` に、`No blue, cyan or purple on the monster.` を `No green on the monster.` に変える。3体1枚の絵は `the character` を `the three characters` にし、`Keep clear empty background space between the three monsters: their glows and sparkles must not touch or overlap.` を足す）。
+
+```
+Edit both attached images: the first has open eyes, the second has closed eyes. Keep the character, pose, size, position, colors and the flat blue background exactly the same in both. Only add rare, magical shine: a clearly visible warm golden glow outlining the whole body, a soft golden shimmer on its fur, feathers or scales, and more golden sparkles (bigger and brighter, 8 to 12 of them) floating close around it. Add the same glow and sparkles in the same places in both images. No blue, cyan or purple on the monster. Give me the edited open-eye image first, then the edited closed-eye image.
+```
+
+- `rare-sheet`（ヨツバン・シンジュン・キラリザ）は、すでにコミットされて manifest に `clipX`・`crop` が入っている。光を足した版に差し替えるときは、取り込みのマイルストーンで `clipX`・`crop` を測り直す（光の分だけ絵が広がる）
+- 修行の子（training.md）は「レアではない特別な子」なので、今の弱い金の光のまま
+
 ## 作って分かったこと（エリア5）
 
 - **戦闘の背景は、ぬし戦の場所（長の家の中など）と別の、村はずれ・道ばたにする**。村の真ん中の広場で戦うのは不自然だった

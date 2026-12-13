@@ -60,7 +60,13 @@ export function TypeText({ text, mode, startedAt, revealed = false }: TypeTextPr
         <Ruby text={text} mode={mode} />
       </span>
       <span aria-hidden="true" className={revealed || reduced ? undefined : 'type-run'}>
-        {furigana ? <bdi>{body}</bdi> : body}
+        {text.includes('\n') ? (
+          <bdi className="ruby-break">{body}</bdi>
+        ) : furigana ? (
+          <bdi>{body}</bdi>
+        ) : (
+          body
+        )}
       </span>
     </>
   )

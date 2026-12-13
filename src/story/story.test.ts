@@ -1,8 +1,9 @@
 // 物語の場面の並びと、手書きの字（M22 の D2・D5）
 
 import { describe, expect, it } from 'vitest'
+import { breakSentences } from '../text/sentences.ts'
 import { STORY_CHAPTERS } from '../text/story.ts'
-import { breakSentences, glueRuby, storyText } from './glue.ts'
+import { glueRuby, storyText } from './glue.ts'
 import { HANDS, handLines, letterGlyphs } from './handwriting.ts'
 import { faceOf } from './sceneArt.ts'
 import {

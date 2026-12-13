@@ -2,6 +2,7 @@
 // 差し込みは <name> の形の目印で書き、fill（または say）で値に置き換える。
 
 import type { TextKind } from './layout.ts'
+import { breakSentences } from './sentences.ts'
 
 export type TextEntry = {
   readonly kind: TextKind
@@ -28,7 +29,11 @@ export function fill(text: string, values: Readonly<Record<string, string | numb
   })
 }
 
+/** 1文ごとに行を変える種類（何行かにわたる文）。ボタンや見出しは1行のまま */
+const BY_SENTENCE: ReadonlySet<TextKind> = new Set<TextKind>(['bubble', 'note', 'guide'])
+
 /** 文言を値で埋めた、ふりがな記法つきの文字列 */
 export function say(entry: TextEntry, values?: Readonly<Record<string, string | number>>): string {
-  return fill(entry.text, values)
+  const text = fill(entry.text, values)
+  return BY_SENTENCE.has(entry.kind) ? breakSentences(text) : text
 }

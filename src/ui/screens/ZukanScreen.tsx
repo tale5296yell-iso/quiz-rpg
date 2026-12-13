@@ -11,6 +11,7 @@ import { BATTLE } from '../../text/battle.ts'
 import { say } from '../../text/entry.ts'
 import { GENRE_TEXT } from '../../text/names.ts'
 import { COMMON, COMPANIONS, OUTCOME, TRAINING, ZUKAN } from '../../text/screens.ts'
+import { breakSentences } from '../../text/sentences.ts'
 import { CmdButton } from '../components/CmdButton.tsx'
 import { GenreIcon, Icon } from '../components/Icon.tsx'
 import { MonsterArt } from '../components/MonsterArt.tsx'
@@ -268,7 +269,10 @@ export function ZukanScreen({ save, ctx, dispatch, guard, story }: PlayProps) {
                   <Ruby text={story.labels.zukanNote} mode={mode} />
                 </b>
               ) : null}
-              <Ruby text={fatherNote ?? entry.description ?? say(ZUKAN.descLocked)} mode={mode} />
+              <Ruby
+                text={breakSentences(fatherNote ?? entry.description ?? say(ZUKAN.descLocked))}
+                mode={mode}
+              />
             </p>
             <CmdButton wide onClick={guard(() => setOpen(null))}>
               <Ruby text={say(COMMON.close)} mode={mode} />

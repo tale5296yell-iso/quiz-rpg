@@ -5,9 +5,9 @@ import areasJson from '../data/areas.json'
 import { findBareKanji, parseFurigana, toPlainText } from '../data/furigana.ts'
 import monstersJson from '../data/monsters.json'
 import { BALANCE } from '../game/balance.ts'
-import { breakSentences } from '../story/glue.ts'
 import { fill } from './entry.ts'
 import { countLines, TEXT_LAYOUT, type TextKind } from './layout.ts'
+import { breakSentences } from './sentences.ts'
 import {
   PROLOGUE,
   STORY_BEFORE_WHISTLE,

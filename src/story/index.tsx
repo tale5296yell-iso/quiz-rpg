@@ -2,10 +2,10 @@
 
 import './story.css'
 import { fill } from '../text/entry.ts'
+import { breakSentences } from '../text/sentences.ts'
 import { STORY_CHAPTERS, STORY_LABEL, STORY_WHISTLE } from '../text/story.ts'
 import { STORY_ZUKAN } from '../text/storyZukan.ts'
 import type { StoryUi } from '../ui/story/types.ts'
-import { breakSentences } from './glue.ts'
 import { LetterBook } from './LetterBook.tsx'
 import { MapArrival } from './MapArrival.tsx'
 import { Scene } from './Scene.tsx'
@@ -21,7 +21,7 @@ export const storyUi: StoryUi = {
   WhistleStar,
   giftText: { title: STORY_WHISTLE.giftTitle, line: breakSentences(STORY_WHISTLE.giftLine) },
   firstGuide: (full, need) =>
-    full ? STORY_WHISTLE.guideFull : fill(STORY_WHISTLE.guideNeed, { n: need }),
+    breakSentences(full ? STORY_WHISTLE.guideFull : fill(STORY_WHISTLE.guideNeed, { n: need })),
   mapLine: (areaId) => STORY_CHAPTERS[areaId]?.map ?? null,
   zukanNote: (baseId) => STORY_ZUKAN[baseId] ?? null,
   labels: {

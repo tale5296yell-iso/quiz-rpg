@@ -12,6 +12,7 @@ import { OUTCOME } from '../../../text/screens.ts'
 import { GenreIcon, Icon } from '../../components/Icon.tsx'
 import { MonsterFace } from '../../components/MonsterFace.tsx'
 import { Ruby } from '../../components/Ruby.tsx'
+import { Sentences } from '../../components/Sentences.tsx'
 import { TypeText } from '../../components/TypeText.tsx'
 import { Window } from '../../components/Window.tsx'
 import type { Cue, CueKind } from '../../effects/timeline.ts'
@@ -258,7 +259,7 @@ function Body({
   if (question !== null) {
     return (
       <p className="msg-q ruby-lines">
-        <Ruby text={question.text} mode={mode} />
+        <Sentences text={question.text} mode={mode} />
       </p>
     )
   }
@@ -339,7 +340,7 @@ function ResultBody({
       <div className="msg-xp">
         <Icon name="bulb" />
         <span className="ruby-lines">
-          <Ruby text={explanation} mode={mode} />
+          <Sentences text={explanation} mode={mode} />
         </span>
       </div>
     </>

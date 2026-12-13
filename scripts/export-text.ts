@@ -6,7 +6,7 @@ import { writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { isRubySeg, parseFurigana } from '../src/data/furigana.ts'
 import { type CatalogItem, PLACEHOLDER_SAMPLES, TEXT_CATALOG } from '../src/text/catalog.ts'
-import { fill } from '../src/text/entry.ts'
+import { say } from '../src/text/entry.ts'
 import { countLines, TEXT_LAYOUT } from '../src/text/layout.ts'
 import { isDirectRun } from './lib/cli.ts'
 
@@ -52,7 +52,7 @@ export function renderTextList(catalog: readonly CatalogItem[]): string {
         '|---|---|---|---|---|',
       )
     }
-    const text = fill(entry.text, PLACEHOLDER_SAMPLES)
+    const text = say(entry, PLACEHOLDER_SAMPLES)
     const { kanji, furigana } = views(text)
     const layout = TEXT_LAYOUT[entry.kind]
     const rows = `${countLines(text, layout.perLine, 'furigana')}／${countLines(text, layout.perLine, 'kanji')}（上限 ${layout.maxLines}）`

@@ -5,9 +5,9 @@
 import { isRubySeg, parseFurigana, type Seg } from '../data/furigana.ts'
 
 export type TextKind =
-  /** 吹き出し・メッセージ（2行まで） */
+  /** 吹き出し・メッセージ（1文ごとに行を変えて、3行まで） */
   | 'bubble'
-  /** 説明（呪文を覚えたときの説明など。3行まで） */
+  /** 説明（呪文を覚えたときの説明など。1文ごとに行を変えて、4行まで） */
   | 'note'
   /** 横幅いっぱいのボタン（1行） */
   | 'wide'
@@ -23,8 +23,8 @@ export type TextKind =
   | 'letter'
 
 export const TEXT_LAYOUT: Readonly<Record<TextKind, { perLine: number; maxLines: number }>> = {
-  bubble: { perLine: 16, maxLines: 2 },
-  note: { perLine: 16, maxLines: 3 },
+  bubble: { perLine: 16, maxLines: 3 },
+  note: { perLine: 16, maxLines: 4 },
   wide: { perLine: 15, maxLines: 1 },
   half: { perLine: 7, maxLines: 2 },
   label: { perLine: 16, maxLines: 1 },

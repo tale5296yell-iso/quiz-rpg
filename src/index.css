@@ -49,6 +49,15 @@ ruby rt {
   white-space: pre-line;
 }
 
+/* 1文ごとの改行（text/sentences.ts）を見せる */
+.ruby-break {
+  white-space: pre-line;
+}
+/* 窓に収まらないときは、行を変えずに続ける（ui/components/Sentences.tsx） */
+.ruby-flow .ruby-break {
+  white-space: normal;
+}
+
 /* 隠し操作の長押しで、文字の選択やメニューを出さない（D27） */
 .no-callout {
   -webkit-user-select: none;

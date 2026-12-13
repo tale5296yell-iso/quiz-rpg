@@ -103,7 +103,7 @@
 - 画面の文字は `src/text/` にふりがな記法（`{漢字|かんじ}`）で書く。コンポーネントに直書きしない。大人が漢字で書く語は漢字＋ふりがなで書き（漢字モードで大人が快適に読めるように。問題と同じ決まり）、子ども向けに短く。呪文の名前など、ゲームの中の名前は ひらがなのまま。
 - タップできる部分は縦56px以上。状態を色だけで示さない（〇×のマークや文字を添える）。
 - 演出の再生中は入力を受け付けない（二重回答を防ぐ）。`prefers-reduced-motion` を尊重する。
-- 文言は分かち書き（半角の空白で区切る）にし、種類ごとの1行の字数と行数の上限（`src/text/layout.ts`）に収める（`src/text/text.test.ts` が検査する）。
+- 文言は分かち書き（半角の空白で区切る）にし、種類ごとの1行の字数と行数の上限（`src/text/layout.ts`）に収める（`src/text/text.test.ts` が検査する）。**1文ごとに行を変える**（いその決定 2026-12-14。ゲーム全体）：吹き出し・説明・案内は `say` が、問題文と解説は `Sentences` が、図鑑の説明と物語は `breakSentences`（`src/text/sentences.ts`）が行を変える。文言に \n を手で書かない。
 - 画面で何を出すかの判断は、`src/ui/state/`・`src/ui/view/`・`src/ui/effects/` の純粋関数に書き、テストする。コンポーネントは表示に徹する。
 - 物語（M22）は本番に入れない。部品は `src/story/`、文は `src/text/story.ts`・`storyZukan.ts` に置き、`App.tsx` から `VITE_STORY` の印のあるときだけ動的 import で読む（静的に import してよいのは `src/story/`・`src/dev/`・テスト・スクリプトだけ）。いつ出すかは `src/ui/view/storyView.ts`。
 - 開発用の機能（`?debug` のパネルなど）と、その文言は `src/dev/` に置く。`src/dev/` は `App.tsx` から動的 import でだけ読む（本番のビルドに入れない。`pnpm check` の最後に検査する）。

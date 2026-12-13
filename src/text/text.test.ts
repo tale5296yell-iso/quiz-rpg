@@ -11,14 +11,16 @@ import type { CompanionSkillId } from '../game/types.ts'
 import { worldMap } from '../ui/view/mapView.ts'
 import { PLACEHOLDER_SAMPLES, TEXT_CATALOG } from './catalog.ts'
 import { BOSS_WHISTLE_LINE, CATCHPHRASE } from './companions.ts'
-import { fill, placeholdersOf } from './entry.ts'
+import { fill, placeholdersOf, say } from './entry.ts'
 import { countLines, TEXT_LAYOUT } from './layout.ts'
 import { COMPANION_SKILL_TEXT, companionSkillName, companionSkillNote } from './names.ts'
 import { MAP_UPCOMING } from './screens.ts'
+import { TIPS } from './tips.ts'
 
 const filled = TEXT_CATALOG.map((item) => ({
   ...item,
-  text: fill(item.entry.text, PLACEHOLDER_SAMPLES),
+  // 画面に出る形（1文ごとに行を変えた後）で確かめる
+  text: say(item.entry, PLACEHOLDER_SAMPLES),
 }))
 
 describe('画面の文言', () => {
@@ -47,6 +49,18 @@ describe('画面の文言', () => {
       return kanji.length === 0 ? [] : [`${item.key}: ${kanji.join('')}`]
     })
     expect(bare).toEqual([])
+  })
+
+  it('何行かにわたる文言は、文の終わりで行を変える（いその指摘 2026-12-14。「」の中は続ける）', () => {
+    expect(say(TIPS.skillFirst)).toBe(
+      'スキルが {使|つか}えるように なった！\n「OK!」の {顔|かお}を {押|お}そう',
+    )
+    const joined = filled.filter(
+      (item) =>
+        ['bubble', 'note', 'guide'].includes(item.entry.kind) &&
+        /[。！？] ?[^\s。！？」』]/u.test(item.text.replace(/「[^「」]*」/gu, '')),
+    )
+    expect(joined.map((item) => item.key)).toEqual([])
   })
 
   it('種類ごとの行数に、どちらの表示モードでも収まる', () => {

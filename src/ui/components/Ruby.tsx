@@ -44,5 +44,7 @@ export function Ruby({ text, mode }: RubyProps) {
       })}
     </>
   )
+  // 改行（breakSentences）のある文は、置き場所の決まりによらず行を変えて見せる
+  if (text.includes('\n')) return <bdi className="ruby-break">{body}</bdi>
   return furigana ? <bdi>{body}</bdi> : body
 }

@@ -123,7 +123,7 @@ Edit the attached image. Keep everything exactly the same: the same character, p
 **エイゴン・シシオウがうまくいった理由**：①ひと目で分かる形の動物（ひし形と尾、たてがみ） ②役の衣装は少なく大きく ③振り回す目印の道具が1つ（いかり、杖） ④攻めている瞬間・斜め・低いカメラ・手前を大きく ⑤かっこよさ先、かわいさ後
 **つまずいた理由**：四つ足で立つ・歩く形（横向きや正面の置物になりやすい）、顔の小さい動物、同じチャットの「編集」で比率やポーズを変えようとしたこと（編集は元の形を守るので、比率・ポーズを変えるときは新しいチャットで描き直す）。1回で4枚出してもらう1行（`Give me 4 different versions ...`）を足すと選べる
 
-**案（スレッドで渡した。オオカミは採用、6.1）**：エリア4＝トリケラトプス（えりに花と果物、頭を下げて突進）、エリア5＝二本足の老いた白オオカミの長（提灯の杖を振り抜く、腰に小樽。採用なら story.md 5章の「大きな老犬」を「老いた白オオカミ」に直す）。どちらも見本は shishiou-v2.jpg
+**案（スレッドで渡した。どちらも採用。オオカミは 6.1、トリケラトプスは 6.2）**：エリア4＝トリケラトプス（えりに花と果物、頭を下げて突進）、エリア5＝二本足の老いた白オオカミの長（提灯の杖を振り抜く、腰に小樽。採用なら story.md 5章の「大きな老犬」を「老いた白オオカミ」に直す）。どちらも見本は shishiou-v2.jpg
 
 ### 6.1 エリア5 ユキオサ：採用（2026-12-13）
 
@@ -149,3 +149,27 @@ Give me 4 different versions of this picture, each with a slightly different pos
 ```
 
 戦いの構えの絵に、目閉じ（にっこり）・やられ顔をのせると、1枚で見ると ちぐはぐに見える。ゲームでは目閉じは一瞬のまばたき、やられ顔は倒れる演出の中で出るので問題ない（ミケオンド・シシオウも同じ）。
+
+### 6.2 エリア4 カバロン：トリケラトプスで採用（2026-12-13）
+
+えりに花と果物を飾ったトリケラトプスを採用（いそ「最初のやつでいい」）。`kabaron-v2.jpg`・`-v2-blink.jpg`・`-v2-defeated.jpg` の3枚を PC の content/art/raw と プロジェクトファイル art/raw/ に置いた（未コミット）。2048×2048、体に青みなし、光の輪なし。幅÷高さは 0.91 と少し縦長（目安 1.0〜1.15）だが、戦闘での大きさ（`BOSS_FRAMING`）で合わせる。目閉じ・やられ顔は 4章の文のまま、顔の外は動いていない。
+
+試して見送ったこと：笑顔が人なつっこすぎるので「頭を下げて突進・険しい顔」に編集 → ポーズまで変わり、頭を下げて止まった置物になった。次に「ポーズはそのまま、顔だけ険しく」 → 眠そうなしかめ面で中途半端。果物の島の陽気なぬし（物語 4章「いちばん笑っていた場所」）には、最初の笑顔の絵が合うと判断。名前（カバロン）は動物に合わせて変える予定（保存名・`id` を変えるかは取り込みのマイルストーンで決める）。
+
+使った文（新しいチャット、見本は `shishiou-v2.jpg`。4枚のうち1枚を いそが選んだ）：
+
+```
+Use the attached image ONLY as a reference for the drawing style, the line quality, the shading and the dynamic energy. Draw a completely different character: do NOT copy the lion, its clothes or its pose.
+Style: hand-painted digital illustration for a fantasy RPG, soft cel shading, clean warm dark-brown outlines (not black), strong golden rim light, rich warm colors, a light painterly texture, simple readable shapes that still look good when small. No text, no letters, no logos, no UI, no watermark.
+Subject: a big triceratops, the cheerful king of a tropical fruit island, who loves fruit and parties more than anything. He must look COOL, POWERFUL and bold, like the main boss on the cover of an adventure game, with a mischievous charm that kids will love. Never scary.
+Anatomy: a real triceratops on four strong legs: a huge round bony frill behind the head, two long brow horns and one short nose horn, a parrot-like beak, a heavy body and a thick tail. Warm sunset-orange skin with darker reddish-brown stripes and a cream belly.
+Decorations (few and bold): the frill is decorated like a festival float with a ring of big red and yellow hibiscus flowers and a few tropical fruits (a pineapple, mangoes, bananas) tied along its edge; the horn tips are capped with gold; a hibiscus lei around the neck.
+Pose: a dynamic three-quarter front view at the moment he charges toward the viewer with his head lowered and his horns pointing forward, one front foot lifted high mid-stride, the body tilted on a diagonal, the tail swinging up behind. NOT from the side, NOT facing straight to the front, NOT symmetrical.
+Camera: low angle, close, strong foreshortening. His head, the big decorated frill, the horns and the lifted front foot are closest to the viewer and fill most of the picture; his body and tail are smaller behind the frill.
+Face: big, shining amber eyes with white highlights under strong brows, a wide, confident, mischievous grin on the beak, looking straight at the viewer. Easy to read even when very small.
+Strength level: the guardian of the fourth area of a sixteen-area adventure, a little bigger and mightier-looking than the third area's guardian, the lion king in the attached image.
+The head with the frill is about half of the figure height. Overall silhouette: about as wide as it is tall (no wider than 1.15 times its height). The face, the horns and the frill are in the upper two thirds of the figure. The whole character is inside the image, with a little empty space around it. Square 1:1 image.
+Do not use any blue, cyan or purple colors on the character or its decorations.
+Background: one flat, solid, pure blue color (#0050FF) only, the same color right up to the edges of the character. No glow or halo around the character, no gradient, no floor, no cast shadow, no dust, no effects, no other objects.
+Give me 4 different versions of this picture, each with a slightly different pose and camera angle.
+```

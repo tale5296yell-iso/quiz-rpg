@@ -15,6 +15,7 @@
 
 **直し方**（シシオウ v2 の成功と同じ形）
 
+- **ぬしの構図に物語の場面を無理に入れない**（いその指摘 2026-12-13）。分かりやすい「戦う構え・得意なことをしている瞬間」にする
 - 3体それぞれ別の「動きの瞬間」にする。カバロン＝跳びながら太鼓を打つ、ユキオサ＝吹雪の向かい風に体を倒して提灯を突き出す（story.md 5章の、吹雪の夜に父を見つけた場面）、ミケオンド＝片足で回って扇子で優勝者を指す（story.md 6章の、知恵比べ大会の司会）
 - 斜めの体・ひねり・左右非対称・低めのカメラ・手前の物を遠近で大きく
 - 頭は全身の約4割（シシオウの「顔が小さい」の反省）。持ち物を頭より上に上げない（上げると その分 体と顔が小さく描かれる）
@@ -28,40 +29,49 @@
 - Gemini：**新しいチャット**。添付は今の絵 `content/art/raw/kabaron.jpg` の1枚だけ（衣装と色の見本）
 - 保存する名前：`content/art/raw/kabaron-v2.jpg`
 
+**1回目の文（跳びながら太鼓を打つ）は失敗**（2026-12-13、いそ「太鼓を叩いているように見えない」。太鼓が腰で横向きになり、ばちが面に当たっていなかった）。太鼓を体の前にかかえ、面を上・手前に向け、ばちの先が面に当たった瞬間を書いた2回目の文：
+
 ```
 Use the attached image ONLY as a reference for the drawing style, the colors and the outfit of this character. Draw a completely new picture of the same character: do NOT copy its pose, its proportions or its camera angle.
 Style: hand-painted digital illustration for a fantasy RPG, soft cel shading, clean warm dark-brown outlines (not black), strong golden rim light, rich warm colors, a light painterly texture, simple readable shapes that still look good when small. No text, no letters, no logos, no UI, no watermark.
-Subject: the hippo drummer, boss of the tropical fruit island, at the climax of his drum performance. He must look POWERFUL, joyful and full of explosive energy, like a big boss who can shake the whole island with one beat. Cheerful and friendly, never scary.
-Pose: a dynamic three-quarter view, body twisted, NOT facing straight to the front and NOT symmetrical. He leaps up in a heavy, bouncy jump with his whole body tilted on a diagonal: one thick leg kicked up and bent, the other leg pushing off. His big round drum hangs at his hip on its rope and swings toward the viewer, drawn large by strong perspective. One arm swings a drumstick down hard onto the drum head in a big arc; the other arm is flung back behind his shoulder with the second drumstick, ready for the next beat. The fruit basket on his head tilts with the jump, and the leaf skirt and the flower lei fly up with the motion.
+Subject: a big, strong hippo drummer, the boss of a tropical fruit island, playing his drum with all his power. He must look POWERFUL, joyful and full of energy. Cheerful and friendly, never scary.
+Drum: one big round drum hangs in front of his belly from a strap over his shoulder, tilted so that its round drum head faces up and toward the viewer, clearly visible.
+Pose: a dynamic three-quarter view, body turned to one side, NOT facing straight to the front and NOT symmetrical. He stands in a wide, low stance like a sumo wrestler, one foot stamping down, his body leaning forward over the drum. His near arm brings a drumstick down hard so that its tip is touching the center of the drum head right now, at the moment of the beat. His other arm is pulled back at shoulder height with the second drumstick, ready to strike next. Both drumsticks clearly point at the drum.
 Camera: slightly low angle, strong foreshortening. The drum, the near hand and the head are closest to the viewer and the largest.
-Head: big and dominant, the head takes up about 40% of the picture. A huge, happy, wide-open laughing mouth with two small rounded tusks, bright shining eyes with dark pupils and white highlights, eyebrows raised with excitement.
-Body: heavy and strong, a big round belly but powerful arms and thick legs, like a sumo champion. Not a mascot costume.
+Head: big and dominant, the head takes up about 40% of the picture. A huge, happy, wide-open laughing mouth with two small rounded tusks, bright shining eyes with dark pupils and white highlights, eyes looking at the viewer.
+Body: heavy and strong, a big round belly but powerful arms and thick legs. Not a mascot costume.
 Outfit: keep his outfit from the attached image (the red vest with gold trim, the hibiscus flower lei, the gold arm bands, the gold belt and the green leaf skirt, the basket of tropical fruit on his head).
 Strength level: the guardian of the fourth area of a sixteen-area adventure, a little mightier and bigger-looking than the third area's guardian, a fierce lion king.
-Overall silhouette: a strong diagonal shape, about as wide as it is tall (no wider than 1.15 times its height). The head, the face and the hands with their items are in the upper two thirds of the figure; nothing is raised higher than the top of the head. The whole character is inside the image, with a little empty space around it. Square 1:1 image.
+Overall silhouette: about as wide as it is tall (no wider than 1.15 times its height). The head, the face, the drum and the hands are in the upper two thirds of the figure; nothing is raised higher than the top of the head. The whole character is inside the image, with a little empty space around it. Square 1:1 image.
 Do not use any blue, cyan or purple colors on the character or its gear; shade white or cream parts with warm cream.
-Background: one flat, solid, pure blue color (#0050FF) only. No gradient, no floor, no cast shadow, no dust, no snow, no effects, no other objects.```
+Background: one flat, solid, pure blue color (#0050FF) only. No gradient, no floor, no cast shadow, no dust, no effects, no other objects.
+```
 
 ## 2. ユキオサ（エリア5、雪山の村）
 
 - Gemini：**新しいチャット**。添付は今の絵 `content/art/raw/yukiosa.jpg` の1枚だけ（衣装と色の見本）
 - 保存する名前：`content/art/raw/yukiosa-v2.jpg`
 
+**1回目の文（吹雪の向かい風で提灯を突き出して呼ぶ）は失敗**（2026-12-13、いそ「誰かを呼んでるの？ 物語を変に意識しなくてもいい」）。挑戦者を迎え撃つ構えにした2回目の文：
+
 ```
 Use the attached image ONLY as a reference for the drawing style, the colors and the outfit of this character. Draw a completely new picture of the same character: do NOT copy its pose, its proportions or its camera angle.
 Style: hand-painted digital illustration for a fantasy RPG, soft cel shading, clean warm dark-brown outlines (not black), strong golden rim light, rich warm colors, a light painterly texture, simple readable shapes that still look good when small. No text, no letters, no logos, no UI, no watermark.
-Subject: the old St. Bernard dog, chief of the snowy mountain village, who rescues travelers lost in blizzards. He must look STRONG, brave and reliable, like a legendary mountain rescuer, wise and kind. Never scary.
-Pose: a dynamic three-quarter view, NOT facing straight to the front and NOT symmetrical. He strides forward against a strong blizzard wind, leaning his whole body deep into the wind on a diagonal, one big boot stepping forward toward the viewer. His near arm thrusts the glowing paper lantern far forward toward the viewer, drawn very large by strong perspective, its warm light falling on his face. His other arm is raised in front of his chest against the wind, its paw half open as if calling out "Over here!". His long scarf, the hem of his quilted coat and his long ears and fur are all blown straight back behind him by the wind.
-Camera: low angle looking slightly up at him, strong foreshortening. The lantern, the near paw and the head are closest to the viewer and the largest; the back leg is smaller and further away.
-Head: big and dominant, the head takes up about 40% of the picture. Determined, kind eyes under thick eyebrows narrowed against the wind, mouth open as he calls out, a strong jaw.
-Body: big, broad and sturdy, a powerful old dog with thick shoulders. Not a mascot costume.
+Subject: a big old St. Bernard dog, the chief and guardian of a snowy mountain village, ready to face a challenger. He must look STRONG, dignified and reliable, like a legendary mountain guardian, wise and kind. Never scary.
+Pose: a dynamic three-quarter view, body turned to one side, NOT facing straight to the front and NOT symmetrical. He stands firmly in a wide, braced stance, leaning slightly forward with his shoulders squared, like a strong guardian blocking the mountain path. His near arm holds the glowing paper lantern out in front of him at chest height, toward the viewer, its warm light falling on his face. His other paw is a big clenched fist held in front of his chest, ready. His long scarf and the hem of his quilted coat flutter in the mountain wind.
+Camera: low angle looking slightly up at him, strong foreshortening, so he looks big and mighty. The lantern, the near paw and the head are closest to the viewer and the largest.
+Head: big and dominant, the head takes up about 40% of the picture. He looks straight at the viewer with a confident, kind, determined grin, thick eyebrows slightly lowered, a strong jaw.
+Body: big, broad and sturdy, a powerful old dog with thick shoulders and big paws. Not a mascot costume.
 Outfit: keep his outfit from the attached image (the red quilted coat with gold trim, the long cream knitted scarf, the small wooden barrel hung at his neck, the brown boots, the paper lantern).
 Strength level: the guardian of the fifth area of a sixteen-area adventure, more imposing and powerful-looking than the fourth area's guardian, a big hippo drummer.
-Overall silhouette: a strong diagonal shape, about as wide as it is tall (no wider than 1.15 times its height). The head, the face and the hands with their items are in the upper two thirds of the figure; nothing is raised higher than the top of the head. The whole character is inside the image, with a little empty space around it. Square 1:1 image.
+Overall silhouette: about as wide as it is tall (no wider than 1.15 times its height). The head, the face, the lantern and the hands are in the upper two thirds of the figure; nothing is raised higher than the top of the head. The whole character is inside the image, with a little empty space around it. Square 1:1 image.
 Do not use any blue, cyan or purple colors on the character or its gear; shade white or cream parts with warm cream.
-Background: one flat, solid, pure blue color (#0050FF) only. No gradient, no floor, no cast shadow, no dust, no snow, no effects, no other objects.```
+Background: one flat, solid, pure blue color (#0050FF) only. No gradient, no floor, no cast shadow, no dust, no snow, no effects, no other objects.
+```
 
 ## 3. ミケオンド（エリア6、お祭りの町）
+
+- **結果（2026-12-13）**：いそ「違和感ない」。`mikeondo-v2.jpg` として採用（2048×2048、幅÷高さ 1.04、顔・扇子・鈴は上の3分の2、青みなし）
 
 - Gemini：**新しいチャット**。添付は今の絵 `content/art/raw/mikeondo.jpg` の1枚だけ（衣装と色の見本）
 - 保存する名前：`content/art/raw/mikeondo-v2.jpg`

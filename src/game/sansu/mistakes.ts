@@ -68,6 +68,21 @@ function sameOnes(x: number, values: readonly number[]): number[] {
   return values.filter((v) => Number.isInteger(v) && v % BASE === x % BASE)
 }
 
+/** 桁数が正解と同じものだけ残す（桁の数だけで外せないように。★3 のわり算） */
+function sameDigits(x: number, values: readonly number[]): number[] {
+  return values.filter((v) => v > 0 && String(v).length === String(x).length)
+}
+
+/**
+ * 先に入れる よくあるまちがい（罠）。2桁 × 1桁は、1の位が正解と同じもの
+ * （くり上がりの忘れ・±10）を入れて、1の位の九九だけで選べないようにする（2026-12-13）
+ */
+export function mistakeKeys(spec: SansuSpec): number[] {
+  if (spec.kind !== 'mul' || spec.a < BASE) return []
+  const x = answerOf(spec)
+  return [multiplyWithoutCarry(spec.a, spec.b), x + BASE, x - BASE]
+}
+
 /** 計算ミスの候補（重複や不正な値を含んでよい。選ぶ側で除く） */
 export function mistakeCandidates(spec: SansuSpec): number[] {
   const x = answerOf(spec)
@@ -81,6 +96,7 @@ export function mistakeCandidates(spec: SansuSpec): number[] {
     case 'sub':
       return [...near, subtractWithoutBorrow(spec.a, spec.b), spec.a + spec.b]
     case 'mul':
+      // かけ算をたし算にしてしまう（a + b）は、2桁 × 1桁では ひと目で外せるので九九だけ
       return [
         ...near,
         multiplyWithoutCarry(spec.a, spec.b),
@@ -88,10 +104,15 @@ export function mistakeCandidates(spec: SansuSpec): number[] {
         x - spec.a,
         x + spec.b,
         x - spec.b,
-        spec.a + spec.b,
+        ...(spec.a < BASE ? [spec.a + spec.b] : []),
       ]
-    case 'div':
-      return [...near, spec.a - spec.b, spec.b]
+    case 'div': {
+      // 十の位の あまりを下ろし忘れる（84 ÷ 6 → 10）。わる数・a − b は商と桁が合わず ひと目で外せるので使わない。
+      // 正解と同じ桁数のものだけ残す（2026-12-13）
+      const dropRemainder =
+        Math.floor(Math.floor(spec.a / BASE) / spec.b) * BASE + Math.floor((spec.a % BASE) / spec.b)
+      return sameDigits(x, [...near, dropRemainder, x + spec.b, x - spec.b])
+    }
     case 'decimalAdd':
       // 小数点の位置ちがい（10倍・10分の1）も、よくあるミス
       return [...near, addWithoutCarry(spec.a, spec.b), spec.a - spec.b, x * TENTHS, x / TENTHS]
@@ -189,7 +210,13 @@ export function pickWrongValues(
   spec: SansuSpec,
   maxRetries: number,
 ): RngResult<readonly [number, number, number]> {
-  return pickWrongNumbers(rng, answerOf(spec), mistakeCandidates(spec), [], maxRetries)
+  return pickWrongNumbers(
+    rng,
+    answerOf(spec),
+    mistakeCandidates(spec),
+    mistakeKeys(spec),
+    maxRetries,
+  )
 }
 
 /**

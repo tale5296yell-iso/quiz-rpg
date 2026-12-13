@@ -97,7 +97,7 @@ function expectedPuzzleAnswer(spec: PuzzleSpec): string {
   }
   switch (spec.kind) {
     case 'seqStep':
-      return String(spec.first + 4 * spec.step)
+      return String(spec.first + (spec.nth - 1) * spec.step)
     case 'seqGrow': {
       // 1, 2, 4, 7, 11 の次（差は gap, gap+1, …）
       let v = spec.first
@@ -237,6 +237,33 @@ describe.each(STARS)('★%i の生成器（1万件）', (stars: Stars) => {
     for (const count of ranks) {
       expect(count / counted).toBeGreaterThanOrEqual(0.15)
       expect(count / counted).toBeLessThanOrEqual(0.35)
+    }
+  })
+})
+
+describe('★3 は★2 と重ならない（2026-12-13、「6 ÷ 2」が★3で出た指摘）', () => {
+  it('わり算は商が 12〜19、かけ算は くり上がりのある 2桁 × 1桁、並びは8番目以降、曜日は15日後以降', () => {
+    let rng = seedRng(3013)
+    for (let i = 0; i < N; i++) {
+      const { question, spec, next } = generateSansu(rng, 3, BALANCE)
+      rng = next
+      if (spec.kind === 'div') {
+        expect(spec.b).toBeGreaterThanOrEqual(3)
+        expect(spec.a / spec.b).toBeGreaterThanOrEqual(12)
+        expect(spec.a / spec.b).toBeLessThanOrEqual(19)
+        // わる数や3桁の数など、桁の数だけで外せる選択肢がない
+        for (const w of question.wrong) expect(w).toHaveLength(2)
+      }
+      if (spec.kind === 'mul') {
+        expect(spec.a).toBeGreaterThanOrEqual(12)
+        expect(spec.a % 10).not.toBe(0)
+        expect(spec.a % 11).not.toBe(0)
+        expect(spec.b).toBeGreaterThanOrEqual(3)
+        expect((spec.a % 10) * spec.b).toBeGreaterThanOrEqual(10)
+        expect(question.wrong).not.toContain(String(spec.a + spec.b))
+      }
+      if (spec.kind === 'seqStep') expect(spec.nth).toBeGreaterThanOrEqual(8)
+      if (spec.kind === 'weekday') expect(spec.days).toBeGreaterThanOrEqual(15)
     }
   })
 })

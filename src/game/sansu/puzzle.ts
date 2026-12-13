@@ -8,8 +8,13 @@ import { pickWrongNumbers } from './mistakes.ts'
 import type { SansuText } from './spec.ts'
 
 export type PuzzleSpec =
-  /** 同じだけふえる並び（4つ見せて、5つ目） */
-  | { readonly kind: 'seqStep'; readonly first: number; readonly step: number }
+  /** 同じだけふえる並び（4つ見せて、nth 番目。2026-12-13 に「5つ目」から改めた） */
+  | {
+      readonly kind: 'seqStep'
+      readonly first: number
+      readonly step: number
+      readonly nth: number
+    }
   /** ふえ方が1ずつ大きくなる並び（5つ見せて、6つ目） */
   | { readonly kind: 'seqGrow'; readonly first: number; readonly gap: number }
   /** 前の2つをたす並び（6つ見せて、7つ目） */
@@ -186,7 +191,7 @@ function smallAngle(degrees: number): number {
 export function puzzleAnswer(spec: PuzzleSpec): number {
   switch (spec.kind) {
     case 'seqStep':
-      return spec.first + spec.step * SHOWN_TERMS.seqStep
+      return spec.first + spec.step * (spec.nth - 1)
     case 'seqGrow':
       return last(growTerms(spec.first, spec.gap, SHOWN_TERMS.seqGrow + 1))
     case 'seqFib':
@@ -302,8 +307,8 @@ export function renderPuzzle(spec: PuzzleSpec): SansuText {
     case 'seqStep': {
       const terms = stepTerms(spec.first, spec.step, SHOWN_TERMS.seqStep)
       return {
-        text: `${list(terms)}、□　${ask}`,
-        explanation: `${spec.step}ずつ ふえて いる。${last(terms)} + ${spec.step} = ${x}`,
+        text: `${list(terms)}、… と {同|おな}じだけ ふえる。${spec.nth}{番目|ばんめ}の {数|かず}は？`,
+        explanation: `1{番目|ばんめ}から ${spec.nth - 1}{回|かい} ふえる。${spec.first} + ${spec.step} × ${spec.nth - 1} = ${x}`,
       }
     }
     case 'seqGrow': {
@@ -458,7 +463,8 @@ export function puzzleTraps(spec: PuzzleSpec): number[] {
   const x = puzzleAnswer(spec)
   switch (spec.kind) {
     case 'seqStep':
-      return [x + 1]
+      // ふえる回数を nth 回と数える（植木算と同じ まちがい）
+      return [x + spec.step]
     case 'seqGrow':
       // ふえ方を大きくし忘れる
       return [x - 1]

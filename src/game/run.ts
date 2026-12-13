@@ -87,6 +87,8 @@ export type ActionBody =
       readonly seed: number
       /** つれていく仲間（3匹まで。ステージの札で選ぶ。M19 の D10） */
       readonly party: readonly string[]
+      /** 最初の相手（物語で、勝った後に話す子。M22）。そのステージの子でなければ、ないのと同じ */
+      readonly firstZako?: string
     }
   /** 修行を始める（ステージ一覧から。run がなく、ぬしに勝っていて、金の はねがあるときだけ。M21 の D2） */
   | {
@@ -108,9 +110,9 @@ export type ActionBody =
    * 今のステージの頭から（ザコに負けた後。ボスに負けた後の「さいごの ステージの はじめから」）。
    * 修行では、負けた相手から続ける（M21 の D2）
    */
-  | { readonly type: 'restartStage' }
+  | { readonly type: 'restartStage'; readonly firstZako?: string }
   /** ステージクリアの後、次のステージの頭へ */
-  | { readonly type: 'nextStage' }
+  | { readonly type: 'nextStage'; readonly firstZako?: string }
   /** 呼び笛を吹く（ステージ一覧から。run がないときだけ。seed は画面が作る。M20 の D3） */
   | { readonly type: 'blowWhistle'; readonly areaId: string; readonly seed: number }
   /** 1回目の笛（母の窓から。かけらを使わない。森のステージ1のクリアの後。M20 の D7） */
@@ -156,7 +158,15 @@ function apply(save: Save, action: Action, ctx: GameContext): Outcome | null {
   if (action.type === 'firstWhistle') return firstWhistle(save, action.seed, ctx)
   if (action.type === 'startStage') {
     return run === null
-      ? startStage(save, action.areaId, action.stageIndex, action.seed, action.party, ctx)
+      ? startStage(
+          save,
+          action.areaId,
+          action.stageIndex,
+          action.seed,
+          action.party,
+          action.firstZako,
+          ctx,
+        )
       : null
   }
   if (action.type === 'startTraining') {
@@ -199,7 +209,7 @@ function apply(save: Save, action: Action, ctx: GameContext): Outcome | null {
       const stageClear = isStageClearScene(save, area)
       // 修行クリア：出る（exit）だけ。next を通すと、相手のいないフィールドで行き止まりになる（M21 の D2）
       if (isTrainingClearScene(save)) return null
-      if (stageClear) return action.type === 'nextStage' ? nextStage(c) : null
+      if (stageClear) return action.type === 'nextStage' ? nextStage(c, action.firstZako) : null
       if (action.type !== 'next') return null
       // ザコならフィールド、ボスならエリアを終える（クリアの反映は won に入るときに済んでいる）
       return battle.isBoss
@@ -208,7 +218,7 @@ function apply(save: Save, action: Action, ctx: GameContext): Outcome | null {
     }
     case 'lost':
       if (action.type === 'retryBoss' && battle.isBoss) return retryBoss(c)
-      if (action.type === 'restartStage') return restartStage(c)
+      if (action.type === 'restartStage') return restartStage(c, action.firstZako)
       return null
   }
 }
@@ -298,6 +308,7 @@ function startStage(
   stageIndex: number,
   seed: number,
   party: readonly string[],
+  firstZako: string | undefined,
   ctx: GameContext,
 ): Outcome | null {
   const area = ctx.index.areaById.get(areaId)
@@ -315,7 +326,7 @@ function startStage(
     ...save,
     progress: { ...save.progress, lastAreaId: areaId, party: [...party] },
   }
-  return beginStage(entered, area, stageIndex, seedRng(seed), [], ctx)
+  return beginStage(entered, area, stageIndex, seedRng(seed), [], firstZako, ctx)
 }
 
 /**
@@ -328,9 +339,11 @@ function beginStage(
   stageIndex: number,
   rng: RngState,
   recentQuestionIds: readonly string[],
+  firstZako: string | undefined,
   ctx: GameContext,
 ): Outcome | null {
-  const [zakoIds, r1] = pickZakoIds(rng, save, area, stageIndex, ctx)
+  const [picked, r1] = pickZakoIds(rng, save, area, stageIndex, ctx)
+  const zakoIds = withFirstZako(picked, firstZako, save, area, stageIndex, ctx)
   if (zakoIds[0] === undefined) return null
   const memberIds = stagePartyIds(
     save.progress.party,
@@ -450,6 +463,31 @@ function pickZakoIds(
   return [tutorialId === null ? chosen : [tutorialId, ...chosen], state]
 }
 
+/**
+ * 決めた子を最初の相手にする（M22）。もう並びにいれば前へ、いなければ1体と入れ替える（レアモンスターは残す）。
+ * 乱数は引かないので、指定がなければ並びも乱数の流れも変わらない。仲間になる知恵比べのあるステージでは何もしない
+ */
+function withFirstZako(
+  zakoIds: readonly string[],
+  first: string | undefined,
+  save: Save,
+  area: Area,
+  stageIndex: number,
+  ctx: GameContext,
+): string[] {
+  const here =
+    first !== undefined &&
+    ctx.index.monsterById.has(first) &&
+    stageAt(area, stageIndex)?.monsterIds.includes(first) === true
+  if (!here || zakoIds.length === 0 || tutorialZakoId(save, area, stageIndex) !== null)
+    return [...zakoIds]
+  // 場所をゆずるのは、その子自身か、レアでない最後の1体
+  const own = zakoIds.indexOf(first)
+  const common = zakoIds.findLastIndex((id) => id !== area.rareMonsterId)
+  const slot = own >= 0 ? own : Math.max(0, common)
+  return [first, ...zakoIds.filter((_, i) => i !== slot)]
+}
+
 function advance(save: Save, run: RunState, area: Area, ctx: GameContext): Outcome | null {
   if (runZakoDone(run)) {
     // 最後のステージならボス。ほかのステージ・修行はクリアで止まっている（ここには来ない）
@@ -478,17 +516,33 @@ function retryBoss(c: BattleCtx): Outcome {
  * 今のステージの頭から（負けた後）。修行では、負けた相手から続ける（倒した数・相手の並びはそのまま。
  * 頭からにすると、はね1まいで いくらでも経験値が取れるため。M21 の D2）
  */
-function restartStage(c: BattleCtx): Outcome | null {
+function restartStage(c: BattleCtx, firstZako: string | undefined): Outcome | null {
   const index = stageNumber(c.run)
   if (index === null) return retryBoss(c)
-  return beginStage(c.save, c.area, index, c.run.rngState, c.run.recentQuestionIds, c.ctx)
+  return beginStage(
+    c.save,
+    c.area,
+    index,
+    c.run.rngState,
+    c.run.recentQuestionIds,
+    firstZako,
+    c.ctx,
+  )
 }
 
 /** ステージクリアの後、次のステージの頭へ。直近の問題は引き継ぐ（同じ問題が続かないように） */
-function nextStage(c: BattleCtx): Outcome | null {
+function nextStage(c: BattleCtx, firstZako: string | undefined): Outcome | null {
   const index = stageNumber(c.run)
   if (index === null) return null
-  return beginStage(c.save, c.area, index + 1, c.run.rngState, c.run.recentQuestionIds, c.ctx)
+  return beginStage(
+    c.save,
+    c.area,
+    index + 1,
+    c.run.rngState,
+    c.run.recentQuestionIds,
+    firstZako,
+    c.ctx,
+  )
 }
 
 // ── 戦闘 ──

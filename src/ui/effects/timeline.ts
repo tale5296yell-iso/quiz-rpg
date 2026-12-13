@@ -104,6 +104,8 @@ export type Cue = {
   readonly typed: boolean
   /** 相手がエリアのレアモンスター（金の「！」・きらめき・あらわれた の文と音。M16 の D3） */
   readonly rare: boolean
+  /** 道中の会話で止まった所から、また歩きだす（M22。物語のある版だけ） */
+  readonly onward?: true
 }
 
 type Values = {

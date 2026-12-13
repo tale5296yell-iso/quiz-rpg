@@ -68,12 +68,15 @@ import {
   entryScene,
   letterTip,
   mapTop,
+  onwardCue,
   prologueArtTip,
   prologueScene,
+  roadAfter,
   roadBefore,
   type StoryScene,
   sceneId,
   sceneTip,
+  withTalker,
 } from './ui/view/storyView.ts'
 import { firstWhistlePrompt, whistleResultView } from './ui/view/whistleView.ts'
 
@@ -136,6 +139,8 @@ export function App() {
   } | null>(null)
   /** メニューの［はじまりの お話］で、プロローグを見返している */
   const [replay, setReplay] = useState(false)
+  /** 道中の会話を終えて、止まった所からまた歩きだすステージ（次に何かを選ぶまで） */
+  const [onward, setOnward] = useState<{ areaId: string; stageIndex: number } | null>(null)
   /** プロローグを見終えて、地図へ下りてくる演出の間（M22） */
   const [arriving, setArriving] = useState(false)
 
@@ -259,6 +264,10 @@ export function App() {
   useSfx(state, playback.cue, playback.cueIndex)
   const screen = screenOf(state, playback.playing)
   useBgm(state, screen, playback.cue)
+  // プレイヤーを作る間に、プロローグの曲を用意しておく（M22）
+  useEffect(() => {
+    if (screen === 'create') story?.prepare()
+  }, [story, screen])
   // 呼び笛（M20 の D7・D9）：結果がまだ見られていなければ演出を重ねる。地図・ステージ一覧では、1回目の笛の窓
   const whistle =
     save === null || ctx === null ? null : whistleResultView(save, state.whistleSeen, ctx)
@@ -304,15 +313,21 @@ export function App() {
   // プレイヤーを選ぶ前の画面は ふりがな なし（M10 でユーザーが決めた）
   const mode = save?.profile.display ?? 'kanji'
   /** ステージを始める行動の前に、道中の場面があれば、行動を預かって場面を出す（D3 の B） */
-  const dispatchUi = (action: AppAction) => {
+  const dispatchUi = (sent: AppAction) => {
+    let action = sent
     if (action.type === 'game' && story !== null && save !== null && ctx !== null) {
       // 切り替えの途中の行動は、今までどおり捨てる
       if (held !== null || transition.phase !== null) return
-      const road = roadBefore(save, action.bodies, ctx, story.has)
+      const { has, talker } = story
+      action = { ...action, bodies: withTalker(save, action.bodies, ctx, has, talker) }
+      const road =
+        roadBefore(save, action.bodies, ctx, has, talker) ??
+        roadAfter(save, action.bodies, ctx, has, talker)
       if (road !== null) {
         setHeld({ scene: road, action })
         return
       }
+      setOnward(null)
     }
     transition.dispatch(action)
   }
@@ -333,6 +348,10 @@ export function App() {
       dispatch({ type: 'storyPlayed', key: playKey(save) })
     if (held !== null) {
       setHeld(null)
+      // 会話の前に歩いて着いた道中だけ（勝った後の会話なら、いつもの歩き）
+      const { scene: road } = held
+      if (road.kind === 'road' && story?.talker(road.areaId, road.stageIndex) === null)
+        setOnward(road)
       // 会話の背景と、歩きだす道は同じ絵。暗転をはさまず、そのまま続ける
       transition.cut(held.action)
     }
@@ -362,7 +381,7 @@ export function App() {
       ...base,
       save,
       ctx,
-      cue: playback.cue,
+      cue: onward === null ? playback.cue : onwardCue(playback.cue, onward),
       cueIndex: playback.cueIndex,
       cueStartedAt: playback.cueStartedAt,
       revealed: playback.revealed,

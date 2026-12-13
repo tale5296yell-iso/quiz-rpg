@@ -5,9 +5,9 @@ import { DRUMS, INSTRUMENTS } from './instruments.ts'
 import { parsePart } from './score.ts'
 import { AREA_TRACKS, loopSeconds, NEXT_TRACKS, TRACK_IDS, TRACKS, totalSeconds } from './tracks.ts'
 
-/** 1周の長さの範囲（秒）。上限はメモリのため（モノラル 22kHz で 1曲 約3.5MB まで。D1） */
+/** 1周の長さの範囲（秒）。上限はメモリのため（モノラル 22kHz で 1曲 約4.8MB まで。D1。いちばん長いのは、ゆっくりした家の曲） */
 const MIN_LOOP_SECONDS = 10
-const MAX_LOOP_SECONDS = 40
+const MAX_LOOP_SECONDS = 55
 /** 音の高さの範囲（C1〜C7） */
 const LOWEST = 24
 const HIGHEST = 96

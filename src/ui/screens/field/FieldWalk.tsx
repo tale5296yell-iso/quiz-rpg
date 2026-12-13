@@ -6,17 +6,17 @@ import type { CSSProperties } from 'react'
 import { ART_URLS } from '../../../data/load.ts'
 import type { Save } from '../../../data/saveSchema.ts'
 import type { GameContext } from '../../../game/context.ts'
-import { runHasBoss, stageNumber, stageOfRun } from '../../../game/stages.ts'
+import { stageNumber, stageOfRun } from '../../../game/stages.ts'
 import type { DisplayMode } from '../../../game/types.ts'
 import { say } from '../../../text/entry.ts'
 import { FIELD } from '../../../text/field.ts'
-import { STAGE, TRAINING } from '../../../text/screens.ts'
+import { TRAINING } from '../../../text/screens.ts'
 import { Ruby } from '../../components/Ruby.tsx'
 import { Window } from '../../components/Window.tsx'
 import type { Cue } from '../../effects/timeline.ts'
-import { areaSheetArt, monsterArtView } from '../../view/artView.ts'
-import { themeOf } from '../map/AreaSheet.tsx'
+import { monsterArtView } from '../../view/artView.ts'
 import { FieldStage } from './FieldStage.tsx'
+import { StageCard } from './StageCard.tsx'
 
 type Props = {
   readonly save: Save
@@ -43,16 +43,6 @@ export function FieldWalk({ save, ctx, cue, cueIndex, mode }: Props) {
   const boss = kind === 'walkBoss' || kind === 'lair'
   const stage = area === undefined ? undefined : stageOfRun(area, run)
   const index = stageNumber(run)
-  const lastStage = area !== undefined && runHasBoss(area, run)
-  // ステージの札は、エリアの窓と同じ絵を使う（エリアの雰囲気に合わせる。M16 の実機の指摘）
-  const theme = area === undefined ? null : themeOf(area.id)
-  const cardArt = areaSheetArt(area, ctx.content.art, ART_URLS)
-  const stageLabel =
-    index === null
-      ? say(TRAINING.name)
-      : lastStage
-        ? say(STAGE.bossStage)
-        : say(STAGE.name, { n: index + 1 })
   // 出会いの影絵（M16 の実機の指摘：光る目をやめ、出てくるモンスター本人の形の影を見せる）
   const monster = ctx.index.monsterById.get(
     run.battle?.monsterId ?? (boss && area !== undefined ? area.bossId : ''),
@@ -74,7 +64,7 @@ export function FieldWalk({ save, ctx, cue, cueIndex, mode }: Props) {
         nextIndex={run.defeatedCount}
         catalog={ctx.content.art}
         mode={mode}
-        motion={MOTION[kind] ?? ''}
+        motion={cue.onward === true ? 'fw-walk-on' : (MOTION[kind] ?? '')}
         focus={kind === 'encounter' ? 'encounter' : 'vanish'}
         overlay={({ vanish, encounter }) => (
           <>
@@ -176,25 +166,7 @@ export function FieldWalk({ save, ctx, cue, cueIndex, mode }: Props) {
         ) : null}
         {/* ステージに入ったときの札（看板のように出て、消える） */}
         {kind === 'walkIn' ? (
-          <div
-            className={`fw-stage-card ${lastStage ? 'fw-stage-card-boss' : ''} ${
-              cardArt === null || theme === null ? '' : `fw-card-art at-${theme}`
-            }`}
-            style={
-              cardArt === null
-                ? undefined
-                : ({ '--sheet-url': `url(${cardArt.url})` } as CSSProperties)
-            }
-          >
-            <span className="fw-stage-card-no">
-              <Ruby text={stageLabel} mode={mode} />
-            </span>
-            {stage?.name !== undefined ? (
-              <span className="fw-stage-card-name">
-                <Ruby text={stage.name} mode={mode} />
-              </span>
-            ) : null}
-          </div>
+          <StageCard area={area} index={index} catalog={ctx.content.art} mode={mode} />
         ) : null}
         <div className="field-hud">
           <Window className="msg field-msg" boss={boss} ariaLive="polite">

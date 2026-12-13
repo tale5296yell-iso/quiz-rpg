@@ -6,7 +6,7 @@ import type { Area } from '../../data/schema.ts'
 import type { GameContext } from '../../game/context.ts'
 import type { DisplayMode } from '../../game/types.ts'
 import type { GuardOptions } from '../effects/useInputGuard.ts'
-import type { StoryScene } from '../view/storyView.ts'
+import type { StoryScene, TalkerOf } from '../view/storyView.ts'
 
 /** 入力止め（App の guard と同じ形） */
 export type StoryGuard = (fn: () => void, options?: GuardOptions) => () => void
@@ -58,8 +58,12 @@ export type LetterBookProps = {
 
 /** 物語の部品と文（src/story/index.tsx が作る） */
 export type StoryUi = {
+  /** プロローグの曲を先に作っておく（プレイヤーを作る画面で呼ぶ） */
+  readonly prepare: () => void
   /** その場面の文があるか（なければ場面を出さない） */
   readonly has: (scene: StoryScene) => boolean
+  /** 道中で話すモンスター（その子を最初の相手にし、勝った後に話す） */
+  readonly talker: TalkerOf
   /** 手紙があるエリアか */
   readonly hasLetter: (areaId: string) => boolean
   /** 場面（プロローグ・エリアの入り口・道中・知恵比べ・ぬしの前） */

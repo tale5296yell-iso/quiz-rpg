@@ -15,6 +15,7 @@ export const TRACK_IDS = [
   'battle',
   'boss',
   'clear',
+  'home',
 ] as const
 export type TrackId = (typeof TRACK_IDS)[number]
 
@@ -591,6 +592,43 @@ const CLEAR: TrackDef = {
   ],
 }
 
+// ---- 家：プロローグ（M22。ニ長調・72bpm）。タイトルの主題を、オルゴールのようなチェレスタ（前半）と、低めの笛（後半）で
+// ゆっくり奏でる。太鼓も金管もない。家で聞こえていた小さな旋律が、丘の上の題の所で、タイトルの曲として大きく鳴る ----
+const HOME_PROG = 'D | Bm | G | A | D | F#m | G | A | Bb | C | D | Bm | Em | G | A | A'
+const HOME_FIRST = joinParts(
+  'D5 - - - A5 - F#5 A5',
+  'D6 - - - - - C#6 B5',
+  'B5 - - A5 G5 - D5 -',
+  'E5 - - - - - . .',
+  'F#5 - - - A5 - D6 -',
+  'C#6 - - - - - B5 A5',
+  'B5 - - - D6 - - B5',
+  'A5 - - - - - . .',
+)
+const HOME_SECOND = joinParts(
+  'D6 - - - F6 - - D6',
+  'E6 - - - - - C6 -',
+  'F#6 - - - - - - -',
+  'D6 - - - B5 - - -',
+  'G5 - - - B5 - E6 -',
+  'D6 - - - - - B5 -',
+  'C#6 - - - E6 - - -',
+  'A5 - - - - - . .',
+)
+const HOME: TrackDef = {
+  bpm: 72,
+  stepsPerBar: S,
+  bars: 16,
+  parts: [
+    { inst: 'celesta', gain: 0.34, notes: joinParts(HOME_FIRST, rest(8, S)) },
+    { inst: 'flute', gain: 0.36, notes: joinParts(rest(8, S), transpose(HOME_SECOND, -12)) },
+    { inst: 'celesta', gain: 0.12, notes: joinParts(rest(8, S), HOME_SECOND) },
+    { inst: 'harp', gain: 0.2, notes: chordPart(HOME_PROG, S, '1 5 8 10 12 10 8 5', 3) },
+    { inst: 'strings', gain: 0.09, notes: chordPart(HOME_PROG, S, 'chord - - - - - - -', 3) },
+    { inst: 'bass', gain: 0.22, notes: chordPart(HOME_PROG, S, '1 - - - - - - -', 2) },
+  ],
+}
+
 /** 同じ1小節を n 回くり返す */
 function repeatBar(bar: string, bars: number): string {
   return Array.from({ length: bars }, () => bar).join(' | ')
@@ -605,6 +643,7 @@ export const TRACKS: Readonly<Record<TrackId, TrackDef>> = {
   battle: BATTLE,
   boss: BOSS,
   clear: CLEAR,
+  home: HOME,
 }
 
 /** エリアの曲（エリアの ID から引く。森以外のエリアは、そのエリアを作るときに足す） */
@@ -625,4 +664,5 @@ export const NEXT_TRACKS: Readonly<Record<TrackId, readonly TrackId[]>> = {
   battle: ['boss'],
   boss: ['clear'],
   clear: [],
+  home: [],
 }

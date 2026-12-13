@@ -129,6 +129,23 @@ describe('章の中身', () => {
     }
   })
 
+  it('道中で話すモンスターは1匹で、そのステージに出る（最初の相手になる）。相手は2体以上（勝った後に話すので）', () => {
+    for (const area of areasJson) {
+      for (const [i, lines] of (STORY_CHAPTERS[area.id]?.road ?? []).entries()) {
+        const who = new Set(
+          lines.map((l) => l.who).filter((w) => !['narration', 'iso', 'kinokon'].includes(w)),
+        )
+        const at = `${area.id} ${i + 1}`
+        expect(who.size, at).toBeLessThanOrEqual(1)
+        const stage = area.stages[i]
+        for (const one of who) {
+          expect(stage?.monsterIds.map(baseIdOf), at).toContain(one)
+          expect(stage?.zakoCount, at).toBeGreaterThanOrEqual(2)
+        }
+      }
+    }
+  })
+
   it('ぬしの前の最後の窓は、その土地のぬしが「預かった手紙」を渡すせりふ', () => {
     for (const area of areasJson) {
       const c = STORY_CHAPTERS[area.id]

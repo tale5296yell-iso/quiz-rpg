@@ -176,8 +176,8 @@ type Playing = {
 let desired: BgmChoice = null
 /** 開発用のパネルで聞く曲（undefined なら使わない。null なら無音） */
 let override: TrackId | null | undefined
-/** 物語の静かな場面（hushBgm） */
-let hushed = false
+/** 物語の場面の曲（null なら無音。undefined なら画面の曲のまま） */
+let sceneBgm: TrackId | null | undefined
 let current: Playing | null = null
 /** 書き出した波形（AudioContext ができる前にも作れるよう、波形のまま持つ） */
 const samples = new Map<TrackId, Float32Array>()
@@ -187,8 +187,9 @@ const buffers = new Map<TrackId, AudioBuffer>()
 const renders = new Map<TrackId, Promise<boolean>>()
 
 function wanted(): BgmChoice {
-  if (override === undefined) return hushed ? null : desired
-  return override === null ? null : { id: override, delayMs: 0 }
+  const fixed = override === undefined ? sceneBgm : override
+  if (fixed === undefined) return desired
+  return fixed === null ? null : { id: fixed, delayMs: 0 }
 }
 
 function isReady(id: TrackId): boolean {
@@ -319,10 +320,18 @@ export function setBgmOverride(id: TrackId | null | undefined): void {
   reconcile()
 }
 
-/** 物語の静かな場面の間、曲を止める（M22）。場面が終わったら必ず false に戻す */
-export function hushBgm(on: boolean): void {
-  hushed = on
-  reconcile()
+/** 物語の場面の曲を決める（M22）。null で止める。場面が終わったら必ず undefined に戻す（画面の曲に戻る） */
+export function setSceneBgm(id: TrackId | null | undefined): void {
+  sceneBgm = id
+  // 場面を閉じるときは、次の画面の曲（setBgm）が同じ更新の中で決まってから合わせる。すぐ合わせると、
+  // 一瞬だけ前の画面の曲に戻り、続くはずのエリアの曲が頭から鳴り直す
+  if (id === undefined) queueMicrotask(reconcile)
+  else reconcile()
+}
+
+/** もうすぐ要る曲を、先に書き出しておく（M22。プロローグの頭で待たせないため） */
+export function prepareBgm(id: TrackId): void {
+  if (bgmOn) void render(id)
 }
 
 /** 結果の音（勝利・レベルアップ・敗北）の間、BGM を下げる（M11 の D5） */

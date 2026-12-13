@@ -10,16 +10,16 @@ export function Sentences({ text, mode }: { readonly text: string; readonly mode
   const ref = useRef<HTMLSpanElement>(null)
   // biome-ignore lint/correctness/useExhaustiveDependencies: 文か表示モードが替わるたびに測り直す
   useLayoutEffect(() => {
-    const fit = () => {
+    const measure = () => {
       const el = ref.current
       const box = el?.closest('.msg-body')
       if (el === null || box === null || box === undefined) return
       el.classList.remove('ruby-flow')
       el.classList.toggle('ruby-flow', box.scrollHeight > box.clientHeight + 1)
     }
-    fit()
-    window.addEventListener('resize', fit)
-    return () => window.removeEventListener('resize', fit)
+    measure()
+    window.addEventListener('resize', measure)
+    return () => window.removeEventListener('resize', measure)
   }, [text, mode])
   return (
     <span ref={ref}>

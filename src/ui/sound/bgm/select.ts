@@ -41,13 +41,16 @@ export function bgmOf(
     case 'companions':
       return play('map')
     // ステージ一覧は、そのエリアの曲（エリアに入った気分を出す。いその指摘 2026-12-11。M13 の D4 では地図の曲だった）。
-    // ステージクリアは戦闘の曲のまま（M13 の D4。新しい曲は作らない）
     case 'stages': {
       const area = stageAreaId === null ? undefined : AREA_TRACKS[stageAreaId]
       return play(area ?? 'map')
     }
-    case 'stageClear':
-      return play('battle')
+    // ステージクリアからは、そのエリアの曲。この画面の上に次の道中や笛の会話が出るので、戦闘の曲のままだと
+    // 道を歩きだすまで残ってしまう（いその指摘 2026-12-14。M13 の D4 では戦闘の曲のままだった）
+    case 'stageClear': {
+      const area = AREA_TRACKS[save?.run?.areaId ?? '']
+      return play(area ?? 'map')
+    }
     case 'defeat':
       return null
     case 'victory':

@@ -12,10 +12,7 @@ const VOLUME: Readonly<Record<StorySound | StoryCue, number>> = {
   fire: 0.15,
   clock: 0.05,
   paper: 0.12,
-  drip: 0.1,
-  leaves: 0.09,
   splash: 0.2,
-  spark: 0.2,
 }
 const FADE_IN = 1.6
 const FADE_OUT = 1.1

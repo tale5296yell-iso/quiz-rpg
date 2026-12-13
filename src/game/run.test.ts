@@ -182,6 +182,23 @@ describe('ステージの開始と顔ぶれ（M19 の D9・D10）', () => {
     }
   })
 
+  it('最初の相手を決められる。数も乱数の流れも変わらず、同じ子は2度出ない（M22）', () => {
+    const save = veteran()
+    for (const seed of [1, 2, 3, 4, 5]) {
+      const plain = runOf(act(save, startAction(save, seed), ctx))
+      const run = runOf(
+        act(save, { ...startAction(save, seed), firstZako: 'mokomoko-forest' }, ctx),
+      )
+      expect(run.zakoIds[0]).toBe('mokomoko-forest')
+      expect(run.zakoIds).toHaveLength(plain.zakoIds.length)
+      expect(new Set(run.zakoIds).size).toBe(run.zakoIds.length)
+      expect(run.rngState).toEqual(plain.rngState)
+      // そのステージにいない子なら、ないのと同じ
+      const other = act(save, { ...startAction(save, seed), firstZako: 'fukuron-forest' }, ctx)
+      expect(runOf(other).zakoIds).toEqual(plain.zakoIds)
+    }
+  })
+
   it('同じシードなら同じ展開', () => {
     expect(start(veteran(), 7)).toStrictEqual(start(veteran(), 7))
   })

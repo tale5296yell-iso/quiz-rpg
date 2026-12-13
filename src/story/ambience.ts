@@ -139,33 +139,6 @@ function paper(): Float32Array {
   })
 }
 
-/** ぽたん：屋根から落ちる、雪どけの水 */
-function drip(): Float32Array {
-  const drop = (t: number, at: number, hz: number) => {
-    const s = t - at
-    return s < 0 ? 0 : Math.sin(TAU * (hz * s + hz * 4 * s * s)) * Math.exp(-s / 0.045)
-  }
-  return build(1.8, (t) => drop(t, 0.1, 760) + drop(t, 0.28, 620) * 0.28 + drop(t, 1.2, 840) * 0.6)
-}
-
-/** 落ち葉が風に転がって、雪の静けさに消えていく */
-function leaves(): Float32Array {
-  const raw = noise(71)
-  const dull = lowPass(1200)
-  const rolls: readonly (readonly [number, number, number])[] = [
-    [0.5, 0.22, 1],
-    [1.1, 0.12, 0.6],
-    [1.5, 0.16, 0.8],
-    [2.4, 0.25, 0.5],
-    [3.3, 0.2, 0.22],
-  ]
-  return build(4.4, (t) => {
-    const x = raw()
-    const crisp = 0.6 + 0.4 * Math.sin(TAU * 23 * t) * Math.sin(TAU * 7.3 * t)
-    return (x - dull(x)) * crisp * rolls.reduce((sum, [at, w, g]) => sum + bump(t, at, w) * g, 0)
-  })
-}
-
 /** エイゴンが跳ぶ、ざばーん */
 function splash(): Float32Array {
   const raw = noise(83)
@@ -175,15 +148,6 @@ function splash(): Float32Array {
     const x = raw()
     const rise = Math.min(1, t / 0.12)
     return rise * (body(x) * 2.2 * fall(t, 0, 0.5) + spray(x) * 0.5 * fall(t, 0, 0.75))
-  })
-}
-
-/** ぱちり：かがり火がひとつはぜる */
-function spark(): Float32Array {
-  const raw = noise(97)
-  return build(0.7, (t) => {
-    const x = raw()
-    return x * (fall(t, 0.02, 0.012) + fall(t, 0.11, 0.006) * 0.5 + fall(t, 0.17, 0.01) * 0.25)
   })
 }
 
@@ -199,10 +163,7 @@ const MAKERS: Readonly<Record<StorySound | StoryCue, () => Float32Array>> = {
   fire,
   clock,
   paper,
-  drip,
-  leaves,
   splash,
-  spark,
 }
 
 export const storyWave = (id: StorySound | StoryCue): Float32Array => level(MAKERS[id]())

@@ -5,15 +5,18 @@ import { fill } from '../text/entry.ts'
 import { breakSentences } from '../text/sentences.ts'
 import { STORY_CHAPTERS, STORY_LABEL, STORY_WHISTLE } from '../text/story.ts'
 import { STORY_ZUKAN } from '../text/storyZukan.ts'
+import { prepareBgm } from '../ui/sound/player.ts'
 import type { StoryUi } from '../ui/story/types.ts'
 import { LetterBook } from './LetterBook.tsx'
 import { MapArrival } from './MapArrival.tsx'
 import { Scene } from './Scene.tsx'
-import { sceneSteps } from './sceneSteps.ts'
+import { roadTalker, sceneSteps } from './sceneSteps.ts'
 import { WhistleStar } from './WhistleStar.tsx'
 
 export const storyUi: StoryUi = {
+  prepare: () => prepareBgm('home'),
   has: (scene) => sceneSteps(scene).length > 0,
+  talker: roadTalker,
   hasLetter: (areaId) => STORY_CHAPTERS[areaId] !== undefined,
   Scene,
   MapArrival,

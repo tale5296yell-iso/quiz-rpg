@@ -4,8 +4,12 @@
 import type { AreaRecord, Save } from '../../data/saveSchema.ts'
 import type { Area } from '../../data/schema.ts'
 import type { GameContext } from '../../game/context.ts'
-import type { ActionBody } from '../../game/run.ts'
-import { isLastStage, lastStageIndex, stageNumber } from '../../game/stages.ts'
+import { type ActionBody, step } from '../../game/run.ts'
+import { isLastStage, lastStageIndex, stageAt, stageNumber } from '../../game/stages.ts'
+import { say } from '../../text/entry.ts'
+import { FIELD, walkLinesOf } from '../../text/field.ts'
+import type { Cue } from '../effects/timeline.ts'
+import { walkLineIndex } from './fieldView.ts'
 
 export type StoryScene =
   | { readonly kind: 'prologue' }
@@ -52,6 +56,19 @@ export function sceneTip(scene: StoryScene): string | null {
     case 'whistle':
       return null
   }
+}
+
+/**
+ * 道中の会話の後の歩き：「たどりついた！」と札は会話の前に出したので、ふつうの歩きの文で、止まった所から続ける
+ */
+export function onwardCue(
+  cue: Cue | null,
+  scene: { areaId: string; stageIndex: number },
+): Cue | null {
+  if (cue?.kind !== 'walkIn') return cue
+  const lines = walkLinesOf(scene.areaId)
+  const line = lines[walkLineIndex(0, scene.stageIndex, lines.length)] ?? FIELD.walk0
+  return { ...cue, kind: 'walk', text: say(line), onward: true }
 }
 
 /** 場面の名前（入力止めの場面の名前に足す。開いていなければ「-」） */
@@ -102,17 +119,18 @@ function stagePlayed(record: AreaRecord | undefined, area: Area, index: number):
     : record.stages[String(index)] !== undefined
 }
 
-/**
- * B 道中：ステージを始める行動（startStage・nextStage）の直前に出す場面。なければ null。
- * startStage は [exit, startStage] の2つ目に来ることもあるので、並びを全部見る
- */
-export function roadBefore(
+/** 道中で話すモンスター（baseId）。だれも話さない・仲間と話すだけなら null */
+export type TalkerOf = (areaId: string, stageIndex: number) => string | null
+
+type StageRef = { readonly areaId: string; readonly stageIndex: number }
+
+/** B 道中：そのステージの、まだ見ていない場面（もう遊んだステージなら null） */
+function roadScene(
   save: Save,
-  bodies: readonly ActionBody[],
+  target: StageRef | null,
   ctx: GameContext,
   has: HasScene,
 ): StoryScene | null {
-  const target = startTarget(save, bodies)
   if (target === null) return null
   const area = ctx.index.areaById.get(target.areaId)
   if (area === undefined || target.stageIndex > lastStageIndex(area)) return null
@@ -121,16 +139,80 @@ export function roadBefore(
   return !seen(save, scene) && has(scene) ? scene : null
 }
 
-function startTarget(
+/**
+ * ステージを始める行動（startStage・nextStage）の直前に出す道中の場面。なければ null。
+ * startStage は [exit, startStage] の2つ目に来ることもあるので、並びを全部見る。
+ * モンスターが話す場面は、その子に勝った後に出す（roadAfter。いその指摘 2026-12-14「さっき話したじゃんって」）
+ */
+export function roadBefore(
   save: Save,
   bodies: readonly ActionBody[],
-): { areaId: string; stageIndex: number } | null {
+  ctx: GameContext,
+  has: HasScene,
+  talkerOf: TalkerOf,
+): StoryScene | null {
+  if (bodies.some((b) => b.type === 'restartStage')) return null
+  const target = startTarget(save, bodies)
+  if (target === null || talkerOf(target.areaId, target.stageIndex) !== null) return null
+  return roadScene(save, target, ctx, has)
+}
+
+/** ステージを始める行動に、最初の相手（勝った後に話す子）を付ける。まだ見ていない場面があるときだけ */
+export function withTalker(
+  save: Save,
+  bodies: readonly ActionBody[],
+  ctx: GameContext,
+  has: HasScene,
+  talkerOf: TalkerOf,
+): readonly ActionBody[] {
+  const target = startTarget(save, bodies)
+  if (roadScene(save, target, ctx, has) === null || target === null) return bodies
+  const who = talkerOf(target.areaId, target.stageIndex)
+  const area = ctx.index.areaById.get(target.areaId)
+  const firstZako = stageAtIds(area, target.stageIndex).find(
+    (id) => ctx.index.monsterById.get(id)?.baseId === who,
+  )
+  if (who === null || firstZako === undefined) return bodies
+  return bodies.map((body) =>
+    body.type === 'startStage' || body.type === 'nextStage' || body.type === 'restartStage'
+      ? { ...body, firstZako }
+      : body,
+  )
+}
+
+/**
+ * 話す子に勝って、次の相手へ進む行動（next）の直前に出す道中の場面。なければ null。
+ * 勝ったまとめを見ているだけ・まだ勝負の途中なら、進まないので出さない
+ */
+export function roadAfter(
+  save: Save,
+  bodies: readonly ActionBody[],
+  ctx: GameContext,
+  has: HasScene,
+  talkerOf: TalkerOf,
+): StoryScene | null {
+  const { run } = save
+  const index = run === null ? null : stageNumber(run)
+  if (run === null || run.battle === null || index === null || run.battle.isBoss) return null
+  if (!bodies.every((b) => b.type === 'next')) return null
+  const who = talkerOf(run.areaId, index)
+  if (who === null || ctx.index.monsterById.get(run.battle.monsterId)?.baseId !== who) return null
+  const after = bodies.reduce((now, body) => step(now, { ...body, seq: now.eventSeq }, ctx), save)
+  if (after.run === null || after.run.battle !== null) return null
+  return roadScene(save, { areaId: run.areaId, stageIndex: index }, ctx, has)
+}
+
+const stageAtIds = (area: Area | undefined, index: number): readonly string[] =>
+  area === undefined ? [] : (stageAt(area, index)?.monsterIds ?? [])
+
+function startTarget(save: Save, bodies: readonly ActionBody[]): StageRef | null {
   for (const body of bodies) {
     if (body.type === 'startStage') return { areaId: body.areaId, stageIndex: body.stageIndex }
-    if (body.type === 'nextStage') {
+    if (body.type === 'nextStage' || body.type === 'restartStage') {
       const run = save.run
       const index = run === null ? null : stageNumber(run)
-      return run === null || index === null ? null : { areaId: run.areaId, stageIndex: index + 1 }
+      if (run === null || index === null) return null
+      return { areaId: run.areaId, stageIndex: body.type === 'nextStage' ? index + 1 : index }
     }
   }
   return null

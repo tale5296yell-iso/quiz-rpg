@@ -6,6 +6,7 @@ import {
   STORY_CHAPTERS,
   STORY_TUTORIAL,
   type StoryArt,
+  type StoryBgm,
   type StoryCue,
   type StoryLetter,
   type StoryLight,
@@ -14,6 +15,7 @@ import {
   type StorySound,
   type StoryView,
 } from '../text/story.ts'
+import { AREA_TRACKS, type TrackId } from '../ui/sound/bgm/tracks.ts'
 import type { StoryScene } from '../ui/view/storyView.ts'
 
 /** 絵の見せ方と音（story.ts の StoryPage・StoryLine） */
@@ -21,6 +23,7 @@ type Look = {
   readonly view?: StoryView
   readonly noFace?: true
   readonly quiet?: true
+  readonly bgm?: StoryBgm
   readonly sound?: StorySound
   readonly cue?: StoryCue
   readonly light?: StoryLight
@@ -68,11 +71,12 @@ const talk = (
 
 /** letters：並べて見せる手紙（章の終わりで、それまでに読んだもの） */
 const pages = (list: readonly StoryPage[], letters: readonly StoryLetter[] = []): SceneStep[] =>
-  list.flatMap(({ art, lines, view, noFace, quiet, sound, cue, still, show }) => {
+  list.flatMap(({ art, lines, view, noFace, quiet, bgm, sound, cue, still, show }) => {
     const look: Look = {
       ...(view && { view }),
       ...(noFace && { noFace }),
       ...(quiet && { quiet }),
+      ...(bgm && { bgm }),
       ...(sound && { sound }),
     }
     // 1回だけの音は、場面が出た所で鳴らす
@@ -135,20 +139,48 @@ export function sceneSteps(scene: StoryScene): readonly SceneStep[] {
   }
 }
 
+/** 旅の仲間（道のわきへ下がらず、いっしょに前へ歩きだす。道中の相手にはならない） */
+export const COMPANION = 'kinokon'
+
+/** 道中で話すモンスター（baseId）。この子に勝った後に話す。だれも話さない・仲間と話すだけなら null */
+export function roadTalker(areaId: string, stageIndex: number): string | null {
+  const lines = STORY_CHAPTERS[areaId]?.road[stageIndex] ?? []
+  return lines.find(({ who }) => !UNSEEN.has(who) && who !== COMPANION)?.who ?? null
+}
+
+/**
+ * その窓の曲（null は無音、undefined なら画面の曲のまま）。
+ * 道中はエリアの曲（勝負の後なので、後ろの画面の戦闘の曲を引きずらない）
+ */
+export function sceneBgm(
+  scene: StoryScene,
+  step: SceneStep | undefined,
+): TrackId | null | undefined {
+  if (step?.quiet === true) return null
+  return step?.bgm ?? (scene.kind === 'road' ? AREA_TRACKS[scene.areaId] : undefined)
+}
+
 /** 画面に立たない話し手（地の文と人。人は描かない） */
 const UNSEEN: ReadonlySet<string> = new Set(['narration', 'iso', 'mother', 'father'])
 
 /**
  * その窓で道に立っているモンスター（いちばん最近に話した子）。いそや地の文の番でも、その場にいる。
- * まだだれも話していない・物語の1枚絵（絵の中に描いてある）なら null
+ * まだだれも話していなければ host（勝ったばかりの相手。いなければ null）。
+ * 物語の1枚絵（絵の中に描いてある）と、姿の見えない窓（StoryLine の unseen）では null
  */
-export function onStage(steps: readonly SceneStep[], index: number): string | null {
+export function onStage(
+  steps: readonly SceneStep[],
+  index: number,
+  host: string | null = null,
+): string | null {
+  const now = steps[index]
+  if (now?.kind !== 'talk' || now.art !== null || now.line.unseen === true) return null
   for (let i = index; i >= 0; i--) {
     const step = steps[i]
-    if (step?.kind !== 'talk' || step.art !== null) return null
+    if (step?.kind !== 'talk' || step.art !== null) break
     if (!UNSEEN.has(step.line.who)) return step.line.who
   }
-  return null
+  return host
 }
 
 /** 会話の後に歩きだす場面（別れてから進む間を入れる。すぐ戦闘や窓に続く場面には入れない） */

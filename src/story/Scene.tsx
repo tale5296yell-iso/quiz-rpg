@@ -2,7 +2,7 @@
 // 知恵比べとぬしの前は、戦闘の画面の上に会話の窓だけを重ねる（相手はもう立っている）。
 // 画面のどこを押しても次へ。文字送りの途中で押すと全部出す。何を出すかは sceneSteps（純粋関数）。
 
-import { type CSSProperties, useEffect, useRef, useState } from 'react'
+import { type CSSProperties, useCallback, useEffect, useRef, useState } from 'react'
 import { toPlainText } from '../data/furigana.ts'
 import { ART_URLS } from '../data/load.ts'
 import type { Monster } from '../data/schema.ts'
@@ -24,22 +24,26 @@ import { TypeText } from '../ui/components/TypeText.tsx'
 import { INPUT_GUARD_MS } from '../ui/effects/playback.ts'
 import { useInputGuard } from '../ui/effects/useInputGuard.ts'
 import { useReducedMotion } from '../ui/effects/useReducedMotion.ts'
-import { hushBgm } from '../ui/sound/player.ts'
+import { setSceneBgm } from '../ui/sound/player.ts'
 import type { StorySceneProps } from '../ui/story/types.ts'
 import { backdropUrl, battleBackdrop } from '../ui/view/artView.ts'
 import type { StoryScene } from '../ui/view/storyView.ts'
 import { typeDurationMs } from '../ui/view/typewriter.ts'
 import { storyText } from './glue.ts'
 import { LetterPaper, LetterSheet } from './LetterPaper.tsx'
+import { ROAD_WALK_MS, RoadWalk } from './RoadWalk.tsx'
 import { faceOf, STORY_ART } from './sceneArt.ts'
 import {
   artKey,
   artOf,
+  COMPANION,
   canSkip,
   dawnLevel,
   lightOf,
   onStage,
   resumeIndex,
+  roadTalker,
+  sceneBgm,
   sceneSteps,
   skipTo,
   veilBefore,
@@ -58,8 +62,6 @@ const MIST_IN_MS = 1100
 const PART_MS = { withMonster: 1100, windowOnly: 520, reduced: 200, gone: 300 } as const
 /** 章の終わりは、白い光や暗がりから、ゆっくり地図が見えてくる（story.css の st-part[data-scene="ending"]） */
 const ENDING_OUT_MS = 900
-/** 旅の仲間（道のわきへ下がらず、いっしょに前へ歩きだす） */
-const COMPANION = 'kinokon'
 
 export function Scene({ scene, ctx, mode, guard, seenArt, onArt, onDone }: StorySceneProps) {
   const reduced = useReducedMotion()
@@ -73,6 +75,20 @@ export function Scene({ scene, ctx, mode, guard, seenArt, onArt, onDone }: Story
   // MapArrival）、道中は話していた子と別れてから歩きだす
   const [leaveMs, setLeaveMs] = useState<number | null>(null)
   const leaving = leaveMs !== null
+  // 相手のいない道中は、会話の前に少し歩く（押せばすぐ会話に。道の動きは、そのまま止まるまで続く）。
+  // モンスターが話す道中は、その子に勝った後なので、その場ですぐ話す
+  const rival = scene.kind === 'road' ? roadTalker(scene.areaId, scene.stageIndex) : null
+  const beaten = rival !== null
+  const [walking, setWalking] = useState(scene.kind === 'road' && !beaten)
+  const arrive = useCallback(() => {
+    setWalking(false)
+    setShownAt(performance.now())
+  }, [])
+  useEffect(() => {
+    if (!walking) return
+    const timer = window.setTimeout(arrive, ROAD_WALK_MS)
+    return () => window.clearTimeout(timer)
+  }, [walking, arrive])
   const done = useRef(onDone)
   done.current = onDone
   useEffect(() => {
@@ -81,7 +97,7 @@ export function Scene({ scene, ctx, mode, guard, seenArt, onArt, onDone }: Story
     return () => window.clearTimeout(timer)
   }, [leaveMs])
   const step = steps[index]
-  const stage = onStage(steps, index)
+  const stage = onStage(steps, index, rival)
   // 見ている絵を知らせる（続きから読めるように、App が印を付ける）
   const shownArt = artKey(steps, index)
   const artSeen = useRef(onArt)
@@ -89,12 +105,11 @@ export function Scene({ scene, ctx, mode, guard, seenArt, onArt, onDone }: Story
   useEffect(() => {
     if (shownArt !== null) artSeen.current?.(shownArt)
   }, [shownArt])
-  // 静かな場面では、曲を止める（場面が終わったら戻す）
-  const quiet = step?.quiet === true
-  useEffect(() => {
-    hushBgm(quiet)
-    return () => hushBgm(false)
-  }, [quiet])
+  // 場面の曲。静かな窓では止め、決めていなければ画面の曲のまま。戻すのは場面が終わったときだけ
+  // （曲が替わるたびに戻すと、間に画面の曲が一瞬 入ってしまう）
+  const bgm = sceneBgm(scene, step)
+  useEffect(() => setSceneBgm(bgm), [bgm])
+  useEffect(() => () => setSceneBgm(undefined), [])
   // 背景の音。場面の間は鳴らし続け、終わったら消す（押すたびに呼ぶのは、まだ鳴らせなかったときに鳴らし直すため）
   const sound = step?.sound ?? null
   // biome-ignore lint/correctness/useExhaustiveDependencies: 窓が替わるたびに確かめる
@@ -125,7 +140,7 @@ export function Scene({ scene, ctx, mode, guard, seenArt, onArt, onDone }: Story
     return () => window.clearTimeout(timer)
   }, [stillMs, index])
   // 会話から手紙に替わった直後の連打で、手紙を閉じてしまわないように
-  const stepGuard = useInputGuard(step?.kind ?? '-', false, INPUT_GUARD_MS)
+  const stepGuard = useInputGuard(`${step?.kind}:${walking}`, false, INPUT_GUARD_MS)
   if (step === undefined) return null
 
   // 別れ終わる時。入り口の会話は、そのあとステージ一覧へふわっと移る
@@ -207,6 +222,10 @@ export function Scene({ scene, ctx, mode, guard, seenArt, onArt, onDone }: Story
   const onTap = stepGuard(
     guard(
       () => {
+        if (walking) {
+          arrive()
+          return
+        }
         const typed = performance.now() - shownAt >= typeMs
         if (line === null || revealed || typed) go(index + 1)
         else setRevealed(true)
@@ -233,13 +252,22 @@ export function Scene({ scene, ctx, mode, guard, seenArt, onArt, onDone }: Story
   const light = over ? lightOf(steps, index) : null
   return (
     <div
-      className={`st ${over ? 'st-over' : 'st-full'} ${index === 0 ? 'st-first' : ''} ${parting ? 'st-part' : ''}`}
+      className={`st ${over ? 'st-over' : 'st-full'} ${index === 0 ? 'st-first' : ''} ${parting ? 'st-part' : ''} ${walking ? 'st-walk' : ''}`}
       role="dialog"
       aria-modal="true"
       data-scene={scene.kind}
       style={{ '--gone-at': `${goneAt}ms` } as CSSProperties}
     >
-      {over ? null : (
+      {over ? null : scene.kind === 'road' ? (
+        <RoadWalk
+          key="road"
+          scene={scene}
+          ctx={ctx}
+          mode={mode}
+          walking={walking}
+          beaten={beaten}
+        />
+      ) : (
         <div
           key={art ?? bg ?? 'none'}
           className={`st-bg ${picture === null ? '' : 'st-page'} ${picture?.url === null && picture.night === true ? 'st-night' : ''} ${slowIn ? 'st-dawn' : ''}`}
@@ -279,7 +307,7 @@ export function Scene({ scene, ctx, mode, guard, seenArt, onArt, onDone }: Story
           <i className="st-light-beam" />
         </div>
       )}
-      {standing !== undefined && (!over || joined) ? (
+      {standing !== undefined && !walking && (!over || joined) ? (
         <div
           key={standing.id}
           className={`st-mon ${joined ? 'st-mon-joined' : scene.kind === 'won' ? 'st-mon-boss' : stage === COMPANION ? 'st-mon-with' : ''}`}
@@ -303,7 +331,7 @@ export function Scene({ scene, ctx, mode, guard, seenArt, onArt, onDone }: Story
       {step.kind === 'still' && step.letters.length > 0 ? (
         <LetterRow letters={step.letters} mode={mode} />
       ) : null}
-      {line === null ? null : (
+      {line === null || walking ? null : (
         <div aria-live="polite">
           <TalkBox who={line.who}>
             {/* 紙に書いてある字は絵の中にあるので、読み上げ用に文でも置く */}
@@ -342,7 +370,7 @@ export function Scene({ scene, ctx, mode, guard, seenArt, onArt, onDone }: Story
         aria-label={toPlainText(STORY_LABEL.next)}
       />
       {leaving && !parting ? <div className="st-mist" /> : null}
-      {!parting && canSkip(scene) && skippable(scene, index, steps.length) ? (
+      {!parting && !walking && canSkip(scene) && skippable(scene, index, steps.length) ? (
         <button type="button" className="st-skip" onClick={guard(() => go(skipTo(steps, index)))}>
           <Ruby text={STORY_LABEL.skip} mode={mode} />
           <span aria-hidden="true">▶▶</span>
@@ -441,6 +469,5 @@ function backgroundOf(scene: StoryScene, art: StoryArt | null, ctx: GameContext)
   // 勝った後は、戦っていた ぬしの部屋のまま
   if (scene.kind === 'won')
     return backdropUrl(battleBackdrop(area, true, ctx.content.art).name, ART_URLS)
-  const stage = stageAt(area, scene.kind === 'road' ? scene.stageIndex : 0)
-  return backdropUrl(stage?.fields?.[0], ART_URLS)
+  return backdropUrl(stageAt(area, 0)?.fields?.[0], ART_URLS)
 }

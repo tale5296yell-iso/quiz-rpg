@@ -142,10 +142,11 @@ test('物語の通し：プロローグから森のぬしと手紙まで', async
   await settle(page)
   await page.screenshot({ path: `${SHOTS}/08-stage-list.png` })
 
-  // ステージ3を始め（道中の場面）、開発用パネルで ぬしの前へ
+  // ステージ3：最初の相手（ハナピョン）に勝った後に話す。それから、開発用パネルで ぬしの前へ
   await page.locator('.stage-card-selected').click()
   await settle(page)
   await page.locator('.msheet .cbtn-primary').click()
+  expect(await playUntil(page, { until: '.st', maxSteps: MAX_STEPS })).toBe(true)
   expect(await readScene(page, 'road', '09-road-hanapyon')).toBe(FOREST?.road[2]?.length)
   await settle(page)
   expect(await playUntil(page, { until: '.gbtn:enabled', maxSteps: 40 })).toBe(true)

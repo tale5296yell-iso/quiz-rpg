@@ -9,10 +9,10 @@ import { STORY_SOUND_RATE, storyWave } from './ambience.ts'
 const VOLUME: Readonly<Record<StorySound | StoryCue, number>> = {
   waves: 0.13,
   wind: 0.1,
-  fire: 0.15,
-  clock: 0.05,
+  fire: 0.06,
   paper: 0.12,
-  splash: 0.2,
+  splash: 0.1,
+  glint: 0.06,
 }
 const FADE_IN = 1.6
 const FADE_OUT = 1.1

@@ -64,7 +64,6 @@ describe('笛の星（M22 の D7。光っている笛は、遠くの友だちま
   it('まだ吹いていない間は いつも光り、クリアの画面には星を出さない', () => {
     const before = veteran(0)
     expect(starFill({ ...before, progress: { ...before.progress, shards: 20 } }, ctx)).toBe(1)
-    expect(starGain(before, 20, ctx)).toBeNull()
   })
   it('吹いた後は かけらの割合。足りれば1（光る）で、それより多くても1', () => {
     expect(starFill(ready(0), ctx)).toBe(0)
@@ -76,11 +75,12 @@ describe('笛の星（M22 の D7。光っている笛は、遠くの友だちま
         starFill(ready(n), ctx) >= 1,
       )
   })
-  it('クリアの画面では、もらう前から今までを満たす。かけらがなければ出さない', () => {
-    expect(starGain(ready(COST / 2), COST / 4, ctx)).toEqual({ from: 0.25, to: 0.5 })
-    expect(starGain(ready(5), 9, ctx)?.from).toBe(0)
-    expect(starGain(ready(5), 0, ctx)).toBeNull()
-  })
+})
+
+it('物語の場面：今の勝負の かけらが入る前から今まで。笛を吹く前は、光ったまま', () => {
+  expect(starGain(ready(COST / 2), ctx)).toEqual({ from: 0.5, to: 0.5 })
+  expect(starGain(veteran(0), ctx)).toEqual({ from: 1, to: 1 })
+  expect(starGain(null, ctx)).toEqual({ from: 1, to: 1 })
 })
 
 describe('笛のボタン（ステージ一覧）', () => {

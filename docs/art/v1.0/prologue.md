@@ -32,6 +32,8 @@ She is in her mid-thirties (smooth skin, no wrinkles): chestnut-brown hair tied 
 Simple storybook face with soft features, consistent with the attached style, not realistic and not anime-glamorous. No text, no letters, no logos, no watermark. No insects.
 ```
 
+> 誕生日の場面は、1枚目の机に2枚目のケーキを切り出して置いた `prologue-1-cake`（2026-12-14、いその指摘「ケーキあった方がいい」。描き直しではなく、こちらで加工）
+
 ## 1枚目：森の家（`prologue-1`）
 
 ```

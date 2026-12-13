@@ -70,6 +70,15 @@ export type ImportState =
   | { readonly kind: 'error'; readonly reason: ImportError }
   | { readonly kind: 'done'; readonly name: string }
 
+/** セーブデータを消す窓（選ぶ → 確かめ → 消している → 終わり）。消えたことを確かめてから、一覧から外す */
+export type DeletionState =
+  | null
+  | { readonly kind: 'choose' }
+  | { readonly kind: 'confirm'; readonly id: string }
+  | { readonly kind: 'working'; readonly id: string }
+  | { readonly kind: 'failed' }
+  | { readonly kind: 'done'; readonly name: string }
+
 export type AppState = {
   readonly content: ContentState
   readonly players: readonly Save[]
@@ -83,6 +92,7 @@ export type AppState = {
   /** マップに出す、その起動中だけの知らせ */
   readonly notice: 'runDropped' | null
   readonly importState: ImportState
+  readonly deletion: DeletionState
   /** 設定で書き出した直後（「書き出したよ」を出す。設定を閉じると消える） */
   readonly exported: boolean
   readonly currentId: string | null
@@ -126,6 +136,16 @@ export type AppAction =
   | { readonly type: 'importResolve'; readonly accept: boolean }
   /** 読み込みの結果（エラー・完了）を閉じた */
   | { readonly type: 'importDismiss' }
+  /** セーブデータを消す窓を開く（プレイヤー選択の画面だけ） */
+  | { readonly type: 'deleteOpen' }
+  /** 消すデータを選んだ（確かめの窓へ） */
+  | { readonly type: 'deleteChoose'; readonly id: string }
+  /** 確かめに「消す」と答えた */
+  | { readonly type: 'deleteAccept' }
+  /** 保存先から消した結果 */
+  | { readonly type: 'deleteResult'; readonly id: string; readonly ok: boolean }
+  /** やめる・閉じる */
+  | { readonly type: 'deleteClose' }
   /** 設定から書き出した */
   | { readonly type: 'exported' }
   | {

@@ -27,7 +27,9 @@ const SHOTS = 'test-results/story'
 /** 出た直後の入力止め（0.4秒）を越えて待つ時間 */
 const GUARD_MS = 550
 /** いちばん長い文の文字送りが終わるまで。出終わってから押せば、1窓につき1回で次へ進む */
-const TYPED_MS = 2600
+const TYPED_MS = 3600
+/** 前の窓が閉じて、次の絵と窓が見えるまで（story/turn.ts） */
+const TURN_WAIT_MS = 1300
 const MAX_WINDOWS = 24
 const MAX_STEPS = 260
 const MAX_WRONG = 60
@@ -58,7 +60,7 @@ async function readScene(page: Page, kind: string, name: string): Promise<number
     if (i === 0) await measureScene(page, name)
     await page.locator('.st-tap').click()
     await page.waitForTimeout(80)
-    if ((await page.locator('.st-part').count()) > 0) await expect(st).toHaveCount(0)
+    if ((await page.locator('.st-part, .st-fade-out').count()) > 0) await expect(st).toHaveCount(0)
     if ((await st.count()) === 0) return i + 1
   }
   throw new Error(`${name} の会話が終わらない`)
@@ -75,9 +77,9 @@ test('物語の通し：プロローグから森のぬしと手紙まで', async
   // プロローグ：暗い画面の1窓を進めてから［とばす］ → 地図への演出は、押せば終わる
   const prologue = page.locator(scene('prologue'))
   await expect(prologue).toBeVisible()
-  await page.waitForTimeout(GUARD_MS)
+  await page.waitForTimeout(TURN_WAIT_MS)
   await page.locator('.st-tap').click()
-  await page.waitForTimeout(80)
+  await page.waitForTimeout(TURN_WAIT_MS)
   await measureScene(page, '01-prologue')
   await page.locator('.st-tap').click()
   await page.waitForTimeout(GUARD_MS)
@@ -103,7 +105,7 @@ test('物語の通し：プロローグから森のぬしと手紙まで', async
   expect(await playUntil(page, { until: '.st', maxSteps: MAX_STEPS })).toBe(true)
   expect(await readScene(page, 'tutorial', '03-kinokon-after')).toBe(STORY_TUTORIAL.after.length)
 
-  // ステージクリア →［次の ステージへ］→ 笛の前の会話 → 笛の星 → 道中の場面
+  // ステージクリア →［次の ステージへ］→ 笛の前の会話 → 笛の星 → 1体目に勝って道中の場面
   expect(await playUntil(page, { until: '.stc-btns', maxSteps: MAX_STEPS })).toBe(true)
   await page.waitForTimeout(1300)
   await page.locator('.stc-btns .cbtn-primary').click()
@@ -123,13 +125,13 @@ test('物語の通し：プロローグから森のぬしと手紙まで', async
     })
   })
   await ok.click()
+  expect(await playUntil(page, { until: '.st', maxSteps: MAX_STEPS })).toBe(true)
   expect(await readScene(page, 'road', '06-road')).toBe(FOREST?.road[1]?.length)
   await settle(page)
 
-  // ステージ2のクリア：かけらの印が笛の星
+  // ステージ2のクリア
   await debugPress(page, /けいけんち/, 8)
   expect(await playUntil(page, { until: '.stc-btns', maxSteps: MAX_STEPS })).toBe(true)
-  await expect(page.locator('.clr-gain-pair .ws')).toHaveCount(1)
   await page.waitForTimeout(2300)
   await atEachViewport(page, async (viewport, label) => {
     await expectLayout(page, `ステージクリア（${label}）`)
@@ -153,25 +155,18 @@ test('物語の通し：プロローグから森のぬしと手紙まで', async
   await debugPress(page, /ボスの まえへ/)
   expect(await playUntil(page, { until: '.st', maxSteps: MAX_STEPS })).toBe(true)
 
-  // ぬしの前：［とばす］でも手紙は必ず開く → 読むと「勝負だ！」
+  // ぬしの前：「勝ったら渡す物がある」まで。手紙はまだ渡さない
   await expect(page.locator(scene('boss'))).toBeVisible()
   await page.waitForTimeout(GUARD_MS)
   await page.locator('.st-tap').click()
-  await page.waitForTimeout(80)
+  await page.waitForTimeout(TURN_WAIT_MS)
   await measureScene(page, '10-boss')
   await page.locator('.st-skip').click()
-  await expect(page.locator('.lt-desk')).toBeVisible()
-  await page.waitForTimeout(700)
-  await atEachViewport(page, async (viewport, label) => {
-    await expectInside(page, '.lt-foot', `手紙（${label}）`)
-    await expectInside(page, '.lt-paper', `手紙（${label}）`)
-    await page.screenshot({ path: `${SHOTS}/11-letter-${viewport.width}x${viewport.height}.png` })
-  })
-  await page.locator('.lt-foot .cbtn').click()
-  expect(await readScene(page, 'boss', '12-after-letter')).toBe(FOREST?.afterLetter.length)
+  await expect(page.locator(scene('boss'))).toHaveCount(0)
+  await expect(page.locator('.lt-desk')).toHaveCount(0)
   await settle(page)
 
-  // わざと負けて もう一度：短い1窓だけで、手紙は出ない
+  // わざと負けて もう一度：お父さんの伝言の1窓だけ
   await debugPress(page, 'なかまの HP を 1')
   const over = page.locator('.over-screen')
   for (let i = 0; i < MAX_WRONG && !(await over.isVisible()); i++) {
@@ -195,8 +190,23 @@ test('物語の通し：プロローグから森のぬしと手紙まで', async
   expect(await readScene(page, 'won', '14-after-boss')).toBe(FOREST?.after.length)
   await expect(page.locator('.bc')).toBeVisible()
   await passBossClear(page, async () => {})
+  // 章の終わり：［とばす］でも手紙は必ず開く → 読んだ後の会話
+  await expect(page.locator(scene('ending'))).toBeVisible()
+  await page.waitForTimeout(TURN_WAIT_MS)
+  await measureScene(page, '11-ending')
+  await page.locator('.st-skip').click()
+  await expect(page.locator('.lt-desk')).toBeVisible()
+  await page.waitForTimeout(700)
+  await atEachViewport(page, async (viewport, label) => {
+    await expectInside(page, '.lt-foot', `手紙（${label}）`)
+    await expectInside(page, '.lt-paper', `手紙（${label}）`)
+    await page.screenshot({ path: `${SHOTS}/11-letter-${viewport.width}x${viewport.height}.png` })
+  })
+  await page.locator('.lt-foot .cbtn').click()
+  await expect(page.locator('.lt-desk')).toHaveCount(0)
+  const letterAt = FOREST?.ending.findIndex((p) => p.show === 'letter') ?? -1
   expect(await readScene(page, 'ending', '14-ending')).toBe(
-    FOREST?.ending.flatMap((p) => p.lines).length,
+    FOREST?.ending.slice(letterAt).flatMap((p) => p.lines).length,
   )
   await settle(page)
   await expect(page.locator('.sheetm')).toContainText('はめて')

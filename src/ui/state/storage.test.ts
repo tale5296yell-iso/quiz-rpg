@@ -12,6 +12,7 @@ import { appReducer, initialState } from './appReducer.ts'
 import { type AppAction, type AppState, currentSave, isPlaying } from './appState.ts'
 import { screenOf } from './screen.ts'
 import {
+  deleteConfirmView,
   hasSkippedSaves,
   importConfirmView,
   isSaving,
@@ -321,5 +322,58 @@ describe('再開（C12）と、run を捨てたときの知らせ（D5）', () =
     )
     expect(back.notice).toBeNull()
     expect(run(loaded, { type: 'selectPlayer', id: 'b', now: 1 }).notice).toBeNull()
+  })
+})
+
+describe('セーブデータを消す', () => {
+  const base = () =>
+    run(
+      contentOnly(),
+      {
+        type: 'savesLoaded',
+        players: [player('a', 0, 1), player('b', 0, 2)],
+        storage: 'ready',
+        skippedIds: [],
+        droppedRunIds: ['a'],
+      },
+      { type: 'navigate', route: 'select', now: 1 },
+    )
+  const ask = (s: AppState) => run(s, { type: 'deleteOpen' }, { type: 'deleteChoose', id: 'a' })
+
+  it('選ぶ → 確かめる → 消えたと分かってから、その人だけを一覧から外す', () => {
+    const asked = ask(base())
+    expect(deleteConfirmView(asked, BALANCE)).toMatchObject({ name: 'pa', updatedAt: 1 })
+    const working = run(asked, { type: 'deleteAccept' })
+    expect(working.players).toHaveLength(2)
+    // 消している間は閉じられない
+    expect(run(working, { type: 'deleteClose' })).toBe(working)
+    const done = run(working, { type: 'deleteResult', id: 'a', ok: true })
+    expect(done.players.map((p) => p.id)).toEqual(['b'])
+    expect(done.droppedRunIds).toEqual([])
+    expect(done.deletion).toEqual({ kind: 'done', name: 'pa' })
+    expect(run(done, { type: 'deleteClose' }).deletion).toBeNull()
+  })
+  it('やめたら何も変わらない。消せなかったら、一覧に残して知らせる', () => {
+    const s = base()
+    expect(run(ask(s), { type: 'deleteClose' })).toEqual(s)
+    const failed = run(
+      ask(s),
+      { type: 'deleteAccept' },
+      { type: 'deleteResult', id: 'a', ok: false },
+    )
+    expect(failed.players).toHaveLength(2)
+    expect(failed.deletion).toEqual({ kind: 'failed' })
+  })
+  it('書けなかった人を消したら、保存の知らせも消え、書き直さない。確かめなしでは消えない', () => {
+    const s = run(base(), { type: 'writeResult', id: 'a', ok: false })
+    expect(s.storage).toBe('writeFailed')
+    const done = run(ask(s), { type: 'deleteAccept' }, { type: 'deleteResult', id: 'a', ok: true })
+    expect(done).toMatchObject({ storage: 'ready', failedIds: [] })
+    expect(run(s, { type: 'deleteResult', id: 'a', ok: true })).toBe(s)
+    expect(run(s, { type: 'deleteAccept' })).toBe(s)
+  })
+  it('遊んでいる途中の画面からは開けない', () => {
+    const s = run(base(), { type: 'selectPlayer', id: 'a', now: 2 })
+    expect(run(s, { type: 'deleteOpen' })).toBe(s)
   })
 })

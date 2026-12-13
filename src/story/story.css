@@ -26,12 +26,45 @@
 .st-full:not(.st-first) {
   animation: none;
 }
-/* プロローグの はじめと、時がたったとき：暗い画面に、文だけが ゆっくり浮かぶ（地図が一瞬見えないよう、場面は ふわっと出さない） */
+/* 暗い画面から始まる場面は、ふわっと出さない（地図が一瞬見える） */
+.st-full.st-at-once {
+  animation: none;
+}
+/* 後ろの1枚（SceneLayer）。絵が替わるときは、前の1枚を下に残したまま、次の1枚を上から溶かして出す（turn.ts）。
+   不透明な地を必ず敷く（横長の画面の左右は薄い絵なので、地がないと前の絵が透けて残る） */
+.st-layer {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  overflow: hidden;
+  background: #0b151c;
+}
+.st-melt {
+  will-change: opacity;
+  animation: q-fade var(--melt) cubic-bezier(0.45, 0, 0.35, 1) both;
+}
+/* 前の窓・立っている子・暗い画面の文は、絵が替わる前に閉じる */
+.st-closing :is(.st-box, .st-mon, .st-card, .st-letters) {
+  animation: st-gone 0.18s ease-out both;
+}
+/* 絵が見えてから、窓を出す */
+.st-box {
+  animation: q-fade 0.2s ease-out var(--wait, 0ms) both;
+}
+/* 場面ごと・窓と立っている子だけを、すっと消して終わる */
+.st-fade-out,
+.st-quick :is(.st-box, .st-mon) {
+  animation: st-gone 0.25s ease-out both;
+}
+/* プロローグの はじめと、時がたったとき：暗い画面に、文だけが ゆっくり浮かぶ */
+.st-dark {
+  background: radial-gradient(ellipse at 50% 46%, #1c2f3a, #0b151c 62%);
+}
 .st-card {
+  position: absolute;
+  inset: 0;
   display: grid;
   place-items: center;
-  animation: none;
-  background: radial-gradient(ellipse at 50% 46%, #1c2f3a, #0b151c 62%);
 }
 .st-card-text {
   max-width: 19em;
@@ -40,16 +73,15 @@
   line-height: 2.2;
   text-align: center;
   text-wrap: balance;
-  animation: q-fade 1.4s ease-out 0.3s both;
+  animation: q-fade 1s ease-out var(--wait, 0ms) both;
+}
+.st-shown .st-card-text {
+  animation: none;
 }
 .st-card .st-next {
   right: 50%;
   bottom: 30%;
   margin-right: -0.5em;
-}
-/* その次の絵は、暗い画面から ゆっくり明るくする */
-.st-bg.st-dawn {
-  animation-duration: 1.5s;
 }
 /* 戦闘の画面の上では、下の段（命令の窓）だけを暗くして、相手は見えるままにする */
 .st-over {
@@ -58,7 +90,6 @@
 .st-bg {
   position: absolute;
   inset: 0;
-  animation: q-fade 0.4s ease-out;
 }
 .st-bg img {
   width: 100%;
@@ -145,13 +176,6 @@
 .st-veil-black {
   background: #0b151c;
 }
-/* 白い光から、次の暗い画面へ */
-.st-from-white {
-  position: absolute;
-  inset: 0;
-  background: #fff4da;
-  animation: st-gone 1.6s ease-out both;
-}
 /* シシオウの部屋：天窓から落ちる光が、話の間に横へ動いて消え、部屋が夕方の色に暗くなる */
 .st-light,
 .st-light i {
@@ -200,14 +224,14 @@
 .st-light-lit .st-light-beam {
   opacity: 0;
 }
-/* 丘で光を見上げた後に出す、ゲームの題（山に重ならないよう、雲から下に置く） */
+/* 丘で光を見上げた後に出す、ゲームの題（山の頂上の光は隠さず、ふもとの雲に重ねる。いその指摘 2026-12-14「もう少し上に」） */
 .st-title {
   position: absolute;
-  top: 50%;
+  top: 39%;
   left: 50%;
   width: min(78%, 440px);
   margin-left: calc(min(78%, 440px) / -2);
-  animation: st-title-in 1.6s ease-out 1.4s both;
+  animation: st-title-in 2.2s ease-out 1.6s both;
 }
 @keyframes st-title-in {
   from {
@@ -240,8 +264,105 @@
   right: calc(360px * -0.42);
   transform: scale(0.58) rotate(-1deg);
 }
+/* 星のかけらが降り、笛の胸の星に入る（ShardFall.tsx）。会話の窓のすぐ上、画面の左右まん中 */
+.sf {
+  position: absolute;
+  left: 50%;
+  bottom: calc(max(20px, env(safe-area-inset-bottom)) + 220px);
+  width: 168px;
+  aspect-ratio: 1.468;
+  margin-left: -84px;
+  pointer-events: none;
+}
+.sf .ws {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  animation: q-fade 0.3s ease-out both;
+}
+.sf-out {
+  animation: st-gone 0.2s ease-out both;
+}
+/* 笛が道の茶色にまぎれないよう、後ろに ほのかな光を敷く */
+.sf-in::before,
+.sf-out::before {
+  content: "";
+  position: absolute;
+  inset: -55% -30%;
+  background: radial-gradient(
+    closest-side,
+    rgb(255 248 214 / 0.85),
+    rgb(255 240 180 / 0.4) 55%,
+    transparent
+  );
+  animation: q-fade 0.3s ease-out both;
+}
+/* 次に話す子は、笛が消えてから出す */
+.sf-out ~ .st-mon {
+  animation-delay: 0.2s;
+}
+/* 置き場所は、笛の胸の星の真ん中。そこから、笛のすぐ上で止まる */
+.sf-shard {
+  position: absolute;
+  left: 32.8%;
+  top: 74.3%;
+  width: 40px;
+  height: 40px;
+  margin: -20px;
+}
+.sf-shard svg {
+  width: 100%;
+  height: 100%;
+}
+.sf-fall .sf-shard {
+  transform: translate(29px, -98px);
+  animation:
+    sf-fall 1.1s 0.2s ease-out both,
+    sf-show 0.15s 0.2s linear both;
+}
+.sf-fall .sf-shard svg {
+  animation: sf-land 0.2s 1.3s ease-out;
+}
+.sf-in .sf-shard {
+  opacity: 0;
+  animation: sf-in 0.5s 0.6s ease-in backwards;
+}
+.sf .ws-filling .ws-light {
+  animation-delay: 1.1s;
+}
+.sf .ws-lit.ws-late .ws-rays {
+  animation-delay: 1.9s, 2.3s;
+}
+@keyframes sf-fall {
+  from {
+    transform: translate(29px, -70vh);
+  }
+}
+@keyframes sf-show {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes sf-land {
+  50% {
+    transform: scale(1.2);
+  }
+}
+@keyframes sf-in {
+  0% {
+    opacity: 1;
+    transform: translate(29px, -98px);
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
 /* 会話の窓の下を読みやすく */
-/* 道中の道（RoadWalk）。歩く間は足もとを暗くせず、上の帯を出す。会話の間は その逆 */
+/* 道中の道（RoadWalk）。会話の間は足もとを暗くし、上の帯を隠す。歩きだす前に、その逆へ */
 .st-road {
   position: absolute;
   inset: 0;
@@ -258,19 +379,19 @@
 .st-road .field-top {
   transition: opacity 0.35s ease-out;
 }
-.st-walk .st-road::after,
-.st:not(.st-walk):not(.st-part) .st-road .field-top {
+.st:not(.st-part) .st-road .field-top {
   opacity: 0;
 }
-/* 話している子：足もとと影が見え、道に立っている大きさ（いその指摘 2026-12-14「大きいかな」） */
+/* 話している子：足もとと影が見え、道に立っている大きさ（いその指摘 2026-12-14「大きいかな」「少し大きい」で2回小さくした） */
 .st-mon {
   position: absolute;
   left: 50%;
-  bottom: calc(max(20px, env(safe-area-inset-bottom)) + 196px);
-  width: min(46%, 220px);
-  height: min(30%, 240px);
-  margin-left: calc(min(46%, 220px) / -2);
-  animation: st-in 0.35s ease-out;
+  bottom: calc(max(20px, env(safe-area-inset-bottom)) + 204px);
+  width: var(--mon-w);
+  height: min(24%, 190px);
+  margin-left: calc(var(--mon-w) / -2);
+  --mon-w: min(37%, 176px);
+  animation: st-in 0.35s ease-out var(--wait, 0ms) both;
 }
 /* ぬしは大きく立たせ、足もとは会話の窓の後ろへ（戦闘の画面と同じ見せ方） */
 .st-mon-boss {
@@ -523,6 +644,9 @@
   word-break: keep-all;
   overflow-wrap: anywhere;
   animation: q-fade 0.3s ease-out;
+}
+.lt-desk.lt-closing {
+  animation: st-gone 0.3s ease-in both;
 }
 .lt-band {
   flex: none;
@@ -822,36 +946,6 @@ button.lt-env:active {
     opacity: 0.55;
   }
 }
-/* かけらの粒が星に吸い込まれる */
-.ws-drop {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 9px;
-  height: 9px;
-  margin: -4.5px;
-  background: linear-gradient(135deg, #fff, #8fe3ff);
-  opacity: 0;
-  animation: ws-drop 0.6s calc(0.35s + var(--i) * 0.13s) ease-in;
-}
-@keyframes ws-drop {
-  0% {
-    opacity: 0;
-    transform: translate(var(--ws-dx, -150px), -6px) rotate(45deg) scale(0.6);
-  }
-  25% {
-    opacity: 1;
-    transform: translate(calc(var(--ws-dx, -150px) * 0.7), -26px) rotate(45deg) scale(1.2);
-  }
-  90% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translate(0, 0) rotate(45deg) scale(0.5);
-  }
-}
-
 /* 笛を吹く：星の光が道の奥へ飛び、星が空になる */
 .wh-whistle .ws {
   width: 100%;
@@ -936,31 +1030,6 @@ button.lt-env:active {
 .st-result-star .ws {
   width: 84px;
 }
-.bc-row .ws {
-  width: 50px;
-  margin-left: 8px;
-}
-/* ステージクリア：かけらの印そのものを笛の星にする（横に足すと1段に収まらない）。粒は右の数から入る */
-.clr-gain .clr-mark:has(.ws),
-.clr-gain-pair .clr-mark:has(.ws) {
-  width: 38px;
-  height: 28px;
-  border: 0;
-  border-radius: 0;
-  background: none;
-  --ws-dx: 90px;
-}
-.clr-gain-pair > .clr-gain:has(.ws) {
-  grid-template-columns: 38px auto;
-  gap: 3px;
-}
-.clr-gain-pair.clr-gain-three:has(.ws) {
-  column-gap: 6px;
-  padding-inline: 2px;
-}
-.clr-mark .ws {
-  width: 38px;
-}
 .stc-to-list .ws {
   width: 44px;
 }
@@ -986,13 +1055,20 @@ button.lt-env:active {
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  /* 短い溶けだけは残す（ぱっと替わるより、目にやさしい） */
+  .st .st-melt {
+    animation: q-fade 0.2s linear both !important;
+  }
+}
+
 /* ---------- プロローグの終わりから地図へ ---------- */
 .st-mist {
   position: absolute;
   inset: 0;
   z-index: 8;
   background: #f3f1ea;
-  animation: q-fade 1.1s ease-in both;
+  animation: q-fade 1.8s ease-in-out both;
 }
 .ma {
   position: fixed;
@@ -1009,17 +1085,17 @@ button.lt-env:active {
   position: absolute;
   inset: 0;
   background: #f3f1ea;
-  animation: ma-clear 1.8s ease-out both;
+  animation: ma-clear 2.6s ease-out both;
 }
 .ma-mist img {
   position: absolute;
   max-width: none;
 }
 .ma-left {
-  animation: ma-left 2.8s ease-in 0.3s both;
+  animation: ma-left 3.8s ease-in 0.4s both;
 }
 .ma-right {
-  animation: ma-right 2.8s ease-in 0.3s both;
+  animation: ma-right 3.8s ease-in 0.4s both;
 }
 @keyframes ma-clear {
   to {
@@ -1044,15 +1120,25 @@ button.lt-env:active {
   left: 0;
   right: 0;
   margin: 0;
+  padding: 14px 0 12px;
+  /* 地図の緑に字がまぎれないように、左右へ消える暗い帯を敷く（いその指摘 2026-12-14） */
+  background:
+    linear-gradient(90deg, transparent 8%, #f0c75a 50%, transparent 92%) top / 100% 2px no-repeat,
+    linear-gradient(90deg, transparent 8%, #f0c75a 50%, transparent 92%) bottom / 100% 2px no-repeat,
+    linear-gradient(
+      90deg,
+      transparent,
+      rgb(8 19 27 / 0.86) 22%,
+      rgb(8 19 27 / 0.86) 78%,
+      transparent
+    );
   color: #fffaf0;
-  font-size: 30px;
+  font-size: 32px;
   font-weight: 900;
   letter-spacing: 0.08em;
   text-align: center;
-  text-shadow:
-    0 0 2px #22331a,
-    0 2px 10px rgb(10 24 10 / 0.85);
-  animation: q-fade 0.8s ease-out both;
+  text-shadow: 0 2px 4px rgb(0 0 0 / 0.8);
+  animation: q-fade 1.2s ease-out both;
 }
 /* 下りてくる間は、札・錠・ボタンを見せない（着いた土地の紋章だけ見せる）。着いたら ふわっと出す */
 .map-screen .map-wallet,
@@ -1071,7 +1157,7 @@ body:has(.ma) :is(.map-here-btn, .map-hint) {
 }
 /* 下の帯は、地図の下の端が見え始めるころ（hold + glide の終わり近く。storyView の ARRIVAL_MS）に、下から出す */
 body:has(.ma) .map-tabs {
-  animation: ma-tabs 0.6s ease-out 5.2s both;
+  animation: ma-tabs 0.6s ease-out 7s both;
 }
 @keyframes ma-tabs {
   from {

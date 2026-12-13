@@ -23,6 +23,7 @@ type Look = {
   readonly view?: StoryView
   readonly noFace?: true
   readonly quiet?: true
+  readonly slow?: true
   readonly bgm?: StoryBgm
   readonly sound?: StorySound
   readonly cue?: StoryCue
@@ -44,7 +45,8 @@ export type SceneStep = Look &
       }
     /** 暗い画面の真ん中に、文だけ（プロローグの はじめと、時がたったとき） */
     | { readonly kind: 'card'; readonly line: StoryLine }
-    | { readonly kind: 'letter'; readonly letter: StoryLetter }
+    /** 手紙。art：後ろに残しておく絵 */
+    | { readonly kind: 'letter'; readonly letter: StoryLetter; readonly art: StoryArt }
   )
 
 const talk = (
@@ -69,19 +71,26 @@ const talk = (
   })
 }
 
-/** letters：並べて見せる手紙（章の終わりで、それまでに読んだもの） */
+/** letters：その章までの手紙（最後の1通が、その章で渡されるもの） */
 const pages = (list: readonly StoryPage[], letters: readonly StoryLetter[] = []): SceneStep[] =>
-  list.flatMap(({ art, lines, view, noFace, quiet, bgm, sound, cue, still, show }) => {
+  list.flatMap(({ art, lines, view, noFace, quiet, slow, bgm, sound, cue, still, show }) => {
     const look: Look = {
       ...(view && { view }),
       ...(noFace && { noFace }),
       ...(quiet && { quiet }),
+      ...(slow && { slow }),
       ...(bgm && { bgm }),
       ...(sound && { sound }),
     }
     // 1回だけの音は、場面が出た所で鳴らす
     const first = (steps: SceneStep[]): SceneStep[] =>
       cue === undefined ? steps : steps.map((step, i) => (i === 0 ? { ...step, cue } : step))
+    const own = letters.at(-1)
+    // 紙を開く音は、どの手紙でも鳴らす
+    if (show === 'letter')
+      return own === undefined || art === 'card'
+        ? []
+        : [{ kind: 'letter', letter: own, art, ...look, cue: 'paper' }]
     if (art === 'card') return first(lines.map((line) => ({ kind: 'card', line, ...look })))
     const silent: SceneStep[] =
       still === undefined
@@ -118,19 +127,8 @@ export function sceneSteps(scene: StoryScene): readonly SceneStep[] {
     case 'road':
       return talk(chapter.road[scene.stageIndex] ?? [])
     case 'boss':
-      return scene.first
-        ? [
-            ...talk(chapter.boss),
-            // 静かなまま渡された手紙は、曲のないまま読む
-            {
-              kind: 'letter',
-              letter: chapter.letter,
-              cue: 'paper',
-              ...(chapter.boss.at(-1)?.quiet && { quiet: true }),
-            },
-            ...talk(chapter.afterLetter),
-          ]
-        : talk([chapter.bossShort])
+      if (scene.first) return talk(chapter.boss)
+      return talk([(scene.cleared ? chapter.bossAgain : undefined) ?? chapter.bossShort])
     case 'won':
       // 勝負の後の静けさ。お祝いの曲は、クリアの画面から
       return talk(chapter.after, null, { quiet: true })
@@ -207,18 +205,12 @@ export function artKey(steps: readonly SceneStep[], index: number): string | nul
 
 /** その窓の物語の1枚絵（なければ null） */
 export function artOf(step: SceneStep | undefined): StoryArt | null {
-  return step?.kind === 'talk' || step?.kind === 'still' ? step.art : null
+  return step === undefined || step.kind === 'card' ? null : step.art
 }
 
 /** その窓の、部屋に さす光（印の付いた いちばん近い窓から続く。なければ null） */
 export function lightOf(steps: readonly SceneStep[], index: number): StoryLight | null {
   return steps.slice(0, index + 1).findLast((s) => s.light !== undefined)?.light ?? null
-}
-
-/** 絵が白や黒に消えていった、すぐ後の窓か */
-export function veilBefore(steps: readonly SceneStep[], index: number): 'white' | 'black' | null {
-  const before = steps[index - 1]
-  return before?.kind === 'still' ? before.veil : null
 }
 
 /** 夜明けの線の明るさ（0〜）：dawn の絵が続いて何窓目か */

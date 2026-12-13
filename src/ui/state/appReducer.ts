@@ -47,6 +47,7 @@ export function initialState(device: DeviceSettings, playtestLog: PlaytestLog): 
     droppedRunIds: [],
     notice: null,
     importState: null,
+    deletion: null,
     exported: false,
   }
 }
@@ -58,6 +59,7 @@ const CLOSED = {
   confirmExit: false,
   notice: null,
   importState: null,
+  deletion: null,
   exported: false,
 } as const
 
@@ -76,6 +78,25 @@ function applyWriteResult(state: AppState, id: string, ok: boolean): AppState {
   if (state.failedIds.includes(id) && state.storage === 'writeFailed') return state
   const failedIds = state.failedIds.includes(id) ? state.failedIds : [...state.failedIds, id]
   return { ...state, failedIds, storage: 'writeFailed' }
+}
+
+/** 保存先から消せたら、一覧・書き直しの予定・プレイテストの記録からも外す。消せなければ何も変えない */
+function applyDeleteResult(state: AppState, id: string, ok: boolean): AppState {
+  if (state.deletion?.kind !== 'working' || state.deletion.id !== id) return state
+  const gone = state.players.find((p) => p.id === id)
+  if (!ok || gone === undefined) return { ...state, deletion: { kind: 'failed' } }
+  const failedIds = without(state.failedIds, id)
+  const { [id]: _, ...logs } = state.playtestLog.players
+  return {
+    ...state,
+    players: state.players.filter((p) => p.id !== id),
+    failedIds,
+    storage: state.storage === 'writeFailed' && failedIds.length === 0 ? 'ready' : state.storage,
+    droppedRunIds: without(state.droppedRunIds, id),
+    playtestLog: { ...state.playtestLog, players: logs },
+    deletion: { kind: 'done', name: gone.profile.name },
+    ...(state.currentId === id ? { currentId: null, playedKey: null, transition: null } : {}),
+  }
 }
 
 /** 読み込んだ保存データを加える・置き換える（M4 の 2.7） */
@@ -185,6 +206,25 @@ function reduce(state: AppState, action: AppAction): AppState {
     }
     case 'importDismiss':
       return state.importState === null ? state : { ...state, importState: null }
+    case 'deleteOpen':
+      if (state.route !== 'select' || state.storage === 'loading') return state
+      return state.players.length === 0 ? state : { ...state, deletion: { kind: 'choose' } }
+    case 'deleteChoose':
+      if (state.deletion?.kind !== 'choose') return state
+      return state.players.some((p) => p.id === action.id)
+        ? { ...state, deletion: { kind: 'confirm', id: action.id } }
+        : state
+    case 'deleteAccept':
+      return state.deletion?.kind === 'confirm'
+        ? { ...state, deletion: { kind: 'working', id: state.deletion.id } }
+        : state
+    case 'deleteResult':
+      return applyDeleteResult(state, action.id, action.ok)
+    case 'deleteClose':
+      // 消している間は閉じない（結果を必ず知らせる）
+      return state.deletion === null || state.deletion.kind === 'working'
+        ? state
+        : { ...state, deletion: null }
     case 'exported':
       return state.exported ? state : { ...state, exported: true }
 

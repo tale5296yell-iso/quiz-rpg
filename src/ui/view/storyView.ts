@@ -6,10 +6,6 @@ import type { Area } from '../../data/schema.ts'
 import type { GameContext } from '../../game/context.ts'
 import { type ActionBody, step } from '../../game/run.ts'
 import { isLastStage, lastStageIndex, stageAt, stageNumber } from '../../game/stages.ts'
-import { say } from '../../text/entry.ts'
-import { FIELD, walkLinesOf } from '../../text/field.ts'
-import type { Cue } from '../effects/timeline.ts'
-import { walkLineIndex } from './fieldView.ts'
 
 export type StoryScene =
   | { readonly kind: 'prologue' }
@@ -20,13 +16,18 @@ export type StoryScene =
       readonly areaId: string
       readonly part: 'before' | 'after' | 'again'
     }
-  /** ぬしの前。first なら全文と手紙、でなければ短い1窓 */
-  | { readonly kind: 'boss'; readonly areaId: string; readonly first: boolean }
+  /** ぬしの前。first なら全文、でなければ短い1窓（負けた後と、cleared：勝った後の遊び直しで文が違う） */
+  | {
+      readonly kind: 'boss'
+      readonly areaId: string
+      readonly first: boolean
+      readonly cleared?: boolean
+    }
   /** E ぬしに勝った直後（ぬしの部屋で、本人が「まいった！」から技の話まで。はじめてのクリアだけ。この後にクリアの画面） */
   | { readonly kind: 'won'; readonly areaId: string }
   /** 笛の星が光っているのに気づく会話（笛を思い出す窓の前。笛を吹くまでは、開くたびに出る） */
   | { readonly kind: 'whistle' }
-  /** 章の終わり（ぬしに勝って、地図へ戻る前） */
+  /** 章の終わり（ぬしに勝って、地図へ戻る前）。ここで手紙を渡されて読む */
   | { readonly kind: 'ending'; readonly areaId: string }
 
 /** その場面の文があるか（StoryUi.has） */
@@ -58,24 +59,12 @@ export function sceneTip(scene: StoryScene): string | null {
   }
 }
 
-/**
- * 道中の会話の後の歩き：「たどりついた！」と札は会話の前に出したので、ふつうの歩きの文で、止まった所から続ける
- */
-export function onwardCue(
-  cue: Cue | null,
-  scene: { areaId: string; stageIndex: number },
-): Cue | null {
-  if (cue?.kind !== 'walkIn') return cue
-  const lines = walkLinesOf(scene.areaId)
-  const line = lines[walkLineIndex(0, scene.stageIndex, lines.length)] ?? FIELD.walk0
-  return { ...cue, kind: 'walk', text: say(line), onward: true }
-}
-
 /** 場面の名前（入力止めの場面の名前に足す。開いていなければ「-」） */
 export function sceneId(scene: StoryScene | null): string {
   if (scene === null) return '-'
   if (scene.kind === 'tutorial') return `tutorial:${scene.part}`
-  if (scene.kind === 'boss' && !scene.first) return `story:${scene.areaId}:boss:again`
+  if (scene.kind === 'boss' && !scene.first)
+    return `story:${scene.areaId}:boss:${scene.cleared === true ? 'cleared' : 'again'}`
   if (scene.kind === 'won') return `story:${scene.areaId}:won`
   return sceneTip(scene) ?? scene.kind
 }
@@ -139,24 +128,6 @@ function roadScene(
   return !seen(save, scene) && has(scene) ? scene : null
 }
 
-/**
- * ステージを始める行動（startStage・nextStage）の直前に出す道中の場面。なければ null。
- * startStage は [exit, startStage] の2つ目に来ることもあるので、並びを全部見る。
- * モンスターが話す場面は、その子に勝った後に出す（roadAfter。いその指摘 2026-12-14「さっき話したじゃんって」）
- */
-export function roadBefore(
-  save: Save,
-  bodies: readonly ActionBody[],
-  ctx: GameContext,
-  has: HasScene,
-  talkerOf: TalkerOf,
-): StoryScene | null {
-  if (bodies.some((b) => b.type === 'restartStage')) return null
-  const target = startTarget(save, bodies)
-  if (target === null || talkerOf(target.areaId, target.stageIndex) !== null) return null
-  return roadScene(save, target, ctx, has)
-}
-
 /** ステージを始める行動に、最初の相手（勝った後に話す子）を付ける。まだ見ていない場面があるときだけ */
 export function withTalker(
   save: Save,
@@ -181,7 +152,8 @@ export function withTalker(
 }
 
 /**
- * 話す子に勝って、次の相手へ進む行動（next）の直前に出す道中の場面。なければ null。
+ * 道中の場面は、どれも知恵比べに勝って、次の相手へ進む行動（next）の直前に出す（いその指摘 2026-12-14）。なければ null。
+ * 話すモンスターが決まっていれば、その子に勝った後だけ
  * 勝ったまとめを見ているだけ・まだ勝負の途中なら、進まないので出さない
  */
 export function roadAfter(
@@ -196,7 +168,7 @@ export function roadAfter(
   if (run === null || run.battle === null || index === null || run.battle.isBoss) return null
   if (!bodies.every((b) => b.type === 'next')) return null
   const who = talkerOf(run.areaId, index)
-  if (who === null || ctx.index.monsterById.get(run.battle.monsterId)?.baseId !== who) return null
+  if (who !== null && ctx.index.monsterById.get(run.battle.monsterId)?.baseId !== who) return null
   const after = bodies.reduce((now, body) => step(now, { ...body, seq: now.eventSeq }, ctx), save)
   if (after.run === null || after.run.battle !== null) return null
   return roadScene(save, { areaId: run.areaId, stageIndex: index }, ctx, has)
@@ -245,16 +217,17 @@ function battleSceneOf(save: Save, areaId: string): StoryScene | null {
     }
     if (event.isBoss) {
       const first: StoryScene = { kind: 'boss', areaId, first: true }
-      return {
-        ...first,
-        first: !seen(save, first) && !save.progress.clearedAreaIds.includes(areaId),
-      }
+      const cleared = save.progress.clearedAreaIds.includes(areaId)
+      return seen(save, first) || cleared ? { ...first, first: false, cleared } : first
     }
   }
   return null
 }
 
-/** 受け取った手紙（章の順）。渡される前の手紙は並べない */
+/**
+ * 受け取った手紙（章の順）。渡される前の手紙は並べない。渡されるのは章の終わりで、見終えたときに letterTip が付く。
+ * 物語を入れる前に勝っていたエリア（ぬしの前を見ていない）は、章の終わりが出ないので、はじめから並べる
+ */
 export function receivedLetters(
   save: Save,
   ctx: GameContext,
@@ -262,7 +235,9 @@ export function receivedLetters(
 ): readonly { readonly areaId: string; readonly unread: boolean }[] {
   const tips = save.tutorial.seenTips
   return ctx.content.areas.flatMap(({ id }) =>
-    hasLetter(id) && (tips.includes(bossTip(id)) || save.progress.clearedAreaIds.includes(id))
+    hasLetter(id) &&
+    (tips.includes(letterTip(id)) ||
+      (save.progress.clearedAreaIds.includes(id) && !tips.includes(bossTip(id))))
       ? [{ areaId: id, unread: !tips.includes(letterTip(id)) }]
       : [],
   )
@@ -272,7 +247,7 @@ export function receivedLetters(
  * プロローグの終わりから地図へ（ミリ秒）。hold：霧が晴れて、地図のいちばん上を見せる間。glide：世界を見下ろしながら下りる間。
  * name：はじまりの土地の名前を見せる間
  */
-export const ARRIVAL_MS = { hold: 1600, glide: 5600, name: 2000 } as const
+export const ARRIVAL_MS = { hold: 2400, glide: 7200, name: 3400 } as const
 
 /** 地図の上に出すもの。上から順に、最初の1つだけを出す（D3） */
 export type MapTop = 'prologue' | 'ending' | 'gift' | 'cleared' | 'areaOpen' | 'training'

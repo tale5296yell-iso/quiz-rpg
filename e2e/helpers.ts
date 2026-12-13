@@ -249,7 +249,7 @@ export async function closeSheets(page: Page): Promise<void> {
   await expect(page.locator('.sheetm')).toHaveCount(0)
 }
 
-/** ぬしに勝った後の地図：雲が晴れた後に1回だけ出る修行の案内（M21 の D4）を待って、［うん］で閉じる */
+/** ぬしに勝った後の地図：雲が晴れた後に1回だけ出る修行の案内（M21 の D4）を待って、［分かった！］で閉じる */
 export async function closeTrainingOpen(page: Page): Promise<void> {
   const open = page.locator('.tr-open')
   await expect(open).toContainText('修行')

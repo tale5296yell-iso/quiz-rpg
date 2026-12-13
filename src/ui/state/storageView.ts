@@ -69,6 +69,17 @@ export type ImportConfirmView = {
   readonly older: boolean
 }
 
+/** 消す確かめに出すもの（その人の名前・Lv・最後に遊んだ日時）。確かめの間でなければ null */
+export function deleteConfirmView(
+  state: AppState,
+  balance: Balance,
+): (SaveSummary & { readonly name: string }) | null {
+  const { deletion } = state
+  if (deletion?.kind !== 'confirm' && deletion?.kind !== 'working') return null
+  const save = state.players.find((p) => p.id === deletion.id)
+  return save === undefined ? null : { name: save.profile.name, ...summary(save, balance) }
+}
+
 function summary(save: Save, balance: Balance): SaveSummary {
   return { level: highestCompanionLevel(save, balance) ?? 1, updatedAt: save.updatedAt }
 }

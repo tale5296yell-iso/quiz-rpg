@@ -76,6 +76,7 @@ export function sceneKey(state: AppState, screen: Screen, playing: boolean): str
     state.settingsOpen,
     state.spellMenuOpen,
     state.confirmExit,
+    state.deletion?.kind ?? '-',
   ].join(':')
 }
 

@@ -44,6 +44,8 @@ export type SaveStore = {
   loadAll(): Promise<unknown[]>
   /** 直列に実行する。失敗は reject */
   put(save: Save): Promise<void>
+  /** 1人分を消す（put と同じ列に並ぶ。元に戻せない）。失敗は reject */
+  remove(id: string): Promise<void>
   close(): void
 }
 
@@ -56,22 +58,28 @@ export type OpenOptions = SaveDbDeps & {
   readonly openTimeoutMs?: number
 }
 
-/** 書き込みを直列にし、最初の成功の後で onFirstSuccess を1回だけ呼ぶ put を作る */
-function serialPut(
+/** 書き込みと削除を1つの列に並べ、最初の保存の成功の後で onFirstSuccess を1回だけ呼ぶ */
+function serialWrites(
   write: (save: Save) => Promise<unknown>,
+  erase: (id: string) => Promise<unknown>,
   onFirstSuccess: (() => Promise<unknown>) | undefined,
-): (save: Save) => Promise<void> {
+): Pick<SaveStore, 'put' | 'remove'> {
   let chain: Promise<unknown> = Promise.resolve()
   let succeeded = false
-  return (save) => {
-    const run = chain.then(() => write(save))
+  const enqueue = (work: () => Promise<unknown>): Promise<unknown> => {
+    const run = chain.then(work)
     // 前の書き込みの成否に関係なく、次を書く
     chain = run.catch(() => undefined)
-    return run.then(() => {
-      if (succeeded) return
-      succeeded = true
-      onFirstSuccess?.().catch(() => undefined)
-    })
+    return run
+  }
+  return {
+    put: (save) =>
+      enqueue(() => write(save)).then(() => {
+        if (succeeded) return
+        succeeded = true
+        onFirstSuccess?.().catch(() => undefined)
+      }),
+    remove: (id) => enqueue(() => erase(id)).then(() => undefined),
   }
 }
 
@@ -81,10 +89,17 @@ export function createMemoryStore(): SaveStore {
   return {
     kind: 'memory',
     loadAll: () => Promise.resolve([...saves.values()]),
-    put: serialPut((save) => {
-      saves.set(save.id, save)
-      return Promise.resolve()
-    }, undefined),
+    ...serialWrites(
+      (save) => {
+        saves.set(save.id, save)
+        return Promise.resolve()
+      },
+      (id) => {
+        saves.delete(id)
+        return Promise.resolve()
+      },
+      undefined,
+    ),
     close: () => undefined,
   }
 }
@@ -121,22 +136,22 @@ export function isReconnectable(error: unknown): boolean {
  * 全体を timeoutMs で打ち切る。時間切れの後に開き直しが遅れて終わっても、その古い save は書き直さない
  * （列が次の新しい save へ進んだ後で、古い save が上書きして巻き戻らないように。エンジニア役の再レビューの推奨1）
  */
-export function withReconnect(
-  write: (save: Save) => Promise<unknown>,
+export function withReconnect<T>(
+  write: (value: T) => Promise<unknown>,
   reconnect: () => Promise<unknown>,
   canReconnect: () => boolean,
   timeoutMs: number,
-): (save: Save) => Promise<unknown> {
-  return (save) => {
+): (value: T) => Promise<unknown> {
+  return (value) => {
     let expired = false
     const attempt = (async () => {
       try {
-        return await write(save)
+        return await write(value)
       } catch (error) {
         if (!canReconnect() || !isReconnectable(error)) throw error
         await reconnect()
         if (expired) throw error
-        return await write(save)
+        return await write(value)
       }
     })()
     return withTimeout(attempt, timeoutMs).catch((error: unknown) => {
@@ -152,22 +167,27 @@ function dexieStore(
   closedOnPurpose: () => boolean,
   markClosed: () => void,
 ): SaveStore {
-  const write = withReconnect(
-    (save) => db.saves.put(save),
-    async () => {
-      db.dexie.close({ disableAutoOpen: false })
-      await db.dexie.open()
-    },
-    () => !closedOnPurpose(),
-    WRITE_TIMEOUT_MS,
-  )
+  const reconnecting = <T>(work: (value: T) => Promise<unknown>) =>
+    withReconnect(
+      work,
+      async () => {
+        db.dexie.close({ disableAutoOpen: false })
+        await db.dexie.open()
+      },
+      () => !closedOnPurpose(),
+      WRITE_TIMEOUT_MS,
+    )
   return {
     kind: 'indexeddb',
     loadAll: async () => {
       const rows: unknown[] = await db.saves.toArray()
       return rows
     },
-    put: serialPut(write, persist),
+    ...serialWrites(
+      reconnecting((save: Save) => db.saves.put(save)),
+      reconnecting((id: string) => db.saves.delete(id)),
+      persist,
+    ),
     close: () => {
       markClosed()
       db.dexie.close()

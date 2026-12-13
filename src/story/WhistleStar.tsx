@@ -6,7 +6,7 @@ import type { CSSProperties } from 'react'
 import { WhistleIcon } from '../ui/screens/whistle/WhistleIcon.tsx'
 import type { WhistleStarProps } from '../ui/story/types.ts'
 
-export function WhistleStar({ fill, from, drops = 0, className = '' }: WhistleStarProps) {
+export function WhistleStar({ fill, from, className = '' }: WhistleStarProps) {
   const lit = fill >= 1
   return (
     <span
@@ -22,10 +22,6 @@ export function WhistleStar({ fill, from, drops = 0, className = '' }: WhistleSt
         <i className="ws-cup">
           <i className="ws-light" />
         </i>
-        {Array.from({ length: drops }, (_, i) => (
-          // biome-ignore lint/suspicious/noArrayIndexKey: 粒は飾りで、並びが変わらない
-          <i key={i} className="ws-drop" style={{ '--i': i } as CSSProperties} />
-        ))}
       </span>
     </span>
   )

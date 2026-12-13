@@ -64,7 +64,7 @@ export function FieldWalk({ save, ctx, cue, cueIndex, mode }: Props) {
         nextIndex={run.defeatedCount}
         catalog={ctx.content.art}
         mode={mode}
-        motion={cue.onward === true ? 'fw-walk-on' : (MOTION[kind] ?? '')}
+        motion={MOTION[kind] ?? ''}
         focus={kind === 'encounter' ? 'encounter' : 'vanish'}
         overlay={({ vanish, encounter }) => (
           <>

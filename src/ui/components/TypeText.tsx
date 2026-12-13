@@ -21,10 +21,8 @@ const startAt = (ms: number) => ({ '--at': `${Math.round(ms)}ms` }) as CSSProper
 
 export function TypeText({ text, mode, startedAt, revealed = false }: TypeTextProps) {
   const reduced = useReducedMotion()
-  /** 描き始めたときに、もう過ぎていた時間 */
-  const [passed] = useState(() =>
-    startedAt === undefined ? 0 : Math.max(0, performance.now() - startedAt),
-  )
+  /** 描き始めたときに、もう過ぎていた時間（先の時刻を渡されたら負。その時刻まで待って出す） */
+  const [passed] = useState(() => (startedAt === undefined ? 0 : performance.now() - startedAt))
   const units = typeUnits(glueStar(text))
   const furigana = mode !== 'kanji' && units.some((u) => u.ruby !== null)
   const body = units.map((unit, i) => {

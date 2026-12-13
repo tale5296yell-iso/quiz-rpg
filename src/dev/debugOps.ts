@@ -5,10 +5,13 @@
 import type { Save } from '../data/saveSchema.ts'
 import type { Area } from '../data/schema.ts'
 import type { GameContext } from '../game/context.ts'
+import { type ActionBody, step } from '../game/run.ts'
 import {
   areaMonsterIds,
   areaTrainingIds,
   isRareMonster,
+  isStageClearScene,
+  isTrainingClearScene,
   lastStageIndex,
   stageAt,
 } from '../game/stages.ts'
@@ -65,6 +68,72 @@ export function setEnemyHp(save: Save, hp: number): Save {
   if (save.run === null || battle === null || battle === undefined || battle.enemyHp === hp)
     return save
   return { ...save, run: { ...save.run, battle: { ...battle, enemyHp: hp } } }
+}
+
+/** 止まらずに回り続けないための上限（1つのステージの手数より、ずっと多い） */
+const MAX_MOVES = 2000
+
+/** 次の1手：いつも正解する。負けないよう、仲間は1手ごとに元気にしておく。進めようがなければ null */
+function winningMove(save: Save): ActionBody | null {
+  const battle = save.run?.battle
+  if (save.run === null || battle === undefined) return null
+  if (battle === null) return { type: 'advance' }
+  const genre = battle.genreOptions[0]?.genre
+  switch (battle.phase) {
+    case 'selectGenre':
+      return genre === undefined ? null : { type: 'chooseGenre', genre }
+    case 'question':
+      return battle.current === null
+        ? null
+        : { type: 'answer', choice: battle.current.question.correct }
+    case 'result':
+    case 'won':
+      return { type: 'next' }
+    case 'lost':
+      return null
+  }
+}
+
+/**
+ * ふつうに遊んだのと同じルールで、正解し続けて進める（経験値・かけら・記録・出来事も本物と同じ）。
+ * stop が true になった所で止まる。出来事を残すので、reducer には keepEvents を付けて送る
+ */
+function playOn(save: Save, ctx: GameContext, stop: (save: Save) => boolean): Save {
+  let now = save
+  for (let i = 0; i < MAX_MOVES; i++) {
+    const body = winningMove(now)
+    if (body === null) return now
+    const hp = Math.max(...(now.run?.members.map((m) => m.hp) ?? [0]), 1)
+    const next = step(setMembersHp(now, hp), { ...body, seq: now.eventSeq }, ctx)
+    if (next.eventSeq === now.eventSeq) return now
+    now = next
+    if (stop(now)) return now
+  }
+  return now
+}
+
+/** いまの勝負に勝つ（勝ったまとめで止まる） */
+export function winFight(save: Save, ctx: GameContext): Save {
+  const phase = save.run?.battle?.phase
+  if (phase === undefined || phase === 'won' || phase === 'lost') return save
+  return playOn(save, ctx, (s) => s.run?.battle?.phase === 'won')
+}
+
+/** ステージ・エリア・修行をクリアした所にいるか（これより先へは、画面のボタンで進む） */
+export function atClear(save: Save, ctx: GameContext): boolean {
+  const run = save.run
+  const area = run === null ? undefined : ctx.index.areaById.get(run.areaId)
+  if (run === null || area === undefined || run.battle?.phase !== 'won') return false
+  return run.battle.isBoss || isStageClearScene(save, area) || isTrainingClearScene(save)
+}
+
+/**
+ * いまのステージをクリアする（いその要望 2026-12-14：物語を1ステージずつ確かめたい）。
+ * talks：物語の会話が出る所か。そこで一度止まるので、会話を見てからもう一度押す
+ */
+export function clearStage(save: Save, ctx: GameContext, talks: (save: Save) => boolean): Save {
+  if (save.run === null || atClear(save, ctx)) return save
+  return playOn(save, ctx, (s) => atClear(s, ctx) || talks(s))
 }
 
 /** 仲間みんなに経験値を足す（レベルと進化の表示を確かめる） */

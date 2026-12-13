@@ -43,6 +43,7 @@ export function shouldOfferUpdate(state: AppState, offer: UpdateOffer): boolean 
     !state.settingsOpen &&
     !state.confirmExit &&
     state.importState === null &&
+    state.deletion === null &&
     state.transition === null
   )
 }

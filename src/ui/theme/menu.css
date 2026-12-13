@@ -759,6 +759,17 @@
   content: "▾";
 }
 
+/* details の中身には flex の並びが効かない（Chrome は中身を別の箱に入れる）ので、ボタンの側で幅と間を決める */
+.adults-fold > .cbtn {
+  width: 100%;
+  margin-top: 8px;
+}
+/* 消すデータを選ぶ一覧：人数が多くても［やめる］が窓の中に見える */
+.del-list {
+  max-height: 50dvh;
+  overflow-y: auto;
+}
+
 /* ---------- プレイヤーの作成 ---------- */
 .create-win.win {
   display: flex;

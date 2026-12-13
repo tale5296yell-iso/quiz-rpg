@@ -75,6 +75,19 @@ describe('openSaveStore（IndexedDB）', () => {
     store.close()
   })
 
+  it('remove は1人分だけを消す。待っている put の後に並び、開き直しても戻らない', async () => {
+    const factory = new IDBFactory()
+    const store = await openSaveStore(options(factory))
+    void store.put(withId(veteran(0), 'a', 1))
+    void store.put(withId(veteran(5), 'b', 2))
+    await store.remove('a')
+    await store.remove('いない')
+    store.close()
+    const reopened = await openSaveStore(options(factory))
+    expect((await reopened.loadAll()).map(rawSaveId)).toEqual(['b'])
+    reopened.close()
+  })
+
   it('連続した put は、待たずに呼んでも順番どおりに残る', async () => {
     const store = await openSaveStore(options(new IDBFactory()))
     const writes = [1, 2, 3, 4, 5].map((n) => store.put(withId(veteran(n), 'a', n)))
@@ -192,6 +205,8 @@ describe('createMemoryStore', () => {
     const rows = await store.loadAll()
     expect(rows).toHaveLength(2)
     expect(rows).toContainEqual(withId(veteran(2), 'a'))
+    await store.remove('a')
+    expect(await store.loadAll()).toHaveLength(1)
   })
 })
 
@@ -219,7 +234,7 @@ describe('接続が切れたときの書き直し（M6 の D7）', () => {
     const written: Save[] = []
     let reconnects = 0
     const put = withReconnect(
-      (save) => {
+      (save: Save) => {
         const failure = queue.shift()
         if (failure !== undefined) return Promise.reject(failure)
         written.push(save)
@@ -310,7 +325,7 @@ describe('書き込みの時間の上限（M6 の D7。エンジニア役の実�
       let finishReconnect: () => void = () => undefined
       let calls = 0
       const put = withReconnect(
-        (save) => {
+        (save: Save) => {
           calls++
           if (calls === 1) return Promise.reject(lost())
           written.push(save)

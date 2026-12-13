@@ -2,20 +2,25 @@
 // App.tsx から動的 import する。文言は子どもに見せないので、ここに直接書く（src/text の検査の対象外）。
 
 import { type Dispatch, useState } from 'react'
+import type { Save } from '../data/saveSchema.ts'
 import { areaMonsterIds } from '../game/stages.ts'
 import { summarizeLog } from '../ui/playtest/log.ts'
 import { formatLogTime } from '../ui/playtest/storage.ts'
 import { TRACK_IDS, type TrackId } from '../ui/sound/bgm/tracks.ts'
 import { setBgmOverride } from '../ui/sound/player.ts'
 import type { AppAction, AppState } from '../ui/state/appState.ts'
-import { currentSave, readyCtx } from '../ui/state/appState.ts'
+import { currentSave, playKey, readyCtx } from '../ui/state/appState.ts'
+import type { StoryUi } from '../ui/story/types.ts'
+import { battleScene, roadAfter } from '../ui/view/storyView.ts'
 import {
   addCompanion,
   addExp,
   addFeathers,
   addShards,
   addVisits,
+  atClear,
   clearNextArea,
+  clearStage,
   defeatAreaMonsters,
   fillSkills,
   giveWhistle,
@@ -26,6 +31,7 @@ import {
   skipToBoss,
   trainWithLastForm,
   whistleFor,
+  winFight,
 } from './debugOps.ts'
 
 const EXP_STEP = 10
@@ -33,9 +39,14 @@ const EXP_STEP = 10
 export type DebugPanelProps = {
   readonly state: AppState
   readonly dispatch: Dispatch<AppAction>
+  /** 画面のボタンと同じ送り方（物語の会話をはさむ） */
+  readonly play: (action: AppAction) => void
+  readonly story: StoryUi | null
+  /** 物語の会話の途中（進めると、会話が消えてしまう） */
+  readonly talking: boolean
 }
 
-export default function DebugPanel({ state, dispatch }: DebugPanelProps) {
+export default function DebugPanel({ state, dispatch, play, story, talking }: DebugPanelProps) {
   const [open, setOpen] = useState(false)
   const [listening, setListening] = useState<TrackId | null>(null)
   const [callId, setCallId] = useState('')
@@ -45,6 +56,14 @@ export default function DebugPanel({ state, dispatch }: DebugPanelProps) {
   const areaId = save?.run?.areaId ?? (state.route === 'stages' ? state.stageAreaId : null) ?? null
   const area = areaId === null || ctx === null ? undefined : ctx.index.areaById.get(areaId)
   const log = save === null ? undefined : state.playtestLog.players[save.id]
+  const inRun = save !== null && ctx !== null && save.run !== null && !talking
+  /** 次へ進むと、道中の会話が出る */
+  const roadNext = (s: Save) =>
+    story !== null &&
+    ctx !== null &&
+    roadAfter(s, [{ type: 'next' }], ctx, story.has, story.talker) !== null
+  const talks = (s: Save) =>
+    story !== null && (battleScene(s, playKey(s), null, story.has) !== null || roadNext(s))
   const button =
     'min-h-10 rounded border border-stone-400 bg-white px-2 text-xs disabled:opacity-40'
   return (
@@ -55,6 +74,45 @@ export default function DebugPanel({ state, dispatch }: DebugPanelProps) {
       {open ? (
         <div className="mt-1 flex max-h-[70dvh] flex-col gap-2 overflow-auto rounded border border-stone-400 bg-stone-50/95 p-2">
           <div className="grid grid-cols-2 gap-1">
+            <button
+              type="button"
+              className={`${button} bg-amber-200`}
+              disabled={!inRun || atClear(save, ctx)}
+              onClick={() => {
+                if (!inRun) return
+                if (roadNext(save))
+                  play({
+                    type: 'game',
+                    seq: save.eventSeq,
+                    bodies: [{ type: 'next' }],
+                    via: 'button',
+                    now: Date.now(),
+                  })
+                else
+                  dispatch({
+                    type: 'debug',
+                    apply: (s) => clearStage(s, ctx, talks),
+                    keepEvents: true,
+                  })
+              }}
+            >
+              この ステージを クリア（会話で 止まる）
+            </button>
+            <button
+              type="button"
+              className={`${button} bg-amber-200`}
+              disabled={
+                !inRun ||
+                save.run?.battle == null ||
+                ['won', 'lost'].includes(save.run.battle.phase)
+              }
+              onClick={() => {
+                if (ctx !== null)
+                  dispatch({ type: 'debug', apply: (s) => winFight(s, ctx), keepEvents: true })
+              }}
+            >
+              この 勝負に 勝つ
+            </button>
             <button
               type="button"
               className={button}

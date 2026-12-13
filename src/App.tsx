@@ -23,6 +23,7 @@ import { createGameContext } from './game/context.ts'
 import { say } from './text/entry.ts'
 import { COMMON } from './text/screens.ts'
 import { preloadImages } from './ui/art/preload.ts'
+import { DeleteDialog } from './ui/components/DeleteDialog.tsx'
 import { SvgDefs } from './ui/components/Icon.tsx'
 import { ImportDialog } from './ui/components/ImportDialog.tsx'
 import { applyUrlParams } from './ui/device/deviceSettings.ts'
@@ -68,17 +69,15 @@ import {
   entryScene,
   letterTip,
   mapTop,
-  onwardCue,
   prologueArtTip,
   prologueScene,
   roadAfter,
-  roadBefore,
   type StoryScene,
   sceneId,
   sceneTip,
   withTalker,
 } from './ui/view/storyView.ts'
-import { firstWhistlePrompt, whistleResultView } from './ui/view/whistleView.ts'
+import { firstWhistlePrompt, starGain, whistleResultView } from './ui/view/whistleView.ts'
 
 /** 開発用パネル（本番のビルドでは import.meta.env.DEV が false になり、チャンクごと消える。D21） */
 const DebugPanel = import.meta.env.DEV ? lazy(() => import('./dev/DebugPanel.tsx')) : null
@@ -139,8 +138,6 @@ export function App() {
   } | null>(null)
   /** メニューの［はじまりの お話］で、プロローグを見返している */
   const [replay, setReplay] = useState(false)
-  /** 道中の会話を終えて、止まった所からまた歩きだすステージ（次に何かを選ぶまで） */
-  const [onward, setOnward] = useState<{ areaId: string; stageIndex: number } | null>(null)
   /** プロローグを見終えて、地図へ下りてくる演出の間（M22） */
   const [arriving, setArriving] = useState(false)
 
@@ -234,6 +231,20 @@ export function App() {
     }
   }, [state.players, state.storage, state.failedIds])
 
+  // 確かめの後で、保存先から1人分を消す。消えたことを確かめてから、画面の一覧から外す
+  const deletingId = state.deletion?.kind === 'working' ? state.deletion.id : null
+  useEffect(() => {
+    if (deletingId === null) return
+    const done = (ok: boolean) => dispatch({ type: 'deleteResult', id: deletingId, ok })
+    const store = storeRef.current
+    if (store === null) done(false)
+    else
+      store.remove(deletingId).then(
+        () => done(true),
+        () => done(false),
+      )
+  }, [deletingId])
+
   // 端末の設定とプレイテストの記録を、localStorage に書く
   useEffect(() => saveDeviceSettings(state.device), [state.device])
   useEffect(() => savePlaytestLog(state.playtestLog), [state.playtestLog])
@@ -320,14 +331,11 @@ export function App() {
       if (held !== null || transition.phase !== null) return
       const { has, talker } = story
       action = { ...action, bodies: withTalker(save, action.bodies, ctx, has, talker) }
-      const road =
-        roadBefore(save, action.bodies, ctx, has, talker) ??
-        roadAfter(save, action.bodies, ctx, has, talker)
+      const road = roadAfter(save, action.bodies, ctx, has, talker)
       if (road !== null) {
         setHeld({ scene: road, action })
         return
       }
-      setOnward(null)
     }
     transition.dispatch(action)
   }
@@ -340,18 +348,13 @@ export function App() {
     }
     const now = Date.now()
     const tip = sceneTip(storyScene)
-    const letter =
-      storyScene.kind === 'boss' && storyScene.first ? [letterTip(storyScene.areaId)] : []
+    const letter = storyScene.kind === 'ending' ? [letterTip(storyScene.areaId)] : []
     if (tip !== null) dispatch({ type: 'storySeen', tips: [tip, ...letter], now })
     if (storyScene.kind === 'prologue') setArriving(true)
     if (storyScene.kind === 'boss' || storyScene.kind === 'tutorial' || storyScene.kind === 'won')
       dispatch({ type: 'storyPlayed', key: playKey(save) })
     if (held !== null) {
       setHeld(null)
-      // 会話の前に歩いて着いた道中だけ（勝った後の会話なら、いつもの歩き）
-      const { scene: road } = held
-      if (road.kind === 'road' && story?.talker(road.areaId, road.stageIndex) === null)
-        setOnward(road)
       // 会話の背景と、歩きだす道は同じ絵。暗転をはさまず、そのまま続ける
       transition.cut(held.action)
     }
@@ -381,7 +384,7 @@ export function App() {
       ...base,
       save,
       ctx,
-      cue: onward === null ? playback.cue : onwardCue(playback.cue, onward),
+      cue: playback.cue,
       cueIndex: playback.cueIndex,
       cueStartedAt: playback.cueStartedAt,
       revealed: playback.revealed,
@@ -516,6 +519,7 @@ export function App() {
                   dispatch({ type: 'storySeen', tips: [prologueArtTip(art)], now: Date.now() }),
               }
             : {})}
+          star={starGain(save, ctx)}
           onDone={onSceneDone}
         />
       ) : null}
@@ -528,13 +532,22 @@ export function App() {
         />
       ) : null}
       {state.content.status === 'ready' ? (
-        <ImportDialog
-          state={state}
-          dispatch={dispatch}
-          guard={guard}
-          mode={mode}
-          balance={state.content.ctx.balance}
-        />
+        <>
+          <ImportDialog
+            state={state}
+            dispatch={dispatch}
+            guard={guard}
+            mode={mode}
+            balance={state.content.ctx.balance}
+          />
+          <DeleteDialog
+            state={state}
+            dispatch={dispatch}
+            guard={guard}
+            mode={mode}
+            balance={state.content.ctx.balance}
+          />
+        </>
       ) : null}
       {adultOpen ? (
         <AdultPanel
@@ -564,7 +577,13 @@ export function App() {
       ) : null}
       {DebugPanel !== null && dev.debug ? (
         <Suspense fallback={null}>
-          <DebugPanel state={state} dispatch={dispatch} />
+          <DebugPanel
+            state={state}
+            dispatch={dispatch}
+            play={story === null ? transition.dispatch : dispatchUi}
+            story={story}
+            talking={storyScene !== null || held !== null}
+          />
         </Suspense>
       ) : null}
     </>

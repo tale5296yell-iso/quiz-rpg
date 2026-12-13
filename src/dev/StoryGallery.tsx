@@ -40,6 +40,7 @@ function scenesOf(ctx: GameContext): readonly { title: string; scenes: readonly 
         })),
         { kind: 'boss', areaId: area.id, first: true } as const,
         { kind: 'boss', areaId: area.id, first: false } as const,
+        { kind: 'boss', areaId: area.id, first: false, cleared: true } as const,
         { kind: 'won', areaId: area.id } as const,
         { kind: 'ending', areaId: area.id } as const,
       ].filter((s) => sceneSteps(s).length > 0),

@@ -334,7 +334,7 @@ export const TRAINING = {
   /** ぬしに勝った後の、はじめての地図 */
   openTip: t('guide', '{金|きん}の はねを {持|も}っていくと、ひなが {手合|てあ}わせ してくれるよ'),
   openPlace: t('guide', '<area>の ステージ {一覧|いちらん}で {修行|しゅぎょう} できるよ'),
-  openOk: t('wide', 'うん'),
+  openOk: t('wide', '{分|わ}かった！'),
   /** 地図の入り口の印（読み上げ） */
   mapMark: t('label', '{修行|しゅぎょう} できる'),
   /** 図鑑の最後のページ（K2） */
@@ -463,6 +463,19 @@ export const IMPORT = {
   cancel: t('wide', 'やめる'),
   overwrite: t('half', '{上書|うわが}き する'),
   done: t('bubble', '<name>の データを {読|よ}み{込|こ}んだよ'),
+} as const
+
+/** セーブデータを消す（プレイヤー選択の「大人の 人へ」。元に戻せないので、選ぶ → 確かめる の2段） */
+export const DELETE = {
+  button: t('wide', 'セーブデータを {消|け}す'),
+  chooseTitle: t('bubble', 'どの データを {消|け}す？'),
+  confirmTitle: t('bubble', '<name>の データを {消|け}す？'),
+  detail: t('note', 'Lv<level>（<date>）'),
+  warn: t('note', '{消|け}すと {元|もと}に {戻|もど}せません'),
+  cancel: t('wide', 'やめる'),
+  yes: t('half', '{消|け}す'),
+  done: t('bubble', '<name>の データを {消|け}したよ'),
+  failed: t('note', 'データを {消|け}せませんでした'),
 } as const
 
 /** 呼び笛（M20 の D3・D7・D9）。案内の文は K8 で いそに見せる */

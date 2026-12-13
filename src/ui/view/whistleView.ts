@@ -78,19 +78,18 @@ export function starFill(save: Save, ctx: GameContext): number {
   return starRatio(save.progress.shards, ctx.balance.whistle.cost)
 }
 
-/** クリアの画面で、星に吸い込まれる かけらの粒の数 */
-export const STAR_DROPS = 5
-
-/** クリアの画面で、このステージの かけらが星に入る前と後。笛を吹く前は null（星を出さない） */
+/** 今の勝負でもらった かけらが入る前と後の、笛の星（物語の場面で、かけらが星に入る動きに使う） */
 export function starGain(
-  save: Save,
-  stageShards: number,
+  save: Save | null,
   ctx: GameContext,
-): { readonly from: number; readonly to: number } | null {
-  if (!save.progress.whistle.given || stageShards <= 0) return null
+): { readonly from: number; readonly to: number } {
+  if (save === null || !save.progress.whistle.given) return { from: 1, to: 1 }
   const { cost } = ctx.balance.whistle
   const { shards } = save.progress
-  return { from: starRatio(shards - stageShards, cost), to: starRatio(shards, cost) }
+  return {
+    from: starRatio(shards - (save.run?.battle?.shardsGained ?? 0), cost),
+    to: starRatio(shards, cost),
+  }
 }
 
 /** 母の窓（1回目の笛）を出すか（地図・ステージ一覧・ステージクリアの場面） */

@@ -20,11 +20,14 @@ export function LetterPaper({
   letter,
   mode,
   heading,
+  closing = false,
   onClose,
 }: {
   readonly letter: StoryLetter
   readonly mode: DisplayMode
   readonly heading: string
+  /** 机ごと片づけている間（会話の場面で、次の窓へ進むとき） */
+  readonly closing?: boolean
   readonly onClose: () => void
 }) {
   useEffect(() => {
@@ -52,7 +55,7 @@ export function LetterPaper({
   return (
     <div
       ref={desk}
-      className="lt-desk"
+      className={`lt-desk ${closing ? 'lt-closing' : ''}`}
       role="dialog"
       aria-modal="true"
       aria-label={toPlainText(heading)}

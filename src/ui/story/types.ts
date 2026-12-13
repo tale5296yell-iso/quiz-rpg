@@ -20,6 +20,8 @@ export type StorySceneProps = {
   readonly seenArt?: (art: string) => boolean
   /** 物語の1枚絵が出た */
   readonly onArt?: (art: string) => void
+  /** かけらが入る前と後の、笛の星の満ち具合（渡さなければ、見本の値） */
+  readonly star?: { readonly from: number; readonly to: number }
   /** 最後まで見た・飛ばした（手紙のある場面は、手紙を閉じた後） */
   readonly onDone: () => void
 }
@@ -38,8 +40,6 @@ export type WhistleStarProps = {
   readonly fill: number
   /** 満ちる動きを始める割合（なければ動かさない） */
   readonly from?: number
-  /** 星に吸い込まれる かけらの粒の数（なければ0） */
-  readonly drops?: number
   readonly className?: string
 }
 

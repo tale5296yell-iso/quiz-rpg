@@ -50,8 +50,9 @@ describe('synthesize', () => {
     const wave = synthesize(TRACKS[id])
     expect(wave.length).toBe(Math.round(totalSeconds(TRACKS[id]) * BGM_SAMPLE_RATE))
     // 平均の大きさは 0.2 にそろえる（大きすぎる瞬間を抑えるので、少し下がる）
-    expect(rmsOf(wave)).toBeGreaterThan(0.17)
-    expect(rmsOf(wave)).toBeLessThan(0.21)
+    const level = TRACKS[id].level ?? 1
+    expect(rmsOf(wave)).toBeGreaterThan(0.17 * level)
+    expect(rmsOf(wave)).toBeLessThan(0.21 * level)
     expect(peakOf(wave)).toBeLessThan(0.95)
     expect(wave.every((v) => Number.isFinite(v))).toBe(true)
   })

@@ -35,6 +35,8 @@ export type TrackDef = {
   readonly bars: number
   /** 前奏の小節の数（最初の1回だけ鳴り、2周目からはその後をくり返す。なければ 0） */
   readonly introBars?: number
+  /** ほかの曲と比べた大きさ（なければ 1。物語の後ろで控えめに鳴らす曲だけ下げる） */
+  readonly level?: number
   readonly parts: readonly PartDef[]
 }
 
@@ -617,6 +619,8 @@ const HOME_SECOND = joinParts(
 )
 const HOME: TrackDef = {
   bpm: 72,
+  // いその指摘 2026-12-14「少し音大きいかな」。0.6 は約 -4.4dB
+  level: 0.6,
   stepsPerBar: S,
   bars: 16,
   parts: [

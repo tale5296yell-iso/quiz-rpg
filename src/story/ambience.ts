@@ -95,36 +95,26 @@ function wind(): Float32Array {
   })
 }
 
-/** たき火：低い音の上に、ぱちぱち。ときどき遠くのフクロウ（ホー、ホー） */
+/**
+ * たき火：低い音の上に、小さく ぱちぱち。ときどき遠くのフクロウ（ホー、ホー）。
+ * 弾ける音は高い所を落とし、ふくらむように始めて、まわりより飛び出させない
+ * （前は平均の10倍の大きさで、静かな所で爆発のように聞こえた。いその指摘 2026-12-14）
+ */
 function fire(): Float32Array {
   const raw = noise(37)
   const dice = noise(41)
-  const low = lowPass(150)
+  const low = lowPass(190)
+  const wood = lowPass(2400)
+  const swell = lowPass(90)
   let pop = 0
-  let decay = 0.99
   const hoot = (t: number, at: number, dur: number) =>
     t < at || t > at + dur ? 0 : Math.sin(((t - at) / dur) * Math.PI) ** 1.5
   return loop(15, (t) => {
     const x = raw()
-    if (dice() > 1 - 14 / STORY_SOUND_RATE) {
-      pop = 0.15 + 0.85 * Math.abs(dice()) ** 3
-      decay = 0.975 + 0.015 * Math.abs(dice())
-    }
-    pop *= decay
+    if (dice() > 1 - 12 / STORY_SOUND_RATE) pop = 0.35 + 0.65 * Math.abs(dice()) ** 2
+    pop *= 0.9955
     const owl = Math.sin(TAU * 375 * t) * (hoot(t, 8, 0.28) * 0.7 + hoot(t, 8.5, 0.6))
-    return low(x) * 0.9 + x * pop * 0.8 + owl * 0.045
-  })
-}
-
-/** 時計の針：こつ、こつ */
-function clock(): Float32Array {
-  const raw = noise(53)
-  const tick = band(6)
-  return loop(2, (t) => {
-    // つなぎ目の重なりで2重に鳴らないよう、鳴る所をつなぎ目の後に置く
-    const p = t - 0.55
-    const second = p >= 1 ? 1 : 0
-    return tick(raw() * fall(p, second, 0.006), second === 0 ? 2300 : 1800)
+    return low(x) * 0.9 + wood(x) * swell(pop) * 0.42 + owl * 0.03
   })
 }
 
@@ -146,9 +136,19 @@ function splash(): Float32Array {
   const spray = lowPass(4200)
   return build(2.6, (t) => {
     const x = raw()
-    const rise = Math.min(1, t / 0.12)
+    const rise = Math.min(1, t / 0.35) ** 2
     return rise * (body(x) * 2.2 * fall(t, 0, 0.5) + spray(x) * 0.5 * fall(t, 0, 0.75))
   })
+}
+
+/** かけらが手もとに着く、きらり */
+function glint(): Float32Array {
+  return build(
+    0.7,
+    (t) =>
+      Math.min(1, t / 0.004) * Math.sin(TAU * 2093 * t) * fall(t, 0, 0.05) * 0.7 +
+      Math.min(1, Math.max(0, t - 0.07) / 0.004) * Math.sin(TAU * 3136 * t) * fall(t, 0.07, 0.14),
+  )
 }
 
 /** いちばん大きい所を 1 にそろえる（大きさは sound.ts が決める） */
@@ -161,9 +161,9 @@ const MAKERS: Readonly<Record<StorySound | StoryCue, () => Float32Array>> = {
   waves,
   wind,
   fire,
-  clock,
   paper,
   splash,
+  glint,
 }
 
 export const storyWave = (id: StorySound | StoryCue): Float32Array => level(MAKERS[id]())

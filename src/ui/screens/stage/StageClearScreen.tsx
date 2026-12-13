@@ -25,12 +25,7 @@ import { UI_TIP } from '../../view/battleView.ts'
 import { outcomeView, stageLevelUps } from '../../view/outcomeView.ts'
 import { missionsAfterClear, stageClearSummary } from '../../view/stageView.ts'
 import { showsFeatherFirst } from '../../view/trainingView.ts'
-import {
-  firstWhistlePrompt,
-  STAR_DROPS,
-  stageClearWhistleHint,
-  starGain,
-} from '../../view/whistleView.ts'
+import { firstWhistlePrompt, stageClearWhistleHint } from '../../view/whistleView.ts'
 import { OverScreen } from '../OverScreen.tsx'
 import { enterTraining, type PlayProps, sendGame } from '../shared.ts'
 import { WhistleGift } from '../whistle/WhistleGift.tsx'
@@ -93,17 +88,12 @@ export function StageClearScreen({
     : showsFeatherFirst(save, view.area, ctx)
       ? TRAINING.featherFirst
       : null
-  const star = story === null ? null : starGain(save, view.stageShards, ctx)
   const growth = growthRows(view, mode, {
     exp: summary.exp,
     spells: true,
     cooldown: (spell) => ctx.balance.spells[spell].cooldown,
     catalog: ctx.content.art,
     shards: view.stageShards,
-    star:
-      story !== null && star !== null ? (
-        <story.WhistleStar fill={star.to} from={star.from} drops={STAR_DROPS} />
-      ) : undefined,
     feathers: view.feathers,
     stage: true,
   })

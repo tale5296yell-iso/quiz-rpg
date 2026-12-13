@@ -26,7 +26,6 @@ import {
   prologueScene,
   receivedLetters,
   roadAfter,
-  roadBefore,
   type StoryScene,
   sceneId,
   sceneTip,
@@ -76,43 +75,39 @@ describe('プロローグ・入り口（A）', () => {
 })
 
 describe('道中（B）', () => {
-  const start = (save: Save, index: number) => startAction(save, 1, 'forest', index)
-  it('ステージを始める行動の前に、そのステージの場面を出す（exit の後でも）', () => {
-    const save = veteran()
+  const next = [{ type: 'next' }] as const
+  /** 1つのステージの1体目に勝った所 */
+  const wonAt = (save: Save, index: number) => {
+    const begun = act(save, startAction(save, 1, 'forest', 0), ctx)
+    const won = fightUntilEnd(act(begun, { type: 'advance' }, ctx), ctx, true)
+    return won.run === null ? won : { ...won, run: { ...won.run, stageIndex: index } }
+  }
+  it('1体目に勝って次へ進むときに、そのステージの場面を出す。見た後・文がないときは出さない', () => {
+    const won = wonAt(veteran(1000), 1)
     const scene = { kind: 'road', areaId: 'forest', stageIndex: 1 }
-    expect(roadBefore(save, [start(save, 1)], ctx, all, nobody)).toEqual(scene)
-    expect(roadBefore(save, [{ type: 'exit' }, start(save, 1)], ctx, all, nobody)).toEqual(scene)
-    expect(roadBefore(save, [{ type: 'exit' }], ctx, all, nobody)).toBeNull()
-    expect(roadBefore(save, [start(save, 1)], ctx, none, nobody)).toBeNull()
-    expect(
-      roadBefore(withTips(save, ['story:forest:road:1']), [start(save, 1)], ctx, all, nobody),
-    ).toBeNull()
-  })
-  it('［次の ステージへ］では、次のステージの場面。最後より先はない', () => {
-    const run = enter(veteran(), ctx)
-    expect(roadBefore(run, [{ type: 'nextStage' }], ctx, all, nobody)).toEqual({
-      kind: 'road',
-      areaId: 'forest',
-      stageIndex: 1,
-    })
-    const last = enter(veteran(), ctx, 1, 'forest', 0)
-    const atLast: Save =
-      last.run === null ? last : { ...last, run: { ...last.run, stageIndex: LAST } }
-    expect(roadBefore(atLast, [{ type: 'nextStage' }], ctx, all, nobody)).toBeNull()
+    expect(roadAfter(won, next, ctx, all, nobody)).toEqual(scene)
+    expect(roadAfter(won, next, ctx, none, nobody)).toBeNull()
+    expect(roadAfter(withTips(won, ['story:forest:road:1']), next, ctx, all, nobody)).toBeNull()
+    expect(roadAfter(won, [{ type: 'exit' }], ctx, all, nobody)).toBeNull()
   })
   it('もう遊んだステージでは出さない（ぬしのステージは、ぬしの記録を見る）', () => {
-    const save = veteran()
+    const won = wonAt(veteran(1000), 1)
     const played: Save = {
-      ...save,
-      records: { forest: { clears: 1, stages: { 1: stageRecord }, boss: stageRecord } },
-    }
-    expect(roadBefore(played, [start(save, 1)], ctx, all, nobody)).toBeNull()
-    expect(roadBefore(played, [start(save, LAST)], ctx, all, nobody)).toBeNull()
-    const notYet: Save = {
-      ...save,
+      ...won,
       records: { forest: { clears: 0, stages: { 1: stageRecord }, boss: null } },
     }
-    expect(roadBefore(notYet, [start(save, LAST)], ctx, all, nobody)?.kind).toBe('road')
+    expect(roadAfter(played, next, ctx, all, nobody)).toBeNull()
+    const last = wonAt(veteran(1000), LAST)
+    const notYet: Save = {
+      ...last,
+      records: { forest: { clears: 0, stages: { 1: stageRecord }, boss: null } },
+    }
+    expect(roadAfter(notYet, next, ctx, all, nobody)?.kind).toBe('road')
+    const done: Save = {
+      ...last,
+      records: { forest: { clears: 1, stages: { 1: stageRecord }, boss: stageRecord } },
+    }
+    expect(roadAfter(done, next, ctx, all, nobody)).toBeNull()
   })
 })
 
@@ -128,9 +123,8 @@ describe('道中（B）：モンスターが話すなら、その子に勝った
   }
   const strong = () => veteran(1000)
 
-  it('始める前には出さず、最初の相手をその子にする。見た後・文がないときは、いつもの並び', () => {
+  it('最初の相手をその子にする。見た後・文がないときは、いつもの並び', () => {
     const save = strong()
-    expect(roadBefore(save, [start(save)], ctx, all, talker)).toBeNull()
     expect(withTalker(save, [start(save)], ctx, all, talker)[0]).toMatchObject({ firstZako: MOKO })
     const seen = withTips(save, ['story:forest:road:0'])
     expect(withTalker(seen, [start(save)], ctx, all, talker)).toEqual([start(save)])
@@ -145,7 +139,6 @@ describe('道中（B）：モンスターが話すなら、その子に勝った
     expect(won.run?.battle).toMatchObject({ phase: 'won', monsterId: MOKO })
     const scene = { kind: 'road', areaId: 'forest', stageIndex: 0 }
     expect(roadAfter(won, [{ type: 'next' }], ctx, all, talker)).toEqual(scene)
-    expect(roadAfter(won, [{ type: 'next' }], ctx, all, nobody)).toBeNull()
     const seen = withTips(won, ['story:forest:road:0'])
     expect(roadAfter(seen, [{ type: 'next' }], ctx, all, talker)).toBeNull()
     expect(roadAfter(won, [{ type: 'exit' }], ctx, all, talker)).toBeNull()
@@ -191,12 +184,15 @@ describe('戦闘の上の場面（キノコン・D）', () => {
   it('ぬしの前は、はじめてなら全文。印があるか、クリア済みなら短い1窓', () => {
     const boss = act(toBossGate(veteran(5000), ctx), { type: 'advance' }, ctx)
     expect(scene(boss)).toEqual({ kind: 'boss', areaId: 'forest', first: true })
-    expect(scene(withTips(boss, ['story:forest:boss']))).toMatchObject({ first: false })
+    expect(scene(withTips(boss, ['story:forest:boss']))).toMatchObject({
+      first: false,
+      cleared: false,
+    })
     const cleared: Save = {
       ...boss,
       progress: { ...boss.progress, clearedAreaIds: ['forest'] },
     }
-    expect(scene(cleared)).toMatchObject({ first: false })
+    expect(scene(cleared)).toMatchObject({ first: false, cleared: true })
   })
   it('run がなければ出さない', () => {
     expect(scene(veteran())).toBeNull()
@@ -221,14 +217,19 @@ describe('章の終わり', () => {
 })
 
 describe('手紙', () => {
-  it('ぬしに渡された（印）か、クリア済みのエリアの手紙だけを並べる。読むまでは未読', () => {
+  it('章の終わりで渡された手紙だけを並べる。ぬしに会っただけ・勝っただけでは、まだ並べない', () => {
     const save = veteran()
+    const cleared: Save = { ...save, progress: { ...save.progress, clearedAreaIds: ['forest'] } }
     expect(receivedLetters(save, ctx, all)).toEqual([])
-    const got = withTips(save, ['story:forest:boss'])
-    expect(receivedLetters(got, ctx, all)).toEqual([{ areaId: 'forest', unread: true }])
-    expect(receivedLetters(withTips(got, [letterTip('forest')]), ctx, all)).toEqual([
+    expect(receivedLetters(withTips(save, ['story:forest:boss']), ctx, all)).toEqual([])
+    const won = withTips(cleared, ['story:forest:boss'])
+    expect(receivedLetters(won, ctx, all)).toEqual([])
+    expect(receivedLetters(withTips(won, [letterTip('forest')]), ctx, all)).toEqual([
       { areaId: 'forest', unread: false },
     ])
+  })
+  it('物語の前に勝っていたエリアの手紙は、はじめから並べる（読むまでは未読）', () => {
+    const save = veteran()
     const cleared: Save = { ...save, progress: { ...save.progress, clearedAreaIds: ['forest'] } }
     expect(receivedLetters(cleared, ctx, all)).toEqual([{ areaId: 'forest', unread: true }])
     expect(receivedLetters(cleared, ctx, () => false)).toEqual([])
@@ -245,6 +246,7 @@ describe('場面の名前と、地図に出すものの順', () => {
       { kind: 'road', areaId: 'a', stageIndex: 1 },
       { kind: 'boss', areaId: 'a', first: true },
       { kind: 'boss', areaId: 'a', first: false },
+      { kind: 'boss', areaId: 'a', first: false, cleared: true },
       { kind: 'tutorial', areaId: 'a', part: 'before' },
       { kind: 'tutorial', areaId: 'a', part: 'after' },
       { kind: 'whistle' },

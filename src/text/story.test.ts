@@ -39,8 +39,8 @@ const ITEMS: readonly Item[] = [
     ...talk(`${id}.entry`, c.entry),
     ...c.road.flatMap((lines, i) => talk(`${id}.road.${i}`, lines)),
     ...talk(`${id}.boss`, c.boss),
-    ...talk(`${id}.afterLetter`, c.afterLetter),
     ...talk(`${id}.bossShort`, [c.bossShort]),
+    ...talk(`${id}.bossAgain`, c.bossAgain === undefined ? [] : [c.bossAgain]),
     ...talk(`${id}.after`, c.after),
     ...pages(`${id}.ending`, c.ending),
     { key: `${id}.map`, kind: 'bubble' as const, text: c.map },
@@ -103,9 +103,9 @@ describe('物語の文', () => {
   })
 
   it('物語で使わない言葉（戦う・倒す・攻撃・ケガ・倒れる）がない（story.md 2章）', () => {
-    // 「帽子掛けだけが」の「けが」は別の語
+    // 「帽子掛けだけが」の「けが」と、「温（あたた）かい」の「たたか」は別の語
     const banned =
-      /戦[うわいっえ]|たたか|倒[すれさしせ]|たお[すれしさ]|攻撃|こうげき|ケガ|(?<!だ)けが|怪我/
+      /戦[うわいっえ]|(?<!あ)たたか|倒[すれさしせ]|たお[すれしさ]|攻撃|こうげき|ケガ|(?<!だ)けが|怪我/
     const hits = [...ITEMS, ...ZUKAN].filter(({ text }) => {
       const parsed = parseFurigana(text)
       const ruby = parsed.ok ? parsed.segs.map((s) => ('ruby' in s ? s.ruby : s.t)).join('') : ''
@@ -146,15 +146,19 @@ describe('章の中身', () => {
     }
   })
 
-  it('ぬしの前の最後の窓は、その土地のぬしが「預かった手紙」を渡すせりふ', () => {
+  it('ぬしは、会ったときに「勝ったら渡す物がある」とだけ言い、手紙は章の終わりで渡される', () => {
     for (const area of areasJson) {
       const c = STORY_CHAPTERS[area.id]
-      const last = c?.boss.at(-1)
       const boss = baseIdOf(area.bossId)
-      expect(last?.who, area.id).toBe(boss)
-      expect(toPlainText(last?.text ?? ''), area.id).toContain('預かった 手紙')
-      for (const line of [c?.afterLetter.at(-1), c?.bossShort, c?.after[0]])
+      const plain = (lines: readonly StoryLine[] = []) =>
+        toPlainText(lines.map((l) => l.text).join('')).replaceAll(' ', '')
+      expect(plain(c?.boss), area.id).toMatch(/勝ったら渡/)
+      expect(plain(c?.boss), area.id).not.toContain('手紙')
+      for (const line of [c?.boss.at(-1), c?.bossShort, c?.after[0]])
         expect(line?.who, area.id).toBe(boss)
+      const at = c?.ending.findIndex((p) => p.show === 'letter') ?? -1
+      expect(at, area.id).toBeGreaterThan(0)
+      expect(plain(c?.ending[at - 1]?.lines), area.id).toContain('手紙')
     }
   })
 
@@ -171,7 +175,7 @@ describe('章の中身', () => {
         ...(c?.entry ?? []),
         ...(c?.road.flat() ?? []),
         ...(c?.boss ?? []),
-        ...(c?.afterLetter ?? []),
+        ...(c === undefined ? [] : [c.bossShort, c.bossAgain ?? c.bossShort]),
         ...(c?.after ?? []),
         ...(c?.ending.flatMap((p) => p.lines) ?? []),
       ]

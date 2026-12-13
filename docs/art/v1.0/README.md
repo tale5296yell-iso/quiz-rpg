@@ -9,6 +9,7 @@
 | [area04.md](area04.md) | 4 果物の島（レアのハナドリだけ） | `fruit` | （済み） |
 | [boss-02-ray.md](boss-02-ray.md) | 2 のぬしの入れ替え（オオダコン → エイゴン。いその決定 2026-12-12）。**完了**（絵3枚をゲームに入れた） | — | — |
 | [boss-02-03-redraw.md](boss-02-03-redraw.md) | 2・3 のぬしの描き直し（オオダコンの顔を可愛く・シシオウの頭を大きく迫力ある構図に。いその指摘 2026-12-12）。指示文ができた。絵はまだ | — | — |
+| [boss-04-06-redraw.md](boss-04-06-redraw.md) | 4〜6 のぬしの描き直し（カバロン・ユキオサ・ミケオンドの構図を、躍動感のある形に。いその指摘 2026-12-13）。指示文ができた。絵はまだ | — | — |
 | [defeated-01-04.md](defeated-01-04.md) | 1〜4 のぬしのやられた顔の差し替え（クマゴン・オオダコン・シシオウ・カバロン。**差し替え済み** 2026-12-11、未コミット） | — | — |
 | [training.md](training.md) | 修行の子（金のひな3段。M20 の D7。**完成** 2026-12-11、6枚。未コミット） | `training1〜3` | — |
 | [area05.md](area05.md) | 5 雪山の村（**完成** 2026-12-11、19枚。未コミット） | `snow` | ユキオサ |
@@ -82,6 +83,19 @@
 - **星の天文台（8）・闇の森（15）**：夜の背景は紺になってもよい（背景は切り抜かない）。青の背景の黒い子は、暖かい黒に金
 - **キンギョン（6）**：水の玉は水色を薄く。緑の背景の絵
 - 測ってたしかめるときは、青の背景なら k = b − max(r,g)、緑の背景なら k = g − max(r,b) が 50 以上の画素が体の中にないかを見る（50 未満なら透けない）
+
+## レアの金の光（2026-12-12、いその決定）
+
+レアは、ひと目で「めずらしい」と分かるよう、**はっきりした金の光**をまとわせる。ハナドリ（エリア4）で試して決め、ほかのレアもそろえることにした。各エリアのレアの文は、この書き方に直してある（「a clearly visible warm golden glow outlining its whole body … 8 to 12 bigger, brighter golden sparkles」）。
+
+作った後で光が弱いとき、または前に作ったレアに足すときは、**新しいチャットで、目を開けた絵と目を閉じた絵の2枚をこの順に添付**して、次の文を貼る（背景が緑の絵は、`flat blue background` を `flat green (#00FF00) background` に、`No blue, cyan or purple on the monster.` を `No green on the monster.` に変える。3体1枚の絵は `the character` を `the three characters` にし、`Keep clear empty background space between the three monsters: their glows and sparkles must not touch or overlap.` を足す）。
+
+```
+Edit both attached images: the first has open eyes, the second has closed eyes. Keep the character, pose, size, position, colors and the flat blue background exactly the same in both. Only add rare, magical shine: a clearly visible warm golden glow outlining the whole body, a soft golden shimmer on its fur, feathers or scales, and more golden sparkles (bigger and brighter, 8 to 12 of them) floating close around it. Add the same glow and sparkles in the same places in both images. No blue, cyan or purple on the monster. Give me the edited open-eye image first, then the edited closed-eye image.
+```
+
+- `rare-sheet`（ヨツバン・シンジュン・キラリザ）は、すでにコミットされて manifest に `clipX`・`crop` が入っている。光を足した版に差し替えるときは、取り込みのマイルストーンで `clipX`・`crop` を測り直す（光の分だけ絵が広がる）
+- 修行の子（training.md）は「レアではない特別な子」なので、今の弱い金の光のまま
 
 ## 作って分かったこと（エリア5）
 

@@ -10,6 +10,8 @@ type Gen = (rng: RngState) => RngResult<PuzzleSpec>
 /** 同じだけふえる並び：はじめの数と、ふえる数 */
 const STEP_FIRST = { min: 1, max: 20 } as const
 const STEP = { min: 3, max: 9 } as const
+/** 何番目の数を聞くか（すぐ次ではなく、ふえる回数を数える気づきが要るように） */
+const STEP_NTH = { min: 8, max: 12 } as const
 /** ふえ方が1ずつ大きくなる並び：はじめの数と、最初のふえ方 */
 const GROW_FIRST = { min: 1, max: 10 } as const
 const GROW_GAP = { min: 1, max: 3 } as const
@@ -19,7 +21,7 @@ const REPEAT = { min: 3, max: 5 } as const
 /** 25 × k × 4 の k（4 は選ばない） */
 const MUL25X4_K = [3, 5, 6, 7, 8, 9] as const
 /** 曜日：何日後か */
-const DAYS_STAR3 = { min: 8, max: 20 } as const
+const DAYS_STAR3 = { min: 15, max: 29 } as const
 const DAYS_STAR4 = { min: 30, max: 100 } as const
 const WEEKDAY = { min: 0, max: 6 } as const
 /** 時計：ちょうどの時刻（★3 は小さいほうの角度がそのまま 30 × 時、★4 は 12 から引く） */
@@ -94,7 +96,8 @@ const MEET_MINUTES = { min: 5, max: 20 } as const
 const seqStep: Gen = (rng) => {
   const [first, r1] = nextInt(rng, STEP_FIRST.min, STEP_FIRST.max)
   const [step, r2] = nextInt(r1, STEP.min, STEP.max)
-  return [{ kind: 'seqStep', first, step }, r2]
+  const [nth, r3] = nextInt(r2, STEP_NTH.min, STEP_NTH.max)
+  return [{ kind: 'seqStep', first, step, nth }, r3]
 }
 const seqGrow: Gen = (rng) => {
   const [first, r1] = nextInt(rng, GROW_FIRST.min, GROW_FIRST.max)

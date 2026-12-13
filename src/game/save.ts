@@ -7,7 +7,7 @@ import type { Balance } from './balance.ts'
 import type { GameContext } from './context.ts'
 import { damageRange, enemyStats, sweepBase, sweepComing } from './enemy.ts'
 import { activeMembers } from './party.ts'
-import { areaRareIds } from './stages.ts'
+import { areaRareIds, areaTrainingIds } from './stages.ts'
 import type { Difficulty, DisplayMode, SpellId } from './types.ts'
 
 export type NewSaveParams = {
@@ -24,7 +24,7 @@ export type NewSaveParams = {
 export function newSave(params: NewSaveParams): Save {
   return {
     id: params.id,
-    schemaVersion: 8,
+    schemaVersion: 9,
     updatedAt: params.now,
     profile: {
       name: params.name,
@@ -40,6 +40,7 @@ export function newSave(params: NewSaveParams): Save {
       reachedStage: {},
       lastAreaId: null,
       shards: 0,
+      feathers: 0,
       whistle: { given: false, pity: {} },
     },
     run: null,
@@ -109,6 +110,15 @@ export function lossAdvice(save: Save, areaId: string, balance: Balance): LossAd
   }
 }
 
+/** 今の run で負けた後の提案。修行では、前の連敗が残っていても出さない（M21 の D2） */
+export function runLossAdvice(save: Save, balance: Balance): LossAdvice {
+  const run = save.run
+  if (run === null || run.mode === 'training') {
+    return { suggestRelaxed: false, recommendRetry: false }
+  }
+  return lossAdvice(save, run.areaId, balance)
+}
+
 export type BestiarySummary = {
   /** 会ったことのあるモンスターの数 */
   readonly met: number
@@ -124,7 +134,11 @@ export type BestiarySummary = {
 export function bestiarySummary(save: Save, content: Content): BestiarySummary {
   // レアは運しだいで出会うので、全体の数に入れない（埋まらない図鑑にしない。M16 の計画レビューの必須）
   const rareIds = new Set(content.areas.flatMap(areaRareIds))
-  const ids = content.monsters.map((m) => m.id).filter((id) => !rareIds.has(id))
+  // 修行の子は図鑑の数に入れない（M21 の D1）
+  const trainingIds = new Set(content.areas.flatMap(areaTrainingIds))
+  const ids = content.monsters
+    .map((m) => m.id)
+    .filter((id) => !rareIds.has(id) && !trainingIds.has(id))
   const entries = ids.flatMap((id) => save.bestiary[id] ?? [])
   return {
     met: entries.length,

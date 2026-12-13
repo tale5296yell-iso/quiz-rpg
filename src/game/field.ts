@@ -5,7 +5,7 @@ import type { Save } from '../data/saveSchema.ts'
 import type { GameContext } from './context.ts'
 import { activeMembers, companionInfo } from './party.ts'
 import { canCast, healAmount } from './spells.ts'
-import { isLastStage, stageZakoDone } from './stages.ts'
+import { runHasBoss, runZakoDone } from './stages.ts'
 import { FIELD_STOP_REASONS, type FieldStopReason } from './types.ts'
 
 /**
@@ -24,10 +24,7 @@ export function fieldStopReasons(save: Save, ctx: GameContext): FieldStopReason[
   })
   const has: Record<FieldStopReason, boolean> = {
     hurt: hurt && canCast(save, 'iyashi', ctx),
-    boss:
-      area !== undefined &&
-      isLastStage(area, run.stageIndex) &&
-      stageZakoDone(area, run.stageIndex, run.defeatedCount),
+    boss: area !== undefined && runHasBoss(area, run) && runZakoDone(run),
   }
   return FIELD_STOP_REASONS.filter((reason) => has[reason])
 }

@@ -8,7 +8,7 @@ import { toPlainText } from '../data/furigana.ts'
 import { ART_URLS } from '../data/load.ts'
 import type { Area, Backdrop, Monster } from '../data/schema.ts'
 import type { GameContext } from '../game/context.ts'
-import { areaMonsterIds, areaRareIds } from '../game/stages.ts'
+import { areaMonsterIds, areaRareIds, areaTrainingIds } from '../game/stages.ts'
 import { MonsterArt } from '../ui/components/MonsterArt.tsx'
 import { backdropUrl } from '../ui/view/artView.ts'
 
@@ -18,7 +18,9 @@ type Props = { readonly ctx: GameContext }
 function placeOf(monster: Monster, areas: readonly Area[]): { area: Area | null; boss: boolean } {
   // レアは、そのエリアの背景で見比べる（M16 の D3）
   const area =
-    areas.find((a) => [...areaMonsterIds(a), ...areaRareIds(a)].includes(monster.id)) ?? null
+    areas.find((a) =>
+      [...areaMonsterIds(a), ...areaRareIds(a), ...areaTrainingIds(a)].includes(monster.id),
+    ) ?? null
   return { area, boss: area?.bossId === monster.id }
 }
 

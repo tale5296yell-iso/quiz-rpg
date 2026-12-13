@@ -7,6 +7,9 @@ export const FIELD = {
   walkIn: t('bubble', '<area>に やってきた！'),
   /** ステージ2 からの最初の歩き（ステージの名前。M16 の実機の指摘） */
   walkStage: t('bubble', '<stage>に たどりついた！'),
+  /** 修行の最初の歩きと、出会い（M21 の D5） */
+  walkTraining: t('bubble', '{金|きん}の ひなが {待|ま}って いるよ'),
+  encounterTraining: t('bubble', '{金|きん}の はねが ふわりと {舞|ま}い{降|お}りた！'),
   /** 道中の上の帯（いまのステージ） */
   stageProgress: t('label', 'ステージ <n>/<total>'),
   /** 2回目からの歩き（エリアの言葉と合わせて、ステージと進み具合で選ぶ。fieldView.walkLineIndex） */

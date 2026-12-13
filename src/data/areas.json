@@ -135,6 +135,7 @@
     ],
     "bossId": "kumagon-forest",
     "rareMonsterId": "yotsuban-forest",
+    "trainingMonsterIds": ["training1-forest", "training2-forest", "training3-forest"],
     "tutorialMonsterId": "kinokon-forest",
     "art": {
       "battle": "forest-battle",
@@ -277,6 +278,7 @@
     ],
     "bossId": "oodakon-cave",
     "rareMonsterId": "shinjun-cave",
+    "trainingMonsterIds": ["training1-cave", "training2-cave", "training3-cave"],
     "art": {
       "battle": "cave-battle",
       "boss": "cave-lair",
@@ -418,6 +420,7 @@
     ],
     "bossId": "shishiou-ruins",
     "rareMonsterId": "kirariza-ruins",
+    "trainingMonsterIds": ["training1-ruins", "training2-ruins", "training3-ruins"],
     "art": {
       "battle": "ruins-battle",
       "boss": "ruins-lair",

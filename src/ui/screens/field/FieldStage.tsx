@@ -5,7 +5,7 @@ import type { CSSProperties, ReactNode } from 'react'
 import { toPlainText } from '../../../data/furigana.ts'
 import { ART_URLS } from '../../../data/load.ts'
 import type { Area, ArtCatalog } from '../../../data/schema.ts'
-import { isLastStage, stageAt } from '../../../game/stages.ts'
+import { isLastStage } from '../../../game/stages.ts'
 import type { DisplayMode } from '../../../game/types.ts'
 import { say } from '../../../text/entry.ts'
 import { OUTCOME, STAGE } from '../../../text/screens.ts'
@@ -35,8 +35,10 @@ export const FIELD_VARS = {
 
 type Props = {
   readonly area: Area | undefined
-  /** 今のステージ（0 始まり） */
-  readonly stageIndex: number
+  /** 今のステージ（0 始まり。修行なら null） */
+  readonly stageIndex: number | null
+  /** 相手の数 */
+  readonly zakoCount: number
   /** 次に戦うザコの番号（そのステージで倒した数）。最後のステージで zakoCount 以上ならボスの手前 */
   readonly nextIndex: number
   readonly catalog: ArtCatalog
@@ -55,6 +57,7 @@ type Props = {
 export function FieldStage({
   area,
   stageIndex,
+  zakoCount: stages,
   nextIndex,
   catalog,
   mode,
@@ -74,7 +77,6 @@ export function FieldStage({
       ? (box: { width: number; height: number }) =>
           placeArt(box, NO_ART_ASPECT, [vanish, encounter], FIELD_INSETS, FIELD_MARGIN)
       : (box: { width: number; height: number }) => placeField(box, backdrop)
-  const stages = (area === undefined ? undefined : stageAt(area, stageIndex))?.zakoCount ?? 0
   const last = area === undefined || isLastStage(area, stageIndex)
   return (
     <div className={`field-stage ${scene.boss ? 'field-boss' : ''}`} style={FIELD_VARS}>

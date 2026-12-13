@@ -854,6 +854,10 @@
   overflow-y: auto;
   padding: 18px 16px 16px;
 }
+/* 中が動く窓では、枠の外に出る角の飾り（-7px）が切れて、その分だけ動いてしまう。内側に収める */
+.qmodal-win > .win-corner {
+  margin: 7px;
+}
 .qmodal-title {
   margin: 0 0 4px;
   font-size: 19px;

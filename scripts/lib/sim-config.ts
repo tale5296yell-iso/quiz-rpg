@@ -70,6 +70,8 @@ export type Scenario = {
   readonly balance?: Partial<Pick<Balance, 'bossDefeatExpRate' | 'starPreview' | 'rare'>>
   /** ボスの ためる攻撃を外す（参考の行「ためる攻撃なし」。M15 の D9） */
   readonly noCharge?: boolean
+  /** 金の はねを ぜんぶ修行に使う（参考の行「修行を ぜんぶ」。M21 の D8） */
+  readonly training?: boolean
 }
 
 /** sim で遊ばせるエリア（森 → 洞窟 → 遺跡 と続けて遊ぶ。M15 の D9。本物の値は M16・M17） */
@@ -161,6 +163,7 @@ export const REF = {
   chargeHeal: 'ためたら いやし（案内に従う）',
   noRare: 'レアなし',
   whistle: '笛で仲間（whistle）',
+  training: '修行を ぜんぶ',
 } as const
 
 const PLAYER_IDS: readonly PlayerId[] = ['low', 'mid', 'adult']
@@ -210,6 +213,10 @@ export function scenarios(questions: 'synthetic' | 'production'): Scenario[] {
     // M20 の D12：笛で顔ぶれを決める（エリアの頭で吹けるだけ吹き、Lv の高い3匹）
     ...(['low', 'mid'] as const).map((p) => ref(REF.whistle, p, { party: 'whistle' })),
     ref(REF.whistle, 'adult', { difficulty: 'challenge', party: 'whistle' }),
+    // M21 の D8：はねを もらうたびに修行（ぬしに着く Lv・ぬし初挑戦の勝率を、修行なしと比べる）
+    ref(REF.training, 'mid', { training: true }),
+    ref(REF.training, 'adult', { difficulty: 'normal', training: true }),
+    ref(REF.training, 'adult', { difficulty: 'challenge', training: true }),
     ref(REF.noSkills, 'mid', { policy: { ...KID_POLICY, skills: 'none' } }),
     ...(['low', 'mid'] as const).map((p) =>
       ref(REF.weaknessFirst, p, {

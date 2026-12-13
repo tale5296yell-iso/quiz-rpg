@@ -12,7 +12,8 @@
 // v6 → v7（M19 の仲間が戦う形）は移行しない（M19 の N14、いその決定 2026-12-11。今は いそ のテストプレイだけ）。
 // v6 以前の保存は「読めない保存データ」になる（消さない）。家族の端末の v6 も移行しない（M20 の P3、いその決定 2026-12-11：作り直してもらう）。
 // v7 → v8（M20 の呼び笛）は移行する（いその手元と仮公開の URL に v7 の保存がある）
-export const CURRENT_SCHEMA_VERSION = 8
+// v8 → v9（M21 の修行）は移行する
+export const CURRENT_SCHEMA_VERSION = 9
 
 export type Migration = (raw: unknown) => unknown
 
@@ -205,6 +206,14 @@ function migrateV7toV8(raw: unknown): unknown {
   return { ...raw, schemaVersion: 8, progress, run }
 }
 
+/** v8 → v9（M21 の修行）。金の はね 0、進行中の run は いつものステージ。BALANCE もコンテンツも読まない */
+function migrateV8toV9(raw: unknown): unknown {
+  if (!isObject(raw)) return raw
+  const progress = isObject(raw.progress) ? { ...raw.progress, feathers: 0 } : raw.progress
+  const run = isObject(raw.run) ? { ...raw.run, mode: 'stage' } : raw.run
+  return { ...raw, schemaVersion: 9, progress, run }
+}
+
 export const MIGRATIONS: MigrationTable = {
   1: migrateV1toV2,
   2: migrateV2toV3,
@@ -213,6 +222,7 @@ export const MIGRATIONS: MigrationTable = {
   5: migrateV5toV6,
   // 6 → 7 は作らない（M19 の N14・M20 の P3）
   7: migrateV7toV8,
+  8: migrateV8toV9,
 }
 
 export type MigrateFailure = 'notObject' | 'noVersion' | 'newerVersion' | 'noMigration' | 'invalid'

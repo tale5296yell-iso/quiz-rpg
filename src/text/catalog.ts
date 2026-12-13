@@ -28,6 +28,7 @@ import {
   STATUS,
   STORAGE,
   TITLE,
+  TRAINING,
   WHISTLE,
   ZUKAN,
 } from './screens.ts'
@@ -114,6 +115,7 @@ export const TEXT_CATALOG: readonly CatalogItem[] = [
   ...group('status', STATUS),
   ...group('zukan', ZUKAN),
   ...group('whistle', WHISTLE),
+  ...group('training', TRAINING),
   ...group('companions', COMPANIONS),
   ...group('field', FIELD),
   ...nested('fieldArea', FIELD_AREA),

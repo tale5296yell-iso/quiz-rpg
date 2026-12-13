@@ -5,7 +5,13 @@
 import type { Save } from '../data/saveSchema.ts'
 import type { Area } from '../data/schema.ts'
 import type { GameContext } from '../game/context.ts'
-import { areaMonsterIds, isRareMonster, lastStageIndex, stageAt } from '../game/stages.ts'
+import {
+  areaMonsterIds,
+  areaTrainingIds,
+  isRareMonster,
+  lastStageIndex,
+  stageAt,
+} from '../game/stages.ts'
 import { PARTY_SIZE_MAX } from '../game/types.ts'
 import { arrive } from '../game/whistle.ts'
 
@@ -73,6 +79,24 @@ export function addExp(save: Save, amount: number): Save {
   }
 }
 
+/** 金の はねを足す（M21 の D9） */
+export function addFeathers(save: Save, amount: number): Save {
+  return {
+    ...save,
+    progress: { ...save.progress, feathers: save.progress.feathers + amount },
+  }
+}
+
+/** いまの修行の、これから会う相手をぜんぶ3段目にする（M21 の D9。修行の途中でなければ そのまま） */
+export function trainWithLastForm(save: Save, areas: readonly Area[]): Save {
+  const run = save.run
+  const area = areas.find((a) => a.id === run?.areaId)
+  const last = area === undefined ? undefined : areaTrainingIds(area).at(-1)
+  if (run === null || run.mode !== 'training' || last === undefined) return save
+  const from = run.defeatedCount + (run.battle === null ? 0 : 1)
+  return { ...save, run: { ...run, zakoIds: run.zakoIds.map((id, i) => (i < from ? id : last)) } }
+}
+
 /**
  * ボスの前（最後のステージで、ザコを全部倒したフィールド）へ。ザコの並びも最後のステージの体数にそろえる
  * （修復の検査で run が捨てられないように）
@@ -113,7 +137,14 @@ export function skipToBoss(save: Save, area: Area): Save {
   )
   return {
     ...unlocked,
-    run: { ...run, stageIndex: last, zakoIds, defeatedCount: stage.zakoCount, battle: null },
+    run: {
+      ...run,
+      mode: 'stage',
+      stageIndex: last,
+      zakoIds,
+      defeatedCount: stage.zakoCount,
+      battle: null,
+    },
   }
 }
 

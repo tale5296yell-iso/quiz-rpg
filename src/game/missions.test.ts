@@ -17,6 +17,7 @@ const runWith = (
   { hp = 20, ...patch }: Partial<RunState> & { hp?: number } = {},
 ): RunState => ({
   areaId: 'forest',
+  mode: 'stage',
   stageIndex: 0,
   zakoIds: ['a'],
   defeatedCount: 1,

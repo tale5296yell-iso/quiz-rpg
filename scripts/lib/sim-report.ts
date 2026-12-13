@@ -294,6 +294,7 @@ export function runScenario(
         save: head.save,
         ...(head.party === undefined ? {} : { party: head.party }),
         whistle: byWhistle,
+        training: s.training === true,
       })
       if (byWhistle) {
         const n = notes.get(areaId) ?? { blows: [], size: [], low: [], shards: [] }
@@ -327,9 +328,18 @@ export function runScenario(
           ? 0
           : rate(results.map((r) => r.finalSave.bestiary[rareId] !== undefined))
       const n = notes.get(area)
+      const trained = results.reduce((sum, r) => sum + r.training.runs, 0)
+      const trainingLabel =
+        s.training !== true
+          ? undefined
+          : `修行${num(trained / results.length)}回 1回${num(
+              results.reduce((sum, r) => sum + r.training.questions, 0) / Math.max(1, trained),
+            )}問 1回の負${num(
+              results.reduce((sum, r) => sum + r.training.losses, 0) / Math.max(1, trained),
+            )}`
       const partyLabel =
         n === undefined
-          ? undefined
+          ? trainingLabel
           : `笛${num(mean(n.blows))}回 ${num(mean(n.size))}匹 ｸﾘｱ時の低Lv${num(mean(n.low.filter((x) => x < 99)))} ｸﾘｱ時かけら${num(mean(n.shards))}`
       return [
         [

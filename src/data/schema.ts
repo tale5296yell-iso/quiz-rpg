@@ -11,6 +11,7 @@ import {
   MONSTER_LOOKS,
   QUESTION_FLAGS,
   STARS,
+  TRAINING_FORMS,
 } from '../game/types.ts'
 
 // 検証のメッセージを日本語にする（validate-content・approve の表示のため）
@@ -345,6 +346,15 @@ export const AreaSchema = z.strictObject({
    * ステージの monsterIds には入れない。図鑑のエリア・全体の数には数えず、「レア n/M」と別に数える
    */
   rareMonsterId: slug.optional(),
+  /**
+   * 修行の子（M21 の D1）。1段目・2段目・3段目の順。ぬしに勝った後の「修行」にだけ出る。
+   * 図鑑の数・笛の候補・仲間の一覧には入れない（areaMonsterIds に入らない）
+   */
+  trainingMonsterIds: z
+    .array(slug)
+    .length(TRAINING_FORMS)
+    .refine(unique, 'trainingMonsterIds が重複しています')
+    .optional(),
   /** 再挑戦時にまれに出る隠しモンスター（v1.0。レアとは別の枠） */
   hiddenMonsterIds: z.array(slug).refine(unique, 'hiddenMonsterIds が重複しています').optional(),
   /** 背景（art.json の backdrops のキー）。道の絵はステージの field（M13 の D1） */

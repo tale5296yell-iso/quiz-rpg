@@ -373,3 +373,14 @@ describe('検査そのもの', () => {
     expect(CONTENT_LOADING.some((pattern) => pattern.test("import { z } from 'zod'"))).toBe(false)
   })
 })
+
+describe('ステージの番号（M21 の D2）', () => {
+  it('run.stageIndex を読むのは stages.ts の stageNumber だけ（修行では番号がないため）', () => {
+    const pattern = /\brun\??\.stageIndex\b/
+    const found = listFiles(srcDir)
+      .filter((file) => /\.tsx?$/.test(file) && !isTest(file))
+      .filter((file) => pattern.test(stripCommentLines(readFileSync(file, 'utf8'))))
+      .map((file) => relative(srcDir, file).replaceAll('\\', '/'))
+    expect(found).toEqual(['game/stages.ts'])
+  })
+})

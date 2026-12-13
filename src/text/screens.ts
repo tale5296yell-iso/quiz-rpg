@@ -294,6 +294,58 @@ export const OUTCOME = {
   bestiary: t('bubble', '{図鑑|ずかん} <met>/<total>　{弱点|じゃくてん} {発見|はっけん} <known>'),
 } as const
 
+/** 修行と 金の はね（M21 の D4・D5。案内2つは いその決定：story.md 14.3 の T4） */
+export const TRAINING = {
+  name: t('label', '{修行|しゅぎょう}'),
+  /** 持っている数（カード・札） */
+  feathers: t('label', '{金|きん}の はね <n>まい'),
+  feathersLabel: t('label', '{金|きん}の はね'),
+  /** クリアの画面で もらった数 */
+  gained: t('label', '{金|きん}の はね +<n>'),
+  /** 経験値・かけらと並べて1段に収めるときの短い形 */
+  gainedShort: t('label', 'はね +<n>'),
+  /** ぬしに勝つ前のカード */
+  locked: t('note', 'ここの ぬしに {勝|か}つと {修行|しゅぎょう} できるよ'),
+  noFeathers: t('note', 'クリアで 1まい もらえるよ'),
+  /** 修行の途中に、ステージの札を開いたとき */
+  runFirst: t('bubble', '{修行|しゅぎょう}の {続|つづ}きを {終|お}えてからね'),
+  formsHead: t('label', 'だれに {会|あ}えるかな？'),
+  cost: t('label', '{金|きん}の はねを 1まい {使|つか}うよ'),
+  have: t('label', '（{今|いま} <n>まい）'),
+  cleared: t('label', '{修行|しゅぎょう} {終|お}わり！'),
+  again: t('wide', 'もう{一度|いちど} {修行|しゅぎょう}'),
+  againLeft: t('label', '{金|きん}の はね あと <n>まい'),
+  /** 途中で出るときの確かめ */
+  exitConfirm: t(
+    'note',
+    '{出|で}ると {修行|しゅぎょう}は {終|お}わり。{金|きん}の はねは {戻|もど}らないよ',
+  ),
+  exitTitle: t('label', '{修行|しゅぎょう}を やめる？'),
+  exitStay: t('wide', '{修行|しゅぎょう}を {続|つづ}ける'),
+  /** 負けの画面 */
+  retry: t('wide', 'もう{一度|いちど} {挑戦|ちょうせん}'),
+  retryNote: t('note', '{次|つぎ}は {負|ま}けた {相手|あいて}から だよ'),
+  wonCount: t('label', 'この {修行|しゅぎょう}で <n>{匹|ひき}に {勝|か}った'),
+  /** はじめて 金の はねを もらった後（ぬしに勝つ前） */
+  featherFirst: t(
+    'guide',
+    '{金|きん}の はねを ためておくと、ぬしに {勝|か}った あと、ひなが {手合|てあ}わせ してくれるよ',
+  ),
+  /** ぬしに勝った後の、はじめての地図 */
+  openTip: t('guide', '{金|きん}の はねを {持|も}っていくと、ひなが {手合|てあ}わせ してくれるよ'),
+  openPlace: t('guide', '<area>の ステージ {一覧|いちらん}で {修行|しゅぎょう} できるよ'),
+  openOk: t('wide', 'うん'),
+  /** 地図の入り口の印（読み上げ） */
+  mapMark: t('label', '{修行|しゅぎょう} できる'),
+  /** 図鑑の最後のページ（K2） */
+  zukanHead: t('label', '{金|きん}の ひな'),
+  zukanNote: t(
+    'guide',
+    '「{金|きん}の ひなには、おれも {世話|せわ}に なった。いつか {王|おう}に なるそうだ」',
+  ),
+  zukanFrom: t('label', '{父|とう}さんの {書|か}き{込|こ}み'),
+} as const
+
 export const DEFEAT = {
   lost: t('bubble', 'やられて しまった…'),
   bossHpLeft: t('label', 'ボスの {残|のこ}り HP <hp>'),
@@ -453,6 +505,8 @@ export const WHISTLE = {
   levelUp: t('label', 'レベルが {上|あ}がった！ Lv<n>'),
   bondUp: t('label', '{仲|なか}よし ★<n>に なった！'),
   bondNext: t('label', 'あと <n>{回|かい} {来|く}ると ★<s>'),
+  /** 金の はねと並べて1段に収めるときの短い形 */
+  shardsShort: t('label', 'かけら +<n>'),
   shardsGained: t('label', '{星|ほし}の かけら ＋<n>'),
   shardsLabel: t('label', '{星|ほし}の かけら'),
   partyIn: t('label', '{連|つ}れていく {仲間|なかま}に {入|はい}ったよ'),

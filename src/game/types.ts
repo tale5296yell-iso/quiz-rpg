@@ -150,6 +150,13 @@ export const FIELD_STOP_REASONS = [
 ] as const
 export type FieldStopReason = (typeof FIELD_STOP_REASONS)[number]
 
+/** run の種類：エリアのステージか、修行（M21 の D2。2周目は、ここに足せる） */
+export const RUN_MODES = ['stage', 'training'] as const
+export type RunMode = (typeof RUN_MODES)[number]
+
+/** 修行の子の段の数（タマゴン・ヒナゴン・キンオウ。M21 の D1） */
+export const TRAINING_FORMS = 3
+
 /** 戦闘の場面（design.md 8.8） */
 export const BATTLE_PHASES = ['selectGenre', 'question', 'result', 'won', 'lost'] as const
 export type BattlePhase = (typeof BATTLE_PHASES)[number]

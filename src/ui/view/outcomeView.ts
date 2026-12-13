@@ -13,10 +13,10 @@ import {
   bestiarySummary,
   isWeaknessKnown,
   type LossAdvice,
-  lossAdvice,
+  runLossAdvice,
   spellsLearnedOnWin,
 } from '../../game/save.ts'
-import { isLastStage, isRareMonster, stageAt, zakoLeftInStage } from '../../game/stages.ts'
+import { isRareMonster, runHasBoss, stageNumber, zakoLeftInRun } from '../../game/stages.ts'
 import type { GenreId, SpellId } from '../../game/types.ts'
 import { BATTLE } from '../../text/battle.ts'
 import { say } from '../../text/entry.ts'
@@ -33,6 +33,8 @@ export type OutcomeView = {
   readonly exp: number
   /** このステージで もらった ほしのかけら（クリア・負けの画面に出す。M20 の D2） */
   readonly stageShards: number
+  /** 今回のクリアで もらった 金の はね（なければ 0。M21 の D4） */
+  readonly feathers: number
   /** レベルが上がった仲間（仲間ごとに1つ。つれていない仲間も含む） */
   readonly levelUps: readonly {
     readonly id: string
@@ -63,8 +65,8 @@ export type OutcomeView = {
   readonly enemyHpLeft: number | null
   /** 負けたときに、敵の HP を削った割合（0〜1。敗北の画面の主役のバー。M15 の D8） */
   readonly dealtRatio: number | null
-  /** 今のステージ（0 始まり）と、そのステージで倒したザコの数・ザコの数 */
-  readonly stageIndex: number
+  /** 今のステージ（0 始まり。修行なら null）と、そのステージで倒したザコの数・ザコの数 */
+  readonly stageIndex: number | null
   readonly progress: { readonly defeated: number; readonly stages: number }
   readonly cleared: {
     readonly firstClear: boolean
@@ -157,6 +159,7 @@ export function outcomeView(save: Save, ctx: GameContext): OutcomeView | null {
     isBoss: battle.isBoss,
     exp: eventsOf(events, 'expGained').reduce((sum, e) => sum + e.amount, 0),
     stageShards: run.stageShards,
+    feathers: eventsOf(events, 'featherGained').reduce((sum, e) => sum + e.amount, 0),
     levelUps: [...new Set(levelUps.map((e) => e.companionId))].map((id) => {
       const mine = levelUps.filter((e) => e.companionId === id)
       return {
@@ -191,10 +194,10 @@ export function outcomeView(save: Save, ctx: GameContext): OutcomeView | null {
     enemyHpLeft: battle.phase === 'lost' ? battle.enemyHp : null,
     dealtRatio:
       battle.phase === 'lost' && enemyMaxHp > 0 ? (enemyMaxHp - battle.enemyHp) / enemyMaxHp : null,
-    stageIndex: run.stageIndex,
+    stageIndex: stageNumber(run),
     progress: {
       defeated: run.defeatedCount,
-      stages: stageAt(area, run.stageIndex)?.zakoCount ?? 0,
+      stages: run.zakoIds.length,
     },
     cleared:
       cleared === undefined
@@ -207,7 +210,7 @@ export function outcomeView(save: Save, ctx: GameContext): OutcomeView | null {
             noDamage: run.damageTaken === 0,
           },
     bestiary: { met: summary.met, total: summary.total, known: summary.weaknessKnown },
-    advice: lossAdvice(save, area.id, ctx.balance),
+    advice: runLossAdvice(save, ctx.balance),
   }
 }
 
@@ -216,14 +219,14 @@ export function zakoLeft(save: Save, ctx: GameContext): number | null {
   const run = save.run
   const area = run === null ? undefined : ctx.index.areaById.get(run.areaId)
   if (run === null || area === undefined) return null
-  return zakoLeftInStage(area, run.stageIndex, run.defeatedCount)
+  return zakoLeftInRun(run)
 }
 
 /** 今が最後のステージ（奥にボスがいる）か */
 export function inLastStage(save: Save, ctx: GameContext): boolean {
   const run = save.run
   const area = run === null ? undefined : ctx.index.areaById.get(run.areaId)
-  return run !== null && area !== undefined && isLastStage(area, run.stageIndex)
+  return run !== null && area !== undefined && runHasBoss(area, run)
 }
 
 /** 次の戦闘がボスか（最後のステージでザコをすべて倒した後。［ボスに 挑む］の文言に使う） */
@@ -283,8 +286,8 @@ export function zakoWinPreview(
   const monster = ctx.index.monsterById.get(battle.monsterId)
   const area = ctx.index.areaById.get(run.areaId)
   if (monster === undefined || area === undefined) return null
-  const left = zakoLeftInStage(area, run.stageIndex, run.defeatedCount + 1)
-  const lastStage = isLastStage(area, run.stageIndex)
+  const left = zakoLeftInRun(run, run.defeatedCount + 1)
+  const lastStage = runHasBoss(area, run)
   return {
     gains: victoryGains(save, run.members, defeatExp(monster, area, ctx.balance), ctx),
     left,

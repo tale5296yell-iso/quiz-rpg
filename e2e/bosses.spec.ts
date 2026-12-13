@@ -11,6 +11,7 @@ import { expect, type Page, test } from '@playwright/test'
 import {
   addCompanions,
   closeSheets,
+  closeTrainingOpen,
   createPlayer,
   debugPress,
   passBossClear,
@@ -99,6 +100,7 @@ test('洞窟のボスを倒して、遺跡に行けるようになる 375×667',
   await sheet.locator('.cbtn').last().click()
   await expect(page.locator('.sheetm')).toHaveCount(0)
   await settle(page)
+  await closeTrainingOpen(page)
 
   // 洞窟にクリアの印、遺跡は錠が外れて名前が見える
   await expect(page.locator('[data-spot="cave"].spot-flag')).toBeVisible()
@@ -142,6 +144,7 @@ test('遺跡のボスを倒すと、次のエリアは準備中 375×667', async
   await sheet.locator('.cbtn').last().click()
   await expect(page.locator('.sheetm')).toHaveCount(0)
   await settle(page)
+  await closeTrainingOpen(page)
 
   // 遺跡にクリアの印。くだものの島に「準備中」の札（soonId。窓を閉じた後に付く）
   await expect(page.locator('[data-spot="ruins"].spot-flag')).toBeVisible()

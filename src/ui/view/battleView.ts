@@ -24,7 +24,7 @@ import {
   shieldAdvised,
   spellCooldownOf,
 } from '../../game/spells.ts'
-import { isLastStage, isRareMonster, isStageClearScene, stageAt } from '../../game/stages.ts'
+import { isRareMonster, isStageClearScene, runHasBoss } from '../../game/stages.ts'
 import {
   type AttackKind,
   type CompanionSkillId,
@@ -54,6 +54,10 @@ export const UI_TIP = {
   spellHint: (spell: SpellId) => `ui:spellHint:${spell}`,
   /** はじめてのステージクリアで「HP が元に戻る」（M13 の D4） */
   stageClear: 'ui:stageClear',
+  /** ためた 金の はねの使い道（2回目のステージクリア。M21 の D4） */
+  featherFirst: 'ui:featherFirst',
+  /** 修行できるようになった（ぬしに勝った後の地図。M21 の D4） */
+  trainingOpen: 'ui:trainingOpen',
   /** ボスが はじめて ためたときの案内（たてなし／たてあり。M15 の D2） */
   chargeIntro: 'ui:chargeIntro',
   chargeShield: 'ui:chargeShield',
@@ -620,8 +624,8 @@ export function battleView(save: Save, ctx: GameContext): BattleView | null {
         : null,
     progress: {
       defeated: run.defeatedCount,
-      stages: (area === undefined ? undefined : stageAt(area, run.stageIndex))?.zakoCount ?? 0,
-      lastStage: area === undefined || isLastStage(area, run.stageIndex),
+      stages: run.zakoIds.length,
+      lastStage: area === undefined || runHasBoss(area, run),
       isBoss: battle.isBoss,
     },
     spells: spellButtons,

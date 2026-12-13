@@ -18,8 +18,9 @@ import {
 import type { DeviceSettings } from '../device/deviceSettings.ts'
 import { buildTimeline } from '../effects/timeline.ts'
 import { type PlaytestLog, updateLog } from '../playtest/log.ts'
-import { visibleTipIds } from '../view/battleView.ts'
+import { UI_TIP, visibleTipIds } from '../view/battleView.ts'
 import { areaOpenTip } from '../view/mapView.ts'
+import { showsFeatherFirst } from '../view/trainingView.ts'
 import { type AppAction, type AppState, currentSave, playKey, readyCtx } from './appState.ts'
 import { shouldAutoAdvance } from './field.ts'
 
@@ -264,9 +265,11 @@ function reduce(state: AppState, action: AppAction): AppState {
       const first = action.bodies[0]
       if (first === undefined) return state
       // ステージ一覧から：入る（startStage）か、このエリアの別のステージの run から出て入る（exit → startStage）
+      // 修行（M21 の D2）も、ステージ一覧から始める
       const fromStages =
         state.route === 'stages' &&
         (first.type === 'startStage' ||
+          first.type === 'startTraining' ||
           (first.type === 'exit' && action.bodies[1]?.type === 'startStage'))
       // 笛（M20 の D3・D7）：ステージ一覧・地図から吹く。1回目の笛は ステージクリアの場面（play）からも
       const whistle =
@@ -294,6 +297,9 @@ function reduce(state: AppState, action: AppAction): AppState {
       if (next === save) return state
       // 出ていた説明を、見たことにする（D24）
       for (const tip of visibleTipIds(save, ctx)) next = markTipSeen(next, tip)
+      const runArea = save.run === null ? undefined : ctx.index.areaById.get(save.run.areaId)
+      if (runArea !== undefined && showsFeatherFirst(save, runArea, ctx))
+        next = markTipSeen(next, UI_TIP.featherFirst)
       next = { ...next, updatedAt: action.now }
       const prevBattle = save.run?.battle ?? null
       // ステージクリアの画面から［ステージ一覧へ］（exit）は、そのエリアのステージ一覧へ（M13 の D4）
@@ -363,6 +369,13 @@ function reduce(state: AppState, action: AppAction): AppState {
       const ctx = readyCtx(state)
       if (save === null || ctx === null || !ctx.index.areaById.has(action.areaId)) return state
       const marked = markTipSeen(save, areaOpenTip(action.areaId))
+      return marked === save ? state : replacePlayer(state, { ...marked, updatedAt: action.now })
+    }
+
+    case 'trainingOpenSeen': {
+      const save = currentSave(state)
+      if (save === null) return state
+      const marked = markTipSeen(save, UI_TIP.trainingOpen)
       return marked === save ? state : replacePlayer(state, { ...marked, updatedAt: action.now })
     }
 

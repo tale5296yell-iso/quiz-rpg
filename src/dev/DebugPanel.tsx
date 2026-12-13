@@ -12,6 +12,7 @@ import { currentSave, readyCtx } from '../ui/state/appState.ts'
 import {
   addCompanion,
   addExp,
+  addFeathers,
   addShards,
   addVisits,
   clearNextArea,
@@ -23,6 +24,7 @@ import {
   setEnemyHp,
   setMembersHp,
   skipToBoss,
+  trainWithLastForm,
   whistleFor,
 } from './debugOps.ts'
 
@@ -144,6 +146,28 @@ export default function DebugPanel({ state, dispatch }: DebugPanelProps) {
               onClick={() => dispatch({ type: 'debug', apply: giveWhistle })}
             >
               ふえを もらった ことに
+            </button>
+            <button
+              type="button"
+              className={button}
+              disabled={save === null}
+              onClick={() => dispatch({ type: 'debug', apply: (s) => addFeathers(s, 5) })}
+            >
+              金の はね +5（いま {save?.progress.feathers ?? '-'}）
+            </button>
+            <button
+              type="button"
+              className={button}
+              disabled={ctx === null || save?.run?.mode !== 'training'}
+              onClick={() => {
+                if (ctx !== null)
+                  dispatch({
+                    type: 'debug',
+                    apply: (s) => trainWithLastForm(s, ctx.content.areas),
+                  })
+              }}
+            >
+              この あとの 修行は 3段目
             </button>
             <button
               type="button"

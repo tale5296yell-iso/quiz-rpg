@@ -135,6 +135,9 @@
     { "set": "sasorin", "base": "zako-ruins-3.jpg", "blink": "zako-ruins-3-blink.jpg", "clipX": [879, 1848], "crop": [912, 352, 895, 842] },
     { "set": "sekizou", "base": "zako-ruins-3.jpg", "blink": "zako-ruins-3-blink.jpg", "clipX": [1848, 2720], "crop": [1889, 338, 749, 852] },
     { "set": "kirariza", "base": "rare-sheet.jpg", "blink": "rare-sheet-blink.jpg", "clipX": [1822, 2720], "crop": [1851, 353, 743, 892], "glow": "#ffe296" },
+    { "set": "training1", "base": "training1.jpg", "blink": "training1-blink.jpg", "crop": [510, 503, 1038, 1288], "glow": "#ffe296" },
+    { "set": "training2", "base": "training2.jpg", "blink": "training2-blink.jpg", "crop": [262, 232, 1558, 1662], "glow": "#ffe296" },
+    { "set": "training3", "base": "training3.jpg", "blink": "training3-blink.jpg", "crop": [95, 207, 1861, 1686], "glow": "#ffe296" },
     { "set": "shishiou", "base": "shishiou-v2.jpg", "blink": "shishiou-v2-blink.jpg", "defeated": "shishiou-v2-defeated.jpg", "crop": [44, 138, 1943, 1849], "maxSize": 800 }
   ],
   "backdrops": [

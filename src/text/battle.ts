@@ -6,6 +6,8 @@ import { type TextEntry, t } from './entry.ts'
 export const BATTLE = {
   appear: t('bubble', '<monster>が {現|あらわ}れた！'),
   /** レアモンスターの出会い（M16 の D3） */
+  /** 修行で、進化した姿が出た（M21 の D5） */
+  evolvedAppear: t('bubble', '{進化|しんか}した {姿|すがた}！ <monster>が {現|あらわ}れた！'),
   rareAppear: t('bubble', '{珍|めずら}しい モンスター <monster>が {現|あらわ}れた！'),
   bossAppear: t('bubble', 'ボスの <monster>が {現|あらわ}れた！'),
   /** ジャンル選択の窓（「選ぼう」だけでは淡白、との指摘で、選ぶと攻撃になることまで言う） */

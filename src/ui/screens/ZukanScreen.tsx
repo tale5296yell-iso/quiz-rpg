@@ -2,51 +2,25 @@
 // 未遭遇は、絵の透明な部分から作る影絵（mask-image。filter は使わない）。説明文は、弱点が分かった後だけ読める。
 // 判断は zukanView（純粋関数）。地図の上の帯の［図鑑］から開き、［戻る］で地図へ。
 
-import { type CSSProperties, useState } from 'react'
+import { useState } from 'react'
 import { toPlainText } from '../../data/furigana.ts'
-import { ART_URLS } from '../../data/load.ts'
-import type { ArtCatalog, MonsterArt as MonsterArtData } from '../../data/schema.ts'
+import type { ArtCatalog } from '../../data/schema.ts'
 import { bondOf } from '../../game/party.ts'
 import type { DisplayMode } from '../../game/types.ts'
 import { BATTLE } from '../../text/battle.ts'
 import { say } from '../../text/entry.ts'
 import { GENRE_TEXT } from '../../text/names.ts'
-import { COMMON, COMPANIONS, OUTCOME, ZUKAN } from '../../text/screens.ts'
+import { COMMON, COMPANIONS, OUTCOME, TRAINING, ZUKAN } from '../../text/screens.ts'
 import { CmdButton } from '../components/CmdButton.tsx'
 import { GenreIcon, Icon } from '../components/Icon.tsx'
 import { MonsterArt } from '../components/MonsterArt.tsx'
+import { MonsterShadow } from '../components/MonsterShadow.tsx'
 import { Ruby } from '../components/Ruby.tsx'
 import { Window } from '../components/Window.tsx'
-import { monsterArtView } from '../view/artView.ts'
+import { trainingZukan } from '../view/trainingView.ts'
 import { type ZukanEntry, zukanAreas } from '../view/zukanView.ts'
 import { MenuScreen } from './MenuScreen.tsx'
 import type { PlayProps } from './shared.ts'
-
-/** 未遭遇の影絵：絵の形の mask。絵がなければ、絵文字を影の色で塗った文字 */
-function Shadow({ art, catalog }: { readonly art: MonsterArtData; readonly catalog: ArtCatalog }) {
-  const view = monsterArtView(art, catalog, ART_URLS, [])
-  if (view.kind === 'emoji') {
-    return (
-      <span className="zk-shadow-emoji" aria-hidden="true">
-        {view.emoji}
-      </span>
-    )
-  }
-  const mask = `url("${view.still}")`
-  return (
-    <span
-      className="zk-shadow"
-      aria-hidden="true"
-      style={
-        {
-          aspectRatio: String(view.aspect),
-          maskImage: mask,
-          WebkitMaskImage: mask,
-        } as CSSProperties
-      }
-    />
-  )
-}
 
 function Tile({
   entry,
@@ -68,7 +42,7 @@ function Tile({
     >
       <span className="zk-art">
         {unseen ? (
-          <Shadow art={entry.monster.art} catalog={catalog} />
+          <MonsterShadow art={entry.monster.art} catalog={catalog} />
         ) : (
           <MonsterArt
             art={entry.monster.art}
@@ -104,14 +78,21 @@ function Tile({
   )
 }
 
+/** 出会う前の一言を出す所の名前（金の ひなのページ。エリアの ID と重ならない） */
+const TRAINING_PAGE = 'training:'
+
 export function ZukanScreen({ save, ctx, dispatch, guard }: PlayProps) {
   const mode = save.profile.display
   const areas = zukanAreas(ctx.content.areas, ctx.index.monsterById, save)
+  // 金の ひな（修行の子。会ってから、いちばん最後に1ページ。図鑑の数には入れない。M21 の K2）
+  const training = trainingZukan(save, ctx)
   const [open, setOpen] = useState<string | null>(null)
   // 出会う前のモンスターを押したときの一言（ふつう・レア）。出したエリアの下に出す
   const [note, setNote] = useState<{ readonly area: string; readonly rare: boolean } | null>(null)
   const entry =
-    areas.flatMap((a) => [...a.entries, ...a.rare]).find((e) => e.monster.id === open) ?? null
+    [...areas.flatMap((a) => [...a.entries, ...a.rare]), ...(training ?? [])].find(
+      (e) => e.monster.id === open,
+    ) ?? null
   const back = guard(() => dispatch({ type: 'navigate', route: 'map', now: Date.now() }))
   const mate =
     entry === null ? undefined : save.progress.companions.find((c) => c.id === entry.monster.id)
@@ -182,6 +163,42 @@ export function ZukanScreen({ save, ctx, dispatch, guard }: PlayProps) {
           ) : null}
         </Window>
       ))}
+
+      {training !== null ? (
+        <Window className="zk-win zk-training">
+          <p className="zk-area">
+            <span className="ruby-lines">
+              <Ruby text={say(TRAINING.zukanHead)} mode={mode} />
+            </span>
+          </p>
+          <div className="zk-grid">
+            {training.map((e) => (
+              <Tile
+                key={e.monster.id}
+                entry={e}
+                catalog={ctx.content.art}
+                mode={mode}
+                onOpen={guard(() => {
+                  const unseen = e.state === 'unseen'
+                  setNote(unseen ? { area: TRAINING_PAGE, rare: true } : null)
+                  setOpen(unseen ? null : e.monster.id)
+                })}
+              />
+            ))}
+          </div>
+          {note?.area === TRAINING_PAGE ? (
+            <p className="zk-note ruby-lines" role="status">
+              <Ruby text={say(ZUKAN.rareUnseenTap)} mode={mode} />
+            </p>
+          ) : null}
+          <p className="zk-father ruby-lines">
+            <Ruby text={say(TRAINING.zukanNote)} mode={mode} />
+            <small>
+              <Ruby text={say(TRAINING.zukanFrom)} mode={mode} />
+            </small>
+          </p>
+        </Window>
+      ) : null}
 
       {entry !== null ? (
         <div className="sheetm-wrap zk-detail-wrap">

@@ -50,6 +50,24 @@ export function sendGame(
   dispatch({ type: 'game', seq: save.eventSeq, bodies, via, now: Date.now() })
 }
 
+/** 修行を始める（M21 の D2）。again なら、終わった修行から出てから、すぐ次を始める */
+export function enterTraining(
+  dispatch: Dispatch<AppAction>,
+  save: Save,
+  areaId: string,
+  fixedSeed: number | null,
+  party: readonly string[],
+  again = false,
+): void {
+  const start: ActionBody = {
+    type: 'startTraining',
+    areaId,
+    seed: areaSeed(fixedSeed, save.eventSeq),
+    party: [...party],
+  }
+  sendGame(dispatch, save, again ? [{ type: 'exit' }, start] : [start])
+}
+
 /**
  * ステージに入る（シードは画面が作る。D11）。switchRun なら、このエリアの別のステージの run から出てから入る
  * （M13 の D4。出る → 入るを1回の操作で送る）

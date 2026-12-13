@@ -38,6 +38,7 @@ import {
   DIFF_EYES_GROW,
   DIFF_WARN_RATIO,
   GLOW_ALPHA,
+  MAX_IMAGE_BYTES,
   MONSTER_MAX_SIZE,
   MONSTER_WEBP_ALPHA_QUALITY,
   MONSTER_WEBP_QUALITY,
@@ -66,6 +67,8 @@ const RAW_DIR = join(ROOT, 'content', 'art', 'raw')
 const MANIFEST = join(ROOT, 'content', 'art', 'manifest.json')
 const CATALOG = join(ROOT, 'src', 'data', 'art.json')
 const OUT_DIR = join(ROOT, 'src', 'assets', 'art')
+/** 物語の絵の置き場所（本番に入れないので src/assets/art と分ける。M22 の D1・D6） */
+const STORY_DIR = join(ROOT, 'src', 'story', 'assets')
 
 type Sharp = typeof import('sharp')['default']
 
@@ -508,6 +511,25 @@ async function main(): Promise<void> {
     console.log(
       `  → backdrops/${entry.name}.webp ${out.width}×${out.height} ${bytes.length} バイト`,
     )
+  }
+
+  for (const entry of manifest.story.filter((s) => pick(s.name))) {
+    const meta = await sharp(join(RAW_DIR, entry.raw)).metadata()
+    const out = fitSize(meta.width, meta.height, BACKDROP_MAX_SIZE)
+    console.log(`■ ${entry.name}（物語）`)
+    if (check) {
+      console.log(`  ${entry.raw}: ${meta.width}×${meta.height} → ${out.width}×${out.height}`)
+      continue
+    }
+    const bytes = await sharp(join(RAW_DIR, entry.raw))
+      .resize(out.width, out.height, { kernel: 'lanczos3' })
+      .webp({ quality: BACKDROP_WEBP_QUALITY, effort: 6 })
+      .toBuffer()
+    if (bytes.length > MAX_IMAGE_BYTES)
+      errors.push(`${entry.name}: ${bytes.length} バイト（上限 ${MAX_IMAGE_BYTES}）`)
+    if (writeIfChanged(join(STORY_DIR, `${entry.name}.webp`), bytes))
+      written.push(`story/${entry.name}.webp`)
+    console.log(`  → ${entry.name}.webp ${out.width}×${out.height} ${bytes.length} バイト`)
   }
 
   if (!check) {

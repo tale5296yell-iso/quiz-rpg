@@ -3,6 +3,7 @@ node_modules
 
 # ビルドとテストの成果物
 dist
+dist-story
 dist-ssr
 coverage
 # Playwright（pnpm e2e）の書き出し

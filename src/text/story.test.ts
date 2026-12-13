@@ -1,0 +1,146 @@
+// 物語の文の検査（M22 の D10）。画面の文言（text.test.ts）と同じ決まりに、物語だけの決まりを足す。
+
+import { describe, expect, it } from 'vitest'
+import areasJson from '../data/areas.json'
+import { findBareKanji, parseFurigana, toPlainText } from '../data/furigana.ts'
+import monstersJson from '../data/monsters.json'
+import { BALANCE } from '../game/balance.ts'
+import { fill } from './entry.ts'
+import { countLines, TEXT_LAYOUT, type TextKind } from './layout.ts'
+import {
+  PROLOGUE,
+  STORY_CHAPTERS,
+  STORY_LABEL,
+  STORY_TUTORIAL,
+  STORY_WHISTLE,
+  type StoryLine,
+} from './story.ts'
+import { STORY_ZUKAN } from './storyZukan.ts'
+
+type Item = { readonly key: string; readonly kind: TextKind; readonly text: string }
+
+const talk = (key: string, lines: readonly (StoryLine | null)[]): Item[] =>
+  lines.flatMap((l, i) => (l === null ? [] : [{ key: `${key}.${i}`, kind: 'talk', text: l.text }]))
+
+const LABEL_KIND: Partial<Record<keyof typeof STORY_LABEL, TextKind>> = {
+  nextLetter: 'bubble',
+  letterGot: 'bubble',
+}
+const ITEMS: readonly Item[] = [
+  ...PROLOGUE.flatMap((page, i) => talk(`prologue.${i}`, page)),
+  ...Object.entries(STORY_TUTORIAL).flatMap(([k, lines]) => talk(`tutorial.${k}`, lines)),
+  ...Object.entries(STORY_CHAPTERS).flatMap(([id, c]) => [
+    ...talk(`${id}.entry`, c.entry),
+    ...talk(`${id}.road`, c.road),
+    ...talk(`${id}.boss`, c.boss),
+    ...talk(`${id}.single`, [c.afterLetter, c.bossShort, c.after]),
+    { key: `${id}.map`, kind: 'bubble' as const, text: c.map },
+    ...c.letter.lines.map((text, i) => ({
+      key: `${id}.letter.${i}`,
+      kind: 'letter' as const,
+      text,
+    })),
+  ]),
+  { key: 'whistle.title', kind: 'bubble', text: STORY_WHISTLE.giftTitle },
+  { key: 'whistle.line', kind: 'note', text: STORY_WHISTLE.giftLine },
+  { key: 'whistle.need', kind: 'note', text: fill(STORY_WHISTLE.guideNeed, { n: 40 }) },
+  { key: 'whistle.full', kind: 'note', text: STORY_WHISTLE.guideFull },
+  ...Object.entries(STORY_LABEL).map(([k, text]) => ({
+    key: `label.${k}`,
+    kind: LABEL_KIND[k as keyof typeof STORY_LABEL] ?? ('label' as const),
+    text,
+  })),
+]
+const ZUKAN: readonly Item[] = Object.entries(STORY_ZUKAN).map(([id, text]) => ({
+  key: `zukan.${id}`,
+  kind: 'note',
+  text,
+}))
+
+describe('物語の文', () => {
+  it('ふりがな記法として正しく、付け忘れがない', () => {
+    const errors = [...ITEMS, ...ZUKAN].flatMap(({ key, text }) => {
+      const parsed = parseFurigana(text)
+      if (!parsed.ok) return [`${key}: ${parsed.error.message}`]
+      const bare = findBareKanji(parsed.segs)
+      return bare.length === 0 ? [] : [`${key}: ${bare.join('')}`]
+    })
+    expect(errors).toEqual([])
+  })
+
+  it('種類ごとの行数に、どちらの表示モードでも収まる', () => {
+    const over = ITEMS.flatMap(({ key, kind, text }) => {
+      const { perLine, maxLines } = TEXT_LAYOUT[kind]
+      return (['kanji', 'furigana'] as const).flatMap((mode) => {
+        const lines = countLines(text, perLine, mode)
+        return lines > maxLines ? [`${key}（${mode}）: ${lines}行 > ${maxLines}行「${text}」`] : []
+      })
+    })
+    expect(over).toEqual([])
+  })
+
+  it('物語で使わない言葉（戦う・倒す・攻撃・ケガ・倒れる）がない（story.md 2章）', () => {
+    const banned =
+      /戦[うわいっえ]|たたか|倒[すれさしせ]|たお[すれしさ]|攻撃|こうげき|ケガ|けが|怪我/
+    const hits = [...ITEMS, ...ZUKAN].filter(({ text }) => {
+      const parsed = parseFurigana(text)
+      const ruby = parsed.ok ? parsed.segs.map((s) => ('ruby' in s ? s.ruby : s.t)).join('') : ''
+      return banned.test(toPlainText(text)) || banned.test(ruby)
+    })
+    expect(hits.map((x) => x.key)).toEqual([])
+  })
+})
+
+describe('章の中身', () => {
+  const baseIdOf = (id: string) => monstersJson.find((m) => m.id === id)?.baseId
+
+  it('遊べるエリアには、すべて章がある（森のほかは入り口の場面も）', () => {
+    for (const area of areasJson) {
+      const c = STORY_CHAPTERS[area.id]
+      expect(c, area.id).toBeDefined()
+      if (c === undefined) continue
+      if (area.id !== 'forest') expect(c.entry.length, area.id).toBeGreaterThan(0)
+      expect(c.entry.length, area.id).toBeLessThanOrEqual(2)
+      expect(c.road.length, area.id).toBeLessThanOrEqual(area.stages.length)
+      expect(c.boss.length, area.id).toBeLessThanOrEqual(4)
+      expect(c.letter.lines.at(-1), area.id).toBe('{父|ちち}より')
+    }
+  })
+
+  it('ぬしの前の最後の窓は、その土地のぬしが「預かった手紙」を渡すせりふ', () => {
+    for (const area of areasJson) {
+      const c = STORY_CHAPTERS[area.id]
+      const last = c?.boss.at(-1)
+      const boss = baseIdOf(area.bossId)
+      expect(last?.who, area.id).toBe(boss)
+      expect(toPlainText(last?.text ?? ''), area.id).toContain('預かった 手紙')
+      for (const line of [c?.afterLetter, c?.bossShort, c?.after])
+        expect(line?.who, area.id).toBe(boss)
+    }
+  })
+
+  it('話し手のモンスターは、そのエリアにいる', () => {
+    for (const area of areasJson) {
+      const c = STORY_CHAPTERS[area.id]
+      const here = new Set([
+        baseIdOf(area.bossId),
+        ...area.stages
+          .flatMap((s) => ('monsterIds' in s ? (s.monsterIds as string[]) : []))
+          .map(baseIdOf),
+      ])
+      for (const line of [...(c?.entry ?? []), ...(c?.road ?? []), ...(c?.boss ?? [])]) {
+        if (line === null || ['narration', 'iso', 'mother'].includes(line.who)) continue
+        expect(here.has(line.who), `${area.id}: ${line.who}`).toBe(true)
+      }
+    }
+  })
+})
+
+describe('図鑑の お父さんの書き込み', () => {
+  it('全部のモンスターにあり、余分がない。45字まで', () => {
+    expect(new Set(Object.keys(STORY_ZUKAN))).toEqual(new Set(monstersJson.map((m) => m.baseId)))
+    const max = BALANCE.contentLimits.monsterDescription
+    const over = Object.entries(STORY_ZUKAN).filter(([, text]) => toPlainText(text).length > max)
+    expect(over.map(([id, text]) => `${id}: ${toPlainText(text).length}`)).toEqual([])
+  })
+})

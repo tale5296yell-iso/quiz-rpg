@@ -24,6 +24,15 @@ describe('clearPages', () => {
       'spell',
     ])
   })
+  it('物語の1枚は「もらった もの」の後。2回目からは出さない（M22 の D3）', () => {
+    expect(clearPages({ cleared: cleared(true), spellsLearned: ['yobinaoshi'] }, true)).toEqual([
+      'win',
+      'gains',
+      'story',
+      'spell',
+    ])
+    expect(clearPages({ cleared: cleared(false), spellsLearned: [] }, true)).toEqual(['again'])
+  })
   it('2回目からは1枚だけ', () => {
     expect(clearPages({ cleared: cleared(false), spellsLearned: [] })).toEqual(['again'])
   })

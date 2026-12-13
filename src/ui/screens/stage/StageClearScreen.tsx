@@ -25,14 +25,27 @@ import { UI_TIP } from '../../view/battleView.ts'
 import { outcomeView, stageLevelUps } from '../../view/outcomeView.ts'
 import { missionsAfterClear, stageClearSummary } from '../../view/stageView.ts'
 import { showsFeatherFirst } from '../../view/trainingView.ts'
-import { firstWhistlePrompt, stageClearWhistleHint } from '../../view/whistleView.ts'
+import {
+  firstWhistlePrompt,
+  STAR_DROPS,
+  stageClearWhistleHint,
+  starGain,
+} from '../../view/whistleView.ts'
 import { OverScreen } from '../OverScreen.tsx'
 import { enterTraining, type PlayProps, sendGame } from '../shared.ts'
 import { WhistleGift } from '../whistle/WhistleGift.tsx'
 import { WhistleIcon } from '../whistle/WhistleIcon.tsx'
 import { MissionList } from './Missions.tsx'
 
-export function StageClearScreen({ state, save, ctx, dispatch, guard, fixedSeed }: PlayProps) {
+export function StageClearScreen({
+  state,
+  save,
+  ctx,
+  dispatch,
+  guard,
+  fixedSeed,
+  story,
+}: PlayProps) {
   const mode = save.profile.display
   // 母の窓の後に進む先（押したボタン）。笛の結果を見終えたら送る
   const [pending, setPending] = useState<ActionBody | null>(null)
@@ -50,6 +63,7 @@ export function StageClearScreen({ state, save, ctx, dispatch, guard, fixedSeed 
   const gift = giftOpen ? (
     <WhistleGift
       mode={mode}
+      story={story}
       onBlow={guard(() =>
         sendGame(dispatch, save, [
           { type: 'firstWhistle', seed: areaSeed(fixedSeed, save.eventSeq) },
@@ -77,12 +91,17 @@ export function StageClearScreen({ state, save, ctx, dispatch, guard, fixedSeed 
     : showsFeatherFirst(save, view.area, ctx)
       ? TRAINING.featherFirst
       : null
+  const star = story === null ? null : starGain(save, view.stageShards, ctx)
   const growth = growthRows(view, mode, {
     exp: summary.exp,
     spells: true,
     cooldown: (spell) => ctx.balance.spells[spell].cooldown,
     catalog: ctx.content.art,
     shards: view.stageShards,
+    star:
+      story !== null && star !== null ? (
+        <story.WhistleStar fill={star.to} from={star.from} drops={STAR_DROPS} />
+      ) : undefined,
     feathers: view.feathers,
     stage: true,
   })
@@ -155,7 +174,11 @@ export function StageClearScreen({ state, save, ctx, dispatch, guard, fixedSeed 
             className={hint ? 'stc-to-list stc-to-list-whistle' : 'stc-to-list'}
             onClick={guard(() => press({ type: 'exit' }))}
           >
-            {hint ? <WhistleIcon className="stc-btn-whistle" /> : null}
+            {!hint ? null : story === null ? (
+              <WhistleIcon className="stc-btn-whistle" />
+            ) : (
+              <story.WhistleStar fill={1} />
+            )}
             <Ruby text={say(STAGE.toList)} mode={mode} />
           </CmdButton>
           {hint ? (

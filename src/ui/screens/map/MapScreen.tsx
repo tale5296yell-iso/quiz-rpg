@@ -44,6 +44,7 @@ import {
   tileLoadOrder,
   worldMap,
 } from '../../view/mapView.ts'
+import { letterTip, receivedLetters } from '../../view/storyView.ts'
 import { hasTrainingMark, pendingTrainingOpen, trainingForms } from '../../view/trainingView.ts'
 import type { PlayProps } from '../shared.ts'
 import { AreaSheetWindow, themeOf } from './AreaSheet.tsx'
@@ -73,10 +74,14 @@ export type MapScreenProps = PlayProps & {
 }
 
 export function MapScreen(props: MapScreenProps) {
-  const { state, save, ctx, dispatch, guard, justCleared = false } = props
+  const { state, save, ctx, dispatch, guard, story, storyOpen, justCleared = false } = props
   const mode = save.profile.display
   const [selected, setSelected] = useState<string | null>(null)
   const [afterClear, setAfterClear] = useState<string | null>(null)
+  // お父さんの手紙（M22 の D5）：受け取った手紙があれば、下のタブから見返せる
+  const [lettersOpen, setLettersOpen] = useState(false)
+  const letters = story === null ? [] : receivedLetters(save, ctx, story.hasLetter)
+  const unread = letters.some((l) => l.unread)
   const map = worldMap(ctx.content.art)
   const layout = map === null ? null : mapLayout(ctx.content.art, map.backdrop)
   // エリアの紋章の絵（エリアの ID → URL。なければ SVG の紋章）
@@ -124,7 +129,8 @@ export function MapScreen(props: MapScreenProps) {
         })
   // 地図の知らせ（進行中の run がなく、クリアの窓・読み込みの修復の知らせが出ていないとき）。
   // 「行けるように なった！」（M16 の D4）
-  const quiet = save.run === null && !justCleared && state.notice !== 'runDropped'
+  const quiet =
+    save.run === null && !justCleared && state.notice !== 'runDropped' && !storyOpen && !lettersOpen
   const areaOpen = quiet ? pendingAreaOpen(spots, save) : null
   // 修行の案内（M21 の D4。1回だけ）。雲が晴れるのを見終わり、ほかの知らせがないとき
   const [cloudsGone, setCloudsGone] = useState(false)
@@ -167,6 +173,8 @@ export function MapScreen(props: MapScreenProps) {
     )
     return () => window.clearTimeout(timer)
   }, [clearedAgain, waitForMenu, dispatch])
+
+  const mapLine = clearedArea === undefined ? null : (story?.mapLine(clearedArea.id) ?? null)
 
   const wallet = mapWallet(save)
 
@@ -352,6 +360,24 @@ export function MapScreen(props: MapScreenProps) {
             </span>
           </button>
         ) : null}
+        {story !== null && letters.length > 0 ? (
+          <button
+            type="button"
+            className="mtab mtab-letters"
+            onClick={guard(() => setLettersOpen(true))}
+            aria-label={[story.labels.letters, ...(unread ? [story.labels.unread] : [])]
+              .map((x) => toPlainText(x))
+              .join(' ')}
+          >
+            <span className="mtab-icon" aria-hidden="true">
+              <LetterMark />
+              {unread ? <span className="st-tab-new">!</span> : null}
+            </span>
+            <span className="mtab-label ruby-lines">
+              <Ruby text={story.labels.letters} mode={mode} />
+            </span>
+          </button>
+        ) : null}
         <button
           type="button"
           className="mtab"
@@ -413,6 +439,12 @@ export function MapScreen(props: MapScreenProps) {
                 mode={mode}
               />
             </h2>
+            {/* 地図をはめる → 行けるようになる、の順。次のエリアが準備中なら出さない（「待っててね」と食い違う） */}
+            {mapLine === null || openedNow === null ? null : (
+              <p className="sheetm-hint ruby-lines">
+                <Ruby text={mapLine} mode={mode} />
+              </p>
+            )}
             <p className="sheetm-hint ruby-lines">
               <Ruby
                 text={say(openedNow === null ? MAP.clearedSoonBody : MAP.clearedOpenBody)}
@@ -488,7 +520,42 @@ export function MapScreen(props: MapScreenProps) {
           </Window>
         </div>
       ) : null}
+      {story !== null && lettersOpen ? (
+        <story.LetterBook
+          letters={letters}
+          more={ctx.content.areas.some(
+            (a) => story.hasLetter(a.id) && !letters.some((l) => l.areaId === a.id),
+          )}
+          ctx={ctx}
+          mode={mode}
+          guard={guard}
+          onRead={(areaId) =>
+            dispatch({ type: 'storySeen', tips: [letterTip(areaId)], now: Date.now() })
+          }
+          onClose={guard(() => setLettersOpen(false))}
+        />
+      ) : null}
     </main>
+  )
+}
+
+/** 下のタブ［手紙］の印（封筒） */
+function LetterMark() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <rect
+        x="2"
+        y="5"
+        width="20"
+        height="14.5"
+        rx="1.8"
+        fill="#f7e9c4"
+        stroke="#5a3a0e"
+        strokeWidth="1.5"
+      />
+      <path d="M2.8 6.2 12 13.6l9.2-7.4" fill="none" stroke="#5a3a0e" strokeWidth="1.5" />
+      <circle cx="12" cy="13.6" r="2.7" fill="#b33a3a" stroke="#5a1212" strokeWidth="1" />
+    </svg>
   )
 }
 

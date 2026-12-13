@@ -10,6 +10,9 @@ const GROUND = '#08131b'
 
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => ({
+  // 物語を入れた版の印（M22 の D1。pnpm dev:story・build:story だけ '1'）。空なら、物語の動的 import ごと消える。
+  // 読むのは App.tsx だけ。.env.story を使わないのは、.gitignore が .env.* を除いているため
+  define: { 'import.meta.env.VITE_STORY': JSON.stringify(mode === 'story' ? '1' : '') },
   plugins: [
     react(),
     tailwindcss(),

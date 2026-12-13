@@ -132,6 +132,17 @@ describe('resetTutorial', () => {
     expect(resetTutorial(save).tutorial).toEqual({ firstBattleDone: false, seenTips: [] })
   })
 
+  it('物語を見た印は残す（受け取った手紙が消えないように）。残すものだけなら同じ参照（M22 の D9）', () => {
+    const tips = ['story:prologue', 'story:forest:boss']
+    const save: Save = {
+      ...fresh(),
+      tutorial: { firstBattleDone: true, seenTips: ['healIntro', ...tips] },
+    }
+    const reset = resetTutorial(save)
+    expect(reset.tutorial).toEqual({ firstBattleDone: false, seenTips: tips })
+    expect(resetTutorial(reset)).toBe(reset)
+  })
+
   it('エリアの途中では何もしない（同じ参照を返す）', () => {
     const inRun = enter(
       { ...veteran(), tutorial: { firstBattleDone: true, seenTips: ['healIntro'] } },

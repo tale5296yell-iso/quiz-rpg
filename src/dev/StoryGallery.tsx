@@ -1,0 +1,172 @@
+// 開発用：物語の文の確認の画面（?story。M22 の D10）。pnpm dev:story のときだけ。本番のビルドには入らない。
+// 全部の場面の文・手紙の段階・図鑑の書き込み・笛の星を1枚に並べる。場面のボタンを押すと、実際の見え方で出す。
+
+import { useState } from 'react'
+import { toPlainText } from '../data/furigana.ts'
+import type { GameContext } from '../game/context.ts'
+import type { DisplayMode } from '../game/types.ts'
+import { LetterPaper, LetterSheet } from '../story/LetterPaper.tsx'
+import { Scene } from '../story/Scene.tsx'
+import { sceneSteps } from '../story/sceneSteps.ts'
+import { WhistleStar } from '../story/WhistleStar.tsx'
+import { type LetterStage, STORY_CHAPTERS, STORY_LABEL, STORY_WHISTLE } from '../text/story.ts'
+import { STORY_ZUKAN } from '../text/storyZukan.ts'
+import { Ruby } from '../ui/components/Ruby.tsx'
+import { type StoryScene, sceneId } from '../ui/view/storyView.ts'
+
+const STAGES: readonly LetterStage[] = ['strong', 'thin', 'shaky']
+const pass = (fn: () => void) => () => fn()
+
+function scenesOf(ctx: GameContext): readonly { title: string; scenes: readonly StoryScene[] }[] {
+  return [
+    {
+      title: 'プロローグと 知恵比べ',
+      scenes: [
+        { kind: 'prologue' },
+        ...(['before', 'after', 'again'] as const).map(
+          (part): StoryScene => ({ kind: 'tutorial', areaId: 'forest', part }),
+        ),
+      ],
+    },
+    ...ctx.content.areas.map((area) => ({
+      title: toPlainText(area.name),
+      scenes: [
+        { kind: 'entry', areaId: area.id } as const,
+        ...area.stages.map((_, stageIndex) => ({
+          kind: 'road' as const,
+          areaId: area.id,
+          stageIndex,
+        })),
+        { kind: 'boss', areaId: area.id, first: true } as const,
+        { kind: 'boss', areaId: area.id, first: false } as const,
+      ].filter((s) => sceneSteps(s).length > 0),
+    })),
+  ]
+}
+
+export default function StoryGallery({ ctx }: { readonly ctx: GameContext }) {
+  const [mode, setMode] = useState<DisplayMode>('furigana')
+  const [scene, setScene] = useState<StoryScene | null>(null)
+  const [letter, setLetter] = useState<{ id: string; stage: LetterStage } | null>(null)
+  const open = letter === null ? undefined : STORY_CHAPTERS[letter.id]?.letter
+  const whoName = (who: string) =>
+    ctx.content.monsters.find((m) => m.baseId === who)?.name ??
+    { narration: '（地の文）', iso: 'いそ', mother: 'お母さん' }[who] ??
+    who
+  return (
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-stone-800 p-3 text-stone-100">
+      <div className="mx-auto flex max-w-[480px] flex-col gap-4">
+        <h1 className="text-lg font-black">物語の文の確認（開発用。?story）</h1>
+        <button
+          type="button"
+          className="min-h-14 rounded-xl bg-white/90 font-bold text-stone-900"
+          onClick={() => setMode(mode === 'kanji' ? 'furigana' : 'kanji')}
+        >
+          今：{mode === 'kanji' ? '漢字モード' : 'ふりがなモード'}（押すと替わる）
+        </button>
+        {scenesOf(ctx).map(({ title, scenes }) => (
+          <section key={title} className="flex flex-col gap-2">
+            <h2 className="text-base font-black">{title}</h2>
+            {scenes.map((s) => (
+              <div key={sceneId(s)} className="rounded-xl bg-stone-700 p-3">
+                <button
+                  type="button"
+                  className="mb-1 min-h-14 rounded-lg bg-amber-200 px-3 font-bold text-stone-900"
+                  onClick={() => setScene(s)}
+                >
+                  ▶ {sceneId(s)}
+                </button>
+                {sceneSteps(s).map((step) =>
+                  step.kind === 'letter' ? (
+                    <p key="letter" className="text-amber-200">
+                      （手紙）
+                    </p>
+                  ) : (
+                    <p key={step.line.text} className="leading-8">
+                      <small className="text-amber-200">{whoName(step.line.who)}</small>{' '}
+                      <Ruby text={step.line.text} mode={mode} />
+                    </p>
+                  ),
+                )}
+              </div>
+            ))}
+            {scenes.flatMap((s) => {
+              const c = s.kind === 'boss' && s.first ? STORY_CHAPTERS[s.areaId] : undefined
+              return c === undefined
+                ? []
+                : [
+                    <p key="after" className="leading-8">
+                      <small className="text-amber-200">勝った後</small>{' '}
+                      <Ruby text={c.after.text} mode={mode} />
+                      <br />
+                      <small className="text-amber-200">地図の窓</small>{' '}
+                      <Ruby text={c.map} mode={mode} />
+                    </p>,
+                  ]
+            })}
+          </section>
+        ))}
+        <section className="flex flex-col gap-3">
+          <h2 className="text-base font-black">手紙（3段階で見くらべる）</h2>
+          {Object.entries(STORY_CHAPTERS).map(([id, c]) => (
+            <div key={id} className="flex flex-col gap-2">
+              <div className="flex gap-2">
+                {STAGES.map((stage) => (
+                  <button
+                    key={stage}
+                    type="button"
+                    className="min-h-14 flex-1 rounded-lg bg-amber-200 font-bold text-stone-900"
+                    onClick={() => setLetter({ id, stage })}
+                  >
+                    {id}・{stage}
+                  </button>
+                ))}
+              </div>
+              <LetterSheet letter={c.letter} mode={mode} />
+            </div>
+          ))}
+        </section>
+        <section>
+          <h2 className="text-base font-black">笛の星</h2>
+          <div className="flex flex-wrap gap-3 py-3">
+            {[0, 0.25, 0.5, 0.9, 1].map((fill) => (
+              <WhistleStar key={fill} fill={fill} className="!w-[130px]" />
+            ))}
+          </div>
+          {Object.entries(STORY_WHISTLE).map(([key, text]) => (
+            <p key={key} className="leading-8">
+              <Ruby text={text} mode={mode} />
+            </p>
+          ))}
+        </section>
+        <section>
+          <h2 className="text-base font-black">図鑑の お父さんの書き込み</h2>
+          {Object.entries(STORY_ZUKAN).map(([id, text]) => (
+            <p key={id} className="leading-8">
+              <small className="text-amber-200">{whoName(id)}</small>{' '}
+              <Ruby text={text} mode={mode} />
+            </p>
+          ))}
+        </section>
+      </div>
+      {scene !== null ? (
+        <Scene
+          key={sceneId(scene)}
+          scene={scene}
+          ctx={ctx}
+          mode={mode}
+          guard={pass}
+          onDone={() => setScene(null)}
+        />
+      ) : null}
+      {letter !== null && open !== undefined ? (
+        <LetterPaper
+          letter={{ ...open, stage: letter.stage }}
+          mode={mode}
+          heading={STORY_LABEL.letterGot}
+          onClose={() => setLetter(null)}
+        />
+      ) : null}
+    </div>
+  )
+}

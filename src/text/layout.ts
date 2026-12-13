@@ -17,6 +17,10 @@ export type TextKind =
   | 'label'
   /** 敵の上に1回だけ出す長めの案内（4行まで。M20：はじめての気絶） */
   | 'guide'
+  /** 物語の会話の窓（M22。3行まで） */
+  | 'talk'
+  /** 物語の手紙の1段落（M22。手書きの字は大きいので1行が短い） */
+  | 'letter'
 
 export const TEXT_LAYOUT: Readonly<Record<TextKind, { perLine: number; maxLines: number }>> = {
   bubble: { perLine: 16, maxLines: 2 },
@@ -25,6 +29,8 @@ export const TEXT_LAYOUT: Readonly<Record<TextKind, { perLine: number; maxLines:
   half: { perLine: 7, maxLines: 2 },
   label: { perLine: 16, maxLines: 1 },
   guide: { perLine: 16, maxLines: 4 },
+  talk: { perLine: 16, maxLines: 3 },
+  letter: { perLine: 13, maxLines: 5 },
 }
 
 /** 半角の空白の幅（全角1文字を1とする） */

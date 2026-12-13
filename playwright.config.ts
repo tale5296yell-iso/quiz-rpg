@@ -9,11 +9,15 @@ import { defineConfig, devices } from '@playwright/test'
 
 const DEV_URL = 'http://localhost:5173'
 const PROD_URL = 'http://localhost:4173'
+/** 物語を入れた版（pnpm build:story の dist-story。M22 の D10） */
+const STORY_URL = 'http://localhost:4174'
 /** 本番のビルドに当てる spec。開発サーバーの project からは外す（両方で同じ正規表現を使う。M18 の計画レビュー） */
 const PROD_SPECS = /(clear|perf|pwa)\.spec\.ts/
+const STORY_SPECS = /story\.spec\.ts/
 /** 1つの操作の上限。止まったときに、テスト全体の時間切れ（5〜10分）まで待たず、止まった操作で落ちるように */
 const ACTION_TIMEOUT_MS = 15_000
 const withProduction = process.env.CI !== undefined || existsSync('dist/index.html')
+const withStory = process.env.CI !== undefined || existsSync('dist-story/index.html')
 
 /**
  * 端末の設定。BGM は切っておく（曲の書き出しが CPU を使い、時間を測るテストが揺れないように。M11 の 3.1）。
@@ -53,7 +57,7 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
-      testIgnore: PROD_SPECS,
+      testIgnore: [PROD_SPECS, STORY_SPECS],
       use: {
         ...devices['Desktop Chrome'],
         baseURL: DEV_URL,
@@ -78,6 +82,21 @@ export default defineConfig({
           },
         ]
       : []),
+    ...(withStory
+      ? [
+          {
+            name: 'story',
+            testMatch: STORY_SPECS,
+            use: {
+              ...devices['Desktop Chrome'],
+              baseURL: STORY_URL,
+              storageState: deviceState(STORY_URL),
+              actionTimeout: ACTION_TIMEOUT_MS,
+              serviceWorkers: 'block' as const,
+            },
+          },
+        ]
+      : []),
   ],
   webServer: [
     {
@@ -91,6 +110,16 @@ export default defineConfig({
           {
             command: 'pnpm preview --port 4173 --strictPort',
             url: PROD_URL,
+            reuseExistingServer: true,
+            timeout: 60_000,
+          },
+        ]
+      : []),
+    ...(withStory
+      ? [
+          {
+            command: 'pnpm preview --outDir dist-story --port 4174 --strictPort',
+            url: STORY_URL,
             reuseExistingServer: true,
             timeout: 60_000,
           },

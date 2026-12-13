@@ -20,6 +20,7 @@ import { Ruby } from '../components/Ruby.tsx'
 import { ForAdults, StorageNotice } from '../components/StorageNotice.tsx'
 import { dateLabel, downloadText } from '../device/download.ts'
 import { isSaving } from '../state/storageView.ts'
+import type { StoryUi } from '../story/types.ts'
 import { ExitConfirm } from './ExitConfirm.tsx'
 import { type ScreenProps, sendGame } from './shared.ts'
 
@@ -82,7 +83,14 @@ export function SettingsModal({
   save,
   dispatch,
   guard,
-}: ScreenProps & { readonly save: Save }) {
+  story,
+  onPrologue,
+}: ScreenProps & {
+  readonly save: Save
+  readonly story: StoryUi | null
+  /** ［はじまりの お話］：プロローグをもう一度見る（M22 の D6） */
+  readonly onPrologue: () => void
+}) {
   const mode = save.profile.display
   // 遊んでいる最中で、決着した結果表示でなければ出られる（判定は step と同じ canExit）
   const inArea = state.route === 'play'
@@ -130,6 +138,15 @@ export function SettingsModal({
             sub={<Ruby text={say(SETTINGS.toTitleSub)} mode={mode} />}
             onClick={guard(() => dispatch({ type: 'navigate', route: 'title', now: Date.now() }))}
           />
+          {story === null ? null : (
+            <MenuAction
+              tone="normal"
+              icon={<Icon name="book" />}
+              title={<Ruby text={story.labels.prologue} mode={mode} />}
+              sub={<Ruby text={story.labels.prologueSub} mode={mode} />}
+              onClick={guard(onPrologue)}
+            />
+          )}
         </>
       )}
       <StorageNotice state={state} mode={mode} />

@@ -98,6 +98,8 @@ export type AppState = {
   readonly playedKey: string | null
   /** 見終えた笛の結果の key（`save.id:eventSeq`。M20 の D3・D9。whistleBlown のある save で違えば、笛の演出を出す） */
   readonly whistleSeen: string | null
+  /** 見終えた物語の場面の key（戦闘の上に出す場面を1回にする。M22 の D3） */
+  readonly storySeenKey: string | null
   readonly transition: Transition | null
   readonly playtestLog: PlaytestLog
 }
@@ -170,6 +172,10 @@ export type AppAction =
   | { readonly type: 'playbackDone'; readonly key: string; readonly now: number }
   /** 笛の演出と結果の窓を閉じた（M20 の D9） */
   | { readonly type: 'whistleSeen'; readonly key: string }
+  /** 物語の場面・手紙を見終えた印を付ける（M22 の D9） */
+  | { readonly type: 'storySeen'; readonly tips: readonly string[]; readonly now: number }
+  /** 戦闘の上に出す場面を見終えた（この演出の間は、もう出さない） */
+  | { readonly type: 'storyPlayed'; readonly key: string }
   | { readonly type: 'cueSkipped'; readonly cue: CueKind; readonly now: number }
   /** 開発用パネルから（D21）。reducer は src/dev を import しない */
   /** 開発用の操作。keepEvents なら出来事を残す（笛の演出を出すため。M20 の D13） */

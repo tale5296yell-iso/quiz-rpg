@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>手紙の見本3</title>
+<link href="https://fonts.googleapis.com/css2?family=Yomogi&family=Zen+Kurenaido&family=Zen+Maru+Gothic:wght@500&display=block" rel="stylesheet">
+<style>
+body{margin:0;background:#33251a;color:#fff6e6;font-family:"Yu Gothic UI",sans-serif;padding:20px;width:1120px}
+h1{font-size:22px;margin:0 0 4px}h1+p{margin:0 0 14px;opacity:.85;font-size:14px}
+.row{display:grid;grid-template-columns:repeat(3,350px);gap:20px;margin-bottom:22px}
+.row h2{font-size:17px;margin:0 0 6px}
+.paper{position:relative;color:#2f2117;border-radius:3px;padding:24px 20px 16px;box-shadow:0 6px 18px #000a;min-height:380px;box-sizing:border-box;
+ background:radial-gradient(120% 90% at 15% 10%,#fbf3dd,#f1e2bf 60%,#e2cb98)}
+.paper::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.6%,#b8996022 50%,transparent 50.6%),linear-gradient(transparent 49.7%,#b8996022 50%,transparent 50.4%);pointer-events:none}
+.lay{position:relative}.ink,.rb{word-break:keep-all;overflow-wrap:anywhere}
+.ink rt{visibility:hidden}.rb{position:absolute;inset:0}.rb .c{color:transparent;-webkit-text-stroke-color:transparent!important}
+p.l{margin:0 0 2px;line-height:1.95}p.by{text-align:right;margin-top:6px}
+.c{display:inline-block;white-space:pre}.w{display:inline-block;white-space:nowrap;margin-right:.24em}
+rt{font-family:"Zen Maru Gothic";font-size:9.5px;color:#85633d;-webkit-text-stroke:0;font-weight:500}
+</style></head><body>
+<h1>手紙の見本 3回目：薄さを使わず、線と書きぶりで弱らせたもの</h1><p>インクの色は3枚とも同じ。1章＝太く迷いのない字／3章＝少し細く、ところどころ力が抜ける／5章＝はじめて震えと行の乱れ（5章の文は仮）</p>
+<div id="o"></div><svg width="0" height="0" style="position:absolute"><defs id="d"></defs></svg>
+<script>
+const S={
+ strong:{st:1.25,disp:1,rot:1.3,dy:.6,sc:.035,slope:-.4,jl:.15,size:22.5,weak:0,freq:.05},
+ thin:{st:.6,disp:1.1,rot:1.6,dy:.8,sc:.045,slope:-.1,jl:.2,size:21.5,weak:.22,freq:.05},
+ shaky:{st:.62,disp:4.2,rot:4.6,dy:2.6,sc:.1,slope:1.3,jl:.8,size:21.5,weak:.3,freq:.1}}
+document.getElementById('d').innerHTML=Object.entries(S).map(([k,s],i)=>`
+<filter id="f-${k}" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency="${s.freq}" numOctaves="2" seed="${i+3}" result="n"/>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="${s.disp}" xChannelSelector="R" yChannelSelector="G"/></filter>`).join('')
+const h=(a,b)=>{let x=Math.imul(a*374761393+b*668265263,1274126177);x=(x^(x>>>13))>>>0;return(x%2001)/1000-1}
+const isK=c=>/[\u4e00-\u9fff]/.test(c)
+function body(lines,k){const s=S[k];let n=0,wi=0
+ const ch=(c,i,len,weak)=>{n++;const r=h(n,1)*s.rot,y=h(n,2)*s.dy,z=(1+h(n,3)*s.sc)*(isK(c)?1.05:.95)
+  const t=len>1?i/(len-1):0; const st=Math.max(.08,s.st*(1+h(n,5)*.12)-(weak?s.st*.95*t:0))
+  return`<span class="c" style="-webkit-text-stroke:${st.toFixed(2)}px currentColor;transform:translateY(${(y+(weak?t*1.2:0)).toFixed(2)}px) rotate(${r.toFixed(2)}deg) scale(${z.toFixed(3)});margin-right:${(h(n,4)*.03-.02).toFixed(3)}em">${c}</span>`}
+ return lines.map((l,i)=>{const by=l.startsWith('>');if(by)l=l.slice(1)
+  const b=l.split(' ').map(w=>{wi++;const weak=(h(wi,21)+1)/2<s.weak;const len=w.replace(/\{(.+?)\|.+?\}/g,'$1').length;let j=0
+   return`<span class="w">${w.replace(/\{(.+?)\|(.+?)\}|(.)/gu,(m,b,r,c)=>c?ch(c,j++,len,weak):`<ruby>${[...b].map(x=>ch(x,j++,len,weak)).join('')}<rt>${r}</rt></ruby>`)}</span>`}).join('')
+  return`<p class="l ${by?'by':''}" style="font-size:${s.size}px;transform:rotate(${(s.slope+h(i+2,9)*s.jl).toFixed(2)}deg);transform-origin:left;padding-left:${Math.abs(h(i,7)*s.jl*6).toFixed(1)}px">${b}</p>`}).join('')}
+const T={
+ strong:['いそへ','よく {来|き}たな。 クマゴンには、 おれも 3{回|かい} {負|ま}けた。','{何度|なんど}でも {来|く}れば いい。','>{父|ちち}より'],
+ thin:['いそへ','シシオウの {話|はなし}は {長|なが}いぞ。 でも {最後|さいご}まで {聞|き}け。','{水|みず}を ちゃんと {飲|の}めよ。','>{父|ちち}より'],
+ shaky:['いそへ','{雪|ゆき}の {夜|よる}は {火|ひ}を {絶|た}やすな。','{帽子|ぼうし}は {深|ふか}く かぶれ。','>{父|ちち}より']}
+const cell=(t,k,f)=>{const b=body(T[k],k);return`<div><h2>${t}</h2><div class="paper"><div class="lay" style="font-family:'${f}'"><div class="ink" style="filter:url(#f-${k})">${b}</div><div class="rb">${b}</div></div></div></div>`}
+const row=(n,f)=>`<div class="row">${cell(n+'：1〜2章（力強い）','strong',f)}${cell(n+'：3〜4章（細くなり始め）','thin',f)}${cell(n+'：5〜8章（震え始め）','shaky',f)}</div>`
+document.getElementById('o').innerHTML=row('E 紅道','Zen Kurenaido')+row('F よもぎ','Yomogi')
+</script></body></html>

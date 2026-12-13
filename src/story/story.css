@@ -1,0 +1,684 @@
+/* 物語の見た目（M22）：会話の場面・手紙・手紙の一覧・笛の星・図鑑の書き込み。
+   src/story/index.tsx が読む（物語を入れた版だけ）。動かすのは transform と opacity だけ。
+   書体は pnpm letter-font が、手紙で使う字だけを切り出したもの（Zen Kurenaido、SIL OFL。content/fonts/） */
+
+@font-face {
+  font-family: "Iso Letter";
+  src: url("./assets/letter.woff2") format("woff2");
+  font-display: block;
+}
+
+/* ---------- 会話の場面 ---------- */
+.st {
+  position: fixed;
+  inset: 0;
+  z-index: 46;
+  overflow: hidden;
+  color: var(--q-cream);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  animation: q-fade 0.25s ease-out;
+}
+.st-full {
+  background: #0b151c;
+}
+/* 戦闘の画面の上では、下の段（命令の窓）だけを暗くして、相手は見えるままにする */
+.st-over {
+  background: linear-gradient(180deg, rgb(0 0 0 / 0) 42%, rgb(0 0 0 / 0.82) 60%);
+}
+.st-bg {
+  position: absolute;
+  inset: 0;
+  animation: q-fade 0.4s ease-out;
+}
+.st-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.st-page-back {
+  display: none;
+}
+/* 縦長の画面で左右が切れるとき、絵のどこを残すか（prologueArt.ts の focusX） */
+.st-page .st-page-art {
+  object-position: var(--focus-x, 50%) 50%;
+}
+/* 紙芝居の絵は縦長。横長の画面で幅に合わせて広げると、顔が切れる */
+@media (min-aspect-ratio: 3 / 4) {
+  .st-page .st-page-art {
+    position: relative;
+    object-fit: contain;
+    object-position: center;
+  }
+  .st-page .st-page-back {
+    display: block;
+    position: absolute;
+    inset: 0;
+    opacity: 0.22;
+  }
+}
+/* 会話の窓の下を読みやすく */
+.st-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(0 0 0 / 0.1) 50%, rgb(5 12 17 / 0.78));
+}
+.st-mon {
+  position: absolute;
+  left: 50%;
+  bottom: calc(max(20px, env(safe-area-inset-bottom)) + 168px);
+  width: min(62%, 300px);
+  height: min(42%, 320px);
+  margin-left: calc(min(62%, 300px) / -2);
+  animation: st-in 0.35s ease-out;
+}
+.st-mon-art {
+  width: 100%;
+  height: 100%;
+}
+@keyframes st-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+.st-win {
+  position: absolute;
+  left: 50%;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  width: calc(100% - 20px);
+  max-width: 480px;
+  min-height: 132px;
+  box-sizing: border-box;
+  padding: 24px 18px 18px;
+  transform: translateX(-50%);
+}
+/* 名前の札が、1行目の ふりがなに かぶらないように */
+.st-win:has(.st-name) {
+  padding-top: 32px;
+}
+.st-name {
+  position: absolute;
+  top: -17px;
+  left: 16px;
+  z-index: 2;
+  padding: 1px 16px;
+  border: 2px solid #8d5f17;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fff3c0, #f0c75a);
+  color: #3a2204;
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1.75;
+  text-shadow: none;
+}
+.st-name * {
+  text-shadow: none;
+}
+.st-text {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.75;
+}
+.st-next {
+  position: absolute;
+  right: 16px;
+  bottom: 8px;
+  font-style: normal;
+  font-size: 15px;
+  color: var(--q-gold);
+  animation: st-bob 1s ease-in-out infinite;
+}
+@keyframes st-bob {
+  50% {
+    transform: translateY(4px);
+  }
+}
+.st-tap {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  cursor: pointer;
+  background: transparent;
+  -webkit-tap-highlight-color: transparent;
+}
+.st-skip {
+  position: absolute;
+  top: max(10px, env(safe-area-inset-top));
+  right: 10px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 88px;
+  min-height: 56px;
+  padding: 0 16px;
+  justify-content: center;
+  border: 2px solid rgb(255 243 192 / 0.6);
+  border-radius: 999px;
+  background: rgb(8 19 27 / 0.9);
+  color: var(--q-cream);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.st-skip span {
+  font-size: 11px;
+  color: var(--q-gold);
+}
+
+/* ぬしに勝った後の1枚 */
+.st-after {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  width: 100%;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.st-after-face {
+  width: 148px;
+  height: 148px;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 4px solid #d9a440;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, #4d7a4a, #12281d);
+  box-shadow:
+    0 0 0 2px #3a2204,
+    0 6px 18px rgb(0 0 0 / 0.6);
+}
+.st-after-face > * {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.st-after .st-after-win {
+  position: relative;
+  left: auto;
+  bottom: auto;
+  width: 100%;
+  min-height: 0;
+  transform: none;
+  text-align: left;
+}
+
+/* ---------- 手紙 ---------- */
+.lt-desk {
+  position: fixed;
+  inset: 0;
+  z-index: 47;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  background: radial-gradient(120% 90% at 50% 20%, #5b3d25, #2a1a0f 75%);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  animation: q-fade 0.3s ease-out;
+}
+.lt-band {
+  flex: none;
+  margin: 0;
+  padding: 2px 18px;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.35);
+  color: #fff3c0;
+  font-size: 18px;
+  font-weight: 900;
+  text-align: center;
+  text-shadow: 0 2px 0 #1a0f06;
+}
+.lt-paper {
+  position: relative;
+  flex: 0 1 auto;
+  width: 100%;
+  max-width: 420px;
+  min-height: 0;
+  margin: auto 0;
+  padding: 16px 20px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  border-radius: 3px;
+  background:
+    linear-gradient(90deg, transparent 49.6%, rgb(184 153 96 / 0.16) 50%, transparent 50.6%),
+    linear-gradient(transparent 49.7%, rgb(184 153 96 / 0.16) 50%, transparent 50.4%),
+    radial-gradient(120% 90% at 15% 10%, #fbf3dd, #f1e2bf 60%, #e2cb98);
+  color: #2f2117;
+  text-shadow: none;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.6);
+  animation: st-in 0.4s ease-out;
+}
+.lt-paper * {
+  text-shadow: none;
+}
+.lt-defs {
+  position: absolute;
+}
+.lt-text {
+  position: relative;
+  font-family: "Iso Letter", "Zen Maru Gothic", sans-serif;
+  font-weight: 400;
+}
+.lt-ruby {
+  position: absolute;
+  inset: 0;
+}
+.lt-line {
+  margin: 0 0 3px;
+  line-height: 1.5;
+  transform-origin: left;
+}
+.lt-sign {
+  margin-top: 8px;
+  text-align: right;
+}
+.lt-word {
+  display: inline-block;
+  margin-right: 0.24em;
+  white-space: nowrap;
+}
+.lt-ch {
+  display: inline-block;
+  white-space: pre;
+  -webkit-text-stroke: var(--pen) currentColor;
+}
+.lt-text rt {
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  color: #7a5730;
+  -webkit-text-stroke: 0;
+}
+.lt-ink rt {
+  visibility: hidden;
+}
+.lt-ruby .lt-ch {
+  visibility: hidden;
+}
+.lt-foot {
+  position: relative;
+  flex: none;
+  width: 100%;
+  max-width: 420px;
+}
+.lt-foot .cbtn {
+  width: 100%;
+}
+/* 紙に続きがあるときの印（下まで読んだら消える） */
+.lt-more {
+  position: absolute;
+  top: -44px;
+  left: 50%;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
+  margin-left: -17px;
+  border-radius: 50%;
+  background: rgb(58 34 4 / 0.82);
+  color: #fff3c0;
+  font-size: 16px;
+  font-style: normal;
+  line-height: 34px;
+  text-align: center;
+  pointer-events: none;
+  animation: st-bob 1s ease-in-out infinite;
+}
+
+/* 手紙の一覧 */
+.lt-list {
+  flex: 0 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 420px;
+  min-height: 0;
+  margin: auto 0;
+  padding: 4px 2px;
+  overflow-y: auto;
+  list-style: none;
+}
+.lt-env {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 84px;
+  padding: 8px 14px;
+  box-sizing: border-box;
+  border: 2px solid #8a6a3c;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #fffaf0, #f1e2bf);
+  color: #3a2204;
+  text-align: left;
+  text-shadow: none;
+}
+.lt-env * {
+  text-shadow: none;
+}
+button.lt-env {
+  cursor: pointer;
+}
+button.lt-env:active {
+  transform: translateY(2px);
+}
+.lt-env-pic {
+  flex: none;
+  width: 64px;
+  height: 48px;
+}
+.lt-env-text {
+  display: flex;
+  flex-direction: column;
+  font-size: 18px;
+  line-height: 1.6;
+}
+.lt-env-text small {
+  font-size: 14px;
+  font-weight: 700;
+}
+.lt-env-new {
+  border-color: #b33a3a;
+}
+.lt-env-new small {
+  color: #a3261f;
+}
+.lt-env-next {
+  border-style: dashed;
+  background: rgb(255 250 240 / 0.28);
+  color: #fff3c0;
+}
+.lt-env-next .lt-env-pic {
+  opacity: 0.55;
+}
+/* 地図の下のタブの「まだ読んでいない」の印（明るい地なので影なし） */
+.st-tab-new {
+  position: absolute;
+  top: -9px;
+  right: -11px;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid #5a1212;
+  border-radius: 50%;
+  background: #ffd45a;
+  color: #7a1414;
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 18px;
+  text-align: center;
+  text-shadow: none;
+}
+
+/* ---------- 笛の星 ---------- */
+.ws {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 72px;
+  aspect-ratio: 1.468;
+  vertical-align: middle;
+}
+.ws .wh-icon,
+.wh-gift-icon .ws .wh-icon,
+.wh-whistle .ws .wh-icon,
+.stage-btns .stage-whistle .ws .wh-icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* 絵の胸の星（左から 32.8%・上から 74.3%）の上に重ねる */
+.ws-star {
+  position: absolute;
+  left: 32.8%;
+  top: 74.3%;
+  width: 34%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+}
+.ws-edge,
+.ws-cup,
+.ws-light,
+.ws-rays {
+  position: absolute;
+  inset: 0;
+}
+.ws-edge,
+.ws-cup {
+  clip-path: polygon(
+    50% 2%,
+    64% 33%,
+    98% 37%,
+    73% 60%,
+    80% 94%,
+    50% 77%,
+    20% 94%,
+    27% 60%,
+    2% 37%,
+    36% 33%
+  );
+}
+.ws-edge {
+  background: linear-gradient(180deg, #fff0b8, #a36a14);
+}
+.ws-cup {
+  overflow: hidden;
+  background: #35230f;
+  transform: scale(0.8);
+}
+.ws-light {
+  background: linear-gradient(180deg, #ffe27a, #f5a81e);
+  transform: translateY(calc((1 - var(--ws-to)) * 100%));
+}
+.ws-filling .ws-light {
+  animation: ws-fill 0.9s 0.9s ease-out backwards;
+}
+@keyframes ws-fill {
+  from {
+    transform: translateY(calc((1 - var(--ws-from)) * 100%));
+  }
+}
+.ws-rays {
+  inset: -62%;
+  opacity: 0;
+  background:
+    radial-gradient(
+      circle,
+      rgb(255 236 150 / 0.95) 12%,
+      rgb(255 214 90 / 0.35) 42%,
+      transparent 66%
+    ),
+    repeating-conic-gradient(
+      from 0deg,
+      rgb(255 240 170 / 0.75) 0 7deg,
+      transparent 9deg 34deg,
+      rgb(255 240 170 / 0.75) 36deg
+    );
+  -webkit-mask: radial-gradient(circle, #000 30%, transparent 68%);
+  mask: radial-gradient(circle, #000 30%, transparent 68%);
+}
+.ws-lit .ws-rays {
+  opacity: 1;
+  animation: ws-glow 1.8s ease-in-out infinite;
+}
+/* 今回で いっぱいになったときだけ、遅れて光る（前から いっぱいなら、初めから光ったまま） */
+.ws-lit.ws-late .ws-rays {
+  animation:
+    q-fade 0.4s 1.7s ease-out backwards,
+    ws-glow 1.8s 2.1s ease-in-out infinite;
+}
+.ws-lit .ws-light {
+  background: linear-gradient(180deg, #fffbe0, #ffcf3f);
+}
+@keyframes ws-glow {
+  50% {
+    opacity: 0.55;
+  }
+}
+/* かけらの粒が星に吸い込まれる */
+.ws-drop {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  margin: -4.5px;
+  background: linear-gradient(135deg, #fff, #8fe3ff);
+  opacity: 0;
+  animation: ws-drop 0.6s calc(0.35s + var(--i) * 0.13s) ease-in;
+}
+@keyframes ws-drop {
+  0% {
+    opacity: 0;
+    transform: translate(var(--ws-dx, -150px), -6px) rotate(45deg) scale(0.6);
+  }
+  25% {
+    opacity: 1;
+    transform: translate(calc(var(--ws-dx, -150px) * 0.7), -26px) rotate(45deg) scale(1.2);
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(45deg) scale(0.5);
+  }
+}
+
+/* 笛を吹く：星の光が道の奥へ飛び、星が空になる */
+.wh-whistle .ws {
+  width: 100%;
+}
+.ws-blow .ws-light {
+  animation: ws-empty 0.3s 0.55s ease-in both;
+}
+.ws-blow.ws-lit .ws-rays {
+  animation: ws-out 0.3s 0.5s ease-in both;
+}
+@keyframes ws-empty {
+  to {
+    transform: translateY(100%);
+  }
+}
+@keyframes ws-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+/* 舞台と同じ大きさの層を動かす（割合で、笛の胸から道の奥まで） */
+.ws-fly {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transform-origin: 41% 61%;
+  animation: ws-fly 1.25s 0.6s cubic-bezier(0.4, 0.1, 0.5, 1) both;
+}
+.ws-fly i {
+  position: absolute;
+  left: 41%;
+  top: 61%;
+  width: 64px;
+  height: 64px;
+  margin: -32px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffdf0 18%, rgb(255 226 110 / 0.9) 36%, transparent 70%);
+}
+.ws-fly i + i {
+  width: 120px;
+  height: 120px;
+  margin: -60px;
+  opacity: 0.45;
+}
+@keyframes ws-fly {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.6);
+  }
+  15% {
+    opacity: 1;
+    transform: translate(2%, -9%) scale(1.15);
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(11%, -11%) scale(0.12);
+  }
+}
+
+/* それぞれの画面での大きさ */
+.wh-gift-icon .ws {
+  width: 148px;
+  margin: 8px 0 4px;
+}
+.stage-btns .stage-whistle .ws {
+  width: 44px;
+}
+.st-result-star {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.st-result-star .ws {
+  width: 84px;
+}
+.bc-row .ws {
+  width: 50px;
+  margin-left: 8px;
+}
+/* ステージクリア：かけらの印そのものを笛の星にする（横に足すと1段に収まらない）。粒は右の数から入る */
+.clr-gain .clr-mark:has(.ws),
+.clr-gain-pair .clr-mark:has(.ws) {
+  width: 38px;
+  height: 28px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  --ws-dx: 90px;
+}
+.clr-gain-pair > .clr-gain:has(.ws) {
+  grid-template-columns: 38px auto;
+  gap: 3px;
+}
+.clr-gain-pair.clr-gain-three:has(.ws) {
+  column-gap: 6px;
+  padding-inline: 2px;
+}
+.clr-mark .ws {
+  width: 38px;
+}
+.stc-to-list .ws {
+  width: 44px;
+}
+
+/* 図鑑の「お父さんの書き込み」 */
+.st-note-head {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--q-gold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .st,
+  .st *,
+  .lt-desk,
+  .lt-desk *,
+  .ws *,
+  .ws-fly {
+    animation: none !important;
+  }
+}

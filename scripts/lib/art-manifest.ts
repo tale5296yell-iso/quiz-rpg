@@ -68,6 +68,13 @@ export const ManifestSchema = z.strictObject({
         .optional(),
     }),
   ),
+  /**
+   * 物語の絵（プロローグの紙芝居。M22 の D6）。切り抜かずに縮めて src/story/assets に書く。
+   * src/assets/art に置くと本番に入るので分ける。名前は prologue- で始める（check-dist が本番に混ざっていないか見分ける）
+   */
+  story: z
+    .array(z.strictObject({ name: z.string().regex(/^prologue-\d+$/), raw: rawFile }))
+    .default([]),
 })
 export type Manifest = z.infer<typeof ManifestSchema>
 export type ManifestMonster = Manifest['monsters'][number]
@@ -133,6 +140,11 @@ export function checkManifest(manifest: Manifest): string[] {
     seenBackdrops.add(b.name)
     if (b.widths !== undefined && (b.maxSize !== undefined || b.cutout === true))
       errors.push(`backdrops ${b.name}: widths は maxSize・cutout と一緒に使いません`)
+  }
+  const seenStory = new Set<string>()
+  for (const s of manifest.story) {
+    if (seenStory.has(s.name)) errors.push(`story ${s.name}: 名前が重なっています`)
+    seenStory.add(s.name)
   }
   return errors
 }

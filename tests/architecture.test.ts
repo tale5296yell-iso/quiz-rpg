@@ -185,6 +185,8 @@ const PURE_UI_FILES = [
   join(uiDir, 'playtest', 'log.ts'),
   join(devDir, 'debugOps.ts'),
   join(devDir, 'devParams.ts'),
+  join(srcDir, 'story', 'handwriting.ts'),
+  join(srcDir, 'story', 'sceneSteps.ts'),
 ].filter(isSource)
 
 const PURE_UI_FORBIDDEN = FORBIDDEN.filter(({ reason }) => !reason.startsWith('src/db・src/ui'))
@@ -231,6 +233,48 @@ describe('画面のルール', () => {
     expect(DEV_STATIC_IMPORT.test("import { x } from './dev/debugOps.ts'")).toBe(true)
     expect(DEV_STATIC_IMPORT.test("const m = await import('./dev/devParams.ts')")).toBe(false)
     expect(DEV_IMPORT.test("import { x } from './device/ids.ts'")).toBe(false)
+  })
+})
+
+// ── 物語（M22 の D1） ──
+
+const storyDir = join(srcDir, 'story')
+const STORY_TEXT_FILES = ['story.ts', 'storyZukan.ts'].map((name) => join(textDir, name))
+/** 物語の実体（src/story・src/text/story*.ts）を指す import */
+const STORY_IMPORT = importOf(
+  String.raw`(?:@\/|(?:\.\.?\/)+)(?:[\w-]+\/)*(?:story\/(?!types)[^'"]*|story|storyZukan)(?:\.tsx?)?['"]`,
+)
+const STORY_STATIC_IMPORT =
+  /\b(?:import|export)\b[^;()]*?\bfrom\s*['"](?:@\/|(?:\.\.?\/)+)(?:story\/|text\/story)/
+
+describe('物語のルール（本番に入れない）', () => {
+  it('物語の部品と文を import するのは、src/story・src/dev と、App.tsx の動的 import だけ', () => {
+    const users = srcSources
+      .filter((file) => !file.startsWith(storyDir) && !file.startsWith(devDir))
+      .filter((file) => !STORY_TEXT_FILES.includes(file))
+      .filter((file) => {
+        const code = codeOf(file)
+        if (!STORY_IMPORT.test(code)) return false
+        return file !== appFile || STORY_STATIC_IMPORT.test(code)
+      })
+      .map((file) => relative(srcDir, file))
+    expect(users).toEqual([])
+  })
+
+  it('物語の印（VITE_STORY）を読むのは App.tsx だけ', () => {
+    const users = srcSources
+      .filter((file) => !file.endsWith('.d.ts') && codeOf(file).includes('VITE_STORY'))
+      .map((file) => relative(srcDir, file))
+    expect(users).toEqual(['App.tsx'])
+  })
+
+  it('物語の import を見つけられる（型だけのファイルは見のがす）', () => {
+    expect(STORY_IMPORT.test("const m = await import('./story/index.tsx')")).toBe(true)
+    expect(STORY_IMPORT.test("import { x } from '../../text/story.ts'")).toBe(true)
+    expect(STORY_IMPORT.test("import { x } from '../text/storyZukan.ts'")).toBe(true)
+    expect(STORY_IMPORT.test("import type { StoryUi } from '../story/types.ts'")).toBe(false)
+    expect(STORY_IMPORT.test("import { x } from '../view/storyView.ts'")).toBe(false)
+    expect(STORY_STATIC_IMPORT.test("import { storyUi } from './story/index.tsx'")).toBe(true)
   })
 })
 
@@ -283,7 +327,7 @@ describe('保存のルール', () => {
 })
 
 describe('絵の加工のルール（M8 の C6）', () => {
-  it('sharp を import するのは、手で回す絵のスクリプト（scripts/art.ts と PWA のアイコンの scripts/pwa-icons.ts。M18）だけ（pnpm check とテストは sharp を読まない）', () => {
+  it('sharp を import するのは、手で回す絵のスクリプト（scripts/art.ts、メモの字の scripts/memo-ink.ts（M22）、PWA のアイコンの scripts/pwa-icons.ts（M18））だけ（pnpm check とテストは sharp を読まない）', () => {
     const root = resolve(import.meta.dirname, '..')
     const files = ['src', 'scripts', 'tests'].flatMap((dir) =>
       listFiles(join(root, dir)).filter((file) => /\.tsx?$/.test(file)),
@@ -292,7 +336,7 @@ describe('絵の加工のルール（M8 の C6）', () => {
     const importers = files
       .filter((file) => sharp.test(codeOf(file)))
       .map((file) => relative(root, file).replaceAll('\\', '/'))
-    expect(importers).toEqual(['scripts/art.ts', 'scripts/pwa-icons.ts'])
+    expect(importers).toEqual(['scripts/art.ts', 'scripts/memo-ink.ts', 'scripts/pwa-icons.ts'])
   })
 })
 

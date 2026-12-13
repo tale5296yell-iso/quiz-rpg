@@ -22,6 +22,7 @@ import { Icon } from '../../components/Icon.tsx'
 import { Ruby } from '../../components/Ruby.tsx'
 import { Window } from '../../components/Window.tsx'
 import { areaSeed } from '../../device/ids.ts'
+import { playKey } from '../../state/appState.ts'
 import {
   areaSheetArt,
   backdropUrl,
@@ -39,7 +40,7 @@ import {
   togglePick,
 } from '../../view/stageView.ts'
 import { trainingCardView } from '../../view/trainingView.ts'
-import { whistleButtonView, whistleConfirmView } from '../../view/whistleView.ts'
+import { starFill, whistleButtonView, whistleConfirmView } from '../../view/whistleView.ts'
 import { CompanionDetail } from '../CompanionDetail.tsx'
 import { ForestSprig, Motif, themeOf } from '../map/AreaSheet.tsx'
 import { enterStage, enterTraining, type PlayProps, sendGame } from '../shared.ts'
@@ -52,7 +53,7 @@ import { TrainingCard } from './TrainingCard.tsx'
 import { TrainingSheet } from './TrainingSheet.tsx'
 
 export function StageSelectScreen(props: PlayProps) {
-  const { state, save, ctx, dispatch, guard, fixedSeed } = props
+  const { state, save, ctx, dispatch, guard, fixedSeed, story } = props
   const mode = save.profile.display
   const area = state.stageAreaId === null ? undefined : ctx.index.areaById.get(state.stageAreaId)
   const view = area === undefined ? null : stageSelectView(save, area)
@@ -104,6 +105,8 @@ export function StageSelectScreen(props: PlayProps) {
     chip.boss && bossArt?.kind === 'image' ? bossArt.still : null
   const toMap = () => dispatch({ type: 'navigate', route: 'map', now: Date.now() })
   const whistle = whistleButtonView(save, area, ctx)
+  const blown =
+    state.whistleSeen === playKey(save) && save.events.some((e) => e.type === 'whistleBlown')
   const blow = () =>
     sendGame(dispatch, save, [
       { type: 'blowWhistle', areaId: area.id, seed: areaSeed(fixedSeed, save.eventSeq) },
@@ -237,7 +240,16 @@ export function StageSelectScreen(props: PlayProps) {
               onClick={guard(() => setConfirmBlow(true))}
             >
               <span className="stage-whistle-main">
-                <WhistleIcon />
+                {story === null ? (
+                  <WhistleIcon />
+                ) : (
+                  // 吹いた直後は、空になった星が残りの かけらで満ち直す
+                  <story.WhistleStar
+                    key={blown ? 'refill' : 'now'}
+                    fill={starFill(save, ctx)}
+                    {...(blown ? { from: 0 } : {})}
+                  />
+                )}
                 <Ruby text={say(WHISTLE.button)} mode={mode} />
               </span>
               <span className="stage-whistle-note ruby-lines">
@@ -389,6 +401,7 @@ export function StageSelectScreen(props: PlayProps) {
           view={whistleConfirmView(save, area, ctx)}
           catalog={ctx.content.art}
           mode={mode}
+          story={story}
           onCancel={() => setConfirmBlow(false)}
           onGo={guard(() => {
             setConfirmBlow(false)

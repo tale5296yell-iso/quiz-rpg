@@ -9,6 +9,7 @@ import {
   type DistFile,
   FIXTURE_PATH_MARKER,
   MEDIA_EXTENSIONS,
+  STORY_MARKERS,
   TEST_ONLY_MARKERS,
 } from './lib/check-dist.ts'
 import { isDirectRun } from './lib/cli.ts'
@@ -79,6 +80,7 @@ function main(): number {
     files,
     fixtureMarkers: [...fixtureMarkers, FIXTURE_PATH_MARKER],
     devMarkers: DEV_MARKERS,
+    storyMarkers: STORY_MARKERS,
     testOnlyMarkers: TEST_ONLY_MARKERS,
     questionSample: firstQuestionTexts(join(root, PATHS.questions))[0] ?? null,
     headersFile: existsSync(headersPath) ? readFileSync(headersPath, 'utf8') : null,

@@ -26,6 +26,8 @@ import { type PartyPick, sortPicks } from './stageView.ts'
 import {
   firstWhistlePrompt,
   stageClearWhistleHint,
+  starFill,
+  starGain,
   whistleButtonView,
   whistleConfirmView,
   whistleResultLines,
@@ -57,6 +59,29 @@ function ready(shards: number): Save {
     },
   }
 }
+
+describe('笛の星（M22 の D7。光っている笛は、遠くの友だちまで届く）', () => {
+  it('まだ吹いていない間は いつも光り、クリアの画面には星を出さない', () => {
+    const before = veteran(0)
+    expect(starFill({ ...before, progress: { ...before.progress, shards: 20 } }, ctx)).toBe(1)
+    expect(starGain(before, 20, ctx)).toBeNull()
+  })
+  it('吹いた後は かけらの割合。足りれば1（光る）で、それより多くても1', () => {
+    expect(starFill(ready(0), ctx)).toBe(0)
+    expect(starFill(ready(COST / 2), ctx)).toBe(0.5)
+    expect(starFill(ready(COST * 3), ctx)).toBe(1)
+    // 光っていれば吹ける、光っていなければ吹けない
+    for (const n of [0, COST - 1, COST, COST + 1])
+      expect(whistleButtonView(ready(n), forest, ctx)?.block === null).toBe(
+        starFill(ready(n), ctx) >= 1,
+      )
+  })
+  it('クリアの画面では、もらう前から今までを満たす。かけらがなければ出さない', () => {
+    expect(starGain(ready(COST / 2), COST / 4, ctx)).toEqual({ from: 0.25, to: 0.5 })
+    expect(starGain(ready(5), 9, ctx)?.from).toBe(0)
+    expect(starGain(ready(5), 0, ctx)).toBeNull()
+  })
+})
 
 describe('笛のボタン（ステージ一覧）', () => {
   it('笛をもらう前・倒した子がいないときは出さない', () => {

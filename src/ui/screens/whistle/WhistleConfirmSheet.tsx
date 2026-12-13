@@ -13,19 +13,22 @@ import { Icon } from '../../components/Icon.tsx'
 import { MonsterFace } from '../../components/MonsterFace.tsx'
 import { Ruby } from '../../components/Ruby.tsx'
 import { Window } from '../../components/Window.tsx'
-import type { WhistleConfirm } from '../../view/whistleView.ts'
+import type { StoryUi } from '../../story/types.ts'
+import { starRatio, type WhistleConfirm } from '../../view/whistleView.ts'
 import { WhistleIcon } from './WhistleIcon.tsx'
 
 export function WhistleConfirmSheet({
   view,
   catalog,
   mode,
+  story,
   onCancel,
   onGo,
 }: {
   readonly view: WhistleConfirm
   readonly catalog: ArtCatalog
   readonly mode: DisplayMode
+  readonly story: StoryUi | null
   readonly onCancel: () => void
   readonly onGo: () => void
 }) {
@@ -41,7 +44,11 @@ export function WhistleConfirmSheet({
       />
       <Window className="qmodal-win wh-confirm-win" role="dialog" ariaModal>
         <div className="wh-gift-icon">
-          <WhistleIcon />
+          {story === null ? (
+            <WhistleIcon />
+          ) : (
+            <story.WhistleStar fill={starRatio(view.from, view.cost)} />
+          )}
         </div>
         <h2 className="wh-confirm-title ruby-lines">
           <Ruby text={say(WHISTLE.confirmTitle)} mode={mode} />

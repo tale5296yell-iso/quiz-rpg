@@ -9,6 +9,7 @@ import { areaSeed } from '../device/ids.ts'
 import type { Cue } from '../effects/timeline.ts'
 import type { GuardOptions } from '../effects/useInputGuard.ts'
 import type { AppAction, AppState, Via } from '../state/appState.ts'
+import type { StoryUi } from '../story/types.ts'
 
 export type ScreenProps = {
   readonly state: AppState
@@ -38,6 +39,10 @@ export type PlayProps = ScreenProps & {
   readonly fixedSeed: number | null
   /** 出題中の問題の ID を表示する（?debug か、隠しパネルの設定。D28） */
   readonly showQuestionId: boolean
+  /** 物語の部品と文（物語を入れた版だけ。本番は null で、今までの画面のまま。M22 の D1） */
+  readonly story: StoryUi | null
+  /** 物語の場面を出している（地図の知らせなどを待たせる） */
+  readonly storyOpen: boolean
 }
 
 /** ゲームの行動を送る（画面が描いたときの eventSeq で。D18） */

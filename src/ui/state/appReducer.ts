@@ -12,6 +12,7 @@ import {
   markTipSeen,
   newSave,
   resetTutorial,
+  STORY_TIP_PREFIX,
   setDifficulty,
   setDisplay,
 } from '../../game/save.ts'
@@ -37,6 +38,7 @@ export function initialState(device: DeviceSettings, playtestLog: PlaytestLog): 
     device,
     playedKey: null,
     whistleSeen: null,
+    storySeenKey: null,
     transition: null,
     playtestLog,
     storage: 'loading',
@@ -378,6 +380,17 @@ function reduce(state: AppState, action: AppAction): AppState {
       const marked = markTipSeen(save, UI_TIP.trainingOpen)
       return marked === save ? state : replacePlayer(state, { ...marked, updatedAt: action.now })
     }
+
+    case 'storySeen': {
+      const save = currentSave(state)
+      if (save === null) return state
+      const marked = action.tips
+        .filter((tip) => tip.startsWith(STORY_TIP_PREFIX))
+        .reduce(markTipSeen, save)
+      return marked === save ? state : replacePlayer(state, { ...marked, updatedAt: action.now })
+    }
+    case 'storyPlayed':
+      return state.storySeenKey === action.key ? state : { ...state, storySeenKey: action.key }
 
     case 'setDevice': {
       const device = action.device

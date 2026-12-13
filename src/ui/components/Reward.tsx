@@ -168,6 +168,8 @@ export function growthRows(
     readonly catalog: ArtCatalog
     /** このステージで もらった ほしのかけら（0 なら行を出さない。M20 の D2） */
     readonly shards?: number
+    /** かけらの行の印にする笛の星（物語を入れた版だけ。M22 の D7） */
+    readonly star?: ReactNode
     /** もらった 金の はね（0 なら出さない。かけらと同じ段。M21 の D4） */
     readonly feathers?: number
     /** ステージクリア：経験値と かけらを1段に、レベルアップと次のレベルまでを「仲間の列」1つに（1画面に収める。いその指摘 2026-12-12） */
@@ -196,7 +198,7 @@ export function growthRows(
         key="shards"
         tone="exp"
         d={d++}
-        mark={<Icon name="shard" />}
+        mark={options.star ?? <Icon name="shard" />}
         title={
           <Ruby
             text={say(short ? WHISTLE.shardsShort : WHISTLE.shardsGained, { n: shards })}

@@ -37,6 +37,10 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: ビルド（本番のビルドに対する e2e で dist を使う）
         run: pnpm build
+      - name: 物語を入れた版のビルド（story.spec が dist-story を使う。開発用パネル入り。M22 の D10）
+        env:
+          NODE_ENV: development
+        run: pnpm build:story
       - name: e2e の準備（Chromium）
         run: pnpm exec playwright install --with-deps chromium
       # 2本ずつ同時に回す。時間を測る perf だけは、ほかのテストの重さが混ざらないように後から1本で回す。

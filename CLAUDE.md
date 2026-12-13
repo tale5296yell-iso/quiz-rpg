@@ -29,6 +29,8 @@
 | 画面の文言の一覧 | `pnpm export-text`（`docs/text-v0.1.md` に書き出す） |
 | 下書き → 確認用 TSV | `pnpm export-review <ジャンル> [--date YYYYMMDD] [--dry-run]`（下書きの検査も行う） |
 | 確認済み TSV → 問題 | `pnpm run approve <TSV のパス> [--dry-run]`（`pnpm approve` は pnpm 自身のコマンドになるので、`run` を付ける。ユーザーの指示があったときだけ。`--dry-run` は書き込まない） |
+| 物語の版（M22。仮公開だけ） | `pnpm dev:story`（開発サーバー。`/?story` で全部の文と手紙）、`pnpm build:story`（`dist-story` に出す。仮公開は `NODE_ENV=development` を付ける） |
+| 手紙の書体 | `pnpm letter-font`（手紙の文を変えたら必ず。使う字だけの woff2 を作る） |
 | 公開（Cloudflare） | `pnpm release`（`pnpm check` の後に `wrangler deploy`。**ユーザーの許可を得てから**。`pnpm deploy` は pnpm 自身のコマンドなので使わない。設定は `wrangler.jsonc`） |
 | バランスのシミュレーション | `pnpm sim [--runs N] [--seed N] [--questions synthetic\|production]`（既定は1000回で約40秒。合格の目安を〇×で出す。途中の確認は --runs を減らす） |
 
@@ -103,6 +105,7 @@
 - 演出の再生中は入力を受け付けない（二重回答を防ぐ）。`prefers-reduced-motion` を尊重する。
 - 文言は分かち書き（半角の空白で区切る）にし、種類ごとの1行の字数と行数の上限（`src/text/layout.ts`）に収める（`src/text/text.test.ts` が検査する）。
 - 画面で何を出すかの判断は、`src/ui/state/`・`src/ui/view/`・`src/ui/effects/` の純粋関数に書き、テストする。コンポーネントは表示に徹する。
+- 物語（M22）は本番に入れない。部品は `src/story/`、文は `src/text/story.ts`・`storyZukan.ts` に置き、`App.tsx` から `VITE_STORY` の印のあるときだけ動的 import で読む（静的に import してよいのは `src/story/`・`src/dev/`・テスト・スクリプトだけ）。いつ出すかは `src/ui/view/storyView.ts`。
 - 開発用の機能（`?debug` のパネルなど）と、その文言は `src/dev/` に置く。`src/dev/` は `App.tsx` から動的 import でだけ読む（本番のビルドに入れない。`pnpm check` の最後に検査する）。
 
 ### 保存（src/db/）

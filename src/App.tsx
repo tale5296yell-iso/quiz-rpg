@@ -56,11 +56,23 @@ import { ZukanScreen } from './ui/screens/ZukanScreen.tsx'
 import { useBgm } from './ui/sound/useBgm.ts'
 import { useSfx } from './ui/sound/useSfx.ts'
 import { appReducer, initialState } from './ui/state/appReducer.ts'
-import { currentSave, readyCtx } from './ui/state/appState.ts'
+import { type AppAction, currentSave, playKey, readyCtx } from './ui/state/appState.ts'
 import { planWrites } from './ui/state/persist.ts'
 import { inputGuardMs, sceneKey, screenOf } from './ui/state/screen.ts'
 import { needsUnloadGuard } from './ui/state/storageView.ts'
+import type { StoryUi } from './ui/story/types.ts'
 import { areaArtUrls } from './ui/view/artView.ts'
+import {
+  battleScene,
+  entryScene,
+  letterTip,
+  mapTop,
+  prologueScene,
+  roadBefore,
+  type StoryScene,
+  sceneId,
+  sceneTip,
+} from './ui/view/storyView.ts'
 import { firstWhistlePrompt, whistleResultView } from './ui/view/whistleView.ts'
 
 /** 開発用パネル（本番のビルドでは import.meta.env.DEV が false になり、チャンクごと消える。D21） */
@@ -68,10 +80,19 @@ const DebugPanel = import.meta.env.DEV ? lazy(() => import('./dev/DebugPanel.tsx
 /** 絵の確認の画面（?art。M8 の D9。本番のビルドには入らない） */
 const ArtGallery = import.meta.env.DEV ? lazy(() => import('./dev/ArtGallery.tsx')) : null
 
+/** 物語（M22 の D1）。物語を入れた版だけ読む。本番のビルドでは印が空なので、チャンクごと消える */
+const loadStory = import.meta.env.VITE_STORY ? () => import('./story/index.tsx') : null
+/** 物語の文の確認の画面（?story。開発ビルドで、物語を入れた版だけ） */
+const StoryGallery =
+  import.meta.env.DEV && import.meta.env.VITE_STORY
+    ? lazy(() => import('./dev/StoryGallery.tsx'))
+    : null
+
 type DevOptions = {
   readonly seed: number | null
   readonly debug: boolean
   readonly art: boolean
+  readonly story: boolean
   /** ?autonext（正解の結果表示を自動で進める試し。M9 の D6） */
   readonly autoNextMs: number | null
 }
@@ -100,9 +121,19 @@ export function App() {
     seed: null,
     debug: false,
     art: false,
+    story: false,
     autoNextMs: null,
   })
   const [adultOpen, setAdultOpen] = useState(false)
+  // 物語（M22）。null なら物語なし（本番・読み込みに失敗したとき）で、今までの画面のまま
+  const [story, setStory] = useState<StoryUi | null>(null)
+  /** 道中の場面を出す間、預かっているステージの開始（場面を閉じたら送る。D3 の B） */
+  const [held, setHeld] = useState<{
+    readonly scene: StoryScene
+    readonly action: AppAction
+  } | null>(null)
+  /** メニューの［はじまりの お話］で、プロローグを見返している */
+  const [replay, setReplay] = useState(false)
 
   // 保存先（M4 の 2.2）。起動の effect が開き、保存の effect が使う
   const storeRef = useRef<SaveStore | null>(null)
@@ -124,6 +155,7 @@ export function App() {
             seed: params.seed,
             debug: params.debug,
             art: params.art,
+            story: params.story,
             autoNextMs: params.autoNextMs,
           })
       }
@@ -133,6 +165,17 @@ export function App() {
           : await loadFixtureContent(source === 'fixtures-full' ? 'full' : 'sparse')
       if (cancelled) return
       dispatch({ type: 'contentLoaded', content, balance: BALANCE })
+
+      // 物語は、プレイヤーを画面に渡す前に読み終える（起動直後の操作で場面が抜けないように）。
+      // 読めなければ、物語なしで遊べる
+      if (loadStory !== null) {
+        const ui = await loadStory().then(
+          (m) => m.storyUi,
+          () => null,
+        )
+        if (cancelled) return
+        setStory(ui)
+      }
 
       const store = await openSaveStore({
         dbName: dbNameFor(source),
@@ -212,25 +255,84 @@ export function App() {
   useSfx(state, playback.cue, playback.cueIndex)
   const screen = screenOf(state, playback.playing)
   useBgm(state, screen, playback.cue)
-  const scene = sceneKey(state, screen, playback.playing)
+  // 呼び笛（M20 の D7・D9）：結果がまだ見られていなければ演出を重ねる。地図・ステージ一覧では、1回目の笛の窓
+  const whistle =
+    save === null || ctx === null ? null : whistleResultView(save, state.whistleSeen, ctx)
+  // 物語の場面（M22 の D3）。見終わったら印を付けて閉じる
+  const onMap = screen === 'map' || screen === 'afterClear'
+  const giftReady =
+    whistle === null &&
+    save !== null &&
+    ctx !== null &&
+    (screen === 'map' || screen === 'stages') &&
+    firstWhistlePrompt(save, ctx)
+  const prologue = story !== null && save !== null && onMap ? prologueScene(save, story.has) : null
+  const top = mapTop({ prologue: prologue !== null && whistle === null, gift: giftReady })
+  const storyScene = ((): StoryScene | null => {
+    if (story === null || save === null || ctx === null) return null
+    if (replay) return { kind: 'prologue' }
+    if (held !== null) return held.scene
+    if (whistle !== null) return null
+    if (top === 'prologue') return prologue
+    if (top === 'gift') return null
+    if (screen === 'stages' && state.stageAreaId !== null)
+      return entryScene(save, state.stageAreaId, story.has)
+    // 戦闘の上：演出の再生が終わってから
+    if (state.route === 'play' && state.playedKey === playKey(save))
+      return battleScene(save, playKey(save), state.storySeenKey, story.has)
+    return null
+  })()
+  const gift = top === 'gift'
+  const storyId = sceneId(storyScene)
+  // 場面が出た直後と閉じた直後も、入力を少し止める（連打が下の4択や［次へ］に当たらないように。D2）
+  const scene = `${sceneKey(state, screen, playback.playing)}:${replay ? 'replay' : storyId}`
   const guard = useInputGuard(scene, playback.playing, inputGuardMs(state, screen))
   // 画面の切り替えの演出（ボタンの行動は、今の画面を覆ってから送る）
   const reduced = useReducedMotion()
   const transition = useScreenTransition(state, dispatch, screen, reduced)
   // プレイヤーを選ぶ前の画面は ふりがな なし（M10 でユーザーが決めた）
   const mode = save?.profile.display ?? 'kanji'
-  const base: ScreenProps = { state, dispatch: transition.dispatch, guard, mode }
+  /** ステージを始める行動の前に、道中の場面があれば、行動を預かって場面を出す（D3 の B） */
+  const dispatchUi = (action: AppAction) => {
+    if (action.type === 'game' && story !== null && save !== null && ctx !== null) {
+      // 切り替えの途中の行動は、今までどおり捨てる
+      if (held !== null || transition.phase !== null) return
+      const road = roadBefore(save, action.bodies, ctx, story.has)
+      if (road !== null) {
+        setHeld({ scene: road, action })
+        return
+      }
+    }
+    transition.dispatch(action)
+  }
+  /** 場面を見終えた。印・預かった行動を、同じ操作の中で送る（一覧がもう一度見えないよう、元の dispatch で） */
+  const onSceneDone = () => {
+    if (storyScene === null || save === null) return
+    if (replay) {
+      setReplay(false)
+      return
+    }
+    const now = Date.now()
+    const tip = sceneTip(storyScene)
+    const letter =
+      storyScene.kind === 'boss' && storyScene.first ? [letterTip(storyScene.areaId)] : []
+    if (tip !== null) dispatch({ type: 'storySeen', tips: [tip, ...letter], now })
+    if (storyScene.kind === 'boss' || storyScene.kind === 'tutorial')
+      dispatch({ type: 'storyPlayed', key: playKey(save) })
+    if (held !== null) {
+      setHeld(null)
+      dispatch(held.action)
+    }
+  }
+  // 物語のない版は、今までと同じ（描画のたびに変わらない）関数を渡す。変わると、画面のタイマーがやり直しになる
+  const base: ScreenProps = {
+    state,
+    dispatch: story === null ? transition.dispatch : dispatchUi,
+    guard,
+    mode,
+  }
   const phase = transition.phase
   const txName = phase === null ? undefined : `${phase.kind}-${phase.stage}`
-  // 呼び笛（M20 の D7・D9）：結果がまだ見られていなければ演出を重ねる。地図・ステージ一覧では、1回目の笛の窓
-  const whistle =
-    save === null || ctx === null ? null : whistleResultView(save, state.whistleSeen, ctx)
-  const gift =
-    whistle === null &&
-    save !== null &&
-    ctx !== null &&
-    (screen === 'map' || screen === 'stages') &&
-    firstWhistlePrompt(save, ctx)
 
   let body: ReactNode
   if (save === null || ctx === null) {
@@ -256,6 +358,8 @@ export function App() {
       autoNextMs: dev.autoNextMs,
       fixedSeed: dev.seed,
       showQuestionId: dev.debug || state.device.showQuestionId,
+      story,
+      storyOpen: storyScene !== null,
     }
     switch (screen) {
       case 'title':
@@ -333,6 +437,7 @@ export function App() {
       {gift && save !== null ? (
         <WhistleGift
           mode={mode}
+          story={story}
           onBlow={guard(() =>
             sendGame(dispatch, save, [
               { type: 'firstWhistle', seed: areaSeed(dev.seed, save.eventSeq) },
@@ -346,10 +451,31 @@ export function App() {
           result={whistle}
           catalog={ctx.content.art}
           mode={mode}
+          story={story}
           onDone={() => dispatch({ type: 'whistleSeen', key: whistle.key })}
         />
       ) : null}
-      {state.settingsOpen && save !== null ? <SettingsModal {...base} save={save} /> : null}
+      {state.settingsOpen && save !== null ? (
+        <SettingsModal
+          {...base}
+          save={save}
+          story={story}
+          onPrologue={() => {
+            dispatch({ type: 'settings', open: false, now: Date.now() })
+            setReplay(true)
+          }}
+        />
+      ) : null}
+      {story !== null && storyScene !== null && ctx !== null ? (
+        <story.Scene
+          key={replay ? 'replay' : storyId}
+          scene={storyScene}
+          ctx={ctx}
+          mode={mode}
+          guard={guard}
+          onDone={onSceneDone}
+        />
+      ) : null}
       {state.content.status === 'ready' ? (
         <ImportDialog
           state={state}
@@ -371,13 +497,18 @@ export function App() {
         state={state}
         screen={screen}
         playing={playback.playing}
-        panelOpen={adultOpen}
+        panelOpen={adultOpen || storyScene !== null}
         guard={guard}
         mode={mode}
       />
       {ArtGallery !== null && dev.art && ctx !== null ? (
         <Suspense fallback={null}>
           <ArtGallery ctx={ctx} />
+        </Suspense>
+      ) : null}
+      {StoryGallery !== null && dev.story && ctx !== null ? (
+        <Suspense fallback={null}>
+          <StoryGallery ctx={ctx} />
         </Suspense>
       ) : null}
       {DebugPanel !== null && dev.debug ? (

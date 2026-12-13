@@ -1,0 +1,205 @@
+// 物語の通し（M22 の D10）。物語を入れた版（pnpm build:story の dist-story。開発用パネル入り）を 4174 番で配って当てる。
+// プロローグ → キノコンの知恵比べ → ステージ1 → 笛の星 → 道中の場面 → ぬしの前（とばす → 手紙）→ 負けて もう一度（1窓）→
+// 勝って ぬしの後の1枚 → 地図の1行 → ［手紙］で見返す、を通す。3つの画面の大きさで はみ出しがないことを測る。
+// ほかの e2e は物語なしの版に当てるので、ここだけが物語を見る。
+//
+// GitHub Actions で回す：gh workflow run e2e.yml --ref <ブランチ名> -f spec="story"
+
+import { expect, type Page, test } from '@playwright/test'
+import {
+  atEachViewport,
+  clickWrongChoice,
+  correctAnswer,
+  createPlayer,
+  debugPress,
+  expectInside,
+  expectLayout,
+  PROD_DB_NAME,
+  passBossClear,
+  playUntil,
+  settle,
+  transitionDone,
+} from './helpers.ts'
+
+const SHOTS = 'test-results/story'
+/** 出た直後の入力止め（0.4秒）を越えて待つ時間 */
+const GUARD_MS = 550
+/** いちばん長い文の文字送り（約0.9秒）が終わるまで。出終わってから押せば、1窓につき1回で次へ進む */
+const TYPED_MS = 1100
+const MAX_WINDOWS = 12
+const MAX_STEPS = 260
+const MAX_WRONG = 60
+
+const scene = (kind: string) => `.st[data-scene="${kind}"]`
+
+/** 会話の窓が、3つの画面の大きさで画面の中に収まっている */
+async function measureScene(page: Page, name: string): Promise<void> {
+  await atEachViewport(page, async (viewport, label) => {
+    await expectInside(page, '.st-win', `${name}（${label}）`)
+    await page.screenshot({ path: `${SHOTS}/${name}-${viewport.width}x${viewport.height}.png` })
+  })
+}
+
+/** 場面の会話を、1窓ずつ出終わるのを待って最後まで送る。窓の数を返す */
+async function readScene(page: Page, kind: string, name: string): Promise<number> {
+  const st = page.locator(scene(kind))
+  await expect(st, `${name} の場面`).toBeVisible({ timeout: 20_000 })
+  for (let i = 0; i < MAX_WINDOWS; i++) {
+    await page.waitForTimeout(TYPED_MS)
+    if (i === 0) await measureScene(page, name)
+    await page.locator('.st-tap').click()
+    await page.waitForTimeout(80)
+    if ((await st.count()) === 0) return i + 1
+  }
+  throw new Error(`${name} の会話が終わらない`)
+}
+
+test('物語の通し：プロローグから森のぬしと手紙まで', async ({ page }) => {
+  test.setTimeout(10 * 60_000)
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  await page.setViewportSize({ width: 375, height: 667 })
+  await page.goto('/?debug&seed=7')
+  await createPlayer(page)
+
+  // プロローグ：1窓進めてから［とばす］
+  const prologue = page.locator(scene('prologue'))
+  await expect(prologue).toBeVisible()
+  await page.locator('.st-tap').click()
+  await page.waitForTimeout(80)
+  await measureScene(page, '01-prologue')
+  await page.locator('.st-tap').click()
+  await page.waitForTimeout(GUARD_MS)
+  await page.locator('.st-skip').click()
+  await expect(prologue).toHaveCount(0)
+  await settle(page)
+  await expectLayout(page, '地図')
+
+  // 森のステージ1：知恵比べの前と、仲間になった後
+  await page.locator('[data-spot="forest"]').click()
+  await transitionDone(page)
+  await settle(page)
+  await page.locator('.stage-card-selected').click()
+  await settle(page)
+  await page.locator('.msheet .cbtn-primary').click()
+  expect(await playUntil(page, { until: '.st', maxSteps: MAX_STEPS })).toBe(true)
+  expect(await readScene(page, 'tutorial', '02-kinokon-before')).toBe(2)
+  await settle(page)
+  expect(await playUntil(page, { until: '.st', maxSteps: MAX_STEPS })).toBe(true)
+  expect(await readScene(page, 'tutorial', '03-kinokon-after')).toBe(2)
+
+  // ステージクリア →［次の ステージへ］→ 笛の星 → 道中の場面
+  expect(await playUntil(page, { until: '.stc-btns', maxSteps: MAX_STEPS })).toBe(true)
+  await page.waitForTimeout(1300)
+  await page.locator('.stc-btns .cbtn-primary').click()
+  const gift = page.locator('.wh-gift')
+  await expect(gift.locator('.ws')).toBeVisible()
+  await settle(page)
+  await page.screenshot({ path: `${SHOTS}/04-whistle-gift.png` })
+  await gift.locator('.cbtn-primary').click()
+  const ok = page.locator('.wh-card .cbtn-primary')
+  await expect(ok).toBeVisible({ timeout: 20_000 })
+  await page.waitForTimeout(2300)
+  await atEachViewport(page, async (viewport, label) => {
+    await expectInside(page, '.wh-card', `笛の結果（${label}）`)
+    await page.screenshot({
+      path: `${SHOTS}/05-whistle-result-${viewport.width}x${viewport.height}.png`,
+    })
+  })
+  await ok.click()
+  expect(await readScene(page, 'road', '06-road')).toBe(1)
+  await settle(page)
+
+  // ステージ2のクリア：かけらの印が笛の星
+  await debugPress(page, /けいけんち/, 8)
+  expect(await playUntil(page, { until: '.stc-btns', maxSteps: MAX_STEPS })).toBe(true)
+  await expect(page.locator('.clr-gain-pair .ws')).toHaveCount(1)
+  await page.waitForTimeout(2300)
+  await atEachViewport(page, async (viewport, label) => {
+    await expectLayout(page, `ステージクリア（${label}）`)
+    await page.screenshot({
+      path: `${SHOTS}/07-stage-clear-${viewport.width}x${viewport.height}.png`,
+    })
+  })
+  await page.locator('.stc-to-list').click()
+  await transitionDone(page)
+  await settle(page)
+  await page.screenshot({ path: `${SHOTS}/08-stage-list.png` })
+
+  // ステージ3を始め（道中の場面）、開発用パネルで ぬしの前へ
+  await page.locator('.stage-card-selected').click()
+  await settle(page)
+  await page.locator('.msheet .cbtn-primary').click()
+  expect(await readScene(page, 'road', '09-road-hanapyon')).toBe(1)
+  await settle(page)
+  expect(await playUntil(page, { until: '.gbtn:enabled', maxSteps: 40 })).toBe(true)
+  await debugPress(page, /ボスの まえへ/)
+  expect(await playUntil(page, { until: '.st', maxSteps: MAX_STEPS })).toBe(true)
+
+  // ぬしの前：［とばす］でも手紙は必ず開く → 読むと「勝負だ！」
+  await expect(page.locator(scene('boss'))).toBeVisible()
+  await page.waitForTimeout(GUARD_MS)
+  await page.locator('.st-tap').click()
+  await page.waitForTimeout(80)
+  await measureScene(page, '10-boss')
+  await page.locator('.st-skip').click()
+  await expect(page.locator('.lt-desk')).toBeVisible()
+  await page.waitForTimeout(700)
+  await atEachViewport(page, async (viewport, label) => {
+    await expectInside(page, '.lt-foot', `手紙（${label}）`)
+    await expectInside(page, '.lt-paper', `手紙（${label}）`)
+    await page.screenshot({ path: `${SHOTS}/11-letter-${viewport.width}x${viewport.height}.png` })
+  })
+  await page.locator('.lt-foot .cbtn').click()
+  expect(await readScene(page, 'boss', '12-after-letter')).toBe(1)
+  await settle(page)
+
+  // わざと負けて もう一度：短い1窓だけで、手紙は出ない
+  await debugPress(page, 'なかまの HP を 1')
+  const over = page.locator('.over-screen')
+  for (let i = 0; i < MAX_WRONG && !(await over.isVisible()); i++) {
+    await playUntil(page, { until: '.cmd .cbtn:enabled, .over-screen', maxSteps: 40 })
+    if (await over.isVisible()) break
+    await clickWrongChoice(page, await correctAnswer(page, PROD_DB_NAME))
+    await settle(page)
+  }
+  await expect(over).toBeVisible()
+  await page.waitForTimeout(1300)
+  await over.locator('.cbtn-primary').last().click()
+  expect(await playUntil(page, { until: '.st', maxSteps: 20 })).toBe(true)
+  expect(await readScene(page, 'boss', '13-boss-again')).toBe(1)
+  await expect(page.locator('.lt-desk')).toHaveCount(0)
+  await settle(page)
+
+  // 勝って、ぬしの後の1枚 → 地図の窓の1行
+  await debugPress(page, 'てきの HP を 1')
+  expect(await playUntil(page, { until: '.bc', maxSteps: MAX_STEPS })).toBe(true)
+  let afterSeen = false
+  await passBossClear(page, async () => {
+    if ((await page.locator('.st-after').count()) === 0) return
+    afterSeen = true
+    await page.screenshot({ path: `${SHOTS}/14-after-boss.png` })
+  })
+  expect(afterSeen, 'ぬしの後の1枚').toBe(true)
+  await settle(page)
+  await expect(page.locator('.sheetm')).toContainText('はめて')
+  await page.locator('.sheetm .cbtn').last().click()
+  await expect(page.locator('.tr-open')).toBeVisible({ timeout: 15_000 })
+  await settle(page)
+  await page.locator('.tr-open .cbtn').last().click()
+  await settle(page)
+
+  // ［手紙］：読んだ手紙は未読の印なし。見返せる
+  const tab = page.locator('.mtab-letters')
+  await expect(tab.locator('.st-tab-new')).toHaveCount(0)
+  await atEachViewport(page, async (viewport, label) => {
+    await expectLayout(page, `手紙のタブのある地図（${label}）`)
+    await page.screenshot({ path: `${SHOTS}/15-map-tabs-${viewport.width}x${viewport.height}.png` })
+  })
+  await tab.click()
+  await expect(page.locator('.lt-env')).toHaveCount(2)
+  await settle(page)
+  await page.locator('button.lt-env').first().click()
+  await expect(page.locator('.lt-paper')).toBeVisible()
+  expect(errors).toEqual([])
+})

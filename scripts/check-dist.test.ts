@@ -14,6 +14,8 @@ import {
   isMapTilePath,
   MAX_CHUNK_BYTES,
   precacheUrls,
+  STORY_MARKERS,
+  STORY_MARKERS_BY_FILE,
   TEST_ONLY_MARKERS,
 } from './lib/check-dist.ts'
 import { isPrecacheExempt, MAX_PWA_ICON_BYTES } from './lib/pwa-files.ts'
@@ -35,6 +37,28 @@ describe('containsText', () => {
     expect(containsText('a="\\u3066\\u3059\\u3068"', 'てすと')).toBe(true)
     expect(containsText('a="\\u3066\\u3059\\u3068 HP"', 'てすと HP')).toBe(true)
     expect(containsText('a="ほか"', 'てすと')).toBe(false)
+  })
+})
+
+describe('物語（M22。本番の dist に入れない）', () => {
+  it('目印は、それぞれのファイルに本当にある', () => {
+    for (const [file, markers] of Object.entries(STORY_MARKERS_BY_FILE)) {
+      const source = readFileSync(resolve(import.meta.dirname, '..', file), 'utf8')
+      for (const marker of markers) expect(source, file).toContain(marker)
+    }
+  })
+  it('物語の文や書体が入っていれば落とす', () => {
+    const run = (content: string, allFiles: readonly string[]) =>
+      checkDist({
+        ...base,
+        files: [{ path: 'assets/index-abc.js', content }],
+        questionSample: null,
+        storyMarkers: STORY_MARKERS,
+        pwa: { swContent: '', hasManifest: true, allFiles },
+      }).errors.filter((e) => e.includes('物語'))
+    expect(run('', ['assets/index-abc.js'])).toEqual([])
+    expect(run(STORY_MARKERS[0] ?? '', [])).toHaveLength(1)
+    expect(run('', ['assets/letter-x1.woff2', 'assets/prologue-1-x1.webp'])).toHaveLength(2)
   })
 })
 

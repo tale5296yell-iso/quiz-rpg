@@ -1,0 +1,76 @@
+// 物語（M22）の差し込み口の型。実体は src/story/（物語を入れた版だけが動的 import で読む。docs/plans/M22.md の D1）。
+// 本番の版では StoryUi が null のままで、各画面は今までの形で出る。ここには型だけを置く。
+
+import type { ComponentType, ReactNode } from 'react'
+import type { Area, ArtCatalog, Monster } from '../../data/schema.ts'
+import type { GameContext } from '../../game/context.ts'
+import type { DisplayMode } from '../../game/types.ts'
+import type { GuardOptions } from '../effects/useInputGuard.ts'
+import type { StoryScene } from '../view/storyView.ts'
+
+/** 入力止め（App の guard と同じ形） */
+export type StoryGuard = (fn: () => void, options?: GuardOptions) => () => void
+
+export type StorySceneProps = {
+  readonly scene: StoryScene
+  readonly ctx: GameContext
+  readonly mode: DisplayMode
+  readonly guard: StoryGuard
+  /** 最後まで見た・飛ばした（手紙のある場面は、手紙を閉じた後） */
+  readonly onDone: () => void
+}
+
+export type WhistleStarProps = {
+  /** 星が満ちている割合（0〜1。1 なら光る） */
+  readonly fill: number
+  /** 満ちる動きを始める割合（なければ動かさない） */
+  readonly from?: number
+  /** 星に吸い込まれる かけらの粒の数（なければ0） */
+  readonly drops?: number
+  readonly className?: string
+}
+
+export type LetterBookProps = {
+  /** 受け取った手紙（章の順） */
+  readonly letters: readonly { readonly areaId: string; readonly unread: boolean }[]
+  /** 次の1通を「？」の封筒で見せるか */
+  readonly more: boolean
+  readonly ctx: GameContext
+  readonly mode: DisplayMode
+  readonly guard: StoryGuard
+  /** 手紙を読み終えた（閉じた） */
+  readonly onRead: (areaId: string) => void
+  readonly onClose: () => void
+}
+
+/** 物語の部品と文（src/story/index.tsx が作る） */
+export type StoryUi = {
+  /** その場面の文があるか（なければ場面を出さない） */
+  readonly has: (scene: StoryScene) => boolean
+  /** 手紙があるエリアか */
+  readonly hasLetter: (areaId: string) => boolean
+  /** 場面（プロローグ・エリアの入り口・道中・知恵比べ・ぬしの前） */
+  readonly Scene: ComponentType<StorySceneProps>
+  /** 手紙の一覧 */
+  readonly LetterBook: ComponentType<LetterBookProps>
+  /** 笛の絵と、胸の星 */
+  readonly WhistleStar: ComponentType<WhistleStarProps>
+  /** 笛を思い出す窓の文（今の母の窓を置き換える） */
+  readonly giftText: { readonly title: string; readonly line: string }
+  /** 1回目の笛の結果の案内（星がまた光ったか・あと何こか） */
+  readonly firstGuide: (full: boolean, need: number) => string
+  /** ぬしに勝った後の1枚（文がなければ null） */
+  readonly afterBoss: (area: Area, boss: Monster, mode: DisplayMode, art: ArtCatalog) => ReactNode
+  /** はじめてのクリアの窓に足す1行（なければ null） */
+  readonly mapLine: (areaId: string) => string | null
+  /** 図鑑の「お父さんの書き込み」（なければ null） */
+  readonly zukanNote: (baseId: string) => string | null
+  /** 画面の小さな見出し */
+  readonly labels: {
+    readonly zukanNote: string
+    readonly letters: string
+    readonly unread: string
+    readonly prologue: string
+    readonly prologueSub: string
+  }
+}

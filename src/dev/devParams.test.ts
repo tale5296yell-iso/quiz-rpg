@@ -20,10 +20,12 @@ describe('parseDevParams', () => {
       seed: 42,
       debug: true,
       art: false,
+      story: false,
       content: 'fixtures-full',
       autoNextMs: null,
     })
     expect(parseDevParams('?art', true).art).toBe(true)
+    expect(parseDevParams('?story', true).story).toBe(true)
     expect(parseDevParams('?autonext=1500', true).autoNextMs).toBe(1500)
     expect(parseDevParams('?autonext=x', true).autoNextMs).toBeNull()
     expect(parseDevParams('?content=fixtures-sparse', true).content).toBe('fixtures-sparse')

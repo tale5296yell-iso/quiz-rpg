@@ -2,6 +2,7 @@
 // ?seed=N：エリアに入るときのシードを N + eventSeq にする（D11）
 // ?debug：開発用パネル
 // ?art：絵の確認の画面（M8 の D9）
+// ?story：物語の文の確認の画面（pnpm dev:story のとき。M22 の D10）
 // ?content=fixtures・?content=fixtures-sparse：本番の問題の代わりに fixtures で遊ぶ（D13）
 // ?autonext=N：正解の結果表示を、演出が終わって N ミリ秒で自動で［次へ］にする（M9 の D6 の試し）
 
@@ -12,6 +13,8 @@ export type DevParams = {
   readonly debug: boolean
   /** 絵の確認の画面 */
   readonly art: boolean
+  /** 物語の文の確認の画面（物語を入れた版だけ。M22 の D10） */
+  readonly story: boolean
   readonly content: ContentSource
   /** 正解の結果表示を自動で進めるまでのミリ秒（なければ null） */
   readonly autoNextMs: number | null
@@ -21,6 +24,7 @@ export const NO_DEV_PARAMS: DevParams = {
   seed: null,
   debug: false,
   art: false,
+  story: false,
   content: 'production',
   autoNextMs: null,
 }
@@ -39,6 +43,7 @@ export function parseDevParams(search: string, isDev: boolean): DevParams {
     seed: seed !== null && Number.isSafeInteger(seed) ? seed : null,
     debug: params.has('debug'),
     art: params.has('art'),
+    story: params.has('story'),
     content:
       content === 'fixtures'
         ? 'fixtures-full'

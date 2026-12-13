@@ -65,6 +65,34 @@ export function stageClearWhistleHint(save: Save, area: Area, ctx: GameContext):
   )
 }
 
+/** 笛の胸の星が満ちている割合（0〜1。1 なら光る）。M22 の D7 */
+export const starRatio = (shards: number, cost: number): number =>
+  Math.min(1, Math.max(0, shards) / Math.max(1, cost))
+
+/**
+ * 今の笛の星：まだ吹いていない間は、いつも光っている（父が込めておいた1回分）。
+ * 吹いた後は、持っている かけらの割合
+ */
+export function starFill(save: Save, ctx: GameContext): number {
+  if (!save.progress.whistle.given) return 1
+  return starRatio(save.progress.shards, ctx.balance.whistle.cost)
+}
+
+/** クリアの画面で、星に吸い込まれる かけらの粒の数 */
+export const STAR_DROPS = 5
+
+/** クリアの画面で、このステージの かけらが星に入る前と後。笛を吹く前は null（星を出さない） */
+export function starGain(
+  save: Save,
+  stageShards: number,
+  ctx: GameContext,
+): { readonly from: number; readonly to: number } | null {
+  if (!save.progress.whistle.given || stageShards <= 0) return null
+  const { cost } = ctx.balance.whistle
+  const { shards } = save.progress
+  return { from: starRatio(shards - stageShards, cost), to: starRatio(shards, cost) }
+}
+
 /** 母の窓（1回目の笛）を出すか（地図・ステージ一覧・ステージクリアの場面） */
 export function firstWhistlePrompt(save: Save, ctx: GameContext): boolean {
   return firstWhistleReady(save, ctx)
@@ -89,6 +117,8 @@ export type WhistleResult = {
   readonly inParty: boolean
   /** 1回目の笛で来たとき、次に吹ける かけらの数（案内に出す） */
   readonly cost: number
+  /** 吹いた後に残っている かけら（笛の星が空から満ち直す分。M22 の D7） */
+  readonly shards: number
   /** 演出の舞台：吹いたエリアの道の絵（art.json の backdrops のキー。なければ null） */
   readonly field: string | null
   /** めずらしい子の「格上げ」（白い光から途中で虹に変わる。試作の いそ の好み。key から決まる） */
@@ -126,6 +156,7 @@ export function whistleResultView(
     nextBondIn: bond >= 3 ? null : (bond === 1 ? star2Visits : star3Visits) - visits,
     inParty: event.isNew && save.progress.party.includes(event.companionId),
     cost: ctx.balance.whistle.cost,
+    shards: save.progress.shards,
     field: whistleField(ctx.index.areaById.get(event.areaId), event.kind),
     upgrade: event.kind === 'rare' && rareUpgrade(key),
   }

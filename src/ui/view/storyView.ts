@@ -1,0 +1,168 @@
+// 物語の場面を、いつ・どれを出すかの判断（M22 の D3）。純粋関数。文は持たない（文があるかは has で受け取る）。
+// 共通の決まり：印（tutorial.seenTips の story:…）がなければ出し、見終わったときに印を付ける。
+
+import type { AreaRecord, Save } from '../../data/saveSchema.ts'
+import type { Area } from '../../data/schema.ts'
+import type { GameContext } from '../../game/context.ts'
+import type { ActionBody } from '../../game/run.ts'
+import { isLastStage, lastStageIndex, stageNumber } from '../../game/stages.ts'
+
+export type StoryScene =
+  | { readonly kind: 'prologue' }
+  | { readonly kind: 'entry'; readonly areaId: string }
+  | { readonly kind: 'road'; readonly areaId: string; readonly stageIndex: number }
+  | {
+      readonly kind: 'tutorial'
+      readonly areaId: string
+      readonly part: 'before' | 'after' | 'again'
+    }
+  /** ぬしの前。first なら全文と手紙、でなければ短い1窓 */
+  | { readonly kind: 'boss'; readonly areaId: string; readonly first: boolean }
+
+/** その場面の文があるか（StoryUi.has） */
+export type HasScene = (scene: StoryScene) => boolean
+
+export const PROLOGUE_TIP = 'story:prologue'
+export const letterTip = (areaId: string) => `story:${areaId}:letter`
+const bossTip = (areaId: string) => `story:${areaId}:boss`
+
+/** 見終わったときに付ける印（その場だけの場面は null。storySeenKey で1回にする） */
+export function sceneTip(scene: StoryScene): string | null {
+  switch (scene.kind) {
+    case 'prologue':
+      return PROLOGUE_TIP
+    case 'entry':
+      return `story:${scene.areaId}:entry`
+    case 'road':
+      return `story:${scene.areaId}:road:${scene.stageIndex}`
+    case 'boss':
+      return scene.first ? bossTip(scene.areaId) : null
+    case 'tutorial':
+      return null
+  }
+}
+
+/** 場面の名前（入力止めの場面の名前に足す。開いていなければ「-」） */
+export function sceneId(scene: StoryScene | null): string {
+  if (scene === null) return '-'
+  if (scene.kind === 'tutorial') return `tutorial:${scene.part}`
+  if (scene.kind === 'boss' && !scene.first) return `story:${scene.areaId}:boss:again`
+  return sceneTip(scene) ?? scene.kind
+}
+
+const seen = (save: Save, scene: StoryScene): boolean => {
+  const tip = sceneTip(scene)
+  return tip !== null && save.tutorial.seenTips.includes(tip)
+}
+
+/** プロローグ（地図を開いたとき、まだ見ていなければ） */
+export function prologueScene(save: Save, has: HasScene): StoryScene | null {
+  const scene: StoryScene = { kind: 'prologue' }
+  return !seen(save, scene) && has(scene) ? scene : null
+}
+
+/** A エリアの入り口（ステージ一覧を開いたとき、まだ遊んでいないエリアなら） */
+export function entryScene(save: Save, areaId: string, has: HasScene): StoryScene | null {
+  const scene: StoryScene = { kind: 'entry', areaId }
+  if (save.records[areaId] !== undefined || seen(save, scene) || !has(scene)) return null
+  return scene
+}
+
+/** そのステージの記録があるか（ぬしのステージの記録は boss の枠） */
+function stagePlayed(record: AreaRecord | undefined, area: Area, index: number): boolean {
+  if (record === undefined) return false
+  return isLastStage(area, index)
+    ? record.boss !== null || record.clears > 0
+    : record.stages[String(index)] !== undefined
+}
+
+/**
+ * B 道中：ステージを始める行動（startStage・nextStage）の直前に出す場面。なければ null。
+ * startStage は [exit, startStage] の2つ目に来ることもあるので、並びを全部見る
+ */
+export function roadBefore(
+  save: Save,
+  bodies: readonly ActionBody[],
+  ctx: GameContext,
+  has: HasScene,
+): StoryScene | null {
+  const target = startTarget(save, bodies)
+  if (target === null) return null
+  const area = ctx.index.areaById.get(target.areaId)
+  if (area === undefined || target.stageIndex > lastStageIndex(area)) return null
+  const scene: StoryScene = { kind: 'road', ...target }
+  if (stagePlayed(save.records[area.id], area, target.stageIndex)) return null
+  return !seen(save, scene) && has(scene) ? scene : null
+}
+
+function startTarget(
+  save: Save,
+  bodies: readonly ActionBody[],
+): { areaId: string; stageIndex: number } | null {
+  for (const body of bodies) {
+    if (body.type === 'startStage') return { areaId: body.areaId, stageIndex: body.stageIndex }
+    if (body.type === 'nextStage') {
+      const run = save.run
+      const index = run === null ? null : stageNumber(run)
+      return run === null || index === null ? null : { areaId: run.areaId, stageIndex: index + 1 }
+    }
+  }
+  return null
+}
+
+/**
+ * 戦闘の画面の上に出す場面（D ぬしの前・キノコンの前と後）。直前の出来事から決める（演出の再生が終わってから呼ぶ）。
+ * seenKey は見終えた演出の key（storySeenKey）。今の key と同じなら、もう出さない
+ */
+export function battleScene(
+  save: Save,
+  key: string,
+  seenKey: string | null,
+  has: HasScene,
+): StoryScene | null {
+  const run = save.run
+  if (run === null || seenKey === key) return null
+  const scene = battleSceneOf(save, run.areaId)
+  return scene !== null && has(scene) ? scene : null
+}
+
+function battleSceneOf(save: Save, areaId: string): StoryScene | null {
+  for (const event of save.events) {
+    if (event.type === 'companionJoined') return { kind: 'tutorial', areaId, part: 'after' }
+    if (event.type !== 'battleStart') continue
+    if (event.isTutorial) {
+      const joined = save.progress.companions.some((c) => c.id === event.monsterId)
+      return { kind: 'tutorial', areaId, part: joined ? 'again' : 'before' }
+    }
+    if (event.isBoss) {
+      const first: StoryScene = { kind: 'boss', areaId, first: true }
+      return {
+        ...first,
+        first: !seen(save, first) && !save.progress.clearedAreaIds.includes(areaId),
+      }
+    }
+  }
+  return null
+}
+
+/** 受け取った手紙（章の順）。渡される前の手紙は並べない */
+export function receivedLetters(
+  save: Save,
+  ctx: GameContext,
+  hasLetter: (areaId: string) => boolean,
+): readonly { readonly areaId: string; readonly unread: boolean }[] {
+  const tips = save.tutorial.seenTips
+  return ctx.content.areas.flatMap(({ id }) =>
+    hasLetter(id) && (tips.includes(bossTip(id)) || save.progress.clearedAreaIds.includes(id))
+      ? [{ areaId: id, unread: !tips.includes(letterTip(id)) }]
+      : [],
+  )
+}
+
+/** 地図の上に出すもの。上から順に、最初の1つだけを出す（D3） */
+export type MapTop = 'prologue' | 'gift' | 'cleared' | 'areaOpen' | 'training'
+const MAP_TOP_ORDER: readonly MapTop[] = ['prologue', 'gift', 'cleared', 'areaOpen', 'training']
+
+export function mapTop(ready: Readonly<Partial<Record<MapTop, boolean>>>): MapTop | null {
+  return MAP_TOP_ORDER.find((k) => ready[k] === true) ?? null
+}

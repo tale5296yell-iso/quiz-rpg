@@ -5,9 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:story": "vite --mode story",
     "playtest": "vite --mode playtest",
     "prebuild": "pnpm validate:content",
     "build": "tsc -b && vite build",
+    "build:story": "tsc -b && vite build --mode story --outDir dist-story",
     "preview": "vite preview",
     "typecheck": "tsc -b",
     "lint": "biome check .",
@@ -21,6 +23,7 @@
     "sim": "tsx scripts/sim.ts",
     "export-text": "tsx scripts/export-text.ts",
     "art": "tsx scripts/art.ts",
+    "letter-font": "tsx scripts/letter-font.ts",
     "pwa-icons": "tsx scripts/pwa-icons.ts",
     "check": "pnpm typecheck && pnpm lint && pnpm validate:content && pnpm test && vite build && tsx scripts/check-dist.ts",
     "release": "pnpm check && wrangler deploy"
@@ -46,6 +49,7 @@
     "@vitejs/plugin-react": "^6.3.1",
     "fake-indexeddb": "^6.2.9",
     "sharp": "^0.35.6",
+    "subset-font": "^2.10.0",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",

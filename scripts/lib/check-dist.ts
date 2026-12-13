@@ -45,6 +45,19 @@ export const DEV_MARKERS_BY_FILE: Readonly<Record<string, readonly string[]>> = 
 }
 export const DEV_MARKERS: readonly string[] = Object.values(DEV_MARKERS_BY_FILE).flat()
 
+/**
+ * 物語（M22）にしかない文字列。物語は仮公開（dist-story）だけに出すので、本番の dist にあれば落とす（M22 の D1）。
+ * check-dist.test.ts が、それぞれのファイルにあることを確かめる
+ */
+export const STORY_MARKERS_BY_FILE: Readonly<Record<string, readonly string[]>> = {
+  'src/text/story.ts': ['てっぺんで まってる'],
+  'src/text/storyZukan.ts': ['ぴょんぴょん {跳|は}ねて'],
+  'src/story/LetterPaper.tsx': ['lt-ink-'],
+}
+export const STORY_MARKERS: readonly string[] = Object.values(STORY_MARKERS_BY_FILE).flat()
+/** 物語の書体と紙芝居の絵のファイル（assets/letter-xxxx.woff2・assets/prologue-1-xxxx.webp） */
+const STORY_FILE = /(?:^|\/)(?:letter|prologue)-[^/]*\.(?:woff2|webp)$/
+
 /** テストでしか使わないライブラリ（fake-indexeddb）にしかない文字列（M4 の C13） */
 export const TEST_ONLY_MARKERS: readonly string[] = ['internal structured cloning algorithm']
 
@@ -129,6 +142,8 @@ export type DistCheckInput = {
   /** fixtures の問題にしかない文字列 */
   readonly fixtureMarkers: readonly string[]
   readonly devMarkers: readonly string[]
+  /** 物語にしかない文字列（本番の dist に入れない） */
+  readonly storyMarkers?: readonly string[]
   /** テストでしか使わないライブラリにしかない文字列 */
   readonly testOnlyMarkers?: readonly string[]
   /** 本番の問題の問題文（問題が0件なら null） */
@@ -214,6 +229,15 @@ export function checkDist(input: DistCheckInput): DistReport {
   for (const marker of input.devMarkers) {
     for (const file of found(marker))
       errors.push(`${file.path} に開発用のコード（${marker}）が入っています`)
+  }
+  for (const marker of input.storyMarkers ?? []) {
+    for (const file of found(marker))
+      errors.push(`${file.path} に物語（${marker}）が入っています（物語は pnpm build:story だけ）`)
+  }
+  if (input.storyMarkers !== undefined) {
+    for (const path of input.pwa?.allFiles ?? []) {
+      if (STORY_FILE.test(path)) errors.push(`${path} は物語のファイルです（本番に入れない）`)
+    }
   }
   for (const marker of input.testOnlyMarkers ?? []) {
     for (const file of found(marker))

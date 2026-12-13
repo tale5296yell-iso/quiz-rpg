@@ -21,6 +21,7 @@ import { useReducedMotion } from '../effects/useReducedMotion.ts'
 import { clearPages, clearRecords, clearTiming, progressBefore } from '../view/bossClearView.ts'
 import type { OutcomeView } from '../view/outcomeView.ts'
 import { missionsAfterClear } from '../view/stageView.ts'
+import { STAR_DROPS, starGain } from '../view/whistleView.ts'
 import { OverScreen } from './OverScreen.tsx'
 import { type PlayProps, sendGame } from './shared.ts'
 import { Crown, missionText } from './stage/Missions.tsx'
@@ -31,10 +32,12 @@ type Props = PlayProps & { readonly view: OutcomeView }
 const at = (seconds: number) => ({ '--at': `${seconds}s` }) as CSSProperties
 
 export function BossClearScreen(props: Props) {
-  const { save, ctx, dispatch, guard, view } = props
+  const { save, ctx, dispatch, guard, view, story } = props
   const mode = save.profile.display
   const reduced = useReducedMotion()
-  const pages = clearPages(view)
+  const storyPage = story?.afterBoss(view.area, view.monster, mode, ctx.content.art) ?? null
+  const pages = clearPages(view, storyPage !== null)
+  const star = story === null ? null : starGain(save, view.stageShards, ctx)
   const [index, setIndex] = useState(0)
   const [skipped, setSkipped] = useState(false)
   const page = pages[index] ?? 'again'
@@ -104,6 +107,9 @@ export function BossClearScreen(props: Props) {
       {view.stageShards > 0 ? (
         <Row icon={<Icon name="shard" />} delay={0.9} value={`+${view.stageShards}`}>
           <Ruby text={say(WHISTLE.shardsLabel)} mode={mode} />
+          {story !== null && star !== null ? (
+            <story.WhistleStar fill={star.to} from={star.from} drops={STAR_DROPS} />
+          ) : null}
         </Row>
       ) : null}
       {view.feathers > 0 ? (
@@ -157,6 +163,7 @@ export function BossClearScreen(props: Props) {
         {gains}
       </>
     ),
+    story: () => storyPage,
     spell: () => (
       <>
         <h1 className="bc-head">

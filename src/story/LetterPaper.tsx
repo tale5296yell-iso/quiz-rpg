@@ -1,0 +1,186 @@
+// お父さんの手紙の画面（M22 の D5）。机の上の古い紙に、手書きの字。
+// 字は2つの層：インクの層（SVG フィルターで線のふちをゆらす）と、ふりがなの層（活字。ゆがませない）。
+// 読み上げには全文をそのまま渡す。読んでいる間は曲を小さくする。
+
+import { type CSSProperties, useEffect, useRef, useState } from 'react'
+import { toPlainText } from '../data/furigana.ts'
+import type { DisplayMode } from '../game/types.ts'
+import { STORY_LABEL, type StoryLetter } from '../text/story.ts'
+import { CmdButton } from '../ui/components/CmdButton.tsx'
+import { Ruby } from '../ui/components/Ruby.tsx'
+import { duckBgm } from '../ui/sound/player.ts'
+import { HANDS, type Hand, type HandLine, handLines } from './handwriting.ts'
+
+/** 読んでいる間、曲を下げておく長さ（閉じたら戻す） */
+const READ_MS = 600_000
+/** 紙の下まで読んだとみなす残り（px） */
+const MORE_SLACK_PX = 12
+
+export function LetterPaper({
+  letter,
+  mode,
+  heading,
+  onClose,
+}: {
+  readonly letter: StoryLetter
+  readonly mode: DisplayMode
+  readonly heading: string
+  readonly onClose: () => void
+}) {
+  useEffect(() => {
+    duckBgm(READ_MS)
+    return () => duckBgm(200)
+  }, [])
+  const desk = useRef<HTMLDivElement>(null)
+  // 小さい画面で紙に続きがあるとき、下に「▼」を出す
+  const [more, setMore] = useState(false)
+  useEffect(() => {
+    const paper = desk.current?.querySelector('.lt-paper')
+    if (paper === null || paper === undefined) return
+    const check = () =>
+      setMore(paper.scrollHeight - paper.clientHeight - paper.scrollTop > MORE_SLACK_PX)
+    const watch = new ResizeObserver(check)
+    watch.observe(paper)
+    const text = paper.querySelector('.lt-text')
+    if (text !== null) watch.observe(text)
+    paper.addEventListener('scroll', check, { passive: true })
+    return () => {
+      watch.disconnect()
+      paper.removeEventListener('scroll', check)
+    }
+  }, [])
+  return (
+    <div
+      ref={desk}
+      className="lt-desk"
+      role="dialog"
+      aria-modal="true"
+      aria-label={toPlainText(heading)}
+    >
+      <p className="lt-band ruby-lines">
+        <Ruby text={heading} mode={mode} />
+      </p>
+      <LetterSheet letter={letter} mode={mode} />
+      <div className="lt-foot">
+        {more ? (
+          <i className="lt-more" aria-hidden="true">
+            ▼
+          </i>
+        ) : null}
+        <CmdButton variant="primary" wide onClick={onClose}>
+          <Ruby text={STORY_LABEL.letterClose} mode={mode} />
+        </CmdButton>
+      </div>
+    </div>
+  )
+}
+
+/** 線のふちをゆらすフィルター（display: none にすると効かないブラウザがある） */
+function InkFilter({ id, hand }: { readonly id: string; readonly hand: Hand }) {
+  return (
+    <svg width="0" height="0" className="lt-defs" aria-hidden="true">
+      <defs>
+        <filter id={id} x="-5%" y="-5%" width="110%" height="110%" colorInterpolationFilters="sRGB">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency={hand.grain}
+            numOctaves="2"
+            seed="3"
+            result="noise"
+          />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="noise"
+            scale={hand.edge}
+            xChannelSelector="R"
+            yChannelSelector="G"
+          />
+        </filter>
+      </defs>
+    </svg>
+  )
+}
+
+/** 紙と字だけ（?story でも使う） */
+export function LetterSheet({
+  letter,
+  mode,
+}: {
+  readonly letter: StoryLetter
+  readonly mode: DisplayMode
+}) {
+  const hand = HANDS[letter.stage]
+  const lines = handLines(letter.lines, hand)
+  const filterId = `lt-ink-${letter.stage}`
+  return (
+    <div className="lt-paper">
+      <div className="sr-only">
+        {letter.lines.map((line) => (
+          <p key={line}>{toPlainText(line)}</p>
+        ))}
+      </div>
+      <InkFilter id={filterId} hand={hand} />
+      <div className="lt-text" aria-hidden="true" style={{ fontSize: `${hand.size}px` }}>
+        <div className="lt-ink" style={{ filter: `url(#${filterId})` }}>
+          <Lines lines={lines} mode={mode} />
+        </div>
+        {mode === 'kanji' ? null : (
+          <div className="lt-ruby">
+            <Lines lines={lines} mode={mode} />
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}
+
+function Lines({
+  lines,
+  mode,
+}: {
+  readonly lines: readonly HandLine[]
+  readonly mode: DisplayMode
+}) {
+  return lines.map((line, i) => (
+    <p
+      // biome-ignore lint/suspicious/noArrayIndexKey: 手紙の行は動かない
+      key={i}
+      className={line.sign ? 'lt-line lt-sign' : 'lt-line'}
+      style={{ transform: `rotate(${line.slope.toFixed(2)}deg)`, paddingLeft: line.indent }}
+    >
+      {line.words.map((word, w) => (
+        // biome-ignore lint/suspicious/noArrayIndexKey: 手紙の語は動かない
+        <span key={w} className="lt-word">
+          {word.map((group, g) => {
+            const glyphs = group.glyphs.map((x, k) => (
+              <span
+                // biome-ignore lint/suspicious/noArrayIndexKey: 手紙の字は動かない
+                key={k}
+                className="lt-ch"
+                style={
+                  {
+                    '--pen': `${x.stroke.toFixed(2)}px`,
+                    transform: `translateY(${x.rise.toFixed(2)}px) rotate(${x.tilt.toFixed(2)}deg) scale(${x.scale.toFixed(3)})`,
+                    marginRight: `${x.gap.toFixed(3)}em`,
+                  } as CSSProperties
+                }
+              >
+                {x.ch}
+              </span>
+            ))
+            return group.ruby === null || mode === 'kanji' ? (
+              // biome-ignore lint/suspicious/noArrayIndexKey: 手紙の字は動かない
+              <span key={g}>{glyphs}</span>
+            ) : (
+              // biome-ignore lint/suspicious/noArrayIndexKey: 手紙の字は動かない
+              <ruby key={g}>
+                {glyphs}
+                <rt>{group.ruby}</rt>
+              </ruby>
+            )
+          })}
+        </span>
+      ))}
+    </p>
+  ))
+}

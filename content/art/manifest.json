@@ -443,5 +443,6 @@
       "cutout": true,
       "maxSize": 320
     }
-  ]
+  ],
+  "story": [{ "name": "prologue-1", "raw": "prologue-1.jpg" }, { "name": "prologue-2", "raw": "prologue-2.jpg" }, { "name": "prologue-3", "raw": "prologue-3.jpg" }, { "name": "prologue-4", "raw": "prologue-4.jpg" }, { "name": "prologue-5", "raw": "prologue-5.jpg" }]
 }

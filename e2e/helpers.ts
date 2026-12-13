@@ -27,7 +27,7 @@ export const OVERLAY = 'button.fixed.inset-0'
 const GUARD_WAIT_MS = 600
 /** ぬしのクリアの画面：1枚が出そろうまで待つ時間と、枚数の上限 */
 const CLEAR_PAGE_MS = 2500
-const MAX_CLEAR_PAGES = 3
+const MAX_CLEAR_PAGES = 4
 
 /**
  * ぬしのクリアの画面を［次へ］で最後の枚まで送り、地図へ出る（M20：はじめては 勝った → もらった もの → 新しい スキル、

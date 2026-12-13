@@ -81,7 +81,7 @@ function Tile({
 /** 出会う前の一言を出す所の名前（金の ひなのページ。エリアの ID と重ならない） */
 const TRAINING_PAGE = 'training:'
 
-export function ZukanScreen({ save, ctx, dispatch, guard }: PlayProps) {
+export function ZukanScreen({ save, ctx, dispatch, guard, story }: PlayProps) {
   const mode = save.profile.display
   const areas = zukanAreas(ctx.content.areas, ctx.index.monsterById, save)
   // 金の ひな（修行の子。会ってから、いちばん最後に1ページ。図鑑の数には入れない。M21 の K2）
@@ -96,6 +96,11 @@ export function ZukanScreen({ save, ctx, dispatch, guard }: PlayProps) {
   const back = guard(() => dispatch({ type: 'navigate', route: 'map', now: Date.now() }))
   const mate =
     entry === null ? undefined : save.progress.companions.find((c) => c.id === entry.monster.id)
+  // お父さんの書き込み（M22 の D8）：説明文が読めるとき（弱点が分かった後）だけ、説明文の代わりに出す
+  const fatherNote =
+    entry === null || entry.description === null
+      ? null
+      : (story?.zukanNote(entry.monster.baseId) ?? null)
   const bond = mate === undefined ? null : bondOf(mate.visits, ctx.balance)
   return (
     <MenuScreen
@@ -258,7 +263,12 @@ export function ZukanScreen({ save, ctx, dispatch, guard }: PlayProps) {
             <p
               className={`zk-desc ruby-lines ${entry.description === null ? 'zk-desc-locked' : ''}`}
             >
-              <Ruby text={entry.description ?? say(ZUKAN.descLocked)} mode={mode} />
+              {fatherNote !== null && story !== null ? (
+                <b className="st-note-head">
+                  <Ruby text={story.labels.zukanNote} mode={mode} />
+                </b>
+              ) : null}
+              <Ruby text={fatherNote ?? entry.description ?? say(ZUKAN.descLocked)} mode={mode} />
             </p>
             <CmdButton wide onClick={guard(() => setOpen(null))}>
               <Ruby text={say(COMMON.close)} mode={mode} />

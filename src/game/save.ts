@@ -76,14 +76,19 @@ export function markTipSeen(save: Save, tipId: string): Save {
   return { ...save, tutorial: { ...save.tutorial, seenTips: [...save.tutorial.seenTips, tipId] } }
 }
 
+/** 物語を見た印の頭（seenTips に入れる。M22 の D9） */
+export const STORY_TIP_PREFIX = 'story:'
+
 /**
  * チュートリアルと説明を見た記録を最初に戻す（プレイテストで、同じプレイヤーに案内をもう一度見せるため。M3 の 2.8）。
  * エリアの途中（run がある）では何もしない（チュートリアル戦の判定が途中で変わらないように）。
+ * 物語を見た印（story: で始まる。M22 の D9）は残す（受け取った手紙が消えないように）。
  */
 export function resetTutorial(save: Save): Save {
   if (save.run !== null) return save
-  if (!save.tutorial.firstBattleDone && save.tutorial.seenTips.length === 0) return save
-  return { ...save, tutorial: { firstBattleDone: false, seenTips: [] } }
+  const kept = save.tutorial.seenTips.filter((tip) => tip.startsWith(STORY_TIP_PREFIX))
+  if (!save.tutorial.firstBattleDone && save.tutorial.seenTips.length === kept.length) return save
+  return { ...save, tutorial: { firstBattleDone: false, seenTips: kept } }
 }
 
 const NO_LOSSES: LossStreak = { area: 0, boss: 0 }

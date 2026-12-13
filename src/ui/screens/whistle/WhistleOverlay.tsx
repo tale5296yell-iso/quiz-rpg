@@ -19,8 +19,10 @@ import { Ruby } from '../../components/Ruby.tsx'
 import { Window } from '../../components/Window.tsx'
 import { useReducedMotion } from '../../effects/useReducedMotion.ts'
 import { duckBgm, playSfx } from '../../sound/player.ts'
+import type { StoryUi } from '../../story/types.ts'
 import { backdropUrl } from '../../view/artView.ts'
 import {
+  starRatio,
   type WhistleLine,
   type WhistlePhase,
   type WhistleResult,
@@ -37,11 +39,13 @@ export function WhistleOverlay({
   result,
   catalog,
   mode,
+  story,
   onDone,
 }: {
   readonly result: WhistleResult
   readonly catalog: ArtCatalog
   readonly mode: DisplayMode
+  readonly story: StoryUi | null
   readonly onDone: () => void
 }) {
   const reduced = useReducedMotion()
@@ -52,6 +56,7 @@ export function WhistleOverlay({
   const [step, setStep] = useState(0)
   const phase: WhistlePhase = timeline[step]?.phase ?? 'result'
   const kind = result.kind
+  const refill = starRatio(result.shards, result.cost)
   useEffect(() => {
     const ms = timeline[step]?.ms ?? 0
     if (phase === 'result') return
@@ -136,7 +141,8 @@ export function WhistleOverlay({
       <span className="wh-flash" aria-hidden="true" />
       {phase === 'blow' ? (
         <span className="wh-whistle" aria-hidden="true">
-          <WhistleIcon />
+          {/* 光った星から始める（今の保存は、もう かけらを使った後の値。M22 の D7） */}
+          {story === null ? <WhistleIcon /> : <story.WhistleStar fill={1} className="ws-blow" />}
           {NOTES.map((i) => (
             <i
               key={i}
@@ -146,6 +152,13 @@ export function WhistleOverlay({
               {i % 2 ? '♪' : '♫'}
             </i>
           ))}
+        </span>
+      ) : null}
+      {/* 星の光が、音と一緒に道の奥へ飛んでいく（この光の先から、だれかが来る） */}
+      {story !== null && (phase === 'blow' || phase === 'peer') ? (
+        <span key="fly" className="ws-fly" aria-hidden="true">
+          <i />
+          <i />
         </span>
       ) : null}
       {phase === 'peer' || phase === 'omen' || phase === 'up' ? (
@@ -208,9 +221,27 @@ export function WhistleOverlay({
                 ))}
               </ul>
             ) : null}
+            {/* 吹いた星は空になり、残りの かけらの分だけ満ち直す（1回目と、演出を見せない設定のとき） */}
+            {story !== null && (result.first || reduced) ? (
+              <div className="st-result-star">
+                {reduced ? (
+                  <>
+                    <story.WhistleStar fill={1} />
+                    <span aria-hidden="true">→</span>
+                  </>
+                ) : null}
+                <story.WhistleStar fill={refill} from={0} />
+              </div>
+            ) : null}
             {result.first ? (
               <p className="wh-result-guide ruby-lines">
-                <Ruby text={say(WHISTLE.guide, { n: result.cost })} mode={mode} />
+                <Ruby
+                  text={
+                    story?.firstGuide(refill >= 1, result.cost - result.shards) ??
+                    say(WHISTLE.guide, { n: result.cost })
+                  }
+                  mode={mode}
+                />
               </p>
             ) : null}
             <CmdButton variant="primary" wide onClick={onDone}>

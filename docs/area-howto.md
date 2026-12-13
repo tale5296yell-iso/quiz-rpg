@@ -107,7 +107,11 @@
 - **ステージの名前**（`areas.json` のステージの `name`。入るときの札・ステージの札の見出し・2つ目からの「<ステージ>に たどりついた！」に出る）：道の絵に合わせて5つ。ほかのエリアの名前（神殿など）と重ならないように
 - **道中の言葉**（`src/text/field.ts` の `FIELD_AREA.<エリア>`）：`walk3`〜`walk6` の4つと、出会いの一言 `encounter`
 - **窓の絵の切り方**（1.5 の4か所）と**ステージ一覧の色**（`stage.css` の `.stage-screen.st-<エリア>`）
-- **物語**：その章のせりふ・手紙・図鑑の文（[story.md](story.md)）。**v1.0 の物語の土台の後に書く**（M17 では見出しだけ置いた）
+- **物語**（M22 で土台ができた。物語の版だけに出る。設計は [story.md](story.md)、言葉の決まりはその 2章）：
+  1. `src/text/story.ts` の `STORY_CHAPTERS` に章を足す：`entry`（2窓）・`road`（ステージの番号ごとに1窓。なければ null）・`boss`（4窓まで。最後は「お父さんから預かった手紙だ」と渡すせりふ）・`letter`・`afterLetter`（「勝負だ！」）・`bossShort`・`after`（地図 → こつ）・`map`
+  2. `src/text/storyZukan.ts` に、そのエリアのモンスターの父の書き込み（絵を見てから書く。45字まで。最後の旅や体の弱りには触れない）
+  3. 手紙の文を書いたら `pnpm letter-font`（手紙で使う字だけの書体を作り直す。忘れるとテストが落ちる）
+  4. `pnpm vitest run src/text src/story` → `pnpm dev:story` の `/?story` で全部の文と手紙を見る
 
 ## 4. 地図
 

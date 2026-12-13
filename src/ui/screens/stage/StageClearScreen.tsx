@@ -62,7 +62,9 @@ export function StageClearScreen({
   }
   const gift = giftOpen ? (
     <WhistleGift
+      ctx={ctx}
       mode={mode}
+      guard={guard}
       story={story}
       onBlow={guard(() =>
         sendGame(dispatch, save, [

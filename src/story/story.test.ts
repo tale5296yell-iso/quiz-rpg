@@ -2,16 +2,27 @@
 
 import { describe, expect, it } from 'vitest'
 import { STORY_CHAPTERS } from '../text/story.ts'
-import { glueRuby } from './glue.ts'
+import { glueRuby, storyText } from './glue.ts'
 import { HANDS, handLines, letterGlyphs } from './handwriting.ts'
-import { canSkip, sceneSteps, skipTo } from './sceneSteps.ts'
+import {
+  artKey,
+  canSkip,
+  dawnLevel,
+  lightOf,
+  onStage,
+  resumeIndex,
+  type SceneStep,
+  sceneSteps,
+  skipTo,
+  veilBefore,
+} from './sceneSteps.ts'
 
 describe('場面の並び', () => {
-  it('ぬしの前は、会話 → 手紙 → 「勝負だ！」の1窓。2回目からは1窓だけで、手紙は出ない', () => {
+  it('ぬしの前は、会話 → 手紙 → 「勝負だ！」まで。2回目からは1窓だけで、手紙は出ない', () => {
     for (const areaId of Object.keys(STORY_CHAPTERS)) {
       const steps = sceneSteps({ kind: 'boss', areaId, first: true })
-      expect(steps.at(-2)?.kind, areaId).toBe('letter')
       expect(steps.filter((s) => s.kind === 'letter')).toHaveLength(1)
+      expect(steps[0]?.kind, areaId).toBe('talk')
       expect(steps.at(-1)?.kind).toBe('talk')
       const again = sceneSteps({ kind: 'boss', areaId, first: false })
       expect(again.map((s) => s.kind)).toEqual(['talk'])
@@ -31,10 +42,120 @@ describe('場面の並び', () => {
     expect(canSkip({ kind: 'tutorial', areaId: 'forest', part: 'before' })).toBe(false)
     expect(canSkip({ kind: 'boss', areaId: 'forest', first: false })).toBe(false)
   })
-  it('文のない場面（森の入り口・まだ作っていないエリア・足りないステージ）は空', () => {
-    expect(sceneSteps({ kind: 'entry', areaId: 'forest' })).toEqual([])
+  it('文のない場面（まだ作っていないエリア・足りないステージ）は空', () => {
     expect(sceneSteps({ kind: 'entry', areaId: 'fruit' })).toEqual([])
     expect(sceneSteps({ kind: 'road', areaId: 'forest', stageIndex: 99 })).toEqual([])
+  })
+})
+
+describe('絵だけを見せる間と、静かな場面', () => {
+  it('3章の終わりでは、1〜3章の手紙を章の順に並べる。2章の終わりでは、朝日を先に見せてから文', () => {
+    const ruins = sceneSteps({ kind: 'ending', areaId: 'ruins' })
+    const row = ruins.find((s) => s.kind === 'still')
+    expect(row?.letters).toEqual(Object.values(STORY_CHAPTERS).map((c) => c.letter))
+    const cave = sceneSteps({ kind: 'ending', areaId: 'cave' })
+    const still = cave.findIndex((s) => s.kind === 'still')
+    expect(cave[still]).toMatchObject({ art: 'sunrise', title: false, letters: [] })
+    expect(cave.slice(0, still).map((_, i) => dawnLevel(cave, i))).toEqual([0, 1, 2])
+  })
+  it('プロローグは、帽子と笛をもらうまで曲を止め、最後に題を出す', () => {
+    const steps = sceneSteps({ kind: 'prologue' })
+    const gift = steps.findIndex((s) => s.kind === 'talk' && s.art === 'gift')
+    expect(steps.every((s, i) => (s.quiet === true) === i < gift)).toBe(true)
+    expect(steps.at(-1)).toMatchObject({ kind: 'still', title: true })
+  })
+})
+
+describe('音と光', () => {
+  it('シシオウの長話で日が暮れ、止まった所から手紙までは曲も止まる。勝負の前に、また明るくなる', () => {
+    const steps = sceneSteps({ kind: 'boss', areaId: 'ruins', first: true })
+    const letter = steps.findIndex((s) => s.kind === 'letter')
+    const stop = steps.findIndex((s) => s.cue === 'spark')
+    expect([0, stop, letter, steps.length - 1].map((i) => lightOf(steps, i))).toEqual([
+      'day',
+      'dusk',
+      'dusk',
+      'lit',
+    ])
+    expect(steps.map((s, i) => (s.quiet ? i : -1)).filter((i) => i >= 0)).toEqual([
+      stop,
+      stop + 1,
+      letter,
+    ])
+    expect(letter).toBe(stop + 2)
+    expect(lightOf(sceneSteps({ kind: 'boss', areaId: 'forest', first: true }), 0)).toBeNull()
+  })
+  it('春の朝は白い光に消えて、次の暗い画面へ。章の終わりは、どれも色に消えて終わる', () => {
+    const steps = sceneSteps({ kind: 'prologue' })
+    const white = steps.findIndex((s) => s.kind === 'still' && s.veil === 'white')
+    expect(steps[white + 1]?.kind).toBe('card')
+    expect(veilBefore(steps, white + 1)).toBe('white')
+    expect(veilBefore(steps, white)).toBeNull()
+    for (const areaId of Object.keys(STORY_CHAPTERS))
+      expect(sceneSteps({ kind: 'ending', areaId }).at(-1), areaId).toMatchObject({ kind: 'still' })
+  })
+  it('1回だけの音は、その場面の はじめの1つだけ', () => {
+    const steps = sceneSteps({ kind: 'prologue' })
+    expect(steps.flatMap((s) => s.cue ?? [])).toEqual(['leaves', 'paper', 'drip'])
+    expect(sceneSteps({ kind: 'entry', areaId: 'cave' }).every((s) => s.sound === 'waves')).toBe(
+      true,
+    )
+  })
+})
+
+describe('途中でやめた続き（resumeIndex）', () => {
+  const line = { who: 'narration', text: 'あ' }
+  const talk = (art: 'home' | 'memo' | 'leave'): SceneStep => ({ kind: 'talk', line, art })
+  const steps: readonly SceneStep[] = [
+    { kind: 'card', line },
+    talk('home'),
+    talk('home'),
+    { kind: 'card', line },
+    talk('memo'),
+    talk('memo'),
+    talk('leave'),
+  ]
+  const at = (...seen: string[]) => resumeIndex(steps, (art) => seen.includes(art))
+  it('見ていた絵の、はじめの窓から。何も見ていなければ最初から', () => {
+    expect(at()).toBe(0)
+    expect(at('home')).toBe(1)
+    expect(at('home', 'memo')).toBe(4)
+    expect(at('home', 'memo', 'leave')).toBe(6)
+  })
+  it('あとから足した絵を見ていなければ、その手前から（読み飛ばさない）', () => {
+    expect(at('home', 'leave')).toBe(1)
+  })
+  it('同じ絵がもう一度出る所は、別の絵として覚える（間を飛ばさない）', () => {
+    const twice: readonly SceneStep[] = [talk('home'), talk('memo'), talk('memo'), talk('home')]
+    expect(twice.map((_, i) => artKey(twice, i))).toEqual(['home', 'memo', 'memo', 'home-2'])
+    const seen = ['home', 'memo']
+    expect(resumeIndex(twice, (key) => seen.includes(key))).toBe(1)
+    expect(artKey(steps, 0)).toBeNull()
+  })
+  it('プロローグは、見始めたばかりなら最初から', () => {
+    expect(resumeIndex(sceneSteps({ kind: 'prologue' }), () => false)).toBe(0)
+  })
+})
+
+describe('道に立っているモンスター（onStage）', () => {
+  const say = (who: string, art: 'memo' | null = null): SceneStep => ({
+    kind: 'talk',
+    line: { who, text: 'あ' },
+    art,
+  })
+  it('話した子は、いそや地の文の番でも その場にいる。次の子が話すと替わる', () => {
+    const steps = [say('narration'), say('hitoden'), say('iso'), say('narration'), say('hasamin')]
+    expect(steps.map((_, i) => onStage(steps, i))).toEqual([
+      null,
+      'hitoden',
+      'hitoden',
+      'hitoden',
+      'hasamin',
+    ])
+  })
+  it('物語の1枚絵では立たせない（絵の中に描いてある）', () => {
+    const steps = [say('kumagon'), say('kumagon', 'memo'), say('iso', 'memo')]
+    expect(steps.map((_, i) => onStage(steps, i))).toEqual(['kumagon', null, null])
   })
 })
 
@@ -73,5 +194,16 @@ describe('glueRuby（ふりがなの前後で行を切らない）', () => {
   it('2回かけても同じ', () => {
     const once = glueRuby('お{父|とう}さんの {帽子|ぼうし}よ')
     expect(glueRuby(once)).toBe(once)
+  })
+})
+
+describe('storyText（漢字だけの表示では、分かち書きの空白を見せない）', () => {
+  it('空白は、幅のない「切ってよい印」になる。「！」「？」の後の空白は残る', () => {
+    expect(storyText('{森|もり}へ 歩く。 はい！ 行く', 'kanji')).toBe(
+      '{森|もり}\u2060へ\u200b歩く。\u200bはい！ 行く',
+    )
+  })
+  it('ふりがなの表示では、空白のまま', () => {
+    expect(storyText('いそは 行く', 'furigana')).toBe('いそは 行く')
   })
 })

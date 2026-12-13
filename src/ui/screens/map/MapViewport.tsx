@@ -21,6 +21,7 @@ import { useReducedMotion } from '../../effects/useReducedMotion.ts'
 import { MAP_INSETS } from '../../view/mapView.ts'
 import {
   clampPan,
+  easeInOut,
   focusOffset,
   glideAt,
   inertiaStep,
@@ -49,7 +50,14 @@ const MAX_SAMPLES = 8
 
 type Anim =
   | { readonly kind: 'inertia'; velocity: Vec; last: number }
-  | { readonly kind: 'glide'; readonly from: Vec; readonly to: Vec; readonly start: number }
+  | {
+      readonly kind: 'glide'
+      readonly from: Vec
+      readonly to: Vec
+      readonly start: number
+      /** 長い距離を見せるときの時間（なければ、ふだんの寄せる動き） */
+      readonly ms?: number
+    }
 
 type Drag = {
   readonly pointerId: number
@@ -68,6 +76,8 @@ export type MapViewportProps = {
   readonly memoryKey: string
   /** これが変わったら、その高さ（地図の高さに対する割合）へ寄せる（クリアした窓を閉じたとき） */
   readonly glideTo?: { readonly y: number; readonly key: string } | null
+  /** 物語の始まり：いちばん上を hold ミリ秒見せてから、glide ミリ秒かけて いまここ まで下りる。null に戻ると、すぐ いまここ へ（M22） */
+  readonly arrival?: { readonly hold: number; readonly glide: number } | null
   /** 地図の中身。幅（px）を受け取って描く */
   readonly children: (width: number) => ReactNode
   /** ［いまここへ］の中身（ボタンは窓が出す） */
@@ -144,7 +154,11 @@ export function MapViewport(props: MapViewportProps) {
         apply(step.offset)
         if (step.done) animRef.current = null
       } else {
-        const step = glideAt(anim.from, anim.to, now - anim.start)
+        const t = now - anim.start
+        const step =
+          anim.ms === undefined
+            ? glideAt(anim.from, anim.to, t)
+            : glideAt(anim.from, anim.to, t, anim.ms, easeInOut)
         apply(step.offset)
         if (step.done) animRef.current = null
       }
@@ -247,6 +261,33 @@ export function MapViewport(props: MapViewportProps) {
     if (glideKey === null || glideY === null || !placedRef.current) return
     glide(focusOn(glideY))
   }, [glideKey, glideY, glide, focusOn])
+
+  // 物語の始まり（M22）：いちばん上から、いまここ まで下りる。途中で終わりにしたら、すぐ いまここ へ
+  const arriveHold = props.arrival?.hold ?? null
+  const arriveGlide = props.arrival?.glide ?? null
+  useLayoutEffect(() => {
+    if (arriveHold === null || arriveGlide === null || !placedRef.current) return
+    const target = () => {
+      const y = focusYRef.current
+      return y === null ? offsetRef.current : focusOn(y)
+    }
+    if (!reduced) apply(clampPan({ x: 0, y: boundsRef.current.maxY }, boundsRef.current))
+    const timer = window.setTimeout(() => {
+      if (!reduced)
+        startAnim({
+          kind: 'glide',
+          from: offsetRef.current,
+          to: target(),
+          start: performance.now(),
+          ms: arriveGlide,
+        })
+    }, arriveHold)
+    return () => {
+      window.clearTimeout(timer)
+      stopAnim()
+      apply(target())
+    }
+  }, [arriveHold, arriveGlide, reduced, apply, focusOn, startAnim, stopAnim])
 
   // ホイール（passive にしないため addEventListener）
   useEffect(() => {

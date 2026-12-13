@@ -160,6 +160,11 @@ export function playSfx(id: SfxId, delayMs = 0): void {
   for (const tone of SFX[id]) playTone(audio, tone, start)
 }
 
+/** 効果音を鳴らしてよいときの AudioContext（物語の場面の音が使う。M22）。音がオフ・まだ鳴らせないなら null */
+export function sfxAudio(): AudioContext | null {
+  return sfxOn && audio !== null && audio.state === 'running' ? audio : null
+}
+
 // ---- BGM ----
 
 type Playing = {
@@ -171,6 +176,8 @@ type Playing = {
 let desired: BgmChoice = null
 /** 開発用のパネルで聞く曲（undefined なら使わない。null なら無音） */
 let override: TrackId | null | undefined
+/** 物語の静かな場面（hushBgm） */
+let hushed = false
 let current: Playing | null = null
 /** 書き出した波形（AudioContext ができる前にも作れるよう、波形のまま持つ） */
 const samples = new Map<TrackId, Float32Array>()
@@ -180,7 +187,7 @@ const buffers = new Map<TrackId, AudioBuffer>()
 const renders = new Map<TrackId, Promise<boolean>>()
 
 function wanted(): BgmChoice {
-  if (override === undefined) return desired
+  if (override === undefined) return hushed ? null : desired
   return override === null ? null : { id: override, delayMs: 0 }
 }
 
@@ -309,6 +316,12 @@ export function currentBgmId(): TrackId | null {
 /** 開発用：曲を選んで聞く（undefined で元に戻す）。本番の画面からは呼ばない */
 export function setBgmOverride(id: TrackId | null | undefined): void {
   override = id
+  reconcile()
+}
+
+/** 物語の静かな場面の間、曲を止める（M22）。場面が終わったら必ず false に戻す */
+export function hushBgm(on: boolean): void {
+  hushed = on
   reconcile()
 }
 

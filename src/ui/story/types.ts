@@ -16,7 +16,20 @@ export type StorySceneProps = {
   readonly ctx: GameContext
   readonly mode: DisplayMode
   readonly guard: StoryGuard
+  /** その絵を見たか（途中でやめた続きから始める。渡さなければ最初から） */
+  readonly seenArt?: (art: string) => boolean
+  /** 物語の1枚絵が出た */
+  readonly onArt?: (art: string) => void
   /** 最後まで見た・飛ばした（手紙のある場面は、手紙を閉じた後） */
+  readonly onDone: () => void
+}
+
+export type MapArrivalProps = {
+  /** 着いた土地（はじまりの森） */
+  readonly area: Area
+  readonly ctx: GameContext
+  readonly mode: DisplayMode
+  /** 演出が終わった・途中で押された */
   readonly onDone: () => void
 }
 
@@ -51,6 +64,8 @@ export type StoryUi = {
   readonly hasLetter: (areaId: string) => boolean
   /** 場面（プロローグ・エリアの入り口・道中・知恵比べ・ぬしの前） */
   readonly Scene: ComponentType<StorySceneProps>
+  /** プロローグの終わりから地図へ */
+  readonly MapArrival: ComponentType<MapArrivalProps>
   /** 手紙の一覧 */
   readonly LetterBook: ComponentType<LetterBookProps>
   /** 笛の絵と、胸の星 */
@@ -59,8 +74,13 @@ export type StoryUi = {
   readonly giftText: { readonly title: string; readonly line: string }
   /** 1回目の笛の結果の案内（星がまた光ったか・あと何こか） */
   readonly firstGuide: (full: boolean, need: number) => string
-  /** ぬしに勝った後の1枚（文がなければ null） */
-  readonly afterBoss: (area: Area, boss: Monster, mode: DisplayMode, art: ArtCatalog) => ReactNode
+  /** ぬしに勝った後の窓（1つが1枚。文がなければ空） */
+  readonly afterBoss: (
+    area: Area,
+    boss: Monster,
+    mode: DisplayMode,
+    art: ArtCatalog,
+  ) => readonly ReactNode[]
   /** はじめてのクリアの窓に足す1行（なければ null） */
   readonly mapLine: (areaId: string) => string | null
   /** 図鑑の「お父さんの書き込み」（なければ null） */

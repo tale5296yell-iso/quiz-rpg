@@ -141,14 +141,23 @@ export function isPointVisible(
   )
 }
 
-/** 寄せる動きの途中の位置（t は始めからの ms）。ゆっくり止まる（3次の ease-out） */
+/** ゆっくり始まり、ゆっくり止まる動き（長い距離を見せるとき） */
+export function easeInOut(p: number): number {
+  return p < 0.5 ? 4 * p ** 3 : 1 - (2 - 2 * p) ** 3 / 2
+}
+
+const easeOut = (p: number): number => 1 - (1 - p) ** 3
+
+/** 寄せる動きの途中の位置（t は始めからの ms）。ふだんは、ゆっくり止まる（3次の ease-out） */
 export function glideAt(
   from: Vec,
   to: Vec,
   t: number,
+  ms: number = GLIDE_MS,
+  ease: (p: number) => number = easeOut,
 ): { readonly offset: Vec; readonly done: boolean } {
-  const p = clamp(t / GLIDE_MS, 0, 1)
-  const e = 1 - (1 - p) ** 3
+  const p = clamp(t / ms, 0, 1)
+  const e = ease(p)
   return {
     offset: { x: from.x + (to.x - from.x) * e, y: from.y + (to.y - from.y) * e },
     done: p >= 1,

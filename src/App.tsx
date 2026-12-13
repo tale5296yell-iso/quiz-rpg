@@ -64,9 +64,11 @@ import type { StoryUi } from './ui/story/types.ts'
 import { areaArtUrls } from './ui/view/artView.ts'
 import {
   battleScene,
+  endingScene,
   entryScene,
   letterTip,
   mapTop,
+  prologueArtTip,
   prologueScene,
   roadBefore,
   type StoryScene,
@@ -134,6 +136,8 @@ export function App() {
   } | null>(null)
   /** メニューの［はじまりの お話］で、プロローグを見返している */
   const [replay, setReplay] = useState(false)
+  /** プロローグを見終えて、地図へ下りてくる演出の間（M22） */
+  const [arriving, setArriving] = useState(false)
 
   // 保存先（M4 の 2.2）。起動の effect が開き、保存の effect が使う
   const storeRef = useRef<SaveStore | null>(null)
@@ -267,13 +271,19 @@ export function App() {
     (screen === 'map' || screen === 'stages') &&
     firstWhistlePrompt(save, ctx)
   const prologue = story !== null && save !== null && onMap ? prologueScene(save, story.has) : null
-  const top = mapTop({ prologue: prologue !== null && whistle === null, gift: giftReady })
+  const ending = story !== null && save !== null && onMap ? endingScene(save, story.has) : null
+  const top = mapTop({
+    prologue: prologue !== null && whistle === null,
+    ending: ending !== null && whistle === null,
+    gift: giftReady,
+  })
   const storyScene = ((): StoryScene | null => {
     if (story === null || save === null || ctx === null) return null
     if (replay) return { kind: 'prologue' }
     if (held !== null) return held.scene
     if (whistle !== null) return null
     if (top === 'prologue') return prologue
+    if (top === 'ending') return ending
     if (top === 'gift') return null
     if (screen === 'stages' && state.stageAreaId !== null)
       return entryScene(save, state.stageAreaId, story.has)
@@ -282,10 +292,11 @@ export function App() {
       return battleScene(save, playKey(save), state.storySeenKey, story.has)
     return null
   })()
-  const gift = top === 'gift'
+  const gift = top === 'gift' && !arriving
+  const firstArea = ctx?.content.areas[0]
   const storyId = sceneId(storyScene)
   // 場面が出た直後と閉じた直後も、入力を少し止める（連打が下の4択や［次へ］に当たらないように。D2）
-  const scene = `${sceneKey(state, screen, playback.playing)}:${replay ? 'replay' : storyId}`
+  const scene = `${sceneKey(state, screen, playback.playing)}:${replay ? 'replay' : storyId}:${arriving ? 'arriving' : '-'}`
   const guard = useInputGuard(scene, playback.playing, inputGuardMs(state, screen))
   // 画面の切り替えの演出（ボタンの行動は、今の画面を覆ってから送る）
   const reduced = useReducedMotion()
@@ -317,11 +328,13 @@ export function App() {
     const letter =
       storyScene.kind === 'boss' && storyScene.first ? [letterTip(storyScene.areaId)] : []
     if (tip !== null) dispatch({ type: 'storySeen', tips: [tip, ...letter], now })
+    if (storyScene.kind === 'prologue') setArriving(true)
     if (storyScene.kind === 'boss' || storyScene.kind === 'tutorial')
       dispatch({ type: 'storyPlayed', key: playKey(save) })
     if (held !== null) {
       setHeld(null)
-      dispatch(held.action)
+      // 会話の背景と、歩きだす道は同じ絵。暗転をはさまず、そのまま続ける
+      transition.cut(held.action)
     }
   }
   // 物語のない版は、今までと同じ（描画のたびに変わらない）関数を渡す。変わると、画面のタイマーがやり直しになる
@@ -359,7 +372,8 @@ export function App() {
       fixedSeed: dev.seed,
       showQuestionId: dev.debug || state.device.showQuestionId,
       story,
-      storyOpen: storyScene !== null,
+      storyOpen: storyScene !== null || arriving,
+      arriving,
     }
     switch (screen) {
       case 'title':
@@ -434,9 +448,11 @@ export function App() {
           onClick={playback.tap}
         />
       ) : null}
-      {gift && save !== null ? (
+      {gift && save !== null && ctx !== null ? (
         <WhistleGift
+          ctx={ctx}
           mode={mode}
+          guard={guard}
           story={story}
           onBlow={guard(() =>
             sendGame(dispatch, save, [
@@ -473,7 +489,23 @@ export function App() {
           ctx={ctx}
           mode={mode}
           guard={guard}
+          {...(storyScene.kind === 'prologue' && !replay && save !== null
+            ? {
+                // 途中でアプリを閉じても、見ていた絵のはじめから（もう一度見るときは、最初から）
+                seenArt: (art: string) => save.tutorial.seenTips.includes(prologueArtTip(art)),
+                onArt: (art: string) =>
+                  dispatch({ type: 'storySeen', tips: [prologueArtTip(art)], now: Date.now() }),
+              }
+            : {})}
           onDone={onSceneDone}
+        />
+      ) : null}
+      {story !== null && arriving && ctx !== null && firstArea !== undefined ? (
+        <story.MapArrival
+          area={firstArea}
+          ctx={ctx}
+          mode={mode}
+          onDone={() => setArriving(false)}
         />
       ) : null}
       {state.content.status === 'ready' ? (

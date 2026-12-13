@@ -1,52 +1,204 @@
-// 場面を、出す順の並び（会話の窓と手紙）にする（M22 の D2・D4）。純粋関数。
+// 場面を、出す順の並び（会話の窓・暗い画面の文・手紙）にする（M22 の D2・D4）。純粋関数。
 
 import {
   PROLOGUE,
+  STORY_BEFORE_WHISTLE,
   STORY_CHAPTERS,
   STORY_TUTORIAL,
+  type StoryArt,
+  type StoryCue,
   type StoryLetter,
+  type StoryLight,
   type StoryLine,
+  type StoryPage,
+  type StorySound,
+  type StoryView,
 } from '../text/story.ts'
 import type { StoryScene } from '../ui/view/storyView.ts'
 
-export type SceneStep =
-  | {
-      readonly kind: 'talk'
-      readonly line: StoryLine /** 紙芝居の何枚目か */
-      readonly page: number
-    }
-  | { readonly kind: 'letter'; readonly letter: StoryLetter }
+/** 絵の見せ方と音（story.ts の StoryPage・StoryLine） */
+type Look = {
+  readonly view?: StoryView
+  readonly quiet?: true
+  readonly sound?: StorySound
+  readonly cue?: StoryCue
+  readonly light?: StoryLight
+}
+export type SceneStep = Look &
+  /** 会話の窓。art は物語の1枚絵（なければ、その場面のステージの道の絵） */
+  (
+    | { readonly kind: 'talk'; readonly line: StoryLine; readonly art: StoryArt | null }
+    /** 窓を出さず、絵だけを見せる間（ms で次へ。押しても次へ） */
+    | {
+        readonly kind: 'still'
+        readonly art: StoryArt
+        readonly ms: number
+        readonly title: boolean
+        /** 絵が消えていく色 */
+        readonly veil: 'white' | 'black' | null
+        readonly letters: readonly StoryLetter[]
+      }
+    /** 暗い画面の真ん中に、文だけ（プロローグの はじめと、時がたったとき） */
+    | { readonly kind: 'card'; readonly line: StoryLine }
+    | { readonly kind: 'letter'; readonly letter: StoryLetter }
+  )
 
-const talk = (lines: readonly StoryLine[], page = 0): SceneStep[] =>
-  lines.map((line) => ({ kind: 'talk', line, page }))
+const talk = (
+  lines: readonly StoryLine[],
+  art: StoryArt | null = null,
+  look: Look = {},
+): SceneStep[] =>
+  lines.map((line) => {
+    const { quiet, cue, light } = line
+    const own: Look = {
+      ...look,
+      ...(quiet && { quiet }),
+      ...(cue && { cue }),
+      ...(light && { light }),
+    }
+    return line.dark === true ? { kind: 'card', line, ...own } : { kind: 'talk', line, art, ...own }
+  })
+
+/** letters：並べて見せる手紙（章の終わりで、それまでに読んだもの） */
+const pages = (list: readonly StoryPage[], letters: readonly StoryLetter[] = []): SceneStep[] =>
+  list.flatMap(({ art, lines, view, quiet, sound, cue, still, show }) => {
+    const look: Look = { ...(view && { view }), ...(quiet && { quiet }), ...(sound && { sound }) }
+    // 1回だけの音は、場面が出た所で鳴らす
+    const first = (steps: SceneStep[]): SceneStep[] =>
+      cue === undefined ? steps : steps.map((step, i) => (i === 0 ? { ...step, cue } : step))
+    if (art === 'card') return first(lines.map((line) => ({ kind: 'card', line, ...look })))
+    const silent: SceneStep[] =
+      still === undefined
+        ? []
+        : [
+            {
+              kind: 'still',
+              art,
+              ms: still,
+              title: show === 'title',
+              veil: show === 'white' || show === 'black' ? show : null,
+              letters: show === 'letters' ? letters : [],
+              ...look,
+            },
+          ]
+    return first([...silent, ...talk(lines, art, look)])
+  })
+
+/** その章までの手紙（章の順） */
+function lettersUntil(areaId: string): readonly StoryLetter[] {
+  const ids = Object.keys(STORY_CHAPTERS)
+  return ids.slice(0, ids.indexOf(areaId) + 1).flatMap((id) => STORY_CHAPTERS[id]?.letter ?? [])
+}
 
 export function sceneSteps(scene: StoryScene): readonly SceneStep[] {
-  if (scene.kind === 'prologue') return PROLOGUE.flatMap((lines, page) => talk(lines, page))
+  if (scene.kind === 'prologue') return pages(PROLOGUE)
+  if (scene.kind === 'whistle') return talk(STORY_BEFORE_WHISTLE)
   if (scene.kind === 'tutorial') return talk(STORY_TUTORIAL[scene.part])
   const chapter = STORY_CHAPTERS[scene.areaId]
   if (chapter === undefined) return []
   switch (scene.kind) {
     case 'entry':
-      return talk(chapter.entry)
-    case 'road': {
-      const line = chapter.road[scene.stageIndex] ?? null
-      return line === null ? [] : talk([line])
-    }
+      return talk(chapter.entry, null, chapter.entrySound && { sound: chapter.entrySound })
+    case 'road':
+      return talk(chapter.road[scene.stageIndex] ?? [])
     case 'boss':
       return scene.first
         ? [
             ...talk(chapter.boss),
-            { kind: 'letter', letter: chapter.letter },
-            ...talk([chapter.afterLetter]),
+            // 静かなまま渡された手紙は、曲のないまま読む
+            {
+              kind: 'letter',
+              letter: chapter.letter,
+              cue: 'paper',
+              ...(chapter.boss.at(-1)?.quiet && { quiet: true }),
+            },
+            ...talk(chapter.afterLetter),
           ]
         : talk([chapter.bossShort])
+    case 'ending':
+      return pages(chapter.ending, lettersUntil(scene.areaId))
   }
+}
+
+/** 画面に立たない話し手（地の文と人。人は描かない） */
+const UNSEEN: ReadonlySet<string> = new Set(['narration', 'iso', 'mother', 'father'])
+
+/**
+ * その窓で道に立っているモンスター（いちばん最近に話した子）。いそや地の文の番でも、その場にいる。
+ * まだだれも話していない・物語の1枚絵（絵の中に描いてある）なら null
+ */
+export function onStage(steps: readonly SceneStep[], index: number): string | null {
+  for (let i = index; i >= 0; i--) {
+    const step = steps[i]
+    if (step?.kind !== 'talk' || step.art !== null) return null
+    if (!UNSEEN.has(step.line.who)) return step.line.who
+  }
+  return null
+}
+
+/** 会話の後に歩きだす場面（別れてから進む間を入れる。すぐ戦闘や窓に続く場面には入れない） */
+export const walksOn = (scene: StoryScene): boolean =>
+  scene.kind === 'entry' || scene.kind === 'road'
+
+/**
+ * 途中でやめた続き：見た印のある、いちばん先の絵のはじめの窓（なければ最初から）。
+ * 絵の名前で覚えるので、文が変わっても壊れない
+ */
+export function resumeIndex(steps: readonly SceneStep[], seen: (key: string) => boolean): number {
+  const starts = artStarts(steps)
+  // まだ見ていない絵の手前まで
+  const unseen = starts.findIndex(({ key }) => !seen(key))
+  const last = unseen === -1 ? starts.at(-1) : starts[unseen - 1]
+  return last?.index ?? 0
+}
+
+/** その窓の絵の印の名前（絵の名前。同じ絵が離れてもう一度出たら home-2 のように分ける）。絵がなければ null */
+export function artKey(steps: readonly SceneStep[], index: number): string | null {
+  if (artOf(steps[index]) === null) return null
+  return artStarts(steps).findLast((s) => s.index <= index)?.key ?? null
+}
+
+/** その窓の物語の1枚絵（なければ null） */
+export function artOf(step: SceneStep | undefined): StoryArt | null {
+  return step?.kind === 'talk' || step?.kind === 'still' ? step.art : null
+}
+
+/** その窓の、部屋に さす光（印の付いた いちばん近い窓から続く。なければ null） */
+export function lightOf(steps: readonly SceneStep[], index: number): StoryLight | null {
+  return steps.slice(0, index + 1).findLast((s) => s.light !== undefined)?.light ?? null
+}
+
+/** 絵が白や黒に消えていった、すぐ後の窓か */
+export function veilBefore(steps: readonly SceneStep[], index: number): 'white' | 'black' | null {
+  const before = steps[index - 1]
+  return before?.kind === 'still' ? before.veil : null
+}
+
+/** 夜明けの線の明るさ（0〜）：dawn の絵が続いて何窓目か */
+export function dawnLevel(steps: readonly SceneStep[], index: number): number {
+  let level = 0
+  while (artOf(steps[index - level - 1]) === 'dawn') level++
+  return level
+}
+
+/** 絵が切り替わる窓（カードをはさんだ後も、切り替わり） */
+function artStarts(
+  steps: readonly SceneStep[],
+): readonly { readonly index: number; readonly key: string }[] {
+  const times = new Map<StoryArt, number>()
+  return steps.flatMap((step, index) => {
+    const art = artOf(step)
+    if (art === null || artOf(steps[index - 1]) === art) return []
+    const n = (times.get(art) ?? 0) + 1
+    times.set(art, n)
+    return [{ index, key: n === 1 ? art : `${art}-${n}` }]
+  })
 }
 
 /** ［とばす］を出すか：2窓以上。キノコンの会話は飛ばせない（story.md 5章） */
 export function canSkip(scene: StoryScene): boolean {
   if (scene.kind === 'tutorial') return false
-  return sceneSteps(scene).filter((s) => s.kind === 'talk').length >= 2
+  return sceneSteps(scene).filter((s) => s.kind !== 'letter').length >= 2
 }
 
 /** 飛ばした先：手紙がまだなら手紙（必ず1回は開く）、なければ終わり（null） */

@@ -70,10 +70,12 @@ export const ManifestSchema = z.strictObject({
   ),
   /**
    * 物語の絵（プロローグの紙芝居。M22 の D6）。切り抜かずに縮めて src/story/assets に書く。
-   * src/assets/art に置くと本番に入るので分ける。名前は prologue- で始める（check-dist が本番に混ざっていないか見分ける）
+   * src/assets/art に置くと本番に入るので分ける。名前は prologue- か story- で始める（check-dist が本番に混ざっていないか見分ける）
    */
   story: z
-    .array(z.strictObject({ name: z.string().regex(/^prologue-\d+$/), raw: rawFile }))
+    .array(
+      z.strictObject({ name: z.string().regex(/^(?:prologue|story)-[a-z0-9-]+$/), raw: rawFile }),
+    )
     .default([]),
 })
 export type Manifest = z.infer<typeof ManifestSchema>

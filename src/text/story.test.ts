@@ -9,31 +9,39 @@ import { fill } from './entry.ts'
 import { countLines, TEXT_LAYOUT, type TextKind } from './layout.ts'
 import {
   PROLOGUE,
+  STORY_BEFORE_WHISTLE,
   STORY_CHAPTERS,
   STORY_LABEL,
   STORY_TUTORIAL,
   STORY_WHISTLE,
   type StoryLine,
+  type StoryPage,
 } from './story.ts'
 import { STORY_ZUKAN } from './storyZukan.ts'
 
 type Item = { readonly key: string; readonly kind: TextKind; readonly text: string }
 
-const talk = (key: string, lines: readonly (StoryLine | null)[]): Item[] =>
-  lines.flatMap((l, i) => (l === null ? [] : [{ key: `${key}.${i}`, kind: 'talk', text: l.text }]))
+const talk = (key: string, lines: readonly StoryLine[]): Item[] =>
+  lines.map((l, i) => ({ key: `${key}.${i}`, kind: 'talk', text: l.text }))
+const pages = (key: string, list: readonly StoryPage[]): Item[] =>
+  list.flatMap((page, i) => talk(`${key}.${i}.${page.art}`, page.lines))
 
 const LABEL_KIND: Partial<Record<keyof typeof STORY_LABEL, TextKind>> = {
   nextLetter: 'bubble',
   letterGot: 'bubble',
 }
 const ITEMS: readonly Item[] = [
-  ...PROLOGUE.flatMap((page, i) => talk(`prologue.${i}`, page)),
+  ...pages('prologue', PROLOGUE),
+  ...talk('beforeWhistle', STORY_BEFORE_WHISTLE),
   ...Object.entries(STORY_TUTORIAL).flatMap(([k, lines]) => talk(`tutorial.${k}`, lines)),
   ...Object.entries(STORY_CHAPTERS).flatMap(([id, c]) => [
     ...talk(`${id}.entry`, c.entry),
-    ...talk(`${id}.road`, c.road),
+    ...c.road.flatMap((lines, i) => talk(`${id}.road.${i}`, lines)),
     ...talk(`${id}.boss`, c.boss),
-    ...talk(`${id}.single`, [c.afterLetter, c.bossShort, c.after]),
+    ...talk(`${id}.afterLetter`, c.afterLetter),
+    ...talk(`${id}.bossShort`, [c.bossShort]),
+    ...talk(`${id}.after`, c.after),
+    ...pages(`${id}.ending`, c.ending),
     { key: `${id}.map`, kind: 'bubble' as const, text: c.map },
     ...c.letter.lines.map((text, i) => ({
       key: `${id}.letter.${i}`,
@@ -42,7 +50,7 @@ const ITEMS: readonly Item[] = [
     })),
   ]),
   { key: 'whistle.title', kind: 'bubble', text: STORY_WHISTLE.giftTitle },
-  { key: 'whistle.line', kind: 'note', text: STORY_WHISTLE.giftLine },
+  { key: 'whistle.line', kind: 'talk', text: STORY_WHISTLE.giftLine },
   { key: 'whistle.need', kind: 'note', text: fill(STORY_WHISTLE.guideNeed, { n: 40 }) },
   { key: 'whistle.full', kind: 'note', text: STORY_WHISTLE.guideFull },
   ...Object.entries(STORY_LABEL).map(([k, text]) => ({
@@ -80,8 +88,9 @@ describe('物語の文', () => {
   })
 
   it('物語で使わない言葉（戦う・倒す・攻撃・ケガ・倒れる）がない（story.md 2章）', () => {
+    // 「帽子掛けだけが」の「けが」は別の語
     const banned =
-      /戦[うわいっえ]|たたか|倒[すれさしせ]|たお[すれしさ]|攻撃|こうげき|ケガ|けが|怪我/
+      /戦[うわいっえ]|たたか|倒[すれさしせ]|たお[すれしさ]|攻撃|こうげき|ケガ|(?<!だ)けが|怪我/
     const hits = [...ITEMS, ...ZUKAN].filter(({ text }) => {
       const parsed = parseFurigana(text)
       const ruby = parsed.ok ? parsed.segs.map((s) => ('ruby' in s ? s.ruby : s.t)).join('') : ''
@@ -94,15 +103,13 @@ describe('物語の文', () => {
 describe('章の中身', () => {
   const baseIdOf = (id: string) => monstersJson.find((m) => m.id === id)?.baseId
 
-  it('遊べるエリアには、すべて章がある（森のほかは入り口の場面も）', () => {
+  it('遊べるエリアには、すべて章がある', () => {
     for (const area of areasJson) {
       const c = STORY_CHAPTERS[area.id]
       expect(c, area.id).toBeDefined()
       if (c === undefined) continue
-      if (area.id !== 'forest') expect(c.entry.length, area.id).toBeGreaterThan(0)
-      expect(c.entry.length, area.id).toBeLessThanOrEqual(2)
+      expect(c.entry.length, area.id).toBeGreaterThan(0)
       expect(c.road.length, area.id).toBeLessThanOrEqual(area.stages.length)
-      expect(c.boss.length, area.id).toBeLessThanOrEqual(4)
       expect(c.letter.lines.at(-1), area.id).toBe('{父|ちち}より')
     }
   })
@@ -114,7 +121,7 @@ describe('章の中身', () => {
       const boss = baseIdOf(area.bossId)
       expect(last?.who, area.id).toBe(boss)
       expect(toPlainText(last?.text ?? ''), area.id).toContain('預かった 手紙')
-      for (const line of [c?.afterLetter, c?.bossShort, c?.after])
+      for (const line of [c?.afterLetter.at(-1), c?.bossShort, c?.after[0]])
         expect(line?.who, area.id).toBe(boss)
     }
   })
@@ -128,8 +135,18 @@ describe('章の中身', () => {
           .flatMap((s) => ('monsterIds' in s ? (s.monsterIds as string[]) : []))
           .map(baseIdOf),
       ])
-      for (const line of [...(c?.entry ?? []), ...(c?.road ?? []), ...(c?.boss ?? [])]) {
-        if (line === null || ['narration', 'iso', 'mother'].includes(line.who)) continue
+      const lines = [
+        ...(c?.entry ?? []),
+        ...(c?.road.flat() ?? []),
+        ...(c?.boss ?? []),
+        ...(c?.afterLetter ?? []),
+        ...(c?.after ?? []),
+        ...(c?.ending.flatMap((p) => p.lines) ?? []),
+      ]
+      for (const line of lines) {
+        if (['narration', 'iso'].includes(line.who)) continue
+        // 最初の仲間のキノコンは、どの土地でも話してよい
+        if (line.who === 'kinokon') continue
         expect(here.has(line.who), `${area.id}: ${line.who}`).toBe(true)
       }
     }

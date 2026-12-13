@@ -9,14 +9,14 @@ import type { OutcomeView } from './outcomeView.ts'
 
 export type ClearPage = 'win' | 'gains' | 'story' | 'spell' | 'again'
 
-/** 出す枚と順。story は物語の1枚（ぬしの「まいった！」。はじめてのクリアだけ。M22 の D3 の E） */
+/** 出す枚と順。story は物語の窓の数（ぬしの「まいった！」から。はじめてのクリアだけ。M22 の D3 の E） */
 export function clearPages(
   view: Pick<OutcomeView, 'cleared' | 'spellsLearned'>,
-  story = false,
+  story = 0,
 ): readonly ClearPage[] {
   const spell: readonly ClearPage[] = view.spellsLearned.length > 0 ? ['spell'] : []
   return view.cleared?.firstClear === true
-    ? ['win', 'gains', ...(story ? (['story'] as const) : []), ...spell]
+    ? ['win', 'gains', ...Array.from({ length: story }, () => 'story' as const), ...spell]
     : ['again', ...spell]
 }
 

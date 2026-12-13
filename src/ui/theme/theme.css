@@ -1305,6 +1305,12 @@
     opacity: 0;
   }
 }
+/* 文字送り（TypeText）：字の場所は はじめから決まっていて、順に見えるようになる */
+/* ruby の opacity は rt に効かないので、ふりがなにも同じ時間で付ける */
+.type-run .type-ch,
+.type-run .type-ch rt {
+  animation: q-fade 0.11s linear var(--at) both;
+}
 @keyframes q-row-in {
   from {
     opacity: 0;

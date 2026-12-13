@@ -44,7 +44,7 @@ import {
   tileLoadOrder,
   worldMap,
 } from '../../view/mapView.ts'
-import { letterTip, receivedLetters } from '../../view/storyView.ts'
+import { ARRIVAL_MS, letterTip, receivedLetters } from '../../view/storyView.ts'
 import { hasTrainingMark, pendingTrainingOpen, trainingForms } from '../../view/trainingView.ts'
 import type { PlayProps } from '../shared.ts'
 import { AreaSheetWindow, themeOf } from './AreaSheet.tsx'
@@ -74,7 +74,17 @@ export type MapScreenProps = PlayProps & {
 }
 
 export function MapScreen(props: MapScreenProps) {
-  const { state, save, ctx, dispatch, guard, story, storyOpen, justCleared = false } = props
+  const {
+    state,
+    save,
+    ctx,
+    dispatch,
+    guard,
+    story,
+    storyOpen,
+    arriving,
+    justCleared = false,
+  } = props
   const mode = save.profile.display
   const [selected, setSelected] = useState<string | null>(null)
   const [afterClear, setAfterClear] = useState<string | null>(null)
@@ -268,6 +278,7 @@ export function MapScreen(props: MapScreenProps) {
           focusY={hereSpot?.pos?.[1] ?? null}
           memoryKey={save.id}
           glideTo={glideTo}
+          arrival={arriving ? ARRIVAL_MS : null}
           label={toPlainText(say(MAP.heading))}
           hereAria={toPlainText(say(MAP.backToHere))}
           hereLabel={
@@ -423,7 +434,7 @@ export function MapScreen(props: MapScreenProps) {
           sheet={openSheet}
           onClose={guard(() => setSelected(null))}
         />
-      ) : firstClear && clearedArea !== undefined ? (
+      ) : storyOpen ? null : firstClear && clearedArea !== undefined ? (
         // クリアした直後（D6）：地図の上に1回だけ。［閉じる］で地図（route を map に）
         <div className="sheetm-wrap">
           <Window className="sheetm" crest>

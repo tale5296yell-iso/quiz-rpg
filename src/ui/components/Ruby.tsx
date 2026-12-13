@@ -18,7 +18,7 @@ export type RubyProps = {
  * 「★を」の★と助詞の間で行を切らない。★は記号なので、word-break: keep-all でも後ろで切れてしまう。
  * 間に、幅のない「切らない印」（U+2060）を入れる
  */
-function glueStar(text: string): string {
+export function glueStar(text: string): string {
   return text.replace(/★(?=[ぁ-ん])/g, '★\u2060')
 }
 

@@ -55,8 +55,8 @@ export const STORY_MARKERS_BY_FILE: Readonly<Record<string, readonly string[]>> 
   'src/story/LetterPaper.tsx': ['lt-ink-'],
 }
 export const STORY_MARKERS: readonly string[] = Object.values(STORY_MARKERS_BY_FILE).flat()
-/** 物語の書体と紙芝居の絵のファイル（assets/letter-xxxx.woff2・assets/prologue-1-xxxx.webp） */
-const STORY_FILE = /(?:^|\/)(?:letter|prologue)-[^/]*\.(?:woff2|webp)$/
+/** 物語の書体と1枚絵のファイル（assets/letter-xxxx.woff2・assets/prologue-1-xxxx.webp） */
+const STORY_FILE = /(?:^|\/)(?:letter|prologue|story)-[^/]*\.(?:woff2|webp)$/
 
 /** テストでしか使わないライブラリ（fake-indexeddb）にしかない文字列（M4 の C13） */
 export const TEST_ONLY_MARKERS: readonly string[] = ['internal structured cloning algorithm']

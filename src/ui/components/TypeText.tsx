@@ -1,12 +1,14 @@
-// 文字送りの表示（M9 の D3）。何単位まで出すかは typewriter.ts の純粋関数が決め、ここは時間を進めて描くだけ。
+// 文字送りの表示（M9 の D3。M22 で作り直した）。
+// 全文を はじめから置いて場所を決め、1字ずつ順に見えるようにする（CSS の animation-delay）。
+// 出た分だけを描くと、行の端で「いつ」まで出た語が、次の字で次の行へ飛び移って見える（いその指摘 2026-12-14）。
 // startedAt（performance.now の値）を渡すと、その時刻からの経過で出す（cue の文。全文を出すタップは playback が持つ）。
-// 渡さなければ、描き始めた時刻から出す（cue のない「どの ジャンルで たたかう？」）。
+// 渡さなければ、描き始めた時刻から出す。文が変わるときは、呼ぶ側が key を変えて作り直す。
 
-import { useEffect, useState } from 'react'
+import { type CSSProperties, useState } from 'react'
 import type { DisplayMode } from '../../game/types.ts'
 import { useReducedMotion } from '../effects/useReducedMotion.ts'
-import { partialText, typeUnits, visibleUnits } from '../view/typewriter.ts'
-import { Ruby } from './Ruby.tsx'
+import { typeUnits } from '../view/typewriter.ts'
+import { glueStar, Ruby } from './Ruby.tsx'
 
 export type TypeTextProps = {
   readonly text: string
@@ -15,34 +17,50 @@ export type TypeTextProps = {
   readonly revealed?: boolean
 }
 
+const startAt = (ms: number) => ({ '--at': `${Math.round(ms)}ms` }) as CSSProperties
+
 export function TypeText({ text, mode, startedAt, revealed = false }: TypeTextProps) {
   const reduced = useReducedMotion()
-  const [ownStart] = useState(() => performance.now())
-  const start = startedAt ?? ownStart
-  const [now, setNow] = useState(() => performance.now())
-  const total = typeUnits(text).length
-  const shown = visibleUnits(text, now - start, revealed, reduced)
-  const done = shown >= total
-
-  useEffect(() => {
-    if (done) return
-    let frame = 0
-    const tick = () => {
-      setNow(performance.now())
-      frame = window.requestAnimationFrame(tick)
+  /** 描き始めたときに、もう過ぎていた時間 */
+  const [passed] = useState(() =>
+    startedAt === undefined ? 0 : Math.max(0, performance.now() - startedAt),
+  )
+  const units = typeUnits(glueStar(text))
+  const furigana = mode !== 'kanji' && units.some((u) => u.ruby !== null)
+  const body = units.map((unit, i) => {
+    // 文が変わるときは部品ごと作り直すので、同じ位置の字は いつも同じ（index を key にしてよい）
+    const key = i
+    if (unit.ruby === null || !furigana) {
+      // ふりがなを出さないときは、漢字の塊も1字ずつ
+      const chars = [...unit.text]
+      return chars.map((ch, c) => (
+        <span
+          // biome-ignore lint/suspicious/noArrayIndexKey: 同じ位置の字は いつも同じ
+          key={`${key}-${c}`}
+          className="type-ch"
+          style={startAt(unit.at + (unit.ms * c) / chars.length - passed)}
+        >
+          {ch}
+        </span>
+      ))
     }
-    frame = window.requestAnimationFrame(tick)
-    return () => window.cancelAnimationFrame(frame)
-  }, [done])
-
+    return (
+      <ruby key={key} className="type-ch" style={startAt(unit.at - passed)}>
+        {unit.text}
+        <rp>(</rp>
+        <rt>{unit.ruby}</rt>
+        <rp>)</rp>
+      </ruby>
+    )
+  })
   return (
     <>
       {/* 読み上げには全文を渡し、見た目だけ文字を送る */}
       <span className="sr-only">
         <Ruby text={text} mode={mode} />
       </span>
-      <span aria-hidden="true">
-        <Ruby text={done ? text : partialText(text, shown)} mode={mode} />
+      <span aria-hidden="true" className={revealed || reduced ? undefined : 'type-run'}>
+        {furigana ? <bdi>{body}</bdi> : body}
       </span>
     </>
   )

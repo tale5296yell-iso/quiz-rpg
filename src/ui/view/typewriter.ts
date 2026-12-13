@@ -9,21 +9,35 @@ export const TYPE_CHAR_MS = 26
 /** 空白の間隔（分かち書きの区切りは短く） */
 export const TYPE_SPACE_MS = 10
 
-type Unit = { readonly source: string; readonly ms: number }
+/** 出す単位。at は、文の始めから見え始めるまでの時間（ミリ秒） */
+export type TypeUnit = {
+  readonly text: string
+  readonly ruby: string | null
+  readonly ms: number
+  readonly at: number
+}
 
-/** 出す単位（記法の元の文字列と、出すのにかかる時間）。記法が壊れていれば全体を1単位にする */
-export function typeUnits(text: string): readonly Unit[] {
+/** 幅のない印（行を切る・切らない）。見えないので時間を使わない */
+const NO_WIDTH = /^[\u200b\u2060]$/
+
+function unitMs(ch: string): number {
+  if (NO_WIDTH.test(ch)) return 0
+  return ch === ' ' || ch === '　' ? TYPE_SPACE_MS : TYPE_CHAR_MS
+}
+
+/** 出す単位の並び。記法が壊れていれば全体を1単位にする。漢字の塊は、字の数だけ時間をかける（出る速さをそろえる） */
+export function typeUnits(text: string): readonly TypeUnit[] {
   const parsed = parseFurigana(text)
-  if (!parsed.ok) return [{ source: text, ms: 0 }]
-  const units: Unit[] = []
+  if (!parsed.ok) return [{ text, ruby: null, ms: 0, at: 0 }]
+  const units: TypeUnit[] = []
+  let at = 0
+  const push = (unit: string, ruby: string | null, ms: number) => {
+    units.push({ text: unit, ruby, ms, at })
+    at += ms
+  }
   for (const seg of parsed.segs) {
-    if (isRubySeg(seg)) {
-      units.push({ source: `{${seg.base}|${seg.ruby}}`, ms: TYPE_CHAR_MS })
-      continue
-    }
-    for (const ch of seg.t) {
-      units.push({ source: ch, ms: ch === ' ' || ch === '　' ? TYPE_SPACE_MS : TYPE_CHAR_MS })
-    }
+    if (isRubySeg(seg)) push(seg.base, seg.ruby, TYPE_CHAR_MS * [...seg.base].length)
+    else for (const ch of seg.t) push(ch, null, unitMs(ch))
   }
   return units
 }
@@ -32,38 +46,4 @@ export function typeUnits(text: string): readonly Unit[] {
 export function typeDurationMs(text: string, reduced: boolean): number {
   if (reduced) return 0
   return typeUnits(text).reduce((sum, u) => sum + u.ms, 0)
-}
-
-/**
- * 出している単位の数。全文を出した（revealed）・動きを減らす設定・時間が来た、なら全部
- */
-export function visibleUnits(
-  text: string,
-  elapsedMs: number,
-  revealed: boolean,
-  reduced: boolean,
-): number {
-  const units = typeUnits(text)
-  if (revealed || reduced) return units.length
-  let time = 0
-  let count = 0
-  for (const unit of units) {
-    time += unit.ms
-    if (time > elapsedMs) break
-    count += 1
-  }
-  return count
-}
-
-/** 先頭から n 単位までの、ふりがな記法の文字列 */
-export function partialText(text: string, count: number): string {
-  return typeUnits(text)
-    .slice(0, Math.max(0, count))
-    .map((u) => u.source)
-    .join('')
-}
-
-/** 全文を出し終えたか */
-export function isFullyTyped(text: string, elapsedMs: number, revealed: boolean, reduced: boolean) {
-  return visibleUnits(text, elapsedMs, revealed, reduced) >= typeUnits(text).length
 }

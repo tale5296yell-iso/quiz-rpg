@@ -19,6 +19,7 @@ import { appReducer } from '../state/appReducer.ts'
 import { currentSave, playKey } from '../state/appState.ts'
 import {
   battleScene,
+  endingScene,
   entryScene,
   letterTip,
   mapTop,
@@ -144,6 +145,23 @@ describe('戦闘の上の場面（キノコン・D）', () => {
   })
 })
 
+describe('章の終わり', () => {
+  it('ぬしの前の物語を見て勝ったエリアで、見るまで出す（アプリを閉じても残る）', () => {
+    const save = veteran()
+    const cleared: Save = { ...save, progress: { ...save.progress, clearedAreaIds: ['forest'] } }
+    expect(endingScene(withTips(save, ['story:forest:boss']), all)).toBeNull()
+    const won = withTips(cleared, ['story:forest:boss'])
+    expect(endingScene(won, all)).toEqual({ kind: 'ending', areaId: 'forest' })
+    expect(endingScene(won, none)).toBeNull()
+    expect(endingScene(withTips(won, ['story:forest:ending']), all)).toBeNull()
+  })
+  it('物語の前に勝っていたエリアでは出さない', () => {
+    const save = veteran()
+    const cleared: Save = { ...save, progress: { ...save.progress, clearedAreaIds: ['forest'] } }
+    expect(endingScene(cleared, all)).toBeNull()
+  })
+})
+
 describe('手紙', () => {
   it('ぬしに渡された（印）か、クリア済みのエリアの手紙だけを並べる。読むまでは未読', () => {
     const save = veteran()
@@ -171,15 +189,18 @@ describe('場面の名前と、地図に出すものの順', () => {
       { kind: 'boss', areaId: 'a', first: false },
       { kind: 'tutorial', areaId: 'a', part: 'before' },
       { kind: 'tutorial', areaId: 'a', part: 'after' },
+      { kind: 'whistle' },
+      { kind: 'ending', areaId: 'a' },
     ]
     expect(new Set(scenes.map(sceneId)).size).toBe(scenes.length)
     expect(sceneTip({ kind: 'boss', areaId: 'a', first: false })).toBeNull()
   })
-  it('プロローグ → 笛 → クリア → 行けるように なった → 修行', () => {
+  it('プロローグ → 章の終わり → 笛 → クリア → 行けるように なった → 修行', () => {
     expect(mapTop({})).toBeNull()
     expect(mapTop({ training: true, areaOpen: true })).toBe('areaOpen')
     expect(mapTop({ gift: true, cleared: true, prologue: true })).toBe('prologue')
     expect(mapTop({ gift: true, cleared: true })).toBe('gift')
+    expect(mapTop({ ending: true, cleared: true })).toBe('ending')
   })
 })
 

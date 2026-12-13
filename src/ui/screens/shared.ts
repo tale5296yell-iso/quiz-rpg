@@ -43,6 +43,8 @@ export type PlayProps = ScreenProps & {
   readonly story: StoryUi | null
   /** 物語の場面を出している（地図の知らせなどを待たせる） */
   readonly storyOpen: boolean
+  /** プロローグを見終えて、地図へ下りてくる演出の間（M22） */
+  readonly arriving: boolean
 }
 
 /** ゲームの行動を送る（画面が描いたときの eventSeq で。D18） */

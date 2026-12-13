@@ -26,6 +26,7 @@ function scenesOf(ctx: GameContext): readonly { title: string; scenes: readonly 
         ...(['before', 'after', 'again'] as const).map(
           (part): StoryScene => ({ kind: 'tutorial', areaId: 'forest', part }),
         ),
+        { kind: 'whistle' },
       ],
     },
     ...ctx.content.areas.map((area) => ({
@@ -39,6 +40,7 @@ function scenesOf(ctx: GameContext): readonly { title: string; scenes: readonly 
         })),
         { kind: 'boss', areaId: area.id, first: true } as const,
         { kind: 'boss', areaId: area.id, first: false } as const,
+        { kind: 'ending', areaId: area.id } as const,
       ].filter((s) => sceneSteps(s).length > 0),
     })),
   ]
@@ -51,7 +53,7 @@ export default function StoryGallery({ ctx }: { readonly ctx: GameContext }) {
   const open = letter === null ? undefined : STORY_CHAPTERS[letter.id]?.letter
   const whoName = (who: string) =>
     ctx.content.monsters.find((m) => m.baseId === who)?.name ??
-    { narration: '（地の文）', iso: 'いそ', mother: 'お母さん' }[who] ??
+    { narration: '（地の文）', iso: 'いそ', mother: 'お母さん', father: 'お父さん' }[who] ??
     who
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-stone-800 p-3 text-stone-100">
@@ -76,10 +78,13 @@ export default function StoryGallery({ ctx }: { readonly ctx: GameContext }) {
                 >
                   ▶ {sceneId(s)}
                 </button>
-                {sceneSteps(s).map((step) =>
-                  step.kind === 'letter' ? (
-                    <p key="letter" className="text-amber-200">
-                      （手紙）
+                {sceneSteps(s).map((step, i) =>
+                  step.kind === 'letter' || step.kind === 'still' ? (
+                    <p
+                      key={step.kind === 'letter' ? 'letter' : `${step.art}-${i}`}
+                      className="text-amber-200"
+                    >
+                      {step.kind === 'letter' ? '（手紙）' : '（絵だけを見せる間）'}
                     </p>
                   ) : (
                     <p key={step.line.text} className="leading-8">
@@ -97,8 +102,12 @@ export default function StoryGallery({ ctx }: { readonly ctx: GameContext }) {
                 : [
                     <p key="after" className="leading-8">
                       <small className="text-amber-200">勝った後</small>{' '}
-                      <Ruby text={c.after.text} mode={mode} />
-                      <br />
+                      {c.after.map((l) => (
+                        <span key={l.text} className="block">
+                          <small className="text-amber-200">{whoName(l.who)}</small>{' '}
+                          <Ruby text={l.text} mode={mode} />
+                        </span>
+                      ))}
                       <small className="text-amber-200">地図の窓</small>{' '}
                       <Ruby text={c.map} mode={mode} />
                     </p>,

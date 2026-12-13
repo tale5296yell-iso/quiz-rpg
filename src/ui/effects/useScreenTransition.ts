@@ -89,6 +89,8 @@ export function useScreenTransition(
   reduced: boolean,
 ): {
   readonly dispatch: Dispatch<AppAction>
+  /** 覆わず、明けもせずに切り替える（前の場面と同じ景色のまま続くとき。M22 の道中の会話 → 歩きだす） */
+  readonly cut: Dispatch<AppAction>
   readonly phase: TransitionPhase | null
   readonly hostRef: RefObject<HTMLDivElement | null>
 } {
@@ -97,6 +99,8 @@ export function useScreenTransition(
   const stateRef = useRef(state)
   const reducedRef = useRef(reduced)
   const busy = useRef(false)
+  /** 次の画面の切り替わりを、見せる段なしで行う */
+  const cutting = useRef(false)
   /** 寄る先（CSS のセレクター。前から順に探す） */
   const targetsRef = useRef<readonly string[]>([])
   const prevScreen = useRef(screen)
@@ -161,12 +165,24 @@ export function useScreenTransition(
     [rawDispatch, later, reveal],
   )
 
+  const cut = useCallback(
+    (action: AppAction) => {
+      const current = stateRef.current
+      // 画面が変わらない行動では印を残さない（次の別の切り替えから、演出が抜けてしまう）
+      cutting.current = screenOf(appReducer(current, action), false) !== screenOf(current, false)
+      rawDispatch(action)
+    },
+    [rawDispatch],
+  )
+
   // 演出の再生の後に切り替わったとき（勝ち・負けの画面など）は、見せる段だけ行う
   useLayoutEffect(() => {
     const from = prevScreen.current
     if (from === screen) return
     prevScreen.current = screen
-    if (busy.current) return
+    const still = cutting.current
+    cutting.current = false
+    if (busy.current || still) return
     const kind = transitionFor(from, screen)
     if (kind === null) return
     targetsRef.current = []
@@ -189,5 +205,5 @@ export function useScreenTransition(
     return () => window.cancelAnimationFrame(frame)
   }, [phase])
 
-  return { dispatch, phase, hostRef }
+  return { dispatch, cut, phase, hostRef }
 }

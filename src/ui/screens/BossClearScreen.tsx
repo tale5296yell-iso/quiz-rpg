@@ -35,8 +35,8 @@ export function BossClearScreen(props: Props) {
   const { save, ctx, dispatch, guard, view, story } = props
   const mode = save.profile.display
   const reduced = useReducedMotion()
-  const storyPage = story?.afterBoss(view.area, view.monster, mode, ctx.content.art) ?? null
-  const pages = clearPages(view, storyPage !== null)
+  const storyPages = story?.afterBoss(view.area, view.monster, mode, ctx.content.art) ?? []
+  const pages = clearPages(view, storyPages.length)
   const star = story === null ? null : starGain(save, view.stageShards, ctx)
   const [index, setIndex] = useState(0)
   const [skipped, setSkipped] = useState(false)
@@ -50,7 +50,7 @@ export function BossClearScreen(props: Props) {
 
   // 枚が変わった直後の連打を捨てる（App の guard は、場面が変わったときしか止めない）
   const pageGuard = useInputGuard(
-    `${page}:${skipped}`,
+    `${index}:${skipped}`,
     false,
     skipped ? INPUT_GUARD_MS : timing.guardMs,
   )
@@ -58,7 +58,7 @@ export function BossClearScreen(props: Props) {
   // biome-ignore lint/correctness/useExhaustiveDependencies: 枚が変わるたびに時刻を取り直す
   useEffect(() => {
     shownAt.current = performance.now()
-  }, [page])
+  }, [index])
   const onNext = pageGuard(
     guard(() => {
       // もらった物が出そろう前に押したら、進まずに全部出す（早押しでも、そろった形を必ず一度見せる）
@@ -163,7 +163,7 @@ export function BossClearScreen(props: Props) {
         {gains}
       </>
     ),
-    story: () => storyPage,
+    story: () => storyPages[index - pages.indexOf('story')] ?? null,
     spell: () => (
       <>
         <h1 className="bc-head">
@@ -210,6 +210,7 @@ export function BossClearScreen(props: Props) {
   return (
     <OverScreen area={view.area} isBoss catalog={ctx.content.art} ray onTap={onNext}>
       <div
+        // 物語の窓は、ぬしの顔を出したまま文だけを替える
         key={page}
         className={`bc bc-${page} ${skipped ? 'bc-skip' : ''}`}
         style={{ '--ready': `${timing.guardMs}ms` } as CSSProperties}

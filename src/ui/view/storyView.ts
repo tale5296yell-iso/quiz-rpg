@@ -18,11 +18,17 @@ export type StoryScene =
     }
   /** ぬしの前。first なら全文と手紙、でなければ短い1窓 */
   | { readonly kind: 'boss'; readonly areaId: string; readonly first: boolean }
+  /** 笛の星が光っているのに気づく会話（笛を思い出す窓の前。笛を吹くまでは、開くたびに出る） */
+  | { readonly kind: 'whistle' }
+  /** 章の終わり（ぬしに勝って、地図へ戻る前） */
+  | { readonly kind: 'ending'; readonly areaId: string }
 
 /** その場面の文があるか（StoryUi.has） */
 export type HasScene = (scene: StoryScene) => boolean
 
 export const PROLOGUE_TIP = 'story:prologue'
+/** プロローグで、その絵まで見た印（途中でアプリを閉じても、見ていた絵のはじめから読めるように） */
+export const prologueArtTip = (art: string) => `story:prologue:at:${art}`
 export const letterTip = (areaId: string) => `story:${areaId}:letter`
 const bossTip = (areaId: string) => `story:${areaId}:boss`
 
@@ -37,7 +43,10 @@ export function sceneTip(scene: StoryScene): string | null {
       return `story:${scene.areaId}:road:${scene.stageIndex}`
     case 'boss':
       return scene.first ? bossTip(scene.areaId) : null
+    case 'ending':
+      return `story:${scene.areaId}:ending`
     case 'tutorial':
+    case 'whistle':
       return null
   }
 }
@@ -66,6 +75,19 @@ export function entryScene(save: Save, areaId: string, has: HasScene): StoryScen
   const scene: StoryScene = { kind: 'entry', areaId }
   if (save.records[areaId] !== undefined || seen(save, scene) || !has(scene)) return null
   return scene
+}
+
+/**
+ * 章の終わり（地図へ戻ったとき）。ぬしの前の物語を見て、勝ったエリアで、まだ見ていなければ出す。
+ * 見終わる前にアプリを閉じても、次に地図を開いたときに出る。物語の前に勝っていたエリアでは出さない
+ */
+export function endingScene(save: Save, has: HasScene): StoryScene | null {
+  for (const areaId of save.progress.clearedAreaIds) {
+    const scene: StoryScene = { kind: 'ending', areaId }
+    if (save.tutorial.seenTips.includes(bossTip(areaId)) && !seen(save, scene) && has(scene))
+      return scene
+  }
+  return null
 }
 
 /** そのステージの記録があるか（ぬしのステージの記録は boss の枠） */
@@ -159,9 +181,22 @@ export function receivedLetters(
   )
 }
 
+/**
+ * プロローグの終わりから地図へ（ミリ秒）。hold：霧が晴れて、地図のいちばん上を見せる間。glide：世界を見下ろしながら下りる間。
+ * name：はじまりの土地の名前を見せる間
+ */
+export const ARRIVAL_MS = { hold: 1600, glide: 5600, name: 2000 } as const
+
 /** 地図の上に出すもの。上から順に、最初の1つだけを出す（D3） */
-export type MapTop = 'prologue' | 'gift' | 'cleared' | 'areaOpen' | 'training'
-const MAP_TOP_ORDER: readonly MapTop[] = ['prologue', 'gift', 'cleared', 'areaOpen', 'training']
+export type MapTop = 'prologue' | 'ending' | 'gift' | 'cleared' | 'areaOpen' | 'training'
+const MAP_TOP_ORDER: readonly MapTop[] = [
+  'prologue',
+  'ending',
+  'gift',
+  'cleared',
+  'areaOpen',
+  'training',
+]
 
 export function mapTop(ready: Readonly<Partial<Record<MapTop, boolean>>>): MapTop | null {
   return MAP_TOP_ORDER.find((k) => ready[k] === true) ?? null

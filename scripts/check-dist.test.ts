@@ -58,7 +58,13 @@ describe('物語（M22。本番の dist に入れない）', () => {
       }).errors.filter((e) => e.includes('物語'))
     expect(run('', ['assets/index-abc.js'])).toEqual([])
     expect(run(STORY_MARKERS[0] ?? '', [])).toHaveLength(1)
-    expect(run('', ['assets/letter-x1.woff2', 'assets/prologue-1-x1.webp'])).toHaveLength(2)
+    expect(
+      run('', [
+        'assets/letter-x1.woff2',
+        'assets/prologue-1-x1.webp',
+        'assets/story-sunrise-x1.webp',
+      ]),
+    ).toHaveLength(3)
   })
 })
 

@@ -123,4 +123,29 @@ Edit the attached image. Keep everything exactly the same: the same character, p
 **エイゴン・シシオウがうまくいった理由**：①ひと目で分かる形の動物（ひし形と尾、たてがみ） ②役の衣装は少なく大きく ③振り回す目印の道具が1つ（いかり、杖） ④攻めている瞬間・斜め・低いカメラ・手前を大きく ⑤かっこよさ先、かわいさ後
 **つまずいた理由**：四つ足で立つ・歩く形（横向きや正面の置物になりやすい）、顔の小さい動物、同じチャットの「編集」で比率やポーズを変えようとしたこと（編集は元の形を守るので、比率・ポーズを変えるときは新しいチャットで描き直す）。1回で4枚出してもらう1行（`Give me 4 different versions ...`）を足すと選べる
 
-**案（スレッドで渡した。結果はまだ）**：エリア4＝トリケラトプス（えりに花と果物、頭を下げて突進）、エリア5＝二本足の老いた白オオカミの長（提灯の杖を振り抜く、腰に小樽。採用なら story.md 5章の「大きな老犬」を「老いた白オオカミ」に直す）。どちらも見本は shishiou-v2.jpg
+**案（スレッドで渡した。オオカミは採用、6.1）**：エリア4＝トリケラトプス（えりに花と果物、頭を下げて突進）、エリア5＝二本足の老いた白オオカミの長（提灯の杖を振り抜く、腰に小樽。採用なら story.md 5章の「大きな老犬」を「老いた白オオカミ」に直す）。どちらも見本は shishiou-v2.jpg
+
+### 6.1 エリア5 ユキオサ：採用（2026-12-13）
+
+二本足の老いた白オオカミの長を採用（いそがカードで「このまま採用」）。`yukiosa-v2.jpg`・`-v2-blink.jpg`・`-v2-defeated.jpg` の3枚を PC の content/art/raw と プロジェクトファイル art/raw/ に置いた（未コミット）。2048×2048、幅÷高さ 1.03、体に青みなし、光の輪なし。目閉じ・やられ顔は 4章の文のまま、顔の外はほぼ動いていない。胸がはだかで、年寄りより若い戦士に見えるが、いその判断でそのまま。story.md 5章と monster-roster.md の姿も直した（首の小樽 → 腰の小樽）。
+
+使った文（新しいチャット、見本は `shishiou-v2.jpg`。4枚のうち1枚を いそが選んだ）：
+
+```
+Use the attached image ONLY as a reference for the drawing style, the line quality, the shading and the dynamic energy. Draw a completely different character: do NOT copy the lion, its clothes, its crown or its pose.
+Style: hand-painted digital illustration for a fantasy RPG, soft cel shading, clean warm dark-brown outlines (not black), strong golden rim light, rich warm colors, a light painterly texture, simple readable shapes that still look good when small. No text, no letters, no logos, no UI, no watermark.
+Subject: an old white wolf, the chief and guardian of a snowy mountain village, a legendary warrior-sage who has walked the blizzards for a hundred years. He must look COOL, powerful, wise and sacred, like the main boss on the cover of an adventure game. Kind at heart, never scary, no blood.
+Body: a tall wolf standing on two legs with a real wolf build: broad shoulders, a deep chest, strong arms, a lean waist. A thick, flowing mane of silver-white fur around the neck and shoulders, long white eyebrows and a long white chin ruff that show his great age. Pure white and pale silver fur, shaded with warm cream and warm gray.
+Outfit (few and bold): a heavy deep-crimson cloak with a thick fur collar and gold trim, flying dramatically behind him; simple dark leather bracers with gold rings; a braided crimson-and-gold sash with a small wooden barrel hanging at the hip.
+Signature item: a long, dark wooden staff with gold rings, with a glowing paper lantern hanging from a hook near its tip.
+Pose: a dynamic three-quarter view, body twisted, NOT facing straight to the front and NOT symmetrical. He stands in a low, wide fighting stance, one knee bent deep in front, and swings the lantern staff across his body in a wide, powerful arc, the lantern swinging out on its hook and trailing warm light, the cloak whirling around him. His free hand is open and raised in front of his chest, claws out, ready.
+Camera: low angle looking up at him, strong foreshortening. His head, the mane, his near hand and the lantern are closest to the viewer and the largest.
+Head: big and dominant, the head with the mane takes up about 40% of the figure height. Sharp, narrow, shining golden amber eyes under the long white brows, a confident, fierce half-smile with one fang showing, mouth almost closed, ears upright.
+Strength level: the guardian of the fifth area of a sixteen-area adventure, clearly mightier than the lion king in the attached image.
+Overall silhouette: a strong diagonal shape, about as wide as it is tall (no wider than 1.15 times its height). The head, the face, the hands and the lantern are in the upper two thirds of the figure; the top of the staff is not higher than the top of his ears. The whole character is inside the image, with a little empty space around it. Square 1:1 image.
+Do not use any blue, cyan or purple colors on the character or its gear; shade the white fur with warm cream and warm gray, never with blue.
+Background: one flat, solid, pure blue color (#0050FF) only, the same color right up to the edges of the character. No glow or halo around the character, no gradient, no floor, no cast shadow, no dust, no snow, no effects, no other objects.
+Give me 4 different versions of this picture, each with a slightly different pose and camera angle.
+```
+
+戦いの構えの絵に、目閉じ（にっこり）・やられ顔をのせると、1枚で見ると ちぐはぐに見える。ゲームでは目閉じは一瞬のまばたき、やられ顔は倒れる演出の中で出るので問題ない（ミケオンド・シシオウも同じ）。

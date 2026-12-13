@@ -62,7 +62,7 @@ export function TrainingCard({
               <Ruby text={badge} mode={mode} />
             </span>
           ) : null}
-          {note !== null && view.feathers > 0 ? (
+          {note !== null ? (
             <span className="tr-count ruby-lines">
               <Ruby text={count} mode={mode} />
             </span>

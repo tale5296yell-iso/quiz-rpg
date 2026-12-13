@@ -17,6 +17,7 @@ import {
   SETTINGS,
   STORAGE,
   TRAINING,
+  WHISTLE,
 } from '../../../text/screens.ts'
 import { CmdButton } from '../../components/CmdButton.tsx'
 import { Emblem, Icon } from '../../components/Icon.tsx'
@@ -34,6 +35,7 @@ import {
   mapLayout,
   mapPointPos,
   mapSpots,
+  mapWallet,
   openedByClear,
   pendingAreaOpen,
   revealAfterClear,
@@ -166,6 +168,8 @@ export function MapScreen(props: MapScreenProps) {
     return () => window.clearTimeout(timer)
   }, [clearedAgain, waitForMenu, dispatch])
 
+  const wallet = mapWallet(save)
+
   const spotButton = (spot: SpotView, i: number) => {
     const theme = themeOf(spot.id)
     const crowns = spot.area === undefined || !spot.playable ? null : areaCrowns(save, spot.area)
@@ -297,7 +301,26 @@ export function MapScreen(props: MapScreenProps) {
         <div className="map-list">{[...spots].reverse().map(spotButton)}</div>
       )}
 
-      {/* 上の帯 */}
+      {/* 右上：持っている数（見るだけ。押すのは下の入り口に通す。M21、いその決定 C 案） */}
+      {wallet === null ? null : (
+        <div
+          className="map-wallet"
+          role="img"
+          aria-label={[
+            say(WHISTLE.shards, { n: wallet.shards }),
+            say(TRAINING.feathers, { n: wallet.feathers }),
+          ]
+            .map((x) => toPlainText(x))
+            .join(' ')}
+        >
+          <Icon name="shard" />
+          <b>{wallet.shards}</b>
+          <i />
+          <Icon name="feather" />
+          <b>{wallet.feathers}</b>
+        </div>
+      )}
+
       {/* 下の帯（親指の届く所）：自分・仲間・図鑑・メニュー。タイトルはメニューの窓の中（いその指摘・UI レビュー 2026-12-12） */}
       <nav className="map-tabs">
         <button

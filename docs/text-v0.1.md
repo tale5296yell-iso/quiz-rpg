@@ -302,7 +302,7 @@
 | training.gained | label | 金の はね +99 | 金（きん）の はね +99 | 1／1（上限 1） |
 | training.gainedShort | label | はね +99 | 〃 | 1／1（上限 1） |
 | training.locked | note | ここの ぬしに 勝つと 修行 できるよ | ここの ぬしに 勝（か）つと 修行（しゅぎょう） できるよ | 2／2（上限 3） |
-| training.noFeathers | note | ステージを クリアすると もらえるよ | 〃 | 2／2（上限 3） |
+| training.noFeathers | note | クリアで 1まい もらえるよ | 〃 | 1／1（上限 3） |
 | training.runFirst | bubble | 修行の 続きを 終えてからね | 修行（しゅぎょう）の 続（つづ）きを 終（お）えてからね | 1／1（上限 2） |
 | training.formsHead | label | だれに 会えるかな？ | だれに 会（あ）えるかな？ | 1／1（上限 1） |
 | training.cost | label | 金の はねを 1まい 使うよ | 金（きん）の はねを 1まい 使（つか）うよ | 1／1（上限 1） |

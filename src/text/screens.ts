@@ -306,7 +306,7 @@ export const TRAINING = {
   gainedShort: t('label', 'はね +<n>'),
   /** ぬしに勝つ前のカード */
   locked: t('note', 'ここの ぬしに {勝|か}つと {修行|しゅぎょう} できるよ'),
-  noFeathers: t('note', 'ステージを クリアすると もらえるよ'),
+  noFeathers: t('note', 'クリアで 1まい もらえるよ'),
   /** 修行の途中に、ステージの札を開いたとき */
   runFirst: t('bubble', '{修行|しゅぎょう}の {続|つづ}きを {終|お}えてからね'),
   formsHead: t('label', 'だれに {会|あ}えるかな？'),

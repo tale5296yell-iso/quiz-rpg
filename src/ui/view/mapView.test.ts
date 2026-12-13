@@ -13,6 +13,7 @@ import {
   mapLayout,
   mapPointPos,
   mapSpots,
+  mapWallet,
   menuBackdropUrl,
   openedByClear,
   pendingAreaOpen,
@@ -320,5 +321,27 @@ describe('いまここ は最後に入ったエリア（M16 の実機の指摘�
   it('ステージを始めると、そのエリアが記録される', () => {
     const entered = enter(veteran(), ctx)
     expect(entered.progress.lastAreaId).toBe('forest')
+  })
+})
+
+describe('持っている数（M21）', () => {
+  const base = veteran()
+  const withProgress = (progress: Partial<Save['progress']>): Save => ({
+    ...base,
+    progress: { ...base.progress, clearedAreaIds: [], reachedStage: {}, shards: 7, ...progress },
+  })
+
+  it('どのステージもクリアしていなければ出さない', () => {
+    expect(mapWallet(withProgress({}))).toBeNull()
+    expect(mapWallet(withProgress({ reachedStage: { forest: 0 } }))).toBeNull()
+  })
+
+  it('1つクリアした後は、0 でも出す', () => {
+    const save = withProgress({ reachedStage: { forest: 1 }, shards: 0, feathers: 0 })
+    expect(mapWallet(save)).toEqual({ shards: 0, feathers: 0 })
+    expect(mapWallet(withProgress({ clearedAreaIds: ['forest'], feathers: 3 }))).toEqual({
+      shards: 7,
+      feathers: 3,
+    })
   })
 })

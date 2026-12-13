@@ -205,3 +205,37 @@
 .clr-gain-pair.clr-gain-three .clr-gain-body b {
   font-size: 14px;
 }
+
+/* 地図の右上：持っている かけら・はね（見るだけなので、押すのは下に通す） */
+.map-wallet {
+  position: absolute;
+  top: calc(8px + env(safe-area-inset-top));
+  right: calc(8px + env(safe-area-inset-right));
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 14px 0 10px;
+  border: 1.5px solid #c9963f;
+  border-radius: 999px;
+  background: rgb(10 26 34 / 0.88);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.4);
+  color: #fff;
+  pointer-events: none;
+}
+.map-wallet svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+.map-wallet b {
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+.map-wallet i {
+  width: 1px;
+  height: 18px;
+  margin: 0 5px;
+  background: rgb(201 150 63 / 0.55);
+}

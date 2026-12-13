@@ -344,3 +344,15 @@ function mapMenuTileUrl(catalog: ArtCatalog, urls: ArtUrls): string | null {
   const smallest = mapTileFiles(name, tile.widths).at(-1)
   return smallest === undefined ? null : (urls[smallest.file] ?? null)
 }
+
+/**
+ * 地図の右上に出す、持っている数（星の かけら・金の はね）。どこかのステージを1つクリアするまでは出さない
+ * （意味の分からない 0 を見せない）。その後は 0 でも出す（M21、いその決定 2026-12-13）
+ */
+export function mapWallet(
+  save: Save,
+): { readonly shards: number; readonly feathers: number } | null {
+  const { clearedAreaIds, reachedStage, shards, feathers } = save.progress
+  const started = clearedAreaIds.length > 0 || Object.values(reachedStage).some((n) => n > 0)
+  return started ? { shards, feathers } : null
+}

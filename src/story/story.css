@@ -75,16 +75,24 @@
   inset: 0;
   background: linear-gradient(rgb(12 18 48 / 0.78), rgb(16 16 40 / 0.6));
 }
+.st-page-frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
 /* 縦長の画面で左右が切れるとき、絵のどこを残すか（sceneArt.ts の focusX） */
 .st-page .st-page-art {
   object-position: var(--focus-x, 50%) var(--focus-y, 50%);
 }
 /* 紙芝居の絵は縦長。横長の画面で幅に合わせて広げると、顔が切れる */
 @media (min-aspect-ratio: 3 / 4) {
-  .st-page .st-page-art {
-    position: relative;
-    object-fit: contain;
-    object-position: center;
+  /* 絵の形の枠の中だけで寄る（枠がないと、寄ったときに絵が横へはみ出して、片側に切れ目が出る） */
+  .st-page .st-page-frame {
+    left: 50%;
+    right: auto;
+    height: 100%;
+    aspect-ratio: 9 / 16;
+    translate: -50%;
   }
   .st-page .st-page-back {
     display: block;
@@ -409,17 +417,19 @@
 /* 話す人の顔：窓の左上から小さくのぞく。下は だんだん薄くして、名札の後ろで消す */
 .st-face {
   position: absolute;
-  left: 2px;
+  /* 絵の左の余白の分だけ寄せ、肩を画面の端にそろえる */
+  left: -30px;
   bottom: calc(100% - 4px);
   width: auto;
   height: 160px;
   max-width: none;
   pointer-events: none;
-  mask-image: linear-gradient(180deg, #000 58%, transparent 98%);
+  mask-image: linear-gradient(180deg, #000 82%, transparent 97%);
   animation: q-fade 0.25s ease-out;
 }
 @media (max-height: 600px) {
   .st-face {
+    left: -23px;
     height: 124px;
   }
 }

@@ -86,7 +86,7 @@ export function PartyRow({ members, catalog, cue, cueIndex, mode, onFace, sweepC
           >
             <button
               type="button"
-              className={`face ${ready ? 'face-ready' : ''} ${m.glow && !playing ? 'q-glow' : ''} ${hit ? 'face-hit' : ''} ${jump}`}
+              className={`face ${ready ? 'face-ready' : ''} ${hit ? 'face-hit' : ''} ${jump}`}
               // 演出の key を変えて、跳ね・揺れを cue ごとに始めから
               key={`${m.id}-${hit || jump !== '' ? cueIndex : 'idle'}`}
               disabled={playing || fainted}

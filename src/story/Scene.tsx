@@ -252,21 +252,23 @@ export function Scene({ scene, ctx, mode, guard, seenArt, onArt, onDone }: Story
               {picture !== null ? (
                 <img className="st-page-back" src={bg} alt="" draggable={false} />
               ) : null}
-              <img
-                className="st-page-art"
-                src={bg}
-                alt=""
-                draggable={false}
-                style={
-                  picture === null
-                    ? undefined
-                    : ({
-                        '--focus-x': picture.focusX ?? '50%',
-                        '--focus-y': picture.focusY ?? '50%',
-                        transform: viewTransform(step.view ?? 'whole'),
-                      } as CSSProperties)
-                }
-              />
+              <div className="st-page-frame">
+                <img
+                  className="st-page-art"
+                  src={bg}
+                  alt=""
+                  draggable={false}
+                  style={
+                    picture === null
+                      ? undefined
+                      : ({
+                          '--focus-x': picture.focusX ?? '50%',
+                          '--focus-y': picture.focusY ?? '50%',
+                          transform: viewTransform(step.view ?? 'whole'),
+                        } as CSSProperties)
+                  }
+                />
+              </div>
             </>
           )}
         </div>

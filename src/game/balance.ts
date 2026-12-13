@@ -83,7 +83,7 @@ export type Balance = {
     readonly notTakenExpRate: number
     /** この Lv に届くと、仲間のスキルが進化する（クールタイムが短くなる。N12） */
     readonly evolveLevel: number
-    /** 使えるスキルを、この回数のジャンル選択で使わなければ、顔を そっと光らせる（D12） */
+    /** スキルを使い忘れる人の目安：使えてから、この回数のジャンル選択は使わない（シミュレーションの late だけ。画面の合図は 2026-12-14 になくした） */
     readonly idleGlowTurns: number
     readonly skills: CompanionSkillsBalance
   }

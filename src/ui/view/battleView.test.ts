@@ -273,19 +273,17 @@ describe('仲間の顔の欄（M19 の D11・D12）', () => {
     expect(m?.reason).toBe(say(BATTLE.memberWaitNote, { n: BALANCE.party.skills.double.cooldown }))
   })
 
-  it('T5 の後継：はじめて スキルが使えるジャンル選択で、その子を光らせて案内する（1回だけ）', () => {
+  it('T5 の後継：はじめて スキルが使えるジャンル選択で、「OK!」の顔を押すことを案内する（1回だけ）', () => {
     const save = withMembers(enter(calm()), { [FIRST_COMPANION]: { cooldown: 0 } })
     const v = view(save)
-    expect(v.members[0]).toMatchObject({ state: 'ready', usable: true, glow: true, reason: null })
+    expect(v.members[0]).toMatchObject({ state: 'ready', usable: true, reason: null })
     expect(v.bubble?.id).toBe('skillFirst')
-    expect(v.highlight).toEqual({ member: FIRST_COMPANION })
     expect(visibleTipIds(save, ctx)).toEqual([UI_TIP.skillFirst])
     const seen: Save = {
       ...save,
       tutorial: { ...save.tutorial, seenTips: [...save.tutorial.seenTips, UI_TIP.skillFirst] },
     }
     expect(view(seen).bubble).toBeNull()
-    expect(view(seen).members[0]?.glow).toBe(false)
   })
 
   it('仲間が はじめて気絶した後のジャンル選択で、敵の上に1回だけ案内する（M20）', () => {

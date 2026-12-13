@@ -64,7 +64,7 @@ export type SimPolicy = {
   /**
    * 仲間の スキル（M19 の D13。省略すると asap）
    * - asap：使えたら すぐ使う（大人・中学年）
-   * - late：使えるのに idleGlowTurns 回 放っておいて、顔が光ってから使う（低学年）
+   * - late：使えるのに idleGlowTurns 回 放っておいてから使う（低学年）
    * - none：使わない
    */
   readonly skills?: 'asap' | 'late' | 'none'

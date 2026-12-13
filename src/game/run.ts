@@ -667,7 +667,7 @@ function tickMembers(members: readonly Member[], genre: GenreId, ctx: GameContex
   })
 }
 
-/** 使えるのに使わなかった ジャンル選択を数える（顔を光らせる案内。M19 の D12） */
+/** 使えるのに使わなかった ジャンル選択を数える（シミュレーションの late が読む。画面の合図はなくした） */
 function nextReadyIdle(c: BattleCtx): number {
   const ready = c.run.members.some((m) => {
     if (isFainted(m) || m.cooldown > 0) return false

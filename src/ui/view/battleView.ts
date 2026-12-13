@@ -94,13 +94,7 @@ export type Bubble = {
 /**
  * 光らせるもの。spells：［スキル］、stars：ジャンルのボタンの★（T4）、member：仲間の顔（スキルの初回）
  */
-export type Highlight =
-  | 'spells'
-  | 'weaknessField'
-  | 'stars'
-  | { readonly genre: GenreId }
-  | { readonly member: string }
-  | null
+export type Highlight = 'spells' | 'weaknessField' | 'stars' | { readonly genre: GenreId } | null
 
 /** いそ の スキルのボタン（M19 の D6。クールタイムは答えた回数で減る） */
 export type SpellButton = {
@@ -139,8 +133,6 @@ export type MemberView = {
   readonly usable: boolean
   /** 使えない理由（ふりがな記法つき。使えるなら null） */
   readonly reason: string | null
-  /** そっと光らせる（使えるのに放っておいた・スキルの初回の案内） */
-  readonly glow: boolean
 }
 
 export type GenreButton = {
@@ -440,7 +432,7 @@ function bubbleOf(
   ) {
     return {
       bubble: bubble('skillFirst', say(TIPS.skillFirst), place, UI_TIP.skillFirst),
-      highlight: { member: firstUsable.id },
+      highlight: null,
     }
   }
 
@@ -482,7 +474,6 @@ function memberViews(
   ctx: GameContext,
 ): MemberView[] {
   const danger = dangerMemberIds(save, ctx)
-  const idle = run.readyIdle >= ctx.balance.party.idleGlowTurns
   return run.members.flatMap((m): MemberView[] => {
     const info = companionInfo(save, m.id, ctx)
     if (info === null) return []
@@ -518,7 +509,6 @@ function memberViews(
         state,
         usable: status.usable,
         reason: status.usable ? null : skillReason(status.reason, skill, m.cooldown),
-        glow: status.usable && idle,
       },
     ]
   })
@@ -563,10 +553,6 @@ export function battleView(save: Save, ctx: GameContext): BattleView | null {
       }))
   const members = memberViews(save, run, battle, ctx)
   const shown = bubbleOf(save, run, battle, monster, members, ctx)
-  const highlightMember =
-    shown.highlight !== null && typeof shown.highlight === 'object' && 'member' in shown.highlight
-      ? shown.highlight.member
-      : null
   const area = ctx.index.areaById.get(run.areaId)
   return {
     monster,
@@ -579,7 +565,7 @@ export function battleView(save: Save, ctx: GameContext): BattleView | null {
       : enemyStats(monster, battle.difficulty, ctx.balance).hp,
     tutorialLeft: battle.isTutorial ? battle.enemyHp : null,
     playerName: save.profile.name,
-    members: members.map((m) => (m.id === highlightMember ? { ...m, glow: true } : m)),
+    members,
     combo: run.combo,
     prepared:
       battle.prepared === null ? null : { kind: battle.prepared.kind, by: battle.prepared.by },

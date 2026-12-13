@@ -5,6 +5,7 @@ import areasJson from '../data/areas.json'
 import { findBareKanji, parseFurigana, toPlainText } from '../data/furigana.ts'
 import monstersJson from '../data/monsters.json'
 import { BALANCE } from '../game/balance.ts'
+import { breakSentences } from '../story/glue.ts'
 import { fill } from './entry.ts'
 import { countLines, TEXT_LAYOUT, type TextKind } from './layout.ts'
 import {
@@ -66,6 +67,19 @@ const ZUKAN: readonly Item[] = Object.entries(STORY_ZUKAN).map(([id, text]) => (
 }))
 
 describe('物語の文', () => {
+  it('会話の窓は、地の文も せりふも、必ず 。！？… のどれかで終わる（いその指摘 2026-12-14）', () => {
+    const open = ITEMS.filter((i) => i.kind === 'talk' && !/[。！？…]$/.test(toPlainText(i.text)))
+    expect(open.map((i) => `${i.key}：${i.text}`)).toEqual([])
+  })
+  it('会話の窓は、1文ごとに行が変わる（「」の中は続ける）', () => {
+    const left = ITEMS.filter((i) => i.kind === 'talk').flatMap((i) =>
+      toPlainText(breakSentences(i.text))
+        .replace(/「[^」]*」/gu, '')
+        .split('\n')
+        .filter((row) => /[。！？](?![。！？]|$)/u.test(row)),
+    )
+    expect(left).toEqual([])
+  })
   it('ふりがな記法として正しく、付け忘れがない', () => {
     const errors = [...ITEMS, ...ZUKAN].flatMap(({ key, text }) => {
       const parsed = parseFurigana(text)
@@ -80,7 +94,8 @@ describe('物語の文', () => {
     const over = ITEMS.flatMap(({ key, kind, text }) => {
       const { perLine, maxLines } = TEXT_LAYOUT[kind]
       return (['kanji', 'furigana'] as const).flatMap((mode) => {
-        const lines = countLines(text, perLine, mode)
+        // 会話の窓は、1文ごとに行を変えた形で数える
+        const lines = countLines(kind === 'talk' ? breakSentences(text) : text, perLine, mode)
         return lines > maxLines ? [`${key}（${mode}）: ${lines}行 > ${maxLines}行「${text}」`] : []
       })
     })

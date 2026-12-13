@@ -69,6 +69,8 @@ const CATALOG = join(ROOT, 'src', 'data', 'art.json')
 const OUT_DIR = join(ROOT, 'src', 'assets', 'art')
 /** 物語の絵の置き場所（本番に入れないので src/assets/art と分ける。M22 の D1・D6） */
 const STORY_DIR = join(ROOT, 'src', 'story', 'assets')
+/** 物語の絵は、話に合わせて2倍近くまで寄るので（src/story/storyViews.ts）、ほかの背景より大きく書き出す */
+const STORY_MAX_SIZE = 2000
 
 type Sharp = typeof import('sharp')['default']
 
@@ -515,7 +517,7 @@ async function main(): Promise<void> {
 
   for (const entry of manifest.story.filter((s) => pick(s.name))) {
     const meta = await sharp(join(RAW_DIR, entry.raw)).metadata()
-    const out = fitSize(meta.width, meta.height, BACKDROP_MAX_SIZE)
+    const out = fitSize(meta.width, meta.height, STORY_MAX_SIZE)
     console.log(`■ ${entry.name}（物語）`)
     if (check) {
       console.log(`  ${entry.raw}: ${meta.width}×${meta.height} → ${out.width}×${out.height}`)

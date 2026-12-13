@@ -19,6 +19,7 @@ import type { StoryScene } from '../ui/view/storyView.ts'
 /** 絵の見せ方と音（story.ts の StoryPage・StoryLine） */
 type Look = {
   readonly view?: StoryView
+  readonly noFace?: true
   readonly quiet?: true
   readonly sound?: StorySound
   readonly cue?: StoryCue
@@ -47,22 +48,33 @@ const talk = (
   lines: readonly StoryLine[],
   art: StoryArt | null = null,
   look: Look = {},
-): SceneStep[] =>
-  lines.map((line) => {
-    const { quiet, cue, light } = line
+): SceneStep[] => {
+  // 寄る所は、次に替えるまで続く
+  let view = look.view
+  return lines.map((line) => {
+    const { noFace, quiet, cue, light } = line
+    view = line.view ?? view
     const own: Look = {
       ...look,
+      ...(view && { view }),
+      ...(noFace && { noFace }),
       ...(quiet && { quiet }),
       ...(cue && { cue }),
       ...(light && { light }),
     }
     return line.dark === true ? { kind: 'card', line, ...own } : { kind: 'talk', line, art, ...own }
   })
+}
 
 /** letters：並べて見せる手紙（章の終わりで、それまでに読んだもの） */
 const pages = (list: readonly StoryPage[], letters: readonly StoryLetter[] = []): SceneStep[] =>
-  list.flatMap(({ art, lines, view, quiet, sound, cue, still, show }) => {
-    const look: Look = { ...(view && { view }), ...(quiet && { quiet }), ...(sound && { sound }) }
+  list.flatMap(({ art, lines, view, noFace, quiet, sound, cue, still, show }) => {
+    const look: Look = {
+      ...(view && { view }),
+      ...(noFace && { noFace }),
+      ...(quiet && { quiet }),
+      ...(sound && { sound }),
+    }
     // 1回だけの音は、場面が出た所で鳴らす
     const first = (steps: SceneStep[]): SceneStep[] =>
       cue === undefined ? steps : steps.map((step, i) => (i === 0 ? { ...step, cue } : step))
@@ -115,6 +127,9 @@ export function sceneSteps(scene: StoryScene): readonly SceneStep[] {
             ...talk(chapter.afterLetter),
           ]
         : talk([chapter.bossShort])
+    case 'won':
+      // 勝負の後の静けさ。お祝いの曲は、クリアの画面から
+      return talk(chapter.after, null, { quiet: true })
     case 'ending':
       return pages(chapter.ending, lettersUntil(scene.areaId))
   }

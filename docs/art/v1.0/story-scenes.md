@@ -236,6 +236,52 @@ Everything important is in the upper 65 percent of the image and at least 12 per
 No people, no campfire, no papers, no moon. No lettering, no insects.
 ```
 
+## 8. お父さんの顔（`story-face-father`。済み。3回目で採用）
+
+地図の夜の会話で、窓の左上に小さく出す（高さ160px）。添付：`prologue-mother.jpg` だけ（画風と顔の描き方）。届いたら、青い地を抜いて `content/art/raw/story-face-father.png` に置き、manifest の `story` と `sceneArt.ts` の `STORY_FACE` に足す。
+
+1回目は見送り（いその指摘 2026-12-14「イメージと違う。日本人想定だし、ゲームの雰囲気に合っていない」）。高い鼻・彫りの深い目・しわと毛の線が多い、洋風の写実的な漫画の顔になった。指示文に日本人と書いていなかったうえ、「笑いじわ・太い眉・顔じゅうのひげ」が写実に引っぱった → 日本人と書く、顔の部品をお母さんの絵に合わせて言葉にする、ひげは あごに短く、姿の見本（小さく写った春の朝の絵）は添付しない。
+
+```
+Draw a new character for the same storybook game as the attached image. The attached woman is the mother of the family. Now draw her husband, the father, so that they look like they were drawn by the same artist on the same day and belong side by side in the same picture.
+
+Match the way her face is drawn, not just the coloring:
+- Simple, soft, rounded anime-storybook face. Big, gentle, dark-brown eyes drawn in the same shape and style as hers. A small, low, simple nose drawn with only a line or two. A simple mouth
+- Very few lines on the face. Smooth skin with soft, flat watercolor shading and lightly blushed cheeks
+- The same warm brown outlines, the same line thickness, the same soft, quiet colors
+NOT realistic, NOT an American or European comic style. No wrinkles, no hatching lines, no drawn hair strands in the beard, no strong nose shadow.
+
+Who he is: a Japanese father, about 40, an adventurer who is loved by everyone. He clearly looks Japanese: soft East Asian features, black-brown hair, dark-brown eyes.
+- Hair: short, a little messy, black-brown, painted in simple big shapes
+- Beard: only a short, neat little beard on his chin and a thin mustache, painted as a simple flat shape. His cheeks are clean
+- Skin: lightly sun-tanned
+- Expression: a big, warm, boyish smile, as if telling his small child an exciting story at bedtime
+- Clothes: a simple warm-brown shirt with a small stand-up collar, in the same handmade style as her dress. No hat, no coat, no bag
+- Build: a little broad-shouldered, friendly
+
+Framing: one person only, the father alone, head and chest. Three-quarter view turned to the RIGHT: his nose and his gaze point toward the right edge of the picture, and both eyes are visible. The whole head is inside the picture with some space above it. Both shoulders are inside the picture. Arms down, hands outside the picture. The body continues to the bottom edge of the picture. Square image, 1:1.
+
+Background: one flat solid pure blue (#0047FF) everywhere behind him. No gradient, no shadow, no scenery. No text, no frame.
+```
+
+2回目（同じ画風・日本人の顔立ちになった）への いその指摘：「優しそうすぎる。冒険家感が薄い」。お母さんの顔の描き方に寄せた結果、色白で丸く整った顔になった。地図の夜の絵の、日に焼けて節くれだった腕とも合わない → 画風はそのまま、日焼け・あごと首の太さ・風で乱れた髪・無精ひげ・いたずらっぽい笑い方だけを変える。2回目と同じチャットで：
+
+```
+Good. Keep this exact art style, the same man, the same pose, the same framing, the same shirt and the same flat blue background. He looks too gentle and neat, like an office worker. Make him look like a famous adventurer who has spent twenty years sleeping under the stars, climbing cliffs and laughing with monsters. Still warm and lovable, still clearly Japanese, about 40.
+
+Change only these things:
+- Skin: deeply sun-tanned, warm bronze brown, clearly darker than now, on the face and the neck
+- Build: a stronger, squarer jaw, a thick strong neck, broader and heavier shoulders
+- Hair: wilder and thicker, pushed back and tousled by the wind, forehead partly open, a few bold tufts sticking out. Not a neat haircut
+- Beard: rough, short stubble along the whole jaw and chin, joined with the mustache, as if he has not shaved for a week on the road. Paint it as one soft dark shape, not as single hairs
+- Eyebrows: thicker and bolder, slightly raised at the outer ends
+- Eyes: lively and bold, sparkling with mischief, looking at something far away
+- Expression: a wide, daring grin with one corner of the mouth higher than the other, full of confidence, as if saying "you won't believe what I saw!"
+- Shirt: the same brown shirt, but worn and faded, collar open one button lower
+
+Keep the simple storybook face: few lines, soft flat watercolor shading, the same outlines. No wrinkles, no hatching, no scars, no realistic or American comic style. He must not look scary or angry. No hat, no text, no frame.
+```
+
 ## 直すときの文（同じチャットで）
 
 ```

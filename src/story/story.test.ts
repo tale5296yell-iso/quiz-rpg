@@ -2,8 +2,9 @@
 
 import { describe, expect, it } from 'vitest'
 import { STORY_CHAPTERS } from '../text/story.ts'
-import { glueRuby, storyText } from './glue.ts'
+import { breakSentences, glueRuby, storyText } from './glue.ts'
 import { HANDS, handLines, letterGlyphs } from './handwriting.ts'
+import { faceOf } from './sceneArt.ts'
 import {
   artKey,
   canSkip,
@@ -16,6 +17,7 @@ import {
   skipTo,
   veilBefore,
 } from './sceneSteps.ts'
+import { STORY_VIEWS, viewTransform } from './storyViews.ts'
 
 describe('場面の並び', () => {
   it('ぬしの前は、会話 → 手紙 → 「勝負だ！」まで。2回目からは1窓だけで、手紙は出ない', () => {
@@ -197,13 +199,71 @@ describe('glueRuby（ふりがなの前後で行を切らない）', () => {
   })
 })
 
+describe('breakSentences（1文ごとに行を変える）', () => {
+  it('。！？ の後で改行する（。の後に空白はなく、！？ の後には空白がある）', () => {
+    expect(breakSentences('どういう こと。そう 聞く。え？ うん！？ ……{待|ま}って。')).toBe(
+      'どういう こと。\nそう 聞く。\nえ？\nうん！？\n……{待|ま}って。',
+    )
+  })
+  it('かっこの中は続ける', () => {
+    expect(breakSentences('「石像だ。いなかった」と 書いて あった。ほら')).toBe(
+      '「石像だ。いなかった」と 書いて あった。\nほら',
+    )
+  })
+})
+
 describe('storyText（漢字だけの表示では、分かち書きの空白を見せない）', () => {
-  it('空白は、幅のない「切ってよい印」になる。「！」「？」の後の空白は残る', () => {
-    expect(storyText('{森|もり}へ 歩く。 はい！ 行く', 'kanji')).toBe(
-      '{森|もり}\u2060へ\u200b歩く。\u200bはい！ 行く',
+  it('空白は、幅のない「切ってよい印」になる。かっこの中の「！」「？」の後の空白は残る', () => {
+    expect(storyText('{森|もり}へ 歩く。「はい！ 行く」', 'kanji')).toBe(
+      '{森|もり}\u2060へ\u200b歩く。\n「はい！ 行く」',
     )
   })
   it('ふりがなの表示では、空白のまま', () => {
     expect(storyText('いそは 行く', 'furigana')).toBe('いそは 行く')
+  })
+})
+
+describe('ぬしに勝った直後（いその指摘 2026-12-14：丸いアイコンに話させない）', () => {
+  it('どの章も、ぬし本人が立って話し始め、最後まで その場にいる。曲は止める', () => {
+    for (const areaId of Object.keys(STORY_CHAPTERS)) {
+      const steps = sceneSteps({ kind: 'won', areaId })
+      const boss = steps[0]?.kind === 'talk' ? steps[0].line.who : null
+      expect(boss, areaId).not.toBe('narration')
+      steps.forEach((step, i) => {
+        expect(onStage(steps, i), areaId).toBe(boss)
+        expect(step.quiet, areaId).toBe(true)
+      })
+    }
+  })
+})
+
+describe('絵への寄りと、話す人の顔（いその指摘 2026-12-14）', () => {
+  it('どの寄りでも、絵の端の外は見えない', () => {
+    for (const [name, [scale, x, y]] of Object.entries(STORY_VIEWS)) {
+      expect(scale, name).toBeGreaterThanOrEqual(1)
+      for (const at of [x, y]) {
+        expect(at, name).toBeGreaterThanOrEqual(0)
+        expect(at, name).toBeLessThanOrEqual(100)
+      }
+    }
+    expect(viewTransform('whole')).toBe('scale(1) translate(0%, 0%)')
+  })
+  it('寄った所は次に替えるまで続き、絵が替わると全体に戻る', () => {
+    const steps = sceneSteps({ kind: 'prologue' })
+    const sea = steps.findIndex((s) => s.view === 'mapSea')
+    expect(steps[sea + 1]?.view).toBe('whole')
+    const top = steps.findIndex((s) => s.view === 'mapTop')
+    expect(steps[top + 1]?.view).toBe('mapTop')
+    const hat = steps.findIndex((s) => s.view === 'hat')
+    expect(steps[hat + 1]?.view).toBeUndefined()
+  })
+  it('顔は、絵の中に本人がいない場面だけ（お父さんは地図の夜だけで、別れの朝は見せない）。いそと地の文には出さない', () => {
+    const steps = sceneSteps({ kind: 'prologue' })
+    const shown = steps.filter((s) => faceOf(s) !== null)
+    expect(shown.map((s) => (s.kind === 'talk' ? [s.line.who, s.art] : []))).toEqual([
+      ...Array.from({ length: 7 }, () => ['father', 'mapNight']),
+      ['mother', 'home'],
+      ['mother', 'memo'],
+    ])
   })
 })

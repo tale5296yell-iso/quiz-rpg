@@ -124,6 +124,18 @@ describe('戦闘の上の場面（キノコン・D）', () => {
     const won = fightUntilEnd(before, ctx, true)
     expect(scene(won)).toEqual({ kind: 'tutorial', areaId: 'forest', part: 'after' })
   })
+  it('ぬしに はじめて勝った直後は won（ぬしの部屋での会話）。2回目からと、見終えた後は出さない', () => {
+    const save = enter(fresh(), ctx)
+    const clear = (firstClear: boolean): Save => ({
+      ...save,
+      events: [
+        { type: 'areaCleared', areaId: 'forest', firstClear, newRecords: [], newMissions: [] },
+      ],
+    })
+    expect(scene(clear(true))).toEqual({ kind: 'won', areaId: 'forest' })
+    expect(scene(clear(true), playKey(clear(true)))).toBeNull()
+    expect(scene(clear(false))).toBeNull()
+  })
   it('チュートリアルのやり直し（キノコンはもう仲間）は again。ふつうのザコでは出さない', () => {
     const save = veteran()
     const again = enter({ ...save, tutorial: { ...save.tutorial, firstBattleDone: false } }, ctx)

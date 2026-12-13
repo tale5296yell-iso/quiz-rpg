@@ -329,7 +329,7 @@ export function App() {
       storyScene.kind === 'boss' && storyScene.first ? [letterTip(storyScene.areaId)] : []
     if (tip !== null) dispatch({ type: 'storySeen', tips: [tip, ...letter], now })
     if (storyScene.kind === 'prologue') setArriving(true)
-    if (storyScene.kind === 'boss' || storyScene.kind === 'tutorial')
+    if (storyScene.kind === 'boss' || storyScene.kind === 'tutorial' || storyScene.kind === 'won')
       dispatch({ type: 'storyPlayed', key: playKey(save) })
     if (held !== null) {
       setHeld(null)

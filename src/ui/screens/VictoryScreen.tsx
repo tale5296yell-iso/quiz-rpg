@@ -20,7 +20,8 @@ export function VictoryScreen(props: PlayProps) {
   const mode = save.profile.display
   const view = outcomeView(save, ctx)
   if (view === null) return null
-  if (view.isBoss) return <BossClearScreen {...props} view={view} />
+  // 物語の版：ぬしの部屋での会話が終わってから、お祝いを始める（M22。いその指摘 2026-12-14）
+  if (view.isBoss) return props.storyOpen ? null : <BossClearScreen {...props} view={view} />
   const area = save.run === null ? undefined : ctx.index.areaById.get(save.run.areaId)
 
   const growth = growthRows(view, mode, {

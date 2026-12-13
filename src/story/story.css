@@ -22,6 +22,10 @@
 .st-full {
   background: #0b151c;
 }
+/* 全面の場面を ふわっと出すのは、始まりの1回だけ。暗い画面の文から絵に替わるときにもう一度かかると、下の地図が透けて見える */
+.st-full:not(.st-first) {
+  animation: none;
+}
 /* プロローグの はじめと、時がたったとき：暗い画面に、文だけが ゆっくり浮かぶ（地図が一瞬見えないよう、場面は ふわっと出さない） */
 .st-card {
   display: grid;
@@ -89,21 +93,9 @@
     opacity: 0.22;
   }
 }
-/* 絵のどこを見せるか（story.ts の StoryView）。同じ絵のまま替わると、ゆっくり寄る・引く・見上げる */
+/* 絵のどこを見せるか（storyViews.ts）。同じ絵のまま替わると、ゆっくり寄る・引く・見上げる */
 .st-page .st-page-art {
-  transition: transform 3.2s ease-in-out;
-}
-.st-view-window .st-page-art {
-  transform: scale(1.9) translate(-18%, 20%);
-}
-.st-view-near .st-page-art {
-  transform: scale(1.7) translate(3%, 9%);
-}
-.st-view-low .st-page-art {
-  transform: scale(1.3) translateY(-11%);
-}
-.st-view-sky .st-page-art {
-  transform: scale(1.3) translateY(11%);
+  transition: transform 2.4s ease-in-out;
 }
 /* 夜明け前（絵なし）：水平線が、窓ごとに白、うす赤、金色と明るくなる */
 .st-daybreak {
@@ -257,6 +249,13 @@
   margin-left: calc(min(46%, 220px) / -2);
   animation: st-in 0.35s ease-out;
 }
+/* ぬしは大きく立たせ、足もとは会話の窓の後ろへ（戦闘の画面と同じ見せ方） */
+.st-mon-boss {
+  bottom: calc(max(20px, env(safe-area-inset-bottom)) + 150px);
+  width: min(100%, 460px);
+  height: min(56%, 480px);
+  margin-left: calc(min(100%, 460px) / -2);
+}
 .st-mon-joined {
   bottom: 54%;
 }
@@ -346,7 +345,7 @@
 }
 /* 名前の札が、1行目の ふりがなに かぶらないように */
 .st-win:has(.st-name) {
-  padding-top: 32px;
+  padding-top: 22px;
 }
 .st-name {
   position: absolute;
@@ -366,10 +365,70 @@
 .st-name * {
   text-shadow: none;
 }
+/* いその せりふ：茶色の窓で、名札は右（いそは描かないので、顔の代わりに形で分ける） */
+.st-win.st-win-iso {
+  background:
+    linear-gradient(180deg, rgb(90 58 34 / 0.95), rgb(46 28 14 / 0.97)) padding-box,
+    var(--q-frame) border-box;
+}
+.st-win-iso .st-name {
+  left: auto;
+  right: 16px;
+}
+/* 地の文：枠のない字幕。文は上寄せで、暗い所の上の端から少しあける（いその指摘 2026-12-14：詰まりすぎも、あけすぎもだめ）。
+   文の左端と始まる高さは、枠のある窓の文にそろえる */
+.st-win.st-plain {
+  bottom: 0;
+  width: 100%;
+  max-width: none;
+  padding: 64px max(24px, calc(50% - 226px)) calc(max(20px, env(safe-area-inset-bottom)) + 12px);
+  background: linear-gradient(
+    180deg,
+    rgb(8 14 20 / 0),
+    rgb(8 14 20 / 0.78) 38px,
+    rgb(8 14 20 / 0.9)
+  );
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.9);
+}
+/* 戦闘の画面の上では、後ろの文字が透けて重ならないように濃くする */
+.st-over .st-win.st-plain {
+  background: linear-gradient(
+    180deg,
+    rgb(8 14 20 / 0),
+    rgb(8 14 20 / 0.96) 38px,
+    rgb(8 14 20 / 0.98)
+  );
+}
+.st-plain .st-text {
+  font-weight: 500;
+}
+.st-plain .st-next {
+  right: max(28px, calc(50% - 222px));
+  bottom: calc(max(20px, env(safe-area-inset-bottom)) + 10px);
+}
+/* 話す人の顔：窓の左上から小さくのぞく。下は だんだん薄くして、名札の後ろで消す */
+.st-face {
+  position: absolute;
+  left: 2px;
+  bottom: calc(100% - 4px);
+  width: auto;
+  height: 160px;
+  max-width: none;
+  pointer-events: none;
+  mask-image: linear-gradient(180deg, #000 58%, transparent 98%);
+  animation: q-fade 0.25s ease-out;
+}
+@media (max-height: 600px) {
+  .st-face {
+    height: 124px;
+  }
+}
 .st-text {
   margin: 0;
   /* 4行分の高さを はじめから取り、文の長さで窓の大きさが変わらないようにする */
   min-height: 7.2em;
+  /* 1文ごとの改行（glue.ts の breakSentences） */
+  white-space: pre-line;
   font-size: 17px;
   font-weight: 700;
   line-height: 1.8;
@@ -421,43 +480,6 @@
 .st-skip span {
   font-size: 11px;
   color: var(--q-gold);
-}
-
-/* ぬしに勝った後の1枚 */
-.st-after {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 30px;
-  width: 100%;
-  word-break: keep-all;
-  overflow-wrap: anywhere;
-}
-.st-after-face {
-  width: 148px;
-  height: 148px;
-  box-sizing: border-box;
-  overflow: hidden;
-  border: 4px solid #d9a440;
-  border-radius: 50%;
-  background: radial-gradient(circle at 50% 35%, #4d7a4a, #12281d);
-  box-shadow:
-    0 0 0 2px #3a2204,
-    0 6px 18px rgb(0 0 0 / 0.6);
-}
-.st-after-face > * {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-.st-after .st-after-win {
-  position: relative;
-  left: auto;
-  bottom: auto;
-  width: 100%;
-  min-height: 0;
-  transform: none;
-  text-align: left;
 }
 
 /* ---------- 手紙 ---------- */

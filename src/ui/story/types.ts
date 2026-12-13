@@ -1,8 +1,8 @@
 // 物語（M22）の差し込み口の型。実体は src/story/（物語を入れた版だけが動的 import で読む。docs/plans/M22.md の D1）。
 // 本番の版では StoryUi が null のままで、各画面は今までの形で出る。ここには型だけを置く。
 
-import type { ComponentType, ReactNode } from 'react'
-import type { Area, ArtCatalog, Monster } from '../../data/schema.ts'
+import type { ComponentType } from 'react'
+import type { Area } from '../../data/schema.ts'
 import type { GameContext } from '../../game/context.ts'
 import type { DisplayMode } from '../../game/types.ts'
 import type { GuardOptions } from '../effects/useInputGuard.ts'
@@ -74,13 +74,6 @@ export type StoryUi = {
   readonly giftText: { readonly title: string; readonly line: string }
   /** 1回目の笛の結果の案内（星がまた光ったか・あと何こか） */
   readonly firstGuide: (full: boolean, need: number) => string
-  /** ぬしに勝った後の窓（1つが1枚。文がなければ空） */
-  readonly afterBoss: (
-    area: Area,
-    boss: Monster,
-    mode: DisplayMode,
-    art: ArtCatalog,
-  ) => readonly ReactNode[]
   /** はじめてのクリアの窓に足す1行（なければ null） */
   readonly mapLine: (areaId: string) => string | null
   /** 図鑑の「お父さんの書き込み」（なければ null） */

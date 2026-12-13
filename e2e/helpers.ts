@@ -27,11 +27,11 @@ export const OVERLAY = 'button.fixed.inset-0'
 const GUARD_WAIT_MS = 600
 /** ぬしのクリアの画面：1枚が出そろうまで待つ時間と、枚数の上限 */
 const CLEAR_PAGE_MS = 2500
-const MAX_CLEAR_PAGES = 12
+const MAX_CLEAR_PAGES = 4
 
 /**
  * ぬしのクリアの画面を［次へ］で最後の枚まで送り、地図へ出る（M20：はじめては 勝った → もらった もの → 新しい スキル、
- * 2回目からは1枚。物語の版は、勝った後に ぬしの会話が何枚か入る）。行が順に出る間に押すと全部出るだけなので、出そろうのを待ってから押す。shot は枚ごとに呼ぶ
+ * 2回目からは1枚）。行が順に出る間に押すと全部出るだけなので、出そろうのを待ってから押す。shot は枚ごとに呼ぶ
  */
 export async function passBossClear(
   page: Page,

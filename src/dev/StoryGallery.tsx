@@ -40,6 +40,7 @@ function scenesOf(ctx: GameContext): readonly { title: string; scenes: readonly 
         })),
         { kind: 'boss', areaId: area.id, first: true } as const,
         { kind: 'boss', areaId: area.id, first: false } as const,
+        { kind: 'won', areaId: area.id } as const,
         { kind: 'ending', areaId: area.id } as const,
       ].filter((s) => sceneSteps(s).length > 0),
     })),
@@ -100,14 +101,7 @@ export default function StoryGallery({ ctx }: { readonly ctx: GameContext }) {
               return c === undefined
                 ? []
                 : [
-                    <p key="after" className="leading-8">
-                      <small className="text-amber-200">勝った後</small>{' '}
-                      {c.after.map((l) => (
-                        <span key={l.text} className="block">
-                          <small className="text-amber-200">{whoName(l.who)}</small>{' '}
-                          <Ruby text={l.text} mode={mode} />
-                        </span>
-                      ))}
+                    <p key="map" className="leading-8">
                       <small className="text-amber-200">地図の窓</small>{' '}
                       <Ruby text={c.map} mode={mode} />
                     </p>,

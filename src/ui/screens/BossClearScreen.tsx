@@ -35,8 +35,7 @@ export function BossClearScreen(props: Props) {
   const { save, ctx, dispatch, guard, view, story } = props
   const mode = save.profile.display
   const reduced = useReducedMotion()
-  const storyPages = story?.afterBoss(view.area, view.monster, mode, ctx.content.art) ?? []
-  const pages = clearPages(view, storyPages.length)
+  const pages = clearPages(view)
   const star = story === null ? null : starGain(save, view.stageShards, ctx)
   const [index, setIndex] = useState(0)
   const [skipped, setSkipped] = useState(false)
@@ -163,7 +162,6 @@ export function BossClearScreen(props: Props) {
         {gains}
       </>
     ),
-    story: () => storyPages[index - pages.indexOf('story')] ?? null,
     spell: () => (
       <>
         <h1 className="bc-head">
@@ -210,7 +208,6 @@ export function BossClearScreen(props: Props) {
   return (
     <OverScreen area={view.area} isBoss catalog={ctx.content.art} ray onTap={onNext}>
       <div
-        // 物語の窓は、ぬしの顔を出したまま文だけを替える
         key={page}
         className={`bc bc-${page} ${skipped ? 'bc-skip' : ''}`}
         style={{ '--ready': `${timing.guardMs}ms` } as CSSProperties}

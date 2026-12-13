@@ -18,6 +18,8 @@ export type StoryScene =
     }
   /** ぬしの前。first なら全文と手紙、でなければ短い1窓 */
   | { readonly kind: 'boss'; readonly areaId: string; readonly first: boolean }
+  /** E ぬしに勝った直後（ぬしの部屋で、本人が「まいった！」から技の話まで。はじめてのクリアだけ。この後にクリアの画面） */
+  | { readonly kind: 'won'; readonly areaId: string }
   /** 笛の星が光っているのに気づく会話（笛を思い出す窓の前。笛を吹くまでは、開くたびに出る） */
   | { readonly kind: 'whistle' }
   /** 章の終わり（ぬしに勝って、地図へ戻る前） */
@@ -46,6 +48,7 @@ export function sceneTip(scene: StoryScene): string | null {
     case 'ending':
       return `story:${scene.areaId}:ending`
     case 'tutorial':
+    case 'won':
     case 'whistle':
       return null
   }
@@ -56,6 +59,7 @@ export function sceneId(scene: StoryScene | null): string {
   if (scene === null) return '-'
   if (scene.kind === 'tutorial') return `tutorial:${scene.part}`
   if (scene.kind === 'boss' && !scene.first) return `story:${scene.areaId}:boss:again`
+  if (scene.kind === 'won') return `story:${scene.areaId}:won`
   return sceneTip(scene) ?? scene.kind
 }
 
@@ -133,7 +137,7 @@ function startTarget(
 }
 
 /**
- * 戦闘の画面の上に出す場面（D ぬしの前・キノコンの前と後）。直前の出来事から決める（演出の再生が終わってから呼ぶ）。
+ * 戦闘の間に出す場面（D ぬしの前・E ぬしに勝った直後・キノコンの前と後）。直前の出来事から決める（演出の再生が終わってから呼ぶ）。
  * seenKey は見終えた演出の key（storySeenKey）。今の key と同じなら、もう出さない
  */
 export function battleScene(
@@ -151,6 +155,7 @@ export function battleScene(
 function battleSceneOf(save: Save, areaId: string): StoryScene | null {
   for (const event of save.events) {
     if (event.type === 'companionJoined') return { kind: 'tutorial', areaId, part: 'after' }
+    if (event.type === 'areaCleared') return event.firstClear ? { kind: 'won', areaId } : null
     if (event.type !== 'battleStart') continue
     if (event.isTutorial) {
       const joined = save.progress.companions.some((c) => c.id === event.monsterId)

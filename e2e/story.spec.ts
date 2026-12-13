@@ -187,16 +187,13 @@ test('物語の通し：プロローグから森のぬしと手紙まで', async
   await expect(page.locator('.lt-desk')).toHaveCount(0)
   await settle(page)
 
-  // 勝って、ぬしの後の窓 → 章の終わり → 地図の窓の1行
+  // 勝って、ぬしの部屋での会話 → クリアの画面 → 章の終わり → 地図の窓の1行
   await debugPress(page, 'てきの HP を 1')
-  expect(await playUntil(page, { until: '.bc', maxSteps: MAX_STEPS })).toBe(true)
-  let afterSeen = false
-  await passBossClear(page, async () => {
-    if ((await page.locator('.st-after').count()) === 0) return
-    afterSeen = true
-    await page.screenshot({ path: `${SHOTS}/14-after-boss.png` })
-  })
-  expect(afterSeen, 'ぬしの後の窓').toBe(true)
+  expect(await playUntil(page, { until: '.st', maxSteps: MAX_STEPS })).toBe(true)
+  await expect(page.locator('.bc')).toHaveCount(0)
+  expect(await readScene(page, 'won', '14-after-boss')).toBe(FOREST?.after.length)
+  await expect(page.locator('.bc')).toBeVisible()
+  await passBossClear(page, async () => {})
   expect(await readScene(page, 'ending', '14-ending')).toBe(
     FOREST?.ending.flatMap((p) => p.lines).length,
   )

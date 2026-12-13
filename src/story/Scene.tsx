@@ -21,18 +21,17 @@ import {
 import { MonsterArt } from '../ui/components/MonsterArt.tsx'
 import { Ruby } from '../ui/components/Ruby.tsx'
 import { TypeText } from '../ui/components/TypeText.tsx'
-import { Window } from '../ui/components/Window.tsx'
 import { INPUT_GUARD_MS } from '../ui/effects/playback.ts'
 import { useInputGuard } from '../ui/effects/useInputGuard.ts'
 import { useReducedMotion } from '../ui/effects/useReducedMotion.ts'
 import { hushBgm } from '../ui/sound/player.ts'
 import type { StorySceneProps } from '../ui/story/types.ts'
-import { backdropUrl } from '../ui/view/artView.ts'
+import { backdropUrl, battleBackdrop } from '../ui/view/artView.ts'
 import type { StoryScene } from '../ui/view/storyView.ts'
 import { typeDurationMs } from '../ui/view/typewriter.ts'
 import { storyText } from './glue.ts'
 import { LetterPaper, LetterSheet } from './LetterPaper.tsx'
-import { STORY_ART } from './sceneArt.ts'
+import { faceOf, STORY_ART } from './sceneArt.ts'
 import {
   artKey,
   artOf,
@@ -47,6 +46,8 @@ import {
   walksOn,
 } from './sceneSteps.ts'
 import { playCue, setAmbience } from './sound.ts'
+import { viewTransform } from './storyViews.ts'
+import { TalkBox } from './TalkBox.tsx'
 
 /** 白い霧が、画面をおおうまで（story.css の st-mist） */
 const MIST_IN_MS = 1100
@@ -170,11 +171,13 @@ export function Scene({ scene, ctx, mode, guard, seenArt, onArt, onDone }: Story
         {veilBefore(steps, index) === 'white' ? <i className="st-from-white" /> : null}
         <p key={index} className="st-card-text ruby-lines" aria-live="polite">
           {/* 文ごとに行を分ける（「今日は、」が前の文の行に残らないように） */}
-          {step.line.text.split(/(?<=。)/).map((sentence) => (
-            <span key={sentence} className="block">
-              <Ruby text={storyText(sentence, mode)} mode={mode} />
-            </span>
-          ))}
+          {storyText(step.line.text, mode)
+            .split('\n')
+            .map((sentence) => (
+              <span key={sentence} className="block">
+                <Ruby text={sentence} mode={mode} />
+              </span>
+            ))}
         </p>
         <i className="st-next" aria-hidden="true">
           ▼
@@ -212,6 +215,7 @@ export function Scene({ scene, ctx, mode, guard, seenArt, onArt, onDone }: Story
     ),
     { silent: true },
   )
+  const face = faceOf(step)
   const speaker = line === null ? undefined : monsterOf(line.who, ctx)
   const standing = stage === null ? undefined : monsterOf(stage, ctx)
   const parting = leaving && scene.kind !== 'prologue'
@@ -229,7 +233,7 @@ export function Scene({ scene, ctx, mode, guard, seenArt, onArt, onDone }: Story
   const light = over ? lightOf(steps, index) : null
   return (
     <div
-      className={`st ${over ? 'st-over' : 'st-full'} ${parting ? 'st-part' : ''}`}
+      className={`st ${over ? 'st-over' : 'st-full'} ${index === 0 ? 'st-first' : ''} ${parting ? 'st-part' : ''}`}
       role="dialog"
       aria-modal="true"
       data-scene={scene.kind}
@@ -238,7 +242,7 @@ export function Scene({ scene, ctx, mode, guard, seenArt, onArt, onDone }: Story
       {over ? null : (
         <div
           key={art ?? bg ?? 'none'}
-          className={`st-bg ${picture === null ? '' : 'st-page'} ${picture?.url === null && picture.night === true ? 'st-night' : ''} ${slowIn ? 'st-dawn' : ''} ${step.view === undefined ? '' : `st-view-${step.view}`}`}
+          className={`st-bg ${picture === null ? '' : 'st-page'} ${picture?.url === null && picture.night === true ? 'st-night' : ''} ${slowIn ? 'st-dawn' : ''}`}
           aria-hidden="true"
         >
           {art === 'dawn' ? <Daybreak level={dawnLevel(steps, index)} /> : null}
@@ -259,6 +263,7 @@ export function Scene({ scene, ctx, mode, guard, seenArt, onArt, onDone }: Story
                     : ({
                         '--focus-x': picture.focusX ?? '50%',
                         '--focus-y': picture.focusY ?? '50%',
+                        transform: viewTransform(step.view ?? 'whole'),
                       } as CSSProperties)
                 }
               />
@@ -275,7 +280,7 @@ export function Scene({ scene, ctx, mode, guard, seenArt, onArt, onDone }: Story
       {standing !== undefined && (!over || joined) ? (
         <div
           key={standing.id}
-          className={`st-mon ${joined ? 'st-mon-joined' : stage === COMPANION ? 'st-mon-with' : ''}`}
+          className={`st-mon ${joined ? 'st-mon-joined' : scene.kind === 'won' ? 'st-mon-boss' : stage === COMPANION ? 'st-mon-with' : ''}`}
         >
           <MonsterArt
             art={standing.art}
@@ -297,25 +302,36 @@ export function Scene({ scene, ctx, mode, guard, seenArt, onArt, onDone }: Story
         <LetterRow letters={step.letters} mode={mode} />
       ) : null}
       {line === null ? null : (
-        <Window className="st-win" ariaLive="polite">
-          {/* 紙に書いてある字は絵の中にあるので、読み上げ用に文でも置く */}
-          {art !== null && ART_TEXT[art] !== undefined ? (
-            <p className="sr-only">{ART_TEXT[art]}</p>
-          ) : null}
-          <SpeakerName line={line} name={speaker?.name} mode={mode} />
-          <p className="st-text ruby-lines">
-            <TypeText key={index} text={text} mode={mode} startedAt={shownAt} revealed={revealed} />
-          </p>
-          {/* 続きの印は、文が出そろってから */}
-          <i
-            key={`${index}-${revealed}`}
-            className="st-next"
-            style={{ animationDelay: `${typeMs}ms, ${typeMs}ms` }}
-            aria-hidden="true"
-          >
-            ▼
-          </i>
-        </Window>
+        <div aria-live="polite">
+          <TalkBox who={line.who}>
+            {/* 紙に書いてある字は絵の中にあるので、読み上げ用に文でも置く */}
+            {art !== null && ART_TEXT[art] !== undefined ? (
+              <p className="sr-only">{ART_TEXT[art]}</p>
+            ) : null}
+            {face === null ? null : (
+              <img key={face} className="st-face" src={face} alt="" draggable={false} />
+            )}
+            <SpeakerName line={line} name={speaker?.name} mode={mode} />
+            <p className="st-text ruby-lines">
+              <TypeText
+                key={index}
+                text={text}
+                mode={mode}
+                startedAt={shownAt}
+                revealed={revealed}
+              />
+            </p>
+            {/* 続きの印は、文が出そろってから */}
+            <i
+              key={`${index}-${revealed}`}
+              className="st-next"
+              style={{ animationDelay: `${typeMs}ms, ${typeMs}ms` }}
+              aria-hidden="true"
+            >
+              ▼
+            </i>
+          </TalkBox>
+        </div>
       )}
       <button
         type="button"
@@ -420,6 +436,9 @@ function backgroundOf(scene: StoryScene, art: StoryArt | null, ctx: GameContext)
   const area =
     scene.kind === 'whistle' ? ctx.content.areas[0] : ctx.index.areaById.get(scene.areaId)
   if (area === undefined) return null
+  // 勝った後は、戦っていた ぬしの部屋のまま
+  if (scene.kind === 'won')
+    return backdropUrl(battleBackdrop(area, true, ctx.content.art).name, ART_URLS)
   const stage = stageAt(area, scene.kind === 'road' ? scene.stageIndex : 0)
   return backdropUrl(stage?.fields?.[0], ART_URLS)
 }

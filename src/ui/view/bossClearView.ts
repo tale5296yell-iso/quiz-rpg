@@ -7,17 +7,14 @@ import { companionExp } from '../../game/party.ts'
 import { levelProgress } from '../../game/progression.ts'
 import type { OutcomeView } from './outcomeView.ts'
 
-export type ClearPage = 'win' | 'gains' | 'story' | 'spell' | 'again'
+export type ClearPage = 'win' | 'gains' | 'spell' | 'again'
 
-/** 出す枚と順。story は物語の窓の数（ぬしの「まいった！」から。はじめてのクリアだけ。M22 の D3 の E） */
+/** 出す枚と順。物語の版では、ぬしの「まいった！」の会話はこの前に、ぬしの部屋で出す（storyView.ts の won） */
 export function clearPages(
   view: Pick<OutcomeView, 'cleared' | 'spellsLearned'>,
-  story = 0,
 ): readonly ClearPage[] {
   const spell: readonly ClearPage[] = view.spellsLearned.length > 0 ? ['spell'] : []
-  return view.cleared?.firstClear === true
-    ? ['win', 'gains', ...Array.from({ length: story }, () => 'story' as const), ...spell]
-    : ['again', ...spell]
+  return view.cleared?.firstClear === true ? ['win', 'gains', ...spell] : ['again', ...spell]
 }
 
 /** 新記録の行に出す記録（ノーダメージは印の札で出すので入れない）。はじめてのクリアでは、前の記録がなくてほぼ必ず付くので出さない */
@@ -32,7 +29,6 @@ export function clearRecords(view: Pick<OutcomeView, 'cleared'>): readonly Recor
 const GUARD_MS: Readonly<Record<ClearPage, number>> = {
   win: 900,
   gains: 400,
-  story: 600,
   spell: 1200,
   again: 400,
 }

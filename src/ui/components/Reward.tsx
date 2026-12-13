@@ -12,7 +12,7 @@ import type { DisplayMode } from '../../game/types.ts'
 import { BATTLE } from '../../text/battle.ts'
 import { say } from '../../text/entry.ts'
 import { COMPANION_SKILL_TEXT } from '../../text/names.ts'
-import { OUTCOME, WHISTLE } from '../../text/screens.ts'
+import { OUTCOME, TRAINING, WHISTLE } from '../../text/screens.ts'
 import { type OutcomeView, type PartyColumn, partyColumns } from '../view/outcomeView.ts'
 import { Icon } from './Icon.tsx'
 import { MonsterFace } from './MonsterFace.tsx'
@@ -168,6 +168,8 @@ export function growthRows(
     readonly catalog: ArtCatalog
     /** このステージで もらった ほしのかけら（0 なら行を出さない。M20 の D2） */
     readonly shards?: number
+    /** もらった 金の はね（0 なら出さない。かけらと同じ段。M21 の D4） */
+    readonly feathers?: number
     /** ステージクリア：経験値と かけらを1段に、レベルアップと次のレベルまでを「仲間の列」1つに（1画面に収める。いその指摘 2026-12-12） */
     readonly stage?: boolean
   },
@@ -185,6 +187,9 @@ export function growthRows(
       />
     ) : null
   const shards = options.shards ?? 0
+  const feathers = options.feathers ?? 0
+  // ステージクリアは、経験値・かけら・はねの3つを1段に収めるため、短い名前にする（M21 の D4）
+  const short = options.stage === true && feathers > 0
   const shardsRow =
     shards > 0 ? (
       <GainRow
@@ -192,20 +197,46 @@ export function growthRows(
         tone="exp"
         d={d++}
         mark={<Icon name="shard" />}
-        title={<Ruby text={say(WHISTLE.shardsGained, { n: shards })} mode={mode} />}
+        title={
+          <Ruby
+            text={say(short ? WHISTLE.shardsShort : WHISTLE.shardsGained, { n: shards })}
+            mode={mode}
+          />
+        }
+      />
+    ) : null
+  const feathersRow =
+    feathers > 0 ? (
+      <GainRow
+        key="feathers"
+        tone="exp"
+        d={d++}
+        mark={<Icon name="feather" />}
+        title={
+          <Ruby
+            text={say(short ? TRAINING.gainedShort : TRAINING.gained, { n: feathers })}
+            mode={mode}
+          />
+        }
       />
     ) : null
   const columns = options.stage === true ? partyColumns(view) : null
   const gains =
-    options.stage === true && expRow !== null && shardsRow !== null ? (
-      <div key="gains" className="clr-gain-pair" style={rowDelay(start)}>
+    options.stage === true && (expRow !== null || shardsRow !== null || feathersRow !== null) ? (
+      <div
+        key="gains"
+        className={`clr-gain-pair ${short ? 'clr-gain-three' : ''}`}
+        style={rowDelay(start)}
+      >
         {expRow}
         {shardsRow}
+        {feathersRow}
       </div>
     ) : (
       <>
         {expRow}
         {shardsRow}
+        {feathersRow}
       </>
     )
   // 2匹以上が上がり、つれている全員が上がったら、次のレベルまでのバーも顔の下にまとめる（同じ顔ぶれを2段に並べない。

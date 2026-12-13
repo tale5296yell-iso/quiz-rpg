@@ -8,7 +8,7 @@
 
 import { useState } from 'react'
 import { say } from '../../text/entry.ts'
-import { DEFEAT } from '../../text/screens.ts'
+import { DEFEAT, TRAINING } from '../../text/screens.ts'
 import { CmdButton } from '../components/CmdButton.tsx'
 import {
   DealtBar,
@@ -19,16 +19,22 @@ import {
 } from '../components/Reward.tsx'
 import { Ruby } from '../components/Ruby.tsx'
 import { Window } from '../components/Window.tsx'
+import { isSaving } from '../state/storageView.ts'
 import { outcomeView } from '../view/outcomeView.ts'
+import { ExitConfirm } from './ExitConfirm.tsx'
 import { OverScreen } from './OverScreen.tsx'
 import { type PlayProps, sendGame } from './shared.ts'
 
-export function DefeatScreen({ save, ctx, dispatch, guard }: PlayProps) {
+export function DefeatScreen({ state, save, ctx, dispatch, guard }: PlayProps) {
   const mode = save.profile.display
   const view = outcomeView(save, ctx)
   // 提案を受けて「のんびり」にしたら、その場で「したよ」を出す（save からは提案が消えるため）
   const [relaxedDone, setRelaxedDone] = useState(false)
+  // 修行から出る前の確かめ（金の はねが戻らないことを先に知らせる。M21 の D2）
+  const [leaving, setLeaving] = useState(false)
   if (view === null) return null
+  const training = view.stageIndex === null
+  const exit = guard(() => sendGame(dispatch, save, [{ type: 'exit' }]))
   const recommend = view.isBoss && view.advice.recommendRetry
   const growth = growthRows(view, mode, {
     exp: view.exp,
@@ -62,12 +68,19 @@ export function DefeatScreen({ save, ctx, dispatch, guard }: PlayProps) {
           <DefeatedMedals
             count={view.progress.defeated}
             total={view.progress.stages}
-            caption={say(DEFEAT.zakoDefeated, { n: view.progress.defeated })}
+            caption={say(training ? TRAINING.wonCount : DEFEAT.zakoDefeated, {
+              n: view.progress.defeated,
+            })}
             mode={mode}
           />
         ) : null}
         <RewardCard>
           {growth.rows}
+          {training ? (
+            <p className="rline ruby-lines msg-em">
+              <Ruby text={say(TRAINING.retryNote)} mode={mode} />
+            </p>
+          ) : null}
           {view.isBoss && view.exp > 0 ? (
             <p className="rline ruby-lines msg-em">
               <Ruby text={say(DEFEAT.keepGrowth)} mode={mode} />
@@ -104,7 +117,7 @@ export function DefeatScreen({ save, ctx, dispatch, guard }: PlayProps) {
             wide
             onClick={guard(() => sendGame(dispatch, save, [{ type: 'restartStage' }]))}
           >
-            <Ruby text={say(DEFEAT.restart)} mode={mode} />
+            <Ruby text={say(training ? TRAINING.retry : DEFEAT.restart)} mode={mode} />
           </CmdButton>
         )}
         {view.advice.suggestRelaxed || relaxedDone ? (
@@ -130,12 +143,18 @@ export function DefeatScreen({ save, ctx, dispatch, guard }: PlayProps) {
             )}
           </Window>
         ) : null}
-        <CmdButton
-          variant="quiet"
-          onClick={guard(() => sendGame(dispatch, save, [{ type: 'exit' }]))}
-        >
+        <CmdButton variant="quiet" onClick={training ? guard(() => setLeaving(true)) : exit}>
           <Ruby text={say(DEFEAT.exit)} mode={mode} />
         </CmdButton>
+        {leaving ? (
+          <ExitConfirm
+            mode={mode}
+            training
+            saving={isSaving(state)}
+            onStay={guard(() => setLeaving(false))}
+            onLeave={exit}
+          />
+        ) : null}
       </div>
     </OverScreen>
   )

@@ -1,0 +1,246 @@
+{
+  "id": "test",
+  "schemaVersion": 8,
+  "updatedAt": 0,
+  "profile": {
+    "name": "テスト",
+    "difficulty": "relaxed",
+    "display": "kanji",
+    "createdAt": 0
+  },
+  "progress": {
+    "companions": [
+      {
+        "id": "kinokon-forest",
+        "exp": 59,
+        "visits": 1
+      },
+      {
+        "id": "hanapyon-forest",
+        "exp": 59,
+        "visits": 1
+      }
+    ],
+    "party": ["kinokon-forest", "hanapyon-forest"],
+    "clearedAreaIds": [],
+    "lossStreaks": {},
+    "reachedStage": {
+      "forest": 1
+    },
+    "lastAreaId": "forest",
+    "shards": 0,
+    "whistle": {
+      "given": false,
+      "pity": {}
+    }
+  },
+  "run": {
+    "areaId": "forest",
+    "stageIndex": 0,
+    "zakoIds": ["mokomoko-forest", "kinokon-forest"],
+    "defeatedCount": 2,
+    "members": [
+      {
+        "id": "kinokon-forest",
+        "hp": 38,
+        "cooldown": 0
+      },
+      {
+        "id": "hanapyon-forest",
+        "hp": 27,
+        "cooldown": 0
+      }
+    ],
+    "startExp": [
+      {
+        "id": "kinokon-forest",
+        "exp": 50
+      },
+      {
+        "id": "hanapyon-forest",
+        "exp": 50
+      }
+    ],
+    "spellCooldowns": {},
+    "skillUses": 0,
+    "readyIdle": 3,
+    "combo": 5,
+    "recentQuestionIds": [
+      "geijutsu-0174",
+      "eigo-0108",
+      "kotoba-0174",
+      "sports-0081",
+      "rekishi-0214"
+    ],
+    "questionsAnswered": 5,
+    "damageTaken": 6,
+    "bestComboInRun": 5,
+    "stageAnswers": [
+      {
+        "genre": "geijutsu",
+        "stars": 1,
+        "correct": true,
+        "weakness": false
+      },
+      {
+        "genre": "eigo",
+        "stars": 1,
+        "correct": true,
+        "weakness": false
+      },
+      {
+        "genre": "kotoba",
+        "stars": 1,
+        "correct": true,
+        "weakness": false
+      },
+      {
+        "genre": "sports",
+        "stars": 4,
+        "correct": true,
+        "weakness": false
+      },
+      {
+        "genre": "rekishi",
+        "stars": 3,
+        "correct": true,
+        "weakness": false
+      }
+    ],
+    "stageShards": 0,
+    "battle": {
+      "monsterId": "kinokon-forest",
+      "isBoss": false,
+      "isTutorial": false,
+      "enemyHp": 0,
+      "damageDealt": 6,
+      "weaknessHit": false,
+      "difficulty": "relaxed",
+      "phase": "won",
+      "genreOptions": [
+        {
+          "genre": "rekishi",
+          "stars": 3
+        },
+        {
+          "genre": "tabemono",
+          "stars": 3
+        },
+        {
+          "genre": "kotoba",
+          "stars": 1
+        },
+        {
+          "genre": "geijutsu",
+          "stars": 3
+        }
+      ],
+      "questionCount": 1,
+      "current": {
+        "question": {
+          "id": "rekishi-0214",
+          "genre": "rekishi",
+          "stars": 3,
+          "text": "1970{年|ねん}の {大阪|おおさか}の {万国博覧会|ばんこくはくらんかい}の シンボルだった {塔|とう}は？",
+          "correct": "{太陽|たいよう}の{塔|とう}",
+          "wrong": ["{通天閣|つうてんかく}", "{東京|とうきょう}タワー", "{京都|きょうと}タワー"],
+          "explanation": "{芸術家|げいじゅつか}の {岡本太郎|おかもとたろう}が {作|つく}ったよ。"
+        },
+        "drawnStars": 3,
+        "choiceOrder": [
+          "{通天閣|つうてんかく}",
+          "{京都|きょうと}タワー",
+          "{太陽|たいよう}の{塔|とう}",
+          "{東京|とうきょう}タワー"
+        ],
+        "removed": [],
+        "answered": "{太陽|たいよう}の{塔|とう}"
+      },
+      "prepared": null,
+      "cover": null,
+      "skillUsers": [],
+      "shield": false,
+      "rerolled": false,
+      "enemyTurns": 0,
+      "charging": false,
+      "shardsGained": 0
+    },
+    "rngState": 3335849346
+  },
+  "bestiary": {
+    "mokomoko-forest": {
+      "status": "met",
+      "defeated": 1,
+      "favoriteKnown": false
+    },
+    "kinokon-forest": {
+      "status": "met",
+      "defeated": 1,
+      "favoriteKnown": false
+    }
+  },
+  "questions": {
+    "seenIds": ["geijutsu-0174", "eigo-0108", "kotoba-0174", "sports-0081", "rekishi-0214"],
+    "stats": {
+      "geijutsu-0174": {
+        "shown": 1,
+        "correct": 1
+      },
+      "eigo-0108": {
+        "shown": 1,
+        "correct": 1
+      },
+      "kotoba-0174": {
+        "shown": 1,
+        "correct": 1
+      },
+      "sports-0081": {
+        "shown": 1,
+        "correct": 1
+      },
+      "rekishi-0214": {
+        "shown": 1,
+        "correct": 1
+      }
+    }
+  },
+  "records": {
+    "forest": {
+      "clears": 0,
+      "stages": {
+        "0": {
+          "clears": 1,
+          "bestCombo": 5,
+          "fewestQuestions": 5,
+          "noDamageClear": false,
+          "missions": [false, true, true]
+        }
+      },
+      "boss": null
+    }
+  },
+  "tutorial": {
+    "firstBattleDone": true,
+    "seenTips": []
+  },
+  "events": [
+    {
+      "type": "enemyDefeated",
+      "monsterId": "kinokon-forest"
+    },
+    {
+      "type": "expGained",
+      "amount": 4,
+      "reason": "victory"
+    },
+    {
+      "type": "stageCleared",
+      "areaId": "forest",
+      "stageIndex": 0,
+      "firstClear": true,
+      "newRecords": ["bestCombo", "fewestQuestions"],
+      "newMissions": [1, 2]
+    }
+  ],
+  "eventSeq": 19
+}

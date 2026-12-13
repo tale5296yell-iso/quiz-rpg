@@ -6,11 +6,11 @@ import type { CSSProperties } from 'react'
 import { ART_URLS } from '../../../data/load.ts'
 import type { Save } from '../../../data/saveSchema.ts'
 import type { GameContext } from '../../../game/context.ts'
-import { isLastStage } from '../../../game/stages.ts'
+import { runHasBoss, stageNumber, stageOfRun } from '../../../game/stages.ts'
 import type { DisplayMode } from '../../../game/types.ts'
 import { say } from '../../../text/entry.ts'
 import { FIELD } from '../../../text/field.ts'
-import { STAGE } from '../../../text/screens.ts'
+import { STAGE, TRAINING } from '../../../text/screens.ts'
 import { Ruby } from '../../components/Ruby.tsx'
 import { Window } from '../../components/Window.tsx'
 import type { Cue } from '../../effects/timeline.ts'
@@ -41,12 +41,18 @@ export function FieldWalk({ save, ctx, cue, cueIndex, mode }: Props) {
   const area = ctx.index.areaById.get(run.areaId)
   const kind = cue.kind
   const boss = kind === 'walkBoss' || kind === 'lair'
-  const stage = area?.stages[run.stageIndex]
-  const lastStage = area !== undefined && isLastStage(area, run.stageIndex)
+  const stage = area === undefined ? undefined : stageOfRun(area, run)
+  const index = stageNumber(run)
+  const lastStage = area !== undefined && runHasBoss(area, run)
   // ステージの札は、エリアの窓と同じ絵を使う（エリアの雰囲気に合わせる。M16 の実機の指摘）
   const theme = area === undefined ? null : themeOf(area.id)
   const cardArt = areaSheetArt(area, ctx.content.art, ART_URLS)
-  const stageLabel = lastStage ? say(STAGE.bossStage) : say(STAGE.name, { n: run.stageIndex + 1 })
+  const stageLabel =
+    index === null
+      ? say(TRAINING.name)
+      : lastStage
+        ? say(STAGE.bossStage)
+        : say(STAGE.name, { n: index + 1 })
   // 出会いの影絵（M16 の実機の指摘：光る目をやめ、出てくるモンスター本人の形の影を見せる）
   const monster = ctx.index.monsterById.get(
     run.battle?.monsterId ?? (boss && area !== undefined ? area.bossId : ''),
@@ -63,7 +69,8 @@ export function FieldWalk({ save, ctx, cue, cueIndex, mode }: Props) {
         // cue が変わったら、動きを最初から（同じ種類の cue が続いても）
         key={cueIndex}
         area={area}
-        stageIndex={run.stageIndex}
+        stageIndex={index}
+        zakoCount={run.zakoIds.length}
         nextIndex={run.defeatedCount}
         catalog={ctx.content.art}
         mode={mode}
@@ -157,10 +164,11 @@ export function FieldWalk({ save, ctx, cue, cueIndex, mode }: Props) {
           <div className="fw-progress" aria-hidden="true">
             <span className="fw-progress-label">
               <Ruby
-                text={say(FIELD.stageProgress, {
-                  n: run.stageIndex + 1,
-                  total: area.stages.length,
-                })}
+                text={
+                  index === null
+                    ? say(TRAINING.name)
+                    : say(FIELD.stageProgress, { n: index + 1, total: area.stages.length })
+                }
                 mode={mode}
               />
             </span>

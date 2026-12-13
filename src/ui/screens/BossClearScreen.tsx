@@ -8,7 +8,7 @@ import type { RecordField } from '../../data/saveSchema.ts'
 import { BATTLE } from '../../text/battle.ts'
 import { say } from '../../text/entry.ts'
 import { SPELL_TEXT } from '../../text/names.ts'
-import { COMMON, OUTCOME, STAGE, WHISTLE } from '../../text/screens.ts'
+import { COMMON, OUTCOME, STAGE, TRAINING, WHISTLE } from '../../text/screens.ts'
 import { Icon } from '../components/Icon.tsx'
 import { MonsterArt } from '../components/MonsterArt.tsx'
 import { MonsterFace } from '../components/MonsterFace.tsx'
@@ -104,6 +104,11 @@ export function BossClearScreen(props: Props) {
       {view.stageShards > 0 ? (
         <Row icon={<Icon name="shard" />} delay={0.9} value={`+${view.stageShards}`}>
           <Ruby text={say(WHISTLE.shardsLabel)} mode={mode} />
+        </Row>
+      ) : null}
+      {view.feathers > 0 ? (
+        <Row icon={<Icon name="feather" />} delay={0.95} value={`+${view.feathers}`}>
+          <Ruby text={say(TRAINING.feathersLabel)} mode={mode} />
         </Row>
       ) : null}
       {records.map((field) => (

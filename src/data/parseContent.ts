@@ -2,7 +2,8 @@
 // Vite にも fs にも依存しない。読み込み口は src/data/load.ts（画面）と scripts/validate-content.ts（検証）。
 
 import type { Balance } from '../game/balance.ts'
-import { areaRareIds, areaZakoIds } from '../game/stages.ts'
+import { defeatExp } from '../game/growth.ts'
+import { areaRareIds, areaTrainingIds, areaZakoIds } from '../game/stages.ts'
 import {
   GENERATED_GENRE_IDS,
   GENRE_IDS,
@@ -540,6 +541,42 @@ function checkAreas(
     used.add(id)
   }
 
+  // 修行の子（M21 の D1）：ザコ・ボス・レア・隠し・ほかのエリアの修行の子と重ならない。
+  // 弱点と得意は姿（baseId）ごとに1組で、全エリア共通（同じ種類の敵は最初から弱点が見える。design.md 4.9）
+  const trainingIn = new Map<string, string>()
+  const formOf = new Map<string, Monster>()
+  for (const area of areas) {
+    const where = `areas.json ${area.id}`
+    const forms: Monster[] = []
+    for (const id of areaTrainingIds(area)) {
+      const m = monsterById.get(id)
+      if (m === undefined) error(where, `修行の子 ${id} が monsters.json にありません`)
+      else forms.push(m)
+      if (appearsIn.has(id) || rareIn.has(id) || (area.hiddenMonsterIds ?? []).includes(id))
+        error(where, `修行の子 ${id} が、ザコ・ボス・レア・隠しモンスターにもなっています`)
+      const other = trainingIn.get(id)
+      if (other !== undefined)
+        error(where, `修行の子 ${id} が、エリア ${other} の修行の子にもなっています`)
+      trainingIn.set(id, area.id)
+      used.add(id)
+    }
+    for (const m of forms) {
+      const first = formOf.get(m.baseId)
+      if (first === undefined) formOf.set(m.baseId, m)
+      else if (first.weakness !== m.weakness || first.favorite !== m.favorite)
+        error(where, `修行の子 ${m.id} の弱点・得意が、同じ姿の ${first.id} と違います`)
+    }
+    if (new Set(forms.map((m) => m.weakness)).size !== forms.length)
+      warning(where, '修行の子の弱点が、姿どうしで重なっています')
+    const rare = area.rareMonsterId === undefined ? undefined : monsterById.get(area.rareMonsterId)
+    const exps = [...forms.map((m) => m.exp), ...(rare ? [defeatExp(rare, area, balance)] : [])]
+    if (exps.some((exp, i) => i > 0 && exp <= (exps[i - 1] ?? 0)))
+      warning(
+        where,
+        `修行の子の経験値が、1段目 ＜ 2段目 ＜ 3段目 ＜ レア の順ではありません（${exps.join('・')}）`,
+      )
+  }
+
   // ためる攻撃はボスだけ（M15 の D2。M16 でレア・隠しモンスターにも広げた）
   const bossIds = new Set(areas.map((a) => a.bossId))
   for (const m of monsterById.values()) {
@@ -587,7 +624,7 @@ function computeReadiness(
     GENERATED.includes(genre) || (countByGenre.get(genre) ?? 0) > 0
 
   for (const area of [...areas].sort((a, b) => a.order - b.order)) {
-    const ids = [...areaZakoIds(area), area.bossId, ...areaRareIds(area)]
+    const ids = [...areaZakoIds(area), area.bossId, ...areaRareIds(area), ...areaTrainingIds(area)]
     const missing = new Map<GenreId, string[]>()
     for (const id of ids) {
       const m = monsterById.get(id)

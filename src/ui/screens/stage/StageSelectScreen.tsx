@@ -16,7 +16,7 @@ import { type CSSProperties, useState } from 'react'
 import { toPlainText } from '../../../data/furigana.ts'
 import { ART_URLS } from '../../../data/load.ts'
 import { say } from '../../../text/entry.ts'
-import { MAP, OUTCOME, STAGE, WHISTLE } from '../../../text/screens.ts'
+import { MAP, OUTCOME, STAGE, TRAINING, WHISTLE } from '../../../text/screens.ts'
 import { CmdButton } from '../../components/CmdButton.tsx'
 import { Icon } from '../../components/Icon.tsx'
 import { Ruby } from '../../components/Ruby.tsx'
@@ -38,14 +38,18 @@ import {
   stageSelectView,
   togglePick,
 } from '../../view/stageView.ts'
+import { trainingCardView } from '../../view/trainingView.ts'
 import { whistleButtonView, whistleConfirmView } from '../../view/whistleView.ts'
 import { CompanionDetail } from '../CompanionDetail.tsx'
 import { ForestSprig, Motif, themeOf } from '../map/AreaSheet.tsx'
-import { enterStage, type PlayProps, sendGame } from '../shared.ts'
+import { enterStage, enterTraining, type PlayProps, sendGame } from '../shared.ts'
 import { WhistleConfirmSheet } from '../whistle/WhistleConfirmSheet.tsx'
 import { WhistleIcon } from '../whistle/WhistleIcon.tsx'
 import { CrownRow, crownsLabel, MissionList, MissionSheet, SheetDivider } from './Missions.tsx'
-import { PartyPicker, PickFace } from './PartyPicker.tsx'
+import { PartyPicker } from './PartyPicker.tsx'
+import { PartySlots } from './PartySlots.tsx'
+import { TrainingCard } from './TrainingCard.tsx'
+import { TrainingSheet } from './TrainingSheet.tsx'
 
 export function StageSelectScreen(props: PlayProps) {
   const { state, save, ctx, dispatch, guard, fixedSeed } = props
@@ -53,26 +57,35 @@ export function StageSelectScreen(props: PlayProps) {
   const area = state.stageAreaId === null ? undefined : ctx.index.areaById.get(state.stageAreaId)
   const view = area === undefined ? null : stageSelectView(save, area)
   const [selected, setSelected] = useState<number | null>(null)
-  // 開いている札（ステージの番号。null は閉じている）
-  const [open, setOpen] = useState<number | null>(null)
+  // 開いている札（ステージの番号か、修行。null は閉じている）
+  const [open, setOpen] = useState<number | 'training' | null>(null)
   // 選んでいる顔ぶれ（null は前回の顔ぶれのまま。表示だけの一時的な状態。［スタート！］で送る）
   const [picked, setPicked] = useState<readonly string[] | null>(null)
+  // 修行の札で選んだ顔ぶれ（いつもの顔ぶれとは別。保存しない。M21 の D2）
+  const [trainPicked, setTrainPicked] = useState<readonly string[] | null>(null)
   // 満員のときに押した子（知らせを出す。どの札で押したかも持つ）
-  const [refused, setRefused] = useState<{ readonly stage: number; readonly id: string } | null>(
-    null,
-  )
+  const [refused, setRefused] = useState<{
+    readonly stage: number | 'training' | null
+    readonly id: string
+  } | null>(null)
   // 顔ぶれを選ぶ窓（M20 の D8）
   const [pickerOpen, setPickerOpen] = useState(false)
   /** 選ぶ窓で長押しした子（詳しい窓を重ねて開く。いその指摘 2026-12-12） */
   const [detailId, setDetailId] = useState<string | null>(null)
   /** 笛を吹く前の確かめの窓（いその指摘 2026-12-12：押すとすぐ吹けて、誤タップが怖い） */
   const [confirmBlow, setConfirmBlow] = useState(false)
-  const refusedId = refused !== null && refused.stage === (open ?? -1) ? refused.id : null
+  const refusedId = refused !== null && refused.stage === open ? refused.id : null
   if (area === undefined || view === null) return null
-  const index = open ?? selected ?? view.defaultIndex
+  const training = trainingCardView(save, area, ctx)
+  const inTraining = open === 'training'
+  const index = (inTraining ? null : open) ?? selected ?? view.defaultIndex
   const cardField = area.stages[0]?.fields?.[0]
+  // 修行の道の絵は、最後のステージの絵（FieldStage と同じ）
+  const trainingField = area.stages.at(-1)?.fields?.[0]
   const action = stageAction(view, index, save)
-  const pick = partyPickView(save, area, index, picked, ctx)
+  const pick = inTraining
+    ? partyPickView(save, area, null, trainPicked, ctx)
+    : partyPickView(save, area, index, picked, ctx)
   const theme = themeOf(area.id)
   const sheetArt = areaSheetArt(area, ctx.content.art, ART_URLS)
   const backdrop = battleBackdrop(area, false, ctx.content.art)
@@ -105,7 +118,22 @@ export function StageSelectScreen(props: PlayProps) {
     setSelected(i)
     setOpen(i)
   }
-  const sheetChip = open === null ? undefined : view.stages[open]
+  const goTraining = () => {
+    if (training?.state === 'continue')
+      dispatch({ type: 'navigate', route: 'play', now: Date.now() })
+    else enterTraining(dispatch, save, area.id, fixedSeed, pick.party)
+  }
+  const sheetChip = open === null || open === 'training' ? undefined : view.stages[open]
+  const partySlots = (
+    <PartySlots
+      list={pick.list}
+      party={pick.party}
+      max={pick.max}
+      catalog={ctx.content.art}
+      mode={mode}
+      onOpen={guard(() => setPickerOpen(true))}
+    />
+  )
   // 長押しした子の詳しい窓。「連れている」の札は、いま選んでいる顔ぶれで決める
   const detailBase =
     detailId === null
@@ -116,7 +144,13 @@ export function StageSelectScreen(props: PlayProps) {
   const detailCard =
     detailBase === null ? null : { ...detailBase, inParty: pick.party.includes(detailBase.id) }
   // 札の下の一言（始められないとき）
-  const note = !sheetChip?.reachable ? say(STAGE.locked) : view.blocked ? say(MAP.blocked) : null
+  const note = !sheetChip?.reachable
+    ? say(STAGE.locked)
+    : view.runTraining
+      ? say(TRAINING.runFirst)
+      : view.blocked
+        ? say(MAP.blocked)
+        : null
 
   return (
     <main className={`q-screen q-root stage-screen ${theme === null ? '' : `st-${theme}`}`}>
@@ -130,7 +164,7 @@ export function StageSelectScreen(props: PlayProps) {
           />
         ) : null}
       </div>
-      <div className="stage-body">
+      <div className={`stage-body ${training === null ? '' : 'stage-body-tr'}`}>
         {/* 上の帯：エリアの窓の中身（名前・テーマの一言・つぎの目標） */}
         <Window
           className={`sheetm stage-head ${theme === null ? '' : `at at-${theme}`} ${sheetArt === null ? '' : 'sheetm-has-art'}`}
@@ -178,6 +212,16 @@ export function StageSelectScreen(props: PlayProps) {
             )
           })}
         </ol>
+
+        {/* 修行（M21 の D5）：ステージ1の下に、金の縁のカード */}
+        {training !== null ? (
+          <TrainingCard
+            view={training}
+            catalog={ctx.content.art}
+            mode={mode}
+            onOpen={guard(() => setOpen('training'))}
+          />
+        ) : null}
 
         <div className="stage-btns">
           <CmdButton onClick={guard(toMap)}>
@@ -272,42 +316,7 @@ export function StageSelectScreen(props: PlayProps) {
             </p>
           ) : null}
           {/* つれていく 仲間（続きから遊ぶときと、仲間0匹のときは出さない） */}
-          {action !== 'continue' && note === null && pick.list.length > 0 ? (
-            <>
-              <SheetDivider
-                label={`${say(STAGE.partyHead)} ${say(STAGE.partyCount, { n: pick.party.length, max: pick.max })}`}
-                mode={mode}
-              />
-              {/* 選んだ3匹の枠だけ（M20 の D8）。どれを押しても、選ぶ窓が開く */}
-              <div className="pp-slots pp-slots-sheet">
-                {Array.from({ length: pick.max }, (_, i) => {
-                  const m = pick.list.find((x) => x.id === pick.party[i])
-                  return m === undefined ? (
-                    <button
-                      // biome-ignore lint/suspicious/noArrayIndexKey: 空いた枠は位置で区別する
-                      key={`empty-${i}`}
-                      type="button"
-                      className="pp-slot pp-slot-empty"
-                      aria-label={toPlainText(say(STAGE.pickSlot))}
-                      onClick={guard(() => setPickerOpen(true))}
-                    >
-                      ＋
-                    </button>
-                  ) : (
-                    <PickFace
-                      key={m.id}
-                      member={m}
-                      catalog={ctx.content.art}
-                      mode={mode}
-                      refused={false}
-                      compact
-                      onToggle={guard(() => setPickerOpen(true))}
-                    />
-                  )
-                })}
-              </div>
-            </>
-          ) : null}
+          {action !== 'continue' && note === null && pick.list.length > 0 ? partySlots : null}
           {action !== 'continue' && note === null && !pick.canStart ? (
             <p className="msheet-note ruby-lines">
               <Ruby text={say(STAGE.partyEmpty)} mode={mode} />
@@ -325,7 +334,24 @@ export function StageSelectScreen(props: PlayProps) {
           )}
         </MissionSheet>
       ) : null}
-      {pickerOpen && sheetChip !== undefined ? (
+      {inTraining && training !== null ? (
+        <TrainingSheet
+          view={training}
+          canStart={pick.canStart}
+          banner={
+            <TrainingBanner
+              art={backdropUrl(trainingField, ART_URLS)}
+              focusY={fieldFocusY(trainingField, ctx.content.art.backdrops)}
+            />
+          }
+          party={pick.list.length > 0 ? partySlots : null}
+          catalog={ctx.content.art}
+          mode={mode}
+          onGo={guard(goTraining)}
+          onClose={() => setOpen(null)}
+        />
+      ) : null}
+      {pickerOpen && (sheetChip !== undefined || inTraining) ? (
         <PartyPicker
           list={pick.list}
           party={pick.party}
@@ -335,11 +361,12 @@ export function StageSelectScreen(props: PlayProps) {
           mode={mode}
           onToggle={(id) => {
             if (pickRefused(pick.party, id)) {
-              setRefused({ stage: open ?? -1, id })
+              setRefused({ stage: open, id })
               return
             }
             setRefused(null)
-            setPicked(togglePick(pick.party, id))
+            if (inTraining) setTrainPicked(togglePick(pick.party, id))
+            else setPicked(togglePick(pick.party, id))
           }}
           onClose={() => {
             setRefused(null)
@@ -370,6 +397,19 @@ export function StageSelectScreen(props: PlayProps) {
         />
       ) : null}
     </main>
+  )
+}
+
+/** 修行の札の見出しに敷く道の絵 */
+function TrainingBanner({ art, focusY }: { readonly art: string | null; readonly focusY: number }) {
+  return art === null ? null : (
+    <img
+      className="msheet-banner-art"
+      src={art}
+      alt=""
+      draggable={false}
+      style={{ objectPosition: `50% ${Math.round(focusY * 100)}%` }}
+    />
   )
 }
 

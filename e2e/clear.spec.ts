@@ -14,10 +14,13 @@
 
 import { expect, type Page, test } from '@playwright/test'
 import {
+  atEachViewport,
   blowFirstWhistle,
   clickChoice,
   clickWrongChoice,
+  closeTrainingOpen,
   correctAnswer,
+  expectInside,
   expectLayout,
   OVERLAY,
   PARTY_FACE,
@@ -166,6 +169,16 @@ test('森のクリア（本番のビルド） 375×667', async ({ page }) => {
       await page.waitForTimeout(LONG_GUARD_MS)
       await shotOnce('05-stage-clear')
       if (stageClears === 0) await expectLayout(page, 'ステージクリア')
+      // 2回目は、はねの使い道の案内が出て いちばん縦に長い（M21 の完了条件 10・11）。どの大きさでも主なボタンが見える
+      if (stageClears === 1) {
+        await expect(page.locator('.stc-tip')).toContainText('はね')
+        await shotOnce('05c-stage-clear-feather')
+      }
+      if (stageClears <= 1) {
+        await atEachViewport(page, async (_, label) => {
+          await expectInside(page, '.stc-btns .cbtn-primary', `ステージクリア（${label}）`)
+        })
+      }
       await page.locator('.stc-btns .cbtn-primary').click()
       stageClears++
       await settle(page)
@@ -297,6 +310,10 @@ test('森のクリア（本番のビルド） 375×667', async ({ page }) => {
   await expect(page.locator('.sheetm')).toHaveCount(0)
   await settle(page)
   await expect(page.locator('[data-spot="forest"].spot-flag')).toBeVisible()
+  // 雲が晴れた後に、修行の案内が1回（M21 の D4。ステージクリアごとの 金の はねが たまっている）→［うん］で閉じる
+  await expect(page.locator('.tr-open')).toBeVisible()
+  await shotOnce('08b-training-open')
+  await closeTrainingOpen(page)
   // 地図の下の帯の［仲間］に、仲間の数の札（M19 の D12。2026-12-12 に上の帯から下の帯へ）
   // 知恵比べのキノコンと、1回目の笛で来た子の2匹（M20 の D7）
   expect(whistled, '母の窓から1回目の笛を吹いた').toBe(true)

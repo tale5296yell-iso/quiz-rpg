@@ -3,7 +3,7 @@
 // 勝利・敗北の画面は、演出の再生が終わってから出す（「たおした！」を戦闘画面で見せる）。
 
 import { spellsLearnedOnWin } from '../../game/save.ts'
-import { isStageClearScene } from '../../game/stages.ts'
+import { isStageClearScene, isTrainingClearScene } from '../../game/stages.ts'
 import { INPUT_GUARD_MS, LONG_INPUT_GUARD_MS, WIN_INPUT_GUARD_MS } from '../effects/playback.ts'
 import { type AppState, currentSave } from './appState.ts'
 
@@ -51,6 +51,8 @@ export function screenOf(state: AppState, playing: boolean): Screen {
         // ボスのいないステージの最後のザコ：ステージクリアの画面1枚にまとめる（M13 の D4）
         const area = state.content.ctx.index.areaById.get(run.areaId)
         if (area !== undefined && isStageClearScene(save, area)) return 'stageClear'
+        // 修行クリアも同じ骨組みの画面（M21 の D5）
+        if (isTrainingClearScene(save)) return 'stageClear'
         return battle.isBoss || spellsLearnedOnWin(save).length > 0 ? 'victory' : 'battle'
       }
       if (battle.phase === 'lost') return playing ? 'battle' : 'defeat'

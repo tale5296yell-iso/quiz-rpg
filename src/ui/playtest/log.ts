@@ -7,7 +7,7 @@ import type { Save } from '../../data/saveSchema.ts'
 import { at } from '../../game/array.ts'
 import type { GameContext } from '../../game/context.ts'
 import { highestCompanionLevel, partyHpTotals } from '../../game/party.ts'
-import { isHpDanger, isWeaknessKnown, lossAdvice } from '../../game/save.ts'
+import { isHpDanger, isWeaknessKnown, runLossAdvice } from '../../game/save.ts'
 import { canCast } from '../../game/spells.ts'
 import {
   type BattlePhase,
@@ -300,7 +300,7 @@ function entriesFor(
               })
             }
             if (prevBattle?.phase === 'lost') {
-              const advice = lossAdvice(before, before.run?.areaId ?? '', ctx.balance)
+              const advice = runLossAdvice(before, ctx.balance)
               out.push({
                 ...base,
                 type: 'loss',
@@ -396,7 +396,7 @@ function entriesFor(
     case 'setDisplay': {
       if (before === null || after === null || before === after) return out
       const lost = before.run?.battle?.phase === 'lost'
-      const advice = lost ? lossAdvice(before, before.run?.areaId ?? '', ctx.balance) : null
+      const advice = lost ? runLossAdvice(before, ctx.balance) : null
       out.push(
         action.type === 'setDifficulty'
           ? {

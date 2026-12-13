@@ -16,7 +16,8 @@ import { type ActionBody, step } from './run.ts'
 import { isFavoriteKnown, isHpDanger, isWeaknessKnown, lossStreakOf, newSave } from './save.ts'
 import { skillStatus } from './skills.ts'
 import { canCast, healAmount, shieldAdvised } from './spells.ts'
-import { isStageClearScene } from './stages.ts'
+import { isStageClearScene, isTrainingClearScene, stageNumber } from './stages.ts'
+import { trainingBlock } from './training.ts'
 import type { GenreId, SpellId, Stars } from './types.ts'
 import { PARTY_SIZE_MAX } from './types.ts'
 import { firstWhistleReady, whistleBlock } from './whistle.ts'
@@ -138,6 +139,12 @@ export type SimResult = {
   readonly capped: boolean
   /** 笛の行：エリアの途中（ステージ一覧へ戻って）吹いた回数 */
   readonly whistleBlows: number
+  /** 修行の行（M21 の D8）：修行をした回数、答えた問題の数（ほかの問題の数には入れない）、負けた回数 */
+  readonly training: {
+    readonly runs: number
+    readonly questions: number
+    readonly losses: number
+  }
   readonly finalSave: Save
 }
 
@@ -158,6 +165,11 @@ export type SimulateParams = {
    * seed は policy の乱数から引く
    */
   readonly whistle?: boolean
+  /**
+   * 修行の行（M21 の D8）：金の はねがあれば、次のステージの前に、ぬしに勝った いちばん奥のエリアで
+   * ぜんぶ使う（顔ぶれは同じ）
+   */
+  readonly training?: boolean
   /** step のたびに呼ぶ（テストで、途中の状態を確かめるため） */
   readonly onStep?: (save: Save) => Save
 }
@@ -230,6 +242,7 @@ export function simulateArea(params: SimulateParams): SimResult {
   const weaknessOffered = { turns: 0, offered: 0 }
   let cleared = false
   let whistleBlows = 0
+  const training = { runs: 0, questions: 0, losses: 0 }
 
   const level = () => highestCompanionLevel(save, balance) ?? 1
   const areaOf = () => {
@@ -268,12 +281,29 @@ export function simulateArea(params: SimulateParams): SimResult {
 
   const startParty =
     params.party ?? (save.progress.companions.length === 0 ? [] : save.progress.party)
-  doStep({ type: 'startStage', areaId, stageIndex: 0, seed: params.seed, party: startParty })
+  /** 次のステージの前に、修行できれば修行へ（始めたら true） */
+  const tryTraining = (): boolean => {
+    if (params.training !== true) return false
+    const found = [...ctx.content.areas]
+      .sort((a, b) => b.order - a.order)
+      .find((a) => trainingBlock(save, a, ctx) === null)
+    if (found === undefined) return false
+    const party = save.progress.party
+    const seed = Math.floor(random() * 2 ** 31)
+    doStep({ type: 'startTraining', areaId: found.id, seed, party })
+    training.runs += 1
+    return true
+  }
+  /** 修行の後に入るステージ */
+  let resumeStage = 0
+  if (!tryTraining())
+    doStep({ type: 'startStage', areaId, stageIndex: 0, seed: params.seed, party: startParty })
 
-  while (!cleared && questions < maxQuestions) {
+  while (!cleared && questions + training.questions < maxQuestions) {
     const run = save.run
     if (run === null) break
     const battle = run.battle
+    const stage = stageNumber(run)
     if (battle === null) {
       // フィールド：画面は止まらずに次の戦闘へ進む（M9 で改めた。回復は戦闘中の いやし だけ）
       doStep({ type: 'advance' })
@@ -359,8 +389,12 @@ export function simulateArea(params: SimulateParams): SimResult {
           )
           doStep({ type: 'answer', choice: pick(remaining) })
         }
-        questions += 1
-        questionsByStage[run.stageIndex] = (questionsByStage[run.stageIndex] ?? 0) + 1
+        if (stage === null) {
+          training.questions += 1
+        } else {
+          questions += 1
+          questionsByStage[stage] = (questionsByStage[stage] ?? 0) + 1
+        }
         if (save.events.some((e) => e.type === 'enemyAttack' && e.shielded)) shieldBlocks += 1
         if (save.events.some((e) => e.type === 'preparedLost')) skills.lost += 1
         if (
@@ -376,6 +410,30 @@ export function simulateArea(params: SimulateParams): SimResult {
         doStep({ type: 'next' })
         break
       case 'won':
+        // 修行の後（とステージクリアの後）：はねが残っていれば次の修行、なければ次のステージへ（M21 の D8）
+        if (
+          isTrainingClearScene(save) ||
+          (params.training === true && isStageClearScene(save, area()))
+        ) {
+          if (stage !== null) {
+            if (!battle.isTutorial) zakoBattleQuestions.push(battle.questionCount)
+            resumeStage = stage + 1
+          }
+          doStep({ type: 'exit' })
+          if (!tryTraining())
+            doStep({
+              type: 'startStage',
+              areaId,
+              stageIndex: resumeStage,
+              seed: Math.floor(random() * 2 ** 31),
+              party: save.progress.party,
+            })
+          break
+        }
+        if (stage === null) {
+          doStep({ type: 'next' })
+          break
+        }
         if (!battle.isBoss && !battle.isTutorial) zakoBattleQuestions.push(battle.questionCount)
         if (battle.isBoss) {
           bossBattles.push({ level: levelAtBattleStart, won: true })
@@ -393,7 +451,7 @@ export function simulateArea(params: SimulateParams): SimResult {
           save.progress.shards >= balance.whistle.cost &&
           whistleBlock({ ...save, run: null }, area(), ctx) === null
         ) {
-          const nextIndex = run.stageIndex + 1
+          const nextIndex = stage + 1
           doStep({ type: 'exit' })
           while (whistleBlock(save, area(), ctx) === null) {
             doStep({ type: 'blowWhistle', areaId, seed: Math.floor(random() * 2 ** 31) })
@@ -411,6 +469,11 @@ export function simulateArea(params: SimulateParams): SimResult {
         doStep({ type: isStageClearScene(save, area()) ? 'nextStage' : 'next' })
         break
       case 'lost':
+        if (stage === null) {
+          training.losses += 1
+          doStep({ type: 'restartStage' })
+          break
+        }
         if (!battle.isBoss && !battle.isTutorial) zakoBattleQuestions.push(battle.questionCount)
         if (battle.isTutorial) tutorialLosses += 1
         if (battle.isBoss) {
@@ -422,7 +485,7 @@ export function simulateArea(params: SimulateParams): SimResult {
           doStep({ type: walk ? 'restartStage' : 'retryBoss' })
         } else {
           zakoLosses += 1
-          zakoLossesByStage[run.stageIndex] = (zakoLossesByStage[run.stageIndex] ?? 0) + 1
+          zakoLossesByStage[stage] = (zakoLossesByStage[stage] ?? 0) + 1
           doStep({ type: 'restartStage' })
         }
         break
@@ -463,6 +526,7 @@ export function simulateArea(params: SimulateParams): SimResult {
     weaknessOffered,
     capped: !cleared,
     whistleBlows,
+    training,
     finalSave: save,
   }
 

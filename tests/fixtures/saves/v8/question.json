@@ -1,0 +1,161 @@
+{
+  "id": "test",
+  "schemaVersion": 8,
+  "updatedAt": 0,
+  "profile": {
+    "name": "テスト",
+    "difficulty": "relaxed",
+    "display": "kanji",
+    "createdAt": 0
+  },
+  "progress": {
+    "companions": [
+      {
+        "id": "kinokon-forest",
+        "exp": 50,
+        "visits": 1
+      },
+      {
+        "id": "hanapyon-forest",
+        "exp": 50,
+        "visits": 1
+      }
+    ],
+    "party": ["kinokon-forest", "hanapyon-forest"],
+    "clearedAreaIds": [],
+    "lossStreaks": {},
+    "reachedStage": {},
+    "lastAreaId": "forest",
+    "shards": 0,
+    "whistle": {
+      "given": false,
+      "pity": {}
+    }
+  },
+  "run": {
+    "areaId": "forest",
+    "stageIndex": 0,
+    "zakoIds": ["kinokon-forest", "mokomoko-forest"],
+    "defeatedCount": 0,
+    "members": [
+      {
+        "id": "kinokon-forest",
+        "hp": 42,
+        "cooldown": 4
+      },
+      {
+        "id": "hanapyon-forest",
+        "hp": 29,
+        "cooldown": 3
+      }
+    ],
+    "startExp": [
+      {
+        "id": "kinokon-forest",
+        "exp": 50
+      },
+      {
+        "id": "hanapyon-forest",
+        "exp": 50
+      }
+    ],
+    "spellCooldowns": {},
+    "skillUses": 0,
+    "readyIdle": 0,
+    "combo": 0,
+    "recentQuestionIds": ["nazonazo-0177"],
+    "questionsAnswered": 0,
+    "damageTaken": 0,
+    "bestComboInRun": 0,
+    "stageAnswers": [],
+    "stageShards": 0,
+    "battle": {
+      "monsterId": "kinokon-forest",
+      "isBoss": false,
+      "isTutorial": false,
+      "enemyHp": 6,
+      "damageDealt": 0,
+      "weaknessHit": false,
+      "difficulty": "relaxed",
+      "phase": "question",
+      "genreOptions": [
+        {
+          "genre": "nazonazo",
+          "stars": 3
+        },
+        {
+          "genre": "eigo",
+          "stars": 1
+        },
+        {
+          "genre": "geijutsu",
+          "stars": 2
+        },
+        {
+          "genre": "tabemono",
+          "stars": 1
+        }
+      ],
+      "questionCount": 1,
+      "current": {
+        "question": {
+          "id": "nazonazo-0177",
+          "genre": "nazonazo",
+          "stars": 3,
+          "text": "ねこは ねこでも、{荷物|にもつ}を {運|はこ}ぶ ねこは？",
+          "correct": "ねこ{車|ぐるま}",
+          "wrong": ["{招|まね}き{猫|ねこ}", "{子猫|こねこ}", "{黒猫|くろねこ}"],
+          "explanation": "{畑|はたけ}や {工事|こうじ}で {使|つか}う、{車輪|しゃりん}が 1つの {手押|てお}し{車|ぐるま}だよ。"
+        },
+        "drawnStars": 3,
+        "choiceOrder": [
+          "ねこ{車|ぐるま}",
+          "{招|まね}き{猫|ねこ}",
+          "{黒猫|くろねこ}",
+          "{子猫|こねこ}"
+        ],
+        "removed": [],
+        "answered": null
+      },
+      "prepared": null,
+      "cover": null,
+      "skillUsers": [],
+      "shield": false,
+      "rerolled": false,
+      "enemyTurns": 0,
+      "charging": false,
+      "shardsGained": 0
+    },
+    "rngState": 3471308038
+  },
+  "bestiary": {
+    "kinokon-forest": {
+      "status": "met",
+      "defeated": 0,
+      "favoriteKnown": false
+    }
+  },
+  "questions": {
+    "seenIds": ["nazonazo-0177"],
+    "stats": {
+      "nazonazo-0177": {
+        "shown": 1,
+        "correct": 0
+      }
+    }
+  },
+  "records": {},
+  "tutorial": {
+    "firstBattleDone": true,
+    "seenTips": []
+  },
+  "events": [
+    {
+      "type": "questionShown",
+      "genre": "nazonazo",
+      "drawnStars": 3,
+      "stars": 3
+    }
+  ],
+  "eventSeq": 3
+}

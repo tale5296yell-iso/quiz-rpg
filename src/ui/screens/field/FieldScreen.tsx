@@ -3,6 +3,7 @@
 
 import { toPlainText } from '../../../data/furigana.ts'
 import { canCast, learnedSpellsOf, spellCooldownOf } from '../../../game/spells.ts'
+import { stageNumber } from '../../../game/stages.ts'
 import { BATTLE } from '../../../text/battle.ts'
 import { say } from '../../../text/entry.ts'
 import { FIELD } from '../../../text/field.ts'
@@ -35,7 +36,8 @@ export function FieldScreen({ save, ctx, dispatch, guard }: PlayProps) {
     <main className="q-screen q-root field-screen">
       <FieldStage
         area={area}
-        stageIndex={run.stageIndex}
+        stageIndex={stageNumber(run)}
+        zakoCount={run.zakoIds.length}
         nextIndex={run.defeatedCount}
         catalog={ctx.content.art}
         mode={mode}

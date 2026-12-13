@@ -9,7 +9,7 @@
 import { useEffect, useState } from 'react'
 import type { ActionBody } from '../../../game/run.ts'
 import { say } from '../../../text/entry.ts'
-import { STAGE, WHISTLE } from '../../../text/screens.ts'
+import { STAGE, TRAINING, WHISTLE } from '../../../text/screens.ts'
 import { CmdButton } from '../../components/CmdButton.tsx'
 import {
   clearBadges,
@@ -24,9 +24,10 @@ import { playKey } from '../../state/appState.ts'
 import { UI_TIP } from '../../view/battleView.ts'
 import { outcomeView, stageLevelUps } from '../../view/outcomeView.ts'
 import { missionsAfterClear, stageClearSummary } from '../../view/stageView.ts'
+import { showsFeatherFirst } from '../../view/trainingView.ts'
 import { firstWhistlePrompt, stageClearWhistleHint } from '../../view/whistleView.ts'
 import { OverScreen } from '../OverScreen.tsx'
-import { type PlayProps, sendGame } from '../shared.ts'
+import { enterTraining, type PlayProps, sendGame } from '../shared.ts'
 import { WhistleGift } from '../whistle/WhistleGift.tsx'
 import { WhistleIcon } from '../whistle/WhistleIcon.tsx'
 import { MissionList } from './Missions.tsx'
@@ -63,15 +64,26 @@ export function StageClearScreen({ state, save, ctx, dispatch, guard, fixedSeed 
   const summary = stageClearSummary(save, ctx)
   const missions = missionsAfterClear(save, ctx)
   if (view === null || summary === null) return gift
+  // 修行クリア（番号がない）：見出しと、上のボタンだけが変わる（M21 の D5）
+  const { stageIndex } = view
+  const training = stageIndex === null
+  const { feathers } = save.progress
   const hint = stageClearWhistleHint(save, view.area, ctx)
   // はじめてのステージクリアで1回だけ「HP と MP が元に戻る」（見たことは reducer が次の行動で記録する）
-  const showTip = !save.tutorial.seenTips.includes(UI_TIP.stageClear)
+  const showTip = !training && !save.tutorial.seenTips.includes(UI_TIP.stageClear)
+  // 金の はねの使い道（2回目のクリアで1回だけ。M21 の D4）
+  const tip = showTip
+    ? STAGE.healTip
+    : showsFeatherFirst(save, view.area, ctx)
+      ? TRAINING.featherFirst
+      : null
   const growth = growthRows(view, mode, {
     exp: summary.exp,
     spells: true,
     cooldown: (spell) => ctx.balance.spells[spell].cooldown,
     catalog: ctx.content.art,
     shards: view.stageShards,
+    feathers: view.feathers,
     stage: true,
   })
   let d = growth.next
@@ -79,16 +91,18 @@ export function StageClearScreen({ state, save, ctx, dispatch, guard, fixedSeed 
     <OverScreen area={view.area} isBoss={false} catalog={ctx.content.art} ray>
       <div className="clr stc">
         <RewardHead
-          title={say(STAGE.cleared, { n: view.stageIndex + 1 })}
+          title={
+            stageIndex === null ? say(TRAINING.cleared) : say(STAGE.cleared, { n: stageIndex + 1 })
+          }
           badges={clearBadges(view)}
           mode={mode}
         />
         {/* 倒した数の丸は出さない（下のボタンが見切れてスクロールが要ったため。いその指摘 2026-12-11） */}
         <RewardCard>
           {growth.rows}
-          {showTip ? (
+          {tip !== null ? (
             <p className="rline stc-tip ruby-lines" style={rowDelay(d++)}>
-              <Ruby text={say(STAGE.healTip)} mode={mode} />
+              <Ruby text={say(tip)} mode={mode} />
             </p>
           ) : null}
           {/* ミッションの王冠3つ（新しく取った王冠に「ゲット！」。M13 の 7.2） */}
@@ -102,9 +116,39 @@ export function StageClearScreen({ state, save, ctx, dispatch, guard, fixedSeed 
           ) : null}
         </RewardCard>
         <div className="stc-btns">
-          <CmdButton variant="primary" wide go onClick={guard(() => press({ type: 'nextStage' }))}>
-            <Ruby text={say(STAGE.nextStage)} mode={mode} />
-          </CmdButton>
+          {!training ? (
+            <CmdButton
+              variant="primary"
+              wide
+              go
+              onClick={guard(() => press({ type: 'nextStage' }))}
+            >
+              <Ruby text={say(STAGE.nextStage)} mode={mode} />
+            </CmdButton>
+          ) : feathers > 0 ? (
+            // はねが残っていれば、同じ顔ぶれで すぐ次の修行へ
+            <CmdButton
+              variant="primary"
+              wide
+              onClick={guard(() =>
+                enterTraining(
+                  dispatch,
+                  save,
+                  view.area.id,
+                  fixedSeed,
+                  (save.run?.members ?? []).map((m) => m.id),
+                  true,
+                ),
+              )}
+            >
+              <span className="tr-again">
+                <Ruby text={say(TRAINING.again)} mode={mode} />
+                <small>
+                  <Ruby text={say(TRAINING.againLeft, { n: feathers })} mode={mode} />
+                </small>
+              </span>
+            </CmdButton>
+          ) : null}
           {/* 笛が吹けるときは、［ステージ一覧へ］に笛の絵と吹き出しを付けて目立たせる（いその指摘「全く目に入らない」2026-12-12） */}
           <CmdButton
             wide

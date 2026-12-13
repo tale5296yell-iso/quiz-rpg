@@ -15,6 +15,7 @@ import './ui/theme/map.css'
 import './ui/theme/stage.css'
 import './ui/theme/menu.css'
 import './ui/theme/whistle.css'
+import './ui/theme/training.css'
 import './ui/theme/clear.css'
 import './ui/theme/transition.css'
 

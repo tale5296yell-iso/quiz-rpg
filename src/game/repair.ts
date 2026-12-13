@@ -11,7 +11,7 @@ import type { GameContext } from './context.ts'
 import { enemyStats } from './enemy.ts'
 import { companionInfo } from './party.ts'
 import { learnedSpellsOf } from './spells.ts'
-import { lastStageIndex, stageAt } from './stages.ts'
+import { areaTrainingIds, lastStageIndex, runZakoDone, stageNumber, stageOfRun } from './stages.ts'
 import { PARTY_SIZE_MAX, SPELL_IDS } from './types.ts'
 
 export type RepairKind =
@@ -46,12 +46,18 @@ function hasBrokenReference(save: Save, ctx: GameContext): boolean {
   const monsters = ctx.index.monsterById
   const area = ctx.index.areaById.get(run.areaId)
   if (area === undefined) return true // R1
-  const stage = stageAt(area, run.stageIndex)
+  const stage = stageOfRun(area, run)
   if (stage === undefined) return true // R1'
   if (run.zakoIds.length !== stage.zakoCount) return true // R2
   if (run.zakoIds.some((id) => !monsters.has(id))) return true // R3
   if (!monsters.has(area.bossId)) return true // R4
   if (run.defeatedCount > stage.zakoCount) return true // R5
+  // 修行（M21 の D7）：相手がいない・このエリアの修行の子でない・全員に勝ったのに場面がない（進めない）
+  if (stageNumber(run) === null) {
+    if (run.zakoIds.length === 0) return true
+    if (run.zakoIds.some((id) => !areaTrainingIds(area).includes(id))) return true
+    if (run.battle === null && runZakoDone(run)) return true
+  }
   if (run.battle !== null && !monsters.has(run.battle.monsterId)) return true // R6
   // R7：顔ぶれが、仲間にいない・コンテンツにいない・重複・多すぎる（M19 の D2）
   const ids = run.members.map((m) => m.id)

@@ -18,9 +18,9 @@ import { Emblem, Icon } from '../components/Icon.tsx'
 import { Modal } from '../components/Modal.tsx'
 import { Ruby } from '../components/Ruby.tsx'
 import { ForAdults, StorageNotice } from '../components/StorageNotice.tsx'
-import { Window } from '../components/Window.tsx'
 import { dateLabel, downloadText } from '../device/download.ts'
 import { isSaving } from '../state/storageView.ts'
+import { ExitConfirm } from './ExitConfirm.tsx'
 import { type ScreenProps, sendGame } from './shared.ts'
 
 function Option({
@@ -44,49 +44,6 @@ function Option({
         {selected ? '〇' : ''}
       </span>
     </button>
-  )
-}
-
-/** 撤退の確かめ（子ども向け。問いを見出しにし、［冒険を 続ける］を大きな主ボタン、［出る］は小さく下に置く） */
-function ExitConfirm({
-  save,
-  dispatch,
-  guard,
-  saving,
-}: Pick<ScreenProps, 'dispatch' | 'guard'> & { readonly save: Save; readonly saving: boolean }) {
-  const mode = save.profile.display
-  return (
-    <div className="qmodal qmodal-top">
-      <Window className="qmodal-win" role="alertdialog" ariaModal>
-        <h2 className="qmodal-title">
-          <Ruby text={say(SETTINGS.exitTitle)} mode={mode} />
-        </h2>
-        <p className="text-ui ruby-lines text-base">
-          <Ruby text={say(SETTINGS.exitConfirm)} mode={mode} />
-        </p>
-        {saving ? (
-          // 保存できているときだけ（閉じても消えないときだけ言う。M4 の D11）
-          <p className="text-ui ruby-lines text-base font-bold text-emerald-300">
-            <Ruby text={say(SETTINGS.exitResume)} mode={mode} />
-          </p>
-        ) : null}
-        <CmdButton
-          variant="primary"
-          wide
-          onClick={guard(() => dispatch({ type: 'confirmExit', open: false }))}
-        >
-          <Ruby text={say(SETTINGS.exitStay)} mode={mode} />
-        </CmdButton>
-        <div className="flex justify-end">
-          <CmdButton
-            className="w-1/2"
-            onClick={guard(() => sendGame(dispatch, save, [{ type: 'exit' }]))}
-          >
-            <Ruby text={say(SETTINGS.exitLeave)} mode={mode} />
-          </CmdButton>
-        </div>
-      </Window>
-    </div>
   )
 }
 
@@ -274,7 +231,13 @@ export function SettingsModal({
         </p>
       </ForAdults>
       {state.confirmExit ? (
-        <ExitConfirm save={save} dispatch={dispatch} guard={guard} saving={saving} />
+        <ExitConfirm
+          mode={mode}
+          training={save.run?.mode === 'training'}
+          saving={saving}
+          onStay={guard(() => dispatch({ type: 'confirmExit', open: false }))}
+          onLeave={guard(() => sendGame(dispatch, save, [{ type: 'exit' }]))}
+        />
       ) : null}
     </Modal>
   )

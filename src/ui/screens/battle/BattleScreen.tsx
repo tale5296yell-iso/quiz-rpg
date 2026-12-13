@@ -3,6 +3,7 @@
 // 見え方は battleView・sceneView（純粋関数）が決める。演出の再生中は、cue の値（敵の HP・仲間の HP と貯まり）を出す。
 
 import { useEffect, useRef, useState } from 'react'
+import { stageNumber } from '../../../game/stages.ts'
 import type { GenreId, SpellId } from '../../../game/types.ts'
 import { tapAdvances } from '../../effects/tapAnywhere.ts'
 import { isFieldCue } from '../../effects/timeline.ts'
@@ -72,7 +73,7 @@ export function BattleScreen(props: PlayProps) {
   // （弱点の判明・ため の攻撃の斬撃より先に「たっせい！」が出ないように。実装レビューの必須）
   const missionsLive = {
     missions: missionsNow(save, ctx),
-    key: save.run === null ? '' : `${save.run.areaId}-${save.run.stageIndex}`,
+    key: save.run === null ? '' : `${save.run.areaId}-${stageNumber(save.run) ?? 'training'}`,
   }
   const shownMissions = useRef(missionsLive)
   if (!playing) shownMissions.current = missionsLive

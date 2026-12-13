@@ -10,7 +10,7 @@ import type { GameContext } from '../../game/context.ts'
 import { enemyStats } from '../../game/enemy.ts'
 import { companionLevel, isEvolved } from '../../game/party.ts'
 import { isFavoriteKnown, isWeaknessKnown } from '../../game/save.ts'
-import { isRareMonster } from '../../game/stages.ts'
+import { isRareMonster, stageNumber, stageOfRun, trainingFormOf } from '../../game/stages.ts'
 import type { AttackKind, AttackStyle, CompanionSkillId, PreparedKind } from '../../game/types.ts'
 import { BATTLE, BOSS_SWEEP } from '../../text/battle.ts'
 import { say } from '../../text/entry.ts'
@@ -236,8 +236,9 @@ export function buildTimeline(prev: Save | null, next: Save, ctx: GameContext): 
               ? 0
               : enemyStats(started, battle.difficulty, ctx.balance).hp
         values.members = [...after]
-        values.weaknessKnown = isWeaknessKnown(prev, event.monsterId)
-        values.favoriteKnown = isFavoriteKnown(prev, event.monsterId)
+        // 会った後の保存から読む（修行の子は、会ったときに同じ姿の判明を引き継ぐ。M21 の D1）
+        values.weaknessKnown = isWeaknessKnown(next, event.monsterId)
+        values.favoriteKnown = isFavoriteKnown(next, event.monsterId)
         values.combo = run?.combo ?? 0
         values.prepared = null
         values.shield = false
@@ -253,26 +254,42 @@ export function buildTimeline(prev: Save | null, next: Save, ctx: GameContext): 
         } else {
           const areaId = run?.areaId ?? ''
           const lines = walkLinesOf(areaId)
-          const stageIndex = run?.stageIndex ?? 0
+          const number = run === null ? 0 : stageNumber(run)
+          const training = number === null
+          const stageIndex = number ?? 0
           const stageName =
-            run === null ? '' : (ctx.index.areaById.get(run.areaId)?.stages[stageIndex]?.name ?? '')
+            run === null || runArea === undefined ? '' : (stageOfRun(runArea, run)?.name ?? '')
           // 最初の歩き：ステージ1は「エリアに やってきた」、2 からは「ステージの名前に たどりついた」（M16 の実機の指摘）
           if (walkedIndex === 0)
             push(
               'walkIn',
-              stageIndex === 0 || stageName === ''
-                ? say(FIELD.walkIn, { area: areaName })
-                : say(FIELD.walkStage, { stage: stageName }),
+              training
+                ? say(FIELD.walkTraining)
+                : stageIndex === 0 || stageName === ''
+                  ? say(FIELD.walkIn, { area: areaName })
+                  : say(FIELD.walkStage, { stage: stageName }),
             )
           else
             push(
               'walk',
               say(lines[walkLineIndex(walkedIndex, stageIndex, lines.length)] ?? FIELD.walk0),
             )
-          push('encounter', say(encounterLineOf(areaId)), 'flash')
+          push(
+            'encounter',
+            say(training ? FIELD.encounterTraining : encounterLineOf(areaId)),
+            'flash',
+          )
         }
         if (event.isBoss) push('bossAppear', say(BATTLE.bossAppear, { monster: name }), 'flash')
-        else push('appear', say(rare ? BATTLE.rareAppear : BATTLE.appear, { monster: name }))
+        else {
+          const form = runArea === undefined ? null : trainingFormOf(runArea, event.monsterId)
+          const line = rare
+            ? BATTLE.rareAppear
+            : form !== null && form > 0
+              ? BATTLE.evolvedAppear
+              : BATTLE.appear
+          push('appear', say(line, { monster: name }), form !== null && form > 0 ? 'flash' : 'none')
+        }
         // エリアのテーマの一言（「○○に 弱い モンスターが 多いらしい…」）は出さない（ユーザーの指摘で外した、2026-12-09）
         break
       }

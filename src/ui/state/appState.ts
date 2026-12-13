@@ -163,6 +163,8 @@ export type AppAction =
    * （雲が晴れる遊べる入り口。地図への navigate と同じ操作の中で）
    */
   | { readonly type: 'areaOpenSeen'; readonly areaId: string; readonly now: number }
+  /** 地図の「修行 できるよ」の案内を閉じた（M21 の D4） */
+  | { readonly type: 'trainingOpenSeen'; readonly now: number }
   | { readonly type: 'setDevice'; readonly device: DeviceSettings }
   | { readonly type: 'clearLog'; readonly playerId: string | 'all' }
   | { readonly type: 'playbackDone'; readonly key: string; readonly now: number }

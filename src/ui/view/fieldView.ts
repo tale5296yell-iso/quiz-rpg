@@ -49,11 +49,17 @@ export function fieldIndexAt(count: number, zakoCount: number, i: number): numbe
  */
 export function fieldSceneFor(
   area: Area | undefined,
-  stageIndex: number,
+  stageIndex: number | null,
   nextIndex: number,
   catalog: ArtCatalog,
 ): FieldScene {
-  const stage = area === undefined ? undefined : stageAt(area, stageIndex)
+  // 修行（stageIndex が null。M21 の D5）は、最後のステージの道の絵。ぬしの手前にはならない
+  const stage =
+    area === undefined
+      ? undefined
+      : stageIndex === null
+        ? area.stages.at(-1)
+        : stageAt(area, stageIndex)
   const zakoCount = stage?.zakoCount ?? 0
   const boss =
     area !== undefined &&
@@ -71,7 +77,9 @@ export function fieldSceneFor(
   const before =
     area === undefined
       ? 0
-      : area.stages.slice(0, Math.max(0, stageIndex)).reduce((sum, s) => sum + s.zakoCount, 0)
+      : stageIndex === null
+        ? 0
+        : area.stages.slice(0, Math.max(0, stageIndex)).reduce((sum, s) => sum + s.zakoCount, 0)
   const total = area === undefined ? 0 : area.stages.reduce((sum, s) => sum + s.zakoCount, 0)
   const progress = total === 0 ? 0 : (before + Math.min(nextIndex, zakoCount)) / total
   const tint: FieldTint = boss

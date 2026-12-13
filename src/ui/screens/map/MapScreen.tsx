@@ -9,9 +9,18 @@ import { backdropFile, mapTileFiles } from '../../../data/art.ts'
 import { toPlainText } from '../../../data/furigana.ts'
 import { ART_URLS } from '../../../data/load.ts'
 import { say } from '../../../text/entry.ts'
-import { COMMON, COMPANIONS, MAP, MAP_UPCOMING, SETTINGS, STORAGE } from '../../../text/screens.ts'
+import {
+  COMMON,
+  COMPANIONS,
+  MAP,
+  MAP_UPCOMING,
+  SETTINGS,
+  STORAGE,
+  TRAINING,
+} from '../../../text/screens.ts'
 import { CmdButton } from '../../components/CmdButton.tsx'
 import { Emblem, Icon } from '../../components/Icon.tsx'
+import { MonsterArt } from '../../components/MonsterArt.tsx'
 import { Ruby } from '../../components/Ruby.tsx'
 import { StorageNotice } from '../../components/StorageNotice.tsx'
 import { Window } from '../../components/Window.tsx'
@@ -33,6 +42,7 @@ import {
   tileLoadOrder,
   worldMap,
 } from '../../view/mapView.ts'
+import { hasTrainingMark, pendingTrainingOpen, trainingForms } from '../../view/trainingView.ts'
 import type { PlayProps } from '../shared.ts'
 import { AreaSheetWindow, themeOf } from './AreaSheet.tsx'
 import { MapAmbientLayer, MapCloud, MapCritters, MapDefs } from './MapDecor.tsx'
@@ -47,6 +57,8 @@ const UPCOMING_NAMES: Readonly<Record<string, string>> = Object.fromEntries(
 const EAGER_TILES = 2
 /** 2回目からのクリアで、旗が立つ動き（map.css の spot-raise。0.4秒待って0.6秒）を見せる時間（ミリ秒） */
 const FLAG_RAISE_MS = 1200
+/** はじめてのクリアで雲が晴れ終わる（map.css の map-cloud-l。0.5秒待って1.2秒）のを見せてから、修行の案内を出す（ミリ秒） */
+const CLOUD_PART_MS = 2400
 /** タイルを読み終わるまでの下地の色（下から。草原・雪と工場・夕やみの森・雲の上） */
 const TILE_GROUND = ['#8fbf6a', '#d8e4ea', '#6f6a96', '#7a7f99'] as const
 
@@ -112,6 +124,17 @@ export function MapScreen(props: MapScreenProps) {
   // 「行けるように なった！」（M16 の D4）
   const quiet = save.run === null && !justCleared && state.notice !== 'runDropped'
   const areaOpen = quiet ? pendingAreaOpen(spots, save) : null
+  // 修行の案内（M21 の D4。1回だけ）。雲が晴れるのを見終わり、ほかの知らせがないとき
+  const [cloudsGone, setCloudsGone] = useState(false)
+  useEffect(() => {
+    if (afterClear === null) return
+    const timer = window.setTimeout(() => setCloudsGone(true), CLOUD_PART_MS)
+    return () => window.clearTimeout(timer)
+  }, [afterClear])
+  const trainingOpen =
+    quiet && areaOpen === null && !state.settingsOpen && (afterClear === null || cloudsGone)
+      ? pendingTrainingOpen(save, ctx)
+      : null
   const open = spots.find((s) => s.id === selected) ?? null
   const openSheet = open === null ? null : areaSheet(open)
   const clearedArea = lastCleared === null ? undefined : ctx.index.areaById.get(lastCleared)
@@ -205,6 +228,15 @@ export function MapScreen(props: MapScreenProps) {
             </span>
           </span>
           {spot.marks.flag ? <ClearMedal /> : null}
+          {hasTrainingMark(save, spot.id, ctx) ? (
+            <span
+              className="spot-training"
+              role="img"
+              aria-label={toPlainText(say(TRAINING.mapMark))}
+            >
+              <Icon name="feather" />
+            </span>
+          ) : null}
         </span>
         {sub === null ? null : (
           <span className="board-sub ruby-lines">
@@ -398,6 +430,37 @@ export function MapScreen(props: MapScreenProps) {
               )}
             >
               <Ruby text={say(COMMON.close)} mode={mode} />
+            </CmdButton>
+          </Window>
+        </div>
+      ) : trainingOpen !== null ? (
+        <div className="sheetm-wrap">
+          <Window className="sheetm tr-open" crest role="dialog">
+            <div className="tr-open-art">
+              {trainingForms(save, trainingOpen, ctx)
+                .slice(0, 1)
+                .map(({ monster }) => (
+                  <MonsterArt
+                    key={monster.id}
+                    art={monster.art}
+                    catalog={ctx.content.art}
+                    label={toPlainText(monster.name)}
+                    still
+                  />
+                ))}
+            </div>
+            <p className="sheetm-hint ruby-lines">
+              <Ruby text={say(TRAINING.openTip)} mode={mode} />
+            </p>
+            <p className="sheetm-hint ruby-lines">
+              <Ruby text={say(TRAINING.openPlace, { area: trainingOpen.name })} mode={mode} />
+            </p>
+            <CmdButton
+              variant="primary"
+              wide
+              onClick={guard(() => dispatch({ type: 'trainingOpenSeen', now: Date.now() }))}
+            >
+              <Ruby text={say(TRAINING.openOk)} mode={mode} />
             </CmdButton>
           </Window>
         </div>

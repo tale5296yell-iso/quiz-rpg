@@ -127,7 +127,9 @@ describe('地図の入り口の名前（M10 の D1）', () => {
 
 describe('口ぐせ・ぬしの笛のせりふ（M20 の K10・T12）', () => {
   it('どのモンスターにも口ぐせがあり、余分な口ぐせはない', () => {
-    const ids = new Set(monstersJson.map((m) => m.baseId))
+    // 修行の子は仲間にならず、口ぐせを出す画面に出ない（M21 の D1）
+    const training = new Set(areasJson.flatMap((a) => a.trainingMonsterIds))
+    const ids = new Set(monstersJson.filter((m) => !training.has(m.id)).map((m) => m.baseId))
     expect(new Set(Object.keys(CATCHPHRASE))).toEqual(ids)
   })
   it('どのぬしにも笛のせりふ（1回目と2回目から）がある', () => {

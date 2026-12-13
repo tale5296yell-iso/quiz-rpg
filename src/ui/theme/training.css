@@ -1,0 +1,207 @@
+/* 修行と 金の はね（M21 の D4・D5） */
+
+/* ステージ一覧のカード：金の縁と暖かい地で、ステージのカードと見分ける */
+.tr-card.stage-card {
+  flex: none;
+  min-height: 60px;
+  margin: 0 4px;
+  border: 2px solid #f0c75a;
+  background: linear-gradient(100deg, #5a3d0c 0%, #8a6418 60%, #c79a35 100%);
+}
+.tr-card.stage-card::after {
+  display: none;
+}
+.tr-card .stage-card-num,
+.tr-num.stage-card-num {
+  border-color: #ffe08a;
+  background: radial-gradient(circle at 35% 30%, #4a3410, #1e1404 75%);
+}
+.tr-card .stage-card-sub {
+  color: #ffeec0;
+}
+.tr-card.stage-card > .tr-card-art {
+  position: absolute;
+  right: 14px;
+  bottom: -8px;
+  height: 66px;
+  width: auto;
+  pointer-events: none;
+}
+.tr-count {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #ffe08a;
+  white-space: nowrap;
+}
+/* 始められない：地を沈め、わけの一言は読める明るさのまま */
+.tr-card-off.stage-card {
+  border-color: rgb(190 160 90 / 0.5);
+  background: linear-gradient(100deg, #2a2417, #3a311d);
+}
+.tr-card-off .stage-card-sub,
+.tr-card-off .stage-card-name {
+  color: #d9cfb4;
+}
+.tr-card-off.stage-card > .tr-card-art {
+  opacity: 0.35;
+}
+
+/* 修行の札：3つの姿 */
+.tr-forms {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin: 2px 0 4px;
+  padding: 0;
+  list-style: none;
+}
+.tr-forms > li {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 4px 2px 2px;
+  border-radius: 8px;
+  border: 1.5px solid #c9a24a;
+  background: linear-gradient(180deg, rgb(120 90 30 / 0.55), rgb(40 28 8 / 0.6));
+  font-size: 13px;
+  font-weight: 700;
+}
+.tr-forms > li.tr-form-unseen {
+  border-style: dashed;
+  border-color: rgb(201 162 74 / 0.6);
+}
+.tr-form-art {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  height: 64px;
+}
+.tr-cost {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffe9b0;
+}
+.tr-cost svg {
+  width: 26px;
+  height: 26px;
+}
+.tr-cost small {
+  margin-left: 4px;
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+/* クリアの画面の［もう一度 修行］の下の数 */
+.tr-again {
+  display: grid;
+  justify-items: center;
+}
+.tr-again small {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* 地図：入り口の印と、1回だけの案内 */
+.spot-training {
+  position: absolute;
+  left: -4px;
+  top: -18px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1.5px solid #ffe08a;
+  background: radial-gradient(circle at 35% 30%, #4a3410, #1e1404 80%);
+}
+.spot-training svg {
+  width: 18px;
+  height: 18px;
+}
+.tr-open-art {
+  height: 110px;
+}
+.tr-open-art .monster-art,
+.tr-form-art .monster-art {
+  width: 100%;
+  height: 100%;
+}
+/* 案内は文が長いので、言葉の切れ目で折り返し、最後の行に一言だけ残さない */
+.tr-open .sheetm-hint,
+.zk-father {
+  word-break: keep-all;
+  text-wrap: balance;
+}
+
+/* 図鑑の最後のページ */
+.zk-training .zk-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+.zk-father {
+  margin: 8px 4px 2px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border-left: 3px solid #c9a24a;
+  background: rgb(255 240 200 / 0.08);
+  font-size: 15px;
+  line-height: 1.8;
+}
+.zk-father small {
+  display: block;
+  text-align: right;
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+/* 低い画面（375×550）：修行のカードの分だけ上の帯とすき間を詰め、カード6枚がスクロールなしで収まるように */
+.stage-body-tr .stage-list {
+  justify-content: safe center;
+}
+@media (max-height: 600px) {
+  .stage-body-tr {
+    gap: 6px;
+  }
+  .stage-body-tr .stage-head .sheetm-hint {
+    display: none;
+  }
+  .stage-body-tr .stage-list {
+    gap: 4px;
+    padding: 0 4px;
+  }
+  .stage-body-tr .stage-list > li {
+    min-height: 56px;
+  }
+  .stage-body-tr .stage-list > li:last-child {
+    min-height: 60px;
+  }
+  .stage-body-tr .tr-card.stage-card {
+    min-height: 56px;
+  }
+  .tr-form-art {
+    height: 40px;
+  }
+}
+
+/* ステージクリア：経験値・かけら・はねの3つを1段に（M21 の D4） */
+.clr-gain-pair.clr-gain-three {
+  gap: 2px 10px;
+}
+.clr-gain-pair.clr-gain-three > .clr-gain {
+  grid-template-columns: 26px auto;
+  gap: 5px;
+}
+.clr-gain-pair.clr-gain-three .clr-mark {
+  width: 26px;
+  height: 26px;
+}
+.clr-gain-pair.clr-gain-three .clr-gain-body b {
+  font-size: 14px;
+}

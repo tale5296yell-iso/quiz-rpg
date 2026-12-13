@@ -4,7 +4,7 @@ import type { BattleState, RunState, Save } from '../../src/data/saveSchema.ts'
 import type { GameContext } from '../../src/game/context.ts'
 import { type ActionBody, step } from '../../src/game/run.ts'
 import { newSave } from '../../src/game/save.ts'
-import { isLastStage, isStageClearScene, stageZakoDone } from '../../src/game/stages.ts'
+import { isStageClearScene, runHasBoss, runZakoDone } from '../../src/game/stages.ts'
 import type { GenreId } from '../../src/game/types.ts'
 
 /** seq を除いた行動 */
@@ -147,10 +147,7 @@ export function toBossGate(save: Save, ctx: GameContext, seed = 1): Save {
     }
     current = act(current, { type: 'next' }, ctx)
     const after = runOf(current)
-    if (
-      isLastStage(area, after.stageIndex) &&
-      stageZakoDone(area, after.stageIndex, after.defeatedCount)
-    ) {
+    if (runHasBoss(area, after) && runZakoDone(after)) {
       return current
     }
     current = act(current, { type: 'advance' }, ctx)

@@ -57,13 +57,18 @@ import { lossStreakOf } from './save.ts'
 import { applyFavoriteCall, resetTargets, skillStatus } from './skills.ts'
 import { canCast, healAmount, learnedSpellsOf, pickRemovedChoices } from './spells.ts'
 import {
-  isLastStage,
   isRareMonster,
+  isStageClearScene,
+  isTrainingClearScene,
   reachableStageIndex,
+  runHasBoss,
+  runZakoDone,
   stageAt,
+  stageNumber,
+  stageOfRun,
   stagePartyIds,
-  stageZakoDone,
 } from './stages.ts'
+import { inheritedKnowledge, pickTrainingIds, trainingBlock } from './training.ts'
 import { type GenreId, PARTY_SIZE_MAX, SPELL_IDS, type SpellId } from './types.ts'
 import {
   arrive,
@@ -83,6 +88,13 @@ export type ActionBody =
       /** つれていく仲間（3匹まで。ステージの札で選ぶ。M19 の D10） */
       readonly party: readonly string[]
     }
+  /** 修行を始める（ステージ一覧から。run がなく、ぬしに勝っていて、金の はねがあるときだけ。M21 の D2） */
+  | {
+      readonly type: 'startTraining'
+      readonly areaId: string
+      readonly seed: number
+      readonly party: readonly string[]
+    }
   | { readonly type: 'advance' }
   | { readonly type: 'exit' }
   | { readonly type: 'chooseGenre'; readonly genre: GenreId }
@@ -92,7 +104,10 @@ export type ActionBody =
   | { readonly type: 'useSkill'; readonly companionId: string }
   | { readonly type: 'next' }
   | { readonly type: 'retryBoss' }
-  /** 今のステージの頭から（ザコに負けた後。ボスに負けた後の「さいごの ステージの はじめから」） */
+  /**
+   * 今のステージの頭から（ザコに負けた後。ボスに負けた後の「さいごの ステージの はじめから」）。
+   * 修行では、負けた相手から続ける（M21 の D2）
+   */
   | { readonly type: 'restartStage' }
   /** ステージクリアの後、次のステージの頭へ */
   | { readonly type: 'nextStage' }
@@ -144,6 +159,9 @@ function apply(save: Save, action: Action, ctx: GameContext): Outcome | null {
       ? startStage(save, action.areaId, action.stageIndex, action.seed, action.party, ctx)
       : null
   }
+  if (action.type === 'startTraining') {
+    return startTraining(save, action.areaId, action.seed, action.party, ctx)
+  }
   if (run === null) return null
   // 撤退はエリアやモンスターを引く前に判定する（参照切れの run からも出られるように）
   if (action.type === 'exit') {
@@ -178,10 +196,9 @@ function apply(save: Save, action: Action, ctx: GameContext): Outcome | null {
       return action.type === 'next' ? resolveResult(c) : null
     case 'won': {
       // ステージクリア（ボスのいないステージの最後のザコ）：［つぎの ステージへ］か、出る（exit）だけ
-      const stageClear =
-        !battle.isBoss &&
-        !isLastStage(area, run.stageIndex) &&
-        stageZakoDone(area, run.stageIndex, run.defeatedCount)
+      const stageClear = isStageClearScene(save, area)
+      // 修行クリア：出る（exit）だけ。next を通すと、相手のいないフィールドで行き止まりになる（M21 の D2）
+      if (isTrainingClearScene(save)) return null
       if (stageClear) return action.type === 'nextStage' ? nextStage(c) : null
       if (action.type !== 'next') return null
       // ザコならフィールド、ボスならエリアを終える（クリアの反映は won に入るときに済んでいる）
@@ -315,21 +332,29 @@ function beginStage(
 ): Outcome | null {
   const [zakoIds, r1] = pickZakoIds(rng, save, area, stageIndex, ctx)
   if (zakoIds[0] === undefined) return null
-  const run: RunState = {
-    areaId: area.id,
+  const memberIds = stagePartyIds(
+    save.progress.party,
+    save.progress.companions.map((c) => c.id),
+    area,
     stageIndex,
-    zakoIds,
+  )
+  const head = { areaId: area.id, mode: 'stage' as const, stageIndex, zakoIds }
+  return enterField(save, newRun(save, head, memberIds, r1, recentQuestionIds, ctx), ctx)
+}
+
+/** 新しい挑戦の run（仲間は全快、記録用の数は 0、フィールドから） */
+function newRun(
+  save: Save,
+  head: Pick<RunState, 'areaId' | 'mode' | 'stageIndex' | 'zakoIds'>,
+  memberIds: readonly string[],
+  rngState: RngState,
+  recentQuestionIds: readonly string[],
+  ctx: GameContext,
+): RunState {
+  return {
+    ...head,
     defeatedCount: 0,
-    members: freshMembers(
-      save,
-      stagePartyIds(
-        save.progress.party,
-        save.progress.companions.map((c) => c.id),
-        area,
-        stageIndex,
-      ),
-      ctx,
-    ),
+    members: freshMembers(save, memberIds, ctx),
     startExp: save.progress.companions.map((c) => ({ id: c.id, exp: c.exp })),
     spellCooldowns: {},
     skillUses: 0,
@@ -342,9 +367,33 @@ function beginStage(
     stageAnswers: [],
     stageShards: 0,
     battle: null,
-    rngState: r1,
+    rngState,
   }
-  return enterField(save, run, ctx)
+}
+
+/**
+ * 修行を始める（M21 の D2）。金の はねを1まい引くのと run を作るのを、1つの状態の変化にする。
+ * 顔ぶれは run にだけ入れ、いつもの顔ぶれ（progress.party）は変えない（育てたい子が次のステージに残らないように）
+ */
+function startTraining(
+  save: Save,
+  areaId: string,
+  seed: number,
+  party: readonly string[],
+  ctx: GameContext,
+): Outcome | null {
+  const area = ctx.index.areaById.get(areaId)
+  if (area === undefined || !Number.isFinite(seed)) return null
+  if (trainingBlock(save, area, ctx) !== null) return null
+  if (party.length === 0 || !validParty(save, party, ctx)) return null
+  const [zakoIds, rng] = pickTrainingIds(seedRng(seed), area, ctx)
+  if (zakoIds.length === 0) return null
+  const entered: Save = {
+    ...save,
+    progress: { ...save.progress, lastAreaId: areaId, feathers: save.progress.feathers - 1 },
+  }
+  const head = { areaId, mode: 'training' as const, stageIndex: 0, zakoIds }
+  return enterField(entered, newRun(entered, head, party, rng, [], ctx), ctx)
 }
 
 /** フィールドに入る（run.battle を null に）。止まる理由は fieldEntered で画面と sim に伝える（M7 の D5） */
@@ -402,11 +451,9 @@ function pickZakoIds(
 }
 
 function advance(save: Save, run: RunState, area: Area, ctx: GameContext): Outcome | null {
-  if (stageZakoDone(area, run.stageIndex, run.defeatedCount)) {
-    // 最後のステージならボス。ほかのステージはステージクリアで止まっている（ここには来ない）
-    return isLastStage(area, run.stageIndex)
-      ? startBattle(save, run, area, area.bossId, true, ctx)
-      : null
+  if (runZakoDone(run)) {
+    // 最後のステージならボス。ほかのステージ・修行はクリアで止まっている（ここには来ない）
+    return runHasBoss(area, run) ? startBattle(save, run, area, area.bossId, true, ctx) : null
   }
   const next = run.zakoIds[run.defeatedCount]
   if (next === undefined) return null
@@ -427,28 +474,21 @@ function retryBoss(c: BattleCtx): Outcome {
   return enterField(c.save, run, c.ctx)
 }
 
-/** 今のステージの頭から（負けた後） */
+/**
+ * 今のステージの頭から（負けた後）。修行では、負けた相手から続ける（倒した数・相手の並びはそのまま。
+ * 頭からにすると、はね1まいで いくらでも経験値が取れるため。M21 の D2）
+ */
 function restartStage(c: BattleCtx): Outcome | null {
-  return beginStage(
-    c.save,
-    c.area,
-    c.run.stageIndex,
-    c.run.rngState,
-    c.run.recentQuestionIds,
-    c.ctx,
-  )
+  const index = stageNumber(c.run)
+  if (index === null) return retryBoss(c)
+  return beginStage(c.save, c.area, index, c.run.rngState, c.run.recentQuestionIds, c.ctx)
 }
 
 /** ステージクリアの後、次のステージの頭へ。直近の問題は引き継ぐ（同じ問題が続かないように） */
 function nextStage(c: BattleCtx): Outcome | null {
-  return beginStage(
-    c.save,
-    c.area,
-    c.run.stageIndex + 1,
-    c.run.rngState,
-    c.run.recentQuestionIds,
-    c.ctx,
-  )
+  const index = stageNumber(c.run)
+  if (index === null) return null
+  return beginStage(c.save, c.area, index + 1, c.run.rngState, c.run.recentQuestionIds, c.ctx)
 }
 
 // ── 戦闘 ──
@@ -472,8 +512,12 @@ function startBattle(
 ): Outcome | null {
   const monster = ctx.index.monsterById.get(monsterId)
   if (monster === undefined) return null
+  const index = stageNumber(run)
   const isTutorial =
-    !isBoss && run.defeatedCount === 0 && tutorialZakoId(save, area, run.stageIndex) === monsterId
+    !isBoss &&
+    index !== null &&
+    run.defeatedCount === 0 &&
+    tutorialZakoId(save, area, index) === monsterId
   const difficulty = save.profile.difficulty
   const battle: BattleState = {
     monsterId,
@@ -506,17 +550,15 @@ function startBattle(
     { seenIds: save.questions.seenIds, recentIds: run.recentQuestionIds },
     ctx,
   )
-  const known = save.bestiary[monsterId]
+  // 修行の子は、ほかのエリアで会った同じ姿の判明を引き継ぐ（M21 の D1）。記録がもうある子にも書く
+  const known = inheritedKnowledge(save, area, monsterId, ctx)
   return {
     save: {
       ...save,
-      bestiary:
-        known === undefined
-          ? {
-              ...save.bestiary,
-              [monsterId]: { status: 'met', defeated: 0, favoriteKnown: false },
-            }
-          : save.bestiary,
+      bestiary: {
+        ...save.bestiary,
+        [monsterId]: known ?? { status: 'met', defeated: 0, favoriteKnown: false },
+      },
       run: { ...run, rngState: rng, battle: { ...battle, genreOptions } },
     },
     events: [
@@ -1104,7 +1146,7 @@ function joinTutorialMonster(c: BattleCtx): { save: Save; run: RunState; events:
     }
     run = { ...run, members: freshMembers(save, [id], c.ctx) }
   }
-  const stage = stageAt(c.area, run.stageIndex)
+  const stage = stageOfRun(c.area, run)
   const others = (stage?.monsterIds ?? []).filter((m) => m !== id && c.ctx.index.monsterById.has(m))
   let rng = run.rngState
   const zakoIds = run.zakoIds.map((z, i) => {
@@ -1170,10 +1212,14 @@ function win(c: BattleCtx): Outcome {
         : gained.save.tutorial,
       run: { ...gained.run, defeatedCount, battle },
     }
-    const stageIndex = gained.run.stageIndex
-    if (isLastStage(c.area, stageIndex) || !stageZakoDone(c.area, stageIndex, defeatedCount)) {
+    const stageIndex = stageNumber(gained.run)
+    const done = defeatedCount >= gained.run.zakoIds.length
+    // 修行：記録・王冠・たどり着いたステージ・金の はね・かけらあつめ は付かない（M21 の D2）
+    if (stageIndex === null) {
+      if (done) events.push({ type: 'trainingCleared', areaId })
       return { save: base, events }
     }
+    if (runHasBoss(c.area, gained.run) || !done) return { save: base, events }
     // ステージクリア（M13 の D3）：たどり着いたステージを進め、ステージの記録を更新する
     const key = String(stageIndex)
     const previous = areaRecord.stages[key]
@@ -1186,6 +1232,8 @@ function win(c: BattleCtx): Outcome {
     const reached = base.progress.reachedStage[areaId] ?? 0
     const bonus = clearShards(c, gained.save, gained.run, newMissions.length)
     events.push(...bonus.events)
+    const feathers = c.ctx.balance.training.feathersPerClear
+    if (feathers > 0) events.push({ type: 'featherGained', amount: feathers })
     events.push({
       type: 'stageCleared',
       areaId,
@@ -1201,6 +1249,7 @@ function win(c: BattleCtx): Outcome {
         progress: {
           ...base.progress,
           shards: base.progress.shards + bonus.amount,
+          feathers: base.progress.feathers + feathers,
           reachedStage: {
             ...base.progress.reachedStage,
             [areaId]: Math.max(reached, stageIndex + 1),
@@ -1225,7 +1274,7 @@ function win(c: BattleCtx): Outcome {
   const { record, newRecords, newMissions } = updateRecord(
     areaRecord.boss,
     gained.run,
-    stageAt(c.area, gained.run.stageIndex)?.missions ?? [],
+    stageOfRun(c.area, gained.run)?.missions ?? [],
     partyHp,
   )
   const otherStreaks = Object.fromEntries(
@@ -1236,6 +1285,8 @@ function win(c: BattleCtx): Outcome {
   const firstClear = !cleared.includes(areaId)
   const bonus = clearShards(c, gained.save, gained.run, newMissions.length)
   events.push(...bonus.events)
+  const feathers = c.ctx.balance.training.feathersPerClear
+  if (feathers > 0) events.push({ type: 'featherGained', amount: feathers })
   events.push({ type: 'areaCleared', areaId, firstClear, newRecords, newMissions })
   // ぬしに勝つごとに、いそ が スキルを1つ覚える（M19 の N7）
   if (firstClear) {
@@ -1251,6 +1302,7 @@ function win(c: BattleCtx): Outcome {
         clearedAreaIds: firstClear ? [...cleared, areaId] : cleared,
         lossStreaks: otherStreaks,
         shards: gained.save.progress.shards + bonus.amount,
+        feathers: gained.save.progress.feathers + feathers,
       },
       records: {
         ...gained.save.records,
@@ -1328,16 +1380,20 @@ function updateRecord(
 function lose(c: BattleCtx): Outcome {
   const areaId = c.area.id
   const streak = lossStreakOf(c.save, areaId)
-  const withStreak: Save = {
-    ...c.save,
-    progress: {
-      ...c.save.progress,
-      lossStreaks: {
-        ...c.save.progress.lossStreaks,
-        [areaId]: { area: streak.area + 1, boss: streak.boss + (c.battle.isBoss ? 1 : 0) },
-      },
-    },
-  }
+  // 修行の負けは、エリアの連敗に数えない（M21 の D2）
+  const withStreak: Save =
+    stageNumber(c.run) === null
+      ? c.save
+      : {
+          ...c.save,
+          progress: {
+            ...c.save.progress,
+            lossStreaks: {
+              ...c.save.progress.lossStreaks,
+              [areaId]: { area: streak.area + 1, boss: streak.boss + (c.battle.isBoss ? 1 : 0) },
+            },
+          },
+        }
   const battle: BattleState = { ...c.battle, phase: 'lost' }
   const amount = c.battle.isBoss
     ? floorByRate(

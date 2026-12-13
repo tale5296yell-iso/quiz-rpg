@@ -13,6 +13,7 @@ import {
   FIELD_STOP_REASONS,
   PARTY_SIZE_MAX,
   PREPARED_KINDS,
+  RUN_MODES,
   SPELL_IDS,
   TIP_IDS,
   WHISTLE_KINDS,
@@ -147,6 +148,10 @@ export const GameEventSchema = z.discriminatedUnion('type', [
     amount: z.int().min(1),
     reason: z.enum(['mission', 'rare', 'collector']),
   }),
+  /** 金の はねを もらった（ステージのクリア。M21 の D4） */
+  z.strictObject({ type: z.literal('featherGained'), amount: z.int().min(1) }),
+  /** 修行の最後の相手に勝った（M21 の D2） */
+  z.strictObject({ type: z.literal('trainingCleared'), areaId: nonEmpty }),
   /** フィールドに入った。reasons が空なら、画面は止まらずに次の戦闘へ進む（M7 の D5） */
   z.strictObject({
     type: z.literal('fieldEntered'),
@@ -288,7 +293,12 @@ export type StageAnswer = z.infer<typeof StageAnswerSchema>
 
 export const RunStateSchema = z.strictObject({
   areaId: nonEmpty,
-  /** 今いるステージ（0 始まり。M13 の D2） */
+  /** エリアのステージか、修行か（M21 の D2） */
+  mode: z.enum(RUN_MODES),
+  /**
+   * 今いるステージ（0 始まり。M13 の D2）。修行では 0 のままで、番号としては使わない。
+   * 読むのは stages.ts の stageNumber だけ（修行なら null。tests/architecture.test.ts が検査する）
+   */
   stageIndex: count,
   /** このステージで戦うザコの並び（長さ zakoCount） */
   zakoIds: z.array(nonEmpty),
@@ -372,7 +382,7 @@ export const QuestionStatSchema = z
 export const SaveSchema = z.strictObject({
   /** crypto.randomUUID()（作るのは画面の側。ロジックは引数で受け取る） */
   id: nonEmpty,
-  schemaVersion: z.literal(8),
+  schemaVersion: z.literal(9),
   updatedAt: count,
   profile: z.strictObject({
     name: nonEmpty,
@@ -409,6 +419,8 @@ export const SaveSchema = z.strictObject({
     lastAreaId: nonEmpty.nullable(),
     /** ほしのかけら（M20 の D2。上限なし） */
     shards: count,
+    /** 金の はね（M21 の D4。ステージのクリアで1まい、修行1回で1まい使う。上限なし） */
+    feathers: count,
     /**
      * 呼び笛（M20 の D3・D7）。given は1回目の笛を吹いた（母から笛をもらった）。
      * pity はエリアごとの、ぬしに勝った後 ぬしが来なかった回数（天井）

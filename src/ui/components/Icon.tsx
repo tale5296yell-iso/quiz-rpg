@@ -136,6 +136,7 @@ export type IconName =
   | 'clock'
   /** 星の かけら（星の先が欠けた結晶。経験値の星と形で見分ける。UI レビュー 2026-12-12） */
   | 'shard'
+  | 'feather'
   /** 仲間の印（図鑑の一覧・見出し・詳しい窓。クリーム色のハート。UI デザイナーの案 2026-12-12） */
   | 'mate'
 
@@ -311,6 +312,27 @@ const ICONS: Readonly<Record<IconName, { readonly viewBox: string; readonly body
           strokeWidth="1.2"
         />
         <path d="M19.2 1.6l.7 1.7 1.7.7-1.7.7-.7 1.7-.7-1.7-1.7-.7 1.7-.7Z" fill="#fff" />
+      </g>
+    ),
+  },
+  /** 金の はね（M21 の D4） */
+  feather: {
+    viewBox: '0 0 24 24',
+    body: (
+      <g strokeLinejoin="round" strokeLinecap="round">
+        <path
+          d="M20.8 2.6C13.5 2.2 6.6 6.4 5.4 13.2c-.3 1.7-.2 3.2.2 4.6 1.6.5 3.2.6 4.9.2l1-1.9.9 1.4c5.5-2.3 8.6-8.3 8.4-14.9Z"
+          fill="url(#gGold)"
+          stroke="#6b4410"
+          strokeWidth="1.2"
+        />
+        <path d="M17.6 5.8C12.4 9.2 8 13.6 3 21.4" fill="none" stroke="#6b4410" strokeWidth="1.4" />
+        <path
+          d="M9.4 13.4 8.9 9.8M12.4 10.4l-.2-3.6M10.6 12.4l4 .2M13.6 9.4l3.8 0"
+          fill="none"
+          stroke="#fff3c0"
+          strokeWidth="1"
+        />
       </g>
     ),
   },

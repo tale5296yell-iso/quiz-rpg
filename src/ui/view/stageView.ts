@@ -12,8 +12,10 @@ import { canExit, canStartWithoutParty } from '../../game/run.ts'
 import {
   isLastStage,
   isStageClearScene,
+  isTrainingClearScene,
   reachableStageIndex,
   stageAt,
+  stageNumber,
   stageRecordOf,
   watchingId,
 } from '../../game/stages.ts'
@@ -85,6 +87,8 @@ export type StageSelectView = {
   readonly defaultIndex: number
   /** このエリアに進行中の run があるときの、そのステージ */
   readonly runStageIndex: number | null
+  /** このエリアの修行の途中（ステージには入れない。「修行の 続きを 終えてからね」。M21 の D5） */
+  readonly runTraining: boolean
   /** ほかのエリアに進行中の run があって入れない */
   readonly blocked: boolean
 }
@@ -101,7 +105,7 @@ export function stageSelectView(save: Save, area: Area): StageSelectView {
   const reachable = reachableStageIndex(save, area)
   const record = save.records[area.id]
   const runHere = save.run !== null && save.run.areaId === area.id
-  const runStageIndex = runHere && save.run !== null ? save.run.stageIndex : null
+  const runStageIndex = runHere && save.run !== null ? stageNumber(save.run) : null
   const stages = area.stages.map((stage, index): StageChip => {
     const rec = stageRecordOf(record, area, index)
     const cleared = rec !== null || areaCleared
@@ -127,6 +131,7 @@ export function stageSelectView(save: Save, area: Area): StageSelectView {
     stages,
     defaultIndex: runStageIndex ?? reachable,
     runStageIndex,
+    runTraining: runHere && runStageIndex === null,
     blocked: save.run !== null && !runHere,
   }
 }
@@ -135,13 +140,13 @@ export function stageSelectView(save: Save, area: Area): StageSelectView {
  * 選んだステージの主なボタン。
  * - continue：このエリアの run のステージ（［続きから］）
  * - enter：新しく入る（［行く！］）。run が別のステージにあれば、出てから入る（switch）
- * - none：押せない（まだ行けない・ほかのエリアの冒険が続いている・決着の結果表示で出られない）
+ * - none：押せない（まだ行けない・このエリアの修行の途中・ほかのエリアの冒険が続いている・決着の結果表示で出られない）
  */
 export type StageAction = 'continue' | 'enter' | 'switch' | 'none'
 
 export function stageAction(view: StageSelectView, selected: number, save: Save): StageAction {
   const chip = view.stages[selected]
-  if (chip === undefined || view.blocked) return 'none'
+  if (chip === undefined || view.blocked || view.runTraining) return 'none'
   if (view.runStageIndex === selected) return 'continue'
   if (!chip.reachable) return 'none'
   if (view.runStageIndex === null) return 'enter'
@@ -155,7 +160,8 @@ export function stageClearSummary(
 ): { readonly defeated: number; readonly exp: number } | null {
   const run = save.run
   const area = run === null ? undefined : ctx.index.areaById.get(run.areaId)
-  if (run === null || area === undefined || !isStageClearScene(save, area)) return null
+  if (run === null || area === undefined) return null
+  if (!isStageClearScene(save, area) && !isTrainingClearScene(save)) return null
   // ザコの経験値は倒せば必ず付くので、このステージのザコの経験値の和（M13 の D4）
   const exp = run.zakoIds.reduce((sum, id) => {
     const m = ctx.index.monsterById.get(id)
@@ -171,15 +177,22 @@ export function stageClearSummary(
 export function missionsAfterClear(save: Save, ctx: GameContext): readonly MissionView[] | null {
   const run = save.run
   const area = run === null ? undefined : ctx.index.areaById.get(run.areaId)
-  const stage = area === undefined || run === null ? undefined : stageAt(area, run.stageIndex)
-  if (run === null || area === undefined || stage === undefined || run.battle?.phase !== 'won') {
+  const index = run === null ? null : stageNumber(run)
+  const stage = area === undefined || index === null ? undefined : stageAt(area, index)
+  if (
+    run === null ||
+    area === undefined ||
+    index === null ||
+    stage === undefined ||
+    run.battle?.phase !== 'won'
+  ) {
     return null
   }
   const event = save.events.find((e) => e.type === 'stageCleared' || e.type === 'areaCleared')
   if (event === undefined || (event.type !== 'stageCleared' && event.type !== 'areaCleared')) {
     return null
   }
-  const rec = stageRecordOf(save.records[area.id], area, run.stageIndex)
+  const rec = stageRecordOf(save.records[area.id], area, index)
   return stageMissions(rec, stage.missions, event.newMissions)
 }
 
@@ -197,9 +210,11 @@ export type MissionNow = MissionView & {
 export function missionsNow(save: Save, ctx: GameContext): readonly MissionNow[] | null {
   const run = save.run
   const area = run === null ? undefined : ctx.index.areaById.get(run.areaId)
-  const stage = area === undefined || run === null ? undefined : stageAt(area, run.stageIndex)
-  if (run === null || area === undefined || stage === undefined) return null
-  const rec = stageRecordOf(save.records[area.id], area, run.stageIndex)
+  // 修行には王冠がない（null なら、画面は王冠の札を出さない。M21 の D2）
+  const index = run === null ? null : stageNumber(run)
+  const stage = area === undefined || index === null ? undefined : stageAt(area, index)
+  if (run === null || area === undefined || index === null || stage === undefined) return null
+  const rec = stageRecordOf(save.records[area.id], area, index)
   const party = partyHpTotals(save, run.members, ctx)
   return stageMissions(rec, stage.missions).map((m) => {
     const progress = missionProgress(m.mission, run, party)
@@ -262,7 +277,8 @@ export function sortPicks(list: readonly PartyPick[], order: PickOrder): PartyPi
 export function partyPickView(
   save: Save,
   area: Area,
-  stageIndex: number,
+  /** 修行の札なら null（ぬしも連れていける。M21 の D2） */
+  stageIndex: number | null,
   picked: readonly string[] | null,
   ctx: GameContext,
 ): {
@@ -299,7 +315,8 @@ export function partyPickView(
     list,
     party,
     max: PARTY_SIZE_MAX,
-    canStart: party.length > 0 || canStartWithoutParty(save, area, stageIndex),
+    canStart:
+      party.length > 0 || (stageIndex !== null && canStartWithoutParty(save, area, stageIndex)),
   }
 }
 

@@ -124,6 +124,15 @@ export type Balance = {
     /** レベルの上限の子にダブりが来たときの かけら */
     readonly maxLevelDuplicateShards: number
   }
+  /** 修行（M21 の D3）。相手の HP・攻撃力・経験値は monsters.json */
+  readonly training: {
+    /** 修行1回（金の はね1まい）の相手の数 */
+    readonly battles: number
+    /** ステージを1つクリアするごとに もらう 金の はね */
+    readonly feathersPerClear: number
+    /** 姿（1段目・2段目・3段目）の出る重み。エリアの並びの順。並びより先のエリアは最後の行 */
+    readonly formWeights: readonly (readonly [number, number, number])[]
+  }
   /** 仲よし★（来た回数。M20 の D4） */
   readonly bond: {
     /** ★2・★3 になる来た回数 */
@@ -292,6 +301,29 @@ export const BALANCE = {
     // ザコ5戦分（いその決定 2026-12-11）
     duplicateBattles: 5,
     maxLevelDuplicateShards: 10,
+  },
+  training: {
+    battles: 3,
+    feathersPerClear: 1,
+    // 奥のエリアほど、進化した姿が出やすい（いその決定 Q2b。値は仮。K3）
+    formWeights: [
+      [94, 5, 1],
+      [94, 5, 1],
+      [88, 10, 2],
+      [88, 10, 2],
+      [75, 20, 5],
+      [75, 20, 5],
+      [60, 30, 10],
+      [60, 30, 10],
+      [45, 40, 15],
+      [45, 40, 15],
+      [30, 45, 25],
+      [30, 45, 25],
+      [20, 45, 35],
+      [20, 45, 35],
+      [10, 40, 50],
+      [10, 40, 50],
+    ],
   },
   bond: {
     star2Visits: 2,

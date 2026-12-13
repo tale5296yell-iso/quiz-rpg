@@ -72,6 +72,8 @@ After you finish this image, also give me a second image: an edit of that exact 
 
 ## 2. ぬし（4枚1組）
 
+> **描き直し（2026-12-13）**：構図に躍動感がないので、[boss-04-06-redraw.md](boss-04-06-redraw.md) の文で作り直す（3枚1組、`-noarms` なし）。下は前の記録
+
 ### 2-1. ユキオサ（`yukiosa`・`yukiosa-blink`）
 
 **新しいチャット**で、見本に `content/art/raw/kumagon.jpg`（クマゴン） を添付する。2枚出たら1枚目を `yukiosa`、2枚目を `yukiosa-blink` で保存する。

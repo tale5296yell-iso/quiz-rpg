@@ -108,7 +108,7 @@ export default defineConfig({
     ...(withProduction
       ? [
           {
-            command: 'pnpm preview --port 4173 --strictPort',
+            command: 'pnpm preview --port 4173 --strictPort --bypass-lock',
             url: PROD_URL,
             reuseExistingServer: true,
             timeout: 60_000,
@@ -118,7 +118,8 @@ export default defineConfig({
     ...(withStory
       ? [
           {
-            command: 'pnpm preview --outDir dist-story --port 4174 --strictPort',
+            // 本番（4173）と並べて、わざと2つ目を立てる。Vite の二重起動の見張りを外す
+            command: 'pnpm preview --outDir dist-story --port 4174 --strictPort --bypass-lock',
             url: STORY_URL,
             reuseExistingServer: true,
             timeout: 60_000,

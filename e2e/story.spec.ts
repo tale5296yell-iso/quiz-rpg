@@ -134,7 +134,8 @@ test('物語の通し：プロローグから森のぬしと手紙まで', async
   expect(await playUntil(page, { until: '.stc-btns', maxSteps: MAX_STEPS })).toBe(true)
   await page.waitForTimeout(2300)
   await atEachViewport(page, async (viewport, label) => {
-    await expectLayout(page, `ステージクリア（${label}）`)
+    // いちばん縦に長い場面（はねの案内・王冠・笛の案内が重なる）。clear.spec と同じ決まり：主なボタンが見える（M21）
+    await expectInside(page, '.stc-btns .cbtn-primary', `ステージクリア（${label}）`)
     await page.screenshot({
       path: `${SHOTS}/07-stage-clear-${viewport.width}x${viewport.height}.png`,
     })

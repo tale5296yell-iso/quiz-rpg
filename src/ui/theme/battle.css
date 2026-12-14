@@ -299,7 +299,7 @@
   display: contents;
 }
 .hud:has(.cmd-next-bare) {
-  --next-min: 46px;
+  --next-min: 56px;
 }
 .hud:has(.cmd-next-bare) .msg-room {
   display: flex;

@@ -5,13 +5,13 @@
 import type { StoryArt, StoryWho } from '../text/story.ts'
 import p1 from './assets/prologue-1.webp'
 import p1Cake from './assets/prologue-1-cake.webp'
+import p1Three from './assets/prologue-1-three.webp'
 import p2 from './assets/prologue-2.webp'
 import p3 from './assets/prologue-3.webp'
 import p4 from './assets/prologue-4.webp'
 import p5 from './assets/prologue-5.webp'
 import campfire from './assets/story-campfire.webp'
 import desertNight from './assets/story-desert-night.webp'
-import faceFather from './assets/story-face-father.webp'
 import faceMother from './assets/story-face-mother.webp'
 import hill from './assets/story-hill.webp'
 import mapNight from './assets/story-map-night.webp'
@@ -38,6 +38,7 @@ export type StoryPicture = {
 export const STORY_ART: Readonly<Record<StoryArt, StoryPicture>> = {
   home: { url: p1 },
   homeCake: { url: p1Cake },
+  homeThree: { url: p1Three },
   // 左のランプの火を残す
   mapNight: { url: mapNight, focusX: 38 },
   springMorning: { url: spring },
@@ -60,10 +61,10 @@ export const STORY_ART: Readonly<Record<StoryArt, StoryPicture>> = {
   desertNight: { url: desertNight, focusX: 0 },
 }
 
-/** 話す人の顔（右向き。胸から上、地は透明）。窓の左上に小さく出す。いそは描かない（story.md 3章） */
+/** 話す人の顔（右向き。胸から上、地は透明）。窓の左上に小さく出す。いそは描かない（story.md 3章）。
+ * お父さんの顔も出さない（いその指摘 2026-12-14：探している相手なので、想像の余白を残す）。絵は assets/story-face-father.webp に残してある */
 const STORY_FACE: Readonly<Partial<Record<StoryWho, string>>> = {
   mother: faceMother,
-  father: faceFather,
 }
 
 /** その窓に出す顔。絵の中に本人がいる・顔を見ていない場面・絵のまだない人なら null */

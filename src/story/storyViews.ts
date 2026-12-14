@@ -20,8 +20,6 @@ const TALK_HEIGHT = 205
 
 export const STORY_VIEWS: Readonly<Record<StoryView, Spot>> = {
   whole: [1, 50, 50],
-  // 家の部屋：窓
-  window: [1.9, 75, 29],
   // 地図：海と砂漠・いちばん上の雲・下の小さな家
   mapSea: [1.8, 74, 43],
   mapTop: [1.8, 50, 22],

@@ -341,8 +341,8 @@ describe('絵の替わり方（いその指摘 2026-12-14「ぱっと切り替�
     expect(turnsOf({ kind: 'prologue' })).toEqual([
       'card→home slow',
       'home→mapNight slow',
-      'mapNight→home slow',
-      'home→springMorning melt',
+      'mapNight→homeThree slow',
+      'homeThree→springMorning melt',
       'springMorning→card slow',
       'card→homeCake slow',
       'homeCake→birthday melt',
@@ -421,7 +421,6 @@ describe('絵への寄りと、話す人の顔（いその指摘 2026-12-14）',
       'mapNight:mapTop',
       'mapNight:mapHome',
       'mapNight:mapTop',
-      'home:window',
       'springMorning:springFather',
       'memo:memoWait',
       'gift:giftHat',
@@ -439,12 +438,12 @@ describe('絵への寄りと、話す人の顔（いその指摘 2026-12-14）',
     expect(viewsOf({ kind: 'ending', areaId: 'cave' })).toEqual([])
     expect(viewsOf({ kind: 'ending', areaId: 'ruins' })).toEqual(['desertNight:desertStar'])
   })
-  it('顔は、絵の中に本人がいない場面だけ（お父さんは地図の夜だけで、別れの朝は見せない）。いそと地の文には出さない', () => {
+  it('顔は、絵の中に本人がいない場面だけ。お父さん・いそと地の文には出さない', () => {
     const steps = sceneSteps({ kind: 'prologue' })
     const shown = steps.filter((s) => faceOf(s) !== null)
     expect(shown.map((s) => (s.kind === 'talk' ? [s.line.who, s.art] : []))).toEqual([
-      ...Array.from({ length: 7 }, () => ['father', 'mapNight']),
       ['mother', 'homeCake'],
+      ['mother', 'memo'],
       ['mother', 'memo'],
     ])
   })

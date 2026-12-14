@@ -98,6 +98,59 @@ From top to bottom: the father's shirt and forearms in the top quarter; the clou
 Do not draw the child. No lettering, numbers, compass rose, dotted lines or arrows on the map. No insects.
 ```
 
+### 描き直し（2026-12-14。済み）：雲が土地を隠している絵に
+
+いその指摘「空に雲が浮かんでる地図にしか見えない」。青空と地平線があるので、雲が天気に見えていた。**地図に空を描かない。雲は端から端まで、土地の上にかぶせる。山・砂丘・川・道が雲の下へ途中で消える所を見せる。** 添付は今の絵（`story-map-night.jpg`）だけ。届いたら、地図の上の部分だけを今の絵に重ねて、ほかが変わらないようにする。
+
+```
+Edit the attached picture. Repaint ONLY the far end of the paper map (the band from the top edge of the paper down to just above the pyramid and the snowy houses). Everything else must stay exactly the same: the camera, the father's shirt, both arms and both hands in the same position, the lamp, the mug, the pencil and brush, the wooden table, the paper's shape, folds and torn edges, and on the map the house, the forest, the sea, the manta ray, the cave, the lion, the pyramid, the snowy houses and the snowman. Keep the same size and shape, portrait 9:16.
+
+THE PROBLEM TO FIX
+Right now the far end of the map is painted as a blue sky with two clouds floating in it, above a horizon. It looks like weather. It must instead look like this: the land goes on and on, and a thick blanket of white clouds lies on top of the land and hides it, so that a small child asks, "What is under these clouds?"
+
+THE NEW FAR END OF THE MAP
+- There is no sky and no horizon on this map. Remove all the blue sky. The map is a view of the land from above, and the land continues all the way to the far edge of the paper
+- One big, thick, unbroken bank of white clouds lies on the land like a heavy quilt. It covers the whole width of the map, from the left edge of the painting to the right edge, and everything up to the far edge of the paper. No gaps of blue, no separate floating clouds
+- The near edge of the cloud bank is soft, round and uneven. It rolls down over the land and casts a soft blue-gray shadow on the ground in front of it
+- The clouds clearly cut things off. The snowy mountains are half covered: only their lower slopes are visible and the peaks are hidden. The farthest sand dunes slide under the clouds and disappear. The river comes out from under the clouds
+- The winding path continues between the snow and the desert, climbs uphill, gets narrower, and goes INTO the clouds in the middle of the map. We see the exact place where it disappears. This is the most important detail
+- In the middle, where the path disappears, the ground rises like the foot of one enormous mountain. Only its lowest slope can be seen. The rest is completely hidden in the clouds. Do not show a peak, a castle, a building or any light
+
+The father's hand still rests on the clouds, in front of them, exactly as it does now.
+
+STYLE
+The same hand-painted watercolor and warm dark-brown ink lines as the rest of the map, on the same old cream paper. The clouds are painted in creamy white with soft gray-lavender shadows, puffy and layered, like cotton. The same warm lamplight falls on them.
+
+No lettering, numbers, compass rose, dotted lines, arrows or question marks. No insects.
+```
+
+1回で採用し、ゲームに入れた（`story-map-night-2.jpg`）。
+
+### さらに直す案（2026-12-14。**見送り**）：てっぺんまでの遠さを出す
+
+届いた絵は「違和感」（いその指摘）。遠くの土地を足すと、奥に地平線が戻って雲がまた空の雲に見え、建物の大きさもばらばらに見えた。丘の場面の文（雪の山の先は「お父さんの地図と同じ、白い雲に隠れていた」）とも食い違う。絵は `story-map-night-2.jpg` のままにし、お父さんのせりふで「雲の下に、まだ土地が続いている」と伝える。下は、そのとき渡した指示文の記録。
+
+いその指摘「てっぺんまでには15の土地があるはず。省略しすぎな印象も受けるが、全部描くのは無理がある」。省略は構わないが、道がピラミッドのすぐ先で雲に入るので、てっぺんが近く見える。遠くの土地を5つだけ、小さく淡く足す。添付：①`story-map-night-2.jpg` ②`map-world-v03.jpeg`（目印の見本）
+
+```
+Edit the first attached picture. Repaint ONLY the strip of the painted map between the snowy houses / pyramid and the cloud bank. Everything else must stay exactly the same: the camera, the father's shirt, both arms and hands, the lamp, the mug, the pencil and brush, the table, the paper's shape and folds, and on the map the house, the forest, the sea, the manta ray, the cave, the lion, the pyramid, the snowy houses, the snowman and the style of the clouds. Same size and shape, portrait 9:16.
+
+THE PROBLEM TO FIX
+Now the path passes the pyramid and goes straight into the clouds. The hidden place looks very near. It must look very, very far away, with many more lands on the way.
+
+WHAT TO CHANGE
+- Move the near edge of the cloud bank back a little toward the far edge of the paper, so that a band of distant land appears in front of it. The clouds still cover the whole far end of the map from the left side to the right side. No sky, no horizon, no blue gaps
+- In this band, paint the far lands as a child would see them on a big map: very small, pale and simple. Each one is at most one quarter of the size of the pyramid, painted with only a few thin brush strokes and lighter colors. They get smaller and paler toward the clouds
+- Use these landmarks from the second attached picture, one of each, spread out on both sides of the path: two or three striped festival tents; a small brick workshop with a chimney; a white observatory with a round dome; a tower of stacked books; a small volcano with a thin line of smoke
+- The two farthest ones, the tower of books and the volcano, are already half covered by the edge of the clouds. This shows that there are still more lands under the clouds
+- The path becomes a thin line. It winds left and right several times, passes between these small places, gets thinner and thinner, and finally goes INTO the clouds in the middle
+- The old lands in front (forest, sea, pyramid, snowy village) stay the biggest and the most colorful. The new far lands are quiet and do not draw attention
+
+Do not copy the second picture's view, size or colors. It only shows what the small landmarks look like. Do not draw its castles, temples, ice, dark trees, toy blocks or island. Nothing may stick out above the clouds.
+
+The same watercolor and warm dark-brown ink lines as the rest of the map. No lettering, numbers, dotted lines or arrows. No people. No insects.
+```
+
 ## 4. D 帽子を抱いた母の背中（`story-sewing`。済み。1回で採用）
 
 旅立ちの前の晩、いそがすき間から見た母。母は父の死を知っている（この章では言わない）。**針と糸は描かない**（いそは、縫う所を見ていない）。泣いている絵にもしない。添付：①`prologue-4.jpg` ②`prologue-1.jpg`

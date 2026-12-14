@@ -1,5 +1,6 @@
 // ぬしのクリアの画面の流れ（M20。docs/plans/M20-boss-clear-redesign.md。いその決定 2026-12-12）。純粋関数。
-// はじめてのクリア：勝った → もらった もの →（覚えたときだけ）新しい スキル。2回目からは、小さくまとめた1枚だけ。
+// はじめてのクリア：「〇〇 クリア！」と もらった もの →（覚えたときだけ）新しい スキル。2回目からは、小さくまとめた1枚だけ。
+// ぬしの姿と「勝った！」は、この前の、勝った瞬間の画面（BossWin.tsx）で出す（M22。いその決定 2026-12-14）。
 
 import type { RecordField, Save } from '../../data/saveSchema.ts'
 import type { GameContext } from '../../game/context.ts'
@@ -7,14 +8,14 @@ import { companionExp } from '../../game/party.ts'
 import { levelProgress } from '../../game/progression.ts'
 import type { OutcomeView } from './outcomeView.ts'
 
-export type ClearPage = 'win' | 'gains' | 'spell' | 'again'
+export type ClearPage = 'gains' | 'spell' | 'again'
 
 /** 出す枚と順。物語の版では、ぬしの「まいった！」の会話はこの前に、ぬしの部屋で出す（storyView.ts の won） */
 export function clearPages(
   view: Pick<OutcomeView, 'cleared' | 'spellsLearned'>,
 ): readonly ClearPage[] {
   const spell: readonly ClearPage[] = view.spellsLearned.length > 0 ? ['spell'] : []
-  return view.cleared?.firstClear === true ? ['win', 'gains', ...spell] : ['again', ...spell]
+  return view.cleared?.firstClear === true ? ['gains', ...spell] : ['again', ...spell]
 }
 
 /** 新記録の行に出す記録（ノーダメージは印の札で出すので入れない）。はじめてのクリアでは、前の記録がなくてほぼ必ず付くので出さない */
@@ -27,8 +28,7 @@ export function clearRecords(view: Pick<OutcomeView, 'cleared'>): readonly Recor
 
 /** 押せるようになるまでの時間（ミリ秒。枚ごと） */
 const GUARD_MS: Readonly<Record<ClearPage, number>> = {
-  win: 900,
-  gains: 400,
+  gains: 900,
   spell: 1200,
   again: 400,
 }

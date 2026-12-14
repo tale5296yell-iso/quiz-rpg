@@ -3,11 +3,12 @@
 // 見え方は battleView・sceneView（純粋関数）が決める。演出の再生中は、cue の値（敵の HP・仲間の HP と貯まり）を出す。
 
 import { useEffect, useRef, useState } from 'react'
+import { ART_URLS } from '../../../data/load.ts'
 import { stageNumber } from '../../../game/stages.ts'
 import type { GenreId, SpellId } from '../../../game/types.ts'
 import { tapAdvances } from '../../effects/tapAnywhere.ts'
 import { isFieldCue } from '../../effects/timeline.ts'
-import { battleBackdrop } from '../../view/artView.ts'
+import { backdropUrl, battleBackdrop } from '../../view/artView.ts'
 import { battleView } from '../../view/battleView.ts'
 import { nextCard } from '../../view/nextCard.ts'
 import {
@@ -26,6 +27,7 @@ import { type PlayProps, sendGame } from '../shared.ts'
 import { MissionToast, StageMissionsButton } from '../stage/Missions.tsx'
 import { ScreenFx } from './BattleFx.tsx'
 import { BattleScene } from './BattleScene.tsx'
+import { BossWin } from './BossWin.tsx'
 import { CommandGrid } from './CommandGrid.tsx'
 import { MessageWindow, type ResultCarry } from './MessageWindow.tsx'
 import { NextCard } from './NextCard.tsx'
@@ -181,6 +183,24 @@ export function BattleScreen(props: PlayProps) {
     ),
   )
 
+  // ぬしに勝った瞬間は、戦闘の枠を外して、部屋と ぬしだけにする
+  if (isBoss && defeatedNow && !playing && view.result !== null && view.question !== null) {
+    return (
+      <main className="q-screen q-root battle q-boss">
+        <BossWin
+          monster={view.monster}
+          catalog={ctx.content.art}
+          background={room ?? backdropUrl(backdrop.name, ART_URLS)}
+          night={room !== null}
+          answer={view.result.correctChoice}
+          explanation={view.question.explanation}
+          mode={mode}
+          onNext={onNext}
+        />
+      </main>
+    )
+  }
+
   // 帯に出す仲間（再生中は cue の顔ぶれ。知恵比べで「なかまに なった！」より先に顔が出ないように）
   const shownMembers =
     cue === null ? view.members : view.members.filter((m) => cue.members.some((x) => x.id === m.id))
@@ -189,7 +209,8 @@ export function BattleScreen(props: PlayProps) {
   const shake =
     cue?.kind === 'sweep' || cue?.kind === 'enemyStrong'
       ? 'bfx-shake-late'
-      : cue?.kind === 'attack' && cue.attackKind !== null && cue.attackKind !== 'normal'
+      : cue?.kind === 'attack' &&
+          ((cue.attackKind !== null && cue.attackKind !== 'normal') || (isBoss && enemyHp === 0))
         ? 'bfx-shake-big'
         : ''
 

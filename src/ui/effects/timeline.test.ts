@@ -270,7 +270,7 @@ describe('buildTimeline', () => {
     expect(buildTimeline(before, won, ctx)).toEqual([])
   })
 
-  it('ボスを倒したときは、倒した の cue だけ（クリアの画面に任せる）', () => {
+  it('ボスに勝った後の［次へ］では、演出はない（勝った瞬間は、とどめの結果表示の BossWin。後はクリアの画面に任せる）', () => {
     const start = enter(veteran((ctx.balance.expTable[1] ?? 0) - 1))
     const asBoss: Save = {
       ...start,
@@ -279,6 +279,6 @@ describe('buildTimeline', () => {
     const before = finishingBlow(asBoss)
     const won = act(before, { type: 'next' }, ctx)
     // 経験値・レベルアップ・説明文・残りは出さない（クリアの画面に並べて出す）
-    expect(buildTimeline(before, won, ctx).map((c) => c.kind)).toEqual(['defeated'])
+    expect(buildTimeline(before, won, ctx)).toEqual([])
   })
 })

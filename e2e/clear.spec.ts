@@ -26,6 +26,7 @@ import {
   PARTY_FACE,
   PROD_DB_NAME,
   passBossClear,
+  passBossWin,
   settle,
   transitionDone,
 } from './helpers.ts'
@@ -271,6 +272,8 @@ test('森のクリア（本番のビルド） 375×667', async ({ page }) => {
       await settle(page)
       continue
     }
+
+    if (await passBossWin(page)) continue
 
     // 結果表示・ザコの勝利のまとめ・負けの結果：メッセージの窓をタップで次へ
     const next = page.locator('.msg-has-next .msg-body')

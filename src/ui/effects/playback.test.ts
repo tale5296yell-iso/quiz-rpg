@@ -42,7 +42,7 @@ function cue(kind: CueKind, text = '', typed = false): Cue {
   }
 }
 
-const CUES = [cue('correct'), cue('attack'), cue('weaknessHit'), cue('defeated')]
+const CUES = [cue('correct'), cue('attack'), cue('weaknessHit'), cue('playerDefeated')]
 
 describe('advancePlayback', () => {
   it('時間が来たら次の cue へ。最後まで出したら done', () => {

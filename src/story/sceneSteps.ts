@@ -23,6 +23,8 @@ import type { StoryScene } from '../ui/view/storyView.ts'
 type Look = {
   readonly view?: StoryView
   readonly noFace?: true
+  /** 目が隠れて、何も見えない */
+  readonly blind?: true
   readonly quiet?: true
   readonly slow?: true
   readonly bgm?: StoryBgm
@@ -63,14 +65,19 @@ const talk = (
   // 寄る所は、次に替えるまで続く
   let view = look.view
   let flip = look.flip
+  let blind = look.blind
   return lines.flatMap((line): SceneStep[] => {
     const { noFace, quiet, cue, light, act, asleep, quietly, pause } = line
     view = line.view ?? view
     flip = line.flip ?? flip
+    blind = line.blind ?? blind
+    const { sound, ...silent } = look
     const own: Look = {
-      ...look,
+      ...silent,
+      ...(sound && line.noSound !== true && { sound }),
       ...(view && { view }),
-      ...(noFace && { noFace }),
+      ...((noFace || blind) && { noFace: true as const }),
+      ...(blind && { blind }),
       ...(quiet && { quiet }),
       ...(cue && { cue }),
       ...(light && { light }),

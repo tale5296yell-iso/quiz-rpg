@@ -95,7 +95,7 @@ export function MessageWindow({
   next,
 }: Props) {
   const question = view.question
-  const afterBattle = cue?.kind === 'defeated' || cue?.kind === 'playerDefeated'
+  const afterBattle = cue?.kind === 'playerDefeated'
   const tab: { genre: GenreId; stars: Stars } | null =
     question !== null && win === null && !afterBattle
       ? { genre: question.genre, stars: question.stars }

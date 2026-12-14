@@ -11,14 +11,12 @@ import { AREA_TRACKS, type TrackId } from './tracks.ts'
 
 export type BgmChoice = {
   readonly id: TrackId
-  /** 入りを遅らせる（ボスの登場のうなり、クリアのファンファーレの後に入る） */
+  /** 入りを遅らせる（ボスの登場のうなりの後に入る） */
   readonly delayMs: number
 } | null
 
 /** ボスの登場の効果音（低いうなり 0.7 秒）の後に、ボスの曲を入れる */
 export const BOSS_BGM_DELAY_MS = 800
-/** ボスの勝利のファンファーレ（約 1.05 秒）の後に、クリアの曲を入れる */
-export const CLEAR_BGM_DELAY_MS = 1300
 
 const play = (id: TrackId, delayMs = 0): BgmChoice => ({ id, delayMs })
 
@@ -62,7 +60,7 @@ export function bgmOf(
       const battle = run.battle
       const isBoss = battle?.isBoss === true
       if (screen === 'victory') {
-        if (isBoss) return play('clear', CLEAR_BGM_DELAY_MS)
+        if (isBoss) return play('clear')
         // ザコに勝って呪文を覚えた画面は、戦闘の曲のまま
         return play('battle')
       }
@@ -83,16 +81,15 @@ export function bgmOf(
             return null
           case 'bossAppear':
             return play('boss', BOSS_BGM_DELAY_MS)
-          // ボスを倒した・負けた cue で消す（勝利・敗北の音を聞かせる）。ザコを倒したときは戦闘の曲のまま
-          case 'defeated':
-            if (isBoss) return null
-            break
+          // 負けた cue で消す（敗北の音を聞かせる）
           case 'playerDefeated':
             return null
           default:
             break
         }
       }
+      // ぬしに勝った瞬間（BossWin）は曲を止めて、ファンファーレと余韻だけにする
+      if (cue === null && isBoss && battle.phase === 'result' && battle.enemyHp === 0) return null
       return play(isBoss ? 'boss' : 'battle')
     }
   }

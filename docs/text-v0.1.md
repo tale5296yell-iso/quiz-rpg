@@ -180,7 +180,6 @@
 | outcome.advanceBoss | wide | ボスに 挑む | ボスに 挑（いど）む | 1／1（上限 1） |
 | outcome.areaCleared | bubble | はじまりの森 クリア！ | はじまりの森（もり） クリア！ | 1／1（上限 3） |
 | outcome.clearWord | label | クリア！ | 〃 | 1／1（上限 1） |
-| outcome.gainsHeading | label | もらった もの | 〃 | 1／1（上限 1） |
 | outcome.newSpell | label | 新しい スキル！ | 新（あたら）しい スキル！ | 1／1（上限 1） |
 | outcome.toMap | label | 地図へ | 地図（ちず）へ | 1／1（上限 1） |
 | outcome.recordCombo | label | 最大 コンボ 99 | 最大（さいだい） コンボ 99 | 1／1（上限 1） |
@@ -499,12 +498,13 @@
 | battle.heal | bubble | いやし！ 仲間の HPが 99 回復 | いやし！ 仲間（なかま）の HPが 99 回復（かいふく） | 2／2（上限 3） |
 | battle.futatsukeshi | bubble | ふたつけし！ 間違いを 2つ 消した | ふたつけし！ 間違（まちが）いを 2つ 消（け）した | 2／2（上限 3） |
 | battle.defeated | bubble | アイウエオカに 勝った！ | アイウエオカに 勝（か）った！ | 1／1（上限 3） |
+| battle.bossWonName | label | アイウエオカに | 〃 | 1／1（上限 1） |
+| battle.bossWon | label | 勝った！ | 勝（か）った！ | 1／1（上限 1） |
 | battle.enemyTurn | bubble | アイウエオカの 番 | アイウエオカの 番（ばん） | 1／1（上限 3） |
 | battle.aimOne | label | だれかに | 〃 | 1／1（上限 1） |
 | battle.aimAll | label | みんなに | 〃 | 1／1（上限 1） |
 | battle.aimCover | label | ああああああああが かばう | 〃 | 1／1（上限 1） |
 | battle.aimShield | label | たてで 防ぐ | たてで 防（ふせ）ぐ | 1／1（上限 1） |
-| battle.winTag | label | 勝ち！ | 勝（か）ち！ | 1／1（上限 1） |
 | battle.roadBoss | label | つぎは ボス！ | 〃 | 1／1（上限 1） |
 | battle.tutorialNext | bubble | 次の 問題へ | 次（つぎ）の 問題（もんだい）へ | 1／1（上限 3） |
 | battle.gainLevelUp | label | Lv10に アップ！ | 〃 | 1／1（上限 1） |

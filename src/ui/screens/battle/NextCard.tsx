@@ -115,33 +115,20 @@ export function NextCard({
                     <span className={`nc-arrow ${row.aim === 'one' ? 'nc-arrow-dash' : ''}`} />
                   </>
                 ) : null}
-                {row.kind === 'win' && card.tag !== null ? (
-                  <span className="nc-tag nc-tag-win ruby-lines">
-                    <Ruby text={card.tag} mode={mode} />
-                  </span>
-                ) : null}
               </span>
-              {row.kind === 'aim' || row.kind === 'win' ? (
+              {row.kind === 'aim' ? (
                 <span className="nc-right">
-                  {row.kind === 'aim' && row.shield ? (
+                  {row.shield ? (
                     <span className="nc-shield">
                       <Icon name="shield" />
                     </span>
                   ) : null}
-                  {(row.kind === 'win' ? active : targets).map((m) => (
+                  {targets.map((m) => (
                     <Face
                       key={m.id}
                       member={m}
                       catalog={catalog}
-                      mark={
-                        row.kind === 'win'
-                          ? 'cheer'
-                          : row.aim === 'one'
-                            ? 'maybe'
-                            : row.aim === 'cover'
-                              ? 'cover'
-                              : 'hit'
-                      }
+                      mark={row.aim === 'one' ? 'maybe' : row.aim === 'cover' ? 'cover' : 'hit'}
                     />
                   ))}
                 </span>
@@ -179,7 +166,7 @@ function Face({
 }: {
   readonly member: MemberView
   readonly catalog: ArtCatalog
-  readonly mark: 'maybe' | 'hit' | 'cover' | 'cheer'
+  readonly mark: 'maybe' | 'hit' | 'cover'
 }) {
   return (
     <span className={`nc-face nc-face-${mark}`}>

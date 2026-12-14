@@ -19,12 +19,8 @@ const base: NextCardInput = {
 }
 
 describe('nextCard（結果表示・決着の後の次の札）', () => {
-  it('とどめの一撃なら、金の札で「〇〇に 勝った！」、中央に「勝ち！」と仲間の顔。攻撃の予告は出さない', () => {
-    const card = nextCard({ ...base, defeated: true, incoming: 'sweep' })
-    expect(card).toMatchObject({ tone: 'win', lead: 'enemy', row: { kind: 'win' } })
-    expect(card?.tag).toContain('{勝|か}ち')
-    expect(card?.title).toContain('勝')
-    expect(card?.title).not.toContain('{全体|ぜんたい}')
+  it('ぬしへの とどめでは、札を出さない（勝った瞬間の画面 BossWin が受け持つ）', () => {
+    expect(nextCard({ ...base, defeated: true, incoming: 'sweep' })).toBeNull()
   })
 
   it('ふつうの攻撃なら、だれか1匹を狙う（矢印の札は「だれかに」）', () => {
@@ -88,8 +84,6 @@ describe('nextCard（結果表示・決着の後の次の札）', () => {
     const card = nextCard({ ...base, partyDown: true, incoming: 'sweep' })
     expect(card).toMatchObject({ tone: 'enemy', row: { kind: 'none' } })
     expect(card?.title).toContain('{気絶|きぜつ}')
-    // 倒していれば勝ちが先（次へで勝ちに進む）
-    expect(nextCard({ ...base, partyDown: true, defeated: true })?.tone).toBe('win')
   })
 
   it('ザコへの とどめは、仲間ごとの経験値と上がる Lv、左下にステージの残り', () => {
@@ -139,14 +133,13 @@ describe('D17（M20、いその決定 P5）：札を出すのは とどめ だ�
     }
   })
 
-  it('ザコ・ボス・知恵比べの とどめは札を出す。ザコの札には この戦闘の かけら', () => {
+  it('ザコ・知恵比べの とどめは札を出す。ザコの札には この戦闘の かけら', () => {
     const zako = nextCard({
       ...base,
       defeated: true,
       zakoWin: { gains: [{ id: 'a', exp: 5, levelTo: null }], left: 1, shards: 4 },
     })
     expect(zako).toMatchObject({ bare: false, shards: 4, row: { kind: 'gain' } })
-    expect(nextCard({ ...base, defeated: true })?.bare).toBe(false)
     expect(nextCard({ ...base, defeated: true, tutorialLeft: 0 })?.bare).toBe(false)
     const none = nextCard({
       ...base,

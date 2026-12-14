@@ -62,7 +62,6 @@ export type CueKind =
   | 'heal'
   | 'miyaburu'
   | 'futatsukeshi'
-  | 'defeated'
   | 'playerDefeated'
 
 /** 演出の効果（CSS のアニメーションに対応する） */
@@ -468,14 +467,6 @@ export function buildTimeline(prev: Save | null, next: Save, ctx: GameContext): 
         } else {
           push('futatsukeshi', say(BATTLE.futatsukeshi))
         }
-        break
-      }
-      case 'enemyDefeated': {
-        // 知恵比べは倒さない（「まいった！」→ 仲間に なる。M19 の D9）
-        if (prevBattle?.isTutorial === true) break
-        const defeated = ctx.index.monsterById.get(event.monsterId)
-        // 敵はとどめの結果表示で倒れた見た目になっているので、揺らさない（起き上がって見えないように）
-        push('defeated', say(BATTLE.defeated, { monster: defeated?.name ?? '' }))
         break
       }
       case 'playerDefeated':

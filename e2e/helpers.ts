@@ -28,9 +28,21 @@ const GUARD_WAIT_MS = 600
 /** ぬしのクリアの画面：1枚が出そろうまで待つ時間と、枚数の上限 */
 const CLEAR_PAGE_MS = 2500
 const MAX_CLEAR_PAGES = 4
+/** ぬしに勝った瞬間の画面（BossWin）：押せるようになるまで待つ時間 */
+const BOSS_WIN_MS = 2200
+
+/** ぬしに勝った瞬間の画面が出ていれば、待ってから押して進む。出ていなければ false */
+export async function passBossWin(page: Page): Promise<boolean> {
+  const tap = page.locator('.bw-tap')
+  if (!(await tap.isVisible())) return false
+  await page.waitForTimeout(BOSS_WIN_MS)
+  await tap.press('Enter')
+  await expect(tap).toHaveCount(0, { timeout: 15_000 })
+  return true
+}
 
 /**
- * ぬしのクリアの画面を［次へ］で最後の枚まで送り、地図へ出る（M20：はじめては 勝った → もらった もの → 新しい スキル、
+ * ぬしのクリアの画面を［次へ］で最後の枚まで送り、地図へ出る（M20：はじめては もらった もの → 新しい スキル、
  * 2回目からは1枚）。行が順に出る間に押すと全部出るだけなので、出そろうのを待ってから押す。shot は枚ごとに呼ぶ
  */
 export async function passBossClear(
@@ -327,6 +339,7 @@ export async function playUntil(page: Page, options: PlayOptions): Promise<boole
       await settle(page)
       continue
     }
+    if (await passBossWin(page)) continue
     const next = page.locator('.msg-has-next .msg-body')
     if (await next.isVisible()) {
       await next.click()

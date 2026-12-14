@@ -329,7 +329,13 @@ export function App() {
   const guard = useInputGuard(scene, playback.playing, inputGuardMs(state, screen))
   // 画面の切り替えの演出（ボタンの行動は、今の画面を覆ってから送る）
   const reduced = useReducedMotion()
-  const transition = useScreenTransition(state, dispatch, screen, reduced)
+  const transition = useScreenTransition(
+    state,
+    dispatch,
+    screen,
+    reduced,
+    battleTalk?.kind === 'won',
+  )
   // プレイヤーを選ぶ前の画面は ふりがな なし（M10 でユーザーが決めた）
   const mode = save?.profile.display ?? 'kanji'
   /** ステージを始める行動の前に、道中の場面があれば、行動を預かって場面を出す（D3 の B） */

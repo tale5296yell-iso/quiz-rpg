@@ -100,7 +100,7 @@ describe('transitionSfx', () => {
     expect(transitionSfx(before, won).map((p) => p.id)).toEqual(['victory', 'levelUp'])
   })
 
-  it('ボスの勝利はクリアの音', () => {
+  it('ボスの勝利の音は、とどめの答えの後（「勝った！」が出るとき）に1回だけ。次へ進むときは鳴らさない', () => {
     const start = enter()
     const asBoss: Save = {
       ...start,
@@ -109,7 +109,8 @@ describe('transitionSfx', () => {
     }
     const before = finishingBlow(asBoss)
     const won = act(before, { type: 'next' }, ctx)
-    expect(transitionSfx(before, won).map((p) => p.id)).toContain('bossVictory')
+    expect(transitionSfx(asBoss, before).map((p) => p.id)).toEqual(['bossVictory'])
+    expect(transitionSfx(before, won)).toEqual([])
   })
 
   it('敗北の音', () => {

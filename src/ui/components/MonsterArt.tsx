@@ -18,8 +18,8 @@ type Props = {
   readonly still?: boolean
   /** 構え（M9 の D5）。cue ごとに key を変えて描き直すと、動きが始めからになる */
   readonly pose?: MonsterPose
-  /** 顔（ボスのやられた顔。その絵がなければ normal と同じ） */
-  readonly face?: 'normal' | 'defeated'
+  /** 顔（closed は目を閉じたまま。defeated は ぬしの やられた顔で、いまは絵の一覧だけ。その絵がなければ normal と同じ） */
+  readonly face?: 'normal' | 'closed' | 'defeated'
   /** 箱の大きさ（幅と高さを必ず決める） */
   readonly className?: string
   /** 絵文字に戻ったときの字の大きさ */
@@ -86,7 +86,7 @@ export function MonsterArt({
       className={`monster-art ${className}`}
       data-still={still || defeatedFace !== null ? '' : undefined}
       data-pose={poseAttr}
-      data-face={defeatedFace !== null ? 'defeated' : undefined}
+      data-face={defeatedFace !== null ? 'defeated' : face === 'closed' ? 'closed' : undefined}
       role="img"
       aria-label={label}
       style={vars}

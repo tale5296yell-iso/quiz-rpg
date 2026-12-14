@@ -144,6 +144,8 @@ export type SfxPlay = { readonly id: SfxId; readonly delayMs: number }
 export const ENEMY_ATTACK_SFX_DELAY_MS = 250
 /** レベルアップの音を、勝利の音の後に鳴らす */
 export const LEVEL_UP_SFX_DELAY_MS = 650
+/** ぬしに勝ったファンファーレ：白い光が引いて「勝った！」の字が出るのに合わせる（theme/bossWin.css） */
+export const BOSS_VICTORY_SFX_DELAY_MS = 450
 
 /** cue を出し始めたときに鳴らす音（なければ null） */
 export function cueSfx(cue: Cue): SfxPlay | null {
@@ -197,7 +199,6 @@ export function cueSfx(cue: Cue): SfxPlay | null {
     case 'covered':
     case 'fainted':
     case 'weaknessRevealed':
-    case 'defeated':
     case 'playerDefeated':
       return null
   }
@@ -225,9 +226,17 @@ export function transitionSfx(from: Save | null, next: Save): SfxPlay[] {
   if (from === null) return []
   const plays: SfxPlay[] = []
   const wasBoss = from.run?.battle?.isBoss === true
+  // ぬしは、とどめの答えの演出が終わって「勝った！」が出るとき（BossWin）に鳴らす。その後の［次へ］では鳴らさず、
+  // レベルアップの音は、もらった物の画面（BossClearScreen）に任せる
+  if (wasBoss) {
+    const battle = next.run?.battle ?? null
+    const won = battle !== null && battle.phase === 'result' && battle.enemyHp === 0
+    if (won) return [{ id: 'bossVictory', delayMs: BOSS_VICTORY_SFX_DELAY_MS }]
+  }
   for (const event of next.events) {
     if (event.type === 'enemyDefeated') {
-      plays.push({ id: wasBoss ? 'bossVictory' : 'victory', delayMs: 0 })
+      if (wasBoss) return []
+      plays.push({ id: 'victory', delayMs: 0 })
     } else if (event.type === 'playerDefeated') {
       plays.push({ id: 'defeat', delayMs: 0 })
     }

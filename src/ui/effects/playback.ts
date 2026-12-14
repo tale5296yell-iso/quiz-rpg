@@ -57,7 +57,6 @@ export const CUE_MS: Readonly<Record<CueKind, number>> = {
   miyaburu: 1100,
   futatsukeshi: 800,
   // ボスが つぶれて消える（ザコは結果表示で倒れている）
-  defeated: 900,
   playerDefeated: 1000,
 }
 

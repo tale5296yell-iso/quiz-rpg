@@ -37,24 +37,14 @@ describe('enemyLook', () => {
     expect(enemyLook(cueOf(asked, answered, 'enemyAttack'), 4, 3, false).pose).toBe('lunge')
   })
 
-  it('とどめの結果表示：ザコは倒れて消え、ボスはやられた顔で止まる', () => {
-    expect(enemyLook(null, 0, 0, false)).toMatchObject({ pose: 'down', face: 'normal' })
-    expect(enemyLook(null, 0, 0, true)).toMatchObject({
-      pose: 'idle',
-      face: 'defeated',
-      still: true,
-    })
-  })
-
-  it('ボスの「倒した」の cue で、やられた顔のまま倒れる', () => {
-    const cue = { ...cueOf(veteran(), enter(), 'appear'), kind: 'defeated' as const }
-    expect(enemyLook(cue, 0, 0, true)).toMatchObject({ pose: 'down', face: 'defeated' })
+  it('とどめの結果表示：ザコは倒れて消え、ぬしは消えない（勝った瞬間の画面 BossWin に替わる）', () => {
+    expect(enemyLook(null, 0, 0, false)).toMatchObject({ pose: 'down' })
+    expect(enemyLook(null, 0, 0, true)).toMatchObject({ pose: 'idle', still: true })
   })
 
   it('ふだんは待機', () => {
     expect(enemyLook(null, 0, 5, true)).toMatchObject({
       pose: 'idle',
-      face: 'normal',
       still: false,
     })
   })

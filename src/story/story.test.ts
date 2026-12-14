@@ -107,12 +107,12 @@ describe('場面の並び', () => {
 describe('絵だけを見せる間と、静かな場面', () => {
   it('3章の終わりでは、1〜3章の手紙を章の順に並べる。2章の終わりでは、朝日を先に見せてから文', () => {
     const ruins = sceneSteps({ kind: 'ending', areaId: 'ruins' })
-    const row = ruins.find((s) => s.kind === 'still')
+    const row = ruins.filter((s) => s.kind === 'still').find((s) => s.letters.length > 0)
     expect(row?.letters).toEqual(Object.values(STORY_CHAPTERS).map((c) => c.letter))
     // 読み返している人を置いて、時間で先へ進まない
     expect(awaitsTap(row)).toBe(true)
     const cave = sceneSteps({ kind: 'ending', areaId: 'cave' })
-    const still = cave.findIndex((s) => s.kind === 'still')
+    const still = cave.findIndex((s) => s.kind === 'still' && s.art === 'sunrise')
     expect(cave[still]).toMatchObject({ art: 'sunrise', title: false, letters: [] })
     expect(awaitsTap(cave[still])).toBe(false)
     // 手紙の間は真っ暗な海のまま。明かりを消してから、夜が明けはじめる
@@ -138,7 +138,7 @@ describe('音と光', () => {
   it('シシオウの長話で日が暮れ、止まった所から、帽子に手がのるまでは曲も止まる。勝負の前に、また明るくなる', () => {
     const steps = sceneSteps({ kind: 'boss', areaId: 'ruins', first: true })
     const stop = steps.findIndex((s) => s.quiet === true)
-    expect([0, stop, stop + 3, steps.length - 1].map((i) => lightOf(steps, i))).toEqual([
+    expect([0, stop, stop + 5, steps.length - 1].map((i) => lightOf(steps, i))).toEqual([
       'day',
       'dusk',
       'dusk',
@@ -149,6 +149,8 @@ describe('音と光', () => {
       stop + 1,
       stop + 2,
       stop + 3,
+      stop + 4,
+      stop + 5,
     ])
     expect(lightOf(sceneSteps({ kind: 'boss', areaId: 'forest', first: true }), 0)).toBeNull()
     // 勝った後も、夜の部屋のまま
@@ -169,9 +171,31 @@ describe('音と光', () => {
   it('1回だけの音は、その場面の はじめの1つだけ', () => {
     const steps = sceneSteps({ kind: 'prologue' })
     expect(steps.flatMap((s) => s.cue ?? [])).toEqual(['paper'])
-    expect(sceneSteps({ kind: 'entry', areaId: 'cave' }).every((s) => s.sound === 'waves')).toBe(
+  })
+  it('2章の入り口の波の音は、森を出る朝が終わって、海に近づいてから', () => {
+    const steps = sceneSteps({ kind: 'entry', areaId: 'cave' })
+    const near = steps.findIndex((s) => s.sound === 'waves')
+    expect(near).toBe(2)
+    expect(steps.slice(near).every((s) => s.sound === 'waves')).toBe(true)
+  })
+  it('帽子で目が隠れたら、その場面の終わりまで真っ暗で、お母さんの顔も出さない', () => {
+    const steps = sceneSteps({ kind: 'prologue' })
+    const from = steps.findIndex((s) => s.blind === true)
+    const end = steps.findIndex((s) => artOf(s) === 'leave')
+    expect(from).toBeGreaterThan(0)
+    // 最後の1つは、暗がりのまま ひと晩が過ぎる間
+    expect(steps.slice(from, end - 1).every((s) => s.blind === true && s.noFace === true)).toBe(
       true,
     )
+    expect(steps[end - 1]).toMatchObject({ kind: 'still', veil: 'black' })
+    expect(steps.slice(end).some((s) => s.blind === true)).toBe(false)
+  })
+  it('手紙を閉じた後は、文を出さずに、絵と音だけの間を置く', () => {
+    for (const areaId of Object.keys(STORY_CHAPTERS)) {
+      const steps = sceneSteps({ kind: 'ending', areaId })
+      const letter = steps.findIndex((s) => s.kind === 'letter')
+      expect(steps[letter + 1], areaId).toMatchObject({ kind: 'still', letters: [] })
+    }
   })
 })
 

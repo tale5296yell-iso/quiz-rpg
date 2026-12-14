@@ -242,30 +242,6 @@
   background: radial-gradient(closest-side, rgb(60 8 30 / 0.45), transparent);
   pointer-events: none;
 }
-/* 負けた ぬし（全ぬし共通。いその指摘 2026-12-12「ポーズがそのままで顔だけやられている」）：沈んで傾き、
-   崩れ落ちたように見せる。振り上げた手足は、下の仲間の帯の後ろに隠れる。絵は描き分けない */
-.mon-stage-boss .monster-art[data-face="defeated"] .monster-art-pic {
-  transform-origin: 50% 60%;
-  transform: var(--boss-slump, translateY(30%) rotate(8deg) scale(1.02, 0.94));
-  animation: boss-slump 0.8s cubic-bezier(0.4, 0, 0.3, 1.25);
-}
-/* 「倒した」で消えるときは、沈んだ形のまま消える（もう一度沈まない） */
-.mon-stage-boss .monster-art[data-face="defeated"][data-pose="down"] .monster-art-pic {
-  animation: none;
-}
-@keyframes boss-slump {
-  0% {
-    transform: none;
-  }
-  35% {
-    transform: translateY(-3%) rotate(-5deg);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .mon-stage-boss .monster-art[data-face="defeated"] .monster-art-pic {
-    animation: none;
-  }
-}
 .mon-stage > .monster-art {
   width: 100%;
   height: 100%;

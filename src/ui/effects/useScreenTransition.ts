@@ -87,6 +87,8 @@ export function useScreenTransition(
   rawDispatch: Dispatch<AppAction>,
   screen: Screen,
   reduced: boolean,
+  /** 次の画面の上に、今と同じ景色の会話が続く（ぬしに勝った後の「まいった」）。見せる段を行わない */
+  seamless: boolean,
 ): {
   readonly dispatch: Dispatch<AppAction>
   /** 覆わず、明けもせずに切り替える（前の場面と同じ景色のまま続くとき。M22 の道中の会話 → 歩きだす） */
@@ -182,12 +184,12 @@ export function useScreenTransition(
     prevScreen.current = screen
     const still = cutting.current
     cutting.current = false
-    if (busy.current || still) return
+    if (busy.current || still || seamless) return
     const kind = transitionFor(from, screen)
     if (kind === null) return
     targetsRef.current = []
     reveal(kind)
-  }, [screen, reveal])
+  }, [screen, reveal, seamless])
 
   // 目印の位置は、描いた直後（色を塗る前）に測る。覆う段は今の地図、見せる段は新しい地図で測る
   useLayoutEffect(() => {

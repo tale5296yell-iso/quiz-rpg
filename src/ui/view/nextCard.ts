@@ -22,11 +22,10 @@ export type NextCardLead = 'enemy' | 'flag' | 'crown'
 /**
  * 中段の中央と右：
  * aim＝敵 → 仲間 の矢印（one＝だれか1匹で破線、all＝全員で実線、cover＝かばう仲間だけ）と狙われる仲間、
- * win＝「勝ち！」の札と仲間の顔、progress＝進み具合の丸、none＝出さない
+ * progress＝進み具合の丸、none＝出さない
  */
 export type NextCardRow =
   | { readonly kind: 'aim'; readonly aim: 'one' | 'all' | 'cover'; readonly shield: boolean }
-  | { readonly kind: 'win' }
   | { readonly kind: 'gain'; readonly gains: readonly VictoryGain[] }
   | { readonly kind: 'progress' }
   | { readonly kind: 'none' }
@@ -37,7 +36,7 @@ export type NextCardView = {
   /** 上段の見出し：押した後に起きること */
   readonly title: string
   readonly row: NextCardRow
-  /** 中段の中央の札の文言（狙い・勝ち！） */
+  /** 中段の中央の札の文言（狙い） */
   readonly tag: string | null
   /** 下段の左の一言（ボスまでの残り） */
   readonly foot: string | null
@@ -121,18 +120,8 @@ function fullCard(input: NextCardInput): NextCardView | null {
       footIcon: foot === null ? null : input.lastStage ? 'crown' : 'flag',
     }
   }
-  if (input.phase === 'result' && input.defeated) {
-    return {
-      tone: 'win',
-      lead: 'enemy',
-      title: say(BATTLE.defeated, { monster: input.monster }),
-      row: { kind: 'win' },
-      tag: say(BATTLE.winTag),
-      foot: null,
-      label,
-      ...BASE,
-    }
-  }
+  // ぬしへの とどめは、札ではなく、勝った瞬間の画面（BossWin.tsx）で見せる
+  if (input.phase === 'result' && input.defeated) return null
   if (input.phase === 'result' && input.partyDown) {
     return {
       tone: 'enemy',

@@ -16,10 +16,9 @@ const cleared = (firstClear: boolean): NonNullable<OutcomeView['cleared']> => ({
 })
 
 describe('clearPages', () => {
-  it('はじめては「勝った → もらった もの」、覚えたときだけ「新しい スキル」を足す', () => {
-    expect(clearPages({ cleared: cleared(true), spellsLearned: [] })).toEqual(['win', 'gains'])
+  it('はじめては もらった もの、覚えたときだけ「新しい スキル」を足す', () => {
+    expect(clearPages({ cleared: cleared(true), spellsLearned: [] })).toEqual(['gains'])
     expect(clearPages({ cleared: cleared(true), spellsLearned: ['yobinaoshi'] })).toEqual([
-      'win',
       'gains',
       'spell',
     ])
@@ -42,7 +41,7 @@ describe('clearTiming', () => {
     expect(clearTiming('again', true, false).revealMs).toBeGreaterThan(0)
     expect(clearTiming('again', false, false).revealMs).toBe(0)
     expect(clearTiming('gains', true, true).revealMs).toBe(0)
-    expect(clearTiming('win', true, false).revealMs).toBe(0)
+    expect(clearTiming('spell', true, false).revealMs).toBe(0)
   })
 })
 

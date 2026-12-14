@@ -43,13 +43,12 @@ type Props = {
 
 /**
  * ぬしごとの寄り方（絵ごとに体の形が違うため。いその指摘 2026-12-11：シシオウは等身が高く、同じ寄り方では顔が小さかった）。
- * slump は負けたときの沈み方（なければ battle.css の既定）。zoom は絵の高さの倍率。書いていない ぬしは 0.855（いその指摘 2026-12-11：少し大きすぎた。0.95 → その0.9倍）。
+ * zoom は絵の高さの倍率。書いていない ぬしは 0.855（いその指摘 2026-12-11：少し大きすぎた。0.95 → その0.9倍）。
  * 上端は名札・HP ゲージのすぐ下にそろえる（battle.css の .mon-stage-boss）
  */
-const BOSS_FRAMING: Readonly<Record<string, { readonly zoom: number; readonly slump?: string }>> = {
+const BOSS_FRAMING: Readonly<Record<string, { readonly zoom: number }>> = {
   // エイゴン（内部の id は、入れ替える前の oodakon のまま。保存データに入っているため）。いそが写真で選んだ（2026-12-12）。
-  // 顔が絵の下のほうにあるので、ほかの ぬしと同じだけ沈むと顔が帯に隠れる。浅く沈めて左に傾ける
-  oodakon: { zoom: 0.8, slump: 'translateY(14%) rotate(-9deg) scale(1.02, 0.94)' },
+  oodakon: { zoom: 0.8 },
   // 描き直した絵（前足を突き出した構図。いそが写真で選んだ、2026-12-12）。1.03 を超えると爪が仲間の帯に隠れる
   shishiou: { zoom: 0.95 },
 }
@@ -57,10 +56,7 @@ const BOSS_FRAMING: Readonly<Record<string, { readonly zoom: number; readonly sl
 function bossFraming(baseId: string): CSSProperties | undefined {
   const f = BOSS_FRAMING[baseId]
   if (f === undefined) return undefined
-  return {
-    '--boss-zoom': String(f.zoom),
-    ...(f.slump === undefined ? {} : { '--boss-slump': f.slump }),
-  } as CSSProperties
+  return { '--boss-zoom': String(f.zoom) } as CSSProperties
 }
 
 export function BattleScene({
@@ -203,10 +199,14 @@ export function BattleScene({
           catalog={catalog}
           label={toPlainText(view.monster.name)}
           pose={look.pose}
-          face={look.face}
           still={look.still}
         />
-        <MonsterFx cue={cue} cueIndex={cueIndex} beaten={beatenNow} />
+        <MonsterFx
+          cue={cue}
+          cueIndex={cueIndex}
+          beaten={beatenNow}
+          final={isBoss && enemyHp === 0}
+        />
       </div>
 
       {tip !== null ? (

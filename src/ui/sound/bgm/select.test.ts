@@ -5,7 +5,7 @@ import { fixtureContext } from '../../../../tests/fixtures/content.ts'
 import { battleOf, enter, fresh, runOf } from '../../../../tests/fixtures/play.ts'
 import type { Save } from '../../../data/saveSchema.ts'
 import type { Cue, CueKind } from '../../effects/timeline.ts'
-import { BOSS_BGM_DELAY_MS, bgmOf, CLEAR_BGM_DELAY_MS } from './select.ts'
+import { BOSS_BGM_DELAY_MS, bgmOf } from './select.ts'
 
 const ctx = fixtureContext('full')
 
@@ -79,7 +79,6 @@ describe('bgmOf', () => {
   })
 
   it('ザコを倒しても、勝利のまとめ・呪文を覚えた画面でも、戦闘の曲のまま', () => {
-    expect(bgmOf('battle', zako, cue('defeated'))).toEqual({ id: 'battle', delayMs: 0 })
     expect(bgmOf('victory', zako, null)).toEqual({ id: 'battle', delayMs: 0 })
   })
 
@@ -100,15 +99,25 @@ describe('bgmOf', () => {
     }
   })
 
-  it('ボスを倒した cue・負けた cue で無音、敗北の画面も無音', () => {
-    expect(bgmOf('battle', boss, cue('defeated'))).toBeNull()
+  it('ぬしに勝った瞬間（とどめの演出の後）は、曲を止めて余韻にする', () => {
+    const run = boss.run
+    if (run === null || run.battle === null) throw new Error('戦闘がありません')
+    const beaten: Save = {
+      ...boss,
+      run: { ...run, battle: { ...run.battle, phase: 'result', enemyHp: 0 } },
+    }
+    expect(bgmOf('battle', beaten, null)).toBeNull()
+    expect(bgmOf('battle', beaten, cue('attack'))?.id).toBe('boss')
+  })
+
+  it('負けた cue で無音、敗北の画面も無音', () => {
     expect(bgmOf('battle', boss, cue('playerDefeated'))).toBeNull()
     expect(bgmOf('battle', zako, cue('playerDefeated'))).toBeNull()
     expect(bgmOf('defeat', boss, null)).toBeNull()
   })
 
-  it('クリアの画面は clear（ファンファーレの後に入る）', () => {
-    expect(bgmOf('victory', boss, null)).toEqual({ id: 'clear', delayMs: CLEAR_BGM_DELAY_MS })
+  it('クリアの画面は clear（ファンファーレは、その前の勝った瞬間に鳴っている）', () => {
+    expect(bgmOf('victory', boss, null)).toEqual({ id: 'clear', delayMs: 0 })
   })
 
   it('曲のないエリアの道中は無音（戦闘の曲は全エリアで共通）', () => {

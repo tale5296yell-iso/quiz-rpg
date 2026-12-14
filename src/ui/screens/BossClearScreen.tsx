@@ -10,7 +10,6 @@ import { say } from '../../text/entry.ts'
 import { SPELL_TEXT } from '../../text/names.ts'
 import { COMMON, OUTCOME, STAGE, TRAINING, WHISTLE } from '../../text/screens.ts'
 import { Icon } from '../components/Icon.tsx'
-import { MonsterArt } from '../components/MonsterArt.tsx'
 import { MonsterFace } from '../components/MonsterFace.tsx'
 import { clearBadges, EvolvedLines, RewardCard } from '../components/Reward.tsx'
 import { Ruby } from '../components/Ruby.tsx'
@@ -18,6 +17,7 @@ import { SPELL_ICON } from '../components/SpellCard.tsx'
 import { INPUT_GUARD_MS } from '../effects/playback.ts'
 import { useInputGuard } from '../effects/useInputGuard.ts'
 import { useReducedMotion } from '../effects/useReducedMotion.ts'
+import { playSfx } from '../sound/player.ts'
 import { clearPages, clearRecords, clearTiming, progressBefore } from '../view/bossClearView.ts'
 import type { OutcomeView } from '../view/outcomeView.ts'
 import { missionsAfterClear } from '../view/stageView.ts'
@@ -27,6 +27,8 @@ import { Crown, missionText } from './stage/Missions.tsx'
 
 type Props = PlayProps & { readonly view: OutcomeView }
 
+/** 「レベルアップ！」の札が出るころ（clear.css） */
+const LEVEL_UP_AT_MS = 800
 /** 出る時刻（秒） */
 const at = (seconds: number) => ({ '--at': `${seconds}s` }) as CSSProperties
 
@@ -56,6 +58,11 @@ export function BossClearScreen(props: Props) {
   useEffect(() => {
     shownAt.current = performance.now()
   }, [index])
+  // レベルアップの音は、もらった物の枚で（勝った瞬間のファンファーレは sfx.ts の transitionSfx）
+  const levelUp = page !== 'spell' && view.levelUps.length > 0
+  useEffect(() => {
+    if (levelUp) playSfx('levelUp', LEVEL_UP_AT_MS)
+  }, [levelUp])
   const onNext = pageGuard(
     guard(() => {
       // もらった物が出そろう前に押したら、進まずに全部出す（早押しでも、そろった形を必ず一度見せる）
@@ -135,25 +142,10 @@ export function BossClearScreen(props: Props) {
   )
 
   const body: Readonly<Record<typeof page, () => ReactNode>> = {
-    win: () => (
+    gains: () => (
       <>
         {title}
         {badgeRow}
-        {/* ぬしは全身・ふつうの顔（やられた顔は構えたポーズと合わない）。仲間は、並べると浮くので出さない（いその決定 2026-12-12） */}
-        <MonsterArt
-          art={view.monster.art}
-          catalog={ctx.content.art}
-          label={toPlainText(view.monster.name)}
-          className="bc-boss"
-          emojiClassName="text-8xl"
-        />
-      </>
-    ),
-    gains: () => (
-      <>
-        <h1 className="bc-head">
-          <Ruby text={say(OUTCOME.gainsHeading)} mode={mode} />
-        </h1>
         {gains}
       </>
     ),

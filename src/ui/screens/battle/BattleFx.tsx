@@ -224,11 +224,14 @@ export function MonsterFx({
   cue,
   cueIndex,
   beaten,
+  final,
 }: {
   readonly cue: Cue | null
   readonly cueIndex: number
   /** とどめの結果表示（倒れた。光の粒を出す） */
   readonly beaten: boolean
+  /** ぬしへの とどめの一撃（いつもの攻撃でも、金の衝撃を重ねる） */
+  readonly final: boolean
 }) {
   if (cue === null) {
     return beaten ? (
@@ -241,7 +244,7 @@ export function MonsterFx({
   if (cue.kind === 'attack' || cue.kind === 'attackNext') {
     const kind = cue.attackKind ?? 'normal'
     const amount = cue.amount ?? 0
-    const strong = kind !== 'normal'
+    const strong = kind !== 'normal' || final
     body = (
       <>
         {/* ため（2ばい・ほしあげ）の乗った攻撃は、金の衝撃を重ねる */}
@@ -268,13 +271,6 @@ export function MonsterFx({
       <>
         <i className="bfx-charge-aura" />
         {particles('bfx-gather', 110, 90, 0, 0.1)}
-      </>
-    )
-  } else if (cue.kind === 'defeated') {
-    body = (
-      <>
-        <i className="bfx-burst bfx-burst-spark" />
-        {particles('bfx-spark', 90, 70)}
       </>
     )
   }

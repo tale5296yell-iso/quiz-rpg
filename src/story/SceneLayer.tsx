@@ -29,6 +29,9 @@ type Props = {
   readonly ref: Ref<HTMLDivElement> | undefined
 }
 
+/** 目が隠れて暗くなるまで */
+const BLIND_MS = 500
+
 export function SceneLayer(props: Props) {
   const { steps, index, meltMs, onMelted, ref } = props
   const step = steps[index]
@@ -44,7 +47,9 @@ export function SceneLayer(props: Props) {
       aria-hidden="true"
     >
       {step === undefined || step.kind === 'card' ? null : <Picture {...props} step={step} />}
-      {step?.kind === 'still' && step.veil !== null ? (
+      {step?.blind === true ? (
+        <i className="st-veil st-veil-black" style={{ animationDuration: `${BLIND_MS}ms` }} />
+      ) : step?.kind === 'still' && step.veil !== null ? (
         <i
           className={`st-veil st-veil-${step.veil}`}
           style={{ animationDuration: `${step.ms * 0.8}ms` }}

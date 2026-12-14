@@ -73,6 +73,12 @@
   animation: monster-blink 4.3s step-end infinite 1.2s;
 }
 
+/* 目を閉じたまま（ぬしが負けを認めるとき。BossWin.tsx） */
+.monster-art[data-face="closed"] .monster-art-pic img.monster-art-blink {
+  animation: none;
+  opacity: 1;
+}
+
 /* ボスの腕：肩を軸に、ゆっくり上げ下げ */
 .monster-art-arm-l {
   animation: monster-arm-l 2.6s ease-in-out infinite;

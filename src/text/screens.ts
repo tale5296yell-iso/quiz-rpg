@@ -280,7 +280,6 @@ export const OUTCOME = {
   areaCleared: t('bubble', '<area> クリア！'),
   /** ぬしのクリアの画面（M20 の作り直し）：エリアの名前の下に大きく */
   clearWord: t('label', 'クリア！'),
-  gainsHeading: t('label', 'もらった もの'),
   newSpell: t('label', '{新|あたら}しい スキル！'),
   toMap: t('label', '{地図|ちず}へ'),
   recordCombo: t('label', '{最大|さいだい} コンボ <n>'),

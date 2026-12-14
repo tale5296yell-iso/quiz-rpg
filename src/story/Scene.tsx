@@ -23,6 +23,7 @@ import type { StorySceneProps } from '../ui/story/types.ts'
 import { backdropUrl } from '../ui/view/artView.ts'
 import type { StoryScene } from '../ui/view/storyView.ts'
 import { typeDurationMs } from '../ui/view/typewriter.ts'
+import { CHALLENGE_HOLD_MS, CHALLENGE_MS, ChallengeBack, ChallengeBand } from './Challenge.tsx'
 import { storyText } from './glue.ts'
 import { LetterPaper, LetterSheet } from './LetterPaper.tsx'
 import { pictureUrl, SceneLayer } from './SceneLayer.tsx'
@@ -140,6 +141,8 @@ export function Scene({
   const [leaveMs, setLeaveMs] = useState<number | null>(null)
   const [quick, setQuick] = useState<'fade' | 'part' | null>(null)
   const leaving = leaveMs !== null
+  /** ぬしが勝負を仕掛けてくる演出を始めた時刻（始まるまでは null） */
+  const [challengeAt, setChallengeAt] = useState<number | null>(null)
   const rival = scene.kind === 'road' ? roadTalker(scene.areaId, scene.stageIndex) : null
   const done = useRef(onDone)
   done.current = onDone
@@ -281,12 +284,18 @@ export function Scene({
   const go = (to: number | null) => {
     // 終わり方の間は、プロローグの霧なら待ち、道中なら押せばすぐ歩きだす
     if (leaving) {
+      if (challengeAt !== null && performance.now() - challengeAt < CHALLENGE_HOLD_MS) return
       if (scene.kind !== 'prologue') onDone()
       return
     }
     if (closing !== null && to !== null) return
     if (to === null || to >= steps.length) {
       if (scene.kind === 'prologue') setLeaveMs(MIST_IN_MS[to === null ? 'skip' : 'end'])
+      // ぬしと初めて話した後は、飛ばした人にも、勝負が始まる合図を見せる
+      else if (meeting) {
+        setChallengeAt(performance.now())
+        setLeaveMs(CHALLENGE_MS[reduced ? 'reduced' : 'full'])
+      }
       // 飛ばした人（to が null）は待たせない
       else if (to !== null && walksOn(scene))
         setLeaveMs(goneAt + (scene.kind === 'entry' && !reduced ? PART_MS.gone : 0))
@@ -351,19 +360,23 @@ export function Scene({
           'st',
           over ? 'st-over' : 'st-full',
           index === 0 ? 'st-first' : '',
-          meeting || (index === 0 && step.kind === 'card') ? 'st-at-once' : '',
+          meeting || scene.kind === 'won' || (index === 0 && step.kind === 'card')
+            ? 'st-at-once'
+            : '',
           meeting ? 'st-meet' : '',
           closing === null ? '' : 'st-closing',
           // 次の窓でも同じ子が立っているなら、窓だけを閉じる
           closing !== null && onStage(steps, closing, rival) === stage ? 'st-stay' : '',
           step.quietly === true ? 'st-quietly' : '',
-          quick === null
-            ? parting
-              ? 'st-part'
-              : ''
-            : quick === 'fade'
-              ? 'st-fade-out'
-              : 'st-quick',
+          challengeAt !== null
+            ? 'st-challenge'
+            : quick === null
+              ? parting
+                ? 'st-part'
+                : ''
+              : quick === 'fade'
+                ? 'st-fade-out'
+                : 'st-quick',
         ].join(' ')}
         role="dialog"
         aria-modal="true"
@@ -391,6 +404,7 @@ export function Scene({
               ),
             )}
         {fx === null ? null : <ShardFall fx={fx} star={star} />}
+        {challengeAt === null ? null : <ChallengeBack />}
         {standing !== undefined && (!over || joined) ? (
           <div
             key={standing.id}
@@ -482,6 +496,9 @@ export function Scene({
             </i>
           </div>
         ) : null}
+        {challengeAt === null || standing === undefined ? null : (
+          <ChallengeBand name={standing.name} mode={mode} />
+        )}
         <button
           type="button"
           className="st-tap"

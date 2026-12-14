@@ -17,6 +17,7 @@ import {
   idle,
   PARTY_FACE,
   passBossClear,
+  passBossWin,
   settle,
   VIEWPORTS,
 } from './helpers.ts'
@@ -175,12 +176,12 @@ test('戦闘画面（3つの画面の大きさで測る）', async ({ page }) =>
   await settle(page)
   await clickChoice(page, await correctAnswer(page))
   await idle(page)
-  // 「倒した！」の結果表示 →［次へ］→ ボスが消える演出 → クリアの画面
-  await settle(page)
-  await page.locator('.msg-has-next .msg-body').click()
-  await idle(page)
+  // 勝った瞬間の画面（部屋と ぬしと「勝った！」だけ）→ 押す → クリアの画面
+  await expect(page.locator('.bw-title')).toContainText('った！')
+  await expectLayout(page, 'ぬしに勝った瞬間')
+  expect(await passBossWin(page)).toBe(true)
   await expect(page.locator('.bc')).toBeVisible({ timeout: 15_000 })
-  // 枚ごと（勝った → もらった もの → 新しい スキル）に写して測り、地図へ出る
+  // 枚ごと（もらった もの → 新しい スキル）に写して測り、地図へ出る
   await passBossClear(page, (i) =>
     atEachViewport(page, async (viewport, label) => {
       await page.screenshot({

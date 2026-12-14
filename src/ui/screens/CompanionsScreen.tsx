@@ -25,6 +25,7 @@ export function CompanionsScreen({ save, ctx, dispatch, guard }: PlayProps) {
   return (
     <MenuScreen
       catalog={ctx.content.art}
+      progress={{ areas: ctx.content.areas, save }}
       heading={say(COMPANIONS.heading)}
       mode={mode}
       footer={

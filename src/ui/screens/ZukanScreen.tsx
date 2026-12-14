@@ -106,6 +106,7 @@ export function ZukanScreen({ save, ctx, dispatch, guard, story }: PlayProps) {
   return (
     <MenuScreen
       catalog={ctx.content.art}
+      progress={{ areas: ctx.content.areas, save }}
       heading={say(ZUKAN.heading)}
       mode={mode}
       footer={

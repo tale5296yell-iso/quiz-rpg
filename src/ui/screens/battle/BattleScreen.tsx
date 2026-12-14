@@ -324,80 +324,89 @@ export function BattleScreen(props: PlayProps) {
             }
           />
         )}
-        <MessageWindow
-          view={view}
-          catalog={ctx.content.art}
-          cue={cue}
-          cueStartedAt={cueStartedAt}
-          revealed={revealed}
-          mode={mode}
-          boss={isBoss}
-          showQuestionId={showQuestionId}
-          win={win}
-          tip={tipOf('message')}
-          carry={
-            // 次へ進んだ直後の1手（ジャンル選び）の間だけ残す。何か行動したら消す
-            carry !== null && carry.seq + 1 === seq && phase === 'selectGenre' && !playing
-              ? carry.body
-              : null
-          }
-          chips={{
-            danger: view.danger && !playing && phase !== 'result',
-            prepared: cue === null ? (view.prepared?.kind ?? null) : (cue.prepared?.kind ?? null),
-            preparedEvolved:
-              view.members.find(
-                (m) => m.id === (cue === null ? view.prepared?.by : cue.prepared?.by),
-              )?.evolved ?? false,
-            // ためている・たてが立っている（再生中は cue の値。ためる cue より先に札が出ないように）
-            // 結果表示の間は、予告は「次の札」の中に出す（倒したら出さない）
-            charging:
-              (cue?.charging ?? view.charging) &&
-              phase !== 'won' &&
-              phase !== 'lost' &&
-              (phase !== 'result' || playing),
-            // 全体攻撃の予告：予告の cue が流れ終わってから出す
-            sweepComing:
-              view.sweepComing &&
-              !playing &&
-              phase !== 'won' &&
-              phase !== 'lost' &&
-              phase !== 'result',
-            shield: cue?.shield ?? view.shield,
-            note: null,
-          }}
-          seq={seq}
-          next={prompt === null ? null : { ...prompt, onNext }}
-        />
-        {card !== null ? (
-          <NextCard card={card} view={view} catalog={ctx.content.art} mode={mode} onNext={onNext} />
-        ) : (
-          <CommandGrid
+        {/* 窓と、その下の段（4択か「次へ」）。「次へ」だけのときは、窓が下の段の空きへ伸びる（battle.css の .msg-room） */}
+        <div className="msg-room">
+          <MessageWindow
             view={view}
-            playing={playing && !quick}
-            highlight={highlight}
+            catalog={ctx.content.art}
+            cue={cue}
+            cueStartedAt={cueStartedAt}
+            revealed={revealed}
             mode={mode}
-            onGenre={(genre: GenreId) =>
-              quick
-                ? () => {
-                    finishPlayback()
-                    sendGame(dispatch, save, [{ type: 'chooseGenre', genre }])
-                  }
-                : guard(() => sendGame(dispatch, save, [{ type: 'chooseGenre', genre }]), {
-                    silent: true,
-                  })
+            boss={isBoss}
+            showQuestionId={showQuestionId}
+            win={win}
+            tip={tipOf('message')}
+            carry={
+              // 次へ進んだ直後の1手（ジャンル選び）の間だけ残す。何か行動したら消す
+              carry !== null && carry.seq + 1 === seq && phase === 'selectGenre' && !playing
+                ? carry.body
+                : null
             }
-            onAnswer={(choice: string) =>
-              quick
-                ? () => {
-                    finishPlayback()
-                    sendGame(dispatch, save, [{ type: 'answer', choice }])
-                  }
-                : guard(() => sendGame(dispatch, save, [{ type: 'answer', choice }]), {
-                    silent: true,
-                  })
-            }
+            chips={{
+              danger: view.danger && !playing && phase !== 'result',
+              prepared: cue === null ? (view.prepared?.kind ?? null) : (cue.prepared?.kind ?? null),
+              preparedEvolved:
+                view.members.find(
+                  (m) => m.id === (cue === null ? view.prepared?.by : cue.prepared?.by),
+                )?.evolved ?? false,
+              // ためている・たてが立っている（再生中は cue の値。ためる cue より先に札が出ないように）
+              // 結果表示の間は、予告は「次の札」の中に出す（倒したら出さない）
+              charging:
+                (cue?.charging ?? view.charging) &&
+                phase !== 'won' &&
+                phase !== 'lost' &&
+                (phase !== 'result' || playing),
+              // 全体攻撃の予告：予告の cue が流れ終わってから出す
+              sweepComing:
+                view.sweepComing &&
+                !playing &&
+                phase !== 'won' &&
+                phase !== 'lost' &&
+                phase !== 'result',
+              shield: cue?.shield ?? view.shield,
+              note: null,
+            }}
+            seq={seq}
+            next={prompt === null ? null : { ...prompt, onNext }}
           />
-        )}
+          {card !== null ? (
+            <NextCard
+              card={card}
+              view={view}
+              catalog={ctx.content.art}
+              mode={mode}
+              onNext={onNext}
+            />
+          ) : (
+            <CommandGrid
+              view={view}
+              playing={playing && !quick}
+              highlight={highlight}
+              mode={mode}
+              onGenre={(genre: GenreId) =>
+                quick
+                  ? () => {
+                      finishPlayback()
+                      sendGame(dispatch, save, [{ type: 'chooseGenre', genre }])
+                    }
+                  : guard(() => sendGame(dispatch, save, [{ type: 'chooseGenre', genre }]), {
+                      silent: true,
+                    })
+              }
+              onAnswer={(choice: string) =>
+                quick
+                  ? () => {
+                      finishPlayback()
+                      sendGame(dispatch, save, [{ type: 'answer', choice }])
+                    }
+                  : guard(() => sendGame(dispatch, save, [{ type: 'answer', choice }]), {
+                      silent: true,
+                    })
+              }
+            />
+          )}
+        </div>
       </div>
       <ScreenFx cue={cue} cueIndex={cueIndex} mode={mode} />
       {/* 道中（M10 の D2）：次の戦闘の頭の cue の間は、全面に一人称の道を出す */}

@@ -293,6 +293,37 @@
 .hud:has(.cmd) .msg {
   height: var(--msg-q);
 }
+/* 4択の段が「次へ ▼」だけのとき（結果・勝利のまとめ）：中身が長ければ、空いている段へ窓を伸ばし、スクロールせずに
+   全部見せる（いその指摘 2026-12-15）。伸びた分だけ下の段が縮むので、全体の高さと敵の絵は動かない */
+.msg-room {
+  display: contents;
+}
+.hud:has(.cmd-next-bare) {
+  --next-min: 46px;
+}
+.hud:has(.cmd-next-bare) .msg-room {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hud-gap);
+  height: calc(var(--msg-q) + 2 * var(--cmd-row) + 8px + var(--hud-gap));
+}
+.hud:has(.cmd-next-bare) .msg {
+  flex: none;
+  height: auto;
+  min-height: var(--msg-q);
+  max-height: calc(100% - var(--next-min) - var(--hud-gap));
+  display: flex;
+  flex-direction: column;
+}
+.hud:has(.cmd-next-bare) .msg-body {
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 0;
+}
+.hud:has(.cmd-next-bare) .cmd-next {
+  flex: 1 1 0;
+  min-height: var(--next-min);
+}
 .cmd {
   display: grid;
   grid-template-columns: 1fr 1fr;

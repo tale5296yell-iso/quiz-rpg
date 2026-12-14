@@ -1,16 +1,21 @@
 // 地図から開く画面（ステータス・図鑑）と、タイトルの外の画面（プレイヤーの選択・作成）の土台（M10 の D7・D9）：
 // 1枚絵（地図かタイトル）を暗くして後ろに敷き、その上に見出しと窓を縦に並べる。いちばん下に［戻る］など。
 
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import { ART_URLS } from '../../data/load.ts'
-import type { ArtCatalog } from '../../data/schema.ts'
+import type { Save } from '../../data/saveSchema.ts'
+import type { Area, ArtCatalog } from '../../data/schema.ts'
 import type { DisplayMode } from '../../game/types.ts'
 import { Ruby } from '../components/Ruby.tsx'
-import { menuBackdropUrl } from '../view/mapView.ts'
+import { cloudSea } from '../view/cloudSea.ts'
+import { mapCloudUrls, mapLayout, mapSpots, menuBackdropUrl, worldMap } from '../view/mapView.ts'
+import { CloudSeaLayer } from './map/MapDecor.tsx'
 
 type Props = {
   readonly catalog: ArtCatalog
   readonly kind?: 'map' | 'title'
+  /** 地図を敷くとき：どこまで行けるか（先の土地は、地図の画面と同じ雲の海でおおう） */
+  readonly progress?: { readonly areas: readonly Area[]; readonly save: Save }
   /** ふりがな記法つきの見出し（なければ出さない） */
   readonly heading?: string
   readonly mode: DisplayMode
@@ -27,6 +32,7 @@ type Props = {
 export function MenuScreen({
   catalog,
   kind = 'map',
+  progress,
   heading,
   mode,
   children,
@@ -39,7 +45,11 @@ export function MenuScreen({
   return (
     <main className={`q-screen q-root menu-screen ${className}`}>
       <div className="menu-bg" aria-hidden="true">
-        {url !== null ? <img src={url} alt="" draggable={false} /> : null}
+        {url === null ? null : kind === 'map' && progress !== undefined ? (
+          <MenuMap url={url} catalog={catalog} {...progress} />
+        ) : (
+          <img src={url} alt="" draggable={false} />
+        )}
       </div>
       <div className="menu-body">
         {heading !== undefined ? (
@@ -55,5 +65,44 @@ export function MenuScreen({
         <div className="menu-corner menu-corner-left">{cornerLeft}</div>
       ) : null}
     </main>
+  )
+}
+
+/** 地図のいちばん下のタイルと、まだ行けない土地の雲 */
+function MenuMap({
+  url,
+  catalog,
+  areas,
+  save,
+}: {
+  readonly url: string
+  readonly catalog: ArtCatalog
+  readonly areas: readonly Area[]
+  readonly save: Save
+}) {
+  const map = worldMap(catalog)
+  const layout = map === null ? null : mapLayout(catalog, map.backdrop)
+  const tile = layout?.tiles[0]
+  const image = <img src={url} alt="" draggable={false} />
+  if (layout === null || tile === undefined) return image
+  return (
+    <div
+      className="menu-map"
+      style={
+        {
+          '--tile-h': tile.height,
+          '--sea-h': `${(layout.height / tile.height) * 100}%`,
+        } as CSSProperties
+      }
+    >
+      {image}
+      <CloudSeaLayer
+        sea={cloudSea(mapSpots(areas, catalog, save, {}), layout)}
+        before={null}
+        parting={[]}
+        height={layout.height}
+        urls={mapCloudUrls(catalog, ART_URLS)}
+      />
+    </div>
   )
 }

@@ -14,9 +14,9 @@ export function TalkBox({
   readonly className?: string
   readonly children: ReactNode
 }) {
-  if (who === 'narration') return <div className={`st-win st-plain ${className}`}>{children}</div>
+  if (who === 'narration') return <div className={`st-say st-plain ${className}`}>{children}</div>
   return (
-    <Window className={`st-win ${who === 'iso' ? 'st-win-iso' : ''} ${className}`}>
+    <Window className={`st-say ${who === 'iso' ? 'st-say-iso' : ''} ${className}`}>
       {children}
     </Window>
   )

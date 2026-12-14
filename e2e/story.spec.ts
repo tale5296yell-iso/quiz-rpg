@@ -41,7 +41,7 @@ const scene = (kind: string) => `.st[data-scene="${kind}"]`
 /** 会話の窓が、3つの画面の大きさで画面の中に収まっている */
 async function measureScene(page: Page, name: string): Promise<void> {
   await atEachViewport(page, async (viewport, label) => {
-    await expectInside(page, '.st-win', `${name}（${label}）`)
+    await expectInside(page, '.st-say', `${name}（${label}）`)
     await page.screenshot({ path: `${SHOTS}/${name}-${viewport.width}x${viewport.height}.png` })
   })
 }
@@ -53,7 +53,7 @@ async function readScene(page: Page, kind: string, name: string): Promise<number
   for (let i = 0; i < MAX_WINDOWS; i++) {
     await page.waitForTimeout(TYPED_MS)
     // 章の終わりは、最後の窓の後に絵だけの間があり、時間で閉じる
-    if (i > 0 && (await page.locator('.st-win').count()) === 0) {
+    if (i > 0 && (await page.locator('.st-say').count()) === 0) {
       await expect(st).toHaveCount(0)
       return i
     }
@@ -209,7 +209,7 @@ test('物語の通し：プロローグから森のぬしと手紙まで', async
     FOREST?.ending.slice(letterAt).flatMap((p) => p.lines).length,
   )
   await settle(page)
-  await expect(page.locator('.sheetm')).toContainText('つなげる')
+  await expect(page.locator('.sheetm')).toContainText('繋げる')
   await page.locator('.sheetm .cbtn').last().click()
   await expect(page.locator('.tr-open')).toBeVisible({ timeout: 15_000 })
   await settle(page)

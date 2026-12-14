@@ -33,6 +33,7 @@ import {
   CRITTERS_PER_SPOT,
   holdReveal,
   MAP_INSETS,
+  mapCloudUrls,
   mapLayout,
   mapPointPos,
   mapSpots,
@@ -110,11 +111,7 @@ export function MapScreen(props: MapScreenProps) {
   // 錠の絵（届いていなければ SVG の錠）
   const lockUrl =
     map?.backdrop.lock === undefined ? null : (ART_URLS[backdropFile(map.backdrop.lock)] ?? null)
-  // 雲の絵（届いていなければ、白い かすみだけ）
-  const cloudUrls = (map?.backdrop.clouds ?? []).flatMap((name) => {
-    const url = ART_URLS[backdropFile(name)]
-    return url === undefined ? [] : [url]
-  })
+  const cloudUrls = mapCloudUrls(ctx.content.art, ART_URLS)
   // いまクリアしたエリア（ボスに勝ったエリア）。clearedAreaIds の最後は「最後にはじめてクリアしたエリア」なので、
   // やり直しのクリアでは別のエリアを指す（M16 の実装レビューの必須）
   const lastCleared = justCleared ? state.stageAreaId : null
@@ -330,7 +327,7 @@ export function MapScreen(props: MapScreenProps) {
                 sea={sea}
                 before={seaBefore}
                 parting={partingPuffs(seaBefore, sea)}
-                width={width}
+                height={layout.height}
                 urls={cloudUrls}
               />
               {spots.map(spotButton)}

@@ -3,7 +3,7 @@
 // 地図はタイルを下から積んだ縦長の1枚（M14）。入り口の位置は地図全体の割合（0〜1）に直して持つ。
 // 入り口の印は重ねられる：いまここ（必ず1か所）・旗（クリア済み）・じゅんびちゅう・錠と霧。
 
-import { mapTileFiles } from '../../data/art.ts'
+import { backdropFile, mapTileFiles } from '../../data/art.ts'
 import type { Save } from '../../data/saveSchema.ts'
 import type { Area, ArtCatalog, Backdrop } from '../../data/schema.ts'
 import { unlockedAreaIds } from '../../game/progression.ts'
@@ -321,6 +321,14 @@ export function areaSheet(spot: SpotView): AreaSheet | null {
   return spot.marks.soon
     ? { kind: 'soon', name: spot.name }
     : { kind: 'locked', name: spot.marks.hidden ? null : spot.name, prevName: spot.prevName }
+}
+
+/** 地図の雲の絵（届いていなければ空。白い かすみだけを出す） */
+export function mapCloudUrls(catalog: ArtCatalog, urls: ArtUrls): string[] {
+  return (worldMap(catalog)?.backdrop.clouds ?? []).flatMap((name) => {
+    const url = urls[backdropFile(name)]
+    return url === undefined ? [] : [url]
+  })
 }
 
 /** メニューの画面に敷く絵：地図（いちばん下のタイルの、いちばん小さい幅の絵。M14 の D2）。なければタイトル */

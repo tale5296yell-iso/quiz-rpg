@@ -86,7 +86,7 @@
 .st-shown .st-card-text {
   animation: none;
 }
-.st-card .st-next {
+.st-card .st-cue {
   right: 50%;
   bottom: 30%;
   margin-right: -0.5em;
@@ -390,6 +390,23 @@
 .st-mon-joined {
   bottom: 54%;
 }
+/* 宙に浮く子（Scene.tsx の FLOATING）：影は床に残し、絵だけを持ち上げる。
+   ヨルパタは翼が横に広く、ほかの子と同じ幅だと体が小さく見えるので、幅も広げる（いその指摘 2026-12-15） */
+.st-mon-wing {
+  --mon-w: min(60%, 285px);
+  --lift: 84px;
+}
+.st-mon-float {
+  --lift: 34px;
+}
+:is(.st-mon-wing, .st-mon-float) :is(.monster-art-pic, .monster-art-flash) {
+  translate: 0 calc(var(--lift) * -1);
+}
+@media (max-height: 700px) {
+  .st-mon-wing {
+    --lift: 56px;
+  }
+}
 .st-mon-act,
 .st-mon-art {
   width: 100%;
@@ -429,8 +446,8 @@
   }
 }
 /* 道中の会話の終わり：窓が閉じる → 話していた子が、はねて道のわきへ下がる（旅の仲間は、いっしょに前へ） */
-.st-part .st-win {
-  animation: st-win-out 0.22s ease-in both;
+.st-part .st-say {
+  animation: st-say-out 0.22s ease-in both;
 }
 .st-part .st-mon {
   animation: st-aside 0.75s 0.15s ease-in-out both;
@@ -590,7 +607,7 @@
     opacity: 0;
   }
 }
-@keyframes st-win-out {
+@keyframes st-say-out {
   to {
     opacity: 0;
     transform: translateX(-50%) translateY(16px);
@@ -628,7 +645,7 @@
     transform: translateY(26%) scale(1.12);
   }
 }
-.st-win {
+.st-say {
   position: absolute;
   left: 50%;
   bottom: max(20px, env(safe-area-inset-bottom));
@@ -639,8 +656,21 @@
   padding: 24px 18px 18px;
   transform: translateX(-50%);
 }
+/* 枠のある窓の余白（前は、ステータスの窓の指定 .st-win.win が名前の重なりで効いていた。見た目はそのまま） */
+.st-say.win {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 12px 10px;
+}
+@media (max-height: 700px) {
+  .st-say.win {
+    gap: 4px;
+    padding: 10px 12px 8px;
+  }
+}
 /* 名前の札が、1行目の ふりがなに かぶらないように */
-.st-win:has(.st-name) {
+.st-say:has(.st-name) {
   padding-top: 22px;
 }
 .st-name {
@@ -662,18 +692,18 @@
   text-shadow: none;
 }
 /* いその せりふ：茶色の窓で、名札は右（いそは描かないので、顔の代わりに形で分ける） */
-.st-win.st-win-iso {
+.st-say.st-say-iso {
   background:
     linear-gradient(180deg, rgb(90 58 34 / 0.95), rgb(46 28 14 / 0.97)) padding-box,
     var(--q-frame) border-box;
 }
-.st-win-iso .st-name {
+.st-say-iso .st-name {
   left: auto;
   right: 16px;
 }
 /* 地の文：枠のない字幕。文は上寄せで、暗い所の上の端から少しあける（いその指摘 2026-12-14：詰まりすぎも、あけすぎもだめ）。
    文の左端と始まる高さは、枠のある窓の文にそろえる */
-.st-win.st-plain {
+.st-say.st-plain {
   bottom: 0;
   width: 100%;
   max-width: none;
@@ -687,7 +717,7 @@
   text-shadow: 0 1px 3px rgb(0 0 0 / 0.9);
 }
 /* 戦闘の画面の上では、後ろの文字が透けて重ならないように濃くする */
-.st-over .st-win.st-plain {
+.st-over .st-say.st-plain {
   background: linear-gradient(
     180deg,
     rgb(8 14 20 / 0),
@@ -696,10 +726,10 @@
   );
 }
 /* せりふ：窓の字の くっきりした影は重く見えるので、柔らかい影にする（いその決定 2026-12-14） */
-.st-win:not(.st-plain) .st-text {
+.st-say:not(.st-plain) .st-text {
   text-shadow: 0 1px 2px rgb(0 0 0 / 0.55);
 }
-.st-plain .st-next {
+.st-plain .st-cue {
   right: max(28px, calc(50% - 222px));
   bottom: calc(max(20px, env(safe-area-inset-bottom)) + 10px);
 }
@@ -733,7 +763,7 @@
   font-weight: 500;
   line-height: 1.8;
 }
-.st-next {
+.st-cue {
   position: absolute;
   right: 16px;
   bottom: 8px;
@@ -745,7 +775,7 @@
     q-fade 0.2s ease-out both;
 }
 /* 窓のない所（手紙を並べた所）の、続きの印 */
-.st-next-foot {
+.st-cue-foot {
   right: 50%;
   bottom: max(20px, env(safe-area-inset-bottom));
   width: 34px;

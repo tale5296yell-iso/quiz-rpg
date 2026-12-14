@@ -508,6 +508,7 @@ div.wh-stage {
   position: relative;
   /* 札がなくても4択の段と同じ高さを空けておく（敵・仲間・メッセージの窓の位置を動かさない。いその指摘 2026-12-11） */
   min-height: calc(2 * var(--cmd-row) + 8px);
+  container-type: size;
 }
 .next-card-hit.nc-bare {
   position: absolute;
@@ -516,7 +517,8 @@ div.wh-stage {
   align-items: flex-end;
   justify-content: flex-end;
   gap: 4px;
-  padding: 0 18px 52px 0;
+  /* 段が縮んだら、下の余白を減らして「次へ」を段の中に収める */
+  padding: 0 18px clamp(8px, 100cqh - 40px, 52px) 0;
   border: 0;
   background: transparent;
   color: #fff3c0;

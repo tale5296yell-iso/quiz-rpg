@@ -23,16 +23,18 @@ export function CloudSeaLayer({
   sea,
   before,
   parting,
-  width,
+  height,
   urls,
 }: {
   readonly sea: CloudSea | null
   /** ひらく前の雲の海（ひらいた直後だけ） */
   readonly before: CloudSea | null
   readonly parting: readonly Puff[]
-  readonly width: number
+  /** 地図の高さ（地図の幅を 1 とした単位） */
+  readonly height: number
   readonly urls: readonly string[]
 }) {
+  const down = (y: number) => `${(y / height) * 100}%`
   const puff = (p: Puff, className: string) => {
     const src = urls[p.art % Math.max(1, urls.length)]
     return src === undefined ? null : (
@@ -40,9 +42,9 @@ export function CloudSeaLayer({
         key={p.key}
         className={className}
         style={{
-          left: (p.x - p.w / 2) * width,
-          top: (p.y - p.w / PUFF_ASPECT / 2) * width,
-          width: p.w * width,
+          left: `${(p.x - p.w / 2) * 100}%`,
+          top: down(p.y - p.w / PUFF_ASPECT / 2),
+          width: `${p.w * 100}%`,
         }}
       >
         <img src={src} alt="" className={p.flip ? 'sea-flip' : ''} draggable={false} />
@@ -54,11 +56,12 @@ export function CloudSeaLayer({
       className={`sea-mist ${className}`}
       style={
         {
-          height: s.edge * width,
+          height: down(s.edge),
           ...(s.peak !== null && {
-            '--peak-x': `${s.peak[0] * width}px`,
-            '--peak-y': `${s.peak[1] * width}px`,
-            '--peak-r': `${PEAK_R * width}px`,
+            '--peak-x': `${s.peak[0] * 100}%`,
+            '--peak-y': `${(s.peak[1] / s.edge) * 100}%`,
+            '--peak-w': `${PEAK_R * 100}%`,
+            '--peak-h': `${(PEAK_R / s.edge) * 100}%`,
           }),
         } as CSSProperties
       }
@@ -72,7 +75,7 @@ export function CloudSeaLayer({
       {before === null ? null : mist(before, 'sea-mist-part')}
       {sea === null ? null : mist(sea, '')}
       {sea?.puffs.map((p) => puff(p, 'sea-puff'))}
-      {sea === null ? null : <span className="sea-far" style={{ height: sea.edge * width }} />}
+      {sea === null ? null : <span className="sea-far" style={{ height: down(sea.edge) }} />}
       {parting.map((p) => puff(p, `sea-puff ${p.x < 0.5 ? 'sea-part-l' : 'sea-part-r'}`))}
     </div>
   )

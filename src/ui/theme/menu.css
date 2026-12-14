@@ -546,6 +546,26 @@
   object-fit: cover;
   transform: scale(1.1);
 }
+/* 地図を敷く画面：絵と雲の海を、同じ形の箱に重ねて いっしょに拡大する（箱は画面をおおう大きさ） */
+.menu-bg {
+  container-type: size;
+}
+.menu-map {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(max(100cqw, 100cqh / var(--tile-h)) * 1.1);
+  aspect-ratio: 1 / var(--tile-h);
+  transform: translate(-50%, -50%);
+}
+.menu-bg .menu-map > img {
+  transform: none;
+}
+/* 背景は地図のいちばん下のタイルだけなので、下の端をそろえて、地図の全体の高さに伸ばす */
+.menu-map .sea {
+  inset: auto 0 0;
+  height: var(--sea-h);
+}
 .menu-bg::after {
   content: "";
   position: absolute;

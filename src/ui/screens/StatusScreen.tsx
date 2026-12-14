@@ -24,6 +24,7 @@ export function StatusScreen({ save, ctx, dispatch, guard }: PlayProps) {
   return (
     <MenuScreen
       catalog={ctx.content.art}
+      progress={{ areas: ctx.content.areas, save }}
       heading={say(STATUS.heading)}
       mode={mode}
       footer={

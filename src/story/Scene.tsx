@@ -101,6 +101,12 @@ const SAMPLE_STAR = { from: 0.4, to: 0.55 } as const
 const hasBox = (step: SceneStep | undefined) => step?.kind === 'talk'
 const wait = (ms: number) => new Promise<void>((resolve) => window.setTimeout(resolve, ms))
 
+/** 宙に浮く子の見た目（baseId → story.css のクラス）。ほかの子は道に立つ */
+const FLOATING: Readonly<Record<string, string>> = {
+  yorupata: 'st-mon-wing',
+  chouchin: 'st-mon-float',
+}
+
 export function Scene({
   scene,
   ctx,
@@ -417,7 +423,7 @@ export function Scene({
         {standing !== undefined && (!over || joined) ? (
           <div
             key={standing.id}
-            className={`st-mon ${joined ? 'st-mon-joined' : meeting || scene.kind === 'won' ? 'st-mon-boss' : stage === COMPANION ? 'st-mon-with' : ''} ${light === null ? '' : `st-tint-${light}`}`}
+            className={`st-mon ${joined ? 'st-mon-joined' : meeting || scene.kind === 'won' ? 'st-mon-boss' : stage === COMPANION ? 'st-mon-with' : ''} ${light === null ? '' : `st-tint-${light}`} ${FLOATING[standing.baseId] ?? ''}`}
           >
             <div
               className={[
@@ -442,7 +448,7 @@ export function Scene({
           <>
             <LetterRow letters={step.letters} mode={mode} />
             <i
-              className="st-next st-next-foot"
+              className="st-cue st-cue-foot"
               style={{ animationDelay: `${step.ms + lead}ms, ${step.ms + lead}ms` }}
               aria-hidden="true"
             >
@@ -473,7 +479,7 @@ export function Scene({
               {/* 続きの印は、文が出そろってから */}
               <i
                 key={`${index}-${revealed}`}
-                className="st-next"
+                className="st-cue"
                 style={{ animationDelay: `${typeMs + lead}ms, ${typeMs + lead}ms` }}
                 aria-hidden="true"
               >
@@ -497,7 +503,7 @@ export function Scene({
             {/* 続きの印は、文が見えてから */}
             <i
               key={`${index}-${revealed}`}
-              className="st-next"
+              className="st-cue"
               style={{ animationDelay: `${lead + (revealed ? 0 : CARD_TEXT_MS)}ms` }}
               aria-hidden="true"
             >

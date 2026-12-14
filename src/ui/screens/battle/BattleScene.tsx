@@ -25,6 +25,8 @@ type Props = {
   readonly view: BattleView
   readonly catalog: ArtCatalog
   readonly backdrop: string | undefined
+  /** 物語で決まっている部屋の絵（あれば backdrop の代わりに出す） */
+  readonly room?: string | null
   /** 背景の見せる位置（art.json の focusY。0〜1） */
   readonly focusY: number
   readonly enemyHp: number
@@ -65,6 +67,7 @@ export function BattleScene({
   view,
   catalog,
   backdrop,
+  room = null,
   focusY,
   enemyHp,
   weakness,
@@ -84,7 +87,7 @@ export function BattleScene({
     view.battle.isTutorial,
     view.battle.phase === 'won',
   )
-  const url = backdropUrl(backdrop, ART_URLS)
+  const url = room ?? backdropUrl(backdrop, ART_URLS)
   const revealing = cue?.kind === 'weaknessRevealed' || cue?.kind === 'miyaburu'
   const weaknessGlow = (cue === null && view.highlight === 'weaknessField') || revealing
   // 敵の得意（N13）：再生中は cue の値（判明の cue より先に変わらないように）

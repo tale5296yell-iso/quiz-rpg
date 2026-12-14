@@ -582,7 +582,15 @@ export function App() {
             dispatch={dispatch}
             play={story === null ? transition.dispatch : dispatchUi}
             story={story}
-            talking={storyScene !== null || held !== null}
+            // 登場の演出の途中も、この後に会話が出るなら押せないようにする（会話を飛ばすと、章の終わりも出なくなる）
+            talking={
+              storyScene !== null ||
+              held !== null ||
+              (playback.playing &&
+                story !== null &&
+                save !== null &&
+                battleScene(save, playKey(save), state.storySeenKey, story.has) !== null)
+            }
           />
         </Suspense>
       ) : null}

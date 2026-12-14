@@ -11,6 +11,9 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  /* 切り替えの拡大や光の筋が横にはみ出すと、スマホのブラウザがページの幅を広く数え、画面全体が一瞬アップになる
+     （いその指摘 2026-12-14。index.html の minimum-scale と合わせて止める） */
+  overflow-x: clip;
   background-color: #dfeec9;
 }
 

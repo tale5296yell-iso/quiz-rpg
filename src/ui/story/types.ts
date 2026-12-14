@@ -74,6 +74,8 @@ export type StoryUi = {
   readonly LetterBook: ComponentType<LetterBookProps>
   /** 笛の絵と、胸の星 */
   readonly WhistleStar: ComponentType<WhistleStarProps>
+  /** ぬしと勝負する間の、部屋の絵（話の間に夜になった ぬしだけ。なければ null で、いつもの部屋） */
+  readonly bossRoom: (areaId: string) => string | null
   /** 笛を思い出す窓の文（今の母の窓を置き換える） */
   readonly giftText: { readonly title: string; readonly line: string }
   /** 1回目の笛の結果の案内（星がまた光ったか・あと何こか） */

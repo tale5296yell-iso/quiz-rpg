@@ -20,6 +20,7 @@ import {
 } from '../../view/outcomeView.ts'
 import { canAutoNext } from '../../view/sceneView.ts'
 import { missionsNow } from '../../view/stageView.ts'
+import { afterBossTalk } from '../../view/storyView.ts'
 import { FieldWalk } from '../field/FieldWalk.tsx'
 import { type PlayProps, sendGame } from '../shared.ts'
 import { MissionToast, StageMissionsButton } from '../stage/Missions.tsx'
@@ -114,6 +115,10 @@ export function BattleScreen(props: PlayProps) {
   const win = won ? outcomeView(save, ctx) : null
   const area = ctx.index.areaById.get(view.run.areaId)
   const backdrop = battleBackdrop(area, isBoss, ctx.content.art)
+  const room =
+    isBoss && afterBossTalk(save, view.run.areaId)
+      ? (props.story?.bossRoom(view.run.areaId) ?? null)
+      : null
   const sheetOpen = state.spellMenuOpen && !playing
   const member =
     memberOpen !== null && memberOpen.seq === seq && !playing
@@ -205,6 +210,7 @@ export function BattleScreen(props: PlayProps) {
         view={view}
         catalog={ctx.content.art}
         backdrop={backdrop.name}
+        room={room}
         focusY={backdrop.focusY}
         enemyHp={enemyHp}
         weakness={weakness}

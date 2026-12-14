@@ -11,6 +11,7 @@ import { prepareBgm } from '../ui/sound/player.ts'
 import type { StoryUi } from '../ui/story/types.ts'
 import { LetterBook } from './LetterBook.tsx'
 import { MapArrival } from './MapArrival.tsx'
+import { bossRoomUrl } from './roomLight.ts'
 import { Scene } from './Scene.tsx'
 import { roadTalker, sceneSteps } from './sceneSteps.ts'
 import { WhistleStar } from './WhistleStar.tsx'
@@ -24,6 +25,7 @@ export const storyUi: StoryUi = {
   MapArrival,
   LetterBook,
   WhistleStar,
+  bossRoom: bossRoomUrl,
   giftText: { title: STORY_WHISTLE.giftTitle, line: breakSentences(STORY_WHISTLE.giftLine) },
   firstGuide: (full, need) =>
     breakSentences(full ? STORY_WHISTLE.guideFull : fill(STORY_WHISTLE.guideNeed, { n: need })),

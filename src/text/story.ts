@@ -48,7 +48,7 @@ export type StoryCue = 'paper' | 'splash' | 'glint'
 export type StoryFx = 'fall' | 'in'
 /** 場面の曲（src/ui/sound/bgm/tracks.ts の名前）。home は家の曲、title はタイトルの曲 */
 export type StoryBgm = 'home' | 'title'
-/** シシオウの部屋の天窓の光：昼 → 傾く → 日が暮れる → かがり火で明るくなる（story.css の st-light-…） */
+/** シシオウの部屋の時間：昼 → 夕方 → 夜 → かがり火の強まった夜（src/story/roomLight.ts の絵） */
 export type StoryLight = 'day' | 'late' | 'dusk' | 'lit'
 
 /** 物語の1枚絵の名前。どの絵を出すかは src/story/sceneArt.ts（まだ届いていない絵は、今ある絵で代わりをする） */
@@ -1284,7 +1284,7 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
         ),
         light: 'late',
         // 話の続く間に、天窓の光だけが暮れていく
-        pause: { ms: 1500, light: 'dusk' },
+        pause: { ms: 2600, light: 'dusk' },
       },
       {
         ...n(
@@ -1349,10 +1349,14 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
       '{待|ま}って おったぞ。{話|はなし}の {続|つづ}きも あるが……まずは、{勝負|しょうぶ}の {続|つづ}きじゃ！',
     ),
     after: [
-      by(
-        'shishiou',
-        'まいった、{見事|みごと}じゃ。ほれ、{次|つぎ}の {土地|とち}の {地図|ちず}じゃぞ。{今度|こんど}は、{海|うみ}の {向|む}こうの {島|しま}じゃ。',
-      ),
+      {
+        ...by(
+          'shishiou',
+          'まいった、{見事|みごと}じゃ。ほれ、{次|つぎ}の {土地|とち}の {地図|ちず}じゃぞ。{今度|こんど}は、{海|うみ}の {向|む}こうの {島|しま}じゃ。',
+        ),
+        // 話が夜まで続いたので、勝った後も夜の部屋
+        light: 'lit',
+      },
       n(
         '{三枚目|さんまいめ}を {並|なら}べると、{道|みち}が また {少|すこ}し、てっぺんの ほうへ のびた。',
       ),

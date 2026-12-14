@@ -11,8 +11,9 @@ import type { StoryArt } from '../text/story.ts'
 import { backdropUrl, battleBackdrop } from '../ui/view/artView.ts'
 import type { StoryScene } from '../ui/view/storyView.ts'
 import { RoadWalk } from './RoadWalk.tsx'
+import { ROOM_LAYERS, roomShown } from './roomLight.ts'
 import { STORY_ART } from './sceneArt.ts'
-import { artOf, dawnLevel, type SceneStep } from './sceneSteps.ts'
+import { artOf, dawnLevel, lightOf, type SceneStep } from './sceneSteps.ts'
 import { type Box, viewTransform } from './storyViews.ts'
 
 type Props = {
@@ -67,6 +68,7 @@ function Picture({
   const picture = art === null ? null : STORY_ART[art]
   const focus = [picture?.focusX ?? 50, picture?.focusY ?? 50] as const
   const bg = backgroundOf(scene, art, ctx)
+  const light = lightOf(steps, index)
   return (
     <div
       className={`st-bg ${picture === null ? '' : 'st-page'} ${picture?.url === null && picture.night === true ? 'st-night' : ''}`}
@@ -96,6 +98,17 @@ function Picture({
               }
             />
           </div>
+          {light === null
+            ? null
+            : ROOM_LAYERS.map(({ url, from }) => (
+                <img
+                  key={from}
+                  className={`st-room ${roomShown(from, light) ? 'st-room-on' : ''}`}
+                  src={url}
+                  alt=""
+                  draggable={false}
+                />
+              ))}
         </>
       )}
     </div>
@@ -120,7 +133,8 @@ export function pictureUrl(
   ctx: GameContext,
 ): string | null {
   if (step === undefined || step.kind === 'card') return null
-  if (scene.kind === 'tutorial' || scene.kind === 'boss' || scene.kind === 'road') return null
+  if (scene.kind === 'tutorial' || scene.kind === 'road') return null
+  if (scene.kind === 'boss' && !scene.first) return null
   return backgroundOf(scene, artOf(step), ctx)
 }
 
@@ -131,8 +145,8 @@ function backgroundOf(scene: StoryScene, art: StoryArt | null, ctx: GameContext)
   const area =
     scene.kind === 'whistle' ? ctx.content.areas[0] : ctx.index.areaById.get(scene.areaId)
   if (area === undefined) return null
-  // 勝った後は、戦っていた ぬしの部屋のまま
-  if (scene.kind === 'won')
+  // ぬしの前と勝った後は、ぬしの部屋
+  if (scene.kind === 'won' || scene.kind === 'boss')
     return backdropUrl(battleBackdrop(area, true, ctx.content.art).name, ART_URLS)
   return backdropUrl(stageAt(area, 0)?.fields?.[0], ART_URLS)
 }

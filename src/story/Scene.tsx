@@ -111,7 +111,10 @@ export function Scene({
   const reduced = useReducedMotion()
   const screen = useScreenSize()
   const steps = sceneSteps(scene)
-  const over = scene.kind === 'tutorial' || scene.kind === 'boss'
+  // 戦闘の画面の上に窓だけを重ねるのは、知恵比べと、ぬしの前の2回目から（1窓）。
+  // ぬしと初めて話すときは、ぬしの部屋だけを見せる（いその決定 2026-12-14。どの ぬしも）
+  const meeting = scene.kind === 'boss' && scene.first
+  const over = scene.kind === 'tutorial' || (scene.kind === 'boss' && !scene.first)
   const [shown, setShown] = useState<Shown>(() => {
     const index = seenArt === undefined ? 0 : resumeIndex(steps, seenArt)
     const first = steps[index]?.kind === 'card' ? 'card' : over ? 'over' : 'full'
@@ -332,7 +335,7 @@ export function Scene({
   const parting = leaving && scene.kind !== 'prologue'
   // 仲間になったばかりの子は、戦闘の画面ではもう仲間の帯へ移っている。会話の間は、相手のいた所に立たせておく
   const joined = scene.kind === 'tutorial' && scene.part === 'after'
-  const light = over ? lightOf(steps, index) : null
+  const light = lightOf(steps, index)
   return (
     <>
       <div
@@ -378,17 +381,11 @@ export function Scene({
                 />
               ),
             )}
-        {light === null ? null : (
-          <div className={`st-light st-light-${light}`} aria-hidden="true">
-            <i className="st-light-shade" />
-            <i className="st-light-beam" />
-          </div>
-        )}
         {fx === null ? null : <ShardFall fx={fx} star={star} />}
         {standing !== undefined && (!over || joined) ? (
           <div
             key={standing.id}
-            className={`st-mon ${joined ? 'st-mon-joined' : scene.kind === 'won' ? 'st-mon-boss' : stage === COMPANION ? 'st-mon-with' : ''}`}
+            className={`st-mon ${joined ? 'st-mon-joined' : meeting || scene.kind === 'won' ? 'st-mon-boss' : stage === COMPANION ? 'st-mon-with' : ''} ${light === null ? '' : `st-tint-${light}`}`}
           >
             <div
               className={[

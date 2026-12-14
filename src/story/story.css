@@ -177,53 +177,31 @@
 .st-veil-black {
   background: #0b151c;
 }
-/* シシオウの部屋：天窓から落ちる光が、話の間に横へ動いて消え、部屋が夕方の色に暗くなる */
-.st-light,
-.st-light i {
+/* ぬしの部屋の時間：昼の絵の上に、夕方・夜・かがり火の強まった夜の絵を重ね、ゆっくり溶かす（roomLight.ts） */
+.st-bg .st-room {
   position: absolute;
   inset: 0;
-  pointer-events: none;
-}
-.st-light {
-  overflow: hidden;
-}
-.st-light .st-light-shade {
-  background: linear-gradient(rgb(40 20 50 / 0.72), rgb(70 28 22 / 0.6) 45%, rgb(20 10 24 / 0.5));
   opacity: 0;
-  transition: opacity 4.5s ease-in-out;
+  transition: opacity 2.4s ease-in-out;
 }
-.st-light .st-light-beam {
-  inset: -6% auto 52% 50%;
-  width: 40%;
-  margin-left: -20%;
-  mask-image: linear-gradient(#000 45%, transparent);
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgb(255 236 178 / 0.42) 35%,
-    rgb(255 240 196 / 0.42) 65%,
-    transparent
-  );
-  transform: translateX(-72%) skewX(-12deg);
-  transition:
-    transform 5s ease-in-out,
-    opacity 4s ease-in-out;
-}
-.st-light-late .st-light-shade {
-  opacity: 0.3;
-}
-.st-light-late .st-light-beam {
-  transform: translateX(0) skewX(0deg);
-}
-.st-light-dusk .st-light-shade {
+.st-bg .st-room-on {
   opacity: 1;
 }
-.st-light-dusk .st-light-beam {
-  opacity: 0;
-  transform: translateX(86%) skewX(16deg);
+/* 立っている ぬしにも、部屋の色をうっすらのせる（白く光る層を使う。形は絵に沿って抜ける） */
+.st-mon .monster-art-flash {
+  transition: opacity 2.4s ease-in-out;
 }
-.st-light-lit .st-light-beam {
-  opacity: 0;
+.st-tint-late .monster-art-flash {
+  background: linear-gradient(rgb(255 150 70), rgb(150 60 30));
+  opacity: 0.2;
+}
+.st-tint-dusk .monster-art-flash {
+  background: linear-gradient(rgb(38 50 130), rgb(24 26 80) 70%, rgb(120 66 30));
+  opacity: 0.34;
+}
+.st-tint-lit .monster-art-flash {
+  background: linear-gradient(rgb(38 50 130), rgb(90 50 40) 70%, rgb(190 100 30));
+  opacity: 0.26;
 }
 /* 丘で光を見上げた後に出す、ゲームの題（山の頂上の光は隠さず、ふもとの雲に重ねる。いその指摘 2026-12-14「もう少し上に」） */
 .st-title {
@@ -394,12 +372,11 @@
   --mon-w: min(37%, 176px);
   animation: st-in 0.35s ease-out var(--wait, 0ms) both;
 }
-/* ぬしは大きく立たせ、足もとは会話の窓の後ろへ（戦闘の画面と同じ見せ方） */
+/* ぬし：道の子より大きく、足もとと部屋の様子が見える大きさ（いそが写真で選んだ。2026-12-14。前の75%） */
 .st-mon-boss {
-  bottom: calc(max(20px, env(safe-area-inset-bottom)) + 150px);
-  width: min(100%, 460px);
-  height: min(56%, 480px);
-  margin-left: calc(min(100%, 460px) / -2);
+  --mon-w: min(75%, 345px);
+  bottom: calc(max(20px, env(safe-area-inset-bottom)) + 186px);
+  height: min(42%, 360px);
 }
 .st-mon-joined {
   bottom: 54%;

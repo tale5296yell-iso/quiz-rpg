@@ -80,6 +80,16 @@ export function prologueScene(save: Save, has: HasScene): StoryScene | null {
   return !seen(save, scene) && has(scene) ? scene : null
 }
 
+/**
+ * ぬしとの初めての話が夜まで続いた後か（その勝負に勝つまで、部屋を夜のままにする）。
+ * もう勝っている ぬしと戦い直すときは、いつもの部屋
+ */
+export function afterBossTalk(save: Save, areaId: string): boolean {
+  const cleared = save.progress.clearedAreaIds.includes(areaId)
+  const justCleared = save.events.some((e) => e.type === 'areaCleared' && e.firstClear)
+  return save.tutorial.seenTips.includes(bossTip(areaId)) && (!cleared || justCleared)
+}
+
 /** A エリアの入り口（ステージ一覧を開いたとき、まだ遊んでいないエリアなら） */
 export function entryScene(save: Save, areaId: string, has: HasScene): StoryScene | null {
   const scene: StoryScene = { kind: 'entry', areaId }

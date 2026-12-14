@@ -3,6 +3,7 @@
 import { describe, expect, it } from 'vitest'
 import { fixtureContext } from '../../tests/fixtures/content.ts'
 import { act, battleOf, enter, fresh, veteran } from '../../tests/fixtures/play.ts'
+import { companionInfo } from '../game/party.ts'
 import { atClear, clearStage, winFight } from './debugOps.ts'
 
 const ctx = fixtureContext()
@@ -14,6 +15,11 @@ describe('この 勝負に 勝つ', () => {
     expect(battleOf(won).phase).toBe('won')
     expect(won.run?.defeatedCount).toBe(1)
     expect(winFight(won, ctx)).toBe(won)
+  })
+  it('仲間の HP は、それぞれの最大を超えない', () => {
+    const won = winFight(enter(veteran(), ctx), ctx)
+    for (const m of won.run?.members ?? [])
+      expect(m.hp).toBeLessThanOrEqual(companionInfo(won, m.id, ctx)?.maxHp ?? 0)
   })
 })
 

@@ -5,6 +5,7 @@
 import type { Save } from '../data/saveSchema.ts'
 import type { Area } from '../data/schema.ts'
 import type { GameContext } from '../game/context.ts'
+import { companionInfo } from '../game/party.ts'
 import { type ActionBody, step } from '../game/run.ts'
 import {
   areaMonsterIds,
@@ -26,6 +27,16 @@ export function setMembersHp(save: Save, hp: number): Save {
     ...save,
     run: { ...run, members: run.members.map((m) => (m.hp === 0 ? m : { ...m, hp })) },
   }
+}
+
+/** つれている仲間を、それぞれの最大 HP まで元気にする（気絶している子は そのまま） */
+function healMembers(save: Save, ctx: GameContext): Save {
+  const run = save.run
+  if (run === null) return save
+  const members = run.members.map((m) =>
+    m.hp === 0 ? m : { ...m, hp: companionInfo(save, m.id, ctx)?.maxHp ?? m.hp },
+  )
+  return { ...save, run: { ...run, members } }
 }
 
 /** 仲間のスキルと いそ の スキルの待ちを 0 にする（スキルの演出を確かめる。M19 の D16） */
@@ -103,8 +114,7 @@ function playOn(save: Save, ctx: GameContext, stop: (save: Save) => boolean): Sa
   for (let i = 0; i < MAX_MOVES; i++) {
     const body = winningMove(now)
     if (body === null) return now
-    const hp = Math.max(...(now.run?.members.map((m) => m.hp) ?? [0]), 1)
-    const next = step(setMembersHp(now, hp), { ...body, seq: now.eventSeq }, ctx)
+    const next = step(healMembers(now, ctx), { ...body, seq: now.eventSeq }, ctx)
     if (next.eventSeq === now.eventSeq) return now
     now = next
     if (stop(now)) return now

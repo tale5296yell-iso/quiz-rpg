@@ -18,6 +18,7 @@ import { lastStageIndex } from '../../game/stages.ts'
 import { appReducer } from '../state/appReducer.ts'
 import { currentSave, playKey } from '../state/appState.ts'
 import {
+  afterBossTalk,
   battleScene,
   endingScene,
   entryScene,
@@ -193,6 +194,27 @@ describe('戦闘の上の場面（キノコン・D）', () => {
       progress: { ...boss.progress, clearedAreaIds: ['forest'] },
     }
     expect(scene(cleared)).toMatchObject({ first: false, cleared: true })
+  })
+  it('部屋が夜のままなのは、ぬしの話を聞いてから、はじめて勝った直後まで', () => {
+    const boss = act(toBossGate(veteran(5000), ctx), { type: 'advance' }, ctx)
+    const told = withTips(boss, ['story:forest:boss'])
+    expect([afterBossTalk(boss, 'forest'), afterBossTalk(told, 'forest')]).toEqual([false, true])
+    const progress = { ...told.progress, clearedAreaIds: ['forest'] }
+    expect(afterBossTalk({ ...told, progress }, 'forest')).toBe(false)
+    const justWon: Save = {
+      ...told,
+      progress,
+      events: [
+        {
+          type: 'areaCleared',
+          areaId: 'forest',
+          firstClear: true,
+          newRecords: [],
+          newMissions: [],
+        },
+      ],
+    }
+    expect(afterBossTalk(justWon, 'forest')).toBe(true)
   })
   it('run がなければ出さない', () => {
     expect(scene(veteran())).toBeNull()

@@ -6,6 +6,7 @@ import { STORY_CHAPTERS, type StoryView } from '../text/story.ts'
 import type { StoryScene } from '../ui/view/storyView.ts'
 import { glueRuby, storyText } from './glue.ts'
 import { HANDS, handLines, letterGlyphs } from './handwriting.ts'
+import { roomShown } from './roomLight.ts'
 import { faceOf } from './sceneArt.ts'
 import {
   artKey,
@@ -146,6 +147,13 @@ describe('音と光', () => {
       stop + 3,
     ])
     expect(lightOf(sceneSteps({ kind: 'boss', areaId: 'forest', first: true }), 0)).toBeNull()
+    // 勝った後も、夜の部屋のまま
+    expect(lightOf(sceneSteps({ kind: 'won', areaId: 'ruins' }), 0)).toBe('lit')
+    expect((['late', 'dusk', 'lit'] as const).map((from) => roomShown(from, 'dusk'))).toEqual([
+      true,
+      true,
+      false,
+    ])
   })
   it('春の朝は白い光に消えて、次の暗い画面へ。章の終わりは、どれも色に消えて終わる', () => {
     const steps = sceneSteps({ kind: 'prologue' })

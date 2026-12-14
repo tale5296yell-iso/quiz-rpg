@@ -60,6 +60,8 @@ export type LetterBookProps = {
 export type StoryUi = {
   /** プロローグの曲を先に作っておく（プレイヤーを作る画面で呼ぶ） */
   readonly prepare: () => void
+  /** ぬしと初めて話す曲を先に作っておく（戦闘の間に呼ぶ） */
+  readonly prepareMeet: () => void
   /** その場面の文があるか（なければ場面を出さない） */
   readonly has: (scene: StoryScene) => boolean
   /** 道中で話すモンスター（その子を最初の相手にし、勝った後に話す） */
@@ -80,8 +82,8 @@ export type StoryUi = {
   readonly giftText: { readonly title: string; readonly line: string }
   /** 1回目の笛の結果の案内（星がまた光ったか・あと何こか） */
   readonly firstGuide: (full: boolean, need: number) => string
-  /** はじめてのクリアの窓に足す1行（なければ null） */
-  readonly mapLine: (areaId: string) => string | null
+  /** はじめてのクリアの後、地図の上の札の見出しとボタン（もらった地図をつなげる。なければ null） */
+  readonly mapCard: (areaId: string) => { readonly title: string; readonly button: string } | null
   /** 図鑑の「お父さんの書き込み」（なければ null） */
   readonly zukanNote: (baseId: string) => string | null
   /** 画面の小さな見出し */

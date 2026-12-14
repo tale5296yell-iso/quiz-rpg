@@ -43,7 +43,7 @@ export default function ArtGallery({ ctx }: Props) {
         <div className="flex flex-wrap gap-2">
           {toggle('止める', still, setStill)}
           {toggle('座標を 重ねる', guides, setGuides)}
-          {toggle('やられた顔', defeated, setDefeated)}
+          {toggle('負けを認めた顔', defeated, setDefeated)}
         </div>
 
         {ctx.content.monsters.map((monster) => {

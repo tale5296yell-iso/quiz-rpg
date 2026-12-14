@@ -104,7 +104,7 @@
       "base": "kumagon.jpg",
       "blink": "kumagon-blink.jpg",
       "noarms": "kumagon-noarms.jpg",
-      "defeated": "kumagon-defeated.png",
+      "defeated": "kumagon-yield.jpg",
       "crop": [
         198,
         162,
@@ -124,7 +124,7 @@
     { "set": "chouchin", "base": "zako-cave-3.jpg", "blink": "zako-cave-3-blink.jpg", "clipX": [1890, 2720], "crop": [1886, 452, 769, 641] },
     { "set": "yotsuban", "base": "rare-sheet.jpg", "blink": "rare-sheet-blink.jpg", "clipX": [0, 884], "crop": [127, 288, 674, 940], "glow": "#ffe296" },
     { "set": "shinjun", "base": "rare-sheet.jpg", "blink": "rare-sheet-blink.jpg", "clipX": [884, 1822], "crop": [952, 342, 820, 899], "glow": "#ffe296" },
-    { "set": "eigon", "base": "eigon.jpg", "blink": "eigon-blink.jpg", "defeated": "eigon-defeated.jpg", "rotate": -10, "crop": [303, 346, 1748, 1651], "maxSize": 800 },
+    { "set": "eigon", "base": "eigon.jpg", "blink": "eigon-blink.jpg", "defeated": "eigon-yield.jpg", "rotate": -10, "crop": [303, 346, 1748, 1651], "maxSize": 800 },
     { "set": "togepon", "base": "zako-ruins-1.png", "blink": "zako-ruins-1-blink.jpg", "clipX": [0, 905], "crop": [92, 341, 741, 893] },
     { "set": "sunapyon", "base": "zako-ruins-1.png", "blink": "zako-ruins-1-blink.jpg", "clipX": [905, 1779], "crop": [978, 283, 783, 966] },
     { "set": "korogashi", "base": "zako-ruins-1.png", "blink": "zako-ruins-1-blink.jpg", "clipX": [1779, 2720], "crop": [1797, 364, 832, 869] },
@@ -138,7 +138,7 @@
     { "set": "training1", "base": "training1.jpg", "blink": "training1-blink.jpg", "crop": [510, 503, 1038, 1288], "glow": "#ffe296" },
     { "set": "training2", "base": "training2.jpg", "blink": "training2-blink.jpg", "crop": [262, 232, 1558, 1662], "glow": "#ffe296" },
     { "set": "training3", "base": "training3.jpg", "blink": "training3-blink.jpg", "crop": [95, 207, 1861, 1686], "glow": "#ffe296" },
-    { "set": "shishiou", "base": "shishiou-v2.jpg", "blink": "shishiou-v2-blink.jpg", "defeated": "shishiou-v2-defeated.jpg", "crop": [44, 138, 1943, 1849], "maxSize": 800 }
+    { "set": "shishiou", "base": "shishiou-v2.jpg", "blink": "shishiou-v2-blink.jpg", "defeated": "shishiou-v2-yield.jpg", "crop": [44, 138, 1943, 1849], "maxSize": 800 }
   ],
   "backdrops": [
     { "name": "ruins-battle", "raw": "bg-battle-ruins.jpg" },

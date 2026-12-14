@@ -288,6 +288,8 @@ export function App() {
   // プレイヤーを作る間に、プロローグの曲を用意しておく（M22）
   useEffect(() => {
     if (screen === 'create') story?.prepare()
+    // ぬしと初めて会う所で曲を待たせない
+    if (screen === 'battle') story?.prepareMeet()
   }, [story, screen])
   // 呼び笛（M20 の D7・D9）：結果がまだ見られていなければ演出を重ねる。地図・ステージ一覧では、1回目の笛の窓
   const whistle =

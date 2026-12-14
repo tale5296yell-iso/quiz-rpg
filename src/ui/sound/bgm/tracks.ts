@@ -16,6 +16,7 @@ export const TRACK_IDS = [
   'boss',
   'clear',
   'home',
+  'meet',
 ] as const
 export type TrackId = (typeof TRACK_IDS)[number]
 
@@ -642,6 +643,84 @@ const HOME: TrackDef = {
   ],
 }
 
+// ---- 対面：ぬしと初めて会って話す間（M22。ニ短調・84bpm。いそが3案から選んだ 2026-12-14）。
+// ボスの曲の旋律の型と調を、半分の速さで低いホルンに置く（同じ旋律が、勝負の始まりで激しくなる）。前奏の1小節は
+// ホルンの呼びかけと遠いティンパニ。後半は木管とハープで温かくし、昔話を受ける。会話を読む邪魔をしないよう、太鼓の刻みはない ----
+const MEET_FIRST_PROG = 'Dm | Dm | Bb | C | Dm | Gm | Eb | A'
+const MEET_SECOND_PROG = 'F | C | Gm | Dm | Bb | C | Dm | A'
+const MEET_PROG = joinParts('Dm', MEET_FIRST_PROG, MEET_SECOND_PROG)
+const MEET_FIRST = joinParts(
+  'D4 - - D4 F4 - A4 -',
+  'C#5 - D5 - A4 - - -',
+  'Bb4 - A4 - G4 - F4 -',
+  'E4 - - - G4 - - -',
+  'D4 - - D4 F4 - A4 -',
+  'D5 - C5 - Bb4 - G4 -',
+  'G4 - - - Bb4 - - -',
+  'A4 - - - - - . .',
+)
+const MEET_SECOND = joinParts(
+  'C5 - - A4 F5 - - -',
+  'E5 - - D5 C5 - - -',
+  'D5 - - Bb4 G4 - Bb4 -',
+  'A4 - - - - - . .',
+  'F5 - - D5 Bb4 - D5 -',
+  'E5 - - - G5 - - -',
+  'F5 - E5 - D5 - A4 -',
+  'C#5 - - - E5 - . .',
+)
+const MEET: TrackDef = {
+  bpm: 84,
+  // ホルンの呼びかけを、頭の音から聞かせる
+  fadeIn: 0.05,
+  afterPrevious: true,
+  level: 0.75,
+  stepsPerBar: S,
+  bars: 17,
+  introBars: 1,
+  parts: [
+    { inst: 'horn', gain: 0.46, notes: joinParts('D4 - - - A4 - - -', MEET_FIRST, rest(8, S)) },
+    { inst: 'oboe', gain: 0.36, notes: joinParts(rest(9, S), MEET_SECOND) },
+    { inst: 'horn', gain: 0.2, notes: joinParts(rest(9, S), transpose(MEET_SECOND, -12)) },
+    { inst: 'strings', gain: 0.17, notes: chordPart(MEET_PROG, S, 'chord - - - - - - -', 3) },
+    {
+      inst: 'pizz',
+      gain: 0.3,
+      notes: joinParts(
+        rest(1, S),
+        chordPart(joinParts(MEET_FIRST_PROG, MEET_SECOND_PROG), S, '1 . 5 . 8 . 5 .', 2),
+      ),
+    },
+    {
+      inst: 'harp',
+      gain: 0.15,
+      notes: joinParts(rest(9, S), chordPart(MEET_SECOND_PROG, S, '1 5 8 10 12 10 8 5', 3)),
+    },
+    { inst: 'bass', gain: 0.34, notes: chordPart(MEET_PROG, S, '1 - - - - - - -', 2) },
+    {
+      inst: 'timpani',
+      gain: 0.3,
+      notes: joinParts(
+        'D2 . . D2 D2 . D2 D2',
+        'D2 . . D2 . . . .',
+        'D2 . . D2 . . . .',
+        'Bb1 . . Bb1 . . . .',
+        'C2 . . C2 . . . .',
+        'D2 . . D2 . . . .',
+        'G1 . . G1 . . . .',
+        'Eb2 . . Eb2 . . . .',
+        'A1 . . . A1 . A1 A1',
+        'F2 . . . . . . .',
+        rest(3, S),
+        'Bb1 . . . . . . .',
+        'C2 . . . . . . .',
+        'D2 . . D2 . . . .',
+        'A1 . . . A1 . A1 A1',
+      ),
+    },
+  ],
+}
+
 /** 同じ1小節を n 回くり返す */
 function repeatBar(bar: string, bars: number): string {
   return Array.from({ length: bars }, () => bar).join(' | ')
@@ -657,6 +736,7 @@ export const TRACKS: Readonly<Record<TrackId, TrackDef>> = {
   boss: BOSS,
   clear: CLEAR,
   home: HOME,
+  meet: MEET,
 }
 
 /** エリアの曲（エリアの ID から引く。森以外のエリアは、そのエリアを作るときに足す） */
@@ -678,4 +758,5 @@ export const NEXT_TRACKS: Readonly<Record<TrackId, readonly TrackId[]>> = {
   boss: ['clear'],
   clear: [],
   home: [],
+  meet: ['boss'],
 }

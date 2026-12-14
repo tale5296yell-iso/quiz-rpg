@@ -30,6 +30,7 @@ const pages = (key: string, list: readonly StoryPage[]): Item[] =>
 const LABEL_KIND: Partial<Record<keyof typeof STORY_LABEL, TextKind>> = {
   nextLetter: 'bubble',
   letterGot: 'bubble',
+  mapTitle: 'bubble',
 }
 const ITEMS: readonly Item[] = [
   ...pages('prologue', PROLOGUE),
@@ -43,7 +44,6 @@ const ITEMS: readonly Item[] = [
     ...talk(`${id}.bossAgain`, c.bossAgain === undefined ? [] : [c.bossAgain]),
     ...talk(`${id}.after`, c.after),
     ...pages(`${id}.ending`, c.ending),
-    { key: `${id}.map`, kind: 'bubble' as const, text: c.map },
     ...c.letter.lines.map((text, i) => ({
       key: `${id}.letter.${i}`,
       kind: 'letter' as const,

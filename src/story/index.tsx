@@ -18,6 +18,7 @@ import { WhistleStar } from './WhistleStar.tsx'
 
 export const storyUi: StoryUi = {
   prepare: () => prepareBgm('home'),
+  prepareMeet: () => prepareBgm('meet'),
   has: (scene) => sceneSteps(scene).length > 0,
   talker: roadTalker,
   hasLetter: (areaId) => STORY_CHAPTERS[areaId] !== undefined,
@@ -29,7 +30,10 @@ export const storyUi: StoryUi = {
   giftText: { title: STORY_WHISTLE.giftTitle, line: breakSentences(STORY_WHISTLE.giftLine) },
   firstGuide: (full, need) =>
     breakSentences(full ? STORY_WHISTLE.guideFull : fill(STORY_WHISTLE.guideNeed, { n: need })),
-  mapLine: (areaId) => STORY_CHAPTERS[areaId]?.map ?? null,
+  mapCard: (areaId) =>
+    STORY_CHAPTERS[areaId] === undefined
+      ? null
+      : { title: STORY_LABEL.mapTitle, button: STORY_LABEL.mapButton },
   zukanNote: (baseId) => STORY_ZUKAN[baseId] ?? null,
   labels: {
     zukanNote: STORY_LABEL.zukanNote,

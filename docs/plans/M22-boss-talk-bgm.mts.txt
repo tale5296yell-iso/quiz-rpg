@@ -1,0 +1,72 @@
+// ぬしと初めて会う会話の曲：試聴の案
+import fs from 'node:fs'
+const R = 'file:///C:/dev/quiz-rpg/src/ui/sound/bgm/'
+const { chordPart, joinParts, parsePart, transpose, chordIntervals, progressionSteps } = await import(R + 'score.ts')
+const { synthesize, BGM_SAMPLE_RATE } = await import(R + 'synth.ts')
+const { TRACKS, introSeconds, totalSeconds } = await import(R + 'tracks.ts')
+const { INSTRUMENTS } = await import(R + 'instruments.ts')
+const rep = (b: string, n: number) => Array(n).fill(b).join(' | ')
+const rest = (n: number) => rep('. . . . . . . .', n)
+const S = 8
+
+// A ぬしの風格：ボス戦の旋律を半分の速さで。前半は低いホルンと心臓のような太鼓、後半は木管で温かく
+const AP = 'Dm | Dm | Bb | C | Dm | Gm | Eb | A | F | C | Gm | Dm | Bb | C | Dm | A'
+const A1 = joinParts(
+  'D4 - - D4 F4 - A4 -', 'C#5 - D5 - A4 - - -', 'Bb4 - A4 - G4 - F4 -', 'E4 - - - G4 - - -',
+  'D4 - - D4 F4 - A4 -', 'D5 - C5 - Bb4 - G4 -', 'G4 - - - Bb4 - - -', 'A4 - - - - - . .')
+const A2 = joinParts(
+  'C5 - - A4 F5 - - -', 'E5 - - D5 C5 - - -', 'D5 - - Bb4 G4 - Bb4 -', 'A4 - - - - - . .',
+  'F5 - - D5 Bb4 - D5 -', 'E5 - - - G5 - - -', 'F5 - E5 - D5 - A4 -', 'C#5 - - - E5 - . .')
+const a = { bpm: 84, stepsPerBar: S, bars: 17, introBars: 1, level: 0.75, fadeIn: 0.05, afterPrevious: true, parts: [
+  { inst: 'horn', gain: 0.46, notes: joinParts('D4 - - - A4 - - -', A1, rest(8)) },
+  { inst: 'oboe', gain: 0.36, notes: joinParts(rest(9), A2) },
+  { inst: 'horn', gain: 0.2, notes: joinParts(rest(9), transpose(A2, -12)) },
+  { inst: 'strings', gain: 0.17, notes: chordPart('Dm | ' + AP, S, 'chord - - - - - - -', 3) },
+  { inst: 'pizz', gain: 0.3, notes: joinParts(rest(1), chordPart(AP, S, '1 . 5 . 8 . 5 .', 2)) },
+  { inst: 'harp', gain: 0.15, notes: joinParts(rest(9), chordPart('F | C | Gm | Dm | Bb | C | Dm | A', S, '1 5 8 10 12 10 8 5', 3)) },
+  { inst: 'bass', gain: 0.34, notes: chordPart('Dm | ' + AP, S, '1 - - - - - - -', 2) },
+  { inst: 'timpani', gain: 0.3, notes: joinParts('D2 . . D2 D2 . D2 D2', rep('D2 . . D2 . . . .', 2), 'Bb1 . . Bb1 . . . .', 'C2 . . C2 . . . .', rep('D2 . . D2 . . . .', 1), 'G1 . . G1 . . . .', 'Eb2 . . Eb2 . . . .', 'A1 . . . A1 . A1 A1', 'F2 . . . . . . .', rest(3), 'Bb1 . . . . . . .', 'C2 . . . . . . .', 'D2 . . D2 . . . .', 'A1 . . . A1 . A1 A1') },
+] }
+
+// B 知恵者の間：ハープとチェレスタの静かな不思議さ。太鼓なし
+const BP = 'Am | F | Am | E | Dm | Bb | Esus4 | E | Am | C | F | Dm | Bb | Dm | Esus4 | E'
+const b = { bpm: 76, stepsPerBar: S, bars: 16, level: 0.65, fadeIn: 0.8, afterPrevious: true, parts: [
+  { inst: 'oboe', gain: 0.4, notes: joinParts(
+    'E4 - - - A4 - B4 -', 'C5 - - - A4 - - -', 'E5 - - D5 C5 - A4 -', 'B4 - - - G#4 - - -',
+    'A4 - - - D5 - E5 -', 'F5 - - - D5 - - -', 'E5 - - D5 B4 - A4 -', 'G#4 - - - - - . .',
+    'E5 - - - A5 - G5 -', 'E5 - - D5 C5 - - -', 'A4 - - C5 F5 - E5 -', 'D5 - - - A4 - - -',
+    'D5 - - - F5 - - -', 'A5 - - G5 F5 - D5 -', 'E5 - - - A4 - B4 -', 'G#4 - - - - - . .') },
+  { inst: 'celesta', gain: 0.2, notes: rep('. . . . E6 . A5 . | . . . . . . C6 . | . . . . E6 . C6 . | . . . . . . B5 . | . . . . F6 . D6 . | . . . . . . F6 . | . . . . B5 . E6 . | . . . . . . G#5 .', 2) },
+  { inst: 'harp', gain: 0.24, notes: chordPart(BP, S, '1 5 8 10 12 10 8 5', 2) },
+  { inst: 'strings', gain: 0.16, notes: chordPart(BP, S, 'chord - - - - - - -', 3) },
+  { inst: 'bass', gain: 0.3, notes: chordPart(BP, S, '1 - - - - - - -', 2) },
+] }
+
+// C 好敵手あらわる：胸を張った、少しおどけた行進
+const CP = 'F | F | Bb | C | Dm | Gm | C | C7 | F | A7 | Dm | Bb | Gm | C | F | C'
+const c = { bpm: 100, stepsPerBar: S, bars: 17, introBars: 1, level: 0.75, fadeIn: 0.05, afterPrevious: true, parts: [
+  { inst: 'horn', gain: 0.44, notes: joinParts('C4 - C4 - F4 - A4 -',
+    'C4 - F4 - A4 - - G4', 'A4 - C5 - A4 - - -', 'D5 - - C5 Bb4 - F4 -', 'G4 - - - E4 - - -',
+    'D4 - F4 - A4 - - G4', 'Bb4 - D5 - Bb4 - G4 -', 'C5 - - Bb4 G4 - E4 -', 'G4 - - - - - . .', rest(8)) },
+  { inst: 'oboe', gain: 0.38, notes: joinParts(rest(9),
+    'A4 - C5 - F5 - - E5', 'E5 - C#5 - A4 - - -', 'D5 - - E5 F5 - D5 -', 'D5 - - - Bb4 - - -',
+    'G4 - Bb4 - D5 - - C5', 'Bb4 - G4 - E4 - G4 -', 'F4 - A4 - C5 - - A4', 'G4 - - - E4 - . .') },
+  { inst: 'pizz', gain: 0.36, notes: chordPart('F | ' + CP, S, '1 . 5 3 8 . 5 .', 2) },
+  { inst: 'cello', gain: 0.16, notes: chordPart('F | ' + CP, S, '1 . . . 5 . . .', 2) },
+  { inst: 'strings', gain: 0.1, notes: chordPart('F | ' + CP, S, 'chord - - - - - - -', 3) },
+  { inst: 'timpani', gain: 0.2, notes: joinParts('C2 . . . C2 . C2 C2', rep('F1 . . . . . . .', 16).replace(/F1/g, 'F2')) .replace(/F2 \. \. \. \. \. \. \./g, '. . . . . . . .') },
+  { inst: 'drums', gain: 0.16, notes: rep('k . h . s . h s', 17) },
+] }
+
+const wav = (x: Float32Array) => { const b = Buffer.alloc(44 + x.length * 2); b.write('RIFF', 0); b.writeUInt32LE(36 + x.length * 2, 4); b.write('WAVEfmt ', 8); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22); b.writeUInt32LE(BGM_SAMPLE_RATE, 24); b.writeUInt32LE(BGM_SAMPLE_RATE * 2, 28); b.writeUInt16LE(2, 32); b.writeUInt16LE(16, 34); b.write('data', 36); b.writeUInt32LE(x.length * 2, 40); x.forEach((v, i) => b.writeInt16LE(Math.round(Math.max(-1, Math.min(1, v)) * 32767), 44 + i * 2)); return b }
+const prog: Record<string, string> = { a: 'Dm | ' + AP, b: BP, c: 'F | ' + CP }
+const all: Record<string, any> = { a, b, c, cave: TRACKS.cave, boss: TRACKS.boss }
+const meta: Record<string, number[]> = {}
+for (const [id, t] of Object.entries(all)) {
+  for (const p of t.parts) { const n = parsePart(p.notes, t.stepsPerBar).steps; if (n !== t.bars * t.stepsPerBar) console.log('長さ違い', id, p.inst, n) }
+  if (prog[id]) { const ch = progressionSteps(prog[id]!, S); for (const p of t.parts.filter((p: any) => ['horn', 'oboe'].includes(p.inst))) for (const e of parsePart(p.notes, S).events) { if (e.step % 4 || e.len < 2) continue; const { root, tones } = chordIntervals(ch[e.step]!); if (!tones.map((x: number) => (x + root) % 12).includes(e.pitches[0]! % 12)) console.log('強い拍の和音外', id, p.inst, '小節', Math.floor(e.step / S) + 1, ch[e.step], e.pitches[0]! % 12, '長さ', e.len) } }
+  const x = synthesize(t); fs.writeFileSync(`${process.argv[2]}/${id}.wav`, wav(x)); meta[id] = [introSeconds(t), totalSeconds(t)]
+  const w = BGM_SAMPLE_RATE * 3; const lv: string[] = []; for (let i = 0; i < x.length; i += w) { const s = x.slice(i, i + w); let q = 0; for (const v of s) q += v * v; lv.push((20 * Math.log10(Math.sqrt(q / s.length))).toFixed(0)) }
+  console.log(id, totalSeconds(t).toFixed(1) + '秒', '3秒ごとの大きさ(dB)', lv.join(' '))
+}
+console.log(JSON.stringify(meta), Object.keys(INSTRUMENTS).length)

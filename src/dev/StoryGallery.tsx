@@ -97,17 +97,6 @@ export default function StoryGallery({ ctx }: { readonly ctx: GameContext }) {
                 )}
               </div>
             ))}
-            {scenes.flatMap((s) => {
-              const c = s.kind === 'boss' && s.first ? STORY_CHAPTERS[s.areaId] : undefined
-              return c === undefined
-                ? []
-                : [
-                    <p key="map" className="leading-8">
-                      <small className="text-amber-200">地図の窓</small>{' '}
-                      <Ruby text={c.map} mode={mode} />
-                    </p>,
-                  ]
-            })}
           </section>
         ))}
         <section className="flex flex-col gap-3">

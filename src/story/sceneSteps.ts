@@ -172,6 +172,16 @@ export function sceneSteps(scene: StoryScene): readonly SceneStep[] {
   }
 }
 
+/**
+ * ぬしが、負けを認めた顔のままか。勝った瞬間の画面（BossWin）から続く、はじめの「まいった」と その後の間だけ。
+ * 次の窓からは、いつもの顔に戻る
+ */
+export function yielding(scene: StoryScene, steps: readonly SceneStep[], index: number): boolean {
+  return (
+    scene.kind === 'won' && steps.slice(0, index + 1).filter((s) => s.kind === 'talk').length === 1
+  )
+}
+
 /** 旅の仲間（道のわきへ下がらず、いっしょに前へ歩きだす。道中の相手にはならない） */
 export const COMPANION = 'kinokon'
 
@@ -184,15 +194,16 @@ export function roadTalker(areaId: string, stageIndex: number): string | null {
 /**
  * その窓の曲（null は無音、undefined なら画面の曲のまま）。
  * 道中はエリアの曲（勝負の後なので、後ろの画面の戦闘の曲を引きずらない）。
- * ぬしと初めて話す間もエリアの曲。ぬしの曲は、話が終わって戦闘の画面が出るのと同時に入れる
+ * ぬしと初めて話す間は、専用の曲（いその決定 2026-12-14）。ぬしの曲は、話が終わって戦闘の画面が出るのと同時に入れる
  */
 export function sceneBgm(
   scene: StoryScene,
   step: SceneStep | undefined,
 ): TrackId | null | undefined {
   if (step?.quiet === true) return null
-  const walking = scene.kind === 'road' || (scene.kind === 'boss' && scene.first)
-  return step?.bgm ?? (walking ? AREA_TRACKS[scene.areaId] : undefined)
+  if (step?.bgm !== undefined) return step.bgm
+  if (scene.kind === 'boss' && scene.first) return 'meet'
+  return scene.kind === 'road' ? AREA_TRACKS[scene.areaId] : undefined
 }
 
 /** 画面に立たない話し手（地の文と人。人は描かない） */

@@ -144,8 +144,6 @@ export type StoryChapter = {
   readonly after: readonly StoryLine[]
   /** 章の終わり。クリアの画面を閉じて、地図へ戻る前。ここで手紙を渡されて読む（show: 'letter'） */
   readonly ending: readonly StoryPage[]
-  /** F はじめてのクリアの窓に足す1行 */
-  readonly map: string
   readonly letter: StoryLetter
 }
 
@@ -622,6 +620,12 @@ export const STORY_LABEL = {
   /** ぬしとの会話の後、戦闘の画面へ入る前の帯（名前と「が」の下に、大きく） */
   challenge: '{勝負|しょうぶ}を しかけてきた！',
   next: '{次|つぎ}へ',
+  /**
+   * はじめてのクリアの後、地図の上の札。押すと雲が晴れて「道が つながった！」と土地の名前が出るので、
+   * 札では結果を先に言わない（いその指摘 2026-12-14）
+   */
+  mapTitle: 'もらった {地図|ちず}を つなげて みよう！',
+  mapButton: '{地図|ちず}を つなげる',
   letterGot: 'お{父|とう}さんの {手紙|てがみ}を {受|う}け{取|と}った',
   letterClose: '{読|よ}んだよ',
   letters: '{手紙|てがみ}',
@@ -845,13 +849,24 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
       ),
     ],
     ending: [
+      // ぬしの部屋から場所を移すまでの時間（いその指摘 2026-12-14。どの章の終わりも、暗い画面 → 絵だけ → 文）
+      {
+        art: 'card',
+        quiet: true,
+        lines: [
+          n(
+            '「まもりのたて」を {覚|おぼ}える ころには、{木|き}の {間|あいだ}に {一番星|いちばんぼし}が {光|ひか}って いる。',
+          ),
+        ],
+      },
       {
         art: 'campfire',
         bgm: 'home',
         sound: 'fire',
+        still: 1300,
         lines: [
           n(
-            '{日|ひ}が {暮|く}れて、みんなで {火|ひ}を {囲|かこ}んだ。クマゴンが、{葉|は}っぱで {何重|なんじゅう}にも くるんだ {包|つつ}みを {出|だ}して きた。',
+            '{日|ひ}が {暮|く}れると、みんなで {火|ひ}を {囲|かこ}んだ。クマゴンが、{葉|は}っぱで {何重|なんじゅう}にも くるんだ {包|つつ}みを {出|だ}して きた。',
           ),
           by(
             'kumagon',
@@ -955,7 +970,6 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
         lines: [],
       },
     ],
-    map: 'もらった {地図|ちず}を はめて みよう！',
     letter: {
       stage: 'strong',
       lines: [
@@ -1176,9 +1190,29 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
     ],
     ending: [
       {
+        art: 'card',
+        quiet: true,
+        lines: [
+          n(
+            '「ふたつけし」を {覚|おぼ}えると、いそたちは エイゴンの あとに ついて、{長|なが}い {洞窟|どうくつ}を {引|ひ}き{返|かえ}した。',
+          ),
+        ],
+      },
+      {
+        art: 'card',
+        quiet: true,
+        sound: 'waves',
+        lines: [
+          n(
+            '{出口|でぐち}に {近|ちか}づくに つれて、{波|なみ}の {音|おと}が {大|おお}きく なって くる。',
+          ),
+        ],
+      },
+      {
         art: 'nightSea',
         quiet: true,
         sound: 'waves',
+        still: 1500,
         lines: [
           n(
             '{洞窟|どうくつ}を {出|で}ても、まだ {真|ま}っ{暗|くら}だった。{砂|すな}に {座|すわ}ると、チョウチンが {波|なみ}の {間|あいだ}から、{手|て}もとを {照|て}らして くれた。',
@@ -1251,7 +1285,6 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
       },
       { art: 'sunrise', quiet: true, sound: 'waves', show: 'white', still: 2400, lines: [] },
     ],
-    map: 'もらった {地図|ちず}を はめて みよう！',
     letter: {
       stage: 'strong',
       lines: [
@@ -1443,9 +1476,12 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
       },
       // 何が気になったのかは書かない（体の心配は5章から）
       hush(n('いそは、もう{一度|いちど} {聞|き}きかけて、やめた。')),
-      by(
-        'shishiou',
-        '……あいつから {預|あず}かった {物|もの}が ある。おまえが {勝|か}ったら {渡|わた}す。そういう {約束|やくそく}じゃ。',
+      // 曲は、次の「さあ、今度は」で呼びかけの頭から入り直す
+      hush(
+        by(
+          'shishiou',
+          '……あいつから {預|あず}かった {物|もの}が ある。おまえが {勝|か}ったら {渡|わた}す。そういう {約束|やくそく}じゃ。',
+        ),
       ),
       {
         ...by(
@@ -1507,9 +1543,19 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
     ],
     ending: [
       {
+        art: 'card',
+        quiet: true,
+        lines: [
+          n(
+            '「よびなおし」を {覚|おぼ}えた いそは、しびれた {足|あし}を さすりながら、{遺跡|いせき}の {長|なが}い {通路|つうろ}を {戻|もど}って いく。',
+          ),
+        ],
+      },
+      {
         art: 'desertNight',
         quiet: true,
         sound: 'wind',
+        still: 1500,
         lines: [
           n(
             '{遺跡|いせき}の {外|そと}は、すっかり {夜|よる}だった。{昼|ひる}の {暑|あつ}さが うそのように {寒|さむ}い。',
@@ -1588,7 +1634,6 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
         lines: [],
       },
     ],
-    map: 'もらった {地図|ちず}を はめて みよう！',
     letter: {
       stage: 'thin',
       lines: [

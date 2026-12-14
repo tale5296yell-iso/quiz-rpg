@@ -90,12 +90,12 @@ test('洞窟のボスを倒して、遺跡に行けるようになる 375×667',
   page.on('pageerror', (e) => errors.push(e.message))
   await clearArea(page, CAVE)
 
-  // 地図の窓（はじめてのクリアだけ）：「次は 砂漠の 遺跡！」と「行けるように なったよ」（clearedOpenTitle）。
+  // 地図の窓（はじめてのクリアだけ）：「次は 砂漠の 遺跡！」と「新しい 道が 見えて くるよ」（clearedOpenTitle）。
   // 窓が出ている間は、晴れる予定の遺跡は雲の下のまま（holdReveal）
   const sheet = page.locator('.sheetm')
   await expect(sheet).toBeVisible()
   await expect(sheet).toContainText('遺跡')
-  await expect(sheet).toContainText(/行けるように\s*なったよ/)
+  await expect(sheet).toContainText(/見えて\s*くるよ/)
   await expect(page.locator('[data-spot="ruins"]')).toContainText('？？？')
   await sheet.locator('.cbtn').last().click()
   await expect(page.locator('.sheetm')).toHaveCount(0)

@@ -89,7 +89,8 @@ export const MAP = {
   clearedSoonBody: t('note', '{待|ま}っててね'),
   /** 次のエリアが遊べるとき（M16） */
   clearedOpenTitle: t('bubble', '{次|つぎ}は <area>！'),
-  clearedOpenBody: t('note', '{行|い}けるように なったよ'),
+  // この札を閉じてから雲が晴れて、道が つながる。「行けるように なった」と先に言わない（いその指摘 2026-12-14）
+  clearedOpenBody: t('note', '{新|あたら}しい {道|みち}が {見|み}えて くるよ'),
   /** 前からクリアしていたプレイヤーへの知らせ（M16 の D4） */
   areaOpenTitle: t('bubble', '<area>に {行|い}けるように なった！'),
   areaOpenBody: t('note', '{入|い}り{口|ぐち}を {押|お}すと ステージを {選|えら}べるよ'),

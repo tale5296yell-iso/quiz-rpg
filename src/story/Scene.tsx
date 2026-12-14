@@ -44,6 +44,7 @@ import {
   sceneSteps,
   skipTo,
   walksOn,
+  yielding,
 } from './sceneSteps.ts'
 import { playCue, prepareSounds, setAmbience } from './sound.ts'
 import { TalkBox } from './TalkBox.tsx'
@@ -73,7 +74,8 @@ const TALK_FONT = '500 17px "Zen Maru Gothic"'
 /** そのほかの場面の終わり・［とばす］：場面ごと、すっと消す（story.css の st-fade-out・st-quick） */
 const FADE_OUT_MS = 250
 /** 場面に入ってから、はじめの窓が出るまで（後ろの絵が見えてから。戦闘の画面の上では、もう見えている） */
-const FIRST_WAIT_MS = { full: 480, over: 200, card: 300, meet: 1300 } as const
+const FIRST_WAIT_MS = { full: 480, over: 200, card: 300, meet: 1300, move: 1300 } as const
+// move：章の終わりは、ぬしの部屋から場所を移した後。何もない暗がりで、ひと呼吸おいてから文を出す
 /** 暗い画面の文が出そろうまで（story.css の st-card-text） */
 const CARD_TEXT_MS = 600
 /** 題の絵が出そろうまで（story.css の st-title）。それまでの連打で、題を飛ばさない */
@@ -119,7 +121,15 @@ export function Scene({
   const over = scene.kind === 'tutorial' || (scene.kind === 'boss' && !scene.first)
   const [shown, setShown] = useState<Shown>(() => {
     const index = seenArt === undefined ? 0 : resumeIndex(steps, seenArt)
-    const first = meeting ? 'meet' : steps[index]?.kind === 'card' ? 'card' : over ? 'over' : 'full'
+    const first = meeting
+      ? 'meet'
+      : steps[index]?.kind === 'card'
+        ? scene.kind === 'ending'
+          ? 'move'
+          : 'card'
+        : over
+          ? 'over'
+          : 'full'
     const before = reduced ? 0 : FIRST_WAIT_MS[first]
     return {
       index,
@@ -422,6 +432,7 @@ export function Scene({
                 art={standing.art}
                 catalog={ctx.content.art}
                 label={toPlainText(standing.name)}
+                face={yielding(scene, steps, index) ? 'defeated' : 'normal'}
                 className="st-mon-art"
                 emojiClassName="text-8xl"
               />

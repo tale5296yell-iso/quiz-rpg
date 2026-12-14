@@ -19,8 +19,10 @@ import {
   onStage,
   resumeIndex,
   type SceneStep,
+  sceneBgm,
   sceneSteps,
   skipTo,
+  yielding,
 } from './sceneSteps.ts'
 import { pictureBox, STORY_VIEWS, viewAnchor, viewTransform } from './storyViews.ts'
 import { layerStart, turnOf } from './turn.ts'
@@ -33,8 +35,9 @@ describe('場面の並び', () => {
       expect(ending.filter((s) => s.kind === 'letter')).toHaveLength(1)
       expect(ending[at]).toMatchObject({ letter: STORY_CHAPTERS[areaId]?.letter, cue: 'paper' })
       // 渡す窓と、読んだ後の窓が、同じ絵のまま続く
-      expect(layerStart(ending, at), areaId).toBe(0)
-      expect(layerStart(ending, at + 1), areaId).toBe(0)
+      const scenery = ending.findIndex((s) => s.kind !== 'card')
+      expect(layerStart(ending, at), areaId).toBe(scenery)
+      expect(layerStart(ending, at + 1), areaId).toBe(scenery)
       for (const scene of [
         { kind: 'boss', areaId, first: true },
         { kind: 'boss', areaId, first: false },
@@ -82,6 +85,18 @@ describe('場面の並び', () => {
       const silent = lines.filter((l) => l.text === '……。')
       expect(silent.length, areaId).toBeLessThanOrEqual(1)
     }
+  })
+  it('章の終わりは、暗い画面（場所を移す時間）→ 絵だけ → 文（いその指摘 2026-12-14）', () => {
+    for (const areaId of Object.keys(STORY_CHAPTERS)) {
+      const ending = sceneSteps({ kind: 'ending', areaId })
+      const at = ending.findIndex((s) => s.kind !== 'card')
+      expect(at, areaId).toBeGreaterThan(0)
+      expect(ending[at], areaId).toMatchObject({ kind: 'still', letters: [], veil: null })
+      expect(ending[at + 1]?.kind, areaId).toBe('talk')
+    }
+    // 海の音は、出口に近づいてから
+    const cave = sceneSteps({ kind: 'ending', areaId: 'cave' })
+    expect(cave.slice(0, 2).map((s) => s.sound)).toEqual([undefined, 'waves'])
   })
   it('章の終わりを飛ばすと、手紙へ（必ず1回は開く）。手紙の後と、ほかの場面では終わり', () => {
     const ending = sceneSteps({ kind: 'ending', areaId: 'forest' })
@@ -151,7 +166,10 @@ describe('音と光', () => {
       stop + 3,
       stop + 4,
       stop + 5,
+      stop + 6,
     ])
+    // 曲は、最後の窓（さあ、今度は…）で入り直す
+    expect(stop + 7).toBe(steps.length - 1)
     expect(lightOf(sceneSteps({ kind: 'boss', areaId: 'forest', first: true }), 0)).toBeNull()
     // 勝った後も、夜の部屋のまま
     expect(lightOf(sceneSteps({ kind: 'won', areaId: 'ruins' }), 0)).toBe('lit')
@@ -160,6 +178,15 @@ describe('音と光', () => {
       true,
       false,
     ])
+  })
+  it('ぬしと初めて話す間だけ専用の曲。道中はエリアの曲、2回目からの1窓は画面の曲のまま、勝った後は無音', () => {
+    const at = (scene: StoryScene) => sceneBgm(scene, sceneSteps(scene)[0])
+    for (const areaId of Object.keys(STORY_CHAPTERS)) {
+      expect(at({ kind: 'boss', areaId, first: true }), areaId).toBe('meet')
+      expect(at({ kind: 'boss', areaId, first: false }), areaId).toBeUndefined()
+      expect(at({ kind: 'won', areaId }), areaId).toBeNull()
+    }
+    expect(at({ kind: 'road', areaId: 'forest', stageIndex: 0 })).toBe('forest')
   })
   it('春の朝は白い光に消えて、次の暗い画面へ。章の終わりは、どれも色に消えて終わる', () => {
     const steps = sceneSteps({ kind: 'prologue' })
@@ -339,6 +366,10 @@ describe('ぬしに勝った直後（いその指摘 2026-12-14：丸いアイ�
         expect(onStage(steps, i), areaId).toBe(boss)
         expect(step.quiet, areaId).toBe(true)
       })
+      // 勝った瞬間の画面から続く「まいった」の間は、負けを認めた顔のまま。次の窓から、いつもの顔
+      const next = steps.findIndex((s, i) => i > 0 && s.kind === 'talk')
+      const scene = { kind: 'won', areaId } as const
+      expect(steps.map((_, i) => yielding(scene, steps, i))).toEqual(steps.map((_, i) => i < next))
     }
   })
 })
@@ -380,19 +411,21 @@ describe('絵の替わり方（いその指摘 2026-12-14「ぱっと切り替�
       'leave→hill slow',
     ])
     expect(turnsOf({ kind: 'ending', areaId: 'forest' })).toEqual([
+      'card→campfire slow',
       'campfire→sewing slow',
       'sewing→campfire slow',
     ])
     expect(turnsOf({ kind: 'ending', areaId: 'cave' })).toEqual([
+      'card→nightSea slow',
       'nightSea→dawn melt',
       'dawn→sunrise slow',
     ])
-    expect(turnsOf({ kind: 'ending', areaId: 'ruins' })).toEqual([])
+    expect(turnsOf({ kind: 'ending', areaId: 'ruins' })).toEqual(['card→desertNight slow'])
   })
   it('同じ絵が続く間は、同じ1枚。離れてもう一度出たら、別の1枚', () => {
     const steps = sceneSteps({ kind: 'ending', areaId: 'forest' })
     const sewing = steps.findIndex((s) => artOf(s) === 'sewing')
-    expect(layerStart(steps, sewing - 1)).toBe(0)
+    expect(layerStart(steps, sewing - 1)).toBe(steps.findIndex((s) => artOf(s) === 'campfire'))
     expect(layerStart(steps, sewing)).toBe(sewing)
     expect(layerStart(steps, steps.length - 1)).toBeGreaterThan(sewing)
   })

@@ -191,7 +191,11 @@ export function MapScreen(props: MapScreenProps) {
     return () => window.clearTimeout(timer)
   }, [clearedAgain, waitForMenu, dispatch])
 
-  const mapLine = clearedArea === undefined ? null : (story?.mapLine(clearedArea.id) ?? null)
+  // 次のエリアが準備中なら、つなげる地図の札にしない（「待っててね」と食い違う）
+  const mapCard =
+    clearedArea === undefined || openedNow === null
+      ? null
+      : (story?.mapCard(clearedArea.id) ?? null)
 
   const wallet = mapWallet(save)
 
@@ -460,19 +464,14 @@ export function MapScreen(props: MapScreenProps) {
                 text={
                   openedNow === null
                     ? say(MAP.clearedSoonTitle)
-                    : say(MAP.clearedOpenTitle, {
+                    : (mapCard?.title ??
+                      say(MAP.clearedOpenTitle, {
                         area: allSpots.find((s) => s.id === openedNow)?.name ?? '',
-                      })
+                      }))
                 }
                 mode={mode}
               />
             </h2>
-            {/* 地図をはめる → 行けるようになる、の順。次のエリアが準備中なら出さない（「待っててね」と食い違う） */}
-            {mapLine === null || openedNow === null ? null : (
-              <p className="sheetm-hint ruby-lines">
-                <Ruby text={mapLine} mode={mode} />
-              </p>
-            )}
             <p className="sheetm-hint ruby-lines">
               <Ruby
                 text={say(openedNow === null ? MAP.clearedSoonBody : MAP.clearedOpenBody)}
@@ -491,7 +490,7 @@ export function MapScreen(props: MapScreenProps) {
                 dispatch({ type: 'navigate', route: 'map', now: Date.now() })
               })}
             >
-              <Ruby text={say(COMMON.close)} mode={mode} />
+              <Ruby text={mapCard?.button ?? say(COMMON.close)} mode={mode} />
             </CmdButton>
           </Window>
         </div>

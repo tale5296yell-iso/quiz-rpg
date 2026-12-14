@@ -72,7 +72,7 @@ export function BossWin({
           art={monster.art}
           catalog={catalog}
           label={toPlainText(monster.name)}
-          face="closed"
+          face="defeated"
           still
           className="bw-art"
           emojiClassName="text-8xl"

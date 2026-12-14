@@ -1,5 +1,5 @@
 // モンスターの絵（M8 の D6、M9 の D5）。待機の動き（呼吸・まばたき・腕の上げ下げ）と、構え（登場・被弾・攻撃・倒れる）、
-// ボスのやられた顔。判断は artView.ts の純粋関数。ここは表示に徹する。絵がない・読めないときは絵文字に戻る。
+// ぬしが負けを認めた顔。判断は artView.ts の純粋関数。ここは表示に徹する。絵がない・読めないときは絵文字に戻る。
 // 箱の幅と高さは呼び出し側（className）が決める。絵は箱の両方に収め、下の中央にそろえる。
 
 import { type CSSProperties, useState } from 'react'
@@ -18,8 +18,8 @@ type Props = {
   readonly still?: boolean
   /** 構え（M9 の D5）。cue ごとに key を変えて描き直すと、動きが始めからになる */
   readonly pose?: MonsterPose
-  /** 顔（closed は目を閉じたまま。defeated は ぬしの やられた顔で、いまは絵の一覧だけ。その絵がなければ normal と同じ） */
-  readonly face?: 'normal' | 'closed' | 'defeated'
+  /** 顔（defeated は ぬしが負けを認めた顔：目を閉じ、口を結んで静かに笑う。BossWin.tsx。その絵がなければ normal と同じ） */
+  readonly face?: 'normal' | 'defeated'
   /** 箱の大きさ（幅と高さを必ず決める） */
   readonly className?: string
   /** 絵文字に戻ったときの字の大きさ */
@@ -74,7 +74,7 @@ export function MonsterArt({
   }
 
   const vars = { '--art-aspect': view.aspect, '--art-scale': view.scale } as CSSProperties
-  // やられた顔は1枚で出す（腕・まばたきは重ねず、動きも止める）
+  // 負けを認めた顔は1枚で出す（腕・まばたきは重ねず、動きも止める）
   const defeatedFace = face === 'defeated' ? view.defeated : null
   const flashMask = defeatedFace ?? view.full ?? view.base
   const flashStyle = {
@@ -86,7 +86,7 @@ export function MonsterArt({
       className={`monster-art ${className}`}
       data-still={still || defeatedFace !== null ? '' : undefined}
       data-pose={poseAttr}
-      data-face={defeatedFace !== null ? 'defeated' : face === 'closed' ? 'closed' : undefined}
+      data-face={defeatedFace !== null ? 'defeated' : undefined}
       role="img"
       aria-label={label}
       style={vars}

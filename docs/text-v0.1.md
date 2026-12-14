@@ -78,7 +78,7 @@
 | map.clearedSoonTitle | bubble | 次の エリアは 準備中だよ | 次（つぎ）の エリアは 準備中（じゅんびちゅう）だよ | 1／1（上限 3） |
 | map.clearedSoonBody | note | 待っててね | 待（ま）っててね | 1／1（上限 4） |
 | map.clearedOpenTitle | bubble | 次は はじまりの森！ | 次（つぎ）は はじまりの森（もり）！ | 1／1（上限 3） |
-| map.clearedOpenBody | note | 行けるように なったよ | 行（い）けるように なったよ | 1／1（上限 4） |
+| map.clearedOpenBody | note | 新しい 道が 見えて くるよ | 新（あたら）しい 道（みち）が 見（み）えて くるよ | 1／1（上限 4） |
 | map.areaOpenTitle | bubble | はじまりの森に 行けるように なった！ | はじまりの森（もり）に 行（い）けるように なった！ | 2／2（上限 3） |
 | map.areaOpenBody | note | 入り口を 押すと ステージを 選べるよ | 入（い）り口（ぐち）を 押（お）すと ステージを 選（えら）べるよ | 2／2（上限 4） |
 | map.changePlayer | wide | プレイヤーを 変える | プレイヤーを 変（か）える | 1／1（上限 1） |

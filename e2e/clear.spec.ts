@@ -299,7 +299,7 @@ test('森のクリア（本番のビルド） 375×667', async ({ page }) => {
   expect(joinedSeen, 'キノコンが なかまに なった').toBe(true)
   expect(skillTries, '勝つ段のボス戦で、仲間の顔を押して スキルの窓を開いた').toBeGreaterThan(0)
 
-  // クリアの後の地図：まず「次は 海辺の 洞窟！」の窓が開く（行けるように なった）→［閉じる］→
+  // クリアの後の地図：まず「次は 海辺の 洞窟！」の窓が開く →［閉じる］→
   // 森に旗。森のステージ一覧では、ボスのカードが選ばれていて、クリアの印と記録（何問でクリア）が出る
   await transitionDone(page)
   await settle(page)

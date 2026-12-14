@@ -37,6 +37,10 @@ export type TrackDef = {
   readonly introBars?: number
   /** ほかの曲と比べた大きさ（なければ 1。物語の後ろで控えめに鳴らす曲だけ下げる） */
   readonly level?: number
+  /** 入りの長さ（秒。なければ player.ts の決まり）。画面と同時に頭から鳴らす曲は短く、静かな曲は長く */
+  readonly fadeIn?: number
+  /** 前の曲が消えてから入る（静かな場面の曲。前の曲の尾と和音が重なって、ドンと聞こえないように） */
+  readonly afterPrevious?: boolean
   readonly parts: readonly PartDef[]
 }
 
@@ -514,6 +518,8 @@ const CLEAR_LEAD = joinParts(
 )
 const CLEAR: TrackDef = {
   bpm: 144,
+  // 前奏の駆け上がりを、頭の音から聞かせる
+  fadeIn: 0.02,
   stepsPerBar: V,
   bars: 16,
   introBars: 4,
@@ -619,6 +625,9 @@ const HOME_SECOND = joinParts(
 )
 const HOME: TrackDef = {
   bpm: 72,
+  // 章の終わりの焚き火などへ、静かに入る（いその指摘 2026-12-14「切り替わるタイミングでバーンと鳴る」）
+  fadeIn: 1.4,
+  afterPrevious: true,
   // いその指摘 2026-12-14「少し音大きいかな」。0.6 は約 -4.4dB
   level: 0.6,
   stepsPerBar: S,

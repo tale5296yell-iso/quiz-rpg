@@ -321,7 +321,49 @@
   width: 16px;
   height: 12px;
 }
-/* 札（いまここ・ひらけた！）：紋章の上 */
+/* 土地の名前の帯（PlaceName）：着いたとき・新しい土地の雲が晴れたとき。どのエリアも同じ */
+.place-name {
+  position: fixed;
+  z-index: 47;
+  pointer-events: none;
+  top: 26%;
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 14px 0 12px;
+  /* 地図の緑に字がまぎれないように、左右へ消える暗い帯を敷く（いその指摘 2026-12-14） */
+  background:
+    linear-gradient(90deg, transparent 8%, #f0c75a 50%, transparent 92%) top / 100% 2px no-repeat,
+    linear-gradient(90deg, transparent 8%, #f0c75a 50%, transparent 92%) bottom / 100% 2px no-repeat,
+    linear-gradient(
+      90deg,
+      transparent,
+      rgb(8 19 27 / 0.86) 22%,
+      rgb(8 19 27 / 0.86) 78%,
+      transparent
+    );
+  color: #fffaf0;
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-shadow: 0 2px 4px rgb(0 0 0 / 0.8);
+  animation: q-fade 1.2s ease-out both;
+}
+.place-name-pass {
+  animation: place-name-pass 3.4s ease-in-out both;
+}
+@keyframes place-name-pass {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  22%,
+  80% {
+    opacity: 1;
+  }
+}
+/* 札（今ここ・道がつながった！）：紋章の上 */
 .spot-chip {
   position: absolute;
   left: 50%;

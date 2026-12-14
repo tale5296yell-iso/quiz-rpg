@@ -246,7 +246,7 @@ function stopCurrent(immediate: boolean): void {
   source.stop(now + BGM_FADE_OUT + 0.05)
 }
 
-function startTrack(choice: NonNullable<BgmChoice>): void {
+function startTrack(choice: NonNullable<BgmChoice>, replacing: boolean): void {
   if (audio === null || bgmBus === null) return
   const buffer = bufferOf(audio, choice.id)
   if (buffer === null) return
@@ -256,12 +256,16 @@ function startTrack(choice: NonNullable<BgmChoice>): void {
   // 前奏のある曲は、2周目から前奏の後をくり返す（synth.ts と同じ標本の位置に丸める）
   source.loopStart = Math.round(introSeconds(TRACKS[choice.id]) * BGM_SAMPLE_RATE) / BGM_SAMPLE_RATE
   source.loopEnd = buffer.duration
-  const gain = audio.createGain()
+  // はじめから 0 で作る（作った直後に止めたとき、初期値の 1 を読んで大きく鳴らないように）
+  const gain = new GainNode(audio, { gain: 0 })
   const now = audio.currentTime
-  const start = now + choice.delayMs / 1000
-  gain.gain.setValueAtTime(0.0001, now)
-  gain.gain.setValueAtTime(0.0001, start)
-  gain.gain.exponentialRampToValueAtTime(1, start + BGM_FADE_IN)
+  const track = TRACKS[choice.id]
+  const wait = replacing && track.afterPrevious === true ? BGM_FADE_OUT : 0
+  const start = now + choice.delayMs / 1000 + wait
+  // まっすぐ上げる（指数で上げると、頭の約0.25秒がほぼ無音のまま、最後に一気に開いてドンと聞こえる。2026-12-14）
+  gain.gain.setValueAtTime(0, now)
+  gain.gain.setValueAtTime(0, start)
+  gain.gain.linearRampToValueAtTime(1, start + (track.fadeIn ?? BGM_FADE_IN))
   source.connect(gain)
   gain.connect(bgmBus)
   source.start(start)
@@ -298,7 +302,7 @@ function reconcile(): void {
     case 'start':
     case 'switch':
       stopCurrent(false)
-      if (want !== null) startTrack(want)
+      if (want !== null) startTrack(want, plan === 'switch')
       return
   }
 }
@@ -323,6 +327,9 @@ export function setBgmOverride(id: TrackId | null | undefined): void {
 /** 物語の場面の曲を決める（M22）。null で止める。場面が終わったら必ず undefined に戻す（画面の曲に戻る） */
 export function setSceneBgm(id: TrackId | null | undefined): void {
   sceneBgm = id
+  // 入りの遅れは、画面の出だしの音（勝ったときのファンファーレなど）の後に曲を入れるため。場面を見ている間に
+  // 鳴り終わっているので、場面の後は待たずに、画面が見えるのと同時に入れる（いその指摘 2026-12-14）
+  if (id === undefined && desired !== null) desired = { ...desired, delayMs: 0 }
   // 場面を閉じるときは、次の画面の曲（setBgm）が同じ更新の中で決まってから合わせる。すぐ合わせると、
   // 一瞬だけ前の画面の曲に戻り、続くはずのエリアの曲が頭から鳴り直す
   if (id === undefined) queueMicrotask(reconcile)

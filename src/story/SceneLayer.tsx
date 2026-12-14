@@ -93,7 +93,7 @@ function Picture({
                   : ({
                       '--focus-x': `${focus[0]}%`,
                       '--focus-y': `${focus[1]}%`,
-                      transform: viewTransform(step.view ?? 'whole', screen, focus),
+                      transform: viewTransform(step.view ?? picture.rest ?? 'whole', screen, focus),
                     } as CSSProperties)
               }
             />

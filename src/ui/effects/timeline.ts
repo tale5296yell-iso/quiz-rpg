@@ -124,6 +124,14 @@ export function isFieldCue(kind: CueKind): boolean {
   return FIELD_CUES.includes(kind)
 }
 
+/**
+ * ぬしと初めて話す前の演出（M22。いその指摘 2026-12-14「戦闘画面は最初は映らないように」）：すみかに踏み込む所までで止め、
+ * そのまま ぬしの部屋の会話へ入る。登場の「ボスが 来る！」は出さない（話した後に出すと、目の前の ぬしが出直して見える）
+ */
+export function untilMeeting(cues: readonly Cue[]): readonly Cue[] {
+  return cues.filter((cue) => isFieldCue(cue.kind))
+}
+
 /** 文字送りで出さない cue（見出しと、手応えの中心の大きな文字） */
 const UNTYPED: ReadonlySet<CueKind> = new Set<CueKind>([
   // 道の cue は1回のタップでまとめて飛ばすので、文字送りにしない（M10 の D3）

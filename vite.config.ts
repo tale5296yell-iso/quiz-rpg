@@ -24,10 +24,12 @@ export default defineConfig(({ mode }) => ({
       // manifest のアイコンはプラグインが先に保存の一覧に足す。iPhone のアイコンは manifest にないので、ここで足す
       includeAssets: [PWA_ICONS.appleTouch],
       manifest: {
-        name: 'ISO QUEST',
-        short_name: 'ISO QUEST',
+        // 仮公開の版（物語入り）は、ホーム画面に入れてもデバッグの札が出るように、?debug 付きで始める。
+        // 本番のアプリと見分けがつくように、名前も変える（いその依頼 2026-12-14）
+        name: mode === 'story' ? 'ISO QUEST 開発版' : 'ISO QUEST',
+        short_name: mode === 'story' ? 'ISO開発版' : 'ISO QUEST',
         lang: 'ja',
-        start_url: '/',
+        start_url: mode === 'story' ? '/?debug' : '/',
         scope: '/',
         display: 'standalone',
         orientation: 'portrait',

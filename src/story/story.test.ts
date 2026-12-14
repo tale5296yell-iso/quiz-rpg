@@ -11,6 +11,7 @@ import { faceOf } from './sceneArt.ts'
 import {
   artKey,
   artOf,
+  awaitsTap,
   canSkip,
   dawnLevel,
   isPause,
@@ -108,9 +109,12 @@ describe('絵だけを見せる間と、静かな場面', () => {
     const ruins = sceneSteps({ kind: 'ending', areaId: 'ruins' })
     const row = ruins.find((s) => s.kind === 'still')
     expect(row?.letters).toEqual(Object.values(STORY_CHAPTERS).map((c) => c.letter))
+    // 読み返している人を置いて、時間で先へ進まない
+    expect(awaitsTap(row)).toBe(true)
     const cave = sceneSteps({ kind: 'ending', areaId: 'cave' })
     const still = cave.findIndex((s) => s.kind === 'still')
     expect(cave[still]).toMatchObject({ art: 'sunrise', title: false, letters: [] })
+    expect(awaitsTap(cave[still])).toBe(false)
     // 手紙の間は真っ暗な海のまま。明かりを消してから、夜が明けはじめる
     const dawn = cave.findIndex((s) => artOf(s) === 'dawn')
     expect(cave.findIndex((s) => s.kind === 'letter')).toBeLessThan(dawn)
@@ -382,6 +386,15 @@ describe('絵への寄りと、話す人の顔（いその指摘 2026-12-14）',
     }
     expect(viewTransform('whole', { width: 393, height: 852 })).toBe('scale(1) translate(0%, 0%)')
   })
+  it('夜空は、拡大せずに目線だけを上げる（たき火・砂漠の夜。いその指摘 2026-12-14）', () => {
+    expect(STORY_VIEWS.fireUp[0]).toBe(STORY_VIEWS.fireLow[0])
+    expect(STORY_VIEWS.desertUp[0]).toBe(STORY_VIEWS.desertLow[0])
+    for (const screen of SCREENS) {
+      const down = (view: StoryView) => viewAnchor(view, screen)[1]
+      expect([down('fireLow'), down('desertLow')]).toEqual([100, 100])
+      expect([down('fireUp'), down('desertUp')]).toEqual([0, 0])
+    }
+  })
   it('どの画面の大きさでも、狙う物が横の真ん中・窓より上に来る（笛。いその指摘 2026-12-14）', () => {
     for (const screen of SCREENS) {
       const [scale, x, y] = STORY_VIEWS.giftWhistle
@@ -433,10 +446,10 @@ describe('絵への寄りと、話す人の顔（いその指摘 2026-12-14）',
     ])
     expect(viewsOf({ kind: 'ending', areaId: 'forest' })).toEqual([
       'sewing:sewingNear',
-      'campfire:sky',
+      'campfire:fireUp',
     ])
     expect(viewsOf({ kind: 'ending', areaId: 'cave' })).toEqual([])
-    expect(viewsOf({ kind: 'ending', areaId: 'ruins' })).toEqual(['desertNight:desertStar'])
+    expect(viewsOf({ kind: 'ending', areaId: 'ruins' })).toEqual(['desertNight:desertUp'])
   })
   it('顔は、絵の中に本人がいない場面だけ。お父さん・いそと地の文には出さない', () => {
     const steps = sceneSteps({ kind: 'prologue' })

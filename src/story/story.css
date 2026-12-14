@@ -30,6 +30,13 @@
 .st-full.st-at-once {
   animation: none;
 }
+/* ぬしと初めて会う：すみかに踏み込んだ暗がりから、部屋が見え、ひと呼吸おいて ぬしの姿が現れる（戦闘の画面は見せない） */
+.st-meet .st-bg {
+  animation: q-fade 0.7s ease-out both;
+}
+.st-meet .st-mon {
+  animation: q-fade 0.6s 0.6s ease-out both;
+}
 /* 後ろの1枚（SceneLayer）。絵が替わるときは、前の1枚を下に残したまま、次の1枚を上から溶かして出す（turn.ts）。
    不透明な地を必ず敷く（横長の画面の左右は薄い絵なので、地がないと前の絵が透けて残る） */
 .st-layer {
@@ -603,6 +610,20 @@
     st-bob 1s ease-in-out infinite,
     q-fade 0.2s ease-out both;
 }
+/* 窓のない所（手紙を並べた所）の、続きの印 */
+.st-next-foot {
+  right: 50%;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  width: 34px;
+  margin-right: -17px;
+  border-radius: 50%;
+  /* 明るい紙の上でも見えるように、暗い丸を敷く */
+  background: rgb(8 19 27 / 0.82);
+  font-size: 17px;
+  line-height: 34px;
+  text-align: center;
+  text-shadow: none;
+}
 @keyframes st-bob {
   50% {
     transform: translateY(4px);
@@ -1125,32 +1146,6 @@ button.lt-env:active {
     opacity: 0;
     transform: translateX(70%);
   }
-}
-.ma-name {
-  position: absolute;
-  top: 26%;
-  left: 0;
-  right: 0;
-  margin: 0;
-  padding: 14px 0 12px;
-  /* 地図の緑に字がまぎれないように、左右へ消える暗い帯を敷く（いその指摘 2026-12-14） */
-  background:
-    linear-gradient(90deg, transparent 8%, #f0c75a 50%, transparent 92%) top / 100% 2px no-repeat,
-    linear-gradient(90deg, transparent 8%, #f0c75a 50%, transparent 92%) bottom / 100% 2px no-repeat,
-    linear-gradient(
-      90deg,
-      transparent,
-      rgb(8 19 27 / 0.86) 22%,
-      rgb(8 19 27 / 0.86) 78%,
-      transparent
-    );
-  color: #fffaf0;
-  font-size: 32px;
-  font-weight: 900;
-  letter-spacing: 0.08em;
-  text-align: center;
-  text-shadow: 0 2px 4px rgb(0 0 0 / 0.8);
-  animation: q-fade 1.2s ease-out both;
 }
 /* 下りてくる間は、札・錠・ボタンを見せない（着いた土地の紋章だけ見せる）。着いたら ふわっと出す */
 .map-screen .map-wallet,

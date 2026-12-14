@@ -2,7 +2,7 @@
 // 届くまでは url を null にして、代わりの絵（stand：届いている物語の絵など）で出す。
 // 絵が届いたら：content/art/manifest.json の story に足して `pnpm art <名前>` → ここで import して url に入れる。
 
-import type { StoryArt, StoryWho } from '../text/story.ts'
+import type { StoryArt, StoryView, StoryWho } from '../text/story.ts'
 import p1 from './assets/prologue-1.webp'
 import p1Cake from './assets/prologue-1-cake.webp'
 import p1Three from './assets/prologue-1-three.webp'
@@ -31,6 +31,8 @@ export type StoryPicture = {
   readonly focusX?: number
   /** 背の低い画面で上下が切れるとき、どこを残すか（縦の %。100 が下端。なければ真ん中） */
   readonly focusY?: number
+  /** 文に見る所の決まりがないときの見せ方（なければ絵の全体） */
+  readonly rest?: StoryView
   /** 絵の中に姿が描いてある人。同じ人が2人に見えないよう、窓の上に顔を出さない */
   readonly shows?: readonly StoryWho[]
 }
@@ -51,14 +53,14 @@ export const STORY_ART: Readonly<Record<StoryArt, StoryPicture>> = {
   leave: { url: p5, shows: ['mother'] },
   hill: { url: hill },
   // 背の低い画面で、たき火が会話の窓に隠れないように
-  campfire: { url: campfire, focusY: 100 },
+  campfire: { url: campfire, focusY: 100, rest: 'fireLow' },
   // 夜明け前の真っ暗な海：洞窟の戦闘の背景を夜の色にし、チョウチンを浮かべたもの
   nightSea: { url: nightSea },
   // 夜明け前：絵はなく、暗い画面の細い線が、窓ごとに明るくなる（Scene の Daybreak）
   dawn: { url: null },
   sunrise: { url: sunrise },
   // 左のコブコブの体を残す
-  desertNight: { url: desertNight, focusX: 0 },
+  desertNight: { url: desertNight, focusX: 0, rest: 'desertLow' },
 }
 
 /** 話す人の顔（右向き。胸から上、地は透明）。窓の左上に小さく出す。いそは描かない（story.md 3章）。

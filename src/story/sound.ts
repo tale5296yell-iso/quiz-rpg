@@ -34,6 +34,13 @@ function bufferOf(ctx: AudioContext, id: StorySound | StoryCue): AudioBuffer {
   return buffer
 }
 
+/** もうすぐ要る背景の音を、先に作っておく */
+export function prepareSounds(steps: readonly { readonly sound?: StorySound }[]): void {
+  const ctx = sfxAudio()
+  if (ctx === null) return
+  for (const { sound } of steps) if (sound !== undefined) bufferOf(ctx, sound)
+}
+
 /** 背景の音を替える（null で消す）。同じ音なら鳴らし続ける */
 export function setAmbience(id: StorySound | null): void {
   if (current?.id === id) return
@@ -51,7 +58,9 @@ export function setAmbience(id: StorySound | null): void {
   const source = ctx.createBufferSource()
   source.buffer = bufferOf(ctx, id)
   source.loop = true
-  const gain = ctx.createGain()
+  // はじめから 0 で作る。作った直後に止めると、音量を読んでも初期値の 1 が返り、最大の音から消えていく
+  // （場面の替わり目に1回だけ「バーン」と鳴っていた。いその指摘 2026-12-14）
+  const gain = new GainNode(ctx, { gain: 0 })
   gain.gain.setValueAtTime(0, ctx.currentTime)
   gain.gain.linearRampToValueAtTime(VOLUME[id], ctx.currentTime + FADE_IN)
   source.connect(gain).connect(ctx.destination)

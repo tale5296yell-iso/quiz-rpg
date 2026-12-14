@@ -19,7 +19,7 @@ import {
 import type { Save } from '../../data/saveSchema.ts'
 import { BALANCE } from '../../game/balance.ts'
 import { createGameContext } from '../../game/context.ts'
-import { buildTimeline } from './timeline.ts'
+import { buildTimeline, untilMeeting } from './timeline.ts'
 
 const ctx = fixtureContext('full')
 
@@ -44,6 +44,15 @@ function finishingBlow(save: Save): Save {
   }
   throw new Error('倒せません')
 }
+
+describe('untilMeeting（ぬしと初めて話す前）', () => {
+  it('道の演出だけを残し、戦闘の画面の登場は出さない', () => {
+    const gate = toBossGate(veteran(5000), ctx)
+    const cues = buildTimeline(gate, act(gate, { type: 'advance' }, ctx), ctx)
+    expect(cues.map((c) => c.kind)).toEqual(['walkBoss', 'lair', 'bossAppear'])
+    expect(untilMeeting(cues).map((c) => c.kind)).toEqual(['walkBoss', 'lair'])
+  })
+})
 
 describe('buildTimeline', () => {
   it('prev が null なら演出なし', () => {

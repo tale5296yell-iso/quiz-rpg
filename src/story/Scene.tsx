@@ -30,6 +30,7 @@ import { SHARD_LAND_MS, ShardFall } from './ShardFall.tsx'
 import { faceOf } from './sceneArt.ts'
 import {
   artKey,
+  awaitsTap,
   COMPANION,
   canSkip,
   isPause,
@@ -43,7 +44,7 @@ import {
   skipTo,
   walksOn,
 } from './sceneSteps.ts'
-import { playCue, setAmbience } from './sound.ts'
+import { playCue, prepareSounds, setAmbience } from './sound.ts'
 import { TalkBox } from './TalkBox.tsx'
 import {
   CLOSE_MS,
@@ -71,7 +72,7 @@ const TALK_FONT = '500 17px "Zen Maru Gothic"'
 /** そのほかの場面の終わり・［とばす］：場面ごと、すっと消す（story.css の st-fade-out・st-quick） */
 const FADE_OUT_MS = 250
 /** 場面に入ってから、はじめの窓が出るまで（後ろの絵が見えてから。戦闘の画面の上では、もう見えている） */
-const FIRST_WAIT_MS = { full: 480, over: 200, card: 300 } as const
+const FIRST_WAIT_MS = { full: 480, over: 200, card: 300, meet: 1300 } as const
 /** 暗い画面の文が出そろうまで（story.css の st-card-text） */
 const CARD_TEXT_MS = 600
 /** 題の絵が出そろうまで（story.css の st-title）。それまでの連打で、題を飛ばさない */
@@ -117,7 +118,7 @@ export function Scene({
   const over = scene.kind === 'tutorial' || (scene.kind === 'boss' && !scene.first)
   const [shown, setShown] = useState<Shown>(() => {
     const index = seenArt === undefined ? 0 : resumeIndex(steps, seenArt)
-    const first = steps[index]?.kind === 'card' ? 'card' : over ? 'over' : 'full'
+    const first = meeting ? 'meet' : steps[index]?.kind === 'card' ? 'card' : over ? 'over' : 'full'
     const before = reduced ? 0 : FIRST_WAIT_MS[first]
     return {
       index,
@@ -147,10 +148,15 @@ export function Scene({
     const timer = window.setTimeout(() => done.current(), leaveMs)
     return () => window.clearTimeout(timer)
   }, [leaveMs])
-  // ぬしに勝った会話の間に、章の終わりの場面の曲を作っておく（無音の間を作らない）
+  // ぬしに勝った会話の間に、次のクリアの画面と、章の終わりの場面の曲を作っておく（無音の間を作らない）。
+  // 焚き火などの背景の音も、場面が替わる所で作ると画面が止まるので、先に作る
   useEffect(() => {
-    if (scene.kind === 'won') prepareBgm('home')
-  }, [scene.kind])
+    if (scene.kind === 'boss') prepareBgm('boss')
+    if (scene.kind !== 'won') return
+    prepareBgm('clear')
+    prepareBgm('home')
+    prepareSounds(sceneSteps({ kind: 'ending', areaId: scene.areaId }))
+  }, [scene])
   // この場面の絵を、出す順に先に読み込んでおく
   // biome-ignore lint/correctness/useExhaustiveDependencies: 場面の始まりに1回だけ
   useEffect(() => {
@@ -214,7 +220,7 @@ export function Scene({
   }, [cue, index, cueDelay])
   // 絵だけを見せる間は、時間で次へ進む
   const forward = useRef(() => {})
-  const stillMs = step?.kind === 'still' ? step.ms : null
+  const stillMs = step?.kind === 'still' && !awaitsTap(step) ? step.ms : null
   // biome-ignore lint/correctness/useExhaustiveDependencies: 窓が替わるたびに数え直す
   useEffect(() => {
     if (stillMs === null) return
@@ -322,6 +328,8 @@ export function Scene({
         hurry()
         const passed = performance.now() - shownAt
         if (title && !leaving && !reduced && passed < TITLE_IN_MS) return
+        // 手紙を並べた所は、出てすぐの連打で閉じない
+        if (step.kind === 'still' && awaitsTap(step) && !leaving && passed < step.ms) return
         if (step.kind === 'still' || revealed || leaving || passed >= readyMs) go(index + 1)
         else setRevealed(true)
       },
@@ -343,7 +351,8 @@ export function Scene({
           'st',
           over ? 'st-over' : 'st-full',
           index === 0 ? 'st-first' : '',
-          index === 0 && step.kind === 'card' ? 'st-at-once' : '',
+          meeting || (index === 0 && step.kind === 'card') ? 'st-at-once' : '',
+          meeting ? 'st-meet' : '',
           closing === null ? '' : 'st-closing',
           // 次の窓でも同じ子が立っているなら、窓だけを閉じる
           closing !== null && onStage(steps, closing, rival) === stage ? 'st-stay' : '',
@@ -407,7 +416,16 @@ export function Scene({
         ) : null}
         {title ? <GameTitle ctx={ctx} /> : null}
         {step.kind === 'still' && step.letters.length > 0 ? (
-          <LetterRow letters={step.letters} mode={mode} />
+          <>
+            <LetterRow letters={step.letters} mode={mode} />
+            <i
+              className="st-next st-next-foot"
+              style={{ animationDelay: `${step.ms + lead}ms, ${step.ms + lead}ms` }}
+              aria-hidden="true"
+            >
+              ▼
+            </i>
+          </>
         ) : null}
         {line === null ? null : (
           <div key={shown.boxAt} className="st-box" aria-live="polite">

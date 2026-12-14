@@ -38,7 +38,7 @@ export type SceneStep = Look &
   /** 会話の窓。art は物語の1枚絵（なければ、その場面のステージの道の絵） */
   (
     | { readonly kind: 'talk'; readonly line: StoryLine; readonly art: StoryArt | null }
-    /** 窓を出さず、絵だけを見せる間（ms で次へ。押しても次へ） */
+    /** 窓を出さず、絵だけを見せる間（ms で次へ。押しても次へ）。手紙を並べたとき（letters）は、押すまで進まない（awaitsTap） */
     | {
         readonly kind: 'still'
         /** null なら、会話の途中の間（道や、立っている子だけが見える） */
@@ -176,18 +176,24 @@ export function roadTalker(areaId: string, stageIndex: number): string | null {
 
 /**
  * その窓の曲（null は無音、undefined なら画面の曲のまま）。
- * 道中はエリアの曲（勝負の後なので、後ろの画面の戦闘の曲を引きずらない）
+ * 道中はエリアの曲（勝負の後なので、後ろの画面の戦闘の曲を引きずらない）。
+ * ぬしと初めて話す間もエリアの曲。ぬしの曲は、話が終わって戦闘の画面が出るのと同時に入れる
  */
 export function sceneBgm(
   scene: StoryScene,
   step: SceneStep | undefined,
 ): TrackId | null | undefined {
   if (step?.quiet === true) return null
-  return step?.bgm ?? (scene.kind === 'road' ? AREA_TRACKS[scene.areaId] : undefined)
+  const walking = scene.kind === 'road' || (scene.kind === 'boss' && scene.first)
+  return step?.bgm ?? (walking ? AREA_TRACKS[scene.areaId] : undefined)
 }
 
 /** 画面に立たない話し手（地の文と人。人は描かない） */
 const UNSEEN: ReadonlySet<string> = new Set(['narration', 'iso', 'mother', 'father'])
+
+/** 手紙を並べた所は、読み返す人がいるので、時間で送らない（いその指摘 2026-12-14「読み直してたのに」） */
+export const awaitsTap = (step: SceneStep | undefined): boolean =>
+  step?.kind === 'still' && step.letters.length > 0
 
 /** 会話の途中の、文のない間（StoryLine の pause。物語の絵の上ではないもの） */
 export const isPause = (step: SceneStep | undefined): boolean =>

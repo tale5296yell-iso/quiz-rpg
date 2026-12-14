@@ -271,7 +271,17 @@ export function App() {
     if (area === undefined) return
     void preloadImages(areaArtUrls(area, ctx.index.monsterById, ctx.content.art, ART_URLS))
   }, [ctx, runAreaId])
-  const playback = usePlayback(state, dispatch, ctx)
+  // 戦闘の間に出す物語の場面（登場の演出が終わってから出す）
+  const battleTalk =
+    story !== null && save !== null && state.route === 'play'
+      ? battleScene(save, playKey(save), state.storySeenKey, story.has)
+      : null
+  const playback = usePlayback(
+    state,
+    dispatch,
+    ctx,
+    battleTalk?.kind === 'boss' && battleTalk.first,
+  )
   useSfx(state, playback.cue, playback.cueIndex)
   const screen = screenOf(state, playback.playing)
   useBgm(state, screen, playback.cue)
@@ -308,8 +318,7 @@ export function App() {
     if (screen === 'stages' && state.stageAreaId !== null)
       return entryScene(save, state.stageAreaId, story.has)
     // 戦闘の上：演出の再生が終わってから
-    if (state.route === 'play' && state.playedKey === playKey(save))
-      return battleScene(save, playKey(save), state.storySeenKey, story.has)
+    if (state.route === 'play' && state.playedKey === playKey(save)) return battleTalk
     return null
   })()
   const gift = top === 'gift' && !arriving
@@ -584,12 +593,7 @@ export function App() {
             story={story}
             // 登場の演出の途中も、この後に会話が出るなら押せないようにする（会話を飛ばすと、章の終わりも出なくなる）
             talking={
-              storyScene !== null ||
-              held !== null ||
-              (playback.playing &&
-                story !== null &&
-                save !== null &&
-                battleScene(save, playKey(save), state.storySeenKey, story.has) !== null)
+              storyScene !== null || held !== null || (playback.playing && battleTalk !== null)
             }
           />
         </Suspense>

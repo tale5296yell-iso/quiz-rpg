@@ -7,8 +7,8 @@ import { backdropFile } from '../data/art.ts'
 import { toPlainText } from '../data/furigana.ts'
 import { ART_URLS } from '../data/load.ts'
 import { STORY_LABEL } from '../text/story.ts'
-import { Ruby } from '../ui/components/Ruby.tsx'
 import { useReducedMotion } from '../ui/effects/useReducedMotion.ts'
+import { PlaceName } from '../ui/screens/map/PlaceName.tsx'
 import type { MapArrivalProps } from '../ui/story/types.ts'
 import { worldMap } from '../ui/view/mapView.ts'
 import { ARRIVAL_MS } from '../ui/view/storyView.ts'
@@ -50,12 +50,11 @@ export function MapArrival({ area, ctx, mode, onDone }: MapArrivalProps) {
               />
             ))}
       </div>
-      <p
-        className="ma-name"
-        style={{ animationDelay: `${ARRIVAL_MS.hold + (reduced ? 0 : ARRIVAL_MS.glide) - 300}ms` }}
-      >
-        <Ruby text={area.name} mode={mode} />
-      </p>
+      <PlaceName
+        name={area.name}
+        mode={mode}
+        delayMs={ARRIVAL_MS.hold + (reduced ? 0 : ARRIVAL_MS.glide) - 300}
+      />
       <button
         type="button"
         className="st-tap"

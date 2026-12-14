@@ -51,6 +51,7 @@ import { AreaSheetWindow, themeOf } from './AreaSheet.tsx'
 import { MapAmbientLayer, MapCloud, MapCritters, MapDefs } from './MapDecor.tsx'
 import { MapEmblem } from './MapEmblem.tsx'
 import { MapViewport } from './MapViewport.tsx'
+import { PlaceName } from './PlaceName.tsx'
 
 const UPCOMING_NAMES: Readonly<Record<string, string>> = Object.fromEntries(
   Object.entries(MAP_UPCOMING).map(([id, entry]) => [id, say(entry)]),
@@ -62,6 +63,8 @@ const EAGER_TILES = 2
 const FLAG_RAISE_MS = 1200
 /** はじめてのクリアで雲が晴れ終わる（map.css の map-cloud-l。0.5秒待って1.2秒）のを見せてから、修行の案内を出す（ミリ秒） */
 const CLOUD_PART_MS = 2400
+/** 雲が晴れてから、その土地の名前を帯で見せる（始まりと長さ。地図の知らせは、消えるまで待つ） */
+const PLACE_NAME_MS = { delay: 1500, show: 3400 } as const
 /** タイルを読み終わるまでの下地の色（下から。草原・雪と工場・夕やみの森・雲の上） */
 const TILE_GROUND = ['#8fbf6a', '#d8e4ea', '#6f6a96', '#7a7f99'] as const
 
@@ -146,7 +149,10 @@ export function MapScreen(props: MapScreenProps) {
   const [cloudsGone, setCloudsGone] = useState(false)
   useEffect(() => {
     if (afterClear === null) return
-    const timer = window.setTimeout(() => setCloudsGone(true), CLOUD_PART_MS)
+    const timer = window.setTimeout(
+      () => setCloudsGone(true),
+      Math.max(CLOUD_PART_MS, PLACE_NAME_MS.delay + PLACE_NAME_MS.show),
+    )
     return () => window.clearTimeout(timer)
   }, [afterClear])
   const trainingOpen =
@@ -160,6 +166,7 @@ export function MapScreen(props: MapScreenProps) {
   const nextAfterClear = spots[spots.findIndex((s) => s.id === afterClear) + 1] ?? null
   // はじめてクリアした後：次の入り口の雲が晴れる（M14 の D13）
   const revealId = revealAfterClear(spots, afterClear, save)
+  const revealedSpot = spots.find((s) => s.id === revealId && s.playable) ?? null
   // 寄せる先：クリアの窓を閉じた後は次の入り口、「行けるように なった！」のときはその入り口
   const glideTo =
     afterClear !== null && nextAfterClear?.pos != null
@@ -415,6 +422,16 @@ export function MapScreen(props: MapScreenProps) {
         </button>
       </nav>
 
+      {/* 新しい土地の雲が晴れたら、名前を大きく出す（プロローグで はじまりの森に着いたときと同じ帯） */}
+      {revealedSpot === null ? null : (
+        <PlaceName
+          key={revealedSpot.id}
+          name={revealedSpot.name}
+          mode={mode}
+          delayMs={PLACE_NAME_MS.delay}
+          showMs={PLACE_NAME_MS.show}
+        />
+      )}
       <div className="map-notice">
         <StorageNotice state={state} mode={mode} />
         {state.notice === 'runDropped' ? (

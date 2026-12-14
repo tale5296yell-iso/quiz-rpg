@@ -26,7 +26,7 @@ import {
   type PlaybackState,
   startPlayback,
 } from './playback.ts'
-import { buildTimeline, type Cue, cueAt } from './timeline.ts'
+import { buildTimeline, type Cue, cueAt, untilMeeting } from './timeline.ts'
 import { useReducedMotion } from './useReducedMotion.ts'
 
 export type Playback = {
@@ -50,6 +50,8 @@ export function usePlayback(
   state: AppState,
   dispatch: Dispatch<AppAction>,
   ctx: GameContext | null,
+  /** この後に、ぬしとの初めての会話が出る（物語の版だけ） */
+  meeting: boolean,
 ): Playback {
   const reduced = useReducedMotion()
   const save = currentSave(state)
@@ -61,8 +63,9 @@ export function usePlayback(
   const cues = useMemo<readonly Cue[]>(() => {
     if (!wanted || save === null || ctx === null || transition === null || transition.key !== key)
       return []
-    return buildTimeline(transition.from, save, ctx)
-  }, [wanted, save, ctx, transition, key])
+    const all = buildTimeline(transition.from, save, ctx)
+    return meeting ? untilMeeting(all) : all
+  }, [wanted, save, ctx, transition, key, meeting])
 
   const [pb, setPb] = useState<PlaybackState | null>(null)
   // 描画の中で、今の key の再生かを確かめる（effect で始める前の一瞬も、0番目の cue を出す。D23）

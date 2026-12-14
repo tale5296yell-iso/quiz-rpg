@@ -22,7 +22,6 @@ import {
   sceneBgm,
   sceneSteps,
   skipTo,
-  yielding,
 } from './sceneSteps.ts'
 import { pictureBox, STORY_VIEWS, viewAnchor, viewTransform } from './storyViews.ts'
 import { layerStart, turnOf } from './turn.ts'
@@ -366,10 +365,6 @@ describe('ぬしに勝った直後（いその指摘 2026-12-14：丸いアイ�
         expect(onStage(steps, i), areaId).toBe(boss)
         expect(step.quiet, areaId).toBe(true)
       })
-      // 勝った瞬間の画面から続く「まいった」の間は、負けを認めた顔のまま。次の窓から、いつもの顔
-      const next = steps.findIndex((s, i) => i > 0 && s.kind === 'talk')
-      const scene = { kind: 'won', areaId } as const
-      expect(steps.map((_, i) => yielding(scene, steps, i))).toEqual(steps.map((_, i) => i < next))
     }
   })
 })

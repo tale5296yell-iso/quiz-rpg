@@ -1308,3 +1308,190 @@ body:has(.ma) .map-tabs {
     transform: translateY(100%);
   }
 }
+
+/* ---------- もらった地図の紙をつなげる（MapJoin.tsx。時間は mapJoin.ts の JOIN_MS と合わせる） ---------- */
+.mj {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+}
+/* もらった土地の紋章と名前は、紙がなじんでから出す */
+.map-screen .spot {
+  transition: opacity 0.5s ease-out;
+}
+.map-screen .spot-joining {
+  opacity: 0;
+}
+/* 雲は、紙が合わさるのといっしょに左右へ割れる */
+.map-joining {
+  --cloud-wait: 2.55s;
+}
+.map-joining :is(.map-here-btn, .map-hint) {
+  visibility: hidden;
+}
+.mj-tap {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: transparent;
+}
+.mj-under {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+}
+.mj-dim {
+  fill: rgb(22 18 34 / 0.55);
+  animation:
+    mj-in 0.5s ease-out both,
+    mj-out 0.9s ease-out 2.6s forwards;
+}
+/* もう持っている紙：破れ目の白い地とふちを見せ、どこにつながるかを示す */
+.mj-owned {
+  fill: #fbf3df;
+  stroke: rgb(96 64 28 / 0.55);
+  stroke-width: 1;
+  animation:
+    mj-in 0.5s ease-out 0.2s both,
+    mj-out 0.7s ease-in 4s forwards;
+}
+.mj-rise {
+  position: absolute;
+  left: 0;
+  right: 0;
+  animation:
+    mj-rise 1s cubic-bezier(0.2, 0.75, 0.3, 1) 0.35s both,
+    mj-out 0.7s ease-in 4s forwards;
+}
+.mj-dock {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 100%;
+  animation:
+    mj-dock 0.45s cubic-bezier(0.55, 0, 0.85, 0.5) 2.1s both,
+    mj-snap 0.32s ease-out 2.55s;
+}
+/* 紙の形は clip-path で切る（box-shadow は切り取られるので、影は1枚下に敷く） */
+.mj-shadow,
+.mj-paper,
+.mj-picture {
+  position: absolute;
+  inset: 0;
+}
+.mj-shadow {
+  background: rgb(10 6 22 / 0.5);
+  transform: translate(3px, 11px);
+  animation: mj-out 0.45s ease-in 2.1s forwards;
+}
+/* 破れ目に出る、紙の白い地 */
+.mj-paper {
+  background: linear-gradient(#fffaf0, #f3e6c8);
+}
+.mj-tiles {
+  position: absolute;
+  left: 0;
+}
+.mj-tint {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    rgb(240 214 160 / 0.3),
+    rgb(255 246 222 / 0.12) 48%,
+    rgb(120 84 40 / 0.16) 50%,
+    rgb(240 214 160 / 0.26)
+  );
+}
+/* かみ合った破れ目が光り、その上を光の粒が走る */
+.mj-seam,
+.mj-seam-glow {
+  fill: none;
+  stroke: #fff6c4;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  opacity: 0;
+  animation: mj-flash 1s ease-out 2.55s;
+}
+.mj-seam-glow {
+  stroke: rgb(255 206 84 / 0.6);
+  stroke-width: 11;
+}
+.mj-spark {
+  position: absolute;
+  left: -90px;
+  width: 90px;
+  height: 26px;
+  margin-top: -13px;
+  background: radial-gradient(closest-side, #fffdf0, rgb(255 220 110 / 0.8) 35%, transparent);
+  opacity: 0;
+  animation: mj-spark 0.7s ease-in-out 2.55s;
+}
+/* 道に順に灯る光 */
+.mj-light {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #fffef0 25%,
+    #ffd65a 48%,
+    rgb(255 190 60 / 0.35) 62%,
+    transparent 72%
+  );
+  animation: mj-light 0.35s ease-out both;
+}
+@keyframes mj-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes mj-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes mj-rise {
+  from {
+    transform: translateY(420px);
+  }
+}
+@keyframes mj-dock {
+  from {
+    transform: translateY(-46px) rotate(-3.5deg) scale(0.86);
+  }
+}
+@keyframes mj-snap {
+  35% {
+    transform: translateY(2px) scale(1.012);
+  }
+}
+@keyframes mj-flash {
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes mj-spark {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(calc(100vw + 90px));
+  }
+}
+@keyframes mj-light {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+}

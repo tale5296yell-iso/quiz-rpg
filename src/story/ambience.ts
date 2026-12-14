@@ -129,6 +129,17 @@ function paper(): Float32Array {
   })
 }
 
+/** とん、と紙と紙が合わさる（低く短い音に、紙のこすれを少し） */
+function snap(): Float32Array {
+  const raw = noise(97)
+  const dull = lowPass(1800)
+  return build(0.3, (t) => {
+    const x = raw()
+    const knock = Math.sin(TAU * (150 - 120 * t) * t) * fall(t, 0, 0.045)
+    return Math.min(1, t / 0.003) * (knock + (x - dull(x)) * fall(t, 0, 0.03) * 0.5)
+  })
+}
+
 /** エイゴンが跳ぶ、ざばーん */
 function splash(): Float32Array {
   const raw = noise(83)
@@ -162,6 +173,7 @@ const MAKERS: Readonly<Record<StorySound | StoryCue, () => Float32Array>> = {
   wind,
   fire,
   paper,
+  snap,
   splash,
   glint,
 }

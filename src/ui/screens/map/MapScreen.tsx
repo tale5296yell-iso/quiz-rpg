@@ -5,7 +5,7 @@
 // 地図の絵がないとき（fixtures）は、入り口を順に並べたボタンで出す。判断は mapView・panView（純粋関数）。
 
 import { type CSSProperties, useEffect, useState } from 'react'
-import { backdropFile, mapTileFiles } from '../../../data/art.ts'
+import { backdropFile } from '../../../data/art.ts'
 import { toPlainText } from '../../../data/furigana.ts'
 import { ART_URLS } from '../../../data/load.ts'
 import { say } from '../../../text/entry.ts'
@@ -25,13 +25,14 @@ import { MonsterArt } from '../../components/MonsterArt.tsx'
 import { Ruby } from '../../components/Ruby.tsx'
 import { StorageNotice } from '../../components/StorageNotice.tsx'
 import { Window } from '../../components/Window.tsx'
+import { useReducedMotion } from '../../effects/useReducedMotion.ts'
+import { cloudSea, isFar, partingPuffs } from '../../view/cloudSea.ts'
 import {
   areaCrowns,
   areaSheet,
   CRITTERS_PER_SPOT,
   holdReveal,
   MAP_INSETS,
-  type MapLayout,
   mapLayout,
   mapPointPos,
   mapSpots,
@@ -41,15 +42,15 @@ import {
   revealAfterClear,
   type SpotView,
   spotCritters,
-  tileLoadOrder,
   worldMap,
 } from '../../view/mapView.ts'
 import { ARRIVAL_MS, letterTip, receivedLetters } from '../../view/storyView.ts'
 import { hasTrainingMark, pendingTrainingOpen, trainingForms } from '../../view/trainingView.ts'
 import type { PlayProps } from '../shared.ts'
 import { AreaSheetWindow, themeOf } from './AreaSheet.tsx'
-import { MapAmbientLayer, MapCloud, MapCritters, MapDefs } from './MapDecor.tsx'
+import { CloudSeaLayer, MapAmbientLayer, MapCritters, MapDefs } from './MapDecor.tsx'
 import { MapEmblem } from './MapEmblem.tsx'
+import { MapTiles } from './MapTiles.tsx'
 import { MapViewport } from './MapViewport.tsx'
 import { PlaceName } from './PlaceName.tsx'
 
@@ -57,16 +58,14 @@ const UPCOMING_NAMES: Readonly<Record<string, string>> = Object.fromEntries(
   Object.entries(MAP_UPCOMING).map(([id, entry]) => [id, say(entry)]),
 )
 
-/** 先に読むタイルの数（いまここ に近い順。ほかは後から。M14 の D8） */
-const EAGER_TILES = 2
 /** 2回目からのクリアで、旗が立つ動き（map.css の spot-raise。0.4秒待って0.6秒）を見せる時間（ミリ秒） */
 const FLAG_RAISE_MS = 1200
 /** はじめてのクリアで雲が晴れ終わる（map.css の map-cloud-l。0.5秒待って1.2秒）のを見せてから、修行の案内を出す（ミリ秒） */
 const CLOUD_PART_MS = 2400
 /** 雲が晴れてから、その土地の名前を帯で見せる（始まりと長さ。地図の知らせは、消えるまで待つ） */
 const PLACE_NAME_MS = { delay: 1500, show: 3400 } as const
-/** タイルを読み終わるまでの下地の色（下から。草原・雪と工場・夕やみの森・雲の上） */
-const TILE_GROUND = ['#8fbf6a', '#d8e4ea', '#6f6a96', '#7a7f99'] as const
+/** もらった地図をつなげた後は、すぐ土地の名前を出す（ミリ秒） */
+const JOINED_NAME_DELAY_MS = 200
 
 /** 下の帯の高さを画面と共有する（mapView.MAP_INSETS） */
 const MAP_VARS = { '--map-bottom': `${MAP_INSETS.bottom}px` } as CSSProperties
@@ -91,6 +90,10 @@ export function MapScreen(props: MapScreenProps) {
   const mode = save.profile.display
   const [selected, setSelected] = useState<string | null>(null)
   const [afterClear, setAfterClear] = useState<string | null>(null)
+  // もらった地図をつなげる演出（物語の版だけ）。no：出さない、on：演出の間、done：終わった
+  const [joining, setJoining] = useState<'no' | 'on' | 'done'>('no')
+  const reduced = useReducedMotion()
+  const nameDelay = joining === 'done' ? JOINED_NAME_DELAY_MS : PLACE_NAME_MS.delay
   // お父さんの手紙（M22 の D5）：受け取った手紙があれば、下のタブから見返せる
   const [lettersOpen, setLettersOpen] = useState(false)
   const letters = story === null ? [] : receivedLetters(save, ctx, story.hasLetter)
@@ -107,7 +110,7 @@ export function MapScreen(props: MapScreenProps) {
   // 錠の絵（届いていなければ SVG の錠）
   const lockUrl =
     map?.backdrop.lock === undefined ? null : (ART_URLS[backdropFile(map.backdrop.lock)] ?? null)
-  // 雲の絵（届いていなければ SVG の雲）
+  // 雲の絵（届いていなければ、白い かすみだけ）
   const cloudUrls = (map?.backdrop.clouds ?? []).flatMap((name) => {
     const url = ART_URLS[backdropFile(name)]
     return url === undefined ? [] : [url]
@@ -133,12 +136,16 @@ export function MapScreen(props: MapScreenProps) {
       return monster === undefined || pos === null ? [] : [{ pos, monster }]
     })
   })
+  // 地図の絵の上の小さな動きは、雲の海の下では出さない
+  const sea = layout === null ? null : cloudSea(spots, layout)
   const ambient =
     map === null || layout === null
       ? []
       : (map.backdrop.ambient ?? []).flatMap((a) => {
           const pos = mapPointPos(layout, a)
-          return pos === null ? [] : [{ pos, kind: a.kind }]
+          return pos === null || (sea !== null && pos[1] * layout.height < sea.edge)
+            ? []
+            : [{ pos, kind: a.kind }]
         })
   // 地図の知らせ（進行中の run がなく、クリアの窓・読み込みの修復の知らせが出ていないとき）。
   // 「行けるように なった！」（M16 の D4）
@@ -148,13 +155,13 @@ export function MapScreen(props: MapScreenProps) {
   // 修行の案内（M21 の D4。1回だけ）。雲が晴れるのを見終わり、ほかの知らせがないとき
   const [cloudsGone, setCloudsGone] = useState(false)
   useEffect(() => {
-    if (afterClear === null) return
+    if (afterClear === null || joining === 'on') return
     const timer = window.setTimeout(
       () => setCloudsGone(true),
-      Math.max(CLOUD_PART_MS, PLACE_NAME_MS.delay + PLACE_NAME_MS.show),
+      Math.max(CLOUD_PART_MS, nameDelay + PLACE_NAME_MS.show),
     )
     return () => window.clearTimeout(timer)
-  }, [afterClear])
+  }, [afterClear, joining, nameDelay])
   const trainingOpen =
     quiet && areaOpen === null && !state.settingsOpen && (afterClear === null || cloudsGone)
       ? pendingTrainingOpen(save, ctx)
@@ -166,6 +173,8 @@ export function MapScreen(props: MapScreenProps) {
   const nextAfterClear = spots[spots.findIndex((s) => s.id === afterClear) + 1] ?? null
   // はじめてクリアした後：次の入り口の雲が晴れる（M14 の D13）
   const revealId = revealAfterClear(spots, afterClear, save)
+  const seaBefore =
+    revealId === null || layout === null ? null : cloudSea(holdReveal(spots, revealId), layout)
   const revealedSpot = spots.find((s) => s.id === revealId && s.playable) ?? null
   // 寄せる先：クリアの窓を閉じた後は次の入り口、「行けるように なった！」のときはその入り口
   const glideTo =
@@ -202,7 +211,8 @@ export function MapScreen(props: MapScreenProps) {
   const spotButton = (spot: SpotView, i: number) => {
     const theme = themeOf(spot.id)
     const crowns = spot.area === undefined || !spot.playable ? null : areaCrowns(save, spot.area)
-    const revealed = spot.id === revealId
+    // つなげる演出の間は、札を出さない（紙がなじんだ後に「道が つながった！」）
+    const revealed = spot.id === revealId && joining !== 'on'
     const classes = [
       'spot',
       theme === null ? '' : `at-${theme}`,
@@ -210,8 +220,10 @@ export function MapScreen(props: MapScreenProps) {
       spot.marks.flag ? 'spot-flag' : '',
       spot.marks.soon ? 'spot-soon' : '',
       spot.marks.locked ? 'spot-locked' : '',
+      isFar(spots, spot.id) ? 'spot-far' : '',
       justCleared && spot.id === lastCleared ? 'spot-raise' : '',
       revealed ? 'spot-revealed' : '',
+      spot.id === revealId && joining === 'on' ? 'spot-joining' : '',
     ].join(' ')
     const sub = spot.marks.locked
       ? say(MAP.locked)
@@ -282,7 +294,10 @@ export function MapScreen(props: MapScreenProps) {
   }
 
   return (
-    <main className="q-screen q-root map-screen" style={MAP_VARS}>
+    <main
+      className={`q-screen q-root map-screen ${joining === 'on' ? 'map-joining' : ''}`}
+      style={MAP_VARS}
+    >
       {map !== null && layout !== null ? (
         <MapViewport
           heightRatio={layout.height}
@@ -311,18 +326,24 @@ export function MapScreen(props: MapScreenProps) {
               <MapTiles layout={layout} width={width} focusY={hereSpot?.pos?.[1] ?? 1} />
               <MapAmbientLayer items={ambient} />
               <MapCritters critters={critters} catalog={ctx.content.art} />
-              {spots.map((spot, i) =>
-                spot.pos !== null && (spot.marks.locked || spot.id === revealId) ? (
-                  <MapCloud
-                    key={spot.id}
-                    pos={spot.pos}
-                    index={i}
-                    parting={spot.id === revealId}
-                    src={cloudUrls.length === 0 ? null : (cloudUrls[i % cloudUrls.length] ?? null)}
-                  />
-                ) : null,
-              )}
+              <CloudSeaLayer
+                sea={sea}
+                before={seaBefore}
+                parting={partingPuffs(seaBefore, sea)}
+                width={width}
+                urls={cloudUrls}
+              />
               {spots.map(spotButton)}
+              {joining === 'on' && story !== null && revealedSpot !== null ? (
+                <story.MapJoin
+                  backdrop={map.backdrop}
+                  layout={layout}
+                  spots={spots}
+                  areaId={revealedSpot.id}
+                  width={width}
+                  onDone={() => setJoining('done')}
+                />
+              ) : null}
             </>
           )}
         </MapViewport>
@@ -427,12 +448,12 @@ export function MapScreen(props: MapScreenProps) {
       </nav>
 
       {/* 新しい土地の雲が晴れたら、名前を大きく出す（プロローグで はじまりの森に着いたときと同じ帯） */}
-      {revealedSpot === null ? null : (
+      {revealedSpot === null || joining === 'on' ? null : (
         <PlaceName
           key={revealedSpot.id}
           name={revealedSpot.name}
           mode={mode}
-          delayMs={PLACE_NAME_MS.delay}
+          delayMs={nameDelay}
           showMs={PLACE_NAME_MS.show}
         />
       )}
@@ -483,6 +504,7 @@ export function MapScreen(props: MapScreenProps) {
               wide
               onClick={guard(() => {
                 setAfterClear(clearedArea.id)
+                if (mapCard !== null && layout !== null && !reduced) setJoining('on')
                 // 雲が晴れる遊べる入り口には、同じ操作の中で「行けるように なった！」の印を付ける
                 // （後から付けると、雲の演出に知らせが重なる。M16 の計画レビューの必須）
                 if (openedNow !== null)
@@ -583,59 +605,6 @@ function LetterMark() {
       <path d="M2.8 6.2 12 13.6l9.2-7.4" fill="none" stroke="#5a3a0e" strokeWidth="1.5" />
       <circle cx="12" cy="13.6" r="2.7" fill="#b33a3a" stroke="#5a1212" strokeWidth="1" />
     </svg>
-  )
-}
-
-/** タイル（下から順。上のタイルが上に重なり、下のふちを fade の高さでぼかす。M14 の D2・D8） */
-function MapTiles({
-  layout,
-  width,
-  focusY,
-}: {
-  readonly layout: MapLayout
-  readonly width: number
-  readonly focusY: number
-}) {
-  const order = tileLoadOrder(layout, focusY)
-  return (
-    <>
-      {layout.tiles.map((tile, i) => {
-        const files = mapTileFiles(tile.name, tile.widths)
-        const srcSet = files.flatMap((f) => {
-          const url = ART_URLS[f.file]
-          return url === undefined ? [] : [`${url} ${f.width}w`]
-        })
-        const smallest = files.at(-1)
-        const src = smallest === undefined ? undefined : ART_URLS[smallest.file]
-        const eager = order.indexOf(i) < EAGER_TILES
-        return (
-          <div
-            key={tile.name}
-            className={`map-tile ${tile.fade > 0 ? 'map-tile-fade' : ''}`}
-            style={
-              {
-                top: tile.top * width,
-                height: tile.height * width,
-                '--fade': `${tile.fade * width}px`,
-                '--ground': TILE_GROUND[i] ?? TILE_GROUND[0],
-              } as CSSProperties
-            }
-          >
-            {src === undefined ? null : (
-              <img
-                src={src}
-                srcSet={srcSet.join(', ')}
-                sizes={`${Math.round(width)}px`}
-                alt=""
-                draggable={false}
-                decoding="async"
-                fetchPriority={eager ? 'high' : 'low'}
-              />
-            )}
-          </div>
-        )
-      })}
-    </>
   )
 }
 

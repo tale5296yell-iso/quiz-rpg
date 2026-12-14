@@ -1,4 +1,4 @@
-// 地図の上の飾り（M14 の D13・D15）：行けない所を覆う雲・たどった道・
+// 地図の上の飾り（M14 の D13・D15）：行けない所をおおう雲の海・たどった道・
 // 出会ったモンスター・絵の上の小さな動き。どれも押せない（押すのは入り口の看板）。動きは transform と opacity だけ。
 // 位置は地図全体の割合（0〜1）。判断は mapView（純粋関数）。
 
@@ -6,100 +6,83 @@ import type { CSSProperties } from 'react'
 import { toPlainText } from '../../../data/furigana.ts'
 import type { ArtCatalog, MapAmbient, Monster } from '../../../data/schema.ts'
 import { MonsterArt } from '../../components/MonsterArt.tsx'
+import { type CloudSea, PUFF_ASPECT, type Puff } from '../../view/cloudSea.ts'
 
 type Pos = readonly [number, number]
 
+/** 城のまわりで、かすみを晴らす半径（地図の幅に対する割合） */
+const PEAK_R = 0.34
+
 const at = (pos: Pos): CSSProperties => ({ left: `${pos[0] * 100}%`, top: `${pos[1] * 100}%` })
 
-/** 雲の丸（viewBox 200×110）。左の半分と右の半分に分け、晴れるときに左右へ割れる */
-const CLOUD_LEFT = [
-  [32, 72, 26],
-  [60, 50, 30],
-  [96, 40, 34],
-  [62, 84, 26],
-  [100, 80, 30],
-] as const
-const CLOUD_RIGHT = [
-  [136, 46, 30],
-  [166, 66, 27],
-  [140, 84, 27],
-  [180, 84, 20],
-] as const
-
-function CloudHalf({
-  circles,
-  side,
-}: {
-  readonly circles: typeof CLOUD_LEFT | typeof CLOUD_RIGHT
-  readonly side: 'l' | 'r'
-}) {
-  return (
-    <g className={`cloud-${side}`}>
-      {circles.map(([cx, cy, r]) => (
-        <circle key={`o${cx}-${cy}`} cx={cx} cy={cy} r={r + 2.5} fill="#7d8ea8" />
-      ))}
-      {circles.map(([cx, cy, r]) => (
-        <circle key={`f${cx}-${cy}`} cx={cx} cy={cy} r={r} fill="url(#gCloud)" />
-      ))}
-      {circles.map(([cx, cy, r]) => (
-        <circle
-          key={`h${cx}-${cy}`}
-          cx={cx - r * 0.25}
-          cy={cy - r * 0.3}
-          r={r * 0.45}
-          fill="#fff"
-          opacity=".55"
-        />
-      ))}
-    </g>
-  )
-}
-
-/** 行けない入り口の目印を覆う雲（M14 の D13）。parting で左右に割れて晴れる */
-export function MapCloud({
-  pos,
-  index,
+/**
+ * まだ行けない土地をおおう雲の海（並びは cloudSea.ts）。parting は、ひらいた土地の分で、左右へ割れて消える。
+ * 雲の絵がなければ、白い かすみだけ
+ */
+export function CloudSeaLayer({
+  sea,
+  before,
   parting,
-  src,
+  width,
+  urls,
 }: {
-  readonly pos: Pos
-  readonly index: number
-  readonly parting: boolean
-  /** 雲の絵（いそが Gemini で描いた絵。M14 の D13）。なければ SVG の雲 */
-  readonly src: string | null
+  readonly sea: CloudSea | null
+  /** ひらく前の雲の海（ひらいた直後だけ） */
+  readonly before: CloudSea | null
+  readonly parting: readonly Puff[]
+  readonly width: number
+  readonly urls: readonly string[]
 }) {
-  const classes = `map-cloud map-cloud-v${index % 3} ${index % 2 === 1 ? 'map-cloud-flip' : ''} ${parting ? 'map-cloud-part' : ''}`
-  if (src !== null)
-    // 同じ絵を左半分と右半分に切って重ねる（晴れるとき、左右に割れて動く）
-    return (
-      <div className={`${classes} map-cloud-art`} style={at(pos)} aria-hidden="true">
-        <span className="map-cloud-inner">
-          <img src={src} alt="" className="map-cloud-img cloud-l" draggable={false} />
-          <img src={src} alt="" className="map-cloud-img cloud-r" draggable={false} />
-        </span>
-      </div>
+  const puff = (p: Puff, className: string) => {
+    const src = urls[p.art % Math.max(1, urls.length)]
+    return src === undefined ? null : (
+      <span
+        key={p.key}
+        className={className}
+        style={{
+          left: (p.x - p.w / 2) * width,
+          top: (p.y - p.w / PUFF_ASPECT / 2) * width,
+          width: p.w * width,
+        }}
+      >
+        <img src={src} alt="" className={p.flip ? 'sea-flip' : ''} draggable={false} />
+      </span>
     )
+  }
+  const mist = (s: CloudSea, className: string) => (
+    <span
+      className={`sea-mist ${className}`}
+      style={
+        {
+          height: s.edge * width,
+          ...(s.peak !== null && {
+            '--peak-x': `${s.peak[0] * width}px`,
+            '--peak-y': `${s.peak[1] * width}px`,
+            '--peak-r': `${PEAK_R * width}px`,
+          }),
+        } as CSSProperties
+      }
+    >
+      <i />
+    </span>
+  )
+  if (sea === null && before === null) return null
   return (
-    <div className={classes} style={at(pos)} aria-hidden="true">
-      <svg viewBox="0 0 200 116" className="map-cloud-svg" aria-hidden="true">
-        <ellipse cx="104" cy="108" rx="86" ry="8" fill="#1c2840" opacity=".22" />
-        <CloudHalf circles={CLOUD_LEFT} side="l" />
-        <CloudHalf circles={CLOUD_RIGHT} side="r" />
-      </svg>
+    <div className="sea" aria-hidden="true">
+      {before === null ? null : mist(before, 'sea-mist-part')}
+      {sea === null ? null : mist(sea, '')}
+      {sea?.puffs.map((p) => puff(p, 'sea-puff'))}
+      {sea === null ? null : <span className="sea-far" style={{ height: sea.edge * width }} />}
+      {parting.map((p) => puff(p, `sea-puff ${p.x < 0.5 ? 'sea-part-l' : 'sea-part-r'}`))}
     </div>
   )
 }
 
-/** 雲の色（上が白く、下が青み）。地図に1つだけ置く */
+/** 錠の色と光。地図に1つだけ置く */
 export function MapDefs() {
   return (
     <svg width="0" height="0" className="absolute" aria-hidden="true">
       <defs>
-        <linearGradient id="gCloud" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#fffdf7" />
-          <stop offset=".6" stopColor="#f1f4f8" />
-          <stop offset="1" stopColor="#cfdbe8" />
-        </linearGradient>
         {/* 錠の真ちゅう（つると本体で同じ色。M14 の実機の指摘） */}
         <linearGradient id="gLock" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#ffe9a6" />

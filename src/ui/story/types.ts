@@ -6,6 +6,7 @@ import type { Area } from '../../data/schema.ts'
 import type { GameContext } from '../../game/context.ts'
 import type { DisplayMode } from '../../game/types.ts'
 import type { GuardOptions } from '../effects/useInputGuard.ts'
+import type { MapBackdrop, MapLayout, SpotView } from '../view/mapView.ts'
 import type { StoryScene, TalkerOf } from '../view/storyView.ts'
 
 /** 入力止め（App の guard と同じ形） */
@@ -32,6 +33,19 @@ export type MapArrivalProps = {
   readonly ctx: GameContext
   readonly mode: DisplayMode
   /** 演出が終わった・途中で押された */
+  readonly onDone: () => void
+}
+
+export type MapJoinProps = {
+  readonly backdrop: MapBackdrop
+  readonly layout: MapLayout
+  /** 入り口（道の順） */
+  readonly spots: readonly SpotView[]
+  /** もらった地図の土地 */
+  readonly areaId: string
+  /** 地図の幅（px） */
+  readonly width: number
+  /** つながり終わった・途中で押された */
   readonly onDone: () => void
 }
 
@@ -72,6 +86,8 @@ export type StoryUi = {
   readonly Scene: ComponentType<StorySceneProps>
   /** プロローグの終わりから地図へ */
   readonly MapArrival: ComponentType<MapArrivalProps>
+  /** もらった地図の紙を、いまの地図につなげる（地図の絵の上に重ねる） */
+  readonly MapJoin: ComponentType<MapJoinProps>
   /** 手紙の一覧 */
   readonly LetterBook: ComponentType<LetterBookProps>
   /** 笛の絵と、胸の星 */

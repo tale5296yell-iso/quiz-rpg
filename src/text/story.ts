@@ -48,7 +48,7 @@ export type StoryLine = {
 /** 背景で鳴り続ける音（src/story/ambience.ts） */
 export type StorySound = 'waves' | 'wind' | 'fire'
 /** 1回だけの音 */
-export type StoryCue = 'paper' | 'splash' | 'glint'
+export type StoryCue = 'paper' | 'splash' | 'glint' | 'snap'
 export type StoryFx = 'fall' | 'in'
 /** 場面の曲（src/ui/sound/bgm/tracks.ts の名前）。home は家の曲、title はタイトルの曲 */
 export type StoryBgm = 'home' | 'title'
@@ -831,7 +831,7 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
         '{約束|やくそく}だったな。これが、{預|あず}かって いた {物|もの}だ。{海|うみ}べの {土地|とち}の {地図|ちず}だぞ。',
       ),
       iso(
-        'これ……お{父|とう}さんの {地図|ちず}だ。あんなに {大事|だいじ}に してたのに、{切|き}っちゃったんですか？',
+        'これ……お{父|とう}さんの {地図|ちず}だ。あんなに {大事|だいじ}に してたのに、{破|やぶ}っちゃったんですか？',
       ),
       by(
         'kumagon',
@@ -855,7 +855,7 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
         quiet: true,
         lines: [
           n(
-            '「まもりのたて」を {覚|おぼ}える ころには、{木|き}の {間|あいだ}に {一番星|いちばんぼし}が {光|ひか}って いる。',
+            '「まもりのたて」を {覚|おぼ}えた いそが {見上|みあ}げると、{夕暮|ゆうぐ}れの {空|そら}に {一番星|いちばんぼし}が {光|ひか}って いた。',
           ),
         ],
       },
@@ -866,7 +866,7 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
         still: 1300,
         lines: [
           n(
-            '{日|ひ}が {暮|く}れると、みんなで {火|ひ}を {囲|かこ}んだ。クマゴンが、{葉|は}っぱで {何重|なんじゅう}にも くるんだ {包|つつ}みを {出|だ}して きた。',
+            '{日|ひ}が {暮|く}れて、みんなで {火|ひ}を {囲|かこ}む。クマゴンが、{葉|は}っぱで {何重|なんじゅう}にも くるんだ {包|つつ}みを {出|だ}して きた。',
           ),
           by(
             'kumagon',
@@ -1176,7 +1176,7 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
         'さあ、{約束|やくそく}の {宝|たから}を {受|う}け{取|と}れ！ {次|つぎ}の {土地|とち}、{砂漠|さばく}の {地図|ちず}だ。',
       ),
       n(
-        '{森|もり}で もらった {一枚|いちまい}と {並|なら}べて みる。{切|き}り{口|くち}が ぴたりと {合|あ}って、{道|みち}が つながった。',
+        '{森|もり}で もらった {一枚|いちまい}と {並|なら}べて みる。{破|やぶ}れ{目|め}が ぴたりと {合|あ}って、{道|みち}が つながった。',
       ),
       by(
         'oodakon',

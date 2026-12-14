@@ -11,6 +11,7 @@ import { prepareBgm } from '../ui/sound/player.ts'
 import type { StoryUi } from '../ui/story/types.ts'
 import { LetterBook } from './LetterBook.tsx'
 import { MapArrival } from './MapArrival.tsx'
+import { MapJoin } from './MapJoin.tsx'
 import { bossRoomUrl } from './roomLight.ts'
 import { Scene } from './Scene.tsx'
 import { roadTalker, sceneSteps } from './sceneSteps.ts'
@@ -24,6 +25,7 @@ export const storyUi: StoryUi = {
   hasLetter: (areaId) => STORY_CHAPTERS[areaId] !== undefined,
   Scene,
   MapArrival,
+  MapJoin,
   LetterBook,
   WhistleStar,
   bossRoom: bossRoomUrl,

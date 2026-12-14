@@ -1,5 +1,5 @@
 // ぬしに勝った瞬間（いその決定 2026-12-14「A案」）。戦闘の枠（HP・仲間の帯・4択）を外して、ぬしの部屋だけにする。
-// 白く光る → 目を閉じて、負けを認める ぬし → 「〇〇に 勝った！」を1回だけ → ひと呼吸おいて、最後の問題の答えと解説を下に小さく。
+// 白く光る → 軽く頭を下げる ぬし（顔はいつもの顔。いその決定 2026-12-14）→ 「〇〇に 勝った！」を1回だけ → ひと呼吸おいて、最後の問題の答えと解説を下に小さく。
 // 押すと、字と光が引いて、ぬしは消えずに次へ続く（物語の版では、同じ部屋の同じ所で「まいった」と話しだす。
 // 部屋と ぬしの置き方は src/story/story.css の .st-bg・.st-mon-boss と同じ）。見た目は theme/bossWin.css。
 
@@ -72,8 +72,6 @@ export function BossWin({
           art={monster.art}
           catalog={catalog}
           label={toPlainText(monster.name)}
-          face="defeated"
-          still
           className="bw-art"
           emojiClassName="text-8xl"
         />

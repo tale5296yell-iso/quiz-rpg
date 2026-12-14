@@ -172,16 +172,6 @@ export function sceneSteps(scene: StoryScene): readonly SceneStep[] {
   }
 }
 
-/**
- * ぬしが、負けを認めた顔のままか。勝った瞬間の画面（BossWin）から続く、はじめの「まいった」と その後の間だけ。
- * 次の窓からは、いつもの顔に戻る
- */
-export function yielding(scene: StoryScene, steps: readonly SceneStep[], index: number): boolean {
-  return (
-    scene.kind === 'won' && steps.slice(0, index + 1).filter((s) => s.kind === 'talk').length === 1
-  )
-}
-
 /** 旅の仲間（道のわきへ下がらず、いっしょに前へ歩きだす。道中の相手にはならない） */
 export const COMPANION = 'kinokon'
 

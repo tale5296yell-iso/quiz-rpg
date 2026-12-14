@@ -11,6 +11,7 @@ const VOLUME: Readonly<Record<StorySound | StoryCue, number>> = {
   wind: 0.1,
   fire: 0.06,
   paper: 0.12,
+  snap: 0.16,
   splash: 0.1,
   glint: 0.06,
 }
@@ -66,6 +67,13 @@ export function setAmbience(id: StorySound | null): void {
   source.connect(gain).connect(ctx.destination)
   source.start()
   current = { id, source, gain }
+}
+
+/** もうすぐ要る1回だけの音を、先に作っておく */
+export function prepareCues(cues: readonly StoryCue[]): void {
+  const ctx = sfxAudio()
+  if (ctx === null) return
+  for (const id of cues) bufferOf(ctx, id)
 }
 
 /** 1回だけの音を鳴らす */

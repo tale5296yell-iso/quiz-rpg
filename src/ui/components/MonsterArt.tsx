@@ -18,7 +18,7 @@ type Props = {
   readonly still?: boolean
   /** 構え（M9 の D5）。cue ごとに key を変えて描き直すと、動きが始めからになる */
   readonly pose?: MonsterPose
-  /** 顔（defeated は ぬしが負けを認めた顔：目を閉じ、口を結んで静かに笑う。BossWin.tsx。その絵がなければ normal と同じ） */
+  /** 顔（defeated は ぬしが負けを認めた顔：目を閉じ、口を結んで静かに笑う。いまは絵の一覧だけ。その絵がなければ normal と同じ） */
   readonly face?: 'normal' | 'defeated'
   /** 箱の大きさ（幅と高さを必ず決める） */
   readonly className?: string

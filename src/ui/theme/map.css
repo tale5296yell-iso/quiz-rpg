@@ -1038,76 +1038,77 @@
   margin: 0 calc(11cqw - 8px);
 }
 
-/* ---------- 行けない所の雲（M14 の D13）：目印を覆う。はじめてのクリアの後、左右に割れて晴れる ---------- */
-.map-cloud {
-  position: absolute;
-  z-index: 3;
-  width: 56%;
-  transform: translate(-50%, -58%);
-  pointer-events: none;
-}
-/* 形に幅を持たせる（同じ雲のくり返しに見せない） */
-.map-cloud-v1 {
-  width: 62%;
-  transform: translate(-48%, -54%);
-}
-.map-cloud-v2 {
-  width: 50%;
-  transform: translate(-54%, -62%);
-}
-.map-cloud-svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-.map-cloud-flip .map-cloud-svg {
-  transform: scaleX(-1);
-}
-/* 雲の絵：同じ絵を左右の半分に切って重ねる */
-.map-cloud-art {
-  aspect-ratio: 2.15;
-}
-.map-cloud-img {
+/* ---------- まだ行けない土地をおおう雲の海（cloudSea.ts）。ひらくと、その土地の分だけ左右へ割れる ---------- */
+.sea {
   position: absolute;
   inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+}
+/* 雲のすき間から下の絵が見えないように敷く、白い かすみ。下の端はぼかす。城のまわりだけ晴らす */
+.sea-mist {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 96px), transparent calc(100% - 14px));
+  mask-image: linear-gradient(#000 calc(100% - 96px), transparent calc(100% - 14px));
+}
+.sea-mist i {
+  position: absolute;
+  inset: 0;
+  background: #e8ecf4;
+  -webkit-mask-image: radial-gradient(
+    circle var(--peak-r, 0) at var(--peak-x, 0) var(--peak-y, 0),
+    transparent 62%,
+    #000 100%
+  );
+  mask-image: radial-gradient(
+    circle var(--peak-r, 0) at var(--peak-x, 0) var(--peak-y, 0),
+    transparent 62%,
+    #000 100%
+  );
+}
+.sea-puff {
+  position: absolute;
+}
+.sea-puff img {
+  display: block;
   width: 100%;
-  height: 100%;
-  object-fit: contain;
+  max-width: none;
+  height: auto;
   user-select: none;
   -webkit-user-drag: none;
 }
-.map-cloud-img.cloud-l {
-  clip-path: inset(0 49.5% 0 0);
-}
-.map-cloud-img.cloud-r {
-  clip-path: inset(0 0 0 49.5%);
-}
-.map-cloud-inner {
-  position: absolute;
-  inset: 0;
-}
-.map-cloud-flip .map-cloud-inner {
+.sea-puff .sea-flip {
   transform: scaleX(-1);
 }
-/* 絵の雲は横に長いので、SVG の雲より幅を広げて目印を覆う */
-.map-cloud-art.map-cloud-v0 {
-  width: 74%;
+/* 奥（上）ほど、青く かすむ */
+.sea-far {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  background: linear-gradient(rgb(96 124 190 / 0.5), rgb(126 152 208 / 0.28) 45%, transparent 92%);
 }
-.map-cloud-art.map-cloud-v1 {
-  width: 80%;
+.sea-part-l {
+  animation: map-cloud-l 1.2s var(--cloud-wait, 0.5s) ease-in both;
 }
-.map-cloud-art.map-cloud-v2 {
-  width: 68%;
+.sea-part-r {
+  animation: map-cloud-r 1.2s var(--cloud-wait, 0.5s) ease-in both;
 }
-.map-cloud-part .cloud-l {
-  animation: map-cloud-l 1.2s 0.5s ease-in both;
+.sea-mist-part {
+  animation: map-fade-out 1s var(--cloud-wait, 0.5s) ease-in both;
 }
-.map-cloud-part .cloud-r {
-  animation: map-cloud-r 1.2s 0.5s ease-in both;
-}
-.map-cloud-part ellipse {
-  animation: map-fade-out 0.8s 0.5s ease-in both;
+/* 次の1つより先の土地は、紋章と錠だけ（名前の札は読み上げにだけ残す） */
+.spot-far .spot-ribbon-wrap,
+.spot-far .board-sub {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 @keyframes map-cloud-l {
   to {
@@ -1501,7 +1502,9 @@
   .spot-chip-new {
     animation: none;
   }
-  .map-cloud-part {
+  .sea-part-l,
+  .sea-part-r,
+  .sea-mist-part {
     display: none;
   }
 }

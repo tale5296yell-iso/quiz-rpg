@@ -44,7 +44,6 @@ import {
   sceneSteps,
   skipTo,
   walksOn,
-  yielding,
 } from './sceneSteps.ts'
 import { playCue, prepareSounds, setAmbience } from './sound.ts'
 import { TalkBox } from './TalkBox.tsx'
@@ -432,7 +431,6 @@ export function Scene({
                 art={standing.art}
                 catalog={ctx.content.art}
                 label={toPlainText(standing.name)}
-                face={yielding(scene, steps, index) ? 'defeated' : 'normal'}
                 className="st-mon-art"
                 emojiClassName="text-8xl"
               />

@@ -11,7 +11,7 @@ import { areaMonsterIds, areaZakoIds, stageRecordOf } from '../../game/stages.ts
 import { type ArtUrls, backdropUrl } from './artView.ts'
 import type { Insets } from './placeView.ts'
 
-type MapBackdrop = Extract<Backdrop, { kind: 'map' }>
+export type MapBackdrop = Extract<Backdrop, { kind: 'map' }>
 
 /** 地図（art.json の kind: 'map'。多くても1つ）。なければ null */
 export function worldMap(

@@ -1,0 +1,64 @@
+// 地図のタイル（下から上へ積んだ絵）。地図の画面と、もらった地図をつなげる演出（src/story/MapJoin.tsx）で使う。
+
+import type { CSSProperties } from 'react'
+import { mapTileFiles } from '../../../data/art.ts'
+import { ART_URLS } from '../../../data/load.ts'
+import { type MapLayout, tileLoadOrder } from '../../view/mapView.ts'
+
+/** 先に読むタイルの数（いまここ に近い順。ほかは後から。M14 の D8） */
+const EAGER_TILES = 2
+/** タイルを読み終わるまでの下地の色（下から。草原・雪と工場・夕やみの森・雲の上） */
+const TILE_GROUND = ['#8fbf6a', '#d8e4ea', '#6f6a96', '#7a7f99'] as const
+
+/** タイル（下から順。上のタイルが上に重なり、下のふちを fade の高さでぼかす。M14 の D2・D8） */
+export function MapTiles({
+  layout,
+  width,
+  focusY,
+}: {
+  readonly layout: MapLayout
+  readonly width: number
+  readonly focusY: number
+}) {
+  const order = tileLoadOrder(layout, focusY)
+  return (
+    <>
+      {layout.tiles.map((tile, i) => {
+        const files = mapTileFiles(tile.name, tile.widths)
+        const srcSet = files.flatMap((f) => {
+          const url = ART_URLS[f.file]
+          return url === undefined ? [] : [`${url} ${f.width}w`]
+        })
+        const smallest = files.at(-1)
+        const src = smallest === undefined ? undefined : ART_URLS[smallest.file]
+        const eager = order.indexOf(i) < EAGER_TILES
+        return (
+          <div
+            key={tile.name}
+            className={`map-tile ${tile.fade > 0 ? 'map-tile-fade' : ''}`}
+            style={
+              {
+                top: tile.top * width,
+                height: tile.height * width,
+                '--fade': `${tile.fade * width}px`,
+                '--ground': TILE_GROUND[i] ?? TILE_GROUND[0],
+              } as CSSProperties
+            }
+          >
+            {src === undefined ? null : (
+              <img
+                src={src}
+                srcSet={srcSet.join(', ')}
+                sizes={`${Math.round(width)}px`}
+                alt=""
+                draggable={false}
+                decoding="async"
+                fetchPriority={eager ? 'high' : 'low'}
+              />
+            )}
+          </div>
+        )
+      })}
+    </>
+  )
+}

@@ -5,6 +5,7 @@ import {
   STORY_BEFORE_WHISTLE,
   STORY_CHAPTERS,
   STORY_TUTORIAL,
+  type StoryAct,
   type StoryArt,
   type StoryBgm,
   type StoryCue,
@@ -28,6 +29,10 @@ type Look = {
   readonly sound?: StorySound
   readonly cue?: StoryCue
   readonly light?: StoryLight
+  readonly act?: StoryAct
+  readonly flip?: true
+  readonly asleep?: true
+  readonly quietly?: true
 }
 export type SceneStep = Look &
   /** 会話の窓。art は物語の1枚絵（なければ、その場面のステージの道の絵） */
@@ -36,7 +41,8 @@ export type SceneStep = Look &
     /** 窓を出さず、絵だけを見せる間（ms で次へ。押しても次へ） */
     | {
         readonly kind: 'still'
-        readonly art: StoryArt
+        /** null なら、会話の途中の間（道や、立っている子だけが見える） */
+        readonly art: StoryArt | null
         readonly ms: number
         readonly title: boolean
         /** 絵が消えていく色 */
@@ -56,9 +62,11 @@ const talk = (
 ): SceneStep[] => {
   // 寄る所は、次に替えるまで続く
   let view = look.view
-  return lines.map((line) => {
-    const { noFace, quiet, cue, light } = line
+  let flip = look.flip
+  return lines.flatMap((line): SceneStep[] => {
+    const { noFace, quiet, cue, light, act, asleep, quietly, pause } = line
     view = line.view ?? view
+    flip = line.flip ?? flip
     const own: Look = {
       ...look,
       ...(view && { view }),
@@ -66,8 +74,28 @@ const talk = (
       ...(quiet && { quiet }),
       ...(cue && { cue }),
       ...(light && { light }),
+      ...(act && { act }),
+      ...(flip && { flip }),
+      ...(asleep && { asleep }),
+      ...(quietly && { quietly }),
     }
-    return line.dark === true ? { kind: 'card', line, ...own } : { kind: 'talk', line, art, ...own }
+    const step: SceneStep =
+      line.dark === true ? { kind: 'card', line, ...own } : { kind: 'talk', line, art, ...own }
+    if (pause === undefined) return [step]
+    // 間には、窓の音と動きを引きずらない
+    const { cue: _cue, act: _act, light: _light, ...rest } = own
+    const still: SceneStep = {
+      ...rest,
+      kind: 'still',
+      art,
+      ms: pause.ms,
+      title: false,
+      veil: null,
+      letters: [],
+      ...(pause.act && { act: pause.act }),
+      ...(pause.light && { light: pause.light }),
+    }
+    return [step, still]
   })
 }
 
@@ -161,6 +189,10 @@ export function sceneBgm(
 /** 画面に立たない話し手（地の文と人。人は描かない） */
 const UNSEEN: ReadonlySet<string> = new Set(['narration', 'iso', 'mother', 'father'])
 
+/** 会話の途中の、文のない間（StoryLine の pause。物語の絵の上ではないもの） */
+export const isPause = (step: SceneStep | undefined): boolean =>
+  step?.kind === 'still' && step.art === null
+
 /**
  * その窓で道に立っているモンスター（いちばん最近に話した子）。いそや地の文の番でも、その場にいる。
  * まだだれも話していなければ host（勝ったばかりの相手。いなければ null）。
@@ -171,10 +203,13 @@ export function onStage(
   index: number,
   host: string | null = null,
 ): string | null {
+  // 文のない間は、その前の窓と同じ
+  if (isPause(steps[index])) return onStage(steps, index - 1, host)
   const now = steps[index]
   if (now?.kind !== 'talk' || now.art !== null || now.line.unseen === true) return null
   for (let i = index; i >= 0; i--) {
     const step = steps[i]
+    if (isPause(step)) continue
     if (step?.kind !== 'talk' || step.art !== null) break
     if (!UNSEEN.has(step.line.who)) return step.line.who
   }

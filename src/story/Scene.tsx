@@ -32,6 +32,7 @@ import {
   artKey,
   COMPANION,
   canSkip,
+  isPause,
   lightOf,
   onStage,
   resumeIndex,
@@ -65,6 +66,8 @@ const MIST_IN_MS = { end: 1800, skip: 1100 } as const
 const PART_MS = { withMonster: 1100, windowOnly: 520, reduced: 200, gone: 300 } as const
 /** 章の終わりは、白い光や暗がりから、ゆっくり地図が見えてくる（story.css の st-part[data-scene="ending"]） */
 const ENDING_OUT_MS = 900
+/** 会話の文の字（story.css の .st-text と同じ太さ） */
+const TALK_FONT = '500 17px "Zen Maru Gothic"'
 /** そのほかの場面の終わり・［とばす］：場面ごと、すっと消す（story.css の st-fade-out・st-quick） */
 const FADE_OUT_MS = 250
 /** 場面に入ってから、はじめの窓が出るまで（後ろの絵が見えてから。戦闘の画面の上では、もう見えている） */
@@ -156,6 +159,13 @@ export function Scene({
     return () => {
       on = false
     }
+  }, [])
+  // この場面の文の字も先に読み込む（窓が開いてから、字の形が入れ替わって見えないように）
+  // biome-ignore lint/correctness/useExhaustiveDependencies: 場面の始まりに1回だけ
+  useEffect(() => {
+    const text = steps.map((s) => (s.kind === 'talk' ? s.line.text : '')).join('')
+    // 読めなくても、ブラウザが表示のときに読み直すか、代わりの字で出す
+    document.fonts.load(TALK_FONT, text).catch(() => {})
   }, [])
   const layer = useRef<HTMLDivElement>(null)
   const step = steps[index]
@@ -332,6 +342,9 @@ export function Scene({
           index === 0 ? 'st-first' : '',
           index === 0 && step.kind === 'card' ? 'st-at-once' : '',
           closing === null ? '' : 'st-closing',
+          // 次の窓でも同じ子が立っているなら、窓だけを閉じる
+          closing !== null && onStage(steps, closing, rival) === stage ? 'st-stay' : '',
+          step.quietly === true ? 'st-quietly' : '',
           quick === null
             ? parting
               ? 'st-part'
@@ -377,13 +390,22 @@ export function Scene({
             key={standing.id}
             className={`st-mon ${joined ? 'st-mon-joined' : scene.kind === 'won' ? 'st-mon-boss' : stage === COMPANION ? 'st-mon-with' : ''}`}
           >
-            <MonsterArt
-              art={standing.art}
-              catalog={ctx.content.art}
-              label={toPlainText(standing.name)}
-              className="st-mon-art"
-              emojiClassName="text-8xl"
-            />
+            <div
+              className={[
+                'st-mon-act',
+                step.act === undefined ? '' : `st-act-${step.act}`,
+                step.flip === true ? 'st-flip' : '',
+                step.asleep === true ? 'st-asleep' : '',
+              ].join(' ')}
+            >
+              <MonsterArt
+                art={standing.art}
+                catalog={ctx.content.art}
+                label={toPlainText(standing.name)}
+                className="st-mon-art"
+                emojiClassName="text-8xl"
+              />
+            </div>
           </div>
         ) : null}
         {title ? <GameTitle ctx={ctx} /> : null}
@@ -458,7 +480,7 @@ export function Scene({
         !title &&
         letter === null &&
         canSkip(scene) &&
-        skippable(scene, index, steps.length) ? (
+        skippable(scene, index, steps.length - (isPause(steps.at(-1)) ? 1 : 0)) ? (
           <button type="button" className="st-skip" onClick={guard(() => go(skipTo(steps, index)))}>
             <Ruby text={STORY_LABEL.skip} mode={mode} />
             <span aria-hidden="true">▶▶</span>

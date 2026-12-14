@@ -12,6 +12,7 @@ import {
   artOf,
   canSkip,
   dawnLevel,
+  isPause,
   lightOf,
   onStage,
   resumeIndex,
@@ -38,7 +39,7 @@ describe('場面の並び', () => {
         { kind: 'won', areaId },
       ] as const)
         expect(
-          sceneSteps(scene).every((s) => s.kind === 'talk'),
+          sceneSteps(scene).every((s) => s.kind === 'talk' || isPause(s)),
           areaId,
         ).toBe(true)
     }
@@ -52,6 +53,33 @@ describe('場面の並び', () => {
     expect(line('forest', false)).toContain('{伝言|でんごん}')
     expect(line('forest', true)).not.toContain('{伝言|でんごん}')
     expect(line('cave', true)).toBe(line('cave', false))
+  })
+  it('笑いの受けの間：窓の後に文のない間が入り、相手は立ったまま。動き・向きは決めた窓だけ（いその指摘 2026-12-14）', () => {
+    const road = (areaId: string, stageIndex: number) =>
+      sceneSteps({ kind: 'road', areaId, stageIndex })
+    const hana = road('forest', 2)
+    const beat = hana.findIndex(isPause)
+    expect(hana[beat]).toMatchObject({ kind: 'still', art: null, act: 'hop' })
+    expect(hana[beat + 1]?.act).toBeUndefined()
+    expect(onStage(hana, beat, 'hanapyon')).toBe('hanapyon')
+    // 石像は、いそが図鑑を見ている窓から最後まで反対を向き、はねずに下がる
+    const neko = road('ruins', 3)
+    const turned = neko.findIndex((s) => s.flip === true)
+    expect(turned).toBeGreaterThan(0)
+    expect(neko.slice(turned).every((s) => s.flip === true)).toBe(true)
+    expect(neko.at(-1)).toMatchObject({ kind: 'still', quietly: true })
+    // 間で光が暮れ、次の窓も暮れたまま
+    const boss = sceneSteps({ kind: 'boss', areaId: 'ruins', first: true })
+    const dusk = boss.findIndex(isPause)
+    expect(lightOf(boss, dusk - 1)).toBe('late')
+    expect(lightOf(boss, dusk)).toBe('dusk')
+  })
+  it('「……。」だけの窓は、1つの章に1回まで', () => {
+    for (const [areaId, chapter] of Object.entries(STORY_CHAPTERS)) {
+      const lines = [...chapter.road.flat(), ...chapter.boss, ...chapter.after]
+      const silent = lines.filter((l) => l.text === '……。')
+      expect(silent.length, areaId).toBeLessThanOrEqual(1)
+    }
   })
   it('章の終わりを飛ばすと、手紙へ（必ず1回は開く）。手紙の後と、ほかの場面では終わり', () => {
     const ending = sceneSteps({ kind: 'ending', areaId: 'forest' })

@@ -44,7 +44,8 @@
   animation: q-fade var(--melt) cubic-bezier(0.45, 0, 0.35, 1) both;
 }
 /* 前の窓・立っている子・暗い画面の文は、絵が替わる前に閉じる */
-.st-closing :is(.st-box, .st-mon, .st-card, .st-letters) {
+.st-closing :is(.st-box, .st-card, .st-letters),
+.st-closing:not(.st-stay) .st-mon {
   animation: st-gone 0.18s ease-out both;
 }
 /* 絵が見えてから、窓を出す */
@@ -403,9 +404,37 @@
 .st-mon-joined {
   bottom: 54%;
 }
+.st-mon-act,
 .st-mon-art {
   width: 100%;
   height: 100%;
+}
+/* 立っている子の小さな動き（story.ts の act・flip・asleep）。出入りの動き（.st-mon）とは別の箱で動かす */
+.st-act-hop {
+  animation: st-hop 0.34s ease-out 0.1s 2;
+}
+.st-act-shiver {
+  animation: st-shiver 0.16s linear infinite;
+}
+.st-flip .st-mon-art {
+  transform: scaleX(-1);
+}
+.st-asleep .monster-art-pic img.monster-art-blink {
+  animation: none;
+  opacity: 1;
+}
+@keyframes st-hop {
+  45% {
+    transform: translateY(-20px);
+  }
+}
+@keyframes st-shiver {
+  25% {
+    transform: translateX(-1.5px);
+  }
+  75% {
+    transform: translateX(1.5px);
+  }
 }
 @keyframes st-in {
   from {
@@ -422,6 +451,10 @@
 }
 .st-part .st-mon-with {
   animation-name: st-along;
+}
+/* はねずに、静かに下がる（石像のふり・眠っている子） */
+.st-part.st-quietly .st-mon {
+  animation-name: st-gone;
 }
 /* 足もとの暗がりも消して、歩きだす道と同じ明るさにそろえる */
 .st-part .st-road::after,
@@ -544,8 +577,9 @@
     rgb(8 14 20 / 0.98)
   );
 }
-.st-plain .st-text {
-  font-weight: 500;
+/* せりふ：窓の字の くっきりした影は重く見えるので、柔らかい影にする（いその決定 2026-12-14） */
+.st-win:not(.st-plain) .st-text {
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.55);
 }
 .st-plain .st-next {
   right: max(28px, calc(50% - 222px));
@@ -577,7 +611,8 @@
   /* 1文ごとの改行（glue.ts の breakSentences） */
   white-space: pre-line;
   font-size: 17px;
-  font-weight: 700;
+  /* せりふも地の文も、中くらいの太さ（index.tsx で読み込む） */
+  font-weight: 500;
   line-height: 1.8;
 }
 .st-next {

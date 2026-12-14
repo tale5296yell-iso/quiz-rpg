@@ -311,7 +311,12 @@ export async function playUntil(page: Page, options: PlayOptions): Promise<boole
     if (await page.locator(options.until).first().isVisible()) return true
     if (await page.locator('.over-screen').isVisible()) {
       await page.waitForTimeout(1300)
-      await page.locator('.over-screen .cbtn-primary').last().click()
+      // 画面が切り替わる演出の間は、前の画面（ステージクリアなど）が一瞬残る。ボタンが消えていたら押さずに次の1手へ
+      await page
+        .locator('.over-screen .cbtn-primary')
+        .last()
+        .click({ timeout: 3000 })
+        .catch(() => undefined)
       await settle(page)
       continue
     }

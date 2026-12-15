@@ -88,8 +88,10 @@ PR が「レビュー待ち」になると、GitHub Actions が変更の大き�
 ## 進め方の決まり
 
 - design.md の「決定」に触れる変更は、反映したうえでユーザーに明示して確認を取る。
-- コミットは、ユーザーが指示したときだけ行う。
-- 公開（Cloudflare へのデプロイ）と GitHub へのプッシュは、ユーザーの許可を得てから行う。本番の公開は、ユーザーが Actions の「本番の公開」（`.github/workflows/deploy.yml`）を動かす（スマホからも可。入力に「公開」）か、PC で `pnpm release`。AI は `deploy.yml` を自分では動かさない。
+- **自動化できるところは自動化する**（2026-12-16、ユーザーの指示）。人に聞くのは、人にしか決められない所（下の「人に聞く所」）だけ。それ以外の作業の段取りは、聞かずに最後まで進めて、結果を報告する。
+  - **聞かずに進める**：作業ブランチへのコミットとプッシュ、PR を作る・「レビュー待ち」にする、AI のレビューと直しを待つ、`check`・e2e を回す、仮公開。PR の `check` が通り、AI のレビューの P0・P1・必須が残っていなければ、main にマージする（レベル1・2）
+  - **人に聞く所**：design.md の「決定」に触れる変更（反映したうえで確認を取る）、レベル3の計画・設計の承認とマージ、保存データの形の変更、秘密の値の追加、お金に関わる物、本番の公開
+  - **本番の公開**：ユーザーが「公開して」と言ったら、AI が Actions の「本番の公開」（`.github/workflows/deploy.yml`、入力に「公開」）を動かしてよい（`gh workflow run deploy.yml --ref main -f confirm=公開`）。ユーザーが自分で動かしても、PC で `pnpm release` してもよい。家族が遊んでいる間の決まり（AGENTS.md の「作業の決まり」）は守る
 - セッションの中から別のセッションを開かない（2026-12-09、ユーザーの指示。PC のメモリが少なく、入れ子のセッションは親も子も動いたまま残る）。マイルストーンごとに新しいセッションで始め、終わりに `docs/PROGRESS.md` と `docs/plans/M<n>.md` へ、次のセッションが読むだけで続けられる引き継ぎを書く。
 - **クラウドでは、全部の確認（`pnpm check`、e2e も）をセッションの中で回してよい**（2026-12-15、ユーザーの承認。メモリが 16GB あり、Actions の無料枠を使わずに済む）。e2e は入っている Chrome で動く（`PW_CHANNEL=chrome`。`.claude/hooks/cloud-setup.sh` が入れる）。本番のビルドと物語の版の spec には、先に `pnpm build:e2e`（物語を外した本番のビルド）・`NODE_ENV=development pnpm build:story` が要る。
 - PC では、全部の確認（`pnpm check`・e2e）は GitHub Actions で回す（2026-12-09、ユーザーの指示。PC で回すとメモリが尽きて時間切れで落ちる）。PC では型チェックと、変えたところの単体テスト（`pnpm vitest run <パス>`）だけを回す。main へのプッシュと「下書きでない PR」へのプッシュで（下書きの間は回らない。2026-12-15、Actions の無料枠を守るため） `.github/workflows/check.yml`（`pnpm check`）が回るので、結果を `gh run list`・`gh run view --log-failed` で読む。文書（`docs/`・`*.md`）だけの変更では回らない。e2e は毎回は回さず、ユーザーに頼まれたときと公開の前に `gh workflow run e2e.yml --ref <ブランチ名>` で手動で回す（`.github/workflows/e2e.yml`。2026-12-09、ユーザーの指示。無料枠の節約）。落ちたテストを直した後は `-f spec="battle clear"` のように、そのファイルだけを回す。全部を回すのは main に入れる前と公開の前の1回（2026-12-12、ユーザーの指示。テストは品質を保ったまま短く）。
@@ -103,8 +105,11 @@ PR が「レビュー待ち」になると、GitHub Actions が変更の大き�
 - 依存パッケージは、セッションの始めに `.claude/hooks/cloud-setup.sh` が入れる（`pnpm install --frozen-lockfile`）。入っていなければ手で回す。
 - `gh pr`・`gh issue` は使えない（GitHub の GraphQL が断られる）。PR は組み込みの GitHub の道具か `gh api repos/tale5296yell-iso/quiz-rpg/pulls/...` で扱う。Actions は `gh run list`・`gh run view <番号> --log-failed`・`gh workflow run`。
 - 開発サーバーを人に見せる手段は無い。人の確認は仮公開の URL で行う。Claude 自身の目視は、Chrome と Playwright の画面写真でできる。
-- Cloudflare には触れない（公開は `deploy.yml`、ログは PC）。
-- PC に残す作業：絵の原本を扱う作業（`pnpm art`。原本の控えはブランチ `archive/art-originals`）、`wrangler` で Cloudflare に直接触る調べ物、`claude setup-token` などのターミナルの作業。
+- Cloudflare は、クラウドからも扱ってよい（2026-12-16、ユーザーの指示。クラウドが開発の中心のため）。トークン（Workers の編集。名前 `claude-cloud`）は、環境 `dev-kit-node` の Network secrets に `api.cloudflare.com` で入っていて、中継が送るときに付ける（値は環境変数に無い）。
+  - Cloudflare の API（`curl https://api.cloudflare.com/client/v4/...`）で、版・公開の一覧、ログ、上がっている版への切り替えができる。アカウントの ID は `GET /accounts` で取る
+  - `wrangler` は `CLOUDFLARE_API_TOKEN=proxy-injected`・`CLOUDFLARE_ACCOUNT_ID=<ID>`・`WRANGLER_SEND_METRICS=false` を付けて使う。ただし `wrangler deploy` は、絵などのファイルを上げる所で 401 になる（中継が、ファイルを上げるときの一回だけの鍵をトークンで上書きするため）。版を上げるのは Actions（`deploy.yml`・`preview.yml`）に任せ、クラウドからは上がっている版への切り替えと調べ物をする
+  - 本番の公開・切り替えは、今までどおりユーザーの許可を得てから
+- PC に残す作業：絵の原本を扱う作業（`pnpm art`。原本の控えはブランチ `archive/art-originals`）、`claude setup-token` などのターミナルの作業。
 
 ### PC（Windows・PowerShell 5.1。メモリ 8GB）
 

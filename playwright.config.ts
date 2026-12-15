@@ -2,7 +2,8 @@
 // 開発サーバーが動いていれば、それを使う（Vite は同じプロジェクトで2つ目を起こせない）。
 // 森のクリアの通し（e2e/clear.spec.ts。M12 の D2）と、起動と地図の重さ（e2e/perf.spec.ts。M18 の D2）と、
 // アプリ（PWA）の電波なしの起動（e2e/pwa.spec.ts。M18 の D9）だけは、本番のビルドを vite preview（4173）で配って当てる。
-// dist が要るので、手元では先に `pnpm build`。dist がなければ（CI を除き）本番の project を外す。
+// dist が要るので、手元では先に `pnpm build:e2e`（物語を外した本番のビルド。`pnpm build` の dist は物語が入り、
+// 森のクリアの通しがプロローグで止まる。M22 の Q7）。dist がなければ（CI を除き）本番の project を外す。
 
 import { existsSync } from 'node:fs'
 import { defineConfig, devices } from '@playwright/test'

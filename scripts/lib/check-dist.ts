@@ -46,7 +46,8 @@ export const DEV_MARKERS_BY_FILE: Readonly<Record<string, readonly string[]>> = 
 export const DEV_MARKERS: readonly string[] = Object.values(DEV_MARKERS_BY_FILE).flat()
 
 /**
- * 物語（M22）にしかない文字列。物語は仮公開（dist-story）だけに出すので、本番の dist にあれば落とす（M22 の D1）。
+ * 物語（M22）にしかない文字列。物語は本番にも出す（M22 の Q7。いその決定 2026-12-15）ので、本番の dist に
+ * 1つでも見つからなければ落とす（物語の抜けた版を公開しないように）。
  * check-dist.test.ts が、それぞれのファイルにあることを確かめる
  */
 export const STORY_MARKERS_BY_FILE: Readonly<Record<string, readonly string[]>> = {
@@ -231,13 +232,12 @@ export function checkDist(input: DistCheckInput): DistReport {
       errors.push(`${file.path} に開発用のコード（${marker}）が入っています`)
   }
   for (const marker of input.storyMarkers ?? []) {
-    for (const file of found(marker))
-      errors.push(`${file.path} に物語（${marker}）が入っています（物語は pnpm build:story だけ）`)
+    if (found(marker).length === 0) errors.push(`物語（${marker}）が入っていません（M22 の Q7）`)
   }
   if (input.storyMarkers !== undefined) {
-    for (const path of input.pwa?.allFiles ?? []) {
-      if (STORY_FILE.test(path)) errors.push(`${path} は物語のファイルです（本番に入れない）`)
-    }
+    const files = input.pwa?.allFiles ?? []
+    if (!files.some((path) => STORY_FILE.test(path)))
+      errors.push('物語の書体と絵のファイルが入っていません（M22 の Q7）')
   }
   for (const marker of input.testOnlyMarkers ?? []) {
     for (const file of found(marker))

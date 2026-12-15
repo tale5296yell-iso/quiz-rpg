@@ -6,7 +6,7 @@
 # 全部を回すのは main に入れる前と公開の前の1回にする（2026-12-12、いその依頼）。
 #   gh run list --workflow e2e.yml               （結果を見る。落ちたら gh run view <番号> --log-failed）
 # GitHub の画面の Actions → e2e → Run workflow からも回せる。
-# 本番のビルドに対する e2e（M12 の D2）も含むので、pnpm build をしてから回す。
+# 本番のビルドに対する e2e（M12 の D2）も含むので、pnpm build:e2e（物語を外した本番のビルド）をしてから回す。
 
 name: e2e
 
@@ -40,8 +40,9 @@ jobs:
       # package.json の packageManager（pnpm の版）を使う
       - run: corepack enable
       - run: pnpm install --frozen-lockfile
+      # 物語を外した本番のビルド（clear・perf・pwa は物語なしで遊ぶ。物語は story.spec が dist-story で通す。M22 の Q7）
       - name: ビルド（本番のビルドに対する e2e で dist を使う）
-        run: pnpm build
+        run: pnpm validate:content && pnpm build:e2e
       - name: 物語を入れた版のビルド（story.spec が dist-story を使う。開発用パネル入り。M22 の D10）
         env:
           NODE_ENV: development

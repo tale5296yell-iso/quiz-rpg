@@ -48,6 +48,17 @@ async function measureScene(page: Page, name: string): Promise<void> {
   })
 }
 
+/**
+ * 窓の文字送りが終わるまで待つ（最後の1字の出る動きが終わったら）。1文ごとに改行するので、3行の窓は
+ * TYPED_MS より長くかかることがある。途中で押すと「残りを全部出す」になり、1窓に2回押すことになる
+ */
+async function typed(page: Page): Promise<void> {
+  await page.waitForFunction(() => {
+    const last = [...document.querySelectorAll('.st-text .type-ch')].at(-1)
+    return last === undefined || last.getAnimations().every((a) => a.playState === 'finished')
+  })
+}
+
 /** 場面の会話を、1窓ずつ出終わるのを待って最後まで送る。窓の数を返す（終わりの、道のわきへ下がる間も待つ） */
 async function readScene(page: Page, kind: string, name: string): Promise<number> {
   const st = page.locator(scene(kind))
@@ -60,6 +71,7 @@ async function readScene(page: Page, kind: string, name: string): Promise<number
       return i
     }
     if (i === 0) await measureScene(page, name)
+    await typed(page)
     await page.locator('.st-tap').click()
     await page.waitForTimeout(80)
     if ((await page.locator('.st-part, .st-fade-out').count()) > 0) await expect(st).toHaveCount(0)

@@ -44,6 +44,9 @@ export type StoryLine = {
   readonly pause?: { readonly ms: number; readonly act?: StoryAct; readonly light?: StoryLight }
   /** 最後の窓に付ける：話していた子が、はねずに静かに下がる */
   readonly quietly?: true
+  /** 地図の上に、家からてっぺんへ光の線を引く（この窓から先、その場面の終わりまで残る。story/MapTrace.tsx）。
+   * 結末で小箱が開くときの光の道（story.md 9章）の前ぶれ */
+  readonly trace?: true
 }
 /** 背景で鳴り続ける音（src/story/ambience.ts） */
 export type StorySound = 'waves' | 'wind' | 'fire'
@@ -76,6 +79,12 @@ export type StoryArt =
   | 'dawn'
   | 'sunrise'
   | 'desertNight'
+  /** 地図の夜の、指切りの手もと（2026-12-15。絵は docs/art/v1.0/prologue.md の6枚目） */
+  | 'pinky'
+  /** 雪どけの朝、戸口に立つお父さん（逆光で顔は見えない。7枚目） */
+  | 'doorway'
+  /** 誕生日の朝、窓のほうを向いて黙るお母さん（後ろ姿。8枚目） */
+  | 'windowMother'
 /** 絵のどこを見せるか（位置は src/story/storyViews.ts）。同じ絵のまま替わると、ゆっくり動く */
 export type StoryView =
   | 'whole'
@@ -117,6 +126,10 @@ export type StoryPage = {
   readonly slow?: true
   /** その間に出すもの：ゲームの題・その章の手紙（閉じるまで。lines は空）・これまでに読んだ手紙を並べたもの・絵が白い光や暗がりに消えていく */
   readonly show?: 'title' | 'letter' | 'letters' | 'white' | 'black'
+  /** 暗い画面の文の後ろで、葉が落ち、雪が降る（季節がめぐる所。story/SeasonDrift.tsx） */
+  readonly drift?: true
+  /** 地図の上の光の線を、この場面でも残す（StoryLine の trace の続き） */
+  readonly trace?: true
 }
 
 /** 手紙の字の段階（story.md 9章）。faint・friend は、そのエリアを作るときに見た目を作る */
@@ -164,6 +177,8 @@ const hush = (line: StoryLine): StoryLine => ({ ...line, quiet: true })
 const unseen = (line: StoryLine): StoryLine => ({ ...line, unseen: true })
 /** この窓から、絵の寄る所を替える */
 const at = (view: StoryView, line: StoryLine): StoryLine => ({ ...line, view })
+/** この窓から、地図の上に光の線を引く */
+const trace = (line: StoryLine): StoryLine => ({ ...line, trace: true })
 
 /** プロローグ。絵と、暗い画面の文を、出す順に並べる */
 export const PROLOGUE: readonly StoryPage[] = [
@@ -243,11 +258,25 @@ export const PROLOGUE: readonly StoryPage[] = [
       n(
         'お{父|とう}さんは {目|め}を {丸|まる}くした。それから、{窓|まど}が びりびり {鳴|な}るほど {大|おお}きな {声|こえ}で {笑|わら}った。',
       ),
+    ],
+  },
+  // 指切りの手もと（2026-12-15、いその決定。1枚の絵のまま約22窓続いていた所に、動きを足す）
+  {
+    art: 'pinky',
+    bgm: 'home',
+    lines: [
       father(
         'よし、{約束|やくそく}だ。おまえが 13に なったら、{今度|こんど}は おれが、てっぺんで {待|ま}ってる。',
       ),
-      at(
-        'mapHome',
+    ],
+  },
+  // 指がたどった道に、光の線が残る。結末で小箱が開くときの光の道（story.md 9章）の前ぶれ
+  {
+    art: 'mapNight',
+    bgm: 'home',
+    view: 'mapHome',
+    lines: [
+      trace(
         n(
           '{指切|ゆびき}りを すると、お{父|とう}さんは {地図|ちず}の {道|みち}を {指|ゆび}で たどった。いちばん {下|した}の {小|ちい}さな {家|いえ}から、いちばん {上|うえ}の {雲|くも}まで。',
         ),
@@ -258,7 +287,15 @@ export const PROLOGUE: readonly StoryPage[] = [
       ),
     ],
   },
-  { art: 'mapNight', bgm: 'home', view: 'mapTop', show: 'black', still: 1300, lines: [] },
+  {
+    art: 'mapNight',
+    bgm: 'home',
+    view: 'mapTop',
+    trace: true,
+    show: 'black',
+    still: 1300,
+    lines: [],
+  },
   {
     art: 'homeThree',
     bgm: 'home',
@@ -275,6 +312,14 @@ export const PROLOGUE: readonly StoryPage[] = [
       n(
         'お{父|とう}さんは これから ずっと {家|いえ}に いるんだと、いそは {思|おも}った。もう、{窓|まど}の {外|そと}を {見|み}て {待|ま}たなくて いいんだ。',
       ),
+    ],
+  },
+  // 雪どけの朝、戸口に立つお父さん（2026-12-15、いその決定。逆光で顔は見えない）
+  {
+    art: 'doorway',
+    bgm: 'home',
+    noFace: true,
+    lines: [
       n(
         'でも、{雪|ゆき}が とけた {朝|あさ}。いそが {皿|さら}を {洗|あら}って いると、お{父|とう}さんが {荷物|にもつ}を {背負|せお}って {戸口|とぐち}に {立|た}った。',
       ),
@@ -286,6 +331,14 @@ export const PROLOGUE: readonly StoryPage[] = [
         'えっ、ずっと {家|いえ}に いるんじゃ なかったの？また {毎日|まいにち}、{心配|しんぱい}しながら {帰|かえ}りを {待|ま}たないと いけないの？',
       ),
       iso('……ふうん。'),
+    ],
+  },
+  // 背を向けた いそが見ているのは、カップが三つ並んだテーブル
+  {
+    art: 'homeThree',
+    bgm: 'home',
+    noFace: true,
+    lines: [
       n(
         'いそは {背中|せなか}を {向|む}けて、{皿洗|さらあら}いに {戻|もど}った。{今|いま}は、お{父|とう}さんの {顔|かお}を {見|み}たくない。',
       ),
@@ -311,9 +364,11 @@ export const PROLOGUE: readonly StoryPage[] = [
     ],
   },
   { art: 'springMorning', bgm: 'home', show: 'white', still: 2600, lines: [] },
+  // 季節がめぐる：暗い画面の後ろで、葉が落ち、雪が降る（2026-12-15、いその決定）
   {
     art: 'card',
     bgm: 'home',
+    drift: true,
     lines: [
       n(
         '{夏|なつ}が すぎて、{葉|は}が {落|お}ちて、{雪|ゆき}が {道|みち}を {隠|かく}した。お{父|とう}さんは、まだ {帰|かえ}って こない。',
@@ -378,10 +433,25 @@ export const PROLOGUE: readonly StoryPage[] = [
       mother(
         '{小|ちい}さい ころ、お{父|とう}さんと {約束|やくそく}したんでしょう？ {指切|ゆびき}りまでして。',
       ),
+    ],
+  },
+  // 地図の夜の指切りを、一瞬 思い出す（2026-12-15、いその決定）
+  {
+    art: 'pinky',
+    slow: true,
+    bgm: 'home',
+    lines: [
       iso('……お{父|とう}さん、あんな {小|ちい}さい ころの {約束|やくそく}、{覚|おぼ}えてたんだ。'),
       n(
         '「{今度|こんど}は お{父|とう}さんが {待|ま}ってて」と {言|い}った いその ほうは、もう {忘|わす}れかけて いたのに。',
       ),
+    ],
+  },
+  {
+    art: 'memo',
+    slow: true,
+    bgm: 'home',
+    lines: [
       n(
         'この {一年|いちねん}、いそは {道|みち}の {曲|ま}がり{角|かど}ばかり {見|み}て いた。お{父|とう}さんは、まだかな、まだかな、と。',
       ),
@@ -392,6 +462,13 @@ export const PROLOGUE: readonly StoryPage[] = [
         ),
       ),
       at('whole', iso('お{母|かあ}さん。……お{父|とう}さんに、{会|あ}いに {行|い}っても いい？')),
+    ],
+  },
+  // 窓のほうを向いて黙るお母さんの後ろ姿（2026-12-15、いその決定）
+  {
+    art: 'windowMother',
+    bgm: 'home',
+    lines: [
       n(
         'お{母|かあ}さんは {窓|まど}の ほうを {向|む}いた。しばらく、{何|なに}も {言|い}わなかった。',
       ),

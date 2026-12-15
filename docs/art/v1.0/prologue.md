@@ -86,6 +86,46 @@ Keep her face and both hands well away from the left and right edges. Do not dra
 Keep the bottom third of the image calm and simple (only her skirt and apron, the doorstep and soft ground), because a text window will cover it.
 ```
 
+## 足す3枚（2026-12-15、いその決定。プロローグの絵が止まって見える所に動きを足す）
+
+プロローグを通しで見ると、1枚の絵のまま文が長く続く所が3つあった（地図の夜 約22窓、父が出ていく冬の朝 約10窓、置き手紙 約13窓）。そこに1枚ずつ足す。届くまでは、ゲームは今ある絵で代わりをする（`src/story/sceneArt.ts` の `stand`）。
+
+- 作り方：**新しいチャット**で、`prologue-1.jpg`（森の家）と `story-map-night.jpg`（地図の夜）を添付して、下の文を1枚ずつ貼る（家の中の色と光をそろえるため）。窓辺の母は、`prologue-4.jpg` も添付する（同じ人に見せるため）
+- 決まりは上と同じ：9:16 の縦長、下の3分の1は静かに、大事な物は左右の端から1割より内側、文字なし、虫なし、いそは描かない（手だけはよい）
+- **お父さんの顔は描かない**（探している相手なので、想像の余白を残す。いその指摘 2026-12-14）
+- 保存名：`story-pinky.jpg`・`story-doorway.jpg`・`story-window-mother.jpg`（`content/art/raw/`）。チャットに貼れば Claude が保存する
+
+### 6枚目：指切りの手もと（`story-pinky`。地図の夜の「よし、約束だ」）
+
+```
+Use exactly the same art style as the attached images (soft hand-painted storybook-fantasy look, warm dark-brown outlines, soft cel shading, gentle rim light, light painterly texture). Use them only as a style reference; the scene is original.
+Portrait 9:16 image. A close-up at night by warm oil-lamp light, on a wooden table covered with a large hand-drawn fantasy map (the same kind of map as in the attached map image: a tall map with a little house at the bottom and white clouds at the very top).
+In the center of the image, a father's big, sun-tanned, rough hand and a small child's hand hook their little fingers together in a pinky promise, just above the map. Only the hands and the wrists are visible: no faces, no bodies. The father's sleeve is a rolled-up linen shirt; the child's sleeve is a soft knitted sweater. The lamplight makes a warm glow around the two hands. Under them, the drawn path on the map runs from the little house up toward the clouds.
+Exactly one hand of each person, five fingers each, anatomically natural. No text or readable letters on the map, only faint unreadable scribbles. No insects.
+Keep the bottom third of the image calm and simple (only the map paper), because a text window will cover it.
+```
+
+### 7枚目：雪どけの朝、戸口に立つ父（`story-doorway`。「最後の 冒険に 行って くるよ」）
+
+```
+Same style and the same house as the attached forest-house image. Portrait 9:16 image.
+Scene: an early-spring morning when the snow is melting. Seen from inside the house, from the kitchen, at a child's eye level. The front door is wide open and bright morning light pours in from outside, so the doorway glows. A father stands in the doorway, framed by the light, ready for a long journey: a big traveling pack on his back, a walking stick in one hand. He wears a brown wide-brimmed explorer hat with a red band and a small golden-brown feather; the hat looks new and neatly made, the same shape as the old one on the wall. He is a strong, broad-shouldered man in his forties with a thick neck, a short dark beard shadow, simple traveling clothes and boots.
+His face must not be visible: he is strongly backlit, and his face is hidden in the shadow under the hat brim; only his silhouette, shoulders, hat and the edge of his jaw catch the rim light. Outside the door, melting snow, dripping icicles, and the first green of spring.
+Inside, near the bottom of the image, the edge of a kitchen sink with a few wet plates. The mood is quiet and bittersweet, not scary.
+Do not draw the child. Do not show the father's eyes, nose or mouth. Exactly two hands with five fingers each. No text, no letters. No insects.
+Keep his figure in the upper two thirds and away from the left and right edges. Keep the bottom third calm and simple (the floor and the edge of the sink), because a text window will cover it.
+```
+
+### 8枚目：窓辺の母の後ろ姿（`story-window-mother`。置き手紙の後、「お母さんは 窓の ほうを 向いた」）
+
+```
+Same style and the same room as the attached forest-house image. Use the attached mother image only as the reference for the woman (same hair, kerchief, green dress, cream apron and pouch). Portrait 9:16 image.
+Scene: the morning of the child's birthday. The mother stands at the large window of the living room, seen from behind and a little from the side. She has just turned away from the child and looks out at the snowy forest. One hand rests on the window frame; the other hand holds a small folded paper against her chest. Her shoulders are slightly raised, as if she is holding something in. Her face is turned away; we can only see the back of her head, her kerchief and a little of her cheek line. Soft late-winter sunlight comes through the window and lights the edge of her hair. On the round table behind her, the small birthday cake (no candles) and two cups.
+The small cream linen pouch with the red-orange leaf embroidery hangs at her apron waist. Quiet, tender, a little sad, never dark.
+Do not show her eyes or her full face. Do not draw the child. Exactly two hands with five fingers each. No text, no letters. No insects.
+Keep her figure in the upper two thirds and away from the left and right edges. Keep the bottom third calm and simple (the floor and the edge of the table), because a text window will cover it.
+```
+
 ## 直すときの文（同じチャットで）
 
 ```

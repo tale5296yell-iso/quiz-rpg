@@ -10,8 +10,10 @@ import type { DisplayMode } from '../game/types.ts'
 import type { StoryArt } from '../text/story.ts'
 import { backdropUrl, battleBackdrop } from '../ui/view/artView.ts'
 import type { StoryScene } from '../ui/view/storyView.ts'
+import { MapTrace } from './MapTrace.tsx'
 import { RoadWalk } from './RoadWalk.tsx'
 import { ROOM_LAYERS, roomShown } from './roomLight.ts'
+import { SeasonDrift } from './SeasonDrift.tsx'
 import { STORY_ART } from './sceneArt.ts'
 import { artOf, dawnLevel, lightOf, type SceneStep } from './sceneSteps.ts'
 import { type Box, viewTransform } from './storyViews.ts'
@@ -47,6 +49,7 @@ export function SceneLayer(props: Props) {
       aria-hidden="true"
     >
       {step === undefined || step.kind === 'card' ? null : <Picture {...props} step={step} />}
+      {step?.kind === 'card' && step.drift === true ? <SeasonDrift /> : null}
       {step?.blind === true ? (
         <i className="st-veil st-veil-black" style={{ animationDuration: `${BLIND_MS}ms` }} />
       ) : step?.kind === 'still' && step.veil !== null ? (
@@ -74,6 +77,14 @@ function Picture({
   const focus = [picture?.focusX ?? 50, picture?.focusY ?? 50] as const
   const bg = backgroundOf(scene, art, ctx)
   const light = lightOf(steps, index)
+  const look =
+    picture === null
+      ? undefined
+      : ({
+          '--focus-x': `${focus[0]}%`,
+          '--focus-y': `${focus[1]}%`,
+          transform: viewTransform(step.view ?? picture.rest ?? 'whole', screen, focus),
+        } as CSSProperties)
   return (
     <div
       className={`st-bg ${picture === null ? '' : 'st-page'} ${picture?.url === null && picture.night === true ? 'st-night' : ''}`}
@@ -92,16 +103,10 @@ function Picture({
               alt=""
               draggable={false}
               decoding="sync"
-              style={
-                picture === null
-                  ? undefined
-                  : ({
-                      '--focus-x': `${focus[0]}%`,
-                      '--focus-y': `${focus[1]}%`,
-                      transform: viewTransform(step.view ?? picture.rest ?? 'whole', screen, focus),
-                    } as CSSProperties)
-              }
+              style={look}
             />
+            {/* 地図の夜の光の線（絵と同じ寄りで重ねる） */}
+            {art === 'mapNight' && step.trace === true ? <MapTrace style={look} /> : null}
           </div>
           {light === null
             ? null

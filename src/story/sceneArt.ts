@@ -61,6 +61,10 @@ export const STORY_ART: Readonly<Record<StoryArt, StoryPicture>> = {
   sunrise: { url: sunrise },
   // 左のコブコブの体を残す
   desertNight: { url: desertNight, focusX: 0, rest: 'desertLow' },
+  // 2026-12-15 に足す3枚（docs/art/v1.0/prologue.md の6〜8枚目）。届くまでは、今ある絵で代わりをする
+  pinky: { url: null, stand: mapNight, focusX: 38 },
+  doorway: { url: null, stand: p1Three },
+  windowMother: { url: null, stand: p1Cake, shows: ['mother'] },
 }
 
 /** 話す人の顔（右向き。胸から上、地は透明）。窓の左上に小さく出す。いそは描かない（story.md 3章）。

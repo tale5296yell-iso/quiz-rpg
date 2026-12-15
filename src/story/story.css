@@ -1525,3 +1525,80 @@ body:has(.ma) .map-tabs {
     transform: scale(1.5);
   }
 }
+
+/* 地図の夜の光の線（MapTrace.tsx）：絵の真上に、同じ大きさで重ねる */
+.st-page .st-trace {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+/* 季節がめぐる暗い画面（SeasonDrift.tsx）：葉が落ち、やがて雪に替わる */
+.st-drift {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.st-drift i {
+  position: absolute;
+  top: -6%;
+  opacity: 0;
+}
+.st-leaf {
+  width: 14px;
+  height: 9px;
+  border-radius: 0 80% 0 80%;
+  animation: st-leaf-fall 4.6s ease-in both;
+}
+.st-leaf-0 {
+  background: #c9692c;
+}
+.st-leaf-1 {
+  background: #d9a23a;
+}
+.st-leaf-2 {
+  background: #a8452a;
+}
+.st-snow {
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.85);
+  animation: st-snow-fall 7s linear infinite;
+}
+@keyframes st-leaf-fall {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(0deg);
+  }
+  12% {
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-40px, 105vh) rotate(540deg);
+  }
+}
+@keyframes st-snow-fall {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  10% {
+    opacity: 0.9;
+  }
+  90% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(18px, 108vh);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .st-drift {
+    display: none;
+  }
+}

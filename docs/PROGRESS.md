@@ -353,6 +353,7 @@ M0 は計画どおり、ゲームデザイナー役の実装レビューは行�
 
 ## 次にやること
 
+- **AI の相互レビュー（dev-kit）を入れている途中**（2026-12-15、ブランチ `dev-kit/adopt`）：共通の土台 `C:\dev\dev-kit`（https://github.com/tale5296yell-iso/dev-kit）から、`AGENTS.md`（CLAUDE.md の説明・コマンド・実装ルールを移し、レビューの観点と物語のレビューの観点を足した）・PR のひな形・`.github/ai-review-paths.txt`（保存データ・公開の設定・物語の文）・ワークフロー3本（`ai-review.yml`・`ai-fix.yml`・`claude-mention.yml`）を入れた。`check.yml`・`e2e.yml` はそのまま。残り：いそのシークレットとアプリの設定 → 土台の PR を main に入れる → `.github/` に触れない試しの PR で Codex と Claude のレビューが付くかを見る（手順は dev-kit の `.claude/skills/adopt-dev-kit/SKILL.md` の4章、進み具合は dev-kit の `docs/HANDOFF.md` 3章の3）
 - **M22（物語の土台）の続き**（2026-12-13、ブランチ `m22/story`）：実装と、文のレビュー（必須5件）・実装レビュー（ゲームデザイン必須なし、技術は通しのテストに必須2件）の反映まで済んだ。記録は [plans/M22.md](plans/M22.md) の 11.3・11.4・12章。残り：
   1. ~~コミットとプッシュ~~（2026-12-13、`m22/story`）。仮公開の前に回すのは GitHub の check だけ（`gh workflow run check.yml --ref m22/story`。いその指示「テストは必要な範囲に絞って」）。e2e は main に入れる前に、`-f spec="story"` を先に（**`e2e/story.spec.ts` はまだ一度も回していない**）、通ったら全部を1回
   2. ~~プロローグの絵~~：5枚そろい、ゲームに入れた（2026-12-13。経緯は M22.md 12.3）。3枚目のメモの字は `scripts/memo-ink.ts` が描く

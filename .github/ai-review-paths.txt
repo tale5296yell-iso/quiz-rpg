@@ -1,0 +1,22 @@
+# 変えると「Codex と Claude の両方」でレビューする所（dev-kit のひな形から作った）
+# 1行に1つ、bash のパターン（* は / もまたぐ）。# で始まる行は読まない。
+# 注意：.github/workflows/ を変える PR では、Claude のアクションが安全のため動かない
+#       （main のワークフローと食い違うため）。ワークフローの変更は人と Codex で見る。
+
+# 家族の保存データ（形を変えたら schemaVersion と migrateSave と移行のテスト）
+src/db/*
+src/data/saveSchema.ts
+src/game/save.ts
+src/ui/state/persist.ts
+src/ui/device/deviceStorage.ts
+src/ui/device/deviceSettings.ts
+
+# 公開の設定（URL の name を変えると保存が見えなくなる）
+wrangler.*
+package.json
+
+# 物語（M22）。文書だけの変更でも、質を優先して両方の AI で見る
+docs/story*.md
+docs/plans/M22-story*
+src/text/story.ts
+src/text/storyZukan.ts

@@ -1,0 +1,114 @@
+# AGENTS.md（ISO QUEST）
+
+<!-- dev-kit（C:\dev\dev-kit）のひな形から作った。Codex と Claude の両方が読む（Claude は CLAUDE.md から読み込む）。Claude だけの決まりは CLAUDE.md に書く -->
+
+**すべて日本語で書く。** レビューのコメント、PR の本文、コミットメッセージ、まとめのすべて。英語でよいのは、コード・コマンド・ファイル名・固有名詞だけ。
+
+## このプロジェクト
+
+「ISO QUEST」（リポジトリ名とパッケージ名は quiz-rpg）。子どもから大人まで、家族で1台の端末を共有して遊ぶ、ブラウザ向けのクイズRPG。クイズに正解すると攻撃、不正解だと外れる。こちらの番の後は毎回モンスターの番（交代制）。レベル、エリア、ボス、モンスター図鑑がある。React＋Vite＋TypeScript、保存は IndexedDB（Dexie）、公開は Cloudflare Workers（https://shitteru-quest.kondate-home.workers.dev）。遊ぶのは小学生の子ども（やさしい）と、高校生以上の家族（ふつう・ちょうせん は大人向け）。
+
+設計の正は [docs/design.md](docs/design.md)（迷ったら「2. デザインの柱」に照らす。長いので必要な節を読む）。進み具合は [docs/PROGRESS.md](docs/PROGRESS.md)。物語（M22）の筋は [docs/story.md](docs/story.md)。
+
+## コマンド
+
+`npx` ではなく `pnpm` で実行する。
+
+| 目的 | コマンド |
+|---|---|
+| 開発サーバー | `pnpm dev`（スマホで確かめるときは `pnpm dev --host`） |
+| プレイテスト | `pnpm playtest`（ファイルの変更を見張らない開発サーバー。手順は `docs/playtest-v0.1.md`） |
+| ビルド | `pnpm build`（`prebuild` でコンテンツを検証する） |
+| ビルド結果の確認 | `pnpm preview` |
+| 型チェック | `pnpm typecheck`（src・scripts・tests・設定ファイルが対象） |
+| Lint・整形の確認 | `pnpm lint`（自動修正は `pnpm format`） |
+| 単体テスト | `pnpm test`（1ファイルだけなら `pnpm vitest run <パス>`） |
+| コンテンツの検証 | `pnpm validate:content`（エラーがあれば終了コード1） |
+| 全部の確認 | `pnpm check`（型チェック、Lint、コンテンツ検証、テスト、ビルド、ビルド結果の検査。GitHub Actions の `check.yml` が回す） |
+| e2e | `pnpm e2e`（重い。GitHub Actions の `e2e.yml` を手で回す） |
+| 画面の文言の一覧 | `pnpm export-text`（`docs/text-v0.1.md` に書き出す） |
+| 下書き → 確認用 TSV | `pnpm export-review <ジャンル> [--date YYYYMMDD] [--dry-run]`（下書きの検査も行う） |
+| 確認済み TSV → 問題 | `pnpm run approve <TSV のパス> [--dry-run]`（`pnpm approve` は pnpm 自身のコマンドになるので `run` を付ける。人の指示があったときだけ。`--dry-run` は書き込まない） |
+| 物語の版（M22。仮公開だけ） | `pnpm dev:story`（開発サーバー。`/?story` で全部の文と手紙）、`pnpm build:story`（`dist-story` に出す。仮公開は `NODE_ENV=development` を付ける） |
+| 手紙の書体 | `pnpm letter-font`（手紙の文を変えたら必ず。使う字だけの woff2 を作る） |
+| バランスのシミュレーション | `pnpm sim [--runs N] [--seed N] [--questions synthetic\|production]`（既定は1000回で約40秒。合格の目安を〇×で出す） |
+| 公開（Cloudflare） | `pnpm release`（`pnpm check` の後に `wrangler deploy`。**人の許可を得てから**。`pnpm deploy` は pnpm 自身のコマンドなので使わない。設定は `wrangler.jsonc`） |
+
+## Code Review Rules
+
+- 指摘には、壊れる具体的な場面（どんな入力や操作で、何がまずくなるか）を添える。書き方の好みは指摘しない。
+- 保存データ・公開の設定・秘密の値・お金に触る変更は、必ず確かめ、問題があれば P1 以上にする。
+- 整形と lint は CI に任せ、指摘しない。
+
+### このプロジェクトの観点
+
+- **家族の保存データを壊さないか**：公開済みで、家族の端末に保存がある。保存の形（`src/data/saveSchema.ts`・`src/game/save.ts`）を変えたら、`schemaVersion` を上げ、`src/db/migrate.ts` の `migrateSave` と移行のテストがあるか。公開の URL（`wrangler.jsonc` の `name`）、DB の名前（`SAVE_DB_NAME`）、localStorage のキーを変えていないか。
+- **ゲームのロジックが純粋か**：`src/game/` で `Math.random`・`Date.now`・`new Date`・`crypto` を使っていないか、状態を書き換えていないか、数値を `balance.ts` の外に書いていないか。開発用（`src/dev/`）と物語（`src/story/`）を、本番のコードから静的に import していないか。
+- **子どもが遊んで困らないか**：二重回答（演出の再生中に入力を受け付ける）、タップできる部分が縦56px未満、状態を色だけで示す、`prefers-reduced-motion` を無視する、などの場面がないか。
+
+### 物語（シナリオ）のレビューの観点
+
+物語の文（`docs/story*.md`・`docs/plans/M22-story*`・`src/text/story.ts`・`src/text/storyZukan.ts`）を変えた PR で見る。速さより質。冗長は NG だが、端折りすぎも NG。
+
+- **伏線と自然さの両立**：張った伏線を回収しているか。同時に、読者が「だれに・どこへ・なぜ」で止まらないか。その人がその場で本当にそれを言うか。どちらかのために、もう一方を捨てていないか。
+- **唐突さ**：気持ちや用件が変わる所（勝った直後・物を渡す前後・知らせの直後・別れ）に、窓を切る・相手が受ける・主人公の反応を見せる、のどれかがあるか。読者の気持ちが置いていかれないか。
+- **日本語として自然か**：決まりの言葉を機械的に当てはめた不自然な言い回しがないか。モンスターのせりふ・図鑑の文が、得意・弱点のジャンルでなく見た目から書かれているか。
+
+## 危ない所
+
+`.github/ai-review-paths.txt` に並べた所。変えると Codex と Claude の両方がレビューする。
+
+## 実装ルール
+
+### ゲームのロジック（src/game/）
+
+- React・Dexie・DOM に依存しない純粋な TypeScript で書く（Biome と `tests/architecture.test.ts` が検査する）。
+- `Math.random`・`Date.now`・`new Date`・`crypto` を使わない。時刻と ID は引数で受け取る。乱数は状態の `rngState` から `src/game/random.ts` で引く。
+- 状態は JSON にできる値だけで作る（`Set`・`Map`・関数・クラスを入れない）。状態を変える関数は、入力を書き換えず、新しいオブジェクトを返す。
+- 数値は `src/game/balance.ts` だけに書く（マジックナンバー禁止）。例外として、モンスターの HP・攻撃力・経験値はコンテンツの JSON に、さんすうの★ごとの数の範囲は `src/game/sansu/` の名前付きの定数に書く。ロジックは `BALANCE` を直接読まず、`ctx` などで `Balance` 型の値を受け取る（テストで差し替えられるように）。
+- 値の一覧（ジャンル、★、難易度など）は `src/game/types.ts` の定数を正とし、Zod のスキーマもそこから作る。
+
+### コンテンツ（src/data/、content/）
+
+- 本番コードでコンテンツを読み込むのは `src/data/load.ts` だけ。検証は `parseContent` を通す。ゲームのロジックは `ctx` でコンテンツを受け取る。
+- テスト用の問題は `tests/fixtures/` に置き、本番のデータに混ぜない。
+- 問題は、人（いそ）の確認を経たものだけを `src/data/questions/` に入れる。
+  - AI は自分の判断で確認用 TSV の `status` 列を埋めない。人がチャットで判断を伝えたとき（直す問題の指示と、「残りはOK」のひとこと）だけ、それを書き写し、`note` に「チャットで確認」と残す（手順は `content/review/README.md`）。
+  - `approve` は、人の指示があったときだけ実行する。
+  - `src/data/questions/*.json`・`retired-ids.json`・`content/approved.json`（取り込み台帳）を手で書き換えない。
+  - 下書きは `content/drafts/<ジャンル>-<内容>.json` に、`draftId`（`draft-` で始まる）を付けて書く。NG を受けて直した問題には、**新しい draftId** を付ける。確認済みの TSV はコミットする。
+  - 問題の ID を変えたり再利用したりしない。
+- 問題の品質基準は design.md 5.3。時期によって答えが変わる問題は作らない。
+- `content/art/raw/` の絵は人が置いた物。消したり戻したりしない。
+
+### 画面（src/ui/、src/text/）
+
+- 画面の文字は `src/text/` にふりがな記法（`{漢字|かんじ}`）で書く。コンポーネントに直書きしない。大人が漢字で書く語は漢字＋ふりがなで書き、子ども向けに短く。呪文の名前など、ゲームの中の名前は ひらがなのまま。
+- タップできる部分は縦56px以上。状態を色だけで示さない（〇×のマークや文字を添える）。
+- 演出の再生中は入力を受け付けない（二重回答を防ぐ）。`prefers-reduced-motion` を尊重する。
+- 文言は分かち書き（半角の空白で区切る）にし、種類ごとの1行の字数と行数の上限（`src/text/layout.ts`）に収める（`src/text/text.test.ts` が検査する）。1文ごとに行を変える：吹き出し・説明・案内は `say` が、問題文と解説は `Sentences` が、図鑑の説明と物語は `breakSentences`（`src/text/sentences.ts`）が行を変える。文言に \n を手で書かない。
+- 画面で何を出すかの判断は、`src/ui/state/`・`src/ui/view/`・`src/ui/effects/` の純粋関数に書き、テストする。コンポーネントは表示に徹する。
+- 物語（M22）は本番に入れない。部品は `src/story/`、文は `src/text/story.ts`・`storyZukan.ts` に置き、`App.tsx` から `VITE_STORY` の印のあるときだけ動的 import で読む（静的に import してよいのは `src/story/`・`src/dev/`・テスト・スクリプトだけ）。いつ出すかは `src/ui/view/storyView.ts`。
+- 開発用の機能（`?debug` のパネルなど）と、その文言は `src/dev/` に置く。`src/dev/` は `App.tsx` から動的 import でだけ読む（本番のビルドに入れない。`pnpm check` の最後に検査する）。
+- 明るい地の札（チップ）には `text-shadow: none` を付ける（窓の字の影を受け継いで二重に見える）。
+
+### 保存（src/db/）
+
+- `dexie` を import するのは `src/db/` だけ。`src/db/` は `src/ui` を import しない。`migrate.ts`・`decode.ts`・`exportImport.ts` は純粋関数（`tests/architecture.test.ts` が検査する）。
+- 保存は reducer の外（`App.tsx` の effect）で行い、何を書くかは `src/ui/state/persist.ts` の `planWrites` が決める（プレイヤーの `Save` の参照が変わったら書く）。
+- 保存データの形を変えるときは `schemaVersion` を上げ、`migrateSave` と移行のテストを必ず加える。公開の URL（`wrangler.jsonc` の `name`）、DB の名前（`SAVE_DB_NAME`）、localStorage のキーは変えない（変えると家族の保存データが見えなくなる。design.md 8.9 の M6 の D10）。
+
+### 共通
+
+- 型の逃げ（`any`、不要なキャスト、非null断言）をしない。配列の読み出しで値がない場合は、`src/game/array.ts` の `at` などで扱う。
+- テストの置き場所：単体テストは対象と同じ場所に `*.test.ts`、fixtures は `tests/fixtures/`、スクリプトのテストは `scripts/*.test.ts`、プロジェクト全体の検査は `tests/`。
+- e2e では、画面の大きさごとに遊び直すテストを書かず、`atEachViewport` で1回のプレイの中で測る。
+
+## 作業の決まり（実装するとき）
+
+- 1つの PR は小さく。PR の本文は `.github/pull_request_template.md` の見出しどおりに書く。
+- PR は下書きで作り、仕上がったら「レビュー待ち」にする（このときに AI のレビューが1回だけ回る）。
+- design.md の「決定」に触れる変更は、勝手に進めず人に聞く。
+- 本番への公開、秘密の値の追加、保存データの形の変更は、人の許可を得てから。家族が遊んでいる間は、問題・モンスターを変える公開と、プレイテストの記録の版（`LOG_VERSION`）を上げる公開をしない。
+- コミットメッセージは日本語で `M22: 〜` のような形式（M 以外は `docs: 〜`、`tune: 〜`、`content: 〜`、`fix: 〜` など）。
+- 依存パッケージは、使うマイルストーンで入れる（plan-v0.1.md 4.4）。

@@ -425,6 +425,16 @@
   flex-direction: column;
   gap: 10px;
 }
+.title-version {
+  position: absolute;
+  right: 6px;
+  bottom: 4px;
+  z-index: 1;
+  margin: 0;
+  font-size: 10px;
+  opacity: 0.55;
+  pointer-events: none;
+}
 .title-foot .cbtn {
   min-height: 64px;
   font-size: 22px;

@@ -86,9 +86,9 @@ Keep her face and both hands well away from the left and right edges. Do not dra
 Keep the bottom third of the image calm and simple (only her skirt and apron, the doorstep and soft ground), because a text window will cover it.
 ```
 
-## 足す3枚（2026-12-15、いその決定。プロローグの絵が止まって見える所に動きを足す）
+## 足す絵（2026-12-15、いその決定。プロローグの絵が止まって見える所に動きを足す）
 
-プロローグを通しで見ると、1枚の絵のまま文が長く続く所が3つあった（地図の夜 約22窓、父が出ていく冬の朝 約10窓、置き手紙 約13窓）。そこに1枚ずつ足す。届くまでは、ゲームは今ある絵で代わりをする（`src/story/sceneArt.ts` の `stand`）。
+プロローグを通しで見ると、1枚の絵のまま文が長く続く所が3つあった（地図の夜 約22窓、父が出ていく冬の朝 約10窓、置き手紙 約13窓）。そこに1枚ずつ足す（戸口の父はやめたので、足すのは2枚）。届くまでは、ゲームは今ある絵で代わりをする（`src/story/sceneArt.ts` の `stand`）。
 
 - 作り方：**新しいチャット**で、`prologue-1.jpg`（森の家）と `story-map-night.jpg`（地図の夜）を添付して、下の文を1枚ずつ貼る（家の中の色と光をそろえるため）。窓辺の母は、`prologue-4.jpg` も添付する（同じ人に見せるため）
 - 決まりは上と同じ：9:16 の縦長、下の3分の1は静かに、大事な物は左右の端から1割より内側、文字なし、虫なし、いそは描かない（手だけはよい）
@@ -105,16 +105,9 @@ Exactly one hand of each person, five fingers each, anatomically natural. No tex
 Keep the bottom third of the image calm and simple (only the map paper), because a text window will cover it.
 ```
 
-### 7枚目：雪どけの朝、戸口に立つ父（`story-doorway`。「最後の 冒険に 行って くるよ」。添付は直した `story-spring.jpg`（曲がり角の父）1枚目、`prologue-1.jpg` 2枚目。扉・見え方・父の身なりと荷物をそろえ、杖は持たせない（曲がり角の絵に杖がない））
+### 7枚目：雪どけの朝、戸口に立つ父（`story-doorway`）
 
-```
-Use exactly the same art style as the attached images. Portrait 9:16 image.
-Use the first attached image (the open wooden door seen from inside the house) as the main reference: keep exactly the same door, door frame, beams, walls, wall pegs, wooden floor, camera angle, and the same outdoor view of the melting-snow forest path and morning light.
-Scene: a few minutes earlier than that image, on the same early-spring morning. The father is not on the path yet: he stands right in the open doorway, about to leave, large in the frame, facing into the house toward the viewer. He is the same man as the small figure on the path in that image: exactly the same brown wide-brimmed hat with a red band and a small golden-brown feather, the same jacket, trousers, boots and the same big traveling pack on his back. He carries nothing in his hands.
-He is a sturdy, broad-shouldered Japanese man of about forty. His face must not be visible: the bright morning light is behind him, and his face is hidden in the shadow under the hat brim; only his silhouette, shoulders, the hat and the edge of his jaw catch the rim light.
-The mood is quiet and bittersweet, not scary. Do not draw the child or anyone else. Do not show his eyes, nose or mouth. Exactly two hands with five fingers each. No text, no letters. No insects.
-Keep his figure in the upper two thirds and away from the left and right edges. Keep the bottom third calm and simple (only the wooden floor), because a text window will cover it.
-```
+やめた（2026-12-15、いその決定）。父が出ていく朝は、カップ3つのテーブルの絵のまま。
 
 ### 8枚目：窓辺の母の後ろ姿（`story-window-mother`。置き手紙の後、「お母さんは 窓の ほうを 向いた」）
 

@@ -62,9 +62,8 @@ export const STORY_ART: Readonly<Record<StoryArt, StoryPicture>> = {
   sunrise: { url: sunrise },
   // 左のコブコブの体を残す
   desertNight: { url: desertNight, focusX: 0, rest: 'desertLow' },
-  // 2026-12-15 に足す3枚（docs/art/v1.0/prologue.md の6〜8枚目）。届くまでは、今ある絵で代わりをする
+  // 2026-12-15 に足す2枚（docs/art/v1.0/prologue.md の6〜8枚目）。届くまでは、今ある絵で代わりをする
   pinky: { url: pinky },
-  doorway: { url: null, stand: p1Three },
   windowMother: { url: null, stand: p1Cake, shows: ['mother'] },
 }
 

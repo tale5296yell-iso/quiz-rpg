@@ -34,7 +34,7 @@
 | 手紙の書体 | `pnpm letter-font`（手紙の文を変えたら必ず。使う字だけの woff2 を作る） |
 | バランスのシミュレーション | `pnpm sim [--runs N] [--seed N] [--questions synthetic\|production]`（既定は1000回で約40秒。合格の目安を〇×で出す） |
 | 仮公開（PR ごと） | 自動。PR が「レビュー待ち」になると `.github/workflows/preview.yml` が確認用の版を上げ、URL を PR に書く（本番は変わらない） |
-| 公開（Cloudflare） | **人の許可を得てから**。人が Actions の「本番の公開」（`.github/workflows/deploy.yml`）を動かすか、PC で `pnpm release`（`pnpm check` の後に `wrangler deploy`）。AI は `deploy.yml` を自分では動かさない。`pnpm deploy` は pnpm 自身のコマンドなので使わない。設定は `wrangler.jsonc` |
+| 公開（Cloudflare） | **人の許可を得てから**。人が「公開して」と言ったら、AI が Actions の「本番の公開」（`.github/workflows/deploy.yml`）を動かしてよい。人が自分で動かすか、PC で `pnpm release`（`pnpm check` の後に `wrangler deploy`）でもよい。`pnpm deploy` は pnpm 自身のコマンドなので使わない。設定は `wrangler.jsonc` |
 
 ## Code Review Rules
 
@@ -148,6 +148,7 @@ Codex のチャットからの投稿は、人のアカウントの名前で PR �
 - 1つの PR は小さく。PR の本文は `.github/pull_request_template.md` の見出しどおりに書く。
 - PR は下書きで作り、仕上がったら「レビュー待ち」にする（このときに AI のレビューが1回だけ回る）。
 - design.md の「決定」に触れる変更は、勝手に進めず人に聞く。
+- 自動化できるところは自動化する（2026-12-16）。コミット・プッシュ・PR・レビュー待ち・`check` が通って AI の P0・P1・必須が残らない PR のマージ（レベル1・2）は、聞かずに進める（CLAUDE.md の「進め方の決まり」）。
 - 本番への公開、秘密の値の追加、保存データの形の変更は、人の許可を得てから。家族が遊んでいる間は、問題・モンスターを変える公開と、プレイテストの記録の版（`LOG_VERSION`）を上げる公開をしない。
 - コミットメッセージは日本語で `M22: 〜` のような形式（M 以外は `docs: 〜`、`tune: 〜`、`content: 〜`、`fix: 〜` など）。
 - 依存パッケージは、使うマイルストーンで入れる（plan-v0.1.md 4.4）。

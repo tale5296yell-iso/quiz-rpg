@@ -395,7 +395,7 @@ export const PROLOGUE: readonly StoryPage[] = [
       hush(n('{大|おお}きくて のびのびした、お{父|とう}さんの {字|じ}だ。')),
       hush(iso('「てっぺんで、まってる」……？')),
       hush(
-        n('たった それだけだった。{裏|うら}も {見|み}たけれど、{何|なに}も {書|か}いて いない。'),
+        n('{名前|なまえ}の ほかは、たった それだけだった。{裏|うら}も {見|み}たけれど、{何|なに}も {書|か}いて いない。'),
       ),
       // 1〜3章の手紙は長くてよくしゃべる。書かないのは、大事なことだけ（病気のことの伏線）
       mother('もう、お{父|とう}さんったら。{大事|だいじ}な ことほど、{書|か}かないんだから。'),
@@ -575,8 +575,10 @@ export const PROLOGUE: readonly StoryPage[] = [
   { art: 'hill', view: 'sky', bgm: 'title', sound: 'wind', show: 'title', still: 8600, lines: [] },
 ]
 
-/** 絵の中に描いてある字（読み上げ用）。memo は、お父さんのメモ（scripts/memo-ink.ts） */
-export const ART_TEXT: Readonly<Partial<Record<StoryArt, string>>> = { memo: 'てっぺんで まってる' }
+/** 絵の中に描いてある字（読み上げ用）。memo は、お父さんのメモ（2026-12-15 から Gemini が字まで描いた絵。いその決定） */
+export const ART_TEXT: Readonly<Partial<Record<StoryArt, string>>> = {
+  memo: 'いそへ てっぺんで まってる お父さんより',
+}
 
 /** 最初の知恵比べ（キノコン）。飛ばせない */
 export const STORY_TUTORIAL: Readonly<Record<'before' | 'after' | 'again', readonly StoryLine[]>> =

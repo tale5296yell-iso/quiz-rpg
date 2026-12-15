@@ -1,3 +1,4 @@
+// 【2026-12-15 から使わない】プロローグのメモは、Gemini が字まで描いた絵に替えた（いその決定）。走らせると prologue-3.jpg を上書きするので注意。
 // pnpm exec tsx scripts/memo-ink.ts：プロローグの3枚目の紙に、お父さんのメモ「てっぺんで まってる」を手書きの字で描く（M22 の D6）。
 // 元：content/art/raw/prologue-3-paper.jpg（何も書いていない紙）→ content/art/raw/prologue-3.jpg。その後 pnpm art prologue-3。
 // 書体だと線の太さと間隔がそろって手書きに見えなかった（いその指摘 2026-12-13）ので、1画ずつの骨組み（点の列）から、

@@ -18,6 +18,16 @@ export type LoadedSaves = {
   readonly droppedRunIds: readonly string[]
 }
 
+/** 1人分を消す。失敗しても止めない */
+async function removed(store: SaveStore, id: string): Promise<boolean> {
+  try {
+    await store.remove(id)
+    return true
+  } catch {
+    return false
+  }
+}
+
 export async function loadSaves(store: SaveStore, ctx: GameContext): Promise<LoadedSaves> {
   let rows: unknown[]
   let usable = store
@@ -41,7 +51,11 @@ export async function loadSaves(store: SaveStore, ctx: GameContext): Promise<Loa
       result = { ok: false, reason: 'invalid' }
     }
     if (!result.ok) {
-      if (id !== null) skippedIds.push(id)
+      if (id === null) continue
+      // 移行のない古い版（v6 以前。M19 で移行しないと決めた）は、二度と読めないので消す（いその決定 2026-12-15。
+      // 残すと「読めない データが あります」が消えなかった）。消せなかったときは、これまでどおり知らせる
+      if (result.reason === 'noMigration' && (await removed(usable, id))) continue
+      skippedIds.push(id)
       continue
     }
     players.push(result.save)

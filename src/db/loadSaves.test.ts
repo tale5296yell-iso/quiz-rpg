@@ -34,6 +34,34 @@ describe('loadSaves', () => {
     expect(result.droppedRunIds).toEqual([])
   })
 
+  it('移行のない古い版（v6）は、保存先から消して、読めないデータに数えない', async () => {
+    const memory = createMemoryStore()
+    const old = { ...player('old', 1), schemaVersion: 6 }
+    const removed: string[] = []
+    const store: SaveStore = {
+      ...memory,
+      loadAll: () => Promise.resolve([old, player('a', 2)]),
+      remove: (id) => {
+        removed.push(id)
+        return Promise.resolve()
+      },
+    }
+    const result = await loadSaves(store, ctx)
+    expect(removed).toEqual(['old'])
+    expect(result.skippedIds).toEqual([])
+    expect(result.players.map((p) => p.id)).toEqual(['a'])
+  })
+
+  it('古い版を消せなかったら、これまでどおり読めないデータに数える', async () => {
+    const store: SaveStore = {
+      ...createMemoryStore(),
+      loadAll: () => Promise.resolve([{ ...player('old', 1), schemaVersion: 6 }]),
+      remove: () => Promise.reject(new Error('消せません')),
+    }
+    const result = await loadSaves(store, ctx)
+    expect(result.skippedIds).toEqual(['old'])
+  })
+
   it('修復で run を捨てたプレイヤーを数える', async () => {
     const save = choose(enter(player('a', 1), ctx, 1), ctx)
     const run = save.run

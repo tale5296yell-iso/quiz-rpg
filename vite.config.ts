@@ -15,7 +15,7 @@ export default defineConfig(({ mode }) => ({
   // VITE_COMMIT：ビルドしたコミットの番号（GitHub Actions の GITHUB_SHA）。タイトル画面の隅に短く出す
   define: {
     'import.meta.env.VITE_STORY': JSON.stringify(mode === 'story' ? '1' : ''),
-    'import.meta.env.VITE_COMMIT': JSON.stringify(process.env.GITHUB_SHA),
+    'import.meta.env.VITE_COMMIT': JSON.stringify(process.env.GITHUB_SHA ?? ''),
   },
   plugins: [
     react(),

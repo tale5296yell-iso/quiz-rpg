@@ -1,7 +1,9 @@
 # AI レビューの指摘を Claude が直す（dev-kit のひな形）
 #
 # きっかけ：
-#   - Codex のレビュー・コメントが PR に付いたとき
+#   - Codex のレビュー（行ごとの指摘）が PR に付いたとき
+#     Codex のふつうのコメント（途中経過のまとめ、「Didn't find any major issues」など）では動かない。
+#     指摘はレビューとして付き、指摘が無いときはコメントか 👍 だけになるため（2026-12-15、quiz-rpg で確かめた）
 #   - ai-review.yml で Claude のレビューが終わったとき（workflow_call）
 # 直すのは P0・P1・必須だけ。仕様や設計の決定に触れる物は直さず、人に回す。
 # 回数の上限：2回直したら止め、ラベル「人の確認待ち」を付ける。
@@ -17,8 +19,6 @@ name: AI の直し
 on:
   pull_request_review:
     types: [submitted]
-  issue_comment:
-    types: [created]
   workflow_call:
     inputs:
       pr:
@@ -26,18 +26,18 @@ on:
         required: true
 
 concurrency:
-  group: ai-fix-${{ inputs.pr || github.event.pull_request.number || github.event.issue.number }}
+  group: ai-fix-${{ inputs.pr || github.event.pull_request.number }}
   cancel-in-progress: false
 
 jobs:
   fix:
-    # Codex のボットからの書き込みか、ai-review.yml からの呼び出しのときだけ動く。
+    # Codex のボットのレビューか、ai-review.yml からの呼び出しのときだけ動く。
     # Claude 自身や GITHUB_TOKEN（github-actions[bot]）の書き込みでは動かない（ループ防止）。
     if: >-
       inputs.pr ||
       (
-        github.actor == (vars.CODEX_BOT || 'chatgpt-codex-connector[bot]') &&
-        (github.event_name == 'pull_request_review' || github.event.issue.pull_request)
+        github.event_name == 'pull_request_review' &&
+        github.actor == (vars.CODEX_BOT || 'chatgpt-codex-connector[bot]')
       )
     runs-on: ubuntu-latest
     timeout-minutes: 30

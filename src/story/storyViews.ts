@@ -27,7 +27,6 @@ export const STORY_VIEWS: Readonly<Record<StoryView, Spot>> = {
   // 春の朝：曲がり角のお父さん
   springFather: [1.6, 56, 39],
   // メモ：「てっぺんで、まってる」の字（2行とも入る横の真ん中）
-  memoWait: [1.36, 50, 48],
   // 贈り物：帽子・笛（ひもを持つ手から小鳥まで）・図鑑
   giftHat: [1.9, 27, 50],
   giftWhistle: [1.9, 58, 58],

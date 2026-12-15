@@ -10,7 +10,6 @@ import type { DisplayMode } from '../game/types.ts'
 import type { StoryArt } from '../text/story.ts'
 import { backdropUrl, battleBackdrop } from '../ui/view/artView.ts'
 import type { StoryScene } from '../ui/view/storyView.ts'
-import { MapTrace } from './MapTrace.tsx'
 import { RoadWalk } from './RoadWalk.tsx'
 import { ROOM_LAYERS, roomShown } from './roomLight.ts'
 import { SeasonDrift } from './SeasonDrift.tsx'
@@ -77,14 +76,6 @@ function Picture({
   const focus = [picture?.focusX ?? 50, picture?.focusY ?? 50] as const
   const bg = backgroundOf(scene, art, ctx)
   const light = lightOf(steps, index)
-  const look =
-    picture === null
-      ? undefined
-      : ({
-          '--focus-x': `${focus[0]}%`,
-          '--focus-y': `${focus[1]}%`,
-          transform: viewTransform(step.view ?? picture.rest ?? 'whole', screen, focus),
-        } as CSSProperties)
   return (
     <div
       className={`st-bg ${picture === null ? '' : 'st-page'} ${picture?.url === null && picture.night === true ? 'st-night' : ''}`}
@@ -103,10 +94,16 @@ function Picture({
               alt=""
               draggable={false}
               decoding="sync"
-              style={look}
+              style={
+                picture === null
+                  ? undefined
+                  : ({
+                      '--focus-x': `${focus[0]}%`,
+                      '--focus-y': `${focus[1]}%`,
+                      transform: viewTransform(step.view ?? picture.rest ?? 'whole', screen, focus),
+                    } as CSSProperties)
+              }
             />
-            {/* 地図の夜の光の線（絵と同じ寄りで重ねる） */}
-            {art === 'mapNight' && step.trace === true ? <MapTrace style={look} /> : null}
           </div>
           {light === null
             ? null

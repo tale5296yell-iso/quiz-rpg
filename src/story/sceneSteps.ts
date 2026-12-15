@@ -35,8 +35,6 @@ type Look = {
   readonly flip?: true
   readonly asleep?: true
   readonly quietly?: true
-  /** 地図の上に光の線を引いている（StoryLine の trace） */
-  readonly trace?: true
   /** 暗い画面の後ろで、葉と雪が舞う（StoryPage の drift） */
   readonly drift?: true
 }
@@ -70,13 +68,11 @@ const talk = (
   let view = look.view
   let flip = look.flip
   let blind = look.blind
-  let traced = look.trace
   return lines.flatMap((line): SceneStep[] => {
     const { noFace, quiet, cue, light, act, asleep, quietly, pause } = line
     view = line.view ?? view
     flip = line.flip ?? flip
     blind = line.blind ?? blind
-    traced = line.trace ?? traced
     const { sound, ...silent } = look
     const own: Look = {
       ...silent,
@@ -91,7 +87,6 @@ const talk = (
       ...(flip && { flip }),
       ...(asleep && { asleep }),
       ...(quietly && { quietly }),
-      ...(traced && { trace: traced }),
     }
     const step: SceneStep =
       line.dark === true ? { kind: 'card', line, ...own } : { kind: 'talk', line, art, ...own }
@@ -115,45 +110,42 @@ const talk = (
 
 /** letters：その章までの手紙（最後の1通が、その章で渡されるもの） */
 const pages = (list: readonly StoryPage[], letters: readonly StoryLetter[] = []): SceneStep[] =>
-  list.flatMap(
-    ({ art, lines, view, noFace, quiet, slow, bgm, sound, cue, still, show, drift, trace }) => {
-      const look: Look = {
-        ...(drift && { drift }),
-        ...(trace && { trace }),
-        ...(view && { view }),
-        ...(noFace && { noFace }),
-        ...(quiet && { quiet }),
-        ...(slow && { slow }),
-        ...(bgm && { bgm }),
-        ...(sound && { sound }),
-      }
-      // 1回だけの音は、場面が出た所で鳴らす
-      const first = (steps: SceneStep[]): SceneStep[] =>
-        cue === undefined ? steps : steps.map((step, i) => (i === 0 ? { ...step, cue } : step))
-      const own = letters.at(-1)
-      // 紙を開く音は、どの手紙でも鳴らす
-      if (show === 'letter')
-        return own === undefined || art === 'card'
-          ? []
-          : [{ kind: 'letter', letter: own, art, ...look, cue: 'paper' }]
-      if (art === 'card') return first(lines.map((line) => ({ kind: 'card', line, ...look })))
-      const silent: SceneStep[] =
-        still === undefined
-          ? []
-          : [
-              {
-                kind: 'still',
-                art,
-                ms: still,
-                title: show === 'title',
-                veil: show === 'white' || show === 'black' ? show : null,
-                letters: show === 'letters' ? letters : [],
-                ...look,
-              },
-            ]
-      return first([...silent, ...talk(lines, art, look)])
-    },
-  )
+  list.flatMap(({ art, lines, view, noFace, quiet, slow, bgm, sound, cue, still, show, drift }) => {
+    const look: Look = {
+      ...(drift && { drift }),
+      ...(view && { view }),
+      ...(noFace && { noFace }),
+      ...(quiet && { quiet }),
+      ...(slow && { slow }),
+      ...(bgm && { bgm }),
+      ...(sound && { sound }),
+    }
+    // 1回だけの音は、場面が出た所で鳴らす
+    const first = (steps: SceneStep[]): SceneStep[] =>
+      cue === undefined ? steps : steps.map((step, i) => (i === 0 ? { ...step, cue } : step))
+    const own = letters.at(-1)
+    // 紙を開く音は、どの手紙でも鳴らす
+    if (show === 'letter')
+      return own === undefined || art === 'card'
+        ? []
+        : [{ kind: 'letter', letter: own, art, ...look, cue: 'paper' }]
+    if (art === 'card') return first(lines.map((line) => ({ kind: 'card', line, ...look })))
+    const silent: SceneStep[] =
+      still === undefined
+        ? []
+        : [
+            {
+              kind: 'still',
+              art,
+              ms: still,
+              title: show === 'title',
+              veil: show === 'white' || show === 'black' ? show : null,
+              letters: show === 'letters' ? letters : [],
+              ...look,
+            },
+          ]
+    return first([...silent, ...talk(lines, art, look)])
+  })
 
 /** その章までの手紙（章の順） */
 function lettersUntil(areaId: string): readonly StoryLetter[] {

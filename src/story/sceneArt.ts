@@ -16,7 +16,6 @@ import faceMother from './assets/story-face-mother.webp'
 import hill from './assets/story-hill.webp'
 import mapNight from './assets/story-map-night.webp'
 import nightSea from './assets/story-night-sea.webp'
-import pinky from './assets/story-pinky.webp'
 import sewing from './assets/story-sewing.webp'
 import spring from './assets/story-spring.webp'
 import sunrise from './assets/story-sunrise.webp'
@@ -63,8 +62,7 @@ export const STORY_ART: Readonly<Record<StoryArt, StoryPicture>> = {
   sunrise: { url: sunrise },
   // 左のコブコブの体を残す
   desertNight: { url: desertNight, focusX: 0, rest: 'desertLow' },
-  // 2026-12-15 に足す2枚（docs/art/v1.0/prologue.md の6〜8枚目）。届くまでは、今ある絵で代わりをする
-  pinky: { url: pinky },
+  // 2026-12-15 に足した絵（docs/art/v1.0/prologue.md の8枚目）
   windowMother: { url: windowMother, shows: ['mother'] },
 }
 

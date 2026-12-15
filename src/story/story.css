@@ -1526,13 +1526,6 @@ body:has(.ma) .map-tabs {
   }
 }
 
-/* 地図の夜の光の線（MapTrace.tsx）：絵の真上に、同じ大きさで重ねる */
-.st-page .st-trace {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  mix-blend-mode: screen;
-}
 /* 季節がめぐる暗い画面（SeasonDrift.tsx）：葉が落ち、やがて雪に替わる */
 .st-drift {
   position: absolute;

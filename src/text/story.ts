@@ -44,9 +44,6 @@ export type StoryLine = {
   readonly pause?: { readonly ms: number; readonly act?: StoryAct; readonly light?: StoryLight }
   /** 最後の窓に付ける：話していた子が、はねずに静かに下がる */
   readonly quietly?: true
-  /** 地図の上に、家からてっぺんへ光の線を引く（この窓から先、その場面の終わりまで残る。story/MapTrace.tsx）。
-   * 結末で小箱が開くときの光の道（story.md 9章）の前ぶれ */
-  readonly trace?: true
 }
 /** 背景で鳴り続ける音（src/story/ambience.ts） */
 export type StorySound = 'waves' | 'wind' | 'fire'
@@ -79,9 +76,7 @@ export type StoryArt =
   | 'dawn'
   | 'sunrise'
   | 'desertNight'
-  /** 地図の夜の、指切りの手もと（2026-12-15。絵は docs/art/v1.0/prologue.md の6枚目） */
-  | 'pinky'
-  /** 誕生日の朝、窓のほうを向いて黙るお母さん（後ろ姿。8枚目） */
+  /** 誕生日の朝、窓のほうを向いて黙るお母さん（後ろ姿。2026-12-15 に足した絵） */
   | 'windowMother'
 /** 絵のどこを見せるか（位置は src/story/storyViews.ts）。同じ絵のまま替わると、ゆっくり動く */
 export type StoryView =
@@ -126,8 +121,6 @@ export type StoryPage = {
   readonly show?: 'title' | 'letter' | 'letters' | 'white' | 'black'
   /** 暗い画面の文の後ろで、葉が落ち、雪が降る（季節がめぐる所。story/SeasonDrift.tsx） */
   readonly drift?: true
-  /** 地図の上の光の線を、この場面でも残す（StoryLine の trace の続き） */
-  readonly trace?: true
 }
 
 /** 手紙の字の段階（story.md 9章）。faint・friend は、そのエリアを作るときに見た目を作る */
@@ -175,8 +168,6 @@ const hush = (line: StoryLine): StoryLine => ({ ...line, quiet: true })
 const unseen = (line: StoryLine): StoryLine => ({ ...line, unseen: true })
 /** この窓から、絵の寄る所を替える */
 const at = (view: StoryView, line: StoryLine): StoryLine => ({ ...line, view })
-/** この窓から、地図の上に光の線を引く */
-const trace = (line: StoryLine): StoryLine => ({ ...line, trace: true })
 
 /** プロローグ。絵と、暗い画面の文を、出す順に並べる */
 export const PROLOGUE: readonly StoryPage[] = [
@@ -256,25 +247,11 @@ export const PROLOGUE: readonly StoryPage[] = [
       n(
         'お{父|とう}さんは {目|め}を {丸|まる}くした。それから、{窓|まど}が びりびり {鳴|な}るほど {大|おお}きな {声|こえ}で {笑|わら}った。',
       ),
-    ],
-  },
-  // 指切りの手もと（2026-12-15、いその決定。1枚の絵のまま約22窓続いていた所に、動きを足す）
-  {
-    art: 'pinky',
-    bgm: 'home',
-    lines: [
       father(
         'よし、{約束|やくそく}だ。おまえが 13に なったら、{今度|こんど}は おれが、てっぺんで {待|ま}ってる。',
       ),
-    ],
-  },
-  // 指がたどった道に、光の線が残る。結末で小箱が開くときの光の道（story.md 9章）の前ぶれ
-  {
-    art: 'mapNight',
-    bgm: 'home',
-    view: 'mapHome',
-    lines: [
-      trace(
+      at(
+        'mapHome',
         n(
           '{指切|ゆびき}りを すると、お{父|とう}さんは {地図|ちず}の {道|みち}を {指|ゆび}で たどった。いちばん {下|した}の {小|ちい}さな {家|いえ}から、いちばん {上|うえ}の {雲|くも}まで。',
         ),
@@ -285,15 +262,7 @@ export const PROLOGUE: readonly StoryPage[] = [
       ),
     ],
   },
-  {
-    art: 'mapNight',
-    bgm: 'home',
-    view: 'mapTop',
-    trace: true,
-    show: 'black',
-    still: 1300,
-    lines: [],
-  },
+  { art: 'mapNight', bgm: 'home', view: 'mapTop', show: 'black', still: 1300, lines: [] },
   {
     art: 'homeThree',
     bgm: 'home',
@@ -415,25 +384,10 @@ export const PROLOGUE: readonly StoryPage[] = [
       mother(
         '{小|ちい}さい ころ、お{父|とう}さんと {約束|やくそく}したんでしょう？ {指切|ゆびき}りまでして。',
       ),
-    ],
-  },
-  // 地図の夜の指切りを、一瞬 思い出す（2026-12-15、いその決定）
-  {
-    art: 'pinky',
-    slow: true,
-    bgm: 'home',
-    lines: [
       iso('……お{父|とう}さん、あんな {小|ちい}さい ころの {約束|やくそく}、{覚|おぼ}えてたんだ。'),
       n(
         '「{今度|こんど}は お{父|とう}さんが {待|ま}ってて」と {言|い}った いその ほうは、もう {忘|わす}れかけて いたのに。',
       ),
-    ],
-  },
-  {
-    art: 'memo',
-    slow: true,
-    bgm: 'home',
-    lines: [
       n(
         'この {一年|いちねん}、いそは {道|みち}の {曲|ま}がり{角|かど}ばかり {見|み}て いた。お{父|とう}さんは、まだかな、まだかな、と。',
       ),

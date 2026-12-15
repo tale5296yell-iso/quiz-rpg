@@ -1,7 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   // ゲーム（dist/ の静的ファイル）だけを配る Worker。コードは動かさない（M6 の D1。過去作の iso-shooting と同じ形）
-  // 公開は `pnpm release`（pnpm check の後に wrangler deploy）。ユーザーの許可を得てから行う
+  // 公開は Actions の「本番の公開」（deploy.yml。いそ が動かす）か、PC の `pnpm release`（pnpm check の後に wrangler deploy）。ユーザーの許可を得てから行う
   // 公開した後は name を変えない。URL（オリジン）が変わると、家族の保存データ（IndexedDB・localStorage）が見えなくなる（M6 の D10）
   "name": "shitteru-quest",
   "compatibility_date": "2026-12-08",
@@ -10,5 +10,7 @@
   },
   // 公開先は https://shitteru-quest.<アカウントのサブドメイン>.workers.dev
   "workers_dev": true,
-  "preview_urls": false
+  // 仮公開（.github/workflows/preview.yml）の URL を使う：https://pr-<番号>-shitteru-quest.<サブドメイン>.workers.dev
+  // オリジンが本番と違うので、仮公開で遊んでも家族の保存データには触らない（2026-12-15、dev-kit のクラウド移行）
+  "preview_urls": true
 }

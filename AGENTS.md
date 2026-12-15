@@ -32,7 +32,8 @@
 | 物語の版（M22。仮公開だけ） | `pnpm dev:story`（開発サーバー。`/?story` で全部の文と手紙）、`pnpm build:story`（`dist-story` に出す。仮公開は `NODE_ENV=development` を付ける） |
 | 手紙の書体 | `pnpm letter-font`（手紙の文を変えたら必ず。使う字だけの woff2 を作る） |
 | バランスのシミュレーション | `pnpm sim [--runs N] [--seed N] [--questions synthetic\|production]`（既定は1000回で約40秒。合格の目安を〇×で出す） |
-| 公開（Cloudflare） | `pnpm release`（`pnpm check` の後に `wrangler deploy`。**人の許可を得てから**。`pnpm deploy` は pnpm 自身のコマンドなので使わない。設定は `wrangler.jsonc`） |
+| 仮公開（PR ごと） | 自動。PR が「レビュー待ち」になると `.github/workflows/preview.yml` が確認用の版を上げ、URL を PR に書く（本番は変わらない） |
+| 公開（Cloudflare） | **人の許可を得てから**。人が Actions の「本番の公開」（`.github/workflows/deploy.yml`）を動かすか、PC で `pnpm release`（`pnpm check` の後に `wrangler deploy`）。AI は `deploy.yml` を自分では動かさない。`pnpm deploy` は pnpm 自身のコマンドなので使わない。設定は `wrangler.jsonc` |
 
 ## Code Review Rules
 

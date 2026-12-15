@@ -18,6 +18,11 @@ on:
         required: false
         default: ""
         type: string
+      keep:
+        description: 通ったときも画面写真を残す（いそ がブラウザで見たいとき）
+        required: false
+        default: false
+        type: boolean
 
 concurrency:
   group: e2e-${{ github.ref }}
@@ -61,12 +66,14 @@ jobs:
             pnpm exec playwright test "${files[@]}" --workers="$workers" || failed=1
           fi
           exit "$failed"
-      # 落ちたときだけでなく、いつも残す（M12 の D2：森のクリアの通しの画面写真を、いそがブラウザで見て確かめる）
+      # 落ちたときと、入力の keep を入れたときだけ残す。保存は1日（2026-12-15。成果物の無料枠 500MB に、
+      # 1回 10〜42MB × 7日の写真で 485MB まで溜まっていたため。dev-kit のクラウド移行）。
+      # 森のクリアの通しの画面写真を いそ が見たいとき（M12 の D2）は、keep を入れて回す
       - name: e2e の記録と画面写真を残す
-        if: always()
+        if: failure() || inputs.keep
         uses: actions/upload-artifact@v4
         with:
           name: e2e-results
           path: test-results
-          retention-days: 7
+          retention-days: 1
           if-no-files-found: ignore

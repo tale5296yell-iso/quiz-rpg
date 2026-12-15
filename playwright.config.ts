@@ -18,6 +18,11 @@ const STORY_SPECS = /story\.spec\.ts/
 const ACTION_TIMEOUT_MS = 15_000
 const withProduction = process.env.CI !== undefined || existsSync('dist/index.html')
 const withStory = process.env.CI !== undefined || existsSync('dist-story/index.html')
+/**
+ * 使うブラウザ。クラウドのセッションは Playwright のブラウザを落とせないので、入っている Chrome を使う
+ * （`PW_CHANNEL=chrome`。.claude/hooks/cloud-setup.sh が入れる。2026-12-15、dev-kit のクラウド移行）。空なら Playwright の Chromium
+ */
+const CHANNEL = process.env.PW_CHANNEL || undefined
 
 /**
  * 端末の設定。BGM は切っておく（曲の書き出しが CPU を使い、時間を測るテストが揺れないように。M11 の 3.1）。
@@ -60,6 +65,7 @@ export default defineConfig({
       testIgnore: [PROD_SPECS, STORY_SPECS],
       use: {
         ...devices['Desktop Chrome'],
+        channel: CHANNEL,
         baseURL: DEV_URL,
         storageState: deviceState(DEV_URL),
         actionTimeout: ACTION_TIMEOUT_MS,
@@ -72,6 +78,7 @@ export default defineConfig({
             testMatch: PROD_SPECS,
             use: {
               ...devices['Desktop Chrome'],
+              channel: CHANNEL,
               baseURL: PROD_URL,
               storageState: deviceState(PROD_URL),
               actionTimeout: ACTION_TIMEOUT_MS,
@@ -89,6 +96,7 @@ export default defineConfig({
             testMatch: STORY_SPECS,
             use: {
               ...devices['Desktop Chrome'],
+              channel: CHANNEL,
               baseURL: STORY_URL,
               storageState: deviceState(STORY_URL),
               actionTimeout: ACTION_TIMEOUT_MS,

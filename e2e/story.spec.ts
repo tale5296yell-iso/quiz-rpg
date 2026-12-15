@@ -171,7 +171,7 @@ test('物語の通し：プロローグから森のぬしと手紙まで', async
   await debugPress(page, 'なかまの HP を 1')
   const over = page.locator('.over-screen')
   for (let i = 0; i < MAX_WRONG && !(await over.isVisible()); i++) {
-    await playUntil(page, { until: '.cmd .cbtn:enabled, .over-screen', maxSteps: 40 })
+    await playUntil(page, { until: '.cmd-answers .cbtn:enabled, .over-screen', maxSteps: 40 })
     if (await over.isVisible()) break
     await clickWrongChoice(page, await correctAnswer(page, PROD_DB_NAME))
     await settle(page)

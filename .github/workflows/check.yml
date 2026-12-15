@@ -13,7 +13,10 @@ on:
     paths-ignore:
       - "docs/**"
       - "**/*.md"
+  # 下書き（draft）の PR では回さない（2026-12-15、Actions の無料枠を守るため。dev-kit のクラウド移行）。
+  # 下書きの間の確認は、クラウドのセッションの中で回す。「レビュー待ち」にしたときと、その後のプッシュで回る
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     paths-ignore:
       - "docs/**"
       - "**/*.md"
@@ -26,6 +29,7 @@ concurrency:
 
 jobs:
   check:
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

@@ -5,7 +5,7 @@ argument-hint: マイルストーンの番号（例: 1）
 
 マイルストーン M$ARGUMENTS を進めます。次の順で進めてください。進み具合は作業リストで示してください。
 
-0. **最新にする（毎回・最初に必ず）**：`git status` で手元の変更を確かめてから、`git pull origin main` する。手元に未コミットの変更があって pull とぶつかる場合や、pull でコンフリクトが出た場合は、何も直さず（stash や reset もしない。pull が途中で止まったら `git merge --abort` で元に戻すだけ）その状態をユーザーに知らせて指示を待つ。クラウドの並行作業で main に入った計画書・文書を取り込むため（2026-12-10、ユーザーの指示）。
+0. **最新にする（毎回・最初に必ず）**：クラウドのセッション（`CLAUDE_CODE_REMOTE=true`）では、毎回 GitHub から新しく取ってくるので、`git log -1` で今の版を確かめるだけでよい。PC では、`git status` で手元の変更を確かめてから、`git pull origin main` する。手元に未コミットの変更があって pull とぶつかる場合や、pull でコンフリクトが出た場合は、何も直さず（stash や reset もしない。pull が途中で止まったら `git merge --abort` で元に戻すだけ）その状態をユーザーに知らせて指示を待つ。クラウドの並行作業で main に入った計画書・文書を取り込むため（2026-12-10、ユーザーの指示）。
 1. **読む**：`CLAUDE.md`、`docs/PROGRESS.md`、`docs/plan-v0.1.md`（M$ARGUMENTS の中身と完了条件、5章の対応表）、design.md の関係する節を読む。
 2. **計画**：`docs/plans/M$ARGUMENTS.md` に詳細計画を書く。次を含める。
    - 作るもの（ファイルと中身）、やらないこと
@@ -16,7 +16,7 @@ argument-hint: マイルストーンの番号（例: 1）
 4. **反映**：指摘を精査して計画に反映する。扱いは CLAUDE.md「レビューの頼み方と、指摘の扱い」のとおり。対応の一覧（反映・見送りとその理由）は、`docs/plans/M$ARGUMENTS.md` の「レビュー対応」節に書く。
 5. **承認**：最終的な計画と、指摘への対応（反映したもの・見送ったものとその理由）を示し、ユーザーの承認を待つ。design.md の「決定」に触れるものは、はっきり示す。
 6. **実装**：承認後に実装する。
-7. **チェック**：`pnpm check` がすべて通るまで直す。PC では型チェックと変えたところの単体テストだけを回し、`pnpm check` はプッシュで GitHub Actions（`check.yml`）が回す（文書だけの変更では回らない）。**e2e はプッシュでは回らない**：画面に関わる変更では、プッシュの後に `gh workflow run e2e.yml --ref <ブランチ名>` で手動で回し、`gh run list --workflow=e2e.yml`・`gh run view <番号> --log-failed` で読む（画面写真は成果物 `e2e-results`）。公開（`pnpm release`）の前には必ず回す。
+7. **チェック**：`pnpm check` がすべて通るまで直す。クラウドでは `pnpm check` と（画面に関わる変更なら）e2e をセッションの中で回す（CLAUDE.md の「進め方の決まり」）。PC では型チェックと変えたところの単体テストだけを回し、`pnpm check` はプッシュで GitHub Actions（`check.yml`）が回す（文書だけの変更では回らない）。**e2e はプッシュでは回らない**：画面に関わる変更では、プッシュの後に `gh workflow run e2e.yml --ref <ブランチ名>` で手動で回し、`gh run list --workflow=e2e.yml`・`gh run view <番号> --log-failed` で読む（画面写真は成果物 `e2e-results`）。公開（`pnpm release`）の前には必ず回す。
 8. **実装レビュー**：`git status --porcelain -uall` で変更ファイルの一覧を作り、2体に並行して頼む（M0・M4 では、ゲームデザイナー役は実装レビューを行わず、engineer-reviewer だけに頼む）。`pnpm sim` があるマイルストーンでは、その結果も渡す。
 9. **反映**：必須の指摘を直し、推奨は直すか、見送るなら理由を `docs/plans/M$ARGUMENTS.md` の「レビュー対応」節に記録して、もう一度 7 を通す。必須があったときだけ、その指摘を出した1体に1回だけ再レビューを頼む。
 10. **まとめ**：次を報告する。

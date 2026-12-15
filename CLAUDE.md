@@ -8,7 +8,7 @@
 
 ゲーム名は「ISO QUEST」（M10 で「しってる！クエスト」から改めた。公開の URL・保存の名前の `shitteru-quest` は変えない）。Claude Code の練習プロジェクト。
 
-**作業を始めるときは、まず `git status` で手元の変更を確かめて `git pull origin main` し（ぶつかったら何もせず知らせる。クラウドの並行作業が main に入るため）、次を読む。**
+**作業を始めるときは、PC なら まず `git status` で手元の変更を確かめて `git pull origin main` し（ぶつかったら何もせず知らせる。クラウドの並行作業が main に入るため）、クラウドなら `git log -1` で今の版を確かめて（毎回 GitHub から新しく取ってくるので pull は要らない）、次を読む。** どちらで動いているかは、下の「どこで作業しているか」。
 
 - [docs/PROGRESS.md](docs/PROGRESS.md)：どこまで終わったか、変えた点、既知の課題
 - [docs/plan-v0.1.md](docs/plan-v0.1.md)：マイルストーン（M0〜M6）、完了条件、作業のサイクル
@@ -32,10 +32,11 @@
 
 ### AI の相互レビュー（dev-kit。2026-12-15 から試している）
 
-PR が「レビュー待ち」になると、GitHub Actions が変更の大きさを見て、Codex（と、危ない所なら Claude）にレビューを頼み、P0・P1・必須の指摘を Claude が直す（`.github/workflows/ai-review.yml`・`ai-fix.yml`。往復は2回まで）。仕組みと困ったときは `C:\dev\dev-kit\docs\GUIDE.md`。
+PR が「レビュー待ち」になると、GitHub Actions が変更の大きさを見て、Codex（と、危ない所なら Claude）にレビューを頼み、P0・P1・必須の指摘を Claude が直す（`.github/workflows/ai-review.yml`・`ai-fix.yml`。往復は2回まで）。同時に仮公開（`preview.yml`）が回り、確認用の URL（`https://pr-<番号>-shitteru-quest.<サブドメイン>.workers.dev`）が PR に書かれる。仕組みと困ったときは dev-kit の GUIDE.md（PC は `C:\dev\dev-kit\docs\GUIDE.md`、クラウドは https://github.com/tale5296yell-iso/dev-kit/blob/main/docs/GUIDE.md ）。
 
 - PR は下書きで作り、仕上がったら「レビュー待ち」にする。両方の AI に見せたいときはラベル `review:full`、回さないときは `review:skip`。
-- AI の直しは手で追いかけない。「人の確認待ち」のラベルが付くか、直しが終わったら、まとめをユーザーに報告する。
+- AI の直しは手で追いかけない。「人の確認待ち」のラベルが付くか、直しが終わったら、まとめと仮公開の URL をユーザーに報告する。
+- 仮公開の URL はオリジンが本番と違うので、遊んでも家族の保存データには触らない。物語の版（`build:story`）は仮公開に出していない（要るときに `preview.yml` に足す）。
 - 物語の文の PR も Codex に見せる（観点は AGENTS.md の「物語（シナリオ）のレビューの観点」）。
 - 上のサブエージェント2体のレビューとの分け方は、試しの結果を見て決める。それまでは両方を使う。
 
@@ -69,13 +70,26 @@ PR が「レビュー待ち」になると、GitHub Actions が変更の大き�
 
 - design.md の「決定」に触れる変更は、反映したうえでユーザーに明示して確認を取る。
 - コミットは、ユーザーが指示したときだけ行う。
-- 公開（Cloudflare へのデプロイ）と GitHub へのプッシュは、ユーザーの許可を得てから行う。
+- 公開（Cloudflare へのデプロイ）と GitHub へのプッシュは、ユーザーの許可を得てから行う。本番の公開は、ユーザーが Actions の「本番の公開」（`.github/workflows/deploy.yml`）を動かす（スマホからも可。入力に「公開」）か、PC で `pnpm release`。AI は `deploy.yml` を自分では動かさない。
 - セッションの中から別のセッションを開かない（2026-12-09、ユーザーの指示。PC のメモリが少なく、入れ子のセッションは親も子も動いたまま残る）。マイルストーンごとに新しいセッションで始め、終わりに `docs/PROGRESS.md` と `docs/plans/M<n>.md` へ、次のセッションが読むだけで続けられる引き継ぎを書く。
-- 全部の確認（`pnpm check`・e2e）は GitHub Actions で回す（2026-12-09、ユーザーの指示。PC で回すとメモリが尽きて時間切れで落ちる）。PC では型チェックと、変えたところの単体テスト（`pnpm vitest run <パス>`）だけを回す。プッシュ（main と PR）すると `.github/workflows/check.yml`（`pnpm check`）が回るので、結果を `gh run list`・`gh run view --log-failed` で読む。文書（`docs/`・`*.md`）だけの変更では回らない。e2e は毎回は回さず、ユーザーに頼まれたときと公開の前に `gh workflow run e2e.yml --ref <ブランチ名>` で手動で回す（`.github/workflows/e2e.yml`。2026-12-09、ユーザーの指示。無料枠の節約）。落ちたテストを直した後は `-f spec="battle clear"` のように、そのファイルだけを回す。全部を回すのは main に入れる前と公開の前の1回（2026-12-12、ユーザーの指示。テストは品質を保ったまま短く）。
+- **クラウドでは、全部の確認（`pnpm check`、e2e も）をセッションの中で回してよい**（2026-12-15、ユーザーの承認。メモリが 16GB あり、Actions の無料枠を使わずに済む）。e2e は入っている Chrome で動く（`PW_CHANNEL=chrome`。`.claude/hooks/cloud-setup.sh` が入れる）。本番のビルドと物語の版の spec には、先に `pnpm build`・`NODE_ENV=development pnpm build:story` が要る。
+- PC では、全部の確認（`pnpm check`・e2e）は GitHub Actions で回す（2026-12-09、ユーザーの指示。PC で回すとメモリが尽きて時間切れで落ちる）。PC では型チェックと、変えたところの単体テスト（`pnpm vitest run <パス>`）だけを回す。main へのプッシュと「下書きでない PR」へのプッシュで（下書きの間は回らない。2026-12-15、Actions の無料枠を守るため） `.github/workflows/check.yml`（`pnpm check`）が回るので、結果を `gh run list`・`gh run view --log-failed` で読む。文書（`docs/`・`*.md`）だけの変更では回らない。e2e は毎回は回さず、ユーザーに頼まれたときと公開の前に `gh workflow run e2e.yml --ref <ブランチ名>` で手動で回す（`.github/workflows/e2e.yml`。2026-12-09、ユーザーの指示。無料枠の節約）。落ちたテストを直した後は `-f spec="battle clear"` のように、そのファイルだけを回す。全部を回すのは main に入れる前と公開の前の1回（2026-12-12、ユーザーの指示。テストは品質を保ったまま短く）。
 
-## この PC での注意（Windows・PowerShell 5.1）
+## どこで作業しているか
+
+環境変数 `CLAUDE_CODE_REMOTE` が `true` ならクラウド、そうでなければ PC。
+
+### クラウド（スマホの Claude アプリ・claude.ai/code。2026-12-15 から、話しながらの作業はふつうここ）
+
+- 依存パッケージは、セッションの始めに `.claude/hooks/cloud-setup.sh` が入れる（`pnpm install --frozen-lockfile`）。入っていなければ手で回す。
+- `gh pr`・`gh issue` は使えない（GitHub の GraphQL が断られる）。PR は組み込みの GitHub の道具か `gh api repos/tale5296yell-iso/quiz-rpg/pulls/...` で扱う。Actions は `gh run list`・`gh run view <番号> --log-failed`・`gh workflow run`。
+- 開発サーバーを人に見せる手段は無い。人の確認は仮公開の URL で行う。Claude 自身の目視は、Chrome と Playwright の画面写真でできる。
+- Cloudflare には触れない（公開は `deploy.yml`、ログは PC）。
+- PC に残す作業：絵の原本を扱う作業（`pnpm art`。原本の控えはブランチ `archive/art-originals`）、`wrangler` で Cloudflare に直接触る調べ物、`claude setup-token` などのターミナルの作業。
+
+### PC（Windows・PowerShell 5.1。メモリ 8GB）
 
 - Node 22、pnpm 12（corepack）、Git が入っている。シェルで見つからないときは、コマンドの前に `$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')` を付ける。
 - 日本語を含むファイルを PowerShell の `Get-Content`／`Set-Content` で書き換えない（文字コードを取り違えて壊れる）。編集は Edit／Write のツールで行う。
 - esbuild（tsx が使う）のビルドスクリプトは `pnpm-workspace.yaml` の `allowBuilds` で許可している。
-- 開発サーバーのプレビューは `.claude/launch.json`（ポート5173）。
+- 開発サーバーのプレビューは `.claude/launch.json`（ポート5173。PC だけ）。

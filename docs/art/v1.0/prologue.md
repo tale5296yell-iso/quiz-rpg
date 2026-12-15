@@ -105,10 +105,11 @@ Exactly one hand of each person, five fingers each, anatomically natural. No tex
 Keep the bottom third of the image calm and simple (only the map paper), because a text window will cover it.
 ```
 
-### 7枚目：雪どけの朝、戸口に立つ父（`story-doorway`。「最後の 冒険に 行って くるよ」）
+### 7枚目：雪どけの朝、戸口に立つ父（`story-doorway`。「最後の 冒険に 行って くるよ」。`story-spring.jpg`（曲がり角の父）も添付し、同じ扉の同じ見え方にする）
 
 ```
 Same style and the same house as the attached forest-house image. Portrait 9:16 image.
+Use the attached doorway image as the main reference: the same open wooden door, the same door frame, floor and camera angle, and the same father's clothes and pack as the small figure on the path. This time the father is not on the path but standing right in the doorway, large in the frame, just before leaving.
 Scene: an early-spring morning when the snow is melting. Seen from inside the house, from the kitchen, at a child's eye level. The front door is wide open and bright morning light pours in from outside, so the doorway glows. A father stands in the doorway, framed by the light, ready for a long journey: a big traveling pack on his back, a walking stick in one hand. He wears a brown wide-brimmed explorer hat with a red band and a small golden-brown feather; the hat looks new and neatly made, the same shape as the old one on the wall. He is a strong, broad-shouldered man in his forties with a thick neck, a short dark beard shadow, simple traveling clothes and boots.
 His face must not be visible: he is strongly backlit, and his face is hidden in the shadow under the hat brim; only his silhouette, shoulders, hat and the edge of his jaw catch the rim light. Outside the door, melting snow, dripping icicles, and the first green of spring.
 Inside, near the bottom of the image, the edge of a kitchen sink with a few wet plates. The mood is quiet and bittersweet, not scary.

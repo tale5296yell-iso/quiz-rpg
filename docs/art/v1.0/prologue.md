@@ -105,16 +105,15 @@ Exactly one hand of each person, five fingers each, anatomically natural. No tex
 Keep the bottom third of the image calm and simple (only the map paper), because a text window will cover it.
 ```
 
-### 7枚目：雪どけの朝、戸口に立つ父（`story-doorway`。「最後の 冒険に 行って くるよ」。`story-spring.jpg`（曲がり角の父）も添付し、同じ扉の同じ見え方にする）
+### 7枚目：雪どけの朝、戸口に立つ父（`story-doorway`。「最後の 冒険に 行って くるよ」。添付は直した `story-spring.jpg`（曲がり角の父）1枚目、`prologue-1.jpg` 2枚目。扉・見え方・父の身なりと荷物をそろえ、杖は持たせない（曲がり角の絵に杖がない））
 
 ```
-Same style and the same house as the attached forest-house image. Portrait 9:16 image.
-Use the attached doorway image as the main reference: the same open wooden door, the same door frame, floor and camera angle, and the same father's clothes and pack as the small figure on the path. This time the father is not on the path but standing right in the doorway, large in the frame, just before leaving.
-Scene: an early-spring morning when the snow is melting. Seen from inside the house, from the kitchen, at a child's eye level. The front door is wide open and bright morning light pours in from outside, so the doorway glows. A father stands in the doorway, framed by the light, ready for a long journey: a big traveling pack on his back, a walking stick in one hand. He wears a brown wide-brimmed explorer hat with a red band and a small golden-brown feather; the hat looks new and neatly made, the same shape as the old one on the wall. He is a strong, broad-shouldered man in his forties with a thick neck, a short dark beard shadow, simple traveling clothes and boots.
-His face must not be visible: he is strongly backlit, and his face is hidden in the shadow under the hat brim; only his silhouette, shoulders, hat and the edge of his jaw catch the rim light. Outside the door, melting snow, dripping icicles, and the first green of spring.
-Inside, near the bottom of the image, the edge of a kitchen sink with a few wet plates. The mood is quiet and bittersweet, not scary.
-Do not draw the child. Do not show the father's eyes, nose or mouth. Exactly two hands with five fingers each. No text, no letters. No insects.
-Keep his figure in the upper two thirds and away from the left and right edges. Keep the bottom third calm and simple (the floor and the edge of the sink), because a text window will cover it.
+Use exactly the same art style as the attached images. Portrait 9:16 image.
+Use the first attached image (the open wooden door seen from inside the house) as the main reference: keep exactly the same door, door frame, beams, walls, wall pegs, wooden floor, camera angle, and the same outdoor view of the melting-snow forest path and morning light.
+Scene: a few minutes earlier than that image, on the same early-spring morning. The father is not on the path yet: he stands right in the open doorway, about to leave, large in the frame, facing into the house toward the viewer. He is the same man as the small figure on the path in that image: exactly the same brown wide-brimmed hat with a red band and a small golden-brown feather, the same jacket, trousers, boots and the same big traveling pack on his back. He carries nothing in his hands.
+He is a sturdy, broad-shouldered Japanese man of about forty. His face must not be visible: the bright morning light is behind him, and his face is hidden in the shadow under the hat brim; only his silhouette, shoulders, the hat and the edge of his jaw catch the rim light.
+The mood is quiet and bittersweet, not scary. Do not draw the child or anyone else. Do not show his eyes, nose or mouth. Exactly two hands with five fingers each. No text, no letters. No insects.
+Keep his figure in the upper two thirds and away from the left and right edges. Keep the bottom third calm and simple (only the wooden floor), because a text window will cover it.
 ```
 
 ### 8枚目：窓辺の母の後ろ姿（`story-window-mother`。置き手紙の後、「お母さんは 窓の ほうを 向いた」）

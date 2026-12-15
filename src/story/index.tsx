@@ -1,4 +1,4 @@
-// 物語の部品と文（M22）。物語を入れた版（pnpm dev:story・build:story）でだけ、App が動的 import で読む（D1）。
+// 物語の部品と文（M22）。物語を入れた版（本番のビルド・pnpm dev:story・build:story）でだけ、App が動的 import で読む（D1・Q7）。
 
 // 会話の文だけが使う、中くらいの太さ（いその決定 2026-12-14）。ほかの画面は 400 と 700（main.tsx）
 import '@fontsource/zen-maru-gothic/500.css'

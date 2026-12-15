@@ -36,7 +36,7 @@ PR が「レビュー待ち」になると、GitHub Actions が変更の大き�
 
 - PR は下書きで作り、仕上がったら「レビュー待ち」にする。両方の AI に見せたいときはラベル `review:full`、回さないときは `review:skip`。
 - AI の直しは手で追いかけない。「人の確認待ち」のラベルが付くか、直しが終わったら、まとめと仮公開の URL をユーザーに報告する。
-- 仮公開の URL はオリジンが本番と違うので、遊んでも家族の保存データには触らない。物語の版（`build:story`）は仮公開に出していない（要るときに `preview.yml` に足す）。
+- 仮公開の URL はオリジンが本番と違うので、遊んでも家族の保存データには触らない。仮公開は本番のビルドなので、物語も入る（M22 の Q7）。開発用パネル入りの物語の版（`build:story`）は出していない（要るときに `preview.yml` に足す）。
 - 物語の文の PR も Codex に見せる（観点は AGENTS.md の「物語（シナリオ）のレビューの観点」）。
 - 上のサブエージェント2体のレビューとの分け方は、試しの結果を見て決める。それまでは両方を使う。
 
@@ -91,7 +91,7 @@ PR が「レビュー待ち」になると、GitHub Actions が変更の大き�
 - コミットは、ユーザーが指示したときだけ行う。
 - 公開（Cloudflare へのデプロイ）と GitHub へのプッシュは、ユーザーの許可を得てから行う。本番の公開は、ユーザーが Actions の「本番の公開」（`.github/workflows/deploy.yml`）を動かす（スマホからも可。入力に「公開」）か、PC で `pnpm release`。AI は `deploy.yml` を自分では動かさない。
 - セッションの中から別のセッションを開かない（2026-12-09、ユーザーの指示。PC のメモリが少なく、入れ子のセッションは親も子も動いたまま残る）。マイルストーンごとに新しいセッションで始め、終わりに `docs/PROGRESS.md` と `docs/plans/M<n>.md` へ、次のセッションが読むだけで続けられる引き継ぎを書く。
-- **クラウドでは、全部の確認（`pnpm check`、e2e も）をセッションの中で回してよい**（2026-12-15、ユーザーの承認。メモリが 16GB あり、Actions の無料枠を使わずに済む）。e2e は入っている Chrome で動く（`PW_CHANNEL=chrome`。`.claude/hooks/cloud-setup.sh` が入れる）。本番のビルドと物語の版の spec には、先に `pnpm build`・`NODE_ENV=development pnpm build:story` が要る。
+- **クラウドでは、全部の確認（`pnpm check`、e2e も）をセッションの中で回してよい**（2026-12-15、ユーザーの承認。メモリが 16GB あり、Actions の無料枠を使わずに済む）。e2e は入っている Chrome で動く（`PW_CHANNEL=chrome`。`.claude/hooks/cloud-setup.sh` が入れる）。本番のビルドと物語の版の spec には、先に `pnpm build:e2e`（物語を外した本番のビルド）・`NODE_ENV=development pnpm build:story` が要る。
 - PC では、全部の確認（`pnpm check`・e2e）は GitHub Actions で回す（2026-12-09、ユーザーの指示。PC で回すとメモリが尽きて時間切れで落ちる）。PC では型チェックと、変えたところの単体テスト（`pnpm vitest run <パス>`）だけを回す。main へのプッシュと「下書きでない PR」へのプッシュで（下書きの間は回らない。2026-12-15、Actions の無料枠を守るため） `.github/workflows/check.yml`（`pnpm check`）が回るので、結果を `gh run list`・`gh run view --log-failed` で読む。文書（`docs/`・`*.md`）だけの変更では回らない。e2e は毎回は回さず、ユーザーに頼まれたときと公開の前に `gh workflow run e2e.yml --ref <ブランチ名>` で手動で回す（`.github/workflows/e2e.yml`。2026-12-09、ユーザーの指示。無料枠の節約）。落ちたテストを直した後は `-f spec="battle clear"` のように、そのファイルだけを回す。全部を回すのは main に入れる前と公開の前の1回（2026-12-12、ユーザーの指示。テストは品質を保ったまま短く）。
 
 ## どこで作業しているか

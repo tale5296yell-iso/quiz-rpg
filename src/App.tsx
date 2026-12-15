@@ -84,7 +84,7 @@ const DebugPanel = import.meta.env.DEV ? lazy(() => import('./dev/DebugPanel.tsx
 /** 絵の確認の画面（?art。M8 の D9。本番のビルドには入らない） */
 const ArtGallery = import.meta.env.DEV ? lazy(() => import('./dev/ArtGallery.tsx')) : null
 
-/** 物語（M22 の D1）。物語を入れた版だけ読む。本番のビルドでは印が空なので、チャンクごと消える */
+/** 物語（M22 の D1）。物語を入れた版（本番のビルドも。Q7）だけ読む。印が空の版（開発サーバー・e2e 用）では、チャンクごと消える */
 const loadStory = import.meta.env.VITE_STORY ? () => import('./story/index.tsx') : null
 /** 物語の文の確認の画面（?story。開発ビルドで、物語を入れた版だけ） */
 const StoryGallery =

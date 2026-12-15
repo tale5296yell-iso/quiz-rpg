@@ -10,9 +10,14 @@ const GROUND = '#08131b'
 
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => ({
-  // 物語を入れた版の印（M22 の D1。pnpm dev:story・build:story だけ '1'）。空なら、物語の動的 import ごと消える。
-  // 読むのは App.tsx だけ。.env.story を使わないのは、.gitignore が .env.* を除いているため
-  define: { 'import.meta.env.VITE_STORY': JSON.stringify(mode === 'story' ? '1' : '') },
+  // 物語を入れた版の印（M22 の D1）。空なら、物語の動的 import ごと消える。読むのは App.tsx だけ。
+  // 本番のビルド（production）にも入れる（M22 の Q7。いその決定 2026-12-15）。入れないのは、開発サーバー（今の e2e が
+  // 物語なしで遊ぶ）・e2e 用のビルド（pnpm build:e2e）・テスト。.env.story を使わないのは、.gitignore が .env.* を除くため
+  define: {
+    'import.meta.env.VITE_STORY': JSON.stringify(
+      mode === 'story' || mode === 'production' ? '1' : '',
+    ),
+  },
   plugins: [
     react(),
     tailwindcss(),

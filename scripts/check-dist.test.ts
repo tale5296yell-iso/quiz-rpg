@@ -40,14 +40,14 @@ describe('containsText', () => {
   })
 })
 
-describe('物語（M22。本番の dist に入れない）', () => {
+describe('物語（M22。本番の dist にも入れる。Q7）', () => {
   it('目印は、それぞれのファイルに本当にある', () => {
     for (const [file, markers] of Object.entries(STORY_MARKERS_BY_FILE)) {
       const source = readFileSync(resolve(import.meta.dirname, '..', file), 'utf8')
       for (const marker of markers) expect(source, file).toContain(marker)
     }
   })
-  it('物語の文や書体が入っていれば落とす', () => {
+  it('物語の文や書体・絵が抜けていれば落とす', () => {
     const run = (content: string, allFiles: readonly string[]) =>
       checkDist({
         ...base,
@@ -56,15 +56,11 @@ describe('物語（M22。本番の dist に入れない）', () => {
         storyMarkers: STORY_MARKERS,
         pwa: { swContent: '', hasManifest: true, allFiles },
       }).errors.filter((e) => e.includes('物語'))
-    expect(run('', ['assets/index-abc.js'])).toEqual([])
-    expect(run(STORY_MARKERS[0] ?? '', [])).toHaveLength(1)
-    expect(
-      run('', [
-        'assets/letter-x1.woff2',
-        'assets/prologue-1-x1.webp',
-        'assets/story-sunrise-x1.webp',
-      ]),
-    ).toHaveLength(3)
+    const all = STORY_MARKERS.join(' ')
+    const storyFiles = ['assets/letter-x1.woff2', 'assets/prologue-1-x1.webp']
+    expect(run(all, storyFiles)).toEqual([])
+    expect(run('', storyFiles)).toHaveLength(STORY_MARKERS.length)
+    expect(run(all, ['assets/index-abc.js'])).toHaveLength(1)
   })
 })
 

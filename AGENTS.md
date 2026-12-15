@@ -50,7 +50,7 @@
 
 ### 物語（シナリオ）のレビューの観点
 
-物語の文（`docs/story*.md`・`docs/plans/M22-story*`・`src/text/story.ts`・`src/text/storyZukan.ts`）を変えた PR で見る。速さより質。冗長は NG だが、端折りすぎも NG。
+物語の文（`docs/story*.md`・`docs/plans/M22-story*`・`src/text/story.ts`・`src/text/storyZukan.ts`）を変えた PR で見る。速さより質。冗長は NG だが、端折りすぎも NG。**いそがこれまでに出した指摘の一覧は [docs/story-review-checklist.md](docs/story-review-checklist.md)。同じ種類の指摘を二度出させないよう、表の項目を一つずつ確かめる。**
 
 - **伏線と自然さの両立**：張った伏線を回収しているか。同時に、読者が「だれに・どこへ・なぜ」で止まらないか。その人がその場で本当にそれを言うか。どちらかのために、もう一方を捨てていないか。
 - **唐突さ**：気持ちや用件が変わる所（勝った直後・物を渡す前後・知らせの直後・別れ）に、窓を切る・相手が受ける・主人公の反応を見せる、のどれかがあるか。読者の気持ちが置いていかれないか。

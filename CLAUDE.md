@@ -103,8 +103,11 @@ PR が「レビュー待ち」になると、GitHub Actions が変更の大き�
 - 依存パッケージは、セッションの始めに `.claude/hooks/cloud-setup.sh` が入れる（`pnpm install --frozen-lockfile`）。入っていなければ手で回す。
 - `gh pr`・`gh issue` は使えない（GitHub の GraphQL が断られる）。PR は組み込みの GitHub の道具か `gh api repos/tale5296yell-iso/quiz-rpg/pulls/...` で扱う。Actions は `gh run list`・`gh run view <番号> --log-failed`・`gh workflow run`。
 - 開発サーバーを人に見せる手段は無い。人の確認は仮公開の URL で行う。Claude 自身の目視は、Chrome と Playwright の画面写真でできる。
-- Cloudflare には触れない（公開は `deploy.yml`、ログは PC）。
-- PC に残す作業：絵の原本を扱う作業（`pnpm art`。原本の控えはブランチ `archive/art-originals`）、`wrangler` で Cloudflare に直接触る調べ物、`claude setup-token` などのターミナルの作業。
+- Cloudflare は、クラウドからも扱ってよい（2026-12-16、ユーザーの指示。クラウドが開発の中心のため）。トークン（Workers の編集。名前 `claude-cloud`）は、環境 `dev-kit-node` の Network secrets に `api.cloudflare.com` で入っていて、中継が送るときに付ける（値は環境変数に無い）。
+  - Cloudflare の API（`curl https://api.cloudflare.com/client/v4/...`）で、版・公開の一覧、ログ、上がっている版への切り替えができる。アカウントの ID は `GET /accounts` で取る
+  - `wrangler` は `CLOUDFLARE_API_TOKEN=proxy-injected`・`CLOUDFLARE_ACCOUNT_ID=<ID>`・`WRANGLER_SEND_METRICS=false` を付けて使う。ただし `wrangler deploy` は、絵などのファイルを上げる所で 401 になる（中継が、ファイルを上げるときの一回だけの鍵をトークンで上書きするため）。版を上げるのは Actions（`deploy.yml`・`preview.yml`）に任せ、クラウドからは上がっている版への切り替えと調べ物をする
+  - 本番の公開・切り替えは、今までどおりユーザーの許可を得てから
+- PC に残す作業：絵の原本を扱う作業（`pnpm art`。原本の控えはブランチ `archive/art-originals`）、`claude setup-token` などのターミナルの作業。
 
 ### PC（Windows・PowerShell 5.1。メモリ 8GB）
 

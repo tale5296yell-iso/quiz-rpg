@@ -175,4 +175,6 @@ jobs:
           ## AI の直し（${NEXT}回目）
           $summary
           $ci_note"
-          gh pr comment "$PR" --repo "$REPO" --body "$follow"
+          # Codex はボットの呼びかけを無視するので、もう一度のレビューは人のトークン（AI_PUSH_TOKEN）で頼む。
+          # 無ければ GITHUB_TOKEN で書く（Codex は応じない。人が「@codex review」と書けば続く）。
+          GH_TOKEN="$PUSH_TOKEN" gh pr comment "$PR" --repo "$REPO" --body "$follow"

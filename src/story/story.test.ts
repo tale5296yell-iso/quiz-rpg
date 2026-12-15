@@ -396,12 +396,15 @@ describe('絵の替わり方（いその指摘 2026-12-14「ぱっと切り替�
       'card→home slow',
       'home→mapNight slow',
       'mapNight→homeThree slow',
+      'homeThree→doorway melt',
+      'doorway→homeThree melt',
       'homeThree→springMorning melt',
       'springMorning→card slow',
       'card→homeCake slow',
       'homeCake→birthday melt',
       'birthday→memo melt',
-      'memo→gift melt',
+      'memo→windowMother melt',
+      'windowMother→gift melt',
       'gift→leave slow',
       'leave→hill slow',
     ])
@@ -467,8 +470,6 @@ describe('絵への寄りと、話す人の顔（いその指摘 2026-12-14）',
     const steps = sceneSteps({ kind: 'prologue' })
     const top = steps.findIndex((s) => s.view === 'mapTop')
     expect(steps[top + 1]?.view).toBe('mapTop')
-    const wait = steps.findIndex((s) => s.view === 'memoWait')
-    expect(steps[wait + 1]?.view).toBe('whole')
     const spring = steps.findIndex((s) => s.view === 'springFather')
     expect(steps[spring - 1]?.view).not.toBe('springFather')
   })
@@ -487,7 +488,6 @@ describe('絵への寄りと、話す人の顔（いその指摘 2026-12-14）',
       'mapNight:mapHome',
       'mapNight:mapTop',
       'springMorning:springFather',
-      'memo:memoWait',
       'gift:giftHat',
       'gift:giftWhistle',
       'gift:giftBook',

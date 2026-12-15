@@ -12,6 +12,7 @@ import { backdropUrl, battleBackdrop } from '../ui/view/artView.ts'
 import type { StoryScene } from '../ui/view/storyView.ts'
 import { RoadWalk } from './RoadWalk.tsx'
 import { ROOM_LAYERS, roomShown } from './roomLight.ts'
+import { SeasonDrift } from './SeasonDrift.tsx'
 import { STORY_ART } from './sceneArt.ts'
 import { artOf, dawnLevel, lightOf, type SceneStep } from './sceneSteps.ts'
 import { type Box, viewTransform } from './storyViews.ts'
@@ -47,6 +48,7 @@ export function SceneLayer(props: Props) {
       aria-hidden="true"
     >
       {step === undefined || step.kind === 'card' ? null : <Picture {...props} step={step} />}
+      {step?.kind === 'card' && step.drift === true ? <SeasonDrift /> : null}
       {step?.blind === true ? (
         <i className="st-veil st-veil-black" style={{ animationDuration: `${BLIND_MS}ms` }} />
       ) : step?.kind === 'still' && step.veil !== null ? (

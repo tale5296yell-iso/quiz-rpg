@@ -76,6 +76,10 @@ export type StoryArt =
   | 'dawn'
   | 'sunrise'
   | 'desertNight'
+  /** 雪どけの朝、戸口に立つお父さん（帽子のつばを下ろす手で顔は見えない。2026-12-15 に足した絵） */
+  | 'doorway'
+  /** 誕生日の朝、窓のほうを向いて黙るお母さん（後ろ姿。2026-12-15 に足した絵） */
+  | 'windowMother'
 /** 絵のどこを見せるか（位置は src/story/storyViews.ts）。同じ絵のまま替わると、ゆっくり動く */
 export type StoryView =
   | 'whole'
@@ -83,7 +87,6 @@ export type StoryView =
   | 'mapTop'
   | 'mapHome'
   | 'springFather'
-  | 'memoWait'
   | 'giftHat'
   | 'giftWhistle'
   | 'giftBook'
@@ -117,6 +120,8 @@ export type StoryPage = {
   readonly slow?: true
   /** その間に出すもの：ゲームの題・その章の手紙（閉じるまで。lines は空）・これまでに読んだ手紙を並べたもの・絵が白い光や暗がりに消えていく */
   readonly show?: 'title' | 'letter' | 'letters' | 'white' | 'black'
+  /** 暗い画面の文の後ろで、葉が落ち、雪が降る（季節がめぐる所。story/SeasonDrift.tsx） */
+  readonly drift?: true
 }
 
 /** 手紙の字の段階（story.md 9章）。faint・friend は、そのエリアを作るときに見た目を作る */
@@ -275,6 +280,14 @@ export const PROLOGUE: readonly StoryPage[] = [
       n(
         'お{父|とう}さんは これから ずっと {家|いえ}に いるんだと、いそは {思|おも}った。もう、{窓|まど}の {外|そと}を {見|み}て {待|ま}たなくて いいんだ。',
       ),
+    ],
+  },
+  // 雪どけの朝、戸口に立つお父さん（2026-12-15、いその決定。帽子のつばを下ろす手で顔は見えない）
+  {
+    art: 'doorway',
+    bgm: 'home',
+    noFace: true,
+    lines: [
       n(
         'でも、{雪|ゆき}が とけた {朝|あさ}。いそが {皿|さら}を {洗|あら}って いると、お{父|とう}さんが {荷物|にもつ}を {背負|せお}って {戸口|とぐち}に {立|た}った。',
       ),
@@ -286,6 +299,14 @@ export const PROLOGUE: readonly StoryPage[] = [
         'えっ、ずっと {家|いえ}に いるんじゃ なかったの？また {毎日|まいにち}、{心配|しんぱい}しながら {帰|かえ}りを {待|ま}たないと いけないの？',
       ),
       iso('……ふうん。'),
+    ],
+  },
+  // 背を向けた いそが見ているのは、カップが三つ並んだテーブル
+  {
+    art: 'homeThree',
+    bgm: 'home',
+    noFace: true,
+    lines: [
       n(
         'いそは {背中|せなか}を {向|む}けて、{皿洗|さらあら}いに {戻|もど}った。{今|いま}は、お{父|とう}さんの {顔|かお}を {見|み}たくない。',
       ),
@@ -311,9 +332,11 @@ export const PROLOGUE: readonly StoryPage[] = [
     ],
   },
   { art: 'springMorning', bgm: 'home', show: 'white', still: 2600, lines: [] },
+  // 季節がめぐる：暗い画面の後ろで、葉が落ち、雪が降る（2026-12-15、いその決定）
   {
     art: 'card',
     bgm: 'home',
+    drift: true,
     lines: [
       n(
         '{夏|なつ}が すぎて、{葉|は}が {落|お}ちて、{雪|ゆき}が {道|みち}を {隠|かく}した。お{父|とう}さんは、まだ {帰|かえ}って こない。',
@@ -385,13 +408,18 @@ export const PROLOGUE: readonly StoryPage[] = [
       n(
         'この {一年|いちねん}、いそは {道|みち}の {曲|ま}がり{角|かど}ばかり {見|み}て いた。お{父|とう}さんは、まだかな、まだかな、と。',
       ),
-      at(
-        'memoWait',
-        iso(
-          '{待|ま}ってるの、{僕|ぼく}だけじゃなかったんだ。お{父|とう}さんも、てっぺんで {僕|ぼく}を {待|ま}ってるんだ。',
-        ),
+      // 絵は寄せない（いその指摘 2026-12-15「謎のアップは不要」）
+      iso(
+        '{待|ま}ってるの、{僕|ぼく}だけじゃなかったんだ。お{父|とう}さんも、てっぺんで {僕|ぼく}を {待|ま}ってるんだ。',
       ),
-      at('whole', iso('お{母|かあ}さん。……お{父|とう}さんに、{会|あ}いに {行|い}っても いい？')),
+      iso('お{母|かあ}さん。……お{父|とう}さんに、{会|あ}いに {行|い}っても いい？'),
+    ],
+  },
+  // 窓のほうを向いて黙るお母さんの後ろ姿（2026-12-15、いその決定）
+  {
+    art: 'windowMother',
+    bgm: 'home',
+    lines: [
       n(
         'お{母|かあ}さんは {窓|まど}の ほうを {向|む}いた。しばらく、{何|なに}も {言|い}わなかった。',
       ),
@@ -400,6 +428,12 @@ export const PROLOGUE: readonly StoryPage[] = [
         ...mother('……いいも {何|なに}も、もう 13でしょう。{行|い}っておいで。'),
         noFace: true,
       },
+      n(
+        'お{母|かあ}さんは {壁|かべ}の ほうへ {歩|ある}いて いって、{帽子掛|ぼうしか}けの {古|ふる}い {帽子|ぼうし}と、{棚|たな}の {図鑑|ずかん}を そっと {下|お}ろした。',
+      ),
+      n(
+        'それから、{腰|こし}の {小袋|こぶくろ}の {口|くち}を ほどいて、{木彫|きぼ}りの {小鳥|ことり}の {笛|ふえ}を {取|と}り{出|だ}した。',
+      ),
     ],
   },
   {
@@ -538,8 +572,10 @@ export const PROLOGUE: readonly StoryPage[] = [
   { art: 'hill', view: 'sky', bgm: 'title', sound: 'wind', show: 'title', still: 8600, lines: [] },
 ]
 
-/** 絵の中に描いてある字（読み上げ用）。memo は、お父さんのメモ（scripts/memo-ink.ts） */
-export const ART_TEXT: Readonly<Partial<Record<StoryArt, string>>> = { memo: 'てっぺんで まってる' }
+/** 絵の中に描いてある字（読み上げ用）。memo は、お父さんのメモ（2026-12-15 から Gemini が字まで描いた絵。いその決定） */
+export const ART_TEXT: Readonly<Partial<Record<StoryArt, string>>> = {
+  memo: 'いそへ てっぺんで まってる お父さんより',
+}
 
 /** 最初の知恵比べ（キノコン）。飛ばせない */
 export const STORY_TUTORIAL: Readonly<Record<'before' | 'after' | 'again', readonly StoryLine[]>> =

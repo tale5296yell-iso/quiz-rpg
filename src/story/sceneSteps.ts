@@ -35,6 +35,8 @@ type Look = {
   readonly flip?: true
   readonly asleep?: true
   readonly quietly?: true
+  /** 暗い画面の後ろで、葉と雪が舞う（StoryPage の drift） */
+  readonly drift?: true
 }
 export type SceneStep = Look &
   /** 会話の窓。art は物語の1枚絵（なければ、その場面のステージの道の絵） */
@@ -108,8 +110,9 @@ const talk = (
 
 /** letters：その章までの手紙（最後の1通が、その章で渡されるもの） */
 const pages = (list: readonly StoryPage[], letters: readonly StoryLetter[] = []): SceneStep[] =>
-  list.flatMap(({ art, lines, view, noFace, quiet, slow, bgm, sound, cue, still, show }) => {
+  list.flatMap(({ art, lines, view, noFace, quiet, slow, bgm, sound, cue, still, show, drift }) => {
     const look: Look = {
+      ...(drift && { drift }),
       ...(view && { view }),
       ...(noFace && { noFace }),
       ...(quiet && { quiet }),

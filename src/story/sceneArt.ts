@@ -12,6 +12,7 @@ import p4 from './assets/prologue-4.webp'
 import p5 from './assets/prologue-5.webp'
 import campfire from './assets/story-campfire.webp'
 import desertNight from './assets/story-desert-night.webp'
+import doorway from './assets/story-doorway.webp'
 import faceMother from './assets/story-face-mother.webp'
 import hill from './assets/story-hill.webp'
 import mapNight from './assets/story-map-night.webp'
@@ -19,6 +20,7 @@ import nightSea from './assets/story-night-sea.webp'
 import sewing from './assets/story-sewing.webp'
 import spring from './assets/story-spring.webp'
 import sunrise from './assets/story-sunrise.webp'
+import windowMother from './assets/story-window-mother.webp'
 import type { SceneStep } from './sceneSteps.ts'
 
 export type StoryPicture = {
@@ -61,6 +63,9 @@ export const STORY_ART: Readonly<Record<StoryArt, StoryPicture>> = {
   sunrise: { url: sunrise },
   // 左のコブコブの体を残す
   desertNight: { url: desertNight, focusX: 0, rest: 'desertLow' },
+  // 2026-12-15 に足した絵（docs/art/v1.0/prologue.md の7・8枚目）
+  doorway: { url: doorway, shows: ['father'] },
+  windowMother: { url: windowMother, shows: ['mother'] },
 }
 
 /** 話す人の顔（右向き。胸から上、地は透明）。窓の左上に小さく出す。いそは描かない（story.md 3章）。

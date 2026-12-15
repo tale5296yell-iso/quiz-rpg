@@ -12,6 +12,7 @@ import p4 from './assets/prologue-4.webp'
 import p5 from './assets/prologue-5.webp'
 import campfire from './assets/story-campfire.webp'
 import desertNight from './assets/story-desert-night.webp'
+import doorway from './assets/story-doorway.webp'
 import faceMother from './assets/story-face-mother.webp'
 import hill from './assets/story-hill.webp'
 import mapNight from './assets/story-map-night.webp'
@@ -62,7 +63,8 @@ export const STORY_ART: Readonly<Record<StoryArt, StoryPicture>> = {
   sunrise: { url: sunrise },
   // 左のコブコブの体を残す
   desertNight: { url: desertNight, focusX: 0, rest: 'desertLow' },
-  // 2026-12-15 に足した絵（docs/art/v1.0/prologue.md の8枚目）
+  // 2026-12-15 に足した絵（docs/art/v1.0/prologue.md の7・8枚目）
+  doorway: { url: doorway, shows: ['father'] },
   windowMother: { url: windowMother, shows: ['mother'] },
 }
 

@@ -88,12 +88,12 @@ Keep the bottom third of the image calm and simple (only her skirt and apron, th
 
 ## 足す絵（2026-12-15、いその決定。プロローグの絵が止まって見える所に動きを足す）
 
-プロローグを通しで見ると、1枚の絵のまま文が長く続く所が3つあった（地図の夜 約22窓、父が出ていく冬の朝 約10窓、置き手紙 約13窓）。そこに1枚ずつ足す（戸口の父・指切りはやめたので、足したのは窓辺の母の1枚だけ）。届くまでは、ゲームは今ある絵で代わりをする（`src/story/sceneArt.ts` の `stand`）。
+プロローグを通しで見ると、1枚の絵のまま文が長く続く所が3つあった（地図の夜 約22窓、父が出ていく冬の朝 約10窓、置き手紙 約13窓）。そこに1枚ずつ足す（指切りはやめたので、足したのは戸口の父と窓辺の母の2枚）。届くまでは、ゲームは今ある絵で代わりをする（`src/story/sceneArt.ts` の `stand`）。
 
 - 作り方：**新しいチャット**で、`prologue-1.jpg`（森の家）と `story-map-night.jpg`（地図の夜）を添付して、下の文を1枚ずつ貼る（家の中の色と光をそろえるため）。窓辺の母は、`prologue-4.jpg` も添付する（同じ人に見せるため）
 - 決まりは上と同じ：9:16 の縦長、下の3分の1は静かに、大事な物は左右の端から1割より内側、文字なし、虫なし、いそは描かない（手だけはよい）
 - **お父さんの顔は描かない**（探している相手なので、想像の余白を残す。いその指摘 2026-12-14）
-- 保存名：`story-window-mother.jpg`（`content/art/raw/`）。チャットに貼れば Claude が保存する
+- 保存名：`story-doorway.jpg`・`story-window-mother.jpg`（`content/art/raw/`）。チャットに貼れば Claude が保存する
 
 ### 6枚目：指切りの手もと（`story-pinky`）
 
@@ -101,7 +101,7 @@ Keep the bottom third of the image calm and simple (only her skirt and apron, th
 
 ### 7枚目：雪どけの朝、戸口に立つ父（`story-doorway`。「お父さんが 荷物を 背負って 戸口に 立った」〜「最後の 冒険に 行って くるよ」）
 
-いったん やめたが、指切りの代わりに入れ直す（2026-12-15、いその決定）。1回目は顔が黒く抜けて正面を向き、幽霊のように見えた。直し：真正面を向かせない（体は斜め、帽子のつばを手で下ろす仕草で顔が自然に隠れる）・部屋の側からの光で前を明るく・少し小さく・黒い顔を描かせない。添付は `story-spring.jpg`（直した曲がり角の絵）1枚だけ。新しいチャットで4案出させる。
+いったん やめたが、指切りの代わりに入れ直す（2026-12-15、いその決定）。1回目は顔が黒く抜けて正面を向き、幽霊のように見えた。直し：真正面を向かせない（体は斜め、帽子のつばを手で下ろす仕草で顔が自然に隠れる）・部屋の側からの光で前を明るく・少し小さく・黒い顔を描かせない。添付は `story-spring.jpg`（直した曲がり角の絵）1枚だけ。新しいチャットで4案出させる。→ 2回目の絵を採用（2026-12-15）。
 
 ```
 Use exactly the same art style as the attached image (soft hand-painted storybook-fantasy look, warm dark-brown outlines, soft cel shading, gentle light). Portrait 9:16 image. Please draw 4 different versions.

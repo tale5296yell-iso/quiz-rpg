@@ -396,6 +396,8 @@ describe('絵の替わり方（いその指摘 2026-12-14「ぱっと切り替�
       'card→home slow',
       'home→mapNight slow',
       'mapNight→homeThree slow',
+      'homeThree→doorway melt',
+      'doorway→homeThree melt',
       'homeThree→springMorning melt',
       'springMorning→card slow',
       'card→homeCake slow',

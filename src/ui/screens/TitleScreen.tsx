@@ -1,7 +1,6 @@
 // タイトル（design.md 6.1、M10 の D7）：タイトルの1枚絵の上に、空にゲーム名のロゴ（画像生成。サブタイトルを含む）、下に［始める］。
 // 絵はゆっくり寄り、太陽から光の筋、光の粒が舞い上がり、葉が舞い落ちる（transform と opacity だけ。動きを減らす設定で止める）。
 // プレイヤーを選ぶ前なので、ふりがなは出さない（ユーザーが決めた）。
-// 右下の隅に、小さく版（コミットの短い番号）を出す。
 // ゲーム名の約3秒の長押しで「おとなむけ せってい」を開く（M3 の D27）。保存できないときの知らせ（M4 の 2.6）。
 
 import { type CSSProperties, useEffect, useRef } from 'react'
@@ -15,7 +14,6 @@ import { Ruby } from '../components/Ruby.tsx'
 import { StorageNotice } from '../components/StorageNotice.tsx'
 import { startRoute } from '../state/storageView.ts'
 import { backdropUrl } from '../view/artView.ts'
-import { versionLabel } from '../view/versionView.ts'
 import type { ScreenProps } from './shared.ts'
 
 const LONG_PRESS_MS = 3000
@@ -173,9 +171,6 @@ export function TitleScreen({ state, dispatch, guard, onOpenAdmin }: TitleScreen
           )}
         </div>
       </div>
-      <p className="title-version" aria-hidden="true">
-        {versionLabel(import.meta.env.VITE_COMMIT)}
-      </p>
     </main>
   )
 }

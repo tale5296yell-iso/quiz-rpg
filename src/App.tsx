@@ -140,6 +140,8 @@ export function App() {
   const [replay, setReplay] = useState(false)
   /** プロローグを見終えて、地図へ下りてくる演出の間（M22） */
   const [arriving, setArriving] = useState(false)
+  // 設定から見直したプロローグの終わり：白い霧が晴れて、元の画面に戻る（いその指摘 2026-12-15「パッと唐突」）
+  const [mistOut, setMistOut] = useState(false)
 
   // 保存先（M4 の 2.2）。起動の effect が開き、保存の effect が使う
   const storeRef = useRef<SaveStore | null>(null)
@@ -361,6 +363,7 @@ export function App() {
     if (storyScene === null || save === null) return
     if (replay) {
       setReplay(false)
+      if (storyScene.kind === 'prologue') setMistOut(true)
       return
     }
     const now = Date.now()
@@ -539,6 +542,9 @@ export function App() {
           star={starGain(save, ctx)}
           onDone={onSceneDone}
         />
+      ) : null}
+      {story !== null && mistOut ? (
+        <div className="st-mist-out" aria-hidden="true" onAnimationEnd={() => setMistOut(false)} />
       ) : null}
       {story !== null && arriving && ctx !== null && firstArea !== undefined ? (
         <story.MapArrival

@@ -20,6 +20,7 @@ import pinky from './assets/story-pinky.webp'
 import sewing from './assets/story-sewing.webp'
 import spring from './assets/story-spring.webp'
 import sunrise from './assets/story-sunrise.webp'
+import windowMother from './assets/story-window-mother.webp'
 import type { SceneStep } from './sceneSteps.ts'
 
 export type StoryPicture = {
@@ -64,7 +65,7 @@ export const STORY_ART: Readonly<Record<StoryArt, StoryPicture>> = {
   desertNight: { url: desertNight, focusX: 0, rest: 'desertLow' },
   // 2026-12-15 に足す2枚（docs/art/v1.0/prologue.md の6〜8枚目）。届くまでは、今ある絵で代わりをする
   pinky: { url: pinky },
-  windowMother: { url: null, stand: p1Cake, shows: ['mother'] },
+  windowMother: { url: windowMother, shows: ['mother'] },
 }
 
 /** 話す人の顔（右向き。胸から上、地は透明）。窓の左上に小さく出す。いそは描かない（story.md 3章）。

@@ -62,7 +62,7 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: deploy --message "${{ github.sha }}"
+          command: deploy --message ${{ github.sha }} # command は空白で区切られ、引用符は効かない
       - name: まとめ
         env:
           URL: ${{ steps.deploy.outputs.deployment-url }}

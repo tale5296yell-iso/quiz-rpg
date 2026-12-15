@@ -87,28 +87,41 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: versions upload --preview-alias pr-${{ github.event.pull_request.number }} --message "PR #${{ github.event.pull_request.number }} ${{ github.event.pull_request.head.sha }}" ${{ env.WRANGLER_ENV != '' && format('--env {0}', env.WRANGLER_ENV) || '' }}
+          # command は空白で区切られ、引用符は効かない。値に空白を入れない
+          command: versions upload --preview-alias pr-${{ github.event.pull_request.number }} --message pr-${{ github.event.pull_request.number }}-${{ github.event.pull_request.head.sha }} ${{ env.WRANGLER_ENV != '' && format('--env {0}', env.WRANGLER_ENV) || '' }}
 
       - name: URL を PR に書く
         if: steps.secrets.outputs.ok == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           OUT: ${{ steps.upload.outputs.command-output }}
           PR: ${{ github.event.pull_request.number }}
           SHA: ${{ github.event.pull_request.head.sha }}
           REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          # wrangler の出力から、別名の URL（pr-<番号>-…workers.dev）を拾う。無ければ版の URL
-          url=$(grep -oE "https://pr-${PR}-[a-z0-9.-]+\.workers\.dev" <<<"$OUT" | head -n1 || true)
-          [ -n "$url" ] || url=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' <<<"$OUT" | head -n1 || true)
-          if [ -z "$url" ]; then
-            echo "::warning::wrangler の出力から URL を見つけられませんでした"
+          cf() { curl -fsS --max-time 20 -H "Authorization: Bearer $CF_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT/$1"; }
+          # URL は「pr-<番号>-<Worker 名>.<サブドメイン>.workers.dev」。wrangler は URL が無効だと出さないので、組み立てる
+          worker=$(grep -oE 'Uploaded [a-z0-9-]+ \(' <<<"$OUT" | head -n1 | awk '{print $2}' || true)
+          sub=$(cf workers/subdomain | jq -r '.result.subdomain // empty' || true)
+          note=""
+          if [ -z "$worker" ] || [ -z "$sub" ]; then
+            url="（組み立てられなかった。Actions のログを見る）"
             printf '%s\n' "$OUT"
-            url="（見つけられなかった。Actions のログを見る）"
+          else
+            url="https://pr-${PR}-${worker}.${sub}.workers.dev"
+            # 仮公開の URL が Worker で有効か（wrangler.jsonc の preview_urls は、本番の公開をするまで効かない）
+            enabled=$(cf "workers/scripts/$worker/subdomain" | jq -r '.result.previews_enabled // empty' || true)
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$url" || true)
+            if [ "$enabled" = "false" ] || [ "$code" != "200" ]; then
+              note=$'\n\n⚠ まだ開けない（HTTP '"$code"'、仮公開の URL の有効：'"${enabled:-不明}"'）。Cloudflare のダッシュボードで Worker「'"$worker"'」の「Settings」→「Domains & Routes」→「Preview URLs」を有効にするか、本番の公開を1回すると開ける'
+              echo "::warning::仮公開の URL が開けない（HTTP $code、previews_enabled=${enabled:-不明}）"
+            fi
           fi
           marker='<!-- dev-kit:preview -->'
-          body=$(printf '%s\n**仮公開**：%s\n\n版：`%s`（%s に更新）。本番は変わっていない。スマホでも開ける。' "$marker" "$url" "${SHA:0:7}" "$(TZ=Asia/Tokyo date '+%m/%d %H:%M')")
+          body=$(printf '%s\n**仮公開**：%s%s\n\n版：`%s`（%s に更新）。本番は変わっていない。スマホでも開ける。' "$marker" "$url" "$note" "${SHA:0:7}" "$(TZ=Asia/Tokyo date '+%m/%d %H:%M')")
           # 前に書いたコメントがあれば書き換える（REST だけを使う）
           id=$(gh api "repos/$REPO/issues/$PR/comments?per_page=100" --jq "[.[] | select(.body | startswith(\"$marker\"))][0].id // empty")
           if [ -n "$id" ]; then gh api -X PATCH "repos/$REPO/issues/comments/$id" -f body="$body" >/dev/null

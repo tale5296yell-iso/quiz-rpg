@@ -99,9 +99,20 @@ Keep the bottom third of the image calm and simple (only her skirt and apron, th
 
 やめた（2026-12-15、いその決定。仮公開で見て「違和感のある演出」。地図の光の線と一緒に外した）。地図の夜は、もとの1枚の絵のまま。
 
-### 7枚目：雪どけの朝、戸口に立つ父（`story-doorway`）
+### 7枚目：雪どけの朝、戸口に立つ父（`story-doorway`。「お父さんが 荷物を 背負って 戸口に 立った」〜「最後の 冒険に 行って くるよ」）
 
-やめた（2026-12-15、いその決定）。父が出ていく朝は、カップ3つのテーブルの絵のまま。
+いったん やめたが、指切りの代わりに入れ直す（2026-12-15、いその決定）。1回目は顔が黒く抜けて正面を向き、幽霊のように見えた。直し：真正面を向かせない（体は斜め、帽子のつばを手で下ろす仕草で顔が自然に隠れる）・部屋の側からの光で前を明るく・少し小さく・黒い顔を描かせない。添付は `story-spring.jpg`（直した曲がり角の絵）1枚だけ。新しいチャットで4案出させる。
+
+```
+Use exactly the same art style as the attached image (soft hand-painted storybook-fantasy look, warm dark-brown outlines, soft cel shading, gentle light). Portrait 9:16 image. Please draw 4 different versions.
+Keep exactly the same place as the attached image: the same open wooden door on the left, the same door frame, ceiling beams, wooden walls, the empty wooden peg rack on the right wall, the same wooden floor, the same camera angle, and the same view outside of the melting-snow forest path, birch tree and soft morning light.
+Scene: a few minutes before that image, on the same early-spring morning. The father has not left yet. He stands just inside the open doorway, about to go. He is the same man as the small figure on the path in that image: the same brown wide-brimmed hat with a red band, the same tan jacket with a belt at the waist, olive trousers, brown boots, and the same big traveling pack with a rolled blanket on top. He is a sturdy, broad-shouldered Japanese man of about forty.
+Pose: he is NOT facing the viewer straight on. His body is turned three-quarters toward the room, his head is bowed a little, and with one hand he is pulling the brim of his new hat down, as people do when they put on a hat before going out. His raised hand and the hat brim naturally cover his face. His other hand holds the pack strap. The pose is relaxed and warm, a little shy, like a father about to say "I'm off".
+Light: warm morning light from inside the room falls softly on his front, so his jacket, hands and hat are lit in warm colors. He must not look like a dark silhouette.
+Never draw a dark, blank, black or empty face. His face is simply out of view behind his hand and the hat brim; we may see only the tip of his chin. The mood is gentle and a little sad, never scary or ghostly.
+Do not draw the child or anyone else. Exactly two hands with five fingers each. No walking stick. No text, no letters. No insects.
+Place him slightly right of center, in the upper two thirds, about the size of a person seen from a few steps away (not filling the doorway). Keep his head and hands away from the left and right edges. Keep the bottom third calm and simple (only the wooden floor and morning light), because a text window will cover it.
+```
 
 ### 8枚目：窓辺の母の後ろ姿（`story-window-mother`。置き手紙の後、「お母さんは 窓の ほうを 向いた」）
 

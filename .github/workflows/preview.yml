@@ -116,7 +116,7 @@ jobs:
             enabled=$(cf "workers/scripts/$worker/subdomain" | jq -r '.result.previews_enabled // empty' || true)
             code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$url" || true)
             if [ "$enabled" = "false" ] || [ "$code" != "200" ]; then
-              note=$'\n\n⚠ まだ開けない（HTTP '"$code"'、仮公開の URL の有効：'"${enabled:-不明}"'）。Cloudflare のダッシュボードで Worker「'"$worker"'」の「Settings」→「Domains & Routes」→「Preview URLs」を有効にするか、本番の公開を1回すると開ける'
+              note=$'\n\n⚠ まだ開けない（HTTP '"$code"'、仮公開の URL の有効：'"${enabled:-不明}"'）。Cloudflare のダッシュボードで Worker「'"$worker"'」の「Domains」タブ →「Preview」をオンにするか、本番の公開を1回すると開ける'
               echo "::warning::仮公開の URL が開けない（HTTP $code、previews_enabled=${enabled:-不明}）"
             fi
           fi

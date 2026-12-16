@@ -568,5 +568,171 @@
       "boss": "fruit-lair",
       "sheet": "sheet-fruit"
     }
+  },
+  {
+    "id": "snow",
+    "order": 5,
+    "name": "{雪山|ゆきやま}の {村|むら}",
+    "theme": [
+      "chiri",
+      "tabemono"
+    ],
+    "stages": [
+      {
+        "name": "{雪|ゆき}の {林|はやし}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "yukikko-snow",
+          "minotanu-snow",
+          "yuzaru-snow"
+        ],
+        "fields": ["snow-field-1"],
+        "missions": [
+          {
+            "kind": "stars",
+            "stars": 2,
+            "count": 3
+          },
+          {
+            "kind": "weakness",
+            "count": 1
+          },
+          {
+            "kind": "combo",
+            "combo": 3
+          }
+        ]
+      },
+      {
+        "name": "{村|むら}への {坂道|さかみち}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "minotanu-snow",
+          "yuzaru-snow",
+          "fuyubane-snow",
+          "yamaneru-snow"
+        ],
+        "fields": ["snow-field-1", "snow-field-2"],
+        "missions": [
+          {
+            "kind": "skill",
+            "count": 1
+          },
+          {
+            "kind": "variety",
+            "count": 3
+          },
+          {
+            "kind": "keepHp"
+          }
+        ]
+      },
+      {
+        "name": "{雪|ゆき}の {村|むら}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "fuyubane-snow",
+          "yamaneru-snow",
+          "tsunoshika-snow"
+        ],
+        "fields": ["snow-field-2"],
+        "missions": [
+          {
+            "kind": "weakness",
+            "count": 2
+          },
+          {
+            "kind": "quick",
+            "questions": 21
+          },
+          {
+            "kind": "combo",
+            "combo": 4
+          }
+        ]
+      },
+      {
+        "name": "{湯|ゆ}けむりの {道|みち}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "yamaneru-snow",
+          "tsunoshika-snow",
+          "sorikuzuri-snow",
+          "mochiyaku-snow"
+        ],
+        "fields": ["snow-field-2", "snow-field-3"],
+        "missions": [
+          {
+            "kind": "variety",
+            "count": 4
+          },
+          {
+            "kind": "skill",
+            "count": 2
+          },
+          {
+            "kind": "stars",
+            "stars": 3,
+            "count": 2
+          }
+        ]
+      },
+      {
+        "name": "{湯|ゆ}の {谷|たに}",
+        "zakoCount": 5,
+        "monsterIds": [
+          "sorikuzuri-snow",
+          "mochiyaku-snow",
+          "yukihyon-snow"
+        ],
+        "fields": ["snow-field-3"],
+        "missions": [
+          {
+            "kind": "keepHp"
+          },
+          {
+            "kind": "weakness",
+            "count": 3
+          },
+          {
+            "kind": "quick",
+            "questions": 26
+          }
+        ]
+      },
+      {
+        "name": "{灯|あか}りの ともる {道|みち}",
+        "zakoCount": 5,
+        "monsterIds": [
+          "mochiyaku-snow",
+          "yukihyon-snow",
+          "sorikuzuri-snow",
+          "tsunoshika-snow"
+        ],
+        "fields": ["snow-field-3", "snow-field-4"],
+        "missions": [
+          {
+            "kind": "weakness",
+            "count": 4
+          },
+          {
+            "kind": "skill",
+            "count": 2
+          },
+          {
+            "kind": "combo",
+            "combo": 6
+          }
+        ]
+      }
+    ],
+    "bossId": "yukiosa-snow",
+    "rareMonsterId": "ginmimi-snow",
+    "trainingMonsterIds": ["training1-snow", "training2-snow", "training3-snow"],
+    "art": {
+      "battle": "snow-battle",
+      "boss": "snow-lair",
+      "sheet": "sheet-snow"
+    }
   }
 ]

@@ -30,6 +30,13 @@
   --st-num: #e08a2a;
   --st-sub: #ffe6c0;
 }
+/* 雪山の村：木の窓の焦げ茶と、手袋の赤（M24） */
+.stage-screen.st-snow {
+  --st-card: #3a2a1e;
+  --st-shade: 22 12 6;
+  --st-num: #c8463c;
+  --st-sub: #e6f0ff;
+}
 .stage-body {
   position: relative;
   z-index: 1;
@@ -63,6 +70,10 @@
 .stage-head.sheetm.win.at-fruit.sheetm-has-art {
   /* 見出しは上のオレンジ（y 130 まで）の下に。一言は下の角の果物（左右の端から 22% まで）に届かないよう、内へ寄せる */
   padding: calc(10.5cqw + 2px) calc(20cqw) calc(4.5cqw + 4px);
+}
+.stage-head.sheetm.win.at-snow.sheetm-has-art {
+  /* 見出しは上の雪の結晶（y 105 まで）の下に。一言は下の角の手袋と雪（左右の端から 21% まで）に届かないよう、内へ寄せる */
+  padding: calc(8.8cqw + 2px) calc(20cqw) calc(4.5cqw + 4px);
 }
 .stage-head .sheetm-title {
   font-size: 19px;

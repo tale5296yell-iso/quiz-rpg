@@ -191,4 +191,9 @@ export const BOSS_SWEEP: Readonly<
     warn: t('bubble', '<monster>が {大|おお}きく {足|あし}を {踏|ふ}み{鳴|な}らした！'),
     attack: t('bubble', '<monster>の {地|じ}ひびき！'),
   },
+  // ユキオサ（M24。赤いマントと、ちょうちんの杖）
+  yukiosa: {
+    warn: t('bubble', '<monster>が マントを {大|おお}きく ひるがえした！'),
+    attack: t('bubble', '<monster>の {吹雪|ふぶき}おろし！'),
+  },
 }

@@ -1051,6 +1051,17 @@
   margin: 0 calc(20cqw - 8px);
 }
 
+/* 雪山の村（M24。1200×593：上 220（雪の結晶と角の枝・赤い実の下）・左右 80（木の棒）・下 173（角の手袋の上）。中の地は x 70〜1130・y 75〜545。
+   上のまん中の雪の結晶は y 105 まで、下の角の手袋と雪は x 250 まであるので、ボタンを内へ寄せる） */
+.sheetm.win.at-snow.sheetm-has-art {
+  border-image-slice: 37.1% 6.67% 29.17% 6.67% fill;
+  border-image-width: 18.33cqw 6.67cqw 14.42cqw;
+  padding: calc(8.8cqw + 6px) calc(6.5cqw + 8px) calc(4.5cqw + 8px);
+}
+.sheetm.win.at-snow.sheetm-has-art .sheetm-btns {
+  margin: 0 calc(12cqw - 8px);
+}
+
 /* ---------- まだ行けない土地をおおう雲の海（cloudSea.ts）。ひらくと、その土地の分だけ左右へ割れる ---------- */
 .sea {
   position: absolute;

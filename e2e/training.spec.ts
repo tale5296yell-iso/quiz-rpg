@@ -3,7 +3,7 @@
 // 一覧・札・修行クリアは、小さい画面でも主なボタンが見えることを、1回のプレイの中で測る（atEachViewport）。
 // 段の出方・始められない条件・負けたときの続きは、単体テスト（tests/training.test.ts・training-view.test.ts）で確かめる。
 
-import { expect, test } from '@playwright/test'
+import { expect, type Locator, test } from '@playwright/test'
 import {
   addCompanions,
   atEachViewport,
@@ -44,7 +44,8 @@ test('修行を1回クリアする 375×667', async ({ page }) => {
   const forest = page.locator('[data-spot="forest"]')
   await expect(forest.locator('.spot-training')).toBeVisible()
 
-  // ステージ一覧：カード6枚（ステージ5＋修行）がスクロールなしで収まる
+  // ステージ一覧：入りきらなければ一覧だけがスクロールし、どのカードにも届く（いその指摘 2026-12-16：
+  // 6ステージのエリアで、ステージ1がスクロールしても見えなかった）。カードは縦 78px 以上
   await forest.scrollIntoViewIfNeeded()
   await forest.click()
   await expect(page.locator('.stage-screen')).toBeVisible()
@@ -52,8 +53,14 @@ test('修行を1回クリアする 375×667', async ({ page }) => {
   await settle(page)
   await atEachViewport(page, async (_, label) => {
     const list = page.locator('.stage-list')
-    const over = await list.evaluate((el) => el.scrollHeight - el.clientHeight)
-    expect(over, `一覧のはみ出し（${label}）`).toBeLessThanOrEqual(1)
+    // 光っているカードは、開いたときから見えている
+    await expectWithin(page.locator('.stage-card-selected'), list, label)
+    for (const li of [list.locator('> li').first(), list.locator('> li').last()]) {
+      await li.evaluate((el) => el.scrollIntoView({ block: 'nearest' }))
+      await expectWithin(li, list, label)
+      const box = await li.boundingBox()
+      expect(box?.height ?? 0, `カードの高さ（${label}）`).toBeGreaterThanOrEqual(78)
+    }
     await expectInside(page, '.tr-card', label)
     await page.screenshot({ path: `${SHOTS}/02-list-${label.replace('×', 'x')}.png` })
   })
@@ -95,3 +102,13 @@ test('修行を1回クリアする 375×667', async ({ page }) => {
   await page.screenshot({ path: `${SHOTS}/06-zukan.png` })
   expect(errors, 'ページの例外').toEqual([])
 })
+
+/** el が、スクロールする一覧 box の見えている範囲に収まっているか */
+async function expectWithin(el: Locator, box: Locator, label: string): Promise<void> {
+  const [a, b] = await Promise.all([el.boundingBox(), box.boundingBox()])
+  expect(a, label).not.toBeNull()
+  expect(b, label).not.toBeNull()
+  if (a === null || b === null) return
+  expect(a.y, `上が見える（${label}）`).toBeGreaterThanOrEqual(b.y - 1)
+  expect(a.y + a.height, `下が見える（${label}）`).toBeLessThanOrEqual(b.y + b.height + 1)
+}

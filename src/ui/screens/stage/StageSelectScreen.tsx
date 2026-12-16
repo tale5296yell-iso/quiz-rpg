@@ -10,9 +10,10 @@
 //   （最初は一番奥。このエリアに run があれば、そのステージ）。
 // 下：［地図へ］と［呼び笛］（M20 の D3。笛をもらっていて、このエリアで倒した子がいるとき。かけらの数と、吹けない理由）。
 // 判断は stageView・whistleView（純粋関数）。
-// 背景はエリアの戦闘の背景（カードが読めるよう暗くする）。375×550 でスクロールしない。
+// 背景はエリアの戦闘の背景（カードが読めるよう暗くする）。カードが入りきらないときは一覧だけをスクロールし、
+// 開いたときに光っているカードが見える所まで送る（いその指摘 2026-12-16：6ステージのエリアでステージ1が見えなかった）。
 
-import { type CSSProperties, useState } from 'react'
+import { type CSSProperties, useEffect, useRef, useState } from 'react'
 import { toPlainText } from '../../../data/furigana.ts'
 import { ART_URLS } from '../../../data/load.ts'
 import { say } from '../../../text/entry.ts'
@@ -75,6 +76,11 @@ export function StageSelectScreen(props: PlayProps) {
   const [detailId, setDetailId] = useState<string | null>(null)
   /** 笛を吹く前の確かめの窓（いその指摘 2026-12-12：押すとすぐ吹けて、誤タップが怖い） */
   const [confirmBlow, setConfirmBlow] = useState(false)
+  const listRef = useRef<HTMLOListElement>(null)
+  // 開いたときに一度だけ、光っているカードが見える所まで一覧を送る（入りきるときは動かない）
+  useEffect(() => {
+    listRef.current?.querySelector('.stage-card-selected')?.scrollIntoView({ block: 'nearest' })
+  }, [])
   const refusedId = refused !== null && refused.stage === open ? refused.id : null
   if (area === undefined || view === null) return null
   const training = trainingCardView(save, area, ctx)
@@ -195,11 +201,12 @@ export function StageSelectScreen(props: PlayProps) {
 
         {/* ステージのカード（下から上へ登る：ステージ1が一番下、ボスが一番上。ユーザーの指摘）。
             ボスでないカードの絵は、エリアの最初のステージの道の絵にそろえる（ユーザーの指摘） */}
-        <ol className="stage-list">
+        <ol className="stage-list" ref={listRef}>
           {view.stages.map((chip) => {
             const { art, focusY } = artOf(chip)
             return (
-              <li key={chip.index}>
+              // 見た目は上から ボス → … → ステージ1（下から登る）。DOM の順はステージ1が先
+              <li key={chip.index} style={{ order: -chip.index }}>
                 <StageCard
                   chip={chip}
                   art={art}

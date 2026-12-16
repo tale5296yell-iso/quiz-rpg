@@ -165,7 +165,7 @@ export default function StoryGallery({ ctx }: { readonly ctx: GameContext }) {
                           {step.kind === 'letter' ? '（手紙）' : '（絵だけを見せる間）'}
                         </p>
                       ) : (
-                        <p key={`${step.line.text}-${i}`} className="leading-8">
+                        <p key={step.line.text} className="leading-8">
                           <small className="text-amber-200">{whoName(step.line.who)}</small>{' '}
                           <Ruby text={step.line.text} mode={mode} />
                         </p>

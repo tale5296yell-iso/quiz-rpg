@@ -351,6 +351,10 @@ export function BattleScreen(props: PlayProps) {
                 view.members.find(
                   (m) => m.id === (cue === null ? view.prepared?.by : cue.prepared?.by),
                 )?.evolved ?? false,
+              preparedTier:
+                view.members.find(
+                  (m) => m.id === (cue === null ? view.prepared?.by : cue.prepared?.by),
+                )?.tier ?? 1,
               // ためている・たてが立っている（再生中は cue の値。ためる cue より先に札が出ないように）
               // 結果表示の間は、予告は「次の札」の中に出す（倒したら出さない）
               charging:

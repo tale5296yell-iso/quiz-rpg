@@ -77,6 +77,7 @@ export const SPELL_IDS = [
   'yobinaoshi',
   'mamorinotate',
   'betsunomichi',
+  'attakasupu',
 ] as const
 export type SpellId = (typeof SPELL_IDS)[number]
 
@@ -85,6 +86,8 @@ export type SpellId = (typeof SPELL_IDS)[number]
  * - double：2ばい／starUp：ほしあげ／favoriteCall：とくいよび／quickRead：はやよみ／cover：かばう
  * - persistDouble：なんどでも（クマゴン）／favoriteStar：みちしお（エイゴン）／resetAllies：ちえのおしえ（シシオウ）
  * - harvest：みのりの うた（トロピケラ。M23）
+ * - chain：れんけい／cheer：おうえん／endure：ふんばり（ランク2の型。M24 の D2）
+ * - hearth：いろりばた（ユキオサ。M24）
  * - shards：かけらあつめ／expUp：けいけんアップ（レア。ボタンにせず、つれているだけで効く）
  */
 export const COMPANION_SKILL_IDS = [
@@ -97,10 +100,30 @@ export const COMPANION_SKILL_IDS = [
   'favoriteStar',
   'resetAllies',
   'harvest',
+  'chain',
+  'cheer',
+  'endure',
+  'hearth',
   'shards',
   'expUp',
 ] as const
 export type CompanionSkillId = (typeof COMPANION_SKILL_IDS)[number]
+
+/**
+ * ランクの型（段で値が変わる。M24 の D3）。ぬしの技・レアの型は段を数えない（進化で変わるだけ）。
+ * chain・cheer・endure は ランク2 から出る型
+ */
+export const TIERED_SKILL_IDS = [
+  'double',
+  'starUp',
+  'favoriteCall',
+  'quickRead',
+  'cover',
+  'chain',
+  'cheer',
+  'endure',
+] as const satisfies readonly CompanionSkillId[]
+export type TieredSkillId = (typeof TIERED_SKILL_IDS)[number]
 
 /** つれているだけで効くスキル（ボタンにしない。クールタイムなし） */
 export const PASSIVE_SKILL_IDS = ['shards', 'expUp'] as const satisfies readonly CompanionSkillId[]
@@ -136,12 +159,15 @@ export const ATTACK_STYLES = [
 ] as const
 export type AttackStyle = (typeof ATTACK_STYLES)[number]
 
-/** ため（次の正解に乗せる強化）の種類。枠は1つで、どれも仲間のスキル（M19 の D2・D8） */
-export const PREPARED_KINDS = ['double', 'starUp', 'plus'] as const
+/**
+ * ため（次の正解に乗せる強化）の種類。枠は1つで、どれも仲間のスキル（M19 の D2・D8）。
+ * chain：れんけい（答えたジャンルを得意にしている仲間の数だけ、攻撃した全員に ＋1 ずつ。power は上限。M24 の D2）
+ */
+export const PREPARED_KINDS = ['double', 'starUp', 'plus', 'chain'] as const
 export type PreparedKind = (typeof PREPARED_KINDS)[number]
 
 /** 正解したときの攻撃の種類（ため がなければ normal） */
-export const ATTACK_KINDS = ['normal', 'double', 'starUp', 'plus'] as const
+export const ATTACK_KINDS = ['normal', 'double', 'starUp', 'plus', 'chain'] as const
 export type AttackKind = (typeof ATTACK_KINDS)[number]
 
 /** フィールドで止まる理由（この順に並べる。M7 の D5） */

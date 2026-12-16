@@ -12,6 +12,15 @@ export type PreparedEffect = {
   readonly power: number
 }
 
+/**
+ * れんけい の足し（M24 の D2）：答えたジャンルを得意にしている仲間（気絶していない子）の数。上限は ため の power（段の cap）。
+ * れんけい でなければ 0。ジャンルの候補の札の「＋N」も、ここから出す
+ */
+export function chainBonus(prepared: PreparedEffect | null, favoriteCount: number): number {
+  if (prepared?.kind !== 'chain') return 0
+  return Math.max(0, Math.min(prepared.power, favoriteCount))
+}
+
 /** 正解したときの攻撃の種類（ため がなければ通常） */
 export function attackKindOf(prepared: PreparedEffect | null): AttackKind {
   return prepared?.kind ?? 'normal'
@@ -24,6 +33,7 @@ export function attackKindOf(prepared: PreparedEffect | null): AttackKind {
  * - 得意の足し：答えたジャンルが、気絶していない つれている子の誰かの得意なら favoriteBonus（何匹合っても1回）
  * - 敵の得意の引き：答えたジャンルが敵の得意なら enemyFavoriteResist（弱点とは重ならない）
  * - みのりの うた（plus）：倍率と引き算の後に ＋power（0 になった攻撃にも足す。M23 の D2）
+ * - れんけい（chain）：倍率と引き算の後に ＋chain（得意が合った仲間の数。上限 power。partyAttack が数える。M24 の D2）
  */
 export function attackDamage(
   params: {
@@ -32,6 +42,8 @@ export function attackDamage(
     readonly favorite: boolean
     readonly resisted: boolean
     readonly prepared: PreparedEffect | null
+    /** れんけい の足し（chainBonus。れんけい でなければ 0 か省く） */
+    readonly chain?: number
   },
   balance: Balance,
 ): number {
@@ -49,6 +61,7 @@ export function attackDamage(
   )
   if (prepared?.kind === 'double') return base * prepared.power
   if (prepared?.kind === 'plus') return base + prepared.power
+  if (prepared?.kind === 'chain') return base + (params.chain ?? 0)
   return base
 }
 
@@ -64,7 +77,7 @@ export type AttackHit = {
 /**
  * 仲間の攻撃（M19 の N17）：気絶していない子が1匹ずつ、attackDamage の式で攻撃し、合計が入る。
  * 得意の ＋1 はその子だけ、敵の得意の −1 は1匹ずつから引く。ほしあげ（★）と 2ばい は全員の攻撃に効く。
- * attackers は攻撃する順（顔ぶれの順）
+ * れんけい は、得意が合った攻撃する子の数（上限 cap）を全員の攻撃に足す。attackers は攻撃する順（顔ぶれの順）
  */
 export function partyAttack(
   params: {
@@ -76,6 +89,7 @@ export function partyAttack(
   },
   balance: Balance,
 ): { readonly hits: readonly AttackHit[]; readonly total: number } {
+  const chain = chainBonus(params.prepared, params.attackers.filter((a) => a.favorite).length)
   const hits = params.attackers.map((a) => ({
     by: a.id,
     favorite: a.favorite,
@@ -86,6 +100,7 @@ export function partyAttack(
         favorite: a.favorite,
         resisted: params.resisted,
         prepared: params.prepared,
+        chain,
       },
       balance,
     ),

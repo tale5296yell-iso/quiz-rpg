@@ -16,6 +16,7 @@ import {
   companionSkillNote,
   GENRE_TEXT,
 } from '../../../text/names.ts'
+import { SKILL_BATTLE } from '../../../text/partySkills.ts'
 import { Bar } from '../../components/Bar.tsx'
 import { CmdButton } from '../../components/CmdButton.tsx'
 import { GenreIcon } from '../../components/Icon.tsx'
@@ -46,6 +47,9 @@ function chipText(m: MemberView, wait: number, sweepComing: boolean): string {
     case 'covering':
       // 全体攻撃の予告中は、その子が みんなの分を まとめて受ける
       return sweepComing ? say(BATTLE.coverAllLabel) : say(COMPANION_SKILL_TEXT.cover.name)
+    case 'enduring':
+      // ふんばり を使ったターン（M24 の D2。色だけで示さない）
+      return say(SKILL_BATTLE.enduring)
     case 'passive':
       return ''
     case 'wait':
@@ -228,10 +232,13 @@ export function MemberSheet({ member, catalog, mode, boss, onUse, onClose }: She
         </h3>
         <div className="msec-text">
           <b className="msec-skill">
-            <Ruby text={say(companionSkillName(member.skill, member.evolved))} mode={mode} />
+            <Ruby
+              text={say(companionSkillName(member.skill, member.evolved, member.tier))}
+              mode={mode}
+            />
           </b>
           <small className="ruby-lines">
-            <Ruby text={say(companionSkillNote(member.skill, member.evolved))} mode={mode} />
+            <Ruby text={say(companionSkillNote(member.skill, member.tier))} mode={mode} />
           </small>
         </div>
         {member.need > 0 ? (

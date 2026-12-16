@@ -7,8 +7,15 @@
 import type { BattleState, GameEvent, GenreOption, RunState, Save } from '../../data/saveSchema.ts'
 import type { Monster, Question } from '../../data/schema.ts'
 import type { GameContext } from '../../game/context.ts'
+import { chainBonus } from '../../game/damage.ts'
 import { enemyStats, isChargeTurn, sweepComing } from '../../game/enemy.ts'
-import { activeFavorites, companionInfo, isFainted, isPassiveSkill } from '../../game/party.ts'
+import {
+  activeFavorites,
+  activeMembers,
+  companionInfo,
+  isFainted,
+  isPassiveSkill,
+} from '../../game/party.ts'
 import {
   dangerMemberIds,
   isFavoriteKnown,
@@ -16,7 +23,7 @@ import {
   isWeaknessKnown,
   spellsLearnedOnWin,
 } from '../../game/save.ts'
-import { type SkillBlock, skillStatus } from '../../game/skills.ts'
+import { isEnduring, type SkillBlock, skillStatus } from '../../game/skills.ts'
 import {
   canCast,
   healAmount,
@@ -37,6 +44,7 @@ import {
 import { BATTLE } from '../../text/battle.ts'
 import { say } from '../../text/entry.ts'
 import { COMPANION_SKILL_TEXT, GENRE_TEXT } from '../../text/names.ts'
+import { SKILL_BATTLE } from '../../text/partySkills.ts'
 import { SPELL_HINT, TIPS, TUTORIAL } from '../../text/tips.ts'
 
 /** 画面が seenTips に記録する説明の ID */
@@ -81,6 +89,7 @@ export type BubbleId =
   | 'spellHintMiyaburu'
   | 'spellHintFutatsukeshi'
   | 'spellHintBetsunomichi'
+  | 'spellHintAttakasupu'
 
 export type Bubble = {
   readonly id: BubbleId
@@ -122,14 +131,16 @@ export type MemberView = {
   readonly skill: CompanionSkillId
   /** スキルが進化した（Lv25。名前を変えて見せる。M20 の K9） */
   readonly evolved: boolean
+  /** スキルの段（名前と説明の数を選ぶ。M24 の D3） */
+  readonly tier: number
   /** 輪の粒：満ちた数と、全部の数（つれているだけで効く子は 0・0） */
   readonly filled: number
   readonly need: number
   /**
    * 顔の下の札：ready（OK!）・wait（せいかい あと N）・charged（ため中）・covering（かばう 中）・
-   * fainted（きぜつ）・passive（つれているだけで効く）
+   * enduring（ふんばり中。このターンに ふんばり を使った子。M24 の D2）・fainted（きぜつ）・passive（つれているだけで効く）
    */
-  readonly state: 'ready' | 'wait' | 'charged' | 'covering' | 'fainted' | 'passive'
+  readonly state: 'ready' | 'wait' | 'charged' | 'covering' | 'enduring' | 'fainted' | 'passive'
   /** 今 押して使える */
   readonly usable: boolean
   /** 使えない理由（ふりがな記法つき。使えるなら null） */
@@ -145,6 +156,11 @@ export type GenreButton = {
   readonly isFavorite: boolean
   /** 判明している敵の得意（−1。N13） */
   readonly isResisted: boolean
+  /**
+   * れんけい を ためているときの足し（その ジャンルが得意な 気絶していない仲間の数。上限 cap。札の「＋N」。M24 の D2・計画レビュー G3）。
+   * れんけい を ためていなければ null
+   */
+  readonly chainBonus: number | null
 }
 
 export type ChoiceButton = {
@@ -253,6 +269,16 @@ function spellReason(save: Save, spell: SpellId, ctx: GameContext): string | nul
   return say(BATTLE.reasonNotNow)
 }
 
+/** ジャンル選択でも出題中でも使える型（それ以外は ジャンルを選ぶ前だけ） */
+const ANYTIME_SKILLS: readonly CompanionSkillId[] = [
+  'cover',
+  'quickRead',
+  'resetAllies',
+  'cheer',
+  'endure',
+  'hearth',
+]
+
 /** 仲間の スキルを使えない理由（ふりがな記法つき） */
 function skillReason(block: SkillBlock, skill: CompanionSkillId, cooldown: number): string {
   switch (block) {
@@ -268,9 +294,15 @@ function skillReason(block: SkillBlock, skill: CompanionSkillId, cooldown: numbe
       return say(BATTLE.reasonPrepared)
     case 'noEffect':
       return say(BATTLE.reasonNoEffect)
+    case 'noAttack':
+      return say(SKILL_BATTLE.reasonNoAttack)
+    case 'safe':
+      return say(SKILL_BATTLE.reasonSafe)
+    case 'noneFainted':
+      return say(SKILL_BATTLE.reasonNoneFainted)
     case 'phase':
       // ため の型・とくいよび は、ジャンルを選ぶ前だけ
-      return skill === 'cover' || skill === 'quickRead' || skill === 'resetAllies'
+      return ANYTIME_SKILLS.includes(skill)
         ? say(BATTLE.reasonNotNow)
         : say(BATTLE.reasonSelectOnly)
     case 'tutorial':
@@ -446,6 +478,7 @@ function bubbleOf(
     { spell: 'miyaburu', when: 'selectGenre', id: 'spellHintMiyaburu' },
     { spell: 'futatsukeshi', when: 'question', id: 'spellHintFutatsukeshi' },
     { spell: 'betsunomichi', when: 'question', id: 'spellHintBetsunomichi' },
+    { spell: 'attakasupu', when: 'selectGenre', id: 'spellHintAttakasupu' },
   ]
   for (const { spell, when, id } of hints) {
     const hint = SPELL_HINT[spell]
@@ -462,6 +495,7 @@ function genreButtons(
   weakness: GenreId | null,
   favorites: readonly GenreId[],
   enemyFavorite: GenreId | null,
+  chainOf: (genre: GenreId) => number | null,
 ): GenreButton[] {
   return options.map((o) => ({
     genre: o.genre,
@@ -469,7 +503,39 @@ function genreButtons(
     isWeakness: weakness !== null && o.genre === weakness,
     isFavorite: favorites.includes(o.genre),
     isResisted: enemyFavorite !== null && o.genre === enemyFavorite,
+    chainBonus: chainOf(o.genre),
   }))
+}
+
+/**
+ * れんけい の候補の札の「＋N」（M24 の D2・計画レビュー G3）：その ジャンルが得意な 気絶していない仲間の数（上限 cap）。
+ * れんけい を ためていなければ null。正解したときの足し（damage.ts の partyAttack）と同じ数え方
+ */
+export function chainBonusOf(
+  run: RunState,
+  battle: BattleState,
+  genre: GenreId,
+  ctx: GameContext,
+): number | null {
+  const prepared = battle.prepared
+  if (prepared?.kind !== 'chain') return null
+  const count = activeMembers(run.members).filter(
+    (m) => ctx.index.monsterById.get(m.id)?.favorite === genre,
+  ).length
+  return chainBonus(prepared, count)
+}
+
+/**
+ * 敵の攻撃で「ふんばった！」を出す子（M24 の D2）：battle は攻撃の前の戦闘（その ターンに ふんばり を使っていたか）、
+ * hits は enemyAttack の1匹ずつ。ふんばり が効いていて、HP 1 で残った子（顔ぶれに当たった順）
+ */
+export function enduredIds(
+  battle: BattleState | null,
+  hits: readonly { readonly targetId: string; readonly damage: number; readonly hpAfter: number }[],
+  ctx: GameContext,
+): string[] {
+  if (battle === null || !isEnduring(battle, ctx)) return []
+  return hits.filter((h) => h.hpAfter === 1 && h.damage > 0).map((h) => h.targetId)
 }
 
 /** 顔の欄（つれている順） */
@@ -495,9 +561,11 @@ function memberViews(
           ? 'charged'
           : battle.cover?.by === m.id
             ? 'covering'
-            : m.cooldown > 0
-              ? 'wait'
-              : 'ready'
+            : skill === 'endure' && battle.skillUsers.includes(m.id)
+              ? 'enduring'
+              : m.cooldown > 0
+                ? 'wait'
+                : 'ready'
     return [
       {
         id: m.id,
@@ -510,6 +578,7 @@ function memberViews(
         favorite: info.monster.favorite,
         skill,
         evolved: info.evolved,
+        tier: info.tier,
         filled: passive ? 0 : info.cooldown - Math.min(m.cooldown, info.cooldown),
         need: passive ? 0 : info.cooldown,
         state,
@@ -593,6 +662,7 @@ export function battleView(save: Save, ctx: GameContext): BattleView | null {
             weakness,
             battle.isTutorial ? [] : activeFavorites(run.members, ctx),
             enemyFavorite,
+            (genre) => chainBonusOf(run, battle, genre, ctx),
           )
         : [],
     question: current?.question ?? null,

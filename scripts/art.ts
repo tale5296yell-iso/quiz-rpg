@@ -91,7 +91,12 @@ async function loadRgba(
   const image =
     rotate === 0
       ? sharp(path)
-      : sharp(await sharp(path).rotate(rotate, { background: key === 'green' ? KEY_GREEN : KEY_BLUE }).png().toBuffer())
+      : sharp(
+          await sharp(path)
+            .rotate(rotate, { background: key === 'green' ? KEY_GREEN : KEY_BLUE })
+            .png()
+            .toBuffer(),
+        )
   const { data, info } = await (region === undefined
     ? image
     : image.extract({ left: region[0], top: region[1], width: region[2], height: region[3] })

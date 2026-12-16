@@ -58,6 +58,8 @@ type Props = {
     readonly preparedEvolved: boolean
     /** ため の残りの回数（2 以上なら「あと n回」） */
     readonly preparedLeft: number
+    /** ためた子の スキルの段（進化した名前の数を選ぶ。M24 の D3） */
+    readonly preparedTier: number
     /** ボスが ためている（「つよい こうげきが くる！」。M15 の D2） */
     readonly charging: boolean
     /** 次の敵の番は全体攻撃（「全体攻撃が 来る！」） */
@@ -126,7 +128,7 @@ export function MessageWindow({
           <span className="chip chip-power">
             <Icon name="power" />
             <Ruby
-              text={`${say(companionSkillName(preparedSkillOf(chips.prepared), chips.preparedEvolved))} ${say(BATTLE.memberCharged)}${chips.preparedLeft > 1 ? ` ${say(BATTLE.preparedLeft, { n: String(chips.preparedLeft) })}` : ''}`}
+              text={`${say(companionSkillName(preparedSkillOf(chips.prepared), chips.preparedEvolved, chips.preparedTier))} ${say(BATTLE.memberCharged)}${chips.preparedLeft > 1 ? ` ${say(BATTLE.preparedLeft, { n: String(chips.preparedLeft) })}` : ''}`}
               mode={mode}
             />
           </span>

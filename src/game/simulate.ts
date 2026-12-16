@@ -8,7 +8,7 @@ import type { Save } from '../data/saveSchema.ts'
 import type { Monster } from '../data/schema.ts'
 import { at } from './array.ts'
 import type { GameContext } from './context.ts'
-import { partyAttack } from './damage.ts'
+import { chainBonus, partyAttack } from './damage.ts'
 import { sweepComing } from './enemy.ts'
 import { activeMembers, companionInfo, highestCompanionLevel } from './party.ts'
 import { nextFloat, nextInt, type RngState, seedRng } from './random.ts'
@@ -230,6 +230,7 @@ export function simulateArea(params: SimulateParams): SimResult {
     yobinaoshi: 0,
     mamorinotate: 0,
     betsunomichi: 0,
+    attakasupu: 0,
   }
   const zakoBattleQuestions: number[] = []
   const questionsByStage: number[] = []
@@ -331,7 +332,13 @@ export function simulateArea(params: SimulateParams): SimResult {
           cast('mamorinotate')
         )
           continue
-        if (policy.spells !== 'none' && isHpDanger(save, ctx) && cast('iyashi')) continue
+        // 危ないときは いやし、使えなければ あったか スープ（M24 の D6）
+        if (
+          policy.spells !== 'none' &&
+          isHpDanger(save, ctx) &&
+          (cast('iyashi') || cast('attakasupu'))
+        )
+          continue
         if (
           policy.spells === 'use' &&
           policy.chargeHeal === true &&
@@ -343,6 +350,8 @@ export function simulateArea(params: SimulateParams): SimResult {
         if (policy.spells === 'use' && !isWeaknessKnown(save, monster.id) && cast('miyaburu')) {
           continue
         }
+        // あったか スープ：使えるとき（HP の減った子がいる）に使う（M24 の D6。値を sim で見るため、ためらわない）
+        if (policy.spells === 'use' && cast('attakasupu')) continue
         // よびなおし（M15 の D1）
         const reroll = policy.spells === 'use' ? (policy.reroll ?? 'none') : 'none'
         if (reroll !== 'none') {
@@ -363,7 +372,7 @@ export function simulateArea(params: SimulateParams): SimResult {
         // 仲間のスキル（ため・とくいよび など）を先に使い、ため の効果込みで候補を選ぶ
         if (trySkills()) continue
         const starsOf = (g: GenreId) => options.find((o) => o.genre === g)?.stars
-        const genre = chooseGenre(options, monster, battle.isTutorial, battle.isBoss)
+        const genre = chooseGenre(chainOptions(options), monster, battle.isTutorial, battle.isBoss)
         const chosen = starsOf(genre)
         if (chosen !== undefined) chosenStars[chosen - 1] = at(chosenStars, chosen - 1) + 1
         if (preparedNow() !== null) skills.total += 1
@@ -373,7 +382,12 @@ export function simulateArea(params: SimulateParams): SimResult {
       case 'question': {
         const current = battle.current
         if (current === null) throw new Error('出題中なのに問題がありません')
-        if (policy.spells !== 'none' && isHpDanger(save, ctx) && cast('iyashi')) continue
+        if (
+          policy.spells !== 'none' &&
+          isHpDanger(save, ctx) &&
+          (cast('iyashi') || cast('attakasupu'))
+        )
+          continue
         if (trySkills()) continue
         const knows =
           random() < policy.knowledge({ stars: current.question.stars, isBoss: battle.isBoss })
@@ -529,6 +543,25 @@ export function simulateArea(params: SimulateParams): SimResult {
     whistleBlows,
     training,
     finalSave: save,
+  }
+
+  /**
+   * れんけい を ためていたら、得意が合う仲間の数が いちばん多い候補に絞る（M24 の D2。その中から方針どおりに選ぶ）。
+   * bestExpected は partyAttack で れんけい の足しを数えるので絞らない
+   */
+  function chainOptions<T extends { readonly genre: GenreId }>(
+    options: readonly T[],
+  ): readonly T[] {
+    const prepared = preparedNow()
+    if (prepared?.kind !== 'chain' || policy.genreChoice === 'bestExpected') return options
+    const members = activeMembers(save.run?.members ?? [])
+    const count = (g: GenreId) =>
+      chainBonus(
+        prepared,
+        members.filter((m) => ctx.index.monsterById.get(m.id)?.favorite === g).length,
+      )
+    const best = Math.max(...options.map((o) => count(o.genre)))
+    return options.filter((o) => count(o.genre) === best)
   }
 
   function chooseGenre(

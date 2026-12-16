@@ -11,7 +11,7 @@ import type { ArtCatalog, Monster } from '../../data/schema.ts'
 import type { DisplayMode } from '../../game/types.ts'
 import { BATTLE } from '../../text/battle.ts'
 import { say } from '../../text/entry.ts'
-import { COMPANION_SKILL_TEXT } from '../../text/names.ts'
+import { COMPANION_SKILL_TEXT, companionSkillName } from '../../text/names.ts'
 import { OUTCOME, TRAINING, WHISTLE } from '../../text/screens.ts'
 import { type OutcomeView, type PartyColumn, partyColumns } from '../view/outcomeView.ts'
 import { Icon } from './Icon.tsx'
@@ -289,7 +289,7 @@ export function growthRows(
           sub={
             <>
               <Ruby text={say(OUTCOME.growth, { hp: u.maxHpGain })} mode={mode} />
-              {u.evolved ? <EvolvedLines monster={u.monster} mode={mode} /> : null}
+              {u.evolved ? <EvolvedLines monster={u.monster} tier={u.tier} mode={mode} /> : null}
             </>
           }
         />
@@ -569,9 +569,12 @@ function LevelUpMany({
 /** スキルが進化した行（M20 の K9）：新しい名前。ぬしの技は「早く 使える ように なった」も */
 export function EvolvedLines({
   monster,
+  tier,
   mode,
 }: {
   readonly monster: Monster | null
+  /** スキルの段（名前に数が入っている型の、進化した名前を選ぶ。M24 の D3） */
+  readonly tier: number
   readonly mode: DisplayMode
 }) {
   if (monster === null)
@@ -584,7 +587,12 @@ export function EvolvedLines({
   const text = COMPANION_SKILL_TEXT[monster.skill]
   return (
     <span className="clr-evolved ruby-lines">
-      <Ruby text={say(OUTCOME.evolvedTo, { newSkill: say(text.evolvedName) })} mode={mode} />
+      <Ruby
+        text={say(OUTCOME.evolvedTo, {
+          newSkill: say(companionSkillName(monster.skill, true, tier)),
+        })}
+        mode={mode}
+      />
       {text.faster === true ? (
         <>
           <br />

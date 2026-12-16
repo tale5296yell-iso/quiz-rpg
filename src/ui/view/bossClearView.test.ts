@@ -53,7 +53,15 @@ describe('progressBefore', () => {
     expect(progressBefore(save, FIRST_COMPANION, { exp: 3, levelUps: [] }, ctx)).toBe(
       levelProgress(level2 + 1, ctx.balance),
     )
-    const up = { id: FIRST_COMPANION, name: '', monster: null, to: 2, maxHpGain: 1, evolved: false }
+    const up = {
+      id: FIRST_COMPANION,
+      name: '',
+      monster: null,
+      to: 2,
+      maxHpGain: 1,
+      evolved: false,
+      tier: 1,
+    }
     expect(progressBefore(save, FIRST_COMPANION, { exp: 3, levelUps: [up] }, ctx)).toBe(0)
   })
 })

@@ -132,7 +132,10 @@ export function StatusScreen({ save, ctx, dispatch, guard }: PlayProps) {
                     </span>
                   </span>
                   <span className="st-member-skill ruby-lines">
-                    <Ruby text={say(companionSkillName(m.monster.skill, m.evolved))} mode={mode} />
+                    <Ruby
+                      text={say(companionSkillName(m.monster.skill, m.evolved, m.tier))}
+                      mode={mode}
+                    />
                     {'　'}
                     <Ruby
                       text={

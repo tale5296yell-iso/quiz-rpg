@@ -495,6 +495,7 @@ const SPELL_NAMES: Readonly<Record<SpellId, string>> = {
   yobinaoshi: 'よびなおし',
   mamorinotate: 'まもりのたて',
   betsunomichi: 'べつのみち',
+  attakasupu: 'あったか スープ',
 }
 
 function percent(part: number, whole: number): string {

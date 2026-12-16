@@ -7,6 +7,7 @@ import { findBareKanji, parseFurigana } from '../data/furigana.ts'
 import monstersJson from '../data/monsters.json'
 import { ArtCatalogSchema } from '../data/schema.ts'
 import { BALANCE } from '../game/balance.ts'
+import { tierValue } from '../game/party.ts'
 import type { CompanionSkillId } from '../game/types.ts'
 import { worldMap } from '../ui/view/mapView.ts'
 import { PLACEHOLDER_SAMPLES, TEXT_CATALOG } from './catalog.ts'
@@ -160,18 +161,46 @@ describe('進化した スキルの名前（M20 の K9）', () => {
     const faster = Object.entries(COMPANION_SKILL_TEXT)
       .filter(([, v]) => v.faster === true)
       .map(([id]) => id)
-    expect(faster.sort()).toEqual(['favoriteStar', 'persistDouble', 'resetAllies'])
+    expect(faster.sort()).toEqual(['favoriteStar', 'hearth', 'persistDouble', 'resetAllies'])
     expect(companionSkillName('double', false)).toBe(COMPANION_SKILL_TEXT.double.name)
     expect(companionSkillName('double', true)).toBe(COMPANION_SKILL_TEXT.double.evolvedName)
   })
 
-  it('説明に書いた数は BALANCE と同じ。進化で数が変わるものは、進化した後の説明に変わる', () => {
-    const { starUp, quickRead, cover } = BALANCE.party.skills
-    const note = (id: CompanionSkillId, evolved: boolean) => companionSkillNote(id, evolved).text
-    expect(note('quickRead', false)).toContain(`${quickRead.amount}{回分`)
-    expect(note('quickRead', true)).toContain(`${quickRead.evolvedAmount}{回分`)
-    expect(note('starUp', true)).toContain(`${starUp.evolvedUses}{問`)
-    expect(note('cover', true)).toContain(`${cover.evolvedTimes}{回`)
-    expect(note('double', true)).toBe(note('double', false))
+  it('説明に書いた数は BALANCE の段の値と同じ（ランク2・進化前の子は段2。M24 の D3・計画レビュー E2）', () => {
+    const { starUp, quickRead, cover, chain, cheer } = BALANCE.party.skills
+    const note = (id: CompanionSkillId, tier: number) => companionSkillNote(id, tier).text
+    for (const tier of [1, 2, 3]) {
+      expect(note('quickRead', tier), `quickRead ${tier}`).toContain(
+        `${tierValue(quickRead, tier).amount}{回分`,
+      )
+      if (tier >= 2) {
+        expect(note('starUp', tier), `starUp ${tier}`).toContain(
+          `${tierValue(starUp, tier).uses}{問`,
+        )
+        expect(note('cover', tier), `cover ${tier}`).toContain(`${tierValue(cover, tier).times}{回`)
+        expect(note('chain', tier), `chain ${tier}`).toContain(
+          `（${tierValue(chain, tier).cap}まで）`,
+        )
+        expect(note('cheer', tier), `cheer ${tier}`).toContain(
+          `${tierValue(cheer, tier).amount}{回分`,
+        )
+      }
+    }
+    expect(tierValue(starUp, 1).uses).toBe(1)
+    expect(tierValue(cover, 1).times).toBe(1)
+    expect(note('double', 3)).toBe(note('double', 1))
+    // とくいよび は段3 で、入れ替えた候補の★も増える
+    expect(note('favoriteCall', 3)).not.toBe(note('favoriteCall', 2))
+    // いろりばた は HP 半分で起こす
+    expect(BALANCE.party.skills.hearth.healRate).toBe(0.5)
+  })
+
+  it('名前に数が入っている型は、段3 の子が進化したら その段の数の名前（M24）', () => {
+    const { starUp, cover } = BALANCE.party.skills
+    expect(companionSkillName('starUp', true, 2).text).toContain(`${tierValue(starUp, 2).uses}{回`)
+    expect(companionSkillName('starUp', true, 3).text).toContain(`${tierValue(starUp, 3).uses}{回`)
+    expect(companionSkillName('cover', true, 3).text).toContain(`${tierValue(cover, 3).times}{回`)
+    expect(companionSkillName('starUp', false, 3)).toBe(COMPANION_SKILL_TEXT.starUp.name)
+    expect(companionSkillName('double', true, 3)).toBe(COMPANION_SKILL_TEXT.double.evolvedName)
   })
 })

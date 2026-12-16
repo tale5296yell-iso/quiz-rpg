@@ -56,6 +56,8 @@ const { evolveLevel } = party
 const expAt = (level: number): number => expTable[level - 1] ?? 0
 const { double } = party.skills
 const { expUp } = party.skills
+/** 2ばい の段2（ランク1 の子が進化したとき）の クールタイム */
+const EVOLVED_DOUBLE = double.tiers[1]?.cooldown ?? 0
 
 function monsterOf(id: string): Monster {
   const m = ctx.index.monsterById.get(id)
@@ -123,13 +125,13 @@ describe('最大HP・進化・クールタイム（純粋関数）', () => {
     expect(party.hpTypes.normal.base).toBeGreaterThan(party.hpTypes.frail.base)
   })
 
-  it('evolveLevel に届くと進化し、スキルの クールタイムが evolvedCooldown になる', () => {
+  it('evolveLevel に届くと進化し、ランクの型は段が1つ上がる（クールタイムが段2 の値。M24 の D3）', () => {
     expect(isEvolved(evolveLevel - 1, BALANCE)).toBe(false)
     expect(isEvolved(evolveLevel, BALANCE)).toBe(true)
-    expect(skillCooldown('double', evolveLevel - 1, BALANCE)).toBe(double.cooldown)
-    expect(skillCooldown('double', evolveLevel, BALANCE)).toBe(double.evolvedCooldown)
+    expect(skillCooldown('double', 1, BALANCE)).toBe(double.tiers[0].cooldown)
+    expect(skillCooldown('double', 2, BALANCE)).toBe(EVOLVED_DOUBLE)
     // つれているだけで効くスキルは 0
-    expect(skillCooldown('expUp', evolveLevel, BALANCE)).toBe(0)
+    expect(skillCooldown('expUp', 2, BALANCE)).toBe(0)
   })
 
   it('companionInfo は経験値から Lv・最大HP・クールタイム・進化を計算する', () => {
@@ -140,8 +142,10 @@ describe('最大HP・進化・クールタイム（純粋関数）', () => {
       monster,
       level: evolveLevel,
       maxHp: companionMaxHp(monster, evolveLevel, BALANCE),
-      cooldown: double.evolvedCooldown,
+      cooldown: EVOLVED_DOUBLE,
       evolved: true,
+      rank: 1,
+      tier: 2,
       visits: 1,
       bond: 1,
       shardsAmount: 0,
@@ -160,7 +164,7 @@ describe('Lv9 → Lv10 の勝利で進化する（gainExp）', () => {
     const before = patchMembers(finishingBlow(save), (m) => ({
       ...m,
       hp: m.hp - 1,
-      cooldown: double.cooldown,
+      cooldown: double.tiers[0].cooldown,
     }))
     const won = act(before, { type: 'next' }, ctx)
     expect(battleOf(won).phase).toBe('won')
@@ -176,8 +180,8 @@ describe('Lv9 → Lv10 の勝利で進化する（gainExp）', () => {
       },
     ])
     const member = runOf(won).members[0]
-    expect(double.evolvedCooldown).toBeLessThan(double.cooldown)
-    expect(member?.cooldown).toBe(double.evolvedCooldown)
+    expect(EVOLVED_DOUBLE).toBeLessThan(double.tiers[0].cooldown)
+    expect(member?.cooldown).toBe(EVOLVED_DOUBLE)
     // 勝ったときは、上がった最大HP の分だけ HP も増える
     expect(member?.hp).toBe((runOf(before).members[0]?.hp ?? 0) + hpType.perLevel)
   })

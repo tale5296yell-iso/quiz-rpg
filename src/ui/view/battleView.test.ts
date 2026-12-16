@@ -269,8 +269,9 @@ describe('仲間の顔の欄（M19 の D11・D12）', () => {
     expect(m?.state).toBe('wait')
     expect(m?.usable).toBe(false)
     expect(m?.filled).toBe(0)
-    expect(m?.need).toBe(BALANCE.party.skills.double.cooldown)
-    expect(m?.reason).toBe(say(BATTLE.memberWaitNote, { n: BALANCE.party.skills.double.cooldown }))
+    const { cooldown } = BALANCE.party.skills.double.tiers[0]
+    expect(m?.need).toBe(cooldown)
+    expect(m?.reason).toBe(say(BATTLE.memberWaitNote, { n: cooldown }))
   })
 
   it('T5 の後継：はじめて スキルが使えるジャンル選択で、「OK!」の顔を押すことを案内する（1回だけ）', () => {

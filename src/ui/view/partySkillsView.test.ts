@@ -1,0 +1,142 @@
+// ランク2の型の、戦闘の画面の判断（M24 の D2）：れんけい の候補の札の「＋N」、ふんばり中 の札、
+// 「ふんばった！」を出す子、押せない理由。演出（timeline）の スープ・起きた・ふんばった の cue。
+
+import { describe, expect, it } from 'vitest'
+import { fixtureContent } from '../../../tests/fixtures/content.ts'
+import {
+  act,
+  answerWrong,
+  battleOf,
+  choose,
+  enter,
+  runOf,
+  veteran,
+} from '../../../tests/fixtures/play.ts'
+import type { Save } from '../../data/saveSchema.ts'
+import type { Monster } from '../../data/schema.ts'
+import { BALANCE as REAL_BALANCE } from '../../game/balance.ts'
+import { createGameContext, type GameContext } from '../../game/context.ts'
+import { companionInfo, tierValue } from '../../game/party.ts'
+import { say } from '../../text/entry.ts'
+import { SKILL_BATTLE } from '../../text/partySkills.ts'
+import { buildTimeline } from '../effects/timeline.ts'
+import { battleView, chainBonusOf, enduredIds } from './battleView.ts'
+
+const BALANCE = { ...REAL_BALANCE, enemyDamageSpread: 0 }
+const KINOKON = 'kinokon-forest'
+const MOKOMOKO = 'mokomoko-forest'
+const DONGURI = 'donguri-forest'
+const party = [KINOKON, MOKOMOKO, DONGURI]
+
+function ctxWith(patches: Readonly<Record<string, Partial<Monster>>>): GameContext {
+  const content = fixtureContent('full')
+  return createGameContext(
+    { ...content, monsters: content.monsters.map((m) => ({ ...m, ...patches[m.id] })) },
+    BALANCE,
+  )
+}
+
+function battleWith(c: GameContext, members: readonly string[] = party): Save {
+  const save = enter(veteran(0, members), c, 4)
+  const run = runOf(save)
+  return {
+    ...save,
+    tutorial: { ...save.tutorial, seenTips: ['ui:starMeaning', 'ui:skillFirst'] },
+    run: {
+      ...run,
+      members: run.members.map((m) => ({ ...m, cooldown: 0 })),
+      battle: { ...battleOf(save), enemyHp: 999 },
+    },
+  }
+}
+
+function withMembers(save: Save, hp: Readonly<Record<string, number>>): Save {
+  const run = runOf(save)
+  return {
+    ...save,
+    run: { ...run, members: run.members.map((m) => ({ ...m, hp: hp[m.id] ?? m.hp })) },
+  }
+}
+
+describe('れんけい の候補の札の「＋N」（計画レビュー G3）', () => {
+  const c = ctxWith({ [KINOKON]: { skill: 'chain' }, [MOKOMOKO]: { favorite: 'tabemono' } })
+  const cap = tierValue(BALANCE.party.skills.chain, 1).cap
+
+  it('ためていなければ null。ためたら、その ジャンルが得意な 気絶していない子の数（上限 cap）', () => {
+    const save = battleWith(c)
+    const genres = [
+      { genre: 'tabemono' as const },
+      { genre: 'sports' as const },
+      { genre: 'rika' as const },
+    ]
+    const asked = {
+      ...save,
+      run: { ...runOf(save), battle: { ...battleOf(save), genreOptions: genres } },
+    }
+    expect(battleView(asked, c)?.genres.map((g) => g.chainBonus)).toEqual([null, null, null])
+    const used = act(asked, { type: 'useSkill', companionId: KINOKON }, c)
+    expect(battleView(used, c)?.genres.map((g) => g.chainBonus)).toEqual([Math.min(2, cap), 1, 0])
+    // 気絶した子は数えない
+    const fainted = withMembers(used, { [MOKOMOKO]: 0 })
+    expect(chainBonusOf(runOf(fainted), battleOf(fainted), 'tabemono', c)).toBe(1)
+  })
+})
+
+describe('ふんばり の札・理由・「ふんばった！」', () => {
+  const c = ctxWith({ [KINOKON]: { skill: 'endure' }, [DONGURI]: { skill: 'hearth' } })
+
+  it('押せない理由を出す（だれも倒れそうにない・気絶した子がいない）', () => {
+    const v = battleView(battleWith(c), c)
+    expect(v?.members.find((m) => m.id === KINOKON)?.reason).toBe(say(SKILL_BATTLE.reasonSafe))
+    expect(v?.members.find((m) => m.id === DONGURI)?.reason).toBe(
+      say(SKILL_BATTLE.reasonNoneFainted),
+    )
+  })
+
+  it('使った子の顔は「ふんばり中」。HP 1 で残った子に「ふんばった！」の cue', () => {
+    const low = withMembers(battleWith(c, [KINOKON, MOKOMOKO]), { [KINOKON]: 1, [MOKOMOKO]: 1 })
+    const used = act(low, { type: 'useSkill', companionId: KINOKON }, c)
+    expect(battleView(used, c)?.members.find((m) => m.id === KINOKON)?.state).toBe('enduring')
+    const asked = choose(used, c)
+    const hit = answerWrong(asked, c)
+    const attack = hit.events.find((e) => e.type === 'enemyAttack')
+    if (attack?.type !== 'enemyAttack') throw new Error('敵の攻撃がない')
+    const ids = enduredIds(battleOf(asked), attack.hits, c)
+    expect(ids.length).toBeGreaterThan(0)
+    expect(ids).toEqual(attack.hits.map((h) => h.targetId))
+    expect(enduredIds(null, attack.hits, c)).toEqual([])
+    const cues = buildTimeline(asked, hit, c)
+    expect(cues.filter((q) => q.kind === 'endured')).toHaveLength(ids.length)
+    expect(cues.some((q) => q.kind === 'fainted')).toBe(false)
+  })
+})
+
+describe('いろりばた・あったか スープ の cue', () => {
+  it('いろりばた：起きた子ごとに「起きあがった！」。HP は起きた後の値', () => {
+    const c = ctxWith({ [KINOKON]: { skill: 'hearth' } })
+    const save = withMembers(battleWith(c), { [MOKOMOKO]: 0 })
+    const used = act(save, { type: 'useSkill', companionId: KINOKON }, c)
+    const cues = buildTimeline(save, used, c)
+    const revived = cues.filter((q) => q.kind === 'revived')
+    expect(revived).toHaveLength(1)
+    const hp = runOf(used).members.find((m) => m.id === MOKOMOKO)?.hp ?? 0
+    expect(hp).toBeGreaterThan(0)
+    expect(revived[0]?.members.find((m) => m.id === MOKOMOKO)?.hp).toBe(hp)
+  })
+
+  it('スープ：回復した子と量を出す', () => {
+    const c = ctxWith({})
+    const base = battleWith(c)
+    const learned: Save = {
+      ...base,
+      progress: { ...base.progress, clearedAreaIds: ['a', 'b', 'c', 'd', 'e'] },
+    }
+    const hurt = withMembers(learned, { [DONGURI]: 1 })
+    const cast = act(hurt, { type: 'castSpell', spell: 'attakasupu' }, c)
+    const max = companionInfo(cast, DONGURI, c)?.maxHp ?? 0
+    const cues = buildTimeline(hurt, cast, c)
+    expect(cues.map((q) => q.kind)).toEqual(['soup'])
+    expect(cues[0]?.amount).toBe(max - 1)
+    expect(cues[0]?.members.find((m) => m.id === DONGURI)?.hp).toBe(max)
+  })
+})

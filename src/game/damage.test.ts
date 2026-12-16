@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { BALANCE } from './balance.ts'
-import { attackDamage, attackKindOf, partyAttack } from './damage.ts'
+import { attackDamage, attackKindOf, chainBonus, partyAttack } from './damage.ts'
 
 const hit = (
   stars: number,
@@ -76,6 +76,46 @@ describe('みのりの うた（plus。M23 の D2）', () => {
       BALANCE,
     )
     expect(plus.total).toBe(base.total + 3)
+  })
+})
+
+describe('れんけい（chain。M24 の D2）', () => {
+  const attack = (favorites: readonly boolean[], cap: number) =>
+    partyAttack(
+      {
+        stars: 2,
+        weakness: false,
+        resisted: false,
+        prepared: { kind: 'chain', power: cap },
+        attackers: favorites.map((favorite, i) => ({ id: `m${i}`, favorite })),
+      },
+      BALANCE,
+    )
+  const plain = (favorites: readonly boolean[]) =>
+    partyAttack(
+      {
+        stars: 2,
+        weakness: false,
+        resisted: false,
+        prepared: null,
+        attackers: favorites.map((favorite, i) => ({ id: `m${i}`, favorite })),
+      },
+      BALANCE,
+    ).total
+
+  it('得意が合った子の数だけ、攻撃した全員に ＋1 ずつ（上限 cap）。合う子が 0 なら ＋0', () => {
+    expect(attack([true, false, false], 2).total).toBe(plain([true, false, false]) + 1 * 3)
+    expect(attack([true, true, false], 2).total).toBe(plain([true, true, false]) + 2 * 3)
+    expect(attack([true, true, true], 2).total).toBe(plain([true, true, true]) + 2 * 3)
+    expect(attack([true, true, true], 3).total).toBe(plain([true, true, true]) + 3 * 3)
+    expect(attack([false, false], 3).total).toBe(plain([false, false]))
+  })
+
+  it('chainBonus は れんけい のときだけ。上限で止める', () => {
+    expect(chainBonus({ kind: 'chain', power: 2 }, 3)).toBe(2)
+    expect(chainBonus({ kind: 'chain', power: 3 }, 1)).toBe(1)
+    expect(chainBonus({ kind: 'double', power: 2 }, 3)).toBe(0)
+    expect(chainBonus(null, 3)).toBe(0)
   })
 })
 

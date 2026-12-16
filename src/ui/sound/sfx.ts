@@ -165,6 +165,8 @@ export function cueSfx(cue: Cue): SfxPlay | null {
     case 'miyaburu':
     case 'futatsukeshi':
     case 'betsunomichi':
+    case 'soup':
+    case 'revived':
     case 'shieldCast':
     case 'yobinaoshi':
       return play('spell')
@@ -179,6 +181,7 @@ export function cueSfx(cue: Cue): SfxPlay | null {
     case 'attackNext':
       return play('attack')
     case 'weaknessHit':
+    case 'endured':
       return play('weakness')
     case 'enemyAttack':
     case 'sweep':

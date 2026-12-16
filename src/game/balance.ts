@@ -27,22 +27,45 @@ export type SpellBalance = {
 /** 使った後に要る正解の数（得意のジャンルの正解は 2 つ進む）と、進化（Lv10）の後の数 */
 type SkillCooldown = { readonly cooldown: number; readonly evolvedCooldown: number }
 
-/** 仲間のスキルの数値（M19 の D7、docs/monster-roster.md の 3章・5章） */
+/**
+ * 段ごとの値（M24 の D3）。段 ＝ ランク ＋ 進化（0 か 1）。tiers[0] が段 fromTier の値で、1つずつ上の段。
+ * ランク2から出る型は fromTier が 2。段が fromTier より下なら tiers[0]、上に足りなければ最後の値を使う（party.ts の tierValue）。
+ * 決まり（計画レビュー G1）：段が1つ上がるたびに、必ず数字が1つ以上変わる（balance.test.ts）
+ */
+export type Tiered<T> = { readonly fromTier: number; readonly tiers: readonly [T, ...T[]] }
+
+/** 段ごとの クールタイム（使った後に要る正解の数） */
+type TierCooldown = { readonly cooldown: number }
+
+/**
+ * 仲間のスキルの数値（M19 の D7、docs/monster-roster.md の 3章・4.1・5章）。
+ * ランクの型（2ばい〜ふんばり）は段（Tiered）、ぬしの技とレアの型は今の形（進化で変わるだけ。段を数えない。M24 の D3）
+ */
 export type CompanionSkillsBalance = {
   /** 2ばい：次の正解のダメージ × power（ため の枠） */
-  readonly double: SkillCooldown & { readonly power: number }
-  /** ほしあげ：次の正解の★を ＋power（★5 まで）。uses 回の正解まで効く（進化で evolvedUses。ため の枠） */
-  readonly starUp: SkillCooldown & {
-    readonly power: number
-    readonly uses: number
-    readonly evolvedUses: number
+  readonly double: Tiered<TierCooldown> & { readonly power: number }
+  /** ほしあげ：次の正解の★を ＋power（★5 まで）。uses 回の正解まで効く（ため の枠） */
+  readonly starUp: Tiered<TierCooldown & { readonly uses: number }> & { readonly power: number }
+  /**
+   * とくいよび：候補の1つを得意のジャンルに。候補に得意があれば、その★を ＋starBoost。
+   * replaceBoost は、得意に入れ替えた候補の★に足す数（0 なら足さない。段3 で ＋1。みちしお と同じ形）
+   */
+  readonly favoriteCall: Tiered<TierCooldown & { readonly replaceBoost: number }> & {
+    readonly starBoost: number
   }
-  /** とくいよび：候補の1つを得意のジャンルに。候補に得意があれば、その★を ＋starBoost */
-  readonly favoriteCall: SkillCooldown & { readonly starBoost: number }
-  /** はやよみ：いそ の スキルの残りを amount ずつ へらす（進化で evolvedAmount） */
-  readonly quickRead: SkillCooldown & { readonly amount: number; readonly evolvedAmount: number }
-  /** かばう：次の敵の攻撃を times 回、この子が代わりに受ける（進化で evolvedTimes） */
-  readonly cover: SkillCooldown & { readonly times: number; readonly evolvedTimes: number }
+  /** はやよみ：いそ の スキルの残りを amount ずつ へらす */
+  readonly quickRead: Tiered<TierCooldown & { readonly amount: number }>
+  /** かばう：次の敵の攻撃を times 回、この子が代わりに受ける */
+  readonly cover: Tiered<TierCooldown & { readonly times: number }>
+  /**
+   * れんけい（ランク2。M24 の D2）：次の正解で、答えたジャンルを得意にしている仲間（気絶していない子）の数だけ、
+   * 攻撃した全員に ＋1 ずつ（cap まで）。弱点の倍率・敵の得意の引き算の後に足す。ため の枠。まちがえたら消える
+   */
+  readonly chain: Tiered<TierCooldown & { readonly cap: number }>
+  /** おうえん（ランク2）：ほかの仲間（気絶していない子）の クールタイムを amount ずつ へらす（戻す技を持つ子には効かない） */
+  readonly cheer: Tiered<TierCooldown & { readonly amount: number }>
+  /** ふんばり（ランク2）：このターンの敵の番、仲間は HP 0 にならず 1 で残る（新しい欄なし。battle.skillUsers から読む） */
+  readonly endure: Tiered<TierCooldown>
   /** なんどでも（クマゴン）：次の正解 × power。まちがえても消えず、正解するまで残る */
   readonly persistDouble: SkillCooldown & { readonly power: number }
   /** みちしお（エイゴン）：候補の1つを得意のジャンルにし、その★を ＋starBoost */
@@ -59,6 +82,8 @@ export type CompanionSkillsBalance = {
     readonly evolvedUses: number
     readonly keepOnMiss: boolean
   }
+  /** いろりばた（ユキオサ。M24 の D2）：気絶している仲間を全員、最大HP × healRate（切り上げ）で起こす */
+  readonly hearth: SkillCooldown & { readonly healRate: number }
   /** かけらあつめ（レア）：ステージをクリアしたら、ほしのかけら ＋amount（かけらは M20。M19 では効かない） */
   readonly shards: { readonly amount: number; readonly evolvedAmount: number }
   /** けいけんアップ（レア）：ステージで仲間がもらう経験値 × rate（進化で evolvedRate。切り捨て） */
@@ -95,6 +120,13 @@ export type Balance = {
     readonly evolveLevel: number
     /** スキルを使い忘れる人の目安：使えてから、この回数のジャンル選択は使わない（シミュレーションの late だけ。画面の合図は 2026-12-14 になくした） */
     readonly idleGlowTurns: number
+    /**
+     * ランク（M24 の D3。roster 4章の いその決定 B）：その子のふるさとのエリアの順から ⌈order ÷ rankAreaSpan⌉。
+     * データには持たせない（context.ts の rankById）
+     */
+    readonly rankAreaSpan: number
+    /** ランクごとの最大HP の上乗せの割合（index ＝ ランク − 1。仲よし★3 の上乗せと足す。切り上げ。足りなければ最後の値） */
+    readonly rankHpBonus: readonly number[]
     readonly skills: CompanionSkillsBalance
   }
   /**
@@ -159,8 +191,13 @@ export type Balance = {
     readonly shardsBonus: number
     /** ★2 の expRate：けいけんアップ の倍率に足す数 */
     readonly expRateBonus: number
-    /** ★2 の効き目（型で決める。K1） */
-    readonly star2: Readonly<Record<CompanionSkillId, BondStar2Kind>>
+    /**
+     * ★2 の効き目（型で決める。K1）。ランクで変わる型は配列（index ＝ ランク − 1。足りなければ最後の値。M24 の D3）。
+     * 決まり（計画レビュー G1）：cooldown の型は、その子が届くいちばん上の段でも クールタイムが 3 以上（空振りしない）
+     */
+    readonly star2: Readonly<
+      Record<CompanionSkillId, BondStar2Kind | readonly [BondStar2Kind, ...BondStar2Kind[]]>
+    >
   }
   /**
    * ボスの ためる攻撃（monsters.json の charge が true のボスだけ。M15 の D2）。
@@ -273,12 +310,66 @@ export const BALANCE = {
     notTakenExpRate: 0.5,
     evolveLevel: 25,
     idleGlowTurns: 3,
+    // ランク（M24 の D3）：森〜果物の島 1、雪山〜 2。HP の上乗せは roster 4章の例のまま（仮）
+    rankAreaSpan: 4,
+    rankHpBonus: [0, 0.1, 0.2, 0.3],
     skills: {
-      double: { cooldown: 4, evolvedCooldown: 3, power: 2 },
-      starUp: { cooldown: 3, evolvedCooldown: 3, power: 1, uses: 1, evolvedUses: 2 },
-      favoriteCall: { cooldown: 3, evolvedCooldown: 2, starBoost: 1 },
-      quickRead: { cooldown: 4, evolvedCooldown: 4, amount: 2, evolvedAmount: 3 },
-      cover: { cooldown: 3, evolvedCooldown: 3, times: 1, evolvedTimes: 2 },
+      // ランクの型は段1〜3（M24 の D3。段1 ＝ M23 までの値、段2 ＝ M23 までの進化の値。段3 は仮）
+      double: {
+        fromTier: 1,
+        tiers: [{ cooldown: 4 }, { cooldown: 3 }, { cooldown: 2 }],
+        power: 2,
+      },
+      starUp: {
+        fromTier: 1,
+        tiers: [
+          { cooldown: 3, uses: 1 },
+          { cooldown: 3, uses: 2 },
+          { cooldown: 3, uses: 3 },
+        ],
+        power: 1,
+      },
+      favoriteCall: {
+        fromTier: 1,
+        tiers: [
+          { cooldown: 3, replaceBoost: 0 },
+          { cooldown: 2, replaceBoost: 0 },
+          { cooldown: 2, replaceBoost: 1 },
+        ],
+        starBoost: 1,
+      },
+      quickRead: {
+        fromTier: 1,
+        tiers: [
+          { cooldown: 4, amount: 2 },
+          { cooldown: 4, amount: 3 },
+          { cooldown: 3, amount: 3 },
+        ],
+      },
+      cover: {
+        fromTier: 1,
+        tiers: [
+          { cooldown: 3, times: 1 },
+          { cooldown: 3, times: 2 },
+          { cooldown: 3, times: 3 },
+        ],
+      },
+      // ランク2の型（M24 の D2。値は仮。雪山の sim と いそが触って決める）
+      chain: {
+        fromTier: 2,
+        tiers: [
+          { cooldown: 3, cap: 2 },
+          { cooldown: 3, cap: 3 },
+        ],
+      },
+      cheer: {
+        fromTier: 2,
+        tiers: [
+          { cooldown: 4, amount: 2 },
+          { cooldown: 4, amount: 3 },
+        ],
+      },
+      endure: { fromTier: 2, tiers: [{ cooldown: 4 }, { cooldown: 3 }] },
       persistDouble: { cooldown: 6, evolvedCooldown: 5, power: 2 },
       favoriteStar: { cooldown: 6, evolvedCooldown: 5, starBoost: 1 },
       resetAllies: { cooldown: 6, evolvedCooldown: 5 },
@@ -291,6 +382,8 @@ export const BALANCE = {
         evolvedUses: 4,
         keepOnMiss: false,
       },
+      // いろりばた（ユキオサ。M24 の D2。仮）
+      hearth: { cooldown: 6, evolvedCooldown: 5, healRate: 0.5 },
       shards: { amount: 5, evolvedAmount: 10 },
       expUp: { rate: 1.2, evolvedRate: 1.5 },
     },
@@ -353,9 +446,11 @@ export const BALANCE = {
     maxHpRate: 0.1,
     shardsBonus: 1,
     expRateBonus: 0.1,
-    // とくいよび は進化で 2 になり、★2 の −1 で下限を割るので、初めから最大HP（K1 の たたき台）
+    // とくいよび は進化で 2 になり、★2 の −1 で下限を割るので、初めから最大HP（K1 の たたき台）。
+    // 2ばい は ランク2 の子が進化すると 2 になるので、ランク2 は最大HP（M24 の D3）。
+    // ふんばり は段3 で 3 → ★2 で 2（空振りではない。仮に cooldown にして sim で見る。M24 の D3）
     star2: {
-      double: 'cooldown',
+      double: ['cooldown', 'maxHp'],
       starUp: 'cooldown',
       favoriteCall: 'maxHp',
       quickRead: 'cooldown',
@@ -364,6 +459,10 @@ export const BALANCE = {
       favoriteStar: 'cooldown',
       resetAllies: 'cooldown',
       harvest: 'cooldown',
+      chain: 'cooldown',
+      cheer: 'cooldown',
+      endure: 'cooldown',
+      hearth: 'cooldown',
       shards: 'shards',
       expUp: 'expRate',
     },
@@ -377,13 +476,15 @@ export const BALANCE = {
   sansuMaxRetries: 20,
   spells: {
     // 覚える順は M19 の K2（いその決定）：はじめ いやし・みやぶる、森 まもりのたて、洞窟 ふたつけし、遺跡 よびなおし、
-    // 果物の島 べつのみち（M23 の Q1。クールタイムは仮。本当に使うのはエリア5から）
+    // 果物の島 べつのみち（M23 の Q1。クールタイムは仮。本当に使うのはエリア5から）、雪山 あったか スープ
     iyashi: { cooldown: 8, learnAfterClears: 0, healRate: 0.35 },
     miyaburu: { cooldown: 4, learnAfterClears: 0 },
     mamorinotate: { cooldown: 6, learnAfterClears: 1 },
     futatsukeshi: { cooldown: 4, learnAfterClears: 2, removeCount: 2 },
     yobinaoshi: { cooldown: 3, learnAfterClears: 3 },
     betsunomichi: { cooldown: 6, learnAfterClears: 4 },
+    // あったか スープ（M24 の Q1・D6。ユキオサに勝つと覚える。クールタイムは仮。雪山の sim で決める）
+    attakasupu: { cooldown: 10, learnAfterClears: 5 },
   },
   relief: {
     suggestRelaxedAfterLosses: 2,

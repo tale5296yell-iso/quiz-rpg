@@ -6,7 +6,8 @@ import { act, battleOf, choose, enter, runOf, veteran } from '../../tests/fixtur
 import type { Save } from '../data/saveSchema.ts'
 import { BALANCE } from './balance.ts'
 import { createGameContext } from './context.ts'
-import { canCast, healAmount, spellAvailability } from './spells.ts'
+import { companionInfo } from './party.ts'
+import { canCast, healAmount, soupTarget, spellAvailability } from './spells.ts'
 
 const ctx = fixtureContext('full', BALANCE)
 const start = (save: Save) => enter(save, ctx, 1)
@@ -16,7 +17,7 @@ const cleared = (clears: number): Save => {
   const v = veteran()
   return {
     ...v,
-    progress: { ...v.progress, clearedAreaIds: ['a', 'b', 'c', 'd'].slice(0, clears) },
+    progress: { ...v.progress, clearedAreaIds: ['a', 'b', 'c', 'd', 'e'].slice(0, clears) },
   }
 }
 
@@ -35,8 +36,14 @@ describe('healAmount（最大HP の healRate、切り上げ）', () => {
 
 describe('canCast・spellAvailability', () => {
   it('はじめは いやし・みやぶる。ぬし を倒すたびに1つ覚える（K2）', () => {
-    const order = ['mamorinotate', 'futatsukeshi', 'yobinaoshi', 'betsunomichi'] as const
-    for (let clears = 0; clears <= 4; clears++) {
+    const order = [
+      'mamorinotate',
+      'futatsukeshi',
+      'yobinaoshi',
+      'betsunomichi',
+      'attakasupu',
+    ] as const
+    for (let clears = 0; clears <= 5; clears++) {
       const status = spellAvailability(start(cleared(clears)), ctx)
       expect(status.iyashi.learned && status.miyaburu.learned).toBe(true)
       order.forEach((spell, i) => {
@@ -129,5 +136,71 @@ describe('べつのみち（M23 の Q1・D7）', () => {
     expect(canCast(choose(enter(cleared(3), twinCtx, 1), twinCtx), 'betsunomichi', twinCtx)).toBe(
       false,
     )
+  })
+})
+
+describe('あったか スープ（M24 の Q1・D6）', () => {
+  const party = ['kinokon-forest', 'mokomoko-forest', 'donguri-forest']
+  const fighter = (clears: number): Save => {
+    const v = cleared(clears)
+    return {
+      ...v,
+      progress: {
+        ...v.progress,
+        companions: party.map((id) => ({ id, exp: 0, visits: 1 })),
+        party,
+      },
+    }
+  }
+  const maxOf = (save: Save, id: string) => companionInfo(save, id, ctx)?.maxHp ?? 0
+  const withHp = (save: Save, hp: Readonly<Record<string, number>>): Save => ({
+    ...save,
+    run: {
+      ...runOf(save),
+      members: runOf(save).members.map((m) => ({ ...m, hp: hp[m.id] ?? m.hp })),
+    },
+  })
+
+  it('ぬしを5体 倒すと覚える。全員が満タンなら押せない', () => {
+    expect(BALANCE.spells.attakasupu.learnAfterClears).toBe(5)
+    const save = start(fighter(5))
+    expect(spellAvailability(save, ctx).attakasupu.learned).toBe(true)
+    expect(canCast(save, 'attakasupu', ctx)).toBe(false)
+    expect(spellAvailability(start(fighter(4)), ctx).attakasupu.learned).toBe(false)
+  })
+
+  it('HP の割合が いちばん低い子（気絶していない）を最大HP まで回復。同じ割合なら顔ぶれの順', () => {
+    const save = start(fighter(5))
+    const [a, b, c] = party
+    if (a === undefined || b === undefined || c === undefined) throw new Error('顔ぶれ')
+    // b は割合が いちばん低い。c は気絶（選ばない）
+    const hurt = withHp(save, { [a]: maxOf(save, a) - 1, [b]: 1, [c]: 0 })
+    expect(soupTarget(hurt, ctx)).toEqual({
+      id: b,
+      maxHp: maxOf(save, b),
+      healed: maxOf(save, b) - 1,
+    })
+    expect(canCast(hurt, 'attakasupu', ctx)).toBe(true)
+    const cast = act(hurt, { type: 'castSpell', spell: 'attakasupu' }, ctx)
+    expect(cast.events).toEqual([
+      { type: 'spellCast', spell: 'attakasupu', targetId: b, healed: maxOf(save, b) - 1 },
+    ])
+    expect(runOf(cast).members.map((m) => m.hp)).toEqual([maxOf(save, a) - 1, maxOf(save, b), 0])
+    expect(runOf(cast).spellCooldowns.attakasupu).toBe(BALANCE.spells.attakasupu.cooldown)
+    expect(canCast(cast, 'attakasupu', ctx)).toBe(false)
+    // 同じ割合なら顔ぶれの順（a と b を ちょうど半分に）
+    const half = withHp(save, {
+      [a]: maxOf(save, a) / 2,
+      [b]: maxOf(save, b) / 2,
+    })
+    if (Number.isInteger(maxOf(save, a) / 2) && Number.isInteger(maxOf(save, b) / 2)) {
+      expect(soupTarget(half, ctx)?.id).toBe(a)
+    }
+  })
+
+  it('フィールドでは使えない（いやし だけ）', () => {
+    const save = start(fighter(5))
+    const field: Save = { ...save, run: { ...runOf(save), battle: null } }
+    expect(canCast(withHp(field, { [party[0] ?? '']: 1 }), 'attakasupu', ctx)).toBe(false)
   })
 })

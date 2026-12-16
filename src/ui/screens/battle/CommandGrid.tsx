@@ -7,6 +7,7 @@ import type { DisplayMode } from '../../../game/types.ts'
 import { BATTLE } from '../../../text/battle.ts'
 import { say } from '../../../text/entry.ts'
 import { GENRE_TEXT } from '../../../text/names.ts'
+import { SKILL_BATTLE } from '../../../text/partySkills.ts'
 import { GenreIcon } from '../../components/Icon.tsx'
 import { Ruby } from '../../components/Ruby.tsx'
 import type { BattleView, Highlight } from '../../view/battleView.ts'
@@ -91,6 +92,12 @@ function Grid({
                 {/* 仲間の得意は ＋1、敵の得意は −1（M19 の D8・N13。字で添え、色だけにしない） */}
                 {g.isFavorite ? <span className="gbtn-mod gbtn-mod-up">+1</span> : null}
                 {g.isResisted ? <span className="gbtn-mod gbtn-mod-down">−1</span> : null}
+                {/* れんけい を ためている間は、その ジャンルで増える数（M24 の D2・計画レビュー G3） */}
+                {g.chainBonus !== null && g.chainBonus > 0 ? (
+                  <span className="gbtn-mod gbtn-mod-up">
+                    {say(SKILL_BATTLE.chainBonus, { n: g.chainBonus })}
+                  </span>
+                ) : null}
               </span>
               {g.stars !== null ? (
                 <span className={highlight === 'stars' ? 'q-glow' : ''}>

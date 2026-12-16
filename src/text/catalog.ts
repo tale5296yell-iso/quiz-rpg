@@ -12,6 +12,7 @@ import {
   GENRE_TEXT,
   SPELL_TEXT,
 } from './names.ts'
+import { SKILL_BATTLE } from './partySkills.ts'
 import {
   COMMON,
   COMPANIONS,
@@ -140,8 +141,12 @@ export const TEXT_CATALOG: readonly CatalogItem[] = [
     { key: `companionSkill.${id}.name`, entry: v.name },
     { key: `companionSkill.${id}.evolvedName`, entry: v.evolvedName },
     { key: `companionSkill.${id}.note`, entry: v.note },
-    ...(v.evolvedNote === undefined
-      ? []
-      : [{ key: `companionSkill.${id}.evolvedNote`, entry: v.evolvedNote }]),
+    ...Object.entries(v.tierNotes ?? {}).flatMap(([tier, entry]) =>
+      entry === undefined ? [] : [{ key: `companionSkill.${id}.tierNote${tier}`, entry }],
+    ),
+    ...Object.entries(v.evolvedNameByTier ?? {}).flatMap(([tier, entry]) =>
+      entry === undefined ? [] : [{ key: `companionSkill.${id}.evolvedName${tier}`, entry }],
+    ),
   ]),
+  ...group('skillBattle', SKILL_BATTLE),
 ]

@@ -206,6 +206,7 @@ describe('顔ぶれを選ぶ窓の並べ方と、仲間の一覧（D8）', () =>
     favorite: 'ikimono',
     skill: 'double',
     evolved: false,
+    tier: 1,
     picked: false,
     bond: 1,
     recommended,
@@ -295,8 +296,8 @@ describe('仲よしの段（いその指摘：何が強くなったか分から�
   it('★2 は型の効き目を数字で見せ、届いたか・あと何回かを出す', () => {
     const kinokon = ctx.index.monsterById.get('kinokon-forest')
     if (kinokon === undefined) throw new Error('キノコンがいない')
-    const { cooldown } = BALANCE.party.skills.double
-    const steps = bondSteps(kinokon, 1, BALANCE.bond.star2Visits, ctx)
+    const { cooldown } = BALANCE.party.skills.double.tiers[0]
+    const steps = bondSteps(kinokon, 1, 1, BALANCE.bond.star2Visits, ctx)
     expect(steps.map((s) => [s.star, s.reached, s.left])).toEqual([
       [1, true, null],
       [2, true, null],

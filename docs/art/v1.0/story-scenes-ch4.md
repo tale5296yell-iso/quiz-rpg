@@ -23,16 +23,16 @@ Image 2 = the island king, a big, cheerful triceratops with flowers and fruit on
 Image 3 = use only the brown traveler's hat with the red band and the feather that the woman is holding (shape and color). Ignore the woman, the whistle and the book. The child drew this hat.
 
 THE MOMENT
-A big, gentle triceratops has kept a child's drawing as its treasure for a year. Now it carefully pushes the drawing toward the child with the tip of its nose. The picture is what the child sees, looking down at the drawing.
+A big, gentle triceratops has kept a child's drawing as its treasure for a year, hidden among the flowers of its frill. Now it has lowered a big green leaf with the drawing on it, and gently holds it out to the child. The picture is what the child sees, looking down at the drawing.
 
 CAMERA
 The child's eye level, a little above a low flat stone, looking down at it at a gentle angle.
 
 THE DRAWING
-In the center, lying on a large fresh green leaf on the flat stone, is one sheet of slightly wrinkled, cream-colored paper, a little faded and softened at the corners from being kept a long time. On it is a small child's crayon drawing: a smiling tall man, drawn with wobbly lines, wearing a very big hat (the hat from image 3), holding the hand of a tiny child; a round yellow sun in the corner and a green line of grass. The man's face is only a simple smiling child's doodle. In the lower right corner of the paper, in big, uneven child's handwriting, the hiragana いそ. The crayon colors are bright and waxy, with visible crayon texture and lines going outside the shapes.
+In the center, lying on a large fresh green leaf on the flat stone, is one sheet of slightly wrinkled, cream-colored paper, a little faded and softened at the corners from being kept a long time. On it is a small child's crayon drawing: a smiling tall man, drawn with wobbly lines, wearing a very big hat (the hat from image 3), holding the hand of a tiny stick-figure child with no details; a round yellow sun in the corner and a green line of grass. The man's face is only a simple smiling child's doodle. In the lower right corner of the paper, in big, uneven child's handwriting, the hiragana いそ. The crayon colors are bright and waxy, with visible crayon texture and lines going outside the shapes.
 
 THE KING
-From the top edge of the picture, only the tip of the triceratops' orange nose and its front horn come in, gently touching the upper edge of the paper. A few small flower petals from its frill have fallen on the leaf.
+From the top edge of the picture, only the rounded, beak-like tip of the triceratops' orange snout comes in, gently nudging the stem of the leaf (not the paper). Its horns stay clear of the paper and never touch or pierce it. A few small flower petals from its frill have fallen on the leaf.
 
 LIGHT AND COLOR
 Warm afternoon sunlight through palm leaves, soft dappled shadows on the stone. The paper and the crayon colors are the brightest things in the picture.

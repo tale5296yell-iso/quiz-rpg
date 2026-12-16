@@ -50,11 +50,13 @@ async function measureScene(page: Page, name: string): Promise<void> {
 
 /**
  * 窓の文字送りが終わるまで待つ（最後の1字の出る動きが終わったら）。1文ごとに改行するので、3行の窓は
- * TYPED_MS より長くかかることがある。途中で押すと「残りを全部出す」になり、1窓に2回押すことになる
+ * TYPED_MS より長くかかることがある。暗い画面に浮かぶ文も、浮かび終わるまで待つ（章の終わりの「次の朝の出発」は、
+ * 絵だけの間と暗がりへ替わる間の後に出るので、前の窓から TYPED_MS では まだ浮かんでいる途中のことがある）。
+ * 途中で押すと「残りを全部出す」になり、1窓に2回押すことになる
  */
 async function typed(page: Page): Promise<void> {
   await page.waitForFunction(() => {
-    const last = [...document.querySelectorAll('.st-text .type-ch')].at(-1)
+    const last = [...document.querySelectorAll('.st-text .type-ch, .st-card-text')].at(-1)
     return last === undefined || last.getAnimations().every((a) => a.playState === 'finished')
   })
 }

@@ -8,7 +8,7 @@
 | 順 | 絵 | 使う所 | 保存名 | 添付する見本 |
 |---|---|---|---|---|
 | 1 | H いその絵（**済み**。3回目で採用。帽子は頼んだほど大きくならなかったが、子どもが大げさに描いた形に見えるので採用） | 4章 ぬしとの初めての話（トロピケラが差し出す） | `story-iso-drawing` | `bg-battle-fruit-lair.jpg`・`kabaron-v2.jpg`・`prologue-4.jpg` |
-| 2 | J 島の夕暮れ | 4章の終わり（手紙を読む） | `story-island-dusk` | `field-fruit-1.jpg`・`story-desert-night.jpg` |
+| 2 | J 島の夕暮れ（**済み**。1回目で採用。空は日が沈んだ直後の青が多いので、文を「空の すそと 海が、だいだい色に」に合わせた） | 4章の終わり（手紙を読む） | `story-island-dusk` | `field-fruit-1.jpg`・`story-desert-night.jpg` |
 
 ## 1. H いその絵（`story-iso-drawing`）
 

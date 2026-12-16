@@ -217,7 +217,7 @@
     },
     {
       "name": "world-map-1",
-      "raw": "map-world-v03-1.jpeg",
+      "raw": "map-world-v03-1-seam.jpeg",
       "widths": [
         1530,
         960
@@ -225,7 +225,7 @@
     },
     {
       "name": "world-map-2",
-      "raw": "map-world-v03-2.jpeg",
+      "raw": "map-world-v03-2-seam.jpeg",
       "widths": [
         1530,
         960

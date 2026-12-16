@@ -10,6 +10,7 @@ import {
   choose,
   enter,
   runOf,
+  tryAct,
   veteran,
 } from '../../../tests/fixtures/play.ts'
 import type { Save } from '../../data/saveSchema.ts'
@@ -17,10 +18,12 @@ import type { Monster } from '../../data/schema.ts'
 import { BALANCE as REAL_BALANCE } from '../../game/balance.ts'
 import { createGameContext, type GameContext } from '../../game/context.ts'
 import { companionInfo, tierValue } from '../../game/party.ts'
+import { canCast } from '../../game/spells.ts'
+import { BATTLE } from '../../text/battle.ts'
 import { say } from '../../text/entry.ts'
 import { SKILL_BATTLE } from '../../text/partySkills.ts'
 import { buildTimeline } from '../effects/timeline.ts'
-import { battleView, chainBonusOf, enduredIds } from './battleView.ts'
+import { battleView, chainBonusOf, enduredIds, soupIsWorthIt, UI_TIP } from './battleView.ts'
 
 const BALANCE = { ...REAL_BALANCE, enemyDamageSpread: 0 }
 const KINOKON = 'kinokon-forest'
@@ -80,6 +83,28 @@ describe('れんけい の候補の札の「＋N」（計画レビュー G3）',
     const fainted = withMembers(used, { [MOKOMOKO]: 0 })
     expect(chainBonusOf(runOf(fainted), battleOf(fainted), 'tabemono', c)).toBe(1)
   })
+
+  it('どの候補にも得意が合う子がいなければ、効き目が無いので押せない（理由を出す）', () => {
+    const save = battleWith(c)
+    const none = {
+      ...save,
+      run: {
+        ...runOf(save),
+        battle: {
+          ...battleOf(save),
+          genreOptions: [{ genre: 'rika' as const }, { genre: 'rekishi' as const }],
+        },
+      },
+    }
+    const m = battleView(none, c)?.members.find((x) => x.id === KINOKON)
+    expect(m?.usable).toBe(false)
+    expect(m?.reason).toBe(say(BATTLE.reasonNoEffect))
+    expect(tryAct(none, { type: 'useSkill', companionId: KINOKON }, c)).toBe(none)
+  })
+
+  it('札の文は「れんけい ＋N」（得意の +1 と見分ける）', () => {
+    expect(say(SKILL_BATTLE.chainBonus, { n: 2 })).toBe('れんけい ＋2')
+  })
 })
 
 describe('ふんばり の札・理由・「ふんばった！」', () => {
@@ -93,21 +118,75 @@ describe('ふんばり の札・理由・「ふんばった！」', () => {
     )
   })
 
-  it('使った子の顔は「ふんばり中」。HP 1 で残った子に「ふんばった！」の cue', () => {
+  it('ふんばり が効いているターンは、気絶していない全員が「ふんばり中」。HP 0 になるはずの子に「ふんばった！」の cue', () => {
     const low = withMembers(battleWith(c, [KINOKON, MOKOMOKO]), { [KINOKON]: 1, [MOKOMOKO]: 1 })
     const used = act(low, { type: 'useSkill', companionId: KINOKON }, c)
-    expect(battleView(used, c)?.members.find((m) => m.id === KINOKON)?.state).toBe('enduring')
+    expect(battleView(used, c)?.members.map((m) => m.state)).toEqual(['enduring', 'enduring'])
     const asked = choose(used, c)
     const hit = answerWrong(asked, c)
     const attack = hit.events.find((e) => e.type === 'enemyAttack')
     if (attack?.type !== 'enemyAttack') throw new Error('敵の攻撃がない')
-    const ids = enduredIds(battleOf(asked), attack.hits, c)
+    const ids = enduredIds(battleOf(asked), runOf(asked).members, attack.hits, c)
     expect(ids.length).toBeGreaterThan(0)
     expect(ids).toEqual(attack.hits.map((h) => h.targetId))
-    expect(enduredIds(null, attack.hits, c)).toEqual([])
+    expect(enduredIds(null, runOf(asked).members, attack.hits, c)).toEqual([])
     const cues = buildTimeline(asked, hit, c)
     expect(cues.filter((q) => q.kind === 'endured')).toHaveLength(ids.length)
     expect(cues.some((q) => q.kind === 'fainted')).toBe(false)
+  })
+})
+
+describe('「ふんばった！」は、ふんばり が無ければ HP 0 になった子だけ', () => {
+  const c = ctxWith({ [KINOKON]: { skill: 'endure' } })
+  it('HP 3 の子が 2 受けて 1 で残っても出さない。3 受けて 1 で残ったら出す', () => {
+    const low = withMembers(battleWith(c, [KINOKON, MOKOMOKO]), { [KINOKON]: 1 })
+    const battle = battleOf(act(low, { type: 'useSkill', companionId: KINOKON }, c))
+    const before = [{ id: MOKOMOKO, hp: 3 }]
+    expect(enduredIds(battle, before, [{ targetId: MOKOMOKO, damage: 2, hpAfter: 1 }], c)).toEqual(
+      [],
+    )
+    expect(enduredIds(battle, before, [{ targetId: MOKOMOKO, damage: 3, hpAfter: 1 }], c)).toEqual([
+      MOKOMOKO,
+    ])
+  })
+
+  it('2匹目の ふんばり は「もう ふんばって いる」で押せない', () => {
+    const two = ctxWith({ [KINOKON]: { skill: 'endure' }, [MOKOMOKO]: { skill: 'endure' } })
+    const low = withMembers(battleWith(two, [KINOKON, MOKOMOKO]), { [KINOKON]: 1, [MOKOMOKO]: 1 })
+    const used = act(low, { type: 'useSkill', companionId: KINOKON }, two)
+    expect(battleView(used, two)?.members.find((m) => m.id === MOKOMOKO)?.reason).toBe(
+      say(SKILL_BATTLE.reasonEnduring),
+    )
+  })
+})
+
+describe('あったか スープ の はじめての案内（効き目が大きいときだけ）', () => {
+  const c = ctxWith({})
+  const learnedWith = (hp: number): Save => {
+    const base = battleWith(c)
+    return withMembers(
+      {
+        ...base,
+        progress: { ...base.progress, clearedAreaIds: ['a', 'b', 'c', 'd', 'e'] },
+        // みやぶる の案内は先に出るので、見た後にする
+        tutorial: {
+          ...base.tutorial,
+          seenTips: [...base.tutorial.seenTips, UI_TIP.spellHint('miyaburu')],
+        },
+      },
+      { [DONGURI]: hp },
+    )
+  }
+  const max = companionInfo(learnedWith(1), DONGURI, c)?.maxHp ?? 0
+
+  it('少し減っただけなら出さない（押すことは できる）。最大の半分以下なら出す', () => {
+    const little = learnedWith(max - 1)
+    expect(canCast(little, 'attakasupu', c)).toBe(true)
+    expect(soupIsWorthIt(little, c)).toBe(false)
+    expect(battleView(little, c)?.bubble?.id).not.toBe('spellHintAttakasupu')
+    const half = learnedWith(Math.floor(max / 2))
+    expect(soupIsWorthIt(half, c)).toBe(true)
+    expect(battleView(half, c)?.bubble?.id).toBe('spellHintAttakasupu')
   })
 })
 

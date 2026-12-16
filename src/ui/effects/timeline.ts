@@ -419,7 +419,7 @@ export function buildTimeline(prev: Save | null, next: Save, ctx: GameContext): 
           if (hit.fainted) push('fainted', say(BATTLE.fainted, { name: nameOf(hit.targetId) }))
         }
         // ふんばり で HP 1 で残った子（M24 の D2。判断は battleView の enduredIds）
-        for (const id of enduredIds(prevBattle, event.hits, ctx)) {
+        for (const id of enduredIds(prevBattle, prevRun?.members ?? [], event.hits, ctx)) {
           push('endured', say(SKILL_BATTLE.endured, { name: nameOf(id) }), 'flash')
         }
         break

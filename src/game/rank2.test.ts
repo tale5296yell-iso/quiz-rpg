@@ -19,14 +19,16 @@ import type { Area, Monster } from '../data/schema.ts'
 import { at } from './array.ts'
 import { BALANCE as REAL_BALANCE } from './balance.ts'
 import { createGameContext, type GameContext } from './context.ts'
-import { bondCooldown, companionInfo, skillCooldown, star2Kind, tierValue } from './party.ts'
-import { skillStatus } from './skills.ts'
 import {
-  COMPANION_SKILL_IDS,
-  type CompanionSkillId,
-  type GenreId,
-  TIERED_SKILL_IDS,
-} from './types.ts'
+  bondCooldown,
+  companionInfo,
+  isTieredSkill,
+  skillCooldown,
+  star2Kind,
+  tierValue,
+} from './party.ts'
+import { skillStatus } from './skills.ts'
+import { COMPANION_SKILL_IDS, type GenreId, TIERED_SKILL_IDS } from './types.ts'
 
 // 敵の攻撃の ゆれは 0（量を決まった値で確かめる）
 const BALANCE = { ...REAL_BALANCE, enemyDamageSpread: 0 }
@@ -242,8 +244,8 @@ describe('スキルの段の表（M24 の D3・計画レビュー G1）', () => 
     const ranks = BALANCE.party.rankHpBonus.map((_b, i) => i + 1)
     const active = COMPANION_SKILL_IDS.filter((s) => s !== 'shards' && s !== 'expUp')
     for (const skill of active) {
-      const tiered = (TIERED_SKILL_IDS as readonly CompanionSkillId[]).includes(skill)
-      const first = tiered ? skills[skill as (typeof TIERED_SKILL_IDS)[number]].fromTier : 1
+      const tiered = isTieredSkill(skill)
+      const first = isTieredSkill(skill) ? skills[skill].fromTier : 1
       for (const rank of ranks.filter((r) => !tiered || r >= first)) {
         if (star2Kind(skill, rank, BALANCE) !== 'cooldown') continue
         // ランクの型は段 rank と rank＋1、ぬしの技は段1（進化前）と段2（進化）
@@ -266,9 +268,24 @@ describe('れんけい（chain。M24 の D2）', () => {
   })
   const party = [KINOKON, MOKOMOKO, DONGURI]
   const cap = tierValue(skills.chain, 1).cap
+  /** 候補に、得意が合う子のいる ジャンル（たべもの）を入れる */
+  const chainReady = (save: Save): Save =>
+    withBattle(save, { genreOptions: [{ genre: 'tabemono' }, { genre: 'rika' }] })
+
+  it('どの候補にも得意が合う子がいなければ、効き目が無いので押せない（M24 の実装レビュー）', () => {
+    const none = withBattle(battleWith(party, c), {
+      genreOptions: [{ genre: 'rika' }, { genre: 'rekishi' }],
+    })
+    expect(skillStatus(none, KINOKON, c)).toEqual({ usable: false, reason: 'noEffect' })
+    expect(tryAct(none, { type: 'useSkill', companionId: KINOKON }, c)).toBe(none)
+  })
 
   it('ため の枠に入る（power は段の上限）。ため の枠が埋まっていれば押せない', () => {
-    const used = act(battleWith(party, c), { type: 'useSkill', companionId: KINOKON }, c)
+    const used = act(
+      chainReady(battleWith(party, c)),
+      { type: 'useSkill', companionId: KINOKON },
+      c,
+    )
     expect(used.events).toEqual([{ type: 'companionSkill', companionId: KINOKON, skill: 'chain' }])
     expect(battleOf(used).prepared).toEqual({
       kind: 'chain',
@@ -281,12 +298,16 @@ describe('れんけい（chain。M24 の D2）', () => {
       [KINOKON]: { skill: 'chain' },
       [MOKOMOKO]: { skill: 'chain', favorite: 'tabemono' },
     })
-    const filled = act(battleWith(party, other), { type: 'useSkill', companionId: KINOKON }, other)
+    const filled = act(
+      chainReady(battleWith(party, other)),
+      { type: 'useSkill', companionId: KINOKON },
+      other,
+    )
     expect(skillStatus(filled, MOKOMOKO, other)).toEqual({ usable: false, reason: 'slot' })
   })
 
   it('正解で、答えたジャンルが得意な仲間の数だけ（上限まで）攻撃した全員に足す。合う子が 0 なら ＋0 で消える', () => {
-    const base = battleWith(party, c)
+    const base = chainReady(battleWith(party, c))
     const used = act(base, { type: 'useSkill', companionId: KINOKON }, c)
     const plain = answerRight(chooseOnly(base, 'tabemono', c), c)
     const hit = answerRight(chooseOnly(used, 'tabemono', c), c)
@@ -305,7 +326,11 @@ describe('れんけい（chain。M24 の D2）', () => {
   })
 
   it('まちがえたら消える', () => {
-    const used = act(battleWith(party, c), { type: 'useSkill', companionId: KINOKON }, c)
+    const used = act(
+      chainReady(battleWith(party, c)),
+      { type: 'useSkill', companionId: KINOKON },
+      c,
+    )
     const lost = answerWrong(chooseOnly(used, 'tabemono', c), c)
     expect(lost.events).toContainEqual({ type: 'preparedLost', prepared: 'chain' })
     expect(battleOf(lost).prepared).toBeNull()

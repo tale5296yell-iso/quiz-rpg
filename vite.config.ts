@@ -70,6 +70,8 @@ export default defineConfig(({ mode }) => ({
           groups: [
             { name: 'react', test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/ },
             { name: 'vendor', test: /node_modules[\\/](dexie|zod)[\\/]/ },
+            // ゲームのロジック（M24 で仲間の仕組みが増え、入口のチャンクが 500kB を越えたため分けた）
+            { name: 'game', test: /src[\\/]game[\\/]/ },
           ],
         },
       },

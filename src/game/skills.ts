@@ -35,6 +35,8 @@ export type SkillBlock =
   | 'noAttack'
   /** ふんばり：だれも次の攻撃で HP 0 になりえない（M24 の D2・計画レビュー G2） */
   | 'safe'
+  /** ふんばり：このターンに もう ふんばっている（ほかの子が使った。M24 の実装レビュー） */
+  | 'enduring'
   /** いろりばた：気絶している子がいない（M24 の D2） */
   | 'noneFainted'
   | 'tutorial'
@@ -75,7 +77,12 @@ export function skillStatus(save: Save, companionId: string, ctx: GameContext): 
     case 'chain':
       // ため は ジャンル選択のときだけ（問題を見てから強い問題にだけ乗せる使い方をさせない）
       if (!inSelect) return { usable: false, reason: 'phase' }
-      return battle.prepared === null ? { usable: true } : { usable: false, reason: 'slot' }
+      if (battle.prepared !== null) return { usable: false, reason: 'slot' }
+      // れんけい は、得意が合う仲間のいる候補が1つも無ければ効き目が無い（M24 の実装レビュー）
+      if (skill === 'chain' && !chainHasMatch(run, battle, ctx)) {
+        return { usable: false, reason: 'noEffect' }
+      }
+      return { usable: true }
     case 'favoriteCall':
     case 'favoriteStar':
       if (!inSelect) return { usable: false, reason: 'phase' }
@@ -131,6 +138,12 @@ export function reviveTargets(run: RunState): string[] {
   return run.members.filter(isFainted).map((m) => m.id)
 }
 
+/** れんけい：今の ジャンルの候補の どれかに、得意が合う 気絶していない仲間がいる（M24 の実装レビュー） */
+export function chainHasMatch(run: RunState, battle: BattleState, ctx: GameContext): boolean {
+  const favorites = activeFavorites(run.members, ctx)
+  return battle.genreOptions.some((o) => favorites.includes(o.genre))
+}
+
 /** このターンに ふんばり を使った子がいる（敵の番で HP の下限を 1 にする。新しい欄なし。M24 の D2） */
 export function isEnduring(battle: BattleState, ctx: GameContext): boolean {
   return battle.skillUsers.some((id) => ctx.index.monsterById.get(id)?.skill === 'endure')
@@ -139,20 +152,22 @@ export function isEnduring(battle: BattleState, ctx: GameContext): boolean {
 /**
  * ふんばり を押して効き目があるか（M24 の D2・計画レビュー G2・E推1）。
  * - noAttack：次の敵の番は ちからを ためる（攻撃しない）
- * - safe：だれも次の攻撃で HP 0 になりえない（たてが立っている・もう ふんばっている も含む）。
+ * - enduring：このターンに もう ふんばっている
+ * - safe：だれも次の攻撃で HP 0 になりえない（たてが立っている も含む）。
  *   全体攻撃・ためた後の つよい攻撃・ゆれの最大で数える。かばう が立っていれば、その子が受ける分で数える
  */
 export function endureNeed(
   run: RunState,
   battle: BattleState,
   ctx: GameContext,
-): 'ok' | 'noAttack' | 'safe' {
+): 'ok' | 'noAttack' | 'safe' | 'enduring' {
   const { balance } = ctx
   const monster = ctx.index.monsterById.get(battle.monsterId)
   if (monster === undefined) return 'safe'
   const turn = battle.enemyTurns + 1
   if (isChargeTurn(monster, turn, battle.charging, balance)) return 'noAttack'
-  if (battle.shield || isEnduring(battle, ctx)) return 'safe'
+  if (isEnduring(battle, ctx)) return 'enduring'
+  if (battle.shield) return 'safe'
   const active = activeMembers(run.members)
   if (active.length === 0) return 'safe'
   const attack = enemyStats(monster, battle.difficulty, balance).attack

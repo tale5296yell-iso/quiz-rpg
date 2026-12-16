@@ -90,6 +90,25 @@ jobs:
           # command は空白で区切られ、引用符は効かない。値に空白を入れない
           command: versions upload --preview-alias pr-${{ github.event.pull_request.number }} --message pr-${{ github.event.pull_request.number }}-${{ github.event.pull_request.head.sha }} ${{ env.WRANGLER_ENV != '' && format('--env {0}', env.WRANGLER_ENV) || '' }}
 
+      # 開発用パネル入りの物語の版（`?debug` で前のエリアをクリア済みにでき、`/?story` で全部の文と手紙を読める）。
+      # 4章から先を最初から遊ばずに確かめるため（M24、いその依頼 2026-12-16）。本番のビルドの版は上で上げてある
+      - name: 開発用パネル入りの版を作る
+        if: steps.secrets.outputs.ok == 'true'
+        run: |
+          set -euo pipefail
+          NODE_ENV=development pnpm build:story
+          rm -rf dist
+          mv dist-story dist
+
+      - name: 開発用パネル入りの版を上げる
+        if: steps.secrets.outputs.ok == 'true'
+        id: upload_dev
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: versions upload --preview-alias pr-${{ github.event.pull_request.number }}-dev --message pr-${{ github.event.pull_request.number }}-dev-${{ github.event.pull_request.head.sha }} ${{ env.WRANGLER_ENV != '' && format('--env {0}', env.WRANGLER_ENV) || '' }}
+
       - name: URL を PR に書く
         if: steps.secrets.outputs.ok == 'true'
         env:
@@ -107,11 +126,13 @@ jobs:
           worker=$(grep -oE 'Uploaded [a-z0-9-]+ \(' <<<"$OUT" | head -n1 | awk '{print $2}' || true)
           sub=$(cf workers/subdomain | jq -r '.result.subdomain // empty' || true)
           note=""
+          dev_url="（組み立てられなかった）"
           if [ -z "$worker" ] || [ -z "$sub" ]; then
             url="（組み立てられなかった。Actions のログを見る）"
             printf '%s\n' "$OUT"
           else
             url="https://pr-${PR}-${worker}.${sub}.workers.dev"
+            dev_url="https://pr-${PR}-dev-${worker}.${sub}.workers.dev"
             # 仮公開の URL が Worker で有効か（wrangler.jsonc の preview_urls は、本番の公開をするまで効かない）
             enabled=$(cf "workers/scripts/$worker/subdomain" | jq -r '.result.previews_enabled // empty' || true)
             code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$url" || true)
@@ -121,7 +142,7 @@ jobs:
             fi
           fi
           marker='<!-- dev-kit:preview -->'
-          body=$(printf '%s\n**仮公開**：%s%s\n\n版：`%s`（%s に更新）。本番は変わっていない。スマホでも開ける。' "$marker" "$url" "$note" "${SHA:0:7}" "$(TZ=Asia/Tokyo date '+%m/%d %H:%M')")
+          body=$(printf '%s\n**仮公開**：%s%s\n\n**開発用パネル入り**（`?debug` を付けて開くと、前のエリアをクリア済みにしたり経験値を足したりできる。`/?story` で物語の全部の文と手紙）：%s\n\n版：`%s`（%s に更新）。本番は変わっていない。スマホでも開ける。' "$marker" "$url" "$note" "$dev_url" "${SHA:0:7}" "$(TZ=Asia/Tokyo date '+%m/%d %H:%M')")
           # 前に書いたコメントがあれば書き換える（REST だけを使う）
           id=$(gh api "repos/$REPO/issues/$PR/comments?per_page=100" --jq "[.[] | select(.body | startswith(\"$marker\"))][0].id // empty")
           if [ -n "$id" ]; then gh api -X PATCH "repos/$REPO/issues/comments/$id" -f body="$body" >/dev/null

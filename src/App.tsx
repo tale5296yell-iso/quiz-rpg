@@ -86,6 +86,11 @@ const ArtGallery = import.meta.env.DEV ? lazy(() => import('./dev/ArtGallery.tsx
 
 /** 物語（M22 の D1）。物語を入れた版（本番のビルドも。Q7）だけ読む。印が空の版（開発サーバー・e2e 用）では、チャンクごと消える */
 const loadStory = import.meta.env.VITE_STORY ? () => import('./story/index.tsx') : null
+/** 仮公開の開発用の版のタイトル画面の近道（?debug・?story を押して開く。開発ビルドで、物語を入れた版だけ） */
+const DevTitleLinks =
+  import.meta.env.DEV && import.meta.env.VITE_STORY
+    ? lazy(() => import('./dev/DevTitleLinks.tsx'))
+    : null
 /** 物語の文の確認の画面（?story。開発ビルドで、物語を入れた版だけ） */
 const StoryGallery =
   import.meta.env.DEV && import.meta.env.VITE_STORY
@@ -596,6 +601,11 @@ export function App() {
       {StoryGallery !== null && dev.story && ctx !== null ? (
         <Suspense fallback={null}>
           <StoryGallery ctx={ctx} />
+        </Suspense>
+      ) : null}
+      {DevTitleLinks !== null && screen === 'title' && !dev.debug && !dev.story && !dev.art ? (
+        <Suspense fallback={null}>
+          <DevTitleLinks />
         </Suspense>
       ) : null}
       {DebugPanel !== null && dev.debug ? (

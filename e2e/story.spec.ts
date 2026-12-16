@@ -220,8 +220,12 @@ test('物語の通し：プロローグから森のぬしと手紙まで', async
   await page.locator('.lt-foot .cbtn').click()
   await expect(page.locator('.lt-desk')).toHaveCount(0)
   const letterAt = FOREST?.ending.findIndex((p) => p.show === 'letter') ?? -1
+  const after = FOREST?.ending.slice(letterAt + 1) ?? []
+  // 途中の「絵が色に消える間」（文のない場面）は、押して進めるので1つと数える。最後の間は時間で閉じる
+  // （章の終わりの後に、次の朝の出発の暗い画面がある。M24 の いその提案 2026-12-16）
+  const veils = after.filter((p, i) => p.lines.length === 0 && i < after.length - 1).length
   expect(await readScene(page, 'ending', '14-ending')).toBe(
-    FOREST?.ending.slice(letterAt).flatMap((p) => p.lines).length,
+    after.flatMap((p) => p.lines).length + veils,
   )
   await settle(page)
   await expect(page.locator('.sheetm')).toContainText('つなげる')

@@ -56,7 +56,7 @@ export const CATCHPHRASE: Readonly<Record<string, TextEntry>> = {
   hanadori: t('bubble', 'つかまえて みて！ ……ほら、もう こっちだよ'),
   kabaron: t('bubble', 'わっはっは！ {笑|わら}えば {島|しま}じゅうが {明|あか}るく なるぞ'),
   yukikko: t('bubble', '{雪玉|ゆきだま}、もっと {大|おお}きく するんだ！ {手|て}つだって！'),
-  minotanu: t('bubble', 'かさの {上|うえ}に {雪|ゆき}が つもっちゃった。はらって くれる？'),
+  minotanu: t('bubble', 'この みのを {着|き}てれば、{雪|ゆき}の {日|ひ}も へっちゃらさ'),
   yuzaru: t('bubble', '{湯|ゆ}に つかると、{頭|あたま}の {中|なか}まで ぽかぽか するよ'),
   fuyubane: t('bubble', 'ちりん、ちりん。この {音|おと}が したら、ぼくだよ'),
   yamaneru: t('bubble', 'むにゃ……あと 5{分|ふん}だけ……'),

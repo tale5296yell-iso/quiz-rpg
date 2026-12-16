@@ -632,10 +632,10 @@
         "name": "{雪|ゆき}の {村|むら}",
         "zakoCount": 4,
         "monsterIds": [
+          "yuzaru-snow",
           "fuyubane-snow",
           "yamaneru-snow",
-          "tsunoshika-snow",
-          "sorikuzuri-snow"
+          "tsunoshika-snow"
         ],
         "fields": ["snow-field-2"],
         "missions": [
@@ -657,10 +657,10 @@
         "name": "{湯|ゆ}けむりの {道|みち}",
         "zakoCount": 4,
         "monsterIds": [
+          "fuyubane-snow",
           "yamaneru-snow",
           "tsunoshika-snow",
-          "sorikuzuri-snow",
-          "mochiyaku-snow"
+          "sorikuzuri-snow"
         ],
         "fields": ["snow-field-2", "snow-field-3"],
         "missions": [
@@ -681,13 +681,12 @@
       },
       {
         "name": "{湯|ゆ}の {谷|たに}",
-        "zakoCount": 5,
+        "zakoCount": 4,
         "monsterIds": [
-          "fuyubane-snow",
+          "yamaneru-snow",
           "tsunoshika-snow",
           "sorikuzuri-snow",
-          "mochiyaku-snow",
-          "yukihyon-snow"
+          "mochiyaku-snow"
         ],
         "fields": ["snow-field-3"],
         "missions": [
@@ -700,15 +699,14 @@
           },
           {
             "kind": "quick",
-            "questions": 26
+            "questions": 21
           }
         ]
       },
       {
         "name": "{灯|あか}りの ともる {道|みち}",
-        "zakoCount": 5,
+        "zakoCount": 4,
         "monsterIds": [
-          "yamaneru-snow",
           "tsunoshika-snow",
           "sorikuzuri-snow",
           "mochiyaku-snow",
@@ -717,8 +715,8 @@
         "fields": ["snow-field-3", "snow-field-4"],
         "missions": [
           {
-            "kind": "weakness",
-            "count": 4
+            "kind": "variety",
+            "count": 5
           },
           {
             "kind": "skill",

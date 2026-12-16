@@ -1012,7 +1012,7 @@
     "hpType": "sturdy",
     "attackStyle": "slash",
     "art": { "emoji": "🛷", "image": "sorikuzuri" },
-    "description": "{赤|あか}い ひもを {体|からだ}に つけ、そりを ひくのが {仕事|しごと}。{力|ちから}くらべでは {負|ま}けない。"
+    "description": "{赤|あか}い ベルトを {体|からだ}に つけ、そりを ひくのが {仕事|しごと}。{力|ちから}くらべでは {負|ま}けない。"
   },
   {
     "id": "mochiyaku-snow",
@@ -1078,7 +1078,7 @@
     "hpType": "frail",
     "attackStyle": "light",
     "art": { "emoji": "🐇", "image": "ginmimi" },
-    "description": "{耳|みみ}の {先|さき}で {氷|こおり}の かけらが {光|ひか}る、{銀色|ぎんいろ}の ウサギ。めったに {姿|すがた}を {見|み}せない。"
+    "description": "{耳|みみ}の {先|さき}で {氷|こおり}の かけらが {光|ひか}る、{白|しろ}い ウサギ。めったに {姿|すがた}を {見|み}せない。"
   },
   {
     "id": "training1-snow",

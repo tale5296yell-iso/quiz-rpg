@@ -29,6 +29,7 @@ import {
   healAmount,
   learnedSpellsOf,
   shieldAdvised,
+  soupTarget,
   spellCooldownOf,
 } from '../../game/spells.ts'
 import { isRareMonster, isStageClearScene, runHasBoss } from '../../game/stages.ts'
@@ -298,6 +299,8 @@ function skillReason(block: SkillBlock, skill: CompanionSkillId, cooldown: numbe
       return say(SKILL_BATTLE.reasonNoAttack)
     case 'safe':
       return say(SKILL_BATTLE.reasonSafe)
+    case 'enduring':
+      return say(SKILL_BATTLE.reasonEnduring)
     case 'noneFainted':
       return say(SKILL_BATTLE.reasonNoneFainted)
     case 'phase':
@@ -308,6 +311,17 @@ function skillReason(block: SkillBlock, skill: CompanionSkillId, cooldown: numbe
     case 'tutorial':
       return say(BATTLE.reasonNotNow)
   }
+}
+
+/**
+ * あったか スープ の効き目が大きいか（案内を出す条件。M24 の実装レビュー）：回復する子の HP が最大の半分以下か、
+ * 次の攻撃で倒れうる（dangerMemberIds）とき
+ */
+export function soupIsWorthIt(save: Save, ctx: GameContext): boolean {
+  const target = soupTarget(save, ctx)
+  if (target === null) return false
+  const hp = target.maxHp - target.healed
+  return hp * 2 <= target.maxHp || dangerMemberIds(save, ctx).includes(target.id)
 }
 
 /** いやしが むだなく効く HP の子がいるか（回復量の分だけ減っている。4.13 のいやしの説明と同じ考え方） */
@@ -474,17 +488,29 @@ function bubbleOf(
   }
 
   // 4. 新しい いそ の スキルの案内（D26）
-  const hints: readonly { spell: SpellId; when: BattleState['phase']; id: BubbleId }[] = [
+  // あったか スープ は、効き目が大きいときだけ案内する（いやし の healIsWorthIt と同じ考え。M24 の実装レビュー）
+  const hints: readonly {
+    spell: SpellId
+    when: BattleState['phase']
+    id: BubbleId
+    worth?: () => boolean
+  }[] = [
     { spell: 'miyaburu', when: 'selectGenre', id: 'spellHintMiyaburu' },
     { spell: 'futatsukeshi', when: 'question', id: 'spellHintFutatsukeshi' },
     { spell: 'betsunomichi', when: 'question', id: 'spellHintBetsunomichi' },
-    { spell: 'attakasupu', when: 'selectGenre', id: 'spellHintAttakasupu' },
+    {
+      spell: 'attakasupu',
+      when: 'selectGenre',
+      id: 'spellHintAttakasupu',
+      worth: () => soupIsWorthIt(save, ctx),
+    },
   ]
-  for (const { spell, when, id } of hints) {
+  for (const { spell, when, id, worth } of hints) {
     const hint = SPELL_HINT[spell]
     const tipId = UI_TIP.spellHint(spell)
     if (hint === undefined || seen.includes(tipId) || !canCast(save, spell, ctx)) continue
     if (battle.phase !== when) continue
+    if (worth !== undefined && !worth()) continue
     return { bubble: bubble(id, say(hint), place, tipId), highlight: 'spells', glow: spell }
   }
   return { bubble: null, highlight: null }
@@ -527,15 +553,22 @@ export function chainBonusOf(
 
 /**
  * 敵の攻撃で「ふんばった！」を出す子（M24 の D2）：battle は攻撃の前の戦闘（その ターンに ふんばり を使っていたか）、
- * hits は enemyAttack の1匹ずつ。ふんばり が効いていて、HP 1 で残った子（顔ぶれに当たった順）
+ * before は攻撃の前の顔ぶれ（HP）、hits は enemyAttack の1匹ずつ。ふんばり が無ければ HP 0 になった
+ * （受けた量 ≧ 攻撃の前の HP）のに、HP 1 で残った子だけ（顔ぶれに当たった順。新しい欄は足さず、前の状態から出す）
  */
 export function enduredIds(
   battle: BattleState | null,
+  before: readonly { readonly id: string; readonly hp: number }[],
   hits: readonly { readonly targetId: string; readonly damage: number; readonly hpAfter: number }[],
   ctx: GameContext,
 ): string[] {
   if (battle === null || !isEnduring(battle, ctx)) return []
-  return hits.filter((h) => h.hpAfter === 1 && h.damage > 0).map((h) => h.targetId)
+  return hits
+    .filter((h) => {
+      const hp = before.find((m) => m.id === h.targetId)?.hp
+      return hp !== undefined && hp > 0 && h.hpAfter === 1 && h.damage >= hp
+    })
+    .map((h) => h.targetId)
 }
 
 /** 顔の欄（つれている順） */
@@ -546,6 +579,7 @@ function memberViews(
   ctx: GameContext,
 ): MemberView[] {
   const danger = dangerMemberIds(save, ctx)
+  const enduring = isEnduring(battle, ctx)
   return run.members.flatMap((m): MemberView[] => {
     const info = companionInfo(save, m.id, ctx)
     if (info === null) return []
@@ -553,16 +587,17 @@ function memberViews(
     const passive = isPassiveSkill(skill)
     const fainted = isFainted(m)
     const status = skillStatus(save, m.id, ctx)
+    // ふんばり が効いているターンは、気絶していない全員に「ふんばり中」（ため・かばう の子は その札。M24 の実装レビュー）
     const state: MemberView['state'] = fainted
       ? 'fainted'
-      : passive
-        ? 'passive'
-        : battle.prepared?.by === m.id
-          ? 'charged'
-          : battle.cover?.by === m.id
-            ? 'covering'
-            : skill === 'endure' && battle.skillUsers.includes(m.id)
-              ? 'enduring'
+      : battle.prepared?.by === m.id && !passive
+        ? 'charged'
+        : battle.cover?.by === m.id && !passive
+          ? 'covering'
+          : enduring
+            ? 'enduring'
+            : passive
+              ? 'passive'
               : m.cooldown > 0
                 ? 'wait'
                 : 'ready'

@@ -199,6 +199,6 @@ export const BOSS_SWEEP: Readonly<
   // ミケオンド（M25。開いた扇子と、ひもの付いた大きな鈴）
   mikeondo: {
     warn: t('bubble', '<monster>が {扇子|せんす}を ぱっと {広|ひろ}げた！'),
-    attack: t('bubble', '<monster>の {鈴|すず}ふり {大|おお}{踊|おど}り！'),
+    attack: t('bubble', '<monster>の {鈴|すず}{振|ふ}り {大|おお}{踊|おど}り！'),
   },
 }

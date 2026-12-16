@@ -1190,7 +1190,7 @@
     "hpType": "normal",
     "attackStyle": "water",
     "art": { "emoji": "🎣", "image": "sukuio" },
-    "description": "{木|き}の おけと ポイを {持|も}つ カワウソ。すくった {金魚|きんぎょ}を {大事|だいじ}に {抱|かか}えて いる。"
+    "description": "ポイを {持|も}つ カワウソ。すくった {金魚|きんぎょ}を {木|き}の おけに {入|い}れて、{大事|だいじ}に {抱|かか}える。"
   },
   {
     "id": "happinu-festival",
@@ -1206,7 +1206,7 @@
     "hpType": "normal",
     "attackStyle": "wind",
     "art": { "emoji": "🐕", "image": "happinu" },
-    "description": "{赤|あか}い はっぴに ねじり はちまき。うちわを {振|ふ}って、{大|おお}きな {声|こえ}で {祭|まつ}りを {盛|も}り{上|あ}げる。"
+    "description": "{赤|あか}い はっぴに ねじり {鉢巻|はちま}きの {子|こ}イヌ。うちわを {振|ふ}って {祭|まつ}りを {盛|も}り{上|あ}げる。"
   },
   {
     "id": "hanabiguma-festival",
@@ -1270,7 +1270,7 @@
     "hpType": "sturdy",
     "attackStyle": "strike",
     "art": { "emoji": "🐂", "image": "wasshoi" },
-    "description": "{金色|きんいろ}の おみこしを {担|かつ}ぐ、{大|おお}きな ウシ。かけ{声|ごえ}は {町|まち}じゅうに {響|ひび}く。"
+    "description": "{金色|きんいろ}の おみこしを {担|かつ}ぐ、{大|おお}きな ウシ。{掛|か}け{声|ごえ}は {町|まち}じゅうに {響|ひび}く。"
   },
   {
     "id": "mikeondo-festival",

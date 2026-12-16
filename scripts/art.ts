@@ -217,6 +217,13 @@ function clipSheet(
     return null
   }
   const lower = entry.clipXBelow
+  const height = keyed[0]?.height ?? 0
+  if (lower !== undefined && (lower[2] > width || lower[0] >= height)) {
+    out.errors.push(
+      `clipXBelow [${lower.join(', ')}] が元の絵（${width}×${height}）の外に出ています`,
+    )
+    return null
+  }
   const below =
     lower === undefined ? undefined : { y: lower[0], range: [lower[1], lower[2]] as const }
   for (const [i, image] of keyed.entries()) {

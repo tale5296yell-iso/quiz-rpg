@@ -90,7 +90,7 @@
           "nossori-forest",
           "fukuron-forest"
         ],
-        "fields": ["forest-field-2", "forest-field-3"],
+        "fields": ["forest-field-3"],
         "missions": [
           {
             "kind": "combo",
@@ -116,7 +116,7 @@
           "fukuron-forest",
           "bunbun-forest"
         ],
-        "fields": ["forest-field-3", "forest-field-4"],
+        "fields": ["forest-field-4"],
         "missions": [
           {
             "kind": "combo",
@@ -234,7 +234,7 @@
           "yorupata-cave",
           "chouchin-cave"
         ],
-        "fields": ["cave-field-2", "cave-field-3"],
+        "fields": ["cave-field-3"],
         "missions": [
           {
             "kind": "combo",
@@ -259,7 +259,7 @@
           "chouchin-cave",
           "amefura-cave"
         ],
-        "fields": ["cave-field-3", "cave-field-4"],
+        "fields": ["cave-field-4"],
         "missions": [
           {
             "kind": "combo",
@@ -326,7 +326,7 @@
           "nagamimi-ruins",
           "makimaki-ruins"
         ],
-        "fields": ["ruins-field-1", "ruins-field-2"],
+        "fields": ["ruins-field-2"],
         "missions": [
           {
             "kind": "combo",
@@ -377,7 +377,7 @@
           "sasorin-ruins",
           "sekizou-ruins"
         ],
-        "fields": ["ruins-field-2", "ruins-field-3"],
+        "fields": ["ruins-field-3"],
         "missions": [
           {
             "kind": "combo",
@@ -402,7 +402,7 @@
           "sekizou-ruins",
           "kobukobu-ruins"
         ],
-        "fields": ["ruins-field-3", "ruins-field-4"],
+        "fields": ["ruins-field-4"],
         "missions": [
           {
             "kind": "combo",

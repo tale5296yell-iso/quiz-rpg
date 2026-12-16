@@ -71,7 +71,7 @@ export const STORY_ART: Readonly<Record<StoryArt, StoryPicture>> = {
   windowMother: { url: windowMother, shows: ['mother'] },
   // 4章（M23。docs/art/v1.0/story-scenes-ch4.md）
   isoDrawing: { url: isoDrawing },
-  islandDusk: { url: islandDusk },
+  islandDusk: { url: islandDusk, rest: 'duskLow' },
   // 5章（M24）：いろりばたの絵は、いそが作るまで ぬしの部屋の絵（同じ部屋・昼）で代わりをする。
   // 文は、どちらの絵にもある物（開いた戸・降る雪・いろり）だけを言う
   snowHearth: { url: null, stand: snowLair },

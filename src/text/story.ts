@@ -111,7 +111,8 @@ export type StoryView =
   | 'desertLow'
   | 'desertUp'
   | 'drawingPaper'
-  | 'duskSky'
+  | 'duskLow'
+  | 'duskUp'
 
 /** 1枚の絵の上で続く会話。card は、暗い画面の真ん中に文だけ */
 export type StoryPage = {
@@ -2026,7 +2027,7 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
           iso('……{落|お}ちた。'),
           n('{砂|すな}の {上|うえ}に あおむけに なった まま、いそは {空|そら}を {見上|みあ}げた。'),
           at(
-            'duskSky',
+            'duskUp',
             n('{明|あか}るい {星|ほし}の となりに、{小|ちい}さな {星|ほし}が {光|ひか}って いる。'),
           ),
           iso('お{父|とう}さんに {会|あ}ったら、{言|い}う ことが また {増|ふ}えた。'),
@@ -2037,7 +2038,7 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
       },
       {
         art: 'islandDusk',
-        view: 'duskSky',
+        view: 'duskUp',
         quiet: true,
         sound: 'waves',
         show: 'black',

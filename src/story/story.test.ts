@@ -460,13 +460,14 @@ describe('絵への寄りと、話す人の顔（いその指摘 2026-12-14）',
     }
     expect(viewTransform('whole', { width: 393, height: 852 })).toBe('scale(1) translate(0%, 0%)')
   })
-  it('夜空は、拡大せずに目線だけを上げる（たき火・砂漠の夜。いその指摘 2026-12-14）', () => {
+  it('夜空は、拡大せずに目線だけを上げる（たき火・砂漠の夜・浜の夕暮れ。いその指摘 2026-12-14・16）', () => {
     expect(STORY_VIEWS.fireUp[0]).toBe(STORY_VIEWS.fireLow[0])
     expect(STORY_VIEWS.desertUp[0]).toBe(STORY_VIEWS.desertLow[0])
+    expect(STORY_VIEWS.duskUp[0]).toBe(STORY_VIEWS.duskLow[0])
     for (const screen of SCREENS) {
       const down = (view: StoryView) => viewAnchor(view, screen)[1]
-      expect([down('fireLow'), down('desertLow')]).toEqual([100, 100])
-      expect([down('fireUp'), down('desertUp')]).toEqual([0, 0])
+      expect([down('fireLow'), down('desertLow'), down('duskLow')]).toEqual([100, 100, 100])
+      expect([down('fireUp'), down('desertUp'), down('duskUp')]).toEqual([0, 0, 0])
     }
   })
   it('どの画面の大きさでも、狙う物が横の真ん中・窓より上に来る（笛。いその指摘 2026-12-14）', () => {

@@ -586,7 +586,6 @@ export const PROLOGUE: readonly StoryPage[] = [
 /** 絵の中に描いてある字（読み上げ用）。memo は、お父さんのメモ（2026-12-15 から Gemini が字まで描いた絵。いその決定） */
 export const ART_TEXT: Readonly<Partial<Record<StoryArt, string>>> = {
   memo: 'いそへ てっぺんで まってる お父さんより',
-  isoDrawing: 'いそ',
 }
 
 /** 最初の知恵比べ（キノコン）。飛ばせない */
@@ -1864,7 +1863,7 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
       },
       {
         ...iso(
-          'すみの、この がたがたの {字|じ}……。これ、{僕|ぼく}が {描|か}いた。うんと {小|ちい}さい ころに。',
+          'この {絵|え}……{覚|おぼ}えてる。これ、{僕|ぼく}が {描|か}いた。うんと {小|ちい}さい ころに。',
         ),
         art: 'isoDrawing',
       },

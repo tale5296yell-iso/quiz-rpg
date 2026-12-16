@@ -16,6 +16,7 @@
           "piyokoro-forest"
         ],
         "fields": ["forest-field-1"],
+        "guide": { "relaxed": 1, "normal": 1, "challenge": 1 },
         "missions": [
           {
             "kind": "weakness",
@@ -40,6 +41,7 @@
           "maimain-forest"
         ],
         "fields": ["forest-field-1", "forest-field-2"],
+        "guide": { "relaxed": 2, "normal": 2, "challenge": 2 },
         "missions": [
           {
             "kind": "variety",
@@ -66,6 +68,7 @@
           "donguri-forest"
         ],
         "fields": ["forest-field-2"],
+        "guide": { "relaxed": 2, "normal": 2, "challenge": 2 },
         "missions": [
           {
             "kind": "skill",
@@ -91,6 +94,7 @@
           "fukuron-forest"
         ],
         "fields": ["forest-field-3"],
+        "guide": { "relaxed": 3, "normal": 3, "challenge": 3 },
         "missions": [
           {
             "kind": "combo",
@@ -117,6 +121,7 @@
           "bunbun-forest"
         ],
         "fields": ["forest-field-4"],
+        "guide": { "relaxed": 6, "normal": 6, "challenge": 6 },
         "missions": [
           {
             "kind": "combo",
@@ -160,6 +165,7 @@
           "fugutto-cave"
         ],
         "fields": ["cave-field-1"],
+        "guide": { "relaxed": 6, "normal": 7, "challenge": 7 },
         "missions": [
           {
             "kind": "weakness",
@@ -184,6 +190,7 @@
           "pukapuka-cave"
         ],
         "fields": ["cave-field-1", "cave-field-2"],
+        "guide": { "relaxed": 7, "normal": 7, "challenge": 7 },
         "missions": [
           {
             "kind": "variety",
@@ -210,6 +217,7 @@
           "hasamin-cave"
         ],
         "fields": ["cave-field-2"],
+        "guide": { "relaxed": 7, "normal": 8, "challenge": 8 },
         "missions": [
           {
             "kind": "skill",
@@ -235,6 +243,7 @@
           "chouchin-cave"
         ],
         "fields": ["cave-field-3"],
+        "guide": { "relaxed": 8, "normal": 8, "challenge": 8 },
         "missions": [
           {
             "kind": "combo",
@@ -260,6 +269,7 @@
           "amefura-cave"
         ],
         "fields": ["cave-field-4"],
+        "guide": { "relaxed": 10, "normal": 10, "challenge": 10 },
         "missions": [
           {
             "kind": "combo",
@@ -303,6 +313,7 @@
           "korogashi-ruins"
         ],
         "fields": ["ruins-field-1"],
+        "guide": { "relaxed": 10, "normal": 11, "challenge": 11 },
         "missions": [
           {
             "kind": "keepHp"
@@ -327,6 +338,7 @@
           "makimaki-ruins"
         ],
         "fields": ["ruins-field-2"],
+        "guide": { "relaxed": 11, "normal": 11, "challenge": 11 },
         "missions": [
           {
             "kind": "combo",
@@ -352,6 +364,7 @@
           "tsubotto-ruins"
         ],
         "fields": ["ruins-field-2"],
+        "guide": { "relaxed": 11, "normal": 11, "challenge": 11 },
         "missions": [
           {
             "kind": "variety",
@@ -378,6 +391,7 @@
           "sekizou-ruins"
         ],
         "fields": ["ruins-field-3"],
+        "guide": { "relaxed": 11, "normal": 12, "challenge": 12 },
         "missions": [
           {
             "kind": "combo",
@@ -403,6 +417,7 @@
           "kobukobu-ruins"
         ],
         "fields": ["ruins-field-4"],
+        "guide": { "relaxed": 13, "normal": 13, "challenge": 13 },
         "missions": [
           {
             "kind": "combo",
@@ -445,6 +460,7 @@
           "momonja-fruit"
         ],
         "fields": ["fruit-field-1"],
+        "guide": { "relaxed": 13, "normal": 13, "challenge": 14 },
         "missions": [
           {
             "kind": "weakness",
@@ -469,6 +485,7 @@
           "paihari-fruit"
         ],
         "fields": ["fruit-field-1", "fruit-field-2"],
+        "guide": { "relaxed": 14, "normal": 14, "challenge": 14 },
         "missions": [
           {
             "kind": "variety",
@@ -494,6 +511,7 @@
           "suikame-fruit"
         ],
         "fields": ["fruit-field-2"],
+        "guide": { "relaxed": 14, "normal": 14, "challenge": 14 },
         "missions": [
           {
             "kind": "combo",
@@ -520,6 +538,7 @@
           "goringo-fruit"
         ],
         "fields": ["fruit-field-3"],
+        "guide": { "relaxed": 14, "normal": 14, "challenge": 14 },
         "missions": [
           {
             "kind": "variety",
@@ -544,6 +563,7 @@
           "oumun-fruit"
         ],
         "fields": ["fruit-field-4"],
+        "guide": { "relaxed": 15, "normal": 15, "challenge": 15 },
         "missions": [
           {
             "kind": "weakness",
@@ -588,6 +608,7 @@
           "fuyubane-snow"
         ],
         "fields": ["snow-field-1"],
+        "guide": { "relaxed": 15, "normal": 16, "challenge": 16 },
         "missions": [
           {
             "kind": "stars",
@@ -614,6 +635,7 @@
           "yamaneru-snow"
         ],
         "fields": ["snow-field-1", "snow-field-2"],
+        "guide": { "relaxed": 16, "normal": 16, "challenge": 16 },
         "missions": [
           {
             "kind": "skill",
@@ -638,6 +660,7 @@
           "tsunoshika-snow"
         ],
         "fields": ["snow-field-2"],
+        "guide": { "relaxed": 16, "normal": 16, "challenge": 16 },
         "missions": [
           {
             "kind": "weakness",
@@ -663,6 +686,7 @@
           "sorikuzuri-snow"
         ],
         "fields": ["snow-field-3"],
+        "guide": { "relaxed": 16, "normal": 16, "challenge": 16 },
         "missions": [
           {
             "kind": "variety",
@@ -689,6 +713,7 @@
           "mochiyaku-snow"
         ],
         "fields": ["snow-field-3"],
+        "guide": { "relaxed": 16, "normal": 17, "challenge": 17 },
         "missions": [
           {
             "kind": "keepHp"
@@ -713,6 +738,7 @@
           "yukihyon-snow"
         ],
         "fields": ["snow-field-4"],
+        "guide": { "relaxed": 17, "normal": 18, "challenge": 18 },
         "missions": [
           {
             "kind": "variety",
@@ -757,6 +783,7 @@
           "sukuio-festival"
         ],
         "fields": ["festival-field-1"],
+        "guide": { "relaxed": 18, "normal": 18, "challenge": 18 },
         "missions": [
           {
             "kind": "keepHp"
@@ -781,6 +808,7 @@
           "happinu-festival"
         ],
         "fields": ["festival-field-1", "festival-field-2"],
+        "guide": { "relaxed": 18, "normal": 18, "challenge": 18 },
         "missions": [
           {
             "kind": "combo",
@@ -807,6 +835,7 @@
           "hanabiguma-festival"
         ],
         "fields": ["festival-field-2"],
+        "guide": { "relaxed": 18, "normal": 18, "challenge": 19 },
         "missions": [
           {
             "kind": "variety",
@@ -832,6 +861,7 @@
           "fuezuru-festival"
         ],
         "fields": ["festival-field-3"],
+        "guide": { "relaxed": 19, "normal": 19, "challenge": 19 },
         "missions": [
           {
             "kind": "combo",
@@ -857,6 +887,7 @@
           "shishimee-festival"
         ],
         "fields": ["festival-field-3"],
+        "guide": { "relaxed": 19, "normal": 19, "challenge": 19 },
         "missions": [
           {
             "kind": "variety",
@@ -882,6 +913,7 @@
           "wasshoi-festival"
         ],
         "fields": ["festival-field-4"],
+        "guide": { "relaxed": 19, "normal": 20, "challenge": 20 },
         "missions": [
           {
             "kind": "weakness",

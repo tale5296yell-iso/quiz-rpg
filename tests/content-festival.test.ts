@@ -119,3 +119,12 @@ describe('地図の「行けるように なった！」（M16 の D4。本番�
     expect(pendingAreaOpen(mapSpots(content.areas, content.art, seen, upcoming), seen)).toBeNull()
   })
 })
+
+describe('ステージ一覧の目安 Lv（M25 の D6。値は pnpm sim --guide で出して手で貼る）', () => {
+  it('本番のデータは、全部のエリアの全部のステージに guide がある', () => {
+    const missing = content.areas.flatMap((a) =>
+      a.stages.flatMap((s, i) => (s.guide === undefined ? [`${a.id} のステージ${i + 1}`] : [])),
+    )
+    expect(missing).toEqual([])
+  })
+})

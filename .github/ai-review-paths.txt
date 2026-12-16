@@ -3,6 +3,12 @@
 # 注意：.github/workflows/ を変える PR では、Claude のアクションが安全のため動かない
 #       （main のワークフローと食い違うため）。ワークフローの変更は人と Codex で見る。
 
+# 決まりとワークフロー。文書だけの変更でも、決まりが変わるので両方の AI で見る（2026-12-16）
+# .github/ を変える PR では Claude のアクションが動かないので、実際には Codex が見る
+CLAUDE.md
+AGENTS.md
+.github/*
+
 # 家族の保存データ（形を変えたら schemaVersion と migrateSave と移行のテスト）
 src/db/*
 src/data/saveSchema.ts

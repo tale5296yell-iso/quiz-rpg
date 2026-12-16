@@ -27,7 +27,8 @@
     "letter-font": "tsx scripts/letter-font.ts",
     "pwa-icons": "tsx scripts/pwa-icons.ts",
     "check": "pnpm typecheck && pnpm lint && pnpm validate:content && pnpm test && vite build && tsx scripts/check-dist.ts",
-    "release": "pnpm check && wrangler deploy"
+    "check:release": "tsx scripts/check-release.ts",
+    "release": "pnpm check && pnpm check:release && wrangler deploy"
   },
   "packageManager": "pnpm@12.26.0",
   "engines": {

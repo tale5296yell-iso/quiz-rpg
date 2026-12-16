@@ -40,8 +40,10 @@ function useArmed(): boolean {
 export function CommandGrid(props: Props) {
   const phase = props.view.battle.phase
   if (phase === 'question') {
-    // 問題ごとに作り直す（押せるまでの時間と、出てくる動きを問題ごとに始めから）
-    return <AnswerGrid key={props.view.question?.id ?? ''} {...props} />
+    // 問題ごとに作り直す（押せるまでの時間と、出てくる動きを問題ごとに始めから）。
+    // さんすうは ID が★ごとに同じなので、文も key に入れる（べつのみち で替えたときも待ちをかけ直す。M23 の実装レビュー）
+    const q = props.view.question
+    return <AnswerGrid key={q === null ? '' : `${q.id}|${q.text}`} {...props} />
   }
   return <Grid {...props} armed />
 }

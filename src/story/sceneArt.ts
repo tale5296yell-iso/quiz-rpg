@@ -2,6 +2,7 @@
 // 届くまでは url を null にして、代わりの絵（stand：届いている物語の絵など）で出す。
 // 絵が届いたら：content/art/manifest.json の story に足して `pnpm art <名前>` → ここで import して url に入れる。
 
+import festivalNight from '../assets/art/backdrops/festival-field-4.webp'
 import snowLair from '../assets/art/backdrops/snow-lair.webp'
 import type { StoryArt, StoryView, StoryWho } from '../text/story.ts'
 import p1 from './assets/prologue-1.webp'
@@ -75,6 +76,9 @@ export const STORY_ART: Readonly<Record<StoryArt, StoryPicture>> = {
   // 5章（M24）：いろりばたの絵は、いそが作るまで ぬしの部屋の絵（同じ部屋・昼）で代わりをする。
   // 文は、どちらの絵にもある物（開いた戸・降る雪・いろり）だけを言う
   snowHearth: { url: null, stand: snowLair },
+  // 6章（M25）：似顔絵の灯籠の絵は、いそが作るまで 道4（夜の神社の石段）で代わりをする。
+  // 文は、似顔絵の窓のほかは どちらの絵でも通るように書いた（似顔絵の窓は、絵が来るまで照らせていない）
+  festivalLantern: { url: null, stand: festivalNight },
 }
 
 /** 話す人の顔（右向き。胸から上、地は透明）。窓の左上に小さく出す。いそは描かない（story.md 3章）。

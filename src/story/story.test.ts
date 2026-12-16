@@ -113,7 +113,7 @@ describe('場面の並び', () => {
     expect(canSkip({ kind: 'boss', areaId: 'forest', first: false })).toBe(false)
   })
   it('文のない場面（まだ作っていないエリア・足りないステージ）は空', () => {
-    expect(sceneSteps({ kind: 'entry', areaId: 'festival' })).toEqual([])
+    expect(sceneSteps({ kind: 'entry', areaId: 'factory' })).toEqual([])
     expect(sceneSteps({ kind: 'road', areaId: 'forest', stageIndex: 99 })).toEqual([])
   })
 })

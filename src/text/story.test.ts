@@ -13,6 +13,7 @@ import {
   STORY_BEFORE_WHISTLE,
   STORY_CHAPTERS,
   STORY_LABEL,
+  STORY_PENDING_AREAS,
   STORY_TUTORIAL,
   STORY_WHISTLE,
   type StoryLine,
@@ -21,6 +22,9 @@ import {
 import { STORY_ZUKAN } from './storyZukan.ts'
 
 type Item = { readonly key: string; readonly kind: TextKind; readonly text: string }
+
+/** 章を書き終えたエリア（章を待つエリアを除く。M23 の 6章） */
+const writtenAreas = areasJson.filter((a) => !STORY_PENDING_AREAS.includes(a.id))
 
 const talk = (key: string, lines: readonly StoryLine[]): Item[] =>
   lines.map((l, i) => ({ key: `${key}.${i}`, kind: 'talk', text: l.text }))
@@ -118,8 +122,8 @@ describe('物語の文', () => {
 describe('章の中身', () => {
   const baseIdOf = (id: string) => monstersJson.find((m) => m.id === id)?.baseId
 
-  it('遊べるエリアには、すべて章がある', () => {
-    for (const area of areasJson) {
+  it('遊べるエリアには、すべて章がある（章を待つエリアを除く。M23）', () => {
+    for (const area of writtenAreas) {
       const c = STORY_CHAPTERS[area.id]
       expect(c, area.id).toBeDefined()
       if (c === undefined) continue
@@ -147,7 +151,7 @@ describe('章の中身', () => {
   })
 
   it('ぬしは、会ったときに「勝ったら渡す物がある」とだけ言い、手紙は章の終わりで渡される', () => {
-    for (const area of areasJson) {
+    for (const area of writtenAreas) {
       const c = STORY_CHAPTERS[area.id]
       const boss = baseIdOf(area.bossId)
       const plain = (lines: readonly StoryLine[] = []) =>
@@ -191,7 +195,20 @@ describe('章の中身', () => {
 
 describe('図鑑の お父さんの書き込み', () => {
   it('全部のモンスターにあり、余分がない。45字まで', () => {
-    expect(new Set(Object.keys(STORY_ZUKAN))).toEqual(new Set(monstersJson.map((m) => m.baseId)))
+    const baseIdOf = (id: string) => monstersJson.find((m) => m.id === id)?.baseId
+    const pending = new Set(
+      areasJson
+        .filter((a) => STORY_PENDING_AREAS.includes(a.id))
+        .flatMap((a) => [
+          a.bossId,
+          ...('rareMonsterId' in a && typeof a.rareMonsterId === 'string' ? [a.rareMonsterId] : []),
+          ...a.stages.flatMap((s) => ('monsterIds' in s ? (s.monsterIds as string[]) : [])),
+        ])
+        .map(baseIdOf),
+    )
+    expect(new Set(Object.keys(STORY_ZUKAN))).toEqual(
+      new Set(monstersJson.map((m) => m.baseId).filter((id) => !pending.has(id))),
+    )
     const max = BALANCE.contentLimits.monsterDescription
     const over = Object.entries(STORY_ZUKAN).filter(([, text]) => toPlainText(text).length > max)
     expect(over.map(([id, text]) => `${id}: ${toPlainText(text).length}`)).toEqual([])

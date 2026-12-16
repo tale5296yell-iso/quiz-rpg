@@ -1040,6 +1040,16 @@
 .sheetm.win.at-ruins.sheetm-has-art .sheetm-btns {
   margin: 0 calc(11cqw - 8px);
 }
+/* 果物の島（M23。1200×594：上 230（オレンジと角の花・葉の下）・左右 80（竹）・下 209（角の果物の上）。中の地は x 65〜1135・y 100〜535。
+   上のまん中のオレンジは y 130 まで、下の角の果物は x 270 まであるので、ボタンを内へ寄せる） */
+.sheetm.win.at-fruit.sheetm-has-art {
+  border-image-slice: 38.72% 6.67% 35.19% 6.67% fill;
+  border-image-width: 19.17cqw 6.67cqw 17.42cqw;
+  padding: calc(10.5cqw + 6px) calc(6.5cqw + 8px) calc(5cqw + 8px);
+}
+.sheetm.win.at-fruit.sheetm-has-art .sheetm-btns {
+  margin: 0 calc(20cqw - 8px);
+}
 
 /* ---------- まだ行けない土地をおおう雲の海（cloudSea.ts）。ひらくと、その土地の分だけ左右へ割れる ---------- */
 .sea {

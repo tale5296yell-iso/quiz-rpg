@@ -8,7 +8,7 @@ const hit = (
     weakness: boolean
     favorite: boolean
     resisted: boolean
-    prepared: { kind: 'double' | 'starUp'; power: number } | null
+    prepared: { kind: 'double' | 'starUp' | 'plus'; power: number } | null
   }> = {},
 ) =>
   attackDamage(
@@ -49,6 +49,33 @@ describe('attackDamage（design.md 4.4、M19 の D8）', () => {
     expect(hit(2, { prepared: { kind: 'starUp', power: 1 } })).toBe(3)
     expect(hit(2, { weakness: true, prepared: { kind: 'starUp', power: 1 } })).toBe(6)
     expect(hit(5, { prepared: { kind: 'starUp', power: 1 } })).toBe(5)
+  })
+})
+
+describe('みのりの うた（plus。M23 の D2）', () => {
+  it('弱点の倍率と敵の得意の引き算の後に ＋power。0 になった攻撃にも足す', () => {
+    expect(hit(3, { prepared: { kind: 'plus', power: 1 } })).toBe(4)
+    expect(hit(3, { weakness: true, prepared: { kind: 'plus', power: 1 } })).toBe(7)
+    expect(hit(1, { resisted: true, prepared: { kind: 'plus', power: 1 } })).toBe(1)
+  })
+
+  it('仲間1匹ずつに足す（3匹なら合計 ＋3）', () => {
+    const attackers = ['a', 'b', 'c'].map((id) => ({ id, favorite: false }))
+    const base = partyAttack(
+      { stars: 2, weakness: false, resisted: false, prepared: null, attackers },
+      BALANCE,
+    )
+    const plus = partyAttack(
+      {
+        stars: 2,
+        weakness: false,
+        resisted: false,
+        prepared: { kind: 'plus', power: 1 },
+        attackers,
+      },
+      BALANCE,
+    )
+    expect(plus.total).toBe(base.total + 3)
   })
 })
 

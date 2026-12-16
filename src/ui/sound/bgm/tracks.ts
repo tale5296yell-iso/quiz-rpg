@@ -12,6 +12,7 @@ export const TRACK_IDS = [
   'forest',
   'cave',
   'ruins',
+  'fruit',
   'battle',
   'boss',
   'clear',
@@ -394,6 +395,42 @@ const RUINS: TrackDef = {
   ],
 }
 
+// ---- 果物の島：明るい南の島（ヘ長調・108bpm。M23 の D6）。旋律はフルート、1オクターブ上にチェレスタを重ねて
+// スチールパンのような きらきらした音に。伴奏は裏拍で鳴るハープと、はずむベース、軽い打楽器。
+// 森（イ短調）・洞窟（ニ短調）・遺跡（ホ短調）と違って、はじめての長調の道中。ソ（G）の和音で少し晴れやかに ----
+const FRUIT_PROG = 'F | Bb | C | F | Dm | Bb | G | C | F | Am | Bb | F | Dm | G | C | C'
+const FRUIT_MELODY = joinParts(
+  'A4 - C5 F5 - - A5 -',
+  'G5 - F5 D5 - - Bb4 -',
+  'C5 - E5 G5 - - C6 -',
+  'A5 - - G5 F5 - - -',
+  'F5 - A5 - D5 - F5 -',
+  'D5 - F5 - Bb5 - A5 G5',
+  'B4 - D5 - G5 - F5 E5',
+  'E5 - - - G5 - . .',
+  'C6 - - A5 F5 - A5 -',
+  'E5 - - C5 A4 - C5 E5',
+  'D5 - F5 - Bb5 - - A5',
+  'A5 - - - F5 - - -',
+  'D5 - F5 A5 - - C6 -',
+  'B5 - - G5 D5 - - -',
+  'C5 - E5 - G5 - Bb5 -',
+  'C6 - - - - - . .',
+)
+const FRUIT: TrackDef = {
+  bpm: 108,
+  stepsPerBar: S,
+  bars: 16,
+  parts: [
+    { inst: 'flute', gain: 0.4, notes: FRUIT_MELODY },
+    { inst: 'celesta', gain: 0.14, notes: transpose(FRUIT_MELODY, 12) },
+    { inst: 'harp', gain: 0.2, notes: chordPart(FRUIT_PROG, S, '. 5 8 . 10 . 8 5', 3) },
+    { inst: 'bass', gain: 0.38, notes: chordPart(FRUIT_PROG, S, '1 . . 5 1 . 5 .', 2) },
+    { inst: 'strings', gain: 0.09, notes: chordPart(FRUIT_PROG, S, 'chord - - - - - - -', 3) },
+    { inst: 'drums', gain: 0.22, notes: repeatBar('k . h s . k s h', 16) },
+  ],
+}
+
 // ---- 戦闘：ザコとの戦い（ホ短調。速い刻みと金管の旋律。全エリアで共通。M11 でユーザーの指示で道中の曲と分けた） ----
 const BATTLE_PROG = 'Em | C | D | Em | Em | C | Am | B | C | D | Bm | Em | Am | C | D | B'
 const BATTLE: TrackDef = {
@@ -732,6 +769,7 @@ export const TRACKS: Readonly<Record<TrackId, TrackDef>> = {
   forest: FOREST,
   cave: CAVE,
   ruins: RUINS,
+  fruit: FRUIT,
   battle: BATTLE,
   boss: BOSS,
   clear: CLEAR,
@@ -744,16 +782,18 @@ export const AREA_TRACKS: Readonly<Record<string, TrackId>> = {
   forest: 'forest',
   cave: 'cave',
   ruins: 'ruins',
+  fruit: 'fruit',
 }
 
 /** 次に要りそうな曲（先に書き出しておく。D1）。エリアに入ると 3 秒で戦闘の曲に変わるので、地図で両方を作っておく */
 export const NEXT_TRACKS: Readonly<Record<TrackId, readonly TrackId[]>> = {
   title: ['map'],
   // 地図からはどのエリアにも入れるので、エリアの曲を両方先に作る（M16 の計画レビュー）
-  map: ['forest', 'cave', 'ruins', 'battle'],
+  map: ['forest', 'cave', 'ruins', 'fruit', 'battle'],
   forest: ['battle', 'boss'],
   cave: ['battle', 'boss'],
   ruins: ['battle', 'boss'],
+  fruit: ['battle', 'boss'],
   battle: ['boss'],
   boss: ['clear'],
   clear: [],

@@ -9,6 +9,7 @@ import type { GameContext } from './context.ts'
 import { enemyStats } from './enemy.ts'
 import { activeMembers, companionInfo } from './party.ts'
 import { learnedSpells } from './progression.ts'
+import { canSwapQuestion } from './questionPicker.ts'
 import { type RngResult, type RngState, sample } from './random.ts'
 import { ceilByRate } from './rate.ts'
 import { isFavoriteKnown, isWeaknessKnown } from './save.ts'
@@ -68,7 +69,7 @@ export function shieldAdvised(save: Save, ctx: GameContext): boolean {
 /**
  * その スキルを、今この場面で使えるか。
  * フィールド（run.battle が null）では いやし だけ。知恵比べ（チュートリアル戦）では使えない。
- * よびなおし・まもりのたて は ジャンル選択のときだけ、ふたつけし は出題中だけ（M15 の D1・D2）
+ * よびなおし・まもりのたて は ジャンル選択のときだけ、ふたつけし・べつのみち は出題中だけ（M15 の D1・D2、M23）
  */
 export function canCast(save: Save, spell: SpellId, ctx: GameContext): boolean {
   const run = save.run
@@ -106,6 +107,14 @@ export function canCast(save: Save, spell: SpellId, ctx: GameContext): boolean {
     case 'mamorinotate':
       // ジャンル選択のとき、たてが立っていないとき（M15 の D2）
       return inSelect && !battle.shield
+    case 'betsunomichi':
+      // 出題中、答える前。同じジャンル・同じ★に ほかの問題があるとき（M23 の D7）
+      return (
+        inQuestion &&
+        battle.current !== null &&
+        battle.current.answered === null &&
+        canSwapQuestion(battle.current.question, ctx)
+      )
   }
 }
 
@@ -123,6 +132,7 @@ export function spellAvailability(save: Save, ctx: GameContext): Record<SpellId,
     futatsukeshi: entry('futatsukeshi'),
     yobinaoshi: entry('yobinaoshi'),
     mamorinotate: entry('mamorinotate'),
+    betsunomichi: entry('betsunomichi'),
   }
 }
 

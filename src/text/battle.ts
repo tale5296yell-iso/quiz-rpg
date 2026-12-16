@@ -36,6 +36,7 @@ export const BATTLE = {
   yobinaoshi: t('bubble', 'よびなおし！ ジャンルが {変|か}わった'),
   heal: t('bubble', 'いやし！ {仲間|なかま}の HPが <hp> {回復|かいふく}'),
   futatsukeshi: t('bubble', 'ふたつけし！ {間違|まちが}いを 2つ {消|け}した'),
+  betsunomichi: t('bubble', 'べつのみち！ {別|べつ}の {問題|もんだい}に {替|か}えた'),
   /** 勝ちの見出し（「まいった」は分かりにくかった。いその選択 2026-12-12：「勝った」。物語の決まりで「倒した」は使わない） */
   defeated: t('bubble', '<monster>に {勝|か}った！'),
   /** ぬしに勝った瞬間の大きな字（上に名前、下に「勝った！」。BossWin.tsx） */
@@ -108,6 +109,8 @@ export const BATTLE = {
   memberWait: t('label', '{正解|せいかい} あと<n>'),
   memberReady: t('label', 'OK!'),
   memberCharged: t('label', 'ため{中|ちゅう}'),
+  /** 何回も効く ため の残り（みのりの うた・2回 ほしあげ。M23） */
+  preparedLeft: t('label', 'あと <n>{回|かい}'),
   memberWaitNote: t('note', 'あと <n>{問|もん} {正解|せいかい}で {使|つか}えるよ'),
   /** <name> は プレイヤーの名前 */
   playerSkills: t('label', '<name>の スキル'),
@@ -182,5 +185,10 @@ export const BOSS_SWEEP: Readonly<
   shishiou: {
     warn: t('bubble', '<monster>が {大|おお}きく {息|いき}を {吸|す}った！'),
     attack: t('bubble', '<monster>の {炎|ほのお}の {息|いき}！'),
+  },
+  // トロピケラ（内部の id は kabaron のまま。M23）
+  kabaron: {
+    warn: t('bubble', '<monster>が {大|おお}きく {足|あし}を {踏|ふ}み{鳴|な}らした！'),
+    attack: t('bubble', '<monster>の {地|じ}ひびき！'),
   },
 }

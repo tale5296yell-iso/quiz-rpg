@@ -44,4 +44,5 @@ export const TIPS = {
 export const SPELL_HINT: Readonly<Partial<Record<SpellId, TextEntry>>> = {
   miyaburu: t('bubble', '{弱点|じゃくてん}が {分|わ}からない ときは「みやぶる」'),
   futatsukeshi: t('bubble', '{分|わ}からない {問題|もんだい}は「ふたつけし」'),
+  betsunomichi: t('bubble', '{読|よ}めない {問題|もんだい}は「べつのみち」'),
 }

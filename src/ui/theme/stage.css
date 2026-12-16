@@ -24,6 +24,12 @@
   --st-num: #b8843a;
   --st-sub: #ffe8b8;
 }
+.stage-screen.st-fruit {
+  --st-card: #4a2a12;
+  --st-shade: 30 14 4;
+  --st-num: #e08a2a;
+  --st-sub: #ffe6c0;
+}
 .stage-body {
   position: relative;
   z-index: 1;
@@ -53,6 +59,10 @@
   /* 窓の高さを森・洞窟とそろえる（M18 の後の実機の指摘。下を 10.5cqw 空けていて、遺跡だけ約20px 高かった）。
      一言は1行で真ん中に短く収まり、下の角のサボテン（左右の端から 8〜13%）には届かない */
   padding: calc(6.8cqw + 4px) calc(6.5cqw + 8px) calc(5cqw + 4px);
+}
+.stage-head.sheetm.win.at-fruit.sheetm-has-art {
+  /* 見出しは上のオレンジ（y 130 まで）の下に。一言は下の角の果物（左右の端から 22% まで）に届かないよう、内へ寄せる */
+  padding: calc(10.5cqw + 2px) calc(20cqw) calc(4.5cqw + 4px);
 }
 .stage-head .sheetm-title {
   font-size: 19px;

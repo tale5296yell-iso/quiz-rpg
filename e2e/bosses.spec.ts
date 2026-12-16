@@ -1,7 +1,7 @@
 // 洞窟と遺跡のボス（M18 の D1）：開発サーバー・本番のコンテンツで、開発用パネルから前のエリアをクリア済みにし、
 // 仲間を3匹（顔ぶれの上限。キノコン・モコモコ・…）足して、ボスに着くころの Lv まで経験値を足し、ステージ1から［ボスの まえへ］でボスの直前に飛び、
 // ボスを倒してエリアをクリアする。M19 から主人公は戦わず、仲間0匹では知恵比べのないステージを始められない（D9）。
-// クリアの後の地図で、次のエリアへの流れ（洞窟）と、遊べるエリアをすべてクリアした後の「準備中」（遺跡）を確かめる。
+// クリアの後の地図で、次のエリアへの流れ（洞窟 → 遺跡、遺跡 → 果物の島。M23 で遺跡の後も遊べるようになった。「準備中」は mapView.test.ts）を確かめる。
 // 森のボスは clear.spec.ts（本番のビルド、知恵比べから）。乱数は ?seed=1 で固める。
 // 答えは正解だけ。仲間の スキル・いその スキルは使わない。M19 で ぬしを強くしたので、仲間1匹では ぬしに負けて
 // ［もう一度］を繰り返し、上限の手数で終わらなかった（2026-12-11 の e2e）。ぬしに着くころの顔ぶれ（3匹）で戦う。
@@ -131,39 +131,39 @@ test('洞窟のボスを倒して、遺跡に行けるようになる 375×667',
   expect(errors, 'ページの例外').toEqual([])
 })
 
-test('遺跡のボスを倒すと、次のエリアは準備中 375×667', async ({ page }) => {
+test('遺跡のボスを倒すと果物の島が開く 375×667', async ({ page }) => {
   test.setTimeout(5 * 60_000)
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(e.message))
   await clearArea(page, RUINS)
 
-  // 地図の窓：「次の エリアは 準備中だよ」（clearedSoonTitle）
+  // 地図の窓：「次は 果物の 島！」（clearedOpenTitle。M23 で果物の島が遊べるようになった）
   const sheet = page.locator('.sheetm')
   await expect(sheet).toBeVisible()
-  await expect(sheet).toContainText('準備中')
+  await expect(sheet).toContainText('果物')
   await sheet.locator('.cbtn').last().click()
   await expect(page.locator('.sheetm')).toHaveCount(0)
   await settle(page)
   await closeTrainingOpen(page)
 
-  // 遺跡にクリアの印。くだものの島に「準備中」の札（soonId。窓を閉じた後に付く）
+  // 遺跡にクリアの印、果物の島は錠が外れて名前が見える
   await expect(page.locator('[data-spot="ruins"].spot-flag')).toBeVisible()
   const fruit = page.locator('[data-spot="fruit"]')
+  await expect(fruit).toContainText('果物')
+  await expect(fruit).not.toHaveClass(/spot-locked/)
   await fruit.scrollIntoViewIfNeeded()
-  await expect(fruit).toContainText('準備中')
-  await page.screenshot({ path: 'test-results/bosses/ruins-04-soon.png' })
+  await page.screenshot({ path: 'test-results/bosses/ruins-04-fruit-open.png' })
 
-  // 押すと「続きは 準備中！」の一言の窓で、ステージ一覧には切り替わらない
+  // 果物の島のステージ一覧に入れる
   await fruit.click()
-  const soon = page.locator('.sheetm')
-  await expect(soon).toBeVisible()
-  await expect(soon).toContainText(/続きは\s*準備中/)
-  await expect(page.locator('.stage-screen')).toHaveCount(0)
-  await soon.locator('.cbtn').last().click()
-  await expect(page.locator('.sheetm')).toHaveCount(0)
+  await expect(page.locator('.stage-screen')).toBeVisible()
+  await transitionDone(page)
+  await settle(page)
+  await page.locator('.stage-btns .cbtn').first().click()
+  await expect(page.locator('.map-screen')).toBeVisible()
   await settle(page)
 
-  // 遊べるエリアをすべてクリアした後も、遺跡で遊び直せる
+  // 遊べるエリアをすべてクリアしていなくても、遺跡で遊び直せる
   const ruins = page.locator('[data-spot="ruins"]')
   await ruins.scrollIntoViewIfNeeded()
   await ruins.click()

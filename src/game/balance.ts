@@ -49,6 +49,16 @@ export type CompanionSkillsBalance = {
   readonly favoriteStar: SkillCooldown & { readonly starBoost: number }
   /** ちえのおしえ（シシオウ）：ほかの仲間の クールタイムを 0 に（戻す技を持つ子には効かない） */
   readonly resetAllies: SkillCooldown
+  /**
+   * みのりの うた（トロピケラ。M23 の D2）：uses 回の正解まで、仲間1匹ずつの攻撃に ＋power（進化で evolvedUses。ため の枠）。
+   * 弱点の倍率・敵の得意の引き算の後に足す。keepOnMiss なら、まちがえても消えない（正解でだけ減る）
+   */
+  readonly harvest: SkillCooldown & {
+    readonly power: number
+    readonly uses: number
+    readonly evolvedUses: number
+    readonly keepOnMiss: boolean
+  }
   /** かけらあつめ（レア）：ステージをクリアしたら、ほしのかけら ＋amount（かけらは M20。M19 では効かない） */
   readonly shards: { readonly amount: number; readonly evolvedAmount: number }
   /** けいけんアップ（レア）：ステージで仲間がもらう経験値 × rate（進化で evolvedRate。切り捨て） */
@@ -272,6 +282,15 @@ export const BALANCE = {
       persistDouble: { cooldown: 6, evolvedCooldown: 5, power: 2 },
       favoriteStar: { cooldown: 6, evolvedCooldown: 5, starBoost: 1 },
       resetAllies: { cooldown: 6, evolvedCooldown: 5 },
+      // 仮（M23。本当に使うのはエリア5から。M24 の sim と いそが触って決める）
+      harvest: {
+        cooldown: 6,
+        evolvedCooldown: 6,
+        power: 1,
+        uses: 3,
+        evolvedUses: 4,
+        keepOnMiss: false,
+      },
       shards: { amount: 5, evolvedAmount: 10 },
       expUp: { rate: 1.2, evolvedRate: 1.5 },
     },
@@ -344,6 +363,7 @@ export const BALANCE = {
       persistDouble: 'cooldown',
       favoriteStar: 'cooldown',
       resetAllies: 'cooldown',
+      harvest: 'cooldown',
       shards: 'shards',
       expUp: 'expRate',
     },
@@ -356,12 +376,14 @@ export const BALANCE = {
   recentQuestionWindow: 20,
   sansuMaxRetries: 20,
   spells: {
-    // 覚える順は M19 の K2（いその決定）：はじめ いやし・みやぶる、森 まもりのたて、洞窟 ふたつけし、遺跡 よびなおし
+    // 覚える順は M19 の K2（いその決定）：はじめ いやし・みやぶる、森 まもりのたて、洞窟 ふたつけし、遺跡 よびなおし、
+    // 果物の島 べつのみち（M23 の Q1。クールタイムは仮。本当に使うのはエリア5から）
     iyashi: { cooldown: 8, learnAfterClears: 0, healRate: 0.35 },
     miyaburu: { cooldown: 4, learnAfterClears: 0 },
     mamorinotate: { cooldown: 6, learnAfterClears: 1 },
     futatsukeshi: { cooldown: 4, learnAfterClears: 2, removeCount: 2 },
     yobinaoshi: { cooldown: 3, learnAfterClears: 3 },
+    betsunomichi: { cooldown: 6, learnAfterClears: 4 },
   },
   relief: {
     suggestRelaxedAfterLosses: 2,

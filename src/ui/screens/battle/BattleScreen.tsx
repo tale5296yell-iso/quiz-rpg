@@ -346,6 +346,7 @@ export function BattleScreen(props: PlayProps) {
             chips={{
               danger: view.danger && !playing && phase !== 'result',
               prepared: cue === null ? (view.prepared?.kind ?? null) : (cue.prepared?.kind ?? null),
+              preparedLeft: (cue === null ? view.prepared?.left : cue.prepared?.left) ?? 0,
               preparedEvolved:
                 view.members.find(
                   (m) => m.id === (cue === null ? view.prepared?.by : cue.prepared?.by),

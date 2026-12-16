@@ -74,13 +74,14 @@ export type Scenario = {
   readonly training?: boolean
 }
 
-/** sim で遊ばせるエリア（森 → 洞窟 → 遺跡 と続けて遊ぶ。M15 の D9。本物の値は M16・M17） */
-export const SIM_AREA_IDS = ['forest', 'cave', 'ruins'] as const
+/** sim で遊ばせるエリア（森 → 洞窟 → 遺跡 → 果物の島 と続けて遊ぶ。M15 の D9。本物の値は M16・M17・M23） */
+export const SIM_AREA_IDS = ['forest', 'cave', 'ruins', 'fruit'] as const
 export type SimAreaId = (typeof SIM_AREA_IDS)[number]
 export const SIM_AREA_LABELS: Readonly<Record<SimAreaId, string>> = {
   forest: '森',
   cave: 'エリア2（海辺の洞窟）',
   ruins: 'エリア3（砂漠の遺跡）',
+  fruit: 'エリア4（果物の島）',
 }
 
 /**
@@ -124,6 +125,7 @@ export const PARTY_SIZE_BY_AREA: Readonly<Record<SimAreaId, number>> = {
   forest: 2,
   cave: 3,
   ruins: 3,
+  fruit: 3,
 }
 /** 足す仲間のスキルの順（そのエリアまでのザコから、まだ仲間でない子を、この順に選ぶ。ありがちな「混ぜ」の組） */
 export const ADDED_SKILL_ORDER: readonly CompanionSkillId[] = [

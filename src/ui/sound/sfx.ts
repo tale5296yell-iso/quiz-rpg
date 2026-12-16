@@ -164,6 +164,7 @@ export function cueSfx(cue: Cue): SfxPlay | null {
     case 'heal':
     case 'miyaburu':
     case 'futatsukeshi':
+    case 'betsunomichi':
     case 'shieldCast':
     case 'yobinaoshi':
       return play('spell')

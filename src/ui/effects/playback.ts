@@ -56,6 +56,7 @@ export const CUE_MS: Readonly<Record<CueKind, number>> = {
   heal: 900,
   miyaburu: 1100,
   futatsukeshi: 800,
+  betsunomichi: 900,
   // ボスが つぶれて消える（ザコは結果表示で倒れている）
   playerDefeated: 1000,
 }
@@ -137,6 +138,7 @@ const INTERRUPTIBLE: ReadonlySet<CueKind> = new Set<CueKind>([
   'shieldCast',
   'yobinaoshi',
   'futatsukeshi',
+  'betsunomichi',
 ])
 
 /** index から後の cue が、どれも途中で押してよいものか */

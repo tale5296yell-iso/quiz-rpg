@@ -76,6 +76,7 @@ export const SPELL_IDS = [
   'futatsukeshi',
   'yobinaoshi',
   'mamorinotate',
+  'betsunomichi',
 ] as const
 export type SpellId = (typeof SPELL_IDS)[number]
 
@@ -83,6 +84,7 @@ export type SpellId = (typeof SPELL_IDS)[number]
  * 仲間のスキル（M19 の D7、docs/monster-roster.md の 3章・5章。ランク1の型と、ぬし3種の技、レアの2つ）。
  * - double：2ばい／starUp：ほしあげ／favoriteCall：とくいよび／quickRead：はやよみ／cover：かばう
  * - persistDouble：なんどでも（クマゴン）／favoriteStar：みちしお（エイゴン）／resetAllies：ちえのおしえ（シシオウ）
+ * - harvest：みのりの うた（トロピケラ。M23）
  * - shards：かけらあつめ／expUp：けいけんアップ（レア。ボタンにせず、つれているだけで効く）
  */
 export const COMPANION_SKILL_IDS = [
@@ -94,6 +96,7 @@ export const COMPANION_SKILL_IDS = [
   'persistDouble',
   'favoriteStar',
   'resetAllies',
+  'harvest',
   'shards',
   'expUp',
 ] as const
@@ -134,11 +137,11 @@ export const ATTACK_STYLES = [
 export type AttackStyle = (typeof ATTACK_STYLES)[number]
 
 /** ため（次の正解に乗せる強化）の種類。枠は1つで、どれも仲間のスキル（M19 の D2・D8） */
-export const PREPARED_KINDS = ['double', 'starUp'] as const
+export const PREPARED_KINDS = ['double', 'starUp', 'plus'] as const
 export type PreparedKind = (typeof PREPARED_KINDS)[number]
 
 /** 正解したときの攻撃の種類（ため がなければ normal） */
-export const ATTACK_KINDS = ['normal', 'double', 'starUp'] as const
+export const ATTACK_KINDS = ['normal', 'double', 'starUp', 'plus'] as const
 export type AttackKind = (typeof ATTACK_KINDS)[number]
 
 /** フィールドで止まる理由（この順に並べる。M7 の D5） */

@@ -260,6 +260,59 @@ export function clearNextArea(save: Save, areas: readonly Area[]): Save {
   }
 }
 
+/** クリア済みのうち、いちばん奥（order が大きい）のエリアと、その次のエリア */
+function lastCleared(save: Save, areas: readonly Area[]) {
+  const sorted = [...areas].sort((a, b) => a.order - b.order)
+  const i = sorted.findLastIndex((a) => save.progress.clearedAreaIds.includes(a.id))
+  return i < 0 ? null : { area: sorted[i], next: sorted[i + 1] }
+}
+
+/**
+ * いちばん奥のクリア済みのエリアを、まだ遊んでいない形に戻す（いその依頼 2026-12-16：章の終わりなどの直しを確かめる）。
+ * 奥から順にしか戻さないので、地図の進み具合は食い違わない。そのエリアの記録・たどり着いたステージ・物語の印を消し、
+ * 次のエリアも（遊んでいれば）記録と物語の印を消して、行けない形に戻す。図鑑と仲間は そのまま。進行中の run は捨てる
+ */
+export function unclearLastArea(save: Save, areas: readonly Area[]): Save {
+  const last = lastCleared(save, areas)
+  if (last?.area === undefined) return save
+  const ids = [last.area.id, ...(last.next === undefined ? [] : [last.next.id])]
+  const drop = <T>(rec: Readonly<Record<string, T>>) =>
+    Object.fromEntries(Object.entries(rec).filter(([id]) => !ids.includes(id)))
+  return {
+    ...save,
+    run: null,
+    progress: {
+      ...save.progress,
+      clearedAreaIds: save.progress.clearedAreaIds.filter((id) => id !== last.area?.id),
+      reachedStage: drop(save.progress.reachedStage),
+    },
+    records: drop(save.records),
+    tutorial: {
+      ...save.tutorial,
+      seenTips: save.tutorial.seenTips.filter(
+        (tip) =>
+          !ids.some((id) => tip.startsWith(`story:${id}:`)) &&
+          !(last.next !== undefined && tip === `open:${last.next.id}`),
+      ),
+    },
+  }
+}
+
+/**
+ * いちばん奥のクリア済みのエリアの「章の終わり」を、地図に戻ったときに もう一度出す（クリアの形は そのまま）。
+ * 章の終わりは「ぬしの前の物語を見た」エリアにだけ出るので、その印も付ける（開発用パネルでクリア済みにしたエリア用）
+ */
+export function replayLastEnding(save: Save, areas: readonly Area[]): Save {
+  const id = lastCleared(save, areas)?.area?.id
+  if (id === undefined) return save
+  const boss = `story:${id}:boss`
+  const tips = save.tutorial.seenTips.filter((tip) => tip !== `story:${id}:ending`)
+  return {
+    ...save,
+    tutorial: { ...save.tutorial, seenTips: tips.includes(boss) ? tips : [...tips, boss] },
+  }
+}
+
 // ── 呼び笛（M20 の D13） ──
 
 /** ほしのかけらを足す */

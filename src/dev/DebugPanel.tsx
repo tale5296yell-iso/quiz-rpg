@@ -25,11 +25,13 @@ import {
   fillSkills,
   giveWhistle,
   pityToLimit,
+  replayLastEnding,
   setCompanionsLevel,
   setEnemyHp,
   setMembersHp,
   skipToBoss,
   trainWithLastForm,
+  unclearLastArea,
   whistleFor,
   winFight,
 } from './debugOps.ts'
@@ -186,6 +188,28 @@ export default function DebugPanel({ state, dispatch, play, story, talking }: De
               }}
             >
               つぎの エリアを クリアずみに
+            </button>
+            <button
+              type="button"
+              className={button}
+              disabled={save === null || ctx === null || talking}
+              onClick={() => {
+                if (ctx !== null)
+                  dispatch({ type: 'debug', apply: (s) => unclearLastArea(s, ctx.content.areas) })
+              }}
+            >
+              さいごの エリアを みクリアに
+            </button>
+            <button
+              type="button"
+              className={button}
+              disabled={save === null || ctx === null || talking}
+              onClick={() => {
+                if (ctx !== null)
+                  dispatch({ type: 'debug', apply: (s) => replayLastEnding(s, ctx.content.areas) })
+              }}
+            >
+              さいごの 章の おわりを もう一度（地図で）
             </button>
           </div>
           <div className="grid grid-cols-2 gap-1">

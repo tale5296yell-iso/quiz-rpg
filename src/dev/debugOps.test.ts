@@ -4,7 +4,14 @@ import { describe, expect, it } from 'vitest'
 import { fixtureContext } from '../../tests/fixtures/content.ts'
 import { act, battleOf, enter, fresh, veteran } from '../../tests/fixtures/play.ts'
 import { companionInfo } from '../game/party.ts'
-import { atClear, clearStage, winFight } from './debugOps.ts'
+import {
+  atClear,
+  clearNextArea,
+  clearStage,
+  replayLastEnding,
+  unclearLastArea,
+  winFight,
+} from './debugOps.ts'
 
 const ctx = fixtureContext()
 const never = () => false
@@ -47,5 +54,43 @@ describe('この ステージを クリア', () => {
     const stopped = clearStage(enter(fresh(), ctx), ctx, joined)
     expect(joined(stopped)).toBe(true)
     expect(atClear(clearStage(stopped, ctx, joined), ctx)).toBe(true)
+  })
+})
+
+describe('エリアを みクリアに戻す・章の終わりを もう一度（いその依頼 2026-12-16）', () => {
+  // 試しの中身はエリアが1つなので、同じエリアを写して2つ目を作る
+  const base = ctx.content.areas[0]
+  if (base === undefined) throw new Error('エリアがない')
+  const areas = [base, { ...base, id: 'second', order: base.order + 1 }]
+  const [first, second] = [base.id, 'second']
+  const twice = clearNextArea(clearNextArea(fresh(), areas), areas)
+
+  it('いちばん奥のクリア済みから順に戻し、記録と物語の印を消す', () => {
+    const marked = {
+      ...twice,
+      tutorial: {
+        ...twice.tutorial,
+        seenTips: [...twice.tutorial.seenTips, `story:${second}:ending`, `story:${first}:ending`],
+      },
+    }
+    const one = unclearLastArea(marked, areas)
+    expect(one.progress.clearedAreaIds).toEqual([first])
+    expect(one.records[second]).toBeUndefined()
+    expect(one.records[first]).toBeDefined()
+    expect(one.tutorial.seenTips).toContain(`story:${first}:ending`)
+    expect(one.tutorial.seenTips).not.toContain(`story:${second}:ending`)
+    const none = unclearLastArea(one, areas)
+    expect(none.progress.clearedAreaIds).toEqual([])
+    expect(unclearLastArea(none, areas)).toBe(none)
+  })
+
+  it('章の終わりの印を外し、ぬしの前の印を付ける（地図で章の終わりが出る）', () => {
+    const seen = {
+      ...twice,
+      tutorial: { ...twice.tutorial, seenTips: [`story:${second}:ending`] },
+    }
+    const again = replayLastEnding(seen, areas)
+    expect(again.tutorial.seenTips).toEqual([`story:${second}:boss`])
+    expect(again.progress).toBe(seen.progress)
   })
 })

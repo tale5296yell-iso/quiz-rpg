@@ -26,6 +26,14 @@ export type Rect = {
   readonly h: number
 }
 
+/** 背景の色（manifest の key。書かなければ青。緑は青い子を入れる絵だけ。docs/art/v1.0/README.md の「緑の背景」） */
+export type KeyColor = 'blue' | 'green'
+
+/** キーの色の画素の位置（RGBA の中で 0 始まり） */
+function keyChannel(key: KeyColor): 1 | 2 {
+  return key === 'green' ? 1 : 2
+}
+
 /** 1画素の切り抜き：青の強さから透明度を作り、ふちの青みを抜く */
 export function keyPixel(r: number, g: number, b: number): { alpha: number; b: number } {
   const base = Math.max(r, g)
@@ -34,12 +42,15 @@ export function keyPixel(r: number, g: number, b: number): { alpha: number; b: n
   return { alpha: Math.round(a * 255), b: Math.min(b, base) }
 }
 
-/** 青い背景を抜いた絵（入力は書き換えない） */
-export function keyOut(image: RgbaImage): RgbaImage {
+/** キーの色の背景を抜いた絵（入力は書き換えない）。緑は k = g − max(r, b) で、にじみ消しは g を max(r, b) まで下げる */
+export function keyOut(image: RgbaImage, key: KeyColor = 'blue'): RgbaImage {
   const data = new Uint8Array(image.data)
+  const c = keyChannel(key)
+  // キーでない残りの色（赤と、青のときは緑・緑のときは青）
+  const other = c === 2 ? 1 : 2
   for (let i = 0; i < data.length; i += 4) {
-    const { alpha, b } = keyPixel(data[i] ?? 0, data[i + 1] ?? 0, data[i + 2] ?? 0)
-    data[i + 2] = b
+    const { alpha, b } = keyPixel(data[i] ?? 0, data[i + other] ?? 0, data[i + c] ?? 0)
+    data[i + c] = b
     data[i + 3] = alpha
   }
   return { width: image.width, height: image.height, data }
@@ -71,13 +82,14 @@ function backgroundRgb(image: RgbaImage): readonly [number, number, number] {
 }
 
 /**
- * 青い背景を抜き、体のまわりの半透明の光を、混ざった青を取り除いて glow の色の半透明にした絵（入力は書き換えない）。
- * 光とみなすのは、絵の外の背景からつながっていて、背景と光を混ぜた色に近い（または青がいちばん強い）画素だけ。
+ * キーの色（青か緑）の背景を抜き、体のまわりの半透明の光を、混ざった背景の色を取り除いて glow の色の半透明にした絵（入力は書き換えない）。
+ * 光とみなすのは、絵の外の背景からつながっていて、背景と光を混ぜた色に近い（またはキーの色がいちばん強い）画素だけ。
  * 体の中の金色や青みは、輪郭の線で外と分かれているので変わらない。
  */
-export function keyOutGlow(image: RgbaImage, glow: string): RgbaImage {
+export function keyOutGlow(image: RgbaImage, glow: string, key: KeyColor = 'blue'): RgbaImage {
   const { width, height } = image
-  const keyed = keyOut(image)
+  const keyed = keyOut(image, key)
+  const c = keyChannel(key)
   const [br, bg, bb] = backgroundRgb(image)
   const [fr, fg, fb] = hexRgb(glow)
   const vr = fr - br
@@ -103,7 +115,9 @@ export function keyOutGlow(image: RgbaImage, glow: string): RgbaImage {
     const db = b - bb
     const share = (dr * vr + dg * vg + db * vb) / length2
     const off = Math.hypot(dr - share * vr, dg - share * vg, db - share * vb)
-    if (off > GLOW_TOLERANCE && b <= Math.max(r, g)) return
+    // キーの色がいちばん強い画素は、背景か光（ほかの色は光の色に近いときだけ）
+    const keyIsNotStrongest = c === 2 ? b <= Math.max(r, g) : g <= Math.max(r, b)
+    if (off > GLOW_TOLERANCE && keyIsNotStrongest) return
     const a = share < GLOW_MIN ? 0 : Math.min(1, share)
     keyed.data[i] = fr
     keyed.data[i + 1] = fg

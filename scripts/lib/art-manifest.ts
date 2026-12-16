@@ -26,6 +26,11 @@ export const ManifestSchema = z.strictObject({
       rotate: z.number().min(-45).max(45).optional(),
       /** 切り出す範囲（元の絵の px：x, y, w, h）。一度決めたら固定する（pnpm art --check が案を出す） */
       crop: z.tuple([px, px, px.min(1), px.min(1)]).optional(),
+      /**
+       * 切り抜く背景の色。書かなければ青（#0050FF）。青い子を入れる絵だけ緑（#00FF00）で作る
+       * （M24。docs/art/v1.0/README.md の「緑の背景」）
+       */
+      key: z.enum(['blue', 'green']).optional(),
       /** 長い辺（px）。省略時は MONSTER_MAX_SIZE */
       maxSize: z.int().min(64).optional(),
       /**

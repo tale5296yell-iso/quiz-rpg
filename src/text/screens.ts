@@ -142,14 +142,14 @@ export const STAGE = {
   /** 顔ぶれを選ぶ窓（M20 の D8）。札には選んだ3匹の枠だけ。枠を押すと開く */
   pickTitle: t('label', '{連|つ}れていく {仲間|なかま}を {選|えら}ぶ'),
   /** 顔ぶれを選ぶ窓：長押しで詳しい窓が開く案内（いその指摘 2026-12-12） */
-  pickHoldHint: t('label', '{長押|ながお}しで くわしく {見|み}られるよ'),
+  pickHoldHint: t('label', '{長押|ながお}しで {詳|くわ}しく {見|み}られるよ'),
   pickSlot: t('label', '{仲間|なかま}を {選|えら}ぶ'),
   orderLevel: t('half', 'レベル{順|じゅん}'),
   orderRecommend: t('half', 'おすすめ'),
   recommendMark: t('label', 'おすすめ'),
   weakMark: t('label', 'まだ {弱|よわ}い'),
   /** ぬしのステージで、その ぬし本人（連れていけない。story.md 14.3 の T1） */
-  watchMark: t('label', 'きょうは みてるよ'),
+  watchMark: t('label', '{今日|きょう}は {見|み}てるよ'),
   pickDone: t('wide', 'これで {決|き}める'),
   /** ミッションの札を開くボタンの読み上げ（戦闘・フィールドの王冠の札） */
   missionsOpen: t('label', 'ミッションを {見|み}る'),
@@ -296,7 +296,7 @@ export const OUTCOME = {
 export const TRAINING = {
   name: t('label', '{修行|しゅぎょう}'),
   /** 持っている数（カード・札） */
-  feathers: t('label', '{金|きん}の はね <n>まい'),
+  feathers: t('label', '{金|きん}の はね <n>{枚|まい}'),
   feathersLabel: t('label', '{金|きん}の はね'),
   /** クリアの画面で もらった数 */
   gained: t('label', '{金|きん}の はね +<n>'),
@@ -304,15 +304,15 @@ export const TRAINING = {
   gainedShort: t('label', 'はね +<n>'),
   /** ぬしに勝つ前のカード */
   locked: t('note', 'ここの ぬしに {勝|か}つと {修行|しゅぎょう} できるよ'),
-  noFeathers: t('note', 'クリアで 1まい もらえるよ'),
+  noFeathers: t('note', 'クリアで 1{枚|まい} もらえるよ'),
   /** 修行の途中に、ステージの札を開いたとき */
   runFirst: t('bubble', '{修行|しゅぎょう}の {続|つづ}きを {終|お}えてからね'),
-  formsHead: t('label', 'だれに {会|あ}えるかな？'),
-  cost: t('label', '{金|きん}の はねを 1まい {使|つか}うよ'),
-  have: t('label', '（{今|いま} <n>まい）'),
+  formsHead: t('label', '{誰|だれ}に {会|あ}えるかな？'),
+  cost: t('label', '{金|きん}の はねを 1{枚|まい} {使|つか}うよ'),
+  have: t('label', '（{今|いま} <n>{枚|まい}）'),
   cleared: t('label', '{修行|しゅぎょう} {終|お}わり！'),
   again: t('wide', 'もう{一度|いちど} {修行|しゅぎょう}'),
-  againLeft: t('label', '{金|きん}の はね あと <n>まい'),
+  againLeft: t('label', '{金|きん}の はね あと <n>{枚|まい}'),
   /** 途中で出るときの確かめ */
   exitConfirm: t(
     'note',
@@ -327,7 +327,7 @@ export const TRAINING = {
   /** はじめて 金の はねを もらった後（ぬしに勝つ前） */
   featherFirst: t(
     'guide',
-    '{金|きん}の はねを ためておくと、ぬしに {勝|か}った あと、ひなが {手合|てあ}わせ してくれるよ',
+    '{金|きん}の はねを ためておくと、ぬしに {勝|か}った {後|あと}、ひなが {手合|てあ}わせ してくれるよ',
   ),
   /** ぬしに勝った後の、はじめての地図 */
   openTip: t('guide', '{金|きん}の はねを {持|も}っていくと、ひなが {手合|てあ}わせ してくれるよ'),
@@ -435,7 +435,7 @@ export const PWA = {
   /** 新しい版が届いた（冒険の途中と、保存できていないときは出さない。pwaView.shouldOfferUpdate） */
   updateTitle: t('bubble', 'ゲームが {新|あたら}しく なったよ'),
   updateNow: t('wide', '{新|あたら}しく する'),
-  updateLater: t('wide', 'あとで'),
+  updateLater: t('wide', '{後|あと}で'),
   /** iPhone のホーム画面のアプリで、プレイヤーが0人のとき（大人向けの欄。pwaView.showMoveHint） */
   moveHint: t('note', 'Safari で {遊|あそ}んで いた データは、{移|うつ}せます'),
   moveHow: t(
@@ -482,10 +482,10 @@ export const WHISTLE = {
   button: t('half', '{呼|よ}び{笛|ぶえ}'),
   shards: t('label', '{星|ほし}の かけら <n>'),
   /** 笛のボタンの下：かけらが足りない・ほかのエリアの続きがある */
-  need: t('label', 'かけら あと <n>こ'),
+  need: t('label', 'かけら あと <n>{個|こ}'),
   /** 吹く前の確かめの窓（誤タップを防ぐ一手間。いその指摘 2026-12-12） */
   confirmTitle: t('wide', '{呼|よ}び{笛|ぶえ}を {吹|ふ}く？'),
-  confirmCost: t('label', '{星|ほし}の かけらを <n>こ {使|つか}うよ'),
+  confirmCost: t('label', '{星|ほし}の かけらを <n>{個|こ} {使|つか}うよ'),
   confirmWho: t('label', '{来|く}るかも しれない {仲間|なかま}'),
   confirmGo: t('half', '{吹|ふ}く！'),
   confirmCancel: t('half', 'やめる'),
@@ -502,10 +502,10 @@ export const WHISTLE = {
   /** 演出の一言 */
   calling: t('bubble', '{誰|だれ}か {来|く}るよ…！'),
   /** 演出の帯（試作）：めずらしい子・ぬし */
-  rareBanner: t('label', 'めずらしい モンスター！'),
+  rareBanner: t('label', '{珍|めずら}しい モンスター！'),
   bossBanner: t('label', 'ぬしが {来|き}た！！'),
   /** 2回目から：演出を飛ばせる */
-  skipHint: t('label', 'タップで とばす'),
+  skipHint: t('label', 'タップで {飛|と}ばす'),
   /** 結果の窓 */
   joined: t('bubble', '<monster>が {仲間|なかま}に なった！'),
   bossJoined: t('bubble', 'ぬしの <monster>が {来|き}て くれた！'),
@@ -514,17 +514,17 @@ export const WHISTLE = {
   level: t('label', 'Lv<n>で {来|き}たよ'),
   exp: t('label', '{経験値|けいけんち} ＋<n>'),
   levelUp: t('label', 'レベルが {上|あ}がった！ Lv<n>'),
-  bondUp: t('label', '{仲|なか}よし ★<n>に なった！'),
+  bondUp: t('label', '{仲良|なかよ}し ★<n>に なった！'),
   bondNext: t('label', 'あと <n>{回|かい} {来|く}ると ★<s>'),
   /** 金の はねと並べて1段に収めるときの短い形 */
   shardsShort: t('label', 'かけら +<n>'),
   shardsGained: t('label', '{星|ほし}の かけら ＋<n>'),
   shardsLabel: t('label', '{星|ほし}の かけら'),
   partyIn: t('label', '{連|つ}れていく {仲間|なかま}に {入|はい}ったよ'),
-  /** 1回目の笛の後の案内（1回）。物語の場面の文なので「こめる・友だち」のまま（story.md 14.3 の T14。いその決定） */
+  /** 1回目の笛の後の案内（1回）。物語の場面の文なので、言葉は「こめる・友だち」のまま（story.md 14.3 の T14。いその決定。字は常用漢字の決まりで漢字＋ふりがな） */
   guide: t(
     'note',
-    '{星|ほし}の かけらを <n>こ こめると、{笛|ふえ}の {音|おと}が {遠|とお}くの {友|とも}だちまで とどくよ',
+    '{星|ほし}の かけらを <n>{個|こ} {込|こ}めると、{笛|ふえ}の {音|おと}が {遠|とお}くの {友達|ともだち}まで {届|とど}くよ',
   ),
   /** 結果の窓のボタン（いその決定 2026-12-12：「おめでとう！」から「よろしくね！」へ） */
   ok: t('wide', 'よろしくね！'),
@@ -539,12 +539,12 @@ export const COMPANIONS = {
   maxHp: t('label', '{最大|さいだい}HP <n>'),
   /** スキルの欄：何回 正解するたびに使えるか（いその指摘 2026-12-12） */
   skillEvery: t('label', '{正解|せいかい} <n>{回|かい}ごとに {使|つか}える'),
-  bondHead: t('label', '{仲|なか}よし'),
-  bondMax: t('label', '{仲|なか}よし ★3！'),
+  bondHead: t('label', '{仲良|なかよ}し'),
+  bondMax: t('label', '{仲良|なかよ}し ★3！'),
   /** 仲よしの欄（いその指摘で作り直した 2026-12-12）：何か・段ごとに何が強くなるか */
   bondAbout: t(
     'bubble',
-    '{笛|ふえ}で {同|おな}じ {子|こ}が {来|く}るたびに {仲|なか}よしが {深|ふか}まるよ',
+    '{笛|ふえ}で {同|おな}じ {子|こ}が {来|く}るたびに {仲良|なかよ}しが {深|ふか}まるよ',
   ),
   bondJoined: t('bubble', '{仲間|なかま}に なった'),
   bondCooldown: t(
@@ -561,7 +561,7 @@ export const COMPANIONS = {
   bondLeft: t('label', 'あと <n>{回|かい}'),
   bondAfter: t('bubble', '★3に なった {後|あと}も、{来|く}るたびに {星|ほし}の かけら ＋<n>'),
   /** 最大HP の横：仲よしで増えた分 */
-  maxHpBonus: t('label', '（{仲|なか}よし ＋<n>）'),
+  maxHpBonus: t('label', '（{仲良|なかよ}し ＋<n>）'),
   inParty: t('label', '{連|つ}れている'),
   /** 図鑑の詳しい窓の札（仲間になっている子） */
   zukanTag: t('label', '{仲間|なかま}'),

@@ -8,7 +8,7 @@ export const SKILL_BATTLE = {
   /** ふんばり を押せない理由：次の敵の番は ちからを ためる（攻撃しない。計画レビュー E推1） */
   reasonNoAttack: t('label', '{次|つぎ}は {攻撃|こうげき}して こない'),
   /** ふんばり を押せない理由：だれも次の攻撃で HP 0 になりえない（計画レビュー G2） */
-  reasonSafe: t('label', 'だれも {倒|たお}れそうに ない'),
+  reasonSafe: t('label', '{誰|だれ}も {倒|たお}れそうに ない'),
   /** ふんばり を押せない理由：このターンに もう ふんばっている（ほかの子が使った） */
   reasonEnduring: t('label', 'もう ふんばって いる'),
   /** いろりばた を押せない理由 */
@@ -18,7 +18,7 @@ export const SKILL_BATTLE = {
   /** ふんばり で HP 1 で残った子（敵の攻撃の後） */
   endured: t('bubble', '<name>は ふんばった！'),
   /** いろりばた で起きた子 */
-  revived: t('bubble', '<name>が {起|お}きあがった！'),
+  revived: t('bubble', '<name>が {起|お}き{上|あ}がった！'),
   /** あったか スープ を使った（<name> の子が最大HP まで回復した） */
   soup: t('bubble', 'あったか スープ！ <name>の HPが <hp> {回復|かいふく}'),
   /**

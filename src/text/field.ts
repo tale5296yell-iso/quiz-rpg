@@ -6,7 +6,7 @@ export const FIELD = {
   /** エリアに入った最初の歩き（看板にエリアの名前） */
   walkIn: t('bubble', '<area>に やってきた！'),
   /** ステージ2 からの最初の歩き（ステージの名前。M16 の実機の指摘） */
-  walkStage: t('bubble', '<stage>に たどりついた！'),
+  walkStage: t('bubble', '<stage>に たどり{着|つ}いた！'),
   /** 修行の最初の歩きと、出会い（M21 の D5） */
   walkTraining: t('bubble', '{金|きん}の ひなが {待|ま}って いるよ'),
   encounterTraining: t('bubble', '{金|きん}の はねが ふわりと {舞|ま}い{降|お}りた！'),
@@ -36,7 +36,7 @@ export const FIELD_AREA: Readonly<Record<string, Readonly<Record<string, TextEnt
     walk3: t('bubble', '{木|こ}もれ{日|び}の {下|した}を {進|すす}む…'),
     walk4: t('bubble', '{葉|は}っぱが かさかさと {鳴|な}った…'),
     walk5: t('bubble', '{小鳥|ことり}の {声|こえ}が {聞|き}こえる…'),
-    walk6: t('bubble', '{草|くさ}を かきわけて {進|すす}む…'),
+    walk6: t('bubble', '{草|くさ}を かき{分|わ}けて {進|すす}む…'),
   },
   cave: {
     walk3: t('bubble', 'ぽちゃん… {滴|しずく}の {音|おと}が {響|ひび}く'),
@@ -53,16 +53,16 @@ export const FIELD_AREA: Readonly<Record<string, Readonly<Record<string, TextEnt
     encounter: t('bubble', '{物陰|ものかげ}から {何|なに}かが {飛|と}び{出|だ}して きた！'),
   },
   fruit: {
-    walk3: t('bubble', 'ヤシの {葉|は}が {風|かぜ}に ゆれて いる…'),
-    walk4: t('bubble', '{甘|あま}い においが ただよって くる…'),
+    walk3: t('bubble', 'ヤシの {葉|は}が {風|かぜ}に {揺|ゆ}れて いる…'),
+    walk4: t('bubble', '{甘|あま}い {匂|にお}いが {漂|ただよ}って くる…'),
     walk5: t('bubble', '{木|き}の {上|うえ}で {何|なに}かが {動|うご}いた…'),
     walk6: t('bubble', '{色|いろ}とりどりの {花|はな}が {咲|さ}いて いる…'),
     encounter: t('bubble', '{葉|は}っぱの {陰|かげ}から {何|なに}かが {飛|と}び{出|だ}して きた！'),
   },
   snow: {
-    walk3: t('bubble', '{雪|ゆき}を ふむ {音|おと}が きゅっきゅっと {鳴|な}る…'),
-    walk4: t('bubble', '{白|しろ}い {息|いき}が ふわりと のぼって いく…'),
-    walk5: t('bubble', 'どこかで {雪|ゆき}の かたまりが どさっと {落|お}ちた…'),
+    walk3: t('bubble', '{雪|ゆき}を {踏|ふ}む {音|おと}が きゅっきゅっと {鳴|な}る…'),
+    walk4: t('bubble', '{白|しろ}い {息|いき}が ふわりと {上|のぼ}って いく…'),
+    walk5: t('bubble', 'どこかで {雪|ゆき}の {塊|かたまり}が どさっと {落|お}ちた…'),
     walk6: t('bubble', '{遠|とお}くで {鈴|すず}の {音|おと}が {鳴|な}って いる…'),
     encounter: t('bubble', '{雪|ゆき}の {中|なか}から {何|なに}かが {飛|と}び{出|だ}して きた！'),
   },

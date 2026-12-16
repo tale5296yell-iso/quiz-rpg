@@ -306,7 +306,7 @@ describe('道に立っているモンスター（onStage）', () => {
   })
   it('4章の ぬしの前：絵を しまう 地の文の窓に、トロピケラが 立っている', () => {
     const steps = sceneSteps({ kind: 'boss', areaId: 'fruit', first: true })
-    const i = steps.findIndex((s) => s.kind === 'talk' && s.line.text.includes('しまう'))
+    const i = steps.findIndex((s) => s.kind === 'talk' && s.line.text.includes('しまった'))
     expect(i).toBeGreaterThan(0)
     expect(onStage(steps, i)).toBe('kabaron')
   })

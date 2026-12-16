@@ -15,6 +15,8 @@ import desertNight from './assets/story-desert-night.webp'
 import doorway from './assets/story-doorway.webp'
 import faceMother from './assets/story-face-mother.webp'
 import hill from './assets/story-hill.webp'
+import islandDusk from './assets/story-island-dusk.webp'
+import isoDrawing from './assets/story-iso-drawing.webp'
 import mapNight from './assets/story-map-night.webp'
 import nightSea from './assets/story-night-sea.webp'
 import sewing from './assets/story-sewing.webp'
@@ -66,6 +68,9 @@ export const STORY_ART: Readonly<Record<StoryArt, StoryPicture>> = {
   // 2026-12-15 に足した絵（docs/art/v1.0/prologue.md の7・8枚目）
   doorway: { url: doorway, shows: ['father'] },
   windowMother: { url: windowMother, shows: ['mother'] },
+  // 4章（M23。docs/art/v1.0/story-scenes-ch4.md）
+  isoDrawing: { url: isoDrawing },
+  islandDusk: { url: islandDusk },
 }
 
 /** 話す人の顔（右向き。胸から上、地は透明）。窓の左上に小さく出す。いそは描かない（story.md 3章）。

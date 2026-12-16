@@ -224,7 +224,7 @@ test('物語の通し：プロローグから森のぬしと手紙まで', async
     FOREST?.ending.slice(letterAt).flatMap((p) => p.lines).length,
   )
   await settle(page)
-  await expect(page.locator('.sheetm')).toContainText('繋げる')
+  await expect(page.locator('.sheetm')).toContainText('つなげる')
   await page.locator('.sheetm .cbtn').last().click()
   await expect(page.locator('.tr-open')).toBeVisible({ timeout: 15_000 })
   await settle(page)

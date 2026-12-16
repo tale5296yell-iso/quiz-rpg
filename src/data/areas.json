@@ -519,7 +519,7 @@
           "doribu-fruit",
           "goringo-fruit"
         ],
-        "fields": ["fruit-field-2", "fruit-field-3"],
+        "fields": ["fruit-field-3"],
         "missions": [
           {
             "kind": "variety",
@@ -543,7 +543,7 @@
           "goringo-fruit",
           "oumun-fruit"
         ],
-        "fields": ["fruit-field-3", "fruit-field-4"],
+        "fields": ["fruit-field-4"],
         "missions": [
           {
             "kind": "weakness",
@@ -662,7 +662,7 @@
           "tsunoshika-snow",
           "sorikuzuri-snow"
         ],
-        "fields": ["snow-field-2", "snow-field-3"],
+        "fields": ["snow-field-3"],
         "missions": [
           {
             "kind": "variety",
@@ -712,7 +712,7 @@
           "mochiyaku-snow",
           "yukihyon-snow"
         ],
-        "fields": ["snow-field-3", "snow-field-4"],
+        "fields": ["snow-field-4"],
         "missions": [
           {
             "kind": "variety",

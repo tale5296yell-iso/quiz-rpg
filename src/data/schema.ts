@@ -70,9 +70,12 @@ export type DraftQuestion = z.infer<typeof DraftQuestionSchema>
 const ratio = z.number().min(0).max(1)
 const point = z.tuple([ratio, ratio])
 
-/** 絵の見た目の大きさ（scale）の範囲。小さなモンスターを小さく見せる（M8 の D6） */
+/**
+ * 絵の見た目の大きさ（scale）の範囲。小さなモンスターを小さく見せる（M8 の D6）。
+ * 1 を越えるのは、持ち物を高く掲げて体が小さく写る絵だけ（M24、ゴリンゴ。いその指摘「少し小さい」）
+ */
 export const ART_SCALE_MIN = 0.3
-export const ART_SCALE_MAX = 1
+export const ART_SCALE_MAX = 1.3
 /** 看板の傾きの範囲（度） */
 const SIGN_ROTATION_LIMIT = 45
 

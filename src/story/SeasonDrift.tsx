@@ -26,7 +26,7 @@ export function SeasonDrift() {
       {SNOW.map(({ x, delay, size }) => (
         <i
           key={`s${x}`}
-          className="st-snow"
+          className="st-drift-snow"
           style={{ left: `${x}%`, width: size, height: size, animationDelay: `${delay}s` }}
         />
       ))}

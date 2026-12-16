@@ -584,7 +584,8 @@
         "monsterIds": [
           "yukikko-snow",
           "minotanu-snow",
-          "yuzaru-snow"
+          "yuzaru-snow",
+          "fuyubane-snow"
         ],
         "fields": ["snow-field-1"],
         "missions": [
@@ -633,7 +634,8 @@
         "monsterIds": [
           "fuyubane-snow",
           "yamaneru-snow",
-          "tsunoshika-snow"
+          "tsunoshika-snow",
+          "sorikuzuri-snow"
         ],
         "fields": ["snow-field-2"],
         "missions": [
@@ -681,6 +683,8 @@
         "name": "{湯|ゆ}の {谷|たに}",
         "zakoCount": 5,
         "monsterIds": [
+          "fuyubane-snow",
+          "tsunoshika-snow",
           "sorikuzuri-snow",
           "mochiyaku-snow",
           "yukihyon-snow"
@@ -704,10 +708,11 @@
         "name": "{灯|あか}りの ともる {道|みち}",
         "zakoCount": 5,
         "monsterIds": [
-          "mochiyaku-snow",
-          "yukihyon-snow",
+          "yamaneru-snow",
+          "tsunoshika-snow",
           "sorikuzuri-snow",
-          "tsunoshika-snow"
+          "mochiyaku-snow",
+          "yukihyon-snow"
         ],
         "fields": ["snow-field-3", "snow-field-4"],
         "missions": [

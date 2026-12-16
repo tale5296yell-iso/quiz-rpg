@@ -161,10 +161,7 @@
   opacity: 0.8;
 }
 
-/* 低い画面（375×550）：修行のカードの分だけ上の帯とすき間を詰め、カード6枚がスクロールなしで収まるように */
-.stage-body-tr .stage-list {
-  justify-content: safe center;
-}
+/* 低い画面（375×550）：修行のカードの分だけ上の帯とすき間を詰める（ステージのカードは一覧の中でスクロールする） */
 @media (max-height: 600px) {
   .stage-body-tr {
     gap: 6px;
@@ -175,12 +172,6 @@
   .stage-body-tr .stage-list {
     gap: 4px;
     padding: 0 4px;
-  }
-  .stage-body-tr .stage-list > li {
-    min-height: 56px;
-  }
-  .stage-body-tr .stage-list > li:last-child {
-    min-height: 60px;
   }
   .stage-body-tr .tr-card.stage-card {
     min-height: 56px;

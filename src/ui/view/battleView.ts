@@ -263,6 +263,7 @@ function spellReason(save: Save, spell: SpellId, ctx: GameContext): string | nul
     if (battle.phase === 'selectGenre') return say(BATTLE.reasonQuestionOnly)
     if ((battle.current?.removed.length ?? 0) > 0) return say(BATTLE.reasonUsed)
   }
+  if (spell === 'saabisu' && battle.phase !== 'selectGenre') return say(BATTLE.reasonSelectOnly)
   if (spell === 'yobinaoshi' || spell === 'mamorinotate') {
     if (battle.phase !== 'selectGenre') return say(BATTLE.reasonSelectOnly)
     if (battle.isTutorial) return say(BATTLE.reasonNotNow)

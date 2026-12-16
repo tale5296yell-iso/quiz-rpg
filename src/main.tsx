@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { App } from './App.tsx'
 import { watchAppHeight } from './ui/appHeight.ts'
+import { watchBrokenImages } from './ui/art/brokenImages.ts'
 // フォント（Zen Maru Gothic）を同梱する（M3 の D14）
 import '@fontsource/zen-maru-gothic/400.css'
 import '@fontsource/zen-maru-gothic/700.css'
@@ -26,6 +27,7 @@ if (!root) {
 }
 
 watchAppHeight(window)
+watchBrokenImages(window)
 
 createRoot(root).render(
   <StrictMode>

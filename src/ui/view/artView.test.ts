@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { backdropFile } from '../../data/art.ts'
 import type { Area, ArtCatalog, Monster } from '../../data/schema.ts'
 import {
   areaArtUrls,
@@ -10,6 +11,7 @@ import {
   monsterArtUrls,
   monsterArtView,
   monsterFaceView,
+  prefetchBackdropUrls,
 } from './artView.ts'
 
 const catalog: ArtCatalog = {
@@ -362,5 +364,78 @@ describe('monsterFaceView（仲間の顔の丸。M19 の D11）', () => {
       xPct: 50,
       yPct: 100,
     })
+  })
+})
+
+describe('prefetchBackdropUrls（M25 の D5：行けるエリアの背景を裏で読む）', () => {
+  const area = (id: string, order: number, fieldNames: readonly (readonly string[])[]): Area => ({
+    id,
+    order,
+    name: id,
+    theme: ['ikimono'],
+    stages: fieldNames.map((fields) => ({
+      zakoCount: 1,
+      monsterIds: ['a'],
+      missions: [{ kind: 'noMiss' }, { kind: 'quick', questions: 9 }, { kind: 'combo', combo: 2 }],
+      fields: [...fields],
+    })),
+    bossId: 'boss',
+    art: { battle: `${id}-battle`, boss: `${id}-lair`, sheet: `sheet-${id}` },
+  })
+  const areas = [
+    area('cave', 2, [['cave-field-1'], ['cave-field-1', 'cave-field-2']]),
+    area('forest', 1, [['forest-field-1']]),
+    area('ruins', 3, [['ruins-field-1'], ['ruins-field-2']]),
+    area('fruit', 4, [['fruit-field-1']]),
+  ]
+  const names = [
+    ...['forest', 'cave', 'ruins', 'fruit'].flatMap((id) => [
+      `${id}-battle`,
+      `${id}-lair`,
+      `sheet-${id}`,
+    ]),
+    'forest-field-1',
+    'cave-field-1',
+    'cave-field-2',
+    'ruins-field-1',
+    'ruins-field-2',
+    'fruit-field-1',
+  ]
+  const urls = Object.fromEntries(names.map((n) => [backdropFile(n), `/assets/${n}-h.webp`]))
+  const u = (n: string) => `/assets/${n}-h.webp`
+
+  it('はじめは森だけが行けるので、読む物はない（森の背景は先に保存に入っている）', () => {
+    expect(prefetchBackdropUrls(areas, [], urls)).toEqual([])
+  })
+
+  it('森をクリアしたら、洞窟の背景を ステージ1の道 → すみか → 戦闘 → 残りの道 の順で（窓の絵は読まない）', () => {
+    expect(prefetchBackdropUrls(areas, ['forest'], urls)).toEqual([
+      u('cave-field-1'),
+      u('cave-lair'),
+      u('cave-battle'),
+      u('cave-field-2'),
+    ])
+  })
+
+  it('まだクリアしていない行けるエリアを先に、遊び済みのエリアを後に（まだ行けないエリアは読まない）', () => {
+    const got = prefetchBackdropUrls(areas, ['forest', 'cave'], urls)
+    expect(got.slice(0, 4)).toEqual([
+      u('ruins-field-1'),
+      u('ruins-lair'),
+      u('ruins-battle'),
+      u('ruins-field-2'),
+    ])
+    expect(got.slice(4)).toEqual([
+      u('cave-field-1'),
+      u('cave-lair'),
+      u('cave-battle'),
+      u('cave-field-2'),
+    ])
+    expect(got.some((url) => url.includes('fruit'))).toBe(false)
+  })
+
+  it('ファイルの無い背景は飛ばす', () => {
+    const { [backdropFile('cave-lair')]: _gone, ...rest } = urls
+    expect(prefetchBackdropUrls(areas, ['forest'], rest)).not.toContain(u('cave-lair'))
   })
 })

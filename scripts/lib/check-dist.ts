@@ -5,11 +5,15 @@
 
 import {
   MAP_TILE_PREFIX,
+  MAX_AREA_BACKDROP_BYTES,
   MAX_IMAGE_BYTES,
   MAX_MAP_TILE_BYTES,
   MAX_MEDIA_TOTAL_BYTES,
+  MAX_PRECACHE_BYTES,
 } from './art-limits.ts'
 import {
+  AREA_BACKDROPS_CACHE,
+  deferredBackdropArea,
   isPrecacheExempt,
   isPwaIcon,
   MAX_PWA_ICON_BYTES,
@@ -164,6 +168,21 @@ export type PwaInput = {
   readonly hasManifest: boolean
   /** dist の全部のファイル（パスは dist からの相対、区切りは /） */
   readonly allFiles: readonly string[]
+  /** ファイルの大きさ（バイト。キーは allFiles と同じパス）。なければ量の上限の検査を省く */
+  readonly bytes?: Readonly<Record<string, number>>
+}
+
+/**
+ * Service Worker の runtimeCaching のうち、エリアの背景（キャッシュ名 area-backdrops）を CacheFirst で当てる決まり。
+ * workbox の generateSW は `registerRoute(/…/,new x.CacheFirst({cacheName:"area-backdrops",…` と書き出す。なければ null
+ */
+export function areaBackdropRoute(swContent: string): RegExp | null {
+  const pattern = new RegExp(
+    String.raw`registerRoute\(\s*\/((?:\\.|[^/\\\n])+)\/([a-z]*)\s*,\s*new\s+[\w$.]*CacheFirst\(\s*\{\s*cacheName:\s*"${AREA_BACKDROPS_CACHE}"`,
+  )
+  const match = pattern.exec(swContent)
+  if (match?.[1] === undefined) return null
+  return new RegExp(match[1], match[2] ?? '')
 }
 
 /** Service Worker（workbox の generateSW）が先に保存するファイルの一覧（`url:"..."` を拾う） */
@@ -191,7 +210,24 @@ export function checkPwa(input: PwaInput): DistReport {
   const twice = urls.filter((url, i) => urls.indexOf(url) !== i)
   for (const url of new Set(twice)) errors.push(`${url} が先に保存の一覧に2回あります`)
   if (cached.size === 0) errors.push(`dist/${PWA_SW_FILE} に先に保存するファイルの一覧がありません`)
-  const missing = input.allFiles.filter((f) => !isPrecacheExempt(f) && !cached.has(f))
+  // 森より後のエリアの背景は先に保存しない（M25 の D5）。外した物は runtimeCaching で、初めて読んだときにしまう
+  const deferred = input.allFiles.filter((f) => deferredBackdropArea(f) !== null)
+  const route = areaBackdropRoute(input.swContent)
+  if (deferred.length > 0 && route === null)
+    errors.push(
+      `dist/${PWA_SW_FILE} に、エリアの背景をしまう決まり（runtimeCaching の ${AREA_BACKDROPS_CACHE}）がありません`,
+    )
+  for (const file of deferred) {
+    if (cached.has(file))
+      errors.push(
+        `${file} が先に保存の一覧に入っています（エリアの背景は初めて入ったときに読む。globIgnores）`,
+      )
+    if (route !== null && !route.test(`/${file}`))
+      errors.push(`${file} が runtimeCaching の ${AREA_BACKDROPS_CACHE} の決まりに当たりません`)
+  }
+  const missing = input.allFiles.filter(
+    (f) => !isPrecacheExempt(f) && deferredBackdropArea(f) === null && !cached.has(f),
+  )
   for (const file of missing.slice(0, 10))
     errors.push(`${file} が先に保存の一覧にありません（vite.config.ts の globPatterns）`)
   if (missing.length > 10)
@@ -204,6 +240,30 @@ export function checkPwa(input: PwaInput): DistReport {
       errors.push(`${url} が先に保存の一覧にあるのに、dist にありません`)
   }
   notes.push(`PWA：先に保存するファイル ${cached.size} 個`)
+  const bytes = input.bytes
+  if (bytes !== undefined) {
+    const precached = [...cached].reduce((sum, url) => sum + (bytes[url] ?? 0), 0)
+    if (precached > MAX_PRECACHE_BYTES)
+      errors.push(
+        `先に保存する量が ${Math.round(precached / 1000)}kB あります（上限 ${MAX_PRECACHE_BYTES / 1000}kB。art-limits.ts）`,
+      )
+    notes.push(`PWA：先に保存する量 ${Math.round(precached / 1000)}kB`)
+    const byArea = new Map<string, number>()
+    for (const file of deferred) {
+      const area = deferredBackdropArea(file) ?? ''
+      byArea.set(area, (byArea.get(area) ?? 0) + (bytes[file] ?? 0))
+    }
+    for (const [area, total] of byArea) {
+      if (total > MAX_AREA_BACKDROP_BYTES)
+        errors.push(
+          `${area} の背景の合計が ${Math.round(total / 1000)}kB あります（1エリアの上限 ${MAX_AREA_BACKDROP_BYTES / 1000}kB）`,
+        )
+    }
+    const deferredTotal = [...byArea.values()].reduce((sum, n) => sum + n, 0)
+    notes.push(
+      `PWA：先に保存しないエリアの背景 ${deferred.length} 個、合計 ${Math.round(deferredTotal / 1000)}kB`,
+    )
+  }
   return { errors, notes }
 }
 

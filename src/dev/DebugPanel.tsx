@@ -211,6 +211,13 @@ export default function DebugPanel({ state, dispatch, play, story, talking }: De
             >
               さいごの 章の おわりを もう一度（地図で）
             </button>
+            <button
+              type="button"
+              className={button}
+              onClick={() => window.location.assign('/?story')}
+            >
+              物語の 場面を えらんで 見る
+            </button>
           </div>
           <div className="grid grid-cols-2 gap-1">
             <button

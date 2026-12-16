@@ -22,6 +22,8 @@
 | 鉄瓶の 湯が、しゅんしゅん 鳴って いる（ぬしの前の文。同じ部屋） | いろりに かかった鉄瓶 |
 | 開いた 戸から、冷たい 風が 吹きこんで きた | 開いた戸（風は描かない） |
 
+**いろりと火は、上から3分の2までに入れる**（下の3分の1は文の窓に隠れる。仮の `snow-lair` では、375×667 の画面で いろりの火が文の窓に隠れ、鉄瓶と自在鉤だけが見えた。M24 の写真つきレビュー）。
+
 描かない物：人（いそ・父）、ユキオサ、ユキオサの杖とランタン、手紙、お椀、スープ、樽（文が言わない物を足すと、文と食い違って見える）。時刻は**昼**（文は時刻を言わない。仮の絵も昼）。
 
 ```
@@ -49,7 +51,7 @@ MOOD
 Quiet, warm and a little lonely: a warm room where someone was cared for, now empty.
 
 COMPOSITION
-The fire, the kettle and the open doors with the falling snow are in the upper 65 percent of the image and at least 12 percent away from the left and right edges. The bottom third is only the calm, softly lit wooden floor and the edge of a tatami mat, because a text box will cover it.
+The whole sunken fireplace with its fire, the kettle and the open doors with the falling snow are in the upper two thirds of the image (the fireplace must not reach into the bottom third) and at least 12 percent away from the left and right edges. The bottom third is only the calm, softly lit wooden floor and the edge of a tatami mat, because a text box will cover it.
 
 No people, no animals. No walking stick, no lantern on a stick, no letters or papers, no bowls, no barrels. No lettering, no insects.
 ```

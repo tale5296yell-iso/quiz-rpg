@@ -8,10 +8,10 @@ import { OPAQUE_ALPHA } from './art-limits.ts'
 /** 横の範囲（px。x0 以上 x1 未満） */
 export type ColumnRange = readonly [number, number]
 
-/** 縦の列ごとの、不透明な画素（透明度 > OPAQUE_ALPHA）の数 */
-export function opaqueColumns(image: RgbaImage): number[] {
+/** 縦の列ごとの、不透明な画素（透明度 > OPAQUE_ALPHA）の数（行 yFrom 以上 yTo 未満だけを数える） */
+export function opaqueColumns(image: RgbaImage, yFrom = 0, yTo = image.height): number[] {
   const counts = new Array<number>(image.width).fill(0)
-  for (let y = 0; y < image.height; y++) {
+  for (let y = Math.max(0, yFrom); y < Math.min(image.height, yTo); y++) {
     for (let x = 0; x < image.width; x++) {
       if ((image.data[(y * image.width + x) * 4 + 3] ?? 0) > OPAQUE_ALPHA) {
         counts[x] = (counts[x] ?? 0) + 1
@@ -63,10 +63,17 @@ export function proposeColumnRanges(
   return { ranges, gaps: chosen }
 }
 
-/** 範囲の外を透明にした絵（入力は書き換えない） */
-export function clearOutsideColumns(image: RgbaImage, [x0, x1]: ColumnRange): RgbaImage {
+/**
+ * 範囲の外を透明にした絵（入力は書き換えない）。below があれば、行 below.y から下は below の範囲を使う
+ */
+export function clearOutsideColumns(
+  image: RgbaImage,
+  range: ColumnRange,
+  below?: { readonly y: number; readonly range: ColumnRange },
+): RgbaImage {
   const data = new Uint8Array(image.data)
   for (let y = 0; y < image.height; y++) {
+    const [x0, x1] = below !== undefined && y >= below.y ? below.range : range
     for (let x = 0; x < image.width; x++) {
       if (x < x0 || x >= x1) data[(y * image.width + x) * 4 + 3] = 0
     }

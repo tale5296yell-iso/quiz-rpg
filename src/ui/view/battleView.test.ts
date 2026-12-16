@@ -309,7 +309,7 @@ describe('仲間の顔の欄（M19 の D11・D12）', () => {
     const prepared = act(save, { type: 'useSkill', companionId: FIRST_COMPANION }, ctx)
     const v = view(prepared)
     expect(v.members[0]?.state).toBe('charged')
-    expect(v.prepared).toEqual({ kind: 'double', by: FIRST_COMPANION, left: 1 })
+    expect(v.prepared).toEqual({ kind: 'double', by: FIRST_COMPANION, left: 1, power: 2 })
   })
 
   it('気絶した子は「きぜつ」。その子の得意は印を付けない', () => {

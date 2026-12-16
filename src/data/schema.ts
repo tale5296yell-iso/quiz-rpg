@@ -326,6 +326,14 @@ export const StageSchema = z.strictObject({
   fields: z.array(slug).min(1).optional(),
   /** ミッション（3つ。M13 の 7.2） */
   missions: z.array(MissionSchema).length(3),
+  /**
+   * 目安 Lv（M25 の D6）：難易度ごとの、仲間の顔ぶれの平均 Lv の目安（ステージ一覧のカードに出す）。
+   * ザコのステージは初めて始めるとき、ぬしのいる最後のステージは初めて勝ったときの値（pnpm sim --guide）。
+   * テストの fixtures を壊さないよう省いてよい。値の範囲と「奥ほど下がらない」は parseContent が検査する
+   */
+  guide: z
+    .strictObject({ relaxed: positiveInt, normal: positiveInt, challenge: positiveInt })
+    .optional(),
 })
 export type Stage = z.infer<typeof StageSchema>
 

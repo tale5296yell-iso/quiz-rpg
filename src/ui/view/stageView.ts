@@ -4,10 +4,11 @@
 
 import type { Save, StageRecord } from '../../data/saveSchema.ts'
 import type { Area, Mission, Monster } from '../../data/schema.ts'
+import type { Balance } from '../../game/balance.ts'
 import type { GameContext } from '../../game/context.ts'
 import { defeatExp } from '../../game/growth.ts'
 import { countMet, type MissionProgress, missionProgress } from '../../game/missions.ts'
-import { companionInfo, partyHpTotals } from '../../game/party.ts'
+import { averageLevel, companionInfo, partyHpTotals } from '../../game/party.ts'
 import { canExit, canStartWithoutParty } from '../../game/run.ts'
 import {
   isLastStage,
@@ -22,7 +23,7 @@ import {
 import { type CompanionSkillId, type GenreId, PARTY_SIZE_MAX } from '../../game/types.ts'
 import { say } from '../../text/entry.ts'
 import { GENRE_TEXT } from '../../text/names.ts'
-import { MAP } from '../../text/screens.ts'
+import { MAP, STAGE } from '../../text/screens.ts'
 import { areaBestiary } from './mapView.ts'
 
 export type StageChip = {
@@ -44,6 +45,8 @@ export type StageChip = {
   readonly record: StageRecord | null
   /** ミッションの王冠3つ */
   readonly missions: readonly MissionView[]
+  /** プレイヤーの難易度の目安 Lv（データに無ければ null。M25 の D6） */
+  readonly guide: number | null
 }
 
 export type MissionView = {
@@ -100,6 +103,27 @@ export function themeHint(theme: readonly GenreId[]): string {
   return say(MAP.theme, { genre: theme.map((g) => say(GENRE_TEXT[g].name)).join('・') })
 }
 
+/** 今の顔ぶれの平均 Lv（切り捨て。顔ぶれが空なら null。目安 Lv と並べる。M25 の D6） */
+export function partyLevelNow(save: Save, balance: Balance): number | null {
+  return averageLevel(save, save.progress.party, balance)
+}
+
+/**
+ * カードの目安 Lv の行（M25 の D6・計画レビュー G2）：「目安 Lv 12」と「今の 仲間 Lv 10」（ふりがな記法）。
+ * 目安が無いステージは null（何も出さない）。顔ぶれが空なら、今の 仲間 Lv は出さない。
+ * 足りるか・足りないかは色や印で示さない（並べて見比べるだけ。Q4）
+ */
+export function stageGuideView(
+  guide: number | null,
+  partyLevel: number | null,
+): { readonly guide: string; readonly party: string | null } | null {
+  if (guide === null) return null
+  return {
+    guide: say(STAGE.guideLevel, { n: guide }),
+    party: partyLevel === null ? null : say(STAGE.partyLevel, { n: partyLevel }),
+  }
+}
+
 export function stageSelectView(save: Save, area: Area): StageSelectView {
   const areaCleared = save.progress.clearedAreaIds.includes(area.id)
   const reachable = reachableStageIndex(save, area)
@@ -120,6 +144,7 @@ export function stageSelectView(save: Save, area: Area): StageSelectView {
       next: index === reachable && !cleared,
       record: rec,
       missions: stageMissions(rec, stage.missions),
+      guide: stage.guide?.[save.profile.difficulty] ?? null,
     }
   })
   return {

@@ -183,19 +183,24 @@ function clipSheet(
   check: boolean,
   out: { lines: string[]; errors: string[]; warnings: string[] },
 ): RgbaImage[] | null {
-  const columns = keyed.map(opaqueColumns)
+  const columns = keyed.map((image) => opaqueColumns(image))
   const proposal = proposeColumnRanges(columns, slot.count)
-  const range = proposal?.ranges[slot.index]
-  if (proposal === null || range === undefined) {
-    out.errors.push(
-      `${entry.base}: 体と体のすき間が ${slot.count - 1} か所 見つかりません（体どうしが重なっている？）`,
+  const proposed = proposal?.ranges[slot.index]
+  if (proposal === null || proposed === undefined) {
+    // 体どうしが横に重なる絵は、clipX（と clipXBelow）を手で書けば、境の検査だけで進める（M25）
+    if (entry.clipX === undefined) {
+      out.errors.push(
+        `${entry.base}: 体と体のすき間が ${slot.count - 1} か所 見つかりません（体どうしが重なっている？ clipX と clipXBelow を手で書く）`,
+      )
+      return null
+    }
+  } else {
+    const gapText = proposal.gaps.map(([a, b]) => `${a}〜${b - 1}（${b - a}px）`).join('・')
+    out.lines.push(
+      `clipX の案（${slot.count}体のうち左から ${slot.index + 1}体目。すき間 ${gapText} の真ん中で分ける）: [${proposed[0]}, ${proposed[1]}]`,
     )
-    return null
   }
-  const gapText = proposal.gaps.map(([a, b]) => `${a}〜${b - 1}（${b - a}px）`).join('・')
-  out.lines.push(
-    `clipX の案（${slot.count}体のうち左から ${slot.index + 1}体目。すき間 ${gapText} の真ん中で分ける）: [${range[0]}, ${range[1]}]`,
-  )
+  const range = proposed ?? entry.clipX ?? [0, 0]
   if (entry.clipX === undefined) {
     const message = `manifest に clipX がありません。案 [${range[0]}, ${range[1]}] を書きます`
     // --check では案の範囲で続け、crop の案も出す
@@ -211,16 +216,28 @@ function clipSheet(
     out.errors.push(`clipX [${clip[0]}, ${clip[1]}] が元の絵の幅（${width}）の外に出ています`)
     return null
   }
-  for (const [i, c] of columns.entries()) {
-    const cut = cutColumns(c, clip)
-    if (cut.length > 0) {
-      out.errors.push(
-        `${layers[i]?.raw}: clipX の境 x=${cut.join('・')} に体がかかっています（すき間の中で分ける。案 [${range[0]}, ${range[1]}]）`,
-      )
+  const lower = entry.clipXBelow
+  const below =
+    lower === undefined ? undefined : { y: lower[0], range: [lower[1], lower[2]] as const }
+  for (const [i, image] of keyed.entries()) {
+    const bands =
+      below === undefined
+        ? [{ counts: columns[i] ?? [], clip, name: 'clipX' }]
+        : [
+            { counts: opaqueColumns(image, 0, below.y), clip, name: 'clipX' },
+            { counts: opaqueColumns(image, below.y), clip: below.range, name: 'clipXBelow' },
+          ]
+    for (const band of bands) {
+      const cut = cutColumns(band.counts, band.clip)
+      if (cut.length > 0) {
+        out.errors.push(
+          `${layers[i]?.raw}: ${band.name} の境 x=${cut.join('・')} に体がかかっています（すき間の中で分ける。案 [${range[0]}, ${range[1]}]）`,
+        )
+      }
     }
   }
   if (out.errors.length > 0) return null
-  return keyed.map((image) => clearOutsideColumns(image, clip))
+  return keyed.map((image) => clearOutsideColumns(image, clip, below))
 }
 
 async function processMonster(

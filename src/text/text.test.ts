@@ -161,7 +161,13 @@ describe('進化した スキルの名前（M20 の K9）', () => {
     const faster = Object.entries(COMPANION_SKILL_TEXT)
       .filter(([, v]) => v.faster === true)
       .map(([id]) => id)
-    expect(faster.sort()).toEqual(['favoriteStar', 'hearth', 'persistDouble', 'resetAllies'])
+    expect(faster.sort()).toEqual([
+      'favoriteStar',
+      'hearth',
+      'oonigiwai',
+      'persistDouble',
+      'resetAllies',
+    ])
     expect(companionSkillName('double', false)).toBe(COMPANION_SKILL_TEXT.double.name)
     expect(companionSkillName('double', true)).toBe(COMPANION_SKILL_TEXT.double.evolvedName)
   })

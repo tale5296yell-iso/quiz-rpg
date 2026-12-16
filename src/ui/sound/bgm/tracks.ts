@@ -14,6 +14,7 @@ export const TRACK_IDS = [
   'ruins',
   'fruit',
   'snow',
+  'festival',
   'battle',
   'boss',
   'clear',
@@ -468,6 +469,41 @@ const SNOW: TrackDef = {
   ],
 }
 
+// ---- お祭りの町：祭りばやし（ニ長調・120bpm。M25）。旋律は D・E・F#・A・B の5つの音だけで書き（祭りの笛の音階に寄せる）、
+// フルートが篠笛のように細かく動く。伴奏はピチカートの刻み、大太鼓と小太鼓で「ドン ドン カッ」、ハイハットを鉦のように。
+// 雪山の村のしっとりした曲から、にぎやかに明るく。くり返しは 16小節で 32 秒 ----
+const FESTIVAL_PROG = 'D | D | G | D | Bm | G | A | A | D | D | G | Em | Bm | G | A | D'
+const FESTIVAL_MELODY = joinParts(
+  'D5 E5 F#5 A5 - B5 A5 F#5',
+  'A5 - B5 A5 F#5 E5 D5 -',
+  'B4 D5 E5 - D5 B4 D5 E5',
+  'F#5 - - E5 D5 - . .',
+  'B5 - A5 B5 D6 - B5 A5',
+  'B5 A5 F#5 - E5 D5 E5 -',
+  'E5 - F#5 A5 - E5 F#5 E5',
+  'A5 - - - - - . .',
+  'D6 - B5 A5 - B5 D6 -',
+  'E6 - D6 B5 A5 - F#5 A5',
+  'B5 - D6 - B5 A5 B5 -',
+  'E5 - F#5 E5 D5 - B4 -',
+  'D5 - F#5 - B5 - A5 F#5',
+  'B5 - - A5 B5 - D6 -',
+  'E6 - D6 - B5 A5 F#5 E5',
+  'D5 - - - - - . .',
+)
+const FESTIVAL: TrackDef = {
+  bpm: 120,
+  stepsPerBar: S,
+  bars: 16,
+  parts: [
+    { inst: 'flute', gain: 0.42, notes: FESTIVAL_MELODY },
+    { inst: 'pizz', gain: 0.2, notes: chordPart(FESTIVAL_PROG, S, '1 . 8 . 5 . 8 .', 3) },
+    { inst: 'bass', gain: 0.36, notes: chordPart(FESTIVAL_PROG, S, '1 . 1 . 5 . 1 .', 2) },
+    { inst: 'strings', gain: 0.08, notes: chordPart(FESTIVAL_PROG, S, 'chord - - - - - - -', 3) },
+    { inst: 'drums', gain: 0.3, notes: repeatBar('k . k h s . k h', 16) },
+  ],
+}
+
 // ---- 戦闘：ザコとの戦い（ホ短調。速い刻みと金管の旋律。全エリアで共通。M11 でユーザーの指示で道中の曲と分けた） ----
 const BATTLE_PROG = 'Em | C | D | Em | Em | C | Am | B | C | D | Bm | Em | Am | C | D | B'
 const BATTLE: TrackDef = {
@@ -808,6 +844,7 @@ export const TRACKS: Readonly<Record<TrackId, TrackDef>> = {
   ruins: RUINS,
   fruit: FRUIT,
   snow: SNOW,
+  festival: FESTIVAL,
   battle: BATTLE,
   boss: BOSS,
   clear: CLEAR,
@@ -822,18 +859,20 @@ export const AREA_TRACKS: Readonly<Record<string, TrackId>> = {
   ruins: 'ruins',
   fruit: 'fruit',
   snow: 'snow',
+  festival: 'festival',
 }
 
 /** 次に要りそうな曲（先に書き出しておく。D1）。エリアに入ると 3 秒で戦闘の曲に変わるので、地図で両方を作っておく */
 export const NEXT_TRACKS: Readonly<Record<TrackId, readonly TrackId[]>> = {
   title: ['map'],
   // 地図からはどのエリアにも入れるので、エリアの曲を両方先に作る（M16 の計画レビュー）
-  map: ['forest', 'cave', 'ruins', 'fruit', 'snow', 'battle'],
+  map: ['forest', 'cave', 'ruins', 'fruit', 'snow', 'festival', 'battle'],
   forest: ['battle', 'boss'],
   cave: ['battle', 'boss'],
   ruins: ['battle', 'boss'],
   fruit: ['battle', 'boss'],
   snow: ['battle', 'boss'],
+  festival: ['battle', 'boss'],
   battle: ['boss'],
   boss: ['clear'],
   clear: [],

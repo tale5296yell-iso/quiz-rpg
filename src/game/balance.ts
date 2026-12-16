@@ -84,6 +84,11 @@ export type CompanionSkillsBalance = {
   }
   /** いろりばた（ユキオサ。M24 の D2）：気絶している仲間を全員、最大HP × healRate（切り上げ）で起こす */
   readonly hearth: SkillCooldown & { readonly healRate: number }
+  /**
+   * おおにぎわい（ミケオンド。M25 の D2 の案 A）：押した後の正解で、攻撃した全員に ＋k（k 回目の正解。cap まで）。
+   * uses 回の正解で終わる。まちがえたら消える。弱点の倍率・敵の得意の引き算の後に足す（ため の枠）。run.combo は使わない
+   */
+  readonly oonigiwai: SkillCooldown & { readonly cap: number; readonly uses: number }
   /** かけらあつめ（レア）：ステージをクリアしたら、ほしのかけら ＋amount（かけらは M20。M19 では効かない） */
   readonly shards: { readonly amount: number; readonly evolvedAmount: number }
   /** けいけんアップ（レア）：ステージで仲間がもらう経験値 × rate（進化で evolvedRate。切り捨て） */
@@ -243,6 +248,13 @@ export type Balance = {
       /** 消すまちがいの数 */
       readonly removeCount: number
     }
+    /** サービス もんだい（M25 の D3） */
+    readonly saabisu: SpellBalance & {
+      /** はじめて使える場面の案内を出すのは、候補の いちばん低い★が これ以上のとき（簡単な候補が無い） */
+      readonly hintMinStars: number
+      /** sim のボットが使うのは、候補の いちばん低い★が これ以上のとき */
+      readonly botMinStars: number
+    }
   }
   readonly relief: {
     /** 同じエリアでこの回数続けて負けたら「のんびり」を提案する */
@@ -384,6 +396,8 @@ export const BALANCE = {
       },
       // いろりばた（ユキオサ。M24 の D2。仮）
       hearth: { cooldown: 6, evolvedCooldown: 5, healRate: 0.5 },
+      // おおにぎわい（ミケオンド。M25 の D2。仮。お祭りの町の次のエリアの sim で決める）
+      oonigiwai: { cooldown: 6, evolvedCooldown: 5, cap: 3, uses: 3 },
       shards: { amount: 5, evolvedAmount: 10 },
       expUp: { rate: 1.2, evolvedRate: 1.5 },
     },
@@ -463,6 +477,7 @@ export const BALANCE = {
       cheer: 'cooldown',
       endure: 'cooldown',
       hearth: 'cooldown',
+      oonigiwai: 'cooldown',
       shards: 'shards',
       expUp: 'expRate',
     },
@@ -485,6 +500,8 @@ export const BALANCE = {
     betsunomichi: { cooldown: 6, learnAfterClears: 4 },
     // あったか スープ（M24 の Q1・D6。ユキオサに勝つと覚える。クールタイムは仮。雪山の sim で決める）
     attakasupu: { cooldown: 10, learnAfterClears: 5 },
+    // サービス もんだい（M25 の Q1・D3 の案 A。ミケオンドに勝つと覚える。クールタイムは仮）
+    saabisu: { cooldown: 6, learnAfterClears: 6, hintMinStars: 2, botMinStars: 4 },
   },
   relief: {
     suggestRelaxedAfterLosses: 2,

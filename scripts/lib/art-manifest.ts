@@ -39,6 +39,11 @@ export const ManifestSchema = z.strictObject({
        */
       clipX: z.tuple([px, px.min(1)]).optional(),
       /**
+       * 体どうしが横に重なって、縦の1本の線では分けられない絵（M25 の zako-festival-2：しっぽと うちわ）で、
+       * この行（y）から下だけ使う横の範囲（元の絵の px：y, x0, x1）。上の行は clipX を使う。clipX と一緒に書く
+       */
+      clipXBelow: z.tuple([px.min(1), px, px.min(1)]).optional(),
+      /**
        * 体のまわりに半透明の光のふちがある絵の、光の色（#rrggbb。レアの金の光）。
        * 光に混ざった背景の青を取り除いて、この色の半透明にする。書かないと、光が灰色がかって見える
        */
@@ -111,6 +116,10 @@ export function checkManifest(manifest: Manifest): string[] {
     seen.add(m.set)
     if (m.rotate !== undefined && m.clipX !== undefined)
       errors.push(`monsters ${m.set}: rotate は clipX と一緒に使いません`)
+    if (m.clipXBelow !== undefined && m.clipX === undefined)
+      errors.push(`monsters ${m.set}: clipXBelow は clipX と一緒に書きます`)
+    if (m.clipXBelow !== undefined && m.clipXBelow[1] >= m.clipXBelow[2])
+      errors.push(`monsters ${m.set}: clipXBelow の左が右以上です`)
   }
   // 1枚の絵から何体も切り出す組（土台の絵が同じ組）
   const sheets = new Map<string, ManifestMonster[]>()

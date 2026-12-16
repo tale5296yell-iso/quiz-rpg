@@ -10,6 +10,7 @@ import type { SimResult } from '../src/game/simulate.ts'
 import { readRawContent } from './lib/fs-content.ts'
 import { scenarios, TARGETS } from './lib/sim-config.ts'
 import { firstAreaWeaknessGenres, syntheticQuestions } from './lib/sim-content.ts'
+import { lowerMedian, nonDecreasing, runGuide } from './lib/sim-guide.ts'
 import { aggregate, judge, percentile90, runSim, type ScenarioStats } from './lib/sim-report.ts'
 
 function productionContent(): Content {
@@ -109,6 +110,7 @@ describe('集計と判定', () => {
         mamorinotate: 0,
         betsunomichi: 0,
         attakasupu: 0,
+        saabisu: 0,
       },
       zakoBattleQuestions: [3, 5],
       questionsByStage: [10],
@@ -122,6 +124,7 @@ describe('集計と判定', () => {
       weaknessOffered: { turns: 0, offered: 0 },
       capped: false,
       whistleBlows: 0,
+      boosts: { oonigiwai: { uses: 0, bonus: 0 }, harvest: { uses: 0, bonus: 0 } },
       training: { runs: 0, questions: 0, losses: 0 },
       finalSave: newSave({ id: 's', now: 0, name: 's', difficulty: 'relaxed', display: 'kanji' }),
     })
@@ -173,5 +176,43 @@ describe('集計と判定', () => {
     // 大人・ちょうせん は、3回以上負ける割合だけを見る（M19 の D13）
     expect(adult?.pass).toBe(true)
     expect(lowBoss?.pass).toBe(false)
+  })
+})
+
+describe('目安 Lv（pnpm sim --guide。M25 の D6）', () => {
+  it('中央値は下の真ん中（整数のまま）。空なら null', () => {
+    expect(lowerMedian([3, 1, 2])).toBe(2)
+    expect(lowerMedian([4, 1, 3, 2])).toBe(2)
+    expect(lowerMedian([])).toBeNull()
+  })
+
+  it('奥ほど下がらないように、手前の値にそろえる（null は飛ばす）', () => {
+    expect(nonDecreasing([1, 3, 2, null, 4])).toEqual({
+      values: [1, 3, 3, null, 4],
+      raised: [false, false, true, false, false],
+    })
+  })
+
+  it('森だけ1回：ステージごとに3つの難易度の値を、areas.json に貼れる JSON で出す', () => {
+    const out = runGuide({
+      base: productionContent(),
+      balance: BALANCE,
+      runs: 1,
+      seed: 1,
+      maxQuestions: 500,
+      areas: ['forest'],
+    })
+    const start = out.indexOf('{\n')
+    const end = out.indexOf('\n}\n', start)
+    const json: unknown = JSON.parse(out.slice(start, end + 2))
+    if (typeof json !== 'object' || json === null || !('forest' in json))
+      throw new Error('JSON がない')
+    const forest = json.forest
+    if (!Array.isArray(forest)) throw new Error('森の値がない')
+    expect(forest).toHaveLength(productionContent().areas[0]?.stages.length ?? 0)
+    for (const g of forest) {
+      expect(Object.keys(g).sort()).toEqual(['challenge', 'normal', 'relaxed'])
+    }
+    expect(out).toContain('おおにぎわい')
   })
 })

@@ -5,6 +5,8 @@ import type { Balance } from '../game/balance.ts'
 import { defeatExp } from '../game/growth.ts'
 import { areaRareIds, areaTrainingIds, areaZakoIds } from '../game/stages.ts'
 import {
+  DIFFICULTIES,
+  type Difficulty,
   GENERATED_GENRE_IDS,
   GENRE_IDS,
   type GenreId,
@@ -590,6 +592,7 @@ function checkAreas(
   for (const id of monsterById.keys()) {
     if (!used.has(id)) error(`monsters.json ${id}`, 'どのエリアにも出ないモンスターです')
   }
+  checkGuides(areas, balance, error)
 
   // 最初のエリア：チュートリアルと、7.1 の数値の意図
   const first = [...areas].sort((a, b) => a.order - b.order)[0]
@@ -607,6 +610,40 @@ function checkAreas(
       where,
       `Lv2 の必要経験値（${lv2}）が、ザコの最低経験値の2倍（${Math.min(...zakoExp) * 2}）を超えています（design.md 7.1）`,
     )
+  }
+}
+
+/**
+ * 目安 Lv（M25 の D6）：値があるときだけ、1〜Lv の上限（expTable の長さ）か、
+ * 地図の順（エリアの order → ステージの順）で奥のステージほど下がらないか（難易度ごと。値の無いステージは飛ばす）
+ */
+function checkGuides(
+  areas: readonly Area[],
+  balance: Balance,
+  error: (where: string, message: string) => void,
+): void {
+  const maxLevel = balance.expTable.length
+  const last: Partial<Record<Difficulty, { readonly level: number; readonly where: string }>> = {}
+  for (const area of [...areas].sort((a, b) => a.order - b.order)) {
+    area.stages.forEach((stage, i) => {
+      const guide = stage.guide
+      if (guide === undefined) return
+      const where = `areas.json ${area.id} stages[${i}].guide`
+      for (const difficulty of DIFFICULTIES) {
+        const level = guide[difficulty]
+        if (level < 1 || level > maxLevel) {
+          error(where, `${difficulty} の目安 Lv ${level} は 1〜${maxLevel} の外です`)
+        }
+        const before = last[difficulty]
+        if (before !== undefined && level < before.level) {
+          error(
+            where,
+            `${difficulty} の目安 Lv ${level} が、手前の ${before.where}（${before.level}）より下がっています`,
+          )
+        }
+        last[difficulty] = { level, where: `${area.id} stages[${i}]` }
+      }
+    })
   }
 }
 

@@ -143,6 +143,8 @@ export type IconName =
   | 'signpost'
   /** あったか スープ（いそ の スキル。湯気の立つ お椀。M24） */
   | 'soup'
+  /** サービス もんだい（いそ の スキル。司会の ごほうびの 箱。M25） */
+  | 'gift'
 
 const ICONS: Readonly<Record<IconName, { readonly viewBox: string; readonly body: ReactNode }>> = {
   home: {
@@ -386,6 +388,23 @@ const ICONS: Readonly<Record<IconName, { readonly viewBox: string; readonly body
         <path d="M3 10.5h18a9 9 0 0 1-18 0Z" fill="#e0703a" stroke="#6a2a10" strokeWidth="1.1" />
         <path d="M5 10.5h14" stroke="#ffd36a" strokeWidth="1.6" />
         <path d="M9 19.2h6l-.6 2h-4.8Z" fill="#b5532a" stroke="#6a2a10" strokeWidth="0.9" />
+      </g>
+    ),
+  },
+  // サービス もんだい（M25）：リボンを掛けた ごほうびの 箱（知恵比べ大会の司会の「サービス」）
+  gift: {
+    viewBox: '0 0 24 24',
+    body: (
+      <g strokeLinejoin="round" strokeLinecap="round">
+        <path
+          d="M12 7.5C10.5 4 7 3.5 7 5.6 7 7.2 9.5 7.5 12 7.5Zm0 0c1.5-3.5 5-4 5-1.9 0 1.6-2.5 1.9-5 1.9Z"
+          fill="#e0283a"
+          stroke="#ffe2a0"
+          strokeWidth="1.1"
+        />
+        <path d="M4.5 11h15v9.5h-15Z" fill="#3f7fd0" stroke="#ffe2a0" strokeWidth="1.3" />
+        <path d="M3.5 7.5h17V11h-17Z" fill="#5a9ae6" stroke="#ffe2a0" strokeWidth="1.3" />
+        <path d="M12 7.5v13" stroke="#e0283a" strokeWidth="2.4" />
       </g>
     ),
   },

@@ -88,6 +88,39 @@ describe('decodeSave', () => {
     expect(decodeSave(roundTrip(added), ctx)).toEqual({ ok: true, save: added, repairs: [] })
   })
 
+  it('M25 で足した値（おおにぎわい の ため・サービス もんだい の記録）を含む保存も、版を上げずに読める（M25 の D2・D3）', () => {
+    const save = inBattle()
+    const run = save.run
+    const battle = run?.battle
+    const by = run?.members[0]?.id
+    if (
+      run === null ||
+      run === undefined ||
+      battle === null ||
+      battle === undefined ||
+      by === undefined
+    ) {
+      throw new Error('戦闘の途中ではありません')
+    }
+    const added: Save = {
+      ...save,
+      run: {
+        ...run,
+        battle: {
+          ...battle,
+          prepared: { kind: 'oonigiwai', by, power: 2, left: 2, keepOnMiss: false },
+          skillUsers: [by],
+        },
+      },
+      events: [
+        { type: 'companionSkill', companionId: by, skill: 'oonigiwai' },
+        { type: 'spellCast', spell: 'saabisu', lowered: 3 },
+        { type: 'preparedLost', prepared: 'oonigiwai' },
+      ],
+    }
+    expect(decodeSave(roundTrip(added), ctx)).toEqual({ ok: true, save: added, repairs: [] })
+  })
+
   it('Zod に落ちるデータは invalid', () => {
     const save = roundTrip(veteran(0))
     if (typeof save !== 'object' || save === null) throw new Error('オブジェクトではありません')

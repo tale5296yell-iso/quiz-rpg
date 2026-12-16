@@ -75,6 +75,7 @@ export function skillStatus(save: Save, companionId: string, ctx: GameContext): 
     case 'persistDouble':
     case 'harvest':
     case 'chain':
+    case 'oonigiwai':
       // ため は ジャンル選択のときだけ（問題を見てから強い問題にだけ乗せる使い方をさせない）
       if (!inSelect) return { usable: false, reason: 'phase' }
       if (battle.prepared !== null) return { usable: false, reason: 'slot' }

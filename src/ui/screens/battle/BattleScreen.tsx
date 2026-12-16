@@ -9,7 +9,7 @@ import type { GenreId, SpellId } from '../../../game/types.ts'
 import { tapAdvances } from '../../effects/tapAnywhere.ts'
 import { isFieldCue } from '../../effects/timeline.ts'
 import { backdropUrl, battleBackdrop } from '../../view/artView.ts'
-import { battleView } from '../../view/battleView.ts'
+import { battleView, preparedPlusOf } from '../../view/battleView.ts'
 import { nextCard } from '../../view/nextCard.ts'
 import {
   inLastStage,
@@ -347,6 +347,7 @@ export function BattleScreen(props: PlayProps) {
               danger: view.danger && !playing && phase !== 'result',
               prepared: cue === null ? (view.prepared?.kind ?? null) : (cue.prepared?.kind ?? null),
               preparedLeft: (cue === null ? view.prepared?.left : cue.prepared?.left) ?? 0,
+              preparedPlus: preparedPlusOf(cue === null ? view.prepared : cue.prepared),
               preparedEvolved:
                 view.members.find(
                   (m) => m.id === (cue === null ? view.prepared?.by : cue.prepared?.by),

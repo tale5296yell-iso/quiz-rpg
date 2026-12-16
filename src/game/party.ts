@@ -302,6 +302,16 @@ export function victoryGains(
   })
 }
 
+/**
+ * 顔ぶれ（ids）の平均 Lv（切り捨て。だれもいなければ null）。
+ * ステージ一覧の「今の 仲間 Lv」（目安 Lv と同じ物差し）と、sim の --guide で使う（M25 の D6）
+ */
+export function averageLevel(save: Save, ids: readonly string[], balance: Balance): number | null {
+  if (ids.length === 0) return null
+  const sum = ids.reduce((total, id) => total + companionLevel(save, id, balance), 0)
+  return Math.floor(sum / ids.length)
+}
+
 /** 仲間の中で、いちばん高い Lv（仲間がいなければ null。プレイヤーの選択の画面） */
 export function highestCompanionLevel(save: Save, balance: Balance): number | null {
   if (save.progress.companions.length === 0) return null

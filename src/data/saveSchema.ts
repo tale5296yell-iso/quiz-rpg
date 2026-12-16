@@ -181,6 +181,12 @@ export const GameEventSchema = z.discriminatedUnion('type', [
       targetId: nonEmpty,
       healed: count,
     }),
+    /** サービス もんだい：ジャンルの候補の★を1つ下げた（lowered は下げた候補の数。M25 の D3。形を足すだけで版は上げない） */
+    z.strictObject({
+      type: z.literal('spellCast'),
+      spell: z.literal('saabisu'),
+      lowered: z.int().min(1),
+    }),
   ]),
   z.strictObject({ type: z.literal('genreOptionsRefreshed') }),
   z.strictObject({ type: z.literal('enemyDefeated'), monsterId: nonEmpty }),

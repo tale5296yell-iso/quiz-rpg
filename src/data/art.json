@@ -562,6 +562,106 @@
         "ry": 0.052
       },
       "defeated": true
+    },
+    "watapaka": {
+      "aspect": 0.8611,
+      "eyes": {
+        "x": 0.535,
+        "y": 0.31,
+        "rx": 0.13,
+        "ry": 0.06
+      }
+    },
+    "konmen": {
+      "aspect": 0.6958,
+      "eyes": {
+        "x": 0.43,
+        "y": 0.385,
+        "rx": 0.22,
+        "ry": 0.06
+      }
+    },
+    "yoyon": {
+      "aspect": 1.0405,
+      "eyes": {
+        "x": 0.525,
+        "y": 0.19,
+        "rx": 0.14,
+        "ry": 0.065
+      }
+    },
+    "sukuio": {
+      "aspect": 1.0876,
+      "eyes": {
+        "x": 0.361,
+        "y": 0.15,
+        "rx": 0.142,
+        "ry": 0.058
+      }
+    },
+    "happinu": {
+      "aspect": 0.8278,
+      "eyes": {
+        "x": 0.581,
+        "y": 0.283,
+        "rx": 0.144,
+        "ry": 0.042
+      }
+    },
+    "hanabiguma": {
+      "aspect": 0.7222,
+      "eyes": {
+        "x": 0.471,
+        "y": 0.348,
+        "rx": 0.126,
+        "ry": 0.042
+      }
+    },
+    "fuezuru": {
+      "aspect": 0.7292,
+      "eyes": {
+        "x": 0.582,
+        "y": 0.075,
+        "rx": 0.035,
+        "ry": 0.027
+      }
+    },
+    "shishimee": {
+      "aspect": 0.7111,
+      "eyes": {
+        "x": 0.37,
+        "y": 0.3,
+        "rx": 0.17,
+        "ry": 0.065
+      }
+    },
+    "wasshoi": {
+      "aspect": 0.7028,
+      "eyes": {
+        "x": 0.376,
+        "y": 0.241,
+        "rx": 0.133,
+        "ry": 0.034
+      }
+    },
+    "kingyon": {
+      "aspect": 0.9903,
+      "eyes": {
+        "x": 0.62,
+        "y": 0.49,
+        "rx": 0.085,
+        "ry": 0.05
+      }
+    },
+    "mikeondo": {
+      "aspect": 1.0349,
+      "eyes": {
+        "x": 0.39,
+        "y": 0.19,
+        "rx": 0.12,
+        "ry": 0.06
+      },
+      "defeated": true
     }
   },
   "backdrops": {
@@ -735,6 +835,18 @@
           "tile": 1,
           "x": 0.75,
           "y": 0.588,
+          "critters": [
+            {
+              "tile": 1,
+              "x": 0.64,
+              "y": 0.48
+            },
+            {
+              "tile": 1,
+              "x": 0.93,
+              "y": 0.56
+            }
+          ],
           "emblem": "emblem-festival"
         },
         {
@@ -1583,6 +1695,44 @@
     "sheet-ruins": {
       "kind": "sheet",
       "aspect": 2.1164
+    },
+    "festival-battle": {
+      "kind": "battle",
+      "aspect": 0.75,
+      "focusY": 0.4
+    },
+    "festival-lair": {
+      "kind": "battle",
+      "aspect": 0.75,
+      "focusY": 0.4
+    },
+    "festival-field-1": {
+      "kind": "field",
+      "aspect": 0.5621,
+      "vanish": [0.5, 0.53],
+      "encounter": [0.52, 0.62]
+    },
+    "festival-field-2": {
+      "kind": "field",
+      "aspect": 0.5621,
+      "vanish": [0.53, 0.53],
+      "encounter": [0.55, 0.6]
+    },
+    "festival-field-3": {
+      "kind": "field",
+      "aspect": 0.5621,
+      "vanish": [0.72, 0.45],
+      "encounter": [0.66, 0.6]
+    },
+    "festival-field-4": {
+      "kind": "field",
+      "aspect": 0.5621,
+      "vanish": [0.5, 0.46],
+      "encounter": [0.5, 0.63]
+    },
+    "sheet-festival": {
+      "kind": "sheet",
+      "aspect": 2.1661
     },
     "snow-battle": {
       "kind": "battle",

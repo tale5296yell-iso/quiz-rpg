@@ -17,7 +17,7 @@ import type {
 import type { Area, Mission, Monster } from '../data/schema.ts'
 import { at } from './array.ts'
 import type { GameContext } from './context.ts'
-import { attackKindOf, partyAttack } from './damage.ts'
+import { attackKindOf, grownOonigiwai, partyAttack } from './damage.ts'
 import {
   damageRange,
   enemyStats,
@@ -63,7 +63,14 @@ import {
   reviveTargets,
   skillStatus,
 } from './skills.ts'
-import { canCast, healAmount, learnedSpellsOf, pickRemovedChoices, soupTarget } from './spells.ts'
+import {
+  canCast,
+  healAmount,
+  learnedSpellsOf,
+  pickRemovedChoices,
+  saabisuOptions,
+  soupTarget,
+} from './spells.ts'
 import {
   isRareMonster,
   isStageClearScene,
@@ -789,11 +796,19 @@ function answer(c: BattleCtx, choice: string): Outcome | null {
     const damage = attack.total
     const favorite = attack.hits.some((h) => h.favorite)
     const enemyHp = Math.max(0, c.battle.enemyHp - damage)
-    // ため は正解で1つ使う（2問とも効くものは残る。敵を倒したら消える）
+    // ため は正解で1つ使う（2問とも効くものは残る。敵を倒したら消える）。
+    // おおにぎわい は正解のたびに上乗せが1つ育つ（cap まで。M25 の D2）
     const preparedAfter =
       prepared === null || prepared.left <= 1 || enemyHp === 0
         ? null
-        : { ...prepared, left: prepared.left - 1 }
+        : {
+            ...prepared,
+            left: prepared.left - 1,
+            power:
+              prepared.kind === 'oonigiwai'
+                ? grownOonigiwai(prepared.power, c.ctx.balance.party.skills.oonigiwai.cap)
+                : prepared.power,
+          }
     const revealWeakness = weakness && entry.status !== 'weaknessKnown'
     const revealFavorite = resisted && !entry.favoriteKnown
     const events: GameEvent[] = [
@@ -1532,6 +1547,19 @@ function applySkill(c: BattleCtx, companionId: string): Outcome | null {
         },
       }
       break
+    case 'oonigiwai':
+      // おおにぎわい（M25 の D2）：power は今の上乗せ（1 から育つ）。uses 回の正解で終わる。まちがえたら消える
+      battle = {
+        ...battle,
+        prepared: {
+          kind: 'oonigiwai',
+          by: companionId,
+          power: Math.min(skills.oonigiwai.cap, 1),
+          left: skills.oonigiwai.uses,
+          keepOnMiss: false,
+        },
+      }
+      break
     case 'harvest':
       battle = {
         ...battle,
@@ -1772,6 +1800,18 @@ function castSpell(c: BattleCtx, spell: SpellId): Outcome | null {
           },
         },
         events: [{ type: 'spellCast', spell, targetId: target.id, healed: target.healed }],
+      }
+    }
+    case 'saabisu': {
+      // サービス もんだい（M25 の D3）：候補の★を それぞれ1つ下げる（下がらない候補は そのまま）
+      const result = saabisuOptions(c.save, c.ctx)
+      if (result === null) return null
+      return {
+        save: {
+          ...c.save,
+          run: { ...run, battle: { ...c.battle, genreOptions: result.options } },
+        },
+        events: [{ type: 'spellCast', spell, lowered: result.lowered }],
       }
     }
   }

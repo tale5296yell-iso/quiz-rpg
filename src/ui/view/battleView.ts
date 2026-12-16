@@ -28,6 +28,7 @@ import {
   canCast,
   healAmount,
   learnedSpellsOf,
+  lowestOptionStars,
   shieldAdvised,
   soupTarget,
   spellCooldownOf,
@@ -91,6 +92,7 @@ export type BubbleId =
   | 'spellHintFutatsukeshi'
   | 'spellHintBetsunomichi'
   | 'spellHintAttakasupu'
+  | 'spellHintSaabisu'
 
 export type Bubble = {
   readonly id: BubbleId
@@ -195,11 +197,12 @@ export type BattleView = {
   readonly playerName: string
   readonly members: readonly MemberView[]
   readonly combo: number
-  /** 次の正解に乗る ため（2ばい・ほしあげ）と、出した仲間 */
+  /** 次の正解に乗る ため（2ばい・ほしあげ など）と、出した仲間。power は おおにぎわい の今の上乗せの札に使う */
   readonly prepared: {
     readonly kind: PreparedKind
     readonly by: string
     readonly left: number
+    readonly power: number
   } | null
   /** かばう を出している仲間 */
   readonly coverBy: string | null
@@ -504,6 +507,13 @@ function bubbleOf(
       id: 'spellHintAttakasupu',
       worth: () => soupIsWorthIt(save, ctx),
     },
+    // サービス もんだい（M25 の D3）：簡単な候補（★1）が無い ジャンル選択で1回
+    {
+      spell: 'saabisu',
+      when: 'selectGenre',
+      id: 'spellHintSaabisu',
+      worth: () => (lowestOptionStars(save) ?? 0) >= ctx.balance.spells.saabisu.hintMinStars,
+    },
   ]
   for (const { spell, when, id, worth } of hints) {
     const hint = SPELL_HINT[spell]
@@ -549,6 +559,25 @@ export function chainBonusOf(
     (m) => ctx.index.monsterById.get(m.id)?.favorite === genre,
   ).length
   return chainBonus(prepared, count)
+}
+
+/**
+ * おおにぎわい の ため の札の「＋N」（M25 の D2）：次の正解で 仲間1匹ずつに足す今の上乗せ。
+ * おおにぎわい でなければ null（色だけで示さず、数を字で出す）
+ */
+export function preparedPlusOf(
+  prepared: { readonly kind: PreparedKind; readonly power: number } | null | undefined,
+): number | null {
+  return prepared?.kind === 'oonigiwai' ? prepared.power : null
+}
+
+/**
+ * ため の札の名前の後ろ（M25 の D2）：おおにぎわい は今の上乗せ「＋N」、ほかは残りが2回以上なら「あと n回」。
+ * おおにぎわい は、上乗せの数のほうが大事で、札が長くなるので「あと n回」を出さない
+ */
+export function preparedChipSuffix(left: number, plus: number | null): string {
+  if (plus !== null) return ` ${say(SKILL_BATTLE.preparedPlus, { n: String(plus) })}`
+  return left > 1 ? ` ${say(BATTLE.preparedLeft, { n: String(left) })}` : ''
 }
 
 /**
@@ -680,7 +709,12 @@ export function battleView(save: Save, ctx: GameContext): BattleView | null {
     prepared:
       battle.prepared === null
         ? null
-        : { kind: battle.prepared.kind, by: battle.prepared.by, left: battle.prepared.left },
+        : {
+            kind: battle.prepared.kind,
+            by: battle.prepared.by,
+            left: battle.prepared.left,
+            power: battle.prepared.power,
+          },
     // かばう の子が気絶していたら、敵の番では かばわない（run.ts の enemyTurn は気絶した子を除く。実装レビュー）
     coverBy: coverer(battle.cover, members),
     danger: isHpDanger(save, ctx),

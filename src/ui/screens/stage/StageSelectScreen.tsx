@@ -33,10 +33,12 @@ import {
 } from '../../view/artView.ts'
 import { companionsView } from '../../view/companionsView.ts'
 import {
+  partyLevelNow,
   partyPickView,
   pickRefused,
   type StageChip,
   stageAction,
+  stageGuideView,
   stageSelectView,
   togglePick,
 } from '../../view/stageView.ts'
@@ -58,6 +60,8 @@ export function StageSelectScreen(props: PlayProps) {
   const mode = save.profile.display
   const area = state.stageAreaId === null ? undefined : ctx.index.areaById.get(state.stageAreaId)
   const view = area === undefined ? null : stageSelectView(save, area)
+  // 目安 Lv と並べる、今の顔ぶれの平均 Lv（M25 の D6）
+  const partyLevel = partyLevelNow(save, ctx.balance)
   const [selected, setSelected] = useState<number | null>(null)
   // 開いている札（ステージの番号か、修行。null は閉じている）
   const [open, setOpen] = useState<number | 'training' | null>(null)
@@ -215,6 +219,7 @@ export function StageSelectScreen(props: PlayProps) {
                   bossLow={bossLow}
                   selected={chip.index === index}
                   here={chip.index === view.runStageIndex}
+                  guide={stageGuideView(chip.guide, partyLevel)}
                   mode={mode}
                   onSelect={guard(() => tap(chip.index))}
                 />
@@ -506,6 +511,7 @@ function StageCard({
   bossLow,
   selected,
   here,
+  guide,
   mode,
   onSelect,
 }: {
@@ -517,6 +523,8 @@ function StageCard({
   readonly bossLow: boolean
   readonly selected: boolean
   readonly here: boolean
+  /** 目安 Lv の行（目安が無いステージは null。M25 の D6） */
+  readonly guide: ReturnType<typeof stageGuideView>
   readonly mode: PlayProps['mode']
   readonly onSelect: () => void
 }) {
@@ -538,6 +546,8 @@ function StageCard({
       ? null
       : say(STAGE.rowFewest, { n: rec.fewestQuestions }),
     rec === null ? null : say(STAGE.rowCombo, { n: rec.bestCombo }),
+    guide?.guide ?? null,
+    guide?.party ?? null,
   ].filter((m): m is string => m !== null)
   const classes = [
     'stage-card',
@@ -613,6 +623,18 @@ function StageCard({
             </>
           ) : null}
         </span>
+        {guide !== null ? (
+          <span className="stage-card-guide ruby-lines">
+            <span>
+              <Ruby text={guide.guide} mode={mode} />
+            </span>
+            {guide.party !== null ? (
+              <span>
+                <Ruby text={guide.party} mode={mode} />
+              </span>
+            ) : null}
+          </span>
+        ) : null}
       </span>
       <CrownRow missions={chip.missions} />
     </button>

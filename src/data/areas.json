@@ -737,5 +737,174 @@
       "boss": "snow-lair",
       "sheet": "sheet-snow"
     }
+  },
+  {
+    "id": "festival",
+    "order": 6,
+    "name": "お{祭|まつ}りの {町|まち}",
+    "theme": [
+      "sports",
+      "geijutsu"
+    ],
+    "stages": [
+      {
+        "name": "{町|まち}の {入|い}り{口|ぐち}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "watapaka-festival",
+          "konmen-festival",
+          "yoyon-festival",
+          "sukuio-festival"
+        ],
+        "fields": ["festival-field-1"],
+        "missions": [
+          {
+            "kind": "keepHp"
+          },
+          {
+            "kind": "variety",
+            "count": 3
+          },
+          {
+            "kind": "weakness",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "name": "{広場|ひろば}への {道|みち}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "konmen-festival",
+          "yoyon-festival",
+          "sukuio-festival",
+          "happinu-festival"
+        ],
+        "fields": ["festival-field-1", "festival-field-2"],
+        "missions": [
+          {
+            "kind": "combo",
+            "combo": 3
+          },
+          {
+            "kind": "stars",
+            "stars": 2,
+            "count": 3
+          },
+          {
+            "kind": "skill",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "name": "やぐらの {広場|ひろば}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "yoyon-festival",
+          "sukuio-festival",
+          "happinu-festival",
+          "hanabiguma-festival"
+        ],
+        "fields": ["festival-field-2"],
+        "missions": [
+          {
+            "kind": "variety",
+            "count": 4
+          },
+          {
+            "kind": "quick",
+            "questions": 24
+          },
+          {
+            "kind": "weakness",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "name": "{灯籠|とうろう}の {川辺|かわべ}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "sukuio-festival",
+          "happinu-festival",
+          "hanabiguma-festival",
+          "fuezuru-festival"
+        ],
+        "fields": ["festival-field-3"],
+        "missions": [
+          {
+            "kind": "combo",
+            "combo": 4
+          },
+          {
+            "kind": "keepHp"
+          },
+          {
+            "kind": "stars",
+            "stars": 3,
+            "count": 2
+          }
+        ]
+      },
+      {
+        "name": "{赤|あか}い {橋|はし}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "happinu-festival",
+          "hanabiguma-festival",
+          "fuezuru-festival",
+          "shishimee-festival"
+        ],
+        "fields": ["festival-field-3"],
+        "missions": [
+          {
+            "kind": "variety",
+            "count": 5
+          },
+          {
+            "kind": "skill",
+            "count": 2
+          },
+          {
+            "kind": "quick",
+            "questions": 24
+          }
+        ]
+      },
+      {
+        "name": "{神社|じんじゃ}の {石段|いしだん}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "hanabiguma-festival",
+          "fuezuru-festival",
+          "shishimee-festival",
+          "wasshoi-festival"
+        ],
+        "fields": ["festival-field-4"],
+        "missions": [
+          {
+            "kind": "weakness",
+            "count": 3
+          },
+          {
+            "kind": "skill",
+            "count": 2
+          },
+          {
+            "kind": "combo",
+            "combo": 6
+          }
+        ]
+      }
+    ],
+    "bossId": "mikeondo-festival",
+    "rareMonsterId": "kingyon-festival",
+    "trainingMonsterIds": ["training1-festival", "training2-festival", "training3-festival"],
+    "art": {
+      "battle": "festival-battle",
+      "boss": "festival-lair",
+      "sheet": "sheet-festival"
+    }
   }
 ]

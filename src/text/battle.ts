@@ -45,12 +45,12 @@ export const BATTLE = {
   /** 結果表示の次の札（不正解の後は敵の番。M19、いその案 2026-12-11） */
   enemyTurn: t('bubble', '<monster>の {番|ばん}'),
   /** 次の札の敵の番：敵 → 仲間 の矢印の上の札（狙い。M19、いその指摘 2026-12-11） */
-  aimOne: t('label', 'だれかに'),
+  aimOne: t('label', '{誰|だれ}かに'),
   aimAll: t('label', 'みんなに'),
   aimCover: t('label', '<name>が かばう'),
   aimShield: t('label', 'たてで {防|ふせ}ぐ'),
   /** 次の札の次へ進む：道の上の札（残り。M19、いその指摘 2026-12-11） */
-  roadBoss: t('label', 'つぎは ボス！'),
+  roadBoss: t('label', '{次|つぎ}は ボス！'),
   /** 次の札の知恵比べ（敵の番はない。最後の正解の後は仲間になる。M19 の実装レビュー） */
   tutorialNext: t('bubble', '{次|つぎ}の {問題|もんだい}へ'),
   /** ザコを倒した札：顔の下の、上がった Lv（いその案 2026-12-11） */
@@ -115,7 +115,7 @@ export const BATTLE = {
   /** <name> は プレイヤーの名前 */
   playerSkills: t('label', '<name>の スキル'),
   /** スキルの一覧の案内（押すとすぐ使う・長押しで説明。いその指摘 2026-12-12） */
-  skillHoldHint: t('label', '{長押|ながお}しで せつめい'),
+  skillHoldHint: t('label', '{長押|ながお}しで {説明|せつめい}'),
   spellWait: t('label', 'あと <n>{回|かい}'),
   /** スキルの札：使った後の待ち */
   spellCooldown: t('label', '{使|つか}うと <n>{回|かい} {待|ま}つ'),
@@ -189,11 +189,11 @@ export const BOSS_SWEEP: Readonly<
   // トロピケラ（内部の id は kabaron のまま。M23）
   kabaron: {
     warn: t('bubble', '<monster>が {大|おお}きく {足|あし}を {踏|ふ}み{鳴|な}らした！'),
-    attack: t('bubble', '<monster>の {地|じ}ひびき！'),
+    attack: t('bubble', '<monster>の {地響|じひび}き！'),
   },
   // ユキオサ（M24。赤いマントと、ランタンの下がった杖）
   yukiosa: {
-    warn: t('bubble', '<monster>が マントを {大|おお}きく ひるがえした！'),
+    warn: t('bubble', '<monster>が マントを {大|おお}きく {翻|ひるがえ}した！'),
     attack: t('bubble', '<monster>の {吹雪|ふぶき}おろし！'),
   },
 }

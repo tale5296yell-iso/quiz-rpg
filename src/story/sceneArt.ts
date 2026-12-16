@@ -2,6 +2,7 @@
 // 届くまでは url を null にして、代わりの絵（stand：届いている物語の絵など）で出す。
 // 絵が届いたら：content/art/manifest.json の story に足して `pnpm art <名前>` → ここで import して url に入れる。
 
+import snowLair from '../assets/art/backdrops/snow-lair.webp'
 import type { StoryArt, StoryView, StoryWho } from '../text/story.ts'
 import p1 from './assets/prologue-1.webp'
 import p1Cake from './assets/prologue-1-cake.webp'
@@ -70,7 +71,10 @@ export const STORY_ART: Readonly<Record<StoryArt, StoryPicture>> = {
   windowMother: { url: windowMother, shows: ['mother'] },
   // 4章（M23。docs/art/v1.0/story-scenes-ch4.md）
   isoDrawing: { url: isoDrawing },
-  islandDusk: { url: islandDusk },
+  islandDusk: { url: islandDusk, rest: 'duskLow' },
+  // 5章（M24）：いろりばたの絵は、いそが作るまで ぬしの部屋の絵（同じ部屋・昼）で代わりをする。
+  // 文は、どちらの絵にもある物（開いた戸・降る雪・いろり）だけを言う
+  snowHearth: { url: null, stand: snowLair },
 }
 
 /** 話す人の顔（右向き。胸から上、地は透明）。窓の左上に小さく出す。いそは描かない（story.md 3章）。

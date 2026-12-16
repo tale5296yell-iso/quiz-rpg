@@ -113,7 +113,7 @@ describe('場面の並び', () => {
     expect(canSkip({ kind: 'boss', areaId: 'forest', first: false })).toBe(false)
   })
   it('文のない場面（まだ作っていないエリア・足りないステージ）は空', () => {
-    expect(sceneSteps({ kind: 'entry', areaId: 'snow' })).toEqual([])
+    expect(sceneSteps({ kind: 'entry', areaId: 'festival' })).toEqual([])
     expect(sceneSteps({ kind: 'road', areaId: 'forest', stageIndex: 99 })).toEqual([])
   })
 })
@@ -191,21 +191,32 @@ describe('音と光', () => {
     }
     expect(at({ kind: 'road', areaId: 'forest', stageIndex: 0 })).toBe('forest')
   })
-  it('春の朝は白い光に消えて、次の暗い画面へ。章の終わりは、どれも色に消えて終わる', () => {
+  it('春の朝は白い光に消えて、次の暗い画面へ。章の終わりは、色に消えた後、次の朝の出発（暗い画面）で終わる', () => {
     const steps = sceneSteps({ kind: 'prologue' })
     const white = steps.findIndex((s) => s.kind === 'still' && s.veil === 'white')
     expect(steps[white + 1]?.kind).toBe('card')
-    for (const areaId of Object.keys(STORY_CHAPTERS))
-      expect(sceneSteps({ kind: 'ending', areaId }).at(-1), areaId).toMatchObject({ kind: 'still' })
+    // 前のエリアのぬしの見送りは、次の章の入り口でなく、この章の終わりに出す（いその提案 2026-12-16）。
+    // まだ次の章がない最後の章は、色に消えて終わる
+    const ids = Object.keys(STORY_CHAPTERS)
+    for (const [i, areaId] of ids.entries()) {
+      const ending = sceneSteps({ kind: 'ending', areaId })
+      if (i === ids.length - 1) {
+        expect(ending.at(-1), areaId).toMatchObject({ kind: 'still' })
+        continue
+      }
+      const firstCard = ending.findLastIndex((s) => s.kind !== 'card') + 1
+      expect(ending[firstCard - 1], areaId).toMatchObject({ kind: 'still' })
+      expect(ending.slice(firstCard).length, areaId).toBeGreaterThan(0)
+    }
   })
   it('1回だけの音は、その場面の はじめの1つだけ', () => {
     const steps = sceneSteps({ kind: 'prologue' })
     expect(steps.flatMap((s) => s.cue ?? [])).toEqual(['paper'])
   })
-  it('2章の入り口の波の音は、森を出る朝が終わって、海に近づいてから', () => {
+  it('2章の入り口は、海に近づく所から始まり、はじめから波の音（森を出る朝は1章の終わりへ。いその提案 2026-12-16）', () => {
     const steps = sceneSteps({ kind: 'entry', areaId: 'cave' })
     const near = steps.findIndex((s) => s.sound === 'waves')
-    expect(near).toBe(2)
+    expect(near).toBe(0)
     expect(steps.slice(near).every((s) => s.sound === 'waves')).toBe(true)
   })
   it('帽子で目が隠れたら、その場面の終わりまで真っ暗で、お母さんの顔も出さない', () => {
@@ -431,13 +442,18 @@ describe('絵の替わり方（いその指摘 2026-12-14「ぱっと切り替�
       'card→campfire slow',
       'campfire→sewing slow',
       'sewing→campfire slow',
+      'campfire→card slow',
     ])
     expect(turnsOf({ kind: 'ending', areaId: 'cave' })).toEqual([
       'card→nightSea slow',
       'nightSea→dawn melt',
       'dawn→sunrise slow',
+      'sunrise→card slow',
     ])
-    expect(turnsOf({ kind: 'ending', areaId: 'ruins' })).toEqual(['card→desertNight slow'])
+    expect(turnsOf({ kind: 'ending', areaId: 'ruins' })).toEqual([
+      'card→desertNight slow',
+      'desertNight→card slow',
+    ])
   })
   it('同じ絵が続く間は、同じ1枚。離れてもう一度出たら、別の1枚', () => {
     const steps = sceneSteps({ kind: 'ending', areaId: 'forest' })
@@ -460,13 +476,14 @@ describe('絵への寄りと、話す人の顔（いその指摘 2026-12-14）',
     }
     expect(viewTransform('whole', { width: 393, height: 852 })).toBe('scale(1) translate(0%, 0%)')
   })
-  it('夜空は、拡大せずに目線だけを上げる（たき火・砂漠の夜。いその指摘 2026-12-14）', () => {
+  it('夜空は、拡大せずに目線だけを上げる（たき火・砂漠の夜・浜の夕暮れ。いその指摘 2026-12-14・16）', () => {
     expect(STORY_VIEWS.fireUp[0]).toBe(STORY_VIEWS.fireLow[0])
     expect(STORY_VIEWS.desertUp[0]).toBe(STORY_VIEWS.desertLow[0])
+    expect(STORY_VIEWS.duskUp[0]).toBe(STORY_VIEWS.duskLow[0])
     for (const screen of SCREENS) {
       const down = (view: StoryView) => viewAnchor(view, screen)[1]
-      expect([down('fireLow'), down('desertLow')]).toEqual([100, 100])
-      expect([down('fireUp'), down('desertUp')]).toEqual([0, 0])
+      expect([down('fireLow'), down('desertLow'), down('duskLow')]).toEqual([100, 100, 100])
+      expect([down('fireUp'), down('desertUp'), down('duskUp')]).toEqual([0, 0, 0])
     }
   })
   it('どの画面の大きさでも、狙う物が横の真ん中・窓より上に来る（笛。いその指摘 2026-12-14）', () => {

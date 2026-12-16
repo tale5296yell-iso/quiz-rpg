@@ -27,7 +27,7 @@ describe('nextCard（結果表示・決着の後の次の札）', () => {
     const card = nextCard(base)
     expect(card).toMatchObject({ tone: 'enemy', row: { kind: 'aim', aim: 'one', shield: false } })
     expect(card?.title).toContain('クマゴンの {攻撃|こうげき}')
-    expect(card?.tag).toBe('だれかに')
+    expect(card?.tag).toBe('{誰|だれ}かに')
   })
 
   it('全体攻撃・強い攻撃は見出しで分かる。全体攻撃は全員を狙う', () => {
@@ -63,7 +63,9 @@ describe('nextCard（結果表示・決着の後の次の札）', () => {
       foot: null,
       row: { kind: 'progress' },
     })
-    expect(nextCard({ ...base, phase: 'won', bossNext: true, left: 0 })?.tag).toBe('つぎは ボス！')
+    expect(nextCard({ ...base, phase: 'won', bossNext: true, left: 0 })?.tag).toBe(
+      '{次|つぎ}は ボス！',
+    )
     // ボスのいないステージは旗、残りはクリアまで
     const stage = nextCard({ ...base, phase: 'won', lastStage: false, left: 1 })
     expect(stage).toMatchObject({ lead: 'flag', tag: 'あと 1{匹|ひき}で クリア' })
@@ -96,7 +98,7 @@ describe('nextCard（結果表示・決着の後の次の札）', () => {
     expect(card?.foot).toBe('あと 1{匹|ひき}で ボス')
     expect(
       nextCard({ ...base, defeated: true, zakoWin: { gains, left: 0, shards: 0 } })?.foot,
-    ).toBe('つぎは ボス！')
+    ).toBe('{次|つぎ}は ボス！')
     expect(
       nextCard({ ...base, defeated: true, rare: true, zakoWin: { gains, left: 1, shards: 0 } })
         ?.title,

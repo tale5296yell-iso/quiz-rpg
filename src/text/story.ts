@@ -1907,7 +1907,7 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
         art: 'isoDrawing',
       },
       {
-        ...rest(1000, hush(n('{鼻|はな}の {奥|おく}が、つんと した。'))),
+        ...rest(1000, hush(n('{目|め}の {奥|おく}が、じんわり {熱|あつ}く なる。'))),
         art: 'isoDrawing',
       },
       hush(

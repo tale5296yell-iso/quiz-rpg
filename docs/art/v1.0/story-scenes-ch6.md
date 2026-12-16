@@ -11,14 +11,14 @@
 
 ## 1. L 似顔絵の灯籠（`story-festival-lantern`）
 
-6章の終わり。祭りの夜、神社の石段の下の通りに、知恵比べ大会の昔の優勝者たちの似顔絵を描いた四角い紙の灯籠が並んでいる。その中の1つに、**若いころの父と母**が並んで描かれている（父と母が出会った大会の決勝の記念）。最後の旅の父は、この灯籠の前に長いこと立っていた。いそは灯籠の前で、父の手紙を読む。**主役は、ぽうっと灯った その1つの灯籠と、そこに描かれた若い2人の似顔絵**。
+6章の終わり。祭りの夜、神社の石段の下の通りに、知恵比べ大会の**決勝の2人**を似顔絵に描いた四角い紙の灯籠が並んでいる（町の習わし。毎年紙を張り替えて描き直す）。その中の1つに、**若いころの父と母**が並んで描かれている（父と母が出会った大会の決勝）。最後の旅の父は、この灯籠の前に長いこと立っていた。いそは灯籠の前で、父の手紙を読む。**主役は、ぽうっと灯った その1つの灯籠と、そこに描かれた若い2人の似顔絵**。
 
 この窓で文が言う物（絵に必ず入れる物）：
 
 | 文 | 絵に要る物 |
 |---|---|
-| 灯籠の 若い 2人 | 四角い紙の灯籠1つ。紙に、若い父（帽子・日焼け・いたずらっぽい笑い）と若い母（栗色の髪）の似顔絵 |
-| 夜の 祭り | 夜空・遠くの提灯の列・小さな花火（静か。主役にしない） |
+| 灯籠に 描かれた 若い 2人、帽子を かぶって 悔しそうに 笑う お父さん、優勝の しるしの 小さな 旗を 持つ お母さん | 四角い紙の灯籠1つ。紙に、若い父（帽子・日焼け・悔しそうな笑い）と若い母（くり色の髪・小さな赤い旗）の似顔絵 |
+| 夜の 祭り | 夜空・遠くの提灯の列・花火（主役にしない） |
 | 石段の 下 | 奥に、道4と同じ神社の石段と赤い鳥居が小さく |
 
 **灯籠と似顔絵は、上から3分の2までに入れる**（下の3分の1は文の窓で隠れる）。
@@ -34,7 +34,7 @@ Image 2 = the face of the father, drawn the same way, but as he looked about twe
 Image 3 = the face of the mother, drawn the same way, but as she looked about twenty years younger: chestnut-brown hair, a bright confident smile.
 
 THE MOMENT
-On a festival night, at the foot of the shrine stairs, a row of square paper lanterns stands along the street. Each lantern has a portrait painted on its paper: the past champions of the town's great quiz contest. One lantern in front of us is lit from inside and glows softly. On its paper, a young man and a young woman are painted side by side, smiling, like a cheerful hand-painted festival portrait. The young woman holds a small trophy; the young man laughs beside her, a little embarrassed. This is the picture of the final of the contest, long ago.
+On a festival night, at the foot of the shrine stairs, a row of square paper lanterns stands along the street. Each lantern has a portrait painted on its paper: the two finalists of one year of the town's great quiz contest, two people per lantern. One lantern in front of us is lit from inside and glows softly. On its paper, a young man and a young woman are painted side by side, smiling, like a cheerful hand-painted festival portrait. The young woman, the winner, holds up a small red triangular winner's flag; the young man, wearing his traveler's hat, laughs beside her with a vexed, sore-loser grin. This is the picture of the final of the contest, long ago.
 
 CAMERA
 Eye level of a young teenager standing in front of the lantern, a little to the side, looking at the lantern, with the shrine stairs far behind it.

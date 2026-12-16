@@ -113,7 +113,7 @@ describe('場面の並び', () => {
     expect(canSkip({ kind: 'boss', areaId: 'forest', first: false })).toBe(false)
   })
   it('文のない場面（まだ作っていないエリア・足りないステージ）は空', () => {
-    expect(sceneSteps({ kind: 'entry', areaId: 'fruit' })).toEqual([])
+    expect(sceneSteps({ kind: 'entry', areaId: 'snow' })).toEqual([])
     expect(sceneSteps({ kind: 'road', areaId: 'forest', stageIndex: 99 })).toEqual([])
   })
 })
@@ -122,7 +122,11 @@ describe('絵だけを見せる間と、静かな場面', () => {
   it('3章の終わりでは、1〜3章の手紙を章の順に並べる。2章の終わりでは、朝日を先に見せてから文', () => {
     const ruins = sceneSteps({ kind: 'ending', areaId: 'ruins' })
     const row = ruins.filter((s) => s.kind === 'still').find((s) => s.letters.length > 0)
-    expect(row?.letters).toEqual(Object.values(STORY_CHAPTERS).map((c) => c.letter))
+    // 3章までの手紙（4章から先の章は、3章の終わりには並ばない）
+    const order = Object.keys(STORY_CHAPTERS)
+    expect(row?.letters).toEqual(
+      order.slice(0, order.indexOf('ruins') + 1).map((id) => STORY_CHAPTERS[id]?.letter),
+    )
     // 読み返している人を置いて、時間で先へ進まない
     expect(awaitsTap(row)).toBe(true)
     const cave = sceneSteps({ kind: 'ending', areaId: 'cave' })
@@ -290,6 +294,21 @@ describe('道に立っているモンスター（onStage）', () => {
   it('物語の1枚絵では立たせない（絵の中に描いてある）', () => {
     const steps = [say('kumagon'), say('kumagon', 'memo'), say('iso', 'memo')]
     expect(steps.map((_, i) => onStage(steps, i))).toEqual(['kumagon', null, null])
+  })
+  it('その窓だけの絵（4章の いその絵）の後は、絵の前に話していた子が その場に戻る', () => {
+    const drawing: SceneStep = {
+      kind: 'talk',
+      line: { who: 'iso', text: 'あ', art: 'isoDrawing' },
+      art: 'isoDrawing',
+    }
+    const steps = [say('kabaron'), drawing, say('narration'), say('iso')]
+    expect(steps.map((_, i) => onStage(steps, i))).toEqual(['kabaron', null, 'kabaron', 'kabaron'])
+  })
+  it('4章の ぬしの前：絵を しまう 地の文の窓に、トロピケラが 立っている', () => {
+    const steps = sceneSteps({ kind: 'boss', areaId: 'fruit', first: true })
+    const i = steps.findIndex((s) => s.kind === 'talk' && s.line.text.includes('しまった'))
+    expect(i).toBeGreaterThan(0)
+    expect(onStage(steps, i)).toBe('kabaron')
   })
 })
 

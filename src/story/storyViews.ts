@@ -45,6 +45,9 @@ export const STORY_VIEWS: Readonly<Record<StoryView, Spot>> = {
   fireUp: [1.12, 50, 0],
   desertLow: [1.12, 0, 100],
   desertUp: [1.12, 0, 0],
+  // 4章：葉っぱの上の いその絵（紙の真ん中）・浜の空の二つの星
+  drawingPaper: [1.35, 52, 41],
+  duskSky: [1.4, 64, 20],
 }
 
 /** 絵を見せる枠の大きさ（画面いっぱい。横に広い画面では 9:16） */

@@ -7,8 +7,8 @@
 
 | 順 | 絵 | 使う所 | 保存名 | 添付する見本 |
 |---|---|---|---|---|
-| 1 | H いその絵 | 4章 ぬしとの初めての話（トロピケラが差し出す） | `story-iso-drawing` | `bg-battle-fruit-lair.jpg`・`kabaron-v2.jpg`・`prologue-4.jpg` |
-| 2 | J 島の夕暮れ | 4章の終わり（手紙を読む） | `story-island-dusk` | `field-fruit-1.jpg`・`story-desert-night.jpg` |
+| 1 | H いその絵（**済み**。帽子は頼んだほど大きくならなかったが、子どもが大げさに描いた形に見えるので採用。「いそ」の字は何度頼んでも整った字になり、せりふの「がたがたの字」と食い違ったので、字を消した版を採用し、せりふを「この絵……覚えてる」に直した。いその決定 2026-12-16） | 4章 ぬしとの初めての話（トロピケラが差し出す） | `story-iso-drawing` | `bg-battle-fruit-lair.jpg`・`kabaron-v2.jpg`・`prologue-4.jpg` |
+| 2 | J 島の夕暮れ（**済み**。1回目で採用。空は日が沈んだ直後の青が多いので、文を「空の すそと 海が、だいだい色に」に合わせた） | 4章の終わり（手紙を読む） | `story-island-dusk` | `field-fruit-1.jpg`・`story-desert-night.jpg` |
 
 ## 1. H いその絵（`story-iso-drawing`）
 
@@ -23,16 +23,16 @@ Image 2 = the island king, a big, cheerful triceratops with flowers and fruit on
 Image 3 = use only the brown traveler's hat with the red band and the feather that the woman is holding (shape and color). Ignore the woman, the whistle and the book. The child drew this hat.
 
 THE MOMENT
-A big, gentle triceratops has kept a child's drawing as its treasure for a year. Now it carefully pushes the drawing toward the child with the tip of its nose. The picture is what the child sees, looking down at the drawing.
+A big, gentle triceratops has kept a child's drawing as its treasure for a year, hidden among the flowers of its frill. Now it has lowered a big green leaf with the drawing on it, and gently holds it out to the child. The picture is what the child sees, looking down at the drawing.
 
 CAMERA
 The child's eye level, a little above a low flat stone, looking down at it at a gentle angle.
 
 THE DRAWING
-In the center, lying on a large fresh green leaf on the flat stone, is one sheet of slightly wrinkled, cream-colored paper, a little faded and softened at the corners from being kept a long time. On it is a small child's crayon drawing: a smiling tall man, drawn with wobbly lines, wearing a very big hat (the hat from image 3), holding the hand of a tiny child; a round yellow sun in the corner and a green line of grass. The man's face is only a simple smiling child's doodle. In the lower right corner of the paper, in big, uneven child's handwriting, the hiragana いそ. The crayon colors are bright and waxy, with visible crayon texture and lines going outside the shapes.
+In the center, lying on a large fresh green leaf on the flat stone, is one sheet of slightly wrinkled, cream-colored paper, a little faded and softened at the corners from being kept a long time. On it is a small child's crayon drawing: a smiling tall man, drawn with wobbly lines, wearing a very big hat (the hat from image 3), holding the hand of a tiny stick-figure child with no details; a round yellow sun in the corner and a green line of grass. The man's face is only a simple smiling child's doodle. In the lower right corner of the paper, in big, uneven child's handwriting, the hiragana いそ. The crayon colors are bright and waxy, with visible crayon texture and lines going outside the shapes.
 
 THE KING
-From the top edge of the picture, only the tip of the triceratops' orange nose and its front horn come in, gently touching the upper edge of the paper. A few small flower petals from its frill have fallen on the leaf.
+From the top edge of the picture, only the rounded, beak-like tip of the triceratops' orange snout comes in, gently nudging the stem of the leaf (not the paper). Its horns stay clear of the paper and never touch or pierce it. A few small flower petals from its frill have fallen on the leaf.
 
 LIGHT AND COLOR
 Warm afternoon sunlight through palm leaves, soft dappled shadows on the stone. The paper and the crayon colors are the brightest things in the picture.
@@ -58,13 +58,13 @@ Image 1 = the drawing style to match exactly (hand-painted storybook look, warm 
 Image 2 = an earlier page of the same book. Repeat the same pair of stars, drawn the same way.
 
 THE MOMENT
-A young traveler sits on the sand after a long, happy day on the island and opens a letter. The picture is what the traveler sees when looking up from it: the quiet beach at dusk.
+A young traveler has come down to the beach at sunset after a long, happy day on the island, to read a letter in a quiet place. The picture is what the traveler sees: the empty, quiet beach at dusk.
 
 CAMERA
-A low, seated eye level on the sand, looking out to sea.
+A low eye level near the sand, looking out to sea.
 
 THE BEACH
-On the left, two leaning palm trees with an old, faded rope hammock hanging between them, moving a little in the breeze. The small wooden boat from image 1 is pulled up on the sand on the right, half in shadow. Gentle waves come in along the shore.
+On the left, two leaning palm trees with an old, faded rope hammock hanging between them, empty, moving a little in the breeze. The small wooden boat from image 1 is pulled up on the sand on the right, half in shadow. Gentle waves come in along the shore.
 
 THE SKY
 The sun has just set behind the sea. The sky goes from warm orange and pink at the horizon to a deep blue at the top. In the deep blue, the first stars are coming out, and among them exactly the same pair of stars as in image 2: one star clearly brighter than all the others, and close beside it, to its lower right, one small star.

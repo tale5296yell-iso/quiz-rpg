@@ -27,11 +27,11 @@ export const MAP_TILE_PREFIX = 'world-map-'
  * M17 で 10MB（遺跡の絵とキラリザ 約2.2MB を足して 約9.5MB）。
  * M21 で 12MB（修行の子3段 約0.5MB を足して 約10MB。いその決定 Q6）。
  * M22 で 14MB（物語を本番にも出す。プロローグと物語の絵・手紙の書体 約3.4MB を足して 約13.4MB。M22 の Q7）。
- * M23 で 16MB（果物の島の絵 約2.2MB と物語の4章の絵を足して 約15.8MB。いその決定 M23 の Q5）。
+ * M23 で 16MB（果物の島の絵 約2.2MB を足して 約15.9MB。いその決定 M23 の Q5）、物語の4章の絵2枚で 17MB（いその決定 2026-12-16）。
  * 絵は使う画面で読むので、エリアが増えても一度に読む量は増えない。1エリアごとに 約2.2MB 増えるので、
  * v1.0 で残りのエリアを足す前に、上限の考え方を見直す（M17.md の 7章）
  */
-export const MAX_MEDIA_TOTAL_BYTES = 16_000_000
+export const MAX_MEDIA_TOTAL_BYTES = 17_000_000
 
 /** 組の絵の比（aspect）と WebP の幅÷高さの食い違いの許し（割合） */
 export const ASPECT_TOLERANCE = 0.01

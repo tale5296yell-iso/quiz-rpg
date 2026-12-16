@@ -52,6 +52,8 @@ export type SceneStep = Look &
         /** 絵が消えていく色 */
         readonly veil: 'white' | 'black' | null
         readonly letters: readonly StoryLetter[]
+        /** 会話の途中の間（StoryLine の pause）。窓ごとの1枚絵の上の間でも、会話の続きとして扱う（M23） */
+        readonly inTalk?: true
       }
     /** 暗い画面の真ん中に、文だけ（プロローグの はじめと、時がたったとき） */
     | { readonly kind: 'card'; readonly line: StoryLine }
@@ -88,19 +90,24 @@ const talk = (
       ...(asleep && { asleep }),
       ...(quietly && { quietly }),
     }
+    // 窓ごとの1枚絵（ぬしが差し出す物など）。なければ場面の絵
+    const lineArt = line.art ?? art
     const step: SceneStep =
-      line.dark === true ? { kind: 'card', line, ...own } : { kind: 'talk', line, art, ...own }
+      line.dark === true
+        ? { kind: 'card', line, ...own }
+        : { kind: 'talk', line, art: lineArt, ...own }
     if (pause === undefined) return [step]
     // 間には、窓の音と動きを引きずらない
     const { cue: _cue, act: _act, light: _light, ...rest } = own
     const still: SceneStep = {
       ...rest,
       kind: 'still',
-      art,
+      art: lineArt,
       ms: pause.ms,
       title: false,
       veil: null,
       letters: [],
+      inTalk: true,
       ...(pause.act && { act: pause.act }),
       ...(pause.light && { light: pause.light }),
     }
@@ -208,12 +215,13 @@ export const awaitsTap = (step: SceneStep | undefined): boolean =>
 
 /** 会話の途中の、文のない間（StoryLine の pause。物語の絵の上ではないもの） */
 export const isPause = (step: SceneStep | undefined): boolean =>
-  step?.kind === 'still' && step.art === null
+  step?.kind === 'still' && (step.art === null || step.inTalk === true)
 
 /**
  * その窓で道に立っているモンスター（いちばん最近に話した子）。いそや地の文の番でも、その場にいる。
  * まだだれも話していなければ host（勝ったばかりの相手。いなければ null）。
- * 物語の1枚絵（絵の中に描いてある）と、姿の見えない窓（StoryLine の unseen）では null
+ * 物語の1枚絵（絵の中に描いてある）と、姿の見えない窓（StoryLine の unseen）では null。
+ * その窓だけの絵（StoryLine の art。4章の いその絵）は、さかのぼるときに飛ばす（絵の前に話していた子が、絵の後も その場にいる）
  */
 export function onStage(
   steps: readonly SceneStep[],
@@ -227,6 +235,7 @@ export function onStage(
   for (let i = index; i >= 0; i--) {
     const step = steps[i]
     if (isPause(step)) continue
+    if (step?.kind === 'talk' && step.line.art !== undefined) continue
     if (step?.kind !== 'talk' || step.art !== null) break
     if (!UNSEEN.has(step.line.who)) return step.line.who
   }

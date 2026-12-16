@@ -295,6 +295,21 @@ describe('道に立っているモンスター（onStage）', () => {
     const steps = [say('kumagon'), say('kumagon', 'memo'), say('iso', 'memo')]
     expect(steps.map((_, i) => onStage(steps, i))).toEqual(['kumagon', null, null])
   })
+  it('その窓だけの絵（4章の いその絵）の後は、絵の前に話していた子が その場に戻る', () => {
+    const drawing: SceneStep = {
+      kind: 'talk',
+      line: { who: 'iso', text: 'あ', art: 'isoDrawing' },
+      art: 'isoDrawing',
+    }
+    const steps = [say('kabaron'), drawing, say('narration'), say('iso')]
+    expect(steps.map((_, i) => onStage(steps, i))).toEqual(['kabaron', null, 'kabaron', 'kabaron'])
+  })
+  it('4章の ぬしの前：絵を しまう 地の文の窓に、トロピケラが 立っている', () => {
+    const steps = sceneSteps({ kind: 'boss', areaId: 'fruit', first: true })
+    const i = steps.findIndex((s) => s.kind === 'talk' && s.line.text.includes('しまう'))
+    expect(i).toBeGreaterThan(0)
+    expect(onStage(steps, i)).toBe('kabaron')
+  })
 })
 
 describe('手書きの字', () => {

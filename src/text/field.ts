@@ -52,6 +52,13 @@ export const FIELD_AREA: Readonly<Record<string, Readonly<Record<string, TextEnt
     walk6: t('bubble', '{足跡|あしあと}を たどって {進|すす}む…'),
     encounter: t('bubble', '{物陰|ものかげ}から {何|なに}かが {飛|と}び{出|だ}して きた！'),
   },
+  fruit: {
+    walk3: t('bubble', 'ヤシの {葉|は}が {風|かぜ}に ゆれて いる…'),
+    walk4: t('bubble', '{甘|あま}い においが ただよって くる…'),
+    walk5: t('bubble', '{木|き}の {上|うえ}で {何|なに}かが {動|うご}いた…'),
+    walk6: t('bubble', '{色|いろ}とりどりの {花|はな}が {咲|さ}いて いる…'),
+    encounter: t('bubble', '{葉|は}っぱの {陰|かげ}から {何|なに}かが {飛|と}び{出|だ}して きた！'),
+  },
 }
 
 /** そのエリアの歩く言葉（共通の3つ＋エリアの言葉） */

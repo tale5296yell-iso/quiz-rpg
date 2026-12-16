@@ -237,3 +237,49 @@ export function recordCorrect(questions: Save['questions'], question: Question):
     stats: { ...questions.stats, [question.id]: { ...stat, correct: stat.correct + 1 } },
   }
 }
+
+/** べつのみち（M23）でさんすうを作り直す回数の上限（同じ問題になったら作り直す） */
+const SWAP_REGENERATE_TRIES = 5
+
+/**
+ * べつのみち（いそ の スキル。M23 の Q1）：今の問題を、同じジャンル・同じ★の別の問題に替えられるか。
+ * さんすうは作り直せるので いつでも。手作業のジャンルは、同じジャンル・同じ★に ほかの問題があるとき
+ */
+export function canSwapQuestion(current: Question, ctx: GameContext): boolean {
+  if (isGeneratedGenre(current.genre)) return true
+  const pool = ctx.index.byGenreStars.get(genreStarsKey(current.genre, current.stars)) ?? []
+  return pool.some((q) => q.id !== current.id)
+}
+
+/**
+ * べつのみち：同じジャンル・同じ★の、今とは別の問題を選ぶ。まだ出していない・直近に出していないものを先に選ぶ
+ * （★はずらさない。今の問題は選ばない）。替えられなければ null
+ */
+export function pickSwapQuestion(
+  rng: RngState,
+  current: Question,
+  seenIds: readonly string[],
+  recentIds: readonly string[],
+  ctx: GameContext,
+): RngResult<Question | null> {
+  if (isGeneratedGenre(current.genre)) {
+    let next = rng
+    for (let i = 0; i < SWAP_REGENERATE_TRIES; i++) {
+      const generated = generateSansu(next, current.stars, ctx.balance)
+      next = generated.next
+      if (generated.question.text !== current.text) return [generated.question, next]
+    }
+    return [null, next]
+  }
+  const pool = (
+    ctx.index.byGenreStars.get(genreStarsKey(current.genre, current.stars)) ?? []
+  ).filter((q) => q.id !== current.id)
+  const seen = new Set(seenIds)
+  const recent = new Set(recentIds)
+  const fresh = pool.filter((q) => !seen.has(q.id) && !recent.has(q.id))
+  const notRecent = pool.filter((q) => !recent.has(q.id))
+  const candidates = fresh.length > 0 ? fresh : notRecent.length > 0 ? notRecent : pool
+  if (candidates.length === 0) return [null, rng]
+  const [index, next] = nextInt(rng, 0, candidates.length - 1)
+  return [at(candidates, index), next]
+}

@@ -23,6 +23,35 @@ describe('decodeSave', () => {
     expect(result).toEqual({ ok: true, save, repairs: [] })
   })
 
+  it('M23 で足した値（みのりの うた の ため・技の記録・べつのみち）を含む保存も、版を上げずに読める（M23 の D11）', () => {
+    const save = inBattle()
+    const run = save.run
+    const battle = run?.battle
+    const by = run?.members[0]?.id
+    if (
+      run === null ||
+      run === undefined ||
+      battle === null ||
+      battle === undefined ||
+      by === undefined
+    ) {
+      throw new Error('戦闘の途中ではありません')
+    }
+    const added: Save = {
+      ...save,
+      run: {
+        ...run,
+        battle: { ...battle, prepared: { kind: 'plus', by, power: 1, left: 3, keepOnMiss: false } },
+      },
+      events: [
+        { type: 'companionSkill', companionId: by, skill: 'harvest' },
+        { type: 'spellCast', spell: 'betsunomichi' },
+        { type: 'preparedLost', prepared: 'plus' },
+      ],
+    }
+    expect(decodeSave(roundTrip(added), ctx)).toEqual({ ok: true, save: added, repairs: [] })
+  })
+
   it('Zod に落ちるデータは invalid', () => {
     const save = roundTrip(veteran(0))
     if (typeof save !== 'object' || save === null) throw new Error('オブジェクトではありません')

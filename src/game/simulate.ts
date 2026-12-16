@@ -229,6 +229,7 @@ export function simulateArea(params: SimulateParams): SimResult {
     futatsukeshi: 0,
     yobinaoshi: 0,
     mamorinotate: 0,
+    betsunomichi: 0,
   }
   const zakoBattleQuestions: number[] = []
   const questionsByStage: number[] = []

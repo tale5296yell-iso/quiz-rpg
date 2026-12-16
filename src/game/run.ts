@@ -46,6 +46,7 @@ import {
   decideStars,
   makeGenreOptions,
   pickQuestion,
+  pickSwapQuestion,
   recordCorrect,
   recordShown,
   shuffleChoices,
@@ -1508,6 +1509,18 @@ function applySkill(c: BattleCtx, companionId: string): Outcome | null {
         },
       }
       break
+    case 'harvest':
+      battle = {
+        ...battle,
+        prepared: {
+          kind: 'plus',
+          by: companionId,
+          power: skills.harvest.power,
+          left: info.evolved ? skills.harvest.evolvedUses : skills.harvest.uses,
+          keepOnMiss: skills.harvest.keepOnMiss,
+        },
+      }
+      break
     case 'favoriteCall':
     case 'favoriteStar': {
       const result = applyFavoriteCall(
@@ -1655,5 +1668,42 @@ function castSpell(c: BattleCtx, spell: SpellId): Outcome | null {
         save: { ...c.save, run: { ...run, battle: { ...c.battle, shield: true } } },
         events: [{ type: 'spellCast', spell }],
       }
+    case 'betsunomichi': {
+      // 今の問題を、同じジャンル・同じ★の別の問題に替える（M23 の D7）。★の先出しの★（drawnStars）は そのまま
+      const current = c.battle.current
+      if (current === null) return null
+      const [question, r1] = pickSwapQuestion(
+        c.run.rngState,
+        current.question,
+        c.save.questions.seenIds,
+        c.run.recentQuestionIds,
+        c.ctx,
+      )
+      if (question === null) return null
+      const [choiceOrder, r2] = shuffleChoices(r1, question)
+      const recorded = recordShown(
+        c.save.questions,
+        c.run.recentQuestionIds,
+        question,
+        c.ctx.balance.recentQuestionWindow,
+      )
+      return {
+        save: {
+          ...c.save,
+          questions: recorded.questions,
+          run: {
+            ...run,
+            rngState: r2,
+            recentQuestionIds: recorded.recentIds,
+            battle: {
+              ...c.battle,
+              current: { ...current, question, choiceOrder, removed: [], answered: null },
+            },
+          },
+        },
+        // 出した問題の数（questionCount）と questionShown は増やさない（1問ぶんの出題のまま）
+        events: [{ type: 'spellCast', spell }],
+      }
+    }
   }
 }

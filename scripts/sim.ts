@@ -4,7 +4,7 @@
 // 使い方：pnpm sim [--runs 1000] [--seed 1] [--questions synthetic|production]
 //   [--set spells.iyashi.cooldown=6,enemyScale.challenge.hp=1.4]（BALANCE の一部を差し替える。パスは scripts/lib/sim-set.ts）
 //   [--only <文字列>]（シナリオの名前・条件にこの文字列を含むものだけ回す）
-//   [--area forest|cave|ruins|all]（集計するエリア。既定は森だけ。エリア2・3 は森から続けて遊ぶ。M15 の D9）
+//   [--area forest|cave|ruins|fruit|all]（集計するエリア。既定は森だけ。エリア2〜4 は森から続けて遊ぶ。M15 の D9）
 
 import { resolve } from 'node:path'
 import { parseContent } from '../src/data/parseContent.ts'

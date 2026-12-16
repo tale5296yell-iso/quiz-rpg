@@ -7,7 +7,7 @@ import type { DisplayMode, GenreId, PreparedKind, Stars } from '../../../game/ty
 import { STARS } from '../../../game/types.ts'
 import { BATTLE } from '../../../text/battle.ts'
 import { say } from '../../../text/entry.ts'
-import { companionSkillName, GENRE_TEXT } from '../../../text/names.ts'
+import { companionSkillName, GENRE_TEXT, preparedSkillOf } from '../../../text/names.ts'
 import { OUTCOME } from '../../../text/screens.ts'
 import { GenreIcon, Icon } from '../../components/Icon.tsx'
 import { MonsterFace } from '../../components/MonsterFace.tsx'
@@ -56,6 +56,8 @@ type Props = {
     readonly prepared: PreparedKind | null
     /** ためた子が進化している（名前を進化した名前で出す。M20 の K9） */
     readonly preparedEvolved: boolean
+    /** ため の残りの回数（2 以上なら「あと n回」） */
+    readonly preparedLeft: number
     /** ボスが ためている（「つよい こうげきが くる！」。M15 の D2） */
     readonly charging: boolean
     /** 次の敵の番は全体攻撃（「全体攻撃が 来る！」） */
@@ -124,7 +126,7 @@ export function MessageWindow({
           <span className="chip chip-power">
             <Icon name="power" />
             <Ruby
-              text={`${say(companionSkillName(chips.prepared, chips.preparedEvolved))} ${say(BATTLE.memberCharged)}`}
+              text={`${say(companionSkillName(preparedSkillOf(chips.prepared), chips.preparedEvolved))} ${say(BATTLE.memberCharged)}${chips.preparedLeft > 1 ? ` ${say(BATTLE.preparedLeft, { n: String(chips.preparedLeft) })}` : ''}`}
               mode={mode}
             />
           </span>

@@ -361,6 +361,106 @@
         "rx": 0.091,
         "ry": 0.072
       }
+    },
+    "cheris": {
+      "aspect": 0.9917,
+      "eyes": {
+        "x": 0.235,
+        "y": 0.238,
+        "rx": 0.183,
+        "ry": 0.08
+      }
+    },
+    "mikankoro": {
+      "aspect": 0.875,
+      "eyes": {
+        "x": 0.277,
+        "y": 0.426,
+        "rx": 0.228,
+        "ry": 0.076
+      }
+    },
+    "momonja": {
+      "aspect": 1.118,
+      "eyes": {
+        "x": 0.619,
+        "y": 0.296,
+        "rx": 0.145,
+        "ry": 0.093
+      }
+    },
+    "yashizaru": {
+      "aspect": 0.8667,
+      "eyes": {
+        "x": 0.43,
+        "y": 0.324,
+        "rx": 0.189,
+        "ry": 0.121
+      }
+    },
+    "paihari": {
+      "aspect": 0.6194,
+      "eyes": {
+        "x": 0.499,
+        "y": 0.456,
+        "rx": 0.255,
+        "ry": 0.093
+      }
+    },
+    "oumun": {
+      "aspect": 0.9361,
+      "eyes": {
+        "x": 0.524,
+        "y": 0.228,
+        "rx": 0.075,
+        "ry": 0.093
+      }
+    },
+    "suikame": {
+      "aspect": 1.2392,
+      "eyes": {
+        "x": 0.141,
+        "y": 0.334,
+        "rx": 0.146,
+        "ry": 0.121
+      }
+    },
+    "doribu": {
+      "aspect": 1.0169,
+      "eyes": {
+        "x": 0.258,
+        "y": 0.391,
+        "rx": 0.174,
+        "ry": 0.091
+      }
+    },
+    "goringo": {
+      "aspect": 0.8375,
+      "eyes": {
+        "x": 0.52,
+        "y": 0.315,
+        "rx": 0.103,
+        "ry": 0.048
+      }
+    },
+    "hanadori": {
+      "aspect": 1.1374,
+      "eyes": {
+        "x": 0.45,
+        "y": 0.31,
+        "rx": 0.06,
+        "ry": 0.07
+      }
+    },
+    "kabaron": {
+      "aspect": 0.9063,
+      "eyes": {
+        "x": 0.538,
+        "y": 0.428,
+        "rx": 0.152,
+        "ry": 0.067
+      },
+      "defeated": true
     }
   },
   "backdrops": {
@@ -496,6 +596,18 @@
           "tile": 0,
           "x": 0.794,
           "y": 0.275,
+          "critters": [
+            {
+              "tile": 0,
+              "x": 0.655,
+              "y": 0.31
+            },
+            {
+              "tile": 0,
+              "x": 0.85,
+              "y": 0.43
+            }
+          ],
           "emblem": "emblem-fruit"
         },
         {
@@ -1358,6 +1470,44 @@
     "sheet-ruins": {
       "kind": "sheet",
       "aspect": 2.1164
+    },
+    "fruit-battle": {
+      "kind": "battle",
+      "aspect": 0.75,
+      "focusY": 0.4
+    },
+    "fruit-lair": {
+      "kind": "battle",
+      "aspect": 0.75,
+      "focusY": 0.4
+    },
+    "fruit-field-1": {
+      "kind": "field",
+      "aspect": 0.5621,
+      "vanish": [0.55, 0.55],
+      "encounter": [0.64, 0.63]
+    },
+    "fruit-field-2": {
+      "kind": "field",
+      "aspect": 0.5621,
+      "vanish": [0.5, 0.53],
+      "encounter": [0.6, 0.6]
+    },
+    "fruit-field-3": {
+      "kind": "field",
+      "aspect": 0.5621,
+      "vanish": [0.55, 0.53],
+      "encounter": [0.62, 0.6]
+    },
+    "fruit-field-4": {
+      "kind": "field",
+      "aspect": 0.5621,
+      "vanish": [0.53, 0.52],
+      "encounter": [0.6, 0.6]
+    },
+    "sheet-fruit": {
+      "kind": "sheet",
+      "aspect": 2.0202
     },
     "map-cloud-1": {
       "kind": "mapCloud",

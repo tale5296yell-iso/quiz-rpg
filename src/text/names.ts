@@ -1,7 +1,14 @@
 // 名前の文言（大人が漢字で書く語は漢字＋ふりがな。スキルの名前は ゲームの中の名前なので ひらがな）：ジャンル（design.md 5.1）、
 // 難易度（4.2）、表示モード（4.12）、いそ の スキル（4.8）、仲間の スキル（M19 の D7。名前は docs/monster-roster.md 3・5章の仮の名前）。
 
-import type { CompanionSkillId, Difficulty, DisplayMode, GenreId, SpellId } from '../game/types.ts'
+import type {
+  CompanionSkillId,
+  Difficulty,
+  DisplayMode,
+  GenreId,
+  PreparedKind,
+  SpellId,
+} from '../game/types.ts'
 import { type TextEntry, t } from './entry.ts'
 
 export const GENRE_TEXT: Readonly<
@@ -88,6 +95,15 @@ export const SPELL_TEXT: Readonly<
     name: t('half', 'よびなおし'),
     when: t('label', 'ジャンルを {選|えら}ぶ とき'),
     learned: t('note', '{選|えら}べる ジャンルを {全部|ぜんぶ} {入|い}れ{替|か}える'),
+  },
+  // べつのみち（M23 の Q1。トロピケラに勝つと覚える）
+  betsunomichi: {
+    name: t('half', 'べつのみち'),
+    when: t('label', '{問題|もんだい}が {出|で}たら'),
+    learned: t(
+      'note',
+      '{今|いま}の {問題|もんだい}を {同|おな}じ ジャンル・{同|おな}じ ★の {別|べつ}の {問題|もんだい}に {替|か}える',
+    ),
   },
   mamorinotate: {
     name: t('half', 'まもりのたて'),
@@ -201,6 +217,19 @@ export const COMPANION_SKILL_TEXT: Readonly<
       '{他|ほか}の {仲間|なかま} {全員|ぜんいん}の スキルを すぐ {使|つか}えるように する',
     ),
   },
+  // みのりの うた（トロピケラ。M23）。3回 効く ため。数は BALANCE.party.skills.harvest（仮）
+  harvest: {
+    name: t('half', 'みのりの うた'),
+    evolvedName: t('half', '{大|おお}いなる みのりの うた'),
+    note: t(
+      'note',
+      '{次|つぎ}の 3{問|もん}は {正解|せいかい}すると {仲間|なかま}の {攻撃|こうげき}の ダメージが 1ずつ {増|ふ}える',
+    ),
+    evolvedNote: t(
+      'note',
+      '{次|つぎ}の 4{問|もん}は {正解|せいかい}すると {仲間|なかま}の {攻撃|こうげき}の ダメージが 1ずつ {増|ふ}える',
+    ),
+  },
   shards: {
     name: t('half', 'かけらあつめ'),
     evolvedName: t('half', 'たっぷり かけらあつめ'),
@@ -220,6 +249,11 @@ export const COMPANION_SKILL_TEXT: Readonly<
 }
 
 /** 仲間の スキルの名前（進化していれば進化した名前。M20 の K9） */
+/** ため の種類から、その ため を出す スキル（札の名前に使う。plus は みのりの うた だけ） */
+export function preparedSkillOf(kind: PreparedKind): CompanionSkillId {
+  return kind === 'plus' ? 'harvest' : kind
+}
+
 export function companionSkillName(skill: CompanionSkillId, evolved: boolean): TextEntry {
   const text = COMPANION_SKILL_TEXT[skill]
   return evolved ? text.evolvedName : text.name

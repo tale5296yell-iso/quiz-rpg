@@ -187,7 +187,6 @@ export const STAGE = {
 
 /** まだ作っていないエリアの名前（地図の入り口。art.json の spots の仮の ID。design.md 4.11 の案） */
 export const MAP_UPCOMING = {
-  fruit: t('label', '{果物|くだもの}の {島|しま}'),
   snow: t('label', '{雪山|ゆきやま}の {村|むら}'),
   festival: t('label', 'お{祭|まつ}りの {町|まち}'),
   factory: t('label', 'からくり {工場|こうじょう}'),

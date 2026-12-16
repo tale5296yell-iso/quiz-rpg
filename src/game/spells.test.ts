@@ -1,10 +1,11 @@
 // いそ の スキル（M19 の D6。MP なし・クールタイム・倒した ぬし の数で覚える）
 
 import { describe, expect, it } from 'vitest'
-import { fixtureContext } from '../../tests/fixtures/content.ts'
+import { fixtureContent, fixtureContext } from '../../tests/fixtures/content.ts'
 import { act, battleOf, choose, enter, runOf, veteran } from '../../tests/fixtures/play.ts'
 import type { Save } from '../data/saveSchema.ts'
 import { BALANCE } from './balance.ts'
+import { createGameContext } from './context.ts'
 import { canCast, healAmount, spellAvailability } from './spells.ts'
 
 const ctx = fixtureContext('full', BALANCE)
@@ -15,7 +16,7 @@ const cleared = (clears: number): Save => {
   const v = veteran()
   return {
     ...v,
-    progress: { ...v.progress, clearedAreaIds: ['a', 'b', 'c'].slice(0, clears) },
+    progress: { ...v.progress, clearedAreaIds: ['a', 'b', 'c', 'd'].slice(0, clears) },
   }
 }
 
@@ -34,8 +35,8 @@ describe('healAmount（最大HP の healRate、切り上げ）', () => {
 
 describe('canCast・spellAvailability', () => {
   it('はじめは いやし・みやぶる。ぬし を倒すたびに1つ覚える（K2）', () => {
-    const order = ['mamorinotate', 'futatsukeshi', 'yobinaoshi'] as const
-    for (let clears = 0; clears <= 3; clears++) {
+    const order = ['mamorinotate', 'futatsukeshi', 'yobinaoshi', 'betsunomichi'] as const
+    for (let clears = 0; clears <= 4; clears++) {
       const status = spellAvailability(start(cleared(clears)), ctx)
       expect(status.iyashi.learned && status.miyaburu.learned).toBe(true)
       order.forEach((spell, i) => {
@@ -75,5 +76,58 @@ describe('canCast・spellAvailability', () => {
 
   it('戦闘の外（フィールドでない所）では使えない', () => {
     expect(canCast(veteran(), 'iyashi', ctx)).toBe(false)
+  })
+})
+
+/** 問題を1問ずつ複製した ctx（fixtures は ジャンル・★ ごとに1問なので、替える先を作る） */
+const twinCtx = (() => {
+  const content = fixtureContent('full')
+  return createGameContext(
+    {
+      ...content,
+      questions: [
+        ...content.questions,
+        ...content.questions.map((q) => ({ ...q, id: `${q.id}-twin` })),
+      ],
+    },
+    BALANCE,
+  )
+})()
+
+describe('べつのみち（M23 の Q1・D7）', () => {
+  it('同じジャンル・同じ★に ほかの問題がなければ押せない', () => {
+    const asked = choose(start(cleared(4)), ctx)
+    expect(canCast(asked, 'betsunomichi', ctx)).toBe(false)
+  })
+
+  it('出題中、答える前だけ使え、今の問題を同じジャンル・同じ★の別の問題に替える', () => {
+    const c = twinCtx
+    const save = enter(cleared(4), c, 1)
+    expect(canCast(save, 'betsunomichi', c)).toBe(false)
+    const asked = choose(save, c)
+    expect(canCast(asked, 'betsunomichi', c)).toBe(true)
+    const before = battleOf(asked).current
+    const swapped = act(asked, { type: 'castSpell', spell: 'betsunomichi' }, c)
+    const after = battleOf(swapped).current
+    expect(after?.question.id).not.toBe(before?.question.id)
+    expect(after?.question.genre).toBe(before?.question.genre)
+    expect(after?.question.stars).toBe(before?.question.stars)
+    expect(after?.drawnStars).toBe(before?.drawnStars)
+    expect(after?.answered).toBeNull()
+    expect(battleOf(swapped).questionCount).toBe(battleOf(asked).questionCount)
+    expect(runOf(swapped).spellCooldowns.betsunomichi).toBe(BALANCE.spells.betsunomichi.cooldown)
+    expect(canCast(swapped, 'betsunomichi', c)).toBe(false)
+    const answered = act(
+      asked,
+      { type: 'answer', choice: battleOf(asked).current?.question.correct ?? '' },
+      c,
+    )
+    expect(canCast(answered, 'betsunomichi', c)).toBe(false)
+  })
+
+  it('ぬしを3体までしか倒していなければ覚えていない', () => {
+    expect(canCast(choose(enter(cleared(3), twinCtx, 1), twinCtx), 'betsunomichi', twinCtx)).toBe(
+      false,
+    )
   })
 })

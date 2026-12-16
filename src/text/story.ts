@@ -682,6 +682,13 @@ export const STORY_LABEL = {
 } as const
 
 /** 章（エリアの ID → 中身） */
+/**
+ * 章の文をまだ書いていないエリア（M23 の 6章。エリアの PR と物語の PR を分けたため）。
+ * ここにあるエリアは、章と図鑑の書き込みの検査（story.test.ts）から外す。物語の PR で空に戻す。
+ * 空でない間は本番に公開しない（その間に遊んだ人は、章の大事な場面を二度と見られない。M23 の計画レビュー E5）
+ */
+export const STORY_PENDING_AREAS: readonly string[] = ['fruit']
+
 export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
   // 1章：明るい旅立ち
   forest: {

@@ -62,6 +62,7 @@ export type CueKind =
   | 'heal'
   | 'miyaburu'
   | 'futatsukeshi'
+  | 'betsunomichi'
   | 'playerDefeated'
 
 /** 演出の効果（CSS のアニメーションに対応する） */
@@ -86,7 +87,11 @@ export type Cue = {
   readonly favoriteKnown: boolean
   readonly combo: number
   /** 次の正解に乗る ため と、出した仲間 */
-  readonly prepared: { readonly kind: PreparedKind; readonly by: string } | null
+  readonly prepared: {
+    readonly kind: PreparedKind
+    readonly by: string
+    readonly left: number
+  } | null
   /** まもりのたてが立っている・ボスが ためている（札の印。M15 の D2） */
   readonly shield: boolean
   readonly charging: boolean
@@ -111,7 +116,7 @@ type Values = {
   weaknessKnown: boolean
   favoriteKnown: boolean
   combo: number
-  prepared: { readonly kind: PreparedKind; readonly by: string } | null
+  prepared: { readonly kind: PreparedKind; readonly by: string; readonly left: number } | null
   shield: boolean
   charging: boolean
 }
@@ -464,6 +469,8 @@ export function buildTimeline(prev: Save | null, next: Save, ctx: GameContext): 
           push('shieldCast', say(BATTLE.shieldCast), 'flash')
         } else if (event.spell === 'yobinaoshi') {
           push('yobinaoshi', say(BATTLE.yobinaoshi), 'flash')
+        } else if (event.spell === 'betsunomichi') {
+          push('betsunomichi', say(BATTLE.betsunomichi), 'flash')
         } else {
           push('futatsukeshi', say(BATTLE.futatsukeshi))
         }

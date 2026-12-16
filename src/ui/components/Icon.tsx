@@ -139,6 +139,8 @@ export type IconName =
   | 'feather'
   /** 仲間の印（図鑑の一覧・見出し・詳しい窓。クリーム色のハート。UI デザイナーの案 2026-12-12） */
   | 'mate'
+  /** べつのみち（いそ の スキル。分かれ道の道しるべ。M23） */
+  | 'signpost'
 
 const ICONS: Readonly<Record<IconName, { readonly viewBox: string; readonly body: ReactNode }>> = {
   home: {
@@ -345,6 +347,27 @@ const ICONS: Readonly<Record<IconName, { readonly viewBox: string; readonly body
         stroke="#6a4a10"
         strokeWidth="1"
       />
+    ),
+  },
+  // べつのみち（M23）：分かれ道の道しるべ。右と左を指す板
+  signpost: {
+    viewBox: '0 0 24 24',
+    body: (
+      <g strokeLinejoin="round" strokeLinecap="round">
+        <path d="M12 21.5V3" fill="none" stroke="#ffe2a0" strokeWidth="2" />
+        <path
+          d="M12.8 4.5h6.4l2.3 2.5-2.3 2.5h-6.4Z"
+          fill="#3fa05a"
+          stroke="#ffe2a0"
+          strokeWidth="1.3"
+        />
+        <path
+          d="M11.2 11.5H4.8l-2.3 2.5 2.3 2.5h6.4Z"
+          fill="#e08a2a"
+          stroke="#ffe2a0"
+          strokeWidth="1.3"
+        />
+      </g>
     ),
   },
   up: {

@@ -80,6 +80,7 @@ export type BubbleId =
   | 'faintFirst'
   | 'spellHintMiyaburu'
   | 'spellHintFutatsukeshi'
+  | 'spellHintBetsunomichi'
 
 export type Bubble = {
   readonly id: BubbleId
@@ -178,7 +179,11 @@ export type BattleView = {
   readonly members: readonly MemberView[]
   readonly combo: number
   /** 次の正解に乗る ため（2ばい・ほしあげ）と、出した仲間 */
-  readonly prepared: { readonly kind: PreparedKind; readonly by: string } | null
+  readonly prepared: {
+    readonly kind: PreparedKind
+    readonly by: string
+    readonly left: number
+  } | null
   /** かばう を出している仲間 */
   readonly coverBy: string | null
   readonly danger: boolean
@@ -440,6 +445,7 @@ function bubbleOf(
   const hints: readonly { spell: SpellId; when: BattleState['phase']; id: BubbleId }[] = [
     { spell: 'miyaburu', when: 'selectGenre', id: 'spellHintMiyaburu' },
     { spell: 'futatsukeshi', when: 'question', id: 'spellHintFutatsukeshi' },
+    { spell: 'betsunomichi', when: 'question', id: 'spellHintBetsunomichi' },
   ]
   for (const { spell, when, id } of hints) {
     const hint = SPELL_HINT[spell]
@@ -568,7 +574,9 @@ export function battleView(save: Save, ctx: GameContext): BattleView | null {
     members,
     combo: run.combo,
     prepared:
-      battle.prepared === null ? null : { kind: battle.prepared.kind, by: battle.prepared.by },
+      battle.prepared === null
+        ? null
+        : { kind: battle.prepared.kind, by: battle.prepared.by, left: battle.prepared.left },
     // かばう の子が気絶していたら、敵の番では かばわない（run.ts の enemyTurn は気絶した子を除く。実装レビュー）
     coverBy: coverer(battle.cover, members),
     danger: isHpDanger(save, ctx),

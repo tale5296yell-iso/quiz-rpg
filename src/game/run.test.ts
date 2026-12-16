@@ -535,6 +535,49 @@ describe('仲間の スキル（M19 の D7、docs/monster-roster.md 3章）', ()
     expect(battleOf(kept).prepared).toMatchObject({ kind: 'double', keepOnMiss: true })
   })
 
+  it('みのりの うた（トロピケラ。M23）：3回の正解まで、仲間1匹ずつに ＋power。外すと消える（keepOnMiss は BALANCE）', () => {
+    const boss = 'kumagon-forest'
+    const c = ctxWith({ [boss]: { skill: 'harvest' } })
+    const s = BALANCE.party.skills.harvest
+    const used = act(
+      ready(start(veteran(0, [boss]), 4, c)),
+      { type: 'useSkill', companionId: boss },
+      c,
+    )
+    expect(used.events).toEqual([{ type: 'companionSkill', companionId: boss, skill: 'harvest' }])
+    expect(battleOf(used).prepared).toEqual({
+      kind: 'plus',
+      by: boss,
+      power: s.power,
+      left: s.uses,
+      keepOnMiss: s.keepOnMiss,
+    })
+    // 敵の HP を多くして、1回の正解では倒れないようにする
+    const tough: Save = {
+      ...used,
+      run: { ...runOf(used), battle: { ...battleOf(used), enemyHp: 99 } },
+    }
+    const asked = choose(tough, c)
+    const hit = answerRight(asked, c)
+    const attack = hit.events.find((e) => e.type === 'playerAttack')
+    expect(attack).toMatchObject({ kind: 'plus', by: boss })
+    const plain = answerRight(
+      choose(
+        { ...tough, run: { ...runOf(tough), battle: { ...battleOf(tough), prepared: null } } },
+        c,
+      ),
+      c,
+    ).events.find((e) => e.type === 'playerAttack')
+    const attackers = runOf(asked).members.filter((m) => m.hp > 0).length
+    if (attack?.type === 'playerAttack' && plain?.type === 'playerAttack') {
+      expect(attack.damage).toBe(plain.damage + s.power * attackers)
+    }
+    expect(battleOf(hit).prepared).toMatchObject({ kind: 'plus', left: s.uses - 1 })
+    const lost = answerWrong(choose(tough, c), c)
+    expect(lost.events).toContainEqual({ type: 'preparedLost', prepared: 'plus' })
+    expect(battleOf(lost).prepared).toBeNull()
+  })
+
   it('ほしあげ：★ を1つ上に数える。進化（evolveLevel）すると2回の正解まで効く', () => {
     const donguri = 'donguri-forest'
     const used = act(

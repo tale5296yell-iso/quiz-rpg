@@ -58,6 +58,7 @@ export function skillStatus(save: Save, companionId: string, ctx: GameContext): 
     case 'double':
     case 'starUp':
     case 'persistDouble':
+    case 'harvest':
       // ため は ジャンル選択のときだけ（問題を見てから強い問題にだけ乗せる使い方をさせない）
       if (!inSelect) return { usable: false, reason: 'phase' }
       return battle.prepared === null ? { usable: true } : { usable: false, reason: 'slot' }

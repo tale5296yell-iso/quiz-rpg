@@ -426,5 +426,147 @@
       "boss": "ruins-lair",
       "sheet": "sheet-ruins"
     }
+  },
+  {
+    "id": "fruit",
+    "order": 4,
+    "name": "{果物|くだもの}の {島|しま}",
+    "theme": [
+      "tabemono",
+      "ikimono"
+    ],
+    "stages": [
+      {
+        "name": "{白|しろ}い {砂浜|すなはま}",
+        "zakoCount": 3,
+        "monsterIds": [
+          "cheris-fruit",
+          "mikankoro-fruit",
+          "momonja-fruit"
+        ],
+        "fields": ["fruit-field-1"],
+        "missions": [
+          {
+            "kind": "weakness",
+            "count": 1
+          },
+          {
+            "kind": "combo",
+            "combo": 3
+          },
+          {
+            "kind": "keepHp"
+          }
+        ]
+      },
+      {
+        "name": "{甘|あま}い {香|かお}りの {道|みち}",
+        "zakoCount": 3,
+        "monsterIds": [
+          "mikankoro-fruit",
+          "momonja-fruit",
+          "yashizaru-fruit",
+          "paihari-fruit"
+        ],
+        "fields": ["fruit-field-1", "fruit-field-2"],
+        "missions": [
+          {
+            "kind": "variety",
+            "count": 3
+          },
+          {
+            "kind": "quick",
+            "questions": 16
+          },
+          {
+            "kind": "skill",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "name": "{果物|くだもの}の {森|もり}",
+        "zakoCount": 3,
+        "monsterIds": [
+          "yashizaru-fruit",
+          "paihari-fruit",
+          "oumun-fruit",
+          "suikame-fruit"
+        ],
+        "fields": ["fruit-field-2"],
+        "missions": [
+          {
+            "kind": "combo",
+            "combo": 4
+          },
+          {
+            "kind": "stars",
+            "stars": 2,
+            "count": 3
+          },
+          {
+            "kind": "weakness",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "name": "{滝|たき}の {小道|こみち}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "oumun-fruit",
+          "suikame-fruit",
+          "doribu-fruit",
+          "goringo-fruit"
+        ],
+        "fields": ["fruit-field-2", "fruit-field-3"],
+        "missions": [
+          {
+            "kind": "variety",
+            "count": 5
+          },
+          {
+            "kind": "keepHp"
+          },
+          {
+            "kind": "quick",
+            "questions": 22
+          }
+        ]
+      },
+      {
+        "name": "{王|おう}さまの {広場|ひろば}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "suikame-fruit",
+          "doribu-fruit",
+          "goringo-fruit",
+          "oumun-fruit"
+        ],
+        "fields": ["fruit-field-3", "fruit-field-4"],
+        "missions": [
+          {
+            "kind": "weakness",
+            "count": 4
+          },
+          {
+            "kind": "skill",
+            "count": 2
+          },
+          {
+            "kind": "combo",
+            "combo": 7
+          }
+        ]
+      }
+    ],
+    "bossId": "kabaron-fruit",
+    "rareMonsterId": "hanadori-fruit",
+    "trainingMonsterIds": ["training1-fruit", "training2-fruit", "training3-fruit"],
+    "art": {
+      "battle": "fruit-battle",
+      "boss": "fruit-lair",
+      "sheet": "sheet-fruit"
+    }
   }
 ]

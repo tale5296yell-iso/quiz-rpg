@@ -732,6 +732,15 @@
   border-image-width: 47px 19px 32px;
   padding: 26px 24px 20px;
 }
+/* 果物の島（窓の絵 1200×594：上 230・左右 80・下 209）。字の色は map.css の at-fruit と同じ */
+.fw-stage-card.fw-card-art.at-fruit {
+  --at-title: #fff8e0;
+  --at-accent: #ffcf7a;
+  min-height: 112px;
+  border-image-slice: 38.72% 6.67% 35.19% 6.67% fill;
+  border-image-width: 54px 19px 49px;
+  padding: 30px 26px 22px;
+}
 /* ボスのステージは名前を赤みに */
 .fw-card-art.fw-stage-card-boss .fw-stage-card-name {
   color: #ffc2b0;

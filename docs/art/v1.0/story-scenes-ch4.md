@@ -7,7 +7,7 @@
 
 | 順 | 絵 | 使う所 | 保存名 | 添付する見本 |
 |---|---|---|---|---|
-| 1 | H いその絵 | 4章 ぬしとの初めての話（トロピケラが差し出す） | `story-iso-drawing` | `bg-battle-fruit-lair.jpg`・`kabaron-v2.jpg`・`prologue-4.jpg` |
+| 1 | H いその絵（**済み**。3回目で採用。帽子は頼んだほど大きくならなかったが、子どもが大げさに描いた形に見えるので採用） | 4章 ぬしとの初めての話（トロピケラが差し出す） | `story-iso-drawing` | `bg-battle-fruit-lair.jpg`・`kabaron-v2.jpg`・`prologue-4.jpg` |
 | 2 | J 島の夕暮れ | 4章の終わり（手紙を読む） | `story-island-dusk` | `field-fruit-1.jpg`・`story-desert-night.jpg` |
 
 ## 1. H いその絵（`story-iso-drawing`）
@@ -58,13 +58,13 @@ Image 1 = the drawing style to match exactly (hand-painted storybook look, warm 
 Image 2 = an earlier page of the same book. Repeat the same pair of stars, drawn the same way.
 
 THE MOMENT
-A young traveler sits on the sand after a long, happy day on the island and opens a letter. The picture is what the traveler sees when looking up from it: the quiet beach at dusk.
+A young traveler has come down to the beach at sunset after a long, happy day on the island, to read a letter in a quiet place. The picture is what the traveler sees: the empty, quiet beach at dusk.
 
 CAMERA
-A low, seated eye level on the sand, looking out to sea.
+A low eye level near the sand, looking out to sea.
 
 THE BEACH
-On the left, two leaning palm trees with an old, faded rope hammock hanging between them, moving a little in the breeze. The small wooden boat from image 1 is pulled up on the sand on the right, half in shadow. Gentle waves come in along the shore.
+On the left, two leaning palm trees with an old, faded rope hammock hanging between them, empty, moving a little in the breeze. The small wooden boat from image 1 is pulled up on the sand on the right, half in shadow. Gentle waves come in along the shore.
 
 THE SKY
 The sun has just set behind the sea. The sky goes from warm orange and pink at the horizon to a deep blue at the top. In the deep blue, the first stars are coming out, and among them exactly the same pair of stars as in image 2: one star clearly brighter than all the others, and close beside it, to its lower right, one small star.

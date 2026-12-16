@@ -30,6 +30,13 @@
   --st-num: #e08a2a;
   --st-sub: #ffe6c0;
 }
+/* 雪山の村：木の窓の焦げ茶と、手袋の赤（M24） */
+.stage-screen.st-snow {
+  --st-card: #3a2a1e;
+  --st-shade: 22 12 6;
+  --st-num: #c8463c;
+  --st-sub: #e6f0ff;
+}
 .stage-body {
   position: relative;
   z-index: 1;
@@ -63,6 +70,10 @@
 .stage-head.sheetm.win.at-fruit.sheetm-has-art {
   /* 見出しは上のオレンジ（y 130 まで）の下に。一言は下の角の果物（左右の端から 22% まで）に届かないよう、内へ寄せる */
   padding: calc(10.5cqw + 2px) calc(20cqw) calc(4.5cqw + 4px);
+}
+.stage-head.sheetm.win.at-snow.sheetm-has-art {
+  /* 見出しは上の雪の結晶（y 105 まで）の下に。一言は下の角の手袋と雪（左右の端から 21% まで）に届かないよう、内へ寄せる */
+  padding: calc(8.8cqw + 2px) calc(20cqw) calc(4.5cqw + 4px);
 }
 .stage-head .sheetm-title {
   font-size: 19px;
@@ -161,15 +172,18 @@
 }
 
 /* ステージのカード（縦に並べる。ユーザーの指摘で、道のように並べた丸い札から改めた）。
-   余った高さをカードで分け合う（58〜100px。ボスは少し大きく 68〜124px）。それでも余れば上下の真ん中に寄せる
-   （ユーザーの指摘：高さを固定すると、背の高い画面でカードが小さく下に寄った） */
+   余った高さをカードで分け合う（78〜104px。ボスは少し大きく 90〜124px）。それでも余れば上下の真ん中に寄せる
+   （ユーザーの指摘：高さを固定すると、背の高い画面でカードが小さく下に寄った）。
+   入りきらないときは一覧だけをスクロールする（いその指摘 2026-12-16：カードが少し狭い。もう少し大きくして
+   スクロールでよい）。真ん中寄せは justify-content: center ではなく自動の余白で行う（center だと、はみ出した
+   一番下のステージ1がスクロールしても届かない所へ押し出された）。下から登る並びは、column-reverse ではなく
+   各カードの order で作る（column-reverse だと、Chrome で はみ出した分がスクロールの範囲に入らなかった） */
 .stage-list {
   flex: 1 1 0;
   min-height: 0;
   display: flex;
-  /* ステージ1が一番下、ボスが一番上（下から登る。ユーザーの指摘） */
-  flex-direction: column-reverse;
-  justify-content: center;
+  /* ステージ1が一番下、ボスが一番上（下から登る。ユーザーの指摘）。並びは li の order で逆にする（DOM の順はステージ1が先のまま） */
+  flex-direction: column;
   gap: 6px;
   margin: 0;
   padding: 4px 4px;
@@ -178,15 +192,21 @@
   overscroll-behavior: contain;
 }
 .stage-list > li {
-  flex: 1 1 0;
+  flex: 1 0 0;
   display: flex;
-  min-height: 58px;
-  max-height: 100px;
+  min-height: 78px;
+  max-height: 104px;
 }
+/* 自動の余白（はみ出すときは0になるので、どのカードにもスクロールで届く） */
+.stage-list > li:first-child {
+  margin-bottom: auto;
+}
+/* ボス（一番上） */
 .stage-list > li:last-child {
   flex-grow: 1.3;
-  min-height: 68px;
+  min-height: 90px;
   max-height: 124px;
+  margin-top: auto;
 }
 .stage-card {
   position: relative;

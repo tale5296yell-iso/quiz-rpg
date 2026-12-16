@@ -45,6 +45,8 @@ export type OutcomeView = {
     readonly maxHpGain: number
     /** スキルが つよく なった（Lv10。N12） */
     readonly evolved: boolean
+    /** スキルの段（進化した名前の数を選ぶ。M24 の D3） */
+    readonly tier: number
   }[]
   /** 知恵比べに勝って仲間になった子（なければ null。M19 の D9） */
   readonly joined: Monster | null
@@ -127,6 +129,7 @@ export function stageLevelUps(save: Save, ctx: GameContext): readonly LevelUp[] 
         to: now.level,
         maxHpGain: now.maxHp - was.maxHp,
         evolved: now.evolved && !was.evolved,
+        tier: now.tier,
       },
     ]
   })
@@ -169,6 +172,7 @@ export function outcomeView(save: Save, ctx: GameContext): OutcomeView | null {
         to: mine.at(-1)?.to ?? 1,
         maxHpGain: mine.reduce((sum, e) => sum + e.maxHpGain, 0),
         evolved: mine.some((e) => e.evolved),
+        tier: companionInfo(save, id, ctx)?.tier ?? 1,
       }
     }),
     joined: joinedId === undefined ? null : (ctx.index.monsterById.get(joinedId) ?? null),

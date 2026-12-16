@@ -309,7 +309,7 @@ function Team({ save, ctx, view }: Props) {
       {evolved.map((u) => (
         <p key={u.id} className="bc-evolved">
           <Ruby text={u.name} mode={mode} />
-          <EvolvedLines monster={u.monster} mode={mode} />
+          <EvolvedLines monster={u.monster} tier={u.tier} mode={mode} />
         </p>
       ))}
     </section>

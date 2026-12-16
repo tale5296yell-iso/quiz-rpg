@@ -39,6 +39,7 @@ import {
   isPassiveSkill,
   type Member,
   partyHpTotals,
+  tierValue,
   victoryExp,
 } from './party.ts'
 import { spellsLearnedBetween, unlockedAreaIds } from './progression.ts'
@@ -53,10 +54,16 @@ import {
   type TutorialStars,
 } from './questionPicker.ts'
 import { nextFloat, nextInt, type RngState, seedRng, shuffle } from './random.ts'
-import { floorByRate } from './rate.ts'
+import { ceilByRate, floorByRate } from './rate.ts'
 import { lossStreakOf } from './save.ts'
-import { applyFavoriteCall, resetTargets, skillStatus } from './skills.ts'
-import { canCast, healAmount, learnedSpellsOf, pickRemovedChoices } from './spells.ts'
+import {
+  applyFavoriteCall,
+  isEnduring,
+  resetTargets,
+  reviveTargets,
+  skillStatus,
+} from './skills.ts'
+import { canCast, healAmount, learnedSpellsOf, pickRemovedChoices, soupTarget } from './spells.ts'
 import {
   isRareMonster,
   isStageClearScene,
@@ -1026,9 +1033,12 @@ function enemyTurn(
     }
     rolled.push(sum)
   }
+  // ふんばり（M24 の D2）：このターンに使っていれば、仲間は HP 0 にならず 1 で残る（全体攻撃・ためた攻撃も）。
+  // hits を作った直後、fatal などの判定の前にかける。damage は攻撃の量のまま（受けた量の記録を スキルで買えないように）
+  const floor = isEnduring(c.battle, c.ctx) ? 1 : 0
   const hits = targets.map((t, i) => {
     const damage = shielded ? 0 : at(rolled, i)
-    const hpAfter = Math.max(0, t.hp - damage)
+    const hpAfter = Math.max(Math.min(floor, t.hp), t.hp - damage)
     return { targetId: t.id, damage, hpAfter, fainted: hpAfter === 0 }
   })
   const damage = Math.max(0, ...hits.map((h) => h.damage))
@@ -1504,7 +1514,20 @@ function applySkill(c: BattleCtx, companionId: string): Outcome | null {
           kind: 'starUp',
           by: companionId,
           power: skills.starUp.power,
-          left: info.evolved ? skills.starUp.evolvedUses : skills.starUp.uses,
+          left: tierValue(skills.starUp, info.tier).uses,
+          keepOnMiss: false,
+        },
+      }
+      break
+    case 'chain':
+      // れんけい（M24 の D2）：power は上限（段の cap）。次の正解1回で消える。まちがえたら消える
+      battle = {
+        ...battle,
+        prepared: {
+          kind: 'chain',
+          by: companionId,
+          power: tierValue(skills.chain, info.tier).cap,
+          left: 1,
           keepOnMiss: false,
         },
       }
@@ -1523,13 +1546,16 @@ function applySkill(c: BattleCtx, companionId: string): Outcome | null {
       break
     case 'favoriteCall':
     case 'favoriteStar': {
+      const starBoost = skills[skill].starBoost
       const result = applyFavoriteCall(
         run.rngState,
         c.save,
         run,
         battle,
-        skills[skill].starBoost,
-        skill === 'favoriteStar',
+        starBoost,
+        skill === 'favoriteStar'
+          ? starBoost
+          : tierValue(skills.favoriteCall, info.tier).replaceBoost,
         c.ctx,
       )
       if (result === null) return null
@@ -1539,27 +1565,55 @@ function applySkill(c: BattleCtx, companionId: string): Outcome | null {
       events.push({ type: 'genreOptionsRefreshed' })
       break
     }
-    case 'quickRead': {
-      const s = skills.quickRead
+    case 'quickRead':
       run = {
         ...run,
-        spellCooldowns: tickSpells(run.spellCooldowns, info.evolved ? s.evolvedAmount : s.amount),
+        spellCooldowns: tickSpells(
+          run.spellCooldowns,
+          tierValue(skills.quickRead, info.tier).amount,
+        ),
       }
       break
-    }
-    case 'cover': {
-      const s = skills.cover
+    case 'cover':
       battle = {
         ...battle,
-        cover: { by: companionId, left: info.evolved ? s.evolvedTimes : s.times },
+        cover: { by: companionId, left: tierValue(skills.cover, info.tier).times },
       }
       break
-    }
     case 'resetAllies': {
       const targets = resetTargets(c.run, companionId, c.ctx)
       run = {
         ...run,
         members: run.members.map((m) => (targets.includes(m.id) ? { ...m, cooldown: 0 } : m)),
+      }
+      break
+    }
+    case 'cheer': {
+      // おうえん（M24 の D2）：ほかの仲間の クールタイムを amount ずつ へらす（戻す技を持つ子・気絶した子には効かない）
+      const targets = resetTargets(c.run, companionId, c.ctx)
+      const amount = tierValue(skills.cheer, info.tier).amount
+      run = {
+        ...run,
+        members: run.members.map((m) =>
+          targets.includes(m.id) ? { ...m, cooldown: Math.max(0, m.cooldown - amount) } : m,
+        ),
+      }
+      break
+    }
+    case 'endure':
+      // ふんばり（M24 の D2）：battle.skillUsers に入ったことが効き目（このターンの敵の番で読む。新しい欄なし）
+      break
+    case 'hearth': {
+      // いろりばた（M24 の D2）：気絶している仲間を全員、最大HP × healRate（切り上げ）で起こす
+      const targets = reviveTargets(c.run)
+      const rate = skills.hearth.healRate
+      run = {
+        ...run,
+        members: run.members.map((m) => {
+          if (!targets.includes(m.id)) return m
+          const target = companionInfo(c.save, m.id, c.ctx)
+          return target === null ? m : { ...m, hp: Math.max(1, ceilByRate(target.maxHp, rate)) }
+        }),
       }
       break
     }
@@ -1703,6 +1757,21 @@ function castSpell(c: BattleCtx, spell: SpellId): Outcome | null {
         },
         // 出した問題の数（questionCount）と questionShown は増やさない（1問ぶんの出題のまま）
         events: [{ type: 'spellCast', spell }],
+      }
+    }
+    case 'attakasupu': {
+      // あったか スープ（M24 の D6）：HP の割合が いちばん低い仲間1匹を、最大HP まで回復
+      const target = soupTarget(c.save, c.ctx)
+      if (target === null) return null
+      return {
+        save: {
+          ...c.save,
+          run: {
+            ...run,
+            members: run.members.map((m) => (m.id === target.id ? { ...m, hp: target.maxHp } : m)),
+          },
+        },
+        events: [{ type: 'spellCast', spell, targetId: target.id, healed: target.healed }],
       }
     }
   }

@@ -141,6 +141,8 @@ export type IconName =
   | 'mate'
   /** べつのみち（いそ の スキル。分かれ道の道しるべ。M23） */
   | 'signpost'
+  /** あったか スープ（いそ の スキル。湯気の立つ お椀。M24） */
+  | 'soup'
 
 const ICONS: Readonly<Record<IconName, { readonly viewBox: string; readonly body: ReactNode }>> = {
   home: {
@@ -367,6 +369,23 @@ const ICONS: Readonly<Record<IconName, { readonly viewBox: string; readonly body
           stroke="#ffe2a0"
           strokeWidth="1.3"
         />
+      </g>
+    ),
+  },
+  // あったか スープ（M24）：湯気の立つ お椀（ユキオサの腰の小樽のスープ）
+  soup: {
+    viewBox: '0 0 24 24',
+    body: (
+      <g strokeLinecap="round" strokeLinejoin="round">
+        <path
+          d="M8 3.5c-1 1.2 1 2.3 0 3.5M12 2.5c-1 1.2 1 2.3 0 3.5M16 3.5c-1 1.2 1 2.3 0 3.5"
+          fill="none"
+          stroke="#ffffff"
+          strokeWidth="1.4"
+        />
+        <path d="M3 10.5h18a9 9 0 0 1-18 0Z" fill="#e0703a" stroke="#6a2a10" strokeWidth="1.1" />
+        <path d="M5 10.5h14" stroke="#ffd36a" strokeWidth="1.6" />
+        <path d="M9 19.2h6l-.6 2h-4.8Z" fill="#b5532a" stroke="#6a2a10" strokeWidth="0.9" />
       </g>
     ),
   },

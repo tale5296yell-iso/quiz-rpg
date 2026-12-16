@@ -114,15 +114,12 @@ export function CompanionDetail({
             <div className="msec-text">
               <b className="msec-skill">
                 <Ruby
-                  text={say(companionSkillName(card.monster.skill, card.evolved))}
+                  text={say(companionSkillName(card.monster.skill, card.evolved, card.tier))}
                   mode={mode}
                 />
               </b>
               <small className="ruby-lines">
-                <Ruby
-                  text={say(companionSkillNote(card.monster.skill, card.evolved))}
-                  mode={mode}
-                />
+                <Ruby text={say(companionSkillNote(card.monster.skill, card.tier))} mode={mode} />
               </small>
             </div>
             {/* 何回 正解するたびに使えるか（たまり具合ではないので、戦闘の窓のような粒は出さない。いその指摘） */}

@@ -244,6 +244,8 @@ export type PartyPick = {
   readonly skill: CompanionSkillId
   /** スキルが進化した（M20 の K9。名前を変えて見せる） */
   readonly evolved: boolean
+  /** スキルの段（進化した名前の数を選ぶ。M24 の D3） */
+  readonly tier: number
   readonly picked: boolean
   /** 仲よし★（M20 の D4） */
   readonly bond: 1 | 2 | 3
@@ -305,6 +307,7 @@ export function partyPickView(
     favorite: info.monster.favorite,
     skill: info.monster.skill,
     evolved: info.evolved,
+    tier: info.tier,
     picked: party.includes(info.id),
     bond: info.bond,
     recommended: area.theme.includes(info.monster.favorite),

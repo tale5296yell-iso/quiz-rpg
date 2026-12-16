@@ -32,15 +32,17 @@ import {
 
 const BLUE = [0, 80, 255] as const
 const RED = [220, 60, 50] as const
+const GREEN = [0, 255, 0] as const
 
-/** 青い背景に、長方形（x, y, w, h）を塗った絵 */
+/** 青い背景（background で変えられる）に、長方形（x, y, w, h）を塗った絵 */
 function picture(
   width: number,
   height: number,
   boxes: readonly { x: number; y: number; w: number; h: number; color?: readonly number[] }[],
+  background: readonly number[] = BLUE,
 ): RgbaImage {
   const data = new Uint8Array(width * height * 4)
-  for (let i = 0; i < width * height; i++) data.set([...BLUE, 255], i * 4)
+  for (let i = 0; i < width * height; i++) data.set([...background, 255], i * 4)
   for (const box of boxes) {
     for (let y = box.y; y < box.y + box.h; y++) {
       for (let x = box.x; x < box.x + box.w; x++)
@@ -108,6 +110,60 @@ describe('光のふちのある絵の切り抜き（manifest の glow）', () =>
     )
     expect(opaqueBounds(faint)).toEqual({ x: 24, y: 24, w: 16, h: 16 })
     expect(opaqueBounds(faint, GLOW_ALPHA)).toEqual({ x: 20, y: 20, w: 24, h: 24 })
+  })
+})
+
+describe('緑の背景の切り抜き（manifest の key: green。M24）', () => {
+  const at = (img: RgbaImage, x: number, y: number) => [
+    ...img.data.subarray((y * img.width + x) * 4, (y * img.width + x) * 4 + 4),
+  ]
+  const BODY_BLUE = [40, 120, 230] as const
+  const image = picture(
+    10,
+    10,
+    [
+      { x: 2, y: 2, w: 3, h: 3, color: BODY_BLUE },
+      { x: 6, y: 6, w: 1, h: 1, color: [100, 190, 60] },
+    ],
+    GREEN,
+  )
+
+  it('緑の背景は透明に、青い体は不透明のまま残る', () => {
+    const out = keyOut(image, 'green')
+    expect(at(out, 0, 0)[3]).toBe(0)
+    expect(at(out, 3, 3)).toEqual([...BODY_BLUE, 255])
+  })
+
+  it('ふちの緑みを抜く（g を max(r, b) まで下げる。k = 190 − 100 = 90 で半分透ける）', () => {
+    const [r, g, b, alpha] = at(keyOut(image, 'green'), 6, 6)
+    expect([r, g, b]).toEqual([100, 100, 60])
+    expect(alpha).toBe(128)
+  })
+
+  it('青の絵は、key を書かないときと同じ（今の絵が1画素も変わらない）', () => {
+    const blue = picture(6, 6, [{ x: 1, y: 1, w: 2, h: 2, color: [100, 60, 190] }])
+    expect(keyOut(blue, 'blue').data).toEqual(keyOut(blue).data)
+    expect(keyOutGlow(blue, '#ffe296', 'blue').data).toEqual(keyOutGlow(blue, '#ffe296').data)
+  })
+
+  it('光のふちも、緑の背景で金色の半透明になる', () => {
+    const GOLD = [255, 226, 150] as const
+    const mixed = GREEN.map((c, i) => Math.round(c + ((GOLD[i] ?? 0) - c) * 0.5))
+    const glowing = picture(
+      60,
+      60,
+      [
+        { x: 20, y: 20, w: 24, h: 24, color: mixed },
+        { x: 24, y: 24, w: 16, h: 16 },
+      ],
+      GREEN,
+    )
+    const out = keyOutGlow(glowing, '#ffe296', 'green')
+    const [r, g, b, alpha] = at(out, 22, 22)
+    expect([r, g, b]).toEqual([...GOLD])
+    expect(Math.abs((alpha ?? 0) - 128)).toBeLessThanOrEqual(2)
+    expect(at(out, 2, 2)[3]).toBe(0)
+    expect(at(out, 26, 26)).toEqual([...RED, 255])
   })
 })
 

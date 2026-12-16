@@ -149,9 +149,27 @@
     { "set": "training2", "base": "training2.jpg", "blink": "training2-blink.jpg", "crop": [262, 232, 1558, 1662], "glow": "#ffe296" },
     { "set": "training3", "base": "training3.jpg", "blink": "training3-blink.jpg", "crop": [95, 207, 1861, 1686], "glow": "#ffe296" },
     { "set": "shishiou", "base": "shishiou-v2.jpg", "blink": "shishiou-v2-blink.jpg", "defeated": "shishiou-v2-yield.jpg", "crop": [44, 138, 1943, 1849], "maxSize": 800 },
-    { "set": "kabaron", "base": "kabaron-v2.jpg", "blink": "kabaron-v2-blink.jpg", "defeated": "kabaron-v2-defeated.jpg", "crop": [147, 95, 1695, 1870], "maxSize": 800 }
+    { "set": "kabaron", "base": "kabaron-v2.jpg", "blink": "kabaron-v2-blink.jpg", "defeated": "kabaron-v2-defeated.jpg", "crop": [147, 95, 1695, 1870], "maxSize": 800 },
+    { "set": "yukikko", "base": "zako-snow-1.jpg", "blink": "zako-snow-1-blink.jpg", "clipX": [0, 966], "crop": [87, 388, 847, 870] },
+    { "set": "minotanu", "base": "zako-snow-1.jpg", "blink": "zako-snow-1-blink.jpg", "clipX": [966, 1845], "crop": [999, 299, 795, 960] },
+    { "set": "yuzaru", "base": "zako-snow-1.jpg", "blink": "zako-snow-1-blink.jpg", "clipX": [1845, 2720], "crop": [1897, 340, 722, 926] },
+    { "set": "fuyubane", "base": "zako-snow-2.jpg", "blink": "zako-snow-2-blink.jpg", "clipX": [0, 1010], "crop": [90, 383, 898, 918], "key": "green" },
+    { "set": "yamaneru", "base": "zako-snow-2.jpg", "blink": "zako-snow-2-blink.jpg", "clipX": [1010, 1825], "crop": [1033, 309, 780, 1069], "key": "green" },
+    { "set": "tsunoshika", "base": "zako-snow-2.jpg", "blink": "zako-snow-2-blink.jpg", "clipX": [1825, 2720], "crop": [1838, 233, 784, 1065], "key": "green" },
+    { "set": "sorikuzuri", "base": "zako-snow-3.jpg", "blink": "zako-snow-3-blink.jpg", "clipX": [0, 919], "crop": [124, 490, 785, 763] },
+    { "set": "mochiyaku", "base": "zako-snow-3.jpg", "blink": "zako-snow-3-blink.jpg", "clipX": [919, 1827], "crop": [929, 290, 873, 968] },
+    { "set": "yukihyon", "base": "zako-snow-3.jpg", "blink": "zako-snow-3-blink.jpg", "clipX": [1827, 2720], "crop": [1852, 444, 767, 810] },
+    { "set": "ginmimi", "base": "rare-snow.jpg", "blink": "rare-snow-blink.jpg", "crop": [518, 250, 1023, 1574], "key": "green", "glow": "#ffe296" },
+    { "set": "yukiosa", "base": "yukiosa-v2.jpg", "blink": "yukiosa-v2-blink.jpg", "defeated": "yukiosa-v2-defeated.jpg", "crop": [96, 165, 1871, 1821], "maxSize": 800 }
   ],
   "backdrops": [
+    { "name": "snow-battle", "raw": "bg-battle-snow.jpg" },
+    { "name": "snow-lair", "raw": "bg-battle-snow-lair.jpg" },
+    { "name": "snow-field-1", "raw": "field-snow-1.jpg" },
+    { "name": "snow-field-2", "raw": "field-snow-2.jpg" },
+    { "name": "snow-field-3", "raw": "field-snow-3.jpg" },
+    { "name": "snow-field-4", "raw": "field-snow-4.jpg" },
+    { "name": "sheet-snow", "raw": "sheet-snow.jpg", "cutout": true, "maxSize": 1200 },
     { "name": "fruit-battle", "raw": "bg-battle-fruit.jpg" },
     { "name": "fruit-lair", "raw": "bg-battle-fruit-lair.jpg" },
     { "name": "fruit-field-1", "raw": "field-fruit-1.jpg" },
@@ -199,7 +217,7 @@
     },
     {
       "name": "world-map-1",
-      "raw": "map-world-v03-1.jpeg",
+      "raw": "map-world-v03-1-seam.jpeg",
       "widths": [
         1530,
         960
@@ -207,7 +225,7 @@
     },
     {
       "name": "world-map-2",
-      "raw": "map-world-v03-2.jpeg",
+      "raw": "map-world-v03-2-seam.jpeg",
       "widths": [
         1530,
         960

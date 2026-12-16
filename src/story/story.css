@@ -1569,10 +1569,10 @@ body:has(.ma) .map-tabs {
 .st-leaf-2 {
   background: #a8452a;
 }
-.st-snow {
+.st-drift-snow {
   border-radius: 50%;
   background: rgb(255 255 255 / 0.85);
-  animation: st-snow-fall 7s linear infinite;
+  animation: st-drift-snow-fall 7s linear infinite;
 }
 @keyframes st-leaf-fall {
   0% {
@@ -1590,7 +1590,7 @@ body:has(.ma) .map-tabs {
     transform: translate(-40px, 105vh) rotate(540deg);
   }
 }
-@keyframes st-snow-fall {
+@keyframes st-drift-snow-fall {
   0% {
     opacity: 0;
     transform: translate(0, 0);

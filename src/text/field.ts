@@ -59,6 +59,13 @@ export const FIELD_AREA: Readonly<Record<string, Readonly<Record<string, TextEnt
     walk6: t('bubble', '{色|いろ}とりどりの {花|はな}が {咲|さ}いて いる…'),
     encounter: t('bubble', '{葉|は}っぱの {陰|かげ}から {何|なに}かが {飛|と}び{出|だ}して きた！'),
   },
+  snow: {
+    walk3: t('bubble', '{雪|ゆき}を ふむ {音|おと}が きゅっきゅっと {鳴|な}る…'),
+    walk4: t('bubble', '{白|しろ}い {息|いき}が ふわりと のぼって いく…'),
+    walk5: t('bubble', 'どこかで {雪|ゆき}の かたまりが どさっと {落|お}ちた…'),
+    walk6: t('bubble', '{遠|とお}くで {鈴|すず}の {音|おと}が {鳴|な}って いる…'),
+    encounter: t('bubble', '{雪|ゆき}の {中|なか}から {何|なに}かが {飛|と}び{出|だ}して きた！'),
+  },
 }
 
 /** そのエリアの歩く言葉（共通の3つ＋エリアの言葉） */

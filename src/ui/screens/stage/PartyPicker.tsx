@@ -177,7 +177,10 @@ export function PickFace({
       </small>
       {compact ? null : (
         <small className="pick-skill ruby-lines">
-          <Ruby text={say(companionSkillName(member.skill, member.evolved))} mode={mode} />
+          <Ruby
+            text={say(companionSkillName(member.skill, member.evolved, member.tier))}
+            mode={mode}
+          />
         </small>
       )}
       {member.watching ? (

@@ -13,6 +13,7 @@ export const TRACK_IDS = [
   'cave',
   'ruins',
   'fruit',
+  'snow',
   'battle',
   'boss',
   'clear',
@@ -216,7 +217,7 @@ const MAP: TrackDef = {
         'E5 - - - G5 - - -',
         'E5 - G5 - C6 - B5 A5',
         'A5 - - - F#5 - - -',
-        'D5 - G5 - B5 - D6 -',
+        'D5 - G5 - B5 - G5 -',
         'E6 - D6 - B5 - G5 -',
         'A5 - C6 - F#5 - A5 -',
         'G5 - - - - - . .',
@@ -428,6 +429,42 @@ const FRUIT: TrackDef = {
     { inst: 'bass', gain: 0.38, notes: chordPart(FRUIT_PROG, S, '1 . . 5 1 . 5 .', 2) },
     { inst: 'strings', gain: 0.09, notes: chordPart(FRUIT_PROG, S, 'chord - - - - - - -', 3) },
     { inst: 'drums', gain: 0.22, notes: repeatBar('k . h s . k s h', 16) },
+  ],
+}
+
+// ---- 雪山の村：雪の夜の あたたかい村（ト長調・100bpm。M24 の D6）。旋律はオーボエ、1オクターブ上にチェレスタを重ねて
+// 雪の結晶のような きらきらした音に。伴奏はピチカートの分散和音と、ゆったりした弦、そりの鈴（ハイハットの刻み）。
+// 果物の島（ヘ長調）の明るさより、しっとり あたたかく。くり返しは 16小節で 38.4 秒 ----
+const SNOW_PROG = 'G | D | Em | C | G | Bm | C | D | Em | C | G | D | C | Am | D7 | D'
+const SNOW_MELODY = joinParts(
+  'D5 - G5 - B5 - A5 G5',
+  'F#5 - - - A5 - D5 -',
+  'E5 - G5 - B5 - - A5',
+  'G5 - - E5 C5 - - -',
+  'D5 - G5 - B5 - G5 -',
+  'B5 - - A5 F#5 - D5 -',
+  'E5 - G5 - C6 - B5 A5',
+  'A5 - - - - - . .',
+  'G5 - - F#5 E5 - B4 -',
+  'C5 - E5 - G5 - - E5',
+  'D5 - - B4 G4 - B4 D5',
+  'A4 - - - F#5 - - -',
+  'E5 - G5 - C6 - - B5',
+  'A5 - - E5 C5 - A4 -',
+  'D5 - F#5 - A5 - C6 -',
+  'B5 - - - A5 - . .',
+)
+const SNOW: TrackDef = {
+  bpm: 100,
+  stepsPerBar: S,
+  bars: 16,
+  parts: [
+    { inst: 'oboe', gain: 0.36, notes: SNOW_MELODY },
+    { inst: 'celesta', gain: 0.16, notes: transpose(SNOW_MELODY, 12) },
+    { inst: 'pizz', gain: 0.22, notes: chordPart(SNOW_PROG, S, '1 5 8 5 10 5 8 5', 3) },
+    { inst: 'bass', gain: 0.32, notes: chordPart(SNOW_PROG, S, '1 - - - 5 - - -', 2) },
+    { inst: 'strings', gain: 0.12, notes: chordPart(SNOW_PROG, S, 'chord - - - - - - -', 3) },
+    { inst: 'drums', gain: 0.16, notes: repeatBar('k h h h . h h h', 16) },
   ],
 }
 
@@ -770,6 +807,7 @@ export const TRACKS: Readonly<Record<TrackId, TrackDef>> = {
   cave: CAVE,
   ruins: RUINS,
   fruit: FRUIT,
+  snow: SNOW,
   battle: BATTLE,
   boss: BOSS,
   clear: CLEAR,
@@ -783,17 +821,19 @@ export const AREA_TRACKS: Readonly<Record<string, TrackId>> = {
   cave: 'cave',
   ruins: 'ruins',
   fruit: 'fruit',
+  snow: 'snow',
 }
 
 /** 次に要りそうな曲（先に書き出しておく。D1）。エリアに入ると 3 秒で戦闘の曲に変わるので、地図で両方を作っておく */
 export const NEXT_TRACKS: Readonly<Record<TrackId, readonly TrackId[]>> = {
   title: ['map'],
   // 地図からはどのエリアにも入れるので、エリアの曲を両方先に作る（M16 の計画レビュー）
-  map: ['forest', 'cave', 'ruins', 'fruit', 'battle'],
+  map: ['forest', 'cave', 'ruins', 'fruit', 'snow', 'battle'],
   forest: ['battle', 'boss'],
   cave: ['battle', 'boss'],
   ruins: ['battle', 'boss'],
   fruit: ['battle', 'boss'],
+  snow: ['battle', 'boss'],
   battle: ['boss'],
   boss: ['clear'],
   clear: [],

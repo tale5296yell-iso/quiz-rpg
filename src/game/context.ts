@@ -15,6 +15,11 @@ export type QuestionIndex = {
   readonly availableGenres: readonly GenreId[]
   readonly monsterById: ReadonlyMap<string, Monster>
   readonly areaById: ReadonlyMap<string, Area>
+  /**
+   * モンスターのランク（M24 の D3）：ふるさとのエリア（ステージの monsterIds・bossId・rareMonsterId に出る、order の
+   * いちばん小さいエリア）の順から ⌈order ÷ rankAreaSpan⌉。修行の子は数えない（仲間にならない）。無ければ 1 として扱う
+   */
+  readonly rankById: ReadonlyMap<string, number>
 }
 
 export type GameContext = {
@@ -65,6 +70,23 @@ export function createGameContext(content: Content, balance: Balance): GameConte
       availableGenres,
       monsterById: new Map(content.monsters.map((m) => [m.id, m])),
       areaById: new Map(content.areas.map((a) => [a.id, a])),
+      rankById: buildRankIndex(content.areas, balance),
     },
   }
+}
+
+/** モンスター → ランク（ふるさとのエリアの順から。M24 の D3） */
+function buildRankIndex(areas: readonly Area[], balance: Balance): Map<string, number> {
+  const ranks = new Map<string, number>()
+  const span = Math.max(1, balance.party.rankAreaSpan)
+  for (const area of [...areas].sort((a, b) => a.order - b.order)) {
+    const rank = Math.max(1, Math.ceil(area.order / span))
+    const ids = [
+      ...area.stages.flatMap((s) => s.monsterIds),
+      area.bossId,
+      ...(area.rareMonsterId === undefined ? [] : [area.rareMonsterId]),
+    ]
+    for (const id of ids) if (!ranks.has(id)) ranks.set(id, rank)
+  }
+  return ranks
 }

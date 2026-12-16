@@ -436,6 +436,7 @@
     },
     "goringo": {
       "aspect": 0.8375,
+      "scale": 1.25,
       "eyes": {
         "x": 0.52,
         "y": 0.315,
@@ -459,6 +460,106 @@
         "y": 0.428,
         "rx": 0.152,
         "ry": 0.067
+      },
+      "defeated": true
+    },
+    "yukikko": {
+      "aspect": 0.9736,
+      "eyes": {
+        "x": 0.351,
+        "y": 0.21,
+        "rx": 0.151,
+        "ry": 0.071
+      }
+    },
+    "minotanu": {
+      "aspect": 0.8278,
+      "eyes": {
+        "x": 0.451,
+        "y": 0.335,
+        "rx": 0.194,
+        "ry": 0.067
+      }
+    },
+    "yuzaru": {
+      "aspect": 0.7792,
+      "eyes": {
+        "x": 0.575,
+        "y": 0.253,
+        "rx": 0.137,
+        "ry": 0.06
+      }
+    },
+    "fuyubane": {
+      "aspect": 0.9778,
+      "eyes": {
+        "x": 0.408,
+        "y": 0.136,
+        "rx": 0.141,
+        "ry": 0.095
+      }
+    },
+    "yamaneru": {
+      "aspect": 0.7292,
+      "eyes": {
+        "x": 0.36,
+        "y": 0.335,
+        "rx": 0.19,
+        "ry": 0.075
+      }
+    },
+    "tsunoshika": {
+      "aspect": 0.7361,
+      "eyes": {
+        "x": 0.74,
+        "y": 0.303,
+        "rx": 0.174,
+        "ry": 0.054
+      }
+    },
+    "sorikuzuri": {
+      "aspect": 1.0286,
+      "eyes": {
+        "x": 0.166,
+        "y": 0.34,
+        "rx": 0.155,
+        "ry": 0.065
+      }
+    },
+    "mochiyaku": {
+      "aspect": 0.9014,
+      "eyes": {
+        "x": 0.274,
+        "y": 0.337,
+        "rx": 0.151,
+        "ry": 0.056
+      }
+    },
+    "yukihyon": {
+      "aspect": 0.9472,
+      "eyes": {
+        "x": 0.768,
+        "y": 0.454,
+        "rx": 0.19,
+        "ry": 0.09
+      }
+    },
+    "ginmimi": {
+      "aspect": 0.65,
+      "eyes": {
+        "x": 0.438,
+        "y": 0.435,
+        "rx": 0.265,
+        "ry": 0.07
+      }
+    },
+    "yukiosa": {
+      "aspect": 1.027,
+      "eyes": {
+        "x": 0.459,
+        "y": 0.257,
+        "rx": 0.1,
+        "ry": 0.052
       },
       "defeated": true
     }
@@ -615,6 +716,18 @@
           "tile": 1,
           "x": 0.221,
           "y": 0.752,
+          "critters": [
+            {
+              "tile": 1,
+              "x": 0.42,
+              "y": 0.71
+            },
+            {
+              "tile": 1,
+              "x": 0.37,
+              "y": 0.9
+            }
+          ],
           "emblem": "emblem-snow"
         },
         {
@@ -1470,6 +1583,44 @@
     "sheet-ruins": {
       "kind": "sheet",
       "aspect": 2.1164
+    },
+    "snow-battle": {
+      "kind": "battle",
+      "aspect": 0.75,
+      "focusY": 0.4
+    },
+    "snow-lair": {
+      "kind": "battle",
+      "aspect": 0.75,
+      "focusY": 0.4
+    },
+    "snow-field-1": {
+      "kind": "field",
+      "aspect": 0.5621,
+      "vanish": [0.52, 0.5],
+      "encounter": [0.58, 0.6]
+    },
+    "snow-field-2": {
+      "kind": "field",
+      "aspect": 0.5621,
+      "vanish": [0.55, 0.52],
+      "encounter": [0.6, 0.6]
+    },
+    "snow-field-3": {
+      "kind": "field",
+      "aspect": 0.5621,
+      "vanish": [0.55, 0.55],
+      "encounter": [0.56, 0.64]
+    },
+    "snow-field-4": {
+      "kind": "field",
+      "aspect": 0.5621,
+      "vanish": [0.52, 0.5],
+      "encounter": [0.56, 0.6]
+    },
+    "sheet-snow": {
+      "kind": "sheet",
+      "aspect": 2.0236
     },
     "fruit-battle": {
       "kind": "battle",

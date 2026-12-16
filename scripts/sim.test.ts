@@ -108,6 +108,7 @@ describe('集計と判定', () => {
         yobinaoshi: 0,
         mamorinotate: 0,
         betsunomichi: 0,
+        attakasupu: 0,
       },
       zakoBattleQuestions: [3, 5],
       questionsByStage: [10],

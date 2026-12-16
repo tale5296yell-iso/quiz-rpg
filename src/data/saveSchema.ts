@@ -174,6 +174,13 @@ export const GameEventSchema = z.discriminatedUnion('type', [
     z.strictObject({ type: z.literal('spellCast'), spell: z.literal('mamorinotate') }),
     /** べつのみち：今の問題を、同じジャンル・同じ★の別の問題に替えた（M23） */
     z.strictObject({ type: z.literal('spellCast'), spell: z.literal('betsunomichi') }),
+    /** あったか スープ：targetId の子を最大HP まで回復した（healed は回復した量。M24 の D6。形を足すだけで版は上げない） */
+    z.strictObject({
+      type: z.literal('spellCast'),
+      spell: z.literal('attakasupu'),
+      targetId: nonEmpty,
+      healed: count,
+    }),
   ]),
   z.strictObject({ type: z.literal('genreOptionsRefreshed') }),
   z.strictObject({ type: z.literal('enemyDefeated'), monsterId: nonEmpty }),

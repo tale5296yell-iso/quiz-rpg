@@ -1,5 +1,6 @@
 // 開発用：物語の文の確認の画面（?story。M22 の D10）。pnpm dev:story のときだけ。本番のビルドには入らない。
-// 全部の場面の文・手紙の段階・図鑑の書き込み・笛の星を1枚に並べる。場面のボタンを押すと、実際の見え方で出す。
+// はじめは章の一覧：章 → 場面の一覧 → ▶ で、実際の見え方で流す（いその依頼 2026-12-16：エリア → ステージ → 場面と
+// 掘っていけるように）。「全部の文」では、全部の場面の文・手紙の段階・図鑑の書き込み・笛の星を1枚に並べる。
 
 import { useState } from 'react'
 import { toPlainText } from '../data/furigana.ts'
@@ -48,9 +49,41 @@ function scenesOf(ctx: GameContext): readonly { title: string; scenes: readonly 
   ]
 }
 
+/** 場面の名前（一覧のボタン） */
+function sceneLabel(scene: StoryScene): string {
+  switch (scene.kind) {
+    case 'prologue':
+      return 'プロローグ'
+    case 'tutorial':
+      return `知恵比べ（${{ before: '前', after: '後', again: 'もう一度' }[scene.part]}）`
+    case 'whistle':
+      return '笛の星に気づく'
+    case 'entry':
+      return 'A 入り口（はじめて押したとき）'
+    case 'road':
+      return `B 道中：ステージ ${scene.stageIndex + 1}`
+    case 'boss':
+      return scene.first
+        ? 'D ぬしの前（はじめて）'
+        : scene.cleared === true
+          ? 'D ぬしの前（勝った後に また来た）'
+          : 'D ぬしの前（負けて もう一度）'
+    case 'won':
+      return 'E ぬしに勝った直後'
+    case 'ending':
+      return '章の終わり（手紙 → 余韻 → 次の朝の出発）'
+  }
+}
+
 export default function StoryGallery({ ctx }: { readonly ctx: GameContext }) {
   const [mode, setMode] = useState<DisplayMode>('furigana')
   const [scene, setScene] = useState<StoryScene | null>(null)
+  /** 開いている章（null は章の一覧、'all' は全部の文） */
+  const [chapter, setChapter] = useState<string | null>(null)
+  /** 場面の一覧で、文を開いている場面 */
+  const [peek, setPeek] = useState<string | null>(null)
+  const chapters = scenesOf(ctx)
+  const opened = chapters.find((c) => c.title === chapter)
   const [letter, setLetter] = useState<{ id: string; stage: LetterStage } | null>(null)
   const open = letter === null ? undefined : STORY_CHAPTERS[letter.id]?.letter
   const whoName = (who: string) =>
@@ -68,79 +101,158 @@ export default function StoryGallery({ ctx }: { readonly ctx: GameContext }) {
         >
           今：{mode === 'kanji' ? '漢字モード' : 'ふりがなモード'}（押すと替わる）
         </button>
-        {scenesOf(ctx).map(({ title, scenes }) => (
-          <section key={title} className="flex flex-col gap-2">
-            <h2 className="text-base font-black">{title}</h2>
-            {scenes.map((s) => (
-              <div key={sceneId(s)} className="rounded-xl bg-stone-700 p-3">
-                <button
-                  type="button"
-                  className="mb-1 min-h-14 rounded-lg bg-amber-200 px-3 font-bold text-stone-900"
-                  onClick={() => setScene(s)}
-                >
-                  ▶ {sceneId(s)}
-                </button>
-                {sceneSteps(s).map((step, i) =>
-                  step.kind === 'letter' || step.kind === 'still' ? (
-                    <p
-                      key={step.kind === 'letter' ? 'letter' : `${step.art}-${i}`}
-                      className="text-amber-200"
-                    >
-                      {step.kind === 'letter' ? '（手紙）' : '（絵だけを見せる間）'}
-                    </p>
-                  ) : (
-                    <p key={step.line.text} className="leading-8">
-                      <small className="text-amber-200">{whoName(step.line.who)}</small>{' '}
-                      <Ruby text={step.line.text} mode={mode} />
-                    </p>
-                  ),
-                )}
+        {chapter === null ? (
+          <section className="flex flex-col gap-2">
+            <h2 className="text-base font-black">章を えらぶ</h2>
+            {chapters.map(({ title, scenes }) => (
+              <button
+                key={title}
+                type="button"
+                className="min-h-14 rounded-xl bg-amber-200 px-3 text-left font-bold text-stone-900"
+                onClick={() => setChapter(title)}
+              >
+                {title}（{scenes.length} 場面）
+              </button>
+            ))}
+            <button
+              type="button"
+              className="min-h-14 rounded-xl bg-stone-600 px-3 text-left font-bold"
+              onClick={() => setChapter('all')}
+            >
+              全部の文（手紙・笛の星・図鑑の書き込みも）
+            </button>
+          </section>
+        ) : (
+          <button
+            type="button"
+            className="min-h-14 rounded-xl bg-stone-600 px-3 text-left font-bold"
+            onClick={() => {
+              setChapter(null)
+              setPeek(null)
+            }}
+          >
+            ◀ 章の 一覧へ
+          </button>
+        )}
+        {opened !== undefined ? (
+          <section className="flex flex-col gap-2">
+            <h2 className="text-base font-black">{opened.title}</h2>
+            {opened.scenes.map((s) => (
+              <div key={sceneId(s)} className="flex flex-col gap-1 rounded-xl bg-stone-700 p-2">
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    className="min-h-14 flex-1 rounded-lg bg-amber-200 px-3 text-left font-bold text-stone-900"
+                    onClick={() => setScene(s)}
+                  >
+                    ▶ {sceneLabel(s)}
+                  </button>
+                  <button
+                    type="button"
+                    className="min-h-14 rounded-lg bg-stone-500 px-3 font-bold"
+                    onClick={() => setPeek(peek === sceneId(s) ? null : sceneId(s))}
+                  >
+                    {peek === sceneId(s) ? '文を とじる' : '文'}
+                  </button>
+                </div>
+                {peek === sceneId(s)
+                  ? sceneSteps(s).map((step, i) =>
+                      step.kind === 'letter' || step.kind === 'still' ? (
+                        <p
+                          key={step.kind === 'letter' ? 'letter' : `${step.art}-${i}`}
+                          className="text-amber-200"
+                        >
+                          {step.kind === 'letter' ? '（手紙）' : '（絵だけを見せる間）'}
+                        </p>
+                      ) : (
+                        <p key={step.line.text} className="leading-8">
+                          <small className="text-amber-200">{whoName(step.line.who)}</small>{' '}
+                          <Ruby text={step.line.text} mode={mode} />
+                        </p>
+                      ),
+                    )
+                  : null}
               </div>
             ))}
           </section>
-        ))}
-        <section className="flex flex-col gap-3">
-          <h2 className="text-base font-black">手紙（3段階で見くらべる）</h2>
-          {Object.entries(STORY_CHAPTERS).map(([id, c]) => (
-            <div key={id} className="flex flex-col gap-2">
-              <div className="flex gap-2">
-                {STAGES.map((stage) => (
-                  <button
-                    key={stage}
-                    type="button"
-                    className="min-h-14 flex-1 rounded-lg bg-amber-200 font-bold text-stone-900"
-                    onClick={() => setLetter({ id, stage })}
-                  >
-                    {id}・{stage}
-                  </button>
+        ) : null}
+        {chapter === 'all' ? (
+          <>
+            {chapters.map(({ title, scenes }) => (
+              <section key={title} className="flex flex-col gap-2">
+                <h2 className="text-base font-black">{title}</h2>
+                {scenes.map((s) => (
+                  <div key={sceneId(s)} className="rounded-xl bg-stone-700 p-3">
+                    <button
+                      type="button"
+                      className="mb-1 min-h-14 rounded-lg bg-amber-200 px-3 font-bold text-stone-900"
+                      onClick={() => setScene(s)}
+                    >
+                      ▶ {sceneId(s)}
+                    </button>
+                    {sceneSteps(s).map((step, i) =>
+                      step.kind === 'letter' || step.kind === 'still' ? (
+                        <p
+                          key={step.kind === 'letter' ? 'letter' : `${step.art}-${i}`}
+                          className="text-amber-200"
+                        >
+                          {step.kind === 'letter' ? '（手紙）' : '（絵だけを見せる間）'}
+                        </p>
+                      ) : (
+                        <p key={step.line.text} className="leading-8">
+                          <small className="text-amber-200">{whoName(step.line.who)}</small>{' '}
+                          <Ruby text={step.line.text} mode={mode} />
+                        </p>
+                      ),
+                    )}
+                  </div>
+                ))}
+              </section>
+            ))}
+            <section className="flex flex-col gap-3">
+              <h2 className="text-base font-black">手紙（3段階で見くらべる）</h2>
+              {Object.entries(STORY_CHAPTERS).map(([id, c]) => (
+                <div key={id} className="flex flex-col gap-2">
+                  <div className="flex gap-2">
+                    {STAGES.map((stage) => (
+                      <button
+                        key={stage}
+                        type="button"
+                        className="min-h-14 flex-1 rounded-lg bg-amber-200 font-bold text-stone-900"
+                        onClick={() => setLetter({ id, stage })}
+                      >
+                        {id}・{stage}
+                      </button>
+                    ))}
+                  </div>
+                  <LetterSheet letter={c.letter} mode={mode} />
+                </div>
+              ))}
+            </section>
+            <section>
+              <h2 className="text-base font-black">笛の星</h2>
+              <div className="flex flex-wrap gap-3 py-3">
+                {[0, 0.25, 0.5, 0.9, 1].map((fill) => (
+                  <WhistleStar key={fill} fill={fill} className="!w-[130px]" />
                 ))}
               </div>
-              <LetterSheet letter={c.letter} mode={mode} />
-            </div>
-          ))}
-        </section>
-        <section>
-          <h2 className="text-base font-black">笛の星</h2>
-          <div className="flex flex-wrap gap-3 py-3">
-            {[0, 0.25, 0.5, 0.9, 1].map((fill) => (
-              <WhistleStar key={fill} fill={fill} className="!w-[130px]" />
-            ))}
-          </div>
-          {Object.entries(STORY_WHISTLE).map(([key, text]) => (
-            <p key={key} className="leading-8">
-              <Ruby text={text} mode={mode} />
-            </p>
-          ))}
-        </section>
-        <section>
-          <h2 className="text-base font-black">図鑑の お父さんの書き込み</h2>
-          {Object.entries(STORY_ZUKAN).map(([id, text]) => (
-            <p key={id} className="leading-8">
-              <small className="text-amber-200">{whoName(id)}</small>{' '}
-              <Ruby text={text} mode={mode} />
-            </p>
-          ))}
-        </section>
+              {Object.entries(STORY_WHISTLE).map(([key, text]) => (
+                <p key={key} className="leading-8">
+                  <Ruby text={text} mode={mode} />
+                </p>
+              ))}
+            </section>
+            <section>
+              <h2 className="text-base font-black">図鑑の お父さんの書き込み</h2>
+              {Object.entries(STORY_ZUKAN).map(([id, text]) => (
+                <p key={id} className="leading-8">
+                  <small className="text-amber-200">{whoName(id)}</small>{' '}
+                  <Ruby text={text} mode={mode} />
+                </p>
+              ))}
+            </section>
+          </>
+        ) : null}
       </div>
       {scene !== null ? (
         <Scene

@@ -52,6 +52,42 @@ describe('decodeSave', () => {
     expect(decodeSave(roundTrip(added), ctx)).toEqual({ ok: true, save: added, repairs: [] })
   })
 
+  it('M24 で足した値（れんけい の ため・新しい型の記録・あったか スープ）を含む保存も、版を上げずに読める（M24 の D2・D6）', () => {
+    const save = inBattle()
+    const run = save.run
+    const battle = run?.battle
+    const by = run?.members[0]?.id
+    if (
+      run === null ||
+      run === undefined ||
+      battle === null ||
+      battle === undefined ||
+      by === undefined
+    ) {
+      throw new Error('戦闘の途中ではありません')
+    }
+    const added: Save = {
+      ...save,
+      run: {
+        ...run,
+        battle: {
+          ...battle,
+          prepared: { kind: 'chain', by, power: 2, left: 1, keepOnMiss: false },
+          skillUsers: [by],
+        },
+      },
+      events: [
+        { type: 'companionSkill', companionId: by, skill: 'chain' },
+        { type: 'companionSkill', companionId: by, skill: 'cheer' },
+        { type: 'companionSkill', companionId: by, skill: 'endure' },
+        { type: 'companionSkill', companionId: by, skill: 'hearth' },
+        { type: 'spellCast', spell: 'attakasupu', targetId: by, healed: 3 },
+        { type: 'preparedLost', prepared: 'chain' },
+      ],
+    }
+    expect(decodeSave(roundTrip(added), ctx)).toEqual({ ok: true, save: added, repairs: [] })
+  })
+
   it('Zod に落ちるデータは invalid', () => {
     const save = roundTrip(veteran(0))
     if (typeof save !== 'object' || save === null) throw new Error('オブジェクトではありません')

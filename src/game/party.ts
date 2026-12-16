@@ -3,16 +3,20 @@
 
 import type { RunState, Save } from '../data/saveSchema.ts'
 import type { Monster } from '../data/schema.ts'
-import type { Balance } from './balance.ts'
+import { at } from './array.ts'
+import type { Balance, Tiered } from './balance.ts'
 import type { GameContext } from './context.ts'
 import { levelFromExp } from './progression.ts'
 import { ceilByRate, floorByRate } from './rate.ts'
 import {
   type ActiveSkillId,
+  type BondStar2Kind,
   type CompanionSkillId,
   type GenreId,
   PASSIVE_SKILL_IDS,
   type PassiveSkillId,
+  TIERED_SKILL_IDS,
+  type TieredSkillId,
 } from './types.ts'
 
 export type Member = RunState['members'][number]
@@ -32,11 +36,43 @@ export function isPassiveSkill(skill: CompanionSkillId): skill is PassiveSkillId
   return (PASSIVE_SKILL_IDS as readonly CompanionSkillId[]).includes(skill)
 }
 
-/** 使った後に要る正解の数（進化していれば短い方）。つれているだけで効くスキルは 0 */
-export function skillCooldown(skill: CompanionSkillId, level: number, balance: Balance): number {
+/** 段で値が変わる型か（ランクの型。M24 の D3） */
+export function isTieredSkill(skill: CompanionSkillId): skill is TieredSkillId {
+  return (TIERED_SKILL_IDS as readonly CompanionSkillId[]).includes(skill)
+}
+
+/** その子のランク（ふるさとのエリアの順から。M24 の D3。索引に無ければ 1） */
+export function rankOf(id: string, ctx: GameContext): number {
+  return ctx.index.rankById.get(id) ?? 1
+}
+
+/**
+ * スキルの段（M24 の D3）：ランクの型は ランク ＋ 進化（0 か 1）。
+ * ぬしの技・レアの型は段を数えない（進化していなければ 1、していれば 2。今までの「進化したか」と同じ）
+ */
+export function skillTier(skill: CompanionSkillId, rank: number, evolved: boolean): number {
+  return (isTieredSkill(skill) ? rank : 1) + (evolved ? 1 : 0)
+}
+
+/** 段の値（段が fromTier より下なら いちばん下、上に足りなければ いちばん上の値） */
+export function tierValue<S extends Tiered<unknown>>(tiered: S, tier: number): S['tiers'][number] {
+  const index = Math.min(tiered.tiers.length - 1, Math.max(0, tier - tiered.fromTier))
+  return at(tiered.tiers, index)
+}
+
+/** 使った後に要る正解の数（段から。M24 の D3）。つれているだけで効くスキルは 0 */
+export function skillCooldown(skill: CompanionSkillId, tier: number, balance: Balance): number {
   if (isPassiveSkill(skill)) return 0
+  if (isTieredSkill(skill)) return tierValue(balance.party.skills[skill], tier).cooldown
   const s = balance.party.skills[skill satisfies ActiveSkillId]
-  return isEvolved(level, balance) ? s.evolvedCooldown : s.cooldown
+  return tier >= 2 ? s.evolvedCooldown : s.cooldown
+}
+
+/** ランクの最大HP の上乗せの割合（M24 の D3。足りなければ最後の値） */
+export function rankHpBonus(rank: number, balance: Balance): number {
+  const bonuses = balance.party.rankHpBonus
+  if (bonuses.length === 0) return 0
+  return at(bonuses, Math.min(bonuses.length - 1, Math.max(0, rank - 1)))
 }
 
 /** 仲よし★（来た回数から。1〜3。M20 の D4） */
@@ -46,25 +82,43 @@ export function bondOf(visits: number, balance: Balance): 1 | 2 | 3 {
   return 1
 }
 
-/** 仲よし★2 の効き目の種類（型で決まる。K1。画面の説明も読む） */
-export function star2Kind(monster: Monster, balance: Balance) {
-  return balance.bond.star2[monster.skill]
+/** 仲よし★2 の効き目の種類（型とランクで決まる。K1・M24 の D3。画面の説明も読む） */
+export function star2Kind(skill: CompanionSkillId, rank: number, balance: Balance): BondStar2Kind {
+  const kind = balance.bond.star2[skill]
+  if (typeof kind === 'string') return kind
+  return at(kind, Math.min(kind.length - 1, Math.max(0, rank - 1)))
 }
 
 /** 仲よし★で最大HP が上がる段の数（★3 で1つ、★2 が maxHp の型は ★2 でも1つ） */
-function bondHpSteps(monster: Monster, bond: number, balance: Balance): number {
-  return (bond >= 3 ? 1 : 0) + (bond >= 2 && star2Kind(monster, balance) === 'maxHp' ? 1 : 0)
+function bondHpSteps(
+  skill: CompanionSkillId,
+  rank: number,
+  bond: number,
+  balance: Balance,
+): number {
+  return (bond >= 3 ? 1 : 0) + (bond >= 2 && star2Kind(skill, rank, balance) === 'maxHp' ? 1 : 0)
 }
 
 /** 仲よし★で短くなった クールタイム（★2 が cooldown の型だけ。下限 cooldownMin。もとが下限より短ければ そのまま） */
 export function bondCooldown(
   base: number,
-  monster: Monster,
+  skill: CompanionSkillId,
+  rank: number,
   bond: number,
   balance: Balance,
 ): number {
-  if (bond < 2 || star2Kind(monster, balance) !== 'cooldown' || base === 0) return base
+  if (bond < 2 || star2Kind(skill, rank, balance) !== 'cooldown' || base === 0) return base
   return Math.max(Math.min(base, balance.bond.cooldownMin), base - balance.bond.cooldownCut)
+}
+
+/** ランクの上乗せだけを入れた最大HP（仲よし★の上乗せの前。画面の「仲よしで増えた分」の もと。M24 の D3） */
+export function rankedMaxHp(
+  monster: Monster,
+  level: number,
+  rank: number,
+  balance: Balance,
+): number {
+  return ceilByRate(companionMaxHp(monster, level, balance), 1 + rankHpBonus(rank, balance))
 }
 
 /** 仲間の経験値（いなければ 0） */
@@ -89,6 +143,13 @@ export type CompanionInfo = {
   /** 仲よし★で短くなった クールタイム（つれているだけで効くスキルは 0） */
   readonly cooldown: number
   readonly evolved: boolean
+  /** ランク（ふるさとのエリアの順から。画面には出さない。M24 の D3） */
+  readonly rank: number
+  /**
+   * スキルの段（ランクの型は ランク ＋ 進化。ぬしの技・レアの型は 1 ＋ 進化。M24 の D3）。
+   * 効き目の数・説明文・仲よし★2 の札は、ここから出す
+   */
+  readonly tier: number
   /** かけらあつめ：ステージクリアで もらう かけら（ほかの型は 0） */
   readonly shardsAmount: number
   /** けいけんアップ：経験値の倍率（ほかの型は 1） */
@@ -103,7 +164,9 @@ export function companionInfo(save: Save, id: string, ctx: GameContext): Compani
   const visits = save.progress.companions.find((c) => c.id === id)?.visits ?? 1
   const bond = bondOf(visits, balance)
   const evolved = isEvolved(level, balance)
-  const star2 = bond >= 2 ? star2Kind(monster, balance) : null
+  const rank = rankOf(id, ctx)
+  const tier = skillTier(monster.skill, rank, evolved)
+  const star2 = bond >= 2 ? star2Kind(monster.skill, rank, balance) : null
   const shards = balance.party.skills.shards
   const expUp = balance.party.skills.expUp
   return {
@@ -112,12 +175,23 @@ export function companionInfo(save: Save, id: string, ctx: GameContext): Compani
     level,
     visits,
     bond,
+    // ランクの上乗せと仲よし★の上乗せは足す（★3 の ランク2 の子は ＋20%。切り上げ。M24 の D3）
     maxHp: ceilByRate(
       companionMaxHp(monster, level, balance),
-      1 + balance.bond.maxHpRate * bondHpSteps(monster, bond, balance),
+      1 +
+        rankHpBonus(rank, balance) +
+        balance.bond.maxHpRate * bondHpSteps(monster.skill, rank, bond, balance),
     ),
-    cooldown: bondCooldown(skillCooldown(monster.skill, level, balance), monster, bond, balance),
+    cooldown: bondCooldown(
+      skillCooldown(monster.skill, tier, balance),
+      monster.skill,
+      rank,
+      bond,
+      balance,
+    ),
     evolved,
+    rank,
+    tier,
     shardsAmount:
       monster.skill !== 'shards'
         ? 0

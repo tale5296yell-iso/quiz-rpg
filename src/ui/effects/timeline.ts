@@ -8,7 +8,7 @@ import type { RunState, Save } from '../../data/saveSchema.ts'
 import { at } from '../../game/array.ts'
 import type { GameContext } from '../../game/context.ts'
 import { enemyStats } from '../../game/enemy.ts'
-import { companionLevel, isEvolved } from '../../game/party.ts'
+import { companionInfo } from '../../game/party.ts'
 import { isFavoriteKnown, isWeaknessKnown } from '../../game/save.ts'
 import { isRareMonster, stageNumber, stageOfRun, trainingFormOf } from '../../game/stages.ts'
 import type { AttackKind, AttackStyle, CompanionSkillId, PreparedKind } from '../../game/types.ts'
@@ -16,6 +16,8 @@ import { BATTLE, BOSS_SWEEP } from '../../text/battle.ts'
 import { say } from '../../text/entry.ts'
 import { encounterLineOf, FIELD, walkLinesOf } from '../../text/field.ts'
 import { companionSkillName, GENRE_TEXT } from '../../text/names.ts'
+import { SKILL_BATTLE } from '../../text/partySkills.ts'
+import { enduredIds } from '../view/battleView.ts'
 import { walkLineIndex } from '../view/fieldView.ts'
 
 /** cue の時点の仲間（顔の欄の HP と スキルの貯まり） */
@@ -63,6 +65,10 @@ export type CueKind =
   | 'miyaburu'
   | 'futatsukeshi'
   | 'betsunomichi'
+  // M24：あったか スープ・いろりばた で起きた・ふんばり で HP 1 で残った
+  | 'soup'
+  | 'revived'
+  | 'endured'
   | 'playerDefeated'
 
 /** 演出の効果（CSS のアニメーションに対応する） */
@@ -166,9 +172,11 @@ export function isComboPraise(combo: number): boolean {
  * 戦闘のイベントがなければ空の列を返す。
  */
 export function buildTimeline(prev: Save | null, next: Save, ctx: GameContext): Cue[] {
-  // 仲間の スキルの名前（Lv25 で進化した子は進化した名前。M20 の K9）
-  const skillOf = (id: string, skill: CompanionSkillId) =>
-    say(companionSkillName(skill, isEvolved(companionLevel(next, id, ctx.balance), ctx.balance)))
+  // 仲間の スキルの名前（Lv25 で進化した子は進化した名前。M20 の K9。数は段から。M24 の D3）
+  const skillOf = (id: string, skill: CompanionSkillId) => {
+    const info = companionInfo(next, id, ctx)
+    return say(companionSkillName(skill, info?.evolved ?? false, info?.tier))
+  }
   if (prev === null || next.events.length === 0) return []
   const run = next.run
   const prevRun = prev.run
@@ -410,6 +418,10 @@ export function buildTimeline(prev: Save | null, next: Save, ctx: GameContext): 
         for (const hit of event.hits) {
           if (hit.fainted) push('fainted', say(BATTLE.fainted, { name: nameOf(hit.targetId) }))
         }
+        // ふんばり で HP 1 で残った子（M24 の D2。判断は battleView の enduredIds）
+        for (const id of enduredIds(prevBattle, prevRun?.members ?? [], event.hits, ctx)) {
+          push('endured', say(SKILL_BATTLE.endured, { name: nameOf(id) }), 'flash')
+        }
         break
       }
       case 'sweepWarning':
@@ -419,7 +431,7 @@ export function buildTimeline(prev: Save | null, next: Save, ctx: GameContext): 
         values.charging = true
         push('enemyCharge', say(BATTLE.enemyCharge, { monster: monsterName }))
         break
-      case 'companionSkill':
+      case 'companionSkill': {
         values.prepared = run?.battle?.prepared ?? null
         values.members = values.members.map((m) => ({
           ...m,
@@ -433,7 +445,22 @@ export function buildTimeline(prev: Save | null, next: Save, ctx: GameContext): 
           }),
           'flash',
         )
+        // いろりばた（M24 の D2）：起きた子と HP は、前後の状態から出す（イベントに欄を足さない）
+        if (event.skill === 'hearth') {
+          const revived = values.members.filter(
+            (m) => m.hp === 0 && (after.find((a) => a.id === m.id)?.hp ?? 0) > 0,
+          )
+          for (const m of revived) {
+            const hp = after.find((a) => a.id === m.id)?.hp ?? 0
+            values.members = values.members.map((v) => (v.id === m.id ? { ...v, hp } : v))
+            push('revived', say(SKILL_BATTLE.revived, { name: nameOf(m.id) }), 'heal', hp, {
+              targets: [m.id],
+              targetAmounts: [hp],
+            })
+          }
+        }
         break
+      }
       case 'preparedLost': {
         const by = values.prepared?.by
         const skill = by === undefined ? undefined : ctx.index.monsterById.get(by)?.skill
@@ -471,6 +498,20 @@ export function buildTimeline(prev: Save | null, next: Save, ctx: GameContext): 
           push('yobinaoshi', say(BATTLE.yobinaoshi), 'flash')
         } else if (event.spell === 'betsunomichi') {
           push('betsunomichi', say(BATTLE.betsunomichi), 'flash')
+        } else if (event.spell === 'attakasupu') {
+          // あったか スープ（M24 の D6）：1匹を最大HP まで
+          values.members = values.members.map((m) =>
+            m.id === event.targetId
+              ? { ...m, hp: after.find((a) => a.id === m.id)?.hp ?? m.hp }
+              : m,
+          )
+          push(
+            'soup',
+            say(SKILL_BATTLE.soup, { name: nameOf(event.targetId), hp: event.healed }),
+            'heal',
+            event.healed,
+            { targets: [event.targetId], targetAmounts: [event.healed] },
+          )
         } else {
           push('futatsukeshi', say(BATTLE.futatsukeshi))
         }

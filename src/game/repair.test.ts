@@ -158,7 +158,10 @@ describe('repairSave：切り詰め', () => {
         hpTypes: { ...BALANCE.party.hpTypes, normal: { base: 3, perLevel: 0 } },
         skills: {
           ...BALANCE.party.skills,
-          double: { ...BALANCE.party.skills.double, cooldown: 1 },
+          double: {
+            ...BALANCE.party.skills.double,
+            tiers: [{ cooldown: 1 }, { cooldown: 1 }, { cooldown: 1 }] as const,
+          },
         },
       },
     }

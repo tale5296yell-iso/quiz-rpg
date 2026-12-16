@@ -4,10 +4,17 @@
 
 import type { BattleState, GenreOption, RunState, Save } from '../data/saveSchema.ts'
 import type { GameContext } from './context.ts'
-import { activeFavorites, companionInfo, isFainted, isPassiveSkill } from './party.ts'
+import { damageRange, enemyStats, isChargeTurn, isSweepTurn, sweepBase } from './enemy.ts'
+import {
+  activeFavorites,
+  activeMembers,
+  companionInfo,
+  isFainted,
+  isPassiveSkill,
+} from './party.ts'
 import { decideStars, resolveStars } from './questionPicker.ts'
 import { nextInt, type RngState } from './random.ts'
-import { type GenreId, STARS, type Stars } from './types.ts'
+import { type CompanionSkillId, type GenreId, STARS, type Stars } from './types.ts'
 
 /** 使えない理由（画面の窓に出す） */
 export type SkillBlock =
@@ -24,6 +31,14 @@ export type SkillBlock =
   | 'phase'
   /** 押しても何も起きない */
   | 'noEffect'
+  /** ふんばり：次の敵の番は攻撃してこない（ちからを ためる番。M24 の D2） */
+  | 'noAttack'
+  /** ふんばり：だれも次の攻撃で HP 0 になりえない（M24 の D2・計画レビュー G2） */
+  | 'safe'
+  /** ふんばり：このターンに もう ふんばっている（ほかの子が使った。M24 の実装レビュー） */
+  | 'enduring'
+  /** いろりばた：気絶している子がいない（M24 の D2） */
+  | 'noneFainted'
   | 'tutorial'
 
 export type SkillStatus =
@@ -59,9 +74,15 @@ export function skillStatus(save: Save, companionId: string, ctx: GameContext): 
     case 'starUp':
     case 'persistDouble':
     case 'harvest':
+    case 'chain':
       // ため は ジャンル選択のときだけ（問題を見てから強い問題にだけ乗せる使い方をさせない）
       if (!inSelect) return { usable: false, reason: 'phase' }
-      return battle.prepared === null ? { usable: true } : { usable: false, reason: 'slot' }
+      if (battle.prepared !== null) return { usable: false, reason: 'slot' }
+      // れんけい は、得意が合う仲間のいる候補が1つも無ければ効き目が無い（M24 の実装レビュー）
+      if (skill === 'chain' && !chainHasMatch(run, battle, ctx)) {
+        return { usable: false, reason: 'noEffect' }
+      }
+      return { usable: true }
     case 'favoriteCall':
     case 'favoriteStar':
       if (!inSelect) return { usable: false, reason: 'phase' }
@@ -77,22 +98,88 @@ export function skillStatus(save: Save, companionId: string, ctx: GameContext): 
       if (!inSelect && !inQuestion) return { usable: false, reason: 'phase' }
       return battle.cover === null ? { usable: true } : { usable: false, reason: 'noEffect' }
     case 'resetAllies':
+    case 'cheer':
       if (!inSelect && !inQuestion) return { usable: false, reason: 'phase' }
       return resetTargets(run, companionId, ctx).length > 0
         ? { usable: true }
         : { usable: false, reason: 'noEffect' }
+    case 'endure': {
+      if (!inSelect && !inQuestion) return { usable: false, reason: 'phase' }
+      const need = endureNeed(run, battle, ctx)
+      return need === 'ok' ? { usable: true } : { usable: false, reason: need }
+    }
+    case 'hearth':
+      if (!inSelect && !inQuestion) return { usable: false, reason: 'phase' }
+      return reviveTargets(run).length > 0
+        ? { usable: true }
+        : { usable: false, reason: 'noneFainted' }
   }
 }
 
+/** クールタイムを戻す技（ちえのおしえ・おうえん）。同じく戻す技を持つ子には効かない（docs/monster-roster.md 3章） */
+const RESET_SKILLS: readonly CompanionSkillId[] = ['resetAllies', 'cheer']
+
 /**
- * ちえのおしえ で クールタイムを 0 に戻せる子（気絶していない、ほかの子。戻す技を持つ子には効かない）。
- * 戻す技どうしの使い回しを止める（docs/monster-roster.md 3章）
+ * ちえのおしえ・おうえん で クールタイムを戻せる子（気絶していない、ほかの子。戻す技を持つ子には効かない）。
+ * 戻す技どうしの使い回しを止める（docs/monster-roster.md 3章。おうえん も両方向。M24 の計画レビュー E推2）
  */
 export function resetTargets(run: RunState, by: string, ctx: GameContext): string[] {
   return run.members
     .filter((m) => m.id !== by && !isFainted(m) && m.cooldown > 0)
-    .filter((m) => ctx.index.monsterById.get(m.id)?.skill !== 'resetAllies')
+    .filter((m) => {
+      const skill = ctx.index.monsterById.get(m.id)?.skill
+      return skill === undefined || !RESET_SKILLS.includes(skill)
+    })
     .map((m) => m.id)
+}
+
+/** いろりばた で起こす子（気絶している子。顔ぶれの順。M24 の D2） */
+export function reviveTargets(run: RunState): string[] {
+  return run.members.filter(isFainted).map((m) => m.id)
+}
+
+/** れんけい：今の ジャンルの候補の どれかに、得意が合う 気絶していない仲間がいる（M24 の実装レビュー） */
+export function chainHasMatch(run: RunState, battle: BattleState, ctx: GameContext): boolean {
+  const favorites = activeFavorites(run.members, ctx)
+  return battle.genreOptions.some((o) => favorites.includes(o.genre))
+}
+
+/** このターンに ふんばり を使った子がいる（敵の番で HP の下限を 1 にする。新しい欄なし。M24 の D2） */
+export function isEnduring(battle: BattleState, ctx: GameContext): boolean {
+  return battle.skillUsers.some((id) => ctx.index.monsterById.get(id)?.skill === 'endure')
+}
+
+/**
+ * ふんばり を押して効き目があるか（M24 の D2・計画レビュー G2・E推1）。
+ * - noAttack：次の敵の番は ちからを ためる（攻撃しない）
+ * - enduring：このターンに もう ふんばっている
+ * - safe：だれも次の攻撃で HP 0 になりえない（たてが立っている も含む）。
+ *   全体攻撃・ためた後の つよい攻撃・ゆれの最大で数える。かばう が立っていれば、その子が受ける分で数える
+ */
+export function endureNeed(
+  run: RunState,
+  battle: BattleState,
+  ctx: GameContext,
+): 'ok' | 'noAttack' | 'safe' | 'enduring' {
+  const { balance } = ctx
+  const monster = ctx.index.monsterById.get(battle.monsterId)
+  if (monster === undefined) return 'safe'
+  const turn = battle.enemyTurns + 1
+  if (isChargeTurn(monster, turn, battle.charging, balance)) return 'noAttack'
+  if (isEnduring(battle, ctx)) return 'enduring'
+  if (battle.shield) return 'safe'
+  const active = activeMembers(run.members)
+  if (active.length === 0) return 'safe'
+  const attack = enemyStats(monster, battle.difficulty, balance).attack
+  const raw = attack * (battle.charging ? balance.bossCharge.multiplier : 1)
+  const sweep = isSweepTurn(monster, turn, battle.charging, balance)
+  const high = damageRange(sweep ? sweepBase(raw, balance) : raw, balance).high
+  const cover = battle.cover
+  const coverer = cover === null ? undefined : active.find((m) => m.id === cover.by)
+  if (coverer !== undefined) {
+    return coverer.hp <= high * (sweep ? active.length : 1) ? 'ok' : 'safe'
+  }
+  return active.some((m) => m.hp <= high) ? 'ok' : 'safe'
 }
 
 /**
@@ -158,7 +245,9 @@ function boostedStars(
 }
 
 /**
- * とくいよび（boostOnReplace が false）・みちしお（true）の効き目。新しい候補と乱数を返す（効き目がなければ null）
+ * とくいよび・みちしお の効き目。新しい候補と乱数を返す（効き目がなければ null）。
+ * starBoost は候補に もう得意があるときに足す★、replaceBoost は得意に入れ替えた候補に足す★
+ * （0 なら足さない。とくいよび は段3 から、みちしお は いつも。M24 の D3）
  */
 export function applyFavoriteCall(
   rng: RngState,
@@ -166,7 +255,7 @@ export function applyFavoriteCall(
   run: RunState,
   battle: BattleState,
   starBoost: number,
-  boostOnReplace: boolean,
+  replaceBoost: number,
   ctx: GameContext,
 ): [GenreOption[], RngState] | null {
   const plan = favoritePlan(run, battle, ctx)
@@ -190,6 +279,7 @@ export function applyFavoriteCall(
   const slot = plan.targets[slotIndex]
   const genre = plan.genres[genreIndex]
   if (slot === undefined || genre === undefined) return null
+  const boostOnReplace = replaceBoost > 0
   const preview = ctx.balance.starPreview || boostOnReplace
   if (!preview) {
     options[slot] = { genre }
@@ -199,7 +289,7 @@ export function applyFavoriteCall(
   state = r3
   options[slot] = {
     genre,
-    stars: boostOnReplace ? boostedStars(genre, stars, starBoost, save, run, ctx) : stars,
+    stars: boostOnReplace ? boostedStars(genre, stars, replaceBoost, save, run, ctx) : stars,
   }
   return [options, state]
 }

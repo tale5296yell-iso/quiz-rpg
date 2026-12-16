@@ -59,6 +59,28 @@ export function anyoneHurt(save: Save, ctx: GameContext): boolean {
 }
 
 /**
+ * あったか スープ（M24 の D6）で回復する子：気絶していない子のうち、HP の割合（HP ÷ 最大HP）が いちばん低い子。
+ * 同じ割合なら顔ぶれの順。全員が満タンなら null。healed は回復する量（最大HP まで）
+ */
+export function soupTarget(
+  save: Save,
+  ctx: GameContext,
+): { readonly id: string; readonly maxHp: number; readonly healed: number } | null {
+  const run = save.run
+  if (run === null) return null
+  let best: { id: string; hp: number; maxHp: number } | null = null
+  for (const m of activeMembers(run.members)) {
+    const info = companionInfo(save, m.id, ctx)
+    if (info === null || m.hp >= info.maxHp) continue
+    // 割合を整数の掛け算で比べる（m.hp ÷ info.maxHp ＜ best.hp ÷ best.maxHp）
+    if (best === null || m.hp * best.maxHp < best.hp * info.maxHp) {
+      best = { id: m.id, hp: m.hp, maxHp: info.maxHp }
+    }
+  }
+  return best === null ? null : { id: best.id, maxHp: best.maxHp, healed: best.maxHp - best.hp }
+}
+
+/**
  * まもりのたて を勧めてよいか（画面の案内と sim のボットで同じ判断にする。M15 の実装レビューの必須）。
  * 使えて、いやし も すぐ使えるとき（いやし が待ちなら、HP の低いときは いやし を待つより たてを先に、とは言わない）
  */
@@ -69,7 +91,8 @@ export function shieldAdvised(save: Save, ctx: GameContext): boolean {
 /**
  * その スキルを、今この場面で使えるか。
  * フィールド（run.battle が null）では いやし だけ。知恵比べ（チュートリアル戦）では使えない。
- * よびなおし・まもりのたて は ジャンル選択のときだけ、ふたつけし・べつのみち は出題中だけ（M15 の D1・D2、M23）
+ * よびなおし・まもりのたて は ジャンル選択のときだけ、ふたつけし・べつのみち は出題中だけ（M15 の D1・D2、M23）。
+ * あったか スープ は戦闘の中だけ（フィールドは いやし だけのまま。M24 の D6）
  */
 export function canCast(save: Save, spell: SpellId, ctx: GameContext): boolean {
   const run = save.run
@@ -115,6 +138,9 @@ export function canCast(save: Save, spell: SpellId, ctx: GameContext): boolean {
         battle.current.answered === null &&
         canSwapQuestion(battle.current.question, ctx)
       )
+    case 'attakasupu':
+      // ジャンル選択か出題中。HP の減った子（気絶していない）がいるとき（M24 の D6）
+      return (inSelect || inQuestion) && soupTarget(save, ctx) !== null
   }
 }
 
@@ -133,6 +159,7 @@ export function spellAvailability(save: Save, ctx: GameContext): Record<SpellId,
     yobinaoshi: entry('yobinaoshi'),
     mamorinotate: entry('mamorinotate'),
     betsunomichi: entry('betsunomichi'),
+    attakasupu: entry('attakasupu'),
   }
 }
 

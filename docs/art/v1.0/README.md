@@ -41,6 +41,13 @@
 
 ## 文に入れてある決まり（エリア2〜4で分かったこと）
 
+- **目を閉じた絵は「ふつうのまばたき」で頼む**（2026-12-16、いその指摘）。前は「にっこりした弧（^^）」で頼んでいたため、鋭い目・真剣な目の子が、まばたきの一瞬だけ笑ったように見えた。目閉じの最後の1行は `where only the eyes are closed naturally, as in a quick blink, with relaxed, neutral eyelids that follow the shape of the open eyes (eyebrows and mouth unchanged; not smiling curved eyes, not squeezed shut).` にする（area07.md は直した。エリア8から先の文書は、使うときに同じに直す）。確かめるのは、眉・口・顔の向きが元の絵と同じ位置か（ゲームでは目の所だけを重ねるので、ずれると目が二重に見える）
+- 前に作った目閉じの絵を作り直すときは、**新しいチャット**で目を開けた絵1枚を添付し、次を貼る。前からの絵は上書きせず、保存名に `-blink-2` を付ける：
+
+  ```
+  Edit the attached image. Keep everything exactly the same: the same characters, poses, sizes, positions, colors and background. Change only the eyes: close them naturally, as in a quick blink, with relaxed, neutral eyelids that follow the shape of the open eyes. Keep the eyebrows, the mouth and the rest of the face exactly as they are. Not smiling curved eyes, not squeezed shut.
+  ```
+
 - **見本の向き・ポーズをまねさせない**。3体の向きもそれぞれ変える
 - **Strength level** の1文（prompts-v0.3.md 1.5）：5〜8 は「半分かわいく半分かっこよく」、9〜12 は「かっこよさが勝つ」（12 は陽気でも11より弱そうにしない）、13〜16 は「力強く英雄的」（16 がいちばん）。ザコの1枚目・2枚目・3枚目でも強さを書き分けた。ぬしは「前のエリアのぬしより強そう、このエリアのどのザコより大きく堂々と」
 - **生き物＋その土地のひとひねり**（物に顔と手足を付けた形にしない）。手足・翼の数を書く（翼のある四つ足は「four legs and two wings」）。同じエリアで同じ動物を使わない。虫を使わない

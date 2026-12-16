@@ -21,7 +21,7 @@ Right: a mole with dark brown velvety fur and big pink digging paws, a yellow ha
 Strength level: these monsters live in the seventh area of a sixteen-area adventure, so they look a little tougher and more confident than the monsters of the area before: half cute and half cool (bolder shapes, a bit more gear, confident faces), never scary. They are the weakest monsters of this area: the lightest bodies and the least gear.
 Do not use any blue, cyan or purple colors on the monsters. Shade white or pale fur and feathers with warm cream and light warm gray, never with blue.
 Background: one flat, solid, pure blue color (#0050FF) only, everywhere around and between the monsters. No gradient, no floor, no cast shadow, no dividing lines, no other objects.
-After you finish this image, also give me a second image: an edit of that exact same image where only the eyes of all three characters are gently closed, like happy curved lines. Everything else in the second image (characters, poses, sizes, positions, colors, background) must stay exactly the same as the first.
+After you finish this image, also give me a second image: an edit of that exact same image where only the eyes are closed naturally, as in a quick blink, with relaxed, neutral eyelids that follow the shape of the open eyes (eyebrows and mouth unchanged; not smiling curved eyes, not squeezed shut). Everything else in the second image (characters, poses, sizes, positions, colors, background) must stay exactly the same as the first.
 ```
 
 ### 1-2. スパナビー・カラクリヌ・トロッカピ（`zako-factory-2`。左から `spanabi` `karakurinu` `torokkapi`）
@@ -36,7 +36,7 @@ Right: a capybara with reddish-brown fur sitting calmly inside a small rusty-red
 Strength level: these monsters live in the seventh area of a sixteen-area adventure, so they look a little tougher and more confident than the monsters of the area before: half cute and half cool (bolder shapes, a bit more gear, confident faces), never scary. They are the middle monsters of this area: a little bigger and better equipped than the first group.
 Do not use any blue, cyan or purple colors on the monsters. Shade white or pale fur and feathers with warm cream and light warm gray, never with blue.
 Background: one flat, solid, pure blue color (#0050FF) only, everywhere around and between the monsters. No gradient, no floor, no cast shadow, no dividing lines, no other objects.
-After you finish this image, also give me a second image: an edit of that exact same image where only the eyes of all three characters are gently closed, like happy curved lines. Everything else in the second image (characters, poses, sizes, positions, colors, background) must stay exactly the same as the first.
+After you finish this image, also give me a second image: an edit of that exact same image where only the eyes are closed naturally, as in a quick blink, with relaxed, neutral eyelids that follow the shape of the open eyes (eyebrows and mouth unchanged; not smiling curved eyes, not squeezed shut). Everything else in the second image (characters, poses, sizes, positions, colors, background) must stay exactly the same as the first.
 ```
 
 ### 1-3. クレーキリン・ジョウキサイ・テツギュウ（`zako-factory-3`。左から `kurekirin` `joukisai` `tetsugyu`）
@@ -51,7 +51,7 @@ Right: a huge bison with dark brown shaggy fur, its shoulders and back covered w
 Strength level: these monsters live in the seventh area of a sixteen-area adventure, so they look a little tougher and more confident than the monsters of the area before: half cute and half cool (bolder shapes, a bit more gear, confident faces), never scary. They are the strongest small monsters of this area: the biggest bodies and the most gear, clearly stronger-looking than the other monsters of this area.
 Do not use any blue, cyan or purple colors on the monsters. Shade white or pale fur and feathers with warm cream and light warm gray, never with blue.
 Background: one flat, solid, pure blue color (#0050FF) only, everywhere around and between the monsters. No gradient, no floor, no cast shadow, no dividing lines, no other objects.
-After you finish this image, also give me a second image: an edit of that exact same image where only the eyes of all three characters are gently closed, like happy curved lines. Everything else in the second image (characters, poses, sizes, positions, colors, background) must stay exactly the same as the first.
+After you finish this image, also give me a second image: an edit of that exact same image where only the eyes are closed naturally, as in a quick blink, with relaxed, neutral eyelids that follow the shape of the open eyes (eyebrows and mouth unchanged; not smiling curved eyes, not squeezed shut). Everything else in the second image (characters, poses, sizes, positions, colors, background) must stay exactly the same as the first.
 ```
 
 ## 2. ぬし（4枚1組）
@@ -69,7 +69,7 @@ Pose: standing tall on its hind legs, body turned three-quarters to the left, a 
 Strength level: this is the guardian of the seventh area of a sixteen-area adventure, so it looks bigger, more impressive and more powerful than the guardian of the area before, and clearly bigger and more imposing than every small monster of its own area. Still friendly for kids, never scary. Its hands look clever and able to hold tools.
 Do not use any blue, cyan or purple colors on the character or its gear. Full body, centered, about 85% of the image height, with empty space around it. Square 1:1 image.
 Background: one flat, solid, pure blue color (#0050FF) only. No gradient, no floor, no cast shadow, no other objects.
-After you finish this image, also give me a second image: an edit of that exact same image where only the eyes are gently closed, like happy curved lines. Everything else in the second image (character, pose, size, position, colors, background) must stay exactly the same as the first.
+After you finish this image, also give me a second image: an edit of that exact same image where only the eyes are closed naturally, as in a quick blink, with relaxed, neutral eyelids that follow the shape of the open eyes (eyebrows and mouth unchanged; not smiling curved eyes, not squeezed shut). Everything else in the second image (character, pose, size, position, colors, background) must stay exactly the same as the first.
 ```
 
 ### 2-2. 腕のない絵（`takumin-noarms`）
@@ -99,7 +99,7 @@ One rare, lucky monster from a friendly clockwork factory that players are excit
 Full body, centered, about 70% of the image height, with empty space around it. Square 1:1 image.
 Do not use any blue, cyan or purple colors on the monster. Shade white or pale fur and feathers with warm cream and light warm gray, never with blue.
 Background: one flat, solid, pure blue color (#0050FF) only. No gradient, no floor, no cast shadow, no other objects.
-After you finish this image, also give me a second image: an edit of that exact same image where only the eyes are gently closed, like happy curved lines. Everything else in the second image (character, pose, size, position, colors, background) must stay exactly the same as the first.
+After you finish this image, also give me a second image: an edit of that exact same image where only the eyes are closed naturally, as in a quick blink, with relaxed, neutral eyelids that follow the shape of the open eyes (eyebrows and mouth unchanged; not smiling curved eyes, not squeezed shut). Everything else in the second image (character, pose, size, position, colors, background) must stay exactly the same as the first.
 ```
 
 ## 4. 背景（7枚）

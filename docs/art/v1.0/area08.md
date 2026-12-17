@@ -3,116 +3,113 @@
 - 使い方・共通の決まりは [README.md](README.md)。顔ぶれ（名前・弱点・得意）は [../../monster-roster.md](../../monster-roster.md) の「エリア8」の表。ここの名前はすべて仮
 - 主な色（3体1枚の組の中で重ならないように決めた）：クリームと金／薄茶と真ちゅう／砂色と真ちゅう → 温かい灰と金／紺と白と金の星／黒白黄と金 → クリームと金／青と金／黒とクリーム
 - 緑の背景（#00FF00）で作る絵：`zako-observatory-2`、`zako-observatory-3`、`tenmon`（青を使う子がいるため。緑は使わない。取り込みでは緑を抜く。README の「緑の背景」）
-- 枚数：ザコ 3枚×2（目閉じは一括）、ぬし 4枚、レア 2枚、背景 7枚
+- 枚数：ザコ 3枚×2（目閉じは一括）、ぬし 2枚、レア 2枚、背景 6枚（2026-12-17 に改めた：ぬしの腕のない絵・やられた顔と、戦闘の背景は作らない）
 
 ## 1. ザコ（3体ずつ1枚。目を閉じた絵も一括で出る）
 
-どれも **新しいチャット**で、見本に `content/art/raw/kinokon.jpg`（キノコン） を添付する。2枚出たら、1枚目を `zako-observatory-<番号>`、2枚目（目を閉じた絵）を `zako-observatory-<番号>-blink` で保存する。
+**文を書き直した（2026-12-17）**：エリア7で分かった決まり（README）に合わせた。見本は**前のエリアの同じ組の1枚だけ**（`zako-factory-1`〜`3`。エリア7の組は 1＝ビーバー・犬・カピバラ、2＝ネズミたち、3＝キリンたち）。「この絵と同じ描き方で、少し強く大人びて」と頼む。目を閉じた絵は「ふつうのまばたき」。
+
+どれも **新しいチャット**で作る。2枚出たら、1枚目を `zako-observatory-<番号>`、2枚目（目を閉じた絵）を `zako-observatory-<番号>-blink` で保存する。
 
 ### 1-1. ツキミン・ナマケボシ・ミアスター（`zako-observatory-1`。左から `tsukimin` `namakeboshi` `miastar`）
 
+見本：`zako-factory-1.jpg`（エリア7の1組目）1枚。
+
 ```
-Use exactly the same art style as the attached image (outline, shading, colors, level of detail). Use the attached image only as a style reference: do not copy its character's pose or body direction.
-Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
-A character sheet of three different original animal monsters from a starry hilltop observatory at night for a kids' RPG, side by side in one wide horizontal 16:9 image. Each one is a real animal with a fun twist from this place, not an object with a face. All designs are original. Every animal has the correct number of legs, arms and wings for its kind, and no extra limbs. Divide the image into three equal columns and put exactly one monster in the center of each column. Each monster is full body, about 75% of the image height, drawn at the same scale and with the same amount of detail as a single character illustration. Give each monster its own pose, body direction and silhouette, different from the attached character and from each other (for example one turned to the left, one facing the front, one turned to the right, with different actions). The monsters must not touch or overlap, and no part of a monster (tails, wings, horns, tools) may cross into the next column; leave a wide gap of empty background (at least 8% of the image width) between them and around the edges.
-Left: a rabbit with cream-white fur and soft golden crescent-moon patterns on its back, sitting up and gazing at the sky, holding a small round rice dumpling, dreamy smile.
-Center: a sloth with light brown fur clinging upside down to a long brass telescope with its long claws, like hanging from a branch, sleepy friendly smile.
-Right: a meerkat with sandy fur standing straight up on its hind legs, wearing brass telescope goggles and looking up at the sky, excited face.
-Strength level: these monsters live in the eighth area of a sixteen-area adventure, so they look a little tougher and more confident than the monsters of the area before: half cute and half cool (bolder shapes, a bit more gear, confident faces), never scary. They are the weakest monsters of this area: the lightest bodies and the least gear.
-Do not use any blue, cyan or purple colors on the monsters. Shade white or pale fur and feathers with warm cream and light warm gray, never with blue.
+Draw a new image in exactly the same art style as the attached image: the same outline thickness and warm dark-brown line color, the same rounded, slightly simplified cartoon shapes, the same eye style with a white highlight, the same rich warm colors, soft cel shading and painterly texture. It must look like it belongs to the same game as the attached monsters. Do not make it more realistic than the attached image. Do not copy the attached animals or their poses. Ignore the background color of the attached image.
+A character sheet of three different original animal monsters from a starry hilltop observatory at night for a kids' RPG, side by side in one wide horizontal 16:9 image. Each one is a real animal with a fun twist from this place, not an object with a face. Every animal has the correct number of legs, arms and wings for its kind, and no extra limbs. Divide the image into three equal columns and put exactly one monster in the center of each column. Each monster is full body, about 75% of the image height, at the same scale. Give each monster its own pose, body direction and silhouette. The monsters must not touch or overlap, and no part of a monster (tails, wings, horns, tools) may cross into the next column; leave a wide gap of empty background (at least 8% of the image width) between them and around the edges.
+They are grown-up and look a little stronger and more confident than the monsters in the attached image, but just as friendly and appealing: no baby faces, no blush on the cheeks, a small, sure smile.
+Left: a rabbit with cream-white fur and soft golden crescent-moon patterns on its back, sitting up and gazing at the sky, holding a small round rice dumpling, dreamy and calm.
+Center: a sloth with light brown fur hanging upside down from a long brass telescope by its long claws, like hanging from a branch, relaxed and sure of itself.
+Right: a meerkat with sandy fur standing straight up on its hind legs, wearing brass telescope goggles pushed up on its head and looking up at the sky, alert and excited.
+They are the weakest monsters of this area: the lightest bodies and the least gear, but still grown-up and capable, never scary.
+Do not use any blue, cyan or purple colors on the monsters. Shade white or pale fur with warm cream and light warm gray, never with blue.
 Background: one flat, solid, pure blue color (#0050FF) only, everywhere around and between the monsters. No gradient, no floor, no cast shadow, no dividing lines, no other objects.
-After you finish this image, also give me a second image: an edit of that exact same image where only the eyes of all three characters are gently closed, like happy curved lines. Everything else in the second image (characters, poses, sizes, positions, colors, background) must stay exactly the same as the first.
+After you finish this image, also give me a second image: an edit of that exact same image where only the eyes are closed naturally, as in a quick blink, with relaxed, neutral eyelids that follow the shape of the open eyes (eyebrows and mouth unchanged; not smiling curved eyes, not squeezed shut). Everything else in the second image (characters, poses, sizes, positions, colors, background) must stay exactly the same as the first.
 ```
 
 ### 1-2. ツキボエ・ユメバク・リングペン（`zako-observatory-2`。左から `tsukiboe` `yumebaku` `ringupen`）：**緑の背景**
 
+見本：`zako-factory-2.jpg`（エリア7の2組目）1枚。見本は青い背景だが、文で「背景の色は無視して」と頼んである。
+
 ```
-Use exactly the same art style as the attached image (outline, shading, colors, level of detail). Use the attached image only as a style reference: do not copy its character's pose or body direction.
-Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
-A character sheet of three different original monsters from a starry hilltop observatory at night for a kids' RPG, side by side in one wide horizontal 16:9 image. Each one has the body shape of a real animal: some are living animals with a fun twist from this place, and some are animal-shaped clockwork machines or mythical creatures, exactly as written below. Never an everyday object with a face. All designs are original. Every monster has the correct number of legs, arms and wings for the animal shape it is based on, and no extra limbs. Divide the image into three equal columns and put exactly one monster in the center of each column. Each monster is full body, about 75% of the image height, drawn at the same scale and with the same amount of detail as a single character illustration. Give each monster its own pose, body direction and silhouette, different from the attached character and from each other (for example one turned to the left, one facing the front, one turned to the right, with different actions). The monsters must not touch or overlap, and no part of a monster (tails, wings, horns, tools) may cross into the next column; leave a wide gap of empty background (at least 8% of the image width) between them and around the edges.
+Draw a new image in exactly the same art style as the attached image: the same outline thickness and warm dark-brown line color, the same rounded, slightly simplified cartoon shapes, the same eye style with a white highlight, the same rich warm colors, soft cel shading and painterly texture. It must look like it belongs to the same game as the attached monsters. Do not make it more realistic than the attached image. Do not copy the attached animals or their poses. Ignore the background color of the attached image.
+A character sheet of three different original monsters from a starry hilltop observatory at night for a kids' RPG, side by side in one wide horizontal 16:9 image. Two are living animals with a fun twist from this place, and one is a mythical creature from old tales, exactly as written below. Never an everyday object with a face. Every monster has the correct number of legs and arms for the animal shape it is based on, and no extra limbs. Divide the image into three equal columns and put exactly one monster in the center of each column. Each monster is full body, about 75% of the image height, at the same scale. Give each monster its own pose, body direction and silhouette. The monsters must not touch or overlap, and no part of a monster (tails, wings, horns, tools) may cross into the next column; leave a wide gap of empty background (at least 8% of the image width) between them and around the edges.
+They are grown-up and look a little stronger and more confident than the monsters in the attached image, but just as friendly and appealing: no baby faces, no blush on the cheeks, a small, sure smile.
 Left: a wolf with warm silver-gray and cream fur, a small golden crescent-moon pendant on its chest, head raised high and howling with its eyes open and shining.
-Center: a legendary dream-eating tapir (a mythical creature from old tales, said to eat bad dreams), with a deep midnight-blue front half and a white back half, tiny golden stars sprinkled on its midnight-blue fur like a night sky, a faint soft glow around it, a dreamy calm face.
-Right: a penguin with black, white and yellow feathers wearing a golden ring around its waist like a swim ring, shaped like the ring of a planet, flapping happily.
-Strength level: these monsters live in the eighth area of a sixteen-area adventure, so they look a little tougher and more confident than the monsters of the area before: half cute and half cool (bolder shapes, a bit more gear, confident faces), never scary. They are the middle monsters of this area: a little bigger and better equipped than the first group.
+Center: a legendary dream-eating tapir (a mythical creature from old tales, said to eat bad dreams), with a deep midnight-blue front half and a white back half, tiny golden stars sprinkled on its midnight-blue fur like a night sky, a calm, gentle face.
+Right: a penguin with black, white and yellow feathers wearing a golden ring around its waist like a swim ring, shaped like the ring of a planet, flapping proudly.
+They are the middle monsters of this area: a little bigger and better equipped than the first group, never scary.
 Do not use any green, lime or yellow-green colors on the monsters (blue, teal, gold, white and warm colors are fine). Keep the edges clean, with no green glow or green tint on the outlines.
 Background: one flat, solid, pure green color (#00FF00) only, everywhere around and between the monsters. No gradient, no floor, no cast shadow, no dividing lines, no other objects.
-After you finish this image, also give me a second image: an edit of that exact same image where only the eyes of all three characters are gently closed, like happy curved lines. Everything else in the second image (characters, poses, sizes, positions, colors, background) must stay exactly the same as the first.
+After you finish this image, also give me a second image: an edit of that exact same image where only the eyes are closed naturally, as in a quick blink, with relaxed, neutral eyelids that follow the shape of the open eyes (eyebrows and mouth unchanged; not smiling curved eyes, not squeezed shut). Everything else in the second image (characters, poses, sizes, positions, colors, background) must stay exactly the same as the first.
 ```
 
 ### 1-3. ホシウマ・ホシクジャク・ツキノワ（`zako-observatory-3`。左から `hoshiuma` `hoshikujaku` `tsukinowa`）：**緑の背景**
 
+見本：`zako-factory-3.jpg`（エリア7の3組目）1枚。
+
 ```
-Use exactly the same art style as the attached image (outline, shading, colors, level of detail). Use the attached image only as a style reference: do not copy its character's pose or body direction.
-Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
-A character sheet of three different original animal monsters from a starry hilltop observatory at night for a kids' RPG, side by side in one wide horizontal 16:9 image. Each one is a real animal with a fun twist from this place, not an object with a face. All designs are original. Every animal has the correct number of legs, arms and wings for its kind, and no extra limbs. Divide the image into three equal columns and put exactly one monster in the center of each column. Each monster is full body, about 75% of the image height, drawn at the same scale and with the same amount of detail as a single character illustration. Give each monster its own pose, body direction and silhouette, different from the attached character and from each other (for example one turned to the left, one facing the front, one turned to the right, with different actions). The monsters must not touch or overlap, and no part of a monster (tails, wings, horns, tools) may cross into the next column; leave a wide gap of empty background (at least 8% of the image width) between them and around the edges.
-Left: a horse with cream-white coat and golden star-shaped spots, a flowing golden mane and tail, rearing up proudly.
+Draw a new image in exactly the same art style as the attached image: the same outline thickness and warm dark-brown line color, the same rounded, slightly simplified cartoon shapes, the same eye style with a white highlight, the same rich warm colors, soft cel shading and painterly texture. It must look like it belongs to the same game as the attached monsters. Do not make it more realistic than the attached image. Do not copy the attached animals or their poses. Ignore the background color of the attached image.
+A character sheet of three different original animal monsters from a starry hilltop observatory at night for a kids' RPG, side by side in one wide horizontal 16:9 image. Each one is a real animal with a fun twist from this place, not an object with a face. Every animal has the correct number of legs, arms and wings for its kind, and no extra limbs. Divide the image into three equal columns and put exactly one monster in the center of each column. Each monster is full body, about 75% of the image height, at the same scale. Give each monster its own pose, body direction and silhouette. The monsters must not touch or overlap, and no part of a monster (tails, wings, horns, tools) may cross into the next column; leave a wide gap of empty background (at least 8% of the image width) between them and around the edges.
+They are grown-up and look a little stronger and more confident than the monsters in the attached image, but just as friendly and appealing: no baby faces, no blush on the cheeks, a small, sure smile.
+Left: a horse with a cream-white coat and golden star-shaped spots, a flowing golden mane and tail, rearing up proudly.
 Center: a peacock with royal blue and turquoise feathers, its big open tail fan in deep blue with golden star patterns instead of eye spots, proud pose.
 Right: a big Asian black bear with a bright cream crescent-moon mark on its chest, a brass star-chart bag over its shoulder, standing on its hind legs, strong and steady.
-Strength level: these monsters live in the eighth area of a sixteen-area adventure, so they look a little tougher and more confident than the monsters of the area before: half cute and half cool (bolder shapes, a bit more gear, confident faces), never scary. They are the strongest small monsters of this area: the biggest bodies and the most gear, clearly stronger-looking than the other monsters of this area.
+They are the strongest small monsters of this area: the biggest bodies and the most gear, bold shapes and strong silhouettes, clearly stronger-looking than the other monsters of this area, never scary.
 Do not use any green, lime or yellow-green colors on the monsters (blue, teal, gold, white and warm colors are fine). Keep the edges clean, with no green glow or green tint on the outlines.
 Background: one flat, solid, pure green color (#00FF00) only, everywhere around and between the monsters. No gradient, no floor, no cast shadow, no dividing lines, no other objects.
-After you finish this image, also give me a second image: an edit of that exact same image where only the eyes of all three characters are gently closed, like happy curved lines. Everything else in the second image (characters, poses, sizes, positions, colors, background) must stay exactly the same as the first.
+After you finish this image, also give me a second image: an edit of that exact same image where only the eyes are closed naturally, as in a quick blink, with relaxed, neutral eyelids that follow the shape of the open eyes (eyebrows and mouth unchanged; not smiling curved eyes, not squeezed shut). Everything else in the second image (characters, poses, sizes, positions, colors, background) must stay exactly the same as the first.
 ```
 
-## 2. ぬし（4枚1組）
+## 2. ぬし：テンモン（`tenmon`・`tenmon-blink`）：**緑の背景**
 
-### 2-1. テンモン（`tenmon`・`tenmon-blink`）：**緑の背景**
+**書き直した（2026-12-17）**：前の文は「両腕を上げて持ち物を掲げる」形だったので、[boss-04-06-redraw.md](boss-04-06-redraw.md) の 6章とタクミン（エリア7）に合わせて、動きのある1瞬にした。目印の道具は1つ（長い真ちゅうの望遠鏡を杖のように振る）。物語（story.md 8章）の場面は入れない。腕のない絵・やられた顔は作らない。2枚（ふつう・目閉じ）。
 
-**新しいチャット**で、見本に `content/art/raw/kumagon.jpg`（クマゴン） を添付する。2枚出たら1枚目を `tenmon`、2枚目を `tenmon-blink` で保存する。
-
-```
-Use the attached image ONLY as a reference for the drawing style (outline, shading, colors, level of detail). The character must be completely different from the attached one: do not copy its body shape, pose, framing or composition. The design is original.
-Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
-The guardian (boss monster) of a starry hilltop observatory at night: the wise master of the starry observatory, who watches the stars every night. A big old goat with long cream-white fur, a very long white beard, curled golden-brown horns and calm, wise eyes.
-Outfit and gear: a long deep midnight-blue robe with golden star and moon embroidery that covers the whole body, a round golden star pendant, small round glasses. The upper body is fully clothed (no bare chest or belly).
-Pose: standing tall on its hind legs, body turned three-quarters to the right, raising an open star-chart scroll high in one hand and a long brass telescope high in the other. Both arms are clearly away from the body, with blue background visible between the arms and the body.
-Strength level: this is the guardian of the eighth area of a sixteen-area adventure, so it looks bigger, more impressive and more powerful than the guardian of the area before, and clearly bigger and more imposing than every small monster of its own area. Still friendly for kids, never scary. It looks perfect under a night sky.
-Do not use any green, lime or yellow-green colors on the character or its gear (blue, gold, white and warm colors are fine), and keep the edges clean with no green glow. Full body, centered, about 85% of the image height, with empty space around it. Square 1:1 image.
-Background: one flat, solid, pure green color (#00FF00) only. No gradient, no floor, no cast shadow, no other objects.
-After you finish this image, also give me a second image: an edit of that exact same image where only the eyes are gently closed, like happy curved lines. Everything else in the second image (character, pose, size, position, colors, background) must stay exactly the same as the first.
-```
-
-### 2-2. 腕のない絵（`tenmon-noarms`）
-
-同じチャットの続きで、**2-1 の1枚目（目を開けた絵）を添付**する。
+**新しいチャット**で、見本に `content/art/raw/takumin.jpg`（エリア7のぬし。画風と強さの見本）1枚を添付する。4枚出たら、いそが1枚を選ぶ。
 
 ```
-Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors and the same flat green background. Remove only the two raised arms completely (from the shoulders), together with the star-chart scroll and the telescope, and fill the shoulders and the sides of the body naturally, as if those arms were not there. Everything else (the face, the beard, the horns, the robe, the pendant, the glasses and the legs) stays exactly as it is. Do not move, redraw or add anything else.
+Use the attached image ONLY as a reference for the drawing style, the line quality, the shading and the dynamic energy. Draw a completely different, original character: do NOT copy the raccoon, its clothes, its hammer or its pose. Ignore the background color of the attached image.
+Style: hand-painted digital illustration for a family storybook RPG, soft cel shading, clean warm dark-brown outlines (not black), strong golden rim light, rich warm colors, a light painterly texture, simple readable shapes that still look good when small. No text, no letters, no logos, no UI, no watermark.
+Subject: an original character for our own game: a big, old goat who is the master astronomer of a starry hilltop observatory in a storybook world, who has watched the stars every night for a hundred years. He looks strong, wise, proud and a little mysterious. Kind at heart, never scary.
+Body: a big, tall goat standing on two legs, with broad shoulders and strong arms. Long cream-white fur, a very long flowing white beard, big curled golden-brown horns.
+Outfit (few and bold): a long deep midnight-blue robe with golden star and moon embroidery, flying around him; a round golden star pendant; small round brass glasses.
+Signature item: one long brass telescope, used like a wizard's staff, with a small golden star at its tip.
+Pose: a dynamic three-quarter view, body twisted, NOT facing straight to the front and NOT symmetrical. He steps forward in a wide, strong stance and swings the long telescope-staff in a wide arc at shoulder height in front of his chest, pointing its tip toward the viewer, his robe and beard whirling with the swing. His free hand is open and raised beside his face, fingers spread.
+Camera: low angle looking up at him, strong foreshortening. His head, the near hand and the tip of the telescope are closest to the viewer and the largest.
+Head: very big and dominant, the head with the horns takes up about 40% of the figure height. Sharp, shining golden-amber eyes behind the round glasses, a confident, wise half-smile with the mouth almost closed.
+Strength level: the guardian of the eighth area of a sixteen-area adventure, clearly mightier and more imposing than the raccoon in the attached image.
+Overall silhouette: a strong diagonal shape, about as wide as it is tall (no wider than 1.15 times its height). The head, the face, the hands and the telescope are all in the upper two thirds of the figure; the bottom third is only his legs, feet and the hem of the robe. Nothing is raised higher than the tips of his horns. The whole character is inside the image, with a little empty space around it. Square 1:1 image.
+Do not use any green, lime or yellow-green colors on the character or its gear (blue, gold, white and warm colors are fine), and keep the edges clean with no green glow.
+Background: one flat, solid, pure green color (#00FF00) only, the same color right up to the edges of the character. No glow or halo around the character, no gradient, no floor, no cast shadow, no stars, no sparkles, no effects, no other objects.
+Give me 4 different versions of this picture, each with a slightly different pose and camera angle.
 ```
 
-### 2-3. やられた顔（`tenmon-defeated`）
-
-同じチャットの続きで、**2-1 の1枚目を添付**する。全ぬし共通の文（「負けたー」と目をぎゅっとつぶった顔。汗は白）。
+**目を閉じた絵**：選んだ1枚を、同じチャットの続きで添付し直して、次を貼る。保存名は `tenmon-blink`。
 
 ```
-Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors, all of its clothes, items and accessories and the same flat green background. Change only the face: a classic "I lost!" defeated face: both eyes squeezed tightly shut (drawn as simple curved lines), eyebrows tilted up in a troubled way, mouth open in a wobbly, frustrated "aww" shape. It looks like it lost a fair match: not hurt, not crying, not scary, and no swirly eyes. Add one small sweat drop on the forehead, drawn in pure white (not light blue, not blue). Do not move, redraw or add anything else.
+Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors and the same flat green background. Change only the eyes: close them naturally, as in a quick blink, with relaxed, neutral eyelids that follow the shape of the open eyes. Keep the eyebrows, the glasses, the mouth and the rest of the face exactly as they are. Not smiling curved eyes, not squeezed shut. Do not move, redraw or add anything else.
 ```
 
 ## 3. レア：ナガレリス（`rare-observatory`・`rare-observatory-blink`）
 
-**新しいチャット**で、見本に `content/art/raw/kinokon.jpg`（キノコン） を添付する。1体を1枚（1:1）。
+**新しいチャット**で、見本に `content/art/raw/kinokon.jpg`（キノコン） を添付する。1体を1枚（1:1）。レアは小さくかわいく、が決まりなので、強さの見本は付けない。
 
 ```
 Use exactly the same art style as the attached image (outline, shading, colors, level of detail). Use the attached image only as a style reference: do not copy its character's pose or body direction. The design is original.
 Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
-One rare, lucky monster from a starry hilltop observatory at night that players are excited to find: a small golden squirrel whose big fluffy tail streams behind it like the glowing trail of a shooting star, made of golden sparkles, leaping through the air with a joyful face. It looks precious like a little treasure, with a clearly visible warm golden glow outlining its whole body, a soft golden shimmer on its fur, feathers or scales, and 8 to 12 bigger, brighter golden sparkles floating close around its body. Rare monsters stay small, cute and delicate in every area. It has the correct number of legs, arms and wings for its kind.
+One rare, lucky monster from a starry hilltop observatory at night that players are excited to find: a small golden squirrel whose big fluffy tail streams behind it like the glowing trail of a shooting star, made of golden sparkles, leaping through the air with a joyful face. It looks precious like a little treasure, with a clearly visible warm golden glow outlining its whole body, a soft golden shimmer on its fur, and 8 to 12 bigger, brighter golden sparkles floating close around its body. Rare monsters stay small, cute and delicate in every area. It has the correct number of legs and arms for its kind.
 Full body, centered, about 70% of the image height, with empty space around it. Square 1:1 image.
-Do not use any blue, cyan or purple colors on the monster. Shade white or pale fur and feathers with warm cream and light warm gray, never with blue.
+Do not use any blue, cyan or purple colors on the monster. Shade white or pale fur with warm cream and light warm gray, never with blue.
 Background: one flat, solid, pure blue color (#0050FF) only. No gradient, no floor, no cast shadow, no other objects.
-After you finish this image, also give me a second image: an edit of that exact same image where only the eyes are gently closed, like happy curved lines. Everything else in the second image (character, pose, size, position, colors, background) must stay exactly the same as the first.
+After you finish this image, also give me a second image: an edit of that exact same image where only the eyes are closed naturally, as in a quick blink, with relaxed, neutral eyelids that follow the shape of the open eyes (eyebrows and mouth unchanged; not smiling curved eyes, not squeezed shut). Everything else in the second image (character, pose, size, position, colors, background) must stay exactly the same as the first.
 ```
 
-## 4. 背景（7枚）
+## 4. 背景（6枚）
 
-### 4-1. 戦闘の背景（`bg-battle-observatory`）
-
-新しいチャット、見本 `content/art/raw/bg-battle-forest.jpg`。
-
-```
-Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
-Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
-The same camera height and the same layout as the attached image, but on the rooftop garden of a hilltop observatory at night. A wide open stone terrace in the center, brass telescopes on stands on both sides, small glowing star-shaped lanterns, a big round full moon and a sky full of stars and a soft milky way in the back. Vertical 3:4 image. The ground line is at about 65% from the top. Keep the center empty because a monster will stand there. No characters, no creatures, no text.
-```
+- **戦闘の背景（`bg-battle-observatory`）は作らない**（エリア7から。README）
+- このエリアは**いつも夜**（story.md 8章）。ぬし戦の背景と道4の時刻はそろっている
+- 道の絵は、エリア6・7で分かった「テーマの小物を多めに・道の左右を囲まない」に合わせて書き直した（2026-12-17）。夜でも明るく、こわくしない。虫（ホタル）は使わない
 
 ### 4-2. ぬし戦の背景（`bg-battle-observatory-lair`）
 
@@ -120,48 +117,42 @@ The same camera height and the same layout as the attached image, but on the roo
 
 ```
 Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
-Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
-Inside the great dome of the observatory at night, seen from eye level: a giant brass telescope pointing up through the open dome to the starry sky, golden star maps painted on the dome ceiling, brass globes and star charts on wooden desks, warm lamp light. Vertical 3:4 image, the same camera height and the same layout as the attached image. An open stage in the center where a big monster will stand, so keep the center empty. The ground line is at about 65% from the top. Exciting, a little mysterious at most, never scary. No characters, no creatures, no text, no letters.
+Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, rich but soft colors, a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
+Inside the great dome of the observatory at night, seen from eye level, bright and warm, not dark: a giant brass telescope pointing up through the open dome to the starry sky, golden star maps painted on the dome ceiling, brass globes and star charts on wooden desks, bookshelves, warm lamp light. Vertical 3:4 image, the same camera height and the same layout as the attached image. An open stage in the center where a big monster will stand, so keep the center empty. The ground line is at about 65% from the top. Exciting, a little mysterious at most, never scary. No characters, no creatures, no text, no letters.
 ```
 
 ### 4-3. フィールド1（`field-observatory-1`）
 
-新しいチャット、見本 `content/art/raw/field-forest-1.jpg`。
+新しいチャット、見本 `content/art/raw/field-forest-1.jpg`（4-3〜4-6 すべて同じ見本）。
 
 ```
 Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
 Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
-The same first-person view as the attached image: the same camera, the same width and shape of the path, and the vanishing point at the same position (about 50% from the top, center). Vertical 9:16 image. At night: the path climbs a grassy hill under a starry sky, softly glowing white flowers on both sides, the white observatory dome small on the hilltop ahead. Keep the bottom third simple (only the path and the ground) because game buttons will cover it. No signpost, no characters, no creatures, no text.
+The same first-person view as the attached image: the same camera, the same width and shape of the path, and the vanishing point at the same position (about 50% from the top, center). Vertical 9:16 image. A clear starry night, bright and friendly, not dark or scary, open and airy (do not wall in the sides of the path, do not frame the image with big trees). The path climbs a gentle grassy hill. Softly glowing white flowers and little glowing mushrooms line the path, small floating golden star-sparkles in the air. A wooden fence, a small wooden bench, a brass lantern on a post. The white observatory dome stands small on the hilltop far ahead with warm golden windows. A deep navy sky full of twinkling stars and a soft milky way, a big round moon. Keep the bottom third simple (only the path and the ground) because game buttons will cover it. No signpost, no characters, no creatures, no text.
 ```
 
 ### 4-4. フィールド2（`field-observatory-2`）
 
-新しいチャット、見本 `content/art/raw/field-forest-1.jpg`。
-
 ```
 Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
 Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
-The same first-person view as the attached image: the same camera, the same width and shape of the path, and the vanishing point at the same position (about 50% from the top, center). Vertical 9:16 image. At night: a stone path lined with glowing star-shaped lanterns, small brass telescopes and sundials beside the path, a big moon above. Keep the bottom third simple (only the path and the ground) because game buttons will cover it. No signpost, no characters, no creatures, no text.
+The same first-person view as the attached image: the same camera, the same width and shape of the path, and the vanishing point at the same position (about 50% from the top, center). Vertical 9:16 image. A clear starry night, bright and friendly, not dark or scary, open and airy (do not wall in the sides of the path). A stone path lined with glowing star-shaped lanterns on posts. Beside the path: small brass telescopes on tripods, a brass sundial, a stone bench, a little wooden signboard with only a star picture (no letters), flower beds. A big golden moon above, many stars, a few small clouds lit by moonlight. Keep the bottom third simple (only the path and the ground) because game buttons will cover it. No signpost, no characters, no creatures, no text.
 ```
 
 ### 4-5. フィールド3（`field-observatory-3`）
 
-新しいチャット、見本 `content/art/raw/field-forest-1.jpg`。
-
 ```
 Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
 Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
-The same first-person view as the attached image: the same camera, the same width and shape of the path, and the vanishing point at the same position (about 50% from the top, center). Vertical 9:16 image. At night: a wide meadow with the path passing by a big brass telescope on a stand and a ring of standing stones, a sky full of shooting stars. Keep the bottom third simple (only the path and the ground) because game buttons will cover it. No signpost, no characters, no creatures, no text.
+The same first-person view as the attached image: the same camera, the same width and shape of the path, and the vanishing point at the same position (about 50% from the top, center). Vertical 9:16 image. A clear starry night, bright and friendly, not dark or scary, open and airy (do not wall in the sides of the path). A wide meadow where the path passes a big brass telescope on a tall stand on one side and a ring of old standing stones with carved star patterns (no letters) on the other side. Tall grass and small glowing flowers, a little pond reflecting the stars. A sky full of shooting stars and a soft milky way. Keep the bottom third simple (only the path and the ground) because game buttons will cover it. No signpost, no characters, no creatures, no text.
 ```
 
 ### 4-6. フィールド4（`field-observatory-4`）
 
-新しいチャット、見本 `content/art/raw/field-forest-1.jpg`。
-
 ```
 Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
 Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
-The same first-person view as the attached image: the same camera, the same width and shape of the path, and the vanishing point at the same position (about 50% from the top, center). Vertical 9:16 image. At night: the path leads to the big white observatory with its dome open and golden light inside, a huge glowing moon behind it, a deep starry sky. Keep the bottom third simple (only the path and the ground) because game buttons will cover it. No signpost, no characters, no creatures, no text.
+The same first-person view as the attached image: the same camera, the same width and shape of the path, and the vanishing point at the same position (about 50% from the top, center). Vertical 9:16 image. A clear starry night, bright and friendly, not dark or scary, open and airy (do not wall in the sides of the path, do not frame the image with big trees). The path leads straight up to the big white observatory on the hilltop, the last stop before the master astronomer's home: its round dome is open with a big brass telescope pointing out and warm golden light inside, warm windows, stone steps to the door. Around the path: brass lanterns, a small brass globe on a pedestal, flower beds, a low stone wall. A huge glowing moon behind the dome and a deep starry sky. Keep the bottom third simple (only the path and the ground) because game buttons will cover it. No signpost, no characters, no creatures, no text.
 ```
 
 ### 4-7. エリアの窓（`sheet-observatory`）

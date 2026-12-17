@@ -86,7 +86,7 @@ export const FIELD_AREA: Readonly<Record<string, Readonly<Record<string, TextEnt
   // 絵が届いたら照らし直す（M27.md の 12章）
   observatory: {
     walk3: t('bubble', '{見上|みあ}げると、{空|そら}いっぱいに {星|ほし}が {光|ひか}って いる…'),
-    walk4: t('bubble', '{虫|むし}の {声|こえ}が りりり、と {聞|き}こえる…'),
+    walk4: t('bubble', '{冷|つめ}たい {夜風|よかぜ}が、{頬|ほお}を なでて いく…'),
     walk5: t('bubble', '{夜|よる}の {草|くさ}の {匂|にお}いが して くる…'),
     walk6: t('bubble', 'すうっと {流|なが}れ{星|ぼし}が {一|ひと}つ {走|はし}った…'),
     encounter: t('bubble', '{暗|くら}がりから {何|なに}かが {飛|と}び{出|だ}して きた！'),

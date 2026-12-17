@@ -99,6 +99,15 @@ export type CompanionSkillsBalance = {
    * 戻す技なので、ちえのおしえ・おうえん の対象にならない（docs/monster-roster.md 3章）
    */
   readonly resetSpells: SkillCooldown
+  /**
+   * ほしよみ（テンモン。M27 の D2・Q9）：次の正解の★を ＋power（★5 まで）。uses 回の正解まで効く（進化で evolvedUses）。
+   * ため の枠（kind は ほしあげ と同じ starUp）。まちがえたら消える。＋2 は「★の上げ幅は上げない」の例外（ぬしだけ）
+   */
+  readonly starRead: SkillCooldown & {
+    readonly power: number
+    readonly uses: number
+    readonly evolvedUses: number
+  }
   /** かけらあつめ（レア）：ステージをクリアしたら、ほしのかけら ＋amount（かけらは M20。M19 では効かない） */
   readonly shards: { readonly amount: number; readonly evolvedAmount: number }
   /** けいけんアップ（レア）：ステージで仲間がもらう経験値 × rate（進化で evolvedRate。切り捨て） */
@@ -410,6 +419,8 @@ export const BALANCE = {
       oonigiwai: { cooldown: 6, evolvedCooldown: 5, cap: 3, uses: 3 },
       // なおしや（タクミン。M26 の D2。仮。からくり工場の次のエリアの sim で決める）
       resetSpells: { cooldown: 6, evolvedCooldown: 5 },
+      // ほしよみ（テンモン。M27 の D2・Q9。いその決定 2026-12-17：強めた形）。CT は進化しても 4（進化で効く回数が増える）
+      starRead: { cooldown: 4, evolvedCooldown: 4, power: 2, uses: 2, evolvedUses: 3 },
       shards: { amount: 5, evolvedAmount: 10 },
       expUp: { rate: 1.2, evolvedRate: 1.5 },
     },
@@ -491,6 +502,7 @@ export const BALANCE = {
       hearth: 'cooldown',
       oonigiwai: 'cooldown',
       resetSpells: 'cooldown',
+      starRead: 'cooldown',
       shards: 'shards',
       expUp: 'expRate',
     },
@@ -518,6 +530,8 @@ export const BALANCE = {
     // こうたい（M26 の Q2・D3 の案 A。タクミンに勝つと覚える）。1ステージに1回だけ（いその決定 2026-12-17：
     // 下げた子を次の こうたい で満タンで戻せ、なおしや と組むと いやし より強い回復になっていた）。cooldown 1 は「使った」の印
     koutai: { cooldown: 1, learnAfterClears: 7, perStage: true },
+    // えらびぼし（M27 の Q2・D3 の案 D。テンモンに勝つと覚える。クールタイムは仮）
+    erabiboshi: { cooldown: 6, learnAfterClears: 8 },
   },
   relief: {
     suggestRelaxedAfterLosses: 2,

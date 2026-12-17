@@ -108,6 +108,8 @@ export const KID_POLICY: Omit<SimPolicy, 'knowledge'> = {
   // M15：ボスが ためたら たて、候補がどれも★3 以上なら よびなおし
   shield: 'whenCharging',
   reroll: 'noEasy',
+  // M27 の D5：こうたい を覚えたら（からくり工場の後）、気絶した子を控えと入れ替える（星の天文台は こうたい ありで遊ぶ）
+  koutai: 'fainted',
 }
 
 /** 低学年：仲間の スキルは、顔が光ってから使う（3ターン遅れ。M19 の D13） */
@@ -122,10 +124,18 @@ export const ADULT_POLICY: Omit<SimPolicy, 'knowledge'> = {
   // M15：ボスが ためたら たて、弱点が判明していて候補にないなら よびなおし
   shield: 'whenCharging',
   reroll: 'noWeakness',
+  // M27 の D5：こうたい を覚えたら、気絶した子を控えと入れ替える
+  koutai: 'fainted',
 }
 
 export const policyOf = (player: PlayerId) =>
   player === 'adult' ? ADULT_POLICY : player === 'low' ? LOW_POLICY : KID_POLICY
+
+/**
+ * こうたい の控え（M27 の D5）：こうたい を覚えた後のエリアの頭で、前のエリアのザコから足す仲間の数（顔ぶれには入れない）。
+ * ボットは気絶した子を、控えの いちばん経験値の多い子と入れ替える（SimPolicy の koutai: 'fainted'）
+ */
+export const KOUTAI_RESERVE_SIZE = 3
 
 /** whistle＝顔ぶれを笛で決める（M20 の D12。歯ごたえを見る行。合否に使わない） */
 export type PartyKind = 'first' | 'best' | 'whistle'

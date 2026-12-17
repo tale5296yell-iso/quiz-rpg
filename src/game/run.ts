@@ -66,6 +66,7 @@ import {
 import {
   canCast,
   canSwapMember,
+  erabiboshiOptions,
   healAmount,
   learnedSpellsOf,
   pickRemovedChoices,
@@ -120,13 +121,16 @@ export type ActionBody =
   | { readonly type: 'answer'; readonly choice: string }
   /**
    * いそ の スキルを使う。こうたい（M26 の D3）のときだけ、out（顔ぶれから出す子）と in（連れていない仲間から来る子）を
-   * 持たせる。ほかの スキルでは読まない。こうたい で out・in が無い・合わなければ無効
+   * 持たせる。えらびぼし（M27 の D3）のときだけ、index（替える候補の番号）と genre（替えた後のジャンル）を持たせる。
+   * ほかの スキルでは読まない。こうたい・えらびぼし で中身が無い・合わなければ無効
    */
   | {
       readonly type: 'castSpell'
       readonly spell: SpellId
       readonly out?: string
       readonly in?: string
+      readonly index?: number
+      readonly genre?: GenreId
     }
   /** 仲間の スキルを使う（M19 の D7） */
   | { readonly type: 'useSkill'; readonly companionId: string }
@@ -1556,6 +1560,19 @@ function applySkill(c: BattleCtx, companionId: string): Outcome | null {
         },
       }
       break
+    case 'starRead':
+      // ほしよみ（テンモン。M27 の D2）：ほしあげ と同じ ため（starUp）で、★＋2 を2回（進化で3回）
+      battle = {
+        ...battle,
+        prepared: {
+          kind: 'starUp',
+          by: companionId,
+          power: skills.starRead.power,
+          left: info.evolved ? skills.starRead.evolvedUses : skills.starRead.uses,
+          keepOnMiss: false,
+        },
+      }
+      break
     case 'chain':
       // れんけい（M24 の D2）：power は上限（段の cap）。次の正解1回で消える。まちがえたら消える
       battle = {
@@ -1712,7 +1729,12 @@ function castInField(save: Save, run: RunState, spell: SpellId, ctx: GameContext
 function castSpell(
   c: BattleCtx,
   spell: SpellId,
-  swap: { readonly out?: string; readonly in?: string },
+  swap: {
+    readonly out?: string
+    readonly in?: string
+    readonly index?: number
+    readonly genre?: GenreId
+  },
 ): Outcome | null {
   if (!canCast(c.save, spell, c.ctx)) return null
   const run = startCooldown(c.run, spell, c.ctx)
@@ -1847,6 +1869,19 @@ function castSpell(
     }
     case 'koutai':
       return koutai(c, run, swap.out, swap.in)
+    case 'erabiboshi': {
+      // えらびぼし（M27 の D3 の案 D）：候補 index の枠を genre に替える。★は その枠の★のまま（乱数を引かない）
+      const from = c.battle.genreOptions[swap.index ?? -1]?.genre
+      const genreOptions = erabiboshiOptions(c.save, swap.index, swap.genre, c.ctx)
+      if (genreOptions === null || from === undefined || swap.genre === undefined) return null
+      return {
+        save: { ...c.save, run: { ...run, battle: { ...c.battle, genreOptions } } },
+        events: [
+          { type: 'spellCast', spell, from, genre: swap.genre },
+          { type: 'genreOptionsRefreshed' },
+        ],
+      }
+    }
   }
 }
 

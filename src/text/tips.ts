@@ -51,4 +51,5 @@ export const SPELL_HINT: Readonly<Partial<Record<SpellId, TextEntry>>> = {
   saabisu: t('bubble', '{難|むずか}しい ときは「サービス もんだい」で ★を {下|さ}げられるよ'),
   // こうたい（M26 の D3）：気絶した子がいる ジャンル選択で1回
   koutai: t('bubble', '{気絶|きぜつ}した {仲間|なかま}は「こうたい」で {入|い}れ{替|か}えられるよ'),
+  erabiboshi: t('bubble', '「えらびぼし」で {好|す}きな ジャンルを {呼|よ}べるよ'),
 }

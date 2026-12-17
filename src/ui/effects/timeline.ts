@@ -73,6 +73,8 @@ export type CueKind =
   | 'saabisu'
   // M26：こうたい（顔ぶれの1匹が 連れていない仲間と入れ替わった）
   | 'koutai'
+  // M27：えらびぼし（候補の1つを 選んだ ジャンルに替えた）
+  | 'erabiboshi'
   | 'playerDefeated'
 
 /** 演出の効果（CSS のアニメーションに対応する） */
@@ -520,6 +522,16 @@ export function buildTimeline(prev: Save | null, next: Save, ctx: GameContext): 
           push(
             'koutai',
             say(SKILL_BATTLE.koutai, { out: nameOf(event.out), in: nameOf(event.in) }),
+            'flash',
+          )
+        } else if (event.spell === 'erabiboshi') {
+          // えらびぼし（M27 の D3）：替わった札は、再生の後の画面で見える
+          push(
+            'erabiboshi',
+            say(SKILL_BATTLE.erabiboshi, {
+              from: genreName(event.from),
+              genre: genreName(event.genre),
+            }),
             'flash',
           )
         } else if (event.spell === 'attakasupu') {

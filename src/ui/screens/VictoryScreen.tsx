@@ -35,6 +35,7 @@ export function VictoryScreen(props: PlayProps) {
     <OverScreen
       area={area}
       isBoss={false}
+      stageIndex={view.stageIndex}
       catalog={ctx.content.art}
       ray
       onTap={guard(() => sendGame(dispatch, save, [{ type: 'next' }]))}

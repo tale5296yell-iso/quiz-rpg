@@ -6,11 +6,13 @@
 //   pnpm art kinokon         名前を指定して加工する（絵の組・背景の名前）
 //   pnpm art --check         書き出さず、切り出す範囲（crop の案）とずれだけを報告する
 //   pnpm art --layer=noarms oodakon   書き出す層を1種類に絞る（ほかの層の元の絵を差し替え中のときなど）
+//   pnpm art --size [エリア…]  書き出さず、ザコ・レアの絵が戦闘の画面で小さく見えないかを表で出す（M26 の D7）
 
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
+import { z } from 'zod'
 import { mapTileFiles } from '../src/data/art.ts'
-import { ArtCatalogSchema, type ArtSet } from '../src/data/schema.ts'
+import { type ArtCatalog, ArtCatalogSchema, type ArtSet } from '../src/data/schema.ts'
 import {
   anyRegion,
   cropImage,
@@ -60,6 +62,12 @@ import {
   opaqueColumns,
   proposeColumnRanges,
 } from './lib/art-sheet.ts'
+import {
+  type ArtSizeInput,
+  artSizeReport,
+  formatArtSizeReport,
+  frameAspectFromCss,
+} from './lib/art-size.ts'
 import { isDirectRun } from './lib/cli.ts'
 import { readJsonFile } from './lib/fs-content.ts'
 
@@ -68,6 +76,10 @@ const RAW_DIR = join(ROOT, 'content', 'art', 'raw')
 const MANIFEST = join(ROOT, 'content', 'art', 'manifest.json')
 const CATALOG = join(ROOT, 'src', 'data', 'art.json')
 const OUT_DIR = join(ROOT, 'src', 'assets', 'art')
+const MONSTERS_JSON = join(ROOT, 'src', 'data', 'monsters.json')
+const AREAS_JSON = join(ROOT, 'src', 'data', 'areas.json')
+/** 戦闘の画面のザコの枠の縦横比を読む CSS（art-size.ts の frameAspectFromCss） */
+const BATTLE_CSS = join(ROOT, 'src', 'ui', 'theme', 'battle.css')
 /** 物語の絵の置き場所（本番に入れないので src/assets/art と分ける。M22 の D1・D6） */
 const STORY_DIR = join(ROOT, 'src', 'story', 'assets')
 /** 物語の絵は、話に合わせて2倍近くまで寄るので（src/story/storyViews.ts）、ほかの背景より大きく書き出す */
@@ -381,6 +393,85 @@ async function processMonster(
   }
 }
 
+/** --size で読む所だけの形（検証は validate-content に任せる） */
+const SizeMonstersSchema = z.array(
+  z.looseObject({ id: z.string(), art: z.looseObject({ image: z.string().optional() }) }),
+)
+const SizeAreasSchema = z.array(
+  z.looseObject({
+    id: z.string(),
+    stages: z.array(z.looseObject({ monsterIds: z.array(z.string()) })),
+    rareMonsterId: z.string().optional(),
+  }),
+)
+
+/** 不透明な画素（アルファ > OPAQUE_ALPHA）の割合 */
+function opaqueRatio(image: RgbaImage): number {
+  let count = 0
+  for (let i = 3; i < image.data.length; i += 4) if ((image.data[i] ?? 0) > OPAQUE_ALPHA) count++
+  return count / (image.width * image.height)
+}
+
+/**
+ * `pnpm art --size`（M26 の D7）：全エリアのザコ・レアの絵を測り、戦闘の画面で小さく見えないかを表で出す。
+ * 知らせるだけで、art.json の scale は書かない
+ */
+async function measureSizes(
+  sharp: Sharp,
+  catalog: ArtCatalog,
+  onlyAreaIds: readonly string[],
+): Promise<void> {
+  const frameAspect = frameAspectFromCss(readFileSync(BATTLE_CSS, 'utf8'))
+  if (frameAspect === null) throw new Error('battle.css から .mon-stage の枠の縦横比を読めません')
+  const monstersRead = readJsonFile(MONSTERS_JSON, 'src/data/monsters.json')
+  const areasRead = readJsonFile(AREAS_JSON, 'src/data/areas.json')
+  if (!monstersRead.ok) throw new Error(monstersRead.error)
+  if (!areasRead.ok) throw new Error(areasRead.error)
+  const monsters = SizeMonstersSchema.parse(monstersRead.value)
+  const areas = SizeAreasSchema.parse(areasRead.value)
+  const imageOf = new Map(monsters.map((m) => [m.id, m.art.image]))
+  const inputs: ArtSizeInput[] = []
+  const missing: string[] = []
+  for (const area of areas) {
+    const zako = [...new Set(area.stages.flatMap((s) => s.monsterIds))]
+    const ids = [
+      ...zako.map((id) => ({ id, kind: 'zako' as const })),
+      ...(area.rareMonsterId === undefined
+        ? []
+        : [{ id: area.rareMonsterId, kind: 'rare' as const }]),
+    ]
+    for (const { id, kind } of ids) {
+      const image = imageOf.get(id)
+      const set = image === undefined ? undefined : catalog.monsters[image]
+      const path = image === undefined ? '' : join(OUT_DIR, 'monsters', `${image}.webp`)
+      if (image === undefined || set === undefined || !existsSync(path)) {
+        missing.push(id)
+        continue
+      }
+      const { data, info } = await sharp(path)
+        .ensureAlpha()
+        .raw()
+        .toBuffer({ resolveWithObject: true })
+      inputs.push({
+        id,
+        areaId: area.id,
+        kind,
+        opaqueRatio: opaqueRatio({
+          width: info.width,
+          height: info.height,
+          data: new Uint8Array(data),
+        }),
+        aspect: set.aspect,
+        scale: set.scale ?? 1,
+        eyesRy: set.eyes?.ry ?? null,
+      })
+    }
+  }
+  const report = artSizeReport(inputs, frameAspect)
+  for (const line of formatArtSizeReport(report, frameAspect, onlyAreaIds)) console.log(line)
+  if (missing.length > 0) console.log(`\n絵がまだない（測っていない）: ${missing.join('・')}`)
+}
+
 async function main(): Promise<void> {
   const args = process.argv.slice(2)
   const check = args.includes('--check')
@@ -402,6 +493,10 @@ async function main(): Promise<void> {
   const catalog = ArtCatalogSchema.parse(catalogRead.value)
 
   const sharp: Sharp = (await import('sharp')).default
+  if (args.includes('--size')) {
+    await measureSizes(sharp, catalog, names)
+    return
+  }
   const errors: string[] = []
   const warnings: string[] = []
   const written: string[] = []

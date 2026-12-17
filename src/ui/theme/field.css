@@ -759,6 +759,15 @@
   border-image-width: 47px 19px 33px;
   padding: 24px 26px 20px;
 }
+/* からくり工場（M26）：仮にお祭りの窓の絵なので、切り方もお祭りと同じ。字の色は map.css の at-factory と同じ */
+.fw-stage-card.fw-card-art.at-factory {
+  --at-title: #ffe8cc;
+  --at-accent: #ffb46a;
+  min-height: 112px;
+  border-image-slice: 36.1% 6.67% 25.27% 6.67% fill;
+  border-image-width: 47px 19px 33px;
+  padding: 24px 26px 20px;
+}
 /* ボスのステージは名前を赤みに */
 .fw-card-art.fw-stage-card-boss .fw-stage-card-name {
   color: #ffc2b0;

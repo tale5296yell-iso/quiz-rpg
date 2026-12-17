@@ -74,8 +74,16 @@ export type Scenario = {
   readonly training?: boolean
 }
 
-/** sim で遊ばせるエリア（森 → 洞窟 → 遺跡 → 果物の島 → 雪山の村 → お祭りの町 と続けて遊ぶ。M15 の D9。本物の値は M16・M17・M23・M24・M25） */
-export const SIM_AREA_IDS = ['forest', 'cave', 'ruins', 'fruit', 'snow', 'festival'] as const
+/** sim で遊ばせるエリア（森 → 洞窟 → 遺跡 → 果物の島 → 雪山の村 → お祭りの町 → からくり工場 と続けて遊ぶ。M15 の D9。本物の値は M16・M17・M23〜M26） */
+export const SIM_AREA_IDS = [
+  'forest',
+  'cave',
+  'ruins',
+  'fruit',
+  'snow',
+  'festival',
+  'factory',
+] as const
 export type SimAreaId = (typeof SIM_AREA_IDS)[number]
 export const SIM_AREA_LABELS: Readonly<Record<SimAreaId, string>> = {
   forest: '森',
@@ -84,6 +92,7 @@ export const SIM_AREA_LABELS: Readonly<Record<SimAreaId, string>> = {
   fruit: 'エリア4（果物の島）',
   snow: 'エリア5（雪山の村）',
   festival: 'エリア6（お祭りの町）',
+  factory: 'エリア7（からくり工場）',
 }
 
 /**
@@ -130,6 +139,7 @@ export const PARTY_SIZE_BY_AREA: Readonly<Record<SimAreaId, number>> = {
   fruit: 3,
   snow: 3,
   festival: 3,
+  factory: 3,
 }
 /** 足す仲間のスキルの順（そのエリアまでのザコから、まだ仲間でない子を、この順に選ぶ。ありがちな「混ぜ」の組） */
 export const ADDED_SKILL_ORDER: readonly CompanionSkillId[] = [
@@ -374,12 +384,19 @@ const baseTargets = (area: SimAreaId): Target[] => [
     area,
   },
   {
-    // 森：14体＋ボス。1問20秒として 30分（M13 の D6）。お祭りの町は6ステージ（体数 24）なので ×6/5（M24 の Q12 の案。M25）
+    // 森：14体＋ボス。1問20秒として 30分（M13 の D6）。お祭りの町・からくり工場は6ステージ（体数 24）なので ×6/5（M24 の Q12 の案。M25・M26）
     label: 'クリアまでの問題数（平均）',
     player: 'mid',
     difficulty: 'relaxed',
     metric: 'questionsMean',
-    max: area === 'forest' ? 90 : area === 'cave' ? 125 : area === 'festival' ? 192 : 160,
+    max:
+      area === 'forest'
+        ? 90
+        : area === 'cave'
+          ? 125
+          : area === 'festival' || area === 'factory'
+            ? 192
+            : 160,
     area,
   },
   ...(area === 'forest'

@@ -171,11 +171,21 @@
     { "set": "shishimee", "base": "zako-festival-3.jpg", "blink": "zako-festival-3-blink.jpg", "clipX": [946, 1793], "crop": [982, 260, 783, 1101] },
     { "set": "wasshoi", "base": "zako-festival-3.jpg", "blink": "zako-festival-3-blink.jpg", "clipX": [1793, 2720], "crop": [1821, 183, 834, 1186] },
     { "set": "kingyon", "base": "rare-festival.jpg", "blink": "rare-festival-blink.jpg", "crop": [270, 270, 1504, 1518], "key": "green", "glow": "#ffe296" },
-    { "set": "mikeondo", "base": "mikeondo-v2.jpg", "blink": "mikeondo-v2-blink.jpg", "defeated": "mikeondo-v2-defeated.jpg", "crop": [113, 160, 1814, 1752], "maxSize": 800 }
+    { "set": "mikeondo", "base": "mikeondo-v2.jpg", "blink": "mikeondo-v2-blink.jpg", "defeated": "mikeondo-v2-defeated.jpg", "crop": [113, 160, 1814, 1752], "maxSize": 800 },
+    { "set": "spanabi", "base": "zako-factory-1.jpg", "blink": "zako-factory-1-blink.jpg", "clipX": [0, 941], "crop": [73, 339, 840, 862] },
+    { "set": "karakurinu", "base": "zako-factory-1.jpg", "blink": "zako-factory-1-blink.jpg", "clipX": [941, 1711], "crop": [969, 324, 705, 880] },
+    { "set": "torokkapi", "base": "zako-factory-1.jpg", "blink": "zako-factory-1-blink.jpg", "clipX": [1711, 2576], "crop": [1749, 334, 740, 865] },
+    { "set": "nejichu", "base": "zako-factory-2.jpg", "blink": "zako-factory-2-blink.jpg", "clipX": [0, 818], "crop": [94, 327, 700, 840] },
+    { "set": "hamugia", "base": "zako-factory-2.jpg", "blink": "zako-factory-2-blink.jpg", "clipX": [818, 1765], "crop": [843, 272, 891, 906] },
+    { "set": "horimogu", "base": "zako-factory-2.jpg", "blink": "zako-factory-2-blink.jpg", "clipX": [1765, 2576], "crop": [1797, 301, 660, 878] },
+    { "set": "kurekirin", "base": "zako-factory-3.jpg", "blink": "zako-factory-3-blink.jpg", "clipX": [0, 855], "crop": [113, 224, 716, 974] },
+    { "set": "joukisai", "base": "zako-factory-3.jpg", "blink": "zako-factory-3-blink.jpg", "clipX": [855, 1681], "crop": [881, 330, 776, 866] },
+    { "set": "tetsugyu", "base": "zako-factory-3.jpg", "blink": "zako-factory-3-blink.jpg", "clipX": [1681, 2576], "crop": [1706, 472, 794, 724] }
   ],
   "backdrops": [
     { "name": "festival-battle", "raw": "bg-battle-festival.jpg" },
     { "name": "festival-lair", "raw": "bg-battle-festival-lair.jpg" },
+    { "name": "factory-lair", "raw": "bg-battle-factory-lair.jpg" },
     { "name": "festival-field-1", "raw": "field-festival-1.jpg" },
     { "name": "festival-field-2", "raw": "field-festival-2.jpg" },
     { "name": "festival-field-3", "raw": "field-festival-3.jpg" },

@@ -4,7 +4,7 @@
 // 使い方：pnpm sim [--runs 1000] [--seed 1] [--questions synthetic|production]
 //   [--set spells.iyashi.cooldown=6,enemyScale.challenge.hp=1.4]（BALANCE の一部を差し替える。パスは scripts/lib/sim-set.ts）
 //   [--only <文字列>]（シナリオの名前・条件にこの文字列を含むものだけ回す）
-//   [--area forest|cave|ruins|fruit|snow|festival|all]（集計するエリア。既定は森だけ。エリア2〜 は森から続けて遊ぶ。M15 の D9）
+//   [--area forest|cave|ruins|fruit|snow|festival|factory|all]（集計するエリア。既定は森だけ。エリア2〜 は森から続けて遊ぶ。M15 の D9）
 //   [--guide]（ステージ一覧の目安 Lv を出す。M25 の D6。--area を書かなければ全部のエリア、--runs を書かなければ GUIDE_DEFAULT_RUNS 回。
 //     本番の問題で遊ぶ。結果の JSON を areas.json のステージの "guide" に手で貼る）
 

@@ -50,7 +50,14 @@ export function isPwaIcon(relPath: string): boolean {
  * 決まりはエリアの ID で頭を固定する（`*-lair-*` のように書くと、物語の部屋の絵 story-lair-evening にも当たる。計画レビュー E2）。
  * 並びは「areas.json の最初のエリア以外の ID」と一致する（check-dist.test.ts が確かめる）。festival は M25 の PR A で足す
  */
-export const DEFERRED_BACKDROP_AREA_IDS = ['cave', 'ruins', 'fruit', 'snow', 'festival'] as const
+export const DEFERRED_BACKDROP_AREA_IDS = [
+  'cave',
+  'ruins',
+  'fruit',
+  'snow',
+  'festival',
+  'factory',
+] as const
 
 /** 1エリアの背景の枚数（戦闘・すみか・道1〜4） */
 const BACKDROPS_PER_AREA = 6

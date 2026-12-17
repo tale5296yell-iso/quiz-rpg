@@ -938,5 +938,179 @@
       "boss": "festival-lair",
       "sheet": "sheet-festival"
     }
+  },
+  {
+    "id": "factory",
+    "order": 7,
+    "name": "からくり{工場|こうじょう}",
+    "theme": [
+      "norimono",
+      "sansu"
+    ],
+    "stages": [
+      {
+        "name": "{工場|こうじょう}の{門|もん}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "spanabi-factory",
+          "karakurinu-factory",
+          "torokkapi-factory",
+          "nejichu-factory"
+        ],
+        "fields": ["festival-field-1"],
+        "guide": { "relaxed": 20, "normal": 20, "challenge": 20 },
+        "missions": [
+          {
+            "kind": "stars",
+            "stars": 2,
+            "count": 3
+          },
+          {
+            "kind": "keepHp"
+          },
+          {
+            "kind": "weakness",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "name": "{作業場|さぎょうば}への{道|みち}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "karakurinu-factory",
+          "torokkapi-factory",
+          "nejichu-factory",
+          "hamugia-factory"
+        ],
+        "fields": ["festival-field-1", "festival-field-2"],
+        "guide": { "relaxed": 20, "normal": 20, "challenge": 21 },
+        "missions": [
+          {
+            "kind": "variety",
+            "count": 3
+          },
+          {
+            "kind": "combo",
+            "combo": 3
+          },
+          {
+            "kind": "skill",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "name": "ベルトの{通路|つうろ}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "torokkapi-factory",
+          "nejichu-factory",
+          "hamugia-factory",
+          "horimogu-factory"
+        ],
+        "fields": ["festival-field-2"],
+        "guide": { "relaxed": 20, "normal": 21, "challenge": 21 },
+        "missions": [
+          {
+            "kind": "weakness",
+            "count": 2
+          },
+          {
+            "kind": "variety",
+            "count": 4
+          },
+          {
+            "kind": "quick",
+            "questions": 24
+          }
+        ]
+      },
+      {
+        "name": "{地下|ちか}の{線路|せんろ}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "nejichu-factory",
+          "hamugia-factory",
+          "horimogu-factory",
+          "kurekirin-factory"
+        ],
+        "fields": ["festival-field-3"],
+        "guide": { "relaxed": 21, "normal": 21, "challenge": 21 },
+        "missions": [
+          {
+            "kind": "keepHp"
+          },
+          {
+            "kind": "combo",
+            "combo": 4
+          },
+          {
+            "kind": "skill",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "name": "{坑道|こうどう}の{出口|でぐち}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "hamugia-factory",
+          "horimogu-factory",
+          "kurekirin-factory",
+          "joukisai-factory"
+        ],
+        "fields": ["festival-field-3"],
+        "guide": { "relaxed": 21, "normal": 21, "challenge": 21 },
+        "missions": [
+          {
+            "kind": "stars",
+            "stars": 3,
+            "count": 2
+          },
+          {
+            "kind": "weakness",
+            "count": 3
+          },
+          {
+            "kind": "quick",
+            "questions": 24
+          }
+        ]
+      },
+      {
+        "name": "{時計塔|とけいとう}の{工房|こうぼう}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "horimogu-factory",
+          "kurekirin-factory",
+          "joukisai-factory",
+          "tetsugyu-factory"
+        ],
+        "fields": ["festival-field-4"],
+        "guide": { "relaxed": 21, "normal": 22, "challenge": 22 },
+        "missions": [
+          {
+            "kind": "variety",
+            "count": 5
+          },
+          {
+            "kind": "skill",
+            "count": 2
+          },
+          {
+            "kind": "combo",
+            "combo": 6
+          }
+        ]
+      }
+    ],
+    "bossId": "takumin-factory",
+    "rareMonsterId": "orugori-factory",
+    "trainingMonsterIds": ["training1-factory", "training2-factory", "training3-factory"],
+    "art": {
+      "boss": "factory-lair",
+      "sheet": "sheet-festival"
+    }
   }
 ]

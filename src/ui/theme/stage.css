@@ -44,6 +44,13 @@
   --st-num: #d8453a;
   --st-sub: #ffe4c4;
 }
+/* からくり工場：れんがと真ちゅう（M26。窓の絵が届いたら、絵の色に合わせて直す） */
+.stage-screen.st-factory {
+  --st-card: #3a2516;
+  --st-shade: 22 12 4;
+  --st-num: #d8a040;
+  --st-sub: #ffe8c8;
+}
 .stage-body {
   position: relative;
   z-index: 1;
@@ -90,6 +97,10 @@
 }
 .stage-head.sheetm.win.at-festival.sheetm-has-art {
   /* 見出しは上の鈴（y 90 まで）の下に。一言は下の角の太鼓とうちわ（左右の端から 17% まで）に届かないよう、内へ寄せる */
+  padding: calc(7.5cqw + 2px) calc(17.5cqw) calc(4.5cqw + 4px);
+}
+/* からくり工場（M26）：仮にお祭りの窓の絵なので、切り方もお祭りと同じ。窓の絵が届いたら測り直す */
+.stage-head.sheetm.win.at-factory.sheetm-has-art {
   padding: calc(7.5cqw + 2px) calc(17.5cqw) calc(4.5cqw + 4px);
 }
 .stage-head .sheetm-title {

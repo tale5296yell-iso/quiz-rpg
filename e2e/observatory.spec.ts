@@ -60,6 +60,9 @@ test('星の天文台のステージ1 375×667', async ({ page }) => {
   await page.screenshot({ path: 'test-results/observatory/02-stages.png' })
   await page.locator('.stage-card').first().click()
   await page.locator('.msheet .cbtn-primary').click()
+  // 道中（夜の道。道の絵はまだ からくり工場の絵を仮に指す。M27 の D1）
+  await page.waitForTimeout(1500)
+  await page.screenshot({ path: 'test-results/observatory/02b-field.png' })
 
   const cleared = await playUntil(page, {
     until: '.stc-btns',

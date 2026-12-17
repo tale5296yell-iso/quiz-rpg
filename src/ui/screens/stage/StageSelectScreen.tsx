@@ -534,6 +534,8 @@ function StageCard({
   readonly onSelect: () => void
 }) {
   const label = chip.boss ? say(STAGE.bossStage) : say(STAGE.name, { n: chip.index + 1 })
+  // 見出しはステージの名前（番号は左の丸にある。名前の無いステージは「ステージ n」。いその案 2026-12-17）
+  const title = chip.name ?? label
   const rec = chip.record
   const badge = here ? say(STAGE.hereBadge) : chip.next ? say(STAGE.nextBadge) : null
   const sub = !chip.reachable
@@ -567,7 +569,12 @@ function StageCard({
       data-stage={chip.index}
       className={classes}
       aria-pressed={selected}
-      aria-label={[label, ...(badge === null ? [] : [badge]), ...marks]
+      aria-label={[
+        label,
+        ...(chip.name === null ? [] : [chip.name]),
+        ...(badge === null ? [] : [badge]),
+        ...marks,
+      ]
         .map((t) => toPlainText(t))
         .join(' ')}
       onClick={onSelect}
@@ -603,7 +610,7 @@ function StageCard({
       <span className="stage-card-text" aria-hidden="true">
         <span className="stage-card-head">
           <b className="stage-card-name ruby-lines">
-            <Ruby text={label} mode={mode} />
+            <Ruby text={title} mode={mode} />
           </b>
           {badge !== null ? (
             <span className="stage-card-badge ruby-lines">

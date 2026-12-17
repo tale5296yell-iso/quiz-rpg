@@ -51,10 +51,15 @@ test('修行を1回クリアする 375×667', async ({ page }) => {
   await expect(page.locator('.stage-screen')).toBeVisible()
   await transitionDone(page)
   await settle(page)
+  // 光っているカードは、開いたときから見えている（開いたときの画面の大きさで1回だけ。下の画面の大きさごとの確かめは
+  // 一覧を端まで送るので、その後の大きさでは送った位置のまま。M25 でボスの札の高さを決めた値にして、550px で表に出た）
+  await expectWithin(
+    page.locator('.stage-card-selected'),
+    page.locator('.stage-list'),
+    '開いたとき',
+  )
   await atEachViewport(page, async (_, label) => {
     const list = page.locator('.stage-list')
-    // 光っているカードは、開いたときから見えている
-    await expectWithin(page.locator('.stage-card-selected'), list, label)
     for (const li of [list.locator('> li').first(), list.locator('> li').last()]) {
       await li.evaluate((el) => el.scrollIntoView({ block: 'nearest' }))
       await expectWithin(li, list, label)

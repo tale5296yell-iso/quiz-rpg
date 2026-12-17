@@ -1993,4 +1993,15 @@
   grid-template-columns: minmax(0, 1fr);
   width: 50%;
   margin-inline: auto;
+  margin-top: 0;
+}
+.eb-from-label {
+  margin: 4px 0 0;
+  text-align: center;
+  font-size: 0.85em;
+}
+/* 1段目で選んだ枠：光らせず、点線の枠だけ（2段目の選ぶ札と見分ける） */
+.eb-picked {
+  outline: 2px dashed currentColor;
+  outline-offset: -4px;
 }

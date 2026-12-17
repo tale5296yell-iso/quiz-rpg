@@ -51,6 +51,8 @@ export const SKILL_BATTLE = {
   /** えらびぼし の選ぶ窓（M27 の D3）：1段目は替える候補、2段目は替えた後のジャンル */
   erabiboshiFromTitle: t('label', 'どの ジャンルを {替|か}える？'),
   erabiboshiToTitle: t('label', 'どの ジャンルに する？'),
+  /** えらびぼし の2段目：1段目で選んだ枠の上の見出し（選んだ枠が「おすすめ」に見えないように） */
+  erabiboshiFromLabel: t('label', 'これを {替|か}える'),
   /** えらびぼし を押せない理由：今の候補に無いジャンル（問題のあるもの）が無い */
   reasonNoOtherGenre: t('label', 'ほかの ジャンルが ない'),
 }

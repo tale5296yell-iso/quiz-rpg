@@ -43,7 +43,7 @@ function ChoiceButton({
   return (
     <button
       type="button"
-      className={`cbtn gbtn ${picked === true ? 'q-glow' : ''}`}
+      className={`cbtn gbtn ${picked === true ? 'eb-picked' : ''}`}
       aria-pressed={picked === true ? true : undefined}
       onClick={onClick}
     >
@@ -90,7 +90,10 @@ export function ErabiboshiPicker({ view, mode, onFrom, onTo, onBack, onClose }: 
           </div>
         ) : (
           <>
-            {/* 1段目で選んだ枠（押すと1段目に戻る） */}
+            {/* 1段目で選んだ枠（押すと1段目に戻る）。光らせると「おすすめ」に見えるので、見出しと枠線だけにする */}
+            <p className="eb-from-label">
+              <Ruby text={say(SKILL_BATTLE.erabiboshiFromLabel)} mode={mode} />
+            </p>
             <div className="cmd eb-grid eb-from">
               <ChoiceButton choice={view.from} mode={mode} picked onClick={onBack} />
             </div>

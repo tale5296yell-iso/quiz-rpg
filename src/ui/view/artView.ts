@@ -3,6 +3,7 @@
 
 import { artSetFiles, backdropFile } from '../../data/art.ts'
 import type { Area, ArtCatalog, ArtSet, Monster, MonsterArt } from '../../data/schema.ts'
+import { unlockedAreaIds } from '../../game/progression.ts'
 import { areaMonsterIds, areaRareIds, areaTrainingIds } from '../../game/stages.ts'
 
 export type ArtUrls = Readonly<Record<string, string>>
@@ -119,6 +120,36 @@ export function areaArtUrls(
       return found === undefined ? [] : [found]
     })
   return [...new Set([...monsterUrls, ...backdrops])]
+}
+
+/**
+ * 地図で行けるエリアの背景のうち、裏で読んでおく URL（M25 の D5。M24 の Q6）。
+ * 最初のエリア（森）の背景は Service Worker が先に保存するので読まない（scripts/lib/pwa-files.ts の
+ * DEFERRED_BACKDROP_AREA_IDS は「最初のエリア以外」）。行けるエリアのうち、まだクリアしていないエリアを先に
+ * （前のぬしに勝って章の終わりを読む間に、次のエリアの入口の絵が間に合うように。計画レビュー G1）、
+ * 遊び済みのエリアは後に（版が切り替わって消えた分を戻す。計画レビュー E4）。
+ * 1エリアの中は、ステージ1の道 → すみか → 戦闘 → 残りの道 の順
+ */
+export function prefetchBackdropUrls(
+  areas: readonly Area[],
+  clearedAreaIds: readonly string[],
+  urls: ArtUrls,
+): string[] {
+  const first = [...areas].sort((a, b) => a.order - b.order)[0]
+  const unlocked = unlockedAreaIds(areas, clearedAreaIds)
+  const rank = (area: Area) => (clearedAreaIds.includes(area.id) ? 1 : 0)
+  const ordered = areas
+    .filter((a) => a.id !== first?.id && unlocked.includes(a.id))
+    .sort((a, b) => rank(a) - rank(b) || a.order - b.order)
+  const names = ordered.flatMap((area) => {
+    const fields = area.stages.flatMap((s) => s.fields ?? [])
+    return [fields[0], area.art?.boss, area.art?.battle, ...fields.slice(1)]
+  })
+  const found = names.flatMap((name) => {
+    const url = backdropUrl(name, urls)
+    return url === null ? [] : [url]
+  })
+  return [...new Set(found)]
 }
 
 /** 背景の URL（なければ null） */

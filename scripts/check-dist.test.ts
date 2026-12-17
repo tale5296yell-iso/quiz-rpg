@@ -1,8 +1,15 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { MAX_IMAGE_BYTES, MAX_MAP_TILE_BYTES, MAX_MEDIA_TOTAL_BYTES } from './lib/art-limits.ts'
 import {
+  MAX_AREA_BACKDROP_BYTES,
+  MAX_IMAGE_BYTES,
+  MAX_MAP_TILE_BYTES,
+  MAX_MEDIA_TOTAL_BYTES,
+  MAX_PRECACHE_BYTES,
+} from './lib/art-limits.ts'
+import {
+  areaBackdropRoute,
   checkDist,
   checkPwa,
   containsText,
@@ -18,7 +25,15 @@ import {
   STORY_MARKERS_BY_FILE,
   TEST_ONLY_MARKERS,
 } from './lib/check-dist.ts'
-import { isPrecacheExempt, MAX_PWA_ICON_BYTES } from './lib/pwa-files.ts'
+import {
+  AREA_BACKDROPS_CACHE,
+  AREA_BACKDROPS_MAX_ENTRIES,
+  DEFERRED_BACKDROP_AREA_IDS,
+  DEFERRED_BACKDROP_URL,
+  deferredBackdropArea,
+  isPrecacheExempt,
+  MAX_PWA_ICON_BYTES,
+} from './lib/pwa-files.ts'
 
 const NOINDEX = '<meta name="robots" content="noindex, nofollow" />'
 const INDEX = `${NOINDEX}<script type="module" crossorigin src="/assets/index-abc.js"></script>`
@@ -340,5 +355,118 @@ describe('PWA（M18 の D9）', () => {
     // 合計の上限ぎりぎりでも、アイコンは数えない
     const full = { path: 'assets/a.webp', bytes: MAX_MEDIA_TOTAL_BYTES }
     expect(checkDist({ ...media, media: [full, icon] }).errors.join('\n')).not.toContain('合計')
+  })
+})
+
+describe('先に保存しないエリアの背景（M25 の D5）', () => {
+  const precache = (urls: readonly string[]) =>
+    `precacheAndRoute([${urls.map((u) => `{url:"${u}",revision:null}`).join(',')}],{})`
+  /** workbox の generateSW が書き出す形（vite.config.ts の runtimeCaching） */
+  const route = `s.registerRoute(${DEFERRED_BACKDROP_URL},new s.CacheFirst({cacheName:"${AREA_BACKDROPS_CACHE}",plugins:[new s.ExpirationPlugin({maxEntries:${AREA_BACKDROPS_MAX_ENTRIES}})]}),"GET")`
+  const icons = ['pwa-192.png', 'pwa-512.png', 'maskable-512.png', 'apple-touch-icon.png']
+  const served = [
+    'index.html',
+    'manifest.webmanifest',
+    'assets/index-a1.js',
+    'assets/forest-battle-a1.webp',
+    'assets/forest-field-1-a1.webp',
+    'assets/sheet-cave-a1.webp',
+    'assets/story-lair-evening-a1.webp',
+    'assets/cave-kani-1-a1.webp',
+    ...icons,
+  ]
+  const deferred = [
+    'assets/cave-battle-a1.webp',
+    'assets/cave-lair-B_2-x.webp',
+    'assets/cave-field-1-a1.webp',
+    'assets/snow-field-4-a1.webp',
+  ]
+  const allFiles = [...served, ...deferred, 'sw.js']
+  const sw = `${precache(served)};${route}`
+
+  it('外すのは、森より後のエリアの 戦闘・すみか・道 だけ（物語の絵・窓の絵・モンスター・森は外さない）', () => {
+    for (const file of deferred) expect(deferredBackdropArea(file), file).not.toBeNull()
+    expect(deferredBackdropArea('assets/cave-battle-a1.webp')).toBe('cave')
+    expect(deferredBackdropArea('assets/festival-field-2-a1.webp')).toBe('festival')
+    for (const file of served) expect(deferredBackdropArea(file), file).toBeNull()
+    expect(deferredBackdropArea('assets/story-lair-night-a1.webp')).toBeNull()
+    expect(deferredBackdropArea('assets/story-lair-lit-a1.webp')).toBeNull()
+  })
+
+  it('並びは、areas.json の最初のエリア（森）以外の ID と合う（まだ無い festival は先に入れてよい）', () => {
+    const areas: unknown = JSON.parse(
+      readFileSync(resolve(import.meta.dirname, '../src/data/areas.json'), 'utf8'),
+    )
+    const list = (Array.isArray(areas) ? areas : []).flatMap((a: unknown) =>
+      typeof a === 'object' && a !== null && 'id' in a && 'order' in a
+        ? [{ id: String(a.id), order: Number(a.order) }]
+        : [],
+    )
+    expect(list.length).toBeGreaterThan(1)
+    const [first, ...rest] = [...list].sort((a, b) => a.order - b.order)
+    expect(first?.id).toBe('forest')
+    const ids = rest.map((a) => a.id)
+    expect(new Set(DEFERRED_BACKDROP_AREA_IDS)).toEqual(new Set([...ids, 'festival']))
+  })
+
+  it('外した背景が先に保存になく、runtimeCaching の決まりに当たれば、エラーなし', () => {
+    const report = checkPwa({ swContent: sw, hasManifest: true, allFiles })
+    expect(report.errors).toEqual([])
+    expect(areaBackdropRoute(sw)?.source).toBe(DEFERRED_BACKDROP_URL.source)
+  })
+
+  it('外す決まりに当たる物が先に保存に入っていればエラー', () => {
+    const text = checkPwa({
+      swContent: `${precache([...served, 'assets/cave-battle-a1.webp'])};${route}`,
+      hasManifest: true,
+      allFiles,
+    }).errors.join('\n')
+    expect(text).toContain('assets/cave-battle-a1.webp が先に保存の一覧に入っています')
+  })
+
+  it('それ以外（物語の部屋の絵 story-lair-* など）が先に保存に無ければエラー', () => {
+    const text = checkPwa({
+      swContent: `${precache(served.filter((f) => !f.startsWith('assets/story-lair')))};${route}`,
+      hasManifest: true,
+      allFiles,
+    }).errors.join('\n')
+    expect(text).toContain('assets/story-lair-evening-a1.webp が先に保存の一覧にありません')
+  })
+
+  it('runtimeCaching の決まりが無い・外した物に当たらなければエラー', () => {
+    const none = checkPwa({ swContent: precache(served), hasManifest: true, allFiles })
+    expect(none.errors.join('\n')).toContain(`${AREA_BACKDROPS_CACHE}）がありません`)
+    const narrow = `${precache(served)};s.registerRoute(/\\/assets\\/cave-[\\w-]+\\.webp$/,new s.CacheFirst({cacheName:"${AREA_BACKDROPS_CACHE}"}),"GET")`
+    expect(areaBackdropRoute(narrow)?.source).toBe('\\/assets\\/cave-[\\w-]+\\.webp$')
+    const text = checkPwa({ swContent: narrow, hasManifest: true, allFiles }).errors.join('\n')
+    expect(text).toContain('assets/snow-field-4-a1.webp が runtimeCaching')
+    expect(text).not.toContain('assets/cave-battle-a1.webp が runtimeCaching')
+  })
+
+  it('先に保存する量の上限と、1エリアの背景の上限', () => {
+    const sizes = (precached: number, cave: number) =>
+      Object.fromEntries(
+        allFiles.map((f) => [
+          f,
+          f === 'assets/index-a1.js'
+            ? precached
+            : f.startsWith('assets/cave-') && deferredBackdropArea(f)
+              ? cave
+              : 1,
+        ]),
+      )
+    const ok = checkPwa({ swContent: sw, hasManifest: true, allFiles, bytes: sizes(1000, 1000) })
+    expect(ok.errors).toEqual([])
+    expect(ok.notes.join('\n')).toContain('先に保存しないエリアの背景 4 個')
+    const big = checkPwa({
+      swContent: sw,
+      hasManifest: true,
+      allFiles,
+      bytes: sizes(MAX_PRECACHE_BYTES, MAX_AREA_BACKDROP_BYTES),
+    }).errors.join('\n')
+    expect(big).toContain('先に保存する量が')
+    // 洞窟の背景は3枚（3倍の量）なので上限を越える。雪山の村は1枚（1バイト）なので越えない
+    expect(big).toContain('cave の背景の合計が')
+    expect(big).not.toContain('snow の背景の合計が')
   })
 })

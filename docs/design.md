@@ -2021,6 +2021,10 @@ function step(save: SaveV1, action: Action, ctx: GameContext): SaveV1
   - manifest：名前「ISO QUEST」、全画面（standalone）、縦向き、地の色 `#08131b`。アイコンは 192・512・maskable 512 と、iPhone 用の `apple-touch-icon`（180）。iPhone の上の帯は不透明（`default`）にして、全画面でも中身が切り欠きの下にもぐらないようにする。アイコンはユーザーが Gemini で作る（`pnpm pwa-icons <絵>` で書き出す。届くまではキノコンの仮のアイコン）
   - iPhone のホーム画面のアプリでプレイヤーが0人のときだけ、作成・選択の画面の「大人の 人へ」に、Safari からデータを移す方法の一言を出す（上の「保存場所が別」の注意への手当て。Android はアプリとブラウザで保存が同じなので出さない）
   - 保存（IndexedDB）・公開の URL・DB の名前・localStorage のキーは変えない
+  - **エリアの背景は、初めて入ったときに読む（M25 の D5。M24 の Q6 で いそが決めた。画質は落とさない）**：森より後のエリアの「戦闘・すみか・道1〜4」の背景は先に保存しない（workbox の `globIgnores`）。決まりはエリアの ID で頭を固定し（物語の部屋の絵 `story-lair-*` に当たらない）、`scripts/lib/pwa-files.ts` に1か所で持つ。外した絵は `runtimeCaching`（`CacheFirst`、キャッシュ名 `area-backdrops`、背景の枚数の2倍で古い物から消す）にしまう。窓の絵・モンスター・地図・物語の絵・音・書体は今までどおり先に保存する
+    - 先読み：地図で行けるエリアの背景を、アプリを開いたとき・行けるようになったとき・電波が戻ったときに、手が空いたときに1枚ずつ裏で読む（まだクリアしていないエリアを先に、ステージ1の道 → すみか → 戦闘 → 残りの道。`src/ui/view/artView.ts` の `prefetchBackdropUrls`・`src/ui/art/backdropPrefetch.ts`）。版が切り替わって消えた、遊び済みのエリアの分も戻す
+    - 読めなかったとき（電波の無い所で初めて入る）：読めなかった `<img>` は隠し、下の色の地を出す（`src/ui/art/brokenImages.ts`。壊れた絵の印を出さない）。更新の後、電波の無い所で初めて開くと、遊び済みのエリアの背景も出ない（電波があれば、開いたときに裏で読み直す）
+    - 上限（`scripts/lib/art-limits.ts`。`check-dist` が確かめる）：配る画像と音の全部 `MAX_MEDIA_TOTAL_BYTES` 30MB、先に保存する量 `MAX_PRECACHE_BYTES` 27MB（M25 の始めに測って 約24.9MB。外す前は 約28.1MB）、1エリアの背景 `MAX_AREA_BACKDROP_BYTES` 1.6MB（仮）。背景を外しても、先に保存は1エリアごとに 約1.7MB 増える（モンスターの絵が主）ので、次のエリアの前に次の手を決める
 - 設計判断：1回目のプレイテストは、PC の開発サーバー（localhost）で `pnpm playtest`（`vite --mode playtest`：ファイルの変更を見張らず、読み込み直しをしない）で行う。LAN のスマホからの接続は必須にしない（M3 の D18）。
 
 

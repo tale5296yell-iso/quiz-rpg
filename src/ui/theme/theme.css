@@ -968,6 +968,10 @@
   mask: radial-gradient(closest-side, #000 30%, transparent);
   animation: q-spin 12s linear infinite;
 }
+/* 読めなかった絵は隠す（壊れた絵の印を出さない。src/ui/art/brokenImages.ts。M25 の D5） */
+img[data-broken] {
+  visibility: hidden;
+}
 .over-bg {
   position: fixed;
   inset: 0;

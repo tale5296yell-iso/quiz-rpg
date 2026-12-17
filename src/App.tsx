@@ -22,6 +22,7 @@ import { BALANCE } from './game/balance.ts'
 import { createGameContext } from './game/context.ts'
 import { say } from './text/entry.ts'
 import { COMMON } from './text/screens.ts'
+import { prefetchBackdrops } from './ui/art/backdropPrefetch.ts'
 import { preloadImages } from './ui/art/preload.ts'
 import { DeleteDialog } from './ui/components/DeleteDialog.tsx'
 import { SvgDefs } from './ui/components/Icon.tsx'
@@ -62,7 +63,7 @@ import { planWrites } from './ui/state/persist.ts'
 import { inputGuardMs, sceneKey, screenOf } from './ui/state/screen.ts'
 import { needsUnloadGuard } from './ui/state/storageView.ts'
 import type { StoryUi } from './ui/story/types.ts'
-import { areaArtUrls } from './ui/view/artView.ts'
+import { areaArtUrls, prefetchBackdropUrls } from './ui/view/artView.ts'
 import {
   battleScene,
   endingScene,
@@ -278,6 +279,19 @@ export function App() {
     if (area === undefined) return
     void preloadImages(areaArtUrls(area, ctx.index.monsterById, ctx.content.art, ART_URLS))
   }, [ctx, runAreaId])
+  // 地図で行けるエリアの背景を、手が空いたときに裏で読む（M25 の D5。森より後のエリアの背景は先に保存しない）。
+  // アプリを開いたとき・エリアが行けるようになったとき・電波が戻ったとき
+  const prefetchKey =
+    ctx === null || save === null
+      ? ''
+      : prefetchBackdropUrls(ctx.content.areas, save.progress.clearedAreaIds, ART_URLS).join('\n')
+  useEffect(() => {
+    if (prefetchKey === '') return
+    const start = () => prefetchBackdrops(prefetchKey.split('\n'))
+    start()
+    window.addEventListener('online', start)
+    return () => window.removeEventListener('online', start)
+  }, [prefetchKey])
   // 戦闘の間に出す物語の場面（登場の演出が終わってから出す）
   const battleTalk =
     story !== null && save !== null && state.route === 'play'

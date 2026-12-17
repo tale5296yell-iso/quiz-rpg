@@ -3,7 +3,14 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
-import { PWA_ICONS, PWA_PRECACHE_GLOBS } from './scripts/lib/pwa-files.ts'
+import {
+  AREA_BACKDROPS_CACHE,
+  AREA_BACKDROPS_MAX_ENTRIES,
+  DEFERRED_BACKDROP_GLOBS,
+  DEFERRED_BACKDROP_URL,
+  PWA_ICONS,
+  PWA_PRECACHE_GLOBS,
+} from './scripts/lib/pwa-files.ts'
 
 /** 画面の地の色（src/index.css の body）。manifest とアドレスバーの色にも使う */
 const GROUND = '#08131b'
@@ -49,6 +56,20 @@ export default defineConfig(({ mode }) => ({
       workbox: {
         // 拡張子ではっきり書く。_headers（Cloudflare に上がらない）と woff（woff2 で足りる）を入れない（M18 の計画レビュー）
         globPatterns: [...PWA_PRECACHE_GLOBS],
+        // 森より後のエリアの背景は先に保存しない（M25 の D5。M24 の Q6：初めて入ったときに読む）。
+        // 地図で行けるエリアの背景は、手が空いたときに裏で読む（src/ui/art/backdropPrefetch.ts）
+        globIgnores: ['**/node_modules/**/*', ...DEFERRED_BACKDROP_GLOBS],
+        runtimeCaching: [
+          {
+            urlPattern: DEFERRED_BACKDROP_URL,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: AREA_BACKDROPS_CACHE,
+              expiration: { maxEntries: AREA_BACKDROPS_MAX_ENTRIES },
+              cacheableResponse: { statuses: [200] },
+            },
+          },
+        ],
         // いちばん大きいファイル（地図の絵・入口の JS）が入るように。check-dist が「配るファイルがすべて入った」を確かめる
         maximumFileSizeToCacheInBytes: 5_000_000,
         navigateFallback: '/index.html',

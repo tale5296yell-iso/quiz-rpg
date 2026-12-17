@@ -69,6 +69,12 @@ function main(): number {
     swContent: existsSync(swPath) ? readFileSync(swPath, 'utf8') : null,
     hasManifest: existsSync(join(distDir, PWA_MANIFEST_FILE)),
     allFiles: listFiles(distDir).map((path) => relative(distDir, path).replaceAll('\\', '/')),
+    bytes: Object.fromEntries(
+      listFiles(distDir).map((path) => [
+        relative(distDir, path).replaceAll('\\', '/'),
+        statSync(path).size,
+      ]),
+    ),
   }
   const fixtureMarkers = firstQuestionTexts(fixturesDir)
   if (fixtureMarkers.length === 0) {

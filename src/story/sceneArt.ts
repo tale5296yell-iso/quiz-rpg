@@ -2,6 +2,7 @@
 // 届くまでは url を null にして、代わりの絵（stand：届いている物語の絵など）で出す。
 // 絵が届いたら：content/art/manifest.json の story に足して `pnpm art <名前>` → ここで import して url に入れる。
 
+import festivalGate from '../assets/art/backdrops/festival-field-1.webp'
 import snowLair from '../assets/art/backdrops/snow-lair.webp'
 import type { StoryArt, StoryView, StoryWho } from '../text/story.ts'
 import p1 from './assets/prologue-1.webp'
@@ -79,6 +80,8 @@ export const STORY_ART: Readonly<Record<StoryArt, StoryPicture>> = {
   snowHearth: { url: null, stand: snowLair },
   // 6章（M25。docs/art/v1.0/story-scenes-ch6.md）
   festivalLantern: { url: festivalLantern },
+  // 札の1枚絵が届くまでは、お祭りの町の道1（町の入り口・軒下のちょうちん。6章で父の札を見つけた所）
+  festivalTags: { url: null, stand: festivalGate },
   // 7章（M26。docs/art/v1.0/story-scenes-ch7.md）
   factoryBox: { url: factoryBox },
 }

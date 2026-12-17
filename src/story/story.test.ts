@@ -201,9 +201,12 @@ describe('音と光', () => {
     for (const [i, areaId] of ids.entries()) {
       const ending = sceneSteps({ kind: 'ending', areaId })
       if (i === ids.length - 1 && ending.at(-1)?.kind === 'still') continue
-      const firstCard = ending.findLastIndex((s) => s.kind !== 'card') + 1
-      expect(ending[firstCard - 1], areaId).toMatchObject({ kind: 'still' })
-      expect(ending.slice(firstCard).length, areaId).toBeGreaterThan(0)
+      // 出発は、色に消えた後の暗い画面で始まり、暗い画面で終わる（途中に1枚絵の場面を挟んでもよい。6章の札。M26）
+      const fade = ending.findIndex((s) => s.kind === 'still' && s.veil !== undefined)
+      const from = fade >= 0 ? fade : ending.findLastIndex((s) => s.kind !== 'card')
+      expect(ending[from], areaId).toMatchObject({ kind: 'still' })
+      expect(ending.slice(from + 1).some((s) => s.kind === 'card'), areaId).toBe(true)
+      expect(ending.at(-1)?.kind, areaId).toBe('card')
     }
   })
   it('1回だけの音は、その場面の はじめの1つだけ', () => {

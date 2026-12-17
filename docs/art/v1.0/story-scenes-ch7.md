@@ -3,6 +3,7 @@
 - 形と決まりは [story-scenes.md](story-scenes.md) と同じ（9:16 縦長、下の3分の1は会話の窓のために静かに、大事な物は左右の端から1割より内側・上から65%より上、虫なし、いそは描かない、父の顔は見せない）。指示文の書き方も同じ文書の「指示文の書き方」に従う
 - **新しいチャット**で作る。添付する見本は `content/art/raw/` にある
 - 届いた絵は Claude が `content/art/raw/<保存名>.jpg` に保存し、取り込む（いそはチャットに貼るだけ）
+- **時刻は昼**（2026-12-17。届いた1回目の絵が ぬし戦の背景を見本にして丸窓の外が青空だったので、文を絵に合わせた。いそに描き直しは頼まない）
 - 絵が来るまでは、ぬし戦の背景（`factory-lair`。それも無い間はお祭りの絵）で仮に出す。文は、どちらの絵でも通るように書く（下の表の「文が言う物」は、確定した文に合わせて PR B で直す）
 
 | 順 | 絵 | 使う所 | 保存名 | 添付する見本 |
@@ -11,7 +12,7 @@
 
 ## 1. B からくりの小箱（`story-factory-box`）
 
-7章の終わり。からくり職人の大きな工房の、夕方の作業台の上。父が去年の夏に職人に頼んでいった**からくりの小箱**が置いてある。ふたには、父の旅の地図（縦長の1枚を16に分けた物）を はめる**16の四角いくぼみ**がある。いそは、これまでにもらった地図を1枚ずつ はめた。**16枚そろわないと開かない**。主役は、**夕方の灯りに照らされた小箱のふた**と、はまった地図の切れはし。
+7章の終わり。からくり職人の大きな工房の、作業台の上（ぬし戦の背景と同じ、昼の明るい工房）。父が去年の夏に職人に頼んでいった**からくりの小箱**が置いてある。ふたには、父の旅の地図（縦長の1枚を16に分けた物）を はめる**16の四角いくぼみ**がある。いそは、これまでにもらった地図を1枚ずつ はめた。**16枚そろわないと開かない**。主役は、**丸窓の明るい光に照らされた小箱のふた**と、はまった地図の切れはし。
 
 **ふたの並び（いその決定 2026-12-17。story.md 6章の7章）**：
 
@@ -25,7 +26,7 @@
 |---|---|
 | からくりの 小箱、ふたの 16の くぼみ | 木と真ちゅうの小箱。ふたに 2列×8段 の四角いくぼみ |
 | 7枚 はまった・いちばん下の 1つ（森の家）だけ 空いている | 下の4段に7枚の地図の切れはし。いちばん下の左だけ空き |
-| 作業台・夕方の工房 | 大きな木の作業台の端、道具が少し、奥に歯車の丸窓の夕方の光 |
+| 作業台・昼の工房 | 大きな木の作業台の端、道具が少し、奥に歯車の丸窓（外は青空。ぬし戦の背景と同じ） |
 
 **小箱は、上から3分の2までに入れる**（下の3分の1は文の窓で隠れる）。
 
@@ -38,7 +39,7 @@ REFERENCES
 Image 1 = the drawing style to match exactly (hand-painted storybook look, warm dark-brown outlines, soft cel shading, light painterly texture) and the place: the great workshop of a master craftsman in a friendly clockwork factory, with a big wooden workbench, tools, shelves and a round gear-shaped window.
 
 THE MOMENT
-Late afternoon in the workshop. On the end of the big wooden workbench lies a small, beautifully made clockwork box: dark polished wood with brass corners, small brass gears and fine rivets on its sides. It is a puzzle box with no keyhole. Its lid is a little taller than it is wide (about 1 wide to 2 tall), like a slim book.
+Daytime in the workshop. On the end of the big wooden workbench lies a small, beautifully made clockwork box: dark polished wood with brass corners, small brass gears and fine rivets on its sides. It is a puzzle box with no keyhole. Its lid is a little taller than it is wide (about 1 wide to 2 tall), like a slim book.
 
 THE LID (IMPORTANT)
 The lid has sixteen shallow rectangular recesses arranged in a grid of 2 columns and 8 rows. Each recess is a wide rectangle, about twice as wide as it is tall, all the same size, with thin brass frames between them.
@@ -50,10 +51,10 @@ CAMERA
 Seen from slightly above, at the eye level of a young teenager standing at the workbench, so the whole lid and its grid are clearly visible.
 
 BACKGROUND
-Behind the box, a few tools on the workbench (a small hammer, a brass wrench, a little oil can), and further back, soft and out of focus, shelves with half-built clockwork toys and the big round gear-shaped window glowing with warm evening light.
+Behind the box, a few tools on the workbench (a small hammer, a brass wrench, a little oil can), and further back, soft and out of focus, shelves with half-built clockwork toys and the big round gear-shaped window with blue sky outside.
 
 LIGHT AND COLOR
-Warm golden evening light from the round window and a hanging lamp. The box lid is the brightest and clearest thing in the picture.
+Bright, warm daylight from the round window and a hanging lamp. The box lid is the brightest and clearest thing in the picture.
 
 MOOD
 Warm and a little quiet: a precious gift waiting to be completed.
@@ -74,4 +75,4 @@ Edit the attached image. Keep the same scene, composition, colors and style. Onl
 
 - `content/art/manifest.json` の story に足して `pnpm art story-factory-box` → `src/story/sceneArt.ts` に足す
 - ふたが 2列×8段 で、細長すぎず小箱に見えるかを、いそに見てもらう（いその気がかり 2026-12-17：「相当細長くなるのが気になる」）
-- 7章の終わりの窓の文（`src/text/story.ts` の `factory.ending`）を全部読み、文が言う物（小箱・16のくぼみ・7枚・空いた森の枠・作業台・夕方）が絵にあるかを1つずつ照らし直す
+- 7章の終わりの窓の文（`src/text/story.ts` の `factory.ending`）を全部読み、文が言う物（小箱・16のくぼみ・7枚・空いた森の枠・作業台・昼の丸窓）が絵にあるかを1つずつ照らし直す

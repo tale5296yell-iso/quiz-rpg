@@ -56,7 +56,7 @@ async function measureScene(page: Page, name: string): Promise<void> {
  */
 async function typed(page: Page): Promise<void> {
   await page.waitForFunction(() => {
-    const last = [...document.querySelectorAll('.st-text .type-ch, .st-card-text')].at(-1)
+    const last = [...document.querySelectorAll('.st-text .type-ch')].at(-1)
     return last === undefined || last.getAnimations().every((a) => a.playState === 'finished')
   })
 }

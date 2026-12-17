@@ -205,7 +205,10 @@ describe('音と光', () => {
       const fade = ending.findIndex((s) => s.kind === 'still' && s.veil !== undefined)
       const from = fade >= 0 ? fade : ending.findLastIndex((s) => s.kind !== 'card')
       expect(ending[from], areaId).toMatchObject({ kind: 'still' })
-      expect(ending.slice(from + 1).some((s) => s.kind === 'card'), areaId).toBe(true)
+      expect(
+        ending.slice(from + 1).some((s) => s.kind === 'card'),
+        areaId,
+      ).toBe(true)
       expect(ending.at(-1)?.kind, areaId).toBe('card')
     }
   })

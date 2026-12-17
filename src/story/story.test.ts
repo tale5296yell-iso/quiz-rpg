@@ -113,7 +113,7 @@ describe('場面の並び', () => {
     expect(canSkip({ kind: 'boss', areaId: 'forest', first: false })).toBe(false)
   })
   it('文のない場面（まだ作っていないエリア・足りないステージ）は空', () => {
-    expect(sceneSteps({ kind: 'entry', areaId: 'factory' })).toEqual([])
+    expect(sceneSteps({ kind: 'entry', areaId: 'not-yet' })).toEqual([])
     expect(sceneSteps({ kind: 'road', areaId: 'forest', stageIndex: 99 })).toEqual([])
   })
 })
@@ -196,14 +196,11 @@ describe('音と光', () => {
     const white = steps.findIndex((s) => s.kind === 'still' && s.veil === 'white')
     expect(steps[white + 1]?.kind).toBe('card')
     // 前のエリアのぬしの見送りは、次の章の入り口でなく、この章の終わりに出す（いその提案 2026-12-16）。
-    // まだ次の章がない最後の章は、色に消えて終わる
+    // まだ次の章がない最後の章は、色に消えて終わってもよい（7章は、8章の前に出発を置いた。M26）
     const ids = Object.keys(STORY_CHAPTERS)
     for (const [i, areaId] of ids.entries()) {
       const ending = sceneSteps({ kind: 'ending', areaId })
-      if (i === ids.length - 1) {
-        expect(ending.at(-1), areaId).toMatchObject({ kind: 'still' })
-        continue
-      }
+      if (i === ids.length - 1 && ending.at(-1)?.kind === 'still') continue
       const firstCard = ending.findLastIndex((s) => s.kind !== 'card') + 1
       expect(ending[firstCard - 1], areaId).toMatchObject({ kind: 'still' })
       expect(ending.slice(firstCard).length, areaId).toBeGreaterThan(0)

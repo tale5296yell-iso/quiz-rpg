@@ -72,8 +72,8 @@ describe('星の天文台（M27 の D4）', () => {
     const boss = monster('tenmon-observatory')
     expect(boss.charge).toBe(true)
     expect(boss.sweep).toBe(true)
-    // 技 ほしよみ（starRead）は別のブランチ（m27/mech）で作っている。取り込むまで仮に ほしあげ（M27.md の 12章）
-    expect(['starUp', 'starRead']).toContain(boss.skill)
+    // 技は ほしよみ（★を2つ上げる。M27.md の D1）
+    expect(boss.skill).toBe('starRead')
     expect(boss.attack).toBeLessThanOrEqual(BALANCE.party.hpTypes.normal.perLevel * PARTY_SIZE_MAX)
   })
 

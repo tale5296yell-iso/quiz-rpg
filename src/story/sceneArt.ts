@@ -15,6 +15,7 @@ import campfire from './assets/story-campfire.webp'
 import desertNight from './assets/story-desert-night.webp'
 import doorway from './assets/story-doorway.webp'
 import faceMother from './assets/story-face-mother.webp'
+import festivalLantern from './assets/story-festival-lantern.webp'
 import hill from './assets/story-hill.webp'
 import islandDusk from './assets/story-island-dusk.webp'
 import isoDrawing from './assets/story-iso-drawing.webp'
@@ -75,6 +76,8 @@ export const STORY_ART: Readonly<Record<StoryArt, StoryPicture>> = {
   // 5章（M24）：いろりばたの絵は、いそが作るまで ぬしの部屋の絵（同じ部屋・昼）で代わりをする。
   // 文は、どちらの絵にもある物（開いた戸・降る雪・いろり）だけを言う
   snowHearth: { url: null, stand: snowLair },
+  // 6章（M25。docs/art/v1.0/story-scenes-ch6.md）
+  festivalLantern: { url: festivalLantern },
 }
 
 /** 話す人の顔（右向き。胸から上、地は透明）。窓の左上に小さく出す。いそは描かない（story.md 3章）。

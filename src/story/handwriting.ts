@@ -1,6 +1,8 @@
 // 手紙の手書きの字のゆれ（M22 の D5）。純粋関数。文字の位置から決まる値だけを使うので、毎回同じ形になる。
 // 弱りは薄さで見せない（インクの色は全段階で同じ）。strong＝太く迷いがない、thin＝少し細く、ところどころ力が抜ける、
-// shaky＝ここではじめて震えと行の乱れ。値の元は見本 prototype/v1.0/letter.html。
+// shaky＝ここではじめて、かすかな震えと行の乱れ（5章から。いその指摘 2026-12-17：はっきり震わせると狙いが見えすぎて
+// オチが読めてしまう。「少し弱々しくなってきた」くらいに抑える）。はっきりした震えは faint（9章から）に回す。
+// 値の元は見本 prototype/v1.0/letter.html。
 
 import { isRubySeg, parseFurigana } from '../data/furigana.ts'
 import type { LetterStage } from '../text/story.ts'
@@ -36,7 +38,12 @@ const STRONG: Hand = {
   size: 22.5,
   fading: 0,
 }
-const SHAKY: Hand = {
+/**
+ * はっきり震える字（M22 の見本 prototype/v1.0/letter.html の、もとの shaky の値）。いまは faint の仮の値。
+ * 9章で faint を作るときは、SHAKY との間くらいから始め、ここまでの震えは 11〜12章（読めるのは「おおきく なったな」
+ * だけ）に取っておく（8章 → 9章で急に跳ねると、また狙いが見えすぎる。2026-12-17 のシナリオ役の推奨）
+ */
+const TREMBLING: Hand = {
   stroke: 0.62,
   edge: 4.2,
   grain: 0.1,
@@ -47,6 +54,20 @@ const SHAKY: Hand = {
   slopeJitter: 0.8,
   size: 21.5,
   fading: 0.3,
+}
+
+/** かすかに震える字（5〜8章）。thin より少しゆれと行の乱れが増えるが、ひと目で「震えている」とは分からない程度 */
+const SHAKY: Hand = {
+  stroke: 0.58,
+  edge: 1.8,
+  grain: 0.06,
+  tilt: 2.3,
+  rise: 1.2,
+  scale: 0.055,
+  slope: 0.35,
+  slopeJitter: 0.35,
+  size: 21.5,
+  fading: 0.26,
 }
 
 /** 段階ごとの書きぶり。faint（9章から）と friend（13章から）は、そのエリアを作るときに決める（それまでは近い形） */
@@ -65,7 +86,7 @@ export const HANDS: Readonly<Record<LetterStage, Hand>> = {
     fading: 0.22,
   },
   shaky: SHAKY,
-  faint: SHAKY,
+  faint: TREMBLING,
   friend: STRONG,
 }
 

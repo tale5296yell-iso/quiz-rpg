@@ -113,7 +113,7 @@ describe('場面の並び', () => {
     expect(canSkip({ kind: 'boss', areaId: 'forest', first: false })).toBe(false)
   })
   it('文のない場面（まだ作っていないエリア・足りないステージ）は空', () => {
-    expect(sceneSteps({ kind: 'entry', areaId: 'festival' })).toEqual([])
+    expect(sceneSteps({ kind: 'entry', areaId: 'factory' })).toEqual([])
     expect(sceneSteps({ kind: 'road', areaId: 'forest', stageIndex: 99 })).toEqual([])
   })
 })
@@ -336,9 +336,10 @@ describe('手書きの字', () => {
     expect(out[1]?.words[0]?.[0]?.ruby).toBe('みず')
     expect(out.map((l) => l.sign)).toEqual([false, false, true])
   })
-  it('弱りは線の細さと乱れで見せる（strong → thin → shaky）', () => {
+  it('弱りは線の細さと乱れで見せる（strong → thin → shaky → faint）', () => {
     expect(HANDS.thin.stroke).toBeLessThan(HANDS.strong.stroke)
-    expect(HANDS.shaky.edge).toBeGreaterThan(HANDS.thin.edge * 2)
+    expect(HANDS.shaky.edge).toBeGreaterThan(HANDS.thin.edge)
+    expect(HANDS.faint.edge).toBeGreaterThan(HANDS.shaky.edge * 2)
     expect(HANDS.strong.fading).toBe(0)
   })
   it('書体に入れる字は、ふりがなを除いて1回ずつ', () => {

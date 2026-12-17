@@ -1689,8 +1689,8 @@
     "skill": "endure",
     "hpType": "sturdy",
     "attackStyle": "strike",
-    "art": { "emoji": "🐴" },
-    "description": "{体|からだ}に {星|ほし}の もようが ある ウマ。たてがみを なびかせて、{夜|よる}の {丘|おか}を {駆|か}ける。"
+    "art": { "emoji": "🐴", "image": "hoshiuma" },
+    "description": "{金|きん}の {星|ほし}の もようの {白|しろ}い ウマ。うれしいと、{前足|まえあし}を {高|たか}く {上|あ}げて いななく。"
   },
   {
     "id": "hoshikujaku-observatory",
@@ -1705,8 +1705,8 @@
     "skill": "cheer",
     "hpType": "normal",
     "attackStyle": "light",
-    "art": { "emoji": "✨" },
-    "description": "{羽|はね}を {広|ひろ}げると、{星空|ほしぞら}が {現|あらわ}れる クジャク。{夜|よる}でも {羽|はね}が ほのかに {光|ひか}る。"
+    "art": { "emoji": "✨", "image": "hoshikujaku" },
+    "description": "{紺色|こんいろ}の {羽|はね}を {広|ひろ}げた クジャク。{羽|はね}には {星座|せいざ}の {線|せん}と {金|きん}の {星|ほし}。"
   },
   {
     "id": "tsukinowa-observatory",
@@ -1721,8 +1721,8 @@
     "skill": "cover",
     "hpType": "sturdy",
     "attackStyle": "slash",
-    "art": { "emoji": "🐻" },
-    "description": "{胸|むね}に {三日月|みかづき}の もようが ある クマ。{大|おお}きな {体|からだ}で、のんびり {月|つき}を {見上|みあ}げる。"
+    "art": { "emoji": "🐻", "image": "tsukinowa" },
+    "description": "{胸|むね}に {白|しろ}い {三日月|みかづき}の ある クマ。{巻|ま}いた {紙|かみ}を かばんに {入|い}れて {歩|ある}く。"
   },
   {
     "id": "tenmon-observatory",
@@ -1737,9 +1737,9 @@
     "skill": "starRead",
     "hpType": "sturdy",
     "attackStyle": "light",
-    "art": { "emoji": "🔭" },
+    "art": { "emoji": "🔭", "image": "tenmon" },
     "sweep": true,
-    "description": "{角|つの}の {先|さき}に {金|きん}の {星|ほし}を {持|も}つ、{白|しろ}い {神獣|しんじゅう}。この{世|よ}の ことを {何|なん}でも {知|し}っていると いう。",
+    "description": "{角|つの}の {上|うえ}に {星|ほし}が {光|ひか}る、{白|しろ}い {神獣|しんじゅう}。この{世|よ}の ことを {何|なん}でも {知|し}っている。",
     "charge": true
   },
   {

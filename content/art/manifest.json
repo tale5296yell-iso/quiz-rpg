@@ -188,7 +188,11 @@
     { "set": "miastar", "base": "zako-observatory-1.jpg", "blink": "zako-observatory-1-blink.jpg", "clipX": [1791, 2576], "crop": [1876, 244, 600, 999] },
     { "set": "tsukiboe", "base": "zako-observatory-2.jpg", "blink": "zako-observatory-2-blink.jpg", "clipX": [0, 861], "crop": [159, 280, 672, 923], "key": "green" },
     { "set": "yumebaku", "base": "zako-observatory-2.jpg", "blink": "zako-observatory-2-blink.jpg", "clipX": [861, 1741], "crop": [892, 345, 797, 824], "key": "green" },
-    { "set": "ringupen", "base": "zako-observatory-2.jpg", "blink": "zako-observatory-2-blink.jpg", "clipX": [1741, 2576], "crop": [1793, 314, 662, 878], "key": "green" }
+    { "set": "ringupen", "base": "zako-observatory-2.jpg", "blink": "zako-observatory-2-blink.jpg", "clipX": [1741, 2576], "crop": [1793, 314, 662, 878], "key": "green" },
+    { "set": "hoshiuma", "base": "zako-observatory-3.jpg", "blink": "zako-observatory-3-blink.jpg", "clipX": [0, 880], "crop": [59, 236, 787, 1044], "key": "green" },
+    { "set": "hoshikujaku", "base": "zako-observatory-3.jpg", "blink": "zako-observatory-3-blink.jpg", "clipX": [880, 1765], "crop": [915, 196, 814, 1104], "key": "green" },
+    { "set": "tsukinowa", "base": "zako-observatory-3.jpg", "blink": "zako-observatory-3-blink.jpg", "clipX": [1765, 2576], "crop": [1801, 255, 690, 1038], "key": "green" },
+    { "set": "tenmon", "base": "tenmon.jpg", "blink": "tenmon-blink.jpg", "crop": [99, 129, 1904, 1848], "maxSize": 800, "key": "green" }
   ],
   "backdrops": [
     { "name": "festival-battle", "raw": "bg-battle-festival.jpg" },

@@ -64,26 +64,27 @@ After you finish this image, also give me a second image: an edit of that exact 
 
 ## 2. ぬし：テンモン（`tenmon`・`tenmon-blink`）：**緑の背景**
 
-**書き直した（2026-12-17）**：前の文は「両腕を上げて持ち物を掲げる」形だったので、[boss-04-06-redraw.md](boss-04-06-redraw.md) の 6章とタクミン（エリア7）に合わせて、動きのある1瞬にした。目印の道具は1つ（長い真ちゅうの望遠鏡を杖のように振る）。物語（story.md 8章）の場面は入れない。腕のない絵・やられた顔は作らない。2枚（ふつう・目閉じ）。
+**神話の生き物「白澤（はくたく）」に変えた（2026-12-17、いその決定）**：前は「年寄りのヤギの天文学者」だったが、作ると「よくある魔法使いのおじいさん」になり、ヤギらしさもゲームらしさも弱かった（3回作った。1回目＝腰を落として望遠鏡を振る・若く見える、2回目＝望遠鏡の杖を突いて空を指す・目がそっぽ、3回目＝目をこちらに向けた版・微妙）。エリア8から先は不思議な土地なので、ぬしにも神話の生き物を入れることにした。白澤は「この世のことを何でも知っている」中国の言い伝えの神獣で、ヤギや牛に似た姿で描かれることが多いので、物知りの天文台の主の役を引き継げる。言い伝えの「目がたくさんある」姿はこわいので使わず、額に星の印を1つだけにした。顔ぶれ表・story.md の「ぬしは機械や神話の子にしない」と 8章の文は、M27 のセッションが直す。
 
-**新しいチャット**で、見本に `content/art/raw/takumin.jpg`（エリア7のぬし。画風と強さの見本）1枚を添付する。4枚出たら、いそが1枚を選ぶ。
+**新しいチャット**で、見本に `content/art/raw/takumin.jpg`（エリア7のぬし。画風と強さの見本）1枚を添付する。
 
 ```
-Use the attached image ONLY as a reference for the drawing style, the line quality, the shading and the dynamic energy. Draw a completely different, original character: do NOT copy the raccoon, its clothes, its hammer or its pose. Ignore the background color of the attached image.
+Use the attached image ONLY as a reference for the drawing style, the line quality, the shading and the energy. Draw a completely different, original character: do NOT copy the raccoon, its clothes, its hammer or its pose. Ignore the background color of the attached image.
 Style: hand-painted digital illustration for a family storybook RPG, soft cel shading, clean warm dark-brown outlines (not black), strong golden rim light, rich warm colors, a light painterly texture, simple readable shapes that still look good when small. No text, no letters, no logos, no UI, no watermark.
-Subject: an original character for our own game: a big, old goat who is the master astronomer of a starry hilltop observatory in a storybook world, who has watched the stars every night for a hundred years. He looks strong, wise, proud and a little mysterious. Kind at heart, never scary.
-Body: a big, tall goat standing on two legs, with broad shoulders and strong arms. Long cream-white fur, a very long flowing white beard, big curled golden-brown horns.
-Outfit (few and bold): a long deep midnight-blue robe with golden star and moon embroidery, flying around him; a round golden star pendant; small round brass glasses.
-Signature item: one long brass telescope, used like a wizard's staff, with a small golden star at its tip.
-Pose: a dynamic three-quarter view, body twisted, NOT facing straight to the front and NOT symmetrical. He steps forward in a wide, strong stance and swings the long telescope-staff in a wide arc at shoulder height in front of his chest, pointing its tip toward the viewer, his robe and beard whirling with the swing. His free hand is open and raised beside his face, fingers spread.
-Camera: low angle looking up at him, strong foreshortening. His head, the near hand and the tip of the telescope are closest to the viewer and the largest.
-Head: very big and dominant, the head with the horns takes up about 40% of the figure height. Sharp, shining golden-amber eyes behind the round glasses, a confident, wise half-smile with the mouth almost closed.
+Subject: an original character for our own game: an ancient sacred beast inspired by the old Chinese legend of the Hakutaku, a wise, gentle holy creature who knows everything in the world, the master of a starry hilltop observatory. He looks majestic, wise, powerful and a little magical, like a legendary guardian. Kind at heart, never scary.
+Body: a big, noble four-legged holy beast with a goat-like and ox-like shape: a strong, deep chest, sturdy legs with golden hooves, pure white fur shaded with warm cream. A long flowing white beard, big curled golden horns with a tiny glowing golden star at the tip of each horn, and a long flowing mane and tail of deep midnight blue, sprinkled with tiny golden stars like the night sky. On his forehead, one small golden star-shaped mark (no extra eyes anywhere).
+Gear (few and bold): small round brass glasses on his nose; a small brass telescope hanging from a cord around his neck.
+Pose: a dynamic three-quarter view, NOT facing straight to the front and NOT symmetrical. He rears up proudly on his hind legs, front legs raised and bent, his starry mane and tail streaming in the wind, his head turned toward the viewer.
+Camera: low angle looking up at him, strong foreshortening, so he looks big and mighty. His head and chest are closest to the viewer and the largest.
+Head: very big and dominant, the head with the horns takes up about 40% of the figure height. Wise, shining golden-amber eyes behind the round glasses look straight at the viewer, a calm, confident half-smile with the mouth closed.
 Strength level: the guardian of the eighth area of a sixteen-area adventure, clearly mightier and more imposing than the raccoon in the attached image.
-Overall silhouette: a strong diagonal shape, about as wide as it is tall (no wider than 1.15 times its height). The head, the face, the hands and the telescope are all in the upper two thirds of the figure; the bottom third is only his legs, feet and the hem of the robe. Nothing is raised higher than the tips of his horns. The whole character is inside the image, with a little empty space around it. Square 1:1 image.
-Do not use any green, lime or yellow-green colors on the character or its gear (blue, gold, white and warm colors are fine), and keep the edges clean with no green glow.
-Background: one flat, solid, pure green color (#00FF00) only, the same color right up to the edges of the character. No glow or halo around the character, no gradient, no floor, no cast shadow, no stars, no sparkles, no effects, no other objects.
-Give me 4 different versions of this picture, each with a slightly different pose and camera angle.
+Overall silhouette: about as wide as it is tall (no wider than 1.15 times its height). The head, the face, the horns and the raised front legs are all in the upper two thirds of the figure; the bottom third is only his hind legs and the tail. The whole character is inside the image, with a little empty space around it. Square 1:1 image.
+Do not use any green, lime or yellow-green colors on the character (blue, gold, white and warm colors are fine), and keep the edges clean with no green glow.
+Background: one flat, solid, pure green color (#00FF00) only, the same color right up to the edges of the character. No glow or halo around the character, no gradient, no floor, no clouds, no cast shadow, no loose stars or sparkles in the background, no effects, no other objects.
+Make one single picture of one character, not a grid of several versions.
 ```
+
+**採用した絵の作り方（2026-12-17）**：上の文で作ると、後ろ足で立ち上がる白いヤギに紺のたてがみ、という絵になり、「服を着て神聖な感じがもっと欲しい」（いそ）。同じチャットの続きで、①衣装と飾りを足す文（紺に金の星と月の刺しゅうの肩掛けと金の房・星の形の金の胸飾り・角の金の輪・足の金の雲の模様・毛の金の巻き模様。光の輪なし）を送り、続けて いそが日本語で次の2つを送った：「・額の星無くして ・前足は降ろして、神聖、神々しいようなポーズを複数パターン検討して欲しい」「もっと大幅に構図は変えて。4パターン作って。」。その中の、正面を向いて伏せた姿を採った（`tenmon.jpg`。幅÷高さ 1.03）。**分かったこと**：同じチャットでも「構図を大幅に変えて、4パターン」と頼むと、ポーズが変わった。神獣らしさは、衣装・金の飾り・雲の模様で出る。
 
 **目を閉じた絵**：選んだ1枚を、同じチャットの続きで添付し直して、次を貼る。保存名は `tenmon-blink`。
 

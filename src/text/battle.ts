@@ -206,4 +206,12 @@ export const BOSS_SWEEP: Readonly<
     warn: t('bubble', '<monster>が ハンマーを {高|たか}く {振|ふ}り{上|あ}げた！'),
     attack: t('bubble', '<monster>の ハンマー {連打|れんだ}！'),
   },
+  // テンモン（M27。星図の巻物と望遠鏡。絵はまだ無いので、roster の見た目から仮に。絵が届いたら照らす）
+  tenmon: {
+    warn: t(
+      'bubble',
+      '<monster>が {星図|せいず}の {巻物|まきもの}を {大|おお}きく {広|ひろ}げた！',
+    ),
+    attack: t('bubble', '<monster>の {流|なが}れ{星|ぼし}の {雨|あめ}！'),
+  },
 }

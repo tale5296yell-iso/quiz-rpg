@@ -51,6 +51,13 @@
   --st-num: #d8a040;
   --st-sub: #ffe8c8;
 }
+/* 星の天文台：夜空の紺と、星の金（M27。窓の絵が届いたら、絵の色に合わせて直す） */
+.stage-screen.st-observatory {
+  --st-card: #161c40;
+  --st-shade: 4 6 22;
+  --st-num: #e2c25a;
+  --st-sub: #e4e8ff;
+}
 .stage-body {
   position: relative;
   z-index: 1;

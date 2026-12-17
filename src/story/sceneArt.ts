@@ -2,6 +2,7 @@
 // 届くまでは url を null にして、代わりの絵（stand：届いている物語の絵など）で出す。
 // 絵が届いたら：content/art/manifest.json の story に足して `pnpm art <名前>` → ここで import して url に入れる。
 
+import factoryLair from '../assets/art/backdrops/factory-lair.webp'
 import snowLair from '../assets/art/backdrops/snow-lair.webp'
 import type { StoryArt, StoryView, StoryWho } from '../text/story.ts'
 import p1 from './assets/prologue-1.webp'
@@ -82,6 +83,10 @@ export const STORY_ART: Readonly<Record<StoryArt, StoryPicture>> = {
   festivalLantern: { url: festivalLantern },
   // 左の古い札の端が絵の左から 約7.5% にあるので、狭い画面で切れないよう左寄りを残す
   festivalTags: { url: festivalTags, focusX: 30 },
+  // 絵が届くまでは、ぬしのすみか（工房）の背景で出す
+  factoryPasting: { url: null, stand: factoryLair },
+  // 朝の工房は、ぬしのすみかの背景をそのまま使う（高い木の天井・作業台・丸窓）
+  factoryWorkshop: { url: factoryLair },
   // 7章（M26。docs/art/v1.0/story-scenes-ch7.md）
   factoryBox: { url: factoryBox },
 }

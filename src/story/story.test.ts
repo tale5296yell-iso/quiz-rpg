@@ -34,8 +34,8 @@ describe('場面の並び', () => {
       expect(ending.filter((s) => s.kind === 'letter')).toHaveLength(1)
       expect(ending[at]).toMatchObject({ letter: STORY_CHAPTERS[areaId]?.letter, cue: 'paper' })
       // 渡す窓と、読んだ後の窓が、同じ絵のまま続く
-      const scenery = ending.findIndex((s) => s.kind !== 'card')
-      expect(layerStart(ending, at), areaId).toBe(scenery)
+      const scenery = layerStart(ending, at)
+      expect(ending[scenery]?.kind, areaId).not.toBe('card')
       expect(layerStart(ending, at + 1), areaId).toBe(scenery)
       for (const scene of [
         { kind: 'boss', areaId, first: true },

@@ -70,38 +70,33 @@ Background: one flat, solid, pure blue color (#0050FF) only, everywhere around a
 After you finish this image, also give me a second image: an edit of that exact same image where only the eyes are closed naturally, as in a quick blink, with relaxed, neutral eyelids that follow the shape of the open eyes (eyebrows and mouth unchanged; not smiling curved eyes, not squeezed shut). Everything else in the second image (characters, poses, sizes, positions, colors, background) must stay exactly the same as the first.
 ```
 
-## 2. ぬし（4枚1組）
+## 2. ぬし：タクミン（`takumin`・`takumin-blink`）
 
-### 2-1. タクミン（`takumin`・`takumin-blink`）
+**書き直した（2026-12-17）**：前の文は「正面で両腕を上げて持ち物を掲げる」形（エリア4〜6 で「躍動感がない」と描き直しになった形）だったので、[boss-04-06-redraw.md](boss-04-06-redraw.md) の 6章（エイゴン・シシオウがうまくいった理由）に合わせて書き直した：ひと目で分かる形の動物（アライグマの目のまわりの黒い模様・しま模様の尾）、役の衣装は少なく大きく（革の前掛け・工具ベルト・額のゴーグル）、振り回す目印の道具が1つ（歯車の頭の大きな真ちゅうのハンマー）、得意なことをしている瞬間・斜め・低いカメラ・手前を大きく。物語（story.md 7章）では「父の道具を何でも直した職人。小箱を作る」だが、物語の場面は入れない（いその指摘 2026-12-13）。**腕のない絵とやられた顔は作らない**（README の頭、boss-04-06-redraw.md）。2枚（ふつう・目閉じ）。
 
-**新しいチャット**で、見本に `content/art/raw/kumagon.jpg`（クマゴン） を添付する。2枚出たら1枚目を `takumin`、2枚目を `takumin-blink` で保存する。
-
-```
-Use the attached image ONLY as a reference for the drawing style (outline, shading, colors, level of detail). The character must be completely different from the attached one: do not copy its body shape, pose, framing or composition. The design is original.
-Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
-The guardian (boss monster) of a friendly clockwork factory: the master craftsman of the clockwork factory, who could fix any tool and makes little puzzle boxes. A big, nimble raccoon with gray-brown fur, a black mask pattern, a ringed tail and very skillful hands, a proud, clever grin.
-Outfit and gear: brass goggles on its forehead, a thick brown leather apron covering the chest and belly, a leather tool belt full of tools, copper arm bands. The upper body is fully clothed (no bare chest or belly).
-Pose: standing tall on its hind legs, body turned three-quarters to the left, a big hammer raised high in one hand and a big brass wrench raised high in the other, ready to build something amazing. Both arms are clearly away from the body, with blue background visible between the arms and the body.
-Strength level: this is the guardian of the seventh area of a sixteen-area adventure, so it looks bigger, more impressive and more powerful than the guardian of the area before, and clearly bigger and more imposing than every small monster of its own area. Still friendly for kids, never scary. Its hands look clever and able to hold tools.
-Do not use any blue, cyan or purple colors on the character or its gear. Full body, centered, about 85% of the image height, with empty space around it. Square 1:1 image.
-Background: one flat, solid, pure blue color (#0050FF) only. No gradient, no floor, no cast shadow, no other objects.
-After you finish this image, also give me a second image: an edit of that exact same image where only the eyes are closed naturally, as in a quick blink, with relaxed, neutral eyelids that follow the shape of the open eyes (eyebrows and mouth unchanged; not smiling curved eyes, not squeezed shut). Everything else in the second image (character, pose, size, position, colors, background) must stay exactly the same as the first.
-```
-
-### 2-2. 腕のない絵（`takumin-noarms`）
-
-同じチャットの続きで、**2-1 の1枚目（目を開けた絵）を添付**する。
+**新しいチャット**で、見本に `content/art/raw/mikeondo-v2.jpg`（エリア6のぬし。画風と強さの見本）1枚を添付する。4枚出たら、いそが1枚を選ぶ。
 
 ```
-Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors and the same flat blue background. Remove only the two raised arms completely (from the shoulders), together with the hammer and the wrench, and fill the shoulders and the sides of the body naturally, as if those arms were not there. Everything else (the face, the goggles, the apron, the tool belt, the tail and the legs) stays exactly as it is. Do not move, redraw or add anything else.
+Use the attached image ONLY as a reference for the drawing style, the line quality, the shading and the dynamic energy. Draw a completely different character: do NOT copy the cat, its clothes or its pose.
+Style: hand-painted digital illustration for a fantasy RPG, soft cel shading, clean warm dark-brown outlines (not black), strong golden rim light, rich warm colors, a light painterly texture, simple readable shapes that still look good when small. No text, no letters, no logos, no UI, no watermark.
+Subject: a big raccoon, the legendary master craftsman of a friendly clockwork factory, who can fix any tool and build any machine. He must look COOL, powerful, clever and proud, like the main boss on the cover of an adventure game. Kind at heart, never scary.
+Body: a big, strong raccoon standing on two legs, with broad shoulders, thick strong arms and very skillful hands with five nimble fingers. Gray-brown fur, the clear black mask pattern around the eyes, a big bushy tail with dark rings.
+Outfit (few and bold): a thick brown leather work apron covering the chest and belly, a leather tool belt with a few big tools, brass goggles pushed up on the forehead, copper arm bands, rolled-up sleeves of a cream work shirt. The upper body is clothed.
+Signature item: one huge brass hammer with a head shaped like a big gear, on a long wooden handle.
+Pose: a dynamic three-quarter view, body twisted, NOT facing straight to the front and NOT symmetrical. He leaps forward in a low, wide stance, one knee bent deep in front, and swings the huge gear hammer down across his body in a wide, powerful arc, his ringed tail whirling behind him, the apron flying. His free hand is open in front of his chest, fingers spread, ready to catch the next tool.
+Camera: low angle looking up at him, strong foreshortening. His head, the near hand and the gear hammer head are closest to the viewer and the largest.
+Head: big and dominant, the head takes up about 40% of the figure height. Sharp, shining dark eyes inside the black mask, one eyebrow raised, a confident, clever half-smile with the mouth almost closed, ears upright.
+Strength level: the guardian of the seventh area of a sixteen-area adventure, clearly mightier and more imposing than the dazzling cat in the attached image.
+Overall silhouette: a strong diagonal shape, about as wide as it is tall (no wider than 1.15 times its height). The head, the face, the hands and the hammer head are in the upper two thirds of the figure; nothing is raised higher than the top of his ears. The whole character is inside the image, with a little empty space around it. Square 1:1 image.
+Do not use any blue, cyan or purple colors on the character or its gear; shade white or cream parts with warm cream and warm gray, never with blue.
+Background: one flat, solid, pure blue color (#0050FF) only, the same color right up to the edges of the character. No glow or halo around the character, no gradient, no floor, no cast shadow, no dust, no sparks, no effects, no other objects.
+Give me 4 different versions of this picture, each with a slightly different pose and camera angle.
 ```
 
-### 2-3. やられた顔（`takumin-defeated`）
-
-同じチャットの続きで、**2-1 の1枚目を添付**する。全ぬし共通の文（「負けたー」と目をぎゅっとつぶった顔。汗は白）。
+**目を閉じた絵**：選んだ1枚を、同じチャットの続きで添付し直して、次を貼る。保存名は `takumin-blink`。
 
 ```
-Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors, all of its clothes, items and accessories and the same flat blue background. Change only the face: a classic "I lost!" defeated face: both eyes squeezed tightly shut (drawn as simple curved lines), eyebrows tilted up in a troubled way, mouth open in a wobbly, frustrated "aww" shape. It looks like it lost a fair match: not hurt, not crying, not scary, and no swirly eyes. Add one small sweat drop on the forehead, drawn in pure white (not light blue, not blue). Do not move, redraw or add anything else.
+Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors and the same flat blue background. Change only the eyes: close them naturally, as in a quick blink, with relaxed, neutral eyelids that follow the shape of the open eyes. Keep the eyebrows, the mouth and the rest of the face exactly as they are. Not smiling curved eyes, not squeezed shut. Do not move, redraw or add anything else.
 ```
 
 ## 3. レア：オルゴリ（`rare-factory`・`rare-factory-blink`）

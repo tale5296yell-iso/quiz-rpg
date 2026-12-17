@@ -8,6 +8,7 @@
 | 順 | 絵 | 使う所 | 保存名 | 添付する見本 |
 |---|---|---|---|---|
 | 1 | L 似顔絵の灯籠（夜の祭り） | 6章の終わり（手紙を読む） | `story-festival-lantern` | `field-festival-4.jpg`（場所と画風）・`story-face-father.png`・`story-face-mother.png`（似顔絵の2人の顔の見本） |
+| 2 | T 軒下の2枚の札（祭りの次の朝） | 6章の終わりの出発（M26。いその指摘で足した） | `story-festival-tags` | `field-festival-1.jpg`（場所と画風） |
 
 ## 1. L 似顔絵の灯籠（`story-festival-lantern`）
 
@@ -67,3 +68,52 @@ Edit the attached image. Keep the same scene, composition, colors and style. Onl
 
 - `content/art/manifest.json` の story に足して `pnpm art story-festival-lantern` → `src/story/sceneArt.ts` で import して `festivalLantern` の `url` に入れる
 - 6章の終わりの窓の文（`src/text/story.ts` の `festival.ending`）を全部読み、文が言う物（灯籠・若い2人の似顔絵・夜・石段）が絵にあるかを1つずつ照らし直す。似顔絵の2人が、プロローグの父と母の顔と同じ人に見えるか（若いころとして）も見る
+
+## 2. T 軒下の2枚の札（`story-festival-tags`。M26 で足した）
+
+6章の終わりの出発。祭りの次の朝、町の入り口の古い店の**軒下**に、旅の人が一言を書いて下げていく**木の札**がたくさん下がっている（町の習わし）。その中に、日に焼けた**古い札**（お父さんの札）と、その隣に下げたばかりの**白い新しい札**（いその札）が並んでいる。いそは、この絵の上でミケオンドと話してから町を出る。**主役は、並んで下がる古い札と新しい札の2枚**。
+
+この窓で文が言う物（絵に必ず入れる物）：
+
+| 文 | 絵に要る物 |
+|---|---|
+| 次の 朝・片付けが 始まって いる | 朝の光。ちょうちんの一部が下ろされかけている、くらいでよい（人は描かない） |
+| 白い 木の 札・大きな 字で 書いた | 新しい白木の札（字は描かない。字の形も描かない） |
+| お父さんの 古い 札の 隣に 下げた | 日に焼けた古い札のすぐ隣に、新しい白い札。2枚とも ひもで軒下に下がる |
+| 鳥居を くぐり（次の暗い画面） | 奥に、道1と同じ赤い鳥居が小さく見えてもよい |
+
+**2枚の札は、上から3分の2までに入れる**（下の3分の1は文の窓で隠れる）。ミケオンドは絵の上に立つので、**絵には描かない**。
+
+描かない物：人・動物（ミケオンド・いそ・町の人）、字（札にも、のれんにも）。
+
+```
+Create one finished full-page illustration for a picture book. Portrait 9:16.
+
+REFERENCES
+Image 1 = the drawing style to match exactly (hand-painted storybook look, warm dark-brown outlines, soft cel shading, light painterly texture) and the place: the entrance of a small Japanese festival town on a hill, with a red torii gate, old wooden shop houses and paper lanterns under the eaves.
+
+THE MOMENT
+Early morning, the day after the festival. Under the eaves of an old wooden shop at the town entrance, many small wooden name tags hang on short strings in a row. This is a town custom: travelers write a few words on a tag and hang it here. In front of us, two tags hang side by side: one is old, sun-bleached and weathered, slightly gray; right next to it hangs a brand-new tag of fresh white wood, still bright. They are the main subject.
+
+CAMERA
+Eye level, close to the eaves, looking slightly up at the row of tags, the two tags large and clear in the upper part of the image.
+
+DETAILS
+The other tags around them are smaller and softly out of focus. A few paper lanterns under the eaves, one of them half taken down. In the far background, small and soft, the red torii gate and the morning street. A clear morning sky.
+
+LIGHT AND COLOR
+Fresh, gentle morning light with warm sunshine on the new white tag. Calm and quiet after the festival.
+
+MOOD
+Warm and a little moving: an old tag and a new tag, side by side.
+
+COMPOSITION
+The two tags are in the upper two thirds of the image (they must not reach into the bottom third) and at least 12 percent away from the left and right edges. The bottom third is only the calm, softly lit wooden wall and street, because a text box will cover it.
+
+No people, no animals, no letters, no writing or marks of writing on any tag, lantern or sign, no insects.
+```
+
+### 絵が届いたら
+
+- `content/art/manifest.json` の story に足して `pnpm art story-festival-tags` → `src/story/sceneArt.ts` で import して `festivalTags` の `url` に入れる（今は道1の絵 `festival-field-1` を代わりに出している）
+- 6章の終わりの出発の窓（`src/text/story.ts` の `festival.ending` の最後の3つの場面）を読み、文が言う物（朝・古い札と新しい白い札が並んで下がる・軒下）が絵にあるかを照らす

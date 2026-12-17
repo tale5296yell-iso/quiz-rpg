@@ -1,4 +1,4 @@
-# 物語の7章（からくり工場）に足す絵 1枚の指示文（M26）
+# 物語の7章（からくり工場）に足す絵 2枚の指示文（M26）
 
 - 形と決まりは [story-scenes.md](story-scenes.md) と同じ（9:16 縦長、下の3分の1は会話の窓のために静かに、大事な物は左右の端から1割より内側・上から65%より上、虫なし、いそは描かない、父の顔は見せない）。指示文の書き方も同じ文書の「指示文の書き方」に従う
 - **新しいチャット**で作る。添付する見本は `content/art/raw/` にある
@@ -9,6 +9,7 @@
 | 順 | 絵 | 使う所 | 保存名 | 添付する見本 |
 |---|---|---|---|---|
 | 1 | B 作業台の上の からくりの小箱 | 7章の終わり（地図を はめる・手紙を読む） | `story-factory-box` | `bg-battle-factory-lair.jpg`（場所と画風）・`story-map-night.jpg`（地図の切れはしの画風） |
+| 2 | P 地図を板に貼る手元 | 7章の終わり（小箱の絵の前。暗い画面が続きすぎないように、いその指摘 2026-12-17） | `story-factory-pasting` | `bg-battle-factory-lair.jpg`（場所と画風）・`story-map-night-2.jpg`（地図の画風） |
 
 ## 1. B からくりの小箱（`story-factory-box`）
 
@@ -66,6 +67,59 @@ The box with its whole lid is in the upper two thirds of the image (it must not 
 No people, no hands, no animals, no letters, no writing, no keyhole, no insects.
 ```
 
+## 2. P 地図を板に貼る手元（`story-factory-pasting`。いその指摘で足した）
+
+7章の終わり、小箱の絵の前。紙の地図のままでは旅の間に擦り切れると、タクミン（アライグマの年を取った職人）が、薄い木の板を16枚出して、いその地図を1枚ずつ、手早く板に貼っていく。昼の工房、丸窓から明るい日が差している。主役は**職人の手と、板に貼られていく地図**。
+
+この窓で文が言う物（絵に必ず入れる物）：
+
+| 文 | 絵に要る物 |
+|---|---|
+| 紙の地図（ここまでに もらった物） | 色の付いた絵地図の切れはし（`story-map-night.jpg` の画風。字なし）が、作業台に数枚 |
+| 木の板 16枚、地図を1枚ずつ手早く貼る | 薄い四角い木の板の束。何枚かは もう地図が貼ってある。職人の手が、刷毛で のりを塗った板に地図を押さえている |
+| 余りの板と のり | のりの小さな壺と刷毛 |
+| 丸窓から 明るい日 | 奥に歯車の丸窓（外は青空）、手元に日が当たる |
+
+板は、小箱のくぼみ（横2：縦1）と同じ**横長の四角**にする。小箱は描かない（小箱の絵は、はまった後の1枚だけにする。いその決定 2026-12-17）。
+
+**手は描かない**（2026-12-17、1回目の絵：アライグマの手が爪の長いリアルな獣の手で怖く、地図の板も1枚が大きすぎた。手と体を外し、作業の途中の作業台だけにした）。板は**はがきより小さい**大きさにし、作業台に たくさん並ぶ数で、大きさを伝える。添付は見本の1・2枚目だけ（`takumin.jpg` は添付しない）。
+
+```
+Create one finished full-page illustration for a picture book. Portrait 9:16.
+
+REFERENCES
+Image 1 = the drawing style to match exactly (hand-painted storybook look, warm dark-brown outlines, soft cel shading, light painterly texture) and the place: the great workshop of a master craftsman in a friendly clockwork factory, with a big wooden workbench and a round gear-shaped window.
+Image 2 = the style of the map pieces: a colorful old adventure map, hand-painted.
+
+THE MOMENT
+Daytime in the workshop. A craftsman has just been gluing small map pieces onto small wooden tiles, and stepped away for a moment. We see his work in progress on the big wooden workbench. No one is in the picture.
+
+THE TILES (IMPORTANT: SMALL)
+Each tile is small and thin, smaller than a postcard, about twice as wide as it is tall. All tiles are the same size.
+- In the middle of the bench, seven finished tiles lie neatly in a row or a small grid. Each has a small piece of the colorful map glued on it (bits of coastline, paths, little mountains, forests and rivers), so together they look like parts of one big map.
+- Next to them, a neat stack of about nine blank tiles.
+- One more tile lies alone in front, half done: a map piece placed on it, one corner still curled up.
+- A small pot of glue with a flat brush, a small bone folder for smoothing paper, and a few paper scraps.
+The glue pot is about as wide as one tile, so the tiles look small.
+
+CAMERA
+Seen from slightly above, a little away from the bench, so many tiles and the whole arrangement are visible at once.
+
+BACKGROUND
+Soft and out of focus: a few tools on the wall, shelves, and the big round gear-shaped window with blue sky outside.
+
+LIGHT AND COLOR
+Bright, warm daylight from the round window falls across the tiles. Calm and warm.
+
+MOOD
+Careful, skilled work; quiet kindness.
+
+COMPOSITION
+The tiles and the glue pot are in the upper two thirds of the image (they must not reach into the bottom third) and at least 12 percent away from the left and right edges. The bottom third is only the calm wooden surface of the workbench, because a text box will cover it.
+
+No people, no hands, no animals, no box, no letters, no writing, no insects.
+```
+
 ## 直すときの文（同じチャットで）
 
 ```
@@ -73,6 +127,8 @@ Edit the attached image. Keep the same scene, composition, colors and style. Onl
 ```
 
 ## 絵が届いたら
+
+- 2（`story-factory-pasting`）：`content/art/manifest.json` の story に足して `pnpm art story-factory-pasting` → `src/story/sceneArt.ts` で import して `factoryPasting` の `url` に入れる（2026-12-17 に取り込んだ。3回目の絵：小箱の絵を見本に付けて板を横長・1枚に1つの土地にし、手前の板の地図を外して7枚にした）。窓の文（待て。紙の ままじゃ 〜 丸窓から 明るい 日）と照らす
 
 - `content/art/manifest.json` の story に足して `pnpm art story-factory-box` → `src/story/sceneArt.ts` に足す
 - ふたが 2列×8段 で、細長すぎず小箱に見えるかを、いそに見てもらう（いその気がかり 2026-12-17：「相当細長くなるのが気になる」）

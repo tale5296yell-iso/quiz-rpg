@@ -34,8 +34,8 @@ describe('場面の並び', () => {
       expect(ending.filter((s) => s.kind === 'letter')).toHaveLength(1)
       expect(ending[at]).toMatchObject({ letter: STORY_CHAPTERS[areaId]?.letter, cue: 'paper' })
       // 渡す窓と、読んだ後の窓が、同じ絵のまま続く
-      const scenery = ending.findIndex((s) => s.kind !== 'card')
-      expect(layerStart(ending, at), areaId).toBe(scenery)
+      const scenery = layerStart(ending, at)
+      expect(ending[scenery]?.kind, areaId).not.toBe('card')
       expect(layerStart(ending, at + 1), areaId).toBe(scenery)
       for (const scene of [
         { kind: 'boss', areaId, first: true },
@@ -113,7 +113,7 @@ describe('場面の並び', () => {
     expect(canSkip({ kind: 'boss', areaId: 'forest', first: false })).toBe(false)
   })
   it('文のない場面（まだ作っていないエリア・足りないステージ）は空', () => {
-    expect(sceneSteps({ kind: 'entry', areaId: 'factory' })).toEqual([])
+    expect(sceneSteps({ kind: 'entry', areaId: 'not-yet' })).toEqual([])
     expect(sceneSteps({ kind: 'road', areaId: 'forest', stageIndex: 99 })).toEqual([])
   })
 })
@@ -196,17 +196,20 @@ describe('音と光', () => {
     const white = steps.findIndex((s) => s.kind === 'still' && s.veil === 'white')
     expect(steps[white + 1]?.kind).toBe('card')
     // 前のエリアのぬしの見送りは、次の章の入り口でなく、この章の終わりに出す（いその提案 2026-12-16）。
-    // まだ次の章がない最後の章は、色に消えて終わる
+    // まだ次の章がない最後の章は、色に消えて終わってもよい（7章は、8章の前に出発を置いた。M26）
     const ids = Object.keys(STORY_CHAPTERS)
     for (const [i, areaId] of ids.entries()) {
       const ending = sceneSteps({ kind: 'ending', areaId })
-      if (i === ids.length - 1) {
-        expect(ending.at(-1), areaId).toMatchObject({ kind: 'still' })
-        continue
-      }
-      const firstCard = ending.findLastIndex((s) => s.kind !== 'card') + 1
-      expect(ending[firstCard - 1], areaId).toMatchObject({ kind: 'still' })
-      expect(ending.slice(firstCard).length, areaId).toBeGreaterThan(0)
+      if (i === ids.length - 1 && ending.at(-1)?.kind === 'still') continue
+      // 出発は、色に消えた後の暗い画面で始まり、暗い画面で終わる（途中に1枚絵の場面を挟んでもよい。6章の札。M26）
+      const fade = ending.findIndex((s) => s.kind === 'still' && s.veil !== undefined)
+      const from = fade >= 0 ? fade : ending.findLastIndex((s) => s.kind !== 'card')
+      expect(ending[from], areaId).toMatchObject({ kind: 'still' })
+      expect(
+        ending.slice(from + 1).some((s) => s.kind === 'card'),
+        areaId,
+      ).toBe(true)
+      expect(ending.at(-1)?.kind, areaId).toBe('card')
     }
   })
   it('1回だけの音は、その場面の はじめの1つだけ', () => {
@@ -314,6 +317,46 @@ describe('道に立っているモンスター（onStage）', () => {
     }
     const steps = [say('kabaron'), drawing, say('narration'), say('iso')]
     expect(steps.map((_, i) => onStage(steps, i))).toEqual(['kabaron', null, 'kabaron', 'kabaron'])
+  })
+  it('立つ印（enters）のある窓から、まだ話していない子が立つ。次の子が話すと替わる', () => {
+    const enter: SceneStep = {
+      kind: 'talk',
+      line: { who: 'narration', text: 'あ', enters: 'takumin' },
+      art: null,
+    }
+    const steps = [say('narration'), enter, say('iso'), say('takumin'), say('hasamin')]
+    expect(steps.map((_, i) => onStage(steps, i))).toEqual([
+      null,
+      'takumin',
+      'takumin',
+      'takumin',
+      'hasamin',
+    ])
+  })
+  it('7章の ぬしの前：姿を書く地の文の窓から、話すまでの窓も タクミンが立っている（M26）', () => {
+    const steps = sceneSteps({ kind: 'boss', areaId: 'factory', first: true })
+    const at = steps.findIndex((s) => s.kind === 'talk' && s.line.enters === 'takumin')
+    const talks = steps.findIndex((s) => s.kind === 'talk' && s.line.who === 'takumin')
+    expect(at).toBeGreaterThan(0)
+    expect(talks).toBeGreaterThan(at)
+    for (let i = 0; i < at; i++) expect(onStage(steps, i), `${i}`).toBeNull()
+    for (let i = at; i <= talks; i++) expect(onStage(steps, i), `${i}`).toBe('takumin')
+  })
+  it('立つ印は 7章の ぬしの前だけ（ほかの章の見え方は変わらない）', () => {
+    const marked = Object.entries(STORY_CHAPTERS).flatMap(([id, c]) =>
+      [
+        ...c.entry,
+        ...c.road.flat(),
+        ...c.boss,
+        c.bossShort,
+        ...(c.bossAgain === undefined ? [] : [c.bossAgain]),
+        ...c.after,
+        ...c.ending.flatMap((p) => p.lines),
+      ]
+        .filter((l) => l.enters !== undefined)
+        .map((l) => `${id}:${l.enters}`),
+    )
+    expect(marked).toEqual(['factory:takumin'])
   })
   it('4章の ぬしの前：絵を しまう 地の文の窓に、トロピケラが 立っている', () => {
     const steps = sceneSteps({ kind: 'boss', areaId: 'fruit', first: true })

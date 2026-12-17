@@ -3,7 +3,13 @@
 
 import { toPlainText } from '../../../data/furigana.ts'
 import type { ArtCatalog } from '../../../data/schema.ts'
-import type { DisplayMode, GenreId, PreparedKind, Stars } from '../../../game/types.ts'
+import type {
+  CompanionSkillId,
+  DisplayMode,
+  GenreId,
+  PreparedKind,
+  Stars,
+} from '../../../game/types.ts'
 import { STARS } from '../../../game/types.ts'
 import { BATTLE } from '../../../text/battle.ts'
 import { say } from '../../../text/entry.ts'
@@ -62,6 +68,8 @@ type Props = {
     readonly preparedPlus: number | null
     /** ためた子の スキルの段（進化した名前の数を選ぶ。M24 の D3） */
     readonly preparedTier: number
+    /** ためた子の スキル（ほしよみ のように、ため の種類が ほかの技と同じでも、その子の技の名前で出す。M27 の D2） */
+    readonly preparedSkill?: CompanionSkillId | null
     /** ボスが ためている（「つよい こうげきが くる！」。M15 の D2） */
     readonly charging: boolean
     /** 次の敵の番は全体攻撃（「全体攻撃が 来る！」） */
@@ -130,7 +138,7 @@ export function MessageWindow({
           <span className="chip chip-power">
             <Icon name="power" />
             <Ruby
-              text={`${say(companionSkillName(preparedSkillOf(chips.prepared), chips.preparedEvolved, chips.preparedTier))} ${say(BATTLE.memberCharged)}${preparedChipSuffix(chips.preparedLeft, chips.preparedPlus)}`}
+              text={`${say(companionSkillName(chips.preparedSkill ?? preparedSkillOf(chips.prepared), chips.preparedEvolved, chips.preparedTier))} ${say(BATTLE.memberCharged)}${preparedChipSuffix(chips.preparedLeft, chips.preparedPlus)}`}
               mode={mode}
             />
           </span>

@@ -14,6 +14,7 @@ import {
 } from './party.ts'
 import { decideStars, resolveStars } from './questionPicker.ts'
 import { nextInt, type RngState } from './random.ts'
+import { isWeaknessKnown } from './save.ts'
 import { hasWaitingSpells } from './spells.ts'
 import { type CompanionSkillId, type GenreId, STARS, type Stars } from './types.ts'
 
@@ -73,6 +74,7 @@ export function skillStatus(save: Save, companionId: string, ctx: GameContext): 
   switch (skill) {
     case 'double':
     case 'starUp':
+    case 'starRead':
     case 'persistDouble':
     case 'harvest':
     case 'chain':
@@ -88,7 +90,7 @@ export function skillStatus(save: Save, companionId: string, ctx: GameContext): 
     case 'favoriteCall':
     case 'favoriteStar':
       if (!inSelect) return { usable: false, reason: 'phase' }
-      return favoritePlan(run, battle, ctx) === null
+      return favoritePlan(save, run, battle, ctx) === null
         ? { usable: false, reason: 'noEffect' }
         : { usable: true }
     case 'quickRead':
@@ -192,7 +194,8 @@ export function endureNeed(
 /**
  * とくいよび・みちしお で、どの候補をどう変えるか（効き目がなければ null）。
  * - 候補に得意（気絶していない つれている子の誰かの得意）がなければ、得意でない候補の1つを、候補にない得意のジャンルに入れ替える
- *   （みちしお は、入れ替えた候補の★も ＋starBoost）
+ *   （みちしお は、入れ替えた候補の★も ＋starBoost）。分かっている敵の弱点の枠は入れ替えない
+ *   （えらびぼし などで呼んだ弱点を上書きしない。M27 の計画レビュー E1）。入れ替えられる枠が無ければ効き目なし
  * - 候補に もう得意があれば、その中で★の いちばん低い候補の★を ＋starBoost（★5 なら効き目なし）
  * 位置と、入れ替えるジャンルは乱数で決めるので、ここでは「入れ替えるか、上げるか」だけを返す
  */
@@ -200,7 +203,12 @@ type FavoritePlan =
   | { readonly kind: 'replace'; readonly targets: readonly number[]; readonly genres: GenreId[] }
   | { readonly kind: 'boost'; readonly index: number }
 
-function favoritePlan(run: RunState, battle: BattleState, ctx: GameContext): FavoritePlan | null {
+function favoritePlan(
+  save: Save,
+  run: RunState,
+  battle: BattleState,
+  ctx: GameContext,
+): FavoritePlan | null {
   const favorites = activeFavorites(run.members, ctx).filter((g) =>
     ctx.index.availableGenres.includes(g),
   )
@@ -211,7 +219,10 @@ function favoritePlan(run: RunState, battle: BattleState, ctx: GameContext): Fav
     .filter(({ o }) => favorites.includes(o.genre))
   if (inOptions.length === 0) {
     const genres = favorites.filter((g) => !options.some((o) => o.genre === g))
-    const targets = options.map((_o, index) => index)
+    const monster = ctx.index.monsterById.get(battle.monsterId)
+    const weakness =
+      monster !== undefined && isWeaknessKnown(save, monster.id) ? monster.weakness : null
+    const targets = options.flatMap((o, index) => (o.genre === weakness ? [] : [index]))
     return genres.length === 0 || targets.length === 0 ? null : { kind: 'replace', targets, genres }
   }
   const lowest = [...inOptions]
@@ -265,7 +276,7 @@ export function applyFavoriteCall(
   replaceBoost: number,
   ctx: GameContext,
 ): [GenreOption[], RngState] | null {
-  const plan = favoritePlan(run, battle, ctx)
+  const plan = favoritePlan(save, run, battle, ctx)
   if (plan === null) return null
   const options = [...battle.genreOptions]
   let state = rng

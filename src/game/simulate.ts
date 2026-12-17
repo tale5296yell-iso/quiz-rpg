@@ -10,13 +10,14 @@ import { at } from './array.ts'
 import type { GameContext } from './context.ts'
 import { chainBonus, partyAttack } from './damage.ts'
 import { sweepComing } from './enemy.ts'
-import { activeMembers, companionInfo, highestCompanionLevel } from './party.ts'
+import { activeFavorites, activeMembers, companionInfo, highestCompanionLevel } from './party.ts'
 import { nextFloat, nextInt, type RngState, seedRng } from './random.ts'
 import { type ActionBody, step } from './run.ts'
 import { isFavoriteKnown, isHpDanger, isWeaknessKnown, lossStreakOf, newSave } from './save.ts'
 import { skillStatus } from './skills.ts'
 import {
   canCast,
+  erabiboshiGenres,
   healAmount,
   koutaiCandidates,
   lowestOptionStars,
@@ -25,8 +26,11 @@ import {
 import { isStageClearScene, isTrainingClearScene, stageNumber } from './stages.ts'
 import { trainingBlock } from './training.ts'
 import type { GenreId, SpellId, Stars } from './types.ts'
-import { PARTY_SIZE_MAX } from './types.ts'
+import { PARTY_SIZE_MAX, STARS } from './types.ts'
 import { firstWhistleReady, whistleBlock } from './whistle.ts'
+
+/** ★の上限（★を足す ため の記録で、上限で止まった分を数えないため） */
+const MAX_SIM_STARS: number = STARS[STARS.length - 1] ?? 5
 
 /** 笛の行の顔ぶれ：経験値の多い順に3匹（M20 の D12） */
 export function topParty(save: Save): string[] {
@@ -105,6 +109,13 @@ export type SimPolicy = {
    * - none：使わない（からくり工場の値と目安 Lv は スキル8つで出す。計画レビュー G3。使うのは参考の行だけ）
    */
   readonly koutai?: 'fainted' | 'none'
+  /**
+   * えらびぼし（spells が use のときだけ。省略すると none。M27 の D3・D5）
+   * - smart：弱点が分かっていて候補に無ければ弱点を、無ければ（候補に得意が無いとき）つれている子の得意を呼ぶ。
+   *   替えるのは、得意も弱点も合わない枠の★の高いもの（無ければ★の高い枠）
+   * - none：使わない（星の天文台の値と目安 Lv は スキル9つで出す。使うのは参考の行だけ）
+   */
+  readonly erabiboshi?: 'smart' | 'none'
 }
 
 /** ため の上乗せの記録（M25 の D2：おおにぎわい と みのりの うた を比べる参考の行） */
@@ -166,7 +177,12 @@ export type SimResult = {
   /** 笛の行：エリアの途中（ステージ一覧へ戻って）吹いた回数 */
   readonly whistleBlows: number
   /** ため の上乗せ（おおにぎわい・みのりの うた。M25 の D2） */
-  readonly boosts: { readonly oonigiwai: BoostRecord; readonly harvest: BoostRecord }
+  readonly boosts: {
+    readonly oonigiwai: BoostRecord
+    readonly harvest: BoostRecord
+    /** ★を足す ため（ほしあげ・ほしよみ。M27 の D5）：使った回数と、正解で足した★の合計（★5 で止まった分は数えない） */
+    readonly starUp: BoostRecord
+  }
   /** 修行の行（M21 の D8）：修行をした回数、答えた問題の数（ほかの問題の数には入れない）、負けた回数 */
   readonly training: {
     readonly runs: number
@@ -225,6 +241,7 @@ export function simulateArea(params: SimulateParams): SimResult {
     newSave({ id: 'sim', now: 0, name: 'sim', difficulty: 'relaxed', display: 'kanji' })
   const doStep = (action: ActionBody) => {
     const preparedBefore = save.run?.battle?.prepared ?? null
+    const starsBefore = save.run?.battle?.current?.question.stars ?? null
     const next = step(save, { ...action, seq: save.eventSeq }, ctx)
     if (next === save) throw new Error(`sim の行動が無効でした: ${JSON.stringify(action)}`)
     save = params.onStep === undefined ? next : params.onStep(next)
@@ -238,6 +255,16 @@ export function simulateArea(params: SimulateParams): SimResult {
       if (event.type === 'companionSkill') {
         if (event.skill === 'oonigiwai') boosts.oonigiwai.uses += 1
         if (event.skill === 'harvest') boosts.harvest.uses += 1
+        if (event.skill === 'starUp' || event.skill === 'starRead') boosts.starUp.uses += 1
+      }
+      if (
+        event.type === 'playerAttack' &&
+        event.kind === 'starUp' &&
+        preparedBefore !== null &&
+        starsBefore !== null
+      ) {
+        boosts.starUp.bonus +=
+          Math.min(MAX_SIM_STARS, starsBefore + preparedBefore.power) - starsBefore
       }
       if (event.type === 'playerAttack' && preparedBefore !== null) {
         const added = event.hits.length * preparedBefore.power
@@ -272,6 +299,7 @@ export function simulateArea(params: SimulateParams): SimResult {
     attakasupu: 0,
     saabisu: 0,
     koutai: 0,
+    erabiboshi: 0,
   }
   const zakoBattleQuestions: number[] = []
   const questionsByStage: number[] = []
@@ -286,7 +314,11 @@ export function simulateArea(params: SimulateParams): SimResult {
   let cleared = false
   let whistleBlows = 0
   const training = { runs: 0, questions: 0, losses: 0 }
-  const boosts = { oonigiwai: { uses: 0, bonus: 0 }, harvest: { uses: 0, bonus: 0 } }
+  const boosts = {
+    oonigiwai: { uses: 0, bonus: 0 },
+    harvest: { uses: 0, bonus: 0 },
+    starUp: { uses: 0, bonus: 0 },
+  }
 
   const level = () => highestCompanionLevel(save, balance) ?? 1
   const areaOf = () => {
@@ -319,6 +351,37 @@ export function simulateArea(params: SimulateParams): SimResult {
     if (out === undefined || incoming === undefined) return false
     doStep({ type: 'castSpell', spell: 'koutai', out, in: incoming })
     spellsCast.koutai += 1
+    return true
+  }
+  /**
+   * えらびぼし（M27 の D5）：弱点が分かっていて候補に無ければ弱点、無ければ（候補に得意が無いとき）つれている子の得意を呼ぶ。
+   * 替えるのは、得意も弱点も合わない枠の★の高いもの（無ければ★の高い枠）
+   */
+  const tryErabiboshi = (monster: Monster): boolean => {
+    if (policy.spells !== 'use' || (policy.erabiboshi ?? 'none') !== 'smart') return false
+    const run = save.run
+    const battle = run?.battle
+    if (run === null || run === undefined || battle === null || battle === undefined) return false
+    if (!canCast(save, 'erabiboshi', ctx)) return false
+    const callable = erabiboshiGenres(save, ctx)
+    const options = battle.genreOptions
+    const weakness = isWeaknessKnown(save, monster.id) ? monster.weakness : null
+    const favorites = activeFavorites(run.members, ctx)
+    const target =
+      weakness !== null && callable.includes(weakness)
+        ? weakness
+        : options.some((o) => favorites.includes(o.genre))
+          ? undefined
+          : callable.find((g) => favorites.includes(g))
+    if (target === undefined) return false
+    const ranked = options
+      .map((o, index) => ({ o, index }))
+      .sort((a, b) => (b.o.stars ?? 0) - (a.o.stars ?? 0))
+    const slot =
+      ranked.find(({ o }) => o.genre !== weakness && !favorites.includes(o.genre)) ?? ranked[0]
+    if (slot === undefined) return false
+    doStep({ type: 'castSpell', spell: 'erabiboshi', index: slot.index, genre: target })
+    spellsCast.erabiboshi += 1
     return true
   }
   const preparedNow = () => save.run?.battle?.prepared ?? null
@@ -410,6 +473,8 @@ export function simulateArea(params: SimulateParams): SimResult {
         if (policy.spells === 'use' && cast('attakasupu')) continue
         // こうたい（M26 の D3）：気絶した子がいれば、連れていない子と入れ替える（参考の行だけ）
         if (tryKoutai()) continue
+        // えらびぼし（M27 の D3）：弱点か得意を呼ぶ（参考の行だけ）
+        if (tryErabiboshi(monster)) continue
         // よびなおし（M15 の D1）
         const reroll = policy.spells === 'use' ? (policy.reroll ?? 'none') : 'none'
         if (reroll !== 'none') {

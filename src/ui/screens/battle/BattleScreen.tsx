@@ -10,6 +10,7 @@ import { tapAdvances } from '../../effects/tapAnywhere.ts'
 import { isFieldCue } from '../../effects/timeline.ts'
 import { backdropUrl, battleBackdrop } from '../../view/artView.ts'
 import { battleView, preparedPlusOf } from '../../view/battleView.ts'
+import { erabiboshiPickerView } from '../../view/erabiboshiView.ts'
 import { battleFieldScene } from '../../view/fieldView.ts'
 import { koutaiPickerView } from '../../view/koutaiView.ts'
 import { nextCard } from '../../view/nextCard.ts'
@@ -31,6 +32,7 @@ import { ScreenFx } from './BattleFx.tsx'
 import { BattleScene } from './BattleScene.tsx'
 import { BossWin } from './BossWin.tsx'
 import { CommandGrid } from './CommandGrid.tsx'
+import { ErabiboshiPicker } from './ErabiboshiPicker.tsx'
 import { KoutaiPicker } from './KoutaiPicker.tsx'
 import { MessageWindow, type ResultCarry } from './MessageWindow.tsx'
 import { NextCard } from './NextCard.tsx'
@@ -64,6 +66,11 @@ export function BattleScreen(props: PlayProps) {
   const [koutaiOpen, setKoutaiOpen] = useState<{
     readonly seq: number
     readonly out: string | null
+  } | null>(null)
+  // えらびぼし の選ぶ窓（M27 の D3）。index は1段目で選んだ枠（null なら1段目）。行動が進んだら閉じる
+  const [erabiOpen, setErabiOpen] = useState<{
+    readonly seq: number
+    readonly index: number | null
   } | null>(null)
   const seq = save.eventSeq
   const playing = cue !== null
@@ -147,7 +154,11 @@ export function BattleScreen(props: PlayProps) {
     koutaiOpen !== null && koutaiOpen.seq === seq && !playing
       ? koutaiPickerView(save, koutaiOpen.out, ctx)
       : null
-  const sheetOpen = state.spellMenuOpen && !playing && koutai === null
+  const erabi =
+    erabiOpen !== null && erabiOpen.seq === seq && !playing
+      ? erabiboshiPickerView(save, erabiOpen.index, ctx)
+      : null
+  const sheetOpen = state.spellMenuOpen && !playing && koutai === null && erabi === null
   const member =
     memberOpen !== null && memberOpen.seq === seq && !playing
       ? (view.members.find((m) => m.id === memberOpen.id) ?? null)
@@ -344,10 +355,13 @@ export function BattleScreen(props: PlayProps) {
                     spell === 'koutai'
                       ? // こうたい は、だれと だれを入れ替えるかを選んでから送る（M26 の D3）
                         guard(() => setKoutaiOpen({ seq, out: null }))
-                      : guard(
-                          () => sendGame(dispatch, save, [{ type: 'castSpell', spell }], 'menu'),
-                          { silent: true },
-                        )
+                      : spell === 'erabiboshi'
+                        ? // えらびぼし は、どの枠を どの ジャンルに替えるかを選んでから送る（M27 の D3）
+                          guard(() => setErabiOpen({ seq, index: null }))
+                        : guard(
+                            () => sendGame(dispatch, save, [{ type: 'castSpell', spell }], 'menu'),
+                            { silent: true },
+                          )
                   }
                   onClose={closeSheet}
                 />
@@ -387,6 +401,10 @@ export function BattleScreen(props: PlayProps) {
                 view.members.find(
                   (m) => m.id === (cue === null ? view.prepared?.by : cue.prepared?.by),
                 )?.tier ?? 1,
+              preparedSkill:
+                view.members.find(
+                  (m) => m.id === (cue === null ? view.prepared?.by : cue.prepared?.by),
+                )?.monster.skill ?? null,
               // ためている・たてが立っている（再生中は cue の値。ためる cue より先に札が出ないように）
               // 結果表示の間は、予告は「次の札」の中に出す（倒したら出さない）
               charging:
@@ -469,6 +487,30 @@ export function BattleScreen(props: PlayProps) {
             )()
           }
           onClose={guard(() => setKoutaiOpen(null))}
+        />
+      ) : null}
+      {erabi !== null ? (
+        <ErabiboshiPicker
+          view={erabi}
+          mode={mode}
+          onFrom={(index) => guard(() => setErabiOpen({ seq, index }))()}
+          onBack={guard(() => setErabiOpen({ seq, index: null }))}
+          onTo={(genre) =>
+            guard(
+              () => {
+                setErabiOpen(null)
+                if (erabi.stage !== 'to') return
+                sendGame(
+                  dispatch,
+                  save,
+                  [{ type: 'castSpell', spell: 'erabiboshi', index: erabi.from.index, genre }],
+                  'menu',
+                )
+              },
+              { silent: true },
+            )()
+          }
+          onClose={guard(() => setErabiOpen(null))}
         />
       ) : null}
       <ScreenFx cue={cue} cueIndex={cueIndex} mode={mode} />

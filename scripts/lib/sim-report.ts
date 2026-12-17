@@ -20,6 +20,7 @@ import {
   GENRE_SET_LABELS,
   type GenreSet,
   JUDGED_SETS,
+  KOUTAI_RESERVE_SIZE,
   knowledgeOf,
   PARTY_SIZE_BY_AREA,
   PLAYERS,
@@ -388,12 +389,28 @@ export function withAddedCompanions(
     )
     if (id !== undefined) added.push(id)
   }
-  if (added.length === 0) return save
+  // こうたい を覚えていれば、控えの仲間（前のエリアのザコ、まだ仲間でない子）を KOUTAI_RESERVE_SIZE 匹まで足す（M27 の D5）。
+  // 判定の顔ぶれは3匹だけなので、足さないと こうたい で来られる子がいない
+  const learned = save.progress.clearedAreaIds.length >= ctx.balance.spells.koutai.learnAfterClears
+  const before = chain[chain.indexOf(area) - 1]
+  const reserveFrom =
+    before === undefined
+      ? []
+      : (ctx.index.areaById.get(before)?.stages.flatMap((st) => st.monsterIds) ?? [])
+  const reserve = learned
+    ? [...new Set(reserveFrom)]
+        .filter((m) => !owned.includes(m) && !added.includes(m))
+        .slice(0, KOUTAI_RESERVE_SIZE)
+    : []
+  if (added.length === 0 && reserve.length === 0) return save
   return {
     ...save,
     progress: {
       ...save.progress,
-      companions: [...save.progress.companions, ...added.map((id) => ({ id, exp, visits: 1 }))],
+      companions: [
+        ...save.progress.companions,
+        ...[...added, ...reserve].map((id) => ({ id, exp, visits: 1 })),
+      ],
       party: [...save.progress.party, ...added],
     },
   }

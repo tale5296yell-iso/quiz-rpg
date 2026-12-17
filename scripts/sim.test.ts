@@ -112,6 +112,7 @@ describe('集計と判定', () => {
         attakasupu: 0,
         saabisu: 0,
         koutai: 0,
+        erabiboshi: 0,
       },
       zakoBattleQuestions: [3, 5],
       questionsByStage: [10],
@@ -125,7 +126,11 @@ describe('集計と判定', () => {
       weaknessOffered: { turns: 0, offered: 0 },
       capped: false,
       whistleBlows: 0,
-      boosts: { oonigiwai: { uses: 0, bonus: 0 }, harvest: { uses: 0, bonus: 0 } },
+      boosts: {
+        oonigiwai: { uses: 0, bonus: 0 },
+        harvest: { uses: 0, bonus: 0 },
+        starUp: { uses: 0, bonus: 0 },
+      },
       training: { runs: 0, questions: 0, losses: 0 },
       finalSave: newSave({ id: 's', now: 0, name: 's', difficulty: 'relaxed', display: 'kanji' }),
     })

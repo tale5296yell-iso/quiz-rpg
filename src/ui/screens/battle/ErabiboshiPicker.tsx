@@ -1,0 +1,113 @@
+// えらびぼし（いそ の スキル。M27 の D3 の案 D）の選ぶ窓。2段：「どの ジャンルを 替える？」今の候補 →
+// 「どの ジャンルに する？」今の候補に無いジャンル。窓の作り（見出し・×・やめる／もどる）は こうたい の窓（KoutaiPicker）と同じ、
+// 札はジャンルを選ぶ段の札（CommandGrid）と同じ形（アイコン・名前・弱点・＋1／−1・★）。
+// 中身（どの段か・何を並べるか）は erabiboshiView が決める。取りやめられる（×・やめる）。2段目は もどる で1段目へ。
+
+import { toPlainText } from '../../../data/furigana.ts'
+import type { DisplayMode } from '../../../game/types.ts'
+import { BATTLE } from '../../../text/battle.ts'
+import { say } from '../../../text/entry.ts'
+import { GENRE_TEXT } from '../../../text/names.ts'
+import { SKILL_BATTLE } from '../../../text/partySkills.ts'
+import { COMMON } from '../../../text/screens.ts'
+import { CmdButton } from '../../components/CmdButton.tsx'
+import { GenreIcon } from '../../components/Icon.tsx'
+import { Ruby } from '../../components/Ruby.tsx'
+import { Window } from '../../components/Window.tsx'
+import type { ErabiboshiChoice, ErabiboshiPickerView } from '../../view/erabiboshiView.ts'
+import { StarsText } from './MessageWindow.tsx'
+
+type Props = {
+  readonly view: ErabiboshiPickerView
+  readonly mode: DisplayMode
+  /** 1段目で替える枠を選んだ */
+  readonly onFrom: (index: number) => void
+  /** 2段目で替えた後のジャンルを選んだ（ここで えらびぼし を送る） */
+  readonly onTo: (genre: ErabiboshiChoice['genre']) => void
+  /** 2段目から1段目へ */
+  readonly onBack: () => void
+  readonly onClose: () => void
+}
+
+function ChoiceButton({
+  choice,
+  mode,
+  picked,
+  onClick,
+}: {
+  readonly choice: ErabiboshiChoice
+  readonly mode: DisplayMode
+  readonly picked?: boolean
+  readonly onClick: () => void
+}) {
+  return (
+    <button
+      type="button"
+      className={`cbtn gbtn ${picked === true ? 'q-glow' : ''}`}
+      aria-pressed={picked === true ? true : undefined}
+      onClick={onClick}
+    >
+      <GenreIcon genre={choice.genre} />
+      <span className="gbtn-name">
+        <Ruby text={say(GENRE_TEXT[choice.genre].name)} mode={mode} />
+        {choice.isWeakness ? (
+          <span className="cbtn-tag">
+            <Ruby text={say(BATTLE.weakness)} mode={mode} />
+          </span>
+        ) : null}
+        {choice.isFavorite ? <span className="gbtn-mod gbtn-mod-up">+1</span> : null}
+        {choice.isResisted ? <span className="gbtn-mod gbtn-mod-down">−1</span> : null}
+      </span>
+      {choice.stars !== null ? <StarsText stars={choice.stars} /> : null}
+    </button>
+  )
+}
+
+export function ErabiboshiPicker({ view, mode, onFrom, onTo, onBack, onClose }: Props) {
+  const title =
+    view.stage === 'from' ? SKILL_BATTLE.erabiboshiFromTitle : SKILL_BATTLE.erabiboshiToTitle
+  return (
+    <div className="qmodal pp-modal">
+      <Window className="qmodal-win pp-win eb-win" role="dialog" ariaModal>
+        <div className="qmodal-headbar">
+          <h2 className="qmodal-title ruby-lines">
+            <Ruby text={say(title)} mode={mode} />
+          </h2>
+          <button
+            type="button"
+            onClick={onClose}
+            className="qmodal-x"
+            aria-label={toPlainText(say(COMMON.close))}
+          >
+            ✕
+          </button>
+        </div>
+        {view.stage === 'from' ? (
+          <div className="cmd eb-grid">
+            {view.slots.map((s) => (
+              <ChoiceButton key={s.genre} choice={s} mode={mode} onClick={() => onFrom(s.index)} />
+            ))}
+          </div>
+        ) : (
+          <>
+            {/* 1段目で選んだ枠（押すと1段目に戻る） */}
+            <div className="cmd eb-grid eb-from">
+              <ChoiceButton choice={view.from} mode={mode} picked onClick={onBack} />
+            </div>
+            <div className="cmd eb-grid">
+              {view.genres.map((g) => (
+                <ChoiceButton key={g.genre} choice={g} mode={mode} onClick={() => onTo(g.genre)} />
+              ))}
+            </div>
+          </>
+        )}
+        <CmdButton variant="quiet" wide onClick={view.stage === 'from' ? onClose : onBack}>
+          <Ruby
+            text={say(view.stage === 'from' ? SKILL_BATTLE.koutaiCancel : SKILL_BATTLE.koutaiBack)}
+            mode={mode}
+          />
+        </CmdButton>
+      </Window>
+    </div>
+  )
+}

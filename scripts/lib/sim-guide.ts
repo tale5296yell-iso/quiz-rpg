@@ -4,12 +4,15 @@
 // 顔ぶれの平均 Lv（切り捨て）の中央値を、ステージごとに出す。areas.json に貼れる JSON で書き出す（貼るのは手で）。
 // 参考の行：ため の上乗せ（おおにぎわい と みのりの うた を1回使ったときの、正解で全員に足した合計の平均。M25 の D2）。
 // 参考の行：なおしや と こうたい（タクミンを連れて遊び直し、こうたい を使う・使わないで比べる。M26 の D5）。
+// 参考の行：えらびぼし（弱点が全部 分かった状態で遊び直し、使う・使わないで比べる。押した回数も）と、
+// ほしよみ の子入り と ほしあげ 段3 の子（ナマケボシ相当）入り の比べ（M27 の D5）。遊び直すエリアは --replay で選べる。
 
 import type { Save } from '../../src/data/saveSchema.ts'
 import type { Content } from '../../src/data/schema.ts'
 import type { Balance } from '../../src/game/balance.ts'
 import { createGameContext, type GameContext } from '../../src/game/context.ts'
 import { averageLevel } from '../../src/game/party.ts'
+import { levelFromExp } from '../../src/game/progression.ts'
 import { newSave } from '../../src/game/save.ts'
 import {
   type BoostRecord,
@@ -52,6 +55,8 @@ export type GuideOptions = {
   readonly maxQuestions: number
   /** 森から、このうち いちばん奥のエリアまで続けて遊ぶ */
   readonly areas: readonly SimAreaId[]
+  /** えらびぼし・ほしよみ の参考の行で遊び直すエリア（省略すると、続けて遊んだ いちばん奥のエリア。M27 の D5） */
+  readonly replayArea?: SimAreaId
 }
 
 /** 1回の通しの、エリアごと・ステージごとの顔ぶれの平均 Lv（届かなかったステージは undefined） */
@@ -235,6 +240,118 @@ function swapReplay(
   })
 }
 
+/** 遊び直しの集計（M27 の D5）。stars は ★を足す ため の記録（使った回数・足した★） */
+type ReplayTally = {
+  runs: number
+  bossFirstWins: number
+  questions: number
+  casts: number
+  starUses: number
+  starBonus: number
+}
+
+const emptyReplay = (): ReplayTally => ({
+  runs: 0,
+  bossFirstWins: 0,
+  questions: 0,
+  casts: 0,
+  starUses: 0,
+  starBonus: 0,
+})
+
+function addReplay(t: ReplayTally, got: SimResult | null, casts: number): void {
+  if (got === null) return
+  t.runs += 1
+  t.bossFirstWins += got.bossFirstTryWin ? 1 : 0
+  t.questions += got.questions
+  t.casts += casts
+  t.starUses += got.boosts.starUp.uses
+  t.starBonus += got.boosts.starUp.bonus
+}
+
+/**
+ * 遊び直しの土台（M27 の D5）：通しを終えた save で areaId を遊び直す。lead を渡すと、その子を exp で仲間にして先頭に入れ、
+ * 残りは経験値の多い子（その エリアの ぬしは外す。ぬし戦でも3匹のまま）。
+ * knowAll なら、そのエリアの敵の弱点を全部 図鑑で分かった状態にする。
+ * えらびぼし を まだ覚えていない（ぬしの数が足りない）ときは、足りない分の印を clearedAreaIds に足して覚えた形にする
+ */
+function replay(
+  ctx: GameContext,
+  difficulty: Difficulty,
+  save: Save,
+  areaId: SimAreaId,
+  options: {
+    readonly lead?: { readonly id: string; readonly exp: number }
+    readonly knowAll?: boolean
+    readonly erabiboshi?: 'smart' | 'none'
+  },
+  seed: number,
+  maxQuestions: number,
+): SimResult | null {
+  const area = ctx.index.areaById.get(areaId)
+  if (area === undefined || !save.progress.clearedAreaIds.includes(areaId)) return null
+  const lead = options.lead
+  const companions = [
+    ...save.progress.companions.filter((c) => c.id !== lead?.id),
+    ...(lead === undefined ? [] : [{ id: lead.id, exp: lead.exp, visits: 1 }]),
+  ]
+  const ranked = topParty({
+    ...save,
+    progress: {
+      ...save.progress,
+      companions: companions.filter((c) => c.id !== lead?.id && c.id !== area.bossId),
+    },
+  })
+  const party = (lead === undefined ? ranked : [lead.id, ...ranked]).slice(0, PARTY_SIZE_MAX)
+  const need = ctx.balance.spells.erabiboshi.learnAfterClears
+  const cleared = save.progress.clearedAreaIds
+  const learnMarks = Array.from(
+    { length: Math.max(0, need - cleared.length) },
+    (_v, i) => `sim-learn-${i}`,
+  )
+  const areaMonsters = [
+    ...new Set([...area.stages.flatMap((st) => st.monsterIds), area.bossId]),
+  ].filter((id): id is string => id !== undefined)
+  const bestiary =
+    options.knowAll === true
+      ? {
+          ...save.bestiary,
+          ...Object.fromEntries(
+            areaMonsters.map((id) => [
+              id,
+              {
+                ...(save.bestiary[id] ?? { defeated: 0, favoriteKnown: false }),
+                status: 'weaknessKnown' as const,
+              },
+            ]),
+          ),
+        }
+      : save.bestiary
+  const player = GUIDE_PLAYERS[difficulty]
+  return simulateArea({
+    ctx,
+    policy: {
+      ...policyOf(player),
+      knowledge: knowledgeOf(player),
+      erabiboshi: options.erabiboshi ?? 'none',
+    },
+    seed,
+    areaId,
+    maxQuestions,
+    save: {
+      ...save,
+      bestiary,
+      progress: {
+        ...save.progress,
+        companions,
+        party,
+        clearedAreaIds: [...cleared, ...learnMarks],
+      },
+    },
+    party,
+  })
+}
+
 /** なおしや・こうたい の参考の集計（M26 の D5） */
 type SwapTally = { runs: number; bossFirstWins: number; questions: number; koutai: number }
 
@@ -268,6 +385,34 @@ export function runGuide(options: GuideOptions): string {
     normal: emptyRow(),
     challenge: emptyRow(),
   }
+  // M27 の D5：えらびぼし（弱点が全部 分かった状態で、使わない・使う）と、★を足す ため の子（ほしよみ・ほしあげ 段3）
+  const replayArea = options.replayArea ?? chain[chain.length - 1]
+  const ERABI_KEYS = ['none', 'smart'] as const
+  const STAR_KEYS = ['starRead', 'starReadEvolved', 'starUpTier3'] as const
+  type StarKey = (typeof STAR_KEYS)[number]
+  const erabi: Record<Difficulty, Record<'none' | 'smart', ReplayTally>> = {
+    relaxed: { none: emptyReplay(), smart: emptyReplay() },
+    normal: { none: emptyReplay(), smart: emptyReplay() },
+    challenge: { none: emptyReplay(), smart: emptyReplay() },
+  }
+  const starRows = (): Record<StarKey, ReplayTally> => ({
+    starRead: emptyReplay(),
+    starReadEvolved: emptyReplay(),
+    starUpTier3: emptyReplay(),
+  })
+  const starTally: Record<Difficulty, Record<StarKey, ReplayTally>> = {
+    relaxed: starRows(),
+    normal: starRows(),
+    challenge: starRows(),
+  }
+  // ほしよみ の子：どこかのエリアの ぬしで、技が ほしよみ。ほしあげ 段3：ランク2 の ほしあげ の子（進化させて段3。ナマケボシ相当）
+  const starReader = ctx.content.monsters.find(
+    (m) => m.skill === 'starRead' && ctx.content.areas.some((a) => a.bossId === m.id),
+  )?.id
+  const starUpper = ctx.content.monsters.find(
+    (m) => m.skill === 'starUp' && (ctx.index.rankById.get(m.id) ?? 1) >= 2,
+  )?.id
+  const evolveExp = ctx.balance.expTable[ctx.balance.party.evolveLevel - 1] ?? 0
   for (const id of chain) {
     const stages = ctx.index.areaById.get(id)?.stages.length ?? 0
     samples.set(
@@ -299,6 +444,50 @@ export function runGuide(options: GuideOptions): string {
         boosts[difficulty][skill] = {
           uses: boosts[difficulty][skill].uses + got.uses,
           bonus: boosts[difficulty][skill].bonus + got.bonus,
+        }
+      }
+      if (replayArea !== undefined) {
+        const replaySeed = seedOf(options.seed, i, chain.length + 1)
+        for (const key of ERABI_KEYS) {
+          const got = replay(
+            ctx,
+            difficulty,
+            run.finalSave,
+            replayArea,
+            { knowAll: true, erabiboshi: key },
+            replaySeed,
+            options.maxQuestions,
+          )
+          addReplay(erabi[difficulty][key], got, got?.spellsCast.erabiboshi ?? 0)
+        }
+        const maxExp = Math.max(0, ...run.finalSave.progress.companions.map((c) => c.exp))
+        const leads: Record<StarKey, { id: string; exp: number } | undefined> = {
+          starRead:
+            starReader === undefined
+              ? undefined
+              : { id: starReader, exp: Math.min(maxExp, Math.max(0, evolveExp - 1)) },
+          starReadEvolved:
+            starReader === undefined
+              ? undefined
+              : { id: starReader, exp: Math.max(maxExp, evolveExp) },
+          starUpTier3:
+            starUpper === undefined
+              ? undefined
+              : { id: starUpper, exp: Math.max(maxExp, evolveExp) },
+        }
+        for (const key of STAR_KEYS) {
+          const lead = leads[key]
+          if (lead === undefined) continue
+          const got = replay(
+            ctx,
+            difficulty,
+            run.finalSave,
+            replayArea,
+            { lead },
+            replaySeed,
+            options.maxQuestions,
+          )
+          addReplay(starTally[difficulty][key], got, 0)
         }
       }
       for (const key of SWAP_KEYS) {
@@ -396,6 +585,36 @@ export function runGuide(options: GuideOptions): string {
     lines.push(
       `  ${DIFFICULTY_LABELS[d]} タクミン なし：${cell(swaps[d]['none-off'], 'こうたい なし')} ／ ${cell(swaps[d]['fainted-off'], 'あり')}`,
       `  ${DIFFICULTY_LABELS[d]} タクミン あり：${cell(swaps[d]['none-on'], 'こうたい なし')} ／ ${cell(swaps[d]['fainted-on'], 'あり')}`,
+    )
+  }
+  const replayName = replayArea === undefined ? '-' : SIM_AREA_LABELS[replayArea]
+  const rate = (r: ReplayTally) =>
+    `ボス初挑戦 ${Math.round((r.bossFirstWins / r.runs) * 100)}%・${(r.questions / r.runs).toFixed(1)}問`
+  lines.push(
+    '',
+    `■ 参考：えらびぼし（${replayName}を遊び直す。敵の弱点は全部 図鑑で分かった状態。経験値の多い3匹。ボットは弱点、無ければ つれている子の得意を呼ぶ。えらびぼし を覚える前のエリアでは、覚えた形にして回す）`,
+  )
+  for (const d of DIFFICULTIES) {
+    const cell = (r: ReplayTally, name: string, casts: boolean) =>
+      r.runs === 0
+        ? `${name} -`
+        : `${name} ${rate(r)}${casts ? `・押した ${(r.casts / r.runs).toFixed(1)}回` : ''}`
+    lines.push(
+      `  ${DIFFICULTY_LABELS[d]}：${cell(erabi[d].none, 'えらびぼし なし', false)} ／ ${cell(erabi[d].smart, 'あり', true)}`,
+    )
+  }
+  lines.push(
+    '',
+    `■ 参考：★を足す ため（${replayName}を遊び直す。その子＋経験値の多い2匹。★の足し＝正解で足した★の合計〔★5 で止まった分は除く〕。6問あたり＝答えた問題6つあたり）`,
+    `  ほしよみ の子：${starReader ?? '-（まだいない）'}${starReader !== undefined && replayArea !== undefined && ctx.index.areaById.get(replayArea)?.bossId === starReader ? '（このエリアの ぬしなので、ぬし戦では抜ける）' : ''}／ほしあげ 段3 の子（ナマケボシ相当）：${starUpper ?? '-（ランク2 の ほしあげ の子が いない）'}${starReader === undefined ? '' : `（進化前の行は Lv${levelFromExp(Math.max(0, evolveExp - 1), ctx.balance)} まで）`}`,
+  )
+  for (const d of DIFFICULTIES) {
+    const cell = (r: ReplayTally, name: string) =>
+      r.runs === 0
+        ? `${name} -`
+        : `${name} ${rate(r)}・★の足し 1回 ${r.starUses === 0 ? '-' : signed1(r.starBonus / r.starUses)}・6問あたり ${signed1((r.starBonus / r.questions) * 6)}`
+    lines.push(
+      `  ${DIFFICULTY_LABELS[d]}：${cell(starTally[d].starRead, 'ほしよみ')} ／ ${cell(starTally[d].starReadEvolved, '進化')} ／ ${cell(starTally[d].starUpTier3, 'ほしあげ 段3')}`,
     )
   }
   return `${lines.join('\n')}\n`

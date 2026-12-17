@@ -7,6 +7,7 @@
 //   [--area forest|cave|ruins|fruit|snow|festival|factory|all]（集計するエリア。既定は森だけ。エリア2〜 は森から続けて遊ぶ。M15 の D9）
 //   [--guide]（ステージ一覧の目安 Lv を出す。M25 の D6。--area を書かなければ全部のエリア、--runs を書かなければ GUIDE_DEFAULT_RUNS 回。
 //     本番の問題で遊ぶ。結果の JSON を areas.json のステージの "guide" に手で貼る）
+//   [--replay <エリア>]（--guide の えらびぼし・ほしよみ の参考の行で遊び直すエリア。既定は続けて遊んだ いちばん奥。M27 の D5）
 
 import { resolve } from 'node:path'
 import { parseContent } from '../src/data/parseContent.ts'
@@ -27,7 +28,7 @@ function positiveInt(value: string | undefined, fallback: number, name: string):
 
 function main(): void {
   const parsed = parseArgs(process.argv.slice(2), {
-    valueOptions: ['runs', 'seed', 'questions', 'set', 'only', 'area'],
+    valueOptions: ['runs', 'seed', 'questions', 'set', 'only', 'area', 'replay'],
     flagOptions: ['guide'],
     repeatable: ['set'],
   })
@@ -51,6 +52,12 @@ function main(): void {
     areaArg === 'all' ? [...SIM_AREA_IDS] : isArea(areaArg) ? [areaArg] : null
   if (areas === null) {
     console.error(`--area は ${SIM_AREA_IDS.join('・')}・all のどれかにします: ${areaArg}`)
+    process.exitCode = 1
+    return
+  }
+  const replayArg = values.get('replay')
+  if (replayArg !== undefined && !isArea(replayArg)) {
+    console.error(`--replay は ${SIM_AREA_IDS.join('・')} のどれかにします: ${replayArg}`)
     process.exitCode = 1
     return
   }
@@ -79,6 +86,7 @@ function main(): void {
         seed: positiveInt(values.get('seed'), SIM_DEFAULTS.seed, 'seed'),
         maxQuestions: SIM_DEFAULTS.maxQuestions,
         areas,
+        ...(replayArg === undefined ? {} : { replayArea: replayArg }),
       }),
     )
     return

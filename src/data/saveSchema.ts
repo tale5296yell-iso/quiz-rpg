@@ -194,6 +194,13 @@ export const GameEventSchema = z.discriminatedUnion('type', [
       out: nonEmpty,
       in: nonEmpty,
     }),
+    /** えらびぼし：候補の from の枠を genre に替えた（★は その枠のまま。M27 の D3。形を足すだけで版は上げない） */
+    z.strictObject({
+      type: z.literal('spellCast'),
+      spell: z.literal('erabiboshi'),
+      from: GenreIdSchema,
+      genre: GenreIdSchema,
+    }),
   ]),
   z.strictObject({ type: z.literal('genreOptionsRefreshed') }),
   z.strictObject({ type: z.literal('enemyDefeated'), monsterId: nonEmpty }),

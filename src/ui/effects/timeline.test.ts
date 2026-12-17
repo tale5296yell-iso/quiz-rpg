@@ -19,6 +19,8 @@ import {
 import type { Save } from '../../data/saveSchema.ts'
 import { BALANCE } from '../../game/balance.ts'
 import { createGameContext } from '../../game/context.ts'
+import { say } from '../../text/entry.ts'
+import { GENRE_TEXT } from '../../text/names.ts'
 import { buildTimeline, untilMeeting } from './timeline.ts'
 
 const ctx = fixtureContext('full')
@@ -282,3 +284,58 @@ describe('buildTimeline', () => {
     expect(buildTimeline(before, won, ctx)).toEqual([])
   })
 })
+
+describe('M27 の知らせ：ほしよみ は ためた子の技の名前で、えらびぼし は替えた前後のジャンルで（M27 の D2・D3）', () => {
+  it('ほしよみ：使ったとき・正解で ため が効いたとき・まちがえて消えたとき', () => {
+    const content = fixtureContent('full')
+    const starCtx = createGameContext(
+      {
+        ...content,
+        monsters: content.monsters.map((m) =>
+          m.id === FIRST_COMPANION ? { ...m, skill: 'starRead' as const } : m,
+        ),
+      },
+      BALANCE,
+    )
+    const entered = enterArea(veteran(), starCtx, 7)
+    const run = runOf(entered)
+    const ready: Save = {
+      ...entered,
+      run: { ...run, members: run.members.map((m) => ({ ...m, cooldown: 0 })) },
+    }
+    const used = act(ready, { type: 'useSkill', companionId: FIRST_COMPANION }, starCtx)
+    const skill = buildTimeline(ready, used, starCtx).find((c) => c.kind === 'skill')
+    expect(skill?.text).toContain('ほしよみ')
+    const asked = choose(used, starCtx)
+    const hit = answerRight(asked, starCtx)
+    const prepared = buildTimeline(asked, hit, starCtx).find((c) => c.kind === 'preparedHit')
+    expect(prepared?.text).toContain('ほしよみ')
+    expect(prepared?.text).not.toContain('ほしあげ')
+    const missed = answerWrong(asked, starCtx)
+    const lost = buildTimeline(asked, missed, starCtx).find((c) => c.kind === 'preparedLost')
+    expect(lost?.text).toContain('ほしよみ')
+  })
+
+  it('えらびぼし：「○○を △△に 替えた」', () => {
+    const v = veteran()
+    const save = enter({
+      ...v,
+      progress: { ...v.progress, clearedAreaIds: ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'] },
+    })
+    const options = battleOf(save).genreOptions
+    const from = options[0]?.genre
+    const genre = ctx.index.availableGenres.find((g) => !options.some((o) => o.genre === g))
+    if (from === undefined || genre === undefined) throw new Error('前提が合いません')
+    const used = act(save, { type: 'castSpell', spell: 'erabiboshi', index: 0, genre }, ctx)
+    const cues = buildTimeline(save, used, ctx)
+    expect(cues.map((c) => c.kind)).toEqual(['erabiboshi'])
+    const names = { from: genreLabel(from), genre: genreLabel(genre) }
+    expect(cues[0]?.text).toContain(names.from)
+    expect(cues[0]?.text).toContain(names.genre)
+  })
+})
+
+/** ジャンルの名前（ふりがな記法つき） */
+function genreLabel(genre: keyof typeof GENRE_TEXT): string {
+  return say(GENRE_TEXT[genre].name)
+}

@@ -46,4 +46,11 @@ export const SKILL_BATTLE = {
   koutaiCancel: t('label', 'やめる'),
   /** こうたい の選ぶ窓の2段目の、1段目に戻るボタン */
   koutaiBack: t('label', 'もどる'),
+  /** えらびぼし を使った（<from> の枠を <genre> に替えた。★は そのまま。M27 の D3） */
+  erabiboshi: t('bubble', 'えらびぼし！ <from>を <genre>に {替|か}えた！'),
+  /** えらびぼし の選ぶ窓（M27 の D3）：1段目は替える候補、2段目は替えた後のジャンル */
+  erabiboshiFromTitle: t('label', 'どの ジャンルを {替|か}える？'),
+  erabiboshiToTitle: t('label', 'どの ジャンルに する？'),
+  /** えらびぼし を押せない理由：今の候補に無いジャンル（問題のあるもの）が無い */
+  reasonNoOtherGenre: t('label', 'ほかの ジャンルが ない'),
 }

@@ -5,12 +5,17 @@
 
 import type { Save } from '../../data/saveSchema.ts'
 import type { GameContext } from '../../game/context.ts'
-import { companionInfo, isFainted } from '../../game/party.ts'
+import { companionInfo } from '../../game/party.ts'
 import { canCast, koutaiCandidates } from '../../game/spells.ts'
 import type { PartyPick } from './stageView.ts'
 
 /** こうたい の札の1匹（気絶しているかを添える。色だけで示さず、札に「気絶」の印を出す） */
-export type KoutaiPick = PartyPick & { readonly fainted: boolean }
+export type KoutaiPick = PartyPick & {
+  readonly fainted: boolean
+  /** 今の HP と最大HP（顔ぶれの子は run の HP、連れていない子は満タン。1段目の札に出す） */
+  readonly hp: number
+  readonly maxHp: number
+}
 
 export type KoutaiPickerView =
   /** 1段目：顔ぶれから、出す子を選ぶ */
@@ -18,10 +23,11 @@ export type KoutaiPickerView =
   /** 2段目：連れていない仲間から、来る子を選ぶ（out は1段目で選んだ子） */
   | { readonly stage: 'in'; readonly out: KoutaiPick; readonly list: readonly KoutaiPick[] }
 
-function pickOf(save: Save, id: string, fainted: boolean, ctx: GameContext): KoutaiPick | null {
+function pickOf(save: Save, id: string, ctx: GameContext): KoutaiPick | null {
   const info = companionInfo(save, id, ctx)
   const area = save.run === null ? undefined : ctx.index.areaById.get(save.run.areaId)
   if (info === null) return null
+  const hp = save.run?.members.find((m) => m.id === id)?.hp ?? info.maxHp
   return {
     id,
     name: info.monster.name,
@@ -36,7 +42,9 @@ function pickOf(save: Save, id: string, fainted: boolean, ctx: GameContext): Kou
     recommended: area?.theme.includes(info.monster.favorite) ?? false,
     weak: false,
     watching: false,
-    fainted,
+    fainted: hp === 0,
+    hp,
+    maxHp: info.maxHp,
   }
 }
 
@@ -52,13 +60,13 @@ export function koutaiPickerView(
   const run = save.run
   if (run === null || !canCast(save, 'koutai', ctx)) return null
   const members = run.members.flatMap((m) => {
-    const pick = pickOf(save, m.id, isFainted(m), ctx)
+    const pick = pickOf(save, m.id, ctx)
     return pick === null ? [] : [pick]
   })
   const chosen = out === null ? undefined : members.find((m) => m.id === out)
   if (chosen === undefined) return { stage: 'out', list: members }
   const list = koutaiCandidates(save, ctx).flatMap((id) => {
-    const pick = pickOf(save, id, false, ctx)
+    const pick = pickOf(save, id, ctx)
     return pick === null ? [] : [pick]
   })
   return { stage: 'in', out: chosen, list }

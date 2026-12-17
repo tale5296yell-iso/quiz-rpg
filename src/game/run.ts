@@ -71,6 +71,7 @@ import {
   pickRemovedChoices,
   saabisuOptions,
   soupTarget,
+  tickSpellCooldowns,
 } from './spells.ts'
 import {
   isRareMonster,
@@ -85,7 +86,7 @@ import {
   stagePartyIds,
 } from './stages.ts'
 import { inheritedKnowledge, pickTrainingIds, trainingBlock } from './training.ts'
-import { type GenreId, PARTY_SIZE_MAX, SPELL_IDS, type SpellId } from './types.ts'
+import { type GenreId, PARTY_SIZE_MAX, type SpellId } from './types.ts'
 import {
   arrive,
   firstWhistleArea,
@@ -748,15 +749,6 @@ function chooseGenre(c: BattleCtx, genre: GenreId): Outcome | null {
 }
 
 /** いそ の スキルの残りを by だけ戻す（0 になったものは消す。M19 の D6） */
-function tickSpells(cooldowns: RunState['spellCooldowns'], by: number): RunState['spellCooldowns'] {
-  const next: RunState['spellCooldowns'] = {}
-  for (const spell of SPELL_IDS) {
-    const rest = (cooldowns[spell] ?? 0) - by
-    if (rest > 0) next[spell] = rest
-  }
-  return next
-}
-
 /** 正解で、気絶していない子のスキルを進める（その子の得意のジャンルなら2つ。M19 の D7） */
 function tickMembers(members: readonly Member[], genre: GenreId, ctx: GameContext): Member[] {
   return members.map((m) => {
@@ -786,7 +778,7 @@ function answer(c: BattleCtx, choice: string): Outcome | null {
   const base: RunState = {
     ...c.run,
     questionsAnswered: c.run.questionsAnswered + 1,
-    spellCooldowns: tickSpells(c.run.spellCooldowns, 1),
+    spellCooldowns: tickSpellCooldowns(c.run.spellCooldowns, 1, c.ctx.balance),
     readyIdle: c.battle.isTutorial ? c.run.readyIdle : nextReadyIdle(c),
     // ミッションの判定用の記録（M13 の 7.2）
     stageAnswers: [
@@ -1626,15 +1618,16 @@ function applySkill(c: BattleCtx, companionId: string): Outcome | null {
     case 'quickRead':
       run = {
         ...run,
-        spellCooldowns: tickSpells(
+        spellCooldowns: tickSpellCooldowns(
           run.spellCooldowns,
           tierValue(skills.quickRead, info.tier).amount,
+          c.ctx.balance,
         ),
       }
       break
     case 'resetSpells':
-      // なおしや（M26 の D2）：いそ の スキルの残りを全部 0 に（ないキーは使える、なので空にする）
-      run = { ...run, spellCooldowns: {} }
+      // なおしや（M26 の D2）：いそ の スキルの残りを全部 0 に（1ステージに1回の こうたい の印は残す）
+      run = { ...run, spellCooldowns: tickSpellCooldowns(run.spellCooldowns, null, c.ctx.balance) }
       break
     case 'cover':
       battle = {

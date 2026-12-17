@@ -2,8 +2,11 @@
 
 import { describe, expect, it } from 'vitest'
 import { fixtureContext } from '../../../tests/fixtures/content.ts'
-import { battleOf, choose, enter, runOf, veteran } from '../../../tests/fixtures/play.ts'
+import { act, battleOf, choose, enter, runOf, veteran } from '../../../tests/fixtures/play.ts'
 import type { Save } from '../../data/saveSchema.ts'
+import { say } from '../../text/entry.ts'
+import { SKILL_BATTLE } from '../../text/partySkills.ts'
+import { battleView } from './battleView.ts'
 import { koutaiPickerView } from './koutaiView.ts'
 
 const ctx = fixtureContext('full')
@@ -39,6 +42,9 @@ describe('koutaiPickerView', () => {
     expect(view?.stage).toBe('out')
     expect(view?.list.map((m) => m.id)).toEqual(PARTY)
     expect(view?.list.map((m) => m.fainted)).toEqual([false, false, true])
+    // 1段目の札に今の HP（ケガをした子を比べて選べるように）
+    expect(view?.list.map((m) => m.hp)).toEqual(runOf(fainted).members.map((m) => m.hp))
+    expect(view?.list.every((m) => m.maxHp > 0)).toBe(true)
   })
 
   it('2段目は 選んだ子と、連れていない仲間（来られる子だけ）', () => {
@@ -57,5 +63,17 @@ describe('koutaiPickerView', () => {
     expect(koutaiPickerView(ready(undefined, 6), null, ctx)).toBeNull()
     expect(koutaiPickerView(ready(PARTY), null, ctx)).toBeNull()
     expect(battleOf(ready()).phase).toBe('selectGenre')
+  })
+})
+
+describe('1ステージに1回の こうたい の、スキルのボタン', () => {
+  it('使った後は「この ステージでは もう 使ったよ」。perStage の印が付く', () => {
+    const save = ready()
+    const used = act(save, { type: 'castSpell', spell: 'koutai', out: MOKOMOKO, in: HANAPYON }, ctx)
+    const button = battleView(used, ctx)?.spells.find((s) => s.spell === 'koutai')
+    expect(button?.perStage).toBe(true)
+    expect(button?.castable).toBe(false)
+    expect(button?.reason).toBe(say(SKILL_BATTLE.reasonUsedThisStage))
+    expect(koutaiPickerView(used, null, ctx)).toBeNull()
   })
 })

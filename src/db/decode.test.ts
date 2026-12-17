@@ -135,7 +135,8 @@ describe('decodeSave', () => {
         ...save.progress,
         clearedAreaIds: ['a', 'b', 'c', 'd', 'e', 'f', 'g'],
       },
-      run: { ...run, spellCooldowns: { koutai: 3 } },
+      // こうたい の「使った」の印（1ステージに1回。cooldown 1）
+      run: { ...run, spellCooldowns: { koutai: 1 } },
       events: [
         { type: 'companionSkill', companionId: by, skill: 'resetSpells' },
         { type: 'spellCast', spell: 'koutai', out: 'mokomoko-forest', in: by },

@@ -63,6 +63,7 @@ export function KoutaiPicker({ view, catalog, mode, onOut, onIn, onBack, onClose
                 mode={mode}
                 refused={false}
                 compact
+                hp={{ value: m.hp, max: m.maxHp }}
                 {...(m.fainted ? { mark: faint } : {})}
                 onToggle={() => onOut(m.id)}
               />

@@ -79,6 +79,11 @@ export const SPELL_TEXT: Readonly<
       readonly learned: TextEntry
       /** 使える場面（呪文の札。M15 の D8） */
       readonly when: TextEntry
+      /**
+       * 待ちの代わりに出す一言（1ステージに1回のスキル〔BALANCE.spells の perStage〕だけ。
+       * 「使うと 1回 待つ」「あと 1回」と出さない。M26）
+       */
+      readonly cooldownNote?: TextEntry
     }
   >
 > = {
@@ -139,6 +144,7 @@ export const SPELL_TEXT: Readonly<
   koutai: {
     name: t('half', 'こうたい'),
     when: t('label', 'ジャンルを {選|えら}ぶ とき'),
+    cooldownNote: t('label', '1ステージに 1{回|かい}'),
     learned: t(
       'note',
       '{連|つ}れて いる {仲間|なかま} 1{匹|ぴき}を {連|つ}れて いない {仲間|なかま}と {入|い}れ{替|か}える。{来|き}た {仲間|なかま}は HPが {満|まん}タン',

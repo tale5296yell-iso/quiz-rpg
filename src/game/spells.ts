@@ -3,7 +3,7 @@
 // 使っても ターンは消費しない（敵は攻撃しない）。効き目がない場面では使えない。
 // 状態の書き換え（クールタイム、図鑑に記録するなど）は run.ts の step が行う。
 
-import type { GenreOption, Save } from '../data/saveSchema.ts'
+import type { GenreOption, RunState, Save } from '../data/saveSchema.ts'
 import type { Balance } from './balance.ts'
 import type { GameContext } from './context.ts'
 import { enemyStats } from './enemy.ts'
@@ -14,7 +14,7 @@ import { type RngResult, type RngState, sample } from './random.ts'
 import { ceilByRate } from './rate.ts'
 import { isFavoriteKnown, isWeaknessKnown } from './save.ts'
 import { stageNumber, watchingId } from './stages.ts'
-import { type SpellId, STARS, type Stars } from './types.ts'
+import { SPELL_IDS, type SpellId, STARS, type Stars } from './types.ts'
 
 export type SpellStatus = {
   /** 覚えている */
@@ -33,6 +33,35 @@ export function healAmount(maxHp: number, balance: Balance): number {
 /** 覚えている いそ の スキル */
 export function learnedSpellsOf(save: Save, balance: Balance): SpellId[] {
   return learnedSpells(save.progress.clearedAreaIds.length, balance)
+}
+
+/** 1ステージに1回だけのスキル（こうたい。M26）。残りは「使った」の印で、答えても・はやよみ・なおしや でも減らない */
+export function isPerStageSpell(spell: SpellId, balance: Balance): boolean {
+  return balance.spells[spell].perStage === true
+}
+
+/**
+ * いそ の スキルの残りを by ずつ減らす（答えたとき・はやよみ）。1ステージに1回のスキルの印は そのまま。
+ * by が null なら、ふつうのスキルの残りを全部 0 に（なおしや）
+ */
+export function tickSpellCooldowns(
+  cooldowns: RunState['spellCooldowns'],
+  by: number | null,
+  balance: Balance,
+): RunState['spellCooldowns'] {
+  const next: RunState['spellCooldowns'] = {}
+  for (const spell of SPELL_IDS) {
+    const left = cooldowns[spell] ?? 0
+    const rest = isPerStageSpell(spell, balance) ? left : by === null ? 0 : left - by
+    if (rest > 0) next[spell] = rest
+  }
+  return next
+}
+
+/** はやよみ・なおしや で戻せる残りがあるか（1ステージに1回のスキルの印は数えない。空振りさせない） */
+export function hasWaitingSpells(save: Save, balance: Balance): boolean {
+  const cooldowns = save.run?.spellCooldowns ?? {}
+  return SPELL_IDS.some((s) => !isPerStageSpell(s, balance) && (cooldowns[s] ?? 0) > 0)
 }
 
 /** その スキルの残り（答えた回数） */

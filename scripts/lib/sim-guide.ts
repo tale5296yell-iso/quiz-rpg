@@ -13,18 +13,12 @@ import { averageLevel } from '../../src/game/party.ts'
 import { newSave } from '../../src/game/save.ts'
 import {
   type BoostRecord,
-  type SimPolicy,
   type SimResult,
   simulateArea,
   topParty,
 } from '../../src/game/simulate.ts'
 import { stageNumber } from '../../src/game/stages.ts'
-import {
-  type CompanionSkillId,
-  DIFFICULTIES,
-  type Difficulty,
-  PARTY_SIZE_MAX,
-} from '../../src/game/types.ts'
+import { DIFFICULTIES, type Difficulty, PARTY_SIZE_MAX } from '../../src/game/types.ts'
 import {
   DIFFICULTY_LABELS,
   knowledgeOf,
@@ -164,25 +158,6 @@ function boostReplay(
   seed: number,
   maxQuestions: number,
 ): BoostRecord | null {
-  return (
-    bossReplay(ctx, difficulty, chain, save, skill, seed, maxQuestions, {})?.boosts[skill] ?? null
-  )
-}
-
-/**
- * 遊び直しの参考：通しを終えた save に、skill を持つ ぬし（チェーンの中のエリアの ぬし）を
- * いちばん多い経験値で仲間にし、ぬし＋経験値の多い2匹で、最後のエリアを遊び直す。policy は代表の遊び方に重ねる
- */
-function bossReplay(
-  ctx: GameContext,
-  difficulty: Difficulty,
-  chain: readonly SimAreaId[],
-  save: Save,
-  skill: CompanionSkillId,
-  seed: number,
-  maxQuestions: number,
-  extra: Partial<SimPolicy>,
-): SimResult | null {
   const bossId = chain
     .map((id) => ctx.index.areaById.get(id)?.bossId)
     .find((id) => id !== undefined && ctx.index.monsterById.get(id)?.skill === skill)
@@ -198,11 +173,62 @@ function bossReplay(
   )
   const party = [bossId, ...others].slice(0, PARTY_SIZE_MAX)
   const player = GUIDE_PLAYERS[difficulty]
-  return simulateArea({
+  const result = simulateArea({
     ctx,
-    policy: { ...policyOf(player), knowledge: knowledgeOf(player), ...extra },
+    policy: { ...policyOf(player), knowledge: knowledgeOf(player) },
     seed,
     areaId,
+    maxQuestions,
+    save: { ...save, progress: { ...save.progress, companions, party } },
+    party,
+  })
+  return result.boosts[skill]
+}
+
+/** なおしや・こうたい の参考で遊び直すエリア（タクミンが ぬし戦で抜けない所。ぬしのステージでも3匹そろう。M26 の実装レビュー） */
+const SWAP_REPLAY_AREA: SimAreaId = 'festival'
+
+/**
+ * なおしや・こうたい の参考（M26 の D5）：通しを終えた save（こうたい を覚えている）で、お祭りの町を遊び直す。
+ * タクミン（なおしや の ぬし）を いちばん多い経験値で仲間にし、withTakumin なら タクミン＋経験値の多い2匹、
+ * そうでなければ 経験値の多い3匹（どちらも、お祭りの町の ぬしは外す。ぬし戦でも3匹のまま）
+ */
+function swapReplay(
+  ctx: GameContext,
+  difficulty: Difficulty,
+  save: Save,
+  withTakumin: boolean,
+  koutai: 'none' | 'fainted',
+  seed: number,
+  maxQuestions: number,
+): SimResult | null {
+  // 通しが お祭りの町まで届いていない・こうたい をまだ覚えていない（からくり工場まで遊んでいない）なら出さない
+  if (!save.progress.clearedAreaIds.includes(SWAP_REPLAY_AREA)) return null
+  if (save.progress.clearedAreaIds.length < ctx.balance.spells.koutai.learnAfterClears) return null
+  const area = ctx.index.areaById.get(SWAP_REPLAY_AREA)
+  const takumin = ctx.content.monsters.find(
+    (m) => m.skill === 'resetSpells' && ctx.content.areas.some((a) => a.bossId === m.id),
+  )?.id
+  if (area === undefined || takumin === undefined) return null
+  const exp = Math.max(0, ...save.progress.companions.map((c) => c.exp))
+  const companions = [
+    ...save.progress.companions.filter((c) => c.id !== takumin),
+    { id: takumin, exp, visits: 1 },
+  ]
+  const ranked = topParty({
+    ...save,
+    progress: {
+      ...save.progress,
+      companions: companions.filter((c) => c.id !== takumin && c.id !== area.bossId),
+    },
+  })
+  const party = (withTakumin ? [takumin, ...ranked] : ranked).slice(0, PARTY_SIZE_MAX)
+  const player = GUIDE_PLAYERS[difficulty]
+  return simulateArea({
+    ctx,
+    policy: { ...policyOf(player), knowledge: knowledgeOf(player), koutai },
+    seed,
+    areaId: SWAP_REPLAY_AREA,
     maxQuestions,
     save: { ...save, progress: { ...save.progress, companions, party } },
     party,
@@ -228,11 +254,19 @@ export function runGuide(options: GuideOptions): string {
     normal: { oonigiwai: { uses: 0, bonus: 0 }, harvest: { uses: 0, bonus: 0 } },
     challenge: { oonigiwai: { uses: 0, bonus: 0 }, harvest: { uses: 0, bonus: 0 } },
   }
-  // なおしや（タクミン入り）で、こうたい を使わない・使う（気絶が出たら）
-  const swaps: Record<Difficulty, Record<'none' | 'fainted', SwapTally>> = {
-    relaxed: { none: emptySwap(), fainted: emptySwap() },
-    normal: { none: emptySwap(), fainted: emptySwap() },
-    challenge: { none: emptySwap(), fainted: emptySwap() },
+  // こうたい を使わない・使う（気絶が出たら）× タクミン（なおしや）あり・なし
+  const SWAP_KEYS = ['none-off', 'fainted-off', 'none-on', 'fainted-on'] as const
+  type SwapKey = (typeof SWAP_KEYS)[number]
+  const emptyRow = (): Record<SwapKey, SwapTally> => ({
+    'none-off': emptySwap(),
+    'fainted-off': emptySwap(),
+    'none-on': emptySwap(),
+    'fainted-on': emptySwap(),
+  })
+  const swaps: Record<Difficulty, Record<SwapKey, SwapTally>> = {
+    relaxed: emptyRow(),
+    normal: emptyRow(),
+    challenge: emptyRow(),
   }
   for (const id of chain) {
     const stages = ctx.index.areaById.get(id)?.stages.length ?? 0
@@ -267,19 +301,19 @@ export function runGuide(options: GuideOptions): string {
           bonus: boosts[difficulty][skill].bonus + got.bonus,
         }
       }
-      for (const koutai of ['none', 'fainted'] as const) {
-        const got = bossReplay(
+      for (const key of SWAP_KEYS) {
+        const [koutai, takumin] = key.split('-')
+        const got = swapReplay(
           ctx,
           difficulty,
-          chain,
           run.finalSave,
-          'resetSpells',
+          takumin === 'on',
+          koutai === 'fainted' ? 'fainted' : 'none',
           seedOf(options.seed, i, chain.length),
           options.maxQuestions,
-          { koutai },
         )
         if (got === null) continue
-        const t = swaps[difficulty][koutai]
+        const t = swaps[difficulty][key]
         t.runs += 1
         t.bossFirstWins += got.bossFirstTryWin ? 1 : 0
         t.questions += got.questions
@@ -352,7 +386,7 @@ export function runGuide(options: GuideOptions): string {
   }
   lines.push(
     '',
-    `■ 参考：なおしや と こうたい（${last === undefined ? '-' : SIM_AREA_LABELS[last]}を遊び直す。タクミン＋経験値の多い2匹。こうたい は気絶した子が出たら使う）`,
+    `■ 参考：なおしや と こうたい（${SIM_AREA_LABELS[SWAP_REPLAY_AREA]}を遊び直す。タクミン あり＝タクミン＋経験値の多い2匹、なし＝経験値の多い3匹。こうたい は1ステージ1回、気絶した子が出たら使う）`,
   )
   for (const d of DIFFICULTIES) {
     const cell = (r: SwapTally, name: string) =>
@@ -360,7 +394,8 @@ export function runGuide(options: GuideOptions): string {
         ? `${name} -`
         : `${name} ボス初挑戦 ${Math.round((r.bossFirstWins / r.runs) * 100)}%・${(r.questions / r.runs).toFixed(1)}問・こうたい ${(r.koutai / r.runs).toFixed(1)}回`
     lines.push(
-      `  ${DIFFICULTY_LABELS[d]}：${cell(swaps[d].none, 'こうたい なし')} ／ ${cell(swaps[d].fainted, 'あり')}`,
+      `  ${DIFFICULTY_LABELS[d]} タクミン なし：${cell(swaps[d]['none-off'], 'こうたい なし')} ／ ${cell(swaps[d]['fainted-off'], 'あり')}`,
+      `  ${DIFFICULTY_LABELS[d]} タクミン あり：${cell(swaps[d]['none-on'], 'こうたい なし')} ／ ${cell(swaps[d]['fainted-on'], 'あり')}`,
     )
   }
   return `${lines.join('\n')}\n`

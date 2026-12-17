@@ -8,13 +8,19 @@ import monstersJson from '../data/monsters.json'
 import { ArtCatalogSchema } from '../data/schema.ts'
 import { BALANCE } from '../game/balance.ts'
 import { tierValue } from '../game/party.ts'
-import type { CompanionSkillId } from '../game/types.ts'
+import { isPerStageSpell } from '../game/spells.ts'
+import { type CompanionSkillId, SPELL_IDS } from '../game/types.ts'
 import { worldMap } from '../ui/view/mapView.ts'
 import { PLACEHOLDER_SAMPLES, TEXT_CATALOG } from './catalog.ts'
 import { BOSS_WHISTLE_LINE, CATCHPHRASE } from './companions.ts'
 import { fill, placeholdersOf, say } from './entry.ts'
 import { countLines, TEXT_LAYOUT } from './layout.ts'
-import { COMPANION_SKILL_TEXT, companionSkillName, companionSkillNote } from './names.ts'
+import {
+  COMPANION_SKILL_TEXT,
+  companionSkillName,
+  companionSkillNote,
+  SPELL_TEXT,
+} from './names.ts'
 import { MAP_UPCOMING } from './screens.ts'
 import { TIPS } from './tips.ts'
 
@@ -150,6 +156,16 @@ describe('口ぐせ・ぬしの笛のせりふ（M20 の K10・T12）', () => {
   it('どのぬしにも笛のせりふ（1回目と2回目から）がある', () => {
     const bosses = areasJson.map((a) => monstersJson.find((m) => m.id === a.bossId)?.baseId)
     expect(new Set(Object.keys(BOSS_WHISTLE_LINE))).toEqual(new Set(bosses))
+  })
+})
+
+describe('1ステージに1回の いそ の スキル（M26 の こうたい）', () => {
+  it('待ちの代わりの一言（cooldownNote）は、BALANCE の perStage のスキルにだけある', () => {
+    for (const spell of SPELL_IDS) {
+      expect(SPELL_TEXT[spell].cooldownNote !== undefined, spell).toBe(
+        isPerStageSpell(spell, BALANCE),
+      )
+    }
   })
 })
 

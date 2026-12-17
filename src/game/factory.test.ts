@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest'
 import { fixtureContent } from '../../tests/fixtures/content.ts'
 import {
   act,
+  answerRight,
   battleOf,
   choose,
   enter,
@@ -274,5 +275,69 @@ describe('こうたい（koutai。M26 の D3 の案 A）', () => {
     const lost = withBattle(swapped, { phase: 'lost' })
     const restarted = act(lost, { type: 'restartStage' }, c)
     expect(runOf(restarted).members.map((m) => m.id)).toEqual(PARTY)
+  })
+})
+
+describe('こうたい は1ステージに1回だけ（いその決定 2026-12-17）', () => {
+  const OWNED = [...PARTY, HANAPYON, KUMAGON]
+  const swap = { type: 'castSpell', spell: 'koutai', out: MOKOMOKO, in: HANAPYON } as const
+  const again = { type: 'castSpell', spell: 'koutai', out: KINOKON, in: KUMAGON } as const
+  const used = (c: GameContext) => act(battleWith(player(7, OWNED, PARTY), c), swap, c)
+
+  it('使うと同じステージでは押せない（step も2回目を断る）。印は balance の cooldown（1）', () => {
+    const c = ctxWith()
+    const once = used(c)
+    expect(BALANCE.spells.koutai.perStage).toBe(true)
+    expect(runOf(once).spellCooldowns.koutai).toBe(BALANCE.spells.koutai.cooldown)
+    expect(canCast(once, 'koutai', c)).toBe(false)
+    expect(tryAct(once, again, c)).toBe(once)
+  })
+
+  it('答えても減らない（何問 答えても戻らない）', () => {
+    const c = ctxWith()
+    let save = used(c)
+    for (let i = 0; i < 3; i++) {
+      save = act(answerRight(choose(save, c), c), { type: 'next' }, c)
+      save = withBattle(save, { enemyHp: 999 })
+    }
+    expect(runOf(save).spellCooldowns.koutai).toBe(1)
+    expect(canCast(save, 'koutai', c)).toBe(false)
+  })
+
+  it('はやよみ・なおしや でも戻らない。こうたい の印しか無ければ、はやよみ・なおしや は押せない', () => {
+    for (const skill of ['quickRead', 'resetSpells'] as const) {
+      const c = ctxWith({ [KINOKON]: { skill } })
+      const once = used(c)
+      expect(skillStatus(once, KINOKON, c)).toEqual({ usable: false, reason: 'noEffect' })
+      const waiting: Save = {
+        ...once,
+        run: { ...runOf(once), spellCooldowns: { ...runOf(once).spellCooldowns, miyaburu: 3 } },
+      }
+      const after = act(waiting, { type: 'useSkill', companionId: KINOKON }, c)
+      expect(runOf(after).spellCooldowns.koutai).toBe(1)
+      expect(canCast(after, 'koutai', c)).toBe(false)
+    }
+  })
+
+  it('ステージの頭（ステージの 初めから）と［もう一度 ボスへ］で、また使える', () => {
+    const c = ctxWith()
+    const restarted = act(withBattle(used(c), { phase: 'lost' }), { type: 'restartStage' }, c)
+    expect(runOf(restarted).spellCooldowns).toEqual({})
+    const gate = toBossGate(player(7, OWNED, PARTY), c)
+    const boss = act(act(gate, { type: 'advance' }, c), swap, c)
+    expect(canCast(boss, 'koutai', c)).toBe(false)
+    const retried = act(withBattle(boss, { phase: 'lost' }), { type: 'retryBoss' }, c)
+    expect(runOf(retried).spellCooldowns.koutai).toBeUndefined()
+    const back = act(retried, { type: 'advance' }, c)
+    expect(canCast(back, 'koutai', c)).toBe(true)
+  })
+
+  it('保存を読み直しても「使った」のまま（repairSave の上限の直しと食い違わない）', () => {
+    const c = ctxWith()
+    const once = act(enter(player(7, OWNED, PARTY), c, 4), swap, c)
+    const repaired = repairSave(once, c)
+    expect(repaired.repairs).toEqual([])
+    expect(runOf(repaired.save).spellCooldowns.koutai).toBe(1)
+    expect(canCast(repaired.save, 'koutai', c)).toBe(false)
   })
 })

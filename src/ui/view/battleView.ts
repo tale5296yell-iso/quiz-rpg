@@ -27,6 +27,7 @@ import { isEnduring, type SkillBlock, skillStatus } from '../../game/skills.ts'
 import {
   canCast,
   healAmount,
+  isPerStageSpell,
   learnedSpellsOf,
   lowestOptionStars,
   shieldAdvised,
@@ -119,6 +120,8 @@ export type SpellButton = {
   /** あと何回 答えたら使えるか（0 なら待ちなし）と、使った後の待ちの長さ */
   readonly wait: number
   readonly waitMax: number
+  /** 1ステージに1回のスキル（こうたい。wait は「使った」の印。待ちの数を出さない。M26） */
+  readonly perStage: boolean
 }
 
 /** 仲間の顔の欄（M19 の D11。クールタイムは正解の数で減る） */
@@ -257,6 +260,7 @@ function spellReason(save: Save, spell: SpellId, ctx: GameContext): string | nul
   if (run === null || battle === null || battle === undefined) return say(BATTLE.reasonNotNow)
   if (battle.phase !== 'selectGenre' && battle.phase !== 'question') return say(BATTLE.reasonNotNow)
   const wait = spellCooldownOf(save, spell)
+  if (wait > 0 && isPerStageSpell(spell, ctx.balance)) return say(SKILL_BATTLE.reasonUsedThisStage)
   if (wait > 0) return say(BATTLE.spellWaitNote, { n: wait })
   if (spell === 'iyashi') return say(BATTLE.reasonHpFull)
   if (spell === 'miyaburu') return say(BATTLE.reasonKnown)
@@ -705,6 +709,7 @@ export function battleView(save: Save, ctx: GameContext): BattleView | null {
         reason: spellReason(save, spell, ctx),
         wait: spellCooldownOf(save, spell),
         waitMax: ctx.balance.spells[spell].cooldown,
+        perStage: isPerStageSpell(spell, ctx.balance),
       }))
   const members = memberViews(save, run, battle, ctx)
   const shown = bubbleOf(save, run, battle, monster, members, ctx)

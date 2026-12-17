@@ -1073,15 +1073,15 @@
   margin: 0 calc(16.5cqw - 8px);
 }
 
-/* からくり工場（M26）。窓の絵 sheet-factory がまだ無く、仮にお祭りの窓の絵（sheet-festival）を指しているので、
-   切り方もお祭りと同じにしてある。絵が届いたら、その絵の格子で測り直す（area-howto 1.5 の4か所） */
+/* からくり工場（M26。1200×579：上 165（角の歯車の下）・左右 60（真ちゅうの管）・下 120（角のスパナの上）。
+   上のまん中の歯車は y 55 まで、横の歯車は x 100・y 280 まで、下の角のスパナは x 145 まであるので、字とボタンを内へ寄せる） */
 .sheetm.win.at-factory.sheetm-has-art {
-  border-image-slice: 36.1% 6.67% 25.27% 6.67% fill;
-  border-image-width: 16.67cqw 6.67cqw 11.67cqw;
-  padding: calc(7.5cqw + 6px) calc(6.5cqw + 8px) calc(4.5cqw + 8px);
+  border-image-slice: 28.5% 5% 20.7% 5% fill;
+  border-image-width: 13.75cqw 5cqw 10cqw;
+  padding: calc(6.5cqw + 6px) calc(9cqw + 8px) calc(4.5cqw + 8px);
 }
 .sheetm.win.at-factory.sheetm-has-art .sheetm-btns {
-  margin: 0 calc(16.5cqw - 8px);
+  margin: 0 calc(12.5cqw - 8px);
 }
 
 /* ---------- まだ行けない土地をおおう雲の海（cloudSea.ts）。ひらくと、その土地の分だけ左右へ割れる ---------- */

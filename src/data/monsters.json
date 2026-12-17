@@ -1511,7 +1511,7 @@
     "skill": "resetSpells",
     "hpType": "sturdy",
     "attackStyle": "strike",
-    "art": { "emoji": "🔨" },
+    "art": { "emoji": "🔨", "image": "takumin" },
     "sweep": true,
     "description": "ゴーグルと {工具|こうぐ}ベルトの アライグマ。どんな からくりも、{器用|きよう}な {手|て}で {直|なお}して しまう。",
     "charge": true
@@ -1529,7 +1529,7 @@
     "skill": "shards",
     "hpType": "frail",
     "attackStyle": "light",
-    "art": { "emoji": "🐦" },
+    "art": { "emoji": "🐦", "image": "orugori" },
     "description": "オルゴールの {箱|はこ}から {出|で}てきて {歌|うた}う、{金色|きんいろ}の からくりの {小鳥|ことり}。めったに {見|み}られない。"
   },
   {

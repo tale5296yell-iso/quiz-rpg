@@ -99,9 +99,9 @@
   /* 見出しは上の鈴（y 90 まで）の下に。一言は下の角の太鼓とうちわ（左右の端から 17% まで）に届かないよう、内へ寄せる */
   padding: calc(7.5cqw + 2px) calc(17.5cqw) calc(4.5cqw + 4px);
 }
-/* からくり工場（M26）：仮にお祭りの窓の絵なので、切り方もお祭りと同じ。窓の絵が届いたら測り直す */
 .stage-head.sheetm.win.at-factory.sheetm-has-art {
-  padding: calc(7.5cqw + 2px) calc(17.5cqw) calc(4.5cqw + 4px);
+  /* 見出しは上の歯車（y 55 まで）の下に。一言は横の歯車（左右の端から 8% まで）と下の角のスパナ（12% まで）に届かないよう、内へ寄せる */
+  padding: calc(6.5cqw + 2px) calc(13cqw) calc(4.5cqw + 4px);
 }
 .stage-head .sheetm-title {
   font-size: 19px;

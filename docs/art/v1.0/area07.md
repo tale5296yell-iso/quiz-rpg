@@ -5,6 +5,23 @@
 - 緑の背景（#00FF00）で作る絵：なし（すべて青の背景）
 - 枚数：ザコ 3枚×2（目閉じは一括）、ぬし 4枚、レア 2枚、背景 7枚
 
+## 完成（2026-12-17）
+
+17枚すべてそろった（戦闘の背景は作らない。下の 4-1）。ブランチ `art/factory-raw` の `content/art/raw/` に置いてコミットした。**manifest 未登録**。取り込み（manifest への登録・`clipX` の測定・目の範囲）は、エリア7を入れるマイルストーン（M26）で行う（[../../area-howto.md](../../area-howto.md) の 1章）。大きさは、ザコ・道・窓が 2576×1449 か 1449×2576、ぬし・レアが 2048×2048。
+
+| 種類 | 保存名 | メモ |
+|---|---|---|
+| ザコ | `zako-factory-1`・`-blink` | スパナビー・カラクリヌ・トロッカピ（いちばん弱い組。顔ぶれ表の並びを入れ替えた）。キノコンを見本にした前の文の版。犬の顔は「こわい」の指摘で、丸い目・口を少し開けた笑いに直した。目閉じは「ふつうのまばたき」の文で作り直した版（ビーバーの口が変わらないもの） |
+| ザコ | `zako-factory-2`・`-blink` | ネジチュー・ハムギア・ホリモグ（真ん中の組）。エリア6の1組目を見本にした作り直し。目閉じでハムスターの眉が消えたので、同じチャットで戻した |
+| ザコ | `zako-factory-3`・`-blink` | クレーキリン・ジョウキサイ・テツギュウ（いちばん強い組）。エリア5の3組目を見本にした4回目。エリア5の組より少し写実寄り（いその判断で採用）。湯気の端の青を直した |
+| ぬし | `takumin`・`-blink` | 2回目の文（1回目は Gemini に断られた）の、肩の高さでハンマーを構える版。幅÷高さ 1.02、ハンマーの頭は上の3分の1。目閉じは目のまわりだけが違う。腕のない絵・やられた顔は作らない |
+| レア | `rare-factory`・`-blink` | 金の光のふちあり（光は青い背景の上なので、取り込みで `glow` を測る） |
+| 背景 | `bg-battle-factory-lair` | ぬし戦の工房（昼の青空の丸窓）。ぜんまいの鍵を消す編集をした版 |
+| 背景 | `field-factory-1`〜`4` | 門・工場の中・鉱山のトンネル・昼の時計塔。4枚目は、すみかに合わせて昼にした（いその決定） |
+| 窓 | `sheet-factory` | 四隅の歯車の飾りが、枠の内側に少し入っている（切る位置で測る） |
+
+物語の1枚絵（同じブランチ）：`story-festival-lantern`（6章の終わり）、`story-factory-box`（7章の終わり。上から見下ろす構図。ふたの地図が厚みのある板に見える点は、M26 のセッションで物語の側の扱いを相談中）。まばたきの作り直し：`yukiosa-v2-blink-2.jpg`・`bunbun-blink-2.png`・`zako-ruins-3-blink-2.jpg`・`zako-fruit-3-blink-2.jpg`（M25 の P2）。
+
 ## 1. ザコ（3体ずつ1枚。目を閉じた絵も一括で出る）
 
 どれも **新しいチャット**で作る（見本は各節に書いた前のエリアの同じ組の1枚。2026-12-17 にキノコンから替えた）。2枚出たら、1枚目を `zako-factory-<番号>`、2枚目（目を閉じた絵）を `zako-factory-<番号>-blink` で保存する。
@@ -70,38 +87,35 @@ Background: one flat, solid, pure blue color (#0050FF) only, everywhere around a
 After you finish this image, also give me a second image: an edit of that exact same image where only the eyes are closed naturally, as in a quick blink, with relaxed, neutral eyelids that follow the shape of the open eyes (eyebrows and mouth unchanged; not smiling curved eyes, not squeezed shut). Everything else in the second image (characters, poses, sizes, positions, colors, background) must stay exactly the same as the first.
 ```
 
-## 2. ぬし（4枚1組）
+## 2. ぬし：タクミン（`takumin`・`takumin-blink`）
 
-### 2-1. タクミン（`takumin`・`takumin-blink`）
+**書き直した（2026-12-17）**：前の文は「正面で両腕を上げて持ち物を掲げる」形（エリア4〜6 で「躍動感がない」と描き直しになった形）だったので、[boss-04-06-redraw.md](boss-04-06-redraw.md) の 6章（エイゴン・シシオウがうまくいった理由）に合わせて書き直した：ひと目で分かる形の動物（アライグマの目のまわりの黒い模様・しま模様の尾）、役の衣装は少なく大きく（革の前掛け・工具ベルト・額のゴーグル）、振り回す目印の道具が1つ（歯車の頭の大きな真ちゅうのハンマー）、得意なことをしている瞬間・斜め・低いカメラ・手前を大きく。物語（story.md 7章）では「父の道具を何でも直した職人。小箱を作る」だが、物語の場面は入れない（いその指摘 2026-12-13）。**腕のない絵とやられた顔は作らない**（README の頭、boss-04-06-redraw.md）。2枚（ふつう・目閉じ）。
 
-**新しいチャット**で、見本に `content/art/raw/kumagon.jpg`（クマゴン） を添付する。2枚出たら1枚目を `takumin`、2枚目を `takumin-blink` で保存する。
+**1回目の文は Gemini に断られた**（2026-12-17、「third-party content providers」。ゴーグルと道具の「かっこいいアライグマ」「アドベンチャーゲームの表紙のボス」が、有名な作品のアライグマに近いと見られたと考える）。年を取った昔ながらの職人の親方（白いまゆ毛・ほおのひげ・ねじり鉢巻き・額に上げた丸い真ちゅうの作業眼鏡）にし、「表紙のボス」の言い方をやめた2回目の文：
 
-```
-Use the attached image ONLY as a reference for the drawing style (outline, shading, colors, level of detail). The character must be completely different from the attached one: do not copy its body shape, pose, framing or composition. The design is original.
-Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
-The guardian (boss monster) of a friendly clockwork factory: the master craftsman of the clockwork factory, who could fix any tool and makes little puzzle boxes. A big, nimble raccoon with gray-brown fur, a black mask pattern, a ringed tail and very skillful hands, a proud, clever grin.
-Outfit and gear: brass goggles on its forehead, a thick brown leather apron covering the chest and belly, a leather tool belt full of tools, copper arm bands. The upper body is fully clothed (no bare chest or belly).
-Pose: standing tall on its hind legs, body turned three-quarters to the left, a big hammer raised high in one hand and a big brass wrench raised high in the other, ready to build something amazing. Both arms are clearly away from the body, with blue background visible between the arms and the body.
-Strength level: this is the guardian of the seventh area of a sixteen-area adventure, so it looks bigger, more impressive and more powerful than the guardian of the area before, and clearly bigger and more imposing than every small monster of its own area. Still friendly for kids, never scary. Its hands look clever and able to hold tools.
-Do not use any blue, cyan or purple colors on the character or its gear. Full body, centered, about 85% of the image height, with empty space around it. Square 1:1 image.
-Background: one flat, solid, pure blue color (#0050FF) only. No gradient, no floor, no cast shadow, no other objects.
-After you finish this image, also give me a second image: an edit of that exact same image where only the eyes are closed naturally, as in a quick blink, with relaxed, neutral eyelids that follow the shape of the open eyes (eyebrows and mouth unchanged; not smiling curved eyes, not squeezed shut). Everything else in the second image (character, pose, size, position, colors, background) must stay exactly the same as the first.
-```
-
-### 2-2. 腕のない絵（`takumin-noarms`）
-
-同じチャットの続きで、**2-1 の1枚目（目を開けた絵）を添付**する。
+**新しいチャット**で、見本に `content/art/raw/mikeondo-v2.jpg`（エリア6のぬし。画風と強さの見本）1枚を添付する。4枚出たら、いそが1枚を選ぶ。
 
 ```
-Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors and the same flat blue background. Remove only the two raised arms completely (from the shoulders), together with the hammer and the wrench, and fill the shoulders and the sides of the body naturally, as if those arms were not there. Everything else (the face, the goggles, the apron, the tool belt, the tail and the legs) stays exactly as it is. Do not move, redraw or add anything else.
+Use the attached image ONLY as a reference for the drawing style, the line quality, the shading and the dynamic energy. Draw a completely different, original character: do NOT copy the cat, its clothes or its pose.
+Style: hand-painted digital illustration for a family storybook RPG, soft cel shading, clean warm dark-brown outlines (not black), strong golden rim light, rich warm colors, a light painterly texture, simple readable shapes that still look good when small. No text, no letters, no logos, no UI, no watermark.
+Subject: an original character for our own game: a big, old raccoon who is the master craftsman of a friendly clockwork factory in a storybook world, the kind of old master who can fix any tool. He looks strong, proud, clever and reliable, a respected old master at work. Kind at heart, never scary.
+Body: a big, sturdy raccoon standing on two legs, with broad shoulders, thick strong arms and very skillful hands with five nimble fingers. Gray-brown fur, the black mask pattern around the eyes, a big bushy tail with dark rings. He is old: bushy white eyebrows and white cheek whiskers.
+Outfit (few and bold): a twisted cloth headband, old round brass work spectacles pushed up on the forehead, a thick brown leather work apron covering the chest and belly, a cream work shirt with rolled-up sleeves, a leather tool belt with a few tools.
+Signature item: one huge brass hammer with a head shaped like a big gear, on a long wooden handle.
+Pose: a dynamic three-quarter view, body twisted, NOT facing straight to the front and NOT symmetrical. He steps forward in a low, wide stance, one knee bent deep in front, and swings the big gear hammer down across his body in a wide, powerful arc, as if striking a giant piece of metal, his ringed tail whirling behind him, the apron flying. His free hand is open in front of his chest, fingers spread.
+Camera: low angle looking up at him, strong foreshortening. His head, the near hand and the gear hammer head are closest to the viewer and the largest.
+Head: big and dominant, the head takes up about 40% of the figure height. Sharp, shining dark eyes inside the black mask, under the bushy white eyebrows, a confident, wise half-smile with the mouth almost closed, ears upright.
+Strength level: the guardian of the seventh area of a sixteen-area adventure, clearly mightier and more imposing than the cat in the attached image.
+Overall silhouette: a strong diagonal shape, about as wide as it is tall (no wider than 1.15 times its height). The head, the face, the hands and the hammer head are in the upper two thirds of the figure; nothing is raised higher than the top of his ears. The whole character is inside the image, with a little empty space around it. Square 1:1 image.
+Do not use any blue, cyan or purple colors on the character or its gear; shade white or cream parts with warm cream and warm gray, never with blue.
+Background: one flat, solid, pure blue color (#0050FF) only, the same color right up to the edges of the character. No glow or halo around the character, no gradient, no floor, no cast shadow, no dust, no sparks, no effects, no other objects.
+Give me 4 different versions of this picture, each with a slightly different pose and camera angle.
 ```
 
-### 2-3. やられた顔（`takumin-defeated`）
-
-同じチャットの続きで、**2-1 の1枚目を添付**する。全ぬし共通の文（「負けたー」と目をぎゅっとつぶった顔。汗は白）。
+**目を閉じた絵**：選んだ1枚を、同じチャットの続きで添付し直して、次を貼る。保存名は `takumin-blink`。
 
 ```
-Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors, all of its clothes, items and accessories and the same flat blue background. Change only the face: a classic "I lost!" defeated face: both eyes squeezed tightly shut (drawn as simple curved lines), eyebrows tilted up in a troubled way, mouth open in a wobbly, frustrated "aww" shape. It looks like it lost a fair match: not hurt, not crying, not scary, and no swirly eyes. Add one small sweat drop on the forehead, drawn in pure white (not light blue, not blue). Do not move, redraw or add anything else.
+Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors and the same flat blue background. Change only the eyes: close them naturally, as in a quick blink, with relaxed, neutral eyelids that follow the shape of the open eyes. Keep the eyebrows, the mouth and the rest of the face exactly as they are. Not smiling curved eyes, not squeezed shut. Do not move, redraw or add anything else.
 ```
 
 ## 3. レア：オルゴリ（`rare-factory`・`rare-factory-blink`）
@@ -144,12 +158,14 @@ The master craftsman's great workshop, seen from eye level: a huge wooden workbe
 
 ### 4-3. フィールド1（`field-factory-1`）
 
+**文を書き直した（2026-12-17）**：4-3〜4-6 は、エリア6で分かった「テーマの小物を多めに・道の左右を囲まない」（README）に合わせて、物を足した。ザコ戦の背景にもなる（M25 の P6）。
+
 新しいチャット、見本 `content/art/raw/field-forest-1.jpg`。
 
 ```
 Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
 Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
-The same first-person view as the attached image: the same camera, the same width and shape of the path, and the vanishing point at the same position (about 50% from the top, center). Vertical 9:16 image. The factory gate: the path leads to a big iron gate with brass gears on it, red brick buildings with tall chimneys puffing white smoke, a warm sunny sky. Keep the bottom third simple (only the path and the ground) because game buttons will cover it. No signpost, no characters, no creatures, no text.
+The same first-person view as the attached image: the same camera, the same width and shape of the path, and the vanishing point at the same position (about 50% from the top, center). Vertical 9:16 image. A sunny morning at the factory gate, open and airy (do not wall in the sides of the path, do not frame the image with big trees). The cobblestone path leads straight ahead through a wide, open iron gate decorated with big brass gears and rivets. Beyond it, a friendly town of red brick factory buildings with tall chimneys puffing soft white steam, copper pipes running between the roofs, a big slowly turning waterwheel by a small canal on one side. Near the path: a few stacked wooden crates, a brass street lamp, a small cart full of gears, barrels, a patch of grass and small flowers. A clear blue sky with soft white clouds and warm sunlight. Keep the bottom third simple (only the path and the ground) because game buttons will cover it. No signpost, no characters, no creatures, no text.
 ```
 
 ### 4-4. フィールド2（`field-factory-2`）
@@ -159,7 +175,7 @@ The same first-person view as the attached image: the same camera, the same widt
 ```
 Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
 Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
-The same first-person view as the attached image: the same camera, the same width and shape of the path, and the vanishing point at the same position (about 50% from the top, center). Vertical 9:16 image. Along the conveyor belts: the path runs beside long conveyor belts carrying crates and gears, big brass machines with turning wheels, warm lamps. Keep the bottom third simple (only the path and the ground) because game buttons will cover it. No signpost, no characters, no creatures, no text.
+The same first-person view as the attached image: the same camera, the same width and shape of the path, and the vanishing point at the same position (about 50% from the top, center). Vertical 9:16 image. Inside a huge, bright factory hall with tall windows and warm daylight, open and airy (do not wall in the sides of the path). The path runs straight ahead between long, low conveyor belts on both sides carrying wooden crates, brass gears and little clockwork parts. Big brass machines with slowly turning gears and wheels stand a little farther back, copper pipes with small puffs of white steam, gauges and levers, hanging warm lamps, a high wooden roof with skylights. In the distance, a wide doorway opens to the sunny outside. Cheerful and busy, never dark. Keep the bottom third simple (only the path and the ground) because game buttons will cover it. No signpost, no characters, no creatures, no text.
 ```
 
 ### 4-5. フィールド3（`field-factory-3`）
@@ -169,7 +185,7 @@ The same first-person view as the attached image: the same camera, the same widt
 ```
 Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
 Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
-The same first-person view as the attached image: the same camera, the same width and shape of the path, and the vanishing point at the same position (about 50% from the top, center). Vertical 9:16 image. The mine tunnel: a walkway beside mine-cart rails inside a tunnel with wooden beams, warm hanging lamps, a few mine carts, a bright exit ahead. Keep the bottom third simple (only the path and the ground) because game buttons will cover it. No signpost, no characters, no creatures, no text.
+The same first-person view as the attached image: the same camera, the same width and shape of the path, and the vanishing point at the same position (about 50% from the top, center). Vertical 9:16 image. A warm, friendly mine tunnel, not dark or scary: the path runs straight ahead beside a pair of mine-cart rails, under sturdy wooden beams. Warm hanging lanterns light the rocky walls, with small sparkling crystals and veins of gold in the rock. A few mine carts full of shiny ore stand on the rails, wooden buckets, a pickaxe and a shovel leaning on a beam, a small brass pump. At the far end, a big round tunnel exit glows with bright daylight and green outside. Open and airy (keep a wide space around the path). Keep the bottom third simple (only the path and the ground) because game buttons will cover it. No signpost, no characters, no creatures, no text.
 ```
 
 ### 4-6. フィールド4（`field-factory-4`）
@@ -181,7 +197,7 @@ The same first-person view as the attached image: the same camera, the same widt
 ```
 Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
 Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
-The same first-person view as the attached image: the same camera, the same width and shape of the path, and the vanishing point at the same position (about 50% from the top, center). Vertical 9:16 image. In bright daytime: the path leads to a tall clock tower workshop with warm windows and a big clock face without numbers, gears and copper pipes on its walls, a little white steam from its chimneys, a clear blue sky with soft white clouds and warm sunlight. Keep the bottom third simple (only the path and the ground) because game buttons will cover it. No signpost, no characters, no creatures, no text.
+The same first-person view as the attached image: the same camera, the same width and shape of the path, and the vanishing point at the same position (about 50% from the top, center). Vertical 9:16 image. Bright daytime: the path leads straight ahead to a tall clock tower workshop at the top of a gentle slope, the last stop before the master craftsman's home, open and airy (do not wall in the sides of the path, do not frame the image with big trees). The tower is red brick and wood, with warm windows, a big round clock face without numbers, big brass gears and copper pipes on its walls and a little white steam from its chimneys. Around the path: brass street lamps, a small bridge over a canal, a few crates and barrels, a little garden with flowers, a row of small workshop houses with gear signs (no letters) far to the sides. A clear blue sky with soft white clouds and warm sunlight. Keep the bottom third simple (only the path and the ground) because game buttons will cover it. No signpost, no characters, no creatures, no text.
 ```
 
 ### 4-7. エリアの窓（`sheet-factory`）

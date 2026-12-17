@@ -30,7 +30,7 @@ export type ArtSizeInput = {
 /** 知らせる目安：ほかのエリアのザコの平均から、これより小さい（割合）と知らせる（仮） */
 export const ART_SIZE_WARN_RATIO = 0.15
 /** そろえる scale の案の上限（schema.ts の ART_SCALE_MAX と同じ） */
-export const ART_SIZE_MAX_SCALE = 1.3
+export const ART_SIZE_MAX_SCALE = 1.6
 /** scale の案を丸める刻み */
 const SCALE_STEP = 0.05
 

@@ -508,40 +508,41 @@ const FESTIVAL: TrackDef = {
   ],
 }
 
-// ---- からくり工場：歯車と蒸気の工場（変ロ長調・112bpm。M26）。旋律はホルンで、付点の「タン・タ」をくり返す
-// 規則正しい形（ほかの道中の曲のなめらかな旋律と変える）。チェレスタの8分音符を時計の歯車の刻みのように鳴らし続け、
-// ティンパニを1拍目と3拍目に打って、金物を打つ音に寄せる。ハイハットは裏の刻みを細かく（蒸気の しゅっ しゅっ）。
-// 和音は外の C（ハ長調の和音）を経て F へ戻るのを見せ場にする。くり返しは 16小節で 約34 秒 ----
-const FACTORY_PROG = 'Bb | Bb | Eb | F | Gm | Eb | C | F | Bb | Dm | Eb | Bb | Gm | C | F | Bb'
+// ---- からくり工場：歯車と蒸気の工場（ニ短調・ドリア寄り・100bpm。M26）。いその指摘（2026-12-17）で書き直した：
+// 前の版（変ロ長調・チェレスタの刻み・はずむ付点の旋律）は「子どもっぽい・遊園地のよう」だった。
+// 低いチェロの8分の刻みをピストンのように休まず鳴らし、ティンパニを1拍目と3拍目に打ってハンマーに、ピチカートの裏の刻みを
+// 歯車に、ハイハットを蒸気に寄せる。旋律は金管で低めに、どっしりと。Dm と G（ドリアの明るい和音）の行き来で、暗すぎない
+// 働く場所の力強さを出す。くり返しは 16小節で 約38 秒 ----
+const FACTORY_PROG = 'Dm | G | Dm | G | Bb | C | Dm | Dm | F | C | Gm | Dm | Bb | C | A | Dm'
 const FACTORY_MELODY = joinParts(
-  'D5 . D5 F5 - . Bb5 -',
-  'A5 - F5 - D5 - C5 -',
-  'Eb5 . Eb5 G5 - . Bb5 -',
-  'A5 - - - F5 - . .',
-  'G5 . G5 Bb5 - . D6 -',
-  'C6 - Bb5 - G5 - Eb5 -',
-  'E5 - G5 - C6 - Bb5 A5',
-  'A5 - - - - - . .',
-  'F5 . F5 D5 F5 . Bb5 -',
-  'A5 . A5 F5 A5 . D6 -',
-  'C6 - Bb5 - G5 Bb5 Eb6 -',
-  'D6 - - - Bb5 - . .',
-  'G5 - Bb5 - D6 - G5 -',
-  'E5 - G5 - C6 - E6 -',
-  'F6 - Eb6 - C6 - A5 -',
-  'Bb5 - - - - - . .',
+  'D5 - - A4 D5 - F5 -',
+  'E5 - D5 - B4 - G4 -',
+  'A4 - - D5 F5 - A5 -',
+  'G5 - - - - - . .',
+  'F5 - D5 - Bb4 - D5 -',
+  'E5 - G5 - C5 - E5 -',
+  'D5 - - - A4 - D5 -',
+  'D5 - - - - - . .',
+  'C5 - - F5 A5 - G5 F5',
+  'E5 - - - G5 - - -',
+  'D5 - - G4 Bb4 - D5 -',
+  'F5 - E5 - D5 - - -',
+  'F5 - - D5 F5 - Bb5 -',
+  'G5 - - E5 G5 - C6 -',
+  'C#6 - - - A5 - E5 -',
+  'D5 - - - - - . .',
 )
 const FACTORY: TrackDef = {
-  bpm: 112,
+  bpm: 100,
   stepsPerBar: S,
   bars: 16,
   parts: [
-    { inst: 'horn', gain: 0.4, notes: FACTORY_MELODY },
-    { inst: 'celesta', gain: 0.1, notes: chordPart(FACTORY_PROG, S, '5 8 5 8 5 8 5 8', 5) },
-    { inst: 'bass', gain: 0.36, notes: chordPart(FACTORY_PROG, S, '1 . . 1 5 . . 5', 2) },
-    { inst: 'timpani', gain: 0.3, notes: chordPart(FACTORY_PROG, S, '1 . . . 1 . . .', 2) },
-    { inst: 'strings', gain: 0.07, notes: chordPart(FACTORY_PROG, S, 'chord - - - - - - -', 3) },
-    { inst: 'drums', gain: 0.26, notes: repeatBar('k . h h s . h h', 16) },
+    { inst: 'brass', gain: 0.36, notes: FACTORY_MELODY },
+    { inst: 'cello', gain: 0.32, notes: chordPart(FACTORY_PROG, S, '1 1 5 1 1 1 5 1', 2) },
+    { inst: 'pizz', gain: 0.16, notes: chordPart(FACTORY_PROG, S, '. 8 . 5 . 8 . 5', 3) },
+    { inst: 'timpani', gain: 0.36, notes: chordPart(FACTORY_PROG, S, '1 . . . 1 . . .', 2) },
+    { inst: 'strings', gain: 0.08, notes: chordPart(FACTORY_PROG, S, 'chord - - - - - - -', 3) },
+    { inst: 'drums', gain: 0.3, notes: repeatBar('k . s h k . s h', 16) },
   ],
 }
 

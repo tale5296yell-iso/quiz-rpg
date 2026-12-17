@@ -56,8 +56,12 @@ describe('bgmOf', () => {
     expect(bgmOf('stages', zako, null, null)).toEqual({ id: 'map', delayMs: 0 })
   })
 
-  it('ステージクリアからは、そのエリアの曲（上に出る次の道中の会話まで、戦闘の曲を引きずらない）', () => {
-    expect(bgmOf('stageClear', zako, null)).toEqual({ id: 'forest', delayMs: 0 })
+  it('ステージクリアは、短いクリアの曲を1回鳴らしてから、そのエリアの曲（戦闘の曲を引きずらない）', () => {
+    expect(bgmOf('stageClear', zako, null)).toEqual({
+      id: 'stageClear',
+      delayMs: 0,
+      after: 'forest',
+    })
   })
 
   it('地図・ステータス・図鑑は map', () => {

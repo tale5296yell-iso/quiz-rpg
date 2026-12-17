@@ -13,6 +13,8 @@ export type BgmChoice = {
   readonly id: TrackId
   /** 入りを遅らせる（ボスの登場のうなりの後に入る） */
   readonly delayMs: number
+  /** 1回だけ鳴らす曲（once）が鳴り終わった後に続ける曲 */
+  readonly after?: TrackId
 } | null
 
 /** ボスの登場の効果音（低いうなり 0.7 秒）の後に、ボスの曲を入れる */
@@ -45,9 +47,10 @@ export function bgmOf(
     }
     // ステージクリアからは、そのエリアの曲。この画面の上に次の道中や笛の会話が出るので、戦闘の曲のままだと
     // 道を歩きだすまで残ってしまう（いその指摘 2026-12-14。M13 の D4 では戦闘の曲のままだった）
+    // 頭に短いクリアの曲を1回鳴らし、鳴り終わったらエリアの曲（クリアした感を出す。いその依頼 2026-12-17）
     case 'stageClear': {
       const area = AREA_TRACKS[save?.run?.areaId ?? '']
-      return play(area ?? 'map')
+      return { id: 'stageClear', delayMs: 0, after: area ?? 'map' }
     }
     case 'defeat':
       return null

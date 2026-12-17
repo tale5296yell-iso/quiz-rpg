@@ -69,6 +69,8 @@ export type CueKind =
   | 'soup'
   | 'revived'
   | 'endured'
+  // M25：サービス もんだい（候補の★が下がった）
+  | 'saabisu'
   | 'playerDefeated'
 
 /** 演出の効果（CSS のアニメーションに対応する） */
@@ -97,6 +99,7 @@ export type Cue = {
     readonly kind: PreparedKind
     readonly by: string
     readonly left: number
+    readonly power: number
   } | null
   /** まもりのたてが立っている・ボスが ためている（札の印。M15 の D2） */
   readonly shield: boolean
@@ -122,7 +125,12 @@ type Values = {
   weaknessKnown: boolean
   favoriteKnown: boolean
   combo: number
-  prepared: { readonly kind: PreparedKind; readonly by: string; readonly left: number } | null
+  prepared: {
+    readonly kind: PreparedKind
+    readonly by: string
+    readonly left: number
+    readonly power: number
+  } | null
   shield: boolean
   charging: boolean
 }
@@ -498,6 +506,9 @@ export function buildTimeline(prev: Save | null, next: Save, ctx: GameContext): 
           push('yobinaoshi', say(BATTLE.yobinaoshi), 'flash')
         } else if (event.spell === 'betsunomichi') {
           push('betsunomichi', say(BATTLE.betsunomichi), 'flash')
+        } else if (event.spell === 'saabisu') {
+          // サービス もんだい（M25 の D3）：候補の札の★は、再生の後の画面で下がって見える
+          push('saabisu', say(SKILL_BATTLE.saabisu), 'flash')
         } else if (event.spell === 'attakasupu') {
           // あったか スープ（M24 の D6）：1匹を最大HP まで
           values.members = values.members.map((m) =>

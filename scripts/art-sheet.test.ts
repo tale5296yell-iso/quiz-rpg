@@ -86,6 +86,44 @@ describe('すき間で分ける', () => {
   })
 })
 
+describe('横に重なる体を、行で分ける（clipXBelow。M25 の zako-festival-2）', () => {
+  // 左の体の しっぽ（下の行）が右へ、右の体の うちわ（上の行）が左へ はみ出して、縦のすき間がない絵
+  const overlap = keyOut(
+    picture(20, 8, [
+      { x: 1, y: 3, w: 6, h: 4 },
+      { x: 7, y: 6, w: 4, h: 1 },
+      { x: 12, y: 2, w: 6, h: 5 },
+      { x: 5, y: 0, w: 7, h: 2 },
+    ]),
+  )
+
+  it('縦のすき間はない。上の行と下の行に分けて数えると、それぞれに境が引ける', () => {
+    expect(proposeColumnRanges([opaqueColumns(overlap)], 2)).toBeNull()
+    expect(cutColumns(opaqueColumns(overlap, 0, 3), [0, 4])).toEqual([])
+    expect(cutColumns(opaqueColumns(overlap, 3), [0, 12])).toEqual([])
+    expect(cutColumns(opaqueColumns(overlap, 3), [0, 9])).toEqual([9])
+  })
+
+  it('下の行は below の範囲で残す', () => {
+    const left = clearOutsideColumns(overlap, [0, 4], { y: 3, range: [0, 12] })
+    expect(opaqueBounds(left, 128)).toEqual({ x: 1, y: 3, w: 10, h: 4 })
+    const right = clearOutsideColumns(overlap, [4, 20], { y: 3, range: [12, 20] })
+    expect(opaqueBounds(right, 128)).toEqual({ x: 5, y: 0, w: 13, h: 7 })
+  })
+
+  it('clipXBelow は clipX と一緒に書き、左が右より小さい', () => {
+    const parse = (monsters: object[]) => ManifestSchema.parse({ monsters, backdrops: [] })
+    const base = { set: 'a', base: 'zako-festival-2.jpg' }
+    expect(checkManifest(parse([{ ...base, clipX: [0, 4], clipXBelow: [3, 0, 12] }]))).toEqual([])
+    expect(checkManifest(parse([{ ...base, clipXBelow: [3, 0, 12] }]))).toEqual([
+      'monsters a: clipXBelow は clipX と一緒に書きます',
+    ])
+    expect(checkManifest(parse([{ ...base, clipX: [0, 4], clipXBelow: [3, 12, 12] }]))).toEqual([
+      'monsters a: clipXBelow の左が右以上です',
+    ])
+  })
+})
+
 describe('manifest の clipX', () => {
   const entry = (set: string, clipX?: [number, number], blink = 'zako-cave-1-blink.jpg') => ({
     set,

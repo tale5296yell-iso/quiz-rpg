@@ -8,6 +8,9 @@ import { AREA_TRACKS, loopSeconds, NEXT_TRACKS, TRACK_IDS, TRACKS, totalSeconds 
 /** 1周の長さの範囲（秒）。上限はメモリのため（モノラル 22kHz で 1曲 約4.8MB まで。D1。いちばん長いのは、ゆっくりした家の曲） */
 const MIN_LOOP_SECONDS = 10
 const MAX_LOOP_SECONDS = 55
+/** 1回だけ鳴らす曲の長さの範囲（秒） */
+const MIN_ONCE_SECONDS = 3
+const MAX_ONCE_SECONDS = 8
 /** 音の高さの範囲（C1〜C7） */
 const LOWEST = 24
 const HIGHEST = 96
@@ -16,6 +19,12 @@ describe.each(TRACK_IDS)('曲 %s', (id) => {
   const track = TRACKS[id]
 
   it('くり返す部分の長さと、前奏を合わせた長さが範囲の中', () => {
+    if (track.once === true) {
+      // 1回だけ鳴らす短い曲（ステージクリア）
+      expect(totalSeconds(track)).toBeGreaterThanOrEqual(MIN_ONCE_SECONDS)
+      expect(totalSeconds(track)).toBeLessThanOrEqual(MAX_ONCE_SECONDS)
+      return
+    }
     expect(loopSeconds(track)).toBeGreaterThanOrEqual(MIN_LOOP_SECONDS)
     expect(totalSeconds(track)).toBeLessThanOrEqual(MAX_LOOP_SECONDS)
     expect(track.introBars ?? 0).toBeLessThan(track.bars)

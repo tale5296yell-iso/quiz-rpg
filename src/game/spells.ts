@@ -3,17 +3,17 @@
 // 使っても ターンは消費しない（敵は攻撃しない）。効き目がない場面では使えない。
 // 状態の書き換え（クールタイム、図鑑に記録するなど）は run.ts の step が行う。
 
-import type { Save } from '../data/saveSchema.ts'
+import type { GenreOption, Save } from '../data/saveSchema.ts'
 import type { Balance } from './balance.ts'
 import type { GameContext } from './context.ts'
 import { enemyStats } from './enemy.ts'
 import { activeMembers, companionInfo } from './party.ts'
 import { learnedSpells } from './progression.ts'
-import { canSwapQuestion } from './questionPicker.ts'
+import { canSwapQuestion, resolveStars } from './questionPicker.ts'
 import { type RngResult, type RngState, sample } from './random.ts'
 import { ceilByRate } from './rate.ts'
 import { isFavoriteKnown, isWeaknessKnown } from './save.ts'
-import type { SpellId } from './types.ts'
+import { type SpellId, STARS, type Stars } from './types.ts'
 
 export type SpellStatus = {
   /** 覚えている */
@@ -81,6 +81,48 @@ export function soupTarget(
 }
 
 /**
+ * サービス もんだい（M25 の D3 の案 A）の効き目：今の ジャンルの候補の★を、それぞれ1つ下げる。
+ * 決め事（計画レビュー E7）：
+ * (a) 候補に★がある（★の先出しがオン）ときだけ。★の無い候補は そのまま
+ * (b) 候補ごとに、★−1 で引ける問題の★（resolveStars）が今の★より低いときだけ下げる（★1・下の★の問題が無い候補は そのまま）
+ * (c) 使った後に よびなおし・とくいよび・みちしお で入れ替わった候補には効かない（候補の★を書き換えるだけで、印を残さない）
+ * 1つも下がらなければ null。lowered は下げた候補の数
+ */
+export function saabisuOptions(
+  save: Save,
+  ctx: GameContext,
+): { readonly options: GenreOption[]; readonly lowered: number } | null {
+  const run = save.run
+  const battle = run?.battle
+  if (run === null || run === undefined || battle === null || battle === undefined) return null
+  let lowered = 0
+  const options = battle.genreOptions.map((o): GenreOption => {
+    const stars = o.stars
+    if (stars === undefined) return o
+    const below = STARS.find((s) => s === stars - 1)
+    if (below === undefined) return o
+    const resolved: Stars = resolveStars(
+      o.genre,
+      below,
+      save.questions.seenIds,
+      run.recentQuestionIds,
+      ctx,
+    )
+    if (resolved >= stars) return o
+    lowered += 1
+    return { genre: o.genre, stars: resolved }
+  })
+  return lowered === 0 ? null : { options, lowered }
+}
+
+/** 今の ジャンルの候補の いちばん低い★（★の先出しが無い・戦闘の外なら null。サービス もんだい の案内と sim のボット） */
+export function lowestOptionStars(save: Save): number | null {
+  const options = save.run?.battle?.genreOptions ?? []
+  const stars = options.flatMap((o) => (o.stars === undefined ? [] : [o.stars]))
+  return stars.length === 0 ? null : Math.min(...stars)
+}
+
+/**
  * まもりのたて を勧めてよいか（画面の案内と sim のボットで同じ判断にする。M15 の実装レビューの必須）。
  * 使えて、いやし も すぐ使えるとき（いやし が待ちなら、HP の低いときは いやし を待つより たてを先に、とは言わない）
  */
@@ -92,7 +134,8 @@ export function shieldAdvised(save: Save, ctx: GameContext): boolean {
  * その スキルを、今この場面で使えるか。
  * フィールド（run.battle が null）では いやし だけ。知恵比べ（チュートリアル戦）では使えない。
  * よびなおし・まもりのたて は ジャンル選択のときだけ、ふたつけし・べつのみち は出題中だけ（M15 の D1・D2、M23）。
- * あったか スープ は戦闘の中だけ（フィールドは いやし だけのまま。M24 の D6）
+ * あったか スープ は戦闘の中だけ（フィールドは いやし だけのまま。M24 の D6）。
+ * サービス もんだい は ジャンル選択のときだけ（M25 の D3）
  */
 export function canCast(save: Save, spell: SpellId, ctx: GameContext): boolean {
   const run = save.run
@@ -141,6 +184,9 @@ export function canCast(save: Save, spell: SpellId, ctx: GameContext): boolean {
     case 'attakasupu':
       // ジャンル選択か出題中。HP の減った子（気絶していない）がいるとき（M24 の D6）
       return (inSelect || inQuestion) && soupTarget(save, ctx) !== null
+    case 'saabisu':
+      // ジャンル選択のとき。★が1つ以上 下がる候補があるとき（M25 の D3）
+      return inSelect && saabisuOptions(save, ctx) !== null
   }
 }
 
@@ -160,6 +206,7 @@ export function spellAvailability(save: Save, ctx: GameContext): Record<SpellId,
     mamorinotate: entry('mamorinotate'),
     betsunomichi: entry('betsunomichi'),
     attakasupu: entry('attakasupu'),
+    saabisu: entry('saabisu'),
   }
 }
 

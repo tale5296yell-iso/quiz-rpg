@@ -47,4 +47,6 @@ export const SPELL_HINT: Readonly<Partial<Record<SpellId, TextEntry>>> = {
   betsunomichi: t('bubble', '{読|よ}めない {問題|もんだい}は「べつのみち」'),
   // あったか スープ（M24 の D6）：HP の減った子がいる ジャンル選択で1回
   attakasupu: t('bubble', '{弱|よわ}った {仲間|なかま}には「あったか スープ」'),
+  // サービス もんだい（M25 の D3）：簡単な候補が無い ジャンル選択で1回。入れ替わった候補には効かない（よびなおし などの後）
+  saabisu: t('bubble', '{難|むずか}しい ときは「サービス もんだい」で ★を {下|さ}げられるよ'),
 }

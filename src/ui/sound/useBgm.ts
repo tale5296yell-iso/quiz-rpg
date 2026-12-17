@@ -17,9 +17,10 @@ export function useBgm(state: AppState, screen: Screen, cue: Cue | null): void {
   const choice = bgmOf(screen, currentSave(state), cue, state.stageAreaId)
   const id = choice?.id ?? null
   const delayMs = choice?.delayMs ?? 0
+  const after = choice?.after
   useEffect(() => {
-    setBgm(id === null ? null : { id, delayMs })
-  }, [id, delayMs])
+    setBgm(id === null ? null : after === undefined ? { id, delayMs } : { id, delayMs, after })
+  }, [id, delayMs, after])
 
   useEffect(() => {
     const onChange = () => setPageHidden(document.visibilityState === 'hidden')

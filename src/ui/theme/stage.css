@@ -37,6 +37,13 @@
   --st-num: #c8463c;
   --st-sub: #e6f0ff;
 }
+/* お祭りの町：窓の赤い柱と、ちょうちんの明かり（M25） */
+.stage-screen.st-festival {
+  --st-card: #3c1812;
+  --st-shade: 26 8 4;
+  --st-num: #d8453a;
+  --st-sub: #ffe4c4;
+}
 .stage-body {
   position: relative;
   z-index: 1;
@@ -55,6 +62,12 @@
   gap: 6px;
   padding: 12px 14px;
   animation: none;
+}
+/* 窓の絵のある見出しは、どのエリアでも同じ高さ（いちばん上下の余白が大きい果物の島に合わせる。中身は上下の真ん中。
+   いその指摘 2026-12-17：エリアごとに窓の大きさが違った） */
+.stage-head.sheetm.win.sheetm-has-art {
+  min-height: calc(15cqw + 74px);
+  justify-content: center;
 }
 .stage-head.sheetm.win.at-forest.sheetm-has-art {
   padding: calc(7.2cqw + 4px) calc(6.1cqw + 8px) calc(3.4cqw + 4px);
@@ -75,11 +88,16 @@
   /* 見出しは上の雪の結晶（y 105 まで）の下に。一言は下の角の手袋と雪（左右の端から 21% まで）に届かないよう、内へ寄せる */
   padding: calc(8.8cqw + 2px) calc(20cqw) calc(4.5cqw + 4px);
 }
+.stage-head.sheetm.win.at-festival.sheetm-has-art {
+  /* 見出しは上の鈴（y 90 まで）の下に。一言は下の角の太鼓とうちわ（左右の端から 17% まで）に届かないよう、内へ寄せる */
+  padding: calc(7.5cqw + 2px) calc(17.5cqw) calc(4.5cqw + 4px);
+}
 .stage-head .sheetm-title {
   font-size: 19px;
 }
 .stage-head .sheetm-hint {
-  font-size: 14px;
+  /* 狭い画面では少し小さくして、ジャンルが2つの一言も1行に収める（2行になると窓が高くなる。いその指摘 2026-12-17） */
+  font-size: min(14px, 3.6cqw);
   line-height: 1.6;
   /* 折り返すときは分かち書きの空白で（「みた/い」と切れないように） */
   word-break: keep-all;
@@ -201,11 +219,12 @@
 .stage-list > li:first-child {
   margin-bottom: auto;
 }
-/* ボス（一番上） */
+/* ボス（一番上）。どのエリアでも同じ高さ（ステージの数で縮まないように。いその指摘 2026-12-17） */
 .stage-list > li:last-child {
-  flex-grow: 1.3;
-  min-height: 90px;
-  max-height: 124px;
+  flex: none;
+  height: 112px;
+  min-height: 112px;
+  max-height: 112px;
   margin-top: auto;
 }
 .stage-card {
@@ -298,6 +317,21 @@
   color: var(--st-sub);
   text-shadow: 0 1px 2px rgb(0 0 0 / 0.8);
 }
+/* 目安 Lv の行（M25 の D6）：「目安 Lv 12」と「今の 仲間 Lv 10」を並べる。足りるかを色で示さない。
+   幅が足りなければ2つ目を次の行へ（1つずつは折らない）。カード全体がボタンなので、ここは押せる物を持たない */
+.stage-card-guide {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 10px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--st-sub);
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.8);
+}
+.stage-card-guide > span {
+  white-space: nowrap;
+}
 .stage-card-rec {
   display: inline-flex;
   align-items: center;
@@ -351,7 +385,8 @@
   color: #c9d0d6;
 }
 .stage-card-locked .stage-card-name,
-.stage-card-locked .stage-card-sub {
+.stage-card-locked .stage-card-sub,
+.stage-card-locked .stage-card-guide {
   color: #b9c1c8;
 }
 /* ボス：赤い縁、右にボスの絵がのぞく（まだ行けなければ影） */

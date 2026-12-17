@@ -593,6 +593,69 @@ describe('parseContent：エラー', () => {
   }
 })
 
+describe('parseContent：目安 Lv（guide。M25 の D6）', () => {
+  const guided = (first: unknown, second: unknown) =>
+    withArea({
+      stages: AREA.stages.map((stage, i) => ({ ...stage, guide: i === 0 ? first : second })),
+    })
+
+  it('値は省いてよい。あるときは手前より下がらなければ通る', () => {
+    expect(messages(parse(raw()), 'error')).toEqual([])
+    const ok = parse(
+      guided({ relaxed: 2, normal: 3, challenge: 3 }, { relaxed: 2, normal: 4, challenge: 5 }),
+    )
+    expect(messages(ok, 'error')).toEqual([])
+    expect(ok.content?.areas[0]?.stages[1]?.guide).toEqual({ relaxed: 2, normal: 4, challenge: 5 })
+    // 片方のステージだけでもよい
+    expect(
+      messages(parse(guided(undefined, { relaxed: 1, normal: 1, challenge: 1 })), 'error'),
+    ).toEqual([])
+  })
+
+  it('奥のステージで下がる・Lv の上限を越える・欠けた難易度はエラー', () => {
+    const down = parse(
+      guided({ relaxed: 5, normal: 5, challenge: 5 }, { relaxed: 4, normal: 5, challenge: 5 }),
+    )
+    expect(messages(down, 'error').join('\n')).toContain(
+      'relaxed の目安 Lv 4 が、手前の forest stages[0]（5）より下がっています',
+    )
+    const over = parse(
+      guided({ relaxed: 1, normal: 1, challenge: BALANCE.expTable.length + 1 }, undefined),
+    )
+    expect(messages(over, 'error').join('\n')).toContain('challenge の目安 Lv')
+    const missing = parse(guided({ relaxed: 1, normal: 1 }, undefined))
+    expect(missing.content).toBeNull()
+  })
+
+  it('エリアをまたいでも、地図の順（order）で奥ほど下がらない', () => {
+    const second = {
+      ...AREA,
+      id: 'sea',
+      order: 2,
+      tutorialMonsterId: undefined,
+      stages: [
+        {
+          zakoCount: 1,
+          monsterIds: ['o3'],
+          missions: AREA.stages[0]?.missions,
+          guide: { relaxed: 1, normal: 9, challenge: 9 },
+        },
+      ],
+      bossId: 'o2',
+    }
+    const first = {
+      ...AREA,
+      stages: AREA.stages.map((stage) => ({
+        ...stage,
+        monsterIds: stage.monsterIds.filter((id) => id !== 'o3' && id !== 'o2'),
+        guide: { relaxed: 3, normal: 3, challenge: 3 },
+      })),
+    }
+    const result = parse(raw({ areas: [second, first] }))
+    expect(messages(result, 'error').join('\n')).toContain('relaxed の目安 Lv 1 が、手前の forest')
+  })
+})
+
 describe('parseContent：警告（content は返す）', () => {
   const cases: readonly [string, RawContent, string][] = [
     [

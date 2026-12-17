@@ -23,7 +23,15 @@ import { BATTLE } from '../../text/battle.ts'
 import { say } from '../../text/entry.ts'
 import { SKILL_BATTLE } from '../../text/partySkills.ts'
 import { buildTimeline } from '../effects/timeline.ts'
-import { battleView, chainBonusOf, enduredIds, soupIsWorthIt, UI_TIP } from './battleView.ts'
+import {
+  battleView,
+  chainBonusOf,
+  enduredIds,
+  preparedChipSuffix,
+  preparedPlusOf,
+  soupIsWorthIt,
+  UI_TIP,
+} from './battleView.ts'
 
 const BALANCE = { ...REAL_BALANCE, enemyDamageSpread: 0 }
 const KINOKON = 'kinokon-forest'
@@ -217,5 +225,67 @@ describe('いろりばた・あったか スープ の cue', () => {
     expect(cues.map((q) => q.kind)).toEqual(['soup'])
     expect(cues[0]?.amount).toBe(max - 1)
     expect(cues[0]?.members.find((m) => m.id === DONGURI)?.hp).toBe(max)
+  })
+})
+
+describe('おおにぎわい の ため の札の「＋N」（M25 の D2）', () => {
+  const c = ctxWith({ [KINOKON]: { skill: 'oonigiwai' } })
+
+  it('ためたら今の上乗せ。ほかの ため・ため なしは null', () => {
+    const save = battleWith(c)
+    expect(preparedPlusOf(battleView(save, c)?.prepared)).toBeNull()
+    const used = act(save, { type: 'useSkill', companionId: KINOKON }, c)
+    expect(preparedPlusOf(battleView(used, c)?.prepared)).toBe(1)
+    expect(preparedPlusOf({ kind: 'double', power: 2 })).toBeNull()
+  })
+
+  it('札の後ろ：おおにぎわい は「＋N」だけ、ほかは残り2回以上で「あと n回」', () => {
+    expect(preparedChipSuffix(3, 2)).toBe(` ${say(SKILL_BATTLE.preparedPlus, { n: '2' })}`)
+    expect(preparedChipSuffix(2, null)).toBe(` ${say(BATTLE.preparedLeft, { n: '2' })}`)
+    expect(preparedChipSuffix(1, null)).toBe('')
+  })
+})
+
+describe('サービス もんだい の cue と はじめての案内（M25 の D3）', () => {
+  const c = ctxWith({})
+  const learned = (stars: readonly (1 | 2 | 3 | 4 | 5)[]): Save => {
+    const base = battleWith(c)
+    const run = runOf(base)
+    const battle = battleOf(base)
+    return {
+      ...base,
+      progress: { ...base.progress, clearedAreaIds: ['a', 'b', 'c', 'd', 'e', 'f'] },
+      tutorial: {
+        ...base.tutorial,
+        seenTips: [...base.tutorial.seenTips, UI_TIP.spellHint('miyaburu')],
+      },
+      run: {
+        ...run,
+        battle: {
+          ...battle,
+          genreOptions: stars.map((s, i) => ({
+            genre: (['rika', 'chiri', 'rekishi', 'kotoba'] as const)[i] ?? 'rika',
+            stars: s,
+          })),
+        },
+      },
+    }
+  }
+
+  it('使うと「サービス もんだい！」の cue を1つ出す', () => {
+    const save = learned([3, 2, 4, 5])
+    const cast = act(save, { type: 'castSpell', spell: 'saabisu' }, c)
+    const cues = buildTimeline(save, cast, c)
+    expect(cues.map((q) => q.kind)).toEqual(['saabisu'])
+    expect(cues[0]?.text).toBe(say(SKILL_BATTLE.saabisu))
+  })
+
+  it('簡単な候補（★1）があれば案内しない。いちばん低い★が hintMinStars 以上なら案内する', () => {
+    const easy = learned([1, 3, 4, 5])
+    expect(canCast(easy, 'saabisu', c)).toBe(true)
+    expect(battleView(easy, c)?.bubble?.id).not.toBe('spellHintSaabisu')
+    const hard = learned([2, 3, 4, 5])
+    expect(BALANCE.spells.saabisu.hintMinStars).toBe(2)
+    expect(battleView(hard, c)?.bubble?.id).toBe('spellHintSaabisu')
   })
 })

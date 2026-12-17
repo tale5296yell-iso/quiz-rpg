@@ -33,10 +33,13 @@ import {
 } from '../../view/artView.ts'
 import { companionsView } from '../../view/companionsView.ts'
 import {
+  partyLevelNow,
   partyPickView,
+  partyToSave,
   pickRefused,
   type StageChip,
   stageAction,
+  stageGuideView,
   stageSelectView,
   togglePick,
 } from '../../view/stageView.ts'
@@ -58,11 +61,12 @@ export function StageSelectScreen(props: PlayProps) {
   const mode = save.profile.display
   const area = state.stageAreaId === null ? undefined : ctx.index.areaById.get(state.stageAreaId)
   const view = area === undefined ? null : stageSelectView(save, area)
+  // 目安 Lv と並べる、今の顔ぶれの平均 Lv（M25 の D6）
+  const partyLevel = partyLevelNow(save, ctx.balance)
   const [selected, setSelected] = useState<number | null>(null)
   // 開いている札（ステージの番号か、修行。null は閉じている）
   const [open, setOpen] = useState<number | 'training' | null>(null)
   // 選んでいる顔ぶれ（null は前回の顔ぶれのまま。表示だけの一時的な状態。［スタート！］で送る）
-  const [picked, setPicked] = useState<readonly string[] | null>(null)
   // 修行の札で選んだ顔ぶれ（いつもの顔ぶれとは別。保存しない。M21 の D2）
   const [trainPicked, setTrainPicked] = useState<readonly string[] | null>(null)
   // 満員のときに押した子（知らせを出す。どの札で押したかも持つ）
@@ -92,7 +96,7 @@ export function StageSelectScreen(props: PlayProps) {
   const action = stageAction(view, index, save)
   const pick = inTraining
     ? partyPickView(save, area, null, trainPicked, ctx)
-    : partyPickView(save, area, index, picked, ctx)
+    : partyPickView(save, area, index, null, ctx)
   const theme = themeOf(area.id)
   const sheetArt = areaSheetArt(area, ctx.content.art, ART_URLS)
   const backdrop = battleBackdrop(area, false, ctx.content.art)
@@ -215,6 +219,7 @@ export function StageSelectScreen(props: PlayProps) {
                   bossLow={bossLow}
                   selected={chip.index === index}
                   here={chip.index === view.runStageIndex}
+                  guide={stageGuideView(chip.guide, partyLevel)}
                   mode={mode}
                   onSelect={guard(() => tap(chip.index))}
                 />
@@ -385,7 +390,12 @@ export function StageSelectScreen(props: PlayProps) {
             }
             setRefused(null)
             if (inTraining) setTrainPicked(togglePick(pick.party, id))
-            else setPicked(togglePick(pick.party, id))
+            else
+              dispatch({
+                type: 'setParty',
+                party: partyToSave(save.progress.party, togglePick(pick.party, id), pick.watching),
+                now: Date.now(),
+              })
           }}
           onClose={() => {
             setRefused(null)
@@ -506,6 +516,7 @@ function StageCard({
   bossLow,
   selected,
   here,
+  guide,
   mode,
   onSelect,
 }: {
@@ -517,10 +528,14 @@ function StageCard({
   readonly bossLow: boolean
   readonly selected: boolean
   readonly here: boolean
+  /** 目安 Lv の行（目安が無いステージは null。M25 の D6） */
+  readonly guide: ReturnType<typeof stageGuideView>
   readonly mode: PlayProps['mode']
   readonly onSelect: () => void
 }) {
   const label = chip.boss ? say(STAGE.bossStage) : say(STAGE.name, { n: chip.index + 1 })
+  // 見出しはステージの名前（番号は左の丸にある。名前の無いステージは「ステージ n」。いその案 2026-12-17）
+  const title = chip.name ?? label
   const rec = chip.record
   const badge = here ? say(STAGE.hereBadge) : chip.next ? say(STAGE.nextBadge) : null
   const sub = !chip.reachable
@@ -538,6 +553,8 @@ function StageCard({
       ? null
       : say(STAGE.rowFewest, { n: rec.fewestQuestions }),
     rec === null ? null : say(STAGE.rowCombo, { n: rec.bestCombo }),
+    guide?.guide ?? null,
+    guide?.party ?? null,
   ].filter((m): m is string => m !== null)
   const classes = [
     'stage-card',
@@ -552,7 +569,12 @@ function StageCard({
       data-stage={chip.index}
       className={classes}
       aria-pressed={selected}
-      aria-label={[label, ...(badge === null ? [] : [badge]), ...marks]
+      aria-label={[
+        label,
+        ...(chip.name === null ? [] : [chip.name]),
+        ...(badge === null ? [] : [badge]),
+        ...marks,
+      ]
         .map((t) => toPlainText(t))
         .join(' ')}
       onClick={onSelect}
@@ -588,7 +610,7 @@ function StageCard({
       <span className="stage-card-text" aria-hidden="true">
         <span className="stage-card-head">
           <b className="stage-card-name ruby-lines">
-            <Ruby text={label} mode={mode} />
+            <Ruby text={title} mode={mode} />
           </b>
           {badge !== null ? (
             <span className="stage-card-badge ruby-lines">
@@ -613,6 +635,18 @@ function StageCard({
             </>
           ) : null}
         </span>
+        {guide !== null ? (
+          <span className="stage-card-guide ruby-lines">
+            <span>
+              <Ruby text={guide.guide} mode={mode} />
+            </span>
+            {guide.party !== null ? (
+              <span>
+                <Ruby text={guide.party} mode={mode} />
+              </span>
+            ) : null}
+          </span>
+        ) : null}
       </span>
       <CrownRow missions={chip.missions} />
     </button>

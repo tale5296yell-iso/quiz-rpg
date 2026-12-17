@@ -21,6 +21,14 @@ export function chainBonus(prepared: PreparedEffect | null, favoriteCount: numbe
   return Math.max(0, Math.min(prepared.power, favoriteCount))
 }
 
+/**
+ * おおにぎわい の次の上乗せ（M25 の D2）：k 回目の正解で ＋min(k, cap)。今の power に1つ足し、cap で止める。
+ * 正解でだけ育つ（run.ts の answer が、正解の後の ため に使う）
+ */
+export function grownOonigiwai(power: number, cap: number): number {
+  return Math.min(cap, power + 1)
+}
+
 /** 正解したときの攻撃の種類（ため がなければ通常） */
 export function attackKindOf(prepared: PreparedEffect | null): AttackKind {
   return prepared?.kind ?? 'normal'
@@ -34,6 +42,7 @@ export function attackKindOf(prepared: PreparedEffect | null): AttackKind {
  * - 敵の得意の引き：答えたジャンルが敵の得意なら enemyFavoriteResist（弱点とは重ならない）
  * - みのりの うた（plus）：倍率と引き算の後に ＋power（0 になった攻撃にも足す。M23 の D2）
  * - れんけい（chain）：倍率と引き算の後に ＋chain（得意が合った仲間の数。上限 power。partyAttack が数える。M24 の D2）
+ * - おおにぎわい（oonigiwai）：倍率と引き算の後に ＋power（今の上乗せ。正解のたびに育つのは run.ts。M25 の D2）
  */
 export function attackDamage(
   params: {
@@ -60,7 +69,7 @@ export function attackDamage(
       (params.resisted ? balance.enemyFavoriteResist : 0),
   )
   if (prepared?.kind === 'double') return base * prepared.power
-  if (prepared?.kind === 'plus') return base + prepared.power
+  if (prepared?.kind === 'plus' || prepared?.kind === 'oonigiwai') return base + prepared.power
   if (prepared?.kind === 'chain') return base + (params.chain ?? 0)
   return base
 }

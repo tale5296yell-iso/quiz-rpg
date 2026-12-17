@@ -166,6 +166,12 @@ export const STAGE = {
   missionNew: t('label', 'ゲット！'),
   /** カードの王冠の読み上げ */
   crownsLabel: t('label', '{王冠|おうかん} <n>{個|こ}'),
+  /**
+   * カードの目安 Lv（M25 の D6）：プレイヤーの難易度の目安と、同じ物差しの今の顔ぶれの平均 Lv を並べる。
+   * 足りなくても色や「！」で責めない（Q4）
+   */
+  guideLevel: t('label', '{目安|めやす} Lv <n>'),
+  partyLevel: t('label', '{今|いま}の {仲間|なかま} Lv <n>'),
   /** 錠の札の読み上げ */
   lockedMark: t('label', 'まだ {行|い}けない'),
   clearedMark: t('label', 'クリア {済|ず}み'),
@@ -184,7 +190,6 @@ export const STAGE = {
 
 /** まだ作っていないエリアの名前（地図の入り口。art.json の spots の仮の ID。design.md 4.11 の案） */
 export const MAP_UPCOMING = {
-  festival: t('label', 'お{祭|まつ}りの {町|まち}'),
   factory: t('label', 'からくり {工場|こうじょう}'),
   observatory: t('label', '{星|ほし}の {天文台|てんもんだい}'),
   library: t('label', '{魔法|まほう}の {図書館|としょかん}'),

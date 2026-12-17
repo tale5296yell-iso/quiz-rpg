@@ -78,6 +78,7 @@ export const SPELL_IDS = [
   'mamorinotate',
   'betsunomichi',
   'attakasupu',
+  'saabisu',
 ] as const
 export type SpellId = (typeof SPELL_IDS)[number]
 
@@ -88,6 +89,7 @@ export type SpellId = (typeof SPELL_IDS)[number]
  * - harvest：みのりの うた（トロピケラ。M23）
  * - chain：れんけい／cheer：おうえん／endure：ふんばり（ランク2の型。M24 の D2）
  * - hearth：いろりばた（ユキオサ。M24）
+ * - oonigiwai：おおにぎわい（ミケオンド。M25 の D2）
  * - shards：かけらあつめ／expUp：けいけんアップ（レア。ボタンにせず、つれているだけで効く）
  */
 export const COMPANION_SKILL_IDS = [
@@ -104,6 +106,7 @@ export const COMPANION_SKILL_IDS = [
   'cheer',
   'endure',
   'hearth',
+  'oonigiwai',
   'shards',
   'expUp',
 ] as const
@@ -162,12 +165,13 @@ export type AttackStyle = (typeof ATTACK_STYLES)[number]
 /**
  * ため（次の正解に乗せる強化）の種類。枠は1つで、どれも仲間のスキル（M19 の D2・D8）。
  * chain：れんけい（答えたジャンルを得意にしている仲間の数だけ、攻撃した全員に ＋1 ずつ。power は上限。M24 の D2）
+ * oonigiwai：おおにぎわい（押した後の正解で、攻撃した全員に ＋power。正解のたびに power が1つ育つ。まちがえたら消える。M25 の D2）
  */
-export const PREPARED_KINDS = ['double', 'starUp', 'plus', 'chain'] as const
+export const PREPARED_KINDS = ['double', 'starUp', 'plus', 'chain', 'oonigiwai'] as const
 export type PreparedKind = (typeof PREPARED_KINDS)[number]
 
 /** 正解したときの攻撃の種類（ため がなければ normal） */
-export const ATTACK_KINDS = ['normal', 'double', 'starUp', 'plus', 'chain'] as const
+export const ATTACK_KINDS = ['normal', 'double', 'starUp', 'plus', 'chain', 'oonigiwai'] as const
 export type AttackKind = (typeof ATTACK_KINDS)[number]
 
 /** フィールドで止まる理由（この順に並べる。M7 の D5） */

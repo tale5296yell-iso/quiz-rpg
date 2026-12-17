@@ -750,6 +750,15 @@
   border-image-width: 51px 19px 40px;
   padding: 28px 26px 20px;
 }
+/* お祭りの町（窓の絵 1200×554：上 200・左右 80・下 140）。字の色は map.css の at-festival と同じ */
+.fw-stage-card.fw-card-art.at-festival {
+  --at-title: #fff0e6;
+  --at-accent: #ffc46a;
+  min-height: 112px;
+  border-image-slice: 36.1% 6.67% 25.27% 6.67% fill;
+  border-image-width: 47px 19px 33px;
+  padding: 24px 26px 20px;
+}
 /* ボスのステージは名前を赤みに */
 .fw-card-art.fw-stage-card-boss .fw-stage-card-name {
   color: #ffc2b0;

@@ -8,7 +8,7 @@
     ],
     "stages": [
       {
-        "name": "{森|もり}の {入|い}り{口|ぐち}",
+        "name": "{森|もり}の{入|い}り{口|ぐち}",
         "zakoCount": 2,
         "monsterIds": [
           "kinokon-forest",
@@ -16,6 +16,7 @@
           "piyokoro-forest"
         ],
         "fields": ["forest-field-1"],
+        "guide": { "relaxed": 1, "normal": 1, "challenge": 1 },
         "missions": [
           {
             "kind": "weakness",
@@ -31,7 +32,7 @@
         ]
       },
       {
-        "name": "{木|こ}もれ{日|び}の {小道|こみち}",
+        "name": "{木|こ}もれ{日|び}の{小道|こみち}",
         "zakoCount": 2,
         "monsterIds": [
           "mokomoko-forest",
@@ -40,6 +41,7 @@
           "maimain-forest"
         ],
         "fields": ["forest-field-1", "forest-field-2"],
+        "guide": { "relaxed": 2, "normal": 2, "challenge": 2 },
         "missions": [
           {
             "kind": "variety",
@@ -57,7 +59,7 @@
         ]
       },
       {
-        "name": "{小川|おがわ}の {橋|はし}",
+        "name": "{小川|おがわ}の{橋|はし}",
         "zakoCount": 3,
         "monsterIds": [
           "hanapyon-forest",
@@ -66,6 +68,7 @@
           "donguri-forest"
         ],
         "fields": ["forest-field-2"],
+        "guide": { "relaxed": 2, "normal": 2, "challenge": 2 },
         "missions": [
           {
             "kind": "skill",
@@ -82,7 +85,7 @@
         ]
       },
       {
-        "name": "{深|ふか}い {森|もり}の {奥|おく}",
+        "name": "{深|ふか}い{森|もり}の{奥|おく}",
         "zakoCount": 3,
         "monsterIds": [
           "bunbun-forest",
@@ -91,6 +94,7 @@
           "fukuron-forest"
         ],
         "fields": ["forest-field-3"],
+        "guide": { "relaxed": 3, "normal": 3, "challenge": 3 },
         "missions": [
           {
             "kind": "combo",
@@ -108,7 +112,7 @@
         ]
       },
       {
-        "name": "{夕闇|ゆうやみ}の {大木|たいぼく}",
+        "name": "{夕闇|ゆうやみ}の{大木|たいぼく}",
         "zakoCount": 4,
         "monsterIds": [
           "donguri-forest",
@@ -117,6 +121,7 @@
           "bunbun-forest"
         ],
         "fields": ["forest-field-4"],
+        "guide": { "relaxed": 6, "normal": 6, "challenge": 6 },
         "missions": [
           {
             "kind": "combo",
@@ -146,7 +151,7 @@
   {
     "id": "cave",
     "order": 2,
-    "name": "{海辺|うみべ}の {洞窟|どうくつ}",
+    "name": "{海辺|うみべ}の{洞窟|どうくつ}",
     "theme": [
       "rika"
     ],
@@ -160,6 +165,7 @@
           "fugutto-cave"
         ],
         "fields": ["cave-field-1"],
+        "guide": { "relaxed": 6, "normal": 7, "challenge": 7 },
         "missions": [
           {
             "kind": "weakness",
@@ -175,7 +181,7 @@
         ]
       },
       {
-        "name": "{洞穴|ほらあな}の {入|い}り{口|ぐち}",
+        "name": "{洞穴|ほらあな}の{入|い}り{口|ぐち}",
         "zakoCount": 3,
         "monsterIds": [
           "yadorin-cave",
@@ -184,6 +190,7 @@
           "pukapuka-cave"
         ],
         "fields": ["cave-field-1", "cave-field-2"],
+        "guide": { "relaxed": 7, "normal": 7, "challenge": 7 },
         "missions": [
           {
             "kind": "variety",
@@ -201,7 +208,7 @@
         ]
       },
       {
-        "name": "{水晶|すいしょう}の {水辺|みずべ}",
+        "name": "{水晶|すいしょう}の{水辺|みずべ}",
         "zakoCount": 3,
         "monsterIds": [
           "kasakurage-cave",
@@ -210,6 +217,7 @@
           "hasamin-cave"
         ],
         "fields": ["cave-field-2"],
+        "guide": { "relaxed": 7, "normal": 8, "challenge": 8 },
         "missions": [
           {
             "kind": "skill",
@@ -226,7 +234,7 @@
         ]
       },
       {
-        "name": "{水|みず}の {上|うえ}の {桟橋|さんばし}",
+        "name": "{水|みず}の{上|うえ}の{桟橋|さんばし}",
         "zakoCount": 4,
         "monsterIds": [
           "amefura-cave",
@@ -235,6 +243,7 @@
           "chouchin-cave"
         ],
         "fields": ["cave-field-3"],
+        "guide": { "relaxed": 8, "normal": 8, "challenge": 8 },
         "missions": [
           {
             "kind": "combo",
@@ -251,7 +260,7 @@
         ]
       },
       {
-        "name": "{沈|しず}んだ {船|ふね}の ねぐら",
+        "name": "{沈|しず}んだ{船|ふね}のねぐら",
         "zakoCount": 4,
         "monsterIds": [
           "hasamin-cave",
@@ -260,6 +269,7 @@
           "amefura-cave"
         ],
         "fields": ["cave-field-4"],
+        "guide": { "relaxed": 10, "normal": 10, "challenge": 10 },
         "missions": [
           {
             "kind": "combo",
@@ -288,14 +298,14 @@
   {
     "id": "ruins",
     "order": 3,
-    "name": "{砂漠|さばく}の {遺跡|いせき}",
+    "name": "{砂漠|さばく}の{遺跡|いせき}",
     "theme": [
       "rekishi",
       "chiri"
     ],
     "stages": [
       {
-        "name": "{砂丘|さきゅう}の {入|い}り{口|ぐち}",
+        "name": "{砂丘|さきゅう}の{入|い}り{口|ぐち}",
         "zakoCount": 3,
         "monsterIds": [
           "togepon-ruins",
@@ -303,6 +313,7 @@
           "korogashi-ruins"
         ],
         "fields": ["ruins-field-1"],
+        "guide": { "relaxed": 10, "normal": 11, "challenge": 11 },
         "missions": [
           {
             "kind": "keepHp"
@@ -318,7 +329,7 @@
         ]
       },
       {
-        "name": "オアシスの ほとり",
+        "name": "オアシスのほとり",
         "zakoCount": 3,
         "monsterIds": [
           "sunapyon-ruins",
@@ -327,6 +338,7 @@
           "makimaki-ruins"
         ],
         "fields": ["ruins-field-2"],
+        "guide": { "relaxed": 11, "normal": 11, "challenge": 11 },
         "missions": [
           {
             "kind": "combo",
@@ -343,7 +355,7 @@
         ]
       },
       {
-        "name": "ヤシの {木陰|こかげ}",
+        "name": "ヤシの{木陰|こかげ}",
         "zakoCount": 3,
         "monsterIds": [
           "nagamimi-ruins",
@@ -352,6 +364,7 @@
           "tsubotto-ruins"
         ],
         "fields": ["ruins-field-2"],
+        "guide": { "relaxed": 11, "normal": 11, "challenge": 11 },
         "missions": [
           {
             "kind": "variety",
@@ -369,7 +382,7 @@
         ]
       },
       {
-        "name": "{柱|はしら}の {並|なら}ぶ {道|みち}",
+        "name": "{柱|はしら}の{並|なら}ぶ{道|みち}",
         "zakoCount": 4,
         "monsterIds": [
           "kobukobu-ruins",
@@ -378,6 +391,7 @@
           "sekizou-ruins"
         ],
         "fields": ["ruins-field-3"],
+        "guide": { "relaxed": 11, "normal": 12, "challenge": 12 },
         "missions": [
           {
             "kind": "combo",
@@ -394,7 +408,7 @@
         ]
       },
       {
-        "name": "{獅子|しし}の {門|もん}",
+        "name": "{獅子|しし}の{門|もん}",
         "zakoCount": 4,
         "monsterIds": [
           "tsubotto-ruins",
@@ -403,6 +417,7 @@
           "kobukobu-ruins"
         ],
         "fields": ["ruins-field-4"],
+        "guide": { "relaxed": 13, "normal": 13, "challenge": 13 },
         "missions": [
           {
             "kind": "combo",
@@ -430,14 +445,14 @@
   {
     "id": "fruit",
     "order": 4,
-    "name": "{果物|くだもの}の {島|しま}",
+    "name": "{果物|くだもの}の{島|しま}",
     "theme": [
       "tabemono",
       "ikimono"
     ],
     "stages": [
       {
-        "name": "{白|しろ}い {砂浜|すなはま}",
+        "name": "{白|しろ}い{砂浜|すなはま}",
         "zakoCount": 3,
         "monsterIds": [
           "cheris-fruit",
@@ -445,6 +460,7 @@
           "momonja-fruit"
         ],
         "fields": ["fruit-field-1"],
+        "guide": { "relaxed": 13, "normal": 13, "challenge": 14 },
         "missions": [
           {
             "kind": "weakness",
@@ -460,7 +476,7 @@
         ]
       },
       {
-        "name": "{甘|あま}い {香|かお}りの {道|みち}",
+        "name": "{甘|あま}い{香|かお}りの{道|みち}",
         "zakoCount": 3,
         "monsterIds": [
           "mikankoro-fruit",
@@ -469,6 +485,7 @@
           "paihari-fruit"
         ],
         "fields": ["fruit-field-1", "fruit-field-2"],
+        "guide": { "relaxed": 14, "normal": 14, "challenge": 14 },
         "missions": [
           {
             "kind": "variety",
@@ -485,7 +502,7 @@
         ]
       },
       {
-        "name": "{果物|くだもの}の {森|もり}",
+        "name": "{果物|くだもの}の{森|もり}",
         "zakoCount": 3,
         "monsterIds": [
           "yashizaru-fruit",
@@ -494,6 +511,7 @@
           "suikame-fruit"
         ],
         "fields": ["fruit-field-2"],
+        "guide": { "relaxed": 14, "normal": 14, "challenge": 14 },
         "missions": [
           {
             "kind": "combo",
@@ -511,7 +529,7 @@
         ]
       },
       {
-        "name": "{滝|たき}の {小道|こみち}",
+        "name": "{滝|たき}の{小道|こみち}",
         "zakoCount": 4,
         "monsterIds": [
           "oumun-fruit",
@@ -520,6 +538,7 @@
           "goringo-fruit"
         ],
         "fields": ["fruit-field-3"],
+        "guide": { "relaxed": 14, "normal": 14, "challenge": 14 },
         "missions": [
           {
             "kind": "variety",
@@ -535,7 +554,7 @@
         ]
       },
       {
-        "name": "{王様|おうさま}の {広場|ひろば}",
+        "name": "{王様|おうさま}の{広場|ひろば}",
         "zakoCount": 4,
         "monsterIds": [
           "suikame-fruit",
@@ -544,6 +563,7 @@
           "oumun-fruit"
         ],
         "fields": ["fruit-field-4"],
+        "guide": { "relaxed": 15, "normal": 15, "challenge": 15 },
         "missions": [
           {
             "kind": "weakness",
@@ -572,14 +592,14 @@
   {
     "id": "snow",
     "order": 5,
-    "name": "{雪山|ゆきやま}の {村|むら}",
+    "name": "{雪山|ゆきやま}の{村|むら}",
     "theme": [
       "chiri",
       "tabemono"
     ],
     "stages": [
       {
-        "name": "{雪|ゆき}の {林|はやし}",
+        "name": "{雪|ゆき}の{林|はやし}",
         "zakoCount": 4,
         "monsterIds": [
           "yukikko-snow",
@@ -588,6 +608,7 @@
           "fuyubane-snow"
         ],
         "fields": ["snow-field-1"],
+        "guide": { "relaxed": 15, "normal": 16, "challenge": 16 },
         "missions": [
           {
             "kind": "stars",
@@ -605,7 +626,7 @@
         ]
       },
       {
-        "name": "{村|むら}への {坂道|さかみち}",
+        "name": "{村|むら}への{坂道|さかみち}",
         "zakoCount": 4,
         "monsterIds": [
           "minotanu-snow",
@@ -614,6 +635,7 @@
           "yamaneru-snow"
         ],
         "fields": ["snow-field-1", "snow-field-2"],
+        "guide": { "relaxed": 16, "normal": 16, "challenge": 16 },
         "missions": [
           {
             "kind": "skill",
@@ -629,7 +651,7 @@
         ]
       },
       {
-        "name": "{雪|ゆき}の {村|むら}",
+        "name": "{雪|ゆき}の{村|むら}",
         "zakoCount": 4,
         "monsterIds": [
           "yuzaru-snow",
@@ -638,6 +660,7 @@
           "tsunoshika-snow"
         ],
         "fields": ["snow-field-2"],
+        "guide": { "relaxed": 16, "normal": 16, "challenge": 16 },
         "missions": [
           {
             "kind": "weakness",
@@ -654,7 +677,7 @@
         ]
       },
       {
-        "name": "{湯煙|ゆけむり}の {道|みち}",
+        "name": "{湯煙|ゆけむり}の{道|みち}",
         "zakoCount": 4,
         "monsterIds": [
           "fuyubane-snow",
@@ -663,6 +686,7 @@
           "sorikuzuri-snow"
         ],
         "fields": ["snow-field-3"],
+        "guide": { "relaxed": 16, "normal": 16, "challenge": 16 },
         "missions": [
           {
             "kind": "variety",
@@ -680,7 +704,7 @@
         ]
       },
       {
-        "name": "{湯|ゆ}の {谷|たに}",
+        "name": "{湯|ゆ}の{谷|たに}",
         "zakoCount": 4,
         "monsterIds": [
           "yamaneru-snow",
@@ -689,6 +713,7 @@
           "mochiyaku-snow"
         ],
         "fields": ["snow-field-3"],
+        "guide": { "relaxed": 16, "normal": 17, "challenge": 17 },
         "missions": [
           {
             "kind": "keepHp"
@@ -704,7 +729,7 @@
         ]
       },
       {
-        "name": "{灯|あか}りの ともる {道|みち}",
+        "name": "{灯|あか}りのともる{道|みち}",
         "zakoCount": 4,
         "monsterIds": [
           "tsunoshika-snow",
@@ -713,6 +738,7 @@
           "yukihyon-snow"
         ],
         "fields": ["snow-field-4"],
+        "guide": { "relaxed": 17, "normal": 18, "challenge": 18 },
         "missions": [
           {
             "kind": "variety",
@@ -736,6 +762,181 @@
       "battle": "snow-battle",
       "boss": "snow-lair",
       "sheet": "sheet-snow"
+    }
+  },
+  {
+    "id": "festival",
+    "order": 6,
+    "name": "お{祭|まつ}りの{町|まち}",
+    "theme": [
+      "sports",
+      "geijutsu"
+    ],
+    "stages": [
+      {
+        "name": "{町|まち}の{入|い}り{口|ぐち}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "watapaka-festival",
+          "konmen-festival",
+          "yoyon-festival",
+          "sukuio-festival"
+        ],
+        "fields": ["festival-field-1"],
+        "guide": { "relaxed": 18, "normal": 18, "challenge": 18 },
+        "missions": [
+          {
+            "kind": "keepHp"
+          },
+          {
+            "kind": "variety",
+            "count": 3
+          },
+          {
+            "kind": "weakness",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "name": "{広場|ひろば}への{道|みち}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "konmen-festival",
+          "yoyon-festival",
+          "sukuio-festival",
+          "happinu-festival"
+        ],
+        "fields": ["festival-field-1", "festival-field-2"],
+        "guide": { "relaxed": 18, "normal": 18, "challenge": 18 },
+        "missions": [
+          {
+            "kind": "combo",
+            "combo": 3
+          },
+          {
+            "kind": "stars",
+            "stars": 2,
+            "count": 3
+          },
+          {
+            "kind": "skill",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "name": "やぐらの{広場|ひろば}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "yoyon-festival",
+          "sukuio-festival",
+          "happinu-festival",
+          "hanabiguma-festival"
+        ],
+        "fields": ["festival-field-2"],
+        "guide": { "relaxed": 18, "normal": 18, "challenge": 19 },
+        "missions": [
+          {
+            "kind": "variety",
+            "count": 4
+          },
+          {
+            "kind": "quick",
+            "questions": 24
+          },
+          {
+            "kind": "weakness",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "name": "{灯籠|とうろう}の{川辺|かわべ}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "sukuio-festival",
+          "happinu-festival",
+          "hanabiguma-festival",
+          "fuezuru-festival"
+        ],
+        "fields": ["festival-field-3"],
+        "guide": { "relaxed": 19, "normal": 19, "challenge": 19 },
+        "missions": [
+          {
+            "kind": "combo",
+            "combo": 4
+          },
+          {
+            "kind": "keepHp"
+          },
+          {
+            "kind": "stars",
+            "stars": 3,
+            "count": 2
+          }
+        ]
+      },
+      {
+        "name": "{赤|あか}い{橋|はし}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "happinu-festival",
+          "hanabiguma-festival",
+          "fuezuru-festival",
+          "shishimee-festival"
+        ],
+        "fields": ["festival-field-3"],
+        "guide": { "relaxed": 19, "normal": 19, "challenge": 19 },
+        "missions": [
+          {
+            "kind": "variety",
+            "count": 5
+          },
+          {
+            "kind": "skill",
+            "count": 2
+          },
+          {
+            "kind": "quick",
+            "questions": 24
+          }
+        ]
+      },
+      {
+        "name": "{神社|じんじゃ}の{石段|いしだん}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "hanabiguma-festival",
+          "fuezuru-festival",
+          "shishimee-festival",
+          "wasshoi-festival"
+        ],
+        "fields": ["festival-field-4"],
+        "guide": { "relaxed": 19, "normal": 20, "challenge": 20 },
+        "missions": [
+          {
+            "kind": "weakness",
+            "count": 3
+          },
+          {
+            "kind": "skill",
+            "count": 2
+          },
+          {
+            "kind": "combo",
+            "combo": 6
+          }
+        ]
+      }
+    ],
+    "bossId": "mikeondo-festival",
+    "rareMonsterId": "kingyon-festival",
+    "trainingMonsterIds": ["training1-festival", "training2-festival", "training3-festival"],
+    "art": {
+      "battle": "festival-battle",
+      "boss": "festival-lair",
+      "sheet": "sheet-festival"
     }
   }
 ]

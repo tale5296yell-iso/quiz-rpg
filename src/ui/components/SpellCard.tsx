@@ -18,6 +18,7 @@ export const SPELL_ICON: Readonly<Record<SpellId, IconName>> = {
   mamorinotate: 'shield',
   betsunomichi: 'signpost',
   attakasupu: 'soup',
+  saabisu: 'gift',
 }
 
 type Props = {

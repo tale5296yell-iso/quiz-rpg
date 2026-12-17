@@ -15,7 +15,7 @@ import { nextFloat, nextInt, type RngState, seedRng } from './random.ts'
 import { type ActionBody, step } from './run.ts'
 import { isFavoriteKnown, isHpDanger, isWeaknessKnown, lossStreakOf, newSave } from './save.ts'
 import { skillStatus } from './skills.ts'
-import { canCast, healAmount, shieldAdvised } from './spells.ts'
+import { canCast, healAmount, lowestOptionStars, shieldAdvised } from './spells.ts'
 import { isStageClearScene, isTrainingClearScene, stageNumber } from './stages.ts'
 import { trainingBlock } from './training.ts'
 import type { GenreId, SpellId, Stars } from './types.ts'
@@ -87,6 +87,20 @@ export type SimPolicy = {
   readonly chargeHeal?: boolean
   /** 知らない問題の答え方（省略すると random。wrong は通しテストで「いつも不正解」を作るため） */
   readonly guess?: 'random' | 'wrong'
+  /**
+   * サービス もんだい（spells が use のときだけ。省略すると hard。M25 の D3）
+   * - hard：候補の いちばん低い★が BALANCE.spells.saabisu.botMinStars 以上（簡単な候補が無い）なら使う
+   * - none：使わない（参考の行）
+   */
+  readonly saabisu?: 'hard' | 'none'
+}
+
+/** ため の上乗せの記録（M25 の D2：おおにぎわい と みのりの うた を比べる参考の行） */
+export type BoostRecord = {
+  /** 使った回数 */
+  readonly uses: number
+  /** 正解で足した上乗せの合計（1匹ずつの ＋ を全員分） */
+  readonly bonus: number
 }
 
 export type BossBattle = { readonly level: number; readonly won: boolean }
@@ -139,6 +153,8 @@ export type SimResult = {
   readonly capped: boolean
   /** 笛の行：エリアの途中（ステージ一覧へ戻って）吹いた回数 */
   readonly whistleBlows: number
+  /** ため の上乗せ（おおにぎわい・みのりの うた。M25 の D2） */
+  readonly boosts: { readonly oonigiwai: BoostRecord; readonly harvest: BoostRecord }
   /** 修行の行（M21 の D8）：修行をした回数、答えた問題の数（ほかの問題の数には入れない）、負けた回数 */
   readonly training: {
     readonly runs: number
@@ -196,6 +212,7 @@ export function simulateArea(params: SimulateParams): SimResult {
     params.save ??
     newSave({ id: 'sim', now: 0, name: 'sim', difficulty: 'relaxed', display: 'kanji' })
   const doStep = (action: ActionBody) => {
+    const preparedBefore = save.run?.battle?.prepared ?? null
     const next = step(save, { ...action, seq: save.eventSeq }, ctx)
     if (next === save) throw new Error(`sim の行動が無効でした: ${JSON.stringify(action)}`)
     save = params.onStep === undefined ? next : params.onStep(next)
@@ -204,6 +221,16 @@ export function simulateArea(params: SimulateParams): SimResult {
       if (event.type === 'battleStart' && event.isBoss) {
         levelAtBattleStart = level()
         firstBossLevel ??= levelAtBattleStart
+      }
+      // ため の上乗せ（M25 の D2）：使った回数と、正解で全員に足した量
+      if (event.type === 'companionSkill') {
+        if (event.skill === 'oonigiwai') boosts.oonigiwai.uses += 1
+        if (event.skill === 'harvest') boosts.harvest.uses += 1
+      }
+      if (event.type === 'playerAttack' && preparedBefore !== null) {
+        const added = event.hits.length * preparedBefore.power
+        if (event.kind === 'oonigiwai') boosts.oonigiwai.bonus += added
+        if (event.kind === 'plus') boosts.harvest.bonus += added
       }
       // 抽選した★と、実際に出した★（在庫による★のずれ）
       if (event.type === 'questionShown') {
@@ -231,6 +258,7 @@ export function simulateArea(params: SimulateParams): SimResult {
     mamorinotate: 0,
     betsunomichi: 0,
     attakasupu: 0,
+    saabisu: 0,
   }
   const zakoBattleQuestions: number[] = []
   const questionsByStage: number[] = []
@@ -245,6 +273,7 @@ export function simulateArea(params: SimulateParams): SimResult {
   let cleared = false
   let whistleBlows = 0
   const training = { runs: 0, questions: 0, losses: 0 }
+  const boosts = { oonigiwai: { uses: 0, bonus: 0 }, harvest: { uses: 0, bonus: 0 } }
 
   const level = () => highestCompanionLevel(save, balance) ?? 1
   const areaOf = () => {
@@ -363,6 +392,14 @@ export function simulateArea(params: SimulateParams): SimResult {
               : offered.every((o) => o.stars !== undefined && o.stars >= 3)
           if (want && cast('yobinaoshi')) continue
         }
+        // サービス もんだい（M25 の D3）：簡単な候補が無いとき
+        if (
+          policy.spells === 'use' &&
+          (policy.saabisu ?? 'hard') === 'hard' &&
+          (lowestOptionStars(save) ?? 0) >= balance.spells.saabisu.botMinStars &&
+          cast('saabisu')
+        )
+          continue
         const options = battle.genreOptions
         // チュートリアル戦は弱点が必ず候補にあるので数えない
         if (!battle.isTutorial) {
@@ -541,6 +578,7 @@ export function simulateArea(params: SimulateParams): SimResult {
     weaknessOffered,
     capped: !cleared,
     whistleBlows,
+    boosts,
     training,
     finalSave: save,
   }

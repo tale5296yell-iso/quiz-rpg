@@ -127,6 +127,27 @@ test('ステージの札で つれていく 仲間を選ぶ 375×667', async ({ 
   await expect(picks.nth(0)).toHaveAttribute('aria-pressed', 'false')
   await expect(fourth).toHaveAttribute('aria-pressed', 'true')
 
+  // 選び直した顔ぶれは、すぐ保存される（始めずに地図へ戻って、また入っても残る。M25 の いその指摘）
+  await picker.locator('.cbtn-primary').click()
+  await expect(picker).toHaveCount(0)
+  await sheet.locator('.msheet-x').click()
+  await expect(sheet).toHaveCount(0)
+  await settle(page)
+  await page.getByRole('button', { name: /地図へ/ }).click()
+  await transitionDone(page)
+  await settle(page)
+  await cave.scrollIntoViewIfNeeded()
+  await cave.click()
+  await expect(page.locator('.stage-screen')).toBeVisible()
+  await transitionDone(page)
+  await settle(page)
+  await page.locator('.stage-card').first().click()
+  await sheet.locator('.pp-slots-sheet .pick').first().click()
+  await expect(picker).toBeVisible()
+  await expect(on).toHaveCount(3)
+  await expect(picks.nth(0)).toHaveAttribute('aria-pressed', 'false')
+  await expect(fourth).toHaveAttribute('aria-pressed', 'true')
+
   // 全員外して窓を閉じると、札は［スタート！］の代わりに「仲間を 選んでね」
   for (const i of [1, 2, 3]) await picks.nth(i).click()
   await expect(on).toHaveCount(0)

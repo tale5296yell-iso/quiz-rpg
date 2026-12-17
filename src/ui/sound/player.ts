@@ -186,9 +186,18 @@ const buffers = new Map<TrackId, AudioBuffer>()
 /** 書き出し中・書き出した曲（失敗した曲も残し、何度も書き出し直さない） */
 const renders = new Map<TrackId, Promise<boolean>>()
 
+/** 1回だけ鳴らす曲（once）が鳴り終わった（望む曲が変わったら消す） */
+let onceDone: TrackId | null = null
+
 function wanted(): BgmChoice {
   const fixed = override === undefined ? sceneBgm : override
-  if (fixed === undefined) return desired
+  if (fixed === undefined) {
+    // 短い曲が鳴り終わったら、続ける曲へ
+    if (desired !== null && desired.after !== undefined && onceDone === desired.id) {
+      return { id: desired.after, delayMs: 0 }
+    }
+    return desired
+  }
   return fixed === null ? null : { id: fixed, delayMs: 0 }
 }
 
@@ -252,7 +261,17 @@ function startTrack(choice: NonNullable<BgmChoice>, replacing: boolean): void {
   if (buffer === null) return
   const source = audio.createBufferSource()
   source.buffer = buffer
-  source.loop = true
+  const once = TRACKS[choice.id].once === true
+  source.loop = !once
+  if (once) {
+    // 鳴り終わったら、続ける曲に合わせる（止めた・ほかの曲に替えたときは current が変わっているので何もしない）
+    source.onended = () => {
+      if (current?.source !== source) return
+      current = null
+      onceDone = choice.id
+      reconcile()
+    }
+  }
   // 前奏のある曲は、2周目から前奏の後をくり返す（synth.ts と同じ標本の位置に丸める）
   source.loopStart = Math.round(introSeconds(TRACKS[choice.id]) * BGM_SAMPLE_RATE) / BGM_SAMPLE_RATE
   source.loopEnd = buffer.duration
@@ -309,6 +328,7 @@ function reconcile(): void {
 
 /** 今の場面の曲を指定する（useBgm から） */
 export function setBgm(choice: BgmChoice): void {
+  if (choice?.id !== desired?.id) onceDone = null
   desired = choice
   reconcile()
 }

@@ -12,16 +12,23 @@ import {
   veteran,
 } from '../../../tests/fixtures/play.ts'
 import type { Save } from '../../data/saveSchema.ts'
+import type { Area } from '../../data/schema.ts'
+import { createGameContext } from '../../game/context.ts'
 import { DISPLAY_MODES, PARTY_SIZE_MAX } from '../../game/types.ts'
+import { say } from '../../text/entry.ts'
 import { countLines, TEXT_LAYOUT } from '../../text/layout.ts'
+import { STAGE } from '../../text/screens.ts'
 import {
   missionsAfterClear,
   missionsNow,
   newlyMet,
+  partyLevelNow,
   partyPickView,
+  partyToSave,
   pickRefused,
   stageAction,
   stageClearSummary,
+  stageGuideView,
   stageMissions,
   stageSelectView,
   themeHint,
@@ -200,5 +207,78 @@ describe('顔ぶれの選び方（M19 の D10）', () => {
     const none = partyPickView(fresh(), forest, 0, null, ctx)
     expect(none.list).toEqual([])
     expect(none.canStart).toBe(true)
+  })
+})
+
+describe('目安 Lv（M25 の D6）', () => {
+  const levelExp = (level: number) => ctx.balance.expTable[level - 1] ?? 0
+  const withExp = (save: Save, exps: Readonly<Record<string, number>>): Save => ({
+    ...save,
+    progress: {
+      ...save.progress,
+      companions: save.progress.companions.map((c) => ({ ...c, exp: exps[c.id] ?? c.exp })),
+    },
+  })
+
+  it('ステージの guide から、プレイヤーの難易度の値を取る。guide が無ければ null', () => {
+    const guided: Area = {
+      ...forest,
+      stages: forest.stages.map((stage, i) =>
+        i === 1 ? { ...stage, guide: { relaxed: 3, normal: 5, challenge: 7 } } : stage,
+      ),
+    }
+    const base = veteran()
+    const c = createGameContext(
+      { ...ctx.content, areas: ctx.content.areas.map((a) => (a.id === 'forest' ? guided : a)) },
+      ctx.balance,
+    )
+    const area = c.index.areaById.get('forest')
+    if (area === undefined) throw new Error('森がありません')
+    const as = (difficulty: 'relaxed' | 'normal' | 'challenge') => ({
+      ...base,
+      profile: { ...base.profile, difficulty },
+    })
+    expect(stageSelectView(as('normal'), area).stages.map((s) => s.guide)).toEqual([null, 5, null])
+    expect(stageSelectView(as('relaxed'), area).stages[1]?.guide).toBe(3)
+    expect(stageSelectView(as('challenge'), area).stages[1]?.guide).toBe(7)
+  })
+
+  it('今の 仲間 Lv は、今の顔ぶれの平均（切り捨て）。顔ぶれが空なら null', () => {
+    const party = [FIRST_COMPANION, 'mokomoko-forest', 'donguri-forest']
+    const save = withExp(veteran(0, party), {
+      [FIRST_COMPANION]: levelExp(10),
+      'mokomoko-forest': levelExp(9),
+      'donguri-forest': levelExp(9),
+    })
+    expect(partyLevelNow(save, ctx.balance)).toBe(9)
+    const none = { ...save, progress: { ...save.progress, party: [] } }
+    expect(partyLevelNow(none, ctx.balance)).toBeNull()
+  })
+
+  it('行の文：目安が無ければ何も出さない。顔ぶれが空なら目安だけ', () => {
+    expect(stageGuideView(null, 10)).toBeNull()
+    expect(stageGuideView(12, 10)).toEqual({
+      guide: say(STAGE.guideLevel, { n: 12 }),
+      party: say(STAGE.partyLevel, { n: 10 }),
+    })
+    expect(stageGuideView(12, null)?.party).toBeNull()
+    for (const text of [STAGE.guideLevel, STAGE.partyLevel]) {
+      for (const mode of DISPLAY_MODES) {
+        expect(countLines(say(text, { n: 60 }), TEXT_LAYOUT.label.perLine, mode)).toBe(1)
+      }
+    }
+  })
+})
+
+describe('partyToSave（選び直した顔ぶれを保存に書く形。M25）', () => {
+  it('ぬしのステージでなければ、選んだまま', () => {
+    expect(partyToSave(['a', 'boss'], ['a'], null)).toEqual(['a'])
+  })
+  it('前の顔ぶれにいた見ている ぬしは、空きがあれば残す', () => {
+    expect(partyToSave(['a', 'boss'], ['a', 'b'], 'boss')).toEqual(['a', 'b', 'boss'])
+  })
+  it('空きが無ければ残さない。前の顔ぶれにいなければ足さない', () => {
+    expect(partyToSave(['a', 'boss'], ['a', 'b', 'c'], 'boss')).toEqual(['a', 'b', 'c'])
+    expect(partyToSave(['a'], ['a', 'b'], 'boss')).toEqual(['a', 'b'])
   })
 })

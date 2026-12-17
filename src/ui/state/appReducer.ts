@@ -6,6 +6,7 @@ import { normalizePlayerName } from '../../data/playerName.ts'
 import type { Save } from '../../data/saveSchema.ts'
 import type { GameContext } from '../../game/context.ts'
 import { createGameContext } from '../../game/context.ts'
+import { setParty } from '../../game/party.ts'
 import { type ActionBody, step } from '../../game/run.ts'
 import {
   byCreatedAt,
@@ -368,6 +369,15 @@ function reduce(state: AppState, action: AppAction): AppState {
         playedKey: cues.length === 0 ? key : state.playedKey,
         transition: { key, from: save },
       }
+    }
+
+    case 'setParty': {
+      const ctx = readyCtx(state)
+      const save = currentSave(state)
+      if (ctx === null || save === null) return state
+      const changed = setParty(save, action.party, ctx)
+      if (changed === save) return state
+      return replacePlayer(state, { ...changed, updatedAt: action.now })
     }
 
     case 'setDifficulty':

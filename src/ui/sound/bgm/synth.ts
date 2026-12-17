@@ -297,7 +297,8 @@ export function synthesize(track: TrackDef, rate = BGM_SAMPLE_RATE): Float32Arra
   const wet = reverb(mix.send, rate)
   const out = mix.dry.map((v, i) => v + (wet[i] ?? 0))
   return loudness(
-    wrapTail(out, end, loopStart),
+    // 1回だけ鳴らす曲は、余韻を後ろに残したまま
+    track.once === true ? out : wrapTail(out, end, loopStart),
     TARGET_RMS * (track.level ?? 1),
     LIMIT_KNEE,
     LIMIT_CEILING,

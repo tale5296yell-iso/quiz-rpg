@@ -16,7 +16,7 @@ import { Sentences } from '../../components/Sentences.tsx'
 import { TypeText } from '../../components/TypeText.tsx'
 import { Window } from '../../components/Window.tsx'
 import type { Cue, CueKind } from '../../effects/timeline.ts'
-import type { BattleView } from '../../view/battleView.ts'
+import { type BattleView, preparedChipSuffix } from '../../view/battleView.ts'
 import { defeatedHeadline, type OutcomeView } from '../../view/outcomeView.ts'
 
 /** 手応えの中心の cue（大きく、色を付けて、ポンと出す。5.7） */
@@ -58,6 +58,8 @@ type Props = {
     readonly preparedEvolved: boolean
     /** ため の残りの回数（2 以上なら「あと n回」） */
     readonly preparedLeft: number
+    /** おおにぎわい の今の上乗せ（「＋N」。おおにぎわい でなければ null。M25 の D2） */
+    readonly preparedPlus: number | null
     /** ためた子の スキルの段（進化した名前の数を選ぶ。M24 の D3） */
     readonly preparedTier: number
     /** ボスが ためている（「つよい こうげきが くる！」。M15 の D2） */
@@ -128,7 +130,7 @@ export function MessageWindow({
           <span className="chip chip-power">
             <Icon name="power" />
             <Ruby
-              text={`${say(companionSkillName(preparedSkillOf(chips.prepared), chips.preparedEvolved, chips.preparedTier))} ${say(BATTLE.memberCharged)}${chips.preparedLeft > 1 ? ` ${say(BATTLE.preparedLeft, { n: String(chips.preparedLeft) })}` : ''}`}
+              text={`${say(companionSkillName(preparedSkillOf(chips.prepared), chips.preparedEvolved, chips.preparedTier))} ${say(BATTLE.memberCharged)}${preparedChipSuffix(chips.preparedLeft, chips.preparedPlus)}`}
               mode={mode}
             />
           </span>

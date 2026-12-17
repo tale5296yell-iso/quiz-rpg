@@ -9,7 +9,7 @@
 | 順 | 絵 | 使う所 | 保存名 | 添付する見本 |
 |---|---|---|---|---|
 | 1 | B 作業台の上の からくりの小箱 | 7章の終わり（地図を はめる・手紙を読む） | `story-factory-box` | `bg-battle-factory-lair.jpg`（場所と画風）・`story-map-night.jpg`（地図の切れはしの画風） |
-| 2 | P 地図を板に貼る手元 | 7章の終わり（小箱の絵の前。暗い画面が続きすぎないように、いその指摘 2026-12-17） | `story-factory-pasting` | `bg-battle-factory-lair.jpg`（場所と画風）・`story-map-night.jpg`（地図の画風）・`takumin.jpg`（手の毛の色と前掛け） |
+| 2 | P 地図を板に貼る手元 | 7章の終わり（小箱の絵の前。暗い画面が続きすぎないように、いその指摘 2026-12-17） | `story-factory-pasting` | `bg-battle-factory-lair.jpg`（場所と画風）・`story-map-night-2.jpg`（地図の画風） |
 
 ## 1. B からくりの小箱（`story-factory-box`）
 
@@ -82,42 +82,42 @@ No people, no hands, no animals, no letters, no writing, no keyhole, no insects.
 
 板は、小箱のくぼみ（横2：縦1）と同じ**横長の四角**にする。小箱は描かない（小箱の絵は、はまった後の1枚だけにする。いその決定 2026-12-17）。
 
-**手は、タクミンの手**：灰色の毛のアライグマの手（指の先は黒っぽい）、袖をまくった腕、革の前掛けの端が少し。顔と体は描かない（物語の絵に ぬしの全身は入れない。立ち絵と2人に見えないように）。いそも描かない。
+**手は描かない**（2026-12-17、1回目の絵：アライグマの手が爪の長いリアルな獣の手で怖く、地図の板も1枚が大きすぎた。手と体を外し、作業の途中の作業台だけにした）。板は**はがきより小さい**大きさにし、作業台に たくさん並ぶ数で、大きさを伝える。添付は見本の1・2枚目だけ（`takumin.jpg` は添付しない）。
 
 ```
 Create one finished full-page illustration for a picture book. Portrait 9:16.
 
 REFERENCES
 Image 1 = the drawing style to match exactly (hand-painted storybook look, warm dark-brown outlines, soft cel shading, light painterly texture) and the place: the great workshop of a master craftsman in a friendly clockwork factory, with a big wooden workbench and a round gear-shaped window.
-Image 2 = the style of the map pieces: small hand-painted pieces of a colorful old adventure map.
-Image 3 = only the fur color of the craftsman's hands (an old raccoon craftsman). Do not draw his face or body.
+Image 2 = the style of the map pieces: a colorful old adventure map, hand-painted.
 
 THE MOMENT
-Daytime in the workshop. A close view of the big wooden workbench. An old craftsman's two hands (gray furry raccoon hands with darker fingertips, sleeves rolled up, the edge of a brown leather apron) are carefully pressing a small piece of paper map onto a thin wooden board, smoothing it flat.
-Each board is a thin rectangle, about twice as wide as it is tall.
+Daytime in the workshop. A craftsman has just been gluing small map pieces onto small wooden tiles, and stepped away for a moment. We see his work in progress on the big wooden workbench. No one is in the picture.
 
-ON THE WORKBENCH
-- a neat stack of blank thin wooden boards, all the same size
-- a few boards that already have map pieces glued on, lined up in a row
-- a few loose paper map pieces waiting (soft parchment colors, bits of coastlines, paths, little mountains and rivers)
-- a small pot of glue with a flat brush resting on it
+THE TILES (IMPORTANT: SMALL)
+Each tile is small and thin, smaller than a postcard, about twice as wide as it is tall. All tiles are the same size.
+- In the middle of the bench, seven finished tiles lie neatly in a row or a small grid. Each has a small piece of the colorful map glued on it (bits of coastline, paths, little mountains, forests and rivers), so together they look like parts of one big map.
+- Next to them, a neat stack of about nine blank tiles.
+- One more tile lies alone in front, half done: a map piece placed on it, one corner still curled up.
+- A small pot of glue with a flat brush, a small bone folder for smoothing paper, and a few paper scraps.
+The glue pot is about as wide as one tile, so the tiles look small.
 
 CAMERA
-Seen from slightly above, close to the workbench, so the hands, the boards and the map pieces are clear and large.
+Seen from slightly above, a little away from the bench, so many tiles and the whole arrangement are visible at once.
 
 BACKGROUND
-Soft and out of focus: a few tools, shelves, and the big round gear-shaped window with blue sky outside.
+Soft and out of focus: a few tools on the wall, shelves, and the big round gear-shaped window with blue sky outside.
 
 LIGHT AND COLOR
-Bright, warm daylight from the round window falls on the hands and the boards. Calm and warm.
+Bright, warm daylight from the round window falls across the tiles. Calm and warm.
 
 MOOD
 Careful, skilled work; quiet kindness.
 
 COMPOSITION
-The hands, the boards and the map pieces are in the upper two thirds of the image (they must not reach into the bottom third) and at least 12 percent away from the left and right edges. The bottom third is only the calm wooden surface of the workbench, because a text box will cover it.
+The tiles and the glue pot are in the upper two thirds of the image (they must not reach into the bottom third) and at least 12 percent away from the left and right edges. The bottom third is only the calm wooden surface of the workbench, because a text box will cover it.
 
-No face, no full body, no other people, no box, no letters, no writing, no insects.
+No people, no hands, no animals, no box, no letters, no writing, no insects.
 ```
 
 ## 直すときの文（同じチャットで）

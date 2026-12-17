@@ -12,7 +12,15 @@ import type {
 import { type TextEntry, t } from './entry.ts'
 
 export const GENRE_TEXT: Readonly<
-  Record<GenreId, { readonly name: TextEntry; readonly icon: string }>
+  Record<
+    GenreId,
+    {
+      readonly name: TextEntry
+      readonly icon: string
+      /** ステージ一覧の一言で使う短い名前（名前に「・」が入るジャンルだけ。M26：「乗り物・しくみ・算数に…」が2行になったため） */
+      readonly short?: TextEntry
+    }
+  >
 > = {
   ikimono: { name: t('half', '{生|い}き{物|もの}'), icon: '🐾' },
   rika: { name: t('half', '{理科|りか}'), icon: '🔬' },
@@ -23,7 +31,11 @@ export const GENRE_TEXT: Readonly<
   eigo: { name: t('half', '{英語|えいご}'), icon: '🔤' },
   tabemono: { name: t('half', '{食|た}べ{物|もの}'), icon: '🍙' },
   sports: { name: t('half', 'スポーツ'), icon: '⚽' },
-  norimono: { name: t('half', '{乗|の}り{物|もの}・しくみ'), icon: '🚃' },
+  norimono: {
+    name: t('half', '{乗|の}り{物|もの}・しくみ'),
+    icon: '🚃',
+    short: t('half', '{乗|の}り{物|もの}'),
+  },
   geijutsu: { name: t('half', '{芸術|げいじゅつ}'), icon: '🎨' },
   nazonazo: { name: t('half', 'なぞなぞ'), icon: '💡' },
 }

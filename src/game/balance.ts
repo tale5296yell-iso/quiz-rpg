@@ -22,6 +22,11 @@ export type SpellBalance = {
   readonly cooldown: number
   /** ぬしを何匹 倒したら覚えるか（clearedAreaIds の数。0 は はじめから。M19 の N7・K2） */
   readonly learnAfterClears: number
+  /**
+   * 1ステージに1回だけ（M26 の こうたい。いその決定 2026-12-17）。cooldown は「使った」の印（1）で、
+   * 答えても・はやよみ・なおしや でも減らない。ステージの頭と［もう一度 ボスへ］で空になって、また使える
+   */
+  readonly perStage?: true
 }
 
 /** 使った後に要る正解の数（得意のジャンルの正解は 2 つ進む）と、進化（Lv10）の後の数 */
@@ -89,6 +94,11 @@ export type CompanionSkillsBalance = {
    * uses 回の正解で終わる。まちがえたら消える。弱点の倍率・敵の得意の引き算の後に足す（ため の枠）。run.combo は使わない
    */
   readonly oonigiwai: SkillCooldown & { readonly cap: number; readonly uses: number }
+  /**
+   * なおしや（タクミン。M26 の D2）：いそ の スキルの クールタイムを全部 0 にする（ため の枠を使わない）。
+   * 戻す技なので、ちえのおしえ・おうえん の対象にならない（docs/monster-roster.md 3章）
+   */
+  readonly resetSpells: SkillCooldown
   /** かけらあつめ（レア）：ステージをクリアしたら、ほしのかけら ＋amount（かけらは M20。M19 では効かない） */
   readonly shards: { readonly amount: number; readonly evolvedAmount: number }
   /** けいけんアップ（レア）：ステージで仲間がもらう経験値 × rate（進化で evolvedRate。切り捨て） */
@@ -398,6 +408,8 @@ export const BALANCE = {
       hearth: { cooldown: 6, evolvedCooldown: 5, healRate: 0.5 },
       // おおにぎわい（ミケオンド。M25 の D2。仮。お祭りの町の次のエリアの sim で決める）
       oonigiwai: { cooldown: 6, evolvedCooldown: 5, cap: 3, uses: 3 },
+      // なおしや（タクミン。M26 の D2。仮。からくり工場の次のエリアの sim で決める）
+      resetSpells: { cooldown: 6, evolvedCooldown: 5 },
       shards: { amount: 5, evolvedAmount: 10 },
       expUp: { rate: 1.2, evolvedRate: 1.5 },
     },
@@ -478,6 +490,7 @@ export const BALANCE = {
       endure: 'cooldown',
       hearth: 'cooldown',
       oonigiwai: 'cooldown',
+      resetSpells: 'cooldown',
       shards: 'shards',
       expUp: 'expRate',
     },
@@ -502,6 +515,9 @@ export const BALANCE = {
     attakasupu: { cooldown: 10, learnAfterClears: 5 },
     // サービス もんだい（M25 の Q1・D3 の案 A。ミケオンドに勝つと覚える。クールタイムは仮）
     saabisu: { cooldown: 6, learnAfterClears: 6, hintMinStars: 2, botMinStars: 4 },
+    // こうたい（M26 の Q2・D3 の案 A。タクミンに勝つと覚える）。1ステージに1回だけ（いその決定 2026-12-17：
+    // 下げた子を次の こうたい で満タンで戻せ、なおしや と組むと いやし より強い回復になっていた）。cooldown 1 は「使った」の印
+    koutai: { cooldown: 1, learnAfterClears: 7, perStage: true },
   },
   relief: {
     suggestRelaxedAfterLosses: 2,

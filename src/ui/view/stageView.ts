@@ -100,7 +100,9 @@ export type StageSelectView = {
  * テーマの一言（「歴史・地理に 弱い 敵が 多いよ」）。テーマが2つ以上なら「・」でつなぐ（M17 の D4。遺跡が初めて）
  */
 export function themeHint(theme: readonly GenreId[]): string {
-  return say(MAP.theme, { genre: theme.map((g) => say(GENRE_TEXT[g].name)).join('・') })
+  return say(MAP.theme, {
+    genre: theme.map((g) => say(GENRE_TEXT[g].short ?? GENRE_TEXT[g].name)).join('・'),
+  })
 }
 
 /** 今の顔ぶれの平均 Lv（切り捨て。顔ぶれが空なら null。目安 Lv と並べる。M25 の D6） */

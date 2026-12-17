@@ -44,7 +44,13 @@ export function DefeatScreen({ state, save, ctx, dispatch, guard }: PlayProps) {
     shards: view.stageShards,
   })
   return (
-    <OverScreen area={view.area} isBoss={view.isBoss} catalog={ctx.content.art} lose>
+    <OverScreen
+      area={view.area}
+      isBoss={view.isBoss}
+      stageIndex={view.stageIndex}
+      catalog={ctx.content.art}
+      lose
+    >
       <div className="clr stc dft">
         {/* 「経験値は 減らないよ」の安心の一言を先に（4.10）。ボスに負けても経験値をもらえたら、その因果も */}
         <RewardHead

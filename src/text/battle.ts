@@ -201,4 +201,9 @@ export const BOSS_SWEEP: Readonly<
     warn: t('bubble', '<monster>が {扇子|せんす}を ぱっと {広|ひろ}げた！'),
     attack: t('bubble', '<monster>の {鈴|すず}{振|ふ}り {大|おお}{踊|おど}り！'),
   },
+  // タクミン（M26。ゴーグルと工具ベルト、ハンマー。絵はまだ無いので、roster の見た目から仮に。絵が届いたら照らす）
+  takumin: {
+    warn: t('bubble', '<monster>が ハンマーを {高|たか}く {振|ふ}り{上|あ}げた！'),
+    attack: t('bubble', '<monster>の ハンマー {連打|れんだ}！'),
+  },
 }

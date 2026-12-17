@@ -759,6 +759,15 @@
   border-image-width: 47px 19px 33px;
   padding: 24px 26px 20px;
 }
+/* からくり工場（窓の絵 1200×579：上 165・左右 60・下 120）。字の色は map.css の at-factory と同じ */
+.fw-stage-card.fw-card-art.at-factory {
+  --at-title: #ffe8cc;
+  --at-accent: #ffb46a;
+  min-height: 112px;
+  border-image-slice: 28.5% 5% 20.7% 5% fill;
+  border-image-width: 38px 14px 28px;
+  padding: 22px 28px 20px;
+}
 /* ボスのステージは名前を赤みに */
 .fw-card-art.fw-stage-card-boss .fw-stage-card-name {
   color: #ffc2b0;

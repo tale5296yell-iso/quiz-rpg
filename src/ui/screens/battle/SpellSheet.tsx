@@ -8,11 +8,12 @@ import type { DisplayMode, SpellId } from '../../../game/types.ts'
 import { BATTLE } from '../../../text/battle.ts'
 import { say } from '../../../text/entry.ts'
 import { SPELL_TEXT } from '../../../text/names.ts'
+import { SKILL_BATTLE } from '../../../text/partySkills.ts'
 import { COMMON } from '../../../text/screens.ts'
 import { CmdButton } from '../../components/CmdButton.tsx'
 import { Icon } from '../../components/Icon.tsx'
 import { Ruby } from '../../components/Ruby.tsx'
-import { SPELL_ICON } from '../../components/SpellCard.tsx'
+import { SPELL_ICON, spellCooldownText } from '../../components/SpellCard.tsx'
 import { useLongPress } from '../../components/useLongPress.ts'
 import { Window } from '../../components/Window.tsx'
 import type { BattleView } from '../../view/battleView.ts'
@@ -38,7 +39,7 @@ export function SpellSheet({ view, mode, boss, glow, onCast, onClose }: Props) {
     const passed = chosen.waitMax - chosen.wait
     const readyNote = chosen.castable
       ? say(BATTLE.memberReadyNote)
-      : chosen.wait > 0
+      : chosen.wait > 0 && !chosen.perStage
         ? say(BATTLE.spellWaitNote, { n: chosen.wait })
         : (chosen.reason ?? '')
     return (
@@ -78,12 +79,13 @@ export function SpellSheet({ view, mode, boss, glow, onCast, onClose }: Props) {
           </h3>
           <div className="msec-text">
             <small className="ruby-lines">
-              <Ruby text={say(BATTLE.spellCooldown, { n: chosen.waitMax })} mode={mode} />
+              <Ruby text={spellCooldownText(chosen.spell, chosen.waitMax)} mode={mode} />
             </small>
           </div>
           <div className={`msec-ready ${chosen.castable ? 'msec-ready-ok' : ''}`}>
             <span className="msec-dots" aria-hidden="true">
-              {Array.from({ length: chosen.waitMax }, (_, i) => (
+              {/* 1ステージに1回のスキルは粒を出さない（答えても進まないので。M26） */}
+              {Array.from({ length: chosen.perStage ? 0 : chosen.waitMax }, (_, i) => (
                 <i
                   // biome-ignore lint/suspicious/noArrayIndexKey: 粒の位置そのものが識別子
                   key={i}
@@ -165,8 +167,14 @@ function SpellButton({
       </b>
       {spell.wait > 0 ? (
         <small className="sbtn-wait">
-          <Icon name="clock" />
-          <Ruby text={say(BATTLE.spellWait, { n: spell.wait })} mode={mode} />
+          {/* 1ステージに1回のスキルは待たないので時計を出さない（M26） */}
+          {spell.perStage ? null : <Icon name="clock" />}
+          <Ruby
+            text={
+              spell.perStage ? say(SKILL_BATTLE.usedChip) : say(BATTLE.spellWait, { n: spell.wait })
+            }
+            mode={mode}
+          />
         </small>
       ) : null}
     </button>

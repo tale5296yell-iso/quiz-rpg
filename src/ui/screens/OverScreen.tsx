@@ -10,6 +10,8 @@ import { backdropUrl, battleBackdrop } from '../view/artView.ts'
 type Props = {
   readonly area: Area | undefined
   readonly isBoss: boolean
+  /** ステージの番号（修行は null）。戦闘の背景がないエリアで、どの道の絵を敷くかに使う（M26 の D12） */
+  readonly stageIndex?: number | null
   readonly catalog: ArtCatalog
   readonly children: ReactNode
   /** 負け（見出しを青白く） */
@@ -23,13 +25,14 @@ type Props = {
 export function OverScreen({
   area,
   isBoss,
+  stageIndex = null,
   catalog,
   children,
   lose = false,
   ray = false,
   onTap,
 }: Props) {
-  const backdrop = battleBackdrop(area, isBoss, catalog)
+  const backdrop = battleBackdrop(area, isBoss, catalog, stageIndex)
   const url = backdropUrl(backdrop.name, ART_URLS)
   return (
     // biome-ignore lint/a11y/useKeyWithClickEvents: キーボードでは画面の［次へ］のボタンを使う（ここは押せる場所を広げる補い）

@@ -14,6 +14,7 @@ import {
 } from './party.ts'
 import { decideStars, resolveStars } from './questionPicker.ts'
 import { nextInt, type RngState } from './random.ts'
+import { hasWaitingSpells } from './spells.ts'
 import { type CompanionSkillId, type GenreId, STARS, type Stars } from './types.ts'
 
 /** 使えない理由（画面の窓に出す） */
@@ -91,8 +92,10 @@ export function skillStatus(save: Save, companionId: string, ctx: GameContext): 
         ? { usable: false, reason: 'noEffect' }
         : { usable: true }
     case 'quickRead':
+    case 'resetSpells':
+      // はやよみ・なおしや（M26 の D2）：いそ の スキルの残りが1つも無ければ空振りなので押せない
       if (!inSelect && !inQuestion) return { usable: false, reason: 'phase' }
-      return Object.values(run.spellCooldowns).some((n) => (n ?? 0) > 0)
+      return hasWaitingSpells(save, ctx.balance)
         ? { usable: true }
         : { usable: false, reason: 'noEffect' }
     case 'cover':
@@ -117,8 +120,11 @@ export function skillStatus(save: Save, companionId: string, ctx: GameContext): 
   }
 }
 
-/** クールタイムを戻す技（ちえのおしえ・おうえん）。同じく戻す技を持つ子には効かない（docs/monster-roster.md 3章） */
-const RESET_SKILLS: readonly CompanionSkillId[] = ['resetAllies', 'cheer']
+/**
+ * クールタイムを戻す技（ちえのおしえ・おうえん・なおしや）。同じく戻す技を持つ子には効かない（docs/monster-roster.md 3章）。
+ * なおしや は いそ の スキルを戻す技だが、ちえのおしえ・おうえん で回すと CT より速く回るので対象から外す（M26 の計画レビュー G1）
+ */
+const RESET_SKILLS: readonly CompanionSkillId[] = ['resetAllies', 'cheer', 'resetSpells']
 
 /**
  * ちえのおしえ・おうえん で クールタイムを戻せる子（気絶していない、ほかの子。戻す技を持つ子には効かない）。

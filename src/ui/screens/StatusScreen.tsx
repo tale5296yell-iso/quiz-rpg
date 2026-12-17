@@ -11,7 +11,7 @@ import { CmdButton } from '../components/CmdButton.tsx'
 import { Emblem, GenreIcon, Icon } from '../components/Icon.tsx'
 import { MonsterFace } from '../components/MonsterFace.tsx'
 import { Ruby } from '../components/Ruby.tsx'
-import { SPELL_ICON } from '../components/SpellCard.tsx'
+import { SPELL_ICON, spellCooldownText } from '../components/SpellCard.tsx'
 import { Window } from '../components/Window.tsx'
 import { statusView } from '../view/statusView.ts'
 import { MenuScreen } from './MenuScreen.tsx'
@@ -83,8 +83,15 @@ export function StatusScreen({ save, ctx, dispatch, guard }: PlayProps) {
               </span>
               {s.learned ? (
                 <span className="st-mp">
-                  <Icon name="clock" />
-                  {s.cooldown}
+                  {SPELL_TEXT[s.id].cooldownNote === undefined ? (
+                    <>
+                      <Icon name="clock" />
+                      {s.cooldown}
+                    </>
+                  ) : (
+                    // 1ステージに1回のスキル（こうたい。M26）は待ちの数の代わりに一言
+                    <Ruby text={spellCooldownText(s.id, s.cooldown)} mode={mode} />
+                  )}
                 </span>
               ) : null}
             </li>

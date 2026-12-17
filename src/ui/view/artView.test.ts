@@ -246,6 +246,42 @@ describe('battleBackdrop（M9 の D2）', () => {
     })
     expect(battleBackdrop(undefined, false, catalog).name).toBeUndefined()
   })
+
+  it('battle の絵がないエリア（M26 の D12）は、そのステージの最後の道の絵を、消失点の高さで見せる', () => {
+    const fieldOf = (vy: number) => ({
+      kind: 'field' as const,
+      aspect: 0.5625,
+      vanish: [0.5, vy] as [number, number],
+      encounter: [0.5, 0.6] as [number, number],
+    })
+    const fields: ArtCatalog = {
+      ...catalog,
+      backdrops: {
+        ...catalog.backdrops,
+        'f-1': fieldOf(0.3),
+        'f-2': fieldOf(0.35),
+        'f-4': fieldOf(0.45),
+      },
+    }
+    const base = make({ boss: 'forest-boss' })
+    const stage = base.stages[0]
+    if (stage === undefined) throw new Error('ステージがない')
+    const noBattle: Area = {
+      ...base,
+      stages: [
+        { ...stage, fields: ['f-1', 'f-2'] },
+        { ...stage, fields: ['f-4'] },
+      ],
+    }
+    expect(battleBackdrop(noBattle, false, fields, 0)).toEqual({ name: 'f-2', focusY: 0.35 })
+    expect(battleBackdrop(noBattle, false, fields, 1)).toEqual({ name: 'f-4', focusY: 0.45 })
+    // ステージを持たない場面（修行）は、エリアの最後の道の絵
+    expect(battleBackdrop(noBattle, false, fields, null)).toEqual({ name: 'f-4', focusY: 0.45 })
+    // ボス戦は今までどおり boss の絵
+    expect(battleBackdrop(noBattle, true, fields, 1).name).toBe('forest-boss')
+    // battle の絵があるエリアは、ステージに関係なく battle の絵（森〜お祭りはそのまま）
+    expect(battleBackdrop(area, false, withBoss, 0).name).toBe('forest-battle')
+  })
 })
 
 describe('areaSheetArt（エリアの窓の絵。M10）', () => {

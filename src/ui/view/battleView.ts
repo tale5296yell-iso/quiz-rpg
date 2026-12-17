@@ -27,6 +27,7 @@ import { isEnduring, type SkillBlock, skillStatus } from '../../game/skills.ts'
 import {
   canCast,
   healAmount,
+  isPerStageSpell,
   learnedSpellsOf,
   lowestOptionStars,
   shieldAdvised,
@@ -93,6 +94,7 @@ export type BubbleId =
   | 'spellHintBetsunomichi'
   | 'spellHintAttakasupu'
   | 'spellHintSaabisu'
+  | 'spellHintKoutai'
 
 export type Bubble = {
   readonly id: BubbleId
@@ -118,6 +120,8 @@ export type SpellButton = {
   /** あと何回 答えたら使えるか（0 なら待ちなし）と、使った後の待ちの長さ */
   readonly wait: number
   readonly waitMax: number
+  /** 1ステージに1回のスキル（こうたい。wait は「使った」の印。待ちの数を出さない。M26） */
+  readonly perStage: boolean
 }
 
 /** 仲間の顔の欄（M19 の D11。クールタイムは正解の数で減る） */
@@ -256,6 +260,7 @@ function spellReason(save: Save, spell: SpellId, ctx: GameContext): string | nul
   if (run === null || battle === null || battle === undefined) return say(BATTLE.reasonNotNow)
   if (battle.phase !== 'selectGenre' && battle.phase !== 'question') return say(BATTLE.reasonNotNow)
   const wait = spellCooldownOf(save, spell)
+  if (wait > 0 && isPerStageSpell(spell, ctx.balance)) return say(SKILL_BATTLE.reasonUsedThisStage)
   if (wait > 0) return say(BATTLE.spellWaitNote, { n: wait })
   if (spell === 'iyashi') return say(BATTLE.reasonHpFull)
   if (spell === 'miyaburu') return say(BATTLE.reasonKnown)
@@ -264,6 +269,12 @@ function spellReason(save: Save, spell: SpellId, ctx: GameContext): string | nul
     if ((battle.current?.removed.length ?? 0) > 0) return say(BATTLE.reasonUsed)
   }
   if (spell === 'saabisu' && battle.phase !== 'selectGenre') return say(BATTLE.reasonSelectOnly)
+  if (spell === 'koutai') {
+    // こうたい（M26 の D3）：ジャンルを選ぶ前だけ。修行・知恵比べでは使えない。来られる子が いないと押せない
+    if (battle.phase !== 'selectGenre') return say(BATTLE.reasonSelectOnly)
+    if (battle.isTutorial || run.mode !== 'stage') return say(BATTLE.reasonNotNow)
+    return say(SKILL_BATTLE.reasonNoSwap)
+  }
   if (spell === 'yobinaoshi' || spell === 'mamorinotate') {
     if (battle.phase !== 'selectGenre') return say(BATTLE.reasonSelectOnly)
     if (battle.isTutorial) return say(BATTLE.reasonNotNow)
@@ -278,6 +289,7 @@ function spellReason(save: Save, spell: SpellId, ctx: GameContext): string | nul
 const ANYTIME_SKILLS: readonly CompanionSkillId[] = [
   'cover',
   'quickRead',
+  'resetSpells',
   'resetAllies',
   'cheer',
   'endure',
@@ -515,6 +527,13 @@ function bubbleOf(
       id: 'spellHintSaabisu',
       worth: () => (lowestOptionStars(save) ?? 0) >= ctx.balance.spells.saabisu.hintMinStars,
     },
+    // こうたい（M26 の D3）：気絶した子がいる ジャンル選択で1回
+    {
+      spell: 'koutai',
+      when: 'selectGenre',
+      id: 'spellHintKoutai',
+      worth: () => run.members.some(isFainted),
+    },
   ]
   for (const { spell, when, id, worth } of hints) {
     const hint = SPELL_HINT[spell]
@@ -690,6 +709,7 @@ export function battleView(save: Save, ctx: GameContext): BattleView | null {
         reason: spellReason(save, spell, ctx),
         wait: spellCooldownOf(save, spell),
         waitMax: ctx.balance.spells[spell].cooldown,
+        perStage: isPerStageSpell(spell, ctx.balance),
       }))
   const members = memberViews(save, run, battle, ctx)
   const shown = bubbleOf(save, run, battle, monster, members, ctx)

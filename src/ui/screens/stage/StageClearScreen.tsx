@@ -99,7 +99,13 @@ export function StageClearScreen({
   })
   let d = growth.next
   return (
-    <OverScreen area={view.area} isBoss={false} catalog={ctx.content.art} ray>
+    <OverScreen
+      area={view.area}
+      isBoss={false}
+      stageIndex={stageIndex}
+      catalog={ctx.content.art}
+      ray
+    >
       <div className="clr stc">
         <RewardHead
           title={

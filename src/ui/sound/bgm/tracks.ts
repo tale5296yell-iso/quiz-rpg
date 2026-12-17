@@ -15,6 +15,7 @@ export const TRACK_IDS = [
   'fruit',
   'snow',
   'festival',
+  'factory',
   'battle',
   'boss',
   'clear',
@@ -507,6 +508,44 @@ const FESTIVAL: TrackDef = {
   ],
 }
 
+// ---- からくり工場：歯車と蒸気の工場（ニ短調・ドリア寄り・100bpm。M26）。いその指摘（2026-12-17）で書き直した：
+// 前の版（変ロ長調・チェレスタの刻み・はずむ付点の旋律）は「子どもっぽい・遊園地のよう」だった。
+// 低いチェロの8分の刻みをピストンのように休まず鳴らし、ティンパニを1拍目と3拍目に打ってハンマーに、ピチカートの裏の刻みを
+// 歯車に、ハイハットを蒸気に寄せる。旋律は金管で低めに、どっしりと。Dm と G（ドリアの明るい和音）の行き来で、暗すぎない
+// 働く場所の力強さを出す。くり返しは 16小節で 約38 秒 ----
+const FACTORY_PROG = 'Dm | G | Dm | G | Bb | C | Dm | Dm | F | C | Gm | Dm | Bb | C | A | Dm'
+const FACTORY_MELODY = joinParts(
+  'D5 - - A4 D5 - F5 -',
+  'E5 - D5 - B4 - G4 -',
+  'A4 - - D5 F5 - A5 -',
+  'G5 - - - - - . .',
+  'F5 - D5 - Bb4 - D5 -',
+  'E5 - G5 - C5 - E5 -',
+  'D5 - - - A4 - D5 -',
+  'D5 - - - - - . .',
+  'C5 - - F5 A5 - G5 F5',
+  'E5 - - - G5 - - -',
+  'D5 - - G4 Bb4 - D5 -',
+  'F5 - E5 - D5 - - -',
+  'F5 - - D5 F5 - Bb5 -',
+  'G5 - - E5 G5 - C6 -',
+  'C#6 - - - A5 - E5 -',
+  'D5 - - - - - . .',
+)
+const FACTORY: TrackDef = {
+  bpm: 100,
+  stepsPerBar: S,
+  bars: 16,
+  parts: [
+    { inst: 'brass', gain: 0.36, notes: FACTORY_MELODY },
+    { inst: 'cello', gain: 0.32, notes: chordPart(FACTORY_PROG, S, '1 1 5 1 1 1 5 1', 2) },
+    { inst: 'pizz', gain: 0.16, notes: chordPart(FACTORY_PROG, S, '. 8 . 5 . 8 . 5', 3) },
+    { inst: 'timpani', gain: 0.36, notes: chordPart(FACTORY_PROG, S, '1 . . . 1 . . .', 2) },
+    { inst: 'strings', gain: 0.08, notes: chordPart(FACTORY_PROG, S, 'chord - - - - - - -', 3) },
+    { inst: 'drums', gain: 0.3, notes: repeatBar('k . s h k . s h', 16) },
+  ],
+}
+
 // ---- 戦闘：ザコとの戦い（ホ短調。速い刻みと金管の旋律。全エリアで共通。M11 でユーザーの指示で道中の曲と分けた） ----
 const BATTLE_PROG = 'Em | C | D | Em | Em | C | Am | B | C | D | Bm | Em | Am | C | D | B'
 const BATTLE: TrackDef = {
@@ -917,6 +956,7 @@ export const TRACKS: Readonly<Record<TrackId, TrackDef>> = {
   fruit: FRUIT,
   snow: SNOW,
   festival: FESTIVAL,
+  factory: FACTORY,
   battle: BATTLE,
   boss: BOSS,
   clear: CLEAR,
@@ -933,19 +973,21 @@ export const AREA_TRACKS: Readonly<Record<string, TrackId>> = {
   fruit: 'fruit',
   snow: 'snow',
   festival: 'festival',
+  factory: 'factory',
 }
 
 /** 次に要りそうな曲（先に書き出しておく。D1）。エリアに入ると 3 秒で戦闘の曲に変わるので、地図で両方を作っておく */
 export const NEXT_TRACKS: Readonly<Record<TrackId, readonly TrackId[]>> = {
   title: ['map'],
   // 地図からはどのエリアにも入れるので、エリアの曲を両方先に作る（M16 の計画レビュー）
-  map: ['forest', 'cave', 'ruins', 'fruit', 'snow', 'festival', 'battle'],
+  map: ['forest', 'cave', 'ruins', 'fruit', 'snow', 'festival', 'factory', 'battle'],
   forest: ['battle', 'boss'],
   cave: ['battle', 'boss'],
   ruins: ['battle', 'boss'],
   fruit: ['battle', 'boss'],
   snow: ['battle', 'boss'],
   festival: ['battle', 'boss'],
+  factory: ['battle', 'boss'],
   // ステージクリアの短い曲も、戦いの間に作っておく（画面が出たときに頭から鳴らすため）
   battle: ['boss', 'stageClear'],
   boss: ['clear'],

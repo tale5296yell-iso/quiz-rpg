@@ -187,6 +187,13 @@ export const GameEventSchema = z.discriminatedUnion('type', [
       spell: z.literal('saabisu'),
       lowered: z.int().min(1),
     }),
+    /** こうたい：顔ぶれの out の子を、連れていなかった in の子と入れ替えた（M26 の D3。形を足すだけで版は上げない） */
+    z.strictObject({
+      type: z.literal('spellCast'),
+      spell: z.literal('koutai'),
+      out: nonEmpty,
+      in: nonEmpty,
+    }),
   ]),
   z.strictObject({ type: z.literal('genreOptionsRefreshed') }),
   z.strictObject({ type: z.literal('enemyDefeated'), monsterId: nonEmpty }),

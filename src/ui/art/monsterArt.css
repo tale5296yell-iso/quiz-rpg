@@ -23,10 +23,15 @@
   align-self: center;
 }
 
-/* 絵の大きさ：箱の幅と、高さ × 比 の小さい方に、見た目の大きさ（scale）をかける */
+/* 絵の大きさ：箱の幅と、高さ × 比 の小さい方に、見た目の大きさ（scale）をかける。
+   1.3 を越える scale（背の高いクレーキリン。M26、いその指摘）は、上に空のある戦闘の画面だけで効かせ、
+   図鑑・仲間の窓などの小さな箱では 1.3 で止める（箱の上にはみ出さないように） */
 .monster-art-frame {
   position: relative;
-  width: calc(min(100cqw, 100cqh * var(--art-aspect)) * var(--art-scale));
+  width: calc(
+    min(100cqw, 100cqh * var(--art-aspect)) *
+    min(var(--art-scale), var(--art-scale-cap, 1.3))
+  );
   aspect-ratio: var(--art-aspect);
 }
 

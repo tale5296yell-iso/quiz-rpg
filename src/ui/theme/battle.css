@@ -245,6 +245,8 @@
 .mon-stage > .monster-art {
   width: 100%;
   height: 100%;
+  /* 戦闘の画面は上に空があるので、1.3 を越える scale も効かせる（monsterArt.css） */
+  --art-scale-cap: 1.6;
 }
 /* .monster-art は size のコンテナー（monsterArt.css）なので、cqh は箱の高さ */
 .mon-stage .monster-emoji {

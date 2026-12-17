@@ -9,6 +9,14 @@ import { SPELL_TEXT } from '../../text/names.ts'
 import { Icon, type IconName } from './Icon.tsx'
 import { Ruby } from './Ruby.tsx'
 
+/**
+ * 使った後の待ちの一言（「使うと N回 待つ」。1ステージに1回のスキルは「1ステージに 1回」。M26）。ふりがな記法つき
+ */
+export function spellCooldownText(spell: SpellId, cooldown: number): string {
+  const note = SPELL_TEXT[spell].cooldownNote
+  return note === undefined ? say(BATTLE.spellCooldown, { n: cooldown }) : say(note)
+}
+
 /** いそ の スキルのアイコン（［スキル］の窓と同じ） */
 export const SPELL_ICON: Readonly<Record<SpellId, IconName>> = {
   iyashi: 'heal',
@@ -19,6 +27,7 @@ export const SPELL_ICON: Readonly<Record<SpellId, IconName>> = {
   betsunomichi: 'signpost',
   attakasupu: 'soup',
   saabisu: 'gift',
+  koutai: 'swap',
 }
 
 type Props = {
@@ -44,7 +53,7 @@ export function SpellCard({ spell, cooldown, mode, size, note, style }: Props) {
           <Ruby text={say(text.name)} mode={mode} />
         </b>
         <span className="scard-mp">
-          <Ruby text={say(BATTLE.spellCooldown, { n: cooldown })} mode={mode} />
+          <Ruby text={spellCooldownText(spell, cooldown)} mode={mode} />
         </span>
       </div>
     )
@@ -59,7 +68,7 @@ export function SpellCard({ spell, cooldown, mode, size, note, style }: Props) {
           <Ruby text={say(text.name)} mode={mode} />
         </b>
         <span className="scard-mp">
-          <Ruby text={say(BATTLE.spellCooldown, { n: cooldown })} mode={mode} />
+          <Ruby text={spellCooldownText(spell, cooldown)} mode={mode} />
         </span>
       </div>
       <p className="scard-body ruby-lines">

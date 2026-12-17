@@ -9,6 +9,7 @@ import type { DisplayMode } from '../../../game/types.ts'
 import { say } from '../../../text/entry.ts'
 import { companionSkillName } from '../../../text/names.ts'
 import { COMMON, STAGE } from '../../../text/screens.ts'
+import { Bar } from '../../components/Bar.tsx'
 import { CmdButton } from '../../components/CmdButton.tsx'
 import { GenreIcon } from '../../components/Icon.tsx'
 import { MonsterFace } from '../../components/MonsterFace.tsx'
@@ -132,6 +133,8 @@ export function PickFace({
   mode,
   refused,
   compact = false,
+  mark,
+  hp,
   onToggle,
   onDetail,
 }: {
@@ -145,6 +148,10 @@ export function PickFace({
   readonly onToggle: () => void
   /** 長押しで詳しい窓を開く（無ければ長押しは何もしない） */
   readonly onDetail?: () => void
+  /** 札の下に出す印（ふりがな記法つき。こうたい の「気絶」など。M26。あれば おすすめ の印の代わりに出す） */
+  readonly mark?: string
+  /** 今の HP（こうたい の1段目。ケガをした子を比べて選べるように。M26）。無ければ出さない */
+  readonly hp?: { readonly value: number; readonly max: number }
 }) {
   const press = useLongPress(onDetail, onToggle)
   return (
@@ -175,6 +182,14 @@ export function PickFace({
         Lv{member.level}
         {member.bond > 1 ? <span className="pick-bond"> {'★'.repeat(member.bond)}</span> : null}
       </small>
+      {hp === undefined ? null : (
+        <span style={{ width: '100%', padding: '0 4px' }}>
+          <Bar value={hp.value} max={hp.max} tone="hp" />
+          <small className="pick-sub">
+            HP {hp.value}/{hp.max}
+          </small>
+        </span>
+      )}
       {compact ? null : (
         <small className="pick-skill ruby-lines">
           <Ruby
@@ -183,7 +198,11 @@ export function PickFace({
           />
         </small>
       )}
-      {member.watching ? (
+      {mark !== undefined ? (
+        <small className="pick-mark pick-mark-weak ruby-lines">
+          <Ruby text={mark} mode={mode} />
+        </small>
+      ) : member.watching ? (
         <small className="pick-mark pick-mark-watch ruby-lines">
           <Ruby text={say(STAGE.watchMark)} mode={mode} />
         </small>

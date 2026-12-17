@@ -4,7 +4,7 @@
 import { artSetFiles, backdropFile } from '../../data/art.ts'
 import type { Area, ArtCatalog, ArtSet, Monster, MonsterArt } from '../../data/schema.ts'
 import { unlockedAreaIds } from '../../game/progression.ts'
-import { areaMonsterIds, areaRareIds, areaTrainingIds } from '../../game/stages.ts'
+import { areaMonsterIds, areaRareIds, areaTrainingIds, stageAt } from '../../game/stages.ts'
 
 export type ArtUrls = Readonly<Record<string, string>>
 
@@ -161,14 +161,27 @@ export function backdropUrl(name: string | undefined, urls: ArtUrls): string | n
 export const DEFAULT_BATTLE_FOCUS_Y = 0.4
 
 /**
- * 戦闘の背景（M9 の D2）：ボス戦は boss（なければ battle）、ザコ戦は battle。見せる位置は art.json の focusY
+ * 戦闘の背景（M9 の D2）：ボス戦は boss（なければ battle）、ザコ戦は battle。見せる位置は art.json の focusY。
+ * battle の絵がないエリア（からくり工場から。M26 の D12）は、そのステージの最後の道の絵（今いる所の絵）を使う。
+ * ステージを持たない場面（修行・stageIndex が null）は、エリアの最後の道の絵。道の絵は縦長なので、
+ * 見せる位置は道の消失点の高さにそろえる
  */
 export function battleBackdrop(
   area: Area | undefined,
   isBoss: boolean,
   catalog: ArtCatalog,
+  stageIndex: number | null = null,
 ): { readonly name: string | undefined; readonly focusY: number } {
   const name = isBoss ? (area?.art?.boss ?? area?.art?.battle) : area?.art?.battle
+  if (name === undefined && area !== undefined) {
+    const stage = stageIndex === null ? undefined : stageAt(area, stageIndex)
+    const field = stage?.fields?.at(-1) ?? area.stages.flatMap((s) => s.fields ?? []).at(-1)
+    const backdrop = field === undefined ? undefined : catalog.backdrops[field]
+    return {
+      name: field,
+      focusY: backdrop?.kind === 'field' ? backdrop.vanish[1] : DEFAULT_BATTLE_FOCUS_Y,
+    }
+  }
   const found = name === undefined ? undefined : catalog.backdrops[name]
   return { name, focusY: found?.kind === 'battle' ? found.focusY : DEFAULT_BATTLE_FOCUS_Y }
 }

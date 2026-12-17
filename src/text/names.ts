@@ -12,7 +12,15 @@ import type {
 import { type TextEntry, t } from './entry.ts'
 
 export const GENRE_TEXT: Readonly<
-  Record<GenreId, { readonly name: TextEntry; readonly icon: string }>
+  Record<
+    GenreId,
+    {
+      readonly name: TextEntry
+      readonly icon: string
+      /** ステージ一覧の一言で使う短い名前（名前に「・」が入るジャンルだけ。M26：「乗り物・しくみ・算数に…」が2行になったため） */
+      readonly short?: TextEntry
+    }
+  >
 > = {
   ikimono: { name: t('half', '{生|い}き{物|もの}'), icon: '🐾' },
   rika: { name: t('half', '{理科|りか}'), icon: '🔬' },
@@ -23,7 +31,11 @@ export const GENRE_TEXT: Readonly<
   eigo: { name: t('half', '{英語|えいご}'), icon: '🔤' },
   tabemono: { name: t('half', '{食|た}べ{物|もの}'), icon: '🍙' },
   sports: { name: t('half', 'スポーツ'), icon: '⚽' },
-  norimono: { name: t('half', '{乗|の}り{物|もの}・しくみ'), icon: '🚃' },
+  norimono: {
+    name: t('half', '{乗|の}り{物|もの}・しくみ'),
+    icon: '🚃',
+    short: t('half', '{乗|の}り{物|もの}'),
+  },
   geijutsu: { name: t('half', '{芸術|げいじゅつ}'), icon: '🎨' },
   nazonazo: { name: t('half', 'なぞなぞ'), icon: '💡' },
 }
@@ -67,6 +79,11 @@ export const SPELL_TEXT: Readonly<
       readonly learned: TextEntry
       /** 使える場面（呪文の札。M15 の D8） */
       readonly when: TextEntry
+      /**
+       * 待ちの代わりに出す一言（1ステージに1回のスキル〔BALANCE.spells の perStage〕だけ。
+       * 「使うと 1回 待つ」「あと 1回」と出さない。M26）
+       */
+      readonly cooldownNote?: TextEntry
     }
   >
 > = {
@@ -121,6 +138,16 @@ export const SPELL_TEXT: Readonly<
     learned: t(
       'note',
       '{選|えら}べる ジャンルの ★を 1つずつ {下|さ}げる。{易|やさ}しく なるが、ダメージも {減|へ}る',
+    ),
+  },
+  // こうたい（M26 の Q2・D3 の案 A。タクミンに勝つと覚える。「直して いる 間は、替えの 道具を 使う」）
+  koutai: {
+    name: t('half', 'こうたい'),
+    when: t('label', 'ジャンルを {選|えら}ぶ とき'),
+    cooldownNote: t('label', '1ステージに 1{回|かい}'),
+    learned: t(
+      'note',
+      '{連|つ}れて いる {仲間|なかま} 1{匹|ぴき}を {連|つ}れて いない {仲間|なかま}と {入|い}れ{替|か}える。{来|き}た {仲間|なかま}は HPが {満|まん}タン',
     ),
   },
   mamorinotate: {
@@ -335,6 +362,13 @@ export const COMPANION_SKILL_TEXT: Readonly<
       'note',
       '{次|つぎ}の 3{問|もん}は、{連続|れんぞく}で {正解|せいかい}するほど みんなの ダメージが {増|ふ}える。{間違|まちが}えると {終|お}わり',
     ),
+  },
+  // なおしや（タクミン。M26 の D2）。進化は クールタイム −1 だけ（faster）
+  resetSpells: {
+    name: t('half', 'なおしや'),
+    evolvedName: t('half', '{大|おお}いなる なおしや'),
+    faster: true,
+    note: t('note', 'プレイヤーの スキルを {全部|ぜんぶ} すぐ {使|つか}えるように する'),
   },
   shards: {
     name: t('half', 'かけらあつめ'),

@@ -671,6 +671,108 @@
         "ry": 0.1
       },
       "defeated": true
+    },
+    "spanabi": {
+      "aspect": 0.975,
+      "eyes": {
+        "x": 0.566,
+        "y": 0.173,
+        "rx": 0.166,
+        "ry": 0.113
+      }
+    },
+    "karakurinu": {
+      "aspect": 0.8014,
+      "eyes": {
+        "x": 0.351,
+        "y": 0.17,
+        "rx": 0.202,
+        "ry": 0.121
+      }
+    },
+    "torokkapi": {
+      "aspect": 0.8556,
+      "eyes": {
+        "x": 0.612,
+        "y": 0.135,
+        "rx": 0.053,
+        "ry": 0.071
+      }
+    },
+    "nejichu": {
+      "aspect": 0.8333,
+      "eyes": {
+        "x": 0.31,
+        "y": 0.224,
+        "rx": 0.18,
+        "ry": 0.101
+      }
+    },
+    "hamugia": {
+      "aspect": 0.9833,
+      "eyes": {
+        "x": 0.44,
+        "y": 0.356,
+        "rx": 0.12,
+        "ry": 0.06
+      }
+    },
+    "horimogu": {
+      "aspect": 0.7514,
+      "eyes": {
+        "x": 0.63,
+        "y": 0.253,
+        "rx": 0.17,
+        "ry": 0.06
+      }
+    },
+    "kurekirin": {
+      "aspect": 0.7347,
+      "scale": 1.6,
+      "eyes": {
+        "x": 0.14,
+        "y": 0.165,
+        "rx": 0.13,
+        "ry": 0.04
+      }
+    },
+    "joukisai": {
+      "aspect": 0.8958,
+      "scale": 1.3,
+      "eyes": {
+        "x": 0.28,
+        "y": 0.555,
+        "rx": 0.05,
+        "ry": 0.04
+      }
+    },
+    "tetsugyu": {
+      "aspect": 1.0959,
+      "scale": 1.3,
+      "eyes": {
+        "x": 0.804,
+        "y": 0.37,
+        "rx": 0.14,
+        "ry": 0.045
+      }
+    },
+    "takumin": {
+      "aspect": 1.0217,
+      "eyes": {
+        "x": 0.406,
+        "y": 0.208,
+        "rx": 0.11,
+        "ry": 0.065
+      }
+    },
+    "orugori": {
+      "aspect": 0.9431,
+      "eyes": {
+        "x": 0.381,
+        "y": 0.225,
+        "rx": 0.147,
+        "ry": 0.079
+      }
     }
   },
   "backdrops": {
@@ -716,22 +818,22 @@
     },
     "world-map-1": {
       "kind": "mapTile",
-      "aspect": 0.5625,
+      "aspect": 0.5629,
       "widths": [1530, 960]
     },
     "world-map-2": {
       "kind": "mapTile",
-      "aspect": 0.5625,
+      "aspect": 0.5629,
       "widths": [1530, 960]
     },
     "world-map-3": {
       "kind": "mapTile",
-      "aspect": 0.5625,
+      "aspect": 0.5629,
       "widths": [1530, 960]
     },
     "world-map-4": {
       "kind": "mapTile",
-      "aspect": 0.5625,
+      "aspect": 0.5629,
       "widths": [1530, 960]
     },
     "world-map": {
@@ -863,6 +965,18 @@
           "tile": 1,
           "x": 0.266,
           "y": 0.385,
+          "critters": [
+            {
+              "tile": 1,
+              "x": 0.47,
+              "y": 0.48
+            },
+            {
+              "tile": 1,
+              "x": 0.3,
+              "y": 0.575
+            }
+          ],
           "emblem": "emblem-factory"
         },
         {
@@ -1714,6 +1828,39 @@
       "kind": "battle",
       "aspect": 0.75,
       "focusY": 0.4
+    },
+    "factory-lair": {
+      "kind": "battle",
+      "aspect": 0.75,
+      "focusY": 0.4
+    },
+    "factory-field-1": {
+      "kind": "field",
+      "aspect": 0.5629,
+      "vanish": [0.5, 0.5],
+      "encounter": [0.5, 0.6]
+    },
+    "factory-field-2": {
+      "kind": "field",
+      "aspect": 0.5629,
+      "vanish": [0.5, 0.47],
+      "encounter": [0.5, 0.6]
+    },
+    "factory-field-3": {
+      "kind": "field",
+      "aspect": 0.5629,
+      "vanish": [0.5, 0.43],
+      "encounter": [0.52, 0.58]
+    },
+    "factory-field-4": {
+      "kind": "field",
+      "aspect": 0.5629,
+      "vanish": [0.5, 0.48],
+      "encounter": [0.5, 0.6]
+    },
+    "sheet-factory": {
+      "kind": "sheet",
+      "aspect": 2.0725
     },
     "festival-field-1": {
       "kind": "field",

@@ -1,7 +1,7 @@
 # エリア7 からくり工場 の絵の指示文（`factory`）
 
 - 使い方・共通の決まりは [README.md](README.md)。顔ぶれ（名前・弱点・得意）は [../../monster-roster.md](../../monster-roster.md) の「エリア7」の表。ここの名前はすべて仮
-- 主な色（3体1枚の組の中で重ならないように決めた）：灰白と真ちゅう／金茶と銅／こげ茶と黄 → 茶とオレンジ／白と茶と真ちゅう／茶と赤さび色 → 黄と茶と黒／灰と銅／こげ茶と鉄
+- 主な色（3体1枚の組の中で重ならないように決めた。下の2組は 2026-12-17 に並びを入れ替える前の順）：灰白と真ちゅう／金茶と銅／こげ茶と黄 → 茶とオレンジ／白と茶と真ちゅう／茶と赤さび色 → 黄と茶と黒／灰と銅／こげ茶と鉄
 - 緑の背景（#00FF00）で作る絵：なし（すべて青の背景）
 - 枚数：ザコ 3枚×2（目閉じは一括）、ぬし 4枚、レア 2枚、背景 7枚
 
@@ -9,26 +9,9 @@
 
 どれも **新しいチャット**で作る（見本は各節に書いた前のエリアの同じ組の1枚。2026-12-17 にキノコンから替えた）。2枚出たら、1枚目を `zako-factory-<番号>`、2枚目（目を閉じた絵）を `zako-factory-<番号>-blink` で保存する。
 
-### 1-1. ネジチュー・ハムギア・ホリモグ（`zako-factory-1`。左から `nejichu` `hamugia` `horimogu`）
+### 1-1. スパナビー・カラクリヌ・トロッカピ（`zako-factory-1`。左から `spanabi` `karakurinu` `torokkapi`）
 
-**作り直した（2026-12-17、いその指摘）**：エリアが進んでも強そうにならず、エリア4〜6のザコと同じくらい幼く見えた（前の版の絵はコミットの履歴に残る）。見本を**前のエリアの同じ組の1枚だけ**にし、「この絵と同じ描き方で、少し強く大人びて」と頼む。1-3 で試して決めた（キノコンと2枚にすると Gemini がキノコンの絵柄を使わず、「大人の・巨大な」の言葉で写実に寄った。「写実的な体つき・小さい目」と書いた版は、図鑑の動物の絵になった）。
-
-**新しいチャット**で、`zako-festival-1.jpg`（エリア6の1組目。背景は緑だが無視させる）1枚だけを添付する。
-
-```
-Draw a new image in exactly the same art style as the attached image: the same outline thickness and warm dark-brown line color, the same rounded, slightly simplified cartoon shapes, the same eye style with a white highlight, the same rich warm colors, soft cel shading and painterly texture. It must look like it belongs to the same game as the attached monsters. Do not make it more realistic than the attached image. Do not copy the attached animals or their poses. Ignore the background color of the attached image.
-A character sheet of three different original animal monsters from a friendly clockwork factory for a kids' RPG, side by side in one wide horizontal 16:9 image. Each one is a real animal with a fun twist from this place, not an object with a face. Every animal has the correct number of legs and arms for its kind, and no extra limbs. Divide the image into three equal columns and put exactly one monster in the center of each column. Each monster is full body, about 75% of the image height, at the same scale. Give each monster its own pose, body direction and silhouette. The monsters must not touch or overlap, and no part of a monster (tails, tools, wheels) may cross into the next column; leave a wide gap of empty background (at least 8% of the image width) between them and around the edges.
-They are grown-up and look a little stronger and more confident than the monsters in the attached image, but just as friendly and appealing: no baby faces, no blush on the cheeks, a small, sure smile.
-Left: a mouse with light gray and white fur and a long tail, carrying a big shiny brass hex nut on its back like a backpack with leather straps (no wind-up key), walking on tiptoe with its arms out for balance, turned to the left, alert and curious.
-Center: a golden hamster running hard inside a small brass gear-shaped running wheel, facing the front, focused and determined.
-Right: a mole with dark brown velvety fur and big pink digging paws, a yellow hard hat with a small lamp, and brass goggles pushed up on the hat (not over its eyes), turned to the right, holding a small pickaxe over its shoulder (no drill), steady and sure.
-They are the weakest monsters of this area: the lightest bodies and the least gear, but still grown-up and capable, never scary.
-Do not use any blue, cyan or purple colors on the monsters. Shade white or pale fur with warm cream and light warm gray, never with blue.
-Background: one flat, solid, pure blue color (#0050FF) only, everywhere around and between the monsters. No gradient, no floor, no cast shadow, no dividing lines, no other objects.
-After you finish this image, also give me a second image: an edit of that exact same image where only the eyes are closed naturally, as in a quick blink, with relaxed, neutral eyelids that follow the shape of the open eyes (eyebrows and mouth unchanged; not smiling curved eyes, not squeezed shut). Everything else in the second image (characters, poses, sizes, positions, colors, background) must stay exactly the same as the first.
-```
-
-### 1-2. スパナビー・カラクリヌ・トロッカピ（`zako-factory-2`。左から `spanabi` `karakurinu` `torokkapi`）
+**並びを入れ替えた（2026-12-17、いその決定）**：ビーバー・犬・カピバラの組（下の文で作った前の版を採用。犬の顔は「こわい」の指摘で直した版）のほうが幼く見えたので、いちばん弱い1組目にし、ネズミたちの組を2組目にした（顔ぶれ表の注記）。この節の下の「作り直した」の文で作った版（2回目）は、かわいさが削られたので採らなかった。前の版を作った文は、コミット a156644 の area07.md の 1-2。
 
 **作り直した（2026-12-17、いその指摘）**：エリアが進んでも強そうにならず、エリア4〜6のザコと同じくらい幼く見えた（前の版の絵はコミットの履歴に残る）。見本を**前のエリアの同じ組の1枚だけ**にし、「この絵と同じ描き方で、少し強く大人びて」と頼む。1-3 で試して決めた（キノコンと2枚にすると Gemini がキノコンの絵柄を使わず、「大人の・巨大な」の言葉で写実に寄った。「写実的な体つき・小さい目」と書いた版は、図鑑の動物の絵になった）。
 
@@ -42,6 +25,27 @@ Left: a beaver with warm brown fur, a strong flat tail and big orange front teet
 Center: an animal-shaped clockwork machine in the shape of a sturdy guard dog, its whole body built from polished brass plates, dark wood and round rivets, with a small round glass window on its chest showing turning gears inside, friendly dark eyes (not glowing lamps, no lens rings), a smooth muzzle without jaw seams, facing the front in an alert guarding stance, tail up. No wind-up key, no fur.
 Right: a capybara with reddish-brown fur riding in a small rusty-red mine cart with iron wheels, turned to the right, the cart rolling forward, calm and unshakable.
 They are the middle monsters of this area: a little bigger and better equipped than the first group, never scary.
+Do not use any blue, cyan or purple colors on the monsters. Shade white or pale fur with warm cream and light warm gray, never with blue.
+Background: one flat, solid, pure blue color (#0050FF) only, everywhere around and between the monsters. No gradient, no floor, no cast shadow, no dividing lines, no other objects.
+After you finish this image, also give me a second image: an edit of that exact same image where only the eyes are closed naturally, as in a quick blink, with relaxed, neutral eyelids that follow the shape of the open eyes (eyebrows and mouth unchanged; not smiling curved eyes, not squeezed shut). Everything else in the second image (characters, poses, sizes, positions, colors, background) must stay exactly the same as the first.
+```
+
+### 1-2. ネジチュー・ハムギア・ホリモグ（`zako-factory-2`。左から `nejichu` `hamugia` `horimogu`）
+
+**並びを入れ替えた（2026-12-17）**：もとは1組目。下の文（エリア6の1組目を見本にした作り直し）で作った版を、2組目として採った。
+
+**作り直した（2026-12-17、いその指摘）**：エリアが進んでも強そうにならず、エリア4〜6のザコと同じくらい幼く見えた（前の版の絵はコミットの履歴に残る）。見本を**前のエリアの同じ組の1枚だけ**にし、「この絵と同じ描き方で、少し強く大人びて」と頼む。1-3 で試して決めた（キノコンと2枚にすると Gemini がキノコンの絵柄を使わず、「大人の・巨大な」の言葉で写実に寄った。「写実的な体つき・小さい目」と書いた版は、図鑑の動物の絵になった）。
+
+**新しいチャット**で、`zako-festival-1.jpg`（エリア6の1組目。背景は緑だが無視させる）1枚だけを添付する。
+
+```
+Draw a new image in exactly the same art style as the attached image: the same outline thickness and warm dark-brown line color, the same rounded, slightly simplified cartoon shapes, the same eye style with a white highlight, the same rich warm colors, soft cel shading and painterly texture. It must look like it belongs to the same game as the attached monsters. Do not make it more realistic than the attached image. Do not copy the attached animals or their poses. Ignore the background color of the attached image.
+A character sheet of three different original animal monsters from a friendly clockwork factory for a kids' RPG, side by side in one wide horizontal 16:9 image. Each one is a real animal with a fun twist from this place, not an object with a face. Every animal has the correct number of legs and arms for its kind, and no extra limbs. Divide the image into three equal columns and put exactly one monster in the center of each column. Each monster is full body, about 75% of the image height, at the same scale. Give each monster its own pose, body direction and silhouette. The monsters must not touch or overlap, and no part of a monster (tails, tools, wheels) may cross into the next column; leave a wide gap of empty background (at least 8% of the image width) between them and around the edges.
+They are grown-up and look a little stronger and more confident than the monsters in the attached image, but just as friendly and appealing: no baby faces, no blush on the cheeks, a small, sure smile.
+Left: a mouse with light gray and white fur and a long tail, carrying a big shiny brass hex nut on its back like a backpack with leather straps (no wind-up key), walking on tiptoe with its arms out for balance, turned to the left, alert and curious.
+Center: a golden hamster running hard inside a small brass gear-shaped running wheel, facing the front, focused and determined.
+Right: a mole with dark brown velvety fur and big pink digging paws, a yellow hard hat with a small lamp, and brass goggles pushed up on the hat (not over its eyes), turned to the right, holding a small pickaxe over its shoulder (no drill), steady and sure.
+They are the weakest monsters of this area: the lightest bodies and the least gear, but still grown-up and capable, never scary.
 Do not use any blue, cyan or purple colors on the monsters. Shade white or pale fur with warm cream and light warm gray, never with blue.
 Background: one flat, solid, pure blue color (#0050FF) only, everywhere around and between the monsters. No gradient, no floor, no cast shadow, no dividing lines, no other objects.
 After you finish this image, also give me a second image: an edit of that exact same image where only the eyes are closed naturally, as in a quick blink, with relaxed, neutral eyelids that follow the shape of the open eyes (eyebrows and mouth unchanged; not smiling curved eyes, not squeezed shut). Everything else in the second image (characters, poses, sizes, positions, colors, background) must stay exactly the same as the first.

@@ -222,6 +222,7 @@ export const isPause = (step: SceneStep | undefined): boolean =>
  * まだだれも話していなければ host（勝ったばかりの相手。いなければ null）。
  * 物語の1枚絵（絵の中に描いてある）と、姿の見えない窓（StoryLine の unseen）では null。
  * その窓だけの絵（StoryLine の art。4章の いその絵）は、さかのぼるときに飛ばす（絵の前に話していた子が、絵の後も その場にいる）
+ * 立つ印（StoryLine の enters）のある窓は、その子が話した窓と同じに扱う（話す前の地の文から立たせる。7章の ぬし）
  */
 export function onStage(
   steps: readonly SceneStep[],
@@ -238,6 +239,7 @@ export function onStage(
     if (step?.kind === 'talk' && step.line.art !== undefined) continue
     if (step?.kind !== 'talk' || step.art !== null) break
     if (!UNSEEN.has(step.line.who)) return step.line.who
+    if (step.line.enters !== undefined) return step.line.enters
   }
   return host
 }

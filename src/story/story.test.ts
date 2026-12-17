@@ -312,6 +312,46 @@ describe('道に立っているモンスター（onStage）', () => {
     const steps = [say('kabaron'), drawing, say('narration'), say('iso')]
     expect(steps.map((_, i) => onStage(steps, i))).toEqual(['kabaron', null, 'kabaron', 'kabaron'])
   })
+  it('立つ印（enters）のある窓から、まだ話していない子が立つ。次の子が話すと替わる', () => {
+    const enter: SceneStep = {
+      kind: 'talk',
+      line: { who: 'narration', text: 'あ', enters: 'takumin' },
+      art: null,
+    }
+    const steps = [say('narration'), enter, say('iso'), say('takumin'), say('hasamin')]
+    expect(steps.map((_, i) => onStage(steps, i))).toEqual([
+      null,
+      'takumin',
+      'takumin',
+      'takumin',
+      'hasamin',
+    ])
+  })
+  it('7章の ぬしの前：姿を書く地の文の窓から、話すまでの窓も タクミンが立っている（M26）', () => {
+    const steps = sceneSteps({ kind: 'boss', areaId: 'factory', first: true })
+    const at = steps.findIndex((s) => s.kind === 'talk' && s.line.enters === 'takumin')
+    const talks = steps.findIndex((s) => s.kind === 'talk' && s.line.who === 'takumin')
+    expect(at).toBeGreaterThan(0)
+    expect(talks).toBeGreaterThan(at)
+    for (let i = 0; i < at; i++) expect(onStage(steps, i), `${i}`).toBeNull()
+    for (let i = at; i <= talks; i++) expect(onStage(steps, i), `${i}`).toBe('takumin')
+  })
+  it('立つ印は 7章の ぬしの前だけ（ほかの章の見え方は変わらない）', () => {
+    const marked = Object.entries(STORY_CHAPTERS).flatMap(([id, c]) =>
+      [
+        ...c.entry,
+        ...c.road.flat(),
+        ...c.boss,
+        c.bossShort,
+        ...(c.bossAgain === undefined ? [] : [c.bossAgain]),
+        ...c.after,
+        ...c.ending.flatMap((p) => p.lines),
+      ]
+        .filter((l) => l.enters !== undefined)
+        .map((l) => `${id}:${l.enters}`),
+    )
+    expect(marked).toEqual(['factory:takumin'])
+  })
   it('4章の ぬしの前：絵を しまう 地の文の窓に、トロピケラが 立っている', () => {
     const steps = sceneSteps({ kind: 'boss', areaId: 'fruit', first: true })
     const i = steps.findIndex((s) => s.kind === 'talk' && s.line.text.includes('しまった'))

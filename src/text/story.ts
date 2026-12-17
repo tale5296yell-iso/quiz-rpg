@@ -20,6 +20,11 @@ export type StoryLine = {
   readonly art?: StoryArt
   /** 勝ったばかりの相手の姿が、まだ見えない窓（岩だと思って座る、など） */
   readonly unseen?: true
+  /**
+   * この窓から、まだ話していない子が その場に立つ（話す前の地の文で、その子の姿を書くとき。
+   * 7章の ぬしの前：タクミンは、声が届かず黙っている間も工房に立っている。M26）
+   */
+  readonly enters?: StoryWho
   /** 曲を止める窓（場面ごとに止めるときは StoryPage の quiet） */
   readonly quiet?: true
   /** 文が出終わったときに、1回だけ鳴らす音 */
@@ -183,6 +188,8 @@ const rest = (ms: number, line: StoryLine, act?: StoryAct): StoryLine => ({
   pause: { ms, ...(act && { act }) },
 })
 const hush = (line: StoryLine): StoryLine => ({ ...line, quiet: true })
+/** この窓から、まだ話していない子が その場に立つ */
+const enters = (who: string, line: StoryLine): StoryLine => ({ ...line, enters: who })
 /** この窓では、相手の姿が見えない */
 const unseen = (line: StoryLine): StoryLine => ({ ...line, unseen: true })
 /** この窓から、絵の寄る所を替える */
@@ -3181,8 +3188,12 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
       n(
         '{右|みぎ}の {棚|たな}には、{作|つく}りかけの からくりの おもちゃや、{小|ちい}さな トロッコの {模型|もけい}が {並|なら}んで いる。',
       ),
-      n(
-        '{工房|こうぼう}の {真|ま}ん{中|なか}に、アライグマが {立|た}って いる。{額|ひたい}に ゴーグル、{厚|あつ}い {革|かわ}の {前掛|まえか}け。',
+      // タクミンは、話す前の この窓から立つ（姿を書く窓で、絵にも姿があるように）
+      enters(
+        'takumin',
+        n(
+          '{工房|こうぼう}の {真|ま}ん{中|なか}に、アライグマが {立|た}って いる。{額|ひたい}に ゴーグル、{厚|あつ}い {革|かわ}の {前掛|まえか}け。',
+        ),
       ),
       // 止まった絵なので、手を動かす様子でなく「振り上げた まま」の形で、聞こえない訳を置く
       n(

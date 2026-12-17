@@ -63,6 +63,8 @@ export const CUE_MS: Readonly<Record<CueKind, number>> = {
   endured: 1100,
   // M25：サービス もんだい
   saabisu: 1000,
+  // M26：こうたい（だれと だれが 入れ替わったかを読める長さ）
+  koutai: 1200,
   // ボスが つぶれて消える（ザコは結果表示で倒れている）
   playerDefeated: 1000,
 }
@@ -147,6 +149,7 @@ const INTERRUPTIBLE: ReadonlySet<CueKind> = new Set<CueKind>([
   'betsunomichi',
   'soup',
   'saabisu',
+  'koutai',
 ])
 
 /** index から後の cue が、どれも途中で押してよいものか */

@@ -167,6 +167,7 @@ describe('進化した スキルの名前（M20 の K9）', () => {
       'oonigiwai',
       'persistDouble',
       'resetAllies',
+      'resetSpells',
     ])
     expect(companionSkillName('double', false)).toBe(COMPANION_SKILL_TEXT.double.name)
     expect(companionSkillName('double', true)).toBe(COMPANION_SKILL_TEXT.double.evolvedName)

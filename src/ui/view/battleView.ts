@@ -93,6 +93,7 @@ export type BubbleId =
   | 'spellHintBetsunomichi'
   | 'spellHintAttakasupu'
   | 'spellHintSaabisu'
+  | 'spellHintKoutai'
 
 export type Bubble = {
   readonly id: BubbleId
@@ -264,6 +265,12 @@ function spellReason(save: Save, spell: SpellId, ctx: GameContext): string | nul
     if ((battle.current?.removed.length ?? 0) > 0) return say(BATTLE.reasonUsed)
   }
   if (spell === 'saabisu' && battle.phase !== 'selectGenre') return say(BATTLE.reasonSelectOnly)
+  if (spell === 'koutai') {
+    // こうたい（M26 の D3）：ジャンルを選ぶ前だけ。修行・知恵比べでは使えない。来られる子が いないと押せない
+    if (battle.phase !== 'selectGenre') return say(BATTLE.reasonSelectOnly)
+    if (battle.isTutorial || run.mode !== 'stage') return say(BATTLE.reasonNotNow)
+    return say(SKILL_BATTLE.reasonNoSwap)
+  }
   if (spell === 'yobinaoshi' || spell === 'mamorinotate') {
     if (battle.phase !== 'selectGenre') return say(BATTLE.reasonSelectOnly)
     if (battle.isTutorial) return say(BATTLE.reasonNotNow)
@@ -278,6 +285,7 @@ function spellReason(save: Save, spell: SpellId, ctx: GameContext): string | nul
 const ANYTIME_SKILLS: readonly CompanionSkillId[] = [
   'cover',
   'quickRead',
+  'resetSpells',
   'resetAllies',
   'cheer',
   'endure',
@@ -514,6 +522,13 @@ function bubbleOf(
       when: 'selectGenre',
       id: 'spellHintSaabisu',
       worth: () => (lowestOptionStars(save) ?? 0) >= ctx.balance.spells.saabisu.hintMinStars,
+    },
+    // こうたい（M26 の D3）：気絶した子がいる ジャンル選択で1回
+    {
+      spell: 'koutai',
+      when: 'selectGenre',
+      id: 'spellHintKoutai',
+      worth: () => run.members.some(isFainted),
     },
   ]
   for (const { spell, when, id, worth } of hints) {

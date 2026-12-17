@@ -65,6 +65,7 @@ import {
 } from './skills.ts'
 import {
   canCast,
+  canSwapMember,
   healAmount,
   learnedSpellsOf,
   pickRemovedChoices,
@@ -116,7 +117,16 @@ export type ActionBody =
   | { readonly type: 'exit' }
   | { readonly type: 'chooseGenre'; readonly genre: GenreId }
   | { readonly type: 'answer'; readonly choice: string }
-  | { readonly type: 'castSpell'; readonly spell: SpellId }
+  /**
+   * いそ の スキルを使う。こうたい（M26 の D3）のときだけ、out（顔ぶれから出す子）と in（連れていない仲間から来る子）を
+   * 持たせる。ほかの スキルでは読まない。こうたい で out・in が無い・合わなければ無効
+   */
+  | {
+      readonly type: 'castSpell'
+      readonly spell: SpellId
+      readonly out?: string
+      readonly in?: string
+    }
   /** 仲間の スキルを使う（M19 の D7） */
   | { readonly type: 'useSkill'; readonly companionId: string }
   | { readonly type: 'next' }
@@ -209,12 +219,12 @@ function apply(save: Save, action: Action, ctx: GameContext): Outcome | null {
   switch (battle.phase) {
     case 'selectGenre':
       if (action.type === 'chooseGenre') return chooseGenre(c, action.genre)
-      if (action.type === 'castSpell') return castSpell(c, action.spell)
+      if (action.type === 'castSpell') return castSpell(c, action.spell, action)
       if (action.type === 'useSkill') return applySkill(c, action.companionId)
       return null
     case 'question':
       if (action.type === 'answer') return answer(c, action.choice)
-      if (action.type === 'castSpell') return castSpell(c, action.spell)
+      if (action.type === 'castSpell') return castSpell(c, action.spell, action)
       if (action.type === 'useSkill') return applySkill(c, action.companionId)
       return null
     case 'result':
@@ -515,16 +525,36 @@ function advance(save: Save, run: RunState, area: Area, ctx: GameContext): Outco
 
 /**
  * ボスに再挑戦（仲間は全快して気絶から戻る。いそ の スキルは すぐ使える。コンボ 0。
- * 仲間のスキルの貯まりは残す（救済。v0.3 までのゲージと同じ）。ボスの手前のフィールドから）
+ * 仲間のスキルの貯まりは残す（救済。v0.3 までのゲージと同じ）。ボスの手前のフィールドから）。
+ * 顔ぶれは、ステージを始めたときの顔ぶれ（progress.party）から作り直す（こうたい で入れ替えたままにしない。
+ * M26 の D3・計画レビュー G2）。そのまま残る子は スキルの貯まりを残し、戻ってきた子は ステージの頭と同じ
  */
 function retryBoss(c: BattleCtx): Outcome {
   const run: RunState = {
     ...c.run,
-    members: healedMembers(c.save, c.run.members, c.ctx),
+    members: retryMembers(c),
     spellCooldowns: {},
     combo: 0,
   }
   return enterField(c.save, run, c.ctx)
+}
+
+/** 負けた後の顔ぶれ（修行は progress.party に書かないので、今の顔ぶれのまま全快） */
+function retryMembers(c: BattleCtx): Member[] {
+  const index = stageNumber(c.run)
+  if (index === null) return healedMembers(c.save, c.run.members, c.ctx)
+  const ids = stagePartyIds(
+    c.save.progress.party,
+    c.save.progress.companions.map((co) => co.id),
+    c.area,
+    index,
+  )
+  return ids.flatMap((id) => {
+    const kept = c.run.members.find((m) => m.id === id)
+    return kept === undefined
+      ? freshMembers(c.save, [id], c.ctx)
+      : healedMembers(c.save, [kept], c.ctx)
+  })
 }
 
 /**
@@ -1602,6 +1632,10 @@ function applySkill(c: BattleCtx, companionId: string): Outcome | null {
         ),
       }
       break
+    case 'resetSpells':
+      // なおしや（M26 の D2）：いそ の スキルの残りを全部 0 に（ないキーは使える、なので空にする）
+      run = { ...run, spellCooldowns: {} }
+      break
     case 'cover':
       battle = {
         ...battle,
@@ -1682,7 +1716,11 @@ function castInField(save: Save, run: RunState, spell: SpellId, ctx: GameContext
   return heal(save, run, ctx)
 }
 
-function castSpell(c: BattleCtx, spell: SpellId): Outcome | null {
+function castSpell(
+  c: BattleCtx,
+  spell: SpellId,
+  swap: { readonly out?: string; readonly in?: string },
+): Outcome | null {
   if (!canCast(c.save, spell, c.ctx)) return null
   const run = startCooldown(c.run, spell, c.ctx)
   switch (spell) {
@@ -1814,5 +1852,42 @@ function castSpell(c: BattleCtx, spell: SpellId): Outcome | null {
         events: [{ type: 'spellCast', spell, lowered: result.lowered }],
       }
     }
+    case 'koutai':
+      return koutai(c, run, swap.out, swap.in)
+  }
+}
+
+/**
+ * こうたい（M26 の D3 の案 A）：顔ぶれの out の子（気絶していてもよい）を、連れていない仲間 in と入れ替える。
+ * 来た子は満タン、スキルの クールタイムは ステージの頭と同じ（すぐは使えない）。並びは out の場所のまま。
+ * 出ていった子の ため・かばう は消す（保存を読むときの repairSave と同じ結果にする。計画レビュー E1）。
+ * progress.party（次の顔ぶれ）は変えない（こうたい は その回だけ。負けたら progress.party に戻す）
+ */
+function koutai(
+  c: BattleCtx,
+  run: RunState,
+  out: string | undefined,
+  incoming: string | undefined,
+): Outcome | null {
+  if (out === undefined || incoming === undefined) return null
+  if (!canSwapMember(c.save, out, incoming, c.ctx)) return null
+  const [fresh] = freshMembers(c.save, [incoming], c.ctx)
+  if (fresh === undefined) return null
+  const prepared = c.battle.prepared?.by === out ? null : c.battle.prepared
+  const cover = c.battle.cover?.by === out ? null : c.battle.cover
+  const events: GameEvent[] = [{ type: 'spellCast', spell: 'koutai', out, in: incoming }]
+  if (c.battle.prepared !== null && prepared === null) {
+    events.push({ type: 'preparedLost', prepared: c.battle.prepared.kind })
+  }
+  return {
+    save: {
+      ...c.save,
+      run: {
+        ...run,
+        members: run.members.map((m) => (m.id === out ? fresh : m)),
+        battle: { ...c.battle, prepared, cover },
+      },
+    },
+    events,
   }
 }

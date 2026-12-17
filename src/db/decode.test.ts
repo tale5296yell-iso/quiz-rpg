@@ -121,6 +121,29 @@ describe('decodeSave', () => {
     expect(decodeSave(roundTrip(added), ctx)).toEqual({ ok: true, save: added, repairs: [] })
   })
 
+  it('M26 で足した値（なおしや の記録・こうたい の記録と残り）を含む保存も、版を上げずに読める（M26 の D2・D3）', () => {
+    const save = inBattle()
+    const run = save.run
+    const by = run?.members[0]?.id
+    if (run === null || run === undefined || by === undefined) {
+      throw new Error('戦闘の途中ではありません')
+    }
+    const added: Save = {
+      ...save,
+      // こうたい は ぬしを7体 倒して覚える（覚えていない スキルの残りは、読むときに 0 に直されるため）
+      progress: {
+        ...save.progress,
+        clearedAreaIds: ['a', 'b', 'c', 'd', 'e', 'f', 'g'],
+      },
+      run: { ...run, spellCooldowns: { koutai: 3 } },
+      events: [
+        { type: 'companionSkill', companionId: by, skill: 'resetSpells' },
+        { type: 'spellCast', spell: 'koutai', out: 'mokomoko-forest', in: by },
+      ],
+    }
+    expect(decodeSave(roundTrip(added), ctx)).toEqual({ ok: true, save: added, repairs: [] })
+  })
+
   it('Zod に落ちるデータは invalid', () => {
     const save = roundTrip(veteran(0))
     if (typeof save !== 'object' || save === null) throw new Error('オブジェクトではありません')

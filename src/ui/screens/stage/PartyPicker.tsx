@@ -132,6 +132,7 @@ export function PickFace({
   mode,
   refused,
   compact = false,
+  mark,
   onToggle,
   onDetail,
 }: {
@@ -145,6 +146,8 @@ export function PickFace({
   readonly onToggle: () => void
   /** 長押しで詳しい窓を開く（無ければ長押しは何もしない） */
   readonly onDetail?: () => void
+  /** 札の下に出す印（ふりがな記法つき。こうたい の「気絶」など。M26。あれば おすすめ の印の代わりに出す） */
+  readonly mark?: string
 }) {
   const press = useLongPress(onDetail, onToggle)
   return (
@@ -183,7 +186,11 @@ export function PickFace({
           />
         </small>
       )}
-      {member.watching ? (
+      {mark !== undefined ? (
+        <small className="pick-mark pick-mark-weak ruby-lines">
+          <Ruby text={mark} mode={mode} />
+        </small>
+      ) : member.watching ? (
         <small className="pick-mark pick-mark-watch ruby-lines">
           <Ruby text={say(STAGE.watchMark)} mode={mode} />
         </small>

@@ -15,7 +15,13 @@ import { nextFloat, nextInt, type RngState, seedRng } from './random.ts'
 import { type ActionBody, step } from './run.ts'
 import { isFavoriteKnown, isHpDanger, isWeaknessKnown, lossStreakOf, newSave } from './save.ts'
 import { skillStatus } from './skills.ts'
-import { canCast, healAmount, lowestOptionStars, shieldAdvised } from './spells.ts'
+import {
+  canCast,
+  healAmount,
+  koutaiCandidates,
+  lowestOptionStars,
+  shieldAdvised,
+} from './spells.ts'
 import { isStageClearScene, isTrainingClearScene, stageNumber } from './stages.ts'
 import { trainingBlock } from './training.ts'
 import type { GenreId, SpellId, Stars } from './types.ts'
@@ -93,6 +99,12 @@ export type SimPolicy = {
    * - none：使わない（参考の行）
    */
   readonly saabisu?: 'hard' | 'none'
+  /**
+   * こうたい（spells が use のときだけ。省略すると none。M26 の D3・D5）
+   * - fainted：気絶した子が1匹以上いて、来られる子がいれば、気絶した子を 経験値のいちばん多い子と入れ替える
+   * - none：使わない（からくり工場の値と目安 Lv は スキル8つで出す。計画レビュー G3。使うのは参考の行だけ）
+   */
+  readonly koutai?: 'fainted' | 'none'
 }
 
 /** ため の上乗せの記録（M25 の D2：おおにぎわい と みのりの うた を比べる参考の行） */
@@ -259,6 +271,7 @@ export function simulateArea(params: SimulateParams): SimResult {
     betsunomichi: 0,
     attakasupu: 0,
     saabisu: 0,
+    koutai: 0,
   }
   const zakoBattleQuestions: number[] = []
   const questionsByStage: number[] = []
@@ -294,6 +307,20 @@ export function simulateArea(params: SimulateParams): SimResult {
       const info = companionInfo(save, m.id, ctx)
       return info !== null && m.hp <= info.maxHp - healAmount(info.maxHp, balance)
     })
+  /** こうたい：気絶した子（顔ぶれの順で最初）を、来られる子の 経験値のいちばん多い子と入れ替える（M26 の D5） */
+  const tryKoutai = (): boolean => {
+    if (policy.spells !== 'use' || (policy.koutai ?? 'none') !== 'fainted') return false
+    if (!canCast(save, 'koutai', ctx)) return false
+    const out = save.run?.members.find((m) => m.hp === 0)?.id
+    const candidates = koutaiCandidates(save, ctx)
+    const incoming = [...save.progress.companions]
+      .filter((c) => candidates.includes(c.id))
+      .sort((a, b) => b.exp - a.exp)[0]?.id
+    if (out === undefined || incoming === undefined) return false
+    doStep({ type: 'castSpell', spell: 'koutai', out, in: incoming })
+    spellsCast.koutai += 1
+    return true
+  }
   const preparedNow = () => save.run?.battle?.prepared ?? null
   /** 仲間のスキルを、方針に合わせて使えるだけ使う（使ったら true） */
   const trySkills = (): boolean => {
@@ -381,6 +408,8 @@ export function simulateArea(params: SimulateParams): SimResult {
         }
         // あったか スープ：使えるとき（HP の減った子がいる）に使う（M24 の D6。値を sim で見るため、ためらわない）
         if (policy.spells === 'use' && cast('attakasupu')) continue
+        // こうたい（M26 の D3）：気絶した子がいれば、連れていない子と入れ替える（参考の行だけ）
+        if (tryKoutai()) continue
         // よびなおし（M15 の D1）
         const reroll = policy.spells === 'use' ? (policy.reroll ?? 'none') : 'none'
         if (reroll !== 'none') {

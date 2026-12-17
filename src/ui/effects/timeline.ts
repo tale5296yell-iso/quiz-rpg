@@ -71,6 +71,8 @@ export type CueKind =
   | 'endured'
   // M25：サービス もんだい（候補の★が下がった）
   | 'saabisu'
+  // M26：こうたい（顔ぶれの1匹が 連れていない仲間と入れ替わった）
+  | 'koutai'
   | 'playerDefeated'
 
 /** 演出の効果（CSS のアニメーションに対応する） */
@@ -509,6 +511,17 @@ export function buildTimeline(prev: Save | null, next: Save, ctx: GameContext): 
         } else if (event.spell === 'saabisu') {
           // サービス もんだい（M25 の D3）：候補の札の★は、再生の後の画面で下がって見える
           push('saabisu', say(SKILL_BATTLE.saabisu), 'flash')
+        } else if (event.spell === 'koutai') {
+          // こうたい（M26 の D3）：出ていった子の場所に、来た子（満タン・スキルは ステージの頭と同じ）
+          const incoming = after.find((a) => a.id === event.in)
+          if (incoming !== undefined) {
+            values.members = values.members.map((m) => (m.id === event.out ? incoming : m))
+          }
+          push(
+            'koutai',
+            say(SKILL_BATTLE.koutai, { out: nameOf(event.out), in: nameOf(event.in) }),
+            'flash',
+          )
         } else if (event.spell === 'attakasupu') {
           // あったか スープ（M24 の D6）：1匹を最大HP まで
           values.members = values.members.map((m) =>

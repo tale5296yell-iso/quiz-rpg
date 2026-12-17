@@ -42,6 +42,9 @@ export const PLACEHOLDER_SAMPLES: Readonly<Record<string, string>> = {
   name: 'ああああああああ',
   /** モンスターの名前（6文字まで。BALANCE.contentLimits.monsterName） */
   monster: 'アイウエオカ',
+  /** こうたい で出ていった子・来た子の名前（M26。モンスターの名前と同じ長さ） */
+  out: 'アイウエオカ',
+  in: 'アイウエオカ',
   /** 仲間の スキルの名前（M19。いちばん長い「けいけんアップ」の7文字） */
   skill: 'アイウエオカキ',
   /** 進化した スキルの名前（M20 の K9。いちばん長い「おおいなる ちえのおしえ」の 5＋6文字） */

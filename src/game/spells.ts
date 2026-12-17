@@ -13,6 +13,7 @@ import { canSwapQuestion, resolveStars } from './questionPicker.ts'
 import { type RngResult, type RngState, sample } from './random.ts'
 import { ceilByRate } from './rate.ts'
 import { isFavoriteKnown, isWeaknessKnown } from './save.ts'
+import { stageNumber, watchingId } from './stages.ts'
 import { type SpellId, STARS, type Stars } from './types.ts'
 
 export type SpellStatus = {
@@ -123,6 +124,39 @@ export function lowestOptionStars(save: Save): number | null {
 }
 
 /**
+ * こうたい（M26 の D3 の案 A）で来られる子：連れていない仲間（ほかのエリアの子も。仲間になった順）。
+ * そのステージで見ている ぬし（watchingId）と、コンテンツにいない子は来られない。
+ * 修行・戦闘の外では空（修行の顔ぶれは progress.party に書かないので、負けた後に戻す先が無い。計画レビュー G2）
+ */
+export function koutaiCandidates(save: Save, ctx: GameContext): string[] {
+  const run = save.run
+  if (run === null || run.mode !== 'stage') return []
+  const area = ctx.index.areaById.get(run.areaId)
+  if (area === undefined) return []
+  const watching = watchingId(area, stageNumber(run))
+  const inParty = run.members.map((m) => m.id)
+  return save.progress.companions
+    .map((c) => c.id)
+    .filter((id) => !inParty.includes(id) && id !== watching && ctx.index.monsterById.has(id))
+}
+
+/**
+ * こうたい の入れ替えを受け付けるか（計画レビュー E2。顔ぶれが重なると保存が丸ごと読めなくなるので、ロジックで守る）。
+ * out は今の顔ぶれの子（気絶していてもよい）、in は koutaiCandidates の子
+ */
+export function canSwapMember(
+  save: Save,
+  out: string | undefined,
+  incoming: string | undefined,
+  ctx: GameContext,
+): boolean {
+  const run = save.run
+  if (run === null || out === undefined || incoming === undefined) return false
+  if (!run.members.some((m) => m.id === out)) return false
+  return koutaiCandidates(save, ctx).includes(incoming)
+}
+
+/**
  * まもりのたて を勧めてよいか（画面の案内と sim のボットで同じ判断にする。M15 の実装レビューの必須）。
  * 使えて、いやし も すぐ使えるとき（いやし が待ちなら、HP の低いときは いやし を待つより たてを先に、とは言わない）
  */
@@ -135,7 +169,8 @@ export function shieldAdvised(save: Save, ctx: GameContext): boolean {
  * フィールド（run.battle が null）では いやし だけ。知恵比べ（チュートリアル戦）では使えない。
  * よびなおし・まもりのたて は ジャンル選択のときだけ、ふたつけし・べつのみち は出題中だけ（M15 の D1・D2、M23）。
  * あったか スープ は戦闘の中だけ（フィールドは いやし だけのまま。M24 の D6）。
- * サービス もんだい は ジャンル選択のときだけ（M25 の D3）
+ * サービス もんだい は ジャンル選択のときだけ（M25 の D3）。
+ * こうたい は ジャンル選択のときだけ。ステージの run（修行でない）で、来られる子がいるとき（M26 の D3）
  */
 export function canCast(save: Save, spell: SpellId, ctx: GameContext): boolean {
   const run = save.run
@@ -187,6 +222,8 @@ export function canCast(save: Save, spell: SpellId, ctx: GameContext): boolean {
     case 'saabisu':
       // ジャンル選択のとき。★が1つ以上 下がる候補があるとき（M25 の D3）
       return inSelect && saabisuOptions(save, ctx) !== null
+    case 'koutai':
+      return inSelect && run.members.length > 0 && koutaiCandidates(save, ctx).length > 0
   }
 }
 
@@ -207,6 +244,7 @@ export function spellAvailability(save: Save, ctx: GameContext): Record<SpellId,
     betsunomichi: entry('betsunomichi'),
     attakasupu: entry('attakasupu'),
     saabisu: entry('saabisu'),
+    koutai: entry('koutai'),
   }
 }
 

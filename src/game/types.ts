@@ -79,6 +79,7 @@ export const SPELL_IDS = [
   'betsunomichi',
   'attakasupu',
   'saabisu',
+  'koutai',
 ] as const
 export type SpellId = (typeof SPELL_IDS)[number]
 
@@ -90,6 +91,7 @@ export type SpellId = (typeof SPELL_IDS)[number]
  * - chain：れんけい／cheer：おうえん／endure：ふんばり（ランク2の型。M24 の D2）
  * - hearth：いろりばた（ユキオサ。M24）
  * - oonigiwai：おおにぎわい（ミケオンド。M25 の D2）
+ * - resetSpells：なおしや（タクミン。いそのスキルのクールタイムを全部 0 にする。M26 の D2）
  * - shards：かけらあつめ／expUp：けいけんアップ（レア。ボタンにせず、つれているだけで効く）
  */
 export const COMPANION_SKILL_IDS = [
@@ -107,6 +109,7 @@ export const COMPANION_SKILL_IDS = [
   'endure',
   'hearth',
   'oonigiwai',
+  'resetSpells',
   'shards',
   'expUp',
 ] as const

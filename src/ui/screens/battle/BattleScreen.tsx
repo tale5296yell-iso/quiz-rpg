@@ -11,6 +11,7 @@ import { isFieldCue } from '../../effects/timeline.ts'
 import { backdropUrl, battleBackdrop } from '../../view/artView.ts'
 import { battleView, preparedPlusOf } from '../../view/battleView.ts'
 import { battleFieldScene } from '../../view/fieldView.ts'
+import { koutaiPickerView } from '../../view/koutaiView.ts'
 import { nextCard } from '../../view/nextCard.ts'
 import {
   inLastStage,
@@ -30,6 +31,7 @@ import { ScreenFx } from './BattleFx.tsx'
 import { BattleScene } from './BattleScene.tsx'
 import { BossWin } from './BossWin.tsx'
 import { CommandGrid } from './CommandGrid.tsx'
+import { KoutaiPicker } from './KoutaiPicker.tsx'
 import { MessageWindow, type ResultCarry } from './MessageWindow.tsx'
 import { NextCard } from './NextCard.tsx'
 import { MemberSheet, PartyRow } from './PartyRow.tsx'
@@ -57,6 +59,11 @@ export function BattleScreen(props: PlayProps) {
   const [memberOpen, setMemberOpen] = useState<{
     readonly id: string
     readonly seq: number
+  } | null>(null)
+  // こうたい の選ぶ窓（M26 の D3）。out は1段目で選んだ子（null なら1段目）。行動が進んだら閉じる
+  const [koutaiOpen, setKoutaiOpen] = useState<{
+    readonly seq: number
+    readonly out: string | null
   } | null>(null)
   const seq = save.eventSeq
   const playing = cue !== null
@@ -135,7 +142,12 @@ export function BattleScreen(props: PlayProps) {
     isBoss && afterBossTalk(save, view.run.areaId)
       ? (props.story?.bossRoom(view.run.areaId) ?? null)
       : null
-  const sheetOpen = state.spellMenuOpen && !playing
+  // 演出の再生中は出さない（押せない）。使えなくなったら koutaiPickerView が null を返して閉じる
+  const koutai =
+    koutaiOpen !== null && koutaiOpen.seq === seq && !playing
+      ? koutaiPickerView(save, koutaiOpen.out, ctx)
+      : null
+  const sheetOpen = state.spellMenuOpen && !playing && koutai === null
   const member =
     memberOpen !== null && memberOpen.seq === seq && !playing
       ? (view.members.find((m) => m.id === memberOpen.id) ?? null)
@@ -329,9 +341,13 @@ export function BattleScreen(props: PlayProps) {
                   boss={isBoss}
                   glow={glowSpell}
                   onCast={(spell) =>
-                    guard(() => sendGame(dispatch, save, [{ type: 'castSpell', spell }], 'menu'), {
-                      silent: true,
-                    })
+                    spell === 'koutai'
+                      ? // こうたい は、だれと だれを入れ替えるかを選んでから送る（M26 の D3）
+                        guard(() => setKoutaiOpen({ seq, out: null }))
+                      : guard(
+                          () => sendGame(dispatch, save, [{ type: 'castSpell', spell }], 'menu'),
+                          { silent: true },
+                        )
                   }
                   onClose={closeSheet}
                 />
@@ -429,6 +445,32 @@ export function BattleScreen(props: PlayProps) {
           )}
         </div>
       </div>
+      {koutai !== null ? (
+        <KoutaiPicker
+          view={koutai}
+          catalog={ctx.content.art}
+          mode={mode}
+          onOut={(out) => guard(() => setKoutaiOpen({ seq, out }))()}
+          onBack={guard(() => setKoutaiOpen({ seq, out: null }))}
+          onIn={(incoming) =>
+            guard(
+              () => {
+                setKoutaiOpen(null)
+                const out = koutai.stage === 'in' ? koutai.out.id : null
+                if (out === null) return
+                sendGame(
+                  dispatch,
+                  save,
+                  [{ type: 'castSpell', spell: 'koutai', out, in: incoming }],
+                  'menu',
+                )
+              },
+              { silent: true },
+            )()
+          }
+          onClose={guard(() => setKoutaiOpen(null))}
+        />
+      ) : null}
       <ScreenFx cue={cue} cueIndex={cueIndex} mode={mode} />
       {/* 道中（M10 の D2）：次の戦闘の頭の cue の間は、全面に一人称の道を出す */}
       {cue !== null && isFieldCue(cue.kind) ? (

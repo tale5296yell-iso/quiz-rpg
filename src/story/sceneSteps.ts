@@ -207,10 +207,10 @@ export function sceneBgm(
 }
 
 /**
- * 下に床があって、話す子を立たせてよい物語の1枚絵（8章の屋根の上。テンモンは立ち絵を重ねて出す。M27）。
+ * 下に床があって、話す子を立たせてよい物語の1枚絵（8章の屋根の上と、朝の丸屋根の中。テンモンは立ち絵を重ねて出す。M27）。
  * ほかの1枚絵は、絵の中に描いてあるか、だれも描かない絵なので立たせない
  */
-const FLOOR_ARTS: ReadonlySet<StoryArt> = new Set(['observatoryRoof'])
+const FLOOR_ARTS: ReadonlySet<StoryArt> = new Set(['observatoryRoof', 'observatoryDome'])
 /** 立ち絵を出せる背景か（道・ぬしの部屋、床のある1枚絵） */
 const hasFloor = (art: StoryArt | null): boolean => art === null || FLOOR_ARTS.has(art)
 

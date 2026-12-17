@@ -26,6 +26,7 @@ import {
   expRateOf,
   isEvolved,
   type Member,
+  setParty,
   skillCooldown,
   victoryGains,
 } from './party.ts'
@@ -387,5 +388,39 @@ describe('ちょうせんでボスに負けたときの経験値（lose）', () 
     expect(battleOf(lost).phase).toBe('lost')
     expect(eventsOf(lost, 'expGained')).toEqual([])
     expect(expOf(lost, FIRST_COMPANION)).toBe(0)
+  })
+})
+
+describe('setParty（いつもの顔ぶれを決める。M25 の いその指摘）', () => {
+  const A = FIRST_COMPANION
+  const B = LEFT_BEHIND
+  const owned = () =>
+    withCompanions(
+      [
+        { id: A, exp: 0 },
+        { id: B, exp: 0 },
+        { id: EXP_UP, exp: 0 },
+        { id: EXP_UP_2, exp: 0 },
+      ],
+      [A],
+    )
+  it('選んだ顔ぶれを progress.party に書く（入力は書き換えない）', () => {
+    const save = owned()
+    const next = setParty(save, [B, A], ctx)
+    expect(next.progress.party).toEqual([B, A])
+    expect(save.progress.party).toEqual([A])
+  })
+  it('同じ顔ぶれなら同じ参照', () => {
+    const save = owned()
+    expect(setParty(save, [A], ctx)).toBe(save)
+  })
+  it('全員外す（空）は、続きの run が無ければ書く', () => {
+    expect(setParty(owned(), [], ctx).progress.party).toEqual([])
+  })
+  it('4匹以上・重なり・仲間にいない子は、書かない', () => {
+    const save = owned()
+    expect(setParty(save, [A, B, EXP_UP, EXP_UP_2], ctx)).toBe(save)
+    expect(setParty(save, [A, A], ctx)).toBe(save)
+    expect(setParty(save, ['kumagon-forest'], ctx)).toBe(save)
   })
 })

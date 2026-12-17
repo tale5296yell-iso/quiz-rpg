@@ -35,6 +35,7 @@ import { companionsView } from '../../view/companionsView.ts'
 import {
   partyLevelNow,
   partyPickView,
+  partyToSave,
   pickRefused,
   type StageChip,
   stageAction,
@@ -66,7 +67,6 @@ export function StageSelectScreen(props: PlayProps) {
   // 開いている札（ステージの番号か、修行。null は閉じている）
   const [open, setOpen] = useState<number | 'training' | null>(null)
   // 選んでいる顔ぶれ（null は前回の顔ぶれのまま。表示だけの一時的な状態。［スタート！］で送る）
-  const [picked, setPicked] = useState<readonly string[] | null>(null)
   // 修行の札で選んだ顔ぶれ（いつもの顔ぶれとは別。保存しない。M21 の D2）
   const [trainPicked, setTrainPicked] = useState<readonly string[] | null>(null)
   // 満員のときに押した子（知らせを出す。どの札で押したかも持つ）
@@ -96,7 +96,7 @@ export function StageSelectScreen(props: PlayProps) {
   const action = stageAction(view, index, save)
   const pick = inTraining
     ? partyPickView(save, area, null, trainPicked, ctx)
-    : partyPickView(save, area, index, picked, ctx)
+    : partyPickView(save, area, index, null, ctx)
   const theme = themeOf(area.id)
   const sheetArt = areaSheetArt(area, ctx.content.art, ART_URLS)
   const backdrop = battleBackdrop(area, false, ctx.content.art)
@@ -390,7 +390,12 @@ export function StageSelectScreen(props: PlayProps) {
             }
             setRefused(null)
             if (inTraining) setTrainPicked(togglePick(pick.party, id))
-            else setPicked(togglePick(pick.party, id))
+            else
+              dispatch({
+                type: 'setParty',
+                party: partyToSave(save.progress.party, togglePick(pick.party, id), pick.watching),
+                now: Date.now(),
+              })
           }}
           onClose={() => {
             setRefused(null)

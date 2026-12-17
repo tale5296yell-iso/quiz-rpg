@@ -13,6 +13,7 @@ import {
   type BondStar2Kind,
   type CompanionSkillId,
   type GenreId,
+  PARTY_SIZE_MAX,
   PASSIVE_SKILL_IDS,
   type PassiveSkillId,
   TIERED_SKILL_IDS,
@@ -316,4 +317,21 @@ export function averageLevel(save: Save, ids: readonly string[], balance: Balanc
 export function highestCompanionLevel(save: Save, balance: Balance): number | null {
   if (save.progress.companions.length === 0) return null
   return Math.max(...save.progress.companions.map((c) => levelFromExp(c.exp, balance)))
+}
+
+/**
+ * いつもの顔ぶれ（progress.party）を決める（ステージ一覧で選び直したとき。M25 の いその指摘 2026-12-17：
+ * 前は「スタート！」で始めるまで保存に書かず、選び直してエリアを出ると前の顔ぶれに戻っていた）。
+ * 3匹まで・重ならない・仲間にいてコンテンツにある子だけ。空（全員外す。「仲間を 選んでね」）は、続きの run が無いときだけ
+ * （run の途中で空にすると、次のステージ・やり直しで連れていく子がいなくなる）。変わらなければ同じ参照を返す。
+ * 修行の顔ぶれは、ここを通さない（その回だけ。M21 の D2）
+ */
+export function setParty(save: Save, ids: readonly string[], ctx: GameContext): Save {
+  if (ids.length > PARTY_SIZE_MAX || new Set(ids).size !== ids.length) return save
+  const owned = save.progress.companions.map((c) => c.id)
+  if (!ids.every((id) => owned.includes(id) && ctx.index.monsterById.has(id))) return save
+  if (ids.length === 0 && save.run !== null) return save
+  const now = save.progress.party
+  if (now.length === ids.length && now.every((id, i) => id === ids[i])) return save
+  return { ...save, progress: { ...save.progress, party: [...ids] } }
 }

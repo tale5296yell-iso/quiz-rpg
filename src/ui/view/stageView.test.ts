@@ -24,6 +24,7 @@ import {
   newlyMet,
   partyLevelNow,
   partyPickView,
+  partyToSave,
   pickRefused,
   stageAction,
   stageClearSummary,
@@ -266,5 +267,18 @@ describe('目安 Lv（M25 の D6）', () => {
         expect(countLines(say(text, { n: 60 }), TEXT_LAYOUT.label.perLine, mode)).toBe(1)
       }
     }
+  })
+})
+
+describe('partyToSave（選び直した顔ぶれを保存に書く形。M25）', () => {
+  it('ぬしのステージでなければ、選んだまま', () => {
+    expect(partyToSave(['a', 'boss'], ['a'], null)).toEqual(['a'])
+  })
+  it('前の顔ぶれにいた見ている ぬしは、空きがあれば残す', () => {
+    expect(partyToSave(['a', 'boss'], ['a', 'b'], 'boss')).toEqual(['a', 'b', 'boss'])
+  })
+  it('空きが無ければ残さない。前の顔ぶれにいなければ足さない', () => {
+    expect(partyToSave(['a', 'boss'], ['a', 'b', 'c'], 'boss')).toEqual(['a', 'b', 'c'])
+    expect(partyToSave(['a'], ['a', 'b'], 'boss')).toEqual(['a', 'b'])
   })
 })

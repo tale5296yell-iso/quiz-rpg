@@ -313,6 +313,8 @@ export function partyPickView(
   readonly party: readonly string[]
   readonly max: number
   readonly canStart: boolean
+  /** そのステージで見ている ぬし（選べない子。いなければ null） */
+  readonly watching: string | null
 } {
   const owned = save.progress.companions.map((c) => c.id)
   const watching = watchingId(area, stageIndex)
@@ -340,6 +342,7 @@ export function partyPickView(
     watching: info.id === watching,
   }))
   return {
+    watching,
     list,
     party,
     max: PARTY_SIZE_MAX,
@@ -386,4 +389,18 @@ export function runMembers(
           },
         ]
   })
+}
+
+/**
+ * ステージ一覧で選び直した顔ぶれを、いつもの顔ぶれ（progress.party）として書く形にする（M25）。
+ * ぬしのステージでは、見ている ぬしは選べない（一覧に出ない）。前の顔ぶれにいた ぬしは、空きがあれば残す
+ * （ぬしのステージで選び直しただけで、ぬしが顔ぶれから消えないように）
+ */
+export function partyToSave(
+  saved: readonly string[],
+  picked: readonly string[],
+  watching: string | null,
+): readonly string[] {
+  if (watching === null || !saved.includes(watching) || picked.includes(watching)) return picked
+  return picked.length < PARTY_SIZE_MAX ? [...picked, watching] : picked
 }

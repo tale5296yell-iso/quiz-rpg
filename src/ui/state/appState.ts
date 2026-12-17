@@ -174,6 +174,8 @@ export type AppAction =
       readonly now: number
     }
   | { readonly type: 'setDifficulty'; readonly difficulty: Difficulty; readonly now: number }
+  /** いつもの顔ぶれを決める（ステージ一覧で選び直したとき。M25） */
+  | { readonly type: 'setParty'; readonly party: readonly string[]; readonly now: number }
   | { readonly type: 'setDisplay'; readonly display: DisplayMode; readonly now: number }
   | { readonly type: 'spellMenu'; readonly open: boolean; readonly now: number }
   | { readonly type: 'settings'; readonly open: boolean; readonly now: number }

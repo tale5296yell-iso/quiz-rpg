@@ -18,6 +18,7 @@ export const TRACK_IDS = [
   'battle',
   'boss',
   'clear',
+  'stageClear',
   'home',
   'meet',
 ] as const
@@ -45,6 +46,8 @@ export type TrackDef = {
   readonly fadeIn?: number
   /** 前の曲が消えてから入る（静かな場面の曲。前の曲の尾と和音が重なって、ドンと聞こえないように） */
   readonly afterPrevious?: boolean
+  /** 1回だけ鳴らす短い曲（くり返さない。余韻は頭に重ねず、後ろに残す。鳴り終わったら BgmChoice の then の曲へ） */
+  readonly once?: boolean
   readonly parts: readonly PartDef[]
 }
 
@@ -832,6 +835,75 @@ const MEET: TrackDef = {
 }
 
 /** 同じ1小節を n 回くり返す */
+// ---- ステージクリア：短い勝ちどき（ト長調・136bpm・3小節で約5秒。1回だけ鳴らし、エリアの曲に戻る。M25、いその依頼）。
+// 16分音符で駆け上がって高い音をのばし、属七の和音（D7）で ためて、主和音の高いソ（G6）で終わる。
+// ぬしに勝ったときのクリアの曲（ハ長調・3連符の行進）より短く軽く。既存の作品の旋律やリズムの型は写さず、新しく書いた ----
+const W = 16
+const STAGE_CLEAR_PROG = 'G C | D7 | G'
+const STAGE_CLEAR: TrackDef = {
+  bpm: 136,
+  // 画面が出るのと同時に、頭の駆け上がりから聞かせる
+  fadeIn: 0.02,
+  stepsPerBar: W,
+  bars: 3,
+  once: true,
+  parts: [
+    {
+      inst: 'brass',
+      gain: 0.38,
+      notes: joinParts(
+        'D5 G5 B5 D6 - - - - E6 - D6 - C6 - E6 -',
+        'F#6 - - - D6 - A5 - C6 - - - B5 - A5 -',
+        'G5 - B5 - D6 - G6 - - - - - - - - -',
+      ),
+    },
+    // 3度・6度下の重ね
+    {
+      inst: 'horn',
+      gain: 0.3,
+      notes: joinParts(
+        '. . . B5 - - - - C6 - B5 - A5 - C6 -',
+        'D6 - - - A5 - F#5 - A5 - - - G5 - F#5 -',
+        'D5 - G5 - B5 - D6 - - - - - - - - -',
+      ),
+    },
+    {
+      inst: 'strings',
+      gain: 0.16,
+      notes: chordPart(STAGE_CLEAR_PROG, W, 'chord - - - - - - - chord - - - - - - -', 4),
+    },
+    {
+      inst: 'bass',
+      gain: 0.3,
+      notes: chordPart(STAGE_CLEAR_PROG, W, '1 - - - - - - - 1 - - - 5 - - -', 2),
+    },
+    {
+      inst: 'timpani',
+      gain: 0.45,
+      notes: joinParts(
+        'G1 . . . . . . . C2 . . . . . . .',
+        'D2 . . . . . . . D2 . D2 D2 D2 D2 D2 D2',
+        'G1 - - - - - - - . . . . . . . .',
+      ),
+    },
+    {
+      inst: 'drums',
+      gain: 0.3,
+      notes: joinParts(
+        'c . . . k . . . s . . . k . s .',
+        'k . . . s . . . k . . . s s s s',
+        'c . . . . . . . . . . . . . . .',
+      ),
+    },
+    // 終わりの高い音に、きらきら
+    {
+      inst: 'celesta',
+      gain: 0.13,
+      notes: joinParts(rest(2, W), '. . . . . . . . D6 . G6 . B6 . . .'),
+    },
+  ],
+}
+
 function repeatBar(bar: string, bars: number): string {
   return Array.from({ length: bars }, () => bar).join(' | ')
 }
@@ -848,6 +920,7 @@ export const TRACKS: Readonly<Record<TrackId, TrackDef>> = {
   battle: BATTLE,
   boss: BOSS,
   clear: CLEAR,
+  stageClear: STAGE_CLEAR,
   home: HOME,
   meet: MEET,
 }
@@ -873,9 +946,11 @@ export const NEXT_TRACKS: Readonly<Record<TrackId, readonly TrackId[]>> = {
   fruit: ['battle', 'boss'],
   snow: ['battle', 'boss'],
   festival: ['battle', 'boss'],
-  battle: ['boss'],
+  // ステージクリアの短い曲も、戦いの間に作っておく（画面が出たときに頭から鳴らすため）
+  battle: ['boss', 'stageClear'],
   boss: ['clear'],
   clear: [],
+  stageClear: [],
   home: [],
   meet: ['boss'],
 }

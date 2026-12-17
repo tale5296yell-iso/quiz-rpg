@@ -1,6 +1,7 @@
 // 曲の波形の計算（M11 の D1・C3）
 
 import { describe, expect, it } from 'vitest'
+import { TAIL_SECONDS } from './instruments.ts'
 import { peakOf, rmsOf } from './loop.ts'
 import { BGM_SAMPLE_RATE, buildTable, reverb, synthesize } from './synth.ts'
 import { TRACK_IDS, TRACKS, type TrackDef, totalSeconds } from './tracks.ts'
@@ -48,7 +49,9 @@ describe('synthesize', () => {
 
   it.each(TRACK_IDS)('本番の曲 %s を作れて、聞こえる大きさがそろい、音が割れない', (id) => {
     const wave = synthesize(TRACKS[id])
-    expect(wave.length).toBe(Math.round(totalSeconds(TRACKS[id]) * BGM_SAMPLE_RATE))
+    // 1回だけ鳴らす曲は、余韻を後ろに残す
+    const tail = TRACKS[id].once === true ? Math.round(TAIL_SECONDS * BGM_SAMPLE_RATE) : 0
+    expect(wave.length).toBe(Math.round(totalSeconds(TRACKS[id]) * BGM_SAMPLE_RATE) + tail)
     // 平均の大きさは 0.2 にそろえる（大きすぎる瞬間を抑えるので、少し下がる）
     const level = TRACKS[id].level ?? 1
     expect(rmsOf(wave)).toBeGreaterThan(0.17 * level)

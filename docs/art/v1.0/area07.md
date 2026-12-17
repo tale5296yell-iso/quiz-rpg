@@ -174,12 +174,14 @@ The same first-person view as the attached image: the same camera, the same widt
 
 ### 4-6. フィールド4（`field-factory-4`）
 
+**昼にした（2026-12-17、いその決定）**：前は夕方の空だったが、ぬし戦の背景（親方の工房）の窓の外が昼の青空なので、道4から すみかに入ると時刻が戻って見える（M26 のセッションの指摘）。
+
 新しいチャット、見本 `content/art/raw/field-forest-1.jpg`。
 
 ```
 Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
 Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
-The same first-person view as the attached image: the same camera, the same width and shape of the path, and the vanishing point at the same position (about 50% from the top, center). Vertical 9:16 image. At dusk: the path leads to a tall clock tower workshop with glowing windows and a big clock face without numbers, gears and pipes on its walls, an orange and pink sky. Keep the bottom third simple (only the path and the ground) because game buttons will cover it. No signpost, no characters, no creatures, no text.
+The same first-person view as the attached image: the same camera, the same width and shape of the path, and the vanishing point at the same position (about 50% from the top, center). Vertical 9:16 image. In bright daytime: the path leads to a tall clock tower workshop with warm windows and a big clock face without numbers, gears and copper pipes on its walls, a little white steam from its chimneys, a clear blue sky with soft white clouds and warm sunlight. Keep the bottom third simple (only the path and the ground) because game buttons will cover it. No signpost, no characters, no creatures, no text.
 ```
 
 ### 4-7. エリアの窓（`sheet-factory`）

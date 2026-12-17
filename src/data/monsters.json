@@ -1368,7 +1368,7 @@
     "hpType": "normal",
     "attackStyle": "strike",
     "art": { "emoji": "🔧", "image": "spanabi" },
-    "description": "スパナを {持|も}った ビーバー。ゆるんだ ねじを {見|み}つけては、きゅっと {締|し}めて {回|まわ}る。"
+    "description": "スパナを {持|も}った ビーバー。ゆるんだ ねじを {見|み}つけては、きゅっと {締|し}めて {歩|ある}く。"
   },
   {
     "id": "karakurinu-factory",
@@ -1464,7 +1464,7 @@
     "hpType": "sturdy",
     "attackStyle": "wind",
     "art": { "emoji": "🦒", "image": "kurekirin" },
-    "description": "{首|くび}の フックで {木箱|きばこ}を つり{上|あ}げる キリン。{高|たか}い {棚|たな}の {荷物|にもつ}も ひょいと {運|はこ}ぶ。"
+    "description": "{首|くび}の フックで {木箱|きばこ}を {吊|つ}り{上|あ}げる キリン。{高|たか}い {棚|たな}の {荷物|にもつ}も ひょいと {運|はこ}ぶ。"
   },
   {
     "id": "joukisai-factory",

@@ -105,7 +105,7 @@ export const CATCHPHRASE: Readonly<Record<string, TextEntry>> = {
   ),
   kurekirin: t(
     'bubble',
-    '{高|たか}い {所|ところ}の {荷物|にもつ}？ {首|くび}を のばせば {届|とど}くよ',
+    '{高|たか}い {所|ところ}の {荷物|にもつ}？ {首|くび}を {伸|の}ばせば {届|とど}くよ',
   ),
   joukisai: t(
     'bubble',

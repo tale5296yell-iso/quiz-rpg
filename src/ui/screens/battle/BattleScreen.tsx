@@ -10,6 +10,7 @@ import { tapAdvances } from '../../effects/tapAnywhere.ts'
 import { isFieldCue } from '../../effects/timeline.ts'
 import { backdropUrl, battleBackdrop } from '../../view/artView.ts'
 import { battleView, preparedPlusOf } from '../../view/battleView.ts'
+import { battleFieldScene } from '../../view/fieldView.ts'
 import { nextCard } from '../../view/nextCard.ts'
 import {
   inLastStage,
@@ -116,7 +117,20 @@ export function BattleScreen(props: PlayProps) {
   const quick = playing && interruptible && (phase === 'selectGenre' || phase === 'question')
   const win = won ? outcomeView(save, ctx) : null
   const area = ctx.index.areaById.get(view.run.areaId)
-  const backdrop = battleBackdrop(area, isBoss, ctx.content.art)
+  // ザコ戦は、直前に歩いた道の絵のまま（M25、いその決定）。ボス戦と道の絵がないときは戦闘の絵
+  const field = isBoss
+    ? null
+    : battleFieldScene(
+        area,
+        stageNumber(view.run),
+        view.run.defeatedCount,
+        phase === 'won',
+        ctx.content.art,
+      )
+  const backdrop = field ?? {
+    ...battleBackdrop(area, isBoss, ctx.content.art),
+    tint: 'none' as const,
+  }
   const room =
     isBoss && afterBossTalk(save, view.run.areaId)
       ? (props.story?.bossRoom(view.run.areaId) ?? null)
@@ -233,6 +247,7 @@ export function BattleScreen(props: PlayProps) {
         backdrop={backdrop.name}
         room={room}
         focusY={backdrop.focusY}
+        tint={backdrop.tint}
         enemyHp={enemyHp}
         weakness={weakness}
         cue={cue}

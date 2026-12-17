@@ -94,6 +94,35 @@ export function fieldSceneFor(
   return { name: backdrop === null ? null : (name ?? null), backdrop, tint, step, boss }
 }
 
+/**
+ * ザコ戦の背景にする道の絵（M25、いその決定 2026-12-17）。直前に歩いた道の絵のまま戦い、敵が道から飛び出してきたように見せる。
+ * stageIndex は修行なら null（FieldStage と同じ）。戦っているザコの番号で選ぶ（勝つと倒した数が先に増えるので、勝った後は1つ戻す。絵が勝った瞬間に変わらないように）。
+ * 時刻の色も道と同じ。ボスの手前の夜にはしない（ザコ戦なので）。道の絵がなければ null（呼ぶ側が戦闘の絵にする）
+ */
+export function battleFieldScene(
+  area: Area | undefined,
+  stageIndex: number | null,
+  defeatedCount: number,
+  won: boolean,
+  catalog: ArtCatalog,
+): { readonly name: string; readonly focusY: number; readonly tint: FieldTint } | null {
+  const stage =
+    area === undefined
+      ? undefined
+      : stageIndex === null
+        ? area.stages.at(-1)
+        : stageAt(area, stageIndex)
+  const zakoCount = stage?.zakoCount ?? 0
+  const index = Math.max(0, Math.min(zakoCount - 1, defeatedCount - (won ? 1 : 0)))
+  const scene = fieldSceneFor(area, stageIndex, index, catalog)
+  if (scene.name === null || scene.backdrop === null) return null
+  return {
+    name: scene.name,
+    focusY: scene.backdrop.encounter[1],
+    tint: scene.tint === 'night' ? 'dusk' : scene.tint,
+  }
+}
+
 /** 道の画面の上の帯（エリアの名札・進み具合）と、下のメッセージの窓の高さ（px。CSS 変数で画面と共有する） */
 export const FIELD_INSETS: Insets = { top: 64, bottom: 150 }
 /** 大事な点（消失点・出会い・看板）を、帯と端からこれだけ離す */

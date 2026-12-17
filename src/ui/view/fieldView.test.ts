@@ -3,6 +3,7 @@
 import { describe, expect, it } from 'vitest'
 import type { Area, ArtCatalog } from '../../data/schema.ts'
 import {
+  battleFieldScene,
   FIELD_DEPTH_MAX_STEPS,
   FIELD_DEPTH_STEP,
   fieldDepthScale,
@@ -103,6 +104,30 @@ describe('fieldSceneFor（M15 の D7）', () => {
     })
     expect(fieldSceneFor(undefined, 0, 0, catalog).name).toBeNull()
     expect(fieldSceneFor(area([[2, ['nai']]]), 0, 0, catalog).name).toBeNull()
+  })
+})
+
+describe('battleFieldScene（M25：ザコ戦の背景は道の絵）', () => {
+  it('戦っているザコの道の絵と時刻の色。勝った後は倒した数が増えていても、同じ絵のまま', () => {
+    // ステージ2の2体目（f2）。勝つと倒した数が 2 になるが、絵は f2 のまま
+    expect(battleFieldScene(forest, 1, 1, false, catalog)).toEqual({
+      name: 'f2',
+      focusY: 0.5,
+      tint: 'none',
+    })
+    expect(battleFieldScene(forest, 1, 2, true, catalog)?.name).toBe('f2')
+    // 最後のステージの最後のザコは夕方（ボスの手前の夜にはしない）
+    expect(battleFieldScene(forest, 4, 4, true, catalog)).toMatchObject({
+      name: 'f4',
+      tint: 'dusk',
+    })
+    // 修行は最後のステージの絵
+    expect(battleFieldScene(forest, null, 0, false, catalog)?.name).toBe('f3')
+  })
+
+  it('道の絵がなければ null（戦闘の絵にする）', () => {
+    expect(battleFieldScene(area([[2, undefined]]), 0, 0, false, catalog)).toBeNull()
+    expect(battleFieldScene(undefined, 0, 0, false, catalog)).toBeNull()
   })
 })
 

@@ -60,7 +60,7 @@ describe('bgmOf', () => {
     expect(bgmOf('stageClear', zako, null)).toEqual({
       id: 'stageClear',
       delayMs: 0,
-      then: 'forest',
+      after: 'forest',
     })
   })
 

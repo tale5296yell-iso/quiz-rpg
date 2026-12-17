@@ -14,7 +14,7 @@ export type BgmChoice = {
   /** 入りを遅らせる（ボスの登場のうなりの後に入る） */
   readonly delayMs: number
   /** 1回だけ鳴らす曲（once）が鳴り終わった後に続ける曲 */
-  readonly then?: TrackId
+  readonly after?: TrackId
 } | null
 
 /** ボスの登場の効果音（低いうなり 0.7 秒）の後に、ボスの曲を入れる */
@@ -50,7 +50,7 @@ export function bgmOf(
     // 頭に短いクリアの曲を1回鳴らし、鳴り終わったらエリアの曲（クリアした感を出す。いその依頼 2026-12-17）
     case 'stageClear': {
       const area = AREA_TRACKS[save?.run?.areaId ?? '']
-      return { id: 'stageClear', delayMs: 0, then: area ?? 'map' }
+      return { id: 'stageClear', delayMs: 0, after: area ?? 'map' }
     }
     case 'defeat':
       return null

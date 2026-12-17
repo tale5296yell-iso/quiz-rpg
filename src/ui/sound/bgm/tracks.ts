@@ -46,7 +46,7 @@ export type TrackDef = {
   readonly fadeIn?: number
   /** 前の曲が消えてから入る（静かな場面の曲。前の曲の尾と和音が重なって、ドンと聞こえないように） */
   readonly afterPrevious?: boolean
-  /** 1回だけ鳴らす短い曲（くり返さない。余韻は頭に重ねず、後ろに残す。鳴り終わったら BgmChoice の then の曲へ） */
+  /** 1回だけ鳴らす短い曲（くり返さない。余韻は頭に重ねず、後ろに残す。鳴り終わったら BgmChoice の after の曲へ） */
   readonly once?: boolean
   readonly parts: readonly PartDef[]
 }

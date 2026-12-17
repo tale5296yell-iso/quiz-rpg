@@ -193,8 +193,8 @@ function wanted(): BgmChoice {
   const fixed = override === undefined ? sceneBgm : override
   if (fixed === undefined) {
     // 短い曲が鳴り終わったら、続ける曲へ
-    if (desired !== null && desired.then !== undefined && onceDone === desired.id) {
-      return { id: desired.then, delayMs: 0 }
+    if (desired !== null && desired.after !== undefined && onceDone === desired.id) {
+      return { id: desired.after, delayMs: 0 }
     }
     return desired
   }

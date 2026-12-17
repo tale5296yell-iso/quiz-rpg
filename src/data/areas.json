@@ -8,7 +8,7 @@
     ],
     "stages": [
       {
-        "name": "{森|もり}の {入|い}り{口|ぐち}",
+        "name": "{森|もり}の{入|い}り{口|ぐち}",
         "zakoCount": 2,
         "monsterIds": [
           "kinokon-forest",
@@ -32,7 +32,7 @@
         ]
       },
       {
-        "name": "{木|こ}もれ{日|び}の {小道|こみち}",
+        "name": "{木|こ}もれ{日|び}の{小道|こみち}",
         "zakoCount": 2,
         "monsterIds": [
           "mokomoko-forest",
@@ -59,7 +59,7 @@
         ]
       },
       {
-        "name": "{小川|おがわ}の {橋|はし}",
+        "name": "{小川|おがわ}の{橋|はし}",
         "zakoCount": 3,
         "monsterIds": [
           "hanapyon-forest",
@@ -85,7 +85,7 @@
         ]
       },
       {
-        "name": "{深|ふか}い {森|もり}の {奥|おく}",
+        "name": "{深|ふか}い{森|もり}の{奥|おく}",
         "zakoCount": 3,
         "monsterIds": [
           "bunbun-forest",
@@ -112,7 +112,7 @@
         ]
       },
       {
-        "name": "{夕闇|ゆうやみ}の {大木|たいぼく}",
+        "name": "{夕闇|ゆうやみ}の{大木|たいぼく}",
         "zakoCount": 4,
         "monsterIds": [
           "donguri-forest",
@@ -151,7 +151,7 @@
   {
     "id": "cave",
     "order": 2,
-    "name": "{海辺|うみべ}の {洞窟|どうくつ}",
+    "name": "{海辺|うみべ}の{洞窟|どうくつ}",
     "theme": [
       "rika"
     ],
@@ -181,7 +181,7 @@
         ]
       },
       {
-        "name": "{洞穴|ほらあな}の {入|い}り{口|ぐち}",
+        "name": "{洞穴|ほらあな}の{入|い}り{口|ぐち}",
         "zakoCount": 3,
         "monsterIds": [
           "yadorin-cave",
@@ -208,7 +208,7 @@
         ]
       },
       {
-        "name": "{水晶|すいしょう}の {水辺|みずべ}",
+        "name": "{水晶|すいしょう}の{水辺|みずべ}",
         "zakoCount": 3,
         "monsterIds": [
           "kasakurage-cave",
@@ -234,7 +234,7 @@
         ]
       },
       {
-        "name": "{水|みず}の {上|うえ}の {桟橋|さんばし}",
+        "name": "{水|みず}の{上|うえ}の{桟橋|さんばし}",
         "zakoCount": 4,
         "monsterIds": [
           "amefura-cave",
@@ -260,7 +260,7 @@
         ]
       },
       {
-        "name": "{沈|しず}んだ {船|ふね}の ねぐら",
+        "name": "{沈|しず}んだ{船|ふね}のねぐら",
         "zakoCount": 4,
         "monsterIds": [
           "hasamin-cave",
@@ -298,14 +298,14 @@
   {
     "id": "ruins",
     "order": 3,
-    "name": "{砂漠|さばく}の {遺跡|いせき}",
+    "name": "{砂漠|さばく}の{遺跡|いせき}",
     "theme": [
       "rekishi",
       "chiri"
     ],
     "stages": [
       {
-        "name": "{砂丘|さきゅう}の {入|い}り{口|ぐち}",
+        "name": "{砂丘|さきゅう}の{入|い}り{口|ぐち}",
         "zakoCount": 3,
         "monsterIds": [
           "togepon-ruins",
@@ -329,7 +329,7 @@
         ]
       },
       {
-        "name": "オアシスの ほとり",
+        "name": "オアシスのほとり",
         "zakoCount": 3,
         "monsterIds": [
           "sunapyon-ruins",
@@ -355,7 +355,7 @@
         ]
       },
       {
-        "name": "ヤシの {木陰|こかげ}",
+        "name": "ヤシの{木陰|こかげ}",
         "zakoCount": 3,
         "monsterIds": [
           "nagamimi-ruins",
@@ -382,7 +382,7 @@
         ]
       },
       {
-        "name": "{柱|はしら}の {並|なら}ぶ {道|みち}",
+        "name": "{柱|はしら}の{並|なら}ぶ{道|みち}",
         "zakoCount": 4,
         "monsterIds": [
           "kobukobu-ruins",
@@ -408,7 +408,7 @@
         ]
       },
       {
-        "name": "{獅子|しし}の {門|もん}",
+        "name": "{獅子|しし}の{門|もん}",
         "zakoCount": 4,
         "monsterIds": [
           "tsubotto-ruins",
@@ -445,14 +445,14 @@
   {
     "id": "fruit",
     "order": 4,
-    "name": "{果物|くだもの}の {島|しま}",
+    "name": "{果物|くだもの}の{島|しま}",
     "theme": [
       "tabemono",
       "ikimono"
     ],
     "stages": [
       {
-        "name": "{白|しろ}い {砂浜|すなはま}",
+        "name": "{白|しろ}い{砂浜|すなはま}",
         "zakoCount": 3,
         "monsterIds": [
           "cheris-fruit",
@@ -476,7 +476,7 @@
         ]
       },
       {
-        "name": "{甘|あま}い {香|かお}りの {道|みち}",
+        "name": "{甘|あま}い{香|かお}りの{道|みち}",
         "zakoCount": 3,
         "monsterIds": [
           "mikankoro-fruit",
@@ -502,7 +502,7 @@
         ]
       },
       {
-        "name": "{果物|くだもの}の {森|もり}",
+        "name": "{果物|くだもの}の{森|もり}",
         "zakoCount": 3,
         "monsterIds": [
           "yashizaru-fruit",
@@ -529,7 +529,7 @@
         ]
       },
       {
-        "name": "{滝|たき}の {小道|こみち}",
+        "name": "{滝|たき}の{小道|こみち}",
         "zakoCount": 4,
         "monsterIds": [
           "oumun-fruit",
@@ -554,7 +554,7 @@
         ]
       },
       {
-        "name": "{王様|おうさま}の {広場|ひろば}",
+        "name": "{王様|おうさま}の{広場|ひろば}",
         "zakoCount": 4,
         "monsterIds": [
           "suikame-fruit",
@@ -592,14 +592,14 @@
   {
     "id": "snow",
     "order": 5,
-    "name": "{雪山|ゆきやま}の {村|むら}",
+    "name": "{雪山|ゆきやま}の{村|むら}",
     "theme": [
       "chiri",
       "tabemono"
     ],
     "stages": [
       {
-        "name": "{雪|ゆき}の {林|はやし}",
+        "name": "{雪|ゆき}の{林|はやし}",
         "zakoCount": 4,
         "monsterIds": [
           "yukikko-snow",
@@ -626,7 +626,7 @@
         ]
       },
       {
-        "name": "{村|むら}への {坂道|さかみち}",
+        "name": "{村|むら}への{坂道|さかみち}",
         "zakoCount": 4,
         "monsterIds": [
           "minotanu-snow",
@@ -651,7 +651,7 @@
         ]
       },
       {
-        "name": "{雪|ゆき}の {村|むら}",
+        "name": "{雪|ゆき}の{村|むら}",
         "zakoCount": 4,
         "monsterIds": [
           "yuzaru-snow",
@@ -677,7 +677,7 @@
         ]
       },
       {
-        "name": "{湯煙|ゆけむり}の {道|みち}",
+        "name": "{湯煙|ゆけむり}の{道|みち}",
         "zakoCount": 4,
         "monsterIds": [
           "fuyubane-snow",
@@ -704,7 +704,7 @@
         ]
       },
       {
-        "name": "{湯|ゆ}の {谷|たに}",
+        "name": "{湯|ゆ}の{谷|たに}",
         "zakoCount": 4,
         "monsterIds": [
           "yamaneru-snow",
@@ -729,7 +729,7 @@
         ]
       },
       {
-        "name": "{灯|あか}りの ともる {道|みち}",
+        "name": "{灯|あか}りのともる{道|みち}",
         "zakoCount": 4,
         "monsterIds": [
           "tsunoshika-snow",
@@ -767,14 +767,14 @@
   {
     "id": "festival",
     "order": 6,
-    "name": "お{祭|まつ}りの {町|まち}",
+    "name": "お{祭|まつ}りの{町|まち}",
     "theme": [
       "sports",
       "geijutsu"
     ],
     "stages": [
       {
-        "name": "{町|まち}の {入|い}り{口|ぐち}",
+        "name": "{町|まち}の{入|い}り{口|ぐち}",
         "zakoCount": 4,
         "monsterIds": [
           "watapaka-festival",
@@ -799,7 +799,7 @@
         ]
       },
       {
-        "name": "{広場|ひろば}への {道|みち}",
+        "name": "{広場|ひろば}への{道|みち}",
         "zakoCount": 4,
         "monsterIds": [
           "konmen-festival",
@@ -826,7 +826,7 @@
         ]
       },
       {
-        "name": "やぐらの {広場|ひろば}",
+        "name": "やぐらの{広場|ひろば}",
         "zakoCount": 4,
         "monsterIds": [
           "yoyon-festival",
@@ -852,7 +852,7 @@
         ]
       },
       {
-        "name": "{灯籠|とうろう}の {川辺|かわべ}",
+        "name": "{灯籠|とうろう}の{川辺|かわべ}",
         "zakoCount": 4,
         "monsterIds": [
           "sukuio-festival",
@@ -878,7 +878,7 @@
         ]
       },
       {
-        "name": "{赤|あか}い {橋|はし}",
+        "name": "{赤|あか}い{橋|はし}",
         "zakoCount": 4,
         "monsterIds": [
           "happinu-festival",
@@ -904,7 +904,7 @@
         ]
       },
       {
-        "name": "{神社|じんじゃ}の {石段|いしだん}",
+        "name": "{神社|じんじゃ}の{石段|いしだん}",
         "zakoCount": 4,
         "monsterIds": [
           "hanabiguma-festival",

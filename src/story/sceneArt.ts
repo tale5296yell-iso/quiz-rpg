@@ -17,6 +17,7 @@ import desertNight from './assets/story-desert-night.webp'
 import doorway from './assets/story-doorway.webp'
 import faceMother from './assets/story-face-mother.webp'
 import factoryBox from './assets/story-factory-box.webp'
+import factoryPasting from './assets/story-factory-pasting.webp'
 import festivalLantern from './assets/story-festival-lantern.webp'
 import festivalTags from './assets/story-festival-tags.webp'
 import hill from './assets/story-hill.webp'
@@ -83,8 +84,7 @@ export const STORY_ART: Readonly<Record<StoryArt, StoryPicture>> = {
   festivalLantern: { url: festivalLantern },
   // 左の古い札の端が絵の左から 約7.5% にあるので、狭い画面で切れないよう左寄りを残す
   festivalTags: { url: festivalTags, focusX: 30 },
-  // 絵が届くまでは、ぬしのすみか（工房）の背景で出す
-  factoryPasting: { url: null, stand: factoryLair },
+  factoryPasting: { url: factoryPasting },
   // 朝の工房は、ぬしのすみかの背景をそのまま使う（高い木の天井・作業台・丸窓）
   factoryWorkshop: { url: factoryLair },
   // 7章（M26。docs/art/v1.0/story-scenes-ch7.md）

@@ -128,7 +128,7 @@ Edit the attached image. Keep the same scene, composition, colors and style. Onl
 
 ## 絵が届いたら
 
-- 2（`story-factory-pasting`）：`content/art/manifest.json` の story に足して `pnpm art story-factory-pasting` → `src/story/sceneArt.ts` で import して `factoryPasting` の `url` に入れる（今は ぬし戦の背景 `factory-lair` を代わりに出している）。窓の文（待て。紙の ままじゃ 〜 丸窓から 明るい 日）と照らす
+- 2（`story-factory-pasting`）：`content/art/manifest.json` の story に足して `pnpm art story-factory-pasting` → `src/story/sceneArt.ts` で import して `factoryPasting` の `url` に入れる（2026-12-17 に取り込んだ。3回目の絵：小箱の絵を見本に付けて板を横長・1枚に1つの土地にし、手前の板の地図を外して7枚にした）。窓の文（待て。紙の ままじゃ 〜 丸窓から 明るい 日）と照らす
 
 - `content/art/manifest.json` の story に足して `pnpm art story-factory-box` → `src/story/sceneArt.ts` に足す
 - ふたが 2列×8段 で、細長すぎず小箱に見えるかを、いそに見てもらう（いその気がかり 2026-12-17：「相当細長くなるのが気になる」）

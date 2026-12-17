@@ -409,7 +409,9 @@ export function withAddedCompanions(
       ...save.progress,
       companions: [
         ...save.progress.companions,
-        ...[...added, ...reserve].map((id) => ({ id, exp, visits: 1 })),
+        ...added.map((id) => ({ id, exp, visits: 1 })),
+        // 控えは連れていない間、経験値が notTakenExpRate しか入らない（run.ts の awardExp）。顔ぶれと同じ経験値にすると楽な側にずれる
+        ...reserve.map((id) => ({ id, exp: Math.floor(exp * ctx.balance.party.notTakenExpRate), visits: 1 })),
       ],
       party: [...save.progress.party, ...added],
     },

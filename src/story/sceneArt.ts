@@ -89,6 +89,13 @@ export const STORY_ART: Readonly<Record<StoryArt, StoryPicture>> = {
   factoryWorkshop: { url: factoryLair },
   // 7章（M26。docs/art/v1.0/story-scenes-ch7.md）
   factoryBox: { url: factoryBox },
+  // 8章（M27。docs/art/v1.0/story-scenes-ch8.md）：屋根の上の夜空と、机の上の小箱は まだ無い。
+  // 星の天文台のすみかの絵（observatory-lair）も まだ無いので、届くまでは からくり工場のすみかで代わりをする（屋根は夜の色にする）。
+  // 絵が届いたら、文と照らし直す（M27.md の 12章）
+  observatoryRoof: { url: null, stand: factoryLair, night: true },
+  observatoryBox: { url: null, stand: factoryLair, night: true },
+  // 朝の丸屋根の中は、ぬしのすみかの背景をそのまま使う（observatory-lair が届いたら差し替える）
+  observatoryDome: { url: null, stand: factoryLair, night: true },
 }
 
 /** 話す人の顔（右向き。胸から上、地は透明）。窓の左上に小さく出す。いそは描かない（story.md 3章）。

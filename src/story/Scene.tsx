@@ -423,7 +423,7 @@ export function Scene({
         {standing !== undefined && (!over || joined) ? (
           <div
             key={standing.id}
-            className={`st-mon ${joined ? 'st-mon-joined' : meeting || scene.kind === 'won' ? 'st-mon-boss' : stage === COMPANION ? 'st-mon-with' : ''} ${light === null ? '' : `st-tint-${light}`} ${FLOATING[standing.baseId] ?? ''}`}
+            className={`st-mon ${joined ? 'st-mon-joined' : meeting || scene.kind === 'won' || scene.kind === 'ending' ? 'st-mon-boss' : stage === COMPANION ? 'st-mon-with' : ''} ${light === null ? '' : `st-tint-${light}`} ${FLOATING[standing.baseId] ?? ''}`}
           >
             <div
               className={[

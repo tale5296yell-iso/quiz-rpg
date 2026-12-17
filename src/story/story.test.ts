@@ -342,7 +342,7 @@ describe('道に立っているモンスター（onStage）', () => {
     for (let i = 0; i < at; i++) expect(onStage(steps, i), `${i}`).toBeNull()
     for (let i = at; i <= talks; i++) expect(onStage(steps, i), `${i}`).toBe('takumin')
   })
-  it('立つ印は 7章の ぬしの前だけ（ほかの章の見え方は変わらない）', () => {
+  it('立つ印は 7章の ぬしの前と、8章の屋根の上だけ（ほかの章の見え方は変わらない）', () => {
     const marked = Object.entries(STORY_CHAPTERS).flatMap(([id, c]) =>
       [
         ...c.entry,
@@ -356,7 +356,7 @@ describe('道に立っているモンスター（onStage）', () => {
         .filter((l) => l.enters !== undefined)
         .map((l) => `${id}:${l.enters}`),
     )
-    expect(marked).toEqual(['factory:takumin'])
+    expect(marked).toEqual(['factory:takumin', 'observatory:tenmon'])
   })
   it('4章の ぬしの前：絵を しまう 地の文の窓に、トロピケラが 立っている', () => {
     const steps = sceneSteps({ kind: 'boss', areaId: 'fruit', first: true })

@@ -206,6 +206,14 @@ export function sceneBgm(
   return scene.kind === 'road' ? AREA_TRACKS[scene.areaId] : undefined
 }
 
+/**
+ * 下に床があって、話す子を立たせてよい物語の1枚絵（8章の屋根の上。テンモンは立ち絵を重ねて出す。M27）。
+ * ほかの1枚絵は、絵の中に描いてあるか、だれも描かない絵なので立たせない
+ */
+const FLOOR_ARTS: ReadonlySet<StoryArt> = new Set(['observatoryRoof'])
+/** 立ち絵を出せる背景か（道・ぬしの部屋、床のある1枚絵） */
+const hasFloor = (art: StoryArt | null): boolean => art === null || FLOOR_ARTS.has(art)
+
 /** 画面に立たない話し手（地の文と人。人は描かない） */
 const UNSEEN: ReadonlySet<string> = new Set(['narration', 'iso', 'mother', 'father'])
 
@@ -220,7 +228,7 @@ export const isPause = (step: SceneStep | undefined): boolean =>
 /**
  * その窓で道に立っているモンスター（いちばん最近に話した子）。いそや地の文の番でも、その場にいる。
  * まだだれも話していなければ host（勝ったばかりの相手。いなければ null）。
- * 物語の1枚絵（絵の中に描いてある）と、姿の見えない窓（StoryLine の unseen）では null。
+ * 物語の1枚絵（絵の中に描いてある。床のある絵 FLOOR_ARTS を除く）と、姿の見えない窓（StoryLine の unseen）では null。
  * その窓だけの絵（StoryLine の art。4章の いその絵）は、さかのぼるときに飛ばす（絵の前に話していた子が、絵の後も その場にいる）
  * 立つ印（StoryLine の enters）のある窓は、その子が話した窓と同じに扱う（話す前の地の文から立たせる。7章の ぬし）
  */
@@ -232,12 +240,12 @@ export function onStage(
   // 文のない間は、その前の窓と同じ
   if (isPause(steps[index])) return onStage(steps, index - 1, host)
   const now = steps[index]
-  if (now?.kind !== 'talk' || now.art !== null || now.line.unseen === true) return null
+  if (now?.kind !== 'talk' || !hasFloor(now.art) || now.line.unseen === true) return null
   for (let i = index; i >= 0; i--) {
     const step = steps[i]
     if (isPause(step)) continue
     if (step?.kind === 'talk' && step.line.art !== undefined) continue
-    if (step?.kind !== 'talk' || step.art !== null) break
+    if (step?.kind !== 'talk' || !hasFloor(step.art)) break
     if (!UNSEEN.has(step.line.who)) return step.line.who
     if (step.line.enters !== undefined) return step.line.enters
   }

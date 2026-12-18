@@ -149,6 +149,8 @@ export type IconName =
   | 'swap'
   /** えらびぼし（いそ の スキル。星を指す指。M27） */
   | 'pickStar'
+  /** みとおし（いそ の スキル。のぞいた先に 向かう 矢印。M28） */
+  | 'foresee'
 
 const ICONS: Readonly<Record<IconName, { readonly viewBox: string; readonly body: ReactNode }>> = {
   home: {
@@ -466,6 +468,16 @@ const ICONS: Readonly<Record<IconName, { readonly viewBox: string; readonly body
         strokeWidth="1.8"
         strokeLinejoin="round"
       />
+    ),
+  },
+  foresee: {
+    viewBox: '0 0 24 24',
+    body: (
+      <g fill="none" stroke="#ffe2a0" strokeWidth="1.8" strokeLinecap="round">
+        <circle cx="9" cy="10" r="5.5" />
+        <path d="M13 14l3 3" />
+        <path d="M15 20h6m-2.5-2.5L21 20l-2.5 2.5" strokeLinejoin="round" />
+      </g>
     ),
   },
   eye: {

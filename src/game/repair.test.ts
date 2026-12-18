@@ -160,7 +160,11 @@ describe('repairSave：切り詰め', () => {
           ...BALANCE.party.skills,
           double: {
             ...BALANCE.party.skills.double,
-            tiers: [{ cooldown: 1 }, { cooldown: 1 }, { cooldown: 1 }] as const,
+            tiers: [
+              { cooldown: 1, uses: 1 },
+              { cooldown: 1, uses: 1 },
+              { cooldown: 1, uses: 1 },
+            ] as const,
           },
         },
       },

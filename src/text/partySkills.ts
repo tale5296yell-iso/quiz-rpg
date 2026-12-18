@@ -55,4 +55,33 @@ export const SKILL_BATTLE = {
   erabiboshiFromLabel: t('label', 'これを {替|か}える'),
   /** えらびぼし を押せない理由：今の候補に無いジャンル（問題のあるもの）が無い */
   reasonNoOtherGenre: t('label', 'ほかの ジャンルが ない'),
+  /**
+   * みとおし（M28 の D4）：敵の次の番。<target> は当たる子、<low>〜<high> は1匹が受ける量の幅（ゆれ）。
+   * <strong> は ためた後の強い攻撃なら「つよい 」、そうでなければ空
+   */
+  mitooshi: t(
+    'bubble',
+    'みとおし！ {次|つぎ}は <target>に <low>〜<high>の <strong>{攻撃|こうげき}',
+  ),
+  /** みとおし：全体攻撃（<low>〜<high> は1匹ずつの量） */
+  mitooshiSweep: t(
+    'bubble',
+    'みとおし！ {次|つぎ}は {全員|ぜんいん}に <low>〜<high>の <strong>{攻撃|こうげき}',
+  ),
+  /** みとおし：かばう の子が代わりに受ける（全体攻撃なら全員の分の合計） */
+  mitooshiCovered: t(
+    'bubble',
+    'みとおし！ {次|つぎ}は <target>が {代|か}わりに <low>〜<high> {受|う}ける',
+  ),
+  /** みとおし：まもりのたて で防げる */
+  mitooshiShielded: t('bubble', 'みとおし！ {次|つぎ}の {攻撃|こうげき}は たてで {防|ふせ}げる'),
+  /** みとおし：次は ちからを ためる（攻撃しない） */
+  mitooshiCharge: t(
+    'bubble',
+    'みとおし！ {次|つぎ}は {力|ちから}を ためる。{攻撃|こうげき}は して こない',
+  ),
+  /** みとおし：攻撃できる相手がいない（ふつうは出ない） */
+  mitooshiNone: t('bubble', 'みとおし！ {次|つぎ}は {攻撃|こうげき}して こない'),
+  /** みとおし：ためた後の強い攻撃のときに <strong> に入れる言葉 */
+  mitooshiStrong: t('label', 'つよい '),
 }

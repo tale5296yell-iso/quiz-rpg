@@ -19,6 +19,7 @@ import { companionSkillName, GENRE_TEXT } from '../../text/names.ts'
 import { SKILL_BATTLE } from '../../text/partySkills.ts'
 import { enduredIds } from '../view/battleView.ts'
 import { walkLineIndex } from '../view/fieldView.ts'
+import { mitooshiMessage } from '../view/mitooshiView.ts'
 
 /** cue の時点の仲間（顔の欄の HP と スキルの貯まり） */
 export type CueMember = RunState['members'][number]
@@ -75,6 +76,8 @@ export type CueKind =
   | 'koutai'
   // M27：えらびぼし（候補の1つを 選んだ ジャンルに替えた）
   | 'erabiboshi'
+  // M28：みとおし（敵の次の番を知らせた）
+  | 'mitooshi'
   | 'playerDefeated'
 
 /** 演出の効果（CSS のアニメーションに対応する） */
@@ -457,8 +460,8 @@ export function buildTimeline(prev: Save | null, next: Save, ctx: GameContext): 
           }),
           'flash',
         )
-        // いろりばた（M24 の D2）：起きた子と HP は、前後の状態から出す（イベントに欄を足さない）
-        if (event.skill === 'hearth') {
+        // いろりばた（M24 の D2）・おこす（M28 の D2）：起きた子と HP は、前後の状態から出す（イベントに欄を足さない）
+        if (event.skill === 'hearth' || event.skill === 'revive') {
           const revived = values.members.filter(
             (m) => m.hp === 0 && (after.find((a) => a.id === m.id)?.hp ?? 0) > 0,
           )
@@ -524,6 +527,9 @@ export function buildTimeline(prev: Save | null, next: Save, ctx: GameContext): 
             say(SKILL_BATTLE.koutai, { out: nameOf(event.out), in: nameOf(event.in) }),
             'flash',
           )
+        } else if (event.spell === 'mitooshi') {
+          // みとおし（M28 の D4）：敵の次の番（状態は変わらない）
+          push('mitooshi', mitooshiMessage(event, nameOf), 'flash')
         } else if (event.spell === 'erabiboshi') {
           // えらびぼし（M27 の D3）：替わった札は、再生の後の画面で見える
           push(

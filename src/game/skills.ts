@@ -3,6 +3,7 @@
 // 決まり：1匹1ターン1回（battle.skillUsers）。ため の枠は1つ。知恵比べでは使えない。気絶した子は使えない。
 
 import type { BattleState, GenreOption, RunState, Save } from '../data/saveSchema.ts'
+import { at } from './array.ts'
 import type { GameContext } from './context.ts'
 import { damageRange, enemyStats, isChargeTurn, isSweepTurn, sweepBase } from './enemy.ts'
 import {
@@ -13,7 +14,7 @@ import {
   isPassiveSkill,
 } from './party.ts'
 import { decideStars, resolveStars } from './questionPicker.ts'
-import { nextInt, type RngState } from './random.ts'
+import { nextInt, type RngState, shuffle } from './random.ts'
 import { isWeaknessKnown } from './save.ts'
 import { hasWaitingSpells } from './spells.ts'
 import { type CompanionSkillId, type GenreId, STARS, type Stars } from './types.ts'
@@ -76,6 +77,7 @@ export function skillStatus(save: Save, companionId: string, ctx: GameContext): 
     case 'starUp':
     case 'starRead':
     case 'persistDouble':
+    case 'steadyDouble':
     case 'harvest':
     case 'chain':
     case 'oonigiwai':
@@ -91,6 +93,12 @@ export function skillStatus(save: Save, companionId: string, ctx: GameContext): 
     case 'favoriteStar':
       if (!inSelect) return { usable: false, reason: 'phase' }
       return favoritePlan(save, run, battle, ctx) === null
+        ? { usable: false, reason: 'noEffect' }
+        : { usable: true }
+    case 'openBook':
+      // ひらくほん（M28 の D3）：入れ替えられる枠が無ければ押せない
+      if (!inSelect) return { usable: false, reason: 'phase' }
+      return openBookPlan(save, run, battle, ctx) === null
         ? { usable: false, reason: 'noEffect' }
         : { usable: true }
     case 'quickRead':
@@ -115,6 +123,7 @@ export function skillStatus(save: Save, companionId: string, ctx: GameContext): 
       return need === 'ok' ? { usable: true } : { usable: false, reason: need }
     }
     case 'hearth':
+    case 'revive':
       if (!inSelect && !inQuestion) return { usable: false, reason: 'phase' }
       return reviveTargets(run).length > 0
         ? { usable: true }
@@ -145,6 +154,19 @@ export function resetTargets(run: RunState, by: string, ctx: GameContext): strin
 /** いろりばた で起こす子（気絶している子。顔ぶれの順。M24 の D2） */
 export function reviveTargets(run: RunState): string[] {
   return run.members.filter(isFainted).map((m) => m.id)
+}
+
+/**
+ * おこす で起こす子（M28 の D2・Q3）：気絶している子のうち、最大HP の いちばん高い子。同じなら顔ぶれの並びの先。
+ * いなければ null。選ぶ画面は作らない（子どもが迷わない）
+ */
+export function reviveTarget(save: Save, run: RunState, ctx: GameContext): string | null {
+  let best: { id: string; maxHp: number } | null = null
+  for (const id of reviveTargets(run)) {
+    const maxHp = companionInfo(save, id, ctx)?.maxHp ?? 0
+    if (best === null || maxHp > best.maxHp) best = { id, maxHp }
+  }
+  return best?.id ?? null
 }
 
 /** れんけい：今の ジャンルの候補の どれかに、得意が合う 気絶していない仲間がいる（M24 の実装レビュー） */
@@ -275,6 +297,7 @@ export function applyFavoriteCall(
   starBoost: number,
   replaceBoost: number,
   ctx: GameContext,
+  slots = 1,
 ): [GenreOption[], RngState] | null {
   const plan = favoritePlan(save, run, battle, ctx)
   if (plan === null) return null
@@ -291,23 +314,94 @@ export function applyFavoriteCall(
     }
     return [options, state]
   }
-  const [slotIndex, r1] = nextInt(state, 0, plan.targets.length - 1)
-  const [genreIndex, r2] = nextInt(r1, 0, plan.genres.length - 1)
-  state = r2
-  const slot = plan.targets[slotIndex]
-  const genre = plan.genres[genreIndex]
-  if (slot === undefined || genre === undefined) return null
-  const boostOnReplace = replaceBoost > 0
-  const preview = ctx.balance.starPreview || boostOnReplace
-  if (!preview) {
-    options[slot] = { genre }
-    return [options, state]
+  // 入れ替える枠の数（とくいよび の段4 は 2。M28 の D2）。枠もジャンルも重ねない
+  const targets = [...plan.targets]
+  const genres = [...plan.genres]
+  const count = Math.min(slots, targets.length, genres.length)
+  for (let k = 0; k < count; k++) {
+    const [slotIndex, r1] = nextInt(state, 0, targets.length - 1)
+    const [genreIndex, r2] = nextInt(r1, 0, genres.length - 1)
+    state = r2
+    const slot = targets[slotIndex]
+    const genre = genres[genreIndex]
+    if (slot === undefined || genre === undefined) return null
+    targets.splice(slotIndex, 1)
+    genres.splice(genreIndex, 1)
+    const [option, r3] = replacedOption(state, genre, replaceBoost, save, run, battle, ctx)
+    state = r3
+    options[slot] = option
   }
-  const [stars, r3] = optionStars(state, { genre }, save, run, battle, ctx)
-  state = r3
-  options[slot] = {
-    genre,
-    stars: boostOnReplace ? boostedStars(genre, stars, replaceBoost, save, run, ctx) : stars,
+  return [options, state]
+}
+
+/** 得意に入れ替えた枠（boost が 0 より大きければ★を足す。★の先出しが無く、足さないなら★は持たせない） */
+function replacedOption(
+  rng: RngState,
+  genre: GenreId,
+  boost: number,
+  save: Save,
+  run: RunState,
+  battle: BattleState,
+  ctx: GameContext,
+): [GenreOption, RngState] {
+  const boostOnReplace = boost > 0
+  if (!ctx.balance.starPreview && !boostOnReplace) return [{ genre }, rng]
+  const [stars, next] = optionStars(rng, { genre }, save, run, battle, ctx)
+  return [
+    { genre, stars: boostOnReplace ? boostedStars(genre, stars, boost, save, run, ctx) : stars },
+    next,
+  ]
+}
+
+/**
+ * ひらくほん（ショカン。M28 の D3）で入れ替える枠と、入れ替え先のジャンル（効き目がなければ null）。
+ * 枠：つれている子（気絶していない）の得意でない候補。分かっている敵の弱点の枠は入れ替えない（design.md 4.16）。
+ * ジャンル：得意のうち、問題があって、まだ候補に無い物（同じジャンルを重ねない。favoritePlan と同じ確かめ）
+ */
+export function openBookPlan(
+  save: Save,
+  run: RunState,
+  battle: BattleState,
+  ctx: GameContext,
+): { readonly targets: readonly number[]; readonly genres: readonly GenreId[] } | null {
+  const favorites = activeFavorites(run.members, ctx).filter((g) =>
+    ctx.index.availableGenres.includes(g),
+  )
+  const options = battle.genreOptions
+  const monster = ctx.index.monsterById.get(battle.monsterId)
+  const weakness =
+    monster !== undefined && isWeaknessKnown(save, monster.id) ? monster.weakness : null
+  const targets = options.flatMap((o, index) =>
+    favorites.includes(o.genre) || o.genre === weakness ? [] : [index],
+  )
+  const genres = favorites.filter((g) => !options.some((o) => o.genre === g))
+  return targets.length === 0 || genres.length === 0 ? null : { targets, genres }
+}
+
+/**
+ * ひらくほん の効き目：入れ替えられる分だけ（枠とジャンルの少ない方の数）、得意のジャンルに替え、その★を ＋starBoost。
+ * 得意のジャンルが枠より少なければ、どの枠を替えるかは乱数で選ぶ
+ */
+export function applyOpenBook(
+  rng: RngState,
+  save: Save,
+  run: RunState,
+  battle: BattleState,
+  starBoost: number,
+  ctx: GameContext,
+): [GenreOption[], RngState] | null {
+  const plan = openBookPlan(save, run, battle, ctx)
+  if (plan === null) return null
+  const [slots, r1] = shuffle(rng, plan.targets)
+  const [genres, r2] = shuffle(r1, plan.genres)
+  let state = r2
+  const options = [...battle.genreOptions]
+  const count = Math.min(slots.length, genres.length)
+  for (let k = 0; k < count; k++) {
+    const slot = at(slots, k)
+    const [option, next] = replacedOption(state, at(genres, k), starBoost, save, run, battle, ctx)
+    state = next
+    options[slot] = option
   }
   return [options, state]
 }

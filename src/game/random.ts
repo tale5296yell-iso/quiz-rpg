@@ -85,3 +85,19 @@ export function sample<T>(state: RngState, items: readonly T[], count: number): 
   const [shuffled, next] = shuffle(state, items)
   return [shuffled.slice(0, count), next]
 }
+
+/** FNV-1a（32ビット）の始めの値と掛ける数（決まった数。seedFromText だけが使う） */
+const FNV_OFFSET_BASIS = 0x811c9dc5
+const FNV_PRIME = 0x01000193
+
+/**
+ * 文字列から乱数の状態を作る（同じ文字列なら いつも同じ状態）。保存の状態に欄を足さずに、
+ * 先に見せた予告と同じ結果にしたい所（敵のねらう仲間。M28 の D4 の みとおし）で使う
+ */
+export function seedFromText(text: string): RngState {
+  let hash = FNV_OFFSET_BASIS
+  for (let i = 0; i < text.length; i++) {
+    hash = Math.imul(hash ^ text.charCodeAt(i), FNV_PRIME)
+  }
+  return hash >>> 0
+}

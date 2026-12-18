@@ -159,6 +159,15 @@ export const SPELL_TEXT: Readonly<
       '{選|えら}べる ジャンルの 1つを {好|す}きな ジャンルに {替|か}える。★は そのまま',
     ),
   },
+  // みとおし（M28 の Q1・D4。ショカンに勝つと覚える。「本の 先を 読むように、相手の 次を 読め」）
+  mitooshi: {
+    name: t('half', 'みとおし'),
+    when: t('label', '{答|こた}える {前|まえ}'),
+    learned: t(
+      'note',
+      '{敵|てき}の {次|つぎ}の {攻撃|こうげき}が だれに どれくらい {来|く}るかが {分|わ}かる',
+    ),
+  },
   mamorinotate: {
     name: t('half', 'まもりのたて'),
     when: t('label', 'ジャンルを {選|えら}ぶ とき'),
@@ -189,9 +198,9 @@ export const COMPANION_SKILL_TEXT: Readonly<
       readonly evolvedName: TextEntry
       readonly note: TextEntry
       /** 段で効き目の数が変わる スキルの、その段から上の説明（なければ note のまま。M24 の D3） */
-      readonly tierNotes?: Readonly<Partial<Record<2 | 3, TextEntry>>>
+      readonly tierNotes?: Readonly<Partial<Record<SkillTierKey, TextEntry>>>
       /** 段3 の子が進化したときの名前（名前に数が入っている型だけ。なければ evolvedName。M24） */
-      readonly evolvedNameByTier?: Readonly<Partial<Record<3, TextEntry>>>
+      readonly evolvedNameByTier?: Readonly<Partial<Record<SkillTierKey, TextEntry>>>
       readonly faster?: true
     }
   >
@@ -203,11 +212,21 @@ export const COMPANION_SKILL_TEXT: Readonly<
       'note',
       '{次|つぎ}の {問題|もんだい}に {正解|せいかい}すると ダメージが 2{倍|ばい}に なる',
     ),
+    // 段4（ランク3 の子が進化）は 2回の正解まで（M28 の D2）
+    tierNotes: {
+      4: t(
+        'note',
+        '{次|つぎ}の 2{問|もん}は {正解|せいかい}すると ダメージが 2{倍|ばい}に なる。{間違|まちが}えると {消|き}える',
+      ),
+    },
   },
   starUp: {
     name: t('half', 'ほしあげ'),
     evolvedName: t('half', '2{回|かい} ほしあげ'),
-    evolvedNameByTier: { 3: t('half', '3{回|かい} ほしあげ') },
+    evolvedNameByTier: {
+      3: t('half', '3{回|かい} ほしあげ'),
+      4: t('half', '4{回|かい} ほしあげ'),
+    },
     note: t(
       'note',
       '{次|つぎ}の {問題|もんだい}に {正解|せいかい}すると ダメージが ★1つ{分|ぶん} {増|ふ}える',
@@ -220,6 +239,10 @@ export const COMPANION_SKILL_TEXT: Readonly<
       3: t(
         'note',
         '{次|つぎ}の 3{問|もん}は {正解|せいかい}すると ダメージが ★1つ{分|ぶん} {増|ふ}える。{間違|まちが}えると {消|き}える',
+      ),
+      4: t(
+        'note',
+        '{次|つぎ}の 4{問|もん}は {正解|せいかい}すると ダメージが ★1つ{分|ぶん} {増|ふ}える。{間違|まちが}えると {消|き}える',
       ),
     },
   },
@@ -236,6 +259,11 @@ export const COMPANION_SKILL_TEXT: Readonly<
         'note',
         '{選|えら}べる ジャンルの 1つを {仲間|なかま}の {得意|とくい}ジャンルに {変|か}えて ★も 1つ {増|ふ}やす。もう あれば ★を 1つ {増|ふ}やす',
       ),
+      // 段4（ランク3 の子が進化）は 2つの枠を入れ替える（M28 の D2）
+      4: t(
+        'note',
+        '{選|えら}べる ジャンルの 2つを {仲間|なかま}の {得意|とくい}ジャンルに {変|か}えて ★も 1つずつ {増|ふ}やす。もう あれば ★を 1つ {増|ふ}やす',
+      ),
     },
   },
   quickRead: {
@@ -250,12 +278,16 @@ export const COMPANION_SKILL_TEXT: Readonly<
         'note',
         'プレイヤーの スキル {全部|ぜんぶ}の クールタイムを 3{回分|かいぶん} {減|へ}らす',
       ),
+      4: t(
+        'note',
+        'プレイヤーの スキル {全部|ぜんぶ}の クールタイムを 4{回分|かいぶん} {減|へ}らす',
+      ),
     },
   },
   cover: {
     name: t('half', 'かばう'),
     evolvedName: t('half', '2{回|かい} かばう'),
-    evolvedNameByTier: { 3: t('half', '3{回|かい} かばう') },
+    evolvedNameByTier: { 3: t('half', '3{回|かい} かばう'), 4: t('half', '4{回|かい} かばう') },
     // 全体攻撃では みんなの分を まとめて受ける（いその決定 2026-12-11。画面にも書く。実装レビュー（GD）の必須2）
     note: t(
       'note',
@@ -269,6 +301,10 @@ export const COMPANION_SKILL_TEXT: Readonly<
       3: t(
         'note',
         '{敵|てき}の {攻撃|こうげき}を 3{回|かい} {代|か}わりに {受|う}ける。{全体攻撃|ぜんたいこうげき}は {全員|ぜんいん}の {分|ぶん}を 1{匹|ぴき}で {受|う}ける',
+      ),
+      4: t(
+        'note',
+        '{敵|てき}の {攻撃|こうげき}を 4{回|かい} {代|か}わりに {受|う}ける。{全体攻撃|ぜんたいこうげき}は {全員|ぜんいん}の {分|ぶん}を 1{匹|ぴき}で {受|う}ける',
       ),
     },
   },
@@ -326,6 +362,10 @@ export const COMPANION_SKILL_TEXT: Readonly<
       3: t(
         'note',
         '{次|つぎ}の {問題|もんだい}に {正解|せいかい}すると {全員|ぜんいん}の ダメージが {増|ふ}える。{増|ふ}えるのは その ジャンルが {得意|とくい}な {仲間|なかま}の {数|かず}（3まで）',
+      ),
+      4: t(
+        'note',
+        '{次|つぎ}の {問題|もんだい}に {正解|せいかい}すると {全員|ぜんいん}の ダメージが {増|ふ}える。{増|ふ}えるのは その ジャンルが {得意|とくい}な {仲間|なかま}の {数|かず}（4まで）',
       ),
     },
   },
@@ -394,6 +434,46 @@ export const COMPANION_SKILL_TEXT: Readonly<
       ),
     },
   },
+  // まけない2ばい（ランク3。M28 の D2）。段3 が いちばん下、段4 で 2回の正解まで
+  steadyDouble: {
+    name: t('half', 'まけない2ばい'),
+    evolvedName: t('half', 'もっと まけない2ばい'),
+    note: t(
+      'note',
+      '{次|つぎ}に {正解|せいかい}すると ダメージが 2{倍|ばい}に なる。{間違|まちが}えても {効果|こうか}は {消|き}えない',
+    ),
+    tierNotes: {
+      4: t(
+        'note',
+        '2{回|かい} {正解|せいかい}するまで ダメージが 2{倍|ばい}に なる。{間違|まちが}えても {効果|こうか}は {消|き}えない',
+      ),
+    },
+  },
+  // おこす（ランク3。M28 の D2・Q3）。起こすのは HP の いちばん多い子（同じなら並びの先）
+  revive: {
+    name: t('half', 'おこす'),
+    evolvedName: t('half', 'たっぷり おこす'),
+    note: t(
+      'note',
+      '{気絶|きぜつ}した {仲間|なかま} 1{匹|ぴき}を HP {半分|はんぶん}で {起|お}こす。HPの いちばん {多|おお}い {仲間|なかま}から',
+    ),
+    tierNotes: {
+      4: t(
+        'note',
+        '{気絶|きぜつ}した {仲間|なかま} 1{匹|ぴき}を HP {満|まん}タンで {起|お}こす。HPの いちばん {多|おお}い {仲間|なかま}から',
+      ),
+    },
+  },
+  // ひらくほん（ショカン。M28 の D3）。進化は クールタイム −1 だけ（faster）
+  openBook: {
+    name: t('half', 'ひらくほん'),
+    evolvedName: t('half', '{大|おお}いなる ひらくほん'),
+    faster: true,
+    note: t(
+      'note',
+      '{選|えら}べる ジャンルを {全部|ぜんぶ} {仲間|なかま}の {得意|とくい}ジャンルに {変|か}えて ★も 1つずつ {増|ふ}やす。{分|わ}かって いる {弱点|じゃくてん}は {変|か}えない',
+    ),
+  },
   shards: {
     name: t('half', 'かけらあつめ'),
     evolvedName: t('half', 'たっぷり かけらあつめ'),
@@ -428,12 +508,24 @@ export function companionSkillName(
 ): TextEntry {
   const text = COMPANION_SKILL_TEXT[skill]
   if (!evolved) return text.name
-  return (tier >= 3 ? text.evolvedNameByTier?.[3] : undefined) ?? text.evolvedName
+  return byTier(text.evolvedNameByTier, tier) ?? text.evolvedName
+}
+
+/** 段ごとの文の鍵（段2〜4。ランク3 の子が進化すると段4。M28 の D2） */
+type SkillTierKey = 2 | 3 | 4
+const SKILL_TIER_KEYS: readonly SkillTierKey[] = [4, 3, 2]
+
+/** 段 tier 以下で、いちばん上の段の文（無ければ undefined） */
+function byTier(
+  entries: Readonly<Partial<Record<SkillTierKey, TextEntry>>> | undefined,
+  tier: number,
+): TextEntry | undefined {
+  const key = SKILL_TIER_KEYS.find((k) => k <= tier && entries?.[k] !== undefined)
+  return key === undefined ? undefined : entries?.[key]
 }
 
 /** 仲間の スキルの説明（段で数が変わるものは、その段の説明。M24 の D3） */
 export function companionSkillNote(skill: CompanionSkillId, tier: number): TextEntry {
   const text = COMPANION_SKILL_TEXT[skill]
-  const notes = text.tierNotes
-  return (tier >= 3 ? notes?.[3] : undefined) ?? (tier >= 2 ? notes?.[2] : undefined) ?? text.note
+  return byTier(text.tierNotes, tier) ?? text.note
 }

@@ -200,17 +200,26 @@ describe('ランク（M24 の D3）', () => {
   })
 })
 
+/**
+ * 今のコンテンツで届く いちばん上の段（ランク3〔エリア9〜12〕の子が進化した段4。M28 の D2）。
+ * ランク4 のエリアを足す回で 5 にする
+ */
+const MAX_REACHABLE_TIER = 4
+
 describe('スキルの段の表（M24 の D3・計画レビュー G1）', () => {
   it('段1・段2 は M23 までの値と同じ（ランク1 の子の値は1つも変わらない）', () => {
-    expect(skills.double.tiers.slice(0, 2)).toEqual([{ cooldown: 4 }, { cooldown: 3 }])
+    expect(skills.double.tiers.slice(0, 2)).toEqual([
+      { cooldown: 4, uses: 1 },
+      { cooldown: 3, uses: 1 },
+    ])
     expect(skills.double.power).toBe(2)
     expect(skills.starUp.tiers.slice(0, 2)).toEqual([
       { cooldown: 3, uses: 1 },
       { cooldown: 3, uses: 2 },
     ])
     expect(skills.favoriteCall.tiers.slice(0, 2)).toEqual([
-      { cooldown: 3, replaceBoost: 0 },
-      { cooldown: 2, replaceBoost: 0 },
+      { cooldown: 3, replaceBoost: 0, slots: 1 },
+      { cooldown: 2, replaceBoost: 0, slots: 1 },
     ])
     expect(skills.quickRead.tiers.slice(0, 2)).toEqual([
       { cooldown: 4, amount: 2 },
@@ -229,10 +238,11 @@ describe('スキルの段の表（M24 の D3・計画レビュー G1）', () => 
     }
   })
 
-  it('段が1つ上がるたびに、数字が必ず1つ以上変わる（どの型も）', () => {
+  it('段が1つ上がるたびに、数字が必ず1つ以上変わる（どの型も。今ある いちばん上のランク ＋ 進化の段まで）', () => {
+    // 書いてある段の数ではなく、届く段まで確かめる（段4 を書き忘れて最後の値に落ちても通らないように。M28 の計画レビュー E3）
     for (const skill of TIERED_SKILL_IDS) {
-      const { fromTier, tiers } = skills[skill]
-      for (let tier = fromTier + 1; tier < fromTier + tiers.length; tier++) {
+      const { fromTier } = skills[skill]
+      for (let tier = fromTier + 1; tier <= MAX_REACHABLE_TIER; tier++) {
         expect(tierValue(skills[skill], tier), `${skill} 段${tier}`).not.toEqual(
           tierValue(skills[skill], tier - 1),
         )

@@ -250,6 +250,7 @@ export function shieldAdvised(save: Save, ctx: GameContext): boolean {
  * サービス もんだい は ジャンル選択のときだけ（M25 の D3）。
  * こうたい は ジャンル選択のときだけ。ステージの run（修行でない）で、来られる子がいるとき（M26 の D3）。
  * えらびぼし は ジャンル選択のときだけ。ステージの run で、今の候補に無いジャンル（問題のあるもの）があるとき（M27 の D3）
+ * みとおし は ジャンル選択か出題中（答える前）。戦える子がいるとき（M28 の D4）
  */
 export function canCast(save: Save, spell: SpellId, ctx: GameContext): boolean {
   const run = save.run
@@ -305,6 +306,12 @@ export function canCast(save: Save, spell: SpellId, ctx: GameContext): boolean {
       return inSelect && run.members.length > 0 && koutaiCandidates(save, ctx).length > 0
     case 'erabiboshi':
       return inSelect && battle.genreOptions.length > 0 && erabiboshiGenres(save, ctx).length > 0
+    case 'mitooshi':
+      // ジャンル選択か出題中（答える前）。だれか戦える子がいるとき（M28 の D4）
+      return (
+        (inSelect || (inQuestion && battle.current?.answered === null)) &&
+        run.members.some((m) => m.hp > 0)
+      )
   }
 }
 
@@ -327,6 +334,7 @@ export function spellAvailability(save: Save, ctx: GameContext): Record<SpellId,
     saabisu: entry('saabisu'),
     koutai: entry('koutai'),
     erabiboshi: entry('erabiboshi'),
+    mitooshi: entry('mitooshi'),
   }
 }
 

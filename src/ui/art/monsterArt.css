@@ -51,6 +51,10 @@
   transform-origin: 50% 100%;
   animation: monster-breathe 2.4s ease-in-out infinite;
 }
+/* ゆっくり息をする（art.json の calm。伏せたテンモン。M27）：横に広げず、胸が少しふくらむだけ。止める設定は下の data-still が勝つ */
+.monster-art[data-calm] .monster-art-pic {
+  animation: monster-breathe-calm 4.6s ease-in-out infinite;
+}
 
 .monster-art-pic img {
   position: absolute;
@@ -142,6 +146,12 @@
 @keyframes monster-breathe {
   50% {
     transform: scale(1.03, 0.97);
+  }
+}
+
+@keyframes monster-breathe-calm {
+  50% {
+    transform: scale(1, 1.012);
   }
 }
 
@@ -249,6 +259,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .monster-art-pic,
+  .monster-art[data-calm] .monster-art-pic,
   .monster-art-pic img,
   .monster-art-flash,
   .monster-art[data-pose] .monster-art-frame,

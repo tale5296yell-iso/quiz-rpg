@@ -866,6 +866,7 @@
     },
     "tenmon": {
       "aspect": 1.0309,
+      "calm": true,
       "eyes": {
         "x": 0.375,
         "y": 0.25,

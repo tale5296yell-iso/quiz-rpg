@@ -85,6 +85,7 @@ export function MonsterArt({
     <span
       className={`monster-art ${className}`}
       data-still={still || defeatedFace !== null ? '' : undefined}
+      data-calm={view.calm ? '' : undefined}
       data-pose={poseAttr}
       data-face={defeatedFace !== null ? 'defeated' : undefined}
       role="img"

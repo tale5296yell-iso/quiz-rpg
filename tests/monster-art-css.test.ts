@@ -58,7 +58,7 @@ function reducedBlock(source: string): string {
 describe('monsterArt.css', () => {
   const css = FILES.monsterArt
 
-  it('待機の動き（呼吸・まばたき・腕）と構え（登場・被弾・攻撃・倒れる）の @keyframes がある', () => {
+  it('待機の動き（呼吸・ゆっくりの呼吸・まばたき・腕）と構え（登場・被弾・攻撃・倒れる）の @keyframes がある', () => {
     expect(
       keyframes(css)
         .map((f) => f.name)
@@ -69,6 +69,7 @@ describe('monsterArt.css', () => {
       'monster-arm-r',
       'monster-blink',
       'monster-breathe',
+      'monster-breathe-calm',
       'monster-down',
       'monster-fade',
       'monster-flash',

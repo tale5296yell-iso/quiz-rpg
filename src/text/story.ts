@@ -3675,7 +3675,7 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
         {
           ...by(
             'tsukinowa',
-            'ぬしさまは、この {坂|さか}を {登|のぼ}った {先|さき}の、{丸屋根|まるやね}の {中|なか}に いるよ。',
+            'ぬしさまは、あの {丸屋根|まるやね}の {中|なか}に いるよ。',
           ),
           quietly: true,
         },

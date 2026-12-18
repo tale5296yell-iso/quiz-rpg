@@ -1131,7 +1131,7 @@
           "miastar-observatory",
           "tsukiboe-observatory"
         ],
-        "fields": ["factory-field-1"],
+        "fields": ["observatory-field-1"],
         "guide": { "relaxed": 22, "normal": 22, "challenge": 23 },
         "missions": [
           {
@@ -1157,7 +1157,7 @@
           "tsukiboe-observatory",
           "yumebaku-observatory"
         ],
-        "fields": ["factory-field-1", "factory-field-2"],
+        "fields": ["observatory-field-1", "observatory-field-2"],
         "guide": { "relaxed": 22, "normal": 22, "challenge": 23 },
         "missions": [
           {
@@ -1183,7 +1183,7 @@
           "yumebaku-observatory",
           "ringupen-observatory"
         ],
-        "fields": ["factory-field-2"],
+        "fields": ["observatory-field-2"],
         "guide": { "relaxed": 22, "normal": 23, "challenge": 23 },
         "missions": [
           {
@@ -1209,7 +1209,7 @@
           "ringupen-observatory",
           "hoshiuma-observatory"
         ],
-        "fields": ["factory-field-3"],
+        "fields": ["observatory-field-3"],
         "guide": { "relaxed": 22, "normal": 23, "challenge": 23 },
         "missions": [
           {
@@ -1236,7 +1236,7 @@
           "hoshiuma-observatory",
           "hoshikujaku-observatory"
         ],
-        "fields": ["factory-field-3"],
+        "fields": ["observatory-field-3"],
         "guide": { "relaxed": 23, "normal": 23, "challenge": 24 },
         "missions": [
           {
@@ -1261,7 +1261,7 @@
           "hoshikujaku-observatory",
           "tsukinowa-observatory"
         ],
-        "fields": ["factory-field-4"],
+        "fields": ["observatory-field-4"],
         "guide": { "relaxed": 23, "normal": 24, "challenge": 25 },
         "missions": [
           {
@@ -1283,7 +1283,8 @@
     "rareMonsterId": "nagarerisu-observatory",
     "trainingMonsterIds": ["training1-observatory", "training2-observatory", "training3-observatory"],
     "art": {
-      "boss": "observatory-lair"
+      "boss": "observatory-lair",
+      "sheet": "sheet-observatory"
     }
   }
 ]

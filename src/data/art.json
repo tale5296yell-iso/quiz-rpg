@@ -1950,6 +1950,30 @@
       "aspect": 0.75,
       "focusY": 0.4
     },
+    "observatory-field-1": {
+      "kind": "field",
+      "aspect": 0.5625,
+      "vanish": [0.47, 0.495],
+      "encounter": [0.52, 0.62]
+    },
+    "observatory-field-2": {
+      "kind": "field",
+      "aspect": 0.5625,
+      "vanish": [0.49, 0.51],
+      "encounter": [0.5, 0.62]
+    },
+    "observatory-field-3": {
+      "kind": "field",
+      "aspect": 0.5625,
+      "vanish": [0.5, 0.515],
+      "encounter": [0.5, 0.62]
+    },
+    "observatory-field-4": {
+      "kind": "field",
+      "aspect": 0.5625,
+      "vanish": [0.51, 0.53],
+      "encounter": [0.5, 0.64]
+    },
     "factory-field-1": {
       "kind": "field",
       "aspect": 0.5629,
@@ -1977,6 +2001,10 @@
     "sheet-factory": {
       "kind": "sheet",
       "aspect": 2.0725
+    },
+    "sheet-observatory": {
+      "kind": "sheet",
+      "aspect": 2.0067
     },
     "festival-field-1": {
       "kind": "field",

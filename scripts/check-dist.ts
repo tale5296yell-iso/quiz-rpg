@@ -14,7 +14,12 @@ import {
 } from './lib/check-dist.ts'
 import { isDirectRun } from './lib/cli.ts'
 import { PATHS } from './lib/paths.ts'
-import { PWA_MANIFEST_FILE, PWA_SW_FILE } from './lib/pwa-files.ts'
+import {
+  DEFERRED_MONSTER_BASENAMES,
+  deferredMonsterAreaOf,
+  PWA_MANIFEST_FILE,
+  PWA_SW_FILE,
+} from './lib/pwa-files.ts'
 
 const root = resolve(import.meta.dirname, '..')
 const distDir = join(root, 'dist')
@@ -75,6 +80,7 @@ function main(): number {
         statSync(path).size,
       ]),
     ),
+    monsters: { basenames: DEFERRED_MONSTER_BASENAMES, areaOf: deferredMonsterAreaOf },
   }
   const fixtureMarkers = firstQuestionTexts(fixturesDir)
   if (fixtureMarkers.length === 0) {

@@ -3,6 +3,7 @@ import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import {
   MAX_AREA_BACKDROP_BYTES,
+  MAX_AREA_MONSTER_BYTES,
   MAX_IMAGE_BYTES,
   MAX_MAP_TILE_BYTES,
   MAX_MEDIA_TOTAL_BYTES,
@@ -10,6 +11,8 @@ import {
 } from './lib/art-limits.ts'
 import {
   areaBackdropRoute,
+  areaMonsterRoute,
+  cacheMaxEntries,
   checkDist,
   checkPwa,
   containsText,
@@ -28,9 +31,15 @@ import {
 import {
   AREA_BACKDROPS_CACHE,
   AREA_BACKDROPS_MAX_ENTRIES,
+  AREA_MONSTERS_CACHE,
+  AREA_MONSTERS_MAX_ENTRIES,
   DEFERRED_BACKDROP_AREA_IDS,
   DEFERRED_BACKDROP_URL,
+  DEFERRED_MONSTER_BASENAMES,
+  DEFERRED_MONSTER_GLOBS,
+  DEFERRED_MONSTER_URL,
   deferredBackdropArea,
+  deferredMonsterArea,
   isPrecacheExempt,
   MAX_PWA_ICON_BYTES,
 } from './lib/pwa-files.ts'
@@ -470,5 +479,161 @@ describe('先に保存しないエリアの背景（M25 の D5）', () => {
     // 洞窟の背景は3枚（3倍の量）なので上限を越える。雪山の村は1枚（1バイト）なので越えない
     expect(big).toContain('cave の背景の合計が')
     expect(big).not.toContain('snow の背景の合計が')
+  })
+})
+
+describe('先に保存しないモンスターの絵（M28 の前の案B）', () => {
+  const precache = (urls: readonly string[]) =>
+    `precacheAndRoute([${urls.map((u) => `{url:"${u}",revision:null}`).join(',')}],{})`
+  const basenames = ['eigon', 'eigon-blink', 'taki']
+  const areaOf = (base: string) => (base.startsWith('eigon') ? 'cave' : 'ruins')
+  const monsters = { basenames, areaOf }
+  const routeOf = (maxEntries: number) =>
+    `s.registerRoute(/\\/assets\\/(?:eigon|eigon-blink|taki)-[\\w-]{8}\\.webp$/,new s.CacheFirst({cacheName:"${AREA_MONSTERS_CACHE}",plugins:[new s.ExpirationPlugin({maxEntries:${maxEntries}})]}),"GET")`
+  const icons = ['pwa-192.png', 'pwa-512.png', 'maskable-512.png', 'apple-touch-icon.png']
+  const served = [
+    'index.html',
+    'manifest.webmanifest',
+    'assets/index-a1.js',
+    'assets/kinokon-8UkieRjj.webp',
+    'assets/training1-AbCdEfGh.webp',
+    // 名前の頭が同じでも、別の絵は外さない
+    'assets/eigonx-AbCdEfGh.webp',
+    'assets/eigon-blinky-AbCdEfGh.webp',
+    ...icons,
+  ]
+  const deferred = [
+    'assets/eigon-AbCdEfGh.webp',
+    'assets/eigon-blink-Ab_d-fGh.webp',
+    'assets/taki-AbCdEfGh.webp',
+  ]
+  const allFiles = [...served, ...deferred, 'sw.js']
+  const sw = `${precache(served)};${routeOf(6)}`
+
+  it('外した絵が先に保存になく、area-monsters の決まりに当たれば、エラーなし', () => {
+    const report = checkPwa({ swContent: sw, hasManifest: true, allFiles, monsters })
+    expect(report.errors).toEqual([])
+    expect(areaMonsterRoute(sw)?.test('/assets/taki-AbCdEfGh.webp')).toBe(true)
+    expect(cacheMaxEntries(sw, AREA_MONSTERS_CACHE)).toBe(6)
+  })
+
+  it('外す絵が先に保存に入っている・名前の頭が同じ別の絵が先に保存に無ければエラー', () => {
+    const inside = checkPwa({
+      swContent: `${precache([...served, 'assets/taki-AbCdEfGh.webp'])};${routeOf(6)}`,
+      hasManifest: true,
+      allFiles,
+      monsters,
+    }).errors.join('\n')
+    expect(inside).toContain('assets/taki-AbCdEfGh.webp が先に保存の一覧に入っています')
+    const missing = checkPwa({
+      swContent: `${precache(served.filter((f) => !f.startsWith('assets/eigonx')))};${routeOf(6)}`,
+      hasManifest: true,
+      allFiles,
+      monsters,
+    }).errors.join('\n')
+    expect(missing).toContain('assets/eigonx-AbCdEfGh.webp が先に保存の一覧にありません')
+  })
+
+  it('決まりが無い・戻したのに決まりが残る・maxEntries が足りなければエラー', () => {
+    const none = checkPwa({ swContent: precache(served), hasManifest: true, allFiles, monsters })
+    expect(none.errors.join('\n')).toContain(`${AREA_MONSTERS_CACHE}）がありません`)
+    const small = checkPwa({
+      swContent: `${precache(served)};${routeOf(5)}`,
+      hasManifest: true,
+      allFiles,
+      monsters,
+    })
+    expect(small.errors.join('\n')).toContain('maxEntries（5）')
+    // 戻したとき（外す一覧が空）：全件が先に保存にあり、ルートは無い
+    const all = [...served, ...deferred]
+    const back = { basenames: [], areaOf }
+    expect(
+      checkPwa({ swContent: precache(all), hasManifest: true, allFiles, monsters: back }).errors,
+    ).toEqual([])
+    expect(
+      checkPwa({
+        swContent: `${precache(all)};${routeOf(6)}`,
+        hasManifest: true,
+        allFiles,
+        monsters: back,
+      }).errors.join('\n'),
+    ).toContain('外すモンスターの絵が無いのに')
+  })
+
+  it('外す各ファイルは dist にちょうど1件（ハッシュの長さが変われば、漏れずに落ちる）', () => {
+    const odd = allFiles
+      .filter((f) => f !== 'assets/taki-AbCdEfGh.webp')
+      .concat('assets/taki-AbCdEfGhI.webp')
+    const text = checkPwa({
+      swContent: sw,
+      hasManifest: true,
+      allFiles: odd,
+      monsters,
+    }).errors.join('\n')
+    expect(text).toContain('taki が dist に 0 件')
+    expect(text).toContain('assets/taki-AbCdEfGhI.webp が先に保存の一覧にありません')
+  })
+
+  it('1エリアのモンスターの絵の上限', () => {
+    const bytes = Object.fromEntries(
+      allFiles.map((f) => [f, f.startsWith('assets/eigon-') ? MAX_AREA_MONSTER_BYTES : 1]),
+    )
+    const report = checkPwa({ swContent: sw, hasManifest: true, allFiles, bytes, monsters })
+    const text = report.errors.join('\n')
+    // 洞窟は2枚（上限の2倍）で越える。遺跡は1枚（1バイト）で越えない
+    expect(text).toContain('cave のモンスターの絵の合計が')
+    expect(text).not.toContain('ruins のモンスターの絵の合計が')
+    expect(report.notes.join('\n')).toContain('先に保存しないモンスターの絵 3 個')
+  })
+
+  it('本番のデータ：森の子・修行の子の絵は外さず、森より後のぬしの絵は外す（共有の関数を使わずに並べて確かめる。E3）', () => {
+    const read = (name: string): unknown =>
+      JSON.parse(readFileSync(resolve(import.meta.dirname, `../src/data/${name}`), 'utf8'))
+    type RawArea = {
+      id: string
+      order: number
+      bossId?: string
+      rareMonsterId?: string
+      tutorialMonsterId?: string
+      trainingMonsterIds?: string[]
+      stages: { monsterIds?: string[] }[]
+    }
+    const areas = read('areas.json') as RawArea[]
+    const monsterList = read('monsters.json') as { id: string; art: { image?: string } }[]
+    const imageOf = new Map(monsterList.map((m) => [m.id, m.art.image]))
+    const sorted = [...areas].sort((a, b) => a.order - b.order)
+    const [forest, ...later] = sorted
+    expect(forest?.id).toBe('forest')
+    const idsOf = (a: RawArea) => [
+      ...a.stages.flatMap((s) => s.monsterIds ?? []),
+      ...(a.bossId === undefined ? [] : [a.bossId]),
+      ...(a.rareMonsterId === undefined ? [] : [a.rareMonsterId]),
+      ...(a.tutorialMonsterId === undefined ? [] : [a.tutorialMonsterId]),
+    ]
+    const keepIds = [
+      ...(forest === undefined ? [] : idsOf(forest)),
+      ...sorted.flatMap((a) => a.trainingMonsterIds ?? []),
+    ]
+    const keep = keepIds.flatMap((id) => {
+      const image = imageOf.get(id)
+      return image === undefined ? [] : [image]
+    })
+    expect(keep.length).toBeGreaterThan(10)
+    for (const image of keep) {
+      for (const suffix of ['', '-blink', '-noarms', '-defeated'])
+        expect(DEFERRED_MONSTER_BASENAMES, `${image}${suffix}`).not.toContain(`${image}${suffix}`)
+    }
+    for (const area of later) {
+      const boss = area.bossId === undefined ? undefined : imageOf.get(area.bossId)
+      if (boss !== undefined) {
+        expect(DEFERRED_MONSTER_BASENAMES, boss).toContain(boss)
+        expect(deferredMonsterArea(`assets/${boss}-AbCdEfGh.webp`)).toBe(area.id)
+      }
+    }
+    expect(DEFERRED_MONSTER_GLOBS.length).toBe(DEFERRED_MONSTER_BASENAMES.length)
+    expect(AREA_MONSTERS_MAX_ENTRIES).toBe(DEFERRED_MONSTER_BASENAMES.length * 2)
+    expect(
+      DEFERRED_MONSTER_URL?.test(`/assets/${DEFERRED_MONSTER_BASENAMES[0]}-AbCdEfGh.webp`),
+    ).toBe(true)
   })
 })

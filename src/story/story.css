@@ -388,9 +388,11 @@
   animation: none;
 }
 .st-mon-far {
-  /* 8章の屋根の上：望遠鏡と丸屋根の間の床に、少し離れて伏せている大きさ。頭の上の2つの星を隠さない（M27） */
-  --mon-w: min(46%, 216px);
-  height: min(28%, 190px);
+  /* 8章の屋根の上：望遠鏡より手前の床に伏せている。足もとは文の窓の後ろに隠す（奥の床に小さく置くと、
+     手すりの上に浮いて三脚と前後が食い違って見えた。いその指摘 2026-12-18）。頭の上の2つの星は隠さない（M27） */
+  --mon-w: min(64%, 300px);
+  bottom: calc(max(20px, env(safe-area-inset-bottom)) + 120px);
+  height: min(38%, 280px);
   animation: none;
 }
 .st-mon-joined {

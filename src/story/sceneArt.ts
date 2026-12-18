@@ -24,6 +24,7 @@ import hill from './assets/story-hill.webp'
 import islandDusk from './assets/story-island-dusk.webp'
 import isoDrawing from './assets/story-iso-drawing.webp'
 import mapNight from './assets/story-map-night.webp'
+import observatoryBox from './assets/story-observatory-box.webp'
 import nightSea from './assets/story-night-sea.webp'
 import sewing from './assets/story-sewing.webp'
 import spring from './assets/story-spring.webp'
@@ -89,11 +90,12 @@ export const STORY_ART: Readonly<Record<StoryArt, StoryPicture>> = {
   factoryWorkshop: { url: factoryLair },
   // 7章（M26。docs/art/v1.0/story-scenes-ch7.md）
   factoryBox: { url: factoryBox },
-  // 8章（M27。docs/art/v1.0/story-scenes-ch8.md）：屋根の上の夜空と、机の上の小箱は まだ無い。
+  // 8章（M27。docs/art/v1.0/story-scenes-ch8.md）：屋根の上の夜空は まだ無い。
   // 星の天文台のすみかの絵（observatory-lair）も まだ無いので、届くまでは からくり工場のすみかで代わりをする（屋根は夜の色にする）。
   // 絵が届いたら、文と照らし直す（M27.md の 12章）
   observatoryRoof: { url: null, stand: factoryLair, night: true },
-  observatoryBox: { url: null, stand: factoryLair, night: true },
+  // 机の上の小箱（上から見下ろす。ふたの5段目の左に図書館の地図。小箱の手前の側面が絵の高さの約68%まで）
+  observatoryBox: { url: observatoryBox },
   // 朝の丸屋根の中は、ぬしのすみかの背景をそのまま使う（observatory-lair が届いたら差し替える）
   observatoryDome: { url: null, stand: factoryLair, night: true },
 }

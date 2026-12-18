@@ -11,9 +11,9 @@
 | 順 | 絵 | 使う所 | 保存名 | 添付する見本 |
 |---|---|---|---|---|
 | 1 | J 父の冒険日誌の見開き | 9章の山場（ショカンが会うとすぐ見せる日誌。図鑑に写す前の絵と、若い父の字） | `story-library-journal` | `bg-battle-library-lair.jpg`（場所と画風）。無ければ `bg-battle-forest.jpg` で画風だけ。**`kinokon.jpg`**（日誌の写生の絵の元。図鑑の いちばん最初の子） |
-| 2（任意） | L 日誌の最後のページ | 9章の終わり（いそが生まれた日の書き足し） | `story-library-journal-last` | 1枚目の `story-library-journal.jpg`（日誌の形・紙・画風をそろえる。いちばん大事） |
+| 2 | L 日誌の最後のページ | 9章の終わり（いそが生まれた日の書き足し。父が書いた いその名前） | `story-library-journal-last` | 1枚目の `story-library-journal.jpg`（日誌の形・紙・画風をそろえる。いちばん大事） |
 
-2枚目を作るかは、いそが決める（2026-12-18 の時点で未定）。1枚目を先に作る。
+2枚目も作る（いその決定 2026-12-18、M28 から）。1枚目を先に作り、2枚目は1枚目を見本にする。
 
 ## 1. J 父の冒険日誌の見開き（`story-library-journal`）
 
@@ -62,28 +62,40 @@ The whole open journal is in the upper two thirds of the image (it must not reac
 No people, no hands, no animals other than the sketches on the page, no readable letters, no numbers, no insects.
 ```
 
-## 2.（任意）L 日誌の最後のページ（`story-library-journal-last`）
+## 2. L 日誌の最後のページ（`story-library-journal-last`）
 
-9章の終わり。最後の旅の父が、日誌の最後のページに、いそが生まれた日のことを書き足していった（story.md 9章）。前のページの力強い線より、**少し細く、少し揺れた**手書きの線（父の体の弱り。5〜8章の手紙の字の揺れに合わせて、ひと目で震えとは分からない程度。いその指摘 2026-12-17）。ページの真ん中に、小さな赤ちゃんの寝顔の写生と、その上に小さな星が2つ（8章の いその星と父の星）。
+9章の終わり。日誌の最後のページは、いそが生まれた日のことを父が書いた所。その下に、最後の旅の父が**少し揺れた線**で書き足していった（story.md 9章）。
+
+この窓の文（M28、2026-12-18）：「大きな 字で 名前が 一つ。横には、小さな 寝顔の 絵」→ いそ「……僕の、名前だ」。
 
 | 文 | 絵に要る物 |
 |---|---|
-| 日誌の最後のページ | 1枚目と同じ日誌。最後のページが開かれ、そこから先は白い |
-| いそが生まれた日の書き足し | 小さな赤ちゃんの寝顔の鉛筆の写生（顔は簡単な線。いその今の顔は描かない）と、その上に寄りそう2つの小さな星 |
-| 少し揺れた字 | 前のページより細く、少し揺れた、読めない手書きの線 |
+| 日誌の最後のページ | 1枚目と同じ日誌（同じ紙・同じ革の表紙の端・同じ読書台）。最後のページが開かれている |
+| 大きな 字で 名前が 一つ | ページの上のほうに、**太くて大きな手書きの1語**（字に見えるが読めない線）。まわりの行より ずっと大きい |
+| 横には、小さな 寝顔の 絵 | その1語の横に、**小さな赤ちゃんの寝顔の写生**（鉛筆とインクの線画。1枚目の写生と同じ描き方。顔は簡単な線） |
+| 少し揺れた線の書き足し | ページの下のほうに、細く、少し揺れた手書きの線が数行（読めない。ひと目で震えとは分からない程度。5〜8章の手紙の字の揺れに合わせる。いその指摘 2026-12-17） |
+
+- 星は描かない（文が星に触れていない。M28 は「描くなら小さく」としたが、物を増やさないほうが1語と寝顔が目立つ）
+- 文は、絵に無い物を言わないように合わせてある（M28）。絵が上がったら、M28 が窓ごとに照らす
 
 ```
 Create one finished full-page illustration for a picture book. Portrait 9:16.
 
 REFERENCES
-Image 1 = THE SAME JOURNAL. Draw exactly this old travel journal again: the same worn brown leather cover, the same paper, the same lectern, the same light and the same drawing style. Only the pages change.
+Image 1 = THE SAME JOURNAL. Draw exactly this old travel journal again: the same worn brown leather cover edge, the same paper, the same wooden lectern, the same lamp light and the same drawing style. Only the pages change.
 
 THE OPEN PAGES (IMPORTANT)
-The journal is now open at its very last written page. The left page: a few lines of handwriting, drawn ONLY as unreadable wavy ink lines, thinner and a little more unsteady than in image 1 (but not obviously shaky). The right page: in the middle, a small, gentle pencil sketch of a sleeping newborn baby wrapped in a soft blanket (a simple, tender sketch), and just above it two small hand-drawn stars side by side, one bright and one smaller. The rest of the right page is blank, clean paper.
-No real letters, no numbers, no symbols that can be read.
+The journal is now open at its very last written page.
+The left page: a few lines of ordinary handwriting, drawn ONLY as unreadable wavy ink lines, like the right page of image 1.
+The right page (the last page):
+- Near the top: ONE single large handwritten word, written big and bold with a thick ink pen, much bigger than any other line on the pages. It looks like handwriting, but it must NOT be readable: no real letters from any language, no numbers.
+- Right next to that big word: a small, gentle sketch of a sleeping newborn baby's face, wrapped in a soft blanket, drawn with simple pencil and ink lines in the same loose sketch style as the creature sketches in image 1.
+- Lower on the same page: three or four short lines added later in thinner, slightly wavering handwriting (a little unsteady, but not obviously shaky), also unreadable wavy ink lines.
+- The rest of the page is clean, blank paper.
+No stars, no other drawings, no real letters, no numbers, no symbols that can be read.
 
 CAMERA, LIGHT AND COMPOSITION
-The same as image 1: looking down at the open journal on the lectern, soft golden lamp light on the pages, bookshelves and candles soft behind. The whole open journal is in the upper two thirds of the image and at least 12 percent away from the left and right edges. The bottom third is only the calm wooden surface, because a text box will cover it.
+The same as image 1: looking down at the open journal on the lectern from slightly above, soft golden lamp light on the pages, bookshelves and candles soft and out of focus behind. The whole open journal is in the upper two thirds of the image and at least 12 percent away from the left and right edges. The bottom third is only the calm wooden surface of the lectern, because a text box will cover it.
 
 MOOD
 Quiet, tender and a little sad, but warm.
@@ -99,6 +111,7 @@ Edit the attached image. Keep the same scene, composition, colors and style. Onl
 
 ## 絵が届いたら
 
-- `content/art/manifest.json` の story に足して `pnpm art story-library-journal` → `src/story/sceneArt.ts` に足す
+- `content/art/manifest.json` の story に足して `pnpm art story-library-journal`（2枚目は `story-library-journal-last`）→ `src/story/sceneArt.ts` に足す
 - 9章の文（`src/text/story.ts`）ができたら、窓ごとに文が言う物が絵にあるかを1つずつ照らす（CLAUDE.md の「文と絵の食い違いを必ず確かめる」）
 - 日誌の写生の絵が、図鑑のキノコンと同じ子に見えるか（ざっくりした写生として）
+- 2枚目：大きな1語が「名前が一つ」に見えるか（ほかの行よりはっきり大きいか）、その横に寝顔があるか、下の書き足しが少し揺れて見えるか、1枚目と同じ日誌に見えるか

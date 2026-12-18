@@ -3673,10 +3673,7 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
           '{夜|よる}の {道|みち}で、{迷|まよ}わない ためさ。ぬしさまの {口癖|くちぐせ}は、「{迷|まよ}ったら、{空|そら}を {見|み}ろ」。',
         ),
         {
-          ...by(
-            'tsukinowa',
-            'ぬしさまは、あの {丸屋根|まるやね}の {中|なか}に いるよ。',
-          ),
+          ...by('tsukinowa', 'ぬしさまは、あの {丸屋根|まるやね}の {中|なか}に いるよ。'),
           quietly: true,
         },
       ],

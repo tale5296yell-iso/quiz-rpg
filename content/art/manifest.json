@@ -209,6 +209,7 @@
     { "name": "factory-field-3", "raw": "field-factory-3.jpg" },
     { "name": "factory-field-4", "raw": "field-factory-4.jpg" },
     { "name": "sheet-factory", "raw": "sheet-factory.jpg", "cutout": true, "maxSize": 1200 },
+    { "name": "sheet-observatory", "raw": "sheet-observatory.jpg", "cutout": true, "maxSize": 1200 },
     { "name": "festival-field-1", "raw": "field-festival-1.jpg" },
     { "name": "festival-field-2", "raw": "field-festival-2.jpg" },
     { "name": "festival-field-3", "raw": "field-festival-3.jpg" },

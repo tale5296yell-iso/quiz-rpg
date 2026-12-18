@@ -768,6 +768,15 @@
   border-image-width: 38px 14px 28px;
   padding: 22px 28px 20px;
 }
+/* 星の天文台（窓の絵 1200×598：上 165・左右 60・下 153）。字の色は map.css の at-observatory の窓の絵と同じ */
+.fw-stage-card.fw-card-art.at-observatory {
+  --at-title: #fff3d6;
+  --at-accent: #ffd27a;
+  min-height: 112px;
+  border-image-slice: 27.59% 5% 25.59% 5% fill;
+  border-image-width: 38px 14px 36px;
+  padding: 22px 32px 20px;
+}
 /* ボスのステージは名前を赤みに */
 .fw-card-art.fw-stage-card-boss .fw-stage-card-name {
   color: #ffc2b0;

@@ -1283,7 +1283,8 @@
     "rareMonsterId": "nagarerisu-observatory",
     "trainingMonsterIds": ["training1-observatory", "training2-observatory", "training3-observatory"],
     "art": {
-      "boss": "observatory-lair"
+      "boss": "observatory-lair",
+      "sheet": "sheet-observatory"
     }
   }
 ]

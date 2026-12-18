@@ -2002,6 +2002,10 @@
       "kind": "sheet",
       "aspect": 2.0725
     },
+    "sheet-observatory": {
+      "kind": "sheet",
+      "aspect": 2.0067
+    },
     "festival-field-1": {
       "kind": "field",
       "aspect": 0.5621,

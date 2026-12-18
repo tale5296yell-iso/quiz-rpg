@@ -5,6 +5,23 @@
 - 緑の背景（#00FF00）で作る絵：`zako-observatory-2`、`zako-observatory-3`、`tenmon`（青を使う子がいるため。緑は使わない。取り込みでは緑を抜く。README の「緑の背景」）
 - 枚数：ザコ 3枚×2（目閉じは一括）、ぬし 2枚、レア 2枚、背景 6枚（2026-12-17 に改めた：ぬしの腕のない絵・やられた顔と、戦闘の背景は作らない）
 
+## 完成（2026-12-18）
+
+12枚と物語の1枚絵2枚がそろった（戦闘の背景・ぬしの腕のない絵・やられた顔は作らない）。ブランチ `art/observatory-raw` の `content/art/raw/` に置いてコミットした。**manifest 未登録**。取り込みはエリア8を入れるマイルストーン（M27）で行う。届いた絵は大きさがまちまち（ザコ 2576×1449、ぬし 2048×2048、レア 1024×1024、ぬし戦の背景 864×1152、道・物語 756×1344、窓 1408×704 ほど）。スマホのアプリが縮めて渡したと考える。
+
+| 種類 | 保存名 | メモ |
+|---|---|---|
+| ザコ | `zako-observatory-1`・`-blink` | ツキミン・ナマケボシ・ミアスター。エリア7の1組目を見本に。ウサギとミーアキャットは動きが少なめ（いその判断で採用） |
+| ザコ | `zako-observatory-2`・`-blink` | ツキボエ・ユメバク・リングペン。緑の背景。**オオカミの目閉じが「^」の笑い目のまま**（直しを2回頼んで変わらず、いその判断で採用）。バクとペンギンは幼め |
+| ザコ | `zako-observatory-3`・`-blink` | ホシウマ・ホシクジャク・ツキノワ。緑の背景。3体の間のすき間は約4%（重なりなし） |
+| ぬし | `tenmon`・`-blink` | **神話の生き物「白澤」に変えた**（2章）。正面を向いて伏せた姿、紺の肩掛け・金の飾り・足の金の雲の模様。緑の背景。角の上の金の星に少し光の輪（取り込みで `glow` を測る）。目閉じは口元とひげも少し描き直されたが、重ねるのは目のまわりだけ |
+| レア | `rare-observatory`・`-blink` | ナガレリス。しっぽの先が金の光の粒にほどける流れ星、背中としっぽに星座の模様、額に三日月。1024×1024 |
+| 背景 | `bg-battle-observatory-lair` | 丸屋根の中。骨組みが真上の一点に集まる形に作り直した版（1回目は天井が魚眼のように反った）。望遠鏡は左、床に金の円 |
+| 背景 | `field-observatory-1`〜`4` | 星空の丘・星の灯りの石の道・流れ星の草原と立石・丘の上の天文台（満月）。4枚とも夜 |
+| 窓 | `sheet-observatory` | 上の角に三日月と星、下の角に望遠鏡と地球儀、上の真ん中に金の星 |
+
+物語の1枚絵（M27 の依頼）：`story-observatory-box`（8章の終わり。7章の小箱と同じ箱で、5段目の左に図書館の地図。1回目は誤って天文台を頼んだ）、`story-observatory-roof`（8章の山場。屋根の上、明るい星と隣の小さな星、望遠鏡。天の川・町の灯り・ランプを足す編集をした版）。
+
 ## 1. ザコ（3体ずつ1枚。目を閉じた絵も一括で出る）
 
 **文を書き直した（2026-12-17）**：エリア7で分かった決まり（README）に合わせた。見本は**前のエリアの同じ組の1枚だけ**（`zako-factory-1`〜`3`。エリア7の組は 1＝ビーバー・犬・カピバラ、2＝ネズミたち、3＝キリンたち）。「この絵と同じ描き方で、少し強く大人びて」と頼む。目を閉じた絵は「ふつうのまばたき」。
@@ -137,7 +154,7 @@ The same first-person view as the attached image: the same camera, the same widt
 ```
 Use exactly the same art style as the attached image (outline, shading, colors, level of detail).
 Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
-The same first-person view as the attached image: the same camera, the same width and shape of the path, and the vanishing point at the same position (about 50% from the top, center). Vertical 9:16 image. A clear starry night, bright and friendly, not dark or scary, open and airy (do not wall in the sides of the path). A stone path lined with glowing star-shaped lanterns on posts. Beside the path: small brass telescopes on tripods, a brass sundial, a stone bench, a little wooden signboard with only a star picture (no letters), flower beds. A big golden moon above, many stars, a few small clouds lit by moonlight. Keep the bottom third simple (only the path and the ground) because game buttons will cover it. No signpost, no characters, no creatures, no text.
+The same first-person view as the attached image: the same camera, the same width and shape of the path, and the vanishing point at the same position (about 50% from the top, center). Vertical 9:16 image. A clear starry night, bright and friendly, not dark or scary, open and airy (do not wall in the sides of the path). A stone path lined with glowing star-shaped lanterns on posts. Beside the path: small brass telescopes on tripods, a brass sundial, a stone bench, a small brass globe on a pedestal, flower beds. A big golden moon above, many stars, a few small clouds lit by moonlight. Keep the bottom third simple (only the path and the ground) because game buttons will cover it. No signpost, no characters, no creatures, no text.
 ```
 
 ### 4-5. フィールド3（`field-observatory-3`）

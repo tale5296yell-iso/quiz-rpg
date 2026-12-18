@@ -1306,7 +1306,7 @@
           "jishoreon-library"
         ],
         "fields": ["observatory-field-1"],
-        "guide": { "relaxed": 24, "normal": 25, "challenge": 26 },
+        "guide": { "relaxed": 23, "normal": 24, "challenge": 25 },
         "missions": [
           {
             "kind": "weakness",
@@ -1331,7 +1331,7 @@
           "nazofin-library"
         ],
         "fields": ["observatory-field-2"],
-        "guide": { "relaxed": 24, "normal": 25, "challenge": 26 },
+        "guide": { "relaxed": 24, "normal": 24, "challenge": 25 },
         "missions": [
           {
             "kind": "variety",
@@ -1358,7 +1358,7 @@
           "houkin-library"
         ],
         "fields": ["observatory-field-2"],
-        "guide": { "relaxed": 24, "normal": 25, "challenge": 26 },
+        "guide": { "relaxed": 24, "normal": 24, "challenge": 25 },
         "missions": [
           {
             "kind": "combo",
@@ -1384,7 +1384,7 @@
           "mojikui-library"
         ],
         "fields": ["observatory-field-3"],
-        "guide": { "relaxed": 24, "normal": 25, "challenge": 26 },
+        "guide": { "relaxed": 24, "normal": 25, "challenge": 25 },
         "missions": [
           {
             "kind": "keepHp"
@@ -1418,7 +1418,7 @@
           },
           {
             "kind": "quick",
-            "questions": 24
+            "questions": 26
           },
           {
             "kind": "combo",
@@ -1436,7 +1436,7 @@
           "jishoreon-library"
         ],
         "fields": ["observatory-field-4"],
-        "guide": { "relaxed": 24, "normal": 25, "challenge": 26 },
+        "guide": { "relaxed": 25, "normal": 25, "challenge": 26 },
         "missions": [
           {
             "kind": "weakness",
@@ -1461,7 +1461,7 @@
           "houkin-library"
         ],
         "fields": ["observatory-field-4"],
-        "guide": { "relaxed": 24, "normal": 25, "challenge": 26 },
+        "guide": { "relaxed": 25, "normal": 26, "challenge": 27 },
         "missions": [
           {
             "kind": "skill",

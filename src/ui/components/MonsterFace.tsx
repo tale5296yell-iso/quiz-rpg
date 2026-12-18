@@ -2,10 +2,11 @@
 // 今の絵から顔のあたりを切り出して出す（画像は増やさない）。何を出すかは monsterFaceView（純粋関数）が決める。
 // 絵が読めなければ絵文字に戻る。動き（まばたき・息）はない。
 
-import { type CSSProperties, useEffect, useState } from 'react'
+import { type CSSProperties, useEffect } from 'react'
 import { ART_URLS } from '../../data/load.ts'
 import type { ArtCatalog, MonsterArt } from '../../data/schema.ts'
-import { failedArtUrls, markArtFailed } from '../art/preload.ts'
+import { useBlockedArt } from '../art/encounterArt.tsx'
+import { markArtFailed } from '../art/preload.ts'
 import { monsterFaceView } from '../view/artView.ts'
 
 type Props = {
@@ -19,17 +20,15 @@ type Props = {
 }
 
 export function MonsterFace({ art, catalog, label, face = 'normal', className = '' }: Props) {
-  const [broken, setBroken] = useState<readonly string[]>([])
-  const view = monsterFaceView(art, catalog, ART_URLS, [...failedArtUrls(), ...broken], face)
+  // 読めない絵の一覧は preload.ts だけが持つ（戦闘の中は出会いの写し。M28 の前の案B）
+  const blocked = useBlockedArt()
+  const view = monsterFaceView(art, catalog, ART_URLS, blocked, face)
   const url = view.kind === 'image' ? view.url : null
   // 背景の絵は onError が取れないので、同じ URL を画像として読んで確かめる
   useEffect(() => {
     if (url === null) return
     const img = new Image()
-    img.onerror = () => {
-      markArtFailed(url)
-      setBroken((now) => (now.includes(url) ? now : [...now, url]))
-    }
+    img.onerror = () => markArtFailed(url)
     img.src = url
   }, [url])
 

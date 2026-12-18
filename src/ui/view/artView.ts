@@ -247,12 +247,24 @@ export function monsterFaceView(
   failed: readonly string[],
   face: 'normal' | 'defeated' = 'normal',
 ): MonsterFaceView {
-  const view = monsterArtView(art, catalog, urls, failed)
-  if (view.kind === 'emoji') return view
+  // 顔は、切り出す元の通常の絵1枚だけで決める（目閉じなどの差分が読めなくても顔は出す。
+  // 立ち絵の monsterArtView とは分ける。M28 の前の案B、重点レビュー2回目 P1-1）
+  const emoji: MonsterFaceView = { kind: 'emoji', emoji: art.emoji }
+  if (art.image === undefined) return emoji
+  const set = catalog.monsters[art.image]
+  if (set === undefined) return emoji
+  const files = artSetFiles(art.image, set)
+  const usable = (name: string | null): string | null => {
+    if (name === null) return null
+    const found = urls[name]
+    return found === undefined || failed.includes(found) ? null : found
+  }
+  const still = usable(files.full)
+  if (still === null) return emoji
   // やられた顔は、ふつうの絵と同じ構図・同じ大きさなので、目の位置もそのまま使える
-  const url = face === 'defeated' ? (view.defeated ?? view.still) : view.still
-  const set = art.image === undefined ? undefined : catalog.monsters[art.image]
-  const eyes = set?.eyes
+  const url = face === 'defeated' ? (usable(files.defeated) ?? still) : still
+  const view = { aspect: set.aspect }
+  const eyes = set.eyes
   if (eyes === undefined) {
     // 全体を収める（幅か高さの長い方を丸に合わせ、下の中央にそろえる）
     const sizePct = view.aspect >= 1 ? 100 : 100 * view.aspect

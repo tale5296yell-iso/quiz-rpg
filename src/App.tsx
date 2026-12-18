@@ -8,6 +8,7 @@ import {
   type ReactNode,
   Suspense,
   useEffect,
+  useMemo,
   useReducer,
   useRef,
   useState,
@@ -22,8 +23,9 @@ import { BALANCE } from './game/balance.ts'
 import { createGameContext } from './game/context.ts'
 import { say } from './text/entry.ts'
 import { COMMON } from './text/screens.ts'
-import { prefetchBackdrops } from './ui/art/backdropPrefetch.ts'
-import { preloadImages } from './ui/art/preload.ts'
+import { prefetchArt } from './ui/art/backdropPrefetch.ts'
+import { EncounterArt } from './ui/art/encounterArt.tsx'
+import { preloadImages, retryFailedArt } from './ui/art/preload.ts'
 import { DeleteDialog } from './ui/components/DeleteDialog.tsx'
 import { SvgDefs } from './ui/components/Icon.tsx'
 import { ImportDialog } from './ui/components/ImportDialog.tsx'
@@ -63,7 +65,9 @@ import { planWrites } from './ui/state/persist.ts'
 import { inputGuardMs, sceneKey, screenOf } from './ui/state/screen.ts'
 import { needsUnloadGuard } from './ui/state/storageView.ts'
 import type { StoryUi } from './ui/story/types.ts'
-import { areaArtUrls, prefetchBackdropUrls } from './ui/view/artView.ts'
+import { artPrefetchUrls, memberDecodeUrls } from './ui/view/artLoadView.ts'
+import { areaArtUrls } from './ui/view/artView.ts'
+import { deferredMonsterImages, deferredMonsterUrls } from './ui/view/deferredArt.ts'
 import {
   battleScene,
   endingScene,
@@ -271,27 +275,81 @@ export function App() {
   const ctx = readyCtx(state)
   const save = currentSave(state)
 
-  // 進行中のエリアの絵を先に読む（M8 の D7。次の敵は advance で乱数で決まるので、エリアの全部）
-  const runAreaId = save?.run?.areaId ?? null
+  // 電波が戻った回数（M28 の前の案B の 4.5）。戻ったら、読めなかった絵の一覧を空にし（世代を進める）、
+  // 下の先読み・decode を呼び直す
+  const [onlineCount, setOnlineCount] = useState(0)
   useEffect(() => {
-    if (ctx === null || runAreaId === null) return
-    const area = ctx.index.areaById.get(runAreaId)
-    if (area === undefined) return
-    void preloadImages(areaArtUrls(area, ctx.index.monsterById, ctx.content.art, ART_URLS))
-  }, [ctx, runAreaId])
-  // 地図で行けるエリアの背景を、手が空いたときに裏で読む（M25 の D5。森より後のエリアの背景は先に保存しない）。
-  // アプリを開いたとき・エリアが行けるようになったとき・電波が戻ったとき
-  const prefetchKey =
+    const onOnline = () => {
+      retryFailedArt()
+      setOnlineCount((n) => n + 1)
+    }
+    window.addEventListener('online', onOnline)
+    return () => window.removeEventListener('online', onOnline)
+  }, [])
+  // 先に保存しないモンスターの絵の組（森より後のエリアの子。修行の子は外さない）
+  const deferredImages = useMemo(
+    () => (ctx === null ? [] : deferredMonsterImages(ctx.content.areas, ctx.index.monsterById)),
+    [ctx],
+  )
+
+  // 進行中のエリアの絵を先に読む（M8 の D7。次の敵は advance で乱数で決まるので、エリアの全部）。
+  // あわせて、今の顔ぶれと控えの絵も decode まで読む（別のエリアで育てた仲間の顔。案B の 4.4 の P1-1）。
+  // 出発・再開・交代・仲間が増えた・電波が戻ったときに呼び直す
+  const runAreaId = save?.run?.areaId ?? null
+  const memberKey =
     ctx === null || save === null
       ? ''
-      : prefetchBackdropUrls(ctx.content.areas, save.progress.clearedAreaIds, ART_URLS).join('\n')
+      : memberDecodeUrls(
+          save,
+          deferredImages,
+          ctx.index.monsterById,
+          ctx.content.art,
+          ART_URLS,
+        ).join('\n')
   useEffect(() => {
+    void onlineCount
+    if (ctx === null) return
+    const area = runAreaId === null ? undefined : ctx.index.areaById.get(runAreaId)
+    const areaUrls =
+      area === undefined ? [] : areaArtUrls(area, ctx.index.monsterById, ctx.content.art, ART_URLS)
+    const members = memberKey === '' ? [] : memberKey.split('\n')
+    if (areaUrls.length === 0 && members.length === 0) return
+    void preloadImages([...areaUrls, ...members])
+  }, [ctx, runAreaId, memberKey, onlineCount])
+  // 先に保存しない絵（森より後の背景とモンスター）を、手が空いたときに裏で読む（M25 の D5・案B の 4.3）。
+  // 保存の一覧を読んだとき（だれも選ぶ前に、家族全員の今つれている仲間の顔）・選んだとき・エリアが行けるようになったとき・
+  // 仲間が増えたとき・電波が戻ったとき
+  const prefetchKey =
+    ctx === null
+      ? ''
+      : artPrefetchUrls({
+          players: state.players,
+          current: save,
+          areas: ctx.content.areas,
+          monsterById: ctx.index.monsterById,
+          catalog: ctx.content.art,
+          urls: ART_URLS,
+          deferredImages,
+        }).join('\n')
+  const quickUrls = useMemo(
+    () =>
+      new Set(
+        ctx === null
+          ? []
+          : deferredMonsterUrls(
+              ctx.content.areas,
+              ctx.index.monsterById,
+              ctx.content.art,
+              ART_URLS,
+            ),
+      ),
+    [ctx],
+  )
+  useEffect(() => {
+    void onlineCount
     if (prefetchKey === '') return
-    const start = () => prefetchBackdrops(prefetchKey.split('\n'))
-    start()
-    window.addEventListener('online', start)
-    return () => window.removeEventListener('online', start)
-  }, [prefetchKey])
+    prefetchArt(prefetchKey.split('\n'), quickUrls)
+  }, [prefetchKey, quickUrls, onlineCount])
   // 戦闘の間に出す物語の場面（登場の演出が終わってから出す）
   const battleTalk =
     story !== null && save !== null && state.route === 'play'
@@ -468,13 +526,22 @@ export function App() {
         body = <CompanionsScreen {...play} />
         break
       case 'battle':
-        body = <BattleScreen {...play} />
+        body = (
+          <EncounterArt save={save} ctx={ctx}>
+            <BattleScreen {...play} />
+          </EncounterArt>
+        )
         break
       case 'interlude':
         body = <FieldScreen {...play} />
         break
       case 'victory':
-        body = <VictoryScreen {...play} />
+        // 勝った後の顔も、その出会いの写しで出す（案B の 4.4）
+        body = (
+          <EncounterArt save={save} ctx={ctx}>
+            <VictoryScreen {...play} />
+          </EncounterArt>
+        )
         break
       case 'defeat':
         body = <DefeatScreen {...play} />

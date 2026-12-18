@@ -6,8 +6,12 @@ import { VitePWA } from 'vite-plugin-pwa'
 import {
   AREA_BACKDROPS_CACHE,
   AREA_BACKDROPS_MAX_ENTRIES,
+  AREA_MONSTERS_CACHE,
+  AREA_MONSTERS_MAX_ENTRIES,
   DEFERRED_BACKDROP_GLOBS,
   DEFERRED_BACKDROP_URL,
+  DEFERRED_MONSTER_GLOBS,
+  DEFERRED_MONSTER_URL,
   PWA_ICONS,
   PWA_PRECACHE_GLOBS,
 } from './scripts/lib/pwa-files.ts'
@@ -58,7 +62,13 @@ export default defineConfig(({ mode }) => ({
         globPatterns: [...PWA_PRECACHE_GLOBS],
         // 森より後のエリアの背景は先に保存しない（M25 の D5。M24 の Q6：初めて入ったときに読む）。
         // 地図で行けるエリアの背景は、手が空いたときに裏で読む（src/ui/art/backdropPrefetch.ts）
-        globIgnores: ['**/node_modules/**/*', ...DEFERRED_BACKDROP_GLOBS],
+        // 森より後のエリアのモンスターの絵も先に保存しない（M28 の前の案B。docs/plans/M28-precache.md）。
+        // 地図で行けるエリア・家族の仲間の顔は、裏で読む（src/ui/art/backdropPrefetch.ts の prefetchArt）
+        globIgnores: [
+          '**/node_modules/**/*',
+          ...DEFERRED_BACKDROP_GLOBS,
+          ...DEFERRED_MONSTER_GLOBS,
+        ],
         runtimeCaching: [
           {
             urlPattern: DEFERRED_BACKDROP_URL,
@@ -69,6 +79,20 @@ export default defineConfig(({ mode }) => ({
               cacheableResponse: { statuses: [200] },
             },
           },
+          // 外す一覧が空なら（戻したとき。4.9）、ルートを作らない
+          ...(DEFERRED_MONSTER_URL === null
+            ? []
+            : [
+                {
+                  urlPattern: DEFERRED_MONSTER_URL,
+                  handler: 'CacheFirst' as const,
+                  options: {
+                    cacheName: AREA_MONSTERS_CACHE,
+                    expiration: { maxEntries: AREA_MONSTERS_MAX_ENTRIES },
+                    cacheableResponse: { statuses: [200] },
+                  },
+                },
+              ]),
         ],
         // いちばん大きいファイル（地図の絵・入口の JS）が入るように。check-dist が「配るファイルがすべて入った」を確かめる
         maximumFileSizeToCacheInBytes: 5_000_000,

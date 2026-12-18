@@ -6,6 +6,7 @@
 import {
   MAP_TILE_PREFIX,
   MAX_AREA_BACKDROP_BYTES,
+  MAX_AREA_MONSTER_BYTES,
   MAX_IMAGE_BYTES,
   MAX_MAP_TILE_BYTES,
   MAX_MEDIA_TOTAL_BYTES,
@@ -13,10 +14,12 @@ import {
 } from './art-limits.ts'
 import {
   AREA_BACKDROPS_CACHE,
+  AREA_MONSTERS_CACHE,
   deferredBackdropArea,
   isPrecacheExempt,
   isPwaIcon,
   MAX_PWA_ICON_BYTES,
+  monsterPathMatcher,
   PWA_ICONS,
   PWA_MANIFEST_FILE,
   PWA_SW_FILE,
@@ -170,6 +173,14 @@ export type PwaInput = {
   readonly allFiles: readonly string[]
   /** ファイルの大きさ（バイト。キーは allFiles と同じパス）。なければ量の上限の検査を省く */
   readonly bytes?: Readonly<Record<string, number>>
+  /**
+   * 先に保存しないモンスターの絵（M28 の前の案B）。basenames は外すファイルの名前（ハッシュの前）、areaOf はそのエリア。
+   * なければモンスターの絵の検査を省く（古いテストの入力のため。scripts/check-dist.ts は必ず渡す）
+   */
+  readonly monsters?: {
+    readonly basenames: readonly string[]
+    readonly areaOf: (basename: string) => string | null
+  }
 }
 
 /**
@@ -177,12 +188,29 @@ export type PwaInput = {
  * workbox の generateSW は `registerRoute(/…/,new x.CacheFirst({cacheName:"area-backdrops",…` と書き出す。なければ null
  */
 export function areaBackdropRoute(swContent: string): RegExp | null {
+  return cacheFirstRoute(swContent, AREA_BACKDROPS_CACHE)
+}
+
+/** 先に保存しないモンスターの絵（キャッシュ名 area-monsters）の決まり。なければ null */
+export function areaMonsterRoute(swContent: string): RegExp | null {
+  return cacheFirstRoute(swContent, AREA_MONSTERS_CACHE)
+}
+
+/** runtimeCaching のうち、cacheName の CacheFirst の決まり（なければ null） */
+function cacheFirstRoute(swContent: string, cacheName: string): RegExp | null {
   const pattern = new RegExp(
-    String.raw`registerRoute\(\s*\/((?:\\.|[^/\\\n])+)\/([a-z]*)\s*,\s*new\s+[\w$.]*CacheFirst\(\s*\{\s*cacheName:\s*"${AREA_BACKDROPS_CACHE}"`,
+    String.raw`registerRoute\(\s*\/((?:\\.|[^/\\\n])+)\/([a-z]*)\s*,\s*new\s+[\w$.]*CacheFirst\(\s*\{\s*cacheName:\s*"${cacheName}"`,
   )
   const match = pattern.exec(swContent)
   if (match?.[1] === undefined) return null
   return new RegExp(match[1], match[2] ?? '')
+}
+
+/** runtimeCaching の cacheName の maxEntries（なければ null） */
+export function cacheMaxEntries(swContent: string, cacheName: string): number | null {
+  const pattern = new RegExp(String.raw`cacheName:\s*"${cacheName}"[^)]*?maxEntries:\s*(\d+)`)
+  const found = pattern.exec(swContent)?.[1]
+  return found === undefined ? null : Number(found)
 }
 
 /** Service Worker（workbox の generateSW）が先に保存するファイルの一覧（`url:"..."` を拾う） */
@@ -225,8 +253,49 @@ export function checkPwa(input: PwaInput): DistReport {
     if (route !== null && !route.test(`/${file}`))
       errors.push(`${file} が runtimeCaching の ${AREA_BACKDROPS_CACHE} の決まりに当たりません`)
   }
+  // 森より後のエリアのモンスターの絵も先に保存しない（M28 の前の案B。docs/plans/M28-precache.md の 4.6）
+  const monsters = input.monsters
+  const monsterBase = monsterPathMatcher(monsters?.basenames ?? [])
+  const deferredMonsters = input.allFiles.filter((f) => monsterBase(f) !== null)
+  if (monsters !== undefined) {
+    const monsterRoute = areaMonsterRoute(input.swContent)
+    if (monsters.basenames.length > 0 && monsterRoute === null)
+      errors.push(
+        `dist/${PWA_SW_FILE} に、モンスターの絵をしまう決まり（runtimeCaching の ${AREA_MONSTERS_CACHE}）がありません`,
+      )
+    // 戻したとき（外す一覧が空）は、ルートを作らない（4.9）
+    if (monsters.basenames.length === 0 && monsterRoute !== null)
+      errors.push(
+        `外すモンスターの絵が無いのに、runtimeCaching の ${AREA_MONSTERS_CACHE} があります（vite.config.ts）`,
+      )
+    for (const file of deferredMonsters) {
+      if (cached.has(file))
+        errors.push(
+          `${file} が先に保存の一覧に入っています（森より後のモンスターの絵は裏で読む。globIgnores）`,
+        )
+      if (monsterRoute !== null && !monsterRoute.test(`/${file}`))
+        errors.push(`${file} が runtimeCaching の ${AREA_MONSTERS_CACHE} の決まりに当たりません`)
+    }
+    // 外すファイルは、dist でちょうど1件ずつ（ハッシュの長さが変わって両方の判定から漏れたら、ここで落ちる）
+    for (const base of monsters.basenames) {
+      const count = deferredMonsters.filter((f) => monsterBase(f) === base).length
+      if (count !== 1)
+        errors.push(
+          `外すモンスターの絵 ${base} が dist に ${count} 件あります（ちょうど1件のはず。ハッシュの形が変わった？）`,
+        )
+    }
+    const maxEntries = cacheMaxEntries(input.swContent, AREA_MONSTERS_CACHE)
+    if (monsterRoute !== null && (maxEntries === null || maxEntries < deferredMonsters.length * 2))
+      errors.push(
+        `${AREA_MONSTERS_CACHE} の maxEntries（${maxEntries ?? 'なし'}）が、外したファイルの数の2倍（${deferredMonsters.length * 2}）より少ない`,
+      )
+  }
   const missing = input.allFiles.filter(
-    (f) => !isPrecacheExempt(f) && deferredBackdropArea(f) === null && !cached.has(f),
+    (f) =>
+      !isPrecacheExempt(f) &&
+      deferredBackdropArea(f) === null &&
+      monsterBase(f) === null &&
+      !cached.has(f),
   )
   for (const file of missing.slice(0, 10))
     errors.push(`${file} が先に保存の一覧にありません（vite.config.ts の globPatterns）`)
@@ -263,6 +332,23 @@ export function checkPwa(input: PwaInput): DistReport {
     notes.push(
       `PWA：先に保存しないエリアの背景 ${deferred.length} 個、合計 ${Math.round(deferredTotal / 1000)}kB`,
     )
+    if (monsters !== undefined) {
+      const monsterByArea = new Map<string, number>()
+      for (const file of deferredMonsters) {
+        const area = monsters.areaOf(monsterBase(file) ?? '') ?? '?'
+        monsterByArea.set(area, (monsterByArea.get(area) ?? 0) + (bytes[file] ?? 0))
+      }
+      for (const [area, total] of monsterByArea) {
+        if (total > MAX_AREA_MONSTER_BYTES)
+          errors.push(
+            `${area} のモンスターの絵の合計が ${Math.round(total / 1000)}kB あります（1エリアの上限 ${MAX_AREA_MONSTER_BYTES / 1000}kB）`,
+          )
+      }
+      const monsterTotal = [...monsterByArea.values()].reduce((sum, n) => sum + n, 0)
+      notes.push(
+        `PWA：先に保存しないモンスターの絵 ${deferredMonsters.length} 個、合計 ${Math.round(monsterTotal / 1000)}kB`,
+      )
+    }
   }
   return { errors, notes }
 }

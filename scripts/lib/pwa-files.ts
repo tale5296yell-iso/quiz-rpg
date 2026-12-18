@@ -1,5 +1,11 @@
 // PWA（M18 の D9）のファイルの決まり。vite.config.ts と check-dist の両方が読む（ずれないように1か所に）。
 
+import areasJson from '../../src/data/areas.json' with { type: 'json' }
+import artJson from '../../src/data/art.json' with { type: 'json' }
+import monstersJson from '../../src/data/monsters.json' with { type: 'json' }
+import { AreasFileSchema, ArtCatalogSchema, MonstersFileSchema } from '../../src/data/schema.ts'
+import { deferredMonsterFiles, deferredMonsterImages } from '../../src/ui/view/deferredArt.ts'
+
 /** アイコン（public/ の直下に置き、dist の直下に配る。ハッシュは付かない） */
 export const PWA_ICONS = {
   icon192: 'pwa-192.png',
@@ -98,4 +104,100 @@ export const AREA_BACKDROPS_MAX_ENTRIES = DEFERRED_BACKDROP_AREA_IDS.length * BA
 /** 先に保存しない背景なら、そのエリアの ID（そうでなければ null） */
 export function deferredBackdropArea(relPath: string): string | null {
   return DEFERRED_BACKDROP_PATH.exec(relPath)?.[1] ?? null
+}
+
+/*
+ * 先に保存しないモンスターの絵（M28 の前の案B。docs/plans/M28-precache.md の 4.1・4.2）。
+ * 森（最初のエリア）より後のエリアに出るザコ・ぬし・レアの絵（目閉じ・腕なし・やられ顔を含む）。修行の子と森の子は外さない。
+ * どれを外すかは、アプリ（戦闘の写し・先読み）と同じ関数 src/ui/view/deferredArt.ts で、JSON から作る
+ * （load.ts・import.meta.glob を通さない）。ファイル名の形（zako- など）では決めない。
+ * dist のファイルは assets/<名前>-<8文字のハッシュ>.webp。名前ごとに並べ、ハッシュを8文字に限る
+ * （<名前>-* のような広い決まりにしない。ほかの子の絵を巻き込まないように）。
+ * 戻すとき（4.9）：DEFERRED_MONSTER_BASENAMES を空にすると、ルートは省かれ（vite.config.ts）、check-dist は全件が
+ * 先に保存にあることを確かめる。そのときは MAX_PRECACHE_BYTES を全件の実測 ＋ 余裕にする（32MB には戻せない）
+ */
+const parsedAreas = AreasFileSchema.parse(areasJson)
+const parsedMonsters = MonstersFileSchema.parse(monstersJson)
+const parsedArt = ArtCatalogSchema.parse(artJson)
+const monsterById = new Map(parsedMonsters.map((m) => [m.id, m]))
+
+/** 外す絵の組の名前（art.json の monsters のキー） */
+export const DEFERRED_MONSTER_IMAGES: readonly string[] = deferredMonsterImages(
+  parsedAreas,
+  monsterById,
+)
+
+/** 外すファイルの名前（ハッシュの前。"eigon"・"eigon-blink" など。art.json にある差分だけ） */
+export const DEFERRED_MONSTER_BASENAMES: readonly string[] = deferredMonsterFiles(
+  DEFERRED_MONSTER_IMAGES,
+  parsedArt,
+).map((file) => file.split('/').at(-1) ?? file)
+
+/** 外すファイルの名前 → いちばん先に出るエリアの ID（1エリアの上限を数えるため） */
+const MONSTER_AREA_BY_BASENAME: ReadonlyMap<string, string> = (() => {
+  const map = new Map<string, string>()
+  const sorted = [...parsedAreas].sort((a, b) => a.order - b.order)
+  for (const area of sorted.slice(1)) {
+    const images = deferredMonsterImages([sorted[0] ?? area, area], monsterById)
+    for (const file of deferredMonsterFiles(images, parsedArt)) {
+      const base = file.split('/').at(-1) ?? file
+      if (!map.has(base)) map.set(base, area.id)
+    }
+  }
+  return map
+})()
+
+function escapeRegExp(text: string): string {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+}
+
+/** 外すファイルのハッシュの長さ（vite の出力。check-dist が、期待する各ファイルがちょうど1件に当たることも確かめる） */
+const HASH = '[\\w-]{8}'
+
+/**
+ * 外すファイルの名前の一覧から、dist からの相対パス（assets/eigon-blink-xxxxxxxx.webp）を見分ける関数を作る。
+ * 当たれば、そのファイルの名前（ハッシュの前）。一覧が空なら、いつも null
+ */
+export function monsterPathMatcher(
+  basenames: readonly string[],
+): (relPath: string) => string | null {
+  if (basenames.length === 0) return () => null
+  const pattern = new RegExp(`^assets/(${basenames.map(escapeRegExp).join('|')})-${HASH}\\.webp$`)
+  return (relPath) => pattern.exec(relPath)?.[1] ?? null
+}
+
+const MONSTER_ALT = DEFERRED_MONSTER_BASENAMES.map(escapeRegExp).join('|')
+const matchDeferredMonster = monsterPathMatcher(DEFERRED_MONSTER_BASENAMES)
+
+/** runtimeCaching で当てる URL の決まり（一覧が空なら null。そのときはルートを作らない） */
+export const DEFERRED_MONSTER_URL: RegExp | null =
+  DEFERRED_MONSTER_BASENAMES.length === 0
+    ? null
+    : new RegExp(`/assets/(?:${MONSTER_ALT})-${HASH}\\.webp$`)
+
+/** workbox の globIgnores（ハッシュは8文字の ?） */
+export const DEFERRED_MONSTER_GLOBS: readonly string[] = DEFERRED_MONSTER_BASENAMES.map(
+  (base) => `assets/${base}-????????.webp`,
+)
+
+/** 外したモンスターの絵を、初めて読んだときにしまうキャッシュの名前 */
+export const AREA_MONSTERS_CACHE = 'area-monsters'
+
+/** area-monsters に残す数の上限（外すファイルの数の2倍。描き直してハッシュが変わったときに溜まり続けない。4.2） */
+export const AREA_MONSTERS_MAX_ENTRIES = DEFERRED_MONSTER_BASENAMES.length * 2
+
+/** dist からの相対パスが、先に保存しないモンスターの絵なら、ファイルの名前（ハッシュの前）。そうでなければ null */
+export function deferredMonsterBasename(relPath: string): string | null {
+  return matchDeferredMonster(relPath)
+}
+
+/** 先に保存しないモンスターの絵なら、そのエリアの ID（そうでなければ null） */
+export function deferredMonsterArea(relPath: string): string | null {
+  const base = deferredMonsterBasename(relPath)
+  return base === null ? null : (MONSTER_AREA_BY_BASENAME.get(base) ?? null)
+}
+
+/** 外すファイルの名前（ハッシュの前）の、いちばん先に出るエリアの ID */
+export function deferredMonsterAreaOf(basename: string): string | null {
+  return MONSTER_AREA_BY_BASENAME.get(basename) ?? null
 }

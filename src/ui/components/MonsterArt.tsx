@@ -2,10 +2,11 @@
 // ぬしが負けを認めた顔。判断は artView.ts の純粋関数。ここは表示に徹する。絵がない・読めないときは絵文字に戻る。
 // 箱の幅と高さは呼び出し側（className）が決める。絵は箱の両方に収め、下の中央にそろえる。
 
-import { type CSSProperties, useState } from 'react'
+import type { CSSProperties } from 'react'
 import { ART_URLS } from '../../data/load.ts'
 import type { ArtCatalog, MonsterArt as MonsterArtData } from '../../data/schema.ts'
-import { failedArtUrls, markArtFailed } from '../art/preload.ts'
+import { useBlockedArt } from '../art/encounterArt.tsx'
+import { markArtFailed } from '../art/preload.ts'
 import { type ArmView, type MonsterPose, monsterArtView } from '../view/artView.ts'
 import '../art/monsterArt.css'
 
@@ -48,12 +49,10 @@ export function MonsterArt({
   emojiClassName = 'text-5xl',
   showGuides = false,
 }: Props) {
-  const [broken, setBroken] = useState<readonly string[]>([])
-  const view = monsterArtView(art, catalog, ART_URLS, [...failedArtUrls(), ...broken])
-  const onError = (url: string) => () => {
-    markArtFailed(url)
-    setBroken((now) => (now.includes(url) ? now : [...now, url]))
-  }
+  // 読めない絵の一覧は preload.ts だけが持つ（戦闘の中は出会いの写し。M28 の前の案B）
+  const blocked = useBlockedArt()
+  const view = monsterArtView(art, catalog, ART_URLS, blocked)
+  const onError = (url: string) => () => markArtFailed(url)
   const poseAttr = pose === 'idle' ? undefined : pose
 
   if (view.kind === 'emoji') {

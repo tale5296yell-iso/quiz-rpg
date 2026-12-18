@@ -10,6 +10,8 @@
 
 どれも **新しいチャット**で作る。見本は**前のエリア（エリア8）の同じ組の絵1枚だけ**。2枚出たら、1枚目を `zako-library-<番号>`、2枚目（目を閉じた絵）を `zako-library-<番号>-blink` で保存する。3体の大きさがそろうよう、文に「all three at the same scale and about the same size」を足した（M28 のセッションからの申し送り）。
 
+**保存の前に大きさを確かめる**：長い辺が2000px前後か（README の決まり。1344×756 は小さすぎる）。
+
 ### 1-1. シオリン・ペンドリ・ヨミミ（`zako-library-1`。左から `shiorin` `pendori` `yomimi`）
 
 見本：`zako-observatory-1.jpg`（エリア8の1組目）1枚。

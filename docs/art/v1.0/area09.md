@@ -10,7 +10,7 @@
 
 どれも **新しいチャット**で作る。見本は**前のエリア（エリア8）の同じ組の絵1枚だけ**。2枚出たら、1枚目を `zako-library-<番号>`、2枚目（目を閉じた絵）を `zako-library-<番号>-blink` で保存する。3体の大きさがそろうよう、文に「all three at the same scale and about the same size」を足した（M28 のセッションからの申し送り）。
 
-### 1-1. シオリン・ペンドリ・ヨミモル（`zako-library-1`。左から `shiorin` `pendori` `yomimoru`）
+### 1-1. シオリン・ペンドリ・ヨミミ（`zako-library-1`。左から `shiorin` `pendori` `yomimi`）
 
 見本：`zako-observatory-1.jpg`（エリア8の1組目）1枚。
 
@@ -27,7 +27,7 @@ Background: one flat, solid, pure blue color (#0050FF) only, everywhere around a
 After you finish this image, also give me a second image: an edit of that exact same image where only the eyes are closed naturally, as in a quick blink, with relaxed, neutral eyelids that follow the shape of the open eyes (eyebrows and mouth unchanged; not smiling curved eyes, not squeezed shut). Everything else in the second image (characters, poses, sizes, positions, colors, background) must stay exactly the same as the first.
 ```
 
-- **ネズミ → レッサーパンダ、モルモット → フェネックに変えた**（2026-12-18、いその決定）：1回目の絵で、ネズミとモルモットがエリア7の ネジチュー（ネズミ）・ハムギア（ハムスター）とほぼ同じ見た目になった。どちらも まだ一覧にいない動物にした。一覧の名前（ヨミモル など）は M28 が直す
+- **ネズミ → レッサーパンダ、モルモット → フェネックに変えた**（2026-12-18、いその決定）：1回目の絵で、ネズミとモルモットがエリア7の ネジチュー（ネズミ）・ハムギア（ハムスター）とほぼ同じ見た目になった。どちらも まだ一覧にいない動物にした。フェネックの名前は ヨミミ（`yomimi`。キツネの5回目だが例外として認める、いその決定）。一覧と図鑑の文は M28 が直す
 
 ### 1-2. ナゾフィン・ジショレオン・ホウキン（`zako-library-2`。左から `nazofin` `jishoreon` `houkin`）
 

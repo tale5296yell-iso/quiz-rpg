@@ -8,12 +8,15 @@
 //   [--guide]（ステージ一覧の目安 Lv を出す。M25 の D6。--area を書かなければ全部のエリア、--runs を書かなければ GUIDE_DEFAULT_RUNS 回。
 //     本番の問題で遊ぶ。結果の JSON を areas.json のステージの "guide" に手で貼る）
 //   [--replay <エリア>]（--guide の えらびぼし・ほしよみ の参考の行で遊び直すエリア。既定は続けて遊んだ いちばん奥。M27 の D5）
+//   [--fresh]（途中から遊ぶ とっておき〔scripts/lib/sim-cache.ts〕を使わず、森から遊ぶ。ふだんは要らない：
+//     着くまでのエリア・BALANCE・ロジックが変われば、とっておきは自動で使われなくなる）
 
 import { resolve } from 'node:path'
 import { parseContent } from '../src/data/parseContent.ts'
 import { BALANCE } from '../src/game/balance.ts'
 import { isDirectRun, parseArgs } from './lib/cli.ts'
 import { readRawContent } from './lib/fs-content.ts'
+import { diskArrivalCache } from './lib/sim-cache.ts'
 import { SIM_AREA_IDS, SIM_DEFAULTS, type SimAreaId } from './lib/sim-config.ts'
 import { GUIDE_DEFAULT_RUNS, runGuide } from './lib/sim-guide.ts'
 import { runSim } from './lib/sim-report.ts'
@@ -29,7 +32,7 @@ function positiveInt(value: string | undefined, fallback: number, name: string):
 function main(): void {
   const parsed = parseArgs(process.argv.slice(2), {
     valueOptions: ['runs', 'seed', 'questions', 'set', 'only', 'area', 'replay'],
-    flagOptions: ['guide'],
+    flagOptions: ['guide', 'fresh'],
     repeatable: ['set'],
   })
   if (!parsed.ok) {
@@ -91,8 +94,10 @@ function main(): void {
     )
     return
   }
+  const arrivals = flags.has('fresh') ? undefined : diskArrivalCache(process.cwd())
   console.log(
     runSim({
+      ...(arrivals === undefined ? {} : { arrivals }),
       base: result.content,
       balance: set.balance,
       questions,
@@ -103,6 +108,7 @@ function main(): void {
       ...(values.get('only') === undefined ? {} : { only: values.get('only') }),
     }),
   )
+  arrivals?.flush()
 }
 
 if (isDirectRun(import.meta.url)) {

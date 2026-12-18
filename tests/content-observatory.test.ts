@@ -53,8 +53,7 @@ describe('星の天文台（M27 の D4）', () => {
 
   it('戦闘の背景は作らない（M26 の D12）。ぬし戦の背景だけ', () => {
     expect(observatory.art?.battle).toBeUndefined()
-    // すみかの絵がまだ無いので、仮にからくり工場の絵を指している（M27 の D1。届いたら observatory-lair に替える）
-    expect(observatory.art?.boss).toBe('factory-lair')
+    expect(observatory.art?.boss).toBe('observatory-lair')
   })
 
   it('全ステージに目安 Lv がある（M25。pnpm sim --guide の値）', () => {
@@ -85,12 +84,14 @@ describe('星の天文台（M27 の D4）', () => {
     expect(zako.filter((m) => m.attack === top).map((m) => m.id)).toEqual(['tsukinowa-observatory'])
   })
 
-  it('並びの決まり：ザコの HP の合計と ぬしの HP×攻撃力は、からくり工場より大きく、伸びは 1.3倍まで（手順書 2章）', () => {
+  it('並びの決まり：ザコの HP の合計と ぬしの HP×攻撃力は、からくり工場より大きい。ぬしの伸びは こうたい の分だけ大きい（手順書 2章）', () => {
     const sum = (id: string) => zakoOf(id).reduce((n, m) => n + m.hp, 0)
     expect(sum('observatory')).toBeGreaterThan(sum('factory'))
     const power = (id: string) => monster(id).hp * monster(id).attack
     expect(power('tenmon-observatory')).toBeGreaterThan(power('takumin-factory'))
-    expect(power('tenmon-observatory') / power('takumin-factory')).toBeLessThanOrEqual(1.3)
+    // 星の天文台は こうたい（気絶した子を満タンの控えと替える）を使える最初のエリアなので、ぬしだけ 1.3倍の決まりを外し、
+    // こうたい ありの sim で決めた（いその決定 2026-12-18：案A、難しめ。M27.md 11.6）。2倍は越えない
+    expect(power('tenmon-observatory') / power('takumin-factory')).toBeLessThanOrEqual(2)
   })
 
   it('ナガレリスの経験値は、星の天文台のどのザコよりも多い（M16 の2章の5）', () => {

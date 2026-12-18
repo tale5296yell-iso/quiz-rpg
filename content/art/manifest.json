@@ -192,12 +192,14 @@
     { "set": "hoshiuma", "base": "zako-observatory-3.jpg", "blink": "zako-observatory-3-blink.jpg", "clipX": [0, 880], "crop": [59, 236, 787, 1044], "key": "green" },
     { "set": "hoshikujaku", "base": "zako-observatory-3.jpg", "blink": "zako-observatory-3-blink.jpg", "clipX": [880, 1765], "crop": [915, 196, 814, 1104], "key": "green" },
     { "set": "tsukinowa", "base": "zako-observatory-3.jpg", "blink": "zako-observatory-3-blink.jpg", "clipX": [1765, 2576], "crop": [1801, 255, 690, 1038], "key": "green" },
-    { "set": "tenmon", "base": "tenmon.jpg", "blink": "tenmon-blink.jpg", "crop": [99, 129, 1904, 1848], "maxSize": 800, "key": "green" }
+    { "set": "tenmon", "base": "tenmon.jpg", "blink": "tenmon-blink.jpg", "crop": [99, 129, 1904, 1848], "maxSize": 800, "key": "green" },
+    { "set": "nagarerisu", "base": "rare-observatory.jpg", "blink": "rare-observatory-blink.jpg", "crop": [8, 216, 905, 612], "glow": "#ffe296" }
   ],
   "backdrops": [
     { "name": "festival-battle", "raw": "bg-battle-festival.jpg" },
     { "name": "festival-lair", "raw": "bg-battle-festival-lair.jpg" },
     { "name": "factory-lair", "raw": "bg-battle-factory-lair.jpg" },
+    { "name": "observatory-lair", "raw": "bg-battle-observatory-lair.jpg" },
     { "name": "factory-field-1", "raw": "field-factory-1.jpg" },
     { "name": "factory-field-2", "raw": "field-factory-2.jpg" },
     { "name": "factory-field-3", "raw": "field-factory-3.jpg" },

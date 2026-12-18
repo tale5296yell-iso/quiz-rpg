@@ -17,6 +17,7 @@ export const TRACK_IDS = [
   'festival',
   'factory',
   'observatory',
+  'library',
   'battle',
   'boss',
   'clear',
@@ -585,6 +586,41 @@ const OBSERVATORY: TrackDef = {
   ],
 }
 
+// ---- 魔法の図書館：静かで知的、少し不思議（ニ短調。オーボエの旋律、ピチカートの低音はページをめくる足取り、
+// チェレスタの きらめき。M28。天文台〔変ホ長調・ホルンとハープの広い響き〕と分けて、短調・木管・はじく音にした） ----
+const LIBRARY_PROG =
+  'Dm | Bb | Gm | A | Dm | F | Gm7 | A | Bb | C | Am | Dm | Gm | Bbmaj7 | Asus4 | A'
+const LIBRARY_MELODY = joinParts(
+  'A4 - - - D5 - F5 -',
+  'E5 - D5 - - - . .',
+  'Bb4 - - - D5 - G5 -',
+  'F5 - E5 - C#5 - - -',
+  'D5 - - - F5 - A5 -',
+  'G5 - F5 - C5 - - -',
+  'D5 - - - F5 - E5 -',
+  'C#5 - - - - - . .',
+  'D5 - - - F5 - Bb5 -',
+  'A5 - G5 - E5 - - -',
+  'C5 - - - E5 - A5 -',
+  'F5 - - - - - . .',
+  'G5 - - - Bb5 - A5 -',
+  'F5 - - - D5 - A4 -',
+  'D5 - - - E5 - - -',
+  'C#5 - - - - - . .',
+)
+const LIBRARY: TrackDef = {
+  bpm: 104,
+  stepsPerBar: S,
+  bars: 16,
+  fadeIn: 2.5,
+  parts: [
+    { inst: 'oboe', gain: 0.26, notes: LIBRARY_MELODY },
+    { inst: 'pizz', gain: 0.24, notes: chordPart(LIBRARY_PROG, S, '1 . 5 . 8 . 5 .', 2) },
+    { inst: 'celesta', gain: 0.08, notes: chordPart(LIBRARY_PROG, S, '. . 10 . . 12 . 10', 4) },
+    { inst: 'strings', gain: 0.1, notes: chordPart(LIBRARY_PROG, S, 'chord - - - - - - -', 3) },
+  ],
+}
+
 // ---- 戦闘：ザコとの戦い（ホ短調。速い刻みと金管の旋律。全エリアで共通。M11 でユーザーの指示で道中の曲と分けた） ----
 const BATTLE_PROG = 'Em | C | D | Em | Em | C | Am | B | C | D | Bm | Em | Am | C | D | B'
 const BATTLE: TrackDef = {
@@ -997,6 +1033,7 @@ export const TRACKS: Readonly<Record<TrackId, TrackDef>> = {
   festival: FESTIVAL,
   factory: FACTORY,
   observatory: OBSERVATORY,
+  library: LIBRARY,
   battle: BATTLE,
   boss: BOSS,
   clear: CLEAR,
@@ -1015,13 +1052,25 @@ export const AREA_TRACKS: Readonly<Record<string, TrackId>> = {
   festival: 'festival',
   factory: 'factory',
   observatory: 'observatory',
+  library: 'library',
 }
 
 /** 次に要りそうな曲（先に書き出しておく。D1）。エリアに入ると 3 秒で戦闘の曲に変わるので、地図で両方を作っておく */
 export const NEXT_TRACKS: Readonly<Record<TrackId, readonly TrackId[]>> = {
   title: ['map'],
   // 地図からはどのエリアにも入れるので、エリアの曲を両方先に作る（M16 の計画レビュー）
-  map: ['forest', 'cave', 'ruins', 'fruit', 'snow', 'festival', 'factory', 'observatory', 'battle'],
+  map: [
+    'forest',
+    'cave',
+    'ruins',
+    'fruit',
+    'snow',
+    'festival',
+    'factory',
+    'observatory',
+    'library',
+    'battle',
+  ],
   forest: ['battle', 'boss'],
   cave: ['battle', 'boss'],
   ruins: ['battle', 'boss'],
@@ -1030,6 +1079,7 @@ export const NEXT_TRACKS: Readonly<Record<TrackId, readonly TrackId[]>> = {
   festival: ['battle', 'boss'],
   factory: ['battle', 'boss'],
   observatory: ['battle', 'boss'],
+  library: ['battle', 'boss'],
   // ステージクリアの短い曲も、戦いの間に作っておく（画面が出たときに頭から鳴らすため）
   battle: ['boss', 'stageClear'],
   boss: ['clear'],

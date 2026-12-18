@@ -244,12 +244,15 @@ export type Balance = {
     >
   }
   /**
-   * ボスの ためる攻撃（monsters.json の charge が true のボスだけ。M15 の D2）。
-   * 敵の番を数え、every 回ごとに1回 ためて（その番は攻撃しない）、次の番に 攻撃力 × multiplier
+   * ボスの ためる攻撃（monsters.json の charge が true のモンスター。M15 の D2）。
+   * 敵の番を数え、every 回ごとに1回 ためて（その番は攻撃しない）、次の番に 攻撃力 × multiplier。
+   * M28 の Q4（いその決定 2026-12-18「そろそろザコにも」）：ランクが zakoFromRank 以上のエリアのザコにも付けてよい
    */
   readonly bossCharge: {
     readonly every: number
     readonly multiplier: number
+    /** ザコに charge を付けてよい、いちばん低いエリアのランク（それより前のエリアのザコに付けると内容の検査がエラー） */
+    readonly zakoFromRank: number
   }
   /**
    * ぬしの全体攻撃（monsters.json の sweep が true のボスだけ。M19、いその決定 2026-12-11「ふつうは1匹に当て、ときどき全体攻撃」）。
@@ -561,7 +564,7 @@ export const BALANCE = {
       expUp: 'expRate',
     },
   },
-  bossCharge: { every: 4, multiplier: 3 },
+  bossCharge: { every: 4, multiplier: 3, zakoFromRank: 3 },
   bossSweep: { every: 3, multiplier: 1.5 },
   enemyDamageSpread: 0.2,
   rare: { chancePerStage: 0.05 },

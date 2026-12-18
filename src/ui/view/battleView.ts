@@ -9,6 +9,7 @@ import type { Monster, Question } from '../../data/schema.ts'
 import type { GameContext } from '../../game/context.ts'
 import { chainBonus } from '../../game/damage.ts'
 import { enemyStats, isChargeTurn, sweepComing } from '../../game/enemy.ts'
+import { enemyIntent } from '../../game/enemyIntent.ts'
 import {
   activeFavorites,
   activeMembers,
@@ -218,6 +219,15 @@ export type BattleView = {
   readonly sweepComing: boolean
   /** 次の敵の番は ぬしが ちからを ためる番（攻撃しない。次の札で、狙われる仲間を出さない） */
   readonly chargeTurnComing: boolean
+  /**
+   * みとおし で見た、次の敵の番に ねらわれる仲間とダメージの幅（M28。吹き出しの後も、答えるまで顔の札に残す）。
+   * みとおし を使っていない・攻撃して こない・たてで防ぐ ときは null
+   */
+  readonly foreseen: {
+    readonly targetIds: readonly string[]
+    readonly low: number
+    readonly high: number
+  } | null
   /** まもりのたてが立っている */
   readonly shield: boolean
   /** 相手がエリアのレアモンスター（戦闘中、まわりに金のきらめき。M16 の D3） */
@@ -693,6 +703,24 @@ function memberViews(
 }
 
 /** 戦闘画面の見え方。戦闘中でなければ null */
+/**
+ * みとおし の予告を顔の札に残すか（M28）。使った直後は残りの数が満タンで、答えると減る。
+ * だから「満タンの間」が「使ってから、まだ答えていない間」。ねらいは今の状態から求め直す
+ * （使った後に こうたい・かばう で顔ぶれが変われば、札も変わる。enemyIntent.ts）
+ */
+export function foreseenOf(
+  run: RunState,
+  battle: BattleState,
+  monster: Monster,
+  ctx: GameContext,
+): BattleView['foreseen'] {
+  if (battle.isTutorial) return null
+  if ((run.spellCooldowns.mitooshi ?? 0) < ctx.balance.spells.mitooshi.cooldown) return null
+  const intent = enemyIntent(run, battle, monster, ctx.balance)
+  if (intent.kind !== 'attack' || intent.shielded) return null
+  return { targetIds: intent.targetIds, low: intent.low, high: intent.high }
+}
+
 export function battleView(save: Save, ctx: GameContext): BattleView | null {
   const run = save.run
   const battle = run?.battle
@@ -761,6 +789,7 @@ export function battleView(save: Save, ctx: GameContext): BattleView | null {
     charging: battle.charging,
     sweepComing: sweepComing(monster, battle.enemyTurns, battle.charging, ctx.balance),
     chargeTurnComing: isChargeTurn(monster, battle.enemyTurns + 1, battle.charging, ctx.balance),
+    foreseen: foreseenOf(run, battle, monster, ctx),
     shield: battle.shield,
     rare: area !== undefined && isRareMonster(area, monster.id),
     glowSpell: shown.glow ?? null,

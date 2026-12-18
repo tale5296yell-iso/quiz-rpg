@@ -96,9 +96,9 @@ export const FIELD_AREA: Readonly<Record<string, Readonly<Record<string, TextEnt
   library: {
     walk3: t('bubble', 'ぱらり、ぱらり。どこかで ページを めくる {音|おと}が する…'),
     walk4: t('bubble', '{古|ふる}い {紙|かみ}と インクの {匂|にお}いが して くる…'),
-    walk5: t('bubble', 'ろうそくの {明|あ}かりが、ゆらりと {揺|ゆ}れた…'),
+    walk5: t('bubble', 'どこか {遠|とお}くで、ろうそくの {明|あ}かりが ゆらめいた…'),
     walk6: t('bubble', 'しんと {静|しず}かで、{自分|じぶん}の {足音|あしおと}だけが {響|ひび}く…'),
-    encounter: t('bubble', '{本|ほん}の {陰|かげ}から {何|なに}かが {飛|と}び{出|だ}して きた！'),
+    encounter: t('bubble', '{物陰|ものかげ}から {何|なに}かが {飛|と}び{出|だ}して きた！'),
   },
 }
 

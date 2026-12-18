@@ -100,9 +100,12 @@ export function PartyRow({
           foreseen !== null &&
           foreseen.targetIds.includes(m.id) &&
           m.state !== 'covering'
+        // 札の文が「ねらい」になるときだけ、警告の色にする（色だけで示さない）
+        const showAim =
+          aimed && (m.state === 'wait' || m.state === 'ready' || m.state === 'passive')
         const chip = fainted
           ? say(BATTLE.faintedLabel)
-          : aimed && (m.state === 'wait' || m.state === 'ready' || m.state === 'passive')
+          : showAim
             ? say(BATTLE.foreseenLabel, { low: foreseen.low, high: foreseen.high })
             : chipText(m, wait, sweepComing)
         // 知恵比べで仲間に なった瞬間：帯に ぽんと入る（M19 の D9）
@@ -169,7 +172,7 @@ export function PartyRow({
             </button>
             {chip === '' ? null : (
               <span
-                className={`face-chip ${ready && !aimed ? 'face-chip-ok' : ''} ${(m.state === 'covering' && sweepComing) || aimed ? 'face-chip-warn' : ''}`}
+                className={`face-chip ${ready && !showAim ? 'face-chip-ok' : ''} ${(m.state === 'covering' && sweepComing) || showAim ? 'face-chip-warn' : ''}`}
               >
                 <Ruby text={chip} mode={mode} />
               </span>

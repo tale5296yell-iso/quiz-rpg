@@ -47,15 +47,18 @@ type TierCooldown = { readonly cooldown: number }
  * ランクの型（2ばい〜ふんばり）は段（Tiered）、ぬしの技とレアの型は今の形（進化で変わるだけ。段を数えない。M24 の D3）
  */
 export type CompanionSkillsBalance = {
-  /** 2ばい：次の正解のダメージ × power（ため の枠） */
-  readonly double: Tiered<TierCooldown> & { readonly power: number }
+  /** 2ばい：次の正解のダメージ × power（ため の枠）。uses 回の正解まで効く（段4 で 2。M28 の D2） */
+  readonly double: Tiered<TierCooldown & { readonly uses: number }> & { readonly power: number }
   /** ほしあげ：次の正解の★を ＋power（★5 まで）。uses 回の正解まで効く（ため の枠） */
   readonly starUp: Tiered<TierCooldown & { readonly uses: number }> & { readonly power: number }
   /**
    * とくいよび：候補の1つを得意のジャンルに。候補に得意があれば、その★を ＋starBoost。
-   * replaceBoost は、得意に入れ替えた候補の★に足す数（0 なら足さない。段3 で ＋1。みちしお と同じ形）
+   * replaceBoost は、得意に入れ替えた候補の★に足す数（0 なら足さない。段3 で ＋1。みちしお と同じ形）。
+   * slots は入れ替える枠の数（段4 で 2。M28 の D2）
    */
-  readonly favoriteCall: Tiered<TierCooldown & { readonly replaceBoost: number }> & {
+  readonly favoriteCall: Tiered<
+    TierCooldown & { readonly replaceBoost: number; readonly slots: number }
+  > & {
     readonly starBoost: number
   }
   /** はやよみ：いそ の スキルの残りを amount ずつ へらす */
@@ -71,6 +74,23 @@ export type CompanionSkillsBalance = {
   readonly cheer: Tiered<TierCooldown & { readonly amount: number }>
   /** ふんばり（ランク2）：このターンの敵の番、仲間は HP 0 にならず 1 で残る（新しい欄なし。battle.skillUsers から読む） */
   readonly endure: Tiered<TierCooldown>
+  /**
+   * まけない2ばい（ランク3。M28 の D2）：次の正解 × power。まちがえても消えず、正解するまで残る。
+   * uses 回の正解まで効く。2ばい より クールタイムを1つ重くして「消えない」の分を払う
+   */
+  readonly steadyDouble: Tiered<TierCooldown & { readonly uses: number }> & {
+    readonly power: number
+  }
+  /**
+   * おこす（ランク3。M28 の D2）：気絶している仲間を1匹、最大HP × healRate（切り上げ）で起こす。
+   * 起こすのは、最大HP の いちばん高い子（同じなら顔ぶれの並びの先）
+   */
+  readonly revive: Tiered<TierCooldown & { readonly healRate: number }>
+  /**
+   * ひらくほん（ショカン。M28 の D3）：候補のうち、つれている子の得意でない物（分かっている弱点の枠は除く）を、
+   * 全部 得意のジャンルに入れ替え、入れ替えた枠の★を ＋starBoost
+   */
+  readonly openBook: SkillCooldown & { readonly starBoost: number }
   /** なんどでも（クマゴン）：次の正解 × power。まちがえても消えず、正解するまで残る */
   readonly persistDouble: SkillCooldown & { readonly power: number }
   /** みちしお（エイゴン）：候補の1つを得意のジャンルにし、その★を ＋starBoost */
@@ -346,9 +366,15 @@ export const BALANCE = {
     rankHpBonus: [0, 0.1, 0.2, 0.3],
     skills: {
       // ランクの型は段1〜3（M24 の D3。段1 ＝ M23 までの値、段2 ＝ M23 までの進化の値。段3 は仮）
+      // 段4（ランク3 の進化）は M28 の D2：CT2 の型は CT を下げず、効く回数・枠を増やす（CT1 だと毎ターン使える）
       double: {
         fromTier: 1,
-        tiers: [{ cooldown: 4 }, { cooldown: 3 }, { cooldown: 2 }],
+        tiers: [
+          { cooldown: 4, uses: 1 },
+          { cooldown: 3, uses: 1 },
+          { cooldown: 2, uses: 1 },
+          { cooldown: 2, uses: 2 },
+        ],
         power: 2,
       },
       starUp: {
@@ -357,15 +383,17 @@ export const BALANCE = {
           { cooldown: 3, uses: 1 },
           { cooldown: 3, uses: 2 },
           { cooldown: 3, uses: 3 },
+          { cooldown: 3, uses: 4 },
         ],
         power: 1,
       },
       favoriteCall: {
         fromTier: 1,
         tiers: [
-          { cooldown: 3, replaceBoost: 0 },
-          { cooldown: 2, replaceBoost: 0 },
-          { cooldown: 2, replaceBoost: 1 },
+          { cooldown: 3, replaceBoost: 0, slots: 1 },
+          { cooldown: 2, replaceBoost: 0, slots: 1 },
+          { cooldown: 2, replaceBoost: 1, slots: 1 },
+          { cooldown: 2, replaceBoost: 1, slots: 2 },
         ],
         starBoost: 1,
       },
@@ -375,6 +403,7 @@ export const BALANCE = {
           { cooldown: 4, amount: 2 },
           { cooldown: 4, amount: 3 },
           { cooldown: 3, amount: 3 },
+          { cooldown: 3, amount: 4 },
         ],
       },
       cover: {
@@ -383,6 +412,7 @@ export const BALANCE = {
           { cooldown: 3, times: 1 },
           { cooldown: 3, times: 2 },
           { cooldown: 3, times: 3 },
+          { cooldown: 3, times: 4 },
         ],
       },
       // ランク2の型（M24 の D2。値は仮。雪山の sim と いそが触って決める）
@@ -391,6 +421,7 @@ export const BALANCE = {
         tiers: [
           { cooldown: 3, cap: 2 },
           { cooldown: 3, cap: 3 },
+          { cooldown: 3, cap: 4 },
         ],
       },
       cheer: {
@@ -398,9 +429,29 @@ export const BALANCE = {
         tiers: [
           { cooldown: 4, amount: 2 },
           { cooldown: 4, amount: 3 },
+          { cooldown: 3, amount: 3 },
         ],
       },
-      endure: { fromTier: 2, tiers: [{ cooldown: 4 }, { cooldown: 3 }] },
+      // ふんばり の段4 は CT2（★2 は ランク3 から最大HP。CT2 を ★2 で下げると空振りになるため）
+      endure: { fromTier: 2, tiers: [{ cooldown: 4 }, { cooldown: 3 }, { cooldown: 2 }] },
+      // ランク3の型（M28 の D2。値は仮。図書館の sim と いそが触って決める）
+      steadyDouble: {
+        fromTier: 3,
+        tiers: [
+          { cooldown: 3, uses: 1 },
+          { cooldown: 3, uses: 2 },
+        ],
+        power: 2,
+      },
+      revive: {
+        fromTier: 3,
+        tiers: [
+          { cooldown: 6, healRate: 0.5 },
+          { cooldown: 5, healRate: 1 },
+        ],
+      },
+      // ひらくほん（ショカン。M28 の D3。仮）
+      openBook: { cooldown: 6, evolvedCooldown: 5, starBoost: 1 },
       persistDouble: { cooldown: 6, evolvedCooldown: 5, power: 2 },
       favoriteStar: { cooldown: 6, evolvedCooldown: 5, starBoost: 1 },
       resetAllies: { cooldown: 6, evolvedCooldown: 5 },
@@ -485,7 +536,7 @@ export const BALANCE = {
     expRateBonus: 0.1,
     // とくいよび は進化で 2 になり、★2 の −1 で下限を割るので、初めから最大HP（K1 の たたき台）。
     // 2ばい は ランク2 の子が進化すると 2 になるので、ランク2 は最大HP（M24 の D3）。
-    // ふんばり は段3 で 3 → ★2 で 2（空振りではない。仮に cooldown にして sim で見る。M24 の D3）
+    // ふんばり は段3 で 3 → ★2 で 2（空振りではない。仮に cooldown にして sim で見る。M24 の D3）。段4 は CT2 なので、ランク3 から最大HP（M28 の D2）
     star2: {
       double: ['cooldown', 'maxHp'],
       starUp: 'cooldown',
@@ -498,11 +549,14 @@ export const BALANCE = {
       harvest: 'cooldown',
       chain: 'cooldown',
       cheer: 'cooldown',
-      endure: 'cooldown',
+      endure: ['cooldown', 'cooldown', 'maxHp'],
       hearth: 'cooldown',
       oonigiwai: 'cooldown',
       resetSpells: 'cooldown',
       starRead: 'cooldown',
+      steadyDouble: 'cooldown',
+      revive: 'cooldown',
+      openBook: 'cooldown',
       shards: 'shards',
       expUp: 'expRate',
     },
@@ -532,6 +586,8 @@ export const BALANCE = {
     koutai: { cooldown: 1, learnAfterClears: 7, perStage: true },
     // えらびぼし（M27 の Q2・D3 の案 D。テンモンに勝つと覚える。クールタイムは仮）
     erabiboshi: { cooldown: 6, learnAfterClears: 8 },
+    // みとおし（M28 の D4・Q1）：敵の次の番（ねらう仲間とダメージの幅）を先に見せる。ショカンに勝って覚える
+    mitooshi: { cooldown: 5, learnAfterClears: 9 },
   },
   relief: {
     suggestRelaxedAfterLosses: 2,

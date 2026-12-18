@@ -201,6 +201,22 @@ export const GameEventSchema = z.discriminatedUnion('type', [
       from: GenreIdSchema,
       genre: GenreIdSchema,
     }),
+    /**
+     * みとおし：敵の次の番（intent が attack なら、当たる子・1匹が受ける量の幅・全体攻撃・ためた攻撃・たて・かばう）。
+     * M28 の D4。形を足すだけで版は上げない
+     */
+    z.strictObject({
+      type: z.literal('spellCast'),
+      spell: z.literal('mitooshi'),
+      intent: z.enum(['attack', 'charge', 'none']),
+      targetIds: z.array(nonEmpty),
+      low: count,
+      high: count,
+      sweep: z.boolean(),
+      charged: z.boolean(),
+      shielded: z.boolean(),
+      covered: z.boolean(),
+    }),
   ]),
   z.strictObject({ type: z.literal('genreOptionsRefreshed') }),
   z.strictObject({ type: z.literal('enemyDefeated'), monsterId: nonEmpty }),

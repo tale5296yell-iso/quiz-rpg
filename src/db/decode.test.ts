@@ -183,6 +183,57 @@ describe('decodeSave', () => {
     expect(decodeSave(roundTrip(added), ctx)).toEqual({ ok: true, save: added, repairs: [] })
   })
 
+  it('M28 で足した値（みとおし の残りと記録・ランク3の型と ひらくほん の記録・まけない2ばい の ため）を含む保存も、版を上げずに読める（M28 の D2〜D4）', () => {
+    const save = inBattle()
+    const run = save.run
+    const battle = run?.battle
+    const by = run?.members[0]?.id
+    if (
+      run === null ||
+      run === undefined ||
+      battle === null ||
+      battle === undefined ||
+      by === undefined
+    ) {
+      throw new Error('戦闘の途中ではありません')
+    }
+    const added: Save = {
+      ...save,
+      // みとおし は ぬしを9体 倒して覚える（覚えていない スキルの残りは、読むときに 0 に直されるため）
+      progress: {
+        ...save.progress,
+        clearedAreaIds: ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i'],
+      },
+      run: {
+        ...run,
+        spellCooldowns: { mitooshi: 5 },
+        battle: {
+          ...battle,
+          prepared: { kind: 'double', by, power: 2, left: 2, keepOnMiss: true },
+          skillUsers: [by],
+        },
+      },
+      events: [
+        { type: 'companionSkill', companionId: by, skill: 'steadyDouble' },
+        { type: 'companionSkill', companionId: by, skill: 'revive' },
+        { type: 'companionSkill', companionId: by, skill: 'openBook' },
+        {
+          type: 'spellCast',
+          spell: 'mitooshi',
+          intent: 'attack',
+          targetIds: [by],
+          low: 4,
+          high: 6,
+          sweep: false,
+          charged: false,
+          shielded: false,
+          covered: false,
+        },
+      ],
+    }
+    expect(decodeSave(roundTrip(added), ctx)).toEqual({ ok: true, save: added, repairs: [] })
+  })
+
   it('Zod に落ちるデータは invalid', () => {
     const save = roundTrip(veteran(0))
     if (typeof save !== 'object' || save === null) throw new Error('オブジェクトではありません')

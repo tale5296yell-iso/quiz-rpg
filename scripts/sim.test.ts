@@ -132,6 +132,7 @@ describe('集計と判定', () => {
         saabisu: 0,
         koutai: 0,
         erabiboshi: 0,
+        mitooshi: 0,
       },
       zakoBattleQuestions: [3, 5],
       questionsByStage: [10],

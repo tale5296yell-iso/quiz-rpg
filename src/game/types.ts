@@ -81,6 +81,7 @@ export const SPELL_IDS = [
   'saabisu',
   'koutai',
   'erabiboshi',
+  'mitooshi',
 ] as const
 export type SpellId = (typeof SPELL_IDS)[number]
 
@@ -94,6 +95,8 @@ export type SpellId = (typeof SPELL_IDS)[number]
  * - oonigiwai：おおにぎわい（ミケオンド。M25 の D2）
  * - resetSpells：なおしや（タクミン。いそのスキルのクールタイムを全部 0 にする。M26 の D2）
  * - starRead：ほしよみ（テンモン。次の正解の★を ＋2。2回、進化で3回。ため の枠は ほしあげ と同じ starUp。M27 の D2）
+ * - steadyDouble：まけない2ばい／revive：おこす（ランク3の型。M28 の D2）
+ * - openBook：ひらくほん（ショカン。得意でない候補を全部 得意のジャンルに替え、その★を ＋1。M28 の D3）
  * - shards：かけらあつめ／expUp：けいけんアップ（レア。ボタンにせず、つれているだけで効く）
  */
 export const COMPANION_SKILL_IDS = [
@@ -113,6 +116,9 @@ export const COMPANION_SKILL_IDS = [
   'oonigiwai',
   'resetSpells',
   'starRead',
+  'steadyDouble',
+  'revive',
+  'openBook',
   'shards',
   'expUp',
 ] as const
@@ -120,7 +126,7 @@ export type CompanionSkillId = (typeof COMPANION_SKILL_IDS)[number]
 
 /**
  * ランクの型（段で値が変わる。M24 の D3）。ぬしの技・レアの型は段を数えない（進化で変わるだけ）。
- * chain・cheer・endure は ランク2 から出る型
+ * chain・cheer・endure は ランク2 から、steadyDouble・revive は ランク3 から出る型（M28 の D2）
  */
 export const TIERED_SKILL_IDS = [
   'double',
@@ -131,6 +137,8 @@ export const TIERED_SKILL_IDS = [
   'chain',
   'cheer',
   'endure',
+  'steadyDouble',
+  'revive',
 ] as const satisfies readonly CompanionSkillId[]
 export type TieredSkillId = (typeof TIERED_SKILL_IDS)[number]
 

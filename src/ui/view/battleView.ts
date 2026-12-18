@@ -301,6 +301,7 @@ const ANYTIME_SKILLS: readonly CompanionSkillId[] = [
   'cheer',
   'endure',
   'hearth',
+  'revive',
 ]
 
 /** 仲間の スキルを使えない理由（ふりがな記法つき） */

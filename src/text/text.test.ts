@@ -181,6 +181,7 @@ describe('進化した スキルの名前（M20 の K9）', () => {
       'favoriteStar',
       'hearth',
       'oonigiwai',
+      'openBook',
       'persistDouble',
       'resetAllies',
       'resetSpells',
@@ -192,7 +193,7 @@ describe('進化した スキルの名前（M20 の K9）', () => {
   it('説明に書いた数は BALANCE の段の値と同じ（ランク2・進化前の子は段2。M24 の D3・計画レビュー E2）', () => {
     const { starUp, quickRead, cover, chain, cheer } = BALANCE.party.skills
     const note = (id: CompanionSkillId, tier: number) => companionSkillNote(id, tier).text
-    for (const tier of [1, 2, 3]) {
+    for (const tier of [1, 2, 3, 4]) {
       expect(note('quickRead', tier), `quickRead ${tier}`).toContain(
         `${tierValue(quickRead, tier).amount}{回分`,
       )

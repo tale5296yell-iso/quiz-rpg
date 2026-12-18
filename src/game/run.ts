@@ -26,6 +26,7 @@ import {
   sweepBase,
   sweepComing,
 } from './enemy.ts'
+import { aimIndex, enemyIntent } from './enemyIntent.ts'
 import { fieldStopReasons } from './field.ts'
 import { defeatExp } from './growth.ts'
 import { updateMissions } from './missions.ts'
@@ -58,8 +59,10 @@ import { ceilByRate, floorByRate } from './rate.ts'
 import { lossStreakOf } from './save.ts'
 import {
   applyFavoriteCall,
+  applyOpenBook,
   isEnduring,
   resetTargets,
+  reviveTarget,
   reviveTargets,
   skillStatus,
 } from './skills.ts'
@@ -1003,7 +1006,7 @@ function answerTutorial(
 
 /**
  * 相手の番（交代制。M7 の D15・M19 の D5）：相手の攻撃と、いやしの説明のきっかけ。
- * 攻撃は、かばう が立っていれば その子に、なければ 気絶していない子から乱数で1匹に当てる。
+ * 攻撃は、かばう が立っていれば その子に、なければ 気絶していない子の1匹に当てる（だれかは aimIndex。M28 の D4）。
  * 全体攻撃の強敵（monster.sweep）は、気絶していない全員に当てる（たては全員を守る）。かばう が立っていれば、
  * その子が全員の分をまとめて受ける（攻撃力 × 気絶していない数。いその決定 2026-12-11「それも含めて戦略」）。
  * ためる攻撃のボス（M15 の D2）は、every 回ごとに1回 ためて（その番は攻撃しない）、次の番に 攻撃力 × multiplier。
@@ -1056,9 +1059,17 @@ function enemyTurn(
   } else if (sweep) {
     targets = active
   } else {
-    const [index, next] = nextInt(rng, 0, active.length - 1)
-    rng = next
-    targets = [at(active, index)]
+    // ねらう仲間は戦闘の状態から決める（みとおし で先に見せた とおりに。M28 の D4。enemyIntent.ts）
+    targets = [
+      at(
+        active,
+        aimIndex(
+          run,
+          c.battle,
+          active.map((m) => m.id),
+        ),
+      ),
+    ]
   }
   // 全体攻撃は1匹ぶんを強める（予告があるので。いその決定 2026-12-11）
   const base = sweep ? sweepBase(raw, c.ctx.balance) : raw
@@ -1536,15 +1547,28 @@ function applySkill(c: BattleCtx, companionId: string): Outcome | null {
   const events: GameEvent[] = [{ type: 'companionSkill', companionId, skill }]
   switch (skill) {
     case 'double':
-    case 'persistDouble':
+    case 'steadyDouble':
+      // 2ばい・まけない2ばい（M28 の D2）：段で効く回数が変わる。まけない2ばい は まちがえても消えない
       battle = {
         ...battle,
         prepared: {
           kind: 'double',
           by: companionId,
           power: skills[skill].power,
+          left: tierValue(skills[skill], info.tier).uses,
+          keepOnMiss: skill === 'steadyDouble',
+        },
+      }
+      break
+    case 'persistDouble':
+      battle = {
+        ...battle,
+        prepared: {
+          kind: 'double',
+          by: companionId,
+          power: skills.persistDouble.power,
           left: 1,
-          keepOnMiss: skill === 'persistDouble',
+          keepOnMiss: true,
         },
       }
       break
@@ -1624,6 +1648,24 @@ function applySkill(c: BattleCtx, companionId: string): Outcome | null {
           ? starBoost
           : tierValue(skills.favoriteCall, info.tier).replaceBoost,
         c.ctx,
+        skill === 'favoriteStar' ? 1 : tierValue(skills.favoriteCall, info.tier).slots,
+      )
+      if (result === null) return null
+      const [genreOptions, rng] = result
+      run = { ...run, rngState: rng }
+      battle = { ...battle, genreOptions }
+      events.push({ type: 'genreOptionsRefreshed' })
+      break
+    }
+    case 'openBook': {
+      // ひらくほん（ショカン。M28 の D3）
+      const result = applyOpenBook(
+        run.rngState,
+        c.save,
+        run,
+        battle,
+        skills.openBook.starBoost,
+        c.ctx,
       )
       if (result === null) return null
       const [genreOptions, rng] = result
@@ -1686,6 +1728,20 @@ function applySkill(c: BattleCtx, companionId: string): Outcome | null {
           const target = companionInfo(c.save, m.id, c.ctx)
           return target === null ? m : { ...m, hp: Math.max(1, ceilByRate(target.maxHp, rate)) }
         }),
+      }
+      break
+    }
+    case 'revive': {
+      // おこす（ランク3。M28 の D2）：気絶している子を1匹（最大HP の いちばん高い子）、段の healRate で起こす
+      const targetId = reviveTarget(c.save, c.run, c.ctx)
+      const target = targetId === null ? null : companionInfo(c.save, targetId, c.ctx)
+      if (target === null) return null
+      const rate = tierValue(skills.revive, info.tier).healRate
+      run = {
+        ...run,
+        members: run.members.map((m) =>
+          m.id === target.id ? { ...m, hp: Math.max(1, ceilByRate(target.maxHp, rate)) } : m,
+        ),
       }
       break
     }
@@ -1879,6 +1935,40 @@ function castSpell(
         events: [
           { type: 'spellCast', spell, from, genre: swap.genre },
           { type: 'genreOptionsRefreshed' },
+        ],
+      }
+    }
+    case 'mitooshi': {
+      // みとおし（M28 の D4）：敵の次の番を求めて知らせる（状態は変えない。予告と実際は同じ決まり。enemyIntent.ts）
+      const intent = enemyIntent(run, c.battle, c.monster, c.ctx.balance)
+      return {
+        save: { ...c.save, run: { ...run, battle: c.battle } },
+        events: [
+          intent.kind === 'attack'
+            ? {
+                type: 'spellCast',
+                spell,
+                intent: 'attack',
+                targetIds: [...intent.targetIds],
+                low: intent.low,
+                high: intent.high,
+                sweep: intent.sweep,
+                charged: intent.charged,
+                shielded: intent.shielded,
+                covered: intent.covered,
+              }
+            : {
+                type: 'spellCast',
+                spell,
+                intent: intent.kind,
+                targetIds: [],
+                low: 0,
+                high: 0,
+                sweep: false,
+                charged: false,
+                shielded: false,
+                covered: false,
+              },
         ],
       }
     }

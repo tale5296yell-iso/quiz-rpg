@@ -21,6 +21,6 @@
 
 ---
 <!--
-レビューは「下書き」から「レビュー待ち」にしたときと、その後のプッシュで前より重いレベルになったときに回る（.github/workflows/ai-review.yml）。
-ラベル review:full で両方の AI、review:skip で回さない。
+main 向けの初回標準レビューは、実装ブランチが codex/* なら Claude、それ以外は Codex。重要箇所と review:full は両者。ワークフロー変更は別の PR で本人と Codex が確認し、自動修正しない。
+追加プッシュでは重要度が上がったときと初回自動修正の直後に再確認。通常の実装に review:skip は付けない。
 -->

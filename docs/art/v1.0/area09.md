@@ -18,14 +18,16 @@
 Draw a new image in exactly the same art style as the attached image: the same outline thickness and warm dark-brown line color, the same rounded, slightly simplified cartoon shapes, the same eye style with a white highlight, the same rich warm colors, soft cel shading and painterly texture. It must look like it belongs to the same game as the attached monsters. Do not make it more realistic than the attached image. Do not copy the attached animals or their poses. Ignore the background color of the attached image.
 A character sheet of three different original animal monsters from a magical library for a kids' RPG, side by side in one wide horizontal 16:9 image. Each one is a real animal with a fun twist from this place, not an object with a face. Every animal has the correct number of legs, arms and wings for its kind, and no extra limbs. Divide the image into three equal columns and put exactly one monster in the center of each column. Each monster is full body, about 75% of the image height, all three at the same scale and about the same size. Give each monster its own pose, body direction and silhouette. The monsters must not touch or overlap, and no part of a monster (tails, wings, horns, tools, books, brooms) may cross into the next column; leave a wide gap of empty background (at least 8% of the image width) between them and around the edges.
 They are grown-up and look a little stronger and more confident than the monsters in the attached image, but just as friendly and appealing: no baby faces, no blush on the cheeks, a small, sure smile. Cool now wins a little over cute (this is the ninth of sixteen areas).
-Left: a mouse with gray-brown fur whose long tail ends in a red ribbon bookmark, carrying an old book bigger than its head under one arm, clever and confident.
+Left: a red panda with rich reddish-brown fur and a long ringed tail whose tip is tied with a red ribbon bookmark, carrying an old book bigger than its head under one arm, clever and confident.
 Center: a black-and-white magpie-like bird whose beak is shaped like a golden quill-pen nib, a small bottle of black ink hanging from its neck, writing in the air with a flourish.
-Right: a guinea pig with orange, white and brown fur, wearing round golden glasses, sitting and reading a big open book with a serious, smart look.
+Right: a fennec fox with sandy cream fur and very large ears, wearing round golden glasses, sitting and reading a big open book with a serious, smart look.
 They are the weakest monsters of this area: the lightest bodies and the least gear, but still grown-up and capable, never scary.
 Do not use any blue, cyan or purple colors on the monsters. Shade white or pale fur and feathers with warm cream and light warm gray, never with blue.
 Background: one flat, solid, pure blue color (#0050FF) only, everywhere around and between the monsters. No gradient, no floor, no cast shadow, no dividing lines, no other objects.
 After you finish this image, also give me a second image: an edit of that exact same image where only the eyes are closed naturally, as in a quick blink, with relaxed, neutral eyelids that follow the shape of the open eyes (eyebrows and mouth unchanged; not smiling curved eyes, not squeezed shut). Everything else in the second image (characters, poses, sizes, positions, colors, background) must stay exactly the same as the first.
 ```
+
+- **ネズミ → レッサーパンダ、モルモット → フェネックに変えた**（2026-12-18、いその決定）：1回目の絵で、ネズミとモルモットがエリア7の ネジチュー（ネズミ）・ハムギア（ハムスター）とほぼ同じ見た目になった。どちらも まだ一覧にいない動物にした。一覧の名前（ヨミモル など）は M28 が直す
 
 ### 1-2. ナゾフィン・ジショレオン・ホウキン（`zako-library-2`。左から `nazofin` `jishoreon` `houkin`）
 

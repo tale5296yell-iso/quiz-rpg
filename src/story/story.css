@@ -387,6 +387,12 @@
   /* 勝った後の会話では、勝った瞬間の画面（BossWin）から立ったまま続く。初めて会うときは .st-meet が出す */
   animation: none;
 }
+.st-mon-far {
+  /* 8章の屋根の上：望遠鏡と丸屋根の間の床に、少し離れて伏せている大きさ。頭の上の2つの星を隠さない（M27） */
+  --mon-w: min(46%, 216px);
+  height: min(28%, 190px);
+  animation: none;
+}
 .st-mon-joined {
   bottom: 54%;
 }

@@ -3,6 +3,7 @@
 // 絵が届いたら：content/art/manifest.json の story に足して `pnpm art <名前>` → ここで import して url に入れる。
 
 import factoryLair from '../assets/art/backdrops/factory-lair.webp'
+import observatoryLair from '../assets/art/backdrops/observatory-lair.webp'
 import snowLair from '../assets/art/backdrops/snow-lair.webp'
 import type { StoryArt, StoryView, StoryWho } from '../text/story.ts'
 import p1 from './assets/prologue-1.webp'
@@ -24,8 +25,9 @@ import hill from './assets/story-hill.webp'
 import islandDusk from './assets/story-island-dusk.webp'
 import isoDrawing from './assets/story-iso-drawing.webp'
 import mapNight from './assets/story-map-night.webp'
-import observatoryBox from './assets/story-observatory-box.webp'
 import nightSea from './assets/story-night-sea.webp'
+import observatoryBox from './assets/story-observatory-box.webp'
+import observatoryRoof from './assets/story-observatory-roof.webp'
 import sewing from './assets/story-sewing.webp'
 import spring from './assets/story-spring.webp'
 import sunrise from './assets/story-sunrise.webp'
@@ -46,7 +48,16 @@ export type StoryPicture = {
   readonly rest?: StoryView
   /** 絵の中に姿が描いてある人。同じ人が2人に見えないよう、窓の上に顔を出さない */
   readonly shows?: readonly StoryWho[]
+  /**
+   * 床に立たせる子（sceneSteps.ts の FLOOR_ARTS）を、ぬしの大きさでなく、少し離れた所に立つ大きさで出す。
+   * 床が絵の下の3分の1で、文の窓より上に見える床が細い絵（屋根の上。望遠鏡と丸屋根の間に立たせ、星を隠さない）
+   */
+  readonly far?: true
 }
+
+/** その窓の絵で、床に立つ子を離れた所の大きさで出すか */
+export const standsFar = (step: SceneStep | undefined): boolean =>
+  step?.kind === 'talk' && step.art !== null && STORY_ART[step.art].far === true
 
 export const STORY_ART: Readonly<Record<StoryArt, StoryPicture>> = {
   home: { url: p1 },
@@ -90,14 +101,14 @@ export const STORY_ART: Readonly<Record<StoryArt, StoryPicture>> = {
   factoryWorkshop: { url: factoryLair },
   // 7章（M26。docs/art/v1.0/story-scenes-ch7.md）
   factoryBox: { url: factoryBox },
-  // 8章（M27。docs/art/v1.0/story-scenes-ch8.md）：屋根の上の夜空は まだ無い。
-  // 星の天文台のすみかの絵（observatory-lair）も まだ無いので、届くまでは からくり工場のすみかで代わりをする（屋根は夜の色にする）。
-  // 絵が届いたら、文と照らし直す（M27.md の 12章）
-  observatoryRoof: { url: null, stand: factoryLair, night: true },
+  // 8章（M27。docs/art/v1.0/story-scenes-ch8.md）
+  // 屋根の上の見晴らし台：左に三脚の真ちゅうの望遠鏡、右に白い丸屋根。明るい星と隣の小さな星は上から約23%・真ん中より少し右。
+  // 下の3分の1は何もない石の床で、テンモンの立ち絵が立つ（sceneSteps.ts の FLOOR_ARTS）
+  observatoryRoof: { url: observatoryRoof, far: true },
   // 机の上の小箱（上から見下ろす。ふたの5段目の左に図書館の地図。小箱の手前の側面が絵の高さの約68%まで）
   observatoryBox: { url: observatoryBox },
-  // 朝の丸屋根の中は、ぬしのすみかの背景をそのまま使う（observatory-lair が届いたら差し替える）
-  observatoryDome: { url: null, stand: factoryLair, night: true },
+  // 朝の丸屋根の中は、ぬしのすみかの背景をそのまま使う（丸い天井のガラスの向こうに星空。床にテンモンが立つ）
+  observatoryDome: { url: observatoryLair },
 }
 
 /** 話す人の顔（右向き。胸から上、地は透明）。窓の左上に小さく出す。いそは描かない（story.md 3章）。

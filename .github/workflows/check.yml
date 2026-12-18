@@ -40,5 +40,15 @@ jobs:
       # package.json の packageManager（pnpm の版）を使う
       - run: corepack enable
       - run: pnpm install --frozen-lockfile
-      - name: pnpm check（型チェック・Lint・コンテンツ検証・単体テスト・ビルド・ビルド結果の検査）
+      - name: 確認
         run: pnpm check
+      - name: 確認した組 ${{ github.event.pull_request.base.sha }} ${{ github.event.pull_request.head.sha }}
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          # 浅い取得でも、実際に検査したマージコミットの親を直接読める。
+          test "$(git cat-file -p HEAD | sed -n '2,3p')" = "$(printf 'parent %s\n' "$BASE" "$HEAD_SHA")"

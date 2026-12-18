@@ -948,11 +948,12 @@ export function runSim(options: SimOptions): string {
     .filter(
       (s) => only === undefined || `${scenarioLabel(s)} ${s.note} ${s.genreSet}`.includes(only),
     )
-    .flatMap((scenario) =>
-      [...runScenario(scenario, options, contextFor(scenario, options, cache)).entries()].map(
-        ([area, stats]) => ({ scenario, area, stats }),
-      ),
-    )
+    .flatMap((scenario) => {
+      const byArea = runScenario(scenario, options, contextFor(scenario, options, cache))
+      // シナリオごとに書く（途中で止めても、そこまでの とっておきは残る）
+      options.arrivals?.flush()
+      return [...byArea.entries()].map(([area, stats]) => ({ scenario, area, stats }))
+    })
   const areaTag = (area: SimAreaId) => (areas.length > 1 ? `【${SIM_AREA_LABELS[area]}】` : '')
   const lines: string[] = []
   lines.push(

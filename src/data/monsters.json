@@ -1819,7 +1819,7 @@
     "skill": "favoriteCall",
     "hpType": "frail",
     "attackStyle": "strike",
-    "art": { "emoji": "🔖" },
+    "art": { "emoji": "🔖", "image": "shiorin" },
     "description": "しっぽの {先|さき}に {赤|あか}い しおりの リボンを {結|むす}んだ レッサーパンダ。{本|ほん}を {抱|かか}えて {歩|ある}く。"
   },
   {
@@ -1835,7 +1835,7 @@
     "skill": "starUp",
     "hpType": "frail",
     "attackStyle": "slash",
-    "art": { "emoji": "🖋️" },
+    "art": { "emoji": "🖋️", "image": "pendori" },
     "description": "くちばしが {金|きん}の ペン{先|さき}に なって いる {鳥|とり}。{首|くび}に インクの {小瓶|こびん}を {下|さ}げている。"
   },
   {
@@ -1851,7 +1851,7 @@
     "skill": "quickRead",
     "hpType": "normal",
     "attackStyle": "strike",
-    "art": { "emoji": "👓" },
+    "art": { "emoji": "👓", "image": "yomimi" },
     "description": "{丸|まる}い {金|きん}の {眼鏡|めがね}を かけた フェネック。{大|おお}きな {耳|みみ}を {立|た}てて {本|ほん}を {読|よ}む。"
   },
   {

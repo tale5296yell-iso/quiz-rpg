@@ -863,6 +863,15 @@
         "rx": 0.13,
         "ry": 0.09
       }
+    },
+    "nagarerisu": {
+      "aspect": 1.4784,
+      "eyes": {
+        "x": 0.79,
+        "y": 0.39,
+        "rx": 0.12,
+        "ry": 0.085
+      }
     }
   },
   "backdrops": {
@@ -1932,6 +1941,11 @@
       "focusY": 0.4
     },
     "factory-lair": {
+      "kind": "battle",
+      "aspect": 0.75,
+      "focusY": 0.4
+    },
+    "observatory-lair": {
       "kind": "battle",
       "aspect": 0.75,
       "focusY": 0.4

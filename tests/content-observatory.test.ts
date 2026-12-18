@@ -53,8 +53,7 @@ describe('星の天文台（M27 の D4）', () => {
 
   it('戦闘の背景は作らない（M26 の D12）。ぬし戦の背景だけ', () => {
     expect(observatory.art?.battle).toBeUndefined()
-    // すみかの絵がまだ無いので、仮にからくり工場の絵を指している（M27 の D1。届いたら observatory-lair に替える）
-    expect(observatory.art?.boss).toBe('factory-lair')
+    expect(observatory.art?.boss).toBe('observatory-lair')
   })
 
   it('全ステージに目安 Lv がある（M25。pnpm sim --guide の値）', () => {

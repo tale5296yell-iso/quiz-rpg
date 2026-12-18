@@ -1755,8 +1755,8 @@
     "skill": "expUp",
     "hpType": "frail",
     "attackStyle": "light",
-    "art": { "emoji": "🌠" },
-    "description": "{流|なが}れ{星|ぼし}のように {光|ひか}る しっぽの リス。めったに {見|み}られない。"
+    "art": { "emoji": "🌠", "image": "nagarerisu" },
+    "description": "{額|ひたい}に {三日月|みかづき}の ある {金色|きんいろ}の リス。{跳|と}ぶと、しっぽから {星|ほし}の {粉|こな}が {流|なが}れる。"
   },
   {
     "id": "training1-observatory",

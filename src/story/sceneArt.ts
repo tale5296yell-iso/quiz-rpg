@@ -57,7 +57,12 @@ export type StoryPicture = {
 
 /** その窓の絵で、床に立つ子を離れた所の大きさで出すか */
 export const standsFar = (step: SceneStep | undefined): boolean =>
-  step?.kind === 'talk' && step.art !== null && STORY_ART[step.art].far === true
+  // 文のない間（rest）なども同じ絵の上なので、話す窓だけでなく絵のある窓すべてで見る（間の窓で ぬしの位置に
+  // 一瞬 戻って、瞬間移動して見えた。いその指摘 2026-12-18）
+  step !== undefined &&
+  step.kind !== 'card' &&
+  step.art !== null &&
+  STORY_ART[step.art].far === true
 
 export const STORY_ART: Readonly<Record<StoryArt, StoryPicture>> = {
   home: { url: p1 },

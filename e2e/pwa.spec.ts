@@ -3,6 +3,7 @@
 // ほかの本番の e2e（clear・perf）は Service Worker を止めて回す（playwright.config.ts）。この spec だけ許す。
 // Cloudflare に固有の動き（_headers が配られない など）は、仮公開の後に公開版で確かめる（M18 の D9 の 8）。
 // M25 の D5：森より後のエリアの背景は先に保存せず、行けるエリアの分を裏で読む。電波が無くて読めない背景は隠す。
+// M28 の前の案B：森より後のエリアのモンスターの絵も先に保存せず（area-monsters）、読めない絵は絵文字で出す。
 
 import { expect, type Page, test } from '@playwright/test'
 import { closeSheets, createPlayer, PROD_DB_NAME, settle, transitionDone } from './helpers.ts'
@@ -41,20 +42,31 @@ const DEFERRED =
   /\/assets\/(?:cave|ruins|fruit|snow|festival|factory|observatory|library)-(?:battle|lair|field-\d+)-[\w-]+\.webp$/
 /** 外した背景をしまうキャッシュ（AREA_BACKDROPS_CACHE） */
 const AREA_CACHE = 'area-backdrops'
+/** 外したモンスターの絵をしまうキャッシュ（AREA_MONSTERS_CACHE） */
+const MONSTER_CACHE = 'area-monsters'
+/** 森より後のぬしの絵（先に保存しない物の例。洞窟のエイゴン・遺跡のシシオウ・果物の島のカバロン） */
+const LATER_BOSS = /\/assets\/(?:eigon|shishiou|kabaron)-[\w-]{8}\.webp$/
 
-/** 先に保存のキャッシュ（workbox-precache-…）と area-backdrops の URL（パスだけ） */
-async function cachedPaths(page: Page): Promise<{ precache: string[]; area: string[] }> {
-  return page.evaluate(async (areaCache) => {
-    const precache: string[] = []
-    const area: string[] = []
-    for (const name of await caches.keys()) {
-      const keys = await (await caches.open(name)).keys()
-      const paths = keys.map((r) => new URL(r.url).pathname)
-      if (name === areaCache) area.push(...paths)
-      else precache.push(...paths)
-    }
-    return { precache, area }
-  }, AREA_CACHE)
+/** 先に保存のキャッシュ（workbox-precache-…）と area-backdrops・area-monsters の URL（パスだけ） */
+async function cachedPaths(
+  page: Page,
+): Promise<{ precache: string[]; area: string[]; monsters: string[] }> {
+  return page.evaluate(
+    async ([areaCache, monsterCache]) => {
+      const precache: string[] = []
+      const area: string[] = []
+      const monsters: string[] = []
+      for (const name of await caches.keys()) {
+        const keys = await (await caches.open(name)).keys()
+        const paths = keys.map((r) => new URL(r.url).pathname)
+        if (name === areaCache) area.push(...paths)
+        else if (name === monsterCache) monsters.push(...paths)
+        else precache.push(...paths)
+      }
+      return { precache, area, monsters }
+    },
+    [AREA_CACHE, MONSTER_CACHE] as const,
+  )
 }
 
 /** 読めなかった img（壊れた絵）のうち、隠していない物の数と、読めなかった img の数 */
@@ -113,6 +125,19 @@ test('森より後のエリアの背景は先に保存せず、行けるよう�
     first.precache.some((p) => /\/assets\/sheet-cave-/.test(p)),
     '洞窟の窓の絵',
   ).toBe(true)
+  // 森より後のモンスターの絵も先に保存に無い。森の子（キノコン）・修行の子は入っている（案B）
+  expect(
+    first.precache.filter((p) => LATER_BOSS.test(p)),
+    '先に保存に森より後のぬしの絵',
+  ).toEqual([])
+  expect(
+    first.precache.some((p) => /\/assets\/kinokon-[\w-]{8}\.webp$/.test(p)),
+    '森の子の絵',
+  ).toBe(true)
+  expect(
+    first.precache.some((p) => /\/assets\/training1-[\w-]{8}\.webp$/.test(p)),
+    '修行の子の絵',
+  ).toBe(true)
 
   // プレイヤーを作り、森と洞窟をクリアしたことにする（洞窟・遺跡が行ける。本番のビルドには開発用パネルが無いので、保存を直す）
   await createPlayer(page)
@@ -142,6 +167,18 @@ test('森より後のエリアの背景は先に保存せず、行けるよう�
   await context.setOffline(true)
   await page.reload()
   await continuePlayer(page)
+  // 図鑑：まだ読んでいない森より後の子の影絵は、空の枠でなく絵文字の影で出る（M28 の前の案B の 4.5）
+  await page.locator('.mtab').filter({ hasText: '図鑑' }).click()
+  await expect(page.locator('.zk-grid').first()).toBeVisible()
+  await settle(page)
+  await expect
+    .poll(async () => page.locator('.zk-shadow-emoji').count(), { timeout: 10_000 })
+    .toBeGreaterThan(0)
+  await page.screenshot({ path: 'test-results/pwa/offline-zukan.png' })
+  expect((await brokenImages(page)).shown, '図鑑に壊れた絵が出ていない').toBe(0)
+  await page.locator('.menu-foot .cbtn').click()
+  await expect(page.locator('.map-screen')).toBeVisible()
+  await settle(page)
   await openRuins(page)
   await page.screenshot({ path: 'test-results/pwa/offline-ruins.png' })
   const offline = await brokenImages(page)
@@ -159,6 +196,22 @@ test('森より後のエリアの背景は先に保存せず、行けるよう�
   expect(area.filter((p) => p.includes('/assets/cave-')).length).toBe(6)
   // 果物の島（まだ行けない）は読まない
   expect(area.some((p) => p.includes('/assets/fruit-'))).toBe(false)
+  // 行ける洞窟・遺跡のモンスターの絵も裏で読む（area-monsters）。行けない果物の島のぬしは読まない
+  await expect
+    .poll(
+      async () => {
+        const got = (await cachedPaths(page)).monsters
+        return ['eigon', 'shishiou'].every((name) =>
+          got.some((p) => new RegExp(`/assets/${name}-[\\w-]{8}\\.webp$`).test(p)),
+        )
+      },
+      { timeout: 60_000 },
+    )
+    .toBe(true)
+  expect(
+    (await cachedPaths(page)).monsters.some((p) => /\/assets\/kabaron-/.test(p)),
+    '行けない果物の島のぬし',
+  ).toBe(false)
 
   // もう一度電波を切っても、一度読んだ背景は出る
   await context.setOffline(true)

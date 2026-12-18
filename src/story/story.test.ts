@@ -7,7 +7,7 @@ import type { StoryScene } from '../ui/view/storyView.ts'
 import { glueRuby, storyText } from './glue.ts'
 import { HANDS, handLines, letterGlyphs } from './handwriting.ts'
 import { roomShown } from './roomLight.ts'
-import { faceOf } from './sceneArt.ts'
+import { faceOf, standsFar } from './sceneArt.ts'
 import {
   artKey,
   artOf,
@@ -342,7 +342,7 @@ describe('道に立っているモンスター（onStage）', () => {
     for (let i = 0; i < at; i++) expect(onStage(steps, i), `${i}`).toBeNull()
     for (let i = at; i <= talks; i++) expect(onStage(steps, i), `${i}`).toBe('takumin')
   })
-  it('立つ印は 7章の ぬしの前だけ（ほかの章の見え方は変わらない）', () => {
+  it('立つ印は 7章の ぬしの前と、8章の屋根の上・朝の丸屋根の中だけ（ほかの章の見え方は変わらない）', () => {
     const marked = Object.entries(STORY_CHAPTERS).flatMap(([id, c]) =>
       [
         ...c.entry,
@@ -356,7 +356,7 @@ describe('道に立っているモンスター（onStage）', () => {
         .filter((l) => l.enters !== undefined)
         .map((l) => `${id}:${l.enters}`),
     )
-    expect(marked).toEqual(['factory:takumin'])
+    expect(marked).toEqual(['factory:takumin', 'observatory:tenmon', 'observatory:tenmon'])
   })
   it('4章の ぬしの前：絵を しまう 地の文の窓に、トロピケラが 立っている', () => {
     const steps = sceneSteps({ kind: 'boss', areaId: 'fruit', first: true })
@@ -591,5 +591,23 @@ describe('絵への寄りと、話す人の顔（いその指摘 2026-12-14）',
       ['mother', 'memo'],
       ['mother', 'memo'],
     ])
+  })
+})
+
+describe('屋根の上で離れて伏せる（standsFar。M27）', () => {
+  it('話す窓だけでなく、同じ絵の上の間（still）でも離れた置き方のまま（間の窓で ぬしの位置に一瞬 戻らない）', () => {
+    const still = {
+      kind: 'still',
+      art: 'observatoryRoof',
+      ms: 900,
+      title: false,
+      veil: null,
+      letters: [],
+      inTalk: true,
+    } as const
+    expect(standsFar(still)).toBe(true)
+    expect(standsFar({ ...still, art: 'observatoryBox' })).toBe(false)
+    expect(standsFar({ ...still, art: null })).toBe(false)
+    expect(standsFar(undefined)).toBe(false)
   })
 })

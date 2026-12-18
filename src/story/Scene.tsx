@@ -28,7 +28,7 @@ import { storyText } from './glue.ts'
 import { LetterPaper, LetterSheet } from './LetterPaper.tsx'
 import { pictureUrl, SceneLayer } from './SceneLayer.tsx'
 import { SHARD_LAND_MS, ShardFall } from './ShardFall.tsx'
-import { faceOf } from './sceneArt.ts'
+import { faceOf, standsFar } from './sceneArt.ts'
 import {
   artKey,
   awaitsTap,
@@ -423,7 +423,7 @@ export function Scene({
         {standing !== undefined && (!over || joined) ? (
           <div
             key={standing.id}
-            className={`st-mon ${joined ? 'st-mon-joined' : meeting || scene.kind === 'won' ? 'st-mon-boss' : stage === COMPANION ? 'st-mon-with' : ''} ${light === null ? '' : `st-tint-${light}`} ${FLOATING[standing.baseId] ?? ''}`}
+            className={`st-mon ${joined ? 'st-mon-joined' : standsFar(step) ? 'st-mon-far' : meeting || scene.kind === 'won' || scene.kind === 'ending' ? 'st-mon-boss' : stage === COMPANION ? 'st-mon-with' : ''} ${light === null ? '' : `st-tint-${light}`} ${FLOATING[standing.baseId] ?? ''}`}
           >
             <div
               className={[

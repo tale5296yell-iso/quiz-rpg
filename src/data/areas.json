@@ -1112,5 +1112,179 @@
       "boss": "factory-lair",
       "sheet": "sheet-factory"
     }
+  },
+  {
+    "id": "observatory",
+    "order": 8,
+    "name": "{星|ほし}の{天文台|てんもんだい}",
+    "theme": [
+      "rika",
+      "sansu"
+    ],
+    "stages": [
+      {
+        "name": "{星見|ほしみ}の{丘|おか}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "tsukimin-observatory",
+          "namakeboshi-observatory",
+          "miastar-observatory",
+          "tsukiboe-observatory"
+        ],
+        "fields": ["observatory-field-1"],
+        "guide": { "relaxed": 22, "normal": 22, "challenge": 23 },
+        "missions": [
+          {
+            "kind": "weakness",
+            "count": 1
+          },
+          {
+            "kind": "combo",
+            "combo": 3
+          },
+          {
+            "kind": "variety",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "name": "{星灯|ほしあか}りへの{道|みち}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "namakeboshi-observatory",
+          "miastar-observatory",
+          "tsukiboe-observatory",
+          "yumebaku-observatory"
+        ],
+        "fields": ["observatory-field-1", "observatory-field-2"],
+        "guide": { "relaxed": 22, "normal": 22, "challenge": 23 },
+        "missions": [
+          {
+            "kind": "keepHp"
+          },
+          {
+            "kind": "stars",
+            "stars": 2,
+            "count": 3
+          },
+          {
+            "kind": "skill",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "name": "{望遠鏡|ぼうえんきょう}の{小道|こみち}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "miastar-observatory",
+          "tsukiboe-observatory",
+          "yumebaku-observatory",
+          "ringupen-observatory"
+        ],
+        "fields": ["observatory-field-2"],
+        "guide": { "relaxed": 22, "normal": 23, "challenge": 23 },
+        "missions": [
+          {
+            "kind": "combo",
+            "combo": 4
+          },
+          {
+            "kind": "weakness",
+            "count": 2
+          },
+          {
+            "kind": "quick",
+            "questions": 24
+          }
+        ]
+      },
+      {
+        "name": "{立|た}ち{石|いし}の{野原|のはら}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "tsukiboe-observatory",
+          "yumebaku-observatory",
+          "ringupen-observatory",
+          "hoshiuma-observatory"
+        ],
+        "fields": ["observatory-field-3"],
+        "guide": { "relaxed": 22, "normal": 23, "challenge": 23 },
+        "missions": [
+          {
+            "kind": "variety",
+            "count": 4
+          },
+          {
+            "kind": "skill",
+            "count": 2
+          },
+          {
+            "kind": "stars",
+            "stars": 3,
+            "count": 2
+          }
+        ]
+      },
+      {
+        "name": "{星映|ほしうつ}りの{池|いけ}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "yumebaku-observatory",
+          "ringupen-observatory",
+          "hoshiuma-observatory",
+          "hoshikujaku-observatory"
+        ],
+        "fields": ["observatory-field-3"],
+        "guide": { "relaxed": 23, "normal": 23, "challenge": 24 },
+        "missions": [
+          {
+            "kind": "keepHp"
+          },
+          {
+            "kind": "quick",
+            "questions": 24
+          },
+          {
+            "kind": "variety",
+            "count": 5
+          }
+        ]
+      },
+      {
+        "name": "{丸屋根|まるやね}の{天文台|てんもんだい}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "ringupen-observatory",
+          "hoshiuma-observatory",
+          "hoshikujaku-observatory",
+          "tsukinowa-observatory"
+        ],
+        "fields": ["observatory-field-4"],
+        "guide": { "relaxed": 23, "normal": 24, "challenge": 25 },
+        "missions": [
+          {
+            "kind": "skill",
+            "count": 2
+          },
+          {
+            "kind": "weakness",
+            "count": 3
+          },
+          {
+            "kind": "combo",
+            "combo": 6
+          }
+        ]
+      }
+    ],
+    "bossId": "tenmon-observatory",
+    "rareMonsterId": "nagarerisu-observatory",
+    "trainingMonsterIds": ["training1-observatory", "training2-observatory", "training3-observatory"],
+    "art": {
+      "boss": "observatory-lair",
+      "sheet": "sheet-observatory"
+    }
   }
 ]

@@ -80,6 +80,7 @@ export const SPELL_IDS = [
   'attakasupu',
   'saabisu',
   'koutai',
+  'erabiboshi',
 ] as const
 export type SpellId = (typeof SPELL_IDS)[number]
 
@@ -92,6 +93,7 @@ export type SpellId = (typeof SPELL_IDS)[number]
  * - hearth：いろりばた（ユキオサ。M24）
  * - oonigiwai：おおにぎわい（ミケオンド。M25 の D2）
  * - resetSpells：なおしや（タクミン。いそのスキルのクールタイムを全部 0 にする。M26 の D2）
+ * - starRead：ほしよみ（テンモン。次の正解の★を ＋2。2回、進化で3回。ため の枠は ほしあげ と同じ starUp。M27 の D2）
  * - shards：かけらあつめ／expUp：けいけんアップ（レア。ボタンにせず、つれているだけで効く）
  */
 export const COMPANION_SKILL_IDS = [
@@ -110,6 +112,7 @@ export const COMPANION_SKILL_IDS = [
   'hearth',
   'oonigiwai',
   'resetSpells',
+  'starRead',
   'shards',
   'expUp',
 ] as const

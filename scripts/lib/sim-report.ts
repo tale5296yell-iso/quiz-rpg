@@ -12,6 +12,7 @@ import { newSave } from '../../src/game/save.ts'
 import { type SimResult, simulateArea, topParty } from '../../src/game/simulate.ts'
 import { whistleBlock } from '../../src/game/whistle.ts'
 import { withoutCharge } from './sim-areas.ts'
+import { type ArrivalCache, prefixContentKey } from './sim-cache.ts'
 import {
   ADDED_SKILL_ORDER,
   BEST_EXP_RUNS,
@@ -20,6 +21,7 @@ import {
   GENRE_SET_LABELS,
   type GenreSet,
   JUDGED_SETS,
+  KOUTAI_RESERVE_SIZE,
   knowledgeOf,
   PARTY_SIZE_BY_AREA,
   PLAYERS,
@@ -49,6 +51,11 @@ export type SimOptions = {
    * （エリア2 だけを指定しても、森から遊んで、エリア2 だけを集計する）
    */
   readonly areas?: readonly SimAreaId[]
+  /**
+   * 集計する最初のエリアに着いたときの save の とっておき（sim-cache.ts）。あれば、着くまでのエリアを遊ばずに そこから遊ぶ。
+   * 省略すると、毎回 森から遊ぶ
+   */
+  readonly arrivals?: ArrivalCache
 }
 
 export type ScenarioStats = {
@@ -279,9 +286,31 @@ export function runScenario(
     SimAreaId,
     { blows: number[]; size: number[]; low: number[]; shards: number[] }
   >()
+  // 集計する最初のエリア。そこに着くまでは集計しないので、とっておいた save があれば遊ばない（sim-cache.ts）
+  const firstWanted = chain.findIndex((id) => wanted.includes(id))
+  const shelf =
+    options.arrivals === undefined || firstWanted <= 0
+      ? undefined
+      : options.arrivals.shelf({
+          kind: 'scenario',
+          scenario: s,
+          seed: options.seed,
+          maxQuestions: options.maxQuestions,
+          chain: chain.slice(0, firstWanted + 1),
+          content: prefixContentKey(ctx, chain.slice(0, firstWanted)),
+        })
   for (let i = 0; i < options.runs; i++) {
     let save = fresh
+    let from = 0
+    const kept = shelf?.get(i)
+    if (kept === null) continue
+    if (kept !== undefined) {
+      save = kept
+      from = firstWanted
+    }
     for (const [k, areaId] of chain.entries()) {
+      if (k < from) continue
+      if (k === firstWanted && kept === undefined) shelf?.set(i, save)
       const head = byWhistle
         ? withWhistles(save, ctx, chain, areaId, (runSeed(options.seed, i) + k) >>> 0)
         : { save: withAddedCompanions(save, ctx, chain, areaId), party: undefined, blows: 0 }
@@ -314,7 +343,11 @@ export function runScenario(
         notes.set(areaId, n)
       }
       byArea.set(areaId, [...(byArea.get(areaId) ?? []), result])
-      if (!result.cleared) break
+      if (!result.cleared) {
+        // 集計する最初のエリアに着かなかった回も覚えておく（次も同じ所で止まる）
+        if (k < firstWanted && kept === undefined) shelf?.set(i, null)
+        break
+      }
       save = result.finalSave
     }
   }
@@ -388,12 +421,34 @@ export function withAddedCompanions(
     )
     if (id !== undefined) added.push(id)
   }
-  if (added.length === 0) return save
+  // こうたい を覚えていれば、控えの仲間（前のエリアのザコ、まだ仲間でない子）を KOUTAI_RESERVE_SIZE 匹まで足す（M27 の D5）。
+  // 判定の顔ぶれは3匹だけなので、足さないと こうたい で来られる子がいない
+  const learned = save.progress.clearedAreaIds.length >= ctx.balance.spells.koutai.learnAfterClears
+  const before = chain[chain.indexOf(area) - 1]
+  const reserveFrom =
+    before === undefined
+      ? []
+      : (ctx.index.areaById.get(before)?.stages.flatMap((st) => st.monsterIds) ?? [])
+  const reserve = learned
+    ? [...new Set(reserveFrom)]
+        .filter((m) => !owned.includes(m) && !added.includes(m))
+        .slice(0, KOUTAI_RESERVE_SIZE)
+    : []
+  if (added.length === 0 && reserve.length === 0) return save
   return {
     ...save,
     progress: {
       ...save.progress,
-      companions: [...save.progress.companions, ...added.map((id) => ({ id, exp, visits: 1 }))],
+      companions: [
+        ...save.progress.companions,
+        ...added.map((id) => ({ id, exp, visits: 1 })),
+        // 控えは連れていない間、経験値が notTakenExpRate しか入らない（run.ts の awardExp）。顔ぶれと同じ経験値にすると楽な側にずれる
+        ...reserve.map((id) => ({
+          id,
+          exp: Math.floor(exp * ctx.balance.party.notTakenExpRate),
+          visits: 1,
+        })),
+      ],
       party: [...save.progress.party, ...added],
     },
   }
@@ -447,11 +502,36 @@ function arrivalExp(
 ): Map<SimAreaId, number> {
   const policy = { ...s.policy, knowledge: knowledgeOf(s.player) }
   const sums = new Map<SimAreaId, number[]>()
+  // 集計する最初のエリアに着いたときの save を とっておく（runScenario と同じ。sim-cache.ts）
+  const wanted = options.areas ?? ['forest']
+  const firstWanted = chain.findIndex((id) => wanted.includes(id))
+  const shelf =
+    options.arrivals === undefined || firstWanted <= 0
+      ? undefined
+      : options.arrivals.shelf({
+          kind: 'bestExp',
+          scenario: s,
+          seed: options.seed,
+          maxQuestions: options.maxQuestions,
+          chain: chain.slice(0, firstWanted + 1),
+          content: prefixContentKey(ctx, chain.slice(0, firstWanted)),
+        })
   for (let i = 0; i < Math.min(options.runs, BEST_EXP_RUNS); i++) {
     let save = freshFor(s)
+    let from = 0
+    const kept = shelf?.get(i)
+    if (kept === null) continue
+    if (kept !== undefined) {
+      save = kept
+      from = firstWanted
+    }
     for (const [k, areaId] of chain.entries()) {
+      if (k < from) continue
+      if (k === firstWanted && kept === undefined) shelf?.set(i, save)
       const exp = Math.max(0, ...save.progress.companions.map((c) => c.exp))
       sums.set(areaId, [...(sums.get(areaId) ?? []), exp])
+      // いちばん奥のエリアは、着いたときの経験値だけが要る（遊ばない）
+      if (k === chain.length - 1) break
       const result = simulateArea({
         ctx,
         policy,
@@ -460,7 +540,10 @@ function arrivalExp(
         maxQuestions: options.maxQuestions,
         save: withAddedCompanions(save, ctx, chain, areaId),
       })
-      if (!result.cleared) break
+      if (!result.cleared) {
+        if (k < firstWanted && kept === undefined) shelf?.set(i, null)
+        break
+      }
       save = result.finalSave
     }
   }
@@ -805,7 +888,15 @@ export function newSpellCriteria(all: readonly Ran[]): string[] {
       `${d <= RELIEF_MAX_WORSE + 1e-9 ? '〇' : '×'} 救済（エリア3）：${PLAYERS[player].label}・のんびりの3回以上負ける割合 たてあり ${pct(a.stats.bossLoss3Plus)} − なし ${pct(b.stats.bossLoss3Plus)} = ${signed(d * 100)}pt（標準誤差 ${(se * 100).toFixed(1)}pt。+2pt 以内）`,
     )
   }
-  for (const area of ['cave', 'ruins', 'fruit', 'snow', 'festival', 'factory'] as const) {
+  for (const area of [
+    'cave',
+    'ruins',
+    'fruit',
+    'snow',
+    'festival',
+    'factory',
+    'observatory',
+  ] as const) {
     const a = judged(area, 'mid')
     const b = ref(area, REF.noCharge, 'mid')
     if (a === undefined || b === undefined) continue
@@ -857,11 +948,12 @@ export function runSim(options: SimOptions): string {
     .filter(
       (s) => only === undefined || `${scenarioLabel(s)} ${s.note} ${s.genreSet}`.includes(only),
     )
-    .flatMap((scenario) =>
-      [...runScenario(scenario, options, contextFor(scenario, options, cache)).entries()].map(
-        ([area, stats]) => ({ scenario, area, stats }),
-      ),
-    )
+    .flatMap((scenario) => {
+      const byArea = runScenario(scenario, options, contextFor(scenario, options, cache))
+      // シナリオごとに書く（途中で止めても、そこまでの とっておきは残る）
+      options.arrivals?.flush()
+      return [...byArea.entries()].map(([area, stats]) => ({ scenario, area, stats }))
+    })
   const areaTag = (area: SimAreaId) => (areas.length > 1 ? `【${SIM_AREA_LABELS[area]}】` : '')
   const lines: string[] = []
   lines.push(

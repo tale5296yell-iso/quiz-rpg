@@ -25,6 +25,8 @@ export type MonsterArtView =
       readonly aspect: number
       /** 見た目の大きさ（箱に収めた大きさにかける） */
       readonly scale: number
+      /** 待機の動きを ゆっくり息をする形にする（art.json の calm） */
+      readonly calm: boolean
       /** 待機中の土台（腕があれば腕のない版） */
       readonly base: string
       /** 腕を切り抜く元の絵（腕がなければ null） */
@@ -71,6 +73,7 @@ export function monsterArtView(
     kind: 'image',
     aspect: set.aspect,
     scale: set.scale ?? 1,
+    calm: set.calm === true,
     base,
     full,
     still: full ?? base,

@@ -91,6 +91,8 @@ describe('themeHint（M17 の D4）', () => {
     expect(themeHint(['rika'])).toContain('{理科|りか}に')
     // 名前に「・」が入るジャンルは短い名前（M26。からくり工場の一言が2行になった）
     expect(themeHint(['norimono', 'sansu'])).toContain('{乗|の}り{物|もの}・{算数|さんすう}に')
+    // 星の天文台（M27）の一言も1行に収まる短さ
+    expect(themeHint(['rika', 'sansu'])).toContain('{理科|りか}・{算数|さんすう}に')
   })
 })
 

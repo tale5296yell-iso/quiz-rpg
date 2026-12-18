@@ -117,6 +117,11 @@ export const ArtSetSchema = z.strictObject({
   eyes: ArtEyesSchema.optional(),
   arms: z.array(ArtArmSchema).min(1).optional(),
   defeated: z.boolean().optional(),
+  /**
+   * 待機の動きを「ゆっくり息をする」にする（伏せた ぬし など。立っている子の弾む動きだと、体ごと上下に浮いて見える。
+   * M27、いその指摘 2026-12-18）
+   */
+  calm: z.boolean().optional(),
 })
 export type ArtSet = z.infer<typeof ArtSetSchema>
 

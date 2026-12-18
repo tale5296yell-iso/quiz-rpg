@@ -16,6 +16,7 @@ export const TRACK_IDS = [
   'snow',
   'festival',
   'factory',
+  'observatory',
   'battle',
   'boss',
   'clear',
@@ -546,6 +547,44 @@ const FACTORY: TrackDef = {
   ],
 }
 
+// ---- 星の天文台：静かで広い夜空（変ホ長調・100bpm。M27 の D7）。打楽器は入れない。
+// ハープとチェレスタの高い分散和音を星のまたたきに、チェロの低い長い音を夜の広さに、旋律はホルンで2分音符を中心にゆったりと。
+// ヘ（F）の長和音（変ホ長調の中では外の A の音）で、夜空の澄んだ明るさを出す。工場（刻み・金管）・お祭り（太鼓・笛）と分け、
+// はずむ音型を使わない。くり返しは 16小節で 38.4 秒 ----
+const OBSERVATORY_PROG =
+  'Eb | F | Cm | Ab | Eb | F | Gm | Bb | Ab | Bb | Gm | Cm | Ab | F | Bbsus4 | Bb'
+const OBSERVATORY_MELODY = joinParts(
+  'G4 - - - Bb4 - - -',
+  'A4 - - - C5 - - -',
+  'G4 - - - - - Eb5 -',
+  'C5 - - - - - . .',
+  'Bb4 - - - Eb5 - - -',
+  'F5 - - - A4 - C5 -',
+  'D5 - - - Bb4 - - -',
+  'F4 - - - - - . .',
+  'Eb5 - - - C5 - - -',
+  'D5 - - - F5 - - -',
+  'G5 - - - D5 - Bb4 -',
+  'C5 - - - - - . .',
+  'Ab4 - - - C5 - Eb5 -',
+  'F5 - - - A5 - - -',
+  'G5 - - - F5 - Eb5 -',
+  'D5 - - - - - . .',
+)
+const OBSERVATORY: TrackDef = {
+  bpm: 100,
+  stepsPerBar: S,
+  bars: 16,
+  fadeIn: 2.5,
+  parts: [
+    { inst: 'horn', gain: 0.3, notes: OBSERVATORY_MELODY },
+    { inst: 'harp', gain: 0.2, notes: chordPart(OBSERVATORY_PROG, S, '1 5 8 10 12 10 8 5', 4) },
+    { inst: 'celesta', gain: 0.09, notes: chordPart(OBSERVATORY_PROG, S, '. 10 . 12 . 10 . 8', 4) },
+    { inst: 'cello', gain: 0.3, notes: chordPart(OBSERVATORY_PROG, S, '1 - - - - - - -', 2) },
+    { inst: 'strings', gain: 0.1, notes: chordPart(OBSERVATORY_PROG, S, 'chord - - - - - - -', 3) },
+  ],
+}
+
 // ---- 戦闘：ザコとの戦い（ホ短調。速い刻みと金管の旋律。全エリアで共通。M11 でユーザーの指示で道中の曲と分けた） ----
 const BATTLE_PROG = 'Em | C | D | Em | Em | C | Am | B | C | D | Bm | Em | Am | C | D | B'
 const BATTLE: TrackDef = {
@@ -957,6 +996,7 @@ export const TRACKS: Readonly<Record<TrackId, TrackDef>> = {
   snow: SNOW,
   festival: FESTIVAL,
   factory: FACTORY,
+  observatory: OBSERVATORY,
   battle: BATTLE,
   boss: BOSS,
   clear: CLEAR,
@@ -974,13 +1014,14 @@ export const AREA_TRACKS: Readonly<Record<string, TrackId>> = {
   snow: 'snow',
   festival: 'festival',
   factory: 'factory',
+  observatory: 'observatory',
 }
 
 /** 次に要りそうな曲（先に書き出しておく。D1）。エリアに入ると 3 秒で戦闘の曲に変わるので、地図で両方を作っておく */
 export const NEXT_TRACKS: Readonly<Record<TrackId, readonly TrackId[]>> = {
   title: ['map'],
   // 地図からはどのエリアにも入れるので、エリアの曲を両方先に作る（M16 の計画レビュー）
-  map: ['forest', 'cave', 'ruins', 'fruit', 'snow', 'festival', 'factory', 'battle'],
+  map: ['forest', 'cave', 'ruins', 'fruit', 'snow', 'festival', 'factory', 'observatory', 'battle'],
   forest: ['battle', 'boss'],
   cave: ['battle', 'boss'],
   ruins: ['battle', 'boss'],
@@ -988,6 +1029,7 @@ export const NEXT_TRACKS: Readonly<Record<TrackId, readonly TrackId[]>> = {
   snow: ['battle', 'boss'],
   festival: ['battle', 'boss'],
   factory: ['battle', 'boss'],
+  observatory: ['battle', 'boss'],
   // ステージクリアの短い曲も、戦いの間に作っておく（画面が出たときに頭から鳴らすため）
   battle: ['boss', 'stageClear'],
   boss: ['clear'],

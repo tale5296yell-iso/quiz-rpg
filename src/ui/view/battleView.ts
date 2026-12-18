@@ -95,6 +95,7 @@ export type BubbleId =
   | 'spellHintAttakasupu'
   | 'spellHintSaabisu'
   | 'spellHintKoutai'
+  | 'spellHintErabiboshi'
 
 export type Bubble = {
   readonly id: BubbleId
@@ -274,6 +275,12 @@ function spellReason(save: Save, spell: SpellId, ctx: GameContext): string | nul
     if (battle.phase !== 'selectGenre') return say(BATTLE.reasonSelectOnly)
     if (battle.isTutorial || run.mode !== 'stage') return say(BATTLE.reasonNotNow)
     return say(SKILL_BATTLE.reasonNoSwap)
+  }
+  if (spell === 'erabiboshi') {
+    // えらびぼし（M27 の D3）：ジャンルを選ぶ前だけ。修行・知恵比べでは使えない。呼べるジャンルが無いと押せない
+    if (battle.phase !== 'selectGenre') return say(BATTLE.reasonSelectOnly)
+    if (battle.isTutorial || run.mode !== 'stage') return say(BATTLE.reasonNotNow)
+    return say(SKILL_BATTLE.reasonNoOtherGenre)
   }
   if (spell === 'yobinaoshi' || spell === 'mamorinotate') {
     if (battle.phase !== 'selectGenre') return say(BATTLE.reasonSelectOnly)
@@ -533,6 +540,17 @@ function bubbleOf(
       when: 'selectGenre',
       id: 'spellHintKoutai',
       worth: () => run.members.some(isFainted),
+    },
+    // えらびぼし（M27 の D3）：分かっている弱点も、仲間の得意も 候補に無い ジャンル選択で1回
+    {
+      spell: 'erabiboshi',
+      when: 'selectGenre',
+      id: 'spellHintErabiboshi',
+      worth: () => {
+        const weakness = isWeaknessKnown(save, monster.id) ? monster.weakness : null
+        const favorites = activeFavorites(run.members, ctx)
+        return !battle.genreOptions.some((o) => o.genre === weakness || favorites.includes(o.genre))
+      },
     },
   ]
   for (const { spell, when, id, worth } of hints) {

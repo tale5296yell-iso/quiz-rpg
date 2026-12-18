@@ -8,6 +8,7 @@ import { BALANCE } from '../src/game/balance.ts'
 import { newSave } from '../src/game/save.ts'
 import type { SimResult } from '../src/game/simulate.ts'
 import { readRawContent } from './lib/fs-content.ts'
+import { memoryArrivalCache } from './lib/sim-cache.ts'
 import { scenarios, TARGETS } from './lib/sim-config.ts'
 import { firstAreaWeaknessGenres, syntheticQuestions } from './lib/sim-content.ts'
 import { lowerMedian, nonDecreasing, runGuide } from './lib/sim-guide.ts'
@@ -56,6 +57,24 @@ describe('runSim', () => {
     expect(out).toContain('【エリア3（砂漠の遺跡）】')
     expect(out).toContain('ﾎﾞｽ着Lv')
   }, 60_000)
+
+  it('途中から遊ぶ とっておき（sim-cache.ts）を使っても、森から遊んだときと同じ出力になる', () => {
+    const options = {
+      base: productionContent(),
+      balance: BALANCE,
+      questions: 'synthetic' as const,
+      runs: 2,
+      seed: 1,
+      maxQuestions: 300,
+      only: '中学年・のんびり',
+      areas: ['cave' as const],
+    }
+    const fresh = runSim(options)
+    const arrivals = memoryArrivalCache()
+    // 1回目は森から遊んで とっておき、2回目は洞窟から遊ぶ
+    expect(runSim({ ...options, arrivals })).toBe(fresh)
+    expect(runSim({ ...options, arrivals })).toBe(fresh)
+  }, 120_000)
 })
 
 describe('シナリオ', () => {
@@ -112,6 +131,7 @@ describe('集計と判定', () => {
         attakasupu: 0,
         saabisu: 0,
         koutai: 0,
+        erabiboshi: 0,
       },
       zakoBattleQuestions: [3, 5],
       questionsByStage: [10],
@@ -125,7 +145,11 @@ describe('集計と判定', () => {
       weaknessOffered: { turns: 0, offered: 0 },
       capped: false,
       whistleBlows: 0,
-      boosts: { oonigiwai: { uses: 0, bonus: 0 }, harvest: { uses: 0, bonus: 0 } },
+      boosts: {
+        oonigiwai: { uses: 0, bonus: 0 },
+        harvest: { uses: 0, bonus: 0 },
+        starUp: { uses: 0, bonus: 0 },
+      },
       training: { runs: 0, questions: 0, losses: 0 },
       finalSave: newSave({ id: 's', now: 0, name: 's', difficulty: 'relaxed', display: 'kanji' }),
     })

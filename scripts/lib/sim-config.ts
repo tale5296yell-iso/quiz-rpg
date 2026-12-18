@@ -74,7 +74,7 @@ export type Scenario = {
   readonly training?: boolean
 }
 
-/** sim で遊ばせるエリア（森 → 洞窟 → 遺跡 → 果物の島 → 雪山の村 → お祭りの町 → からくり工場 と続けて遊ぶ。M15 の D9。本物の値は M16・M17・M23〜M26） */
+/** sim で遊ばせるエリア（森 → 洞窟 → 遺跡 → 果物の島 → 雪山の村 → お祭りの町 → からくり工場 → 星の天文台 と続けて遊ぶ。M15 の D9。本物の値は M16・M17・M23〜M27） */
 export const SIM_AREA_IDS = [
   'forest',
   'cave',
@@ -83,6 +83,7 @@ export const SIM_AREA_IDS = [
   'snow',
   'festival',
   'factory',
+  'observatory',
 ] as const
 export type SimAreaId = (typeof SIM_AREA_IDS)[number]
 export const SIM_AREA_LABELS: Readonly<Record<SimAreaId, string>> = {
@@ -93,6 +94,7 @@ export const SIM_AREA_LABELS: Readonly<Record<SimAreaId, string>> = {
   snow: 'エリア5（雪山の村）',
   festival: 'エリア6（お祭りの町）',
   factory: 'エリア7（からくり工場）',
+  observatory: 'エリア8（星の天文台）',
 }
 
 /**
@@ -106,6 +108,8 @@ export const KID_POLICY: Omit<SimPolicy, 'knowledge'> = {
   // M15：ボスが ためたら たて、候補がどれも★3 以上なら よびなおし
   shield: 'whenCharging',
   reroll: 'noEasy',
+  // M27 の D5：こうたい を覚えたら（からくり工場の後）、気絶した子を控えと入れ替える（星の天文台は こうたい ありで遊ぶ）
+  koutai: 'fainted',
 }
 
 /** 低学年：仲間の スキルは、顔が光ってから使う（3ターン遅れ。M19 の D13） */
@@ -120,10 +124,18 @@ export const ADULT_POLICY: Omit<SimPolicy, 'knowledge'> = {
   // M15：ボスが ためたら たて、弱点が判明していて候補にないなら よびなおし
   shield: 'whenCharging',
   reroll: 'noWeakness',
+  // M27 の D5：こうたい を覚えたら、気絶した子を控えと入れ替える
+  koutai: 'fainted',
 }
 
 export const policyOf = (player: PlayerId) =>
   player === 'adult' ? ADULT_POLICY : player === 'low' ? LOW_POLICY : KID_POLICY
+
+/**
+ * こうたい の控え（M27 の D5）：こうたい を覚えた後のエリアの頭で、前のエリアのザコから足す仲間の数（顔ぶれには入れない）。
+ * ボットは気絶した子を、控えの いちばん経験値の多い子と入れ替える（SimPolicy の koutai: 'fainted'）
+ */
+export const KOUTAI_RESERVE_SIZE = 3
 
 /** whistle＝顔ぶれを笛で決める（M20 の D12。歯ごたえを見る行。合否に使わない） */
 export type PartyKind = 'first' | 'best' | 'whistle'
@@ -140,6 +152,7 @@ export const PARTY_SIZE_BY_AREA: Readonly<Record<SimAreaId, number>> = {
   snow: 3,
   festival: 3,
   factory: 3,
+  observatory: 3,
 }
 /** 足す仲間のスキルの順（そのエリアまでのザコから、まだ仲間でない子を、この順に選ぶ。ありがちな「混ぜ」の組） */
 export const ADDED_SKILL_ORDER: readonly CompanionSkillId[] = [
@@ -384,7 +397,7 @@ const baseTargets = (area: SimAreaId): Target[] => [
     area,
   },
   {
-    // 森：14体＋ボス。1問20秒として 30分（M13 の D6）。お祭りの町・からくり工場は6ステージ（体数 24）なので ×6/5（M24 の Q12 の案。M25・M26）
+    // 森：14体＋ボス。1問20秒として 30分（M13 の D6）。お祭りの町・からくり工場・星の天文台は6ステージ（体数 24）なので ×6/5（M24 の Q12 の案。M25〜M27）
     label: 'クリアまでの問題数（平均）',
     player: 'mid',
     difficulty: 'relaxed',
@@ -394,7 +407,7 @@ const baseTargets = (area: SimAreaId): Target[] => [
         ? 90
         : area === 'cave'
           ? 125
-          : area === 'festival' || area === 'factory'
+          : area === 'festival' || area === 'factory' || area === 'observatory'
             ? 192
             : 160,
     area,

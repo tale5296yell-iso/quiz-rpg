@@ -145,6 +145,44 @@ describe('decodeSave', () => {
     expect(decodeSave(roundTrip(added), ctx)).toEqual({ ok: true, save: added, repairs: [] })
   })
 
+  it('M27 で足した値（えらびぼし の残りと記録・ほしよみ の記録と ため）を含む保存も、版を上げずに読める（M27 の D2・D3）', () => {
+    const save = inBattle()
+    const run = save.run
+    const battle = run?.battle
+    const by = run?.members[0]?.id
+    if (
+      run === null ||
+      run === undefined ||
+      battle === null ||
+      battle === undefined ||
+      by === undefined
+    ) {
+      throw new Error('戦闘の途中ではありません')
+    }
+    const added: Save = {
+      ...save,
+      // えらびぼし は ぬしを8体 倒して覚える（覚えていない スキルの残りは、読むときに 0 に直されるため）
+      progress: {
+        ...save.progress,
+        clearedAreaIds: ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'],
+      },
+      run: {
+        ...run,
+        spellCooldowns: { erabiboshi: 6 },
+        battle: {
+          ...battle,
+          prepared: { kind: 'starUp', by, power: 2, left: 2, keepOnMiss: false },
+          skillUsers: [by],
+        },
+      },
+      events: [
+        { type: 'companionSkill', companionId: by, skill: 'starRead' },
+        { type: 'spellCast', spell: 'erabiboshi', from: 'rika', genre: 'rekishi' },
+      ],
+    }
+    expect(decodeSave(roundTrip(added), ctx)).toEqual({ ok: true, save: added, repairs: [] })
+  })
+
   it('Zod に落ちるデータは invalid', () => {
     const save = roundTrip(veteran(0))
     if (typeof save !== 'object' || save === null) throw new Error('オブジェクトではありません')

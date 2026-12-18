@@ -147,6 +147,8 @@ export type IconName =
   | 'gift'
   /** こうたい（いそ の スキル。行き来する 2本の矢印。M26） */
   | 'swap'
+  /** えらびぼし（いそ の スキル。星を指す指。M27） */
+  | 'pickStar'
 
 const ICONS: Readonly<Record<IconName, { readonly viewBox: string; readonly body: ReactNode }>> = {
   home: {
@@ -419,6 +421,29 @@ const ICONS: Readonly<Record<IconName, { readonly viewBox: string; readonly body
         <path d="M14.5 4.5 19 8.5l-4.5 4" stroke="#e08a2a" strokeWidth="2.6" />
         <path d="M20 15.5H6" stroke="#3fa05a" strokeWidth="2.6" />
         <path d="M9.5 11.5 5 15.5l4.5 4" stroke="#3fa05a" strokeWidth="2.6" />
+      </g>
+    ),
+  },
+  // えらびぼし（M27）：小さな星たちの中から、大きな金の星を 1つ 指で選ぶ
+  pickStar: {
+    viewBox: '0 0 24 24',
+    body: (
+      <g strokeLinejoin="round" strokeLinecap="round">
+        <circle cx="4.5" cy="5" r="1.2" fill="#ffe2a0" />
+        <circle cx="20" cy="4" r="1" fill="#ffe2a0" />
+        <circle cx="3.5" cy="13" r="0.9" fill="#ffe2a0" />
+        <path
+          d="M13 2.5l1.9 3.9 4.3.6-3.1 3 .7 4.3-3.8-2-3.8 2 .7-4.3-3.1-3 4.3-.6Z"
+          fill="url(#gGold)"
+          stroke="#6a4a10"
+          strokeWidth="0.9"
+        />
+        <path
+          d="M7.5 21.5v-5.2c0-.8.6-1.3 1.3-1.3s1.3.5 1.3 1.3V13c0-.8.6-1.3 1.3-1.3s1.3.5 1.3 1.3v3.6l3.1.6c.9.2 1.5 1 1.4 1.9l-.5 2.4Z"
+          fill="#ffe0c0"
+          stroke="#6a3a10"
+          strokeWidth="1"
+        />
       </g>
     ),
   },

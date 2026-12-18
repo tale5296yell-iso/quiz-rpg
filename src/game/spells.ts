@@ -14,7 +14,7 @@ import { type RngResult, type RngState, sample } from './random.ts'
 import { ceilByRate } from './rate.ts'
 import { isFavoriteKnown, isWeaknessKnown } from './save.ts'
 import { stageNumber, watchingId } from './stages.ts'
-import { SPELL_IDS, type SpellId, STARS, type Stars } from './types.ts'
+import { type GenreId, SPELL_IDS, type SpellId, STARS, type Stars } from './types.ts'
 
 export type SpellStatus = {
   /** 覚えている */
@@ -186,6 +186,55 @@ export function canSwapMember(
 }
 
 /**
+ * えらびぼし（M27 の D3 の案 D）で呼べるジャンル：今の候補に無いジャンルで、問題のあるもの（GENRE_IDS の順）。
+ * 修行・知恵比べ・ジャンル選択でない・戦闘の外では空
+ */
+export function erabiboshiGenres(save: Save, ctx: GameContext): GenreId[] {
+  const run = save.run
+  const battle = run?.battle
+  if (run === null || run === undefined || battle === null || battle === undefined) return []
+  if (run.mode !== 'stage' || battle.isTutorial || battle.phase !== 'selectGenre') return []
+  const offered = battle.genreOptions.map((o) => o.genre)
+  return ctx.index.availableGenres.filter((g) => !offered.includes(g))
+}
+
+/**
+ * えらびぼし の効き目：候補 index の枠を genre に替えた、新しい候補（受け付けないなら null）。
+ * ★は その枠の★を そのまま使う（乱数を引かない。その★の問題が そのジャンルに無ければ、questionPicker の決まりで近い★）。
+ * ★の先出しが無い枠は★を持たせない。
+ * null：index が候補の範囲の外（小数・負も）／genre が今の候補にある・問題が無い／ジャンル選択でない／知恵比べ・修行
+ */
+export function erabiboshiOptions(
+  save: Save,
+  index: number | undefined,
+  genre: GenreId | undefined,
+  ctx: GameContext,
+): GenreOption[] | null {
+  const run = save.run
+  const options = run?.battle?.genreOptions
+  if (run === null || run === undefined || options === undefined) return null
+  if (index === undefined || genre === undefined || !Number.isInteger(index)) return null
+  const slot = options[index]
+  if (index < 0 || slot === undefined) return null
+  if (!erabiboshiGenres(save, ctx).includes(genre)) return null
+  const next = [...options]
+  next[index] =
+    slot.stars === undefined
+      ? { genre }
+      : {
+          genre,
+          stars: resolveStars(
+            genre,
+            slot.stars,
+            save.questions.seenIds,
+            run.recentQuestionIds,
+            ctx,
+          ),
+        }
+  return next
+}
+
+/**
  * まもりのたて を勧めてよいか（画面の案内と sim のボットで同じ判断にする。M15 の実装レビューの必須）。
  * 使えて、いやし も すぐ使えるとき（いやし が待ちなら、HP の低いときは いやし を待つより たてを先に、とは言わない）
  */
@@ -199,7 +248,8 @@ export function shieldAdvised(save: Save, ctx: GameContext): boolean {
  * よびなおし・まもりのたて は ジャンル選択のときだけ、ふたつけし・べつのみち は出題中だけ（M15 の D1・D2、M23）。
  * あったか スープ は戦闘の中だけ（フィールドは いやし だけのまま。M24 の D6）。
  * サービス もんだい は ジャンル選択のときだけ（M25 の D3）。
- * こうたい は ジャンル選択のときだけ。ステージの run（修行でない）で、来られる子がいるとき（M26 の D3）
+ * こうたい は ジャンル選択のときだけ。ステージの run（修行でない）で、来られる子がいるとき（M26 の D3）。
+ * えらびぼし は ジャンル選択のときだけ。ステージの run で、今の候補に無いジャンル（問題のあるもの）があるとき（M27 の D3）
  */
 export function canCast(save: Save, spell: SpellId, ctx: GameContext): boolean {
   const run = save.run
@@ -253,6 +303,8 @@ export function canCast(save: Save, spell: SpellId, ctx: GameContext): boolean {
       return inSelect && saabisuOptions(save, ctx) !== null
     case 'koutai':
       return inSelect && run.members.length > 0 && koutaiCandidates(save, ctx).length > 0
+    case 'erabiboshi':
+      return inSelect && battle.genreOptions.length > 0 && erabiboshiGenres(save, ctx).length > 0
   }
 }
 
@@ -274,6 +326,7 @@ export function spellAvailability(save: Save, ctx: GameContext): Record<SpellId,
     attakasupu: entry('attakasupu'),
     saabisu: entry('saabisu'),
     koutai: entry('koutai'),
+    erabiboshi: entry('erabiboshi'),
   }
 }
 

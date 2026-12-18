@@ -64,7 +64,10 @@ const SHAPES: Readonly<Record<AreaTheme, { readonly body: string; readonly detai
       detail: <path d="M12 22h40M8 33h48M12 44h40" />,
     },
     factory: { body: gear(), detail: <circle cx="32" cy="32" r="9" /> },
-    observatory: { body: spiky(5, 31, 14) },
+    observatory: {
+      body: spiky(5, 31, 14),
+      detail: <path d="M32 24l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z" />,
+    },
     library: {
       body: 'M4 13C15 8 26 10 32 17 38 10 49 8 60 13V55C49 50 38 52 32 59 26 52 15 50 4 55Z',
       detail: (

@@ -1867,7 +1867,7 @@
     "skill": "steadyDouble",
     "hpType": "frail",
     "attackStyle": "light",
-    "art": { "emoji": "🗝️" },
+    "art": { "emoji": "🗝️", "image": "nazofin" },
     "description": "{古|ふる}い {本|ほん}から {出|で}てきた、{翼|つばさ}の ない スフィンクス。{前足|まえあし}で {本|ほん}を {押|お}さえて いる。"
   },
   {
@@ -1883,7 +1883,7 @@
     "skill": "chain",
     "hpType": "normal",
     "attackStyle": "strike",
-    "art": { "emoji": "📚" },
+    "art": { "emoji": "📚", "image": "jishoreon" },
     "description": "{分厚|ぶあつ}い {辞書|じしょ}を {背負|せお}った カメレオン。{大|おお}きな {目|め}が ぐるぐる {回|まわ}る。"
   },
   {
@@ -1899,7 +1899,7 @@
     "skill": "double",
     "hpType": "normal",
     "attackStyle": "wind",
-    "art": { "emoji": "🌀" },
+    "art": { "emoji": "🌀", "image": "houkin" },
     "description": "{魔法|まほう}の ほうきに {乗|の}る ワオキツネザル。{赤|あか}い マフラーを {風|かぜ}に なびかせる。"
   },
   {

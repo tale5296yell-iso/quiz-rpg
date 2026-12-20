@@ -54,9 +54,9 @@ describe('deferredMonsterImages（本番のデータ）', () => {
     }
   })
 
-  it('M28 の前の版で 77組・ファイル159個（エリアを足したら数を直す）', () => {
-    expect(images).toHaveLength(77)
-    expect(deferredMonsterFiles(images, catalog)).toHaveLength(159)
+  it('魔法の図書館のザコ2組目までの絵とファイルの数を確かめる', () => {
+    expect(images).toHaveLength(83)
+    expect(deferredMonsterFiles(images, catalog)).toHaveLength(171)
   })
 
   it('ファイルは art.json にある差分だけ（無い -blink を作らない）', () => {

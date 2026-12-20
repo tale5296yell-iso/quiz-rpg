@@ -114,6 +114,12 @@ export const STORY_ART: Readonly<Record<StoryArt, StoryPicture>> = {
   observatoryBox: { url: observatoryBox },
   // 朝の丸屋根の中は、ぬしのすみかの背景をそのまま使う（丸い天井のガラスの向こうに星空。床にテンモンが立つ）
   observatoryDome: { url: observatoryLair },
+  // 9章（M28。docs/art/v1.0/story-scenes-ch9.md）。絵が届くまでは、エリアのぬしのすみか（今は仮の天文台のすみか）で代わりをする。
+  // 届いたら：日誌の1枚絵 J（story-library-journal）・最後のページ L（story-library-journal-last）を assets に置いて url に入れる
+  libraryJournal: { url: null, stand: observatoryLair },
+  libraryJournalLast: { url: null, stand: observatoryLair },
+  // 読書の部屋は、ぬしのすみかの背景をそのまま使う（library-lair が届いたら、それに替える）
+  libraryLair: { url: observatoryLair },
 }
 
 /** 話す人の顔（右向き。胸から上、地は透明）。窓の左上に小さく出す。いそは描かない（story.md 3章）。

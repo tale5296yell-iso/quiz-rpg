@@ -35,7 +35,7 @@ export function learnedSpellsOf(save: Save, balance: Balance): SpellId[] {
   return learnedSpells(save.progress.clearedAreaIds.length, balance)
 }
 
-/** 1ステージに1回だけのスキル（こうたい。M26）。残りは「使った」の印で、答えても・はやよみ・なおしや でも減らない */
+/** 1ステージに1回だけのスキル（こうたい・わけあい）。残りは「使った」の印で、答えても・はやよみ・なおしや でも減らない */
 export function isPerStageSpell(spell: SpellId, balance: Balance): boolean {
   return balance.spells[spell].perStage === true
 }
@@ -108,6 +108,39 @@ export function soupTarget(
     }
   }
   return best === null ? null : { id: best.id, maxHp: best.maxHp, healed: best.maxHp - best.hp }
+}
+
+type WakeaiTransfer = { readonly from: string; readonly to: string; readonly amount: number }
+
+/**
+ * わけあい（M29）。戦える子の現在HPを比べ、同じなら先の子を選ぶ。
+ * 渡しすぎてHPの多い方と少ない方が逆転したり、受け取る子が最大HPを超えたりしない量にする。
+ */
+export function wakeaiStatus(
+  save: Save,
+  ctx: GameContext,
+):
+  | { readonly transfer: WakeaiTransfer; readonly reason: null }
+  | { readonly transfer: null; readonly reason: 'few' | 'full' | 'close' } {
+  const members = activeMembers(save.run?.members ?? [])
+  if (members.length < 2) return { transfer: null, reason: 'few' }
+  const from = members.reduce((best, m) => (m.hp > best.hp ? m : best))
+  let to: { id: string; hp: number; space: number } | null = null
+  for (const m of members) {
+    if (m.id === from.id || (to !== null && m.hp >= to.hp)) continue
+    const info = companionInfo(save, m.id, ctx)
+    if (info !== null && m.hp < info.maxHp) {
+      to = { id: m.id, hp: m.hp, space: info.maxHp - m.hp }
+    }
+  }
+  if (to === null) return { transfer: null, reason: 'full' }
+  const amount = Math.min(Math.floor((from.hp - to.hp) / 2), to.space)
+  if (amount < 1) return { transfer: null, reason: 'close' }
+  return { transfer: { from: from.id, to: to.id, amount }, reason: null }
+}
+
+export function wakeaiTransfer(save: Save, ctx: GameContext): WakeaiTransfer | null {
+  return wakeaiStatus(save, ctx).transfer
 }
 
 /**
@@ -306,6 +339,8 @@ export function canCast(save: Save, spell: SpellId, ctx: GameContext): boolean {
       return inSelect && run.members.length > 0 && koutaiCandidates(save, ctx).length > 0
     case 'erabiboshi':
       return inSelect && battle.genreOptions.length > 0 && erabiboshiGenres(save, ctx).length > 0
+    case 'wakeai':
+      return inSelect && run.mode === 'stage' && wakeaiTransfer(save, ctx) !== null
     case 'mitooshi':
       // ジャンル選択か出題中（答える前）。だれか戦える子がいるとき（M28 の D4）
       return (
@@ -335,6 +370,7 @@ export function spellAvailability(save: Save, ctx: GameContext): Record<SpellId,
     koutai: entry('koutai'),
     erabiboshi: entry('erabiboshi'),
     mitooshi: entry('mitooshi'),
+    wakeai: entry('wakeai'),
   }
 }
 

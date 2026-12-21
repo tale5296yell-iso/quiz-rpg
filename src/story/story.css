@@ -379,6 +379,10 @@
   --mon-w: min(37%, 176px);
   animation: st-in 0.35s ease-out var(--wait, 0ms) both;
 }
+/* 幅は枠に合わせて縮むので、配置後に絵と影を一緒に拡大する。原点は monsterArt.css の下中央。 */
+.st-mon .monster-art-frame:not(.monster-art-frame-emoji) {
+  scale: var(--road-zoom, none);
+}
 /* ぬし：道の子より大きく、足もとと部屋の様子が見える大きさ（いそが写真で選んだ。2026-12-14。前の75%） */
 .st-mon-boss {
   --mon-w: min(75%, 345px);

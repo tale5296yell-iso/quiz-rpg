@@ -212,6 +212,8 @@ function render(id: TrackId): Promise<boolean> {
     .then((wave) => {
       if (wave === null) return false
       samples.set(id, wave)
+      // 先読み中にその曲の出番が来ても、次の操作を待たずに鳴らす
+      if (wanted()?.id === id) reconcile()
       return true
     })
     .catch(() => false)
@@ -300,7 +302,6 @@ function reconcile(): void {
       // 望む曲が書き出せたら、次に要りそうな曲を先に書き出す（D1。Worker が1つずつ順に作る）
       if (ok && bgmOn && wanted()?.id === wantId)
         for (const next of NEXT_TRACKS[wantId]) void render(next)
-      reconcile()
     })
   }
   const plan = planBgm({

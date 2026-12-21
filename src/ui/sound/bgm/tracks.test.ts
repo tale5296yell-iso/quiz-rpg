@@ -64,6 +64,13 @@ describe.each(TRACK_IDS)('曲 %s', (id) => {
 })
 
 describe('楽器とつながり', () => {
+  it('火山の谷は地図で準備し、道中は40秒以内でくり返し、戦闘は共通曲に戻る', () => {
+    expect(AREA_TRACKS.volcano).toBe('volcano')
+    expect(NEXT_TRACKS.map).toContain('volcano')
+    expect(loopSeconds(TRACKS.volcano)).toBeLessThanOrEqual(40)
+    expect(NEXT_TRACKS.volcano).toEqual(['battle', 'boss'])
+  })
+
   it('楽器の数値が正しい範囲', () => {
     for (const inst of Object.values(INSTRUMENTS)) {
       expect(inst.attack).toBeGreaterThan(0)

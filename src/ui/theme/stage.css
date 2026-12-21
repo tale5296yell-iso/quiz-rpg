@@ -58,6 +58,13 @@
   --st-num: #e2b44a;
   --st-sub: #f8e8c8;
 }
+/* 魔法の図書館：夜の書庫の紫と、古い本の金（M28。窓の絵が届いたら、絵の色に合わせて直す） */
+.stage-screen.st-library {
+  --st-card: #24173c;
+  --st-shade: 14 8 26;
+  --st-num: #c9a24a;
+  --st-sub: #efe2ff;
+}
 .stage-body {
   position: relative;
   z-index: 1;

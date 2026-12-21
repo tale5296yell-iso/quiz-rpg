@@ -302,6 +302,11 @@ export function BattleScreen(props: PlayProps) {
                   phase !== 'lost' &&
                   !defeatedNow
                 }
+                foreseen={
+                  playing || phase === 'won' || phase === 'lost' || defeatedNow
+                    ? null
+                    : view.foreseen
+                }
                 catalog={ctx.content.art}
                 cue={cue}
                 cueIndex={cueIndex}

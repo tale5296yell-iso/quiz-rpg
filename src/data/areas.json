@@ -1286,5 +1286,203 @@
       "boss": "observatory-lair",
       "sheet": "sheet-observatory"
     }
+  },
+  {
+    "id": "library",
+    "order": 9,
+    "name": "{魔法|まほう}の{図書館|としょかん}",
+    "theme": [
+      "kotoba",
+      "eigo"
+    ],
+    "stages": [
+      {
+        "name": "{図書館|としょかん}の{庭|にわ}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "shiorin-library",
+          "pendori-library",
+          "yomimi-library",
+          "jishoreon-library"
+        ],
+        "fields": ["observatory-field-1"],
+        "guide": { "relaxed": 23, "normal": 24, "challenge": 25 },
+        "missions": [
+          {
+            "kind": "weakness",
+            "count": 1
+          },
+          {
+            "kind": "combo",
+            "combo": 3
+          },
+          {
+            "kind": "keepHp"
+          }
+        ]
+      },
+      {
+        "name": "{本棚|ほんだな}の{通路|つうろ}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "pendori-library",
+          "yomimi-library",
+          "jishoreon-library",
+          "nazofin-library"
+        ],
+        "fields": ["observatory-field-2"],
+        "guide": { "relaxed": 24, "normal": 24, "challenge": 25 },
+        "missions": [
+          {
+            "kind": "variety",
+            "count": 3
+          },
+          {
+            "kind": "stars",
+            "stars": 2,
+            "count": 3
+          },
+          {
+            "kind": "skill",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "name": "はしごの{本棚|ほんだな}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "yomimi-library",
+          "jishoreon-library",
+          "nazofin-library",
+          "houkin-library"
+        ],
+        "fields": ["observatory-field-2"],
+        "guide": { "relaxed": 24, "normal": 24, "challenge": 25 },
+        "missions": [
+          {
+            "kind": "combo",
+            "combo": 4
+          },
+          {
+            "kind": "weakness",
+            "count": 2
+          },
+          {
+            "kind": "quick",
+            "questions": 24
+          }
+        ]
+      },
+      {
+        "name": "{本|ほん}の{橋|はし}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "jishoreon-library",
+          "nazofin-library",
+          "houkin-library",
+          "mojikui-library"
+        ],
+        "fields": ["observatory-field-3"],
+        "guide": { "relaxed": 24, "normal": 25, "challenge": 25 },
+        "missions": [
+          {
+            "kind": "keepHp"
+          },
+          {
+            "kind": "skill",
+            "count": 2
+          },
+          {
+            "kind": "variety",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "name": "{浮|う}かぶ{本|ほん}の{広間|ひろま}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "nazofin-library",
+          "houkin-library",
+          "mojikui-library",
+          "runkusu-library"
+        ],
+        "fields": ["observatory-field-3"],
+        "guide": { "relaxed": 24, "normal": 25, "challenge": 26 },
+        "missions": [
+          {
+            "kind": "stars",
+            "stars": 3,
+            "count": 2
+          },
+          {
+            "kind": "quick",
+            "questions": 26
+          },
+          {
+            "kind": "combo",
+            "combo": 5
+          }
+        ]
+      },
+      {
+        "name": "{秘密|ひみつ}の{書庫|しょこ}の{扉|とびら}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "houkin-library",
+          "mojikui-library",
+          "runkusu-library",
+          "jishoreon-library"
+        ],
+        "fields": ["observatory-field-4"],
+        "guide": { "relaxed": 25, "normal": 25, "challenge": 26 },
+        "missions": [
+          {
+            "kind": "weakness",
+            "count": 3
+          },
+          {
+            "kind": "variety",
+            "count": 5
+          },
+          {
+            "kind": "keepHp"
+          }
+        ]
+      },
+      {
+        "name": "{大|おお}きな{読書|どくしょ}の{部屋|へや}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "mojikui-library",
+          "runkusu-library",
+          "zousho-library",
+          "houkin-library"
+        ],
+        "fields": ["observatory-field-4"],
+        "guide": { "relaxed": 25, "normal": 26, "challenge": 27 },
+        "missions": [
+          {
+            "kind": "skill",
+            "count": 2
+          },
+          {
+            "kind": "weakness",
+            "count": 3
+          },
+          {
+            "kind": "combo",
+            "combo": 6
+          }
+        ]
+      }
+    ],
+    "bossId": "shokan-library",
+    "rareMonsterId": "lumifere-library",
+    "trainingMonsterIds": ["training1-library", "training2-library", "training3-library"],
+    "art": {
+      "boss": "observatory-lair"
+    }
   }
 ]

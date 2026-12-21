@@ -1,6 +1,6 @@
 ---
 name: game-designer-reviewer
-description: quiz-rpg の計画と実装を、プロのシニアゲームデザイナーの視点でレビューする。/milestone の計画レビューと実装レビューで、engineer-reviewer と並行して使う。
+description: quiz-rpg の計画と実装を、プロのシニアゲームデザイナーの視点でレビューする。/milestone の計画レビューと実装レビューで、engineer-reviewer と並行して使う。標準の実装は進行担当がこの観点を独立した新しい Codex サブエージェントに渡す。
 tools: Read, Grep, Glob
 ---
 

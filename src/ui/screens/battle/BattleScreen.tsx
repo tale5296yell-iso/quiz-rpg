@@ -9,7 +9,7 @@ import type { GenreId, SpellId } from '../../../game/types.ts'
 import { tapAdvances } from '../../effects/tapAnywhere.ts'
 import { isFieldCue } from '../../effects/timeline.ts'
 import { backdropUrl, battleBackdrop } from '../../view/artView.ts'
-import { battleView, preparedPlusOf } from '../../view/battleView.ts'
+import { battleView, preparedPlusOf, wakeaiView } from '../../view/battleView.ts'
 import { erabiboshiPickerView } from '../../view/erabiboshiView.ts'
 import { battleFieldScene } from '../../view/fieldView.ts'
 import { koutaiPickerView } from '../../view/koutaiView.ts'
@@ -39,6 +39,7 @@ import { NextCard } from './NextCard.tsx'
 import { MemberSheet, PartyRow } from './PartyRow.tsx'
 import { SpellSheet } from './SpellSheet.tsx'
 import { StatusWindow } from './StatusWindow.tsx'
+import { WakeaiConfirm } from './WakeaiConfirm.tsx'
 
 export function BattleScreen(props: PlayProps) {
   const {
@@ -72,6 +73,7 @@ export function BattleScreen(props: PlayProps) {
     readonly seq: number
     readonly index: number | null
   } | null>(null)
+  const [wakeaiSeq, setWakeaiSeq] = useState<number | null>(null)
   const seq = save.eventSeq
   const playing = cue !== null
   // 正解のあと（とどめでない・全員 気絶していない・案内がない）は、結果で止まらずに次のジャンル選びへ進む。
@@ -158,7 +160,9 @@ export function BattleScreen(props: PlayProps) {
     erabiOpen !== null && erabiOpen.seq === seq && !playing
       ? erabiboshiPickerView(save, erabiOpen.index, ctx)
       : null
-  const sheetOpen = state.spellMenuOpen && !playing && koutai === null && erabi === null
+  const wakeai = wakeaiSeq === seq && !playing ? wakeaiView(save, view, ctx) : null
+  const sheetOpen =
+    state.spellMenuOpen && !playing && koutai === null && erabi === null && wakeai === null
   const member =
     memberOpen !== null && memberOpen.seq === seq && !playing
       ? (view.members.find((m) => m.id === memberOpen.id) ?? null)
@@ -356,18 +360,16 @@ export function BattleScreen(props: PlayProps) {
                   mode={mode}
                   boss={isBoss}
                   glow={glowSpell}
-                  onCast={(spell) =>
-                    spell === 'koutai'
-                      ? // こうたい は、だれと だれを入れ替えるかを選んでから送る（M26 の D3）
-                        guard(() => setKoutaiOpen({ seq, out: null }))
-                      : spell === 'erabiboshi'
-                        ? // えらびぼし は、どの枠を どの ジャンルに替えるかを選んでから送る（M27 の D3）
-                          guard(() => setErabiOpen({ seq, index: null }))
-                        : guard(
-                            () => sendGame(dispatch, save, [{ type: 'castSpell', spell }], 'menu'),
-                            { silent: true },
-                          )
-                  }
+                  onCast={(spell) => {
+                    if (spell === 'koutai') return guard(() => setKoutaiOpen({ seq, out: null }))
+                    if (spell === 'erabiboshi')
+                      return guard(() => setErabiOpen({ seq, index: null }))
+                    if (spell === 'wakeai') return guard(() => setWakeaiSeq(seq))
+                    return guard(
+                      () => sendGame(dispatch, save, [{ type: 'castSpell', spell }], 'menu'),
+                      { silent: true },
+                    )
+                  }}
                   onClose={closeSheet}
                 />
               ) : null
@@ -468,6 +470,25 @@ export function BattleScreen(props: PlayProps) {
           )}
         </div>
       </div>
+      {wakeai !== null ? (
+        <WakeaiConfirm
+          view={wakeai}
+          mode={mode}
+          onClose={guard(() => {
+            setWakeaiSeq(null)
+            requestAnimationFrame(() => {
+              document.querySelector<HTMLButtonElement>('.sbtn[data-spell="wakeai"]')?.focus()
+            })
+          })}
+          onConfirm={guard(
+            () => {
+              setWakeaiSeq(null)
+              sendGame(dispatch, save, [{ type: 'castSpell', spell: 'wakeai' }], 'menu')
+            },
+            { silent: true },
+          )}
+        />
+      ) : null}
       {koutai !== null ? (
         <KoutaiPicker
           view={koutai}

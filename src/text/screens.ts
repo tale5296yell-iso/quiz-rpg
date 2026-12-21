@@ -190,7 +190,6 @@ export const STAGE = {
 
 /** まだ作っていないエリアの名前（地図の入り口。art.json の spots の仮の ID。design.md 4.11 の案） */
 export const MAP_UPCOMING = {
-  volcano: t('label', '{火山|かざん}の {谷|たに}'),
   seatemple: t('label', '{海|うみ}の {底|そこ}の {神殿|しんでん}'),
   toyland: t('label', 'おもちゃの {国|くに}'),
   skytemple: t('label', '{空|そら}の {神殿|しんでん}'),

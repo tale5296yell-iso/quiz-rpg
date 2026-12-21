@@ -349,9 +349,10 @@ describe('道に立っているモンスター（onStage）', () => {
     for (let i = start; i <= end; i++) expect(onStage(steps, i)).toBeNull()
     expect(onStage(steps, end + 1)).toBe('shokan')
   })
-  it('手紙を閉じた後の間に、部屋に残ったショカンだけが再び現れる', () => {
+  it('手紙を閉じた後の間に、同じ場所にいたぬしだけが再び現れる', () => {
     for (const [areaId, who] of [
       ['library', 'shokan'],
+      ['volcano', 'gouen'],
       ['observatory', null],
     ] as const) {
       const steps = sceneSteps({ kind: 'ending', areaId })
@@ -360,6 +361,23 @@ describe('道に立っているモンスター（onStage）', () => {
       for (let i = letter - 1; i <= letter + 2; i++) {
         expect(onStage(steps, i), `${areaId} の ${i + 1}窓目`).toBe(i === letter ? null : who)
       }
+    }
+  })
+  it('10章は岩の印に寄ってから手紙を読む。岩の前後はゴウエンが立つ', () => {
+    const steps = sceneSteps({ kind: 'ending', areaId: 'volcano' })
+    const marks = steps.map((s) => s.kind !== 'card' && s.art === 'volcanoMarks')
+    const start = marks.indexOf(true)
+    const end = marks.lastIndexOf(true)
+    expect(start).toBeGreaterThan(0)
+    expect(onStage(steps, start - 1)).toBe('gouen')
+    for (let i = start; i <= end; i++) expect(onStage(steps, i)).toBeNull()
+    expect(onStage(steps, end + 1)).toBe('gouen')
+    const letter = steps.findIndex((s) => s.kind === 'letter')
+    expect(letter).toBeGreaterThan(end)
+    expect(skipTo(steps, start)).toBe(letter)
+    // 寄った後の手紙と翌朝に、一本少ない岩柱へ戻らない。
+    for (const step of steps.slice(end + 1)) {
+      if (step.kind !== 'card' && step.art === 'volcanoBridge') expect(step.view).toBe('bridgeFoot')
     }
   })
   it('7章の ぬしの前：姿を書く地の文の窓から、話すまでの窓も タクミンが立っている（M26）', () => {
@@ -371,7 +389,7 @@ describe('道に立っているモンスター（onStage）', () => {
     for (let i = 0; i < at; i++) expect(onStage(steps, i), `${i}`).toBeNull()
     for (let i = at; i <= talks; i++) expect(onStage(steps, i), `${i}`).toBe('takumin')
   })
-  it('立つ印は 7章の ぬしの前と、8章の屋根の上・朝の丸屋根の中、9章の ぬしの前・手紙の後だけ（ほかの章の見え方は変わらない）', () => {
+  it('立つ印は 7章の ぬしの前と、8章の屋根の上・朝の丸屋根の中、9・10章の ぬしの前・手紙の後だけ（ほかの章の見え方は変わらない）', () => {
     const marked = Object.entries(STORY_CHAPTERS).flatMap(([id, c]) =>
       [
         ...c.entry,
@@ -391,6 +409,8 @@ describe('道に立っているモンスター（onStage）', () => {
       'observatory:tenmon',
       'library:shokan',
       'library:shokan',
+      'volcano:gouen',
+      'volcano:gouen',
     ])
   })
   it('4章の ぬしの前：絵を しまう 地の文の窓に、トロピケラが 立っている', () => {

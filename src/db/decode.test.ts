@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { fixtureContext } from '../../tests/fixtures/content.ts'
-import { choose, enter, veteran } from '../../tests/fixtures/play.ts'
+import { act, choose, enter, runOf, veteran } from '../../tests/fixtures/play.ts'
 import type { Save } from '../data/saveSchema.ts'
 import { decodeSave, rawSaveId } from './decode.ts'
 import { CURRENT_SCHEMA_VERSION } from './migrate.ts'
@@ -232,6 +232,59 @@ describe('decodeSave', () => {
       ],
     }
     expect(decodeSave(roundTrip(added), ctx)).toEqual({ ok: true, save: added, repairs: [] })
+  })
+
+  it('M29 の わけあい と こうたい の使用直後のHPと印、ほんきのためを版を上げずに復元する', () => {
+    const party = ['kinokon-forest', 'mokomoko-forest', 'donguri-forest']
+    const save = veteran(0, [...party, 'hanapyon-forest'])
+    const before = enter(
+      {
+        ...save,
+        progress: {
+          ...save.progress,
+          party,
+          clearedAreaIds: Array.from({ length: 10 }, (_, i) => `area${i}`),
+        },
+      },
+      ctx,
+    )
+    const run = runOf(before)
+    const hurt = {
+      ...before,
+      run: {
+        ...run,
+        members: run.members.map((m) => (m.id === 'kinokon-forest' ? { ...m, hp: 1 } : m)),
+      },
+    }
+    const swap = {
+      type: 'castSpell',
+      spell: 'koutai',
+      out: 'donguri-forest',
+      in: 'hanapyon-forest',
+    } as const
+    const share = { type: 'castSpell', spell: 'wakeai' } as const
+    for (const used of [
+      act(act(hurt, swap, ctx), share, ctx),
+      act(act(hurt, share, ctx), swap, ctx),
+    ]) {
+      expect(runOf(used).spellCooldowns).toEqual({ wakeai: 1, koutai: 1 })
+      expect(decodeSave(roundTrip(used), ctx)).toEqual({ ok: true, save: used, repairs: [] })
+    }
+    const by = 'kinokon-forest'
+    if (run.battle === null) throw new Error('戦闘中ではありません')
+    const charged: Save = {
+      ...before,
+      run: {
+        ...run,
+        battle: {
+          ...run.battle,
+          prepared: { kind: 'double', by, power: 3, left: 1, keepOnMiss: false },
+          skillUsers: [by],
+        },
+      },
+      events: [{ type: 'companionSkill', companionId: by, skill: 'honki' }],
+    }
+    expect(decodeSave(roundTrip(charged), ctx)).toEqual({ ok: true, save: charged, repairs: [] })
   })
 
   it('Zod に落ちるデータは invalid', () => {

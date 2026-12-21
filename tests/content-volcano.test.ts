@@ -157,10 +157,18 @@ describe('火山の谷（M29）', () => {
     for (const m of zakoOf('volcano')) expect(rare.exp, m.id).toBeGreaterThan(m.exp)
   })
 
-  it('並びの決まり：ザコの HP の合計とぬしの HP×攻撃力は図書館より大きく、ぬしの伸びは 1.5倍まで', () => {
-    const sum = (id: string) => zakoOf(id).reduce((n, m) => n + m.hp, 0)
-    expect(sum('volcano')).toBeGreaterThan(sum('library'))
+  it('並びの決まり：最終ステージのザコとぬしの HP×攻撃力は図書館より大きく、伸びは 1.5倍まで', () => {
     const power = (id: string) => monster(id).hp * monster(id).attack
+    const lastStage = (id: string) => {
+      const stage = area(id).stages.at(-1)
+      if (stage === undefined) throw new Error(id)
+      return (
+        (stage.monsterIds.reduce((sum, mid) => sum + power(mid), 0) * stage.zakoCount) /
+        stage.monsterIds.length
+      )
+    }
+    expect(lastStage('volcano')).toBeGreaterThan(lastStage('library'))
+    expect(lastStage('volcano') / lastStage('library')).toBeLessThanOrEqual(1.5)
     expect(power('gouen-volcano')).toBeGreaterThan(power('shokan-library'))
     expect(power('gouen-volcano') / power('shokan-library')).toBeLessThanOrEqual(1.5)
   })

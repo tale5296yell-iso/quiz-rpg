@@ -65,7 +65,7 @@ describe('砂漠の遺跡（M17 の D2・D3）', () => {
 })
 
 describe('レアモンスターの数（M17 の D3）', () => {
-  it('全体の「レア n/M」の M は、データから数えて 9（森〜星の天文台・魔法の図書館。M28 で 9 に）', () => {
+  it('全体の「レア n/M」の M は、データから数えて 10（森〜火山の谷。M29 で 10 に）', () => {
     const save = newSave({
       id: 'p',
       now: 0,
@@ -73,7 +73,7 @@ describe('レアモンスターの数（M17 の D3）', () => {
       difficulty: 'relaxed',
       display: 'kanji',
     })
-    expect(bestiarySummary(save, content).rare).toEqual({ met: 0, total: 9 })
+    expect(bestiarySummary(save, content).rare).toEqual({ met: 0, total: 10 })
     const met = {
       ...save,
       bestiary: {
@@ -81,7 +81,7 @@ describe('レアモンスターの数（M17 の D3）', () => {
         'kirariza-ruins': { status: 'met' as const, defeated: 1, favoriteKnown: false },
       },
     }
-    expect(bestiarySummary(met, content).rare).toEqual({ met: 1, total: 9 })
+    expect(bestiarySummary(met, content).rare).toEqual({ met: 1, total: 10 })
     // 遺跡のレアに出会った保存も、保存の形（v7）を通る
     expect(SaveSchema.safeParse(met).success).toBe(true)
   })

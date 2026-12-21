@@ -983,7 +983,7 @@
     "zousho": {
       "aspect": 0.923,
       "scale": 1.15,
-      "battleScale": 1.45,
+      "battleScale": 1.6,
       "eyes": {
         "x": 0.656,
         "y": 0.233,
@@ -1092,7 +1092,7 @@
     },
     "kazandon": {
       "aspect": 1.0173,
-      "battleScale": 1.44,
+      "battleScale": 1.6,
       "eyes": {
         "x": 0.1956,
         "y": 0.1864,

@@ -54,6 +54,8 @@ const BOSS_FRAMING: Readonly<Record<string, { readonly zoom: number }>> = {
   oodakon: { zoom: 0.8 },
   // 描き直した絵（前足を突き出した構図。いそが写真で選んだ、2026-12-12）。1.03 を超えると爪が仲間の帯に隠れる
   shishiou: { zoom: 0.95 },
+  // テンモンの角と星飾りが名札にかからないよう、上端を保ったまま約1割寄せる。
+  tenmon: { zoom: 0.94 },
 }
 
 function bossFraming(baseId: string): CSSProperties | undefined {

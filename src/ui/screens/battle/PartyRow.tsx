@@ -23,6 +23,7 @@ import { GenreIcon } from '../../components/Icon.tsx'
 import { MonsterFace } from '../../components/MonsterFace.tsx'
 import { Ruby } from '../../components/Ruby.tsx'
 import { Window } from '../../components/Window.tsx'
+import { attackVisual } from '../../effects/attackVisual.ts'
 import type { Cue } from '../../effects/timeline.ts'
 import { aimLabel, type BattleView, type MemberView } from '../../view/battleView.ts'
 
@@ -106,6 +107,7 @@ export function PartyRow({
               className={`face ${ready ? 'face-ready' : ''} ${hit ? 'face-hit' : ''} ${jump}`}
               // 演出の key を変えて、跳ね・揺れを cue ごとに始めから
               key={`${m.id}-${hit || jump !== '' ? cueIndex : 'idle'}`}
+              data-attack={jump && cue ? attackVisual(cue) : undefined}
               disabled={playing || fainted}
               onClick={onFace(m.id)}
               aria-label={`${toPlainText(m.monster.name)} ${toPlainText(chip)}`}

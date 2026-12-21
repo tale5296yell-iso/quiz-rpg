@@ -14,6 +14,7 @@ import {
   veteran,
 } from '../../../tests/fixtures/play.ts'
 import type { Save } from '../../data/saveSchema.ts'
+import { ATTACK_STYLES } from '../../game/types.ts'
 import { buildTimeline } from '../effects/timeline.ts'
 import {
   cueSfx,
@@ -40,12 +41,13 @@ function finishingBlow(save: Save): Save {
 }
 
 describe('音のレシピ', () => {
-  it('計画の11種（＋ボスの登場）がそろい、音量と時刻が正しい範囲', () => {
+  it('攻撃の音を含む全種類がそろい、音量と時刻が正しい範囲', () => {
     const ids: SfxId[] = [
       'select',
       'correct',
       'wrong',
-      'attack',
+      ...ATTACK_STYLES,
+      'howl',
       'power',
       'weakness',
       'spell',
@@ -81,8 +83,31 @@ describe('cueSfx', () => {
     const asked = choose(enter(), ctx, 'ikimono')
     const cues = buildTimeline(asked, answerRight(asked, ctx), ctx)
     const plays = cues.map(cueSfx)
-    expect(plays.map((p) => p?.id ?? null)).toEqual(['correct', 'attack', 'weakness', null, 'hit'])
+    expect(plays.map((p) => p?.id ?? null)).toEqual(['correct', 'strike', 'weakness', null, 'hit'])
     expect(plays[4]?.delayMs).toBe(ENEMY_ATTACK_SFX_DELAY_MS)
+  })
+
+  it('先頭も後続も見た目に対応する短い音を1つだけ鳴らし、ヒノキバの炎は遠吠えにする', () => {
+    const asked = choose(enter(), ctx, 'ikimono')
+    const cue = buildTimeline(asked, answerRight(asked, ctx), ctx).find((c) => c.kind === 'attack')
+    if (cue === undefined) throw new Error('攻撃がありません')
+    for (const kind of ['attack', 'attackNext'] as const) {
+      for (const attackStyle of ATTACK_STYLES) {
+        expect(cueSfx({ ...cue, kind, attackStyle })).toEqual({ id: attackStyle, delayMs: 0 })
+      }
+      expect(cueSfx({ ...cue, kind, attackStyle: 'fire', attacker: 'hinokiba-volcano' })).toEqual({
+        id: 'howl',
+        delayMs: 0,
+      })
+    }
+    for (const style of [...ATTACK_STYLES, 'howl'] as const) {
+      expect(SFX[style].length).toBeLessThanOrEqual(6)
+      for (const tone of SFX[style]) {
+        expect(tone.at + tone.dur).toBeLessThanOrEqual(0.7)
+        expect(tone.from).toBeGreaterThan(0)
+        expect(tone.to ?? tone.from).toBeGreaterThan(0)
+      }
+    }
   })
 
   it('不正解 → 不正解・被弾', () => {

@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest'
+import { fixtureContext } from '../../../tests/fixtures/content.ts'
+import { battleOf, enter, runOf, veteran } from '../../../tests/fixtures/play.ts'
 import type { Save } from '../../data/saveSchema.ts'
 import type { Area, ArtCatalog, Monster } from '../../data/schema.ts'
 import { newSave } from '../../game/save.ts'
@@ -147,6 +149,23 @@ describe('戦闘の写し（4.4）', () => {
     expect(growBlocked(blocked, [])).toBe(blocked)
     expect(growBlocked(blocked, ['/a.webp'])).toBe(blocked)
     expect(growBlocked(blocked, ['/b.webp'])).toEqual(['/a.webp', '/b.webp'])
+  })
+
+  it('勝利演出では同じ絵を保ち、同じ敵との次の戦闘では取り直す', () => {
+    const save = enter(veteran(0), fixtureContext('full'))
+    const run = runOf(save)
+    const battle = battleOf(save)
+    const defeatedCount = run.defeatedCount + 1
+    const won = { ...battle, phase: 'won' as const }
+    const key = encounterKey(save)
+    expect(key).not.toBeNull()
+    expect(encounterKey({ ...save, run: { ...run, defeatedCount, battle: won } })).toBe(key)
+    expect(encounterKey({ ...save, run: { ...run, defeatedCount } })).not.toBe(key)
+    // ぬしに勝っても倒したザコの数は変わらない
+    const boss = { ...battle, isBoss: true }
+    expect(encounterKey({ ...save, run: { ...run, battle: { ...boss, phase: 'won' } } })).toBe(
+      encounterKey({ ...save, run: { ...run, battle: boss } }),
+    )
   })
 
   it('出会いのキーは、戦闘でなければ null', () => {

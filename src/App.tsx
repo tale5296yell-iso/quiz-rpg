@@ -292,10 +292,12 @@ export function App() {
     [ctx],
   )
 
-  // 進行中のエリアの絵を先に読む（M8 の D7。次の敵は advance で乱数で決まるので、エリアの全部）。
+  // 出発と初戦は同じ更新で始まる。ステージ一覧のうちに絵を開き、初戦の写しに間に合わせる。
+  // 冒険の途中で別の一覧を開いた場合は、選んでいるエリアを優先する
+  // エリアの絵を先に読む（M8 の D7。次の敵は advance で乱数で決まるので、エリアの全部）。
   // あわせて、今の顔ぶれと控えの絵も decode まで読む（別のエリアで育てた仲間の顔。案B の 4.4 の P1-1）。
   // 出発・再開・交代・仲間が増えた・電波が戻ったときに呼び直す
-  const runAreaId = save?.run?.areaId ?? null
+  const artAreaId = state.route === 'stages' ? state.stageAreaId : (save?.run?.areaId ?? null)
   const memberKey =
     ctx === null || save === null
       ? ''
@@ -309,13 +311,13 @@ export function App() {
   useEffect(() => {
     void onlineCount
     if (ctx === null) return
-    const area = runAreaId === null ? undefined : ctx.index.areaById.get(runAreaId)
+    const area = artAreaId === null ? undefined : ctx.index.areaById.get(artAreaId)
     const areaUrls =
       area === undefined ? [] : areaArtUrls(area, ctx.index.monsterById, ctx.content.art, ART_URLS)
     const members = memberKey === '' ? [] : memberKey.split('\n')
     if (areaUrls.length === 0 && members.length === 0) return
     void preloadImages([...areaUrls, ...members])
-  }, [ctx, runAreaId, memberKey, onlineCount])
+  }, [ctx, artAreaId, memberKey, onlineCount])
   // 先に保存しない絵（森より後の背景とモンスター）を、手が空いたときに裏で読む（M25 の D5・案B の 4.3）。
   // 保存の一覧を読んだとき（だれも選ぶ前に、家族全員の今つれている仲間の顔）・選んだとき・エリアが行けるようになったとき・
   // 仲間が増えたとき・電波が戻ったとき

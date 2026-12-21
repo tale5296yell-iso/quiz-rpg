@@ -31,6 +31,14 @@ test('星の天文台のステージ1 375×667', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(e.message))
   await page.setViewportSize({ width: 375, height: 667 })
+  // 裏の fetch だけでは出会いの写しに入らない。実際に decode が成功した絵を記録する。
+  await page.addInitScript(() => {
+    const decode = HTMLImageElement.prototype.decode
+    HTMLImageElement.prototype.decode = async function () {
+      await decode.call(this)
+      performance.mark(new URL(this.src).pathname)
+    }
+  })
   await page.goto('/?seed=1&debug')
   await createPlayer(page)
 
@@ -57,12 +65,33 @@ test('星の天文台のステージ1 375×667', async ({ page }) => {
   await expect(page.locator('.stage-screen')).toBeVisible()
   await transitionDone(page)
   await settle(page)
+  // スタートを押す前に、ステージ1の候補4体とステージ5のホシクジャクの通常と目閉じがそろう（M28 の前の案B 4.4）。
+  await page.waitForFunction(() => {
+    const decoded = performance.getEntriesByType('mark').map((entry) => entry.name)
+    return ['tsukimin', 'namakeboshi', 'miastar', 'tsukiboe', 'hoshikujaku'].every((id) =>
+      ['', '-blink'].every((suffix) => decoded.some((url) => url.endsWith(`/${id}${suffix}.webp`))),
+    )
+  })
   await page.screenshot({ path: 'test-results/observatory/02-stages.png' })
   await page.locator('.stage-card').first().click()
   await page.locator('.msheet .cbtn-primary').click()
   // 道中（夜の道。道の絵はまだ からくり工場の絵を仮に指す。M27 の D1）
   await page.waitForTimeout(1500)
   await page.screenshot({ path: 'test-results/observatory/02b-field.png' })
+
+  // 初戦の立ち絵が絵文字で固定されず、通常と目閉じの画像が実際に読めている。
+  const enemy = page.locator('.scene .monster-art-pic')
+  await expect(enemy).toBeVisible()
+  await expect(page.locator('.scene .monster-emoji')).toHaveCount(0)
+  await expect(enemy.locator('img').first()).toHaveJSProperty('complete', true)
+  await expect(enemy.locator('.monster-art-blink')).toHaveJSProperty('complete', true)
+  expect(
+    await enemy
+      .locator('img')
+      .evaluateAll((images) =>
+        images.every((i) => i instanceof HTMLImageElement && i.naturalWidth > 0),
+      ),
+  ).toBe(true)
 
   const cleared = await playUntil(page, {
     until: '.stc-btns',

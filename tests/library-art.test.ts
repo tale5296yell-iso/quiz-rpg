@@ -96,20 +96,23 @@ describe('魔法の図書館の絵：モンスター', () => {
 describe('魔法の図書館の絵：背景・窓・物語', () => {
   const fields = ['library-field-1', 'library-field-2', 'library-field-3', 'library-field-4']
 
-  it.each(fields)('%s：道の背景が登録され（field・消失点・出会いの位置）、WebP が実在する', (name) => {
-    const entry = artJson.backdrops[name]
-    expect(entry, `art.json の backdrops に ${name} がありません`).toBeDefined()
-    expect(entry?.kind).toBe('field')
-    expect(entry?.aspect).toBeGreaterThan(0)
-    for (const pos of [entry?.vanish, entry?.encounter]) {
-      expect(pos).toHaveLength(2)
-      for (const v of pos ?? []) {
-        expect(v).toBeGreaterThanOrEqual(0)
-        expect(v).toBeLessThanOrEqual(1)
+  it.each(fields)(
+    '%s：道の背景が登録され（field・消失点・出会いの位置）、WebP が実在する',
+    (name) => {
+      const entry = artJson.backdrops[name]
+      expect(entry, `art.json の backdrops に ${name} がありません`).toBeDefined()
+      expect(entry?.kind).toBe('field')
+      expect(entry?.aspect).toBeGreaterThan(0)
+      for (const pos of [entry?.vanish, entry?.encounter]) {
+        expect(pos).toHaveLength(2)
+        for (const v of pos ?? []) {
+          expect(v).toBeGreaterThanOrEqual(0)
+          expect(v).toBeLessThanOrEqual(1)
+        }
       }
-    }
-    expect(webpProblem(backdropFile(name))).toBeNull()
-  })
+      expect(webpProblem(backdropFile(name))).toBeNull()
+    },
+  )
 
   it('library-lair：ぬしの部屋（battle）が登録され、WebP が実在する', () => {
     const entry = artJson.backdrops['library-lair']

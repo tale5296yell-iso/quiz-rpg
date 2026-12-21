@@ -301,6 +301,7 @@ export function simulateArea(params: SimulateParams): SimResult {
     koutai: 0,
     erabiboshi: 0,
     mitooshi: 0,
+    wakeai: 0,
   }
   const zakoBattleQuestions: number[] = []
   const questionsByStage: number[] = []

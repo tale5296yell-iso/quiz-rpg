@@ -159,6 +159,7 @@ function SpellButton({
     <button
       type="button"
       className={`sbtn ${spell.castable ? '' : 'sbtn-dim'} ${glow ? 'q-glow q-glow-green' : ''}`}
+      data-spell={spell.spell}
       {...press}
     >
       <Icon name={SPELL_ICON[spell.spell]} />

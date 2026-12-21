@@ -20,7 +20,8 @@ import { createGameContext } from '../../game/context.ts'
 import { enemyStats } from '../../game/enemy.ts'
 import { BATTLE } from '../../text/battle.ts'
 import { say } from '../../text/entry.ts'
-import { battleView, UI_TIP, visibleTipIds } from './battleView.ts'
+import { SKILL_BATTLE } from '../../text/partySkills.ts'
+import { battleView, UI_TIP, visibleTipIds, wakeaiView } from './battleView.ts'
 
 const ctx = fixtureContext('full')
 
@@ -170,6 +171,26 @@ describe('吹き出しの優先順位', () => {
     expect(v.bubble?.id).toBe('danger')
     expect(v.highlight).toBe('spells')
     expect(v.glowSpell).toBe('iyashi')
+  })
+
+  it('満タンの子だけが危険なら、別の子のために いやし を使えても勧めない', () => {
+    // 敵の一撃は最大24。キノコンは満タンの24、モコモコは29/30で安全
+    const strong = createGameContext(
+      { ...ctx.content, monsters: ctx.content.monsters.map((m) => ({ ...m, attack: 20 })) },
+      BALANCE,
+    )
+    const save = enterArea(veteranSave(0, [FIRST_COMPANION, SECOND]), strong, 3)
+    const v = view(withMembers(save, { [SECOND]: { hp: 29 } }), strong)
+    expect(v.danger).toBe(true)
+    expect(v.members[0]).toMatchObject({ hp: 24, maxHp: 24, danger: true })
+    expect(v.members[1]).toMatchObject({ hp: 29, maxHp: 30, danger: false })
+    expect(v.spells.find((s) => s.spell === 'iyashi')?.castable).toBe(true)
+    expect(v.bubble).toBeNull()
+    expect(v.highlight).toBeNull()
+    expect(v.glowSpell).toBeNull()
+    // 満タンの子と、回復できる危険な子が混在するときは勧める
+    const hurt = view(withMembers(save, { [SECOND]: { hp: 24 } }), strong)
+    expect(hurt.glowSpell).toBe('iyashi')
   })
 
   it('いやし が待ちのときの危険時の案内は、いやしを勧めない（M19 の D6）', () => {
@@ -411,5 +432,103 @@ describe('ジャンルと選択肢', () => {
     expect(v.result?.correct).toBe(false)
     expect(v.choices.filter((c) => c.mark === 'correct')).toHaveLength(1)
     expect(v.choices.filter((c) => c.mark === 'wrong')).toHaveLength(1)
+  })
+})
+
+describe('みとおし の予告を顔の札に残す（M28）', () => {
+  const cast = (save: Save) =>
+    withRun(save, { spellCooldowns: { mitooshi: BALANCE.spells.mitooshi.cooldown } })
+
+  it('使っていなければ出さない', () => {
+    expect(view(enter(veteran())).foreseen).toBeNull()
+  })
+
+  it('使った直後（残りが満タン）は、ねらわれる子と幅を出す。答えて残りが減れば消える', () => {
+    const v = view(cast(enter(veteran())))
+    expect(v.foreseen?.targetIds.length).toBe(1)
+    expect(v.members.map((m) => m.id)).toContain(v.foreseen?.targetIds[0])
+    expect(v.foreseen?.low).toBeLessThanOrEqual(v.foreseen?.high ?? 0)
+    const later = withRun(enter(veteran()), {
+      spellCooldowns: { mitooshi: BALANCE.spells.mitooshi.cooldown - 1 },
+    })
+    expect(view(later).foreseen).toBeNull()
+  })
+
+  it('まもりのたて が立っていれば出さない（吹き出しの「たてで 防げる」と同じ）', () => {
+    const save = cast(enter(veteran()))
+    const battle = battleOf(save)
+    expect(view(withRun(save, { battle: { ...battle, shield: true } })).foreseen).toBeNull()
+  })
+})
+
+describe('わけあいの確かめ（M29）', () => {
+  const ids = [FIRST_COMPANION, SECOND, 'donguri-forest']
+  const player = veteranSave(5000, ids)
+  const save = withMembers(
+    enter({
+      ...player,
+      progress: {
+        ...player.progress,
+        clearedAreaIds: Array.from({ length: 10 }, (_, i) => `area${i}`),
+      },
+    }),
+    {
+      [FIRST_COMPANION]: { hp: 60 },
+      [SECOND]: { hp: 30 },
+      'donguri-forest': { hp: 15 },
+    },
+  )
+
+  it('戦える人数・受け取る側が満タン・HP差の不足を区別する', () => {
+    const reason = (s: Save) => view(s).spells.find((x) => x.spell === 'wakeai')?.reason
+    const full = enter({ ...player, progress: save.progress })
+    expect(reason(full)).toBe(say(BATTLE.reasonHpFull))
+    // 最大HPの高い子だけが傷ついているときも、渡す相手は全員満タン
+    const max = runOf(full).members.find((m) => m.id === SECOND)?.hp ?? 0
+    expect(reason(withMembers(full, { [SECOND]: { hp: max - 1 } }))).toBe(
+      say(SKILL_BATTLE.reasonShareFull),
+    )
+    expect(reason(withMembers(save, { [SECOND]: { hp: 0 }, 'donguri-forest': { hp: 0 } }))).toBe(
+      say(SKILL_BATTLE.reasonShareFew),
+    )
+    for (const hp of [15, 16]) {
+      expect(reason(withMembers(save, { [FIRST_COMPANION]: { hp }, [SECOND]: { hp: 0 } }))).toBe(
+        say(SKILL_BATTLE.reasonShareClose),
+      )
+    }
+    expect(
+      reason(withMembers(save, { [FIRST_COMPANION]: { hp: 17 }, [SECOND]: { hp: 0 } })),
+    ).toBeNull()
+  })
+
+  it('渡す子・受け取る子は攻撃先に左右されず、3匹のどれでも顔に出た予告を添える', () => {
+    const v = view(save)
+    for (const targetIds of [[FIRST_COMPANION], [SECOND], ['donguri-forest'], ids]) {
+      const confirmed = wakeaiView(save, { ...v, foreseen: { targetIds, low: 7, high: 10 } }, ctx)
+      expect(confirmed).toMatchObject({
+        amount: 22,
+        from: { id: FIRST_COMPANION, hp: 60 },
+        to: { id: 'donguri-forest', hp: 15 },
+      })
+      expect(confirmed?.aims.map((a) => a.id)).toEqual(targetIds)
+      expect(confirmed?.aims.map((a) => a.label)).toEqual(
+        targetIds.map(() => say(BATTLE.foreseenLabel, { low: 7, high: 10 })),
+      )
+    }
+  })
+
+  it('予告がない、消えた、かばう・ふんばりの札が優先されるときは知らせない', () => {
+    for (const s of [save, withRun(save, { spellCooldowns: { mitooshi: 1 } })])
+      expect(wakeaiView(s, view(s), ctx)?.aims).toEqual([])
+    const v = view(save)
+    for (const state of ['covering', 'enduring'] as const) {
+      const members = v.members.map((m) => ({ ...m, state }))
+      expect(
+        wakeaiView(save, { ...v, members, foreseen: { targetIds: ids, low: 7, high: 10 } }, ctx)
+          ?.aims,
+      ).toEqual([])
+    }
+    const used = act(save, { type: 'castSpell', spell: 'wakeai' }, ctx)
+    expect(wakeaiView(used, view(used), ctx)).toBeNull()
   })
 })

@@ -72,8 +72,7 @@ const point = z.tuple([ratio, ratio])
 
 /**
  * 絵の見た目の大きさ（scale）の範囲。小さなモンスターを小さく見せる（M8 の D6）。
- * 1 を越えるのは、持ち物を高く掲げて体が小さく写る絵だけ（M24、ゴリンゴ。いその指摘「少し小さい」）
- * 1.3 を越えるのは、背の高い絵だけ（M26、クレーキリン 1.6。いその指摘）。戦闘の画面だけで効き、ほかの画面では 1.3 で止める（monsterArt.css）
+ * 持ち物や体格、描き込みに合わせて大きくする。戦闘以外は 1.3 で止める（monsterArt.css）
  */
 export const ART_SCALE_MIN = 0.3
 export const ART_SCALE_MAX = 1.6
@@ -114,6 +113,8 @@ export type ArtArm = z.infer<typeof ArtArmSchema>
 export const ArtSetSchema = z.strictObject({
   aspect: z.number().positive(),
   scale: z.number().min(ART_SCALE_MIN).max(ART_SCALE_MAX).optional(),
+  /** 戦闘の敵だけに使う倍率。図鑑・仲間・物語は scale のまま */
+  battleScale: z.number().min(ART_SCALE_MIN).max(ART_SCALE_MAX).optional(),
   eyes: ArtEyesSchema.optional(),
   arms: z.array(ArtArmSchema).min(1).optional(),
   defeated: z.boolean().optional(),

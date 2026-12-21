@@ -171,6 +171,7 @@ export const GameEventSchema = z.discriminatedUnion('type', [
       removed: z.array(nonEmpty),
     }),
     z.strictObject({ type: z.literal('spellCast'), spell: z.literal('yobinaoshi') }),
+    z.strictObject({ type: z.literal('spellCast'), spell: z.literal('wakeai') }),
     z.strictObject({ type: z.literal('spellCast'), spell: z.literal('mamorinotate') }),
     /** べつのみち：今の問題を、同じジャンル・同じ★の別の問題に替えた（M23） */
     z.strictObject({ type: z.literal('spellCast'), spell: z.literal('betsunomichi') }),

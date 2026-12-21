@@ -500,6 +500,7 @@ const SPELL_NAMES: Readonly<Record<SpellId, string>> = {
   koutai: 'こうたい',
   erabiboshi: 'えらびぼし',
   mitooshi: 'みとおし',
+  wakeai: 'わけあい',
 }
 
 function percent(part: number, whole: number): string {

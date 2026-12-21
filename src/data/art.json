@@ -280,6 +280,7 @@
     },
     "kobukobu": {
       "aspect": 0.9069,
+      "battleScale": 1.2,
       "eyes": {
         "x": 0.789,
         "y": 0.178,
@@ -427,6 +428,7 @@
     },
     "doribu": {
       "aspect": 1.0169,
+      "battleScale": 1.15,
       "eyes": {
         "x": 0.258,
         "y": 0.391,
@@ -510,6 +512,7 @@
     },
     "tsunoshika": {
       "aspect": 0.7361,
+      "battleScale": 1.15,
       "eyes": {
         "x": 0.74,
         "y": 0.303,
@@ -519,6 +522,7 @@
     },
     "sorikuzuri": {
       "aspect": 1.0286,
+      "battleScale": 1.15,
       "eyes": {
         "x": 0.166,
         "y": 0.34,
@@ -528,6 +532,7 @@
     },
     "mochiyaku": {
       "aspect": 0.9014,
+      "battleScale": 1.3,
       "eyes": {
         "x": 0.274,
         "y": 0.337,
@@ -537,6 +542,7 @@
     },
     "yukihyon": {
       "aspect": 0.9472,
+      "battleScale": 1.25,
       "eyes": {
         "x": 0.768,
         "y": 0.454,
@@ -646,6 +652,7 @@
     "wasshoi": {
       "aspect": 0.7028,
       "scale": 1.25,
+      "battleScale": 1.35,
       "eyes": {
         "x": 0.376,
         "y": 0.241,
@@ -683,6 +690,7 @@
     },
     "karakurinu": {
       "aspect": 0.8014,
+      "battleScale": 1.1,
       "eyes": {
         "x": 0.351,
         "y": 0.17,
@@ -719,6 +727,7 @@
     },
     "horimogu": {
       "aspect": 0.7514,
+      "battleScale": 1.15,
       "eyes": {
         "x": 0.63,
         "y": 0.253,
@@ -739,6 +748,7 @@
     "joukisai": {
       "aspect": 0.8958,
       "scale": 1.3,
+      "battleScale": 1.4,
       "eyes": {
         "x": 0.28,
         "y": 0.555,
@@ -866,13 +876,13 @@
     },
     "tenmon": {
       "aspect": 1.0309,
-      "calm": true,
       "eyes": {
         "x": 0.375,
         "y": 0.25,
         "rx": 0.13,
         "ry": 0.09
-      }
+      },
+      "calm": true
     },
     "nagarerisu": {
       "aspect": 1.4784,
@@ -881,6 +891,232 @@
         "y": 0.39,
         "rx": 0.12,
         "ry": 0.085
+      }
+    },
+    "shiorin": {
+      "aspect": 0.842,
+      "scale": 1.15,
+      "eyes": {
+        "x": 0.614,
+        "y": 0.224,
+        "rx": 0.15,
+        "ry": 0.06
+      }
+    },
+    "pendori": {
+      "aspect": 0.7018,
+      "scale": 1.15,
+      "battleScale": 1.3,
+      "eyes": {
+        "x": 0.403,
+        "y": 0.105,
+        "rx": 0.045,
+        "ry": 0.045
+      }
+    },
+    "yomimi": {
+      "aspect": 0.6781,
+      "scale": 1.15,
+      "battleScale": 1.2,
+      "eyes": {
+        "x": 0.375,
+        "y": 0.338,
+        "rx": 0.2,
+        "ry": 0.06
+      }
+    },
+    "nazofin": {
+      "aspect": 0.8706,
+      "scale": 1.15,
+      "battleScale": 1.2,
+      "eyes": {
+        "x": 0.4495,
+        "y": 0.2488,
+        "rx": 0.1638,
+        "ry": 0.0713
+      }
+    },
+    "jishoreon": {
+      "aspect": 0.9091,
+      "scale": 1.15,
+      "battleScale": 1.2,
+      "eyes": {
+        "x": 0.7037,
+        "y": 0.1717,
+        "rx": 0.1778,
+        "ry": 0.0859
+      }
+    },
+    "houkin": {
+      "aspect": 0.9447,
+      "scale": 1.15,
+      "battleScale": 1.25,
+      "eyes": {
+        "x": 0.2943,
+        "y": 0.2488,
+        "rx": 0.148,
+        "ry": 0.0813
+      }
+    },
+    "mojikui": {
+      "aspect": 0.9432,
+      "scale": 1.15,
+      "battleScale": 1.3,
+      "eyes": {
+        "x": 0.597,
+        "y": 0.158,
+        "rx": 0.08,
+        "ry": 0.075
+      }
+    },
+    "runkusu": {
+      "aspect": 0.9213,
+      "scale": 1.15,
+      "battleScale": 1.35,
+      "eyes": {
+        "x": 0.835,
+        "y": 0.362,
+        "rx": 0.16,
+        "ry": 0.086
+      }
+    },
+    "zousho": {
+      "aspect": 0.923,
+      "scale": 1.15,
+      "battleScale": 1.45,
+      "eyes": {
+        "x": 0.656,
+        "y": 0.233,
+        "rx": 0.073,
+        "ry": 0.068
+      }
+    },
+    "shokan": {
+      "aspect": 0.9988,
+      "eyes": {
+        "x": 0.522,
+        "y": 0.128,
+        "rx": 0.083,
+        "ry": 0.045
+      },
+      "calm": true
+    },
+    "lumifere": {
+      "aspect": 0.9556,
+      "eyes": {
+        "x": 0.72,
+        "y": 0.278,
+        "rx": 0.224,
+        "ry": 0.123
+      }
+    },
+    "hiimori": {
+      "aspect": 0.87,
+      "battleScale": 1.13,
+      "eyes": {
+        "x": 0.722,
+        "y": 0.176,
+        "rx": 0.267,
+        "ry": 0.116
+      }
+    },
+    "hinotoge": {
+      "aspect": 0.967,
+      "battleScale": 1.15,
+      "eyes": {
+        "x": 0.732,
+        "y": 0.531,
+        "rx": 0.264,
+        "ry": 0.119
+      }
+    },
+    "kurozuno": {
+      "aspect": 0.74,
+      "battleScale": 1.2,
+      "eyes": {
+        "x": 0.723,
+        "y": 0.245,
+        "rx": 0.236,
+        "ry": 0.094
+      }
+    },
+    "gotsutokage": {
+      "aspect": 0.836,
+      "battleScale": 1.22,
+      "eyes": {
+        "x": 0.275,
+        "y": 0.214,
+        "rx": 0.223,
+        "ry": 0.096
+      }
+    },
+    "hibayabusa": {
+      "aspect": 1.047,
+      "battleScale": 1.26,
+      "eyes": {
+        "x": 0.56,
+        "y": 0.301,
+        "rx": 0.142,
+        "ry": 0.083
+      }
+    },
+    "yoroiwani": {
+      "aspect": 0.83,
+      "battleScale": 1.29,
+      "eyes": {
+        "x": 0.713,
+        "y": 0.169,
+        "rx": 0.205,
+        "ry": 0.096
+      }
+    },
+    "hinokiba": {
+      "aspect": 0.862,
+      "battleScale": 1.35,
+      "eyes": {
+        "x": 0.789,
+        "y": 0.376,
+        "rx": 0.158,
+        "ry": 0.071
+      }
+    },
+    "magutora": {
+      "aspect": 0.781,
+      "battleScale": 1.38,
+      "eyes": {
+        "x": 0.691,
+        "y": 0.387,
+        "rx": 0.188,
+        "ry": 0.08
+      }
+    },
+    "kazandon": {
+      "aspect": 0.777,
+      "battleScale": 1.44,
+      "eyes": {
+        "x": 0.679,
+        "y": 0.148,
+        "rx": 0.088,
+        "ry": 0.043
+      }
+    },
+    "gouen": {
+      "aspect": 0.807,
+      "eyes": {
+        "x": 0.608,
+        "y": 0.181,
+        "rx": 0.105,
+        "ry": 0.052
+      }
+    },
+    "honoodori": {
+      "aspect": 1.001,
+      "battleScale": 1.12,
+      "eyes": {
+        "x": 0.621,
+        "y": 0.385,
+        "rx": 0.261,
+        "ry": 0.144
       }
     }
   },
@@ -1096,8 +1332,8 @@
           "critters": [
             {
               "tile": 1,
-              "x": 0.6,
-              "y": 0.16
+              "x": 0.636,
+              "y": 0.106
             },
             {
               "tile": 1,
@@ -1112,6 +1348,18 @@
           "tile": 2,
           "x": 0.234,
           "y": 0.762,
+          "critters": [
+            {
+              "tile": 2,
+              "x": 0.125,
+              "y": 0.835
+            },
+            {
+              "tile": 2,
+              "x": 0.375,
+              "y": 0.71
+            }
+          ],
           "emblem": "emblem-library"
         },
         {
@@ -1119,6 +1367,13 @@
           "tile": 2,
           "x": 0.821,
           "y": 0.552,
+          "critters": [
+            {
+              "tile": 2,
+              "x": 0.919,
+              "y": 0.565
+            }
+          ],
           "emblem": "emblem-volcano"
         },
         {
@@ -1339,40 +1594,155 @@
         [
           {
             "tile": 2,
-            "x": 0.45,
-            "y": 0.713
+            "x": 0.27,
+            "y": 0.815
           },
           {
             "tile": 2,
-            "x": 0.528,
-            "y": 0.65
+            "x": 0.31,
+            "y": 0.832
           },
           {
             "tile": 2,
-            "x": 0.628,
+            "x": 0.364,
+            "y": 0.841
+          },
+          {
+            "tile": 2,
+            "x": 0.427,
+            "y": 0.823
+          },
+          {
+            "tile": 2,
+            "x": 0.481,
+            "y": 0.811
+          },
+          {
+            "tile": 2,
+            "x": 0.516,
+            "y": 0.791
+          },
+          {
+            "tile": 2,
+            "x": 0.502,
+            "y": 0.778
+          },
+          {
+            "tile": 2,
+            "x": 0.439,
+            "y": 0.746
+          },
+          {
+            "tile": 2,
+            "x": 0.438,
+            "y": 0.733
+          },
+          {
+            "tile": 2,
+            "x": 0.464,
+            "y": 0.723
+          },
+          {
+            "tile": 2,
+            "x": 0.578,
+            "y": 0.694
+          },
+          {
+            "tile": 2,
+            "x": 0.623,
+            "y": 0.674
+          },
+          {
+            "tile": 2,
+            "x": 0.659,
+            "y": 0.658
+          },
+          {
+            "tile": 2,
+            "x": 0.706,
+            "y": 0.657
+          },
+          {
+            "tile": 2,
+            "x": 0.734,
+            "y": 0.646
+          },
+          {
+            "tile": 2,
+            "x": 0.735,
+            "y": 0.637
+          },
+          {
+            "tile": 2,
+            "x": 0.704,
+            "y": 0.624
+          },
+          {
+            "tile": 2,
+            "x": 0.647,
+            "y": 0.612
+          },
+          {
+            "tile": 2,
+            "x": 0.624,
             "y": 0.6
           },
           {
             "tile": 2,
-            "x": 0.728,
-            "y": 0.581
+            "x": 0.654,
+            "y": 0.591
+          },
+          {
+            "tile": 2,
+            "x": 0.696,
+            "y": 0.57
           }
         ],
         [
           {
             "tile": 2,
-            "x": 0.617,
-            "y": 0.55
+            "x": 0.704,
+            "y": 0.566
           },
           {
             "tile": 2,
-            "x": 0.494,
-            "y": 0.51
+            "x": 0.65,
+            "y": 0.548
           },
           {
             "tile": 2,
-            "x": 0.35,
-            "y": 0.477
+            "x": 0.616,
+            "y": 0.554
+          },
+          {
+            "tile": 2,
+            "x": 0.579,
+            "y": 0.558
+          },
+          {
+            "tile": 2,
+            "x": 0.512,
+            "y": 0.537
+          },
+          {
+            "tile": 2,
+            "x": 0.471,
+            "y": 0.52
+          },
+          {
+            "tile": 2,
+            "x": 0.44,
+            "y": 0.502
+          },
+          {
+            "tile": 2,
+            "x": 0.339,
+            "y": 0.473
+          },
+          {
+            "tile": 2,
+            "x": 0.276,
+            "y": 0.46
           }
         ],
         [
@@ -1955,6 +2325,39 @@
       "aspect": 0.75,
       "focusY": 0.4
     },
+    "library-lair": {
+      "kind": "battle",
+      "aspect": 0.75,
+      "focusY": 0.4
+    },
+    "library-field-1": {
+      "kind": "field",
+      "aspect": 0.5621,
+      "vanish": [0.5, 0.49],
+      "encounter": [0.5, 0.62]
+    },
+    "library-field-2": {
+      "kind": "field",
+      "aspect": 0.5621,
+      "vanish": [0.5, 0.48],
+      "encounter": [0.5, 0.62]
+    },
+    "library-field-3": {
+      "kind": "field",
+      "aspect": 0.5621,
+      "vanish": [0.5, 0.46],
+      "encounter": [0.5, 0.62]
+    },
+    "library-field-4": {
+      "kind": "field",
+      "aspect": 0.5629,
+      "vanish": [0.5, 0.5],
+      "encounter": [0.5, 0.62]
+    },
+    "sheet-library": {
+      "kind": "sheet",
+      "aspect": 2.139
+    },
     "observatory-lair": {
       "kind": "battle",
       "aspect": 0.75,
@@ -2195,6 +2598,39 @@
     "map-lock": {
       "kind": "mapEmblem",
       "aspect": 0.7375
+    },
+    "volcano-lair": {
+      "kind": "battle",
+      "aspect": 0.75,
+      "focusY": 0.4
+    },
+    "volcano-field-1": {
+      "kind": "field",
+      "aspect": 0.5621,
+      "vanish": [0.5, 0.46],
+      "encounter": [0.7, 0.54]
+    },
+    "volcano-field-2": {
+      "kind": "field",
+      "aspect": 0.5621,
+      "vanish": [0.5, 0.46],
+      "encounter": [0.68, 0.56]
+    },
+    "volcano-field-3": {
+      "kind": "field",
+      "aspect": 0.5621,
+      "vanish": [0.5, 0.47],
+      "encounter": [0.69, 0.55]
+    },
+    "volcano-field-4": {
+      "kind": "field",
+      "aspect": 0.5621,
+      "vanish": [0.52, 0.48],
+      "encounter": [0.7, 0.55]
+    },
+    "sheet-volcano": {
+      "kind": "sheet",
+      "aspect": 2.0548
     }
   }
 }

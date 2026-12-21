@@ -76,6 +76,7 @@ import {
   saabisuOptions,
   soupTarget,
   tickSpellCooldowns,
+  wakeaiTransfer,
 } from './spells.ts'
 import {
   isRareMonster,
@@ -1561,14 +1562,15 @@ function applySkill(c: BattleCtx, companionId: string): Outcome | null {
       }
       break
     case 'persistDouble':
+    case 'honki':
       battle = {
         ...battle,
         prepared: {
           kind: 'double',
           by: companionId,
-          power: skills.persistDouble.power,
+          power: skills[skill].power,
           left: 1,
-          keepOnMiss: true,
+          keepOnMiss: skill === 'persistDouble',
         },
       }
       break
@@ -1925,6 +1927,20 @@ function castSpell(
     }
     case 'koutai':
       return koutai(c, run, swap.out, swap.in)
+    case 'wakeai': {
+      const transfer = wakeaiTransfer(c.save, c.ctx)
+      if (transfer === null) return null
+      const { from, to, amount } = transfer
+      const members = run.members.map((m) => {
+        if (m.id === from) return { ...m, hp: m.hp - amount }
+        if (m.id === to) return { ...m, hp: m.hp + amount }
+        return m
+      })
+      return {
+        save: { ...c.save, run: { ...run, members } },
+        events: [{ type: 'spellCast', spell }],
+      }
+    }
     case 'erabiboshi': {
       // えらびぼし（M27 の D3 の案 D）：候補 index の枠を genre に替える。★は その枠の★のまま（乱数を引かない）
       const from = c.battle.genreOptions[swap.index ?? -1]?.genre

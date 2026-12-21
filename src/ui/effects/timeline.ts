@@ -78,6 +78,7 @@ export type CueKind =
   | 'erabiboshi'
   // M28：みとおし（敵の次の番を知らせた）
   | 'mitooshi'
+  | 'wakeai'
   | 'playerDefeated'
 
 /** 演出の効果（CSS のアニメーションに対応する） */
@@ -496,12 +497,16 @@ export function buildTimeline(prev: Save | null, next: Save, ctx: GameContext): 
         values.combo = 0
         break
       case 'spellCast': {
-        if (event.spell === 'iyashi') {
+        if (event.spell === 'iyashi' || event.spell === 'wakeai') {
           values.members = values.members.map((m) => ({
             ...m,
             hp: after.find((a) => a.id === m.id)?.hp ?? m.hp,
           }))
-          push('heal', say(BATTLE.heal, { hp: event.healed }), 'heal', event.healed)
+          if (event.spell === 'wakeai') {
+            push('wakeai', say(SKILL_BATTLE.wakeai), 'flash')
+          } else {
+            push('heal', say(BATTLE.heal, { hp: event.healed }), 'heal', event.healed)
+          }
         } else if (event.spell === 'miyaburu') {
           values.weaknessKnown = true
           values.favoriteKnown = true

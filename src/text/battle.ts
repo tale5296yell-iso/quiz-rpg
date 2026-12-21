@@ -96,6 +96,8 @@ export const BATTLE = {
   sweepLabel: t('label', '{全体|ぜんたい} {攻撃|こうげき}が {来|く}る！'),
   /** 全体攻撃の予告中に かばう している子の顔の札（その子が みんなの分を受ける。実装レビュー（GD）の必須2） */
   coverAllLabel: t('label', 'まとめて'),
+  /** みとおし で見た、次に ねらわれる子の札（M28。答えるまで残す。幅は受ける量） */
+  foreseenLabel: t('label', 'ねらい <low>〜<high>'),
   covered: t('bubble', '<name>が かばった！'),
   fainted: t('bubble', '<name>は {気絶|きぜつ}した！'),
   faintedLabel: t('label', '{気絶|きぜつ}'),
@@ -128,6 +130,7 @@ export const BATTLE = {
   weakness: t('label', '{弱点|じゃくてん}'),
   weaknessUnknown: t('label', '{弱点|じゃくてん} ？'),
   dangerLabel: t('label', '{危|あぶ}ない！'),
+  fullHpDangerLabel: t('label', '{一撃|いちげき}に {注意|ちゅうい}！'),
   danger: t('bubble', '{危|あぶ}ない！ スキルの「いやし」を {使|つか}おう'),
   /** 危険で、ボスがためていて、たてを唱えられるとき（M15 の D2） */
   dangerCharge: t('bubble', '{危|あぶ}ない！ まもりのたてで {防|ふせ}ごう'),
@@ -213,5 +216,14 @@ export const BOSS_SWEEP: Readonly<
       '<monster>が {首|くび}を {高|たか}く {上|あ}げ、{角|つの}の {星|ほし}を {光|ひか}らせた！',
     ),
     attack: t('bubble', '<monster>の {流|なが}れ{星|ぼし}の {雨|あめ}！'),
+  },
+  // ショカン（M28。赤い長い衣と丸い金の眼鏡、角に金の飾りのある大きな本。絵はまだ無いので、roster と物語の下書きから仮に）
+  shokan: {
+    warn: t('bubble', '<monster>が {大|おお}きな {本|ほん}を ばさりと {開|ひら}いた！'),
+    attack: t('bubble', '<monster>の ページの {嵐|あらし}！'),
+  },
+  gouen: {
+    warn: t('bubble', '<monster>の グローブが {真|ま}っ{赤|か}に {熱|あつ}く なった！'),
+    attack: t('bubble', '<monster>の ふんかパンチ！'),
   },
 }

@@ -93,6 +93,8 @@ export type CompanionSkillsBalance = {
   readonly openBook: SkillCooldown & { readonly starBoost: number }
   /** なんどでも（クマゴン）：次の正解 × power。まちがえても消えず、正解するまで残る */
   readonly persistDouble: SkillCooldown & { readonly power: number }
+  /** ほんき（ゴウエン）：次の1問に正解すると × power。誤答でも消える */
+  readonly honki: SkillCooldown & { readonly power: number }
   /** みちしお（エイゴン）：候補の1つを得意のジャンルにし、その★を ＋starBoost */
   readonly favoriteStar: SkillCooldown & { readonly starBoost: number }
   /** ちえのおしえ（シシオウ）：ほかの仲間の クールタイムを 0 に（戻す技を持つ子には効かない） */
@@ -244,12 +246,15 @@ export type Balance = {
     >
   }
   /**
-   * ボスの ためる攻撃（monsters.json の charge が true のボスだけ。M15 の D2）。
-   * 敵の番を数え、every 回ごとに1回 ためて（その番は攻撃しない）、次の番に 攻撃力 × multiplier
+   * ボスの ためる攻撃（monsters.json の charge が true のモンスター。M15 の D2）。
+   * 敵の番を数え、every 回ごとに1回 ためて（その番は攻撃しない）、次の番に 攻撃力 × multiplier。
+   * M28 の Q4（いその決定 2026-12-18「そろそろザコにも」）：ランクが zakoFromRank 以上のエリアのザコにも付けてよい
    */
   readonly bossCharge: {
     readonly every: number
     readonly multiplier: number
+    /** ザコに charge を付けてよい、いちばん低いエリアのランク（それより前のエリアのザコに付けると内容の検査がエラー） */
+    readonly zakoFromRank: number
   }
   /**
    * ぬしの全体攻撃（monsters.json の sweep が true のボスだけ。M19、いその決定 2026-12-11「ふつうは1匹に当て、ときどき全体攻撃」）。
@@ -453,6 +458,7 @@ export const BALANCE = {
       // ひらくほん（ショカン。M28 の D3。仮）
       openBook: { cooldown: 6, evolvedCooldown: 5, starBoost: 1 },
       persistDouble: { cooldown: 6, evolvedCooldown: 5, power: 2 },
+      honki: { cooldown: 6, evolvedCooldown: 5, power: 3 },
       favoriteStar: { cooldown: 6, evolvedCooldown: 5, starBoost: 1 },
       resetAllies: { cooldown: 6, evolvedCooldown: 5 },
       // 仮（M23。本当に使うのはエリア5から。M24 の sim と いそが触って決める）
@@ -544,6 +550,7 @@ export const BALANCE = {
       quickRead: 'cooldown',
       cover: 'cooldown',
       persistDouble: 'cooldown',
+      honki: 'cooldown',
       favoriteStar: 'cooldown',
       resetAllies: 'cooldown',
       harvest: 'cooldown',
@@ -561,7 +568,7 @@ export const BALANCE = {
       expUp: 'expRate',
     },
   },
-  bossCharge: { every: 4, multiplier: 3 },
+  bossCharge: { every: 4, multiplier: 3, zakoFromRank: 3 },
   bossSweep: { every: 3, multiplier: 1.5 },
   enemyDamageSpread: 0.2,
   rare: { chancePerStage: 0.05 },
@@ -588,6 +595,8 @@ export const BALANCE = {
     erabiboshi: { cooldown: 6, learnAfterClears: 8 },
     // みとおし（M28 の D4・Q1）：敵の次の番（ねらう仲間とダメージの幅）を先に見せる。ショカンに勝って覚える
     mitooshi: { cooldown: 5, learnAfterClears: 9 },
+    // わけあい（M29）：HPを移す。こうたいと別に1ステージ1回
+    wakeai: { cooldown: 1, learnAfterClears: 10, perStage: true },
   },
   relief: {
     suggestRelaxedAfterLosses: 2,

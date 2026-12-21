@@ -896,6 +896,8 @@ export function newSpellCriteria(all: readonly Ran[]): string[] {
     'festival',
     'factory',
     'observatory',
+    'library',
+    'volcano',
   ] as const) {
     const a = judged(area, 'mid')
     const b = ref(area, REF.noCharge, 'mid')
@@ -994,6 +996,12 @@ export function runSim(options: SimOptions): string {
       for (const r of judgeResults.filter((x) => x.scenario.genreSet === set)) {
         lines.push(`  ${row(r.scenario, r.stats)}`)
       }
+      // 打ち切り（最後まで勝てずに、問題数の上限に達した回）。1回でもあれば詰まる人がいる（M28 の A2 のレビュー）
+      const cutOff = judgeResults
+        .filter((x) => x.scenario.genreSet === set && x.stats.cleared < 1)
+        .map((x) => `${scenarioLabel(x.scenario).trim()} ${pct(1 - x.stats.cleared)}`)
+        .join('、')
+      lines.push(`  打ち切り（クリアできなかった回）：${cutOff === '' ? 'なし' : cutOff}`)
       lines.push('', '  いそ の スキルの重要度（あり − なし）：初見クリア率 ／ 3回以上負ける割合')
       for (const r of judgeResults.filter(
         (x) => x.scenario.genreSet === set && x.scenario.policy.spells === 'use',

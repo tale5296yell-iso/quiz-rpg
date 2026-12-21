@@ -1,13 +1,16 @@
 """python3 scripts/test-scope-plan.py で実行。外部へのアクセスは不要。"""
 
 from pathlib import Path
+import os
 import re
+import subprocess
+import tempfile
 import sys
 import unittest
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / ".github/scripts"))
-from scope_plan import plan, prompt
+from scope_plan import PAGE_BYTES, PAGE_LINES, LINE_CHARS, _pages, plan, prompt
 
 
 BASE, HEAD = "b" * 40, "a" * 40
@@ -85,6 +88,62 @@ class ScopePlan(unittest.TestCase):
         message, tools = prompt("overall", plan(files), BASE, HEAD, files)
         self.assertIn("削除分", message)
         self.assertEqual(tools, f"Read,Glob,Grep,Bash({PREFIX}src/old.ts),")
+
+    def test_大きな差分の全ページを連結すると元の日本語の差分に戻る(self):
+        raw = (("長い行" * 5000 + "\r\n") + "改行\n" * 1200 + "末尾").encode()
+        pages = list(_pages(raw))
+        self.assertGreater(len(pages), 1)
+        self.assertEqual(b"".join(pages), raw)
+        for page in pages:
+            self.assertLessEqual(len(page), PAGE_BYTES)
+            lines = page.decode().splitlines()
+            self.assertLessEqual(len(lines), PAGE_LINES)
+            self.assertTrue(all(len(line) <= LINE_CHARS for line in lines))
+        for bad in (b"", b"bad\x00data", b"\xff"):
+            with self.assertRaises(ValueError):
+                list(_pages(bad))
+
+    def test_固定した版から担当分だけを読み取り専用に分割する(self):
+        def git(*args):
+            return subprocess.check_output(["git", *args])
+        with tempfile.TemporaryDirectory() as tmp:
+            old = os.getcwd()
+            try:
+                os.chdir(tmp)
+                git("init", "-q")
+                git("config", "user.name", "test")
+                git("config", "user.email", "test@example.invalid")
+                git("commit", "-qm", "基点", "--allow-empty")
+                paths = [f"src/a{i}.ts" for i in range(8)]
+                Path("src").mkdir()
+                for path in paths:
+                    Path(path).write_bytes(("非公開の例" * 500 + "\n").encode())
+                Path("src/a0.ts").write_bytes(b"\x00binary")
+                Path("outside.md").write_text("担当外の例")
+                git("add", ".")
+                git("commit", "-qm", "対象")
+                base, head = [git("rev-parse", rev).decode().strip() for rev in ("HEAD^", "HEAD")]
+                Path(paths[1]).write_text("未保存の例")
+                files = {name: {} for name in paths + ["outside.md"]}
+                task, tools = prompt("ui", plan(files), base, head, files)
+                self.assertEqual(tools, "Read,Glob,Grep,")
+                self.assertNotIn("非公開の例", task)
+                self.assertNotIn("outside.md", task)
+                pages = sorted(Path(".").glob(".review-pages-*/*.txt"))
+                self.assertGreater(len(pages), 1)
+                for page in pages:
+                    self.assertIn(page.as_posix(), task)
+                    self.assertEqual(page.stat().st_mode & 0o777, 0o400)
+                self.assertEqual(b"".join(page.read_bytes() for page in pages),
+                                 git("diff", "--full-index", base+"..."+head, "--", *paths))
+                files["src/missing.ts"] = {}
+                with self.assertRaises(ValueError):
+                    prompt("ui", plan(files), base, head, files)
+                files[paths[0]]["previous_filename"] = "../bad"
+                with self.assertRaises(ValueError):
+                    prompt("ui", plan(files), base, head, files)
+            finally:
+                os.chdir(old)
 
     def test_不正な版やパスでは依頼を作らない(self):
         with self.assertRaises(ValueError):

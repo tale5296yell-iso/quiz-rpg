@@ -49,3 +49,37 @@ describe('仲間の攻撃の演出', () => {
     expect(render({ ...attack, kind: 'enemyAttack', effect: 'memberHit' })).toBe('')
   })
 })
+
+describe('表示する連撃の合計', () => {
+  const hits = [
+    {
+      attacker: 'a',
+      attackStyle: 'wind',
+      favorite: false,
+      amount: 650,
+      impactMs: 210,
+      enemyHp: 400,
+    },
+    { attacker: 'b', attackStyle: 'fire', favorite: false, amount: 650, impactMs: 480, enemyHp: 0 },
+  ] as const
+  const seq = { hits, total: 1300, initialHp: 1050, weakness: true, totalMs: 690, durationMs: 1350 }
+  it('各数字と合計を1回、4桁の光の筋、最後の打撃までの遅延', () => {
+    const out = render({ ...attack, attack: seq })
+    expect(out).toContain('volley-rays')
+    expect(out.match(/>650</g)).toHaveLength(2)
+    expect(out.match(/>1,300</g)).toHaveLength(1)
+    expect(out).toContain('--reveal:690ms')
+    expect(out).toContain('--impact:480ms')
+  })
+  it('単独なら合計札を重ねず、0ダメージの列だけに専用の文を表示', () => {
+    const single = render({ ...attack, attack: { ...seq, hits: hits.slice(0, 1), total: 650 } })
+    expect(single).not.toContain('volley-label')
+    expect(single.match(/>650</g)).toHaveLength(1)
+    const zero = render({
+      ...attack,
+      attack: { ...seq, hits: hits.map((h) => ({ ...h, amount: 0 })), total: 0 },
+    })
+    expect(zero).toContain('volley-zero')
+    expect(zero).not.toContain('bfx-hit')
+  })
+})

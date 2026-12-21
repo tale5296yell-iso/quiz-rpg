@@ -163,6 +163,9 @@ export function BattleScene({
       {view.tutorialLeft === null ? (
         <div className="ehp">
           <Bar value={enemyHp} max={view.enemyMaxHp} tone="enemy" lag />
+          <span className="battle-hp-value">
+            HP {enemyHp} / {view.enemyMaxHp}
+          </span>
         </div>
       ) : (
         // 知恵比べ（M19 の D9）：HP のバーの代わりに「あと ○問」の印（〇〇〇。残りは白、取った分は金）
@@ -214,7 +217,8 @@ export function BattleScene({
           cue={cue}
           cueIndex={cueIndex}
           beaten={beatenNow}
-          final={isBoss && enemyHp === 0}
+          final={isBoss && (cue?.attack?.hits.at(-1)?.enemyHp ?? enemyHp) === 0}
+          mode={mode}
         />
       </div>
 

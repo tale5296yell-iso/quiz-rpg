@@ -298,3 +298,15 @@ export function transitionSfx(from: Save | null, next: Save): SfxPlay[] {
   }
   return plays
 }
+
+/** 演出と同じ着弾列を使う。最後に数字がまとまる瞬間に短い低音を重ねる。 */
+export function volleySfx(attack: NonNullable<Cue['attack']>): SfxPlay[] {
+  const plays: SfxPlay[] = []
+  if (attack.weakness) plays.push({ id: 'weakness', delayMs: 0 })
+  for (const h of attack.hits) {
+    if (h.amount > 0) plays.push({ id: attackVisual(h), delayMs: h.impactMs })
+  }
+  if (attack.hits.length > 1 && attack.total >= 100)
+    plays.push({ id: 'hit', delayMs: attack.totalMs })
+  return plays
+}

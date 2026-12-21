@@ -145,7 +145,7 @@ export type Balance = {
   readonly starPreview: boolean
   /** 弱点を突いたときの倍率 */
   readonly weaknessMultiplier: number
-  /** 答えたジャンルが敵の得意なら、与ダメージから引く量（下限 0。M19 の N13・K12） */
+  /** 答えたジャンルが敵の得意なら、攻撃の基礎値から引く量（下限 0。M19 の N13・K12） */
   readonly enemyFavoriteResist: number
   /**
    * 難易度ごとの敵の強さの倍率（HP・攻撃力。M19 の D13 の A）。経験値には掛けない。
@@ -154,11 +154,27 @@ export type Balance = {
   readonly enemyScale: Readonly<
     Record<Difficulty, { readonly hp: number; readonly attack: number }>
   >
+  /** 案B。通常・レア・修行のHPをエリアごとに引き上げる百分率。難易度倍率の前に四捨五入する */
+  readonly enemyHpPercent: Readonly<
+    Record<string, { readonly base: number; readonly relaxed?: number }>
+  >
+  /** ぬしの最終HPと、反撃の例外。難易度補正済み */
+  readonly bossStats: Readonly<
+    Record<
+      string,
+      {
+        readonly hp: Readonly<Record<Difficulty, number>>
+        readonly attack: Readonly<Partial<Record<Difficulty, number>>>
+      }
+    >
+  >
   /** 仲間（M19 の D3〜D7） */
   readonly party: {
     /** 最大HP ＝ base ＋ perLevel ×（Lv − 1）（N2） */
     readonly hpTypes: Readonly<Record<HpType, { readonly base: number; readonly perLevel: number }>>
-    /** 答えたジャンルが、気絶していない つれている子の誰かの得意なら足す量（何匹合っても1回） */
+    /** Lv ごとの攻撃倍率（百分率、添字は Lv − 1） */
+    readonly attackPercents: readonly number[]
+    /** 答えたジャンルが本人の得意なら基礎値に足す量 */
     readonly favoriteBonus: number
     /** つれていかなかった仲間がもらう経験値の割合（切り捨て。N4） */
     readonly notTakenExpRate: number
@@ -305,6 +321,10 @@ export type Balance = {
     readonly suggestRelaxedAfterLosses: number
     /** ボスにこの回数続けて負けたら「もういちど ボスへ」を強調する（v2.4 の決定。入口からより挑み直す方が越えやすい） */
     readonly recommendRetryAfterBossLosses: number
+    /** 初クリア前のぬしにこの回数負けたら、次のぬし戦から攻撃を強化する（のんびりを除く） */
+    readonly boostAfterBossLosses: number
+    /** 連敗後の攻撃倍率（百分率） */
+    readonly retryAttackPercent: number
   }
   readonly danger: {
     /** HP がこの値 × 敵の攻撃力 以下になったら、危険時の案内を出す */
@@ -354,6 +374,45 @@ export const BALANCE = {
     normal: { hp: 1.5, attack: 2.2 },
     challenge: { hp: 1.8, attack: 2.4 },
   },
+  enemyHpPercent: {
+    forest: { base: 105, relaxed: 94 },
+    cave: { base: 148 },
+    ruins: { base: 187 },
+    fruit: { base: 225 },
+    snow: { base: 258 },
+    festival: { base: 300 },
+    factory: { base: 345 },
+    observatory: { base: 390 },
+    library: { base: 450 },
+    volcano: { base: 520 },
+  },
+  bossStats: {
+    'kumagon-forest': { hp: { relaxed: 40, normal: 86, challenge: 96 }, attack: { relaxed: 5 } },
+    'oodakon-cave': { hp: { relaxed: 165, normal: 249, challenge: 275 }, attack: { relaxed: 7 } },
+    'shishiou-ruins': { hp: { relaxed: 181, normal: 306, challenge: 326 }, attack: { relaxed: 9 } },
+    'kabaron-fruit': { hp: { relaxed: 270, normal: 460, challenge: 492 }, attack: { relaxed: 10 } },
+    'yukiosa-snow': { hp: { relaxed: 305, normal: 525, challenge: 594 }, attack: { relaxed: 11 } },
+    'mikeondo-festival': {
+      hp: { relaxed: 428, normal: 851, challenge: 981 },
+      attack: { relaxed: 16 },
+    },
+    'takumin-factory': {
+      hp: { relaxed: 532, normal: 1058, challenge: 1213 },
+      attack: { relaxed: 17 },
+    },
+    'tenmon-observatory': {
+      hp: { relaxed: 750, normal: 1600, challenge: 1736 },
+      attack: { relaxed: 21 },
+    },
+    'shokan-library': {
+      hp: { relaxed: 892, normal: 1930, challenge: 2037 },
+      attack: { relaxed: 21, challenge: 37 },
+    },
+    'gouen-volcano': {
+      hp: { relaxed: 1121, normal: 2288, challenge: 2794 },
+      attack: { relaxed: 21, normal: 38 },
+    },
+  },
   party: {
     // 最初の仲間 キノコン（ふつう。docs/monster-roster.md）1匹で、v0.3 までの いその HP（24 ＋6/Lv）から始める。
     // じょうぶ・きゃしゃ は、その上下に段を付ける（M19 の D4。下限の sim で決める）
@@ -362,6 +421,12 @@ export const BALANCE = {
       normal: { base: 24, perLevel: 6 },
       frail: { base: 17, perLevel: 4 },
     },
+    // 案B。Lv1 で等倍、Lv10 で2倍、以降10レベルごとに倍。攻撃時と倍率表示で同じ整数を使う
+    attackPercents: Array.from({ length: 60 }, (_, i) => {
+      const level = i + 1
+      const exponent = level <= 10 ? i / 9 : level / 10
+      return Math.round(100 * 2 ** exponent)
+    }),
     favoriteBonus: 1,
     notTakenExpRate: 0.5,
     evolveLevel: 25,
@@ -601,6 +666,8 @@ export const BALANCE = {
   relief: {
     suggestRelaxedAfterLosses: 2,
     recommendRetryAfterBossLosses: 2,
+    boostAfterBossLosses: 2,
+    retryAttackPercent: 135,
   },
   danger: {
     hpAtOrBelowEnemyAttackTimes: 1,

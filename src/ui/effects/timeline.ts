@@ -20,6 +20,7 @@ import { SKILL_BATTLE } from '../../text/partySkills.ts'
 import { enduredIds } from '../view/battleView.ts'
 import { walkLineIndex } from '../view/fieldView.ts'
 import { mitooshiMessage } from '../view/mitooshiView.ts'
+import { type AttackSequence, attackSequence } from './attackSequence.ts'
 
 /** cue の時点の仲間（顔の欄の HP と スキルの貯まり） */
 export type CueMember = RunState['members'][number]
@@ -40,7 +41,7 @@ export type CueKind =
   | 'preparedHit'
   | 'preparedLost'
   | 'attack'
-  // 2匹目からの攻撃（1匹ずつ攻撃する。短い。M19 の N17）
+  // 旧来の1匹ずつの攻撃・弱点の単独表示。現在は attack に全打点と弱点をまとめる
   | 'attackNext'
   | 'weaknessHit'
   | 'resisted'
@@ -112,11 +113,14 @@ export type Cue = {
   /** まもりのたてが立っている・ボスが ためている（札の印。M15 の D2） */
   readonly shield: boolean
   readonly charging: boolean
+  /** とどめまでを1つの cue で再生する。合計、打点、弱点表示をすべてこの列に合わせる */
+  readonly blockedSweep?: boolean
+  readonly attack?: AttackSequence
   /** 攻撃の種類（attack の cue だけ） */
   readonly attackKind: AttackKind | null
-  /** 答えたジャンルが、攻撃した子の得意だった（attack・attackNext の cue だけ。その子が大きく跳ねる） */
+  /** 最初の攻撃がその子の得意だった。連撃は各自の attack.hits を参照 */
   readonly favorite: boolean
-  /** 攻撃した仲間と、その子の攻撃の演出（attack・attackNext の cue だけ。M19 の N17） */
+  /** 最初に攻撃した仲間と、その子の攻撃の演出 */
   readonly attacker: string | null
   readonly attackStyle: AttackStyle | null
   /** コンボの ほめる表示（「N れんぞく せいかい！」。正解の cue で、しきい値のときだけ。M9 の D13） */
@@ -164,7 +168,7 @@ const UNTYPED: ReadonlySet<CueKind> = new Set<CueKind>([
   ...FIELD_CUES,
   'correct',
   'wrong',
-  // 1匹ずつの攻撃は短いので、名前は一度に出す（M19 の N17）
+  // 攻撃の名前や効果抜群の知らせは一度に出す
   'attack',
   'attackNext',
   'preparedHit',
@@ -225,6 +229,8 @@ export function buildTimeline(prev: Save | null, next: Save, ctx: GameContext): 
     effect: CueEffect = 'none',
     amount: number | null = null,
     extra: {
+      readonly blockedSweep?: boolean
+      readonly attack?: AttackSequence
       readonly attackKind?: AttackKind
       readonly praise?: number
       readonly targets?: readonly string[]
@@ -243,6 +249,8 @@ export function buildTimeline(prev: Save | null, next: Save, ctx: GameContext): 
       members: [...values.members],
       targets: extra.targets ?? [],
       targetAmounts: extra.targetAmounts ?? [],
+      blockedSweep: extra.blockedSweep,
+      attack: extra.attack,
       attackKind: extra.attackKind ?? null,
       favorite: extra.favorite ?? false,
       attacker: extra.attacker ?? null,
@@ -352,28 +360,26 @@ export function buildTimeline(prev: Save | null, next: Save, ctx: GameContext): 
             )
         }
         values.prepared = run?.battle?.prepared ?? null
-        // 仲間は1匹ずつ攻撃する（M19 の N17）。敵の HP は1匹ぶんずつ減る。
-        // 倒し切ったら、残りの子の攻撃は出さない（倒れた敵を叩き続けて見えないように）
-        let hp = values.enemyHp
-        event.hits.forEach((hit, i) => {
-          if (i > 0 && hp <= event.enemyHpAfter) return
-          hp = Math.max(event.enemyHpAfter, hp - hit.damage)
-          values.enemyHp = hp
+        const attack = attackSequence(event, values.enemyHp, ctx)
+        if (attack !== null) {
+          const first = at(attack.hits, 0)
           push(
-            i === 0 ? 'attack' : 'attackNext',
-            say(BATTLE.attack, { name: nameOf(hit.by) }),
+            'attack',
+            attack.hits.length === 1
+              ? say(BATTLE.attack, { name: nameOf(first.attacker) })
+              : say(BATTLE.partyAttack),
             'enemyHit',
-            hit.damage,
+            attack.total,
             {
+              attack,
               attackKind: event.kind,
-              favorite: hit.favorite,
-              attacker: hit.by,
-              attackStyle: ctx.index.monsterById.get(hit.by)?.attackStyle ?? 'strike',
+              favorite: first.favorite,
+              attacker: first.attacker,
+              attackStyle: first.attackStyle,
             },
           )
-        })
+        }
         values.enemyHp = event.enemyHpAfter
-        if (event.weakness) push('weaknessHit', say(BATTLE.weaknessHit), 'flash')
         if (event.resisted) push('resisted', say(BATTLE.resisted))
         // 攻撃の後に、仲間の スキルの輪が満ちる（U3）
         values.members = values.members.map((m) => ({
@@ -410,7 +416,10 @@ export function buildTimeline(prev: Save | null, next: Save, ctx: GameContext): 
         if (event.shielded) {
           // たてで防いだ（敵は前に出るが、HP は減らない。毎回出す。M15 の D2）
           values.shield = false
-          push('shieldBlock', say(BATTLE.shieldBlock))
+          push('shieldBlock', say(BATTLE.shieldBlock), 'none', null, {
+            targets: event.hits.map((h) => h.targetId),
+            blockedSweep: event.sweep,
+          })
           break
         }
         const targets = event.hits.map((h) => h.targetId)
@@ -576,7 +585,9 @@ export function buildTimeline(prev: Save | null, next: Save, ctx: GameContext): 
 }
 
 /** 再生の値（cue がなければ null） */
-export function cueAt(cues: readonly Cue[], index: number): Cue | null {
+export function cueAt(cues: readonly Cue[], index: number, landed = 0): Cue | null {
   if (index < 0 || index >= cues.length) return null
-  return at(cues, index)
+  const cue = at(cues, index)
+  const hit = cue.attack?.hits[landed - 1]
+  return hit === undefined ? cue : { ...cue, enemyHp: hit.enemyHp }
 }

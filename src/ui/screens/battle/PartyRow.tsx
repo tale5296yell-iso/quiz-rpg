@@ -85,12 +85,8 @@ export function PartyRow({
         const fainted = hp <= 0
         const hit = cue?.effect === 'memberHit' && cue.targets.includes(m.id)
         // 1匹ずつ攻撃する：攻撃した子だけが跳ねる（得意なら大きく。M19 の N17）
-        const jump =
-          (cue?.kind === 'attack' || cue?.kind === 'attackNext') && cue.attacker === m.id
-            ? cue.favorite
-              ? 'face-jump-big'
-              : 'face-jump'
-            : ''
+        const strike = cue?.attack?.hits.find((h) => h.attacker === m.id)
+        const jump = strike ? (strike.favorite ? 'face-jump-big' : 'face-jump') : ''
         const aim = fainted ? null : aimLabel(m, foreseen)
         const showAim = aim !== null
         const chip = fainted ? say(BATTLE.faintedLabel) : (aim ?? chipText(m, wait, sweepComing))
@@ -100,6 +96,7 @@ export function PartyRow({
         return (
           <div
             key={m.id}
+            data-member={m.id}
             className={`face-col ${joining ? 'face-join' : ''} ${fainted ? 'face-out' : ''} ${m.danger && !playing ? 'face-danger' : ''}`}
           >
             <button
@@ -107,7 +104,12 @@ export function PartyRow({
               className={`face ${ready ? 'face-ready' : ''} ${hit ? 'face-hit' : ''} ${jump}`}
               // 演出の key を変えて、跳ね・揺れを cue ごとに始めから
               key={`${m.id}-${hit || jump !== '' ? cueIndex : 'idle'}`}
-              data-attack={jump && cue ? attackVisual(cue) : undefined}
+              data-attack={strike ? attackVisual(strike) : undefined}
+              style={
+                strike
+                  ? ({ '--cast-at': `${strike.impactMs - 210}ms` } as CSSProperties)
+                  : undefined
+              }
               disabled={playing || fainted}
               onClick={onFace(m.id)}
               aria-label={`${toPlainText(m.monster.name)} ${toPlainText(chip)}`}
@@ -210,6 +212,9 @@ export function MemberSheet({ member, catalog, mode, boss, onUse, onClose }: She
             <Ruby text={member.monster.name} mode={mode} />
             <small>
               <Ruby text={say(BATTLE.level, { n: member.level })} mode={mode} />
+            </small>
+            <small className="ruby-lines">
+              <Ruby text={say(BATTLE.attackRate, { rate: member.attackRate })} mode={mode} />
             </small>
           </b>
           <span className="face-hp">

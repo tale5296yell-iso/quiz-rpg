@@ -5,9 +5,16 @@
 import type { GameEvent, RecordField, Save } from '../../data/saveSchema.ts'
 import type { Area, Monster } from '../../data/schema.ts'
 import type { GameContext } from '../../game/context.ts'
+import { retryBoostNext } from '../../game/damage.ts'
 import { enemyStats } from '../../game/enemy.ts'
 import { defeatExp } from '../../game/growth.ts'
-import { companionExp, companionInfo, type VictoryGain, victoryGains } from '../../game/party.ts'
+import {
+  companionExp,
+  companionInfo,
+  companionLevel,
+  type VictoryGain,
+  victoryGains,
+} from '../../game/party.ts'
 import { levelProgress, nextLevelExp } from '../../game/progression.ts'
 import {
   bestiarySummary,
@@ -21,6 +28,7 @@ import type { GenreId, SpellId } from '../../game/types.ts'
 import { BATTLE } from '../../text/battle.ts'
 import { say } from '../../text/entry.ts'
 import { OUTCOME } from '../../text/screens.ts'
+import { type AttackRise, attackRise, rateText } from './attackView.ts'
 
 export type OutcomeView = {
   readonly result: 'won' | 'lost'
@@ -42,6 +50,7 @@ export type OutcomeView = {
     /** その子（レベルアップの行に絵を出す。いその要望） */
     readonly monster: Monster | null
     readonly to: number
+    readonly attack: AttackRise
     readonly maxHpGain: number
     /** スキルが つよく なった（Lv10。N12） */
     readonly evolved: boolean
@@ -80,6 +89,7 @@ export type OutcomeView = {
   } | null
   readonly bestiary: { readonly met: number; readonly total: number; readonly known: number }
   readonly advice: LossAdvice
+  readonly retryRate: string | null
 }
 
 function eventsOf<T extends GameEvent['type']>(
@@ -127,6 +137,7 @@ export function stageLevelUps(save: Save, ctx: GameContext): readonly LevelUp[] 
         name: now.monster.name,
         monster: now.monster,
         to: now.level,
+        attack: attackRise(was.level, now.level, ctx.balance),
         maxHpGain: now.maxHp - was.maxHp,
         evolved: now.evolved && !was.evolved,
         tier: now.tier,
@@ -170,6 +181,7 @@ export function outcomeView(save: Save, ctx: GameContext): OutcomeView | null {
         name: nameOf(id),
         monster: ctx.index.monsterById.get(id) ?? null,
         to: mine.at(-1)?.to ?? 1,
+        attack: attackRise(mine[0]?.from ?? 1, mine.at(-1)?.to ?? 1, ctx.balance),
         maxHpGain: mine.reduce((sum, e) => sum + e.maxHpGain, 0),
         evolved: mine.some((e) => e.evolved),
         tier: companionInfo(save, id, ctx)?.tier ?? 1,
@@ -215,6 +227,9 @@ export function outcomeView(save: Save, ctx: GameContext): OutcomeView | null {
           },
     bestiary: { met: summary.met, total: summary.total, known: summary.weaknessKnown },
     advice: runLossAdvice(save, ctx.balance),
+    retryRate: retryBoostNext(save, ctx.balance)
+      ? rateText(ctx.balance.relief.retryAttackPercent)
+      : null,
   }
 }
 
@@ -264,6 +279,8 @@ export function nextPrompt(
   return { label: say(zakoWin.bossNext ? OUTCOME.advanceBoss : OUTCOME.advance), info }
 }
 
+export type VictoryGainView = VictoryGain & { readonly attack: AttackRise | null }
+
 /**
  * ザコへの とどめの結果表示で、次の札に出す見込み（いその案 2026-12-11：倒した後のまとめを出さず、1回の［次へ］で進む）。
  * gains はつれている子ごとの経験値と上がる Lv（勝ちの処理と同じ式）、left は倒した後のステージの残り。
@@ -274,7 +291,7 @@ export function zakoWinPreview(
   save: Save,
   ctx: GameContext,
 ): {
-  readonly gains: readonly VictoryGain[]
+  readonly gains: readonly VictoryGainView[]
   readonly left: number
   readonly lastStage: boolean
   readonly skipSummary: boolean
@@ -293,7 +310,15 @@ export function zakoWinPreview(
   const left = zakoLeftInRun(run, run.defeatedCount + 1)
   const lastStage = runHasBoss(area, run)
   return {
-    gains: victoryGains(save, run.members, defeatExp(monster, area, ctx.balance), ctx),
+    gains: victoryGains(save, run.members, defeatExp(monster, area, ctx.balance), ctx).map(
+      (gain) => ({
+        ...gain,
+        attack:
+          gain.levelTo === null
+            ? null
+            : attackRise(companionLevel(save, gain.id, ctx.balance), gain.levelTo, ctx.balance),
+      }),
+    ),
     left,
     lastStage,
     skipSummary: lastStage || left > 0,

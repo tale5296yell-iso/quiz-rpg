@@ -22,7 +22,7 @@ import {
 import {
   advancePlayback,
   canInterrupt,
-  cueDuration,
+  nextTickMs,
   type PlaybackState,
   startPlayback,
 } from './playback.ts'
@@ -74,7 +74,11 @@ export function usePlayback(
   // 最後の cue を出し終えても、再生済み（playedKey）になるまでは最後の cue を出し続ける。
   // playbackDone は effect から送るので、その間の1フレームに演出の後の画面（ザコの won など）が見えないように
   const index = Math.min(current?.index ?? 0, cues.length - 1)
-  const cue = wanted && key !== null ? cueAt(cues, index) : null
+  const landed = current?.landed ?? 0
+  const cue = useMemo(
+    () => (wanted && key !== null ? cueAt(cues, index, landed) : null),
+    [wanted, key, cues, index, landed],
+  )
   const playing = cue !== null
 
   // 再生を始める・終える
@@ -92,17 +96,15 @@ export function usePlayback(
     if (pb.index >= cues.length) dispatch({ type: 'playbackDone', key, now: Date.now() })
   }, [wanted, key, cues, pb, dispatch])
 
-  // 時間が来たら、次の cue へ
+  // 途中の着弾で HP を減らし、表示時間を使い切ったら次の cue へ進む。
   useEffect(() => {
-    if (current === null || cue === null) return
+    if (current === null || cue === null || current.index >= cues.length) return
     const elapsed = performance.now() - current.cueStartedAt
-    const wait = Math.max(0, cueDuration(cue.kind, reduced, cue.text, cue.attackKind) - elapsed)
+    const wait = Math.max(0, Math.ceil(nextTickMs(current, cue, reduced) - elapsed))
     const timer = window.setTimeout(() => {
-      setPb((s) =>
-        s === null || s.key !== current.key
-          ? s
-          : advancePlayback(s, cues, { type: 'tick', now: performance.now() }).state,
-      )
+      const now = performance.now()
+      // 直前にタップで進めた場合、古いタイマーで次の予告まで飛ばさない。
+      setPb((s) => (s === current ? advancePlayback(s, cues, { type: 'tick', now }).state : s))
     }, wait)
     return () => window.clearTimeout(timer)
   }, [current, cue, cues, reduced])

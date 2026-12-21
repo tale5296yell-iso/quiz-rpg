@@ -8,8 +8,10 @@ import type { DisplayMode } from '../../../game/types.ts'
 import { BATTLE } from '../../../text/battle.ts'
 import { say } from '../../../text/entry.ts'
 import { Ruby } from '../../components/Ruby.tsx'
+import type { AttackSequence } from '../../effects/attackSequence.ts'
 import { attackVisual } from '../../effects/attackVisual.ts'
 import type { Cue } from '../../effects/timeline.ts'
+import { StrikeTrails } from './StrikeTrails.tsx'
 
 /** 粒（火の粉・光の粒）の数。古い端末で重くしないよう十数個まで（M9 の 8章） */
 const PARTICLES = 14
@@ -267,11 +269,11 @@ export function ScreenFx({
       body = <i className="bfx-flash bfx-flash-blue" />
       break
     case 'attack':
-      // ため（2ばい・ほしあげ）の当たった瞬間：白く光る
-      body =
-        cue.attackKind !== null && cue.attackKind !== 'normal' ? (
-          <i className="bfx-flash bfx-flash-hit" />
-        ) : null
+      body = cue.attack?.weakness ? (
+        <div className="bfx-weak-mark">
+          <Ruby text={say(BATTLE.weaknessHit)} mode={mode} />
+        </div>
+      ) : null
       break
     case 'playerDefeated':
       body = <i className="bfx-dark" />
@@ -279,9 +281,10 @@ export function ScreenFx({
     default:
       body = null
   }
-  if (body === null) return null
+  if (body === null && !cue.attack && cue.kind !== 'sweepWarning') return null
   return (
     <div className="bfx-layer" key={`screen-${cueIndex}`} aria-hidden="true">
+      <StrikeTrails cue={cue} />
       {body}
     </div>
   )
@@ -293,6 +296,7 @@ export function MonsterFx({
   cueIndex,
   beaten,
   final,
+  mode = 'kanji',
 }: {
   readonly cue: Cue | null
   readonly cueIndex: number
@@ -300,6 +304,7 @@ export function MonsterFx({
   readonly beaten: boolean
   /** ぬしへの とどめの一撃（いつもの攻撃でも、金の衝撃を重ねる） */
   readonly final: boolean
+  readonly mode?: DisplayMode
 }) {
   if (cue === null) {
     return beaten ? (
@@ -309,7 +314,11 @@ export function MonsterFx({
     ) : null
   }
   let body: ReactNode = null
-  if (cue.kind === 'attack' || cue.kind === 'attackNext') {
+  if (cue.attack) {
+    body = (
+      <Volley sequence={cue.attack} mode={mode} strong={cue.attackKind !== 'normal' || final} />
+    )
+  } else if (cue.kind === 'attack' || cue.kind === 'attackNext') {
     const kind = cue.attackKind ?? 'normal'
     const amount = cue.amount ?? 0
     const strong = kind !== 'normal' || final
@@ -392,5 +401,70 @@ export function StatusFx({
     <span className="bfx-me" key={`me-${cueIndex}`} aria-hidden="true">
       {body}
     </span>
+  )
+}
+
+// 同じ時間軸上で絵と数字を重ねる。HPの更新で再描画されても key と開始時刻は変えない。
+function Volley({
+  sequence: s,
+  mode,
+  strong,
+}: {
+  readonly sequence: AttackSequence
+  readonly mode: DisplayMode
+  readonly strong: boolean
+}) {
+  const chain = s.hits.length > 1
+  const tier = s.total >= 1000 ? 'nova' : s.total >= 100 ? 'gold' : 'base'
+  const result = (amount: number, at: number) => (
+    <span
+      className={`volley-result volley-${tier}${strong ? ' volley-heavy' : ''}`}
+      style={{ '--reveal': `${at}ms`, '--hold': `${s.durationMs - at}ms` } as CSSProperties}
+    >
+      {amount === 0 ? (
+        <span className="volley-zero">
+          <Ruby mode={mode} text={say(BATTLE.damageZero)} />
+        </span>
+      ) : (
+        <>
+          {tier === 'nova' ? <i className="volley-rays" /> : null}
+          {chain ? (
+            <span className="volley-label">
+              <Ruby mode={mode} text={say(BATTLE.damageTotal)} />
+            </span>
+          ) : null}
+          <b>{amount.toLocaleString('ja-JP')}</b>
+        </>
+      )}
+    </span>
+  )
+  return (
+    <>
+      {s.hits.map((h, i) => {
+        const last = i === s.hits.length - 1
+        return (
+          <span
+            key={h.attacker}
+            className="volley-one"
+            style={
+              {
+                '--impact': `${h.impactMs}ms`,
+                '--lane': i - (s.hits.length - 1) / 2,
+                '--linger': `${Math.min(490, s.totalMs - h.impactMs + 80)}ms`,
+              } as CSSProperties
+            }
+          >
+            {h.amount > 0 ? (
+              <span className="volley-art">
+                {s.weakness || (strong && last) ? <i className="volley-halo" /> : null}
+                {styleFx(attackVisual(h), strong)}
+              </span>
+            ) : null}
+            {chain && s.total > 0 ? <b className="volley-point">{h.amount}</b> : null}
+          </span>
+        )
+      })}
+      {result(s.total, chain ? s.totalMs : (s.hits[0]?.impactMs ?? 0))}
+    </>
   )
 }

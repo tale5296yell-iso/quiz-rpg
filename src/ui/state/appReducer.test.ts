@@ -230,8 +230,18 @@ describe('appReducer：通しの流れ', () => {
     expect(battle(s).isBoss).toBe(true)
     expect(battle(s).phase).toBe('selectGenre')
 
-    // 勝ってクリア
-    s = fight(s, true)
+    // キノコン1匹で挑むため、「いやし」と「2ばい」を使い、ぬしの弱点かつ本人の得意を優先する。
+    const retryHp = saveOf(s).run?.members[0]?.hp ?? 0
+    for (let i = 0; i < 50 && battle(s).phase === 'selectGenre'; i++) {
+      if (
+        (saveOf(s).run?.members[0]?.hp ?? 0) < retryHp * 0.6 &&
+        !saveOf(s).run?.spellCooldowns.iyashi
+      )
+        s = game(s, [{ type: 'castSpell', spell: 'iyashi' }])
+      if (saveOf(s).run?.members[0]?.cooldown === 0 && !battle(s).prepared)
+        s = game(s, [{ type: 'useSkill', companionId: FIRST_COMPANION }])
+      s = turn(s, true, 'tabemono')
+    }
     expect(screen(s)).toBe('victory')
     s = game(s, [{ type: 'next' }])
     expect(saveOf(s).run).toBeNull()

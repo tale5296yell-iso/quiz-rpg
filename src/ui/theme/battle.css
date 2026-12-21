@@ -1023,7 +1023,7 @@
   text-shadow: 0 1px 2px #000;
 }
 
-/* ジャンルのボタンの ＋1（仲間の得意）・−1（敵の得意） */
+/* ジャンルのボタンの ↑（仲間の得意）・↓（敵の得意） */
 .gbtn-mod {
   font-size: 12px;
   font-weight: 800;
@@ -2086,4 +2086,34 @@
 .eb-picked {
   outline: 2px dashed currentColor;
   outline-offset: -4px;
+}
+
+/* 短い画面でも名札と絵の間に収まる。減少量を数字と追いかける帯で伝える。 */
+.ehp:not(.ehp-quiz) .qbar {
+  height: 16px;
+}
+.battle-hp-value {
+  position: absolute;
+  inset: 0;
+  text-align: center;
+  color: white;
+  font-size: 12px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  line-height: 16px;
+  text-shadow: 0 1px 2px black;
+  -webkit-text-stroke: 2.5px #161323;
+  paint-order: stroke fill;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ehp .qbar-fill {
+    transition: transform 0.14s ease-out;
+  }
+  .ehp .qbar-lag {
+    transition: transform 0.27s 0.13s ease-out;
+  }
+  .face[data-attack],
+  .face[data-attack]::before {
+    animation-delay: var(--cast-at);
+  }
 }

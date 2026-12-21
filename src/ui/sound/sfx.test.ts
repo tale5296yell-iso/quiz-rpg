@@ -23,6 +23,7 @@ import {
   type SfxId,
   transitionReady,
   transitionSfx,
+  volleySfx,
 } from './sfx.ts'
 
 const ctx = fixtureContext('full')
@@ -82,8 +83,9 @@ describe('cueSfx', () => {
   it('正解 → 正解・攻撃・こうかばつぐん・被弾（被弾は敵が前に出るまで遅らせる）', () => {
     const asked = choose(enter(), ctx, 'ikimono')
     const cues = buildTimeline(asked, answerRight(asked, ctx), ctx)
-    const plays = cues.map(cueSfx)
-    expect(plays.map((p) => p?.id ?? null)).toEqual(['correct', 'strike', 'weakness', null, 'hit'])
+    const plays = cues.flatMap((c) => (c.attack ? volleySfx(c.attack) : [cueSfx(c)]))
+    expect(plays.map((p) => p?.id ?? null)).toEqual(['correct', 'weakness', 'strike', null, 'hit'])
+    expect(plays[2]?.delayMs).toBe(210)
     expect(plays[4]?.delayMs).toBe(ENEMY_ATTACK_SFX_DELAY_MS)
   })
 

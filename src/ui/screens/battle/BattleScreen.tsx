@@ -3,9 +3,12 @@
 // 見え方は battleView・sceneView（純粋関数）が決める。演出の再生中は、cue の値（敵の HP・仲間の HP と貯まり）を出す。
 
 import { useEffect, useRef, useState } from 'react'
+import { toPlainText } from '../../../data/furigana.ts'
 import { ART_URLS } from '../../../data/load.ts'
 import { stageNumber } from '../../../game/stages.ts'
 import type { GenreId, SpellId } from '../../../game/types.ts'
+import { BATTLE } from '../../../text/battle.ts'
+import { say } from '../../../text/entry.ts'
 import { tapAdvances } from '../../effects/tapAnywhere.ts'
 import { isFieldCue } from '../../effects/timeline.ts'
 import { backdropUrl, battleBackdrop } from '../../view/artView.ts'
@@ -539,6 +542,17 @@ export function BattleScreen(props: PlayProps) {
           onClose={guard(() => setErabiOpen(null))}
         />
       ) : null}
+      <span className="sr-only" role="status" aria-atomic="true">
+        {cue?.attack
+          ? toPlainText(
+              (cue.attack.weakness ? say(BATTLE.weaknessHit) : '') +
+                (cue.attack.total === 0
+                  ? say(BATTLE.damageZero)
+                  : (cue.attack.hits.length > 1 ? say(BATTLE.damageTotal) : '') +
+                    say(BATTLE.damageValue, { n: cue.attack.total })),
+            )
+          : ''}
+      </span>
       <ScreenFx cue={cue} cueIndex={cueIndex} mode={mode} />
       {/* 道中（M10 の D2）：次の戦闘の頭の cue の間は、全面に一人称の道を出す */}
       {cue !== null && isFieldCue(cue.kind) ? (

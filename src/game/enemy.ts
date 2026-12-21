@@ -1,4 +1,4 @@
-// 敵の強さ（M19 の D13 の A）。難易度ごとの倍率（BALANCE.enemyScale）を HP と攻撃力に掛ける（切り上げ）。
+// 敵の強さ（案B）。エリア別のHP調整後、難易度倍率を掛ける。ぬしの固定値は難易度補正済み。
 // 敵の HP・攻撃力は、モンスターの値を直接読まず、ここを通す（tests/architecture.test.ts が検査する）。
 // 経験値には掛けない。知恵比べ（チュートリアル戦）の敵は、ここを通さない（HP の代わりに「あと ○問」）。
 
@@ -66,8 +66,19 @@ export function sweepBase(raw: number, balance: Balance): number {
 
 export function enemyStats(monster: Monster, difficulty: Difficulty, balance: Balance): EnemyStats {
   const scale = balance.enemyScale[difficulty]
-  return {
-    hp: ceilByRate(monster.hp, scale.hp),
-    attack: ceilByRate(monster.attack, scale.attack),
-  }
+  const fixed = Object.hasOwn(balance.bossStats, monster.id)
+    ? balance.bossStats[monster.id]
+    : undefined
+  const attack = fixed?.attack[difficulty] ?? ceilByRate(monster.attack, scale.attack)
+  if (fixed !== undefined) return { hp: fixed.hp[difficulty], attack }
+
+  // 本番の個体IDは「基本ID-エリアID」。通常・レア・修行の全件で検査する。
+  const prefix = `${monster.baseId}-`
+  const areaId = monster.id.startsWith(prefix) ? monster.id.slice(prefix.length) : ''
+  const rates = Object.hasOwn(balance.enemyHpPercent, areaId)
+    ? balance.enemyHpPercent[areaId]
+    : undefined
+  const percent = difficulty === 'relaxed' ? (rates?.relaxed ?? rates?.base) : rates?.base
+  const baseHp = percent === undefined ? monster.hp : Math.round((monster.hp * percent) / 100)
+  return { hp: ceilByRate(baseHp, scale.hp), attack }
 }

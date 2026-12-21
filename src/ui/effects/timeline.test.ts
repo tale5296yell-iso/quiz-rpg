@@ -92,24 +92,26 @@ describe('buildTimeline', () => {
     ])
   })
 
-  it('正解：〇 → こうげき（敵の HP はこうげきの cue で減る）→ こうかばつぐん → 相手の攻撃（交代制）', () => {
+  it('正解：〇 → こうげきと効果抜群を同時に出す → 弱点判明 → 相手の攻撃（交代制）', () => {
     const asked = choose(enter(), ctx, 'ikimono')
     const answered = answerRight(asked, ctx)
     const cues = buildTimeline(asked, answered, ctx)
     expect(cues.map((c) => c.kind)).toEqual([
       'correct',
       'attack',
-      'weaknessHit',
       'weaknessRevealed',
       'enemyAttack',
     ])
     const hpBefore = battleOf(asked).enemyHp
     expect(cues[0]?.enemyHp).toBe(hpBefore)
-    expect(cues[1]?.enemyHp).toBe(battleOf(answered).enemyHp)
+    expect(cues[1]?.enemyHp).toBe(hpBefore)
+    expect(cues[1]?.attack?.weakness).toBe(true)
+    expect(cues[1]?.attack?.hits[0]?.enemyHp).toBe(battleOf(answered).enemyHp)
+    expect(cues[2]?.enemyHp).toBe(battleOf(answered).enemyHp)
     expect(cues[1]?.amount).toBe(hpBefore - battleOf(answered).enemyHp)
   })
 
-  it('仲間は1匹ずつ攻撃する：1匹目は attack、2匹目から attackNext。敵の HP は1匹ぶんずつ減る（M19 の N17）', () => {
+  it('仲間の連撃を1つの cue にまとめ、敵の HP は1匹ぶんずつ減る', () => {
     const party = [FIRST_COMPANION, 'mokomoko-forest', 'donguri-forest']
     const entered = enter(veteran(0, party))
     // 1回では倒れないよう、敵の HP を多くしておく
@@ -119,12 +121,20 @@ describe('buildTimeline', () => {
     const asked = choose(roomy, ctx, 'ikimono')
     const answered = answerRight(asked, ctx)
     const cues = buildTimeline(asked, answered, ctx)
-    const hits = cues.filter((c) => c.kind === 'attack' || c.kind === 'attackNext')
-    expect(hits.map((c) => c.kind)).toEqual(['attack', 'attackNext', 'attackNext'])
+    const attacks = cues.filter((c) => c.kind === 'attack' || c.kind === 'attackNext')
+    expect(attacks).toHaveLength(1)
+    const attack = attacks[0]?.attack
+    const hits = attack?.hits ?? []
+    expect(attack?.durationMs).toBe(1650)
+    expect(attack?.totalMs).toBe(980)
+    expect(attack?.initialHp).toBe(99)
+    expect(hits.map((h) => h.impactMs)).toEqual([210, 480, 770])
     expect(hits.map((c) => c.attacker)).toEqual(party)
     expect(hits.every((c) => c.attackStyle === 'strike')).toBe(true)
     const total = hits.reduce((sum, c) => sum + (c.amount ?? 0), 0)
     expect(total).toBe(battleOf(asked).enemyHp - battleOf(answered).enemyHp)
+    expect(attack?.total).toBe(total)
+    expect(attacks[0]?.amount).toBe(total)
     expect(hits.at(-1)?.enemyHp).toBe(battleOf(answered).enemyHp)
   })
 
@@ -136,7 +146,11 @@ describe('buildTimeline', () => {
     const last: Save = { ...entered, run: { ...run, battle: { ...battle, enemyHp: 1 } } }
     const asked = choose(last, ctx, 'ikimono')
     const cues = buildTimeline(asked, answerRight(asked, ctx), ctx)
-    expect(cues.filter((c) => c.kind === 'attack' || c.kind === 'attackNext')).toHaveLength(1)
+    const attack = cues.find((c) => c.kind === 'attack')?.attack
+    expect(attack?.hits).toHaveLength(1)
+    expect(attack?.hits[0]?.enemyHp).toBe(0)
+    expect(attack?.total).toBe(attack?.hits[0]?.amount)
+    expect(attack?.durationMs).toBe(900)
   })
 
   it('ぬしの全体攻撃：1つ前の番に ぬしごとの予告、全体攻撃の番は ぬしごとの技の名前（いその決定 2026-12-11）', () => {
@@ -163,13 +177,22 @@ describe('buildTimeline', () => {
     expect(warn.find((c) => c.kind === 'sweepWarning')?.text).toContain('{腕|うで}')
     const sweepAsked = choose(withTurns(every - 1), sweepCtx)
     const sweep = buildTimeline(sweepAsked, answerWrong(sweepAsked, sweepCtx), sweepCtx)
+    const guarded = {
+      ...sweepAsked,
+      run: { ...runOf(sweepAsked), battle: { ...battleOf(sweepAsked), shield: true } },
+    }
+    const block = buildTimeline(guarded, answerWrong(guarded, sweepCtx), sweepCtx).find(
+      (c) => c.kind === 'shieldBlock',
+    )
+    expect(block?.blockedSweep).toBe(true)
+    expect(block?.targets).toEqual(sweep.find((c) => c.kind === 'sweep')?.targets)
     expect(sweep.find((c) => c.kind === 'sweep')?.text).toContain('{大暴|おおあば}れ')
   })
 
   it('弱点の欄は「じゃくてんは …！」の cue で判明に変わる（それより前の cue では「？」のまま）', () => {
     const asked = choose(enter(), ctx, 'ikimono')
     const cues = buildTimeline(asked, answerRight(asked, ctx), ctx)
-    expect(cues.map((c) => c.weaknessKnown)).toEqual([false, false, false, true, true])
+    expect(cues.map((c) => c.weaknessKnown)).toEqual([false, false, true, true])
     // コンボは正解の cue から増える
     expect(cues[0]?.combo).toBe(1)
   })
@@ -199,7 +222,7 @@ describe('buildTimeline', () => {
     const cues = buildTimeline(asked, answerRight(asked, ctx), ctx)
     expect(cues.find((c) => c.kind === 'attack')?.attackKind).toBe('normal')
     expect(cues.find((c) => c.kind === 'correct')?.typed).toBe(false)
-    expect(cues.find((c) => c.kind === 'weaknessHit')?.typed).toBe(false)
+    expect(cues.find((c) => c.kind === 'attack')?.typed).toBe(false)
     expect(cues.find((c) => c.kind === 'enemyAttack')?.typed).toBe(true)
   })
 

@@ -227,6 +227,7 @@ describe('顔ぶれを選ぶ窓の並べ方と、仲間の一覧（D8）', () =>
     expect(view.groups[0]?.area.id).toBe('forest')
     expect(view.groups[0]?.cards[0]).toMatchObject({
       id: FIRST_COMPANION,
+      attackRate: '1.00',
       bond: 1,
       nextBondIn: BALANCE.bond.star2Visits - 1,
     })
@@ -265,6 +266,13 @@ describe('ザコへの とどめの札の ほしのかけら（D2。実装レビ
     }
     return answerRight(patched, ctx)
   }
+
+  it('とどめでまとめを飛ばすときも仲間ごとにレベルアップ前後の攻撃倍率が分かる', () => {
+    const done = finishing(enter(veteran((BALANCE.expTable[1] ?? 0) - 1), ctx, 2))
+    const preview = zakoWinPreview(done, ctx)
+    expect(preview?.skipSummary).toBe(true)
+    expect(preview?.gains[0]).toMatchObject({ levelTo: 2, attack: { was: '1.00', rate: '1.08' } })
+  })
 
   it('ふつうのザコへの とどめで、この戦闘の正解の数だけ出る', () => {
     const done = finishing(enter(veteran(0), ctx, 2))

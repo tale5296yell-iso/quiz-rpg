@@ -117,8 +117,8 @@ export const STORY_ART: Readonly<Record<StoryArt, StoryPicture>> = {
   observatoryBox: { url: observatoryBox },
   // 朝の丸屋根の中は、ぬしのすみかの背景をそのまま使う（丸い天井のガラスの向こうに星空。床にテンモンが立つ）
   observatoryDome: { url: observatoryLair },
-  // 9章（M28。docs/art/v1.0/story-scenes-ch9.md）。開いた日誌の両ページが見えるよう、ショカンは読書台の手前に小さく置く
-  libraryJournal: { url: libraryJournal, far: true, focusY: 100 },
+  // 9章（M28。docs/art/v1.0/story-scenes-ch9.md）。日誌に寄っている間は、読書台と見開きだけを見せる
+  libraryJournal: { url: libraryJournal, focusY: 100 },
   libraryJournalLast: { url: libraryJournalLast, focusY: 100 },
   // 読書の部屋は、ぬしのすみかの背景をそのまま使う
   libraryLair: { url: libraryLair },

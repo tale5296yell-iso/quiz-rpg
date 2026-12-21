@@ -15,6 +15,7 @@ type Props = {
   readonly catalog: ArtCatalog
   /** 読み上げの名前（ふりがなを外したもの） */
   readonly label: string
+  readonly placement?: 'battle' | 'normal'
   /** 動きを止める（倒れた見た目・被弾のとき） */
   readonly still?: boolean
   /** 構え（M9 の D5）。cue ごとに key を変えて描き直すと、動きが始めからになる */
@@ -42,6 +43,7 @@ export function MonsterArt({
   art,
   catalog,
   label,
+  placement,
   still = false,
   pose = 'idle',
   face = 'normal',
@@ -51,7 +53,7 @@ export function MonsterArt({
 }: Props) {
   // 読めない絵の一覧は preload.ts だけが持つ（戦闘の中は出会いの写し。M28 の前の案B）
   const blocked = useBlockedArt()
-  const view = monsterArtView(art, catalog, ART_URLS, blocked)
+  const view = monsterArtView(art, catalog, ART_URLS, blocked, placement)
   const onError = (url: string) => () => markArtFailed(url)
   const poseAttr = pose === 'idle' ? undefined : pose
 

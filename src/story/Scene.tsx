@@ -31,6 +31,7 @@ import { SHARD_LAND_MS, ShardFall } from './ShardFall.tsx'
 import { faceOf, standsFar } from './sceneArt.ts'
 import {
   artKey,
+  artOf,
   awaitsTap,
   COMPANION,
   canSkip,
@@ -363,7 +364,12 @@ export function Scene({
   )
   const face = step.kind === 'talk' ? faceOf(step) : null
   const speaker = line === null ? undefined : monsterOf(line.who, ctx)
-  const standing = stage === null ? undefined : monsterOf(stage, ctx)
+  // 日誌のアップや、ぬしが出る前に飛ばしたら、最後の窓の部屋とぬしで勝負を始める。
+  // 読んだ位置は動かさず、飛ばしたせりふや効果音を出さない。
+  const backForChallenge = challengeAt !== null && stage === null
+  const pictureIndex = backForChallenge ? steps.length - 1 : index
+  const actor = backForChallenge ? onStage(steps, pictureIndex) : stage
+  const standing = actor === null ? undefined : monsterOf(actor, ctx)
   const parting = leaving && scene.kind !== 'prologue'
   // 仲間になったばかりの子は、戦闘の画面ではもう仲間の帯へ移っている。会話の間は、相手のいた所に立たせておく
   const joined = scene.kind === 'tutorial' && scene.part === 'after'
@@ -402,7 +408,7 @@ export function Scene({
         {/* 前の1枚の上に、今の1枚。key は「いつから続いている1枚か」なので、下に回っても作り直されない */}
         {over
           ? null
-          : [under, index].map((i, top) =>
+          : [backForChallenge ? null : under, pictureIndex].map((i, top) =>
               i === null ? null : (
                 <SceneLayer
                   key={layerStart(steps, i)}
@@ -413,7 +419,7 @@ export function Scene({
                   ctx={ctx}
                   mode={mode}
                   screen={screen}
-                  meltMs={top === 1 && under !== null ? meltMs : null}
+                  meltMs={top === 1 && under !== null && !backForChallenge ? meltMs : null}
                   onMelted={melted}
                 />
               ),
@@ -423,15 +429,19 @@ export function Scene({
         {standing !== undefined && (!over || joined) ? (
           <div
             key={standing.id}
-            data-art={art}
-            className={`st-mon ${joined ? 'st-mon-joined' : standsFar(step) ? 'st-mon-far' : meeting || scene.kind === 'won' || scene.kind === 'ending' ? 'st-mon-boss' : stage === COMPANION ? 'st-mon-with' : ''} ${light === null ? '' : `st-tint-${light}`} ${FLOATING[standing.baseId] ?? ''}`}
+            data-art={artOf(steps[pictureIndex])}
+            className={`st-mon ${joined ? 'st-mon-joined' : standsFar(steps[pictureIndex]) ? 'st-mon-far' : meeting || scene.kind === 'won' || scene.kind === 'ending' ? 'st-mon-boss' : stage === COMPANION ? 'st-mon-with' : ''} ${light === null ? '' : `st-tint-${light}`} ${FLOATING[standing.baseId] ?? ''}`}
           >
             <div
               className={[
                 'st-mon-act',
-                step.act === undefined ? '' : `st-act-${step.act}`,
-                step.flip === true ? 'st-flip' : '',
-                step.asleep === true ? 'st-asleep' : '',
+                backForChallenge
+                  ? 'st-ch-return'
+                  : step.act === undefined
+                    ? ''
+                    : `st-act-${step.act}`,
+                !backForChallenge && step.flip === true ? 'st-flip' : '',
+                !backForChallenge && step.asleep === true ? 'st-asleep' : '',
               ].join(' ')}
             >
               <MonsterArt

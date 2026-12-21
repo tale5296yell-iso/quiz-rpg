@@ -280,6 +280,7 @@
     },
     "kobukobu": {
       "aspect": 0.9069,
+      "battleScale": 1.2,
       "eyes": {
         "x": 0.789,
         "y": 0.178,
@@ -427,6 +428,7 @@
     },
     "doribu": {
       "aspect": 1.0169,
+      "battleScale": 1.15,
       "eyes": {
         "x": 0.258,
         "y": 0.391,
@@ -510,6 +512,7 @@
     },
     "tsunoshika": {
       "aspect": 0.7361,
+      "battleScale": 1.15,
       "eyes": {
         "x": 0.74,
         "y": 0.303,
@@ -519,6 +522,7 @@
     },
     "sorikuzuri": {
       "aspect": 1.0286,
+      "battleScale": 1.15,
       "eyes": {
         "x": 0.166,
         "y": 0.34,
@@ -528,6 +532,7 @@
     },
     "mochiyaku": {
       "aspect": 0.9014,
+      "battleScale": 1.3,
       "eyes": {
         "x": 0.274,
         "y": 0.337,
@@ -537,6 +542,7 @@
     },
     "yukihyon": {
       "aspect": 0.9472,
+      "battleScale": 1.25,
       "eyes": {
         "x": 0.768,
         "y": 0.454,
@@ -645,6 +651,7 @@
     },
     "wasshoi": {
       "aspect": 0.7028,
+      "battleScale": 1.35,
       "scale": 1.25,
       "eyes": {
         "x": 0.376,
@@ -683,6 +690,7 @@
     },
     "karakurinu": {
       "aspect": 0.8014,
+      "battleScale": 1.1,
       "eyes": {
         "x": 0.351,
         "y": 0.17,
@@ -719,6 +727,7 @@
     },
     "horimogu": {
       "aspect": 0.7514,
+      "battleScale": 1.15,
       "eyes": {
         "x": 0.63,
         "y": 0.253,
@@ -738,6 +747,7 @@
     },
     "joukisai": {
       "aspect": 0.8958,
+      "battleScale": 1.4,
       "scale": 1.3,
       "eyes": {
         "x": 0.28,
@@ -895,6 +905,7 @@
     },
     "pendori": {
       "aspect": 0.7018,
+      "battleScale": 1.3,
       "scale": 1.15,
       "eyes": {
         "x": 0.403,
@@ -905,6 +916,7 @@
     },
     "yomimi": {
       "aspect": 0.6781,
+      "battleScale": 1.2,
       "scale": 1.15,
       "eyes": {
         "x": 0.375,
@@ -915,6 +927,7 @@
     },
     "nazofin": {
       "aspect": 0.8706,
+      "battleScale": 1.2,
       "scale": 1.15,
       "eyes": {
         "x": 0.4495,
@@ -925,6 +938,7 @@
     },
     "jishoreon": {
       "aspect": 0.9091,
+      "battleScale": 1.2,
       "scale": 1.15,
       "eyes": {
         "x": 0.7037,
@@ -935,6 +949,7 @@
     },
     "houkin": {
       "aspect": 0.9447,
+      "battleScale": 1.25,
       "scale": 1.15,
       "eyes": {
         "x": 0.2943,
@@ -945,6 +960,7 @@
     },
     "mojikui": {
       "aspect": 0.9432,
+      "battleScale": 1.3,
       "scale": 1.15,
       "eyes": {
         "x": 0.597,
@@ -955,6 +971,7 @@
     },
     "runkusu": {
       "aspect": 0.9213,
+      "battleScale": 1.35,
       "scale": 1.15,
       "eyes": {
         "x": 0.835,
@@ -965,6 +982,7 @@
     },
     "zousho": {
       "aspect": 0.923,
+      "battleScale": 1.45,
       "scale": 1.15,
       "eyes": {
         "x": 0.656,

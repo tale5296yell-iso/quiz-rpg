@@ -387,8 +387,6 @@
   --mon-w: min(75%, 345px);
   bottom: calc(max(20px, env(safe-area-inset-bottom)) + 186px);
   height: min(42%, 360px);
-  /* 勝った後の会話では、勝った瞬間の画面（BossWin）から立ったまま続く。初めて会うときは .st-meet が出す */
-  animation: none;
 }
 .st-mon-far {
   /* 8章の屋根の上：望遠鏡より手前の床に伏せている。足もとは文の窓の後ろに隠す（奥の床に小さく置くと、
@@ -396,16 +394,15 @@
   --mon-w: min(64%, 300px);
   bottom: calc(max(20px, env(safe-area-inset-bottom)) + 120px);
   height: min(38%, 280px);
-  animation: none;
 }
-/* 9章の日誌：見開きの下端は絵の上から約52%。ショカンは読書台の右手前に立たせ、左右のページを見せる */
-.st-mon-far[data-art="libraryJournal"] {
-  --mon-w: min(34%, 170px);
-  --art-scale-cap: 1;
-  left: calc(50% + min(29%, 16dvh));
-  bottom: auto;
-  top: 52%;
-  height: min(20%, 160px);
+/* 立ち絵の出始めだけ。会話が続く間は同じ要素を使い、初対面の間は .st-meet が優先される */
+.st-mon-boss,
+.st-mon-far {
+  animation: q-fade 0.6s ease-in-out both;
+}
+/* 勝利直後だけは、すでに同じ場所に立っているぬしを消さない */
+:where(.st[data-scene="won"]) .st-mon-boss {
+  animation: none;
 }
 .st-mon-joined {
   bottom: 54%;
@@ -504,6 +501,10 @@
   animation:
     st-ch-crouch 0.35s ease-out forwards,
     st-ch-lunge 0.28s 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2) forwards;
+}
+.st-ch-return {
+  /* 飛ばして初めて姿が見えるときは、身をかがめる間に現れる */
+  animation: q-fade 0.35s ease-out both;
 }
 @keyframes st-ch-crouch {
   to {

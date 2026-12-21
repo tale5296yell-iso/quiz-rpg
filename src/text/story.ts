@@ -117,7 +117,7 @@ export type StoryArt =
   | 'observatoryDome'
   /**
    * 9章：読書台の上に開いた古い革表紙の日誌（story-library-journal。左ページに きのこの子と森の丸い子の鉛筆の写生、
-   * 右ページに読めない手書きの線。人と手は描かない）。ショカンの立ち絵を重ねる（M28）
+   * 右ページに読めない手書きの線。人と手は描かない）。ショカンの立ち絵は重ねない（M28）
    */
   | 'libraryJournal'
   /** 9章：日誌の最後のページ（story-library-journal-last。赤ちゃんの寝顔の写生と、横に大きな1語の読めない線。人と手は描かない。M28） */
@@ -218,7 +218,7 @@ const enters = (who: string, line: StoryLine): StoryLine => ({ ...line, enters: 
 const unseen = (line: StoryLine): StoryLine => ({ ...line, unseen: true })
 /** この窓から、絵の寄る所を替える */
 const at = (view: StoryView, line: StoryLine): StoryLine => ({ ...line, view })
-/** 9章：この窓は、日誌の1枚絵の上（ショカンの立ち絵を重ねる） */
+/** 9章：この窓は、日誌の1枚絵の上（ショカンの立ち絵は重ねない） */
 const journal = (line: StoryLine): StoryLine => ({ ...line, art: 'libraryJournal' })
 
 /** プロローグ。絵と、暗い画面の文を、出す順に並べる */
@@ -4290,7 +4290,7 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
       n(
         'ショカンは {棚|たな}から {古|ふる}い {日誌|にっし}を {一冊|いっさつ} {取|と}り{出|だ}して、{小|ちい}さな {読書台|どくしょだい}の {上|うえ}に {開|ひら}いた。',
       ),
-      // 日誌の1枚絵（窓ごとの絵。ショカンの立ち絵を重ねる）。日誌の文は、いそが読む文として地の文で見せる
+      // 日誌の1枚絵（窓ごとの絵。ショカンの立ち絵は重ねない）。日誌の文は、いそが読む文として地の文で見せる
       journal(
         n(
           '{使|つか}い{込|こ}んだ {革|かわ}の {表紙|ひょうし}。ページの {端|はし}が、{少|すこ}し {波打|なみう}って いる。',
@@ -4527,7 +4527,7 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
         // 手紙を閉じた後、文のない間
         still: 1500,
         lines: [
-          // ショカンは部屋に残っている（手紙を読む間も立っている）
+          // 部屋に残っていたショカンが、手紙を閉じた後の間から見える
           rest(1000, enters('shokan', iso('……{笑|わら}わないよ。'))),
           n('いそは、{短|みじか}い {一行|いちぎょう}を、{指|ゆび}で そっと なぞった。'),
           iso(

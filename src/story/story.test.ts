@@ -333,7 +333,23 @@ describe('道に立っているモンスター（onStage）', () => {
       'hasamin',
     ])
   })
-  it('手紙を開く前から閉じた後の間まで、部屋に残ったショカンだけが立ち続ける', () => {
+  it('途中で飛ばしても、どの章も初対面の最後の窓でぬしと勝負を始められる', () => {
+    for (const areaId of Object.keys(STORY_CHAPTERS)) {
+      const steps = sceneSteps({ kind: 'boss', areaId, first: true })
+      expect(onStage(steps, steps.length - 1), areaId).not.toBeNull()
+    }
+  })
+  it('日誌のアップでは、話している間も無言の間もショカンを映さず、部屋に戻ると再び映す', () => {
+    const steps = sceneSteps({ kind: 'boss', areaId: 'library', first: true })
+    const journal = steps.map((s) => s.kind !== 'card' && s.art === 'libraryJournal')
+    const start = journal.indexOf(true)
+    const end = journal.lastIndexOf(true)
+    expect(start).toBeGreaterThan(0)
+    expect(onStage(steps, start - 1)).toBe('shokan')
+    for (let i = start; i <= end; i++) expect(onStage(steps, i)).toBeNull()
+    expect(onStage(steps, end + 1)).toBe('shokan')
+  })
+  it('手紙を閉じた後の間に、部屋に残ったショカンだけが再び現れる', () => {
     for (const [areaId, who] of [
       ['library', 'shokan'],
       ['observatory', null],
@@ -342,7 +358,7 @@ describe('道に立っているモンスター（onStage）', () => {
       const letter = steps.findIndex((s) => s.kind === 'letter')
       expect(steps[letter + 1]).toMatchObject({ kind: 'still', veil: null })
       for (let i = letter - 1; i <= letter + 2; i++) {
-        expect(onStage(steps, i), `${areaId} の ${i + 1}窓目`).toBe(who)
+        expect(onStage(steps, i), `${areaId} の ${i + 1}窓目`).toBe(i === letter ? null : who)
       }
     }
   })
@@ -626,7 +642,7 @@ describe('立ち絵を離して置く（standsFar。M27・M28）', () => {
     } as const
     expect(standsFar(still)).toBe(true)
     expect(standsFar({ ...still, art: 'observatoryBox' })).toBe(false)
-    expect(standsFar({ ...still, art: 'libraryJournal' })).toBe(true)
+    expect(standsFar({ ...still, art: 'libraryJournal' })).toBe(false)
     expect(standsFar({ ...still, art: 'libraryLair' })).toBe(false)
     expect(standsFar({ ...still, art: null })).toBe(false)
     expect(standsFar(undefined)).toBe(false)

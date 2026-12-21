@@ -201,6 +201,7 @@ export function BattleScene({
         ) : null}
         <MonsterArt
           key={look.key}
+          placement="battle"
           art={view.monster.art}
           catalog={catalog}
           label={toPlainText(view.monster.name)}

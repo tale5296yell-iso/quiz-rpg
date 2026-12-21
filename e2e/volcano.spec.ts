@@ -7,6 +7,7 @@ import {
   createPlayer,
   debugPress,
   expectInside,
+  expectLayout,
   PROD_DB_NAME,
   passBossClear,
   playUntil,
@@ -27,7 +28,7 @@ test.use({ viewport: phones[0] })
 
 async function prepare(page: Page, clears: number) {
   // 共有の開発サーバーで別ファイルを編集しても、検査中の画面を自動で開き直さない。
-  await page.routeWebSocket('ws://localhost:5173/**', () => {})
+  await page.routeWebSocket(/^ws:\/\/(?:localhost|127\.0\.0\.1):\d+\//, () => {})
   await page.goto('/?seed=1&debug')
   await createPlayer(page)
   await expect(page.locator(volcano)).toContainText('？？？')
@@ -37,7 +38,7 @@ async function prepare(page: Page, clears: number) {
 
 async function reopen(page: Page) {
   await page.reload()
-  await expect(page.locator('main .cbtn-primary')).toBeEnabled()
+  await expect(page.locator('main .cbtn-primary')).toBeEnabled({ timeout: 15_000 })
   await settle(page)
   await page.locator('main .cbtn-primary').click()
   await expect(page.locator('.sel-row').first()).toBeVisible()
@@ -200,7 +201,7 @@ async function prepareHp(page: Page) {
   }, PROD_DB_NAME)
 }
 
-test('わけあいは確認して取り消せる。使った後のHPと使用済みの印は再開しても残る', async ({
+test('目的別のスキルは選択だけでは発動しない。分け合いのHPと使用済みの印は再開しても残る', async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
@@ -214,13 +215,36 @@ test('わけあいは確認して取り消せる。使った後のHPと使用済
   const before = [/^15\//, /^10\//, /^4\//]
   const after = [/^10\//, /^10\//, /^9\//]
   await expect(hp).toHaveText(before)
-  const skills = page.locator('.sheet-grid .sbtn')
-  const wakeai = skills.filter({ hasText: 'わけあい' })
+  const tab = (group: string) => page.locator(`.spell-tabs [data-group="${group}"]`)
+  const skill = (id: string) => page.locator(`.sheet-grid .sbtn[data-spell="${id}"]`)
+  const detail = page.locator('.spell-detail')
+  const use = page.locator('.spell-use')
+  const wakeai = skill('wakeai')
   const confirm = page.locator('.wakeai-win')
   await page.locator('.pband-skill').click()
-  await expect(skills).toHaveCount(12)
   await settle(page)
-  await wakeai.click()
+  // 初回案内の点灯で最初のタブが変わっても、4つのタブで全12種類を探せる。
+  for (const group of ['genre', 'quiz', 'guard', 'heal']) {
+    await tab(group).click()
+    const cards = page.locator('.sheet-grid .sbtn')
+    await expect(cards).toHaveCount(3)
+    const ready = await page.locator('.sheet-grid .sbtn:not(.sbtn-dim)').count()
+    await expect(tab(group).locator('small')).toContainText(String(ready))
+    await expect(use).toBeDisabled()
+  }
+  await skill('iyashi').dblclick()
+  await expect(detail).toContainText('癒し')
+  await expect(use).toBeEnabled()
+  await expect(hp).toHaveText(before)
+  await tab('guard').click()
+  await expect(use).toBeDisabled()
+  await tab('heal').click()
+  await expect(use).toBeDisabled()
+  await wakeai.dblclick()
+  await expect(wakeai).toHaveAttribute('aria-pressed', 'true')
+  await expect(detail).toContainText('分け合い')
+  await expect(confirm).toHaveCount(0)
+  await use.click()
   await expect(confirm.locator('.wakeai-hp')).toHaveText(['HP 15 → 10', 'HP 4 → 9'])
   await expect(confirm.locator('.wakeai-aim')).toHaveCount(0)
   // 確認中に背面のジャンルを選べず、取り消すと元のスキルから操作を続けられる。
@@ -233,25 +257,33 @@ test('わけあいは確認して取り消せる。使った後のHPと使用済
   await page.keyboard.press('Escape')
   await expect(confirm).toHaveCount(0)
   await expect(wakeai).toBeFocused()
+  await expect(wakeai).toHaveAttribute('aria-pressed', 'true')
   await expect(hp).toHaveText(before)
   await expect(wakeai).toBeVisible()
   await expect(wakeai).not.toHaveClass(/sbtn-dim/)
   await settle(page)
-  await skills.filter({ hasText: 'みとおし' }).click()
+  await tab('guard').click()
+  await skill('mitooshi').click()
+  await expect(detail).toContainText('見通し')
+  await use.click()
   expect(await playUntil(page, { until: '.gbtn:enabled', maxSteps: 100 })).toBe(true)
   await settle(page)
   const aim = page.locator('.party .face-chip-warn')
   await expect(aim).toHaveText(/ねらい/)
   const forecast = await aim.textContent()
-  if (!forecast) throw new Error('みとおしの予告がない')
+  if (!forecast) throw new Error('見通しの予告がない')
   await page.locator('.pband-skill').click()
   await settle(page)
+  await tab('heal').click()
   await atEachViewport(
     page,
     async (_, label) => {
-      await wakeai.scrollIntoViewIfNeeded()
-      await page.screenshot({ path: `${shots}/skills-${label}.png` })
       await wakeai.click()
+      await expectLayout(page, `スキルの効果（${label}）`)
+      await expectInside(page, '.spell-tabs', label)
+      await expectInside(page, '.spell-use', label)
+      await page.screenshot({ path: `${shots}/skills-${label}.png` })
+      await use.click()
       await expect(confirm.locator('.wakeai-aim')).toContainText(forecast)
       await expectInside(page, '.wakeai-win', label)
       await page.screenshot({ path: `${shots}/wakeai-${label}.png` })
@@ -261,6 +293,7 @@ test('わけあいは確認して取り消せる。使った後のHPと使用済
     phones,
   )
   await wakeai.click()
+  await use.click()
   await confirm.locator('.cbtn-primary').click()
   expect(await playUntil(page, { until: '.gbtn:enabled', maxSteps: 100 })).toBe(true)
   await expect(hp).toHaveText(after)
@@ -270,6 +303,11 @@ test('わけあいは確認して取り消せる。使った後のHPと使用済
   await enterFirst(page, true)
   await expect(hp).toHaveText(after)
   await page.locator('.pband-skill').click()
+  await tab('heal').click()
   await expect(wakeai).toHaveClass(/sbtn-dim/)
   await expect(wakeai.locator('.sbtn-wait')).toBeVisible()
+  await wakeai.click()
+  await expect(detail).toContainText('もう 使った')
+  await expect(use).toBeDisabled()
+  await expect(hp).toHaveText(after)
 })

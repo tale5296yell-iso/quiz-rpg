@@ -76,6 +76,7 @@ export function BattleScreen(props: PlayProps) {
     readonly seq: number
     readonly index: number | null
   } | null>(null)
+  const [returnSpell, setReturnSpell] = useState<SpellId | null>(null)
   const [wakeaiSeq, setWakeaiSeq] = useState<number | null>(null)
   const seq = save.eventSeq
   const playing = cue !== null
@@ -327,6 +328,7 @@ export function BattleScreen(props: PlayProps) {
             boss={isBoss}
             spellsGlow={highlight === 'spells'}
             onSpells={guard(() => {
+              setReturnSpell(null)
               setMemberOpen(null)
               dispatch({ type: 'spellMenu', open: !state.spellMenuOpen, now: Date.now() })
             })}
@@ -357,6 +359,7 @@ export function BattleScreen(props: PlayProps) {
                   mode={mode}
                   boss={isBoss}
                   glow={glowSpell}
+                  returnSpell={returnSpell}
                   onCast={(spell) => {
                     if (spell === 'koutai') return guard(() => setKoutaiOpen({ seq, out: null }))
                     if (spell === 'erabiboshi')
@@ -472,6 +475,7 @@ export function BattleScreen(props: PlayProps) {
           view={wakeai}
           mode={mode}
           onClose={guard(() => {
+            setReturnSpell('wakeai')
             setWakeaiSeq(null)
             requestAnimationFrame(() => {
               document.querySelector<HTMLButtonElement>('.sbtn[data-spell="wakeai"]')?.focus()
@@ -509,7 +513,10 @@ export function BattleScreen(props: PlayProps) {
               { silent: true },
             )()
           }
-          onClose={guard(() => setKoutaiOpen(null))}
+          onClose={guard(() => {
+            setReturnSpell('koutai')
+            setKoutaiOpen(null)
+          })}
         />
       ) : null}
       {erabi !== null ? (
@@ -533,7 +540,10 @@ export function BattleScreen(props: PlayProps) {
               { silent: true },
             )()
           }
-          onClose={guard(() => setErabiOpen(null))}
+          onClose={guard(() => {
+            setReturnSpell('erabiboshi')
+            setErabiOpen(null)
+          })}
         />
       ) : null}
       <span className="sr-only" role="status" aria-atomic="true">

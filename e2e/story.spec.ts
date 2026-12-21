@@ -300,3 +300,21 @@ test('図書館の章の終わりで手紙に飛ばしても、ショカンの�
     .toBe(true)
   await expect.poll(opacity).toBe(1)
 })
+
+test('物語の一覧でも、火山の再挑戦・再訪にゴウエンと闘技場が出る', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/?story')
+  await page.getByRole('button', { name: /火山/ }).click()
+  for (const label of [/負けて もう一度/, /勝った後に また来た/]) {
+    await page.getByRole('button', { name: label }).click()
+    const boss = page.locator('.st[data-scene="boss"]')
+    await expect(boss.locator('.st-page-art')).toHaveAttribute('src', /volcano-lair-/)
+    await expect(boss.locator('.st-mon-boss .monster-art')).toHaveAttribute(
+      'aria-label',
+      'ゴウエン',
+    )
+    await page.waitForTimeout(GUARD_MS)
+    await page.locator('.st-tap').click()
+    await expect(boss).toHaveCount(0)
+  }
+})

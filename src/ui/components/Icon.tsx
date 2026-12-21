@@ -151,6 +151,7 @@ export type IconName =
   | 'pickStar'
   /** みとおし（いそ の スキル。のぞいた先に 向かう 矢印。M28） */
   | 'foresee'
+  | 'shareHp'
 
 const ICONS: Readonly<Record<IconName, { readonly viewBox: string; readonly body: ReactNode }>> = {
   home: {
@@ -468,6 +469,18 @@ const ICONS: Readonly<Record<IconName, { readonly viewBox: string; readonly body
         strokeWidth="1.8"
         strokeLinejoin="round"
       />
+    ),
+  },
+  shareHp: {
+    viewBox: '0 0 24 24',
+    body: (
+      <g>
+        <path d="M8 15C5 13 1 10 1 6a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 4-4 7-7 9Z" fill="#ff917e" />
+        <path
+          d="M18 22c-2-1-5-4-5-7a2.8 2.8 0 0 1 5-1.6 2.8 2.8 0 0 1 5 1.6c0 3-3 6-5 7Z"
+          fill="#7ee08a"
+        />
+      </g>
     ),
   },
   foresee: {

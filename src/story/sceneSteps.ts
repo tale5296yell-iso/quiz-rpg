@@ -215,6 +215,8 @@ const FLOOR_ARTS: ReadonlySet<StoryArt> = new Set([
   'observatoryDome',
   // 日誌の見開きには、話しているときもショカンの立ち絵を重ねない
   'libraryLair',
+  // 10章は石橋の上だけ。岩の印に寄る間は、立ち絵を重ねない。
+  'volcanoBridge',
 ])
 /** 立ち絵を出せる背景か（道・ぬしの部屋、床のある1枚絵） */
 const hasFloor = (art: StoryArt | null): boolean => art === null || FLOOR_ARTS.has(art)

@@ -24,7 +24,7 @@ import { MonsterFace } from '../../components/MonsterFace.tsx'
 import { Ruby } from '../../components/Ruby.tsx'
 import { Window } from '../../components/Window.tsx'
 import type { Cue } from '../../effects/timeline.ts'
-import type { MemberView } from '../../view/battleView.ts'
+import { aimLabel, type BattleView, type MemberView } from '../../view/battleView.ts'
 
 type RowProps = {
   readonly members: readonly MemberView[]
@@ -36,11 +36,7 @@ type RowProps = {
   /** 次の敵の番は全体攻撃（かばう している子の札を「まとめて」にする。いその指摘 2026-12-11） */
   readonly sweepComing: boolean
   /** みとおし で見た、次に ねらわれる子とダメージの幅（M28。答えるまで札に残す。再生中は null） */
-  readonly foreseen: {
-    readonly targetIds: readonly string[]
-    readonly low: number
-    readonly high: number
-  } | null
+  readonly foreseen: BattleView['foreseen']
 }
 
 /** 顔の札の文（ふりがな記法つき） */
@@ -94,19 +90,9 @@ export function PartyRow({
               ? 'face-jump-big'
               : 'face-jump'
             : ''
-        // みとおし の予告（M28）：ねらわれる子の札を「ねらい ○〜○」にする。かばう・ふんばり などの札より後ろ（それらが答え）
-        const aimed =
-          !fainted &&
-          foreseen !== null &&
-          foreseen.targetIds.includes(m.id) &&
-          m.state !== 'covering'
-        // 札の文が「ねらい」になるときだけ、警告の色にする（色だけで示さない）
-        const showAim = aimed && m.state !== 'enduring'
-        const chip = fainted
-          ? say(BATTLE.faintedLabel)
-          : showAim
-            ? say(BATTLE.foreseenLabel, { low: foreseen.low, high: foreseen.high })
-            : chipText(m, wait, sweepComing)
+        const aim = fainted ? null : aimLabel(m, foreseen)
+        const showAim = aim !== null
+        const chip = fainted ? say(BATTLE.faintedLabel) : (aim ?? chipText(m, wait, sweepComing))
         // 知恵比べで仲間に なった瞬間：帯に ぽんと入る（M19 の D9）
         const joining = cue?.kind === 'joined'
         const ready = !fainted && m.need > 0 && wait === 0

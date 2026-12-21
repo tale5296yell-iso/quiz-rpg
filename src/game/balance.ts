@@ -93,6 +93,8 @@ export type CompanionSkillsBalance = {
   readonly openBook: SkillCooldown & { readonly starBoost: number }
   /** なんどでも（クマゴン）：次の正解 × power。まちがえても消えず、正解するまで残る */
   readonly persistDouble: SkillCooldown & { readonly power: number }
+  /** ほんき（ゴウエン）：次の1問に正解すると × power。誤答でも消える */
+  readonly honki: SkillCooldown & { readonly power: number }
   /** みちしお（エイゴン）：候補の1つを得意のジャンルにし、その★を ＋starBoost */
   readonly favoriteStar: SkillCooldown & { readonly starBoost: number }
   /** ちえのおしえ（シシオウ）：ほかの仲間の クールタイムを 0 に（戻す技を持つ子には効かない） */
@@ -456,6 +458,7 @@ export const BALANCE = {
       // ひらくほん（ショカン。M28 の D3。仮）
       openBook: { cooldown: 6, evolvedCooldown: 5, starBoost: 1 },
       persistDouble: { cooldown: 6, evolvedCooldown: 5, power: 2 },
+      honki: { cooldown: 6, evolvedCooldown: 5, power: 3 },
       favoriteStar: { cooldown: 6, evolvedCooldown: 5, starBoost: 1 },
       resetAllies: { cooldown: 6, evolvedCooldown: 5 },
       // 仮（M23。本当に使うのはエリア5から。M24 の sim と いそが触って決める）
@@ -547,6 +550,7 @@ export const BALANCE = {
       quickRead: 'cooldown',
       cover: 'cooldown',
       persistDouble: 'cooldown',
+      honki: 'cooldown',
       favoriteStar: 'cooldown',
       resetAllies: 'cooldown',
       harvest: 'cooldown',
@@ -591,6 +595,8 @@ export const BALANCE = {
     erabiboshi: { cooldown: 6, learnAfterClears: 8 },
     // みとおし（M28 の D4・Q1）：敵の次の番（ねらう仲間とダメージの幅）を先に見せる。ショカンに勝って覚える
     mitooshi: { cooldown: 5, learnAfterClears: 9 },
+    // わけあい（M29）：HPを移す。こうたいと別に1ステージ1回
+    wakeai: { cooldown: 1, learnAfterClears: 10, perStage: true },
   },
   relief: {
     suggestRelaxedAfterLosses: 2,

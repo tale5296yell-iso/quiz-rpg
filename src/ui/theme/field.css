@@ -786,6 +786,15 @@
   border-image-width: 32px 11px 35px;
   padding: 22px 34px 20px;
 }
+/* 火山の谷（窓の絵 1200×584：上 144・左右 48・下 114）。地図と同じ切り方を幅 280px に合わせる */
+.fw-stage-card.fw-card-art.at-volcano {
+  --at-title: #fff2e1;
+  --at-accent: #ffbd79;
+  min-height: 112px;
+  border-image-slice: 24.66% 4% 19.52% 4% fill;
+  border-image-width: 34px 11px 27px;
+  padding: 22px 40px 16px;
+}
 /* ボスのステージは名前を赤みに */
 .fw-card-art.fw-stage-card-boss .fw-stage-card-name {
   color: #ffc2b0;

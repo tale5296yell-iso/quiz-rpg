@@ -116,6 +116,7 @@ export function Scene({
   seenArt,
   onArt,
   star = SAMPLE_STAR,
+  gallery = false,
   onDone,
 }: StorySceneProps) {
   const reduced = useReducedMotion()
@@ -124,7 +125,9 @@ export function Scene({
   // 戦闘の画面の上に窓だけを重ねるのは、知恵比べと、ぬしの前の2回目から（1窓）。
   // ぬしと初めて話すときは、ぬしの部屋だけを見せる（いその決定 2026-12-14。どの ぬしも）
   const meeting = scene.kind === 'boss' && scene.first
-  const over = scene.kind === 'tutorial' || (scene.kind === 'boss' && !scene.first)
+  // 一覧で再戦の一言を読むときは、戦闘画面の代わりに部屋と立ち絵を出す。
+  const showBoss = meeting || (gallery && scene.kind === 'boss')
+  const over = scene.kind === 'tutorial' || (scene.kind === 'boss' && !showBoss)
   const [shown, setShown] = useState<Shown>(() => {
     const index = seenArt === undefined ? 0 : resumeIndex(steps, seenArt)
     const first = meeting
@@ -370,7 +373,7 @@ export function Scene({
   const pictureIndex = backForChallenge ? steps.length - 1 : index
   const actor = backForChallenge ? onStage(steps, pictureIndex) : stage
   const standing = actor === null ? undefined : monsterOf(actor, ctx)
-  const fadeIn = !reduced && (meeting || scene.kind === 'ending')
+  const fadeIn = !reduced && (showBoss || scene.kind === 'ending')
   const parting = leaving && scene.kind !== 'prologue'
   // 仲間になったばかりの子は、戦闘の画面ではもう仲間の帯へ移っている。会話の間は、相手のいた所に立たせておく
   const joined = scene.kind === 'tutorial' && scene.part === 'after'
@@ -431,7 +434,7 @@ export function Scene({
           <div
             key={standing.id}
             data-art={artOf(steps[pictureIndex])}
-            className={`st-mon ${joined ? 'st-mon-joined' : standsFar(steps[pictureIndex]) ? 'st-mon-far' : meeting || scene.kind === 'won' || scene.kind === 'ending' ? 'st-mon-boss' : stage === COMPANION ? 'st-mon-with' : ''} ${light === null ? '' : `st-tint-${light}`} ${FLOATING[standing.baseId] ?? ''}`}
+            className={`st-mon ${joined ? 'st-mon-joined' : standsFar(steps[pictureIndex]) ? 'st-mon-far' : showBoss || scene.kind === 'won' || scene.kind === 'ending' ? 'st-mon-boss' : stage === COMPANION ? 'st-mon-with' : ''} ${light === null ? '' : `st-tint-${light}`} ${FLOATING[standing.baseId] ?? ''}`}
           >
             <div
               className={[

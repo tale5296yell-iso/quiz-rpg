@@ -897,6 +897,7 @@ export function newSpellCriteria(all: readonly Ran[]): string[] {
     'factory',
     'observatory',
     'library',
+    'volcano',
   ] as const) {
     const a = judged(area, 'mid')
     const b = ref(area, REF.noCharge, 'mid')

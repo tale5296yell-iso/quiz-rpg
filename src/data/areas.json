@@ -1485,5 +1485,236 @@
       "boss": "library-lair",
       "sheet": "sheet-library"
     }
+  },
+  {
+    "id": "volcano",
+    "order": 10,
+    "name": "{火山|かざん}の{谷|たに}",
+    "theme": [
+      "rika",
+      "chiri"
+    ],
+    "stages": [
+      {
+        "name": "{湯|ゆ}けむりの{谷口|たにぐち}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "hiimori-volcano",
+          "hinotoge-volcano",
+          "kurozuno-volcano",
+          "gotsutokage-volcano"
+        ],
+        "fields": ["volcano-field-1"],
+        "guide": {
+          "relaxed": 25,
+          "normal": 26,
+          "challenge": 27
+        },
+        "missions": [
+          {
+            "kind": "weakness",
+            "count": 1
+          },
+          {
+            "kind": "combo",
+            "combo": 5
+          },
+          {
+            "kind": "keepHp"
+          }
+        ]
+      },
+      {
+        "name": "{溶岩|ようがん}の{小道|こみち}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "hinotoge-volcano",
+          "kurozuno-volcano",
+          "gotsutokage-volcano",
+          "hibayabusa-volcano"
+        ],
+        "fields": ["volcano-field-2"],
+        "guide": {
+          "relaxed": 26,
+          "normal": 26,
+          "challenge": 27
+        },
+        "missions": [
+          {
+            "kind": "variety",
+            "count": 6
+          },
+          {
+            "kind": "stars",
+            "stars": 2,
+            "count": 3
+          },
+          {
+            "kind": "skill",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "name": "{黒岩|くろいわ}の{曲|ま}がり{角|かど}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "kurozuno-volcano",
+          "gotsutokage-volcano",
+          "hibayabusa-volcano",
+          "yoroiwani-volcano"
+        ],
+        "fields": ["volcano-field-2"],
+        "guide": {
+          "relaxed": 26,
+          "normal": 26,
+          "challenge": 27
+        },
+        "missions": [
+          {
+            "kind": "combo",
+            "combo": 3
+          },
+          {
+            "kind": "weakness",
+            "count": 2
+          },
+          {
+            "kind": "quick",
+            "questions": 22
+          }
+        ]
+      },
+      {
+        "name": "{石橋|いしばし}のたもと",
+        "zakoCount": 4,
+        "monsterIds": [
+          "gotsutokage-volcano",
+          "hibayabusa-volcano",
+          "yoroiwani-volcano",
+          "hinokiba-volcano"
+        ],
+        "fields": ["volcano-field-3"],
+        "guide": {
+          "relaxed": 26,
+          "normal": 26,
+          "challenge": 27
+        },
+        "missions": [
+          {
+            "kind": "keepHp"
+          },
+          {
+            "kind": "skill",
+            "count": 2
+          },
+          {
+            "kind": "variety",
+            "count": 7
+          }
+        ]
+      },
+      {
+        "name": "{岩柱|いわばしら}の{石橋|いしばし}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "hibayabusa-volcano",
+          "yoroiwani-volcano",
+          "hinokiba-volcano",
+          "magutora-volcano"
+        ],
+        "fields": ["volcano-field-3"],
+        "guide": {
+          "relaxed": 26,
+          "normal": 27,
+          "challenge": 27
+        },
+        "missions": [
+          {
+            "kind": "stars",
+            "stars": 3,
+            "count": 2
+          },
+          {
+            "kind": "quick",
+            "questions": 27
+          },
+          {
+            "kind": "combo",
+            "combo": 4
+          }
+        ]
+      },
+      {
+        "name": "たいまつの{坂|さか}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "gotsutokage-volcano",
+          "yoroiwani-volcano",
+          "hinokiba-volcano",
+          "magutora-volcano"
+        ],
+        "fields": ["volcano-field-4"],
+        "guide": {
+          "relaxed": 26,
+          "normal": 27,
+          "challenge": 28
+        },
+        "missions": [
+          {
+            "kind": "weakness",
+            "count": 3
+          },
+          {
+            "kind": "variety",
+            "count": 5
+          },
+          {
+            "kind": "keepHp"
+          }
+        ]
+      },
+      {
+        "name": "{火口|かこう}の{闘技場|とうぎじょう}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "yoroiwani-volcano",
+          "hinokiba-volcano",
+          "magutora-volcano",
+          "kazandon-volcano"
+        ],
+        "fields": ["volcano-field-4"],
+        "guide": {
+          "relaxed": 27,
+          "normal": 27,
+          "challenge": 28
+        },
+        "missions": [
+          {
+            "kind": "skill",
+            "count": 2
+          },
+          {
+            "kind": "weakness",
+            "count": 3
+          },
+          {
+            "kind": "combo",
+            "combo": 6
+          }
+        ]
+      }
+    ],
+    "bossId": "gouen-volcano",
+    "rareMonsterId": "honoodori-volcano",
+    "trainingMonsterIds": [
+      "training1-volcano",
+      "training2-volcano",
+      "training3-volcano"
+    ],
+    "art": {
+      "boss": "volcano-lair",
+      "sheet": "sheet-volcano"
+    }
   }
 ]

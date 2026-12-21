@@ -14,6 +14,8 @@ export type StoryGuard = (fn: () => void, options?: GuardOptions) => () => void
 
 export type StorySceneProps = {
   readonly scene: StoryScene
+  /** 物語の一覧には、会話の下に重ねる戦闘画面がない */
+  readonly gallery?: boolean
   readonly ctx: GameContext
   readonly mode: DisplayMode
   readonly guard: StoryGuard

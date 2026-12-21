@@ -145,6 +145,43 @@ class ScopePlan(unittest.TestCase):
             finally:
                 os.chdir(old)
 
+    def test_全体担当には小さな分野と削除も含めて変更前後を渡す(self):
+        def git(*args):
+            return subprocess.check_output(["git", *args])
+        with tempfile.TemporaryDirectory() as tmp:
+            old = os.getcwd()
+            try:
+                os.chdir(tmp)
+                git("init", "-q")
+                git("config", "user.name", "test")
+                git("config", "user.email", "test@example.invalid")
+                Path("src").mkdir()
+                Path("src/old.ts").write_text("削除前")
+                git("add", ".")
+                git("commit", "-qm", "基点")
+                Path("src/old.ts").unlink()
+                Path("src/save.ts").write_text("保存")
+                Path("src/story.ts").write_text("変更後\n" * 300)
+                git("add", "-A")
+                git("commit", "-qm", "変更")
+                base, head = [git("rev-parse", rev).decode().strip() for rev in ("HEAD^", "HEAD")]
+                files = {"src/old.ts": {"status": "removed"}, "src/story.ts": {"changes": 300},
+                         "src/save.ts": {"changes": 1}}
+                groups = plan(files)
+                task, tools = prompt("overall", groups, base, head, files)
+                self.assertEqual(tools, "Read,Glob,Grep,")
+                self.assertIn("各分野で少なくとも1つ", task)
+                self.assertNotIn("削除前", task)
+                pages = re.findall(r"\.review-pages-[\w-]+/\d+\.txt", task)
+                self.assertEqual(b"".join(Path(p).read_bytes() for p in pages), b"".join(
+                    git("diff", "--full-index", base+"..."+head, "--", *names)
+                    for names in groups.values() if names))
+                files["src/missing.ts"] = {}
+                with self.assertRaises(ValueError):
+                    prompt("overall", plan(files), base, head, files)
+            finally:
+                os.chdir(old)
+
     def test_不正な版やパスでは依頼を作らない(self):
         with self.assertRaises(ValueError):
             prompt("ui", self.groups, BASE, HEAD + "\n")

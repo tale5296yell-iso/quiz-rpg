@@ -39,13 +39,13 @@ test('1回開いた後は、電波を切っても遊び始められる', async (
 
 /** 先に保存しない背景（scripts/lib/pwa-files.ts の DEFERRED_BACKDROP_URL と同じ形） */
 const DEFERRED =
-  /\/assets\/(?:cave|ruins|fruit|snow|festival|factory|observatory)-(?:battle|lair|field-\d+)-[\w-]+\.webp$/
+  /\/assets\/(?:cave|ruins|fruit|snow|festival|factory|observatory|library|volcano)-(?:battle|lair|field-\d+)-[\w-]+\.webp$/
 /** 外した背景をしまうキャッシュ（AREA_BACKDROPS_CACHE） */
 const AREA_CACHE = 'area-backdrops'
 /** 外したモンスターの絵をしまうキャッシュ（AREA_MONSTERS_CACHE） */
 const MONSTER_CACHE = 'area-monsters'
-/** 森より後のぬしの絵（先に保存しない物の例。洞窟のエイゴン・遺跡のシシオウ・果物の島のカバロン） */
-const LATER_BOSS = /\/assets\/(?:eigon|shishiou|kabaron)-[\w-]{8}\.webp$/
+/** 森より後のぬしの絵（先に保存しない物の例。洞窟のエイゴン・遺跡のシシオウ・果物の島のカバロン・火山の谷のゴウエン） */
+const LATER_BOSS = /\/assets\/(?:eigon|shishiou|kabaron|gouen|gouen-blink)-[\w-]{8}\.webp$/
 
 /** 先に保存のキャッシュ（workbox-precache-…）と area-backdrops・area-monsters の URL（パスだけ） */
 async function cachedPaths(
@@ -91,6 +91,34 @@ async function continuePlayer(page: Page): Promise<void> {
   await closeSheets(page)
 }
 
+/** 本番ビルドには開発用パネルがないので、テスト用プレイヤーの進行だけを変える */
+async function setCleared(page: Page, ids: string[]): Promise<void> {
+  await page.evaluate(
+    async ({ dbName, ids }) => {
+      const db = await new Promise<IDBDatabase>((resolve, reject) => {
+        const req = indexedDB.open(dbName)
+        req.onsuccess = () => resolve(req.result)
+        req.onerror = () => reject(req.error)
+      })
+      await new Promise<void>((resolve, reject) => {
+        const tx = db.transaction('saves', 'readwrite')
+        const store = tx.objectStore('saves')
+        const all = store.getAll()
+        all.onsuccess = () => {
+          for (const save of all.result) {
+            save.progress.clearedAreaIds = ids
+            store.put(save)
+          }
+        }
+        tx.oncomplete = () => resolve()
+        tx.onerror = () => reject(tx.error)
+      })
+      db.close()
+    },
+    { dbName: PROD_DB_NAME, ids },
+  )
+}
+
 /** 地図 → 遺跡のステージ一覧 */
 async function openRuins(page: Page): Promise<void> {
   await page.locator('[data-spot="ruins"]').click()
@@ -125,6 +153,10 @@ test('森より後のエリアの背景は先に保存せず、行けるよう�
     first.precache.some((p) => /\/assets\/sheet-cave-/.test(p)),
     '洞窟の窓の絵',
   ).toBe(true)
+  expect(
+    first.precache.some((p) => p.includes('/assets/sheet-volcano-')),
+    '火山の窓の絵',
+  ).toBe(true)
   // 森より後のモンスターの絵も先に保存に無い。森の子（キノコン）・修行の子は入っている（案B）
   expect(
     first.precache.filter((p) => LATER_BOSS.test(p)),
@@ -141,27 +173,7 @@ test('森より後のエリアの背景は先に保存せず、行けるよう�
 
   // プレイヤーを作り、森と洞窟をクリアしたことにする（洞窟・遺跡が行ける。本番のビルドには開発用パネルが無いので、保存を直す）
   await createPlayer(page)
-  await page.evaluate(async (dbName) => {
-    const db = await new Promise<IDBDatabase>((resolve, reject) => {
-      const req = indexedDB.open(dbName)
-      req.onsuccess = () => resolve(req.result)
-      req.onerror = () => reject(req.error)
-    })
-    await new Promise<void>((resolve, reject) => {
-      const tx = db.transaction('saves', 'readwrite')
-      const store = tx.objectStore('saves')
-      const all = store.getAll()
-      all.onsuccess = () => {
-        for (const save of all.result) {
-          save.progress.clearedAreaIds = ['forest', 'cave']
-          store.put(save)
-        }
-      }
-      tx.oncomplete = () => resolve()
-      tx.onerror = () => reject(tx.error)
-    })
-    db.close()
-  }, PROD_DB_NAME)
+  await setCleared(page, ['forest', 'cave'])
 
   // 電波を切って開き直す：まだ読んでいない遺跡の背景のステージ一覧を開いても、壊れた絵の印が出ない
   await context.setOffline(true)
@@ -213,6 +225,7 @@ test('森より後のエリアの背景は先に保存せず、行けるよう�
     '行けない果物の島のぬし',
   ).toBe(false)
 
+  expect((await cachedPaths(page)).monsters.some((p) => p.includes('/assets/gouen-'))).toBe(false)
   // もう一度電波を切っても、一度読んだ背景は出る
   await context.setOffline(true)
   await openRuins(page)
@@ -221,4 +234,73 @@ test('森より後のエリアの背景は先に保存せず、行けるよう�
   expect(again.broken, '一度読んだ背景は電波が無くても出る').toBe(0)
   await context.setOffline(false)
   expect(errors, 'ページの例外').toEqual([])
+})
+
+// 図書館まで遊んだ端末が、更新後に初めて火山の絵を読む。通信の復帰時は画面を移動しない。
+test('火山の道とすみか、ゴウエンは通信復帰で保存され、次の起動から電波なしでも見える', async ({
+  page,
+  context,
+}) => {
+  test.setTimeout(3 * 60_000)
+  await page.goto('/')
+  await page.evaluate(async () => {
+    await navigator.serviceWorker.ready
+  })
+  await createPlayer(page)
+  await setCleared(page, [
+    'forest',
+    'cave',
+    'ruins',
+    'fruit',
+    'snow',
+    'festival',
+    'factory',
+    'observatory',
+    'library',
+  ])
+  await context.setOffline(true)
+  await page.reload()
+  await continuePlayer(page)
+  const volcano = page.locator('[data-spot="volcano"]')
+  await expect(volcano).toContainText('火山')
+  const files = async () => {
+    const { area, monsters } = await cachedPaths(page)
+    return [
+      ...area.filter((p) => p.includes('/assets/volcano-')),
+      ...monsters.filter((p) => p.includes('/assets/gouen-')),
+    ]
+      .map((p) => p.replace(/^.*\//, '').replace(/-[\w-]{8}\.webp$/, ''))
+      .sort()
+  }
+  expect(await files()).toEqual([])
+  await context.setOffline(false)
+  await expect
+    .poll(files, { timeout: 60_000 })
+    .toEqual([
+      'gouen',
+      'gouen-blink',
+      'volcano-field-1',
+      'volcano-field-2',
+      'volcano-field-3',
+      'volcano-field-4',
+      'volcano-lair',
+    ])
+  await context.setOffline(true)
+  await page.reload()
+  await continuePlayer(page)
+  await volcano.click()
+  await expect(page.locator('.stage-screen')).toBeVisible()
+  await settle(page)
+  for (const selector of [
+    '[data-stage="0"] .stage-card-art',
+    '[data-stage="6"] .stage-card-art',
+    '.stage-card-boss-art',
+  ]) {
+    await expect
+      .poll(() => page.locator(selector).evaluate((img: HTMLImageElement) => img.naturalWidth))
+      .toBeGreaterThan(0)
+  }
+  expect((await brokenImages(page)).shown).toBe(0)
+  await page.screenshot({ path: 'test-results/pwa/offline-volcano.png' })
+  await context.setOffline(false)
 })

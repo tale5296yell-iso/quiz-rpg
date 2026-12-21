@@ -1,5 +1,5 @@
 // BGM の曲（M11 の D2・D4）。純粋なデータ。
-// 曲は Claude がこのリポジトリで新しく書いた（既存の作品の旋律・進行・伴奏の型を写していない）。
+// 曲はこのリポジトリで新しく書いた（既存の作品の旋律・進行・伴奏の型を写していない）。
 // 雰囲気は王道のファンタジー RPG（ユーザーの指示）：旅立ちのファンファーレのタイトル、行進の地図、はずむ森（道中）、
 // 速い刻みの戦闘、激しいボス、達成感のクリア。すべて 4/4 拍子。
 
@@ -17,12 +17,15 @@ export const TRACK_IDS = [
   'festival',
   'factory',
   'observatory',
+  'library',
+  'volcano',
   'battle',
   'boss',
   'clear',
   'stageClear',
   'home',
   'meet',
+  'bond',
 ] as const
 export type TrackId = (typeof TRACK_IDS)[number]
 
@@ -585,6 +588,79 @@ const OBSERVATORY: TrackDef = {
   ],
 }
 
+// ---- 魔法の図書館：静かで知的、少し不思議（ニ短調。オーボエの旋律、ピチカートの低音はページをめくる足取り、
+// チェレスタの きらめき。M28。天文台〔変ホ長調・ホルンとハープの広い響き〕と分けて、短調・木管・はじく音にした） ----
+const LIBRARY_PROG =
+  'Dm | Bb | Gm | A | Dm | F | Gm7 | A | Bb | C | Am | Dm | Gm | Bbmaj7 | Asus4 | A'
+const LIBRARY_MELODY = joinParts(
+  'A4 - - - D5 - F5 -',
+  'E5 - D5 - - - . .',
+  'Bb4 - - - D5 - G5 -',
+  'F5 - E5 - C#5 - - -',
+  'D5 - - - F5 - A5 -',
+  'G5 - F5 - C5 - - -',
+  'D5 - - - F5 - E5 -',
+  'C#5 - - - - - . .',
+  'D5 - - - F5 - Bb5 -',
+  'A5 - G5 - E5 - - -',
+  'C5 - - - E5 - A5 -',
+  'F5 - - - - - . .',
+  'G5 - - - Bb5 - A5 -',
+  'F5 - - - D5 - A4 -',
+  'D5 - - - E5 - - -',
+  'C#5 - - - - - . .',
+)
+const LIBRARY: TrackDef = {
+  bpm: 104,
+  stepsPerBar: S,
+  bars: 16,
+  fadeIn: 2.5,
+  parts: [
+    { inst: 'oboe', gain: 0.26, notes: LIBRARY_MELODY },
+    { inst: 'pizz', gain: 0.24, notes: chordPart(LIBRARY_PROG, S, '1 . 5 . 8 . 5 .', 2) },
+    { inst: 'celesta', gain: 0.08, notes: chordPart(LIBRARY_PROG, S, '. . 10 . . 12 . 10', 4) },
+    { inst: 'strings', gain: 0.1, notes: chordPart(LIBRARY_PROG, S, 'chord - - - - - - -', 3) },
+  ],
+}
+
+// ---- 火山の谷：チェロの低い刻みとティンパニで岩場を踏みしめる足取りを作る（ト短調、M29）。
+// 前半のホルンの呼びかけに、後半は高い音から答える。4小節ごとの切れ目は太鼓が次の一歩を促す ----
+const VOLCANO_PROG = 'Gm | Eb | Cm | D | Gm | Bb | F | D | Eb | F | Gm | Bb | Cm | Eb | Dsus4 | D'
+const VOLCANO_MELODY = joinParts(
+  'G4 - . D4 G4 - Bb4 -',
+  'G4 - - - . Eb4 F4 G4',
+  'C5 - . G4 Eb4 - C4 -',
+  'D4 - - - . . D4 F#4',
+  'G4 - . D4 G4 - Bb4 -',
+  'D5 - - - C5 Bb4 - -',
+  'A4 - F4 - C5 - A4 -',
+  'F#4 - - - . . . .',
+  'G5 - - - F5 Eb5 - -',
+  'C5 - . A4 C5 - F5 -',
+  'D5 - - Bb4 G4 - A4 -',
+  'Bb4 - - - . F4 G4 Bb4',
+  'C5 - . G4 C5 - Eb5 -',
+  'Bb4 - G4 - Eb4 - G4 -',
+  'A4 - - - G4 - A4 -',
+  'F#4 - - - . . D4 -',
+)
+const VOLCANO: TrackDef = {
+  bpm: 112,
+  stepsPerBar: S,
+  bars: 16,
+  parts: [
+    { inst: 'horn', gain: 0.3, notes: VOLCANO_MELODY },
+    { inst: 'cello', gain: 0.38, notes: chordPart(VOLCANO_PROG, S, '1 - . 5 8 - 5 .', 2) },
+    { inst: 'strings', gain: 0.1, notes: chordPart(VOLCANO_PROG, S, '. . chord - - - chord -', 3) },
+    { inst: 'timpani', gain: 0.32, notes: chordPart(VOLCANO_PROG, S, '1 . . . 5 . . .', 2) },
+    {
+      inst: 'drums',
+      gain: 0.26,
+      notes: repeatBar('k . h . s . h . | k . h k s . h . | k . h . s . h . | k . . k s . s s', 4),
+    },
+  ],
+}
+
 // ---- 戦闘：ザコとの戦い（ホ短調。速い刻みと金管の旋律。全エリアで共通。M11 でユーザーの指示で道中の曲と分けた） ----
 const BATTLE_PROG = 'Em | C | D | Em | Em | C | Am | B | C | D | Bm | Em | Am | C | D | B'
 const BATTLE: TrackDef = {
@@ -912,6 +988,76 @@ const MEET: TrackDef = {
   ],
 }
 
+// ---- また、勝負しよう：ぬしと勝負の後で話す間（ニ長調・76bpm）。
+// 対面で短調だった「レ・ファ・ラ」を長調に開く。笛が息を継ぐところでチェレスタが答える。
+// 後半に一度だけ短調の下属和音を挟み、お父さんの話に少し懐かしさを残す ----
+const BOND_FIRST = 'Dmaj7 | F#m7 | Gmaj7 | Asus4 A | Bm7 | F#m7 | Em7 | Asus4 A'
+const BOND_SECOND = 'Gmaj7 | D | Em7 | Bm7 | G | Gm | D | Asus4 A'
+const BOND_PROG = joinParts(BOND_FIRST, BOND_SECOND)
+const BOND: TrackDef = {
+  bpm: 76,
+  stepsPerBar: S,
+  bars: 16,
+  fadeIn: 1.2,
+  afterPrevious: true,
+  level: 0.75,
+  parts: [
+    {
+      inst: 'flute',
+      gain: 0.31,
+      notes: joinParts(
+        '. . D4 F#4 A4 - - -',
+        'C#5 - - B4 A4 - . .',
+        'B4 - A4 - F#4 - G4 -',
+        'E4 - - - . . . .',
+        '. . D4 F#4 A4 - B4 -',
+        'C#5 - E5 - C#5 - . .',
+        'B4 - - A4 G4 - E4 -',
+        'D4 - - - E4 - . .',
+        rest(2, S),
+        '. . G4 A4 B4 - D5 -',
+        'F#5 - - E5 D5 - . .',
+        'B4 - D5 - A4 - G4 -',
+        'Bb4 - - A4 G4 - . .',
+        'F#4 - A4 - D4 - - -',
+        rest(1, S),
+      ),
+    },
+    {
+      inst: 'celesta',
+      gain: 0.22,
+      notes: joinParts(
+        rest(1, S),
+        '. . . . . . E5 -',
+        rest(1, S),
+        '. . . . A5 - E5 -',
+        rest(1, S),
+        '. . . . . . A5 -',
+        rest(1, S),
+        '. . . . . . E5 F#5',
+        'G5 - - D5 B5 - A5 -',
+        'F#5 - - E5 D5 - A4 -',
+        rest(1, S),
+        '. . . . . . F#5 -',
+        rest(1, S),
+        '. . . . . . D5 -',
+        rest(1, S),
+        'E5 - D5 - C#5 - . .',
+      ),
+    },
+    {
+      inst: 'harp',
+      gain: 0.21,
+      notes: joinParts(
+        chordPart(BOND_FIRST, S, '1 5 7 - 3 - 5 -', 3),
+        chordPart(BOND_SECOND, S, '1 - 5 8 10 - 5 -', 3),
+      ),
+    },
+    { inst: 'strings', gain: 0.1, notes: chordPart(BOND_PROG, S, 'chord - - - chord - - -', 3) },
+    { inst: 'bass', gain: 0.17, notes: chordPart(BOND_PROG, S, '1 - - - - - . .', 2) },
+  ],
+}
+
 /** 同じ1小節を n 回くり返す */
 // ---- ステージクリア：短い勝ちどき（ト長調・136bpm・3小節で約5秒。1回だけ鳴らし、エリアの曲に戻る。M25、いその依頼）。
 // 16分音符で駆け上がって高い音をのばし、属七の和音（D7）で ためて、主和音の高いソ（G6）で終わる。
@@ -997,12 +1143,15 @@ export const TRACKS: Readonly<Record<TrackId, TrackDef>> = {
   festival: FESTIVAL,
   factory: FACTORY,
   observatory: OBSERVATORY,
+  library: LIBRARY,
+  volcano: VOLCANO,
   battle: BATTLE,
   boss: BOSS,
   clear: CLEAR,
   stageClear: STAGE_CLEAR,
   home: HOME,
   meet: MEET,
+  bond: BOND,
 }
 
 /** エリアの曲（エリアの ID から引く。森以外のエリアは、そのエリアを作るときに足す） */
@@ -1015,13 +1164,27 @@ export const AREA_TRACKS: Readonly<Record<string, TrackId>> = {
   festival: 'festival',
   factory: 'factory',
   observatory: 'observatory',
+  library: 'library',
+  volcano: 'volcano',
 }
 
 /** 次に要りそうな曲（先に書き出しておく。D1）。エリアに入ると 3 秒で戦闘の曲に変わるので、地図で両方を作っておく */
 export const NEXT_TRACKS: Readonly<Record<TrackId, readonly TrackId[]>> = {
   title: ['map'],
-  // 地図からはどのエリアにも入れるので、エリアの曲を両方先に作る（M16 の計画レビュー）
-  map: ['forest', 'cave', 'ruins', 'fruit', 'snow', 'festival', 'factory', 'observatory', 'battle'],
+  // 地図からはどのエリアにも入れるので、各エリアの曲を先に作る（M16 の計画レビュー）
+  map: [
+    'forest',
+    'cave',
+    'ruins',
+    'fruit',
+    'snow',
+    'festival',
+    'factory',
+    'observatory',
+    'library',
+    'volcano',
+    'battle',
+  ],
   forest: ['battle', 'boss'],
   cave: ['battle', 'boss'],
   ruins: ['battle', 'boss'],
@@ -1030,6 +1193,8 @@ export const NEXT_TRACKS: Readonly<Record<TrackId, readonly TrackId[]>> = {
   festival: ['battle', 'boss'],
   factory: ['battle', 'boss'],
   observatory: ['battle', 'boss'],
+  library: ['battle', 'boss'],
+  volcano: ['battle', 'boss'],
   // ステージクリアの短い曲も、戦いの間に作っておく（画面が出たときに頭から鳴らすため）
   battle: ['boss', 'stageClear'],
   boss: ['clear'],
@@ -1037,4 +1202,5 @@ export const NEXT_TRACKS: Readonly<Record<TrackId, readonly TrackId[]>> = {
   stageClear: [],
   home: [],
   meet: ['boss'],
+  bond: ['clear'],
 }

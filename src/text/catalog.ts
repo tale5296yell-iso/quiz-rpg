@@ -71,6 +71,8 @@ export const PLACEHOLDER_SAMPLES: Readonly<Record<string, string>> = {
   /** ★の数（ミッション「★<s> 以上に…」） */
   s: '5',
   damage: '30',
+  was: '59.71',
+  rate: '64.00',
   exp: '30',
   hp: '99',
   maxHp: '99',

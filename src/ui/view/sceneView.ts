@@ -63,6 +63,10 @@ function baseLook(
     if (cue.kind === 'appear' || cue.kind === 'bossAppear') {
       return { pose: 'appear', still: false, key: `appear-${cueIndex}` }
     }
+    if (cue.attack) {
+      if (cue.enemyHp === cue.attack.initialHp) return { pose: 'idle', still: true, key: 'aim' }
+      return { pose: 'hit', still: true, key: `impact-${cueIndex}-${cue.enemyHp}` }
+    }
     if (cue.effect === 'enemyHit') {
       return { pose: 'hit', still: true, key: `hit-${cueIndex}` }
     }

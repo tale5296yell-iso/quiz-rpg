@@ -40,6 +40,32 @@ type BossCase = {
 const CAVE: BossCase = { area: 'cave', name: '洞窟', clearBefore: 1, expClicks: 30 }
 const RUINS: BossCase = { area: 'ruins', name: '遺跡', clearBefore: 2, expClicks: 47 }
 
+test('ステージ一覧と出発の札は、ボスに挑めるようになっても初クリアまでは影のまま', async ({
+  page,
+}) => {
+  await page.goto('/?seed=1&debug')
+  await createPlayer(page)
+  await page.locator('[data-spot="forest"]').click()
+  await transitionDone(page)
+  const card = page.locator('.stage-card-boss')
+  const picture = card.locator('.stage-card-boss-art')
+  const banner = page.locator('.msheet-banner-boss')
+  const shadow = /brightness\(0\)/
+  await expect(picture).toHaveCSS('filter', shadow)
+  await debugPress(page, 'ボスの まえへ')
+  await expect(card).not.toHaveClass(/stage-card-locked/)
+  await expect(picture).toHaveCSS('filter', shadow)
+  await card.click()
+  await expect(banner).toHaveCSS('filter', shadow)
+  await page.locator('.msheet-x').click()
+  await expect(banner).toHaveCount(0)
+
+  await debugPress(page, 'つぎの エリアを クリアずみに')
+  await expect(picture).toHaveCSS('filter', 'none')
+  await card.click()
+  await expect(banner).toHaveCSS('filter', 'none')
+})
+
 /**
  * 新しいプレイヤー → 前のエリアをクリア済みに・仲間3匹・経験値 → エリアのステージ1 → ボスの直前 →
  * ボスを倒してクリアの画面 → 地図

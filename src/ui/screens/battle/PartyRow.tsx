@@ -23,8 +23,10 @@ import { GenreIcon } from '../../components/Icon.tsx'
 import { MonsterFace } from '../../components/MonsterFace.tsx'
 import { Ruby } from '../../components/Ruby.tsx'
 import { Window } from '../../components/Window.tsx'
+import { flightMs } from '../../effects/attackSequence.ts'
+import { attackVisual } from '../../effects/attackVisual.ts'
 import type { Cue } from '../../effects/timeline.ts'
-import type { MemberView } from '../../view/battleView.ts'
+import { aimLabel, type BattleView, type MemberView } from '../../view/battleView.ts'
 
 type RowProps = {
   readonly members: readonly MemberView[]
@@ -35,6 +37,8 @@ type RowProps = {
   readonly onFace: (id: string) => () => void
   /** 次の敵の番は全体攻撃（かばう している子の札を「まとめて」にする。いその指摘 2026-12-11） */
   readonly sweepComing: boolean
+  /** みとおし で見た、次に ねらわれる子とダメージの幅（M28。答えるまで札に残す。再生中は null） */
+  readonly foreseen: BattleView['foreseen']
 }
 
 /** 顔の札の文（ふりがな記法つき） */
@@ -58,7 +62,16 @@ function chipText(m: MemberView, wait: number, sweepComing: boolean): string {
   }
 }
 
-export function PartyRow({ members, catalog, cue, cueIndex, mode, onFace, sweepComing }: RowProps) {
+export function PartyRow({
+  members,
+  catalog,
+  cue,
+  cueIndex,
+  mode,
+  onFace,
+  sweepComing,
+  foreseen,
+}: RowProps) {
   if (members.length === 0) return null
   const playing = cue !== null
   return (
@@ -73,19 +86,18 @@ export function PartyRow({ members, catalog, cue, cueIndex, mode, onFace, sweepC
         const fainted = hp <= 0
         const hit = cue?.effect === 'memberHit' && cue.targets.includes(m.id)
         // 1匹ずつ攻撃する：攻撃した子だけが跳ねる（得意なら大きく。M19 の N17）
-        const jump =
-          (cue?.kind === 'attack' || cue?.kind === 'attackNext') && cue.attacker === m.id
-            ? cue.favorite
-              ? 'face-jump-big'
-              : 'face-jump'
-            : ''
-        const chip = fainted ? say(BATTLE.faintedLabel) : chipText(m, wait, sweepComing)
+        const strike = cue?.attack?.hits.find((h) => h.attacker === m.id)
+        const jump = strike ? (strike.favorite ? 'face-jump-big' : 'face-jump') : ''
+        const aim = fainted ? null : aimLabel(m, foreseen)
+        const showAim = aim !== null
+        const chip = fainted ? say(BATTLE.faintedLabel) : (aim ?? chipText(m, wait, sweepComing))
         // 知恵比べで仲間に なった瞬間：帯に ぽんと入る（M19 の D9）
         const joining = cue?.kind === 'joined'
         const ready = !fainted && m.need > 0 && wait === 0
         return (
           <div
             key={m.id}
+            data-member={m.id}
             className={`face-col ${joining ? 'face-join' : ''} ${fainted ? 'face-out' : ''} ${m.danger && !playing ? 'face-danger' : ''}`}
           >
             <button
@@ -93,6 +105,14 @@ export function PartyRow({ members, catalog, cue, cueIndex, mode, onFace, sweepC
               className={`face ${ready ? 'face-ready' : ''} ${hit ? 'face-hit' : ''} ${jump}`}
               // 演出の key を変えて、跳ね・揺れを cue ごとに始めから
               key={`${m.id}-${hit || jump !== '' ? cueIndex : 'idle'}`}
+              data-attack={strike ? attackVisual(strike) : undefined}
+              style={
+                strike && cue?.attack
+                  ? ({
+                      '--cast-at': `${strike.impactMs - flightMs(cue.attack)}ms`,
+                    } as CSSProperties)
+                  : undefined
+              }
               disabled={playing || fainted}
               onClick={onFace(m.id)}
               aria-label={`${toPlainText(m.monster.name)} ${toPlainText(chip)}`}
@@ -132,6 +152,15 @@ export function PartyRow({ members, catalog, cue, cueIndex, mode, onFace, sweepC
                   <circle className="face-meter-flash" cx="30" cy="30" r="27" />
                 </svg>
               ) : null}
+              {cue?.targets.includes(m.id) && (hit || cue.kind === 'shieldBlock') ? (
+                <i
+                  aria-hidden="true"
+                  className="face-impact"
+                  data-impact={
+                    cue.kind === 'shieldBlock' ? 'guard' : cue.kind === 'sweep' ? 'sweep' : 'direct'
+                  }
+                />
+              ) : null}
               {/* ねらわれた子の上にダメージの数（敵が前に出た後。M19 の D11） */}
               {hit && cue?.amount !== null && cue?.amount !== undefined ? (
                 <b className="bfx-dmg bfx-dmg-me face-dmg" aria-hidden="true">
@@ -144,7 +173,7 @@ export function PartyRow({ members, catalog, cue, cueIndex, mode, onFace, sweepC
             </button>
             {chip === '' ? null : (
               <span
-                className={`face-chip ${ready ? 'face-chip-ok' : ''} ${m.state === 'covering' && sweepComing ? 'face-chip-warn' : ''}`}
+                className={`face-chip ${ready && !showAim ? 'face-chip-ok' : ''} ${(m.state === 'covering' && sweepComing) || showAim ? 'face-chip-warn' : ''}`}
               >
                 <Ruby text={chip} mode={mode} />
               </span>
@@ -195,6 +224,9 @@ export function MemberSheet({ member, catalog, mode, boss, onUse, onClose }: She
             <Ruby text={member.monster.name} mode={mode} />
             <small>
               <Ruby text={say(BATTLE.level, { n: member.level })} mode={mode} />
+            </small>
+            <small className="ruby-lines">
+              <Ruby text={say(BATTLE.attackRate, { rate: member.attackRate })} mode={mode} />
             </small>
           </b>
           <span className="face-hp">

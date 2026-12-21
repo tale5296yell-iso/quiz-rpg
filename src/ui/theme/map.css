@@ -654,6 +654,28 @@
   -webkit-mask-image: linear-gradient(to top, transparent 0, #000 var(--fade));
   mask-image: linear-gradient(to top, transparent 0, #000 var(--fade));
 }
+/* 天文台と図書館の境だけ、雲の中で道が二股に透けないよう絵のぼかし幅を狭める。
+   飛び石はぼかしの外で重ねる。地図をつなぐ演出も同じタイルを使う。 */
+.map-tile-library {
+  background: transparent;
+}
+.map-tile-library img {
+  --edge: linear-gradient(
+    to top,
+    transparent calc(var(--fade) * 0.4),
+    #000 calc(var(--fade) * 0.65)
+  );
+  -webkit-mask-image: var(--edge);
+  mask-image: var(--edge);
+}
+.map-tile-library::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--fade);
+  background: url("./library-pass.svg?inline") center / 100% 100% no-repeat;
+  pointer-events: none;
+}
 /* たどった道（金の点線） */
 .map-roads {
   position: absolute;
@@ -1096,6 +1118,31 @@
 }
 .sheetm.win.at-observatory.sheetm-has-art .sheetm-btns {
   margin: 0 calc(13cqw - 8px);
+}
+
+/* 魔法の図書館（M28。1200×561：上 135（本とろうそくの下）・左右 48（木の棒）・下 150（羽根ペンの上）。
+   上の角の本とろうそくは端から x 170、下の角の羽根ペンは x 130 まで。革の地に温かい白と金の字を載せる */
+.sheetm.win.at-library.sheetm-has-art {
+  --at-title: #fff3d6;
+  --at-accent: #ffd27a;
+  border-image-slice: 24.06% 4% 26.74% 4% fill;
+  border-image-width: 11.25cqw 4cqw 12.5cqw;
+  padding: calc(5cqw + 8px) calc(6cqw + 8px) calc(3cqw + 8px);
+}
+.sheetm.win.at-library.sheetm-has-art .sheetm-btns {
+  margin: 0 calc(12cqw - 8px);
+}
+
+/* 火山の谷（M29。1200×584：上 144・左右 48・下 114）。上の炎と下の岩の内側に文字とボタンを置く */
+.sheetm.win.at-volcano.sheetm-has-art {
+  --at-title: #fff2e1;
+  --at-accent: #ffbd79;
+  border-image-slice: 24.66% 4% 19.52% 4% fill;
+  border-image-width: 12cqw 4cqw 9.5cqw;
+  padding: calc(6cqw + 8px) calc(6cqw + 8px) calc(3cqw + 8px);
+}
+.sheetm.win.at-volcano.sheetm-has-art .sheetm-btns {
+  margin: 0 calc(9cqw - 8px);
 }
 
 /* ---------- まだ行けない土地をおおう雲の海（cloudSea.ts）。ひらくと、その土地の分だけ左右へ割れる ---------- */

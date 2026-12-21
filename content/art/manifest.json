@@ -193,7 +193,29 @@
     { "set": "hoshikujaku", "base": "zako-observatory-3.jpg", "blink": "zako-observatory-3-blink.jpg", "clipX": [880, 1765], "crop": [915, 196, 814, 1104], "key": "green" },
     { "set": "tsukinowa", "base": "zako-observatory-3.jpg", "blink": "zako-observatory-3-blink.jpg", "clipX": [1765, 2576], "crop": [1801, 255, 690, 1038], "key": "green" },
     { "set": "tenmon", "base": "tenmon.jpg", "blink": "tenmon-blink.jpg", "crop": [99, 129, 1904, 1848], "maxSize": 800, "key": "green" },
-    { "set": "nagarerisu", "base": "rare-observatory.jpg", "blink": "rare-observatory-blink.jpg", "crop": [8, 216, 905, 612], "glow": "#ffe296" }
+    { "set": "nagarerisu", "base": "rare-observatory.jpg", "blink": "rare-observatory-blink.jpg", "crop": [8, 216, 905, 612], "glow": "#ffe296" },
+    { "set": "shiorin", "base": "zako-library-1.jpg", "blink": "zako-library-1-blink.jpg", "clipX": [0, 478], "crop": [29, 134, 437, 519] },
+    { "set": "pendori", "base": "zako-library-1.jpg", "blink": "zako-library-1-blink.jpg", "clipX": [478, 908], "crop": [490, 113, 386, 550] },
+    { "set": "yomimi", "base": "zako-library-1.jpg", "blink": "zako-library-1-blink.jpg", "clipX": [908, 1344], "crop": [941, 118, 375, 553] },
+    { "set": "nazofin", "base": "zako-library-2.png", "blink": "zako-library-2-blink.png", "clipX": [0, 572], "crop": [53, 156, 525, 603] },
+    { "set": "jishoreon", "base": "zako-library-2.png", "blink": "zako-library-2-blink.png", "clipX": [572, 1115], "clipXBelow": [466, 572, 1030], "crop": [566, 168, 540, 594] },
+    { "set": "houkin", "base": "zako-library-2.png", "blink": "zako-library-2-blink.png", "clipX": [1115, 1672], "clipXBelow": [466, 1030, 1672], "crop": [1048, 148, 581, 615] },
+    { "set": "mojikui", "base": "zako-library-3.png", "blink": "zako-library-3-blink.png", "clipX": [0, 535], "crop": [5, 200, 531, 563] },
+    { "set": "runkusu", "base": "zako-library-3.png", "blink": "zako-library-3-blink.png", "clipX": [535, 1069], "crop": [534, 187, 527, 572] },
+    { "set": "zousho", "base": "zako-library-3.png", "blink": "zako-library-3-blink.png", "clipX": [1069, 1672], "crop": [1077, 134, 587, 636] },
+    { "set": "shokan", "base": "shokan.png", "blink": "shokan-blink.png", "crop": [0, 0, 1252, 1254], "maxSize": 800 },
+    { "set": "lumifere", "base": "rare-library.png", "blink": "rare-library-blink.png", "crop": [167, 161, 895, 937], "key": "green", "glow": "#fff9f0" },
+    { "set": "hiimori", "base": "zako-volcano-1-v2.png", "blink": "zako-volcano-1-v2-blink.png", "clipX": [0, 483], "crop": [20, 24, 457, 478], "maxSize": 456 },
+    { "set": "hinotoge", "base": "zako-volcano-1-v2.png", "blink": "zako-volcano-1-v2-blink.png", "clipX": [483, 1015], "crop": [489, 18, 512, 477], "maxSize": 456 },
+    { "set": "kurozuno", "base": "zako-volcano-1-v2.png", "blink": "zako-volcano-1-v2-blink.png", "clipX": [1015, 1536], "crop": [1028, 0, 458, 505], "maxSize": 456 },
+    { "set": "gotsutokage", "base": "zako-volcano-2-v2.png", "blink": "zako-volcano-2-v2-blink.png", "clipX": [0, 510], "crop": [0, 43, 517, 459], "maxSize": 496 },
+    { "set": "hibayabusa", "base": "zako-volcano-2-v2.png", "blink": "zako-volcano-2-v2-blink.png", "clipX": [510, 1050], "clipXBelow": [245, 510, 985], "crop": [504, 0, 518, 509], "maxSize": 496 },
+    { "set": "yoroiwani", "base": "zako-volcano-2-v2.png", "blink": "zako-volcano-2-v2-blink.png", "clipX": [1050, 1536], "clipXBelow": [245, 985, 1536], "crop": [992, 2, 538, 515], "maxSize": 496 },
+    { "set": "hinokiba", "base": "zako-volcano-3-v2.png", "blink": "zako-volcano-3-v2-blink.png", "clipX": [0, 1270], "crop": [31, 37, 1128, 1169], "maxSize": 528 },
+    { "set": "magutora", "base": "zako-volcano-3-v2.png", "blink": "zako-volcano-3-v2-blink.png", "clipX": [1270, 1900], "crop": [1311, 127, 527, 675], "maxSize": 528 },
+    { "set": "kazandon", "base": "zako-volcano-3-v2.png", "blink": "zako-volcano-3-v2-blink.png", "clipX": [1900, 3200], "crop": [1940, 27, 1222, 1202], "maxSize": 528 },
+    { "set": "gouen", "base": "gouen.png", "blink": "gouen-blink.png", "crop": [118, 0, 1000, 1239], "maxSize": 768 },
+    { "set": "honoodori", "base": "rare-volcano.png", "blink": "rare-volcano-blink.png", "glow": "#ffde85", "crop": [163, 152, 902, 901], "maxSize": 480 }
   ],
   "backdrops": [
     { "name": "festival-battle", "raw": "bg-battle-festival.jpg" },
@@ -210,6 +232,12 @@
     { "name": "factory-field-4", "raw": "field-factory-4.jpg" },
     { "name": "sheet-factory", "raw": "sheet-factory.jpg", "cutout": true, "maxSize": 1200 },
     { "name": "sheet-observatory", "raw": "sheet-observatory.jpg", "cutout": true, "maxSize": 1200 },
+    { "name": "sheet-library", "raw": "sheet-library.png", "cutout": true, "maxSize": 1200 },
+    { "name": "library-lair", "raw": "bg-battle-library-lair.png" },
+    { "name": "library-field-1", "raw": "field-library-1.png" },
+    { "name": "library-field-2", "raw": "field-library-2.png" },
+    { "name": "library-field-3", "raw": "field-library-3.png" },
+    { "name": "library-field-4", "raw": "field-library-4.png" },
     { "name": "festival-field-1", "raw": "field-festival-1.jpg" },
     { "name": "festival-field-2", "raw": "field-festival-2.jpg" },
     { "name": "festival-field-3", "raw": "field-festival-3.jpg" },
@@ -530,7 +558,13 @@
       "raw": "whistle.jpg",
       "cutout": true,
       "maxSize": 320
-    }
+    },
+    { "name": "volcano-lair", "raw": "bg-battle-volcano-lair.png", "maxSize": 1344 },
+    { "name": "volcano-field-1", "raw": "field-volcano-1.png", "maxSize": 1320 },
+    { "name": "volcano-field-2", "raw": "field-volcano-2.png", "maxSize": 1320 },
+    { "name": "volcano-field-3", "raw": "field-volcano-3.png", "maxSize": 1320 },
+    { "name": "volcano-field-4", "raw": "field-volcano-4.png", "maxSize": 1320 },
+    { "name": "sheet-volcano", "raw": "sheet-volcano.png", "cutout": true, "maxSize": 1200 }
   ],
-  "story": [{ "name": "prologue-1", "raw": "prologue-1.jpg" }, { "name": "prologue-1-cake", "raw": "prologue-1-cake.jpg" }, { "name": "prologue-1-three", "raw": "prologue-1-three.jpg" }, { "name": "prologue-2", "raw": "prologue-2.jpg" }, { "name": "prologue-3", "raw": "prologue-3.jpg" }, { "name": "prologue-4", "raw": "prologue-4.jpg" }, { "name": "prologue-5", "raw": "prologue-5.jpg" }, { "name": "story-night-sea", "raw": "story-night-sea.jpg" }, { "name": "story-sunrise", "raw": "story-sunrise.jpg" }, { "name": "story-hill", "raw": "story-hill.jpg" }, { "name": "story-map-night", "raw": "story-map-night-2.jpg" }, { "name": "story-sewing", "raw": "story-sewing.jpg" }, { "name": "story-spring", "raw": "story-spring.jpg" }, { "name": "story-campfire", "raw": "story-campfire.jpg" }, { "name": "story-desert-night", "raw": "story-desert-night.jpg" }, { "name": "story-lair-evening", "raw": "story-lair-evening.jpg" }, { "name": "story-lair-night", "raw": "story-lair-night.jpg" }, { "name": "story-lair-lit", "raw": "story-lair-lit.jpg" }, { "name": "story-face-mother", "raw": "story-face-mother.png" }, { "name": "story-face-father", "raw": "story-face-father.png" }, { "name": "story-doorway", "raw": "story-doorway.jpg" }, { "name": "story-window-mother", "raw": "story-window-mother.jpg" }, { "name": "story-iso-drawing", "raw": "story-iso-drawing.jpg" }, { "name": "story-island-dusk", "raw": "story-island-dusk.jpg" }, { "name": "story-festival-lantern", "raw": "story-festival-lantern.jpg" }, { "name": "story-factory-box", "raw": "story-factory-box.jpg" }, { "name": "story-festival-tags", "raw": "story-festival-tags.jpg" }, { "name": "story-factory-pasting", "raw": "story-factory-pasting.jpg" }, { "name": "story-observatory-box", "raw": "story-observatory-box.jpg" }, { "name": "story-observatory-roof", "raw": "story-observatory-roof.jpg" }]
+  "story": [{ "name": "prologue-1", "raw": "prologue-1.jpg" }, { "name": "prologue-1-cake", "raw": "prologue-1-cake.jpg" }, { "name": "prologue-1-three", "raw": "prologue-1-three.jpg" }, { "name": "prologue-2", "raw": "prologue-2.jpg" }, { "name": "prologue-3", "raw": "prologue-3.jpg" }, { "name": "prologue-4", "raw": "prologue-4.jpg" }, { "name": "prologue-5", "raw": "prologue-5.jpg" }, { "name": "story-night-sea", "raw": "story-night-sea.jpg" }, { "name": "story-sunrise", "raw": "story-sunrise.jpg" }, { "name": "story-hill", "raw": "story-hill.jpg" }, { "name": "story-map-night", "raw": "story-map-night-2.jpg" }, { "name": "story-sewing", "raw": "story-sewing.jpg" }, { "name": "story-spring", "raw": "story-spring.jpg" }, { "name": "story-campfire", "raw": "story-campfire.jpg" }, { "name": "story-desert-night", "raw": "story-desert-night.jpg" }, { "name": "story-lair-evening", "raw": "story-lair-evening.jpg" }, { "name": "story-lair-night", "raw": "story-lair-night.jpg" }, { "name": "story-lair-lit", "raw": "story-lair-lit.jpg" }, { "name": "story-face-mother", "raw": "story-face-mother.png" }, { "name": "story-face-father", "raw": "story-face-father.png" }, { "name": "story-doorway", "raw": "story-doorway.jpg" }, { "name": "story-window-mother", "raw": "story-window-mother.jpg" }, { "name": "story-iso-drawing", "raw": "story-iso-drawing.jpg" }, { "name": "story-island-dusk", "raw": "story-island-dusk.jpg" }, { "name": "story-festival-lantern", "raw": "story-festival-lantern.jpg" }, { "name": "story-factory-box", "raw": "story-factory-box.jpg" }, { "name": "story-festival-tags", "raw": "story-festival-tags.jpg" }, { "name": "story-factory-pasting", "raw": "story-factory-pasting.jpg" }, { "name": "story-observatory-box", "raw": "story-observatory-box.jpg" }, { "name": "story-observatory-roof", "raw": "story-observatory-roof.jpg" }, { "name": "story-library-journal", "raw": "story-library-journal.png" }, { "name": "story-library-journal-last", "raw": "story-library-journal-last.png" }, { "name": "story-volcano-marks", "raw": "story-volcano-marks.png" }]
 }

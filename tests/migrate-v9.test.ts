@@ -1,0 +1,248 @@
+// v9 → v10。攻撃力と敵HPを変えても、中断した戦闘の進行と敗北時の経験値を保つ。
+import { IDBFactory, IDBKeyRange } from 'fake-indexeddb'
+import { describe, expect, it } from 'vitest'
+import { readRawContent } from '../scripts/lib/fs-content.ts'
+import { parseContent } from '../src/data/parseContent.ts'
+import type { BattleState, Save } from '../src/data/saveSchema.ts'
+import { createSaveDb } from '../src/db/db.ts'
+import { decodeSave } from '../src/db/decode.ts'
+import { exportSave, parseImportText } from '../src/db/exportImport.ts'
+import { loadSaves } from '../src/db/loadSaves.ts'
+import { migrateSave } from '../src/db/migrate.ts'
+import { V9_TO_V10 } from '../src/db/migrationStatsV9.ts'
+import { openSaveStore } from '../src/db/saveStore.ts'
+import { BALANCE } from '../src/game/balance.ts'
+import { createGameContext } from '../src/game/context.ts'
+import { enemyStats } from '../src/game/enemy.ts'
+import { DIFFICULTIES } from '../src/game/types.ts'
+import { deepFreeze } from './fixtures/deepFreeze.ts'
+import {
+  act,
+  answerWrong,
+  battleOf,
+  choose,
+  enter,
+  fresh,
+  runOf,
+  tryAct,
+  veteran,
+} from './fixtures/play.ts'
+
+const ctx = (() => {
+  const { content } = parseContent(readRawContent('src/data').raw, { balance: BALANCE })
+  if (!content) throw new Error('本番コンテンツを読み込めません')
+  return createGameContext(content, BALANCE)
+})()
+
+function read(raw: unknown): Save {
+  const result = decodeSave(raw, ctx)
+  if (!result.ok) throw new Error(result.reason)
+  expect(result.repairs).toEqual([])
+  return result.save
+}
+
+function patch(save: Save, change: Partial<BattleState>): Save {
+  return { ...save, run: { ...runOf(save), battle: { ...battleOf(save), ...change } } }
+}
+
+function old(save: Save) {
+  return { ...save, schemaVersion: 9 }
+}
+
+// ゴウエンに最後の1匹を倒され、答えの結果を表示しているところ。設定はのんびりに切替済み。
+function defeated(id = 'kinokon-forest'): Save {
+  const area = ctx.index.areaById.get('volcano')
+  if (!area) throw new Error('火山がありません')
+  const base = veteran(0, [id])
+  const start = enter(
+    {
+      ...base,
+      profile: { ...base.profile, difficulty: 'normal' },
+      progress: {
+        ...base.progress,
+        companions: [...base.progress.companions, { id: 'mokomoko-forest', visits: 1, exp: 0 }],
+        clearedAreaIds: ctx.content.areas.map((a) => a.id).filter((k) => k !== area.id),
+        reachedStage: { volcano: area.stages.length - 1 },
+      },
+    },
+    ctx,
+    5,
+    area.id,
+    area.stages.length - 1,
+  )
+  const run = runOf(start)
+  const boss = act(
+    {
+      ...start,
+      run: {
+        ...run,
+        defeatedCount: run.zakoIds.length,
+        battle: null,
+        members: run.members.map((m) => ({ ...m, hp: 1 })),
+      },
+    },
+    { type: 'advance' },
+    ctx,
+  )
+  const down = answerWrong(choose(boss, ctx), ctx)
+  expect(battleOf(down)).toMatchObject({ phase: 'result', monsterId: 'gouen-volcano' })
+  expect(runOf(down).members[0]?.hp).toBe(0)
+  return patch({ ...down, profile: base.profile }, { enemyHp: 123, damageDealt: 246 })
+}
+
+describe('v9 → v10 の途中セーブ', () => {
+  it('固定表を140体×全難易度で照合する。旧最大HP候補は各版の値を受け付ける', () => {
+    expect(Object.keys(V9_TO_V10)).toHaveLength(140)
+    for (const [monsterId, [oldBases, relaxed, normal, challenge, exp]] of Object.entries(
+      V9_TO_V10,
+    )) {
+      const monster = ctx.index.monsterById.get(monsterId)
+      if (!monster) throw new Error(monsterId)
+      const isBoss = ctx.content.areas.some((a) => a.bossId === monsterId)
+      expect(exp).toBe(isBoss ? monster.exp : undefined)
+      expect(oldBases).toContain(monster.hp)
+      for (const difficulty of DIFFICULTIES) {
+        const max = enemyStats(monster, difficulty, BALANCE).hp
+        expect({ relaxed, normal, challenge }[difficulty], monsterId).toBe(max)
+        for (const base of oldBases) {
+          const oldMax = Math.ceil(base * { relaxed: 1, normal: 1.5, challenge: 1.8 }[difficulty])
+          const enemyHp = Math.ceil(oldMax / 2)
+          const battle = {
+            monsterId,
+            difficulty,
+            isBoss,
+            isTutorial: false,
+            phase: 'question',
+            enemyHp,
+            damageDealt: oldMax - enemyHp,
+          }
+          const hp = Math.max(1, Math.round((max * enemyHp) / oldMax))
+          expect(migrateSave({ schemaVersion: 9, run: { battle } })).toMatchObject({
+            ok: true,
+            raw: { schemaVersion: 10, run: { battle: { enemyHp: hp, damageDealt: max - hp } } },
+          })
+        }
+      }
+    }
+  })
+
+  it('旧トゲポンの最大18と13を区別し、残HP1で勝手に撃破しない', () => {
+    for (const [enemyHp, damageDealt, hp] of [
+      [12, 6, 16],
+      [12, 1, 22],
+      [1, 17, 1],
+    ] as const) {
+      const battle = {
+        monsterId: 'togepon-ruins',
+        difficulty: 'relaxed',
+        isTutorial: false,
+        isBoss: false,
+        phase: 'question',
+        enemyHp,
+        damageDealt,
+      }
+      expect(migrateSave({ schemaVersion: 9, run: { battle } })).toMatchObject({
+        ok: true,
+        raw: { run: { battle: { enemyHp: hp, damageDealt: 24 - hp } } },
+      })
+    }
+  })
+
+  it('知恵比べと撃破済みの残数、問題、答え、乱数は変えない', () => {
+    const tutorial = choose(enter(fresh(), ctx), ctx)
+    const won = patch(defeated(), { enemyHp: 0, damageDealt: 375, phase: 'won' })
+    for (const save of [tutorial, won]) expect(read(old(save))).toEqual(save)
+    const question = choose(enter(veteran(), ctx), ctx)
+    const monster = ctx.index.monsterById.get(battleOf(question).monsterId)
+    if (!monster) throw new Error('相手がいません')
+    expect(read(old(patch(question, { enemyHp: monster.hp })))).toEqual(question)
+  })
+
+  it('全員気絶の結果で閉じても旧経験値を［次へ］で1度だけ配る。設定より戦闘開始時の難易度を使う', () => {
+    const raw = deepFreeze(old(defeated()))
+    const save = read(raw)
+    expect(battleOf(save)).toEqual({
+      ...raw.run?.battle,
+      enemyHp: 763,
+      damageDealt: 1525,
+      legacyDefeatExp: 140,
+    })
+    expect(read(raw)).toEqual(save)
+    const restored = read(JSON.parse(JSON.stringify(save)))
+    expect(restored).toEqual(save)
+    const lost = act(restored, { type: 'next' }, ctx)
+    expect(battleOf(lost).phase).toBe('lost')
+    expect(battleOf(lost)).not.toHaveProperty('legacyDefeatExp')
+    expect(lost.progress.companions.map((c) => c.exp)).toEqual([140, 70])
+    expect(lost.events.some((e) => e.type === 'levelUp')).toBe(true)
+    expect(tryAct(read(lost), { type: 'next' }, ctx)).toEqual(lost)
+    const alreadyLost = read(old(patch(lost, { enemyHp: 123, damageDealt: 246 })))
+    expect(alreadyLost).toEqual(lost)
+    expect(
+      battleOf(act(act(alreadyLost, { type: 'retryBoss' }, ctx), { type: 'advance' }, ctx)),
+    ).not.toHaveProperty('legacyDefeatExp')
+  })
+
+  it('旧経験値0と、けいけんアップ・控えの配分を維持する', () => {
+    const save = defeated('shinjun-cave')
+    const lost = act(read(old(save)), { type: 'next' }, ctx)
+    expect(lost.progress.companions.map((c) => c.exp)).toEqual([168, 84])
+    const noHit = read(old(patch(save, { enemyHp: 369, damageDealt: 0 })))
+    expect(battleOf(noHit).legacyDefeatExp).toBe(0)
+    expect(act(noHit, { type: 'next' }, ctx).progress.companions.map((c) => c.exp)).toEqual([0, 0])
+  })
+
+  it('不明なHP・敵と、不正な経験値や状態を保留する', () => {
+    const raw = defeated()
+    const converted = read(old(raw))
+    for (const invalid of [
+      old(patch(raw, { enemyHp: 120 })),
+      old(patch(raw, { monsterId: 'missing' })),
+      old(patch(raw, { legacyDefeatExp: 140 })),
+      patch(converted, { legacyDefeatExp: 141 }),
+      patch(converted, { legacyDefeatExp: 211 }),
+      patch(converted, { legacyDefeatExp: 1.25 }),
+      patch(converted, { legacyDefeatExp: -1 }),
+      patch(converted, { phase: 'lost' }),
+      patch(converted, { isBoss: false }),
+      {
+        ...converted,
+        run: {
+          ...runOf(converted),
+          members: runOf(converted).members.map((m) => ({ ...m, hp: 1 })),
+        },
+      },
+    ])
+      expect(decodeSave(invalid, ctx)).toEqual({ ok: false, reason: 'invalid' })
+  })
+
+  it('端末・ファイルともに未対応の原本を保持し、他のプレイヤーは読み込む。旧版から新版は読まない', async () => {
+    const save = defeated()
+    const ok = old(save)
+    const bad = { ...old(patch(save, { damageDealt: 1 })), id: 'unknown' }
+    const opts = { dbName: 'migration-test', indexedDB: new IDBFactory(), IDBKeyRange }
+    const direct = createSaveDb(opts.dbName, opts)
+    await direct.dexie.table<unknown, string>('saves').bulkPut([ok, bad])
+    direct.dexie.close()
+    const store = await openSaveStore(opts)
+    expect(store.kind).toBe('indexeddb')
+    const loaded = await loadSaves(store, ctx)
+    expect(loaded.players).toEqual([read(ok)])
+    expect(loaded.skippedIds).toEqual(['unknown'])
+    expect(await store.loadAll()).toEqual(expect.arrayContaining([ok, bad]))
+    const lost = act(read(ok), { type: 'next' }, ctx)
+    await store.put(lost)
+    store.close()
+    const reopened = await openSaveStore(opts)
+    expect((await loadSaves(reopened, ctx)).players).toEqual([lost])
+    expect(await reopened.loadAll()).toEqual(expect.arrayContaining([lost, bad]))
+    reopened.close()
+    const text = (raw: unknown) =>
+      JSON.stringify({ app: 'shitteru-quest', kind: 'save', save: raw })
+    expect(parseImportText(text(ok), ctx)).toEqual({ ok: true, save: read(ok), repairs: [] })
+    expect(parseImportText(text(bad), ctx)).toEqual({ ok: false, reason: 'failed' })
+    expect(decodeSave(read(ok), ctx, { current: 9 })).toEqual({ ok: false, reason: 'newerVersion' })
+    const file = exportSave(read(ok), { exportedAt: 1, dateLabel: '20261221' })
+    expect(parseImportText(file.text, ctx)).toEqual({ ok: true, save: read(ok), repairs: [] })
+  })
+})

@@ -118,7 +118,8 @@ export function setPageHidden(hidden: boolean): void {
 
 function noise(ctx: AudioContext): AudioBuffer {
   if (noiseBuffer !== null) return noiseBuffer
-  const length = Math.floor(ctx.sampleRate * 0.5)
+  // 最長の炎（0.68秒）まで、全てのノイズ音で同じ波形を使い回す
+  const length = Math.floor(ctx.sampleRate * 0.7)
   const buffer = ctx.createBuffer(1, length, ctx.sampleRate)
   const data = buffer.getChannelData(0)
   for (let i = 0; i < length; i++) data[i] = Math.random() * 2 - 1
@@ -133,13 +134,23 @@ function playTone(ctx: AudioContext, tone: Tone, start: number): void {
   const peak = tone.gain * SFX_VOLUME
   // 立ち上がりを短く、終わりは指数で消す（プツッという音を防ぐ）
   gain.gain.setValueAtTime(0.0001, t0)
-  gain.gain.exponentialRampToValueAtTime(peak, t0 + 0.008)
+  gain.gain.exponentialRampToValueAtTime(peak, t0 + (tone.wave === 'air' ? 0.032 : 0.008))
   gain.gain.exponentialRampToValueAtTime(0.0001, t1)
   gain.connect(ctx.destination)
-  if (tone.wave === 'noise') {
+  if (tone.wave === 'noise' || tone.wave === 'air') {
     const src = ctx.createBufferSource()
     src.buffer = noise(ctx)
-    src.connect(gain)
+    if (tone.wave === 'air') {
+      const filter = ctx.createBiquadFilter()
+      filter.type = 'bandpass'
+      filter.Q.value = 0.8
+      filter.frequency.setValueAtTime(tone.from, t0)
+      if (tone.to !== undefined) filter.frequency.exponentialRampToValueAtTime(tone.to, t1)
+      src.connect(filter)
+      filter.connect(gain)
+    } else {
+      src.connect(gain)
+    }
     src.start(t0)
     src.stop(t1 + 0.02)
     return
@@ -212,6 +223,8 @@ function render(id: TrackId): Promise<boolean> {
     .then((wave) => {
       if (wave === null) return false
       samples.set(id, wave)
+      // 先読み中にその曲の出番が来ても、次の操作を待たずに鳴らす
+      if (wanted()?.id === id) reconcile()
       return true
     })
     .catch(() => false)
@@ -300,7 +313,6 @@ function reconcile(): void {
       // 望む曲が書き出せたら、次に要りそうな曲を先に書き出す（D1。Worker が1つずつ順に作る）
       if (ok && bgmOn && wanted()?.id === wantId)
         for (const next of NEXT_TRACKS[wantId]) void render(next)
-      reconcile()
     })
   }
   const plan = planBgm({

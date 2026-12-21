@@ -12,6 +12,7 @@ import {
   atEachViewport,
   clickChoice,
   correctAnswer,
+  DEBUG_TOGGLE,
   expectLayout,
   expectLayoutEverywhere,
   idle,
@@ -116,9 +117,9 @@ test('戦闘画面（3つの画面の大きさで測る）', async ({ page }) =>
   await settle(page)
 
   // ボス戦へ飛んで、敵の箱の高さを測る
-  await page.locator('.fixed.right-1 button').first().click()
+  await page.locator(DEBUG_TOGGLE).first().click()
   await page.getByRole('button', { name: 'ボスの まえへ' }).click()
-  await page.locator('.fixed.right-1 button').first().click()
+  await page.locator(DEBUG_TOGGLE).first().click()
   await settle(page)
   await page.locator('.cbtn-primary').first().click()
   await expect(page.locator('.mon-stage-boss')).toBeVisible()
@@ -167,9 +168,9 @@ test('戦闘画面（3つの画面の大きさで測る）', async ({ page }) =>
 
   // ボスの HP を 1 にして倒し、クリアの画面がスクロールなしで収まるかを測る（ユーザーの指摘で作り直した画面）
   await settle(page)
-  await page.locator('.fixed.right-1 button').first().click()
+  await page.locator(DEBUG_TOGGLE).first().click()
   await page.getByRole('button', { name: 'てきの HP を 1' }).click()
-  await page.locator('.fixed.right-1 button').first().click()
+  await page.locator(DEBUG_TOGGLE).first().click()
   await settle(page)
   await page.locator('.gbtn').first().click()
   await idle(page)

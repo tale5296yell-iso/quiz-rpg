@@ -70,6 +70,9 @@ export function CompanionDetail({
           ) : null}
           {/* HP と次のレベル：同じ箱・同じ字体で縦に並べる（いその指摘、UI レビューの必須1） */}
           <div className="cp-stats">
+            <p className="ruby-lines cp-attack">
+              <Ruby text={say(BATTLE.attackRate, { rate: card.attackRate })} mode={mode} />
+            </p>
             <p className="ruby-lines">
               <Ruby text={say(COMPANIONS.maxHp, { n: card.maxHp })} mode={mode} />
               {card.maxHpBonus > 0 ? (

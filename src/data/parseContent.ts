@@ -579,13 +579,20 @@ function checkAreas(
       )
   }
 
-  // ためる攻撃はボスだけ（M15 の D2。M16 でレア・隠しモンスターにも広げた）
+  // ためる攻撃はボスと、ランクが bossCharge.zakoFromRank 以上のエリアのザコだけ（M15 の D2、M28 の Q4）。
+  // レア・修行の子には付けない
   const bossIds = new Set(areas.map((a) => a.bossId))
+  const span = Math.max(1, balance.party.rankAreaSpan)
+  const chargeZakoIds = new Set(
+    areas
+      .filter((a) => Math.ceil(a.order / span) >= balance.bossCharge.zakoFromRank)
+      .flatMap((a) => a.stages.flatMap((s) => s.monsterIds)),
+  )
   for (const m of monsterById.values()) {
-    if (m.charge === true && !bossIds.has(m.id))
+    if (m.charge === true && !bossIds.has(m.id) && !chargeZakoIds.has(m.id))
       error(
         `monsters.json ${m.id}`,
-        `ボスでないモンスター ${m.id} に charge があります（ボスだけに付けます）`,
+        `${m.id} に charge があります（ボスと、ランク${balance.bossCharge.zakoFromRank}から先のエリアのザコだけに付けます）`,
       )
   }
 

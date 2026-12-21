@@ -3,13 +3,14 @@
 // cue と行動の結果から、何を鳴らすかを決める。数値は画面の定数で、ゲームのバランスではないので BALANCE に入れない。
 
 import type { Save } from '../../data/saveSchema.ts'
+import { attackVisual } from '../effects/attackVisual.ts'
 import type { Cue } from '../effects/timeline.ts'
 
 export type SfxId =
   | 'select'
   | 'correct'
   | 'wrong'
-  | 'attack'
+  | ReturnType<typeof attackVisual>
   | 'power'
   | 'weakness'
   | 'spell'
@@ -24,11 +25,11 @@ export type SfxId =
   | 'whistle'
   | 'whistleJoin'
 
-export type Wave = 'sine' | 'square' | 'triangle' | 'sawtooth' | 'noise'
+export type Wave = 'sine' | 'square' | 'triangle' | 'sawtooth' | 'noise' | 'air'
 
 export type Tone = {
   readonly wave: Wave
-  /** 周波数（Hz。noise では使わない） */
+  /** 周波数（Hz。air はノイズを通す帯域の中心。noise では使わない） */
   readonly from: number
   /** 終わりの周波数（なければ from のまま） */
   readonly to?: number
@@ -57,8 +58,50 @@ export const SFX: Readonly<Record<SfxId, readonly Tone[]>> = {
   ],
   // 不正解：下がる2音
   wrong: [note('square', 330, 0, 0.13, 0.2), note('square', 247, 0.12, 0.24, 0.2)],
-  // 攻撃：シュッ（ノイズ）と低い音
-  attack: [note('noise', 0, 0, 0.12, 0.45), note('triangle', 240, 0.04, 0.12, 0.5, 110)],
+  // 仲間の攻撃。着弾のたびに1種類だけ。余韻が次の一撃と重なるので控えめにする。
+  wind: [
+    note('sine', 180, 0, 0.3, 0.6, 78),
+    note('air', 1800, 0, 0.34, 0.48, 540),
+    note('triangle', 523, 0.012, 0.27, 0.34, 659),
+  ],
+  slash: [
+    note('sine', 235, 0, 0.3, 0.6, 78),
+    note('air', 6800, 0, 0.22, 0.8, 2850),
+    note('triangle', 659, 0.012, 0.27, 0.34, 784),
+    note('sine', 2350, 0, 0.4, 0.19, 1740),
+  ],
+  fire: [
+    note('sine', 145, 0, 0.67, 0.8, 42),
+    note('air', 1020, 0, 0.68, 0.8, 100),
+    note('triangle', 784, 0.012, 0.27, 0.34, 1046),
+    note('sawtooth', 122, 0.035, 0.41, 0.14, 43),
+  ],
+  water: [
+    note('air', 690, 0, 0.34, 0.48, 3600),
+    ...[0, 1, 2, 3].map((i) => note('sine', 280 + 121 * i, 0.042 * i, 0.085, 0.34, 680 + 204 * i)),
+  ],
+  leaf: [0, 1, 2].flatMap((i) => [
+    note('air', 4200, 0.052 * i, 0.14, 0.45, 780),
+    note('triangle', 930 + 205 * i, 0.05 * i, 0.22, 0.18, 962 + 205 * i),
+  ]),
+  spark: [
+    note('air', 6400, 0, 0.46, 0.64, 150),
+    note('sine', 121, 0, 0.59, 0.64, 35),
+    ...[0, 1, 2, 3].map((i) => note('sawtooth', 1900 - i * 220, i * 0.049, 0.07, 0.15, 70)),
+  ],
+  strike: [
+    note('sine', 260, 0, 0.4, 0.76, 42),
+    note('air', 490, 0, 0.21, 0.72, 70),
+    note('triangle', 185, 0.063, 0.28, 0.56, 58),
+  ],
+  light: [784, 988, 1175, 1568].map((hz, i) => note('sine', hz, i * 0.044, 0.48, 0.3)),
+  // ヒノキバの遠吠え。高く伸ばしてから声を下げ、下に低い響きを添える
+  howl: [
+    note('air', 1234, 0, 0.64, 0.56, 164),
+    note('triangle', 310, 0, 0.31, 0.38, 578),
+    note('sine', 552, 0.21, 0.4, 0.3, 350),
+    note('sine', 149, 0, 0.49, 0.57, 50),
+  ],
   // スキル・ため の攻撃・仲間に なった：ためて上がる音 → 強い斬撃
   power: [
     note('sawtooth', 220, 0, 0.3, 0.18, 880),
@@ -170,6 +213,7 @@ export function cueSfx(cue: Cue): SfxPlay | null {
     case 'koutai':
     case 'erabiboshi':
     case 'mitooshi':
+    case 'wakeai':
     case 'revived':
     case 'shieldCast':
     case 'yobinaoshi':
@@ -183,7 +227,7 @@ export function cueSfx(cue: Cue): SfxPlay | null {
       return play('weakness', ENEMY_ATTACK_SFX_DELAY_MS)
     case 'attack':
     case 'attackNext':
-      return play('attack')
+      return play(attackVisual(cue))
     case 'weaknessHit':
     case 'endured':
       return play('weakness')
@@ -252,5 +296,17 @@ export function transitionSfx(from: Save | null, next: Save): SfxPlay[] {
   if (next.events.some((e) => e.type === 'levelUp')) {
     plays.push({ id: 'levelUp', delayMs: plays.length > 0 ? LEVEL_UP_SFX_DELAY_MS : 0 })
   }
+  return plays
+}
+
+/** 演出と同じ着弾列を使う。最後に数字がまとまる瞬間に短い低音を重ねる。 */
+export function volleySfx(attack: NonNullable<Cue['attack']>): SfxPlay[] {
+  const plays: SfxPlay[] = []
+  if (attack.weakness) plays.push({ id: 'weakness', delayMs: 0 })
+  for (const h of attack.hits) {
+    if (h.amount > 0) plays.push({ id: attackVisual(h), delayMs: h.impactMs })
+  }
+  if (attack.hits.length > 1 && attack.total >= 100)
+    plays.push({ id: 'hit', delayMs: attack.totalMs })
   return plays
 }

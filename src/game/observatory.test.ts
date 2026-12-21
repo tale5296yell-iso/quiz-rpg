@@ -88,7 +88,7 @@ describe('ほしよみ（starRead。M27 の D2・Q9）', () => {
           weakness: false,
           resisted: false,
           prepared,
-          attackers: [{ id: KINOKON, favorite: false }],
+          attackers: [{ id: KINOKON, level: 1, favorite: false }],
         },
         BALANCE,
       ).total

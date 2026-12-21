@@ -20,6 +20,7 @@ import './ui/theme/training.css'
 import './ui/theme/clear.css'
 import './ui/theme/bossWin.css'
 import './ui/theme/transition.css'
+import './ui/theme/growth.css'
 
 const root = document.getElementById('root')
 if (!root) {

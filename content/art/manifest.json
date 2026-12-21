@@ -211,9 +211,9 @@
     { "set": "gotsutokage", "base": "zako-volcano-2-v2.png", "blink": "zako-volcano-2-v2-blink.png", "clipX": [0, 510], "crop": [0, 43, 517, 459], "maxSize": 496 },
     { "set": "hibayabusa", "base": "zako-volcano-2-v2.png", "blink": "zako-volcano-2-v2-blink.png", "clipX": [510, 1050], "clipXBelow": [245, 510, 985], "crop": [504, 0, 518, 509], "maxSize": 496 },
     { "set": "yoroiwani", "base": "zako-volcano-2-v2.png", "blink": "zako-volcano-2-v2-blink.png", "clipX": [1050, 1536], "clipXBelow": [245, 985, 1536], "crop": [992, 2, 538, 515], "maxSize": 496 },
-    { "set": "hinokiba", "base": "zako-volcano-3.png", "blink": "zako-volcano-3-blink.png", "clipX": [0, 551], "crop": [8, 185, 532, 617], "maxSize": 528 },
-    { "set": "magutora", "base": "zako-volcano-3.png", "blink": "zako-volcano-3-blink.png", "clipX": [551, 1105], "crop": [562, 127, 527, 675], "maxSize": 528 },
-    { "set": "kazandon", "base": "zako-volcano-3.png", "blink": "zako-volcano-3-blink.png", "clipX": [1105, 1672], "crop": [1122, 113, 536, 690], "maxSize": 528 },
+    { "set": "hinokiba", "base": "zako-volcano-3-v2.png", "blink": "zako-volcano-3-v2-blink.png", "clipX": [0, 1270], "crop": [31, 37, 1128, 1169], "maxSize": 528 },
+    { "set": "magutora", "base": "zako-volcano-3-v2.png", "blink": "zako-volcano-3-v2-blink.png", "clipX": [1270, 1900], "crop": [1311, 127, 527, 675], "maxSize": 528 },
+    { "set": "kazandon", "base": "zako-volcano-3-v2.png", "blink": "zako-volcano-3-v2-blink.png", "clipX": [1900, 3200], "crop": [1940, 27, 1222, 1202], "maxSize": 528 },
     { "set": "gouen", "base": "gouen.png", "blink": "gouen-blink.png", "crop": [118, 0, 1000, 1239], "maxSize": 768 },
     { "set": "honoodori", "base": "rare-volcano.png", "blink": "rare-volcano-blink.png", "glow": "#ffde85", "crop": [163, 152, 902, 901], "maxSize": 480 }
   ],

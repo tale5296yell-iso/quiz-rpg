@@ -15,7 +15,7 @@ import { STORY_ZUKAN } from '../text/storyZukan.ts'
 import { Ruby } from '../ui/components/Ruby.tsx'
 import { type StoryScene, sceneId } from '../ui/view/storyView.ts'
 
-const STAGES: readonly LetterStage[] = ['strong', 'thin', 'shaky']
+const STAGES: readonly LetterStage[] = ['strong', 'thin', 'shaky', 'faint']
 const pass = (fn: () => void) => () => fn()
 
 function scenesOf(ctx: GameContext): readonly { title: string; scenes: readonly StoryScene[] }[] {
@@ -210,15 +210,15 @@ export default function StoryGallery({ ctx }: { readonly ctx: GameContext }) {
               </section>
             ))}
             <section className="flex flex-col gap-3">
-              <h2 className="text-base font-black">手紙（3段階で見くらべる）</h2>
+              <h2 className="text-base font-black">手紙（{STAGES.length}段階で見くらべる）</h2>
               {Object.entries(STORY_CHAPTERS).map(([id, c]) => (
                 <div key={id} className="flex flex-col gap-2">
-                  <div className="flex gap-2">
+                  <div className="grid grid-cols-2 gap-2">
                     {STAGES.map((stage) => (
                       <button
                         key={stage}
                         type="button"
-                        className="min-h-14 flex-1 rounded-lg bg-amber-200 font-bold text-stone-900"
+                        className="min-h-14 rounded-lg bg-amber-200 font-bold text-stone-900"
                         onClick={() => setLetter({ id, stage })}
                       >
                         {id}・{stage}

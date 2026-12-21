@@ -182,12 +182,11 @@ describe('音と光', () => {
       false,
     ])
   })
-  it('ぬしと初めて話す間だけ専用の曲。道中はエリアの曲、2回目からの1窓は画面の曲のまま、勝った後は無音', () => {
+  it('ぬしとの初対面は専用の曲。道中はエリアの曲、2回目からの1窓は画面の曲のまま', () => {
     const at = (scene: StoryScene) => sceneBgm(scene, sceneSteps(scene)[0])
     for (const areaId of Object.keys(STORY_CHAPTERS)) {
       expect(at({ kind: 'boss', areaId, first: true }), areaId).toBe('meet')
       expect(at({ kind: 'boss', areaId, first: false }), areaId).toBeUndefined()
-      expect(at({ kind: 'won', areaId }), areaId).toBeNull()
     }
     expect(at({ kind: 'road', areaId: 'forest', stageIndex: 0 })).toBe('forest')
   })
@@ -485,14 +484,26 @@ describe('storyText（漢字だけの表示では、分かち書きの空白を�
 })
 
 describe('ぬしに勝った直後（いその指摘 2026-12-14：丸いアイコンに話させない）', () => {
-  it('どの章も、ぬし本人が立って話し始め、最後まで その場にいる。曲は止める', () => {
+  it.each(Object.keys(STORY_CHAPTERS))(
+    '%s：最初のひと言とその間は無音。次の窓からは間も含めて会話の曲',
+    (areaId) => {
+      const scene = { kind: 'won', areaId } as const
+      const steps = sceneSteps(scene)
+      let lines = 0
+      for (const step of steps) {
+        if (step.kind === 'talk') lines++
+        expect(sceneBgm(scene, step)).toBe(lines < 2 ? null : 'bond')
+      }
+      expect(lines).toBeGreaterThanOrEqual(2)
+    },
+  )
+  it('どの章も、ぬし本人が立って話し始め、最後まで その場にいる', () => {
     for (const areaId of Object.keys(STORY_CHAPTERS)) {
       const steps = sceneSteps({ kind: 'won', areaId })
       const boss = steps[0]?.kind === 'talk' ? steps[0].line.who : null
       expect(boss, areaId).not.toBe('narration')
-      steps.forEach((step, i) => {
+      steps.forEach((_, i) => {
         expect(onStage(steps, i), areaId).toBe(boss)
-        expect(step.quiet, areaId).toBe(true)
       })
     }
   })

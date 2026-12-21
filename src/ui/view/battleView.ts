@@ -26,6 +26,7 @@ import {
 } from '../../game/save.ts'
 import { isEnduring, type SkillBlock, skillStatus } from '../../game/skills.ts'
 import {
+  anyoneHurt,
   canCast,
   healAmount,
   isPerStageSpell,
@@ -34,6 +35,8 @@ import {
   shieldAdvised,
   soupTarget,
   spellCooldownOf,
+  wakeaiStatus,
+  wakeaiTransfer,
 } from '../../game/spells.ts'
 import { isRareMonster, isStageClearScene, runHasBoss } from '../../game/stages.ts'
 import {
@@ -280,6 +283,16 @@ function spellReason(save: Save, spell: SpellId, ctx: GameContext): string | nul
     if ((battle.current?.removed.length ?? 0) > 0) return say(BATTLE.reasonUsed)
   }
   if (spell === 'saabisu' && battle.phase !== 'selectGenre') return say(BATTLE.reasonSelectOnly)
+  if (spell === 'wakeai') {
+    if (battle.phase !== 'selectGenre') return say(BATTLE.reasonSelectOnly)
+    if (battle.isTutorial || run.mode !== 'stage') return say(BATTLE.reasonNotNow)
+    const { reason } = wakeaiStatus(save, ctx)
+    if (reason === 'few') return say(SKILL_BATTLE.reasonShareFew)
+    if (reason === 'full')
+      return say(anyoneHurt(save, ctx) ? SKILL_BATTLE.reasonShareFull : BATTLE.reasonHpFull)
+    if (reason === 'close') return say(SKILL_BATTLE.reasonShareClose)
+    return say(BATTLE.reasonNotNow)
+  }
   if (spell === 'koutai') {
     // こうたい（M26 の D3）：ジャンルを選ぶ前だけ。修行・知恵比べでは使えない。来られる子が いないと押せない
     if (battle.phase !== 'selectGenre') return say(BATTLE.reasonSelectOnly)
@@ -703,7 +716,6 @@ function memberViews(
   })
 }
 
-/** 戦闘画面の見え方。戦闘中でなければ null */
 /**
  * みとおし の予告を顔の札に残すか（M28）。使った直後は残りの数が満タンで、答えると減る。
  * だから「満タンの間」が「使ってから、まだ答えていない間」。ねらいは今の状態から求め直す
@@ -722,6 +734,37 @@ export function foreseenOf(
   return { targetIds: intent.targetIds, low: intent.low, high: intent.high }
 }
 
+/** 顔の札と わけあい の窓で同じ予告を出す。かばう・ふんばり の札を優先するときは出さない。 */
+export function aimLabel(m: MemberView, foreseen: BattleView['foreseen']): string | null {
+  if (m.fainted || m.state === 'covering' || m.state === 'enduring') return null
+  return foreseen?.targetIds.includes(m.id)
+    ? say(BATTLE.foreseenLabel, { low: foreseen.low, high: foreseen.high })
+    : null
+}
+
+export type WakeaiView = {
+  readonly amount: number
+  readonly from: MemberView
+  readonly to: MemberView
+  readonly aims: readonly { readonly id: string; readonly name: string; readonly label: string }[]
+}
+
+export function wakeaiView(save: Save, view: BattleView, ctx: GameContext): WakeaiView | null {
+  if (!view.spells.some((s) => s.spell === 'wakeai' && s.castable)) return null
+  const transfer = wakeaiTransfer(save, ctx)
+  if (transfer === null) return null
+  const from = view.members.find((m) => m.id === transfer.from)
+  const to = view.members.find((m) => m.id === transfer.to)
+  if (from === undefined || to === undefined) return null
+  // 渡す子・受け取る子以外がねらわれることもある
+  const aims = view.members.flatMap((m) => {
+    const label = aimLabel(m, view.foreseen)
+    return label === null ? [] : [{ id: m.id, name: m.monster.name, label }]
+  })
+  return { amount: transfer.amount, from, to, aims }
+}
+
+/** 戦闘画面の見え方。戦闘中でなければ null */
 export function battleView(save: Save, ctx: GameContext): BattleView | null {
   const run = save.run
   const battle = run?.battle

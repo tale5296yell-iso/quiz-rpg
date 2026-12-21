@@ -182,12 +182,11 @@ describe('音と光', () => {
       false,
     ])
   })
-  it('ぬしと初めて話す間だけ専用の曲。道中はエリアの曲、2回目からの1窓は画面の曲のまま、勝った後は無音', () => {
+  it('ぬしとの初対面は専用の曲。道中はエリアの曲、2回目からの1窓は画面の曲のまま', () => {
     const at = (scene: StoryScene) => sceneBgm(scene, sceneSteps(scene)[0])
     for (const areaId of Object.keys(STORY_CHAPTERS)) {
       expect(at({ kind: 'boss', areaId, first: true }), areaId).toBe('meet')
       expect(at({ kind: 'boss', areaId, first: false }), areaId).toBeUndefined()
-      expect(at({ kind: 'won', areaId }), areaId).toBeNull()
     }
     expect(at({ kind: 'road', areaId: 'forest', stageIndex: 0 })).toBe('forest')
   })
@@ -349,9 +348,10 @@ describe('道に立っているモンスター（onStage）', () => {
     for (let i = start; i <= end; i++) expect(onStage(steps, i)).toBeNull()
     expect(onStage(steps, end + 1)).toBe('shokan')
   })
-  it('手紙を閉じた後の間に、部屋に残ったショカンだけが再び現れる', () => {
+  it('手紙を閉じた後の間に、同じ場所にいたぬしだけが再び現れる', () => {
     for (const [areaId, who] of [
       ['library', 'shokan'],
+      ['volcano', 'gouen'],
       ['observatory', null],
     ] as const) {
       const steps = sceneSteps({ kind: 'ending', areaId })
@@ -360,6 +360,23 @@ describe('道に立っているモンスター（onStage）', () => {
       for (let i = letter - 1; i <= letter + 2; i++) {
         expect(onStage(steps, i), `${areaId} の ${i + 1}窓目`).toBe(i === letter ? null : who)
       }
+    }
+  })
+  it('10章は岩の印に寄ってから手紙を読む。岩の前後はゴウエンが立つ', () => {
+    const steps = sceneSteps({ kind: 'ending', areaId: 'volcano' })
+    const marks = steps.map((s) => s.kind !== 'card' && s.art === 'volcanoMarks')
+    const start = marks.indexOf(true)
+    const end = marks.lastIndexOf(true)
+    expect(start).toBeGreaterThan(0)
+    expect(onStage(steps, start - 1)).toBe('gouen')
+    for (let i = start; i <= end; i++) expect(onStage(steps, i)).toBeNull()
+    expect(onStage(steps, end + 1)).toBe('gouen')
+    const letter = steps.findIndex((s) => s.kind === 'letter')
+    expect(letter).toBeGreaterThan(end)
+    expect(skipTo(steps, start)).toBe(letter)
+    // 寄った後の手紙と翌朝に、一本少ない岩柱へ戻らない。
+    for (const step of steps.slice(end + 1)) {
+      if (step.kind !== 'card' && step.art === 'volcanoBridge') expect(step.view).toBe('bridgeFoot')
     }
   })
   it('7章の ぬしの前：姿を書く地の文の窓から、話すまでの窓も タクミンが立っている（M26）', () => {
@@ -371,7 +388,7 @@ describe('道に立っているモンスター（onStage）', () => {
     for (let i = 0; i < at; i++) expect(onStage(steps, i), `${i}`).toBeNull()
     for (let i = at; i <= talks; i++) expect(onStage(steps, i), `${i}`).toBe('takumin')
   })
-  it('立つ印は 7章の ぬしの前と、8章の屋根の上・朝の丸屋根の中、9章の ぬしの前・手紙の後だけ（ほかの章の見え方は変わらない）', () => {
+  it('立つ印は 7章の ぬしの前と、8章の屋根の上・朝の丸屋根の中、9・10章の ぬしの前・手紙の後だけ（ほかの章の見え方は変わらない）', () => {
     const marked = Object.entries(STORY_CHAPTERS).flatMap(([id, c]) =>
       [
         ...c.entry,
@@ -391,6 +408,8 @@ describe('道に立っているモンスター（onStage）', () => {
       'observatory:tenmon',
       'library:shokan',
       'library:shokan',
+      'volcano:gouen',
+      'volcano:gouen',
     ])
   })
   it('4章の ぬしの前：絵を しまう 地の文の窓に、トロピケラが 立っている', () => {
@@ -465,14 +484,26 @@ describe('storyText（漢字だけの表示では、分かち書きの空白を�
 })
 
 describe('ぬしに勝った直後（いその指摘 2026-12-14：丸いアイコンに話させない）', () => {
-  it('どの章も、ぬし本人が立って話し始め、最後まで その場にいる。曲は止める', () => {
+  it.each(Object.keys(STORY_CHAPTERS))(
+    '%s：最初のひと言とその間は無音。次の窓からは間も含めて会話の曲',
+    (areaId) => {
+      const scene = { kind: 'won', areaId } as const
+      const steps = sceneSteps(scene)
+      let lines = 0
+      for (const step of steps) {
+        if (step.kind === 'talk') lines++
+        expect(sceneBgm(scene, step)).toBe(lines < 2 ? null : 'bond')
+      }
+      expect(lines).toBeGreaterThanOrEqual(2)
+    },
+  )
+  it('どの章も、ぬし本人が立って話し始め、最後まで その場にいる', () => {
     for (const areaId of Object.keys(STORY_CHAPTERS)) {
       const steps = sceneSteps({ kind: 'won', areaId })
       const boss = steps[0]?.kind === 'talk' ? steps[0].line.who : null
       expect(boss, areaId).not.toBe('narration')
-      steps.forEach((step, i) => {
+      steps.forEach((_, i) => {
         expect(onStage(steps, i), areaId).toBe(boss)
-        expect(step.quiet, areaId).toBe(true)
       })
     }
   })

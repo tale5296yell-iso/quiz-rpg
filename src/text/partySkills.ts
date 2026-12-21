@@ -6,6 +6,14 @@
 import { t } from './entry.ts'
 
 export const SKILL_BATTLE = {
+  wakeai: t('bubble', 'わけあい！ HPを {分|わ}けた！'),
+  wakeaiTitle: t('label', 'HPを <n> {分|わ}ける？'),
+  wakeaiGive: t('label', 'わたす'),
+  wakeaiTake: t('label', 'もらう'),
+  wakeaiOk: t('label', '{分|わ}ける'),
+  reasonShareFew: t('label', '{戦|たたか}える {仲間|なかま}が 2{匹|ひき} {必要|ひつよう}'),
+  reasonShareFull: t('label', 'ほかの {仲間|なかま}は HPが {満|まん}タン'),
+  reasonShareClose: t('label', 'HPの {差|さ}が 2{以上|いじょう} {必要|ひつよう}'),
   /** ふんばり を押せない理由：次の敵の番は ちからを ためる（攻撃しない。計画レビュー E推1） */
   reasonNoAttack: t('label', '{次|つぎ}は {攻撃|こうげき}して こない'),
   /** ふんばり を押せない理由：だれも次の攻撃で HP 0 になりえない（計画レビュー G2） */

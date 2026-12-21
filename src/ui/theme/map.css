@@ -1133,6 +1133,18 @@
   margin: 0 calc(12cqw - 8px);
 }
 
+/* 火山の谷（M29。1200×584：上 144・左右 48・下 114）。上の炎と下の岩の内側に文字とボタンを置く */
+.sheetm.win.at-volcano.sheetm-has-art {
+  --at-title: #fff2e1;
+  --at-accent: #ffbd79;
+  border-image-slice: 24.66% 4% 19.52% 4% fill;
+  border-image-width: 12cqw 4cqw 9.5cqw;
+  padding: calc(6cqw + 8px) calc(6cqw + 8px) calc(3cqw + 8px);
+}
+.sheetm.win.at-volcano.sheetm-has-art .sheetm-btns {
+  margin: 0 calc(9cqw - 8px);
+}
+
 /* ---------- まだ行けない土地をおおう雲の海（cloudSea.ts）。ひらくと、その土地の分だけ左右へ割れる ---------- */
 .sea {
   position: absolute;

@@ -170,7 +170,7 @@ describe('1ステージに1回の いそ の スキル（M26 の こうたい）
 })
 
 describe('進化した スキルの名前（M20 の K9）', () => {
-  it('どのスキルにも元と違う進化した名前があり、早く使える一言は ぬしの技の3つだけ', () => {
+  it('どのスキルにも元と違う進化した名前があり、早く使える一言は 対象のぬしの技だけ', () => {
     for (const [id, v] of Object.entries(COMPANION_SKILL_TEXT)) {
       expect(v.evolvedName.text, id).not.toBe(v.name.text)
     }
@@ -180,6 +180,7 @@ describe('進化した スキルの名前（M20 の K9）', () => {
     expect(faster.sort()).toEqual([
       'favoriteStar',
       'hearth',
+      'honki',
       'oonigiwai',
       'openBook',
       'persistDouble',

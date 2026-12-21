@@ -7,6 +7,7 @@ import subprocess
 import tempfile
 import sys
 import unittest
+from unittest.mock import patch
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / ".github/scripts"))
@@ -70,7 +71,9 @@ class ScopePlan(unittest.TestCase):
 
     def test_全体の確認では非空の各分野の根拠を求める(self):
         groups = dict(self.groups, storage=[])
-        message, tools = prompt("overall", groups, BASE, HEAD, self.files)
+        with patch("scope_plan._prepare", return_value=["差分"]) as prepare:
+            message, tools = prompt("overall", groups, BASE, HEAD, self.files)
+            self.assertEqual(prepare.call_count, 3)
         self.assertEqual(tools, "Read,Glob,Grep,")
         self.assertIn("各分野で少なくとも1つ", message)
         self.assertNotIn("migrations/0019_links.sql", message)
@@ -145,6 +148,17 @@ class ScopePlan(unittest.TestCase):
             finally:
                 os.chdir(old)
 
+    def test_分担の境界をファイル数と変更行の合計で照合する(self):
+        names = ["src/save.ts", "src/item.ts", "server/routes.ts", "tests/item.ts"]
+        for count, lines, expected in ((4, 799, 0), (4, 800, 4), (7, 7, 0), (8, 8, 4)):
+            with self.subTest(count=count, lines=lines), patch("scope_plan._prepare") as prepare:
+                paths = names + [f"src/a{i}.ts" for i in range(count - 4)]
+                files = {p: {"changes": lines // count + int(i < lines % count)}
+                         for i, p in enumerate(paths)}
+                prepare.return_value = ["差分"]
+                prompt("overall", plan(files), BASE, HEAD, files)
+                self.assertEqual(prepare.call_count, expected)
+
     def test_全体担当には小さな分野と削除も含めて変更前後を渡す(self):
         def git(*args):
             return subprocess.check_output(["git", *args])
@@ -161,11 +175,11 @@ class ScopePlan(unittest.TestCase):
                 git("commit", "-qm", "基点")
                 Path("src/old.ts").unlink()
                 Path("src/save.ts").write_text("保存")
-                Path("src/story.ts").write_text("変更後\n" * 300)
+                Path("src/story.ts").write_text("変更後\n" * 800)
                 git("add", "-A")
                 git("commit", "-qm", "変更")
                 base, head = [git("rev-parse", rev).decode().strip() for rev in ("HEAD^", "HEAD")]
-                files = {"src/old.ts": {"status": "removed"}, "src/story.ts": {"changes": 300},
+                files = {"src/old.ts": {"status": "removed"}, "src/story.ts": {"changes": 800},
                          "src/save.ts": {"changes": 1}}
                 groups = plan(files)
                 task, tools = prompt("overall", groups, base, head, files)

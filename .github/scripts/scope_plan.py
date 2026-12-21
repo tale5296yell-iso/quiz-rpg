@@ -134,12 +134,6 @@ def _prepare(paths, base, head, files):
     return refs
 
 
-def _large(paths, files):
-    return len(paths) >= 8 or any(
-        files[p].get("changes", 0) >= 300 or
-        len((files[p].get("patch") or "").encode()) >= 10000 for p in paths)
-
-
 def prompt(scope, groups, base, head, files=None):
     if not all(re.fullmatch("[0-9a-f]{40}", sha) for sha in (base, head)):
         raise ValueError("版を固定できません。")
@@ -149,8 +143,9 @@ def prompt(scope, groups, base, head, files=None):
     paged = False
     # 大きな PR の全体担当にも、分野をまたぐ接続箇所の変更前後を渡す。
     # 単独では小さな分野（保存形式の1行など）も同じ基点から比較する。
-    overall_pages = scope == "overall" and files and _large(
-        [p for paths in selected.values() for p in paths], files)
+    overall_paths = [p for paths in selected.values() for p in paths] if scope == "overall" else []
+    overall_pages = files and (len(overall_paths) >= 8 or
+                               sum(files[p].get("changes", 0) for p in overall_paths) >= 800)
     for key, paths in selected.items():
         if not paths:
             continue
@@ -169,7 +164,9 @@ def prompt(scope, groups, base, head, files=None):
             commands = list(_commands(removed, base, head, files))
             if commands:
                 sections.append("削除分は旧名で差分を確認 " + " ".join(f"`{cmd}`" for cmd in commands))
-        elif files and _large(paths, files):
+        elif files and (len(paths) >= 8 or any(
+                files[p].get("changes", 0) >= 300 or
+                len((files[p].get("patch") or "").encode()) >= 10000 for p in paths)):
             refs = _prepare(paths, base, head, files)
             paged = True
             sections.append(f"【{title}】{focus}。対象{len(paths)}件 " + "、".join(paths) +

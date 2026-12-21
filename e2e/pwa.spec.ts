@@ -39,7 +39,7 @@ test('1回開いた後は、電波を切っても遊び始められる', async (
 
 /** 先に保存しない背景（scripts/lib/pwa-files.ts の DEFERRED_BACKDROP_URL と同じ形） */
 const DEFERRED =
-  /\/assets\/(?:cave|ruins|fruit|snow|festival|factory|observatory)-(?:battle|lair|field-\d+)-[\w-]+\.webp$/
+  /\/assets\/(?:cave|ruins|fruit|snow|festival|factory|observatory|library)-(?:battle|lair|field-\d+)-[\w-]+\.webp$/
 /** 外した背景をしまうキャッシュ（AREA_BACKDROPS_CACHE） */
 const AREA_CACHE = 'area-backdrops'
 /** 外したモンスターの絵をしまうキャッシュ（AREA_MONSTERS_CACHE） */

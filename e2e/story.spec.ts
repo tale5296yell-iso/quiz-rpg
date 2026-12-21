@@ -251,3 +251,52 @@ test('物語の通し：プロローグから森のぬしと手紙まで', async
   await expect(page.locator('.lt-paper')).toBeVisible()
   expect(errors).toEqual([])
 })
+
+test('図書館の章の終わりで手紙に飛ばしても、ショカンの絵が届いてからふわっと現れる', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  // 通常の絵だけを止める。まばたきの絵が先に着いても、目だけが浮かんではいけない。
+  let release: (() => void) | undefined
+  const held = new Promise<void>((resolve) => {
+    release = resolve
+  })
+  await page.route(/\/shokan-[\w-]{8}\.webp$/, async (route) => {
+    await held
+    await route.continue()
+  })
+  const portrait = page.locator('.st-mon-boss .monster-art')
+  const opacity = () =>
+    portrait.evaluate((art) => {
+      let value = 1
+      for (let el: Element | null = art; el; el = el.parentElement) {
+        value *= Number(getComputedStyle(el).opacity)
+      }
+      return value
+    })
+  try {
+    await page.goto('/?story')
+    await page.getByRole('button', { name: /図書館/ }).click()
+    await page.getByRole('button', { name: /章の終わり/ }).click()
+    await page.locator('.st-skip').click()
+    await page.locator('.lt-desk').waitFor()
+    await page.waitForTimeout(GUARD_MS)
+    await page.locator('.lt-foot button').click()
+    await portrait.waitFor({ state: 'attached' })
+    // 先にフェードが進んでしまう旧実装なら、ここで不透明になる。
+    await page.waitForTimeout(1200)
+    expect(await opacity()).toBe(0)
+  } finally {
+    release?.()
+  }
+  await expect
+    .poll(
+      async () => {
+        const current = await opacity()
+        return current > 0.05 && current < 0.95
+      },
+      { intervals: [50] },
+    )
+    .toBe(true)
+  await expect.poll(opacity).toBe(1)
+})

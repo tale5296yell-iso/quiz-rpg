@@ -462,7 +462,7 @@ async function measureSizes(
           data: new Uint8Array(data),
         }),
         aspect: set.aspect,
-        scale: set.scale ?? 1,
+        scale: set.battleScale ?? set.scale ?? 1,
         eyesRy: set.eyes?.ry ?? null,
       })
     }

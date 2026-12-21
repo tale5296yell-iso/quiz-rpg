@@ -333,6 +333,19 @@ describe('道に立っているモンスター（onStage）', () => {
       'hasamin',
     ])
   })
+  it('手紙を開く前から閉じた後の間まで、部屋に残ったショカンだけが立ち続ける', () => {
+    for (const [areaId, who] of [
+      ['library', 'shokan'],
+      ['observatory', null],
+    ] as const) {
+      const steps = sceneSteps({ kind: 'ending', areaId })
+      const letter = steps.findIndex((s) => s.kind === 'letter')
+      expect(steps[letter + 1]).toMatchObject({ kind: 'still', veil: null })
+      for (let i = letter - 1; i <= letter + 2; i++) {
+        expect(onStage(steps, i), `${areaId} の ${i + 1}窓目`).toBe(who)
+      }
+    }
+  })
   it('7章の ぬしの前：姿を書く地の文の窓から、話すまでの窓も タクミンが立っている（M26）', () => {
     const steps = sceneSteps({ kind: 'boss', areaId: 'factory', first: true })
     const at = steps.findIndex((s) => s.kind === 'talk' && s.line.enters === 'takumin')
@@ -600,7 +613,7 @@ describe('絵への寄りと、話す人の顔（いその指摘 2026-12-14）',
   })
 })
 
-describe('屋根の上で離れて伏せる（standsFar。M27）', () => {
+describe('立ち絵を離して置く（standsFar。M27・M28）', () => {
   it('話す窓だけでなく、同じ絵の上の間（still）でも離れた置き方のまま（間の窓で ぬしの位置に一瞬 戻らない）', () => {
     const still = {
       kind: 'still',
@@ -613,6 +626,8 @@ describe('屋根の上で離れて伏せる（standsFar。M27）', () => {
     } as const
     expect(standsFar(still)).toBe(true)
     expect(standsFar({ ...still, art: 'observatoryBox' })).toBe(false)
+    expect(standsFar({ ...still, art: 'libraryJournal' })).toBe(true)
+    expect(standsFar({ ...still, art: 'libraryLair' })).toBe(false)
     expect(standsFar({ ...still, art: null })).toBe(false)
     expect(standsFar(undefined)).toBe(false)
   })

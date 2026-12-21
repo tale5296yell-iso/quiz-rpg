@@ -101,8 +101,7 @@ export function PartyRow({
           foreseen.targetIds.includes(m.id) &&
           m.state !== 'covering'
         // 札の文が「ねらい」になるときだけ、警告の色にする（色だけで示さない）
-        const showAim =
-          aimed && (m.state === 'wait' || m.state === 'ready' || m.state === 'passive')
+        const showAim = aimed && m.state !== 'enduring'
         const chip = fainted
           ? say(BATTLE.faintedLabel)
           : showAim

@@ -1098,6 +1098,19 @@
   margin: 0 calc(13cqw - 8px);
 }
 
+/* 魔法の図書館（M28。1200×561：上 135（本とろうそくの下）・左右 48（木の棒）・下 150（羽根ペンの上）。
+   上の角の本とろうそくは端から x 170、下の角の羽根ペンは x 130 まで。革の地に温かい白と金の字を載せる */
+.sheetm.win.at-library.sheetm-has-art {
+  --at-title: #fff3d6;
+  --at-accent: #ffd27a;
+  border-image-slice: 24.06% 4% 26.74% 4% fill;
+  border-image-width: 11.25cqw 4cqw 12.5cqw;
+  padding: calc(5cqw + 8px) calc(6cqw + 8px) calc(3cqw + 8px);
+}
+.sheetm.win.at-library.sheetm-has-art .sheetm-btns {
+  margin: 0 calc(12cqw - 8px);
+}
+
 /* ---------- まだ行けない土地をおおう雲の海（cloudSea.ts）。ひらくと、その土地の分だけ左右へ割れる ---------- */
 .sea {
   position: absolute;

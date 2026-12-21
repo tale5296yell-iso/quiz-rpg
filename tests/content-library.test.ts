@@ -51,10 +51,10 @@ describe('魔法の図書館（M28 の A2）', () => {
     ])
   })
 
-  it('戦闘の背景は作らない（M26 の D12）。ぬし戦の背景だけ。窓の絵が無い間は art.sheet を書かない（色の窓）', () => {
+  it('ザコ戦は道の絵を使い、ぬし戦と窓は図書館の専用の絵を使う（M26 の D12）', () => {
     expect(library.art?.battle).toBeUndefined()
-    expect(library.art?.boss).toBeDefined()
-    expect(library.art?.sheet).toBeUndefined()
+    expect(library.art?.boss).toBe('library-lair')
+    expect(library.art?.sheet).toBe('sheet-library')
   })
 
   it('全ステージに目安 Lv がある（M25。pnpm sim --guide の値）', () => {
@@ -62,15 +62,9 @@ describe('魔法の図書館（M28 の A2）', () => {
   })
 
   it('ステージの道の絵の並び（7ステージ：S1[1]・S2[2]・S3[2]・S4[3]・S5[3]・S6[4]・S7[4]。ステージの名前の場所の絵で始まる）', () => {
-    expect(library.stages.map((s) => s.fields?.map((f) => f.replace(/^.*-field-/, '')))).toEqual([
-      ['1'],
-      ['2'],
-      ['2'],
-      ['3'],
-      ['3'],
-      ['4'],
-      ['4'],
-    ])
+    expect(library.stages.map((s) => s.fields)).toEqual(
+      [1, 2, 2, 3, 3, 4, 4].map((n) => [`library-field-${n}`]),
+    )
   })
 
   it('物語の道の話し手（下書きの道1〜7）が、そのステージに出る', () => {

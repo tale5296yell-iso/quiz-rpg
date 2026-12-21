@@ -58,12 +58,12 @@
   --st-num: #e2b44a;
   --st-sub: #f8e8c8;
 }
-/* 魔法の図書館：夜の書庫の紫と、古い本の金（M28。窓の絵が届いたら、絵の色に合わせて直す） */
+/* 魔法の図書館：古い本の革の茶と、ろうそくの灯の金（M28） */
 .stage-screen.st-library {
-  --st-card: #24173c;
-  --st-shade: 14 8 26;
-  --st-num: #c9a24a;
-  --st-sub: #efe2ff;
+  --st-card: #402016;
+  --st-shade: 28 10 5;
+  --st-num: #e2ac4e;
+  --st-sub: #ffeaca;
 }
 .stage-body {
   position: relative;
@@ -120,6 +120,10 @@
 .stage-head.sheetm.win.at-observatory.sheetm-has-art {
   /* 見出しは上の星（y 80 まで）の下に。一言は下の角の望遠鏡と地球儀（左右の端から 12.5% まで）に届かないよう、内へ寄せる */
   padding: calc(6.7cqw + 2px) calc(13cqw) calc(4.5cqw + 4px);
+}
+.stage-head.sheetm.win.at-library.sheetm-has-art {
+  /* 見出しは上の本（y 60）の下に、一言は下の角の羽根ペン（端から x 130）より内側に */
+  padding: calc(5cqw + 4px) 13cqw calc(3cqw + 4px);
 }
 .stage-head .sheetm-title {
   font-size: 19px;

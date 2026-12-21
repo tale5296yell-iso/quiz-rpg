@@ -10,7 +10,7 @@ const root = resolve(import.meta.dirname, '..')
 const readJson = (...path: string[]): unknown =>
   JSON.parse(readFileSync(resolve(root, ...path), 'utf8'))
 
-type MonsterRow = { id: string; art?: { emoji?: string; image?: string } }
+type MonsterRow = { id: string; baseId: string; art?: { emoji?: string; image?: string } }
 type AreaRow = { id: string; bossId: string; rareMonsterId?: string; art?: { sheet?: string } }
 type EyesRow = { x: number; y: number; rx: number; ry: number }
 type ArtJson = {
@@ -26,7 +26,6 @@ const areas = readJson('src', 'data', 'areas.json') as AreaRow[]
 const artJson = readJson('src', 'data', 'art.json') as ArtJson
 
 const library = areas.find((a) => a.id === 'library')
-const monsterIds = monsters.map((m) => m.id).filter((id) => id.endsWith('-library'))
 // 修行の子（training*-library）は全エリア共通の絵なので、ここでは見ない
 const libraryMonsters = monsters.filter(
   (m) => m.id.endsWith('-library') && !m.id.startsWith('training'),
@@ -54,14 +53,13 @@ describe('魔法の図書館の絵：モンスター', () => {
     expect(libraryMonsters).toHaveLength(11)
     expect(libraryMonsters.map((m) => m.id)).toContain(library?.bossId)
     expect(libraryMonsters.map((m) => m.id)).toContain(library?.rareMonsterId)
-    expect(monsterIds.length).toBeGreaterThanOrEqual(11)
   })
 
   it.each(libraryMonsters.map((m) => [m.id, m] as const))(
     '%s：絵の名前（art.image）があり、絵と目閉じの WebP が実在する',
     (_id, m) => {
       const image = m.art?.image
-      expect(image, `${m.id} に art.image がありません`).toBeTruthy()
+      expect(image).toBe(m.baseId)
       if (image === undefined) return
       expect(webpProblem(monsterFile(image))).toBeNull()
       expect(webpProblem(monsterFile(image, true))).toBeNull()

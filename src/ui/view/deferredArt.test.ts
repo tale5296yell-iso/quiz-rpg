@@ -54,9 +54,9 @@ describe('deferredMonsterImages（本番のデータ）', () => {
     }
   })
 
-  it('魔法の図書館のザコ2組目までの絵とファイルの数を確かめる', () => {
-    expect(images).toHaveLength(83)
-    expect(deferredMonsterFiles(images, catalog)).toHaveLength(171)
+  it('魔法の図書館の全11体までの絵とファイルの数を確かめる', () => {
+    expect(images).toHaveLength(88)
+    expect(deferredMonsterFiles(images, catalog)).toHaveLength(181)
   })
 
   it('ファイルは art.json にある差分だけ（無い -blink を作らない）', () => {

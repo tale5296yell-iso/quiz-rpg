@@ -246,6 +246,18 @@ export function onStage(
   // 文のない間は、その前の窓と同じ
   if (isPause(steps[index])) return onStage(steps, index - 1, host)
   const now = steps[index]
+  // 同じ場所で手紙を開いて閉じる間も、その場に残った子を消さない（9章のショカン）。
+  // 手紙の前に立ち去った子（8章のテンモン）は、直前の窓でも立っていない。
+  const prev = steps[index - 1]
+  if (
+    (now?.kind === 'letter' ||
+      (now?.kind === 'still' && now.veil === null && !now.title && now.letters.length === 0)) &&
+    hasFloor(now.art) &&
+    (prev?.kind === 'letter' || (now.kind === 'letter' && prev?.kind === 'talk')) &&
+    prev.art === now.art
+  ) {
+    return onStage(steps, index - 1, host)
+  }
   if (now?.kind !== 'talk' || !hasFloor(now.art) || now.line.unseen === true) return null
   for (let i = index; i >= 0; i--) {
     const step = steps[i]

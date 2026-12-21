@@ -1915,7 +1915,7 @@
     "skill": "revive",
     "hpType": "sturdy",
     "attackStyle": "strike",
-    "art": { "emoji": "👅" },
+    "art": { "emoji": "👅", "image": "mojikui" },
     "description": "{長|なが}い {舌|した}で {本|ほん}の ページを めくる アリクイ。{赤|あか}い マントが お{気|き}に{入|い}り。"
   },
   {
@@ -1931,7 +1931,7 @@
     "skill": "cheer",
     "hpType": "normal",
     "attackStyle": "light",
-    "art": { "emoji": "🔯" },
+    "art": { "emoji": "🔯", "image": "runkusu" },
     "description": "{背中|せなか}に {金色|きんいろ}の {魔法陣|まほうじん}の もようが {光|ひか}る ヤマネコ。{耳|みみ}の {先|さき}に {黒|くろ}い {毛|け}の {房|ふさ}。"
   },
   {
@@ -1947,7 +1947,7 @@
     "skill": "cover",
     "hpType": "sturdy",
     "attackStyle": "strike",
-    "art": { "emoji": "🐘" },
+    "art": { "emoji": "🐘", "image": "zousho" },
     "charge": true,
     "description": "{背中|せなか}に {本棚|ほんだな}を {積|つ}んだ ゾウ。{一歩|いっぽ} {歩|ある}くたびに、{本|ほん}が かたかた {鳴|な}る。"
   },
@@ -1964,7 +1964,7 @@
     "skill": "openBook",
     "hpType": "sturdy",
     "attackStyle": "light",
-    "art": { "emoji": "📜" },
+    "art": { "emoji": "📜", "image": "shokan" },
     "sweep": true,
     "charge": true,
     "description": "{分厚|ぶあつ}い {本|ほん}を {抱|かか}えた、{赤|あか}い ローブの オランウータン。{読|よ}んだ {本|ほん}は {全部|ぜんぶ} {覚|おぼ}えている。"
@@ -1982,7 +1982,7 @@
     "skill": "shards",
     "hpType": "frail",
     "attackStyle": "light",
-    "art": { "emoji": "💠" },
+    "art": { "emoji": "💠", "image": "lumifere" },
     "description": "{体|からだ}に {魔法|まほう}の {文字|もじ}が {青|あお}く {光|ひか}る、{白|しろ}い フェレット。{本棚|ほんだな}の {間|あいだ}を {走|はし}り{回|まわ}る。"
   },
   {

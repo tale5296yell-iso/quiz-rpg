@@ -1305,7 +1305,7 @@
           "yomimi-library",
           "jishoreon-library"
         ],
-        "fields": ["observatory-field-1"],
+        "fields": ["library-field-1"],
         "guide": { "relaxed": 23, "normal": 24, "challenge": 25 },
         "missions": [
           {
@@ -1330,7 +1330,7 @@
           "jishoreon-library",
           "nazofin-library"
         ],
-        "fields": ["observatory-field-2"],
+        "fields": ["library-field-2"],
         "guide": { "relaxed": 24, "normal": 24, "challenge": 25 },
         "missions": [
           {
@@ -1357,7 +1357,7 @@
           "nazofin-library",
           "houkin-library"
         ],
-        "fields": ["observatory-field-2"],
+        "fields": ["library-field-2"],
         "guide": { "relaxed": 24, "normal": 24, "challenge": 25 },
         "missions": [
           {
@@ -1383,7 +1383,7 @@
           "houkin-library",
           "mojikui-library"
         ],
-        "fields": ["observatory-field-3"],
+        "fields": ["library-field-3"],
         "guide": { "relaxed": 24, "normal": 25, "challenge": 25 },
         "missions": [
           {
@@ -1408,7 +1408,7 @@
           "mojikui-library",
           "runkusu-library"
         ],
-        "fields": ["observatory-field-3"],
+        "fields": ["library-field-3"],
         "guide": { "relaxed": 24, "normal": 25, "challenge": 26 },
         "missions": [
           {
@@ -1435,7 +1435,7 @@
           "runkusu-library",
           "jishoreon-library"
         ],
-        "fields": ["observatory-field-4"],
+        "fields": ["library-field-4"],
         "guide": { "relaxed": 25, "normal": 25, "challenge": 26 },
         "missions": [
           {
@@ -1460,7 +1460,7 @@
           "zousho-library",
           "houkin-library"
         ],
-        "fields": ["observatory-field-4"],
+        "fields": ["library-field-4"],
         "guide": { "relaxed": 25, "normal": 26, "challenge": 27 },
         "missions": [
           {
@@ -1482,7 +1482,8 @@
     "rareMonsterId": "lumifere-library",
     "trainingMonsterIds": ["training1-library", "training2-library", "training3-library"],
     "art": {
-      "boss": "observatory-lair"
+      "boss": "library-lair",
+      "sheet": "sheet-library"
     }
   }
 ]

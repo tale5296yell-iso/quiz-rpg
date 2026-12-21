@@ -398,6 +398,15 @@
   height: min(38%, 280px);
   animation: none;
 }
+/* 9章の日誌：見開きの下端は絵の上から約52%。ショカンは読書台の右手前に立たせ、左右のページを見せる */
+.st-mon-far[data-art="libraryJournal"] {
+  --mon-w: min(34%, 170px);
+  --art-scale-cap: 1;
+  left: calc(50% + min(29%, 16dvh));
+  bottom: auto;
+  top: 52%;
+  height: min(20%, 160px);
+}
 .st-mon-joined {
   bottom: 54%;
 }

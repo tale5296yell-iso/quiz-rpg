@@ -9,7 +9,7 @@ import { newSave } from '../src/game/save.ts'
 import type { SimResult } from '../src/game/simulate.ts'
 import { readRawContent } from './lib/fs-content.ts'
 import { memoryArrivalCache } from './lib/sim-cache.ts'
-import { scenarios, TARGETS } from './lib/sim-config.ts'
+import { SIM_AREA_IDS, scenarios, TARGETS } from './lib/sim-config.ts'
 import { firstAreaWeaknessGenres, syntheticQuestions } from './lib/sim-content.ts'
 import { lowerMedian, nonDecreasing, runGuide } from './lib/sim-guide.ts'
 import { aggregate, judge, percentile90, runSim, type ScenarioStats } from './lib/sim-report.ts'
@@ -78,6 +78,18 @@ describe('runSim', () => {
 })
 
 describe('シナリオ', () => {
+  it('本番のエリアを順番にすべて測り、火山の谷の7ステージも平均224問を目安にする', () => {
+    const areas = [...productionContent().areas].sort((a, b) => a.order - b.order)
+    expect(SIM_AREA_IDS).toEqual(areas.map((area) => area.id))
+    expect(TARGETS.find((t) => t.area === 'volcano' && t.metric === 'questionsMean')).toMatchObject(
+      {
+        player: 'mid',
+        difficulty: 'relaxed',
+        max: 224,
+      },
+    )
+  })
+
   it('判定のシナリオは、2つの組 × 想定3 × 難易度3 × いそ の スキル（あり・いやしだけ・なし）。顔ぶれは first', () => {
     const judge = scenarios('synthetic').filter((s) => s.group === 'judge')
     expect(judge).toHaveLength(2 * 3 * 3 * 3)
@@ -133,6 +145,7 @@ describe('集計と判定', () => {
         koutai: 0,
         erabiboshi: 0,
         mitooshi: 0,
+        wakeai: 0,
       },
       zakoBattleQuestions: [3, 5],
       questionsByStage: [10],

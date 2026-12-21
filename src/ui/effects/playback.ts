@@ -33,9 +33,9 @@ export const CUE_MS: Readonly<Record<CueKind, number>> = {
   tutorialPoint: 900,
   tutorialGiveUp: 1200,
   joined: 1600,
-  // 斬り線 → 敵がはねる → ダメージの数
+  // 単発の通常攻撃
   attack: 900,
-  // 2匹目からの攻撃：顔が跳ねる → 攻撃の演出 → ダメージの数（短く。M19 の N17）
+  // 旧来の単独演出。連撃では attackSequence の長さを使う
   attackNext: 550,
   weaknessHit: 900,
   weaknessRevealed: 1100,
@@ -69,6 +69,7 @@ export const CUE_MS: Readonly<Record<CueKind, number>> = {
   erabiboshi: 1200,
   // M28：みとおし（だれに どれくらい 来るかを読める長さ）
   mitooshi: 1400,
+  wakeai: 1000,
   // ボスが つぶれて消える（ザコは結果表示で倒れている）
   playerDefeated: 1000,
 }
@@ -76,6 +77,8 @@ export const CUE_MS: Readonly<Record<CueKind, number>> = {
 /** 飛ばせるまでの最低時間（手応えの中心の cue。D10） */
 export const MIN_MS: Readonly<Partial<Record<CueKind, number>>> = {
   weaknessHit: 600,
+  weaknessRevealed: 600,
+  preparedHit: 600,
   bossAppear: 600,
   // スキルの名前と、仲間になった知らせは、連打で読み飛ばさない
   skill: 800,
@@ -95,6 +98,8 @@ const READING: ReadonlySet<CueKind> = new Set<CueKind>([
   // ボスの登場の「ため」（T3）
   'bossAppear',
   'weaknessHit',
+  'weaknessRevealed',
+  'preparedHit',
   'skill',
   'joined',
   // ためる攻撃・全体攻撃の予告（読ませる）
@@ -156,6 +161,7 @@ const INTERRUPTIBLE: ReadonlySet<CueKind> = new Set<CueKind>([
   'koutai',
   'erabiboshi',
   'mitooshi',
+  'wakeai',
 ])
 
 /** index から後の cue が、どれも途中で押してよいものか */
@@ -171,12 +177,26 @@ export type PlaybackState = {
   readonly startedAt: number
   /** 今の cue を出し始めた時刻 */
   readonly cueStartedAt: number
+  /** 今の攻撃で着弾した数。HP 表示だけを進め、cue の起点は変えない */
+  readonly landed: number
   /** 今の cue の文を、タップで全文出した（cue が変わると false。M9 の D3） */
   readonly revealed: boolean
 }
 
 export function startPlayback(key: string, now: number): PlaybackState {
-  return { key, index: 0, startedAt: now, cueStartedAt: now, revealed: false }
+  return { key, index: 0, startedAt: now, cueStartedAt: now, landed: 0, revealed: false }
+}
+
+/** 着弾または cue の終わりまでの、cue の始まりからの時間 */
+export function nextTickMs(state: PlaybackState, cue: Cue, reduced: boolean): number {
+  if (cue.attack !== undefined)
+    return cue.attack.hits[state.landed]?.impactMs ?? cue.attack.durationMs
+  return cueDuration(cue.kind, reduced, cue.text, cue.attackKind)
+}
+
+/** 弱点は正解や技名を出した時刻ではなく「効果抜群！」を重ねる攻撃の頭から保護する */
+function minimumMs(cue: Cue): number {
+  return MIN_MS[cue.attack?.weakness ? 'weaknessHit' : cue.kind] ?? 0
 }
 
 /** 今の cue を飛ばしてよいか */
@@ -184,7 +204,7 @@ export function canSkip(state: PlaybackState, cues: readonly Cue[], now: number)
   const cue = cues[state.index]
   if (cue === undefined) return false
   if (now - state.startedAt < SKIP_LOCK_MS) return false
-  return now - state.cueStartedAt >= (MIN_MS[cue.kind] ?? 0)
+  return now - state.cueStartedAt >= minimumMs(cue)
 }
 
 export type PlaybackStep = {
@@ -206,6 +226,14 @@ export function advancePlayback(
 ): PlaybackStep {
   const cue = cues[state.index]
   if (cue === undefined) return { state, done: true, skipped: null }
+  if (input.type === 'tick' && cue.attack !== undefined) {
+    const elapsed = input.now - state.cueStartedAt
+    if (elapsed < cue.attack.durationMs) {
+      // 復帰時は既に経過した着弾まで一度で追いつく。タップならそのまま次の cue へ。
+      const landed = cue.attack.hits.filter((hit) => hit.impactMs <= elapsed).length
+      return { state: { ...state, landed }, done: false, skipped: null }
+    }
+  }
   if (input.type === 'tap') {
     if (!canSkip(state, cues, input.now)) return { state, done: false, skipped: null }
     // 文字送りの途中なら、まず全文を出すだけ（次のタップで次の cue。M9 の D3）
@@ -224,6 +252,8 @@ export function advancePlayback(
     ...state,
     index: nextIndex,
     cueStartedAt: input.now,
+    // 再生済みになるまで最後の cue を残す1フレームでも、HP を攻撃前に戻さない。
+    landed: nextIndex >= cues.length ? (cue.attack?.hits.length ?? 0) : 0,
     revealed: false,
   }
   return {
@@ -265,11 +295,15 @@ export function turnDurationMs(
   options: { readonly skip: boolean; readonly reduced: boolean },
 ): number {
   return cues.reduce((sum, cue, i) => {
-    if (!options.skip) return sum + cueDuration(cue.kind, options.reduced, cue.text, cue.attackKind)
+    if (!options.skip)
+      return (
+        sum +
+        (cue.attack?.durationMs ?? cueDuration(cue.kind, options.reduced, cue.text, cue.attackKind))
+      )
     // 道の cue は、まとめて1回のタップで飛ばす（2つ目からは0）
     const prev = cues[i - 1]
     if (isFieldCue(cue.kind) && prev !== undefined && isFieldCue(prev.kind)) return sum
-    const lock = Math.max(i === 0 ? SKIP_LOCK_MS : 0, MIN_MS[cue.kind] ?? 0)
+    const lock = Math.max(i === 0 ? SKIP_LOCK_MS : 0, minimumMs(cue))
     const typing = cue.typed && typeDurationMs(cue.text, options.reduced) > 0
     const taps = (typing ? 2 : 1) * TAP_INTERVAL_MS
     return sum + Math.max(lock, taps)

@@ -10,6 +10,7 @@ import { toPlainText } from '../../../data/furigana.ts'
 import { ART_URLS } from '../../../data/load.ts'
 import type { ArtCatalog } from '../../../data/schema.ts'
 import type { DisplayMode } from '../../../game/types.ts'
+import { BATTLE } from '../../../text/battle.ts'
 import { whistleLineOf } from '../../../text/companions.ts'
 import { say } from '../../../text/entry.ts'
 import { COMMON, WHISTLE } from '../../../text/screens.ts'
@@ -264,7 +265,7 @@ function lineText(line: WhistleLine): string {
     case 'exp':
       return say(WHISTLE.exp, { n: line.n })
     case 'levelUp':
-      return say(WHISTLE.levelUp, { n: line.n })
+      return `${say(WHISTLE.levelUp, { n: line.n })}　${say(BATTLE.attackRise, line.attack)}`
     case 'bondUp':
       return say(WHISTLE.bondUp, { n: line.n })
     case 'bondNext':

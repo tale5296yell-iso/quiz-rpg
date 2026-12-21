@@ -762,20 +762,31 @@ describe('parseContent：警告（content は返す）', () => {
     expect(messages(result, 'warning')).toEqual([])
   })
 
-  it('ためる攻撃（charge）はボスだけ。ザコに付けるとエラー（M15 の D2）', () => {
+  it('ためる攻撃（charge）は、ランク3より前のエリアではボスだけ。ザコに付けるとエラー（M15 の D2）', () => {
     expect(
       messages(parse(withMonsters(replaceMonster('boss', { charge: true }))), 'error'),
     ).toEqual([])
     const zako = messages(parse(withMonsters(replaceMonster('t1', { charge: true }))), 'error')
-    expect(zako.join('\n')).toContain('ボスでないモンスター t1 に charge があります')
+    expect(zako.join('\n')).toContain('t1 に charge があります')
   })
 
-  it('レアにも charge は付けられない（M16 で検査を広げた）', () => {
+  it('ランク3から先のエリア（図書館から）は、ザコにも charge を付けてよい（M28 の Q4）', () => {
+    const late = withMonsters(replaceMonster('t1', { charge: true }), { order: 9 })
+    expect(messages(parse(late), 'error').filter((m) => m.includes('charge'))).toEqual([])
+    // 境目は BALANCE の zakoFromRank で決まる
+    const stricter = {
+      ...BALANCE,
+      bossCharge: { ...BALANCE.bossCharge, zakoFromRank: 4 },
+    }
+    expect(messages(parse(late, stricter), 'error').join('\n')).toContain('t1 に charge があります')
+  })
+
+  it('レアにも charge は付けられない（M16 で検査を広げた。ランク3から先のエリアでも）', () => {
     const rare = monster('r1', 'rika', { charge: true })
-    const result = parse(withMonsters([...MONSTERS, rare], { rareMonsterId: 'r1' }))
-    expect(messages(result, 'error').join('\n')).toContain(
-      'ボスでないモンスター r1 に charge があります',
-    )
+    for (const order of [1, 9]) {
+      const result = parse(withMonsters([...MONSTERS, rare], { rareMonsterId: 'r1', order }))
+      expect(messages(result, 'error').join('\n')).toContain('r1 に charge があります')
+    }
   })
 })
 

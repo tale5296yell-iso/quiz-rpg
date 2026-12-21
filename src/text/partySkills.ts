@@ -6,6 +6,14 @@
 import { t } from './entry.ts'
 
 export const SKILL_BATTLE = {
+  wakeai: t('bubble', 'わけあい！ HPを {分|わ}けた！'),
+  wakeaiTitle: t('label', 'HPを <n> {分|わ}ける？'),
+  wakeaiGive: t('label', 'わたす'),
+  wakeaiTake: t('label', 'もらう'),
+  wakeaiOk: t('label', '{分|わ}ける'),
+  reasonShareFew: t('label', '{戦|たたか}える {仲間|なかま}が 2{匹|ひき} {必要|ひつよう}'),
+  reasonShareFull: t('label', 'ほかの {仲間|なかま}は HPが {満|まん}タン'),
+  reasonShareClose: t('label', 'HPの {差|さ}が 2{以上|いじょう} {必要|ひつよう}'),
   /** ふんばり を押せない理由：次の敵の番は ちからを ためる（攻撃しない。計画レビュー E推1） */
   reasonNoAttack: t('label', '{次|つぎ}は {攻撃|こうげき}して こない'),
   /** ふんばり を押せない理由：だれも次の攻撃で HP 0 になりえない（計画レビュー G2） */
@@ -24,7 +32,7 @@ export const SKILL_BATTLE = {
   soup: t('bubble', 'あったか スープ！ <name>の HPが <hp> {回復|かいふく}'),
   /**
    * れんけい を ためている間、ジャンルの候補の札に出す足し（その ジャンルが得意な仲間の数。上限 cap）。
-   * 得意の「+1」と見分けられるよう、何の数かを書く（M24 の実装レビュー。375px 幅で札の段の高さが変わらないのを確かめた）
+   * 得意の「↑」と見分けられるよう、何の数かを書く（M24 の実装レビュー。375px 幅で札の段の高さが変わらないのを確かめた）
    */
   chainBonus: t('label', 'れんけい ＋<n>'),
   /** おおにぎわい を ためている間、ため の札に出す今の上乗せ（次の正解で 仲間1匹ずつに足す数。M25 の D2） */

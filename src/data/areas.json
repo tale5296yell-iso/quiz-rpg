@@ -27,7 +27,7 @@
           },
           {
             "kind": "combo",
-            "combo": 3
+            "combo": 2
           }
         ]
       },
@@ -45,7 +45,7 @@
         "missions": [
           {
             "kind": "variety",
-            "count": 3
+            "count": 2
           },
           {
             "kind": "quick",
@@ -76,7 +76,7 @@
           },
           {
             "kind": "variety",
-            "count": 4
+            "count": 3
           },
           {
             "kind": "weakness",
@@ -98,7 +98,7 @@
         "missions": [
           {
             "kind": "combo",
-            "combo": 5
+            "combo": 3
           },
           {
             "kind": "stars",
@@ -125,7 +125,7 @@
         "missions": [
           {
             "kind": "combo",
-            "combo": 6
+            "combo": 5
           },
           {
             "kind": "keepHp"
@@ -176,7 +176,7 @@
           },
           {
             "kind": "combo",
-            "combo": 3
+            "combo": 2
           }
         ]
       },
@@ -198,7 +198,7 @@
           },
           {
             "kind": "combo",
-            "combo": 4
+            "combo": 3
           },
           {
             "kind": "stars",
@@ -225,7 +225,7 @@
           },
           {
             "kind": "variety",
-            "count": 4
+            "count": 3
           },
           {
             "kind": "quick",
@@ -247,7 +247,7 @@
         "missions": [
           {
             "kind": "combo",
-            "combo": 5
+            "combo": 4
           },
           {
             "kind": "skill",
@@ -273,7 +273,7 @@
         "missions": [
           {
             "kind": "combo",
-            "combo": 6
+            "combo": 5
           },
           {
             "kind": "keepHp"
@@ -342,7 +342,7 @@
         "missions": [
           {
             "kind": "combo",
-            "combo": 4
+            "combo": 3
           },
           {
             "kind": "skill",
@@ -368,7 +368,7 @@
         "missions": [
           {
             "kind": "variety",
-            "count": 4
+            "count": 3
           },
           {
             "kind": "weakness",
@@ -395,11 +395,11 @@
         "missions": [
           {
             "kind": "combo",
-            "combo": 5
+            "combo": 4
           },
           {
             "kind": "variety",
-            "count": 5
+            "count": 4
           },
           {
             "kind": "quick",
@@ -421,7 +421,7 @@
         "missions": [
           {
             "kind": "combo",
-            "combo": 8
+            "combo": 5
           },
           {
             "kind": "weakness",
@@ -515,7 +515,7 @@
         "missions": [
           {
             "kind": "combo",
-            "combo": 4
+            "combo": 3
           },
           {
             "kind": "stars",
@@ -542,7 +542,7 @@
         "missions": [
           {
             "kind": "variety",
-            "count": 5
+            "count": 4
           },
           {
             "kind": "keepHp"
@@ -575,7 +575,7 @@
           },
           {
             "kind": "combo",
-            "combo": 7
+            "combo": 5
           }
         ]
       }
@@ -750,7 +750,7 @@
           },
           {
             "kind": "combo",
-            "combo": 6
+            "combo": 5
           }
         ]
       }
@@ -891,7 +891,7 @@
         "missions": [
           {
             "kind": "variety",
-            "count": 5
+            "count": 4
           },
           {
             "kind": "skill",
@@ -925,7 +925,7 @@
           },
           {
             "kind": "combo",
-            "combo": 6
+            "combo": 5
           }
         ]
       }
@@ -1100,7 +1100,7 @@
           },
           {
             "kind": "combo",
-            "combo": 6
+            "combo": 5
           }
         ]
       }
@@ -1248,7 +1248,7 @@
           },
           {
             "kind": "variety",
-            "count": 5
+            "count": 4
           }
         ]
       },
@@ -1274,7 +1274,7 @@
           },
           {
             "kind": "combo",
-            "combo": 6
+            "combo": 5
           }
         ]
       }
@@ -1285,6 +1285,436 @@
     "art": {
       "boss": "observatory-lair",
       "sheet": "sheet-observatory"
+    }
+  },
+  {
+    "id": "library",
+    "order": 9,
+    "name": "{魔法|まほう}の{図書館|としょかん}",
+    "theme": [
+      "kotoba",
+      "eigo"
+    ],
+    "stages": [
+      {
+        "name": "{図書館|としょかん}の{庭|にわ}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "shiorin-library",
+          "pendori-library",
+          "yomimi-library",
+          "jishoreon-library"
+        ],
+        "fields": ["library-field-1"],
+        "guide": { "relaxed": 23, "normal": 24, "challenge": 25 },
+        "missions": [
+          {
+            "kind": "weakness",
+            "count": 1
+          },
+          {
+            "kind": "combo",
+            "combo": 3
+          },
+          {
+            "kind": "keepHp"
+          }
+        ]
+      },
+      {
+        "name": "{本棚|ほんだな}の{通路|つうろ}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "pendori-library",
+          "yomimi-library",
+          "jishoreon-library",
+          "nazofin-library"
+        ],
+        "fields": ["library-field-2"],
+        "guide": { "relaxed": 24, "normal": 24, "challenge": 25 },
+        "missions": [
+          {
+            "kind": "variety",
+            "count": 3
+          },
+          {
+            "kind": "stars",
+            "stars": 2,
+            "count": 3
+          },
+          {
+            "kind": "skill",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "name": "はしごの{本棚|ほんだな}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "yomimi-library",
+          "jishoreon-library",
+          "nazofin-library",
+          "houkin-library"
+        ],
+        "fields": ["library-field-2"],
+        "guide": { "relaxed": 24, "normal": 24, "challenge": 25 },
+        "missions": [
+          {
+            "kind": "combo",
+            "combo": 4
+          },
+          {
+            "kind": "weakness",
+            "count": 2
+          },
+          {
+            "kind": "quick",
+            "questions": 24
+          }
+        ]
+      },
+      {
+        "name": "{本|ほん}の{橋|はし}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "jishoreon-library",
+          "nazofin-library",
+          "houkin-library",
+          "mojikui-library"
+        ],
+        "fields": ["library-field-3"],
+        "guide": { "relaxed": 24, "normal": 25, "challenge": 25 },
+        "missions": [
+          {
+            "kind": "keepHp"
+          },
+          {
+            "kind": "skill",
+            "count": 2
+          },
+          {
+            "kind": "variety",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "name": "{浮|う}かぶ{本|ほん}の{広間|ひろま}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "nazofin-library",
+          "houkin-library",
+          "mojikui-library",
+          "runkusu-library"
+        ],
+        "fields": ["library-field-3"],
+        "guide": { "relaxed": 24, "normal": 25, "challenge": 26 },
+        "missions": [
+          {
+            "kind": "stars",
+            "stars": 3,
+            "count": 2
+          },
+          {
+            "kind": "quick",
+            "questions": 26
+          },
+          {
+            "kind": "combo",
+            "combo": 4
+          }
+        ]
+      },
+      {
+        "name": "{秘密|ひみつ}の{書庫|しょこ}の{扉|とびら}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "houkin-library",
+          "mojikui-library",
+          "runkusu-library",
+          "jishoreon-library"
+        ],
+        "fields": ["library-field-4"],
+        "guide": { "relaxed": 25, "normal": 25, "challenge": 26 },
+        "missions": [
+          {
+            "kind": "weakness",
+            "count": 3
+          },
+          {
+            "kind": "variety",
+            "count": 4
+          },
+          {
+            "kind": "keepHp"
+          }
+        ]
+      },
+      {
+        "name": "{大|おお}きな{読書|どくしょ}の{部屋|へや}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "mojikui-library",
+          "runkusu-library",
+          "zousho-library",
+          "houkin-library"
+        ],
+        "fields": ["library-field-4"],
+        "guide": { "relaxed": 25, "normal": 26, "challenge": 27 },
+        "missions": [
+          {
+            "kind": "skill",
+            "count": 2
+          },
+          {
+            "kind": "weakness",
+            "count": 3
+          },
+          {
+            "kind": "combo",
+            "combo": 5
+          }
+        ]
+      }
+    ],
+    "bossId": "shokan-library",
+    "rareMonsterId": "lumifere-library",
+    "trainingMonsterIds": ["training1-library", "training2-library", "training3-library"],
+    "art": {
+      "boss": "library-lair",
+      "sheet": "sheet-library"
+    }
+  },
+  {
+    "id": "volcano",
+    "order": 10,
+    "name": "{火山|かざん}の{谷|たに}",
+    "theme": [
+      "rika",
+      "chiri"
+    ],
+    "stages": [
+      {
+        "name": "{湯|ゆ}けむりの{谷口|たにぐち}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "hiimori-volcano",
+          "hinotoge-volcano",
+          "kurozuno-volcano",
+          "gotsutokage-volcano"
+        ],
+        "fields": ["volcano-field-1"],
+        "guide": {
+          "relaxed": 25,
+          "normal": 26,
+          "challenge": 27
+        },
+        "missions": [
+          {
+            "kind": "weakness",
+            "count": 1
+          },
+          {
+            "kind": "combo",
+            "combo": 4
+          },
+          {
+            "kind": "keepHp"
+          }
+        ]
+      },
+      {
+        "name": "{溶岩|ようがん}の{小道|こみち}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "hinotoge-volcano",
+          "kurozuno-volcano",
+          "gotsutokage-volcano",
+          "hibayabusa-volcano"
+        ],
+        "fields": ["volcano-field-2"],
+        "guide": {
+          "relaxed": 26,
+          "normal": 26,
+          "challenge": 27
+        },
+        "missions": [
+          {
+            "kind": "variety",
+            "count": 4
+          },
+          {
+            "kind": "stars",
+            "stars": 2,
+            "count": 3
+          },
+          {
+            "kind": "skill",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "name": "{黒岩|くろいわ}の{曲|ま}がり{角|かど}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "kurozuno-volcano",
+          "gotsutokage-volcano",
+          "hibayabusa-volcano",
+          "yoroiwani-volcano"
+        ],
+        "fields": ["volcano-field-2"],
+        "guide": {
+          "relaxed": 26,
+          "normal": 26,
+          "challenge": 27
+        },
+        "missions": [
+          {
+            "kind": "combo",
+            "combo": 3
+          },
+          {
+            "kind": "weakness",
+            "count": 2
+          },
+          {
+            "kind": "quick",
+            "questions": 22
+          }
+        ]
+      },
+      {
+        "name": "{石橋|いしばし}のたもと",
+        "zakoCount": 4,
+        "monsterIds": [
+          "gotsutokage-volcano",
+          "hibayabusa-volcano",
+          "yoroiwani-volcano",
+          "hinokiba-volcano"
+        ],
+        "fields": ["volcano-field-3"],
+        "guide": {
+          "relaxed": 26,
+          "normal": 26,
+          "challenge": 27
+        },
+        "missions": [
+          {
+            "kind": "keepHp"
+          },
+          {
+            "kind": "skill",
+            "count": 2
+          },
+          {
+            "kind": "variety",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "name": "{岩柱|いわばしら}の{石橋|いしばし}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "hibayabusa-volcano",
+          "yoroiwani-volcano",
+          "hinokiba-volcano",
+          "magutora-volcano"
+        ],
+        "fields": ["volcano-field-3"],
+        "guide": {
+          "relaxed": 26,
+          "normal": 27,
+          "challenge": 27
+        },
+        "missions": [
+          {
+            "kind": "stars",
+            "stars": 3,
+            "count": 2
+          },
+          {
+            "kind": "quick",
+            "questions": 27
+          },
+          {
+            "kind": "combo",
+            "combo": 4
+          }
+        ]
+      },
+      {
+        "name": "たいまつの{坂|さか}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "gotsutokage-volcano",
+          "yoroiwani-volcano",
+          "hinokiba-volcano",
+          "magutora-volcano"
+        ],
+        "fields": ["volcano-field-4"],
+        "guide": {
+          "relaxed": 26,
+          "normal": 27,
+          "challenge": 28
+        },
+        "missions": [
+          {
+            "kind": "weakness",
+            "count": 3
+          },
+          {
+            "kind": "variety",
+            "count": 4
+          },
+          {
+            "kind": "keepHp"
+          }
+        ]
+      },
+      {
+        "name": "{火口|かこう}の{闘技場|とうぎじょう}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "yoroiwani-volcano",
+          "hinokiba-volcano",
+          "magutora-volcano",
+          "kazandon-volcano"
+        ],
+        "fields": ["volcano-field-4"],
+        "guide": {
+          "relaxed": 27,
+          "normal": 27,
+          "challenge": 28
+        },
+        "missions": [
+          {
+            "kind": "skill",
+            "count": 2
+          },
+          {
+            "kind": "weakness",
+            "count": 3
+          },
+          {
+            "kind": "combo",
+            "combo": 5
+          }
+        ]
+      }
+    ],
+    "bossId": "gouen-volcano",
+    "rareMonsterId": "honoodori-volcano",
+    "trainingMonsterIds": [
+      "training1-volcano",
+      "training2-volcano",
+      "training3-volcano"
+    ],
+    "art": {
+      "boss": "volcano-lair",
+      "sheet": "sheet-volcano"
     }
   }
 ]

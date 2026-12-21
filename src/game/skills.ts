@@ -77,6 +77,7 @@ export function skillStatus(save: Save, companionId: string, ctx: GameContext): 
     case 'starUp':
     case 'starRead':
     case 'persistDouble':
+    case 'honki':
     case 'steadyDouble':
     case 'harvest':
     case 'chain':

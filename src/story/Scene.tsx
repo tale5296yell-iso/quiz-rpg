@@ -31,6 +31,7 @@ import { SHARD_LAND_MS, ShardFall } from './ShardFall.tsx'
 import { faceOf, standsFar } from './sceneArt.ts'
 import {
   artKey,
+  artOf,
   awaitsTap,
   COMPANION,
   canSkip,
@@ -107,6 +108,17 @@ const FLOATING: Readonly<Record<string, string>> = {
   chouchin: 'st-mon-float',
 }
 
+/** 道中だけ、枠に収めた後の立ち絵を足もとから拡大する。戦闘の倍率とは別に、体格で決める。 */
+const ROAD_ZOOM: Readonly<Record<string, number>> = {
+  mochiyaku: 1.15,
+  mojikui: 1.08,
+  zousho: 1.13,
+  gotsutokage: 1.1,
+  yoroiwani: 1.15,
+  hinokiba: 1.15,
+  kazandon: 1.2,
+}
+
 export function Scene({
   scene,
   ctx,
@@ -115,6 +127,7 @@ export function Scene({
   seenArt,
   onArt,
   star = SAMPLE_STAR,
+  gallery = false,
   onDone,
 }: StorySceneProps) {
   const reduced = useReducedMotion()
@@ -123,7 +136,9 @@ export function Scene({
   // 戦闘の画面の上に窓だけを重ねるのは、知恵比べと、ぬしの前の2回目から（1窓）。
   // ぬしと初めて話すときは、ぬしの部屋だけを見せる（いその決定 2026-12-14。どの ぬしも）
   const meeting = scene.kind === 'boss' && scene.first
-  const over = scene.kind === 'tutorial' || (scene.kind === 'boss' && !scene.first)
+  // 一覧で再戦の一言を読むときは、戦闘画面の代わりに部屋と立ち絵を出す。
+  const showBoss = meeting || (gallery && scene.kind === 'boss')
+  const over = scene.kind === 'tutorial' || (scene.kind === 'boss' && !showBoss)
   const [shown, setShown] = useState<Shown>(() => {
     const index = seenArt === undefined ? 0 : resumeIndex(steps, seenArt)
     const first = meeting
@@ -171,6 +186,8 @@ export function Scene({
   useEffect(() => {
     if (scene.kind === 'boss') prepareBgm('boss')
     if (scene.kind !== 'won') return
+    // 最初のひと言を読んでいる間に、続きの会話の曲を先に作る
+    prepareBgm('bond')
     prepareBgm('clear')
     prepareBgm('home')
     prepareSounds(sceneSteps({ kind: 'ending', areaId: scene.areaId }))
@@ -363,7 +380,13 @@ export function Scene({
   )
   const face = step.kind === 'talk' ? faceOf(step) : null
   const speaker = line === null ? undefined : monsterOf(line.who, ctx)
-  const standing = stage === null ? undefined : monsterOf(stage, ctx)
+  // 日誌のアップや、ぬしが出る前に飛ばしたら、最後の窓の部屋とぬしで勝負を始める。
+  // 読んだ位置は動かさず、飛ばしたせりふや効果音を出さない。
+  const backForChallenge = challengeAt !== null && stage === null
+  const pictureIndex = backForChallenge ? steps.length - 1 : index
+  const actor = backForChallenge ? onStage(steps, pictureIndex) : stage
+  const standing = actor === null ? undefined : monsterOf(actor, ctx)
+  const fadeIn = !reduced && (showBoss || scene.kind === 'ending')
   const parting = leaving && scene.kind !== 'prologue'
   // 仲間になったばかりの子は、戦闘の画面ではもう仲間の帯へ移っている。会話の間は、相手のいた所に立たせておく
   const joined = scene.kind === 'tutorial' && scene.part === 'after'
@@ -402,7 +425,7 @@ export function Scene({
         {/* 前の1枚の上に、今の1枚。key は「いつから続いている1枚か」なので、下に回っても作り直されない */}
         {over
           ? null
-          : [under, index].map((i, top) =>
+          : [backForChallenge ? null : under, pictureIndex].map((i, top) =>
               i === null ? null : (
                 <SceneLayer
                   key={layerStart(steps, i)}
@@ -413,7 +436,7 @@ export function Scene({
                   ctx={ctx}
                   mode={mode}
                   screen={screen}
-                  meltMs={top === 1 && under !== null ? meltMs : null}
+                  meltMs={top === 1 && under !== null && !backForChallenge ? meltMs : null}
                   onMelted={melted}
                 />
               ),
@@ -423,21 +446,28 @@ export function Scene({
         {standing !== undefined && (!over || joined) ? (
           <div
             key={standing.id}
-            className={`st-mon ${joined ? 'st-mon-joined' : standsFar(step) ? 'st-mon-far' : meeting || scene.kind === 'won' || scene.kind === 'ending' ? 'st-mon-boss' : stage === COMPANION ? 'st-mon-with' : ''} ${light === null ? '' : `st-tint-${light}`} ${FLOATING[standing.baseId] ?? ''}`}
+            data-art={artOf(steps[pictureIndex])}
+            style={
+              scene.kind === 'road'
+                ? ({ '--road-zoom': ROAD_ZOOM[standing.baseId] } as CSSProperties)
+                : undefined
+            }
+            className={`st-mon ${joined ? 'st-mon-joined' : standsFar(steps[pictureIndex]) ? 'st-mon-far' : showBoss || scene.kind === 'won' || scene.kind === 'ending' ? 'st-mon-boss' : stage === COMPANION ? 'st-mon-with' : ''} ${light === null ? '' : `st-tint-${light}`} ${FLOATING[standing.baseId] ?? ''}`}
           >
             <div
               className={[
                 'st-mon-act',
-                step.act === undefined ? '' : `st-act-${step.act}`,
-                step.flip === true ? 'st-flip' : '',
-                step.asleep === true ? 'st-asleep' : '',
+                backForChallenge || step.act === undefined ? '' : `st-act-${step.act}`,
+                !backForChallenge && step.flip === true ? 'st-flip' : '',
+                !backForChallenge && step.asleep === true ? 'st-asleep' : '',
               ].join(' ')}
             >
               <MonsterArt
                 art={standing.art}
                 catalog={ctx.content.art}
                 label={toPlainText(standing.name)}
-                className="st-mon-art"
+                imageRef={fadeIn ? waitForPortrait : undefined}
+                className={fadeIn ? 'st-mon-art st-appear' : 'st-mon-art'}
                 emojiClassName="text-8xl"
               />
             </div>
@@ -553,6 +583,26 @@ export function Scene({
 /** 最後の1窓では、押せば終わるので［とばす］を出さない（プロローグは、どこでも飛ばせる） */
 function skippable(scene: StoryScene, index: number, total: number): boolean {
   return scene.kind === 'prologue' || index < total - 1
+}
+
+/**
+ * ぬしの実際の絵が描けてから登場させる。手紙へ飛ばすと、初めて絵を読むのが閉じた後になる。
+ * 同じ立ち絵の間は ref を替えない。読み込み中も文送り・スキップは止めない。
+ */
+function waitForPortrait(box: HTMLSpanElement | null) {
+  if (box === null) return
+  box.dataset.waiting = ''
+  let active = true
+  const reveal = () => {
+    if (active) delete box.dataset.waiting
+  }
+  // 体と腕がそろえば登場できる。まばたきの遅れでは待たず、失敗時は MonsterArt が絵文字に替える。
+  const parts = box.querySelectorAll<HTMLImageElement>('img:not(.monster-art-blink)')
+  void Promise.all(Array.from(parts, (image) => image.decode())).then(reveal, reveal)
+  return () => {
+    active = false
+    delete box.dataset.waiting
+  }
 }
 
 function monsterOf(who: string, ctx: GameContext): Monster | undefined {

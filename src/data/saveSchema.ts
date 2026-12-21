@@ -171,6 +171,7 @@ export const GameEventSchema = z.discriminatedUnion('type', [
       removed: z.array(nonEmpty),
     }),
     z.strictObject({ type: z.literal('spellCast'), spell: z.literal('yobinaoshi') }),
+    z.strictObject({ type: z.literal('spellCast'), spell: z.literal('wakeai') }),
     z.strictObject({ type: z.literal('spellCast'), spell: z.literal('mamorinotate') }),
     /** べつのみち：今の問題を、同じジャンル・同じ★の別の問題に替えた（M23） */
     z.strictObject({ type: z.literal('spellCast'), spell: z.literal('betsunomichi') }),
@@ -287,6 +288,8 @@ export const BattleStateSchema = z.strictObject({
   enemyHp: count,
   /** この戦闘で与えたダメージの合計（ボス敗北時の経験値に使う） */
   damageDealt: count,
+  /** v9 のぬし戦で全滅し［次へ］を押す前の保存だけ。配分と経験値補正の前の整数 */
+  legacyDefeatExp: count.optional(),
   /** この戦闘で弱点に正解したか（チュートリアルの★の固定に使う） */
   weaknessHit: z.boolean(),
   /** 戦闘開始時の難易度（途中で変えても、次の戦闘から反映） */
@@ -427,7 +430,7 @@ export const QuestionStatSchema = z
 export const SaveSchema = z.strictObject({
   /** crypto.randomUUID()（作るのは画面の側。ロジックは引数で受け取る） */
   id: nonEmpty,
-  schemaVersion: z.literal(9),
+  schemaVersion: z.literal(10),
   updatedAt: count,
   profile: z.strictObject({
     name: nonEmpty,

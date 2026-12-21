@@ -1,6 +1,6 @@
 // えらびぼし（いそ の スキル。M27 の D3 の案 D）の選ぶ窓。2段：「どの ジャンルを 替える？」今の候補 →
 // 「どの ジャンルに する？」今の候補に無いジャンル。窓の作り（見出し・×・やめる／もどる）は こうたい の窓（KoutaiPicker）と同じ、
-// 札はジャンルを選ぶ段の札（CommandGrid）と同じ形（アイコン・名前・弱点・＋1／−1・★）。
+// 札はジャンルを選ぶ段の札（CommandGrid）と同じ形（アイコン・名前・弱点・得意・★）。
 // 中身（どの段か・何を並べるか）は erabiboshiView が決める。取りやめられる（×・やめる）。2段目は もどる で1段目へ。
 
 import { toPlainText } from '../../../data/furigana.ts'
@@ -15,6 +15,7 @@ import { GenreIcon } from '../../components/Icon.tsx'
 import { Ruby } from '../../components/Ruby.tsx'
 import { Window } from '../../components/Window.tsx'
 import type { ErabiboshiChoice, ErabiboshiPickerView } from '../../view/erabiboshiView.ts'
+import { AffinityTags } from './CommandGrid.tsx'
 import { StarsText } from './MessageWindow.tsx'
 
 type Props = {
@@ -55,8 +56,7 @@ function ChoiceButton({
             <Ruby text={say(BATTLE.weakness)} mode={mode} />
           </span>
         ) : null}
-        {choice.isFavorite ? <span className="gbtn-mod gbtn-mod-up">+1</span> : null}
-        {choice.isResisted ? <span className="gbtn-mod gbtn-mod-down">−1</span> : null}
+        <AffinityTags choice={choice} />
       </span>
       {choice.stars !== null ? <StarsText stars={choice.stars} /> : null}
     </button>

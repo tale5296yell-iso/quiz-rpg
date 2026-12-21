@@ -196,7 +196,7 @@
   width: 150px;
 }
 .ehp .qbar {
-  height: 10px;
+  height: 12px;
   border: 1.5px solid #c99a3f;
 }
 .q-boss .ehp {
@@ -225,7 +225,7 @@
 .mon-stage-boss {
   /* ぬしごとの寄り方（BattleScene の BOSS_FRAMING。--boss-zoom は高さの倍率） */
   --mon-h: calc(min(420px, calc(100cqh - 40px)) * var(--boss-zoom, 0.855));
-  /* HP ゲージの下端（56px）から 10px あける。設定ボタン（58px まで）・進み具合の札とも重ならない */
+  /* HP ゲージの下端（58px）から 8px あける。設定ボタン（58px まで）・進み具合の札とも重ならない */
   --boss-top: 66px;
   top: max(var(--boss-top), calc(100cqh - 16px - var(--mon-h)));
   bottom: auto;
@@ -262,6 +262,27 @@
   z-index: 5;
   display: flex;
   justify-content: center;
+}
+
+/* ぬしは顔が名札のすぐ下に来るので、案内は足元（仲間の帯の上）に出す。 */
+.mon-stage-boss + .scene-tip {
+  top: auto;
+  bottom: 36px;
+}
+/* 縦が短い端末では、案内がある間だけ大きい敵の絵を抑える。
+   敵の箱・仲間の帯・問題・4択の位置は変えない。 */
+@container (height < 360px) {
+  .scene-tip .qtip {
+    padding-block: 2px;
+  }
+  .mon-stage:not(.mon-stage-boss):has(+ .scene-tip) > .monster-art {
+    --art-scale-cap: 1.4;
+  }
+}
+@container (height < 280px) {
+  .mon-stage:not(.mon-stage-boss):has(+ .scene-tip) > .monster-art {
+    --art-scale-cap: 1.2;
+  }
 }
 
 /* ---------- HUD ---------- */
@@ -737,6 +758,67 @@
 .face:disabled {
   cursor: default;
 }
+/* 攻撃する瞬間だけ顔の後ろに技の色と光の輪を出す。スキルの貯まりを表す円弧と区別する。 */
+.face[data-attack="wind"] {
+  --attack-glow: #70ffdb;
+}
+.face[data-attack="slash"] {
+  --attack-glow: #96ceff;
+}
+.face[data-attack="fire"] {
+  --attack-glow: #ff9d43;
+}
+.face[data-attack="howl"] {
+  --attack-glow: #ff7960;
+}
+.face[data-attack="water"] {
+  --attack-glow: #53e1ff;
+}
+.face[data-attack="leaf"] {
+  --attack-glow: #bdff6b;
+}
+.face[data-attack="spark"] {
+  --attack-glow: #ffec66;
+}
+.face[data-attack="strike"] {
+  --attack-glow: #ffbe87;
+}
+.face[data-attack="light"] {
+  --attack-glow: #ffe0ff;
+}
+
+.face[data-attack]::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  color: var(--attack-glow);
+  background: radial-gradient(closest-side, currentColor 60%, transparent);
+  box-shadow:
+    inset 0 0 8px currentColor,
+    0 0 12px currentColor;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .face[data-attack]::before {
+    animation: face-cast 0.5s ease-out both;
+  }
+}
+@keyframes face-cast {
+  0% {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+  25% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.2);
+    opacity: 0;
+  }
+}
+
 .face-pic {
   position: absolute;
   inset: 6px;
@@ -941,7 +1023,7 @@
   text-shadow: 0 1px 2px #000;
 }
 
-/* ジャンルのボタンの ＋1（仲間の得意）・−1（敵の得意） */
+/* ジャンルのボタンの ↑（仲間の得意）・↓（敵の得意） */
 .gbtn-mod {
   font-size: 12px;
   font-weight: 800;
@@ -2004,4 +2086,18 @@
 .eb-picked {
   outline: 2px dashed currentColor;
   outline-offset: -4px;
+}
+
+/* 敵の残りHPはバーの長さ、減少量は遅れて縮む白い帯で伝える。 */
+@media (prefers-reduced-motion: no-preference) {
+  .ehp .qbar-fill {
+    transition: transform 0.14s ease-out;
+  }
+  .ehp .qbar-lag {
+    transition: transform 0.27s 0.13s ease-out;
+  }
+  .face[data-attack],
+  .face[data-attack]::before {
+    animation-delay: var(--cast-at);
+  }
 }

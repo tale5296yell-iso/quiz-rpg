@@ -14,6 +14,7 @@ import { say } from '../../text/entry.ts'
 import { COMPANION_SKILL_TEXT, companionSkillName } from '../../text/names.ts'
 import { OUTCOME, TRAINING, WHISTLE } from '../../text/screens.ts'
 import { type OutcomeView, type PartyColumn, partyColumns } from '../view/outcomeView.ts'
+import { AttackGrowth } from './AttackGrowth.tsx'
 import { Icon } from './Icon.tsx'
 import { MonsterFace } from './MonsterFace.tsx'
 import { Ruby } from './Ruby.tsx'
@@ -289,6 +290,7 @@ export function growthRows(
           sub={
             <>
               <Ruby text={say(OUTCOME.growth, { hp: u.maxHpGain })} mode={mode} />
+              <AttackGrowth attack={u.attack} mode={mode} />
               {u.evolved ? <EvolvedLines monster={u.monster} tier={u.tier} mode={mode} /> : null}
             </>
           }
@@ -491,6 +493,7 @@ function PartyStrip({
                 />
               </span>
             )}
+            {up === null ? null : <AttackGrowth attack={up.attack} mode={mode} compact />}
             {member.progress === null ? null : <LevelBar progress={member.progress} />}
             <span className="nlv-rest ruby-lines">
               <Ruby text={nextRest(member, true)} mode={mode} />
@@ -549,6 +552,7 @@ function LevelUpMany({
                   mode={mode}
                 />
               </span>
+              <AttackGrowth attack={u.attack} mode={mode} compact />
               {member === undefined ? null : (
                 // 次のレベルまで（全員が上がったときだけ、ここにまとめる）
                 <span className="clr-lvmany-next">

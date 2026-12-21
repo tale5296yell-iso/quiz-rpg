@@ -18,10 +18,6 @@
 .bfx-shake-late {
   animation: bfx-shake 0.4s 0.25s;
 }
-/* ため の攻撃：当たった瞬間に大きくゆれる */
-.bfx-shake-big {
-  animation: bfx-shake-big 0.55s 0.3s;
-}
 /* ボスの登場：暗くなって帯が出た後（1.2s）に、白く光って姿を現す */
 .mon-stage-boss .monster-art[data-pose="appear"] .monster-art-frame {
   animation-delay: 1.2s;
@@ -342,36 +338,6 @@
   z-index: 3;
   pointer-events: none;
 }
-.bfx-slash {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 200px;
-  height: 6px;
-  margin: -3px 0 0 -100px;
-  border-radius: 3px;
-  background: linear-gradient(90deg, transparent, #fff 20%, #fff 80%, transparent);
-  box-shadow:
-    0 0 6px #fff6c0,
-    0 0 12px #ffc23a;
-  opacity: 0;
-  transform: rotate(var(--rot)) scaleX(0);
-  animation: bfx-slash 0.36s ease-out forwards;
-  animation-delay: var(--delay, 0s);
-}
-/* ため の攻撃 の斬り線：金で太く長い */
-.bfx-slash-sp {
-  width: 300px;
-  height: 12px;
-  margin: -6px 0 0 -150px;
-  border-radius: 6px;
-  background: linear-gradient(90deg, transparent, #fff6c0 15%, #fff 50%, #ffd25a 85%, transparent);
-  box-shadow:
-    0 0 10px #fff,
-    0 0 22px #ffc23a,
-    0 0 40px #ff7a1a;
-  animation-duration: 0.4s;
-}
 /* 当たった瞬間に回りに走る光の筋 */
 .bfx-sp-impact {
   position: absolute;
@@ -399,23 +365,6 @@
   opacity: 0;
   animation: bfx-sp-wave 0.6s ease-out forwards;
   animation-delay: var(--delay, 0s);
-}
-.bfx-burst-gold {
-  width: 230px;
-  height: 230px;
-  margin: -115px 0 0 -115px;
-  background: radial-gradient(
-    #fff,
-    #fff3c0 22%,
-    #ffc23a 42%,
-    rgb(255 122 26 / 0.45) 60%,
-    transparent 72%
-  );
-}
-.bfx-spark-big {
-  width: 14px;
-  height: 14px;
-  margin: -7px 0 0 -7px;
 }
 .bfx-dmg {
   position: absolute;
@@ -528,9 +477,6 @@
   animation: bfx-particle 0.9s ease-out forwards;
   animation-delay: var(--delay, 0s);
 }
-.bfx-ember {
-  background: radial-gradient(#fff6c0, #ff8a1a 50%, transparent 72%);
-}
 .bfx-spark {
   background: radial-gradient(#fff, #ffe08a 40%, transparent 70%);
 }
@@ -601,23 +547,6 @@
   }
   80% {
     transform: translate(3px, -1px);
-  }
-}
-@keyframes bfx-shake-big {
-  12% {
-    transform: translate(-12px, 6px);
-  }
-  28% {
-    transform: translate(11px, -7px);
-  }
-  44% {
-    transform: translate(-8px, 5px);
-  }
-  60% {
-    transform: translate(6px, -3px);
-  }
-  78% {
-    transform: translate(-3px, 2px);
   }
 }
 @keyframes bfx-iris {
@@ -941,20 +870,6 @@
     opacity: 0;
   }
 }
-@keyframes bfx-slash {
-  0% {
-    opacity: 1;
-    transform: rotate(var(--rot)) scaleX(0);
-  }
-  60% {
-    opacity: 1;
-    transform: rotate(var(--rot)) scaleX(1);
-  }
-  100% {
-    opacity: 0;
-    transform: rotate(var(--rot)) scaleX(1.05);
-  }
-}
 @keyframes bfx-dmg {
   0% {
     transform: translate(-50%, 10px) scale(0.4);
@@ -1048,8 +963,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   .bfx-shake,
-  .bfx-shake-late,
-  .bfx-shake-big,
+  .bfx-shake-late {
+    animation: none;
+  }
   .bfx-sp-rays,
   .bfx-sp-lines,
   .bfx-sp-shine,
@@ -1057,7 +973,6 @@
   .bfx-sp-impact,
   .bfx-sp-wave,
   .bfx-iris,
-  .bfx-slash,
   .bfx-fireball,
   .bfx-particle,
   .bfx-heal,
@@ -1065,15 +980,7 @@
   .bfx-fizzle,
   .bfx-charge-aura,
   .bfx-shield,
-  .bfx-burst,
-  .bfx-st-ring,
-  .bfx-st-ray,
-  .bfx-st-flame,
-  .bfx-st-splash,
-  .bfx-st-gust,
-  .bfx-st-leaf,
-  .bfx-st-bolt,
-  .bfx-st-glow {
+  .bfx-burst {
     animation: none;
     display: none;
   }
@@ -1110,245 +1017,565 @@
   }
 }
 
-/* ---------- 仲間の攻撃の演出（M19 の N17。8種類。動かすのは transform と opacity だけ） ---------- */
-.bfx-st-ring,
-.bfx-st-ray,
-.bfx-st-flame,
-.bfx-st-splash,
-.bfx-st-gust,
-.bfx-st-leaf,
-.bfx-st-bolt,
-.bfx-st-glow {
+/* どの技も敵の胸元で受ける。幅は舞台と敵の両方に合わせる。 */
+.bfx-hit {
+  --size: min(75cqw, clamp(154px, calc(var(--mon-h) * 1.55), 310px));
   position: absolute;
+  top: clamp(5px, calc(var(--mon-h) * 0.06), 16px);
   left: 0;
-  top: 0;
-  opacity: 0;
-  pointer-events: none;
-  animation-delay: var(--delay, 0s);
-  animation-fill-mode: forwards;
+  color: #ffe57a;
 }
-/* 打つ：白い衝撃の輪と、放射の短い線 */
-.bfx-st-ring {
-  width: 120px;
-  height: 120px;
-  margin: -60px 0 0 -60px;
-  border-radius: 50%;
-  border: 6px solid #fff;
-  box-shadow:
-    0 0 12px #fff6c0,
-    inset 0 0 10px #ffe08a;
-  animation-name: bfx-st-ring;
-  animation-duration: 0.4s;
-  animation-timing-function: ease-out;
+.bfx-hit-big {
+  transform: scale(1.19);
 }
-.bfx-st-ray {
-  width: 6px;
-  height: 34px;
-  margin: -17px 0 0 -3px;
-  border-radius: 3px;
-  background: linear-gradient(#fff, #ffe08a);
-  transform: rotate(var(--rot)) translateY(-40px) scaleY(0);
-  animation-name: bfx-st-ray;
-  animation-duration: 0.35s;
-  animation-timing-function: ease-out;
-}
-/* 火：下から燃え上がる炎の玉と火の粉 */
-.bfx-st-flame {
-  width: 56px;
-  height: 80px;
-  margin: -40px 0 0 -28px;
-  border-radius: 50% 50% 45% 45% / 60% 60% 40% 40%;
-  background: radial-gradient(
-    ellipse at 50% 70%,
-    #fff6c0,
-    #ffb03a 35%,
-    #ff5a1a 62%,
-    transparent 75%
-  );
-  transform: translate(var(--x), 40px) scale(0.4);
-  animation-name: bfx-st-flame;
-  animation-duration: 0.55s;
-  animation-timing-function: ease-out;
-}
-/* 水：青いしぶきの輪としずく */
-.bfx-st-splash {
-  width: 130px;
-  height: 70px;
-  margin: -35px 0 0 -65px;
-  border-radius: 50%;
-  border: 5px solid #bfe8ff;
-  box-shadow:
-    0 0 10px #5ab8ff,
-    inset 0 0 12px #5ab8ff;
-  animation-name: bfx-st-splash;
-  animation-duration: 0.5s;
-  animation-timing-function: ease-out;
-}
-/* 風：白い弧が横切る */
-.bfx-st-gust {
-  width: 150px;
-  height: 46px;
-  margin: -23px 0 0 -75px;
-  border-radius: 50%;
-  border-top: 5px solid rgb(255 255 255 / 0.95);
-  box-shadow: 0 -4px 8px -4px #d8f4ff;
-  transform: translate(-120px, var(--y)) scaleX(0.6);
-  animation-name: bfx-st-gust;
-  animation-duration: 0.45s;
-  animation-timing-function: ease-in-out;
-}
-/* 草花：左右から葉っぱが舞い込む */
-.bfx-st-leaf {
-  width: 18px;
-  height: 11px;
-  margin: -5px 0 0 -9px;
-  border-radius: 0 100% 0 100%;
-  background: linear-gradient(135deg, #c8f08a, #4caf3a);
-  box-shadow: 0 0 4px rgb(76 175 58 / 0.6);
-  transform: translate(var(--sx), var(--sy)) rotate(0deg);
-  animation-name: bfx-st-leaf;
-  animation-duration: 0.5s;
-  animation-timing-function: ease-in;
-}
-/* 雷：黄色い稲妻がまたたく */
-.bfx-st-bolt {
-  width: 60px;
-  height: 120px;
-  margin: -110px 0 0 -30px;
+.bfx-hit svg {
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  transform: translate(-50%, -50%);
   overflow: visible;
-  animation-name: bfx-st-bolt;
-  animation-duration: 0.4s;
-  animation-timing-function: steps(4);
 }
-.bfx-st-bolt polyline {
-  fill: #fff6a0;
-  stroke: #ffd23a;
-  stroke-width: 3;
-  stroke-linejoin: round;
+.bfx-cut,
+.bfx-rise,
+.bfx-echo,
+.bfx-swirl,
+.bfx-expand,
+.bfx-bolt {
+  transform-box: view-box;
+  transform-origin: center;
+  animation: bfx-expand 0.47s ease-out var(--delay, 0s) both;
 }
-/* 光：まぶしい光と星の粒 */
-.bfx-st-glow {
-  width: 150px;
-  height: 150px;
-  margin: -75px 0 0 -75px;
-  border-radius: 50%;
-  background: radial-gradient(#fff, #fff3c0 25%, rgb(255 226 140 / 0.5) 50%, transparent 70%);
-  animation-name: bfx-st-glow;
-  animation-duration: 0.5s;
-  animation-timing-function: ease-out;
+.bfx-cut {
+  animation-name: bfx-cut;
+  animation-duration: 0.38s;
 }
-/* ため の乗った攻撃は大きく */
-.bfx-st-big {
-  scale: 1.5;
+.bfx-rise {
+  animation-name: bfx-rise;
 }
-.bfx-drop {
-  background: radial-gradient(#fff, #8fd4ff 45%, transparent 72%);
+.bfx-echo {
+  animation-name: bfx-echo;
+  animation-delay: 0.06s;
 }
-.bfx-petal {
-  background: radial-gradient(#fff, #ffb6d0 45%, transparent 72%);
+.bfx-swirl {
+  animation-name: bfx-swirl;
 }
-.bfx-volt {
-  background: radial-gradient(#fff, #ffe85a 45%, transparent 72%);
+.bfx-bolt {
+  animation-name: bfx-bolt;
 }
-.bfx-star {
-  background: #fff6c0;
-  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+.bfx-hit-wind {
+  color: #6fffd9;
+}
+.bfx-hit-slash {
+  color: #b8caff;
+}
+.bfx-hit-howl,
+.bfx-hit-fire {
+  color: #ff8a29;
+}
+.bfx-hit-light {
+  color: #f9beff;
 }
 
-@keyframes bfx-st-ring {
+/* 同時に飛ぶ粒は14個まで。水玉、花びら、石片など形でも見分けられるようにする。 */
+.bfx-chip {
+  width: 13px;
+  height: 13px;
+  margin: -6px 0 0 -6px;
+  animation-duration: 0.48s;
+  background: linear-gradient(#fff, currentColor 45%, #fff);
+  clip-path: polygon(50% 0, 61% 36%, 100% 50%, 61% 63%, 50% 100%, 39% 63%, 0 50%, 39% 36%);
+}
+.bfx-hit-water .bfx-chip {
+  clip-path: none;
+  border: 1px solid #8dfcff;
+  background: radial-gradient(circle at 32% 27%, white 13%, #42d6ff 23%, #0669d2 63%, #82fcff);
+}
+.bfx-hit-leaf .bfx-chip {
+  width: 23px;
+  height: 15px;
+  clip-path: none;
+  border-radius: 0 100%;
+  border: 1px solid #ebffab;
+  background: linear-gradient(32deg, #1a9949, #7bdd39 42%, #fffcb0 48% 54%, #69c828 57%, #f5ff8c);
+  animation-name: bfx-leaves;
+}
+.bfx-hit-strike .bfx-chip {
+  border-radius: 0;
+  clip-path: polygon(0 23%, 66% 0, 100% 43%, 68% 92%, 17% 79%);
+  background: conic-gradient(#ffbf61 20%, #682e1a 20% 63%, #df7d39 63% 86%, #ffbf61 86%);
+}
+.bfx-hit-leaf .bfx-chip:nth-child(3n) {
+  background: linear-gradient(32deg, #e83873, #ffc5d9 44%, #fff5ca 52%, #ff88b1);
+  border-color: #fff2d3;
+}
+.bfx-mon .bfx-dmg {
+  top: 0;
+  font-weight: 900;
+  font-style: italic;
+  -webkit-text-stroke: 4px #401110;
+  text-shadow:
+    0 4px 0 #841c03,
+    0 6px 2px #0f0809,
+    0 0 12px #ffa12e;
+}
+@keyframes bfx-expand {
   0% {
+    transform: scale(0.26);
+    opacity: 0;
+  }
+  22%,
+  32% {
+    transform: scale(0.79);
     opacity: 1;
+  }
+  100% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+}
+@keyframes bfx-swirl {
+  0% {
+    transform: scale(0.55) rotate(-45deg);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  48% {
+    transform: scale(1) rotate(0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.21) rotate(35deg);
+    opacity: 0;
+  }
+}
+@keyframes bfx-cut {
+  0% {
+    transform: translateX(-36px) scaleX(0.15);
+    opacity: 0;
+  }
+  22%,
+  40% {
+    transform: scaleX(0.94);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(12px) scale(1.11, 0.1);
+    opacity: 0;
+  }
+}
+@keyframes bfx-rise {
+  0% {
+    transform: scale(0.74, 0.12);
+    opacity: 0;
+  }
+  31%,
+  41% {
+    transform: scale(1, 0.86);
+    opacity: 0.93;
+  }
+  100% {
+    transform: translateY(-23px) scale(0.66, 1.2);
+    opacity: 0;
+  }
+}
+@keyframes bfx-echo {
+  0% {
+    transform: translate(-13px, 25px) scale(0.43);
+    opacity: 0;
+  }
+  27% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-11px) scale(1.2);
+    opacity: 0;
+  }
+}
+@keyframes bfx-bolt {
+  0% {
+    transform: translateY(-28px) scaleX(0.63);
+    opacity: 0;
+  }
+  14%,
+  29% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  38% {
+    transform: skewX(-7deg);
+    opacity: 0.86;
+  }
+  100% {
+    transform: scaleX(1.13);
+    opacity: 0;
+  }
+}
+@keyframes bfx-leaves {
+  from {
+    transform: rotate(-112deg) translate(0, 0) scale(0.3);
+    opacity: 0;
+  }
+  34% {
+    opacity: 1;
+  }
+  to {
+    transform: rotate(12deg) translate(var(--dx), var(--dy)) rotate(230deg);
+    opacity: 0;
+  }
+}
+/* 動きを減らす設定のときは同じ技の形を薄く固定。ダメージと文字は従来どおり表示する。 */
+@media (prefers-reduced-motion: reduce) {
+  .bfx-hit {
+    opacity: 0.45;
+    transform: scale(0.87);
+  }
+  .bfx-hit svg g {
+    animation: none;
+  }
+}
+
+/* 敵の手前に1枚。顔の札や数値には重ねず、上端は名札の下でぼかす。 */
+.bfx-magic {
+  position: absolute;
+  width: 100cqw;
+  height: 100cqh;
+  mask-image: linear-gradient(transparent 36px, #000 68px);
+}
+.face-impact {
+  position: absolute;
+  pointer-events: none;
+  inset: -4px;
+  border-radius: 50%;
+  color: #ff5837;
+  border: 2px solid currentColor;
+  box-shadow:
+    0 0 9px currentColor,
+    inset 0 0 14px currentColor;
+  opacity: 0;
+  animation: repel 0.38s ease-out 0.25s both;
+}
+.face-impact[data-impact="sweep"] {
+  color: #ffae39;
+}
+.face-impact[data-impact="guard"] {
+  color: #91fbff;
+  border-radius: 50% 50% 50% 18%;
+  background: linear-gradient(45deg, #08a7b826, #83fff9ba 44%, #fff9 49%, #27c4ed38 56%);
+}
+.bfx-forecast {
+  position: absolute;
+  top: max(66px, calc((var(--app-h, 100dvh) - 415px) * 0.6));
+  left: 50%;
+  width: min(110px, 24vw);
+  transform: translateX(-50%);
+  opacity: 0.9;
+}
+@keyframes repel {
+  0% {
+    opacity: 0;
     transform: scale(0.25);
+  }
+  20% {
+    opacity: 1;
   }
   100% {
     opacity: 0;
     transform: scale(1.3);
   }
 }
-@keyframes bfx-st-ray {
-  0% {
-    opacity: 1;
-    transform: rotate(var(--rot)) translateY(-30px) scaleY(0.2);
-  }
-  60% {
-    opacity: 1;
-    transform: rotate(var(--rot)) translateY(-52px) scaleY(1);
-  }
-  100% {
-    opacity: 0;
-    transform: rotate(var(--rot)) translateY(-66px) scaleY(0.6);
-  }
+.bfx-weak-mark {
+  position: absolute;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-4deg);
+  width: max-content;
+  color: #fffbc1;
+  padding: 4px 1.6em;
+  text-shadow:
+    0 2px 1px #953013,
+    0 0 6px #ff763e;
+  background: linear-gradient(90deg, transparent, #782440ed 19% 81%, transparent);
+  font-weight: 900;
+  font-size: clamp(16px, 5vw, 21px);
+  line-height: 1.2;
+  animation: weaken 1s ease-out both;
 }
-@keyframes bfx-st-flame {
-  0% {
-    opacity: 0;
-    transform: translate(var(--x), 40px) scale(0.4);
-  }
-  30% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translate(var(--x), -30px) scale(1.2);
-  }
-}
-@keyframes bfx-st-splash {
-  0% {
-    opacity: 1;
-    transform: scale(0.2);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(1.25);
-  }
-}
-@keyframes bfx-st-gust {
-  0% {
-    opacity: 0;
-    transform: translate(-120px, var(--y)) scaleX(0.6);
-  }
-  30% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translate(120px, var(--y)) scaleX(1.1);
-  }
-}
-@keyframes bfx-st-leaf {
-  0% {
-    opacity: 1;
-    transform: translate(var(--sx), var(--sy)) rotate(0deg);
-  }
-  85% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translate(0, 0) rotate(calc(var(--rot) + 360deg));
-  }
-}
-@keyframes bfx-st-bolt {
-  0% {
-    opacity: 1;
-  }
-  25% {
-    opacity: 0.2;
-  }
-  50% {
+@keyframes weaken {
+  0%,
+  80% {
     opacity: 1;
   }
   100% {
     opacity: 0;
   }
 }
-@keyframes bfx-st-glow {
-  0% {
+
+.volley-one,
+.volley-art {
+  position: absolute;
+  inset: 0;
+}
+.volley-art {
+  animation: strike-art 0.54s linear var(--impact) both;
+}
+@keyframes strike-art {
+  0%,
+  80% {
     opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+/* 内側のアニメーションも着弾まで待つ。 */
+.volley-one .bfx-hit svg g[class],
+.volley-one .bfx-hit .bfx-chip {
+  animation-delay: calc(var(--impact) + var(--delay, 0s));
+}
+/* 標準では技そのものと余韻の両方を延ばす。効果音とHPは同じ着弾時刻。 */
+.volley-standard .volley-art {
+  animation-duration: 0.74s;
+}
+.volley-standard .bfx-hit svg g[class],
+.volley-standard .bfx-hit .bfx-chip {
+  animation-duration: 0.62s;
+}
+.bfx-focus {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 58%, transparent 24%, #25092099 83%);
+  animation: focus-pulse ease-in-out both;
+}
+.bfx-focus::after {
+  content: "";
+  position: absolute;
+  inset: -15%;
+  background: repeating-conic-gradient(
+    from 3deg,
+    #ffbe615e 0deg 0.65deg,
+    transparent 0.9deg 10deg,
+    #ffcd8e60 10.2deg 11.8deg,
+    transparent 12deg 23deg
+  );
+  mask-image: radial-gradient(ellipse closest-side, transparent 54%, black 93%);
+  animation: focus-beams 0.65s ease-out infinite;
+}
+@keyframes focus-pulse {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  14%,
+  70% {
+    opacity: 1;
+  }
+}
+@keyframes focus-beams {
+  from {
+    transform: scale(1.15);
+    opacity: 0;
+  }
+  45% {
+    opacity: 1;
+  }
+  to {
+    transform: scale(0.91);
+    opacity: 0;
+  }
+}
+.bfx-hit::before {
+  content: "";
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  left: calc(var(--size) * -0.5);
+  top: calc(var(--size) * -0.5);
+  background: radial-gradient(closest-side, #fffee7 2%, currentColor 22%, transparent 77%);
+  animation: aura 0.48s ease-out var(--impact, 0s) both;
+}
+@keyframes aura {
+  0% {
     transform: scale(0.3);
+    opacity: 0;
+  }
+  21% {
+    opacity: 0.86;
+  }
+  100% {
+    transform: scale(1.13);
+    opacity: 0;
+  }
+}
+.bfx-burst {
+  transform-box: view-box;
+  transform-origin: center;
+  animation: bfx-expand 0.48s ease-out both;
+}
+.bfx-hit-water {
+  color: #70eaff;
+}
+.bfx-hit-leaf {
+  color: #ceff82;
+}
+.volley-halo {
+  position: absolute;
+  --ring: min(58cqw, 45cqh);
+  width: var(--ring);
+  height: var(--ring);
+  top: calc(var(--ring) * -0.5);
+  left: calc(var(--ring) * -0.5);
+  border-radius: 50%;
+  border: 3px solid #fffaad;
+  outline: 1px solid #fff3bc;
+  outline-offset: 6px;
+  box-shadow:
+    inset 0 0 18px #ffb325,
+    0 0 22px #ff9d24;
+  animation: repel 0.44s ease-out var(--impact) both;
+}
+.volley-point,
+.volley-result {
+  position: absolute;
+  white-space: nowrap;
+  line-height: 1;
+  width: max-content;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  text-shadow:
+    0 3px 0 #56231a,
+    0 5px 5px #261110;
+  -webkit-text-stroke: 4px #351425;
+  paint-order: stroke fill;
+  color: #fffef2;
+  font-style: italic;
+}
+.volley-point {
+  font-size: clamp(21px, min(7cqw, 10cqh), 30px);
+  left: calc(var(--lane) * min(24cqw, 92px));
+  top: clamp(-45px, -8cqh, -14px);
+  animation: point-up var(--linger) ease-out var(--impact) both;
+}
+@keyframes point-up {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 0) scale(0.65);
+  }
+  16% {
+    opacity: 1;
+    transform: translate(-50%, -52%) scale(1.18);
+  }
+  67% {
+    opacity: 1;
+    transform: translate(-50%, -80%);
   }
   100% {
     opacity: 0;
-    transform: scale(1.4);
+    transform: translate(-50%, -118%);
+  }
+}
+.volley-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  top: 0;
+  left: 0;
+  font-size: clamp(32px, min(12cqw, 15cqh), 54px);
+  animation: tally var(--hold) cubic-bezier(0.22, 0.76, 0.27, 1) var(--reveal) both;
+}
+.volley-result b {
+  position: relative;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+.volley-gold,
+.volley-nova {
+  color: #fff5a3;
+  -webkit-text-stroke: 5px #57151c;
+  text-shadow:
+    0 4px 0 #ad4100,
+    0 6px 2px #210f16,
+    0 0 16px #ffbb24;
+}
+.volley-heavy,
+.volley-nova {
+  font-size: clamp(36px, min(14cqw, 17cqh), 64px);
+}
+.volley-nova {
+  color: white;
+  -webkit-text-stroke-color: #802461;
+  text-shadow:
+    0 4px 0 #db2263,
+    0 6px 2px #401341,
+    0 0 18px #fff679;
+}
+.volley-label,
+.volley-zero {
+  display: block;
+  color: #fff3ad;
+  background: linear-gradient(90deg, transparent, #3c152adb 18% 82%, transparent);
+  font-size: clamp(13px, 4cqw, 18px);
+  padding: 2px 1.2em 4px;
+  -webkit-text-stroke: 0;
+  text-shadow: 0 2px 0 #4c1414;
+  font-style: normal;
+  letter-spacing: 0.12em;
+}
+.volley-zero {
+  color: white;
+  font-size: 20px;
+}
+.volley-rays {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(94cqw, 74cqh);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: repeating-conic-gradient(
+    transparent 0deg 13deg,
+    #fff8ae 14deg 15deg,
+    transparent 16deg 23deg
+  );
+  mask-image: radial-gradient(closest-side, transparent 25%, black 40%, transparent);
+}
+@keyframes tally {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -40%) scale(0.3);
+  }
+  17% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.25) rotate(-5deg);
+  }
+  37%,
+  80% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(-3deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -68%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bfx-magic,
+  .bfx-focus,
+  .volley-art,
+  .volley-rays {
+    display: none;
+  }
+  .face-impact {
+    animation: weaken 0.38s ease-out 0.25s forwards;
+  }
+  .volley-point,
+  .volley-result {
+    animation-name: weaken;
+    opacity: 0;
+    animation-fill-mode: forwards;
+    transform: translate(-50%, -50%);
   }
 }

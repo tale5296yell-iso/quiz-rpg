@@ -146,7 +146,7 @@ export async function measure(page: Page): Promise<Layout> {
   return page.evaluate((minTap) => {
     const root = document.scrollingElement ?? document.documentElement
     const small = [...document.querySelectorAll<HTMLElement>('button, [role=button]')]
-      .filter((b) => b.offsetParent !== null && b.closest('.fixed.right-1') === null)
+      .filter((b) => b.offsetParent !== null && b.closest('[data-debug-panel]') === null)
       .filter((b) => !b.classList.contains('fixed'))
       .map((b) => ({
         text: (b.textContent ?? '').slice(0, 12),
@@ -179,13 +179,14 @@ const RESIZE_MS = 150
 export async function atEachViewport(
   page: Page,
   check: (viewport: Viewport, label: string) => Promise<void>,
+  viewports: readonly [Viewport, ...Viewport[]] = VIEWPORTS,
 ): Promise<void> {
-  for (const viewport of VIEWPORTS) {
+  for (const viewport of viewports) {
     await page.setViewportSize(viewport)
     await page.waitForTimeout(RESIZE_MS)
     await check(viewport, `${viewport.width}×${viewport.height}`)
   }
-  await page.setViewportSize(VIEWPORTS[0])
+  await page.setViewportSize(viewports[0])
   await page.waitForTimeout(RESIZE_MS)
 }
 
@@ -197,7 +198,7 @@ export async function expectLayoutEverywhere(page: Page, scene: string): Promise
 // ---- 開発サーバー・本番のコンテンツで、開発用パネルを使う e2e（cave・ruins・bosses）の共通部分（M18 で移した） ----
 
 /** 開発用パネルの開け閉めのボタン */
-const DEBUG_TOGGLE = '.fixed.right-1 button'
+export const DEBUG_TOGGLE = '[data-debug-panel] > button'
 /** 開いた知らせの窓を閉じる上限（エリアの知らせなど。M19 で「おぼえた！」の知らせはなくなった） */
 const MAX_SHEETS = 10
 

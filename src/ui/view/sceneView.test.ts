@@ -32,8 +32,10 @@ describe('enemyLook', () => {
     const asked = choose(enter(), ctx, 'ikimono')
     const answered = answerRight(asked, ctx)
     expect(enemyLook(cueOf(veteran(), enter(), 'appear'), 0, 5, false).pose).toBe('appear')
-    const hit = enemyLook(cueOf(asked, answered, 'attack'), 1, 3, false)
-    expect(hit).toMatchObject({ pose: 'hit', still: true, key: 'hit-1' })
+    const cue = cueOf(asked, answered, 'attack')
+    expect(enemyLook(cue, 1, cue.enemyHp, false).pose).toBe('idle')
+    const hit = enemyLook({ ...cue, enemyHp: 3 }, 1, 3, false)
+    expect(hit).toMatchObject({ pose: 'hit', still: true, key: 'impact-1-3' })
     expect(enemyLook(cueOf(asked, answered, 'enemyAttack'), 4, 3, false).pose).toBe('lunge')
   })
 

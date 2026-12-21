@@ -251,3 +251,95 @@ test('物語の通し：プロローグから森のぬしと手紙まで', async
   await expect(page.locator('.lt-paper')).toBeVisible()
   expect(errors).toEqual([])
 })
+
+test('図書館の章の終わりで手紙に飛ばしても、ショカンの絵が届いてからふわっと現れる', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  // 通常の絵だけを止める。まばたきの絵が先に着いても、目だけが浮かんではいけない。
+  let release: (() => void) | undefined
+  const held = new Promise<void>((resolve) => {
+    release = resolve
+  })
+  await page.route(/\/shokan-[\w-]{8}\.webp$/, async (route) => {
+    await held
+    await route.continue()
+  })
+  const portrait = page.locator('.st-mon-boss .monster-art')
+  const opacity = () =>
+    portrait.evaluate((art) => {
+      let value = 1
+      for (let el: Element | null = art; el; el = el.parentElement) {
+        value *= Number(getComputedStyle(el).opacity)
+      }
+      return value
+    })
+  try {
+    await page.goto('/?story')
+    await page.getByRole('button', { name: /図書館/ }).click()
+    await page.getByRole('button', { name: /章の終わり/ }).click()
+    await page.locator('.st-skip').click()
+    await page.locator('.lt-desk').waitFor()
+    await page.waitForTimeout(GUARD_MS)
+    await page.locator('.lt-foot button').click()
+    await portrait.waitFor({ state: 'attached' })
+    // 先にフェードが進んでしまう旧実装なら、ここで不透明になる。
+    await page.waitForTimeout(1200)
+    expect(await opacity()).toBe(0)
+  } finally {
+    release?.()
+  }
+  await expect
+    .poll(
+      async () => {
+        const current = await opacity()
+        return current > 0.05 && current < 0.95
+      },
+      { intervals: [50] },
+    )
+    .toBe(true)
+  await expect.poll(opacity).toBe(1)
+})
+
+test('図書館の道中でゾウショを足もとから拡大し、ペンドリは元の枠に収める', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/?story')
+  await page.getByRole('button', { name: /図書館/ }).click()
+  for (const [stage, name] of [
+    [7, 'ゾウショ'],
+    [2, 'ペンドリ'],
+  ] as const) {
+    await page.getByRole('button', { name: new RegExp(`道中：ステージ ${stage}$`) }).click()
+    const portrait = page.locator('.st-mon .monster-art')
+    await expect(portrait).toHaveAttribute('aria-label', name)
+    await atEachViewport(page, async (_, label) => {
+      // 設定値だけでは、親の幅に合わせて縮んでしまうケースを検出できない。
+      const box = await portrait.boundingBox()
+      const frame = await portrait.locator('.monster-art-frame').boundingBox()
+      if (!box || !frame) throw new Error(`${label}：${name}の立ち絵がない`)
+      if (name === 'ゾウショ') expect(frame.width, label).toBeGreaterThan(box.width * 1.1)
+      else expect(frame.width, label).toBeLessThanOrEqual(box.width + 1)
+      expect(frame.y + frame.height, label).toBeCloseTo(box.y + box.height, 0)
+    })
+    await page.locator('.st-skip').click()
+    await expect(page.locator('.st')).toHaveCount(0)
+  }
+})
+
+test('物語の一覧でも、火山の再挑戦・再訪にゴウエンと闘技場が出る', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/?story')
+  await page.getByRole('button', { name: /火山/ }).click()
+  for (const label of [/負けて もう一度/, /勝った後に また来た/]) {
+    await page.getByRole('button', { name: label }).click()
+    const boss = page.locator('.st[data-scene="boss"]')
+    await expect(boss.locator('.st-page-art')).toHaveAttribute('src', /volcano-lair-/)
+    await expect(boss.locator('.st-mon-boss .monster-art')).toHaveAttribute(
+      'aria-label',
+      'ゴウエン',
+    )
+    await page.waitForTimeout(GUARD_MS)
+    await page.locator('.st-tap').click()
+    await expect(boss).toHaveCount(0)
+  }
+})

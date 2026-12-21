@@ -70,6 +70,7 @@ describe('monsterArt.css', () => {
       'monster-blink',
       'monster-breathe',
       'monster-breathe-calm',
+      'monster-contact',
       'monster-down',
       'monster-fade',
       'monster-flash',

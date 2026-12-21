@@ -172,6 +172,26 @@ describe('吹き出しの優先順位', () => {
     expect(v.glowSpell).toBe('iyashi')
   })
 
+  it('満タンの子だけが危険なら、別の子のために いやし を使えても勧めない', () => {
+    // 敵の一撃は最大24。キノコンは満タンの24、モコモコは29/30で安全
+    const strong = createGameContext(
+      { ...ctx.content, monsters: ctx.content.monsters.map((m) => ({ ...m, attack: 20 })) },
+      BALANCE,
+    )
+    const save = enterArea(veteranSave(0, [FIRST_COMPANION, SECOND]), strong, 3)
+    const v = view(withMembers(save, { [SECOND]: { hp: 29 } }), strong)
+    expect(v.danger).toBe(true)
+    expect(v.members[0]).toMatchObject({ hp: 24, maxHp: 24, danger: true })
+    expect(v.members[1]).toMatchObject({ hp: 29, maxHp: 30, danger: false })
+    expect(v.spells.find((s) => s.spell === 'iyashi')?.castable).toBe(true)
+    expect(v.bubble).toBeNull()
+    expect(v.highlight).toBeNull()
+    expect(v.glowSpell).toBeNull()
+    // 満タンの子と、回復できる危険な子が混在するときは勧める
+    const hurt = view(withMembers(save, { [SECOND]: { hp: 24 } }), strong)
+    expect(hurt.glowSpell).toBe('iyashi')
+  })
+
   it('いやし が待ちのときの危険時の案内は、いやしを勧めない（M19 の D6）', () => {
     const hurt = withMembers(enter(veteran()), { [FIRST_COMPANION]: { hp: 1 } })
     const v = view(withRun(hurt, { spellCooldowns: { iyashi: 3 } }))

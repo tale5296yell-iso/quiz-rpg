@@ -410,14 +410,15 @@ function bubbleOf(
         glow: 'mamorinotate',
       }
     }
-    return canCast(save, 'iyashi', ctx)
+    // 安全な子だけが傷ついている場合も いやし は使えるが、満タンの子の危険は減らせない
+    const canHealDanger = members.some((m) => m.danger && m.hp < m.maxHp)
+    return canHealDanger && canCast(save, 'iyashi', ctx)
       ? {
           bubble: bubble('danger', say(BATTLE.danger), place, null),
           highlight: 'spells',
           glow: 'iyashi',
         }
-      : // いやし が使えないときは何も言わない（「危ない！ 気を 付けて」は何に気を付けるか分からず、することもない。
-        // 危ない子は HP の赤と「危ない！」の札で分かる。いその指摘 2026-12-12）
+      : // 危ない子を回復できないときは、HP の赤と警告の札だけ出す（いその指摘 2026-12-12）
         { bubble: null, highlight: null }
   }
 

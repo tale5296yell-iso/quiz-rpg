@@ -130,6 +130,7 @@ export const BATTLE = {
   weakness: t('label', '{弱点|じゃくてん}'),
   weaknessUnknown: t('label', '{弱点|じゃくてん} ？'),
   dangerLabel: t('label', '{危|あぶ}ない！'),
+  fullHpDangerLabel: t('label', '{一撃|いちげき}に {注意|ちゅうい}！'),
   danger: t('bubble', '{危|あぶ}ない！ スキルの「いやし」を {使|つか}おう'),
   /** 危険で、ボスがためていて、たてを唱えられるとき（M15 の D2） */
   dangerCharge: t('bubble', '{危|あぶ}ない！ まもりのたてで {防|ふせ}ごう'),

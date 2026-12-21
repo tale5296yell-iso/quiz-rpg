@@ -65,12 +65,14 @@ export const PLACEHOLDER_SAMPLES: Readonly<Record<string, string>> = {
   /** ステージの名前（areas.json のいちばん長いもの） */
   stage: '{水|みず}の {上|うえ}の {桟橋|さんばし}',
   genre: '{乗|の}り{物|もの}・しくみ',
-  spell: 'まもりのたて',
+  spell: SPELL_TEXT.attakasupu.name.text,
   /** 選択肢（12文字まで。BALANCE.contentLimits.choice） */
   choice: 'あいうえおかきくけこさし',
   /** ★の数（ミッション「★<s> 以上に…」） */
   s: '5',
   damage: '30',
+  was: '59.71',
+  rate: '64.00',
   exp: '30',
   hp: '99',
   maxHp: '99',

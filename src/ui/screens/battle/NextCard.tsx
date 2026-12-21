@@ -6,17 +6,18 @@
 
 import { toPlainText } from '../../../data/furigana.ts'
 import type { ArtCatalog } from '../../../data/schema.ts'
-import type { VictoryGain } from '../../../game/party.ts'
 import type { DisplayMode } from '../../../game/types.ts'
 import { BATTLE } from '../../../text/battle.ts'
 import { say } from '../../../text/entry.ts'
 import { OUTCOME, WHISTLE } from '../../../text/screens.ts'
+import { AttackGrowth } from '../../components/AttackGrowth.tsx'
 import { Icon } from '../../components/Icon.tsx'
 import { MonsterFace } from '../../components/MonsterFace.tsx'
 import { Ruby } from '../../components/Ruby.tsx'
 import { Window } from '../../components/Window.tsx'
 import type { BattleView, MemberView } from '../../view/battleView.ts'
 import type { NextCardView } from '../../view/nextCard.ts'
+import type { VictoryGainView } from '../../view/outcomeView.ts'
 
 export function NextCard({
   card,
@@ -67,7 +68,7 @@ export function NextCard({
         </span>
         <span
           className={`nc-stage ${row.kind === 'none' ? 'nc-stage-solo' : ''}`}
-          aria-hidden="true"
+          aria-hidden={row.kind !== 'gain'}
         >
           {row.kind === 'gain' ? (
             <Gains
@@ -248,7 +249,7 @@ function Gains({
   catalog,
   mode,
 }: {
-  readonly gains: readonly VictoryGain[]
+  readonly gains: readonly VictoryGainView[]
   /** この戦闘で集めた 星の かけら（顔の列の右に、絵と数で。0 なら null） */
   readonly shards: number | null
   readonly view: BattleView
@@ -282,6 +283,7 @@ function Gains({
             <span className="nc-gain-exp">
               <Ruby text={say(OUTCOME.expValue, { exp: g.exp })} mode={mode} />
             </span>
+            {g.attack === null ? null : <AttackGrowth attack={g.attack} mode={mode} compact />}
           </span>
         )
       })}

@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest'
 import areasJson from '../data/areas.json'
 import artJson from '../data/art.json'
-import { findBareKanji, parseFurigana } from '../data/furigana.ts'
+import { findBareKanji, parseFurigana, toPlainText } from '../data/furigana.ts'
 import monstersJson from '../data/monsters.json'
 import { ArtCatalogSchema } from '../data/schema.ts'
 import { BALANCE } from '../game/balance.ts'
@@ -159,6 +159,28 @@ describe('口ぐせ・ぬしの笛のせりふ（M20 の K10・T12）', () => {
   })
 })
 
+describe('主人公のスキル名', () => {
+  it.each([
+    ['iyashi', '癒し', 'いやし'],
+    ['miyaburu', '見破る', 'みやぶる'],
+    ['futatsukeshi', '二つ消し', 'ふたつけし'],
+    ['yobinaoshi', '呼び直し', 'よびなおし'],
+    ['mamorinotate', '守りの盾', 'まもりのたて'],
+    ['betsunomichi', '別の道', 'べつのみち'],
+    ['attakasupu', 'あったか スープ', 'あったか スープ'],
+    ['saabisu', 'サービス 問題', 'サービス もんだい'],
+    ['koutai', '交代', 'こうたい'],
+    ['erabiboshi', '選び星', 'えらびぼし'],
+    ['mitooshi', '見通し', 'みとおし'],
+    ['wakeai', '分け合い', 'わけあい'],
+  ] as const)('%s は漢字で表記し、これまでの読みを保つ', (id, name, reading) => {
+    const text = say(SPELL_TEXT[id].name)
+    expect(toPlainText(text)).toBe(name)
+    const parsed = parseFurigana(text)
+    expect(parsed.ok && parsed.segs.map((s) => ('ruby' in s ? s.ruby : s.t)).join('')).toBe(reading)
+  })
+})
+
 describe('1ステージに1回の いそ の スキル（M26 の こうたい）', () => {
   it('待ちの代わりの一言（cooldownNote）は、BALANCE の perStage のスキルにだけある', () => {
     for (const spell of SPELL_IDS) {
@@ -170,7 +192,7 @@ describe('1ステージに1回の いそ の スキル（M26 の こうたい）
 })
 
 describe('進化した スキルの名前（M20 の K9）', () => {
-  it('どのスキルにも元と違う進化した名前があり、早く使える一言は ぬしの技の3つだけ', () => {
+  it('どのスキルにも元と違う進化した名前があり、早く使える一言は 対象のぬしの技だけ', () => {
     for (const [id, v] of Object.entries(COMPANION_SKILL_TEXT)) {
       expect(v.evolvedName.text, id).not.toBe(v.name.text)
     }
@@ -180,6 +202,7 @@ describe('進化した スキルの名前（M20 の K9）', () => {
     expect(faster.sort()).toEqual([
       'favoriteStar',
       'hearth',
+      'honki',
       'oonigiwai',
       'openBook',
       'persistDouble',

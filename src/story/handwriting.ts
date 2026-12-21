@@ -43,7 +43,7 @@ const STRONG: Hand = {
  * 9章で faint を作るときは、SHAKY との間くらいから始め、ここまでの震えは 11〜12章（読めるのは「おおきく なったな」
  * だけ）に取っておく（8章 → 9章で急に跳ねると、また狙いが見えすぎる。2026-12-17 のシナリオ役の推奨）
  */
-const TREMBLING: Hand = {
+export const TREMBLING: Hand = {
   stroke: 0.62,
   edge: 4.2,
   grain: 0.1,
@@ -70,6 +70,23 @@ const SHAKY: Hand = {
   fading: 0.26,
 }
 
+/**
+ * はっきり震える字（9章から。M28）。SHAKY と TREMBLING の間くらいから始め、線のふちのゆがみは はっきり上げる
+ * （8章 → 9章で「震えている」と分かる段。TREMBLING の強さは 11〜12章に取っておく）。値は仮公開で いそが見て決める
+ */
+const FAINT: Hand = {
+  stroke: 0.6,
+  edge: 3.7,
+  grain: 0.08,
+  tilt: 3.4,
+  rise: 1.9,
+  scale: 0.075,
+  slope: 0.8,
+  slopeJitter: 0.55,
+  size: 21.5,
+  fading: 0.28,
+}
+
 /** 段階ごとの書きぶり。faint（9章から）と friend（13章から）は、そのエリアを作るときに決める（それまでは近い形） */
 export const HANDS: Readonly<Record<LetterStage, Hand>> = {
   strong: STRONG,
@@ -86,7 +103,7 @@ export const HANDS: Readonly<Record<LetterStage, Hand>> = {
     fading: 0.22,
   },
   shaky: SHAKY,
-  faint: TREMBLING,
+  faint: FAINT,
   friend: STRONG,
 }
 

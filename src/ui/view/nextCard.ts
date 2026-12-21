@@ -7,11 +7,11 @@
 // M20 の D17（いその決定 P5）：札を出すのは とどめ（ザコ・ボス・知恵比べの最後）だけ。敵の番・次へ進む・負けは
 // bare（札を出さず、4択の段は空けて、右下の「次へ ▼」だけ）。全体攻撃の予告は、ジャンルを選ぶときの窓と敵の番の後の一言で出ている。
 
-import type { VictoryGain } from '../../game/party.ts'
 import type { BattlePhase } from '../../game/types.ts'
 import { BATTLE } from '../../text/battle.ts'
 import { say } from '../../text/entry.ts'
 import { OUTCOME } from '../../text/screens.ts'
+import type { VictoryGainView } from './outcomeView.ts'
 
 /** 札の色：倒した＝金、敵の番＝赤、次へ進む＝青 */
 export type NextCardTone = 'win' | 'enemy' | 'go'
@@ -26,7 +26,7 @@ export type NextCardLead = 'enemy' | 'flag' | 'crown'
  */
 export type NextCardRow =
   | { readonly kind: 'aim'; readonly aim: 'one' | 'all' | 'cover'; readonly shield: boolean }
-  | { readonly kind: 'gain'; readonly gains: readonly VictoryGain[] }
+  | { readonly kind: 'gain'; readonly gains: readonly VictoryGainView[] }
   | { readonly kind: 'progress' }
   | { readonly kind: 'none' }
 
@@ -76,7 +76,7 @@ export type NextCardInput = {
   readonly partyDown: boolean
   /** ザコへの とどめ：つれている子ごとの見込みと、倒した後の残り（outcomeView の zakoWinPreview）。ほかは null */
   readonly zakoWin: {
-    readonly gains: readonly VictoryGain[]
+    readonly gains: readonly VictoryGainView[]
     readonly left: number
     /** この戦闘で集めた ほしのかけら（battle.shardsGained。D2） */
     readonly shards: number

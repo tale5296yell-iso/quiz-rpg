@@ -93,6 +93,8 @@ export type CompanionSkillsBalance = {
   readonly openBook: SkillCooldown & { readonly starBoost: number }
   /** なんどでも（クマゴン）：次の正解 × power。まちがえても消えず、正解するまで残る */
   readonly persistDouble: SkillCooldown & { readonly power: number }
+  /** ほんき（ゴウエン）：次の1問に正解すると × power。誤答でも消える */
+  readonly honki: SkillCooldown & { readonly power: number }
   /** みちしお（エイゴン）：候補の1つを得意のジャンルにし、その★を ＋starBoost */
   readonly favoriteStar: SkillCooldown & { readonly starBoost: number }
   /** ちえのおしえ（シシオウ）：ほかの仲間の クールタイムを 0 に（戻す技を持つ子には効かない） */
@@ -143,7 +145,7 @@ export type Balance = {
   readonly starPreview: boolean
   /** 弱点を突いたときの倍率 */
   readonly weaknessMultiplier: number
-  /** 答えたジャンルが敵の得意なら、与ダメージから引く量（下限 0。M19 の N13・K12） */
+  /** 答えたジャンルが敵の得意なら、攻撃の基礎値から引く量（下限 0。M19 の N13・K12） */
   readonly enemyFavoriteResist: number
   /**
    * 難易度ごとの敵の強さの倍率（HP・攻撃力。M19 の D13 の A）。経験値には掛けない。
@@ -152,11 +154,27 @@ export type Balance = {
   readonly enemyScale: Readonly<
     Record<Difficulty, { readonly hp: number; readonly attack: number }>
   >
+  /** 案B。通常・レア・修行のHPをエリアごとに引き上げる百分率。難易度倍率の前に四捨五入する */
+  readonly enemyHpPercent: Readonly<
+    Record<string, { readonly base: number; readonly relaxed?: number }>
+  >
+  /** ぬしの最終HPと、反撃の例外。難易度補正済み */
+  readonly bossStats: Readonly<
+    Record<
+      string,
+      {
+        readonly hp: Readonly<Record<Difficulty, number>>
+        readonly attack: Readonly<Partial<Record<Difficulty, number>>>
+      }
+    >
+  >
   /** 仲間（M19 の D3〜D7） */
   readonly party: {
     /** 最大HP ＝ base ＋ perLevel ×（Lv − 1）（N2） */
     readonly hpTypes: Readonly<Record<HpType, { readonly base: number; readonly perLevel: number }>>
-    /** 答えたジャンルが、気絶していない つれている子の誰かの得意なら足す量（何匹合っても1回） */
+    /** Lv ごとの攻撃倍率（百分率、添字は Lv − 1） */
+    readonly attackPercents: readonly number[]
+    /** 答えたジャンルが本人の得意なら基礎値に足す量 */
     readonly favoriteBonus: number
     /** つれていかなかった仲間がもらう経験値の割合（切り捨て。N4） */
     readonly notTakenExpRate: number
@@ -244,12 +262,15 @@ export type Balance = {
     >
   }
   /**
-   * ボスの ためる攻撃（monsters.json の charge が true のボスだけ。M15 の D2）。
-   * 敵の番を数え、every 回ごとに1回 ためて（その番は攻撃しない）、次の番に 攻撃力 × multiplier
+   * ボスの ためる攻撃（monsters.json の charge が true のモンスター。M15 の D2）。
+   * 敵の番を数え、every 回ごとに1回 ためて（その番は攻撃しない）、次の番に 攻撃力 × multiplier。
+   * M28 の Q4（いその決定 2026-12-18「そろそろザコにも」）：ランクが zakoFromRank 以上のエリアのザコにも付けてよい
    */
   readonly bossCharge: {
     readonly every: number
     readonly multiplier: number
+    /** ザコに charge を付けてよい、いちばん低いエリアのランク（それより前のエリアのザコに付けると内容の検査がエラー） */
+    readonly zakoFromRank: number
   }
   /**
    * ぬしの全体攻撃（monsters.json の sweep が true のボスだけ。M19、いその決定 2026-12-11「ふつうは1匹に当て、ときどき全体攻撃」）。
@@ -300,6 +321,10 @@ export type Balance = {
     readonly suggestRelaxedAfterLosses: number
     /** ボスにこの回数続けて負けたら「もういちど ボスへ」を強調する（v2.4 の決定。入口からより挑み直す方が越えやすい） */
     readonly recommendRetryAfterBossLosses: number
+    /** 初クリア前のぬしにこの回数負けたら、次のぬし戦から攻撃を強化する（のんびりを除く） */
+    readonly boostAfterBossLosses: number
+    /** 連敗後の攻撃倍率（百分率） */
+    readonly retryAttackPercent: number
   }
   readonly danger: {
     /** HP がこの値 × 敵の攻撃力 以下になったら、危険時の案内を出す */
@@ -349,6 +374,45 @@ export const BALANCE = {
     normal: { hp: 1.5, attack: 2.2 },
     challenge: { hp: 1.8, attack: 2.4 },
   },
+  enemyHpPercent: {
+    forest: { base: 105, relaxed: 94 },
+    cave: { base: 148 },
+    ruins: { base: 187 },
+    fruit: { base: 225 },
+    snow: { base: 258 },
+    festival: { base: 300 },
+    factory: { base: 345 },
+    observatory: { base: 390 },
+    library: { base: 450 },
+    volcano: { base: 520 },
+  },
+  bossStats: {
+    'kumagon-forest': { hp: { relaxed: 40, normal: 86, challenge: 96 }, attack: { relaxed: 5 } },
+    'oodakon-cave': { hp: { relaxed: 165, normal: 249, challenge: 275 }, attack: { relaxed: 7 } },
+    'shishiou-ruins': { hp: { relaxed: 181, normal: 306, challenge: 326 }, attack: { relaxed: 9 } },
+    'kabaron-fruit': { hp: { relaxed: 270, normal: 460, challenge: 492 }, attack: { relaxed: 10 } },
+    'yukiosa-snow': { hp: { relaxed: 305, normal: 525, challenge: 594 }, attack: { relaxed: 11 } },
+    'mikeondo-festival': {
+      hp: { relaxed: 428, normal: 851, challenge: 981 },
+      attack: { relaxed: 16 },
+    },
+    'takumin-factory': {
+      hp: { relaxed: 532, normal: 1058, challenge: 1213 },
+      attack: { relaxed: 17 },
+    },
+    'tenmon-observatory': {
+      hp: { relaxed: 750, normal: 1600, challenge: 1736 },
+      attack: { relaxed: 21 },
+    },
+    'shokan-library': {
+      hp: { relaxed: 892, normal: 1930, challenge: 2037 },
+      attack: { relaxed: 21, challenge: 37 },
+    },
+    'gouen-volcano': {
+      hp: { relaxed: 1121, normal: 2288, challenge: 2794 },
+      attack: { relaxed: 21, normal: 38 },
+    },
+  },
   party: {
     // 最初の仲間 キノコン（ふつう。docs/monster-roster.md）1匹で、v0.3 までの いその HP（24 ＋6/Lv）から始める。
     // じょうぶ・きゃしゃ は、その上下に段を付ける（M19 の D4。下限の sim で決める）
@@ -357,6 +421,12 @@ export const BALANCE = {
       normal: { base: 24, perLevel: 6 },
       frail: { base: 17, perLevel: 4 },
     },
+    // 案B。Lv1 で等倍、Lv10 で2倍、以降10レベルごとに倍。攻撃時と倍率表示で同じ整数を使う
+    attackPercents: Array.from({ length: 60 }, (_, i) => {
+      const level = i + 1
+      const exponent = level <= 10 ? i / 9 : level / 10
+      return Math.round(100 * 2 ** exponent)
+    }),
     favoriteBonus: 1,
     notTakenExpRate: 0.5,
     evolveLevel: 25,
@@ -453,6 +523,7 @@ export const BALANCE = {
       // ひらくほん（ショカン。M28 の D3。仮）
       openBook: { cooldown: 6, evolvedCooldown: 5, starBoost: 1 },
       persistDouble: { cooldown: 6, evolvedCooldown: 5, power: 2 },
+      honki: { cooldown: 6, evolvedCooldown: 5, power: 3 },
       favoriteStar: { cooldown: 6, evolvedCooldown: 5, starBoost: 1 },
       resetAllies: { cooldown: 6, evolvedCooldown: 5 },
       // 仮（M23。本当に使うのはエリア5から。M24 の sim と いそが触って決める）
@@ -544,6 +615,7 @@ export const BALANCE = {
       quickRead: 'cooldown',
       cover: 'cooldown',
       persistDouble: 'cooldown',
+      honki: 'cooldown',
       favoriteStar: 'cooldown',
       resetAllies: 'cooldown',
       harvest: 'cooldown',
@@ -561,7 +633,7 @@ export const BALANCE = {
       expUp: 'expRate',
     },
   },
-  bossCharge: { every: 4, multiplier: 3 },
+  bossCharge: { every: 4, multiplier: 3, zakoFromRank: 3 },
   bossSweep: { every: 3, multiplier: 1.5 },
   enemyDamageSpread: 0.2,
   rare: { chancePerStage: 0.05 },
@@ -588,10 +660,14 @@ export const BALANCE = {
     erabiboshi: { cooldown: 6, learnAfterClears: 8 },
     // みとおし（M28 の D4・Q1）：敵の次の番（ねらう仲間とダメージの幅）を先に見せる。ショカンに勝って覚える
     mitooshi: { cooldown: 5, learnAfterClears: 9 },
+    // わけあい（M29）：HPを移す。こうたいと別に1ステージ1回
+    wakeai: { cooldown: 1, learnAfterClears: 10, perStage: true },
   },
   relief: {
     suggestRelaxedAfterLosses: 2,
     recommendRetryAfterBossLosses: 2,
+    boostAfterBossLosses: 2,
+    retryAttackPercent: 135,
   },
   danger: {
     hpAtOrBelowEnemyAttackTimes: 1,

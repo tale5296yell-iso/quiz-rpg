@@ -1020,6 +1020,8 @@
   background: rgb(6 16 21 / 0.7);
 }
 .zk-art {
+  /* 一覧は上の余白が4px。高さ50pxの絵は、広げても枠に触れない大きさまで */
+  --art-scale-cap: 1.05;
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -1090,6 +1092,8 @@
   z-index: 30;
 }
 .zk-detail-art {
+  /* 図鑑の詳細は、窓の上の余白16pxに呼吸の動きも収める */
+  --art-scale-cap: 1.08;
   height: 140px;
   display: flex;
   justify-content: center;
@@ -1375,6 +1379,9 @@
   gap: 8px;
 }
 .cp-detail .zk-detail-art {
+  /* 仲間の詳細はスクロール欄の上端。絵は等倍までにし、呼吸で伸びる分を空ける */
+  --art-scale-cap: 1;
+  margin-top: 2px;
   flex: none;
   height: 110px;
 }

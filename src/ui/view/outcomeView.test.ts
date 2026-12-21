@@ -15,6 +15,7 @@ import type { Save } from '../../data/saveSchema.ts'
 import { BATTLE } from '../../text/battle.ts'
 import { say } from '../../text/entry.ts'
 import { OUTCOME } from '../../text/screens.ts'
+import { battleView } from './battleView.ts'
 import { nextPrompt, outcomeView, partyColumns, stageLevelUps } from './outcomeView.ts'
 
 const ctx = fixtureContext('full')
@@ -41,7 +42,10 @@ describe('outcomeView', () => {
     const run = runOf(save)
     const battle = run.battle
     if (battle === null) throw new Error('戦闘中ではありません')
-    save = { ...save, run: { ...run, battle: { ...battle, damageDealt: 8 } } }
+    save = {
+      ...save,
+      run: { ...run, battle: { ...battle, enemyHp: battle.enemyHp - 8, damageDealt: 8 } },
+    }
     const lost = fightUntilEnd(save, ctx, false)
     const v = outcomeView(lost, ctx)
     expect(v?.result).toBe('lost')
@@ -49,6 +53,7 @@ describe('outcomeView', () => {
     expect(v?.levelUps.map((l) => [l.id, l.monster?.id, l.to])).toEqual([
       [FIRST_COMPANION, FIRST_COMPANION, 2],
     ])
+    expect(v?.levelUps[0]?.attack).toEqual({ was: '1.00', rate: '1.08' })
     expect(v?.levelUps[0]?.maxHpGain).toBeGreaterThanOrEqual(0)
     // いその スキルは ぬしに勝ったときだけ覚える（N7）
     expect(v?.spellsLearned).toEqual([])
@@ -56,8 +61,7 @@ describe('outcomeView', () => {
     // 仲間はみな気絶している（全滅で負け）
     expect(v?.members.map((m) => m.hp)).toEqual([0])
     // 敗北の画面の主役「ここまで 削った」（M15 の D8）
-    const hp = v?.monster.hp ?? 0
-    expect(v?.dealtRatio).toBeCloseTo((hp - (v?.enemyHpLeft ?? 0)) / hp)
+    expect(v?.dealtRatio).toBeCloseTo(8 / battle.enemyHp)
     // 次のレベルまでのバー（今のレベルの中の進み。0〜1）
     const progress = v?.members[0]?.progress ?? -1
     expect(progress).toBeGreaterThanOrEqual(0)
@@ -82,6 +86,28 @@ describe('outcomeView', () => {
     expect(outcomeView(before, ctx)?.joined?.id).toBe(FIRST_COMPANION)
   })
 
+  it('2敗した後だけ次のボス戦の補正を案内し、のんびりに切り替えると消える', () => {
+    const lost = fightUntilEnd(bossBattle(0), ctx, false)
+    const first: Save = { ...lost, profile: { ...lost.profile, difficulty: 'normal' } }
+    expect(outcomeView(first, ctx)?.retryRate).toBeNull()
+    const second = fightUntilEnd(
+      act(act(first, { type: 'retryBoss' }, ctx), { type: 'advance' }, ctx),
+      ctx,
+      false,
+    )
+    expect(outcomeView(second, ctx)?.retryRate).toBe('1.35')
+    expect(
+      outcomeView({ ...second, profile: { ...second.profile, difficulty: 'relaxed' } }, ctx)
+        ?.retryRate,
+    ).toBeNull()
+    const boosted = act(act(second, { type: 'retryBoss' }, ctx), { type: 'advance' }, ctx)
+    expect(battleView(boosted, ctx)?.retryRate).toBe('1.35')
+    expect(
+      battleView({ ...boosted, profile: { ...boosted.profile, difficulty: 'relaxed' } }, ctx)
+        ?.retryRate,
+    ).toBe('1.35')
+  })
+
   it('戦闘中は null', () => {
     expect(outcomeView(bossBattle(0), ctx)).toBeNull()
   })
@@ -95,6 +121,7 @@ describe('stageLevelUps（ステージで上がったレベル。いその指摘
     expect(stageLevelUps(entered, ctx)).toEqual([])
     const won = fightUntilEnd(entered, ctx, true)
     const ups = stageLevelUps(won, ctx)
+    expect(ups?.[0]?.attack).toEqual({ was: '1.00', rate: '1.08' })
     expect(ups?.map((u) => [u.id, u.monster?.id, u.to])).toEqual([
       [FIRST_COMPANION, FIRST_COMPANION, 2],
     ])
@@ -158,6 +185,7 @@ describe('partyColumns（ステージクリアの仲間の列。1画面に収め
     name: mon.name,
     monster: mon,
     to: 2,
+    attack: { was: '1.00', rate: '1.08' },
     maxHpGain: 3,
     evolved: false,
     tier: 1,

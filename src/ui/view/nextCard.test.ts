@@ -90,8 +90,8 @@ describe('nextCard（結果表示・決着の後の次の札）', () => {
 
   it('ザコへの とどめは、仲間ごとの経験値と上がる Lv、左下にステージの残り', () => {
     const gains = [
-      { id: 'a', exp: 9, levelTo: null },
-      { id: 'b', exp: 9, levelTo: 4 },
+      { id: 'a', exp: 9, levelTo: null, attack: null },
+      { id: 'b', exp: 9, levelTo: 4, attack: { was: '1.17', rate: '1.26' } },
     ]
     const card = nextCard({ ...base, defeated: true, zakoWin: { gains, left: 1, shards: 0 } })
     expect(card).toMatchObject({ tone: 'win', row: { kind: 'gain', gains }, tag: null })
@@ -139,7 +139,7 @@ describe('D17（M20、いその決定 P5）：札を出すのは とどめ だ�
     const zako = nextCard({
       ...base,
       defeated: true,
-      zakoWin: { gains: [{ id: 'a', exp: 5, levelTo: null }], left: 1, shards: 4 },
+      zakoWin: { gains: [{ id: 'a', exp: 5, levelTo: null, attack: null }], left: 1, shards: 4 },
     })
     expect(zako).toMatchObject({ bare: false, shards: 4, row: { kind: 'gain' } })
     expect(nextCard({ ...base, defeated: true, tutorialLeft: 0 })?.bare).toBe(false)

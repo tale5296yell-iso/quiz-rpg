@@ -13,6 +13,7 @@ import {
   whistleCandidates,
 } from '../../game/whistle.ts'
 import { playKey } from '../state/appState.ts'
+import { type AttackRise, attackRise } from './attackView.ts'
 
 /** ステージ一覧の笛のボタン（出さないなら null。笛をもらう前・そのエリアで倒した子がいないとき） */
 export type WhistleButton = {
@@ -108,6 +109,7 @@ export type WhistleResult = {
   readonly shardsGained: number
   readonly levelFrom: number
   readonly levelTo: number
+  readonly attack: AttackRise
   readonly bondFrom: number
   readonly bondTo: number
   /** 次の★まで、あと何回 来れば よいか（★3 なら null） */
@@ -150,6 +152,7 @@ export function whistleResultView(
     shardsGained: event.shardsGained,
     levelFrom: event.levelFrom,
     levelTo: event.levelTo,
+    attack: attackRise(event.levelFrom, event.levelTo, ctx.balance),
     bondFrom: event.bondFrom,
     bondTo: event.bondTo,
     nextBondIn: bond >= 3 ? null : (bond === 1 ? star2Visits : star3Visits) - visits,
@@ -226,7 +229,7 @@ export type WhistleLine =
   | { readonly kind: 'level'; readonly n: number; readonly hi: true }
   | { readonly kind: 'partyIn'; readonly hi: false }
   | { readonly kind: 'exp'; readonly n: number; readonly hi: false }
-  | { readonly kind: 'levelUp'; readonly n: number; readonly hi: true }
+  | { readonly kind: 'levelUp'; readonly n: number; readonly hi: true; readonly attack: AttackRise }
   | { readonly kind: 'bondUp'; readonly n: number; readonly hi: true }
   | { readonly kind: 'bondNext'; readonly n: number; readonly s: number; readonly hi: false }
   | { readonly kind: 'shards'; readonly n: number; readonly hi: false }
@@ -242,7 +245,8 @@ export function whistleResultLines(r: WhistleResult): WhistleLine[] {
     if (r.inParty) lines.push({ kind: 'partyIn', hi: false })
   } else {
     if (r.expGained > 0) lines.push({ kind: 'exp', n: r.expGained, hi: false })
-    if (r.levelTo > r.levelFrom) lines.push({ kind: 'levelUp', n: r.levelTo, hi: true })
+    if (r.levelTo > r.levelFrom)
+      lines.push({ kind: 'levelUp', n: r.levelTo, hi: true, attack: r.attack })
     if (r.bondTo > r.bondFrom) lines.push({ kind: 'bondUp', n: r.bondTo, hi: true })
     else if (r.nextBondIn !== null)
       lines.push({ kind: 'bondNext', n: r.nextBondIn, s: r.bondTo + 1, hi: false })

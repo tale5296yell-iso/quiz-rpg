@@ -54,6 +54,8 @@ const BOSS_FRAMING: Readonly<Record<string, { readonly zoom: number }>> = {
   oodakon: { zoom: 0.8 },
   // 描き直した絵（前足を突き出した構図。いそが写真で選んだ、2026-12-12）。1.03 を超えると爪が仲間の帯に隠れる
   shishiou: { zoom: 0.95 },
+  // テンモンの角と星飾りが名札にかからないよう、上端を保ったまま約1割寄せる。
+  tenmon: { zoom: 0.94 },
 }
 
 function bossFraming(baseId: string): CSSProperties | undefined {
@@ -93,6 +95,12 @@ export function BattleScene({
   // 敵の得意（N13）：再生中は cue の値（判明の cue より先に変わらないように）
   const favorite =
     cue === null ? view.enemyFavorite : cue.favoriteKnown ? view.monster.favorite : null
+  const last = cue?.attack?.hits.at(-1)
+  const heavyHit =
+    last &&
+    last.amount > 0 &&
+    last.enemyHp === enemyHp &&
+    (cue?.attackKind !== 'normal' || (isBoss && enemyHp === 0))
   // 知恵比べは倒さないので、倒れたときの光の粒は出さない
   const beatenNow = cue === null && enemyHp === 0 && !view.battle.isTutorial
   return (
@@ -109,6 +117,13 @@ export function BattleScene({
       {tint === 'noon' ? <div className="field-noon" aria-hidden="true" /> : null}
       {tint === 'dusk' ? <div className="field-dusk" aria-hidden="true" /> : null}
       <div className="scene-shade" />
+      {cue?.attack && cue.attack.total > 0 && cue.attackKind !== 'normal' ? (
+        <div
+          className="bfx-focus"
+          aria-hidden="true"
+          style={{ animationDuration: `${cue.attack.durationMs}ms` }}
+        />
+      ) : null}
 
       <button
         type="button"
@@ -161,6 +176,9 @@ export function BattleScene({
       {view.tutorialLeft === null ? (
         <div className="ehp">
           <Bar value={enemyHp} max={view.enemyMaxHp} tone="enemy" lag />
+          <span className="sr-only">
+            HP {enemyHp} / {view.enemyMaxHp}
+          </span>
         </div>
       ) : (
         // 知恵比べ（M19 の D9）：HP のバーの代わりに「あと ○問」の印（〇〇〇。残りは白、取った分は金）
@@ -186,7 +204,7 @@ export function BattleScene({
       {tip !== null ? null : <ProgressPips view={view} />}
 
       <div
-        className={`mon-stage ${isBoss ? 'mon-stage-boss' : ''} ${look.join === 'joining' ? 'mon-join' : ''} ${look.join === 'gone' ? 'mon-gone' : ''}`}
+        className={`mon-stage ${heavyHit ? 'mon-heavy-hit' : ''} ${isBoss ? 'mon-stage-boss' : ''} ${look.join === 'joining' ? 'mon-join' : ''} ${look.join === 'gone' ? 'mon-gone' : ''}`}
         style={isBoss ? bossFraming(view.monster.baseId) : undefined}
       >
         {/* レアモンスター（M16 の D3）：まわりに金のきらめきを小さく続ける（倒れたら消す） */}
@@ -201,6 +219,7 @@ export function BattleScene({
         ) : null}
         <MonsterArt
           key={look.key}
+          placement="battle"
           art={view.monster.art}
           catalog={catalog}
           label={toPlainText(view.monster.name)}
@@ -211,7 +230,8 @@ export function BattleScene({
           cue={cue}
           cueIndex={cueIndex}
           beaten={beatenNow}
-          final={isBoss && enemyHp === 0}
+          final={isBoss && (cue?.attack?.hits.at(-1)?.enemyHp ?? enemyHp) === 0}
+          mode={mode}
         />
       </div>
 

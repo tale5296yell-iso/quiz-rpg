@@ -6,7 +6,7 @@ import { useEffect, useRef } from 'react'
 import type { Cue } from '../effects/timeline.ts'
 import { type AppState, currentSave, playKey } from '../state/appState.ts'
 import { duckBgm, isAudioRunning, playSfx, setSoundEnabled, unlockAudio } from './player.ts'
-import { cueSfx, transitionReady, transitionSfx } from './sfx.ts'
+import { cueSfx, transitionReady, transitionSfx, volleySfx } from './sfx.ts'
 
 const UNLOCK_EVENTS = ['pointerup', 'click', 'keydown'] as const
 /** 結果の音の間、BGM を下げておく時間（ミリ秒。レベルアップの音の終わりまで。M11 の D5） */
@@ -38,13 +38,25 @@ export function useSfx(state: AppState, cue: Cue | null, cueIndex: number): void
   const key = save === null ? null : playKey(save)
   const lastCue = useRef<string | null>(null)
   useEffect(() => {
-    if (cue === null || key === null) return
+    if (cue === null || key === null || cue.attack) return
     const id = `${key}:${cueIndex}`
     if (lastCue.current === id) return
     lastCue.current = id
     const play = cueSfx(cue)
     if (play !== null) playSfx(play.id, play.delayMs)
   }, [cue, cueIndex, key])
+
+  // 着弾ごとのHP更新では予約を作り直さない。タップで飛ばした残りの音を止める。
+  const attack = cue?.attack
+  useEffect(() => {
+    if (!attack || !on) return
+    const timers = volleySfx(attack).map((play) =>
+      window.setTimeout(() => playSfx(play.id), play.delayMs),
+    )
+    return () => {
+      for (const timer of timers) window.clearTimeout(timer)
+    }
+  }, [attack, on])
 
   // 結果の音（勝利・レベルアップ・敗北）。演出が終わってから鳴らす
   const transition = state.transition

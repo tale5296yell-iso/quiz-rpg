@@ -15,11 +15,18 @@ describe('deviceSettings', () => {
       showQuestionId: false,
       sound: true,
       bgm: true,
+      fastBattle: false,
     })
   })
 
   it('版つきで書き、書いた値をそのまま読む', () => {
-    const off = { starPreview: false, showQuestionId: true, sound: false, bgm: true }
+    const off = {
+      starPreview: false,
+      showQuestionId: true,
+      sound: false,
+      bgm: true,
+      fastBattle: true,
+    }
     const text = serializeDeviceSettings(off)
     expect(JSON.parse(text)).toEqual({
       v: 2,
@@ -27,6 +34,7 @@ describe('deviceSettings', () => {
       showQuestionId: true,
       sound: false,
       bgm: true,
+      fastBattle: true,
     })
     expect(parseDeviceSettings(text)).toEqual(off)
   })
@@ -37,12 +45,14 @@ describe('deviceSettings', () => {
       showQuestionId: true,
       sound: true,
       bgm: true,
+      fastBattle: false,
     })
     expect(parseDeviceSettings('{"starPreview":false,"showQuestionId":false}')).toEqual({
       starPreview: true,
       showQuestionId: false,
       sound: true,
       bgm: true,
+      fastBattle: false,
     })
   })
 
@@ -52,6 +62,7 @@ describe('deviceSettings', () => {
       showQuestionId: true,
       sound: true,
       bgm: true,
+      fastBattle: false,
     })
   })
 
@@ -68,6 +79,19 @@ describe('deviceSettings', () => {
       sound: false,
       bgm: true,
     })
+  })
+
+  it('旧端末設定や不正な速さは標準で読み、ほかの選択を保つ', () => {
+    const old = { v: 2, starPreview: false, showQuestionId: true, sound: true, bgm: false }
+    for (const fastBattle of [undefined, false, 1, 'true', null]) {
+      const parsed = parseDeviceSettings(JSON.stringify({ ...old, fastBattle }))
+      expect(parsed).toEqual({
+        ...DEFAULT_DEVICE,
+        starPreview: false,
+        showQuestionId: true,
+        bgm: false,
+      })
+    }
   })
 
   it('壊れていたら・知らない版なら既定値', () => {

@@ -82,6 +82,7 @@ export const SPELL_IDS = [
   'koutai',
   'erabiboshi',
   'mitooshi',
+  'wakeai',
 ] as const
 export type SpellId = (typeof SPELL_IDS)[number]
 
@@ -106,6 +107,7 @@ export const COMPANION_SKILL_IDS = [
   'quickRead',
   'cover',
   'persistDouble',
+  'honki',
   'favoriteStar',
   'resetAllies',
   'harvest',

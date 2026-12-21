@@ -50,6 +50,7 @@ export function monsterArtView(
   catalog: ArtCatalog,
   urls: ArtUrls,
   failed: readonly string[],
+  placement: 'battle' | 'normal' = 'normal',
 ): MonsterArtView {
   const emoji: MonsterArtView = { kind: 'emoji', emoji: art.emoji }
   if (art.image === undefined) return emoji
@@ -72,7 +73,7 @@ export function monsterArtView(
   return {
     kind: 'image',
     aspect: set.aspect,
-    scale: set.scale ?? 1,
+    scale: (placement === 'battle' ? set.battleScale : undefined) ?? set.scale ?? 1,
     calm: set.calm === true,
     base,
     full,

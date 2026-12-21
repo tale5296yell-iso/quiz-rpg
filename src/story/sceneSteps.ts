@@ -175,8 +175,8 @@ export function sceneSteps(scene: StoryScene): readonly SceneStep[] {
       if (scene.first) return talk(chapter.boss)
       return talk([(scene.cleared ? chapter.bossAgain : undefined) ?? chapter.bossShort])
     case 'won':
-      // 勝負の後の静けさ。お祝いの曲は、クリアの画面から
-      return talk(chapter.after, null, { quiet: true })
+      // 最初のひと言と、その直後の間だけ静かにする。間にも同じ指定が渡るよう、窓に分ける前に付ける
+      return talk(chapter.after.map((line, i) => (i === 0 ? { ...line, quiet: true } : line)))
     case 'ending':
       return pages(chapter.ending, lettersUntil(scene.areaId))
   }
@@ -203,14 +203,22 @@ export function sceneBgm(
   if (step?.quiet === true) return null
   if (step?.bgm !== undefined) return step.bgm
   if (scene.kind === 'boss' && scene.first) return 'meet'
+  if (scene.kind === 'won') return 'bond'
   return scene.kind === 'road' ? AREA_TRACKS[scene.areaId] : undefined
 }
 
 /**
- * 下に床があって、話す子を立たせてよい物語の1枚絵（8章の屋根の上と、朝の丸屋根の中。テンモンは立ち絵を重ねて出す。M27）。
+ * 下に床があって、話す子を立たせてよい物語の1枚絵（8章の屋根の上と、朝の丸屋根の中。テンモンは立ち絵を重ねて出す。M27。9章の読書の部屋。M28）。
  * ほかの1枚絵は、絵の中に描いてあるか、だれも描かない絵なので立たせない
  */
-const FLOOR_ARTS: ReadonlySet<StoryArt> = new Set(['observatoryRoof', 'observatoryDome'])
+const FLOOR_ARTS: ReadonlySet<StoryArt> = new Set([
+  'observatoryRoof',
+  'observatoryDome',
+  // 日誌の見開きには、話しているときもショカンの立ち絵を重ねない
+  'libraryLair',
+  // 10章は石橋の上だけ。岩の印に寄る間は、立ち絵を重ねない。
+  'volcanoBridge',
+])
 /** 立ち絵を出せる背景か（道・ぬしの部屋、床のある1枚絵） */
 const hasFloor = (art: StoryArt | null): boolean => art === null || FLOOR_ARTS.has(art)
 
@@ -240,6 +248,22 @@ export function onStage(
   // 文のない間は、その前の窓と同じ
   if (isPause(steps[index])) return onStage(steps, index - 1, host)
   const now = steps[index]
+  // 手紙の間は立ち絵を外す。閉じた後の間に、同じ部屋に残っていた子だけをふわっと戻す。
+  const prev = steps[index - 1]
+  const beforeLetter = steps[index - 2]
+  if (
+    now?.kind === 'still' &&
+    now.veil === null &&
+    !now.title &&
+    now.letters.length === 0 &&
+    hasFloor(now.art) &&
+    prev?.kind === 'letter' &&
+    prev.art === now.art &&
+    beforeLetter?.kind === 'talk' &&
+    beforeLetter.art === now.art
+  ) {
+    return onStage(steps, index - 2, host)
+  }
   if (now?.kind !== 'talk' || !hasFloor(now.art) || now.line.unseen === true) return null
   for (let i = index; i >= 0; i--) {
     const step = steps[i]

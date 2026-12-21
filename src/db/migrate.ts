@@ -8,12 +8,15 @@
 // v6（M16 の実機の指摘：最後に入ったエリア）は、仮公開したら確定する。その後に形を変えるときは
 // v7 に上げ、MIGRATIONS[6] とテストを足す。
 
+import { migrateV9toV10 } from './migrateV9.ts'
+
 /** 今のアプリが書く保存データの版（saveSchema.ts の schemaVersion と同じ） */
 // v6 → v7（M19 の仲間が戦う形）は移行しない（M19 の N14、いその決定 2026-12-11。今は いそ のテストプレイだけ）。
 // v6 以前の保存は「読めない保存データ」になる（消さない）。家族の端末の v6 も移行しない（M20 の P3、いその決定 2026-12-11：作り直してもらう）。
 // v7 → v8（M20 の呼び笛）は移行する（いその手元と仮公開の URL に v7 の保存がある）
 // v8 → v9（M21 の修行）は移行する
-export const CURRENT_SCHEMA_VERSION = 9
+// v9 → v10 は戦闘中の敵HPと、全滅直後に未付与の経験値を移す
+export const CURRENT_SCHEMA_VERSION = 10
 
 export type Migration = (raw: unknown) => unknown
 
@@ -223,6 +226,7 @@ export const MIGRATIONS: MigrationTable = {
   // 6 → 7 は作らない（M19 の N14・M20 の P3）
   7: migrateV7toV8,
   8: migrateV8toV9,
+  9: migrateV9toV10,
 }
 
 export type MigrateFailure = 'notObject' | 'noVersion' | 'newerVersion' | 'noMigration' | 'invalid'

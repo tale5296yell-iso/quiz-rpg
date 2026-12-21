@@ -6,6 +6,7 @@ import factoryLair from '../assets/art/backdrops/factory-lair.webp'
 import libraryLair from '../assets/art/backdrops/library-lair.webp'
 import observatoryLair from '../assets/art/backdrops/observatory-lair.webp'
 import snowLair from '../assets/art/backdrops/snow-lair.webp'
+import volcanoBridge from '../assets/art/backdrops/volcano-field-3.webp'
 import type { StoryArt, StoryView, StoryWho } from '../text/story.ts'
 import p1 from './assets/prologue-1.webp'
 import p1Cake from './assets/prologue-1-cake.webp'
@@ -34,6 +35,7 @@ import observatoryRoof from './assets/story-observatory-roof.webp'
 import sewing from './assets/story-sewing.webp'
 import spring from './assets/story-spring.webp'
 import sunrise from './assets/story-sunrise.webp'
+import volcanoMarks from './assets/story-volcano-marks.webp'
 import windowMother from './assets/story-window-mother.webp'
 import type { SceneStep } from './sceneSteps.ts'
 
@@ -122,6 +124,10 @@ export const STORY_ART: Readonly<Record<StoryArt, StoryPicture>> = {
   libraryJournalLast: { url: libraryJournalLast, focusY: 100 },
   // 読書の部屋は、ぬしのすみかの背景をそのまま使う
   libraryLair: { url: libraryLair },
+  // 10章は道と同じ石橋に戻る。岩の印は橋の向こうの左側。
+  volcanoBridge: { url: volcanoBridge, focusX: 40 },
+  // 白い線は下の段の右端（横幅の約82%）。
+  volcanoMarks: { url: volcanoMarks, focusX: 60 },
 }
 
 /** 話す人の顔（右向き。胸から上、地は透明）。窓の左上に小さく出す。いそは描かない（story.md 3章）。

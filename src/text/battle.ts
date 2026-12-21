@@ -222,4 +222,8 @@ export const BOSS_SWEEP: Readonly<
     warn: t('bubble', '<monster>が {大|おお}きな {本|ほん}を ばさりと {開|ひら}いた！'),
     attack: t('bubble', '<monster>の ページの {嵐|あらし}！'),
   },
+  gouen: {
+    warn: t('bubble', '<monster>の グローブが {真|ま}っ{赤|か}に {熱|あつ}く なった！'),
+    attack: t('bubble', '<monster>の ふんかパンチ！'),
+  },
 }

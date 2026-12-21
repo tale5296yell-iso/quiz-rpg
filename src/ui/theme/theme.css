@@ -844,6 +844,18 @@
   background: rgb(0 0 0 / 0.62);
   animation: q-fade 0.2s ease-out;
 }
+dialog.wakeai-dialog {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  color: inherit;
+  border: 0;
+}
+.wakeai-dialog::backdrop {
+  background: transparent;
+}
 .qmodal-win {
   display: flex;
   flex-direction: column;

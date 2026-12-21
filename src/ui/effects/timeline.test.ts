@@ -339,3 +339,53 @@ describe('M27 の知らせ：ほしよみ は ためた子の技の名前で、�
 function genreLabel(genre: keyof typeof GENRE_TEXT): string {
   return say(GENRE_TEXT[genre].name)
 }
+
+describe('火山の技の演出（M29）', () => {
+  it('わけあいの知らせと同時に2匹のHPを動かす', () => {
+    const player = veteran(0, [FIRST_COMPANION, 'mokomoko-forest'])
+    const before = enter({
+      ...player,
+      progress: {
+        ...player.progress,
+        clearedAreaIds: Array.from({ length: 10 }, (_, i) => `area${i}`),
+      },
+    })
+    const run = runOf(before)
+    const hurt = {
+      ...before,
+      run: {
+        ...run,
+        members: run.members.map((m) => ({ ...m, hp: m.id === FIRST_COMPANION ? 5 : 19 })),
+      },
+    }
+    const used = act(hurt, { type: 'castSpell', spell: 'wakeai' }, ctx)
+    const cues = buildTimeline(hurt, used, ctx)
+    expect(cues.map((c) => c.kind)).toEqual(['wakeai'])
+    expect(cues[0]?.members.map((m) => m.hp)).toEqual([12, 12])
+  })
+
+  it('3倍の攻撃に技の名前「ほんき」を出す', () => {
+    const content = fixtureContent('full')
+    const game = createGameContext(
+      {
+        ...content,
+        monsters: content.monsters.map((m) =>
+          m.id === FIRST_COMPANION ? { ...m, skill: 'honki' } : m,
+        ),
+      },
+      BALANCE,
+    )
+    const before = enterArea(veteran(), game)
+    const run = runOf(before)
+    const ready = {
+      ...before,
+      run: { ...run, members: run.members.map((m) => ({ ...m, cooldown: 0 })) },
+    }
+    const question = choose(
+      act(ready, { type: 'useSkill', companionId: FIRST_COMPANION }, game),
+      game,
+    )
+    const cues = buildTimeline(question, answerRight(question, game), game)
+    expect(cues.find((c) => c.kind === 'preparedHit')?.text).toContain('ほんき')
+  })
+})

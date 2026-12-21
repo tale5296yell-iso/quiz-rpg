@@ -21,7 +21,7 @@ export type ArtSizeInput = {
   readonly opaqueRatio: number
   /** 絵の縦横比（幅÷高さ） */
   readonly aspect: number
-  /** art.json の scale（なければ 1） */
+  /** 戦闘での倍率（battleScale → scale → 1） */
   readonly scale: number
   /** 目のだ円の縦の半径（絵の高さに対する割合）。目の座標がまだなければ null */
   readonly eyesRy: number | null

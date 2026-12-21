@@ -163,7 +163,14 @@ export function MessageWindow({
         ) : null}
         {chips.danger ? (
           <span className="chip chip-danger">
-            <Ruby text={say(BATTLE.dangerLabel)} mode={mode} />
+            <Ruby
+              text={say(
+                view.members.some((m) => m.danger && m.hp === m.maxHp)
+                  ? BATTLE.fullHpDangerLabel
+                  : BATTLE.dangerLabel,
+              )}
+              mode={mode}
+            />
           </span>
         ) : null}
       </div>

@@ -49,6 +49,21 @@ const urls = {
 }
 
 describe('monsterArtView（M8 の C9）', () => {
+  it('戦闘だけの倍率で図鑑・仲間・物語の絵は大きくならない。指定がなければ共通の倍率を使う', () => {
+    const art = { emoji: '🍄', image: 'kinokon' }
+    const sized = {
+      ...catalog,
+      monsters: { kinokon: { aspect: 0.8, scale: 1.15, battleScale: 1.45 } },
+    }
+    const battleOnly = { ...catalog, monsters: { kinokon: { aspect: 0.8, battleScale: 1.2 } } }
+    expect(monsterArtView(art, battleOnly, urls, [])).toMatchObject({ scale: 1 })
+    expect(monsterArtView(art, sized, urls, [])).toMatchObject({ scale: 1.15 })
+    expect(monsterArtView(art, sized, urls, [], 'battle')).toMatchObject({ scale: 1.45 })
+    expect(
+      monsterArtView({ emoji: '🐻', image: 'kumagon' }, catalog, urls, [], 'battle'),
+    ).toMatchObject({ scale: 0.8 })
+  })
+
   it('ザコ：土台とまばたき', () => {
     const view = monsterArtView({ emoji: '🍄', image: 'kinokon' }, catalog, urls, [])
     expect(view).toMatchObject({

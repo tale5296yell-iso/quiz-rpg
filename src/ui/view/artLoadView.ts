@@ -119,7 +119,8 @@ export function encounterKey(save: Save): string | null {
     run.areaId,
     run.mode,
     stageNumber(run) ?? 'training',
-    run.defeatedCount,
+    // ザコは勝利した時点で倒した数が増える。勝利演出の間は倒した相手の番号を保つ
+    run.battle.phase === 'won' && !run.battle.isBoss ? run.defeatedCount - 1 : run.defeatedCount,
     run.battle.monsterId,
     run.battle.isBoss ? 'boss' : 'zako',
   ].join('|')
@@ -133,7 +134,7 @@ export function encounterBlocked(
   deferredUrls: readonly string[],
   decoded: ReadonlySet<string>,
   failed: readonly string[],
-): string[] {
+): readonly string[] {
   return [...new Set([...deferredUrls.filter((u) => !decoded.has(u)), ...failed])]
 }
 

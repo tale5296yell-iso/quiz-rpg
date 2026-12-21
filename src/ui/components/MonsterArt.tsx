@@ -2,7 +2,7 @@
 // ぬしが負けを認めた顔。判断は artView.ts の純粋関数。ここは表示に徹する。絵がない・読めないときは絵文字に戻る。
 // 箱の幅と高さは呼び出し側（className）が決める。絵は箱の両方に収め、下の中央にそろえる。
 
-import type { CSSProperties } from 'react'
+import type { CSSProperties, Ref } from 'react'
 import { ART_URLS } from '../../data/load.ts'
 import type { ArtCatalog, MonsterArt as MonsterArtData } from '../../data/schema.ts'
 import { useBlockedArt } from '../art/encounterArt.tsx'
@@ -15,6 +15,9 @@ type Props = {
   readonly catalog: ArtCatalog
   /** 読み上げの名前（ふりがなを外したもの） */
   readonly label: string
+  /** 画像で表示するときだけ、絵全体の箱を渡す（物語の登場演出用） */
+  readonly imageRef?: Ref<HTMLSpanElement>
+  readonly placement?: 'battle' | 'normal'
   /** 動きを止める（倒れた見た目・被弾のとき） */
   readonly still?: boolean
   /** 構え（M9 の D5）。cue ごとに key を変えて描き直すと、動きが始めからになる */
@@ -42,6 +45,8 @@ export function MonsterArt({
   art,
   catalog,
   label,
+  imageRef,
+  placement,
   still = false,
   pose = 'idle',
   face = 'normal',
@@ -51,7 +56,7 @@ export function MonsterArt({
 }: Props) {
   // 読めない絵の一覧は preload.ts だけが持つ（戦闘の中は出会いの写し。M28 の前の案B）
   const blocked = useBlockedArt()
-  const view = monsterArtView(art, catalog, ART_URLS, blocked)
+  const view = monsterArtView(art, catalog, ART_URLS, blocked, placement)
   const onError = (url: string) => () => markArtFailed(url)
   const poseAttr = pose === 'idle' ? undefined : pose
 
@@ -83,6 +88,7 @@ export function MonsterArt({
   return (
     <span
       className={`monster-art ${className}`}
+      ref={imageRef}
       data-still={still || defeatedFace !== null ? '' : undefined}
       data-calm={view.calm ? '' : undefined}
       data-pose={poseAttr}

@@ -1000,7 +1000,7 @@ const BOND: TrackDef = {
   bars: 16,
   fadeIn: 1.2,
   afterPrevious: true,
-  level: 0.6,
+  level: 0.75,
   parts: [
     {
       inst: 'flute',

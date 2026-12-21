@@ -2,7 +2,7 @@
 // 上の帯：エリアの名前・テーマの一言（エリアの窓の中身を移した。つぎの目標は地図の下の帯にあるので、ここには出さない）。
 // 真ん中：ステージを縦に並べたカード（ユーザーの指摘で、道のように並べた丸い札から改めた。モバイルの RPG・
 //   パズルで定番の「章・ステージのカードの一覧」）。カードには、そのステージの道の絵を敷き、番号・クリアの印・
-//   記録（何問でクリア・コンボ）・次に遊ぶ所の札を入れる。最後はボスのカード（ボスの絵がのぞく。まだ行けなければ影）。
+//   記録（何問でクリア・コンボ）・次に遊ぶ所の札を入れる。最後はボスのカード（ボスの絵がのぞく。初クリアまでは影）。
 //   カードを押すと、画面の真ん中に「ステージの札」が ふわっと開く（ミッション3つ・記録・つれていく 仲間・［スタート！］。
 //   仲間の欄は M19 の D10：顔を押して3匹まで選ぶ。前回の顔ぶれが入っている）。
 //   ［✕］か札の外を押すと閉じる（ユーザーの指摘：カードの下に開く板は大きすぎた。2回目に押すのは大きなボタン）。
@@ -443,7 +443,7 @@ function TrainingBanner({ art, focusY }: { readonly art: string | null; readonly
   )
 }
 
-/** 札の見出しに敷く絵（カードと同じ道の絵。ボスはボスの背景とボスの絵。まだ行けなければ影） */
+/** 札の見出しに敷く絵（カードと同じ道の絵。ボスはボスの背景とボスの絵。初クリアまでは影） */
 function SheetBanner({
   chip,
   art,
@@ -471,7 +471,7 @@ function SheetBanner({
       ) : null}
       {bossUrl !== null ? (
         <img
-          className={`msheet-banner-boss ${bossLow ? 'msheet-banner-boss-low' : ''} ${chip.reachable ? '' : 'stage-card-shadow'}`}
+          className={`msheet-banner-boss ${bossLow ? 'msheet-banner-boss-low' : ''} ${chip.cleared ? '' : 'stage-card-shadow'}`}
           src={bossUrl}
           alt=""
           draggable={false}
@@ -590,7 +590,7 @@ function StageCard({
       ) : null}
       {bossUrl !== null ? (
         <img
-          className={`stage-card-boss-art ${bossLow ? 'stage-card-boss-art-low' : ''} ${chip.reachable ? '' : 'stage-card-shadow'}`}
+          className={`stage-card-boss-art ${bossLow ? 'stage-card-boss-art-low' : ''} ${chip.cleared ? '' : 'stage-card-shadow'}`}
           src={bossUrl}
           alt=""
           draggable={false}

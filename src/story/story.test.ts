@@ -333,6 +333,35 @@ describe('道に立っているモンスター（onStage）', () => {
       'hasamin',
     ])
   })
+  it('途中で飛ばしても、どの章も初対面の最後の窓でぬしと勝負を始められる', () => {
+    for (const areaId of Object.keys(STORY_CHAPTERS)) {
+      const steps = sceneSteps({ kind: 'boss', areaId, first: true })
+      expect(onStage(steps, steps.length - 1), areaId).not.toBeNull()
+    }
+  })
+  it('日誌のアップでは、話している間も無言の間もショカンを映さず、部屋に戻ると再び映す', () => {
+    const steps = sceneSteps({ kind: 'boss', areaId: 'library', first: true })
+    const journal = steps.map((s) => s.kind !== 'card' && s.art === 'libraryJournal')
+    const start = journal.indexOf(true)
+    const end = journal.lastIndexOf(true)
+    expect(start).toBeGreaterThan(0)
+    expect(onStage(steps, start - 1)).toBe('shokan')
+    for (let i = start; i <= end; i++) expect(onStage(steps, i)).toBeNull()
+    expect(onStage(steps, end + 1)).toBe('shokan')
+  })
+  it('手紙を閉じた後の間に、部屋に残ったショカンだけが再び現れる', () => {
+    for (const [areaId, who] of [
+      ['library', 'shokan'],
+      ['observatory', null],
+    ] as const) {
+      const steps = sceneSteps({ kind: 'ending', areaId })
+      const letter = steps.findIndex((s) => s.kind === 'letter')
+      expect(steps[letter + 1]).toMatchObject({ kind: 'still', veil: null })
+      for (let i = letter - 1; i <= letter + 2; i++) {
+        expect(onStage(steps, i), `${areaId} の ${i + 1}窓目`).toBe(i === letter ? null : who)
+      }
+    }
+  })
   it('7章の ぬしの前：姿を書く地の文の窓から、話すまでの窓も タクミンが立っている（M26）', () => {
     const steps = sceneSteps({ kind: 'boss', areaId: 'factory', first: true })
     const at = steps.findIndex((s) => s.kind === 'talk' && s.line.enters === 'takumin')
@@ -342,7 +371,7 @@ describe('道に立っているモンスター（onStage）', () => {
     for (let i = 0; i < at; i++) expect(onStage(steps, i), `${i}`).toBeNull()
     for (let i = at; i <= talks; i++) expect(onStage(steps, i), `${i}`).toBe('takumin')
   })
-  it('立つ印は 7章の ぬしの前と、8章の屋根の上・朝の丸屋根の中だけ（ほかの章の見え方は変わらない）', () => {
+  it('立つ印は 7章の ぬしの前と、8章の屋根の上・朝の丸屋根の中、9章の ぬしの前・手紙の後だけ（ほかの章の見え方は変わらない）', () => {
     const marked = Object.entries(STORY_CHAPTERS).flatMap(([id, c]) =>
       [
         ...c.entry,
@@ -356,7 +385,13 @@ describe('道に立っているモンスター（onStage）', () => {
         .filter((l) => l.enters !== undefined)
         .map((l) => `${id}:${l.enters}`),
     )
-    expect(marked).toEqual(['factory:takumin', 'observatory:tenmon', 'observatory:tenmon'])
+    expect(marked).toEqual([
+      'factory:takumin',
+      'observatory:tenmon',
+      'observatory:tenmon',
+      'library:shokan',
+      'library:shokan',
+    ])
   })
   it('4章の ぬしの前：絵を しまう 地の文の窓に、トロピケラが 立っている', () => {
     const steps = sceneSteps({ kind: 'boss', areaId: 'fruit', first: true })
@@ -594,7 +629,7 @@ describe('絵への寄りと、話す人の顔（いその指摘 2026-12-14）',
   })
 })
 
-describe('屋根の上で離れて伏せる（standsFar。M27）', () => {
+describe('立ち絵を離して置く（standsFar。M27・M28）', () => {
   it('話す窓だけでなく、同じ絵の上の間（still）でも離れた置き方のまま（間の窓で ぬしの位置に一瞬 戻らない）', () => {
     const still = {
       kind: 'still',
@@ -607,6 +642,8 @@ describe('屋根の上で離れて伏せる（standsFar。M27）', () => {
     } as const
     expect(standsFar(still)).toBe(true)
     expect(standsFar({ ...still, art: 'observatoryBox' })).toBe(false)
+    expect(standsFar({ ...still, art: 'libraryJournal' })).toBe(false)
+    expect(standsFar({ ...still, art: 'libraryLair' })).toBe(false)
     expect(standsFar({ ...still, art: null })).toBe(false)
     expect(standsFar(undefined)).toBe(false)
   })

@@ -34,9 +34,6 @@
 .st-meet .st-bg {
   animation: q-fade 0.7s ease-out both;
 }
-.st-meet .st-mon {
-  animation: q-fade 0.6s 0.6s ease-out both;
-}
 /* 後ろの1枚（SceneLayer）。絵が替わるときは、前の1枚を下に残したまま、次の1枚を上から溶かして出す（turn.ts）。
    不透明な地を必ず敷く（横長の画面の左右は薄い絵なので、地がないと前の絵が透けて残る） */
 .st-layer {
@@ -387,8 +384,6 @@
   --mon-w: min(75%, 345px);
   bottom: calc(max(20px, env(safe-area-inset-bottom)) + 186px);
   height: min(42%, 360px);
-  /* 勝った後の会話では、勝った瞬間の画面（BossWin）から立ったまま続く。初めて会うときは .st-meet が出す */
-  animation: none;
 }
 .st-mon-far {
   /* 8章の屋根の上：望遠鏡より手前の床に伏せている。足もとは文の窓の後ろに隠す（奥の床に小さく置くと、
@@ -396,7 +391,20 @@
   --mon-w: min(64%, 300px);
   bottom: calc(max(20px, env(safe-area-inset-bottom)) + 120px);
   height: min(38%, 280px);
+}
+/* 外側は退場と勝負の動きに使う。登場は画像がそろった内側だけ。勝利直後は立ったまま続ける */
+.st-mon-boss,
+.st-mon-far {
   animation: none;
+}
+.st-appear:not([data-waiting]) {
+  animation: q-fade 1s ease-in-out both;
+}
+.st-appear[data-waiting] {
+  opacity: 0;
+}
+.st-meet .st-appear {
+  animation-delay: 0.6s;
 }
 .st-mon-joined {
   bottom: 54%;
@@ -495,6 +503,11 @@
   animation:
     st-ch-crouch 0.35s ease-out forwards,
     st-ch-lunge 0.28s 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2) forwards;
+}
+/* 飛ばした場合も、身をかがめる間に現れる。すでに見えているときは出し直さない */
+.st-challenge .st-appear {
+  animation-delay: 0s;
+  animation-duration: 0.35s;
 }
 @keyframes st-ch-crouch {
   to {

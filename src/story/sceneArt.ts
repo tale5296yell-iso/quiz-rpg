@@ -3,6 +3,7 @@
 // 絵が届いたら：content/art/manifest.json の story に足して `pnpm art <名前>` → ここで import して url に入れる。
 
 import factoryLair from '../assets/art/backdrops/factory-lair.webp'
+import libraryLair from '../assets/art/backdrops/library-lair.webp'
 import observatoryLair from '../assets/art/backdrops/observatory-lair.webp'
 import snowLair from '../assets/art/backdrops/snow-lair.webp'
 import type { StoryArt, StoryView, StoryWho } from '../text/story.ts'
@@ -24,6 +25,8 @@ import festivalTags from './assets/story-festival-tags.webp'
 import hill from './assets/story-hill.webp'
 import islandDusk from './assets/story-island-dusk.webp'
 import isoDrawing from './assets/story-iso-drawing.webp'
+import libraryJournal from './assets/story-library-journal.webp'
+import libraryJournalLast from './assets/story-library-journal-last.webp'
 import mapNight from './assets/story-map-night.webp'
 import nightSea from './assets/story-night-sea.webp'
 import observatoryBox from './assets/story-observatory-box.webp'
@@ -114,6 +117,11 @@ export const STORY_ART: Readonly<Record<StoryArt, StoryPicture>> = {
   observatoryBox: { url: observatoryBox },
   // 朝の丸屋根の中は、ぬしのすみかの背景をそのまま使う（丸い天井のガラスの向こうに星空。床にテンモンが立つ）
   observatoryDome: { url: observatoryLair },
+  // 9章（M28。docs/art/v1.0/story-scenes-ch9.md）。日誌に寄っている間は、読書台と見開きだけを見せる
+  libraryJournal: { url: libraryJournal, focusY: 100 },
+  libraryJournalLast: { url: libraryJournalLast, focusY: 100 },
+  // 読書の部屋は、ぬしのすみかの背景をそのまま使う
+  libraryLair: { url: libraryLair },
 }
 
 /** 話す人の顔（右向き。胸から上、地は透明）。窓の左上に小さく出す。いそは描かない（story.md 3章）。

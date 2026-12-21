@@ -399,6 +399,7 @@ describe('先に保存しないエリアの背景（M25 の D5）', () => {
     expect(deferredBackdropArea('assets/festival-field-2-a1.webp')).toBe('festival')
     expect(deferredBackdropArea('assets/factory-lair-a1.webp')).toBe('factory')
     expect(deferredBackdropArea('assets/observatory-field-1-a1.webp')).toBe('observatory')
+    expect(deferredBackdropArea('assets/library-lair-a1.webp')).toBe('library')
     for (const file of served) expect(deferredBackdropArea(file), file).toBeNull()
     expect(deferredBackdropArea('assets/story-lair-night-a1.webp')).toBeNull()
     expect(deferredBackdropArea('assets/story-lair-lit-a1.webp')).toBeNull()

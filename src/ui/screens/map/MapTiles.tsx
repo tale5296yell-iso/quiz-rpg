@@ -32,10 +32,13 @@ export function MapTiles({
         const smallest = files.at(-1)
         const src = smallest === undefined ? undefined : ART_URLS[smallest.file]
         const eager = order.indexOf(i) < EAGER_TILES
+        const libraryPass =
+          tile.name === 'world-map-3' && layout.tiles[i - 1]?.name === 'world-map-2'
+        const edge = libraryPass ? 'map-tile-library' : tile.fade > 0 ? 'map-tile-fade' : ''
         return (
           <div
             key={tile.name}
-            className={`map-tile ${tile.fade > 0 ? 'map-tile-fade' : ''}`}
+            className={`map-tile ${edge}`}
             style={
               {
                 top: tile.top * width,

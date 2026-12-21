@@ -654,6 +654,28 @@
   -webkit-mask-image: linear-gradient(to top, transparent 0, #000 var(--fade));
   mask-image: linear-gradient(to top, transparent 0, #000 var(--fade));
 }
+/* 天文台と図書館の境だけ、雲の中で道が二股に透けないよう絵のぼかし幅を狭める。
+   飛び石はぼかしの外で重ねる。地図をつなぐ演出も同じタイルを使う。 */
+.map-tile-library {
+  background: transparent;
+}
+.map-tile-library img {
+  --edge: linear-gradient(
+    to top,
+    transparent calc(var(--fade) * 0.4),
+    #000 calc(var(--fade) * 0.65)
+  );
+  -webkit-mask-image: var(--edge);
+  mask-image: var(--edge);
+}
+.map-tile-library::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--fade);
+  background: url("./library-pass.svg?inline") center / 100% 100% no-repeat;
+  pointer-events: none;
+}
 /* たどった道（金の点線） */
 .map-roads {
   position: absolute;

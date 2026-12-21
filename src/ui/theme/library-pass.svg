@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 240 590 209.63" preserveAspectRatio="none">
+  <title>星の天文台から魔法の図書館へ続く飛び石</title>
+  <!-- 幅590の地図で2枚が重なる帯（高さの20%）。上の飛び石から下の山道へ。 -->
+  <defs>
+    <linearGradient id="trail" x2="0" y2="1">
+      <stop stop-color="#ebd6ae" stop-opacity="0"/>
+      <stop offset=".19" stop-color="#e7ce9e"/>
+      <stop offset=".52" stop-color="#d7bd92"/>
+      <stop offset=".86" stop-color="#c7aa7c"/>
+      <stop offset="1" stop-color="#d9bc87" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="stone" x2=".2" y2="1">
+      <stop stop-color="#fff1cb"/>
+      <stop offset=".48" stop-color="#e4cfa7"/>
+      <stop offset="1" stop-color="#c0a784"/>
+    </linearGradient>
+    <g id="step" stroke-width=".87">
+      <path d="M-11 0Q-10-5 0-5T11-1L11 2Q10 6 2 6.5T-10 4Z" fill="#907861" stroke="#695343"/>
+      <path d="M-11 0Q-10-5 0-5T11-1Q13 4 2 5T-11 0Z" stroke="#836747" fill="url(#stone)"/>
+      <path d="M-8 1Q-7 4 1 4" stroke="#ffedc4" fill="none"/>
+    </g>
+    <linearGradient id="grass" x2=".2" y2="1">
+      <stop stop-color="#779677"/>
+      <stop offset=".6" stop-color="#93a366"/>
+      <stop offset="1" stop-color="#aaa95f"/>
+    </linearGradient>
+    <radialGradient id="bank">
+      <stop stop-color="#97ac74"/>
+      <stop offset=".73" stop-color="#7c9867"/>
+      <stop offset="1" stop-color="#7c9867" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse fill="url(#bank)" cx="310" cy="351" rx="67" ry="39" opacity=".84" transform="rotate(-24 312 349)"/>
+  <g fill="url(#grass)" stroke="#677a53" stroke-width=".9">
+    <path d="M281 399Q263 398 255 389L260 390 256 384 260 385Q258 373 274 364L269 363 278 359 275 354 281 357 282 347 286 352Q294 334 283 330L293 334 290 329Q318 330 310 355Z"/>
+    <path d="M288 395L296 395 293 391 299 391Q294 381 312 372L309 375 320 369 320 373Q339 363 348 351L357 353 355 347 364 350 360 343 366 344Q362 329 343 321L308 344 283 374Z"/>
+  </g>
+  <path fill="url(#trail)" d="M275 300Q357 295 347 334C340 358 268 371 295 402L279 406C247 367 301 351 306 332Q308 325 275 324Z"/>
+  <path fill="none" stroke="#906e48" stroke-width="1" opacity=".76" d="M293 325Q309 327 305 335C298 347 277 353 271 370M341 319Q351 328 345 338C334 353 286 365 288 388"/>
+  <path fill="#c7cb80" d="M272 356l6 4 -1 -6 4 5 4 -8 -1 10 -8 2ZM340 356l5 1 2 -7 2 6 5 -2 -5 5 -5 1ZM300 382l3 -4 1 5 4 -2 -5 6ZM261 385l4 1 2 -6 1 7 -4 1Z"/>
+  <path fill="#ffedab" d="M287 345l2 -3 2 3 -2 2ZM344 346l3 -3 2 3 -3 2ZM314 368l2 -2 2 2 -2 2ZM266 379l2 -2 2 2 -2 2Z"/>
+  <use href="#step" transform="translate(294 314) rotate(6)"/>
+  <use href="#step" transform="translate(318 320) rotate(10)"/>
+  <use href="#step" transform="translate(327 333) rotate(-9)"/>
+  <use href="#step" transform="translate(316 346) rotate(10)"/>
+  <use href="#step" transform="translate(301 357) rotate(-4) scale(.94)"/>
+  <use href="#step" transform="translate(287 368) rotate(-12) scale(.83)"/>
+  <use href="#step" transform="translate(280 378) rotate(-4) scale(.72)"/>
+  <use href="#step" transform="translate(281 387) rotate(10) scale(.6)"/>
+</svg>

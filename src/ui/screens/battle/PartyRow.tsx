@@ -23,6 +23,7 @@ import { GenreIcon } from '../../components/Icon.tsx'
 import { MonsterFace } from '../../components/MonsterFace.tsx'
 import { Ruby } from '../../components/Ruby.tsx'
 import { Window } from '../../components/Window.tsx'
+import { flightMs } from '../../effects/attackSequence.ts'
 import { attackVisual } from '../../effects/attackVisual.ts'
 import type { Cue } from '../../effects/timeline.ts'
 import { aimLabel, type BattleView, type MemberView } from '../../view/battleView.ts'
@@ -106,8 +107,10 @@ export function PartyRow({
               key={`${m.id}-${hit || jump !== '' ? cueIndex : 'idle'}`}
               data-attack={strike ? attackVisual(strike) : undefined}
               style={
-                strike
-                  ? ({ '--cast-at': `${strike.impactMs - 210}ms` } as CSSProperties)
+                strike && cue?.attack
+                  ? ({
+                      '--cast-at': `${strike.impactMs - flightMs(cue.attack)}ms`,
+                    } as CSSProperties)
                   : undefined
               }
               disabled={playing || fainted}

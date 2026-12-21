@@ -111,6 +111,13 @@ export function BattleScene({
       {tint === 'noon' ? <div className="field-noon" aria-hidden="true" /> : null}
       {tint === 'dusk' ? <div className="field-dusk" aria-hidden="true" /> : null}
       <div className="scene-shade" />
+      {cue?.attack && cue.attack.total > 0 && cue.attackKind !== 'normal' ? (
+        <div
+          className="bfx-focus"
+          aria-hidden="true"
+          style={{ animationDuration: `${cue.attack.durationMs}ms` }}
+        />
+      ) : null}
 
       <button
         type="button"

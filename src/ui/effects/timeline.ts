@@ -191,7 +191,12 @@ export function isComboPraise(combo: number): boolean {
  * 直前の行動の演出。prev は行動の前の save（null なら演出なし：再開やプレイヤーの切り替え）。
  * 戦闘のイベントがなければ空の列を返す。
  */
-export function buildTimeline(prev: Save | null, next: Save, ctx: GameContext): Cue[] {
+export function buildTimeline(
+  prev: Save | null,
+  next: Save,
+  ctx: GameContext,
+  fastBattle = false,
+): Cue[] {
   // 仲間の スキルの名前（Lv25 で進化した子は進化した名前。M20 の K9。数は段から。M24 の D3）
   const skillOf = (id: string, skill: CompanionSkillId) => {
     const info = companionInfo(next, id, ctx)
@@ -360,7 +365,7 @@ export function buildTimeline(prev: Save | null, next: Save, ctx: GameContext): 
             )
         }
         values.prepared = run?.battle?.prepared ?? null
-        const attack = attackSequence(event, values.enemyHp, ctx)
+        const attack = attackSequence(event, values.enemyHp, ctx, fastBattle)
         if (attack !== null) {
           const first = at(attack.hits, 0)
           push(

@@ -63,7 +63,7 @@ export function usePlayback(
   const cues = useMemo<readonly Cue[]>(() => {
     if (!wanted || save === null || ctx === null || transition === null || transition.key !== key)
       return []
-    const all = buildTimeline(transition.from, save, ctx)
+    const all = buildTimeline(transition.from, save, ctx, transition.fastBattle)
     return meeting ? untilMeeting(all) : all
   }, [wanted, save, ctx, transition, key, meeting])
 

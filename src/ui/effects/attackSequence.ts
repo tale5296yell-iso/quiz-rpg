@@ -25,21 +25,39 @@ export type AttackSequence = {
   readonly weakness: boolean
   readonly totalMs: number
   readonly durationMs: number
+  readonly fast?: boolean
 }
 
 // 仲間は最大3匹。1匹・2匹で終わったら、その匹数のぶんだけ時間を取る。
 // 減動の設定でも数字を読める長さを保つ。技名・弱点を初めて知る知らせは別に読ませる。
-const NORMAL = { impacts: [210, 480, 770], durations: [900, 1250, 1550] }
-const WEAKNESS = { impacts: NORMAL.impacts, durations: [900, 1350, 1650] }
-const PREPARED = { impacts: [350, 690, 1040], durations: [1200, 1600, 1950] }
-const TOTAL_DELAY_MS = 210
+// 標準では一撃の輪郭が消えるころに次の技が届く。高速は従来の間隔。
+// 最後の一撃と合計のあいだにも間を取り、最後の1匹の数字を読めるようにする。
+const STANDARD = {
+  normal: { impacts: [340, 860, 1380], durations: [1200, 1900, 2430] },
+  weakness: { impacts: [380, 940, 1500], durations: [1300, 2060, 2620] },
+  prepared: { impacts: [470, 1090, 1710], durations: [1480, 2280, 2900] },
+  totalDelay: 390,
+}
+const FAST = {
+  normal: { impacts: [210, 480, 770], durations: [900, 1250, 1550] },
+  weakness: { impacts: [210, 480, 770], durations: [900, 1350, 1650] },
+  prepared: { impacts: [350, 690, 1040], durations: [1200, 1600, 1950] },
+  totalDelay: 210,
+}
+
+export function flightMs(attack: AttackSequence): number {
+  return attack.fast ? 200 : 320
+}
 
 export function attackSequence(
   event: AttackEvent,
   initialHp: number,
   ctx: GameContext,
+  fast = false,
 ): AttackSequence | null {
-  const timing = event.kind !== 'normal' ? PREPARED : event.weakness ? WEAKNESS : NORMAL
+  const pace = fast ? FAST : STANDARD
+  const timing =
+    event.kind !== 'normal' ? pace.prepared : event.weakness ? pace.weakness : pace.normal
   const hits: AttackHit[] = []
   let enemyHp = initialHp
   let total = 0
@@ -63,7 +81,8 @@ export function attackSequence(
     initialHp,
     total,
     weakness: event.weakness,
-    totalMs: last.impactMs + TOTAL_DELAY_MS,
+    fast,
+    totalMs: last.impactMs + pace.totalDelay,
     durationMs: at(timing.durations, hits.length - 1),
   }
 }

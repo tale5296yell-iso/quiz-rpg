@@ -54,7 +54,7 @@ export type DebugPanelProps = {
 }
 
 export default function DebugPanel({ state, dispatch, play, story, talking }: DebugPanelProps) {
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(() => new URLSearchParams(window.location.search).has('volcano'))
   const [trial, setTrial] = useState<Trial>('boss')
   const [listening, setListening] = useState<TrackId | null>(null)
   const [callId, setCallId] = useState('')
@@ -155,6 +155,15 @@ export default function DebugPanel({ state, dispatch, play, story, talking }: De
                 ))}
               </div>
             </section>
+          ) : state.route !== 'title' ? (
+            <button
+              type="button"
+              className="min-h-12 rounded border border-amber-600 bg-amber-100 font-bold"
+              disabled={talking || state.storage === 'loading' || state.storage === 'writeFailed'}
+              onClick={() => dispatch({ type: 'navigate', route: 'title', now: Date.now() })}
+            >
+              火山で試す（タイトルに戻って選ぶ）
+            </button>
           ) : null}
           <div className="grid grid-cols-2 gap-1">
             <button

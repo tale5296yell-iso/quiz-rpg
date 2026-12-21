@@ -1268,7 +1268,52 @@
 .bfx-trails path {
   transform-box: fill-box;
   transform-origin: bottom center;
-  animation: tracer 0.29s cubic-bezier(0.36, 0, 0.42, 1) var(--flight) both;
+  animation: tracer calc(var(--travel) * 1.45) cubic-bezier(0.36, 0, 0.42, 1) var(--flight) both;
+}
+.bfx-trails g[data-reverse="false"] path {
+  transform-box: view-box;
+  transform-origin: var(--origin);
+  animation-name: launch;
+}
+.bfx-comet {
+  animation: comet var(--travel) linear var(--flight) both;
+}
+@keyframes comet {
+  0% {
+    transform: var(--from) scale(0.25);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  50% {
+    transform: var(--mid) rotate(45deg);
+  }
+  93% {
+    opacity: 1;
+  }
+  100% {
+    transform: var(--to) rotate(90deg) scale(1.45);
+    opacity: 0;
+  }
+}
+@keyframes launch {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  34% {
+    transform: scale(0.45);
+    opacity: 0.55;
+  }
+  69% {
+    transform: scale(1);
+    opacity: 0.88;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
 }
 .bfx-trails g[data-reverse="true"] path {
   transform-origin: top center;
@@ -1361,8 +1406,94 @@
 }
 /* 内側のアニメーションも着弾まで待つ。 */
 .volley-one .bfx-hit svg g[class],
-.volley-one .bfx-chip {
+.volley-one .bfx-hit .bfx-chip {
   animation-delay: calc(var(--impact) + var(--delay, 0s));
+}
+/* 標準では技そのものと余韻の両方を延ばす。効果音とHPは同じ着弾時刻。 */
+.volley-standard .volley-art {
+  animation-duration: 0.74s;
+}
+.volley-standard .bfx-hit svg g[class],
+.volley-standard .bfx-hit .bfx-chip {
+  animation-duration: 0.62s;
+}
+.bfx-focus {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 58%, transparent 24%, #25092099 83%);
+  animation: focus-pulse ease-in-out both;
+}
+.bfx-focus::after {
+  content: "";
+  position: absolute;
+  inset: -15%;
+  background: repeating-conic-gradient(
+    from 3deg,
+    #ffbe615e 0deg 0.65deg,
+    transparent 0.9deg 10deg,
+    #ffcd8e60 10.2deg 11.8deg,
+    transparent 12deg 23deg
+  );
+  mask-image: radial-gradient(ellipse closest-side, transparent 54%, black 93%);
+  animation: focus-beams 0.65s ease-out infinite;
+}
+@keyframes focus-pulse {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  14%,
+  70% {
+    opacity: 1;
+  }
+}
+@keyframes focus-beams {
+  from {
+    transform: scale(1.15);
+    opacity: 0;
+  }
+  45% {
+    opacity: 1;
+  }
+  to {
+    transform: scale(0.91);
+    opacity: 0;
+  }
+}
+.bfx-hit::before {
+  content: "";
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  left: calc(var(--size) * -0.5);
+  top: calc(var(--size) * -0.5);
+  background: radial-gradient(closest-side, #fffee7 2%, currentColor 22%, transparent 77%);
+  animation: aura 0.48s ease-out var(--impact, 0s) both;
+}
+@keyframes aura {
+  0% {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  21% {
+    opacity: 0.86;
+  }
+  100% {
+    transform: scale(1.13);
+    opacity: 0;
+  }
+}
+.bfx-burst {
+  transform-box: view-box;
+  transform-origin: center;
+  animation: bfx-expand 0.48s ease-out both;
+}
+.bfx-hit-water {
+  color: #70eaff;
+}
+.bfx-hit-leaf {
+  color: #ceff82;
 }
 .volley-halo {
   position: absolute;
@@ -1506,12 +1637,14 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .bfx-comet,
+  .bfx-focus,
   .volley-art,
   .bfx-trails circle,
   .volley-rays {
     display: none;
   }
-  .bfx-trails path {
+  .bfx-trails g[data-reverse] path {
     animation: weaken 0.26s linear var(--flight) forwards;
     opacity: 0;
     stroke-dasharray: none;

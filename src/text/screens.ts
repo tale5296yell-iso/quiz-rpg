@@ -367,6 +367,10 @@ export const DEFEAT = {
 
 export const SETTINGS = {
   heading: t('label', 'メニュー'),
+  battleSpeed: t('label', '{戦闘|せんとう}の {速|はや}さ'),
+  battleSpeedNote: t('label', '{次|つぎ}の {攻撃|こうげき}から'),
+  standardBattle: t('half', '{標準|ひょうじゅん}'),
+  fastBattle: t('half', '{高速|こうそく}'),
   difficulty: t('label', '{難|むずか}しさ'),
   difficultyNote: t('label', '{次|つぎ}の {戦|たたか}いから {変|か}わるよ'),
   display: t('label', '{文字|もじ}の {表示|ひょうじ}'),

@@ -125,10 +125,14 @@ describe('buildTimeline', () => {
     expect(attacks).toHaveLength(1)
     const attack = attacks[0]?.attack
     const hits = attack?.hits ?? []
-    expect(attack?.durationMs).toBe(1650)
-    expect(attack?.totalMs).toBe(980)
+    expect(attack?.durationMs).toBe(2620)
+    expect(attack?.totalMs).toBe(1890)
     expect(attack?.initialHp).toBe(99)
-    expect(hits.map((h) => h.impactMs)).toEqual([210, 480, 770])
+    expect(hits.map((h) => h.impactMs)).toEqual([380, 940, 1500])
+    const fast = buildTimeline(asked, answered, ctx, true).find((c) => c.attack)?.attack
+    expect(fast?.hits.map((h) => h.impactMs)).toEqual([210, 480, 770])
+    expect(fast?.durationMs).toBe(1650)
+    expect(fast?.total).toBe(attack?.total)
     expect(hits.map((c) => c.attacker)).toEqual(party)
     expect(hits.every((c) => c.attackStyle === 'strike')).toBe(true)
     const total = hits.reduce((sum, c) => sum + (c.amount ?? 0), 0)
@@ -150,7 +154,9 @@ describe('buildTimeline', () => {
     expect(attack?.hits).toHaveLength(1)
     expect(attack?.hits[0]?.enemyHp).toBe(0)
     expect(attack?.total).toBe(attack?.hits[0]?.amount)
-    expect(attack?.durationMs).toBe(900)
+    expect(attack?.durationMs).toBe(1300)
+    const fast = buildTimeline(asked, answerRight(asked, ctx), ctx, true)
+    expect(fast.find((c) => c.attack)?.attack?.durationMs).toBe(900)
   })
 
   it('ぬしの全体攻撃：1つ前の番に ぬしごとの予告、全体攻撃の番は ぬしごとの技の名前（いその決定 2026-12-11）', () => {

@@ -85,7 +85,7 @@ describe('cueSfx', () => {
     const cues = buildTimeline(asked, answerRight(asked, ctx), ctx)
     const plays = cues.flatMap((c) => (c.attack ? volleySfx(c.attack) : [cueSfx(c)]))
     expect(plays.map((p) => p?.id ?? null)).toEqual(['correct', 'weakness', 'strike', null, 'hit'])
-    expect(plays[2]?.delayMs).toBe(210)
+    expect(plays[2]?.delayMs).toBe(380)
     expect(plays[4]?.delayMs).toBe(ENEMY_ATTACK_SFX_DELAY_MS)
   })
 

@@ -192,10 +192,24 @@ function impact(style: Visual) {
   }
 }
 
+// 間隔も長さも違う光の筋を1枚の絵として広げる。粒を1個ずつ動かさずに奥行きを出す。
+const rays = Array.from({ length: 23 }, (_, i) => {
+  const a = i * 2.4
+  const r = 77 + ((i * 17) % 52)
+  const point = (d: number, angle: number) =>
+    `${Math.round(Math.cos(angle) * d)} ${Math.round(Math.sin(angle) * d * 0.82)}`
+  return `M${point(r * 0.55, a)} L${point(r * 0.82, a - 0.02)} ${point(r + 21, a)} ${point(r * 0.82, a + 0.02)}Z`
+}).join('')
+
 function styleFx(style: Visual, strong: boolean) {
   return (
     <span className={`bfx-hit bfx-hit-${style}${strong ? ' bfx-hit-big' : ''}`}>
       <svg viewBox="-140 -140 280 280" aria-hidden="true">
+        <g className="bfx-burst">
+          <ellipse rx="81" ry="62" fill="none" stroke="currentColor" strokeWidth="3" />
+          <path d={rays} fill="currentColor" />
+          <path d={rays} transform="rotate(12) scale(.75)" fill="#fffbe2" />
+        </g>
         {impact(style)}
       </svg>
       {particles('bfx-chip', 138, 101, 8, 0.07)}
@@ -445,12 +459,12 @@ function Volley({
         return (
           <span
             key={h.attacker}
-            className="volley-one"
+            className={s.fast ? 'volley-one' : 'volley-one volley-standard'}
             style={
               {
                 '--impact': `${h.impactMs}ms`,
                 '--lane': i - (s.hits.length - 1) / 2,
-                '--linger': `${Math.min(490, s.totalMs - h.impactMs + 80)}ms`,
+                '--linger': `${Math.min(s.fast ? 490 : 660, s.totalMs - h.impactMs + 80)}ms`,
               } as CSSProperties
             }
           >

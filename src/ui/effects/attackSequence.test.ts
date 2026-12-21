@@ -48,9 +48,26 @@ describe('とどめまでの表示量', () => {
     expect(source).toEqual(event(hits, hp))
   })
 
+  it('標準は数字とHPを一撃ずつ送り、高速にしても各自の攻撃量と合計は同じ', () => {
+    const e = event([4, 7, 10], 100)
+    const standard = attackSequence(e, 100, ctx)
+    const fast = attackSequence(e, 100, ctx, true)
+    expect(standard?.hits.map((h) => h.impactMs)).toEqual([340, 860, 1380])
+    expect(standard?.durationMs).toBe(2430)
+    expect(standard?.totalMs).toBe(1770)
+    expect(standard?.hits.map((h) => h.enemyHp)).toEqual(fast?.hits.map((h) => h.enemyHp))
+    expect(standard?.total).toBe(fast?.total)
+  })
+
   it('ため技の着弾・数字の表示時間と早めのとどめ', () => {
     const durations = [1, 5, 10].map((hp) => {
-      const seq = attackSequence({ ...event([4, 4, 3], hp), kind: 'double' }, hp, ctx)
+      const standard = attackSequence({ ...event([4, 4, 3], hp), kind: 'double' }, hp, ctx)
+      expect(standard?.hits.map((h) => h.impactMs)).toEqual(
+        [470, 1090, 1710].slice(0, standard?.hits.length),
+      )
+      expect(standard?.totalMs).toBe((standard?.hits.at(-1)?.impactMs ?? 0) + 390)
+      expect(standard?.durationMs).toBe(hp === 1 ? 1480 : hp === 5 ? 2280 : 2900)
+      const seq = attackSequence({ ...event([4, 4, 3], hp), kind: 'double' }, hp, ctx, true)
       expect(seq?.hits.map((h) => h.impactMs)).toEqual([350, 690, 1040].slice(0, seq?.hits.length))
       return seq?.durationMs
     })
@@ -62,7 +79,7 @@ function attackCue(weakness: boolean): Cue {
   const asked = choose(enter(veteran(), ctx, 7), ctx, 'ikimono')
   const cue = buildTimeline(asked, answerRight(asked, ctx), ctx).find((c) => c.kind === 'attack')
   const hp = 100
-  const attack = attackSequence({ ...event([4, 7, 10], hp), weakness }, hp, ctx)
+  const attack = attackSequence({ ...event([4, 7, 10], hp), weakness }, hp, ctx, true)
   if (!cue || !attack) throw new Error('攻撃がありません')
   return { ...cue, enemyHp: hp, attack, amount: attack.total }
 }

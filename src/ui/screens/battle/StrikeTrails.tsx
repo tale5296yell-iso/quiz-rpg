@@ -1,5 +1,6 @@
 // 戦闘画面と帯の高さは端末で違う。軌跡だけを実際の顔と敵の位置に合わせ、レイアウトや判定には触らない。
 import { type CSSProperties, useLayoutEffect, useRef } from 'react'
+import { flightMs } from '../../effects/attackSequence.ts'
 import { attackVisual } from '../../effects/attackVisual.ts'
 import type { Cue } from '../../effects/timeline.ts'
 
@@ -22,6 +23,7 @@ function Trail({
   id,
   color,
   start,
+  travel = 200,
   reverse,
   wide,
   block,
@@ -29,6 +31,7 @@ function Trail({
   readonly id: string
   readonly color: string
   readonly start: number
+  readonly travel?: number
   readonly reverse: boolean
   readonly wide: boolean
   readonly block: boolean
@@ -54,6 +57,14 @@ function Trail({
       const path = reverse
         ? `M${mx} ${my} Q${bend} ${my} ${x} ${y}`
         : `M${x} ${y} Q${bend} ${my} ${mx} ${my}`
+      // 先端の星は曲線上の始点・中点・終点をたどる。画面の回転でもずれないようまとめて更新。
+      group.style.setProperty('--origin', `${x}px ${y}px`)
+      group.style.setProperty('--from', `translate(${x}px,${y}px)`)
+      group.style.setProperty(
+        '--mid',
+        `translate(${(x + 2 * bend + mx) / 4}px,${(y + 3 * my) / 4}px)`,
+      )
+      group.style.setProperty('--to', `translate(${mx}px,${my}px)`)
       for (const p of group.querySelectorAll('path')) p.setAttribute('d', path)
       group.querySelector('circle')?.setAttribute('cx', String(x))
       group.querySelector('circle')?.setAttribute('cy', String(y))
@@ -68,11 +79,19 @@ function Trail({
     <g
       data-reverse={reverse}
       ref={line}
-      style={{ color, '--flight': `${start}ms` } as CSSProperties}
+      style={{ color, '--flight': `${start}ms`, '--travel': `${travel}ms` } as CSSProperties}
     >
       <path pathLength="1" strokeWidth={wide ? 29 : 17} stroke="currentColor" strokeOpacity=".35" />
       <path pathLength="1" strokeWidth={wide ? 14 : 8} stroke="currentColor" />
       <path pathLength="1" strokeWidth={wide ? 6 : 3} stroke="#ffffed" />
+      {!reverse ? (
+        <g className="bfx-comet">
+          <ellipse rx="23" ry="23" fill="currentColor" opacity=".28" />
+          <ellipse rx="12" ry="12" fill="currentColor" />
+          <polygon points="0,-23 4,-5 19,0 4,5 0,23 -4,5 -19,0 -4,-5" fill="#fffbe2" />
+          <ellipse rx="5" ry="5" fill="white" />
+        </g>
+      ) : null}
       {reverse ? (
         <circle r={block ? 50 : 30} stroke={block ? '#96faff' : color} strokeWidth="5" />
       ) : null}
@@ -81,6 +100,7 @@ function Trail({
 }
 
 export function StrikeTrails({ cue }: { readonly cue: Cue }) {
+  const travel = cue.attack ? flightMs(cue.attack) : 200
   const block = cue.kind === 'shieldBlock'
   const sweep = cue.kind === 'sweep' || cue.kind === 'sweepWarning' || cue.blockedSweep
   const warning = cue.kind === 'sweepWarning' || cue.kind === 'enemyCharge'
@@ -110,7 +130,8 @@ export function StrikeTrails({ cue }: { readonly cue: Cue }) {
         <Trail
           key={h.attacker}
           id={h.attacker}
-          start={h.impactMs - 200}
+          start={h.impactMs - travel}
+          travel={travel}
           color={colors[attackVisual(h)]}
           reverse={false}
           wide={cue.attackKind !== 'normal'}

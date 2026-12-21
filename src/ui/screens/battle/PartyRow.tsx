@@ -152,6 +152,15 @@ export function PartyRow({
                   <circle className="face-meter-flash" cx="30" cy="30" r="27" />
                 </svg>
               ) : null}
+              {cue?.targets.includes(m.id) && (hit || cue.kind === 'shieldBlock') ? (
+                <i
+                  aria-hidden="true"
+                  className="face-impact"
+                  data-impact={
+                    cue.kind === 'shieldBlock' ? 'guard' : cue.kind === 'sweep' ? 'sweep' : 'direct'
+                  }
+                />
+              ) : null}
               {/* ねらわれた子の上にダメージの数（敵が前に出た後。M19 の D11） */}
               {hit && cue?.amount !== null && cue?.amount !== undefined ? (
                 <b className="bfx-dmg bfx-dmg-me face-dmg" aria-hidden="true">

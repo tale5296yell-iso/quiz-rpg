@@ -249,14 +249,8 @@ export function BattleScreen(props: PlayProps) {
   const shownMembers =
     cue === null ? view.members : view.members.filter((m) => cue.members.some((x) => x.id === m.id))
   const closeSheet = guard(() => dispatch({ type: 'spellMenu', open: false, now: Date.now() }))
-  // ゆれ：全体攻撃（敵が前に出た後）と、ため の乗った攻撃
-  const shake =
-    cue?.kind === 'sweep' || cue?.kind === 'enemyStrong'
-      ? 'bfx-shake-late'
-      : cue?.kind === 'attack' &&
-          ((cue.attackKind !== null && cue.attackKind !== 'normal') || (isBoss && enemyHp === 0))
-        ? 'bfx-shake-big'
-        : ''
+  // 仲間の技は舞台で受ける。下の回答欄を一緒に動かさない。
+  const shake = cue?.kind === 'sweep' || cue?.kind === 'enemyStrong' ? 'bfx-shake-late' : ''
 
   return (
     // 答え合わせ・とどめの間は、画面のどこを押しても［次へ］（ボタン・窓の中は除く。tapAnywhere.ts。いその要望）

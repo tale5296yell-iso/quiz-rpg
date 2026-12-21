@@ -95,6 +95,12 @@ export function BattleScene({
   // 敵の得意（N13）：再生中は cue の値（判明の cue より先に変わらないように）
   const favorite =
     cue === null ? view.enemyFavorite : cue.favoriteKnown ? view.monster.favorite : null
+  const last = cue?.attack?.hits.at(-1)
+  const heavyHit =
+    last &&
+    last.amount > 0 &&
+    last.enemyHp === enemyHp &&
+    (cue?.attackKind !== 'normal' || (isBoss && enemyHp === 0))
   // 知恵比べは倒さないので、倒れたときの光の粒は出さない
   const beatenNow = cue === null && enemyHp === 0 && !view.battle.isTutorial
   return (
@@ -198,7 +204,7 @@ export function BattleScene({
       {tip !== null ? null : <ProgressPips view={view} />}
 
       <div
-        className={`mon-stage ${isBoss ? 'mon-stage-boss' : ''} ${look.join === 'joining' ? 'mon-join' : ''} ${look.join === 'gone' ? 'mon-gone' : ''}`}
+        className={`mon-stage ${heavyHit ? 'mon-heavy-hit' : ''} ${isBoss ? 'mon-stage-boss' : ''} ${look.join === 'joining' ? 'mon-join' : ''} ${look.join === 'gone' ? 'mon-gone' : ''}`}
         style={isBoss ? bossFraming(view.monster.baseId) : undefined}
       >
         {/* レアモンスター（M16 の D3）：まわりに金のきらめきを小さく続ける（倒れたら消す） */}

@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { ATTACK_STYLES } from '../../../game/types.ts'
 import type { Cue } from '../../effects/timeline.ts'
-import { MonsterFx } from './BattleFx.tsx'
+import { MonsterFx, ScreenFx } from './BattleFx.tsx'
 
 const attack: Cue = {
   kind: 'attack',
@@ -63,6 +63,15 @@ describe('表示する連撃の合計', () => {
     { attacker: 'b', attackStyle: 'fire', favorite: false, amount: 650, impactMs: 480, enemyHp: 0 },
   ] as const
   const seq = { hits, total: 1300, initialHp: 1050, weakness: true, totalMs: 690, durationMs: 1350 }
+  it('連撃は共通の画布1枚で描き、別の軌跡や着弾の絵を重ねない', () => {
+    const cue = { ...attack, attack: seq }
+    const out = render(cue)
+    expect(out.match(/<canvas class="bfx-magic"/g)).toHaveLength(1)
+    expect(out).not.toContain('bfx-hit')
+    const screen = renderToStaticMarkup(<ScreenFx cue={cue} cueIndex={1} mode="kanji" />)
+    expect(screen).toContain('bfx-weak-mark')
+    expect(screen).not.toMatch(/bfx-trails|bfx-comet/)
+  })
   it('各数字と合計を1回、4桁の光の筋、最後の打撃までの遅延', () => {
     const out = render({ ...attack, attack: seq })
     expect(out).toContain('volley-rays')
@@ -81,5 +90,6 @@ describe('表示する連撃の合計', () => {
     })
     expect(zero).toContain('volley-zero')
     expect(zero).not.toContain('bfx-hit')
+    expect(zero).not.toContain('<canvas')
   })
 })

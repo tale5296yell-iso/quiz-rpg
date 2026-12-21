@@ -1,8 +1,8 @@
 // 戦闘の演出の重ね（M9 の D5）。cue の種類で出すものを決め、CSS（battleFx.css）が動かす。
-// 位置は測らず、重ねる層で決める：画面ぜんたい（ScreenFx）、敵のまわり（MonsterFx）、主人公の欄（StatusFx）。
+// 仲間の技は BattleMagic が描く。ほかは重ねる層で決める：画面ぜんたい（ScreenFx）、敵のまわり（MonsterFx）、主人公の欄（StatusFx）。
 // cue ごとに key を変えて、同じ演出が続いても始めから動くようにする。
 
-import type { CSSProperties, ReactNode } from 'react'
+import { type CSSProperties, type ReactNode, useState } from 'react'
 import { toPlainText } from '../../../data/furigana.ts'
 import type { DisplayMode } from '../../../game/types.ts'
 import { BATTLE } from '../../../text/battle.ts'
@@ -11,7 +11,7 @@ import { Ruby } from '../../components/Ruby.tsx'
 import type { AttackSequence } from '../../effects/attackSequence.ts'
 import { attackVisual } from '../../effects/attackVisual.ts'
 import type { Cue } from '../../effects/timeline.ts'
-import { StrikeTrails } from './StrikeTrails.tsx'
+import { BattleMagic } from './BattleMagic.tsx'
 
 /** 粒（火の粉・光の粒）の数。古い端末で重くしないよう十数個まで（M9 の 8章） */
 const PARTICLES = 14
@@ -217,6 +217,27 @@ function styleFx(style: Visual, strong: boolean) {
   )
 }
 
+// 技を出す前の予告。単体は赤、全体は橙。色に加え本数でも違いを伝える。
+function Forecast({ sweep }: { readonly sweep: boolean }) {
+  const enemyColor = sweep ? '#ff9945' : '#ff4951'
+  return (
+    <svg
+      className="bfx-forecast"
+      aria-hidden="true"
+      viewBox="-65 0 130 75"
+      fill="none"
+      strokeLinecap="round"
+    >
+      {(sweep ? [-1, 0, 1] : [0]).map((i) => (
+        <g key={i} transform={`rotate(${i * 42} 0 8)`}>
+          <path d="M0 8 Q-10 28 0 58 L-12 48 M0 58 L8 45" stroke={enemyColor} strokeWidth="9" />
+          <path d="M0 8 Q-10 28 0 58 L-12 48 M0 58 L8 45" stroke="#fff6da" strokeWidth="3" />
+        </g>
+      ))}
+    </svg>
+  )
+}
+
 /** 画面ぜんたいの演出（アイリス・フラッシュ・カットイン・帯・赤いふち） */
 export function ScreenFx({
   cue,
@@ -298,7 +319,9 @@ export function ScreenFx({
   if (body === null && !cue.attack && cue.kind !== 'sweepWarning') return null
   return (
     <div className="bfx-layer" key={`screen-${cueIndex}`} aria-hidden="true">
-      <StrikeTrails cue={cue} />
+      {cue.kind === 'sweepWarning' || cue.kind === 'enemyCharge' ? (
+        <Forecast sweep={cue.kind === 'sweepWarning'} />
+      ) : null}
       {body}
     </div>
   )
@@ -428,6 +451,7 @@ function Volley({
   readonly mode: DisplayMode
   readonly strong: boolean
 }) {
+  const [fallback, setFallback] = useState(false)
   const chain = s.hits.length > 1
   const tier = s.total >= 1000 ? 'nova' : s.total >= 100 ? 'gold' : 'base'
   const result = (amount: number, at: number) => (
@@ -454,6 +478,9 @@ function Volley({
   )
   return (
     <>
+      {s.total > 0 && !fallback ? (
+        <BattleMagic attack={s} strong={strong} fallback={setFallback} />
+      ) : null}
       {s.hits.map((h, i) => {
         const last = i === s.hits.length - 1
         return (
@@ -468,7 +495,7 @@ function Volley({
               } as CSSProperties
             }
           >
-            {h.amount > 0 ? (
+            {fallback && h.amount > 0 ? (
               <span className="volley-art">
                 {s.weakness || (strong && last) ? <i className="volley-halo" /> : null}
                 {styleFx(attackVisual(h), strong)}

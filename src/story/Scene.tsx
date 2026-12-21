@@ -108,6 +108,17 @@ const FLOATING: Readonly<Record<string, string>> = {
   chouchin: 'st-mon-float',
 }
 
+/** 道中だけ、枠に収めた後の立ち絵を足もとから拡大する。戦闘の倍率とは別に、体格で決める。 */
+const ROAD_ZOOM: Readonly<Record<string, number>> = {
+  mochiyaku: 1.15,
+  mojikui: 1.08,
+  zousho: 1.13,
+  gotsutokage: 1.1,
+  yoroiwani: 1.15,
+  hinokiba: 1.15,
+  kazandon: 1.2,
+}
+
 export function Scene({
   scene,
   ctx,
@@ -434,6 +445,11 @@ export function Scene({
           <div
             key={standing.id}
             data-art={artOf(steps[pictureIndex])}
+            style={
+              scene.kind === 'road'
+                ? ({ '--road-zoom': ROAD_ZOOM[standing.baseId] } as CSSProperties)
+                : undefined
+            }
             className={`st-mon ${joined ? 'st-mon-joined' : standsFar(steps[pictureIndex]) ? 'st-mon-far' : showBoss || scene.kind === 'won' || scene.kind === 'ending' ? 'st-mon-boss' : stage === COMPANION ? 'st-mon-with' : ''} ${light === null ? '' : `st-tint-${light}`} ${FLOATING[standing.baseId] ?? ''}`}
           >
             <div

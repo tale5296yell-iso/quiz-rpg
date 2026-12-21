@@ -370,6 +370,7 @@ export function Scene({
   const pictureIndex = backForChallenge ? steps.length - 1 : index
   const actor = backForChallenge ? onStage(steps, pictureIndex) : stage
   const standing = actor === null ? undefined : monsterOf(actor, ctx)
+  const fadeIn = !reduced && (meeting || scene.kind === 'ending')
   const parting = leaving && scene.kind !== 'prologue'
   // 仲間になったばかりの子は、戦闘の画面ではもう仲間の帯へ移っている。会話の間は、相手のいた所に立たせておく
   const joined = scene.kind === 'tutorial' && scene.part === 'after'
@@ -435,11 +436,7 @@ export function Scene({
             <div
               className={[
                 'st-mon-act',
-                backForChallenge
-                  ? 'st-ch-return'
-                  : step.act === undefined
-                    ? ''
-                    : `st-act-${step.act}`,
+                backForChallenge || step.act === undefined ? '' : `st-act-${step.act}`,
                 !backForChallenge && step.flip === true ? 'st-flip' : '',
                 !backForChallenge && step.asleep === true ? 'st-asleep' : '',
               ].join(' ')}
@@ -448,7 +445,8 @@ export function Scene({
                 art={standing.art}
                 catalog={ctx.content.art}
                 label={toPlainText(standing.name)}
-                className="st-mon-art"
+                imageRef={fadeIn ? waitForPortrait : undefined}
+                className={fadeIn ? 'st-mon-art st-appear' : 'st-mon-art'}
                 emojiClassName="text-8xl"
               />
             </div>
@@ -564,6 +562,26 @@ export function Scene({
 /** 最後の1窓では、押せば終わるので［とばす］を出さない（プロローグは、どこでも飛ばせる） */
 function skippable(scene: StoryScene, index: number, total: number): boolean {
   return scene.kind === 'prologue' || index < total - 1
+}
+
+/**
+ * ぬしの実際の絵が描けてから登場させる。手紙へ飛ばすと、初めて絵を読むのが閉じた後になる。
+ * 同じ立ち絵の間は ref を替えない。読み込み中も文送り・スキップは止めない。
+ */
+function waitForPortrait(box: HTMLSpanElement | null) {
+  if (box === null) return
+  box.dataset.waiting = ''
+  let active = true
+  const reveal = () => {
+    if (active) delete box.dataset.waiting
+  }
+  // 体と腕がそろえば登場できる。まばたきの遅れでは待たず、失敗時は MonsterArt が絵文字に替える。
+  const parts = box.querySelectorAll<HTMLImageElement>('img:not(.monster-art-blink)')
+  void Promise.all(Array.from(parts, (image) => image.decode())).then(reveal, reveal)
+  return () => {
+    active = false
+    delete box.dataset.waiting
+  }
 }
 
 function monsterOf(who: string, ctx: GameContext): Monster | undefined {

@@ -34,9 +34,6 @@
 .st-meet .st-bg {
   animation: q-fade 0.7s ease-out both;
 }
-.st-meet .st-mon {
-  animation: q-fade 0.6s 0.6s ease-out both;
-}
 /* 後ろの1枚（SceneLayer）。絵が替わるときは、前の1枚を下に残したまま、次の1枚を上から溶かして出す（turn.ts）。
    不透明な地を必ず敷く（横長の画面の左右は薄い絵なので、地がないと前の絵が透けて残る） */
 .st-layer {
@@ -395,14 +392,19 @@
   bottom: calc(max(20px, env(safe-area-inset-bottom)) + 120px);
   height: min(38%, 280px);
 }
-/* 立ち絵の出始めだけ。会話が続く間は同じ要素を使い、初対面の間は .st-meet が優先される */
+/* 外側は退場と勝負の動きに使う。登場は画像がそろった内側だけ。勝利直後は立ったまま続ける */
 .st-mon-boss,
 .st-mon-far {
-  animation: q-fade 0.6s ease-in-out both;
-}
-/* 勝利直後だけは、すでに同じ場所に立っているぬしを消さない */
-:where(.st[data-scene="won"]) .st-mon-boss {
   animation: none;
+}
+.st-appear:not([data-waiting]) {
+  animation: q-fade 1s ease-in-out both;
+}
+.st-appear[data-waiting] {
+  opacity: 0;
+}
+.st-meet .st-appear {
+  animation-delay: 0.6s;
 }
 .st-mon-joined {
   bottom: 54%;
@@ -502,9 +504,10 @@
     st-ch-crouch 0.35s ease-out forwards,
     st-ch-lunge 0.28s 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2) forwards;
 }
-.st-ch-return {
-  /* 飛ばして初めて姿が見えるときは、身をかがめる間に現れる */
-  animation: q-fade 0.35s ease-out both;
+/* 飛ばした場合も、身をかがめる間に現れる。すでに見えているときは出し直さない */
+.st-challenge .st-appear {
+  animation-delay: 0s;
+  animation-duration: 0.35s;
 }
 @keyframes st-ch-crouch {
   to {

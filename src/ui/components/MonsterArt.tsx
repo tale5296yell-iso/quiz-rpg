@@ -2,7 +2,7 @@
 // ぬしが負けを認めた顔。判断は artView.ts の純粋関数。ここは表示に徹する。絵がない・読めないときは絵文字に戻る。
 // 箱の幅と高さは呼び出し側（className）が決める。絵は箱の両方に収め、下の中央にそろえる。
 
-import type { CSSProperties } from 'react'
+import type { CSSProperties, Ref } from 'react'
 import { ART_URLS } from '../../data/load.ts'
 import type { ArtCatalog, MonsterArt as MonsterArtData } from '../../data/schema.ts'
 import { useBlockedArt } from '../art/encounterArt.tsx'
@@ -15,6 +15,8 @@ type Props = {
   readonly catalog: ArtCatalog
   /** 読み上げの名前（ふりがなを外したもの） */
   readonly label: string
+  /** 画像で表示するときだけ、絵全体の箱を渡す（物語の登場演出用） */
+  readonly imageRef?: Ref<HTMLSpanElement>
   readonly placement?: 'battle' | 'normal'
   /** 動きを止める（倒れた見た目・被弾のとき） */
   readonly still?: boolean
@@ -43,6 +45,7 @@ export function MonsterArt({
   art,
   catalog,
   label,
+  imageRef,
   placement,
   still = false,
   pose = 'idle',
@@ -85,6 +88,7 @@ export function MonsterArt({
   return (
     <span
       className={`monster-art ${className}`}
+      ref={imageRef}
       data-still={still || defeatedFace !== null ? '' : undefined}
       data-calm={view.calm ? '' : undefined}
       data-pose={poseAttr}

@@ -175,6 +175,8 @@ export function Scene({
   useEffect(() => {
     if (scene.kind === 'boss') prepareBgm('boss')
     if (scene.kind !== 'won') return
+    // 最初のひと言を読んでいる間に、続きの会話の曲を先に作る
+    prepareBgm('bond')
     prepareBgm('clear')
     prepareBgm('home')
     prepareSounds(sceneSteps({ kind: 'ending', areaId: scene.areaId }))

@@ -25,6 +25,7 @@ export const TRACK_IDS = [
   'stageClear',
   'home',
   'meet',
+  'bond',
 ] as const
 export type TrackId = (typeof TRACK_IDS)[number]
 
@@ -987,6 +988,76 @@ const MEET: TrackDef = {
   ],
 }
 
+// ---- また、勝負しよう：ぬしと勝負の後で話す間（ニ長調・76bpm）。
+// 対面で短調だった「レ・ファ・ラ」を長調に開く。笛が息を継ぐところでチェレスタが答える。
+// 後半に一度だけ短調の下属和音を挟み、お父さんの話に少し懐かしさを残す ----
+const BOND_FIRST = 'Dmaj7 | F#m7 | Gmaj7 | Asus4 A | Bm7 | F#m7 | Em7 | Asus4 A'
+const BOND_SECOND = 'Gmaj7 | D | Em7 | Bm7 | G | Gm | D | Asus4 A'
+const BOND_PROG = joinParts(BOND_FIRST, BOND_SECOND)
+const BOND: TrackDef = {
+  bpm: 76,
+  stepsPerBar: S,
+  bars: 16,
+  fadeIn: 1.2,
+  afterPrevious: true,
+  level: 0.75,
+  parts: [
+    {
+      inst: 'flute',
+      gain: 0.31,
+      notes: joinParts(
+        '. . D4 F#4 A4 - - -',
+        'C#5 - - B4 A4 - . .',
+        'B4 - A4 - F#4 - G4 -',
+        'E4 - - - . . . .',
+        '. . D4 F#4 A4 - B4 -',
+        'C#5 - E5 - C#5 - . .',
+        'B4 - - A4 G4 - E4 -',
+        'D4 - - - E4 - . .',
+        rest(2, S),
+        '. . G4 A4 B4 - D5 -',
+        'F#5 - - E5 D5 - . .',
+        'B4 - D5 - A4 - G4 -',
+        'Bb4 - - A4 G4 - . .',
+        'F#4 - A4 - D4 - - -',
+        rest(1, S),
+      ),
+    },
+    {
+      inst: 'celesta',
+      gain: 0.22,
+      notes: joinParts(
+        rest(1, S),
+        '. . . . . . E5 -',
+        rest(1, S),
+        '. . . . A5 - E5 -',
+        rest(1, S),
+        '. . . . . . A5 -',
+        rest(1, S),
+        '. . . . . . E5 F#5',
+        'G5 - - D5 B5 - A5 -',
+        'F#5 - - E5 D5 - A4 -',
+        rest(1, S),
+        '. . . . . . F#5 -',
+        rest(1, S),
+        '. . . . . . D5 -',
+        rest(1, S),
+        'E5 - D5 - C#5 - . .',
+      ),
+    },
+    {
+      inst: 'harp',
+      gain: 0.21,
+      notes: joinParts(
+        chordPart(BOND_FIRST, S, '1 5 7 - 3 - 5 -', 3),
+        chordPart(BOND_SECOND, S, '1 - 5 8 10 - 5 -', 3),
+      ),
+    },
+    { inst: 'strings', gain: 0.1, notes: chordPart(BOND_PROG, S, 'chord - - - chord - - -', 3) },
+    { inst: 'bass', gain: 0.17, notes: chordPart(BOND_PROG, S, '1 - - - - - . .', 2) },
+  ],
+}
+
 /** 同じ1小節を n 回くり返す */
 // ---- ステージクリア：短い勝ちどき（ト長調・136bpm・3小節で約5秒。1回だけ鳴らし、エリアの曲に戻る。M25、いその依頼）。
 // 16分音符で駆け上がって高い音をのばし、属七の和音（D7）で ためて、主和音の高いソ（G6）で終わる。
@@ -1080,6 +1151,7 @@ export const TRACKS: Readonly<Record<TrackId, TrackDef>> = {
   stageClear: STAGE_CLEAR,
   home: HOME,
   meet: MEET,
+  bond: BOND,
 }
 
 /** エリアの曲（エリアの ID から引く。森以外のエリアは、そのエリアを作るときに足す） */
@@ -1130,4 +1202,5 @@ export const NEXT_TRACKS: Readonly<Record<TrackId, readonly TrackId[]>> = {
   stageClear: [],
   home: [],
   meet: ['boss'],
+  bond: ['clear'],
 }

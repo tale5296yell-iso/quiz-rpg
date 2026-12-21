@@ -175,8 +175,8 @@ export function sceneSteps(scene: StoryScene): readonly SceneStep[] {
       if (scene.first) return talk(chapter.boss)
       return talk([(scene.cleared ? chapter.bossAgain : undefined) ?? chapter.bossShort])
     case 'won':
-      // 勝負の後の静けさ。お祝いの曲は、クリアの画面から
-      return talk(chapter.after, null, { quiet: true })
+      // 最初のひと言と、その直後の間だけ静かにする。間にも同じ指定が渡るよう、窓に分ける前に付ける
+      return talk(chapter.after.map((line, i) => (i === 0 ? { ...line, quiet: true } : line)))
     case 'ending':
       return pages(chapter.ending, lettersUntil(scene.areaId))
   }
@@ -203,6 +203,7 @@ export function sceneBgm(
   if (step?.quiet === true) return null
   if (step?.bgm !== undefined) return step.bgm
   if (scene.kind === 'boss' && scene.first) return 'meet'
+  if (scene.kind === 'won') return 'bond'
   return scene.kind === 'road' ? AREA_TRACKS[scene.areaId] : undefined
 }
 

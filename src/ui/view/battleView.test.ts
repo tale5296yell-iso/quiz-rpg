@@ -413,3 +413,29 @@ describe('ジャンルと選択肢', () => {
     expect(v.choices.filter((c) => c.mark === 'wrong')).toHaveLength(1)
   })
 })
+
+describe('みとおし の予告を顔の札に残す（M28）', () => {
+  const cast = (save: Save) =>
+    withRun(save, { spellCooldowns: { mitooshi: BALANCE.spells.mitooshi.cooldown } })
+
+  it('使っていなければ出さない', () => {
+    expect(view(enter(veteran())).foreseen).toBeNull()
+  })
+
+  it('使った直後（残りが満タン）は、ねらわれる子と幅を出す。答えて残りが減れば消える', () => {
+    const v = view(cast(enter(veteran())))
+    expect(v.foreseen?.targetIds.length).toBe(1)
+    expect(v.members.map((m) => m.id)).toContain(v.foreseen?.targetIds[0])
+    expect(v.foreseen?.low).toBeLessThanOrEqual(v.foreseen?.high ?? 0)
+    const later = withRun(enter(veteran()), {
+      spellCooldowns: { mitooshi: BALANCE.spells.mitooshi.cooldown - 1 },
+    })
+    expect(view(later).foreseen).toBeNull()
+  })
+
+  it('まもりのたて が立っていれば出さない（吹き出しの「たてで 防げる」と同じ）', () => {
+    const save = cast(enter(veteran()))
+    const battle = battleOf(save)
+    expect(view(withRun(save, { battle: { ...battle, shield: true } })).foreseen).toBeNull()
+  })
+})

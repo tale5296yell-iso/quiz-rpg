@@ -35,6 +35,12 @@ type RowProps = {
   readonly onFace: (id: string) => () => void
   /** 次の敵の番は全体攻撃（かばう している子の札を「まとめて」にする。いその指摘 2026-12-11） */
   readonly sweepComing: boolean
+  /** みとおし で見た、次に ねらわれる子とダメージの幅（M28。答えるまで札に残す。再生中は null） */
+  readonly foreseen: {
+    readonly targetIds: readonly string[]
+    readonly low: number
+    readonly high: number
+  } | null
 }
 
 /** 顔の札の文（ふりがな記法つき） */
@@ -58,7 +64,16 @@ function chipText(m: MemberView, wait: number, sweepComing: boolean): string {
   }
 }
 
-export function PartyRow({ members, catalog, cue, cueIndex, mode, onFace, sweepComing }: RowProps) {
+export function PartyRow({
+  members,
+  catalog,
+  cue,
+  cueIndex,
+  mode,
+  onFace,
+  sweepComing,
+  foreseen,
+}: RowProps) {
   if (members.length === 0) return null
   const playing = cue !== null
   return (
@@ -79,7 +94,20 @@ export function PartyRow({ members, catalog, cue, cueIndex, mode, onFace, sweepC
               ? 'face-jump-big'
               : 'face-jump'
             : ''
-        const chip = fainted ? say(BATTLE.faintedLabel) : chipText(m, wait, sweepComing)
+        // みとおし の予告（M28）：ねらわれる子の札を「ねらい ○〜○」にする。かばう・ふんばり などの札より後ろ（それらが答え）
+        const aimed =
+          !fainted &&
+          foreseen !== null &&
+          foreseen.targetIds.includes(m.id) &&
+          m.state !== 'covering'
+        // 札の文が「ねらい」になるときだけ、警告の色にする（色だけで示さない）
+        const showAim =
+          aimed && (m.state === 'wait' || m.state === 'ready' || m.state === 'passive')
+        const chip = fainted
+          ? say(BATTLE.faintedLabel)
+          : showAim
+            ? say(BATTLE.foreseenLabel, { low: foreseen.low, high: foreseen.high })
+            : chipText(m, wait, sweepComing)
         // 知恵比べで仲間に なった瞬間：帯に ぽんと入る（M19 の D9）
         const joining = cue?.kind === 'joined'
         const ready = !fainted && m.need > 0 && wait === 0
@@ -144,7 +172,7 @@ export function PartyRow({ members, catalog, cue, cueIndex, mode, onFace, sweepC
             </button>
             {chip === '' ? null : (
               <span
-                className={`face-chip ${ready ? 'face-chip-ok' : ''} ${m.state === 'covering' && sweepComing ? 'face-chip-warn' : ''}`}
+                className={`face-chip ${ready && !showAim ? 'face-chip-ok' : ''} ${(m.state === 'covering' && sweepComing) || showAim ? 'face-chip-warn' : ''}`}
               >
                 <Ruby text={chip} mode={mode} />
               </span>

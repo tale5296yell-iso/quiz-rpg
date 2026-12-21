@@ -196,7 +196,7 @@
   width: 150px;
 }
 .ehp .qbar {
-  height: 10px;
+  height: 12px;
   border: 1.5px solid #c99a3f;
 }
 .q-boss .ehp {
@@ -225,7 +225,7 @@
 .mon-stage-boss {
   /* ぬしごとの寄り方（BattleScene の BOSS_FRAMING。--boss-zoom は高さの倍率） */
   --mon-h: calc(min(420px, calc(100cqh - 40px)) * var(--boss-zoom, 0.855));
-  /* HP ゲージの下端（56px）から 10px あける。設定ボタン（58px まで）・進み具合の札とも重ならない */
+  /* HP ゲージの下端（58px）から 8px あける。設定ボタン（58px まで）・進み具合の札とも重ならない */
   --boss-top: 66px;
   top: max(var(--boss-top), calc(100cqh - 16px - var(--mon-h)));
   bottom: auto;
@@ -2088,23 +2088,7 @@
   outline-offset: -4px;
 }
 
-/* 短い画面でも名札と絵の間に収まる。減少量を数字と追いかける帯で伝える。 */
-.ehp:not(.ehp-quiz) .qbar {
-  height: 16px;
-}
-.battle-hp-value {
-  position: absolute;
-  inset: 0;
-  text-align: center;
-  color: white;
-  font-size: 12px;
-  font-weight: 900;
-  font-variant-numeric: tabular-nums;
-  line-height: 16px;
-  text-shadow: 0 1px 2px black;
-  -webkit-text-stroke: 2.5px #161323;
-  paint-order: stroke fill;
-}
+/* 敵の残りHPはバーの長さ、減少量は遅れて縮む白い帯で伝える。 */
 @media (prefers-reduced-motion: no-preference) {
   .ehp .qbar-fill {
     transition: transform 0.14s ease-out;

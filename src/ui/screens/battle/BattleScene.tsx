@@ -176,7 +176,7 @@ export function BattleScene({
       {view.tutorialLeft === null ? (
         <div className="ehp">
           <Bar value={enemyHp} max={view.enemyMaxHp} tone="enemy" lag />
-          <span className="battle-hp-value">
+          <span className="sr-only">
             HP {enemyHp} / {view.enemyMaxHp}
           </span>
         </div>

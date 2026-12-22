@@ -6,7 +6,7 @@
 import { t } from './entry.ts'
 
 export const SKILL_BATTLE = {
-  wakeai: t('bubble', 'わけあい！ HPを {分|わ}けた！'),
+  wakeai: t('bubble', '{分|わ}け{合|あ}い！ HPを {分|わ}けた！'),
   wakeaiTitle: t('label', 'HPを <n> {分|わ}ける？'),
   wakeaiGive: t('label', 'わたす'),
   wakeaiTake: t('label', 'もらう'),
@@ -38,9 +38,9 @@ export const SKILL_BATTLE = {
   /** おおにぎわい を ためている間、ため の札に出す今の上乗せ（次の正解で 仲間1匹ずつに足す数。M25 の D2） */
   preparedPlus: t('label', '＋<n>'),
   /** サービス もんだい を使った（候補の★が下がった。M25 の D3） */
-  saabisu: t('bubble', 'サービス もんだい！ ★が {下|さ}がった'),
+  saabisu: t('bubble', 'サービス {問題|もんだい}！ ★が {下|さ}がった'),
   /** こうたい を使った（<out> の子が下がり、<in> の子が来た。M26 の D3） */
-  koutai: t('bubble', 'こうたい！ <out>が {下|さ}がって、<in>が {来|き}た！'),
+  koutai: t('bubble', '{交代|こうたい}！ <out>が {下|さ}がって、<in>が {来|き}た！'),
   /** こうたい を押せない理由：このステージで もう使った（1ステージに1回。いその決定 2026-12-17） */
   reasonUsedThisStage: t('label', 'この ステージでは もう {使|つか}ったよ'),
   /** 1ステージに1回のスキルを使った後の、スキルのボタンの札（「あと 1回」の代わり） */
@@ -55,7 +55,7 @@ export const SKILL_BATTLE = {
   /** こうたい の選ぶ窓の2段目の、1段目に戻るボタン */
   koutaiBack: t('label', 'もどる'),
   /** えらびぼし を使った（<from> の枠を <genre> に替えた。★は そのまま。M27 の D3） */
-  erabiboshi: t('bubble', 'えらびぼし！ <from>を <genre>に {替|か}えた！'),
+  erabiboshi: t('bubble', '{選|えら}び{星|ぼし}！ <from>を <genre>に {替|か}えた！'),
   /** えらびぼし の選ぶ窓（M27 の D3）：1段目は替える候補、2段目は替えた後のジャンル */
   erabiboshiFromTitle: t('label', 'どの ジャンルを {替|か}える？'),
   erabiboshiToTitle: t('label', 'どの ジャンルに する？'),
@@ -69,27 +69,30 @@ export const SKILL_BATTLE = {
    */
   mitooshi: t(
     'bubble',
-    'みとおし！ {次|つぎ}は <target>に <low>〜<high>の <strong>{攻撃|こうげき}',
+    '{見通|みとお}し！ {次|つぎ}は <target>に <low>〜<high>の <strong>{攻撃|こうげき}',
   ),
   /** みとおし：全体攻撃（<low>〜<high> は1匹ずつの量） */
   mitooshiSweep: t(
     'bubble',
-    'みとおし！ {次|つぎ}は {全員|ぜんいん}に <low>〜<high>の <strong>{攻撃|こうげき}',
+    '{見通|みとお}し！ {次|つぎ}は {全員|ぜんいん}に <low>〜<high>の <strong>{攻撃|こうげき}',
   ),
   /** みとおし：かばう の子が代わりに受ける（全体攻撃なら全員の分の合計） */
   mitooshiCovered: t(
     'bubble',
-    'みとおし！ {次|つぎ}は <target>が {代|か}わりに <low>〜<high> {受|う}ける',
+    '{見通|みとお}し！ {次|つぎ}は <target>が {代|か}わりに <low>〜<high> {受|う}ける',
   ),
   /** みとおし：まもりのたて で防げる */
-  mitooshiShielded: t('bubble', 'みとおし！ {次|つぎ}の {攻撃|こうげき}は たてで {防|ふせ}げる'),
+  mitooshiShielded: t(
+    'bubble',
+    '{見通|みとお}し！ {次|つぎ}の {攻撃|こうげき}は {盾|たて}で {防|ふせ}げる',
+  ),
   /** みとおし：次は ちからを ためる（攻撃しない） */
   mitooshiCharge: t(
     'bubble',
-    'みとおし！ {次|つぎ}は {力|ちから}を ためる。{攻撃|こうげき}は して こない',
+    '{見通|みとお}し！ {次|つぎ}は {力|ちから}を ためる。{攻撃|こうげき}は して こない',
   ),
   /** みとおし：攻撃できる相手がいない（ふつうは出ない） */
-  mitooshiNone: t('bubble', 'みとおし！ {次|つぎ}は {攻撃|こうげき}して こない'),
+  mitooshiNone: t('bubble', '{見通|みとお}し！ {次|つぎ}は {攻撃|こうげき}して こない'),
   /** みとおし：ためた後の強い攻撃のときに <strong> に入れる言葉 */
   mitooshiStrong: t('label', 'つよい '),
 }

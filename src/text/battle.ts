@@ -1,5 +1,5 @@
 // 戦闘の文言（design.md 3.2・4.4〜4.10、M3 の 2.4・2.6）。
-// スキルの名前とつながる語（いやし、みやぶった、ふたつけし）は、ボタンの名前と同じ ひらがなにする。
+// 主人公のスキル名は、ボタンの名前と同じ漢字とふりがなで書く。
 
 import { type TextEntry, t } from './entry.ts'
 
@@ -30,17 +30,17 @@ export const BATTLE = {
   partyAttack: t('bubble', 'みんなの {攻撃|こうげき}！'),
   weaknessHit: t('bubble', '{効果|こうか}{抜群|ばつぐん}！'),
   weaknessRevealed: t('bubble', '{弱点|じゃくてん}は <genre>！'),
-  miyaburu: t('bubble', 'みやぶった！ {弱点|じゃくてん}は <genre>'),
+  miyaburu: t('bubble', '{見破|みやぶ}った！ {弱点|じゃくてん}は <genre>'),
   enemyAttack: t('bubble', '<monster>の {攻撃|こうげき}！'),
   /** ボスの ためる攻撃（M15 の D2）：ためる番・次の番の強い攻撃・たてで防いだ */
   enemyCharge: t('bubble', '<monster>は {力|ちから}を ためている！'),
   enemyStrong: t('bubble', '<monster>の {強|つよ}い {攻撃|こうげき}！'),
-  shieldBlock: t('bubble', 'まもりのたてが {防|ふせ}いだ！'),
-  shieldCast: t('bubble', 'まもりのたて！ {次|つぎ}の {攻撃|こうげき}を {防|ふせ}ぐ'),
-  yobinaoshi: t('bubble', 'よびなおし！ ジャンルが {変|か}わった'),
-  heal: t('bubble', 'いやし！ {仲間|なかま}の HPが <hp> {回復|かいふく}'),
-  futatsukeshi: t('bubble', 'ふたつけし！ {間違|まちが}いを 2つ {消|け}した'),
-  betsunomichi: t('bubble', 'べつのみち！ {別|べつ}の {問題|もんだい}に {替|か}えた'),
+  shieldBlock: t('bubble', '{守|まも}りの{盾|たて}が {防|ふせ}いだ！'),
+  shieldCast: t('bubble', '{守|まも}りの{盾|たて}！ {次|つぎ}の {攻撃|こうげき}を {防|ふせ}ぐ'),
+  yobinaoshi: t('bubble', '{呼|よ}び{直|なお}し！ ジャンルが {変|か}わった'),
+  heal: t('bubble', '{癒|いや}し！ {仲間|なかま}の HPが <hp> {回復|かいふく}'),
+  futatsukeshi: t('bubble', '{二|ふた}つ{消|け}し！ {間違|まちが}いを 2つ {消|け}した'),
+  betsunomichi: t('bubble', '{別|べつ}の{道|みち}！ {別|べつ}の {問題|もんだい}に {替|か}えた'),
   /** 勝ちの見出し（「まいった」は分かりにくかった。いその選択 2026-12-12：「勝った」。物語の決まりで「倒した」は使わない） */
   defeated: t('bubble', '<monster>に {勝|か}った！'),
   /** ぬしに勝った瞬間の大きな字（上に名前、下に「勝った！」。BossWin.tsx） */
@@ -52,7 +52,7 @@ export const BATTLE = {
   aimOne: t('label', '{誰|だれ}かに'),
   aimAll: t('label', 'みんなに'),
   aimCover: t('label', '<name>が かばう'),
-  aimShield: t('label', 'たてで {防|ふせ}ぐ'),
+  aimShield: t('label', '{盾|たて}で {防|ふせ}ぐ'),
   /** 次の札の次へ進む：道の上の札（残り。M19、いその指摘 2026-12-11） */
   roadBoss: t('label', '{次|つぎ}は ボス！'),
   /** 次の札の知恵比べ（敵の番はない。最後の正解の後は仲間になる。M19 の実装レビュー） */
@@ -125,8 +125,19 @@ export const BATTLE = {
   memberWaitNote: t('note', 'あと <n>{問|もん} {正解|せいかい}で {使|つか}えるよ'),
   /** <name> は プレイヤーの名前 */
   playerSkills: t('label', '<name>の スキル'),
-  /** スキルの一覧の案内（押すとすぐ使う・長押しで説明。いその指摘 2026-12-12） */
-  skillHoldHint: t('label', '{長押|ながお}しで {説明|せつめい}'),
+  skillTapHint: t('label', 'タップで {効果|こうか}を {見|み}る'),
+  skillPick: t('label', 'どの スキルに する？'),
+  skillGuide: t(
+    'note',
+    'スキルを {選|えら}ぶと {効果|こうか}が {出|で}るよ。{使|つか}う ときは「{使|つか}う」を {押|お}そう',
+  ),
+  skillCount: t('label', '{使|つか}える <n>'),
+  skillHeal: t('half', '{回復|かいふく}'),
+  skillGuard: t('half', '{守|まも}り・{交代|こうたい}'),
+  skillGenre: t('half', 'ジャンル'),
+  skillQuiz: t('half', '{問題|もんだい}'),
+  skillNext: t('half', '{次|つぎ}へ'),
+  skillConfirm: t('half', '{確認|かくにん}する'),
   spellWait: t('label', 'あと <n>{回|かい}'),
   /** スキルの札：使った後の待ち */
   spellCooldown: t('label', '{使|つか}うと <n>{回|かい} {待|ま}つ'),
@@ -140,9 +151,9 @@ export const BATTLE = {
   weaknessUnknown: t('label', '{弱点|じゃくてん} ？'),
   dangerLabel: t('label', '{危|あぶ}ない！'),
   fullHpDangerLabel: t('label', '{一撃|いちげき}に {注意|ちゅうい}！'),
-  danger: t('bubble', '{危|あぶ}ない！ スキルの「いやし」を {使|つか}おう'),
+  danger: t('bubble', '{危|あぶ}ない！ スキルの「{癒|いや}し」を {使|つか}おう'),
   /** 危険で、ボスがためていて、たてを唱えられるとき（M15 の D2） */
-  dangerCharge: t('bubble', '{危|あぶ}ない！ まもりのたてで {防|ふせ}ごう'),
+  dangerCharge: t('bubble', '{危|あぶ}ない！ {守|まも}りの{盾|たて}で {防|ふせ}ごう'),
   /** ボスがためているときの案内（たてを覚えていない／覚えている。M15 の D2） */
   chargeIntro: t(
     'bubble',
@@ -155,14 +166,14 @@ export const BATTLE = {
   ),
   chargeShield: t(
     'bubble',
-    '{強|つよ}い {攻撃|こうげき}が {来|く}る！ まもりのたてで {防|ふせ}げるよ',
+    '{強|つよ}い {攻撃|こうげき}が {来|く}る！ {守|まも}りの{盾|たて}で {防|ふせ}げるよ',
   ),
   /** 窓の上の札（ためている・たてが立っている） */
   chargeLabel: t('label', '{強|つよ}い {攻撃|こうげき}が {来|く}る！'),
-  shieldLabel: t('label', 'まもりのたて'),
+  shieldLabel: t('label', '{守|まも}りの{盾|たて}'),
   /** たてで防いだときの、ダメージの数の代わり */
   blocked: t('label', '{防|ふせ}いだ！'),
-  reasonShieldUp: t('label', 'もう たてが ある'),
+  reasonShieldUp: t('label', 'もう {盾|たて}が ある'),
   reasonFewGenres: t('label', '{他|ほか}の ジャンルが ない'),
   reasonHpFull: t('label', 'HPは {満|まん}タン'),
   reasonKnown: t('label', '{弱点|じゃくてん}は もう {分|わ}かってる'),

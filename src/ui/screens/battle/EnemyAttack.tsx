@@ -18,6 +18,7 @@ export function EnemyAttack({ baseId, target, strong }: Props) {
     if (reduced.matches) return
     const c = canvas.getContext('2d')
     if (!c) return
+    canvas.dataset.ready = 'true'
     const visual = enemyVisual(baseId)
     const start = performance.now()
     let frame = 0
@@ -65,6 +66,7 @@ export function EnemyAttack({ baseId, target, strong }: Props) {
     draw()
     return () => {
       observer.disconnect()
+      delete canvas.dataset.ready
       cancelAnimationFrame(frame)
     }
   }, [baseId, target, strong])

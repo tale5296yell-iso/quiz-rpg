@@ -1,4 +1,4 @@
-// 座標の原点は仲間の札の上端。上が負。弾の到着を顔の揺れと同じ250msにそろえる。
+// 座標の原点は仲間の札の上端。上が負。弾の到着を画面の赤い縁が出る250msにそろえる。
 import type { EnemyStyle } from './enemyVisual.ts'
 
 type Brush = CanvasRenderingContext2D

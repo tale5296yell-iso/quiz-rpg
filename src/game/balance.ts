@@ -136,8 +136,105 @@ export type CompanionSkillsBalance = {
   readonly expUp: { readonly rate: number; readonly evolvedRate: number }
 }
 
+/** 進化別の技。元の型は既存セーブの戦闘と仲よし特典・演出に使う。 */
+const artFamily = {
+  '2倍': 'double',
+  受け流し: 'cover',
+  星上げ: 'starUp',
+  得意呼び: 'favoriteCall',
+  道しるべ: 'favoriteCall',
+  何度でも: 'persistDouble',
+  先駆け: 'double',
+  傘のしずく: 'quickRead',
+  かばう: 'cover',
+  満ち潮: 'favoriteStar',
+  かけら集め: 'shards',
+  経験アップ: 'expUp',
+  星拾い: 'starUp',
+  聞き耳: 'quickRead',
+  知恵の教え: 'resetAllies',
+  早読み: 'quickRead',
+  追い打ち: 'double',
+  実りの歌: 'harvest',
+  巣立ち: 'expUp',
+  湯けむり: 'cheer',
+  連携: 'chain',
+  雪の砦: 'endure',
+  囲炉裏端: 'hearth',
+  小さな扉: 'favoriteCall',
+  星火: 'starUp',
+  踏ん張り: 'endure',
+  大にぎわい: 'oonigiwai',
+  もう一押し: 'cheer',
+  星の守り: 'starUp',
+  直し屋: 'resetSpells',
+  応援: 'cheer',
+  星読み: 'starRead',
+  流れ星: 'expUp',
+  負けない2倍: 'steadyDouble',
+  引き比べ: 'chain',
+  起こす: 'revive',
+  大きな傘: 'cover',
+  開く本: 'openBook',
+  遠吠え: 'steadyDouble',
+  本気: 'honki',
+} as const satisfies Readonly<Record<string, CompanionSkillId>>
+
+export type AllyArt = {
+  readonly n: keyof typeof artFamily
+  /** 仲よし適用前の必要正解数。常時発動は 0 */
+  readonly ct: number
+  /** 強化・肩代わりの回数 */
+  readonly turns: number
+  /** 技ごとの効果量。回復・軽減は百分率 */
+  readonly amt: number
+  /** 追加の効果量。連携の加算、得意札の★、特定の技の短縮など */
+  readonly extra: number
+}
+
+type ArtPair = {
+  readonly family: CompanionSkillId
+  readonly before: AllyArt
+  readonly after: AllyArt
+}
+
+type ArtStage = Pick<AllyArt, 'ct'> & Partial<Pick<AllyArt, 'turns' | 'amt' | 'extra'>>
+
+/** 数字が進化前後とも同じ仲間はまとめて指定する。戦闘時の参照は仲間の ID から直接行う。 */
+function arts(
+  ids: readonly string[],
+  n: AllyArt['n'],
+  before: ArtStage,
+  after: ArtStage,
+): Readonly<Record<string, ArtPair>> {
+  const stage = (s: ArtStage): AllyArt => ({ n, turns: 1, amt: 0, extra: 0, ...s })
+  const pair = { family: artFamily[n], before: stage(before), after: stage(after) }
+  return Object.fromEntries(ids.map((id) => [id, pair]))
+}
+
 /** ゲームのロジックが受け取るバランス設定の型（テストでは値を差し替えて渡せる） */
 export type Balance = {
+  readonly allyArts: Readonly<Record<string, ArtPair>>
+  readonly allyRules: {
+    /** 盾・癒し・スープの再使用までに仲間が縮められる問数 */
+    readonly cutLimit: number
+    readonly dropsHeal: number
+    /** 進化前・進化後の順 */
+    readonly earSwap: readonly [number, number]
+    readonly steamCut: number
+    readonly lowStar: Stars
+    readonly hiddenPower: number
+    readonly fireStar: Stars
+    readonly firePower: number
+    readonly halfBonus: number
+    readonly howlMax: number
+    readonly coverRate: number
+    /** 大きな傘の全体攻撃軽減率（百分率）。進化前・進化後の順 */
+    readonly sweepPercent: readonly [number, number]
+    readonly fortRate: number
+    readonly fledgling: CompanionSkillsBalance['expUp']
+    readonly shootingStar: CompanionSkillsBalance['expUp']
+  }
   readonly difficultyWeights: Readonly<Record<Difficulty, StarWeights>>
   /** 毎ターン表示するジャンルの候補の数 */
   readonly genreChoicesPerTurn: number
@@ -359,6 +456,214 @@ export type Balance = {
 }
 
 export const BALANCE = {
+  allyRules: {
+    cutLimit: 4,
+    dropsHeal: 0.1,
+    earSwap: [4, 5],
+    steamCut: 2,
+    lowStar: 2,
+    hiddenPower: 2,
+    fireStar: 4,
+    firePower: 3,
+    halfBonus: 2,
+    howlMax: 6,
+    coverRate: 0.2,
+    sweepPercent: [40, 50],
+    fortRate: 0.25,
+    fledgling: { rate: 1.5, evolvedRate: 1.8 },
+    shootingStar: { rate: 1.3, evolvedRate: 1.6 },
+  },
+  allyArts: {
+    ...arts(
+      ['kinokon-forest', 'piyokoro-forest', 'yorupata-cave', 'makimaki-ruins', 'sasorin-ruins'],
+      '2倍',
+      { ct: 3 },
+      { ct: 3, turns: 2 },
+    ),
+    ...arts(
+      ['mokomoko-forest', 'maimain-forest', 'yadorin-cave', 'togepon-ruins', 'shishimee-festival'],
+      '受け流し',
+      { ct: 3, amt: 35 },
+      { ct: 3, amt: 50 },
+    ),
+    ...arts(
+      [
+        'donguri-forest',
+        'nossori-forest',
+        'hitoden-cave',
+        'amefura-cave',
+        'yashizaru-fruit',
+        'doribu-fruit',
+        'fuyubane-snow',
+      ],
+      '星上げ',
+      { ct: 3, turns: 2 },
+      { ct: 3, turns: 3 },
+    ),
+    ...arts(
+      [
+        'hanapyon-forest',
+        'fukuron-forest',
+        'pukapuka-cave',
+        'sunapyon-ruins',
+        'tsubotto-ruins',
+        'cheris-fruit',
+      ],
+      '得意呼び',
+      { ct: 3, amt: 1 },
+      { ct: 2, amt: 1 },
+    ),
+    ...arts(
+      ['bunbun-forest', 'chouchin-cave', 'oumun-fruit'],
+      '道しるべ',
+      { ct: 3 },
+      { ct: 2, extra: 1 },
+    ),
+    ...arts(['kumagon-forest'], '何度でも', { ct: 3 }, { ct: 2 }),
+    ...arts(['fugutto-cave', 'momonja-fruit'], '先駆け', { ct: 3, amt: 2 }, { ct: 3, amt: 3 }),
+    ...arts(
+      ['kasakurage-cave'],
+      '傘のしずく',
+      { ct: 3, amt: 2, extra: 4 },
+      { ct: 2, amt: 2, extra: 4 },
+    ),
+    ...arts(
+      ['hasamin-cave', 'kobukobu-ruins', 'mikankoro-fruit', 'suikame-fruit'],
+      'かばう',
+      { ct: 3 },
+      { ct: 3, turns: 2 },
+    ),
+    ...arts(['oodakon-cave'], '満ち潮', { ct: 4, amt: 1, extra: 1 }, { ct: 3, amt: 2, extra: 1 }),
+    ...arts(
+      ['yotsuban-forest', 'kirariza-ruins', 'ginmimi-snow', 'orugori-factory', 'lumifere-library'],
+      'かけら集め',
+      { ct: 0 },
+      { ct: 0 },
+    ),
+    ...arts(
+      ['shinjun-cave', 'kingyon-festival', 'honoodori-volcano'],
+      '経験アップ',
+      { ct: 0 },
+      { ct: 0 },
+    ),
+    ...arts(
+      ['korogashi-ruins', 'sekizou-ruins', 'namakeboshi-observatory'],
+      '星拾い',
+      { ct: 3, amt: 3 },
+      { ct: 3, amt: 4 },
+    ),
+    ...arts(['nagamimi-ruins'], '聞き耳', { ct: 3, amt: 2, extra: 3 }, { ct: 3, amt: 2, extra: 3 }),
+    ...arts(['shishiou-ruins'], '知恵の教え', { ct: 5 }, { ct: 4 }),
+    ...arts(['paihari-fruit'], '早読み', { ct: 4, amt: 2 }, { ct: 4, amt: 3 }),
+    ...arts(['goringo-fruit'], '追い打ち', { ct: 3, amt: 2 }, { ct: 3, amt: 3 }),
+    ...arts(
+      ['kabaron-fruit'],
+      '実りの歌',
+      { ct: 5, turns: 3, amt: 1 },
+      { ct: 5, turns: 4, amt: 1 },
+    ),
+    ...arts(['hanadori-fruit'], '巣立ち', { ct: 0 }, { ct: 0 }),
+    ...arts(['yukikko-snow'], '得意呼び', { ct: 2, amt: 1 }, { ct: 2, amt: 1, extra: 1 }),
+    ...arts(
+      [
+        'minotanu-snow',
+        'konmen-festival',
+        'spanabi-factory',
+        'miastar-observatory',
+        'yumebaku-observatory',
+      ],
+      '早読み',
+      { ct: 4, amt: 3 },
+      { ct: 3, amt: 3 },
+    ),
+    ...arts(
+      ['yuzaru-snow', 'happinu-festival'],
+      '湯けむり',
+      { ct: 4, amt: 20 },
+      { ct: 4, amt: 30 },
+    ),
+    ...arts(
+      [
+        'yamaneru-snow',
+        'sukuio-festival',
+        'karakurinu-factory',
+        'ringupen-observatory',
+        'magutora-volcano',
+      ],
+      '連携',
+      { ct: 3, amt: 3 },
+      { ct: 3, amt: 3, extra: 1 },
+    ),
+    ...arts(
+      ['tsunoshika-snow', 'joukisai-factory', 'tsukiboe-observatory'],
+      '2倍',
+      { ct: 3 },
+      { ct: 2 },
+    ),
+    ...arts(['sorikuzuri-snow'], '雪の砦', { ct: 4 }, { ct: 3 }),
+    ...arts(
+      ['mochiyaku-snow', 'horimogu-factory', 'tetsugyu-factory', 'tsukinowa-observatory'],
+      'かばう',
+      { ct: 3, turns: 2 },
+      { ct: 3, turns: 3 },
+    ),
+    ...arts(
+      ['yukihyon-snow', 'wasshoi-festival'],
+      '追い打ち',
+      { ct: 3, amt: 2 },
+      { ct: 2, amt: 3 },
+    ),
+    ...arts(['yukiosa-snow'], '囲炉裏端', { ct: 5 }, { ct: 4 }),
+    ...arts(
+      ['watapaka-festival', 'tsukimin-observatory', 'shiorin-library'],
+      '小さな扉',
+      { ct: 2, amt: 1 },
+      { ct: 2, amt: 2 },
+    ),
+    ...arts(['yoyon-festival'], '星火', { ct: 3 }, { ct: 2 }),
+    ...arts(['hanabiguma-festival'], '先駆け', { ct: 3, amt: 2 }, { ct: 2, amt: 3 }),
+    ...arts(
+      ['fuezuru-festival', 'kurekirin-factory', 'hoshiuma-observatory', 'gotsutokage-volcano'],
+      '踏ん張り',
+      { ct: 3 },
+      { ct: 2 },
+    ),
+    ...arts(['mikeondo-festival'], '大にぎわい', { ct: 5, turns: 3 }, { ct: 4, turns: 3 }),
+    ...arts(['torokkapi-factory'], 'もう一押し', { ct: 4 }, { ct: 3 }),
+    ...arts(['nejichu-factory'], '道しるべ', { ct: 2 }, { ct: 2, extra: 1 }),
+    ...arts(
+      ['hamugia-factory', 'pendori-library', 'kurozuno-volcano'],
+      '星の守り',
+      { ct: 3, amt: 35 },
+      { ct: 3, amt: 50 },
+    ),
+    ...arts(['takumin-factory'], '直し屋', { ct: 6 }, { ct: 5 }),
+    ...arts(['hoshikujaku-observatory'], '応援', { ct: 4, amt: 2 }, { ct: 4, amt: 3 }),
+    ...arts(['tenmon-observatory'], '星読み', { ct: 4, turns: 2 }, { ct: 4, turns: 3 }),
+    ...arts(['nagarerisu-observatory'], '流れ星', { ct: 0 }, { ct: 0 }),
+    ...arts(['yomimi-library'], '早読み', { ct: 3, amt: 3 }, { ct: 3, amt: 4 }),
+    ...arts(['nazofin-library'], '負けない2倍', { ct: 3 }, { ct: 3, turns: 2 }),
+    ...arts(['jishoreon-library'], '引き比べ', { ct: 3, amt: 2 }, { ct: 3, amt: 3 }),
+    ...arts(['houkin-library', 'hibayabusa-volcano'], '2倍', { ct: 2 }, { ct: 2, turns: 2 }),
+    ...arts(['mojikui-library'], '起こす', { ct: 5 }, { ct: 5 }),
+    ...arts(['runkusu-library', 'kazandon-volcano'], '応援', { ct: 4, amt: 3 }, { ct: 3, amt: 3 }),
+    ...arts(
+      ['zousho-library', 'hinotoge-volcano'],
+      '大きな傘',
+      { ct: 3, amt: 15 },
+      { ct: 3, amt: 20 },
+    ),
+    ...arts(['shokan-library'], '開く本', { ct: 5, amt: 4, extra: 1 }, { ct: 4, amt: 4, extra: 1 }),
+    ...arts(
+      ['hiimori-volcano'],
+      '得意呼び',
+      { ct: 2, amt: 1, extra: 1 },
+      { ct: 2, amt: 2, extra: 1 },
+    ),
+    ...arts(['yoroiwani-volcano'], 'かばう', { ct: 3, turns: 3 }, { ct: 3, turns: 4 }),
+    ...arts(['hinokiba-volcano'], '遠吠え', { ct: 3, amt: 3 }, { ct: 3, amt: 4 }),
+    ...arts(['gouen-volcano'], '本気', { ct: 6 }, { ct: 5 }),
+  },
   difficultyWeights: {
     relaxed: [40, 30, 20, 8, 2],
     normal: [15, 25, 30, 20, 10],

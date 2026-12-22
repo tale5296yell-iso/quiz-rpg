@@ -3,6 +3,11 @@
 // 決まり：1匹1ターン1回（battle.skillUsers）。ため の枠は1つ。知恵比べでは使えない。気絶した子は使えない。
 
 import type { BattleState, GenreOption, RunState, Save } from '../data/saveSchema.ts'
+import { supportGroup, supportPlan } from './allySupport.ts'
+import type { AllyArt } from './balance.ts'
+
+export { pausesOnBoost } from './allySupport.ts'
+
 import { at } from './array.ts'
 import type { GameContext } from './context.ts'
 import { damageRange, enemyStats, isChargeTurn, isSweepTurn, sweepBase } from './enemy.ts'
@@ -72,6 +77,51 @@ export function skillStatus(save: Save, companionId: string, ctx: GameContext): 
   if (battle.skillUsers.includes(companionId)) return { usable: false, reason: 'used' }
   const inSelect = battle.phase === 'selectGenre'
   const inQuestion = battle.phase === 'question' && battle.current?.answered === null
+  if (info.art) {
+    const n = info.art.n
+    if (
+      supportGroup(skill) ||
+      skill === 'favoriteCall' ||
+      skill === 'favoriteStar' ||
+      skill === 'openBook'
+    ) {
+      if (!inSelect && !(inQuestion && supportGroup(skill)))
+        return { usable: false, reason: 'phase' }
+      return skillPreview(save, companionId, ctx)
+        ? { usable: true }
+        : { usable: false, reason: 'noEffect' }
+    }
+    if ((skill === 'cover' || skill === 'endure') && (inSelect || inQuestion)) {
+      const enemy = ctx.index.monsterById.get(battle.monsterId)
+      const turn = battle.enemyTurns + 1
+      if (!enemy || isChargeTurn(enemy, turn, battle.charging, ctx.balance))
+        return { usable: false, reason: 'noAttack' }
+      if (
+        (n === '雪の砦' || n === '受け流し') &&
+        isSweepTurn(enemy, turn, battle.charging, ctx.balance)
+      )
+        return { usable: false, reason: 'noEffect' }
+      if (
+        battle.shield ||
+        battle.skillUsers.some((id) => companionInfo(save, id, ctx)?.art?.n === '大きな傘')
+      )
+        return { usable: false, reason: 'noEffect' }
+      if (n === '大きな傘') return { usable: true }
+    }
+    if (
+      inSelect &&
+      ctx.balance.starPreview &&
+      (n === '星拾い' || n === '星火') &&
+      !battle.genreOptions.some(
+        (o) =>
+          o.stars === undefined ||
+          (n === '星拾い'
+            ? o.stars <= ctx.balance.allyRules.lowStar
+            : o.stars >= ctx.balance.allyRules.fireStar),
+      )
+    )
+      return { usable: false, reason: 'noEffect' }
+  }
   switch (skill) {
     case 'double':
     case 'starUp':
@@ -405,4 +455,98 @@ export function applyOpenBook(
     options[slot] = option
   }
   return [options, state]
+}
+
+/** 発動前に示した札と発動後の札は、同じ乱数から一度だけ決める。 */
+function artOptions(
+  save: Save,
+  run: RunState,
+  battle: BattleState,
+  art: AllyArt,
+  ctx: GameContext,
+): [GenreOption[], RngState] | null {
+  const { n, amt, extra } = art
+  if (n === '開く本') return applyOpenBook(run.rngState, save, run, battle, art.extra, ctx)
+  const options = [...battle.genreOptions]
+  const monster = ctx.index.monsterById.get(battle.monsterId)
+  const weakness = monster && isWeaknessKnown(save, monster.id) ? monster.weakness : null
+  const favorites = activeFavorites(run.members, ctx).filter((g) =>
+    ctx.index.availableGenres.includes(g),
+  )
+  const has = (genre: GenreId) => options.some((o) => o.genre === genre)
+  let state = run.rngState
+  if (
+    n === '道しるべ' &&
+    weakness &&
+    ctx.index.availableGenres.includes(weakness) &&
+    !has(weakness)
+  ) {
+    const i = options.findIndex((o) => !favorites.includes(o.genre))
+    const [option, next] = replacedOption(state, weakness, 0, save, run, battle, ctx)
+    options[Math.max(i, 0)] = option
+    return [options, next]
+  }
+  if (n === '得意呼び' || n === '道しるべ')
+    return applyFavoriteCall(state, save, run, battle, 1, extra, ctx, amt || 1)
+  const existing = options.map((o, i) => ({ o, i })).filter((x) => favorites.includes(x.o.genre))
+  const targets = options.flatMap((o, i) =>
+    o.genre === weakness || favorites.includes(o.genre) ? [] : [i],
+  )
+  const missing = favorites.filter((g) => !has(g))
+  const count = Math.min(amt, targets.length, missing.length)
+  for (let j = 0; j < count; j++) {
+    const i = at(targets, j),
+      genre = at(missing, j)
+    if (n === '小さな扉') options[i] = { genre, stars: ctx.balance.allyRules.lowStar }
+    else {
+      const [option, next] = replacedOption(state, genre, extra, save, run, battle, ctx)
+      options[i] = option
+      state = next
+    }
+  }
+  let changed = count
+  if (n === '小さな扉') {
+    const stars = ctx.balance.allyRules.lowStar
+    for (const { o, i } of existing) {
+      if (changed >= amt) break
+      if (o.stars !== undefined && o.stars <= stars) continue
+      options[i] = { genre: o.genre, stars }
+      changed++
+    }
+  } else {
+    const lowest = existing
+      .filter((x) => (x.o.stars ?? 1) < MAX_STARS)
+      .sort((a, b) => (a.o.stars ?? 1) - (b.o.stars ?? 1))[0]
+    if (lowest) {
+      const { o, i } = lowest
+      const [stars, next] = optionStars(state, o, save, run, battle, ctx)
+      state = next
+      options[i] = { genre: o.genre, stars: boostedStars(o.genre, stars, extra, save, run, ctx) }
+      changed++
+    }
+  }
+  return changed ? [options, state] : null
+}
+
+type SkillPreview = {
+  readonly members?: RunState['members']
+  readonly spellCooldowns?: RunState['spellCooldowns']
+  readonly spellCuts?: RunState['spellCuts']
+  readonly options?: BattleState['genreOptions']
+  readonly rngState?: RngState
+}
+
+export function skillPreview(save: Save, id: string, ctx: GameContext): SkillPreview | null {
+  const run = save.run,
+    battle = run?.battle
+  const info = companionInfo(save, id, ctx)
+  if (!run || !battle || !info?.art) return null
+  const skill = info.monster.skill
+  if (supportGroup(skill)) return supportPlan(save, run, battle, id, info.art, info.evolved, ctx)
+  if (skill === 'favoriteCall' || skill === 'favoriteStar' || skill === 'openBook') {
+    if (battle.phase !== 'selectGenre') return null
+    const plan = artOptions(save, run, battle, info.art, ctx)
+    return plan ? { options: plan[0], rngState: plan[1] } : null
+  }
+  return null
 }

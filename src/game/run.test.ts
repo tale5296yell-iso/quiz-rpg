@@ -138,7 +138,7 @@ describe('ステージの開始と顔ぶれ（M19 の D9・D10）', () => {
   it('仲間がいれば、つれていく子が全快・スキルは要る正解の数から・いそ の スキルは すぐ使える', () => {
     const save = start(veteran())
     const run = runOf(save)
-    expect(run.members).toEqual([{ id: KINOKON, hp: NORMAL_LV1, cooldown: 4 }])
+    expect(run.members).toEqual([{ id: KINOKON, hp: NORMAL_LV1, cooldown: 3 }])
     expect(run).toMatchObject({ spellCooldowns: {}, skillUses: 0, readyIdle: 0, combo: 0 })
     expect(save.progress.party).toEqual([KINOKON])
     expect(save.progress.lastAreaId).toBe('forest')
@@ -289,7 +289,7 @@ describe('知恵比べ（M19 の N8・D9）', () => {
     expect(won.progress.party).toEqual([KINOKON])
     expect(won.tutorial.firstBattleDone).toBe(true)
     const run = runOf(won)
-    expect(run.members).toEqual([{ id: KINOKON, hp: NORMAL_LV1, cooldown: 4 }])
+    expect(run.members).toEqual([{ id: KINOKON, hp: NORMAL_LV1, cooldown: 3 }])
     // 残りの並びに、仲間になった子を出さない
     expect(run.zakoIds.slice(1)).not.toContain(KINOKON)
     const next = act(act(won, { type: 'next' }, ctx), { type: 'advance' }, ctx)
@@ -482,10 +482,10 @@ describe('戦闘（4.4・4.9、M19 の D5・D8）', () => {
     const save = choose(start(veteran(), 3), ctx)
     const genre = battleOf(save).current?.question.genre
     const hit = answerRight(save, ctx)
-    expect(memberOf(hit, KINOKON).cooldown).toBe(4 - (genre === 'tabemono' ? 2 : 1))
+    expect(memberOf(hit, KINOKON).cooldown).toBe(3 - (genre === 'tabemono' ? 2 : 1))
     // まちがえたら進まない
     const missed = answerWrong(choose(start(veteran(), 3), ctx), ctx)
-    expect(memberOf(missed, KINOKON).cooldown).toBe(4)
+    expect(memberOf(missed, KINOKON).cooldown).toBe(3)
   })
 })
 
@@ -501,7 +501,7 @@ describe('仲間の スキル（M19 の D7、docs/monster-roster.md 3章）', ()
       left: 1,
       keepOnMiss: false,
     })
-    expect(memberOf(used, KINOKON).cooldown).toBe(4)
+    expect(memberOf(used, KINOKON).cooldown).toBe(3)
     expect(runOf(used).skillUses).toBe(1)
     // 1ターン1回（クールタイムを戻しても、同じターンには使えない）
     const again = ready(used)
@@ -578,20 +578,20 @@ describe('仲間の スキル（M19 の D7、docs/monster-roster.md 3章）', ()
     expect(battleOf(lost).prepared).toBeNull()
   })
 
-  it('ほしあげ：★ を1つ上に数える。進化（evolveLevel）すると2回の正解まで効く', () => {
+  it('ほしあげ：★ を1つ上に数える。進化（evolveLevel）すると3回の正解まで効く', () => {
     const donguri = 'donguri-forest'
     const used = act(
       ready(start(veteran(0, [donguri]), 4)),
       { type: 'useSkill', companionId: donguri },
       ctx,
     )
-    expect(battleOf(used).prepared).toMatchObject({ kind: 'starUp', power: 1, left: 1 })
+    expect(battleOf(used).prepared).toMatchObject({ kind: 'starUp', power: 1, left: 2 })
     const evolved = act(
       ready(start(veteran(BALANCE.expTable[BALANCE.party.evolveLevel - 1] ?? 0, [donguri]), 4)),
       { type: 'useSkill', companionId: donguri },
       ctx,
     )
-    expect(battleOf(evolved).prepared).toMatchObject({ kind: 'starUp', left: 2 })
+    expect(battleOf(evolved).prepared).toMatchObject({ kind: 'starUp', left: 3 })
   })
 
   it('かばう：次の敵の攻撃を、その子が代わりに受ける', () => {
@@ -761,7 +761,7 @@ describe('ボス戦と敗北（4.10、M19 の N7）', () => {
 
   it('ザコに負けたら、そのステージの頭（全快・気絶から戻る）から', () => {
     const lost = act(fightUntilEnd(start(veteran(), 4), ctx, false), { type: 'restartStage' }, ctx)
-    expect(runOf(lost).members).toEqual([{ id: KINOKON, hp: NORMAL_LV1, cooldown: 4 }])
+    expect(runOf(lost).members).toEqual([{ id: KINOKON, hp: NORMAL_LV1, cooldown: 3 }])
     expect(runOf(lost).battle).toBeNull()
   })
 })

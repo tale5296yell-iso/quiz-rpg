@@ -2,6 +2,10 @@
 // 仲間は1匹ずつ、本人のレベルに応じて攻撃する。ため の枠は1つなので、ため は重ならない。
 
 import type { Save } from '../data/saveSchema.ts'
+import { effectiveArt } from './allyAttack.ts'
+
+export { turnChainBonus } from './allyAttack.ts'
+
 import { at } from './array.ts'
 import type { Balance } from './balance.ts'
 import type { GameContext } from './context.ts'
@@ -180,7 +184,6 @@ export function attackForTurn(save: Save, ctx: GameContext) {
     level: companionLevel(save, id, ctx.balance),
     favorite: ctx.index.monsterById.get(id)?.favorite,
   }))
-  const prepared = save.run?.battle?.prepared ?? null
   const retryBoost = retryBoostActive(save, ctx.balance)
   return (question: { genre: GenreId; stars: number; weakness: boolean; resisted: boolean }) =>
     partyAttack(
@@ -188,7 +191,7 @@ export function attackForTurn(save: Save, ctx: GameContext) {
         stars: question.stars,
         weakness: question.weakness,
         resisted: question.resisted,
-        prepared,
+        prepared: effectiveArt(save, ctx, question.genre, question.stars),
         retryBoost,
         attackers: members.map(({ id, level, favorite }) => ({
           id,

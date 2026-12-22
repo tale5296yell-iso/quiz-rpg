@@ -4,10 +4,12 @@
 // だから、先に見せた ねらいと、実際の攻撃が食い違わない（交代・おこす で顔ぶれが変われば、ねらいも変わる）。
 // ダメージは ゆれ（乱数）があるので、幅で見せる。
 
-import type { BattleState, RunState } from '../data/saveSchema.ts'
+import type { BattleState, RunState, Save } from '../data/saveSchema.ts'
 import type { Monster } from '../data/schema.ts'
+import { guardState } from './allyGuard.ts'
 import { at } from './array.ts'
 import type { Balance } from './balance.ts'
+import type { GameContext } from './context.ts'
 import { damageRange, enemyStats, isChargeTurn, isSweepTurn, sweepBase } from './enemy.ts'
 import { activeMembers } from './party.ts'
 import { nextInt, seedFromText } from './random.ts'
@@ -58,6 +60,8 @@ export function enemyIntent(
   battle: BattleState,
   monster: Monster,
   balance: Balance,
+  save?: Save,
+  ctx?: GameContext,
 ): EnemyIntent {
   const turn = battle.enemyTurns + 1
   if (isChargeTurn(monster, turn, battle.charging, balance)) return { kind: 'charge' }
@@ -67,9 +71,14 @@ export function enemyIntent(
   const attack = enemyStats(monster, battle.difficulty, balance).attack
   const raw = attack * (charged ? balance.bossCharge.multiplier : 1)
   const sweep = isSweepTurn(monster, turn, charged, balance)
-  const { low, high } = damageRange(sweep ? sweepBase(raw, balance) : raw, balance)
+  const range = damageRange(sweep ? sweepBase(raw, balance) : raw, balance)
+  const guard = save && ctx ? guardState(save, battle, sweep, ctx) : null
+  // 解答前は星の守りが効くか未定。下限は誤答での軽減を含め、上限は正解時の量。
+  const onMiss = save && ctx && battle.prepared ? guardState(save, battle, sweep, ctx, true) : guard
+  const low = onMiss?.reduce(range.low) ?? range.low
+  const high = guard?.reduce(range.high) ?? range.high
   const common = { kind: 'attack', sweep, charged, shielded: battle.shield } as const
-  const cover = battle.cover
+  const cover = guard?.skipCover ? null : battle.cover
   const coverer = cover === null ? undefined : active.find((m) => m.id === cover.by)
   if (coverer !== undefined) {
     const times = sweep ? active.length : 1

@@ -4,10 +4,11 @@
 import type { RunState, Save } from '../data/saveSchema.ts'
 import type { Monster } from '../data/schema.ts'
 import { at } from './array.ts'
-import type { Balance, Tiered } from './balance.ts'
+import type { AllyArt, Balance, Tiered } from './balance.ts'
 import type { GameContext } from './context.ts'
 import { levelFromExp } from './progression.ts'
 import { ceilByRate, floorByRate } from './rate.ts'
+import { modernSkills } from './skillRules.ts'
 import {
   type ActiveSkillId,
   type BondStar2Kind,
@@ -83,21 +84,31 @@ export function bondOf(visits: number, balance: Balance): 1 | 2 | 3 {
   return 1
 }
 
-/** 仲よし★2 の効き目の種類（型とランクで決まる。K1・M24 の D3。画面の説明も読む） */
-export function star2Kind(skill: CompanionSkillId, rank: number, balance: Balance): BondStar2Kind {
-  const kind = balance.bond.star2[skill]
-  if (typeof kind === 'string') return kind
-  return at(kind, Math.min(kind.length - 1, Math.max(0, rank - 1)))
+export function allyArt(
+  id: string,
+  evolved: boolean,
+  balance: Balance,
+  family?: CompanionSkillId,
+): AllyArt | null {
+  const pair = balance.allyArts[id]
+  if (!pair || (family !== undefined && pair.family !== family)) return null
+  return evolved ? pair.after : pair.before
 }
 
-/** 仲よし★で最大HP が上がる段の数（★3 で1つ、★2 が maxHp の型は ★2 でも1つ） */
-function bondHpSteps(
+/** 仲よし★2 の効き目の種類（型とランクで決まる。K1・M24 の D3。画面の説明も読む） */
+export function star2Kind(
   skill: CompanionSkillId,
   rank: number,
-  bond: number,
   balance: Balance,
-): number {
-  return (bond >= 3 ? 1 : 0) + (bond >= 2 && star2Kind(skill, rank, balance) === 'maxHp' ? 1 : 0)
+  art: AllyArt | null = null,
+): BondStar2Kind {
+  const kinds = balance.bond.star2[skill]
+  const kind =
+    typeof kinds === 'string' ? kinds : at(kinds, Math.min(kinds.length - 1, Math.max(0, rank - 1)))
+  // 進化で待ちが下限に届いた子と「傘のしずく」は短縮の代わりに最大HPを上げる。
+  if (kind === 'cooldown' && art && (art.ct <= balance.bond.cooldownMin || art.n === '傘のしずく'))
+    return 'maxHp'
+  return kind
 }
 
 /** 仲よし★で短くなった クールタイム（★2 が cooldown の型だけ。下限 cooldownMin。もとが下限より短ければ そのまま） */
@@ -107,8 +118,9 @@ export function bondCooldown(
   rank: number,
   bond: number,
   balance: Balance,
+  art: AllyArt | null = null,
 ): number {
-  if (bond < 2 || star2Kind(skill, rank, balance) !== 'cooldown' || base === 0) return base
+  if (bond < 2 || star2Kind(skill, rank, balance, art) !== 'cooldown' || base === 0) return base
   return Math.max(Math.min(base, balance.bond.cooldownMin), base - balance.bond.cooldownCut)
 }
 
@@ -135,6 +147,8 @@ export function companionLevel(save: Save, id: string, balance: Balance): number
 export type CompanionInfo = {
   readonly id: string
   readonly monster: Monster
+  /** 技の個別設定。旧ステージの途中では従来の型と段を使う */
+  readonly art: AllyArt | null
   readonly level: number
   /** 来た回数と仲よし★（M20 の D4） */
   readonly visits: number
@@ -167,28 +181,35 @@ export function companionInfo(save: Save, id: string, ctx: GameContext): Compani
   const evolved = isEvolved(level, balance)
   const rank = rankOf(id, ctx)
   const tier = skillTier(monster.skill, rank, evolved)
-  const star2 = bond >= 2 ? star2Kind(monster.skill, rank, balance) : null
+  const art = modernSkills(save) ? allyArt(id, evolved, balance, monster.skill) : null
+  const star2 = bond >= 2 ? star2Kind(monster.skill, rank, balance, art) : null
+  const hpSteps = (bond >= 3 ? 1 : 0) + (star2 === 'maxHp' ? 1 : 0)
   const shards = balance.party.skills.shards
-  const expUp = balance.party.skills.expUp
+  const expUp =
+    art?.n === '巣立ち'
+      ? balance.allyRules.fledgling
+      : art?.n === '流れ星'
+        ? balance.allyRules.shootingStar
+        : balance.party.skills.expUp
   return {
     id,
     monster,
+    art,
     level,
     visits,
     bond,
     // ランクの上乗せと仲よし★の上乗せは足す（★3 の ランク2 の子は ＋20%。切り上げ。M24 の D3）
     maxHp: ceilByRate(
       companionMaxHp(monster, level, balance),
-      1 +
-        rankHpBonus(rank, balance) +
-        balance.bond.maxHpRate * bondHpSteps(monster.skill, rank, bond, balance),
+      1 + rankHpBonus(rank, balance) + balance.bond.maxHpRate * hpSteps,
     ),
     cooldown: bondCooldown(
-      skillCooldown(monster.skill, tier, balance),
+      art?.ct ?? skillCooldown(monster.skill, tier, balance),
       monster.skill,
       rank,
       bond,
       balance,
+      art,
     ),
     evolved,
     rank,
@@ -262,24 +283,49 @@ export function partyHpTotals(
 }
 
 /**
- * つれている子の けいけんアップ の倍率（いちばん大きいもの。いなければ 1）。気絶していても効く
+ * 使える倍率を配布先ごとに集める。気絶は問わず、巣立ちの同レベルは顔ぶれの先頭優先。
+ * レベルアップで配布先が変わらないように、全員の加算前に決める。
  */
-export function expRateOf(save: Save, members: readonly Member[], ctx: GameContext): number {
-  let rate = 1
+function expBonuses(save: Save, members: readonly Member[], ctx: GameContext) {
+  let common = 1
+  let fledgling = 1
+  let reserve = 1
+  let youngest: CompanionInfo | null = null
   for (const m of members) {
-    rate = Math.max(rate, companionInfo(save, m.id, ctx)?.expRate ?? 1)
+    const info = companionInfo(save, m.id, ctx)
+    if (!info) continue
+    if (!youngest || info.level < youngest.level) youngest = info
+    if (info.art?.n === '巣立ち') fledgling = Math.max(fledgling, info.expRate)
+    else if (info.art?.n === '流れ星') reserve = Math.max(reserve, info.expRate)
+    else common = Math.max(common, info.expRate)
   }
-  return rate
+  return { common, fledgling, reserve, youngest: youngest?.id }
 }
 
-/** 勝ったときに、つれている子が1匹ずつ もらう経験値（けいけんアップ の倍率を乗せて切り捨て。run.ts の gainExp と同じ） */
-export function victoryExp(
+/** 顔ぶれ全体にかかる経験アップの倍率 */
+export function expRateOf(save: Save, members: readonly Member[], ctx: GameContext): number {
+  return expBonuses(save, members, ctx).common
+}
+
+/**
+ * 経験値の表示と配布で共用。対象に効く最大の倍率を一度だけ掛けて切り捨て、
+ * 控えにはさらに控えの割合を掛けて切り捨てる。full は顔ぶれ共通の経験値。
+ */
+export function victoryRewards(
   save: Save,
   members: readonly Member[],
   amount: number,
   ctx: GameContext,
-): number {
-  return floorByRate(amount, expRateOf(save, members, ctx))
+): { readonly full: number; readonly forId: (id: string) => number } {
+  const { common, fledgling, reserve, youngest } = expBonuses(save, members, ctx)
+  const full = floorByRate(amount, common)
+  const raised = floorByRate(amount, Math.max(common, fledgling))
+  const bench = floorByRate(
+    floorByRate(amount, Math.max(common, reserve)),
+    ctx.balance.party.notTakenExpRate,
+  )
+  const taken = new Set(members.map((m) => m.id))
+  return { full, forId: (id) => (id === youngest ? raised : taken.has(id) ? full : bench) }
 }
 
 /** 勝ったときの見込み：つれている子ごとの経験値と、上がった後の Lv（上がらなければ null）。結果表示の次の札が使う */
@@ -295,8 +341,9 @@ export function victoryGains(
   amount: number,
   ctx: GameContext,
 ): readonly VictoryGain[] {
-  const exp = victoryExp(save, members, amount, ctx)
+  const rewards = victoryRewards(save, members, amount, ctx)
   return members.map((m) => {
+    const exp = rewards.forId(m.id)
     const before = companionLevel(save, m.id, ctx.balance)
     const after = levelFromExp(companionExp(save, m.id) + exp, ctx.balance)
     return { id: m.id, exp, levelTo: after > before ? after : null }

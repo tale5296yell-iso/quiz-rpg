@@ -141,6 +141,7 @@ describe('最大HP・進化・クールタイム（純粋関数）', () => {
     expect(companionInfo(save, FIRST_COMPANION, ctx)).toEqual({
       id: FIRST_COMPANION,
       monster,
+      art: { n: '2倍', ct: 3, turns: 2, amt: 0, extra: 0 },
       level: evolveLevel,
       maxHp: companionMaxHp(monster, evolveLevel, BALANCE),
       cooldown: EVOLVED_DOUBLE,

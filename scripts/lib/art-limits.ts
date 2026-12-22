@@ -33,8 +33,9 @@ export const MAP_TILE_PREFIX = 'world-map-'
  * M24 で 20MB（雪山の村の絵 約2.6MB を足して 約18.6MB。仮。M24 の Q6 で夜に いその確認。見直しの案も夜に出す）。
  * M25 で 30MB（M24 の Q6：森より後のエリアの背景を先に保存から外したので、配る全部と、端末に先に入れる量を分けて見る。
  * 先に入れる量は MAX_PRECACHE_BYTES。エリアを足すたびに見直す数）
+ * M30 で 32MB（神殿の絵を含む）。先に保存する量は従来の上限を維持。
  */
-export const MAX_MEDIA_TOTAL_BYTES = 30_000_000
+export const MAX_MEDIA_TOTAL_BYTES = 32_000_000
 
 /**
  * Service Worker が先に保存する量（sw.js の一覧のファイルの合計。JS・CSS・書体・絵。バイト）の上限（M25 の D5）。

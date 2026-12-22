@@ -144,6 +144,19 @@ const visuals: Readonly<Record<string, EnemyVisual>> = {
   kazandon: { style: 'flame', x: 0.6, y: 0.24 }, // 背中の火口
   gouen: { style: 'punch', x: 0.25, y: 0.3 }, // 溶岩のグローブ
   honoodori: { style: 'flame', x: 0.23, y: 0.61 }, // 小さな翼
+  // 海の底の神殿
+  chinana: { style: 'aqua', x: 0.82, y: 0.19 }, // 口
+  otoshigon: { style: 'light', x: 0.36, y: 0.1 }, // サンゴの冠
+  eimon: { style: 'wind', x: 0.73, y: 0.32 }, // ひれ
+  ammonan: { style: 'ram', x: 0.35, y: 0.32 }, // 巻き貝
+  kaigaraika: { style: 'aqua', x: 0.71, y: 0.65 }, // 舵輪
+  kadoban: { style: 'ram', x: 0.38, y: 0.15 }, // かぶと
+  kabutozame: { style: 'ram', x: 0.8, y: 0.34 }, // かぶと
+  ryugu: { style: 'aqua', x: 0.79, y: 0.17 }, // 口
+  shachigane: { style: 'ram', x: 0.84, y: 0.4 }, // 金の額当て
+  tamategame: { style: 'aqua', x: 0.84, y: 0.4 }, // 口
+  hikariruka: { style: 'light', x: 0.62, y: 0.12 }, // 額の星
+
   // 修行（全章共通）
   training1: { style: 'ram', x: 0.42, y: 0.22 }, // 金の卵の殻
   training2: { style: 'wind', x: 0.33, y: 0.48 }, // 広げた両翼

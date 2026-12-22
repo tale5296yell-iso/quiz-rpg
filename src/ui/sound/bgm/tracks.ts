@@ -19,6 +19,7 @@ export const TRACK_IDS = [
   'observatory',
   'library',
   'volcano',
+  'seatemple',
   'battle',
   'boss',
   'clear',
@@ -661,6 +662,52 @@ const VOLCANO: TrackDef = {
   ],
 }
 
+// 海の底の神殿。ハープのうねりの上で、笛が途切れるたびに遠くからチェレスタが答える。
+const TEMPLE_PROG = 'Dm | C | G | Dm | Bb | F | Gm | A | Dm | Am | G | C | Bb | Gm | A | A'
+const SEATEMPLE: TrackDef = {
+  bpm: 100,
+  stepsPerBar: S,
+  bars: 16,
+  parts: [
+    {
+      inst: 'flute',
+      gain: 0.34,
+      notes: joinParts(
+        '. A4 D5 - - E5 F5 -',
+        'E5 - - G4 C5 - - -',
+        'B4 - A4 - G4 - . .',
+        '. . . . . . . .',
+        '. F4 Bb4 - - C5 D5 -',
+        'C5 - - A4 F4 - - -',
+        '. G4 Bb4 D5 A4 - G4 -',
+        '. . . . . . . .',
+        'F5 - E5 D5 A4 - . .',
+        'C5 - - B4 A4 - - -',
+        'D5 - - G4 B4 - D5 -',
+        '. . . . . . . .',
+        'F5 - D5 - Bb4 - . .',
+        'D5 - - C5 Bb4 - G4 -',
+        'A4 - E5 - C#5 - - -',
+        '. . . . . . . .',
+      ),
+    },
+    {
+      inst: 'celesta',
+      gain: 0.23,
+      notes: joinParts(
+        ...[
+          'A5 - F5 E5 D5 - . .',
+          'E5 - C#5 - A4 - . .',
+          'G5 - E5 D5 C5 - . .',
+          'E5 - C#5 - . A4 C#5 -',
+        ].flatMap((answer) => ['. . . . . . . .', '. . . . . . . .', '. . . . . . . .', answer]),
+      ),
+    },
+    { inst: 'harp', gain: 0.24, notes: chordPart(TEMPLE_PROG, S, '1 5 10 . 8 5 10 12', 3) },
+    { inst: 'strings', gain: 0.085, notes: chordPart(TEMPLE_PROG, S, 'chord - - - - - - .', 3) },
+  ],
+}
+
 // ---- 戦闘：ザコとの戦い（ホ短調。速い刻みと金管の旋律。全エリアで共通。M11 でユーザーの指示で道中の曲と分けた） ----
 const BATTLE_PROG = 'Em | C | D | Em | Em | C | Am | B | C | D | Bm | Em | Am | C | D | B'
 const BATTLE: TrackDef = {
@@ -1145,6 +1192,7 @@ export const TRACKS: Readonly<Record<TrackId, TrackDef>> = {
   observatory: OBSERVATORY,
   library: LIBRARY,
   volcano: VOLCANO,
+  seatemple: SEATEMPLE,
   battle: BATTLE,
   boss: BOSS,
   clear: CLEAR,
@@ -1166,6 +1214,7 @@ export const AREA_TRACKS: Readonly<Record<string, TrackId>> = {
   observatory: 'observatory',
   library: 'library',
   volcano: 'volcano',
+  seatemple: 'seatemple',
 }
 
 /** 次に要りそうな曲（先に書き出しておく。D1）。エリアに入ると 3 秒で戦闘の曲に変わるので、地図で両方を作っておく */
@@ -1183,6 +1232,7 @@ export const NEXT_TRACKS: Readonly<Record<TrackId, readonly TrackId[]>> = {
     'observatory',
     'library',
     'volcano',
+    'seatemple',
     'battle',
   ],
   forest: ['battle', 'boss'],
@@ -1195,6 +1245,7 @@ export const NEXT_TRACKS: Readonly<Record<TrackId, readonly TrackId[]>> = {
   observatory: ['battle', 'boss'],
   library: ['battle', 'boss'],
   volcano: ['battle', 'boss'],
+  seatemple: ['battle', 'boss'],
   // ステージクリアの短い曲も、戦いの間に作っておく（画面が出たときに頭から鳴らすため）
   battle: ['boss', 'stageClear'],
   boss: ['clear'],

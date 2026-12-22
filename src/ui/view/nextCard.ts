@@ -1,5 +1,5 @@
 // 結果表示・決着の後の「次の札」（M19、いその案 2026-12-11）。
-// メッセージの窓の高さは ほかの場面とそろえ、4択の段に1枚の大きな札を出して、押した後に起きることを先に見せる。
+// とどめの後に1枚の札を出す。道中の勝利では報酬をまとめて解説の窓を広げる。
 // 形は「対決の一列」（デザイナー役のA案。いその決定 2026-12-11）：
 //   上段＝見出し（中央）、中段＝左の大きな絵 → 中央の札（矢印・勝ち！）→ 右（狙われる仲間・仲間・進み具合）、
 //   下段＝左に一言（ボスまでの残り）、右に「次へ ▼」。
@@ -46,8 +46,8 @@ export type NextCardView = {
   readonly bare: boolean
   /** ザコへの とどめで、この戦闘で集めた ほしのかけら（D2。0 なら null） */
   readonly shards: number | null
-  /** 下段の左の一言の前の絵（ザコへの とどめで、ボスに向かうなら王冠、ステージクリアに向かうなら旗。UI レビュー 2026-12-12） */
-  readonly footIcon: 'flag' | 'crown' | null
+  /** ボスまでの残りや「次はボス！」に付く王冠 */
+  readonly footIcon: 'crown' | null
 }
 
 export type NextCardInput = {
@@ -102,9 +102,11 @@ function fullCard(input: NextCardInput): NextCardView | null {
 
   if (input.phase === 'result' && input.tutorialLeft !== null) return tutorialCard(input, label)
   // ザコへの とどめ（いその案 2026-12-11）：仲間の顔を真ん中に、顔の下に経験値と上がった Lv。
-  // 倒した後のまとめは出さず、この札から次の場面へ進む。左下にステージの残り
+  // 倒した後のまとめは出さず、この札から次の場面へ進む。最終ステージではボスまでの案内だけを残す。
   if (input.phase === 'result' && input.defeated && input.zakoWin !== null) {
-    const foot = roadTag({ ...input, bossNext: false, left: input.zakoWin.left })
+    const foot = input.lastStage
+      ? roadTag({ ...input, bossNext: false, left: input.zakoWin.left })
+      : null
     return {
       tone: 'win',
       lead: 'enemy',
@@ -117,7 +119,7 @@ function fullCard(input: NextCardInput): NextCardView | null {
       label,
       ...BASE,
       shards: input.zakoWin.shards > 0 ? input.zakoWin.shards : null,
-      footIcon: foot === null ? null : input.lastStage ? 'crown' : 'flag',
+      footIcon: foot === null ? null : 'crown',
     }
   }
   // ぬしへの とどめは、札ではなく、勝った瞬間の画面（BossWin.tsx）で見せる

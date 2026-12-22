@@ -1,0 +1,167 @@
+import type { Cue } from './timeline.ts'
+
+// 敵の通常攻撃・ためた攻撃の見た目。仲間になったときの attackStyle や、ぬしの全体技とは分ける。
+export type EnemyStyle =
+  | 'punch'
+  | 'hammer'
+  | 'claw'
+  | 'ram'
+  | 'flame'
+  | 'aqua'
+  | 'bolt'
+  | 'wind'
+  | 'leaf'
+  | 'light'
+
+type EnemyVisual = {
+  readonly style: EnemyStyle
+  readonly x: number
+  readonly y: number
+}
+
+// baseId ごとに、立ち絵の左上を (0, 0)、右下を (1, 1) とした位置。絵の形は変えない。
+const visuals: Readonly<Record<string, EnemyVisual>> = {
+  // 1章
+  kinokon: { style: 'leaf', x: 0.5, y: 0.28 }, // 赤い傘の縁
+  mokomoko: { style: 'ram', x: 0.5, y: 0.59 }, // ふわふわの胸
+  piyokoro: { style: 'wind', x: 0.25, y: 0.55 }, // 開いた両翼
+  hanapyon: { style: 'leaf', x: 0.51, y: 0.33 }, // 頭の花
+  maimain: { style: 'aqua', x: 0.73, y: 0.59 }, // 渦巻く殻
+  bunbun: { style: 'claw', x: 0.21, y: 0.26 }, // 羽の先
+  donguri: { style: 'ram', x: 0.57, y: 0.63 }, // 丸い実
+  nossori: { style: 'ram', x: 0.39, y: 0.39 }, // 甲羅の前側
+  fukuron: { style: 'wind', x: 0.54, y: 0.6 }, // 胸の前の翼
+  kumagon: { style: 'claw', x: 0.13, y: 0.35 }, // 前足の爪
+  yotsuban: { style: 'leaf', x: 0.56, y: 0.26 }, // 四つ葉の先
+  // 2章
+  hitoden: { style: 'light', x: 0.52, y: 0.54 }, // 星形の中心
+  yadorin: { style: 'ram', x: 0.31, y: 0.37 }, // 巻き貝
+  fugutto: { style: 'aqua', x: 0.7, y: 0.49 }, // すぼめた口
+  kasakurage: { style: 'bolt', x: 0.46, y: 0.87 }, // 触手の先
+  pukapuka: { style: 'aqua', x: 0.57, y: 0.57 }, // 胸の貝殻
+  amefura: { style: 'aqua', x: 0.7, y: 0.1 }, // 頭上の雲
+  hasamin: { style: 'claw', x: 0.14, y: 0.28 }, // 赤いはさみ
+  yorupata: { style: 'wind', x: 0.48, y: 0.65 }, // 両翼の間
+  chouchin: { style: 'bolt', x: 0.87, y: 0.22 }, // 頭の明かり
+  oodakon: { style: 'aqua', x: 0.46, y: 0.68 }, // 片方のひれ
+  shinjun: { style: 'light', x: 0.5, y: 0.66 }, // 真珠の表面
+  // 3章
+  togepon: { style: 'leaf', x: 0.57, y: 0.08 }, // 頭の花
+  sunapyon: { style: 'wind', x: 0.41, y: 0.71 }, // 長い後ろ足
+  korogashi: { style: 'hammer', x: 0.69, y: 0.67 }, // 砂の玉
+  nagamimi: { style: 'wind', x: 0.18, y: 0.21 }, // 大きな耳
+  makimaki: { style: 'light', x: 0.52, y: 0.3 }, // 包帯の隙間
+  kobukobu: { style: 'ram', x: 0.56, y: 0.67 }, // 肩
+  tsubotto: { style: 'flame', x: 0.52, y: 0.28 }, // ふたの隙間
+  sasorin: { style: 'claw', x: 0.48, y: 0.13 }, // 反った尾
+  sekizou: { style: 'ram', x: 0.48, y: 0.63 }, // 石の胸
+  shishiou: { style: 'claw', x: 0.83, y: 0.63 }, // 前に出た爪
+  kirariza: { style: 'light', x: 0.49, y: 0.5 }, // 背中の宝石
+  // 4章
+  cheris: { style: 'leaf', x: 0.56, y: 0.46 }, // サクランボの葉
+  mikankoro: { style: 'ram', x: 0.64, y: 0.46 }, // ミカンの甲羅
+  momonja: { style: 'wind', x: 0.19, y: 0.44 }, // 左右の葉
+  yashizaru: { style: 'hammer', x: 0.22, y: 0.68 }, // 手のヤシ殻
+  paihari: { style: 'ram', x: 0.33, y: 0.37 }, // とげのある背中
+  oumun: { style: 'wind', x: 0.82, y: 0.39 }, // 広げた羽
+  suikame: { style: 'aqua', x: 0.16, y: 0.51 }, // 口元
+  doribu: { style: 'ram', x: 0.11, y: 0.54 }, // 鼻先
+  goringo: { style: 'punch', x: 0.75, y: 0.66 }, // 空いた拳
+  kabaron: { style: 'ram', x: 0.31, y: 0.25 }, // 額の角
+  hanadori: { style: 'light', x: 0.53, y: 0.14 }, // 花の冠
+  // 5章
+  yukikko: { style: 'hammer', x: 0.25, y: 0.76 }, // 雪玉
+  minotanu: { style: 'leaf', x: 0.47, y: 0.66 }, // みのの裾
+  yuzaru: { style: 'aqua', x: 0.72, y: 0.67 }, // かごの周り
+  fuyubane: { style: 'wind', x: 0.75, y: 0.5 }, // 白い両翼
+  yamaneru: { style: 'hammer', x: 0.25, y: 0.62 }, // 抱えた実
+  tsunoshika: { style: 'light', x: 0.75, y: 0.1 }, // 角の氷
+  sorikuzuri: { style: 'ram', x: 0.27, y: 0.62 }, // ベルトの前側
+  mochiyaku: { style: 'ram', x: 0.29, y: 0.25 }, // 太い角
+  yukihyon: { style: 'claw', x: 0.81, y: 0.87 }, // 前足
+  yukiosa: { style: 'flame', x: 0.12, y: 0.56 }, // 杖の灯り
+  ginmimi: { style: 'light', x: 0.39, y: 0.1 }, // 耳の先
+  // 6章
+  watapaka: { style: 'ram', x: 0.43, y: 0.63 }, // 丸い胸
+  konmen: { style: 'flame', x: 0.58, y: 0.16 }, // キツネのお面
+  yoyon: { style: 'aqua', x: 0.9, y: 0.65 }, // 水ヨーヨー
+  sukuio: { style: 'aqua', x: 0.09, y: 0.23 }, // 手のポイ
+  happinu: { style: 'wind', x: 0.21, y: 0.13 }, // うちわ
+  hanabiguma: { style: 'flame', x: 0.65, y: 0.16 }, // 花火の筒
+  fuezuru: { style: 'wind', x: 0.08, y: 0.35 }, // 笛の先
+  shishimee: { style: 'ram', x: 0.35, y: 0.13 }, // 頭のしし
+  wasshoi: { style: 'ram', x: 0.28, y: 0.48 }, // 肩
+  mikeondo: { style: 'light', x: 0.78, y: 0.35 }, // 扇子の縁
+  kingyon: { style: 'aqua', x: 0.82, y: 0.64 }, // 体を包む水の玉
+  // 7章
+  spanabi: { style: 'hammer', x: 0.85, y: 0.21 }, // スパナの先
+  karakurinu: { style: 'claw', x: 0.3, y: 0.33 }, // 口元
+  torokkapi: { style: 'ram', x: 0.19, y: 0.63 }, // トロッコの前面
+  nejichu: { style: 'ram', x: 0.65, y: 0.42 }, // 肩の大きなナット
+  hamugia: { style: 'bolt', x: 0.74, y: 0.9 }, // 回し車の歯
+  horimogu: { style: 'hammer', x: 0.12, y: 0.23 }, // つるはしの先
+  kurekirin: { style: 'hammer', x: 0.2, y: 0.78 }, // つり下げた木箱
+  joukisai: { style: 'ram', x: 0.15, y: 0.48 }, // 鉄の角
+  tetsugyu: { style: 'ram', x: 0.45, y: 0.47 }, // 鉄板の肩
+  takumin: { style: 'hammer', x: 0.84, y: 0.17 }, // ハンマーの頭
+  orugori: { style: 'light', x: 0.39, y: 0.55 }, // 金色の胸
+  // 8章
+  tsukimin: { style: 'light', x: 0.29, y: 0.77 }, // 三日月の模様
+  namakeboshi: { style: 'ram', x: 0.43, y: 0.73 }, // ぶら下がった胴
+  miastar: { style: 'light', x: 0.32, y: 0.06 }, // ゴーグル
+  tsukiboe: { style: 'wind', x: 0.09, y: 0.23 }, // 開いた口
+  yumebaku: { style: 'light', x: 0.48, y: 0.57 }, // 星空模様の肩
+  ringupen: { style: 'aqua', x: 0.5, y: 0.65 }, // 金色の輪
+  hoshiuma: { style: 'hammer', x: 0.91, y: 0.6 }, // 持ち上げた前足
+  hoshikujaku: { style: 'light', x: 0.46, y: 0.24 }, // 広げた飾り羽
+  tsukinowa: { style: 'claw', x: 0.2, y: 0.67 }, // 大きな前足
+  tenmon: { style: 'light', x: 0.58, y: 0.09 }, // 角の上の星
+  nagarerisu: { style: 'light', x: 0.18, y: 0.24 }, // しっぽの先
+  // 9章
+  shiorin: { style: 'light', x: 0.5, y: 0.65 }, // 手のランプ
+  pendori: { style: 'claw', x: 0.09, y: 0.04 }, // 金のペン先
+  jishoreon: { style: 'ram', x: 0.38, y: 0.28 }, // 背中の辞書
+  yomimi: { style: 'light', x: 0.39, y: 0.35 }, // 丸い眼鏡
+  nazofin: { style: 'light', x: 0.28, y: 0.89 }, // 前足の下の本
+  houkin: { style: 'wind', x: 0.82, y: 0.88 }, // ほうきの穂先
+  mojikui: { style: 'hammer', x: 0.87, y: 0.41 }, // 長い舌の先
+  runkusu: { style: 'light', x: 0.41, y: 0.38 }, // 背中の魔法陣
+  zousho: { style: 'ram', x: 0.4, y: 0.5 }, // 厚い肩
+  shokan: { style: 'light', x: 0.25, y: 0.38 }, // 開いた本の中央
+  lumifere: { style: 'light', x: 0.74, y: 0.29 }, // 体の青い模様
+  // 10章
+  hiimori: { style: 'flame', x: 0.24, y: 0.21 }, // しっぽの火
+  hinotoge: { style: 'claw', x: 0.41, y: 0.13 }, // 背中の針
+  kurozuno: { style: 'ram', x: 0.49, y: 0.13 }, // 黒い角
+  gotsutokage: { style: 'ram', x: 0.48, y: 0.45 }, // 岩のよろい
+  hibayabusa: { style: 'wind', x: 0.51, y: 0.53 }, // 大きく広げた翼
+  yoroiwani: { style: 'punch', x: 0.62, y: 0.55 }, // 組んだ腕
+  hinokiba: { style: 'flame', x: 0.94, y: 0.09 }, // 上を向いた口
+  magutora: { style: 'claw', x: 0.6, y: 0.93 }, // 前に出した爪
+  kazandon: { style: 'flame', x: 0.6, y: 0.24 }, // 背中の火口
+  gouen: { style: 'punch', x: 0.25, y: 0.3 }, // 溶岩のグローブ
+  honoodori: { style: 'flame', x: 0.23, y: 0.61 }, // 小さな翼
+  // 修行（全章共通）
+  training1: { style: 'ram', x: 0.42, y: 0.22 }, // 金の卵の殻
+  training2: { style: 'wind', x: 0.33, y: 0.48 }, // 広げた両翼
+  training3: { style: 'light', x: 0.4, y: 0.55 }, // 胸のメダル
+}
+
+// 絵のないテスト用の敵も中央からの打撃で表示する。
+const fallback: EnemyVisual = { style: 'hammer', x: 0.5, y: 0.5 }
+
+export function enemyVisual(baseId: string): EnemyVisual {
+  const visual = Object.hasOwn(visuals, baseId) ? visuals[baseId] : undefined
+  return visual ?? fallback
+}
+
+// ぬしの全体技・たてで防いだときは、従来の専用演出だけにする。
+export function enemyStrike(
+  cue: Pick<Cue, 'kind' | 'effect' | 'targets' | 'targetAmounts' | 'amount'> | null,
+) {
+  if (cue?.kind !== 'enemyAttack' && cue?.kind !== 'enemyStrong') return null
+  const target = cue.targets[0]
+  if (cue.effect !== 'memberHit' || !target || (cue.targetAmounts[0] ?? cue.amount ?? 0) <= 0)
+    return null
+  return { target, strong: cue.kind === 'enemyStrong' }
+}

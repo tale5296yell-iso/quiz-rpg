@@ -88,7 +88,7 @@ describe('nextCard（結果表示・決着の後の次の札）', () => {
     expect(card?.title).toContain('{気絶|きぜつ}')
   })
 
-  it('ザコへの とどめは、仲間ごとの経験値と上がる Lv、左下にステージの残り', () => {
+  it('ザコへの とどめは、仲間ごとの経験値と上がる Lv、最終ステージではボスまでの残り', () => {
     const gains = [
       { id: 'a', exp: 9, levelTo: null, attack: null },
       { id: 'b', exp: 9, levelTo: 4, attack: { was: '1.17', rate: '1.26' } },
@@ -105,13 +105,25 @@ describe('nextCard（結果表示・決着の後の次の札）', () => {
     ).toContain('{珍|めずら}しい')
   })
 
-  it('下段の絵：ボスに向かうなら王冠、ステージクリアに向かうなら旗（UI レビュー 2026-12-12）', () => {
-    const zakoWin = { gains: [], left: 1, shards: 0 }
-    expect(nextCard({ ...base, defeated: true, zakoWin })?.footIcon).toBe(
-      base.lastStage ? 'crown' : 'flag',
-    )
-    expect(nextCard({ ...base, defeated: true, lastStage: true, zakoWin })?.footIcon).toBe('crown')
-    expect(nextCard({ ...base, defeated: true, lastStage: false, zakoWin })?.footIcon).toBe('flag')
+  it('通常ステージではとどめの札に残りの匹数や旗を出さず、報酬と次へを残す', () => {
+    for (const left of [3, 1, 0]) {
+      const zakoWin = { gains: [], left, shards: 3 }
+      expect(nextCard({ ...base, defeated: true, lastStage: false, zakoWin })).toMatchObject({
+        row: { kind: 'gain' },
+        foot: null,
+        footIcon: null,
+        shards: 3,
+        label: '{次|つぎ}へ',
+        bare: false,
+      })
+    }
+  })
+
+  it('最終ステージはボスまでの案内に王冠を残す', () => {
+    for (const left of [1, 0]) {
+      const zakoWin = { gains: [], left, shards: 0 }
+      expect(nextCard({ ...base, defeated: true, zakoWin })?.footIcon).toBe('crown')
+    }
     expect(nextCard({ ...base, defeated: false })?.footIcon ?? null).toBeNull()
   })
 

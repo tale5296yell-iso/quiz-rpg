@@ -2,6 +2,8 @@
 // 着弾点を原点とし、敵の高さ約300の舞台で作画。実際の舞台に合わせる処理は BattleMagic。
 import type { attackVisual } from './attackVisual.ts'
 
+import { flyWater, splashWater } from './waterPaint.ts'
+
 type Style = ReturnType<typeof attackVisual>
 type Brush = CanvasRenderingContext2D
 const { sin, cos, PI, min } = Math
@@ -96,20 +98,6 @@ function jewel(c: Brush, ink: Ink) {
   }
 }
 
-function drop(c: Brush, r: number, ink: Ink) {
-  c.beginPath()
-  c.arc(0, 0, r, 0, round)
-  c.fillStyle = blend(c, -r, r, ink[0], ink[1], ink[2])
-  c.fill()
-  c.strokeStyle = ink[2]
-  c.lineWidth = 1.2
-  c.stroke()
-  c.beginPath()
-  c.arc(-0.32 * r, -0.4 * r, 0.24 * r, 0, round)
-  c.fillStyle = 'white'
-  c.fill()
-}
-
 function flame(c: Brush, h: number, w: number, twist: number, ink: Ink) {
   const curl = twist - 0.7 * w
   c.fillStyle = blend(c, -h, 6, `${ink[0]}b0`, ink[1], `${ink[2]}22`)
@@ -142,7 +130,7 @@ function bolt(c: Brush, r: number, phase: number, ink: Ink) {
   }
 }
 
-function seed(c: Brush, style: Style, progress: number, ink: Ink) {
+function seed(c: Brush, style: Exclude<Style, 'water'>, progress: number, ink: Ink) {
   c.rotate(-0.4 + progress * 0.5)
   switch (style) {
     case 'wind':
@@ -154,11 +142,6 @@ function seed(c: Brush, style: Style, progress: number, ink: Ink) {
       c.rotate(PI)
       c.translate(0, 14)
       flame(c, 49, 13, 10 * sin(progress * 5), ink)
-      break
-    case 'water':
-      drop(c, 14, ink)
-      c.translate(-14, 15)
-      drop(c, 6, ink)
       break
     case 'slash':
       c.rotate(-0.4 + progress)
@@ -179,6 +162,7 @@ function seed(c: Brush, style: Style, progress: number, ink: Ink) {
 
 // 軌道を塗らず、技の小さな姿と遅れて消える数粒だけを描く。
 export function fly(c: Brush, style: Style, x: number, y: number, progress: number) {
+  if (style === 'water') return flyWater(c, x, y, progress)
   const ink = colors[style]
   const at = (t: number) => {
     const p = t * t
@@ -204,203 +188,327 @@ export function fly(c: Brush, style: Style, x: number, y: number, progress: numb
   }
 }
 
-function petals(c: Brush, style: 'wind' | 'leaf' | 'water', u: number, ink: Ink) {
-  const water = style === 'water'
-  if (water) {
-    for (const side of [-1, 1]) {
-      c.save()
-      c.scale(side * (0.44 + 0.69 * u), 0.32 + u * 0.76)
-      c.rotate(0.86 - u * 1.32 + 0.28 * side)
-      c.beginPath()
-      c.moveTo(-105, -20)
-      c.bezierCurveTo(-30, 112, 116, -51, 26, -42)
-      c.bezierCurveTo(73, -127, 153, 12, 47, 49)
-      c.quadraticCurveTo(-57, 93, -105, -20)
-      c.fillStyle = blend(c, -74, 60, ink[2], `${ink[1]}a0`, `${ink[0]}44`)
-      c.fill()
-      c.beginPath()
-      c.moveTo(-77, 12)
-      c.bezierCurveTo(-5, 78, 111, -30, 46, -53)
-      c.lineWidth = 4
-      c.strokeStyle = ink[2]
-      c.stroke()
-      c.restore()
-    }
-  } else
-    for (let k = -1; k <= 1; k++) {
-      c.save()
-      c.translate(0, k * 31 - 16 * u)
-      c.rotate(style === 'leaf' ? k * 0.88 : -0.35 + k * 0.12)
-      c.scale(1, 0.28 + 0.045 * k)
-      c.rotate(k * 2 + u * 5)
-      const r = 58 + 78 * u + 10 * k
-      const w = 17
-      for (let j = 0; j < 3; j++) {
-        c.beginPath()
-        c.arc(0, 0, r, -3.6 + j * 0.5, 1.4)
-        c.lineWidth = w * (j === 0 ? 1 : j === 1 ? 0.47 : 0.12)
-        c.strokeStyle = j === 0 ? `${ink[0]}62` : j === 1 ? ink[1] : ink[2]
-        c.stroke()
-      }
-      c.restore()
-    }
-  c.globalCompositeOperation = 'source-over'
-  for (let k = 0; k < (style === 'wind' ? 7 : 15); k++) {
-    const a = k * 2.4 + u * 2.6
-    const r = 26 + u * (78 + 45 * sin(k * 9))
-    c.save()
-    c.translate(cos(a) * r, sin(a) * r * 0.71 - u * 17)
-    c.rotate(a + u * 3)
-    const sz = 0.38 + (k % 4) * 0.12
-    c.scale(sz, sz)
-    if (water) drop(c, 5 + (k % 9), ink)
-    else
-      plume(
-        c,
-        style === 'leaf' && k % 3 === 0 ? ['#d53466', '#ff97bc', '#fffdeb'] : ink,
-        style === 'leaf',
-      )
-    c.restore()
-  }
-}
-
-function blaze(c: Brush, howl: boolean, u: number, life: number, ink: Ink) {
-  c.globalCompositeOperation = 'source-over'
-  for (let j = -4; j <= 4; j++) {
-    c.save()
-    const offset = Math.abs(j)
-    const rise = Math.max(0, u - offset * 0.09)
-    const h = (54 + 110 * rise + 31 * cos(j * 2.4 + u * 5)) * (howl ? 0.68 : 1)
-    c.translate(j * (9 + u * 14), 62 - u * 30 + 16 * sin(j * 4))
-    c.rotate(j * 0.108 + 0.1 * sin(2 * j + u * 6))
-    flame(c, h, (15 + 10 * life) * (j % 2 ? 0.68 : 1), 23 * sin(u * 8 + j), ink)
-    c.globalCompositeOperation = 'lighter'
-    for (let k = 0; k < 3; k++) {
-      const lift = (0.42 + 0.24 * k) * h + 42 * u
-      const x = 19 * sin(j * 11 + k * 4 + u * 7)
-      glow(c, x, -lift, 5 + 4 * life, ink[1])
-      gleam(c, x, -lift, 4 + 3 * life, ink[2])
-    }
-    c.restore()
-  }
-  c.globalCompositeOperation = 'lighter'
-  if (howl) {
-    for (let j = 0; j < 3; j++) {
-      c.save()
-      c.translate(0, 13 - u * 45 - 17 * j)
-      c.rotate(-0.26 + 0.1 * u)
-      c.scale(1, 1.7)
-      crescent(c, 24 + 99 * u + j * 13, 11 * life + 6 - 2 * j, ink)
-      c.restore()
-    }
-  } else {
-    c.rotate(-0.36)
-    crescent(c, 61 + 77 * u, 20, ink)
-  }
-}
-
-function bloom(c: Brush, style: Style, u: number, life: number, ink: Ink) {
-  switch (style) {
-    case 'fire':
-    case 'howl':
-      blaze(c, style === 'howl', u, life, ink)
-      break
-    case 'wind':
-    case 'water':
-    case 'leaf':
-      petals(c, style, u, ink)
-      break
-    case 'slash':
-      for (let i = -1; i < 3; i++) {
-        if (i === 2 && u < 0.26) break
-        c.save()
-        c.rotate(i === 2 ? 0.65 : -0.83)
-        c.translate(0, 22 * i - 28 * u)
-        crescent(c, 62 + 102 * u, i === 2 ? 36 : 24, i === 2 ? colors.light : ink)
-        c.restore()
-      }
-      break
-    case 'spark':
-      for (let k = 0; k < 9; k++) {
-        c.rotate(round / 9)
-        bolt(c, 32 + u * (k % 2 ? 126 : 87), k + 11 * u, ink)
-      }
-      break
-    case 'light':
-      c.rotate(0.21)
-      for (let i = -2; i <= 2; i++) {
-        c.save()
-        const x = i * (19 + 27 * u)
-        const y = (i % 2 ? -43 : 64) * u
-        c.translate(x, y)
-        const h = 65 + 149 * u
-        c.fillStyle = blend(c, -h, 46, `${ink[1]}00`, `${ink[1]}99`, `${ink[2]}00`)
-        c.fillRect(-11, -h, 22, h + 46)
-        c.fillRect(-1.5, -h, 3, h + 46)
-        c.rotate(-0.21)
-        jewel(c, ink)
-        c.restore()
-      }
-      break
-    case 'strike':
-      c.rotate(u * 0.52)
-      for (let i = 0; i < 12; i++) {
-        c.rotate(PI / 6)
-        c.beginPath()
-        c.moveTo(0, -13)
-        c.lineTo(-10, -53)
-        c.lineTo(0, -(i % 2 ? 102 : 160) * u)
-        c.lineTo(10, -53)
-        c.fillStyle = blend(c, -130, 0, `${ink[1]}00`, ink[1], ink[2])
-        c.fill()
-        c.save()
-        c.translate(0, -40 - 81 * u)
-        c.globalCompositeOperation = 'source-over'
-        c.rotate(i + u * 3)
-        c.scale(0.5, life * 0.58)
-        jewel(c, ink)
-        c.restore()
-      }
-      break
-  }
-}
-
-// 閃光、技ごとの主動作、余韻。粒は同じ時刻なら同じ位置に来るよう角度を分散。
-export function burst(c: Brush, style: Style, t: number, final: boolean) {
-  const ink = colors[style]
-  const u = ease(min(1, t * 1.1)),
-    life = 1 - t
+// 着弾の余韻は次の技にかかる。透明度は親の値に掛け、技をまたいで残さない。
+function pool(c: Brush, x: number, y: number, w: number, h: number, col: string, alpha: number) {
   c.save()
-  c.globalCompositeOperation = 'lighter'
-  c.globalAlpha = min(1, life * 1.65)
-  c.save()
-  glow(c, 0, 0, 102 * life + 12, ink[0])
-  glow(c, 0, 0, 66 * life + 8, ink[1])
-  c.beginPath()
-  c.ellipse(0, 0, 30 + u * 110, 22 + u * 72, -0.17, 0, round)
-  c.lineWidth = life * 3 + 0.5
-  c.strokeStyle = `${ink[1]}a0`
-  c.stroke()
-  bloom(c, style, u, life, ink)
+  c.translate(x, y)
+  c.scale(w, h)
+  c.globalAlpha *= alpha
+  glow(c, 0, 0, 1, col)
   c.restore()
-  for (let k = 0; k < (final ? 34 : 21); k++) {
-    const a = k * 2.4,
-      d = 22 + u * (64 + 88 * (0.5 + 0.5 * sin(k * 53)))
-    const x = cos(a) * d,
-      y = sin(a) * d * 0.8 + 42 * t * t - 29 * u
-    if (k % 3 === 0) gleam(c, x, y, (7 + (k % 8)) * life, ink[2])
-    else {
+}
+
+function flash(c: Brush, y: number, col: string, size: number) {
+  pool(c, 0, y, 50 * size, 33 * size, col, 0.85)
+  pool(c, 0, y, 17 * size, 11 * size, '#fffdeb', 0.9)
+  pool(c, 0, y, 102 * size, 2 * size, col, 0.83)
+  pool(c, 0, y, 2 * size, 31 * size, '#ffffff', 0.74)
+}
+
+// 線の両側に同じ道筋の光を重ね、細い芯を残す。画面全体のぼかしは使わない。
+function trace(c: Brush, w: number, col: string) {
+  c.lineWidth = w * 3
+  c.strokeStyle = `${col}32`
+  c.stroke()
+  c.lineWidth = w
+  c.strokeStyle = `${col}c8`
+  c.stroke()
+  c.lineWidth = w * 0.34
+  c.strokeStyle = '#ffffffde'
+  c.stroke()
+}
+
+function ring(
+  c: Brush,
+  y: number,
+  w: number,
+  h: number,
+  angle: number,
+  start: number,
+  length: number,
+  weight: number,
+  col: string,
+) {
+  c.beginPath()
+  c.ellipse(0, y, w, h, angle, start, start + length)
+  trace(c, weight, col)
+}
+
+// 時刻に依存しない散らし方。同じ粒が速さや方向を保ったまま飛ぶ。
+const vary = (i: number) => 0.5 + 0.5 * sin(i * 73.41 + 1.7)
+
+function sparks(c: Brush, count: number, t: number, style: Style, col: string) {
+  const fire = style === 'fire' || style === 'howl'
+  const cut = style === 'slash'
+  for (let i = 0; i < count; i++) {
+    const age = t - 0.15 * vary(i + 32)
+    if (age <= 0) continue
+    const angle = fire
+      ? -PI / 2 + sin(17 * i) * 0.89
+      : cut
+        ? -0.55 + (i % 3 ? 0 : PI) + 0.42 * sin(i * 7)
+        : i * 2.4
+    const d = ease(min(1, age * 1.73)) * (60 + 128 * vary(i * 4))
+    const x = cos(angle) * d + (fire ? 65 * sin(i * 2) : 0)
+    const y = sin(angle) * d + age * age * 76 + (fire ? 43 : cut ? 3 : 19)
+    if (y > 89 || y < -132) continue
+    const length = (3 + vary(i * 3) * 21) * (1 - age)
+    const w = 0.45 + 1.13 * vary(i)
+    c.beginPath()
+    c.moveTo(x, y)
+    c.lineTo(x - cos(angle) * length - w * sin(angle), y - sin(angle) * length + w * cos(angle))
+    c.lineTo(x - cos(angle) * length + w * sin(angle), y - sin(angle) * length - w * cos(angle))
+    c.fillStyle = i % 3 ? col : '#fffbe9'
+    c.fill()
+  }
+}
+
+// 揺れる炎の舌。ひとつの放射グラデーションを引き伸ばし、根元から先へ細くして重ねる。
+function blaze(c: Brush, howl: boolean, t: number, u: number) {
+  const heat = howl ? '#ff210d' : '#ff630a'
+  pool(c, 0, 74, 150, 19, heat, 0.9)
+  pool(c, 0, 25, 138, 81, heat, 0.6)
+  const fire = c.createRadialGradient(0, 0, 0, 0, 0, 1)
+  fire.addColorStop(0, howl ? '#ffae39' : '#ffdb48')
+  fire.addColorStop(0.33, `${heat}cd`)
+  fire.addColorStop(0.65, howl ? '#e10a1a6b' : '#f420076b')
+  fire.addColorStop(1, `${heat}00`)
+  const rise = min(1, 0.18 + t * 5)
+  c.fillStyle = fire
+  for (let i = -8; i <= 8; i++) {
+    const x = (i * 13 + 11 * sin(i * i * 7 + t * 6)) * rise
+    const phase = t * 12 + i * i * 5.9 + i * 1.46
+    const height = rise * (103 - 5 * Math.abs(i) + 34 * sin(phase) + 21 * cos(3.6 * i))
+    for (let j = 0; j < 6; j++) {
+      const q = j / 5
+      const twist = 19 * sin(phase + q * 8) * q
+      c.save()
+      c.translate(x + twist, 47 - height * q - 22 * t + 11 * sin(i * i * 31.6 + t * 8))
+      c.rotate(0.29 * cos(phase + q * 5))
+      c.scale((23 - 13 * q) * (0.7 + 0.42 * vary(i)), 21 + height * 0.13 - 13 * q)
+      c.globalAlpha *= (0.57 + 0.44 * vary(i * 9)) * (1 - 0.44 * q)
+      c.fillRect(-1, -1, 2, 2)
+      c.restore()
+    }
+  }
+  pool(c, 0, 45, 113, 2, '#ffe05a', 0.68)
+  if (howl)
+    for (let j = 0; j < 3; j++) {
+      const radius = (171 - j * 19) * u
+      ring(c, 13, radius, radius * 0.42, -0.18, 0, 3.95, 4 - j, heat)
+    }
+}
+
+function storm(c: Brush, t: number, u: number) {
+  pool(c, 0, 9, 137, 112, '#4925d4', 0.66)
+  pool(c, 0, 63, 123, 11, '#7c73fa', 0.7)
+  // 太い放電から伸びる細い枝は、同じ揺れに追従させる。
+  function fork(x: number, y: number, dx: number, dy: number, seed: number, width: number) {
+    const steps = width > 1 ? 34 : 11
+    const bend = (i: number) =>
+      sin((i / steps) * PI) *
+      (0.041 * sin(seed + i * i * 6.7) +
+        0.084 * sin(seed * 1.4 + i * 0.44) +
+        0.05 * sin(3 * seed + i * 1.51))
+    c.beginPath()
+    c.moveTo(x, y)
+    for (let i = 1; i <= steps; i++) {
+      const q = i / steps
+      const offset = bend(i)
+      c.lineTo(x + dx * q + dy * offset, y + dy * q - dx * offset)
+    }
+    trace(c, width, '#6c82ff')
+    if (width > 2)
+      for (const j of [5, 11, 16, 23, 27]) {
+        const q = j / steps
+        const offset = bend(j)
+        const side = sin(j * 2.1) > 0 ? 1 : -1
+        fork(
+          x + dx * q + dy * offset,
+          y + dy * q - dx * offset,
+          dx * 0.27 + dy * 0.36 * side,
+          dy * 0.27 - dx * 0.36 * side,
+          seed + j,
+          1.07,
+        )
+      }
+  }
+  for (const i of [-1, 0, 1]) {
+    const x = i * 120 + 13 * sin(t * 21 + i)
+    const y = -132 + 36 * Math.abs(i)
+    fork(x, y, -x, 145 - 36 * Math.abs(i), i * 9 + t * 8, i === 0 ? 5.5 : 2.5)
+  }
+  for (let i = 0; i < 6; i++) {
+    const a = 0.24 + i * 0.53
+    fork(0, 12, 122 * u * cos(a), 65 * u * sin(a), i * 17 + t * 7, 0.99)
+  }
+  flash(c, 12, '#95b5ff', 1)
+}
+
+function swirl(c: Brush, leaf: boolean, t: number, u: number) {
+  const tone = leaf ? '#98ec33' : '#36dac8'
+  pool(c, 0, 64, 134, 14, tone, 0.52)
+  pool(c, 0, 3, 126, 88, leaf ? '#3b830c' : '#068fa1', 0.41)
+  for (let i = 0; i < 16; i++) {
+    const y = 52 * sin(i * 3.8) + 19 - 57 * t
+    const radius = (127 - y * 0.41) * u
+    ring(
+      c,
+      y,
+      radius,
+      radius * 0.25,
+      -0.26 + (leaf ? 0.45 * sin(i * 2.7) : 0),
+      i * 5.78 + t * 11,
+      1 + vary(i) * 3,
+      i % 5 === 0 ? 2.3 : 0.62,
+      leaf && i % 3 === 0 ? '#fe81bd' : tone,
+    )
+  }
+  if (leaf) c.globalCompositeOperation = 'source-over'
+  for (let i = 0; i < 36; i++) {
+    const a = i * 2.4 + t * 8
+    const x = (70 + 88 * vary(i)) * u * cos(a)
+    const y = 57 - vary(i * 7) * 83 - t * 108 + 25 * sin(a)
+    if (leaf) {
       c.save()
       c.translate(x, y)
-      c.rotate(a)
-      c.beginPath()
-      c.moveTo(-2, -1.6)
-      c.lineTo((11 + (k % 5) * 5) * life, 0)
-      c.lineTo(-2, 1.6)
-      c.fillStyle = k % 2 ? ink[1] : ink[2]
-      c.fill()
+      c.rotate(i * 4.3 + t * 7)
+      const size = 0.22 + 0.21 * vary(i + 3)
+      c.scale(size, size * (0.22 + Math.abs(sin(i + t * 10))))
+      plume(c, i % 4 === 0 ? ['#b9316a', '#ff85b3', '#fff2ce'] : colors.leaf, true)
       c.restore()
+    } else {
+      c.beginPath()
+      c.moveTo(x, y)
+      c.lineTo(x + 12 * sin(a), y - 2 * cos(a))
+      c.lineWidth = 0.91
+      c.strokeStyle = '#adfff6'
+      c.stroke()
     }
   }
+  c.globalCompositeOperation = 'lighter'
+  flash(c, 9, tone, 0.76)
+}
+
+function slash(c: Brush, t: number) {
+  pool(c, 0, 65, 126, 13, '#4475f2', 0.58)
+  c.save()
+  c.rotate(-0.54)
+  pool(c, 0, 7, 141, 38, '#245cf1', 0.77)
+  for (let i = -1; i <= 1; i++) {
+    const head = ease(min(1, Math.max(0, (t - 0.017 * (i + 1)) * 4)))
+    const tail = Math.max(0, (t - 0.24) * 1.3)
+    const r = (head - tail) * (143 - Math.abs(i) * 15)
+    c.save()
+    c.translate((head + tail - 1) * 145, 14 * i + 19)
+    c.rotate(0.034 * i)
+    crescent(c, r, 15, colors.slash)
+    c.translate(0, 3)
+    crescent(c, r * 0.94, 3, ['#1275f2', '#54dfff', '#bcffff'])
+    c.restore()
+  }
+  c.restore()
+  flash(c, 0, '#68cfff', 0.98)
+}
+
+function strike(c: Brush, t: number, u: number) {
+  pool(c, 0, 29, 138, 79, '#ff7421', 0.5)
+  pool(c, 0, 61, 148, 13, '#ff9e21', 0.7)
+  for (let i = 0; i < 3; i++)
+    ring(c, 47, (163 - 11 * i) * u, (43 - 6 * i) * u, -0.08, i, 5, 2.4 - i * 0.7, '#f7932a')
+  for (let i = 0; i < 28; i++) {
+    const distance = u * (45 + 103 * vary(i))
+    const x = cos(i * 2.4) * distance
+    const y = sin(i * 2.4) * distance * 0.66 + 66 * t * t + 24
+    if (y > 85) continue
+    pool(c, x, y, 33, 22, '#b07637', 0.32)
+    c.save()
+    c.globalCompositeOperation = 'source-over'
+    c.translate(x, y)
+    c.rotate(i + t * 17)
+    const size = 2 + 8 * vary(i * 7) ** 2
+    c.scale(size, size)
+    c.beginPath()
+    c.moveTo(-1, 0.1)
+    c.lineTo(-0.61, -0.89)
+    c.lineTo(0.32, -0.83)
+    c.lineTo(1, 0.29)
+    c.lineTo(-0.43, 0.83)
+    c.closePath()
+    c.fillStyle = blend(c, -1, 0.35, '#ffcc6b', '#a16333', '#482524')
+    c.fill()
+    c.restore()
+  }
+  flash(c, 25, '#ffc352', 1.32)
+}
+
+function shafts(c: Brush, t: number, u: number) {
+  pool(c, 0, 60, 137, 21, '#ffcf70', 0.78)
+  for (let i = -1; i <= 1; i++) {
+    const x = 68 * i * u - 20
+    const y = 65 - 13 * Math.abs(i)
+    pool(c, x, y, 31, 14, '#ffdb8a', 0.91)
+    c.save()
+    c.translate(x, y)
+    c.rotate(0.31)
+    const width = 23 - 9 * t
+    c.fillStyle = blend(c, -213, 0, '#ef9bf200', '#cd89ed67', '#fff4a149')
+    c.fillRect(-width, -213, width * 2, 213)
+    c.beginPath()
+    c.moveTo(0, -218)
+    c.lineTo(0, 0)
+    trace(c, 6, '#e089ff')
+    c.restore()
+  }
+  for (let i = 0; i < 3; i++)
+    ring(c, 53, (114 - i * 12) * u, (26 - i * 3) * u, 0, 0, round, 1.6, '#ffdc84')
+  for (let i = 0; i < 35; i++)
+    gleam(c, 131 * sin(i * 7.2), 63 - 135 * vary(i) - 66 * t, 1 + 7 * vary(i * 3) ** 3, '#fff7b3')
+}
+
+// 発光は着弾付近だけに絞る。標準・高速とも同じ割合で広がり、次の着弾までに薄れる。
+export function burst(c: Brush, style: Style, t: number, final: boolean) {
+  if (t < 0 || t >= 1) return
+  const u = 0.1 + 0.9 * ease(min(1, t * 1.4))
+  const ink = colors[style]
+  c.save()
+  c.globalAlpha *= min(1, (1 - t) * 1.65)
+  pool(c, 0, 5, 212, 146, '#0c102e', style === 'spark' ? 0.75 : 0.48)
+  c.globalCompositeOperation = 'lighter'
+  c.lineJoin = 'round'
+  c.lineCap = 'round'
+  switch (style) {
+    case 'howl':
+    case 'fire':
+      blaze(c, style === 'howl', t, u)
+      break
+    case 'wind':
+    case 'leaf':
+      swirl(c, style === 'leaf', t, u)
+      break
+    case 'slash':
+      slash(c, t)
+      break
+    case 'strike':
+      strike(c, t, u)
+      break
+    case 'water':
+      splashWater(c, t, false)
+      break
+    case 'light':
+      shafts(c, t, u)
+      break
+    case 'spark':
+      storm(c, t, u)
+      break
+  }
+  if (
+    style === 'strike' ||
+    style === 'fire' ||
+    style === 'howl' ||
+    style === 'slash' ||
+    style === 'spark'
+  )
+    sparks(c, final ? 75 : 51, t, style, style === 'slash' ? '#81dcff' : ink[1])
   c.restore()
 }

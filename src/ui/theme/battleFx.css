@@ -42,6 +42,41 @@
 .bfx-flash-blue {
   background: #a6dcff;
 }
+/* 飛ぶ効果は舞台の中だけ。赤い縁は命中の合図として薄く残す。 */
+.bfx-enemy {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  z-index: 3;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* 拳の命中（250ms）で一歩前へ。腕や体の形は変えない。 */
+  .scene:has(.bfx-enemy[data-ready="punch"]) .monster-art[data-pose="lunge"] .monster-art-frame {
+    animation: bfx-step 0.5s 0.05s ease-in-out;
+  }
+  .scene:has(.bfx-enemy[data-ready="punch"]) .monster-art-pic,
+  .scene:has(.bfx-enemy[data-ready="punch"]) .monster-art-arm {
+    animation: none;
+  }
+  .battle:has(.bfx-enemy[data-ready]) .bfx-red {
+    box-shadow: inset 0 0 36px 8px rgb(255 40 20 / 0.28);
+  }
+  .battle:has(.bfx-enemy[data-ready]) .bfx-red-strong {
+    box-shadow: inset 0 0 52px 14px rgb(255 40 20 / 0.46);
+  }
+}
+
+@keyframes bfx-step {
+  16% {
+    transform: translateY(-3px);
+  }
+  40% {
+    transform: translateY(11px);
+  }
+}
+
 .bfx-red {
   position: absolute;
   inset: 0;

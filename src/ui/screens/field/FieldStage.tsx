@@ -76,7 +76,7 @@ export function FieldStage({
     backdrop === null
       ? (box: { width: number; height: number }) =>
           placeArt(box, NO_ART_ASPECT, [vanish, encounter], FIELD_INSETS, FIELD_MARGIN)
-      : (box: { width: number; height: number }) => placeField(box, backdrop)
+      : (box: { width: number; height: number }) => placeField(box, backdrop, scene.landmarks)
   const last = area === undefined || isLastStage(area, stageIndex)
   return (
     <div className={`field-stage ${scene.boss ? 'field-boss' : ''}`} style={FIELD_VARS}>

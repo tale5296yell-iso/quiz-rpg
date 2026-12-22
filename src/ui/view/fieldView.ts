@@ -20,6 +20,8 @@ export type FieldScene = {
   readonly tint: FieldTint
   /** 同じ絵が続いた数（0 から）。1つごとに消失点へ少し寄って、奥へ進んだように見せる */
   readonly step: number
+  /** 道の左の印と出会いの位置（奥へ寄った後の横座標、絵の幅に対する割合） */
+  readonly landmarks: { readonly mark: number; readonly encounter: number } | null
   /** ボスの手前 */
   readonly boss: boolean
 }
@@ -91,7 +93,14 @@ export function fieldSceneFor(
         : 'none'
   const found = name === undefined ? undefined : catalog.backdrops[name]
   const backdrop = found?.kind === 'field' ? found : null
-  return { name: backdrop === null ? null : (name ?? null), backdrop, tint, step, boss }
+  // 黒岩の曲がり角で、左の岩の4本線と右のひびを見比べる。会話から歩き出すときも同じ構図にする。
+  let landmarks: FieldScene['landmarks'] = null
+  if (backdrop && name === 'volcano-field-2' && stageIndex === 2 && nextIndex === 1) {
+    const origin = backdrop.vanish[0]
+    const zoomX = (x: number) => origin + (x - origin) * fieldDepthScale(step)
+    landmarks = { mark: zoomX(0.13), encounter: zoomX(backdrop.encounter[0]) }
+  }
+  return { name: backdrop === null ? null : (name ?? null), backdrop, tint, step, landmarks, boss }
 }
 
 /**
@@ -136,8 +145,22 @@ export function fieldNeedPoints(backdrop: FieldBackdrop): ArtPoint[] {
 }
 
 /** 道の絵を画面に置く */
-export function placeField(box: Size, backdrop: FieldBackdrop): Placement {
-  return placeArt(box, backdrop.aspect, fieldNeedPoints(backdrop), FIELD_INSETS, FIELD_MARGIN)
+export function placeField(
+  box: Size,
+  backdrop: FieldBackdrop,
+  landmarks: FieldScene['landmarks'] = null,
+): Placement {
+  const points = fieldNeedPoints(backdrop)
+  const p = placeArt(box, backdrop.aspect, points, FIELD_INSETS, FIELD_MARGIN)
+  if (landmarks === null || p.left + landmarks.mark * p.width >= FIELD_MARGIN) return p
+  // 印が隠れる分だけ右へずらす。出会いの位置まで隠れるほど細い画面では両方が入るように縮める。
+  const left = Math.min(0, FIELD_MARGIN - landmarks.mark * p.width)
+  // 遭遇時の「！」は中心より右に最大55px。道と奥行きの拡大を含め、右側に88px残す。
+  const right = 88
+  if (left + landmarks.encounter * p.width <= box.width - right) return { ...p, left }
+  points.push([landmarks.mark, backdrop.vanish[1]], [landmarks.encounter, backdrop.encounter[1]])
+  const available = { ...box, width: Math.max(1, box.width - right + FIELD_MARGIN) }
+  return placeArt(available, backdrop.aspect, points, FIELD_INSETS, FIELD_MARGIN)
 }
 
 /** 歩く文の候補の数（進み具合で順に選ぶ。乱数は使わない） */

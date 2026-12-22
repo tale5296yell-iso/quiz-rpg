@@ -1,9 +1,17 @@
 // 1枚絵を画面に置く計算（M10 の D1・D2・D8）。本番の art.json の地図と道で、3つの画面の大きさを確かめる
 
 import { describe, expect, it } from 'vitest'
+import areasJson from '../../data/areas.json'
 import artJson from '../../data/art.json'
-import { ArtCatalogSchema } from '../../data/schema.ts'
-import { FIELD_INSETS, FIELD_MARGIN, fieldNeedPoints, placeField } from './fieldView.ts'
+import { AreasFileSchema, ArtCatalogSchema } from '../../data/schema.ts'
+import {
+  FIELD_INSETS,
+  FIELD_MARGIN,
+  fieldDepthScale,
+  fieldNeedPoints,
+  fieldSceneFor,
+  placeField,
+} from './fieldView.ts'
 import { mapLayout, worldMap } from './mapView.ts'
 import { isPointSafe, placeArt } from './placeView.ts'
 
@@ -48,6 +56,39 @@ describe('本番の地図：タイル4枚・入り口16・道15（M14 の D1・D
     expect(map?.backdrop.spots).toHaveLength(16)
     expect(map?.backdrop.road).toHaveLength(15)
     expect(map === null ? null : mapLayout(catalog, map.backdrop)).not.toBeNull()
+  })
+})
+
+describe('火山の谷・黒岩の曲がり角の会話', () => {
+  const area = AreasFileSchema.parse(areasJson).find((a) => a.id === 'volcano')
+  const scene = fieldSceneFor(area, 2, 1, catalog)
+  it.each([
+    [375, 812],
+    [390, 844],
+    [360, 800],
+    [320, 960],
+  ])('奥へ寄っても4本線とひびが見える（%i×%i）', (width, height) => {
+    const b = scene.backdrop
+    if (!b) throw new Error('火山の道の絵がない')
+    const box = { width, height }
+    const p = placeField(box, b, scene.landmarks)
+    // 原画（742px）の左端の線からひびの右端まで。立ち絵の左側に収める。
+    const x = (px: number) =>
+      p.left + (b.vanish[0] + (px / 742 - b.vanish[0]) * fieldDepthScale(scene.step)) * p.width
+    expect(x(97)).toBeGreaterThanOrEqual(FIELD_MARGIN)
+    expect(x(207)).toBeLessThan(width * 0.3)
+    expect(x(b.encounter[0] * 742)).toBeLessThanOrEqual(width - FIELD_MARGIN + 0.5)
+  })
+
+  it('同じ絵を使う別のステージや別の戦闘前は構図を変えない', () => {
+    expect(fieldSceneFor(area, 1, 1, catalog).landmarks).toBeNull()
+    expect(fieldSceneFor(area, 2, 2, catalog).landmarks).toBeNull()
+  })
+
+  it.each(BOXES)('元々印の見える画面はそのまま（%o）', (box) => {
+    const b = scene.backdrop
+    if (!b) throw new Error('火山の道の絵がない')
+    expect(placeField(box, b, scene.landmarks)).toEqual(placeField(box, b))
   })
 })
 

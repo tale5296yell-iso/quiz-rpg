@@ -15,12 +15,14 @@ import { Bar } from '../../components/Bar.tsx'
 import { GenreIcon, Icon } from '../../components/Icon.tsx'
 import { MonsterArt } from '../../components/MonsterArt.tsx'
 import { Ruby } from '../../components/Ruby.tsx'
+import { enemyStrike } from '../../effects/enemyVisual.ts'
 import type { Cue } from '../../effects/timeline.ts'
 import { backdropUrl } from '../../view/artView.ts'
 import type { BattleView } from '../../view/battleView.ts'
 import type { FieldTint } from '../../view/fieldView.ts'
 import { enemyLook } from '../../view/sceneView.ts'
 import { MonsterFx } from './BattleFx.tsx'
+import { EnemyAttack } from './EnemyAttack.tsx'
 
 type Props = {
   readonly view: BattleView
@@ -80,6 +82,7 @@ export function BattleScene({
   tip,
   corner,
 }: Props) {
+  const strike = enemyStrike(cue)
   const isBoss = view.battle.isBoss
   const look = enemyLook(
     cue,
@@ -235,6 +238,8 @@ export function BattleScene({
           mode={mode}
         />
       </div>
+
+      {strike && <EnemyAttack key={cueIndex} baseId={view.monster.baseId} {...strike} />}
 
       {tip !== null ? (
         <div className="scene-tip">

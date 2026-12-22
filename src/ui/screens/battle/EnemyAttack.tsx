@@ -18,8 +18,8 @@ export function EnemyAttack({ baseId, target, strong }: Props) {
     if (reduced.matches) return
     const c = canvas.getContext('2d')
     if (!c) return
-    canvas.dataset.ready = 'true'
     const visual = enemyVisual(baseId)
+    canvas.dataset.ready = visual.style
     const start = performance.now()
     let frame = 0
     // 絵の上の起点と、実際に攻撃を受ける仲間の札の上端を結ぶ。

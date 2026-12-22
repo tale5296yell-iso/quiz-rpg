@@ -21,6 +21,7 @@ import {
   watchingId,
 } from '../../game/stages.ts'
 import { type CompanionSkillId, type GenreId, PARTY_SIZE_MAX } from '../../game/types.ts'
+import { skillNameOf } from '../../text/allyArts.ts'
 import { say } from '../../text/entry.ts'
 import { GENRE_TEXT } from '../../text/names.ts'
 import { MAP, STAGE } from '../../text/screens.ts'
@@ -273,6 +274,7 @@ export type PartyPick = {
   readonly evolved: boolean
   /** スキルの段（進化した名前の数を選ぶ。M24 の D3） */
   readonly tier: number
+  readonly skillName: string
   readonly picked: boolean
   /** 仲よし★（M20 の D4） */
   readonly bond: 1 | 2 | 3
@@ -337,6 +339,7 @@ export function partyPickView(
     skill: info.monster.skill,
     evolved: info.evolved,
     tier: info.tier,
+    skillName: skillNameOf(info),
     picked: party.includes(info.id),
     bond: info.bond,
     recommended: area.theme.includes(info.monster.favorite),

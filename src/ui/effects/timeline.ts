@@ -12,6 +12,7 @@ import { companionInfo } from '../../game/party.ts'
 import { isFavoriteKnown, isWeaknessKnown } from '../../game/save.ts'
 import { isRareMonster, stageNumber, stageOfRun, trainingFormOf } from '../../game/stages.ts'
 import type { AttackKind, AttackStyle, CompanionSkillId, PreparedKind } from '../../game/types.ts'
+import { skillNameOf } from '../../text/allyArts.ts'
 import { BATTLE, BOSS_SWEEP } from '../../text/battle.ts'
 import { say } from '../../text/entry.ts'
 import { encounterLineOf, FIELD, walkLinesOf } from '../../text/field.ts'
@@ -200,7 +201,7 @@ export function buildTimeline(
   // 仲間の スキルの名前（Lv25 で進化した子は進化した名前。M20 の K9。数は段から。M24 の D3）
   const skillOf = (id: string, skill: CompanionSkillId) => {
     const info = companionInfo(next, id, ctx)
-    return say(companionSkillName(skill, info?.evolved ?? false, info?.tier))
+    return info === null ? say(companionSkillName(skill, false)) : skillNameOf(info)
   }
   if (prev === null || next.events.length === 0) return []
   const run = next.run
@@ -475,6 +476,20 @@ export function buildTimeline(
           }),
           'flash',
         )
+        // 早めた仲間や盾の追加回復を、短縮とは別に見せる。
+        for (const member of values.members) {
+          const hp = after.find((a) => a.id === member.id)?.hp ?? member.hp
+          if (member.hp === 0 || hp <= member.hp) continue
+          const healed = hp - member.hp
+          values.members = values.members.map((v) => (v.id === member.id ? { ...v, hp } : v))
+          push(
+            'heal',
+            say(SKILL_BATTLE.allyHeal, { name: nameOf(member.id), hp: healed }),
+            'heal',
+            healed,
+            { targets: [member.id], targetAmounts: [healed] },
+          )
+        }
         // いろりばた（M24 の D2）・おこす（M28 の D2）：起きた子と HP は、前後の状態から出す（イベントに欄を足さない）
         if (event.skill === 'hearth' || event.skill === 'revive') {
           const revived = values.members.filter(

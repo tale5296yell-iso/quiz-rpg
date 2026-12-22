@@ -339,7 +339,7 @@ export const StageAnswerSchema = z.strictObject({
 })
 export type StageAnswer = z.infer<typeof StageAnswerSchema>
 
-export const RunStateSchema = z.strictObject({
+const RunFields = z.strictObject({
   areaId: nonEmpty,
   /** エリアのステージか、修行か（M21 の D2） */
   mode: z.enum(RUN_MODES),
@@ -367,6 +367,12 @@ export const RunStateSchema = z.strictObject({
   startExp: z.array(z.strictObject({ id: nonEmpty, exp: count })).default([]),
   /** いそ の スキルの残り（答えた回数。ないキーは使える。M19 の D6） */
   spellCooldowns: z.partialRecord(SpellIdSchema, count),
+  /** v10以前に始めたステージ・修行だけに付く印。新しい挑戦には引き継がない */
+  legacySkills: z.literal(true).optional(),
+  /** v11の保存範囲は各0〜4問。いその技を最後に使ってから仲間が短縮した実数だけを残す */
+  spellCuts: z
+    .partialRecord(SpellIdSchema.extract(['iyashi', 'mamorinotate', 'attakasupu']), count.max(4))
+    .optional(),
   /** このステージで仲間の スキルを使った回数（ミッション。M19 の D14） */
   skillUses: count,
   /** 使える仲間のスキルを使わずに過ぎた ジャンル選択の数（光らせる案内。M19 の D12） */
@@ -388,6 +394,10 @@ export const RunStateSchema = z.strictObject({
   battle: BattleStateSchema.nullable(),
   rngState: z.int().min(0).max(0xffffffff),
 })
+export const RunStateSchema = RunFields.refine(
+  (run) => !run.legacySkills || run.spellCuts === undefined,
+  '旧ステージに仲間の短縮累計はありません',
+)
 export type RunState = z.infer<typeof RunStateSchema>
 
 /** ステージの記録（4.15。M13 の D2） */
@@ -430,7 +440,7 @@ export const QuestionStatSchema = z
 export const SaveSchema = z.strictObject({
   /** crypto.randomUUID()（作るのは画面の側。ロジックは引数で受け取る） */
   id: nonEmpty,
-  schemaVersion: z.literal(10),
+  schemaVersion: z.literal(11),
   updatedAt: count,
   profile: z.strictObject({
     name: nonEmpty,

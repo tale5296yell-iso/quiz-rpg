@@ -27,8 +27,8 @@ const SAMPLES = ['v1', 'v2', 'v4', 'v6'].flatMap((version) => {
 })
 
 describe('v6 以前の保存（M19 の N14）', () => {
-  it('今の版は 10。v6 の見本が5個ある', () => {
-    expect(CURRENT_SCHEMA_VERSION).toBe(10)
+  it('今の版は 11。v6 の見本が5個ある', () => {
+    expect(CURRENT_SCHEMA_VERSION).toBe(11)
     expect(SAMPLES.filter((s) => s.version === 'v6')).toHaveLength(5)
   })
 

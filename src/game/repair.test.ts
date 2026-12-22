@@ -151,8 +151,14 @@ describe('repairSave：切り詰め', () => {
   it('仲間の最大HP・要る正解の数が下がったら、その値に切り詰める', () => {
     const save = inBattle()
     const run = runOf(save)
+    const art = BALANCE.allyArts[FIRST_COMPANION]
+    if (!art) throw new Error('キノコンの技がありません')
     const lower = {
       ...BALANCE,
+      allyArts: {
+        ...BALANCE.allyArts,
+        [FIRST_COMPANION]: { ...art, before: { ...art.before, ct: 1 } },
+      },
       party: {
         ...BALANCE.party,
         hpTypes: { ...BALANCE.party.hpTypes, normal: { base: 3, perLevel: 0 } },
@@ -169,7 +175,11 @@ describe('repairSave：切り詰め', () => {
         },
       },
     }
-    const result = repairSave(save, createGameContext(content, lower))
+    const reduced = createGameContext(content, lower)
+    const result = repairSave(save, reduced)
+    const legacy = repairSave({ ...save, run: { ...run, legacySkills: true } }, reduced)
+    expect(legacy.repairs).toEqual(['hpClamped', 'cooldownClamped'])
+    expect(runOf(legacy.save).members).toEqual([{ id: FIRST_COMPANION, hp: 3, cooldown: 1 }])
     expect(result.repairs).toEqual(['hpClamped', 'cooldownClamped'])
     expect(runOf(result.save).members).toEqual([{ id: FIRST_COMPANION, hp: 3, cooldown: 1 }])
     expect(runOf(result.save).battle).toEqual(run.battle)

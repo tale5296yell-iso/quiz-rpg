@@ -32,7 +32,7 @@ const labels = {
 
 export function SpellSheet({ view, mode, boss, glow, returnSpell, onCast, onClose }: Props) {
   const groups = spellGroups(view.spells)
-  // 確認を取り消した時は元の技へ。初回の案内やピンチなら光る技のある分類を開く。
+  // 確認を取り消した時は元の技へ。初回の案内やピンチなら該当する分類だけを開き、技は選択しない。
   const [tab, setTab] = useState(
     () => groups.find((g) => g.skills.some((s) => s.spell === (returnSpell ?? glow)))?.id,
   )
@@ -82,7 +82,7 @@ export function SpellSheet({ view, mode, boss, glow, returnSpell, onCast, onClos
           <button
             type="button"
             key={s.spell}
-            className={`sbtn ${s.castable ? '' : 'sbtn-dim'} ${glow === s.spell && s.castable ? 'q-glow q-glow-green' : ''}`}
+            className={s.castable ? 'sbtn' : 'sbtn sbtn-dim'}
             data-spell={s.spell}
             aria-pressed={chosen === s}
             onClick={() => setPicked(s.spell)}

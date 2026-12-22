@@ -3,6 +3,7 @@
 
 import type { Save } from '../../data/saveSchema.ts'
 import type { Area, Monster } from '../../data/schema.ts'
+import type { AllyArt } from '../../game/balance.ts'
 import type { GameContext } from '../../game/context.ts'
 import {
   bondCooldown,
@@ -14,6 +15,7 @@ import {
 } from '../../game/party.ts'
 import { nextLevelExp } from '../../game/progression.ts'
 import { areaMonsterIds, areaRareIds } from '../../game/stages.ts'
+import { skillNameOf, skillNoteOf } from '../../text/allyArts.ts'
 import { levelAttackRate } from './attackView.ts'
 
 export type CompanionCard = {
@@ -30,6 +32,8 @@ export type CompanionCard = {
   readonly evolved: boolean
   /** スキルの段（説明文の数を選ぶ。M24 の D3） */
   readonly tier: number
+  readonly skillName: string
+  readonly skillNote: string
   /** スキルが使えるまでの正解の数（仲よし・進化で短くなった後の値。連れているだけで効く子は null） */
   readonly skillEvery: number | null
   /** つれていく顔ぶれに入っている */
@@ -69,17 +73,18 @@ export function bondSteps(
   tier: number,
   visits: number,
   ctx: GameContext,
+  art: AllyArt | null = null,
 ): BondStep[] {
   const { bond } = ctx.balance
   const percent = Math.round(bond.maxHpRate * 100)
-  const kind = star2Kind(monster.skill, rank, ctx.balance)
-  const base = skillCooldown(monster.skill, tier, ctx.balance)
+  const kind = star2Kind(monster.skill, rank, ctx.balance, art)
+  const base = art?.ct ?? skillCooldown(monster.skill, tier, ctx.balance)
   const star2: BondEffect =
     kind === 'cooldown'
       ? {
           kind: 'cooldown',
           from: base,
-          to: bondCooldown(base, monster.skill, rank, 2, ctx.balance),
+          to: bondCooldown(base, monster.skill, rank, 2, ctx.balance, art),
         }
       : kind === 'maxHp'
         ? { kind: 'maxHp', percent }
@@ -130,11 +135,13 @@ export function companionsView(save: Save, ctx: GameContext): CompanionsView {
           toNext: next === null ? null : Math.max(0, next - c.exp),
           evolved: info.evolved,
           tier: info.tier,
+          skillName: skillNameOf(info),
+          skillNote: skillNoteOf(info, ctx.balance),
           skillEvery: isPassiveSkill(info.monster.skill) ? null : info.cooldown,
           inParty: save.progress.party.includes(c.id),
           // 仲よしで増えた分（ランクの上乗せは含めない。M24 の D3）
           maxHpBonus: info.maxHp - rankedMaxHp(info.monster, info.level, info.rank, ctx.balance),
-          bondSteps: bondSteps(info.monster, info.rank, info.tier, info.visits, ctx),
+          bondSteps: bondSteps(info.monster, info.rank, info.tier, info.visits, ctx, info.art),
           star3Shards: ctx.balance.bond.star3DuplicateShards,
         },
       ]

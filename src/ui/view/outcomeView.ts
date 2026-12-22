@@ -7,13 +7,14 @@ import type { Area, Monster } from '../../data/schema.ts'
 import type { GameContext } from '../../game/context.ts'
 import { retryBoostNext } from '../../game/damage.ts'
 import { enemyStats } from '../../game/enemy.ts'
-import { defeatExp } from '../../game/growth.ts'
+import { bossLossExp, defeatExp } from '../../game/growth.ts'
 import {
   companionExp,
   companionInfo,
   companionLevel,
   type VictoryGain,
   victoryGains,
+  victoryRewards,
 } from '../../game/party.ts'
 import { levelProgress, nextLevelExp } from '../../game/progression.ts'
 import {
@@ -25,6 +26,7 @@ import {
 } from '../../game/save.ts'
 import { isRareMonster, runHasBoss, stageNumber, zakoLeftInRun } from '../../game/stages.ts'
 import type { GenreId, SpellId } from '../../game/types.ts'
+import { skillNameOf } from '../../text/allyArts.ts'
 import { BATTLE } from '../../text/battle.ts'
 import { say } from '../../text/entry.ts'
 import { OUTCOME } from '../../text/screens.ts'
@@ -39,6 +41,7 @@ export type OutcomeView = {
   readonly isBoss: boolean
   /** つれている仲間が もらった経験値 */
   readonly exp: number
+  readonly expText?: string
   /** このステージで もらった ほしのかけら（クリア・負けの画面に出す。M20 の D2） */
   readonly stageShards: number
   /** 今回のクリアで もらった 金の はね（なければ 0。M21 の D4） */
@@ -56,6 +59,7 @@ export type OutcomeView = {
     readonly evolved: boolean
     /** スキルの段（進化した名前の数を選ぶ。M24 の D3） */
     readonly tier: number
+    readonly artName: string | null
   }[]
   /** 知恵比べに勝って仲間になった子（なければ null。M19 の D9） */
   readonly joined: Monster | null
@@ -141,8 +145,33 @@ export function stageLevelUps(save: Save, ctx: GameContext): readonly LevelUp[] 
         maxHpGain: now.maxHp - was.maxHp,
         evolved: now.evolved && !was.evolved,
         tier: now.tier,
+        artName: now.art ? skillNameOf(now) : null,
       },
     ]
+  })
+}
+
+/**
+ * ステージ合計。巣立ちの対象は戦闘ごとに変わるので、出発時からの実際の増加量を顔の並び順で出す。
+ * 出発時の記録がない古いデータでは元の表示に戻す。
+ */
+export function stageExpText(save: Save, fallback: number): string {
+  const run = save.run
+  const original = say(OUTCOME.exp, { exp: fallback })
+  if (run === null || run.members.length === 0) return original
+  const gains: number[] = []
+  for (const { id } of run.members) {
+    const before = run.startExp.find((c) => c.id === id)
+    if (!before) return original
+    gains.push(companionExp(save, id) - before.exp)
+  }
+  if (gains.some((n) => n <= 0)) return original
+  return formatGains(gains, fallback)
+}
+
+function formatGains(gains: number[], fallback: number): string {
+  return say(OUTCOME.exp, {
+    exp: new Set(gains).size === 1 ? (gains[0] ?? fallback) : gains.join(' / +'),
   })
 }
 
@@ -159,6 +188,28 @@ export function outcomeView(save: Save, ctx: GameContext): OutcomeView | null {
   // レベルアップは連れている子だけ（控えの子も経験値の半分で上がるが、ステージの中では入れ替えられないので出さない。いその指摘 2026-12-12）
   const taken = new Set(run.members.map((m) => m.id))
   const levelUps = eventsOf(events, 'levelUp').filter((e) => taken.has(e.companionId))
+  const commonExp = eventsOf(events, 'expGained').reduce((sum, e) => sum + e.amount, 0)
+  let exp = commonExp
+  let expText: string | undefined
+  // 旧ステージでは移行時に確定した経験値を尊重する。新しい戦闘は配布直前のレベルで
+  // 巣立ちの対象と倍率を決める。加算後のレベルだと進化や最年少の交代で表示がずれる。
+  if (commonExp > 0 && !run.legacySkills && run.members.length > 0) {
+    const companions = save.progress.companions.map((c) => {
+      const up = levelUps.find((e) => e.companionId === c.id)
+      return up ? { ...c, exp: ctx.balance.expTable[up.from - 1] ?? c.exp } : c
+    })
+    const before = { ...save, progress: { ...save.progress, companions } }
+    const amount =
+      battle.phase === 'lost'
+        ? bossLossExp(monster, battle, ctx.balance)
+        : defeatExp(monster, area, ctx.balance)
+    const rewards = victoryRewards(before, run.members, amount, ctx)
+    if (rewards.full === commonExp) {
+      const gains = run.members.map((m) => rewards.forId(m.id))
+      exp = new Set(gains).size === 1 ? (gains[0] ?? commonExp) : commonExp
+      expText = formatGains(gains, commonExp)
+    }
+  }
   const joinedId = eventsOf(events, 'companionJoined')[0]?.companionId
   const enemyMaxHp = enemyStats(monster, battle.difficulty, ctx.balance).hp
   const nameOf = (id: string) => ctx.index.monsterById.get(id)?.name ?? ''
@@ -171,11 +222,13 @@ export function outcomeView(save: Save, ctx: GameContext): OutcomeView | null {
     rare: battle.phase === 'won' && isRareMonster(area, monster.id),
     area,
     isBoss: battle.isBoss,
-    exp: eventsOf(events, 'expGained').reduce((sum, e) => sum + e.amount, 0),
+    exp,
+    ...(expText ? { expText } : {}),
     stageShards: run.stageShards,
     feathers: eventsOf(events, 'featherGained').reduce((sum, e) => sum + e.amount, 0),
     levelUps: [...new Set(levelUps.map((e) => e.companionId))].map((id) => {
       const mine = levelUps.filter((e) => e.companionId === id)
+      const info = companionInfo(save, id, ctx)
       return {
         id,
         name: nameOf(id),
@@ -184,7 +237,8 @@ export function outcomeView(save: Save, ctx: GameContext): OutcomeView | null {
         attack: attackRise(mine[0]?.from ?? 1, mine.at(-1)?.to ?? 1, ctx.balance),
         maxHpGain: mine.reduce((sum, e) => sum + e.maxHpGain, 0),
         evolved: mine.some((e) => e.evolved),
-        tier: companionInfo(save, id, ctx)?.tier ?? 1,
+        tier: info?.tier ?? 1,
+        artName: info?.art ? skillNameOf(info) : null,
       }
     }),
     joined: joinedId === undefined ? null : (ctx.index.monsterById.get(joinedId) ?? null),

@@ -103,7 +103,7 @@ function Grid({
                 {/* れんけい を ためている間は、その ジャンルで増える数（M24 の D2・計画レビュー G3） */}
                 {g.chainBonus !== null && g.chainBonus > 0 ? (
                   <span className="gbtn-mod gbtn-mod-up">
-                    {say(SKILL_BATTLE.chainBonus, { n: g.chainBonus })}
+                    <Ruby text={say(SKILL_BATTLE.strength, { n: g.chainBonus })} mode={mode} />
                   </span>
                 ) : null}
               </span>

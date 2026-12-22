@@ -162,10 +162,10 @@ describe('ランク（M24 の D3）', () => {
     expect(infoOf(star3, SNOW_A).maxHp).toBe(Math.ceil(raw * 1.3 - 1e-9))
   })
 
-  it('スキルの段は ランク ＋ 進化。ランク2・進化前の子は、ランク1 の子が進化したときと同じ値', () => {
+  it('スキルの段は ランク ＋ 進化。個別の技があるキノコンは進化前も3問', () => {
     const young = veteran(0, [KINOKON, SNOW_A])
     const old = veteran(expAt(evolveLevel), [KINOKON, SNOW_A])
-    expect(infoOf(young, KINOKON)).toMatchObject({ tier: 1, cooldown: 4 })
+    expect(infoOf(young, KINOKON)).toMatchObject({ tier: 1, cooldown: 3 })
     expect(infoOf(young, SNOW_A)).toMatchObject({ tier: 2, cooldown: 3 })
     expect(infoOf(old, KINOKON)).toMatchObject({ tier: 2, cooldown: 3 })
     expect(infoOf(old, SNOW_A)).toMatchObject({ tier: 3, cooldown: 2 })

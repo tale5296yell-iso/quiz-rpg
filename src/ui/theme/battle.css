@@ -1867,6 +1867,7 @@
 }
 .nc-gains {
   flex: 1;
+  min-width: 0;
   display: flex;
   justify-content: center;
   align-items: flex-start;
@@ -2352,11 +2353,22 @@
   .nc-rewards .nc-more {
     font-size: 14px;
   }
+}
+@media (max-width: 359px), (max-width: 379px) and (max-height: 610px) {
   .nc-gain-shard {
     max-width: 40px;
   }
   .nc-gain-lv {
     padding-inline: 2px;
+  }
+  .nc-gain-lv svg {
+    width: 12px;
+  }
+}
+@media (max-width: 379px) and (max-height: 610px) {
+  /* ボスの案内と並ぶときは剣を省き、3匹とも2桁の倍率でもかけらの幅を確保する。 */
+  .nc-rewards:has(.nc-foot-text) .atk-compact svg {
+    display: none;
   }
 }
 @media (max-height: 610px) {

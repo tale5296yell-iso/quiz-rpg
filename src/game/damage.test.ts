@@ -14,6 +14,7 @@ const hit = (
   attackDamage(
     {
       stars,
+      level: 1,
       weakness: opts.weakness ?? false,
       favorite: opts.favorite ?? false,
       resisted: opts.resisted ?? false,
@@ -60,7 +61,7 @@ describe('みのりの うた（plus。M23 の D2）', () => {
   })
 
   it('仲間1匹ずつに足す（3匹なら合計 ＋3）', () => {
-    const attackers = ['a', 'b', 'c'].map((id) => ({ id, favorite: false }))
+    const attackers = ['a', 'b', 'c'].map((id) => ({ id, level: 1, favorite: false }))
     const base = partyAttack(
       { stars: 2, weakness: false, resisted: false, prepared: null, attackers },
       BALANCE,
@@ -87,7 +88,7 @@ describe('れんけい（chain。M24 の D2）', () => {
         weakness: false,
         resisted: false,
         prepared: { kind: 'chain', power: cap },
-        attackers: favorites.map((favorite, i) => ({ id: `m${i}`, favorite })),
+        attackers: favorites.map((favorite, i) => ({ id: `m${i}`, level: 1, favorite })),
       },
       BALANCE,
     )
@@ -98,7 +99,7 @@ describe('れんけい（chain。M24 の D2）', () => {
         weakness: false,
         resisted: false,
         prepared: null,
-        attackers: favorites.map((favorite, i) => ({ id: `m${i}`, favorite })),
+        attackers: favorites.map((favorite, i) => ({ id: `m${i}`, level: 1, favorite })),
       },
       BALANCE,
     ).total
@@ -129,9 +130,9 @@ describe('attackKindOf', () => {
 
 describe('partyAttack（仲間は1匹ずつ攻撃する。M19 の N17）', () => {
   const attackers = [
-    { id: 'a', favorite: true },
-    { id: 'b', favorite: false },
-    { id: 'c', favorite: false },
+    { id: 'a', level: 1, favorite: true },
+    { id: 'b', level: 1, favorite: false },
+    { id: 'c', level: 1, favorite: false },
   ]
   const fav = BALANCE.party.favoriteBonus
   const resist = BALANCE.enemyFavoriteResist

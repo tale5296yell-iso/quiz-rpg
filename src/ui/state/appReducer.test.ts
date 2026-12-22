@@ -230,8 +230,18 @@ describe('appReducer：通しの流れ', () => {
     expect(battle(s).isBoss).toBe(true)
     expect(battle(s).phase).toBe('selectGenre')
 
-    // 勝ってクリア
-    s = fight(s, true)
+    // キノコン1匹で挑むため、「いやし」と「2ばい」を使い、ぬしの弱点かつ本人の得意を優先する。
+    const retryHp = saveOf(s).run?.members[0]?.hp ?? 0
+    for (let i = 0; i < 50 && battle(s).phase === 'selectGenre'; i++) {
+      if (
+        (saveOf(s).run?.members[0]?.hp ?? 0) < retryHp * 0.6 &&
+        !saveOf(s).run?.spellCooldowns.iyashi
+      )
+        s = game(s, [{ type: 'castSpell', spell: 'iyashi' }])
+      if (saveOf(s).run?.members[0]?.cooldown === 0 && !battle(s).prepared)
+        s = game(s, [{ type: 'useSkill', companionId: FIRST_COMPANION }])
+      s = turn(s, true, 'tabemono')
+    }
     expect(screen(s)).toBe('victory')
     s = game(s, [{ type: 'next' }])
     expect(saveOf(s).run).toBeNull()
@@ -446,6 +456,32 @@ describe('appReducer：その他', () => {
     const s = ready()
     const on = dispatch(s, { type: 'setDevice', device: { ...DEFAULT_DEVICE, starPreview: true } })
     expect(on.content.status === 'ready' && on.content.ctx.balance.starPreview).toBe(true)
+  })
+
+  it('戦闘中の速さの変更は端末だけに反映し、冒険や出題はそのまま', () => {
+    const s = enterForest(veteranReady())
+    const fast = dispatch(s, { type: 'setDevice', device: { ...s.device, fastBattle: true } })
+    expect(fast.device.fastBattle).toBe(true)
+    expect(fast.players).toBe(s.players)
+    expect(fast.content).toBe(s.content)
+    const option = battle(fast).genreOptions[0]
+    if (!option) throw new Error('候補がありません')
+    const asked = game(fast, [{ type: 'chooseGenre', genre: option.genre }])
+    const current = battle(asked).current
+    if (!current) throw new Error('出題中ではありません')
+    const hit = dispatch(asked, {
+      type: 'game',
+      seq: saveOf(asked).eventSeq,
+      bodies: [{ type: 'answer', choice: current.question.correct }],
+      via: 'button',
+      now: clock,
+    })
+    expect(hit.transition?.fastBattle).toBe(true)
+    // 再生中に設定を戻しても、今の一撃はそのまま最後まで高速。
+    const standard = dispatch(hit, { type: 'setDevice', device: s.device })
+    expect(standard.device.fastBattle).toBe(false)
+    expect(standard.transition).toBe(hit.transition)
+    expect(standard.players).toBe(hit.players)
   })
 
   it('効果音の ON/OFF だけを切り替えても、捨てずに反映する（M9 の D7）', () => {

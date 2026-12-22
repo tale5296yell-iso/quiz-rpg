@@ -22,7 +22,7 @@ import { isHpDanger, nextEnemyAttack } from './save.ts'
 import { canCast } from './spells.ts'
 
 const plain = fixtureContext('full')
-/** 森のボス（攻撃力 3）に ためる攻撃を付けたコンテンツ（敵の攻撃の ゆれは 0） */
+/** 森のボス（のんびりの反撃 5）に ためる攻撃を付けたコンテンツ（敵の攻撃の ゆれは 0） */
 const charging = (() => {
   const content = fixtureContent('full')
   return createGameContext(
@@ -37,6 +37,7 @@ const charging = (() => {
   )
 })()
 const { every, multiplier } = BALANCE.bossCharge
+const attack = BALANCE.bossStats['kumagon-forest'].attack.relaxed
 
 /** 倒した ぬし の数（clears。1 で まもりのたて、3 で よびなおし を覚えている）で、ボス戦のジャンル選択まで */
 function bossBattle(ctx: typeof plain, clears = 3): Save {
@@ -78,7 +79,7 @@ describe('ボスの ためる攻撃（M15 の D2）', () => {
       if (i === every - 2) expect(battleOf(save).charging).toBe(true)
       save = act(save, { type: 'next' }, charging)
     }
-    expect(seen).toEqual(['3', '3', 'charge', `${3 * multiplier}!`])
+    expect(seen).toEqual([String(attack), String(attack), 'charge', `${attack * multiplier}!`])
     expect(battleOf(save).charging).toBe(false)
     expect(battleOf(save).enemyTurns).toBe(every)
   })
@@ -96,12 +97,12 @@ describe('ボスの ためる攻撃（M15 の D2）', () => {
     let save = bossBattle(charging)
     for (let i = 0; i < every - 1; i++) save = act(miss(save, charging), { type: 'next' }, charging)
     expect(battleOf(save).charging).toBe(true)
-    expect(nextEnemyAttack(save, charging)?.perHit).toBe(3 * multiplier)
+    expect(nextEnemyAttack(save, charging)?.perHit).toBe(attack * multiplier)
     const low: Save = {
       ...save,
       run: {
         ...runOf(save),
-        members: runOf(save).members.map((m) => ({ ...m, hp: 3 * multiplier })),
+        members: runOf(save).members.map((m) => ({ ...m, hp: attack * multiplier })),
       },
     }
     expect(isHpDanger(low, charging)).toBe(true)
@@ -137,12 +138,12 @@ describe('まもりのたて（M15 の D2）', () => {
         fatal: false,
         charged: true,
         shielded: true,
-        blocked: 3 * multiplier,
+        blocked: attack * multiplier,
       },
     ])
     expect(hpOf(save)).toBe(hp)
     // ノーダメージの記録は、たてで防いだ攻撃も受けたと数える（スキルで買えないように）
-    expect(runOf(save).damageTaken).toBe(taken + 3 * multiplier)
+    expect(runOf(save).damageTaken).toBe(taken + attack * multiplier)
     expect(battleOf(save).shield).toBe(false)
   })
 

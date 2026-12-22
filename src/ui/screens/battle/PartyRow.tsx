@@ -23,6 +23,8 @@ import { GenreIcon } from '../../components/Icon.tsx'
 import { MonsterFace } from '../../components/MonsterFace.tsx'
 import { Ruby } from '../../components/Ruby.tsx'
 import { Window } from '../../components/Window.tsx'
+import { flightMs } from '../../effects/attackSequence.ts'
+import { attackVisual } from '../../effects/attackVisual.ts'
 import type { Cue } from '../../effects/timeline.ts'
 import { aimLabel, type BattleView, type MemberView } from '../../view/battleView.ts'
 
@@ -84,12 +86,8 @@ export function PartyRow({
         const fainted = hp <= 0
         const hit = cue?.effect === 'memberHit' && cue.targets.includes(m.id)
         // 1匹ずつ攻撃する：攻撃した子だけが跳ねる（得意なら大きく。M19 の N17）
-        const jump =
-          (cue?.kind === 'attack' || cue?.kind === 'attackNext') && cue.attacker === m.id
-            ? cue.favorite
-              ? 'face-jump-big'
-              : 'face-jump'
-            : ''
+        const strike = cue?.attack?.hits.find((h) => h.attacker === m.id)
+        const jump = strike ? (strike.favorite ? 'face-jump-big' : 'face-jump') : ''
         const aim = fainted ? null : aimLabel(m, foreseen)
         const showAim = aim !== null
         const chip = fainted ? say(BATTLE.faintedLabel) : (aim ?? chipText(m, wait, sweepComing))
@@ -99,6 +97,7 @@ export function PartyRow({
         return (
           <div
             key={m.id}
+            data-member={m.id}
             className={`face-col ${joining ? 'face-join' : ''} ${fainted ? 'face-out' : ''} ${m.danger && !playing ? 'face-danger' : ''}`}
           >
             <button
@@ -106,6 +105,14 @@ export function PartyRow({
               className={`face ${ready ? 'face-ready' : ''} ${hit ? 'face-hit' : ''} ${jump}`}
               // 演出の key を変えて、跳ね・揺れを cue ごとに始めから
               key={`${m.id}-${hit || jump !== '' ? cueIndex : 'idle'}`}
+              data-attack={strike ? attackVisual(strike) : undefined}
+              style={
+                strike && cue?.attack
+                  ? ({
+                      '--cast-at': `${strike.impactMs - flightMs(cue.attack)}ms`,
+                    } as CSSProperties)
+                  : undefined
+              }
               disabled={playing || fainted}
               onClick={onFace(m.id)}
               aria-label={`${toPlainText(m.monster.name)} ${toPlainText(chip)}`}
@@ -144,6 +151,15 @@ export function PartyRow({
                   ))}
                   <circle className="face-meter-flash" cx="30" cy="30" r="27" />
                 </svg>
+              ) : null}
+              {cue?.targets.includes(m.id) && (hit || cue.kind === 'shieldBlock') ? (
+                <i
+                  aria-hidden="true"
+                  className="face-impact"
+                  data-impact={
+                    cue.kind === 'shieldBlock' ? 'guard' : cue.kind === 'sweep' ? 'sweep' : 'direct'
+                  }
+                />
               ) : null}
               {/* ねらわれた子の上にダメージの数（敵が前に出た後。M19 の D11） */}
               {hit && cue?.amount !== null && cue?.amount !== undefined ? (
@@ -208,6 +224,9 @@ export function MemberSheet({ member, catalog, mode, boss, onUse, onClose }: She
             <Ruby text={member.monster.name} mode={mode} />
             <small>
               <Ruby text={say(BATTLE.level, { n: member.level })} mode={mode} />
+            </small>
+            <small className="ruby-lines">
+              <Ruby text={say(BATTLE.attackRate, { rate: member.attackRate })} mode={mode} />
             </small>
           </b>
           <span className="face-hp">

@@ -1842,7 +1842,6 @@
   gap: 7px;
 }
 .msg-room:has(.nc-rewards) .msg-xp > span {
-  font-size: 15.5px;
   line-height: 1.63;
 }
 .next-card.nc-rewards {
@@ -2886,7 +2885,6 @@
   font-size: 16px;
 }
 .battle .msg-room:has(.cmd-next-bare) .msg-xp {
-  font-size: 16px;
   line-height: 1.9;
   color: #fff5dd;
 }
@@ -3232,7 +3230,6 @@
     margin-bottom: 8px;
   }
   .battle .msg-room:has(.cmd-next-bare) .msg-xp {
-    font-size: 15px;
     line-height: 1.65;
   }
 }

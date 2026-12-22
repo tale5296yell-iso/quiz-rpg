@@ -1270,3 +1270,758 @@
     animation: none;
   }
 }
+
+/* 地図と出発準備。金は現在地と決定、青は押す場所、紺は説明。 */
+.map-screen,
+.stage-screen {
+  --edge: linear-gradient(
+    165deg,
+    #fff6cd,
+    #e7b667 27%,
+    #fbda89 38%,
+    #85501e 74%,
+    #e2b051 92%,
+    #ffe8a2
+  );
+  --coin: conic-gradient(from 30deg, #a3662b, #f3c663, #fff5be, #a8621e, #ffd76e, #fff9db, #ad6818);
+  --tile: url(orn-tile.svg) center / 30px 30px;
+  --paper:
+    var(--tile) padding-box, radial-gradient(ellipse at top, #173b52, #0a1b2b 88%) padding-box,
+    var(--edge) border-box;
+  --lift:
+    inset 0 0 0 1px #371f0c, inset 0 2px #fff4c273, inset 0 -4px #03101bc7, 0 2px 0 #41270c,
+    0 3px 5px #0009;
+  --blue:
+    radial-gradient(ellipse at 48% 0%, #4888a49c, transparent 78%) padding-box,
+    linear-gradient(#285779, #163c56 54%, #10263b) padding-box, var(--edge) border-box;
+  --honey:
+    linear-gradient(#fff6c8, #ffd474 43%, #edb952 52%, #d99d36 87%, #ffe39a) padding-box,
+    var(--coin) border-box;
+}
+.map-screen .mtab,
+.stage-screen .stage-btns .cbtn,
+.stage-screen .pp-win > .cbtn,
+.stage-screen .pp-order-btn,
+.stage-screen .msheet-win > .cbtn {
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background: var(--blue);
+  box-shadow: var(--lift);
+  color: #fff6d9;
+}
+.stage-screen .stage-btns .cbtn-primary,
+.stage-screen .msheet-win > .cbtn-primary,
+.stage-screen .pp-order-btn.pp-order-on {
+  background: var(--honey);
+  color: #321901;
+  text-shadow: 0 1px #fff4bc;
+}
+.stage-screen :is(.msheet-win, .pp-win) > .cbtn::before,
+.stage-screen :is(.msheet-win, .pp-win) > .cbtn:not(.cbtn-go)::after,
+.stage-screen .stage-btns .cbtn:not(.stage-whistle)::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  background: url(orn-rim.svg) left top / 22px 22px no-repeat;
+  pointer-events: none;
+}
+.stage-screen :is(.msheet-win, .pp-win) > .cbtn:not(.cbtn-go)::after {
+  transform: rotate(180deg);
+}
+/* 地図の絵と操作を分ける */
+.map-screen {
+  --rail: calc(43px + env(safe-area-inset-top));
+}
+.map-screen .map-view {
+  top: var(--rail);
+}
+.map-screen .atlas-top {
+  height: var(--rail);
+  padding: env(safe-area-inset-top) 10px 0 14px;
+  display: flex;
+  align-items: center;
+  background: var(--tile), linear-gradient(140deg, #204258, #071625 84%);
+  border-bottom: 2px solid #dfb86a;
+  position: relative;
+  z-index: 3;
+  box-shadow: 0 2px 6px #0009;
+  pointer-events: none;
+}
+.atlas-hint,
+.atlas-name {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.035em;
+  color: #fff2ca;
+}
+.atlas-hint .map-hint-finger {
+  width: 22px;
+  height: 22px;
+}
+.atlas-name::before {
+  content: "";
+  width: 29px;
+  height: 29px;
+  background: url(orn-star.svg) center / contain;
+}
+.map-screen .map-wallet {
+  right: 10px;
+  top: calc(4px + env(safe-area-inset-top));
+  background: none;
+  box-shadow: none;
+  border: 0;
+  gap: 6px;
+  padding: 0 4px;
+  font-size: 14px;
+}
+.map-screen .map-wallet svg {
+  width: 20px;
+  height: 20px;
+}
+.map-screen .map-wallet b {
+  font-size: 16px;
+  color: #fff7d7;
+}
+.map-screen .map-wallet i {
+  margin: 0 7px;
+  height: 15px;
+  background: #f1ca7166;
+}
+.map-screen .map-tabs {
+  gap: 5px;
+  padding: 6px 6px calc(8px + env(safe-area-inset-bottom));
+  background: var(--tile), linear-gradient(#142d3d, #07141e);
+}
+.map-screen .mtab-me {
+  flex-grow: 1.18;
+}
+.map-screen .mtab {
+  padding-inline: 1px;
+  gap: 3px;
+}
+.map-screen .mtab-icon > svg {
+  width: 25px;
+  height: 25px;
+}
+.map-screen .mtab-badge {
+  background: linear-gradient(#fff5c5, #e7b750);
+  border-color: #614019;
+  box-shadow: 0 1px 3px #000b;
+}
+.map-screen .spot-here .spot-ribbon {
+  background: linear-gradient(#ffedaf, #edb851);
+  border-color: #89511e;
+  box-shadow:
+    inset 0 1px #fff8db,
+    inset 0 -1px #ffec8d;
+}
+.map-screen .spot-here .spot-name {
+  color: #3b1b0a;
+  text-shadow: 0 1px #ffefbc;
+}
+.map-screen .spot-here .spot-name::after {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border: solid #673a12;
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+  margin: 0 2px 2px 5px;
+}
+.map-screen .spot-here .spot-chip {
+  background: linear-gradient(#123d56, #051a2c);
+  color: #ffebaf;
+  border: 1px solid #ffdb70;
+  text-shadow: 0 1px #081326;
+}
+.map-screen .spot-locked .spot-ribbon {
+  background: linear-gradient(#455363, #1e3041);
+  border-color: #b5c8d4;
+}
+.map-screen .spot .board-sub {
+  background: #071b2bed;
+  border-color: #d1a45999;
+}
+.map-screen .spot-locked .board-sub {
+  border-color: #b7cbdb77;
+}
+.map-screen .spot:not(.spot-locked) .spot-medal {
+  box-shadow: 0 4px 10px #14203555;
+  border-radius: 50%;
+}
+@media (max-width: 359px) {
+  .map-screen .atlas-top {
+    padding-left: 9px;
+  }
+  .atlas-hint {
+    font-size: 13px;
+    gap: 3px;
+    letter-spacing: 0;
+  }
+  .map-screen .map-wallet {
+    right: 4px;
+    gap: 3px;
+  }
+  .map-screen .map-wallet b {
+    font-size: 14px;
+  }
+  .map-screen .mtab-label {
+    font-size: 12px;
+  }
+}
+/* ステージ。札全体が一つのボタン */
+.stage-screen .stage-body {
+  gap: 7px;
+}
+.stage-screen .stage-list {
+  padding: 4px 4px 6px;
+  gap: 7px;
+  scroll-padding-block: 5px;
+}
+.stage-screen .stage-list > li {
+  min-height: 81px;
+}
+.stage-screen .stage-card {
+  cursor: pointer;
+  grid-template-columns: 42px minmax(0, 1fr) 76px;
+  gap: 9px;
+  padding: 1px 8px;
+  border-radius: 11px;
+  border-color: #ddba73;
+  box-shadow:
+    inset 0 0 0 1px #071628,
+    0 3px 0 #070e17,
+    0 4px 5px #0007;
+}
+.stage-screen .stage-card::after {
+  box-shadow:
+    inset 0 0 0 1px #101724,
+    inset 0 0 0 2px #f6d99431;
+  background: linear-gradient(91deg, #071624e6, #0b263cbb 51%, #0c1f3430 94%);
+}
+.stage-screen .stage-card.stage-card-locked {
+  border-color: #7892a1;
+}
+.stage-screen .stage-card-locked .stage-card-art {
+  opacity: 0.68;
+}
+.stage-screen .stage-card-locked::after {
+  background: linear-gradient(90deg, #071320fa, #0d2234da 56%, #1523364d);
+}
+.stage-screen .stage-card-boss::after {
+  background: linear-gradient(90deg, #360e16f5, #381218bc 53%, #17060d40 88%);
+}
+.stage-screen .stage-card-selected:not(.stage-card-locked) {
+  border-color: #ffe797;
+  box-shadow:
+    0 0 0 1px #bf8e3c,
+    0 1px 8px #ffbe5666;
+}
+.stage-screen .stage-card-selected:not(.stage-card-locked)::after {
+  background: linear-gradient(90deg, #48250ceb, #552711b3 52%, #1d0f052d);
+}
+.stage-screen .stage-card-name {
+  color: #fff3d5;
+  font-size: 16px;
+}
+.stage-screen .stage-card-locked .stage-card-name {
+  color: #e6f3fa;
+}
+.stage-screen .stage-card-sub {
+  line-height: 1.44;
+  gap: 0 6px;
+  color: #ffdf9c;
+  font-size: 12px;
+}
+.stage-screen .stage-card-locked .stage-card-sub {
+  color: #c2d6e4;
+}
+.stage-screen .stage-card-guide {
+  color: #dcecf4;
+  font-size: 12px;
+  gap: 0 7px;
+}
+.stage-screen .stage-card-text {
+  gap: 3px;
+}
+.stage-screen .stage-card-num {
+  width: 41px;
+  height: 41px;
+  border: 2px solid transparent;
+  background:
+    radial-gradient(ellipse at 50% 12%, #257089, #0a243e 81%) padding-box,
+    var(--coin) border-box;
+  box-shadow:
+    inset 0 0 0 1px #342208,
+    0 2px 4px #000a;
+}
+.stage-screen .stage-card-locked .stage-card-num,
+.stage-screen .msheet-mark .stage-card-num:has(svg) {
+  background:
+    radial-gradient(ellipse at 50% 10%, #3b5568, #0c1a2a 88%) padding-box,
+    linear-gradient(#deebf4, #647b8c 60%, #a5b7c0) border-box;
+}
+.stage-screen .stage-card-selected:not(.stage-card-locked) .stage-card-num,
+.stage-screen .msheet-mark .stage-card-num:not(:has(svg)) {
+  background:
+    radial-gradient(ellipse at 50% 14%, #c37534, #6f2715 77%) padding-box,
+    var(--coin) border-box;
+}
+.stage-screen .stage-card-boss .stage-card-badge {
+  position: static;
+}
+.stage-screen .stage-card-badge {
+  font-size: 11px;
+  padding: 2px 5px;
+  line-height: 1.2;
+}
+.stage-screen .stage-card-num svg {
+  width: 20px;
+  height: 21px;
+}
+/* ステージ一覧専用。未獲得は中が抜けた銀の縁、獲得済みは宝石の付いた金の王冠。 */
+.stage-card .crown-row {
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 6px 3px;
+}
+.stage-card .crown {
+  width: 21px;
+  height: 21px;
+  background: center / contain no-repeat url(crown-empty.svg);
+  filter: drop-shadow(0 1px 1px #000e) drop-shadow(0 0 1px #061324);
+}
+.stage-card .crown-done {
+  background-image: url(crown-earned.svg);
+}
+.stage-screen .crown-empty path {
+  stroke: #adc3d0;
+  fill: #111e2a;
+  stroke-width: 1.4;
+}
+.stage-screen .pp-slots-sheet .pick-check::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+}
+.stage-screen .stage-btns:not(:has(.stage-whistle)) {
+  grid-template-columns: 1fr;
+}
+.stage-screen .stage-btns .cbtn:not(.stage-whistle) svg {
+  margin-right: 0;
+}
+@media (max-width: 359px) {
+  .stage-screen .stage-card {
+    grid-template-columns: 34px minmax(0, 1fr) 63px;
+    gap: 6px;
+    padding: 1px 5px;
+  }
+  .stage-card .crown-row {
+    gap: 1px;
+  }
+  .stage-card .crown {
+    width: 18px;
+    height: 18px;
+  }
+  .stage-screen .stage-card .stage-card-num {
+    width: 34px;
+    height: 34px;
+  }
+  .stage-screen .stage-card-name {
+    font-size: 14px;
+  }
+  .stage-screen .stage-card-sub,
+  .stage-screen .stage-card-guide {
+    font-size: 11px;
+  }
+  .stage-screen .stage-card .stage-card-badge {
+    font-size: 10px;
+  }
+  .stage-screen .stage-list > li:not(:last-child) {
+    min-height: 86px;
+  }
+}
+.stage-screen .stage-list > li:has(ruby):not(:last-child) {
+  min-height: 92px;
+}
+
+/* 目標は一枚の台紙、操作できる仲間札は青 */
+.stage-screen :is(.msheet-win, .pp-win) {
+  background: var(--paper);
+  border-radius: 11px;
+  box-shadow:
+    inset 0 0 0 1px #050f1a,
+    inset 0 0 0 3px #eab65547,
+    0 9px 26px #000b;
+}
+.stage-screen .msheet-title {
+  color: #fff6d9;
+  font-size: 20px;
+}
+.stage-screen .msheet-stage-name {
+  opacity: 1;
+  color: #ffe2a1;
+  font-size: 16px;
+}
+.stage-screen .msheet-divider {
+  font-size: 14px;
+  color: #ffe2a2;
+}
+.stage-screen .mission-list-sheet {
+  display: grid;
+  gap: 0;
+  background: linear-gradient(112deg, #05131ff7, #112838);
+  padding: 2px 12px;
+  border-radius: 7px;
+  border: 1px solid #c08f4966;
+  box-shadow: inset 0 3px 6px #020b15b0;
+}
+.stage-screen .msheet .mission-list-sheet > li {
+  background: none;
+  padding: 6px 0;
+  gap: 10px;
+  color: #eef7ff;
+  line-height: 1.5;
+  border: 0;
+  border-radius: 0;
+}
+.stage-screen .msheet .mission-list-sheet > li + li {
+  border-top: 1px solid #a3c7e22b;
+}
+.stage-screen .msheet .mission-list-sheet > li.mission-done {
+  color: #ffe19a;
+}
+.stage-screen .msheet-note {
+  color: #ffde98;
+}
+.stage-screen .msheet-win > .cbtn {
+  font-size: 18px;
+  letter-spacing: 0.05em;
+}
+.stage-screen .pp-slots,
+.stage-screen .pp-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  align-items: stretch;
+  margin: 1px 0 4px;
+}
+.stage-screen .pp-slots {
+  flex: none;
+}
+.stage-screen .pp-slots .pick,
+.stage-screen .pp-list .pick,
+.stage-screen .pp-slots-sheet button.pp-slot-empty {
+  position: relative;
+  width: 100%;
+  gap: 1px;
+  justify-content: center;
+  background: var(--blue);
+  border-radius: 9px;
+  border: 2px solid transparent;
+  box-shadow: var(--lift);
+  padding: 7px 2px 8px;
+}
+.stage-screen .pick .pick-pic {
+  flex: none;
+  border: 1px solid #e7c07b;
+  box-shadow:
+    0 1px 0 #040b12,
+    0 0 0 1px #132531;
+}
+.stage-screen .pick-name {
+  font-size: 13px;
+  color: #fff7df;
+  line-height: 1.35;
+}
+.stage-screen .pick-sub {
+  font-size: 12px;
+  font-weight: 600;
+  color: #daedff;
+}
+.stage-screen .pick-skill {
+  font-size: 12px;
+  line-height: 1.3;
+  color: #baf2d8;
+}
+.stage-screen .pp-slots-sheet .pick-check {
+  display: grid;
+  place-items: center;
+  background: transparent;
+  color: #ffe397;
+  border: 0;
+  right: -18px;
+  top: -2px;
+}
+.stage-screen .pp-slots-sheet button.pp-slot-empty {
+  flex-direction: column;
+  gap: 3px;
+  font-size: 28px;
+  color: #ffde90;
+  line-height: 1.1;
+}
+.stage-screen .pp-slots-sheet .pp-slot-empty small {
+  font-size: 14px;
+  color: #fff1ca;
+}
+.stage-screen .pp-modal {
+  padding: 10px;
+}
+.stage-screen .pp-win {
+  max-height: calc(100dvh - 26px);
+  max-width: 404px;
+  padding: 0 12px 14px;
+  gap: 7px;
+}
+.stage-screen .pp-win > .qmodal-headbar {
+  position: relative;
+  top: 0;
+  padding: 0 40px 0 10px;
+  margin: 0 -10px;
+  background: linear-gradient(90deg, #07162550, #37658190, #07162550);
+}
+.stage-screen .pp-win .qmodal-title {
+  font-size: 17px;
+  padding: 0;
+}
+.stage-screen .crew-count {
+  display: inline-block;
+  margin-left: 10px;
+  color: #ffdc85;
+  letter-spacing: 0.05em;
+  font-variant-numeric: tabular-nums;
+}
+.stage-screen .pp-win .pp-slot-empty {
+  font-size: 14px;
+  cursor: default;
+  color: #b4cad5;
+  background: #07152499;
+  border: 1px dashed #88a8ba;
+  box-shadow: inset 0 1px 8px #061321;
+}
+.stage-screen .pp-win .pp-slots {
+  margin: 2px 0 0;
+}
+.stage-screen .pp-win .pp-slots .pick {
+  padding: 6px 2px;
+}
+.stage-screen .pp-win .pp-slots .pick-pic {
+  width: 39px;
+  height: 39px;
+}
+.stage-screen .pp-win .pp-slots .pick-sub {
+  display: none;
+}
+.stage-screen .crew-remove {
+  font-size: 12px;
+  color: #ffdfad;
+  line-height: 1.4;
+  font-weight: 700;
+}
+.stage-screen .crew-save {
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  color: #fbe1a2;
+}
+.stage-screen .pp-order-btn {
+  min-height: 56px;
+  font-size: 15px;
+}
+.stage-screen .pp-hold-hint {
+  font-size: 13px;
+  text-align: center;
+}
+.stage-screen .pp-list {
+  gap: 7px;
+  padding: 1px 1px 5px;
+  margin: 0;
+  max-height: min(45dvh, 380px);
+  min-height: 110px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  align-content: start;
+}
+.stage-screen .pp-list .pick {
+  background:
+    linear-gradient(#204363, #0b2135) padding-box,
+    linear-gradient(#afc7c9, #41667e) border-box;
+  justify-content: flex-start;
+  gap: 2px;
+  box-shadow:
+    inset 0 2px #a1edff35,
+    inset 0 -3px #060f1c88,
+    0 1px 2px #0009;
+}
+.stage-screen .pp-list .pick-on,
+.stage-screen .pp-win .pp-slots .pick {
+  background:
+    radial-gradient(ellipse at 50% 0%, #236862, #123b40 60%, #0b222d) padding-box,
+    var(--edge) border-box;
+}
+.stage-screen .pp-list .pick[data-selection="full"] {
+  background:
+    linear-gradient(#1d3448, #0c1c2a) padding-box,
+    linear-gradient(#82929f, #44596c) border-box;
+}
+.stage-screen .pp-list .pick-refused {
+  outline: 2px solid #ffad57;
+  outline-offset: -3px;
+}
+.stage-screen .crew-selected {
+  font-size: 11px;
+  color: #9ff5cd;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.stage-screen .crew-symbol {
+  position: absolute;
+  top: -4px;
+  right: -16px;
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  background: linear-gradient(#ffefb4, #ecb652);
+  border: 1px solid #ffdf8d;
+  box-shadow:
+    0 0 0 1px #251602,
+    0 2px 3px #0008;
+  color: #27160b;
+  text-shadow: none;
+  border-radius: 50%;
+  font-size: 17px;
+  line-height: 1;
+  font-weight: 900;
+}
+.stage-screen .pick-on .crew-symbol {
+  background: #094639;
+  color: #bdffdf;
+  border-color: #8ff7c7;
+  font-size: 15px;
+}
+.stage-screen .pp-list .pick-mark {
+  font-size: 11px;
+  margin-top: 0;
+}
+.stage-screen .pp-win .pick-full {
+  font-size: 12px;
+  margin: 0 auto;
+}
+.stage-screen .pp-win > *:not(.pp-list) {
+  flex: none;
+}
+@media (max-width: 359px) {
+  .stage-screen .msheet,
+  .stage-screen .pp-modal {
+    padding: 8px;
+  }
+  .stage-screen .pp-win {
+    padding-inline: 9px;
+  }
+  .stage-screen .pp-list .pick-pic {
+    width: 42px;
+    height: 42px;
+  }
+  .stage-screen .pick-name {
+    font-size: 12px;
+  }
+  .stage-screen .pp-slots-sheet .pick-check {
+    right: -14px;
+  }
+}
+@media (max-height: 600px) {
+  .stage-screen .pp-win {
+    gap: 4px;
+    max-height: calc(100dvh - 20px);
+  }
+  .stage-screen .msheet .msheet-win {
+    gap: 6px;
+    max-height: calc(100dvh - 20px);
+  }
+}
+.stage-screen .pp-win {
+  gap: 5px;
+}
+.stage-screen .pp-list {
+  grid-auto-rows: max-content;
+  max-height: min(47dvh, 405px);
+}
+.stage-screen .pp-list .pick {
+  gap: 1px;
+  padding-block: 6px 7px;
+}
+.stage-screen .pp-list .pick > * {
+  flex: none;
+}
+.stage-screen .pp-list .pick-pic {
+  width: 45px;
+  height: 45px;
+}
+.stage-screen .pp-list .pick-skill {
+  line-height: 1.45;
+  font-size: 12px;
+}
+.stage-screen .pp-win .pp-slots .pick {
+  padding: 5px 2px;
+}
+.stage-screen .pp-list .pick-mark {
+  padding-inline: 7px;
+}
+.stage-screen .pp-list .pick-on:has(.pick-mark) .crew-selected {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+@media (max-height: 600px) {
+  .stage-screen .pp-win {
+    gap: 4px;
+  }
+}
+.stage-screen .msheet-win:has(.party-hint) {
+  gap: 8px;
+}
+.stage-screen .party-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  line-height: 1.5;
+  color: #fff1ca;
+  font-size: 13px;
+  font-weight: 700;
+  text-wrap: balance;
+}
+.stage-screen .party-hint > span {
+  display: flex;
+  gap: 3px;
+  flex: none;
+}
+.stage-screen .party-hint .gi {
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  border: 1px solid #efd58f;
+  background: #0b4439;
+  color: #ffefc4;
+  padding: 2px;
+}
+@media (max-height: 600px) {
+  .stage-screen .msheet-win:has(.party-hint) {
+    gap: 5px;
+  }
+  .stage-screen .msheet .mission-list-sheet > li {
+    padding: 4px 0;
+    min-height: 34px;
+  }
+}

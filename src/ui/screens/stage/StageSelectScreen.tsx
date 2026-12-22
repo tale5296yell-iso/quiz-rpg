@@ -19,7 +19,7 @@ import { ART_URLS } from '../../../data/load.ts'
 import { say } from '../../../text/entry.ts'
 import { MAP, OUTCOME, STAGE, TRAINING, WHISTLE } from '../../../text/screens.ts'
 import { CmdButton } from '../../components/CmdButton.tsx'
-import { Icon } from '../../components/Icon.tsx'
+import { GenreIcon, Icon } from '../../components/Icon.tsx'
 import { Ruby } from '../../components/Ruby.tsx'
 import { Window } from '../../components/Window.tsx'
 import { areaSeed } from '../../device/ids.ts'
@@ -314,7 +314,7 @@ export function StageSelectScreen(props: PlayProps) {
           mark={<StageMark chip={sheetChip} mode={mode} />}
         >
           <SheetDivider
-            label={say(STAGE.missionsHead)}
+            label={say(STAGE.goal)}
             mode={mode}
             ornament={theme === null ? undefined : <Motif theme={theme} />}
           />
@@ -340,7 +340,19 @@ export function StageSelectScreen(props: PlayProps) {
             </p>
           ) : null}
           {/* つれていく 仲間（続きから遊ぶときと、仲間0匹のときは出さない） */}
-          {action !== 'continue' && note === null && pick.list.length > 0 ? partySlots : null}
+          {action !== 'continue' && note === null && pick.list.length > 0 ? (
+            <>
+              <div className="party-hint">
+                <span aria-hidden="true">
+                  {view.theme.map((g) => (
+                    <GenreIcon key={g} genre={g} />
+                  ))}
+                </span>
+                <Ruby text={view.themeHint} mode={mode} />
+              </div>
+              {partySlots}
+            </>
+          ) : null}
           {action !== 'continue' && note === null && !pick.canStart ? (
             <p className="msheet-note ruby-lines">
               <Ruby text={say(STAGE.partyEmpty)} mode={mode} />
@@ -377,6 +389,7 @@ export function StageSelectScreen(props: PlayProps) {
       ) : null}
       {pickerOpen && (sheetChip !== undefined || inTraining) ? (
         <PartyPicker
+          training={inTraining}
           list={pick.list}
           party={pick.party}
           max={pick.max}

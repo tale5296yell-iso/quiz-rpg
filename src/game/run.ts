@@ -31,7 +31,7 @@ import {
 } from './enemy.ts'
 import { aimIndex, enemyIntent } from './enemyIntent.ts'
 import { fieldStopReasons } from './field.ts'
-import { defeatExp } from './growth.ts'
+import { bossLossExp, defeatExp } from './growth.ts'
 import { updateMissions } from './missions.ts'
 import {
   activeMembers,
@@ -58,7 +58,7 @@ import {
   type TutorialStars,
 } from './questionPicker.ts'
 import { nextFloat, nextInt, type RngState, seedRng, shuffle } from './random.ts'
-import { ceilByRate, floorByRate } from './rate.ts'
+import { ceilByRate } from './rate.ts'
 import { lossStreakOf } from './save.ts'
 import {
   applyFavoriteCall,
@@ -1529,14 +1529,7 @@ function lose(c: BattleCtx): Outcome {
   // v9 の全滅直後に移行したときだけ、旧HP割合で確定済みの量（0も有効）を一度使う。
   const { legacyDefeatExp, ...beforeLoss } = c.battle
   const battle: BattleState = { ...beforeLoss, phase: 'lost' }
-  const amount = c.battle.isBoss
-    ? (legacyDefeatExp ??
-      floorByRate(
-        c.monster.exp * c.battle.damageDealt,
-        c.ctx.balance.bossDefeatExpRate,
-        enemyStats(c.monster, c.battle.difficulty, c.ctx.balance).hp,
-      ))
-    : 0
+  const amount = c.battle.isBoss ? bossLossExp(c.monster, c.battle, c.ctx.balance) : 0
   const gained = gainExp(withStreak, c.run, amount, 'bossDefeat', false, c.ctx)
   return {
     save: { ...gained.save, run: { ...gained.run, battle } },

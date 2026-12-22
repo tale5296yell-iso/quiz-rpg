@@ -11,7 +11,10 @@ import {
   runOf,
   veteran,
 } from '../../../tests/fixtures/play.ts'
+import { loadContent } from '../../data/load.ts'
 import type { Save } from '../../data/saveSchema.ts'
+import { BALANCE } from '../../game/balance.ts'
+import { createGameContext } from '../../game/context.ts'
 import { BATTLE } from '../../text/battle.ts'
 import { say } from '../../text/entry.ts'
 import { OUTCOME } from '../../text/screens.ts'
@@ -37,6 +40,59 @@ function bossBattle(exp: number): Save {
 }
 
 describe('outcomeView', () => {
+  it('巣立ちでぬしに負けても、単独・複数の表示は進化前の倍率で実際に配った値と一致する', async () => {
+    const game = createGameContext(await loadContent(), BALANCE)
+    const area = game.index.areaById.get('forest')
+    const last = area?.stages.at(-1)
+    if (!area || !last) throw new Error('森がありません')
+    const bird = 'hanadori-fruit'
+    for (const [difficulty, ids, expected] of [
+      ['relaxed', [bird], [22]],
+      ['relaxed', [bird, 'kinokon-forest'], [22, 15]],
+      ['normal', [bird, 'kinokon-forest'], [9, 6]],
+    ] as const) {
+      const start = (BALANCE.expTable[24] ?? 0) - 1
+      const vet = veteran(start, ids)
+      const entered = enter(
+        {
+          ...vet,
+          profile: { ...vet.profile, difficulty },
+          progress: { ...vet.progress, reachedStage: { forest: area.stages.length } },
+        },
+        game,
+        5,
+        'forest',
+        area.stages.length - 1,
+      )
+      const boss = act(
+        { ...entered, run: { ...runOf(entered), defeatedCount: last.zakoCount, battle: null } },
+        { type: 'advance' },
+        game,
+      )
+      const run = runOf(boss)
+      const battle = run.battle
+      if (!battle) throw new Error('戦闘中ではありません')
+      const lost = fightUntilEnd(
+        {
+          ...boss,
+          run: {
+            ...run,
+            members: run.members.map((m) => ({ ...m, hp: 1 })),
+            battle: { ...battle, enemyHp: battle.enemyHp - 20, damageDealt: 20 },
+          },
+        },
+        game,
+        false,
+      )
+      const v = outcomeView(lost, game)
+      expect(v?.result).toBe('lost')
+      const gains = lost.progress.companions.map((c) => c.exp - start)
+      expect(gains).toEqual(expected)
+      expect(v?.expText).toBe(say(OUTCOME.exp, { exp: gains.join(' / +') }))
+      if (ids.length === 1) expect(v?.exp).toBe(22)
+    }
+  })
+
   it('ボスに負けても仲間に経験値が付き、仲間ごとのレベルアップが出る（負けても育った）', () => {
     let save = bossBattle(justBeforeLv2)
     const run = runOf(save)

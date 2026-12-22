@@ -187,7 +187,10 @@ export function growthRows(
         d={d++}
         mark={<Icon name="star" />}
         title={
-          <Ruby text={options.expText ?? say(OUTCOME.exp, { exp: options.exp })} mode={mode} />
+          <Ruby
+            text={options.expText ?? view.expText ?? say(OUTCOME.exp, { exp: options.exp })}
+            mode={mode}
+          />
         }
       />
     ) : null

@@ -15,16 +15,9 @@ import {
 } from '../../../tests/fixtures/play.ts'
 import type { Save } from '../../data/saveSchema.ts'
 import { ATTACK_STYLES } from '../../game/types.ts'
+import { nextTickMs, startPlayback, turnDurationMs } from '../effects/playback.ts'
 import { buildTimeline } from '../effects/timeline.ts'
-import {
-  cueSfx,
-  ENEMY_ATTACK_SFX_DELAY_MS,
-  SFX,
-  type SfxId,
-  transitionReady,
-  transitionSfx,
-  volleySfx,
-} from './sfx.ts'
+import { cueSfx, SFX, type SfxId, transitionReady, transitionSfx, volleySfx } from './sfx.ts'
 
 const ctx = fixtureContext('full')
 // 種 7 は、森の1体目（モコモコ）の弱点 ikimono が最初の候補に出る
@@ -85,8 +78,40 @@ describe('cueSfx', () => {
     const cues = buildTimeline(asked, answerRight(asked, ctx), ctx)
     const plays = cues.flatMap((c) => (c.attack ? volleySfx(c.attack) : [cueSfx(c)]))
     expect(plays.map((p) => p?.id ?? null)).toEqual(['correct', 'weakness', 'strike', null, 'hit'])
-    expect(plays[2]?.delayMs).toBe(380)
-    expect(plays[4]?.delayMs).toBe(ENEMY_ATTACK_SFX_DELAY_MS)
+    expect(plays[2]?.delayMs).toBe(456)
+    expect(plays[4]?.delayMs).toBe(300)
+  })
+
+  it.each([
+    ['enemyAttack', 1200],
+    ['enemyStrong', 1440],
+    ['sweep', 1440],
+    ['shieldBlock', 1200],
+  ] as const)('%s の絵・音・再生時間をそろえ、たての演出は変えない', (kind, duration) => {
+    const asked = choose(enter(), ctx)
+    const result = answerWrong(asked, ctx)
+    const events = result.events.map((e) =>
+      e.type === 'enemyAttack'
+        ? {
+            ...e,
+            charged: kind === 'enemyStrong',
+            sweep: kind === 'sweep',
+            shielded: kind === 'shieldBlock',
+          }
+        : e,
+    )
+    for (const fast of [false, true]) {
+      const cues = buildTimeline(asked, { ...result, events }, ctx, fast)
+      const hit = cues.find((c) => c.kind === kind)
+      if (!hit) throw new Error('敵の攻撃がありません')
+      const guard = kind === 'shieldBlock'
+      const rate = !guard && fast ? 0.5 : 1
+      expect(hit.enemyScale).toBe(guard ? undefined : 1.2 * rate)
+      expect(cueSfx(hit)?.delayMs).toBe(guard ? 250 : 300 * rate)
+      expect(nextTickMs(startPlayback('k', 0), hit, false)).toBe(duration * rate)
+      expect(turnDurationMs([hit], { reduced: false, skip: false })).toBe(duration * rate)
+      expect(cues.find((c) => c.kind === 'wrong')?.enemyScale).toBeUndefined()
+    }
   })
 
   it('先頭も後続も見た目に対応する短い音を1つだけ鳴らし、ヒノキバの炎は遠吠えにする', () => {

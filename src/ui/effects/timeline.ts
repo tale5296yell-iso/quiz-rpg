@@ -21,7 +21,7 @@ import { SKILL_BATTLE } from '../../text/partySkills.ts'
 import { enduredIds } from '../view/battleView.ts'
 import { walkLineIndex } from '../view/fieldView.ts'
 import { mitooshiMessage } from '../view/mitooshiView.ts'
-import { type AttackSequence, attackSequence } from './attackSequence.ts'
+import { type AttackSequence, attackSequence, attackTime } from './attackSequence.ts'
 
 /** cue の時点の仲間（顔の欄の HP と スキルの貯まり） */
 export type CueMember = RunState['members'][number]
@@ -117,6 +117,8 @@ export type Cue = {
   /** とどめまでを1つの cue で再生する。合計、打点、弱点表示をすべてこの列に合わせる */
   readonly blockedSweep?: boolean
   readonly attack?: AttackSequence
+  /** 敵の通常・強・全体攻撃で、絵・音・文字・再生時間に共通の倍率 */
+  readonly enemyScale?: number
   /** 攻撃の種類（attack の cue だけ） */
   readonly attackKind: AttackKind | null
   /** 最初の攻撃がその子の得意だった。連撃は各自の attack.hits を参照 */
@@ -257,6 +259,7 @@ export function buildTimeline(
       targetAmounts: extra.targetAmounts ?? [],
       blockedSweep: extra.blockedSweep,
       attack: extra.attack,
+      enemyScale: effect === 'memberHit' ? attackTime(1000, fastBattle) / 1000 : undefined,
       attackKind: extra.attackKind ?? null,
       favorite: extra.favorite ?? false,
       attacker: extra.attacker ?? null,

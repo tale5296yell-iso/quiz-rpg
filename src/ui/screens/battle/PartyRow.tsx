@@ -309,10 +309,15 @@ export function MemberSheet({ member, catalog, mode, boss, onUse, onClose }: She
           <small className="ruby-lines">
             <Ruby text={member.skillNote} mode={mode} />
           </small>
+          {member.skillRule ? (
+            <small className="ruby-lines skill-rule">
+              <Ruby text={member.skillRule} mode={mode} />
+            </small>
+          ) : null}
         </div>
-        {member.pauses ? (
+        {member.pausePower ? (
           <p className="msec-pause ruby-lines">
-            <Ruby text={say(SKILL_BATTLE.pauseNote)} mode={mode} />
+            <Ruby text={say(SKILL_BATTLE.pauseNote, { n: member.pausePower })} mode={mode} />
           </p>
         ) : null}
         {member.changes.length > 0 ? (
@@ -346,9 +351,11 @@ export function MemberSheet({ member, catalog, mode, boss, onUse, onClose }: She
             <span className="ruby-lines">
               <Ruby
                 text={
-                  member.usable
-                    ? say(BATTLE.memberReadyNote)
-                    : (member.reason ?? say(BATTLE.memberReadyNote))
+                  member.pausePower
+                    ? say(SKILL_BATTLE.resume)
+                    : member.usable
+                      ? say(BATTLE.memberReadyNote)
+                      : (member.reason ?? say(BATTLE.memberReadyNote))
                 }
                 mode={mode}
               />

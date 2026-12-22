@@ -39,7 +39,7 @@ export const CUE_MS: Readonly<Record<CueKind, number>> = {
   attackNext: 550,
   weaknessHit: 900,
   weaknessRevealed: 1100,
-  // 0.25 秒の間 → 敵が前に出る → 赤いふちとゆれ → ダメージの数（M9 の D6）
+  // 敵の一撃・強い攻撃・全体攻撃は、文字送りも含めた長さに enemyScale を掛ける
   enemyAttack: 1000,
   // ボスが ちからを ためる（赤い気が集まる）→ 次の番に つよい こうげき（大きなゆれ）。たてで防ぐ（M15 の D2）
   enemyCharge: 1300,
@@ -187,11 +187,17 @@ export function startPlayback(key: string, now: number): PlaybackState {
   return { key, index: 0, startedAt: now, cueStartedAt: now, landed: 0, revealed: false }
 }
 
+function durationOf(cue: Cue, reduced: boolean): number {
+  if (cue.attack) return cue.attack.durationMs
+  const ms = cueDuration(cue.kind, reduced, cue.text, cue.attackKind)
+  return Math.round(ms * (cue.enemyScale ?? 1))
+}
+
 /** 着弾または cue の終わりまでの、cue の始まりからの時間 */
 export function nextTickMs(state: PlaybackState, cue: Cue, reduced: boolean): number {
   if (cue.attack !== undefined)
     return cue.attack.hits[state.landed]?.impactMs ?? cue.attack.durationMs
-  return cueDuration(cue.kind, reduced, cue.text, cue.attackKind)
+  return durationOf(cue, reduced)
 }
 
 /** 弱点は正解や技名を出した時刻ではなく「効果抜群！」を重ねる攻撃の頭から保護する */
@@ -240,7 +246,8 @@ export function advancePlayback(
     const typing =
       cue.typed &&
       !state.revealed &&
-      input.now - state.cueStartedAt < typeDurationMs(cue.text, input.reduced ?? false)
+      input.now - state.cueStartedAt <
+        typeDurationMs(cue.text, input.reduced ?? false) * (cue.enemyScale ?? 1)
     if (typing) return { state: { ...state, revealed: true }, done: false, skipped: null }
   }
   // 道の cue は、1回のタップでまとめて飛ばし、敵の登場へ（M10 の D3）
@@ -295,11 +302,7 @@ export function turnDurationMs(
   options: { readonly skip: boolean; readonly reduced: boolean },
 ): number {
   return cues.reduce((sum, cue, i) => {
-    if (!options.skip)
-      return (
-        sum +
-        (cue.attack?.durationMs ?? cueDuration(cue.kind, options.reduced, cue.text, cue.attackKind))
-      )
+    if (!options.skip) return sum + durationOf(cue, options.reduced)
     // 道の cue は、まとめて1回のタップで飛ばす（2つ目からは0）
     const prev = cues[i - 1]
     if (isFieldCue(cue.kind) && prev !== undefined && isFieldCue(prev.kind)) return sum

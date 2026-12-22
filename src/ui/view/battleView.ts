@@ -7,6 +7,7 @@
 import type { BattleState, GameEvent, GenreOption, RunState, Save } from '../../data/saveSchema.ts'
 import type { Monster, Question } from '../../data/schema.ts'
 import { guardState } from '../../game/allyGuard.ts'
+import { supportGroup } from '../../game/allySupport.ts'
 import type { GameContext } from '../../game/context.ts'
 import { retryBoostActive, turnChainBonus } from '../../game/damage.ts'
 import { enemyStats, isChargeTurn, sweepComing } from '../../game/enemy.ts'
@@ -43,7 +44,7 @@ import {
   type SpellId,
   type Stars,
 } from '../../game/types.ts'
-import { skillNameOf, skillNoteOf } from '../../text/allyArts.ts'
+import { skillNameOf, skillNoteOf, skillRuleOf } from '../../text/allyArts.ts'
 import { BATTLE } from '../../text/battle.ts'
 import { say } from '../../text/entry.ts'
 import { COMPANION_SKILL_TEXT, GENRE_TEXT } from '../../text/names.ts'
@@ -146,7 +147,8 @@ export type MemberView = {
   readonly tier: number
   readonly skillName: string
   readonly skillNote: string
-  readonly pauses: boolean
+  readonly skillRule: string | null
+  readonly pausePower: number | null
   readonly changes: readonly SkillChange[]
   readonly guarding: boolean
   /** 輪の粒：満ちた数と、全部の数（つれているだけで効く子は 0・0） */
@@ -682,6 +684,19 @@ function memberViews(
     const passive = isPassiveSkill(skill)
     const fainted = isFainted(m)
     const status = skillStatus(save, m.id, ctx)
+    let reason = status.usable ? null : skillReason(status.reason, skill, m.cooldown)
+    if (info.art && !status.usable && status.reason === 'noEffect') {
+      const group = supportGroup(skill)
+      if (group) {
+        const used = battle.skillUsers.some(
+          (id) => supportGroup(ctx.index.monsterById.get(id)?.skill) === group,
+        )
+        reason =
+          group === 'spell'
+            ? say(used ? SKILL_BATTLE.spellCutUsed : SKILL_BATTLE.noSpellCut)
+            : say(used ? SKILL_BATTLE.allyCutUsed : SKILL_BATTLE.noAllyCut)
+      }
+    }
     // ふんばり が効いているターンは、気絶していない全員に「ふんばり中」（ため・かばう の子は その札。M24 の実装レビュー）
     const state: MemberView['state'] = fainted
       ? 'fainted'
@@ -712,7 +727,11 @@ function memberViews(
         tier: info.tier,
         skillName: skillNameOf(info),
         skillNote: skillNoteOf(info, ctx.balance),
-        pauses: !fainted && m.cooldown > 0 && pausesOnBoost(save, m.id, ctx),
+        skillRule: skillRuleOf(info, ctx.balance),
+        pausePower:
+          !fainted && m.cooldown > 0 && pausesOnBoost(save, m.id, ctx)
+            ? (battle.prepared?.power ?? null)
+            : null,
         changes: status.usable && info.art ? skillChanges(save, m.id, run, ctx) : [],
         guarding:
           !fainted && (fort || (info.art?.n === '大きな傘' && battle.skillUsers.includes(m.id))),
@@ -720,7 +739,7 @@ function memberViews(
         need: passive ? 0 : info.cooldown,
         state,
         usable: status.usable,
-        reason: status.usable ? null : skillReason(status.reason, skill, m.cooldown),
+        reason,
       },
     ]
   })
@@ -932,11 +951,11 @@ function coverer(cover: BattleState['cover'], members: readonly MemberView[]): s
 
 /** 顔の札の文（ふりがな記法つき） */
 export function memberChip(
-  m: Pick<MemberView, 'state' | 'usable'> & Partial<Pick<MemberView, 'pauses' | 'guarding'>>,
+  m: Pick<MemberView, 'state' | 'usable'> & Partial<Pick<MemberView, 'pausePower' | 'guarding'>>,
   wait: number,
   sweepComing: boolean,
 ): string {
-  if (m.pauses && wait > 0) return say(SKILL_BATTLE.pauseChip)
+  if (m.pausePower && wait > 0 && m.state !== 'charged') return say(SKILL_BATTLE.pauseChip)
   if (m.guarding) return say(SKILL_BATTLE.guardChip)
   switch (m.state) {
     case 'fainted':

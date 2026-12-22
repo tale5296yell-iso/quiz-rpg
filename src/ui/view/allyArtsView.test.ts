@@ -7,7 +7,7 @@ import { at } from '../../game/array.ts'
 import { BALANCE } from '../../game/balance.ts'
 import { createGameContext } from '../../game/context.ts'
 import { companionInfo } from '../../game/party.ts'
-import { skillNameOf, skillNoteOf } from '../../text/allyArts.ts'
+import { skillNameOf, skillNoteOf, skillRuleOf } from '../../text/allyArts.ts'
 import { countLines, TEXT_LAYOUT } from '../../text/layout.ts'
 import { buildTimeline } from '../effects/timeline.ts'
 import { battleView, memberChip } from './battleView.ts'
@@ -41,6 +41,7 @@ describe('仲間の新しい技と画面表示', () => {
         for (const text of [
           name,
           skillNoteOf(info, BALANCE),
+          skillRuleOf(info, BALANCE) ?? '',
           skillNoteOf(info, { ...BALANCE, starPreview: false }),
         ]) {
           const result = parseFurigana(text)
@@ -67,6 +68,7 @@ describe('仲間の新しい技と画面表示', () => {
     }
     const member = battleView(before, ctx)?.members[0]
     expect(toPlainText(member?.skillName ?? '')).toBe('傘のしずく')
+    expect(toPlainText(member?.skillRule ?? '')).toContain('合計4問分')
     expect(member?.changes.find((c) => c.key === 'mamorinotate')?.to).toContain('3{問|もん}')
     expect(member?.changes.find((c) => c.key === 'iyashi')?.to).toContain('0{問|もん}')
     expect(member?.changes.find((c) => c.key === mushroom)?.to).toMatch(/^HP ＋[1-9]/)
@@ -78,21 +80,33 @@ describe('仲間の新しい技と画面表示', () => {
       .find((c) => c.id === jelly)
     expect(card?.bondSteps[1]?.effect.kind).toBe('maxHp')
   })
+  it('いそのスキルを早められない理由は、対象なしと同じ問題での使用済みを区別する', () => {
+    const save = ready([jelly, 'konmen-festival'])
+    const reason = (s: Save) => toPlainText(battleView(s, ctx)?.members[1]?.reason ?? '')
+    expect(reason(save)).toContain('早められる')
+    const waiting = { ...save, run: { ...runOf(save), spellCooldowns: { iyashi: 6 } } }
+    expect(reason(waiting)).toBe('')
+    expect(reason(act(waiting, { type: 'useSkill', companionId: jelly }, ctx))).toContain(
+      'この 問題では もう',
+    )
+  })
   it('進行中の旧ステージは従来名と従来の待ちを保つ', () => {
     const save = ready([jelly, mushroom])
     const v = battleView({ ...save, run: { ...runOf(save), legacySkills: true } }, ctx)
     expect(toPlainText(v?.members[0]?.skillName ?? '')).toBe('早読み')
     expect(v?.members[0]?.need).toBe(4)
+    expect(v?.members[0]?.skillRule).toBeNull()
   })
-  it('倍率技をためた直後は準備が進まない理由を顔の札に出す', () => {
+  it('攻撃を強くした仲間とスキルがたまらないほかの仲間を区別する', () => {
     const save = ready([mushroom, jelly])
     const next = act(save, { type: 'useSkill', companionId: mushroom }, ctx)
     const v = battleView(next, ctx)
     const m = v?.members[0]
     if (!m) throw new Error('仲間がいない')
-    expect(m.pauses).toBe(true)
-    expect(toPlainText(memberChip(m, m.need, false))).toContain('休み')
-    expect(v?.members[1]?.pauses).toBe(false)
+    expect(m.pausePower).toBe(2)
+    expect(toPlainText(memberChip(m, m.need, false))).toBe('発動中')
+    expect(toPlainText(memberChip({ ...m, state: 'wait' }, m.need, false))).toBe('スキル待ち')
+    expect(v?.members[1]?.pausePower).toBeNull()
   })
   it('巣立ちで経験値に差が出たら、顔の順に実際の獲得量を表示する', () => {
     const save = toStageClear(ready([mushroom, 'hanadori-fruit']), ctx)

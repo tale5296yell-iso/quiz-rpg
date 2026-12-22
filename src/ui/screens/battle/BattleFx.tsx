@@ -8,7 +8,7 @@ import type { DisplayMode } from '../../../game/types.ts'
 import { BATTLE } from '../../../text/battle.ts'
 import { say } from '../../../text/entry.ts'
 import { Ruby } from '../../components/Ruby.tsx'
-import type { AttackSequence } from '../../effects/attackSequence.ts'
+import { type AttackSequence, attackTime } from '../../effects/attackSequence.ts'
 import { attackVisual } from '../../effects/attackVisual.ts'
 import type { Cue } from '../../effects/timeline.ts'
 import { BattleMagic } from './BattleMagic.tsx'
@@ -491,7 +491,7 @@ function Volley({
               {
                 '--impact': `${h.impactMs}ms`,
                 '--lane': i - (s.hits.length - 1) / 2,
-                '--linger': `${Math.min(s.fast ? 490 : 660, s.totalMs - h.impactMs + 80)}ms`,
+                '--linger': `${Math.min(attackTime(660, s.fast), s.totalMs - h.impactMs + attackTime(80, s.fast))}ms`,
               } as CSSProperties
             }
           >

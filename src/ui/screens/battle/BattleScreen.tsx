@@ -2,7 +2,7 @@
 // 上の舞台（背景・敵・仲間の顔）が残りの高さを全部使い、下の HUD（メッセージの窓・4択・いその欄）は高さを固定する。
 // 見え方は battleView・sceneView（純粋関数）が決める。演出の再生中は、cue の値（敵の HP・仲間の HP と貯まり）を出す。
 
-import { useEffect, useRef, useState } from 'react'
+import { type CSSProperties, useEffect, useRef, useState } from 'react'
 import { toPlainText } from '../../../data/furigana.ts'
 import { ART_URLS } from '../../../data/load.ts'
 import type { ActionBody } from '../../../game/run.ts'
@@ -10,6 +10,7 @@ import { stageNumber } from '../../../game/stages.ts'
 import type { SpellId } from '../../../game/types.ts'
 import { BATTLE } from '../../../text/battle.ts'
 import { say } from '../../../text/entry.ts'
+import { ENEMY_HIT_MS } from '../../effects/enemyVisual.ts'
 import { INPUT_GUARD_MS } from '../../effects/playback.ts'
 import { tapAdvances } from '../../effects/tapAnywhere.ts'
 import { isFieldCue } from '../../effects/timeline.ts'
@@ -276,6 +277,14 @@ export function BattleScreen(props: PlayProps) {
     // biome-ignore lint/a11y/useKeyWithClickEvents: キーボードでは［次へ］のボタン（メッセージの窓・下の札）を使う
     <main
       className={`q-screen q-root battle ${isBoss ? 'q-boss' : ''} ${shake}`}
+      style={
+        cue?.enemyScale === undefined
+          ? undefined
+          : ({
+              '--enemy-scale': cue.enemyScale,
+              '--enemy-hit': `${ENEMY_HIT_MS * cue.enemyScale}ms`,
+            } as CSSProperties)
+      }
       onClick={
         prompt === null
           ? undefined

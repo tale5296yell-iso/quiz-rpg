@@ -6,14 +6,19 @@
 import { t } from './entry.ts'
 
 export const SKILL_BATTLE = {
-  pauseChip: t('label', '{倍率|ばいりつ}で {休|やす}み'),
+  pauseChip: t('label', 'スキル{待|ま}ち'),
   pauseNote: t(
     'note',
-    '{今|いま}は ダメージが {倍|ばい}に なるので {正解|せいかい}しても この {技|わざ}は たまらないよ',
+    '<n>{倍|ばい}の {間|あいだ}も {攻撃|こうげき}するよ。ただし、{正解|せいかい}しても この スキルは たまらないよ',
   ),
+  resume: t('note', '{効果|こうか}が {切|き}れた {次|つぎ}の {問題|もんだい}から たまるよ'),
+  spellCutUsed: t('note', 'この {問題|もんだい}では もう いその スキルを {早|はや}めたよ'),
+  allyCutUsed: t('note', 'この {問題|もんだい}では もう {仲間|なかま}の スキルを {早|はや}めたよ'),
+  noSpellCut: t('note', '{今|いま}は {早|はや}められる いその スキルが ないよ'),
+  noAllyCut: t('note', '{今|いま}は スキルを {早|はや}められる {仲間|なかま}が いないよ'),
   preview: t('label', '{使|つか}うと'),
   spellChange: t('label', '{残|のこ}り <from>{問|もん} → <to>{問|もん}'),
-  allyChange: t('label', 'あと <from>{回|かい} → <to>{回|かい}'),
+  allyChange: t('label', '{正解|せいかい} あと <from>{回|かい} → <to>{回|かい}'),
   allyHeal: t('bubble', '<name>の HPが <hp> {回復|かいふく}！'),
   guardChip: t('label', '{守|まも}り{中|ちゅう}'),
   strength: t('label', '{力|ちから} ＋<n>'),
@@ -60,8 +65,8 @@ export const SKILL_BATTLE = {
   /** こうたい を押せない理由：来られる子（連れていない仲間）が いない */
   reasonNoSwap: t('label', '{入|い}れ{替|か}われる {仲間|なかま}が いない'),
   /** こうたい の選ぶ窓（M26 の D3）：1段目は顔ぶれから出す子、2段目は連れていない仲間から来る子 */
-  koutaiOutTitle: t('label', 'だれと かわる？'),
-  koutaiInTitle: t('label', 'だれが {来|く}る？'),
+  koutaiOutTitle: t('label', '{誰|だれ}を {下|さ}げる？'),
+  koutaiInTitle: t('label', '{誰|だれ}を {呼|よ}ぶ？'),
   /** こうたい の選ぶ窓の、取りやめるボタン */
   koutaiCancel: t('label', 'やめる'),
   /** こうたい の選ぶ窓の2段目の、1段目に戻るボタン */
@@ -81,17 +86,17 @@ export const SKILL_BATTLE = {
    */
   mitooshi: t(
     'bubble',
-    '{見通|みとお}し！ {次|つぎ}は <target>に <low>〜<high>の <strong>{攻撃|こうげき}',
+    '{見通|みとお}し！ <target>に <strong>{攻撃|こうげき}。<low>〜<high>の ダメージ',
   ),
   /** みとおし：全体攻撃（<low>〜<high> は1匹ずつの量） */
   mitooshiSweep: t(
     'bubble',
-    '{見通|みとお}し！ {次|つぎ}は {全員|ぜんいん}に <low>〜<high>の <strong>{攻撃|こうげき}',
+    '{見通|みとお}し！ {次|つぎ}は {全員|ぜんいん}に <strong>{攻撃|こうげき}。1{匹|ぴき}ずつ <low>〜<high>の ダメージ',
   ),
   /** みとおし：かばう の子が代わりに受ける（全体攻撃なら全員の分の合計） */
   mitooshiCovered: t(
     'bubble',
-    '{見通|みとお}し！ {次|つぎ}は <target>が {代|か}わりに <low>〜<high> {受|う}ける',
+    '{見通|みとお}し！ {次|つぎ}は <target>が かばって <low>〜<high>の ダメージ',
   ),
   /** みとおし：まもりのたて で防げる */
   mitooshiShielded: t(

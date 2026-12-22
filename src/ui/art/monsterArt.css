@@ -121,15 +121,15 @@
   animation-duration: 0.37s;
   --recoil: 1.5;
 }
-/* 相手の攻撃：0.25 秒の間をおいて前に出る（M9 の D6）。ボスは腕を振る */
+/* 相手の攻撃：着弾に合わせて前に出る（M9 の D6）。ボスは腕を振る */
 .monster-art[data-pose="lunge"] .monster-art-frame {
-  animation: monster-lunge 0.5s 0.25s;
+  animation: monster-lunge calc(0.5s * var(--enemy-scale, 1)) var(--enemy-hit, 0.25s);
 }
 .monster-art[data-pose="lunge"] .monster-art-arm-l {
-  animation: monster-swing-l 0.5s 0.25s ease-in-out;
+  animation: monster-swing-l calc(0.5s * var(--enemy-scale, 1)) var(--enemy-hit, 0.25s) ease-in-out;
 }
 .monster-art[data-pose="lunge"] .monster-art-arm-r {
-  animation: monster-swing-r 0.5s 0.25s ease-in-out;
+  animation: monster-swing-r calc(0.5s * var(--enemy-scale, 1)) var(--enemy-hit, 0.25s) ease-in-out;
 }
 .monster-art[data-pose="down"] .monster-art-frame {
   animation: monster-down 0.9s forwards;

@@ -1122,7 +1122,7 @@
 }
 /* 被弾（ねらわれた子が揺れる）・正解の攻撃（順に跳ねる。得意の子は大きく） */
 .face-hit {
-  animation: face-shake 0.45s ease-in-out 0.3s both;
+  animation: face-shake calc(0.45s * var(--enemy-scale, 1)) ease-in-out var(--enemy-hit, 0.25s) both;
 }
 /* 1匹ずつ攻撃する（N17）：その子の cue の頭で跳ね、早めに頂点へ（敵に当たる演出と同時に見えるように。
    「そろって攻撃」のころの、2匹目・3匹目の時間差は外した。いその指摘、2026-12-11） */
@@ -1485,7 +1485,6 @@
   position: absolute;
   left: 50%;
   top: -6px;
-  animation-delay: 0.3s;
 }
 
 /* 知恵比べで仲間に なる（M19 の D9）：舞台の敵は跳ねてから、小さくなって下の なかまの帯へ入る。帯の顔は ぽんと出る */
@@ -1613,16 +1612,27 @@
   font-size: 16px;
 }
 .msec-text small {
+  text-wrap: pretty;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
   font-size: 13px;
   line-height: 1.6;
   font-weight: 700;
   color: #c4d4da;
+}
+.msec-text small.skill-rule {
+  text-wrap: balance;
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px solid #59707c;
+  color: #ffdf99;
 }
 .msec-skill {
   color: var(--q-gold);
   font-size: 18px !important;
 }
 .msec-ready {
+  text-wrap: balance;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -1832,6 +1842,7 @@
   gap: 7px;
 }
 .msg-room:has(.nc-rewards) .msg-xp > span {
+  font-size: 15.5px;
   line-height: 1.63;
 }
 .next-card.nc-rewards {

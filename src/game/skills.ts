@@ -92,7 +92,10 @@ export function skillStatus(save: Save, companionId: string, ctx: GameContext): 
         ? { usable: true }
         : { usable: false, reason: 'noEffect' }
     }
-    if ((skill === 'cover' || skill === 'endure') && (inSelect || inQuestion)) {
+    if (
+      (skill === 'cover' || skill === 'endure' || skill === 'waveWall') &&
+      (inSelect || inQuestion)
+    ) {
       const enemy = ctx.index.monsterById.get(battle.monsterId)
       const turn = battle.enemyTurns + 1
       if (!enemy || isChargeTurn(enemy, turn, battle.charging, ctx.balance))
@@ -105,6 +108,9 @@ export function skillStatus(save: Save, companionId: string, ctx: GameContext): 
       if (
         battle.shield ||
         (n === '大きな傘' &&
+          battle.cover &&
+          ctx.index.monsterById.get(battle.cover.by)?.skill === 'waveWall') ||
+        ((n === '大きな傘' || n === '波の壁') &&
           battle.skillUsers.some((id) => companionInfo(save, id, ctx)?.art?.n === '大きな傘'))
       )
         return { usable: false, reason: 'noEffect' }
@@ -161,6 +167,7 @@ export function skillStatus(save: Save, companionId: string, ctx: GameContext): 
       return hasWaitingSpells(save, ctx.balance)
         ? { usable: true }
         : { usable: false, reason: 'noEffect' }
+    case 'waveWall':
     case 'cover':
       if (!inSelect && !inQuestion) return { usable: false, reason: 'phase' }
       return battle.cover === null ? { usable: true } : { usable: false, reason: 'noEffect' }

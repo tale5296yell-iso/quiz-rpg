@@ -7,7 +7,7 @@
 import type { BattleState, GameEvent, GenreOption, RunState, Save } from '../../data/saveSchema.ts'
 import type { Monster, Question } from '../../data/schema.ts'
 import { guardState } from '../../game/allyGuard.ts'
-import { supportGroup } from '../../game/allySupport.ts'
+import { supportGroup, usedSupport } from '../../game/allySupport.ts'
 import type { GameContext } from '../../game/context.ts'
 import { retryBoostActive, turnChainBonus } from '../../game/damage.ts'
 import { enemyStats, isChargeTurn, sweepComing } from '../../game/enemy.ts'
@@ -51,7 +51,7 @@ import { COMPANION_SKILL_TEXT, GENRE_TEXT } from '../../text/names.ts'
 import { SKILL_BATTLE } from '../../text/partySkills.ts'
 import { SPELL_HINT, TIPS, TUTORIAL } from '../../text/tips.ts'
 import { levelAttackRate, rateText } from './attackView.ts'
-import { type SkillChange, skillChanges } from './skillPreviewView.ts'
+import { type SkillChange, skillChanges, tideChanges } from './skillPreviewView.ts'
 
 /** 画面が seenTips に記録する説明の ID */
 export const UI_TIP = {
@@ -99,6 +99,7 @@ export type BubbleId =
   | 'spellHintSaabisu'
   | 'spellHintKoutai'
   | 'spellHintErabiboshi'
+  | 'spellHintShionoaizu'
 
 export type Bubble = {
   readonly id: BubbleId
@@ -126,6 +127,7 @@ export type SpellButton = {
   readonly waitMax: number
   /** 1ステージに1回のスキル（こうたい。wait は「使った」の印。待ちの数を出さない。M26） */
   readonly perStage: boolean
+  readonly changes?: readonly SkillChange[]
 }
 
 /** 仲間の顔の欄（M19 の D11。クールタイムは正解の数で減る） */
@@ -151,6 +153,7 @@ export type MemberView = {
   readonly pausePower: number | null
   readonly changes: readonly SkillChange[]
   readonly guarding: boolean
+  readonly wallLeft?: number
   /** 輪の粒：満ちた数と、全部の数（つれているだけで効く子は 0・0） */
   readonly filled: number
   readonly need: number
@@ -274,8 +277,7 @@ function findEvent<T extends GameEvent['type']>(
   return events.find((e): e is Extract<GameEvent, { type: T }> => e.type === type)
 }
 
-function spellReason(save: Save, spell: SpellId, ctx: GameContext): string | null {
-  if (canCast(save, spell, ctx)) return null
+function spellReason(save: Save, spell: SpellId, ctx: GameContext): string {
   const run = save.run
   const battle = run?.battle
   if (run === null || battle === null || battle === undefined) return say(BATTLE.reasonNotNow)
@@ -290,6 +292,11 @@ function spellReason(save: Save, spell: SpellId, ctx: GameContext): string | nul
     if ((battle.current?.removed.length ?? 0) > 0) return say(BATTLE.reasonUsed)
   }
   if (spell === 'saabisu' && battle.phase !== 'selectGenre') return say(BATTLE.reasonSelectOnly)
+  if (spell === 'shionoaizu') {
+    if (battle.phase !== 'selectGenre') return say(BATTLE.reasonSelectOnly)
+    if (battle.isTutorial || run.mode !== 'stage') return say(BATTLE.reasonNotNow)
+    return say(usedSupport(battle, 'ally', ctx) ? SKILL_BATTLE.allyCutUsed : SKILL_BATTLE.noAllyCut)
+  }
   if (spell === 'wakeai') {
     if (battle.phase !== 'selectGenre') return say(BATTLE.reasonSelectOnly)
     if (battle.isTutorial || run.mode !== 'stage') return say(BATTLE.reasonNotNow)
@@ -325,6 +332,7 @@ function spellReason(save: Save, spell: SpellId, ctx: GameContext): string | nul
 /** ジャンル選択でも出題中でも使える型（それ以外は ジャンルを選ぶ前だけ） */
 const ANYTIME_SKILLS: readonly CompanionSkillId[] = [
   'cover',
+  'waveWall',
   'quickRead',
   'resetSpells',
   'resetAllies',
@@ -584,6 +592,7 @@ function bubbleOf(
         return !battle.genreOptions.some((o) => o.genre === weakness || favorites.includes(o.genre))
       },
     },
+    { spell: 'shionoaizu', when: 'selectGenre', id: 'spellHintShionoaizu' },
   ]
   for (const { spell, when, id, worth } of hints) {
     const hint = SPELL_HINT[spell]
@@ -688,9 +697,7 @@ function memberViews(
     if (info.art && !status.usable && status.reason === 'noEffect') {
       const group = supportGroup(skill)
       if (group) {
-        const used = battle.skillUsers.some(
-          (id) => supportGroup(ctx.index.monsterById.get(id)?.skill) === group,
-        )
+        const used = usedSupport(battle, group, ctx)
         reason =
           group === 'spell'
             ? say(used ? SKILL_BATTLE.spellCutUsed : SKILL_BATTLE.noSpellCut)
@@ -733,6 +740,9 @@ function memberViews(
             ? (battle.prepared?.power ?? null)
             : null,
         changes: status.usable && info.art ? skillChanges(save, m.id, run, ctx) : [],
+        ...(skill === 'waveWall' && run.battle?.cover?.by === m.id && !fainted
+          ? { wallLeft: run.battle.cover.left }
+          : {}),
         guarding:
           !fainted && (fort || (info.art?.n === '大きな傘' && battle.skillUsers.includes(m.id))),
         filled: passive ? 0 : info.cooldown - Math.min(m.cooldown, info.cooldown),
@@ -824,17 +834,21 @@ export function battleView(save: Save, ctx: GameContext): BattleView | null {
   const learned = learnedSpellsOf(save, ctx.balance)
   const spellButtons: SpellButton[] = battle.isTutorial
     ? []
-    : SPELL_IDS.filter((spell) => learned.includes(spell)).map((spell) => ({
-        spell,
-        castable: canCast(save, spell, ctx),
-        reason: spellReason(save, spell, ctx),
-        wait: spellCooldownOf(save, spell),
-        waitMax: ctx.balance.spells[spell].cooldown,
-        perStage: isPerStageSpell(spell, ctx.balance),
-      }))
+    : SPELL_IDS.filter((spell) => learned.includes(spell)).map((spell) => {
+        const castable = canCast(save, spell, ctx)
+        return {
+          spell,
+          castable,
+          reason: castable ? null : spellReason(save, spell, ctx),
+          wait: spellCooldownOf(save, spell),
+          waitMax: ctx.balance.spells[spell].cooldown,
+          perStage: isPerStageSpell(spell, ctx.balance),
+          ...(spell === 'shionoaizu' && castable ? { changes: tideChanges(run, ctx) } : {}),
+        }
+      })
   const sweep = sweepComing(monster, battle.enemyTurns, battle.charging, ctx.balance)
   const guard = guardState(save, battle, sweep, ctx)
-  // 受け流しの待機中も、全体攻撃の予告にはかばう印を出さない。
+  // 受け流しの待機中や波の壁では、肩代わりの予告を出さない。
   const shownBattle = guard.skipCover ? { ...battle, cover: null } : battle
   const members = memberViews(save, run, shownBattle, ctx, guard.fort)
   const shown = bubbleOf(save, run, battle, monster, members, ctx)
@@ -951,11 +965,13 @@ function coverer(cover: BattleState['cover'], members: readonly MemberView[]): s
 
 /** 顔の札の文（ふりがな記法つき） */
 export function memberChip(
-  m: Pick<MemberView, 'state' | 'usable'> & Partial<Pick<MemberView, 'pausePower' | 'guarding'>>,
+  m: Pick<MemberView, 'state' | 'usable'> &
+    Partial<Pick<MemberView, 'pausePower' | 'guarding' | 'wallLeft'>>,
   wait: number,
   sweepComing: boolean,
 ): string {
   if (m.pausePower && wait > 0 && m.state !== 'charged') return say(SKILL_BATTLE.pauseChip)
+  if (m.wallLeft) return say(SKILL_BATTLE.waveWallChip, { n: m.wallLeft })
   if (m.guarding) return say(SKILL_BATTLE.guardChip)
   switch (m.state) {
     case 'fainted':

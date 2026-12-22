@@ -2,7 +2,7 @@
 // 字は2つの層：インクの層（SVG フィルターで線のふちをゆらす）と、ふりがなの層（活字。ゆがませない）。
 // 読み上げには全文をそのまま渡す。読んでいる間は曲を小さくする。
 
-import { type CSSProperties, useEffect, useRef, useState } from 'react'
+import { type CSSProperties, useEffect, useId, useRef, useState } from 'react'
 import { toPlainText } from '../data/furigana.ts'
 import type { DisplayMode } from '../game/types.ts'
 import { STORY_LABEL, type StoryLetter } from '../text/story.ts'
@@ -79,7 +79,15 @@ export function LetterPaper({
 }
 
 /** 線のふちをゆらすフィルター（display: none にすると効かないブラウザがある） */
-function InkFilter({ id, hand }: { readonly id: string; readonly hand: Hand }) {
+function InkFilter({
+  id,
+  hand,
+  bleed,
+}: {
+  readonly id: string
+  readonly hand: Hand
+  readonly bleed: boolean
+}) {
   return (
     <svg width="0" height="0" className="lt-defs" aria-hidden="true">
       <defs>
@@ -97,7 +105,17 @@ function InkFilter({ id, hand }: { readonly id: string; readonly hand: Hand }) {
             scale={hand.edge}
             xChannelSelector="R"
             yChannelSelector="G"
+            result="ink"
           />
+          {bleed && (
+            <>
+              <feGaussianBlur in="ink" stdDeviation="1.4" result="bleed" />
+              <feMerge>
+                <feMergeNode in="bleed" />
+                <feMergeNode in="ink" />
+              </feMerge>
+            </>
+          )}
         </filter>
       </defs>
     </svg>
@@ -114,15 +132,16 @@ export function LetterSheet({
 }) {
   const hand = HANDS[letter.stage]
   const lines = handLines(letter.lines, hand)
-  const filterId = `lt-ink-${letter.stage}`
+  // 一覧と開いた手紙とで、筆跡が同じでもにじみの有無が違うことがある。
+  const filterId = `lt-ink-${useId()}`
   return (
-    <div className="lt-paper">
+    <div className={letter.sandy ? 'lt-paper lt-sandy' : 'lt-paper'}>
       <div className="sr-only">
         {letter.lines.map((line) => (
           <p key={line}>{toPlainText(line)}</p>
         ))}
       </div>
-      <InkFilter id={filterId} hand={hand} />
+      <InkFilter id={filterId} hand={hand} bleed={letter.sandy === true} />
       <div className="lt-text" aria-hidden="true" style={{ fontSize: `${hand.size}px` }}>
         <div className="lt-ink" style={{ filter: `url(#${filterId})` }}>
           <Lines lines={lines} mode={mode} />

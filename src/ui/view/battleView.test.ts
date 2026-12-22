@@ -88,6 +88,54 @@ function view(save: Save, c = ctx) {
   return v
 }
 
+describe('海の底の神殿の技', () => {
+  it('潮の合図の発動前に、対象と発動後の待ちが分かる', () => {
+    const base = veteranSave(0, [FIRST_COMPANION, SECOND])
+    const save = withMembers(
+      enter({
+        ...base,
+        progress: {
+          ...base.progress,
+          clearedAreaIds: Array.from({ length: 11 }, (_, i) => String(i)),
+        },
+      }),
+      { [FIRST_COMPANION]: { cooldown: 1 }, [SECOND]: { cooldown: 0 } },
+    )
+    const spell = (s: Save) => view(s).spells.find((x) => x.spell === 'shionoaizu')
+    expect(spell(save)).toMatchObject({
+      castable: true,
+      perStage: true,
+      changes: [{ key: FIRST_COMPANION, to: say(SKILL_BATTLE.allyChange, { from: 1, to: 0 }) }],
+    })
+    const used = act(save, { type: 'castSpell', spell: 'shionoaizu' }, ctx)
+    expect(spell(used)).toMatchObject({
+      castable: false,
+      reason: say(SKILL_BATTLE.reasonUsedThisStage),
+    })
+    expect(view(used).members[0]?.usable).toBe(true)
+  })
+
+  it('波の壁は全体攻撃で肩代わりせず、顔の下に残り回数を出す', () => {
+    const game = createGameContext(
+      {
+        ...ctx.content,
+        monsters: ctx.content.monsters.map((m) =>
+          m.id === FIRST_COMPANION ? { ...m, skill: 'waveWall' } : m,
+        ),
+      },
+      BALANCE,
+    )
+    const base = enterArea(veteran(), game)
+    const ready = withMembers(base, { [FIRST_COMPANION]: { cooldown: 0 } })
+    const used = act(ready, { type: 'useSkill', companionId: FIRST_COMPANION }, game)
+    const result = view(used, game)
+    expect(result.coverBy).toBeNull()
+    const member = result.members[0]
+    if (!member) throw new Error('仲間がいない')
+    expect(memberChip(member, member.need, true)).toBe(say(SKILL_BATTLE.waveWallChip, { n: 2 }))
+  })
+})
+
 describe('知恵比べの台本（D25・M19 の D9）', () => {
   it('T1：ジャンル選択で、弱点のジャンルを光らせて案内する', () => {
     const v = view(enter())

@@ -888,17 +888,8 @@ export function newSpellCriteria(all: readonly Ran[]): string[] {
       `${d <= RELIEF_MAX_WORSE + 1e-9 ? '〇' : '×'} 救済（エリア3）：${PLAYERS[player].label}・のんびりの3回以上負ける割合 たてあり ${pct(a.stats.bossLoss3Plus)} − なし ${pct(b.stats.bossLoss3Plus)} = ${signed(d * 100)}pt（標準誤差 ${(se * 100).toFixed(1)}pt。+2pt 以内）`,
     )
   }
-  for (const area of [
-    'cave',
-    'ruins',
-    'fruit',
-    'snow',
-    'festival',
-    'factory',
-    'observatory',
-    'library',
-    'volcano',
-  ] as const) {
+  for (const area of SIM_AREA_IDS) {
+    if (area === 'forest') continue
     const a = judged(area, 'mid')
     const b = ref(area, REF.noCharge, 'mid')
     if (a === undefined || b === undefined) continue

@@ -6,7 +6,9 @@ import { ceilByRate } from './rate.ts'
 import { modernSkills } from './skillRules.ts'
 
 export type GuardState = {
-  /** 受け流しを単体攻撃まで残し、この全体攻撃を全員で受ける */
+  /** 波の壁は攻撃対象を変えず、盾で防げなかった攻撃ごとに1回消費する。 */
+  readonly waveWall: boolean
+  /** 肩代わりをしない（全体攻撃に対する受け流し、または波の壁）。 */
   readonly skipCover: boolean
   /** 1発ごとの被害。全体攻撃をかばう場合も、切り上げてから足す */
   readonly reduce: (raw: number) => number
@@ -14,7 +16,12 @@ export type GuardState = {
   readonly fort: boolean
 }
 
-const unguarded: GuardState = { skipCover: false, reduce: (raw) => raw, fort: false }
+const unguarded: GuardState = {
+  waveWall: false,
+  skipCover: false,
+  reduce: (raw) => raw,
+  fort: false,
+}
 
 export function guardState(
   save: Save,
@@ -23,15 +30,18 @@ export function guardState(
   ctx: GameContext,
   miss = false,
 ): GuardState {
-  // 盾は仲間の技より優先。防いだ量を記録できるよう、軽減前の量のまま返す。
-  if (!modernSkills(save) || battle.shield) return unguarded
   const { allyRules } = ctx.balance
   const coverer = battle.cover?.by
-  const cover =
+  const owner =
     coverer && save.run?.members.some((m) => m.id === coverer && m.hp > 0)
-      ? companionInfo(save, coverer, ctx)?.art
+      ? companionInfo(save, coverer, ctx)
       : null
-  const skipCover = sweep && cover?.n === '受け流し'
+  const waveWall = owner?.monster.skill === 'waveWall'
+  // 盾は仲間の技より優先。防いだ量を記録できるよう、軽減前の量のまま返す。
+  if (battle.shield) return waveWall ? { ...unguarded, waveWall, skipCover: true } : unguarded
+  if (!modernSkills(save) && !waveWall) return unguarded
+  const cover = owner?.art
+  const skipCover = waveWall || (sweep && cover?.n === '受け流し')
   let rate = 0
   if (cover?.n === 'かばう') rate = allyRules.coverRate
   if (cover?.n === '受け流し' && !sweep) rate = cover.amt / 100
@@ -50,5 +60,12 @@ export function guardState(
     const prepared = companionInfo(save, battle.prepared.by, ctx)?.art
     if (prepared?.n === '星の守り') rate = Math.max(rate, prepared.amt / 100)
   }
-  return { skipCover, reduce: (raw) => ceilByRate(raw, 1 - rate), fort }
+  return {
+    skipCover,
+    waveWall,
+    reduce: waveWall
+      ? () => ctx.balance.party.skills.waveWall.damage
+      : (raw) => ceilByRate(raw, 1 - rate),
+    fort,
+  }
 }

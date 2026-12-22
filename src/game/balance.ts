@@ -93,6 +93,12 @@ export type CompanionSkillsBalance = {
   readonly openBook: SkillCooldown & { readonly starBoost: number }
   /** なんどでも（クマゴン）：次の正解 × power。まちがえても消えず、正解するまで残る */
   readonly persistDouble: SkillCooldown & { readonly power: number }
+  /** 波の壁はかばうと同じ枠で、受け手を変えずに1匹ごとのダメージを抑える。 */
+  readonly waveWall: SkillCooldown & {
+    readonly uses: number
+    readonly evolvedUses: number
+    readonly damage: number
+  }
   /** ほんき（ゴウエン）：次の1問に正解すると × power。誤答でも消える */
   readonly honki: SkillCooldown & { readonly power: number }
   /** みちしお（エイゴン）：候補の1つを得意のジャンルにし、その★を ＋starBoost */
@@ -178,6 +184,7 @@ const artFamily = {
   開く本: 'openBook',
   遠吠え: 'steadyDouble',
   本気: 'honki',
+  波の壁: 'waveWall',
 } as const satisfies Readonly<Record<string, CompanionSkillId>>
 
 export type AllyArt = {
@@ -401,6 +408,7 @@ export type Balance = {
       /** 最大HPに対する回復の割合（切り上げ） */
       readonly healRate: number
     }
+    readonly shionoaizu: SpellBalance & { readonly amount: number }
     readonly futatsukeshi: SpellBalance & {
       /** 消すまちがいの数 */
       readonly removeCount: number
@@ -535,7 +543,14 @@ export const BALANCE = {
     ),
     ...arts(['oodakon-cave'], '満ち潮', { ct: 4, amt: 1, extra: 1 }, { ct: 3, amt: 2, extra: 1 }),
     ...arts(
-      ['yotsuban-forest', 'kirariza-ruins', 'ginmimi-snow', 'orugori-factory', 'lumifere-library'],
+      [
+        'yotsuban-forest',
+        'kirariza-ruins',
+        'ginmimi-snow',
+        'orugori-factory',
+        'lumifere-library',
+        'hikariruka-seatemple',
+      ],
       'かけら集め',
       { ct: 0 },
       { ct: 0 },
@@ -552,7 +567,12 @@ export const BALANCE = {
       { ct: 3, amt: 3 },
       { ct: 3, amt: 4 },
     ),
-    ...arts(['nagamimi-ruins'], '聞き耳', { ct: 3, amt: 2, extra: 3 }, { ct: 3, amt: 2, extra: 3 }),
+    ...arts(
+      ['nagamimi-ruins', 'otoshigon-seatemple'],
+      '聞き耳',
+      { ct: 3, amt: 2, extra: 3 },
+      { ct: 3, amt: 2, extra: 3 },
+    ),
     ...arts(['shishiou-ruins'], '知恵の教え', { ct: 5 }, { ct: 4 }),
     ...arts(['paihari-fruit'], '早読み', { ct: 4, amt: 2 }, { ct: 4, amt: 3 }),
     ...arts(['goringo-fruit'], '追い打ち', { ct: 3, amt: 2 }, { ct: 3, amt: 3 }),
@@ -615,7 +635,7 @@ export const BALANCE = {
     ),
     ...arts(['yukiosa-snow'], '囲炉裏端', { ct: 5 }, { ct: 4 }),
     ...arts(
-      ['watapaka-festival', 'tsukimin-observatory', 'shiorin-library'],
+      ['watapaka-festival', 'tsukimin-observatory', 'shiorin-library', 'chinana-seatemple'],
       '小さな扉',
       { ct: 2, amt: 1 },
       { ct: 2, amt: 2 },
@@ -645,10 +665,10 @@ export const BALANCE = {
     ...arts(['nazofin-library'], '負けない2倍', { ct: 3 }, { ct: 3, turns: 2 }),
     ...arts(['jishoreon-library'], '引き比べ', { ct: 3, amt: 2 }, { ct: 3, amt: 3 }),
     ...arts(['houkin-library', 'hibayabusa-volcano'], '2倍', { ct: 2 }, { ct: 2, turns: 2 }),
-    ...arts(['mojikui-library'], '起こす', { ct: 5 }, { ct: 5 }),
+    ...arts(['mojikui-library', 'kadoban-seatemple'], '起こす', { ct: 5 }, { ct: 5 }),
     ...arts(['runkusu-library', 'kazandon-volcano'], '応援', { ct: 4, amt: 3 }, { ct: 3, amt: 3 }),
     ...arts(
-      ['zousho-library', 'hinotoge-volcano'],
+      ['zousho-library', 'hinotoge-volcano', 'shachigane-seatemple'],
       '大きな傘',
       { ct: 3, amt: 15 },
       { ct: 3, amt: 20 },
@@ -663,6 +683,12 @@ export const BALANCE = {
     ...arts(['yoroiwani-volcano'], 'かばう', { ct: 3, turns: 3 }, { ct: 3, turns: 4 }),
     ...arts(['hinokiba-volcano'], '遠吠え', { ct: 3, amt: 3 }, { ct: 3, amt: 4 }),
     ...arts(['gouen-volcano'], '本気', { ct: 6 }, { ct: 5 }),
+    ...arts(['eimon-seatemple'], '連携', { ct: 3, amt: 3 }, { ct: 2, amt: 3 }),
+    ...arts(['ammonan-seatemple'], '受け流し', { ct: 3, amt: 50 }, { ct: 3, amt: 60 }),
+    ...arts(['kaigaraika-seatemple'], '先駆け', { ct: 2, amt: 2 }, { ct: 2, amt: 3 }),
+    ...arts(['kabutozame-seatemple'], '2倍', { ct: 2 }, { ct: 2, turns: 2 }),
+    ...arts(['ryugu-seatemple'], '負けない2倍', { ct: 3 }, { ct: 2 }),
+    ...arts(['tamategame-seatemple'], '波の壁', { ct: 7, turns: 2 }, { ct: 7, turns: 3 }),
   },
   difficultyWeights: {
     relaxed: [40, 30, 20, 8, 2],
@@ -690,6 +716,7 @@ export const BALANCE = {
     observatory: { base: 390 },
     library: { base: 450 },
     volcano: { base: 520 },
+    seatemple: { base: 600 },
   },
   bossStats: {
     'kumagon-forest': { hp: { relaxed: 40, normal: 86, challenge: 96 }, attack: { relaxed: 5 } },
@@ -716,6 +743,10 @@ export const BALANCE = {
     'gouen-volcano': {
       hp: { relaxed: 1121, normal: 2288, challenge: 2794 },
       attack: { relaxed: 21, normal: 38 },
+    },
+    'tamategame-seatemple': {
+      hp: { relaxed: 1310, normal: 2750, challenge: 3300 },
+      attack: { relaxed: 26, normal: 47, challenge: 48 },
     },
   },
   party: {
@@ -828,6 +859,7 @@ export const BALANCE = {
       // ひらくほん（ショカン。M28 の D3。仮）
       openBook: { cooldown: 6, evolvedCooldown: 5, starBoost: 1 },
       persistDouble: { cooldown: 6, evolvedCooldown: 5, power: 2 },
+      waveWall: { cooldown: 7, evolvedCooldown: 7, uses: 2, evolvedUses: 3, damage: 1 },
       honki: { cooldown: 6, evolvedCooldown: 5, power: 3 },
       favoriteStar: { cooldown: 6, evolvedCooldown: 5, starBoost: 1 },
       resetAllies: { cooldown: 6, evolvedCooldown: 5 },
@@ -921,6 +953,7 @@ export const BALANCE = {
       cover: 'cooldown',
       persistDouble: 'cooldown',
       honki: 'cooldown',
+      waveWall: 'cooldown',
       favoriteStar: 'cooldown',
       resetAllies: 'cooldown',
       harvest: 'cooldown',
@@ -967,6 +1000,7 @@ export const BALANCE = {
     mitooshi: { cooldown: 5, learnAfterClears: 9 },
     // わけあい（M29）：HPを移す。こうたいと別に1ステージ1回
     wakeai: { cooldown: 1, learnAfterClears: 10, perStage: true },
+    shionoaizu: { cooldown: 1, learnAfterClears: 11, perStage: true, amount: 1 },
   },
   relief: {
     suggestRelaxedAfterLosses: 2,

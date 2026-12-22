@@ -152,6 +152,7 @@ export type IconName =
   /** みとおし（いそ の スキル。のぞいた先に 向かう 矢印。M28） */
   | 'foresee'
   | 'shareHp'
+  | 'tide'
 
 const ICONS: Readonly<Record<IconName, { readonly viewBox: string; readonly body: ReactNode }>> = {
   home: {
@@ -469,6 +470,15 @@ const ICONS: Readonly<Record<IconName, { readonly viewBox: string; readonly body
         strokeWidth="1.8"
         strokeLinejoin="round"
       />
+    ),
+  },
+  tide: {
+    viewBox: '0 0 24 24',
+    body: (
+      <g fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2">
+        <path d="M8 7l4-4 4 4m-4-4v9" stroke="#ffe2a0" />
+        <path d="M2 14q2.5-3 5 0t5 0 5 0 5 0M2 19q2.5-3 5 0t5 0 5 0 5 0" stroke="#7deaff" />
+      </g>
     ),
   },
   shareHp: {

@@ -1,4 +1,4 @@
-// タイトルの開発用パネルから火山の戦闘へ。必ず新しいプレイヤーを作り、既存の冒険には触れない。
+// タイトルの開発用パネルから火山・神殿の試遊へ。必ず新しいプレイヤーを作り、既存の冒険には触れない。
 // 開始時の顔ぶれ・スキルの貯まり・敗数だけを用意し、出題・ダメージ・再戦の判定は本体に任せる。
 import type { Save } from '../data/saveSchema.ts'
 import type { GameContext } from '../game/context.ts'
@@ -18,16 +18,28 @@ export const TRIALS = [
 ] as const
 
 export type Trial = (typeof TRIALS)[number][0]
-type TrialLevel = 27 | 50
+type TrialLevel = 27 | 28 | 50
+type TrialArea = 'volcano' | 'seatemple'
 
 /** Lvや再戦補正だけの差を比べられるように、同じ相手には同じ候補を出す。 */
-function startTrial(save: Save, ctx: GameContext, trial: Trial, level: TrialLevel): Save | null {
-  const area = ctx.index.areaById.get('volcano')
+function startTrial(
+  save: Save,
+  ctx: GameContext,
+  trial: Trial,
+  level: TrialLevel,
+  areaId: TrialArea,
+  entrance: boolean,
+): Save | null {
+  const area = ctx.index.areaById.get(areaId)
   const exp = ctx.balance.expTable[level - 1]
   if (area === undefined || exp === undefined) return null
-  const road = trial === 'road'
-  // 最終ステージはぬし本人が見学に回るため、遠吠えのヒノキバを連れて行く。
-  const party = ['hibayabusa-volcano', 'magutora-volcano', road ? area.bossId : 'hinokiba-volcano']
+  const road = trial === 'road' && !entrance
+  // ぬしは自分のステージでは見学。入口で試すときは前章までの仲間を連れていく。
+  const party = entrance
+    ? ['hibayabusa-volcano', 'magutora-volcano', 'gouen-volcano']
+    : areaId === 'seatemple'
+      ? ['otoshigon-seatemple', 'kabutozame-seatemple', road ? area.bossId : 'kaigaraika-seatemple']
+      : ['hibayabusa-volcano', 'magutora-volcano', road ? area.bossId : 'hinokiba-volcano']
   if (!party.every((id) => ctx.index.monsterById.has(id))) return null
   let ready = giveWhistle(save)
   for (const a of ctx.content.areas) {
@@ -35,7 +47,7 @@ function startTrial(save: Save, ctx: GameContext, trial: Trial, level: TrialLeve
       ready = clearNextArea(ready, ctx.content.areas)
   }
   const stageIndex = lastStageIndex(area) - (road ? 1 : 0)
-  const losses = trial === 'retry' ? 2 : 0
+  const losses = trial === 'retry' && !entrance ? 2 : 0
   const team: Save = {
     ...ready,
     progress: {
@@ -51,10 +63,11 @@ function startTrial(save: Save, ctx: GameContext, trial: Trial, level: TrialLeve
         UI_TIP.starMeaning,
         UI_TIP.skillFirst,
         ...SPELL_IDS.map(UI_TIP.spellHint),
-        ...(!road ? [`story:${area.id}:boss`] : []),
+        ...(!road && !entrance ? [`story:${area.id}:boss`] : []),
       ],
     },
   }
+  if (entrance) return team
   const enter = step(
     skipToBoss(team, area),
     {
@@ -63,9 +76,9 @@ function startTrial(save: Save, ctx: GameContext, trial: Trial, level: TrialLeve
       areaId: area.id,
       stageIndex,
       party,
-      // 弱点と得意の両方が初手に並ぶシード。道中は算数★5、ぬしは食べ物★4。
+      // 火山は弱点と得意の両方が初手に並ぶシード。道中は算数★5、ぬしは食べ物★4。
       seed: road ? 10 : 18,
-      firstZako: 'gotsutokage-volcano',
+      firstZako: areaId === 'seatemple' ? 'ryugu-seatemple' : 'gotsutokage-volcano',
     },
     ctx,
   )
@@ -81,6 +94,8 @@ export function trialActions(
   level: TrialLevel,
   id: string,
   now: number,
+  areaId: TrialArea = 'volcano',
+  entrance = false,
 ): AppAction[] {
   const ctx = readyCtx(state)
   if (
@@ -97,15 +112,17 @@ export function trialActions(
     type: 'createPlayer',
     id,
     now,
-    name: `試遊${level}${trial === 'road' ? '道中' : trial === 'retry' ? '再戦' : 'ぬし'}`,
+    name: entrance
+      ? '神殿入口'
+      : `試遊${level}${trial === 'road' ? '道中' : trial === 'retry' ? '再戦' : 'ぬし'}`,
     difficulty: 'normal',
     display: 'kanji',
   }
-  const trialSave = startTrial(newSave(create), ctx, trial, level)
+  const trialSave = startTrial(newSave(create), ctx, trial, level, areaId, entrance)
   if (trialSave === null) return []
   return [
     create,
     { type: 'debug', apply: (s) => (s.id === id && s.eventSeq === 0 ? trialSave : s) },
-    { type: 'navigate', route: 'play', now },
+    { type: 'navigate', route: entrance ? 'map' : 'play', now },
   ]
 }

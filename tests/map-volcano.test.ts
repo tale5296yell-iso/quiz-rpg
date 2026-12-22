@@ -1,4 +1,4 @@
-// M29 の地図。次のエリアを足しても、火山まで遊べる版の未実装の入り口を検査できるようにする。
+// 火山から神殿へ。M30 まで遊べる状態で、その先の入口も検査する。
 import { describe, expect, it } from 'vitest'
 import areasJson from '../src/data/areas.json'
 import artJson from '../src/data/art.json'
@@ -17,7 +17,7 @@ import {
   worldMap,
 } from '../src/ui/view/mapView.ts'
 
-const areas = AreasFileSchema.parse(areasJson).filter((a) => a.order <= 10)
+const areas = AreasFileSchema.parse(areasJson).filter((a) => a.order <= 11)
 const art = ArtCatalogSchema.parse(artJson)
 const map = worldMap(art)?.backdrop
 const layout = map && mapLayout(art, map)
@@ -47,7 +47,7 @@ describe('火山の谷の開通と地図の道', () => {
     ).toBeNull()
   })
 
-  it('神殿は火山で勝つまでは雲と錠。勝ったら雲が晴れるが、準備中で入れない', () => {
+  it('神殿は火山で勝つまでは雲と錠。勝ったら雲が晴れて入れる', () => {
     const before = mapAfterClear(9)
     const { spots, save } = mapAfterClear(10)
     const temple = spots.find((s) => s.id === 'seatemple')
@@ -59,9 +59,21 @@ describe('火山の谷の開通と地図の道', () => {
     })
     expect(cloudSea(before.spots, layout)?.edge).toBeGreaterThan(y)
     expect(cloudSea(spots, layout)?.edge).toBeLessThan(y)
-    expect(temple).toMatchObject({ playable: false, marks: { locked: false, soon: true } })
+    expect(temple).toMatchObject({ playable: true, marks: { locked: false, soon: false } })
     expect(revealAfterClear(spots, 'volcano', save)).toBe('seatemple')
-    expect(openedByClear(spots, 'volcano', save)).toBeNull()
+    expect(openedByClear(spots, 'volcano', save)).toBe('seatemple')
+    expect(pendingAreaOpen(spots, save)?.id).toBe('seatemple')
+    expect(MAP_UPCOMING).not.toHaveProperty('seatemple')
+  })
+
+  it('神殿をクリアすると、おもちゃの国が見えるが、まだ入れない', () => {
+    const { spots, save } = mapAfterClear(11)
+    expect(spots.find((s) => s.id === 'toyland')).toMatchObject({
+      playable: false,
+      marks: { locked: false, soon: true },
+    })
+    expect(revealAfterClear(spots, 'seatemple', save)).toBe('toyland')
+    expect(openedByClear(spots, 'seatemple', save)).toBeNull()
   })
 
   it('図書館から火山、火山から神殿の順で道がつながる', () => {

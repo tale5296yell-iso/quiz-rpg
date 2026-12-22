@@ -172,6 +172,7 @@ export const GameEventSchema = z.discriminatedUnion('type', [
     }),
     z.strictObject({ type: z.literal('spellCast'), spell: z.literal('yobinaoshi') }),
     z.strictObject({ type: z.literal('spellCast'), spell: z.literal('wakeai') }),
+    z.strictObject({ type: z.literal('spellCast'), spell: z.literal('shionoaizu') }),
     z.strictObject({ type: z.literal('spellCast'), spell: z.literal('mamorinotate') }),
     /** べつのみち：今の問題を、同じジャンル・同じ★の別の問題に替えた（M23） */
     z.strictObject({ type: z.literal('spellCast'), spell: z.literal('betsunomichi') }),
@@ -312,9 +313,9 @@ export const BattleStateSchema = z.strictObject({
       keepOnMiss: z.boolean(),
     })
     .nullable(),
-  /** かばう：次の敵の攻撃を、by の子が代わりに受ける（残り left 回。M19 の D7） */
+  /** かばう・波の壁の発動元と残り回数（波の壁は肩代わりせずに軽減） */
   cover: z.strictObject({ by: nonEmpty, left: z.int().min(1) }).nullable(),
-  /** このターンに スキルを使った仲間（1匹1ターン1回。答えると空。docs/monster-roster.md 3章） */
+  /** このターンに スキルを使った仲間と潮の合図の印（1匹1ターン1回。答えると空。docs/monster-roster.md 3章） */
   skillUsers: z.array(nonEmpty),
   /** まもりのたて が立っている（次の敵の攻撃を1回 0 に。M15 の D2） */
   shield: z.boolean(),

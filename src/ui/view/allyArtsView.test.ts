@@ -51,7 +51,7 @@ describe('仲間の新しい技と画面表示', () => {
         }
       }
     }
-    expect(names.size).toBe(40)
+    expect(names.size).toBe(41)
     expect([...new Set(errors)]).toEqual([])
   })
   it('傘のしずくの短縮結果・回復量と、仲よしの最大HP特典を出す', () => {

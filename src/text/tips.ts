@@ -57,5 +57,9 @@ export const SPELL_HINT: Readonly<Partial<Record<SpellId, TextEntry>>> = {
     'bubble',
     '{気絶|きぜつ}した {仲間|なかま}は「{交代|こうたい}」で {入|い}れ{替|か}えられるよ',
   ),
+  shionoaizu: t(
+    'bubble',
+    '「{潮|しお}の{合図|あいず}」で {仲間|なかま}の スキルを {早|はや}められるよ',
+  ),
   erabiboshi: t('bubble', '「{選|えら}び{星|ぼし}」で {好|す}きな ジャンルを {呼|よ}べるよ'),
 }

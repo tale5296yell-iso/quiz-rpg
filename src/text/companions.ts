@@ -168,6 +168,18 @@ export const CATCHPHRASE: Readonly<Record<string, TextEntry>> = {
   kazandon: t('bubble', '{焼|や}きいもが できたぞ。{半分|はんぶん}ずつ {食|た}べようぜ'),
   honoodori: t('bubble', 'わたしの {羽|はね}、どの {色|いろ}で {描|か}いたら いいかな？'),
   gouen: t('bubble', '{鉢巻|はちま}きを {締|し}めたら、まずは ひとっ{走|ぱし}りだ！'),
+  // 海の底の神殿
+  chinana: t('bubble', 'こっちを {見|み}ないでね。……でも、お{話|はなし}は してね'),
+  otoshigon: t('bubble', 'お{辞儀|じぎ}の ときは、{冠|かんむり}を {押|お}さえてて くれる？'),
+  eimon: t('bubble', '{背中|せなか}の {模様|もよう}、また {絵|え}に {描|か}いて くれる？'),
+  ammonan: t('bubble', '{坂道|さかみち}は {転|ころ}がった ほうが {速|はや}いよ！'),
+  kaigaraika: t('bubble', 'かじは {任|まか}せろ！ こぐのも おれだ！'),
+  kadoban: t('bubble', '{目|め}を {閉|と}じてても、{足音|あしおと}で {分|わ}かるぞ'),
+  kabutozame: t('bubble', 'ひと{泳|およ}ぎして くるぞ！ ……ただいま！'),
+  ryugu: t('bubble', 'わたしの しっぽの {先|さき}、そっちに あるかしら？'),
+  shachigane: t('bubble', '{潮|しお}の {流|なが}れに {乗|の}るぞ。せえのっ！'),
+  hikariruka: t('bubble', 'きゅいっ！ ぼくが {光|ひか}ったら、ついて きてね'),
+  tamategame: t('bubble', 'ゆっくり {聞|き}こう。おぬしの {旅|たび}の {続|つづ}きをな'),
 }
 
 /** ぬしが笛で来たときのせりふ（T12。父との思い出。first は新しく来たとき、again はダブり） */
@@ -255,6 +267,13 @@ export const BOSS_WHISTLE_LINE: Readonly<
   gouen: {
     first: t('bubble', 'あいつの {笛|ふえ}だ！ {今度|こんど}は おまえと {組|く}む {番|ばん}だな！'),
     again: t('bubble', 'もう {一度|いちど}か？ その {言葉|ことば}を {待|ま}ってたぞ！'),
+  },
+  tamategame: {
+    first: t(
+      'bubble',
+      'あいつの {笛|ふえ}じゃ。{今度|こんど}は わしが {会|あ}いに {行|い}く {番|ばん}じゃな',
+    ),
+    again: t('bubble', 'おお、いそ！ {今|いま} そっちへ {泳|およ}いで いくぞ'),
   },
 }
 

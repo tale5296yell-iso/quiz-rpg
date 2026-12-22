@@ -106,6 +106,12 @@ const wait = (ms: number) => new Promise<void>((resolve) => window.setTimeout(re
 const FLOATING: Readonly<Record<string, string>> = {
   yorupata: 'st-mon-wing',
   chouchin: 'st-mon-float',
+  // 神殿の道で泳ぐ子。砂から顔を出すチンアナと柱に巻きつくカドバンは足もとを浮かせない。
+  otoshigon: 'st-mon-float',
+  eimon: 'st-mon-float',
+  kaigaraika: 'st-mon-float',
+  kabutozame: 'st-mon-float',
+  shachigane: 'st-mon-float',
 }
 
 /** 道中だけ、枠に収めた後の立ち絵を足もとから拡大する。戦闘の倍率とは別に、体格で決める。 */

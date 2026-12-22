@@ -106,6 +106,16 @@ export const FIELD_AREA: Readonly<Record<string, Readonly<Record<string, TextEnt
     walk6: t('bubble', 'ころころと、{小石|こいし}の {転|ころ}がる {音|おと}が する…'),
     encounter: t('bubble', '{岩陰|いわかげ}から {何|なに}かが {飛|と}び{出|だ}して きた！'),
   },
+  seatemple: {
+    walk3: t('bubble', 'ぷくぷくと、どこかで {泡|あわ}の はじける {音|おと}が する…'),
+    walk4: t('bubble', 'ひんやりした {空気|くうき}が {頬|ほお}に {触|ふ}れる…'),
+    walk5: t('bubble', '{遠|とお}くから {低|ひく}い {歌声|うたごえ}が {響|ひび}いて くる…'),
+    walk6: t(
+      'bubble',
+      '{靴|くつ}の {中|なか}に、{浜辺|はまべ}の {砂|すな}が {少|すこ}し {残|のこ}って いる…',
+    ),
+    encounter: t('bubble', 'すいっと {何|なに}かが {近|ちか}づいて きた！'),
+  },
 }
 
 /** そのエリアの歩く言葉（共通の3つ＋エリアの言葉） */

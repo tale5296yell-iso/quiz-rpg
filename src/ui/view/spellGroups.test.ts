@@ -14,7 +14,7 @@ it('全スキルを一度ずつ、4つの目的に分ける', () => {
   const groups = spellGroups(all)
   expect(groups.map((g) => [g.id, g.skills.length, g.ready])).toEqual([
     ['heal', 3, 1],
-    ['guard', 3, 0],
+    ['guard', 4, 0],
     ['genre', 3, 0],
     ['quiz', 3, 0],
   ])

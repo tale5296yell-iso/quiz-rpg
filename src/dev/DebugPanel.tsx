@@ -54,27 +54,30 @@ export type DebugPanelProps = {
 }
 
 export default function DebugPanel({ state, dispatch, play, story, talking }: DebugPanelProps) {
-  const [open, setOpen] = useState(() => new URLSearchParams(window.location.search).has('volcano'))
+  const params = new URLSearchParams(window.location.search)
+  const temple = params.has('seatemple')
+  const trialId = temple ? 'seatemple' : 'volcano'
+  const [open, setOpen] = useState(() => temple || params.has('volcano'))
   const [trial, setTrial] = useState<Trial>('boss')
   const [listening, setListening] = useState<TrackId | null>(null)
   const [callId, setCallId] = useState('')
   const save = currentSave(state)
   const ctx = readyCtx(state)
-  const volcano = open && state.route === 'title' ? ctx?.index.areaById.get('volcano') : undefined
+  const trialArea = open && state.route === 'title' ? ctx?.index.areaById.get(trialId) : undefined
   const [prepared, setPrepared] = useState(false)
   // 試遊では一覧を経由しない。戦闘開始時の絵の写しを取る前に敵と仲間の読み込みを済ませる。
   useEffect(() => {
-    if (volcano === undefined || ctx === null) return
+    if (trialArea === undefined || ctx === null) return
     let current = true
     setPrepared(false)
-    const urls = areaArtUrls(volcano, ctx.index.monsterById, ctx.content.art, ART_URLS)
+    const urls = areaArtUrls(trialArea, ctx.index.monsterById, ctx.content.art, ART_URLS)
     void preloadImages(urls).then(() => {
       if (current) setPrepared(true)
     })
     return () => {
       current = false
     }
-  }, [volcano, ctx])
+  }, [trialArea, ctx])
   // 進行中のステージのエリア。なければ、ステージを選ぶ画面で開いているエリア（ボスの まえへ で鍵を外す）
   const areaId = save?.run?.areaId ?? (state.route === 'stages' ? state.stageAreaId : null) ?? null
   const area = areaId === null || ctx === null ? undefined : ctx.index.areaById.get(areaId)
@@ -109,9 +112,38 @@ export default function DebugPanel({ state, dispatch, play, story, talking }: De
       </button>
       {open ? (
         <div className="mt-1 flex max-h-[70dvh] flex-col gap-2 overflow-auto rounded border border-stone-400 bg-stone-50/95 p-2">
-          {volcano !== undefined ? (
+          {trialArea !== undefined ? (
             <section className="grid gap-1 rounded border border-amber-500 bg-amber-50 p-2">
-              <strong className="text-sm">火山で試す（ふつう）</strong>
+              <strong className="text-sm">
+                {temple ? '海の底の神殿' : '火山'}で試す（ふつう）
+              </strong>
+              {temple ? (
+                <button
+                  type="button"
+                  className={button}
+                  disabled={
+                    !prepared ||
+                    talking ||
+                    state.storage === 'loading' ||
+                    state.storage === 'writeFailed'
+                  }
+                  onClick={() => {
+                    const actions = trialActions(
+                      state,
+                      trial,
+                      28,
+                      newPlayerId(),
+                      Date.now(),
+                      trialId,
+                      true,
+                    )
+                    for (const action of actions) dispatch(action)
+                    if (actions.length > 0) setOpen(false)
+                  }}
+                >
+                  神殿の入口から（Lv28・火山の仲間）
+                </button>
+              ) : null}
               <div className="grid grid-cols-3 gap-1">
                 {TRIALS.map(([key, label]) => (
                   <button
@@ -122,18 +154,24 @@ export default function DebugPanel({ state, dispatch, play, story, talking }: De
                     onClick={() => setTrial(key)}
                   >
                     {key === trial ? '✓ ' : ''}
-                    {label}
+                    {temple && key === 'road' ? '道中・波の壁' : label}
                   </button>
                 ))}
               </div>
-              <p>ヒバヤブサ・マグトラ・{trial === 'road' ? 'ゴウエン' : 'ヒノキバ'}</p>
+              <p>
+                {temple ? (
+                  <>タツカンムリ・カブトフカ・{trial === 'road' ? 'タマテガメ' : 'カイガライカ'}</>
+                ) : (
+                  <>ヒバヤブサ・マグトラ・{trial === 'road' ? 'ゴウエン' : 'ヒノキバ'}</>
+                )}
+              </p>
               <p>
                 {prepared
                   ? 'スキル満タン。押すと試遊用のプレイヤーを1人追加します。'
-                  : '火山の絵を読み込み中…'}
+                  : '絵を読み込み中…'}
               </p>
               <div className="grid grid-cols-2 gap-1">
-                {([27, 50] as const).map((level) => (
+                {(temple ? ([28, 50] as const) : ([27, 50] as const)).map((level) => (
                   <button
                     key={level}
                     type="button"
@@ -145,7 +183,14 @@ export default function DebugPanel({ state, dispatch, play, story, talking }: De
                       talking
                     }
                     onClick={() => {
-                      const actions = trialActions(state, trial, level, newPlayerId(), Date.now())
+                      const actions = trialActions(
+                        state,
+                        trial,
+                        level,
+                        newPlayerId(),
+                        Date.now(),
+                        trialId,
+                      )
                       for (const action of actions) dispatch(action)
                       if (actions.length > 0) setOpen(false)
                     }}
@@ -162,7 +207,7 @@ export default function DebugPanel({ state, dispatch, play, story, talking }: De
               disabled={talking || state.storage === 'loading' || state.storage === 'writeFailed'}
               onClick={() => dispatch({ type: 'navigate', route: 'title', now: Date.now() })}
             >
-              火山で試す（タイトルに戻って選ぶ）
+              {temple ? '神殿' : '火山'}で試す（タイトルに戻って選ぶ）
             </button>
           ) : null}
           <div className="grid grid-cols-2 gap-1">

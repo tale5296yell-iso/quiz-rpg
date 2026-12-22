@@ -78,16 +78,16 @@ describe('runSim', () => {
 })
 
 describe('シナリオ', () => {
-  it('本番のエリアを順番にすべて測り、火山の谷の7ステージも平均224問を目安にする', () => {
+  it('本番のエリアを順番にすべて測り、ランク3の7ステージは平均224問を目安にする', () => {
     const areas = [...productionContent().areas].sort((a, b) => a.order - b.order)
     expect(SIM_AREA_IDS).toEqual(areas.map((area) => area.id))
-    expect(TARGETS.find((t) => t.area === 'volcano' && t.metric === 'questionsMean')).toMatchObject(
-      {
+    for (const area of ['library', 'volcano', 'seatemple']) {
+      expect(TARGETS.find((t) => t.area === area && t.metric === 'questionsMean')).toMatchObject({
         player: 'mid',
         difficulty: 'relaxed',
         max: 224,
-      },
-    )
+      })
+    }
   })
 
   it('判定のシナリオは、2つの組 × 想定3 × 難易度3 × いそ の スキル（あり・いやしだけ・なし）。顔ぶれは first', () => {
@@ -146,6 +146,7 @@ describe('集計と判定', () => {
         erabiboshi: 0,
         mitooshi: 0,
         wakeai: 0,
+        shionoaizu: 0,
       },
       zakoBattleQuestions: [3, 5],
       questionsByStage: [10],

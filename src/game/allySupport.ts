@@ -4,13 +4,40 @@ import type { AllyArt } from './balance.ts'
 import type { GameContext } from './context.ts'
 import { activeMembers, companionInfo, type Member } from './party.ts'
 import { ceilByRate } from './rate.ts'
-import { isPerStageSpell } from './spells.ts'
 import { type CompanionSkillId, SPELL_IDS, type SpellId } from './types.ts'
 
 export function supportGroup(skill: CompanionSkillId | undefined) {
   if (skill === 'cheer' || skill === 'resetAllies') return 'ally'
   if (skill === 'quickRead' || skill === 'resetSpells') return 'spell'
   return null
+}
+
+// 仲間のIDとは重ならない印。仲間の短縮技と潮の合図は、どちらかを1問に1回。
+export const TIDE_USER = 'iso:shionoaizu'
+
+export function usedSupport(battle: BattleState, group: 'ally' | 'spell', ctx: GameContext) {
+  return battle.skillUsers.some((id) =>
+    id === TIDE_USER
+      ? group === 'ally'
+      : supportGroup(ctx.index.monsterById.get(id)?.skill) === group,
+  )
+}
+
+function cutTargets(run: RunState, ctx: GameContext) {
+  return activeMembers(run.members).filter(
+    (m) => m.cooldown > 0 && !supportGroup(ctx.index.monsterById.get(m.id)?.skill),
+  )
+}
+
+/** 待ちがある仲間だけ。応援と同様、短縮技を持つ子のスキルは早めない。 */
+export function tidePlan(run: RunState, ctx: GameContext) {
+  if (!run.battle || usedSupport(run.battle, 'ally', ctx)) return null
+  const targets = cutTargets(run, ctx)
+  if (!targets.length) return null
+  const { amount } = ctx.balance.spells.shionoaizu
+  return run.members.map((m) =>
+    targets.includes(m) ? { ...m, cooldown: Math.max(0, m.cooldown - amount) } : m,
+  )
 }
 
 export function pausesOnBoost(save: Save, id: string, ctx: GameContext) {
@@ -54,17 +81,14 @@ export function supportPlan(
   evolved: boolean,
   ctx: GameContext,
 ): Support | null {
-  const group = (id: string) => supportGroup(ctx.index.monsterById.get(id)?.skill)
-  const kind = group(by)
-  if (!kind || battle.skillUsers.some((id) => group(id) === kind)) return null
+  const kind = supportGroup(ctx.index.monsterById.get(by)?.skill)
+  if (!kind || usedSupport(battle, kind, ctx)) return null
   const rules = ctx.balance.allyRules
   let members = run.members
   const spellCooldowns = { ...run.spellCooldowns }
   const spellCuts = { ...run.spellCuts }
   if (kind === 'ally') {
-    const targets = activeMembers(members).filter(
-      (m) => m.id !== by && m.cooldown > 0 && !group(m.id),
-    )
+    const targets = cutTargets(run, ctx)
     if (!targets.length) return null
     if (art.n === '湯けむり')
       targets.sort((a, b) => ratio(save, a, ctx) - ratio(save, b, ctx)).splice(1)
@@ -80,7 +104,7 @@ export function supportPlan(
   let changed = false
   for (const s of SPELL_IDS) {
     const left = spellCooldowns[s] ?? 0
-    if (!left || isPerStageSpell(s, ctx.balance)) continue
+    if (!left || ctx.balance.spells[s].perStage) continue
     let amount = art.n === '直し屋' ? left : art.amt
     if (
       (art.n === '傘のしずく' && s === 'mamorinotate') ||

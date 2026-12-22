@@ -13,6 +13,7 @@ const NAMES: Readonly<Record<AllyArt['n'], string>> = {
   満ち潮: '{満|み}ち{潮|しお}',
   何度でも: '{何度|なんど}でも',
   本気: '{本気|ほんき}',
+  波の壁: '{波|なみ}の{壁|かべ}',
   知恵の教え: '{知恵|ちえ}の{教|おし}え',
   実りの歌: '{実|みの}りの{歌|うた}',
   連携: '{連携|れんけい}',
@@ -111,6 +112,8 @@ function effect(art: AllyArt, info: CompanionInfo, balance: Balance): string {
       return `ほかの {仲間|なかま} {全員|ぜんいん}の スキルが、${amt}{回|かい} {正解|せいかい}した {分|ぶん}だけ たまる`
     case '湯けむり':
       return `スキルを {早|はや}められる {仲間|なかま}で HPバーが {一番|いちばん} {短|みじか}い 1{匹|ぴき}の HPを ${amt}％ {回復|かいふく}し、スキルを {正解|せいかい}${rules.steamCut}{回分|かいぶん} ためる`
+    case '波の壁':
+      return `{次|つぎ}の ${turns}{回|かい}の {攻撃|こうげき}で {受|う}ける ダメージが ${skills.waveWall.damage}に なる。{全体攻撃|ぜんたいこうげき}でも 1{匹|ぴき}ずつ ${skills.waveWall.damage}に なる`
     case 'かばう':
       return `{敵|てき}の {攻撃|こうげき}を ${turns}{回|かい} {引|ひ}き{受|う}け、ダメージを ${Math.round(rules.coverRate * 100)}％ {減|へ}らす。{全体攻撃|ぜんたいこうげき}も 1{匹|ぴき}で {全員分|ぜんいんぶん} {受|う}ける`
     case '受け流し':
@@ -156,7 +159,7 @@ export function skillRuleOf(info: CompanionInfo, balance: Balance): string | nul
       return say(
         t(
           'note',
-          `{交代|こうたい}と {分|わ}け{合|あ}いは {除|のぞ}く。{守|まも}りの{盾|たて}・{癒|いや}し・スープは、{次|つぎ}に {使|つか}うまで それぞれ {合計|ごうけい}${balance.allyRules.cutLimit}{問分|もんぶん}まで {早|はや}められる`,
+          `1ステージに 1{回|かい}の スキルは {除|のぞ}く。{守|まも}りの{盾|たて}・{癒|いや}し・スープは、{次|つぎ}に {使|つか}うまで それぞれ {合計|ごうけい}${balance.allyRules.cutLimit}{問分|もんぶん}まで {早|はや}められる`,
         ),
       )
     case 'もう一押し':

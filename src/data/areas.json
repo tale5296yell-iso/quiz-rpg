@@ -1716,5 +1716,236 @@
       "boss": "volcano-lair",
       "sheet": "sheet-volcano"
     }
+  },
+  {
+    "id": "seatemple",
+    "order": 11,
+    "name": "{海|うみ}の{底|そこ}の{神殿|しんでん}",
+    "theme": [
+      "ikimono",
+      "rekishi"
+    ],
+    "stages": [
+      {
+        "name": "{浜辺|はまべ}の{石段|いしだん}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "chinana-seatemple",
+          "otoshigon-seatemple",
+          "eimon-seatemple",
+          "ammonan-seatemple"
+        ],
+        "fields": ["seatemple-field-1"],
+        "guide": {
+          "relaxed": 27,
+          "normal": 27,
+          "challenge": 28
+        },
+        "missions": [
+          {
+            "kind": "weakness",
+            "count": 1
+          },
+          {
+            "kind": "combo",
+            "combo": 4
+          },
+          {
+            "kind": "keepHp"
+          }
+        ]
+      },
+      {
+        "name": "さんごの{小道|こみち}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "otoshigon-seatemple",
+          "eimon-seatemple",
+          "ammonan-seatemple",
+          "kaigaraika-seatemple"
+        ],
+        "fields": ["seatemple-field-2"],
+        "guide": {
+          "relaxed": 27,
+          "normal": 27,
+          "challenge": 28
+        },
+        "missions": [
+          {
+            "kind": "variety",
+            "count": 4
+          },
+          {
+            "kind": "stars",
+            "stars": 2,
+            "count": 3
+          },
+          {
+            "kind": "skill",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "name": "{海底|かいてい}の{砂地|すなち}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "eimon-seatemple",
+          "ammonan-seatemple",
+          "kaigaraika-seatemple",
+          "kadoban-seatemple"
+        ],
+        "fields": ["seatemple-field-2"],
+        "guide": {
+          "relaxed": 27,
+          "normal": 27,
+          "challenge": 28
+        },
+        "missions": [
+          {
+            "kind": "combo",
+            "combo": 3
+          },
+          {
+            "kind": "weakness",
+            "count": 2
+          },
+          {
+            "kind": "quick",
+            "questions": 22
+          }
+        ]
+      },
+      {
+        "name": "{石柱|せきちゅう}の{並|なら}ぶ{道|みち}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "ammonan-seatemple",
+          "kaigaraika-seatemple",
+          "kadoban-seatemple",
+          "kabutozame-seatemple"
+        ],
+        "fields": ["seatemple-field-3"],
+        "guide": {
+          "relaxed": 28,
+          "normal": 28,
+          "challenge": 28
+        },
+        "missions": [
+          {
+            "kind": "keepHp"
+          },
+          {
+            "kind": "skill",
+            "count": 2
+          },
+          {
+            "kind": "variety",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "name": "{泡|あわ}の{回廊|かいろう}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "kaigaraika-seatemple",
+          "kadoban-seatemple",
+          "kabutozame-seatemple",
+          "ryugu-seatemple"
+        ],
+        "fields": ["seatemple-field-3"],
+        "guide": {
+          "relaxed": 28,
+          "normal": 28,
+          "challenge": 28
+        },
+        "missions": [
+          {
+            "kind": "stars",
+            "stars": 3,
+            "count": 2
+          },
+          {
+            "kind": "quick",
+            "questions": 27
+          },
+          {
+            "kind": "combo",
+            "combo": 4
+          }
+        ]
+      },
+      {
+        "name": "{真珠|しんじゅ}の{明|あ}かり",
+        "zakoCount": 4,
+        "monsterIds": [
+          "ammonan-seatemple",
+          "kadoban-seatemple",
+          "kabutozame-seatemple",
+          "ryugu-seatemple"
+        ],
+        "fields": ["seatemple-field-4"],
+        "guide": {
+          "relaxed": 28,
+          "normal": 28,
+          "challenge": 28
+        },
+        "missions": [
+          {
+            "kind": "weakness",
+            "count": 3
+          },
+          {
+            "kind": "variety",
+            "count": 4
+          },
+          {
+            "kind": "keepHp"
+          }
+        ]
+      },
+      {
+        "name": "{貝殻|かいがら}の{大門|おおもん}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "kadoban-seatemple",
+          "kabutozame-seatemple",
+          "ryugu-seatemple",
+          "shachigane-seatemple"
+        ],
+        "fields": ["seatemple-field-4"],
+        "guide": {
+          "relaxed": 28,
+          "normal": 28,
+          "challenge": 29
+        },
+        "missions": [
+          {
+            "kind": "skill",
+            "count": 2
+          },
+          {
+            "kind": "weakness",
+            "count": 3
+          },
+          {
+            "kind": "combo",
+            "combo": 5
+          }
+        ]
+      }
+    ],
+    "bossId": "tamategame-seatemple",
+    "rareMonsterId": "hikariruka-seatemple",
+    "trainingMonsterIds": [
+      "training1-seatemple",
+      "training2-seatemple",
+      "training3-seatemple"
+    ],
+    "art": {
+      "boss": "seatemple-lair",
+      "sheet": "sheet-seatemple"
+    }
   }
 ]

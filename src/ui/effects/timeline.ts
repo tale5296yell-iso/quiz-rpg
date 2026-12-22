@@ -81,6 +81,7 @@ export type CueKind =
   // M28：みとおし（敵の次の番を知らせた）
   | 'mitooshi'
   | 'wakeai'
+  | 'shionoaizu'
   | 'playerDefeated'
 
 /** 演出の効果（CSS のアニメーションに対応する） */
@@ -564,6 +565,8 @@ export function buildTimeline(
             say(SKILL_BATTLE.koutai, { out: nameOf(event.out), in: nameOf(event.in) }),
             'flash',
           )
+        } else if (event.spell === 'shionoaizu') {
+          push('shionoaizu', say(SKILL_BATTLE.shionoaizu), 'flash')
         } else if (event.spell === 'mitooshi') {
           // みとおし（M28 の D4）：敵の次の番（状態は変わらない）
           push('mitooshi', mitooshiMessage(event, nameOf), 'flash')

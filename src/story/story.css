@@ -905,6 +905,23 @@
   box-shadow: 0 8px 24px rgb(0 0 0 / 0.6);
   animation: st-in 0.4s ease-out;
 }
+/* 波打ち際の手紙。紙の端に砂の粒を残し、文字にはかけない。 */
+.lt-sandy::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 3px 6px, #935821 1px, transparent 1.6px) 0 0 / 17px 13px,
+    radial-gradient(circle at 8px 3px, #b77b3a 0.8px, transparent 1.5px) 0 0 / 13px 11px,
+    radial-gradient(circle at 5px 2px, #846436 0.7px, transparent 1.2px) 0 0 / 9px 17px,
+    radial-gradient(circle at 2px 1px, #fffbdf 1px, transparent 1.4px) 0 0 / 11px 19px,
+    #c8935559;
+  mask-image:
+    radial-gradient(ellipse 32% 25% at 3% 101%, black 15%, transparent),
+    radial-gradient(ellipse 16% 37% at 100% 0%, black 12%, transparent),
+    radial-gradient(ellipse 15% 8% at 60% 100%, black, transparent);
+}
 .lt-paper * {
   text-shadow: none;
 }

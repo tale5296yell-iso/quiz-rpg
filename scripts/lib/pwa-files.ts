@@ -66,6 +66,7 @@ export const DEFERRED_BACKDROP_AREA_IDS = [
   'observatory',
   'library',
   'volcano',
+  'seatemple',
 ] as const
 
 /** 1エリアの背景の枚数（戦闘・すみか・道1〜4） */

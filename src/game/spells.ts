@@ -4,6 +4,7 @@
 // 状態の書き換え（クールタイム、図鑑に記録するなど）は run.ts の step が行う。
 
 import type { GenreOption, RunState, Save } from '../data/saveSchema.ts'
+import { tidePlan } from './allySupport.ts'
 import type { Balance } from './balance.ts'
 import type { GameContext } from './context.ts'
 import { enemyStats } from './enemy.ts'
@@ -35,7 +36,7 @@ export function learnedSpellsOf(save: Save, balance: Balance): SpellId[] {
   return learnedSpells(save.progress.clearedAreaIds.length, balance)
 }
 
-/** 1ステージに1回だけのスキル（こうたい・わけあい）。残りは「使った」の印で、答えても・はやよみ・なおしや でも減らない */
+/** 1ステージに1回だけのスキル（こうたい・わけあい・潮の合図）。残りは「使った」の印で、答えても・はやよみ・なおしや でも減らない */
 export function isPerStageSpell(spell: SpellId, balance: Balance): boolean {
   return balance.spells[spell].perStage === true
 }
@@ -339,6 +340,8 @@ export function canCast(save: Save, spell: SpellId, ctx: GameContext): boolean {
       return inSelect && run.members.length > 0 && koutaiCandidates(save, ctx).length > 0
     case 'erabiboshi':
       return inSelect && battle.genreOptions.length > 0 && erabiboshiGenres(save, ctx).length > 0
+    case 'shionoaizu':
+      return inSelect && run.mode === 'stage' && tidePlan(run, ctx) !== null
     case 'wakeai':
       return inSelect && run.mode === 'stage' && wakeaiTransfer(save, ctx) !== null
     case 'mitooshi':
@@ -371,6 +374,7 @@ export function spellAvailability(save: Save, ctx: GameContext): Record<SpellId,
     erabiboshi: entry('erabiboshi'),
     mitooshi: entry('mitooshi'),
     wakeai: entry('wakeai'),
+    shionoaizu: entry('shionoaizu'),
   }
 }
 

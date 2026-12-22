@@ -93,6 +93,112 @@ function hits(save: Save) {
   return event.hits.map((h) => h.damage)
 }
 
+describe('海の底の神殿の技', () => {
+  const wall = 'tamategame-seatemple'
+  const tide = { type: 'castSpell', spell: 'shionoaizu' } as const
+  const cheer = 'runkusu-library'
+  const read = 'otoshigon-seatemple'
+  function cleared(save: Save, count = 11): Save {
+    return {
+      ...save,
+      progress: {
+        ...save.progress,
+        clearedAreaIds: content.areas.slice(0, count).map((a) => a.id),
+      },
+    }
+  }
+  function wait(save: Save, ...cooldowns: number[]): Save {
+    const run = runOf(save)
+    return {
+      ...save,
+      run: { ...run, members: run.members.map((m, i) => ({ ...m, cooldown: cooldowns[i] ?? 0 })) },
+    }
+  }
+
+  it.each([
+    [0, 2],
+    [evolved, 3],
+  ])('波の壁は全体攻撃で全員に1ずつ、残りは1回だけ減る（経験値%s）', (exp, times) => {
+    const save = use(cleared(setup([wall, cover, star], exp, 2)), wall)
+    expect(battleOf(save).cover).toEqual({ by: wall, left: times })
+    expect(tryAct(save, { type: 'useSkill', companionId: cover }, ctx)).toBe(save)
+    const preview = act(reload(save), { type: 'castSpell', spell: 'mitooshi' }, ctx)
+    expect(preview.events[0]).toMatchObject({ sweep: true, covered: false, low: 1, high: 1 })
+    const sweep = miss(preview)
+    expect(sweep.events.find((e) => e.type === 'enemyAttack')).toMatchObject({
+      covered: false,
+      sweep: true,
+      hits: [wall, cover, star].map((targetId) => ({ targetId, damage: 1 })),
+    })
+    expect(battleOf(sweep).cover?.left).toBe(times - 1)
+    let current = sweep
+    for (let i = 1; i < times; i++) {
+      current = miss(next(reload(current)))
+      expect(current.events.find((e) => e.type === 'enemyAttack')).toMatchObject({
+        covered: false,
+        damage: 1,
+      })
+    }
+    expect(battleOf(current).cover).toBeNull()
+    const over = miss(next(current))
+    expect(over.events.find((e) => e.type === 'enemyAttack')?.damage).toBeGreaterThan(1)
+  })
+
+  it('波の壁は盾と力をためる番で減らず、ためた攻撃も1に抑える', () => {
+    const base = setup([wall, cover], evolved)
+    const blocked = miss(act(use(base, wall), shield, ctx))
+    expect(battleOf(blocked).cover?.left).toBe(3)
+    const before = question(next(blocked), 1, 'sansu', {
+      monsterId: 'tamategame-seatemple',
+      enemyTurns: BALANCE.bossCharge.every - 2,
+    })
+    const charging = miss(before)
+    expect(battleOf(charging)).toMatchObject({ charging: true, cover: { by: wall, left: 3 } })
+    const hit = miss(next(charging))
+    expect(hit.events.find((e) => e.type === 'enemyAttack')).toMatchObject({
+      charged: true,
+      damage: 1,
+    })
+    expect(battleOf(hit).cover?.left).toBe(2)
+  })
+
+  it('潮の合図は神殿クリア後、ジャンル選択中に一度だけ。短縮技と気絶した子を除く', () => {
+    const base = wait(setup([wall, twice, read], evolved), 2, 1, 2)
+    const before = cleared(base)
+    for (const invalid of [
+      cleared(base, 10),
+      choose(before, ctx),
+      wait(before, 0, 0, 2),
+      { ...before, run: { ...runOf(before), mode: 'training' as const } },
+    ]) {
+      expect(tryAct(invalid, tide, ctx)).toBe(invalid)
+    }
+    const used = reload(act(before, tide, ctx))
+    expect(used.events).toEqual([{ type: 'spellCast', spell: 'shionoaizu' }])
+    expect(runOf(used).members.map((m) => m.cooldown)).toEqual([1, 0, 2])
+    const later = next(miss(used))
+    expect(tryAct(later, tide, ctx)).toBe(later)
+    const run = runOf(before)
+    const weak = {
+      ...before,
+      run: { ...run, members: run.members.map((m) => (m.id === wall ? { ...m, hp: 0 } : m)) },
+    }
+    expect(runOf(act(weak, tide, ctx)).members.map((m) => m.cooldown)).toEqual([2, 0, 2])
+  })
+
+  it('潮の合図と応援は1問にどちらか1回。再読込後も守り、次の問題で解除する', () => {
+    const before = cleared(wait(setup([wall, cheer], evolved), 6))
+    const first = reload(act(before, tide, ctx))
+    const aid = { type: 'useSkill', companionId: cheer } as const
+    expect(tryAct(first, aid, ctx)).toBe(first)
+    const second = reload(act(before, aid, ctx))
+    expect(tryAct(second, tide, ctx)).toBe(second)
+    const later = next(miss(first))
+    expect(tryAct(later, aid, ctx)).not.toBe(later)
+    expect(tryAct(later, tide, ctx)).toBe(later)
+  })
+})
+
 describe('防御を発動して受ける攻撃', () => {
   it('盾が先に効く。再開と全体攻撃を挟んでも受け流しは次の単体まで残る', () => {
     const save = setup([parry, star], 0, 1)

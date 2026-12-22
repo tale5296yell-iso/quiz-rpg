@@ -3,6 +3,7 @@
 
 import type { LossStreak, Save } from '../data/saveSchema.ts'
 import type { Content } from '../data/schema.ts'
+import { guardState } from './allyGuard.ts'
 import type { Balance } from './balance.ts'
 import type { GameContext } from './context.ts'
 import { damageRange, enemyStats, sweepBase, sweepComing } from './enemy.ts'
@@ -208,10 +209,12 @@ export function dangerMemberIds(save: Save, ctx: GameContext): string[] {
   if (battle.shield) return []
   const next = nextEnemyAttack(save, ctx)
   if (next === null) return []
-  const limit = next.perHit * ctx.balance.danger.hpAtOrBelowEnemyAttackTimes
   const active = activeMembers(run.members)
+  const guard = battle.cover ? guardState(save, battle, next.sweep, ctx) : null
+  const perHit = guard?.waveWall ? guard.reduce(next.perHit) : next.perHit
+  const limit = perHit * ctx.balance.danger.hpAtOrBelowEnemyAttackTimes
   // 全体攻撃を かばう で受ける子は、全員の分を受ける（いその決定 2026-12-11）
-  const coverBy = next.sweep ? (battle.cover?.by ?? null) : null
+  const coverBy = next.sweep && !guard?.waveWall ? (battle.cover?.by ?? null) : null
   return active
     .filter((m) => m.hp <= (m.id === coverBy ? limit * active.length : limit))
     .map((m) => m.id)

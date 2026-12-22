@@ -78,6 +78,20 @@ describe('場面の並び', () => {
     expect(lightOf(boss, dusk - 1)).toBe('late')
     expect(lightOf(boss, dusk)).toBe('dusk')
   })
+  it('ヨーヨンは数え直した後、ホウキンは数え直す前に間を置く', () => {
+    const yoyon = sceneSteps({ kind: 'road', areaId: 'festival', stageIndex: 2 })
+    const houkin = sceneSteps({ kind: 'road', areaId: 'library', stageIndex: 4 })
+    expect(yoyon.slice(-3)).toMatchObject([
+      { line: { who: 'yoyon', text: '……いーち。' } },
+      { kind: 'still', inTalk: true },
+      { line: { who: 'narration' } },
+    ])
+    expect(houkin.slice(-3)).toMatchObject([
+      { line: { who: 'iso' } },
+      { kind: 'still', inTalk: true },
+      { line: { who: 'houkin', text: '……1029、1030、1031……。' } },
+    ])
+  })
   it('「……。」だけの窓は、1つの章に1回まで', () => {
     for (const [areaId, chapter] of Object.entries(STORY_CHAPTERS)) {
       const lines = [...chapter.road.flat(), ...chapter.boss, ...chapter.after]

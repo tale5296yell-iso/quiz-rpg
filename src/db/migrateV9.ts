@@ -16,8 +16,16 @@ function statsOf(id: string): MigrationStats | undefined {
 // 各組は旧基礎HPに掛ける割合（十分率）、新最大HPの列番号。旧版の切り上げを整数で再現。
 const SCALES = { relaxed: [10, 1], normal: [15, 2], challenge: [18, 3] } as const
 
-function oldMaxima(stats: MigrationStats, difficulty: Difficulty): number[] {
-  return stats[0].map((base) => Math.ceil((base * SCALES[difficulty][0]) / 10))
+// 旧表の順は新しい版から。旧 repairRun は最大HPの引き下げ時に残HPだけを切り詰め、
+// 累積ダメージは維持した。修復後の合計は「下げた後の最大HP＋修復前に与えた分」。
+// その後に攻撃しても合計は変わらない。引き上げや、下げる前の上限以上には広げない。
+function* oldBattles(stats: MigrationStats, difficulty: Difficulty) {
+  const maxima = stats[0].map((base) => Math.ceil((base * SCALES[difficulty][0]) / 10))
+  for (const max of maxima) yield { max, total: max }
+  for (const [i, max] of maxima.entries()) {
+    const previous = maxima[i + 1] ?? max
+    for (let total = max + 1; total < previous; total++) yield { max, total }
+  }
 }
 
 function remaining(oldHp: number, oldMax: number, newMax: number): number {
@@ -66,8 +74,10 @@ export function migrateV9toV10(raw: unknown): unknown {
     throw new Error('戦闘中の敵を特定できない')
   }
 
-  const oldMax = enemyHp + damageDealt
-  if (!oldMaxima(stats, difficulty).includes(oldMax)) throw new Error('旧最大HPが一致しない')
+  const oldMax = Array.from(oldBattles(stats, difficulty)).find(
+    ({ max, total }) => enemyHp <= max && enemyHp + damageDealt === total,
+  )?.max
+  if (oldMax === undefined) throw new Error('旧最大HPが一致しない')
   const newMax = stats[SCALES[difficulty][1]]
   const hp = remaining(enemyHp, oldMax, newMax)
   // 旧版の敗北経験値率は1。全滅の結果から［次へ］を押すまでは未付与。lost では再付与しない。
@@ -91,7 +101,6 @@ export function validLegacyDefeatExp(save: Save): boolean {
   if (
     stats === undefined ||
     exp === undefined ||
-    battle.legacyDefeatExp >= exp ||
     run.mode !== 'stage' ||
     !battle.isBoss ||
     battle.isTutorial ||
@@ -103,12 +112,13 @@ export function validLegacyDefeatExp(save: Save): boolean {
   }
   const max = stats[SCALES[battle.difficulty][1]]
   if (battle.enemyHp + battle.damageDealt !== max) return false
-  // 旧最大HPは最大443。旧残HPを全て試し、丸め後の残HPと付与額が両方一致する組を探す。
-  for (const oldMax of oldMaxima(stats, battle.difficulty)) {
+  // 修復前に与えた分も累積に残り、旧版では付与額が基礎経験値を超える場合もある。
+  // 旧残HPを全て試し、丸め後の残HPと付与額が両方一致する組だけを認める。
+  for (const { max: oldMax, total } of oldBattles(stats, battle.difficulty)) {
     for (let hp = 1; hp <= oldMax; hp++) {
       if (
         remaining(hp, oldMax, max) === battle.enemyHp &&
-        Math.floor((exp * (oldMax - hp)) / oldMax) === battle.legacyDefeatExp
+        Math.floor((exp * (total - hp)) / oldMax) === battle.legacyDefeatExp
       ) {
         return true
       }

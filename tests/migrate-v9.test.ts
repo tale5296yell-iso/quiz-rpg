@@ -50,9 +50,9 @@ function old(save: Save) {
 }
 
 // ゴウエンに最後の1匹を倒され、答えの結果を表示しているところ。設定はのんびりに切替済み。
-function defeated(id = 'kinokon-forest'): Save {
-  const area = ctx.index.areaById.get('volcano')
-  if (!area) throw new Error('火山がありません')
+function defeated(id = 'kinokon-forest', areaId = 'volcano'): Save {
+  const area = ctx.index.areaById.get(areaId)
+  if (!area) throw new Error(areaId)
   const base = veteran(0, [id])
   const start = enter(
     {
@@ -62,7 +62,7 @@ function defeated(id = 'kinokon-forest'): Save {
         ...base.progress,
         companions: [...base.progress.companions, { id: 'mokomoko-forest', visits: 1, exp: 0 }],
         clearedAreaIds: ctx.content.areas.map((a) => a.id).filter((k) => k !== area.id),
-        reachedStage: { volcano: area.stages.length - 1 },
+        reachedStage: { [area.id]: area.stages.length - 1 },
       },
     },
     ctx,
@@ -85,7 +85,7 @@ function defeated(id = 'kinokon-forest'): Save {
     ctx,
   )
   const down = answerWrong(choose(boss, ctx), ctx)
-  expect(battleOf(down)).toMatchObject({ phase: 'result', monsterId: 'gouen-volcano' })
+  expect(battleOf(down)).toMatchObject({ phase: 'result', monsterId: area.bossId })
   expect(runOf(down).members[0]?.hp).toBe(0)
   return patch({ ...down, profile: base.profile }, { enemyHp: 123, damageDealt: 246 })
 }
@@ -146,6 +146,61 @@ describe('v9 → v10 の途中セーブ', () => {
         raw: { run: { battle: { enemyHp: hp, damageDealt: 24 - hp } } },
       })
     }
+  })
+
+  it('旧版で敵の残HPだけ切り詰めて再保存した後も、修復後の残り割合で再開する', () => {
+    const start = veteran()
+    const cave = enter(
+      {
+        ...start,
+        progress: { ...start.progress, clearedAreaIds: ['forest'] },
+      },
+      ctx,
+      1,
+      'cave',
+    )
+    expect(battleOf(cave).monsterId).toBe('fugutto-cave')
+    // v7で18から1削り、旧版の修復で17→13。累積1は残る。再開後にさらに3削った場合も含む。
+    for (const [enemyHp, damageDealt, hp] of [
+      [13, 1, 19],
+      [10, 4, 15],
+    ] as const) {
+      const raw = deepFreeze(old(patch(cave, { enemyHp, damageDealt })))
+      const restored = read(raw)
+      expect(battleOf(restored)).toMatchObject({ enemyHp: hp, damageDealt: 19 - hp })
+      expect(read(restored)).toEqual(restored)
+      const file = JSON.stringify({ app: 'shitteru-quest', kind: 'save', save: raw })
+      expect(parseImportText(file, ctx)).toEqual({ ok: true, save: restored, repairs: [] })
+    }
+    for (const [enemyHp, damageDealt] of [
+      [14, 1],
+      [13, 6],
+      [11, 1],
+    ] as const) {
+      expect(decodeSave(old(patch(cave, { enemyHp, damageDealt })), ctx)).toEqual({
+        ok: false,
+        reason: 'invalid',
+      })
+    }
+  })
+
+  it('図書館の旧ぬしの修復は未付与の経験値も一度だけ引き継ぐ', () => {
+    const down = defeated('kinokon-forest', 'library')
+    // ふつうで360→330へ変更。既に6削ってから修復され、さらに30削って敗北。
+    const restored = read(old(patch(down, { enemyHp: 300, damageDealt: 36 })))
+    expect(battleOf(restored)).toMatchObject({
+      enemyHp: Math.round((1930 * 300) / 330),
+      legacyDefeatExp: 20,
+    })
+    const lost = act(read(restored), { type: 'next' }, ctx)
+    expect(lost.progress.companions[0]?.exp).toBe(20)
+    expect(battleOf(lost)).not.toHaveProperty('legacyDefeatExp')
+    expect(decodeSave(patch(restored, { legacyDefeatExp: 35 }), ctx).ok).toBe(false)
+    // 修復前に29削り、修復後の330から329削った極端な場合。これを超える累積は生じない。
+    const last = read(old(patch(down, { enemyHp: 1, damageDealt: 358 })))
+    expect(battleOf(last).legacyDefeatExp).toBe(206)
+    expect(read(last)).toEqual(last)
+    expect(decodeSave(patch(last, { legacyDefeatExp: 207 }), ctx).ok).toBe(false)
   })
 
   it('知恵比べと撃破済みの残数、問題、答え、乱数は変えない', () => {

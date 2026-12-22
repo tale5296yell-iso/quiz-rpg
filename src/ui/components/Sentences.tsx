@@ -3,7 +3,7 @@
 
 import { useLayoutEffect, useRef } from 'react'
 import type { DisplayMode } from '../../game/types.ts'
-import { breakSentences } from '../../text/sentences.ts'
+import { quizSentences } from '../../text/sentences.ts'
 import { Ruby } from './Ruby.tsx'
 
 export function Sentences({ text, mode }: { readonly text: string; readonly mode: DisplayMode }) {
@@ -23,7 +23,7 @@ export function Sentences({ text, mode }: { readonly text: string; readonly mode
   }, [text, mode])
   return (
     <span ref={ref}>
-      <Ruby text={breakSentences(text)} mode={mode} />
+      <Ruby text={quizSentences(text, mode)} mode={mode} />
     </span>
   )
 }

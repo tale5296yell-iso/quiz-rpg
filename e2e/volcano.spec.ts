@@ -1,5 +1,5 @@
 // M29。開発用パネルは準備と戦闘の早送りにだけ使う。初クリアの通知と再開は実際の画面を通す。
-import { expect, type Page, test } from '@playwright/test'
+import { expect, type Locator, type Page, test } from '@playwright/test'
 import {
   addCompanions,
   atEachViewport,
@@ -8,6 +8,8 @@ import {
   debugPress,
   expectInside,
   expectLayout,
+  idle,
+  PARTY_FACE,
   PROD_DB_NAME,
   passBossClear,
   playUntil,
@@ -25,6 +27,72 @@ const shots = 'test-results/volcano'
 const opened = '.sheetm-wrap .sheetm'
 
 test.use({ viewport: phones[0] })
+
+// 1回目で窓が消えた後も、同じ場所を指で押す。ボタンを探し直すと背面への連打にならない。
+async function doubleTap(page: Page, button: Locator) {
+  await button.tap({ trial: true })
+  const box = await button.boundingBox()
+  if (!box) throw new Error('連打するボタンが見つからない')
+  const x = box.x + box.width / 2
+  const y = box.y + box.height / 2
+  await page.touchscreen.tap(x, y)
+  await page.waitForTimeout(110)
+  await page.touchscreen.tap(x, y)
+}
+
+test.describe('スキルの窓を閉じた直後の連打', () => {
+  test.use({ hasTouch: true })
+
+  test('下のジャンルや答えに当たらず、少し待てば知らせの途中でも選べる', async ({ page }) => {
+    await page.routeWebSocket(/^ws:\/\/(?:localhost|127\.0\.0\.1):\d+\//, () => {})
+    await page.goto('/?debug&volcano&seed=1')
+    await page.getByRole('button', { name: 'Lv50 で開始' }).tap()
+    const genre = page.locator('.gbtn').first()
+    const face = page.locator(PARTY_FACE).first()
+    const skills = page.locator('.pband-skill')
+    const use = page.locator('.spell-use')
+    await expect(genre).toBeEnabled()
+    await settle(page)
+
+    // 仲間の窓は、戻るだけなら戦闘の進行番号も変わらない。
+    await face.tap()
+    await doubleTap(page, page.locator('.msheet .cbtn-quiet'))
+    await expect(page.locator('.msheet')).toHaveCount(0)
+    await expect(genre).toBeVisible()
+    await face.tap()
+    await doubleTap(page, page.locator('.msheet .sheet-actions .cbtn').last())
+    await expect(page.locator('.hud-quick .gbtn').first()).toBeVisible()
+    await idle(page)
+    await settle(page)
+
+    await skills.tap()
+    await settle(page)
+    await doubleTap(page, page.locator('.sheet-close'))
+    await expect(page.locator('.spell-sheet')).toHaveCount(0)
+    await expect(genre).toBeVisible()
+    await settle(page)
+    await skills.tap()
+    await settle(page)
+    await page.locator('[data-group="genre"]').tap()
+    await page.locator('[data-spell="miyaburu"]').tap()
+    await doubleTap(page, use)
+    // 連打からさらに350ms（合計460ms）なら、まだ演出中でも早送りできる。
+    await page.waitForTimeout(350)
+    await page.locator('.hud-quick .gbtn').first().tap()
+
+    const answers = page.locator('.cmd-answers')
+    await expect(answers).toHaveAttribute('data-armed', 'true')
+    await skills.tap()
+    await settle(page)
+    await page.locator('[data-group="guard"]').tap()
+    await page.locator('[data-spell="mitooshi"]').tap()
+    await doubleTap(page, use)
+    await page.waitForTimeout(350)
+    await page.locator('.hud-quick .cmd-answers .cbtn').first().tap()
+    await expect(answers).toHaveCount(0)
+    await expect(page.locator('.cbtn-mark').first()).toBeVisible()
+  })
+})
 
 async function prepare(page: Page, clears: number) {
   // 共有の開発サーバーで別ファイルを編集しても、検査中の画面を自動で開き直さない。

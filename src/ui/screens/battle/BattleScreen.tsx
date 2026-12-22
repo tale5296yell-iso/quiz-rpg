@@ -5,12 +5,15 @@
 import { useEffect, useRef, useState } from 'react'
 import { toPlainText } from '../../../data/furigana.ts'
 import { ART_URLS } from '../../../data/load.ts'
+import type { ActionBody } from '../../../game/run.ts'
 import { stageNumber } from '../../../game/stages.ts'
-import type { GenreId, SpellId } from '../../../game/types.ts'
+import type { SpellId } from '../../../game/types.ts'
 import { BATTLE } from '../../../text/battle.ts'
 import { say } from '../../../text/entry.ts'
+import { INPUT_GUARD_MS } from '../../effects/playback.ts'
 import { tapAdvances } from '../../effects/tapAnywhere.ts'
 import { isFieldCue } from '../../effects/timeline.ts'
+import { useInputGuard } from '../../effects/useInputGuard.ts'
 import { backdropUrl, battleBackdrop } from '../../view/artView.ts'
 import { battleView, preparedPlusOf, wakeaiView } from '../../view/battleView.ts'
 import { erabiboshiPickerView } from '../../view/erabiboshiView.ts'
@@ -80,6 +83,9 @@ export function BattleScreen(props: PlayProps) {
   const [wakeaiSeq, setWakeaiSeq] = useState<number | null>(null)
   const seq = save.eventSeq
   const playing = cue !== null
+  // 窓の決定・閉じるの連打が下の4択に当たらないようにする。仲間の窓も含め、同じ問題に戻るときも待つ。
+  const skillsOpen = state.spellMenuOpen || memberOpen?.seq === seq
+  const guardGrid = useInputGuard(skillsOpen ? 'skills' : 'grid', skillsOpen, INPUT_GUARD_MS)
   // 正解のあと（とどめでない・全員 気絶していない・案内がない）は、結果で止まらずに次のジャンル選びへ進む。
   // 答えと解説は、次のジャンル選びの窓に残す（学びが要るのは間違えたとき。いその決定 2026-12-11）。
   // 開発用の ?autonext=N は、待つ時間を N ミリ秒にする
@@ -135,6 +141,18 @@ export function BattleScreen(props: PlayProps) {
   const won = phase === 'won' && !isBoss && !playing
   // スキル・呪文の知らせの途中でも、ジャンル・答えを押せる（残りを飛ばして送る。いその指摘 2026-12-11）
   const quick = playing && interruptible && (phase === 'selectGenre' || phase === 'question')
+  const choose = (action: Extract<ActionBody, { type: 'chooseGenre' | 'answer' }>) => {
+    const send = () => sendGame(dispatch, save, [action])
+    return guardGrid(
+      quick
+        ? () => {
+            finishPlayback()
+            send()
+          }
+        : guard(send, { silent: true }),
+      { silent: true },
+    )
+  }
   const win = won ? outcomeView(save, ctx) : null
   const area = ctx.index.areaById.get(view.run.areaId)
   // ザコ戦は、直前に歩いた道の絵のまま（M25、いその決定）。ボス戦と道の絵がないときは戦闘の絵
@@ -446,26 +464,8 @@ export function BattleScreen(props: PlayProps) {
               playing={playing && !quick}
               highlight={highlight}
               mode={mode}
-              onGenre={(genre: GenreId) =>
-                quick
-                  ? () => {
-                      finishPlayback()
-                      sendGame(dispatch, save, [{ type: 'chooseGenre', genre }])
-                    }
-                  : guard(() => sendGame(dispatch, save, [{ type: 'chooseGenre', genre }]), {
-                      silent: true,
-                    })
-              }
-              onAnswer={(choice: string) =>
-                quick
-                  ? () => {
-                      finishPlayback()
-                      sendGame(dispatch, save, [{ type: 'answer', choice }])
-                    }
-                  : guard(() => sendGame(dispatch, save, [{ type: 'answer', choice }]), {
-                      silent: true,
-                    })
-              }
+              onGenre={(genre) => choose({ type: 'chooseGenre', genre })}
+              onAnswer={(choice) => choose({ type: 'answer', choice })}
             />
           )}
         </div>

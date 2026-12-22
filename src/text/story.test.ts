@@ -138,6 +138,34 @@ describe('章の中身', () => {
     }
   })
 
+  it('道中で初めて話す相手を、いそが名前で呼ぶ前に、会話の中でその名前が出ている', () => {
+    for (const area of writtenAreas) {
+      const chapter = STORY_CHAPTERS[area.id]
+      if (!chapter) continue
+      const heard = chapter.entry.filter((l) => l.who !== 'narration' && l.who !== 'iso')
+      for (const lines of chapter.road) {
+        const speakers = new Set(lines.map((l) => l.who))
+        const partners = monstersJson.filter(
+          (m) => m.id.endsWith(`-${area.id}`) && speakers.has(m.baseId),
+        )
+        for (const line of lines) {
+          if (line.who === 'narration') continue
+          if (line.who !== 'iso') {
+            heard.push(line)
+            continue
+          }
+          for (const { name } of partners) {
+            if (!line.text.includes(name)) continue
+            expect(
+              heard.some((l) => l.text.includes(name)),
+              line.text,
+            ).toBe(true)
+          }
+        }
+      }
+    }
+  })
+
   it('道中で話すモンスターは1匹で、そのステージに出る（最初の相手になる）。相手は2体以上（勝った後に話すので）', () => {
     for (const area of areasJson) {
       for (const [i, lines] of (STORY_CHAPTERS[area.id]?.road ?? []).entries()) {

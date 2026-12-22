@@ -1180,7 +1180,7 @@
     },
     "kabutozame": {
       "aspect": 1.135,
-      "battleScale": 1.1,
+      "battleScale": 1.25,
       "eyes": {
         "x": 0.7681,
         "y": 0.4211,
@@ -1190,7 +1190,7 @@
     },
     "ryugu": {
       "aspect": 0.9015,
-      "battleScale": 1.19,
+      "battleScale": 1.35,
       "eyes": {
         "x": 0.6734,
         "y": 0.1508,
@@ -1200,7 +1200,7 @@
     },
     "shachigane": {
       "aspect": 1.2542,
-      "battleScale": 1.16,
+      "battleScale": 1.3,
       "eyes": {
         "x": 0.734,
         "y": 0.5543,

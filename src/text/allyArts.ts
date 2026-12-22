@@ -159,7 +159,7 @@ export function skillRuleOf(info: CompanionInfo, balance: Balance): string | nul
       return say(
         t(
           'note',
-          `1ステージに 1{回|かい}の スキルは {除|のぞ}く。{守|まも}りの{盾|たて}・{癒|いや}し・スープは、{次|つぎ}に {使|つか}うまで それぞれ {合計|ごうけい}${balance.allyRules.cutLimit}{問分|もんぶん}まで {早|はや}められる`,
+          `1ステージ 1{回|かい}の {技|わざ}は {除|のぞ}く。{守|まも}りの{盾|たて}・{癒|いや}し・スープは それぞれ {次|つぎ}に {使|つか}うまで {合計|ごうけい}${balance.allyRules.cutLimit}{問分|もんぶん} {早|はや}められる`,
         ),
       )
     case 'もう一押し':

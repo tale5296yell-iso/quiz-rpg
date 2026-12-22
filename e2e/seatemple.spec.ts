@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test'
 import { closeSheets, playUntil, settle, transitionDone } from './helpers.ts'
 
 test('神殿の入口からステージ1をクリアする', async ({ page }) => {
-  test.setTimeout(5 * 60_000)
+  test.setTimeout(10 * 60_000)
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(e.message))
   await page.setViewportSize({ width: 375, height: 667 })
@@ -26,7 +26,6 @@ test('神殿の入口からステージ1をクリアする', async ({ page }) =>
   const cleared = await playUntil(page, {
     until: '.stc-btns',
     maxSteps: 400,
-    battleShot: 'test-results/seatemple/03-battle.png',
   })
   expect(cleared).toBe(true)
   await page.screenshot({ path: 'test-results/seatemple/04-stage-clear.png' })

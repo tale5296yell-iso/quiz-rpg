@@ -2705,20 +2705,15 @@
     0 2px 1px #130a06,
     0 0 6px #150908;
 }
-.battle .choose-call:before,
 .battle .choose-call:after {
   content: "";
   display: block;
   pointer-events: none;
-  margin: 0 auto 5px;
-  width: 90%;
-  height: clamp(31px, 6dvh, 46px);
-  background: url(orn-swords.svg) center / contain no-repeat;
-}
-.battle .choose-call:after {
-  height: 15px;
-  background-image: url(orn-line.svg);
-  margin: 5px auto 0;
+  margin: 8px auto 0;
+  width: 134px;
+  height: 10px;
+  opacity: 0.85;
+  background: url(orn-line.svg) center / contain no-repeat;
 }
 .battle .msg-tab:after,
 .battle .spell-sheet .sheet-top:after,
@@ -2737,16 +2732,6 @@
   line-height: 1.72;
   font-size: 18px;
   color: #fff8e7;
-}
-@media (max-height: 599px) {
-  .battle .choose-call:before {
-    height: 28px;
-    margin-bottom: 2px;
-  }
-  .battle .choose-call:after {
-    height: 10px;
-    margin-top: 2px;
-  }
 }
 .battle .hud:has(.cmd-next-bare) .msg {
   flex: 1 1 auto;

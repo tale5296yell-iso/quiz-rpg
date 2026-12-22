@@ -334,15 +334,15 @@ describe('M27 の知らせ：ほしよみ は ためた子の技の名前で、�
     }
     const used = act(ready, { type: 'useSkill', companionId: FIRST_COMPANION }, starCtx)
     const skill = buildTimeline(ready, used, starCtx).find((c) => c.kind === 'skill')
-    expect(skill?.text).toContain('ほしよみ')
+    expect(skill?.text).toContain('{星|ほし}{読|よ}み')
     const asked = choose(used, starCtx)
     const hit = answerRight(asked, starCtx)
     const prepared = buildTimeline(asked, hit, starCtx).find((c) => c.kind === 'preparedHit')
-    expect(prepared?.text).toContain('ほしよみ')
-    expect(prepared?.text).not.toContain('ほしあげ')
+    expect(prepared?.text).toContain('{星|ほし}{読|よ}み')
+    expect(prepared?.text).not.toContain('{星|ほし}{上|あ}げ')
     const missed = answerWrong(asked, starCtx)
     const lost = buildTimeline(asked, missed, starCtx).find((c) => c.kind === 'preparedLost')
-    expect(lost?.text).toContain('ほしよみ')
+    expect(lost?.text).toContain('{星|ほし}{読|よ}み')
   })
 
   it('えらびぼし：「○○を △△に 替えた」', () => {
@@ -415,6 +415,6 @@ describe('火山の技の演出（M29）', () => {
       game,
     )
     const cues = buildTimeline(question, answerRight(question, game), game)
-    expect(cues.find((c) => c.kind === 'preparedHit')?.text).toContain('ほんき')
+    expect(cues.find((c) => c.kind === 'preparedHit')?.text).toContain('{本気|ほんき}')
   })
 })

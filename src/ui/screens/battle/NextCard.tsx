@@ -49,8 +49,9 @@ export function NextCard({
             .join(' ')}
           onClick={onNext}
         >
-          <Ruby text={card.label} mode={mode} />
-          <i className="msg-next-arrow">▼</i>
+          <span className="cbtn cbtn-primary">
+            <Ruby text={card.label} mode={mode} /> ▶
+          </span>
         </button>
       </div>
     )

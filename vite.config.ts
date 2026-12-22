@@ -115,6 +115,8 @@ export default defineConfig(({ mode }) => ({
           groups: [
             { name: 'react', test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/ },
             { name: 'vendor', test: /node_modules[\\/](dexie|zod)[\\/]/ },
+            // 各画面に共通のアイコンをまとめ、入口の JavaScript を 500kB 以内に保つ。
+            { name: 'ui-icons', test: /src[\\/]ui[\\/]components[\\/]Icon\.tsx$/ },
             // 技の作画は独立した描画関数のみ。ゲーム本体の入口と分ける。
             { name: 'battle-art', test: /src[\\/]ui[\\/]effects[\\/]spellPaint\.ts$/ },
             // 旧セーブを換算するコードと固定表。現行のゲーム設定に依存せず、入口の肥大化を防ぐ。

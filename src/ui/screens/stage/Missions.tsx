@@ -58,7 +58,7 @@ export function CrownRow({ missions }: { readonly missions: readonly MissionView
     <span className="crown-row" aria-hidden="true">
       {missions.map((m, i) => (
         // biome-ignore lint/suspicious/noArrayIndexKey: ミッションの並びは変わらない
-        <Crown key={i} done={m.done} />
+        <span key={i} className={`crown ${m.done ? 'crown-done' : 'crown-empty'}`} />
       ))}
     </span>
   )
@@ -250,6 +250,10 @@ export function StageMissionsButton({
             // biome-ignore lint/suspicious/noArrayIndexKey: ミッションの並びは変わらない
             <Crown key={i} done={m.done || m.met} />
           ))}
+          <small className="battle-goal">
+            <Ruby text={say(STAGE.goal)} mode={mode} />{' '}
+            {missions.filter((m) => m.done || m.met).length}/{missions.length}
+          </small>
         </span>
       </button>
       {open ? (

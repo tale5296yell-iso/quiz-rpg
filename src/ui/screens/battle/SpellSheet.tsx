@@ -68,8 +68,11 @@ export function SpellSheet({ view, mode, boss, glow, returnSpell, onCast, onClos
             }}
           >
             <Ruby text={say(labels[g.id])} mode={mode} />
-            <small>
-              <Ruby text={say(BATTLE.skillCount, { n: g.ready })} mode={mode} />
+            <small data-ready={g.ready}>
+              <span aria-hidden="true">{g.ready}</span>
+              <span className="sr-only">
+                <Ruby text={say(BATTLE.skillCount, { n: g.ready })} mode={mode} />
+              </span>
             </small>
           </button>
         ))}
@@ -98,6 +101,10 @@ export function SpellSheet({ view, mode, boss, glow, returnSpell, onCast, onClos
                   mode={mode}
                 />
               </small>
+            ) : !s.castable ? (
+              <small className="sbtn-wait">
+                <Ruby text={say(BATTLE.skillUnavailable)} mode={mode} />
+              </small>
             ) : null}
           </button>
         ))}
@@ -117,7 +124,18 @@ export function SpellSheet({ view, mode, boss, glow, returnSpell, onCast, onClos
               <Ruby text={say(SPELL_TEXT[chosen.spell].learned)} mode={mode} />
             </div>
             <small className={chosen.castable ? 'spell-ready' : 'spell-reason'}>
-              <Ruby text={chosen.reason ?? say(SPELL_TEXT[chosen.spell].when)} mode={mode} />
+              <Icon name="clock" />
+              <Ruby
+                text={
+                  chosen.reason ??
+                  say(
+                    chosen.spell === 'miyaburu' || chosen.spell === 'iyashi'
+                      ? BATTLE.skillBothPhases
+                      : SPELL_TEXT[chosen.spell].when,
+                  )
+                }
+                mode={mode}
+              />
             </small>
           </>
         ) : (

@@ -118,13 +118,17 @@ export const BATTLE = {
   /** 顔の札と、顔を押した窓（D11。仲間は正解の数、いそ は答えた回数で減る。「ターン」の字は出さない） */
   level: t('label', 'Lv<n>'),
   memberWait: t('label', '{正解|せいかい} あと<n>'),
-  memberReady: t('label', 'OK!'),
+  memberReady: t('label', '{使|つか}える'),
+  skillUnavailable: t('label', '{今|いま}は ×'),
+  memberFull: t('label', '{技|わざ}{満|まん}タン'),
+  questionHead: t('label', '{問題|もんだい}'),
   memberCharged: t('label', 'ため{中|ちゅう}'),
   /** 何回も効く ため の残り（みのりの うた・2回 ほしあげ。M23） */
   preparedLeft: t('label', 'あと <n>{回|かい}'),
   memberWaitNote: t('note', 'あと <n>{問|もん} {正解|せいかい}で {使|つか}えるよ'),
   /** <name> は プレイヤーの名前 */
   playerSkills: t('label', '<name>の スキル'),
+  skillBothPhases: t('label', 'ジャンル{選|えら}び・{問題|もんだい}が {出|で}たとき'),
   skillTapHint: t('label', 'タップで {効果|こうか}を {見|み}る'),
   skillPick: t('label', 'どの スキルに する？'),
   skillGuide: t(

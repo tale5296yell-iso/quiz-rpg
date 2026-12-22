@@ -193,7 +193,7 @@ export const SPELL_TEXT: Readonly<
  * 「次の 問題に 正解すると」は次の1問だけ、「次に 正解すると」は正解するまで残る、の使い分け。読点は使わない（分かち書きで足りる）。
  * note は顔を押した窓の説明（3行まで）。
  * evolvedName は Lv が evolveLevel（25）に届いて強くなった後の名前（M20 の K9。文は M20-evolved-skill-names.md のレビュー済みの版）。
- * 前の言葉（またすぐ・どんどん・もっと・たっぷり・スーパー・みんなで・だい・どこんじょう）は かなのまま、後ろは今の名前のまま。
+ * 通常・進化・段ごとの名前で読み方をそろえる。「かばう」は常用漢字外のためひらがな。
  * faster：進化で「早く使える」ようになる ぬしの技（名前の「大いなる」だけでは伝わらないので、レベルアップの窓に1行足す）。
  * 説明と名前の数は、スキルの段（CompanionInfo.tier。ランク ＋ 進化）から選ぶ（M24 の D3。ランク2・進化前の子は段2）：
  * note は いちばん下の段の説明、tierNotes は その段から上の説明（無い段は、下の段の説明のまま）。
@@ -215,8 +215,8 @@ export const COMPANION_SKILL_TEXT: Readonly<
   >
 > = {
   double: {
-    name: t('half', '2ばい'),
-    evolvedName: t('half', 'またすぐ 2ばい'),
+    name: t('half', '2{倍|ばい}'),
+    evolvedName: t('half', 'またすぐ 2{倍|ばい}'),
     note: t(
       'note',
       '{次|つぎ}の {問題|もんだい}に {正解|せいかい}すると ダメージが 2{倍|ばい}に なる',
@@ -230,11 +230,11 @@ export const COMPANION_SKILL_TEXT: Readonly<
     },
   },
   starUp: {
-    name: t('half', 'ほしあげ'),
-    evolvedName: t('half', '2{回|かい} ほしあげ'),
+    name: t('half', '{星|ほし}{上|あ}げ'),
+    evolvedName: t('half', '2{回|かい} {星|ほし}{上|あ}げ'),
     evolvedNameByTier: {
-      3: t('half', '3{回|かい} ほしあげ'),
-      4: t('half', '4{回|かい} ほしあげ'),
+      3: t('half', '3{回|かい} {星|ほし}{上|あ}げ'),
+      4: t('half', '4{回|かい} {星|ほし}{上|あ}げ'),
     },
     note: t(
       'note',
@@ -256,8 +256,8 @@ export const COMPANION_SKILL_TEXT: Readonly<
     },
   },
   favoriteCall: {
-    name: t('half', 'とくいよび'),
-    evolvedName: t('half', 'どんどん とくいよび'),
+    name: t('half', '{得意|とくい}{呼|よ}び'),
+    evolvedName: t('half', 'どんどん {得意|とくい}{呼|よ}び'),
     note: t(
       'note',
       '{選|えら}べる ジャンルの 1つを {仲間|なかま}の {得意|とくい}ジャンルに {変|か}える。もう あれば ★を 1つ {増|ふ}やす',
@@ -276,8 +276,8 @@ export const COMPANION_SKILL_TEXT: Readonly<
     },
   },
   quickRead: {
-    name: t('half', 'はやよみ'),
-    evolvedName: t('half', 'もっと はやよみ'),
+    name: t('half', '{早|はや}{読|よ}み'),
+    evolvedName: t('half', 'もっと {早|はや}{読|よ}み'),
     note: t(
       'note',
       'プレイヤーの スキル {全部|ぜんぶ}の クールタイムを 2{回分|かいぶん} {減|へ}らす',
@@ -318,8 +318,8 @@ export const COMPANION_SKILL_TEXT: Readonly<
     },
   },
   honki: {
-    name: t('half', 'ほんき'),
-    evolvedName: t('half', '{大|おお}いなる ほんき'),
+    name: t('half', '{本気|ほんき}'),
+    evolvedName: t('half', '{大|おお}いなる {本気|ほんき}'),
     faster: true,
     note: t(
       'note',
@@ -327,8 +327,8 @@ export const COMPANION_SKILL_TEXT: Readonly<
     ),
   },
   persistDouble: {
-    name: t('half', 'なんどでも'),
-    evolvedName: t('half', '{大|おお}いなる なんどでも'),
+    name: t('half', '{何度|なんど}でも'),
+    evolvedName: t('half', '{大|おお}いなる {何度|なんど}でも'),
     faster: true,
     note: t(
       'note',
@@ -336,8 +336,8 @@ export const COMPANION_SKILL_TEXT: Readonly<
     ),
   },
   favoriteStar: {
-    name: t('half', 'みちしお'),
-    evolvedName: t('half', '{大|おお}いなる みちしお'),
+    name: t('half', '{満|み}ち{潮|しお}'),
+    evolvedName: t('half', '{大|おお}いなる {満|み}ち{潮|しお}'),
     faster: true,
     note: t(
       'note',
@@ -345,8 +345,8 @@ export const COMPANION_SKILL_TEXT: Readonly<
     ),
   },
   resetAllies: {
-    name: t('half', 'ちえのおしえ'),
-    evolvedName: t('half', '{大|おお}いなる ちえのおしえ'),
+    name: t('half', '{知恵|ちえ}の{教|おし}え'),
+    evolvedName: t('half', '{大|おお}いなる {知恵|ちえ}の{教|おし}え'),
     faster: true,
     note: t(
       'note',
@@ -355,8 +355,8 @@ export const COMPANION_SKILL_TEXT: Readonly<
   },
   // みのりの うた（トロピケラ。M23）。3回 効く ため。数は BALANCE.party.skills.harvest（仮）
   harvest: {
-    name: t('half', 'みのりの うた'),
-    evolvedName: t('half', '{大|おお}いなる みのりの うた'),
+    name: t('half', '{実|みの}りの{歌|うた}'),
+    evolvedName: t('half', '{大|おお}いなる {実|みの}りの{歌|うた}'),
     note: t(
       'note',
       '{次|つぎ}の 3{問|もん}は {正解|せいかい}すると みんなの もとの {力|ちから}が 1ずつ {増|ふ}える。{間違|まちが}えると {消|き}える',
@@ -370,8 +370,8 @@ export const COMPANION_SKILL_TEXT: Readonly<
   },
   // ランク2の型（M24 の D2）。数は BALANCE.party.skills の段（いちばん下は段2。仮）
   chain: {
-    name: t('half', 'れんけい'),
-    evolvedName: t('half', 'みんなで れんけい'),
+    name: t('half', '{連携|れんけい}'),
+    evolvedName: t('half', 'みんなで {連携|れんけい}'),
     note: t(
       'note',
       '{次|つぎ}の {問題|もんだい}に {正解|せいかい}すると みんなの もとの {力|ちから}が {増|ふ}える。その ジャンルが {得意|とくい}な {仲間|なかま}の {数|かず}だけ（2まで）',
@@ -388,8 +388,8 @@ export const COMPANION_SKILL_TEXT: Readonly<
     },
   },
   cheer: {
-    name: t('half', 'おうえん'),
-    evolvedName: t('half', 'だいおうえん'),
+    name: t('half', '{応援|おうえん}'),
+    evolvedName: t('half', '{大|だい}{応援|おうえん}'),
     note: t(
       'note',
       '{他|ほか}の {仲間|なかま} {全員|ぜんいん}の スキルが たまるまでの {正解|せいかい}を 2{回分|かいぶん} {減|へ}らす',
@@ -402,8 +402,8 @@ export const COMPANION_SKILL_TEXT: Readonly<
     },
   },
   endure: {
-    name: t('half', 'ふんばり'),
-    evolvedName: t('half', 'どこんじょう ふんばり'),
+    name: t('half', '{踏|ふ}ん{張|ば}り'),
+    evolvedName: t('half', 'ど{根性|こんじょう} {踏|ふ}ん{張|ば}り'),
     note: t(
       'note',
       '{次|つぎ}の {敵|てき}の {攻撃|こうげき}で {仲間|なかま}の HPが 0に ならず 1で {残|のこ}る',
@@ -411,8 +411,8 @@ export const COMPANION_SKILL_TEXT: Readonly<
   },
   // いろりばた（ユキオサ。M24 の D2）。進化は クールタイム −1 だけ（faster）
   hearth: {
-    name: t('half', 'いろりばた'),
-    evolvedName: t('half', '{大|おお}いなる いろりばた'),
+    name: t('half', '{囲炉裏|いろり}{端|ばた}'),
+    evolvedName: t('half', '{大|おお}いなる {囲炉裏|いろり}{端|ばた}'),
     faster: true,
     note: t(
       'note',
@@ -422,8 +422,8 @@ export const COMPANION_SKILL_TEXT: Readonly<
   // おおにぎわい（ミケオンド。M25 の D2 の案 A）。押した後の正解で ＋1・＋2・＋3 と育つ ため。数は BALANCE.party.skills.oonigiwai（仮）。
   // 進化は クールタイム −1 だけ（faster）
   oonigiwai: {
-    name: t('half', 'おおにぎわい'),
-    evolvedName: t('half', '{大|おお}いなる おおにぎわい'),
+    name: t('half', '{大|おお}にぎわい'),
+    evolvedName: t('half', '{大|おお}いなる {大|おお}にぎわい'),
     faster: true,
     note: t(
       'note',
@@ -432,15 +432,15 @@ export const COMPANION_SKILL_TEXT: Readonly<
   },
   // なおしや（タクミン。M26 の D2）。進化は クールタイム −1 だけ（faster）
   resetSpells: {
-    name: t('half', 'なおしや'),
-    evolvedName: t('half', '{大|おお}いなる なおしや'),
+    name: t('half', '{直|なお}し{屋|や}'),
+    evolvedName: t('half', '{大|おお}いなる {直|なお}し{屋|や}'),
     faster: true,
     note: t('note', 'プレイヤーの スキルを {全部|ぜんぶ} すぐ {使|つか}えるように する'),
   },
   // ほしよみ（テンモン。M27 の D2・Q9）。★＋2 を2回、進化で3回（CT は変わらない）。数は BALANCE.party.skills.starRead
   starRead: {
-    name: t('half', 'ほしよみ'),
-    evolvedName: t('half', '{大|おお}いなる ほしよみ'),
+    name: t('half', '{星|ほし}{読|よ}み'),
+    evolvedName: t('half', '{大|おお}いなる {星|ほし}{読|よ}み'),
     note: t(
       'note',
       '{次|つぎ}の 2{問|もん}は {正解|せいかい}すると ★が 2つ {増|ふ}える（★5まで）。{間違|まちが}えると {消|き}える',
@@ -454,8 +454,8 @@ export const COMPANION_SKILL_TEXT: Readonly<
   },
   // まけない2ばい（ランク3。M28 の D2）。段3 が いちばん下、段4 で 2回の正解まで
   steadyDouble: {
-    name: t('half', 'まけない2ばい'),
-    evolvedName: t('half', 'もっと まけない2ばい'),
+    name: t('half', '{負|ま}けない2{倍|ばい}'),
+    evolvedName: t('half', 'もっと {負|ま}けない2{倍|ばい}'),
     note: t(
       'note',
       '{次|つぎ}に {正解|せいかい}すると ダメージが 2{倍|ばい}に なる。{間違|まちが}えても {効果|こうか}は {消|き}えない',
@@ -469,8 +469,8 @@ export const COMPANION_SKILL_TEXT: Readonly<
   },
   // おこす（ランク3。M28 の D2・Q3）。起こすのは HP の いちばん多い子（同じなら並びの先）
   revive: {
-    name: t('half', 'おこす'),
-    evolvedName: t('half', 'たっぷり おこす'),
+    name: t('half', '{起|お}こす'),
+    evolvedName: t('half', 'たっぷり {起|お}こす'),
     note: t(
       'note',
       '{気絶|きぜつ}した {仲間|なかま} 1{匹|ぴき}を HP {半分|はんぶん}で {起|お}こす。HPの いちばん {多|おお}い {仲間|なかま}から',
@@ -484,8 +484,8 @@ export const COMPANION_SKILL_TEXT: Readonly<
   },
   // ひらくほん（ショカン。M28 の D3）。進化は クールタイム −1 だけ（faster）
   openBook: {
-    name: t('half', 'ひらくほん'),
-    evolvedName: t('half', '{大|おお}いなる ひらくほん'),
+    name: t('half', '{開|ひら}く{本|ほん}'),
+    evolvedName: t('half', '{大|おお}いなる {開|ひら}く{本|ほん}'),
     faster: true,
     note: t(
       'note',
@@ -493,16 +493,16 @@ export const COMPANION_SKILL_TEXT: Readonly<
     ),
   },
   shards: {
-    name: t('half', 'かけらあつめ'),
-    evolvedName: t('half', 'たっぷり かけらあつめ'),
+    name: t('half', 'かけら{集|あつ}め'),
+    evolvedName: t('half', 'たっぷり かけら{集|あつ}め'),
     note: t(
       'note',
       '{連|つ}れて いると ステージ クリアで もらえる {星|ほし}の かけらが {増|ふ}える',
     ),
   },
   expUp: {
-    name: t('half', 'けいけんアップ'),
-    evolvedName: t('half', 'スーパー けいけんアップ'),
+    name: t('half', '{経験|けいけん}アップ'),
+    evolvedName: t('half', 'スーパー {経験|けいけん}アップ'),
     note: t(
       'note',
       '{連|つ}れて いると {戦|たたか}いで もらえる {経験値|けいけんち}が {増|ふ}える',

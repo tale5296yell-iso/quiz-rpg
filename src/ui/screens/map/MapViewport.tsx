@@ -45,6 +45,8 @@ const KEY_STEP = 64
 const SUPPRESS_CLICK_MS = 400
 /** いまここ が「見えている」とみなす、窓のふちからの内側（px） */
 const HERE_VISIBLE_MARGIN = 24
+/** 地図の基準点から紋章の中心まで（.spot の余白 78、位置補正 −56、半径 34）。表示判定と移動先をそろえる。 */
+const MEDAL_CENTER_OFFSET = 56
 /** 離したときの速さを測るのに残す点の数 */
 const MAX_SAMPLES = 8
 
@@ -122,7 +124,7 @@ export function MapViewport(props: MapViewportProps) {
     const { view: v, map: m } = geometryRef.current
     if (fy === null || v.width === 0) return
     const visible = isPointVisible(
-      { x: m.width / 2, y: fy * m.height },
+      { x: m.width / 2, y: fy * m.height + MEDAL_CENTER_OFFSET },
       offset,
       v,
       MAP_INSETS,
@@ -191,7 +193,7 @@ export function MapViewport(props: MapViewportProps) {
 
   const focusOn = useCallback((y: number) => {
     const { view: v, map: m } = geometryRef.current
-    return focusOffset(y * m.height, v, m, MAP_INSETS, boundsRef.current)
+    return focusOffset(y * m.height + MEDAL_CENTER_OFFSET, v, m, MAP_INSETS, boundsRef.current)
   }, [])
 
   // 窓の大きさを測る
@@ -414,7 +416,7 @@ export function MapViewport(props: MapViewportProps) {
     const y = target === null ? Number.NaN : Number(target.dataset.y)
     if (!Number.isFinite(y)) return
     const { view: v, map: m } = geometryRef.current
-    const point = { x: m.width / 2, y: y * m.height }
+    const point = { x: m.width / 2, y: y * m.height + MEDAL_CENTER_OFFSET }
     if (!isPointVisible(point, offsetRef.current, v, MAP_INSETS, HERE_VISIBLE_MARGIN))
       glide(focusOn(y))
   }
@@ -427,37 +429,41 @@ export function MapViewport(props: MapViewportProps) {
   }
 
   return (
-    <section
-      ref={viewRef}
-      className="map-view"
-      aria-label={label}
-      onPointerDown={onPointerDown}
-      onPointerMove={onPointerMove}
-      onPointerUp={endDrag}
-      onPointerCancel={endDrag}
-      onClickCapture={onClickCapture}
-      onKeyDown={onKeyDown}
-      onFocus={onFocus}
-      onScroll={onScroll}
-    >
-      <div ref={worldRef} className="map-world" style={{ width, height }}>
-        {width > 0 ? children(width) : null}
+    <>
+      <div className="atlas-top" aria-hidden="true">
+        {showHint ? (
+          <div className="atlas-hint">{hint}</div>
+        ) : (
+          <b className="atlas-name">{label}</b>
+        )}
       </div>
-      {showHint && width > 0 ? (
-        <div className="map-hint" aria-hidden="true">
-          {hint}
+      <section
+        ref={viewRef}
+        className="map-view"
+        aria-label={label}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
+        onClickCapture={onClickCapture}
+        onKeyDown={onKeyDown}
+        onFocus={onFocus}
+        onScroll={onScroll}
+      >
+        <div ref={worldRef} className="map-world" style={{ width, height }}>
+          {width > 0 ? children(width) : null}
         </div>
-      ) : null}
-      {!hereVisible && focusY !== null ? (
-        <button
-          type="button"
-          className="map-here-btn"
-          aria-label={hereAria}
-          onClick={() => glide(focusOn(focusY))}
-        >
-          {hereLabel}
-        </button>
-      ) : null}
-    </section>
+        {!hereVisible && focusY !== null ? (
+          <button
+            type="button"
+            className="map-here-btn"
+            aria-label={hereAria}
+            onClick={() => glide(focusOn(focusY))}
+          >
+            {hereLabel}
+          </button>
+        ) : null}
+      </section>
+    </>
   )
 }

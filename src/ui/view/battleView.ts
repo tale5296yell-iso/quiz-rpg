@@ -151,7 +151,7 @@ export type MemberView = {
   readonly filled: number
   readonly need: number
   /**
-   * 顔の下の札：ready（OK!）・wait（せいかい あと N）・charged（ため中）・covering（かばう 中）・
+   * 顔の下の札：ready（技が満タン）・wait（せいかい あと N）・charged（ため中）・covering（かばう 中）・
    * enduring（ふんばり中。このターンに ふんばり を使った子。M24 の D2）・fainted（きぜつ）・passive（つれているだけで効く）
    */
   readonly state: 'ready' | 'wait' | 'charged' | 'covering' | 'enduring' | 'fainted' | 'passive'
@@ -917,4 +917,29 @@ export function visibleTipIds(save: Save, ctx: GameContext): string[] {
 function coverer(cover: BattleState['cover'], members: readonly MemberView[]): string | null {
   if (cover === null) return null
   return members.some((m) => m.id === cover.by && !m.fainted) ? cover.by : null
+}
+
+/** 顔の札の文（ふりがな記法つき） */
+export function memberChip(
+  m: Pick<MemberView, 'state' | 'usable'>,
+  wait: number,
+  sweepComing: boolean,
+): string {
+  switch (m.state) {
+    case 'fainted':
+      return say(BATTLE.faintedLabel)
+    case 'charged':
+      return say(BATTLE.memberCharged)
+    case 'covering':
+      // 全体攻撃の予告中は、その子が みんなの分を まとめて受ける
+      return sweepComing ? say(BATTLE.coverAllLabel) : say(COMPANION_SKILL_TEXT.cover.name)
+    case 'enduring':
+      // ふんばり を使ったターン（M24 の D2。色だけで示さない）
+      return say(SKILL_BATTLE.enduring)
+    case 'passive':
+      return ''
+    case 'wait':
+    case 'ready':
+      return wait > 0 ? '' : say(m.usable ? BATTLE.memberReady : BATTLE.memberFull)
+  }
 }

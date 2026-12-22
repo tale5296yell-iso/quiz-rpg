@@ -133,6 +133,7 @@ export function BattleScene({
       >
         <span>
           <Icon name="gear" />
+          <Ruby text={say(COMMON.settings)} mode={mode} />
         </span>
       </button>
 

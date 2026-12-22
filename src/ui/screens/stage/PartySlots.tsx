@@ -6,6 +6,7 @@ import type { ArtCatalog } from '../../../data/schema.ts'
 import type { DisplayMode } from '../../../game/types.ts'
 import { say } from '../../../text/entry.ts'
 import { STAGE } from '../../../text/screens.ts'
+import { Ruby } from '../../components/Ruby.tsx'
 import type { PartyPick } from '../../view/stageView.ts'
 import { SheetDivider } from './Missions.tsx'
 import { PickFace } from './PartyPicker.tsx'
@@ -44,6 +45,9 @@ export function PartySlots({
               onClick={onOpen}
             >
               ＋
+              <small>
+                <Ruby text={say(STAGE.pickAdd)} mode={mode} />
+              </small>
             </button>
           ) : (
             <PickFace

@@ -233,10 +233,10 @@
     {"set":"pazushima","base":"zako-toyland-2.png","blink":"zako-toyland-2-blink.png","maxSize":528,"clipX":[0,571],"crop":[11,115,549,718]},
     {"set":"tsumikoara","base":"zako-toyland-2.png","blink":"zako-toyland-2-blink.png","maxSize":528,"clipX":[571,1086],"crop":[582,126,500,717]},
     {"set":"banegaeru","base":"zako-toyland-2.png","blink":"zako-toyland-2-blink.png","maxSize":528,"clipX":[1086,1672],"crop":[1091,201,564,549]},
-    {"set":"kishabu","base":"zako-toyland-3.png","blink":"zako-toyland-3-blink.png","key":"green","maxSize":528,"clipX":[0,550],"crop":[55,213,463,516]},
-    {"set":"burikinaito","base":"zako-toyland-3.png","blink":"zako-toyland-3-blink.png","key":"green","maxSize":528,"clipX":[550,1065],"crop":[582,165,451,572]},
-    {"set":"tsugihagi","base":"zako-toyland-3.png","blink":"zako-toyland-3-blink.png","key":"green","maxSize":528,"clipX":[1065,1672],"crop":[1098,156,546,574]},
-    {"set":"nikoperi","base":"nikoperi.png","blink":"nikoperi-blink.png","noarms":"nikoperi-noarms.png","maxSize":768,"crop":[45,31,1146,1184]},
+    {"set":"kishabu","base":"zako-toyland-3.png","blink":"zako-toyland-3-blink.png","key":"green","maxSize":528,"clipX":[0,680],"crop":[82,90,526,565]},
+    {"set":"burikinaito","base":"zako-toyland-3.png","blink":"zako-toyland-3-blink.png","key":"green","maxSize":528,"clipX":[680,1337],"crop":[753,88,523,557]},
+    {"set":"tsugihagi","base":"zako-toyland-3.png","blink":"zako-toyland-3-blink.png","key":"green","maxSize":528,"clipX":[1337,2041],"crop":[1399,112,568,533]},
+    {"set":"nikoperi","base":"nikoperi.png","blink":"nikoperi-blink.png","noarms":"nikoperi-noarms.png","maxSize":768,"crop":[6,0,1244,1244]},
     {"set":"merigo","base":"rare-toyland.png","blink":"rare-toyland-blink.png","glow":"#ffde85","maxSize":480,"crop":[155,97,915,982]}
   ],
   "backdrops": [

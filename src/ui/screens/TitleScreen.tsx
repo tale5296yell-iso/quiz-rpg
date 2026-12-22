@@ -11,6 +11,7 @@ import { say } from '../../text/entry.ts'
 import { COMMON, TITLE } from '../../text/screens.ts'
 import { CmdButton } from '../components/CmdButton.tsx'
 import { Ruby } from '../components/Ruby.tsx'
+import { SettingsButton } from '../components/SettingsButton.tsx'
 import { StorageNotice } from '../components/StorageNotice.tsx'
 import { startRoute } from '../state/storageView.ts'
 import { backdropUrl } from '../view/artView.ts'
@@ -170,6 +171,9 @@ export function TitleScreen({ state, dispatch, guard, onOpenAdmin }: TitleScreen
             </CmdButton>
           )}
         </div>
+      </div>
+      <div className="menu-corner">
+        <SettingsButton dispatch={dispatch} guard={guard} mode={TITLE_MODE} />
       </div>
     </main>
   )

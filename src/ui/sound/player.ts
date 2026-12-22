@@ -1,6 +1,6 @@
 // 効果音と BGM を Web Audio で鳴らす（M9 の D7、M11）。何を鳴らすかは sfx.ts・bgm/select.ts の純粋関数が決め、
 // ここは音を作るだけ。AudioContext は効果音と BGM で1つを共有し、どちらかがオンのときだけ、
-// ユーザーの操作（pointerup・click・keydown）の中で作り・再開する
+// BGM がオンなら起動時に再生を試し、制限されたときは操作（pointerup・click・keydown）で再開する
 // （タッチの pointerdown はブラウザが「ユーザーの操作」とみなさず、iPhone で鳴らないため。M9 のエンジニア役の必須2）。
 // BGM は「望む曲」と「今鳴っている曲」を別々に持ち、契機のたびに reconcile で合わせる（M11 の D9）。
 
@@ -75,12 +75,16 @@ function anyOn(): boolean {
   return sfxOn || bgmOn
 }
 
-/** ユーザーの操作の中で呼ぶ：なければ作り、止まっていれば再開する。音も BGM もオフ・画面が隠れているなら何もしない */
+/** 起動・表示復帰・操作時に試す。自動再生の許可待ちでも画面や次の操作を待たせない。 */
 export function unlockAudio(): void {
   if (!anyOn()) return
   if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return
-  if (audio === null) audio = createAudio()
-  if (audio !== null && audio.state !== 'running') void audio.resume().catch(() => undefined)
+  try {
+    if (audio === null) audio = createAudio()
+    if (audio !== null && audio.state !== 'running') void audio.resume().catch(() => undefined)
+  } catch {
+    // ブラウザーが生成や再開を拒んだら、次の操作で再試行する。
+  }
 }
 
 /** 両方オフなら、鳴っている曲を止めてから休ませる（フェードの途中で時間が止まって残らないように） */
@@ -97,21 +101,24 @@ export function setSoundEnabled(on: boolean): void {
 
 export function setBgmEnabled(on: boolean): void {
   bgmOn = on
-  sleepIfIdle()
+  if (on) unlockAudio()
+  else sleepIfIdle()
   reconcile()
 }
 
 /** 画面が隠れた・見えた（M11 の D6） */
 export function setPageHidden(hidden: boolean): void {
-  if (audio === null) return
-  if (hidden) {
+  if (!hidden) {
+    // 裏で起動した場合は、ここで初めて作る。効果音だけなら最初の操作まで待つ。
+    if (bgmOn || audio !== null) unlockAudio()
+    reconcile()
+    return
+  }
+  if (audio !== null) {
     stopCurrent(true)
     // 再開の途中で隠れたときも止める（state を見ずに suspend。閉じたものは除く）
     if (audio.state !== 'closed') void audio.suspend().catch(() => undefined)
-    return
   }
-  // 戻ったら再開を試す（iOS で効かないときは、次のタップの unlockAudio で再開する）。running になれば reconcile が鳴らす
-  if (anyOn() && audio.state !== 'running') void audio.resume().catch(() => undefined)
 }
 
 // ---- 効果音 ----

@@ -607,59 +607,41 @@
   background: linear-gradient(rgb(6 16 21 / 0), rgb(6 16 21 / 0.8) 30%);
 }
 
-/* ---------- 右上の「おんがく」の切り替え（M11 の D7。選択・作成の画面） ---------- */
+/* ---------- タイトル・選択・作成の設定入口とタイトルに戻るボタン ---------- */
 .menu-corner {
   position: absolute;
   z-index: 2;
   top: max(4px, env(safe-area-inset-top));
   right: 6px;
 }
-.bgm-toggle {
+.menu-corner-btn {
   display: flex;
   align-items: center;
-  gap: 4px;
+  justify-content: center;
+  flex-direction: column;
+  gap: 2px;
   min-height: 56px;
   min-width: 56px;
-  padding: 4px 8px;
-  border: 1.5px solid rgb(255 243 192 / 0.55);
-  border-radius: 10px;
-  background: rgb(6 16 21 / 0.55);
+  padding: 4px 10px;
+  border: 1px solid #d6b370;
+  border-radius: 9px;
+  background: linear-gradient(#244961, #0b1c29);
+  box-shadow:
+    inset 0 1px #fff3c042,
+    0 2px 4px #06101988;
   color: #fff3c0;
-  font-size: 14px;
+  font-size: 13px;
+  font-weight: 700;
   line-height: 1.2;
+  white-space: nowrap;
 }
-.bgm-toggle:active {
+.menu-corner-btn svg {
+  width: 20px;
+  height: 20px;
+}
+.menu-corner-btn:active {
   transform: scale(0.96);
 }
-.bgm-note {
-  position: relative;
-  font-size: 22px;
-  line-height: 1;
-}
-/* なしのときは ♪ に斜線（色だけで示さない） */
-.bgm-off .bgm-note::after {
-  content: "";
-  position: absolute;
-  left: -3px;
-  right: -3px;
-  top: 50%;
-  height: 2px;
-  background: #ff8a7a;
-  transform: rotate(-40deg);
-}
-.bgm-off {
-  color: rgb(255 243 192 / 0.7);
-}
-.bgm-label {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-.bgm-state {
-  font-size: 14px;
-  font-weight: 700;
-}
-
 /* ---------- プレイヤーの選択 ---------- */
 .sel-win.win {
   padding: 10px;
@@ -736,18 +718,6 @@
 .menu-corner-left {
   right: auto;
   left: 6px;
-}
-.bgm-toggle.menu-home {
-  flex-direction: column;
-  justify-content: center;
-  gap: 2px;
-  padding: 4px 10px;
-  font-size: 13px;
-  white-space: nowrap;
-}
-.menu-home svg {
-  width: 20px;
-  height: 20px;
 }
 /* 「大人の 人へ」：ふだんは1行にたたむ。押すと［ファイルから 読み込む］が開く */
 .adults-fold {

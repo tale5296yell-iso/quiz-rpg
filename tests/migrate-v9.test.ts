@@ -46,7 +46,8 @@ function patch(save: Save, change: Partial<BattleState>): Save {
 }
 
 function old(save: Save) {
-  return { ...save, schemaVersion: 9 }
+  const { legacySkills: _legacy, spellCuts: _cuts, ...run } = runOf(save)
+  return { ...save, run, schemaVersion: 9 }
 }
 
 // ゴウエンに最後の1匹を倒され、答えの結果を表示しているところ。設定はのんびりに切替済み。
@@ -119,7 +120,7 @@ describe('v9 → v10 の途中セーブ', () => {
           const hp = Math.max(1, Math.round((max * enemyHp) / oldMax))
           expect(migrateSave({ schemaVersion: 9, run: { battle } })).toMatchObject({
             ok: true,
-            raw: { schemaVersion: 10, run: { battle: { enemyHp: hp, damageDealt: max - hp } } },
+            raw: { schemaVersion: 11, run: { battle: { enemyHp: hp, damageDealt: max - hp } } },
           })
         }
       }
@@ -206,11 +207,16 @@ describe('v9 → v10 の途中セーブ', () => {
   it('知恵比べと撃破済みの残数、問題、答え、乱数は変えない', () => {
     const tutorial = choose(enter(fresh(), ctx), ctx)
     const won = patch(defeated(), { enemyHp: 0, damageDealt: 375, phase: 'won' })
-    for (const save of [tutorial, won]) expect(read(old(save))).toEqual(save)
+    for (const save of [tutorial, won]) {
+      expect(read(old(save))).toEqual({ ...save, run: { ...runOf(save), legacySkills: true } })
+    }
     const question = choose(enter(veteran(), ctx), ctx)
     const monster = ctx.index.monsterById.get(battleOf(question).monsterId)
     if (!monster) throw new Error('相手がいません')
-    expect(read(old(patch(question, { enemyHp: monster.hp })))).toEqual(question)
+    expect(read(old(patch(question, { enemyHp: monster.hp })))).toEqual({
+      ...question,
+      run: { ...runOf(question), legacySkills: true },
+    })
   })
 
   it('全員気絶の結果で閉じても旧経験値を［次へ］で1度だけ配る。設定より戦闘開始時の難易度を使う', () => {

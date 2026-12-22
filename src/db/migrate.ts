@@ -16,7 +16,8 @@ import { migrateV9toV10 } from './migrateV9.ts'
 // v7 → v8（M20 の呼び笛）は移行する（いその手元と仮公開の URL に v7 の保存がある）
 // v8 → v9（M21 の修行）は移行する
 // v9 → v10 は戦闘中の敵HPと、全滅直後に未付与の経験値を移す
-export const CURRENT_SCHEMA_VERSION = 10
+// v10 → v11 は進行中のステージと修行だけ旧スキルで続ける
+export const CURRENT_SCHEMA_VERSION = 11
 
 export type Migration = (raw: unknown) => unknown
 
@@ -217,6 +218,15 @@ function migrateV8toV9(raw: unknown): unknown {
   return { ...raw, schemaVersion: 9, progress, run }
 }
 
+/** v10 → v11。戦闘の間にある道中も、HP・待ちの上限を補正する前に旧仕様と識別する */
+function migrateV10toV11(raw: unknown): unknown {
+  if (!isObject(raw)) return raw
+  const run = raw.run
+  if (!isObject(run)) return { ...raw, schemaVersion: 11 }
+  if ('legacySkills' in run || 'spellCuts' in run) throw new Error('旧版にない仲間の技の指定')
+  return { ...raw, schemaVersion: 11, run: { ...run, legacySkills: true } }
+}
+
 export const MIGRATIONS: MigrationTable = {
   1: migrateV1toV2,
   2: migrateV2toV3,
@@ -227,6 +237,7 @@ export const MIGRATIONS: MigrationTable = {
   7: migrateV7toV8,
   8: migrateV8toV9,
   9: migrateV9toV10,
+  10: migrateV10toV11,
 }
 
 export type MigrateFailure = 'notObject' | 'noVersion' | 'newerVersion' | 'noMigration' | 'invalid'

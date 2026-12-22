@@ -65,6 +65,13 @@
   --st-num: #e2ac4e;
   --st-sub: #ffeaca;
 }
+/* 火山の谷：炭色の岩肌に銅色の縁（M29） */
+.stage-screen.st-volcano {
+  --st-card: #312522;
+  --st-shade: 21 15 14;
+  --st-num: #d67b42;
+  --st-sub: #ffe3c8;
+}
 .stage-body {
   position: relative;
   z-index: 1;
@@ -124,6 +131,10 @@
 .stage-head.sheetm.win.at-library.sheetm-has-art {
   /* 見出しは上の本（y 60）の下に、一言は下の角の羽根ペン（端から x 130）より内側に */
   padding: calc(5cqw + 4px) 13cqw calc(3cqw + 4px);
+}
+.stage-head.sheetm.win.at-volcano.sheetm-has-art {
+  /* 上中央の炎（y 70）を避け、下の岩（端から x 163）の内側に一言を置く */
+  padding: calc(6cqw + 4px) 14cqw calc(3cqw + 4px);
 }
 .stage-head .sheetm-title {
   font-size: 19px;

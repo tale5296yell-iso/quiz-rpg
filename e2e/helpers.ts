@@ -179,13 +179,14 @@ const RESIZE_MS = 150
 export async function atEachViewport(
   page: Page,
   check: (viewport: Viewport, label: string) => Promise<void>,
+  viewports: readonly [Viewport, ...Viewport[]] = VIEWPORTS,
 ): Promise<void> {
-  for (const viewport of VIEWPORTS) {
+  for (const viewport of viewports) {
     await page.setViewportSize(viewport)
     await page.waitForTimeout(RESIZE_MS)
     await check(viewport, `${viewport.width}×${viewport.height}`)
   }
-  await page.setViewportSize(VIEWPORTS[0])
+  await page.setViewportSize(viewports[0])
   await page.waitForTimeout(RESIZE_MS)
 }
 

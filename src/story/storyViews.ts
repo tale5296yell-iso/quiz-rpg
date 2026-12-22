@@ -50,6 +50,8 @@ export const STORY_VIEWS: Readonly<Record<StoryView, Spot>> = {
   drawingPaper: [1.35, 52, 41],
   duskLow: [1.12, 60, 100],
   duskUp: [1.12, 60, 0],
+  // 10章の石橋。新しい線を刻んだ後は、古い印だけの岩（左から36%まで）を外して、たもとを映す。
+  bridgeFoot: [1.75, 75, 55],
 }
 
 /** 絵を見せる枠の大きさ（画面いっぱい。横に広い画面では 9:16） */

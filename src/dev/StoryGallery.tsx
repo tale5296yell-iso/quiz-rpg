@@ -258,6 +258,7 @@ export default function StoryGallery({ ctx }: { readonly ctx: GameContext }) {
         <Scene
           key={sceneId(scene)}
           scene={scene}
+          gallery
           ctx={ctx}
           mode={mode}
           guard={pass}

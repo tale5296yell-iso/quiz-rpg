@@ -2,6 +2,8 @@
 // 着弾点を原点とし、敵の高さ約300の舞台で作画。実際の舞台に合わせる処理は BattleMagic。
 import type { attackVisual } from './attackVisual.ts'
 
+import { flyWater, splashWater } from './waterPaint.ts'
+
 type Style = ReturnType<typeof attackVisual>
 type Brush = CanvasRenderingContext2D
 const { sin, cos, PI, min } = Math
@@ -96,20 +98,6 @@ function jewel(c: Brush, ink: Ink) {
   }
 }
 
-function drop(c: Brush, r: number, ink: Ink) {
-  c.beginPath()
-  c.arc(0, 0, r, 0, round)
-  c.fillStyle = blend(c, -r, r, ink[0], ink[1], ink[2])
-  c.fill()
-  c.strokeStyle = ink[2]
-  c.lineWidth = 1.2
-  c.stroke()
-  c.beginPath()
-  c.arc(-0.32 * r, -0.4 * r, 0.24 * r, 0, round)
-  c.fillStyle = 'white'
-  c.fill()
-}
-
 function flame(c: Brush, h: number, w: number, twist: number, ink: Ink) {
   const curl = twist - 0.7 * w
   c.fillStyle = blend(c, -h, 6, `${ink[0]}b0`, ink[1], `${ink[2]}22`)
@@ -142,7 +130,7 @@ function bolt(c: Brush, r: number, phase: number, ink: Ink) {
   }
 }
 
-function seed(c: Brush, style: Style, progress: number, ink: Ink) {
+function seed(c: Brush, style: Exclude<Style, 'water'>, progress: number, ink: Ink) {
   c.rotate(-0.4 + progress * 0.5)
   switch (style) {
     case 'wind':
@@ -154,11 +142,6 @@ function seed(c: Brush, style: Style, progress: number, ink: Ink) {
       c.rotate(PI)
       c.translate(0, 14)
       flame(c, 49, 13, 10 * sin(progress * 5), ink)
-      break
-    case 'water':
-      drop(c, 14, ink)
-      c.translate(-14, 15)
-      drop(c, 6, ink)
       break
     case 'slash':
       c.rotate(-0.4 + progress)
@@ -179,6 +162,7 @@ function seed(c: Brush, style: Style, progress: number, ink: Ink) {
 
 // 軌道を塗らず、技の小さな姿と遅れて消える数粒だけを描く。
 export function fly(c: Brush, style: Style, x: number, y: number, progress: number) {
+  if (style === 'water') return flyWater(c, x, y, progress)
   const ink = colors[style]
   const at = (t: number) => {
     const p = t * t
@@ -361,44 +345,6 @@ function storm(c: Brush, t: number, u: number) {
   flash(c, 12, '#95b5ff', 1)
 }
 
-function splash(c: Brush, t: number, u: number) {
-  pool(c, 0, 35, 147, 57, '#007ce8', 0.8)
-  for (const side of [-1, 1]) {
-    c.save()
-    c.scale(side, 1)
-    for (let i = 0; i < 15; i++) {
-      const wave = 23 * sin(i * 42 + t * 5)
-      const crest = 44 + 92 * vary(i + side)
-      c.beginPath()
-      c.moveTo(0, 37 + wave * 0.56)
-      c.bezierCurveTo(
-        38 * u,
-        35 + wave,
-        (122 + 19 * sin(i)) * u,
-        92 + wave,
-        (134 + wave) * u,
-        54 - crest * u + wave,
-      )
-      trace(c, i % 5 === 0 ? 2.7 : 0.93, i % 3 ? '#0365ec' : '#54defd')
-    }
-    for (let i = 0; i < 48; i++) {
-      const x = (53 + 130 * vary(i * 5)) * u
-      const y = 53 - 131 * vary(i * 17 + side) * u + 112 * t * t
-      if (y > 76) continue
-      c.save()
-      c.translate(x, y)
-      c.rotate(0.9 - t * 2)
-      c.scale(0.46, 0.93)
-      drop(c, 1 + 3.8 * vary(i * 7), colors.water)
-      c.restore()
-    }
-    c.restore()
-  }
-  for (let j = 0; j < 4; j++)
-    ring(c, 55, (68 + 21 * j) * u, (10 + 5 * j) * u, 0, j, 3.1, 1.2, '#4bcfff')
-  flash(c, 34, '#1acaff', 0.87)
-}
-
 function swirl(c: Brush, leaf: boolean, t: number, u: number) {
   const tone = leaf ? '#98ec33' : '#36dac8'
   pool(c, 0, 64, 134, 14, tone, 0.52)
@@ -547,7 +493,7 @@ export function burst(c: Brush, style: Style, t: number, final: boolean) {
       strike(c, t, u)
       break
     case 'water':
-      splash(c, t, u)
+      splashWater(c, t, false)
       break
     case 'light':
       shafts(c, t, u)

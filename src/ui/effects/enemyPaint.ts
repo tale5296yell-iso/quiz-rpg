@@ -1,6 +1,8 @@
 // 座標の原点は仲間の札の上端。上が負。弾の到着を画面の赤い縁が出る250msにそろえる。
 import type { EnemyStyle } from './enemyVisual.ts'
 
+import { enemyWater } from './waterPaint.ts'
+
 type Brush = CanvasRenderingContext2D
 type Point = { x: number; y: number }
 const { cos, sin, PI } = Math
@@ -174,39 +176,20 @@ function lightning(c: Brush, from: Point, t: number, fade: number, time: number)
   }
 }
 
-function stream(c: Brush, from: Point, hot: boolean, t: number, late: number, fade: number) {
-  const bend = hot ? -48 : 41
-  const col = hot ? color.flame : color.aqua
+function flameStream(c: Brush, from: Point, t: number, fade: number) {
+  const bend = -48
+  const col = color.flame
   const at = (q: number) => ({
     x: from.x * (1 - q) + bend * sin(PI * q),
-    y: from.y * (1 - q) - (hot ? 6 : 20) * sin(PI * q),
+    y: from.y * (1 - q) - 6 * sin(PI * q),
   })
   const tip = at(t)
-  if (!hot) {
-    for (let i = 0; i < 5; i++) {
-      c.beginPath()
-      for (let j = 0; j <= 24; j++) {
-        const q = late + ((t - late) * j) / 24
-        const pt = at(q)
-        c.lineTo(pt.x + 6 * sin(15 * q + i) - i, pt.y + 4 * cos(11 * q + i))
-      }
-      shine(c, 1.5, '#159dff', fade * 0.72)
-    }
-  }
   for (let i = 0; i < 32; i++) {
-    const q = t * (1 - noise(i) * (hot ? 0.62 : 1))
+    const q = t * (1 - noise(i) * 0.62)
     const pt = at(q)
-    const r = noise(i + 31) * (hot ? 13 : 6) * t
+    const r = noise(i + 31) * 13 * t
     const size = 7 + noise(i + 7) * 10
-    glow(
-      c,
-      pt.x + r * cos(i),
-      pt.y + r * sin(i),
-      size,
-      size * 1.23,
-      hot ? '#ef3201' : '#005dbe',
-      fade * 0.61,
-    )
+    glow(c, pt.x + r * cos(i), pt.y + r * sin(i), size, size * 1.23, '#ef3201', fade * 0.61)
   }
   glow(c, tip.x, tip.y, 38, 38, col, fade)
   glow(c, tip.x, tip.y, 17, 21, '#fffbc7', fade)
@@ -216,8 +199,7 @@ function stream(c: Brush, from: Point, hot: boolean, t: number, late: number, fa
     const d = noise(i + 56) * 30 * q
     const x = pt.x + d * cos(i),
       y = pt.y + d * sin(i)
-    if (hot) ray(c, x, y, 1, -12 * noise(i + 31), 1.65, '#ffd260', fade)
-    else glow(c, x, y, 2, 3, '#88edff', fade)
+    ray(c, x, y, 1, -12 * noise(i + 31), 1.65, '#ffd260', fade)
   }
 }
 
@@ -276,8 +258,7 @@ function magic(c: Brush, style: EnemyStyle, from: Point, time: number) {
       lightning(c, from, t, fade, time)
       break
     case 'flame':
-    case 'aqua':
-      stream(c, from, style === 'flame', t, late, fade)
+      flameStream(c, from, t, fade)
       break
     case 'wind':
     case 'leaf':
@@ -313,8 +294,7 @@ function impact(c: Brush, style: EnemyStyle, age: number) {
       dy = sin(angle) * speed
     const x = dx * (0.2 + u * 0.84),
       y = dy * (0.2 + u * 0.84) + 0.00024 * age * age
-    if (style === 'aqua') glow(c, x, y, 2.4, 3.5, '#94ebff', fade)
-    else ray(c, x, y, -dx * 0.24, -dy * 0.24, 1.65, i % 3 ? col : '#fffde3', fade)
+    ray(c, x, y, -dx * 0.24, -dy * 0.24, 1.65, i % 3 ? col : '#fffde3', fade)
   }
   if (heavy) {
     for (let i = 0; i < 13; i++) {
@@ -339,6 +319,9 @@ export function paintEnemyAttack(c: Brush, style: EnemyStyle, from: Point, time:
   c.lineJoin = 'round'
   c.globalCompositeOperation = 'lighter'
   switch (style) {
+    case 'aqua':
+      enemyWater(c, from, time, hitMs, ENEMY_FX_MS - hitMs)
+      break
     case 'punch':
     case 'hammer':
     case 'ram':
@@ -350,6 +333,6 @@ export function paintEnemyAttack(c: Brush, style: EnemyStyle, from: Point, time:
     default:
       magic(c, style, from, time)
   }
-  if (time >= hitMs) impact(c, style, time - hitMs)
+  if (style !== 'aqua' && time >= hitMs) impact(c, style, time - hitMs)
   c.restore()
 }

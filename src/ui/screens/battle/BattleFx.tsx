@@ -486,10 +486,12 @@ function Volley({
         return (
           <span
             key={h.attacker}
-            className={s.fast ? 'volley-one' : 'volley-one volley-standard'}
+            className="volley-one"
             style={
               {
                 '--impact': `${h.impactMs}ms`,
+                '--strike-art': `${attackTime(740, s.fast)}ms`,
+                '--strike-hit': `${attackTime(620, s.fast)}ms`,
                 '--lane': i - (s.hits.length - 1) / 2,
                 '--linger': `${Math.min(attackTime(660, s.fast), s.totalMs - h.impactMs + attackTime(80, s.fast))}ms`,
               } as CSSProperties

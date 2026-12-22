@@ -2818,15 +2818,16 @@
   height: 1px;
   background: linear-gradient(90deg, #ffdb87c9, transparent);
 }
-.battle .msg-body:has(.msg-q) {
-  display: flex;
-  flex-direction: column;
-}
+/* 問題の長さにかかわらず見出しと本文の左右をそろえ、上から読み始める。 */
 .battle .msg:has(.msg-q) {
-  padding-inline: 13px;
+  --question-inset: 14px;
+  padding-inline: var(--question-inset);
+}
+.battle .msg:has(.msg-q) .msg-tab {
+  inset-inline: var(--question-inset);
 }
 .battle .msg-q {
-  margin: auto 0;
+  margin: 0;
   line-height: 1.62;
   font-size: 17px;
   color: #fff8e7;
@@ -2836,7 +2837,7 @@
 }
 @media (max-width: 345px) {
   .battle .msg:has(.msg-q) {
-    padding-inline: 10px;
+    --question-inset: 10px;
   }
   .battle .msg-q {
     font-size: 16px;

@@ -1358,7 +1358,7 @@
   inset: 0;
 }
 .volley-art {
-  animation: strike-art 0.54s linear var(--impact) both;
+  animation: strike-art var(--strike-art) linear var(--impact) both;
 }
 @keyframes strike-art {
   0%,
@@ -1373,14 +1373,7 @@
 .volley-one .bfx-hit svg g[class],
 .volley-one .bfx-hit .bfx-chip {
   animation-delay: calc(var(--impact) + var(--delay, 0s));
-}
-/* 標準では技そのものと余韻の両方を延ばす。効果音とHPは同じ着弾時刻。 */
-.volley-standard .volley-art {
-  animation-duration: 0.74s;
-}
-.volley-standard .bfx-hit svg g[class],
-.volley-standard .bfx-hit .bfx-chip {
-  animation-duration: 0.62s;
+  animation-duration: var(--strike-hit);
 }
 .bfx-focus {
   position: absolute;

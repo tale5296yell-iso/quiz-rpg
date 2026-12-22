@@ -58,6 +58,7 @@ describe('progressBefore', () => {
       name: '',
       monster: null,
       to: 2,
+      attack: { was: '1.00', rate: '1.08' },
       maxHpGain: 1,
       evolved: false,
       tier: 1,

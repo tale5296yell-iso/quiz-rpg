@@ -19,6 +19,7 @@ import type { Monster } from '../data/schema.ts'
 import { type Balance, BALANCE as REAL_BALANCE } from './balance.ts'
 import { createGameContext, type GameContext } from './context.ts'
 import { attackDamage, grownOonigiwai } from './damage.ts'
+import { companionLevel } from './party.ts'
 import { resolveStars } from './questionPicker.ts'
 import { simulateArea } from './simulate.ts'
 import { skillStatus } from './skills.ts'
@@ -89,6 +90,7 @@ function bonusOf(answered: Save, before: Save, c: GameContext): number[] {
       attackDamage(
         {
           stars: question.stars,
+          level: companionLevel(before, h.by, c.balance),
           weakness: event.weakness,
           favorite: h.favorite,
           resisted: event.resisted,

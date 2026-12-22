@@ -65,6 +65,12 @@ export function StatusWindow({
         </button>
         <StatusFx cue={cue} cueIndex={cueIndex} />
       </Window>
+      {view.retryRate !== null ? (
+        <span className="retry-rate chip" role="status">
+          <Icon name="power" />
+          <Ruby text={say(BATTLE.attackRate, { rate: view.retryRate })} mode={mode} />
+        </span>
+      ) : null}
       {sheet}
     </div>
   )

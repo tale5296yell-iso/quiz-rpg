@@ -15,6 +15,8 @@ export type DeviceSettings = {
    * （効果音を切っていた端末で、公開の後に急に曲が鳴り出さないように）。版は上げない
    */
   readonly bgm: boolean
+  /** 戦闘の速さ。端末ごとに標準（false）と高速（true）を選ぶ */
+  readonly fastBattle: boolean
 }
 
 /** 今の保存の形の版 */
@@ -25,6 +27,7 @@ export const DEFAULT_DEVICE: DeviceSettings = {
   showQuestionId: false,
   sound: true,
   bgm: true,
+  fastBattle: false,
 }
 
 /** 保存する文字列（版つき） */
@@ -55,6 +58,7 @@ export function parseDeviceSettings(raw: string | null): DeviceSettings {
         typeof showQuestionId === 'boolean' ? showQuestionId : DEFAULT_DEVICE.showQuestionId,
       sound: soundOn,
       bgm: typeof bgm === 'boolean' ? bgm : soundOn,
+      fastBattle: 'fastBattle' in value && value.fastBattle === true,
     }
   } catch {
     return DEFAULT_DEVICE

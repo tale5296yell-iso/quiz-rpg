@@ -8,6 +8,7 @@
 import { expect, type Page, test } from '@playwright/test'
 import {
   atEachViewport,
+  DEBUG_TOGGLE,
   expectLayout,
   expectLayoutEverywhere,
   idle,
@@ -22,8 +23,6 @@ import {
 const MAP_BOTTOM = 76
 const FIELD_TOP = 64
 const FIELD_BOTTOM = 150
-
-const DEBUG_TOGGLE = '.fixed.right-1 button'
 
 async function debugAction(page: Page, name: string): Promise<void> {
   await page.locator(DEBUG_TOGGLE).first().click()

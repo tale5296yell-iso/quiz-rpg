@@ -360,14 +360,14 @@ function reduce(state: AppState, action: AppAction): AppState {
           ? (save.run?.areaId ?? null)
           : state.stageAreaId
       const key = playKey(next)
-      const cues = buildTimeline(save, next, ctx)
+      const cues = buildTimeline(save, next, ctx, state.device.fastBattle)
       return {
         ...replacePlayer(state, next),
         ...CLOSED,
         route,
         stageAreaId,
         playedKey: cues.length === 0 ? key : state.playedKey,
-        transition: { key, from: save },
+        transition: { key, from: save, fastBattle: state.device.fastBattle },
       }
     }
 
@@ -448,7 +448,8 @@ function reduce(state: AppState, action: AppAction): AppState {
         device.starPreview === state.device.starPreview &&
         device.showQuestionId === state.device.showQuestionId &&
         device.sound === state.device.sound &&
-        device.bgm === state.device.bgm
+        device.bgm === state.device.bgm &&
+        device.fastBattle === state.device.fastBattle
       ) {
         return state
       }

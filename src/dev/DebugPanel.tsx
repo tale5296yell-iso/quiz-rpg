@@ -1,9 +1,12 @@
 // 開発用パネル（?debug。開発ビルドだけ。M3 の 2.10・D12・D21）。
 // App.tsx から動的 import する。文言は子どもに見せないので、ここに直接書く（src/text の検査の対象外）。
 
-import { type Dispatch, useState } from 'react'
+import { type Dispatch, useEffect, useState } from 'react'
+import { ART_URLS } from '../data/load.ts'
 import type { Save } from '../data/saveSchema.ts'
 import { areaMonsterIds } from '../game/stages.ts'
+import { preloadImages } from '../ui/art/preload.ts'
+import { newPlayerId } from '../ui/device/ids.ts'
 import { summarizeLog } from '../ui/playtest/log.ts'
 import { formatLogTime } from '../ui/playtest/storage.ts'
 import { TRACK_IDS, type TrackId } from '../ui/sound/bgm/tracks.ts'
@@ -11,6 +14,7 @@ import { setBgmOverride } from '../ui/sound/player.ts'
 import type { AppAction, AppState } from '../ui/state/appState.ts'
 import { currentSave, playKey, readyCtx } from '../ui/state/appState.ts'
 import type { StoryUi } from '../ui/story/types.ts'
+import { areaArtUrls } from '../ui/view/artView.ts'
 import { battleScene, roadAfter } from '../ui/view/storyView.ts'
 import {
   addCompanion,
@@ -35,6 +39,7 @@ import {
   whistleFor,
   winFight,
 } from './debugOps.ts'
+import { TRIALS, type Trial, trialActions } from './volcanoTrial.ts'
 
 const EXP_STEP = 10
 
@@ -49,11 +54,27 @@ export type DebugPanelProps = {
 }
 
 export default function DebugPanel({ state, dispatch, play, story, talking }: DebugPanelProps) {
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(() => new URLSearchParams(window.location.search).has('volcano'))
+  const [trial, setTrial] = useState<Trial>('boss')
   const [listening, setListening] = useState<TrackId | null>(null)
   const [callId, setCallId] = useState('')
   const save = currentSave(state)
   const ctx = readyCtx(state)
+  const volcano = open && state.route === 'title' ? ctx?.index.areaById.get('volcano') : undefined
+  const [prepared, setPrepared] = useState(false)
+  // 試遊では一覧を経由しない。戦闘開始時の絵の写しを取る前に敵と仲間の読み込みを済ませる。
+  useEffect(() => {
+    if (volcano === undefined || ctx === null) return
+    let current = true
+    setPrepared(false)
+    const urls = areaArtUrls(volcano, ctx.index.monsterById, ctx.content.art, ART_URLS)
+    void preloadImages(urls).then(() => {
+      if (current) setPrepared(true)
+    })
+    return () => {
+      current = false
+    }
+  }, [volcano, ctx])
   // 進行中のステージのエリア。なければ、ステージを選ぶ画面で開いているエリア（ボスの まえへ で鍵を外す）
   const areaId = save?.run?.areaId ?? (state.route === 'stages' ? state.stageAreaId : null) ?? null
   const area = areaId === null || ctx === null ? undefined : ctx.index.areaById.get(areaId)
@@ -68,13 +89,82 @@ export default function DebugPanel({ state, dispatch, play, story, talking }: De
     story !== null && (battleScene(s, playKey(s), null, story.has) !== null || roadNext(s))
   const button =
     'min-h-10 rounded border border-stone-400 bg-white px-2 text-xs disabled:opacity-40'
+  // 戦闘中は右下の回答札を覆わず、敵の横に細く出す。
+  const sideTab = !open && state.route === 'play' && inRun && save.run?.battle != null
   return (
-    <div className="fixed right-1 bottom-1 z-50 max-w-[320px] text-xs">
-      <button type="button" className={button} onClick={() => setOpen(!open)}>
+    <div
+      data-debug-panel=""
+      className={`fixed z-50 max-w-[min(320px,calc(100vw-8px))] text-stone-900 text-xs ${sideTab ? 'top-[max(72px,14dvh)] left-0' : 'right-1 bottom-1'}`}
+    >
+      <button
+        type="button"
+        className={
+          sideTab
+            ? 'min-h-14 rounded-r border border-stone-400 bg-white/80 px-1 py-1 [writing-mode:vertical-rl]'
+            : button
+        }
+        onClick={() => setOpen(!open)}
+      >
         debug {open ? '▼' : '▲'}
       </button>
       {open ? (
         <div className="mt-1 flex max-h-[70dvh] flex-col gap-2 overflow-auto rounded border border-stone-400 bg-stone-50/95 p-2">
+          {volcano !== undefined ? (
+            <section className="grid gap-1 rounded border border-amber-500 bg-amber-50 p-2">
+              <strong className="text-sm">火山で試す（ふつう）</strong>
+              <div className="grid grid-cols-3 gap-1">
+                {TRIALS.map(([key, label]) => (
+                  <button
+                    type="button"
+                    key={key}
+                    aria-pressed={key === trial}
+                    className="min-h-14 rounded border border-stone-400 bg-white px-1 aria-pressed:border-amber-900 aria-pressed:bg-amber-200 aria-pressed:font-bold"
+                    onClick={() => setTrial(key)}
+                  >
+                    {key === trial ? '✓ ' : ''}
+                    {label}
+                  </button>
+                ))}
+              </div>
+              <p>ヒバヤブサ・マグトラ・{trial === 'road' ? 'ゴウエン' : 'ヒノキバ'}</p>
+              <p>
+                {prepared
+                  ? 'スキル満タン。押すと試遊用のプレイヤーを1人追加します。'
+                  : '火山の絵を読み込み中…'}
+              </p>
+              <div className="grid grid-cols-2 gap-1">
+                {([27, 50] as const).map((level) => (
+                  <button
+                    key={level}
+                    type="button"
+                    className="min-h-14 rounded bg-emerald-900 font-bold text-white disabled:opacity-40"
+                    disabled={
+                      !prepared ||
+                      state.storage === 'loading' ||
+                      state.storage === 'writeFailed' ||
+                      talking
+                    }
+                    onClick={() => {
+                      const actions = trialActions(state, trial, level, newPlayerId(), Date.now())
+                      for (const action of actions) dispatch(action)
+                      if (actions.length > 0) setOpen(false)
+                    }}
+                  >
+                    Lv{level} で開始
+                  </button>
+                ))}
+              </div>
+            </section>
+          ) : state.route !== 'title' ? (
+            <button
+              type="button"
+              className="min-h-12 rounded border border-amber-600 bg-amber-100 font-bold"
+              disabled={talking || state.storage === 'loading' || state.storage === 'writeFailed'}
+              onClick={() => dispatch({ type: 'navigate', route: 'title', now: Date.now() })}
+            >
+              火山で試す（タイトルに戻って選ぶ）
+            </button>
+          ) : null}
           <div className="grid grid-cols-2 gap-1">
             <button
               type="button"

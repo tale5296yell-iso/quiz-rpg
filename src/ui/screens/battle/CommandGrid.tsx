@@ -3,6 +3,7 @@
 // 再生中の入力は App の全面のボタンが受けるので、ここは見た目だけ disabled にする。
 
 import { useEffect, useState } from 'react'
+import { toPlainText } from '../../../data/furigana.ts'
 import type { DisplayMode } from '../../../game/types.ts'
 import { BATTLE } from '../../../text/battle.ts'
 import { say } from '../../../text/entry.ts'
@@ -89,9 +90,8 @@ function Grid({
                     <Ruby text={say(BATTLE.weakness)} mode={mode} />
                   </span>
                 ) : null}
-                {/* 仲間の得意は ＋1、敵の得意は −1（M19 の D8・N13。字で添え、色だけにしない） */}
-                {g.isFavorite ? <span className="gbtn-mod gbtn-mod-up">+1</span> : null}
-                {g.isResisted ? <span className="gbtn-mod gbtn-mod-down">−1</span> : null}
+                {/* 仲間と敵の得意を矢印で区別。増減幅はレベルや丸めで異なる */}
+                <AffinityTags choice={g} />
                 {/* れんけい を ためている間は、その ジャンルで増える数（M24 の D2・計画レビュー G3） */}
                 {g.chainBonus !== null && g.chainBonus > 0 ? (
                   <span className="gbtn-mod gbtn-mod-up">
@@ -149,5 +149,35 @@ function Grid({
         )
       })}
     </div>
+  )
+}
+
+/** えらびぼしでも同じ印を使う。両方が得意ならどちらも知らせる。 */
+export function AffinityTags({
+  choice,
+}: {
+  readonly choice: { readonly isFavorite: boolean; readonly isResisted: boolean }
+}) {
+  return (
+    <>
+      {choice.isFavorite ? (
+        <span
+          className="gbtn-mod gbtn-mod-up"
+          role="img"
+          aria-label={toPlainText(say(BATTLE.favoriteUp))}
+        >
+          ↑
+        </span>
+      ) : null}
+      {choice.isResisted ? (
+        <span
+          className="gbtn-mod gbtn-mod-down"
+          role="img"
+          aria-label={toPlainText(say(BATTLE.favoriteDown))}
+        >
+          ↓
+        </span>
+      ) : null}
+    </>
   )
 }

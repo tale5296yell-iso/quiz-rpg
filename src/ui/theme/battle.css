@@ -31,6 +31,8 @@
 
 /* ---------- 舞台 ---------- */
 .scene {
+  /* 名札の増分は内余白にして、cqh と案内中のコンテナークエリを同じ高さに保つ。 */
+  padding-top: var(--plate-extra);
   position: relative;
   flex: 1;
   min-height: 0;
@@ -258,10 +260,9 @@
 /* 敵の絵の箱（D2）。舞台の高さに合わせ、ボス:ザコ ≒ 1.7:1。足元を舞台の下にそろえる */
 /* 足元の高さ：HUD が舞台に 30px 重なるので、その上に間をあける。高い画面ほど上げる（ユーザーの指摘、2026-12-09） */
 .mon-stage {
-  --stage-h: calc(100cqh - var(--plate-extra));
-  --mon-bottom: clamp(34px, var(--stage-h) * 0.16, 64px);
+  --mon-bottom: clamp(34px, 16cqh, 64px);
   /* ザコはもう少し小さく（いその指摘、2026-12-11。0.55・180px → 0.5・164px） */
-  --mon-h: min(164px, calc((var(--stage-h) - 36px - var(--mon-bottom)) * 0.5));
+  --mon-h: min(164px, calc((100cqh - 36px - var(--mon-bottom)) * 0.5));
   position: absolute;
   left: 50%;
   bottom: var(--mon-bottom);
@@ -277,10 +278,10 @@
    後ろに うっすら暗い気配（動かさない） */
 .mon-stage-boss {
   /* ぬしごとの寄り方（BattleScene の BOSS_FRAMING。--boss-zoom は高さの倍率） */
-  --mon-h: calc(min(420px, calc(var(--stage-h) - 40px)) * var(--boss-zoom, 0.855));
+  --mon-h: calc(min(420px, calc(100cqh - 40px)) * var(--boss-zoom, 0.855));
   /* 名札が伸びた分だけ、ぬしの頭の位置も下げる。 */
   --boss-top: calc(66px + var(--plate-extra));
-  top: max(var(--boss-top), calc(100cqh - 16px - var(--mon-h)));
+  top: max(var(--boss-top), calc(100cqh + var(--plate-extra) - 16px - var(--mon-h)));
   bottom: auto;
   width: min(108cqw, calc(var(--mon-h) * 1.2));
 }

@@ -121,9 +121,6 @@ export function TitleScreen({ state, dispatch, guard, onOpenAdmin }: TitleScreen
           ))}
         </div>
       </div>
-      <div className="menu-corner">
-        <SettingsButton dispatch={dispatch} guard={guard} mode={TITLE_MODE} />
-      </div>
       <div className="title-body">
         <h1
           className="no-callout title-logo"
@@ -174,6 +171,9 @@ export function TitleScreen({ state, dispatch, guard, onOpenAdmin }: TitleScreen
             </CmdButton>
           )}
         </div>
+      </div>
+      <div className="menu-corner">
+        <SettingsButton dispatch={dispatch} guard={guard} mode={TITLE_MODE} />
       </div>
     </main>
   )

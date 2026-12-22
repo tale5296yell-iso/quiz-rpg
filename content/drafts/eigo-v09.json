@@ -1,0 +1,702 @@
+[
+  {
+    "draftId": "draft-eigo-751",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "{英語|えいご}で「ウサギの ように ぴょんぴょん」は？",
+    "correct": "ホップ",
+    "wrong": [
+      "スリープ",
+      "ウォーク",
+      "シット"
+    ],
+    "explanation": "{英語|えいご}で {書|か}くと hop。{片足|かたあし}で ぴょんと {跳|と}ぶ ときにも {使|つか}うよ。",
+    "warn": "参考：英英辞典 WordNet 3.1・日常の英語表現"
+  },
+  {
+    "draftId": "draft-eigo-752",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "「オレンジ ジュース」の オレンジを {英語|えいご}で {書|か}くと？",
+    "correct": "orange",
+    "wrong": [
+      "grape",
+      "apple",
+      "peach"
+    ],
+    "explanation": "{果物|くだもの}の {名前|なまえ}にも {色|いろ}の {名前|なまえ}にも {使|つか}えるよ。",
+    "warn": "参考：英英辞典 WordNet 3.1・日常の英語表現"
+  },
+  {
+    "draftId": "draft-eigo-753",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "{英語|えいご}で「トレイン」。{何|なに}に {乗|の}る？",
+    "correct": "{列車|れっしゃ}",
+    "wrong": [
+      "{飛行|ひこう}{機|き}",
+      "{船|ふね}",
+      "{自転|じてん}{車|しゃ}"
+    ],
+    "explanation": "{駅|えき}は station。{列車|れっしゃ}の {駅|えき}は train station だよ。",
+    "warn": "参考：英英辞典 WordNet 3.1・日常の英語表現"
+  },
+  {
+    "draftId": "draft-eigo-754",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "「ダンス パーティー」で {音楽|おんがく}に {合|あ}わせて {何|なに}を する？",
+    "correct": "{踊|おど}る",
+    "wrong": [
+      "{絵|え}を {描|えが}く",
+      "お{話|はなし}を {読|よ}む",
+      "{泳|およ}ぐ"
+    ],
+    "explanation": "{英語|えいご}で {踊|おど}る ことは dance。{踊|おど}る {人|ひと}なら dancer だね。",
+    "warn": "参考：英英辞典 WordNet 3.1・日常の英語表現"
+  },
+  {
+    "draftId": "draft-eigo-755",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "「シューズ」は どこに {履|は}く？",
+    "correct": "{足|あし}",
+    "wrong": [
+      "{手|て}",
+      "{頭|あたま}",
+      "{背中|せなか}"
+    ],
+    "explanation": "{英語|えいご}で {靴|くつ}は shoes。{走|はし}る {靴|くつ}は running shoes だよ。",
+    "warn": "参考：英英辞典 WordNet 3.1・日常の英語表現"
+  },
+  {
+    "draftId": "draft-eigo-756",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "「ミュージック スタート！」。{何|なに}が {始|はじ}まる？",
+    "correct": "{音楽|おんがく}",
+    "wrong": [
+      "{昼寝|ひるね}",
+      "{食事|しょくじ}",
+      "{掃除|そうじ}"
+    ],
+    "explanation": "{英語|えいご}で {音楽|おんがく}は music。{音楽|おんがく}の {授業|じゅぎょう}は music class だよ。",
+    "warn": "参考：英英辞典 WordNet 3.1・日常の英語表現"
+  },
+  {
+    "draftId": "draft-eigo-757",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "{英語|えいご}の「バタフライ」。ひらひら {飛|と}ぶのは？",
+    "correct": "チョウ",
+    "wrong": [
+      "カブトムシ",
+      "ハチ",
+      "トンボ"
+    ],
+    "explanation": "{字|じ}では butterfly。{泳|およ}ぎ{方|かた}にも {同|おな}じ {名前|なまえ}が あるね。",
+    "warn": "参考：英英辞典 WordNet 3.1・日常の英語表現"
+  },
+  {
+    "draftId": "draft-eigo-758",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "「ロボット」の {英語|えいご}の つづりは どれ？",
+    "correct": "robot",
+    "wrong": [
+      "rocket",
+      "radio",
+      "ribbon"
+    ],
+    "explanation": "{真|ま}ん{中|なか}に b が {入|はい}るよ。ロケットは rocket だね。",
+    "warn": "参考：英英辞典 WordNet 3.1・日常の英語表現"
+  },
+  {
+    "draftId": "draft-eigo-759",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "{英語|えいご}の「パイナップル」の {最後|さいご}に {隠|かく}れた {果物|くだもの}は？",
+    "correct": "りんご",
+    "wrong": [
+      "みかん",
+      "もも",
+      "ぶどう"
+    ],
+    "explanation": "pineapple の {後|うし}ろの 5{文字|もじ}は apple だよ。",
+    "warn": "参考：英英辞典 WordNet 3.1・日常の英語表現"
+  },
+  {
+    "draftId": "draft-eigo-760",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "「アニマル」の シールを {集|あつ}めて いるよ。{何|なん}の {絵|え}？",
+    "correct": "{動物|どうぶつ}",
+    "wrong": [
+      "{乗|の}り{物|もの}",
+      "{食|た}べ{物|もの}",
+      "{楽器|がっき}"
+    ],
+    "explanation": "{英語|えいご}で {動物|どうぶつ}は animal。{動物|どうぶつ}{園|えん}は zoo と {言|い}うよ。",
+    "warn": "参考：英英辞典 WordNet 3.1・日常の英語表現"
+  },
+  {
+    "draftId": "draft-eigo-761",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "「パピー」と {呼|よ}ばれるのは、どの {動物|どうぶつ}の {子|こ}？",
+    "correct": "{犬|いぬ}",
+    "wrong": [
+      "{猫|ねこ}",
+      "{鳥|とり}",
+      "{羊|ひつじ}"
+    ],
+    "explanation": "{英語|えいご}で {子犬|こいぬ}は puppy。{子猫|こねこ}は kitten と {言|い}うよ。",
+    "warn": "参考：英英辞典 WordNet 3.1・日常の英語表現"
+  },
+  {
+    "draftId": "draft-eigo-762",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "{英語|えいご}で {書|か}いた「9」は どれ？",
+    "correct": "nine",
+    "wrong": [
+      "five",
+      "four",
+      "ten"
+    ],
+    "explanation": "9は nine、10は ten。19に なると nineteen だよ。",
+    "warn": "参考：英英辞典 WordNet 3.1・日常の英語表現"
+  },
+  {
+    "draftId": "draft-eigo-763",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "「ストロベリー」の {最後|さいご}の「ベリー」を {英語|えいご}で {書|か}くと？",
+    "correct": "berry",
+    "wrong": [
+      "belly",
+      "very",
+      "bell"
+    ],
+    "explanation": "{小|ちい}さな {果実|かじつ}を {表|あらわ}す berry。ブルーベリーにも {入|はい}って いるよ。",
+    "warn": "参考：英英辞典 WordNet 3.1・日常の英語表現"
+  },
+  {
+    "draftId": "draft-eigo-764",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "{英語|えいご}の アルファベットで、M の すぐ {次|つぎ}は？",
+    "correct": "N",
+    "wrong": [
+      "L",
+      "O",
+      "P"
+    ],
+    "explanation": "M の {前後|ぜんご}の {文字|もじ}は L、M、N、O の {順|じゅん}だよ。",
+    "warn": "参考：英英辞典 WordNet 3.1・日常の英語表現"
+  },
+  {
+    "draftId": "draft-eigo-765",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "{英語|えいご}で {足|あし}の {指|ゆび}は「トウ」。つづりは？",
+    "correct": "toe",
+    "wrong": [
+      "top",
+      "toy",
+      "two"
+    ],
+    "explanation": "つま{先|さき}を {表|あらわ}す ときにも toe を {使|つか}うよ。{手|て}の {指|ゆび}は finger だね。",
+    "warn": "参考：英英辞典 WordNet 3.1・日常の英語表現"
+  },
+  {
+    "draftId": "draft-eigo-766",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "{雲|くも}の {上|うえ}を {飛|と}ぶ「エアプレイン」は？",
+    "correct": "{飛行|ひこう}{機|き}",
+    "wrong": [
+      "{気球|ききゅう}",
+      "ヘリコプター",
+      "{宇宙|うちゅう}{船|せん}"
+    ],
+    "explanation": "{空気|くうき}を {表|あらわ}す air が {付|つ}くよ。{短|みじか}く plane とも {言|い}うよ。",
+    "warn": "参考：英英辞典 WordNet 3.1・日常の英語表現"
+  },
+  {
+    "draftId": "draft-eigo-767",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "「{泳|およ}ぐ」を {英語|えいご}で {書|か}くと？",
+    "correct": "swim",
+    "wrong": [
+      "sing",
+      "swing",
+      "sit"
+    ],
+    "explanation": "{水|みず}の {中|なか}を {進|すす}む ことだよ。「{泳|およ}ごう！」は Let’s swim! だね。",
+    "warn": "参考：英英辞典 WordNet 3.1・日常の英語表現"
+  },
+  {
+    "draftId": "draft-eigo-768",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "{英語|えいご}で「{昼|ひる}ご{飯|はん}」は どれ？",
+    "correct": "ランチ",
+    "wrong": [
+      "デザート",
+      "スナック",
+      "ブレックファスト"
+    ],
+    "explanation": "{学校|がっこう}の {給食|きゅうしょく}は school lunch。お{弁当|べんとう}{箱|ばこ}は lunch box だよ。",
+    "warn": "参考：英英辞典 WordNet 3.1・日常の英語表現"
+  },
+  {
+    "draftId": "draft-eigo-769",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "{英語|えいご}の「クイズ」。{正|ただ}しい つづりは？",
+    "correct": "quiz",
+    "wrong": [
+      "quit",
+      "quiet",
+      "quick"
+    ],
+    "explanation": "{最後|さいご}が z だよ。{終|お}わりが t の quit は「やめる」という {意味|いみ}だよ。",
+    "warn": "参考：英英辞典 WordNet 3.1・日常の英語表現"
+  },
+  {
+    "draftId": "draft-eigo-770",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "{英語|えいご}で「ボート」を {書|か}いたのは どれ？",
+    "correct": "boat",
+    "wrong": [
+      "boot",
+      "goat",
+      "coat"
+    ],
+    "explanation": "{船|ふね}に {乗|の}る ときは boat。{最初|さいしょ}が g に {変|か}わると ヤギに なるよ。",
+    "warn": "参考：英英辞典 WordNet 3.1・日常の英語表現"
+  },
+  {
+    "draftId": "draft-eigo-771",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "{忘|わす}れ{物|もの}の「wallet」。{何|なに}を なくした {人|ひと}の もの？",
+    "correct": "{財布|さいふ}",
+    "wrong": [
+      "{水筒|すいとう}",
+      "{時計|とけい}",
+      "{帽子|ぼうし}"
+    ],
+    "explanation": "お{札|さつ}や カードを {入|い}れて {持|も}ち{歩|ある}くよ。ポケットに {入|はい}る ような {大|おお}きさだね。",
+    "warn": "出典：英英辞典 WordNet 3.1（wallet）"
+  },
+  {
+    "draftId": "draft-eigo-772",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "「my neighbor」と {紹介|しょうかい}されたよ。どんな {関係|かんけい}？",
+    "correct": "{近所|きんじょ}の {人|ひと}",
+    "wrong": [
+      "{親友|しんゆう}",
+      "{先生|せんせい}",
+      "{同級|どうきゅう}{生|せい}"
+    ],
+    "explanation": "{近|ちか}くに {住|す}む {人|ひと}を {指|さ}すよ。すぐ {隣|となり}の {人|ひと}は next-door neighbor だよ。",
+    "warn": "出典：英英辞典 WordNet 3.1（neighbor）"
+  },
+  {
+    "draftId": "draft-eigo-773",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "「The box is empty.」。{箱|はこ}の {中身|なかみ}は？",
+    "correct": "{何|なに}も ない",
+    "wrong": [
+      "おもちゃが いっぱい",
+      "{紙|かみ}が 1{枚|まい}",
+      "{半分|はんぶん}だけ {水|みず}"
+    ],
+    "explanation": "{中|なか}に {何|なに}も {入|はい}って いない ときに {使|つか}うよ。{空|から}っぽの びんなら an empty bottle だね。",
+    "warn": "出典：英英辞典 WordNet 3.1（empty）"
+  },
+  {
+    "draftId": "draft-eigo-774",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "「Turn at the corner.」。どこで {曲|ま}がる？",
+    "correct": "{道|みち}の {角|かど}",
+    "wrong": [
+      "{坂|さか}の {上|うえ}",
+      "{橋|はし}の {真|ま}ん{中|なか}",
+      "{駅|えき}の {中|なか}"
+    ],
+    "explanation": "2{本|ほん}の {道|みち}が {出合|であ}う {角|かど}だね。{部屋|へや}の {隅|すみ}も corner と {言|い}うよ。",
+    "warn": "出典：英英辞典 WordNet 3.1（corner）"
+  },
+  {
+    "draftId": "draft-eigo-775",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "「Let's sing together!」。どんな お{誘|さそ}い？",
+    "correct": "{一緒|いっしょ}に {歌|うた}う",
+    "wrong": [
+      "{1人|ひとり}ずつ {歌|うた}う",
+      "{1人|ひとり}で {踊|おど}る",
+      "{交代|こうたい}で {歌|うた}う"
+    ],
+    "explanation": "{力|ちから}を {合|あ}わせる ときにも {使|つか}うよ。work together なら {一緒|いっしょ}に {働|はたら}く ことだね。",
+    "warn": "出典：英英辞典 WordNet 3.1（together）"
+  },
+  {
+    "draftId": "draft-eigo-776",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "「on the shelf」と {言|い}われたら どこを {見|み}る？",
+    "correct": "{棚|たな}の {上|うえ}",
+    "wrong": [
+      "{箱|はこ}の {下|した}",
+      "{壁|かべ}の {裏|うら}",
+      "{窓|まど}の {外|そと}"
+    ],
+    "explanation": "{本|ほん}を {並|なら}べる {棚|たな}は bookshelf。{本|ほん}を {表|あらわ}す book が {前|まえ}に {付|つ}くよ。",
+    "warn": "出典：英英辞典 WordNet 3.1（shelf）"
+  },
+  {
+    "draftId": "draft-eigo-777",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "「We are twins.」。{二人|ふたり}の {関係|かんけい}は？",
+    "correct": "{双子|ふたご}",
+    "wrong": [
+      "いとこ",
+      "{同僚|どうりょう}",
+      "{幼|おさな}なじみ"
+    ],
+    "explanation": "{双子|ふたご}の {片方|かたほう}を {表|あらわ}す ときは twin。{二人|ふたり}なら twins だよ。",
+    "warn": "出典：英英辞典 WordNet 3.1（twins）"
+  },
+  {
+    "draftId": "draft-eigo-778",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "2{階|かい}に いるよ。「Go downstairs.」と {言|い}われたら？",
+    "correct": "{下|した}の {階|かい}へ {行|い}く",
+    "wrong": [
+      "{屋上|おくじょう}へ {上|あ}がる",
+      "{奥|おく}の {部屋|へや}に {行|い}く",
+      "{同|おな}じ {階|かい}を {回|まわ}る"
+    ],
+    "explanation": "{階段|かいだん}は stairs。{反対|はんたい}に {上|うえ}の {階|かい}へ {行|い}く なら Go upstairs. だよ。",
+    "warn": "出典：英英辞典 WordNet 3.1（downstairs）"
+  },
+  {
+    "draftId": "draft-eigo-779",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "「a school holiday」。{学校|がっこう}は どう なる？",
+    "correct": "{休|やす}み",
+    "wrong": [
+      "{授業|じゅぎょう}が {延|の}びる",
+      "{遠足|えんそく}に {行|い}く",
+      "{席|せき}を {替|か}える"
+    ],
+    "explanation": "{学校|がっこう}や {仕事|しごと}が お{休|やす}みの {日|ひ}を {指|さ}すよ。{国|くに}の {祝日|しゅくじつ}にも {使|つか}うんだ。",
+    "warn": "出典：英英辞典 WordNet 3.1（holiday）"
+  },
+  {
+    "draftId": "draft-eigo-780",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "「It's far from here.」。ここから どれくらい？",
+    "correct": "{遠|とお}い",
+    "wrong": [
+      "すぐ そば",
+      "{目|め}の {前|まえ}",
+      "{隣|となり}"
+    ],
+    "explanation": "{距離|きょり}が {大|おお}きい ときの {言葉|ことば}だよ。How far? なら「どれくらい {遠|とお}い？」だよ。",
+    "warn": "出典：英英辞典 WordNet 3.1（far）"
+  },
+  {
+    "draftId": "draft-eigo-781",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "{建物|たてもの}の {案内|あんない}に「basement」。どこへ {向|む}かう？",
+    "correct": "{地下|ちか}",
+    "wrong": [
+      "{屋上|おくじょう}",
+      "{中庭|なかにわ}",
+      "{玄関|げんかん}"
+    ],
+    "explanation": "{地面|じめん}より {下|した}に ある {階|かい}だよ。{地下|ちか}1{階|かい}の B1 の B だね。",
+    "warn": "出典：英英辞典 WordNet 3.1（basement）"
+  },
+  {
+    "draftId": "draft-eigo-782",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "レジで「Do you need a receipt?」。{何|なに}が {必要|ひつよう}か {聞|き}かれた？",
+    "correct": "レシート",
+    "wrong": [
+      "{袋|ふくろ}",
+      "{会員|かいいん}{証|しょう}",
+      "{割引|わりびき}{券|けん}"
+    ],
+    "explanation": "{支払|しはら}いの {証明|しょうめい}に なる {紙|かみ}などの ことだよ。つづりの p は {読|よ}まないんだ。",
+    "warn": "出典：英英辞典 WordNet 3.1（receipt）"
+  },
+  {
+    "draftId": "draft-eigo-783",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "{海辺|うみべ}に {建|た}つ lighthouse。{船|ふね}を {導|みちび}く {何|なに}？",
+    "correct": "{灯台|とうだい}",
+    "wrong": [
+      "{港|みなと}",
+      "{桟橋|さんばし}",
+      "{倉庫|そうこ}"
+    ],
+    "explanation": "{光|ひかり}の light と {家|いえ}の house を {組|く}み{合|あ}わせた {言葉|ことば}だよ。",
+    "warn": "出典：英英辞典 WordNet 3.1（lighthouse）"
+  },
+  {
+    "draftId": "draft-eigo-784",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "{学校|がっこう}で「the principal」に {会|あ}ったよ。どんな {役目|やくめ}の {人|ひと}？",
+    "correct": "{校長|こうちょう}{先生|せんせい}",
+    "wrong": [
+      "{保健|ほけん}の {先生|せんせい}",
+      "{学級|がっきゅう}{委員|いいん}",
+      "{図書|としょ}{委員|いいん}"
+    ],
+    "explanation": "アメリカの {学校|がっこう}で、{学校|がっこう}{全体|ぜんたい}を まとめる {人|ひと}を こう {呼|よ}ぶよ。",
+    "warn": "出典：英英辞典 WordNet 3.1（principal）"
+  },
+  {
+    "draftId": "draft-eigo-785",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "「a cool breeze」が {窓|まど}から {入|はい}って きたよ。{何|なに}を {感|かん}じた？",
+    "correct": "{涼|すず}しい そよ{風|かぜ}",
+    "wrong": [
+      "{強|つよ}い {日差|ひざ}し",
+      "{激|はげ}しい {雨|あめ}",
+      "{雪|ゆき}の {冷|つめ}たさ"
+    ],
+    "explanation": "{軽|かる}く {吹|ふ}く {風|かぜ}を {表|あらわ}すよ。{海|うみ}からの {風|かぜ}は sea breeze と {言|い}うよ。",
+    "warn": "出典：英英辞典 WordNet 3.1（breeze）"
+  },
+  {
+    "draftId": "draft-eigo-786",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "{旅先|たびさき}で「a souvenir」を {買|か}ったよ。{何|なに}を {買|か}った？",
+    "correct": "お{土産|みやげ}",
+    "wrong": [
+      "{片道|かたみち}の {切符|きっぷ}",
+      "{入場|にゅうじょう}{券|けん}",
+      "{旅行|りょこう}の {保険|ほけん}"
+    ],
+    "explanation": "{旅|たび}の {思|おも}い{出|で}に なる {品|しな}だよ。{記念|きねん}の {品|しな}を {売|う}る {店|みせ}は souvenir shop だね。",
+    "warn": "出典：英英辞典 WordNet 3.1（souvenir）"
+  },
+  {
+    "draftId": "draft-eigo-787",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "「a tiny mouse」の {大|おお}きさに {近|ちか}いのは？",
+    "correct": "とても {小|ちい}さい",
+    "wrong": [
+      "かなり {大|おお}きい",
+      "{普通|ふつう}の {大|おお}きさ",
+      "{山|やま}ほど {大|おお}きい"
+    ],
+    "explanation": "small よりも さらに {小|ちい}さい {感|かん}じを {伝|つた}えられるよ。",
+    "warn": "出典：英英辞典 WordNet 3.1（tiny）"
+  },
+  {
+    "draftId": "draft-eigo-788",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "{動物|どうぶつ}の ことを もっと {知|し}りたい！ この {気持|きも}ちに {近|ちか}いのは？",
+    "correct": "curious",
+    "wrong": [
+      "sleepy",
+      "angry",
+      "lonely"
+    ],
+    "explanation": "{知|し}りたくて たまらない {気持|きも}ちだよ。{好奇|こうき}{心|しん}は curiosity と {言|い}うよ。",
+    "warn": "出典：英英辞典 WordNet 3.1（curious）"
+  },
+  {
+    "draftId": "draft-eigo-789",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "{旅先|たびさき}で「I'm homesick.」。どんな {気持|きも}ち？",
+    "correct": "{家|いえ}が {恋|こい}しい",
+    "wrong": [
+      "{旅|たび}を {続|つづ}けたい",
+      "{旅|たび}が {楽|たの}しい",
+      "{眠|ねむ}くて たまらない"
+    ],
+    "explanation": "{家|いえ}や {家族|かぞく}から {離|はな}れて、{帰|かえ}りたく なった ときの {言葉|ことば}だよ。",
+    "warn": "出典：英英辞典 WordNet 3.1（homesick）"
+  },
+  {
+    "draftId": "draft-eigo-790",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "{大工|だいく}さんの くぎも、{指|ゆび}の {爪|つめ}も、{英語|えいご}では どれ？",
+    "correct": "nail",
+    "wrong": [
+      "file",
+      "brush",
+      "clip"
+    ],
+    "explanation": "{手|て}の {爪|つめ}は fingernail、{足|あし}の {爪|つめ}は toenail と {言|い}い{分|わ}けるよ。",
+    "warn": "出典：英英辞典 WordNet 3.1（nail）"
+  },
+  {
+    "draftId": "draft-eigo-791",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{飛行|ひこう}{機|き}で「an aisle seat」を {選|えら}んだよ。どの {席|せき}？",
+    "correct": "{通路|つうろ}{側|がわ}",
+    "wrong": [
+      "{窓側|まどがわ}",
+      "{窓|まど}と {通路|つうろ}の {間|あいだ}",
+      "{運転|うんてん}{席|せき}"
+    ],
+    "explanation": "{座席|ざせき}の {間|あいだ}を {通|とお}る {道|みち}の ことだよ。{映画|えいが}{館|かん}や スーパーの {通路|つうろ}にも {使|つか}うよ。",
+    "warn": "出典：英英辞典 WordNet 3.1（aisle）"
+  },
+  {
+    "draftId": "draft-eigo-792",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「a school of fish」。{魚|さかな}が どう して いる？",
+    "correct": "{群|む}れて いる",
+    "wrong": [
+      "{跳|は}ねて いる",
+      "{卵|たまご}を {産|う}んで いる",
+      "{眠|ねむ}って いる"
+    ],
+    "explanation": "{学校|がっこう}と {同|おな}じ つづりで、{魚|さかな}が まとまって {泳|およ}ぐ {群|む}れを {表|あらわ}すんだ。",
+    "warn": "出典：英英辞典 WordNet 3.1（school）"
+  },
+  {
+    "draftId": "draft-eigo-793",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「pupil」は {生徒|せいと}の ほかに、{目|め}の どこを {指|さ}す？",
+    "correct": "{瞳孔|どうこう}",
+    "wrong": [
+      "まつ{毛|げ}",
+      "まぶた",
+      "{白目|しろめ}"
+    ],
+    "explanation": "{目|め}の {真|ま}ん{中|なか}の {光|ひかり}が {入|はい}る {穴|あな}だよ。{明|あか}るい {所|ところ}では {小|ちい}さく なるんだ。",
+    "warn": "出典：英英辞典 WordNet 3.1（pupil）"
+  },
+  {
+    "draftId": "draft-eigo-794",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「{飲|の}み{込|こ}む」と {同|おな}じ つづりの {英語|えいご}で {表|あらわ}す {鳥|とり}は？",
+    "correct": "ツバメ",
+    "wrong": [
+      "スズメ",
+      "ハト",
+      "カモ"
+    ],
+    "explanation": "{鳥|とり}なら a swallow。{食|た}べ{物|もの}を {飲|の}み{込|こ}む {動|うご}きにも swallow を {使|つか}うよ。",
+    "warn": "出典：英英辞典 WordNet 3.1（swallow）"
+  },
+  {
+    "draftId": "draft-eigo-795",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{長旅|ながたび}の {後|あと}で「weary」。どんな {状態|じょうたい}？",
+    "correct": "{疲|つか}れ{切|き}った",
+    "wrong": [
+      "{急|きゅう}に {元気|げんき}に なった",
+      "わくわく して いる",
+      "{緊張|きんちょう}して いる"
+    ],
+    "explanation": "{体|からだ}や {心|こころ}が すっかり {疲|つか}れた ときに {使|つか}う {言葉|ことば}だよ。",
+    "warn": "出典：英英辞典 WordNet 3.1（weary）"
+  },
+  {
+    "draftId": "draft-eigo-796",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「Water is scarce.」。{水|みず}は どんな {状態|じょうたい}？",
+    "correct": "{不足|ふそく}して いる",
+    "wrong": [
+      "{凍|こお}って いる",
+      "{濁|にご}って いる",
+      "{沸騰|ふっとう}して いる"
+    ],
+    "explanation": "{必要|ひつよう}な {量|りょう}に {比|くら}べて {少|すく}ない ことだよ。{食|た}べ{物|もの}にも {使|つか}えるよ。",
+    "warn": "出典：英英辞典 WordNet 3.1（scarce）"
+  },
+  {
+    "draftId": "draft-eigo-797",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{机|つくえ}の {脚|あし}が {短|みじか}くて wobble するよ。どんな {動|うご}き？",
+    "correct": "ぐらぐら {揺|ゆ}れる",
+    "wrong": [
+      "くるくる {回|まわ}る",
+      "すうっと {滑|すべ}る",
+      "ぴょんと {跳|は}ねる"
+    ],
+    "explanation": "{安定|あんてい}せずに {揺|ゆ}れる {動|うご}きだよ。{自転|じてん}{車|しゃ}に {乗|の}り {始|はじ}めた ころの {動|うご}きにも {使|つか}えるよ。",
+    "warn": "出典：英英辞典 WordNet 3.1（wobble）"
+  },
+  {
+    "draftId": "draft-eigo-798",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「a brisk walk」。どんな {歩|ある}き{方|かた}？",
+    "correct": "きびきびと {速|はや}く",
+    "wrong": [
+      "のんびりと {遅|おそ}く",
+      "{気付|きづ}かれない ように",
+      "{足|あし}を {引|ひ}きずって"
+    ],
+    "explanation": "{元気|げんき}の よい {足取|あしど}りだよ。のんびり {歩|ある}く {散歩|さんぽ}なら a stroll だね。",
+    "warn": "出典：英英辞典 WordNet 3.1（brisk）"
+  },
+  {
+    "draftId": "draft-eigo-799",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{空|そら}を {飛|と}ぶ {鳥|とり}の {群|む}れ。a （ ） of birds に {入|はい}るのは？",
+    "correct": "flock",
+    "wrong": [
+      "shelf",
+      "fleet",
+      "loaf"
+    ],
+    "explanation": "{鳥|とり}の {群|む}れにも、{牧場|ぼくじょう}に いる {羊|ひつじ}の {群|む}れにも {使|つか}える {言葉|ことば}だよ。",
+    "warn": "出典：英英辞典 WordNet 3.1（flock）"
+  },
+  {
+    "draftId": "draft-eigo-800",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「stubborn」と {言|い}われた {人|ひと}の {特徴|とくちょう}は？",
+    "correct": "{考|かんが}えを {曲|ま}げない",
+    "wrong": [
+      "すぐ {気|き}が {変|か}わる",
+      "いつも {眠|ねむ}そう",
+      "{人前|ひとまえ}で {照|て}れる"
+    ],
+    "explanation": "{自分|じぶん}の {考|かんが}えを なかなか {変|か}えない {頑固|がんこ}な {様子|ようす}だよ。",
+    "warn": "出典：英英辞典 WordNet 3.1（stubborn）"
+  }
+]

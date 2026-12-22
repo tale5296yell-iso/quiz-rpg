@@ -247,8 +247,8 @@ describe('ほんき', () => {
 
   it('★5の弱点・得意・耐性の計算後、各自の攻撃が3倍', () => {
     const attackers = [
-      { id: a, favorite: true },
-      { id: b, favorite: false },
+      { id: a, level: 1, favorite: true },
+      { id: b, level: 1, favorite: false },
     ]
     const hit = partyAttack(
       { stars: 5, weakness: true, resisted: true, prepared: battleOf(used).prepared, attackers },

@@ -15,6 +15,7 @@ import { BATTLE } from '../../../text/battle.ts'
 import { say } from '../../../text/entry.ts'
 import { companionSkillName, GENRE_TEXT, preparedSkillOf } from '../../../text/names.ts'
 import { OUTCOME } from '../../../text/screens.ts'
+import { AttackGrowth } from '../../components/AttackGrowth.tsx'
 import { GenreIcon, Icon } from '../../components/Icon.tsx'
 import { MonsterFace } from '../../components/MonsterFace.tsx'
 import { Ruby } from '../../components/Ruby.tsx'
@@ -251,6 +252,11 @@ function Body({
       return (
         <span className={`msg-strong ${cue.kind === 'weaknessHit' ? 'msg-strong-weak' : ''}`}>
           <Ruby text={cue.text} mode={mode} />
+          {cue.kind === 'bossAppear' && view.retryRate !== null ? (
+            <small className="retry-start">
+              <Ruby text={say(BATTLE.retryPower)} mode={mode} />
+            </small>
+          ) : null}
         </span>
       )
     }
@@ -428,7 +434,10 @@ function WinSummary({
                   />
                 </span>
               )}
-              <b>Lv{u.to}</b>
+              <b>
+                Lv{u.to}
+                <AttackGrowth attack={u.attack} mode={mode} compact />
+              </b>
             </span>
           ))}
         </div>
@@ -454,6 +463,7 @@ function WinSummary({
                   text={`${say(OUTCOME.memberLevelUp, { monster: u.name, level: u.to })} ${say(OUTCOME.growth, { hp: u.maxHpGain })}`}
                   mode={mode}
                 />
+                <AttackGrowth attack={u.attack} mode={mode} />
               </span>
             </div>
           ))}

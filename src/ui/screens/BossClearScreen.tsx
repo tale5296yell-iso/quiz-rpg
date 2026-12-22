@@ -9,6 +9,7 @@ import { BATTLE } from '../../text/battle.ts'
 import { say } from '../../text/entry.ts'
 import { SPELL_TEXT } from '../../text/names.ts'
 import { COMMON, OUTCOME, STAGE, TRAINING, WHISTLE } from '../../text/screens.ts'
+import { AttackGrowth } from '../components/AttackGrowth.tsx'
 import { Icon } from '../components/Icon.tsx'
 import { MonsterFace } from '../components/MonsterFace.tsx'
 import { clearBadges, EvolvedLines, RewardCard } from '../components/Reward.tsx'
@@ -297,9 +298,10 @@ function Team({ save, ctx, view }: Props) {
               )}
               {up === undefined ? null : (
                 <small className="bc-grow bc-grow-up">
-                  <Ruby text={say(OUTCOME.levelUpMany)} mode={mode} />
+                  <Ruby text={say(OUTCOME.bossLevelUp)} mode={mode} />
                   <br />
                   <Ruby text={say(OUTCOME.growth, { hp: up.maxHpGain })} mode={mode} />
+                  <AttackGrowth attack={up.attack} mode={mode} compact />
                 </small>
               )}
             </li>

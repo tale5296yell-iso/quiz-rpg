@@ -22,8 +22,12 @@ export const BATTLE = {
   /** 不正解の結果表示（「× 残念…」は cue で伝えたので省き、解説の場所を空ける） */
   wrongAnswerIs: t('bubble', '× {答|こた}えは 「<choice>」'),
   /** 攻撃の cue（ダメージの数は画面の数字に任せる。M9 の D6） */
+  damageTotal: t('label', '{合計|ごうけい}'),
+  damageValue: t('label', '<n> ダメージ'),
+  damageZero: t('label', '{効|き}かなかった！'),
   attack: t('bubble', '<name>の {攻撃|こうげき}！'),
   /** 2匹以上で攻撃したときの主語 */
+  partyAttack: t('bubble', 'みんなの {攻撃|こうげき}！'),
   weaknessHit: t('bubble', '{効果|こうか}{抜群|ばつぐん}！'),
   weaknessRevealed: t('bubble', '{弱点|じゃくてん}は <genre>！'),
   miyaburu: t('bubble', 'みやぶった！ {弱点|じゃくてん}は <genre>'),
@@ -80,7 +84,12 @@ export const BATTLE = {
   favoriteRevealed: t('bubble', '{得意|とくい}は <genre>！'),
   favorite: t('label', '{得意|とくい}'),
   /** 仲間の窓の「とくい」の欄の説明（M19 の D11。いその指摘で、とくいの意味を書く） */
-  favoriteNote: t('note', '<genre>の {問題|もんだい}に {正解|せいかい}すると ダメージ +1'),
+  favoriteNote: t('note', '<genre>で {正解|せいかい}すると もとの {力|ちから}が 1 {増|ふ}える'),
+  favoriteUp: t('label', '{仲間|なかま}の {得意|とくい}'),
+  favoriteDown: t('label', '{敵|てき}の {得意|とくい}'),
+  attackRate: t('label', '{攻撃|こうげき} ×<rate>'),
+  attackRise: t('label', '{攻撃|こうげき} ×<was> → ×<rate>'),
+  retryPower: t('label', 'みんなで もうひとふんばり！'),
   /** 仲間の窓の「スキル」の欄の見出し */
   skillHead: t('label', 'スキル'),
   /** 仲間の窓：スキルが いま使える */

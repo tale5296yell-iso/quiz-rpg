@@ -7,7 +7,7 @@
 import type { BattleState, GameEvent, GenreOption, RunState, Save } from '../../data/saveSchema.ts'
 import type { Monster, Question } from '../../data/schema.ts'
 import type { GameContext } from '../../game/context.ts'
-import { chainBonus } from '../../game/damage.ts'
+import { chainBonus, retryBoostActive } from '../../game/damage.ts'
 import { enemyStats, isChargeTurn, sweepComing } from '../../game/enemy.ts'
 import { enemyIntent } from '../../game/enemyIntent.ts'
 import {
@@ -53,6 +53,7 @@ import { say } from '../../text/entry.ts'
 import { COMPANION_SKILL_TEXT, GENRE_TEXT } from '../../text/names.ts'
 import { SKILL_BATTLE } from '../../text/partySkills.ts'
 import { SPELL_HINT, TIPS, TUTORIAL } from '../../text/tips.ts'
+import { levelAttackRate, rateText } from './attackView.ts'
 
 /** 画面が seenTips に記録する説明の ID */
 export const UI_TIP = {
@@ -134,6 +135,7 @@ export type MemberView = {
   readonly id: string
   readonly monster: Monster
   readonly level: number
+  readonly attackRate: string
   readonly hp: number
   readonly maxHp: number
   readonly fainted: boolean
@@ -204,6 +206,7 @@ export type BattleView = {
   /** 知恵比べ：あと何問 正解で勝つか（知恵比べでなければ null） */
   readonly tutorialLeft: number | null
   readonly playerName: string
+  readonly retryRate: string | null
   readonly members: readonly MemberView[]
   readonly combo: number
   /** 次の正解に乗る ため（2ばい・ほしあげ など）と、出した仲間。power は おおにぎわい の今の上乗せの札に使う */
@@ -698,6 +701,7 @@ function memberViews(
         id: m.id,
         monster: info.monster,
         level: info.level,
+        attackRate: levelAttackRate(info.level, ctx.balance),
         hp: m.hp,
         maxHp: info.maxHp,
         fainted,
@@ -816,6 +820,9 @@ export function battleView(save: Save, ctx: GameContext): BattleView | null {
       : enemyStats(monster, battle.difficulty, ctx.balance).hp,
     tutorialLeft: battle.isTutorial ? battle.enemyHp : null,
     playerName: save.profile.name,
+    retryRate: retryBoostActive(save, ctx.balance)
+      ? rateText(ctx.balance.relief.retryAttackPercent)
+      : null,
     members,
     combo: run.combo,
     prepared:

@@ -1,10 +1,55 @@
 // 与ダメージ（design.md 4.4・4.5、M19 の D8）。
-// レベルは与ダメージに効かない（2章の役割分担の原則）。仲間は1匹ずつ攻撃する（partyAttack。M19 の N17）。ため の枠は1つなので、ため は重ならない。
+// 仲間は1匹ずつ、本人のレベルに応じて攻撃する。ため の枠は1つなので、ため は重ならない。
 
+import type { Save } from '../data/saveSchema.ts'
+import { at } from './array.ts'
 import type { Balance } from './balance.ts'
-import { type AttackKind, type PreparedKind, STARS } from './types.ts'
+import type { GameContext } from './context.ts'
+import { activeMembers, companionLevel } from './party.ts'
+import { lossStreakOf } from './save.ts'
+import { stageNumber } from './stages.ts'
+import { type AttackKind, type GenreId, type PreparedKind, STARS } from './types.ts'
 
 const MAX_STARS = Math.max(...STARS)
+
+/** レベルごとの攻撃倍率。表示と計算で同じ百分率を使う */
+export function attackPercent(level: number, balance: Balance): number {
+  return at(balance.party.attackPercents, level - 1)
+}
+
+/** ぬしへの敗数は難易度共通。再訪・修行・知恵比べには持ち込まない */
+function eligibleForRetryBoost(save: Save, balance: Balance): boolean {
+  const run = save.run
+  return (
+    run !== null &&
+    stageNumber(run) !== null &&
+    run.battle?.isBoss === true &&
+    !run.battle.isTutorial &&
+    !save.progress.clearedAreaIds.includes(run.areaId) &&
+    lossStreakOf(save, run.areaId).boss >= balance.relief.boostAfterBossLosses
+  )
+}
+
+/** 今の戦闘は開始時の難易度で判定。敗数が確定した後の敗北画面は次回分だけを案内する */
+export function retryBoostActive(save: Save, balance: Balance): boolean {
+  const battle = save.run?.battle
+  return (
+    !!battle &&
+    battle.phase !== 'lost' &&
+    battle.phase !== 'won' &&
+    battle.difficulty !== 'relaxed' &&
+    eligibleForRetryBoost(save, balance)
+  )
+}
+
+/** 敗北後の再挑戦では、変更後の難易度が使われる */
+export function retryBoostNext(save: Save, balance: Balance): boolean {
+  return (
+    save.run?.battle?.phase === 'lost' &&
+    save.profile.difficulty !== 'relaxed' &&
+    eligibleForRetryBoost(save, balance)
+  )
+}
 
 /** 次の正解に乗る ため（保存の battle.prepared のうち、ダメージに要る所） */
 export type PreparedEffect = {
@@ -35,20 +80,16 @@ export function attackKindOf(prepared: PreparedEffect | null): AttackKind {
 }
 
 /**
- * 与ダメージ（M19 の D8）
- *   max(0, ★' × 弱点倍率 ＋ 得意の足し − 敵の得意の引き) × 2ばい の倍率 ＋ みのりの うた の足し
- * - ★'：出題した問題の★。ほしあげ が効いていれば ＋power（★5 まで）
- * - 得意の足し：答えたジャンルが、気絶していない つれている子の誰かの得意なら favoriteBonus（何匹合っても1回）
- * - 敵の得意の引き：答えたジャンルが敵の得意なら enemyFavoriteResist（弱点とは重ならない）
- * - みのりの うた（plus）：倍率と引き算の後に ＋power（0 になった攻撃にも足す。M23 の D2）
- * - れんけい（chain）：倍率と引き算の後に ＋chain（得意が合った仲間の数。上限 power。partyAttack が数える。M24 の D2）
- * - おおにぎわい（oonigiwai）：倍率と引き算の後に ＋power（今の上乗せ。正解のたびに育つのは run.ts。M25 の D2）
+ * 仲間1匹の一撃。弱点は★の部分だけに掛け、本人の得意と敵の得意で増減する。
+ * 加算技は下限0の後。レベルと再挑戦の補正を一度に丸め、最後に「2ばい」「ほんき」を掛ける。
  */
 export function attackDamage(
   params: {
     readonly stars: number
+    readonly retryBoost?: boolean
     readonly weakness: boolean
     readonly favorite: boolean
+    readonly level: number
     readonly resisted: boolean
     readonly prepared: PreparedEffect | null
     /** れんけい の足し（chainBonus。れんけい でなければ 0 か省く） */
@@ -68,10 +109,15 @@ export function attackDamage(
       (params.favorite ? balance.party.favoriteBonus : 0) -
       (params.resisted ? balance.enemyFavoriteResist : 0),
   )
-  if (prepared?.kind === 'double') return base * prepared.power
-  if (prepared?.kind === 'plus' || prepared?.kind === 'oonigiwai') return base + prepared.power
-  if (prepared?.kind === 'chain') return base + (params.chain ?? 0)
-  return base
+  const bonus =
+    prepared?.kind === 'plus' || prepared?.kind === 'oonigiwai'
+      ? prepared.power
+      : prepared?.kind === 'chain'
+        ? (params.chain ?? 0)
+        : 0
+  const retry = params.retryBoost ? balance.relief.retryAttackPercent : 100
+  const hit = Math.round(((base + bonus) * attackPercent(params.level, balance) * retry) / 10000)
+  return prepared?.kind === 'double' ? hit * prepared.power : hit
 }
 
 /** 1匹ぶんの攻撃（M19 の N17） */
@@ -79,7 +125,7 @@ export type AttackHit = {
   /** 攻撃した仲間 */
   readonly by: string
   readonly damage: number
-  /** 答えたジャンルが、この子の得意だった（＋1） */
+  /** 答えたジャンルが、この子の得意だった（基礎値に＋1） */
   readonly favorite: boolean
 }
 
@@ -91,10 +137,15 @@ export type AttackHit = {
 export function partyAttack(
   params: {
     readonly stars: number
+    readonly retryBoost?: boolean
     readonly weakness: boolean
     readonly resisted: boolean
     readonly prepared: PreparedEffect | null
-    readonly attackers: readonly { readonly id: string; readonly favorite: boolean }[]
+    readonly attackers: readonly {
+      readonly id: string
+      readonly level: number
+      readonly favorite: boolean
+    }[]
   },
   balance: Balance,
 ): { readonly hits: readonly AttackHit[]; readonly total: number } {
@@ -105,6 +156,8 @@ export function partyAttack(
     damage: attackDamage(
       {
         stars: params.stars,
+        level: a.level,
+        retryBoost: params.retryBoost ?? false,
         weakness: params.weakness,
         favorite: a.favorite,
         resisted: params.resisted,
@@ -115,4 +168,34 @@ export function partyAttack(
     ),
   }))
   return { hits, total: hits.reduce((sum, h) => sum + h.damage, 0) }
+}
+
+/**
+ * この番の顔ぶれ、レベル、ため、連敗補正を確定。実戦とシミュレーターの候補比較で共有し、
+ * 未判明の弱点や敵の得意を見込みに使わないよう、相性の判定は呼び出し側から渡す。
+ */
+export function attackForTurn(save: Save, ctx: GameContext) {
+  const members = activeMembers(save.run?.members ?? []).map(({ id }) => ({
+    id,
+    level: companionLevel(save, id, ctx.balance),
+    favorite: ctx.index.monsterById.get(id)?.favorite,
+  }))
+  const prepared = save.run?.battle?.prepared ?? null
+  const retryBoost = retryBoostActive(save, ctx.balance)
+  return (question: { genre: GenreId; stars: number; weakness: boolean; resisted: boolean }) =>
+    partyAttack(
+      {
+        stars: question.stars,
+        weakness: question.weakness,
+        resisted: question.resisted,
+        prepared,
+        retryBoost,
+        attackers: members.map(({ id, level, favorite }) => ({
+          id,
+          level,
+          favorite: favorite === question.genre,
+        })),
+      },
+      ctx.balance,
+    )
 }

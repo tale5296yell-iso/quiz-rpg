@@ -14,11 +14,13 @@ import {
 } from '../../game/party.ts'
 import { nextLevelExp } from '../../game/progression.ts'
 import { areaMonsterIds, areaRareIds } from '../../game/stages.ts'
+import { levelAttackRate } from './attackView.ts'
 
 export type CompanionCard = {
   readonly id: string
   readonly monster: Monster
   readonly level: number
+  readonly attackRate: string
   readonly maxHp: number
   readonly bond: 1 | 2 | 3
   /** 次の★まで あと何回 来ればよいか（★3 なら null） */
@@ -120,6 +122,7 @@ export function companionsView(save: Save, ctx: GameContext): CompanionsView {
           id: c.id,
           monster: info.monster,
           level: info.level,
+          attackRate: levelAttackRate(info.level, ctx.balance),
           maxHp: info.maxHp,
           bond: info.bond,
           nextBondIn:

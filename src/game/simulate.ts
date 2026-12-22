@@ -8,7 +8,7 @@ import type { Save } from '../data/saveSchema.ts'
 import type { Monster } from '../data/schema.ts'
 import { at } from './array.ts'
 import type { GameContext } from './context.ts'
-import { chainBonus, partyAttack } from './damage.ts'
+import { attackForTurn, chainBonus } from './damage.ts'
 import { sweepComing } from './enemy.ts'
 import { activeFavorites, activeMembers, companionInfo, highestCompanionLevel } from './party.ts'
 import { nextFloat, nextInt, type RngState, seedRng } from './random.ts'
@@ -122,7 +122,7 @@ export type SimPolicy = {
 export type BoostRecord = {
   /** 使った回数 */
   readonly uses: number
-  /** 正解で足した上乗せの合計（1匹ずつの ＋ を全員分） */
+  /** 基礎値に足した上乗せの合計（Lv・連敗補正前の ＋ を全員分。ほしあげは★の増加分） */
   readonly bonus: number
 }
 
@@ -735,27 +735,22 @@ export function simulateArea(params: SimulateParams): SimResult {
         return lowest()
       case 'bestExpected': {
         if (withStars.length !== options.length) return byWeakness()
-        const prepared = preparedNow()
-        const attackers = activeMembers(save.run?.members ?? []).map((m) => ({
-          id: m.id,
-          genre: ctx.index.monsterById.get(m.id)?.favorite,
-        }))
+        const attack = attackForTurn(save, ctx)
         const resistKnown = isFavoriteKnown(save, monster.id)
         // 仲間は1匹ずつ攻撃するので、合計の見込みで比べる（M19 の N17）
-        const value = (o: { genre: GenreId; stars: Stars }) =>
-          policy.knowledge({ stars: o.stars, isBoss }) *
-          partyAttack(
-            {
-              stars: o.stars,
-              weakness: known && o.genre === monster.weakness,
-              resisted: resistKnown && o.genre === monster.favorite,
-              prepared,
-              attackers: attackers.map((a) => ({ id: a.id, favorite: a.genre === o.genre })),
-            },
-            balance,
-          ).total
-        const best = Math.max(...withStars.map(value))
-        return pick(withStars.filter((o) => value(o) === best).map((o) => o.genre))
+        const candidates = withStars.map(({ genre, stars }) => ({
+          genre,
+          value:
+            policy.knowledge({ stars, isBoss }) *
+            attack({
+              genre,
+              stars,
+              weakness: known && genre === monster.weakness,
+              resisted: resistKnown && genre === monster.favorite,
+            }).total,
+        }))
+        const best = Math.max(...candidates.map((o) => o.value))
+        return pick(candidates.filter((o) => o.value === best).map((o) => o.genre))
       }
     }
   }

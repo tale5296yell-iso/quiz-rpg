@@ -27,7 +27,7 @@
           },
           {
             "kind": "combo",
-            "combo": 3
+            "combo": 2
           }
         ]
       },
@@ -45,7 +45,7 @@
         "missions": [
           {
             "kind": "variety",
-            "count": 3
+            "count": 2
           },
           {
             "kind": "quick",
@@ -76,7 +76,7 @@
           },
           {
             "kind": "variety",
-            "count": 4
+            "count": 3
           },
           {
             "kind": "weakness",
@@ -98,7 +98,7 @@
         "missions": [
           {
             "kind": "combo",
-            "combo": 5
+            "combo": 3
           },
           {
             "kind": "stars",
@@ -125,7 +125,7 @@
         "missions": [
           {
             "kind": "combo",
-            "combo": 6
+            "combo": 5
           },
           {
             "kind": "keepHp"
@@ -176,7 +176,7 @@
           },
           {
             "kind": "combo",
-            "combo": 3
+            "combo": 2
           }
         ]
       },
@@ -198,7 +198,7 @@
           },
           {
             "kind": "combo",
-            "combo": 4
+            "combo": 3
           },
           {
             "kind": "stars",
@@ -225,7 +225,7 @@
           },
           {
             "kind": "variety",
-            "count": 4
+            "count": 3
           },
           {
             "kind": "quick",
@@ -247,7 +247,7 @@
         "missions": [
           {
             "kind": "combo",
-            "combo": 5
+            "combo": 4
           },
           {
             "kind": "skill",
@@ -273,7 +273,7 @@
         "missions": [
           {
             "kind": "combo",
-            "combo": 6
+            "combo": 5
           },
           {
             "kind": "keepHp"
@@ -342,7 +342,7 @@
         "missions": [
           {
             "kind": "combo",
-            "combo": 4
+            "combo": 3
           },
           {
             "kind": "skill",
@@ -368,7 +368,7 @@
         "missions": [
           {
             "kind": "variety",
-            "count": 4
+            "count": 3
           },
           {
             "kind": "weakness",
@@ -395,11 +395,11 @@
         "missions": [
           {
             "kind": "combo",
-            "combo": 5
+            "combo": 4
           },
           {
             "kind": "variety",
-            "count": 5
+            "count": 4
           },
           {
             "kind": "quick",
@@ -421,7 +421,7 @@
         "missions": [
           {
             "kind": "combo",
-            "combo": 8
+            "combo": 5
           },
           {
             "kind": "weakness",
@@ -515,7 +515,7 @@
         "missions": [
           {
             "kind": "combo",
-            "combo": 4
+            "combo": 3
           },
           {
             "kind": "stars",
@@ -542,7 +542,7 @@
         "missions": [
           {
             "kind": "variety",
-            "count": 5
+            "count": 4
           },
           {
             "kind": "keepHp"
@@ -575,7 +575,7 @@
           },
           {
             "kind": "combo",
-            "combo": 7
+            "combo": 5
           }
         ]
       }
@@ -750,7 +750,7 @@
           },
           {
             "kind": "combo",
-            "combo": 6
+            "combo": 5
           }
         ]
       }
@@ -891,7 +891,7 @@
         "missions": [
           {
             "kind": "variety",
-            "count": 5
+            "count": 4
           },
           {
             "kind": "skill",
@@ -925,7 +925,7 @@
           },
           {
             "kind": "combo",
-            "combo": 6
+            "combo": 5
           }
         ]
       }
@@ -1100,7 +1100,7 @@
           },
           {
             "kind": "combo",
-            "combo": 6
+            "combo": 5
           }
         ]
       }
@@ -1248,7 +1248,7 @@
           },
           {
             "kind": "variety",
-            "count": 5
+            "count": 4
           }
         ]
       },
@@ -1274,7 +1274,7 @@
           },
           {
             "kind": "combo",
-            "combo": 6
+            "combo": 5
           }
         ]
       }
@@ -1422,7 +1422,7 @@
           },
           {
             "kind": "combo",
-            "combo": 5
+            "combo": 4
           }
         ]
       },
@@ -1444,7 +1444,7 @@
           },
           {
             "kind": "variety",
-            "count": 5
+            "count": 4
           },
           {
             "kind": "keepHp"
@@ -1473,7 +1473,7 @@
           },
           {
             "kind": "combo",
-            "combo": 6
+            "combo": 5
           }
         ]
       }
@@ -1517,7 +1517,7 @@
           },
           {
             "kind": "combo",
-            "combo": 5
+            "combo": 4
           },
           {
             "kind": "keepHp"
@@ -1542,7 +1542,7 @@
         "missions": [
           {
             "kind": "variety",
-            "count": 6
+            "count": 4
           },
           {
             "kind": "stars",
@@ -1610,7 +1610,7 @@
           },
           {
             "kind": "variety",
-            "count": 7
+            "count": 4
           }
         ]
       },
@@ -1667,7 +1667,7 @@
           },
           {
             "kind": "variety",
-            "count": 5
+            "count": 4
           },
           {
             "kind": "keepHp"
@@ -1700,7 +1700,7 @@
           },
           {
             "kind": "combo",
-            "combo": 6
+            "combo": 5
           }
         ]
       }

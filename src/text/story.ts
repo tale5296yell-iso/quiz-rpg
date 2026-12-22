@@ -1191,7 +1191,7 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
           'hasamin',
           'おれさまは {前|まえ}へ {歩|ある}いてる！ {道|みち}の ほうが、{横|よこ}を {向|む}いてるんだ！',
         ),
-        iso('じゃあ、{僕|ぼく}の まねを してみて。{前|まえ}へ、いち、に！'),
+        iso('じゃあ、{僕|ぼく}の まねを して みて。{前|まえ}へ、いち、に！'),
         n('いそは ハサミンの {隣|となり}に {並|なら}んだ。いち、に。いち、に。'),
         rest(900, by('hasamin', 'おっ。おまえ、{横歩|よこある}きが うまいな！')),
         rest(600, iso('……あれっ？')),
@@ -2677,7 +2677,10 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
         by('yoyon', '99{回|かい}。'),
         iso('あと 1{回|かい}！'),
         rest(1000, by('yoyon', '……いーち。')),
-        { ...n('いそは {両手|りょうて}で {自分|じぶん}の {口|くち}を ふさいだ。'), quietly: true },
+        {
+          ...n('いそは {両手|りょうて}で {自分|じぶん}の {口|くち}を {塞|ふさ}いだ。'),
+          quietly: true,
+        },
       ],
       [
         by(

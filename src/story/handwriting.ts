@@ -123,7 +123,7 @@ export type HandLine = {
   readonly words: readonly HandWord[]
   readonly slope: number
   readonly indent: number
-  /** 最後の行（父より）は右に寄せる */
+  /** 最後の行（父より）は右に寄せる。本文しか読めない手紙にはない */
   readonly sign: boolean
 }
 
@@ -176,7 +176,7 @@ export function handLines(lines: readonly string[], hand: Hand): HandLine[] {
       words,
       slope: hand.slope + wobble(i + 2, 9) * hand.slopeJitter,
       indent: Math.abs(wobble(i, 7) * hand.slopeJitter * 6),
-      sign: i === lines.length - 1,
+      sign: lines.length > 1 && i === lines.length - 1,
     }
   })
 }

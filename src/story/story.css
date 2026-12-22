@@ -946,6 +946,18 @@
   margin-top: 8px;
   text-align: right;
 }
+.lt-trace {
+  display: block;
+  width: 80px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-dasharray: 1 2 3 1;
+  opacity: 0.48;
+}
+.lt-trace.lt-sign {
+  margin-left: auto;
+}
 .lt-word {
   display: inline-block;
   margin-right: 0.24em;

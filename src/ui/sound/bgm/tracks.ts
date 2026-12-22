@@ -20,6 +20,7 @@ export const TRACK_IDS = [
   'library',
   'volcano',
   'seatemple',
+  'toyland',
   'battle',
   'boss',
   'clear',
@@ -662,6 +663,62 @@ const VOLCANO: TrackDef = {
   ],
 }
 
+// おもちゃの国。ぜんまいの拍に合わせて行進する笛に、オルゴールが裏拍から答える。
+const TOY_PROG = 'G | D | Em | Bm | C | G | Am | D | G | Bm | C | D | Em | C | Am | D'
+const TOYLAND: TrackDef = {
+  bpm: 120,
+  stepsPerBar: S,
+  bars: 16,
+  parts: [
+    {
+      inst: 'oboe',
+      gain: 0.26,
+      notes: joinParts(
+        'B4 . D5 B4 G4 - . A4',
+        'F#4 A4 . D5 A4 - . .',
+        'B4 . E5 B4 G4 - . A4',
+        'F#4 - D4 - . . . .',
+        'E4 G4 . C5 B4 - A4 .',
+        'G4 . B4 D5 G5 - . .',
+        'E5 - C5 A4 . E5 D5 C5',
+        'A4 - - . . . . .',
+        'B4 . D5 B4 G4 - A4 B4',
+        'F#5 - D5 . . . . .',
+        'E5 . C5 G4 E4 G4 A4 C5',
+        'D5 - A4 - . . . .',
+        'G4 B4 E5 . . B4 G4 .',
+        'E4 G4 C5 . . E5 C5 .',
+        'A4 - E5 C5 B4 A4 G4 .',
+        'F#4 - A4 - . . D4 F#4',
+      ),
+    },
+    {
+      inst: 'celesta',
+      gain: 0.21,
+      notes: joinParts(
+        rest(1, S),
+        '. . . . . F#5 A5 D6',
+        rest(1, S),
+        '. . . . D5 F#5 B5 .',
+        rest(1, S),
+        '. . . . . D6 B5 G5',
+        rest(1, S),
+        '. . . A5 F#5 . D5 .',
+        rest(1, S),
+        '. . . F#5 B5 - D6 .',
+        rest(1, S),
+        '. . . . A5 F#5 D5 .',
+        '. . . G5 E5 . . B4',
+        '. . . G5 E5 . . C5',
+        '. C5 . E5 . . . .',
+        'D5 . F#5 A5 D6 - . .',
+      ),
+    },
+    { inst: 'pizz', gain: 0.24, notes: chordPart(TOY_PROG, S, '1 . chord . -5 . chord .', 3) },
+    { inst: 'drums', gain: 0.15, notes: repeatBar('k . h . s . h h', 16) },
+  ],
+}
+
 // 海の底の神殿。ハープのうねりの上で、笛が途切れるたびに遠くからチェレスタが答える。
 const TEMPLE_PROG = 'Dm | C | G | Dm | Bb | F | Gm | A | Dm | Am | G | C | Bb | Gm | A | A'
 const SEATEMPLE: TrackDef = {
@@ -1193,6 +1250,7 @@ export const TRACKS: Readonly<Record<TrackId, TrackDef>> = {
   library: LIBRARY,
   volcano: VOLCANO,
   seatemple: SEATEMPLE,
+  toyland: TOYLAND,
   battle: BATTLE,
   boss: BOSS,
   clear: CLEAR,
@@ -1215,6 +1273,7 @@ export const AREA_TRACKS: Readonly<Record<string, TrackId>> = {
   library: 'library',
   volcano: 'volcano',
   seatemple: 'seatemple',
+  toyland: 'toyland',
 }
 
 /** 次に要りそうな曲（先に書き出しておく。D1）。エリアに入ると 3 秒で戦闘の曲に変わるので、地図で両方を作っておく */
@@ -1233,6 +1292,7 @@ export const NEXT_TRACKS: Readonly<Record<TrackId, readonly TrackId[]>> = {
     'library',
     'volcano',
     'seatemple',
+    'toyland',
     'battle',
   ],
   forest: ['battle', 'boss'],
@@ -1246,6 +1306,7 @@ export const NEXT_TRACKS: Readonly<Record<TrackId, readonly TrackId[]>> = {
   library: ['battle', 'boss'],
   volcano: ['battle', 'boss'],
   seatemple: ['battle', 'boss'],
+  toyland: ['battle', 'boss'],
   // ステージクリアの短い曲も、戦いの間に作っておく（画面が出たときに頭から鳴らすため）
   battle: ['boss', 'stageClear'],
   boss: ['clear'],

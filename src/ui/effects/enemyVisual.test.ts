@@ -30,9 +30,14 @@ describe('敵の通常攻撃とためた攻撃', () => {
     expect(enemyVisual(baseId)).toEqual({ style, x, y })
   })
 
-  it('拳で攻撃するのはグローブ・空いた拳・組んだ腕がある3種', () => {
+  it('拳で攻撃するのはグローブ・空いた拳・組んだ腕がある4種', () => {
     const punches = monsters.filter((m) => enemyVisual(m.baseId).style === 'punch')
-    expect(punches.map((m) => m.baseId).sort()).toEqual(['goringo', 'gouen', 'yoroiwani'])
+    expect(punches.map((m) => m.baseId).sort()).toEqual([
+      'goringo',
+      'gouen',
+      'tsugihagi',
+      'yoroiwani',
+    ])
   })
 })
 

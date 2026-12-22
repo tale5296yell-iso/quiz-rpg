@@ -65,6 +65,14 @@ export function hasWaitingSpells(save: Save, balance: Balance): boolean {
   return SPELL_IDS.some((s) => !isPerStageSpell(s, balance) && (cooldowns[s] ?? 0) > 0)
 }
 
+// 呼び直しはニコペリに勝つと進化する。クリア済みの印を使い、別の習得記録を持たない。
+export function spellWaitAfterCast(save: Save, spell: SpellId, balance: Balance): number {
+  const reroll = balance.spells.yobinaoshi
+  return spell === 'yobinaoshi' && save.progress.clearedAreaIds.includes(reroll.evolveArea)
+    ? reroll.evolvedCooldown
+    : balance.spells[spell].cooldown
+}
+
 /** その スキルの残り（答えた回数） */
 export function spellCooldownOf(save: Save, spell: SpellId): number {
   return save.run?.spellCooldowns[spell] ?? 0

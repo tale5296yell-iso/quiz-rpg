@@ -129,7 +129,12 @@ describe('章の中身', () => {
       if (c === undefined) continue
       expect(c.entry.length, area.id).toBeGreaterThan(0)
       expect(c.road.length, area.id).toBeLessThanOrEqual(area.stages.length)
-      expect(c.letter.lines.at(-1), area.id).toBe('{父|ちち}より')
+      if (area.id === 'toyland') {
+        // 宛名と署名は読めない。読み上げにも、読み返す一覧にも、この一行だけを渡す。
+        expect(c.letter).toEqual({ stage: 'trembling', worn: true, lines: ['おおきく なったな'] })
+      } else {
+        expect(c.letter.lines.at(-1), area.id).toBe('{父|ちち}より')
+      }
     }
   })
 

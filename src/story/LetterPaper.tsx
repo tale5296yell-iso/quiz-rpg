@@ -142,6 +142,12 @@ export function LetterSheet({
         ))}
       </div>
       <InkFilter id={filterId} hand={hand} bleed={letter.sandy === true} />
+      {/* 12章では、読めないところに筆の跡だけが残る。読み上げとふりがなにも本文だけを渡す。 */}
+      {letter.worn && (
+        <svg className="lt-trace" viewBox="0 0 80 26" aria-hidden="true">
+          <path d="M4 5q0 9 3 11m2 2 1-2m8-5 1 4M28 6l3 1m1 5-3 3m6 4 4 1m11-5 3-3m5-1 6 6 3 1" />
+        </svg>
+      )}
       <div className="lt-text" aria-hidden="true" style={{ fontSize: `${hand.size}px` }}>
         <div className="lt-ink" style={{ filter: `url(#${filterId})` }}>
           <Lines lines={lines} mode={mode} />
@@ -152,6 +158,11 @@ export function LetterSheet({
           </div>
         )}
       </div>
+      {letter.worn && (
+        <svg className="lt-trace lt-sign" viewBox="0 0 80 26" aria-hidden="true">
+          <path d="M5 9l2-2m4 9-4 3m5-6 4 5M29 10l5-1m-6 8 1 2m3-1 2-2m8 4 2 1m10-9 2 4m8-7q1 7-3 11" />
+        </svg>
+      )}
     </div>
   )
 }

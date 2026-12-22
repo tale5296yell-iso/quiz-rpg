@@ -18,6 +18,7 @@ import { at } from './array.ts'
 import { BALANCE } from './balance.ts'
 import { createGameContext } from './context.ts'
 import { attackPercent } from './damage.ts'
+import { nextFloat } from './random.ts'
 import type { GenreId, Stars } from './types.ts'
 
 const content = await loadContent()
@@ -92,6 +93,81 @@ function hits(save: Save) {
   if (!event) throw new Error('攻撃がない')
   return event.hits.map((h) => h.damage)
 }
+
+describe('びっくり箱', () => {
+  const box = 'nikoperi-toyland'
+  const read = 'ahiruppu-toyland'
+  const open = { type: 'useSkill', companionId: box } as const
+
+  function ready(exp: number, rngState: number): Save {
+    const save = setup([box, read, twice], exp)
+    return {
+      ...save,
+      progress: { ...save.progress, clearedAreaIds: content.areas.slice(0, 12).map((a) => a.id) },
+      run: {
+        ...runOf(save),
+        rngState,
+        spellCooldowns: {
+          mamorinotate: 3,
+          iyashi: 6,
+          miyaburu: 1,
+          koutai: 1,
+          wakeai: 1,
+          shionoaizu: 1,
+        },
+        spellCuts: { mamorinotate: 3 },
+      },
+    }
+  }
+
+  it.each([
+    [0, 0, 'double', 2, 1],
+    [0, 1, 'starUp', 1, 1],
+    [evolved, 0, 'double', 2, 2],
+    [evolved, 1, 'starUp', 1, 2],
+  ] as const)(
+    '経験値%s・乱数%sで%s。再開しても抽選と早読みは発動時の1回だけ',
+    (exp, seed, kind, power, left) => {
+      const before = ready(exp, seed)
+      const after = reload(act(before, open, ctx))
+      const effect = { kind, power, by: box, left, keepOnMiss: false }
+      expect(battleOf(after).prepared).toEqual(effect)
+      expect(runOf(after).rngState).toBe(nextFloat(seed)[1])
+      expect(runOf(after).spellCooldowns).toEqual({
+        mamorinotate: 2,
+        iyashi: 4,
+        koutai: 1,
+        wakeai: 1,
+        shionoaizu: 1,
+      })
+      expect(runOf(after).spellCuts).toEqual({ mamorinotate: 4, iyashi: 2 })
+      expect(tryAct(after, { type: 'useSkill', companionId: read }, ctx)).toBe(after)
+      expect(tryAct(after, { type: 'useSkill', companionId: twice }, ctx)).toBe(after)
+      const first = reload(answerRight(choose(question(after, 2), ctx), ctx))
+      expect(first.events.find((e) => e.type === 'playerAttack')).toMatchObject({ kind, by: box })
+      expect(runOf(first).spellCooldowns.iyashi).toBe(3)
+      expect(runOf(first).members[0]?.cooldown).toBe(kind === 'double' ? 6 : 5)
+      if (left === 2) {
+        const second = next(first)
+        expect(battleOf(second).prepared).toEqual({ ...effect, left: 1 })
+        expect(hits(question(second, 2))).toEqual(
+          first.events.find((e) => e.type === 'playerAttack')?.hits.map((h) => h.damage),
+        )
+        expect(battleOf(answerRight(choose(second, ctx), ctx)).prepared).toBeNull()
+      } else expect(battleOf(first).prepared).toBeNull()
+      expect(battleOf(miss(after)).prepared).toBeNull()
+    },
+  )
+
+  it('先にためたとき・短縮済み・出題中は消費しない。待ちがなくても箱を開けられる', () => {
+    const before = ready(evolved, 1)
+    for (const invalid of [use(before, twice), use(before, read), choose(before, ctx)])
+      expect(tryAct(invalid, open, ctx)).toBe(invalid)
+    const free = use(setup([box, 'kishabu-toyland']), box)
+    expect(battleOf(free).prepared?.by).toBe(box)
+    expect(tryAct(free, { type: 'useSkill', companionId: 'kishabu-toyland' }, ctx)).toBe(free)
+  })
+})
 
 describe('海の底の神殿の技', () => {
   const wall = 'tamategame-seatemple'

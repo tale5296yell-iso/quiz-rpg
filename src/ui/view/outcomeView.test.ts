@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { fixtureContext } from '../../../tests/fixtures/content.ts'
 import {
   act,
+  battleOf,
   enter,
   FIRST_COMPANION,
   fightUntilEnd,
@@ -11,6 +12,7 @@ import {
   runOf,
   veteran,
 } from '../../../tests/fixtures/play.ts'
+import { toPlainText } from '../../data/furigana.ts'
 import { loadContent } from '../../data/load.ts'
 import type { Save } from '../../data/saveSchema.ts'
 import { BALANCE } from '../../game/balance.ts'
@@ -19,7 +21,9 @@ import { BATTLE } from '../../text/battle.ts'
 import { say } from '../../text/entry.ts'
 import { OUTCOME } from '../../text/screens.ts'
 import { battleView } from './battleView.ts'
+import { clearPages, clearSpellCards } from './bossClearView.ts'
 import { nextPrompt, outcomeView, partyColumns, stageLevelUps } from './outcomeView.ts'
+import { statusView } from './statusView.ts'
 
 const ctx = fixtureContext('full')
 
@@ -40,6 +44,58 @@ function bossBattle(exp: number): Save {
 }
 
 describe('outcomeView', () => {
+  it('呼び直しはニコペリに初めて勝つと進化。再戦後も表示と実際の待ちは2問', async () => {
+    const game = createGameContext(await loadContent(), BALANCE)
+    const area = game.index.areaById.get('toyland')
+    const last = area?.stages.at(-1)
+    if (!area || !last) throw new Error('おもちゃの国がありません')
+    const veteranSave = veteran(5000)
+    let save: Save = {
+      ...veteranSave,
+      progress: {
+        ...veteranSave.progress,
+        clearedAreaIds: game.content.areas.slice(0, 11).map((a) => a.id),
+        reachedStage: { toyland: area.stages.length - 1 },
+      },
+    }
+    for (const first of [true, false]) {
+      const waiting = first ? 3 : 2
+      const stage = enter(save, game, 1, area.id, area.stages.length - 1)
+      const boss = act(
+        { ...stage, run: { ...runOf(stage), defeatedCount: last.zakoCount, battle: null } },
+        { type: 'advance' },
+        game,
+      )
+      const reroll = { type: 'castSpell', spell: 'yobinaoshi' } as const
+      const used = act(boss, reroll, game)
+      expect(runOf(used).spellCooldowns.yobinaoshi).toBe(waiting)
+      expect(battleView(used, game)?.spells.find((s) => s.spell === reroll.spell)?.waitMax).toBe(
+        waiting,
+      )
+      const won = fightUntilEnd(
+        {
+          ...used,
+          run: { ...runOf(used), battle: { ...battleOf(used), enemyHp: 1 } },
+        },
+        game,
+        true,
+      )
+      const view = outcomeView(won, game)
+      if (!view) throw new Error('クリア画面がありません')
+      expect(view.spellsLearned).toEqual([])
+      expect(clearPages(view)).toEqual(first ? ['gains', 'spell'] : ['again'])
+      if (first) {
+        expect(clearSpellCards(view)).toEqual({
+          title: say(OUTCOME.spellEvolved),
+          cards: [view.spellUpgrade],
+        })
+        expect(view.spellUpgrade?.spell).toBe(reroll.spell)
+        expect(toPlainText(view.spellUpgrade?.note ?? '')).toContain('3問から 2問')
+      } else expect(view.spellUpgrade).toBeUndefined()
+      save = act(won, { type: 'next' }, game)
+      expect(statusView(save, game).spells.find((s) => s.id === reroll.spell)?.cooldown).toBe(2)
+    }
+  })
   it('巣立ちでぬしに負けても、単独・複数の表示は進化前の倍率で実際に配った値と一致する', async () => {
     const game = createGameContext(await loadContent(), BALANCE)
     const area = game.index.areaById.get('forest')

@@ -1947,5 +1947,236 @@
       "boss": "seatemple-lair",
       "sheet": "sheet-seatemple"
     }
+  },
+  {
+    "id": "toyland",
+    "order": 12,
+    "name": "おもちゃの{国|くに}",
+    "theme": [
+      "nazonazo",
+      "norimono"
+    ],
+    "stages": [
+      {
+        "name": "おもちゃ{箱|ばこ}の{門|もん}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "pandama-toyland",
+          "komarisu-toyland",
+          "ahiruppu-toyland",
+          "pazushima-toyland"
+        ],
+        "fields": ["toyland-field-1"],
+        "guide": {
+          "relaxed": 29,
+          "normal": 29,
+          "challenge": 29
+        },
+        "missions": [
+          {
+            "kind": "weakness",
+            "count": 1
+          },
+          {
+            "kind": "combo",
+            "combo": 4
+          },
+          {
+            "kind": "keepHp"
+          }
+        ]
+      },
+      {
+        "name": "{積|つ}み{木|き}の{小道|こみち}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "komarisu-toyland",
+          "ahiruppu-toyland",
+          "pazushima-toyland",
+          "tsumikoara-toyland"
+        ],
+        "fields": ["toyland-field-2"],
+        "guide": {
+          "relaxed": 29,
+          "normal": 29,
+          "challenge": 29
+        },
+        "missions": [
+          {
+            "kind": "variety",
+            "count": 4
+          },
+          {
+            "kind": "stars",
+            "stars": 2,
+            "count": 4
+          },
+          {
+            "kind": "skill",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "name": "{風車|ふうしゃ}の{町|まち}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "ahiruppu-toyland",
+          "pazushima-toyland",
+          "tsumikoara-toyland",
+          "banegaeru-toyland"
+        ],
+        "fields": ["toyland-field-2"],
+        "guide": {
+          "relaxed": 29,
+          "normal": 29,
+          "challenge": 29
+        },
+        "missions": [
+          {
+            "kind": "combo",
+            "combo": 3
+          },
+          {
+            "kind": "weakness",
+            "count": 2
+          },
+          {
+            "kind": "quick",
+            "questions": 21
+          }
+        ]
+      },
+      {
+        "name": "{線路|せんろ}{沿|ぞ}いの{道|みち}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "pazushima-toyland",
+          "tsumikoara-toyland",
+          "banegaeru-toyland",
+          "kishabu-toyland"
+        ],
+        "fields": ["toyland-field-3"],
+        "guide": {
+          "relaxed": 29,
+          "normal": 29,
+          "challenge": 29
+        },
+        "missions": [
+          {
+            "kind": "keepHp"
+          },
+          {
+            "kind": "skill",
+            "count": 3
+          },
+          {
+            "kind": "variety",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "name": "{汽車|きしゃ}の{通|とお}る{丘|おか}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "tsumikoara-toyland",
+          "banegaeru-toyland",
+          "kishabu-toyland",
+          "burikinaito-toyland"
+        ],
+        "fields": ["toyland-field-3"],
+        "guide": {
+          "relaxed": 29,
+          "normal": 29,
+          "challenge": 30
+        },
+        "missions": [
+          {
+            "kind": "stars",
+            "stars": 3,
+            "count": 2
+          },
+          {
+            "kind": "quick",
+            "questions": 28
+          },
+          {
+            "kind": "combo",
+            "combo": 4
+          }
+        ]
+      },
+      {
+        "name": "{夕焼|ゆうや}けの{道|みち}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "pazushima-toyland",
+          "banegaeru-toyland",
+          "kishabu-toyland",
+          "burikinaito-toyland"
+        ],
+        "fields": ["toyland-field-4"],
+        "guide": {
+          "relaxed": 29,
+          "normal": 30,
+          "challenge": 30
+        },
+        "missions": [
+          {
+            "kind": "weakness",
+            "count": 3
+          },
+          {
+            "kind": "variety",
+            "count": 4
+          },
+          {
+            "kind": "keepHp"
+          }
+        ]
+      },
+      {
+        "name": "{工房|こうぼう}の{前|まえ}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "banegaeru-toyland",
+          "kishabu-toyland",
+          "burikinaito-toyland",
+          "tsugihagi-toyland"
+        ],
+        "fields": ["toyland-field-4"],
+        "guide": {
+          "relaxed": 30,
+          "normal": 30,
+          "challenge": 30
+        },
+        "missions": [
+          {
+            "kind": "skill",
+            "count": 3
+          },
+          {
+            "kind": "weakness",
+            "count": 3
+          },
+          {
+            "kind": "combo",
+            "combo": 5
+          }
+        ]
+      }
+    ],
+    "bossId": "nikoperi-toyland",
+    "rareMonsterId": "merigo-toyland",
+    "trainingMonsterIds": [
+      "training1-toyland",
+      "training2-toyland",
+      "training3-toyland"
+    ],
+    "art": {
+      "boss": "toyland-lair",
+      "sheet": "sheet-toyland"
+    }
   }
 ]

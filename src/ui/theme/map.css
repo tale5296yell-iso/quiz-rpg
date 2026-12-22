@@ -1146,6 +1146,16 @@
 }
 
 /* 海の底の神殿。上の真珠と四隅のサンゴを残し、石の部分を伸ばす */
+.sheetm.win.at-toyland.sheetm-has-art {
+  --at-title: #fff4dc;
+  --at-accent: #ffda74;
+  border-image-slice: 22% 16% 21% fill;
+  border-image-width: 10.8cqw 16cqw 10.3cqw;
+  padding: calc(6cqw + 8px) calc(6cqw + 8px) calc(3cqw + 8px);
+}
+.sheetm.win.at-toyland.sheetm-has-art .sheetm-btns {
+  margin: 0 calc(10cqw - 8px);
+}
 .sheetm.win.at-seatemple.sheetm-has-art {
   --at-title: #f0fffa;
   --at-accent: #8deee5;

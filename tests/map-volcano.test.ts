@@ -1,4 +1,4 @@
-// 火山から神殿へ。M30 まで遊べる状態で、その先の入口も検査する。
+// 火山から神殿へ。M31 まで遊べる状態で、その先の入口も検査する。
 import { describe, expect, it } from 'vitest'
 import areasJson from '../src/data/areas.json'
 import artJson from '../src/data/art.json'
@@ -17,7 +17,7 @@ import {
   worldMap,
 } from '../src/ui/view/mapView.ts'
 
-const areas = AreasFileSchema.parse(areasJson).filter((a) => a.order <= 11)
+const areas = AreasFileSchema.parse(areasJson).filter((a) => a.order <= 12)
 const art = ArtCatalogSchema.parse(artJson)
 const map = worldMap(art)?.backdrop
 const layout = map && mapLayout(art, map)
@@ -66,20 +66,40 @@ describe('火山の谷の開通と地図の道', () => {
     expect(MAP_UPCOMING).not.toHaveProperty('seatemple')
   })
 
-  it('神殿をクリアすると、おもちゃの国が見えるが、まだ入れない', () => {
+  it('以前の版で神殿をクリアした人にもおもちゃの国の開通を一度だけ知らせる', () => {
     const { spots, save } = mapAfterClear(11)
     expect(spots.find((s) => s.id === 'toyland')).toMatchObject({
+      playable: true,
+      marks: { locked: false, soon: false },
+    })
+    expect(revealAfterClear(spots, 'seatemple', save)).toBe('toyland')
+    expect(openedByClear(spots, 'seatemple', save)).toBe('toyland')
+    expect(MAP_UPCOMING).not.toHaveProperty('toyland')
+    expect(pendingAreaOpen(spots, save)?.id).toBe('toyland')
+    expect(
+      pendingAreaOpen(spots, {
+        ...save,
+        tutorial: { ...save.tutorial, seenTips: [areaOpenTip('toyland')] },
+      }),
+    ).toBeNull()
+  })
+
+  it('おもちゃの国をクリアすると、空の神殿の名前だけ見える', () => {
+    const { spots, save } = mapAfterClear(12)
+    expect(spots.find((s) => s.id === 'skytemple')).toMatchObject({
       playable: false,
       marks: { locked: false, soon: true },
     })
-    expect(revealAfterClear(spots, 'seatemple', save)).toBe('toyland')
-    expect(openedByClear(spots, 'seatemple', save)).toBeNull()
+    expect(revealAfterClear(spots, 'toyland', save)).toBe('skytemple')
+    expect(openedByClear(spots, 'toyland', save)).toBeNull()
   })
 
-  it('図書館から火山、火山から神殿の順で道がつながる', () => {
+  it('図書館から空の神殿まで順に道がつながる', () => {
     for (const [order, from, to] of [
       [9, 'library', 'volcano'],
       [10, 'volcano', 'seatemple'],
+      [11, 'seatemple', 'toyland'],
+      [12, 'toyland', 'skytemple'],
     ] as const) {
       const { spots } = mapAfterClear(order)
       const roads = traveledRoads(spots, map, layout)

@@ -78,6 +78,13 @@ describe('楽器とつながり', () => {
     expect(NEXT_TRACKS.seatemple).toEqual(['battle', 'boss'])
   })
 
+  it('おもちゃの国は地図で準備し、戦闘は共通曲に戻る', () => {
+    expect(AREA_TRACKS.toyland).toBe('toyland')
+    expect(NEXT_TRACKS.map).toContain('toyland')
+    expect(loopSeconds(TRACKS.toyland)).toBeLessThanOrEqual(40)
+    expect(NEXT_TRACKS.toyland).toEqual(['battle', 'boss'])
+  })
+
   it('楽器の数値が正しい範囲', () => {
     for (const inst of Object.values(INSTRUMENTS)) {
       expect(inst.attack).toBeGreaterThan(0)

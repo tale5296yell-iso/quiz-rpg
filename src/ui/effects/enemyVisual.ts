@@ -157,6 +157,19 @@ const visuals: Readonly<Record<string, EnemyVisual>> = {
   tamategame: { style: 'aqua', x: 0.84, y: 0.4 }, // 口
   hikariruka: { style: 'light', x: 0.62, y: 0.12 }, // 額の星
 
+  // おもちゃの国
+  pandama: { style: 'wind', x: 0.74, y: 0.15 }, // 紙風船
+  komarisu: { style: 'wind', x: 0.19, y: 0.18 }, // こま
+  ahiruppu: { style: 'ram', x: 0.92, y: 0.27 }, // くちばし
+  pazushima: { style: 'hammer', x: 0.92, y: 0.58 }, // 前脚
+  tsumikoara: { style: 'hammer', x: 0.17, y: 0.3 }, // 三角の積み木
+  banegaeru: { style: 'ram', x: 0.17, y: 0.84 }, // ばねの靴
+  kishabu: { style: 'ram', x: 0.19, y: 0.57 }, // 機関車の先頭
+  burikinaito: { style: 'light', x: 0.81, y: 0.7 }, // 盾の星
+  tsugihagi: { style: 'punch', x: 0.33, y: 0.63 }, // 手前の拳
+  nikoperi: { style: 'hammer', x: 0.15, y: 0.1 }, // 木づち
+  merigo: { style: 'light', x: 0.62, y: 0.25 }, // たてがみの花
+
   // 修行（全章共通）
   training1: { style: 'ram', x: 0.42, y: 0.22 }, // 金の卵の殻
   training2: { style: 'wind', x: 0.33, y: 0.48 }, // 広げた両翼

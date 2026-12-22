@@ -79,6 +79,7 @@ export const BATTLE = {
   next: t('wide', '{次|つぎ}へ'),
   /** 仲間の スキル（M19 の D7・D11）。<name> は仲間の名前、<skill> は スキルの名前 */
   skillUsed: t('bubble', '<name>の <skill>！'),
+  surpriseBox: t('bubble', 'びっくり{箱|ばこ}から <skill>が {出|で}た！'),
   preparedHit: t('bubble', '<skill>が {効|き}いた！'),
   preparedLost: t('bubble', '<skill>の {効果|こうか}が {切|き}れた…'),
   /** 答えたジャンルが、仲間の得意（＋1）／敵の得意（−1。N13） */
@@ -252,6 +253,10 @@ export const BOSS_SWEEP: Readonly<
   shokan: {
     warn: t('bubble', '<monster>が {大|おお}きな {本|ほん}を ばさりと {開|ひら}いた！'),
     attack: t('bubble', '<monster>の ページの {嵐|あらし}！'),
+  },
+  nikoperi: {
+    warn: t('bubble', '<monster>が くちばしの {袋|ふくろ}を ぷくっと {膨|ふく}らませた！'),
+    attack: t('bubble', '<monster>の おもちゃの {雨|あめ}！'),
   },
   tamategame: {
     warn: t(

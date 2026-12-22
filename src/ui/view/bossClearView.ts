@@ -6,16 +6,26 @@ import type { RecordField, Save } from '../../data/saveSchema.ts'
 import type { GameContext } from '../../game/context.ts'
 import { companionExp } from '../../game/party.ts'
 import { levelProgress } from '../../game/progression.ts'
+import { say } from '../../text/entry.ts'
+import { SPELL_TEXT } from '../../text/names.ts'
+import { OUTCOME } from '../../text/screens.ts'
 import type { OutcomeView } from './outcomeView.ts'
 
 export type ClearPage = 'gains' | 'spell' | 'again'
 
 /** 出す枚と順。物語の版では、ぬしの「まいった！」の会話はこの前に、ぬしの部屋で出す（storyView.ts の won） */
 export function clearPages(
-  view: Pick<OutcomeView, 'cleared' | 'spellsLearned'>,
+  view: Pick<OutcomeView, 'cleared' | 'spellsLearned' | 'spellUpgrade'>,
 ): readonly ClearPage[] {
-  const spell: readonly ClearPage[] = view.spellsLearned.length > 0 ? ['spell'] : []
+  const spell: readonly ClearPage[] =
+    view.spellsLearned.length > 0 || view.spellUpgrade ? ['spell'] : []
   return view.cleared?.firstClear === true ? ['gains', ...spell] : ['again', ...spell]
+}
+
+export function clearSpellCards(view: Pick<OutcomeView, 'spellsLearned' | 'spellUpgrade'>) {
+  const cards = view.spellsLearned.map((spell) => ({ spell, note: say(SPELL_TEXT[spell].learned) }))
+  if (view.spellUpgrade) cards.push(view.spellUpgrade)
+  return { title: say(view.spellUpgrade ? OUTCOME.spellEvolved : OUTCOME.newSpell), cards }
 }
 
 /** 新記録の行に出す記録（ノーダメージは印の札で出すので入れない）。はじめてのクリアでは、前の記録がなくてほぼ必ず付くので出さない */

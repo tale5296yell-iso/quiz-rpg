@@ -8,6 +8,7 @@ import observatoryLair from '../assets/art/backdrops/observatory-lair.webp'
 import seatempleBeach from '../assets/art/backdrops/seatemple-field-1.webp'
 import seatempleHall from '../assets/art/backdrops/seatemple-lair.webp'
 import snowLair from '../assets/art/backdrops/snow-lair.webp'
+import toylandWorkshop from '../assets/art/backdrops/toyland-lair.webp'
 import volcanoBridge from '../assets/art/backdrops/volcano-field-3.webp'
 import type { StoryArt, StoryView, StoryWho } from '../text/story.ts'
 import p1 from './assets/prologue-1.webp'
@@ -37,6 +38,8 @@ import observatoryRoof from './assets/story-observatory-roof.webp'
 import sewing from './assets/story-sewing.webp'
 import spring from './assets/story-spring.webp'
 import sunrise from './assets/story-sunrise.webp'
+import toylandMorning from './assets/story-toyland-morning.webp'
+import toylandTop from './assets/story-toyland-top.webp'
 import volcanoMarks from './assets/story-volcano-marks.webp'
 import windowMother from './assets/story-window-mother.webp'
 import type { SceneStep } from './sceneSteps.ts'
@@ -132,6 +135,9 @@ export const STORY_ART: Readonly<Record<StoryArt, StoryPicture>> = {
   volcanoMarks: { url: volcanoMarks, focusX: 60 },
   seatempleHall: { url: seatempleHall },
   seatempleBeach: { url: seatempleBeach },
+  toylandWorkshop: { url: toylandWorkshop },
+  toylandMorning: { url: toylandMorning },
+  toylandTop: { url: toylandTop },
 }
 
 /** 話す人の顔（右向き。胸から上、地は透明）。窓の左上に小さく出す。いそは描かない（story.md 3章）。

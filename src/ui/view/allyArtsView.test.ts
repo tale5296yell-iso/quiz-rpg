@@ -10,7 +10,7 @@ import { companionInfo } from '../../game/party.ts'
 import { skillNameOf, skillNoteOf, skillRuleOf } from '../../text/allyArts.ts'
 import { countLines, TEXT_LAYOUT } from '../../text/layout.ts'
 import { buildTimeline } from '../effects/timeline.ts'
-import { battleView, memberChip } from './battleView.ts'
+import { battleView, memberChip, preparedNameOf } from './battleView.ts'
 import { companionsView } from './companionsView.ts'
 import { stageExpText } from './outcomeView.ts'
 
@@ -51,9 +51,31 @@ describe('仲間の新しい技と画面表示', () => {
         }
       }
     }
-    expect(names.size).toBe(41)
+    expect(names.size).toBe(42)
     expect([...new Set(errors)]).toEqual([])
   })
+  it.each([
+    [0, '2倍'],
+    [1, '星上げ'],
+  ] as const)(
+    'びっくり箱は早読みの対象を先に、抽選結果を発動後に示す（乱数%s）',
+    (rngState, name) => {
+      const companionId = 'nikoperi-toyland'
+      const base = ready([companionId])
+      const before = { ...base, run: { ...runOf(base), rngState, spellCooldowns: { iyashi: 5 } } }
+      const member = battleView(before, ctx)?.members[0]
+      expect(toPlainText(member?.skillName ?? '')).toBe('びっくり箱')
+      expect(toPlainText(member?.changes[0]?.to ?? '')).toContain('3問')
+      expect(runOf(before).rngState).toBe(rngState)
+      const after = act(before, { type: 'useSkill', companionId }, ctx)
+      const cue = buildTimeline(before, after, ctx).find((c) => c.kind === 'skill')
+      expect(toPlainText(cue?.text ?? '')).toContain(name)
+      expect(cue?.prepared).toEqual(battleOf(after).prepared)
+      const view = battleView(after, ctx)
+      if (!view) throw new Error('戦闘中ではありません')
+      expect(toPlainText(preparedNameOf(view.members, view.prepared) ?? '')).toBe(name)
+    },
+  )
   it('傘のしずくの短縮結果・回復量と、仲よしの最大HP特典を出す', () => {
     const save = ready([jelly, mushroom])
     const run = runOf(save)

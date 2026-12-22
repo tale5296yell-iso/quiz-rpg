@@ -72,6 +72,12 @@
   --st-num: #d67b42;
   --st-sub: #ffe3c8;
 }
+.stage-screen.st-toyland {
+  --st-card: #4a2417;
+  --st-shade: 55 20 9;
+  --st-num: #b94123;
+  --st-sub: #ffe8b6;
+}
 .stage-screen.st-seatemple {
   --st-card: #102f3e;
   --st-shade: 6 28 42;
@@ -141,6 +147,9 @@
 .stage-head.sheetm.win.at-volcano.sheetm-has-art {
   /* 上中央の炎（y 70）を避け、下の岩（端から x 163）の内側に一言を置く */
   padding: calc(6cqw + 4px) 14cqw calc(3cqw + 4px);
+}
+.stage-head.sheetm.win.at-toyland.sheetm-has-art {
+  padding: calc(6cqw + 4px) 16cqw calc(4cqw + 4px);
 }
 .stage-head.sheetm.win.at-seatemple.sheetm-has-art {
   padding: calc(5cqw + 4px) 12cqw calc(3cqw + 4px);

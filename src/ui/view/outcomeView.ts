@@ -64,6 +64,7 @@ export type OutcomeView = {
   /** 知恵比べに勝って仲間になった子（なければ null。M19 の D9） */
   readonly joined: Monster | null
   readonly spellsLearned: readonly SpellId[]
+  readonly spellUpgrade?: { readonly spell: SpellId; readonly note: string }
   /** つれている仲間（HP・Lv・次のレベルまで。上限なら toNext・progress は null。M15 の D8） */
   readonly members: readonly {
     readonly id: string
@@ -243,6 +244,19 @@ export function outcomeView(save: Save, ctx: GameContext): OutcomeView | null {
     }),
     joined: joinedId === undefined ? null : (ctx.index.monsterById.get(joinedId) ?? null),
     spellsLearned: spellsLearnedOnWin(save),
+    ...(cleared?.type === 'areaCleared' &&
+    cleared.firstClear &&
+    area.id === ctx.balance.spells.yobinaoshi.evolveArea
+      ? {
+          spellUpgrade: {
+            spell: 'yobinaoshi',
+            note: say(OUTCOME.fasterSpell, {
+              from: ctx.balance.spells.yobinaoshi.cooldown,
+              to: ctx.balance.spells.yobinaoshi.evolvedCooldown,
+            }),
+          },
+        }
+      : {}),
     members: run.members.flatMap((m) => {
       const info = companionInfo(save, m.id, ctx)
       if (info === null) return []

@@ -205,6 +205,7 @@ describe('顔ぶれを選ぶ窓の並べ方と、仲間の一覧（D8）', () =>
     level,
     favorite: 'ikimono',
     skill: 'double',
+    skillName: '2倍',
     evolved: false,
     tier: 1,
     picked: false,

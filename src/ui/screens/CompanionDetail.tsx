@@ -7,7 +7,7 @@ import type { DisplayMode } from '../../game/types.ts'
 import { BATTLE } from '../../text/battle.ts'
 import { catchphraseOf } from '../../text/companions.ts'
 import { say } from '../../text/entry.ts'
-import { companionSkillName, companionSkillNote, GENRE_TEXT } from '../../text/names.ts'
+import { GENRE_TEXT } from '../../text/names.ts'
 import { COMMON, COMPANIONS, OUTCOME } from '../../text/screens.ts'
 import { CmdButton } from '../components/CmdButton.tsx'
 import { GenreIcon } from '../components/Icon.tsx'
@@ -116,13 +116,10 @@ export function CompanionDetail({
             </h3>
             <div className="msec-text">
               <b className="msec-skill">
-                <Ruby
-                  text={say(companionSkillName(card.monster.skill, card.evolved, card.tier))}
-                  mode={mode}
-                />
+                <Ruby text={card.skillName} mode={mode} />
               </b>
               <small className="ruby-lines">
-                <Ruby text={say(companionSkillNote(card.monster.skill, card.tier))} mode={mode} />
+                <Ruby text={card.skillNote} mode={mode} />
               </small>
             </div>
             {/* 何回 正解するたびに使えるか（たまり具合ではないので、戦闘の窓のような粒は出さない。いその指摘） */}

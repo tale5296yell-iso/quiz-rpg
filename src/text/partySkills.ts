@@ -6,6 +6,18 @@
 import { t } from './entry.ts'
 
 export const SKILL_BATTLE = {
+  pauseChip: t('label', '{倍率|ばいりつ}で {休|やす}み'),
+  pauseNote: t(
+    'note',
+    '{今|いま}は ダメージが {倍|ばい}に なるので {正解|せいかい}しても この {技|わざ}は たまらないよ',
+  ),
+  preview: t('label', '{使|つか}うと'),
+  spellChange: t('label', '{残|のこ}り <from>{問|もん} → <to>{問|もん}'),
+  allyChange: t('label', 'あと <from>{回|かい} → <to>{回|かい}'),
+  allyHeal: t('bubble', '<name>の HPが <hp> {回復|かいふく}！'),
+  guardChip: t('label', '{守|まも}り{中|ちゅう}'),
+  strength: t('label', '{力|ちから} ＋<n>'),
+  skilledUp: t('bubble', '<newSkill>が {強|つよ}く なった！'),
   wakeai: t('bubble', '{分|わ}け{合|あ}い！ HPを {分|わ}けた！'),
   wakeaiTitle: t('label', 'HPを <n> {分|わ}ける？'),
   wakeaiGive: t('label', 'わたす'),

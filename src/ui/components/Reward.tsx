@@ -12,6 +12,7 @@ import type { DisplayMode } from '../../game/types.ts'
 import { BATTLE } from '../../text/battle.ts'
 import { say } from '../../text/entry.ts'
 import { COMPANION_SKILL_TEXT, companionSkillName } from '../../text/names.ts'
+import { SKILL_BATTLE } from '../../text/partySkills.ts'
 import { OUTCOME, TRAINING, WHISTLE } from '../../text/screens.ts'
 import { type OutcomeView, type PartyColumn, partyColumns } from '../view/outcomeView.ts'
 import { AttackGrowth } from './AttackGrowth.tsx'
@@ -163,6 +164,7 @@ export function growthRows(
   mode: DisplayMode,
   options: {
     readonly exp: number
+    readonly expText?: string
     readonly spells: boolean
     readonly cooldown: (spell: OutcomeView['spellsLearned'][number]) => number
     /** 仲間の絵（レベルアップの行に顔を出す） */
@@ -184,7 +186,9 @@ export function growthRows(
         tone="exp"
         d={d++}
         mark={<Icon name="star" />}
-        title={<Ruby text={say(OUTCOME.exp, { exp: options.exp })} mode={mode} />}
+        title={
+          <Ruby text={options.expText ?? say(OUTCOME.exp, { exp: options.exp })} mode={mode} />
+        }
       />
     ) : null
   const shards = options.shards ?? 0
@@ -291,7 +295,9 @@ export function growthRows(
             <>
               <Ruby text={say(OUTCOME.growth, { hp: u.maxHpGain })} mode={mode} />
               <AttackGrowth attack={u.attack} mode={mode} />
-              {u.evolved ? <EvolvedLines monster={u.monster} tier={u.tier} mode={mode} /> : null}
+              {u.evolved ? (
+                <EvolvedLines monster={u.monster} tier={u.tier} mode={mode} artName={u.artName} />
+              ) : null}
             </>
           }
         />
@@ -572,6 +578,7 @@ function LevelUpMany({
 
 /** スキルが進化した行（M20 の K9）：新しい名前。ぬしの技は「早く 使える ように なった」も */
 export function EvolvedLines({
+  artName,
   monster,
   tier,
   mode,
@@ -579,6 +586,7 @@ export function EvolvedLines({
   readonly monster: Monster | null
   /** スキルの段（名前に数が入っている型の、進化した名前を選ぶ。M24 の D3） */
   readonly tier: number
+  readonly artName: string | null
   readonly mode: DisplayMode
 }) {
   if (monster === null)
@@ -587,6 +595,12 @@ export function EvolvedLines({
         {'　'}
         <Ruby text={say(OUTCOME.evolved)} mode={mode} />
       </>
+    )
+  if (artName !== null)
+    return (
+      <span className="clr-evolved ruby-lines">
+        <Ruby text={say(SKILL_BATTLE.skilledUp, { newSkill: artName })} mode={mode} />
+      </span>
     )
   const text = COMPANION_SKILL_TEXT[monster.skill]
   return (

@@ -7,7 +7,6 @@ import { toPlainText } from '../../../data/furigana.ts'
 import type { ArtCatalog } from '../../../data/schema.ts'
 import type { DisplayMode } from '../../../game/types.ts'
 import { say } from '../../../text/entry.ts'
-import { companionSkillName } from '../../../text/names.ts'
 import { COMMON, STAGE } from '../../../text/screens.ts'
 import { Bar } from '../../components/Bar.tsx'
 import { CmdButton } from '../../components/CmdButton.tsx'
@@ -221,10 +220,7 @@ export function PickFace({
       )}
       {compact ? null : (
         <small className="pick-skill ruby-lines">
-          <Ruby
-            text={say(companionSkillName(member.skill, member.evolved, member.tier))}
-            mode={mode}
-          />
+          <Ruby text={member.skillName} mode={mode} />
         </small>
       )}
       {selection === 'remove' ? (

@@ -62,6 +62,7 @@ describe('progressBefore', () => {
       maxHpGain: 1,
       evolved: false,
       tier: 1,
+      artName: null,
     }
     expect(progressBefore(save, FIRST_COMPANION, { exp: 3, levelUps: [up] }, ctx)).toBe(0)
   })

@@ -22,7 +22,7 @@ import { Ruby } from '../../components/Ruby.tsx'
 import { areaSeed } from '../../device/ids.ts'
 import { playKey } from '../../state/appState.ts'
 import { UI_TIP } from '../../view/battleView.ts'
-import { outcomeView, stageLevelUps } from '../../view/outcomeView.ts'
+import { outcomeView, stageExpText, stageLevelUps } from '../../view/outcomeView.ts'
 import { missionsAfterClear, stageClearSummary } from '../../view/stageView.ts'
 import { showsFeatherFirst } from '../../view/trainingView.ts'
 import { firstWhistlePrompt, stageClearWhistleHint } from '../../view/whistleView.ts'
@@ -90,6 +90,7 @@ export function StageClearScreen({
       : null
   const growth = growthRows(view, mode, {
     exp: summary.exp,
+    expText: stageExpText(save, summary.exp),
     spells: true,
     cooldown: (spell) => ctx.balance.spells[spell].cooldown,
     catalog: ctx.content.art,

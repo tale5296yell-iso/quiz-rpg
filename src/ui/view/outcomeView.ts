@@ -25,6 +25,7 @@ import {
 } from '../../game/save.ts'
 import { isRareMonster, runHasBoss, stageNumber, zakoLeftInRun } from '../../game/stages.ts'
 import type { GenreId, SpellId } from '../../game/types.ts'
+import { skillNameOf } from '../../text/allyArts.ts'
 import { BATTLE } from '../../text/battle.ts'
 import { say } from '../../text/entry.ts'
 import { OUTCOME } from '../../text/screens.ts'
@@ -56,6 +57,7 @@ export type OutcomeView = {
     readonly evolved: boolean
     /** スキルの段（進化した名前の数を選ぶ。M24 の D3） */
     readonly tier: number
+    readonly artName: string | null
   }[]
   /** 知恵比べに勝って仲間になった子（なければ null。M19 の D9） */
   readonly joined: Monster | null
@@ -141,8 +143,29 @@ export function stageLevelUps(save: Save, ctx: GameContext): readonly LevelUp[] 
         maxHpGain: now.maxHp - was.maxHp,
         evolved: now.evolved && !was.evolved,
         tier: now.tier,
+        artName: now.art ? skillNameOf(now) : null,
       },
     ]
+  })
+}
+
+/**
+ * ステージ合計。巣立ちの対象は戦闘ごとに変わるので、出発時からの実際の増加量を顔の並び順で出す。
+ * 出発時の記録がない古いデータでは元の表示に戻す。
+ */
+export function stageExpText(save: Save, fallback: number): string {
+  const run = save.run
+  const original = say(OUTCOME.exp, { exp: fallback })
+  if (run === null || run.members.length === 0) return original
+  const gains: number[] = []
+  for (const { id } of run.members) {
+    const before = run.startExp.find((c) => c.id === id)
+    if (!before) return original
+    gains.push(companionExp(save, id) - before.exp)
+  }
+  if (gains.some((n) => n <= 0)) return original
+  return say(OUTCOME.exp, {
+    exp: new Set(gains).size === 1 ? (gains[0] ?? fallback) : gains.join(' / +'),
   })
 }
 
@@ -176,6 +199,7 @@ export function outcomeView(save: Save, ctx: GameContext): OutcomeView | null {
     feathers: eventsOf(events, 'featherGained').reduce((sum, e) => sum + e.amount, 0),
     levelUps: [...new Set(levelUps.map((e) => e.companionId))].map((id) => {
       const mine = levelUps.filter((e) => e.companionId === id)
+      const info = companionInfo(save, id, ctx)
       return {
         id,
         name: nameOf(id),
@@ -184,7 +208,8 @@ export function outcomeView(save: Save, ctx: GameContext): OutcomeView | null {
         attack: attackRise(mine[0]?.from ?? 1, mine.at(-1)?.to ?? 1, ctx.balance),
         maxHpGain: mine.reduce((sum, e) => sum + e.maxHpGain, 0),
         evolved: mine.some((e) => e.evolved),
-        tier: companionInfo(save, id, ctx)?.tier ?? 1,
+        tier: info?.tier ?? 1,
+        artName: info?.art ? skillNameOf(info) : null,
       }
     }),
     joined: joinedId === undefined ? null : (ctx.index.monsterById.get(joinedId) ?? null),

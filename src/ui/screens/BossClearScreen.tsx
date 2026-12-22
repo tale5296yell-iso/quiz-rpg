@@ -20,7 +20,7 @@ import { useInputGuard } from '../effects/useInputGuard.ts'
 import { useReducedMotion } from '../effects/useReducedMotion.ts'
 import { playSfx } from '../sound/player.ts'
 import { clearPages, clearRecords, clearTiming, progressBefore } from '../view/bossClearView.ts'
-import type { OutcomeView } from '../view/outcomeView.ts'
+import { type OutcomeView, stageExpText } from '../view/outcomeView.ts'
 import { missionsAfterClear } from '../view/stageView.ts'
 import { OverScreen } from './OverScreen.tsx'
 import { type PlayProps, sendGame } from './shared.ts'
@@ -258,7 +258,7 @@ function Team({ save, ctx, view }: Props) {
       {view.exp > 0 ? (
         <h2 className="bc-exp">
           <Icon name="star" />
-          <Ruby text={say(OUTCOME.exp, { exp: view.exp })} mode={mode} />
+          <Ruby text={stageExpText(save, view.exp)} mode={mode} />
         </h2>
       ) : null}
       <ul className="bc-members">
@@ -311,7 +311,7 @@ function Team({ save, ctx, view }: Props) {
       {evolved.map((u) => (
         <p key={u.id} className="bc-evolved">
           <Ruby text={u.name} mode={mode} />
-          <EvolvedLines monster={u.monster} tier={u.tier} mode={mode} />
+          <EvolvedLines monster={u.monster} tier={u.tier} mode={mode} artName={u.artName} />
         </p>
       ))}
     </section>

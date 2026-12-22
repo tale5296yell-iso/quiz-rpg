@@ -189,6 +189,7 @@ describe('partyColumns（ステージクリアの仲間の列。1画面に収め
     maxHpGain: 3,
     evolved: false,
     tier: 1,
+    artName: null,
   })
   it('2匹以上つれていて、だれかが上がったら、全員を並べ、上がった子に up を付ける', () => {
     const cols = partyColumns({ members: [member('a'), member('b')], levelUps: [up('b')] })

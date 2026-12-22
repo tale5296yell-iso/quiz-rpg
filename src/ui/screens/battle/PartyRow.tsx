@@ -10,7 +10,8 @@ import type { ArtCatalog } from '../../../data/schema.ts'
 import type { DisplayMode } from '../../../game/types.ts'
 import { BATTLE } from '../../../text/battle.ts'
 import { say } from '../../../text/entry.ts'
-import { companionSkillName, companionSkillNote, GENRE_TEXT } from '../../../text/names.ts'
+import { GENRE_TEXT } from '../../../text/names.ts'
+import { SKILL_BATTLE } from '../../../text/partySkills.ts'
 import { Bar } from '../../components/Bar.tsx'
 import { CmdButton } from '../../components/CmdButton.tsx'
 import { GenreIcon } from '../../components/Icon.tsx'
@@ -97,7 +98,7 @@ export function PartyRow({
         const joining = cue?.kind === 'joined'
         const ready = !fainted && m.need > 0 && wait === 0
         const showMark = ready && !showAim && m.state === 'ready' && !playing
-        const skillName = say(companionSkillName(m.skill, m.evolved, m.tier))
+        const skillName = m.skillName
         return (
           <div
             key={m.id}
@@ -303,15 +304,34 @@ export function MemberSheet({ member, catalog, mode, boss, onUse, onClose }: She
         </h3>
         <div className="msec-text">
           <b className="msec-skill">
-            <Ruby
-              text={say(companionSkillName(member.skill, member.evolved, member.tier))}
-              mode={mode}
-            />
+            <Ruby text={member.skillName} mode={mode} />
           </b>
           <small className="ruby-lines">
-            <Ruby text={say(companionSkillNote(member.skill, member.tier))} mode={mode} />
+            <Ruby text={member.skillNote} mode={mode} />
           </small>
         </div>
+        {member.pauses ? (
+          <p className="msec-pause ruby-lines">
+            <Ruby text={say(SKILL_BATTLE.pauseNote)} mode={mode} />
+          </p>
+        ) : null}
+        {member.changes.length > 0 ? (
+          <div className="msec-preview">
+            <b>
+              <Ruby text={say(SKILL_BATTLE.preview)} mode={mode} />
+            </b>
+            {member.changes.map((change) => (
+              <div className="msec-change" key={change.key}>
+                <span>
+                  <Ruby text={change.from} mode={mode} />
+                </span>
+                <strong>
+                  <Ruby text={change.to} mode={mode} />
+                </strong>
+              </div>
+            ))}
+          </div>
+        ) : null}
         {member.need > 0 ? (
           <div className={`msec-ready ${member.usable ? 'msec-ready-ok' : ''}`}>
             <span className="msec-dots" aria-hidden="true">

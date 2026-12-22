@@ -9,6 +9,7 @@ import { levelProgress, nextLevelExp } from '../../game/progression.ts'
 import { bestiarySummary } from '../../game/save.ts'
 import { areaBestCombo } from '../../game/stages.ts'
 import { SPELL_IDS, type SpellId } from '../../game/types.ts'
+import { skillNameOf } from '../../text/allyArts.ts'
 
 export type StatusMember = {
   readonly id: string
@@ -27,6 +28,7 @@ export type StatusMember = {
   readonly evolved: boolean
   /** スキルの段（進化した名前の数を選ぶ。M24 の D3） */
   readonly tier: number
+  readonly skillName: string
 }
 
 export type StatusView = {
@@ -69,6 +71,7 @@ export function statusView(save: Save, ctx: GameContext): StatusView {
         maxHp: info.maxHp,
         evolved: info.evolved,
         tier: info.tier,
+        skillName: skillNameOf(info),
         expRate: levelProgress(exp, ctx.balance),
         toNext: next === null ? null : Math.max(0, next - exp),
         inParty: save.progress.party.includes(c.id),

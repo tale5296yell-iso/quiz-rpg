@@ -6,17 +6,12 @@
 
 import type { BattleState, GameEvent, GenreOption, RunState, Save } from '../../data/saveSchema.ts'
 import type { Monster, Question } from '../../data/schema.ts'
+import { guardState } from '../../game/allyGuard.ts'
 import type { GameContext } from '../../game/context.ts'
-import { chainBonus, retryBoostActive } from '../../game/damage.ts'
+import { retryBoostActive, turnChainBonus } from '../../game/damage.ts'
 import { enemyStats, isChargeTurn, sweepComing } from '../../game/enemy.ts'
 import { enemyIntent } from '../../game/enemyIntent.ts'
-import {
-  activeFavorites,
-  activeMembers,
-  companionInfo,
-  isFainted,
-  isPassiveSkill,
-} from '../../game/party.ts'
+import { activeFavorites, companionInfo, isFainted, isPassiveSkill } from '../../game/party.ts'
 import {
   dangerMemberIds,
   isFavoriteKnown,
@@ -24,7 +19,7 @@ import {
   isWeaknessKnown,
   spellsLearnedOnWin,
 } from '../../game/save.ts'
-import { isEnduring, type SkillBlock, skillStatus } from '../../game/skills.ts'
+import { isEnduring, pausesOnBoost, type SkillBlock, skillStatus } from '../../game/skills.ts'
 import {
   anyoneHurt,
   canCast,
@@ -48,12 +43,14 @@ import {
   type SpellId,
   type Stars,
 } from '../../game/types.ts'
+import { skillNameOf, skillNoteOf } from '../../text/allyArts.ts'
 import { BATTLE } from '../../text/battle.ts'
 import { say } from '../../text/entry.ts'
 import { COMPANION_SKILL_TEXT, GENRE_TEXT } from '../../text/names.ts'
 import { SKILL_BATTLE } from '../../text/partySkills.ts'
 import { SPELL_HINT, TIPS, TUTORIAL } from '../../text/tips.ts'
 import { levelAttackRate, rateText } from './attackView.ts'
+import { type SkillChange, skillChanges } from './skillPreviewView.ts'
 
 /** 画面が seenTips に記録する説明の ID */
 export const UI_TIP = {
@@ -147,6 +144,11 @@ export type MemberView = {
   readonly evolved: boolean
   /** スキルの段（名前と説明の数を選ぶ。M24 の D3） */
   readonly tier: number
+  readonly skillName: string
+  readonly skillNote: string
+  readonly pauses: boolean
+  readonly changes: readonly SkillChange[]
+  readonly guarding: boolean
   /** 輪の粒：満ちた数と、全部の数（つれているだけで効く子は 0・0） */
   readonly filled: number
   readonly need: number
@@ -621,10 +623,7 @@ export function chainBonusOf(
 ): number | null {
   const prepared = battle.prepared
   if (prepared?.kind !== 'chain') return null
-  const count = activeMembers(run.members).filter(
-    (m) => ctx.index.monsterById.get(m.id)?.favorite === genre,
-  ).length
-  return chainBonus(prepared, count)
+  return turnChainBonus(run, battle, genre, ctx)
 }
 
 /**
@@ -649,7 +648,7 @@ export function preparedChipSuffix(left: number, plus: number | null): string {
 /**
  * 敵の攻撃で「ふんばった！」を出す子（M24 の D2）：battle は攻撃の前の戦闘（その ターンに ふんばり を使っていたか）、
  * before は攻撃の前の顔ぶれ（HP）、hits は enemyAttack の1匹ずつ。ふんばり が無ければ HP 0 になった
- * （受けた量 ≧ 攻撃の前の HP）のに、HP 1 で残った子だけ（顔ぶれに当たった順。新しい欄は足さず、前の状態から出す）
+ * （受けた量 ≧ 攻撃の前の HP）のに、HP が残った子だけ（雪の砦も含む）（顔ぶれに当たった順。新しい欄は足さず、前の状態から出す）
  */
 export function enduredIds(
   battle: BattleState | null,
@@ -661,7 +660,7 @@ export function enduredIds(
   return hits
     .filter((h) => {
       const hp = before.find((m) => m.id === h.targetId)?.hp
-      return hp !== undefined && hp > 0 && h.hpAfter === 1 && h.damage >= hp
+      return hp !== undefined && hp > 0 && h.hpAfter > 0 && h.damage >= hp
     })
     .map((h) => h.targetId)
 }
@@ -672,6 +671,7 @@ function memberViews(
   run: RunState,
   battle: BattleState,
   ctx: GameContext,
+  fort: boolean,
 ): MemberView[] {
   const danger = dangerMemberIds(save, ctx)
   const enduring = isEnduring(battle, ctx)
@@ -710,6 +710,12 @@ function memberViews(
         skill,
         evolved: info.evolved,
         tier: info.tier,
+        skillName: skillNameOf(info),
+        skillNote: skillNoteOf(info, ctx.balance),
+        pauses: !fainted && m.cooldown > 0 && pausesOnBoost(save, m.id, ctx),
+        changes: status.usable && info.art ? skillChanges(save, m.id, run, ctx) : [],
+        guarding:
+          !fainted && (fort || (info.art?.n === '大きな傘' && battle.skillUsers.includes(m.id))),
         filled: passive ? 0 : info.cooldown - Math.min(m.cooldown, info.cooldown),
         need: passive ? 0 : info.cooldown,
         state,
@@ -730,10 +736,11 @@ export function foreseenOf(
   battle: BattleState,
   monster: Monster,
   ctx: GameContext,
+  save?: Save,
 ): BattleView['foreseen'] {
   if (battle.isTutorial) return null
   if ((run.spellCooldowns.mitooshi ?? 0) < ctx.balance.spells.mitooshi.cooldown) return null
-  const intent = enemyIntent(run, battle, monster, ctx.balance)
+  const intent = enemyIntent(run, battle, monster, ctx.balance, save, ctx)
   if (intent.kind !== 'attack' || intent.shielded) return null
   return { targetIds: intent.targetIds, low: intent.low, high: intent.high }
 }
@@ -806,7 +813,11 @@ export function battleView(save: Save, ctx: GameContext): BattleView | null {
         waitMax: ctx.balance.spells[spell].cooldown,
         perStage: isPerStageSpell(spell, ctx.balance),
       }))
-  const members = memberViews(save, run, battle, ctx)
+  const sweep = sweepComing(monster, battle.enemyTurns, battle.charging, ctx.balance)
+  const guard = guardState(save, battle, sweep, ctx)
+  // 受け流しの待機中も、全体攻撃の予告にはかばう印を出さない。
+  const shownBattle = guard.skipCover ? { ...battle, cover: null } : battle
+  const members = memberViews(save, run, shownBattle, ctx, guard.fort)
   const shown = bubbleOf(save, run, battle, monster, members, ctx)
   const area = ctx.index.areaById.get(run.areaId)
   return {
@@ -835,12 +846,12 @@ export function battleView(save: Save, ctx: GameContext): BattleView | null {
             power: battle.prepared.power,
           },
     // かばう の子が気絶していたら、敵の番では かばわない（run.ts の enemyTurn は気絶した子を除く。実装レビュー）
-    coverBy: coverer(battle.cover, members),
+    coverBy: coverer(shownBattle.cover, members),
     danger: isHpDanger(save, ctx),
     charging: battle.charging,
-    sweepComing: sweepComing(monster, battle.enemyTurns, battle.charging, ctx.balance),
+    sweepComing: sweep,
     chargeTurnComing: isChargeTurn(monster, battle.enemyTurns + 1, battle.charging, ctx.balance),
-    foreseen: foreseenOf(run, battle, monster, ctx),
+    foreseen: foreseenOf(run, battle, monster, ctx, save),
     shield: battle.shield,
     rare: area !== undefined && isRareMonster(area, monster.id),
     glowSpell: shown.glow ?? null,
@@ -921,10 +932,12 @@ function coverer(cover: BattleState['cover'], members: readonly MemberView[]): s
 
 /** 顔の札の文（ふりがな記法つき） */
 export function memberChip(
-  m: Pick<MemberView, 'state' | 'usable'>,
+  m: Pick<MemberView, 'state' | 'usable'> & Partial<Pick<MemberView, 'pauses' | 'guarding'>>,
   wait: number,
   sweepComing: boolean,
 ): string {
+  if (m.pauses && wait > 0) return say(SKILL_BATTLE.pauseChip)
+  if (m.guarding) return say(SKILL_BATTLE.guardChip)
   switch (m.state) {
     case 'fainted':
       return say(BATTLE.faintedLabel)

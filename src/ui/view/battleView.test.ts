@@ -298,7 +298,7 @@ describe('仲間の顔の欄（M19 の D11・D12）', () => {
     expect(m?.state).toBe('wait')
     expect(m?.usable).toBe(false)
     expect(m?.filled).toBe(0)
-    const { cooldown } = BALANCE.party.skills.double.tiers[0]
+    const cooldown = 3 // キノコンの進化前の「2倍」
     expect(m?.need).toBe(cooldown)
     expect(m?.reason).toBe(say(BATTLE.memberWaitNote, { n: cooldown }))
   })

@@ -49,30 +49,60 @@
   background: linear-gradient(transparent, rgb(6 14 18 / 0.55));
 }
 
+/* 四隅の操作は縁のある札、中央の情報は平らな帯にする */
 .scene-gear {
   position: absolute;
-  left: 2px;
-  top: 2px;
+  left: 6px;
+  top: 3px;
   z-index: 4;
-  width: 56px;
+  width: 60px;
   height: 56px;
-  display: grid;
-  place-items: center;
   cursor: pointer;
 }
+.scene .mbtn {
+  right: 6px;
+  top: 3px;
+}
+.scene .mbtn > span,
 .scene-gear > span {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: radial-gradient(circle at 35% 30%, #2f5566, #0d1f29 70%);
-  border: 1.5px solid #c99a3f;
-  box-shadow: 0 2px 6px rgb(0 0 0 / 0.6);
+  width: 60px;
+  height: 56px;
+  border-radius: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 2px;
+  padding: 1px;
+  background: linear-gradient(#25485a, #0b2130);
+  border: 1.5px solid #e6b85e;
+  color: #fff0c7;
+  font-size: 12px;
+  line-height: 1.18;
+  font-weight: 700;
+  box-shadow:
+    inset 0 -3px #06141d,
+    0 2px 5px #0008;
+}
+.scene-gear > span {
+  flex-direction: column;
 }
 .scene-gear svg {
-  width: 22px;
-  height: 22px;
+  width: 21px;
+  height: 21px;
+}
+.battle-goal {
+  display: none;
+}
+.scene .battle-goal {
+  display: block;
+  width: 100%;
+  font-size: 11px;
+}
+.scene .mbtn .crown {
+  width: 15px;
+  height: 15px;
 }
 
 .prog {
@@ -150,57 +180,72 @@
 .plate::after {
   right: -7px;
 }
-.q-boss .plate {
+/* 名前と判明した情報は2行。背景色が強いぬし戦でも透けない濃紺。 */
+.scene .plate {
+  top: 3px;
+  width: min(246px, calc(100% - 152px));
+  max-width: none;
+  padding: 1px 4px 7px;
+  height: 56px;
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  grid-template-rows: 23px 20px;
+  justify-content: center;
+  gap: 0 10px;
+  font-size: 17px;
+  line-height: 1.1;
   background:
-    linear-gradient(180deg, #a3282a, #4a0c10) padding-box,
-    linear-gradient(180deg, #fff0b8, #d9a440 40%, #8d5f17 70%, #f3d27a) border-box;
+    linear-gradient(#152f42, #081725) padding-box,
+    linear-gradient(#ffe6a0, #bb8741) border-box;
+  border-width: 1px;
+  border-radius: 3px;
+  color: #fff6df;
+  box-shadow: 0 2px 5px #0008;
 }
 .plate-name {
-  overflow: hidden;
-  text-overflow: ellipsis;
+  grid-column: 1 / -1;
+  text-align: center;
+  letter-spacing: 0.08em;
 }
 .plate-wk {
   position: relative;
   display: flex;
   align-items: center;
   gap: 4px;
-  font-size: 11px;
-  color: #e9d9b0;
+  font-size: 12px;
+  color: #efdbad;
+}
+.plate-wk:last-child:not(.plate-fav) {
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+.plate-fav {
+  padding-left: 10px;
+  border-left: 1px solid #d4ac6677;
 }
 .plate-wk b {
   display: grid;
   place-items: center;
-  min-width: 20px;
-  height: 20px;
-  padding: 0 2px;
-  border-radius: 999px;
-  font-size: 12px;
+  width: 17px;
   color: #fff6d6;
-  background: radial-gradient(circle at 35% 30%, #3c6a80, #10242f 70%);
-  border: 1.5px solid #e2b24a;
+  font-size: 14px;
 }
 .plate-wk b .gi {
-  width: 15px;
-  height: 15px;
-}
-.plate-wk b.known {
-  background: radial-gradient(circle at 35% 30%, #c0455a, #4a0c18 70%);
+  width: 17px;
+  height: 17px;
 }
 
 .ehp {
   position: absolute;
-  top: 46px;
+  top: 49px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 4;
-  width: 150px;
+  width: min(230px, calc(100% - 168px));
 }
 .ehp .qbar {
-  height: 12px;
-  border: 1.5px solid #c99a3f;
-}
-.q-boss .ehp {
-  width: 210px;
+  height: 8px;
+  border: 1px solid #f4cf7a;
 }
 
 /* 敵の絵の箱（D2）。舞台の高さに合わせ、ボス:ザコ ≒ 1.7:1。足元を舞台の下にそろえる */
@@ -691,97 +736,166 @@
 
 /* ---------- 仲間の顔の欄（M19 の D11。配置 B：舞台の左下に横に並べる） ---------- */
 /* なかまの帯：顔の並び（左）と［スキル］（右） */
-.pband {
+.win.pband {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr) clamp(67px, 19vw, 86px);
+  align-items: stretch;
   gap: 6px;
-  padding: 4px 8px 4px 6px;
+  padding: 3px 1px;
+  background: linear-gradient(transparent, #06131cee 12%, #06131c);
+  border: 0;
+  box-shadow: none;
 }
-/* メッセージの窓の上にはみ出すジャンルの札・あぶない！の札と重ならないよう、帯の下をあける */
+.pband > .win-corner {
+  display: none;
+}
 .hud > .status-wrap {
-  margin-bottom: 8px;
-}
-.pband-skill {
-  position: relative;
-  height: 64px;
-}
-.pband-count {
-  position: absolute;
-  top: -6px;
-  right: -6px;
-  display: grid;
-  place-items: center;
-  min-width: 20px;
-  height: 20px;
-  padding: 0 4px;
-  border-radius: 10px;
-  font-size: 12px;
-  color: var(--q-ink);
-  background: var(--q-ok);
-  border: 1.5px solid #fff;
-  text-shadow: none;
-  line-height: 1;
+  margin-bottom: 3px;
 }
 .party {
   display: flex;
   justify-content: space-around;
-  gap: 4px;
+  gap: 6px;
   min-width: 0;
 }
 .face-col {
   position: relative;
+  flex: 1;
+  max-width: 109px;
+  min-width: 0;
+}
+.pband .face,
+.pband .pband-skill {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  width: 76px;
-  min-width: 0;
-}
-.face {
-  position: relative;
-  width: 60px;
-  height: 60px;
-  min-height: 56px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
+  justify-content: center;
+  width: 100%;
+  height: 92px;
+  border: 1px solid #dbb263;
+  border-radius: 8px;
+  color: #fff3d5;
+  background: linear-gradient(#24485a, #102937 70%, #0e2130);
+  box-shadow:
+    inset 0 1px #b2eaff33,
+    inset 0 -3px #041119,
+    0 2px 2px #0008;
   cursor: pointer;
+  padding: 0;
 }
-.face:disabled {
+.pband .face:enabled:active,
+.pband .pband-skill:enabled:active {
+  transform: translateY(2px);
+}
+.pband .face:disabled,
+.pband .pband-skill:disabled {
   cursor: default;
 }
+.pband .face-out .face {
+  background: #152029;
+  border-color: #71644b;
+}
+.pband .face-col:not(.face-out) .face::after,
+.pband-skill:enabled::after {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  top: 8px;
+  right: 7px;
+  border: solid #ffdc90;
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+}
+.pband .pband-skill {
+  font-size: 14px;
+  gap: 7px;
+}
+.pband .pband-skill > svg {
+  height: 32px;
+  width: 32px;
+}
+.pband-count {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  min-width: 22px;
+  padding: 0 3px;
+  color: #16222c;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  border-radius: 50%;
+  background: linear-gradient(#fff5c6, #efb953);
+  border: 1px solid #fff1af;
+  text-shadow: none;
+  box-shadow:
+    0 0 0 2px #0b2332,
+    0 2px 3px #0006;
+}
+.pband .pband-skill:has(.pband-count) > svg {
+  transform: translate(2px, 1px);
+}
+.face-bust {
+  position: absolute;
+  width: 49px;
+  height: 49px;
+  top: 1px;
+  border-radius: 50%;
+}
+.face-bust .face-fav {
+  left: -10px;
+  top: 1px;
+  width: 20px;
+  height: 20px;
+}
+.face-bust .face-fav .gi {
+  width: 14px;
+  height: 14px;
+}
+@media (max-width: 350px) {
+  .face-bust .face-fav {
+    left: -5px;
+    width: 17px;
+    height: 17px;
+  }
+  .pband .face-col:not(.face-out) .face::after {
+    right: 4px;
+  }
+}
+
 /* 攻撃する瞬間だけ顔の後ろに技の色と光の輪を出す。スキルの貯まりを表す円弧と区別する。 */
-.face[data-attack="wind"] {
+.face-bust[data-attack="wind"] {
   --attack-glow: #70ffdb;
 }
-.face[data-attack="slash"] {
+.face-bust[data-attack="slash"] {
   --attack-glow: #96ceff;
 }
-.face[data-attack="fire"] {
+.face-bust[data-attack="fire"] {
   --attack-glow: #ff9d43;
 }
-.face[data-attack="howl"] {
+.face-bust[data-attack="howl"] {
   --attack-glow: #ff7960;
 }
-.face[data-attack="water"] {
+.face-bust[data-attack="water"] {
   --attack-glow: #53e1ff;
 }
-.face[data-attack="leaf"] {
+.face-bust[data-attack="leaf"] {
   --attack-glow: #bdff6b;
 }
-.face[data-attack="spark"] {
+.face-bust[data-attack="spark"] {
   --attack-glow: #ffec66;
 }
-.face[data-attack="strike"] {
+.face-bust[data-attack="strike"] {
   --attack-glow: #ffbe87;
 }
-.face[data-attack="light"] {
+.face-bust[data-attack="light"] {
   --attack-glow: #ffe0ff;
 }
 
-.face[data-attack]::before {
+.face-bust[data-attack]::before {
   content: "";
   pointer-events: none;
   position: absolute;
@@ -794,7 +908,7 @@
     0 0 12px currentColor;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .face[data-attack]::before {
+  .face-bust[data-attack]::before {
     animation: face-cast 0.5s ease-out both;
   }
 }
@@ -857,35 +971,83 @@
 }
 .face-chip {
   position: absolute;
-  top: 46px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 1;
-  padding: 0 6px;
-  border-radius: 8px;
-  font-size: 10px;
+  top: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 15px;
+  padding: 0 2px;
+  border-radius: 4px;
+  color: #fff3d5;
+  font-size: 12px;
   font-weight: 700;
-  line-height: 1.6;
+  line-height: 1.1;
   white-space: nowrap;
-  color: #e9d9b0;
-  background: rgb(6 16 21 / 0.82);
-  border: 1px solid #6c5a2e;
-  /* 札の地は明るいことがある（OK! の金）。窓の字の影を受け継ぐと二重に見える */
   text-shadow: none;
 }
+.face-chip:has(ruby) {
+  top: 48px;
+  font-size: 11px;
+}
+
 /* 全体攻撃の予告中に かばう している子：みんなの分を受ける（危ない色） */
 .face-chip-warn {
+  font-size: 10px;
   color: #fff;
   background: #c8323c;
   border-color: #ff9a9a;
   text-shadow: none;
 }
-.face-chip-ok {
-  color: var(--q-ink);
-  background: var(--q-gold);
-  border-color: #fff0b8;
+
+.pband .face:has(.skill-lit) {
+  border-color: #ffdb83;
+  background: radial-gradient(ellipse at 50% 22%, #326672, #153747 54%, #0b1c2b 92%);
 }
-.face-hp {
+.face:has(.skill-sealed) .face-meter-core {
+  stroke: #9cb9c5;
+  stroke-width: 2.5;
+}
+.face:has(.skill-sealed) .face-meter-halo,
+.face:has(.skill-sealed) .face-meter-glow {
+  opacity: 0;
+}
+.face:has(.skill-sealed) .face-pic {
+  box-shadow: none;
+  border-color: #a2b2ba;
+}
+.face .face-skill {
+  width: 100%;
+  padding: 0;
+  pointer-events: auto;
+}
+.face .skill-lit {
+  color: #ffe298;
+}
+.face .skill-sealed {
+  color: #c7d6df;
+}
+.skill-mark {
+  pointer-events: none;
+  display: block;
+}
+
+.pband .face:has(.face-skill) .face-bust {
+  width: 53px;
+  height: 53px;
+  top: 1px;
+}
+.face .face-skill {
+  top: 41px;
+  height: 25px;
+}
+.face .skill-mark {
+  width: 65px;
+  height: 25px;
+}
+.face .skill-sealed .skill-mark {
+  height: 21px;
+}
+.mhead-body .face-hp {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
@@ -907,6 +1069,29 @@
   font-size: 9px;
   opacity: 0.8;
 }
+.party .face-hp {
+  display: grid;
+  position: absolute;
+  bottom: 4px;
+  width: 86%;
+  gap: 1px;
+  align-items: center;
+}
+.party .face-hp .qbar {
+  height: 5px;
+}
+.party .face-num {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.15;
+  white-space: nowrap;
+  color: var(--q-cream);
+}
+.party .face-num small {
+  font-size: 11px;
+  opacity: 0.9;
+}
+
 .face-lv {
   margin-left: 4px;
   color: var(--q-gold);
@@ -981,10 +1166,6 @@
   }
 }
 
-/* 敵の得意（N13）：名札の弱点の横 */
-.plate-fav b.known {
-  background: radial-gradient(circle at 35% 30%, #2f6a55, #0c2a20 70%);
-}
 /* 知恵比べの「あと ○問」（HP のバーの代わり） */
 .ehp-quiz {
   width: auto !important;
@@ -1090,6 +1271,17 @@
   gap: 5px;
   margin-top: 6px;
 }
+/* 1〜3枚を同じ寸法で中央に。左右の罫は押せる空き枠に見せない。 */
+.sheet-grid {
+  grid-auto-columns: min(107px, calc((100% - 10px) / 3));
+  justify-content: center;
+  background:
+    linear-gradient(90deg, transparent, #b99656 30%, #b99656 70%, transparent) center / 95% 1px
+    no-repeat;
+}
+.sheet-grid:has(.sbtn:nth-child(3)) {
+  background: none;
+}
 .spell-tabs button {
   min-height: 56px;
   font-size: clamp(12px, 3.6vw, 14px);
@@ -1134,8 +1326,10 @@
   flex-shrink: 0;
 }
 .sbtn b {
+  text-wrap: balance;
   font-size: clamp(13px, 4vw, 16px);
   word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 .sbtn-wait {
   display: inline-flex;
@@ -1150,7 +1344,7 @@
   height: 12px;
 }
 .sbtn-dim {
-  background: #16152399;
+  background: #221e29;
   color: #c7bbb8;
   border-color: #82644d;
 }
@@ -1309,7 +1503,7 @@
     opacity: 0;
   }
 }
-.face-join .face {
+.face-join .face-bust {
   animation: face-join 0.6s ease-out 1.1s both;
 }
 @keyframes face-join {
@@ -1331,7 +1525,7 @@
     animation: none;
     opacity: 0;
   }
-  .face-join .face {
+  .face-join .face-bust {
     animation: none;
   }
 }
@@ -2123,36 +2317,6 @@
   }
 }
 
-/* 名札：名前を省略しない（弱点と得意の両方が分かると 5文字の名前が「オオダコ…」になった。いその指摘 2026-12-12）。
-   丸の幅を「？」と絵でそろえ、すき間を詰めて、6文字の名前まで入るようにする */
-.scene .plate {
-  gap: 7px;
-  padding: 3px 11px 4px 12px;
-}
-.scene .plate-name {
-  flex: none;
-}
-.scene .plate-wk {
-  gap: 3px;
-}
-.scene .plate-wk b {
-  width: 22px;
-  min-width: 22px;
-  height: 22px;
-  padding: 0;
-}
-@media (max-width: 350px) {
-  .scene .plate {
-    gap: 4px;
-    padding: 3px 9px 4px 10px;
-    font-size: 13px;
-  }
-  .scene .plate-wk {
-    gap: 2px;
-    font-size: 10px;
-  }
-}
-
 /* えらびぼし の選ぶ窓（M27 の D3）：札は ジャンルを選ぶ段（.cmd）と同じ。1段目で選んだ枠は真ん中に1つ */
 .eb-grid {
   margin: 4px 0 8px;
@@ -2182,8 +2346,766 @@
   .ehp .qbar-lag {
     transition: transform 0.27s 0.13s ease-out;
   }
-  .face[data-attack],
-  .face[data-attack]::before {
+  .face-bust[data-attack],
+  .face-bust[data-attack]::before {
     animation-delay: var(--cast-at);
   }
+}
+
+.battle .cmd .cbtn:not(.cbtn-gone, .cbtn-dim, .cbtn-primary, .cbtn-correct, .cbtn-wrong) {
+  background: linear-gradient(#30647e, #174359 55%, #0e2b3c);
+  border-color: #f2c870;
+  border-radius: 9px;
+  box-shadow:
+    inset 0 1px #a9e7ff55,
+    inset 0 -3px #051722,
+    0 2px #c39753;
+}
+.battle .msg-q {
+  text-wrap: balance;
+}
+.battle .msg-tab {
+  top: 3px;
+  left: 14px;
+  color: #ffdf99;
+  font-size: 13px;
+  padding: 0;
+  border: none;
+  box-shadow: none;
+  background: none;
+}
+.battle .msg:has(.msg-tab) {
+  padding-top: 29px;
+}
+.battle .msg:has(.msg-tab) .win-crest {
+  display: none;
+}
+.battle .next-card-hit.nc-bare {
+  padding: 0;
+  align-items: flex-end;
+}
+.battle .nc-bare .cbtn-primary {
+  width: 42%;
+  font-size: 18px;
+}
+
+/* 彫りのある名札・青いコマンド・琥珀の決定 */
+.battle {
+  --brass: linear-gradient(
+    173deg,
+    #fff7c7 2%,
+    #d9a452 24%,
+    #ffdb86 42%,
+    #935521 70%,
+    #ebbc60 92%,
+    #ffe9aa
+  );
+  --metal: conic-gradient(
+    from 25deg,
+    #ad6f25,
+    #f9c96c,
+    #fffae4,
+    #c1873e,
+    #9d5919,
+    #fff8b7,
+    #e6b147,
+    #fff5c1,
+    #ad6f25
+  );
+  --ocean:
+    radial-gradient(ellipse at 45% -10%, #427d98aa, transparent 75%),
+    linear-gradient(#285779, #1b4764 42%, #12344e 61%, #132a3c);
+  --raised:
+    inset 0 0 0 1px #371f0c, inset 0 2px #fff4c283, inset 0 -4px #03101bc7, 0 2px 0 #41270c,
+    0 3px 5px #0009;
+  --inlay: url(orn-rim.svg) left top / 22px 22px no-repeat;
+  --cloth: url(orn-tile.svg) center / 30px 30px;
+}
+.battle .scene .plate {
+  height: 59px;
+  top: 2px;
+  grid-template-rows: 22px 22px;
+  padding: 0 4px 7px;
+  column-gap: 14px;
+  border: 2px solid transparent;
+  background:
+    var(--cloth) padding-box,
+    radial-gradient(ellipse at 50% 0%, #204864 0%, #0b253d 48%, #071723 90%) padding-box,
+    var(--brass) border-box;
+  box-shadow:
+    inset 0 0 0 1px #231a11,
+    inset 0 0 0 2px #ce9a435e,
+    0 2px 6px #170600e0;
+  border-radius: 10px 10px 5px 5px;
+}
+.battle .plate::before,
+.battle .plate::after {
+  width: 13px;
+  height: 13px;
+  top: 46%;
+  background:
+    linear-gradient(130deg, #dfffff, #32cedc 40%, #005a80 80%) padding-box,
+    var(--metal) border-box;
+  border: 2px solid transparent;
+  box-shadow:
+    0 0 0 1px #593416,
+    1px 1px 3px #000a,
+    inset 0 0 0 1px #133848;
+}
+.battle .plate-name {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  color: #fff6db;
+  font-size: 17px;
+  text-shadow:
+    0 2px #000,
+    0 0 5px #201202;
+}
+/* 交差した剣の左右だけに羽飾りを残す */
+.battle .plate-name::before,
+.battle .plate-name::after {
+  content: "";
+  flex: 1 1 36px;
+  max-width: 36px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #e5bf70a8);
+}
+.battle .plate-name::after {
+  transform: scaleX(-1);
+}
+.battle .skill-lit .skill-mark {
+  background: radial-gradient(ellipse 15px 12px at center, #78ffefbd, transparent);
+}
+.battle .plate-wk {
+  gap: 6px;
+  font-size: 12px;
+  color: #ffdf99;
+  letter-spacing: 0.04em;
+  justify-content: center;
+}
+.battle .plate-fav {
+  padding-left: 14px;
+  border: 0;
+}
+.battle .plate-fav:before {
+  content: "";
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: var(--brass);
+  left: -2px;
+  transform: rotate(45deg);
+}
+.battle .plate-wk b {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  background:
+    radial-gradient(ellipse at 48% 15%, #466882, #182d47 50%, #071627) padding-box,
+    var(--metal) border-box;
+  box-shadow:
+    inset 0 0 0 1px #071422,
+    0 0 0 1px #06131b,
+    0 1px 4px #0009;
+  color: #fff7d7;
+  font:
+    900 16px / 18px Georgia,
+    serif;
+  text-shadow: 0 1px 1px #030d20;
+}
+.battle .plate-wk .known {
+  background:
+    radial-gradient(ellipse at top, #b45e34, #581508) padding-box,
+    var(--metal) border-box;
+}
+.battle .plate-fav .known {
+  background:
+    radial-gradient(ellipse at top, #278c7c, #093634) padding-box,
+    var(--metal) border-box;
+}
+.battle .scene .ehp:not(.ehp-quiz) {
+  top: 50px;
+}
+.battle .ehp .qbar {
+  height: 8px;
+  box-shadow:
+    0 0 0 1px #120a09,
+    0 1px 0 1px #986729;
+  border-color: #ffd77c;
+  border-radius: 8px;
+}
+.battle .scene-gear > span,
+.battle .scene .mbtn > span {
+  background:
+    var(--ocean) padding-box,
+    var(--metal) border-box;
+  border: 2px solid transparent;
+  box-shadow: var(--raised);
+  border-radius: 11px;
+  gap: 2px 1px;
+}
+.battle .scene-gear svg {
+  width: 24px;
+  height: 24px;
+}
+.battle .scene .battle-goal {
+  font-size: 12px;
+}
+.battle .scene .mbtn .crown {
+  width: 16px;
+  height: 19px;
+}
+.battle .scene .mbtn .crown-empty path {
+  stroke: #b6c9d3;
+  fill: #0c1c2b;
+  stroke-width: 1.25;
+}
+.battle .scene .prog {
+  background:
+    linear-gradient(90deg, #ae8742, #c19045) left 12px center / calc(100% - 28px) 1px no-repeat,
+    linear-gradient(#21374aeb, #081423ef);
+  padding: 5px 8px;
+  gap: 8px;
+  border-color: #d7ad5f;
+  top: 66px;
+}
+.battle .scene .prog i {
+  width: 8px;
+  height: 8px;
+  border-radius: 1px;
+  transform: rotate(45deg);
+  box-shadow: 0 0 0 1px #081423;
+}
+.battle .scene .prog .done {
+  background: linear-gradient(135deg, #fff9d9 28%, #fbcb61 36%, #955111);
+  border-color: #ffd579;
+}
+.battle .scene .prog .now {
+  box-shadow: 0 0 6px #72f6ff;
+  background: #a3f7ff;
+}
+
+/* 仲間の札 */
+.battle .win.pband {
+  background: linear-gradient(transparent, #0a1825ee 30%, #081520);
+}
+.battle .pband .face-col:not(.face-out) .face,
+.battle .pband .pband-skill {
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background:
+    var(--cloth) padding-box,
+    radial-gradient(ellipse at 50% 16%, #315977, #122c45 61%, #071527 85%) padding-box,
+    var(--brass) border-box;
+  box-shadow: var(--raised);
+}
+.battle .pband .face-col:not(.face-out) .face:has(.skill-lit) {
+  background:
+    var(--cloth) padding-box,
+    radial-gradient(ellipse at 50% 20%, #479e9d, #143c50 52%, #071625 87%) padding-box,
+    var(--metal) border-box;
+}
+.battle .pband .pband-skill {
+  background:
+    url(orn-star.svg) 50% 39% / 50px no-repeat padding-box,
+    radial-gradient(circle at 50% 39%, #227da6, #123e72 42%, #13264c 78%) padding-box,
+    var(--metal) border-box;
+  gap: 10px;
+}
+.battle .pband .pband-skill > svg {
+  width: 35px;
+  height: 35px;
+}
+.battle .pband-count {
+  top: 3px;
+  left: 3px;
+  z-index: 1;
+  box-shadow:
+    0 0 0 1.5px #472709,
+    0 2px 4px #000a;
+}
+.battle .party .face-hp {
+  bottom: 3px;
+  gap: 0;
+  width: 87%;
+}
+.battle .party .face-hp .qbar {
+  height: 6px;
+  border-radius: 4px;
+  border-color: #b99b5b;
+}
+.battle .party .face-num {
+  font-size: 13px;
+  letter-spacing: 0.025em;
+}
+.battle .face .face-skill {
+  top: 40px;
+}
+.battle .face .face-fav {
+  border-color: #f6d796;
+  box-shadow:
+    0 0 0 1px #0c1822,
+    0 2px 4px #0008;
+}
+/* 本文と紋章 */
+.battle .msg,
+.battle .sheet {
+  background:
+    var(--cloth) padding-box,
+    radial-gradient(ellipse at top, #1c445d, #0a1c2b 90%) padding-box,
+    var(--brass) border-box;
+}
+.battle .msg.win-boss,
+.battle .sheet.win-boss {
+  background:
+    var(--cloth) padding-box,
+    radial-gradient(ellipse at top, #74252a, #461417 56%, #270c12) padding-box,
+    var(--brass) border-box;
+}
+.battle .msg:has(.choose-call) {
+  padding: 10px 12px;
+}
+.battle .msg-body:has(.choose-call) {
+  display: flex;
+  flex-direction: column;
+}
+.battle .msg .choose-call {
+  margin: auto 0;
+  text-align: center;
+  color: #fff1cc;
+  line-height: 1.5;
+  font-size: clamp(17px, 5vw, 21px);
+  letter-spacing: 0.05em;
+  text-shadow:
+    0 2px 1px #130a06,
+    0 0 6px #150908;
+}
+.battle .choose-call:before,
+.battle .choose-call:after {
+  content: "";
+  display: block;
+  pointer-events: none;
+  margin: 0 auto 5px;
+  width: 90%;
+  height: clamp(31px, 6dvh, 46px);
+  background: url(orn-swords.svg) center / contain no-repeat;
+}
+.battle .choose-call:after {
+  height: 15px;
+  background-image: url(orn-line.svg);
+  margin: 5px auto 0;
+}
+.battle .msg-tab {
+  right: 16px;
+  gap: 6px;
+  color: #ffe5a4;
+}
+.battle .msg-tab:after,
+.battle .spell-sheet .sheet-top:after,
+.battle .msec-head:after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, #ffdb87c9, transparent);
+}
+.battle .msg-body:has(.msg-q) {
+  display: flex;
+  flex-direction: column;
+}
+.battle .msg-q {
+  margin: auto 0;
+  line-height: 1.72;
+  font-size: 18px;
+  color: #fff8e7;
+}
+@media (max-height: 599px) {
+  .battle .choose-call:before {
+    height: 28px;
+    margin-bottom: 2px;
+  }
+  .battle .choose-call:after {
+    height: 10px;
+    margin-top: 2px;
+  }
+}
+.battle .hud:has(.cmd-next-bare) .msg {
+  flex: 1 1 auto;
+}
+.battle .hud:has(.cmd-next-bare) .cmd-next {
+  flex: 0 0 60px;
+}
+.battle .cmd-next .next-card-hit.nc-bare {
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+}
+.battle .nc-bare .cbtn-primary {
+  width: 56%;
+  border-radius: 10px;
+  letter-spacing: 0.07em;
+}
+.battle .msg-room:has(.cmd-next-bare) .msg-result-row {
+  padding: 9px 0 15px;
+  gap: 12px;
+  border-bottom: 1px solid #e5b85980;
+  margin-bottom: 14px;
+}
+.battle .msg-room:has(.cmd-next-bare) .msg-ans b {
+  font-size: 21px;
+}
+.battle .msg-room:has(.cmd-next-bare) .msg-verdict {
+  font-size: 16px;
+}
+.battle .msg-room:has(.cmd-next-bare) .msg-xp {
+  font-size: 16px;
+  line-height: 1.9;
+  color: #fff5dd;
+}
+.battle .msg-room:has(.cmd-next-bare) .msg-xp svg {
+  width: 22px;
+  height: 22px;
+  margin-top: 4px;
+}
+/* 4択 */
+.battle .cmd .cbtn:not(.cbtn-gone, .cbtn-dim, .cbtn-primary, .cbtn-correct, .cbtn-wrong),
+.battle .sheet .cbtn-quiet,
+.battle .spell-tabs button,
+.battle .sheet-grid .sbtn:not(.sbtn-dim) {
+  background:
+    var(--ocean) padding-box,
+    var(--brass) border-box;
+  border-radius: 10px;
+  border: 2px solid transparent;
+  box-shadow: var(--raised);
+}
+.battle .cmd .cbtn:not(.cbtn-primary, .q-glow)::before,
+.battle .cmd .cbtn:not(.cbtn-primary)::after,
+.battle .sheet .cbtn::before,
+.battle .sheet .cbtn:not(.cbtn-go)::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  pointer-events: none;
+  background: var(--inlay);
+}
+.battle .cmd .cbtn:not(.cbtn-primary)::after,
+.battle .sheet .cbtn:not(.cbtn-go)::after {
+  transform: rotate(180deg);
+}
+.battle .cmd .gbtn {
+  --coin: #1b6588;
+  grid-template-columns: 40px minmax(0, 1fr);
+  grid-template-rows: max-content max-content;
+  align-content: center;
+  gap: 4px 8px;
+  padding: 5px 4px 6px 10px;
+}
+.battle .cmd [data-genre="tabemono"],
+.battle .cmd [data-genre="rekishi"],
+.battle .cmd [data-genre="sports"] {
+  --coin: #ac4322;
+}
+.battle .cmd [data-genre="ikimono"],
+.battle .cmd [data-genre="chiri"],
+.battle .cmd [data-genre="rika"] {
+  --coin: #137957;
+}
+.battle .cmd [data-genre="eigo"],
+.battle .cmd [data-genre="geijutsu"],
+.battle .cmd [data-genre="kotoba"] {
+  --coin: #67459b;
+}
+.battle .cmd .gbtn .gi {
+  height: 40px;
+  width: 40px;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  padding: 5px;
+  color: #fff3c3;
+  background:
+    radial-gradient(ellipse at 50% 20%, var(--coin) 15%, #0a1126 115%) padding-box,
+    var(--metal) border-box;
+  box-shadow:
+    inset 0 0 0 1px #1e110c,
+    inset 0 2px 3px #ffffff70,
+    0 0 0 1px #18120b,
+    0 2px 4px #000a;
+}
+.battle .cmd .gbtn-name {
+  font-size: 17px;
+  line-height: 1.36;
+}
+.battle .cmd .gbtn[data-genre="norimono"] .gbtn-name {
+  font-size: clamp(13px, 3.96vw, 16px);
+  letter-spacing: -0.035em;
+}
+.battle .choices-rank {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  line-height: 1;
+}
+.battle .cmd .choices-rank .q-stars {
+  letter-spacing: 1px;
+  white-space: nowrap;
+  font-size: 14px;
+}
+.battle .cmd .q-stars s {
+  color: #678194;
+}
+.battle .choices-rank .gbtn-mod {
+  font-size: 15px;
+}
+@media (max-width: 359px) {
+  .battle .cmd .gbtn {
+    grid-template-columns: 32px minmax(0, 1fr);
+    column-gap: 4px;
+    padding: 5px 2px 6px 6px;
+  }
+  .battle .cmd .gbtn .gi {
+    width: 32px;
+    height: 32px;
+    padding: 3px;
+  }
+  .battle .cmd .choices-rank .q-stars {
+    font-size: 12px;
+    letter-spacing: 0;
+  }
+}
+.battle .cmd .cbtn-primary,
+.battle .sheet .cbtn-primary,
+.battle .spell-tabs [aria-pressed="true"] {
+  background:
+    linear-gradient(#fff5bc, #ffd777 44%, #ecb34e 49%, #d39835 88%, #fbd36c) padding-box,
+    var(--metal) border-box;
+  border: 2px solid transparent;
+  box-shadow: var(--raised);
+  color: #331803;
+  text-shadow: 0 1px 0 #ffeaab;
+}
+/* 技と仲間の詳細 */
+.battle .spell-sheet .sheet-top {
+  color: #ffdf8e;
+  font-weight: 700;
+  font-size: 17px;
+  gap: 6px;
+}
+.battle .spell-sheet .sheet-top small {
+  order: 2;
+  font-weight: 500;
+  font-size: 12px;
+}
+.battle .spell-tabs small {
+  display: block;
+  width: 19px;
+  height: 19px;
+  line-height: 17px;
+  font-size: 13px;
+  margin: 2px auto 0;
+  border: 1px solid #f8cc6e;
+  background: #112735;
+  color: #fff5d5;
+  border-radius: 50%;
+  text-shadow: none;
+}
+.battle .spell-tabs small[data-ready="0"] {
+  background: #323033;
+  color: #e3e2de;
+  border-color: #bbb4a0;
+}
+.battle .sheet-grid {
+  position: relative;
+}
+.battle .sheet-grid .sbtn[aria-pressed="true"] {
+  background:
+    url(orn-star.svg) center / 100px auto no-repeat padding-box,
+    radial-gradient(ellipse at top, #247890, #132e4b) padding-box,
+    var(--metal) border-box;
+  box-shadow:
+    inset 0 0 0 2px #091421,
+    inset 0 0 0 3px #ffd879a3,
+    0 0 10px #ffc05361;
+  color: #fff0bd;
+  outline-offset: -2px;
+  text-shadow:
+    0 2px 3px #06141f,
+    0 0 6px #06141f;
+}
+.battle .sheet-grid .sbtn[aria-pressed="true"] > svg {
+  width: 31px;
+  height: 31px;
+}
+.battle .spell-detail,
+.battle .msheet .msec {
+  padding: 10px 12px;
+  background:
+    linear-gradient(115deg, #041120ec, #0c2236ed) padding-box,
+    var(--brass) border-box;
+  border: 1px solid transparent;
+  box-shadow:
+    inset 0 3px 9px #050609,
+    0 1px 1px #ffffff24;
+  font-weight: 600;
+}
+.battle .spell-info {
+  border-bottom: 1px solid #b5803966;
+  padding: 0 0 5px;
+  margin-bottom: 7px;
+}
+.battle .spell-info b {
+  font-size: 17px;
+}
+.battle .spell-detail .ruby-lines {
+  font-size: 15px;
+  margin-block: 6px;
+  line-height: 1.6;
+}
+.battle .spell-ready,
+.battle .spell-reason {
+  font-size: 13px;
+}
+.battle .msheet .msec-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  color: #ffde85;
+  text-shadow: 0 1px #000;
+  font-size: 13px;
+  padding: 0;
+}
+.battle .msheet .msec-head:before,
+.battle .spell-info b:before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  transform: rotate(45deg);
+  background: var(--metal);
+}
+.battle .spell-info b:before {
+  margin: 0 9px 2px 2px;
+}
+.battle .msheet .mhead-pic {
+  border-color: #ffd679;
+  box-shadow:
+    0 0 0 2px #150c08,
+    0 0 0 3px #b68945;
+}
+.battle .msheet .mhead {
+  margin: 4px 4px 12px;
+  gap: 14px;
+}
+.battle .scene .plate {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 0;
+}
+.battle .plate-name {
+  grid-row: 1;
+  line-height: 1;
+}
+.battle .plate-wk:not(.plate-fav):not(:last-child) {
+  justify-self: end;
+  padding-right: 14px;
+}
+.battle .plate-fav {
+  justify-self: start;
+}
+.battle .plate-wk b {
+  font: 800 15px / 18px sans-serif;
+}
+.battle .plate-wk b.known .gi {
+  width: 16px;
+  height: 16px;
+}
+.battle .cmd .choices-rank {
+  line-height: 1.25;
+}
+.battle .cmd .choices-rank .q-glow {
+  position: relative;
+}
+.battle .msg-body:has(.msg-em:only-child) {
+  display: flex;
+}
+.battle .msg-body > .msg-em:only-child {
+  margin: auto;
+  text-wrap: balance;
+  text-align: center;
+}
+.battle .msg-body > .msg-em:only-child::after {
+  display: block;
+  content: "";
+  margin: 6px auto 0;
+  height: 14px;
+  background: url(orn-line.svg) center / contain no-repeat;
+}
+.battle .party .face:not(:has(.face-chip)) .face-bust {
+  top: 5px;
+  width: 54px;
+  height: 54px;
+}
+.battle .spell-ready,
+.battle .spell-reason {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.battle .spell-ready svg,
+.battle .spell-reason svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+.battle .spell-tabs small:not([data-ready="0"]) {
+  color: #172439;
+  background: linear-gradient(#fff7ca, #ffd677 45%, #e9ac39);
+  box-shadow: 0 0 0 1px #291309;
+}
+.battle .spell-tabs button[aria-pressed="true"] small {
+  background: #13243b;
+  color: #ffedb7;
+}
+.battle .spell-tabs [aria-pressed="true"] {
+  border-color: #ffe59a;
+}
+.battle .sheet .spell-use:disabled {
+  background: #152536;
+  border-color: #6f8799;
+  color: #cfdee4;
+  text-shadow: none;
+  opacity: 0.85;
+  box-shadow: inset 0 2px 5px #081620;
+}
+.battle .sheet .spell-use:disabled::before,
+.battle .sheet .spell-use:disabled::after {
+  display: none;
+}
+@media (max-height: 599px) {
+  .battle .msg-room:has(.cmd-next-bare) .msg-result-row {
+    padding: 4px 0 9px;
+    margin-bottom: 8px;
+  }
+  .battle .msg-room:has(.cmd-next-bare) .msg-xp {
+    font-size: 15px;
+    line-height: 1.65;
+  }
+}
+.battle .cmd .gbtn:has(.choices-rank .q-glow) {
+  row-gap: 7px;
+}
+.battle .cmd .choices-rank .q-glow {
+  outline: 2px solid #ffe08a;
+  outline-offset: 1px;
+  border-radius: 3px;
+  padding: 0 3px;
+  line-height: 1.05;
+}
+.battle .cmd .choices-rank .q-glow:before {
+  inset: -2px;
+  border-radius: 5px;
+  box-shadow: 0 0 10px #ffc23a;
 }

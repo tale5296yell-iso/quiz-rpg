@@ -77,6 +77,7 @@ function Grid({
           return (
             <button
               key={g.genre}
+              data-genre={g.genre}
               type="button"
               className={`cbtn gbtn ${glow ? 'q-glow' : ''}`}
               disabled={playing}
@@ -90,6 +91,13 @@ function Grid({
                     <Ruby text={say(BATTLE.weakness)} mode={mode} />
                   </span>
                 ) : null}
+              </span>
+              <span className="choices-rank">
+                {g.stars !== null ? (
+                  <span className={highlight === 'stars' ? 'q-glow' : ''}>
+                    <StarsText stars={g.stars} />
+                  </span>
+                ) : null}
                 {/* 仲間と敵の得意を矢印で区別。増減幅はレベルや丸めで異なる */}
                 <AffinityTags choice={g} />
                 {/* れんけい を ためている間は、その ジャンルで増える数（M24 の D2・計画レビュー G3） */}
@@ -99,11 +107,6 @@ function Grid({
                   </span>
                 ) : null}
               </span>
-              {g.stars !== null ? (
-                <span className={highlight === 'stars' ? 'q-glow' : ''}>
-                  <StarsText stars={g.stars} />
-                </span>
-              ) : null}
             </button>
           )
         })}

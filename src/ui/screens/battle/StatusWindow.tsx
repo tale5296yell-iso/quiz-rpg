@@ -53,7 +53,7 @@ export function StatusWindow({
           className={`abtn pband-skill ${spellsGlow ? 'q-glow q-glow-green' : ''}`}
           disabled={playing || view.spells.length === 0}
           onClick={onSpells}
-          aria-label={`${toPlainText(say(BATTLE.spells))} ${ready}`}
+          aria-label={`${toPlainText(say(BATTLE.spells))} ${toPlainText(say(BATTLE.skillCount, { n: ready }))}`}
         >
           <Icon name="spell" />
           <Ruby text={say(BATTLE.spells)} mode={mode} />

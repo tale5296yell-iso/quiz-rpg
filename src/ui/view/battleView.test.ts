@@ -21,7 +21,15 @@ import { enemyStats } from '../../game/enemy.ts'
 import { BATTLE } from '../../text/battle.ts'
 import { say } from '../../text/entry.ts'
 import { SKILL_BATTLE } from '../../text/partySkills.ts'
-import { battleView, UI_TIP, visibleTipIds, wakeaiView } from './battleView.ts'
+import { battleView, memberChip, UI_TIP, visibleTipIds, wakeaiView } from './battleView.ts'
+
+it('満タンの技は今の場面で使えるときだけ「使える」。かばう予告を優先する', () => {
+  const m = { state: 'ready', usable: false } as const
+  expect(memberChip(m, 0, false)).toBe(say(BATTLE.memberFull))
+  expect(memberChip({ ...m, usable: true }, 0, false)).toBe(say(BATTLE.memberReady))
+  expect(memberChip(m, 1, false)).toBe('')
+  expect(memberChip({ ...m, state: 'covering' }, 0, true)).toBe(say(BATTLE.coverAllLabel))
+})
 
 const ctx = fixtureContext('full')
 
@@ -295,7 +303,7 @@ describe('仲間の顔の欄（M19 の D11・D12）', () => {
     expect(m?.reason).toBe(say(BATTLE.memberWaitNote, { n: cooldown }))
   })
 
-  it('T5 の後継：はじめて スキルが使えるジャンル選択で、「OK!」の顔を押すことを案内する（1回だけ）', () => {
+  it('T5 の後継：はじめて スキルが使えるジャンル選択で、技の印の札を押すことを案内する（1回だけ）', () => {
     const save = withMembers(enter(calm()), { [FIRST_COMPANION]: { cooldown: 0 } })
     const v = view(save)
     expect(v.members[0]).toMatchObject({ state: 'ready', usable: true, reason: null })

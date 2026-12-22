@@ -22,6 +22,7 @@ export function PartyPicker({
   list,
   party,
   max,
+  training,
   refusedId,
   catalog,
   mode,
@@ -32,6 +33,7 @@ export function PartyPicker({
   readonly list: readonly PartyPick[]
   readonly party: readonly string[]
   readonly max: number
+  readonly training: boolean
   readonly refusedId: string | null
   readonly catalog: ArtCatalog
   readonly mode: DisplayMode
@@ -48,7 +50,8 @@ export function PartyPicker({
       <Window className="qmodal-win pp-win" role="dialog" ariaModal>
         <div className="qmodal-headbar">
           <h2 className="qmodal-title ruby-lines">
-            <Ruby text={say(STAGE.pickTitle)} mode={mode} />
+            <Ruby text={say(STAGE.partyHead)} mode={mode} />
+            <span className="crew-count">{say(STAGE.partyCount, { n: party.length, max })}</span>
           </h2>
           <button
             type="button"
@@ -64,7 +67,7 @@ export function PartyPicker({
             m === null ? (
               // biome-ignore lint/suspicious/noArrayIndexKey: 空いた枠は位置で区別する
               <span key={`empty-${i}`} className="pp-slot pp-slot-empty" aria-hidden="true">
-                ＋
+                <Ruby text={say(STAGE.pickOpen)} mode={mode} />
               </span>
             ) : (
               <PickFace
@@ -74,12 +77,16 @@ export function PartyPicker({
                 mode={mode}
                 refused={false}
                 compact
+                selection="remove"
                 onToggle={() => onToggle(m.id)}
                 onDetail={() => onDetail(m.id)}
               />
             ),
           )}
         </div>
+        <p className="crew-save ruby-lines">
+          <Ruby text={say(training ? STAGE.pickOnce : STAGE.pickSaved)} mode={mode} />
+        </p>
         {refusedId !== null ? (
           <p className="pick-full ruby-lines" role="status">
             <Ruby text={say(STAGE.partyFull, { max })} mode={mode} />
@@ -94,7 +101,7 @@ export function PartyPicker({
               className={`pp-order-btn ${order === o ? 'pp-order-on' : ''}`}
               onClick={() => setOrder(o)}
             >
-              {order === o ? '〇 ' : ''}
+              {order === o ? '✓ ' : ''}
               <Ruby
                 text={say(o === 'level' ? STAGE.orderLevel : STAGE.orderRecommend)}
                 mode={mode}
@@ -103,7 +110,10 @@ export function PartyPicker({
           ))}
         </div>
         <p className="pp-hold-hint ruby-lines">
-          <Ruby text={say(STAGE.pickHoldHint)} mode={mode} />
+          <Ruby
+            text={say(party.length >= max ? STAGE.pickLimit : STAGE.pickHoldHint)}
+            mode={mode}
+          />
         </p>
         <div className={`pick-list pp-list ${refusedId !== null ? 'pick-list-full' : ''}`}>
           {sortPicks(list, order).map((m) => (
@@ -113,13 +123,16 @@ export function PartyPicker({
               catalog={catalog}
               mode={mode}
               refused={refusedId === m.id}
+              selection={
+                m.watching ? undefined : m.picked ? 'picked' : party.length >= max ? 'full' : 'add'
+              }
               onToggle={() => onToggle(m.id)}
               onDetail={() => onDetail(m.id)}
             />
           ))}
         </div>
-        <CmdButton variant="primary" wide onClick={onClose}>
-          <Ruby text={say(STAGE.pickDone)} mode={mode} />
+        <CmdButton wide onClick={onClose}>
+          <Ruby text={say(COMMON.back)} mode={mode} />
         </CmdButton>
       </Window>
     </div>
@@ -133,6 +146,7 @@ export function PickFace({
   mode,
   refused,
   compact = false,
+  selection,
   mark,
   hp,
   onToggle,
@@ -145,6 +159,7 @@ export function PickFace({
   readonly mode: DisplayMode
   /** 札の3つの枠（名前とスキルを省く） */
   readonly compact?: boolean
+  readonly selection?: 'remove' | 'picked' | 'add' | 'full'
   readonly onToggle: () => void
   /** 長押しで詳しい窓を開く（無ければ長押しは何もしない） */
   readonly onDetail?: () => void
@@ -158,6 +173,7 @@ export function PickFace({
     <button
       type="button"
       className={`pick ${member.picked ? 'pick-on' : ''} ${refused ? 'pick-refused' : ''} ${compact ? 'pick-compact' : ''} ${member.watching ? 'pick-watching' : ''}`}
+      data-selection={selection}
       aria-pressed={member.picked}
       disabled={member.watching}
       {...press}
@@ -172,7 +188,20 @@ export function PickFace({
         <span className="face-fav">
           <GenreIcon genre={member.favorite} />
         </span>
-        {member.picked ? <span className="pick-check" aria-hidden="true" /> : null}
+        {selection === 'add' ? (
+          <span className="crew-symbol">
+            <span aria-hidden="true">＋</span>
+            <span className="sr-only">
+              <Ruby text={say(STAGE.pickAdd)} mode={mode} />
+            </span>
+          </span>
+        ) : selection === 'picked' ? (
+          <span className="crew-symbol" aria-hidden="true">
+            ✓
+          </span>
+        ) : selection === undefined && member.picked ? (
+          <span className="pick-check" aria-hidden="true" />
+        ) : null}
       </span>
       <span className="pick-name ruby-lines">
         <Ruby text={member.name} mode={mode} />
@@ -198,6 +227,16 @@ export function PickFace({
           />
         </small>
       )}
+      {selection === 'remove' ? (
+        <small className="crew-remove">
+          − <Ruby text={say(STAGE.pickRemove)} mode={mode} />
+        </small>
+      ) : null}
+      {selection === 'picked' ? (
+        <small className="crew-selected">
+          <Ruby text={say(STAGE.pickJoined)} mode={mode} />
+        </small>
+      ) : null}
       {mark !== undefined ? (
         <small className="pick-mark pick-mark-weak ruby-lines">
           <Ruby text={mark} mode={mode} />

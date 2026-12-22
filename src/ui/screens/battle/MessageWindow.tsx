@@ -124,6 +124,9 @@ export function MessageWindow({
     >
       {tab !== null ? (
         <div className="msg-tab">
+          {view.battle.phase === 'question' ? (
+            <Ruby text={say(BATTLE.questionHead)} mode={mode} />
+          ) : null}
           <GenreIcon genre={tab.genre} />
           <Ruby text={say(GENRE_TEXT[tab.genre].name)} mode={mode} />
           <StarsText stars={tab.stars} />
@@ -309,7 +312,7 @@ function Body({
     )
   }
   return (
-    <p className="ruby-lines">
+    <p className="ruby-lines choose-call">
       <TypeText
         key={`choose-${seq}`}
         text={say(view.battle.isTutorial ? BATTLE.chooseGenreTutorial : BATTLE.chooseGenre)}

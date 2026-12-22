@@ -191,7 +191,8 @@ export function MapViewport(props: MapViewportProps) {
 
   const focusOn = useCallback((y: number) => {
     const { view: v, map: m } = geometryRef.current
-    return focusOffset(y * m.height, v, m, MAP_INSETS, boundsRef.current)
+    // 地図上の基準点から紋章の中心までの差を含める（.spot の上の余白 78、位置補正 -56、紋章の半径 34）。
+    return focusOffset(y * m.height + 56, v, m, MAP_INSETS, boundsRef.current)
   }, [])
 
   // 窓の大きさを測る
@@ -427,37 +428,41 @@ export function MapViewport(props: MapViewportProps) {
   }
 
   return (
-    <section
-      ref={viewRef}
-      className="map-view"
-      aria-label={label}
-      onPointerDown={onPointerDown}
-      onPointerMove={onPointerMove}
-      onPointerUp={endDrag}
-      onPointerCancel={endDrag}
-      onClickCapture={onClickCapture}
-      onKeyDown={onKeyDown}
-      onFocus={onFocus}
-      onScroll={onScroll}
-    >
-      <div ref={worldRef} className="map-world" style={{ width, height }}>
-        {width > 0 ? children(width) : null}
+    <>
+      <div className="atlas-top" aria-hidden="true">
+        {showHint ? (
+          <div className="atlas-hint">{hint}</div>
+        ) : (
+          <b className="atlas-name">{label}</b>
+        )}
       </div>
-      {showHint && width > 0 ? (
-        <div className="map-hint" aria-hidden="true">
-          {hint}
+      <section
+        ref={viewRef}
+        className="map-view"
+        aria-label={label}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
+        onClickCapture={onClickCapture}
+        onKeyDown={onKeyDown}
+        onFocus={onFocus}
+        onScroll={onScroll}
+      >
+        <div ref={worldRef} className="map-world" style={{ width, height }}>
+          {width > 0 ? children(width) : null}
         </div>
-      ) : null}
-      {!hereVisible && focusY !== null ? (
-        <button
-          type="button"
-          className="map-here-btn"
-          aria-label={hereAria}
-          onClick={() => glide(focusOn(focusY))}
-        >
-          {hereLabel}
-        </button>
-      ) : null}
-    </section>
+        {!hereVisible && focusY !== null ? (
+          <button
+            type="button"
+            className="map-here-btn"
+            aria-label={hereAria}
+            onClick={() => glide(focusOn(focusY))}
+          >
+            {hereLabel}
+          </button>
+        ) : null}
+      </section>
+    </>
   )
 }

@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react'
 // 仲間の顔の欄（M19 の D11。なかまの帯の中に横に並べる。敵のすぐ下）と、顔を押したときの窓。
 // 顔のまわりの輪は、仲間の スキルの貯まり（正解の数の粒。得意で2つ）。顔の左上に得意のジャンルのアイコン（案 d）。
-// 顔の下の端に札（OK!・ため中・かばう・きぜつ のときだけ。残りの数は輪で見せる）、その下に HP のバーと数。
+// 顔の下の端は、発動できれば宝石、満タンでも使えなければ鍵。ため中・かばう・きぜつなどは文字で示す。
 // Lv は顔を押した窓にだけ出す（U1）。
 // 判断は battleView（純粋関数）。再生中は cue の HP と貯まりを出す（攻撃の後に輪が満ちる。U3）。
 
@@ -10,13 +10,7 @@ import type { ArtCatalog } from '../../../data/schema.ts'
 import type { DisplayMode } from '../../../game/types.ts'
 import { BATTLE } from '../../../text/battle.ts'
 import { say } from '../../../text/entry.ts'
-import {
-  COMPANION_SKILL_TEXT,
-  companionSkillName,
-  companionSkillNote,
-  GENRE_TEXT,
-} from '../../../text/names.ts'
-import { SKILL_BATTLE } from '../../../text/partySkills.ts'
+import { companionSkillName, companionSkillNote, GENRE_TEXT } from '../../../text/names.ts'
 import { Bar } from '../../components/Bar.tsx'
 import { CmdButton } from '../../components/CmdButton.tsx'
 import { GenreIcon } from '../../components/Icon.tsx'
@@ -26,7 +20,7 @@ import { Window } from '../../components/Window.tsx'
 import { flightMs } from '../../effects/attackSequence.ts'
 import { attackVisual } from '../../effects/attackVisual.ts'
 import type { Cue } from '../../effects/timeline.ts'
-import { aimLabel, type BattleView, type MemberView } from '../../view/battleView.ts'
+import { aimLabel, type BattleView, type MemberView, memberChip } from '../../view/battleView.ts'
 
 type RowProps = {
   readonly members: readonly MemberView[]
@@ -41,25 +35,33 @@ type RowProps = {
   readonly foreseen: BattleView['foreseen']
 }
 
-/** 顔の札の文（ふりがな記法つき） */
-function chipText(m: MemberView, wait: number, sweepComing: boolean): string {
-  switch (m.state) {
-    case 'fainted':
-      return say(BATTLE.faintedLabel)
-    case 'charged':
-      return say(BATTLE.memberCharged)
-    case 'covering':
-      // 全体攻撃の予告中は、その子が みんなの分を まとめて受ける
-      return sweepComing ? say(BATTLE.coverAllLabel) : say(COMPANION_SKILL_TEXT.cover.name)
-    case 'enduring':
-      // ふんばり を使ったターン（M24 の D2。色だけで示さない）
-      return say(SKILL_BATTLE.enduring)
-    case 'passive':
-      return ''
-    case 'wait':
-    case 'ready':
-      return wait > 0 ? '' : say(BATTLE.memberReady)
-  }
+function SkillMark({ active }: { readonly active: boolean }) {
+  return (
+    <svg className="skill-mark" aria-hidden="true" viewBox="0 0 72 28">
+      {active ? (
+        <>
+          <path d="M36 1 49 14 36 27 23 14Z" fill="#754413" stroke="#ffcf6e" strokeWidth="1.3" />
+          <path d="M36 2 48 14 36 26 24 14Z" fill="url(#gGold)" />
+          <path d="M36 4 46 14 36 24 26 14Z" fill="#00768a" stroke="#512e10" />
+          <path d="M36 4 46 14 36 12 26 14Z" fill="#71fff6" />
+          <path d="M26 14 36 12 36 24Z" fill="#14c4ca" />
+          <path d="M36 6Q37 13 44 14Q37 15 36 22Q35 15 28 14Q35 13 36 6" fill="#fff" />
+        </>
+      ) : (
+        <>
+          <circle cx="36" cy="14" r="11" fill="#0c2332" stroke="#a1b5be" strokeWidth="1.8" />
+          <path
+            d="M32.5 13v-2a3.5 3.5 0 0 1 7 0v2"
+            stroke="#d4e1e7"
+            strokeWidth="2.2"
+            fill="none"
+          />
+          <rect x="30" y="12" width="12" height="9" rx="1.8" fill="#d4e1e7" />
+          <path d="M36 15v2.5" stroke="#0b2536" strokeWidth="2" strokeLinecap="round" />
+        </>
+      )}
+    </svg>
+  )
 }
 
 export function PartyRow({
@@ -90,101 +92,138 @@ export function PartyRow({
         const jump = strike ? (strike.favorite ? 'face-jump-big' : 'face-jump') : ''
         const aim = fainted ? null : aimLabel(m, foreseen)
         const showAim = aim !== null
-        const chip = fainted ? say(BATTLE.faintedLabel) : (aim ?? chipText(m, wait, sweepComing))
+        const chip = fainted ? say(BATTLE.faintedLabel) : (aim ?? memberChip(m, wait, sweepComing))
         // 知恵比べで仲間に なった瞬間：帯に ぽんと入る（M19 の D9）
         const joining = cue?.kind === 'joined'
         const ready = !fainted && m.need > 0 && wait === 0
+        const showMark = ready && !showAim && m.state === 'ready' && !playing
+        const skillName = say(companionSkillName(m.skill, m.evolved, m.tier))
         return (
           <div
             key={m.id}
             data-member={m.id}
+            data-own-tap=""
             className={`face-col ${joining ? 'face-join' : ''} ${fainted ? 'face-out' : ''} ${m.danger && !playing ? 'face-danger' : ''}`}
           >
             <button
               type="button"
-              className={`face ${ready ? 'face-ready' : ''} ${hit ? 'face-hit' : ''} ${jump}`}
-              // 演出の key を変えて、跳ね・揺れを cue ごとに始めから
-              key={`${m.id}-${hit || jump !== '' ? cueIndex : 'idle'}`}
-              data-attack={strike ? attackVisual(strike) : undefined}
-              style={
-                strike && cue?.attack
-                  ? ({
-                      '--cast-at': `${strike.impactMs - flightMs(cue.attack)}ms`,
-                    } as CSSProperties)
-                  : undefined
-              }
+              className={`face ${ready ? 'face-ready' : ''}`}
               disabled={playing || fainted}
               onClick={onFace(m.id)}
-              aria-label={`${toPlainText(m.monster.name)} ${toPlainText(chip)}`}
+              aria-label={`${toPlainText(m.monster.name)} ${showMark ? toPlainText(skillName) : ''} ${toPlainText(chip)} HP ${hp}/${m.maxHp}`}
             >
-              <span className="face-pic">
-                <MonsterFace
-                  art={m.monster.art}
-                  catalog={catalog}
-                  label={toPlainText(m.monster.name)}
-                  className="face-art face-emoji"
-                />
+              <span
+                className={`face-bust ${hit ? 'face-hit' : ''} ${jump}`}
+                // 演出の key を変えて、跳ね・揺れを cue ごとに始めから
+                key={`${m.id}-${hit || jump !== '' ? cueIndex : 'idle'}`}
+                data-attack={strike ? attackVisual(strike) : undefined}
+                style={
+                  strike && cue?.attack
+                    ? ({
+                        '--cast-at': `${strike.impactMs - flightMs(cue.attack)}ms`,
+                      } as CSSProperties)
+                    : undefined
+                }
+              >
+                <span className="face-pic">
+                  <MonsterFace
+                    art={m.monster.art}
+                    catalog={catalog}
+                    label={toPlainText(m.monster.name)}
+                    className="face-art face-emoji"
+                  />
+                </span>
+                {m.need > 0 ? (
+                  // スキルの溜まりのゲージ（いその要望）：1問ぶんずつの弧を、溜まった順に出す（粒と同じ時機）。
+                  // 満ちたら白い輪が一度光る。動かすのは opacity だけ（古い端末で重くしない。plan-v0.2 8章）
+                  <svg
+                    className={`face-meter ${ready ? 'face-meter-full' : ''}`}
+                    viewBox="0 0 60 60"
+                    aria-hidden="true"
+                  >
+                    <circle className="face-meter-track" cx="30" cy="30" r="27" pathLength={100} />
+                    {Array.from({ length: m.need }, (_, i) => (
+                      // 1問ぶんの弧。太い半透明の弧を重ねて、ぼんやり光って見せる（filter は使わない）
+                      <g
+                        // biome-ignore lint/suspicious/noArrayIndexKey: 弧の位置そのものが識別子
+                        key={i}
+                        className={`face-meter-seg ${i < filled ? 'on' : ''}`}
+                        strokeDasharray={`${100 / m.need} 100`}
+                        strokeDashoffset={-(100 / m.need) * i}
+                        style={{ '--d': `${(i - (filled - 2)) * 220}ms` } as CSSProperties}
+                      >
+                        <circle
+                          className="face-meter-halo"
+                          cx="30"
+                          cy="30"
+                          r="27"
+                          pathLength={100}
+                        />
+                        <circle
+                          className="face-meter-glow"
+                          cx="30"
+                          cy="30"
+                          r="27"
+                          pathLength={100}
+                        />
+                        <circle
+                          className="face-meter-core"
+                          cx="30"
+                          cy="30"
+                          r="27"
+                          pathLength={100}
+                        />
+                      </g>
+                    ))}
+                    <circle className="face-meter-flash" cx="30" cy="30" r="27" />
+                  </svg>
+                ) : null}
+                {cue?.targets.includes(m.id) && (hit || cue.kind === 'shieldBlock') ? (
+                  <i
+                    aria-hidden="true"
+                    className="face-impact"
+                    data-impact={
+                      cue.kind === 'shieldBlock'
+                        ? 'guard'
+                        : cue.kind === 'sweep'
+                          ? 'sweep'
+                          : 'direct'
+                    }
+                  />
+                ) : null}
+                {/* ねらわれた子の上にダメージの数（敵が前に出た後。M19 の D11） */}
+                {hit && cue?.amount !== null && cue?.amount !== undefined ? (
+                  <b className="bfx-dmg bfx-dmg-me face-dmg" aria-hidden="true">
+                    {cue.targetAmounts[cue.targets.indexOf(m.id)] ?? cue.amount}
+                  </b>
+                ) : null}
+                <span className="face-fav" title={toPlainText(say(GENRE_TEXT[m.favorite].name))}>
+                  <GenreIcon genre={m.favorite} />
+                </span>
               </span>
-              {m.need > 0 ? (
-                // スキルの溜まりのゲージ（いその要望）：1問ぶんずつの弧を、溜まった順に出す（粒と同じ時機）。
-                // 満ちたら白い輪が一度光る。動かすのは opacity だけ（古い端末で重くしない。plan-v0.2 8章）
-                <svg
-                  className={`face-meter ${ready ? 'face-meter-full' : ''}`}
-                  viewBox="0 0 60 60"
-                  aria-hidden="true"
+              {showMark ? (
+                <span className={`face-chip face-skill ${m.usable ? 'skill-lit' : 'skill-sealed'}`}>
+                  <SkillMark active={m.usable} />
+                </span>
+              ) : chip === '' ||
+                (playing &&
+                  ready &&
+                  !showAim &&
+                  (m.state === 'ready' || m.state === 'wait')) ? null : (
+                <span
+                  className={`face-chip ${(m.state === 'covering' && sweepComing) || showAim ? 'face-chip-warn' : ''}`}
                 >
-                  <circle className="face-meter-track" cx="30" cy="30" r="27" pathLength={100} />
-                  {Array.from({ length: m.need }, (_, i) => (
-                    // 1問ぶんの弧。太い半透明の弧を重ねて、ぼんやり光って見せる（filter は使わない）
-                    <g
-                      // biome-ignore lint/suspicious/noArrayIndexKey: 弧の位置そのものが識別子
-                      key={i}
-                      className={`face-meter-seg ${i < filled ? 'on' : ''}`}
-                      strokeDasharray={`${100 / m.need} 100`}
-                      strokeDashoffset={-(100 / m.need) * i}
-                      style={{ '--d': `${(i - (filled - 2)) * 220}ms` } as CSSProperties}
-                    >
-                      <circle className="face-meter-halo" cx="30" cy="30" r="27" pathLength={100} />
-                      <circle className="face-meter-glow" cx="30" cy="30" r="27" pathLength={100} />
-                      <circle className="face-meter-core" cx="30" cy="30" r="27" pathLength={100} />
-                    </g>
-                  ))}
-                  <circle className="face-meter-flash" cx="30" cy="30" r="27" />
-                </svg>
-              ) : null}
-              {cue?.targets.includes(m.id) && (hit || cue.kind === 'shieldBlock') ? (
-                <i
-                  aria-hidden="true"
-                  className="face-impact"
-                  data-impact={
-                    cue.kind === 'shieldBlock' ? 'guard' : cue.kind === 'sweep' ? 'sweep' : 'direct'
-                  }
-                />
-              ) : null}
-              {/* ねらわれた子の上にダメージの数（敵が前に出た後。M19 の D11） */}
-              {hit && cue?.amount !== null && cue?.amount !== undefined ? (
-                <b className="bfx-dmg bfx-dmg-me face-dmg" aria-hidden="true">
-                  {cue.targetAmounts[cue.targets.indexOf(m.id)] ?? cue.amount}
-                </b>
-              ) : null}
-              <span className="face-fav" title={toPlainText(say(GENRE_TEXT[m.favorite].name))}>
-                <GenreIcon genre={m.favorite} />
+                  <Ruby text={chip} mode={mode} />
+                </span>
+              )}
+              <span className="face-hp">
+                <Bar value={hp} max={m.maxHp} tone="hp" danger={m.danger && !playing} />
+                <span className="face-num">
+                  {hp}
+                  <small>/{m.maxHp}</small>
+                </span>
               </span>
             </button>
-            {chip === '' ? null : (
-              <span
-                className={`face-chip ${ready && !showAim ? 'face-chip-ok' : ''} ${(m.state === 'covering' && sweepComing) || showAim ? 'face-chip-warn' : ''}`}
-              >
-                <Ruby text={chip} mode={mode} />
-              </span>
-            )}
-            <span className="face-hp">
-              <Bar value={hp} max={m.maxHp} tone="hp" danger={m.danger && !playing} />
-              <span className="face-num">
-                {hp}
-                <small>/{m.maxHp}</small>
-              </span>
-            </span>
           </div>
         )
       })}

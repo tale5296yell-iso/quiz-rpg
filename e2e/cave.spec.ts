@@ -102,13 +102,17 @@ test('ステージの札で つれていく 仲間を選ぶ 375×667', async ({ 
   const picker = page.locator('.pp-modal')
   await expect(picker).toBeVisible()
 
-  // 選ぶ窓：4匹の顔。前回の顔ぶれ（はじめの3匹）に〇の印
+  // 選ぶ窓：4匹の顔。前回の顔ぶれ（はじめの3匹）にチェックの印
   const picks = picker.locator('.pp-list .pick')
   const on = picker.locator('.pp-list .pick-on')
+  const back = picker.locator('.pp-win > .cbtn')
   await expect(picks).toHaveCount(COMPANIONS)
   await expect(on).toHaveCount(3)
   const fourth = picks.nth(3)
   await expect(fourth).toHaveAttribute('aria-pressed', 'false')
+  await expect(fourth).toHaveAttribute('data-selection', 'full')
+  await expect(picker.locator('.crew-remove')).toHaveCount(3)
+  await expect(picker.locator('[data-selection="add"]')).toHaveCount(0)
   await page.screenshot({ path: 'test-results/cave/05-pick.png' })
 
   // 満員で4匹目を押すと、入らずに「3匹まで！」の知らせ（押した子に橙の枠）
@@ -122,13 +126,15 @@ test('ステージの札で つれていく 仲間を選ぶ 375×667', async ({ 
   await picks.nth(0).click()
   await expect(on).toHaveCount(2)
   await expect(picker.locator('.pick-full')).toHaveCount(0)
+  await expect(picker.locator('.pp-slot-empty')).toHaveCount(1)
+  await expect(fourth).toHaveAttribute('data-selection', 'add')
   await fourth.click()
   await expect(on).toHaveCount(3)
   await expect(picks.nth(0)).toHaveAttribute('aria-pressed', 'false')
   await expect(fourth).toHaveAttribute('aria-pressed', 'true')
 
   // 選び直した顔ぶれは、すぐ保存される（始めずに地図へ戻って、また入っても残る。M25 の いその指摘）
-  await picker.locator('.cbtn-primary').click()
+  await back.click()
   await expect(picker).toHaveCount(0)
   await sheet.locator('.msheet-x').click()
   await expect(sheet).toHaveCount(0)
@@ -151,7 +157,7 @@ test('ステージの札で つれていく 仲間を選ぶ 375×667', async ({ 
   // 全員外して窓を閉じると、札は［スタート！］の代わりに「仲間を 選んでね」
   for (const i of [1, 2, 3]) await picks.nth(i).click()
   await expect(on).toHaveCount(0)
-  await picker.locator('.cbtn-primary').click()
+  await back.click()
   await expect(picker).toHaveCount(0)
   await expect(sheet.locator('.cbtn-primary')).toHaveCount(0)
   await expect(sheet.locator('.msheet-note')).toContainText('選んでね')
@@ -161,7 +167,7 @@ test('ステージの札で つれていく 仲間を選ぶ 375×667', async ({ 
   await picks.nth(1).click()
   await picks.nth(3).click()
   await expect(on).toHaveCount(2)
-  await picker.locator('.cbtn-primary').click()
+  await back.click()
   await expect(picker).toHaveCount(0)
   await sheet.locator('.cbtn-primary').click()
   expect(await playUntil(page, { until: '.gbtn:enabled', maxSteps: MAX_STEPS })).toBe(true)

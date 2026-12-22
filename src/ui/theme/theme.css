@@ -605,7 +605,7 @@
 .msg-result-row + .msg-xp {
   margin-top: 2px;
   /* 勝利、次へ、次のジャンル選びで同じ大きさの解説を使う。 */
-  font-size: 15.5px;
+  font-size: 14.5px;
   line-height: 1.65;
 }
 .msg-result-row + .msg-xp svg {

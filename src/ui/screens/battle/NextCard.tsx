@@ -63,7 +63,10 @@ export function NextCard({
     row.kind === 'aim' && row.aim === 'cover' ? active.filter((m) => m.id === view.coverBy) : active
   return (
     <div className="cmd cmd-next">
-      <Window className={`next-card next-card-${card.tone}`} boss={view.battle.isBoss}>
+      <Window
+        className={`next-card next-card-${card.tone} ${row.kind === 'gain' ? 'nc-rewards' : ''}`}
+        boss={view.battle.isBoss}
+      >
         <span className="nc-title ruby-lines">
           <Ruby text={card.title} mode={mode} />
         </span>
@@ -139,11 +142,12 @@ export function NextCard({
           )}
         </span>
         <span className="nc-foot">
-          {/* 下段は「進み具合」と「次へ」だけ。かけらは顔の列の右へ（UI レビュー 2026-12-12） */}
-          <span className="nc-foot-text ruby-lines">
-            {card.footIcon !== null ? <Icon name={card.footIcon} /> : null}
-            {card.foot !== null ? <Ruby text={card.foot} mode={mode} /> : null}
-          </span>
+          {card.foot !== null ? (
+            <span className="nc-foot-text ruby-lines">
+              {card.footIcon !== null ? <Icon name={card.footIcon} /> : null}
+              <Ruby text={card.foot} mode={mode} />
+            </span>
+          ) : null}
           <span className="nc-more" aria-hidden="true">
             <Ruby text={card.label} mode={mode} />
             <i className="msg-next-arrow">▼</i>

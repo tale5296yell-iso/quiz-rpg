@@ -35,36 +35,6 @@
   white-space: nowrap;
 }
 
-/* とどめでレベルが上がるときは顔と行間を少し縮め、倍率を入れてもクイズ欄を押し上げない。 */
-.next-card:has(.nc-gain-up) {
-  gap: 2px;
-}
-.nc-gains:has(.nc-gain-up) .nc-gain {
-  gap: 1px;
-}
-.nc-gains:has(.nc-gain-up) :is(.nc-face-pic, .nc-shard-pic) {
-  width: 44px;
-  height: 44px;
-}
-@media (max-height: 700px) {
-  .next-card:has(.nc-gain-up) {
-    padding-block: 4px;
-    gap: 1px;
-  }
-  .nc-gains:has(.nc-gain-up) :is(.nc-face-pic, .nc-shard-pic) {
-    width: 32px;
-    height: 32px;
-  }
-}
-@media (max-width: 359px) {
-  .nc-gains {
-    gap: 5px;
-  }
-  .nc-gain {
-    min-width: 56px;
-  }
-}
-
 /* ボス再挑戦の補正はスキルと重ならない位置に。再開時にも常に見える。 */
 .retry-rate.chip {
   position: absolute;

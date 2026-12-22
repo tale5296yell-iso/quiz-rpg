@@ -346,7 +346,7 @@ export function MemberSheet({ member, catalog, mode, boss, onUse, onClose }: She
           <Ruby text={say(BATTLE.back)} mode={mode} />
         </CmdButton>
         {member.usable ? (
-          <CmdButton onClick={onUse}>
+          <CmdButton variant="primary" onClick={onUse}>
             <Ruby text={say(BATTLE.use)} mode={mode} />
           </CmdButton>
         ) : null}

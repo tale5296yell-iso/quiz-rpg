@@ -8,6 +8,8 @@
 }
 
 .battle {
+  /* 問題窓から名札に移す高さ。敵の絵は移す前の舞台の寸法で描く。 */
+  --plate-extra: 14px;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -22,8 +24,15 @@
   background: linear-gradient(#0f2419, #08100c 60%);
 }
 
+/* 知恵比べは HP バーの代わりに残りの問題数を表示する。 */
+.battle:has(.ehp-quiz) {
+  --plate-extra: 0px;
+}
+
 /* ---------- 舞台 ---------- */
 .scene {
+  /* 名札の増分は内余白にして、cqh と案内中のコンテナークエリを同じ高さに保つ。 */
+  padding-top: var(--plate-extra);
   position: relative;
   flex: 1;
   min-height: 0;
@@ -270,9 +279,9 @@
 .mon-stage-boss {
   /* ぬしごとの寄り方（BattleScene の BOSS_FRAMING。--boss-zoom は高さの倍率） */
   --mon-h: calc(min(420px, calc(100cqh - 40px)) * var(--boss-zoom, 0.855));
-  /* HP ゲージの下端（58px）から 8px あける。設定ボタン（58px まで）・進み具合の札とも重ならない */
-  --boss-top: 66px;
-  top: max(var(--boss-top), calc(100cqh - 16px - var(--mon-h)));
+  /* 名札が伸びた分だけ、ぬしの頭の位置も下げる。 */
+  --boss-top: calc(66px + var(--plate-extra));
+  top: max(var(--boss-top), calc(100cqh + var(--plate-extra) - 16px - var(--mon-h)));
   bottom: auto;
   width: min(108cqw, calc(var(--mon-h) * 1.2));
 }
@@ -303,7 +312,7 @@
   position: absolute;
   left: 12px;
   right: 12px;
-  top: 64px;
+  top: calc(64px + var(--plate-extra));
   z-index: 5;
   display: flex;
   justify-content: center;
@@ -354,7 +363,7 @@
    収まる高さまで低くし、ボタンを大きくする。結果表示でも窓は伸ばさず、4択の段に「次の札」を出す（下の .next-card）。
    --msg-q：この場面の窓の高さ、--cmd-row：ボタン1段の高さ、--hud-gap：HUD の段の間 */
 .hud {
-  --msg-q: clamp(140px, 21dvh, 170px);
+  --msg-q: calc(clamp(140px, 21dvh, 170px) - var(--plate-extra));
   --cmd-row: clamp(64px, 10dvh, 80px);
   --hud-gap: 8px;
 }
@@ -606,7 +615,7 @@
   }
   /* 375×667 で問題文3行、375×550 で2行が収まる高さ */
   .hud {
-    --msg-q: clamp(100px, 20.5dvh, 136px);
+    --msg-q: calc(clamp(100px, 20.5dvh, 136px) - var(--plate-extra));
     --cmd-row: clamp(60px, 11dvh, 72px);
     --hud-gap: 7px;
   }
@@ -2361,9 +2370,6 @@
     inset 0 -3px #051722,
     0 2px #c39753;
 }
-.battle .msg-q {
-  text-wrap: balance;
-}
 .battle .msg-tab {
   top: var(--tab-top);
   left: 14px;
@@ -2444,7 +2450,7 @@
   --cloth: url(orn-tile.svg) center / 30px 30px;
 }
 .battle .scene .plate {
-  height: 59px;
+  height: calc(59px + var(--plate-extra));
   top: 2px;
   grid-template-rows: 22px 22px;
   padding: 0 4px 7px;
@@ -2459,6 +2465,10 @@
     inset 0 0 0 2px #ce9a435e,
     0 2px 6px #170600e0;
   border-radius: 10px 10px 5px 5px;
+}
+.battle .scene:has(.ehp:not(.ehp-quiz)) .plate {
+  row-gap: 3px;
+  padding: 3px 4px 17px;
 }
 .battle .plate::before,
 .battle .plate::after {
@@ -2549,7 +2559,7 @@
     var(--metal) border-box;
 }
 .battle .scene .ehp:not(.ehp-quiz) {
-  top: 50px;
+  top: 60px;
 }
 .battle .ehp .qbar {
   height: 8px;
@@ -2592,7 +2602,7 @@
   padding: 5px 8px;
   gap: 8px;
   border-color: #d7ad5f;
-  top: 66px;
+  top: calc(66px + var(--plate-extra));
 }
 .battle .scene .prog i {
   width: 8px;
@@ -2727,11 +2737,39 @@
   display: flex;
   flex-direction: column;
 }
+.battle .msg:has(.msg-q) {
+  padding-inline: 13px;
+}
 .battle .msg-q {
   margin: auto 0;
-  line-height: 1.72;
-  font-size: 18px;
+  line-height: 1.62;
+  font-size: 17px;
   color: #fff8e7;
+  /* 分かち書きの切れ目を優先し、1行より長い語も枠内で折り返す。 */
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 345px) {
+  .battle .msg:has(.msg-q) {
+    padding-inline: 10px;
+  }
+  .battle .msg-q {
+    font-size: 16px;
+    letter-spacing: -0.02em;
+    line-height: 1.55;
+  }
+  .battle .msg-q:has(ruby) {
+    font-size: 15px;
+    letter-spacing: normal;
+  }
+}
+/* Sentences が測って収まらなかった長文だけ行間と余白を詰める。 */
+.battle .msg:has(.msg-q .ruby-flow) {
+  padding-bottom: 4px;
+}
+.battle .msg-q:has(.ruby-flow) {
+  font-size: 15px;
+  line-height: 1.5;
 }
 .battle .hud:has(.cmd-next-bare) .msg {
   flex: 1 1 auto;
@@ -2890,6 +2928,22 @@
   text-shadow: 0 1px 0 #ffeaab;
 }
 /* 技と仲間の詳細 */
+.battle .msheet .cbtn-primary {
+  border-radius: 10px;
+}
+.battle .msheet .cbtn-quiet:not(:only-child) {
+  background:
+    linear-gradient(#254158, #102639) padding-box,
+    linear-gradient(#c1cfd2, #658599) border-box;
+  color: #edf2f4;
+  box-shadow:
+    inset 0 0 0 1px #10202a,
+    0 2px 2px #0008;
+}
+.battle .msheet .cbtn-quiet:not(:only-child)::before,
+.battle .msheet .cbtn-quiet:not(:only-child)::after {
+  content: none;
+}
 .battle .spell-sheet .sheet-top {
   color: #ffdf8e;
   font-weight: 700;

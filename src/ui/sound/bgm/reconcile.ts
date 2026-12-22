@@ -7,7 +7,7 @@ import type { TrackId } from './tracks.ts'
 export type BgmFacts = {
   /** BGM がオンか */
   readonly enabled: boolean
-  /** AudioContext が動いているか（最初のタップの後、裏に回っていない） */
+  /** AudioContext が動いているか（自動再生または操作で再開し、裏に回っていない） */
   readonly running: boolean
   /** 鳴らしたい曲（無音なら null） */
   readonly desired: TrackId | null

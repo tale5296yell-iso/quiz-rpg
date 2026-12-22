@@ -78,6 +78,49 @@ function MenuAction({
   )
 }
 
+/** プレイヤー選択前も、冒険中と同じ端末設定を使う。 */
+function AudioOptions({ state, dispatch, guard, mode }: ScreenProps) {
+  return (
+    <>
+      {(['bgm', 'sound'] as const).map((key) => (
+        <section className="menu-sec" key={key}>
+          <h3 className="menu-sec-head">
+            <Ruby text={say(SETTINGS[key])} mode={mode} />
+          </h3>
+          <fieldset className="menu-opts" aria-label={toPlainText(say(SETTINGS[key]))}>
+            {[true, false].map((on) => (
+              <Option
+                key={String(on)}
+                selected={state.device[key] === on}
+                onClick={guard(() =>
+                  dispatch({ type: 'setDevice', device: { ...state.device, [key]: on } }),
+                )}
+              >
+                <Ruby text={say(on ? SETTINGS.soundOn : SETTINGS.soundOff)} mode={mode} />
+              </Option>
+            ))}
+          </fieldset>
+        </section>
+      ))}
+    </>
+  )
+}
+
+export function AudioSettingsModal(props: ScreenProps) {
+  const { mode, dispatch, guard } = props
+  return (
+    <Modal
+      title={<Ruby text={say(COMMON.settings)} mode={mode} />}
+      onClose={guard(() => dispatch({ type: 'settings', open: false, now: Date.now() }))}
+      closeLabel={<Ruby text={say(COMMON.close)} mode={mode} />}
+      closeAria={toPlainText(say(COMMON.close))}
+      tone="window"
+    >
+      <AudioOptions {...props} />
+    </Modal>
+  )
+}
+
 export function SettingsModal({
   state,
   save,
@@ -219,42 +262,7 @@ export function SettingsModal({
           ))}
         </div>
       </section>
-      <section className="menu-sec">
-        <h3 className="menu-sec-head">
-          <Ruby text={say(SETTINGS.bgm)} mode={mode} />
-        </h3>
-        <div className="menu-opts">
-          {[true, false].map((on) => (
-            <Option
-              key={String(on)}
-              selected={state.device.bgm === on}
-              onClick={guard(() =>
-                dispatch({ type: 'setDevice', device: { ...state.device, bgm: on } }),
-              )}
-            >
-              <Ruby text={say(on ? SETTINGS.soundOn : SETTINGS.soundOff)} mode={mode} />
-            </Option>
-          ))}
-        </div>
-      </section>
-      <section className="menu-sec">
-        <h3 className="menu-sec-head">
-          <Ruby text={say(SETTINGS.sound)} mode={mode} />
-        </h3>
-        <div className="menu-opts">
-          {[true, false].map((on) => (
-            <Option
-              key={String(on)}
-              selected={state.device.sound === on}
-              onClick={guard(() =>
-                dispatch({ type: 'setDevice', device: { ...state.device, sound: on } }),
-              )}
-            >
-              <Ruby text={say(on ? SETTINGS.soundOn : SETTINGS.soundOff)} mode={mode} />
-            </Option>
-          ))}
-        </div>
-      </section>
+      <AudioOptions state={state} dispatch={dispatch} guard={guard} mode={mode} />
       <ForAdults mode={mode}>
         <CmdButton variant="quiet" wide onClick={exportFile}>
           <Ruby text={say(SETTINGS.export)} mode={mode} />

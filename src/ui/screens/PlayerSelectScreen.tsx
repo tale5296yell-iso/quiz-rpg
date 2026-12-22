@@ -8,11 +8,11 @@ import { EMPTY_ART_CATALOG } from '../../data/schema.ts'
 import { highestCompanionLevel } from '../../game/party.ts'
 import { say } from '../../text/entry.ts'
 import { COMMON, DELETE, MAP, SELECT, STORAGE } from '../../text/screens.ts'
-import { BgmToggle } from '../components/BgmToggle.tsx'
 import { CmdButton } from '../components/CmdButton.tsx'
 import { Emblem, Icon } from '../components/Icon.tsx'
 import { ImportButton } from '../components/ImportButton.tsx'
 import { Ruby } from '../components/Ruby.tsx'
+import { SettingsButton } from '../components/SettingsButton.tsx'
 import { StorageNotice } from '../components/StorageNotice.tsx'
 import { Window } from '../components/Window.tsx'
 import { MoveHint } from '../pwa/MoveHint.tsx'
@@ -26,13 +26,13 @@ export function PlayerSelectScreen({ state, dispatch, guard, mode }: ScreenProps
     <MenuScreen
       catalog={ctx?.content.art ?? EMPTY_ART_CATALOG}
       kind="title"
-      corner={<BgmToggle state={state} dispatch={dispatch} guard={guard} mode={mode} />}
+      corner={<SettingsButton dispatch={dispatch} guard={guard} mode={mode} />}
       mode={mode}
       className="sel-screen"
       cornerLeft={
         <button
           type="button"
-          className="bgm-toggle menu-home"
+          className="menu-corner-btn menu-home"
           onClick={guard(() => dispatch({ type: 'navigate', route: 'title', now: Date.now() }))}
         >
           <Icon name="home" />

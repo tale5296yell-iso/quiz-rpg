@@ -46,7 +46,7 @@ import { FieldScreen } from './ui/screens/field/FieldScreen.tsx'
 import { MapScreen } from './ui/screens/map/MapScreen.tsx'
 import { PlayerCreateScreen } from './ui/screens/PlayerCreateScreen.tsx'
 import { PlayerSelectScreen } from './ui/screens/PlayerSelectScreen.tsx'
-import { SettingsModal } from './ui/screens/SettingsModal.tsx'
+import { AudioSettingsModal, SettingsModal } from './ui/screens/SettingsModal.tsx'
 import { StatusScreen } from './ui/screens/StatusScreen.tsx'
 import type { PlayProps, ScreenProps } from './ui/screens/shared.ts'
 import { sendGame } from './ui/screens/shared.ts'
@@ -465,6 +465,7 @@ export function App() {
     guard,
     mode,
   }
+  const beforePlay = screen === 'title' || screen === 'create' || screen === 'select'
   const phase = transition.phase
   const txName = phase === null ? undefined : `${phase.kind}-${phase.stage}`
 
@@ -601,7 +602,9 @@ export function App() {
           onDone={() => dispatch({ type: 'whistleSeen', key: whistle.key })}
         />
       ) : null}
-      {state.settingsOpen && save !== null ? (
+      {state.settingsOpen && beforePlay ? (
+        <AudioSettingsModal {...base} />
+      ) : state.settingsOpen && save !== null ? (
         <SettingsModal
           {...base}
           save={save}

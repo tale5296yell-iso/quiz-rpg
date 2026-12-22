@@ -111,6 +111,38 @@ describe('防御を発動して受ける攻撃', () => {
     expect(hp(single)).toEqual([at(initial, 0) - 11 - 5, at(initial, 1) - 11])
     expect(battleOf(single).cover).toBeNull()
   })
+  it('受け流しが盾で残っても、全体攻撃で倒れる仲間のために踏ん張れる', () => {
+    const endure = 'fuezuru-festival'
+    const base = setup([parry, endure], evolved, 1)
+    const turn = next(reload(miss(act(use(base, parry), shield, ctx))))
+    const run = runOf(turn)
+    const weak = {
+      ...turn,
+      run: { ...run, members: run.members.map((m) => (m.id === endure ? { ...m, hp: 1 } : m)) },
+    }
+    const protectedTurn = miss(use(weak, endure))
+    expect(at(runOf(protectedTurn).members, 1).hp).toBe(1)
+    expect(battleOf(protectedTurn).cover?.by).toBe(parry)
+  })
+  it('大きな傘の軽減後も致死量なら順序にかかわらず踏ん張れる', () => {
+    const umbrella = 'zousho-library',
+      endure = 'fuezuru-festival'
+    const turn = setup([umbrella, endure], evolved, 2)
+    const run = runOf(turn)
+    const weak = { ...turn, run: { ...run, members: run.members.map((m) => ({ ...m, hp: 5 })) } }
+    for (const [first, second] of [
+      [umbrella, endure],
+      [endure, umbrella],
+    ] as const) {
+      const protectedTurn = miss(use(use(weak, first), second))
+      expect(runOf(protectedTurn).members.map((m) => m.hp)).toEqual([1, 1])
+    }
+    const safe = use(
+      { ...turn, run: { ...run, members: run.members.map((m) => ({ ...m, hp: 7 })) } },
+      umbrella,
+    )
+    expect(tryAct(safe, { type: 'useSkill', companionId: endure }, ctx)).toBe(safe)
+  })
   it('雪の砦は単体の致死攻撃だけを防ぎ、最大HPの25％で残る', () => {
     const save = setup([fort])
     const run = runOf(save)

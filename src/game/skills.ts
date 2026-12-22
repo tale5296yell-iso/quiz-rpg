@@ -3,6 +3,7 @@
 // 決まり：1匹1ターン1回（battle.skillUsers）。ため の枠は1つ。知恵比べでは使えない。気絶した子は使えない。
 
 import type { BattleState, GenreOption, RunState, Save } from '../data/saveSchema.ts'
+import { guardState } from './allyGuard.ts'
 import { supportGroup, supportPlan } from './allySupport.ts'
 import type { AllyArt } from './balance.ts'
 
@@ -103,7 +104,8 @@ export function skillStatus(save: Save, companionId: string, ctx: GameContext): 
         return { usable: false, reason: 'noEffect' }
       if (
         battle.shield ||
-        battle.skillUsers.some((id) => companionInfo(save, id, ctx)?.art?.n === '大きな傘')
+        (n === '大きな傘' &&
+          battle.skillUsers.some((id) => companionInfo(save, id, ctx)?.art?.n === '大きな傘'))
       )
         return { usable: false, reason: 'noEffect' }
       if (n === '大きな傘') return { usable: true }
@@ -170,7 +172,7 @@ export function skillStatus(save: Save, companionId: string, ctx: GameContext): 
         : { usable: false, reason: 'noEffect' }
     case 'endure': {
       if (!inSelect && !inQuestion) return { usable: false, reason: 'phase' }
-      const need = endureNeed(run, battle, ctx)
+      const need = endureNeed(save, run, battle, ctx)
       return need === 'ok' ? { usable: true } : { usable: false, reason: need }
     }
     case 'hearth':
@@ -239,6 +241,7 @@ export function isEnduring(battle: BattleState, ctx: GameContext): boolean {
  *   全体攻撃・ためた後の つよい攻撃・ゆれの最大で数える。かばう が立っていれば、その子が受ける分で数える
  */
 export function endureNeed(
+  save: Save,
   run: RunState,
   battle: BattleState,
   ctx: GameContext,
@@ -255,8 +258,9 @@ export function endureNeed(
   const attack = enemyStats(monster, battle.difficulty, balance).attack
   const raw = attack * (battle.charging ? balance.bossCharge.multiplier : 1)
   const sweep = isSweepTurn(monster, turn, battle.charging, balance)
-  const high = damageRange(sweep ? sweepBase(raw, balance) : raw, balance).high
-  const cover = battle.cover
+  const guard = guardState(save, battle, sweep, ctx)
+  const high = guard.reduce(damageRange(sweep ? sweepBase(raw, balance) : raw, balance).high)
+  const cover = guard.skipCover ? null : battle.cover
   const coverer = cover === null ? undefined : active.find((m) => m.id === cover.by)
   if (coverer !== undefined) {
     return coverer.hp <= high * (sweep ? active.length : 1) ? 'ok' : 'safe'

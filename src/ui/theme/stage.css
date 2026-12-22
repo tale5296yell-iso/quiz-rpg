@@ -1966,9 +1966,15 @@
   width: 45px;
   height: 45px;
 }
+/* 進化後の長い技名は分かち書きの位置で折り返し、ふりがなも省略しない。 */
 .stage-screen .pp-list .pick-skill {
   line-height: 1.45;
   font-size: 12px;
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  overflow: visible;
 }
 .stage-screen .pp-win .pp-slots .pick {
   padding: 5px 2px;

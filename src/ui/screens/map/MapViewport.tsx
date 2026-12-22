@@ -45,6 +45,8 @@ const KEY_STEP = 64
 const SUPPRESS_CLICK_MS = 400
 /** いまここ が「見えている」とみなす、窓のふちからの内側（px） */
 const HERE_VISIBLE_MARGIN = 24
+/** 地図の基準点から紋章の中心まで（.spot の余白 78、位置補正 −56、半径 34）。表示判定と移動先をそろえる。 */
+const MEDAL_CENTER_OFFSET = 56
 /** 離したときの速さを測るのに残す点の数 */
 const MAX_SAMPLES = 8
 
@@ -122,7 +124,7 @@ export function MapViewport(props: MapViewportProps) {
     const { view: v, map: m } = geometryRef.current
     if (fy === null || v.width === 0) return
     const visible = isPointVisible(
-      { x: m.width / 2, y: fy * m.height },
+      { x: m.width / 2, y: fy * m.height + MEDAL_CENTER_OFFSET },
       offset,
       v,
       MAP_INSETS,
@@ -191,8 +193,7 @@ export function MapViewport(props: MapViewportProps) {
 
   const focusOn = useCallback((y: number) => {
     const { view: v, map: m } = geometryRef.current
-    // 地図上の基準点から紋章の中心までの差を含める（.spot の上の余白 78、位置補正 -56、紋章の半径 34）。
-    return focusOffset(y * m.height + 56, v, m, MAP_INSETS, boundsRef.current)
+    return focusOffset(y * m.height + MEDAL_CENTER_OFFSET, v, m, MAP_INSETS, boundsRef.current)
   }, [])
 
   // 窓の大きさを測る
@@ -415,7 +416,7 @@ export function MapViewport(props: MapViewportProps) {
     const y = target === null ? Number.NaN : Number(target.dataset.y)
     if (!Number.isFinite(y)) return
     const { view: v, map: m } = geometryRef.current
-    const point = { x: m.width / 2, y: y * m.height }
+    const point = { x: m.width / 2, y: y * m.height + MEDAL_CENTER_OFFSET }
     if (!isPointVisible(point, offsetRef.current, v, MAP_INSETS, HERE_VISIBLE_MARGIN))
       glide(focusOn(y))
   }

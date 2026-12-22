@@ -582,7 +582,7 @@
   color: #ffd0c8;
 }
 /* まもりのたてが立っている（M15 の D2）：欄の内側に青い縁と、名前の横に たての印 */
-.status-shield {
+.win.pband.status-shield {
   box-shadow:
     inset 0 0 0 2px #7cc4ff,
     inset 0 0 14px rgb(124 196 255 / 0.45);
@@ -2365,17 +2365,39 @@
   text-wrap: balance;
 }
 .battle .msg-tab {
-  top: 3px;
+  top: var(--tab-top);
   left: 14px;
-  color: #ffdf99;
+  right: 16px;
+  gap: 6px;
+  color: #ffe5a4;
   font-size: 13px;
   padding: 0;
   border: none;
   box-shadow: none;
   background: none;
 }
+/* 状態の札があるときだけ見出しを下げる。ふりがなと問題番号も同じ行に収める。 */
 .battle .msg:has(.msg-tab) {
-  padding-top: 29px;
+  --tab-top: 3px;
+  padding-top: calc(var(--tab-top) + 28px);
+}
+.battle .msg:has(.msg-tab):has(.msg-chips > .chip) {
+  --tab-top: 19px;
+}
+.battle .msg-tab .msg-qid {
+  position: static;
+  flex: none;
+  order: 1;
+  color: #d5c2b1;
+}
+@media (max-width: 359px) {
+  .battle .msg-tab:has(.msg-qid) {
+    gap: 3px;
+    font-size: 12px;
+  }
+  .battle .msg-tab:has(.msg-qid) .msg-kind {
+    display: none;
+  }
 }
 .battle .msg:has(.msg-tab) .win-crest {
   display: none;
@@ -2697,11 +2719,6 @@
   height: 15px;
   background-image: url(orn-line.svg);
   margin: 5px auto 0;
-}
-.battle .msg-tab {
-  right: 16px;
-  gap: 6px;
-  color: #ffe5a4;
 }
 .battle .msg-tab:after,
 .battle .spell-sheet .sheet-top:after,

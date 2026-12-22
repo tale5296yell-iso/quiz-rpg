@@ -125,11 +125,16 @@ export function MessageWindow({
       {tab !== null ? (
         <div className="msg-tab">
           {view.battle.phase === 'question' ? (
-            <Ruby text={say(BATTLE.questionHead)} mode={mode} />
+            <span className="msg-kind">
+              <Ruby text={say(BATTLE.questionHead)} mode={mode} />
+            </span>
           ) : null}
           <GenreIcon genre={tab.genre} />
           <Ruby text={say(GENRE_TEXT[tab.genre].name)} mode={mode} />
           <StarsText stars={tab.stars} />
+          {showQuestionId && question !== null ? (
+            <span className="msg-qid">{question.id}</span>
+          ) : null}
         </div>
       ) : null}
       <div className={`msg-chips ${chipCount(chips) >= 3 ? 'msg-chips-many' : ''}`}>
@@ -178,9 +183,6 @@ export function MessageWindow({
           </span>
         ) : null}
       </div>
-      {showQuestionId && tab !== null && question !== null ? (
-        <span className="msg-qid">{question.id}</span>
-      ) : null}
       {/* 本文は［次へ］の透明なボタンより上に置き、長い解説でもスクロールできるようにする。本文をタップしたときの
           ［次へ］は、戦闘の画面ぜんたいで受ける（BattleScreen・tapAnywhere.ts。ここで受けると二重になる） */}
       <div className="msg-body">

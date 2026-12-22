@@ -110,8 +110,8 @@ describe('れんけい の候補の札の「＋N」（計画レビュー G3）',
     expect(tryAct(none, { type: 'useSkill', companionId: KINOKON }, c)).toBe(none)
   })
 
-  it('札の文は「れんけい ＋N」（得意の ↑ と見分ける）', () => {
-    expect(say(SKILL_BATTLE.chainBonus, { n: 2 })).toBe('れんけい ＋2')
+  it('札の文は「連携 ＋N」（得意の ↑ と見分ける）', () => {
+    expect(say(SKILL_BATTLE.chainBonus, { n: 2 })).toBe('{連携|れんけい} ＋2')
   })
 })
 

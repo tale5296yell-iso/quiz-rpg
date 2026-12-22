@@ -56,6 +56,7 @@
   .scene:has(.bfx-enemy[data-ready="punch"]) .monster-art[data-pose="lunge"] .monster-art-frame {
     animation: bfx-step 0.5s 0.05s ease-in-out;
   }
+  .scene:has(.bfx-enemy[data-ready="punch"]) .monster-art-pic,
   .scene:has(.bfx-enemy[data-ready="punch"]) .monster-art-arm {
     animation: none;
   }

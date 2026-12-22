@@ -41,7 +41,11 @@ export type ContentState =
   | { readonly status: 'error'; readonly message: string }
 
 /** 直前の行動の前の save（演出の値を決めるため。D23） */
-export type Transition = { readonly key: string; readonly from: Save | null }
+export type Transition = {
+  readonly key: string
+  readonly from: Save | null
+  readonly fastBattle?: boolean
+}
 
 /**
  * 保存の状態（M4 の 2.6）。loading：保存先を読み終えるまで。ready：IndexedDB に保存できている。

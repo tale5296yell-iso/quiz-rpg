@@ -18,7 +18,7 @@ import { createGameContext } from '../../game/context.ts'
 import { buildTimeline } from '../effects/timeline.ts'
 import { battleView, UI_TIP } from './battleView.ts'
 
-/** 森のボス（攻撃力 3）に ためる攻撃を付けたコンテンツ */
+/** 森のボス（のんびりの反撃 5）に ためる攻撃を付けたコンテンツ */
 const ctx = (() => {
   const content = fixtureContent('full')
   return createGameContext(
@@ -79,7 +79,7 @@ describe('ためている間の案内（battleView）', () => {
   })
 
   it('たてを覚えていなければ、いやし が むだなく効く HP なら いやし で そなえる案内', () => {
-    // 最大HP の半分まで減らす（いやしの回復量より多く減っている）。つよい こうげき（9）では倒れない
+    // 最大HP の半分まで減らす（いやしの回復量より多く減っている）。つよい こうげき（15）では倒れない
     const save = afterTurns(0, every - 1)
     const hurt = withHp(save, Math.floor(hpOf(save) / 2))
     const view = battleView(hurt, ctx)
@@ -137,7 +137,9 @@ describe('演出の列（timeline）', () => {
     // たてなし：つよい こうげき
     const hit = answerWrong(choose(next, ctx), ctx)
     const strong = buildTimeline(choose(next, ctx), hit, ctx).find((c) => c.kind === 'enemyStrong')
-    expect(strong?.amount).toBe(3 * BALANCE.bossCharge.multiplier)
+    expect(strong?.amount).toBe(
+      BALANCE.bossStats['kumagon-forest'].attack.relaxed * BALANCE.bossCharge.multiplier,
+    )
     expect(strong?.charging).toBe(false)
 
     // たてあり：張る cue → 防ぐ cue

@@ -157,6 +157,30 @@ export function SettingsModal({
       ) : null}
       <section className="menu-sec">
         <h3 className="menu-sec-head">
+          <Ruby text={say(SETTINGS.battleSpeed)} mode={mode} />
+          <small>
+            <Ruby text={say(SETTINGS.battleSpeedNote)} mode={mode} />
+          </small>
+        </h3>
+        <div className="menu-opts">
+          {[false, true].map((fastBattle) => (
+            <Option
+              key={String(fastBattle)}
+              selected={state.device.fastBattle === fastBattle}
+              onClick={guard(() =>
+                dispatch({ type: 'setDevice', device: { ...state.device, fastBattle } }),
+              )}
+            >
+              <Ruby
+                text={say(fastBattle ? SETTINGS.fastBattle : SETTINGS.standardBattle)}
+                mode={mode}
+              />
+            </Option>
+          ))}
+        </div>
+      </section>
+      <section className="menu-sec">
+        <h3 className="menu-sec-head">
           <Ruby text={say(SETTINGS.difficulty)} mode={mode} />
           <small>
             <Ruby text={say(SETTINGS.difficultyNote)} mode={mode} />

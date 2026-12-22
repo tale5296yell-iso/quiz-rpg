@@ -251,6 +251,7 @@ export const OUTCOME = {
   memberLevelUp: t('label', '<monster> Lv<level>に アップ！'),
   /** 2匹以上が同時に上がったときの見出し（顔を横に並べる） */
   levelUpMany: t('label', 'レベル アップ！'),
+  bossLevelUp: t('label', 'Lvアップ！'),
   /** 顔の下の一言：スキルが進化した（N12。短く） */
   evolvedShort: t('label', 'スキル {強|つよ}く！'),
   /** Lv25 で スキルが 進化した（N12。M20 で Lv10 → 25、いその決定） */
@@ -358,6 +359,7 @@ export const DEFEAT = {
   restart: t('wide', 'ステージの {初|はじ}めから'),
   exit: t('wide', 'エリアを {出|で}る'),
   recommended: t('label', 'おすすめ'),
+  retryPower: t('label', 'ボスに {勝|か}つまで {攻撃|こうげき} ×<rate>'),
   suggestRelaxed: t('bubble', '{難|むずか}しさを「のんびり」に してみる？'),
   toRelaxed: t('wide', 'のんびりに する'),
   relaxedDone: t('label', '「のんびり」に したよ'),
@@ -365,6 +367,10 @@ export const DEFEAT = {
 
 export const SETTINGS = {
   heading: t('label', 'メニュー'),
+  battleSpeed: t('label', '{戦闘|せんとう}の {速|はや}さ'),
+  battleSpeedNote: t('label', '{次|つぎ}の {攻撃|こうげき}から'),
+  standardBattle: t('half', '{標準|ひょうじゅん}'),
+  fastBattle: t('half', '{高速|こうそく}'),
   difficulty: t('label', '{難|むずか}しさ'),
   difficultyNote: t('label', '{次|つぎ}の {戦|たたか}いから {変|か}わるよ'),
   display: t('label', '{文字|もじ}の {表示|ひょうじ}'),

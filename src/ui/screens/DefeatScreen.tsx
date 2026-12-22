@@ -36,6 +36,7 @@ export function DefeatScreen({ state, save, ctx, dispatch, guard }: PlayProps) {
   const training = view.stageIndex === null
   const exit = guard(() => sendGame(dispatch, save, [{ type: 'exit' }]))
   const recommend = view.isBoss && view.advice.recommendRetry
+  const showRetryNote = recommend || view.retryRate !== null
   const growth = growthRows(view, mode, {
     exp: view.exp,
     spells: true,
@@ -95,10 +96,19 @@ export function DefeatScreen({ state, save, ctx, dispatch, guard }: PlayProps) {
         </RewardCard>
         {view.isBoss ? (
           <>
-            <div className={recommend ? 'flex flex-col gap-1' : ''}>
-              {recommend ? (
+            <div className={showRetryNote ? 'flex flex-col gap-1' : ''}>
+              {showRetryNote ? (
                 <p className="msg-em px-2 font-bold">
-                  👍 <Ruby text={say(DEFEAT.recommended)} mode={mode} />
+                  {recommend ? (
+                    <>
+                      👍 <Ruby text={say(DEFEAT.recommended)} mode={mode} />
+                    </>
+                  ) : null}
+                  {view.retryRate === null ? null : (
+                    <span className="retry-preview ruby-lines">
+                      <Ruby text={say(DEFEAT.retryPower, { rate: view.retryRate })} mode={mode} />
+                    </span>
+                  )}
                 </p>
               ) : null}
               <CmdButton

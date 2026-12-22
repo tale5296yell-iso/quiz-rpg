@@ -112,10 +112,14 @@
   animation: monster-appear 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) both;
 }
 .monster-art[data-pose="hit"] .monster-art-frame {
-  animation: monster-hit 0.45s;
+  animation: monster-hit 0.29s;
 }
 .monster-art[data-pose="hit"] .monster-art-flash {
-  animation: monster-flash 0.45s;
+  animation: monster-contact 0.12s ease-out;
+}
+:where(.mon-heavy-hit) .monster-art[data-pose="hit"] .monster-art-frame {
+  animation-duration: 0.37s;
+  --recoil: 1.5;
 }
 /* 相手の攻撃：0.25 秒の間をおいて前に出る（M9 の D6）。ボスは腕を振る */
 .monster-art[data-pose="lunge"] .monster-art-frame {
@@ -187,14 +191,22 @@
 }
 
 @keyframes monster-hit {
-  20% {
-    transform: translateX(-8px);
+  19% {
+    transform: translate(calc(-6px * var(--recoil, 1)), -3px) rotate(-3deg) scale(1.04, 0.955);
   }
-  40% {
-    transform: translateX(7px);
+  45% {
+    transform: translateX(calc(4px * var(--recoil, 1))) rotate(1.6deg) scale(0.986, 1.02);
   }
-  60% {
-    transform: translateX(-4px);
+  70% {
+    transform: translateX(-2px) rotate(-0.6deg);
+  }
+}
+@keyframes monster-contact {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 0;
   }
 }
 
@@ -261,7 +273,7 @@
   .monster-art-pic,
   .monster-art[data-calm] .monster-art-pic,
   .monster-art-pic img,
-  .monster-art-flash,
+  .monster-art[data-pose] .monster-art-flash,
   .monster-art[data-pose] .monster-art-frame,
   .monster-art[data-pose] .monster-art-pic img {
     animation: none;

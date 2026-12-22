@@ -1,0 +1,125 @@
+/* 攻撃倍率の伸び。スキルや経験値と見分けられるよう、剣と金色の数字を並べる。 */
+.cp-attack,
+.atk-growth {
+  color: #ffda90;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.atk-growth {
+  display: block;
+}
+.atk-compact {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 13px;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.atk-compact svg {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  flex: none;
+}
+.atk-compact b {
+  font-weight: 800;
+}
+.clr-party .atk-compact,
+.clr-lvmany .atk-compact,
+.bc-grow .atk-compact {
+  margin-block: 2px;
+}
+.mhead-name small {
+  white-space: nowrap;
+}
+
+/* とどめでレベルが上がるときは顔と行間を少し縮め、倍率を入れてもクイズ欄を押し上げない。 */
+.next-card:has(.nc-gain-up) {
+  gap: 2px;
+}
+.nc-gains:has(.nc-gain-up) .nc-gain {
+  gap: 1px;
+}
+.nc-gains:has(.nc-gain-up) :is(.nc-face-pic, .nc-shard-pic) {
+  width: 44px;
+  height: 44px;
+}
+@media (max-height: 700px) {
+  .next-card:has(.nc-gain-up) {
+    padding-block: 4px;
+    gap: 1px;
+  }
+  .nc-gains:has(.nc-gain-up) :is(.nc-face-pic, .nc-shard-pic) {
+    width: 32px;
+    height: 32px;
+  }
+}
+@media (max-width: 359px) {
+  .nc-gains {
+    gap: 5px;
+  }
+  .nc-gain {
+    min-width: 56px;
+  }
+}
+
+/* ボス再挑戦の補正はスキルと重ならない位置に。再開時にも常に見える。 */
+.retry-rate.chip {
+  position: absolute;
+  bottom: calc(100% + 2px);
+  right: 2px;
+  gap: 4px;
+  padding: 1px 8px;
+  font-size: 13px;
+  color: #ffe7a5;
+  background: linear-gradient(180deg, #673a29, #281d25);
+  border: 1px solid #eebb62;
+  box-shadow: 0 2px 6px #0008;
+  pointer-events: none;
+}
+/* ぬしの足元に操作の案内が出ている間は、同じ場所を案内に譲る。 */
+.battle:has(.mon-stage-boss + .scene-tip) .retry-rate {
+  visibility: hidden;
+}
+.retry-start {
+  display: block;
+  color: #baffd2;
+}
+.retry-preview {
+  display: inline-block;
+  margin-inline-start: 8px;
+  font-size: 14px;
+  color: #ffda90;
+}
+
+/* まとめは3匹分の顔と倍率を必ず横一列に。小さい画面でも右端の子だけ下に隠れないようにする。 */
+.msg-result:has(+ .msg-xp-lv) {
+  flex-flow: row wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2px 8px;
+  margin-block: 0 4px;
+  padding-bottom: 4px;
+}
+.msg-xp.msg-xp-many {
+  gap: 0 6px;
+  justify-content: space-evenly;
+}
+.msg-xp-many > .ruby-lines {
+  flex-basis: 100%;
+  text-align: center;
+}
+.msg-xp-up {
+  line-height: 1.4;
+}
+
+/* ぬしの報酬は3枚の札。小さい画面で長い名前が隣の札に食い込まないように折り返す。 */
+.bc-member {
+  grid-template-columns: minmax(0, 1fr);
+}
+.bc-name {
+  text-align: center;
+  white-space: normal;
+}

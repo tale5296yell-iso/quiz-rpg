@@ -17,7 +17,7 @@ import type {
 import type { Area, Mission, Monster } from '../data/schema.ts'
 import { at } from './array.ts'
 import type { GameContext } from './context.ts'
-import { attackKindOf, grownOonigiwai, partyAttack } from './damage.ts'
+import { attackForTurn, attackKindOf, grownOonigiwai } from './damage.ts'
 import {
   damageRange,
   enemyStats,
@@ -810,19 +810,13 @@ function answer(c: BattleCtx, choice: string): Outcome | null {
     const resisted = question.genre === c.monster.favorite
     const prepared = c.battle.prepared
     // 仲間は1匹ずつ攻撃する（M19 の N17）
-    const attack = partyAttack(
-      {
-        stars: question.stars,
-        weakness,
-        resisted,
-        prepared,
-        attackers: activeMembers(c.run.members).map((m) => ({
-          id: m.id,
-          favorite: c.ctx.index.monsterById.get(m.id)?.favorite === question.genre,
-        })),
-      },
-      c.ctx.balance,
-    )
+    const calculate = attackForTurn(c.save, c.ctx)
+    const attack = calculate({
+      genre: question.genre,
+      stars: question.stars,
+      weakness,
+      resisted,
+    })
     const damage = attack.total
     const favorite = attack.hits.some((h) => h.favorite)
     const enemyHp = Math.max(0, c.battle.enemyHp - damage)
@@ -892,7 +886,8 @@ function answer(c: BattleCtx, choice: string): Outcome | null {
             phase: 'result',
             current: answeredCurrent,
             enemyHp,
-            damageDealt: c.battle.damageDealt + damage,
+            // 攻撃イベントには全員の合計、累積には実際に削ったHPだけを残す
+            damageDealt: c.battle.damageDealt + Math.min(damage, c.battle.enemyHp),
             weaknessHit: c.battle.weaknessHit || weakness,
             prepared: preparedAfter,
             shardsGained: c.battle.shardsGained + perCorrect,
@@ -1512,13 +1507,16 @@ function lose(c: BattleCtx): Outcome {
             },
           },
         }
-  const battle: BattleState = { ...c.battle, phase: 'lost' }
+  // v9 の全滅直後に移行したときだけ、旧HP割合で確定済みの量（0も有効）を一度使う。
+  const { legacyDefeatExp, ...beforeLoss } = c.battle
+  const battle: BattleState = { ...beforeLoss, phase: 'lost' }
   const amount = c.battle.isBoss
-    ? floorByRate(
+    ? (legacyDefeatExp ??
+      floorByRate(
         c.monster.exp * c.battle.damageDealt,
         c.ctx.balance.bossDefeatExpRate,
         enemyStats(c.monster, c.battle.difficulty, c.ctx.balance).hp,
-      )
+      ))
     : 0
   const gained = gainExp(withStreak, c.run, amount, 'bossDefeat', false, c.ctx)
   return {

@@ -71,6 +71,13 @@ describe('楽器とつながり', () => {
     expect(NEXT_TRACKS.volcano).toEqual(['battle', 'boss'])
   })
 
+  it('海の底の神殿は地図で準備し、戦闘は共通曲に戻る', () => {
+    expect(AREA_TRACKS.seatemple).toBe('seatemple')
+    expect(NEXT_TRACKS.map).toContain('seatemple')
+    expect(loopSeconds(TRACKS.seatemple)).toBeLessThanOrEqual(40)
+    expect(NEXT_TRACKS.seatemple).toEqual(['battle', 'boss'])
+  })
+
   it('楽器の数値が正しい範囲', () => {
     for (const inst of Object.values(INSTRUMENTS)) {
       expect(inst.attack).toBeGreaterThan(0)

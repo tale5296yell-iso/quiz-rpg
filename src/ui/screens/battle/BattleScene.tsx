@@ -239,7 +239,14 @@ export function BattleScene({
         />
       </div>
 
-      {strike && <EnemyAttack key={cueIndex} baseId={view.monster.baseId} {...strike} />}
+      {strike && (
+        <EnemyAttack
+          key={cueIndex}
+          baseId={view.monster.baseId}
+          timeScale={cue?.enemyScale ?? 1}
+          {...strike}
+        />
+      )}
 
       {tip !== null ? (
         <div className="scene-tip">

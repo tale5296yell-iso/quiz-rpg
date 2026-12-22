@@ -48,30 +48,33 @@ describe('とどめまでの表示量', () => {
     expect(source).toEqual(event(hits, hp))
   })
 
-  it('標準は数字とHPを一撃ずつ送り、高速にしても各自の攻撃量と合計は同じ', () => {
+  it('標準は数字とHPを一撃ずつ送り、倍速にしても各自の攻撃量と合計は同じ', () => {
     const e = event([4, 7, 10], 100)
     const standard = attackSequence(e, 100, ctx)
     const fast = attackSequence(e, 100, ctx, true)
-    expect(standard?.hits.map((h) => h.impactMs)).toEqual([340, 860, 1380])
-    expect(standard?.durationMs).toBe(2430)
-    expect(standard?.totalMs).toBe(1770)
+    expect(standard?.hits.map((h) => h.impactMs)).toEqual([408, 1032, 1656])
+    expect(standard?.durationMs).toBe(2916)
+    expect(standard?.totalMs).toBe(2124)
     expect(standard?.hits.map((h) => h.enemyHp)).toEqual(fast?.hits.map((h) => h.enemyHp))
     expect(standard?.total).toBe(fast?.total)
+    expect(fast?.durationMs).toBe((standard?.durationMs ?? 0) / 2)
+    expect(fast?.totalMs).toBe((standard?.totalMs ?? 0) / 2)
+    expect(fast?.hits.map((h) => h.impactMs)).toEqual(standard?.hits.map((h) => h.impactMs / 2))
   })
 
   it('ため技の着弾・数字の表示時間と早めのとどめ', () => {
     const durations = [1, 5, 10].map((hp) => {
       const standard = attackSequence({ ...event([4, 4, 3], hp), kind: 'double' }, hp, ctx)
       expect(standard?.hits.map((h) => h.impactMs)).toEqual(
-        [470, 1090, 1710].slice(0, standard?.hits.length),
+        [564, 1308, 2052].slice(0, standard?.hits.length),
       )
-      expect(standard?.totalMs).toBe((standard?.hits.at(-1)?.impactMs ?? 0) + 390)
-      expect(standard?.durationMs).toBe(hp === 1 ? 1480 : hp === 5 ? 2280 : 2900)
+      expect(standard?.totalMs).toBe((standard?.hits.at(-1)?.impactMs ?? 0) + 468)
+      expect(standard?.durationMs).toBe(hp === 1 ? 1776 : hp === 5 ? 2736 : 3480)
       const seq = attackSequence({ ...event([4, 4, 3], hp), kind: 'double' }, hp, ctx, true)
-      expect(seq?.hits.map((h) => h.impactMs)).toEqual([350, 690, 1040].slice(0, seq?.hits.length))
+      expect(seq?.hits.map((h) => h.impactMs)).toEqual([282, 654, 1026].slice(0, seq?.hits.length))
       return seq?.durationMs
     })
-    expect(durations).toEqual([1200, 1600, 1950])
+    expect(durations).toEqual([888, 1368, 1740])
   })
 })
 
@@ -93,12 +96,12 @@ describe.each([false, true])('連撃と予告の再生（減動 %s）', (reduced
   it('1つの攻撃の中で着弾ごとにHPを更新する。余韻の間も最後のHPを維持する', () => {
     const cues = [attack]
     let state = startPlayback('k', 0)
-    expect(turnDurationMs(cues, { reduced, skip: false })).toBe(1550)
+    expect(turnDurationMs(cues, { reduced, skip: false })).toBe(1458)
     expect(cueAt(cues, 0, state.landed)?.enemyHp).toBe(100)
     for (const [ms, hp] of [
-      [210, 96],
-      [480, 89],
-      [770, 79],
+      [204, 96],
+      [516, 89],
+      [828, 79],
     ] as const) {
       expect(nextTickMs(state, attack, reduced)).toBe(ms)
       state = advancePlayback(state, cues, tick(ms)).state
@@ -107,8 +110,8 @@ describe.each([false, true])('連撃と予告の再生（減動 %s）', (reduced
       expect(cueAt(cues, 0, state.landed)?.enemyHp).toBe(hp)
       expect(cueAt(cues, 0, state.landed)?.attack).toBe(attack.attack)
     }
-    expect(nextTickMs(state, attack, reduced)).toBe(1550)
-    const end = advancePlayback(state, cues, tick(1550))
+    expect(nextTickMs(state, attack, reduced)).toBe(1458)
+    const end = advancePlayback(state, cues, tick(1458))
     expect(end.done).toBe(true)
     expect(cueAt(cues, 0, end.state.landed)?.enemyHp).toBe(79)
   })
@@ -143,11 +146,11 @@ describe.each([false, true])('連撃と予告の再生（減動 %s）', (reduced
     const cues: Cue[] = [{ ...weak, kind: 'correct', attack: undefined }, weak]
     const start = advancePlayback(startPlayback('k', 0), cues, tick(500)).state
     expect(canSkip(start, cues, 501)).toBe(false)
-    const afterTwo = advancePlayback(start, cues, tick(980)).state
+    const afterTwo = advancePlayback(start, cues, tick(1064)).state
     expect(afterTwo.landed).toBe(2)
     expect(advancePlayback(afterTwo, cues, tap(1099)).state).toBe(afterTwo)
     expect(advancePlayback(afterTwo, cues, tap(1100)).done).toBe(true)
-    expect(turnDurationMs([weak], { reduced, skip: false })).toBe(1650)
+    expect(turnDurationMs([weak], { reduced, skip: false })).toBe(1572)
     expect(turnDurationMs([weak], { reduced, skip: true })).toBe(600)
   })
 })

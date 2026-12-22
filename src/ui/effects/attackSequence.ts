@@ -30,23 +30,21 @@ export type AttackSequence = {
 
 // 仲間は最大3匹。1匹・2匹で終わったら、その匹数のぶんだけ時間を取る。
 // 減動の設定でも数字を読める長さを保つ。技名・弱点を初めて知る知らせは別に読ませる。
-// 標準では一撃の輪郭が消えるころに次の技が届く。高速は従来の間隔。
+// 標準では一撃の輪郭が消えるころに次の技が届く。倍速は全ての打点と余韻を同じ比率で縮める。
 // 最後の一撃と合計のあいだにも間を取り、最後の1匹の数字を読めるようにする。
-const STANDARD = {
+const TIMING = {
   normal: { impacts: [340, 860, 1380], durations: [1200, 1900, 2430] },
   weakness: { impacts: [380, 940, 1500], durations: [1300, 2060, 2620] },
   prepared: { impacts: [470, 1090, 1710], durations: [1480, 2280, 2900] },
   totalDelay: 390,
 }
-const FAST = {
-  normal: { impacts: [210, 480, 770], durations: [900, 1250, 1550] },
-  weakness: { impacts: [210, 480, 770], durations: [900, 1350, 1650] },
-  prepared: { impacts: [350, 690, 1040], durations: [1200, 1600, 1950] },
-  totalDelay: 210,
+// 仲間と敵の攻撃だけを従来より2割長く見せる。倍速は新しい標準のちょうど半分。
+export function attackTime(ms: number, fast = false): number {
+  return Math.round(ms * (fast ? 0.6 : 1.2))
 }
 
 export function flightMs(attack: AttackSequence): number {
-  return attack.fast ? 200 : 320
+  return attackTime(320, attack.fast)
 }
 
 export function attackSequence(
@@ -55,9 +53,8 @@ export function attackSequence(
   ctx: GameContext,
   fast = false,
 ): AttackSequence | null {
-  const pace = fast ? FAST : STANDARD
   const timing =
-    event.kind !== 'normal' ? pace.prepared : event.weakness ? pace.weakness : pace.normal
+    event.kind !== 'normal' ? TIMING.prepared : event.weakness ? TIMING.weakness : TIMING.normal
   const hits: AttackHit[] = []
   let enemyHp = initialHp
   let total = 0
@@ -70,7 +67,7 @@ export function attackSequence(
       attackStyle: ctx.index.monsterById.get(hit.by)?.attackStyle ?? 'strike',
       favorite: hit.favorite,
       amount: hit.damage,
-      impactMs: at(timing.impacts, hits.length),
+      impactMs: attackTime(at(timing.impacts, hits.length), fast),
       enemyHp,
     })
   }
@@ -82,7 +79,7 @@ export function attackSequence(
     total,
     weakness: event.weakness,
     fast,
-    totalMs: last.impactMs + pace.totalDelay,
-    durationMs: at(timing.durations, hits.length - 1),
+    totalMs: last.impactMs + attackTime(TIMING.totalDelay, fast),
+    durationMs: attackTime(at(timing.durations, hits.length - 1), fast),
   }
 }

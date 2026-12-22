@@ -604,8 +604,8 @@
 }
 .msg-result-row + .msg-xp {
   margin-top: 2px;
-  /* 問題の解説は少し小さく、行を詰める（長い解説でも窓に収まるように。いその指摘 2026-12-11） */
-  font-size: 13.5px;
+  /* 勝利、次へ、次のジャンル選びで同じ大きさの解説を使う。 */
+  font-size: 15.5px;
   line-height: 1.65;
 }
 .msg-result-row + .msg-xp svg {

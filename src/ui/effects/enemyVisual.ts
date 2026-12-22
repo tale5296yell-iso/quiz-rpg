@@ -1,5 +1,8 @@
 import type { Cue } from './timeline.ts'
 
+/** 敵の技の描画時刻。再生時には絵と音の両方に enemyScale を掛ける。 */
+export const ENEMY_HIT_MS = 250
+
 // 敵の通常攻撃・ためた攻撃の見た目。仲間になったときの attackStyle や、ぬしの全体技とは分ける。
 export type EnemyStyle =
   | 'punch'

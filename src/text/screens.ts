@@ -258,7 +258,7 @@ export const OUTCOME = {
   levelUpMany: t('label', 'レベル アップ！'),
   bossLevelUp: t('label', 'Lvアップ！'),
   /** 顔の下の一言：スキルが進化した（N12。短く） */
-  evolvedShort: t('label', 'スキル {強|つよ}く！'),
+  evolvedShort: t('label', 'スキル{進化|しんか}！'),
   /** Lv25 で スキルが 進化した（N12。M20 で Lv10 → 25、いその決定） */
   evolved: t('label', 'スキルが {強|つよ}く なった！'),
   /** 進化した名前（K9）：「スキルが またすぐ 2倍に なった！」 */
@@ -372,10 +372,10 @@ export const DEFEAT = {
 
 export const SETTINGS = {
   heading: t('label', 'メニュー'),
-  battleSpeed: t('label', '{戦闘|せんとう}の {速|はや}さ'),
-  battleSpeedNote: t('label', '{次|つぎ}の {攻撃|こうげき}から'),
+  battleSpeed: t('label', '{攻撃|こうげき}の {速|はや}さ'),
+  battleSpeedNote: t('label', '{仲間|なかま}と {敵|てき}の {演出|えんしゅつ}だけ'),
   standardBattle: t('half', '{標準|ひょうじゅん}'),
-  fastBattle: t('half', '{高速|こうそく}'),
+  fastBattle: t('half', '2{倍速|ばいそく}'),
   difficulty: t('label', '{難|むずか}しさ'),
   difficultyNote: t('label', '{次|つぎ}の {戦|たたか}いから {変|か}わるよ'),
   display: t('label', '{文字|もじ}の {表示|ひょうじ}'),
@@ -547,13 +547,13 @@ export const COMPANIONS = {
   count: t('label', '<n>{匹|ひき}'),
   maxHp: t('label', '{最大|さいだい}HP <n>'),
   /** スキルの欄：何回 正解するたびに使えるか（いその指摘 2026-12-12） */
-  skillEvery: t('label', '{準備|じゅんび}に {正解|せいかい} <n>{回分|かいぶん}'),
+  skillEvery: t('label', '{正解|せいかい} <n>{回分|かいぶん}で たまる'),
   bondHead: t('label', '{仲良|なかよ}し'),
   bondMax: t('label', '{仲良|なかよ}し ★3！'),
   /** 仲よしの欄（いその指摘で作り直した 2026-12-12）：何か・段ごとに何が強くなるか */
   bondAbout: t(
     'bubble',
-    '{笛|ふえ}で {同|おな}じ {子|こ}が {来|く}るたびに {仲良|なかよ}しが {深|ふか}まるよ',
+    '{笛|ふえ}で {同|おな}じ {子|こ}が {来|く}るたびに もっと {仲良|なかよ}しに なるよ',
   ),
   bondJoined: t('bubble', '{仲間|なかま}に なった'),
   bondCooldown: t(
@@ -561,8 +561,8 @@ export const COMPANIONS = {
     'スキルが たまるまでの {正解|せいかい}が <from>{回|かい} → <to>{回|かい}',
   ),
   bondMaxHp: t('bubble', '{最大|さいだい}HP ＋<n>%'),
-  bondShards: t('bubble', 'かけら{集|あつ}めの かけら ＋<n>'),
-  bondExpRate: t('bubble', '{経験|けいけん}アップの {倍率|ばいりつ} ＋<n>'),
+  bondShards: t('bubble', 'もらえる {星|ほし}の かけらが <n>{個|こ} {増|ふ}える'),
+  bondExpRate: t('bubble', '{経験値|けいけんち}の {倍率|ばいりつ}が <n> {上|あ}がる'),
   /** ★3（金のふちは やめた。選んだ印と見分けにくく、ごほうび感もないため。いその指摘 2026-12-12） */
   bondStar3: t('bubble', '{最大|さいだい}HP ＋<n>%'),
   /** 届いた段の札（いその選択 2026-12-12：「〇 達成」） */

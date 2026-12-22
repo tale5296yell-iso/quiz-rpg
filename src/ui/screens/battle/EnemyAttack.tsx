@@ -3,9 +3,9 @@ import { useLayoutEffect, useRef } from 'react'
 import { ENEMY_FX_MS, paintEnemyAttack } from '../../effects/enemyPaint.ts'
 import { enemyVisual } from '../../effects/enemyVisual.ts'
 
-type Props = { baseId: string; target: string; strong: boolean }
+type Props = { baseId: string; target: string; strong: boolean; timeScale: number }
 
-export function EnemyAttack({ baseId, target, strong }: Props) {
+export function EnemyAttack({ baseId, target, strong, timeScale }: Props) {
   const node = useRef<HTMLCanvasElement>(null)
   useLayoutEffect(() => {
     const canvas = node.current
@@ -55,7 +55,7 @@ export function EnemyAttack({ baseId, target, strong }: Props) {
       c.resetTransform()
       c.clearRect(0, 0, canvas.width, canvas.height)
       c.restore()
-      const elapsed = performance.now() - start
+      const elapsed = (performance.now() - start) / timeScale
       if (elapsed >= ENEMY_FX_MS || reduced.matches) {
         observer.disconnect()
         return
@@ -69,7 +69,7 @@ export function EnemyAttack({ baseId, target, strong }: Props) {
       delete canvas.dataset.ready
       cancelAnimationFrame(frame)
     }
-  }, [baseId, target, strong])
+  }, [baseId, target, strong, timeScale])
   return (
     <div aria-hidden="true">
       <canvas ref={node} className="bfx-enemy" />

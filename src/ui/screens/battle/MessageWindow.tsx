@@ -262,6 +262,7 @@ function Body({
           text={cue.text}
           mode={mode}
           startedAt={cueStartedAt ?? undefined}
+          timeScale={cue.enemyScale}
           revealed={revealed}
         />
       </p>

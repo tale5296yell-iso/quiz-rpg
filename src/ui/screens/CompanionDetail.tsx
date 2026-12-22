@@ -121,6 +121,11 @@ export function CompanionDetail({
               <small className="ruby-lines">
                 <Ruby text={card.skillNote} mode={mode} />
               </small>
+              {card.skillRule ? (
+                <small className="ruby-lines skill-rule">
+                  <Ruby text={card.skillRule} mode={mode} />
+                </small>
+              ) : null}
             </div>
             {/* 何回 正解するたびに使えるか（たまり具合ではないので、戦闘の窓のような粒は出さない。いその指摘） */}
             {card.skillEvery !== null ? (

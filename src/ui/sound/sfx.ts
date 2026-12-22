@@ -4,6 +4,7 @@
 
 import type { Save } from '../../data/saveSchema.ts'
 import { attackVisual } from '../effects/attackVisual.ts'
+import { ENEMY_HIT_MS } from '../effects/enemyVisual.ts'
 import type { Cue } from '../effects/timeline.ts'
 
 export type SfxId =
@@ -183,8 +184,6 @@ export const SFX: Readonly<Record<SfxId, readonly Tone[]>> = {
 
 export type SfxPlay = { readonly id: SfxId; readonly delayMs: number }
 
-/** 相手の攻撃の音を、敵が前に出るまで遅らせる（演出の 0.25 秒の間。M9 の D6） */
-export const ENEMY_ATTACK_SFX_DELAY_MS = 250
 /** レベルアップの音を、勝利の音の後に鳴らす */
 export const LEVEL_UP_SFX_DELAY_MS = 650
 /** ぬしに勝ったファンファーレ：白い光が引いて「勝った！」の字が出るのに合わせる（theme/bossWin.css） */
@@ -221,10 +220,8 @@ export function cueSfx(cue: Cue): SfxPlay | null {
     case 'enemyCharge':
     case 'sweepWarning':
       return play('boss')
-    case 'enemyStrong':
-      return play('hit', ENEMY_ATTACK_SFX_DELAY_MS)
     case 'shieldBlock':
-      return play('weakness', ENEMY_ATTACK_SFX_DELAY_MS)
+      return play('weakness', ENEMY_HIT_MS)
     case 'attack':
     case 'attackNext':
       return play(attackVisual(cue))
@@ -232,8 +229,9 @@ export function cueSfx(cue: Cue): SfxPlay | null {
     case 'endured':
       return play('weakness')
     case 'enemyAttack':
+    case 'enemyStrong':
     case 'sweep':
-      return play('hit', ENEMY_ATTACK_SFX_DELAY_MS)
+      return play('hit', ENEMY_HIT_MS * (cue.enemyScale ?? 1))
     case 'tutorialGiveUp':
       return play('weakness')
     case 'encounter':

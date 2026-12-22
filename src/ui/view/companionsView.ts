@@ -15,7 +15,7 @@ import {
 } from '../../game/party.ts'
 import { nextLevelExp } from '../../game/progression.ts'
 import { areaMonsterIds, areaRareIds } from '../../game/stages.ts'
-import { skillNameOf, skillNoteOf } from '../../text/allyArts.ts'
+import { skillNameOf, skillNoteOf, skillRuleOf } from '../../text/allyArts.ts'
 import { levelAttackRate } from './attackView.ts'
 
 export type CompanionCard = {
@@ -34,6 +34,7 @@ export type CompanionCard = {
   readonly tier: number
   readonly skillName: string
   readonly skillNote: string
+  readonly skillRule: string | null
   /** スキルが使えるまでの正解の数（仲よし・進化で短くなった後の値。連れているだけで効く子は null） */
   readonly skillEvery: number | null
   /** つれていく顔ぶれに入っている */
@@ -137,6 +138,7 @@ export function companionsView(save: Save, ctx: GameContext): CompanionsView {
           tier: info.tier,
           skillName: skillNameOf(info),
           skillNote: skillNoteOf(info, ctx.balance),
+          skillRule: skillRuleOf(info, ctx.balance),
           skillEvery: isPassiveSkill(info.monster.skill) ? null : info.cooldown,
           inParty: save.progress.party.includes(c.id),
           // 仲よしで増えた分（ランクの上乗せは含めない。M24 の D3）

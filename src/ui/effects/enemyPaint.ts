@@ -1,12 +1,10 @@
 // 座標の原点は仲間の札の上端。上が負。弾の到着を画面の赤い縁が出る250msにそろえる。
-import type { EnemyStyle } from './enemyVisual.ts'
-
+import { type EnemyStyle, ENEMY_HIT_MS as hitMs } from './enemyVisual.ts'
 import { enemyWater } from './waterPaint.ts'
 
 type Brush = CanvasRenderingContext2D
 type Point = { x: number; y: number }
 const { cos, sin, PI } = Math
-const hitMs = 250
 export const ENEMY_FX_MS = 560
 const color: Record<EnemyStyle, string> = {
   punch: '#ffb33d',

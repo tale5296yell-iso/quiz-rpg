@@ -14,12 +14,19 @@ export type TypeTextProps = {
   readonly text: string
   readonly mode: DisplayMode
   readonly startedAt?: number
+  readonly timeScale?: number
   readonly revealed?: boolean
 }
 
 const startAt = (ms: number) => ({ '--at': `${Math.round(ms)}ms` }) as CSSProperties
 
-export function TypeText({ text, mode, startedAt, revealed = false }: TypeTextProps) {
+export function TypeText({
+  text,
+  mode,
+  startedAt,
+  timeScale = 1,
+  revealed = false,
+}: TypeTextProps) {
   const reduced = useReducedMotion()
   /** 描き始めたときに、もう過ぎていた時間（先の時刻を渡されたら負。その時刻まで待って出す） */
   const [passed] = useState(() => (startedAt === undefined ? 0 : performance.now() - startedAt))
@@ -36,14 +43,14 @@ export function TypeText({ text, mode, startedAt, revealed = false }: TypeTextPr
           // biome-ignore lint/suspicious/noArrayIndexKey: 同じ位置の字は いつも同じ
           key={`${key}-${c}`}
           className="type-ch"
-          style={startAt(unit.at + (unit.ms * c) / chars.length - passed)}
+          style={startAt((unit.at + (unit.ms * c) / chars.length) * timeScale - passed)}
         >
           {ch}
         </span>
       ))
     }
     return (
-      <ruby key={key} className="type-ch" style={startAt(unit.at - passed)}>
+      <ruby key={key} className="type-ch" style={startAt(unit.at * timeScale - passed)}>
         {unit.text}
         <rp>(</rp>
         <rt>{unit.ruby}</rt>

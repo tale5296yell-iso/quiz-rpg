@@ -38,7 +38,10 @@ export const BATTLE = {
   shieldBlock: t('bubble', '{守|まも}りの{盾|たて}が {防|ふせ}いだ！'),
   shieldCast: t('bubble', '{守|まも}りの{盾|たて}！ {次|つぎ}の {攻撃|こうげき}を {防|ふせ}ぐ'),
   yobinaoshi: t('bubble', '{呼|よ}び{直|なお}し！ ジャンルが {変|か}わった'),
-  heal: t('bubble', '{癒|いや}し！ {仲間|なかま}の HPが <hp> {回復|かいふく}'),
+  heal: t(
+    'bubble',
+    '{癒|いや}し！ {仲間|なかま}の HPが {合計|ごうけい}で <hp> {回復|かいふく}した',
+  ),
   futatsukeshi: t('bubble', '{二|ふた}つ{消|け}し！ {間違|まちが}いを 2つ {消|け}した'),
   betsunomichi: t('bubble', '{別|べつ}の{道|みち}！ {別|べつ}の {問題|もんだい}に {替|か}えた'),
   /** 勝ちの見出し（「まいった」は分かりにくかった。いその選択 2026-12-12：「勝った」。物語の決まりで「倒した」は使わない） */
@@ -77,14 +80,17 @@ export const BATTLE = {
   /** 仲間の スキル（M19 の D7・D11）。<name> は仲間の名前、<skill> は スキルの名前 */
   skillUsed: t('bubble', '<name>の <skill>！'),
   preparedHit: t('bubble', '<skill>が {効|き}いた！'),
-  preparedLost: t('bubble', '<skill>は {消|き}えた…'),
+  preparedLost: t('bubble', '<skill>の {効果|こうか}が {切|き}れた…'),
   /** 答えたジャンルが、仲間の得意（＋1）／敵の得意（−1。N13） */
   favoriteHit: t('label', '{得意|とくい}！'),
   resisted: t('bubble', 'いまひとつ…'),
   favoriteRevealed: t('bubble', '{得意|とくい}は <genre>！'),
   favorite: t('label', '{得意|とくい}'),
   /** 仲間の窓の「とくい」の欄の説明（M19 の D11。いその指摘で、とくいの意味を書く） */
-  favoriteNote: t('note', '<genre>で {正解|せいかい}すると もとの {力|ちから}が 1 {増|ふ}える'),
+  favoriteNote: t(
+    'note',
+    '<genre>で {正解|せいかい}すると この {子|こ}の {力|ちから}が その {攻撃|こうげき}だけ 1 {増|ふ}える',
+  ),
   favoriteUp: t('label', '{仲間|なかま}の {得意|とくい}'),
   favoriteDown: t('label', '{敵|てき}の {得意|とくい}'),
   attackRate: t('label', '{攻撃|こうげき} ×<rate>'),
@@ -122,7 +128,7 @@ export const BATTLE = {
   skillUnavailable: t('label', '{今|いま}は ×'),
   memberFull: t('label', '{技|わざ}{満|まん}タン'),
   questionHead: t('label', '{問題|もんだい}'),
-  memberCharged: t('label', 'ため{中|ちゅう}'),
+  memberCharged: t('label', '{発動中|はつどうちゅう}'),
   /** 何回も効く ため の残り（みのりの うた・2回 ほしあげ。M23） */
   preparedLeft: t('label', 'あと <n>{回|かい}'),
   memberWaitNote: t('note', 'あと <n>{問|もん} {正解|せいかい}で {使|つか}えるよ'),
@@ -133,7 +139,7 @@ export const BATTLE = {
   skillPick: t('label', 'どの スキルに する？'),
   skillGuide: t(
     'note',
-    'スキルを {選|えら}ぶと {効果|こうか}が {出|で}るよ。{使|つか}う ときは「{使|つか}う」を {押|お}そう',
+    'スキルを {選|えら}ぶと、ここに {説明|せつめい}が {出|で}るよ。{決|き}めたら「{使|つか}う」を {押|お}そう',
   ),
   skillCount: t('label', '{使|つか}える <n>'),
   skillHeal: t('half', '{回復|かいふく}'),
@@ -142,10 +148,10 @@ export const BATTLE = {
   skillQuiz: t('half', '{問題|もんだい}'),
   skillNext: t('half', '{次|つぎ}へ'),
   skillConfirm: t('half', '{確認|かくにん}する'),
-  spellWait: t('label', 'あと <n>{回|かい}'),
+  spellWait: t('label', 'あと <n>{問|もん}'),
   /** スキルの札：使った後の待ち */
-  spellCooldown: t('label', '{使|つか}うと <n>{回|かい} {待|ま}つ'),
-  spellWaitNote: t('note', '<n>{回|かい} {答|こた}えたら {使|つか}えるよ'),
+  spellCooldown: t('label', '{次|つぎ}は <n>{問後|もんご}'),
+  spellWaitNote: t('note', 'あと <n>{問|もん} {答|こた}えたら {使|つか}えるよ'),
   use: t('half', '{使|つか}う'),
   back: t('half', '{戻|もど}る'),
   reasonNoEffect: t('label', '{今|いま}は {効|き}き{目|め}が ない'),
@@ -177,15 +183,15 @@ export const BATTLE = {
   shieldLabel: t('label', '{守|まも}りの{盾|たて}'),
   /** たてで防いだときの、ダメージの数の代わり */
   blocked: t('label', '{防|ふせ}いだ！'),
-  reasonShieldUp: t('label', 'もう {盾|たて}が ある'),
+  reasonShieldUp: t('label', '{守|まも}りの{盾|たて}が {効|き}いて いる'),
   reasonFewGenres: t('label', '{他|ほか}の ジャンルが ない'),
-  reasonHpFull: t('label', 'HPは {満|まん}タン'),
-  reasonKnown: t('label', '{弱点|じゃくてん}は もう {分|わ}かってる'),
+  reasonHpFull: t('label', '{戦|たたか}える {仲間|なかま}は HPが {満|まん}タン'),
+  reasonKnown: t('label', '{弱点|じゃくてん}も {得意|とくい}も {分|わ}かって いる'),
   reasonQuestionOnly: t('label', '{問題|もんだい}が {出|で}たら {使|つか}える'),
-  reasonUsed: t('label', 'もう {使|つか}った'),
+  reasonUsed: t('label', 'この {問題|もんだい}では もう {使|つか}った'),
   reasonNotNow: t('label', '{今|いま}は {使|つか}えない'),
   reasonSelectOnly: t('label', 'ジャンルを {選|えら}ぶ {前|まえ}に {使|つか}える'),
-  reasonPrepared: t('label', 'もう ためて いる'),
+  reasonPrepared: t('label', '{攻撃|こうげき}の {強化|きょうか}は 1つまで'),
   /** ボスの登場の帯 */
   bossWarn: t('label', 'ボスが {来|く}る！'),
   /** 結果表示の［つぎへ］の上の段：正解の強調 */

@@ -66,6 +66,7 @@ describe('火山の谷・黒岩の曲がり角の会話', () => {
     [375, 812],
     [390, 844],
     [360, 800],
+    [320, 800],
     [320, 960],
   ])('奥へ寄っても4本線とひびが見える（%i×%i）', (width, height) => {
     const b = scene.backdrop
@@ -77,7 +78,8 @@ describe('火山の谷・黒岩の曲がり角の会話', () => {
       p.left + (b.vanish[0] + (px / 742 - b.vanish[0]) * fieldDepthScale(scene.step)) * p.width
     expect(x(97)).toBeGreaterThanOrEqual(FIELD_MARGIN)
     expect(x(207)).toBeLessThan(width * 0.3)
-    expect(x(b.encounter[0] * 742)).toBeLessThanOrEqual(width - FIELD_MARGIN + 0.5)
+    // 遭遇の最大ズーム中も「！」が右側に収まる。
+    expect(x(b.encounter[0] * 742) + 55 * 1.42 * fieldDepthScale(scene.step)).toBeLessThan(width)
   })
 
   it('同じ絵を使う別のステージや別の戦闘前は構図を変えない', () => {

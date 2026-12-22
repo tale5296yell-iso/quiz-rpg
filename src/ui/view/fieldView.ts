@@ -155,9 +155,12 @@ export function placeField(
   if (landmarks === null || p.left + landmarks.mark * p.width >= FIELD_MARGIN) return p
   // 印が隠れる分だけ右へずらす。出会いの位置まで隠れるほど細い画面では両方が入るように縮める。
   const left = Math.min(0, FIELD_MARGIN - landmarks.mark * p.width)
-  if (left + landmarks.encounter * p.width <= box.width - FIELD_MARGIN) return { ...p, left }
+  // 遭遇時の「！」は中心より右に最大55px。道と奥行きの拡大を含め、右側に88px残す。
+  const right = 88
+  if (left + landmarks.encounter * p.width <= box.width - right) return { ...p, left }
   points.push([landmarks.mark, backdrop.vanish[1]], [landmarks.encounter, backdrop.encounter[1]])
-  return placeArt(box, backdrop.aspect, points, FIELD_INSETS, FIELD_MARGIN)
+  const available = { ...box, width: Math.max(1, box.width - right + FIELD_MARGIN) }
+  return placeArt(available, backdrop.aspect, points, FIELD_INSETS, FIELD_MARGIN)
 }
 
 /** 歩く文の候補の数（進み具合で順に選ぶ。乱数は使わない） */

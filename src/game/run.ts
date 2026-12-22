@@ -1,6 +1,6 @@
 import { prepareArt } from './allyAttack.ts'
 import { guardState } from './allyGuard.ts'
-import { limitedSpell, pausesOnBoost } from './allySupport.ts'
+import { limitedSpell, pausesOnBoost, TIDE_USER, tidePlan } from './allySupport.ts'
 // エリアの進行と戦闘の状態遷移（design.md 3.2・4章・8.8、M2 の 2.3、M7 の D1〜D5、M13 の D3、M19 の D2〜D9）。
 // エリアはステージ（ザコ数体のまとまり）に分かれる。ステージの頭で仲間は全快、最後のステージの奥にボス。
 // 戦うのは仲間（つれていく3匹まで）。いそ は クイズに答え、スキルで支える（M19 の N1・N3）。
@@ -1066,7 +1066,7 @@ function enemyTurn(
     if (sweep) times = active.length
     // たてで防いだ番は、かばう を減らさない
     covered = !shielded
-    coverAfter = !covered ? cover : cover.left > 1 ? { ...cover, left: cover.left - 1 } : null
+    coverAfter = cover
   } else if (sweep) {
     targets = active
   } else {
@@ -1081,6 +1081,10 @@ function enemyTurn(
         ),
       ),
     ]
+  }
+  // 全体攻撃でも1回だけ消費する。盾で防いだ番と、受け流しの待機中は残す。
+  if (coverAfter && (covered || (guard.waveWall && !shielded))) {
+    coverAfter = coverAfter.left > 1 ? { ...coverAfter, left: coverAfter.left - 1 } : null
   }
   // 全体攻撃は1匹ぶんを強める（予告があるので。いその決定 2026-12-11）
   const base = sweep ? sweepBase(raw, c.ctx.balance) : raw
@@ -1132,6 +1136,9 @@ function enemyTurn(
   if (!allFainted(members) && sweepComing(c.monster, enemyTurns, false, c.ctx.balance)) {
     events.push({ type: 'sweepWarning' })
   }
+  // 発動した子が気絶したら防御を解除し、ほかの子の技を使えるようにする。
+  if (guard.waveWall && hits.some((h) => h.fainted && h.targetId === coverAfter?.by))
+    coverAfter = null
   const afterRun: RunState = { ...run, members, rngState: rng }
   const showHealIntro = hits.some((h) =>
     shouldShowHealIntro(c, afterRun, h.targetId, h.hpAfter, attack),
@@ -1575,7 +1582,7 @@ function applySkill(c: BattleCtx, companionId: string): Outcome | null {
           m.id === companionId ? { ...m, cooldown: info.cooldown } : m,
         ),
       }
-    } else if (art.n === 'かばう' || art.n === '受け流し') {
+    } else if (art.n === 'かばう' || art.n === '受け流し' || art.n === '波の壁') {
       battle = { ...battle, cover: { by: companionId, left: art.turns } }
     }
     // 起こす、囲炉裏端は旧版と同じ。踏ん張り・雪の砦・大きな傘は skillUsers で判定。
@@ -1726,6 +1733,14 @@ function applySkill(c: BattleCtx, companionId: string): Outcome | null {
       // なおしや（M26 の D2）：いそ の スキルの残りを全部 0 に（1ステージに1回の こうたい の印は残す）
       run = { ...run, spellCooldowns: tickSpellCooldowns(run.spellCooldowns, null, c.ctx.balance) }
       break
+    case 'waveWall': {
+      const wall = skills.waveWall
+      battle = {
+        ...battle,
+        cover: { by: companionId, left: info.evolved ? wall.evolvedUses : wall.uses },
+      }
+      break
+    }
     case 'cover':
       battle = {
         ...battle,
@@ -1966,6 +1981,15 @@ function castSpell(
     }
     case 'koutai':
       return koutai(c, run, swap.out, swap.in)
+    case 'shionoaizu': {
+      const members = tidePlan(run, c.ctx)
+      if (!members) return null
+      const battle = { ...c.battle, skillUsers: [...c.battle.skillUsers, TIDE_USER] }
+      return {
+        save: { ...c.save, run: { ...run, members, battle } },
+        events: [{ type: 'spellCast', spell }],
+      }
+    }
     case 'wakeai': {
       const transfer = wakeaiTransfer(c.save, c.ctx)
       if (transfer === null) return null

@@ -212,6 +212,7 @@ export function cueSfx(cue: Cue): SfxPlay | null {
     case 'koutai':
     case 'erabiboshi':
     case 'mitooshi':
+    case 'shionoaizu':
     case 'wakeai':
     case 'revived':
     case 'shieldCast':

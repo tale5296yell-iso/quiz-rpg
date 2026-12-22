@@ -5,6 +5,8 @@
 import factoryLair from '../assets/art/backdrops/factory-lair.webp'
 import libraryLair from '../assets/art/backdrops/library-lair.webp'
 import observatoryLair from '../assets/art/backdrops/observatory-lair.webp'
+import seatempleBeach from '../assets/art/backdrops/seatemple-field-1.webp'
+import seatempleHall from '../assets/art/backdrops/seatemple-lair.webp'
 import snowLair from '../assets/art/backdrops/snow-lair.webp'
 import volcanoBridge from '../assets/art/backdrops/volcano-field-3.webp'
 import type { StoryArt, StoryView, StoryWho } from '../text/story.ts'
@@ -128,6 +130,8 @@ export const STORY_ART: Readonly<Record<StoryArt, StoryPicture>> = {
   volcanoBridge: { url: volcanoBridge, focusX: 40 },
   // 白い線は下の段の右端（横幅の約82%）。
   volcanoMarks: { url: volcanoMarks, focusX: 60 },
+  seatempleHall: { url: seatempleHall },
+  seatempleBeach: { url: seatempleBeach },
 }
 
 /** 話す人の顔（右向き。胸から上、地は透明）。窓の左上に小さく出す。いそは描かない（story.md 3章）。

@@ -1,6 +1,7 @@
 // 確定する前に、実際に早まる相手・回復する相手・入れ替わる札だけを見せる。
 // 乱数や短縮上限は戦闘処理と同じ関数を使い、表示のためには進めない。
 import type { GenreOption, RunState, Save } from '../../data/saveSchema.ts'
+import { tidePlan } from '../../game/allySupport.ts'
 import type { GameContext } from '../../game/context.ts'
 import { skillPreview } from '../../game/skills.ts'
 import { SPELL_IDS } from '../../game/types.ts'
@@ -17,6 +18,25 @@ export type SkillChange = {
 function optionText(o: GenreOption, ctx: GameContext): string {
   const name = say(GENRE_TEXT[o.genre].name)
   return o.stars === undefined || !ctx.balance.starPreview ? name : `${name} ★${o.stars}`
+}
+
+function memberChanges(run: RunState, members: RunState['members'], ctx: GameContext) {
+  const lines: SkillChange[] = []
+  for (const next of members) {
+    const before = run.members.find((member) => member.id === next.id)
+    const name = ctx.index.monsterById.get(next.id)?.name
+    if (!before || !name) continue
+    const changes = []
+    if (next.cooldown < before.cooldown)
+      changes.push(say(SKILL_BATTLE.allyChange, { from: before.cooldown, to: next.cooldown }))
+    if (next.hp > before.hp) changes.push(`HP ＋${next.hp - before.hp}`)
+    if (changes.length) lines.push({ key: next.id, from: name, to: changes.join('　') })
+  }
+  return lines
+}
+
+export function tideChanges(run: RunState, ctx: GameContext): SkillChange[] {
+  return memberChanges(run, tidePlan(run, ctx) ?? [], ctx)
 }
 
 export function skillChanges(
@@ -40,16 +60,7 @@ export function skillChanges(
         })
     }
   }
-  for (const next of preview.members ?? []) {
-    const before = run.members.find((member) => member.id === next.id)
-    const name = ctx.index.monsterById.get(next.id)?.name
-    if (!before || !name) continue
-    const changes = []
-    if (next.cooldown < before.cooldown)
-      changes.push(say(SKILL_BATTLE.allyChange, { from: before.cooldown, to: next.cooldown }))
-    if (next.hp > before.hp) changes.push(`HP ＋${next.hp - before.hp}`)
-    if (changes.length) lines.push({ key: next.id, from: name, to: changes.join('　') })
-  }
+  if (preview.members) lines.push(...memberChanges(run, preview.members, ctx))
   preview.options?.forEach((option, i) => {
     const before = run.battle?.genreOptions[i]
     if (!before) return

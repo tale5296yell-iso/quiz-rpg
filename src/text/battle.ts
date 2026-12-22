@@ -143,6 +143,7 @@ export const BATTLE = {
   ),
   skillCount: t('label', '{使|つか}える <n>'),
   skillHeal: t('half', '{回復|かいふく}'),
+  skillSupport: t('half', '{支|ささ}え'),
   skillGuard: t('half', '{守|まも}り・{交代|こうたい}'),
   skillGenre: t('half', 'ジャンル'),
   skillQuiz: t('half', '{問題|もんだい}'),
@@ -251,6 +252,13 @@ export const BOSS_SWEEP: Readonly<
   shokan: {
     warn: t('bubble', '<monster>が {大|おお}きな {本|ほん}を ばさりと {開|ひら}いた！'),
     attack: t('bubble', '<monster>の ページの {嵐|あらし}！'),
+  },
+  tamategame: {
+    warn: t(
+      'bubble',
+      '<monster>が ひれを {広|ひろ}げ、{海水|かいすい}を ぐっと {引|ひ}き{寄|よ}せた！',
+    ),
+    attack: t('bubble', '<monster>の {大波|おおなみ}！'),
   },
   gouen: {
     warn: t('bubble', '<monster>の グローブが {真|ま}っ{赤|か}に {熱|あつ}く なった！'),

@@ -97,7 +97,7 @@ export function PartyRow({
         // 知恵比べで仲間に なった瞬間：帯に ぽんと入る（M19 の D9）
         const joining = cue?.kind === 'joined'
         const ready = !fainted && m.need > 0 && wait === 0
-        const showMark = ready && !showAim && m.state === 'ready' && !playing
+        const showMark = ready && !m.wallLeft && !showAim && m.state === 'ready' && !playing
         const skillName = m.skillName
         return (
           <div

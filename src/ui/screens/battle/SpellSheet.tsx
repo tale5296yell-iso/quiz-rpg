@@ -23,13 +23,6 @@ type Props = {
   readonly onCast: (spell: SpellId) => () => void
   readonly onClose: () => void
 }
-const labels = {
-  heal: BATTLE.skillHeal,
-  guard: BATTLE.skillGuard,
-  genre: BATTLE.skillGenre,
-  quiz: BATTLE.skillQuiz,
-}
-
 export function SpellSheet({ view, mode, boss, glow, returnSpell, onCast, onClose }: Props) {
   const groups = spellGroups(view.spells)
   // 確認を取り消した時は元の技へ。初回の案内やピンチなら該当する分類だけを開き、技は選択しない。
@@ -67,7 +60,7 @@ export function SpellSheet({ view, mode, boss, glow, returnSpell, onCast, onClos
               }
             }}
           >
-            <Ruby text={say(labels[g.id])} mode={mode} />
+            <Ruby text={say(g.label)} mode={mode} />
             <small data-ready={g.ready}>
               <span aria-hidden="true">{g.ready}</span>
               <span className="sr-only">
@@ -123,6 +116,12 @@ export function SpellSheet({ view, mode, boss, glow, returnSpell, onCast, onClos
             <div className="ruby-lines">
               <Ruby text={say(SPELL_TEXT[chosen.spell].learned)} mode={mode} />
             </div>
+            {chosen.changes?.map((change) => (
+              <div className="flex justify-between" key={change.key}>
+                <Ruby text={change.from} mode={mode} />
+                <Ruby text={change.to} mode={mode} />
+              </div>
+            ))}
             <small className={chosen.castable ? 'spell-ready' : 'spell-reason'}>
               <Icon name="clock" />
               <Ruby

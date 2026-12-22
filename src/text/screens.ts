@@ -195,7 +195,6 @@ export const STAGE = {
 
 /** まだ作っていないエリアの名前（地図の入り口。art.json の spots の仮の ID。design.md 4.11 の案） */
 export const MAP_UPCOMING = {
-  seatemple: t('label', '{海|うみ}の {底|そこ}の {神殿|しんでん}'),
   toyland: t('label', 'おもちゃの {国|くに}'),
   skytemple: t('label', '{空|そら}の {神殿|しんでん}'),
   ice: t('label', '{氷|こおり}の {城塞|じょうさい}'),
@@ -408,7 +407,10 @@ export const SETTINGS = {
   export: t('wide', 'ファイルに {書|か}き{出|だ}す'),
   exported: t('bubble', 'ファイルに {書|か}き{出|だ}したよ'),
   /** 絵の出どころ（大人向けの欄。生成 AI の絵を人が描いたと偽らない。M8 の D2） */
-  artCredit: t('note', '{絵|え}は {画像|がぞう}{生成|せいせい} AI（Gemini）で {作|つく}りました'),
+  artCredit: t(
+    'note',
+    '{絵|え}は {画像|がぞう}{生成|せいせい} AI（Gemini・ChatGPT）で {作|つく}りました',
+  ),
 } as const
 
 /** 保存の知らせ（M4 の 2.6）。子ども向けの1行と、大人向けの小さい行 */

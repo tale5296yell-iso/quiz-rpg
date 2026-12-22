@@ -366,6 +366,7 @@ describe('道に立っているモンスター（onStage）', () => {
     for (const [areaId, who] of [
       ['library', 'shokan'],
       ['volcano', 'gouen'],
+      ['seatemple', 'tamategame'],
       ['observatory', null],
     ] as const) {
       const steps = sceneSteps({ kind: 'ending', areaId })
@@ -393,6 +394,21 @@ describe('道に立っているモンスター（onStage）', () => {
       if (step.kind !== 'card' && step.art === 'volcanoBridge') expect(step.view).toBe('bridgeFoot')
     }
   })
+  it('11章は神殿で砂のついた手紙を読み、翌朝は浜辺でタマテガメに見送られる', () => {
+    const steps = sceneSteps({ kind: 'ending', areaId: 'seatemple' })
+    const letter = steps.findIndex((s) => s.kind === 'letter')
+    expect(skipTo(steps, 0)).toBe(letter)
+    expect(steps[letter]).toMatchObject({
+      art: 'seatempleHall',
+      quiet: true,
+      letter: { stage: 'trembling', sandy: true },
+    })
+    const beach = steps.findIndex((s) => s.kind === 'talk' && s.art === 'seatempleBeach')
+    expect(beach).toBeGreaterThan(letter)
+    expect(steps[beach]?.sound).toBe('waves')
+    expect(onStage(steps, beach)).toBe('tamategame')
+    expect(onStage(steps, steps.length - 1)).toBeNull()
+  })
   it('7章の ぬしの前：姿を書く地の文の窓から、話すまでの窓も タクミンが立っている（M26）', () => {
     const steps = sceneSteps({ kind: 'boss', areaId: 'factory', first: true })
     const at = steps.findIndex((s) => s.kind === 'talk' && s.line.enters === 'takumin')
@@ -402,7 +418,7 @@ describe('道に立っているモンスター（onStage）', () => {
     for (let i = 0; i < at; i++) expect(onStage(steps, i), `${i}`).toBeNull()
     for (let i = at; i <= talks; i++) expect(onStage(steps, i), `${i}`).toBe('takumin')
   })
-  it('立つ印は 7章の ぬしの前と、8章の屋根の上・朝の丸屋根の中、9・10章の ぬしの前・手紙の後だけ（ほかの章の見え方は変わらない）', () => {
+  it('立つ印は 7章の ぬしの前と、8章の屋根の上・朝の丸屋根の中、9〜11章の ぬしの前・章末だけ（ほかの章の見え方は変わらない）', () => {
     const marked = Object.entries(STORY_CHAPTERS).flatMap(([id, c]) =>
       [
         ...c.entry,
@@ -424,6 +440,9 @@ describe('道に立っているモンスター（onStage）', () => {
       'library:shokan',
       'volcano:gouen',
       'volcano:gouen',
+      'seatemple:tamategame',
+      'seatemple:tamategame',
+      'seatemple:tamategame',
     ])
   })
   it('4章の ぬしの前：絵を しまう 地の文の窓に、トロピケラが 立っている', () => {
@@ -447,10 +466,12 @@ describe('手書きの字', () => {
     expect(out[1]?.words[0]?.[0]?.ruby).toBe('みず')
     expect(out.map((l) => l.sign)).toEqual([false, false, true])
   })
-  it('弱りは線の細さと乱れで見せる（strong → thin → shaky → faint）', () => {
+  it('弱りは線の細さと乱れで見せる（strong → thin → shaky → faint → trembling）', () => {
     expect(HANDS.thin.stroke).toBeLessThan(HANDS.strong.stroke)
     expect(HANDS.shaky.edge).toBeGreaterThan(HANDS.thin.edge)
     expect(HANDS.faint.edge).toBeGreaterThan(HANDS.shaky.edge * 2)
+    expect(HANDS.trembling.edge).toBeGreaterThan(HANDS.faint.edge)
+    expect(HANDS.trembling.rise).toBeGreaterThan(HANDS.faint.rise)
     expect(HANDS.strong.fading).toBe(0)
   })
   it('書体に入れる字は、ふりがなを除いて1回ずつ', () => {

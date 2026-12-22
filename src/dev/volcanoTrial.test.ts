@@ -59,3 +59,32 @@ describe('タイトルから火山の戦闘を試す', () => {
     expect(trialActions(readyState(), 'boss', 27, 'trial', 1)).toEqual([])
   })
 })
+
+describe('海の底の神殿の試遊', () => {
+  it.each(['boss', 'road', 'retry', 'entrance'] as const)('%s の新規データで再開できる', (kind) => {
+    const entrance = kind === 'entrance'
+    const next = trialActions(
+      state,
+      kind === 'entrance' ? 'boss' : kind,
+      28,
+      'new',
+      1,
+      'seatemple',
+      entrance,
+    ).reduce(appReducer, state)
+    const s = currentSave(next)
+    if (!s) throw new Error('試遊できません')
+    expect(next.players[0]).toBe(original)
+    expect(decodeSave(s, ctx)).toEqual({ ok: true, save: s, repairs: [] })
+    if (entrance) {
+      expect(s.progress.clearedAreaIds).toHaveLength(10)
+      expect(screenOf(next, false)).toBe('map')
+    } else {
+      expect(battleOf(s).monsterId).toBe(
+        kind === 'road' ? 'ryugu-seatemple' : 'tamategame-seatemple',
+      )
+      expect(retryBoostActive(s, ctx.balance)).toBe(kind === 'retry')
+      expect(screenOf(next, false)).toBe('battle')
+    }
+  })
+})

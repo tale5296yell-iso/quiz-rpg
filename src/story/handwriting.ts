@@ -39,9 +39,8 @@ const STRONG: Hand = {
   fading: 0,
 }
 /**
- * はっきり震える字（M22 の見本 prototype/v1.0/letter.html の、もとの shaky の値）。いまは faint の仮の値。
- * 9章で faint を作るときは、SHAKY との間くらいから始め、ここまでの震えは 11〜12章（読めるのは「おおきく なったな」
- * だけ）に取っておく（8章 → 9章で急に跳ねると、また狙いが見えすぎる。2026-12-17 のシナリオ役の推奨）
+ * 11章からの震える字（M22 の見本 prototype/v1.0/letter.html の、もとの shaky の値）。
+ * 浜でついた砂やにじみは、筆跡とは別に LetterPaper で重ねる。
  */
 export const TREMBLING: Hand = {
   stroke: 0.62,
@@ -87,7 +86,7 @@ const FAINT: Hand = {
   fading: 0.28,
 }
 
-/** 段階ごとの書きぶり。faint（9章から）と friend（13章から）は、そのエリアを作るときに決める（それまでは近い形） */
+/** 段階ごとの書きぶり。friend（13章から）は、そのエリアを作るときに決める（それまでは近い形） */
 export const HANDS: Readonly<Record<LetterStage, Hand>> = {
   strong: STRONG,
   thin: {
@@ -104,6 +103,7 @@ export const HANDS: Readonly<Record<LetterStage, Hand>> = {
   },
   shaky: SHAKY,
   faint: FAINT,
+  trembling: TREMBLING,
   friend: STRONG,
 }
 

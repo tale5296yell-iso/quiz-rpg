@@ -15,7 +15,7 @@ import { STORY_ZUKAN } from '../text/storyZukan.ts'
 import { Ruby } from '../ui/components/Ruby.tsx'
 import { type StoryScene, sceneId } from '../ui/view/storyView.ts'
 
-const STAGES: readonly LetterStage[] = ['strong', 'thin', 'shaky', 'faint']
+const STAGES: readonly LetterStage[] = ['strong', 'thin', 'shaky', 'faint', 'trembling']
 const pass = (fn: () => void) => () => fn()
 
 function scenesOf(ctx: GameContext): readonly { title: string; scenes: readonly StoryScene[] }[] {

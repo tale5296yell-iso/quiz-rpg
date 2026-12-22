@@ -23,6 +23,11 @@ export const SKILL_BATTLE = {
   guardChip: t('label', '{守|まも}り{中|ちゅう}'),
   strength: t('label', '{力|ちから} ＋<n>'),
   skilledUp: t('bubble', '<newSkill>が {強|つよ}く なった！'),
+  waveWallChip: t('label', '{波|なみ}の{壁|かべ} <n>{回|かい}'),
+  shionoaizu: t(
+    'bubble',
+    '{潮|しお}の{合図|あいず}！ {仲間|なかま}の スキルが {正解|せいかい}1{回分|かいぶん} たまった！',
+  ),
   wakeai: t('bubble', '{分|わ}け{合|あ}い！ HPを {分|わ}けた！'),
   wakeaiTitle: t('label', 'HPを <n> {分|わ}ける？'),
   wakeaiGive: t('label', 'わたす'),

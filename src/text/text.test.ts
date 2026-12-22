@@ -173,6 +173,7 @@ describe('主人公のスキル名', () => {
     ['erabiboshi', '選び星', 'えらびぼし'],
     ['mitooshi', '見通し', 'みとおし'],
     ['wakeai', '分け合い', 'わけあい'],
+    ['shionoaizu', '潮の合図', 'しおのあいず'],
   ] as const)('%s は漢字で表記し、これまでの読みを保つ', (id, name, reading) => {
     const text = say(SPELL_TEXT[id].name)
     expect(toPlainText(text)).toBe(name)

@@ -31,6 +31,7 @@ export const SPELL_ICON: Readonly<Record<SpellId, IconName>> = {
   erabiboshi: 'pickStar',
   mitooshi: 'foresee',
   wakeai: 'shareHp',
+  shionoaizu: 'tide',
 }
 
 type Props = {

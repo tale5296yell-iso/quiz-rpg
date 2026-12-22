@@ -1,4 +1,4 @@
-// 名前の文言（大人が漢字で書く語は漢字＋ふりがな。スキルの名前は ゲームの中の名前なので ひらがな）：ジャンル（design.md 5.1）、
+// 名前の文言（主人公のスキル名も漢字＋ふりがな。仲間の技は固有の表記を保つ）：ジャンル（design.md 5.1）、
 // 難易度（4.2）、表示モード（4.12）、いそ の スキル（4.8）、仲間の スキル（M19 の D7。名前は docs/monster-roster.md 3・5章の仮の名前）。
 
 import type {
@@ -88,7 +88,7 @@ export const SPELL_TEXT: Readonly<
   >
 > = {
   iyashi: {
-    name: t('half', 'いやし'),
+    name: t('half', '{癒|いや}し'),
     when: t('label', 'いつでも {使|つか}える'),
     learned: t(
       'note',
@@ -96,7 +96,7 @@ export const SPELL_TEXT: Readonly<
     ),
   },
   miyaburu: {
-    name: t('half', 'みやぶる'),
+    name: t('half', '{見破|みやぶ}る'),
     when: t('label', 'いつでも {使|つか}える'),
     learned: t(
       'note',
@@ -104,18 +104,18 @@ export const SPELL_TEXT: Readonly<
     ),
   },
   futatsukeshi: {
-    name: t('half', 'ふたつけし'),
+    name: t('half', '{二|ふた}つ{消|け}し'),
     when: t('label', '{問題|もんだい}が {出|で}たら'),
     learned: t('note', '4つの {答|こた}えから {間違|まちが}いを 2つ {消|け}す'),
   },
   yobinaoshi: {
-    name: t('half', 'よびなおし'),
+    name: t('half', '{呼|よ}び{直|なお}し'),
     when: t('label', 'ジャンルを {選|えら}ぶ とき'),
     learned: t('note', '{選|えら}べる ジャンルを {全部|ぜんぶ} {入|い}れ{替|か}える'),
   },
   // べつのみち（M23 の Q1。トロピケラに勝つと覚える）
   betsunomichi: {
-    name: t('half', 'べつのみち'),
+    name: t('half', '{別|べつ}の{道|みち}'),
     when: t('label', '{問題|もんだい}が {出|で}たら'),
     learned: t(
       'note',
@@ -133,7 +133,7 @@ export const SPELL_TEXT: Readonly<
   },
   // サービス もんだい（M25 の Q1・D3。ミケオンドに勝つと覚える。知恵比べ大会の司会の「サービス問題」）
   saabisu: {
-    name: t('half', 'サービス もんだい'),
+    name: t('half', 'サービス {問題|もんだい}'),
     when: t('label', 'ジャンルを {選|えら}ぶ とき'),
     learned: t(
       'note',
@@ -142,7 +142,7 @@ export const SPELL_TEXT: Readonly<
   },
   // こうたい（M26 の Q2・D3 の案 A。タクミンに勝つと覚える。「直して いる 間は、替えの 道具を 使う」）
   koutai: {
-    name: t('half', 'こうたい'),
+    name: t('half', '{交代|こうたい}'),
     when: t('label', 'ジャンルを {選|えら}ぶ とき'),
     cooldownNote: t('label', '1ステージに 1{回|かい}'),
     learned: t(
@@ -152,7 +152,7 @@ export const SPELL_TEXT: Readonly<
   },
   // えらびぼし（M27 の Q2・D3 の案 D。テンモンに勝つと覚える。星図で道を選ぶ）
   erabiboshi: {
-    name: t('half', 'えらびぼし'),
+    name: t('half', '{選|えら}び{星|ぼし}'),
     when: t('label', 'ジャンルを {選|えら}ぶ とき'),
     learned: t(
       'note',
@@ -161,7 +161,7 @@ export const SPELL_TEXT: Readonly<
   },
   // みとおし（M28 の Q1・D4。ショカンに勝つと覚える。「本の 先を 読むように、相手の 次を 読め」）
   mitooshi: {
-    name: t('half', 'みとおし'),
+    name: t('half', '{見通|みとお}し'),
     when: t('label', '{答|こた}える {前|まえ}'),
     learned: t(
       'note',
@@ -169,7 +169,7 @@ export const SPELL_TEXT: Readonly<
     ),
   },
   wakeai: {
-    name: t('half', 'わけあい'),
+    name: t('half', '{分|わ}け{合|あ}い'),
     when: t('label', 'ジャンルを {選|えら}ぶ とき'),
     cooldownNote: t('label', '1ステージに 1{回|かい}'),
     learned: t(
@@ -178,7 +178,7 @@ export const SPELL_TEXT: Readonly<
     ),
   },
   mamorinotate: {
-    name: t('half', 'まもりのたて'),
+    name: t('half', '{守|まも}りの{盾|たて}'),
     when: t('label', 'ジャンルを {選|えら}ぶ とき'),
     learned: t(
       'note',

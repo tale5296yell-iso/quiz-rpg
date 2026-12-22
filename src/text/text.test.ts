@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest'
 import areasJson from '../data/areas.json'
 import artJson from '../data/art.json'
-import { findBareKanji, parseFurigana } from '../data/furigana.ts'
+import { findBareKanji, parseFurigana, toPlainText } from '../data/furigana.ts'
 import monstersJson from '../data/monsters.json'
 import { ArtCatalogSchema } from '../data/schema.ts'
 import { BALANCE } from '../game/balance.ts'
@@ -156,6 +156,28 @@ describe('口ぐせ・ぬしの笛のせりふ（M20 の K10・T12）', () => {
   it('どのぬしにも笛のせりふ（1回目と2回目から）がある', () => {
     const bosses = areasJson.map((a) => monstersJson.find((m) => m.id === a.bossId)?.baseId)
     expect(new Set(Object.keys(BOSS_WHISTLE_LINE))).toEqual(new Set(bosses))
+  })
+})
+
+describe('主人公のスキル名', () => {
+  it.each([
+    ['iyashi', '癒し', 'いやし'],
+    ['miyaburu', '見破る', 'みやぶる'],
+    ['futatsukeshi', '二つ消し', 'ふたつけし'],
+    ['yobinaoshi', '呼び直し', 'よびなおし'],
+    ['mamorinotate', '守りの盾', 'まもりのたて'],
+    ['betsunomichi', '別の道', 'べつのみち'],
+    ['attakasupu', 'あったか スープ', 'あったか スープ'],
+    ['saabisu', 'サービス 問題', 'サービス もんだい'],
+    ['koutai', '交代', 'こうたい'],
+    ['erabiboshi', '選び星', 'えらびぼし'],
+    ['mitooshi', '見通し', 'みとおし'],
+    ['wakeai', '分け合い', 'わけあい'],
+  ] as const)('%s は漢字で表記し、これまでの読みを保つ', (id, name, reading) => {
+    const text = say(SPELL_TEXT[id].name)
+    expect(toPlainText(text)).toBe(name)
+    const parsed = parseFurigana(text)
+    expect(parsed.ok && parsed.segs.map((s) => ('ruby' in s ? s.ruby : s.t)).join('')).toBe(reading)
   })
 })
 

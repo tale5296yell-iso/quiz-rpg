@@ -644,7 +644,7 @@ async function main(): Promise<void> {
 
   for (const entry of manifest.story.filter((s) => pick(s.name))) {
     const meta = await sharp(join(RAW_DIR, entry.raw)).metadata()
-    const out = fitSize(meta.width, meta.height, STORY_MAX_SIZE)
+    const out = fitSize(meta.width, meta.height, entry.maxSize ?? STORY_MAX_SIZE)
     console.log(`■ ${entry.name}（物語）`)
     if (check) {
       console.log(`  ${entry.raw}: ${meta.width}×${meta.height} → ${out.width}×${out.height}`)

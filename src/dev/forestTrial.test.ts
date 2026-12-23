@@ -37,7 +37,7 @@ function trial(index: number) {
 
 describe('森の6面試作', () => {
   it('各面の戦闘数、道の絵と会話の有無を照合する', () => {
-    expect(area.stages.map((s) => s.zakoCount)).toEqual([2, 2, 2, 3, 3, 4])
+    expect(area.stages.map((s) => s.zakoCount)).toEqual([3, 3, 3, 3, 3, 4])
     expect(area.stages.map((s) => s.fields)).toEqual(
       ['1', 'sun', '2', 'steps', '3', '4'].map((k) => ['forest-field-' + k]),
     )

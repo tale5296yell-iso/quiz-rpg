@@ -35,10 +35,10 @@ describe('書き出し → 読み込み', () => {
     })
   }
 
-  it('ファイル名は「route32-trial-名前-日付.json」で、使えない文字は _ にする', () => {
+  it('ファイル名は「route32-min3-名前-日付.json」で、使えない文字は _ にする', () => {
     const save = veteran(0)
     const named = { ...save, profile: { ...save.profile, name: 'たろう/1' } }
-    expect(exportSave(named, meta).fileName).toBe('route32-trial-たろう_1-20261208.json')
+    expect(exportSave(named, meta).fileName).toBe('route32-min3-たろう_1-20261208.json')
     expect(safeFileNamePart('a:b*c?"d<e>f|g h\\i')).toBe('a_b_c__d_e_f_g_h_i')
   })
 
@@ -60,8 +60,8 @@ describe('読み込みのエラー', () => {
       JSON.stringify(save),
       JSON.stringify({ app: 'other', kind: 'save', save }),
       JSON.stringify({ app: 'shitteru-quest', kind: 'save', save }),
-      JSON.stringify({ app: 'route32-trial', kind: 'other', save }),
-      JSON.stringify({ app: 'route32-trial', kind: 'save' }),
+      JSON.stringify({ app: 'route32-min3', kind: 'other', save }),
+      JSON.stringify({ app: 'route32-min3', kind: 'save' }),
     ]) {
       expect(parseImportText(text, ctx)).toEqual({ ok: false, reason: 'failed' })
     }
@@ -70,7 +70,7 @@ describe('読み込みのエラー', () => {
   it('新しすぎる版は newer、決まりに合わない保存データは failed', () => {
     const save = veteran(0)
     const newer = {
-      app: 'route32-trial',
+      app: 'route32-min3',
       kind: 'save',
       save: { ...save, schemaVersion: CURRENT_SCHEMA_VERSION + 1 },
     }

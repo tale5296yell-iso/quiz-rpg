@@ -93,6 +93,14 @@ function defeated(id = 'kinokon-forest', areaId = 'volcano'): Save {
 
 describe('v9 → v10 の途中セーブ', () => {
   it('固定表を140体×全難易度で照合する。旧最大HP候補は各版の値を受け付ける', () => {
+    // 仮公開で強さを変えた4体の移行先は、当時の v10 のHPで照合する。
+    // 試作版の新しい値は level-enemies.test.ts で全難易度を別に検査する。
+    const v10Hp = new Map([
+      ['oodakon-cave', { relaxed: 165, normal: 249, challenge: 275 }],
+      ['shishiou-ruins', { relaxed: 181, normal: 306, challenge: 326 }],
+      ['kabaron-fruit', { relaxed: 270, normal: 460, challenge: 492 }],
+      ['yukiosa-snow', { relaxed: 305, normal: 525, challenge: 594 }],
+    ])
     expect(Object.keys(V9_TO_V10)).toHaveLength(140)
     for (const [monsterId, [oldBases, relaxed, normal, challenge, exp]] of Object.entries(
       V9_TO_V10,
@@ -103,7 +111,8 @@ describe('v9 → v10 の途中セーブ', () => {
       expect(exp).toBe(isBoss ? monster.exp : undefined)
       expect(oldBases).toContain(monster.hp)
       for (const difficulty of DIFFICULTIES) {
-        const max = enemyStats(monster, difficulty, BALANCE).hp
+        const max =
+          v10Hp.get(monsterId)?.[difficulty] ?? enemyStats(monster, difficulty, BALANCE).hp
         expect({ relaxed, normal, challenge }[difficulty], monsterId).toBe(max)
         for (const base of oldBases) {
           const oldMax = Math.ceil(base * { relaxed: 1, normal: 1.5, challenge: 1.8 }[difficulty])
@@ -170,7 +179,7 @@ describe('v9 → v10 の途中セーブ', () => {
       const restored = read(raw)
       expect(battleOf(restored)).toMatchObject({ enemyHp: hp, damageDealt: 19 - hp })
       expect(read(restored)).toEqual(restored)
-      const file = JSON.stringify({ app: 'route32-trial', kind: 'save', save: raw })
+      const file = JSON.stringify({ app: 'route32-min3', kind: 'save', save: raw })
       expect(parseImportText(file, ctx)).toEqual({ ok: true, save: restored, repairs: [] })
     }
     for (const [enemyHp, damageDealt] of [
@@ -298,7 +307,7 @@ describe('v9 → v10 の途中セーブ', () => {
     expect((await loadSaves(reopened, ctx)).players).toEqual([lost])
     expect(await reopened.loadAll()).toEqual(expect.arrayContaining([lost, bad]))
     reopened.close()
-    const text = (raw: unknown) => JSON.stringify({ app: 'route32-trial', kind: 'save', save: raw })
+    const text = (raw: unknown) => JSON.stringify({ app: 'route32-min3', kind: 'save', save: raw })
     expect(parseImportText(text(ok), ctx)).toEqual({ ok: true, save: read(ok), repairs: [] })
     expect(parseImportText(text(bad), ctx)).toEqual({ ok: false, reason: 'failed' })
     expect(decodeSave(read(ok), ctx, { current: 9 })).toEqual({ ok: false, reason: 'newerVersion' })

@@ -5,19 +5,12 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { readRawContent } from '../scripts/lib/fs-content.ts'
-import { parseContent } from '../src/data/parseContent.ts'
 import { decodeSave } from '../src/db/decode.ts'
 import { CURRENT_SCHEMA_VERSION, MIGRATIONS } from '../src/db/migrate.ts'
-import { BALANCE } from '../src/game/balance.ts'
-import { createGameContext } from '../src/game/context.ts'
 import { deepFreeze } from './fixtures/deepFreeze.ts'
+import { legacyForestContext } from './fixtures/legacyForest.ts'
 
-const production = (() => {
-  const parsed = parseContent(readRawContent(resolve('src/data')).raw, { balance: BALANCE })
-  if (parsed.content === null) throw new Error('本番のコンテンツが読めません')
-  return createGameContext(parsed.content, BALANCE)
-})()
+const legacy = legacyForestContext()
 
 const DIR = resolve('tests/fixtures/saves/v7')
 const files = readdirSync(DIR).filter((f) => f.endsWith('.json'))
@@ -31,9 +24,11 @@ describe('v7 → v8（M20）', () => {
   for (const file of files) {
     it(`${file}：今の版で読め、新しい欄は既定の値`, () => {
       const raw: unknown = deepFreeze(JSON.parse(readFileSync(resolve(DIR, file), 'utf8')))
-      const decoded = decodeSave(raw, production)
+      const decoded = decodeSave(raw, legacy)
       if (!decoded.ok) throw new Error(`読めません: ${decoded.reason}`)
+      expect(decoded.repairs).toEqual([])
       const save = decoded.save
+      expect(save.run === null).toBe(file === 'new.json')
       expect(save.schemaVersion).toBe(11)
       expect(save.progress.feathers).toBe(0)
       expect(save.progress.shards).toBe(0)

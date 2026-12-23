@@ -68,7 +68,7 @@ describe('v1 の見本 → v2', () => {
 
   it('v1 の書き出しファイルは、v7 では読み込めない（M19 の N14）', () => {
     const raw = load('interlude.json')
-    const text = JSON.stringify({ app: 'route32-trial', kind: 'save', exportedAt: 0, save: raw })
+    const text = JSON.stringify({ app: 'route32-min3', kind: 'save', exportedAt: 0, save: raw })
     const result = parseImportText(text, fixtures)
     expect(result.ok).toBe(false)
   })

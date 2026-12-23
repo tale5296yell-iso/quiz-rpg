@@ -777,10 +777,22 @@ export const BALANCE = {
   },
   bossStats: {
     'kumagon-forest': { hp: { relaxed: 40, normal: 86, challenge: 96 }, attack: { relaxed: 5 } },
-    'oodakon-cave': { hp: { relaxed: 165, normal: 249, challenge: 275 }, attack: { relaxed: 7 } },
-    'shishiou-ruins': { hp: { relaxed: 181, normal: 306, challenge: 326 }, attack: { relaxed: 9 } },
-    'kabaron-fruit': { hp: { relaxed: 270, normal: 460, challenge: 492 }, attack: { relaxed: 10 } },
-    'yukiosa-snow': { hp: { relaxed: 305, normal: 525, challenge: 594 }, attack: { relaxed: 11 } },
+    'oodakon-cave': {
+      hp: { relaxed: 170, normal: 263, challenge: 284 },
+      attack: { relaxed: 7, normal: 15, challenge: 16 },
+    },
+    'shishiou-ruins': {
+      hp: { relaxed: 181, normal: 328, challenge: 341 },
+      attack: { relaxed: 9, normal: 20, challenge: 21 },
+    },
+    'kabaron-fruit': {
+      hp: { relaxed: 276, normal: 474, challenge: 507 },
+      attack: { relaxed: 10, normal: 21, challenge: 23 },
+    },
+    'yukiosa-snow': {
+      hp: { relaxed: 305, normal: 551, challenge: 612 },
+      attack: { relaxed: 11, normal: 23, challenge: 25 },
+    },
     'mikeondo-festival': {
       hp: { relaxed: 428, normal: 851, challenge: 981 },
       attack: { relaxed: 16 },

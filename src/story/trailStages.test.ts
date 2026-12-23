@@ -22,12 +22,12 @@ import { roadTalker, sceneSteps } from './sceneSteps.ts'
 const ctx = createGameContext(await loadContent(), BALANCE)
 const has: HasScene = (scene) => sceneSteps(scene).length > 0
 const trails = [
-  { areaId: 'cave', counts: [2, 3, 3, 3, 4, 4], debut: new Map([[1, 'kinchapo']]) },
-  { areaId: 'ruins', counts: [3, 3, 2, 2, 4, 4], debut: new Map([[3, 'shikigame']]) },
-  { areaId: 'fruit', counts: [3, 2, 3, 3, 4, 4], debut: new Map([[2, 'mitsujiro']]) },
+  { areaId: 'cave', counts: [3, 3, 3, 3, 4, 4], debut: new Map([[1, 'kinchapo']]) },
+  { areaId: 'ruins', counts: [3, 3, 3, 3, 4, 4], debut: new Map([[3, 'shikigame']]) },
+  { areaId: 'fruit', counts: [3, 3, 3, 3, 4, 4], debut: new Map([[2, 'mitsujiro']]) },
   {
     areaId: 'snow',
-    counts: [3, 2, 4, 4, 3, 2, 4, 4],
+    counts: [3, 3, 4, 4, 3, 3, 4, 4],
     debut: new Map([
       [1, 'kanjiro'],
       [5, 'yukemaru'],
@@ -49,7 +49,7 @@ function enter(save: Save, action: ActionBody) {
   return step(save, { ...body, seq: save.eventSeq }, ctx)
 }
 
-describe('会話のない2〜3戦の道を含む第2〜5章', () => {
+describe('会話のない3戦の道を含む第2〜5章', () => {
   it.each(trails)(
     '$areaId の入口から各面、初対面、道中の会話、報酬を経てぬしまで進む',
     ({ areaId, counts, debut }) => {

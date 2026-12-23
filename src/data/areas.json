@@ -9,7 +9,7 @@
     "stages": [
       {
         "name": "{森|もり}の{入|い}り{口|ぐち}",
-        "zakoCount": 2,
+        "zakoCount": 3,
         "monsterIds": [
           "kinokon-forest",
           "mokomoko-forest",
@@ -33,7 +33,7 @@
       },
       {
         "name": "{木|こ}もれ{日|び}の{小道|こみち}",
-        "zakoCount": 2,
+        "zakoCount": 3,
         "monsterIds": [
           "mokomoko-forest",
           "piyokoro-forest",
@@ -49,7 +49,7 @@
           },
           {
             "kind": "quick",
-            "questions": 10
+            "questions": 14
           },
           {
             "kind": "stars",
@@ -60,7 +60,7 @@
       },
       {
         "name": "{小川|おがわ}の{橋|はし}",
-        "zakoCount": 2,
+        "zakoCount": 3,
         "monsterIds": [
           "hanapyon-forest",
           "maimain-forest",
@@ -68,7 +68,7 @@
           "donguri-forest"
         ],
         "fields": ["forest-field-2"],
-        "guide": { "relaxed": 2, "normal": 2, "challenge": 2 },
+        "guide": { "relaxed": 3, "normal": 3, "challenge": 3 },
         "missions": [
           {
             "kind": "skill",
@@ -76,7 +76,7 @@
           },
           {
             "kind": "variety",
-            "count": 2
+            "count": 3
           },
           {
             "kind": "weakness",
@@ -94,7 +94,7 @@
           "shibukichi-forest"
         ],
         "fields": ["forest-field-steps"],
-        "guide": { "relaxed": 3, "normal": 3, "challenge": 3 },
+        "guide": { "relaxed": 4, "normal": 4, "challenge": 4 },
         "missions": [
           {
             "kind": "combo",
@@ -119,7 +119,7 @@
           "fukuron-forest"
         ],
         "fields": ["forest-field-3"],
-        "guide": { "relaxed": 3, "normal": 3, "challenge": 3 },
+        "guide": { "relaxed": 5, "normal": 5, "challenge": 5 },
         "missions": [
           {
             "kind": "combo",
@@ -146,7 +146,7 @@
           "bunbun-forest"
         ],
         "fields": ["forest-field-4"],
-        "guide": { "relaxed": 6, "normal": 6, "challenge": 6 },
+        "guide": { "relaxed": 6, "normal": 7, "challenge": 7 },
         "missions": [
           {
             "kind": "combo",
@@ -183,14 +183,14 @@
     "stages": [
       {
         "name": "{波打|なみう}ち{際|ぎわ}",
-        "zakoCount": 2,
+        "zakoCount": 3,
         "monsterIds": [
           "hitoden-cave",
           "yadorin-cave",
           "fugutto-cave"
         ],
         "fields": ["cave-field-1"],
-        "guide": { "relaxed": 6, "normal": 7, "challenge": 7 },
+        "guide": { "relaxed": 7, "normal": 8, "challenge": 8 },
         "missions": [
           {
             "kind": "weakness",
@@ -215,7 +215,7 @@
           "kinchapo-cave"
         ],
         "fields": ["cave-field-5"],
-        "guide": { "relaxed": 7, "normal": 7, "challenge": 7 },
+        "guide": { "relaxed": 8, "normal": 8, "challenge": 8 },
         "missions": [
           {
             "kind": "skill",
@@ -240,7 +240,7 @@
           "pukapuka-cave"
         ],
         "fields": ["cave-field-6"],
-        "guide": { "relaxed": 7, "normal": 7, "challenge": 7 },
+        "guide": { "relaxed": 8, "normal": 8, "challenge": 8 },
         "missions": [
           {
             "kind": "variety",
@@ -267,7 +267,7 @@
           "hasamin-cave"
         ],
         "fields": ["cave-field-2"],
-        "guide": { "relaxed": 7, "normal": 8, "challenge": 8 },
+        "guide": { "relaxed": 9, "normal": 9, "challenge": 9 },
         "missions": [
           {
             "kind": "skill",
@@ -293,7 +293,7 @@
           "chouchin-cave"
         ],
         "fields": ["cave-field-3"],
-        "guide": { "relaxed": 8, "normal": 8, "challenge": 8 },
+        "guide": { "relaxed": 9, "normal": 9, "challenge": 9 },
         "missions": [
           {
             "kind": "combo",
@@ -319,7 +319,7 @@
           "amefura-cave"
         ],
         "fields": ["cave-field-4"],
-        "guide": { "relaxed": 10, "normal": 10, "challenge": 10 },
+        "guide": { "relaxed": 10, "normal": 10, "challenge": 11 },
         "missions": [
           {
             "kind": "combo",
@@ -363,7 +363,7 @@
           "korogashi-ruins"
         ],
         "fields": ["ruins-field-1"],
-        "guide": { "relaxed": 10, "normal": 11, "challenge": 11 },
+        "guide": { "relaxed": 11, "normal": 11, "challenge": 11 },
         "missions": [
           {
             "kind": "keepHp"
@@ -406,7 +406,7 @@
       },
       {
         "name": "ヤシの{木陰|こかげ}",
-        "zakoCount": 2,
+        "zakoCount": 3,
         "monsterIds": [
           "nagamimi-ruins",
           "makimaki-ruins",
@@ -414,11 +414,11 @@
           "tsubotto-ruins"
         ],
         "fields": ["ruins-field-5"],
-        "guide": { "relaxed": 11, "normal": 11, "challenge": 11 },
+        "guide": { "relaxed": 12, "normal": 12, "challenge": 12 },
         "missions": [
           {
             "kind": "variety",
-            "count": 2
+            "count": 3
           },
           {
             "kind": "weakness",
@@ -427,13 +427,13 @@
           {
             "kind": "stars",
             "stars": 2,
-            "count": 2
+            "count": 3
           }
         ]
       },
       {
         "name": "{砂|すな}にうもれた{石畳|いしだたみ}",
-        "zakoCount": 2,
+        "zakoCount": 3,
         "monsterIds": [
           "nagamimi-ruins",
           "kobukobu-ruins",
@@ -441,7 +441,7 @@
           "shikigame-ruins"
         ],
         "fields": ["ruins-field-6"],
-        "guide": { "relaxed": 11, "normal": 12, "challenge": 12 },
+        "guide": { "relaxed": 12, "normal": 12, "challenge": 12 },
         "missions": [
           {
             "kind": "skill",
@@ -466,7 +466,7 @@
           "sekizou-ruins"
         ],
         "fields": ["ruins-field-3"],
-        "guide": { "relaxed": 11, "normal": 12, "challenge": 12 },
+        "guide": { "relaxed": 12, "normal": 12, "challenge": 12 },
         "missions": [
           {
             "kind": "combo",
@@ -492,7 +492,7 @@
           "kobukobu-ruins"
         ],
         "fields": ["ruins-field-4"],
-        "guide": { "relaxed": 13, "normal": 13, "challenge": 13 },
+        "guide": { "relaxed": 13, "normal": 13, "challenge": 14 },
         "missions": [
           {
             "kind": "combo",
@@ -535,7 +535,7 @@
           "momonja-fruit"
         ],
         "fields": ["fruit-field-1"],
-        "guide": { "relaxed": 13, "normal": 13, "challenge": 14 },
+        "guide": { "relaxed": 14, "normal": 14, "challenge": 14 },
         "missions": [
           {
             "kind": "weakness",
@@ -552,7 +552,7 @@
       },
       {
         "name": "{甘|あま}い{香|かお}りの{道|みち}",
-        "zakoCount": 2,
+        "zakoCount": 3,
         "monsterIds": [
           "mikankoro-fruit",
           "momonja-fruit",
@@ -564,11 +564,11 @@
         "missions": [
           {
             "kind": "variety",
-            "count": 2
+            "count": 3
           },
           {
             "kind": "quick",
-            "questions": 11
+            "questions": 16
           },
           {
             "kind": "skill",
@@ -586,7 +586,7 @@
           "mitsujiro-fruit"
         ],
         "fields": ["fruit-field-6"],
-        "guide": { "relaxed": 14, "normal": 14, "challenge": 14 },
+        "guide": { "relaxed": 14, "normal": 15, "challenge": 15 },
         "missions": [
           {
             "kind": "stars",
@@ -612,7 +612,7 @@
           "suikame-fruit"
         ],
         "fields": ["fruit-field-2"],
-        "guide": { "relaxed": 14, "normal": 14, "challenge": 14 },
+        "guide": { "relaxed": 15, "normal": 15, "challenge": 15 },
         "missions": [
           {
             "kind": "combo",
@@ -639,7 +639,7 @@
           "goringo-fruit"
         ],
         "fields": ["fruit-field-3"],
-        "guide": { "relaxed": 14, "normal": 14, "challenge": 14 },
+        "guide": { "relaxed": 15, "normal": 15, "challenge": 15 },
         "missions": [
           {
             "kind": "variety",
@@ -664,7 +664,7 @@
           "oumun-fruit"
         ],
         "fields": ["fruit-field-4"],
-        "guide": { "relaxed": 15, "normal": 15, "challenge": 15 },
+        "guide": { "relaxed": 15, "normal": 16, "challenge": 16 },
         "missions": [
           {
             "kind": "weakness",
@@ -709,7 +709,7 @@
           "fuyubane-snow"
         ],
         "fields": ["snow-field-1"],
-        "guide": { "relaxed": 15, "normal": 16, "challenge": 16 },
+        "guide": { "relaxed": 16, "normal": 16, "challenge": 16 },
         "missions": [
           {
             "kind": "stars",
@@ -728,7 +728,7 @@
       },
       {
         "name": "{雪|ゆき}の{足|あし}あと{道|みち}",
-        "zakoCount": 2,
+        "zakoCount": 3,
         "monsterIds": [
           "yukikko-snow",
           "yuzaru-snow",
@@ -761,7 +761,7 @@
           "yamaneru-snow"
         ],
         "fields": ["snow-field-6"],
-        "guide": { "relaxed": 16, "normal": 16, "challenge": 16 },
+        "guide": { "relaxed": 16, "normal": 16, "challenge": 17 },
         "missions": [
           {
             "kind": "skill",
@@ -786,7 +786,7 @@
           "tsunoshika-snow"
         ],
         "fields": ["snow-field-2"],
-        "guide": { "relaxed": 16, "normal": 16, "challenge": 16 },
+        "guide": { "relaxed": 16, "normal": 17, "challenge": 17 },
         "missions": [
           {
             "kind": "weakness",
@@ -812,7 +812,7 @@
           "sorikuzuri-snow"
         ],
         "fields": ["snow-field-7"],
-        "guide": { "relaxed": 16, "normal": 16, "challenge": 16 },
+        "guide": { "relaxed": 17, "normal": 17, "challenge": 17 },
         "missions": [
           {
             "kind": "variety",
@@ -831,7 +831,7 @@
       },
       {
         "name": "{雪|ゆき}の{湯|ゆ}だまり",
-        "zakoCount": 2,
+        "zakoCount": 3,
         "monsterIds": [
           "fuyubane-snow",
           "tsunoshika-snow",
@@ -839,7 +839,7 @@
           "yukemaru-snow"
         ],
         "fields": ["snow-field-8"],
-        "guide": { "relaxed": 16, "normal": 17, "challenge": 17 },
+        "guide": { "relaxed": 17, "normal": 17, "challenge": 17 },
         "missions": [
           {
             "kind": "skill",
@@ -864,7 +864,7 @@
           "mochiyaku-snow"
         ],
         "fields": ["snow-field-3"],
-        "guide": { "relaxed": 16, "normal": 17, "challenge": 17 },
+        "guide": { "relaxed": 17, "normal": 17, "challenge": 18 },
         "missions": [
           {
             "kind": "keepHp"
@@ -889,7 +889,7 @@
           "yukihyon-snow"
         ],
         "fields": ["snow-field-4"],
-        "guide": { "relaxed": 17, "normal": 18, "challenge": 18 },
+        "guide": { "relaxed": 18, "normal": 18, "challenge": 18 },
         "missions": [
           {
             "kind": "variety",

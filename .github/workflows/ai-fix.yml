@@ -1,4 +1,4 @@
-# 両者の結果を集約する ai-review からのみ呼び出す。通常実装の直しは進行担当が行う。
+# Codex の確認を依頼する ai-review からのみ呼び出す。通常実装の直しは進行担当が行う。
 # .github/scripts/ai-fix*.mjs と ai-review.yml を同じ版で導入する。
 name: AI の直し
 on:
@@ -7,13 +7,12 @@ on:
       review_mode:
         type: string
         required: true
-      claude_result:
-        type: string
-        required: true
       codex_request_id:
         type: string
+        required: true
       codex_requested_at:
         type: string
+        required: true
 
 concurrency:
   group: ai-fix-${{ github.event.pull_request.number }}
@@ -58,13 +57,8 @@ jobs:
               exit 0
             fi
           done
-          if ! grep -Fxq '// ai-fix:review-mode-v1' rules/.github/scripts/ai-fix.mjs; then
-            echo '::notice::基点が担当別の確認に未対応です。自動修正をせず、手動で確認してください。'
-            echo 'go=no' >>"$GITHUB_OUTPUT"
-            exit 0
-          fi
-          if [ "$REVIEW_MODE" = full ] && ! grep -Fxq '// ai-fix:codex-request-v1' rules/.github/scripts/ai-fix.mjs; then
-            echo '::notice::基点が依頼ごとの照合に未対応です。自動修正をせず、手動で確認してください。'
+          if ! grep -Fxq '// ai-fix:codex-only-v1' rules/.github/scripts/ai-fix.mjs; then
+            echo '::notice::基点が Codex 単独の判定に未対応です。自動修正をせず、手動で確認してください。'
             echo 'go=no' >>"$GITHUB_OUTPUT"
             exit 0
           fi
@@ -75,7 +69,6 @@ jobs:
         id: guard
         env:
           GH_TOKEN: ${{ github.token }}
-          CLAUDE_RESULT: ${{ inputs.claude_result }}
           CODEX_REQUEST_ID: ${{ inputs.codex_request_id }}
           CODEX_REQUESTED_AT: ${{ inputs.codex_requested_at }}
           HAS_PAT: ${{ secrets.AI_PUSH_TOKEN != '' }}
@@ -113,7 +106,6 @@ jobs:
         if: steps.guard.outputs.go == 'yes'
         env:
           GH_TOKEN: ${{ github.token }}
-          WARNING: ${{ steps.guard.outputs.warning }}
           NOTE: ${{ steps.guard.outputs.note }}
           ROUND: ${{ steps.guard.outputs.round }}
           OUTCOME: ${{ steps.edit.outputs.structured_output }}

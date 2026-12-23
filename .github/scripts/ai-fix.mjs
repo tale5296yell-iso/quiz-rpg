@@ -1,5 +1,4 @@
-// ai-fix:review-mode-v1
-// ai-fix:codex-request-v1
+// ai-fix:codex-only-v1
 // 実行元は ai-fix.yml。PR の中のコードを実行せず、基点の版からこの2ファイルを読む。
 import { execFileSync } from 'node:child_process'
 import { appendFileSync, readFileSync, writeFileSync } from 'node:fs'
@@ -53,59 +52,6 @@ export function cleanReceipt(comments, bot, head, requestedAt) {
   return found
 }
 
-// 同じ実行で得た構造化出力だけを使う。自由記述の過去のコメントは使わない。
-export function claudeResult(raw, head) {
-  // 呼び出し元は、失敗・出力なしのときだけ空オブジェクトを渡す。
-  if (!raw || raw.trim() === '{}') return { failed: true }
-  const invalid = () => {
-    throw Error('Claude の結果を確認できない')
-  }
-  let data
-  try {
-    data = JSON.parse(raw)
-  } catch {
-    // 構文エラーのメッセージに回答本文の一部が含まれることがある。
-    invalid()
-  }
-  const valid = (part) =>
-    part?.head === head &&
-    typeof part.complete === 'boolean' &&
-    Array.isArray(part.required) &&
-    part.required.every((x) => typeof x === 'string' && x.trim())
-  let texts
-  if (Array.isArray(data)) {
-    // 初回4分野・再確認・全体確認の順。欠けた分野だけを再確認で補える。
-    const scopes = ['storage', 'api', 'ui', 'regression', 'retry', 'overall']
-    if (data.length !== scopes.length || !/^[0-9a-f]{40}$/.test(head)) invalid()
-    const missing = scopes.slice(0, 4).filter((_, i) => data[i] === null)
-    if ((data[4] === null) !== (missing.length === 0)) invalid()
-    for (const [i, part] of data.entries()) {
-      if (part === null && i < 5) continue
-      if (!valid(part) || !part.complete || part.scope !== scopes[i]) invalid()
-      if (part.scope === 'retry') {
-        if (
-          !Array.isArray(part.covers) ||
-          part.covers.length !== missing.length ||
-          !missing.every((scope) => part.covers.includes(scope))
-        )
-          invalid()
-      } else if (Object.hasOwn(part, 'covers')) invalid()
-    }
-    texts = data.flatMap((part) => part?.required ?? [])
-  } else {
-    // 分野別の結果が単体で届いても、従来の一括確認として処理しない。
-    if (!valid(data) || Object.hasOwn(data, 'scope') || Object.hasOwn(data, 'covers')) invalid()
-    if (!data.complete) return { failed: true }
-    texts = data.required
-  }
-  return {
-    head,
-    complete: true,
-    required: texts.map((_, i) => i + 1),
-    texts,
-  }
-}
-
 function api(path, method, payload) {
   const args = ['api', path]
   if (method) args.push('--method', method, '--input', '-')
@@ -134,10 +80,9 @@ export async function run(stage, env, event, request = api, pause = sleep) {
   const note = (body) => request(issue + '/comments', 'POST', { body: mask(body) })
   const out = (name, value) => appendFileSync(env.GITHUB_OUTPUT, name + '=' + value + '\n')
   const limit = Number(env.MAX_ROUNDS)
-  const collector = env.COLLECT === 'true'
-  // 旧ワークフローの呼び出しや、担当と入口が異なる入力では何もしない。
+  // 自動修正は重要な変更の確認を依頼したワークフローからだけ受け付ける。
   const mode = env.REVIEW_MODE
-  if (collector ? !['claude', 'full'].includes(mode) : mode !== 'codex') return
+  if (env.COLLECT !== 'true' || mode !== 'full') return
   const getPull = () => request(pr)
   const current = (pull) =>
     pull.state === 'open' &&
@@ -148,14 +93,6 @@ export async function run(stage, env, event, request = api, pause = sleep) {
     pull.head.ref === event.pull_request.head.ref &&
     !pull.labels.some((l) => ['review:skip', human].includes(l.name))
   const full = (pull) => pull.labels.some((l) => ['ai-review:full', 'review:full'].includes(l.name))
-  const matchesMode = (p, attempts) => {
-    if (full(p)) return mode === 'full'
-    if (!p.head.ref.startsWith('codex/')) return mode === 'codex'
-    // Codex 作で Codex の投稿を受けるのは、初回の自動修正後に再確認を依頼した版だけ。
-    if (attempts.some((a) => a.round === 1 && a.next === head))
-      return mode === 'codex' && p.labels.some((l) => l.name === 'ai-review:codex')
-    return mode === 'claude' && p.labels.some((l) => l.name === 'ai-review:claude')
-  }
   const stop = (reason) => {
     const p = getPull()
     if (
@@ -215,7 +152,7 @@ export async function run(stage, env, event, request = api, pause = sleep) {
       last.head !== head ||
       last.round !== Number(env.ROUND) ||
       !pull.labels.some((l) => l.name === 'AIの直し-v2-' + last.round) ||
-      !matchesMode(pull, log)
+      !full(pull)
     )
       throw Error('予約後に状態が変わりました')
     const next = env.NEXT_SHA || '-'
@@ -234,7 +171,6 @@ export async function run(stage, env, event, request = api, pause = sleep) {
     const body = [
       prefix,
       '## AI の直し（' + last.round + '回目）',
-      env.WARNING,
       reason,
       mask(summary).slice(0, 30000),
     ]
@@ -245,33 +181,24 @@ export async function run(stage, env, event, request = api, pause = sleep) {
     out('hold', reason ? 'yes' : 'no')
     return
   }
-  if (mode !== 'full' && full(pull)) return
-  if (mode === 'full' && !full(pull)) return stop('両者の確認指定が変わりました。')
-  const source = collector ? 'collector' : 'review'
+  if (!full(pull)) return stop('確認指定が変わりました。')
   const attempts = history(comments())
-  if (!matchesMode(pull, attempts)) return
   const decide = (p, results) =>
-    decideFix({ repo, number, pull: p, head, mode, source, results, attempts, limit })
+    decideFix({ repo, number, pull: p, head, mode, results, attempts, limit })
   const pre = decide(pull, {})
   if (pre.action === 'hold') return stop(pre.reason)
   if (pre.action !== 'wait') return
 
   const results = {}
-  if (collector) results.claude = claudeResult(env.CLAUDE_RESULT, head)
-  if (mode === 'claude' && results.claude.failed) return stop('Claude の単独確認を完了できません。')
   const requestId = Number(env.CODEX_REQUEST_ID)
   const requestedAt = timestamp(env.CODEX_REQUESTED_AT)
-  if (
-    mode === 'full' &&
-    (!Number.isSafeInteger(requestId) || requestId <= 0 || !Number.isFinite(requestedAt))
-  )
+  if (!Number.isSafeInteger(requestId) || requestId <= 0 || !Number.isFinite(requestedAt))
     return stop('今回の Codex 依頼の番号または時刻が不明です。')
   let lines = []
   let sawReceipt = false
   // 順序の異なる投稿と集計更新を、従来どおり最長40回の待機で照合する。
-  const polls = mode === 'claude' ? 0 : collector ? 41 : 3
-  for (let i = 0; i < polls; i++) {
-    if (i) await pause(collector ? 15000 : 3000)
+  for (let i = 0; i <= 40; i++) {
+    if (i) await pause(15000)
     if (!current(getPull())) return
     const reviews = request(pr + '/reviews?per_page=100')
     const review = reviews
@@ -280,14 +207,14 @@ export async function run(stage, env, event, request = api, pause = sleep) {
           r.user.login === bot &&
           r.user.type === 'Bot' &&
           r.commit_id === head &&
-          (collector ? timestamp(r.submitted_at) > requestedAt : r.id === event.review.id),
+          timestamp(r.submitted_at) > requestedAt,
       )
       .at(-1)
     if (review) {
       lines = request(pr + '/comments?per_page=100')
       results.codex = codexResult(pull, review, lines, bot)
       if (results.codex) break
-    } else if (collector) {
+    } else {
       const notes = comments()
       // 同じ版への再依頼では、前回の定型報告も完了記録も残る。新しい両方が必要。
       const receipt = notes.some(
@@ -309,8 +236,8 @@ export async function run(stage, env, event, request = api, pause = sleep) {
     }
   }
   const fresh = getPull()
-  if (!current(fresh) || !matchesMode(fresh, attempts)) return
-  if (mode === 'full' && !results.codex)
+  if (!current(fresh) || !full(fresh)) return
+  if (!results.codex)
     return stop(
       sawReceipt
         ? '今回の Codex の指摘なしの報告と対象版の完了記録を期限内に照合できません。'
@@ -321,20 +248,13 @@ export async function run(stage, env, event, request = api, pause = sleep) {
   if (decision.action !== 'fix') return stop(decision.reason)
   if (env.HAS_PAT !== 'true') return stop('再テストを起動できるトークンがありません。')
 
-  const feedback = [
-    ...lines
-      .filter((c) => decision.required.codex?.includes(c.id))
-      .map((c) => c.path + '\n' + c.body),
-    ...(results.claude?.texts ?? []),
-  ]
+  const feedback = lines
+    .filter((c) => decision.required.codex.includes(c.id))
+    .map((c) => c.path + '\n' + c.body)
   writeFileSync(env.RUNNER_TEMP + '/feedback.md', feedback.join('\n\n'))
   const label = 'AIの直し-v2-' + decision.round
-  const warning = results.claude?.failed
-    ? 'Claude のレビューは失敗。Codex の指摘だけを直します。両者の再確認が必要です。'
-    : ''
-  out('warning', warning)
   const reservation = note(
-    '<!-- ai-fix:v2 ' + decision.round + ' ' + head + ' - -->\n自動修正を開始します。' + warning,
+    '<!-- ai-fix:v2 ' + decision.round + ' ' + head + ' - -->\n自動修正を開始します。',
   )
   add(label)
   out('round', decision.round)

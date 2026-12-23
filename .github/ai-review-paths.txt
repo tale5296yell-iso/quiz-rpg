@@ -1,10 +1,8 @@
-# 変えると「Codex と Claude の両方」でレビューする所（dev-kit のひな形から作った）
-# 1行に1つ、bash のパターン（* は / もまたぐ）。# で始まる行は読まない。
-# 注意：.github/workflows/ を変える PR では、Claude のアクションが安全のため動かない
-#       （main のワークフローと食い違うため）。ワークフローの変更は人と Codex で見る。
+# 変更の大小にかかわらず GitHub の Codex が確認する箇所
+# 1行に1つ、bash のパターン（* は / をまたぐ）。# で始まる行は読まない。
+# ワークフローの変更は本人も確認し、自動修正は行わない。
 
-# 決まりとワークフロー。文書だけの変更でも、決まりが変わるので両方の AI で見る（2026-12-16）
-# .github/ を変える PR では Claude のアクションが動かないので、実際には Codex が見る
+# 決まりとワークフロー
 CLAUDE.md
 AGENTS.md
 .github/*
@@ -21,7 +19,7 @@ src/ui/device/deviceSettings.ts
 wrangler.*
 package.json
 
-# 物語（M22）。文書だけの変更でも、質を優先して両方の AI で見る
+# 物語（M22）。文書だけの変更でも、質を優先してCodex で見る
 docs/story*.md
 docs/plans/M22-story*
 src/text/story.ts

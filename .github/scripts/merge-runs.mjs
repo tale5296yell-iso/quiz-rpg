@@ -22,7 +22,6 @@ function runJob({ get, repo, head, number }, run, name) {
   if (
     !run ||
     active(run) ||
-    !['success', 'skipped'].includes(run.conclusion) ||
     !Number.isSafeInteger(run.run_attempt) ||
     run.head_repository?.full_name !== repo ||
     !run.pull_requests?.some((pr) => pr.number === number)
@@ -75,20 +74,22 @@ export function inspectRuns(options) {
   return reasons
 }
 
+// 旧ワークフローの履歴専用。失敗や新方式の実行で、先に届いた必須指摘を消さない。
+// テスト・仮公開の成否は上の passedSteps で、必ず実行とジョブの両方を照合する。
 export function claudeEvidence(options) {
   const reviews = runsFor(options)('ai-review')
   if (reviews.some(active)) return 'pending'
+  let result = 'missing'
   for (const run of reviews) {
     const job = runJob(options, run, 'Claude のレビュー')
-    if (!job) return 'invalid'
-    if (active(job)) return 'pending'
-    // 同じ版の再提出で明示的に省略されたときだけ、直前の同版の判定を探す。
-    if (job.conclusion === 'skipped') continue
-    const steps = passedSteps(run, job)
-    const clean = steps.includes('Claude の完了を確認（必須なし）')
-    const findings = steps.includes('Claude の完了を確認（必須あり）')
-    if (clean === findings) return 'invalid'
-    return clean ? 'clean' : 'findings'
+    if (job && active(job)) return 'pending'
+    if (job?.conclusion === 'skipped') continue
+    if (job && succeeded(job)) {
+      const steps = job.steps?.filter(succeeded).map((s) => s.name) ?? []
+      if (steps.includes('Claude の完了を確認（必須あり）')) return 'findings'
+      if (succeeded(run) && steps.includes('Claude の完了を確認（必須なし）')) return 'clean'
+    }
+    result = 'invalid'
   }
-  return 'missing'
+  return result
 }

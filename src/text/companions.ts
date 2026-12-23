@@ -22,6 +22,7 @@ export const CATCHPHRASE: Readonly<Record<string, TextEntry>> = {
   kumagon: t('bubble', '{腹|はら}が {減|へ}ったな。{木|き}の{実|み}でも {食|く}うか？'),
   // 海辺の洞窟
   hitoden: t('bubble', '{空|そら}の {星|ほし}じゃ ないよ。{海|うみ}の {星|ほし}だよ'),
+  kinchapo: t('bubble', 'この しずく、まだ {落|お}ちないよ！'),
   yadorin: t('bubble', 'あの……{仲良|なかよ}く してくれると うれしいな'),
   fugutto: t('bubble', '{怒|おこ}って ないよ。{膨|ふく}らんで いるだけ！'),
   kasakurage: t('bubble', '{一緒|いっしょ}に ふわふわ しようよ'),
@@ -37,6 +38,7 @@ export const CATCHPHRASE: Readonly<Record<string, TextEntry>> = {
   sunapyon: t('bubble', 'ぴょーんと {跳|と}んで、どこへでも {行|い}けるよ！'),
   korogashi: t('bubble', 'もっと {大|おお}きな {玉|たま}を {作|つく}って みせるぞ'),
   nagamimi: t('bubble', 'しっ……{遠|とお}くで {足音|あしおと}が するよ'),
+  shikigame: t('bubble', 'そこ、ぼくの {背中|せなか}だよ。くすぐったい！'),
   makimaki: t('bubble', 'ばあっ！ えへへ、びっくり した？'),
   kobukobu: t('bubble', '{疲|つか}れたら、わたしの {背中|せなか}に {乗|の}ってね'),
   tsubotto: t('bubble', 'つぼの {中|なか}は {内緒|ないしょ}。のぞかないでね'),
@@ -47,6 +49,7 @@ export const CATCHPHRASE: Readonly<Record<string, TextEntry>> = {
   // 果物の島（M23）
   cheris: t('bubble', 'ほっぺの {中|なか}は {秘密|ひみつ}。……{一|ひと}つ {食|た}べる？'),
   mikankoro: t('bubble', '{丸|まる}まったら、ミカンと {間違|まちが}えないでね'),
+  mitsujiro: t('bubble', 'あっ、また ブーツが {大|おお}きく なった！'),
   momonja: t('bubble', '{風|かぜ}に {乗|の}って、ひとっ{飛|と}び！'),
   yashizaru: t('bubble', 'この かぶと、かっこいいだろ？'),
   paihari: t('bubble', '{腕|うで}を {組|く}むと、{強|つよ}そうに {見|み}えるでしょ？'),
@@ -57,9 +60,11 @@ export const CATCHPHRASE: Readonly<Record<string, TextEntry>> = {
   hanadori: t('bubble', '{捕|つか}まえて みて！ ……ほら、もう こっちだよ'),
   kabaron: t('bubble', 'わっはっは！ {笑|わら}えば {島|しま}じゅうが {明|あか}るく なるぞ'),
   yukikko: t('bubble', '{雪玉|ゆきだま}、もっと {大|おお}きく するんだ！ {手伝|てつだ}って！'),
+  kanjiro: t('bubble', 'ぼくの {足跡|あしあと}を たどって おいで！'),
   minotanu: t('bubble', 'この みのを {着|き}てれば、{雪|ゆき}の {日|ひ}も へっちゃらさ'),
   yuzaru: t('bubble', '{湯|ゆ}に {浸|つ}かると、{頭|あたま}の {中|なか}まで ぽかぽか するよ'),
   fuyubane: t('bubble', 'ちりん、ちりん。この {音|おと}が したら、ぼくだよ'),
+  yukemaru: t('bubble', 'お{湯|ゆ}の {熱|あつ}さは、ぼくが {確|たし}かめるよ。'),
   yamaneru: t('bubble', 'むにゃ……あと 5{分|ふん}だけ……'),
   tsunoshika: t(
     'bubble',

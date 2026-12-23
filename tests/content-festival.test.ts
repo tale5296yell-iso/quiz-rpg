@@ -75,9 +75,13 @@ describe('お祭りの町（M25 の D4）', () => {
     for (const s of ['chain', 'cheer', 'endure'] as const) expect(skills.has(s), s).toBe(true)
   })
 
-  it('並びの決まり：ザコの HP の合計と ぬしの HP×攻撃力は、雪山の村より大きい（roster 7章）', () => {
-    const sum = (id: string) => zakoOf(id).reduce((n, m) => n + m.hp, 0)
-    expect(sum('festival')).toBeGreaterThan(sum('snow'))
+  it('並びの決まり：ザコの HP の平均と ぬしの HP×攻撃力は、雪山の村より大きい（roster 7章）', () => {
+    // 雪山は11種、祭りは9種。登場しない種の増減で順序が変わらないよう1体あたりで比較。
+    const mean = (id: string) => {
+      const enemies = zakoOf(id)
+      return enemies.reduce((n, m) => n + m.hp, 0) / enemies.length
+    }
+    expect(mean('festival')).toBeGreaterThan(mean('snow'))
     const power = (id: string) => monster(id).hp * monster(id).attack
     expect(power('mikeondo-festival')).toBeGreaterThan(power('yukiosa-snow'))
   })

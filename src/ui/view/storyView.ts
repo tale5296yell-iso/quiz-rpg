@@ -138,7 +138,17 @@ function roadScene(
   return !seen(save, scene) && has(scene) ? scene : null
 }
 
-/** ステージを始める行動に、最初の相手（勝った後に話す子）を付ける。まだ見ていない場面があるときだけ */
+// 会話を挟まない追加面。初回の出会いは道の絵に対応させ、話者や既読印は作らない。
+const firstOnTrail = new Map([
+  ['forest-field-steps', 'shibukichi'],
+  ['cave-field-5', 'kinchapo'],
+  ['ruins-field-6', 'shikigame'],
+  ['fruit-field-6', 'mitsujiro'],
+  ['snow-field-5', 'kanjiro'],
+  ['snow-field-8', 'yukemaru'],
+])
+
+/** ステージを始めるとき、初回の相手を指定する。話す相手がいる面では既読後は通常の抽選に戻す。 */
 export function withTalker(
   save: Save,
   bodies: readonly ActionBody[],
@@ -149,13 +159,12 @@ export function withTalker(
   const target = startTarget(save, bodies)
   if (target === null) return bodies
   const area = ctx.index.areaById.get(target.areaId)
-  // 川べりの石段の初回は、道中の場面や既読印を作らずにシブキチを先頭へ。
-  const firstVisit =
-    area?.id === 'forest' &&
-    stageAtIds(area, target.stageIndex).includes('shibukichi-forest') &&
-    !stagePlayed(save.records[area.id], area, target.stageIndex)
-  if (!firstVisit && roadScene(save, target, ctx, has) === null) return bodies
-  const who = firstVisit ? 'shibukichi' : talkerOf(target.areaId, target.stageIndex)
+  if (area === undefined || stagePlayed(save.records[area.id], area, target.stageIndex))
+    return bodies
+  const field = stageAt(area, target.stageIndex)?.fields?.[0]
+  const debut = field === undefined ? undefined : firstOnTrail.get(field)
+  if (debut === undefined && roadScene(save, target, ctx, has) === null) return bodies
+  const who = debut ?? talkerOf(target.areaId, target.stageIndex)
   const firstZako = stageAtIds(area, target.stageIndex).find(
     (id) => ctx.index.monsterById.get(id)?.baseId === who,
   )

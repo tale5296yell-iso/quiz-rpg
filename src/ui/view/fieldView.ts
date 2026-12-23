@@ -168,8 +168,28 @@ export function placeField(
  * 何番目の歩く文を出すか（count 個の中から）。ステージごとに始まりをずらし、同じステージの中では順に進む
  * （M16 の実機の指摘：どのステージでも同じ言葉が並ばないように）
  */
-export function walkLineIndex(nextIndex: number, stageIndex: number, count: number): number {
+export function walkLineIndex(
+  nextIndex: number,
+  stageIndex: number,
+  count: number,
+  field?: string,
+): number {
   if (count <= 0) return 0
-  const i = stageIndex * 2 + nextIndex - 1
+  // 会話を増やさず、今の絵に合う既存の短文を使う。石畳に足跡はなく、木陰からは柱が見える。
+  const matching = field ? scenicLines[field]?.[nextIndex - 1] : undefined
+  const i = matching ?? stageIndex * 2 + nextIndex - 1
   return ((i % count) + count) % count
+}
+
+// walkLinesOf の順番。先頭の3つは全エリア共通。
+const scenicLines: Readonly<Record<string, readonly number[]>> = {
+  'forest-field-steps': [3, 0],
+  'cave-field-6': [3, 5],
+  'ruins-field-5': [5],
+  'ruins-field-6': [3, 0],
+  'ruins-field-4': [3, 1, 2],
+  'fruit-field-5': [4],
+  'fruit-field-6': [6, 5],
+  'fruit-field-2': [4, 0],
+  'fruit-field-3': [1, 2, 5],
 }

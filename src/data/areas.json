@@ -206,6 +206,31 @@
         ]
       },
       {
+        "name": "{潮|しお}だまりの{岩場|いわば}",
+        "zakoCount": 3,
+        "monsterIds": [
+          "hitoden-cave",
+          "yadorin-cave",
+          "fugutto-cave",
+          "kinchapo-cave"
+        ],
+        "fields": ["cave-field-5"],
+        "guide": { "relaxed": 7, "normal": 7, "challenge": 7 },
+        "missions": [
+          {
+            "kind": "skill",
+            "count": 1
+          },
+          {
+            "kind": "variety",
+            "count": 2
+          },
+          {
+            "kind": "keepHp"
+          }
+        ]
+      },
+      {
         "name": "{洞穴|ほらあな}の{入|い}り{口|ぐち}",
         "zakoCount": 3,
         "monsterIds": [
@@ -214,7 +239,7 @@
           "kasakurage-cave",
           "pukapuka-cave"
         ],
-        "fields": ["cave-field-1", "cave-field-2"],
+        "fields": ["cave-field-6"],
         "guide": { "relaxed": 7, "normal": 7, "challenge": 7 },
         "missions": [
           {
@@ -381,19 +406,19 @@
       },
       {
         "name": "ヤシの{木陰|こかげ}",
-        "zakoCount": 3,
+        "zakoCount": 2,
         "monsterIds": [
           "nagamimi-ruins",
           "makimaki-ruins",
           "kobukobu-ruins",
           "tsubotto-ruins"
         ],
-        "fields": ["ruins-field-2"],
+        "fields": ["ruins-field-5"],
         "guide": { "relaxed": 11, "normal": 11, "challenge": 11 },
         "missions": [
           {
             "kind": "variety",
-            "count": 3
+            "count": 2
           },
           {
             "kind": "weakness",
@@ -402,7 +427,32 @@
           {
             "kind": "stars",
             "stars": 2,
-            "count": 3
+            "count": 2
+          }
+        ]
+      },
+      {
+        "name": "{砂|すな}にうもれた{石畳|いしだたみ}",
+        "zakoCount": 2,
+        "monsterIds": [
+          "nagamimi-ruins",
+          "kobukobu-ruins",
+          "tsubotto-ruins",
+          "shikigame-ruins"
+        ],
+        "fields": ["ruins-field-6"],
+        "guide": { "relaxed": 11, "normal": 12, "challenge": 12 },
+        "missions": [
+          {
+            "kind": "skill",
+            "count": 1
+          },
+          {
+            "kind": "combo",
+            "combo": 2
+          },
+          {
+            "kind": "keepHp"
           }
         ]
       },
@@ -502,27 +552,53 @@
       },
       {
         "name": "{甘|あま}い{香|かお}りの{道|みち}",
-        "zakoCount": 3,
+        "zakoCount": 2,
         "monsterIds": [
           "mikankoro-fruit",
           "momonja-fruit",
           "yashizaru-fruit",
           "paihari-fruit"
         ],
-        "fields": ["fruit-field-1", "fruit-field-2"],
+        "fields": ["fruit-field-5"],
         "guide": { "relaxed": 14, "normal": 14, "challenge": 14 },
         "missions": [
+          {
+            "kind": "variety",
+            "count": 2
+          },
+          {
+            "kind": "quick",
+            "questions": 11
+          },
+          {
+            "kind": "skill",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "name": "{花|はな}のトンネル",
+        "zakoCount": 3,
+        "monsterIds": [
+          "mikankoro-fruit",
+          "yashizaru-fruit",
+          "paihari-fruit",
+          "mitsujiro-fruit"
+        ],
+        "fields": ["fruit-field-6"],
+        "guide": { "relaxed": 14, "normal": 14, "challenge": 14 },
+        "missions": [
+          {
+            "kind": "stars",
+            "stars": 2,
+            "count": 2
+          },
           {
             "kind": "variety",
             "count": 3
           },
           {
-            "kind": "quick",
-            "questions": 16
-          },
-          {
-            "kind": "skill",
-            "count": 1
+            "kind": "keepHp"
           }
         ]
       },
@@ -625,7 +701,7 @@
     "stages": [
       {
         "name": "{雪|ゆき}の{林|はやし}",
-        "zakoCount": 4,
+        "zakoCount": 3,
         "monsterIds": [
           "yukikko-snow",
           "minotanu-snow",
@@ -651,6 +727,31 @@
         ]
       },
       {
+        "name": "{雪|ゆき}の{足|あし}あと{道|みち}",
+        "zakoCount": 2,
+        "monsterIds": [
+          "yukikko-snow",
+          "yuzaru-snow",
+          "fuyubane-snow",
+          "kanjiro-snow"
+        ],
+        "fields": ["snow-field-5"],
+        "guide": { "relaxed": 16, "normal": 16, "challenge": 16 },
+        "missions": [
+          {
+            "kind": "combo",
+            "combo": 2
+          },
+          {
+            "kind": "variety",
+            "count": 2
+          },
+          {
+            "kind": "keepHp"
+          }
+        ]
+      },
+      {
         "name": "{村|むら}への{坂道|さかみち}",
         "zakoCount": 4,
         "monsterIds": [
@@ -659,7 +760,7 @@
           "fuyubane-snow",
           "yamaneru-snow"
         ],
-        "fields": ["snow-field-1", "snow-field-2"],
+        "fields": ["snow-field-6"],
         "guide": { "relaxed": 16, "normal": 16, "challenge": 16 },
         "missions": [
           {
@@ -703,28 +804,53 @@
       },
       {
         "name": "{湯煙|ゆけむり}の{道|みち}",
-        "zakoCount": 4,
+        "zakoCount": 3,
         "monsterIds": [
           "fuyubane-snow",
           "yamaneru-snow",
           "tsunoshika-snow",
           "sorikuzuri-snow"
         ],
-        "fields": ["snow-field-3"],
+        "fields": ["snow-field-7"],
         "guide": { "relaxed": 16, "normal": 16, "challenge": 16 },
         "missions": [
           {
             "kind": "variety",
-            "count": 4
+            "count": 3
           },
           {
             "kind": "skill",
-            "count": 2
+            "count": 1
           },
           {
             "kind": "stars",
             "stars": 3,
             "count": 2
+          }
+        ]
+      },
+      {
+        "name": "{雪|ゆき}の{湯|ゆ}だまり",
+        "zakoCount": 2,
+        "monsterIds": [
+          "fuyubane-snow",
+          "tsunoshika-snow",
+          "sorikuzuri-snow",
+          "yukemaru-snow"
+        ],
+        "fields": ["snow-field-8"],
+        "guide": { "relaxed": 16, "normal": 17, "challenge": 17 },
+        "missions": [
+          {
+            "kind": "skill",
+            "count": 1
+          },
+          {
+            "kind": "variety",
+            "count": 2
+          },
+          {
+            "kind": "keepHp"
           }
         ]
       },

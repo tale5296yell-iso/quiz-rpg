@@ -77,7 +77,7 @@ describe('場面の並び', () => {
     expect(hana[beat + 1]?.act).toBeUndefined()
     expect(onStage(hana, beat, 'hanapyon')).toBe('hanapyon')
     // 石像は、いそが図鑑を見ている窓から最後まで反対を向き、はねずに下がる
-    const neko = road('ruins', 3)
+    const neko = road('ruins', 4)
     const turned = neko.findIndex((s) => s.flip === true)
     expect(turned).toBeGreaterThan(0)
     expect(neko.slice(turned).every((s) => s.flip === true)).toBe(true)

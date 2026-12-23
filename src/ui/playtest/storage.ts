@@ -3,7 +3,7 @@
 
 import { emptyLog, LOG_VERSION, type PlaytestLog } from './log.ts'
 
-const STORAGE_KEY = 'forest6-trial:playtest-log'
+const STORAGE_KEY = 'route32-trial:playtest-log'
 
 function isPlaytestLog(value: unknown): value is PlaytestLog {
   return (

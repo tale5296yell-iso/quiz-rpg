@@ -40,7 +40,7 @@ import {
   whistleFor,
   winFight,
 } from './debugOps.ts'
-import { forestTrial } from './forestTrial.ts'
+import { forestTrial, trialAreas } from './forestTrial.ts'
 import { TRIALS, type Trial, trialActions } from './volcanoTrial.ts'
 
 const EXP_STEP = 10
@@ -57,7 +57,10 @@ export type DebugPanelProps = {
 
 export default function DebugPanel({ state, dispatch, play, story, talking }: DebugPanelProps) {
   const params = new URLSearchParams(window.location.search)
-  const forest = params.has('forest')
+  const forest = params.has('forest') || params.has('route')
+  const [routeArea, setRouteArea] = useState(
+    () => trialAreas.find((a) => a === params.get('route')) ?? 'forest',
+  )
   const toy = params.has('toyland')
   const temple = !toy && params.has('seatemple')
   const trialId = toy ? 'toyland' : temple ? 'seatemple' : 'volcano'
@@ -71,7 +74,7 @@ export default function DebugPanel({ state, dispatch, play, story, talking }: De
   const ctx = readyCtx(state)
   const trialArea =
     open && state.route === 'title'
-      ? ctx?.index.areaById.get(forest ? 'forest' : trialId)
+      ? ctx?.index.areaById.get(forest ? routeArea : trialId)
       : undefined
   const [prepared, setPrepared] = useState(false)
   // 試遊では一覧を経由しない。戦闘開始時の絵の写しを取る前に敵と仲間の読み込みを済ませる。
@@ -123,28 +126,47 @@ export default function DebugPanel({ state, dispatch, play, story, talking }: De
         <div className="mt-1 flex max-h-[70dvh] flex-col gap-2 overflow-auto rounded border border-stone-400 bg-stone-50/95 p-2">
           {forest && trialArea !== undefined ? (
             <section className="grid gap-1 rounded border border-emerald-500 bg-emerald-50 p-2">
-              <strong className="text-sm">はじまりの森・6面の試作</strong>
-              <span>選んだ面まで開いた新しい冒険で、一覧を表示します。</span>
-              {trialArea.stages.slice(1).map((stage, i) => (
-                <button
-                  key={stage.name}
-                  type="button"
-                  className={button}
-                  disabled={
-                    !prepared ||
-                    talking ||
-                    state.storage === 'loading' ||
-                    state.storage === 'writeFailed'
-                  }
-                  onClick={() => {
-                    const actions = forestTrial(state, i + 1, newPlayerId(), Date.now())
-                    for (const action of actions) dispatch(action)
-                    if (actions.length > 0) setOpen(false)
-                  }}
-                >
-                  {i + 2}　{toPlainText(stage.name ?? '')}
-                </button>
-              ))}
+              <strong className="text-sm">第1〜5章・32面の試作</strong>
+              <select
+                className="rounded border bg-white p-2 text-base"
+                aria-label="試す章"
+                value={routeArea}
+                onChange={(e) => setRouteArea(e.target.value)}
+              >
+                {ctx?.content.areas
+                  .filter((a) => trialAreas.includes(a.id))
+                  .map((a) => (
+                    <option key={a.id} value={a.id}>
+                      第{a.order}章　{toPlainText(a.name)}
+                    </option>
+                  ))}
+              </select>
+              <span>
+                選んだ面まで開いた新しい冒険で、一覧を表示します。
+                {routeArea === 'forest' ? '第1面はパネルを閉じて「始める」から。' : ''}
+              </span>
+              {trialArea.stages.map((stage, i) =>
+                i === 0 && routeArea === 'forest' ? null : (
+                  <button
+                    key={stage.name}
+                    type="button"
+                    className={button}
+                    disabled={
+                      !prepared ||
+                      talking ||
+                      state.storage === 'loading' ||
+                      state.storage === 'writeFailed'
+                    }
+                    onClick={() => {
+                      const actions = forestTrial(state, i, newPlayerId(), Date.now(), routeArea)
+                      for (const action of actions) dispatch(action)
+                      if (actions.length > 0) setOpen(false)
+                    }}
+                  >
+                    {i + 1}　{toPlainText(stage.name ?? '')}
+                  </button>
+                ),
+              )}
             </section>
           ) : trialArea !== undefined ? (
             <section className="grid gap-1 rounded border border-amber-500 bg-amber-50 p-2">

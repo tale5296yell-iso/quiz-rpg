@@ -124,7 +124,7 @@ export default defineConfig(({ mode }) => ({
             // 新旧の技の説明・名前と共通の文言処理をまとめ、入口のサイズを抑える。
             {
               name: 'skill-text',
-              test: /src[\\/]text[\\/](allyArts|partySkills|names|entry|sentences)\.ts$/,
+              test: /src[\\/]text[\\/](allyArts|partySkills|names|entry|sentences|companions|field)\.ts$/,
             },
             // ゲームのロジック（M24 で仲間の仕組みが増え、入口のチャンクが 500kB を越えたため分けた）
             { name: 'game', test: /src[\\/]game[\\/]/ },

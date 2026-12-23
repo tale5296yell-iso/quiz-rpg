@@ -489,7 +489,14 @@ export const BALANCE = {
   },
   allyArts: {
     ...arts(
-      ['kinokon-forest', 'piyokoro-forest', 'yorupata-cave', 'makimaki-ruins', 'sasorin-ruins'],
+      [
+        'kinokon-forest',
+        'piyokoro-forest',
+        'yorupata-cave',
+        'makimaki-ruins',
+        'shikigame-ruins',
+        'sasorin-ruins',
+      ],
       '2倍',
       { ct: 3 },
       { ct: 3, turns: 2 },
@@ -500,6 +507,7 @@ export const BALANCE = {
         'maimain-forest',
         'shibukichi-forest',
         'yadorin-cave',
+        'kinchapo-cave',
         'togepon-ruins',
         'shishimee-festival',
       ],
@@ -541,7 +549,12 @@ export const BALANCE = {
       { ct: 2, extra: 1 },
     ),
     ...arts(['kumagon-forest'], '何度でも', { ct: 3 }, { ct: 2 }),
-    ...arts(['fugutto-cave', 'momonja-fruit'], '先駆け', { ct: 3, amt: 2 }, { ct: 3, amt: 3 }),
+    ...arts(
+      ['fugutto-cave', 'momonja-fruit', 'mitsujiro-fruit'],
+      '先駆け',
+      { ct: 3, amt: 2 },
+      { ct: 3, amt: 3 },
+    ),
     ...arts(
       ['kasakurage-cave'],
       '傘のしずく',
@@ -600,6 +613,7 @@ export const BALANCE = {
     ...arts(
       [
         'minotanu-snow',
+        'kanjiro-snow',
         'konmen-festival',
         'spanabi-factory',
         'miastar-observatory',
@@ -618,6 +632,7 @@ export const BALANCE = {
     ...arts(
       [
         'yamaneru-snow',
+        'yukemaru-snow',
         'sukuio-festival',
         'karakurinu-factory',
         'ringupen-observatory',

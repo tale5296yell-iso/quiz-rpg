@@ -39,6 +39,7 @@ const visuals: Readonly<Record<string, EnemyVisual>> = {
   yotsuban: { style: 'leaf', x: 0.56, y: 0.26 }, // 四つ葉の先
   // 2章
   hitoden: { style: 'light', x: 0.52, y: 0.54 }, // 星形の中心
+  kinchapo: { style: 'aqua', x: 0.82, y: 0.47 },
   yadorin: { style: 'ram', x: 0.31, y: 0.37 }, // 巻き貝
   fugutto: { style: 'aqua', x: 0.7, y: 0.49 }, // すぼめた口
   kasakurage: { style: 'bolt', x: 0.46, y: 0.87 }, // 触手の先
@@ -54,6 +55,7 @@ const visuals: Readonly<Record<string, EnemyVisual>> = {
   sunapyon: { style: 'wind', x: 0.41, y: 0.71 }, // 長い後ろ足
   korogashi: { style: 'hammer', x: 0.69, y: 0.67 }, // 砂の玉
   nagamimi: { style: 'wind', x: 0.18, y: 0.21 }, // 大きな耳
+  shikigame: { style: 'ram', x: 0.41, y: 0.4 },
   makimaki: { style: 'light', x: 0.52, y: 0.3 }, // 包帯の隙間
   kobukobu: { style: 'ram', x: 0.56, y: 0.67 }, // 肩
   tsubotto: { style: 'flame', x: 0.52, y: 0.28 }, // ふたの隙間
@@ -64,6 +66,7 @@ const visuals: Readonly<Record<string, EnemyVisual>> = {
   // 4章
   cheris: { style: 'leaf', x: 0.56, y: 0.46 }, // サクランボの葉
   mikankoro: { style: 'ram', x: 0.64, y: 0.46 }, // ミカンの甲羅
+  mitsujiro: { style: 'wind', x: 0.22, y: 0.39 },
   momonja: { style: 'wind', x: 0.19, y: 0.44 }, // 左右の葉
   yashizaru: { style: 'hammer', x: 0.22, y: 0.68 }, // 手のヤシ殻
   paihari: { style: 'ram', x: 0.33, y: 0.37 }, // とげのある背中
@@ -75,9 +78,11 @@ const visuals: Readonly<Record<string, EnemyVisual>> = {
   hanadori: { style: 'light', x: 0.53, y: 0.14 }, // 花の冠
   // 5章
   yukikko: { style: 'hammer', x: 0.25, y: 0.76 }, // 雪玉
+  kanjiro: { style: 'ram', x: 0.25, y: 0.8 },
   minotanu: { style: 'leaf', x: 0.47, y: 0.66 }, // みのの裾
   yuzaru: { style: 'aqua', x: 0.72, y: 0.67 }, // かごの周り
   fuyubane: { style: 'wind', x: 0.75, y: 0.5 }, // 白い両翼
+  yukemaru: { style: 'aqua', x: 0.52, y: 0.52 },
   yamaneru: { style: 'hammer', x: 0.25, y: 0.62 }, // 抱えた実
   tsunoshika: { style: 'light', x: 0.75, y: 0.1 }, // 角の氷
   sorikuzuri: { style: 'ram', x: 0.27, y: 0.62 }, // ベルトの前側

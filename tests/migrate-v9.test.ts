@@ -170,7 +170,7 @@ describe('v9 → v10 の途中セーブ', () => {
       const restored = read(raw)
       expect(battleOf(restored)).toMatchObject({ enemyHp: hp, damageDealt: 19 - hp })
       expect(read(restored)).toEqual(restored)
-      const file = JSON.stringify({ app: 'forest6-trial', kind: 'save', save: raw })
+      const file = JSON.stringify({ app: 'route32-trial', kind: 'save', save: raw })
       expect(parseImportText(file, ctx)).toEqual({ ok: true, save: restored, repairs: [] })
     }
     for (const [enemyHp, damageDealt] of [
@@ -298,7 +298,7 @@ describe('v9 → v10 の途中セーブ', () => {
     expect((await loadSaves(reopened, ctx)).players).toEqual([lost])
     expect(await reopened.loadAll()).toEqual(expect.arrayContaining([lost, bad]))
     reopened.close()
-    const text = (raw: unknown) => JSON.stringify({ app: 'forest6-trial', kind: 'save', save: raw })
+    const text = (raw: unknown) => JSON.stringify({ app: 'route32-trial', kind: 'save', save: raw })
     expect(parseImportText(text(ok), ctx)).toEqual({ ok: true, save: read(ok), repairs: [] })
     expect(parseImportText(text(bad), ctx)).toEqual({ ok: false, reason: 'failed' })
     expect(decodeSave(read(ok), ctx, { current: 9 })).toEqual({ ok: false, reason: 'newerVersion' })

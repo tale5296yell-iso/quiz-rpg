@@ -1,5 +1,50 @@
 {
   "monsters": {
+    "kinchapo": {
+      "aspect": 0.9903,
+      "eyes": {
+        "x": 0.38,
+        "y": 0.52,
+        "rx": 0.196,
+        "ry": 0.143
+      }
+    },
+    "shikigame": {
+      "aspect": 1.39,
+      "eyes": {
+        "x": 0.826,
+        "y": 0.195,
+        "rx": 0.17,
+        "ry": 0.135
+      }
+    },
+    "mitsujiro": {
+      "aspect": 1.036,
+      "eyes": {
+        "x": 0.601,
+        "y": 0.266,
+        "rx": 0.16,
+        "ry": 0.129
+      }
+    },
+    "kanjiro": {
+      "aspect": 0.9319,
+      "eyes": {
+        "x": 0.41,
+        "y": 0.22,
+        "rx": 0.14,
+        "ry": 0.075
+      }
+    },
+    "yukemaru": {
+      "aspect": 0.8347,
+      "eyes": {
+        "x": 0.68,
+        "y": 0.19,
+        "rx": 0.145,
+        "ry": 0.071
+      }
+    },
     "shibukichi": {
       "aspect": 1.1765,
       "eyes": {
@@ -1395,6 +1440,66 @@
     }
   },
   "backdrops": {
+    "cave-field-5": {
+      "kind": "field",
+      "aspect": 0.5629,
+      "vanish": [0.819, 0.365],
+      "encounter": [0.673, 0.489]
+    },
+    "cave-field-6": {
+      "kind": "field",
+      "aspect": 0.5629,
+      "vanish": [0.57, 0.404],
+      "encounter": [0.614, 0.511]
+    },
+    "ruins-field-5": {
+      "kind": "field",
+      "aspect": 0.5629,
+      "vanish": [0.23, 0.441],
+      "encounter": [0.608, 0.52]
+    },
+    "ruins-field-6": {
+      "kind": "field",
+      "aspect": 0.5629,
+      "vanish": [0.577, 0.391],
+      "encounter": [0.7, 0.511]
+    },
+    "fruit-field-5": {
+      "kind": "field",
+      "aspect": 0.5629,
+      "vanish": [0.585, 0.448],
+      "encounter": [0.717, 0.53]
+    },
+    "fruit-field-6": {
+      "kind": "field",
+      "aspect": 0.5629,
+      "vanish": [0.51, 0.45],
+      "encounter": [0.636, 0.531]
+    },
+    "snow-field-5": {
+      "kind": "field",
+      "aspect": 0.5629,
+      "vanish": [0.55, 0.384],
+      "encounter": [0.69, 0.502]
+    },
+    "snow-field-6": {
+      "kind": "field",
+      "aspect": 0.5629,
+      "vanish": [0.56, 0.36],
+      "encounter": [0.653, 0.5]
+    },
+    "snow-field-7": {
+      "kind": "field",
+      "aspect": 0.5629,
+      "vanish": [0.498, 0.416],
+      "encounter": [0.57, 0.525]
+    },
+    "snow-field-8": {
+      "kind": "field",
+      "aspect": 0.5629,
+      "vanish": [0.68, 0.405],
+      "encounter": [0.6, 0.52]
+    },
     "forest-battle": {
       "kind": "battle",
       "aspect": 0.75,

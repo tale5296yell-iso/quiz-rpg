@@ -70,9 +70,6 @@ export const DEFERRED_BACKDROP_AREA_IDS = [
   'toyland',
 ] as const
 
-/** 1エリアの背景の枚数（戦闘・すみか・道1〜4） */
-const BACKDROPS_PER_AREA = 6
-
 const DEFERRED_ALT = DEFERRED_BACKDROP_AREA_IDS.join('|')
 /** dist からの相対パス（assets/cave-field-1-xxxx.webp）で、先に保存しない背景か */
 const DEFERRED_BACKDROP_PATH = new RegExp(
@@ -103,7 +100,10 @@ export const AREA_BACKDROPS_CACHE = 'area-backdrops'
  * area-backdrops に残す枚数の上限（背景の枚数の2倍。描き直して名前のハッシュが変わったときに、古いファイルが溜まり続けない。
  * 計画レビュー E8）
  */
-export const AREA_BACKDROPS_MAX_ENTRIES = DEFERRED_BACKDROP_AREA_IDS.length * BACKDROPS_PER_AREA * 2
+export const AREA_BACKDROPS_MAX_ENTRIES =
+  Object.keys(artJson.backdrops).filter(
+    (name) => deferredBackdropArea(`assets/${name}-hash.webp`) !== null,
+  ).length * 2
 
 /** 先に保存しない背景なら、そのエリアの ID（そうでなければ null） */
 export function deferredBackdropArea(relPath: string): string | null {

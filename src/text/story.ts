@@ -1250,6 +1250,7 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
         { ...rest(900, by('hitoden', '……ぐう。')), asleep: true },
         { ...n('いそは しばらく、{日|ひ}よけに なって いた。'), asleep: true, quietly: true },
       ],
+      [], // 潮だまりの岩場では会話を挟まない。
       [
         n(
           '{勝負|しょうぶ}が {済|す}むと、ヤドリンは {恥|は}ずかしそうに {貝|かい}へ {隠|かく}れた。{後|うし}ろに、{小石|こいし}が {積|つ}んで ある。{少|すこ}し {先|さき}にも、その {先|さき}にも。',
@@ -1642,6 +1643,7 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
         rest(1000, by('nagamimi', '{朝|あさ}から {聞|き}いてるけど、まだ 「はじめに」の ところ。')),
         rest(700, by('nagamimi', '……あ、つっかえた。また、{最初|さいしょ}からだって。')),
       ],
+      [], // 砂にうもれた石畳では会話を挟まない。
       [
         n(
           '{勝負|しょうぶ}が {終|お}わると、{石|いし}の ネコは {左手|ひだりて}を {上|あ}げて、ぴたりと {止|と}まった。',
@@ -2015,6 +2017,7 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
           'この {先|さき}の {浜|はま}の ハンモック、{寝心地|ねごこち}は {最高|さいこう}なんだ。{寝返|ねがえ}りさえ {打|う}たなきゃね！',
         ),
       ],
+      [], // 花のトンネルでは会話を挟まない。
       [
         by('oumun', 'まいった！ マイッタ！ ……わっはっは！ ワッハッハ！'),
         iso('……それ、{誰|だれ}の まね？'),
@@ -2374,6 +2377,7 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
           '{二人|ふたり}は {並|なら}んで {雪玉|ゆきだま}を {転|ころ}がし、{頭|あたま}よりも ひと{回|まわ}り {大|おお}きな {胴体|どうたい}を {作|つく}った。',
         ),
       ],
+      [], // 雪の足あと道では会話を挟まない。
       [
         by('yuzaru', 'まいった。……ふう、{湯|ゆ}から {出|で}たら、ちょっと {冷|ひ}えちゃった。'),
         by(
@@ -2436,6 +2440,7 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
         { ...by('yamaneru', '……じゃあ、おやすみ。'), asleep: true },
         { ...iso('……おやすみなさい。'), asleep: true, quietly: true },
       ],
+      [], // 雪の湯だまりでは会話を挟まない。
       [
         by('mochiyaku', 'まいった！ ……おっとっと。'),
         n('モチヤクの {背中|せなか}で、きねが ごとんと {鳴|な}った。'),

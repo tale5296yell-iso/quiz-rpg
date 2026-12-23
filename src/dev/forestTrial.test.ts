@@ -8,8 +8,9 @@ import { type ActionBody, step } from '../game/run.ts'
 import { roadTalker, sceneSteps } from '../story/sceneSteps.ts'
 import { appReducer } from '../ui/state/appReducer.ts'
 import { currentSave, readyCtx } from '../ui/state/appState.ts'
-import { fieldSceneFor } from '../ui/view/fieldView.ts'
+import { fieldSceneFor, walkLineIndex } from '../ui/view/fieldView.ts'
 import { type HasScene, roadAfter, withTalker } from '../ui/view/storyView.ts'
+import { whistleField } from '../ui/view/whistleView.ts'
 import { clearStage, winFight } from './debugOps.ts'
 import { forestTrial } from './forestTrial.ts'
 
@@ -104,4 +105,34 @@ it('初回の第1面から、橋と石段を抜け、セーブしながらぬし
     if (index === 0) save = step(save, { type: 'firstWhistle', seed: 123, seq: save.eventSeq }, ctx)
   }
   expect(save.progress.clearedAreaIds).toContain('forest')
+})
+
+describe('第1〜5章の試遊パネル', () => {
+  it.each(['cave', 'ruins', 'fruit', 'snow'])(
+    '%s の全ステージで試遊を新規に開始し、試遊セーブを復元できる',
+    (areaId) => {
+      const target = ctx.index.areaById.get(areaId)
+      if (!target) throw new Error(areaId)
+      for (const [index] of target.stages.entries()) {
+        const next = forestTrial(state, index, 'trial', 1, areaId).reduce(appReducer, state)
+        const save = currentSave(next)
+        if (!save) throw new Error('開始できません')
+        expect(next.route).toBe('stages')
+        expect(next.stageAreaId).toBe(areaId)
+        expect(save.progress.reachedStage[areaId]).toBe(index)
+        expect(save.progress.clearedAreaIds).toHaveLength(target.order - 1)
+        expect(decodeSave(save, ctx)).toEqual({ ok: true, save, repairs: [] })
+      }
+    },
+  )
+})
+
+it('道を足しても笛で後の場面を先に見せず、ヤシの木陰から石柱へ進む', () => {
+  for (const a of ctx.content.areas.filter((a) => a.order <= 5)) {
+    expect(whistleField(a, 'zako')).toBe(`${a.id}-field-3`)
+    expect(whistleField(a, 'boss')).toBe(`${a.id}-field-4`)
+  }
+  expect(walkLineIndex(1, 2, 7, 'ruins-field-5')).toBe(5)
+  expect(walkLineIndex(1, 3, 7, 'ruins-field-6')).toBe(3)
+  expect(walkLineIndex(1, 2, 7, 'fruit-field-6')).toBe(6)
 })

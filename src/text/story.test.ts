@@ -71,14 +71,26 @@ const ZUKAN: readonly Item[] = Object.entries(STORY_ZUKAN).map(([id, text]) => (
 }))
 
 describe('物語の文', () => {
-  it('会話の窓は、地の文も せりふも、必ず 。！？… のどれかで終わる（いその指摘 2026-12-14）', () => {
-    const open = ITEMS.filter((i) => i.kind === 'talk' && !/[。！？…]$/.test(toPlainText(i.text)))
+  it('会話の窓は、引用の閉じかっこの手前も含め、。！？… のどれかで終わる', () => {
+    const open = ITEMS.filter(({ kind, key, text }) => {
+      if (kind !== 'talk') return false
+      const line = toPlainText(text)
+      // いそが読み上げる図鑑の書き込みだけ、句点なしの原文をそのまま引用する。
+      if (
+        key.startsWith('factory.road.3.') &&
+        line
+          .replaceAll(' ', '')
+          .endsWith('『おれが字を書き終わるまで、ホリモグがずっと手元を照らしてくれた』')
+      )
+        return false
+      return !/[。！？…][」』]?$/u.test(line)
+    })
     expect(open.map((i) => `${i.key}：${i.text}`)).toEqual([])
   })
-  it('会話の窓は、1文ごとに行が変わる（「」の中は続ける）', () => {
+  it('会話の窓は、1文ごとに行が変わる（「」と『』の中は続ける）', () => {
     const left = ITEMS.filter((i) => i.kind === 'talk').flatMap((i) =>
       toPlainText(breakSentences(i.text))
-        .replace(/「[^」]*」/gu, '')
+        .replace(/「[^」]*」|『[^』]*』/gu, '引用')
         .split('\n')
         .filter((row) => /[。！？](?![。！？]|$)/u.test(row)),
     )
@@ -110,10 +122,14 @@ describe('物語の文', () => {
     // 「帽子掛けだけが」「片付けが」「生け垣（いけがき）」の「けが」と、「温（あたた）かい」の「たたか」は別の語
     const banned =
       /戦[うわいっえ]|(?<!あ)たたか|倒[すれさしせ]|たお[すれしさ]|攻撃|こうげき|ケガ|(?<![だ付づい])けが|怪我/
-    const hits = [...ITEMS, ...ZUKAN].filter(({ text }) => {
-      const parsed = parseFurigana(text)
+    const hits = [...ITEMS, ...ZUKAN].filter(({ key, text }) => {
+      // ユキオサは、雪の中に出ていこうとするいその体を心配している。
+      const checked = key.startsWith('snow.boss.')
+        ? text.replace('おまえまで {雪|ゆき}の {中|なか}で {倒|たお}れたら、', '')
+        : text
+      const parsed = parseFurigana(checked)
       const ruby = parsed.ok ? parsed.segs.map((s) => ('ruby' in s ? s.ruby : s.t)).join('') : ''
-      return banned.test(toPlainText(text)) || banned.test(ruby)
+      return banned.test(toPlainText(checked)) || banned.test(ruby)
     })
     expect(hits.map((x) => x.key)).toEqual([])
   })
@@ -133,12 +149,13 @@ describe('章の中身', () => {
     }
   })
 
+  const isAreaMonster = (who: string) =>
+    !['narration', 'iso', 'mother', 'father', 'kinokon'].includes(who)
+
   it('道中で話すモンスターは1匹で、そのステージに出る（最初の相手になる）。相手は2体以上（勝った後に話すので）', () => {
     for (const area of areasJson) {
       for (const [i, lines] of (STORY_CHAPTERS[area.id]?.road ?? []).entries()) {
-        const who = new Set(
-          lines.map((l) => l.who).filter((w) => !['narration', 'iso', 'kinokon'].includes(w)),
-        )
+        const who = new Set(lines.map((l) => l.who).filter(isAreaMonster))
         const at = `${area.id} ${i + 1}`
         expect(who.size, at).toBeLessThanOrEqual(1)
         const stage = area.stages[i]
@@ -150,20 +167,41 @@ describe('章の中身', () => {
     }
   })
 
-  it('ぬしは、会ったときに「勝ったら渡す物がある」とだけ言い、手紙は章の終わりで渡される', () => {
+  it('ぬしは知恵比べの前に預かり物の話をし、その章の手紙は章末に開く', () => {
     for (const area of writtenAreas) {
       const c = STORY_CHAPTERS[area.id]
       const boss = baseIdOf(area.bossId)
       const plain = (lines: readonly StoryLine[] = []) =>
         toPlainText(lines.map((l) => l.text).join('')).replaceAll(' ', '')
-      expect(plain(c?.boss), area.id).toMatch(/勝ったら渡/)
-      expect(plain(c?.boss), area.id).not.toContain('手紙')
+      const promises: Partial<Record<string, string>> = {
+        cave: '勝ったら、この船で一番の宝を渡そう。',
+        observatory: '勝ったら、地図を渡して、屋根まで案内するよ。',
+        library: '次の地図も、お父さんから預かっていますよ。',
+      }
+      const host = c?.boss.filter((l) => l.who === boss)
+      expect(plain(host), area.id).toContain(promises[area.id] ?? '勝ったら渡')
+      // 祭りの舞台でいそが話すのは、島で読んだ手紙のこと。
+      const letters = c?.boss.flatMap((line) =>
+        plain([line]).includes('手紙') ? [[line.who, plain([line])]] : [],
+      )
+      expect(letters, area.id).toEqual(
+        area.id === 'festival' ? [['iso', 'お父さんの手紙に書いてあったんです。']] : [],
+      )
       for (const line of [c?.boss.at(-1), c?.bossShort, c?.after[0]])
         expect(line?.who, area.id).toBe(boss)
       const at = c?.ending.findIndex((p) => p.show === 'letter') ?? -1
       expect(at, area.id).toBeGreaterThan(0)
-      expect(plain(c?.ending[at - 1]?.lines), area.id).toContain('手紙')
+      expect(plain(c?.ending[at - 1]?.lines), area.id).toContain(
+        area.id === 'library' ? '薄い封筒を一通置いた。お父さんの字だ。' : '手紙',
+      )
     }
+  })
+
+  it('物語と図鑑でショカンの姿が一致する', () => {
+    const entrance = STORY_CHAPTERS.library?.boss.find((line) => line.enters === 'shokan')
+    const monster = monstersJson.find((m) => m.baseId === 'shokan')
+    expect(entrance?.text).toContain('マントヒヒ')
+    expect(monster?.description).toContain('マントヒヒ')
   })
 
   it('話し手のモンスターは、そのエリアにいる', () => {
@@ -184,9 +222,10 @@ describe('章の中身', () => {
         ...(c?.ending.flatMap((p) => p.lines) ?? []),
       ]
       for (const line of lines) {
-        if (['narration', 'iso'].includes(line.who)) continue
+        if (line.who === 'father') expect(area.id).toBe('forest')
+        if (line.who === 'mother') expect(['forest', 'festival']).toContain(area.id)
         // 最初の仲間のキノコンは、どの土地でも話してよい
-        if (line.who === 'kinokon') continue
+        if (!isAreaMonster(line.who)) continue
         expect(here.has(line.who), `${area.id}: ${line.who}`).toBe(true)
       }
     }

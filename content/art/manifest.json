@@ -203,7 +203,7 @@
     { "set": "mojikui", "base": "zako-library-3.png", "blink": "zako-library-3-blink.png", "clipX": [0, 535], "crop": [5, 200, 531, 563] },
     { "set": "runkusu", "base": "zako-library-3.png", "blink": "zako-library-3-blink.png", "clipX": [535, 1069], "crop": [534, 187, 527, 572] },
     { "set": "zousho", "base": "zako-library-3.png", "blink": "zako-library-3-blink.png", "clipX": [1069, 1672], "crop": [1077, 134, 587, 636] },
-    { "set": "shokan", "base": "shokan.png", "blink": "shokan-blink.png", "crop": [0, 0, 1252, 1254], "maxSize": 800 },
+    { "set": "shokan", "base": "shokan.png", "blink": "shokan-blink.png", "crop": [0, 0, 1254, 1254], "maxSize": 800 },
     { "set": "lumifere", "base": "rare-library.png", "blink": "rare-library-blink.png", "crop": [167, 161, 895, 937], "key": "green", "glow": "#fff9f0" },
     { "set": "hiimori", "base": "zako-volcano-1-v2.png", "blink": "zako-volcano-1-v2-blink.png", "clipX": [0, 483], "crop": [20, 24, 457, 478], "maxSize": 456 },
     { "set": "hinotoge", "base": "zako-volcano-1-v2.png", "blink": "zako-volcano-1-v2-blink.png", "clipX": [483, 1015], "crop": [489, 18, 512, 477], "maxSize": 456 },

@@ -1656,3 +1656,65 @@ body:has(.ma) .map-tabs {
     display: none;
   }
 }
+
+.st-card-text .st-name {
+  position: static;
+  display: block;
+  width: fit-content;
+  margin: 0 auto 0.6em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .st-act-dash {
+    animation: st-dash 900ms ease-in-out both;
+  }
+  .st-act-glow {
+    position: relative;
+    animation: st-glow 1.35s ease-out both;
+  }
+  .st-act-glow::after {
+    content: "";
+    position: absolute;
+    inset: -8%;
+    background: radial-gradient(ellipse at 50% 32%, rgb(255 235 144 / 0.5), transparent 55%);
+    animation: st-glow-light 1.35s ease-out both;
+  }
+}
+@keyframes st-dash {
+  40%,
+  65% {
+    transform: translateX(32%) rotate(6deg);
+  }
+}
+@keyframes st-glow {
+  40% {
+    transform: scale(1.05);
+  }
+}
+@keyframes st-glow-light {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+/* 回想の縁だけに薄くもやを残す。話者・文字・立ち絵には重ねない。 */
+.st-bg[data-memory]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse, transparent 48%, rgb(255 244 208 / 0.42) 100%);
+}
+/* 杖の跡が窓の下に隠れないように、足もとまで見せる。 */
+.st-bg[data-art="reviewOasisCane"] .st-page-frame {
+  height: calc(100% - min(205px, 36%));
+}
+.st-bg[data-art="reviewOasisCane"] .st-page-art {
+  object-fit: contain;
+}
+.st-bg[data-art="reviewOasisCane"] .st-page-back {
+  display: block;
+  opacity: 0.22;
+}

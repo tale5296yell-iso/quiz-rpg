@@ -9,7 +9,7 @@ import { STORY_LABEL, type StoryLetter } from '../text/story.ts'
 import { CmdButton } from '../ui/components/CmdButton.tsx'
 import { Ruby } from '../ui/components/Ruby.tsx'
 import { duckBgm } from '../ui/sound/player.ts'
-import { HANDS, type Hand, type HandLine, handLines } from './handwriting.ts'
+import { type Hand, type HandLine, handForLetter, handLines } from './handwriting.ts'
 
 /** 読んでいる間、曲を下げておく長さ（閉じたら戻す） */
 const READ_MS = 600_000
@@ -130,7 +130,7 @@ export function LetterSheet({
   readonly letter: StoryLetter
   readonly mode: DisplayMode
 }) {
-  const hand = HANDS[letter.stage]
+  const hand = handForLetter(letter)
   const lines = handLines(letter.lines, hand)
   // 一覧と開いた手紙とで、筆跡が同じでもにじみの有無が違うことがある。
   const filterId = `lt-ink-${useId()}`

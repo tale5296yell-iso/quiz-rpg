@@ -1,11 +1,7 @@
 // 手紙の手書きの字のゆれ（M22 の D5）。純粋関数。文字の位置から決まる値だけを使うので、毎回同じ形になる。
-// 弱りは薄さで見せない（インクの色は全段階で同じ）。strong＝太く迷いがない、thin＝少し細く、ところどころ力が抜ける、
-// shaky＝ここではじめて、かすかな震えと行の乱れ（5章から。いその指摘 2026-12-17：はっきり震わせると狙いが見えすぎて
-// オチが読めてしまう。「少し弱々しくなってきた」くらいに抑える）。はっきりした震えは faint（9章から）に回す。
-// 値の元は見本 prototype/v1.0/letter.html。
-
+// インクの色は固定。確認用台本で決めた章ごとの筆圧・行の傾き・線の揺れを使う。
 import { isRubySeg, parseFurigana } from '../data/furigana.ts'
-import type { LetterStage } from '../text/story.ts'
+import type { LetterStage, StoryLetter } from '../text/story.ts'
 
 export type Hand = {
   /** 線の太さ（足すふちの幅。px） */
@@ -26,86 +22,49 @@ export type Hand = {
   readonly fading: number
 }
 
-const STRONG: Hand = {
-  stroke: 1.25,
-  edge: 1,
-  grain: 0.05,
-  tilt: 1.3,
-  rise: 0.6,
-  scale: 0.035,
-  slope: -0.4,
-  slopeJitter: 0.15,
-  size: 22.5,
-  fading: 0,
-}
-/**
- * 11章からの震える字（M22 の見本 prototype/v1.0/letter.html の、もとの shaky の値）。
- * 浜でついた砂やにじみは、筆跡とは別に LetterPaper で重ねる。
- */
-export const TREMBLING: Hand = {
-  stroke: 0.62,
-  edge: 4.2,
-  grain: 0.1,
-  tilt: 4.6,
-  rise: 2.6,
-  scale: 0.1,
-  slope: 1.3,
-  slopeJitter: 0.8,
-  size: 21.5,
-  fading: 0.3,
+/** 線をかすれさせずに、ペン先の細さと行の乱れを少しずつ変える。 */
+function pen(stroke: number, slope: number, edge: number): Hand {
+  const progress = (1.22 - stroke) / 0.72
+  return {
+    stroke,
+    slope,
+    edge,
+    grain: 0.076,
+    tilt: 1.3 + 1.9 * progress,
+    rise: 0.6 + 1.1 * progress,
+    scale: 0.035 + 0.035 * progress,
+    slopeJitter: 0.15 + 0.33 * progress,
+    size: 22.5 - progress,
+    fading: 0.21 * progress,
+  }
 }
 
-/** かすかに震える字（5〜8章）。thin より少しゆれと行の乱れが増えるが、ひと目で「震えている」とは分からない程度 */
-const SHAKY: Hand = {
-  stroke: 0.58,
-  edge: 1.8,
-  grain: 0.06,
-  tilt: 2.3,
-  rise: 1.2,
-  scale: 0.055,
-  slope: 0.35,
-  slopeJitter: 0.35,
-  size: 21.5,
-  fading: 0.26,
-}
+const PENS = [
+  pen(1.22, -0.35, 0),
+  pen(1.17, -0.32, 0),
+  pen(1.09, -0.28, 0.5),
+  pen(1, -0.22, 0.7),
+  pen(0.92, -0.14, 0.95),
+  pen(0.85, -0.06, 1.15),
+  pen(0.78, 0.04, 1.4),
+  pen(0.71, 0.14, 1.7),
+  pen(0.64, 0.24, 2),
+  pen(0.57, 0.36, 2.4),
+  pen(0.5, 0.49, 2.9),
+] as const
 
-/**
- * はっきり震える字（9章から。M28）。SHAKY と TREMBLING の間くらいから始め、線のふちのゆがみは はっきり上げる
- * （8章 → 9章で「震えている」と分かる段。TREMBLING の強さは 11〜12章に取っておく）。値は仮公開で いそが見て決める
- */
-const FAINT: Hand = {
-  stroke: 0.6,
-  edge: 3.7,
-  grain: 0.08,
-  tilt: 3.4,
-  rise: 1.9,
-  scale: 0.075,
-  slope: 0.8,
-  slopeJitter: 0.55,
-  size: 21.5,
-  fading: 0.28,
-}
-
-/** 段階ごとの書きぶり。friend（13章から）は、そのエリアを作るときに決める（それまでは近い形） */
+/** 開発用の比較画面では段階ごとの見本を選べる */
 export const HANDS: Readonly<Record<LetterStage, Hand>> = {
-  strong: STRONG,
-  thin: {
-    stroke: 0.6,
-    edge: 1.1,
-    grain: 0.05,
-    tilt: 1.6,
-    rise: 0.8,
-    scale: 0.045,
-    slope: -0.1,
-    slopeJitter: 0.2,
-    size: 21.5,
-    fading: 0.22,
-  },
-  shaky: SHAKY,
-  faint: FAINT,
-  trembling: TREMBLING,
-  friend: STRONG,
+  strong: PENS[0],
+  thin: PENS[2],
+  shaky: PENS[4],
+  faint: PENS[8],
+  trembling: PENS[10],
+  friend: PENS[0],
 }
+
+export const handForLetter = (letter: StoryLetter): Hand =>
+  PENS[letter.chapter - 1] ?? HANDS[letter.stage]
 
 export type Glyph = {
   readonly ch: string
@@ -184,7 +143,7 @@ export function handLines(lines: readonly string[], hand: Hand): HandLine[] {
 /** 手紙で使う字（ふりがなは活字なので入れない）。pnpm letter-font が、この字だけの書体を作る */
 export function letterGlyphs(letters: readonly { readonly lines: readonly string[] }[]): string {
   const chars = letters.flatMap(({ lines }) =>
-    handLines(lines, STRONG).flatMap((l) =>
+    handLines(lines, HANDS.strong).flatMap((l) =>
       l.words.flatMap((w) => w.flatMap((g) => g.glyphs.map((x) => x.ch))),
     ),
   )

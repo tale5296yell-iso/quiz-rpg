@@ -67,28 +67,9 @@ After you finish this image, also give me a second image: an edit of that exact 
 
 ## 2. ぬし：ショカン（`shokan`・`shokan-blink`）
 
-**書き直した（2026-12-18）**：前の文は「両腕を上げて持ち物を掲げる」形だったので、エリア7・8と同じく動きのある1瞬にし、衣装と金の飾りで格を出す（README）。図書館の主で、父の冒険日誌の原本を預かっている（story.md 9章）。腕のない絵・やられた顔は作らない。2枚（ふつう・目閉じ）。
+2026-12-23 採用。白いたてがみのマントヒヒ。目線と大きな体で図書館のぬしの威厳を出す。金の丸めがね、赤い長衣、深緑の肩掛けに金の本と月桂樹の刺繍。首に鍵を下げ、両手で開いた本を抱える。第8章のテンモンに合わせて、毛の流れや布の陰まで描き込む。腕のない絵・やられた顔は作らない。
 
-**新しいチャット**で、見本に `content/art/raw/tenmon.jpg`（エリア8のぬし。画風と強さの見本）1枚を添付する。4枚出たら、いそが1枚を選ぶ。
-
-```
-Use the attached image ONLY as a reference for the drawing style, the line quality, the shading and the level of grandeur. Draw a completely different, original character: do NOT copy the sacred goat, its clothes or its pose. Ignore the background color of the attached image.
-Style: hand-painted digital illustration for a family storybook RPG, soft cel shading, clean warm dark-brown outlines (not black), strong golden rim light, rich warm colors, a light painterly texture, simple readable shapes that still look good when small. No text, no letters, no logos, no UI, no watermark.
-Subject: an original character for our own game: a big, wise old orangutan, the master librarian of a magical library, who keeps the original copies of the most precious travel journals. He looks dignified, powerful, very knowledgeable and a little magical. Kind at heart, never scary.
-Body: a big, strong orangutan with long reddish-orange fur, long powerful arms, wide cheek pads, kind deep eyes.
-Outfit (few and bold): a long deep red librarian's robe with gold embroidery and wide sleeves, a golden mantle collar, round golden glasses, a big golden key on a chain around his neck. The upper body is clothed.
-Signature item: one huge old book with golden corners, held open in one hand, its pages glowing softly with golden light.
-Pose: a dynamic three-quarter view, NOT facing straight to the front and NOT symmetrical. He stands tall and steps forward, holding the glowing open book out in front of his chest with one long arm, as if reading a powerful spell from it, his other hand raised beside his face with fingers spread, his robe and sleeves billowing.
-Camera: low angle looking up at him, strong foreshortening. His head, the open book and the raised hand are closest to the viewer and the largest.
-Head: very big and dominant, the head takes up about 40% of the figure height. Wise, sharp eyes behind the round glasses look straight at the viewer, a calm, confident half-smile with the mouth closed.
-Strength level: the guardian of the ninth area of a sixteen-area adventure, clearly mightier and more imposing than the sacred goat in the attached image.
-Overall silhouette: about as wide as it is tall (no wider than 1.15 times its height). The head, the face, the hands and the book are all in the upper two thirds of the figure; the bottom third is only the lower robe and his feet. Nothing is raised higher than the top of his head. The whole character is inside the image, with a little empty space around it. Square 1:1 image.
-Do not use any blue, cyan or purple colors on the character or its gear; shade cream parts with warm cream.
-Background: one flat, solid, pure blue color (#0050FF) only, the same color right up to the edges of the character. No glow or halo around the character, no gradient, no floor, no cast shadow, no floating sparkles, no effects, no other objects.
-Give me 4 different versions of this picture, each with a different pose and camera angle.
-```
-
-- 気に入らないときは、同じチャットで日本語で「構図を大幅に変えて、4パターン作って」と頼むと変わる（エリア8で分かった）
+通常絵は `content/art/raw/shokan.png`。まばたきは目のまわりだけを重ねる。本の光は画面左側の見開きから出す。
 
 **目を閉じた絵**：選んだ1枚を、同じチャットの続きで添付し直して、次を貼る。保存名は `shokan-blink`。
 

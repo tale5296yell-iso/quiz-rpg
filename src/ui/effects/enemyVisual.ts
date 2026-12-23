@@ -130,7 +130,7 @@ const visuals: Readonly<Record<string, EnemyVisual>> = {
   mojikui: { style: 'hammer', x: 0.87, y: 0.41 }, // 長い舌の先
   runkusu: { style: 'light', x: 0.41, y: 0.38 }, // 背中の魔法陣
   zousho: { style: 'ram', x: 0.4, y: 0.5 }, // 厚い肩
-  shokan: { style: 'light', x: 0.25, y: 0.38 }, // 開いた本の中央
+  shokan: { style: 'light', x: 0.19, y: 0.46 }, // 開いた本の中央
   lumifere: { style: 'light', x: 0.74, y: 0.29 }, // 体の青い模様
   // 10章
   hiimori: { style: 'flame', x: 0.24, y: 0.21 }, // しっぽの火

@@ -69,7 +69,7 @@ const talk = (
   // 寄る所は、次に替えるまで続く
   let view = look.view
   let flip = look.flip
-  let blind = look.blind
+  let blind: boolean | undefined = look.blind
   return lines.flatMap((line): SceneStep[] => {
     const { noFace, quiet, cue, light, act, asleep, quietly, pause } = line
     view = line.view ?? view
@@ -102,7 +102,7 @@ const talk = (
     const still: SceneStep = {
       ...rest,
       kind: 'still',
-      art: lineArt,
+      art: pause.art ?? lineArt,
       ms: pause.ms,
       title: false,
       veil: null,
@@ -212,6 +212,8 @@ export function sceneBgm(
  * ほかの1枚絵は、絵の中に描いてあるか、だれも描かない絵なので立たせない
  */
 const FLOOR_ARTS: ReadonlySet<StoryArt> = new Set([
+  'reviewMoon',
+  'reviewPond',
   'observatoryRoof',
   'observatoryDome',
   // 日誌の見開きには、話しているときもショカンの立ち絵を重ねない
@@ -247,9 +249,10 @@ export function onStage(
   index: number,
   host: string | null = null,
 ): string | null {
-  // 文のない間は、その前の窓と同じ
-  if (isPause(steps[index])) return onStage(steps, index - 1, host)
   const now = steps[index]
+  // 絵だけに切り替わる間は立ち絵を外す
+  if (now?.kind === 'still' && isPause(now))
+    return hasFloor(now.art) ? onStage(steps, index - 1, host) : null
   // 手紙の間は立ち絵を外す。閉じた後の間に、同じ部屋に残っていた子だけをふわっと戻す。
   const prev = steps[index - 1]
   const beforeLetter = steps[index - 2]
@@ -270,7 +273,7 @@ export function onStage(
   for (let i = index; i >= 0; i--) {
     const step = steps[i]
     if (isPause(step)) continue
-    if (step?.kind === 'talk' && step.line.art !== undefined) continue
+    if (step?.kind === 'talk' && step.line.art !== undefined && !hasFloor(step.art)) continue
     if (step?.kind !== 'talk' || !hasFloor(step.art)) break
     if (!UNSEEN.has(step.line.who)) return step.line.who
     if (step.line.enters !== undefined) return step.line.enters

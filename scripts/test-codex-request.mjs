@@ -1,7 +1,8 @@
-// GitHub の時刻と応答だけを使って、両者確認の再依頼を再現する。通信・書き込みなし。
+// GitHub の時刻と応答だけを使って、Codex の確認の再依頼を再現する。通信・書き込みなし。
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { run } from '../.github/scripts/ai-fix.mjs'
+import { history, run } from '../.github/scripts/ai-fix.mjs'
+import { codexResult, decideFix } from '../.github/scripts/ai-fix-guard.mjs'
 
 const user = { type: 'Bot', login: 'chatgpt-codex-connector[bot]' }
 const repo = { full_name: 'example/demo' }
@@ -63,7 +64,6 @@ async function collect(notes, { tick, reviews = [], env = {} } = {}) {
     REVIEW_MODE: 'full',
     CODEX_REQUEST_ID: '100',
     CODEX_REQUESTED_AT: requested,
-    CLAUDE_RESULT: JSON.stringify({ complete: true, head, required: [] }),
     HAS_PAT: 'false',
     ...env,
   }
@@ -161,4 +161,52 @@ test('依頼の情報が足りない場合は旧版の報告を採用せず、�
     },
   })
   assert.deepEqual(changed, { waits: 1, reason: '' })
+})
+
+test('Codex の今回の P0・P1・必須だけを修正し、旧版の予約と上限を維持する', () => {
+  const pull = {
+    url,
+    number: 1,
+    state: 'open',
+    draft: false,
+    base: { repo },
+    head: { repo, sha: head },
+    labels: [{ name: 'ai-review:full' }],
+  }
+  const lines = ['[P0] 重大', '[P1] 必須', '必須：修正', '[P2] 注意', '例 [P0]'].map((body, i) => ({
+    user,
+    body,
+    id: i + 1,
+    pull_request_url: url,
+    pull_request_review_id: review.id,
+    original_commit_id: head,
+  }))
+  const results = { codex: codexResult(pull, review, lines) }
+  const check = (patch) =>
+    decideFix({
+      repo: repo.full_name,
+      number: 1,
+      head,
+      pull,
+      results,
+      mode: 'full',
+      attempts: [],
+      ...patch,
+    })
+  assert.deepEqual(check(), { action: 'fix', round: 1, head, required: { codex: [1, 2, 3] } })
+  assert.equal(check({ results: {} }).action, 'wait')
+  assert.equal(check({ mode: 'codex' }).action, 'hold')
+  const attempts = history([
+    {
+      user: { type: 'Bot', login: 'github-actions[bot]' },
+      id: 123,
+      body: '<!-- ai-fix:v2 1 ' + 'b'.repeat(40) + ' ' + head + ' -->',
+    },
+  ])
+  assert.equal(check({ attempts }).action, 'hold')
+  pull.labels.push({ name: 'AIの直し-v2-1' })
+  assert.equal(check({ attempts }).round, 2)
+  assert.equal(check({ attempts, limit: 1 }).action, 'hold')
+  pull.labels.push({ name: '人の確認待ち' })
+  assert.equal(check({ attempts }).action, 'skip')
 })

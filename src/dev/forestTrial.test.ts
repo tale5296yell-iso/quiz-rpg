@@ -36,7 +36,7 @@ function trial(index: number) {
 
 describe('森の6面試作', () => {
   it('各面の戦闘数、道の絵と会話の有無を照合する', () => {
-    expect(area.stages.map((s) => s.zakoCount)).toEqual([2, 2, 2, 2, 3, 4])
+    expect(area.stages.map((s) => s.zakoCount)).toEqual([2, 2, 2, 3, 3, 4])
     expect(area.stages.map((s) => s.fields)).toEqual(
       ['1', 'sun', '2', 'steps', '3', '4'].map((k) => ['forest-field-' + k]),
     )
@@ -61,6 +61,7 @@ describe('森の6面試作', () => {
     const first = step(save, { ...start, seq: save.eventSeq }, ctx)
     const who = [undefined, undefined, 'hanapyon', 'shibukichi', 'nossori', 'fukuron'][i]
     if (who) expect(first.run?.zakoIds[0]).toBe(who + '-forest')
+    if (i === 3) expect(first.run?.zakoIds).toHaveLength(3)
     expect(decodeSave(first, ctx)).toEqual({ ok: true, save: first, repairs: [] })
     const fight = step(first, { type: 'advance', seq: first.eventSeq }, ctx)
     const won = winFight(fight, ctx)
@@ -94,6 +95,7 @@ it('初回の第1面から、橋と石段を抜け、セーブしながらぬし
     if (!body) throw new Error('行動がありません')
     save = step(save, { ...body, seq: save.eventSeq }, ctx)
     expect(save.run?.stageIndex).toBe(index)
+    if (index === 3) expect(save.run?.zakoIds).toHaveLength(3)
     const opponent = ['kinokon', undefined, 'hanapyon', 'shibukichi', 'nossori', 'fukuron'][index]
     if (opponent) expect(save.run?.zakoIds[0]).toBe(`${opponent}-forest`)
     expect(decodeSave(save, ctx)).toEqual({ ok: true, save, repairs: [] })

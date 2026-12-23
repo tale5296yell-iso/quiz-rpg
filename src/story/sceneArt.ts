@@ -34,6 +34,7 @@ import observatoryRoof from './assets/story-observatory-roof.webp'
 import reviewBird from './assets/story-review-bird.webp'
 import reviewBookmark from './assets/story-review-bookmark.webp'
 import reviewBoxPlan from './assets/story-review-box-plan.webp'
+import reviewCoral from './assets/story-review-coral.webp'
 import reviewEnvelope from './assets/story-review-envelope.webp'
 import reviewFestival from './assets/story-review-festival.webp'
 import reviewFlower from './assets/story-review-flower.webp'
@@ -46,6 +47,7 @@ import reviewPond from './assets/story-review-pond.webp'
 import reviewPorch from './assets/story-review-porch.webp'
 import reviewPouch from './assets/story-review-pouch.webp'
 import reviewSew from './assets/story-review-sew.webp'
+import reviewWaiting from './assets/story-review-waiting.webp'
 import reviewWindowWave from './assets/story-review-window-wave.webp'
 import sewing from './assets/story-sewing.webp'
 import sunrise from './assets/story-sunrise.webp'
@@ -87,9 +89,11 @@ export const standsFar = (step: SceneStep | undefined): boolean =>
   STORY_ART[step.art].far === true
 
 export const STORY_ART: Readonly<Record<StoryArt, StoryPicture>> = {
+  reviewWaiting: { url: reviewWaiting },
   reviewPorch: { url: reviewPorch },
   reviewHill: { url: reviewHill },
   reviewBird: { url: reviewBird },
+  reviewCoral: { url: reviewCoral },
   reviewEnvelope: { url: reviewEnvelope, shows: ['mother'] },
   reviewHatTable: { url: reviewHatTable },
   reviewFlower: { url: reviewFlower, shows: ['nossori'] },

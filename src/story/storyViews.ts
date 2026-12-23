@@ -19,7 +19,6 @@ export const WIDE_ASPECT = 3 / 4
 const TALK_HEIGHT = 205
 
 export const STORY_VIEWS: Readonly<Record<StoryView, Spot>> = {
-  porchPath: [2.5, 90, 45],
   whole: [1, 50, 50],
   // 地図：海と砂漠・いちばん上の雲・下の小さな家
   mapSea: [1.8, 74, 43],

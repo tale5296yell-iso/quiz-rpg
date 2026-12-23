@@ -1,6 +1,7 @@
 // 物語の場面の並びと、手書きの字（M22 の D2・D5）
 
 import { describe, expect, it } from 'vitest'
+import { toPlainText } from '../data/furigana.ts'
 import { breakSentences } from '../text/sentences.ts'
 import { STORY_CHAPTERS, type StoryView } from '../text/story.ts'
 import type { StoryScene } from '../ui/view/storyView.ts'
@@ -170,16 +171,51 @@ describe('絵だけを見せる間と、静かな場面', () => {
     expect(cave.findIndex((s) => s.kind === 'letter')).toBeLessThan(dawn)
     expect(cave.slice(dawn, still).map((_, i) => dawnLevel(cave, dawn + i))).toEqual([0, 1, 2])
   })
-  it('玄関で家の曲と鳥の声。丘を下りるときだけ曲が止まり、風の音にタイトルの曲が重なる', () => {
+  it('誕生日の窓辺から、父との約束を思い出し、翌朝ひとりで出発する', () => {
+    const steps = sceneSteps({ kind: 'prologue' })
+    const opening = steps.find((s) => s.kind === 'talk')
+    expect(toPlainText(opening?.line.text ?? '').replace(/\s/gu, '')).toBe(
+      '森のはずれの小さな家で、いそは今朝も窓に鼻をくっつけていた。',
+    )
+    for (const [art, words] of [
+      ['homeCake', '13歳のお誕生日、おめでとう。'],
+      ['memo', '今度はお父さんが待つ番だって。'],
+      ['windowMother', '明日の朝、出発する！'],
+      ['reviewPorch', '森のぬしに道を聞いてごらん。'],
+      ['reviewPorch', 'いってらっしゃい。お父さんによろしくね。'],
+    ] as const) {
+      const text = steps.flatMap((s) =>
+        s.kind === 'talk' && s.art === art ? [toPlainText(s.line.text)] : [],
+      )
+      expect(text.join('').replace(/\s/gu, ''), art).toContain(words)
+    }
+  })
+  it('森の入り口で道に迷うのを恐れ、片足で止まった理由を勝負の後でキノコンに打ち明ける', () => {
+    const entry = sceneSteps({ kind: 'entry', areaId: 'forest' })
+    const before = sceneSteps({ kind: 'tutorial', areaId: 'forest', part: 'before' })
+    const after = sceneSteps({ kind: 'tutorial', areaId: 'forest', part: 'after' })
+    const text = (steps: readonly SceneStep[]) =>
+      steps
+        .flatMap((s) => (s.kind === 'talk' ? [toPlainText(s.line.text)] : []))
+        .join('')
+        .replace(/\s/gu, '')
+    expect(text(entry)).toMatch(/道に迷ったら、どうしよう。.*右足を止めた。$/u)
+    expect(text(before)).toMatch(
+      /^ねえ、きみ。.*片足で何してるの？.*三つ正解したら、きみの勝ちだよ。/u,
+    )
+    expect(text(after)).toContain('僕も、さっき帰ろうかと思ってた。だから、ずっと片足で？')
+    expect(text(after)).toContain('二人で行こう！')
+  })
+  it('窓辺で家の曲と鳥の声。封を切るときと丘を下りるときに曲が止まり、風の音にタイトルの曲が重なる', () => {
     const steps = sceneSteps({ kind: 'prologue' })
     const runs: string[] = []
     for (const s of steps) {
       const now = s.quiet === true ? '無音' : (s.bgm ?? '画面の曲')
       if (runs.at(-1) !== now) runs.push(now)
     }
-    expect(runs).toEqual(['home', '無音', 'title'])
-    expect(steps[0]).toMatchObject({ kind: 'still', art: 'reviewPorch', sound: 'birds' })
-    expect(steps.filter((s) => s.quiet)).toHaveLength(1)
+    expect(runs).toEqual(['home', '無音', 'home', '無音', 'title'])
+    expect(steps[0]).toMatchObject({ kind: 'still', art: 'reviewWaiting', sound: 'birds' })
+    expect(steps.filter((s) => s.quiet)).toHaveLength(3)
     expect(steps.at(-2)).toMatchObject({
       kind: 'talk',
       art: 'reviewHill',
@@ -249,14 +285,20 @@ describe('音と光', () => {
   it('手紙の音は、キノコンに見せるときと、誕生日の朝に封を切るときに一度ずつ鳴る', () => {
     const first = sceneSteps({ kind: 'tutorial', areaId: 'forest', part: 'after' })
     expect(first.flatMap((s) => s.cue ?? [])).toEqual(['paper'])
-    const steps = sceneSteps({ kind: 'road', areaId: 'forest', stageIndex: 2 })
+    const steps = sceneSteps({ kind: 'prologue' })
     const at = steps.findIndex((s) => s.cue === 'paper')
     expect(steps.flatMap((s) => s.cue ?? [])).toEqual(['paper'])
     expect(steps.slice(at, at + 3)).toMatchObject([
       { kind: 'talk', art: 'reviewEnvelope', quiet: true },
       { kind: 'still', art: 'memo', inTalk: true, quiet: true },
-      { kind: 'talk', art: 'memo', line: { who: 'mother' } },
+      {
+        kind: 'talk',
+        art: 'memo',
+        line: { who: 'narration', text: expect.stringContaining('どこにも') },
+      },
     ])
+    const bridge = sceneSteps({ kind: 'road', areaId: 'forest', stageIndex: 2 })
+    expect(bridge.some((s) => s.cue === 'paper')).toBe(false)
   })
   it('祭りの舞台で母の言葉を思い出す間だけ窓辺に戻り、花火の音で舞台に戻る', () => {
     const scene = { kind: 'boss', areaId: 'festival', first: true } as const
@@ -301,13 +343,12 @@ describe('音と光', () => {
     const steps = sceneSteps({ kind: 'road', areaId: 'forest', stageIndex: 2 })
     const from = steps.findIndex((s) => s.blind === true)
     expect(from).toBeGreaterThan(0)
-    expect(steps.slice(from, from + 3)).toMatchObject([
+    expect(steps.slice(from, from + 2)).toMatchObject([
       { kind: 'talk', art: 'reviewHatTable', blind: true, noFace: true },
       { kind: 'still', art: 'reviewHatTable', blind: true, noFace: true },
-      { kind: 'talk', line: { who: 'mother' }, blind: true, noFace: true },
     ])
-    expect(steps.slice(from + 3).some((s) => s.blind === true)).toBe(false)
-    expect(onStage(steps, from + 3)).toBe('kinokon')
+    expect(steps.slice(from + 2).some((s) => s.blind === true)).toBe(false)
+    expect(onStage(steps, from + 2)).toBe('kinokon')
   })
   it('手紙を閉じた後は、文を出さずに、絵と音だけの間を置く', () => {
     for (const areaId of Object.keys(STORY_CHAPTERS)) {
@@ -475,6 +516,17 @@ describe('道に立っているモンスター（onStage）', () => {
       art: 'seatempleHall',
       quiet: true,
       letter: { stage: 'trembling', sandy: true },
+    })
+    const reef = steps.findIndex((s) => artOf(s) === 'reviewCoral')
+    expect(reef).toBeGreaterThan(letter)
+    expect(turnOf(steps, reef - 1, reef)).toBe('slow')
+    expect(steps[reef]).toMatchObject({ kind: 'still', ms: 1100 })
+    expect(steps[reef + 1]).toMatchObject({ kind: 'talk', art: 'reviewCoral' })
+    expect(steps[reef + 2]).toMatchObject({
+      kind: 'still',
+      art: 'reviewCoral',
+      veil: 'black',
+      ms: 1600,
     })
     const beach = steps.findIndex((s) => s.kind === 'talk' && s.art === 'seatempleBeach')
     expect(beach).toBeGreaterThan(letter)
@@ -716,8 +768,16 @@ describe('絵の替わり方（いその指摘 2026-12-14「ぱっと切り替�
   }
   it('続く絵はふつうに溶け、時間や場所が飛ぶ所と、暗い画面や白い光を通る所はゆっくり', () => {
     expect(turnsOf({ kind: 'prologue' })).toEqual([
+      'reviewWaiting→homeCake melt',
+      'homeCake→reviewEnvelope melt',
+      'reviewEnvelope→memo melt',
+      'memo→windowMother melt',
+      'windowMother→reviewPorch slow',
       'reviewPorch→leave melt',
       'leave→reviewHill slow',
+    ])
+    expect(turnsOf({ kind: 'road', areaId: 'seatemple', stageIndex: 1 })).toEqual([
+      'place→reviewCoral melt',
     ])
     expect(turnsOf({ kind: 'whistle' })).toEqual([
       'place→homeCake melt',
@@ -730,10 +790,7 @@ describe('絵の替わり方（いその指摘 2026-12-14「ぱっと切り替�
     ])
     expect(turnsOf({ kind: 'road', areaId: 'forest', stageIndex: 2 })).toEqual([
       'place→homeCake melt',
-      'homeCake→reviewEnvelope melt',
-      'reviewEnvelope→memo melt',
-      'memo→windowMother melt',
-      'windowMother→reviewHatTable melt',
+      'homeCake→reviewHatTable melt',
       'reviewHatTable→place melt',
     ])
     expect(turnsOf({ kind: 'ending', areaId: 'forest' })).toEqual([
@@ -827,7 +884,7 @@ describe('絵への寄りと、話す人の顔（いその指摘 2026-12-14）',
       }
       return runs.filter((key) => !key.endsWith(':whole'))
     }
-    expect(viewsOf({ kind: 'prologue' })).toEqual(['reviewPorch:porchPath', 'reviewHill:sky'])
+    expect(viewsOf({ kind: 'prologue' })).toEqual(['reviewHill:sky'])
     expect(viewsOf({ kind: 'road', areaId: 'forest', stageIndex: 1 })).toEqual([
       'mapNight:mapSea',
       'mapNight:mapTop',
@@ -848,14 +905,16 @@ describe('絵への寄りと、話す人の顔（いその指摘 2026-12-14）',
         s.kind === 'talk' && faceOf(s) !== null ? [[s.line.who, s.art]] : [],
       )
     expect(faces({ kind: 'prologue' })).toEqual([
+      ['mother', 'reviewWaiting'],
+      ['mother', 'homeCake'],
+      ['mother', 'homeCake'],
+      ['mother', 'memo'],
+      ['mother', 'reviewPorch'],
       ['mother', 'reviewPorch'],
       ['mother', 'reviewPorch'],
     ])
     expect(faces({ kind: 'road', areaId: 'forest', stageIndex: 1 })).toEqual([])
     expect(faces({ kind: 'road', areaId: 'forest', stageIndex: 2 })).toEqual([
-      ['mother', 'homeCake'],
-      ['mother', 'homeCake'],
-      ['mother', 'memo'],
       ['mother', 'reviewHatTable'],
       ['mother', 'reviewHatTable'],
     ])

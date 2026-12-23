@@ -79,6 +79,7 @@ function Picture({
   const light = art === null ? lightOf(steps, index) : null
   const memory =
     art !== null &&
+    scene.kind !== 'prologue' &&
     ((scene.kind === 'boss' && art === 'reviewOasisCane') ||
       (scene.kind === 'road' && scene.areaId === 'forest' && art !== 'reviewFlower') ||
       (scene.kind === 'ending' && scene.areaId === 'forest' && art !== 'campfire') ||

@@ -9,6 +9,7 @@
 import { expect, type Page, test } from '@playwright/test'
 import { toPlainText } from '../src/data/furigana.ts'
 import {
+  PROLOGUE,
   STORY_BEFORE_WHISTLE,
   STORY_CHAPTERS,
   STORY_TUTORIAL,
@@ -116,13 +117,19 @@ async function readScene(
       await expect(layer.locator('.st-page-art'), label).toBeVisible()
     }
     // 森の笛と小道・橋の挿絵は回想。章末は、たき火に戻るたびにもやが晴れる。
-    const memory = line.art !== undefined && line.art !== 'campfire' && line.art !== 'reviewFlower'
+    const memory =
+      kind !== 'prologue' &&
+      line.art !== undefined &&
+      line.art !== 'campfire' &&
+      line.art !== 'reviewFlower'
     await expect(layer.locator('[data-memory="true"]'), label).toHaveCount(memory ? 1 : 0)
     if (line.blind !== undefined)
       await expect(layer.locator('.st-veil-black'), label).toHaveCount(line.blind ? 1 : 0)
     if (line.together) await expect(st.locator('.st-name'), label).toHaveText('いそとキノコン')
     if (index === 1) await measureScene(page, name)
-    await st.locator('.st-tap').click()
+    // 序章は最後の窓まで絵と文を確かめ、タイトルを飛ばして地図へ。
+    const skip = kind === 'prologue' && index === steps.length
+    await st.locator(skip ? '.st-skip' : '.st-tap').click()
     if (line.pause?.art === 'memo') {
       await expect(layer.locator('.st-page')).toHaveAttribute('data-art', 'memo')
       await expect(layer.locator('.st-page-art')).toBeVisible()
@@ -141,17 +148,12 @@ test('物語の通し：プロローグから森のぬしと手紙まで', async
   await page.goto('/?debug&seed=7')
   await createPlayer(page)
 
-  // 玄関の絵だけの間から最初の窓に移り、［とばす］で地図へ。
-  const prologue = page.locator(scene('prologue'))
-  await expect(prologue).toBeVisible()
-  await waitForLine(page, 'prologue')
-  await expect(prologue.locator('.st-page')).toHaveAttribute('data-art', 'reviewPorch')
-  await expect(prologue.locator('.st-page-art')).toBeVisible()
-  await measureScene(page, '01-prologue')
-  await prologue.locator('.st-tap').click()
-  await waitForLine(page, 'prologue')
-  await prologue.locator('.st-skip').click()
-  await expect(prologue).toHaveCount(0)
+  // 誕生日の窓辺から翌朝の丘まで。笛と帽子の回想と違い、同じケーキの絵にももやは掛けない。
+  const prologue = PROLOGUE.flatMap<ReadingStep>(({ art, lines }) =>
+    art === 'card' ? lines : lines.map((line) => ({ art, ...line })),
+  )
+  expect(prologue[0]).toMatchObject({ art: 'reviewWaiting' })
+  await readScene(page, 'prologue', '01-prologue', prologue)
   await page.waitForTimeout(GUARD_MS)
   await page.locator('.ma .st-tap').click()
   await expect(page.locator('.ma')).toHaveCount(0)

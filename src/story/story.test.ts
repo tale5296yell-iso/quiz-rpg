@@ -48,6 +48,15 @@ describe('場面の並び', () => {
         ).toBe(true)
     }
   })
+  it('暗転中の掛け合いには名札を出し、火山と神殿の独り言には出さない', () => {
+    for (const areaId of ['factory', 'volcano', 'seatemple']) {
+      const spoken = sceneSteps({ kind: 'ending', areaId }).filter(
+        (s) => s.kind === 'card' && s.line.who !== 'narration',
+      )
+      expect(spoken.length).toBeGreaterThan(0)
+      for (const step of spoken) expect(step).toMatchObject({ showName: areaId === 'factory' })
+    }
+  })
   it('2回目からの ぬしの前は1窓。負けた後はお父さんの伝言、勝った後の遊び直しは別の文（決めていなければ同じ）', () => {
     const line = (areaId: string, cleared: boolean) => {
       const steps = sceneSteps({ kind: 'boss', areaId, first: false, cleared })

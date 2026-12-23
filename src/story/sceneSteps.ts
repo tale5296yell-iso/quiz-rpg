@@ -56,7 +56,7 @@ export type SceneStep = Look &
         readonly inTalk?: true
       }
     /** 暗い画面の真ん中に、文だけ（プロローグの はじめと、時がたったとき） */
-    | { readonly kind: 'card'; readonly line: StoryLine }
+    | { readonly kind: 'card'; readonly line: StoryLine; readonly showName?: boolean }
     /** 手紙。art：後ろに残しておく絵 */
     | { readonly kind: 'letter'; readonly letter: StoryLetter; readonly art: StoryArt }
   )
@@ -136,7 +136,12 @@ const pages = (list: readonly StoryPage[], letters: readonly StoryLetter[] = [])
       return own === undefined || art === 'card'
         ? []
         : [{ kind: 'letter', letter: own, art, ...look, cue: 'paper' }]
-    if (art === 'card') return first(lines.map((line) => ({ kind: 'card', line, ...look })))
+    if (art === 'card') {
+      // 暗転中に複数の人が話すときだけ名札を出す。いその独り言は従来どおり文だけ。
+      const voices = new Set(lines.map((l) => l.who).filter((who) => who !== 'narration'))
+      const showName = voices.size > 1
+      return first(lines.map((line) => ({ kind: 'card', line, showName, ...look })))
+    }
     const silent: SceneStep[] =
       still === undefined
         ? []

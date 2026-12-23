@@ -10,7 +10,7 @@ import { decodeSave } from './decode.ts'
 /** 読み込むファイルの大きさの上限（1人分は数十KB。読む前に確かめる） */
 export const MAX_IMPORT_BYTES = 1024 * 1024
 
-const EXPORT_APP = 'shitteru-quest'
+const EXPORT_APP = 'forest6-trial'
 const EXPORT_KIND = 'save'
 
 export type ExportFile = {

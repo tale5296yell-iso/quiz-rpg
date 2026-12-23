@@ -495,7 +495,14 @@ export const BALANCE = {
       { ct: 3, turns: 2 },
     ),
     ...arts(
-      ['mokomoko-forest', 'maimain-forest', 'yadorin-cave', 'togepon-ruins', 'shishimee-festival'],
+      [
+        'mokomoko-forest',
+        'maimain-forest',
+        'shibukichi-forest',
+        'yadorin-cave',
+        'togepon-ruins',
+        'shishimee-festival',
+      ],
       '受け流し',
       { ct: 3, amt: 35 },
       { ct: 3, amt: 50 },

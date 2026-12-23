@@ -778,6 +778,7 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
         iso('わっ！'),
         n('{慌|あわ}てて つばを {上|あ}げると、キノコンが {笑|わら}って いた。'),
       ],
+      [], // 川べりの石段では会話を挟まない。
       [
         unseen(
           n(

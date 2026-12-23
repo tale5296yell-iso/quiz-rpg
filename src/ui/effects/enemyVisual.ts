@@ -29,6 +29,7 @@ const visuals: Readonly<Record<string, EnemyVisual>> = {
   mokomoko: { style: 'ram', x: 0.5, y: 0.59 }, // ふわふわの胸
   piyokoro: { style: 'wind', x: 0.25, y: 0.55 }, // 開いた両翼
   hanapyon: { style: 'leaf', x: 0.51, y: 0.33 }, // 頭の花
+  shibukichi: { style: 'aqua', x: 0.5, y: 0.53 }, // 首の水しぶき
   maimain: { style: 'aqua', x: 0.73, y: 0.59 }, // 渦巻く殻
   bunbun: { style: 'claw', x: 0.21, y: 0.26 }, // 羽の先
   donguri: { style: 'ram', x: 0.57, y: 0.63 }, // 丸い実

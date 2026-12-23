@@ -1,0 +1,105 @@
+import { describe, expect, it } from 'vitest'
+import { readyState } from '../../tests/fixtures/appState.ts'
+import { fresh } from '../../tests/fixtures/play.ts'
+import { loadContent } from '../data/load.ts'
+import { decodeSave } from '../db/decode.ts'
+import { BALANCE } from '../game/balance.ts'
+import { type ActionBody, step } from '../game/run.ts'
+import { roadTalker, sceneSteps } from '../story/sceneSteps.ts'
+import { appReducer } from '../ui/state/appReducer.ts'
+import { currentSave, readyCtx } from '../ui/state/appState.ts'
+import { fieldSceneFor } from '../ui/view/fieldView.ts'
+import { type HasScene, roadAfter, withTalker } from '../ui/view/storyView.ts'
+import { clearStage, winFight } from './debugOps.ts'
+import { forestTrial } from './forestTrial.ts'
+
+const original = fresh()
+const state = appReducer(readyState([original]), {
+  type: 'contentLoaded',
+  content: await loadContent(),
+  balance: BALANCE,
+})
+const ctx = readyCtx(state)
+const area = ctx?.index.areaById.get('forest')
+if (!ctx || !area) throw new Error('コンテンツがありません')
+const has: HasScene = (scene) => sceneSteps(scene).length > 0
+function trial(index: number) {
+  const next = forestTrial(state, index, 'trial', 1).reduce(appReducer, state)
+  const save = currentSave(next)
+  if (!save) throw new Error('開始不可')
+  expect(next.players[0]).toBe(original)
+  expect(next.route).toBe('stages')
+  expect(next.stageAreaId).toBe('forest')
+  expect(save.progress.reachedStage.forest).toBe(index)
+  return save
+}
+
+describe('森の6面試作', () => {
+  it('各面の戦闘数、道の絵と会話の有無を照合する', () => {
+    expect(area.stages.map((s) => s.zakoCount)).toEqual([2, 2, 2, 2, 3, 4])
+    expect(area.stages.map((s) => s.fields)).toEqual(
+      ['1', 'sun', '2', 'steps', '3', '4'].map((k) => ['forest-field-' + k]),
+    )
+    for (const [i, s] of area.stages.entries()) {
+      expect(has({ kind: 'road', areaId: 'forest', stageIndex: i })).toBe(i !== 0 && i !== 3)
+      for (let n = 0; n < s.zakoCount; n++)
+        expect(fieldSceneFor(area, i, n, ctx.content.art).name).toBe(s.fields?.[0])
+    }
+  })
+  it.each([1, 2, 3, 4, 5])('第%d面の次から始める試遊・保存・会話・ぬし', (i) => {
+    const save = trial(i)
+    expect(decodeSave(save, ctx)).toEqual({ ok: true, save, repairs: [] })
+    const body: ActionBody = {
+      type: 'startStage',
+      areaId: 'forest',
+      stageIndex: i,
+      party: save.progress.party,
+      seed: 45,
+    }
+    const start = withTalker(save, [body], ctx, has, roadTalker)[0]
+    if (!start) throw new Error('開始不可')
+    const first = step(save, { ...start, seq: save.eventSeq }, ctx)
+    const who = [undefined, undefined, 'hanapyon', 'shibukichi', 'nossori', 'fukuron'][i]
+    if (who) expect(first.run?.zakoIds[0]).toBe(who + '-forest')
+    expect(decodeSave(first, ctx)).toEqual({ ok: true, save: first, repairs: [] })
+    const fight = step(first, { type: 'advance', seq: first.eventSeq }, ctx)
+    const won = winFight(fight, ctx)
+    expect(roadAfter(won, [{ type: 'next' }], ctx, has, roadTalker)).toEqual(
+      i === 3 ? null : { kind: 'road', areaId: 'forest', stageIndex: i },
+    )
+    const clear = clearStage(won, ctx, () => false)
+    expect(clear.run?.battle?.phase).toBe('won')
+    expect(clear.run?.battle?.isBoss).toBe(i === 5)
+    if (i === 5) expect(clear.progress.clearedAreaIds).toContain('forest')
+    else {
+      const go = withTalker(clear, [{ type: 'nextStage' }], ctx, has, roadTalker)[0]
+      if (!go) throw new Error('次に進めません')
+      const next = step(clear, { ...go, seq: clear.eventSeq }, ctx)
+      expect(next.run?.stageIndex).toBe(i + 1)
+      expect(next.run?.zakoIds[0]).toBe(
+        ['', 'hanapyon', 'shibukichi', 'nossori', 'fukuron'][i] + '-forest',
+      )
+    }
+  })
+})
+
+it('初回の第1面から、橋と石段を抜け、セーブしながらぬしまで進める', () => {
+  let save = fresh()
+  for (let index = 0; index < 6; index++) {
+    const start: ActionBody =
+      index === 0
+        ? { type: 'startStage', areaId: 'forest', stageIndex: index, seed: 917, party: [] }
+        : { type: 'nextStage' }
+    const body = withTalker(save, [start], ctx, has, roadTalker)[0]
+    if (!body) throw new Error('行動がありません')
+    save = step(save, { ...body, seq: save.eventSeq }, ctx)
+    expect(save.run?.stageIndex).toBe(index)
+    const opponent = ['kinokon', undefined, 'hanapyon', 'shibukichi', 'nossori', 'fukuron'][index]
+    if (opponent) expect(save.run?.zakoIds[0]).toBe(`${opponent}-forest`)
+    expect(decodeSave(save, ctx)).toEqual({ ok: true, save, repairs: [] })
+    save = clearStage(save, ctx, () => false)
+    expect(save.run?.battle?.phase).toBe('won')
+    if (index === 0) save = step(save, { type: 'firstWhistle', seed: 123, seq: save.eventSeq }, ctx)
+  }
+  expect(save.progress.clearedAreaIds).toContain('forest')
+})

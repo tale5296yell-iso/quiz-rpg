@@ -15,12 +15,12 @@ describe('本番のコンテンツ', () => {
     expect(result.issues.filter((issue) => !issue.where.startsWith('questions/'))).toEqual([])
   })
 
-  it('森のエリアがあり、5つのステージ（2・2・3・3・4体）にザコ9種と、ボスがいる（M13 の D1）', async () => {
+  it('森のエリアがあり、6つのステージ（2・2・2・2・3・4体）にザコ10種と、ボスがいる（M13 の D1）', async () => {
     const content = await loadContent()
     const forest = content.areas.find((area) => area.id === 'forest')
     if (forest === undefined) throw new Error('森がありません')
-    expect(forest.stages.map((s) => s.zakoCount)).toEqual([2, 2, 3, 3, 4])
-    expect(areaZakoIds(forest)).toHaveLength(9)
+    expect(forest.stages.map((s) => s.zakoCount)).toEqual([2, 2, 2, 2, 3, 4])
+    expect(areaZakoIds(forest)).toHaveLength(10)
     expect(content.monsters.map((m) => m.id)).toContain(forest?.bossId)
   })
 

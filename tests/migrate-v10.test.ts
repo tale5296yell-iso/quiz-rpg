@@ -89,7 +89,7 @@ describe('仲間の技の更新 v10 → v11', () => {
     const field = read(raw)
     expect(field).toEqual({ ...raw, schemaVersion: 11, run: { ...raw.run, legacySkills: true } })
     expect(companionInfo(field, jelly, ctx)).toMatchObject({ art: null, maxHp: 17, cooldown: 3 })
-    const file = JSON.stringify({ app: 'shitteru-quest', kind: 'save', save: raw })
+    const file = JSON.stringify({ app: 'forest6-trial', kind: 'save', save: raw })
     expect(parseImportText(file, ctx)).toEqual({ ok: true, save: field, repairs: [] })
     const question = choose(act(field, { type: 'advance' }, ctx), ctx)
     const { legacySkills: _old, ...run } = runOf(question)

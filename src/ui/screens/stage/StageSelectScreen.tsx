@@ -106,11 +106,15 @@ export function StageSelectScreen(props: PlayProps) {
   const bossArt =
     boss === undefined ? null : monsterArtView(boss.art, ctx.content.art, ART_URLS, [])
   const bossLow = boss !== undefined && hasLowFace(boss.art, ctx.content.art)
-  // カードと札の絵（ボスでないステージは、エリアの最初のステージの道の絵にそろえる）
-  const artOf = (chip: StageChip) => ({
-    art: chip.boss ? backdropUrl(bossBackdrop.name, ART_URLS) : backdropUrl(cardField, ART_URLS),
-    focusY: chip.boss ? bossBackdrop.focusY : fieldFocusY(cardField, ctx.content.art.backdrops),
-  })
+  // 森の試作では、ぬしに至る道まで、実際に歩く絵を各カードと札に使う。
+  const artOf = (chip: StageChip) => {
+    const field = area.id === 'forest' ? area.stages[chip.index]?.fields?.[0] : cardField
+    const lair = chip.boss && area.id !== 'forest'
+    return {
+      art: backdropUrl(lair ? bossBackdrop.name : field, ART_URLS),
+      focusY: lair ? bossBackdrop.focusY : fieldFocusY(field, ctx.content.art.backdrops),
+    }
+  }
   const bossUrlOf = (chip: StageChip) =>
     chip.boss && bossArt?.kind === 'image' ? bossArt.still : null
   const toMap = () => dispatch({ type: 'navigate', route: 'map', now: Date.now() })
@@ -204,7 +208,7 @@ export function StageSelectScreen(props: PlayProps) {
         </Window>
 
         {/* ステージのカード（下から上へ登る：ステージ1が一番下、ボスが一番上。ユーザーの指摘）。
-            ボスでないカードの絵は、エリアの最初のステージの道の絵にそろえる（ユーザーの指摘） */}
+            森の各カードは、そのステージの道の絵を使用 */}
         <ol className="stage-list" ref={listRef}>
           {view.stages.map((chip) => {
             const { art, focusY } = artOf(chip)

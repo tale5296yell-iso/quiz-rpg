@@ -40,7 +40,7 @@
           "hanapyon-forest",
           "maimain-forest"
         ],
-        "fields": ["forest-field-1", "forest-field-2"],
+        "fields": ["forest-field-sun"],
         "guide": { "relaxed": 2, "normal": 2, "challenge": 2 },
         "missions": [
           {
@@ -60,7 +60,7 @@
       },
       {
         "name": "{小川|おがわ}の{橋|はし}",
-        "zakoCount": 3,
+        "zakoCount": 2,
         "monsterIds": [
           "hanapyon-forest",
           "maimain-forest",
@@ -76,11 +76,36 @@
           },
           {
             "kind": "variety",
-            "count": 3
+            "count": 2
           },
           {
             "kind": "weakness",
             "count": 2
+          }
+        ]
+      },
+      {
+        "name": "{川|かわ}べりの{石段|いしだん}",
+        "zakoCount": 2,
+        "monsterIds": [
+          "hanapyon-forest",
+          "bunbun-forest",
+          "donguri-forest",
+          "shibukichi-forest"
+        ],
+        "fields": ["forest-field-steps"],
+        "guide": { "relaxed": 3, "normal": 3, "challenge": 3 },
+        "missions": [
+          {
+            "kind": "combo",
+            "combo": 2
+          },
+          {
+            "kind": "variety",
+            "count": 2
+          },
+          {
+            "kind": "keepHp"
           }
         ]
       },

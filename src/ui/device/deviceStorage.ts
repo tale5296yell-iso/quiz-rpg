@@ -8,8 +8,8 @@ import {
   serializeDeviceSettings,
 } from './deviceSettings.ts'
 
-// キーは変えない（v0.1 の設定を読むため。中身の版は deviceSettings.ts の v で見分ける）
-const STORAGE_KEY = 'shitteru-quest:device:v1'
+// 試作用。以前の端末設定に触れない。
+const STORAGE_KEY = 'forest6-trial:device:v1'
 
 /** localStorage から読む（使えない環境では既定値） */
 export function loadDeviceSettings(): DeviceSettings {

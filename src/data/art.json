@@ -1,5 +1,14 @@
 {
   "monsters": {
+    "shibukichi": {
+      "aspect": 1.1765,
+      "eyes": {
+        "x": 0.285,
+        "y": 0.399,
+        "rx": 0.25,
+        "ry": 0.17
+      }
+    },
     "kinokon": {
       "aspect": 0.825,
       "eyes": {
@@ -1407,6 +1416,18 @@
         "rot": -7
       },
       "encounter": [0.7056, 0.5229]
+    },
+    "forest-field-sun": {
+      "kind": "field",
+      "aspect": 0.5629,
+      "vanish": [0.18, 0.365],
+      "encounter": [0.6, 0.53]
+    },
+    "forest-field-steps": {
+      "kind": "field",
+      "aspect": 0.5629,
+      "vanish": [0.647, 0.395],
+      "encounter": [0.735, 0.47]
     },
     "forest-field-2": {
       "kind": "field",

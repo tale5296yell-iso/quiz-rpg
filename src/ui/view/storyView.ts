@@ -147,9 +147,15 @@ export function withTalker(
   talkerOf: TalkerOf,
 ): readonly ActionBody[] {
   const target = startTarget(save, bodies)
-  if (roadScene(save, target, ctx, has) === null || target === null) return bodies
-  const who = talkerOf(target.areaId, target.stageIndex)
+  if (target === null) return bodies
   const area = ctx.index.areaById.get(target.areaId)
+  // 川べりの石段の初回は、道中の場面や既読印を作らずにシブキチを先頭へ。
+  const firstVisit =
+    area?.id === 'forest' &&
+    stageAtIds(area, target.stageIndex).includes('shibukichi-forest') &&
+    !stagePlayed(save.records[area.id], area, target.stageIndex)
+  if (!firstVisit && roadScene(save, target, ctx, has) === null) return bodies
+  const who = firstVisit ? 'shibukichi' : talkerOf(target.areaId, target.stageIndex)
   const firstZako = stageAtIds(area, target.stageIndex).find(
     (id) => ctx.index.monsterById.get(id)?.baseId === who,
   )

@@ -12,6 +12,7 @@ export const CATCHPHRASE: Readonly<Record<string, TextEntry>> = {
   mokomoko: t('bubble', '{寒|さむ}い {日|ひ}は ぼくに くっついて いいよ'),
   piyokoro: t('bubble', 'おはよう！ {今日|きょう}は {何|なに}して {遊|あそ}ぶ？'),
   hanapyon: t('bubble', '{見|み}て {見|み}て！ {頭|あたま}の お{花|はな}が {満開|まんかい}だよ'),
+  shibukichi: t('bubble', 'そっと {飛|と}び{込|こ}むからね。……ばっしゃーん！'),
   maimain: t('bubble', '{急|いそ}がなくて いいよ。ゆっくり {行|い}こう'),
   bunbun: t('bubble', '{花|はな}の {蜜|みつ}、{少|すこ}しなら {分|わ}けて やるぜ'),
   donguri: t('bubble', 'ころころ {転|ころ}がるの、{楽|たの}しいよ！'),

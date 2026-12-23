@@ -1,24 +1,33 @@
-// 仮公開の開発用の版（NODE_ENV=development pnpm build:story。PR ごとの pr-<番号>-dev-…）のタイトル画面に出す近道（2026-12-17、いその依頼）。
-// スマホでは URL に ?debug・?story を書き足しにくいので、タイトル画面から開けるようにする。
-// App.tsx から動的 import でだけ読む（本番のビルドには入らない）。開発サーバーと e2e 用のビルドは物語が無いので出さない
+// 森の試作で、タイトルから新しい冒険を始める。通常の「始める」からは保存した続きも遊べる。
+// パネル経由と同じ初期状態にし、戦闘中に開発用のボタンを重ねない。
+import { toPlainText } from '../data/furigana.ts'
+import { newPlayerId } from '../ui/device/ids.ts'
+import type { ScreenProps } from '../ui/screens/shared.ts'
+import { readyCtx } from '../ui/state/appState.ts'
+import { forestTrial } from './forestTrial.ts'
 
-const LINKS = [
-  { href: '/?debug', label: '開発用パネル', note: '?debug' },
-  { href: '/?story', label: '物語の 一覧', note: '?story' },
-] as const
-
-export default function DevTitleLinks() {
+export default function DevTitleLinks({
+  state,
+  dispatch,
+  guard,
+}: Pick<ScreenProps, 'state' | 'dispatch' | 'guard'>) {
+  const forest = readyCtx(state)?.index.areaById.get('forest')
+  if (!forest || state.storage === 'loading' || state.storage === 'writeFailed') return null
   return (
-    <nav className="fixed top-2 left-2 z-50 flex gap-1 text-xs" aria-label="開発用の近道">
-      {LINKS.map((link) => (
-        <a
-          key={link.href}
-          className="flex min-h-11 flex-col justify-center rounded border border-stone-400 bg-stone-50/90 px-2 py-1 text-stone-900 shadow"
-          href={link.href}
+    <nav className="fixed top-2 left-2 z-50 flex gap-1 text-xs" aria-label="森の試作を新しく始める">
+      {[1, 3].map((index) => (
+        <button
+          key={index}
+          type="button"
+          className="flex min-h-14 flex-col items-center justify-center rounded-lg border border-amber-200 bg-slate-950/90 px-3 text-amber-50 shadow"
+          onClick={guard(() => {
+            for (const action of forestTrial(state, index, newPlayerId(), Date.now()))
+              dispatch(action)
+          })}
         >
-          <span>{link.label}</span>
-          <small className="text-stone-500">{link.note}</small>
-        </a>
+          <small className="text-amber-200">第{index + 1}面から試す</small>
+          <strong>{toPlainText(forest.stages[index]?.name ?? '')}</strong>
+        </button>
       ))}
     </nav>
   )

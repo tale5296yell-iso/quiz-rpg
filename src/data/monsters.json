@@ -64,6 +64,22 @@
     "description": "{頭|あたま}の {花|はな}は、お{昼|ひる}に なると {満開|まんかい}。お{日様|ひさま}の {下|した}で {跳|は}ね{回|まわ}るのが {大好|だいす}き。"
   },
   {
+    "id": "shibukichi-forest",
+    "baseId": "shibukichi",
+    "name": "シブキチ",
+    "look": "cute",
+    "hp": 10,
+    "attack": 2,
+    "exp": 6,
+    "weakness": "ikimono",
+    "favorite": "chiri",
+    "skill": "cover",
+    "hpType": "sturdy",
+    "attackStyle": "water",
+    "art": { "emoji": "🦦", "image": "shibukichi" },
+    "description": "{小川|おがわ}から ぴょんと {飛|と}び{出|だ}す。{首|くび}の まわりの {水|みず}しぶきは、{日|ひ}なたでも かわかない。"
+  },
+  {
     "id": "maimain-forest",
     "baseId": "maimain",
     "name": "マイマイン",

@@ -209,6 +209,8 @@ describe('章の中身', () => {
       const plain = (lines: readonly StoryLine[] = []) =>
         toPlainText(lines.map((l) => l.text).join('')).replaceAll(' ', '')
       const promises: Partial<Record<string, string>> = {
+        volcano: 'おまえが勝ったら、次の地図も渡すぞ。',
+        seatemple: '次の地図を預かったんじゃ。「いそが勝ったら、渡してくれ」とな。',
         toyland: '勝ったら、次の地図を渡すんだったな。',
         cave: '勝ったら、この船で一番の宝を渡そう。',
         observatory: '勝ったら、地図を渡して、屋根まで案内するよ。',
@@ -221,7 +223,14 @@ describe('章の中身', () => {
         plain([line]).includes('手紙') ? [[line.who, plain([line])]] : [],
       )
       expect(letters, area.id).toEqual(
-        area.id === 'festival' ? [['iso', 'お父さんの手紙に書いてあったんです。']] : [],
+        area.id === 'festival'
+          ? [
+              [
+                'iso',
+                'お父さんの手紙に、お土産の果物がきっかけで二人は仲良くなったって書いてあったんです。',
+              ],
+            ]
+          : [],
       )
       for (const line of [c?.boss.at(-1), c?.bossShort, c?.after[0]])
         expect(line?.who, area.id).toBe(boss)

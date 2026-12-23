@@ -1,13 +1,19 @@
 // 物語の通し（M22 の D10）。物語を入れた版（pnpm build:story の dist-story。開発用パネル入り）を 4174 番で配って当てる。
 // プロローグ → 地図への演出 → 森の入り口 → キノコンの知恵比べ → ステージ1 → 笛の前の会話と笛の星 → 道中の場面 →
 // ぬしの前（とばす → 手紙）→ 負けて もう一度（1窓）→ 勝って ぬしの後の窓 → 章の終わり → 地図の1行 → ［手紙］で見返す、を通す。
-// 窓の数は文を直すたびに変わるので、文のデータ（src/text/story.ts）から数えて比べる。3つの画面の大きさで はみ出しがないことを測る。
+// 会話は窓ごとに台本の本文と照合する。3つの画面の大きさで はみ出しがないことを測る。
 // ほかの e2e は物語なしの版に当てるので、ここだけが物語を見る。
 //
 // GitHub Actions で回す：gh workflow run e2e.yml --ref <ブランチ名> -f spec="story"
 
 import { expect, type Page, test } from '@playwright/test'
-import { STORY_BEFORE_WHISTLE, STORY_CHAPTERS, STORY_TUTORIAL } from '../src/text/story.ts'
+import { toPlainText } from '../src/data/furigana.ts'
+import {
+  STORY_BEFORE_WHISTLE,
+  STORY_CHAPTERS,
+  STORY_TUTORIAL,
+  type StoryLine,
+} from '../src/text/story.ts'
 import {
   atEachViewport,
   clickWrongChoice,
@@ -26,11 +32,6 @@ import {
 const SHOTS = 'test-results/story'
 /** 出た直後の入力止め（0.4秒）を越えて待つ時間 */
 const GUARD_MS = 550
-/** いちばん長い文の文字送りが終わるまで。出終わってから押せば、1窓につき1回で次へ進む */
-const TYPED_MS = 3600
-/** 前の窓が閉じて、次の絵と窓が見えるまで（story/turn.ts） */
-const TURN_WAIT_MS = 1300
-const MAX_WINDOWS = 24
 const MAX_STEPS = 260
 const MAX_WRONG = 60
 
@@ -48,58 +49,108 @@ async function measureScene(page: Page, name: string): Promise<void> {
   })
 }
 
-/**
- * 窓の文字送りが終わるまで待つ（最後の1字の出る動きが終わったら）。1文ごとに改行するので、3行の窓は
- * TYPED_MS より長くかかることがある。暗い画面に浮かぶ文も、浮かび終わるまで待つ（章の終わりの「次の朝の出発」は、
- * 絵だけの間と暗がりへ替わる間の後に出るので、前の窓から TYPED_MS では まだ浮かんでいる途中のことがある）。
- * 途中で押すと「残りを全部出す」になり、1窓に2回押すことになる
- */
-async function typed(page: Page): Promise<void> {
-  await page.waitForFunction(() => {
-    const last = [...document.querySelectorAll('.st-text .type-ch')].at(-1)
-    return last === undefined || last.getAnimations().every((a) => a.playState === 'finished')
-  })
+/** 絵だけの間は自動で進む。閉じかけの窓を拾わず、文字と続きの印がそろうまで待つ。 */
+async function waitForLine(page: Page, kind: string): Promise<void> {
+  const current = `${scene(kind)}:not(.st-closing)`
+  await page.locator(current).locator('.st-cue').waitFor({ state: 'attached' })
+  // 短いせりふでは、続きの印が出てもまだ入力を受け付けないことがある。
+  await Promise.all([
+    page.waitForTimeout(GUARD_MS),
+    page.waitForFunction(
+      (selector) => {
+        const st = document.querySelector(selector)
+        const cue = st?.querySelector('.st-cue')
+        const last =
+          st?.querySelector('.st-card-text') ??
+          Array.from(st?.querySelectorAll('.st-text .type-ch') ?? []).at(-1)
+        return (
+          cue &&
+          last &&
+          getComputedStyle(cue).opacity === '1' &&
+          getComputedStyle(last).opacity === '1'
+        )
+      },
+      current,
+      { timeout: 15_000 },
+    ),
+  ])
 }
 
-/** 場面の会話を、1窓ずつ出終わるのを待って最後まで送る。窓の数を返す（終わりの、道のわきへ下がる間も待つ） */
-async function readScene(page: Page, kind: string, name: string): Promise<number> {
+type ReadingStep = StoryLine | 'white' | 'black'
+
+/** 1窓に1回だけ押し、台本どおりの順で最後まで進む。窓が多くても、抜けても失敗する。 */
+async function readScene(
+  page: Page,
+  kind: string,
+  name: string,
+  steps: readonly ReadingStep[] | undefined,
+): Promise<void> {
+  if (!steps?.length) throw new Error(`${name} の台本がない`)
   const st = page.locator(scene(kind))
   await expect(st, `${name} の場面`).toBeVisible({ timeout: 20_000 })
-  for (let i = 0; i < MAX_WINDOWS; i++) {
-    await page.waitForTimeout(TYPED_MS)
-    // 章の終わりは、最後の窓の後に絵だけの間があり、時間で閉じる
-    if (i > 0 && (await page.locator(SAY).count()) === 0) {
-      await expect(st).toHaveCount(0)
-      return i
+  const layer = st.locator('.st-layer').last()
+  let index = 0
+  for (const line of steps) {
+    if (typeof line === 'string') {
+      // 白い光や暗がりに消える間も順番を確かめる。次の文は自動で現れる。
+      await expect(layer.locator(`.st-veil-${line}`)).toBeVisible()
+      continue
     }
-    if (i === 0) await measureScene(page, name)
-    await typed(page)
-    await page.locator('.st-tap').click()
-    await page.waitForTimeout(80)
-    if ((await page.locator('.st-part, .st-fade-out').count()) > 0) await expect(st).toHaveCount(0)
-    if ((await st.count()) === 0) return i + 1
+    await waitForLine(page, kind)
+    index++
+    const label = `${name} の ${index} 窓目`
+    // 読み上げ用の重複、名札、ふりがな、折り返しのための空白と不可視文字を除く。
+    const actual = await st
+      .locator('.st-text > [aria-hidden="true"], .st-card-text')
+      .evaluate((el) => {
+        const copy = el.cloneNode(true)
+        if (!(copy instanceof Element)) throw new Error('物語の本文がない')
+        for (const tag of copy.querySelectorAll('rt, rp, .st-name')) tag.remove()
+        return copy.textContent ?? ''
+      })
+    expect(actual.replace(/[\s\u200b\u2060]/gu, ''), label).toBe(
+      toPlainText(line.text).replace(/\s/gu, ''),
+    )
+    if (line.art) {
+      await expect(layer.locator('.st-page'), label).toHaveAttribute('data-art', line.art)
+      await expect(layer.locator('.st-page-art'), label).toBeVisible()
+    }
+    // 森の笛と小道・橋の挿絵は回想。章末は、たき火に戻るたびにもやが晴れる。
+    const memory = line.art !== undefined && line.art !== 'campfire' && line.art !== 'reviewFlower'
+    await expect(layer.locator('[data-memory="true"]'), label).toHaveCount(memory ? 1 : 0)
+    if (line.blind !== undefined)
+      await expect(layer.locator('.st-veil-black'), label).toHaveCount(line.blind ? 1 : 0)
+    if (line.together) await expect(st.locator('.st-name'), label).toHaveText('いそとキノコン')
+    if (index === 1) await measureScene(page, name)
+    await st.locator('.st-tap').click()
+    if (line.pause?.art === 'memo') {
+      await expect(layer.locator('.st-page')).toHaveAttribute('data-art', 'memo')
+      await expect(layer.locator('.st-page-art')).toBeVisible()
+      await expect(st.locator(SAY)).toHaveCount(0)
+    }
   }
-  throw new Error(`${name} の会話が終わらない`)
+  await expect(st, `${name} の最後の窓で閉じる`).toHaveCount(0)
 }
 
 test('物語の通し：プロローグから森のぬしと手紙まで', async ({ page }) => {
   test.setTimeout(10 * 60_000)
+  if (!FOREST) throw new Error('はじまりの森の台本がない')
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(e.message))
   await page.setViewportSize({ width: 375, height: 667 })
   await page.goto('/?debug&seed=7')
   await createPlayer(page)
 
-  // プロローグ：暗い画面の1窓を進めてから［とばす］ → 地図への演出は、押せば終わる
+  // 玄関の絵だけの間から最初の窓に移り、［とばす］で地図へ。
   const prologue = page.locator(scene('prologue'))
   await expect(prologue).toBeVisible()
-  await page.waitForTimeout(TURN_WAIT_MS)
-  await page.locator('.st-tap').click()
-  await page.waitForTimeout(TURN_WAIT_MS)
+  await waitForLine(page, 'prologue')
+  await expect(prologue.locator('.st-page')).toHaveAttribute('data-art', 'reviewPorch')
+  await expect(prologue.locator('.st-page-art')).toBeVisible()
   await measureScene(page, '01-prologue')
-  await page.locator('.st-tap').click()
-  await page.waitForTimeout(GUARD_MS)
-  await page.locator('.st-skip').click()
+  await prologue.locator('.st-tap').click()
+  await waitForLine(page, 'prologue')
+  await prologue.locator('.st-skip').click()
   await expect(prologue).toHaveCount(0)
   await page.waitForTimeout(GUARD_MS)
   await page.locator('.ma .st-tap').click()
@@ -110,22 +161,22 @@ test('物語の通し：プロローグから森のぬしと手紙まで', async
   // 森の入り口の会話 → ステージ1：知恵比べの前と、仲間になった後
   await page.locator('[data-spot="forest"]').click()
   await transitionDone(page)
-  expect(await readScene(page, 'entry', '02-entry')).toBe(FOREST?.entry.length)
+  await readScene(page, 'entry', '02-entry', FOREST.entry)
   await settle(page)
   await page.locator('.stage-card-selected').click()
   await settle(page)
   await page.locator('.msheet .cbtn-primary').click()
   expect(await playUntil(page, { until: '.st', maxSteps: MAX_STEPS })).toBe(true)
-  expect(await readScene(page, 'tutorial', '02-kinokon-before')).toBe(STORY_TUTORIAL.before.length)
+  await readScene(page, 'tutorial', '02-kinokon-before', STORY_TUTORIAL.before)
   await settle(page)
   expect(await playUntil(page, { until: '.st', maxSteps: MAX_STEPS })).toBe(true)
-  expect(await readScene(page, 'tutorial', '03-kinokon-after')).toBe(STORY_TUTORIAL.after.length)
+  await readScene(page, 'tutorial', '03-kinokon-after', STORY_TUTORIAL.after)
 
   // ステージクリア →［次の ステージへ］→ 笛の前の会話 → 笛の星 → 1体目に勝って道中の場面
   expect(await playUntil(page, { until: '.stc-btns', maxSteps: MAX_STEPS })).toBe(true)
   await page.waitForTimeout(1300)
   await page.locator('.stc-btns .cbtn-primary').click()
-  expect(await readScene(page, 'whistle', '04-whistle-before')).toBe(STORY_BEFORE_WHISTLE.length)
+  await readScene(page, 'whistle', '04-whistle-before', STORY_BEFORE_WHISTLE)
   const gift = page.locator('.wh-gift')
   await expect(gift.locator('.ws')).toBeVisible()
   await settle(page)
@@ -142,7 +193,7 @@ test('物語の通し：プロローグから森のぬしと手紙まで', async
   })
   await ok.click()
   expect(await playUntil(page, { until: '.st', maxSteps: MAX_STEPS })).toBe(true)
-  expect(await readScene(page, 'road', '06-road')).toBe(FOREST?.road[1]?.length)
+  await readScene(page, 'road', '06-road', FOREST.road[1])
   await settle(page)
 
   // ステージ2のクリア
@@ -166,7 +217,7 @@ test('物語の通し：プロローグから森のぬしと手紙まで', async
   await settle(page)
   await page.locator('.msheet .cbtn-primary').click()
   expect(await playUntil(page, { until: '.st', maxSteps: MAX_STEPS })).toBe(true)
-  expect(await readScene(page, 'road', '09-road-hanapyon')).toBe(FOREST?.road[2]?.length)
+  await readScene(page, 'road', '09-road-hanapyon', FOREST.road[2])
   await settle(page)
   expect(await playUntil(page, { until: '.gbtn:enabled', maxSteps: 40 })).toBe(true)
   await debugPress(page, /ボスの まえへ/)
@@ -174,9 +225,7 @@ test('物語の通し：プロローグから森のぬしと手紙まで', async
 
   // ぬしの前：「勝ったら渡す物がある」まで。手紙はまだ渡さない
   await expect(page.locator(scene('boss'))).toBeVisible()
-  await page.waitForTimeout(GUARD_MS)
-  await page.locator('.st-tap').click()
-  await page.waitForTimeout(TURN_WAIT_MS)
+  await waitForLine(page, 'boss')
   await measureScene(page, '10-boss')
   await page.locator('.st-skip').click()
   await expect(page.locator(scene('boss'))).toHaveCount(0)
@@ -196,7 +245,7 @@ test('物語の通し：プロローグから森のぬしと手紙まで', async
   await page.waitForTimeout(1300)
   await over.locator('.cbtn-primary').last().click()
   expect(await playUntil(page, { until: '.st', maxSteps: 20 })).toBe(true)
-  expect(await readScene(page, 'boss', '13-boss-again')).toBe(1)
+  await readScene(page, 'boss', '13-boss-again', [FOREST.bossShort])
   await expect(page.locator('.lt-desk')).toHaveCount(0)
   await settle(page)
 
@@ -204,12 +253,12 @@ test('物語の通し：プロローグから森のぬしと手紙まで', async
   await debugPress(page, 'てきの HP を 1')
   expect(await playUntil(page, { until: '.st', maxSteps: MAX_STEPS })).toBe(true)
   await expect(page.locator('.bc')).toHaveCount(0)
-  expect(await readScene(page, 'won', '14-after-boss')).toBe(FOREST?.after.length)
+  await readScene(page, 'won', '14-after-boss', FOREST.after)
   await expect(page.locator('.bc')).toBeVisible()
   await passBossClear(page, async () => {})
   // 章の終わり：［とばす］でも手紙は必ず開く → 読んだ後の会話
   await expect(page.locator(scene('ending'))).toBeVisible()
-  await page.waitForTimeout(TURN_WAIT_MS)
+  await waitForLine(page, 'ending')
   await measureScene(page, '11-ending')
   await page.locator('.st-skip').click()
   await expect(page.locator('.lt-desk')).toBeVisible()
@@ -221,14 +270,13 @@ test('物語の通し：プロローグから森のぬしと手紙まで', async
   })
   await page.locator('.lt-foot .cbtn').click()
   await expect(page.locator('.lt-desk')).toHaveCount(0)
-  const letterAt = FOREST?.ending.findIndex((p) => p.show === 'letter') ?? -1
-  const after = FOREST?.ending.slice(letterAt + 1) ?? []
-  // 途中の「絵が色に消える間」（文のない場面）は、押して進めるので1つと数える。最後の間は時間で閉じる
-  // （章の終わりの後に、次の朝の出発の暗い画面がある。M24 の いその提案 2026-12-16）
-  const veils = after.filter((p, i) => p.lines.length === 0 && i < after.length - 1).length
-  expect(await readScene(page, 'ending', '14-ending')).toBe(
-    after.flatMap((p) => p.lines).length + veils,
-  )
+  const letterAt = FOREST.ending.findIndex((p) => p.show === 'letter')
+  expect(letterAt).toBeGreaterThan(0)
+  const after = FOREST.ending.slice(letterAt + 1).flatMap<ReadingStep>(({ show, art, lines }) => {
+    if (show === 'white' || show === 'black') return [show]
+    return art === 'card' ? lines : lines.map((line) => ({ art, ...line }))
+  })
+  await readScene(page, 'ending', '14-ending', after)
   await settle(page)
   await expect(page.locator('.sheetm')).toContainText('つなげる')
   await page.locator('.sheetm .cbtn').last().click()

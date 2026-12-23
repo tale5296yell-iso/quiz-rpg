@@ -70,14 +70,26 @@ function Picture({
   mode,
   screen,
 }: Props & { readonly step: SceneStep }) {
-  if (scene.kind === 'road') return <RoadWalk scene={scene} ctx={ctx} mode={mode} />
+  if (scene.kind === 'road' && artOf(step) === null)
+    return <RoadWalk scene={scene} ctx={ctx} mode={mode} />
   const art = artOf(step)
   const picture = art === null ? null : STORY_ART[art]
   const focus = [picture?.focusX ?? 50, picture?.focusY ?? 50] as const
   const bg = backgroundOf(scene, art, ctx)
-  const light = lightOf(steps, index)
+  const light = art === null ? lightOf(steps, index) : null
+  const memory =
+    art !== null &&
+    ((scene.kind === 'boss' && art === 'reviewOasisCane') ||
+      (scene.kind === 'road' && scene.areaId === 'forest' && art !== 'reviewFlower') ||
+      (scene.kind === 'ending' && scene.areaId === 'forest' && art !== 'campfire') ||
+      art === 'reviewPouch' ||
+      art === 'windowMother' ||
+      art === 'reviewBird' ||
+      art === 'homeCake')
   return (
     <div
+      data-art={art}
+      data-memory={memory || undefined}
       className={`st-bg ${picture === null ? '' : 'st-page'} ${picture?.url === null && picture.night === true ? 'st-night' : ''}`}
     >
       {art === 'dawn' ? <Daybreak level={dawnLevel(steps, index)} /> : null}
@@ -140,7 +152,7 @@ export function pictureUrl(
   ctx: GameContext,
 ): string | null {
   if (step === undefined || step.kind === 'card') return null
-  if (scene.kind === 'tutorial' || scene.kind === 'road') return null
+  if (scene.kind === 'tutorial' || (scene.kind === 'road' && artOf(step) === null)) return null
   if (scene.kind === 'boss' && !scene.first) return null
   return backgroundOf(scene, artOf(step), ctx)
 }

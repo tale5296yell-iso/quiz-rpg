@@ -527,6 +527,13 @@ export function Scene({
         {step.kind === 'card' ? (
           <div className={`st-card ${revealed ? 'st-shown' : ''}`}>
             <p key={index} className="st-card-text ruby-lines" aria-live="polite">
+              {step.showName ? (
+                <SpeakerName
+                  line={step.line}
+                  name={monsterOf(step.line.who, ctx)?.name}
+                  mode={mode}
+                />
+              ) : null}
               {/* 文ごとに行を分ける（「今日は、」が前の文の行に残らないように） */}
               {storyText(step.line.text, mode)
                 .split('\n')
@@ -641,7 +648,7 @@ function SpeakerName({
   if (text === null) return null
   return (
     <span className="st-name">
-      <Ruby text={text} mode={mode} />
+      <Ruby text={line.together ? STORY_LABEL.iso + 'と' + text : text} mode={mode} />
     </span>
   )
 }

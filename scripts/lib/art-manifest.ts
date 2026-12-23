@@ -84,7 +84,11 @@ export const ManifestSchema = z.strictObject({
    */
   story: z
     .array(
-      z.strictObject({ name: z.string().regex(/^(?:prologue|story)-[a-z0-9-]+$/), raw: rawFile }),
+      z.strictObject({
+        name: z.string().regex(/^(?:prologue|story)-[a-z0-9-]+$/),
+        raw: rawFile,
+        maxSize: z.int().min(64).optional(),
+      }),
     )
     .default([]),
 })

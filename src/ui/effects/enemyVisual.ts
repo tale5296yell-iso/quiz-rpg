@@ -92,11 +92,13 @@ const visuals: Readonly<Record<string, EnemyVisual>> = {
   ginmimi: { style: 'light', x: 0.39, y: 0.1 }, // 耳の先
   // 6章
   watapaka: { style: 'ram', x: 0.43, y: 0.63 }, // 丸い胸
+  hatahari: { style: 'wind', x: 0.84, y: 0.18 }, // 赤い旗
   konmen: { style: 'flame', x: 0.58, y: 0.16 }, // キツネのお面
   yoyon: { style: 'aqua', x: 0.9, y: 0.65 }, // 水ヨーヨー
   sukuio: { style: 'aqua', x: 0.09, y: 0.23 }, // 手のポイ
   happinu: { style: 'wind', x: 0.21, y: 0.13 }, // うちわ
   hanabiguma: { style: 'flame', x: 0.65, y: 0.16 }, // 花火の筒
+  akarisabi: { style: 'light', x: 0.29, y: 0.7 }, // 腰のちょうちん
   fuezuru: { style: 'wind', x: 0.08, y: 0.35 }, // 笛の先
   shishimee: { style: 'ram', x: 0.35, y: 0.13 }, // 頭のしし
   wasshoi: { style: 'ram', x: 0.28, y: 0.48 }, // 肩
@@ -108,8 +110,10 @@ const visuals: Readonly<Record<string, EnemyVisual>> = {
   torokkapi: { style: 'ram', x: 0.19, y: 0.63 }, // トロッコの前面
   nejichu: { style: 'ram', x: 0.65, y: 0.42 }, // 肩の大きなナット
   hamugia: { style: 'bolt', x: 0.74, y: 0.9 }, // 回し車の歯
+  kantsutsuki: { style: 'hammer', x: 0.05, y: 0.11 }, // くちばしの先
   horimogu: { style: 'hammer', x: 0.12, y: 0.23 }, // つるはしの先
   kurekirin: { style: 'hammer', x: 0.2, y: 0.78 }, // つり下げた木箱
+  furikochi: { style: 'hammer', x: 0.08, y: 0.72 }, // しっぽの振り子
   joukisai: { style: 'ram', x: 0.15, y: 0.48 }, // 鉄の角
   tetsugyu: { style: 'ram', x: 0.45, y: 0.47 }, // 鉄板の肩
   takumin: { style: 'hammer', x: 0.84, y: 0.17 }, // ハンマーの頭

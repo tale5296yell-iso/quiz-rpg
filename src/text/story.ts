@@ -2838,6 +2838,7 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
         ),
         by('konmen', 'その {札|ふだ}、ぼくが {生|う}まれる {前|まえ}から あるんだって。'),
       ],
+      [], // 小旗の横丁では会話を挟まない。
       [
         by('happinu', 'まいった！ でも {楽|たの}しかった！ そーれ！'),
         by(
@@ -2946,6 +2947,7 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
           '{知恵比|ちえくら}べが したいなら、ぬしさまに {頼|たの}んで みたら？ {大会|たいかい}の {後|あと}も、{舞台|ぶたい}で {扇子|せんす}の {稽古|けいこ}を してるよ。',
         ),
       ],
+      [], // 川沿いの石畳では会話を挟まない。
       [
         by('shishimee', 'まいったメェ！ ……おかしいなあ。'),
         by(
@@ -3373,6 +3375,7 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
           quietly: true,
         },
       ],
+      [], // パイプの下り坂では会話を挟まない。
       [
         by('horimogu', 'まいった。'),
         iso('ねえ、お{父|とう}さんの {図鑑|ずかん}に、きみの {絵|え}が あったよ。ほら。'),
@@ -3417,6 +3420,7 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
           quietly: true,
         },
       ],
+      [], // 時計塔の渡り廊下では会話を挟まない。
       [
         by('joukisai', 'シュッ、シュウ。……まいった。'),
         by(

@@ -69,12 +69,14 @@ export function fieldSceneFor(
     isLastStage(area, stageIndex) &&
     nextIndex >= zakoCount
   const fields = stage?.fields ?? []
-  const index = boss ? fields.length - 1 : fieldIndexAt(fields.length, zakoCount, nextIndex)
+  // やぐらの広場だけは、初戦の後にヨーヨンと遊ぶ間に日が暮れる。
+  // 初戦の勝利画面までは昼、挿絵から道へ戻ったら、同じ広場の夕景。
+  const plaza = fields[0] === 'festival-field-7' && fields[1] === 'festival-field-2'
+  const indexAt = (i: number) => (plaza ? Number(i > 0) : fieldIndexAt(fields.length, zakoCount, i))
+  const index = boss ? fields.length - 1 : indexAt(nextIndex)
   const name = fields[index]
   // 同じ絵が続いた数：この絵が始まった番号から数える（ボスの手前は、最後の絵の続き）
-  const first = Array.from({ length: zakoCount }, (_, i) => i).find(
-    (i) => fieldIndexAt(fields.length, zakoCount, i) === index,
-  )
+  const first = Array.from({ length: zakoCount }, (_, i) => i).find((i) => indexAt(i) === index)
   const step = first === undefined ? 0 : Math.max(0, nextIndex - first)
   const before =
     area === undefined
@@ -192,4 +194,11 @@ const scenicLines: Readonly<Record<string, readonly number[]>> = {
   'fruit-field-6': [6, 5],
   'fruit-field-2': [4, 0],
   'fruit-field-3': [1, 2, 5],
+  // 広場への道では、まだちょうちんに火が入っていない。
+  'festival-field-6': [4, 0, 5],
+  'festival-field-7': [6, 1, 3],
+  'festival-field-8': [6, 2],
+  'factory-field-6': [5, 0],
+  'factory-field-7': [2, 6],
+  'factory-field-8': [4, 1],
 }

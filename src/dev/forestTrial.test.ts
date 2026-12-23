@@ -9,7 +9,7 @@ import { roadTalker, sceneSteps } from '../story/sceneSteps.ts'
 import { appReducer } from '../ui/state/appReducer.ts'
 import { currentSave, readyCtx } from '../ui/state/appState.ts'
 import { fieldSceneFor, walkLineIndex } from '../ui/view/fieldView.ts'
-import { type HasScene, roadAfter, withTalker } from '../ui/view/storyView.ts'
+import { entryScene, type HasScene, roadAfter, withTalker } from '../ui/view/storyView.ts'
 import { whistleField } from '../ui/view/whistleView.ts'
 import { clearStage, winFight } from './debugOps.ts'
 import { forestTrial } from './forestTrial.ts'
@@ -107,8 +107,8 @@ it('初回の第1面から、橋と石段を抜け、セーブしながらぬし
   expect(save.progress.clearedAreaIds).toContain('forest')
 })
 
-describe('第1〜5章の試遊パネル', () => {
-  it.each(['cave', 'ruins', 'fruit', 'snow'])(
+describe('第1〜7章の試遊パネル', () => {
+  it.each(['cave', 'ruins', 'fruit', 'snow', 'festival', 'factory'])(
     '%s の全ステージで試遊を新規に開始し、試遊セーブを復元できる',
     (areaId) => {
       const target = ctx.index.areaById.get(areaId)
@@ -119,6 +119,9 @@ describe('第1〜5章の試遊パネル', () => {
         if (!save) throw new Error('開始できません')
         expect(next.route).toBe('stages')
         expect(next.stageAreaId).toBe(areaId)
+        expect(entryScene(save, areaId, has)).toEqual(
+          index === 0 ? { kind: 'entry', areaId } : null,
+        )
         expect(save.progress.reachedStage[areaId]).toBe(index)
         expect(save.progress.clearedAreaIds).toHaveLength(target.order - 1)
         expect(decodeSave(save, ctx)).toEqual({ ok: true, save, repairs: [] })
@@ -128,7 +131,7 @@ describe('第1〜5章の試遊パネル', () => {
 })
 
 it('道を足しても笛で後の場面を先に見せず、ヤシの木陰から石柱へ進む', () => {
-  for (const a of ctx.content.areas.filter((a) => a.order <= 5)) {
+  for (const a of ctx.content.areas.filter((a) => a.order <= 7)) {
     expect(whistleField(a, 'zako')).toBe(`${a.id}-field-3`)
     expect(whistleField(a, 'boss')).toBe(`${a.id}-field-4`)
   }

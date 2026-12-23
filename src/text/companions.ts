@@ -77,6 +77,7 @@ export const CATCHPHRASE: Readonly<Record<string, TextEntry>> = {
   yukiosa: t('bubble', 'ほっほ。{寒|さむ}かろう。まずは {火|ひ}に {当|あ}たって いけ'),
   // お祭りの町（M25）
   watapaka: t('bubble', 'この {綿|わた}あめ、{一口|ひとくち} どう？ ……ぼくの {毛|け}じゃ ないよ'),
+  hatahari: t('bubble', 'ぼくの {旗|はた}が {見|み}える？ こっちだよ！'),
   konmen: t('bubble', 'この お{面|めん}を かぶったら、{誰|だれ}だか {分|わ}からないよ。……ふふ'),
   yoyon: t('bubble', 'ぽん、ぽん、ぽーん！ ヨーヨーって {楽|たの}しいね'),
   sukuio: t('bubble', 'ほら、{二匹|にひき}も すくえたよ。そっと {運|はこ}ぼうね'),
@@ -85,6 +86,7 @@ export const CATCHPHRASE: Readonly<Record<string, TextEntry>> = {
     'bubble',
     'この {筒|つつ}、{夜|よる}に なったら {空|そら}へ どーんと {上|あ}げるんだ',
   ),
+  akarisabi: t('bubble', '{暗|くら}い {道|みち}は、わたしが {照|て}らすね。'),
   fuezuru: t('bubble', 'ぴーひゃら……この {笛|ふえ}の {音|ね}で、{祭|まつ}りが {始|はじ}まるのよ'),
   shishimee: t('bubble', 'がおー！ ……なんてね。{頭|あたま}を かまれると {元気|げんき}に なれるよ'),
   wasshoi: t('bubble', 'わっしょい！ おみこしは {重|おも}いほど {楽|たの}しいぞ！'),
@@ -105,6 +107,7 @@ export const CATCHPHRASE: Readonly<Record<string, TextEntry>> = {
     'bubble',
     'まだまだ {走|はし}れる！ ぼくが {止|と}まると、{歯車|はぐるま}も {止|と}まっちゃう！',
   ),
+  kantsutsuki: t('bubble', '{耳|みみ}を {当|あ}てて みな。{向|む}こうで たたくよ。'),
   horimogu: t(
     'bubble',
     'この {下|した}にも {道|みち}が あるんだ。{掘|ほ}って みれば {分|わ}かるよ',
@@ -113,6 +116,7 @@ export const CATCHPHRASE: Readonly<Record<string, TextEntry>> = {
     'bubble',
     '{高|たか}い {所|ところ}の {荷物|にもつ}？ {首|くび}を {伸|の}ばせば {届|とど}くよ',
   ),
+  furikochi: t('bubble', 'さあ、おれの しっぽに {合|あ}わせて。いち、に！'),
   joukisai: t(
     'bubble',
     'シュッ。{湯気|ゆげ}が {出|で}たら {準備|じゅんび} よし。さあ、{出発|しゅっぱつ}だ',

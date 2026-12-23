@@ -1,4 +1,6 @@
-import { describe, expect, it } from 'vitest'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { describe, expect, it, vi } from 'vitest'
 import { fresh } from '../../tests/fixtures/play.ts'
 import { loadContent } from '../data/load.ts'
 import type { Save } from '../data/saveSchema.ts'
@@ -17,7 +19,13 @@ import { markTipSeen } from '../game/save.ts'
 import { stageRecordOf } from '../game/stages.ts'
 import { battleFieldScene, fieldSceneFor } from '../ui/view/fieldView.ts'
 import { type HasScene, roadAfter, sceneTip, withTalker } from '../ui/view/storyView.ts'
+import { RoadWalk } from './RoadWalk.tsx'
 import { roadTalker, sceneSteps } from './sceneSteps.ts'
+
+// サーバー側には画面の寸法がないため、道の絵の読み込み先だけを検査する。
+vi.mock('../ui/components/PlacedArt.tsx', () => ({
+  PlacedArt: ({ url }: { url: string }) => url,
+}))
 
 const ctx = createGameContext(await loadContent(), BALANCE)
 const has: HasScene = (scene) => sceneSteps(scene).length > 0
@@ -31,6 +39,22 @@ const trails = [
     debut: new Map([
       [1, 'kanjiro'],
       [5, 'yukemaru'],
+    ]),
+  },
+  {
+    areaId: 'festival',
+    counts: [3, 3, 4, 4, 3, 3, 4, 4],
+    debut: new Map([
+      [1, 'hatahari'],
+      [5, 'akarisabi'],
+    ]),
+  },
+  {
+    areaId: 'factory',
+    counts: [4, 4, 3, 3, 4, 3, 3, 4],
+    debut: new Map([
+      [3, 'kantsutsuki'],
+      [6, 'furikochi'],
     ]),
   },
 ]
@@ -49,14 +73,25 @@ function enter(save: Save, action: ActionBody) {
   return step(save, { ...body, seq: save.eventSeq }, ctx)
 }
 
-describe('会話のない3戦の道を含む第2〜5章', () => {
+describe('会話のない3戦の道を含む第2〜7章', () => {
+  it('ヨーヨンとの会話は昼の広場で始まり、挿絵の後に歩く道は夕景になる', () => {
+    const scene = { kind: 'road', areaId: 'festival', stageIndex: 3 } as const
+    const html = renderToStaticMarkup(
+      createElement(RoadWalk, { scene, ctx, mode: 'kanji', reflect: false }),
+    )
+    expect(html).toContain('festival-field-7')
+    expect(html).not.toContain('festival-field-2')
+    expect(fieldSceneFor(ctx.index.areaById.get('festival'), 3, 1, ctx.content.art).name).toBe(
+      'festival-field-2',
+    )
+  })
   it.each(trails)(
     '$areaId の入口から各面、初対面、道中の会話、報酬を経てぬしまで進む',
     ({ areaId, counts, debut }) => {
       const area = ctx.index.areaById.get(areaId)
       if (!area) throw new Error(areaId)
       expect(area.stages.map((s) => s.zakoCount)).toEqual(counts)
-      expect(new Set(area.stages.flatMap((s) => s.fields)).size).toBe(counts.length)
+      expect(new Set(area.stages.map((s) => s.fields?.[0])).size).toBe(counts.length)
       let save = giveWhistle(fresh())
       for (const a of ctx.content.areas) {
         if (a.id === areaId) break
@@ -71,7 +106,8 @@ describe('会話のない3戦の道を含む第2〜5章', () => {
         const first = debut.get(index) ?? talker
         const field = stage.fields?.[0]
         expect(has(scene)).toBe(!debut.has(index))
-        expect(stage.fields).toHaveLength(1)
+        const plaza = areaId === 'festival' && index === 3
+        expect(stage.fields).toHaveLength(plaza ? 2 : 1)
         const feathers = save.progress.feathers
         const last = index === counts.length - 1
         save = enter(
@@ -91,9 +127,14 @@ describe('会話のない3戦の道を含む第2〜5章', () => {
         save = restore(save)
         for (let n = 0; n < stage.zakoCount + Number(last); n++) {
           const boss = n === stage.zakoCount
-          expect(fieldSceneFor(area, index, n, ctx.content.art).name).toBe(field)
-          if (!boss)
-            expect(battleFieldScene(area, index, n, false, ctx.content.art)?.name).toBe(field)
+          const background = plaza && n > 0 ? 'festival-field-2' : field
+          expect(fieldSceneFor(area, index, n, ctx.content.art).name).toBe(background)
+          if (!boss) {
+            expect(battleFieldScene(area, index, n, false, ctx.content.art)?.name).toBe(background)
+            expect(battleFieldScene(area, index, n + 1, true, ctx.content.art)?.name).toBe(
+              background,
+            )
+          }
           save = step(save, { type: 'advance', seq: save.eventSeq }, ctx)
           expect(save.run?.battle?.isBoss).toBe(boss)
           if (boss) expect(save.run?.battle?.monsterId).toBe(area.bossId)

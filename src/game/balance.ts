@@ -616,6 +616,7 @@ export const BALANCE = {
         'kanjiro-snow',
         'konmen-festival',
         'spanabi-factory',
+        'furikochi-factory',
         'miastar-observatory',
         'yumebaku-observatory',
       ],
@@ -643,7 +644,7 @@ export const BALANCE = {
       { ct: 3, amt: 3, extra: 1 },
     ),
     ...arts(
-      ['tsunoshika-snow', 'joukisai-factory', 'tsukiboe-observatory'],
+      ['tsunoshika-snow', 'kantsutsuki-factory', 'joukisai-factory', 'tsukiboe-observatory'],
       '2倍',
       { ct: 3 },
       { ct: 2 },
@@ -683,8 +684,8 @@ export const BALANCE = {
       { ct: 2 },
     ),
     ...arts(['mikeondo-festival'], '大にぎわい', { ct: 5, turns: 3 }, { ct: 4, turns: 3 }),
-    ...arts(['torokkapi-factory'], 'もう一押し', { ct: 4 }, { ct: 3 }),
-    ...arts(['nejichu-factory'], '道しるべ', { ct: 2 }, { ct: 2, extra: 1 }),
+    ...arts(['hatahari-festival', 'torokkapi-factory'], 'もう一押し', { ct: 4 }, { ct: 3 }),
+    ...arts(['akarisabi-festival', 'nejichu-factory'], '道しるべ', { ct: 2 }, { ct: 2, extra: 1 }),
     ...arts(
       ['hamugia-factory', 'pendori-library', 'kurozuno-volcano'],
       '星の守り',
@@ -794,12 +795,12 @@ export const BALANCE = {
       attack: { relaxed: 11, normal: 23, challenge: 25 },
     },
     'mikeondo-festival': {
-      hp: { relaxed: 428, normal: 851, challenge: 981 },
-      attack: { relaxed: 16 },
+      hp: { relaxed: 458, normal: 911, challenge: 1050 },
+      attack: { relaxed: 17, normal: 30, challenge: 32 },
     },
     'takumin-factory': {
-      hp: { relaxed: 532, normal: 1058, challenge: 1213 },
-      attack: { relaxed: 17 },
+      hp: { relaxed: 569, normal: 1132, challenge: 1298 },
+      attack: { relaxed: 18, normal: 31, challenge: 33 },
     },
     'tenmon-observatory': {
       hp: { relaxed: 750, normal: 1600, challenge: 1736 },

@@ -89,7 +89,7 @@ describe('場面の並び', () => {
     expect(lightOf(boss, dusk)).toBe('dusk')
   })
   it('ヨーヨンといそが一緒に百回目を数える前、ホウキンが数え直す前に間を置く', () => {
-    const yoyon = sceneSteps({ kind: 'road', areaId: 'festival', stageIndex: 2 })
+    const yoyon = sceneSteps({ kind: 'road', areaId: 'festival', stageIndex: 3 })
     const houkin = sceneSteps({ kind: 'road', areaId: 'library', stageIndex: 4 })
     const beat = yoyon.findIndex(isPause)
     expect(beat).toBeGreaterThan(0)

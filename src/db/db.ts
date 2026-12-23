@@ -5,7 +5,7 @@ import Dexie, { type DexieOptions, type Table } from 'dexie'
 import type { Save } from '../data/saveSchema.ts'
 
 /** 6面の試作だけで使う DB。既存の保存データに接続しない。 */
-export const SAVE_DB_NAME = 'route32-min3'
+export const SAVE_DB_NAME = 'route48-trial'
 
 /** Dexie の版（インデックスを変えるときだけ上げる。データの形の変更は schemaVersion と migrateSave で扱う） */
 const DB_VERSION = 1

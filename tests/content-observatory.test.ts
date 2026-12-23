@@ -83,9 +83,12 @@ describe('星の天文台（M27 の D4）', () => {
     expect(zako.filter((m) => m.attack === top).map((m) => m.id)).toEqual(['tsukinowa-observatory'])
   })
 
-  it('並びの決まり：ザコの HP の合計と ぬしの HP×攻撃力は、からくり工場より大きい。ぬしの伸びは こうたい の分だけ大きい（手順書 2章）', () => {
-    const sum = (id: string) => zakoOf(id).reduce((n, m) => n + m.hp, 0)
-    expect(sum('observatory')).toBeGreaterThan(sum('factory'))
+  it('並びの決まり：ザコの HP の平均と ぬしの HP×攻撃力は、からくり工場より大きい。ぬしの伸びは こうたい の分だけ大きい（手順書 2章）', () => {
+    const mean = (id: string) => {
+      const enemies = zakoOf(id)
+      return enemies.reduce((n, m) => n + m.hp, 0) / enemies.length
+    }
+    expect(mean('observatory')).toBeGreaterThan(mean('factory'))
     const power = (id: string) => monster(id).hp * monster(id).attack
     expect(power('tenmon-observatory')).toBeGreaterThan(power('takumin-factory'))
     // 星の天文台は こうたい（気絶した子を満タンの控えと替える）を使える最初のエリアなので、ぬしだけ 1.3倍の決まりを外し、

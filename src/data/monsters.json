@@ -1241,6 +1241,22 @@
     "description": "ふわふわの {毛|け}は、{綿|わた}あめと {同|おな}じ {色|いろ}。{耳|みみ}の {赤|あか}い リボンが お{気|き}に{入|い}り。"
   },
   {
+    "id": "hatahari-festival",
+    "baseId": "hatahari",
+    "name": "ハタハリ",
+    "look": "cute",
+    "hp": 19,
+    "attack": 7,
+    "exp": 14,
+    "weakness": "chiri",
+    "favorite": "sports",
+    "skill": "cheer",
+    "hpType": "normal",
+    "attackStyle": "wind",
+    "art": { "emoji": "🚩", "image": "hatahari" },
+    "description": "{背中|せなか}に {赤|あか}い {旗|はた}を {立|た}てた ハリネズミ。お{祭|まつ}りの {行列|ぎょうれつ}の {先頭|せんとう}を {走|はし}る。"
+  },
+  {
     "id": "konmen-festival",
     "baseId": "konmen",
     "name": "コンメン",
@@ -1319,6 +1335,22 @@
     "attackStyle": "fire",
     "art": { "emoji": "🎆", "image": "hanabiguma" },
     "description": "{大|おお}きな {花火|はなび}の {筒|つつ}を {担|かつ}ぐ アナグマ。{筒|つつ}の {上|うえ}で {火|ひ}の {粉|こ}が ぱちぱち はねる。"
+  },
+  {
+    "id": "akarisabi-festival",
+    "baseId": "akarisabi",
+    "name": "アカリサビ",
+    "look": "cute",
+    "hp": 23,
+    "attack": 9,
+    "exp": 17,
+    "weakness": "geijutsu",
+    "favorite": "chiri",
+    "skill": "favoriteCall",
+    "hpType": "frail",
+    "attackStyle": "light",
+    "art": { "emoji": "🏮", "image": "akarisabi" },
+    "description": "{腰|こし}に ちょうちんを {下|さ}げた ムササビ。{日|ひ}が {暮|く}れると、{川沿|かわぞ}いの {道|みち}を {照|て}らして {飛|と}ぶ。"
   },
   {
     "id": "fuezuru-festival",
@@ -1531,6 +1563,22 @@
     "description": "{歯車|はぐるま}の {回|まわ}し{車|ぐるま}を {走|はし}る ハムスター。{走|はし}るほど、{工場|こうじょう}の どこかが {動|うご}き{出|だ}す。"
   },
   {
+    "id": "kantsutsuki-factory",
+    "baseId": "kantsutsuki",
+    "name": "カンツツキ",
+    "look": "mid",
+    "hp": 24,
+    "attack": 9,
+    "exp": 19,
+    "weakness": "geijutsu",
+    "favorite": "rika",
+    "skill": "double",
+    "hpType": "normal",
+    "attackStyle": "strike",
+    "art": { "emoji": "🐦", "image": "kantsutsuki" },
+    "description": "キツツキの くちばしは {銅|どう}の パイプ。{壁|かべ}の パイプを かんかんと たたく。"
+  },
+  {
     "id": "horimogu-factory",
     "baseId": "horimogu",
     "name": "ホリモグ",
@@ -1561,6 +1609,22 @@
     "attackStyle": "wind",
     "art": { "emoji": "🦒", "image": "kurekirin" },
     "description": "{首|くび}の フックで {木箱|きばこ}を {吊|つ}り{上|あ}げる キリン。{高|たか}い {棚|たな}の {荷物|にもつ}も ひょいと {運|はこ}ぶ。"
+  },
+  {
+    "id": "furikochi-factory",
+    "baseId": "furikochi",
+    "name": "フリコチ",
+    "look": "mid",
+    "hp": 27,
+    "attack": 9,
+    "exp": 22,
+    "weakness": "sansu",
+    "favorite": "nazonazo",
+    "skill": "quickRead",
+    "hpType": "normal",
+    "attackStyle": "strike",
+    "art": { "emoji": "🕰️", "image": "furikochi" },
+    "description": "しっぽの {先|さき}に {金色|きんいろ}の {振|ふ}り{子|こ}が ついた イタチ。{時計塔|とけいとう}の {鐘|かね}に {合|あ}わせて {振|ふ}る。"
   },
   {
     "id": "joukisai-factory",

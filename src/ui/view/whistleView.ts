@@ -174,7 +174,7 @@ export function whistleField(area: Area | undefined, kind: WhistleKind): string 
   if (fields.length === 0) return null
   // 道を足した章でも笛の背景は従来のまま。橋や積み石を会話より先に出さない。
   const original = `${area.id}-field-3`
-  if (area.order <= 5 && kind !== 'boss' && fields.includes(original)) return original
+  if (area.order <= 7 && kind !== 'boss' && fields.includes(original)) return original
   return fields[kind === 'boss' ? fields.length - 1 : Math.min(2, fields.length - 1)] ?? null
 }
 

@@ -1,4 +1,4 @@
-// 第1〜5章を試すため、指定の面の直前まで進んだ新規プレイヤーを作る。
+// 第1〜7章を試すため、指定の面の直前まで進んだ新規プレイヤーを作る。
 // お話や戦闘を直接呼ばず、一覧で選ぶところから通常の流れに乗せる。
 import { newSave } from '../game/save.ts'
 import { type AppAction, type AppState, readyCtx } from '../ui/state/appState.ts'
@@ -6,7 +6,7 @@ import { UI_TIP } from '../ui/view/battleView.ts'
 import { PROLOGUE_TIP } from '../ui/view/storyView.ts'
 import { clearNextArea, giveWhistle, skipToBoss } from './debugOps.ts'
 
-export const trialAreas = ['forest', 'cave', 'ruins', 'fruit', 'snow']
+export const trialAreas = ['forest', 'cave', 'ruins', 'fruit', 'snow', 'festival', 'factory']
 
 export function forestTrial(
   state: AppState,
@@ -64,7 +64,8 @@ export function forestTrial(
           ? s
           : {
               ...save,
-              records: { ...save.records, [areaId]: { ...record, stages } },
+              records:
+                index === 0 ? ready.records : { ...save.records, [areaId]: { ...record, stages } },
               progress: {
                 ...save.progress,
                 party,

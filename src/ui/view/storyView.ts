@@ -146,6 +146,10 @@ const firstOnTrail = new Map([
   ['fruit-field-6', 'mitsujiro'],
   ['snow-field-5', 'kanjiro'],
   ['snow-field-8', 'yukemaru'],
+  ['festival-field-5', 'hatahari'],
+  ['festival-field-8', 'akarisabi'],
+  ['factory-field-6', 'kantsutsuki'],
+  ['factory-field-8', 'furikochi'],
 ])
 
 /** ステージを始めるとき、初回の相手を指定する。話す相手がいる面では既読後は通常の抽選に戻す。 */

@@ -926,7 +926,7 @@
     "stages": [
       {
         "name": "{町|まち}の{入|い}り{口|ぐち}",
-        "zakoCount": 4,
+        "zakoCount": 3,
         "monsterIds": [
           "watapaka-festival",
           "konmen-festival",
@@ -950,6 +950,33 @@
         ]
       },
       {
+        "name": "{小旗|こばた}の{横丁|よこちょう}",
+        "zakoCount": 3,
+        "monsterIds": [
+          "watapaka-festival",
+          "konmen-festival",
+          "yoyon-festival",
+          "sukuio-festival",
+          "hatahari-festival"
+        ],
+        "fields": ["festival-field-5"],
+        "guide": { "relaxed": 18, "normal": 19, "challenge": 19 },
+        "missions": [
+          {
+            "kind": "combo",
+            "combo": 3
+          },
+          {
+            "kind": "weakness",
+            "count": 1
+          },
+          {
+            "kind": "skill",
+            "count": 1
+          }
+        ]
+      },
+      {
         "name": "{広場|ひろば}への{道|みち}",
         "zakoCount": 4,
         "monsterIds": [
@@ -958,8 +985,8 @@
           "sukuio-festival",
           "happinu-festival"
         ],
-        "fields": ["festival-field-1", "festival-field-2"],
-        "guide": { "relaxed": 18, "normal": 18, "challenge": 18 },
+        "fields": ["festival-field-6"],
+        "guide": { "relaxed": 18, "normal": 19, "challenge": 19 },
         "missions": [
           {
             "kind": "combo",
@@ -985,8 +1012,8 @@
           "happinu-festival",
           "hanabiguma-festival"
         ],
-        "fields": ["festival-field-2"],
-        "guide": { "relaxed": 18, "normal": 18, "challenge": 19 },
+        "fields": ["festival-field-7", "festival-field-2"],
+        "guide": { "relaxed": 19, "normal": 19, "challenge": 19 },
         "missions": [
           {
             "kind": "variety",
@@ -1004,7 +1031,7 @@
       },
       {
         "name": "{灯籠|とうろう}の{川辺|かわべ}",
-        "zakoCount": 4,
+        "zakoCount": 3,
         "monsterIds": [
           "sukuio-festival",
           "happinu-festival",
@@ -1016,7 +1043,34 @@
         "missions": [
           {
             "kind": "combo",
-            "combo": 4
+            "combo": 3
+          },
+          {
+            "kind": "keepHp"
+          },
+          {
+            "kind": "stars",
+            "stars": 3,
+            "count": 2
+          }
+        ]
+      },
+      {
+        "name": "{川沿|かわぞ}いの{石畳|いしだたみ}",
+        "zakoCount": 3,
+        "monsterIds": [
+          "sukuio-festival",
+          "happinu-festival",
+          "hanabiguma-festival",
+          "fuezuru-festival",
+          "akarisabi-festival"
+        ],
+        "fields": ["festival-field-8"],
+        "guide": { "relaxed": 19, "normal": 19, "challenge": 20 },
+        "missions": [
+          {
+            "kind": "variety",
+            "count": 3
           },
           {
             "kind": "keepHp"
@@ -1037,8 +1091,8 @@
           "fuezuru-festival",
           "shishimee-festival"
         ],
-        "fields": ["festival-field-3"],
-        "guide": { "relaxed": 19, "normal": 19, "challenge": 19 },
+        "fields": ["festival-field-9"],
+        "guide": { "relaxed": 19, "normal": 20, "challenge": 20 },
         "missions": [
           {
             "kind": "variety",
@@ -1064,7 +1118,7 @@
           "wasshoi-festival"
         ],
         "fields": ["festival-field-4"],
-        "guide": { "relaxed": 19, "normal": 20, "challenge": 20 },
+        "guide": { "relaxed": 20, "normal": 20, "challenge": 20 },
         "missions": [
           {
             "kind": "weakness",
@@ -1109,7 +1163,7 @@
           "nejichu-factory"
         ],
         "fields": ["factory-field-1"],
-        "guide": { "relaxed": 20, "normal": 20, "challenge": 20 },
+        "guide": { "relaxed": 20, "normal": 21, "challenge": 21 },
         "missions": [
           {
             "kind": "stars",
@@ -1134,8 +1188,8 @@
           "nejichu-factory",
           "hamugia-factory"
         ],
-        "fields": ["factory-field-1", "factory-field-2"],
-        "guide": { "relaxed": 20, "normal": 20, "challenge": 21 },
+        "fields": ["factory-field-5"],
+        "guide": { "relaxed": 21, "normal": 21, "challenge": 21 },
         "missions": [
           {
             "kind": "variety",
@@ -1153,7 +1207,7 @@
       },
       {
         "name": "ベルトの{通路|つうろ}",
-        "zakoCount": 4,
+        "zakoCount": 3,
         "monsterIds": [
           "torokkapi-factory",
           "nejichu-factory",
@@ -1161,7 +1215,7 @@
           "horimogu-factory"
         ],
         "fields": ["factory-field-2"],
-        "guide": { "relaxed": 20, "normal": 21, "challenge": 21 },
+        "guide": { "relaxed": 21, "normal": 21, "challenge": 21 },
         "missions": [
           {
             "kind": "weakness",
@@ -1169,11 +1223,38 @@
           },
           {
             "kind": "variety",
-            "count": 4
+            "count": 3
           },
           {
             "kind": "quick",
-            "questions": 24
+            "questions": 18
+          }
+        ]
+      },
+      {
+        "name": "パイプの{下|くだ}り{坂|ざか}",
+        "zakoCount": 3,
+        "monsterIds": [
+          "torokkapi-factory",
+          "nejichu-factory",
+          "hamugia-factory",
+          "horimogu-factory",
+          "kantsutsuki-factory"
+        ],
+        "fields": ["factory-field-6"],
+        "guide": { "relaxed": 21, "normal": 21, "challenge": 21 },
+        "missions": [
+          {
+            "kind": "combo",
+            "combo": 3
+          },
+          {
+            "kind": "weakness",
+            "count": 1
+          },
+          {
+            "kind": "skill",
+            "count": 1
           }
         ]
       },
@@ -1187,7 +1268,7 @@
           "kurekirin-factory"
         ],
         "fields": ["factory-field-3"],
-        "guide": { "relaxed": 21, "normal": 21, "challenge": 21 },
+        "guide": { "relaxed": 21, "normal": 21, "challenge": 22 },
         "missions": [
           {
             "kind": "keepHp"
@@ -1204,15 +1285,15 @@
       },
       {
         "name": "{坑道|こうどう}の{出口|でぐち}",
-        "zakoCount": 4,
+        "zakoCount": 3,
         "monsterIds": [
           "hamugia-factory",
           "horimogu-factory",
           "kurekirin-factory",
           "joukisai-factory"
         ],
-        "fields": ["factory-field-3"],
-        "guide": { "relaxed": 21, "normal": 21, "challenge": 21 },
+        "fields": ["factory-field-7"],
+        "guide": { "relaxed": 21, "normal": 22, "challenge": 22 },
         "missions": [
           {
             "kind": "stars",
@@ -1225,7 +1306,34 @@
           },
           {
             "kind": "quick",
-            "questions": 24
+            "questions": 18
+          }
+        ]
+      },
+      {
+        "name": "{時計塔|とけいとう}の{渡|わた}り{廊下|ろうか}",
+        "zakoCount": 3,
+        "monsterIds": [
+          "hamugia-factory",
+          "horimogu-factory",
+          "kurekirin-factory",
+          "joukisai-factory",
+          "furikochi-factory"
+        ],
+        "fields": ["factory-field-8"],
+        "guide": { "relaxed": 22, "normal": 22, "challenge": 22 },
+        "missions": [
+          {
+            "kind": "variety",
+            "count": 3
+          },
+          {
+            "kind": "keepHp"
+          },
+          {
+            "kind": "stars",
+            "stars": 3,
+            "count": 2
           }
         ]
       },
@@ -1239,7 +1347,7 @@
           "tetsugyu-factory"
         ],
         "fields": ["factory-field-4"],
-        "guide": { "relaxed": 21, "normal": 22, "challenge": 22 },
+        "guide": { "relaxed": 22, "normal": 22, "challenge": 23 },
         "missions": [
           {
             "kind": "variety",

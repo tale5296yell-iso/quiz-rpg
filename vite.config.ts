@@ -30,13 +30,6 @@ export default defineConfig(({ mode }) => ({
     ),
   },
   plugins: [
-    {
-      name: 'forest6-local-only',
-      apply: 'build',
-      buildStart() {
-        this.error('第1章の試作はローカルの開発用サーバー専用です。')
-      },
-    },
     react(),
     tailwindcss(),
     // PWA（M18 の D9。design.md 8.10）：ホーム画面に追加して全画面で開き、1回開いたら電波がなくても遊べる。

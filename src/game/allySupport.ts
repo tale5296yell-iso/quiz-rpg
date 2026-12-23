@@ -8,7 +8,7 @@ import { type CompanionSkillId, SPELL_IDS, type SpellId } from './types.ts'
 
 export function supportGroup(skill: CompanionSkillId | undefined) {
   if (skill === 'cheer' || skill === 'resetAllies') return 'ally'
-  if (skill === 'quickRead' || skill === 'resetSpells') return 'spell'
+  if (skill === 'quickRead' || skill === 'resetSpells' || skill === 'surpriseBox') return 'spell'
   return null
 }
 
@@ -50,6 +50,7 @@ export function pausesOnBoost(save: Save, id: string, ctx: GameContext) {
       '何度でも',
       '負けない2倍',
       '本気',
+      'びっくり箱',
       '応援',
       '知恵の教え',
       '湯けむり',

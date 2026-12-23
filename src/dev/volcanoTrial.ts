@@ -1,4 +1,4 @@
-// タイトルの開発用パネルから火山・神殿の試遊へ。必ず新しいプレイヤーを作り、既存の冒険には触れない。
+// タイトルの開発用パネルから火山・神殿・おもちゃの国の試遊へ。必ず新しいプレイヤーを作り、既存の冒険には触れない。
 // 開始時の顔ぶれ・スキルの貯まり・敗数だけを用意し、出題・ダメージ・再戦の判定は本体に任せる。
 import type { Save } from '../data/saveSchema.ts'
 import type { GameContext } from '../game/context.ts'
@@ -19,7 +19,7 @@ export const TRIALS = [
 
 export type Trial = (typeof TRIALS)[number][0]
 type TrialLevel = 27 | 28 | 50
-type TrialArea = 'volcano' | 'seatemple'
+type TrialArea = 'volcano' | 'seatemple' | 'toyland'
 
 /** Lvや再戦補正だけの差を比べられるように、同じ相手には同じ候補を出す。 */
 function startTrial(
@@ -35,11 +35,20 @@ function startTrial(
   if (area === undefined || exp === undefined) return null
   const road = trial === 'road' && !entrance
   // ぬしは自分のステージでは見学。入口で試すときは前章までの仲間を連れていく。
-  const party = entrance
-    ? ['hibayabusa-volcano', 'magutora-volcano', 'gouen-volcano']
-    : areaId === 'seatemple'
-      ? ['otoshigon-seatemple', 'kabutozame-seatemple', road ? area.bossId : 'kaigaraika-seatemple']
-      : ['hibayabusa-volcano', 'magutora-volcano', road ? area.bossId : 'hinokiba-volcano']
+  const party =
+    areaId === 'toyland'
+      ? entrance
+        ? ['otoshigon-seatemple', 'kabutozame-seatemple', 'tamategame-seatemple']
+        : ['komarisu-toyland', 'banegaeru-toyland', road ? area.bossId : 'ahiruppu-toyland']
+      : entrance
+        ? ['hibayabusa-volcano', 'magutora-volcano', 'gouen-volcano']
+        : areaId === 'seatemple'
+          ? [
+              'otoshigon-seatemple',
+              'kabutozame-seatemple',
+              road ? area.bossId : 'kaigaraika-seatemple',
+            ]
+          : ['hibayabusa-volcano', 'magutora-volcano', road ? area.bossId : 'hinokiba-volcano']
   if (!party.every((id) => ctx.index.monsterById.has(id))) return null
   let ready = giveWhistle(save)
   for (const a of ctx.content.areas) {
@@ -78,7 +87,12 @@ function startTrial(
       party,
       // 火山は弱点と得意の両方が初手に並ぶシード。道中は算数★5、ぬしは食べ物★4。
       seed: road ? 10 : 18,
-      firstZako: areaId === 'seatemple' ? 'ryugu-seatemple' : 'gotsutokage-volcano',
+      firstZako:
+        areaId === 'toyland'
+          ? 'burikinaito-toyland'
+          : areaId === 'seatemple'
+            ? 'ryugu-seatemple'
+            : 'gotsutokage-volcano',
     },
     ctx,
   )
@@ -113,7 +127,9 @@ export function trialActions(
     id,
     now,
     name: entrance
-      ? '神殿入口'
+      ? areaId === 'toyland'
+        ? 'おもちゃ入口'
+        : '神殿入口'
       : `試遊${level}${trial === 'road' ? '道中' : trial === 'retry' ? '再戦' : 'ぬし'}`,
     difficulty: 'normal',
     display: 'kanji',

@@ -227,6 +227,8 @@ const FLOOR_ARTS: ReadonlySet<StoryArt> = new Set([
   'volcanoBridge',
   'seatempleHall',
   'seatempleBeach',
+  'toylandWorkshop',
+  'toylandMorning',
 ])
 /** 立ち絵を出せる背景か（道・ぬしの部屋、床のある1枚絵） */
 const hasFloor = (art: StoryArt | null): boolean => art === null || FLOOR_ARTS.has(art)

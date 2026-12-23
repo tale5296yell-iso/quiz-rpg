@@ -31,6 +31,7 @@ import {
   shieldAdvised,
   soupTarget,
   spellCooldownOf,
+  spellWaitAfterCast,
   wakeaiStatus,
   wakeaiTransfer,
 } from '../../game/spells.ts'
@@ -47,7 +48,7 @@ import {
 import { skillNameOf, skillNoteOf, skillRuleOf } from '../../text/allyArts.ts'
 import { BATTLE } from '../../text/battle.ts'
 import { say } from '../../text/entry.ts'
-import { COMPANION_SKILL_TEXT, GENRE_TEXT } from '../../text/names.ts'
+import { COMPANION_SKILL_TEXT, GENRE_TEXT, preparedSkillOf } from '../../text/names.ts'
 import { SKILL_BATTLE } from '../../text/partySkills.ts'
 import { SPELL_HINT, TIPS, TUTORIAL } from '../../text/tips.ts'
 import { levelAttackRate, rateText } from './attackView.ts'
@@ -637,6 +638,18 @@ export function chainBonusOf(
   return turnChainBonus(run, battle, genre, ctx)
 }
 
+/** びっくり箱は、再開後も札に抽選結果の「2倍」「星上げ」を出す。 */
+export function preparedNameOf(
+  members: BattleView['members'],
+  prepared: BattleView['prepared'],
+): string | undefined {
+  if (!prepared) return undefined
+  const owner = members.find((m) => m.id === prepared.by)
+  return owner?.skill === 'surpriseBox'
+    ? skillName(preparedSkillOf(prepared.kind))
+    : owner?.skillName
+}
+
 /**
  * おおにぎわい の ため の札の「＋N」（M25 の D2）：次の正解で 仲間1匹ずつに足す今の上乗せ。
  * おおにぎわい でなければ null（色だけで示さず、数を字で出す）
@@ -841,7 +854,7 @@ export function battleView(save: Save, ctx: GameContext): BattleView | null {
           castable,
           reason: castable ? null : spellReason(save, spell, ctx),
           wait: spellCooldownOf(save, spell),
-          waitMax: ctx.balance.spells[spell].cooldown,
+          waitMax: spellWaitAfterCast(save, spell, ctx.balance),
           perStage: isPerStageSpell(spell, ctx.balance),
           ...(spell === 'shionoaizu' && castable ? { changes: tideChanges(run, ctx) } : {}),
         }

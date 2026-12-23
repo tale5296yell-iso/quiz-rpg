@@ -14,6 +14,7 @@ const NAMES: Readonly<Record<AllyArt['n'], string>> = {
   何度でも: '{何度|なんど}でも',
   本気: '{本気|ほんき}',
   波の壁: '{波|なみ}の{壁|かべ}',
+  びっくり箱: 'びっくり{箱|ばこ}',
   知恵の教え: '{知恵|ちえ}の{教|おし}え',
   実りの歌: '{実|みの}りの{歌|うた}',
   連携: '{連携|れんけい}',
@@ -63,6 +64,8 @@ function effect(art: AllyArt, info: CompanionInfo, balance: Balance): string {
   const exp = Number(info.expRate.toFixed(2))
   const ends = turns > 1 ? '。{間違|まちが}えると そこで {終|お}わる' : ''
   switch (n) {
+    case 'びっくり箱':
+      return `${next}は ダメージ${skills.double.power}{倍|ばい}か ★＋${skills.starUp.power}（★5まで）${ends}。いその スキルも ${amt}{問分|もんぶん} {早|はや}める`
     case '2倍':
     case '本気': {
       const power = n === '本気' ? skills.honki.power : skills.double.power
@@ -152,6 +155,7 @@ function effect(art: AllyArt, info: CompanionInfo, balance: Balance): string {
 /** 効果の説明と、同じ種類の技に共通する制限を分ける。旧ステージに新しい制限は出さない。 */
 export function skillRuleOf(info: CompanionInfo, balance: Balance): string | null {
   switch (info.art?.n) {
+    case 'びっくり箱':
     case '早読み':
     case '直し屋':
     case '傘のしずく':

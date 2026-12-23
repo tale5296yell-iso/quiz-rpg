@@ -4,7 +4,7 @@
 
 import type { BattleState, GenreOption, RunState, Save } from '../data/saveSchema.ts'
 import { guardState } from './allyGuard.ts'
-import { supportGroup, supportPlan } from './allySupport.ts'
+import { supportGroup, supportPlan, usedSupport } from './allySupport.ts'
 import type { AllyArt } from './balance.ts'
 
 export { pausesOnBoost } from './allySupport.ts'
@@ -81,7 +81,7 @@ export function skillStatus(save: Save, companionId: string, ctx: GameContext): 
   if (info.art) {
     const n = info.art.n
     if (
-      supportGroup(skill) ||
+      (supportGroup(skill) && skill !== 'surpriseBox') ||
       skill === 'favoriteCall' ||
       skill === 'favoriteStar' ||
       skill === 'openBook'
@@ -136,6 +136,7 @@ export function skillStatus(save: Save, companionId: string, ctx: GameContext): 
     case 'starRead':
     case 'persistDouble':
     case 'honki':
+    case 'surpriseBox':
     case 'steadyDouble':
     case 'harvest':
     case 'chain':
@@ -143,6 +144,10 @@ export function skillStatus(save: Save, companionId: string, ctx: GameContext): 
       // ため は ジャンル選択のときだけ（問題を見てから強い問題にだけ乗せる使い方をさせない）
       if (!inSelect) return { usable: false, reason: 'phase' }
       if (battle.prepared !== null) return { usable: false, reason: 'slot' }
+      // びっくり箱は早読みの対象がなくても攻撃を強める。短縮の重ねがけはできない。
+      if (skill === 'surpriseBox' && (!info.art || usedSupport(battle, 'spell', ctx))) {
+        return { usable: false, reason: 'noEffect' }
+      }
       // れんけい は、得意が合う仲間のいる候補が1つも無ければ効き目が無い（M24 の実装レビュー）
       if (skill === 'chain' && !chainHasMatch(run, battle, ctx)) {
         return { usable: false, reason: 'noEffect' }

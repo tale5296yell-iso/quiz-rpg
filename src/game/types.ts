@@ -110,6 +110,7 @@ export const COMPANION_SKILL_IDS = [
   'persistDouble',
   'honki',
   'waveWall',
+  'surpriseBox',
   'favoriteStar',
   'resetAllies',
   'harvest',

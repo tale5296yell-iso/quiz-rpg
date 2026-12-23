@@ -146,6 +146,41 @@ describe('章の中身', () => {
       expect(c.entry.length, area.id).toBeGreaterThan(0)
       expect(c.road.length, area.id).toBeLessThanOrEqual(area.stages.length)
       expect(c.letter.lines.at(-1), area.id).toBe('{父|ちち}より')
+      if (area.id === 'toyland') {
+        expect(c.letter).toMatchObject({ chapter: 12, stage: 'trembling' })
+        expect(c.letter.lines).toHaveLength(5)
+        expect(c.letter.lines[3]).toBe('おおきく なったな')
+      }
+    }
+  })
+
+  it('道中で初めて話す相手を、いそが名前で呼ぶ前に、会話の中でその名前が出ている', () => {
+    for (const area of writtenAreas) {
+      const chapter = STORY_CHAPTERS[area.id]
+      if (!chapter) continue
+      const heard = chapter.entry.filter((l) => l.who !== 'narration' && l.who !== 'iso')
+      for (const lines of chapter.road) {
+        const speakers = new Set(lines.map((l) => l.who))
+        const partners = monstersJson.filter(
+          (m) => m.id.endsWith(`-${area.id}`) && speakers.has(m.baseId),
+        )
+        for (const line of lines) {
+          if (line.who === 'narration') continue
+          if (line.who !== 'iso') {
+            heard.push(line)
+            continue
+          }
+          for (const { name } of partners) {
+            // 父の図鑑を読み上げている引用の中では、初対面でも名前を読める。
+            const spoken = line.text.replace(/『[^』]*』/gu, '')
+            if (!spoken.includes(name)) continue
+            expect(
+              heard.some((l) => l.text.includes(name)),
+              line.text,
+            ).toBe(true)
+          }
+        }
+      }
     }
   })
 
@@ -174,6 +209,7 @@ describe('章の中身', () => {
       const plain = (lines: readonly StoryLine[] = []) =>
         toPlainText(lines.map((l) => l.text).join('')).replaceAll(' ', '')
       const promises: Partial<Record<string, string>> = {
+        toyland: '勝ったら、次の地図を渡すんだったな。',
         cave: '勝ったら、この船で一番の宝を渡そう。',
         observatory: '勝ったら、地図を渡して、屋根まで案内するよ。',
         library: '次の地図も、お父さんから預かっていますよ。',

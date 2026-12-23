@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { STORY_SOUND_RATE, storyWave } from './ambience.ts'
 
 const LOOPS = ['waves', 'wind', 'fire', 'birds'] as const
-const CUES = ['paper', 'snap', 'splash', 'glint', 'fireworks'] as const
+const CUES = ['paper', 'snap', 'splash', 'glint', 'fireworks', 'laugh'] as const
 const peakOf = (wave: Float32Array) => wave.reduce((max, x) => Math.max(max, Math.abs(x)), 0)
 
 describe('物語の場面の音', () => {

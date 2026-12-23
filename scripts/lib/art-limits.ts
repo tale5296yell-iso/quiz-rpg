@@ -34,8 +34,9 @@ export const MAP_TILE_PREFIX = 'world-map-'
  * M25 で 30MB（M24 の Q6：森より後のエリアの背景を先に保存から外したので、配る全部と、端末に先に入れる量を分けて見る。
  * 先に入れる量は MAX_PRECACHE_BYTES。エリアを足すたびに見直す数）
  * M30 で 32MB（神殿の絵を含む）。先に保存する量は従来の上限を維持。
+ * M31 で 34MB（おもちゃの国まで。挿絵を含む）。初回と各エリアの上限は据え置く。
  */
-export const MAX_MEDIA_TOTAL_BYTES = 32_000_000
+export const MAX_MEDIA_TOTAL_BYTES = 34_000_000
 
 /**
  * Service Worker が先に保存する量（sw.js の一覧のファイルの合計。JS・CSS・書体・絵。バイト）の上限（M25 の D5）。

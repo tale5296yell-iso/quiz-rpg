@@ -106,6 +106,13 @@ export const FIELD_AREA: Readonly<Record<string, Readonly<Record<string, TextEnt
     walk6: t('bubble', 'ころころと、{小石|こいし}の {転|ころ}がる {音|おと}が する…'),
     encounter: t('bubble', '{岩陰|いわかげ}から {何|なに}かが {飛|と}び{出|だ}して きた！'),
   },
+  toyland: {
+    walk3: t('bubble', 'カチ、カチ、カチ。ぜんまいを {巻|ま}く {音|おと}だ。'),
+    walk4: t('bubble', '{遠|とお}くで {汽笛|きてき}が ポーッと {鳴|な}った。'),
+    walk5: t('bubble', 'ふわっと、{削|けず}りたての {木|き}の {匂|にお}いが する…'),
+    walk6: t('bubble', 'とん とん ととん。{足音|あしおと}まで {弾|はず}んで くる。'),
+    encounter: t('bubble', 'ぴょこんと {何|なに}かが {飛|と}び{出|だ}した！'),
+  },
   seatemple: {
     walk3: t('bubble', 'ぷくぷくと、どこかで {泡|あわ}の はじける {音|おと}が する…'),
     walk4: t('bubble', 'ひんやりした {空気|くうき}が {頬|ほお}に {触|ふ}れる…'),

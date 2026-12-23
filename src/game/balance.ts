@@ -93,6 +93,7 @@ export type CompanionSkillsBalance = {
   readonly openBook: SkillCooldown & { readonly starBoost: number }
   /** なんどでも（クマゴン）：次の正解 × power。まちがえても消えず、正解するまで残る */
   readonly persistDouble: SkillCooldown & { readonly power: number }
+  readonly surpriseBox: SkillCooldown
   /** 波の壁はかばうと同じ枠で、受け手を変えずに1匹ごとのダメージを抑える。 */
   readonly waveWall: SkillCooldown & {
     readonly uses: number
@@ -185,6 +186,7 @@ const artFamily = {
   遠吠え: 'steadyDouble',
   本気: 'honki',
   波の壁: 'waveWall',
+  びっくり箱: 'surpriseBox',
 } as const satisfies Readonly<Record<string, CompanionSkillId>>
 
 export type AllyArt = {
@@ -409,6 +411,10 @@ export type Balance = {
       readonly healRate: number
     }
     readonly shionoaizu: SpellBalance & { readonly amount: number }
+    readonly yobinaoshi: SpellBalance & {
+      readonly evolveArea: string
+      readonly evolvedCooldown: number
+    }
     readonly futatsukeshi: SpellBalance & {
       /** 消すまちがいの数 */
       readonly removeCount: number
@@ -556,7 +562,7 @@ export const BALANCE = {
       { ct: 0 },
     ),
     ...arts(
-      ['shinjun-cave', 'kingyon-festival', 'honoodori-volcano'],
+      ['shinjun-cave', 'kingyon-festival', 'honoodori-volcano', 'merigo-toyland'],
       '経験アップ',
       { ct: 0 },
       { ct: 0 },
@@ -643,7 +649,13 @@ export const BALANCE = {
     ...arts(['yoyon-festival'], '星火', { ct: 3 }, { ct: 2 }),
     ...arts(['hanabiguma-festival'], '先駆け', { ct: 3, amt: 2 }, { ct: 2, amt: 3 }),
     ...arts(
-      ['fuezuru-festival', 'kurekirin-factory', 'hoshiuma-observatory', 'gotsutokage-volcano'],
+      [
+        'fuezuru-festival',
+        'kurekirin-factory',
+        'hoshiuma-observatory',
+        'gotsutokage-volcano',
+        'burikinaito-toyland',
+      ],
       '踏ん張り',
       { ct: 3 },
       { ct: 2 },
@@ -661,12 +673,22 @@ export const BALANCE = {
     ...arts(['hoshikujaku-observatory'], '応援', { ct: 4, amt: 2 }, { ct: 4, amt: 3 }),
     ...arts(['tenmon-observatory'], '星読み', { ct: 4, turns: 2 }, { ct: 4, turns: 3 }),
     ...arts(['nagarerisu-observatory'], '流れ星', { ct: 0 }, { ct: 0 }),
-    ...arts(['yomimi-library'], '早読み', { ct: 3, amt: 3 }, { ct: 3, amt: 4 }),
-    ...arts(['nazofin-library'], '負けない2倍', { ct: 3 }, { ct: 3, turns: 2 }),
+    ...arts(['yomimi-library', 'ahiruppu-toyland'], '早読み', { ct: 3, amt: 3 }, { ct: 3, amt: 4 }),
+    ...arts(
+      ['nazofin-library', 'pazushima-toyland'],
+      '負けない2倍',
+      { ct: 3 },
+      { ct: 3, turns: 2 },
+    ),
     ...arts(['jishoreon-library'], '引き比べ', { ct: 3, amt: 2 }, { ct: 3, amt: 3 }),
     ...arts(['houkin-library', 'hibayabusa-volcano'], '2倍', { ct: 2 }, { ct: 2, turns: 2 }),
     ...arts(['mojikui-library', 'kadoban-seatemple'], '起こす', { ct: 5 }, { ct: 5 }),
-    ...arts(['runkusu-library', 'kazandon-volcano'], '応援', { ct: 4, amt: 3 }, { ct: 3, amt: 3 }),
+    ...arts(
+      ['runkusu-library', 'kazandon-volcano', 'kishabu-toyland'],
+      '応援',
+      { ct: 4, amt: 3 },
+      { ct: 3, amt: 3 },
+    ),
     ...arts(
       ['zousho-library', 'hinotoge-volcano', 'shachigane-seatemple'],
       '大きな傘',
@@ -675,20 +697,32 @@ export const BALANCE = {
     ),
     ...arts(['shokan-library'], '開く本', { ct: 5, amt: 4, extra: 1 }, { ct: 4, amt: 4, extra: 1 }),
     ...arts(
-      ['hiimori-volcano'],
+      ['hiimori-volcano', 'pandama-toyland'],
       '得意呼び',
       { ct: 2, amt: 1, extra: 1 },
       { ct: 2, amt: 2, extra: 1 },
     ),
-    ...arts(['yoroiwani-volcano'], 'かばう', { ct: 3, turns: 3 }, { ct: 3, turns: 4 }),
+    ...arts(
+      ['yoroiwani-volcano', 'tsugihagi-toyland'],
+      'かばう',
+      { ct: 3, turns: 3 },
+      { ct: 3, turns: 4 },
+    ),
     ...arts(['hinokiba-volcano'], '遠吠え', { ct: 3, amt: 3 }, { ct: 3, amt: 4 }),
     ...arts(['gouen-volcano'], '本気', { ct: 6 }, { ct: 5 }),
-    ...arts(['eimon-seatemple'], '連携', { ct: 3, amt: 3 }, { ct: 2, amt: 3 }),
+    ...arts(
+      ['eimon-seatemple', 'tsumikoara-toyland'],
+      '連携',
+      { ct: 3, amt: 3 },
+      { ct: 2, amt: 3 },
+    ),
     ...arts(['ammonan-seatemple'], '受け流し', { ct: 3, amt: 50 }, { ct: 3, amt: 60 }),
     ...arts(['kaigaraika-seatemple'], '先駆け', { ct: 2, amt: 2 }, { ct: 2, amt: 3 }),
-    ...arts(['kabutozame-seatemple'], '2倍', { ct: 2 }, { ct: 2, turns: 2 }),
+    ...arts(['kabutozame-seatemple', 'banegaeru-toyland'], '2倍', { ct: 2 }, { ct: 2, turns: 2 }),
     ...arts(['ryugu-seatemple'], '負けない2倍', { ct: 3 }, { ct: 2 }),
     ...arts(['tamategame-seatemple'], '波の壁', { ct: 7, turns: 2 }, { ct: 7, turns: 3 }),
+    ...arts(['komarisu-toyland'], '星上げ', { ct: 3, turns: 3 }, { ct: 3, turns: 4 }),
+    ...arts(['nikoperi-toyland'], 'びっくり箱', { ct: 6, amt: 2 }, { ct: 6, turns: 2, amt: 2 }),
   },
   difficultyWeights: {
     relaxed: [40, 30, 20, 8, 2],
@@ -717,6 +751,7 @@ export const BALANCE = {
     library: { base: 450 },
     volcano: { base: 520 },
     seatemple: { base: 600 },
+    toyland: { base: 690 },
   },
   bossStats: {
     'kumagon-forest': { hp: { relaxed: 40, normal: 86, challenge: 96 }, attack: { relaxed: 5 } },
@@ -747,6 +782,10 @@ export const BALANCE = {
     'tamategame-seatemple': {
       hp: { relaxed: 1310, normal: 2750, challenge: 3300 },
       attack: { relaxed: 26, normal: 47, challenge: 48 },
+    },
+    'nikoperi-toyland': {
+      hp: { relaxed: 1430, normal: 3200, challenge: 3720 },
+      attack: { relaxed: 32, normal: 50, challenge: 51 },
     },
   },
   party: {
@@ -859,6 +898,7 @@ export const BALANCE = {
       // ひらくほん（ショカン。M28 の D3。仮）
       openBook: { cooldown: 6, evolvedCooldown: 5, starBoost: 1 },
       persistDouble: { cooldown: 6, evolvedCooldown: 5, power: 2 },
+      surpriseBox: { cooldown: 6, evolvedCooldown: 6 },
       waveWall: { cooldown: 7, evolvedCooldown: 7, uses: 2, evolvedUses: 3, damage: 1 },
       honki: { cooldown: 6, evolvedCooldown: 5, power: 3 },
       favoriteStar: { cooldown: 6, evolvedCooldown: 5, starBoost: 1 },
@@ -954,6 +994,7 @@ export const BALANCE = {
       persistDouble: 'cooldown',
       honki: 'cooldown',
       waveWall: 'cooldown',
+      surpriseBox: 'cooldown',
       favoriteStar: 'cooldown',
       resetAllies: 'cooldown',
       harvest: 'cooldown',
@@ -985,7 +1026,7 @@ export const BALANCE = {
     miyaburu: { cooldown: 4, learnAfterClears: 0 },
     mamorinotate: { cooldown: 6, learnAfterClears: 1 },
     futatsukeshi: { cooldown: 4, learnAfterClears: 2, removeCount: 2 },
-    yobinaoshi: { cooldown: 3, learnAfterClears: 3 },
+    yobinaoshi: { cooldown: 3, learnAfterClears: 3, evolveArea: 'toyland', evolvedCooldown: 2 },
     betsunomichi: { cooldown: 6, learnAfterClears: 4 },
     // あったか スープ（M24 の Q1・D6。ユキオサに勝つと覚える。クールタイムは仮。雪山の sim で決める）
     attakasupu: { cooldown: 10, learnAfterClears: 5 },

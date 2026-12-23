@@ -81,7 +81,7 @@ describe('シナリオ', () => {
   it('本番のエリアを順番にすべて測り、ランク3の7ステージは平均224問を目安にする', () => {
     const areas = [...productionContent().areas].sort((a, b) => a.order - b.order)
     expect(SIM_AREA_IDS).toEqual(areas.map((area) => area.id))
-    for (const area of ['library', 'volcano', 'seatemple']) {
+    for (const area of ['library', 'volcano', 'seatemple', 'toyland']) {
       expect(TARGETS.find((t) => t.area === area && t.metric === 'questionsMean')).toMatchObject({
         player: 'mid',
         difficulty: 'relaxed',

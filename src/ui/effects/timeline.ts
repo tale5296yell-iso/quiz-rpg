@@ -16,7 +16,7 @@ import { skillNameOf } from '../../text/allyArts.ts'
 import { BATTLE, BOSS_SWEEP } from '../../text/battle.ts'
 import { say } from '../../text/entry.ts'
 import { encounterLineOf, FIELD, walkLinesOf } from '../../text/field.ts'
-import { companionSkillName, GENRE_TEXT } from '../../text/names.ts'
+import { companionSkillName, GENRE_TEXT, preparedSkillOf } from '../../text/names.ts'
 import { SKILL_BATTLE } from '../../text/partySkills.ts'
 import { enduredIds } from '../view/battleView.ts'
 import { walkLineIndex } from '../view/fieldView.ts'
@@ -474,10 +474,14 @@ export function buildTimeline(
         }))
         push(
           'skill',
-          say(BATTLE.skillUsed, {
-            name: nameOf(event.companionId),
-            skill: skillOf(event.companionId, event.skill),
-          }),
+          event.skill === 'surpriseBox' && values.prepared
+            ? say(BATTLE.surpriseBox, {
+                skill: say(companionSkillName(preparedSkillOf(values.prepared.kind), false)),
+              })
+            : say(BATTLE.skillUsed, {
+                name: nameOf(event.companionId),
+                skill: skillOf(event.companionId, event.skill),
+              }),
           'flash',
         )
         // 早めた仲間や盾の追加回復を、短縮とは別に見せる。

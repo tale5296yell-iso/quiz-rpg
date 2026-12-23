@@ -19,7 +19,13 @@ import { INPUT_GUARD_MS } from '../effects/playback.ts'
 import { useInputGuard } from '../effects/useInputGuard.ts'
 import { useReducedMotion } from '../effects/useReducedMotion.ts'
 import { playSfx } from '../sound/player.ts'
-import { clearPages, clearRecords, clearTiming, progressBefore } from '../view/bossClearView.ts'
+import {
+  clearPages,
+  clearRecords,
+  clearSpellCards,
+  clearTiming,
+  progressBefore,
+} from '../view/bossClearView.ts'
 import { type OutcomeView, stageExpText } from '../view/outcomeView.ts'
 import { missionsAfterClear } from '../view/stageView.ts'
 import { OverScreen } from './OverScreen.tsx'
@@ -38,6 +44,7 @@ export function BossClearScreen(props: Props) {
   const mode = save.profile.display
   const reduced = useReducedMotion()
   const pages = clearPages(view)
+  const spells = clearSpellCards(view)
   const [index, setIndex] = useState(0)
   const [skipped, setSkipped] = useState(false)
   const page = pages[index] ?? 'again'
@@ -153,9 +160,9 @@ export function BossClearScreen(props: Props) {
     spell: () => (
       <>
         <h1 className="bc-head">
-          <Ruby text={say(OUTCOME.newSpell)} mode={mode} />
+          <Ruby text={spells.title} mode={mode} />
         </h1>
-        {view.spellsLearned.map((spell) => (
+        {spells.cards.map(({ spell, note }) => (
           <div key={spell} className="bc-spell">
             <span className="bc-spell-icon">
               <Icon name={SPELL_ICON[spell]} />
@@ -164,7 +171,7 @@ export function BossClearScreen(props: Props) {
               <Ruby text={say(SPELL_TEXT[spell].name)} mode={mode} />
             </b>
             <p className="bc-spell-note">
-              <Ruby text={say(SPELL_TEXT[spell].learned)} mode={mode} />
+              <Ruby text={note} mode={mode} />
             </p>
             <p className="bc-spell-when">
               <Ruby text={say(SPELL_TEXT[spell].when)} mode={mode} />

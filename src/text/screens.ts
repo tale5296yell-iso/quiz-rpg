@@ -195,7 +195,6 @@ export const STAGE = {
 
 /** まだ作っていないエリアの名前（地図の入り口。art.json の spots の仮の ID。design.md 4.11 の案） */
 export const MAP_UPCOMING = {
-  toyland: t('label', 'おもちゃの {国|くに}'),
   skytemple: t('label', '{空|そら}の {神殿|しんでん}'),
   ice: t('label', '{氷|こおり}の {城塞|じょうさい}'),
   darkforest: t('label', '{闇|やみ}の {森|もり}'),
@@ -286,6 +285,11 @@ export const OUTCOME = {
   /** ぬしのクリアの画面（M20 の作り直し）：エリアの名前の下に大きく */
   clearWord: t('label', 'クリア！'),
   newSpell: t('label', '{新|あたら}しい スキル！'),
+  spellEvolved: t('label', 'スキルが {進化|しんか}した！'),
+  fasterSpell: t(
+    'note',
+    'もう {一度|いちど} {使|つか}うまでに {答|こた}える {問題|もんだい}が、<from>{問|もん}から <to>{問|もん}に {減|へ}った！',
+  ),
   toMap: t('label', '{地図|ちず}へ'),
   recordCombo: t('label', '{最大|さいだい} コンボ <n>'),
   recordFewest: t('label', '<n>{問|もん}で クリア'),

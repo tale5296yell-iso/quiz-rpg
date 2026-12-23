@@ -326,6 +326,20 @@ export const COMPANION_SKILL_TEXT: Readonly<
       ),
     },
   },
+  surpriseBox: {
+    name: t('half', 'びっくり{箱|ばこ}'),
+    evolvedName: t('half', '{大|おお}きな びっくり{箱|ばこ}'),
+    note: t(
+      'note',
+      '{次|つぎ}の 1{問|もん}は 2{倍|ばい}か {星|ほし}{上|あ}げ。いその スキルも 2{問分|もんぶん} {早|はや}める',
+    ),
+    tierNotes: {
+      2: t(
+        'note',
+        '{次|つぎ}の 2{問|もん}は 2{倍|ばい}か {星|ほし}{上|あ}げ。いその スキルも 2{問分|もんぶん} {早|はや}める',
+      ),
+    },
+  },
   waveWall: {
     name: t('half', '{波|なみ}の{壁|かべ}'),
     evolvedName: t('half', '{大波|おおなみ}の{壁|かべ}'),

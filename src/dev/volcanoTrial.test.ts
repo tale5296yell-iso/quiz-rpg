@@ -88,3 +88,33 @@ describe('海の底の神殿の試遊', () => {
     }
   })
 })
+
+describe('おもちゃの国の試遊', () => {
+  it.each(['boss', 'road', 'retry', 'entrance'] as const)('%s の新規データで再開できる', (kind) => {
+    const entrance = kind === 'entrance'
+    const next = trialActions(
+      state,
+      kind === 'entrance' ? 'boss' : kind,
+      28,
+      'new',
+      1,
+      'toyland',
+      entrance,
+    ).reduce(appReducer, state)
+    const s = currentSave(next)
+    if (!s) throw new Error('試遊できません')
+    expect(next.players[0]).toBe(original)
+    expect(decodeSave(s, ctx)).toEqual({ ok: true, save: s, repairs: [] })
+    if (entrance) {
+      expect(s.progress.clearedAreaIds).toHaveLength(11)
+      expect(screenOf(next, false)).toBe('map')
+    } else {
+      expect(battleOf(s).monsterId).toBe(
+        kind === 'road' ? 'burikinaito-toyland' : 'nikoperi-toyland',
+      )
+      expect(retryBoostActive(s, ctx.balance)).toBe(kind === 'retry')
+      if (kind === 'road') expect(skillStatus(s, 'nikoperi-toyland', ctx).usable).toBe(true)
+      expect(screenOf(next, false)).toBe('battle')
+    }
+  })
+})

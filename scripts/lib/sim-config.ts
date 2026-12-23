@@ -74,7 +74,7 @@ export type Scenario = {
   readonly training?: boolean
 }
 
-/** sim で遊ばせるエリア（森 → 洞窟 → 遺跡 → 果物の島 → 雪山の村 → お祭りの町 → からくり工場 → 星の天文台 → 魔法の図書館 → 火山の谷 → 海の底の神殿 と続けて遊ぶ。M15 の D9。本物の値は M16・M17・M23〜M30） */
+/** sim で遊ばせるエリア（森 → 洞窟 → 遺跡 → 果物の島 → 雪山の村 → お祭りの町 → からくり工場 → 星の天文台 → 魔法の図書館 → 火山の谷 → 海の底の神殿 → おもちゃの国 と続けて遊ぶ。M15 の D9。本物の値は M16・M17・M23〜M31） */
 export const SIM_AREA_IDS = [
   'forest',
   'cave',
@@ -87,6 +87,7 @@ export const SIM_AREA_IDS = [
   'library',
   'volcano',
   'seatemple',
+  'toyland',
 ] as const
 export type SimAreaId = (typeof SIM_AREA_IDS)[number]
 export const SIM_AREA_LABELS: Readonly<Record<SimAreaId, string>> = {
@@ -101,6 +102,7 @@ export const SIM_AREA_LABELS: Readonly<Record<SimAreaId, string>> = {
   library: 'エリア9（魔法の図書館）',
   volcano: 'エリア10（火山の谷）',
   seatemple: 'エリア11（海の底の神殿）',
+  toyland: 'エリア12（おもちゃの国）',
 }
 
 /**
@@ -162,6 +164,7 @@ export const PARTY_SIZE_BY_AREA: Readonly<Record<SimAreaId, number>> = {
   library: 3,
   volcano: 3,
   seatemple: 3,
+  toyland: 3,
 }
 /** 足す仲間のスキルの順（そのエリアまでのザコから、まだ仲間でない子を、この順に選ぶ。ありがちな「混ぜ」の組） */
 export const ADDED_SKILL_ORDER: readonly CompanionSkillId[] = [
@@ -406,7 +409,7 @@ const baseTargets = (area: SimAreaId): Target[] => [
     area,
   },
   {
-    // 森：14体＋ボス。1問20秒として 30分（M13 の D6）。お祭りの町・からくり工場・星の天文台は6ステージ（体数 24）なので ×6/5（M24 の Q12 の案。M25〜M27）。魔法の図書館・火山の谷・海の底の神殿は7ステージ（体数 28）なので ×7/5（M28〜M30）
+    // 森：14体＋ボス。1問20秒として 30分（M13 の D6）。お祭りの町・からくり工場・星の天文台は6ステージ（体数 24）なので ×6/5（M24 の Q12 の案。M25〜M27）。魔法の図書館・火山の谷・海の底の神殿・おもちゃの国は7ステージ（体数 28）なので ×7/5（M28〜M31）
     label: 'クリアまでの問題数（平均）',
     player: 'mid',
     difficulty: 'relaxed',
@@ -418,7 +421,7 @@ const baseTargets = (area: SimAreaId): Target[] => [
           ? 125
           : area === 'festival' || area === 'factory' || area === 'observatory'
             ? 192
-            : area === 'library' || area === 'volcano' || area === 'seatemple'
+            : area === 'library' || area === 'volcano' || area === 'seatemple' || area === 'toyland'
               ? 224
               : 160,
     area,

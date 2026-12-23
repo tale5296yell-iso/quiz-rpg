@@ -16,7 +16,7 @@ import { tapAdvances } from '../../effects/tapAnywhere.ts'
 import { isFieldCue } from '../../effects/timeline.ts'
 import { useInputGuard } from '../../effects/useInputGuard.ts'
 import { backdropUrl, battleBackdrop } from '../../view/artView.ts'
-import { battleView, preparedPlusOf, wakeaiView } from '../../view/battleView.ts'
+import { battleView, preparedNameOf, preparedPlusOf, wakeaiView } from '../../view/battleView.ts'
 import { erabiboshiPickerView } from '../../view/erabiboshiView.ts'
 import { battleFieldScene } from '../../view/fieldView.ts'
 import { koutaiPickerView } from '../../view/koutaiView.ts'
@@ -128,6 +128,7 @@ export function BattleScreen(props: PlayProps) {
   const isBoss = view.battle.isBoss
   const phase = view.battle.phase
   const enemyHp = cue?.enemyHp ?? view.battle.enemyHp
+  const prepared = cue === null ? view.prepared : cue.prepared
   // 再生中は、弱点の欄も cue の値で出す（判明の cue より先に変わらないように）
   const weakness = cue === null ? view.weakness : cue.weaknessKnown ? view.monster.weakness : null
   const bubble = playing ? null : view.bubble
@@ -424,12 +425,10 @@ export function BattleScreen(props: PlayProps) {
             }
             chips={{
               danger: view.danger && !playing && phase !== 'result',
-              prepared: cue === null ? (view.prepared?.kind ?? null) : (cue.prepared?.kind ?? null),
-              preparedLeft: (cue === null ? view.prepared?.left : cue.prepared?.left) ?? 0,
-              preparedPlus: preparedPlusOf(cue === null ? view.prepared : cue.prepared),
-              preparedName: view.members.find(
-                (m) => m.id === (cue === null ? view.prepared?.by : cue.prepared?.by),
-              )?.skillName,
+              prepared: prepared?.kind ?? null,
+              preparedLeft: prepared?.left ?? 0,
+              preparedPlus: preparedPlusOf(prepared),
+              preparedName: preparedNameOf(view.members, prepared),
               // ためている・たてが立っている（再生中は cue の値。ためる cue より先に札が出ないように）
               // 結果表示の間は、予告は「次の札」の中に出す（倒したら出さない）
               charging:

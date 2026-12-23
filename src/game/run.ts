@@ -79,6 +79,7 @@ import {
   pickRemovedChoices,
   saabisuOptions,
   soupTarget,
+  spellWaitAfterCast,
   tickSpellCooldowns,
   wakeaiTransfer,
 } from './spells.ts'
@@ -1567,8 +1568,23 @@ function applySkill(c: BattleCtx, companionId: string): Outcome | null {
     const art = info.art
     const prepared = prepareArt(companionId, art, c.ctx)
     const plan = skillPreview(c.save, companionId, c.ctx)
-    if (prepared) battle = { ...battle, prepared }
-    else if (plan) {
+    if (art.n === 'びっくり箱') {
+      // 抽選は発動時だけ。既存の「ため」に結果と回数を残し、早読みはこの場で一度だけ行う。
+      const [roll, rngState] = nextInt(run.rngState, 0, 1)
+      const kind = roll === 0 ? 'double' : 'starUp'
+      battle = {
+        ...battle,
+        prepared: {
+          kind,
+          by: companionId,
+          power: skills[kind].power,
+          left: art.turns,
+          keepOnMiss: false,
+        },
+      }
+      run = { ...run, rngState }
+    } else if (prepared) battle = { ...battle, prepared }
+    if (plan) {
       if (plan.options) {
         battle = { ...battle, genreOptions: [...plan.options] }
         events.push({ type: 'genreOptionsRefreshed' })
@@ -1806,13 +1822,16 @@ function applySkill(c: BattleCtx, companionId: string): Outcome | null {
 }
 
 /** いそ の スキルを使ったら、その クールタイムを待つ（M19 の D6） */
-function startCooldown(run: RunState, spell: SpellId, ctx: GameContext): RunState {
+function startCooldown(save: Save, run: RunState, spell: SpellId, ctx: GameContext): RunState {
   return {
     ...run,
     ...(run.spellCuts && limitedSpell(spell)
       ? { spellCuts: { ...run.spellCuts, [spell]: 0 } }
       : {}),
-    spellCooldowns: { ...run.spellCooldowns, [spell]: ctx.balance.spells[spell].cooldown },
+    spellCooldowns: {
+      ...run.spellCooldowns,
+      [spell]: spellWaitAfterCast(save, spell, ctx.balance),
+    },
   }
 }
 
@@ -1827,7 +1846,7 @@ function heal(save: Save, run: RunState, ctx: GameContext): Outcome {
     return { ...m, hp }
   })
   return {
-    save: { ...save, run: startCooldown({ ...run, members }, 'iyashi', ctx) },
+    save: { ...save, run: startCooldown(save, { ...run, members }, 'iyashi', ctx) },
     events: [{ type: 'spellCast', spell: 'iyashi', healed }],
   }
 }
@@ -1849,7 +1868,7 @@ function castSpell(
   },
 ): Outcome | null {
   if (!canCast(c.save, spell, c.ctx)) return null
-  const run = startCooldown(c.run, spell, c.ctx)
+  const run = startCooldown(c.save, c.run, spell, c.ctx)
   switch (spell) {
     case 'iyashi':
       return heal(c.save, c.run, c.ctx)

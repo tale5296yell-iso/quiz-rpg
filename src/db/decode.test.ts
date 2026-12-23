@@ -287,6 +287,26 @@ describe('decodeSave', () => {
     expect(decodeSave(roundTrip(charged), ctx)).toEqual({ ok: true, save: charged, repairs: [] })
   })
 
+  it('M31のびっくり箱の記録を、従来のための欄と一緒に読める', () => {
+    const save = inBattle()
+    const run = runOf(save)
+    if (!run.battle) throw new Error('戦闘中ではありません')
+    const by = 'kinokon-forest'
+    const charged: Save = {
+      ...save,
+      run: {
+        ...run,
+        battle: {
+          ...run.battle,
+          prepared: { kind: 'starUp', by, power: 1, left: 2, keepOnMiss: false },
+          skillUsers: [by],
+        },
+      },
+      events: [{ type: 'companionSkill', companionId: by, skill: 'surpriseBox' }],
+    }
+    expect(decodeSave(roundTrip(charged), ctx)).toEqual({ ok: true, save: charged, repairs: [] })
+  })
+
   it('Zod に落ちるデータは invalid', () => {
     const save = roundTrip(veteran(0))
     if (typeof save !== 'object' || save === null) throw new Error('オブジェクトではありません')

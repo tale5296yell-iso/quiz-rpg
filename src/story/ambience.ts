@@ -194,8 +194,33 @@ function fireworks(): Float32Array {
   return build(2.5, (t) => Math.min(1, t / 0.028) * boom(raw()) * fall(t, 0, 0.46))
 }
 
+// 二人の短い笑い声。息に「ア」の響きを重ね、高い声が少し遅れてつられる。
+function laugh(): Float32Array {
+  const breath = noise(121)
+  const voice = (pitch: number, starts: readonly number[]) => {
+    const low = band(4)
+    const high = band(5)
+    let phase = 0
+    return (t: number) => {
+      const start = starts.findLast((s) => s <= t)
+      if (start === undefined) return 0
+      const u = (t - start) / 0.18
+      if (u > 1) return 0
+      phase += (TAU * pitch * (1.1 - 0.28 * u + 0.07 * Math.sin(9 * t))) / STORY_SOUND_RATE
+      const air = breath() * (0.25 + Math.exp(-9 * u))
+      const tone = Math.sin(phase) + 0.5 * Math.sin(2 * phase) + 0.24 * Math.sin(3 * phase)
+      const x = air + tone * Math.min(1, 6 * u)
+      return Math.sin(Math.PI * u) ** 2 * (0.5 * tone + low(x, 780) + 0.45 * high(x, 1240))
+    }
+  }
+  const bear = voice(205, [0, 0.19, 0.38, 0.63, 0.85])
+  const iso = voice(340, [0.21, 0.39, 0.58, 0.82, 1.05])
+  return build(1.3, (t) => (bear(t) + iso(t)) * Math.min(1, (1.3 - t) ** 2))
+}
+
 const MAKERS: Readonly<Record<StorySound | StoryCue, () => Float32Array>> = {
   birds,
+  laugh,
   fireworks,
   waves,
   wind,

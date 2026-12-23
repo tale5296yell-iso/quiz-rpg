@@ -7,6 +7,7 @@ import type { GameContext } from '../../game/context.ts'
 import { companionExp, companionInfo } from '../../game/party.ts'
 import { levelProgress, nextLevelExp } from '../../game/progression.ts'
 import { bestiarySummary } from '../../game/save.ts'
+import { spellWaitAfterCast } from '../../game/spells.ts'
 import { areaBestCombo } from '../../game/stages.ts'
 import { SPELL_IDS, type SpellId } from '../../game/types.ts'
 import { skillNameOf } from '../../text/allyArts.ts'
@@ -54,7 +55,12 @@ export function statusView(save: Save, ctx: GameContext): StatusView {
   const clears = save.progress.clearedAreaIds.length
   const spells = SPELL_IDS.map((id) => {
     const need = ctx.balance.spells[id].learnAfterClears
-    return { id, clears: need, learned: need <= clears, cooldown: ctx.balance.spells[id].cooldown }
+    return {
+      id,
+      clears: need,
+      learned: need <= clears,
+      cooldown: spellWaitAfterCast(save, id, ctx.balance),
+    }
   }).sort((a, b) => a.clears - b.clears)
   const members = save.progress.companions.flatMap((c) => {
     const info = companionInfo(save, c.id, ctx)

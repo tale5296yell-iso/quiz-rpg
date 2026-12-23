@@ -439,6 +439,7 @@ describe('道に立っているモンスター（onStage）', () => {
       ['library', 'shokan'],
       ['volcano', 'gouen'],
       ['seatemple', 'tamategame'],
+      ['toyland', 'nikoperi'],
       ['observatory', null],
     ] as const) {
       const steps = sceneSteps({ kind: 'ending', areaId })
@@ -481,6 +482,49 @@ describe('道に立っているモンスター（onStage）', () => {
     expect(onStage(steps, beach)).toBe('tamategame')
     expect(onStage(steps, steps.length - 1)).toBeNull()
   })
+  it('12章は工房でこまを一度だけ回し、返してもらってから手紙を開く', () => {
+    const steps = sceneSteps({ kind: 'ending', areaId: 'toyland' })
+    const top = steps.map((s) => artOf(s) === 'toylandTop')
+    const start = top.indexOf(true)
+    const end = top.lastIndexOf(true)
+    expect(start).toBeGreaterThan(0)
+    expect(steps[start]).toMatchObject({ kind: 'still', veil: null })
+    expect(onStage(steps, start - 1)).toBe('nikoperi')
+    for (let i = start; i <= end; i++) {
+      expect(top[i]).toBe(true)
+      expect(onStage(steps, i)).toBeNull()
+    }
+    const notice = steps.findIndex((s) => s.kind === 'talk' && s.line.text.includes('ずれてる'))
+    expect(top[notice]).toBe(true)
+    expect(onStage(steps, end + 1)).toBe('nikoperi')
+    const back = steps.findIndex((s) => s.kind === 'talk' && s.line.text.includes('{返|かえ}して'))
+    expect(back).toBeGreaterThan(end)
+    const letter = steps.findIndex((s) => s.kind === 'letter')
+    expect(letter).toBeGreaterThan(back)
+    expect(skipTo(steps, start)).toBe(letter)
+    expect(steps[letter]).toMatchObject({
+      art: 'toylandWorkshop',
+      quiet: true,
+      letter: { chapter: 12, stage: 'trembling' },
+    })
+    expect(onStage(steps, steps.length - 1)).toBeNull()
+  })
+  it('12章の朝は、こまを回し始めてから二人で笑うまで同じ挿絵を残す', () => {
+    const steps = sceneSteps({ kind: 'ending', areaId: 'toyland' })
+    const start = steps.findIndex((s) => artOf(s) === 'toylandHagiguma')
+    const fade = steps.findIndex((s) => s.cue === 'laugh')
+    expect(start).toBeGreaterThan(steps.findIndex((s) => s.kind === 'letter'))
+    expect(fade).toBeGreaterThan(start)
+    expect(steps[start]).toMatchObject({ kind: 'still', veil: null })
+    expect(turnOf(steps, start - 1, start)).toBe('slow')
+    for (let i = start; i <= fade; i++) {
+      expect(artOf(steps[i])).toBe('toylandHagiguma')
+      expect(onStage(steps, i)).toBeNull()
+    }
+    expect(steps[fade]).toMatchObject({ kind: 'still', veil: 'black' })
+    expect(turnOf(steps, fade, fade + 1)).toBe('slow')
+    expect(steps[fade + 1]?.kind).toBe('card')
+  })
   it('7章の ぬしの前：姿を書く地の文の窓から、話すまでの窓も タクミンが立っている（M26）', () => {
     const steps = sceneSteps({ kind: 'boss', areaId: 'factory', first: true })
     const at = steps.findIndex((s) => s.kind === 'talk' && s.line.enters === 'takumin')
@@ -504,7 +548,7 @@ describe('道に立っているモンスター（onStage）', () => {
       })
     }
   })
-  it('立つ印は 2章のキノコン、7章の ぬしの前と、8章の屋根の上・朝の丸屋根の中、9〜11章の ぬしの前・章末だけ（ほかの章の見え方は変わらない）', () => {
+  it('立つ印は 2章のキノコン、7章の ぬしの前と、8章の屋根の上・朝の丸屋根の中、9〜12章の ぬしの前・章末だけ（ほかの章の見え方は変わらない）', () => {
     const marked = Object.entries(STORY_CHAPTERS).flatMap(([id, c]) =>
       [
         ...c.entry,
@@ -530,6 +574,9 @@ describe('道に立っているモンスター（onStage）', () => {
       'seatemple:tamategame',
       'seatemple:tamategame',
       'seatemple:tamategame',
+      'toyland:nikoperi',
+      'toyland:nikoperi',
+      'toyland:nikoperi',
     ])
   })
   it('4章の ぬしの前：絵を しまう 地の文の窓に、トロピケラが 立っている', () => {
@@ -563,7 +610,7 @@ describe('手書きの字', () => {
   })
   it('手紙の筆圧と行の傾きは章ごとに緩やかに変わる', () => {
     const letters = Object.values(STORY_CHAPTERS).map((c) => c.letter)
-    expect(letters.map((l) => l.chapter)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11])
+    expect(letters.map((l) => l.chapter)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12])
     const hands = letters.map(handForLetter)
     for (const [index, hand] of hands.entries()) {
       const prev = hands[index - 1]

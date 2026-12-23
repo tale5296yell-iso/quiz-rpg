@@ -55,9 +55,12 @@ export type DebugPanelProps = {
 
 export default function DebugPanel({ state, dispatch, play, story, talking }: DebugPanelProps) {
   const params = new URLSearchParams(window.location.search)
-  const temple = params.has('seatemple')
-  const trialId = temple ? 'seatemple' : 'volcano'
-  const [open, setOpen] = useState(() => temple || params.has('volcano'))
+  const toy = params.has('toyland')
+  const temple = !toy && params.has('seatemple')
+  const trialId = toy ? 'toyland' : temple ? 'seatemple' : 'volcano'
+  const [open, setOpen] = useState(
+    () => state.route === 'title' && (toy || temple || params.has('volcano')),
+  )
   const [trial, setTrial] = useState<Trial>('boss')
   const [listening, setListening] = useState<TrackId | null>(null)
   const [callId, setCallId] = useState('')
@@ -115,9 +118,9 @@ export default function DebugPanel({ state, dispatch, play, story, talking }: De
           {trialArea !== undefined ? (
             <section className="grid gap-1 rounded border border-amber-500 bg-amber-50 p-2">
               <strong className="text-sm">
-                {temple ? '海の底の神殿' : '火山'}で試す（ふつう）
+                {toy ? 'おもちゃの国' : temple ? '海の底の神殿' : '火山'}で試す（ふつう）
               </strong>
-              {temple ? (
+              {toy || temple ? (
                 <button
                   type="button"
                   className={button}
@@ -141,7 +144,9 @@ export default function DebugPanel({ state, dispatch, play, story, talking }: De
                     if (actions.length > 0) setOpen(false)
                   }}
                 >
-                  神殿の入口から（Lv28・火山の仲間）
+                  {toy
+                    ? 'おもちゃの国の入口から（Lv28・神殿の仲間）'
+                    : '神殿の入口から（Lv28・火山の仲間）'}
                 </button>
               ) : null}
               <div className="grid grid-cols-3 gap-1">
@@ -154,12 +159,18 @@ export default function DebugPanel({ state, dispatch, play, story, talking }: De
                     onClick={() => setTrial(key)}
                   >
                     {key === trial ? '✓ ' : ''}
-                    {temple && key === 'road' ? '道中・波の壁' : label}
+                    {toy && key === 'road'
+                      ? '道中・びっくりばこ'
+                      : temple && key === 'road'
+                        ? '道中・波の壁'
+                        : label}
                   </button>
                 ))}
               </div>
               <p>
-                {temple ? (
+                {toy ? (
+                  <>コマワリス・バネガエル・{trial === 'road' ? 'ニコペリ' : 'アヒルップ'}</>
+                ) : temple ? (
                   <>タツカンムリ・カブトフカ・{trial === 'road' ? 'タマテガメ' : 'カイガライカ'}</>
                 ) : (
                   <>ヒバヤブサ・マグトラ・{trial === 'road' ? 'ゴウエン' : 'ヒノキバ'}</>
@@ -171,7 +182,7 @@ export default function DebugPanel({ state, dispatch, play, story, talking }: De
                   : '絵を読み込み中…'}
               </p>
               <div className="grid grid-cols-2 gap-1">
-                {(temple ? ([28, 50] as const) : ([27, 50] as const)).map((level) => (
+                {(toy || temple ? ([28, 50] as const) : ([27, 50] as const)).map((level) => (
                   <button
                     key={level}
                     type="button"
@@ -207,7 +218,7 @@ export default function DebugPanel({ state, dispatch, play, story, talking }: De
               disabled={talking || state.storage === 'loading' || state.storage === 'writeFailed'}
               onClick={() => dispatch({ type: 'navigate', route: 'title', now: Date.now() })}
             >
-              {temple ? '神殿' : '火山'}で試す（タイトルに戻って選ぶ）
+              {toy ? 'おもちゃの国' : temple ? '神殿' : '火山'}で試す（タイトルに戻って選ぶ）
             </button>
           ) : null}
           <div className="grid grid-cols-2 gap-1">

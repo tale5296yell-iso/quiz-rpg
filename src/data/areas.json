@@ -1391,7 +1391,7 @@
           "tsukiboe-observatory"
         ],
         "fields": ["observatory-field-1"],
-        "guide": { "relaxed": 22, "normal": 22, "challenge": 23 },
+        "guide": { "relaxed": 22, "normal": 23, "challenge": 23 },
         "missions": [
           {
             "kind": "weakness",
@@ -1409,15 +1409,15 @@
       },
       {
         "name": "{星灯|ほしあか}りへの{道|みち}",
-        "zakoCount": 4,
+        "zakoCount": 3,
         "monsterIds": [
           "namakeboshi-observatory",
           "miastar-observatory",
           "tsukiboe-observatory",
           "yumebaku-observatory"
         ],
-        "fields": ["observatory-field-1", "observatory-field-2"],
-        "guide": { "relaxed": 22, "normal": 22, "challenge": 23 },
+        "fields": ["observatory-field-5"],
+        "guide": { "relaxed": 23, "normal": 23, "challenge": 23 },
         "missions": [
           {
             "kind": "keepHp"
@@ -1426,6 +1426,33 @@
             "kind": "stars",
             "stars": 2,
             "count": 3
+          },
+          {
+            "kind": "skill",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "name": "{夜|よ}つゆの{草原|そうげん}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "namakeboshi-observatory",
+          "miastar-observatory",
+          "tsukiboe-observatory",
+          "yumebaku-observatory",
+          "hoshimonga-observatory"
+        ],
+        "fields": ["observatory-field-6"],
+        "guide": { "relaxed": 23, "normal": 23, "challenge": 23 },
+        "missions": [
+          {
+            "kind": "combo",
+            "combo": 3
+          },
+          {
+            "kind": "weakness",
+            "count": 2
           },
           {
             "kind": "skill",
@@ -1443,7 +1470,7 @@
           "ringupen-observatory"
         ],
         "fields": ["observatory-field-2"],
-        "guide": { "relaxed": 22, "normal": 23, "challenge": 23 },
+        "guide": { "relaxed": 23, "normal": 23, "challenge": 24 },
         "missions": [
           {
             "kind": "combo",
@@ -1461,7 +1488,7 @@
       },
       {
         "name": "{立|た}ち{石|いし}の{野原|のはら}",
-        "zakoCount": 4,
+        "zakoCount": 3,
         "monsterIds": [
           "tsukiboe-observatory",
           "yumebaku-observatory",
@@ -1469,11 +1496,11 @@
           "hoshiuma-observatory"
         ],
         "fields": ["observatory-field-3"],
-        "guide": { "relaxed": 22, "normal": 23, "challenge": 23 },
+        "guide": { "relaxed": 23, "normal": 24, "challenge": 24 },
         "missions": [
           {
             "kind": "variety",
-            "count": 4
+            "count": 3
           },
           {
             "kind": "skill",
@@ -1487,27 +1514,54 @@
         ]
       },
       {
-        "name": "{星映|ほしうつ}りの{池|いけ}",
+        "name": "{月明|つきあ}かりの{飛|と}び{石|いし}",
         "zakoCount": 4,
+        "monsterIds": [
+          "tsukiboe-observatory",
+          "yumebaku-observatory",
+          "ringupen-observatory",
+          "hoshiuma-observatory",
+          "tsukikujira-observatory"
+        ],
+        "fields": ["observatory-field-7"],
+        "guide": { "relaxed": 23, "normal": 24, "challenge": 24 },
+        "missions": [
+          {
+            "kind": "variety",
+            "count": 3
+          },
+          {
+            "kind": "keepHp"
+          },
+          {
+            "kind": "stars",
+            "stars": 3,
+            "count": 2
+          }
+        ]
+      },
+      {
+        "name": "{星映|ほしうつ}りの{池|いけ}",
+        "zakoCount": 3,
         "monsterIds": [
           "yumebaku-observatory",
           "ringupen-observatory",
           "hoshiuma-observatory",
           "hoshikujaku-observatory"
         ],
-        "fields": ["observatory-field-3"],
-        "guide": { "relaxed": 23, "normal": 23, "challenge": 24 },
+        "fields": ["observatory-field-8"],
+        "guide": { "relaxed": 24, "normal": 24, "challenge": 24 },
         "missions": [
           {
             "kind": "keepHp"
           },
           {
             "kind": "quick",
-            "questions": 24
+            "questions": 18
           },
           {
             "kind": "variety",
-            "count": 4
+            "count": 3
           }
         ]
       },
@@ -1521,7 +1575,7 @@
           "tsukinowa-observatory"
         ],
         "fields": ["observatory-field-4"],
-        "guide": { "relaxed": 23, "normal": 24, "challenge": 25 },
+        "guide": { "relaxed": 24, "normal": 24, "challenge": 25 },
         "missions": [
           {
             "kind": "skill",
@@ -1565,7 +1619,7 @@
           "jishoreon-library"
         ],
         "fields": ["library-field-1"],
-        "guide": { "relaxed": 23, "normal": 24, "challenge": 25 },
+        "guide": { "relaxed": 24, "normal": 25, "challenge": 25 },
         "missions": [
           {
             "kind": "weakness",
@@ -1581,6 +1635,33 @@
         ]
       },
       {
+        "name": "{高窓|たかまど}の{玄関|げんかん}ホール",
+        "zakoCount": 4,
+        "monsterIds": [
+          "shiorin-library",
+          "pendori-library",
+          "yomimi-library",
+          "jishoreon-library",
+          "mahorou-library"
+        ],
+        "fields": ["library-field-5"],
+        "guide": { "relaxed": 25, "normal": 25, "challenge": 25 },
+        "missions": [
+          {
+            "kind": "combo",
+            "combo": 3
+          },
+          {
+            "kind": "weakness",
+            "count": 2
+          },
+          {
+            "kind": "skill",
+            "count": 1
+          }
+        ]
+      },
+      {
         "name": "{本棚|ほんだな}の{通路|つうろ}",
         "zakoCount": 4,
         "monsterIds": [
@@ -1590,7 +1671,7 @@
           "nazofin-library"
         ],
         "fields": ["library-field-2"],
-        "guide": { "relaxed": 24, "normal": 24, "challenge": 25 },
+        "guide": { "relaxed": 25, "normal": 25, "challenge": 25 },
         "missions": [
           {
             "kind": "variety",
@@ -1616,8 +1697,8 @@
           "nazofin-library",
           "houkin-library"
         ],
-        "fields": ["library-field-2"],
-        "guide": { "relaxed": 24, "normal": 24, "challenge": 25 },
+        "fields": ["library-field-6"],
+        "guide": { "relaxed": 25, "normal": 25, "challenge": 25 },
         "missions": [
           {
             "kind": "combo",
@@ -1635,7 +1716,7 @@
       },
       {
         "name": "{本|ほん}の{橋|はし}",
-        "zakoCount": 4,
+        "zakoCount": 3,
         "monsterIds": [
           "jishoreon-library",
           "nazofin-library",
@@ -1643,7 +1724,7 @@
           "mojikui-library"
         ],
         "fields": ["library-field-3"],
-        "guide": { "relaxed": 24, "normal": 25, "challenge": 25 },
+        "guide": { "relaxed": 25, "normal": 25, "challenge": 26 },
         "missions": [
           {
             "kind": "keepHp"
@@ -1654,21 +1735,48 @@
           },
           {
             "kind": "variety",
-            "count": 4
+            "count": 3
+          }
+        ]
+      },
+      {
+        "name": "{本|ほん}の{背|せ}の{階段|かいだん}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "jishoreon-library",
+          "nazofin-library",
+          "houkin-library",
+          "mojikui-library",
+          "fudeimori-library"
+        ],
+        "fields": ["library-field-7"],
+        "guide": { "relaxed": 25, "normal": 25, "challenge": 26 },
+        "missions": [
+          {
+            "kind": "variety",
+            "count": 3
+          },
+          {
+            "kind": "keepHp"
+          },
+          {
+            "kind": "stars",
+            "stars": 3,
+            "count": 2
           }
         ]
       },
       {
         "name": "{浮|う}かぶ{本|ほん}の{広間|ひろま}",
-        "zakoCount": 4,
+        "zakoCount": 3,
         "monsterIds": [
           "nazofin-library",
           "houkin-library",
           "mojikui-library",
           "runkusu-library"
         ],
-        "fields": ["library-field-3"],
-        "guide": { "relaxed": 24, "normal": 25, "challenge": 26 },
+        "fields": ["library-field-8"],
+        "guide": { "relaxed": 26, "normal": 26, "challenge": 26 },
         "missions": [
           {
             "kind": "stars",
@@ -1677,11 +1785,11 @@
           },
           {
             "kind": "quick",
-            "questions": 26
+            "questions": 20
           },
           {
             "kind": "combo",
-            "combo": 4
+            "combo": 3
           }
         ]
       },
@@ -1694,8 +1802,8 @@
           "runkusu-library",
           "jishoreon-library"
         ],
-        "fields": ["library-field-4"],
-        "guide": { "relaxed": 25, "normal": 25, "challenge": 26 },
+        "fields": ["library-field-9"],
+        "guide": { "relaxed": 26, "normal": 26, "challenge": 26 },
         "missions": [
           {
             "kind": "weakness",
@@ -1711,7 +1819,7 @@
         ]
       },
       {
-        "name": "{大|おお}きな{読書|どくしょ}の{部屋|へや}",
+        "name": "{読書|どくしょ}の{部屋|へや}の{前|まえ}",
         "zakoCount": 4,
         "monsterIds": [
           "mojikui-library",
@@ -1720,7 +1828,7 @@
           "houkin-library"
         ],
         "fields": ["library-field-4"],
-        "guide": { "relaxed": 25, "normal": 26, "challenge": 27 },
+        "guide": { "relaxed": 26, "normal": 26, "challenge": 27 },
         "missions": [
           {
             "kind": "skill",
@@ -1764,11 +1872,7 @@
           "gotsutokage-volcano"
         ],
         "fields": ["volcano-field-1"],
-        "guide": {
-          "relaxed": 25,
-          "normal": 26,
-          "challenge": 27
-        },
+        "guide": { "relaxed": 26, "normal": 26, "challenge": 27 },
         "missions": [
           {
             "kind": "weakness",

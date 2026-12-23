@@ -37,7 +37,7 @@ function player(ids: readonly string[], exp: number, visits = 1): Save {
 describe('仲間ごとの技', () => {
   it('加入対象に42種の技を割り当て、元の型と進化前後の待ちを照合する', () => {
     const ids = [...ctx.index.rankById.keys()]
-    expect(ids).toHaveLength(142)
+    expect(ids).toHaveLength(146)
     expect(Object.keys(BALANCE.allyArts).sort()).toEqual(ids.sort())
     const names = new Set<string>()
     for (const [id, rank] of ctx.index.rankById) {

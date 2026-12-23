@@ -20,7 +20,7 @@ export type FieldScene = {
   readonly tint: FieldTint
   /** 同じ絵が続いた数（0 から）。1つごとに消失点へ少し寄って、奥へ進んだように見せる */
   readonly step: number
-  /** 道の左の印と出会いの位置（奥へ寄った後の横座標、絵の幅に対する割合） */
+  /** 道の目印と出会いの位置（奥へ寄った後の横座標、絵の幅に対する割合） */
   readonly landmarks: { readonly mark: number; readonly encounter: number } | null
   /** ボスの手前 */
   readonly boss: boolean
@@ -95,12 +95,14 @@ export function fieldSceneFor(
         : 'none'
   const found = name === undefined ? undefined : catalog.backdrops[name]
   const backdrop = found?.kind === 'field' ? found : null
-  // 黒岩の曲がり角で、左の岩の4本線と右のひびを見比べる。会話から歩き出すときも同じ構図にする。
+  // 黒岩の曲がり角は左の岩の4本線、浮かぶ本の広間は右の階段の3冊。会話後の歩きも同じ構図にする。
   let landmarks: FieldScene['landmarks'] = null
-  if (backdrop && name === 'volcano-field-2' && stageIndex === 2 && nextIndex === 1) {
+  const rocks = name === 'volcano-field-2' && stageIndex === 2
+  const books = name === 'library-field-8' && stageIndex === 6
+  if (backdrop && (rocks || books) && nextIndex === 1) {
     const origin = backdrop.vanish[0]
     const zoomX = (x: number) => origin + (x - origin) * fieldDepthScale(step)
-    landmarks = { mark: zoomX(0.13), encounter: zoomX(backdrop.encounter[0]) }
+    landmarks = { mark: zoomX(books ? 0.98 : 0.13), encounter: zoomX(backdrop.encounter[0]) }
   }
   return { name: backdrop === null ? null : (name ?? null), backdrop, tint, step, landmarks, boss }
 }
@@ -154,7 +156,18 @@ export function placeField(
 ): Placement {
   const points = fieldNeedPoints(backdrop)
   const p = placeArt(box, backdrop.aspect, points, FIELD_INSETS, FIELD_MARGIN)
-  if (landmarks === null || p.left + landmarks.mark * p.width >= FIELD_MARGIN) return p
+  if (landmarks === null) return p
+  const markX = p.left + landmarks.mark * p.width
+  if (landmarks.mark > landmarks.encounter) {
+    if (markX <= box.width) return p
+    // 最上段の本の先に絵幅の1%を残す。細い画面でも遭遇時の影絵が左に切れないようにする。
+    const left = Math.max(
+      box.width - (landmarks.mark + 0.01) * p.width,
+      56 - landmarks.encounter * p.width,
+    )
+    return { ...p, left }
+  }
+  if (markX >= FIELD_MARGIN) return p
   // 印が隠れる分だけ右へずらす。出会いの位置まで隠れるほど細い画面では両方が入るように縮める。
   const left = Math.min(0, FIELD_MARGIN - landmarks.mark * p.width)
   // 遭遇時の「！」は中心より右に最大55px。道と奥行きの拡大を含め、右側に88px残す。

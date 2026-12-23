@@ -3820,30 +3820,22 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
         { ...by('tsukimin', 'うん！ こっち、よく {見|み}えるよ。'), quietly: true },
       ],
       [
-        { ...by('namakeboshi', 'まいった……。ふああ。'), art: 'reviewMoon' },
-        {
-          ...n(
-            'ナマケボシは、{大|おお}きな {望遠鏡|ぼうえんきょう}に ぶら{下|さ}がった まま、のんびり {笑|わら}って いる。',
-          ),
-          art: 'reviewMoon',
-        },
-        { ...iso('その {望遠鏡|ぼうえんきょう}、のぞかないの？'), art: 'reviewMoon' },
-        {
-          ...by(
-            'namakeboshi',
-            'のぞくより、ぶら{下|さ}がる ほうが {好|す}き。{星|ほし}は、ぶら{下|さ}がってても {見|み}えるし。',
-          ),
-          art: 'reviewMoon',
-        },
-        {
-          ...by(
-            'namakeboshi',
-            'ぬしさまの {望遠鏡|ぼうえんきょう}は、もっと {大|おお}きいよ。{前|まえ}に ぶら{下|さ}がったら、{叱|しか}られた。',
-          ),
-          art: 'reviewMoon',
-        },
-        { ...iso('……ぶら{下|さ}がったんだ。'), art: 'reviewMoon', quietly: true },
+        by('namakeboshi', 'まいった……。ふああ。'),
+        n(
+          'ナマケボシは、{大|おお}きな {望遠鏡|ぼうえんきょう}に ぶら{下|さ}がった まま、のんびり {笑|わら}って いる。',
+        ),
+        iso('その {望遠鏡|ぼうえんきょう}、のぞかないの？'),
+        by(
+          'namakeboshi',
+          'のぞくより、ぶら{下|さ}がる ほうが {好|す}き。{星|ほし}は、ぶら{下|さ}がってても {見|み}えるし。',
+        ),
+        by(
+          'namakeboshi',
+          'ぬしさまの {望遠鏡|ぼうえんきょう}は、もっと {大|おお}きいよ。{前|まえ}に ぶら{下|さ}がったら、{叱|しか}られた。',
+        ),
+        { ...iso('……ぶら{下|さ}がったんだ。'), quietly: true },
       ],
+      [], // 夜つゆの草原では会話を挟まない。
       [
         {
           ...by(
@@ -3906,6 +3898,7 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
           quietly: true,
         },
       ],
+      [], // 月明かりの飛び石では会話を挟まない。
       [
         {
           ...by('hoshikujaku', 'まいった！ ……ねえ、わたしの {羽|はね}、きれいでしょ？'),
@@ -4363,6 +4356,7 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
           quietly: true,
         },
       ],
+      [], // 高窓の玄関ホールでは会話を挟まない。
       [
         by('pendori', 'まいった！ ……ねえ、これ、あげる。'),
         n('いそが ペンドリから {受|う}け{取|と}ったのは、{古|ふる}い {紙|かみ}の しおりだった。'),
@@ -4449,6 +4443,7 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
           quietly: true,
         },
       ],
+      [], // 本の背の階段では会話を挟まない。
       [
         by(
           'houkin',

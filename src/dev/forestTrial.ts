@@ -1,4 +1,4 @@
-// 第1〜7章を試すため、指定の面の直前まで進んだ新規プレイヤーを作る。
+// 第1〜9章を試すため、指定の面の直前まで進んだ新規プレイヤーを作る。
 // お話や戦闘を直接呼ばず、一覧で選ぶところから通常の流れに乗せる。
 import { newSave } from '../game/save.ts'
 import { type AppAction, type AppState, readyCtx } from '../ui/state/appState.ts'
@@ -6,7 +6,17 @@ import { UI_TIP } from '../ui/view/battleView.ts'
 import { PROLOGUE_TIP } from '../ui/view/storyView.ts'
 import { clearNextArea, giveWhistle, skipToBoss } from './debugOps.ts'
 
-export const trialAreas = ['forest', 'cave', 'ruins', 'fruit', 'snow', 'festival', 'factory']
+export const trialAreas = [
+  'forest',
+  'cave',
+  'ruins',
+  'fruit',
+  'snow',
+  'festival',
+  'factory',
+  'observatory',
+  'library',
+]
 
 export function forestTrial(
   state: AppState,
@@ -55,6 +65,14 @@ export function forestTrial(
   const exp = ctx.balance.expTable[level - 1] ?? 0
   const party = ['kinokon-forest', 'mokomoko-forest']
   if (area.order > 1) party.push('kumagon-forest')
+  // 工場クリアで覚える「こうたい」を試せるよう、直前の章で出会った新顔を控えにする。
+  const reserves =
+    areaId === 'observatory'
+      ? ['kantsutsuki-factory', 'furikochi-factory']
+      : areaId === 'library'
+        ? ['hoshimonga-observatory', 'tsukikujira-observatory']
+        : []
+  const reserveExp = Math.floor(exp * ctx.balance.party.notTakenExpRate)
   return [
     create,
     {
@@ -70,7 +88,10 @@ export function forestTrial(
                 ...save.progress,
                 party,
                 reachedStage: { ...save.progress.reachedStage, [areaId]: index },
-                companions: party.map((id) => ({ id, exp, visits: 1 })),
+                companions: [
+                  ...party.map((id) => ({ id, exp, visits: 1 })),
+                  ...reserves.map((id) => ({ id, exp: reserveExp, visits: 1 })),
+                ],
               },
               tutorial: {
                 firstBattleDone: true,

@@ -94,6 +94,38 @@ describe('火山の谷・黒岩の曲がり角の会話', () => {
   })
 })
 
+describe('魔法の図書館・浮かぶ本の広間の会話', () => {
+  const area = AreasFileSchema.parse(areasJson).find((a) => a.id === 'library')
+  const scene = fieldSceneFor(area, 6, 1, catalog)
+  it.each([
+    [375, 812],
+    [390, 844],
+    [360, 800],
+    [320, 800],
+    [320, 960],
+  ])('階段の3冊と次に飛び出す影絵が収まる（%i×%i）', (width, height) => {
+    const b = scene.backdrop
+    if (!b) throw new Error('広間の絵がない')
+    const p = placeField({ width, height }, b, scene.landmarks)
+    const scale = fieldDepthScale(scene.step)
+    const x = (u: number) => p.left + (b.vanish[0] + (u - b.vanish[0]) * scale) * p.width
+    expect(x(0.84)).toBeGreaterThan(width * 0.7) // 一番下の緑の本の中央はホウキンの右側
+    expect(x(0.98)).toBeLessThan(width) // 一番上の青い本まで見える
+    expect(x(1)).toBeGreaterThanOrEqual(width)
+    expect(x(b.encounter[0]) - 29 * 1.42 * scale).toBeGreaterThan(0)
+  })
+
+  it('広間の会話とその直後の歩きだけを調整する', () => {
+    expect(fieldSceneFor(area, 6, 0, catalog).landmarks).toBeNull()
+    expect(fieldSceneFor(area, 6, 2, catalog).landmarks).toBeNull()
+    for (const box of BOXES) {
+      const b = scene.backdrop
+      if (!b) throw new Error('広間の絵がない')
+      expect(placeField(box, b, scene.landmarks)).toEqual(placeField(box, b))
+    }
+  })
+})
+
 describe('本番の道：消失点・出会い・看板が、メッセージの窓より上に入る（C5）', () => {
   const fields = Object.entries(catalog.backdrops).flatMap(([name, b]) =>
     b.kind === 'field' ? [{ name, b }] : [],

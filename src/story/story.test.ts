@@ -90,7 +90,7 @@ describe('場面の並び', () => {
   })
   it('ヨーヨンといそが一緒に百回目を数える前、ホウキンが数え直す前に間を置く', () => {
     const yoyon = sceneSteps({ kind: 'road', areaId: 'festival', stageIndex: 3 })
-    const houkin = sceneSteps({ kind: 'road', areaId: 'library', stageIndex: 4 })
+    const houkin = sceneSteps({ kind: 'road', areaId: 'library', stageIndex: 6 })
     const beat = yoyon.findIndex(isPause)
     expect(beat).toBeGreaterThan(0)
     expect(yoyon[beat - 1]).toMatchObject({
@@ -613,11 +613,11 @@ describe('道に立っているモンスター（onStage）', () => {
     for (let i = 0; i < at; i++) expect(onStage(steps, i), `${i}`).toBeNull()
     for (let i = at; i <= talks; i++) expect(onStage(steps, i), `${i}`).toBe('takumin')
   })
-  it('天文台の新しい背景でも、話した子は次の窓でその場に残る', () => {
+  it('星灯りの道、満月の挿絵、池の挿絵で、話した子は次の窓でもその場に残る', () => {
     for (const [stageIndex, art, who] of [
-      [1, 'reviewMoon', 'namakeboshi'],
-      [2, 'reviewMoon', 'yumebaku'],
-      [4, 'reviewPond', 'hoshikujaku'],
+      [1, null, 'namakeboshi'],
+      [3, 'reviewMoon', 'yumebaku'],
+      [6, 'reviewPond', 'hoshikujaku'],
     ] as const) {
       const steps = sceneSteps({ kind: 'road', areaId: 'observatory', stageIndex })
       expect(steps.length).toBeGreaterThan(1)
@@ -626,6 +626,18 @@ describe('道に立っているモンスター（onStage）', () => {
         expect(onStage(steps, i)).toBe(who)
       })
     }
+  })
+  it('本棚の通路でしおりを図鑑と並べた後、ペンドリから手元の挿絵に切り替える', () => {
+    const steps = sceneSteps({ kind: 'road', areaId: 'library', stageIndex: 2 })
+    const at = steps.findIndex((step) => artOf(step) === 'reviewBookmark')
+    expect(at).toBeGreaterThan(0)
+    expect(steps[at - 1]).toMatchObject({
+      line: { text: expect.stringContaining('しおりと {並|なら}べて') },
+    })
+    steps.forEach((step, i) => {
+      expect(artOf(step)).toBe(i < at ? null : 'reviewBookmark')
+      expect(onStage(steps, i)).toBe(i < at ? 'pendori' : null)
+    })
   })
   it('立つ印は 2章のキノコン、7章の ぬしの前と、8章の屋根の上・朝の丸屋根の中、9〜12章の ぬしの前・章末だけ（ほかの章の見え方は変わらない）', () => {
     const marked = Object.entries(STORY_CHAPTERS).flatMap(([id, c]) =>

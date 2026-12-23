@@ -57,6 +57,22 @@ const trails = [
       [6, 'furikochi'],
     ]),
   },
+  {
+    areaId: 'observatory',
+    counts: [4, 3, 4, 4, 3, 4, 3, 4],
+    debut: new Map([
+      [2, 'hoshimonga'],
+      [5, 'tsukikujira'],
+    ]),
+  },
+  {
+    areaId: 'library',
+    counts: [4, 4, 4, 4, 3, 4, 3, 4, 4],
+    debut: new Map([
+      [1, 'mahorou'],
+      [5, 'fudeimori'],
+    ]),
+  },
 ]
 
 function restore(save: Save) {
@@ -73,7 +89,7 @@ function enter(save: Save, action: ActionBody) {
   return step(save, { ...body, seq: save.eventSeq }, ctx)
 }
 
-describe('会話のない3戦の道を含む第2〜7章', () => {
+describe('会話のない追加面を含む第2〜9章', () => {
   it('ヨーヨンとの会話は昼の広場で始まり、挿絵の後に歩く道は夕景になる', () => {
     const scene = { kind: 'road', areaId: 'festival', stageIndex: 3 } as const
     const html = renderToStaticMarkup(

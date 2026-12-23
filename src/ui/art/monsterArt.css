@@ -45,6 +45,11 @@
   background: radial-gradient(rgb(0 0 0 / 0.5), transparent 70%);
 }
 
+/* 滑空中は足先と地面を離す。絵と攻撃の起点はそのまま。 */
+.mon-gliding .monster-art-shadow {
+  bottom: -10%;
+}
+
 .monster-art-pic {
   position: absolute;
   inset: 0;

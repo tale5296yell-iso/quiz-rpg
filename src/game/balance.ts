@@ -588,7 +588,7 @@ export const BALANCE = {
       { ct: 0 },
     ),
     ...arts(
-      ['korogashi-ruins', 'sekizou-ruins', 'namakeboshi-observatory'],
+      ['korogashi-ruins', 'sekizou-ruins', 'namakeboshi-observatory', 'hoshimonga-observatory'],
       '星拾い',
       { ct: 3, amt: 3 },
       { ct: 3, amt: 4 },
@@ -636,6 +636,7 @@ export const BALANCE = {
         'yukemaru-snow',
         'sukuio-festival',
         'karakurinu-factory',
+        'tsukikujira-observatory',
         'ringupen-observatory',
         'magutora-volcano',
       ],
@@ -696,7 +697,12 @@ export const BALANCE = {
     ...arts(['hoshikujaku-observatory'], '応援', { ct: 4, amt: 2 }, { ct: 4, amt: 3 }),
     ...arts(['tenmon-observatory'], '星読み', { ct: 4, turns: 2 }, { ct: 4, turns: 3 }),
     ...arts(['nagarerisu-observatory'], '流れ星', { ct: 0 }, { ct: 0 }),
-    ...arts(['yomimi-library', 'ahiruppu-toyland'], '早読み', { ct: 3, amt: 3 }, { ct: 3, amt: 4 }),
+    ...arts(
+      ['mahorou-library', 'yomimi-library', 'ahiruppu-toyland'],
+      '早読み',
+      { ct: 3, amt: 3 },
+      { ct: 3, amt: 4 },
+    ),
     ...arts(
       ['nazofin-library', 'pazushima-toyland'],
       '負けない2倍',
@@ -704,7 +710,12 @@ export const BALANCE = {
       { ct: 3, turns: 2 },
     ),
     ...arts(['jishoreon-library'], '引き比べ', { ct: 3, amt: 2 }, { ct: 3, amt: 3 }),
-    ...arts(['houkin-library', 'hibayabusa-volcano'], '2倍', { ct: 2 }, { ct: 2, turns: 2 }),
+    ...arts(
+      ['fudeimori-library', 'houkin-library', 'hibayabusa-volcano'],
+      '2倍',
+      { ct: 2 },
+      { ct: 2, turns: 2 },
+    ),
     ...arts(['mojikui-library', 'kadoban-seatemple'], '起こす', { ct: 5 }, { ct: 5 }),
     ...arts(
       ['runkusu-library', 'kazandon-volcano', 'kishabu-toyland'],
@@ -803,12 +814,12 @@ export const BALANCE = {
       attack: { relaxed: 18, normal: 31, challenge: 33 },
     },
     'tenmon-observatory': {
-      hp: { relaxed: 750, normal: 1600, challenge: 1736 },
-      attack: { relaxed: 21 },
+      hp: { relaxed: 780, normal: 1696, challenge: 1840 },
+      attack: { relaxed: 21, normal: 38, challenge: 39 },
     },
     'shokan-library': {
-      hp: { relaxed: 892, normal: 1930, challenge: 2037 },
-      attack: { relaxed: 21, challenge: 37 },
+      hp: { relaxed: 937, normal: 2162, challenge: 2343 },
+      attack: { relaxed: 21, normal: 38, challenge: 39 },
     },
     'gouen-volcano': {
       hp: { relaxed: 1121, normal: 2288, challenge: 2794 },

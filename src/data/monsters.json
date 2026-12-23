@@ -1773,6 +1773,22 @@
     "description": "{大|おお}きな {望遠鏡|ぼうえんきょう}に ぶら{下|さ}がる ナマケモノ。のぞくより、ぶら{下|さ}がる ほうが {好|す}き。"
   },
   {
+    "id": "hoshimonga-observatory",
+    "baseId": "hoshimonga",
+    "name": "ホシモンガ",
+    "look": "cute",
+    "hp": 22,
+    "attack": 8,
+    "exp": 19,
+    "weakness": "tabemono",
+    "favorite": "sports",
+    "skill": "starUp",
+    "hpType": "frail",
+    "attackStyle": "light",
+    "art": { "emoji": "🌠", "image": "hoshimonga" },
+    "description": "{手足|てあし}を {広|ひろ}げると、{天|あま}の{川|がわ}の もようが {見|み}える モモンガ。しっぽの {先|さき}にも {星|ほし}が ある。"
+  },
+  {
     "id": "miastar-observatory",
     "baseId": "miastar",
     "name": "ミアスター",
@@ -1819,6 +1835,22 @@
     "attackStyle": "light",
     "art": { "emoji": "💤", "image": "yumebaku" },
     "description": "{悪|わる}い {夢|ゆめ}を {食|た}べて くれると {言|い}い{伝|つた}えられる バク。{体|からだ}の {前|まえ}の {半分|はんぶん}が {星空|ほしぞら}の {色|いろ}。"
+  },
+  {
+    "id": "tsukikujira-observatory",
+    "baseId": "tsukikujira",
+    "name": "ツキクジラ",
+    "look": "mid",
+    "hp": 27,
+    "attack": 9,
+    "exp": 22,
+    "weakness": "rika",
+    "favorite": "norimono",
+    "skill": "chain",
+    "hpType": "sturdy",
+    "attackStyle": "light",
+    "art": { "emoji": "🐋", "image": "tsukikujira" },
+    "description": "{金色|きんいろ}の {三日月|みかづき}の ような {尾|お}びれを {振|ふ}って、{夜空|よぞら}を ゆったり {泳|およ}ぐ クジラ。"
   },
   {
     "id": "ringupen-observatory",
@@ -1983,6 +2015,22 @@
     "description": "しっぽの {先|さき}に {赤|あか}い しおりの リボンを {結|むす}んだ レッサーパンダ。{本|ほん}を {抱|かか}えて {歩|ある}く。"
   },
   {
+    "id": "mahorou-library",
+    "baseId": "mahorou",
+    "name": "マホロウ",
+    "look": "mid",
+    "hp": 20,
+    "attack": 7,
+    "exp": 20,
+    "weakness": "chiri",
+    "favorite": "kotoba",
+    "skill": "quickRead",
+    "hpType": "normal",
+    "attackStyle": "light",
+    "art": { "emoji": "🦉", "image": "mahorou" },
+    "description": "{緑|みどり}の {帽子|ぼうし}を かぶった フクロウ。{羽根|はね}ペンを ひと{振|ふ}りすると、{本|ほん}が ふわりと {浮|う}かぶ。"
+  },
+  {
     "id": "pendori-library",
     "baseId": "pendori",
     "name": "ペンドリ",
@@ -2045,6 +2093,22 @@
     "attackStyle": "strike",
     "art": { "emoji": "📚", "image": "jishoreon" },
     "description": "{分厚|ぶあつ}い {辞書|じしょ}を {背負|せお}った カメレオン。{大|おお}きな {目|め}が ぐるぐる {回|まわ}る。"
+  },
+  {
+    "id": "fudeimori-library",
+    "baseId": "fudeimori",
+    "name": "フデイモリ",
+    "look": "mid",
+    "hp": 27,
+    "attack": 9,
+    "exp": 24,
+    "weakness": "eigo",
+    "favorite": "geijutsu",
+    "skill": "double",
+    "hpType": "normal",
+    "attackStyle": "water",
+    "art": { "emoji": "🖌️", "image": "fudeimori" },
+    "description": "{筆|ふで}の ような しっぽを {持|も}つ イモリ。{青|あお}い インクで {宙|ちゅう}に {描|えが}いた {竜|りゅう}が {動|うご}き{出|だ}す。"
   },
   {
     "id": "houkin-library",

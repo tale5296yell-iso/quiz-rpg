@@ -121,9 +121,11 @@ const visuals: Readonly<Record<string, EnemyVisual>> = {
   // 8章
   tsukimin: { style: 'light', x: 0.29, y: 0.77 }, // 三日月の模様
   namakeboshi: { style: 'ram', x: 0.43, y: 0.73 }, // ぶら下がった胴
+  hoshimonga: { style: 'light', x: 0.934, y: 0.104 }, // しっぽの星
   miastar: { style: 'light', x: 0.32, y: 0.06 }, // ゴーグル
   tsukiboe: { style: 'wind', x: 0.09, y: 0.23 }, // 開いた口
   yumebaku: { style: 'light', x: 0.48, y: 0.57 }, // 星空模様の肩
+  tsukikujira: { style: 'light', x: 0.211, y: 0.32 }, // 三日月の尾びれ
   ringupen: { style: 'aqua', x: 0.5, y: 0.65 }, // 金色の輪
   hoshiuma: { style: 'hammer', x: 0.91, y: 0.6 }, // 持ち上げた前足
   hoshikujaku: { style: 'light', x: 0.46, y: 0.24 }, // 広げた飾り羽
@@ -132,10 +134,12 @@ const visuals: Readonly<Record<string, EnemyVisual>> = {
   nagarerisu: { style: 'light', x: 0.18, y: 0.24 }, // しっぽの先
   // 9章
   shiorin: { style: 'light', x: 0.5, y: 0.65 }, // 手のランプ
+  mahorou: { style: 'light', x: 0.781, y: 0.432 }, // 羽根ペンの先
   pendori: { style: 'claw', x: 0.09, y: 0.04 }, // 金のペン先
   jishoreon: { style: 'ram', x: 0.38, y: 0.28 }, // 背中の辞書
   yomimi: { style: 'light', x: 0.39, y: 0.35 }, // 丸い眼鏡
   nazofin: { style: 'light', x: 0.28, y: 0.89 }, // 前足の下の本
+  fudeimori: { style: 'aqua', x: 0.174, y: 0.2 }, // インクの竜の口
   houkin: { style: 'wind', x: 0.82, y: 0.88 }, // ほうきの穂先
   mojikui: { style: 'hammer', x: 0.87, y: 0.41 }, // 長い舌の先
   runkusu: { style: 'light', x: 0.41, y: 0.38 }, // 背中の魔法陣

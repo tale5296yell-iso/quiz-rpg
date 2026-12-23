@@ -1,5 +1,45 @@
 {
   "monsters": {
+    "hoshimonga": {
+      "aspect": 1.0056,
+      "scale": 1.25,
+      "eyes": {
+        "x": 0.279,
+        "y": 0.492,
+        "rx": 0.127,
+        "ry": 0.076
+      }
+    },
+    "tsukikujira": {
+      "aspect": 1.118,
+      "scale": 1.2,
+      "eyes": {
+        "x": 0.733,
+        "y": 0.33,
+        "rx": 0.064,
+        "ry": 0.05
+      }
+    },
+    "mahorou": {
+      "aspect": 0.9514,
+      "scale": 1.1,
+      "eyes": {
+        "x": 0.324,
+        "y": 0.28,
+        "rx": 0.139,
+        "ry": 0.094
+      }
+    },
+    "fudeimori": {
+      "aspect": 0.9986,
+      "scale": 1.25,
+      "eyes": {
+        "x": 0.219,
+        "y": 0.412,
+        "rx": 0.118,
+        "ry": 0.07
+      }
+    },
     "hatahari": {
       "aspect": 1.1613,
       "eyes": {
@@ -1479,6 +1519,60 @@
     }
   },
   "backdrops": {
+    "observatory-field-5": {
+      "kind": "field",
+      "aspect": 0.5629,
+      "vanish": [0.4, 0.41],
+      "encounter": [0.46, 0.55]
+    },
+    "observatory-field-6": {
+      "kind": "field",
+      "aspect": 0.5629,
+      "vanish": [0.43, 0.51],
+      "encounter": [0.54, 0.59]
+    },
+    "observatory-field-7": {
+      "kind": "field",
+      "aspect": 0.5629,
+      "vanish": [0.6, 0.37],
+      "encounter": [0.49, 0.555]
+    },
+    "observatory-field-8": {
+      "kind": "field",
+      "aspect": 0.5629,
+      "vanish": [0.76, 0.405],
+      "encounter": [0.61, 0.55]
+    },
+    "library-field-5": {
+      "kind": "field",
+      "aspect": 0.5621,
+      "vanish": [0.63, 0.49],
+      "encounter": [0.54, 0.6]
+    },
+    "library-field-6": {
+      "kind": "field",
+      "aspect": 0.5621,
+      "vanish": [0.2, 0.47],
+      "encounter": [0.43, 0.64]
+    },
+    "library-field-7": {
+      "kind": "field",
+      "aspect": 0.5621,
+      "vanish": [0.52, 0.36],
+      "encounter": [0.51, 0.56]
+    },
+    "library-field-8": {
+      "kind": "field",
+      "aspect": 0.5621,
+      "vanish": [0.49, 0.5],
+      "encounter": [0.52, 0.61]
+    },
+    "library-field-9": {
+      "kind": "field",
+      "aspect": 0.5629,
+      "vanish": [0.49, 0.5],
+      "encounter": [0.51, 0.59]
+    },
     "festival-field-5": {
       "kind": "field",
       "aspect": 0.5629,
@@ -2831,8 +2925,8 @@
     "library-field-1": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.5, 0.49],
-      "encounter": [0.5, 0.62]
+      "vanish": [0.55, 0.39],
+      "encounter": [0.52, 0.6]
     },
     "library-field-2": {
       "kind": "field",
@@ -2869,9 +2963,9 @@
     },
     "observatory-field-2": {
       "kind": "field",
-      "aspect": 0.5625,
-      "vanish": [0.49, 0.51],
-      "encounter": [0.5, 0.62]
+      "aspect": 0.5629,
+      "vanish": [0.46, 0.51],
+      "encounter": [0.52, 0.62]
     },
     "observatory-field-3": {
       "kind": "field",

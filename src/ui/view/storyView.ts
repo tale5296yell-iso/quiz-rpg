@@ -150,6 +150,10 @@ const firstOnTrail = new Map([
   ['festival-field-8', 'akarisabi'],
   ['factory-field-6', 'kantsutsuki'],
   ['factory-field-8', 'furikochi'],
+  ['observatory-field-6', 'hoshimonga'],
+  ['observatory-field-7', 'tsukikujira'],
+  ['library-field-5', 'mahorou'],
+  ['library-field-7', 'fudeimori'],
 ])
 
 /** ステージを始めるとき、初回の相手を指定する。話す相手がいる面では既読後は通常の抽選に戻す。 */

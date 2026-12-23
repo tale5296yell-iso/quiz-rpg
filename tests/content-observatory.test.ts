@@ -35,11 +35,11 @@ describe('星の天文台（M27 の D4）', () => {
     expect(parsed.issues.filter((i) => !i.where.startsWith('questions/'))).toEqual([])
   })
 
-  it('order 8・テーマは理科と算数・ステージ6つ（名前つき）・ぬしはテンモン・レアはナガレリス・修行の子3段', () => {
+  it('order 8・テーマは理科と算数・ステージ8つ（名前つき）・ぬしはテンモン・レアはナガレリス・修行の子3段', () => {
     expect(observatory.order).toBe(8)
     expect(observatory.theme).toEqual(['rika', 'sansu'])
-    expect(observatory.stages).toHaveLength(6)
-    expect(observatory.stages.every((s) => (s.name ?? '') !== '' && s.zakoCount === 4)).toBe(true)
+    expect(observatory.stages).toHaveLength(8)
+    expect(observatory.stages.every((s) => (s.name ?? '') !== '' && s.zakoCount >= 3)).toBe(true)
     expect(observatory.bossId).toBe('tenmon-observatory')
     expect(monster('tenmon-observatory').name).toBe('テンモン')
     expect(areaRareIds(observatory)).toEqual(['nagarerisu-observatory'])
@@ -60,10 +60,10 @@ describe('星の天文台（M27 の D4）', () => {
     expect(observatory.stages.every((s) => s.guide !== undefined)).toBe(true)
   })
 
-  it('ステージの道の絵の並び（6ステージ：S1[1]・S2[1, 2]・S3[2]・S4[3]・S5[3]・S6[4]。手順書 3章）', () => {
-    expect(
-      observatory.stages.map((s) => s.fields?.map((f) => f.replace(/^.*-field-/, ''))),
-    ).toEqual([['1'], ['1', '2'], ['2'], ['3'], ['3'], ['4']])
+  it('8つの面で道の絵が重複しない', () => {
+    expect(observatory.stages.map((s) => s.fields)).toEqual(
+      [1, 5, 6, 2, 3, 7, 8, 4].map((n) => [`observatory-field-${n}`]),
+    )
   })
 
   it('テンモンは ためる攻撃と全体攻撃を持つ。攻撃力は ふつう の仲間3匹の Lv ごとの最大HPの増え以下（7.1・N17）', () => {
@@ -75,10 +75,10 @@ describe('星の天文台（M27 の D4）', () => {
     expect(boss.attack).toBeLessThanOrEqual(BALANCE.party.hpTypes.normal.perLevel * PARTY_SIZE_MAX)
   })
 
-  it('ザコは9種。テーマの弱点は 4/9。いちばん攻撃力が高いのは奥のツキノワだけ', () => {
+  it('ザコは11種。テーマの弱点は 5/11。いちばん攻撃力が高いのは奥のツキノワだけ', () => {
     const zako = zakoOf('observatory')
-    expect(zako).toHaveLength(9)
-    expect(zako.filter((m) => observatory.theme.includes(m.weakness))).toHaveLength(4)
+    expect(zako).toHaveLength(11)
+    expect(zako.filter((m) => observatory.theme.includes(m.weakness))).toHaveLength(5)
     const top = Math.max(...zako.map((m) => m.attack))
     expect(zako.filter((m) => m.attack === top).map((m) => m.id)).toEqual(['tsukinowa-observatory'])
   })

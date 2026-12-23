@@ -6,7 +6,7 @@
 /** 話し手。モンスターは baseId（monsters.json） */
 export type StoryWho = 'narration' | 'iso' | 'mother' | 'father' | (string & {})
 /** 立っている子の動き：hop は ぴょんぴょんと2回、shiver は その窓の間 ふるえ続ける */
-export type StoryAct = 'hop' | 'shiver' | 'dash' | 'glow'
+export type StoryAct = 'hop' | 'shiver' | 'dash' | 'glow' | 'loop' | 'tilt' | 'reflect'
 
 export type StoryLine = {
   readonly who: StoryWho
@@ -5268,7 +5268,7 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
           'いつもは {上|うえ}から {見|み}てるからね。こっちに {来|き}て、{下|した}から {見|み}て ごらん。',
         ),
         n('いそも しゃがんで、さんごを {見上|みあ}げて みた。'),
-        { ...iso('……{森|もり}みたいだ。'), art: 'reviewCoral' },
+        { ...unseen(iso('……{森|もり}みたいだ。')), art: 'reviewCoral' },
         {
           ...by('otoshigon', '{森|もり}？ {陸|りく}に ある、あの {森|もり}？'),
           art: 'reviewCoral',
@@ -5299,16 +5299,24 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
         by('eimon', 'まいった。……ねえ、ぼくの {背中|せなか}に、{何|なに}か ついてる？'),
         iso('ううん。きれいな {模様|もよう}だなって。'),
         by('eimon', 'どれ？ こっち？'),
-        n(
-          'エイモンは、{自分|じぶん}の {背中|せなか}を {追|お}いかけて、くるんと {一回転|いっかいてん}した。',
-        ),
+        {
+          ...n(
+            'エイモンは、{自分|じぶん}の {背中|せなか}を {追|お}いかけて、くるんと {一回転|いっかいてん}した。',
+          ),
+          act: 'loop',
+        },
         iso(
           'あっ、いい こと {思|おも}いついた！ あの {柱|はしら}の、{金色|きんいろ}の {飾|かざ}りの {前|まえ}まで {泳|およ}いで みて。',
         ),
-        by('eimon', 'ここ？'),
-        iso('うん。そこで、ちょっと {背中|せなか}を {傾|かたむ}けて みて。'),
-        n('ぴかぴかの {飾|かざ}りに、{背中|せなか}の {模様|もよう}が くっきり {映|うつ}った。'),
-        by('eimon', '……ほんとだ。きれい。'),
+        { ...by('eimon', 'ここ？'), act: 'tilt' },
+        { ...iso('うん。そこで、ちょっと {背中|せなか}を {傾|かたむ}けて みて。'), act: 'tilt' },
+        {
+          ...n(
+            'ぴかぴかの {飾|かざ}りに、{背中|せなか}の {模様|もよう}が くっきり {映|うつ}った。',
+          ),
+          act: 'reflect',
+        },
+        { ...by('eimon', '……ほんとだ。きれい。'), act: 'reflect' },
       ],
       [
         by('kaigaraika', 'まいった！ ねえ、{次|つぎ}の {柱|はしら}まで {送|おく}って あげようか？'),

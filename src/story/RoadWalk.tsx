@@ -11,9 +11,10 @@ type Props = {
   readonly scene: Extract<StoryScene, { kind: 'road' }>
   readonly ctx: GameContext
   readonly mode: DisplayMode
+  readonly reflect: boolean
 }
 
-export function RoadWalk({ scene, ctx, mode }: Props) {
+export function RoadWalk({ scene, ctx, mode, reflect }: Props) {
   const area = ctx.index.areaById.get(scene.areaId)
   const stage = area === undefined ? undefined : stageAt(area, scene.stageIndex)
   return (
@@ -26,6 +27,7 @@ export function RoadWalk({ scene, ctx, mode }: Props) {
         catalog={ctx.content.art}
         mode={mode}
         motion=""
+        overlay={reflect ? () => <span className="st-ray-mirror" aria-hidden="true" /> : undefined}
       />
     </div>
   )

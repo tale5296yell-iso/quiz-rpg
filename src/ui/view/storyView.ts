@@ -34,8 +34,8 @@ export type StoryScene =
 export type HasScene = (scene: StoryScene) => boolean
 
 export const PROLOGUE_TIP = 'story:prologue'
-/** プロローグで、その絵まで見た印（途中でアプリを閉じても、見ていた絵のはじめから読めるように） */
-export const prologueArtTip = (art: string) => `story:prologue:at:${art}`
+/** 玄関から始まる旧版と同じ絵もあるので、途中位置だけ分ける。読了印は共通。 */
+export const prologueArtTip = (art: string) => `story:prologue:window:at:${art}`
 export const letterTip = (areaId: string) => `story:${areaId}:letter`
 const bossTip = (areaId: string) => `story:${areaId}:boss`
 

@@ -71,7 +71,7 @@ function Picture({
   screen,
 }: Props & { readonly step: SceneStep }) {
   if (scene.kind === 'road' && artOf(step) === null)
-    return <RoadWalk scene={scene} ctx={ctx} mode={mode} />
+    return <RoadWalk scene={scene} ctx={ctx} mode={mode} reflect={step.act === 'reflect'} />
   const art = artOf(step)
   const picture = art === null ? null : STORY_ART[art]
   const focus = [picture?.focusX ?? 50, picture?.focusY ?? 50] as const

@@ -1663,6 +1663,63 @@ body:has(.ma) .map-tabs {
   width: fit-content;
   margin: 0 auto 0.6em;
 }
+/* エイモンが飾りのそばまで泳ぎ、背中を傾ける。鏡面には同じ立ち絵の渦模様だけを映す。 */
+.st-act-tilt,
+.st-act-reflect {
+  position: relative;
+  transform: translate(25%, -25%);
+}
+.st-act-reflect .st-mon-art {
+  transform: rotate(-22deg);
+}
+.st-ray-mirror {
+  position: absolute;
+  top: 26%;
+  left: 39%;
+  width: 10%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 4px ridge #eabe65;
+  box-shadow:
+    0 0 16px #ffe8a3,
+    inset 0 0 10px #b27631;
+  background:
+    linear-gradient(140deg, #fff9dcbb, transparent 56%, #e3b04988),
+    #ffefbc url("../assets/art/monsters/eimon.webp") 84% 32% / 310% auto no-repeat;
+  transform: translate(-50%, -50%) scaleX(-1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .st-act-loop .st-mon-art {
+    animation: st-loop 1s ease-in-out both;
+  }
+  .st-act-tilt {
+    animation: st-swim 0.6s ease-in-out both;
+  }
+  .st-act-reflect .st-mon-art {
+    animation: st-tilt 0.5s ease-out both;
+  }
+  .st-ray-mirror {
+    animation: q-fade 0.45s ease-out 0.3s both;
+  }
+}
+@keyframes st-loop {
+  50% {
+    transform: translateY(-42%) rotate(0.5turn);
+  }
+  to {
+    transform: translateY(0%) rotate(1turn);
+  }
+}
+@keyframes st-swim {
+  from {
+    transform: translate(0%, 0%);
+  }
+}
+@keyframes st-tilt {
+  from {
+    transform: rotate(0deg);
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
   .st-act-dash {
     animation: st-dash 900ms ease-in-out both;

@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { toPlainText } from '../data/furigana.ts'
 import { breakSentences } from '../text/sentences.ts'
 import { STORY_CHAPTERS, type StoryView } from '../text/story.ts'
-import type { StoryScene } from '../ui/view/storyView.ts'
+import { prologueArtTip, type StoryScene } from '../ui/view/storyView.ts'
 import { glueRuby, storyText } from './glue.ts'
 import { HANDS, handForLetter, handLines, letterGlyphs } from './handwriting.ts'
 import { roomShown } from './roomLight.ts'
@@ -360,6 +360,17 @@ describe('音と光', () => {
 })
 
 describe('途中でやめた続き（resumeIndex）', () => {
+  it('旧序章で丘まで見ていても、新序章で窓辺の母の返事を飛ばさない', () => {
+    const opening = sceneSteps({ kind: 'prologue' })
+    const seen = new Set(
+      ['reviewPorch', 'leave', 'reviewHill'].map((name) => `story:prologue:at:${name}`),
+    )
+    const resume = () => resumeIndex(opening, (key) => seen.has(prologueArtTip(key)))
+    expect(resume()).toBe(0)
+    for (const name of ['reviewWaiting', 'homeCake', 'reviewEnvelope', 'memo', 'windowMother'])
+      seen.add(prologueArtTip(name))
+    expect(opening[resume()]).toMatchObject({ kind: 'talk', art: 'windowMother' })
+  })
   const line = { who: 'narration', text: 'あ' }
   const talk = (art: 'homeCake' | 'memo' | 'leave'): SceneStep => ({ kind: 'talk', line, art })
   const steps: readonly SceneStep[] = [
@@ -507,6 +518,22 @@ describe('道に立っているモンスター（onStage）', () => {
     for (const step of steps.slice(end + 1)) {
       if (step.kind !== 'card' && step.art === 'volcanoBridge') expect(step.view).toBe('bridgeFoot')
     }
+  })
+  it('さんごを見上げる一言のあと、タツカンムリが戻る。帰路は景色だけ', () => {
+    const road = sceneSteps({ kind: 'road', areaId: 'seatemple', stageIndex: 1 })
+    const first = road.findIndex((s) => artOf(s) === 'reviewCoral')
+    expect(first).toBeGreaterThan(0)
+    expect(onStage(road, first, 'otoshigon')).toBeNull()
+    for (let i = first + 1; i < road.length; i++)
+      expect(onStage(road, i, 'otoshigon')).toBe('otoshigon')
+    const end = sceneSteps({ kind: 'ending', areaId: 'seatemple' })
+    for (const [i, s] of end.entries())
+      if (artOf(s) === 'reviewCoral') expect(onStage(end, i)).toBeNull()
+  })
+  it('エイモンは一回転した後、金の飾りに模様が映ったまま話し終わる', () => {
+    const road = sceneSteps({ kind: 'road', areaId: 'seatemple', stageIndex: 2 })
+    expect(road.flatMap((s) => s.act ?? [])).toEqual(['loop', 'tilt', 'tilt', 'reflect', 'reflect'])
+    expect(road.at(-1)?.act).toBe('reflect')
   })
   it('11章は神殿で砂のついた手紙を読み、翌朝は浜辺でタマテガメに見送られる', () => {
     const steps = sceneSteps({ kind: 'ending', areaId: 'seatemple' })

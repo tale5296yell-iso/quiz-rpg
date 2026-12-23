@@ -225,6 +225,7 @@ const FLOOR_ARTS: ReadonlySet<StoryArt> = new Set([
   'libraryLair',
   // 10章は石橋の上だけ。岩の印に寄る間は、立ち絵を重ねない。
   'volcanoBridge',
+  'reviewCoral',
   'seatempleHall',
   'seatempleBeach',
   'toylandWorkshop',

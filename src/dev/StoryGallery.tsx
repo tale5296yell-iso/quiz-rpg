@@ -267,7 +267,11 @@ export default function StoryGallery({ ctx }: { readonly ctx: GameContext }) {
       ) : null}
       {letter !== null && open !== undefined ? (
         <LetterPaper
-          letter={{ ...open, stage: letter.stage }}
+          letter={{
+            ...open,
+            chapter: open.stage === letter.stage ? open.chapter : 0,
+            stage: letter.stage,
+          }}
           mode={mode}
           heading={STORY_LABEL.letterGot}
           onClose={() => setLetter(null)}

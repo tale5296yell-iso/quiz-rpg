@@ -3,19 +3,16 @@
 // 絵が届いたら：content/art/manifest.json の story に足して `pnpm art <名前>` → ここで import して url に入れる。
 
 import factoryLair from '../assets/art/backdrops/factory-lair.webp'
+import festivalSteps from '../assets/art/backdrops/festival-field-4.webp'
 import libraryLair from '../assets/art/backdrops/library-lair.webp'
 import observatoryLair from '../assets/art/backdrops/observatory-lair.webp'
 import seatempleBeach from '../assets/art/backdrops/seatemple-field-1.webp'
 import seatempleHall from '../assets/art/backdrops/seatemple-lair.webp'
-import snowLair from '../assets/art/backdrops/snow-lair.webp'
 import volcanoBridge from '../assets/art/backdrops/volcano-field-3.webp'
 import type { StoryArt, StoryView, StoryWho } from '../text/story.ts'
-import p1 from './assets/prologue-1.webp'
 import p1Cake from './assets/prologue-1-cake.webp'
 import p1Three from './assets/prologue-1-three.webp'
-import p2 from './assets/prologue-2.webp'
 import p3 from './assets/prologue-3.webp'
-import p4 from './assets/prologue-4.webp'
 import p5 from './assets/prologue-5.webp'
 import campfire from './assets/story-campfire.webp'
 import desertNight from './assets/story-desert-night.webp'
@@ -25,7 +22,6 @@ import factoryBox from './assets/story-factory-box.webp'
 import factoryPasting from './assets/story-factory-pasting.webp'
 import festivalLantern from './assets/story-festival-lantern.webp'
 import festivalTags from './assets/story-festival-tags.webp'
-import hill from './assets/story-hill.webp'
 import islandDusk from './assets/story-island-dusk.webp'
 import isoDrawing from './assets/story-iso-drawing.webp'
 import libraryJournal from './assets/story-library-journal.webp'
@@ -34,8 +30,23 @@ import mapNight from './assets/story-map-night.webp'
 import nightSea from './assets/story-night-sea.webp'
 import observatoryBox from './assets/story-observatory-box.webp'
 import observatoryRoof from './assets/story-observatory-roof.webp'
+import reviewBird from './assets/story-review-bird.webp'
+import reviewBookmark from './assets/story-review-bookmark.webp'
+import reviewBoxPlan from './assets/story-review-box-plan.webp'
+import reviewEnvelope from './assets/story-review-envelope.webp'
+import reviewFestival from './assets/story-review-festival.webp'
+import reviewFlower from './assets/story-review-flower.webp'
+import reviewHatTable from './assets/story-review-hat-table.webp'
+import reviewHearth from './assets/story-review-hearth.webp'
+import reviewHill from './assets/story-review-hill.webp'
+import reviewMoon from './assets/story-review-moon.webp'
+import reviewOasisCane from './assets/story-review-oasis-cane.webp'
+import reviewPond from './assets/story-review-pond.webp'
+import reviewPorch from './assets/story-review-porch.webp'
+import reviewPouch from './assets/story-review-pouch.webp'
+import reviewSew from './assets/story-review-sew.webp'
+import reviewWindowWave from './assets/story-review-window-wave.webp'
 import sewing from './assets/story-sewing.webp'
-import spring from './assets/story-spring.webp'
 import sunrise from './assets/story-sunrise.webp'
 import volcanoMarks from './assets/story-volcano-marks.webp'
 import windowMother from './assets/story-window-mother.webp'
@@ -72,20 +83,30 @@ export const standsFar = (step: SceneStep | undefined): boolean =>
   STORY_ART[step.art].far === true
 
 export const STORY_ART: Readonly<Record<StoryArt, StoryPicture>> = {
-  home: { url: p1 },
+  reviewPorch: { url: reviewPorch },
+  reviewHill: { url: reviewHill },
+  reviewBird: { url: reviewBird },
+  reviewEnvelope: { url: reviewEnvelope, shows: ['mother'] },
+  reviewHatTable: { url: reviewHatTable },
+  reviewFlower: { url: reviewFlower, shows: ['nossori'] },
+  reviewPouch: { url: reviewPouch },
+  reviewWindowWave: { url: reviewWindowWave, shows: ['father'] },
+  reviewSew: { url: reviewSew, shows: ['mother'] },
+  reviewOasisCane: { url: reviewOasisCane },
+  reviewFestival: { url: reviewFestival, shows: ['yoyon'] },
+  reviewBoxPlan: { url: reviewBoxPlan },
+  reviewMoon: { url: reviewMoon },
+  reviewPond: { url: reviewPond },
+  reviewBookmark: { url: reviewBookmark, shows: ['pendori'] },
+  festivalSteps: { url: festivalSteps },
   homeCake: { url: p1Cake },
   homeThree: { url: p1Three },
   // 左のランプの火を残す
   mapNight: { url: mapNight, focusX: 38 },
-  springMorning: { url: spring },
-  birthday: { url: p2, shows: ['mother'] },
   memo: { url: p3 },
-  // 左の帽子のつばと羽根を残す
-  gift: { url: p4, focusX: 22, shows: ['mother'] },
   // 右のランプを残す
   sewing: { url: sewing, focusX: 58 },
   leave: { url: p5, shows: ['mother'] },
-  hill: { url: hill },
   // 背の低い画面で、たき火が会話の窓に隠れないように
   campfire: { url: campfire, focusY: 100, rest: 'fireLow' },
   // 夜明け前の真っ暗な海：洞窟の戦闘の背景を夜の色にし、チョウチンを浮かべたもの
@@ -101,9 +122,7 @@ export const STORY_ART: Readonly<Record<StoryArt, StoryPicture>> = {
   // 4章（M23。docs/art/v1.0/story-scenes-ch4.md）
   isoDrawing: { url: isoDrawing },
   islandDusk: { url: islandDusk, rest: 'duskLow' },
-  // 5章（M24）：いろりばたの絵は、いそが作るまで ぬしの部屋の絵（同じ部屋・昼）で代わりをする。
-  // 文は、どちらの絵にもある物（開いた戸・降る雪・いろり）だけを言う
-  snowHearth: { url: null, stand: snowLair },
+  snowHearth: { url: reviewHearth },
   // 6章（M25。docs/art/v1.0/story-scenes-ch6.md）
   festivalLantern: { url: festivalLantern },
   // 左の古い札の端が絵の左から 約7.5% にあるので、狭い画面で切れないよう左寄りを残す

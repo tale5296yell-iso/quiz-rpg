@@ -168,7 +168,35 @@ function level(wave: Float32Array): Float32Array {
   return peak === 0 ? wave : wave.map((x) => x / peak)
 }
 
+/** 朝の葉ずれに小鳥の声が混じる。短い鳴き声にも前後に余白を置く */
+function birds(): Float32Array {
+  const rustle = noise(107)
+  const soft = lowPass(900)
+  const calls = [1.1, 1.43, 4.4, 6.7, 7.05, 7.45]
+  return loop(10, (t) => {
+    let x = soft(rustle())
+    for (const start of calls) {
+      const u = t - start
+      if (u < 0 || u > 0.26) continue
+      x +=
+        0.42 *
+        Math.sin((Math.PI * u) / 0.26) ** 2 *
+        Math.sin(TAU * (2050 + start * 70 - 1200 * u) * u)
+    }
+    return x
+  })
+}
+
+/** 遠くで上がる花火が一発、余韻を残す */
+function fireworks(): Float32Array {
+  const raw = noise(108)
+  const boom = lowPass(160)
+  return build(2.5, (t) => Math.min(1, t / 0.028) * boom(raw()) * fall(t, 0, 0.46))
+}
+
 const MAKERS: Readonly<Record<StorySound | StoryCue, () => Float32Array>> = {
+  birds,
+  fireworks,
   waves,
   wind,
   fire,

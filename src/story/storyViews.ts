@@ -19,6 +19,7 @@ export const WIDE_ASPECT = 3 / 4
 const TALK_HEIGHT = 205
 
 export const STORY_VIEWS: Readonly<Record<StoryView, Spot>> = {
+  porchPath: [2.5, 90, 45],
   whole: [1, 50, 50],
   // 地図：海と砂漠・いちばん上の雲・下の小さな家
   mapSea: [1.8, 74, 43],
@@ -26,17 +27,8 @@ export const STORY_VIEWS: Readonly<Record<StoryView, Spot>> = {
   mapHome: [1.8, 33, 54],
   // 春の朝：曲がり角のお父さん
   springFather: [1.6, 56, 39],
-  // メモ：「てっぺんで、まってる」の字（2行とも入る横の真ん中）
-  // 贈り物：帽子・笛（ひもを持つ手から小鳥まで）・図鑑
-  giftHat: [1.9, 27, 50],
-  giftWhistle: [1.9, 58, 58],
-  giftBook: [1.9, 75, 76],
-  // 見送り：戸口のお母さん
-  near: [1.7, 45, 41],
-  // 丘：足もと・空・てっぺん
-  low: [1.3, 50, 60],
+  // 旅立ちの丘で空を見上げる
   sky: [1.3, 50, 12],
-  hillTop: [1.5, 50, 30],
   // 母の背中：胸に抱いた帽子
   sewingNear: [1.4, 55, 41],
   // たき火と砂漠の夜：はじめから同じ倍率で少し下寄りに見せておき、空を見る所で目線だけを上げる。静かな場面なので

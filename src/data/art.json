@@ -1419,13 +1419,13 @@
     },
     "forest-field-sun": {
       "kind": "field",
-      "aspect": 0.5629,
+      "aspect": 0.5625,
       "vanish": [0.18, 0.365],
       "encounter": [0.6, 0.53]
     },
     "forest-field-steps": {
       "kind": "field",
-      "aspect": 0.5629,
+      "aspect": 0.5625,
       "vanish": [0.647, 0.395],
       "encounter": [0.735, 0.47]
     },

@@ -224,6 +224,7 @@ export function BattleScene({
         <MonsterArt
           key={look.key}
           placement="battle"
+          className={view.monster.baseId === 'hoshimonga' ? 'mon-gliding' : ''}
           art={view.monster.art}
           catalog={catalog}
           label={toPlainText(view.monster.name)}

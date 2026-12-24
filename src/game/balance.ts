@@ -489,13 +489,28 @@ export const BALANCE = {
   },
   allyArts: {
     ...arts(
-      ['kinokon-forest', 'piyokoro-forest', 'yorupata-cave', 'makimaki-ruins', 'sasorin-ruins'],
+      [
+        'kinokon-forest',
+        'piyokoro-forest',
+        'yorupata-cave',
+        'makimaki-ruins',
+        'shikigame-ruins',
+        'sasorin-ruins',
+      ],
       '2倍',
       { ct: 3 },
       { ct: 3, turns: 2 },
     ),
     ...arts(
-      ['mokomoko-forest', 'maimain-forest', 'yadorin-cave', 'togepon-ruins', 'shishimee-festival'],
+      [
+        'mokomoko-forest',
+        'maimain-forest',
+        'shibukichi-forest',
+        'yadorin-cave',
+        'kinchapo-cave',
+        'togepon-ruins',
+        'shishimee-festival',
+      ],
       '受け流し',
       { ct: 3, amt: 35 },
       { ct: 3, amt: 50 },
@@ -534,7 +549,12 @@ export const BALANCE = {
       { ct: 2, extra: 1 },
     ),
     ...arts(['kumagon-forest'], '何度でも', { ct: 3 }, { ct: 2 }),
-    ...arts(['fugutto-cave', 'momonja-fruit'], '先駆け', { ct: 3, amt: 2 }, { ct: 3, amt: 3 }),
+    ...arts(
+      ['fugutto-cave', 'momonja-fruit', 'mitsujiro-fruit'],
+      '先駆け',
+      { ct: 3, amt: 2 },
+      { ct: 3, amt: 3 },
+    ),
     ...arts(
       ['kasakurage-cave'],
       '傘のしずく',
@@ -568,7 +588,7 @@ export const BALANCE = {
       { ct: 0 },
     ),
     ...arts(
-      ['korogashi-ruins', 'sekizou-ruins', 'namakeboshi-observatory'],
+      ['korogashi-ruins', 'sekizou-ruins', 'namakeboshi-observatory', 'hoshimonga-observatory'],
       '星拾い',
       { ct: 3, amt: 3 },
       { ct: 3, amt: 4 },
@@ -593,8 +613,10 @@ export const BALANCE = {
     ...arts(
       [
         'minotanu-snow',
+        'kanjiro-snow',
         'konmen-festival',
         'spanabi-factory',
+        'furikochi-factory',
         'miastar-observatory',
         'yumebaku-observatory',
       ],
@@ -611,8 +633,10 @@ export const BALANCE = {
     ...arts(
       [
         'yamaneru-snow',
+        'yukemaru-snow',
         'sukuio-festival',
         'karakurinu-factory',
+        'tsukikujira-observatory',
         'ringupen-observatory',
         'magutora-volcano',
       ],
@@ -621,7 +645,7 @@ export const BALANCE = {
       { ct: 3, amt: 3, extra: 1 },
     ),
     ...arts(
-      ['tsunoshika-snow', 'joukisai-factory', 'tsukiboe-observatory'],
+      ['tsunoshika-snow', 'kantsutsuki-factory', 'joukisai-factory', 'tsukiboe-observatory'],
       '2倍',
       { ct: 3 },
       { ct: 2 },
@@ -655,14 +679,15 @@ export const BALANCE = {
         'hoshiuma-observatory',
         'gotsutokage-volcano',
         'burikinaito-toyland',
+        'achibashi-toyland',
       ],
       '踏ん張り',
       { ct: 3 },
       { ct: 2 },
     ),
     ...arts(['mikeondo-festival'], '大にぎわい', { ct: 5, turns: 3 }, { ct: 4, turns: 3 }),
-    ...arts(['torokkapi-factory'], 'もう一押し', { ct: 4 }, { ct: 3 }),
-    ...arts(['nejichu-factory'], '道しるべ', { ct: 2 }, { ct: 2, extra: 1 }),
+    ...arts(['hatahari-festival', 'torokkapi-factory'], 'もう一押し', { ct: 4 }, { ct: 3 }),
+    ...arts(['akarisabi-festival', 'nejichu-factory'], '道しるべ', { ct: 2 }, { ct: 2, extra: 1 }),
     ...arts(
       ['hamugia-factory', 'pendori-library', 'kurozuno-volcano'],
       '星の守り',
@@ -673,7 +698,12 @@ export const BALANCE = {
     ...arts(['hoshikujaku-observatory'], '応援', { ct: 4, amt: 2 }, { ct: 4, amt: 3 }),
     ...arts(['tenmon-observatory'], '星読み', { ct: 4, turns: 2 }, { ct: 4, turns: 3 }),
     ...arts(['nagarerisu-observatory'], '流れ星', { ct: 0 }, { ct: 0 }),
-    ...arts(['yomimi-library', 'ahiruppu-toyland'], '早読み', { ct: 3, amt: 3 }, { ct: 3, amt: 4 }),
+    ...arts(
+      ['mahorou-library', 'yomimi-library', 'ahiruppu-toyland', 'kurumimi-toyland'],
+      '早読み',
+      { ct: 3, amt: 3 },
+      { ct: 3, amt: 4 },
+    ),
     ...arts(
       ['nazofin-library', 'pazushima-toyland'],
       '負けない2倍',
@@ -681,10 +711,15 @@ export const BALANCE = {
       { ct: 3, turns: 2 },
     ),
     ...arts(['jishoreon-library'], '引き比べ', { ct: 3, amt: 2 }, { ct: 3, amt: 3 }),
-    ...arts(['houkin-library', 'hibayabusa-volcano'], '2倍', { ct: 2 }, { ct: 2, turns: 2 }),
+    ...arts(
+      ['fudeimori-library', 'houkin-library', 'hibayabusa-volcano'],
+      '2倍',
+      { ct: 2 },
+      { ct: 2, turns: 2 },
+    ),
     ...arts(['mojikui-library', 'kadoban-seatemple'], '起こす', { ct: 5 }, { ct: 5 }),
     ...arts(
-      ['runkusu-library', 'kazandon-volcano', 'kishabu-toyland'],
+      ['runkusu-library', 'kazandon-volcano', 'kishabu-toyland', 'yuragon-seatemple'],
       '応援',
       { ct: 4, amt: 3 },
       { ct: 3, amt: 3 },
@@ -716,9 +751,24 @@ export const BALANCE = {
       { ct: 3, amt: 3 },
       { ct: 2, amt: 3 },
     ),
-    ...arts(['ammonan-seatemple'], '受け流し', { ct: 3, amt: 50 }, { ct: 3, amt: 60 }),
-    ...arts(['kaigaraika-seatemple'], '先駆け', { ct: 2, amt: 2 }, { ct: 2, amt: 3 }),
-    ...arts(['kabutozame-seatemple', 'banegaeru-toyland'], '2倍', { ct: 2 }, { ct: 2, turns: 2 }),
+    ...arts(
+      ['ammonan-seatemple', 'namiuroko-volcano'],
+      '受け流し',
+      { ct: 3, amt: 50 },
+      { ct: 3, amt: 60 },
+    ),
+    ...arts(
+      ['kaigaraika-seatemple', 'akatosaka-volcano'],
+      '先駆け',
+      { ct: 2, amt: 2 },
+      { ct: 2, amt: 3 },
+    ),
+    ...arts(
+      ['kabutozame-seatemple', 'mobakajiki-seatemple', 'banegaeru-toyland'],
+      '2倍',
+      { ct: 2 },
+      { ct: 2, turns: 2 },
+    ),
     ...arts(['ryugu-seatemple'], '負けない2倍', { ct: 3 }, { ct: 2 }),
     ...arts(['tamategame-seatemple'], '波の壁', { ct: 7, turns: 2 }, { ct: 7, turns: 3 }),
     ...arts(['komarisu-toyland'], '星上げ', { ct: 3, turns: 3 }, { ct: 3, turns: 4 }),
@@ -755,37 +805,49 @@ export const BALANCE = {
   },
   bossStats: {
     'kumagon-forest': { hp: { relaxed: 40, normal: 86, challenge: 96 }, attack: { relaxed: 5 } },
-    'oodakon-cave': { hp: { relaxed: 165, normal: 249, challenge: 275 }, attack: { relaxed: 7 } },
-    'shishiou-ruins': { hp: { relaxed: 181, normal: 306, challenge: 326 }, attack: { relaxed: 9 } },
-    'kabaron-fruit': { hp: { relaxed: 270, normal: 460, challenge: 492 }, attack: { relaxed: 10 } },
-    'yukiosa-snow': { hp: { relaxed: 305, normal: 525, challenge: 594 }, attack: { relaxed: 11 } },
+    'oodakon-cave': {
+      hp: { relaxed: 170, normal: 263, challenge: 284 },
+      attack: { relaxed: 7, normal: 15, challenge: 16 },
+    },
+    'shishiou-ruins': {
+      hp: { relaxed: 181, normal: 328, challenge: 341 },
+      attack: { relaxed: 9, normal: 20, challenge: 21 },
+    },
+    'kabaron-fruit': {
+      hp: { relaxed: 276, normal: 474, challenge: 507 },
+      attack: { relaxed: 10, normal: 21, challenge: 23 },
+    },
+    'yukiosa-snow': {
+      hp: { relaxed: 305, normal: 551, challenge: 612 },
+      attack: { relaxed: 11, normal: 23, challenge: 25 },
+    },
     'mikeondo-festival': {
-      hp: { relaxed: 428, normal: 851, challenge: 981 },
-      attack: { relaxed: 16 },
+      hp: { relaxed: 458, normal: 911, challenge: 1050 },
+      attack: { relaxed: 17, normal: 30, challenge: 32 },
     },
     'takumin-factory': {
-      hp: { relaxed: 532, normal: 1058, challenge: 1213 },
-      attack: { relaxed: 17 },
+      hp: { relaxed: 569, normal: 1132, challenge: 1298 },
+      attack: { relaxed: 18, normal: 31, challenge: 33 },
     },
     'tenmon-observatory': {
-      hp: { relaxed: 750, normal: 1600, challenge: 1736 },
-      attack: { relaxed: 21 },
+      hp: { relaxed: 780, normal: 1696, challenge: 1840 },
+      attack: { relaxed: 21, normal: 38, challenge: 39 },
     },
     'shokan-library': {
-      hp: { relaxed: 892, normal: 1930, challenge: 2037 },
-      attack: { relaxed: 21, challenge: 37 },
+      hp: { relaxed: 937, normal: 2162, challenge: 2343 },
+      attack: { relaxed: 21, normal: 38, challenge: 39 },
     },
     'gouen-volcano': {
-      hp: { relaxed: 1121, normal: 2288, challenge: 2794 },
-      attack: { relaxed: 21, normal: 38 },
+      hp: { relaxed: 1177, normal: 2563, challenge: 3018 },
+      attack: { relaxed: 21, normal: 39 },
     },
     'tamategame-seatemple': {
       hp: { relaxed: 1310, normal: 2750, challenge: 3300 },
-      attack: { relaxed: 26, normal: 47, challenge: 48 },
+      attack: { relaxed: 24, normal: 44, challenge: 45 },
     },
     'nikoperi-toyland': {
       hp: { relaxed: 1430, normal: 3200, challenge: 3720 },
-      attack: { relaxed: 32, normal: 50, challenge: 51 },
+      attack: { relaxed: 26, normal: 46, challenge: 48 },
     },
   },
   party: {

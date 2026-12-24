@@ -31,10 +31,10 @@ const zakoOf = (id: string) =>
   [...new Set(area(id).stages.flatMap((s) => s.monsterIds))].map(monster)
 
 describe('お祭りの町（M25 の D4）', () => {
-  it('order 6・テーマはスポーツと芸術・ステージ6つ（名前つき）・ぬしはミケオンド・レアはキンギョン・修行の子3段', () => {
+  it('order 6・テーマはスポーツと芸術・ステージ8つ（名前つき）・ぬしはミケオンド・レアはキンギョン・修行の子3段', () => {
     expect(festival.order).toBe(6)
     expect(festival.theme).toEqual(['sports', 'geijutsu'])
-    expect(festival.stages).toHaveLength(6)
+    expect(festival.stages).toHaveLength(8)
     expect(festival.stages.every((s) => (s.name ?? '') !== '')).toBe(true)
     expect(festival.bossId).toBe('mikeondo-festival')
     expect(monster('mikeondo-festival').name).toBe('ミケオンド')
@@ -46,13 +46,15 @@ describe('お祭りの町（M25 の D4）', () => {
     ])
   })
 
-  it('ステージの最初の道の絵は、ステージの名前の場所（2枚にまたがるのは「広場への 道」だけ。手順書 3章）', () => {
+  it('8つの面で道の絵が重複しない', () => {
     expect(festival.stages.map((s) => s.fields)).toEqual([
       ['festival-field-1'],
-      ['festival-field-1', 'festival-field-2'],
-      ['festival-field-2'],
+      ['festival-field-5'],
+      ['festival-field-6'],
+      ['festival-field-7', 'festival-field-2'],
       ['festival-field-3'],
-      ['festival-field-3'],
+      ['festival-field-8'],
+      ['festival-field-9'],
       ['festival-field-4'],
     ])
   })
@@ -65,19 +67,23 @@ describe('お祭りの町（M25 の D4）', () => {
     expect(boss.attack).toBeLessThanOrEqual(BALANCE.party.hpTypes.normal.perLevel * PARTY_SIZE_MAX)
   })
 
-  it('ザコは9種。テーマの弱点は 4/9。いちばん攻撃力が高いのは奥のワッショイだけ。ランク2の型（れんけい・おうえん・ふんばり）がそろう', () => {
+  it('ザコは11種。テーマの弱点は 5/11。いちばん攻撃力が高いのは奥のワッショイだけ。ランク2の型（れんけい・おうえん・ふんばり）がそろう', () => {
     const zako = zakoOf('festival')
-    expect(zako).toHaveLength(9)
-    expect(zako.filter((m) => festival.theme.includes(m.weakness))).toHaveLength(4)
+    expect(zako).toHaveLength(11)
+    expect(zako.filter((m) => festival.theme.includes(m.weakness))).toHaveLength(5)
     const top = Math.max(...zako.map((m) => m.attack))
     expect(zako.filter((m) => m.attack === top).map((m) => m.id)).toEqual(['wasshoi-festival'])
     const skills = new Set(zako.map((m) => m.skill))
     for (const s of ['chain', 'cheer', 'endure'] as const) expect(skills.has(s), s).toBe(true)
   })
 
-  it('並びの決まり：ザコの HP の合計と ぬしの HP×攻撃力は、雪山の村より大きい（roster 7章）', () => {
-    const sum = (id: string) => zakoOf(id).reduce((n, m) => n + m.hp, 0)
-    expect(sum('festival')).toBeGreaterThan(sum('snow'))
+  it('並びの決まり：ザコの HP の平均と ぬしの HP×攻撃力は、雪山の村より大きい（roster 7章）', () => {
+    // 登場しない種の増減で順序が変わらないよう1体あたりで比較。
+    const mean = (id: string) => {
+      const enemies = zakoOf(id)
+      return enemies.reduce((n, m) => n + m.hp, 0) / enemies.length
+    }
+    expect(mean('festival')).toBeGreaterThan(mean('snow'))
     const power = (id: string) => monster(id).hp * monster(id).attack
     expect(power('mikeondo-festival')).toBeGreaterThan(power('yukiosa-snow'))
   })

@@ -79,6 +79,23 @@ describe('repairSave：参照切れの run を捨てる（R1〜R6）', () => {
     )
   })
 
+  it('R2・R5：旧版の挑戦では旧戦闘数を厳守し、追加の敵や倒しすぎた記録を通さない', () => {
+    const save = inBattle()
+    const run = { ...runOf(save), legacyZakoCount: true as const }
+    const expanded = withForest((a) => ({
+      ...a,
+      stages: a.stages.map((s, i) => (i === 0 ? { ...s, zakoCount: 3 } : s)),
+    }))
+    expect(run.zakoIds).toHaveLength(2)
+    expect(repairSave({ ...save, run }, expanded).repairs).toEqual([])
+    expectDropped({ ...save, run: { ...run, defeatedCount: 3 } }, expanded)
+    expectDropped({ ...save, run: { ...run, zakoIds: run.zakoIds.slice(1) } }, expanded)
+    expectDropped(
+      { ...save, run: { ...run, zakoIds: [...run.zakoIds, FIRST_COMPANION] } },
+      expanded,
+    )
+  })
+
   it('R3：zakoIds の中に存在しないモンスターがある', () => {
     const save = inBattle()
     // 戦闘中ではない（2体目以降の）ザコを消す

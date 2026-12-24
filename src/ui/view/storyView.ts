@@ -138,7 +138,31 @@ function roadScene(
   return !seen(save, scene) && has(scene) ? scene : null
 }
 
-/** ステージを始める行動に、最初の相手（勝った後に話す子）を付ける。まだ見ていない場面があるときだけ */
+// 会話を挟まない追加面。初回の出会いは道の絵に対応させ、話者や既読印は作らない。
+const firstOnTrail = new Map([
+  ['forest-field-steps', 'shibukichi'],
+  ['cave-field-5', 'kinchapo'],
+  ['ruins-field-6', 'shikigame'],
+  ['fruit-field-6', 'mitsujiro'],
+  ['snow-field-5', 'kanjiro'],
+  ['snow-field-8', 'yukemaru'],
+  ['festival-field-5', 'hatahari'],
+  ['festival-field-8', 'akarisabi'],
+  ['factory-field-6', 'kantsutsuki'],
+  ['factory-field-8', 'furikochi'],
+  ['observatory-field-6', 'hoshimonga'],
+  ['observatory-field-7', 'tsukikujira'],
+  ['library-field-5', 'mahorou'],
+  ['library-field-7', 'fudeimori'],
+  ['volcano-field-6', 'namiuroko'],
+  ['volcano-field-8', 'akatosaka'],
+  ['seatemple-field-5', 'yuragon'],
+  ['seatemple-field-8', 'mobakajiki'],
+  ['toyland-field-6', 'kurumimi'],
+  ['toyland-field-8', 'achibashi'],
+])
+
+/** ステージを始めるとき、初回の相手を指定する。話す相手がいる面では既読後は通常の抽選に戻す。 */
 export function withTalker(
   save: Save,
   bodies: readonly ActionBody[],
@@ -147,9 +171,14 @@ export function withTalker(
   talkerOf: TalkerOf,
 ): readonly ActionBody[] {
   const target = startTarget(save, bodies)
-  if (roadScene(save, target, ctx, has) === null || target === null) return bodies
-  const who = talkerOf(target.areaId, target.stageIndex)
+  if (target === null) return bodies
   const area = ctx.index.areaById.get(target.areaId)
+  if (area === undefined || stagePlayed(save.records[area.id], area, target.stageIndex))
+    return bodies
+  const field = stageAt(area, target.stageIndex)?.fields?.[0]
+  const debut = field === undefined ? undefined : firstOnTrail.get(field)
+  if (debut === undefined && roadScene(save, target, ctx, has) === null) return bodies
+  const who = debut ?? talkerOf(target.areaId, target.stageIndex)
   const firstZako = stageAtIds(area, target.stageIndex).find(
     (id) => ctx.index.monsterById.get(id)?.baseId === who,
   )

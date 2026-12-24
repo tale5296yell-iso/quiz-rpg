@@ -356,8 +356,8 @@ test('図書館の道中でゾウショを足もとから拡大し、ペンド�
   await page.goto('/?story')
   await page.getByRole('button', { name: /図書館/ }).click()
   for (const [stage, name] of [
-    [7, 'ゾウショ'],
-    [2, 'ペンドリ'],
+    [9, 'ゾウショ'],
+    [3, 'ペンドリ'],
   ] as const) {
     await page.getByRole('button', { name: new RegExp(`道中：ステージ ${stage}$`) }).click()
     const portrait = page.locator('.st-mon .monster-art')

@@ -54,6 +54,7 @@ function fieldV10() {
     schemaVersion: 10,
     run: {
       ...runOf(save),
+      zakoIds: runOf(save).zakoIds.slice(0, 2),
       members: [
         { id: FIRST_COMPANION, hp: 24, cooldown: 4 },
         { id: jelly, hp: 17, cooldown: 3 },
@@ -78,7 +79,7 @@ function roundTrip(save: Save) {
 describe('仲間の技の更新 v10 → v11', () => {
   it('新規作成とステージ外の移行は新仕様。旧アプリは新版の保存を読み込まない', () => {
     const base = fresh()
-    expect(base.schemaVersion).toBe(11)
+    expect(base.schemaVersion).toBe(12)
     expect(modernSkills(base)).toBe(true)
     expect(read({ ...base, schemaVersion: 10 })).toEqual(base)
     expect(decodeSave(base, ctx, { current: 10 })).toEqual({ ok: false, reason: 'newerVersion' })
@@ -87,12 +88,16 @@ describe('仲間の技の更新 v10 → v11', () => {
   it('道中を読み込む段階から旧上限を使い、出題中も同じ技で再開する', () => {
     const raw = fieldV10()
     const field = read(raw)
-    expect(field).toEqual({ ...raw, schemaVersion: 11, run: { ...raw.run, legacySkills: true } })
+    expect(field).toEqual({
+      ...raw,
+      schemaVersion: 12,
+      run: { ...raw.run, legacySkills: true, legacyZakoCount: true },
+    })
     expect(companionInfo(field, jelly, ctx)).toMatchObject({ art: null, maxHp: 17, cooldown: 3 })
     const file = JSON.stringify({ app: 'shitteru-quest', kind: 'save', save: raw })
     expect(parseImportText(file, ctx)).toEqual({ ok: true, save: field, repairs: [] })
     const question = choose(act(field, { type: 'advance' }, ctx), ctx)
-    const { legacySkills: _old, ...run } = runOf(question)
+    const { legacySkills: _old, legacyZakoCount: _count, ...run } = runOf(question)
     expect(read({ ...question, schemaVersion: 10, run })).toEqual(question)
     roundTrip(question)
   })
@@ -160,6 +165,7 @@ describe('仲間の技の更新 v10 → v11', () => {
         schemaVersion: 10,
         run: {
           ...runOf(target),
+          stageIndex: target === boss ? 4 : 0,
           members: runOf(old).members.map((m) => ({ ...m, hp: 0 })),
           battle: { ...battleOf(target), phase: 'lost' },
         },

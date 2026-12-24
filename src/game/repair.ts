@@ -9,6 +9,7 @@
 import type { RunState, Save } from '../data/saveSchema.ts'
 import type { GameContext } from './context.ts'
 import { enemyStats } from './enemy.ts'
+import { legacyStageCount } from './legacyStages.ts'
 import { companionInfo } from './party.ts'
 import { learnedSpellsOf } from './spells.ts'
 import { areaTrainingIds, lastStageIndex, runZakoDone, stageNumber, stageOfRun } from './stages.ts'
@@ -48,10 +49,12 @@ function hasBrokenReference(save: Save, ctx: GameContext): boolean {
   if (area === undefined) return true // R1
   const stage = stageOfRun(area, run)
   if (stage === undefined) return true // R1'
-  if (run.zakoIds.length !== stage.zakoCount) return true // R2
+  // v11以前の途中の挑戦だけは、敵を追加・削除せず当時の並びを最後まで使う。
+  const count = run.legacyZakoCount ? legacyStageCount(area.id, stageNumber(run)) : stage.zakoCount
+  if (run.zakoIds.length !== count) return true // R2
   if (run.zakoIds.some((id) => !monsters.has(id))) return true // R3
   if (!monsters.has(area.bossId)) return true // R4
-  if (run.defeatedCount > stage.zakoCount) return true // R5
+  if (run.defeatedCount > count) return true // R5
   // 修行（M21 の D7）：相手がいない・このエリアの修行の子でない・全員に勝ったのに場面がない（進めない）
   if (stageNumber(run) === null) {
     if (run.zakoIds.length === 0) return true

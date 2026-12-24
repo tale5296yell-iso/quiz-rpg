@@ -33,10 +33,10 @@ describe('本番のコンテンツの警告（M17 の D7）', () => {
 })
 
 describe('砂漠の遺跡（M17 の D2・D3）', () => {
-  it('order 3・テーマは歴史と地理・ステージ5つ（名前つき）・ボスはシシオウ・レアはキラリザ', () => {
+  it('order 3・テーマは歴史と地理・ステージ6つ（名前つき）・ボスはシシオウ・レアはキラリザ', () => {
     expect(ruins.order).toBe(3)
     expect(ruins.theme).toEqual(['rekishi', 'chiri'])
-    expect(ruins.stages).toHaveLength(5)
+    expect(ruins.stages).toHaveLength(6)
     expect(ruins.stages.every((s) => (s.name ?? '') !== '')).toBe(true)
     expect(ruins.bossId).toBe('shishiou-ruins')
     expect(areaRareIds(ruins)).toEqual(['kirariza-ruins'])
@@ -50,9 +50,9 @@ describe('砂漠の遺跡（M17 の D2・D3）', () => {
   })
 
   // 経験値は M17 の値のまま（N16・N17 で HP・攻撃力を上げても変えない）ので、「経験値＝HP＋攻撃力」は確かめない
-  it('ザコは9種。いちばん攻撃力が高いのは奥のセキゾウだけ（M19 の N16）', () => {
+  it('ザコは10種。いちばん攻撃力が高いのは奥のセキゾウだけ（M19 の N16）', () => {
     const zako = [...new Set(ruins.stages.flatMap((s) => s.monsterIds))].map(monster)
-    expect(zako).toHaveLength(9)
+    expect(zako).toHaveLength(10)
     const top = Math.max(...zako.map((m) => m.attack))
     expect(zako.filter((m) => m.attack === top).map((m) => m.id)).toEqual(['sekizou-ruins'])
   })

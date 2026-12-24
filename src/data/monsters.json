@@ -64,6 +64,22 @@
     "description": "{頭|あたま}の {花|はな}は、お{昼|ひる}に なると {満開|まんかい}。お{日様|ひさま}の {下|した}で {跳|は}ね{回|まわ}るのが {大好|だいす}き。"
   },
   {
+    "id": "shibukichi-forest",
+    "baseId": "shibukichi",
+    "name": "シブキチ",
+    "look": "cute",
+    "hp": 10,
+    "attack": 2,
+    "exp": 6,
+    "weakness": "ikimono",
+    "favorite": "chiri",
+    "skill": "cover",
+    "hpType": "sturdy",
+    "attackStyle": "water",
+    "art": { "emoji": "🦦", "image": "shibukichi" },
+    "description": "{小川|おがわ}から ぴょんと {飛|と}び{出|だ}す。{首|くび}の まわりの {水|みず}しぶきは、{日|ひ}なたでも かわかない。"
+  },
+  {
     "id": "maimain-forest",
     "baseId": "maimain",
     "name": "マイマイン",
@@ -191,6 +207,22 @@
     "attackStyle": "strike",
     "art": { "emoji": "🐚", "image": "yadorin" },
     "description": "{恥|は}ずかしがり{屋|や}。びっくり すると、すぐに {貝|かい}がらの {中|なか}へ {隠|かく}れてしまう。"
+  },
+  {
+    "id": "kinchapo-cave",
+    "baseId": "kinchapo",
+    "name": "キンチャポ",
+    "look": "cute",
+    "hp": 13,
+    "attack": 6,
+    "exp": 8,
+    "weakness": "sports",
+    "favorite": "ikimono",
+    "skill": "cover",
+    "hpType": "sturdy",
+    "attackStyle": "water",
+    "art": { "emoji": "🪸", "image": "kinchapo" },
+    "description": "しおだまりの イソギンチャク。しおが {引|ひ}くと、{手|て}を くるんと {丸|まる}めて {水|みず}を ためる。"
   },
   {
     "id": "fugutto-cave",
@@ -433,6 +465,22 @@
     "attackStyle": "light",
     "art": { "emoji": "👻", "image": "makimaki" },
     "description": "いたずら{好|ず}きな {小|ちい}さな ミイラ。ほどけた {包帯|ほうたい}を {自分|じぶん}で {踏|ふ}んで、よく {転|ころ}ぶ。"
+  },
+  {
+    "id": "shikigame-ruins",
+    "baseId": "shikigame",
+    "name": "シキガメ",
+    "look": "cute",
+    "hp": 17,
+    "attack": 8,
+    "exp": 10,
+    "weakness": "rika",
+    "favorite": "nazonazo",
+    "skill": "double",
+    "hpType": "normal",
+    "attackStyle": "strike",
+    "art": { "emoji": "🐢", "image": "shikigame" },
+    "description": "{石畳|いしだたみ}に そっくりな {甲羅|こうら}の {持|も}ち{主|ぬし}。{道|みち}の {真|ま}ん{中|なか}で よく {昼寝|ひるね}を する。"
   },
   {
     "id": "kobukobu-ruins",
@@ -725,6 +773,22 @@
     "description": "モモの {葉|は}を {広|ひろ}げて、{木|き}から {木|き}へ ふわりと {飛|と}ぶ。{頭|あたま}の モモは、{絶対|ぜったい}に {落|お}とさない。"
   },
   {
+    "id": "mitsujiro-fruit",
+    "baseId": "mitsujiro",
+    "name": "ミツジロ",
+    "look": "cute",
+    "hp": 16,
+    "attack": 8,
+    "exp": 10,
+    "weakness": "sansu",
+    "favorite": "norimono",
+    "skill": "double",
+    "hpType": "frail",
+    "attackStyle": "wind",
+    "art": { "emoji": "🐦", "image": "mitsujiro" },
+    "description": "{花|はな}の {蜜|みつ}が {大好|だいす}きな メジロ。{花粉|かふん}が {足|あし}に くっついて、{黄色|きいろ}い ブーツが できた。"
+  },
+  {
     "id": "yashizaru-fruit",
     "baseId": "yashizaru",
     "name": "ヤシザル",
@@ -935,6 +999,22 @@
     "description": "わらの みのと かさで、{雪|ゆき}の {日|ひ}も ぬくぬく。いつも にこにこ {笑|わら}って いる。"
   },
   {
+    "id": "kanjiro-snow",
+    "baseId": "kanjiro",
+    "name": "カンジロウ",
+    "look": "cute",
+    "hp": 17,
+    "attack": 7,
+    "exp": 12,
+    "weakness": "sports",
+    "favorite": "kotoba",
+    "skill": "quickRead",
+    "hpType": "normal",
+    "attackStyle": "strike",
+    "art": { "emoji": "🐾", "image": "kanjiro" },
+    "description": "{大|おお}きな かんじきを はいた レッサーパンダ。しっぽで バランスを とって {歩|ある}く。"
+  },
+  {
     "id": "yuzaru-snow",
     "baseId": "yuzaru",
     "name": "ユザル",
@@ -981,6 +1061,22 @@
     "attackStyle": "strike",
     "art": { "emoji": "🌰", "image": "yamaneru" },
     "description": "{毛糸|けいと}の {帽子|ぼうし}を かぶり、ドングリを {抱|だ}いて いる。すぐに うとうと {眠|ねむ}って しまう。"
+  },
+  {
+    "id": "yukemaru-snow",
+    "baseId": "yukemaru",
+    "name": "ユケマル",
+    "look": "cute",
+    "hp": 18,
+    "attack": 9,
+    "exp": 13,
+    "weakness": "ikimono",
+    "favorite": "nazonazo",
+    "skill": "chain",
+    "hpType": "frail",
+    "attackStyle": "water",
+    "art": { "emoji": "♨️", "image": "yukemaru" },
+    "description": "{湯|ゆ}だまりの {番|ばん}を する マーモット。{耳|みみ}の {毛|け}が {湯気|ゆげ}みたいに くるんと {巻|ま}いて いる。"
   },
   {
     "id": "tsunoshika-snow",
@@ -1145,6 +1241,22 @@
     "description": "ふわふわの {毛|け}は、{綿|わた}あめと {同|おな}じ {色|いろ}。{耳|みみ}の {赤|あか}い リボンが お{気|き}に{入|い}り。"
   },
   {
+    "id": "hatahari-festival",
+    "baseId": "hatahari",
+    "name": "ハタハリ",
+    "look": "cute",
+    "hp": 19,
+    "attack": 7,
+    "exp": 14,
+    "weakness": "chiri",
+    "favorite": "sports",
+    "skill": "cheer",
+    "hpType": "normal",
+    "attackStyle": "wind",
+    "art": { "emoji": "🚩", "image": "hatahari" },
+    "description": "{背中|せなか}に {赤|あか}い {旗|はた}を {立|た}てた ハリネズミ。お{祭|まつ}りの {行列|ぎょうれつ}の {先頭|せんとう}を {走|はし}る。"
+  },
+  {
     "id": "konmen-festival",
     "baseId": "konmen",
     "name": "コンメン",
@@ -1223,6 +1335,22 @@
     "attackStyle": "fire",
     "art": { "emoji": "🎆", "image": "hanabiguma" },
     "description": "{大|おお}きな {花火|はなび}の {筒|つつ}を {担|かつ}ぐ アナグマ。{筒|つつ}の {上|うえ}で {火|ひ}の {粉|こ}が ぱちぱち はねる。"
+  },
+  {
+    "id": "akarisabi-festival",
+    "baseId": "akarisabi",
+    "name": "アカリサビ",
+    "look": "cute",
+    "hp": 23,
+    "attack": 9,
+    "exp": 17,
+    "weakness": "geijutsu",
+    "favorite": "chiri",
+    "skill": "favoriteCall",
+    "hpType": "frail",
+    "attackStyle": "light",
+    "art": { "emoji": "🏮", "image": "akarisabi" },
+    "description": "{腰|こし}に ちょうちんを {下|さ}げた ムササビ。{日|ひ}が {暮|く}れると、{川沿|かわぞ}いの {道|みち}を {照|て}らして {飛|と}ぶ。"
   },
   {
     "id": "fuezuru-festival",
@@ -1435,6 +1563,22 @@
     "description": "{歯車|はぐるま}の {回|まわ}し{車|ぐるま}を {走|はし}る ハムスター。{走|はし}るほど、{工場|こうじょう}の どこかが {動|うご}き{出|だ}す。"
   },
   {
+    "id": "kantsutsuki-factory",
+    "baseId": "kantsutsuki",
+    "name": "カンツツキ",
+    "look": "mid",
+    "hp": 24,
+    "attack": 9,
+    "exp": 19,
+    "weakness": "geijutsu",
+    "favorite": "rika",
+    "skill": "double",
+    "hpType": "normal",
+    "attackStyle": "strike",
+    "art": { "emoji": "🐦", "image": "kantsutsuki" },
+    "description": "キツツキの くちばしは {銅|どう}の パイプ。{壁|かべ}の パイプを かんかんと たたく。"
+  },
+  {
     "id": "horimogu-factory",
     "baseId": "horimogu",
     "name": "ホリモグ",
@@ -1465,6 +1609,22 @@
     "attackStyle": "wind",
     "art": { "emoji": "🦒", "image": "kurekirin" },
     "description": "{首|くび}の フックで {木箱|きばこ}を {吊|つ}り{上|あ}げる キリン。{高|たか}い {棚|たな}の {荷物|にもつ}も ひょいと {運|はこ}ぶ。"
+  },
+  {
+    "id": "furikochi-factory",
+    "baseId": "furikochi",
+    "name": "フリコチ",
+    "look": "mid",
+    "hp": 27,
+    "attack": 9,
+    "exp": 22,
+    "weakness": "sansu",
+    "favorite": "nazonazo",
+    "skill": "quickRead",
+    "hpType": "normal",
+    "attackStyle": "strike",
+    "art": { "emoji": "🕰️", "image": "furikochi" },
+    "description": "しっぽの {先|さき}に {金色|きんいろ}の {振|ふ}り{子|こ}が ついた イタチ。{時計塔|とけいとう}の {鐘|かね}に {合|あ}わせて {振|ふ}る。"
   },
   {
     "id": "joukisai-factory",
@@ -1613,6 +1773,22 @@
     "description": "{大|おお}きな {望遠鏡|ぼうえんきょう}に ぶら{下|さ}がる ナマケモノ。のぞくより、ぶら{下|さ}がる ほうが {好|す}き。"
   },
   {
+    "id": "hoshimonga-observatory",
+    "baseId": "hoshimonga",
+    "name": "ホシモンガ",
+    "look": "cute",
+    "hp": 22,
+    "attack": 8,
+    "exp": 19,
+    "weakness": "tabemono",
+    "favorite": "sports",
+    "skill": "starUp",
+    "hpType": "frail",
+    "attackStyle": "light",
+    "art": { "emoji": "🌠", "image": "hoshimonga" },
+    "description": "{手足|てあし}を {広|ひろ}げると、{天|あま}の{川|がわ}の もようが {見|み}える モモンガ。しっぽの {先|さき}にも {星|ほし}が ある。"
+  },
+  {
     "id": "miastar-observatory",
     "baseId": "miastar",
     "name": "ミアスター",
@@ -1659,6 +1835,22 @@
     "attackStyle": "light",
     "art": { "emoji": "💤", "image": "yumebaku" },
     "description": "{悪|わる}い {夢|ゆめ}を {食|た}べて くれると {言|い}い{伝|つた}えられる バク。{体|からだ}の {前|まえ}の {半分|はんぶん}が {星空|ほしぞら}の {色|いろ}。"
+  },
+  {
+    "id": "tsukikujira-observatory",
+    "baseId": "tsukikujira",
+    "name": "ツキクジラ",
+    "look": "mid",
+    "hp": 27,
+    "attack": 9,
+    "exp": 22,
+    "weakness": "rika",
+    "favorite": "norimono",
+    "skill": "chain",
+    "hpType": "sturdy",
+    "attackStyle": "light",
+    "art": { "emoji": "🐋", "image": "tsukikujira" },
+    "description": "{金色|きんいろ}の {三日月|みかづき}の ような {尾|お}びれを {振|ふ}って、{夜空|よぞら}を ゆったり {泳|およ}ぐ クジラ。"
   },
   {
     "id": "ringupen-observatory",
@@ -1823,6 +2015,22 @@
     "description": "しっぽの {先|さき}に {赤|あか}い しおりの リボンを {結|むす}んだ レッサーパンダ。{本|ほん}を {抱|かか}えて {歩|ある}く。"
   },
   {
+    "id": "mahorou-library",
+    "baseId": "mahorou",
+    "name": "マホロウ",
+    "look": "mid",
+    "hp": 20,
+    "attack": 7,
+    "exp": 20,
+    "weakness": "chiri",
+    "favorite": "kotoba",
+    "skill": "quickRead",
+    "hpType": "normal",
+    "attackStyle": "light",
+    "art": { "emoji": "🦉", "image": "mahorou" },
+    "description": "{緑|みどり}の {帽子|ぼうし}を かぶった フクロウ。{羽根|はね}ペンを ひと{振|ふ}りすると、{本|ほん}が ふわりと {浮|う}かぶ。"
+  },
+  {
     "id": "pendori-library",
     "baseId": "pendori",
     "name": "ペンドリ",
@@ -1885,6 +2093,22 @@
     "attackStyle": "strike",
     "art": { "emoji": "📚", "image": "jishoreon" },
     "description": "{分厚|ぶあつ}い {辞書|じしょ}を {背負|せお}った カメレオン。{大|おお}きな {目|め}が ぐるぐる {回|まわ}る。"
+  },
+  {
+    "id": "fudeimori-library",
+    "baseId": "fudeimori",
+    "name": "フデイモリ",
+    "look": "mid",
+    "hp": 27,
+    "attack": 9,
+    "exp": 24,
+    "weakness": "eigo",
+    "favorite": "geijutsu",
+    "skill": "double",
+    "hpType": "normal",
+    "attackStyle": "water",
+    "art": { "emoji": "🖌️", "image": "fudeimori" },
+    "description": "{筆|ふで}の ような しっぽを {持|も}つ イモリ。{青|あお}い インクで {宙|ちゅう}に {描|えが}いた {竜|りゅう}が {動|うご}き{出|だ}す。"
   },
   {
     "id": "houkin-library",
@@ -2066,6 +2290,22 @@
     "description": "{背中|せなか}の {針|はり}を ぴんと {立|た}てた ヤマアラシ。{針|はり}の {先|さき}が {赤|あか}く {光|ひか}る。"
   },
   {
+    "id": "namiuroko-volcano",
+    "baseId": "namiuroko",
+    "name": "ナミウロコ",
+    "look": "cool",
+    "hp": 22,
+    "attack": 9,
+    "exp": 23,
+    "weakness": "rika",
+    "favorite": "chiri",
+    "skill": "cover",
+    "hpType": "sturdy",
+    "attackStyle": "strike",
+    "art": { "emoji": "🛡️", "image": "namiuroko" },
+    "description": "{黒|くろ}い {波|なみ}の ような うろこの センザンコウ。{熱|あつ}く なると、 ふちが {赤|あか}く {光|ひか}る。"
+  },
+  {
     "id": "kurozuno-volcano",
     "baseId": "kurozuno",
     "name": "クロヅノ",
@@ -2144,6 +2384,22 @@
     "attackStyle": "fire",
     "art": { "emoji": "🐺", "image": "hinokiba" },
     "description": "{灰色|はいいろ}の オオカミ。{走|はし}ると、たてがみから {火|ひ}の {粉|こ}が {飛|と}び{散|ち}る。"
+  },
+  {
+    "id": "akatosaka-volcano",
+    "baseId": "akatosaka",
+    "name": "アカトサカ",
+    "look": "cool",
+    "hp": 27,
+    "attack": 9,
+    "exp": 27,
+    "weakness": "ikimono",
+    "favorite": "rika",
+    "skill": "double",
+    "hpType": "normal",
+    "attackStyle": "fire",
+    "art": { "emoji": "🔥", "image": "akatosaka" },
+    "description": "{赤|あか}い {岩|いわ}の とさかを {持|も}つ ヒクイドリ。{坂道|さかみち}でも {速|はや}さを ゆるめず、ひと{息|いき}で {駆|か}け{上|あ}がる。"
   },
   {
     "id": "magutora-volcano",
@@ -2293,6 +2549,22 @@
     "description": "{古|ふる}い {冠|かんむり}を かぶった タツノオトシゴ。お{辞儀|じぎ}を すると {冠|かんむり}が ずれる。"
   },
   {
+    "id": "yuragon-seatemple",
+    "baseId": "yuragon",
+    "name": "ユラゴン",
+    "look": "mid",
+    "hp": 22,
+    "attack": 9,
+    "exp": 25,
+    "weakness": "ikimono",
+    "favorite": "geijutsu",
+    "skill": "cheer",
+    "hpType": "normal",
+    "attackStyle": "water",
+    "art": { "emoji": "🫧", "image": "yuragon" },
+    "description": "{水面|すいめん}の {光|ひかり}を まとった ジュゴン。ひれを ゆらすと、{背中|せなか}の もようも ゆらゆら {揺|ゆ}れる。"
+  },
+  {
     "id": "eimon-seatemple",
     "baseId": "eimon",
     "name": "エイモン",
@@ -2355,6 +2627,22 @@
     "attackStyle": "strike",
     "art": { "emoji": "🐍", "image": "kadoban" },
     "description": "{柱|はしら}に {巻|ま}きついた ウツボの {門番|もんばん}。{眠|ねむ}って いても、{誰|だれ}かが {通|とお}ると {目|め}を {覚|さ}ます。"
+  },
+  {
+    "id": "mobakajiki-seatemple",
+    "baseId": "mobakajiki",
+    "name": "モバカジキ",
+    "look": "cool",
+    "hp": 28,
+    "attack": 9,
+    "exp": 28,
+    "weakness": "sports",
+    "favorite": "norimono",
+    "skill": "double",
+    "hpType": "normal",
+    "attackStyle": "slash",
+    "art": { "emoji": "🐟", "image": "mobakajiki" },
+    "description": "{海草|かいそう}に そっくりな {背|せ}びれを {持|も}つ カジキ。{泳|およ}ぎ{出|だ}すと、やりの ように まっすぐ {進|すす}む。"
   },
   {
     "id": "kabutozame-seatemple",
@@ -2520,6 +2808,22 @@
     "description": "{指先|ゆびさき}で こまを {回|まわ}す リス。うまく いくと しっぽの {先|さき}まで ぴんと {立|た}つ。"
   },
   {
+    "id": "kurumimi-toyland",
+    "baseId": "kurumimi",
+    "name": "クルミミ",
+    "look": "mid",
+    "hp": 23,
+    "attack": 9,
+    "exp": 27,
+    "weakness": "nazonazo",
+    "favorite": "sports",
+    "skill": "quickRead",
+    "hpType": "frail",
+    "attackStyle": "wind",
+    "art": { "emoji": "🐭", "image": "kurumimi" },
+    "description": "{耳|みみ}に かざぐるまを つけた トビネズミ。{跳|と}ぶたびに、ふたつの {羽根|はね}が くるくる {回|まわ}る。"
+  },
+  {
     "id": "ahiruppu-toyland",
     "baseId": "ahiruppu",
     "name": "アヒルップ",
@@ -2566,6 +2870,22 @@
     "attackStyle": "strike",
     "art": { "emoji": "🐨", "image": "tsumikoara" },
     "description": "{積|つ}み{木|き}の {家|いえ}に {住|す}む コアラ。{昼寝|ひるね}は いつも {屋根|やね}の {上|うえ}で する。"
+  },
+  {
+    "id": "achibashi-toyland",
+    "baseId": "achibashi",
+    "name": "アーチバシ",
+    "look": "cool",
+    "hp": 29,
+    "attack": 9,
+    "exp": 30,
+    "weakness": "chiri",
+    "favorite": "norimono",
+    "skill": "endure",
+    "hpType": "sturdy",
+    "attackStyle": "strike",
+    "art": { "emoji": "⚙️", "image": "achibashi" },
+    "description": "{背中|せなか}に {赤|あか}い {橋|はし}を のせた {木|き}の カモノハシ。{肩|かた}の {歯車|はぐるま}が {動|うご}くと、{水|みず}かきが {開|ひら}く。"
   },
   {
     "id": "banegaeru-toyland",

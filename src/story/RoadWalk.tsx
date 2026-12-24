@@ -17,13 +17,15 @@ type Props = {
 export function RoadWalk({ scene, ctx, mode, reflect }: Props) {
   const area = ctx.index.areaById.get(scene.areaId)
   const stage = area === undefined ? undefined : stageAt(area, scene.stageIndex)
+  // ヨーヨンと遊ぶうちに日が暮れる。挿絵に替わる前の会話では初戦の昼を保つ。
+  const beforeDusk = stage?.fields?.[0] === 'festival-field-7'
   return (
     <div className="st-road">
       <FieldStage
         area={area}
         stageIndex={scene.stageIndex}
         zakoCount={stage?.zakoCount ?? 0}
-        nextIndex={1}
+        nextIndex={beforeDusk ? 0 : 1}
         catalog={ctx.content.art}
         mode={mode}
         motion=""

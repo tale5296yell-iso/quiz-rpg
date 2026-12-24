@@ -36,7 +36,8 @@ export const MAP_TILE_PREFIX = 'world-map-'
  * M30 で 32MB（神殿の絵を含む）。先に保存する量は従来の上限を維持。
  * M31 で 34MB（おもちゃの国まで。挿絵を含む）。初回と各エリアの上限は据え置く。
  */
-export const MAX_MEDIA_TOTAL_BYTES = 34_000_000
+// 第1〜12章の92面分（新しい背景44枚、広場の昼差分、新20体と描き直し33体の立ち絵・まばたき）。初回の22.4MBは据え置く。
+export const MAX_MEDIA_TOTAL_BYTES = 43_500_000
 
 /**
  * Service Worker が先に保存する量（sw.js の一覧のファイルの合計。JS・CSS・書体・絵。バイト）の上限（M25 の D5）。

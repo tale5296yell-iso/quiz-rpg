@@ -24,7 +24,7 @@ const files = readdirSync(DIR).filter((f) => f.endsWith('.json'))
 
 describe('v7 → v8（M20）', () => {
   it('v7 の見本が3つある', () => {
-    expect(CURRENT_SCHEMA_VERSION).toBe(11)
+    expect(CURRENT_SCHEMA_VERSION).toBe(12)
     expect(files).toHaveLength(3)
   })
 
@@ -34,7 +34,7 @@ describe('v7 → v8（M20）', () => {
       const decoded = decodeSave(raw, production)
       if (!decoded.ok) throw new Error(`読めません: ${decoded.reason}`)
       const save = decoded.save
-      expect(save.schemaVersion).toBe(11)
+      expect(save.schemaVersion).toBe(12)
       expect(save.progress.feathers).toBe(0)
       expect(save.progress.shards).toBe(0)
       expect(save.progress.whistle).toEqual({ given: false, pity: {} })

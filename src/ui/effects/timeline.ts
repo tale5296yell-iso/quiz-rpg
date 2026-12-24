@@ -326,7 +326,16 @@ export function buildTimeline(
           else
             push(
               'walk',
-              say(lines[walkLineIndex(walkedIndex, stageIndex, lines.length)] ?? FIELD.walk0),
+              say(
+                lines[
+                  walkLineIndex(
+                    walkedIndex,
+                    stageIndex,
+                    lines.length,
+                    training ? undefined : runArea?.stages[stageIndex]?.fields?.[0],
+                  )
+                ] ?? FIELD.walk0,
+              ),
             )
           push(
             'encounter',

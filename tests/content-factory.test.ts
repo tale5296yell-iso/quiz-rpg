@@ -35,11 +35,11 @@ describe('からくり工場（M26 の D4）', () => {
     expect(parsed.issues.filter((i) => !i.where.startsWith('questions/'))).toEqual([])
   })
 
-  it('order 7・テーマは乗り物と算数・ステージ6つ（名前つき）・ぬしはタクミン・レアはオルゴリ・修行の子3段', () => {
+  it('order 7・テーマは乗り物と算数・ステージ8つ（名前つき）・ぬしはタクミン・レアはオルゴリ・修行の子3段', () => {
     expect(factory.order).toBe(7)
     expect(factory.theme).toEqual(['norimono', 'sansu'])
-    expect(factory.stages).toHaveLength(6)
-    expect(factory.stages.every((s) => (s.name ?? '') !== '' && s.zakoCount === 4)).toBe(true)
+    expect(factory.stages).toHaveLength(8)
+    expect(factory.stages.every((s) => (s.name ?? '') !== '')).toBe(true)
     expect(factory.bossId).toBe('takumin-factory')
     expect(monster('takumin-factory').name).toBe('タクミン')
     expect(areaRareIds(factory)).toEqual(['orugori-factory'])
@@ -55,15 +55,16 @@ describe('からくり工場（M26 の D4）', () => {
     expect(factory.art?.boss).toBe('factory-lair')
   })
 
-  it('ステージの道の絵の並び（6ステージ：S1[1]・S2[1, 2]・S3[2]・S4[3]・S5[3]・S6[4]。手順書 3章）', () => {
-    // 道の絵がまだ無いので、仮にお祭りの絵を指している（M26 の D9。届いたら factory-field-* に替える）
-    expect(factory.stages.map((s) => s.fields?.map((f) => f.replace(/^.*-field-/, '')))).toEqual([
-      ['1'],
-      ['1', '2'],
-      ['2'],
-      ['3'],
-      ['3'],
-      ['4'],
+  it('8つの面で道の絵が重複しない', () => {
+    expect(factory.stages.map((s) => s.fields)).toEqual([
+      ['factory-field-1'],
+      ['factory-field-5'],
+      ['factory-field-2'],
+      ['factory-field-6'],
+      ['factory-field-3'],
+      ['factory-field-7'],
+      ['factory-field-8'],
+      ['factory-field-4'],
     ])
   })
 
@@ -75,10 +76,10 @@ describe('からくり工場（M26 の D4）', () => {
     expect(boss.attack).toBeLessThanOrEqual(BALANCE.party.hpTypes.normal.perLevel * PARTY_SIZE_MAX)
   })
 
-  it('ザコは9種。テーマの弱点は 4/9。いちばん攻撃力が高いのは奥のテツギュウだけ', () => {
+  it('ザコは11種。テーマの弱点は 5/11。いちばん攻撃力が高いのは奥のテツギュウだけ', () => {
     const zako = zakoOf('factory')
-    expect(zako).toHaveLength(9)
-    expect(zako.filter((m) => factory.theme.includes(m.weakness))).toHaveLength(4)
+    expect(zako).toHaveLength(11)
+    expect(zako.filter((m) => factory.theme.includes(m.weakness))).toHaveLength(5)
     const top = Math.max(...zako.map((m) => m.attack))
     expect(zako.filter((m) => m.attack === top).map((m) => m.id)).toEqual(['tetsugyu-factory'])
   })

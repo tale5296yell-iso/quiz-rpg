@@ -34,24 +34,27 @@ const training = areaTrainingIds(toyland)
 const roster = [...zako, toyland.bossId, ...rare].map(monster)
 
 describe('おもちゃの国（M31）', () => {
-  it('7面とも道の絵に合わせて4戦ずつ。目安Lvと王冠3つがある', () => {
+  it('9面それぞれの道で4〜5戦。目安Lvと王冠3つがある', () => {
     expect(toyland.order).toBe(12)
     expect(toyland.theme).toEqual(['nazonazo', 'norimono'])
     expect(toyland.stages.map((s) => s.fields)).toEqual(
-      [1, 2, 2, 3, 3, 4, 4].map((n) => [`toyland-field-${n}`]),
+      [1, 5, 6, 2, 7, 8, 3, 9, 4].map((n) => [`toyland-field-${n}`]),
     )
+    expect(toyland.stages.map((s) => s.zakoCount)).toEqual([5, 4, 4, 5, 4, 4, 4, 5, 4])
+    expect(toyland.stages[2]?.monsterIds[0]).toBe('kurumimi-toyland')
+    expect(toyland.stages[5]?.monsterIds[0]).toBe('achibashi-toyland')
     for (const stage of toyland.stages) {
       expect(stage.name).toBeTruthy()
-      expect(stage.zakoCount).toBe(4)
-      expect(new Set(stage.monsterIds).size).toBe(4)
+      expect(stage.monsterIds).toHaveLength(stage.zakoCount)
+      expect(new Set(stage.monsterIds).size).toBe(stage.zakoCount)
       expect(stage.missions).toHaveLength(3)
       expect(stage.guide).toBeDefined()
     }
   })
 
-  it('ランク3のザコ9種・ぬし・レア。弱点・得意・技・体格は顔ぶれ表どおり', () => {
-    expect(zako).toHaveLength(9)
-    expect(zako.filter((id) => toyland.theme.includes(monster(id).weakness))).toHaveLength(4)
+  it('ランク3のザコ11種・ぬし・レア。弱点・得意・技・体格は顔ぶれ表どおり', () => {
+    expect(zako).toHaveLength(11)
+    expect(zako.filter((id) => toyland.theme.includes(monster(id).weakness))).toHaveLength(5)
     expect(toyland.bossId).toBe('nikoperi-toyland')
     expect(rare).toEqual(['merigo-toyland'])
     for (const m of roster) {
@@ -65,8 +68,10 @@ describe('おもちゃの国（M31）', () => {
       ['ahiruppu', 'norimono', 'kotoba', 'quickRead', 'normal'],
       ['pazushima', 'nazonazo', 'chiri', 'steadyDouble', 'normal'],
       ['tsumikoara', 'sansu', 'ikimono', 'chain', 'sturdy'],
+      ['kurumimi', 'nazonazo', 'sports', 'quickRead', 'frail'],
       ['banegaeru', 'rika', 'sports', 'double', 'normal'],
       ['kishabu', 'norimono', 'tabemono', 'cheer', 'sturdy'],
+      ['achibashi', 'chiri', 'norimono', 'endure', 'sturdy'],
       ['burikinaito', 'eigo', 'rekishi', 'endure', 'sturdy'],
       ['tsugihagi', 'kotoba', 'rika', 'cover', 'sturdy'],
       ['nikoperi', 'rika', 'nazonazo', 'surpriseBox', 'sturdy'],
@@ -78,7 +83,7 @@ describe('おもちゃの国（M31）', () => {
     const bear = 'tsugihagi-toyland'
     const all = [...roster, ...training.map(monster)]
     expect(toyland.stages.flatMap((s, i) => (s.monsterIds.includes(bear) ? [i + 1] : []))).toEqual([
-      7,
+      9,
     ])
     expect(all.filter((m) => m.charge).map((m) => m.id)).toEqual([bear, toyland.bossId])
     expect(all.filter((m) => m.sweep).map((m) => m.id)).toEqual([toyland.bossId])

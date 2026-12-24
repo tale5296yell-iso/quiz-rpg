@@ -1875,7 +1875,7 @@
     },
     "sheet-skytemple": {
       "kind": "sheet",
-      "aspect": 2.0443
+      "aspect": 2.0339
     },
     "ice-field-1": {
       "kind": "field",
@@ -1932,7 +1932,7 @@
     },
     "sheet-ice": {
       "kind": "sheet",
-      "aspect": 2.0236
+      "aspect": 2.0339
     },
     "darkforest-field-1": {
       "kind": "field",
@@ -1987,9 +1987,13 @@
       "aspect": 0.5596,
       "focusY": 0.4
     },
+    "sheet-castle": {
+      "kind": "sheet",
+      "aspect": 2.0339
+    },
     "sheet-darkforest": {
       "kind": "sheet",
-      "aspect": 2.0725
+      "aspect": 2.0339
     },
     "observatory-field-5": {
       "kind": "field",

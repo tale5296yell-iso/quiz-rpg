@@ -654,26 +654,39 @@
   -webkit-mask-image: linear-gradient(to top, transparent 0, #000 var(--fade));
   mask-image: linear-gradient(to top, transparent 0, #000 var(--fade));
 }
-/* 天文台と図書館の境だけ、雲の中で道が二股に透けないよう絵のぼかし幅を狭める。
+/* 雲の中で道が二股に透けないよう、境目ごとに絵のぼかし幅を狭める。
    飛び石はぼかしの外で重ねる。地図をつなぐ演出も同じタイルを使う。 */
-.map-tile-library {
+.map-tile-library,
+.map-tile-sky {
   background: transparent;
 }
-.map-tile-library img {
+.map-tile-library {
+  --pass: url("./library-pass.svg?inline");
+  --start: 0.4;
+  --end: 0.65;
+}
+.map-tile-sky {
+  --pass: url("./sky-pass.svg?inline");
+  --start: 0.11;
+  --end: 0.27;
+}
+.map-tile-library img,
+.map-tile-sky img {
   --edge: linear-gradient(
     to top,
-    transparent calc(var(--fade) * 0.4),
-    #000 calc(var(--fade) * 0.65)
+    transparent calc(var(--fade) * var(--start)),
+    #000 calc(var(--fade) * var(--end))
   );
   -webkit-mask-image: var(--edge);
   mask-image: var(--edge);
 }
-.map-tile-library::after {
+.map-tile-library::after,
+.map-tile-sky::after {
   content: "";
   position: absolute;
   inset: auto 0 0;
   height: var(--fade);
-  background: url("./library-pass.svg?inline") center / 100% 100% no-repeat;
+  background: var(--pass) center / 100% 100% no-repeat;
   pointer-events: none;
 }
 /* たどった道（金の点線） */
@@ -1075,13 +1088,11 @@
 
 /* 雪山の村（M24。1200×593：上 220（雪の結晶と角の枝・赤い実の下）・左右 80（木の棒）・下 173（角の手袋の上）。中の地は x 70〜1130・y 75〜545。
    上のまん中の雪の結晶は y 105 まで、下の角の手袋と雪は x 250 まであるので、ボタンを内へ寄せる） */
-.sheetm.win.at-ice.sheetm-has-art,
 .sheetm.win.at-snow.sheetm-has-art {
   border-image-slice: 37.1% 6.67% 29.17% 6.67% fill;
   border-image-width: 18.33cqw 6.67cqw 14.42cqw;
   padding: calc(8.8cqw + 6px) calc(6.5cqw + 8px) calc(4.5cqw + 8px);
 }
-.sheetm.win.at-ice.sheetm-has-art .sheetm-btns,
 .sheetm.win.at-snow.sheetm-has-art .sheetm-btns {
   margin: 0 calc(12cqw - 8px);
 }
@@ -1099,13 +1110,11 @@
 
 /* からくり工場（M26。1200×579：上 165（角の歯車の下）・左右 60（真ちゅうの管）・下 120（角のスパナの上）。
    上のまん中の歯車は y 55 まで、横の歯車は x 100・y 280 まで、下の角のスパナは x 145 まであるので、字とボタンを内へ寄せる） */
-.sheetm.win.at-darkforest.sheetm-has-art,
 .sheetm.win.at-factory.sheetm-has-art {
   border-image-slice: 28.5% 5% 20.7% 5% fill;
   border-image-width: 13.75cqw 5cqw 10cqw;
   padding: calc(6.5cqw + 6px) calc(9cqw + 8px) calc(4.5cqw + 8px);
 }
-.sheetm.win.at-darkforest.sheetm-has-art .sheetm-btns,
 .sheetm.win.at-factory.sheetm-has-art .sheetm-btns {
   margin: 0 calc(12.5cqw - 8px);
 }
@@ -1113,7 +1122,6 @@
 /* 星の天文台（M27。1200×598：上 165（真ん中の星と角の三日月の下）・左右 60（木の棒）・下 153（角の望遠鏡と地球儀の上）。
    中の地は x 55〜1145・y 65〜545。角の三日月は x 125・y 160 まで、下の角の望遠鏡・地球儀は端から x 150 までなので、字とボタンを内へ寄せる。
    木の地の窓なので、字の色は温かい白と金に（夜の色の窓の青白い字のままだと浮く） */
-.sheetm.win.at-castle.sheetm-has-art,
 .sheetm.win.at-observatory.sheetm-has-art {
   --at-title: #fff3d6;
   --at-accent: #ffd27a;
@@ -1121,7 +1129,6 @@
   border-image-width: 13.75cqw 5cqw 12.75cqw;
   padding: calc(6.7cqw + 6px) calc(9cqw + 8px) calc(4.5cqw + 8px);
 }
-.sheetm.win.at-castle.sheetm-has-art .sheetm-btns,
 .sheetm.win.at-observatory.sheetm-has-art .sheetm-btns {
   margin: 0 calc(13cqw - 8px);
 }
@@ -1151,8 +1158,17 @@
   margin: 0 calc(9cqw - 8px);
 }
 
-/* 海の底の神殿。上の真珠と四隅のサンゴを残し、石の部分を伸ばす */
-.sheetm.win.at-skytemple.sheetm-has-art,
+/* 第13〜16章。中央の地だけを伸ばし、上の紋章と四隅を保つ。 */
+.sheetm.win:is(.at-skytemple, .at-ice, .at-darkforest, .at-castle).sheetm-has-art {
+  border-image-slice: 26% 16% 25% fill;
+  border-image-width: 12.6cqw 16cqw 12.2cqw;
+  padding: calc(7cqw + 8px) calc(6cqw + 8px) calc(4cqw + 8px);
+}
+.sheetm.win:is(.at-skytemple, .at-ice, .at-darkforest, .at-castle).sheetm-has-art .sheetm-btns {
+  margin: 0 calc(10cqw - 8px);
+}
+
+/* おもちゃの国 */
 .sheetm.win.at-toyland.sheetm-has-art {
   --at-title: #fff4dc;
   --at-accent: #ffda74;
@@ -1160,10 +1176,10 @@
   border-image-width: 10.8cqw 16cqw 10.3cqw;
   padding: calc(6cqw + 8px) calc(6cqw + 8px) calc(3cqw + 8px);
 }
-.sheetm.win.at-skytemple.sheetm-has-art .sheetm-btns,
 .sheetm.win.at-toyland.sheetm-has-art .sheetm-btns {
   margin: 0 calc(10cqw - 8px);
 }
+/* 海の底の神殿。上の真珠と四隅のサンゴを残し、石の部分を伸ばす */
 .sheetm.win.at-seatemple.sheetm-has-art {
   --at-title: #f0fffa;
   --at-accent: #8deee5;

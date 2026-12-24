@@ -732,7 +732,6 @@
   padding: 30px 26px 22px;
 }
 /* 雪山の村（窓の絵 1200×593：上 220・左右 80・下 173）。字の色は map.css の at-snow と同じ */
-.fw-stage-card.fw-card-art.at-ice,
 .fw-stage-card.fw-card-art.at-snow {
   --at-title: #f4fbff;
   --at-accent: #c4e8ff;
@@ -751,7 +750,6 @@
   padding: 24px 26px 20px;
 }
 /* からくり工場（窓の絵 1200×579：上 165・左右 60・下 120）。字の色は map.css の at-factory と同じ */
-.fw-stage-card.fw-card-art.at-darkforest,
 .fw-stage-card.fw-card-art.at-factory {
   --at-title: #ffe8cc;
   --at-accent: #ffb46a;
@@ -761,7 +759,6 @@
   padding: 22px 28px 20px;
 }
 /* 星の天文台（窓の絵 1200×598：上 165・左右 60・下 153）。字の色は map.css の at-observatory の窓の絵と同じ */
-.fw-stage-card.fw-card-art.at-castle,
 .fw-stage-card.fw-card-art.at-observatory {
   --at-title: #fff3d6;
   --at-accent: #ffd27a;
@@ -788,7 +785,21 @@
   border-image-width: 34px 11px 27px;
   padding: 22px 40px 16px;
 }
-.fw-stage-card.fw-card-art.at-skytemple,
+/* 第13〜16章。ステージ一覧と同じ位置で切り、札の幅 280px に合わせる。 */
+.fw-stage-card.fw-card-art:is(.at-skytemple, .at-ice, .at-darkforest, .at-castle) {
+  min-height: 112px;
+  border-image-slice: 26% 16% 25% fill;
+  border-image-width: 35px 45px 34px;
+  padding: 23px 43px 16px;
+}
+.fw-stage-card.fw-card-art.at-ice {
+  --at-title: #f4fdff;
+  --at-accent: #bff0ff;
+}
+.fw-stage-card.fw-card-art.at-darkforest {
+  --at-title: #eaf6e0;
+  --at-accent: #b8f0a0;
+}
 .fw-stage-card.fw-card-art.at-toyland {
   --at-title: #fff4dc;
   --at-accent: #ffda74;

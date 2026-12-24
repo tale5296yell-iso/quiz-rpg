@@ -148,7 +148,6 @@
   /* 見出しは上のオレンジ（y 130 まで）の下に。一言は下の角の果物（左右の端から 22% まで）に届かないよう、内へ寄せる */
   padding: calc(10.5cqw + 2px) calc(20cqw) calc(4.5cqw + 4px);
 }
-.stage-head.sheetm.win.at-ice.sheetm-has-art,
 .stage-head.sheetm.win.at-snow.sheetm-has-art {
   /* 見出しは上の雪の結晶（y 105 まで）の下に。一言は下の角の手袋と雪（左右の端から 21% まで）に届かないよう、内へ寄せる */
   padding: calc(8.8cqw + 2px) calc(20cqw) calc(4.5cqw + 4px);
@@ -157,12 +156,10 @@
   /* 見出しは上の鈴（y 90 まで）の下に。一言は下の角の太鼓とうちわ（左右の端から 17% まで）に届かないよう、内へ寄せる */
   padding: calc(7.5cqw + 2px) calc(17.5cqw) calc(4.5cqw + 4px);
 }
-.stage-head.sheetm.win.at-darkforest.sheetm-has-art,
 .stage-head.sheetm.win.at-factory.sheetm-has-art {
   /* 見出しは上の歯車（y 55 まで）の下に。一言は横の歯車（左右の端から 8% まで）と下の角のスパナ（12% まで）に届かないよう、内へ寄せる */
   padding: calc(6.5cqw + 2px) calc(13cqw) calc(4.5cqw + 4px);
 }
-.stage-head.sheetm.win.at-castle.sheetm-has-art,
 .stage-head.sheetm.win.at-observatory.sheetm-has-art {
   /* 見出しは上の星（y 80 まで）の下に。一言は下の角の望遠鏡と地球儀（左右の端から 12.5% まで）に届かないよう、内へ寄せる */
   padding: calc(6.7cqw + 2px) calc(13cqw) calc(4.5cqw + 4px);
@@ -175,7 +172,9 @@
   /* 上中央の炎（y 70）を避け、下の岩（端から x 163）の内側に一言を置く */
   padding: calc(6cqw + 4px) 14cqw calc(3cqw + 4px);
 }
-.stage-head.sheetm.win.at-skytemple.sheetm-has-art,
+.stage-head.sheetm.win:is(.at-skytemple, .at-ice, .at-darkforest, .at-castle).sheetm-has-art {
+  padding: calc(7cqw + 4px) 16cqw calc(4cqw + 4px);
+}
 .stage-head.sheetm.win.at-toyland.sheetm-has-art {
   padding: calc(6cqw + 4px) 16cqw calc(4cqw + 4px);
 }

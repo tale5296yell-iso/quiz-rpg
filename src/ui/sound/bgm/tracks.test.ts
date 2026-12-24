@@ -3,7 +3,16 @@
 import { describe, expect, it } from 'vitest'
 import { DRUMS, INSTRUMENTS } from './instruments.ts'
 import { parsePart } from './score.ts'
-import { AREA_TRACKS, loopSeconds, NEXT_TRACKS, TRACK_IDS, TRACKS, totalSeconds } from './tracks.ts'
+import {
+  AREA_TRACKS,
+  loopSeconds,
+  NEXT_TRACKS,
+  RECORDING_IDS,
+  SCORE_IDS,
+  TRACK_IDS,
+  TRACKS,
+  totalSeconds,
+} from './tracks.ts'
 
 /** 1周の長さの範囲（秒）。上限はメモリのため（モノラル 22kHz で 1曲 約4.8MB まで。D1。いちばん長いのは、ゆっくりした家の曲） */
 const MIN_LOOP_SECONDS = 10
@@ -15,7 +24,7 @@ const MAX_ONCE_SECONDS = 8
 const LOWEST = 24
 const HIGHEST = 96
 
-describe.each(TRACK_IDS)('曲 %s', (id) => {
+describe.each(SCORE_IDS)('曲 %s', (id) => {
   const track = TRACKS[id]
 
   it('くり返す部分の長さと、前奏を合わせた長さが範囲の中', () => {
@@ -83,6 +92,16 @@ describe('楽器とつながり', () => {
     expect(NEXT_TRACKS.map).toContain('toyland')
     expect(loopSeconds(TRACKS.toyland)).toBeLessThanOrEqual(40)
     expect(NEXT_TRACKS.toyland).toEqual(['battle', 'boss'])
+  })
+
+  it('各エリアの曲は専用。録音は地図でまとめて読まない', () => {
+    const ids = Object.values(AREA_TRACKS)
+    expect(new Set(ids).size).toBe(ids.length)
+    for (const id of RECORDING_IDS) {
+      expect(AREA_TRACKS[id]).toBe(id)
+      expect(NEXT_TRACKS.map).not.toContain(id)
+      expect(NEXT_TRACKS[id]).toEqual(['battle', 'boss'])
+    }
   })
 
   it('楽器の数値が正しい範囲', () => {

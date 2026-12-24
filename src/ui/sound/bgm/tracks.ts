@@ -1,12 +1,12 @@
 // BGM の曲（M11 の D2・D4）。純粋なデータ。
-// 曲はこのリポジトリで新しく書いた（既存の作品の旋律・進行・伴奏の型を写していない）。
+// 第13〜16章の道中は専用の録音。以下の楽譜はこのリポジトリで新しく書いた。
 // 雰囲気は王道のファンタジー RPG（ユーザーの指示）：旅立ちのファンファーレのタイトル、行進の地図、はずむ森（道中）、
 // 速い刻みの戦闘、激しいボス、達成感のクリア。すべて 4/4 拍子。
 
 import type { InstrumentId } from './instruments.ts'
 import { chordPart, joinParts, stretch, thirdBelow, transpose } from './score.ts'
 
-export const TRACK_IDS = [
+export const SCORE_IDS = [
   'title',
   'map',
   'forest',
@@ -29,6 +29,10 @@ export const TRACK_IDS = [
   'meet',
   'bond',
 ] as const
+export type ScoreId = (typeof SCORE_IDS)[number]
+export const RECORDING_IDS = ['skytemple', 'ice', 'darkforest', 'castle'] as const
+export type RecordingId = (typeof RECORDING_IDS)[number]
+export const TRACK_IDS = [...SCORE_IDS, ...RECORDING_IDS] as const
 export type TrackId = (typeof TRACK_IDS)[number]
 
 export type PartDef = {
@@ -1236,7 +1240,7 @@ function repeatBar(bar: string, bars: number): string {
   return Array.from({ length: bars }, () => bar).join(' | ')
 }
 
-export const TRACKS: Readonly<Record<TrackId, TrackDef>> = {
+export const TRACKS: Readonly<Record<ScoreId, TrackDef>> = {
   title: TITLE,
   map: MAP,
   forest: FOREST,
@@ -1274,17 +1278,16 @@ export const AREA_TRACKS: Readonly<Record<string, TrackId>> = {
   volcano: 'volcano',
   seatemple: 'seatemple',
   toyland: 'toyland',
-  // 後半の道中と一覧は、同じ雰囲気の章の曲を共用する。
-  skytemple: 'observatory',
-  ice: 'snow',
-  darkforest: 'library',
-  castle: 'observatory',
+  skytemple: 'skytemple',
+  ice: 'ice',
+  darkforest: 'darkforest',
+  castle: 'castle',
 }
 
 /** 次に要りそうな曲（先に書き出しておく。D1）。エリアに入ると 3 秒で戦闘の曲に変わるので、地図で両方を作っておく */
-export const NEXT_TRACKS: Readonly<Record<TrackId, readonly TrackId[]>> = {
+export const NEXT_TRACKS: Readonly<Record<TrackId, readonly ScoreId[]>> = {
   title: ['map'],
-  // 地図からはどのエリアにも入れるので、各エリアの曲を先に作る（M16 の計画レビュー）
+  // 地図で楽譜の曲を先に作る。録音は通信・メモリを節約するため選んだエリアだけを読む。
   map: [
     'forest',
     'cave',
@@ -1312,6 +1315,10 @@ export const NEXT_TRACKS: Readonly<Record<TrackId, readonly TrackId[]>> = {
   volcano: ['battle', 'boss'],
   seatemple: ['battle', 'boss'],
   toyland: ['battle', 'boss'],
+  skytemple: ['battle', 'boss'],
+  ice: ['battle', 'boss'],
+  darkforest: ['battle', 'boss'],
+  castle: ['battle', 'boss'],
   // ステージクリアの短い曲も、戦いの間に作っておく（画面が出たときに頭から鳴らすため）
   battle: ['boss', 'stageClear'],
   boss: ['clear'],

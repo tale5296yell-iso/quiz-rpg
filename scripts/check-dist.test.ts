@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { matchesGlob, resolve } from 'node:path'
 import { assert, describe, expect, it } from 'vitest'
 import { talkPictures } from '../src/story/pictureGroups.ts'
+import { RECORDING_IDS } from '../src/ui/sound/bgm/tracks.ts'
 import { webpSize } from './lib/art-image.ts'
 import {
   ASPECT_TOLERANCE,
@@ -34,10 +35,15 @@ import {
 import {
   AREA_BACKDROPS_CACHE,
   AREA_BACKDROPS_MAX_ENTRIES,
+  AREA_BGM_CACHE,
+  AREA_BGM_MAX_ENTRIES,
   AREA_MONSTERS_CACHE,
   AREA_MONSTERS_MAX_ENTRIES,
   DEFERRED_BACKDROP_AREA_IDS,
   DEFERRED_BACKDROP_URL,
+  DEFERRED_BGM_BASENAMES,
+  DEFERRED_BGM_GLOBS,
+  DEFERRED_BGM_URL,
   DEFERRED_MONSTER_BASENAMES,
   DEFERRED_MONSTER_GLOBS,
   DEFERRED_MONSTER_URL,
@@ -755,5 +761,50 @@ describe('章ごとに保存する物語の挿絵', () => {
       expect(DEFERRED_STORY_URL?.test(`/${path}`)).toBe(false)
       expect(DEFERRED_STORY_GLOBS.some((glob) => matchesGlob(path, glob))).toBe(false)
     }
+  })
+})
+
+describe('エリア別に保存する第13〜16章の道中曲', () => {
+  const served = [
+    'pwa-192.png',
+    'pwa-512.png',
+    'maskable-512.png',
+    'apple-touch-icon.png',
+    'assets/steps-AbCdEfGh.mp3',
+    'assets/ice-AbCdEfGh.webp',
+    'assets/castle-bell-AbCdEfGh.mp3',
+  ]
+  const deferred = DEFERRED_BGM_BASENAMES.map((area) => `assets/${area}-Ab_d-fGh.mp3`)
+  const precache = served.map((url) => `{url:"${url}"}`).join(',')
+  const route = `s.registerRoute(${DEFERRED_BGM_URL},new s.CacheFirst({cacheName:"${AREA_BGM_CACHE}",plugins:[new s.ExpirationPlugin({maxEntries:${AREA_BGM_MAX_ENTRIES}})]}),"GET")`
+  const input = {
+    swContent: `precacheAndRoute([${precache}]);${route}`,
+    hasManifest: true,
+    allFiles: [...served, ...deferred],
+    areaBgm: DEFERRED_BGM_BASENAMES,
+    bytes: Object.fromEntries(deferred.map((file) => [file, 200_000])),
+  }
+
+  it('4曲のみ初回保存から外し、効果音と同名の絵は初回保存のままにする', () => {
+    expect(new Set(DEFERRED_BGM_BASENAMES)).toEqual(new Set(RECORDING_IDS))
+    for (const file of input.allFiles) {
+      expect(DEFERRED_BGM_GLOBS.some((glob) => matchesGlob(file, glob))).toBe(
+        deferred.includes(file),
+      )
+    }
+    const report = checkPwa(input)
+    expect(report.errors).toEqual([])
+    expect(report.notes.join('\n')).toContain('道中曲 4 曲、合計 800kB')
+    expect(report.notes.join('\n')).toContain('先に保存する量 0kB')
+  })
+
+  it('曲の欠落、初回保存への混入、取得時に保存する決まりの漏れを検出する', () => {
+    const missing = checkPwa({ ...input, allFiles: [...served, ...deferred.slice(1)] })
+    expect(missing.errors.join('\n')).toContain('道中曲 skytemple が dist に 0 件')
+    const early = checkPwa({ ...input, swContent: `${input.swContent};{url:"${deferred[0]}"}` })
+    expect(early.errors.join('\n')).toContain('が先に保存の一覧に入っています')
+    expect(checkPwa({ ...input, swContent: precache }).errors.join('\n')).toContain(
+      'area-bgm）がありません',
+    )
   })
 })

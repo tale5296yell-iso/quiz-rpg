@@ -98,6 +98,10 @@ export default function DebugPanel({ state, dispatch, play, story, talking }: De
   // 進行中のステージのエリア。なければ、ステージを選ぶ画面で開いているエリア（ボスの まえへ で鍵を外す）
   const areaId = save?.run?.areaId ?? (state.route === 'stages' ? state.stageAreaId : null) ?? null
   const area = areaId === null || ctx === null ? undefined : ctx.index.areaById.get(areaId)
+  const trackName = (id: TrackId) => {
+    const field = ctx?.index.areaById.get(id)
+    return field === undefined ? id : toPlainText(field.name)
+  }
   const log = save === null ? undefined : state.playtestLog.players[save.id]
   const inRun = save !== null && ctx !== null && save.run !== null && !talking
   /** 次へ進むと、道中の会話が出る */
@@ -571,7 +575,9 @@ export default function DebugPanel({ state, dispatch, play, story, talking }: De
             </button>
           </div>
           <div>
-            <div className="mb-1">BGM を きく（いま：{listening ?? 'ばめんの きょく'}）</div>
+            <div className="mb-1">
+              BGM を きく（いま：{listening === null ? 'ばめんの きょく' : trackName(listening)}）
+            </div>
             <div className="grid grid-cols-3 gap-1">
               {TRACK_IDS.map((id) => (
                 <button
@@ -583,7 +589,7 @@ export default function DebugPanel({ state, dispatch, play, story, talking }: De
                     setBgmOverride(id)
                   }}
                 >
-                  {id}
+                  {trackName(id)}
                 </button>
               ))}
               <button

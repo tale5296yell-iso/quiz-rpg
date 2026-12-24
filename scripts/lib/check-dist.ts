@@ -14,7 +14,9 @@ import {
 } from './art-limits.ts'
 import {
   AREA_BACKDROPS_CACHE,
+  AREA_BGM_CACHE,
   AREA_MONSTERS_CACHE,
+  assetPathMatcher,
   deferredBackdropArea,
   isPrecacheExempt,
   isPwaIcon,
@@ -22,7 +24,6 @@ import {
   PWA_ICONS,
   PWA_MANIFEST_FILE,
   PWA_SW_FILE,
-  picturePathMatcher,
   STORY_PICTURES_CACHE,
 } from './pwa-files.ts'
 
@@ -184,6 +185,8 @@ export type PwaInput = {
   }
   /** 章ごとに読む挿絵のファイル名（ハッシュの前）。本番の検査では必ず指定する。 */
   readonly storyPictures?: readonly string[]
+  /** エリア別に読む道中曲のファイル名（ハッシュの前）。 */
+  readonly areaBgm?: readonly string[]
 }
 
 /**
@@ -223,8 +226,8 @@ export function precacheUrls(swContent: string): string[] {
   )
 }
 
-/** 初回保存から外す絵の一覧と、実際の出力・取得時の保存先を照合する。出力パスから元の名前を引けるようにする。 */
-function checkDeferredPictures(
+/** 初回保存から外す素材の一覧と、実際の出力・取得時の保存先を照合する。出力パスから元の名前を引けるようにする。 */
+function checkDeferredAssets(
   allFiles: readonly string[],
   sw: string,
   cached: ReadonlySet<string>,
@@ -232,10 +235,11 @@ function checkDeferredPictures(
   cacheName: string,
   label: string,
   errors: string[],
+  extension: 'webp' | 'mp3' = 'webp',
 ): ReadonlyMap<string, string> {
   const files = new Map<string, string>()
   if (basenames === undefined) return files
-  const match = picturePathMatcher(basenames)
+  const match = assetPathMatcher(basenames, extension)
   const route = cacheFirstRoute(sw, cacheName)
   if (basenames.length > 0 && route === null)
     errors.push(
@@ -261,7 +265,7 @@ function checkDeferredPictures(
     if (routed === false)
       errors.push(`${file} が runtimeCaching の ${cacheName} の決まりに当たりません`)
   }
-  // ハッシュの形式が変わって対象が漏れたり、別の絵と同名になったりしても検出する。
+  // ハッシュの形式が変わって対象が漏れたり、別の素材と同名になったりしても検出する。
   for (const base of basenames) {
     const count = counts.get(base) ?? 0
     if (count !== 1)
@@ -311,7 +315,7 @@ export function checkPwa(input: PwaInput): DistReport {
       errors.push(`${file} が runtimeCaching の ${AREA_BACKDROPS_CACHE} の決まりに当たりません`)
   }
   const monsters = input.monsters
-  const deferredMonsters = checkDeferredPictures(
+  const deferredMonsters = checkDeferredAssets(
     input.allFiles,
     input.swContent,
     cached,
@@ -320,7 +324,7 @@ export function checkPwa(input: PwaInput): DistReport {
     'モンスターの絵',
     errors,
   )
-  const deferredStory = checkDeferredPictures(
+  const deferredStory = checkDeferredAssets(
     input.allFiles,
     input.swContent,
     cached,
@@ -329,12 +333,23 @@ export function checkPwa(input: PwaInput): DistReport {
     '物語の挿絵',
     errors,
   )
+  const deferredBgm = checkDeferredAssets(
+    input.allFiles,
+    input.swContent,
+    cached,
+    input.areaBgm,
+    AREA_BGM_CACHE,
+    '道中曲',
+    errors,
+    'mp3',
+  )
   const missing = input.allFiles.filter(
     (f) =>
       !isPrecacheExempt(f) &&
       deferredBackdropArea(f) === null &&
       !deferredMonsters.has(f) &&
       !deferredStory.has(f) &&
+      !deferredBgm.has(f) &&
       !cached.has(f),
   )
   for (const file of missing.slice(0, 10))
@@ -372,6 +387,12 @@ export function checkPwa(input: PwaInput): DistReport {
     notes.push(
       `PWA：先に保存しないエリアの背景 ${deferred.length} 個、合計 ${Math.round(deferredTotal / 1000)}kB`,
     )
+    if (input.areaBgm !== undefined) {
+      const total = [...deferredBgm.keys()].reduce((sum, file) => sum + (bytes[file] ?? 0), 0)
+      notes.push(
+        `PWA：先に保存しない道中曲 ${deferredBgm.size} 曲、合計 ${Math.round(total / 1000)}kB`,
+      )
+    }
     if (input.storyPictures !== undefined) {
       const total = [...deferredStory.keys()].reduce((sum, file) => sum + (bytes[file] ?? 0), 0)
       notes.push(

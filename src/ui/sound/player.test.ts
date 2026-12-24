@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 
 afterEach(() => {
   vi.unstubAllGlobals()
+  vi.doUnmock('./bgm/render.ts')
   vi.resetModules()
 })
 
@@ -68,5 +69,108 @@ describe('音楽の開始', () => {
     player.unlockAudio()
     expect(created).toHaveBeenCalledTimes(2)
     expect(resume).toHaveBeenCalledTimes(1)
+  })
+})
+
+// 音源そのものは作らず、読込完了と画面の切替順を変えて再生先を調べる。
+function recordedBrowser() {
+  vi.doMock('./bgm/render.ts', () => ({ renderTrack: async () => null }))
+  const page = { visibilityState: 'visible' }
+  const start = vi.fn()
+  const decode = vi.fn(async () => ({ duration: 30 }))
+  const fetchAudio = vi.fn(async () => new Response(new ArrayBuffer(1)))
+  const source = () => ({ start, connect: vi.fn(), stop: vi.fn(), disconnect: vi.fn() })
+  const createBufferSource = vi.fn(source)
+  class Gain {
+    gain = {
+      value: 1,
+      setValueAtTime: vi.fn(),
+      linearRampToValueAtTime: vi.fn(),
+      cancelScheduledValues: vi.fn(),
+    }
+    connect = vi.fn()
+  }
+  class Context {
+    state = 'running'
+    currentTime = 0
+    createGain = () => new Gain()
+    createBufferSource = createBufferSource
+    decodeAudioData = decode
+    suspend = async () => {}
+  }
+  vi.stubGlobal('window', { AudioContext: Context })
+  vi.stubGlobal('GainNode', Gain)
+  vi.stubGlobal('document', page)
+  vi.stubGlobal('fetch', fetchAudio)
+  return { page, fetchAudio, start, decode, createBufferSource }
+}
+
+describe('後半の道中の録音', () => {
+  it('オンのときだけ選んだ1曲を読み、復帰後も同じ音をくり返す', async () => {
+    const { page, fetchAudio, start, createBufferSource } = recordedBrowser()
+    const player = await import('./player.ts')
+    player.setBgm({ id: 'skytemple', delayMs: 0 })
+    expect(fetchAudio).not.toHaveBeenCalled()
+    player.setBgmEnabled(true)
+    player.setBgm({ id: 'skytemple', delayMs: 0 })
+    await vi.waitFor(() => expect(player.currentBgmId()).toBe('skytemple'))
+    expect(createBufferSource.mock.results[0]?.value).toMatchObject({
+      loop: true,
+      loopStart: 0,
+      loopEnd: 30,
+    })
+    page.visibilityState = 'hidden'
+    player.setPageHidden(true)
+    expect(player.currentBgmId()).toBeNull()
+    page.visibilityState = 'visible'
+    player.setPageHidden(false)
+    expect(player.currentBgmId()).toBe('skytemple')
+    expect(start).toHaveBeenCalledTimes(2)
+    expect(fetchAudio).toHaveBeenCalledTimes(1)
+    expect(fetchAudio).toHaveBeenCalledWith(
+      expect.stringContaining('skytemple.mp3'),
+      expect.anything(),
+    )
+  })
+
+  it('遅れた前のエリアの曲を再生せず、今の曲のキャッシュも消さない', async () => {
+    const { decode, start, fetchAudio } = recordedBrowser()
+    const player = await import('./player.ts')
+    let finish: () => void = () => {}
+    decode.mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          finish = () => resolve({ duration: 25 })
+        }),
+    )
+    player.setBgmEnabled(true)
+    player.setBgmOverride('ice')
+    await vi.waitFor(() => expect(decode).toHaveBeenCalledOnce())
+    player.setBgmOverride('castle')
+    await vi.waitFor(() => expect(player.currentBgmId()).toBe('castle'))
+    finish()
+    await Promise.resolve()
+    expect(start).toHaveBeenCalledOnce()
+    player.setBgmOverride(null)
+    player.setBgmOverride('castle')
+    expect(player.currentBgmId()).toBe('castle')
+    expect(fetchAudio).toHaveBeenCalledTimes(2)
+  })
+
+  it('取得中にオフなら鳴らさず、通信が戻ると同じエリアの曲を選び直せる', async () => {
+    const { start, fetchAudio } = recordedBrowser()
+    const player = await import('./player.ts')
+    player.setBgmEnabled(true)
+    player.setSceneBgm('darkforest')
+    player.setBgmEnabled(false)
+    fetchAudio.mockResolvedValueOnce(new Response(null, { status: 503 }))
+    player.setBgmEnabled(true)
+    await new Promise((resolve) => setTimeout(resolve, 0))
+    expect(start).not.toHaveBeenCalled()
+    player.setSceneBgm(null)
+    player.setSceneBgm('darkforest')
+    await vi.waitFor(() => expect(player.currentBgmId()).toBe('darkforest'))
+    expect(start).toHaveBeenCalledOnce()
+    expect(fetchAudio).toHaveBeenCalledTimes(3)
   })
 })

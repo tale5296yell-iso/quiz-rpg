@@ -6,10 +6,14 @@ import { VitePWA } from 'vite-plugin-pwa'
 import {
   AREA_BACKDROPS_CACHE,
   AREA_BACKDROPS_MAX_ENTRIES,
+  AREA_BGM_CACHE,
+  AREA_BGM_MAX_ENTRIES,
   AREA_MONSTERS_CACHE,
   AREA_MONSTERS_MAX_ENTRIES,
   DEFERRED_BACKDROP_GLOBS,
   DEFERRED_BACKDROP_URL,
+  DEFERRED_BGM_GLOBS,
+  DEFERRED_BGM_URL,
   DEFERRED_MONSTER_GLOBS,
   DEFERRED_MONSTER_URL,
   DEFERRED_STORY_GLOBS,
@@ -82,6 +86,7 @@ export default defineConfig(({ mode }) => ({
           '**/node_modules/**/*',
           ...DEFERRED_BACKDROP_GLOBS,
           ...DEFERRED_MONSTER_GLOBS,
+          ...DEFERRED_BGM_GLOBS,
           ...(withStory(mode) ? DEFERRED_STORY_GLOBS : []),
         ],
         // 種類ごとに2世代分まで残す。対象が空ならルートを作らない。
@@ -95,6 +100,11 @@ export default defineConfig(({ mode }) => ({
             urlPattern: DEFERRED_MONSTER_URL,
             cacheName: AREA_MONSTERS_CACHE,
             maxEntries: AREA_MONSTERS_MAX_ENTRIES,
+          },
+          {
+            urlPattern: DEFERRED_BGM_URL,
+            cacheName: AREA_BGM_CACHE,
+            maxEntries: AREA_BGM_MAX_ENTRIES,
           },
           {
             urlPattern: withStory(mode) ? DEFERRED_STORY_URL : null,

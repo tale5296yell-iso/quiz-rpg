@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { TAIL_SECONDS } from './instruments.ts'
 import { peakOf, rmsOf } from './loop.ts'
 import { BGM_SAMPLE_RATE, buildTable, reverb, synthesize } from './synth.ts'
-import { TRACK_IDS, TRACKS, type TrackDef, totalSeconds } from './tracks.ts'
+import { SCORE_IDS, TRACKS, type TrackDef, totalSeconds } from './tracks.ts'
 
 /** テスト用の短い曲（2小節） */
 const tiny: TrackDef = {
@@ -47,7 +47,7 @@ describe('synthesize', () => {
     expect(Array.from(synthesize(tiny).subarray(0, 2000))).toEqual(Array.from(a.subarray(0, 2000)))
   })
 
-  it.each(TRACK_IDS)('本番の曲 %s を作れて、聞こえる大きさがそろい、音が割れない', (id) => {
+  it.each(SCORE_IDS)('本番の曲 %s を作れて、聞こえる大きさがそろい、音が割れない', (id) => {
     const wave = synthesize(TRACKS[id])
     // 1回だけ鳴らす曲は、余韻を後ろに残す
     const tail = TRACKS[id].once === true ? Math.round(TAIL_SECONDS * BGM_SAMPLE_RATE) : 0

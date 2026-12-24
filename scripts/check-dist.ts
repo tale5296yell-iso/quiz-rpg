@@ -15,6 +15,7 @@ import {
 import { isDirectRun } from './lib/cli.ts'
 import { PATHS } from './lib/paths.ts'
 import {
+  DEFERRED_BGM_BASENAMES,
   DEFERRED_MONSTER_BASENAMES,
   DEFERRED_STORY_BASENAMES,
   deferredMonsterAreaOf,
@@ -83,6 +84,7 @@ function main(): number {
     ),
     monsters: { basenames: DEFERRED_MONSTER_BASENAMES, areaOf: deferredMonsterAreaOf },
     storyPictures: DEFERRED_STORY_BASENAMES,
+    areaBgm: DEFERRED_BGM_BASENAMES,
   }
   const fixtureMarkers = firstQuestionTexts(fixturesDir)
   if (fixtureMarkers.length === 0) {

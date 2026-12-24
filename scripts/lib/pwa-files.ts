@@ -52,8 +52,8 @@ export function isPwaIcon(relPath: string): boolean {
 
 /**
  * 先に保存しない、エリアの背景（M25 の D5。M24 の Q6 で いそが決めた：エリアの背景は、初めて入ったときに読む）。
- * 森（最初のエリア）より後のエリアの「戦闘・すみか・道1〜4」。窓の絵・地図・音・書体は先に保存。
- * モンスターの絵と後半の挿絵は、別の一覧を使う。
+ * 森（最初のエリア）より後のエリアの「戦闘・すみか・道1〜4」。窓の絵・地図・効果音・書体は先に保存。
+ * モンスターの絵と後半の挿絵・道中曲は、別の一覧を使う。
  * 決まりはエリアの ID で頭を固定する（`*-lair-*` のように書くと、物語の部屋の絵 story-lair-evening にも当たる。計画レビュー E2）。
  * 並びは「areas.json の最初のエリア以外の ID」と一致する（check-dist.test.ts が確かめる）。festival は M25 の PR A で足す
  */
@@ -167,25 +167,37 @@ const HASH = '[\\w-]{8}'
  * 外すファイルの名前の一覧から、dist からの相対パス（assets/eigon-blink-xxxxxxxx.webp）を見分ける関数を作る。
  * 当たれば、そのファイルの名前（ハッシュの前）。一覧が空なら、いつも null
  */
-export function picturePathMatcher(
+export function assetPathMatcher(
   basenames: readonly string[],
+  extension: 'webp' | 'mp3' = 'webp',
 ): (relPath: string) => string | null {
   if (basenames.length === 0) return () => null
-  const pattern = new RegExp(`^assets/(${basenames.map(escapeRegExp).join('|')})-${HASH}\\.webp$`)
+  const pattern = new RegExp(
+    `^assets/(${basenames.map(escapeRegExp).join('|')})-${HASH}\\.${extension}$`,
+  )
   return (relPath) => pattern.exec(relPath)?.[1] ?? null
 }
 
-/** 外す絵をファイル名で厳密に指定する。ハッシュ部分は glob でも8文字に限る。 */
-function deferredPicturesRule(basenames: readonly string[]) {
+/** 外す素材をファイル名で厳密に指定する。ハッシュ部分は glob でも8文字に限る。 */
+function deferredAssetsRule(basenames: readonly string[], extension: 'webp' | 'mp3' = 'webp') {
   const names = basenames.map(escapeRegExp).join('|')
   return {
-    url: names.length === 0 ? null : new RegExp(`/assets/(?:${names})-${HASH}\\.webp$`),
-    globs: basenames.map((base) => `assets/${base}-????????.webp`),
+    url: names.length === 0 ? null : new RegExp(`/assets/(?:${names})-${HASH}\\.${extension}$`),
+    globs: basenames.map((base) => `assets/${base}-????????.${extension}`),
   }
 }
 
-const matchDeferredMonster = picturePathMatcher(DEFERRED_MONSTER_BASENAMES)
-export const { url: DEFERRED_MONSTER_URL, globs: DEFERRED_MONSTER_GLOBS } = deferredPicturesRule(
+/** 後半の道中曲は、エリア別に取得時に保存する。効果音は初回保存のまま。 */
+export const DEFERRED_BGM_BASENAMES = ['skytemple', 'ice', 'darkforest', 'castle'] as const
+export const { url: DEFERRED_BGM_URL, globs: DEFERRED_BGM_GLOBS } = deferredAssetsRule(
+  DEFERRED_BGM_BASENAMES,
+  'mp3',
+)
+export const AREA_BGM_CACHE = 'area-bgm'
+export const AREA_BGM_MAX_ENTRIES = DEFERRED_BGM_BASENAMES.length * 2
+
+const matchDeferredMonster = assetPathMatcher(DEFERRED_MONSTER_BASENAMES)
+export const { url: DEFERRED_MONSTER_URL, globs: DEFERRED_MONSTER_GLOBS } = deferredAssetsRule(
   DEFERRED_MONSTER_BASENAMES,
 )
 
@@ -202,7 +214,7 @@ export const DEFERRED_STORY_BASENAMES: readonly string[] = [
   ),
 ]
 export const { url: DEFERRED_STORY_URL, globs: DEFERRED_STORY_GLOBS } =
-  deferredPicturesRule(DEFERRED_STORY_BASENAMES)
+  deferredAssetsRule(DEFERRED_STORY_BASENAMES)
 export const STORY_PICTURES_CACHE = 'story-pictures'
 export const STORY_PICTURES_MAX_ENTRIES = DEFERRED_STORY_BASENAMES.length * 2
 

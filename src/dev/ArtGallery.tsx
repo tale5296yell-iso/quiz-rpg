@@ -43,7 +43,7 @@ export default function ArtGallery({ ctx }: Props) {
         <div className="flex flex-wrap gap-2">
           {toggle('止める', still, setStill)}
           {toggle('座標を 重ねる', guides, setGuides)}
-          {toggle('負けを認めた顔', defeated, setDefeated)}
+          {import.meta.hot && toggle('負けを認めた顔', defeated, setDefeated)}
         </div>
 
         {ctx.content.monsters.map((monster) => {
@@ -61,7 +61,7 @@ export default function ArtGallery({ ctx }: Props) {
             monster.art.image === undefined ? undefined : catalog.monsters[monster.art.image]
           const defeatedUrl =
             defeated && set?.defeated === true && monster.art.image !== undefined
-              ? ART_URLS[artSetFiles(monster.art.image, set).defeated ?? '']
+              ? `${import.meta.env.BASE_URL}src/assets/art/${artSetFiles(monster.art.image, set).defeated}.webp`
               : undefined
           return (
             <section key={monster.id} className="overflow-hidden rounded-2xl bg-white">

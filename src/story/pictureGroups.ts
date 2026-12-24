@@ -1,5 +1,6 @@
 // 先読み対象を、物語で使うキーの順に並べる。配信ファイルの検査とも共有する。
 export const chapterPictures = {
+  darkforest: ['caneMarks', 'cane'],
   festival: ['festivalLantern', 'festivalTags'],
   factory: ['factoryPasting', 'factoryBox'],
   observatory: ['observatoryRoof', 'observatoryBox'],

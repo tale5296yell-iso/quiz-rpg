@@ -187,8 +187,15 @@ function deferredAssetsRule(basenames: readonly string[], extension: 'webp' | 'm
   }
 }
 
-/** 後半の道中曲は、エリア別に取得時に保存する。効果音は初回保存のまま。 */
-export const DEFERRED_BGM_BASENAMES = ['skytemple', 'ice', 'darkforest', 'castle'] as const
+/** タイトル・はじまりの森は初回保存。それ以外の道中曲は初めて聴くときに保存する。 */
+export const DEFERRED_BGM_BASENAMES = [
+  'cave',
+  'library',
+  'skytemple',
+  'ice',
+  'darkforest',
+  'castle',
+] as const
 export const { url: DEFERRED_BGM_URL, globs: DEFERRED_BGM_GLOBS } = deferredAssetsRule(
   DEFERRED_BGM_BASENAMES,
   'mp3',

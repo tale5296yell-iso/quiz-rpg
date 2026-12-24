@@ -152,8 +152,8 @@
 
 ## 5. BGM（`src/ui/sound/bgm/tracks.ts`）
 
-- エリアごとに専用の道中曲を1曲用意し、`AREA_TRACKS` と `NEXT_TRACKS` に登録する。第1〜12章の楽譜は `SCORE_IDS`・`TRACKS` と `NEXT_TRACKS.map` を使う。
-- 第13〜16章は Sound で制作した音源を使う。`src/assets/bgm/` の MP3 を `RECORDING_IDS` と `player.ts` に登録し、`scripts/lib/pwa-files.ts` の対象と照合する。地図で一括取得せず、初めて再生するときに曲ごとに保存する。
+- エリアごとに専用の道中曲を1曲用意し、`AREA_TRACKS` と `NEXT_TRACKS` に登録する。楽譜で鳴らす曲は `SCORE_IDS`・`TRACKS` と `NEXT_TRACKS.map` を使う。
+- メインテーマと第1・2・9・13〜16章の道中曲は Sound で制作した音源を使う。`src/assets/bgm/` の MP3 を `RECORDING_IDS` と `player.ts` に登録し、`scripts/lib/pwa-files.ts` の対象と照合する。メインテーマと第1章の曲は初回に保存する。ほかの録音は `LATER_RECORDING_IDS` に登録し、初めて再生するときに曲ごとに保存する。
 - くり返す部分は 40 秒以内（`tracks.test.ts`）。16小節なら 96bpm 以上
 - いそが `?debug` の「BGM を きく」で聞いて OK を出す
 

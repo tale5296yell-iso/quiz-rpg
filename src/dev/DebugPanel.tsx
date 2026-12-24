@@ -99,6 +99,7 @@ export default function DebugPanel({ state, dispatch, play, story, talking }: De
   const areaId = save?.run?.areaId ?? (state.route === 'stages' ? state.stageAreaId : null) ?? null
   const area = areaId === null || ctx === null ? undefined : ctx.index.areaById.get(areaId)
   const trackName = (id: TrackId) => {
+    if (id === 'title') return 'メインテーマ'
     const field = ctx?.index.areaById.get(id)
     return field === undefined ? id : toPlainText(field.name)
   }

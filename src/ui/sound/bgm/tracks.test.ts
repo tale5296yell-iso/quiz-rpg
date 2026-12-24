@@ -4,10 +4,10 @@ import { describe, expect, it } from 'vitest'
 import { DRUMS, INSTRUMENTS } from './instruments.ts'
 import { parsePart } from './score.ts'
 import {
+  AREA_RECORDING_IDS,
   AREA_TRACKS,
   loopSeconds,
   NEXT_TRACKS,
-  RECORDING_IDS,
   SCORE_IDS,
   TRACK_IDS,
   TRACKS,
@@ -97,7 +97,7 @@ describe('楽器とつながり', () => {
   it('各エリアの曲は専用。録音は地図でまとめて読まない', () => {
     const ids = Object.values(AREA_TRACKS)
     expect(new Set(ids).size).toBe(ids.length)
-    for (const id of RECORDING_IDS) {
+    for (const id of AREA_RECORDING_IDS) {
       expect(AREA_TRACKS[id]).toBe(id)
       expect(NEXT_TRACKS.map).not.toContain(id)
       expect(NEXT_TRACKS[id]).toEqual(['battle', 'boss'])
@@ -117,6 +117,10 @@ describe('楽器とつながり', () => {
 
   it('エリアの曲と、先に書き出す曲が、ある曲を指す', () => {
     for (const id of Object.values(AREA_TRACKS)) expect(TRACK_IDS).toContain(id)
-    for (const next of Object.values(NEXT_TRACKS).flat()) expect(TRACK_IDS).toContain(next)
+    expect(new Set(TRACK_IDS).size).toBe(TRACK_IDS.length)
+    expect(TRACK_IDS[0]).toBe('title')
+    expect(SCORE_IDS).toContain('observatory')
+    expect(AREA_RECORDING_IDS).toEqual(expect.arrayContaining(['forest', 'cave', 'library']))
+    for (const next of Object.values(NEXT_TRACKS).flat()) expect(SCORE_IDS).toContain(next)
   })
 })

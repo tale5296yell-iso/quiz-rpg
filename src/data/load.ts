@@ -13,11 +13,15 @@ const questionModules = import.meta.glob<unknown>('./questions/*.json', { import
  * 加工した絵（src/assets/art）の「名前 → ハッシュ付きの URL」の表（M8 の D5）。
  * 名前は art.ts の決まり（例 "monsters/kinokon-blink"）。中身は URL の文字列だけなので eager で読む
  */
-const artModules = import.meta.glob<string>('../assets/art/**/*.webp', {
-  eager: true,
-  query: '?url',
-  import: 'default',
-})
+// ゲームでは使わない制作確認用の表情は、開発サーバーの絵の一覧でだけ読む。
+const artModules = import.meta.glob<string>(
+  ['../assets/art/**/*.webp', '!../assets/art/monsters/*-defeated.webp'],
+  {
+    eager: true,
+    query: '?url',
+    import: 'default',
+  },
+)
 export const ART_URLS: Readonly<Record<string, string>> = Object.fromEntries(
   Object.entries(artModules).flatMap(([path, url]) => {
     const name = artNameFromPath(path)

@@ -3,7 +3,7 @@ import { DEFERRED_STORY_BASENAMES } from '../../scripts/lib/pwa-files.ts'
 import { storyPictures, talkPortraits } from './deferredPictures.ts'
 import { talkPictures } from './pictureGroups.ts'
 
-it('初回保存から外す挿絵と、各章で先読みする絵は同じ61枚で、重複しない', () => {
+it('初回保存から外す挿絵と、各章で先読みする絵は同じ63枚で、重複しない', () => {
   const names = Object.values(storyPictures)
     .flat()
     .map((url) =>
@@ -12,7 +12,7 @@ it('初回保存から外す挿絵と、各章で先読みする絵は同じ61�
         .at(-1)
         ?.replace(/\.webp(?:\?.*)?$/, ''),
     )
-  expect(new Set(names).size).toBe(61)
+  expect(new Set(names).size).toBe(63)
   expect(names.sort()).toEqual([...DEFERRED_STORY_BASENAMES].sort())
 })
 

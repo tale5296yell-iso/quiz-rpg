@@ -105,7 +105,45 @@ function recordedBrowser() {
   return { page, fetchAudio, start, decode, createBufferSource }
 }
 
-describe('後半の道中の録音', () => {
+describe('録音した曲', () => {
+  it('タイトルと序章の題で同じ録音を頭から鳴らし、選択画面では弾き直さない', async () => {
+    const { start, fetchAudio, createBufferSource } = recordedBrowser()
+    const player = await import('./player.ts')
+    player.setBgmEnabled(true)
+    player.setBgm({ id: 'title', delayMs: 0 })
+    await vi.waitFor(() => expect(player.currentBgmId()).toBe('title'))
+    player.setBgm({ id: 'title', delayMs: 0 })
+    expect(start).toHaveBeenCalledTimes(1)
+    player.setSceneBgm(null)
+    expect(player.currentBgmId()).toBeNull()
+    player.setSceneBgm('title')
+    expect(start).toHaveBeenCalledTimes(2)
+    expect(fetchAudio).toHaveBeenCalledTimes(1)
+    expect(fetchAudio).toHaveBeenCalledWith(expect.stringContaining('title.mp3'), expect.anything())
+    expect(createBufferSource.mock.results[1]?.value).toMatchObject({
+      loop: true,
+      loopStart: 0,
+      loopEnd: 30,
+    })
+  })
+
+  it.each(['forest', 'cave', 'library'] as const)(
+    '%s の一覧から道中まで録音を続ける',
+    async (id) => {
+      const { start, fetchAudio } = recordedBrowser()
+      const player = await import('./player.ts')
+      player.setBgmEnabled(true)
+      player.setBgm({ id, delayMs: 0 })
+      await vi.waitFor(() => expect(player.currentBgmId()).toBe(id))
+      player.setBgm({ id, delayMs: 0 })
+      expect(fetchAudio).toHaveBeenCalledWith(
+        expect.stringContaining(id + '.mp3'),
+        expect.anything(),
+      )
+      expect(start).toHaveBeenCalledTimes(1)
+    },
+  )
+
   it('オンのときだけ選んだ1曲を読み、復帰後も同じ音をくり返す', async () => {
     const { page, fetchAudio, start, createBufferSource } = recordedBrowser()
     const player = await import('./player.ts')

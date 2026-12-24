@@ -5,9 +5,13 @@
 // BGM は「望む曲」と「今鳴っている曲」を別々に持ち、契機のたびに reconcile で合わせる（M11 の D9）。
 
 import castle from '../../assets/bgm/castle.mp3'
+import cave from '../../assets/bgm/cave.mp3'
 import darkforest from '../../assets/bgm/darkforest.mp3'
+import forest from '../../assets/bgm/forest.mp3'
 import ice from '../../assets/bgm/ice.mp3'
+import library from '../../assets/bgm/library.mp3'
 import skytemple from '../../assets/bgm/skytemple.mp3'
+import title from '../../assets/bgm/title.mp3'
 import { planBgm, shouldRender } from './bgm/reconcile.ts'
 import { renderTrack } from './bgm/render.ts'
 import type { BgmChoice } from './bgm/select.ts'
@@ -215,7 +219,16 @@ const buffers = new Map<TrackId, AudioBuffer>()
 /** 書き出し中・書き出した曲（失敗した曲も残し、何度も書き出し直さない） */
 const renders = new Map<ScoreId, Promise<boolean>>()
 
-const recordings: Readonly<Record<RecordingId, string>> = { skytemple, ice, darkforest, castle }
+const recordings: Readonly<Record<RecordingId, string>> = {
+  title,
+  forest,
+  cave,
+  library,
+  skytemple,
+  ice,
+  darkforest,
+  castle,
+}
 function isRecording(id: TrackId): id is RecordingId {
   return Object.hasOwn(recordings, id)
 }
@@ -347,7 +360,9 @@ function startTrack(choice: NonNullable<BgmChoice>, replacing: boolean): void {
   // まっすぐ上げる（指数で上げると、頭の約0.25秒がほぼ無音のまま、最後に一気に開いてドンと聞こえる。2026-12-14）
   gain.gain.setValueAtTime(0, now)
   gain.gain.setValueAtTime(0, start)
-  gain.gain.linearRampToValueAtTime(1, start + (track?.fadeIn ?? BGM_FADE_IN))
+  // ロゴと一緒に最初の金管が鳴るよう、主題の立ち上がりを残す。
+  const fadeIn = choice.id === 'title' ? 0.04 : (track?.fadeIn ?? BGM_FADE_IN)
+  gain.gain.linearRampToValueAtTime(1, start + fadeIn)
   source.connect(gain)
   gain.connect(bgmBus)
   source.start(start)

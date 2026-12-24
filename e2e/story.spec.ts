@@ -539,7 +539,10 @@ test('アマツバサの戦闘絵は、名札・進み具合・仲間の帯に�
   await debugPress(page, /ボスの まえへ/)
   expect(await playUntil(page, { until: '.st', maxSteps: MAX_STEPS })).toBe(true)
   await page.locator('.st-skip').click()
-  await page.locator('.lt-foot button').click()
+  await page.locator('.lt-desk').waitFor()
+  await page.waitForTimeout(GUARD_MS)
+  await page.locator('.lt-foot button').press('Enter')
+  await expect(page.locator('.lt-desk')).toHaveCount(0)
   await waitForLine(page, 'boss')
   await page.locator('.st-skip').click()
   await expect(page.locator('.st')).toHaveCount(0)
@@ -569,6 +572,29 @@ test('アマツバサの戦闘絵は、名札・進み具合・仲間の帯に�
       { width: 375, height: 550 },
       { width: 390, height: 844 },
       { width: 430, height: 932 },
+    ],
+  )
+
+  await debugPress(page, 'なかまの HP を 1')
+  await page.locator('.gbtn:enabled').first().click()
+  await expect(page.locator('.scene-tip .qtip-danger')).toBeVisible()
+  await atEachViewport(
+    page,
+    async (_, label) => {
+      const image = await enemy.boundingBox()
+      const tip = await page.locator('.scene-tip .qtip').boundingBox()
+      const hud = await page.locator('.hud').boundingBox()
+      if (!image || !tip || !hud) throw new Error(`${label}：危険時の案内がない`)
+      expect(image.height, label).toBeGreaterThan(80)
+      expect(image.y + image.height < tip.y || image.x + image.width * 1.015 < tip.x, label).toBe(
+        true,
+      )
+      expect(tip.y + tip.height, label).toBeLessThan(hud.y)
+    },
+    [
+      { width: 394, height: 763 },
+      { width: 320, height: 568 },
+      { width: 375, height: 550 },
     ],
   )
 })

@@ -82,14 +82,18 @@ export function BattleScene({
   const isBoss = view.battle.isBoss
   const stageRef = useRef<HTMLDivElement>(null)
   const tipRef = useRef<HTMLDivElement>(null)
-  const fitBelowTip = !isBoss && tip !== null
-  // 案内はふりがなや画面幅で行数が変わる。敵の足元を動かさず、絵だけを空きに収める。
+  const hasTip = tip !== null
+  // ふりがなや画面幅で案内の行数が変わる。ぬしは案内の上、道中の敵は下に収める。
   useLayoutEffect(() => {
     const stage = stageRef.current
     const bubble = tipRef.current
     const scene = stage?.parentElement
-    if (!fitBelowTip || !stage || !bubble || !scene) return
+    if (!hasTip || !stage || !bubble || !scene) return
     const measure = () => {
+      if (isBoss) {
+        stage.style.setProperty('--boss-tip-space', `${bubble.offsetHeight + 6}px`)
+        return
+      }
       const room = stage.offsetTop + stage.offsetHeight - bubble.offsetTop - bubble.offsetHeight
       stage.style.setProperty('--tip-room', `${Math.max(40, room - 5)}px`)
     }
@@ -100,8 +104,9 @@ export function BattleScene({
     return () => {
       observer.disconnect()
       stage.style.removeProperty('--tip-room')
+      stage.style.removeProperty('--boss-tip-space')
     }
-  }, [fitBelowTip])
+  }, [hasTip, isBoss])
   const look = enemyLook(
     cue,
     cueIndex,

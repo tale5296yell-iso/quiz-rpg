@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import lids from '../art/lids.json'
+import lids from '../art/lids.ts'
 
 /** 立ち絵の原寸で測ったまぶたを重ねる。眉と目の周りの模様は動かさない。
  * 会話専用の絵は体の向きから異なるため、別の座標で描く。 */

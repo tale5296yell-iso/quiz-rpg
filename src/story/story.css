@@ -1360,6 +1360,11 @@ button.lt-env:active {
 .st-result-star .ws {
   width: 84px;
 }
+@media (max-height: 640px) {
+  .wh-card .st-result-star .ws {
+    width: 56px;
+  }
+}
 .stc-to-list .ws {
   width: 44px;
 }

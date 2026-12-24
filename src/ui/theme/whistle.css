@@ -692,9 +692,6 @@
     font-size: 14px;
     line-height: 1.85;
   }
-  .wh-card .st-result-star .ws {
-    width: 56px;
-  }
 }
 
 /* 動きを減らす（アプリの設定のほう。OS の設定は既存の @media で止まる） */

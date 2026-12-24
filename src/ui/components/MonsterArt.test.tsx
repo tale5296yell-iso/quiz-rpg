@@ -3,7 +3,7 @@ import { expect, it } from 'vitest'
 import artData from '../../data/art.json'
 import { ArtCatalogSchema } from '../../data/schema.ts'
 import { talkPortraits } from '../../story/deferredPictures.ts'
-import lids from '../art/lids.json'
+import lids from '../art/lids.ts'
 import { MonsterArt } from './MonsterArt.tsx'
 
 it('会話の閉じ目は透明な差分をそのまま重ね、普段の目のマスクを使わない', () => {

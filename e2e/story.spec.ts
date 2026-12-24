@@ -488,3 +488,39 @@ test('開発版アプリの起動URLから章と面を選べる', async ({ page 
   await panel.getByRole('button', { name: /^1\s/ }).click()
   await expect(page.locator('.cq[data-line="1"]')).toBeVisible()
 })
+
+test('工房のハギグマは横幅で縮まず、小さい画面では進行表示と仲間の間に収まる', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/?debug&route=toyland&seed=7')
+  await page.getByRole('button', { name: /^9\s/ }).click()
+  await expect(page.locator('.stage-card').last()).toBeVisible()
+  await settle(page)
+  await page.locator('.stage-card').last().click()
+  await settle(page)
+  await page
+    .getByRole('button', { name: /スタート/ })
+    .last()
+    .click()
+  await expect(page.locator('.gbtn:enabled').first()).toBeVisible({ timeout: 30000 })
+  const enemy = page.locator('.mon-stage .monster-art[aria-label="ハギグマ"]')
+  await expect(enemy).toBeVisible()
+  await atEachViewport(
+    page,
+    async ({ height }, label) => {
+      const image = await enemy.locator('.monster-art-frame').boundingBox()
+      const box = await enemy.boundingBox()
+      const prog = await page.locator('.scene .prog').boundingBox()
+      const hud = await page.locator('.hud').boundingBox()
+      if (!image || !box || !prog || !hud) throw new Error(`${label}：戦闘の絵がない`)
+      if (height >= 760) expect(image.height / box.height, label).toBeCloseTo(1.5, 2)
+      expect(image.y, label).toBeGreaterThan(prog.y + prog.height)
+      expect(image.y + image.height, label).toBeLessThan(hud.y)
+    },
+    [
+      { width: 394, height: 763 },
+      { width: 320, height: 568 },
+      { width: 375, height: 550 },
+      { width: 390, height: 844 },
+    ],
+  )
+})

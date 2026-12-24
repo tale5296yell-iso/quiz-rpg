@@ -2,7 +2,7 @@
 // 進み具合、設定、舞台の上の案内、敵のまわりの演出。仲間の顔は舞台に重ねず、すぐ下の なかまの帯に出す。
 // 判断は battleView・sceneView（純粋関数）。ここは表示に徹する。
 
-import type { CSSProperties, ReactNode } from 'react'
+import { type CSSProperties, type ReactNode, useLayoutEffect, useRef } from 'react'
 import { toPlainText } from '../../../data/furigana.ts'
 import { ART_URLS } from '../../../data/load.ts'
 import type { ArtCatalog } from '../../../data/schema.ts'
@@ -80,6 +80,28 @@ export function BattleScene({
 }: Props) {
   const strike = enemyStrike(cue)
   const isBoss = view.battle.isBoss
+  const stageRef = useRef<HTMLDivElement>(null)
+  const tipRef = useRef<HTMLDivElement>(null)
+  const fitBelowTip = !isBoss && tip !== null
+  // 案内はふりがなや画面幅で行数が変わる。敵の足元を動かさず、絵だけを空きに収める。
+  useLayoutEffect(() => {
+    const stage = stageRef.current
+    const bubble = tipRef.current
+    const scene = stage?.parentElement
+    if (!fitBelowTip || !stage || !bubble || !scene) return
+    const measure = () => {
+      const room = stage.offsetTop + stage.offsetHeight - bubble.offsetTop - bubble.offsetHeight
+      stage.style.setProperty('--tip-room', `${Math.max(40, room - 5)}px`)
+    }
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(scene)
+    observer.observe(bubble)
+    return () => {
+      observer.disconnect()
+      stage.style.removeProperty('--tip-room')
+    }
+  }, [fitBelowTip])
   const look = enemyLook(
     cue,
     cueIndex,
@@ -202,6 +224,7 @@ export function BattleScene({
       {tip !== null ? null : <ProgressPips view={view} />}
 
       <div
+        ref={stageRef}
         className={`mon-stage ${heavyHit ? 'mon-heavy-hit' : ''} ${isBoss ? 'mon-stage-boss' : ''} ${look.join === 'joining' ? 'mon-join' : ''} ${look.join === 'gone' ? 'mon-gone' : ''}`}
         style={isBoss ? bossFraming(view.monster.baseId) : undefined}
       >
@@ -244,7 +267,7 @@ export function BattleScene({
       )}
 
       {tip !== null ? (
-        <div className="scene-tip">
+        <div className="scene-tip" ref={tipRef}>
           <div className={`qtip ruby-lines ${tip.danger ? 'qtip-danger' : ''}`} role="status">
             <Ruby text={tip.text} mode={mode} />
           </div>

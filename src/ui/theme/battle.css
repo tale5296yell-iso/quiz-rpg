@@ -302,6 +302,17 @@
   /* 戦闘の画面は上に空があるので、1.3 を越える scale も効かせる（monsterArt.css） */
   --art-scale-cap: 1.6;
 }
+/* 横幅で縮んでいた大柄な敵も、足元を固定したまま戦闘用の倍率で表示する。
+   左右に呼吸と攻撃の動きの余白を取り、上は進行表示の下まで。
+   箱の高さの2倍＋36px＋名札の増分が、舞台上端から足元までの距離の下限。 */
+.mon-stage:not(.mon-stage-boss) > .monster-art > .monster-art-frame {
+  flex-shrink: 0;
+  max-width: min(
+    124cqw,
+    86vw,
+    calc(min(200cqh - 60px, var(--tip-room, 200cqh)) * var(--art-aspect))
+  );
+}
 /* .monster-art は size のコンテナー（monsterArt.css）なので、cqh は箱の高さ */
 .mon-stage .monster-emoji {
   font-size: 60cqh;
@@ -323,19 +334,17 @@
   top: auto;
   bottom: 36px;
 }
-/* 縦が短い端末では、案内がある間だけ大きい敵の絵を抑える。
-   敵の箱・仲間の帯・問題・4択の位置は変えない。 */
+/* 縦が短い端末でも、長い案内の下に敵の姿が見えるようにする。 */
 @container (height < 360px) {
   .scene-tip .qtip {
     padding-block: 2px;
   }
-  .mon-stage:not(.mon-stage-boss):has(+ .scene-tip) > .monster-art {
-    --art-scale-cap: 1.4;
-  }
 }
 @container (height < 280px) {
-  .mon-stage:not(.mon-stage-boss):has(+ .scene-tip) > .monster-art {
-    --art-scale-cap: 1.2;
+  .scene-tip .qtip {
+    font-size: 13px;
+    line-height: 1.65;
+    padding-inline: 6px;
   }
 }
 

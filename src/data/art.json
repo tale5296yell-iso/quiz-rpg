@@ -22,18 +22,22 @@
     },
     "kondoru": {
       "aspect": 1.0916,
+      "battleScale": 1.06,
       "scale": 1
     },
     "gorotachi": {
       "aspect": 0.9901,
+      "battleScale": 1.25,
       "scale": 1
     },
     "kinwashi": {
       "aspect": 0.9818,
+      "battleScale": 1.32,
       "scale": 1
     },
     "kumoryu": {
       "aspect": 0.9681,
+      "battleScale": 1.5,
       "scale": 1
     },
     "amatsubasa": {
@@ -66,18 +70,22 @@
     },
     "fubukizuno": {
       "aspect": 1.0426,
+      "battleScale": 1.1,
       "scale": 1
     },
     "tsunonaito": {
       "aspect": 0.8167,
+      "battleScale": 1.4,
       "scale": 1
     },
     "hyougaguma": {
       "aspect": 1,
+      "battleScale": 1.31,
       "scale": 1
     },
     "ookiba": {
       "aspect": 1.0088,
+      "battleScale": 1.5,
       "scale": 1
     },
     "shizukazuno": {
@@ -110,18 +118,22 @@
     },
     "kinoshishi": {
       "aspect": 1.0193,
+      "battleScale": 1.11,
       "scale": 1
     },
     "yamikiba": {
       "aspect": 1.0014,
+      "battleScale": 1.2,
       "scale": 1
     },
     "kagehyou": {
       "aspect": 0.9097,
+      "battleScale": 1.37,
       "scale": 1
     },
     "kokejika": {
       "aspect": 1.0155,
+      "battleScale": 1.53,
       "scale": 1
     },
     "shizumori": {
@@ -144,6 +156,7 @@
     },
     "akatosaka": {
       "aspect": 0.9278,
+      "battleScale": 1.33,
       "scale": 1.2,
       "eyes": {
         "x": 0.825,
@@ -164,6 +177,7 @@
     },
     "mobakajiki": {
       "aspect": 1.2926,
+      "battleScale": 1.17,
       "scale": 1.1,
       "eyes": {
         "x": 0.31,
@@ -184,6 +198,7 @@
     },
     "achibashi": {
       "aspect": 1.2973,
+      "battleScale": 1.05,
       "scale": 0.9,
       "eyes": {
         "x": 0.246,
@@ -204,6 +219,7 @@
     },
     "tsukikujira": {
       "aspect": 1.118,
+      "battleScale": 1.29,
       "scale": 1.2,
       "eyes": {
         "x": 0.733,
@@ -224,6 +240,7 @@
     },
     "fudeimori": {
       "aspect": 0.9986,
+      "battleScale": 1.33,
       "scale": 1.25,
       "eyes": {
         "x": 0.219,
@@ -309,6 +326,7 @@
     },
     "yukemaru": {
       "aspect": 0.8347,
+      "battleScale": 1.12,
       "eyes": {
         "x": 0.68,
         "y": 0.19,
@@ -372,6 +390,7 @@
     },
     "fukuron": {
       "aspect": 0.7528,
+      "battleScale": 1.14,
       "eyes": {
         "x": 0.621,
         "y": 0.276,
@@ -381,6 +400,7 @@
     },
     "nossori": {
       "aspect": 1.1483,
+      "battleScale": 1.2,
       "eyes": {
         "x": 0.186,
         "y": 0.489,
@@ -496,6 +516,7 @@
     },
     "amefura": {
       "aspect": 0.6903,
+      "battleScale": 1.28,
       "eyes": {
         "x": 0.786,
         "y": 0.462,
@@ -505,6 +526,7 @@
     },
     "hasamin": {
       "aspect": 1.0557,
+      "battleScale": 1.12,
       "eyes": {
         "x": 0.476,
         "y": 0.307,
@@ -514,6 +536,7 @@
     },
     "yorupata": {
       "aspect": 1.4876,
+      "battleScale": 1.15,
       "eyes": {
         "x": 0.465,
         "y": 0.384,
@@ -523,6 +546,7 @@
     },
     "chouchin": {
       "aspect": 1.2,
+      "battleScale": 1.24,
       "eyes": {
         "x": 0.656,
         "y": 0.448,
@@ -624,6 +648,7 @@
     },
     "sasorin": {
       "aspect": 1.0635,
+      "battleScale": 1.22,
       "eyes": {
         "x": 0.438,
         "y": 0.462,
@@ -633,6 +658,7 @@
     },
     "sekizou": {
       "aspect": 0.8792,
+      "battleScale": 1.46,
       "eyes": {
         "x": 0.577,
         "y": 0.302,
@@ -735,6 +761,7 @@
     },
     "oumun": {
       "aspect": 0.9361,
+      "battleScale": 1.15,
       "eyes": {
         "x": 0.524,
         "y": 0.228,
@@ -763,6 +790,7 @@
     },
     "goringo": {
       "aspect": 0.8375,
+      "battleScale": 1.48,
       "scale": 1.25,
       "eyes": {
         "x": 0.52,
@@ -867,7 +895,7 @@
     },
     "yukihyon": {
       "aspect": 0.9472,
-      "battleScale": 1.25,
+      "battleScale": 1.47,
       "eyes": {
         "x": 0.768,
         "y": 0.454,
@@ -956,6 +984,7 @@
     },
     "fuezuru": {
       "aspect": 0.7292,
+      "battleScale": 1.47,
       "scale": 1.3,
       "eyes": {
         "x": 0.582,
@@ -966,6 +995,7 @@
     },
     "shishimee": {
       "aspect": 0.7111,
+      "battleScale": 1.44,
       "scale": 1.25,
       "eyes": {
         "x": 0.37,
@@ -977,7 +1007,7 @@
     "wasshoi": {
       "aspect": 0.7028,
       "scale": 1.25,
-      "battleScale": 1.35,
+      "battleScale": 1.57,
       "eyes": {
         "x": 0.376,
         "y": 0.241,
@@ -1083,6 +1113,7 @@
     },
     "tetsugyu": {
       "aspect": 1.0959,
+      "battleScale": 1.43,
       "scale": 1.3,
       "eyes": {
         "x": 0.804,
@@ -1191,6 +1222,7 @@
     },
     "tsukinowa": {
       "aspect": 0.6653,
+      "battleScale": 1.59,
       "scale": 1.4,
       "eyes": {
         "x": 0.38,
@@ -1623,6 +1655,7 @@
     },
     "burikinaito": {
       "aspect": 0.9333,
+      "battleScale": 1.31,
       "scale": 1.2,
       "eyes": {
         "x": 0.4594,
@@ -1633,6 +1666,7 @@
     },
     "tsugihagi": {
       "aspect": 1.0169,
+      "battleScale": 1.5,
       "scale": 1.15,
       "eyes": {
         "x": 0.6355,
@@ -1757,18 +1791,22 @@
     },
     "urokohei": {
       "aspect": 0.9912,
+      "battleScale": 1.13,
       "scale": 1
     },
     "tatesai": {
       "aspect": 1.1594,
+      "battleScale": 1.12,
       "scale": 1
     },
     "kanmurijishi": {
       "aspect": 0.9153,
+      "battleScale": 1.4,
       "scale": 1
     },
     "shirozou": {
       "aspect": 0.9583,
+      "battleScale": 1.56,
       "scale": 1
     },
     "kinyuni": {

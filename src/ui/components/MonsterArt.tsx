@@ -122,6 +122,7 @@ export function MonsterArt({
           {defeatedFace === null && view.blink !== null ? (
             <img
               className="monster-art-blink"
+              data-art={art.image}
               src={view.blink.url}
               alt=""
               draggable={false}

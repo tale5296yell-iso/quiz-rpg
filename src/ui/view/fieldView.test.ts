@@ -41,7 +41,7 @@ const area = (stages: [number, string[] | undefined][]): Area => ({
   bossId: 'b',
 })
 
-// 本番の森と同じ並び（src/data/areas.json）
+// 1つのステージに複数の道の絵がある場合も含む、検査用の森
 const forest = area([
   [2, ['f1']],
   [2, ['f1', 'f2']],
@@ -61,35 +61,35 @@ describe('fieldIndexAt', () => {
 })
 
 describe('fieldSceneFor（M15 の D7）', () => {
-  it('森の14体とボスの手前：絵が進み、同じ絵が続けば奥へ寄り、時刻が 朝 → 昼すぎ → 夕方 → 夜', () => {
+  it('森の14体とボスの手前：絵が進み、同じ絵が続けば奥へ寄る', () => {
     const scenes = [0, 1, 2, 3, 4].flatMap((stage) =>
       Array.from(
         { length: (forest.stages[stage]?.zakoCount ?? 0) + (stage === 4 ? 1 : 0) },
         (_, i) => fieldSceneFor(forest, stage, i, catalog),
       ),
     )
-    expect(scenes.map((s) => [s.name, s.step, s.tint, s.boss])).toEqual([
+    expect(scenes.map((s) => [s.name, s.step, s.boss])).toEqual([
       // ステージ1
-      ['f1', 0, 'none', false],
-      ['f1', 1, 'none', false],
+      ['f1', 0, false],
+      ['f1', 1, false],
       // ステージ2
-      ['f1', 0, 'none', false],
-      ['f2', 0, 'none', false],
+      ['f1', 0, false],
+      ['f2', 0, false],
       // ステージ3（道のり 4/14 から）
-      ['f2', 0, 'none', false],
-      ['f2', 1, 'noon', false],
-      ['f2', 2, 'noon', false],
+      ['f2', 0, false],
+      ['f2', 1, false],
+      ['f2', 2, false],
       // ステージ4
-      ['f2', 0, 'noon', false],
-      ['f2', 1, 'noon', false],
-      ['f3', 0, 'noon', false],
+      ['f2', 0, false],
+      ['f2', 1, false],
+      ['f3', 0, false],
       // ステージ5（道のり 10/14 から）
-      ['f3', 0, 'dusk', false],
-      ['f3', 1, 'dusk', false],
-      ['f4', 0, 'dusk', false],
-      ['f4', 1, 'dusk', false],
+      ['f3', 0, false],
+      ['f3', 1, false],
+      ['f4', 0, false],
+      ['f4', 1, false],
       // ボスの手前：最後の絵の続きで、夜
-      ['f4', 2, 'night', true],
+      ['f4', 2, true],
     ])
   })
 
@@ -108,18 +108,17 @@ describe('fieldSceneFor（M15 の D7）', () => {
 })
 
 describe('battleFieldScene（M25：ザコ戦の背景は道の絵）', () => {
-  it('戦っているザコの道の絵と時刻の色。勝った後は倒した数が増えていても、同じ絵のまま', () => {
+  it('戦っているザコの道の絵。勝った後は倒した数が増えていても、同じ絵のまま', () => {
     // ステージ2の2体目（f2）。勝つと倒した数が 2 になるが、絵は f2 のまま
     expect(battleFieldScene(forest, 1, 1, false, catalog)).toEqual({
       name: 'f2',
       focusY: 0.5,
-      tint: 'none',
     })
     expect(battleFieldScene(forest, 1, 2, true, catalog)?.name).toBe('f2')
-    // 最後のステージの最後のザコは夕方（ボスの手前の夜にはしない）
-    expect(battleFieldScene(forest, 4, 4, true, catalog)).toMatchObject({
+    // 最後のステージの最後のザコを倒しても元の絵のまま
+    expect(battleFieldScene(forest, 4, 4, true, catalog)).toEqual({
       name: 'f4',
-      tint: 'dusk',
+      focusY: 0.5,
     })
     // 修行は最後のステージの絵
     expect(battleFieldScene(forest, null, 0, false, catalog)?.name).toBe('f3')

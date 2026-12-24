@@ -1,5 +1,5 @@
 // 修行の見せ方の判断（M21 の D4・D5）。純粋関数。
-// ステージ一覧のカード、3つの姿の並び、1回だけの案内2つ、地図の はねの印、図鑑の最後のページ。
+// ステージ一覧のボタン、3つの姿の並び、1回だけの案内2つ、地図の はねの印、図鑑の最後のページ。
 
 import type { Save } from '../../data/saveSchema.ts'
 import type { Area, Monster } from '../../data/schema.ts'
@@ -29,12 +29,12 @@ export function trainingForms(save: Save, area: Area, ctx: GameContext): readonl
 }
 
 /**
- * 修行のカード。
+ * 修行のボタン。ぬしに勝つまで出さない。
  * - ready：始められる／continue：このエリアの修行の続き
- * - locked：まだ ぬしに勝っていない（はねを持っているときだけ出す）／feathers：はねがない
+ * - feathers：はねがない
  * - run：ほかの続きがある（ステージの続き・ほかのエリアの続き）
  */
-export type TrainingCardState = 'ready' | 'continue' | 'locked' | 'feathers' | 'run'
+export type TrainingCardState = 'ready' | 'continue' | 'feathers' | 'run'
 
 export type TrainingCardView = {
   readonly state: TrainingCardState
@@ -47,9 +47,8 @@ function cardState(save: Save, area: Area, ctx: GameContext): TrainingCardState 
     case null:
       return 'ready'
     case 'none':
-      return null
     case 'boss':
-      return save.progress.feathers > 0 ? 'locked' : null
+      return null
     case 'run':
       return save.run?.mode === 'training' && save.run.areaId === area.id ? 'continue' : 'run'
     case 'feathers':

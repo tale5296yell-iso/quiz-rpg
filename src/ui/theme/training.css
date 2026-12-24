@@ -1,50 +1,19 @@
 /* 修行と 金の はね（M21 の D4・D5） */
 
-/* ステージ一覧のカード：金の縁と暖かい地で、ステージのカードと見分ける */
-.tr-card.stage-card {
-  flex: none;
-  min-height: 60px;
-  margin: 0 4px;
-  border: 2px solid #f0c75a;
-  background: linear-gradient(100deg, #5a3d0c 0%, #8a6418 60%, #c79a35 100%);
+/* 修行の入口。ほかのボタンと高さをそろえ、始められない理由は暗い地でも読めるようにする */
+.stage-screen .stage-btns .tr-card {
+  background:
+    linear-gradient(170deg, #a67623, #664308 70%, #482f08) padding-box,
+    linear-gradient(#ffe391, #e3a43c) border-box;
 }
-.tr-card.stage-card::after {
-  display: none;
+.stage-screen .stage-btns .tr-card:disabled {
+  border-color: rgb(190 160 90 / 0.5);
+  background: linear-gradient(100deg, #2a2417, #3a311d);
+  color: #d9cfb4;
 }
-.tr-card .stage-card-num,
 .tr-num.stage-card-num {
   border-color: #ffe08a;
   background: radial-gradient(circle at 35% 30%, #4a3410, #1e1404 75%);
-}
-.tr-card .stage-card-sub {
-  color: #ffeec0;
-}
-.tr-card.stage-card > .tr-card-art {
-  position: absolute;
-  right: 14px;
-  bottom: -8px;
-  height: 66px;
-  width: auto;
-  pointer-events: none;
-}
-.tr-count {
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1.5;
-  color: #ffe08a;
-  white-space: nowrap;
-}
-/* 始められない：地を沈め、わけの一言は読める明るさのまま */
-.tr-card-off.stage-card {
-  border-color: rgb(190 160 90 / 0.5);
-  background: linear-gradient(100deg, #2a2417, #3a311d);
-}
-.tr-card-off .stage-card-sub,
-.tr-card-off .stage-card-name {
-  color: #d9cfb4;
-}
-.tr-card-off.stage-card > .tr-card-art {
-  opacity: 0.35;
 }
 
 /* 修行の札：3つの姿 */
@@ -161,21 +130,7 @@
   opacity: 0.8;
 }
 
-/* 低い画面（375×550）：修行のカードの分だけ上の帯とすき間を詰める（ステージのカードは一覧の中でスクロールする） */
 @media (max-height: 600px) {
-  .stage-body-tr {
-    gap: 6px;
-  }
-  .stage-body-tr .stage-head .sheetm-hint {
-    display: none;
-  }
-  .stage-body-tr .stage-list {
-    gap: 4px;
-    padding: 0 4px;
-  }
-  .stage-body-tr .tr-card.stage-card {
-    min-height: 56px;
-  }
   .tr-form-art {
     height: 40px;
   }

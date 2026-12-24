@@ -101,22 +101,30 @@ function Picture({
             <img className="st-page-back" src={bg} alt="" draggable={false} decoding="sync" />
           ) : null}
           <div className="st-page-frame">
-            <img
-              className="st-page-art"
-              src={bg}
-              alt=""
-              draggable={false}
-              decoding="sync"
-              style={
-                picture === null
-                  ? undefined
-                  : ({
-                      '--focus-x': `${focus[0]}%`,
-                      '--focus-y': `${focus[1]}%`,
-                      transform: viewTransform(step.view ?? picture.rest ?? 'whole', screen, focus),
-                    } as CSSProperties)
-              }
-            />
+            {art === 'reviewOasisCane' ? (
+              <div className="st-page-art st-oasis" style={{ borderImageSource: `url("${bg}")` }} />
+            ) : (
+              <img
+                className="st-page-art"
+                src={bg}
+                alt=""
+                draggable={false}
+                decoding="sync"
+                style={
+                  picture === null
+                    ? undefined
+                    : ({
+                        '--focus-x': `${focus[0]}%`,
+                        '--focus-y': `${focus[1]}%`,
+                        transform: viewTransform(
+                          step.view ?? picture.rest ?? 'whole',
+                          screen,
+                          focus,
+                        ),
+                      } as CSSProperties)
+                }
+              />
+            )}
           </div>
           {light === null
             ? null

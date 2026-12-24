@@ -302,16 +302,15 @@ export const OUTCOME = {
 /** 修行と 金の はね（M21 の D4・D5。案内2つは いその決定：story.md 14.3 の T4） */
 export const TRAINING = {
   name: t('label', '{修行|しゅぎょう}'),
-  /** 持っている数（カード・札） */
+  resume: t('label', '{修行|しゅぎょう}の {続|つづ}き'),
+  /** 持っている数（ボタン・札） */
   feathers: t('label', '{金|きん}の はね <n>{枚|まい}'),
   feathersLabel: t('label', '{金|きん}の はね'),
   /** クリアの画面で もらった数 */
   gained: t('label', '{金|きん}の はね +<n>'),
   /** 経験値・かけらと並べて1段に収めるときの短い形 */
   gainedShort: t('label', 'はね +<n>'),
-  /** ぬしに勝つ前のカード */
-  locked: t('note', 'ここの ぬしに {勝|か}つと {修行|しゅぎょう} できるよ'),
-  noFeathers: t('note', 'クリアで 1{枚|まい} もらえるよ'),
+  noFeathers: t('label', 'クリアで 1{枚|まい}'),
   /** 修行の途中に、ステージの札を開いたとき */
   runFirst: t('bubble', '{修行|しゅぎょう}の {続|つづ}きを {終|お}えてからね'),
   formsHead: t('label', '{誰|だれ}に {会|あ}えるかな？'),
@@ -504,7 +503,7 @@ export const WHISTLE = {
   confirmWho: t('label', '{来|く}るかも しれない {仲間|なかま}'),
   confirmGo: t('half', '{吹|ふ}く！'),
   confirmCancel: t('half', 'やめる'),
-  runBlocked: t('label', '{続|つづ}きを {終|お}えてからね'),
+  runBlocked: t('label', '{続|つづ}きを {終|お}えてね'),
   /** ステージクリアの画面の一言 */
   clearHint: t('label', '{笛|ふえ}で {呼|よ}べるよ（ステージ{一覧|いちらん}で）'),
   /** 母の窓（1回目の笛。story.md 5章。M22 のプロローグで置き換える） */

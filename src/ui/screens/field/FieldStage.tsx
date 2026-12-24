@@ -88,8 +88,6 @@ export function FieldStage({
         origin={focus === 'encounter' ? encounter : vanish}
         depth={{ scale: fieldDepthScale(scene.step), origin: vanish }}
       >
-        {scene.tint === 'noon' ? <div className="field-noon" aria-hidden="true" /> : null}
-        {scene.tint === 'dusk' ? <div className="field-dusk" aria-hidden="true" /> : null}
         {scene.boss ? <div className="field-night" aria-hidden="true" /> : null}
         {overlay?.({ vanish, encounter })}
       </PlacedArt>

@@ -61,10 +61,11 @@ const train = (save: Save) =>
   act(save, { type: 'startTraining', areaId: 'forest', seed: 1, party: PARTY }, ctx)
 const cardOf = (save: Save, area = forest) => trainingCardView(save, area, ctx)?.state ?? null
 
-describe('修行のカード（D5 の表）', () => {
-  it('ぬしに勝つ前は、はねを持っているときだけ暗いカード。勝った後は、はねがなければ暗いカード', () => {
+describe('ステージ一覧の修行ボタン', () => {
+  it('ぬしに勝ったエリアだけに出し、はねがなければ始められない', () => {
     expect(cardOf(player(0, []))).toBeNull()
-    expect(cardOf(player(1, []))).toBe('locked')
+    expect(cardOf(player(1, []))).toBeNull()
+    expect(cardOf(player(1), cave)).toBeNull()
     expect(cardOf(player(0))).toBe('feathers')
     expect(cardOf(player(1))).toBe('ready')
     const { trainingMonsterIds: _, ...bare } = forest
@@ -72,8 +73,8 @@ describe('修行のカード（D5 の表）', () => {
   })
 
   it('修行の続き：このエリアの修行は続きから、ステージは入れない。ほかのエリアは どちらも入れない', () => {
-    const save = train(player(3))
-    expect(cardOf(save)).toBe('continue')
+    const save = train(player(1))
+    expect(trainingCardView(save, forest, ctx)).toMatchObject({ state: 'continue', feathers: 0 })
     const view = stageSelectView(save, forest)
     expect(view).toMatchObject({ runTraining: true, runStageIndex: null, blocked: false })
     for (const s of view.stages) expect(stageAction(view, s.index, save)).toBe('none')

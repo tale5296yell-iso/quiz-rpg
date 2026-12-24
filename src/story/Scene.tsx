@@ -26,6 +26,7 @@ import { typeDurationMs } from '../ui/view/typewriter.ts'
 import { CHALLENGE_HOLD_MS, CHALLENGE_MS, ChallengeBack, ChallengeBand } from './Challenge.tsx'
 import { storyText } from './glue.ts'
 import { LetterPaper, LetterSheet } from './LetterPaper.tsx'
+import { nextRoadUrl, RoadWalk, returnToRoad } from './RoadWalk.tsx'
 import { pictureUrl, SceneLayer } from './SceneLayer.tsx'
 import { SHARD_LAND_MS, ShardFall } from './ShardFall.tsx'
 import { faceOf, standsFar } from './sceneArt.ts'
@@ -101,6 +102,8 @@ type Shown = {
 const SAMPLE_STAR = { from: 0.4, to: 0.55 } as const
 const hasBox = (step: SceneStep | undefined) => step?.kind === 'talk'
 const wait = (ms: number) => new Promise<void>((resolve) => window.setTimeout(resolve, ms))
+const readyForPicture = (url: string | null) =>
+  url === null ? Promise.resolve() : Promise.race([preloadImage(url), wait(LOAD_WAIT_MS)])
 
 /** 宙に浮く子の見た目（baseId → story.css のクラス）。ほかの子は道に立つ */
 const FLOATING: Readonly<Record<string, string>> = {
@@ -167,6 +170,7 @@ export function Scene({
     }
   })
   const { index, under, turn, at: shownAt } = shown
+  const step = steps[index]
   const [revealed, setRevealed] = useState(false)
   /** 押されたら、待たずに全部出す */
   const lead = revealed ? 0 : shown.wait
@@ -177,16 +181,23 @@ export function Scene({
   const [leaveMs, setLeaveMs] = useState<number | null>(null)
   const [quick, setQuick] = useState<'fade' | 'part' | null>(null)
   const leaving = leaveMs !== null
+  // 別れの途中で地が抜けないよう、道が読めてから溶かし始め、終わりまでの時間を数える。
+  const [roadReady, setRoadReady] = useState(false)
+  const roadMs =
+    step !== undefined && returnToRoad(scene, step, ctx)
+      ? (reduced ? TURN_REDUCED : TURN_MS.melt).ms
+      : 0
+  const waitForRoad = roadMs > 0 && !roadReady
   /** ぬしが勝負を仕掛けてくる演出を始めた時刻（始まるまでは null） */
   const [challengeAt, setChallengeAt] = useState<number | null>(null)
   const rival = scene.kind === 'road' ? roadTalker(scene.areaId, scene.stageIndex) : null
   const done = useRef(onDone)
   done.current = onDone
   useEffect(() => {
-    if (leaveMs === null) return
+    if (leaveMs === null || waitForRoad) return
     const timer = window.setTimeout(() => done.current(), leaveMs)
     return () => window.clearTimeout(timer)
-  }, [leaveMs])
+  }, [leaveMs, waitForRoad])
   // ぬしに勝った会話の間に、次のクリアの画面と、章の終わりの場面の曲を作っておく（無音の間を作らない）。
   // 焚き火などの背景の音も、場面が替わる所で作ると画面が止まるので、先に作る
   useEffect(() => {
@@ -203,6 +214,11 @@ export function Scene({
   useEffect(() => {
     let on = true
     const urls = new Set(steps.slice(index).flatMap((s) => pictureUrl(scene, s, ctx) ?? []))
+    if (scene.kind === 'road') {
+      void readyForPicture(nextRoadUrl(scene, ctx)).then(() => {
+        if (on) setRoadReady(true)
+      })
+    }
     void (async () => {
       for (const url of urls) if (on) await preloadImage(url)
     })()
@@ -218,7 +234,6 @@ export function Scene({
     document.fonts.load(TALK_FONT, text).catch(() => {})
   }, [])
   const layer = useRef<HTMLDivElement>(null)
-  const step = steps[index]
   const stage = onStage(steps, index, rival)
   // 見ている絵を知らせる（続きから読めるように、App が印を付ける）
   const shownArt = artKey(steps, index)
@@ -299,8 +314,7 @@ export function Scene({
     if (closing === null) return
     let on = true
     const url = pictureUrl(scene, steps[closing], ctx)
-    const ready = url === null ? null : Promise.race([preloadImage(url), wait(LOAD_WAIT_MS)])
-    void Promise.all([wait(closeMs), ready]).then(() => {
+    void Promise.all([wait(closeMs), readyForPicture(url)]).then(() => {
       if (on) showNow.current(closing)
     })
     return () => {
@@ -322,6 +336,7 @@ export function Scene({
   const go = (to: number | null) => {
     // 終わり方の間は、プロローグの霧なら待ち、道中なら押せばすぐ歩きだす
     if (leaving) {
+      if (roadMs > 0) return
       if (challengeAt !== null && performance.now() - challengeAt < CHALLENGE_HOLD_MS) return
       if (scene.kind !== 'prologue') onDone()
       return
@@ -333,6 +348,11 @@ export function Scene({
       else if (meeting) {
         setChallengeAt(performance.now())
         setLeaveMs(CHALLENGE_MS[reduced ? 'reduced' : 'full'])
+      }
+      // 最後の1枚も窓間と同じように溶かす。飛ばしたときは別れの動きだけ省く。
+      else if (roadMs > 0) {
+        if (to === null) setQuick('part')
+        setLeaveMs(to === null ? roadMs : Math.max(goneAt, roadMs))
       }
       // 飛ばした人（to が null）は待たせない
       else if (to !== null && walksOn(scene))
@@ -447,6 +467,15 @@ export function Scene({
                 />
               ),
             )}
+        {parting && roadMs > 0 && roadReady && scene.kind === 'road' ? (
+          <div
+            className="st-layer st-melt st-resume"
+            style={{ '--melt': `${roadMs}ms` } as CSSProperties}
+            aria-hidden="true"
+          >
+            <RoadWalk scene={scene} ctx={ctx} mode={mode} reflect={false} returning />
+          </div>
+        ) : null}
         {fx === null ? null : <ShardFall fx={fx} star={star} />}
         {challengeAt === null ? null : <ChallengeBack />}
         {standing !== undefined && (!over || joined) ? (

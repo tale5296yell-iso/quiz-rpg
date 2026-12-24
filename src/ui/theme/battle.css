@@ -271,19 +271,17 @@
   width: min(94cqw, calc(var(--mon-h) * 1.35));
   transform: translateX(-50%);
 }
-/* ぬしは大きく：舞台の高さいっぱいより大きくし、足もとは仲間の帯の後ろに隠す（収まりきらない大きさに見せる。
-   ぬしは等身が高く、全身を収めると顔が小さく こぢんまり見えた。いその指摘 2026-12-11）。
-   絵の上端を名札・HP ゲージのすぐ下にそろえ、上げられるだけ上げる（下を隠しすぎない。同日の指摘）。
-   背の高い画面では、下が仲間の帯から浮かないよう、少なくとも帯の後ろに入る所まで下げる。
-   後ろに うっすら暗い気配（動かさない） */
+/* ぬしは名札と仲間の帯の間を使い切る。100cqh は名札の増分を引いた舞台の高さ。
+   名札の下端 61px ＋ 呼吸の余白 10px、仲間の帯の重なり 30px ＋ 足元の余白 6px を確保する。
+   右端は進み具合の縦の札（右 8px ＋ 幅 28px）をよけ、呼吸で横に 3% 広がる分も残す。 */
 .mon-stage-boss {
-  /* ぬしごとの寄り方（BattleScene の BOSS_FRAMING。--boss-zoom は高さの倍率） */
-  --mon-h: calc(min(420px, calc(100cqh - 40px)) * var(--boss-zoom, 0.855));
-  /* 名札が伸びた分だけ、ぬしの頭の位置も下げる。 */
-  --boss-top: calc(66px + var(--plate-extra));
-  top: max(var(--boss-top), calc(100cqh + var(--plate-extra) - 16px - var(--mon-h)));
-  bottom: auto;
-  width: min(108cqw, calc(var(--mon-h) * 1.2));
+  --mon-h: min(calc(100cqh - 107px), calc(min(420px, 100cqh - 40px) * var(--boss-zoom, 0.855)));
+  bottom: 36px;
+  width: min(calc(96cqw - 76px), calc(var(--mon-h) * 1.2));
+}
+/* ぬしの大きさは BOSS_FRAMING で決まる。会話などの拡大率を重ねると、頭が名札の裏に入る。 */
+.mon-stage-boss > .monster-art > .monster-art-frame {
+  --art-scale-cap: 1;
 }
 .mon-stage-boss::before {
   content: "";
@@ -2702,6 +2700,15 @@
   gap: 8px;
   border-color: #d7ad5f;
   top: calc(66px + var(--plate-extra));
+}
+/* ぬしの戦闘では、進み具合を目標の下に縦に並べ、翼や角と重ねない。 */
+.battle .scene .prog:has(+ .mon-stage-boss) {
+  flex-direction: column;
+  gap: 6px;
+  padding: 7px 5px;
+  background:
+    linear-gradient(#ae8742, #c19045) center top 12px / 1px calc(100% - 28px) no-repeat,
+    linear-gradient(#21374aeb, #081423ef);
 }
 .battle .scene .prog i {
   width: 8px;

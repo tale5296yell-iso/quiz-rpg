@@ -46,7 +46,7 @@ type Props = {
 /**
  * ぬしごとの寄り方（絵ごとに体の形が違うため。いその指摘 2026-12-11：シシオウは等身が高く、同じ寄り方では顔が小さかった）。
  * zoom は絵の高さの倍率。書いていない ぬしは 0.855（いその指摘 2026-12-11：少し大きすぎた。0.95 → その0.9倍）。
- * 上端は名札・HP ゲージのすぐ下にそろえる（battle.css の .mon-stage-boss）
+ * 名札・HP ゲージから仲間の帯までに収まる高さを上限にする（battle.css の .mon-stage-boss）
  */
 const BOSS_FRAMING: Readonly<Record<string, { readonly zoom: number }>> = {
   // エイゴン（内部の id は、入れ替える前の oodakon のまま。保存データに入っているため）。いそが写真で選んだ（2026-12-12）。

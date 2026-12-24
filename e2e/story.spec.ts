@@ -524,3 +524,51 @@ test('工房のハギグマは横幅で縮まず、小さい画面では進行�
     ],
   )
 })
+
+test('アマツバサの戦闘絵は、名札・進み具合・仲間の帯に隠れない', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/?debug&route=skytemple&seed=31')
+  await page.getByRole('button', { name: /^8\s/ }).click()
+  const stage = page.locator('[data-stage="7"]')
+  await expect(stage).toBeVisible()
+  await settle(page)
+  await stage.click()
+  await settle(page)
+  await page.locator('.msheet .cbtn-primary').click()
+  await expect(page.locator('.gbtn:enabled').first()).toBeVisible({ timeout: 30000 })
+  await debugPress(page, /ボスの まえへ/)
+  expect(await playUntil(page, { until: '.st', maxSteps: MAX_STEPS })).toBe(true)
+  await page.locator('.st-skip').click()
+  await page.locator('.lt-foot button').click()
+  await waitForLine(page, 'boss')
+  await page.locator('.st-skip').click()
+  await expect(page.locator('.st')).toHaveCount(0)
+  const enemy = page
+    .locator('.mon-stage-boss [data-sprite="amatsubasa"] .monster-art-pic img')
+    .first()
+  await expect(enemy).toBeVisible()
+  await settle(page)
+  await atEachViewport(
+    page,
+    async (_, label) => {
+      const image = await enemy.boundingBox()
+      const plate = await page.locator('.scene .plate').boundingBox()
+      const prog = await page.locator('.scene .prog').boundingBox()
+      const hud = await page.locator('.hud').boundingBox()
+      if (!image || !plate || !prog || !hud) throw new Error(`${label}：ぬしの戦闘画面がない`)
+      expect(image.y, label).toBeGreaterThan(plate.y + plate.height)
+      expect(image.y + image.height, label).toBeLessThan(hud.y)
+      // 息を吸うと、中央を基準に横に3%広がる。
+      expect(image.y > prog.y + prog.height || image.x + image.width * 1.015 < prog.x, label).toBe(
+        true,
+      )
+    },
+    [
+      { width: 394, height: 763 },
+      { width: 320, height: 568 },
+      { width: 375, height: 550 },
+      { width: 390, height: 844 },
+      { width: 430, height: 932 },
+    ],
+  )
+})

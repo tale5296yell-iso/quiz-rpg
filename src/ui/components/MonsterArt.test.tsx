@@ -1,5 +1,9 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { expect, it } from 'vitest'
+import artData from '../../data/art.json'
+import { ArtCatalogSchema } from '../../data/schema.ts'
+import { talkPortraits } from '../../story/deferredPictures.ts'
+import lids from '../art/lids.json'
 import { MonsterArt } from './MonsterArt.tsx'
 
 it('会話の閉じ目は透明な差分をそのまま重ね、普段の目のマスクを使わない', () => {
@@ -32,4 +36,32 @@ it('絵が届かず絵文字で戦う間にも、レアだけにきらめきを�
   expect(draw(true)).toContain('🐑')
   expect(draw(true)).toContain('class="mon-rare"')
   expect(draw(false)).not.toContain('class="mon-rare"')
+})
+
+it('全エリアの立ち絵は、通常と会話専用のどちらも閉じ目を1組だけ持つ', () => {
+  const catalog = ArtCatalogSchema.parse(artData)
+  for (const [image, set] of Object.entries(catalog.monsters)) {
+    const portrait = talkPortraits.get(image)
+    for (const pose of portrait ? [undefined, portrait] : [undefined]) {
+      const key = pose ? `${image}-talk` : image
+      const html = renderToStaticMarkup(
+        <MonsterArt art={{ image, emoji: '🐻' }} catalog={catalog} label={image} portrait={pose} />,
+      )
+      expect(html.match(/class="monster-art-blink\b/g), key).toHaveLength(1)
+      if (pose ? pose.blink : set.eyes) continue
+      const layer = lids[key as keyof typeof lids]
+      expect(layer.width / layer.height, key).toBeCloseTo(pose?.aspect ?? set.aspect, 2)
+      expect(html, key).toContain(`viewBox="0 0 ${layer.width} ${layer.height}"`)
+      expect(layer.eyes.length, key).toBeGreaterThan(0)
+      for (const eye of layer.eyes) {
+        for (const pair of eye.points.split(' ')) {
+          const [x, y] = pair.split(',').map(Number)
+          expect(x, key).toBeGreaterThan(0)
+          expect(x, key).toBeLessThan(layer.width)
+          expect(y, key).toBeGreaterThan(0)
+          expect(y, key).toBeLessThan(layer.height)
+        }
+      }
+    }
+  }
 })

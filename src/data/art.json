@@ -2493,6 +2493,13 @@
           "tile": 3,
           "x": 0.243,
           "y": 0.719,
+          "critters": [
+            {
+              "tile": 3,
+              "x": 0.079,
+              "y": 0.743
+            }
+          ],
           "emblem": "emblem-skytemple"
         },
         {
@@ -2500,6 +2507,13 @@
           "tile": 3,
           "x": 0.79,
           "y": 0.497,
+          "critters": [
+            {
+              "tile": 3,
+              "x": 0.908,
+              "y": 0.473
+            }
+          ],
           "emblem": "emblem-ice"
         },
         {
@@ -2507,6 +2521,13 @@
           "tile": 3,
           "x": 0.294,
           "y": 0.4,
+          "critters": [
+            {
+              "tile": 3,
+              "x": 0.093,
+              "y": 0.456
+            }
+          ],
           "emblem": "emblem-darkforest"
         },
         {
@@ -2514,6 +2535,13 @@
           "tile": 3,
           "x": 0.666,
           "y": 0.169,
+          "critters": [
+            {
+              "tile": 3,
+              "x": 0.876,
+              "y": 0.209
+            }
+          ],
           "emblem": "emblem-castle"
         }
       ],

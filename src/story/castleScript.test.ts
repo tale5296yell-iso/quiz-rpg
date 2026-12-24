@@ -1,15 +1,25 @@
 import { expect, it } from 'vitest'
 import { readyState } from '../../tests/fixtures/appState.ts'
-import { act, fightUntilEnd, toBossGate, veteran } from '../../tests/fixtures/play.ts'
+import {
+  act,
+  choose,
+  enter,
+  fightUntilEnd,
+  toBossGate,
+  veteran,
+} from '../../tests/fixtures/play.ts'
 import { parseFurigana, toPlainText } from '../data/furigana.ts'
 import { loadContent } from '../data/load.ts'
+import type { Save } from '../data/saveSchema.ts'
+import { decodeSave } from '../db/decode.ts'
 import { BALANCE } from '../game/balance.ts'
 import { createGameContext } from '../game/context.ts'
+import { markTipSeen } from '../game/save.ts'
 import data from '../text/castleStory.ts'
 import { appReducer } from '../ui/state/appReducer.ts'
 import { currentSave } from '../ui/state/appState.ts'
 import { mapSpots } from '../ui/view/mapView.ts'
-import { battleScene, endingScene } from '../ui/view/storyView.ts'
+import { battleScene, endingScene, receivedLetters } from '../ui/view/storyView.ts'
 import { images, sounds } from './castleImages.ts'
 import { castleLetter, castlePages, questions } from './castleScript.ts'
 
@@ -69,24 +79,29 @@ it('こまの音は台詞をまたいで続き、森の呼び声と城の返事�
   expect(soundsAt(275, 276)).toEqual(['together', 'call'])
   expect(soundsAt(292, 294)).toEqual(['call', 'leaves', undefined, 'reply'])
 })
-it('魔王初勝利を中断しても三問に戻れ、帰宅は一度だけ。手紙・仲間・クリアを残して森の地図へ', async () => {
-  const game = createGameContext(await loadContent(), BALANCE)
+const game = createGameContext(await loadContent(), BALANCE)
+function firstVictory() {
   const vet = veteran(999999, ['kinokon-forest', 'shizumori-darkforest', 'amatsubasa-skytemple'])
   const ready = {
     ...vet,
     progress: { ...vet.progress, clearedAreaIds: game.content.areas.slice(0, 15).map((a) => a.id) },
   }
   const gate = toBossGate(ready, game, 42, areaId)
-  const victory = fightUntilEnd(act(gate, { type: 'advance' }, game), game, true)
-  const won = { ...victory, tutorial: { ...victory.tutorial, seenTips: ['story:castle:boss'] } }
+  return fightUntilEnd(act(gate, { type: 'advance' }, game), game, true)
+}
+function stateFor(save: Save, route: 'play' | 'map') {
+  return {
+    ...readyState([save]),
+    content: { status: 'ready' as const, ctx: game, content: game.content, baseBalance: BALANCE },
+    currentId: save.id,
+    route,
+  }
+}
+it('魔王初勝利を中断しても三問に戻れ、帰宅は一度だけ。手紙・仲間・クリアを残して森の地図へ', () => {
+  const won = markTipSeen(firstVictory(), 'story:castle:boss')
   expect(battleScene(won, '1', null, () => true)?.kind).toBe('won')
   expect(endingScene(won, () => true)).toEqual({ kind: 'ending', areaId })
-  const state = {
-    ...readyState([won]),
-    content: { status: 'ready' as const, ctx: game, content: game.content, baseBalance: BALANCE },
-    currentId: won.id,
-    route: 'play' as const,
-  }
+  const state = stateFor(won, 'play')
   const result = appReducer(state, { type: 'castleHome', now: 100 })
   const home = currentSave(result)
   if (!home) throw Error('帰宅後の記録がありません')
@@ -99,4 +114,40 @@ it('魔王初勝利を中断しても三問に戻れ、帰宅は一度だけ。�
     mapSpots(game.content.areas, game.content.art, home, {}).find((s) => s.marks.here)?.id,
   ).toBe('forest')
   expect(appReducer(result, { type: 'castleHome', now: 101 })).toBe(result)
+})
+
+it('物語を読み込めず魔王に勝ったら、復旧後に初戦の会話印なしで結末を一度だけ出す', () => {
+  const cleared = act(firstVictory(), { type: 'next' }, game)
+  expect(endingScene(cleared, () => false)).toBeNull()
+  const loaded = decodeSave(cleared, game)
+  if (!loaded.ok) throw Error(loaded.reason)
+  const save = loaded.save
+  expect(save.tutorial.seenTips).not.toContain('story:castle:boss')
+  expect(endingScene(save, () => true)).toEqual({ kind: 'ending', areaId })
+  const letters = (s: Save) => receivedLetters(s, game, (id) => id === areaId)
+  expect(letters(save)).toEqual([])
+  const home = currentSave(appReducer(stateFor(save, 'map'), { type: 'castleHome', now: 100 }))
+  if (!home) throw Error('帰宅後の記録がありません')
+  expect(endingScene(home, () => true)).toBeNull()
+  expect(letters(home)).toEqual([{ areaId, unread: false }])
+  expect(home.records).toEqual(save.records)
+  expect(home.progress.shards).toBe(save.progress.shards)
+})
+
+it('結末の復旧時に別の面の解答を中断していても、読了してそのまま再開できる', () => {
+  const cleared = act(markTipSeen(firstVictory(), 'story:castle:boss'), { type: 'next' }, game)
+  const paused = choose(enter(cleared, game, 27, 'ice'), game)
+  const loaded = decodeSave(paused, game)
+  if (!loaded.ok) throw Error(loaded.reason)
+  expect(endingScene(loaded.save, () => true)).toEqual({ kind: 'ending', areaId })
+  const result = appReducer(stateFor(loaded.save, 'map'), { type: 'castleHome', now: 100 })
+  const home = currentSave(result)
+  if (!home) throw Error('帰宅後の記録がありません')
+  expect(endingScene(home, () => true)).toBeNull()
+  expect(home.progress).toEqual(paused.progress)
+  expect(home.events).toEqual(paused.events)
+  expect(home.run).toEqual(paused.run)
+  const resumed = appReducer(result, { type: 'navigate', route: 'play', now: 101 })
+  expect(resumed.route).toBe('play')
+  expect(currentSave(resumed)?.run?.battle?.phase).toBe('question')
 })

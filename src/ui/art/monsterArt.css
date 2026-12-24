@@ -71,6 +71,16 @@
   -webkit-user-drag: none;
 }
 
+.monster-art-pic .monster-lids {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  animation: monster-blink 4.3s step-end infinite 1.2s;
+}
+
 /* まばたき：目のまわりだけ、閉じた絵を一瞬かさねる */
 .monster-art-pic img.monster-art-blink {
   opacity: 0;
@@ -290,6 +300,7 @@
 
 /* 止める（still）と、動きを減らす設定：動きをなくし、まばたきの絵は隠したまま */
 .monster-art[data-still] .monster-art-pic,
+.monster-art[data-still] .monster-art-pic .monster-art-blink,
 .monster-art[data-still] .monster-art-pic img {
   animation: none;
 }
@@ -298,6 +309,7 @@
   .monster-art-pic,
   .monster-art[data-calm] .monster-art-pic,
   .monster-art-pic img,
+  .monster-art-pic .monster-art-blink,
   .monster-art[data-pose] .monster-art-flash,
   .monster-art[data-pose] .monster-art-frame,
   .monster-art[data-pose] .monster-art-pic img {

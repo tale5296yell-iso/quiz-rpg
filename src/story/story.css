@@ -508,7 +508,7 @@
 .st-flip .st-mon-art {
   transform: scaleX(-1);
 }
-.st-asleep .monster-art-pic img.monster-art-blink {
+.st-asleep .monster-art-pic .monster-art-blink {
   animation: none;
   opacity: 1;
 }

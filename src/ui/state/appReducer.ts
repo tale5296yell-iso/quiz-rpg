@@ -446,21 +446,21 @@ function reduce(state: AppState, action: AppAction): AppState {
         save.tutorial.seenTips.includes('story:castle:ending')
       )
         return state
-      if (
-        save.run &&
-        (save.run.areaId !== 'castle' ||
-          !save.run.battle?.isBoss ||
-          save.run.battle.phase !== 'won')
-      )
-        return state
-      const done = save.run ? step(save, { type: 'next', seq: save.eventSeq }, ctx) : save
-      if (done.run) return state
+      // 物語の読み込みが復旧したときは、別の面を中断していることがある。
+      // 魔王の初勝利だけを終了し、その後に始めた冒険は現在地ごと残す。
+      const firstVictory =
+        save.run?.areaId === 'castle' &&
+        save.run.battle?.isBoss &&
+        save.run.battle.phase === 'won' &&
+        save.events.some((e) => e.type === 'areaCleared' && e.firstClear)
+      const done = firstVictory ? step(save, { type: 'next', seq: save.eventSeq }, ctx) : save
+      if (firstVictory && done.run) return state
       const read = ['story:castle:letter', 'story:castle:ending'].reduce(markTipSeen, done)
       return {
         ...replacePlayer(state, {
           ...read,
           updatedAt: action.now,
-          progress: { ...read.progress, lastAreaId: 'forest' },
+          progress: read.run ? read.progress : { ...read.progress, lastAreaId: 'forest' },
         }),
         ...CLOSED,
         route: 'map',

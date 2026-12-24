@@ -13,6 +13,7 @@ import {
   type MonsterPose,
   monsterArtView,
 } from '../view/artView.ts'
+import { Eyelids } from './Eyelids.tsx'
 import '../art/monsterArt.css'
 import '../art/rareBody.css'
 
@@ -142,6 +143,12 @@ export function MonsterArt({
                 />
               ))
             : null}
+          {defeatedFace === null && view.blink === null ? (
+            <Eyelids
+              sprite={art.image}
+              talk={portrait !== undefined && view.base === portrait.url}
+            />
+          ) : null}
           {defeatedFace === null && view.blink !== null ? (
             <img
               className="monster-art-blink"

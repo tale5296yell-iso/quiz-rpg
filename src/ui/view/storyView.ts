@@ -99,15 +99,17 @@ export function entryScene(save: Save, areaId: string, has: HasScene): StoryScen
   return scene
 }
 
-/**
- * 章の終わり（地図へ戻ったとき）。ぬしの前の物語を見て、勝ったエリアで、まだ見ていなければ出す。
- * 見終わる前にアプリを閉じても、次に地図を開いたときに出る。物語の前に勝っていたエリアでは出さない
- */
+// 物語が入る前に勝っていたエリアでは章末を省いて手紙だけを渡す。
+// 城の結末は例外。物語を読み込めなかったときも、復旧したら三問から読めるようにする。
+function skipEnding(save: Save, areaId: string): boolean {
+  return areaId !== 'castle' && !save.tutorial.seenTips.includes(bossTip(areaId))
+}
+
+/** 地図を開いたとき、クリアしたエリアの未読の章末を出す。途中で閉じても次に再開できる。 */
 export function endingScene(save: Save, has: HasScene): StoryScene | null {
   for (const areaId of save.progress.clearedAreaIds) {
     const scene: StoryScene = { kind: 'ending', areaId }
-    if (save.tutorial.seenTips.includes(bossTip(areaId)) && !seen(save, scene) && has(scene))
-      return scene
+    if (!skipEnding(save, areaId) && !seen(save, scene) && has(scene)) return scene
   }
   return null
 }
@@ -274,7 +276,7 @@ function battleSceneOf(save: Save, areaId: string): StoryScene | null {
 
 /**
  * 受け取った手紙（章の順）。渡される前の手紙は並べない。13章は初戦前の手紙を閉じた時、他は章の終わりに letterTip が付く。
- * 物語を入れる前に勝っていたエリア（ぬしの前を見ていない）は、章の終わりが出ないので、はじめから並べる
+ * 章の終わりを省くエリアの手紙は、はじめから並べる
  */
 export function receivedLetters(
   save: Save,
@@ -285,7 +287,7 @@ export function receivedLetters(
   return ctx.content.areas.flatMap(({ id }) =>
     hasLetter(id) &&
     (tips.includes(letterTip(id)) ||
-      (save.progress.clearedAreaIds.includes(id) && !tips.includes(bossTip(id))))
+      (save.progress.clearedAreaIds.includes(id) && skipEnding(save, id)))
       ? [{ areaId: id, unread: !tips.includes(letterTip(id)) }]
       : [],
   )

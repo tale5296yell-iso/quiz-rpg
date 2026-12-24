@@ -121,6 +121,13 @@ export function WhistleOverlay({
   const deep = phase !== 'blow'
   const shown = phase === 'closed' || phase === 'open' || phase === 'result'
   const banner = kind === 'boss' ? WHISTLE.bossBanner : kind === 'rare' ? WHISTLE.rareBanner : null
+  // 戦闘と同じ個別の倍率を、影絵から結果まで一度だけ適用する。
+  const image = result.monster.art.image
+  const art = image === undefined ? undefined : catalog.monsters[image]
+  const frame = {
+    '--wh-scale': kind === 'boss' ? 1.75 : Math.min(1.6, art?.battleScale ?? art?.scale ?? 1),
+    '--wh-aspect': art?.aspect ?? 1,
+  } as CSSProperties
   const stage = (
     <>
       <span className="wh-bg" aria-hidden="true">
@@ -167,7 +174,7 @@ export function WhistleOverlay({
           <Ruby text={say(WHISTLE.calling)} mode={mode} />
         </span>
       ) : null}
-      {banner !== null && (phase === 'open' || phase === 'result') ? (
+      {banner !== null ? (
         <span className={`wh-banner ${kind === 'boss' ? 'wh-banner-boss' : ''}`}>
           <Ruby text={say(banner)} mode={mode} />
         </span>
@@ -187,70 +194,67 @@ export function WhistleOverlay({
       aria-modal="true"
       aria-label={toPlainText(say(WHISTLE.calling))}
     >
-      {phase !== 'result' ? (
-        <button
-          type="button"
-          className="wh-stage"
-          onClick={skip}
-          aria-label={toPlainText(say(COMMON.skip))}
-        >
-          {stage}
-        </button>
-      ) : (
-        <div className="wh-stage">
-          {stage}
-          {/* 結果：上から 帯・モンスター・せりふの吹き出し・窓 の4段（grid）。モンスターと窓は重ならない（UI レビュー 2026-12-12） */}
-          {quote !== null ? (
-            <p className="wh-say ruby-lines">
-              <Ruby text={say(quote)} mode={mode} />
+      <div className="wh-stage" style={frame}>
+        {stage}
+        {!result.first && phase !== 'result' ? (
+          <button
+            type="button"
+            className="wh-skip"
+            onClick={skip}
+            aria-label={toPlainText(say(COMMON.skip))}
+          />
+        ) : null}
+        {/* 結果：上から 帯・モンスター・せりふの吹き出し・窓 の4段（grid）。モンスターと窓は重ならない（UI レビュー 2026-12-12） */}
+        {quote !== null ? (
+          <p className="wh-say ruby-lines">
+            <Ruby text={say(quote)} mode={mode} />
+          </p>
+        ) : null}
+        <Window boss={kind === 'boss'} className="wh-card" ariaLive="polite">
+          <h2 className="wh-result-title ruby-lines">
+            <Ruby text={headline} mode={mode} />
+          </h2>
+          {lines.length > 0 ? (
+            <ul className="wh-result-lines">
+              {lines.map((line, i) => (
+                <li
+                  key={line.kind}
+                  className={`wh-chip ruby-lines ${line.hi ? 'wh-chip-hi' : ''}`}
+                  style={{ '--i': i } as CSSProperties}
+                >
+                  <Ruby text={lineText(line)} mode={mode} />
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          {/* 吹いた星は空になり、残りの かけらの分だけ満ち直す（1回目と、演出を見せない設定のとき） */}
+          {story !== null && (result.first || reduced) ? (
+            <div className="st-result-star">
+              {reduced ? (
+                <>
+                  <story.WhistleStar fill={1} />
+                  <span aria-hidden="true">→</span>
+                </>
+              ) : null}
+              <story.WhistleStar fill={refill} from={0} />
+            </div>
+          ) : null}
+          {result.first ? (
+            <p className="wh-result-guide ruby-lines">
+              <Ruby
+                text={
+                  story?.firstGuide(refill >= 1, result.cost - result.shards) ??
+                  say(WHISTLE.guide, { n: result.cost })
+                }
+                mode={mode}
+              />
             </p>
           ) : null}
-          <Window boss={kind === 'boss'} className="wh-card" ariaLive="polite">
-            <h2 className="wh-result-title ruby-lines">
-              <Ruby text={headline} mode={mode} />
-            </h2>
-            {lines.length > 0 ? (
-              <ul className="wh-result-lines">
-                {lines.map((line, i) => (
-                  <li
-                    key={line.kind}
-                    className={`wh-chip ruby-lines ${line.hi ? 'wh-chip-hi' : ''}`}
-                    style={{ '--i': i } as CSSProperties}
-                  >
-                    <Ruby text={lineText(line)} mode={mode} />
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-            {/* 吹いた星は空になり、残りの かけらの分だけ満ち直す（1回目と、演出を見せない設定のとき） */}
-            {story !== null && (result.first || reduced) ? (
-              <div className="st-result-star">
-                {reduced ? (
-                  <>
-                    <story.WhistleStar fill={1} />
-                    <span aria-hidden="true">→</span>
-                  </>
-                ) : null}
-                <story.WhistleStar fill={refill} from={0} />
-              </div>
-            ) : null}
-            {result.first ? (
-              <p className="wh-result-guide ruby-lines">
-                <Ruby
-                  text={
-                    story?.firstGuide(refill >= 1, result.cost - result.shards) ??
-                    say(WHISTLE.guide, { n: result.cost })
-                  }
-                  mode={mode}
-                />
-              </p>
-            ) : null}
-            <CmdButton variant="primary" wide onClick={onDone}>
-              <Ruby text={say(WHISTLE.ok)} mode={mode} />
-            </CmdButton>
-          </Window>
-        </div>
-      )}
+          <CmdButton variant="primary" wide onClick={onDone}>
+            <Ruby text={say(WHISTLE.ok)} mode={mode} />
+          </CmdButton>
+        </Window>
+      </div>
     </div>
   )
 }

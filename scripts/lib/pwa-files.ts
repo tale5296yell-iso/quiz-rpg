@@ -4,7 +4,7 @@ import areasJson from '../../src/data/areas.json' with { type: 'json' }
 import artJson from '../../src/data/art.json' with { type: 'json' }
 import monstersJson from '../../src/data/monsters.json' with { type: 'json' }
 import { AreasFileSchema, ArtCatalogSchema, MonstersFileSchema } from '../../src/data/schema.ts'
-import { castlePictures, chapterPictures } from '../../src/story/pictureGroups.ts'
+import { castlePictures, chapterPictures, talkPictures } from '../../src/story/pictureGroups.ts'
 import { deferredMonsterFiles, deferredMonsterImages } from '../../src/ui/view/deferredArt.ts'
 
 /** アイコン（public/ の直下に置き、dist の直下に配る。ハッシュは付かない） */
@@ -191,6 +191,9 @@ export const { url: DEFERRED_MONSTER_URL, globs: DEFERRED_MONSTER_GLOBS } = defe
 
 /** 物語の先読みと同じ一覧。短い名前の挿絵もあるので、接頭辞では判定しない。 */
 export const DEFERRED_STORY_BASENAMES: readonly string[] = [
+  ...Object.entries(talkPictures).flatMap(([id, { blink }]) =>
+    blink ? [`talk-${id}`, `talk-${id}-blink`] : [`talk-${id}`],
+  ),
   ...Object.values(chapterPictures)
     .flat()
     .map((key) => `story-${key.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}`),

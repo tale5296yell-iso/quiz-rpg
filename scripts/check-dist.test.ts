@@ -1,7 +1,10 @@
 import { readFileSync } from 'node:fs'
 import { matchesGlob, resolve } from 'node:path'
-import { describe, expect, it } from 'vitest'
+import { assert, describe, expect, it } from 'vitest'
+import { talkPictures } from '../src/story/pictureGroups.ts'
+import { webpSize } from './lib/art-image.ts'
 import {
+  ASPECT_TOLERANCE,
   MAX_AREA_BACKDROP_BYTES,
   MAX_AREA_MONSTER_BYTES,
   MAX_IMAGE_BYTES,
@@ -71,6 +74,21 @@ describe('containsText', () => {
 })
 
 describe('物語（M22。本番の dist にも入れる。Q7）', () => {
+  it.each(Object.entries(talkPictures))(
+    '%s の会話の立ち絵は指定の縦横比で、閉じ目も同寸',
+    (id, pose) => {
+      const size = (name: string) =>
+        webpSize(
+          readFileSync(resolve(import.meta.dirname, '../src/story/assets', `talk-${name}.webp`)),
+        )
+      const body = size(id)
+      assert(body !== null)
+      const actual = body.width / body.height
+      expect(Math.abs(actual - pose.aspect) / actual).toBeLessThanOrEqual(ASPECT_TOLERANCE)
+      if (pose.blink) expect(size(`${id}-blink`)).toEqual(body)
+    },
+  )
+
   it('目印は、それぞれのファイルに本当にある', () => {
     for (const [file, markers] of Object.entries(STORY_MARKERS_BY_FILE)) {
       const source = readFileSync(resolve(import.meta.dirname, '..', file), 'utf8')

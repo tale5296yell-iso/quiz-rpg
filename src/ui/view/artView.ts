@@ -8,6 +8,14 @@ import { areaMonsterIds, areaRareIds, areaTrainingIds, stageAt } from '../../gam
 
 export type ArtUrls = Readonly<Record<string, string>>
 
+/** 会話など、普段と姿勢の違う立ち絵。目や腕の位置も別になる。 */
+export type MonsterPortrait = {
+  readonly url: string
+  readonly aspect: number
+  /** 同寸で、まぶた以外は透明。読み込めない間も立ち絵は見せる。 */
+  readonly blink?: string
+}
+
 /** 敵の構え（M9 の D5）：待機・登場・被弾・攻撃（前に出る）・倒れる */
 export type MonsterPose = 'idle' | 'appear' | 'hit' | 'lunge' | 'down'
 
@@ -37,7 +45,10 @@ export type MonsterArtView =
        */
       readonly still: string
       readonly arms: readonly ArmView[]
-      readonly blink: { readonly url: string; readonly eyes: NonNullable<ArtSet['eyes']> } | null
+      readonly blink: {
+        readonly url: string
+        readonly eyes: NonNullable<ArtSet['eyes']> | null
+      } | null
       /** やられた顔（ボス。なければ・読めなければ null。M9 の D5） */
       readonly defeated: string | null
       /** この絵で読む URL の全部（やられた顔を含む） */
@@ -51,11 +62,32 @@ export function monsterArtView(
   urls: ArtUrls,
   failed: readonly string[],
   placement: 'battle' | 'normal' = 'normal',
+  portrait?: MonsterPortrait,
 ): MonsterArtView {
   const emoji: MonsterArtView = { kind: 'emoji', emoji: art.emoji }
   if (art.image === undefined) return emoji
   const set = catalog.monsters[art.image]
   if (set === undefined) return emoji
+  // 会話の姿だけで一組。戦闘の差分は重ねず、読めなければ普段の一組を使う。
+  if (placement === 'normal' && portrait !== undefined && !failed.includes(portrait.url)) {
+    const blink =
+      portrait.blink !== undefined && !failed.includes(portrait.blink)
+        ? { url: portrait.blink, eyes: null }
+        : null
+    return {
+      kind: 'image',
+      aspect: portrait.aspect,
+      scale: set.scale ?? 1,
+      calm: true,
+      base: portrait.url,
+      full: null,
+      still: portrait.url,
+      arms: [],
+      blink,
+      defeated: null,
+      urls: blink === null ? [portrait.url] : [portrait.url, blink.url],
+    }
+  }
   const files = artSetFiles(art.image, set)
   const url = (name: string | null): string | null => {
     if (name === null) return null

@@ -49,6 +49,29 @@ const urls = {
 }
 
 describe('monsterArtView（M8 の C9）', () => {
+  it('会話では立ち絵と同じ姿勢のまばたきだけを重ね、戦闘や図鑑には持ち込まない', () => {
+    const art = { emoji: '🐻', image: 'kumagon' }
+    const pose = { aspect: 1.1, url: '/talk.webp', blink: '/talk-blink.webp' }
+    const normal = monsterArtView(art, catalog, urls, [])
+    expect(monsterArtView(art, catalog, urls, [], 'normal', pose)).toMatchObject({
+      kind: 'image',
+      aspect: pose.aspect,
+      scale: 0.8,
+      calm: true,
+      base: pose.url,
+      full: null,
+      arms: [],
+      blink: { url: pose.blink, eyes: null },
+      urls: [pose.url, pose.blink],
+    })
+    expect(monsterArtView(art, catalog, urls, [pose.blink], 'normal', pose)).toMatchObject({
+      base: pose.url,
+      blink: null,
+    })
+    expect(monsterArtView(art, catalog, urls, [pose.url], 'normal', pose)).toEqual(normal)
+    expect(monsterArtView(art, catalog, urls, [], 'battle', pose)).toEqual(normal)
+  })
+
   it('戦闘だけの倍率で図鑑・仲間・物語の絵は大きくならない。指定がなければ共通の倍率を使う', () => {
     const art = { emoji: '🍄', image: 'kinokon' }
     const sized = {

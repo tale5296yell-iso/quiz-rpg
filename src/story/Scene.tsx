@@ -24,6 +24,7 @@ import { backdropUrl } from '../ui/view/artView.ts'
 import type { StoryScene } from '../ui/view/storyView.ts'
 import { typeDurationMs } from '../ui/view/typewriter.ts'
 import { CHALLENGE_HOLD_MS, CHALLENGE_MS, ChallengeBack, ChallengeBand } from './Challenge.tsx'
+import { talkPortraits } from './deferredPictures.ts'
 import { storyText } from './glue.ts'
 import { LetterPaper, LetterSheet } from './LetterPaper.tsx'
 import { nextRoadUrl, RoadWalk, returnToRoad } from './RoadWalk.tsx'
@@ -549,6 +550,7 @@ export function Scene({
             >
               <MonsterArt
                 art={standing.art}
+                portrait={talkPortraits.get(standing.baseId)}
                 catalog={ctx.content.art}
                 label={toPlainText(standing.name)}
                 imageRef={fadeIn ? waitForPortrait : undefined}

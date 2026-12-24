@@ -1,11 +1,10 @@
 // BGM の曲（M11 の D2・D4）。純粋なデータ。
-// タイトルと一部の道中には録音を使い、ほかの曲は従来の楽譜を使う。
+// タイトル・地図と一部の道中には録音を使い、ほかの曲は従来の楽譜を使う。
 
 import type { InstrumentId } from './instruments.ts'
 import { chordPart, joinParts, stretch, thirdBelow, transpose } from './score.ts'
 
 export const SCORE_IDS = [
-  'map',
   'ruins',
   'fruit',
   'snow',
@@ -24,7 +23,7 @@ export const SCORE_IDS = [
   'bond',
 ] as const
 export type ScoreId = (typeof SCORE_IDS)[number]
-// タイトルと最初の森は初回保存。ほかの録音は初めて聴くときに保存する。
+// タイトル・地図と最初の森は初回保存。ほかの録音は初めて聴くときに保存する。
 export const LATER_RECORDING_IDS = [
   'cave',
   'library',
@@ -34,9 +33,9 @@ export const LATER_RECORDING_IDS = [
   'castle',
 ] as const
 export const AREA_RECORDING_IDS = ['forest', ...LATER_RECORDING_IDS] as const
-export const RECORDING_IDS = ['title', ...AREA_RECORDING_IDS] as const
+export const RECORDING_IDS = ['title', 'map', ...AREA_RECORDING_IDS] as const
 export type RecordingId = (typeof RECORDING_IDS)[number]
-export const TRACK_IDS = ['title', ...SCORE_IDS, ...AREA_RECORDING_IDS] as const
+export const TRACK_IDS = ['title', 'map', ...SCORE_IDS, ...AREA_RECORDING_IDS] as const
 export type TrackId = (typeof TRACK_IDS)[number]
 
 export type PartDef = {
@@ -99,50 +98,6 @@ function rest(bars: number, stepsPerBar: number): string {
 }
 
 const S = 8
-
-// ---- 地図：旅の途中（ト長調。軽い行進） ----
-const MAP_PROG = 'G | Em | C | D | G | Em | Am D | G | C | D | Bm | Em | C | D | Am | D7'
-const MAP: TrackDef = {
-  bpm: 108,
-  stepsPerBar: S,
-  bars: 16,
-  parts: [
-    {
-      inst: 'oboe',
-      gain: 0.45,
-      notes: joinParts(
-        'D5 - G5 - B5 - A5 G5',
-        'E5 - - - G5 - - -',
-        'E5 - G5 - C6 - B5 A5',
-        'A5 - - - F#5 - - -',
-        'D5 - G5 - B5 - G5 -',
-        'E6 - D6 - B5 - G5 -',
-        'A5 - C6 - F#5 - A5 -',
-        'G5 - - - - - . .',
-        rest(8, S),
-      ),
-    },
-    {
-      inst: 'flute',
-      gain: 0.48,
-      notes: joinParts(
-        rest(8, S),
-        'E5 - - G5 C6 - - -',
-        'D6 - - C6 A5 - - -',
-        'B5 - - A5 F#5 - D5 -',
-        'G5 - - F#5 E5 - - -',
-        'C6 - B5 - A5 - G5 -',
-        'F#5 - G5 - A5 - D5 -',
-        'C6 - - - A5 - E5 -',
-        'A5 - - - F#5 - E5 -',
-      ),
-    },
-    { inst: 'pizz', gain: 0.32, notes: chordPart(MAP_PROG, S, '1 . 5 . 8 . 5 .', 3) },
-    { inst: 'bass', gain: 0.36, notes: chordPart(MAP_PROG, S, '1 - - - 5 - - -', 2) },
-    { inst: 'strings', gain: 0.12, notes: chordPart(MAP_PROG, S, 'chord - - - chord - - -', 3) },
-    { inst: 'drums', gain: 0.28, notes: repeatBar('k . h . s . h .', 16) },
-  ],
-}
 
 // ---- 遺跡：照りつける砂漠の古い遺跡（ホ短調・100bpm。M17 の D5）。和声的短音階のレ♯と、半音上のファの和音で
 // 少し異国ふうに。旋律はオーボエ、伴奏は乾いたピチカートと軽い打楽器（はずむが乾いた音）、4小節ごとに遠くで
@@ -991,7 +946,6 @@ function repeatBar(bar: string, bars: number): string {
 }
 
 export const TRACKS: Readonly<Record<ScoreId, TrackDef>> = {
-  map: MAP,
   ruins: RUINS,
   fruit: FRUIT,
   snow: SNOW,
@@ -1032,7 +986,7 @@ export const AREA_TRACKS: Readonly<Record<string, TrackId>> = {
 
 /** 次に要りそうな曲（先に書き出しておく。D1）。エリアに入ると 3 秒で戦闘の曲に変わるので、地図で両方を作っておく */
 export const NEXT_TRACKS: Readonly<Record<TrackId, readonly ScoreId[]>> = {
-  title: ['map'],
+  title: [],
   // 地図で楽譜の曲を先に作る。録音は通信・メモリを節約するため選んだエリアだけを読む。
   map: [
     'ruins',

@@ -771,6 +771,7 @@ describe('エリア別に保存する道中曲', () => {
     'maskable-512.png',
     'apple-touch-icon.png',
     'assets/title-AbCdEfGh.mp3',
+    'assets/map-AbCdEfGh.mp3',
     'assets/forest-AbCdEfGh.mp3',
     'assets/steps-AbCdEfGh.mp3',
     'assets/ice-AbCdEfGh.webp',
@@ -787,7 +788,7 @@ describe('エリア別に保存する道中曲', () => {
     bytes: Object.fromEntries(deferred.map((file) => [file, 200_000])),
   }
 
-  it('6曲を後から保存し、主題・森・効果音と同名の絵は初回保存に残す', () => {
+  it('6曲を後から保存し、主題・地図・森・効果音と同名の絵は初回保存に残す', () => {
     expect(new Set(DEFERRED_BGM_BASENAMES)).toEqual(new Set(LATER_RECORDING_IDS))
     for (const file of input.allFiles) {
       expect(DEFERRED_BGM_GLOBS.some((glob) => matchesGlob(file, glob))).toBe(

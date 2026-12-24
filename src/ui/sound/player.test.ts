@@ -127,6 +127,25 @@ describe('録音した曲', () => {
     })
   })
 
+  it('地図曲を使う画面の間は同じ録音を止めずにくり返す', async () => {
+    const { start, fetchAudio, createBufferSource } = recordedBrowser()
+    const player = await import('./player.ts')
+    const { bgmOf } = await import('./bgm/select.ts')
+    player.setBgmEnabled(true)
+    for (const screen of ['map', 'status', 'companions', 'zukan', 'afterClear', 'map'] as const) {
+      player.setBgm(bgmOf(screen, null, null))
+      await vi.waitFor(() => expect(player.currentBgmId()).toBe('map'))
+    }
+    expect(start).toHaveBeenCalledTimes(1)
+    expect(fetchAudio).toHaveBeenCalledTimes(1)
+    expect(fetchAudio).toHaveBeenCalledWith(expect.stringContaining('map.mp3'), expect.anything())
+    expect(createBufferSource.mock.results[0]?.value).toMatchObject({
+      loop: true,
+      loopStart: 0,
+      loopEnd: 30,
+    })
+  })
+
   it.each(['forest', 'cave', 'library'] as const)(
     '%s の一覧から道中まで録音を続ける',
     async (id) => {

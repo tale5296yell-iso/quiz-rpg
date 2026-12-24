@@ -10,6 +10,7 @@ import darkforest from '../../assets/bgm/darkforest.mp3'
 import forest from '../../assets/bgm/forest.mp3'
 import ice from '../../assets/bgm/ice.mp3'
 import library from '../../assets/bgm/library.mp3'
+import map from '../../assets/bgm/map.mp3'
 import skytemple from '../../assets/bgm/skytemple.mp3'
 import title from '../../assets/bgm/title.mp3'
 import { planBgm, shouldRender } from './bgm/reconcile.ts'
@@ -221,6 +222,7 @@ const renders = new Map<ScoreId, Promise<boolean>>()
 
 const recordings: Readonly<Record<RecordingId, string>> = {
   title,
+  map,
   forest,
   cave,
   library,

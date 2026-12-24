@@ -187,7 +187,7 @@ function deferredAssetsRule(basenames: readonly string[], extension: 'webp' | 'm
   }
 }
 
-/** タイトル・はじまりの森は初回保存。それ以外の道中曲は初めて聴くときに保存する。 */
+/** タイトル・地図・はじまりの森は初回保存。それ以外の道中曲は初めて聴くときに保存する。 */
 export const DEFERRED_BGM_BASENAMES = [
   'cave',
   'library',

@@ -76,10 +76,14 @@ describe('bgmOf', () => {
     })
   })
 
-  it('地図・ステータス・図鑑は map', () => {
-    for (const screen of ['map', 'afterClear', 'status', 'zukan'] as const) {
+  it('地図・クリア後・ステータス・仲間・図鑑は同じ地図曲', () => {
+    for (const screen of ['map', 'afterClear', 'status', 'companions', 'zukan'] as const) {
       expect(bgmOf(screen, zako, null)).toEqual({ id: 'map', delayMs: 0 })
     }
+  })
+
+  it('エリアの曲がない場合はクリアの短い曲の後に地図曲を流す', () => {
+    expect(bgmOf('stageClear', null, null)?.after).toBe('map')
   })
 
   it('道中（歩く間・道中の再開の画面）はエリアの曲', () => {

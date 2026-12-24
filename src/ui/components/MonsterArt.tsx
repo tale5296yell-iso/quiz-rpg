@@ -9,6 +9,7 @@ import { useBlockedArt } from '../art/encounterArt.tsx'
 import { markArtFailed } from '../art/preload.ts'
 import { type ArmView, type MonsterPose, monsterArtView } from '../view/artView.ts'
 import '../art/monsterArt.css'
+import '../art/rareBody.css'
 
 type Props = {
   readonly art: MonsterArtData
@@ -17,6 +18,8 @@ type Props = {
   readonly label: string
   /** 画像で表示するときだけ、絵全体の箱を渡す（物語の登場演出用） */
   readonly imageRef?: Ref<HTMLSpanElement>
+  /** 戦闘中のレアの光。呼吸・まばたきとは独立して、足もとを基準にする。 */
+  readonly glimmer?: boolean
   readonly placement?: 'battle' | 'normal'
   /** 動きを止める（倒れた見た目・被弾のとき） */
   readonly still?: boolean
@@ -47,6 +50,7 @@ export function MonsterArt({
   label,
   imageRef,
   placement,
+  glimmer = false,
   still = false,
   pose = 'idle',
   face = 'normal',
@@ -89,6 +93,7 @@ export function MonsterArt({
     <span
       className={`monster-art ${className}`}
       ref={imageRef}
+      data-sprite={art.image}
       data-still={still || defeatedFace !== null ? '' : undefined}
       data-calm={view.calm ? '' : undefined}
       data-pose={poseAttr}
@@ -140,6 +145,15 @@ export function MonsterArt({
         </span>
         {/* 白く光る層（被弾・倒れる。opacity だけを動かす） */}
         <span className="monster-art-flash" style={flashStyle} />
+        {glimmer ? (
+          <span className="mon-rare" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+            <i />
+            <i />
+          </span>
+        ) : null}
         {showGuides ? <Guides view={view} /> : null}
       </span>
     </span>

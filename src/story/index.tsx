@@ -11,6 +11,7 @@ import { prepareBgm } from '../ui/sound/player.ts'
 import type { StoryUi } from '../ui/story/types.ts'
 import castleStrike from './assets/castle/k3.webp'
 import { castleTalker, hasStory, StoryPlayer } from './CastlePlayer.tsx'
+import { storyPictures } from './deferredPictures.ts'
 import { LetterBook } from './LetterBook.tsx'
 import { MapArrival } from './MapArrival.tsx'
 import { MapJoin } from './MapJoin.tsx'
@@ -20,6 +21,7 @@ import { WhistleStar } from './WhistleStar.tsx'
 
 export const storyUi: StoryUi = {
   castleStrike,
+  storyPictures,
   prepare: () => prepareBgm('home'),
   prepareMeet: () => prepareBgm('meet'),
   has: hasStory,

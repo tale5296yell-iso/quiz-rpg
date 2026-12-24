@@ -307,7 +307,7 @@ function reduce(state: AppState, action: AppAction): AppState {
       if (ctx === null || save === null) return state
       const first = action.bodies[0]
       if (first === undefined) return state
-      // ステージ一覧から：入る（startStage）か、このエリアの別のステージの run から出て入る（exit → startStage）
+      // ステージ一覧から：入る（startStage）か、別のステージの run から出て入る（exit → startStage）
       // 修行（M21 の D2）も、ステージ一覧から始める
       const fromStages =
         state.route === 'stages' &&
@@ -328,7 +328,11 @@ function reduce(state: AppState, action: AppAction): AppState {
       let seq = action.seq
       for (const body of action.bodies) {
         const stepped = step(next, { ...body, seq }, ctx)
-        if (stepped === next) break
+        if (stepped === next) {
+          // 切り替え先に入れなければ、途中のステージから出る操作も取り消す。
+          if (fromStages && first.type === 'exit') return state
+          break
+        }
         next = stepped
         seq = stepped.eventSeq
       }

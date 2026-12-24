@@ -38,11 +38,16 @@ import {
   DEFERRED_MONSTER_BASENAMES,
   DEFERRED_MONSTER_GLOBS,
   DEFERRED_MONSTER_URL,
+  DEFERRED_STORY_BASENAMES,
+  DEFERRED_STORY_GLOBS,
+  DEFERRED_STORY_URL,
   deferredBackdropArea,
   deferredMonsterArea,
   isPrecacheExempt,
   MAX_PWA_ICON_BYTES,
   PWA_PRECACHE_GLOBS,
+  STORY_PICTURES_CACHE,
+  STORY_PICTURES_MAX_ENTRIES,
 } from './lib/pwa-files.ts'
 
 const NOINDEX = '<meta name="robots" content="noindex, nofollow" />'
@@ -299,6 +304,7 @@ describe('PWA（M18 の D9）', () => {
   const allFiles = [...served, '_headers', 'sw.js', 'workbox-a1b2.js', 'assets/f-a1.woff']
 
   it('Service Worker の一覧を読む', () => {
+    expect(precacheUrls('precacheAndRoute([{ "url": "/index.html" }])')).toEqual(['index.html'])
     expect(precacheUrls(sw(['index.html', 'assets/a.js']))).toEqual(['index.html', 'assets/a.js'])
   })
 
@@ -657,5 +663,79 @@ describe('先に保存しないモンスターの絵（M28 の前の案B）', ()
     expect(
       DEFERRED_MONSTER_URL?.test(`/assets/${DEFERRED_MONSTER_BASENAMES[0]}-AbCdEfGh.webp`),
     ).toBe(true)
+  })
+})
+
+describe('章ごとに保存する物語の挿絵', () => {
+  const served = [
+    'pwa-192.png',
+    'pwa-512.png',
+    'maskable-512.png',
+    'apple-touch-icon.png',
+    'assets/stars-night-AbCdEfGh.webp',
+  ]
+  const deferred = ['assets/stars-AbCdEfGh.webp', 'assets/story-festival-tags-Ab_d-fGh.webp']
+  const files = [...served, ...deferred]
+  const precache = served.map((url) => `{url:"${url}"}`).join(',')
+  const pattern = /\/assets\/(?:stars|story-festival-tags)-[\w-]{8}\.webp$/
+  const route = `s.registerRoute(${pattern},new s.CacheFirst({cacheName:"${STORY_PICTURES_CACHE}",plugins:[new s.ExpirationPlugin({maxEntries:4})]}),"GET")`
+  const swContent = `precacheAndRoute([${precache}]);${route}`
+  const input = {
+    swContent,
+    hasManifest: true,
+    allFiles: files,
+    storyPictures: ['stars', 'story-festival-tags'],
+    bytes: Object.fromEntries(files.map((f) => [f, deferred.includes(f) ? 1000 : 0])),
+  }
+
+  it('対象の挿絵だけを初回保存から外し、章ごとに保存する量を別に数える', () => {
+    const report = checkPwa(input)
+    expect(report.errors).toEqual([])
+    expect(report.notes.join('\n')).toContain('先に保存しない物語の挿絵 2 個、合計 2kB')
+    expect(report.notes.join('\n')).toContain('先に保存する量 0kB')
+  })
+
+  it('初回保存への混入、保存先の漏れや巻き込み、保存数の不足を検出する', () => {
+    for (const [content, message] of [
+      [`${swContent};{url:"${deferred[0]}"}`, 'が先に保存の一覧に入っています'],
+      [precache, 'story-pictures）がありません'],
+      [swContent.replace('stars|', ''), 'story-pictures の決まりに当たりません'],
+      [swContent.replace('stars|', 'stars|stars-night|'), 'story-pictures の対象外'],
+      [swContent.replace('maxEntries:4', 'maxEntries:3'), 'maxEntries（3）'],
+    ] as const) {
+      expect(checkPwa({ ...input, swContent: content }).errors.join('\n')).toContain(message)
+    }
+  })
+
+  it('ハッシュが8文字でない場合や同名の挿絵が重複した場合に検出する', () => {
+    const bad = [
+      ...served,
+      'assets/stars-AbCdEfG.webp',
+      'assets/story-festival-tags-Ab_d-fGh.webp',
+      'assets/story-festival-tags-12345678.webp',
+    ]
+    const errors = checkPwa({ ...input, allFiles: bad }).errors.join('\n')
+    expect(errors).toContain('stars が dist に 0 件')
+    expect(errors).toContain('story-festival-tags が dist に 2 件')
+  })
+
+  it('実データの全件で保存先と除外の対象が一致し、似た名前の画像には当たらない', () => {
+    expect(new Set(DEFERRED_STORY_BASENAMES).size).toBe(DEFERRED_STORY_BASENAMES.length)
+    expect(STORY_PICTURES_MAX_ENTRIES).toBe(DEFERRED_STORY_BASENAMES.length * 2)
+    for (const base of DEFERRED_STORY_BASENAMES) {
+      const file = `assets/${base}-Ab_d-fGh.webp`
+      expect(DEFERRED_STORY_GLOBS.filter((glob) => matchesGlob(file, glob))).toHaveLength(1)
+      expect(DEFERRED_STORY_URL?.test(`/${file}`)).toBe(true)
+      expect(DEFERRED_MONSTER_URL?.test(`/${file}`)).toBe(false)
+      expect(DEFERRED_BACKDROP_URL.test(`/${file}`)).toBe(false)
+    }
+    for (const path of [
+      ...served,
+      'assets/hat-123456789.webp',
+      'assets/story-festival-12345678.webp',
+    ]) {
+      expect(DEFERRED_STORY_URL?.test(`/${path}`)).toBe(false)
+      expect(DEFERRED_STORY_GLOBS.some((glob) => matchesGlob(path, glob))).toBe(false)
+    }
   })
 })

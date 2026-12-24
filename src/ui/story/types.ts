@@ -79,6 +79,7 @@ export type LetterBookProps = {
 /** 物語の部品と文（src/story/index.tsx が作る） */
 export type StoryUi = {
   readonly castleStrike?: string
+  readonly storyPictures: Readonly<Record<string, readonly string[]>>
   /** プロローグの曲を先に作っておく（プレイヤーを作る画面で呼ぶ） */
   readonly prepare: () => void
   /** ぬしと初めて話す曲を先に作っておく（戦闘の間に呼ぶ） */

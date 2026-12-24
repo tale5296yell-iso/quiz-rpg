@@ -883,9 +883,8 @@
   .fw-speedlines {
     display: none;
   }
-  /* 動きを減らす設定では、きらめきは動かさず光らせるだけ */
-  .fw-sparkles i {
-    animation: none;
-    opacity: 0.9;
+  /* 金の「！」を残し、止まった星は出さない。 */
+  .fw-sparkles {
+    display: none;
   }
 }

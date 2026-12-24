@@ -94,7 +94,7 @@ export type StageSelectView = {
   readonly runStageIndex: number | null
   /** このエリアの修行の途中（ステージには入れない。「修行の 続きを 終えてからね」。M21 の D5） */
   readonly runTraining: boolean
-  /** ほかのエリアに進行中の run があって入れない */
+  /** ほかのエリアで修行中は、金のはねを使った修行を中断させない */
   readonly blocked: boolean
 }
 
@@ -169,7 +169,7 @@ export function stageSelectView(save: Save, area: Area, ctx: GameContext): Stage
     defaultIndex: runStageIndex ?? reachable,
     runStageIndex,
     runTraining: runHere && runStageIndex === null,
-    blocked: save.run !== null && !runHere,
+    blocked: save.run?.mode === 'training' && !runHere,
   }
 }
 
@@ -177,7 +177,7 @@ export function stageSelectView(save: Save, area: Area, ctx: GameContext): Stage
  * 選んだステージの主なボタン。
  * - continue：このエリアの run のステージ（［続きから］）
  * - enter：新しく入る（［行く！］）。run が別のステージにあれば、出てから入る（switch）
- * - none：押せない（まだ行けない・このエリアの修行の途中・ほかのエリアの冒険が続いている・決着の結果表示で出られない）
+ * - none：押せない（まだ行けない・修行の途中・決着の結果表示で出られない）
  */
 export type StageAction = 'continue' | 'enter' | 'switch' | 'none'
 
@@ -186,7 +186,7 @@ export function stageAction(view: StageSelectView, selected: number, save: Save)
   if (chip === undefined || view.blocked || view.runTraining) return 'none'
   if (view.runStageIndex === selected) return 'continue'
   if (!chip.reachable) return 'none'
-  if (view.runStageIndex === null) return 'enter'
+  if (save.run === null) return 'enter'
   return canExit(save) ? 'switch' : 'none'
 }
 

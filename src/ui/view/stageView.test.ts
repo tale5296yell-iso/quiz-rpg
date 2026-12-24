@@ -107,12 +107,32 @@ describe('stageAction', () => {
     expect(stageAction(v, 1, save)).toBe('none')
   })
 
-  it('ほかのエリアの冒険が続いていれば押せない', () => {
-    const playing = enter(veteran(), ctx)
+  it('同じエリアでも別のエリアでも、進行中のステージ以外は切り替えの確認に進む', () => {
+    const base = veteran()
+    const cleared = { ...base, progress: { ...base.progress, clearedAreaIds: ['forest'] } }
+    const playing = enter(cleared, ctx)
+    const here = view(playing)
+    expect(stageAction(here, 0, playing)).toBe('continue')
+    expect(stageAction(here, 1, playing)).toBe('switch')
+    expect(stageAction(here, 2, playing)).toBe('switch')
     const other: Save = { ...playing, run: { ...runOf(playing), areaId: 'cave' } }
     const v = view(other)
-    expect(v.blocked).toBe(true)
-    expect(stageAction(v, 0, other)).toBe('none')
+    expect(v.blocked).toBe(false)
+    expect(stageAction(v, 0, other)).toBe('switch')
+    expect(stageAction(v, 2, other)).toBe('switch')
+  })
+
+  it('続きがあっても、未解放のステージや勝敗確定前の撤退は許可しない', () => {
+    const playing = enter(veteran(), ctx)
+    const run = runOf(playing)
+    if (run.battle === null) throw new Error('戦闘がありません')
+    const other: Save = { ...playing, run: { ...run, areaId: 'cave' } }
+    expect(stageAction(view(other), 1, other)).toBe('none')
+    const result: Save = {
+      ...other,
+      run: { ...run, areaId: 'cave', battle: { ...run.battle, phase: 'result', enemyHp: 0 } },
+    }
+    expect(stageAction(view(result), 0, result)).toBe('none')
   })
 })
 

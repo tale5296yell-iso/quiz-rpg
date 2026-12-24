@@ -318,7 +318,7 @@ export function App() {
     if (areaUrls.length === 0 && members.length === 0) return
     void preloadImages([...areaUrls, ...members])
   }, [ctx, artAreaId, memberKey, onlineCount])
-  // 先に保存しない絵（森より後の背景とモンスター）を、手が空いたときに裏で読む（M25 の D5・案B の 4.3）。
+  // 先に保存しない絵（背景・モンスター・物語の挿絵）を、手が空いたときに裏で読む（M25 の D5・案B の 4.3）。
   // 保存の一覧を読んだとき（だれも選ぶ前に、家族全員の今つれている仲間の顔）・選んだとき・エリアが行けるようになったとき・
   // 仲間が増えたとき・電波が戻ったとき
   const prefetchKey =
@@ -332,25 +332,36 @@ export function App() {
           catalog: ctx.content.art,
           urls: ART_URLS,
           deferredImages,
+          storyPictures: story?.storyPictures,
+          selectedAreaId: artAreaId,
         }).join('\n')
   const quickUrls = useMemo(
     () =>
       new Set(
         ctx === null
           ? []
-          : deferredMonsterUrls(
-              ctx.content.areas,
-              ctx.index.monsterById,
-              ctx.content.art,
-              ART_URLS,
-            ),
+          : [
+              ...deferredMonsterUrls(
+                ctx.content.areas,
+                ctx.index.monsterById,
+                ctx.content.art,
+                ART_URLS,
+              ),
+              ...Object.values(story?.storyPictures ?? {}).flat(),
+            ],
       ),
-    [ctx],
+    [ctx, story],
   )
   useEffect(() => {
     void onlineCount
-    if (prefetchKey === '') return
-    prefetchArt(prefetchKey.split('\n'), quickUrls)
+    const urls = prefetchKey ? prefetchKey.split('\n') : []
+    prefetchArt(urls, quickUrls)
+    // 初回の先読みがインストールより早かった分を、制御開始後にキャッシュへ入れ直す。
+    const sw = navigator.serviceWorker
+    if (!sw || sw.controller) return
+    const claimed = () => prefetchArt(urls, quickUrls)
+    sw.addEventListener('controllerchange', claimed, { once: true })
+    return () => sw.removeEventListener('controllerchange', claimed)
   }, [prefetchKey, quickUrls, onlineCount])
   // 戦闘の間に出す物語の場面（登場の演出が終わってから出す）
   const battleTalk =

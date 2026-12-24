@@ -844,7 +844,7 @@
   background: rgb(0 0 0 / 0.62);
   animation: q-fade 0.2s ease-out;
 }
-dialog.wakeai-dialog {
+dialog.qmodal {
   width: 100%;
   height: 100%;
   max-width: none;
@@ -853,7 +853,7 @@ dialog.wakeai-dialog {
   color: inherit;
   border: 0;
 }
-.wakeai-dialog::backdrop {
+dialog.qmodal::backdrop {
   background: transparent;
 }
 .qmodal-win {

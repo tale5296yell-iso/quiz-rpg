@@ -228,19 +228,10 @@ export function BattleScene({
         className={`mon-stage ${heavyHit ? 'mon-heavy-hit' : ''} ${isBoss ? 'mon-stage-boss' : ''} ${look.join === 'joining' ? 'mon-join' : ''} ${look.join === 'gone' ? 'mon-gone' : ''}`}
         style={isBoss ? bossFraming(view.monster.baseId) : undefined}
       >
-        {/* レアモンスター（M16 の D3）：まわりに金のきらめきを小さく続ける（倒れたら消す） */}
-        {view.rare && !beatenNow ? (
-          <span className="mon-rare" aria-hidden="true">
-            <i />
-            <i />
-            <i />
-            <i />
-            <i />
-          </span>
-        ) : null}
         <MonsterArt
           key={look.key}
           placement="battle"
+          glimmer={view.rare && !beatenNow}
           className={view.monster.baseId === 'hoshimonga' ? 'mon-gliding' : ''}
           art={view.monster.art}
           catalog={catalog}

@@ -182,3 +182,26 @@ describe('monsterFaceView は通常の絵1枚で決める（重点レビュー2�
     expect(monsterFaceView(art('tako'), catalog, urls, ['/tako.webp']).kind).toBe('emoji')
   })
 })
+
+describe('物語の挿絵の先読み', () => {
+  const storyPictures = { cave: ['洞窟'], ruins: ['遺跡'], castle: ['城'] }
+  const child = player('kid', [])
+  function plan(clearedAreaIds: string[], selectedAreaId?: string) {
+    const save = { ...child, progress: { ...child.progress, clearedAreaIds } }
+    return artPrefetchUrls({
+      ...input([save], save),
+      areas: [...areas, area('ruins', 3, []), area('castle', 4, [])],
+      storyPictures,
+      selectedAreaId: selectedAreaId ?? null,
+    }).filter((url) => !url.includes('/'))
+  }
+  it('今の章と次の章を用意し、その先の絵はまだ読まない', () => {
+    expect(plan([], 'castle')).toEqual(['洞窟'])
+    expect(plan(['forest'])).toEqual(['洞窟', '遺跡'])
+    expect(plan(['forest', 'cave'])).toEqual(['遺跡', '城', '洞窟'])
+  })
+  it('読了後も選んだ章が先頭で、家族を選ぶ前には挿絵を読まない', () => {
+    expect(plan(['forest', 'cave', 'ruins', 'castle'], 'castle')).toEqual(['城', '洞窟', '遺跡'])
+    expect(artPrefetchUrls({ ...input([child], null), storyPictures })).toEqual([])
+  })
+})

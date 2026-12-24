@@ -90,6 +90,15 @@ export function checkArtFiles(catalog: ArtCatalog, files: readonly ArtFile[]): A
           `${where(file)}: 幅が ${found.size.width}px です（art.json の widths は ${width}。pnpm art で書き直します）`,
         )
       }
+      // 道中・戦闘は画面いっぱいに出す。複数の場面を1枚から切り出したときの解像度不足を検出する。
+      if (
+        (backdrop.kind === 'field' || backdrop.kind === 'battle') &&
+        (found.size.width < 600 || found.size.height < 1000)
+      ) {
+        errors.push(
+          `${where(file)}: 道中・戦闘の背景は幅600px・高さ1000px以上が必要です（${found.size.width}×${found.size.height}）`,
+        )
+      }
       // 縦横の比（画面に合わせて置く計算に使う。M10 の D1）
       const actual = found.size.width / found.size.height
       if (Math.abs(actual - backdrop.aspect) / actual > ASPECT_TOLERANCE) {

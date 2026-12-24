@@ -16,6 +16,7 @@
 import { type CSSProperties, useEffect, useRef, useState } from 'react'
 import { toPlainText } from '../../../data/furigana.ts'
 import { ART_URLS } from '../../../data/load.ts'
+import { stageNumber } from '../../../game/stages.ts'
 import { say } from '../../../text/entry.ts'
 import { MAP, OUTCOME, STAGE, TRAINING, WHISTLE } from '../../../text/screens.ts'
 import { CmdButton } from '../../components/CmdButton.tsx'
@@ -53,6 +54,7 @@ import { WhistleIcon } from '../whistle/WhistleIcon.tsx'
 import { CrownRow, crownsLabel, MissionList, MissionSheet, SheetDivider } from './Missions.tsx'
 import { PartyPicker } from './PartyPicker.tsx'
 import { PartySlots } from './PartySlots.tsx'
+import { StageSwitchConfirm } from './StageSwitchConfirm.tsx'
 import { TrainingCard } from './TrainingCard.tsx'
 import { TrainingSheet } from './TrainingSheet.tsx'
 
@@ -80,6 +82,7 @@ export function StageSelectScreen(props: PlayProps) {
   const [detailId, setDetailId] = useState<string | null>(null)
   /** 笛を吹く前の確かめの窓（いその指摘 2026-12-12：押すとすぐ吹けて、誤タップが怖い） */
   const [confirmBlow, setConfirmBlow] = useState(false)
+  const [confirmSwitch, setConfirmSwitch] = useState(false)
   const listRef = useRef<HTMLOListElement>(null)
   // 開いたときに一度だけ、光っているカードが見える所まで一覧を送る（入りきるときは動かない）
   useEffect(() => {
@@ -124,8 +127,8 @@ export function StageSelectScreen(props: PlayProps) {
     ])
   const go = () => {
     if (action === 'continue') dispatch({ type: 'navigate', route: 'play', now: Date.now() })
-    else if (action === 'enter' || action === 'switch')
-      enterStage(dispatch, save, area.id, index, fixedSeed, pick.party, action === 'switch')
+    else if (action === 'switch') setConfirmSwitch(true)
+    else if (action === 'enter') enterStage(dispatch, save, area.id, index, fixedSeed, pick.party)
   }
   // カードを押すと札を開く（光るカードも、押したカードにする）
   const tap = (i: number) => {
@@ -160,11 +163,14 @@ export function StageSelectScreen(props: PlayProps) {
   // 札の下の一言（始められないとき）
   const note = !sheetChip?.reachable
     ? say(STAGE.locked)
-    : view.runTraining
+    : view.runTraining || view.blocked
       ? say(TRAINING.runFirst)
-      : view.blocked
-        ? say(MAP.blocked)
+      : action === 'none'
+        ? say(STAGE.pendingResult)
         : null
+  const run = save.run
+  const from = run === null ? undefined : ctx.index.areaById.get(run.areaId)
+  const fromIndex = run === null ? null : stageNumber(run)
 
   return (
     <main className={`q-screen q-root stage-screen ${theme === null ? '' : `st-${theme}`}`}>
@@ -363,6 +369,18 @@ export function StageSelectScreen(props: PlayProps) {
             </CmdButton>
           )}
         </MissionSheet>
+      ) : null}
+      {confirmSwitch && action === 'switch' && fromIndex !== null && from !== undefined ? (
+        <StageSwitchConfirm
+          area={from}
+          index={fromIndex}
+          mode={mode}
+          onCancel={() => setConfirmSwitch(false)}
+          onConfirm={() => {
+            setConfirmSwitch(false)
+            enterStage(dispatch, save, area.id, index, fixedSeed, pick.party, true)
+          }}
+        />
       ) : null}
       {inTraining && training !== null ? (
         <TrainingSheet

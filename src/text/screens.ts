@@ -508,6 +508,7 @@ export const WHISTLE = {
   /** 吹く前の確かめの窓（誤タップを防ぐ一手間。いその指摘 2026-12-12） */
   confirmTitle: t('wide', '{呼|よ}び{笛|ぶえ}を {吹|ふ}く？'),
   confirmCost: t('label', '{星|ほし}の かけらを <n>{個|こ} {使|つか}うよ'),
+  confirmLevel: t('label', 'どの {子|こ}も Lv<n> {以上|いじょう}で {来|く}るよ'),
   confirmWho: t('label', '{来|く}るかも しれない {仲間|なかま}'),
   confirmGo: t('half', '{吹|ふ}く！'),
   confirmCancel: t('half', 'やめる'),

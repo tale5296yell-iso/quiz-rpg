@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest'
 import { readRawContent } from '../scripts/lib/fs-content.ts'
 import { parseContent } from '../src/data/parseContent.ts'
 import type { Save } from '../src/data/saveSchema.ts'
+import { at } from '../src/game/array.ts'
 import { BALANCE } from '../src/game/balance.ts'
 import { createGameContext } from '../src/game/context.ts'
 import { defeatExp, duplicateExp } from '../src/game/growth.ts'
@@ -191,6 +192,88 @@ describe('笛を吹く（D3）', () => {
       if (rollWhistle(seedRng(seed), save, forest, ctx, false)?.kind === 'boss') boss++
     }
     expect(boss / n).toBeCloseTo(BALANCE.whistle.bossChance, 1)
+  })
+})
+
+describe('笛で来る子と今の顔ぶれの平均 Lv', () => {
+  const expAt = (level: number) => at(BALANCE.expTable, level - 1)
+  const party = [FIRST_COMPANION, 'hanapyon-forest']
+  const companions = [
+    { id: FIRST_COMPANION, exp: expAt(8), visits: 1 },
+    { id: 'hanapyon-forest', exp: expAt(13) + 1, visits: 1 },
+    { id: 'piyokoro-forest', exp: 0, visits: 3 },
+  ]
+
+  it('顔ぶれが空なら控えの Lv によらず入口の Lv で来る', () => {
+    const next = blow(ready(['mokomoko-forest'], COST, { party: [], companions }))
+    expect(lastWhistle(next)).toMatchObject({ isNew: true, levelFrom: 1, levelTo: 1 })
+  })
+
+  it.each(['mokomoko-forest', RARE])(
+    '新しい子（%s）は控えを除いた Lv8 と Lv13 の平均を切り捨てて Lv10 で来る',
+    (id) => {
+      const next = blow(ready([id], COST, { party, companions }))
+      expect(next.progress.companions).toContainEqual({ id, exp: expAt(10), visits: 1 })
+      expect(lastWhistle(next)).toMatchObject({ isNew: true, levelFrom: 10, levelTo: 10 })
+    },
+  )
+
+  it('ぬしも次のエリアの入口より平均 Lv が高ければ平均で来る', () => {
+    const save = ready(['mokomoko-forest'], COST, {
+      party,
+      companions,
+      clearedAreaIds: ['forest'],
+      whistle: { given: true, pity: { forest: BALANCE.whistle.pityLimit } },
+    })
+    expect(lastWhistle(blow(save))).toMatchObject({ kind: 'boss', levelFrom: 10, levelTo: 10 })
+  })
+
+  it('控えの子がダブると平均 Lv まで上げてから経験値を足し、仲よし★も上がる', () => {
+    const id = 'piyokoro-forest'
+    const next = blow(ready([id], COST, { party, companions }))
+    const exp = expAt(10) + duplicateExp(forest, ctx)
+    expect(next.progress.companions).toContainEqual({ id, exp, visits: 4 })
+    expect(next.progress.party).toEqual(party)
+    expect(lastWhistle(next)).toMatchObject({
+      isNew: false,
+      expGained: duplicateExp(forest, ctx),
+      levelFrom: 1,
+      levelTo: levelFromExp(exp, BALANCE),
+      bondFrom: 2,
+      bondTo: 3,
+    })
+  })
+
+  it('平均 Lv より育った子は次の Lv までの経験値も残して加算する', () => {
+    const id = 'hanapyon-forest'
+    const save = ready([id], COST, { party, companions })
+    expect(blow(save).progress.companions).toContainEqual({
+      id,
+      exp: expAt(13) + 1 + duplicateExp(forest, ctx),
+      visits: 2,
+    })
+  })
+
+  it('平均に合わせて上限に達したら経験値の代わりにかけらをもらい、★3 の分も足す', () => {
+    const top = BALANCE.expTable.length
+    const id = 'mokomoko-forest'
+    const visits = BALANCE.bond.star3Visits
+    const save = ready([id], COST, {
+      companions: [
+        { id: FIRST_COMPANION, exp: expAt(top), visits: 1 },
+        { id, exp: 0, visits },
+      ],
+    })
+    const next = blow(save)
+    const shards = BALANCE.growth.maxLevelDuplicateShards + BALANCE.bond.star3DuplicateShards
+    expect(next.progress.companions).toContainEqual({ id, exp: expAt(top), visits: visits + 1 })
+    expect(next.progress.shards).toBe(shards)
+    expect(lastWhistle(next)).toMatchObject({
+      levelFrom: 1,
+      levelTo: top,
+      expGained: 0,
+      shardsGained: shards,
+    })
   })
 })
 

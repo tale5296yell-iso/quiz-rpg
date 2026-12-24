@@ -866,6 +866,21 @@ div.wh-stage {
   width: 100%;
 }
 
+/* 小さな画面でも、最低 Lv と吹く／やめるを一緒に見せる。 */
+@media (max-height: 680px) {
+  .wh-confirm .wh-confirm-win {
+    gap: 6px;
+  }
+  .wh-confirm .wh-gift-icon .ws {
+    width: 84px;
+    margin: 0;
+  }
+  .wh-confirm-face {
+    width: 34px;
+    height: 34px;
+  }
+}
+
 /* 吹き出しと見出しが2行になるとき、最後の一言だけが2行目に残らないようにする */
 .wh-say,
 .wh-result-title {

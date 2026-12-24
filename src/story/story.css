@@ -1,10 +1,16 @@
 /* 物語の見た目（M22）：会話の場面・手紙・手紙の一覧・笛の星・図鑑の書き込み。
    src/story/index.tsx が読む（物語を入れた版だけ）。動かすのは transform と opacity だけ。
-   書体は pnpm letter-font が、手紙で使う字だけを切り出したもの（Zen Kurenaido、SIL OFL。content/fonts/） */
+   書体は pnpm letter-font が、手紙で使う字だけを切り出したもの（Zen Kurenaido・Yuji Syuku、SIL OFL。content/fonts/） */
 
 @font-face {
   font-family: "Iso Letter";
   src: url("./assets/letter.woff2") format("woff2");
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Iso Friend";
+  src: url("./assets/letter-friend.woff2") format("woff2");
   font-display: block;
 }
 
@@ -440,6 +446,11 @@
   --mon-w: min(75%, 345px);
   bottom: calc(max(20px, env(safe-area-inset-bottom)) + 186px);
   height: min(42%, 360px);
+}
+/* 翼やひれを斜めに広げる二人は、顔が小さくならないよう左右の余白を使う。 */
+.st-mon-boss:has([data-sprite="amatsubasa"], [data-sprite="tamategame"]) {
+  --mon-w: min(90%, 414px);
+  --art-scale-cap: 1;
 }
 .st-mon-far {
   /* 8章の屋根の上：望遠鏡より手前の床に伏せている。足もとは文の窓の後ろに隠す（奥の床に小さく置くと、
@@ -987,14 +998,16 @@
   font-weight: 400;
 }
 .lt-text[data-friend] {
-  font-family: "Zen Maru Gothic", sans-serif;
-  font-weight: 700;
+  font-family: "Iso Friend", "Iso Friend Sample", "Zen Maru Gothic", sans-serif;
+}
+.lt-text[data-friend] .lt-line {
+  text-wrap: balance;
 }
 .lt-text[data-friend] .lt-line:only-child {
   /* 15章は署名なしで一行だけ。紙の内側（画面幅から両側の余白を引く）に収める。 */
   margin: 0;
   padding-block: 1.5em;
-  font-size: min(1em, calc((100vw - 72px) / 15));
+  font-size: min(20px, calc((100vw - 74px) / 18));
   text-align: center;
 }
 .lt-ruby {

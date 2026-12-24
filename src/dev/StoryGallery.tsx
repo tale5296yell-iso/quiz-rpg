@@ -2,6 +2,7 @@
 // はじめは章の一覧：章 → 場面の一覧 → ▶ で、実際の見え方で流す（いその依頼 2026-12-16：エリア → ステージ → 場面と
 // 掘っていけるように）。「全部の文」では、全部の場面の文・手紙の段階・図鑑の書き込み・笛の星を1枚に並べる。
 
+import './letter-sample.css'
 import { useState } from 'react'
 import { toPlainText } from '../data/furigana.ts'
 import type { GameContext } from '../game/context.ts'

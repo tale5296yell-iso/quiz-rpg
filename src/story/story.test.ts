@@ -791,7 +791,8 @@ describe('手書きの字', () => {
     ])
     const hands = letters.slice(0, 12).map(handForLetter)
     expect(letters.slice(12).map(handForLetter)).toEqual([HANDS.friend, HANDS.friend, HANDS.friend])
-    expect(HANDS.friend.stroke).toBeGreaterThan(HANDS.strong.stroke)
+    expect(HANDS.friend.fading).toBe(0)
+    expect(HANDS.friend.slope).toBeLessThan(HANDS.strong.slope)
     expect(handLines(letters.at(-1)?.lines ?? [], HANDS.friend)[0]?.sign).toBe(false)
     for (const [index, hand] of hands.entries()) {
       const prev = hands[index - 1]

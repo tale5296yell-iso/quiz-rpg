@@ -58,7 +58,7 @@
 }
 /* 場面ごと・窓と立っている子だけを、すっと消して終わる */
 .st.st-fade-out,
-.st-quick :is(.st-box, .st-mon) {
+.st-quick :is(.st-box, .st-mon, .st-card) {
   animation: st-gone 0.25s ease-out both;
 }
 /* プロローグの はじめと、時がたったとき：暗い画面に、文だけが ゆっくり浮かぶ */
@@ -1310,7 +1310,7 @@ button.lt-env:active {
   .st .st-melt {
     animation: q-fade 0.2s linear both !important;
   }
-  .st:is(.st-part, .st-quick)[data-scene="road"] :is(.st-box, .st-mon) {
+  .st:is(.st-part, .st-quick)[data-scene="road"] :is(.st-box, .st-mon, .st-card) {
     animation: st-gone 0.2s linear both !important;
   }
 }

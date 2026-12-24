@@ -38,6 +38,7 @@ import { useReducedMotion } from './ui/effects/useReducedMotion.ts'
 import { useScreenTransition } from './ui/effects/useScreenTransition.ts'
 import { loadPlaytestLog, savePlaytestLog } from './ui/playtest/storage.ts'
 import { UpdatePrompt } from './ui/pwa/UpdatePrompt.tsx'
+import { useGameUpdate } from './ui/pwa/useGameUpdate.ts'
 import { AdultPanel } from './ui/screens/AdultPanel.tsx'
 import { BattleScreen } from './ui/screens/battle/BattleScreen.tsx'
 import { CompanionsScreen } from './ui/screens/CompanionsScreen.tsx'
@@ -155,6 +156,8 @@ export function App() {
 
   // 保存先（M4 の 2.2）。起動の effect が開き、保存の effect が使う
   const storeRef = useRef<SaveStore | null>(null)
+  const update = useGameUpdate()
+  const [pendingWrites, setPendingWrites] = useState(0)
   /** 最後に保存の判断をした players（読み込み直後は null。M4 の 2.2） */
   const baselineRef = useRef<readonly Save[] | null>(null)
 
@@ -235,11 +238,15 @@ export function App() {
     if (store === null) return
     const plan = planWrites(baselineRef.current, state.players, state.storage, state.failedIds)
     baselineRef.current = plan.baseline
+    if (plan.writes.length > 0) setPendingWrites((n) => n + plan.writes.length)
     for (const save of plan.writes) {
-      store.put(save).then(
-        () => dispatch({ type: 'writeResult', id: save.id, ok: true }),
-        () => dispatch({ type: 'writeResult', id: save.id, ok: false }),
-      )
+      store
+        .put(save)
+        .then(
+          () => dispatch({ type: 'writeResult', id: save.id, ok: true }),
+          () => dispatch({ type: 'writeResult', id: save.id, ok: false }),
+        )
+        .finally(() => setPendingWrites((n) => n - 1))
     }
   }, [state.players, state.storage, state.failedIds])
 
@@ -625,10 +632,11 @@ export function App() {
         />
       ) : null}
       {state.settingsOpen && beforePlay ? (
-        <AudioSettingsModal {...base} />
+        <AudioSettingsModal {...base} update={update} />
       ) : state.settingsOpen && save !== null ? (
         <SettingsModal
           {...base}
+          update={update}
           save={save}
           story={story}
           onPrologue={() => {
@@ -721,10 +729,14 @@ export function App() {
         />
       ) : null}
       <UpdatePrompt
+        update={update}
+        saving={pendingWrites > 0}
         state={state}
         screen={screen}
-        playing={playback.playing}
-        panelOpen={adultOpen || storyScene !== null}
+        playing={playback.playing || transition.phase !== null}
+        panelOpen={
+          adultOpen || storyScene !== null || whistle !== null || gift || arriving || mistOut
+        }
         guard={guard}
         mode={mode}
       />

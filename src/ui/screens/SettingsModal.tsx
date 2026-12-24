@@ -4,7 +4,7 @@
 // いちばん下の「大人の 人へ」の欄に、ファイルへの書き出し（M4 の D7）。保存の知らせ（M4 の 2.6）。
 // 選んでいるものは「〇」と枠で示す（色だけにしない）。
 
-import type { ReactNode } from 'react'
+import { type ReactNode, useState } from 'react'
 import { toPlainText } from '../../data/furigana.ts'
 import type { Save } from '../../data/saveSchema.ts'
 import { exportSave } from '../../db/exportImport.ts'
@@ -12,13 +12,14 @@ import { canExit } from '../../game/run.ts'
 import { DIFFICULTIES, DISPLAY_MODES } from '../../game/types.ts'
 import { say } from '../../text/entry.ts'
 import { DIFFICULTY_TEXT, DISPLAY_TEXT } from '../../text/names.ts'
-import { COMMON, MAP, SETTINGS } from '../../text/screens.ts'
+import { COMMON, MAP, PWA, SETTINGS } from '../../text/screens.ts'
 import { CmdButton } from '../components/CmdButton.tsx'
 import { Emblem, Icon } from '../components/Icon.tsx'
 import { Modal } from '../components/Modal.tsx'
 import { Ruby } from '../components/Ruby.tsx'
 import { ForAdults, StorageNotice } from '../components/StorageNotice.tsx'
 import { dateLabel, downloadText } from '../device/download.ts'
+import type { GameUpdate } from '../pwa/useGameUpdate.ts'
 import { isSaving } from '../state/storageView.ts'
 import type { StoryUi } from '../story/types.ts'
 import { ExitConfirm } from './ExitConfirm.tsx'
@@ -106,7 +107,40 @@ function AudioOptions({ state, dispatch, guard, mode }: ScreenProps) {
   )
 }
 
-export function AudioSettingsModal(props: ScreenProps) {
+/** ［後で］を選んだ後でも、設定から新しい版の案内をもう一度開ける。 */
+function UpdateCheck({
+  update,
+  mode,
+  guard,
+  dispatch,
+}: Pick<ScreenProps, 'mode' | 'guard' | 'dispatch'> & { readonly update: GameUpdate }) {
+  const [requested, setRequested] = useState(false)
+  if (!update.available) return null
+  const busy = update.status === 'checking' || update.status === 'preparing'
+  const check = () => {
+    update.remind()
+    if (update.ready) {
+      dispatch({ type: 'settings', open: false, now: Date.now() })
+      return
+    }
+    setRequested(true)
+    update.check()
+  }
+  return (
+    <section className="menu-sec">
+      <CmdButton wide disabled={!update.ready && busy} onClick={guard(check)}>
+        <Ruby text={say(update.ready ? PWA.openUpdate : PWA.check)} mode={mode} />
+      </CmdButton>
+      {!update.ready && update.status !== 'ready' && (requested || busy) ? (
+        <p className="menu-note" role="status">
+          <Ruby text={say(PWA[update.status])} mode={mode} />
+        </p>
+      ) : null}
+    </section>
+  )
+}
+
+export function AudioSettingsModal(props: ScreenProps & { readonly update: GameUpdate }) {
   const { mode, dispatch, guard } = props
   return (
     <Modal
@@ -117,6 +151,7 @@ export function AudioSettingsModal(props: ScreenProps) {
       tone="window"
     >
       <AudioOptions {...props} />
+      <UpdateCheck {...props} />
     </Modal>
   )
 }
@@ -128,7 +163,9 @@ export function SettingsModal({
   guard,
   story,
   onPrologue,
+  update,
 }: ScreenProps & {
+  readonly update: GameUpdate
   readonly save: Save
   readonly story: StoryUi | null
   /** ［はじまりの お話］：プロローグをもう一度見る（M22 の D6） */
@@ -274,6 +311,9 @@ export function SettingsModal({
       </section>
       <AudioOptions state={state} dispatch={dispatch} guard={guard} mode={mode} />
       {canPause ? leave : null}
+      {!inArea && saving ? (
+        <UpdateCheck update={update} mode={mode} guard={guard} dispatch={dispatch} />
+      ) : null}
       <ForAdults mode={mode}>
         <CmdButton variant="quiet" wide onClick={exportFile}>
           <Ruby text={say(SETTINGS.export)} mode={mode} />

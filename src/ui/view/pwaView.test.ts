@@ -13,6 +13,7 @@ const offer: UpdateOffer = {
   dismissed: false,
   screen: 'map',
   playing: false,
+  saving: false,
   panelOpen: false,
 }
 
@@ -43,8 +44,26 @@ describe('shouldOfferUpdate（新しい版の知らせ）', () => {
     expect(shouldOfferUpdate(state, { ...offer, panelOpen: true })).toBe(false)
   })
 
-  it('run が残っていれば、地図でも出さない（design.md 8.10「中断中のエリアがある間は提案しない」）', () => {
-    expect(shouldOfferUpdate(onMap(true), offer)).toBe(false)
+  it('冒険の続きが残っていても、地図とステージ一覧では保存が終われば出す', () => {
+    const state = onMap(true)
+    for (const screen of ['map', 'stages'] as const) {
+      const update = { ...offer, screen }
+      expect(shouldOfferUpdate(state, { ...update, saving: true })).toBe(false)
+      expect(shouldOfferUpdate({ ...state, storage: 'writeFailed' }, update)).toBe(false)
+      expect(shouldOfferUpdate({ ...state, settingsOpen: true }, update)).toBe(false)
+      expect(shouldOfferUpdate(state, update)).toBe(true)
+    }
+  })
+
+  it('冒険の続きが残っているときは、地図とステージ一覧以外では出さない', () => {
+    const state = onMap(true)
+    for (const screen of ['title', 'select', 'create', 'status', 'zukan', 'battle'] as const) {
+      expect(shouldOfferUpdate(state, { ...offer, screen })).toBe(false)
+    }
+  })
+
+  it('冒険の続きがなくても、保存中は出さない', () => {
+    expect(shouldOfferUpdate(onMap(false), { ...offer, saving: true })).toBe(false)
   })
 
   it('保存が使えない・書けなかったときは出さない（読み込み直すとメモリだけのプレイヤーが消える）', () => {
@@ -70,7 +89,9 @@ describe('shouldOfferUpdate（新しい版の知らせ）', () => {
         offer,
       ),
     ).toBe(false)
-    expect(shouldOfferUpdate({ ...state, transition: { key: 'x', from: null } }, offer)).toBe(false)
+    const finished = { ...onMap(true), transition: { key: 'x', from: null }, playedKey: 'x' }
+    expect(shouldOfferUpdate(finished, { ...offer, playing: true })).toBe(false)
+    expect(shouldOfferUpdate(finished, offer)).toBe(true)
   })
 
   it('冒険の画面（戦闘・勝利・負け・クリア）では出さない', () => {

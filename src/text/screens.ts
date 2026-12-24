@@ -455,6 +455,12 @@ export const STORAGE = {
 /** アプリ（PWA）の知らせ（M18 の D9）。「版」「更新」は子どもに通じにくいので使わない */
 export const PWA = {
   /** 新しい版が届いた（冒険の途中と、保存できていないときは出さない。pwaView.shouldOfferUpdate） */
+  check: t('wide', '{更新|こうしん}を {確認|かくにん}する'),
+  checking: t('note', '{新|あたら}しい {版|はん}を {探|さが}しているよ'),
+  preparing: t('note', '{更新|こうしん}の {準備|じゅんび}を しているよ'),
+  current: t('note', '{今|いま}の ゲームは {最新|さいしん}だよ'),
+  failed: t('note', '{確認|かくにん}できなかったよ。{通信|つうしん}を {確|たし}かめてね'),
+  openUpdate: t('wide', '{更新|こうしん}の {案内|あんない}を {見|み}る'),
   updateTitle: t('bubble', 'ゲームが {新|あたら}しく なったよ'),
   updateNow: t('wide', '{新|あたら}しく する'),
   updateLater: t('wide', '{後|あと}で'),

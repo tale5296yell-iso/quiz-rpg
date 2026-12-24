@@ -107,36 +107,53 @@ it('初回の第1面から、橋と石段を抜け、セーブしながらぬし
   expect(save.progress.clearedAreaIds).toContain('forest')
 })
 
-describe('第1〜9章の試遊パネル', () => {
-  it.each(['cave', 'ruins', 'fruit', 'snow', 'festival', 'factory', 'observatory', 'library'])(
-    '%s の全ステージで試遊を新規に開始し、試遊セーブを復元できる',
-    (areaId) => {
-      const target = ctx.index.areaById.get(areaId)
-      if (!target) throw new Error(areaId)
-      for (const [index] of target.stages.entries()) {
-        const next = forestTrial(state, index, 'trial', 1, areaId).reduce(appReducer, state)
-        const save = currentSave(next)
-        if (!save) throw new Error('開始できません')
-        expect(next.route).toBe('stages')
-        expect(next.stageAreaId).toBe(areaId)
-        expect(save.progress.party).toHaveLength(3)
-        const canSwap = target.order > ctx.balance.spells.koutai.learnAfterClears
-        expect(save.progress.companions).toHaveLength(canSwap ? 5 : 3)
-        expect(entryScene(save, areaId, has)).toEqual(
-          index === 0 ? { kind: 'entry', areaId } : null,
-        )
-        expect(save.progress.reachedStage[areaId]).toBe(index)
-        expect(save.progress.clearedAreaIds).toHaveLength(target.order - 1)
-        expect(decodeSave(save, ctx)).toEqual({ ok: true, save, repairs: [] })
-      }
-    },
-  )
+describe('第1〜12章の試遊パネル', () => {
+  it('92面の道はすべて別の絵で、通常戦は各面3戦以上', () => {
+    const stages = ctx.content.areas.flatMap((area) => area.stages)
+    expect(stages).toHaveLength(92)
+    const fields = stages.map((stage) => stage.fields?.[0])
+    expect(fields).not.toContain(undefined)
+    expect(new Set(fields).size).toBe(stages.length)
+    expect(stages.every((stage) => stage.zakoCount >= 3)).toBe(true)
+    expect(stages.reduce((sum, stage) => sum + stage.zakoCount, 0)).toBe(339)
+  })
+
+  it.each([
+    'cave',
+    'ruins',
+    'fruit',
+    'snow',
+    'festival',
+    'factory',
+    'observatory',
+    'library',
+    'volcano',
+    'seatemple',
+    'toyland',
+  ])('%s の全ステージで試遊を新規に開始し、試遊セーブを復元できる', (areaId) => {
+    const target = ctx.index.areaById.get(areaId)
+    if (!target) throw new Error(areaId)
+    for (const [index] of target.stages.entries()) {
+      const next = forestTrial(state, index, 'trial', 1, areaId).reduce(appReducer, state)
+      const save = currentSave(next)
+      if (!save) throw new Error('開始できません')
+      expect(next.route).toBe('stages')
+      expect(next.stageAreaId).toBe(areaId)
+      expect(save.progress.party).toHaveLength(3)
+      const canSwap = target.order > ctx.balance.spells.koutai.learnAfterClears
+      expect(save.progress.companions).toHaveLength(canSwap ? 5 : 3)
+      expect(entryScene(save, areaId, has)).toEqual(index === 0 ? { kind: 'entry', areaId } : null)
+      expect(save.progress.reachedStage[areaId]).toBe(index)
+      expect(save.progress.clearedAreaIds).toHaveLength(target.order - 1)
+      expect(decodeSave(save, ctx)).toEqual({ ok: true, save, repairs: [] })
+    }
+  })
 })
 
 it('道を足しても笛で後の場面を先に見せず、ヤシの木陰から石柱へ進む', () => {
-  for (const a of ctx.content.areas.filter((a) => a.order <= 9)) {
+  for (const a of ctx.content.areas.filter((a) => a.order <= 12)) {
     expect(whistleField(a, 'zako')).toBe(`${a.id}-field-3`)
-    expect(whistleField(a, 'boss')).toBe(`${a.id}-field-4`)
+    expect(whistleField(a, 'boss')).toBe(a.stages.at(-1)?.fields?.[0])
   }
   expect(walkLineIndex(1, 2, 7, 'ruins-field-5')).toBe(5)
   expect(walkLineIndex(1, 3, 7, 'ruins-field-6')).toBe(3)

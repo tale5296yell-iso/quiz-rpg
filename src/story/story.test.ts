@@ -531,7 +531,7 @@ describe('道に立っているモンスター（onStage）', () => {
       if (artOf(s) === 'reviewCoral') expect(onStage(end, i)).toBeNull()
   })
   it('エイモンは一回転した後、金の飾りに模様が映ったまま話し終わる', () => {
-    const road = sceneSteps({ kind: 'road', areaId: 'seatemple', stageIndex: 2 })
+    const road = sceneSteps({ kind: 'road', areaId: 'seatemple', stageIndex: 3 })
     expect(road.flatMap((s) => s.act ?? [])).toEqual(['loop', 'tilt', 'tilt', 'reflect', 'reflect'])
     expect(road.at(-1)?.act).toBe('reflect')
   })

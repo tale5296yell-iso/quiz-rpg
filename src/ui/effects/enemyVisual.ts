@@ -148,41 +148,47 @@ const visuals: Readonly<Record<string, EnemyVisual>> = {
   lumifere: { style: 'light', x: 0.74, y: 0.29 }, // 体の青い模様
   // 10章
   hiimori: { style: 'flame', x: 0.24, y: 0.21 }, // しっぽの火
-  hinotoge: { style: 'claw', x: 0.41, y: 0.13 }, // 背中の針
+  hinotoge: { style: 'claw', x: 0.388, y: 0.156 }, // 背中の針
+  namiuroko: { style: 'ram', x: 0.81, y: 0.23 }, // うろこの尾
   kurozuno: { style: 'ram', x: 0.49, y: 0.13 }, // 黒い角
   gotsutokage: { style: 'ram', x: 0.48, y: 0.45 }, // 岩のよろい
   hibayabusa: { style: 'wind', x: 0.51, y: 0.53 }, // 大きく広げた翼
-  yoroiwani: { style: 'punch', x: 0.62, y: 0.55 }, // 組んだ腕
-  hinokiba: { style: 'flame', x: 0.94, y: 0.09 }, // 上を向いた口
+  yoroiwani: { style: 'punch', x: 0.61, y: 0.476 }, // 組んだ腕
+  hinokiba: { style: 'flame', x: 0.946, y: 0.115 }, // 上を向いた口
+  akatosaka: { style: 'flame', x: 0.92, y: 0.36 }, // くちばし
   magutora: { style: 'claw', x: 0.6, y: 0.93 }, // 前に出した爪
-  kazandon: { style: 'flame', x: 0.6, y: 0.24 }, // 背中の火口
+  kazandon: { style: 'flame', x: 0.568, y: 0.242 }, // 背中の火口
   gouen: { style: 'punch', x: 0.25, y: 0.3 }, // 溶岩のグローブ
   honoodori: { style: 'flame', x: 0.23, y: 0.61 }, // 小さな翼
   // 海の底の神殿
   chinana: { style: 'aqua', x: 0.82, y: 0.19 }, // 口
-  otoshigon: { style: 'light', x: 0.36, y: 0.1 }, // サンゴの冠
+  otoshigon: { style: 'light', x: 0.414, y: 0.12 }, // サンゴの冠
+  yuragon: { style: 'aqua', x: 0.64, y: 0.57 }, // 胸の貝殻
   eimon: { style: 'wind', x: 0.73, y: 0.32 }, // ひれ
   ammonan: { style: 'ram', x: 0.35, y: 0.32 }, // 巻き貝
   kaigaraika: { style: 'aqua', x: 0.71, y: 0.65 }, // 舵輪
   kadoban: { style: 'ram', x: 0.38, y: 0.15 }, // かぶと
-  kabutozame: { style: 'ram', x: 0.8, y: 0.34 }, // かぶと
-  ryugu: { style: 'aqua', x: 0.79, y: 0.17 }, // 口
-  shachigane: { style: 'ram', x: 0.84, y: 0.4 }, // 金の額当て
-  tamategame: { style: 'aqua', x: 0.84, y: 0.4 }, // 口
-  hikariruka: { style: 'light', x: 0.62, y: 0.12 }, // 額の星
+  mobakajiki: { style: 'claw', x: 0.033, y: 0.957 }, // 長いくちばしの先
+  kabutozame: { style: 'ram', x: 0.799, y: 0.312 }, // かぶと
+  ryugu: { style: 'aqua', x: 0.755, y: 0.205 }, // 口
+  shachigane: { style: 'ram', x: 0.84, y: 0.431 }, // 金の額当て
+  tamategame: { style: 'aqua', x: 0.826, y: 0.406 }, // 口
+  hikariruka: { style: 'light', x: 0.679, y: 0.09 }, // 額の星
 
   // おもちゃの国
   pandama: { style: 'wind', x: 0.74, y: 0.15 }, // 紙風船
   komarisu: { style: 'wind', x: 0.19, y: 0.18 }, // こま
+  kurumimi: { style: 'wind', x: 0.6, y: 0.245 }, // 耳のかざぐるま
   ahiruppu: { style: 'ram', x: 0.92, y: 0.27 }, // くちばし
   pazushima: { style: 'hammer', x: 0.92, y: 0.58 }, // 前脚
   tsumikoara: { style: 'hammer', x: 0.17, y: 0.3 }, // 三角の積み木
+  achibashi: { style: 'ram', x: 0.42, y: 0.56 }, // 肩の歯車
   banegaeru: { style: 'ram', x: 0.17, y: 0.84 }, // ばねの靴
   kishabu: { style: 'ram', x: 0.31, y: 0.53 }, // 機関車の先頭
   burikinaito: { style: 'light', x: 0.8, y: 0.65 }, // 盾の星
-  tsugihagi: { style: 'punch', x: 0.86, y: 0.46 }, // 突き出した前足の肉球
+  tsugihagi: { style: 'punch', x: 0.846, y: 0.502 }, // 突き出した前足の肉球
   nikoperi: { style: 'hammer', x: 0.21, y: 0.08 }, // 木づち
-  merigo: { style: 'light', x: 0.62, y: 0.25 }, // たてがみの花
+  merigo: { style: 'light', x: 0.67, y: 0.195 }, // たてがみの花
 
   // 修行（全章共通）
   training1: { style: 'ram', x: 0.42, y: 0.22 }, // 金の卵の殻

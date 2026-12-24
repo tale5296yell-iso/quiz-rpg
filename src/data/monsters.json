@@ -2290,6 +2290,22 @@
     "description": "{背中|せなか}の {針|はり}を ぴんと {立|た}てた ヤマアラシ。{針|はり}の {先|さき}が {赤|あか}く {光|ひか}る。"
   },
   {
+    "id": "namiuroko-volcano",
+    "baseId": "namiuroko",
+    "name": "ナミウロコ",
+    "look": "cool",
+    "hp": 22,
+    "attack": 9,
+    "exp": 23,
+    "weakness": "rika",
+    "favorite": "chiri",
+    "skill": "cover",
+    "hpType": "sturdy",
+    "attackStyle": "strike",
+    "art": { "emoji": "🛡️", "image": "namiuroko" },
+    "description": "{黒|くろ}い {波|なみ}の ような うろこの センザンコウ。{熱|あつ}く なると、 ふちが {赤|あか}く {光|ひか}る。"
+  },
+  {
     "id": "kurozuno-volcano",
     "baseId": "kurozuno",
     "name": "クロヅノ",
@@ -2368,6 +2384,22 @@
     "attackStyle": "fire",
     "art": { "emoji": "🐺", "image": "hinokiba" },
     "description": "{灰色|はいいろ}の オオカミ。{走|はし}ると、たてがみから {火|ひ}の {粉|こ}が {飛|と}び{散|ち}る。"
+  },
+  {
+    "id": "akatosaka-volcano",
+    "baseId": "akatosaka",
+    "name": "アカトサカ",
+    "look": "cool",
+    "hp": 27,
+    "attack": 9,
+    "exp": 27,
+    "weakness": "ikimono",
+    "favorite": "rika",
+    "skill": "double",
+    "hpType": "normal",
+    "attackStyle": "fire",
+    "art": { "emoji": "🔥", "image": "akatosaka" },
+    "description": "{赤|あか}い {岩|いわ}の とさかを {持|も}つ ヒクイドリ。{坂道|さかみち}でも {速|はや}さを ゆるめず、ひと{息|いき}で {駆|か}け{上|あ}がる。"
   },
   {
     "id": "magutora-volcano",
@@ -2517,6 +2549,22 @@
     "description": "{古|ふる}い {冠|かんむり}を かぶった タツノオトシゴ。お{辞儀|じぎ}を すると {冠|かんむり}が ずれる。"
   },
   {
+    "id": "yuragon-seatemple",
+    "baseId": "yuragon",
+    "name": "ユラゴン",
+    "look": "mid",
+    "hp": 22,
+    "attack": 9,
+    "exp": 25,
+    "weakness": "ikimono",
+    "favorite": "geijutsu",
+    "skill": "cheer",
+    "hpType": "normal",
+    "attackStyle": "water",
+    "art": { "emoji": "🫧", "image": "yuragon" },
+    "description": "{水面|すいめん}の {光|ひかり}を まとった ジュゴン。ひれを ゆらすと、{背中|せなか}の もようも ゆらゆら {揺|ゆ}れる。"
+  },
+  {
     "id": "eimon-seatemple",
     "baseId": "eimon",
     "name": "エイモン",
@@ -2579,6 +2627,22 @@
     "attackStyle": "strike",
     "art": { "emoji": "🐍", "image": "kadoban" },
     "description": "{柱|はしら}に {巻|ま}きついた ウツボの {門番|もんばん}。{眠|ねむ}って いても、{誰|だれ}かが {通|とお}ると {目|め}を {覚|さ}ます。"
+  },
+  {
+    "id": "mobakajiki-seatemple",
+    "baseId": "mobakajiki",
+    "name": "モバカジキ",
+    "look": "cool",
+    "hp": 28,
+    "attack": 9,
+    "exp": 28,
+    "weakness": "sports",
+    "favorite": "norimono",
+    "skill": "double",
+    "hpType": "normal",
+    "attackStyle": "slash",
+    "art": { "emoji": "🐟", "image": "mobakajiki" },
+    "description": "{海草|かいそう}に そっくりな {背|せ}びれを {持|も}つ カジキ。{泳|およ}ぎ{出|だ}すと、やりの ように まっすぐ {進|すす}む。"
   },
   {
     "id": "kabutozame-seatemple",
@@ -2744,6 +2808,22 @@
     "description": "{指先|ゆびさき}で こまを {回|まわ}す リス。うまく いくと しっぽの {先|さき}まで ぴんと {立|た}つ。"
   },
   {
+    "id": "kurumimi-toyland",
+    "baseId": "kurumimi",
+    "name": "クルミミ",
+    "look": "mid",
+    "hp": 23,
+    "attack": 9,
+    "exp": 27,
+    "weakness": "nazonazo",
+    "favorite": "sports",
+    "skill": "quickRead",
+    "hpType": "frail",
+    "attackStyle": "wind",
+    "art": { "emoji": "🐭", "image": "kurumimi" },
+    "description": "{耳|みみ}に かざぐるまを つけた トビネズミ。{跳|と}ぶたびに、ふたつの {羽根|はね}が くるくる {回|まわ}る。"
+  },
+  {
     "id": "ahiruppu-toyland",
     "baseId": "ahiruppu",
     "name": "アヒルップ",
@@ -2790,6 +2870,22 @@
     "attackStyle": "strike",
     "art": { "emoji": "🐨", "image": "tsumikoara" },
     "description": "{積|つ}み{木|き}の {家|いえ}に {住|す}む コアラ。{昼寝|ひるね}は いつも {屋根|やね}の {上|うえ}で する。"
+  },
+  {
+    "id": "achibashi-toyland",
+    "baseId": "achibashi",
+    "name": "アーチバシ",
+    "look": "cool",
+    "hp": 29,
+    "attack": 9,
+    "exp": 30,
+    "weakness": "chiri",
+    "favorite": "norimono",
+    "skill": "endure",
+    "hpType": "sturdy",
+    "attackStyle": "strike",
+    "art": { "emoji": "⚙️", "image": "achibashi" },
+    "description": "{背中|せなか}に {赤|あか}い {橋|はし}を のせた {木|き}の カモノハシ。{肩|かた}の {歯車|はぐるま}が {動|うご}くと、{水|みず}かきが {開|ひら}く。"
   },
   {
     "id": "banegaeru-toyland",

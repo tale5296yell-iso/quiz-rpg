@@ -90,7 +90,6 @@ export function StageSelectScreen(props: PlayProps) {
   const training = trainingCardView(save, area, ctx)
   const inTraining = open === 'training'
   const index = (inTraining ? null : open) ?? selected ?? view.defaultIndex
-  const cardField = area.stages[0]?.fields?.[0]
   // 修行の道の絵は、最後のステージの絵（FieldStage と同じ）
   const trainingField = area.stages.at(-1)?.fields?.[0]
   const action = stageAction(view, index, save)
@@ -101,18 +100,16 @@ export function StageSelectScreen(props: PlayProps) {
   const sheetArt = areaSheetArt(area, ctx.content.art, ART_URLS)
   const backdrop = battleBackdrop(area, false, ctx.content.art)
   const bgUrl = backdropUrl(backdrop.name, ART_URLS)
-  const bossBackdrop = battleBackdrop(area, true, ctx.content.art)
   const boss = ctx.index.monsterById.get(area.bossId)
   const bossArt =
     boss === undefined ? null : monsterArtView(boss.art, ctx.content.art, ART_URLS, [])
   const bossLow = boss !== undefined && hasLowFace(boss.art, ctx.content.art)
-  // 第1〜9章の試作では、ぬしに至る道まで、実際に歩く絵を各カードと札に使う。
+  // ぬしに至る道まで、実際に歩く絵を各カードと札に使う。
   const artOf = (chip: StageChip) => {
-    const field = area.order <= 9 ? area.stages[chip.index]?.fields?.[0] : cardField
-    const lair = chip.boss && area.order > 9
+    const field = area.stages[chip.index]?.fields?.[0]
     return {
-      art: backdropUrl(lair ? bossBackdrop.name : field, ART_URLS),
-      focusY: lair ? bossBackdrop.focusY : fieldFocusY(field, ctx.content.art.backdrops),
+      art: backdropUrl(field, ART_URLS),
+      focusY: fieldFocusY(field, ctx.content.art.backdrops),
     }
   }
   const bossUrlOf = (chip: StageChip) =>
@@ -208,7 +205,7 @@ export function StageSelectScreen(props: PlayProps) {
         </Window>
 
         {/* ステージのカード（下から上へ登る：ステージ1が一番下、ボスが一番上。ユーザーの指摘）。
-            第1〜9章の各カードは、そのステージの道の絵を使用 */}
+            各カードは、そのステージの道の絵を使用 */}
         <ol className="stage-list" ref={listRef}>
           {view.stages.map((chip) => {
             const { art, focusY } = artOf(chip)

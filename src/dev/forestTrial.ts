@@ -1,4 +1,4 @@
-// 第1〜9章を試すため、指定の面の直前まで進んだ新規プレイヤーを作る。
+// 第1〜12章を試すため、指定の面の直前まで進んだ新規プレイヤーを作る。
 // お話や戦闘を直接呼ばず、一覧で選ぶところから通常の流れに乗せる。
 import { newSave } from '../game/save.ts'
 import { type AppAction, type AppState, readyCtx } from '../ui/state/appState.ts'
@@ -16,6 +16,9 @@ export const trialAreas = [
   'factory',
   'observatory',
   'library',
+  'volcano',
+  'seatemple',
+  'toyland',
 ]
 
 export function forestTrial(
@@ -66,12 +69,14 @@ export function forestTrial(
   const party = ['kinokon-forest', 'mokomoko-forest']
   if (area.order > 1) party.push('kumagon-forest')
   // 工場クリアで覚える「こうたい」を試せるよう、直前の章で出会った新顔を控えにする。
-  const reserves =
-    areaId === 'observatory'
-      ? ['kantsutsuki-factory', 'furikochi-factory']
-      : areaId === 'library'
-        ? ['hoshimonga-observatory', 'tsukikujira-observatory']
-        : []
+  const previousDebuts: Readonly<Record<string, string[]>> = {
+    observatory: ['kantsutsuki-factory', 'furikochi-factory'],
+    library: ['hoshimonga-observatory', 'tsukikujira-observatory'],
+    volcano: ['mahorou-library', 'fudeimori-library'],
+    seatemple: ['namiuroko-volcano', 'akatosaka-volcano'],
+    toyland: ['yuragon-seatemple', 'mobakajiki-seatemple'],
+  }
+  const reserves = previousDebuts[areaId] ?? []
   const reserveExp = Math.floor(exp * ctx.balance.party.notTakenExpRate)
   return [
     create,

@@ -73,6 +73,30 @@ const trails = [
       [5, 'fudeimori'],
     ]),
   },
+  {
+    areaId: 'volcano',
+    counts: [4, 4, 4, 4, 4, 4, 4, 4, 4],
+    debut: new Map([
+      [2, 'namiuroko'],
+      [6, 'akatosaka'],
+    ]),
+  },
+  {
+    areaId: 'seatemple',
+    counts: [4, 4, 4, 5, 4, 4, 4, 5, 4],
+    debut: new Map([
+      [2, 'yuragon'],
+      [5, 'mobakajiki'],
+    ]),
+  },
+  {
+    areaId: 'toyland',
+    counts: [5, 4, 4, 5, 4, 4, 4, 5, 4],
+    debut: new Map([
+      [2, 'kurumimi'],
+      [5, 'achibashi'],
+    ]),
+  },
 ]
 
 function restore(save: Save) {
@@ -89,7 +113,7 @@ function enter(save: Save, action: ActionBody) {
   return step(save, { ...body, seq: save.eventSeq }, ctx)
 }
 
-describe('会話のない追加面を含む第2〜9章', () => {
+describe('会話のない追加面を含む第2〜12章', () => {
   it('ヨーヨンとの会話は昼の広場で始まり、挿絵の後に歩く道は夕景になる', () => {
     const scene = { kind: 'road', areaId: 'festival', stageIndex: 3 } as const
     const html = renderToStaticMarkup(

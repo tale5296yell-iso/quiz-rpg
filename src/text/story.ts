@@ -4861,6 +4861,7 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
         by('kurozuno', 'そうさ。{熱|あつ}い うちは、おれだって {通|とお}れないよ。'),
         n('いそは、{靴|くつ}の {底|そこ}を そっと {確|たし}かめた。'),
       ],
+      [], // 黒い波の坂では会話を挟まない。
       [
         by('gotsutokage', 'まいった！ ……あれ、{何|なに}を {見|み}てるの？'),
         iso(
@@ -4904,6 +4905,7 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
         rest(800, iso('……あれ。{今|いま}、{何本目|なんぼんめ}だっけ。')),
         by('yoroiwani', '……すまん。'),
       ],
+      [], // 赤土の尾根では会話を挟まない。
       [
         by('hinokiba', 'まいった！ おまえ、ゴウエンと いい {勝負|しょうぶ}に なるぞ。'),
         iso('ゴウエン？'),
@@ -5300,6 +5302,7 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
           art: 'reviewCoral',
         },
       ],
+      [], // 光がゆれる砂の坂では会話を挟まない。
       [
         by('eimon', 'まいった。……ねえ、ぼくの {背中|せなか}に、{何|なに}か ついてる？'),
         iso('ううん。きれいな {模様|もよう}だなって。'),
@@ -5343,6 +5346,7 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
         by('kaigaraika', 'よし、{決|き}まり！ {船長|せんちょう}さん、{行|い}き{先|さき}は？'),
         rest(800, iso('{次|つぎ}の {柱|はしら}まで、{出発進行|しゅっぱつしんこう}！')),
       ],
+      [], // 海草のカーテンでは会話を挟まない。
       [
         by(
           'kadoban',
@@ -5765,6 +5769,7 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
         ),
         iso('……その こま、どんな ふうに {回|まわ}るんだろう。'),
       ],
+      [], // かざぐるまの花畑では会話を挟まない。
       [
         by('tsumikoara', 'まいったねえ。ぼくの おうちで、ちょっと {休|やす}んでく？'),
         n(
@@ -5815,6 +5820,7 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
           'hop',
         ),
       ],
+      [], // 木のアーチ橋では会話を挟まない。
       [
         by('kishabu', 'まいった！ ぽっぽーっ！'),
         iso('……あれ？ {汽笛|きてき}の {音|おと}、{口|くち}で {言|い}ってるの？'),

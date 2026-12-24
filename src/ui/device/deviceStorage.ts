@@ -9,7 +9,7 @@ import {
 } from './deviceSettings.ts'
 
 // 試作用。以前の端末設定に触れない。
-const STORAGE_KEY = 'route65-trial:device:v1'
+const STORAGE_KEY = 'route92-trial:device:v1'
 
 /** localStorage から読む（使えない環境では既定値） */
 export function loadDeviceSettings(): DeviceSettings {

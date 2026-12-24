@@ -126,7 +126,7 @@ export default function DebugPanel({ state, dispatch, play, story, talking }: De
         <div className="mt-1 flex max-h-[70dvh] flex-col gap-2 overflow-auto rounded border border-stone-400 bg-stone-50/95 p-2">
           {forest && trialArea !== undefined ? (
             <section className="grid gap-1 rounded border border-emerald-500 bg-emerald-50 p-2">
-              <strong className="text-sm">第1〜9章・65面の試作</strong>
+              <strong className="text-sm">第1〜12章・92面の試作</strong>
               <select
                 className="rounded border bg-white p-2 text-base"
                 aria-label="試す章"

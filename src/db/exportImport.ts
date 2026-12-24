@@ -10,7 +10,7 @@ import { decodeSave } from './decode.ts'
 /** 読み込むファイルの大きさの上限（1人分は数十KB。読む前に確かめる） */
 export const MAX_IMPORT_BYTES = 1024 * 1024
 
-const EXPORT_APP = 'route65-trial'
+const EXPORT_APP = 'route92-trial'
 const EXPORT_KIND = 'save'
 
 export type ExportFile = {

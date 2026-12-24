@@ -1872,7 +1872,7 @@
           "gotsutokage-volcano"
         ],
         "fields": ["volcano-field-1"],
-        "guide": { "relaxed": 26, "normal": 26, "challenge": 27 },
+        "guide": { "relaxed": 26, "normal": 27, "challenge": 27 },
         "missions": [
           {
             "kind": "weakness",
@@ -1896,12 +1896,8 @@
           "gotsutokage-volcano",
           "hibayabusa-volcano"
         ],
-        "fields": ["volcano-field-2"],
-        "guide": {
-          "relaxed": 26,
-          "normal": 26,
-          "challenge": 27
-        },
+        "fields": ["volcano-field-5"],
+        "guide": { "relaxed": 27, "normal": 27, "challenge": 27 },
         "missions": [
           {
             "kind": "variety",
@@ -1919,6 +1915,32 @@
         ]
       },
       {
+        "name": "{黒|くろ}い{波|なみ}の{坂|さか}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "namiuroko-volcano",
+          "kurozuno-volcano",
+          "gotsutokage-volcano",
+          "hibayabusa-volcano"
+        ],
+        "fields": ["volcano-field-6"],
+        "guide": { "relaxed": 27, "normal": 27, "challenge": 27 },
+        "missions": [
+          {
+            "kind": "combo",
+            "combo": 3
+          },
+          {
+            "kind": "weakness",
+            "count": 2
+          },
+          {
+            "kind": "skill",
+            "count": 1
+          }
+        ]
+      },
+      {
         "name": "{黒岩|くろいわ}の{曲|ま}がり{角|かど}",
         "zakoCount": 4,
         "monsterIds": [
@@ -1928,11 +1950,7 @@
           "yoroiwani-volcano"
         ],
         "fields": ["volcano-field-2"],
-        "guide": {
-          "relaxed": 26,
-          "normal": 26,
-          "challenge": 27
-        },
+        "guide": { "relaxed": 27, "normal": 27, "challenge": 27 },
         "missions": [
           {
             "kind": "combo",
@@ -1957,12 +1975,8 @@
           "yoroiwani-volcano",
           "hinokiba-volcano"
         ],
-        "fields": ["volcano-field-3"],
-        "guide": {
-          "relaxed": 26,
-          "normal": 26,
-          "challenge": 27
-        },
+        "fields": ["volcano-field-7"],
+        "guide": { "relaxed": 27, "normal": 27, "challenge": 27 },
         "missions": [
           {
             "kind": "keepHp"
@@ -1987,11 +2001,7 @@
           "magutora-volcano"
         ],
         "fields": ["volcano-field-3"],
-        "guide": {
-          "relaxed": 26,
-          "normal": 27,
-          "challenge": 27
-        },
+        "guide": { "relaxed": 27, "normal": 27, "challenge": 28 },
         "missions": [
           {
             "kind": "stars",
@@ -2009,6 +2019,32 @@
         ]
       },
       {
+        "name": "{赤土|あかつち}の{尾根|おね}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "akatosaka-volcano",
+          "yoroiwani-volcano",
+          "hinokiba-volcano",
+          "magutora-volcano"
+        ],
+        "fields": ["volcano-field-8"],
+        "guide": { "relaxed": 27, "normal": 28, "challenge": 28 },
+        "missions": [
+          {
+            "kind": "variety",
+            "count": 3
+          },
+          {
+            "kind": "keepHp"
+          },
+          {
+            "kind": "stars",
+            "stars": 3,
+            "count": 2
+          }
+        ]
+      },
+      {
         "name": "たいまつの{坂|さか}",
         "zakoCount": 4,
         "monsterIds": [
@@ -2018,11 +2054,7 @@
           "magutora-volcano"
         ],
         "fields": ["volcano-field-4"],
-        "guide": {
-          "relaxed": 26,
-          "normal": 27,
-          "challenge": 28
-        },
+        "guide": { "relaxed": 28, "normal": 28, "challenge": 28 },
         "missions": [
           {
             "kind": "weakness",
@@ -2038,7 +2070,7 @@
         ]
       },
       {
-        "name": "{火口|かこう}の{闘技場|とうぎじょう}",
+        "name": "{闘技場|とうぎじょう}へ{続|つづ}く{坂|さか}",
         "zakoCount": 4,
         "monsterIds": [
           "yoroiwani-volcano",
@@ -2046,12 +2078,8 @@
           "magutora-volcano",
           "kazandon-volcano"
         ],
-        "fields": ["volcano-field-4"],
-        "guide": {
-          "relaxed": 27,
-          "normal": 27,
-          "challenge": 28
-        },
+        "fields": ["volcano-field-9"],
+        "guide": { "relaxed": 28, "normal": 28, "challenge": 28 },
         "missions": [
           {
             "kind": "skill",
@@ -2099,11 +2127,7 @@
           "ammonan-seatemple"
         ],
         "fields": ["seatemple-field-1"],
-        "guide": {
-          "relaxed": 27,
-          "normal": 27,
-          "challenge": 28
-        },
+        "guide": { "relaxed": 28, "normal": 28, "challenge": 29 },
         "missions": [
           {
             "kind": "weakness",
@@ -2128,11 +2152,7 @@
           "kaigaraika-seatemple"
         ],
         "fields": ["seatemple-field-2"],
-        "guide": {
-          "relaxed": 27,
-          "normal": 27,
-          "challenge": 28
-        },
+        "guide": { "relaxed": 29, "normal": 28, "challenge": 29 },
         "missions": [
           {
             "kind": "variety",
@@ -2150,20 +2170,43 @@
         ]
       },
       {
-        "name": "{海底|かいてい}の{砂地|すなち}",
+        "name": "{光|ひかり}がゆれる{砂|すな}の{坂|さか}",
         "zakoCount": 4,
+        "monsterIds": [
+          "yuragon-seatemple",
+          "eimon-seatemple",
+          "ammonan-seatemple",
+          "kaigaraika-seatemple"
+        ],
+        "fields": ["seatemple-field-5"],
+        "guide": { "relaxed": 29, "normal": 29, "challenge": 29 },
+        "missions": [
+          {
+            "kind": "combo",
+            "combo": 3
+          },
+          {
+            "kind": "weakness",
+            "count": 2
+          },
+          {
+            "kind": "skill",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "name": "{海底|かいてい}の{砂地|すなち}",
+        "zakoCount": 5,
         "monsterIds": [
           "eimon-seatemple",
           "ammonan-seatemple",
           "kaigaraika-seatemple",
-          "kadoban-seatemple"
+          "kadoban-seatemple",
+          "otoshigon-seatemple"
         ],
-        "fields": ["seatemple-field-2"],
-        "guide": {
-          "relaxed": 27,
-          "normal": 27,
-          "challenge": 28
-        },
+        "fields": ["seatemple-field-6"],
+        "guide": { "relaxed": 29, "normal": 29, "challenge": 29 },
         "missions": [
           {
             "kind": "combo",
@@ -2188,12 +2231,8 @@
           "kadoban-seatemple",
           "kabutozame-seatemple"
         ],
-        "fields": ["seatemple-field-3"],
-        "guide": {
-          "relaxed": 28,
-          "normal": 28,
-          "challenge": 28
-        },
+        "fields": ["seatemple-field-7"],
+        "guide": { "relaxed": 29, "normal": 29, "challenge": 29 },
         "missions": [
           {
             "kind": "keepHp"
@@ -2209,6 +2248,32 @@
         ]
       },
       {
+        "name": "{海草|かいそう}のカーテン",
+        "zakoCount": 4,
+        "monsterIds": [
+          "mobakajiki-seatemple",
+          "kaigaraika-seatemple",
+          "kadoban-seatemple",
+          "kabutozame-seatemple"
+        ],
+        "fields": ["seatemple-field-8"],
+        "guide": { "relaxed": 29, "normal": 29, "challenge": 29 },
+        "missions": [
+          {
+            "kind": "variety",
+            "count": 3
+          },
+          {
+            "kind": "keepHp"
+          },
+          {
+            "kind": "stars",
+            "stars": 3,
+            "count": 2
+          }
+        ]
+      },
+      {
         "name": "{泡|あわ}の{回廊|かいろう}",
         "zakoCount": 4,
         "monsterIds": [
@@ -2218,11 +2283,7 @@
           "ryugu-seatemple"
         ],
         "fields": ["seatemple-field-3"],
-        "guide": {
-          "relaxed": 28,
-          "normal": 28,
-          "challenge": 28
-        },
+        "guide": { "relaxed": 29, "normal": 29, "challenge": 29 },
         "missions": [
           {
             "kind": "stars",
@@ -2241,19 +2302,16 @@
       },
       {
         "name": "{真珠|しんじゅ}の{明|あ}かり",
-        "zakoCount": 4,
+        "zakoCount": 5,
         "monsterIds": [
           "ammonan-seatemple",
           "kadoban-seatemple",
           "kabutozame-seatemple",
-          "ryugu-seatemple"
+          "ryugu-seatemple",
+          "kaigaraika-seatemple"
         ],
-        "fields": ["seatemple-field-4"],
-        "guide": {
-          "relaxed": 28,
-          "normal": 28,
-          "challenge": 28
-        },
+        "fields": ["seatemple-field-9"],
+        "guide": { "relaxed": 30, "normal": 29, "challenge": 30 },
         "missions": [
           {
             "kind": "weakness",
@@ -2278,11 +2336,7 @@
           "shachigane-seatemple"
         ],
         "fields": ["seatemple-field-4"],
-        "guide": {
-          "relaxed": 28,
-          "normal": 28,
-          "challenge": 29
-        },
+        "guide": { "relaxed": 30, "normal": 30, "challenge": 30 },
         "missions": [
           {
             "kind": "skill",
@@ -2322,19 +2376,16 @@
     "stages": [
       {
         "name": "おもちゃ{箱|ばこ}の{門|もん}",
-        "zakoCount": 4,
+        "zakoCount": 5,
         "monsterIds": [
           "pandama-toyland",
           "komarisu-toyland",
           "ahiruppu-toyland",
-          "pazushima-toyland"
+          "pazushima-toyland",
+          "tsumikoara-toyland"
         ],
         "fields": ["toyland-field-1"],
-        "guide": {
-          "relaxed": 29,
-          "normal": 29,
-          "challenge": 29
-        },
+        "guide": { "relaxed": 30, "normal": 30, "challenge": 30 },
         "missions": [
           {
             "kind": "weakness",
@@ -2358,12 +2409,8 @@
           "pazushima-toyland",
           "tsumikoara-toyland"
         ],
-        "fields": ["toyland-field-2"],
-        "guide": {
-          "relaxed": 29,
-          "normal": 29,
-          "challenge": 29
-        },
+        "fields": ["toyland-field-5"],
+        "guide": { "relaxed": 30, "normal": 30, "challenge": 30 },
         "missions": [
           {
             "kind": "variety",
@@ -2381,20 +2428,43 @@
         ]
       },
       {
-        "name": "{風車|ふうしゃ}の{町|まち}",
+        "name": "かざぐるまの{花畑|はなばたけ}",
         "zakoCount": 4,
+        "monsterIds": [
+          "kurumimi-toyland",
+          "ahiruppu-toyland",
+          "pazushima-toyland",
+          "tsumikoara-toyland"
+        ],
+        "fields": ["toyland-field-6"],
+        "guide": { "relaxed": 30, "normal": 30, "challenge": 30 },
+        "missions": [
+          {
+            "kind": "combo",
+            "combo": 3
+          },
+          {
+            "kind": "weakness",
+            "count": 2
+          },
+          {
+            "kind": "skill",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "name": "{風車|ふうしゃ}の{町|まち}",
+        "zakoCount": 5,
         "monsterIds": [
           "ahiruppu-toyland",
           "pazushima-toyland",
           "tsumikoara-toyland",
-          "banegaeru-toyland"
+          "banegaeru-toyland",
+          "komarisu-toyland"
         ],
         "fields": ["toyland-field-2"],
-        "guide": {
-          "relaxed": 29,
-          "normal": 29,
-          "challenge": 29
-        },
+        "guide": { "relaxed": 31, "normal": 31, "challenge": 31 },
         "missions": [
           {
             "kind": "combo",
@@ -2419,12 +2489,8 @@
           "banegaeru-toyland",
           "kishabu-toyland"
         ],
-        "fields": ["toyland-field-3"],
-        "guide": {
-          "relaxed": 29,
-          "normal": 29,
-          "challenge": 29
-        },
+        "fields": ["toyland-field-7"],
+        "guide": { "relaxed": 31, "normal": 31, "challenge": 31 },
         "missions": [
           {
             "kind": "keepHp"
@@ -2440,6 +2506,32 @@
         ]
       },
       {
+        "name": "{木|き}のアーチ{橋|ばし}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "achibashi-toyland",
+          "tsumikoara-toyland",
+          "banegaeru-toyland",
+          "kishabu-toyland"
+        ],
+        "fields": ["toyland-field-8"],
+        "guide": { "relaxed": 31, "normal": 31, "challenge": 31 },
+        "missions": [
+          {
+            "kind": "variety",
+            "count": 3
+          },
+          {
+            "kind": "keepHp"
+          },
+          {
+            "kind": "stars",
+            "stars": 3,
+            "count": 2
+          }
+        ]
+      },
+      {
         "name": "{汽車|きしゃ}の{通|とお}る{丘|おか}",
         "zakoCount": 4,
         "monsterIds": [
@@ -2449,11 +2541,7 @@
           "burikinaito-toyland"
         ],
         "fields": ["toyland-field-3"],
-        "guide": {
-          "relaxed": 29,
-          "normal": 29,
-          "challenge": 30
-        },
+        "guide": { "relaxed": 31, "normal": 31, "challenge": 31 },
         "missions": [
           {
             "kind": "stars",
@@ -2472,19 +2560,16 @@
       },
       {
         "name": "{夕焼|ゆうや}けの{道|みち}",
-        "zakoCount": 4,
+        "zakoCount": 5,
         "monsterIds": [
           "pazushima-toyland",
           "banegaeru-toyland",
           "kishabu-toyland",
-          "burikinaito-toyland"
+          "burikinaito-toyland",
+          "tsumikoara-toyland"
         ],
-        "fields": ["toyland-field-4"],
-        "guide": {
-          "relaxed": 29,
-          "normal": 30,
-          "challenge": 30
-        },
+        "fields": ["toyland-field-9"],
+        "guide": { "relaxed": 31, "normal": 31, "challenge": 31 },
         "missions": [
           {
             "kind": "weakness",
@@ -2509,11 +2594,7 @@
           "tsugihagi-toyland"
         ],
         "fields": ["toyland-field-4"],
-        "guide": {
-          "relaxed": 30,
-          "normal": 30,
-          "challenge": 30
-        },
+        "guide": { "relaxed": 32, "normal": 31, "challenge": 32 },
         "missions": [
           {
             "kind": "skill",

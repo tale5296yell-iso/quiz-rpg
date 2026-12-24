@@ -1,4 +1,4 @@
-// 火山の谷（M29）の本番のデータの決まり。計画は docs/plans/M29.md、顔ぶれは docs/monster-roster.md の「エリア10」。
+// 火山の谷（M29）に会話のない2面と2体を追加した試作。
 // 数値の調整値（HP・攻撃力・目安 Lv など）とステージ名は固定しない。問題のファイルの外の警告0件は content-ruins.test.ts が全エリアで確かめる。
 
 import { resolve } from 'node:path'
@@ -30,10 +30,11 @@ const volcano = area('volcano')
 const zakoOf = (id: string) =>
   [...new Set(area(id).stages.flatMap((s) => s.monsterIds))].map(monster)
 
-/** 顔ぶれ表（docs/monster-roster.md エリア10）のザコ9種。番号順。weakness は表の「弱点」 */
+/** 追加面の2体を含むザコ11種。下の STAGES の番号順。 */
 const ZAKO = [
   { base: 'hiimori', weakness: 'rika', favorite: 'eigo', skill: 'favoriteCall', hpType: 'frail' },
   { base: 'hinotoge', weakness: 'chiri', favorite: 'sansu', skill: 'cover', hpType: 'sturdy' },
+  { base: 'namiuroko', weakness: 'rika', favorite: 'chiri', skill: 'cover', hpType: 'sturdy' },
   { base: 'kurozuno', weakness: 'kotoba', favorite: 'chiri', skill: 'starUp', hpType: 'normal' },
   { base: 'gotsutokage', weakness: 'sansu', favorite: 'rika', skill: 'endure', hpType: 'sturdy' },
   {
@@ -51,20 +52,23 @@ const ZAKO = [
     skill: 'steadyDouble',
     hpType: 'normal',
   },
+  { base: 'akatosaka', weakness: 'ikimono', favorite: 'rika', skill: 'double', hpType: 'normal' },
   { base: 'magutora', weakness: 'eigo', favorite: 'geijutsu', skill: 'chain', hpType: 'normal' },
   { base: 'kazandon', weakness: 'rekishi', favorite: 'tabemono', skill: 'cheer', hpType: 'sturdy' },
 ] as const
 const zakoId = (n: number) => `${ZAKO[n - 1]?.base ?? ''}-volcano`
 
-/** 計画 2章の表：ステージごとの出現候補（ZAKO の番号）と、必ずそこにいる会話役 */
+/** 出現候補・道中の話し手（会話がない面は初登場の相手）・道の絵 */
 const STAGES = [
-  { candidates: [1, 2, 3, 4], speaker: 1, field: 1 },
-  { candidates: [2, 3, 4, 5], speaker: 3, field: 2 },
-  { candidates: [3, 4, 5, 6], speaker: 4, field: 2 },
-  { candidates: [4, 5, 6, 7], speaker: 5, field: 3 },
-  { candidates: [5, 6, 7, 8], speaker: 6, field: 3 },
-  { candidates: [4, 6, 7, 8], speaker: 7, field: 4 },
-  { candidates: [6, 7, 8, 9], speaker: 9, field: 4 },
+  { candidates: [1, 2, 4, 5], featured: 1, field: 1 },
+  { candidates: [2, 4, 5, 6], featured: 4, field: 5 },
+  { candidates: [3, 4, 5, 6], featured: 3, field: 6 },
+  { candidates: [4, 5, 6, 7], featured: 5, field: 2 },
+  { candidates: [5, 6, 7, 8], featured: 6, field: 7 },
+  { candidates: [6, 7, 8, 10], featured: 7, field: 3 },
+  { candidates: [9, 7, 8, 10], featured: 9, field: 8 },
+  { candidates: [5, 7, 8, 10], featured: 8, field: 4 },
+  { candidates: [7, 8, 10, 11], featured: 11, field: 9 },
 ] as const
 
 describe('火山の谷（M29）', () => {
@@ -72,10 +76,10 @@ describe('火山の谷（M29）', () => {
     expect(parsed.issues.filter((i) => !i.where.startsWith('questions/'))).toEqual([])
   })
 
-  it('order 10・テーマは りか と ちり・ステージ7つ（各4戦）・ぬしはゴウエン・レアはホノオドリ・修行の子3段', () => {
+  it('order 10・テーマは りか と ちり・ステージ9つ（各4戦）・ぬしはゴウエン・レアはホノオドリ・修行の子3段', () => {
     expect(volcano.order).toBe(10)
     expect(volcano.theme).toEqual(['rika', 'chiri'])
-    expect(volcano.stages).toHaveLength(7)
+    expect(volcano.stages).toHaveLength(9)
     expect(volcano.stages.every((s) => (s.name ?? '') !== '' && s.zakoCount === 4)).toBe(true)
     expect(volcano.bossId).toBe('gouen-volcano')
     expect(monster('gouen-volcano').name).toBe('ゴウエン')
@@ -92,29 +96,29 @@ describe('火山の谷（M29）', () => {
     expect(volcano.stages.every((s) => s.guide !== undefined)).toBe(true)
   })
 
-  it('ステージの出現候補（計画 2章の表）：各ステージ4種の候補が表どおり', () => {
+  it('各ステージ4種の出現候補が表どおり', () => {
     expect(volcano.stages.map((s) => s.monsterIds)).toEqual(
       STAGES.map((s) => s.candidates.map(zakoId)),
     )
   })
 
-  it('会話役が、そのステージに必ず出る', () => {
+  it('各ステージに道中の話し手か初登場の相手がいる', () => {
     STAGES.forEach((st, i) => {
-      expect(volcano.stages[i]?.monsterIds, `ステージ${i + 1}`).toContain(zakoId(st.speaker))
+      expect(volcano.stages[i]?.monsterIds, `ステージ${i + 1}`).toContain(zakoId(st.featured))
     })
   })
 
-  it('道の絵の並び（1・2・2・3・3・4・4）で、ザコ戦専用の背景はない', () => {
+  it('9面すべて異なる道の絵を使い、ザコ戦専用の背景はない', () => {
     expect(volcano.stages.map((s) => s.fields)).toEqual(
       STAGES.map((s) => [`volcano-field-${s.field}`]),
     )
     expect(volcano.art?.battle).toBeUndefined()
   })
 
-  it('ザコは9種。弱点・得意・スキル・体格が顔ぶれ表どおりで、テーマの弱点は 4/9', () => {
+  it('ザコは11種。弱点・得意・スキル・体格が顔ぶれ表どおりで、テーマの弱点は 5/11', () => {
     const zako = zakoOf('volcano')
-    expect(zako).toHaveLength(9)
-    expect(zako.filter((m) => volcano.theme.includes(m.weakness))).toHaveLength(4)
+    expect(zako).toHaveLength(11)
+    expect(zako.filter((m) => volcano.theme.includes(m.weakness))).toHaveLength(5)
     ZAKO.forEach((z, i) => {
       const m = monster(zakoId(i + 1))
       expect(m.baseId, z.base).toBe(z.base)
@@ -139,7 +143,7 @@ describe('火山の谷（M29）', () => {
     expect(boss.sweep).toBe(true)
     expect(
       volcano.stages.flatMap((s, i) => (s.monsterIds.includes('kazandon-volcano') ? [i + 1] : [])),
-    ).toEqual([7])
+    ).toEqual([9])
   })
 
   it('ゴウエンは食べ物が弱点・スポーツが得意・仲間の技は ほんき・体格はじょうぶ（ザコより強く、ぬしの HP が最大）', () => {

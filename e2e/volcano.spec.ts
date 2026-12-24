@@ -122,7 +122,7 @@ async function stages(page: Page, area = 'volcano') {
   await spot.click()
   await expect(page.locator('.stage-screen')).toBeVisible()
   await settle(page)
-  await expect(page.locator('.stage-card[data-stage]')).toHaveCount(7)
+  await expect(page.locator('.stage-card[data-stage]')).toHaveCount(9)
 }
 
 async function enterFirst(page: Page, resume = false) {

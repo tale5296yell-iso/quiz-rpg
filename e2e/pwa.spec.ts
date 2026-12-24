@@ -197,15 +197,15 @@ test('森より後のエリアの背景は先に保存せず、行けるよう�
   expect(offline.broken, '読めなかった背景がある（まだ端末に無い）').toBeGreaterThan(0)
   expect(offline.shown, '読めなかった絵を隠している').toBe(0)
 
-  // 電波を戻して開き直す：行ける洞窟・遺跡の背景（各6枚）を、手が空いたときに裏で読む
+  // 電波を戻して開き直す：行ける洞窟・遺跡の背景（道6枚・戦闘・すみかの各8枚）を、手が空いたときに裏で読む
   await context.setOffline(false)
   await page.reload()
   await continuePlayer(page)
-  await expect.poll(async () => (await cachedPaths(page)).area.length, { timeout: 60_000 }).toBe(12)
+  await expect.poll(async () => (await cachedPaths(page)).area.length, { timeout: 60_000 }).toBe(16)
   const area = (await cachedPaths(page)).area
   expect(area.every((p) => DEFERRED.test(p))).toBe(true)
-  expect(area.filter((p) => p.includes('/assets/ruins-')).length).toBe(6)
-  expect(area.filter((p) => p.includes('/assets/cave-')).length).toBe(6)
+  expect(area.filter((p) => p.includes('/assets/ruins-')).length).toBe(8)
+  expect(area.filter((p) => p.includes('/assets/cave-')).length).toBe(8)
   // 果物の島（まだ行けない）は読まない
   expect(area.some((p) => p.includes('/assets/fruit-'))).toBe(false)
   // 行ける洞窟・遺跡のモンスターの絵も裏で読む（area-monsters）。行けない果物の島のぬしは読まない
@@ -283,6 +283,11 @@ test('火山の道とすみか、ゴウエンは通信復帰で保存され、�
       'volcano-field-2',
       'volcano-field-3',
       'volcano-field-4',
+      'volcano-field-5',
+      'volcano-field-6',
+      'volcano-field-7',
+      'volcano-field-8',
+      'volcano-field-9',
       'volcano-lair',
     ])
   await context.setOffline(true)
@@ -293,7 +298,7 @@ test('火山の道とすみか、ゴウエンは通信復帰で保存され、�
   await settle(page)
   for (const selector of [
     '[data-stage="0"] .stage-card-art',
-    '[data-stage="6"] .stage-card-art',
+    '[data-stage="8"] .stage-card-art',
     '.stage-card-boss-art',
   ]) {
     await expect

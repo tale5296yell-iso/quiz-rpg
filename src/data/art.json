@@ -1853,50 +1853,50 @@
     "skytemple-field-1": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.52, 0.37],
-      "encounter": [0.69, 0.53]
+      "vanish": [0.5, 0.37],
+      "encounter": [0.6, 0.53]
     },
     "skytemple-field-2": {
       "kind": "field",
       "aspect": 0.5621,
       "vanish": [0.5, 0.41],
-      "encounter": [0.69, 0.53]
+      "encounter": [0.6, 0.53]
     },
     "skytemple-field-3": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.55, 0.63],
-      "encounter": [0.69, 0.67]
+      "vanish": [0.5, 0.63],
+      "encounter": [0.6, 0.67]
     },
     "skytemple-field-4": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.89, 0.51],
-      "encounter": [0.69, 0.57]
+      "vanish": [0.79, 0.51],
+      "encounter": [0.6, 0.57]
     },
     "skytemple-field-5": {
       "kind": "field",
       "aspect": 0.5621,
       "vanish": [0.56, 0.54],
-      "encounter": [0.69, 0.61]
+      "encounter": [0.6, 0.61]
     },
     "skytemple-field-6": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.6, 0.42],
-      "encounter": [0.69, 0.53]
+      "vanish": [0.54, 0.42],
+      "encounter": [0.6, 0.53]
     },
     "skytemple-field-7": {
       "kind": "field",
       "aspect": 0.5621,
       "vanish": [0.5, 0.47],
-      "encounter": [0.69, 0.53]
+      "encounter": [0.6, 0.53]
     },
     "skytemple-field-8": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.54, 0.45],
-      "encounter": [0.69, 0.53]
+      "vanish": [0.5, 0.45],
+      "encounter": [0.6, 0.53]
     },
     "skytemple-lair": {
       "kind": "battle",
@@ -1911,49 +1911,49 @@
       "kind": "field",
       "aspect": 0.5621,
       "vanish": [0.55, 0.45],
-      "encounter": [0.69, 0.53]
+      "encounter": [0.6, 0.53]
     },
     "ice-field-2": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.47, 0.38],
-      "encounter": [0.69, 0.53]
+      "vanish": [0.5, 0.38],
+      "encounter": [0.6, 0.53]
     },
     "ice-field-3": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.51, 0.39],
-      "encounter": [0.69, 0.53]
+      "vanish": [0.5, 0.39],
+      "encounter": [0.6, 0.53]
     },
     "ice-field-4": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.88, 0.63],
-      "encounter": [0.69, 0.67]
+      "vanish": [0.73, 0.63],
+      "encounter": [0.6, 0.67]
     },
     "ice-field-5": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.68, 0.53],
-      "encounter": [0.69, 0.6]
+      "vanish": [0.64, 0.53],
+      "encounter": [0.6, 0.6]
     },
     "ice-field-6": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.66, 0.57],
-      "encounter": [0.69, 0.64]
+      "vanish": [0.61, 0.57],
+      "encounter": [0.6, 0.64]
     },
     "ice-field-7": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.53, 0.6],
-      "encounter": [0.69, 0.67]
+      "vanish": [0.5, 0.6],
+      "encounter": [0.6, 0.67]
     },
     "ice-field-8": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.52, 0.59],
-      "encounter": [0.69, 0.66]
+      "vanish": [0.5, 0.59],
+      "encounter": [0.6, 0.66]
     },
     "ice-lair": {
       "kind": "battle",
@@ -1967,50 +1967,50 @@
     "darkforest-field-1": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.49, 0.57],
-      "encounter": [0.69, 0.64]
+      "vanish": [0.5, 0.57],
+      "encounter": [0.6, 0.64]
     },
     "darkforest-field-2": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.46, 0.37],
-      "encounter": [0.69, 0.53]
+      "vanish": [0.5, 0.37],
+      "encounter": [0.6, 0.53]
     },
     "darkforest-field-3": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.56, 0.42],
-      "encounter": [0.69, 0.53]
+      "vanish": [0.5, 0.42],
+      "encounter": [0.6, 0.53]
     },
     "darkforest-field-4": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.57, 0.38],
-      "encounter": [0.69, 0.53]
+      "vanish": [0.5, 0.38],
+      "encounter": [0.6, 0.53]
     },
     "darkforest-field-5": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.44, 0.36],
-      "encounter": [0.69, 0.53]
+      "vanish": [0.5, 0.36],
+      "encounter": [0.6, 0.53]
     },
     "darkforest-field-6": {
       "kind": "field",
       "aspect": 0.5621,
       "vanish": [0.5, 0.42],
-      "encounter": [0.69, 0.53]
+      "encounter": [0.6, 0.53]
     },
     "darkforest-field-7": {
       "kind": "field",
       "aspect": 0.5621,
       "vanish": [0.5, 0.61],
-      "encounter": [0.69, 0.67]
+      "encounter": [0.6, 0.67]
     },
     "darkforest-field-8": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.48, 0.49],
-      "encounter": [0.69, 0.55]
+      "vanish": [0.5, 0.49],
+      "encounter": [0.6, 0.55]
     },
     "darkforest-lair": {
       "kind": "battle",
@@ -2028,73 +2028,73 @@
     "observatory-field-5": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.4, 0.41],
+      "vanish": [0.5, 0.41],
       "encounter": [0.46, 0.55]
     },
     "observatory-field-6": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.43, 0.51],
+      "vanish": [0.5, 0.51],
       "encounter": [0.54, 0.59]
     },
     "observatory-field-7": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.6, 0.37],
+      "vanish": [0.5, 0.37],
       "encounter": [0.49, 0.555]
     },
     "observatory-field-8": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.76, 0.405],
-      "encounter": [0.61, 0.55]
+      "vanish": [0.67, 0.405],
+      "encounter": [0.6, 0.55]
     },
     "library-field-5": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.63, 0.49],
+      "vanish": [0.6, 0.49],
       "encounter": [0.54, 0.6]
     },
     "library-field-6": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.2, 0.47],
-      "encounter": [0.43, 0.64]
+      "vanish": [0.3, 0.47],
+      "encounter": [0.4, 0.64]
     },
     "library-field-7": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.52, 0.36],
+      "vanish": [0.5, 0.36],
       "encounter": [0.51, 0.56]
     },
     "library-field-8": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.49, 0.5],
+      "vanish": [0.5, 0.5],
       "encounter": [0.52, 0.61]
     },
     "library-field-9": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.49, 0.5],
+      "vanish": [0.5, 0.5],
       "encounter": [0.51, 0.59]
     },
     "festival-field-5": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.47, 0.46],
+      "vanish": [0.5, 0.46],
       "encounter": [0.52, 0.55]
     },
     "festival-field-6": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.62, 0.49],
+      "vanish": [0.57, 0.49],
       "encounter": [0.52, 0.56]
     },
     "festival-field-7": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.53, 0.53],
+      "vanish": [0.5, 0.53],
       "encounter": [0.55, 0.6]
     },
     "festival-field-8": {
@@ -2106,91 +2106,91 @@
     "festival-field-9": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.49, 0.503],
+      "vanish": [0.5, 0.503],
       "encounter": [0.54, 0.57]
     },
     "factory-field-5": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.52, 0.536],
+      "vanish": [0.5, 0.536],
       "encounter": [0.56, 0.602]
     },
     "factory-field-6": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.68, 0.529],
+      "vanish": [0.6, 0.529],
       "encounter": [0.59, 0.59]
     },
     "factory-field-7": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.39, 0.49],
+      "vanish": [0.5, 0.49],
       "encounter": [0.55, 0.56]
     },
     "factory-field-8": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.325, 0.51],
-      "encounter": [0.53, 0.58]
+      "vanish": [0.38, 0.51],
+      "encounter": [0.48, 0.58]
     },
     "cave-field-5": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.819, 0.365],
-      "encounter": [0.673, 0.489]
+      "vanish": [0.64, 0.365],
+      "encounter": [0.6, 0.489]
     },
     "cave-field-6": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.57, 0.404],
-      "encounter": [0.614, 0.511]
+      "vanish": [0.56, 0.404],
+      "encounter": [0.6, 0.511]
     },
     "ruins-field-5": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.23, 0.441],
-      "encounter": [0.608, 0.52]
+      "vanish": [0.5, 0.441],
+      "encounter": [0.6, 0.52]
     },
     "ruins-field-6": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.577, 0.391],
-      "encounter": [0.7, 0.511]
+      "vanish": [0.5, 0.391],
+      "encounter": [0.6, 0.511]
     },
     "fruit-field-5": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.585, 0.448],
-      "encounter": [0.717, 0.53]
+      "vanish": [0.5, 0.448],
+      "encounter": [0.6, 0.53]
     },
     "fruit-field-6": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.51, 0.45],
-      "encounter": [0.636, 0.531]
+      "vanish": [0.5, 0.45],
+      "encounter": [0.6, 0.531]
     },
     "snow-field-5": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.55, 0.384],
-      "encounter": [0.69, 0.502]
+      "vanish": [0.5, 0.384],
+      "encounter": [0.6, 0.502]
     },
     "snow-field-6": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.56, 0.36],
-      "encounter": [0.653, 0.5]
+      "vanish": [0.55, 0.36],
+      "encounter": [0.6, 0.5]
     },
     "snow-field-7": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.498, 0.416],
+      "vanish": [0.5, 0.416],
       "encounter": [0.57, 0.525]
     },
     "snow-field-8": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.68, 0.405],
+      "vanish": [0.56, 0.405],
       "encounter": [0.6, 0.52]
     },
     "forest-battle": {
@@ -2206,44 +2206,44 @@
     "forest-field-1": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.4975, 0.5],
+      "vanish": [0.5, 0.5],
       "sign": {
         "x": 0.2805,
         "y": 0.5507,
         "w": 0.1015,
         "rot": -7
       },
-      "encounter": [0.7056, 0.5229]
+      "encounter": [0.6, 0.5229]
     },
     "forest-field-sun": {
       "kind": "field",
       "aspect": 0.5625,
-      "vanish": [0.18, 0.365],
+      "vanish": [0.56, 0.365],
       "encounter": [0.6, 0.53]
     },
     "forest-field-steps": {
       "kind": "field",
       "aspect": 0.5625,
-      "vanish": [0.647, 0.395],
-      "encounter": [0.735, 0.47]
+      "vanish": [0.56, 0.395],
+      "encounter": [0.6, 0.47]
     },
     "forest-field-2": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.514, 0.524],
-      "encounter": [0.75, 0.53]
+      "vanish": [0.5, 0.524],
+      "encounter": [0.6, 0.53]
     },
     "forest-field-3": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.514, 0.52],
-      "encounter": [0.75, 0.51]
+      "vanish": [0.5, 0.52],
+      "encounter": [0.6, 0.51]
     },
     "forest-field-4": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.507, 0.536],
-      "encounter": [0.76, 0.51]
+      "vanish": [0.5, 0.536],
+      "encounter": [0.6, 0.51]
     },
     "world-map-1": {
       "kind": "mapTile",
@@ -3346,13 +3346,13 @@
       "kind": "field",
       "aspect": 0.5621,
       "vanish": [0.5, 0.52],
-      "encounter": [0.66, 0.56]
+      "encounter": [0.6, 0.56]
     },
     "cave-field-2": {
       "kind": "field",
       "aspect": 0.5621,
       "vanish": [0.5, 0.5],
-      "encounter": [0.68, 0.56]
+      "encounter": [0.6, 0.56]
     },
     "cave-field-3": {
       "kind": "field",
@@ -3364,7 +3364,7 @@
       "kind": "field",
       "aspect": 0.5621,
       "vanish": [0.5, 0.5],
-      "encounter": [0.62, 0.58]
+      "encounter": [0.6, 0.58]
     },
     "sheet-cave": {
       "kind": "sheet",
@@ -3384,25 +3384,25 @@
       "kind": "field",
       "aspect": 0.5621,
       "vanish": [0.5, 0.5],
-      "encounter": [0.76, 0.57]
+      "encounter": [0.6, 0.57]
     },
     "ruins-field-2": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.53, 0.52],
-      "encounter": [0.78, 0.62]
+      "vanish": [0.5, 0.52],
+      "encounter": [0.6, 0.62]
     },
     "ruins-field-3": {
       "kind": "field",
       "aspect": 0.5621,
       "vanish": [0.5, 0.52],
-      "encounter": [0.68, 0.58]
+      "encounter": [0.6, 0.58]
     },
     "ruins-field-4": {
       "kind": "field",
       "aspect": 0.5621,
       "vanish": [0.5, 0.5],
-      "encounter": [0.74, 0.6]
+      "encounter": [0.6, 0.6]
     },
     "sheet-ruins": {
       "kind": "sheet",
@@ -3431,7 +3431,7 @@
     "library-field-1": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.55, 0.39],
+      "vanish": [0.5, 0.39],
       "encounter": [0.52, 0.6]
     },
     "library-field-2": {
@@ -3464,13 +3464,13 @@
     "observatory-field-1": {
       "kind": "field",
       "aspect": 0.5625,
-      "vanish": [0.47, 0.495],
+      "vanish": [0.5, 0.495],
       "encounter": [0.52, 0.62]
     },
     "observatory-field-2": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.46, 0.51],
+      "vanish": [0.5, 0.51],
       "encounter": [0.52, 0.62]
     },
     "observatory-field-3": {
@@ -3482,7 +3482,7 @@
     "observatory-field-4": {
       "kind": "field",
       "aspect": 0.5625,
-      "vanish": [0.51, 0.53],
+      "vanish": [0.5, 0.53],
       "encounter": [0.5, 0.64]
     },
     "factory-field-1": {
@@ -3526,14 +3526,14 @@
     "festival-field-2": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.53, 0.53],
+      "vanish": [0.5, 0.53],
       "encounter": [0.55, 0.6]
     },
     "festival-field-3": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.72, 0.45],
-      "encounter": [0.66, 0.6]
+      "vanish": [0.7, 0.45],
+      "encounter": [0.6, 0.6]
     },
     "festival-field-4": {
       "kind": "field",
@@ -3558,25 +3558,25 @@
     "snow-field-1": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.52, 0.5],
+      "vanish": [0.5, 0.5],
       "encounter": [0.58, 0.6]
     },
     "snow-field-2": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.55, 0.52],
+      "vanish": [0.5, 0.52],
       "encounter": [0.6, 0.6]
     },
     "snow-field-3": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.55, 0.55],
+      "vanish": [0.5, 0.55],
       "encounter": [0.56, 0.64]
     },
     "snow-field-4": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.52, 0.5],
+      "vanish": [0.5, 0.5],
       "encounter": [0.56, 0.6]
     },
     "sheet-snow": {
@@ -3596,8 +3596,8 @@
     "fruit-field-1": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.55, 0.55],
-      "encounter": [0.64, 0.63]
+      "vanish": [0.5, 0.55],
+      "encounter": [0.6, 0.63]
     },
     "fruit-field-2": {
       "kind": "field",
@@ -3608,13 +3608,13 @@
     "fruit-field-3": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.55, 0.53],
-      "encounter": [0.62, 0.6]
+      "vanish": [0.5, 0.53],
+      "encounter": [0.6, 0.6]
     },
     "fruit-field-4": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.53, 0.52],
+      "vanish": [0.5, 0.52],
       "encounter": [0.6, 0.6]
     },
     "sheet-fruit": {
@@ -3706,12 +3706,12 @@
       "kind": "field",
       "aspect": 0.5621,
       "vanish": [0.5, 0.46],
-      "encounter": [0.7, 0.54]
+      "encounter": [0.6, 0.54]
     },
     "volcano-field-2": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.49, 0.47],
+      "vanish": [0.5, 0.47],
       "encounter": [0.5, 0.59]
     },
     "volcano-field-3": {
@@ -3723,8 +3723,8 @@
     "volcano-field-4": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.52, 0.48],
-      "encounter": [0.7, 0.55]
+      "vanish": [0.5, 0.48],
+      "encounter": [0.6, 0.55]
     },
     "sheet-volcano": {
       "kind": "sheet",
@@ -3739,25 +3739,25 @@
       "kind": "field",
       "aspect": 0.5606,
       "vanish": [0.5, 0.49],
-      "encounter": [0.7, 0.54]
+      "encounter": [0.6, 0.54]
     },
     "seatemple-field-2": {
       "kind": "field",
       "aspect": 0.5614,
       "vanish": [0.5, 0.41],
-      "encounter": [0.7, 0.54]
+      "encounter": [0.6, 0.54]
     },
     "seatemple-field-3": {
       "kind": "field",
       "aspect": 0.5629,
       "vanish": [0.5, 0.46],
-      "encounter": [0.7, 0.54]
+      "encounter": [0.6, 0.54]
     },
     "seatemple-field-4": {
       "kind": "field",
       "aspect": 0.5606,
       "vanish": [0.5, 0.47],
-      "encounter": [0.7, 0.54]
+      "encounter": [0.6, 0.54]
     },
     "sheet-seatemple": {
       "kind": "sheet",
@@ -3772,25 +3772,25 @@
       "kind": "field",
       "aspect": 0.5621,
       "vanish": [0.5, 0.46],
-      "encounter": [0.7, 0.54]
+      "encounter": [0.6, 0.54]
     },
     "toyland-field-2": {
       "kind": "field",
       "aspect": 0.5621,
       "vanish": [0.5, 0.45],
-      "encounter": [0.7, 0.54]
+      "encounter": [0.6, 0.54]
     },
     "toyland-field-3": {
       "kind": "field",
       "aspect": 0.5621,
       "vanish": [0.5, 0.4],
-      "encounter": [0.7, 0.54]
+      "encounter": [0.6, 0.54]
     },
     "toyland-field-4": {
       "kind": "field",
       "aspect": 0.5621,
       "vanish": [0.5, 0.44],
-      "encounter": [0.7, 0.54]
+      "encounter": [0.6, 0.54]
     },
     "sheet-toyland": {
       "kind": "sheet",
@@ -3799,19 +3799,19 @@
     "volcano-field-5": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.49, 0.48],
+      "vanish": [0.5, 0.48],
       "encounter": [0.53, 0.58]
     },
     "volcano-field-6": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.68, 0.35],
+      "vanish": [0.56, 0.35],
       "encounter": [0.45, 0.58]
     },
     "volcano-field-7": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.32, 0.33],
+      "vanish": [0.56, 0.33],
       "encounter": [0.56, 0.58]
     },
     "volcano-field-8": {
@@ -3823,25 +3823,25 @@
     "volcano-field-9": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.71, 0.26],
+      "vanish": [0.5, 0.26],
       "encounter": [0.49, 0.54]
     },
     "seatemple-field-5": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.53, 0.33],
+      "vanish": [0.5, 0.33],
       "encounter": [0.48, 0.55]
     },
     "seatemple-field-6": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.44, 0.49],
+      "vanish": [0.5, 0.49],
       "encounter": [0.48, 0.57]
     },
     "seatemple-field-7": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.47, 0.42],
+      "vanish": [0.5, 0.42],
       "encounter": [0.54, 0.54]
     },
     "seatemple-field-8": {
@@ -3853,37 +3853,37 @@
     "seatemple-field-9": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.44, 0.31],
+      "vanish": [0.5, 0.31],
       "encounter": [0.5, 0.54]
     },
     "toyland-field-5": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.49, 0.44],
+      "vanish": [0.5, 0.44],
       "encounter": [0.49, 0.58]
     },
     "toyland-field-6": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.49, 0.36],
+      "vanish": [0.5, 0.36],
       "encounter": [0.51, 0.55]
     },
     "toyland-field-7": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.46, 0.38],
+      "vanish": [0.5, 0.38],
       "encounter": [0.47, 0.56]
     },
     "toyland-field-8": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.51, 0.48],
+      "vanish": [0.5, 0.48],
       "encounter": [0.51, 0.59]
     },
     "toyland-field-9": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.49, 0.42],
+      "vanish": [0.5, 0.42],
       "encounter": [0.51, 0.57]
     },
     "castle-field-1": {
@@ -3895,37 +3895,37 @@
     "castle-field-2": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.5, 0.52],
+      "vanish": [0.55, 0.52],
       "encounter": [0.5, 0.6]
     },
     "castle-field-3": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.53, 0.61],
+      "vanish": [0.5, 0.61],
       "encounter": [0.5, 0.6]
     },
     "castle-field-4": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.54, 0.6],
+      "vanish": [0.5, 0.6],
       "encounter": [0.5, 0.6]
     },
     "castle-field-5": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.34, 0.53],
-      "encounter": [0.5, 0.6]
+      "vanish": [0.3, 0.53],
+      "encounter": [0.4, 0.6]
     },
     "castle-field-6": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.5, 0.27],
+      "vanish": [0.54, 0.27],
       "encounter": [0.5, 0.6]
     },
     "castle-field-7": {
       "kind": "field",
       "aspect": 0.5625,
-      "vanish": [0.51, 0.6],
+      "vanish": [0.5, 0.6],
       "encounter": [0.5, 0.6]
     },
     "castle-field-8": {

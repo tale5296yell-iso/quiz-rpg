@@ -161,6 +161,43 @@ describe('本番の道：消失点・出会い・看板が、メッセージの�
   const fields = Object.entries(catalog.backdrops).flatMap(([name, b]) =>
     b.kind === 'field' ? [{ name, b }] : [],
   )
+  it('空の神殿の鐘と階段を歩き始めから奥まで画面中央に保つ', () => {
+    const bell = catalog.backdrops['skytemple-field-8']
+    if (bell?.kind !== 'field') throw new Error('鐘の背景がない')
+    for (const box of [
+      ...BOXES,
+      { width: 394, height: 763 },
+      { width: 390, height: 844 },
+      { width: 360, height: 800 },
+    ]) {
+      const p = placeField(box, bell)
+      for (const zoom of [1, 1.16, 1.16 * fieldDepthScale(3)]) {
+        const center = bell.vanish[0] + (0.5 - bell.vanish[0]) * zoom
+        expect(p.left + center * p.width).toBeCloseTo(box.width / 2)
+      }
+    }
+  })
+
+  it('縦長の画面でも道の中心を優先し、出会いの位置によって背景を横に動かさない', () => {
+    for (const box of [
+      { width: 390, height: 844 },
+      { width: 394, height: 763 },
+      { width: 360, height: 800 },
+      { width: 320, height: 960 },
+    ]) {
+      for (const { name, b } of fields) {
+        const p = placeField(box, b)
+        expect(p.covers, name).toBe(true)
+        const ideal = box.width / 2 - b.vanish[0] * p.width
+        expect(p.left, name).toBeCloseTo(Math.max(box.width - p.width, Math.min(0, ideal)))
+        const x =
+          p.left + (b.vanish[0] + (b.encounter[0] - b.vanish[0]) * fieldDepthScale(3)) * p.width
+        expect(x - 29 * 1.42 * fieldDepthScale(3), name).toBeGreaterThan(0)
+        expect(x + 55 * 1.42 * fieldDepthScale(3), name).toBeLessThan(box.width)
+      }
+    }
+  })
+
   it('道の絵がある', () => {
     expect(fields.length).toBeGreaterThan(0)
   })

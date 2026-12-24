@@ -32,6 +32,8 @@ export function placeArt(
   need: readonly ArtPoint[],
   insets: Insets,
   margin: number,
+  // 道では出会いの位置に引っ張られないよう、歩く方向を左右の中心にする。
+  focusX?: number,
 ): Placement {
   const coverWidth = Math.max(box.width, box.height * aspect)
   const xs = need.map((p) => p[0])
@@ -59,8 +61,9 @@ export function placeArt(
     n1: number,
     lo: number,
     hi: number,
+    focus = (n0 + n1) / 2,
   ) => {
-    const ideal = (lo + hi) / 2 - ((n0 + n1) / 2) * size
+    const ideal = (lo + hi) / 2 - focus * size
     // 箱を覆う範囲（絵が箱より小さければ、箱の中に収まる範囲）
     const edgeLo = Math.min(0, boxSize - size)
     const edgeHi = Math.max(0, boxSize - size)
@@ -73,7 +76,7 @@ export function placeArt(
     return from <= to ? clamp(ideal, from, to) : clamp(ideal, needMin, needMax)
   }
   const top = placeAxis(height, box.height, ny0, ny1, safeTop, safeBottom)
-  const left = placeAxis(width, box.width, nx0, nx1, margin, box.width - margin)
+  const left = placeAxis(width, box.width, nx0, nx1, margin, box.width - margin, focusX)
   return {
     left,
     top,

@@ -145,10 +145,10 @@ export default defineConfig(({ mode }) => ({
             { name: 'battle-art', test: /src[\\/]ui[\\/]effects[\\/]spellPaint\.ts$/ },
             // 旧セーブを換算するコードと固定表。現行のゲーム設定に依存せず、入口の肥大化を防ぐ。
             { name: 'save-migration', test: /src[\\/]db[\\/](migrateV9|migrationStatsV9)\.ts$/ },
-            // 新旧の技の説明・名前と共通の文言処理をまとめ、入口のサイズを抑える。
+            // 画面の文言・技の説明・名前と共通の文言処理をまとめ、入口のサイズを抑える。
             {
               name: 'skill-text',
-              test: /src[\\/]text[\\/](allyArts|partySkills|names|entry|sentences|companions|field)\.ts$/,
+              test: /src[\\/]text[\\/](allyArts|partySkills|names|entry|sentences|companions|field|screens)\.ts$/,
             },
             // ゲームのロジック（M24 で仲間の仕組みが増え、入口のチャンクが 500kB を越えたため分けた）
             { name: 'game', test: /src[\\/]game[\\/]/ },

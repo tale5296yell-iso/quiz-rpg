@@ -141,7 +141,7 @@ function UpdateCheck({
 }
 
 export function AudioSettingsModal(props: ScreenProps & { readonly update: GameUpdate }) {
-  const { mode, dispatch, guard } = props
+  const { mode, dispatch, guard, state } = props
   return (
     <Modal
       title={<Ruby text={say(COMMON.settings)} mode={mode} />}
@@ -151,7 +151,7 @@ export function AudioSettingsModal(props: ScreenProps & { readonly update: GameU
       tone="window"
     >
       <AudioOptions {...props} />
-      <UpdateCheck {...props} />
+      {state.route === 'title' && isSaving(state) ? <UpdateCheck {...props} /> : null}
     </Modal>
   )
 }
@@ -311,7 +311,7 @@ export function SettingsModal({
       </section>
       <AudioOptions state={state} dispatch={dispatch} guard={guard} mode={mode} />
       {canPause ? leave : null}
-      {!inArea && saving ? (
+      {state.route === 'map' && saving ? (
         <UpdateCheck update={update} mode={mode} guard={guard} dispatch={dispatch} />
       ) : null}
       <ForAdults mode={mode}>

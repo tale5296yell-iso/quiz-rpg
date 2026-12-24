@@ -1,5 +1,5 @@
 // 撤退の確かめの窓（子ども向け。問いを見出しにし、［続ける］を大きな主ボタン、［出る］は小さく下に置く。M3 の D32）。
-// メニューの「エリアを出る」と、修行の負けの画面の［エリアを 出る］で使う（金の はねが戻らないことを先に知らせる。M21 の D2）。
+// メニューの撤退と、修行の負けの画面の［エリアを 出る］で使う（金の はねが戻らないことを先に知らせる。M21 の D2）。
 
 import type { DisplayMode } from '../../game/types.ts'
 import { say } from '../../text/entry.ts'
@@ -32,7 +32,7 @@ export function ExitConfirm({
         <p className="text-ui ruby-lines text-base">
           <Ruby text={say(training ? TRAINING.exitConfirm : SETTINGS.exitConfirm)} mode={mode} />
         </p>
-        {saving ? (
+        {saving && training ? (
           <p className="text-ui ruby-lines text-base font-bold text-emerald-300">
             <Ruby text={say(SETTINGS.exitResume)} mode={mode} />
           </p>
@@ -42,7 +42,7 @@ export function ExitConfirm({
         </CmdButton>
         <div className="flex justify-end">
           <CmdButton className="w-1/2" onClick={onLeave}>
-            <Ruby text={say(SETTINGS.exitLeave)} mode={mode} />
+            <Ruby text={say(training ? SETTINGS.exitLeave : SETTINGS.quit)} mode={mode} />
           </CmdButton>
         </div>
       </Window>

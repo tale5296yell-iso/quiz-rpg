@@ -390,7 +390,11 @@ export const SETTINGS = {
   sound: t('label', '{効果音|こうかおん}'),
   soundOn: t('half', 'あり'),
   soundOff: t('half', 'なし'),
-  /** 撤退（戦闘中も。M3 の D32） */
+  returnToMap: t('wide', '{地図|ちず}に {戻|もど}る'),
+  resumeNote: t('label', '{続|つづ}きから {遊|あそ}べるよ'),
+  quitStage: t('wide', 'ステージを やめる'),
+  discardNote: t('label', 'この ステージの {続|つづ}きは {消|き}えるよ'),
+  /** 修行からの撤退 */
   exitArea: t('wide', 'エリアを {出|で}る'),
   exitAreaSub: t('label', '{地図|ちず}に {戻|もど}る'),
   /** 地図などから開いたとき */
@@ -398,13 +402,14 @@ export const SETTINGS = {
   /** タイトルへ（地図の上の帯から、メニューの窓へ移した。UI レビュー 2026-12-12） */
   toTitle: t('wide', 'タイトルに {戻|もど}る'),
   toTitleSub: t('label', '{始|はじ}めの {画面|がめん}へ'),
-  exitTitle: t('label', 'エリアを {出|で}る？'),
+  exitTitle: t('label', 'ステージを やめる？'),
   exitConfirm: t(
     'note',
-    '{出|で}ると この ステージは {初|はじ}めから。レベルと {経験値|けいけんち}は {減|へ}らないよ',
+    'やめると この ステージは {初|はじ}めから。レベルと {経験値|けいけんち}は {減|へ}らないよ',
   ),
   exitStay: t('wide', '{冒険|ぼうけん}を {続|つづ}ける'),
   exitLeave: t('half', '{出|で}る'),
+  quit: t('half', 'やめる'),
   /** 撤退の確かめに、保存できているときだけ足す（M4 の D11） */
   exitResume: t('note', 'やめる ときは {出|で}なくて いいよ。{次|つぎ}も ここから {遊|あそ}べるよ'),
   /** 保存できているときだけ（M4 の D11） */

@@ -8,8 +8,8 @@
 //   ［✕］か札の外を押すと閉じる（ユーザーの指摘：カードの下に開く板は大きすぎた。2回目に押すのは大きなボタン）。
 //   まだの所も札は開いてミッションは見えるが、ボタンの代わりに一言。光っているカードは、最後に押したカード
 //   （最初は一番奥。このエリアに run があれば、そのステージ）。
-// 下：［地図へ］と［呼び笛］（M20 の D3。笛をもらっていて、このエリアで倒した子がいるとき。かけらの数と、吹けない理由）。
-// 判断は stageView・whistleView（純粋関数）。
+// 下：［地図へ］、ぬしに勝ったら［修行］、［呼び笛］（M20 の D3。笛をもらっていて、このエリアで倒した子がいるとき。かけらの数と、吹けない理由）。
+// 判断は stageView・trainingView・whistleView（純粋関数）。
 // 背景はエリアの戦闘の背景（カードが読めるよう暗くする）。カードが入りきらないときは一覧だけをスクロールし、
 // 開いたときに光っているカードが見える所まで送る（いその指摘 2026-12-16：6ステージのエリアでステージ1が見えなかった）。
 
@@ -178,7 +178,7 @@ export function StageSelectScreen(props: PlayProps) {
           />
         ) : null}
       </div>
-      <div className={`stage-body ${training === null ? '' : 'stage-body-tr'}`}>
+      <div className="stage-body">
         {/* 上の帯：エリアの窓の中身（名前・テーマの一言・つぎの目標） */}
         <Window
           className={`sheetm stage-head ${theme === null ? '' : `at at-${theme}`} ${sheetArt === null ? '' : 'sheetm-has-art'}`}
@@ -229,21 +229,14 @@ export function StageSelectScreen(props: PlayProps) {
           })}
         </ol>
 
-        {/* 修行（M21 の D5）：ステージ1の下に、金の縁のカード */}
-        {training !== null ? (
-          <TrainingCard
-            view={training}
-            catalog={ctx.content.art}
-            mode={mode}
-            onOpen={guard(() => setOpen('training'))}
-          />
-        ) : null}
-
         <div className="stage-btns">
           <CmdButton onClick={guard(toMap)}>
             <Icon name="home" />
             <Ruby text={say(STAGE.back)} mode={mode} />
           </CmdButton>
+          {training !== null ? (
+            <TrainingCard view={training} mode={mode} onOpen={guard(() => setOpen('training'))} />
+          ) : null}
           {whistle !== null ? (
             <CmdButton
               variant={whistle.block === null ? 'primary' : undefined}
@@ -252,7 +245,7 @@ export function StageSelectScreen(props: PlayProps) {
               className="stage-whistle"
               onClick={guard(() => setConfirmBlow(true))}
             >
-              <span className="stage-whistle-main">
+              <span className="stage-action-main">
                 {story === null ? (
                   <WhistleIcon />
                 ) : (
@@ -265,7 +258,7 @@ export function StageSelectScreen(props: PlayProps) {
                 )}
                 <Ruby text={say(WHISTLE.button)} mode={mode} />
               </span>
-              <span className="stage-whistle-note ruby-lines">
+              <span className="stage-action-note ruby-lines">
                 <Ruby
                   text={
                     whistle.block === 'run'

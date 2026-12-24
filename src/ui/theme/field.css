@@ -59,17 +59,7 @@
   position: absolute;
   inset: 0;
 }
-/* 時刻の色（エリアの道のりで 朝 → 昼すぎ → 夕方。ボスの手前は夜。M15 の D7） */
-.field-noon {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(rgb(255 226 150 / 0.14), rgb(255 190 110 / 0.1));
-}
-.field-dusk {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(rgb(255 150 70 / 0.22), rgb(70 25 100 / 0.42));
-}
+/* ぬしの手前だけ、道の周りを暗くする */
 .field-night {
   position: absolute;
   inset: 0;

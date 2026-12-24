@@ -169,7 +169,6 @@ export function BattleScreen(props: PlayProps) {
       )
   const backdrop = field ?? {
     ...battleBackdrop(area, isBoss, ctx.content.art),
-    tint: 'none' as const,
   }
   const room =
     isBoss && afterBossTalk(save, view.run.areaId)
@@ -300,7 +299,6 @@ export function BattleScreen(props: PlayProps) {
         backdrop={backdrop.name}
         room={room}
         focusY={backdrop.focusY}
-        tint={backdrop.tint}
         enemyHp={enemyHp}
         weakness={weakness}
         cue={cue}

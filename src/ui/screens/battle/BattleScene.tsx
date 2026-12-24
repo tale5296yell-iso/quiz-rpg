@@ -19,7 +19,6 @@ import { enemyStrike } from '../../effects/enemyVisual.ts'
 import type { Cue } from '../../effects/timeline.ts'
 import { backdropUrl } from '../../view/artView.ts'
 import type { BattleView } from '../../view/battleView.ts'
-import type { FieldTint } from '../../view/fieldView.ts'
 import { enemyLook } from '../../view/sceneView.ts'
 import { MonsterFx } from './BattleFx.tsx'
 import { EnemyAttack } from './EnemyAttack.tsx'
@@ -32,8 +31,6 @@ type Props = {
   readonly room?: string | null
   /** 背景の見せる位置（art.json の focusY。0〜1） */
   readonly focusY: number
-  /** 道の絵を背景にするときの時刻の色（道の画面と同じ層。M25） */
-  readonly tint?: FieldTint
   readonly enemyHp: number
   readonly weakness: GenreId | null
   readonly cue: Cue | null
@@ -72,7 +69,6 @@ export function BattleScene({
   backdrop,
   room = null,
   focusY,
-  tint = 'none',
   enemyHp,
   weakness,
   cue,
@@ -117,8 +113,6 @@ export function BattleScene({
           style={{ objectPosition: `50% ${Math.round(focusY * 100)}%` }}
         />
       ) : null}
-      {tint === 'noon' ? <div className="field-noon" aria-hidden="true" /> : null}
-      {tint === 'dusk' ? <div className="field-dusk" aria-hidden="true" /> : null}
       <div className="scene-shade" />
       {cue?.attack && cue.attack.total > 0 && cue.attackKind !== 'normal' ? (
         <div

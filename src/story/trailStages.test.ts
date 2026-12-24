@@ -19,8 +19,8 @@ import { markTipSeen } from '../game/save.ts'
 import { stageRecordOf } from '../game/stages.ts'
 import { battleFieldScene, fieldSceneFor } from '../ui/view/fieldView.ts'
 import { type HasScene, roadAfter, sceneTip, withTalker } from '../ui/view/storyView.ts'
-import { RoadWalk } from './RoadWalk.tsx'
-import { roadTalker, sceneSteps } from './sceneSteps.ts'
+import { nextRoadUrl, RoadWalk, returnToRoad } from './RoadWalk.tsx'
+import { artOf, roadTalker, sceneSteps } from './sceneSteps.ts'
 
 // サーバー側には画面の寸法がないため、道の絵の読み込み先だけを検査する。
 vi.mock('../ui/components/PlacedArt.tsx', () => ({
@@ -113,7 +113,39 @@ function enter(save: Save, action: ActionBody) {
   return step(save, { ...body, seq: save.eventSeq }, ctx)
 }
 
-describe('会話のない追加面を含む第2〜12章', () => {
+describe('道中の挿絵から、次に歩く道へ', () => {
+  it('全章で、挿絵の終わりも途中で飛ばすときも、次の道へ溶かす', () => {
+    const lastPictures = []
+    for (const area of ctx.content.areas) {
+      for (const stageIndex of area.stages.keys()) {
+        const scene = { kind: 'road', areaId: area.id, stageIndex } as const
+        const steps = sceneSteps(scene)
+        for (const step of steps) {
+          if (artOf(step) !== null || step.act === 'reflect') {
+            expect(returnToRoad(scene, step, ctx)).toBe(true)
+            expect(nextRoadUrl(scene, ctx)).not.toBeNull()
+          }
+        }
+        if (artOf(steps.at(-1)) !== null) lastPictures.push(`${area.id}-${stageIndex + 1}`)
+      }
+    }
+    expect(lastPictures).toEqual([
+      'forest-5',
+      'ruins-2',
+      'festival-4',
+      'factory-3',
+      'observatory-4',
+      'observatory-7',
+      'library-3',
+      'seatemple-2',
+    ])
+  })
+  it('同じ道が続く場合は立ち去る動きだけで、絵を重ね直さない', () => {
+    const scene = { kind: 'road', areaId: 'ruins', stageIndex: 1 } as const
+    expect(sceneSteps(scene).map((step) => returnToRoad(scene, step, ctx))).toEqual(
+      sceneSteps(scene).map((step) => artOf(step) === 'reviewOasisCane'),
+    )
+  })
   it('ヨーヨンとの会話は昼の広場で始まり、挿絵の後に歩く道は夕景になる', () => {
     const scene = { kind: 'road', areaId: 'festival', stageIndex: 3 } as const
     const html = renderToStaticMarkup(
@@ -121,10 +153,20 @@ describe('会話のない追加面を含む第2〜12章', () => {
     )
     expect(html).toContain('festival-field-7')
     expect(html).not.toContain('festival-field-2')
+    const after = renderToStaticMarkup(
+      createElement(RoadWalk, { scene, ctx, mode: 'kanji', reflect: false, returning: true }),
+    )
+    expect(after).toContain('festival-field-2')
+    expect(after).not.toContain('festival-field-7')
+    expect(nextRoadUrl(scene, ctx)).toContain('festival-field-2')
+    expect(sceneSteps(scene).every((step) => returnToRoad(scene, step, ctx))).toBe(true)
     expect(fieldSceneFor(ctx.index.areaById.get('festival'), 3, 1, ctx.content.art).name).toBe(
       'festival-field-2',
     )
   })
+})
+
+describe('会話のない追加面を含む第2〜12章', () => {
   it.each(trails)(
     '$areaId の入口から各面、初対面、道中の会話、報酬を経てぬしまで進む',
     ({ areaId, counts, debut }) => {

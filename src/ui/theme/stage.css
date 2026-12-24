@@ -505,11 +505,50 @@
 .stage-card-boss.stage-card-locked .stage-card-art {
   filter: grayscale(0.6) brightness(0.45);
 }
+/* 地図へ・修行・呼び笛を1段に。未解放のボタンの分は残りのボタンで使う。 */
 .stage-btns {
   flex: none;
   display: grid;
-  grid-template-columns: minmax(0, 220px);
-  justify-content: start;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+.stage-btns:has(.tr-card):has(.stage-whistle) {
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr) minmax(0, 1.1fr);
+}
+.stage-btns .cbtn {
+  min-width: 0;
+  padding: 2px;
+}
+.stage-btns .cbtn:is(.tr-card, .stage-whistle) {
+  min-height: 65px;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.2;
+}
+.stage-action-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 25px;
+}
+.stage-action-note {
+  text-wrap: balance;
+  font-size: 13px;
+  opacity: 0.9;
+}
+@container (max-width: 350px) {
+  .stage-btns:has(.tr-card):has(.stage-whistle) {
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.06fr) minmax(0, 1.12fr);
+    gap: 4px;
+  }
+  .stage-btns .cbtn {
+    font-size: 15px;
+    gap: 2px;
+  }
+  .stage-action-note {
+    font-size: 12px;
+  }
 }
 .stage-btns .cbtn svg {
   width: 20px;
@@ -1629,9 +1668,6 @@
   border: solid currentColor;
   border-width: 2px 2px 0 0;
   transform: rotate(45deg);
-}
-.stage-screen .stage-btns:not(:has(.stage-whistle)) {
-  grid-template-columns: 1fr;
 }
 .stage-screen .stage-btns .cbtn:not(.stage-whistle) svg {
   margin-right: 0;

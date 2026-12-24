@@ -9,15 +9,10 @@ import { placeArt } from './placeView.ts'
 
 type FieldBackdrop = Extract<Backdrop, { kind: 'field' }>
 
-/** 道に重ねる時刻の色（エリアの最初から最後へ進む。ボスの手前は夜。動かない層の色。filter は使わない） */
-export type FieldTint = 'none' | 'noon' | 'dusk' | 'night'
-
 export type FieldScene = {
   /** 道の絵（art.json の backdrops のキー）。絵がなければ null（道の色のグラデーションだけ） */
   readonly name: string | null
   readonly backdrop: FieldBackdrop | null
-  /** 時刻の色 */
-  readonly tint: FieldTint
   /** 同じ絵が続いた数（0 から）。1つごとに消失点へ少し寄って、奥へ進んだように見せる */
   readonly step: number
   /** 道の目印と出会いの位置（奥へ寄った後の座標、絵の幅・高さに対する割合） */
@@ -34,8 +29,6 @@ export type FieldScene = {
 /** 同じ絵が続くとき、1つごとに寄る量と、寄る回数の上限（出会いの位置が帯の下に隠れないように） */
 export const FIELD_DEPTH_STEP = 0.04
 export const FIELD_DEPTH_MAX_STEPS = 3
-/** エリアの道のりのうち、昼すぎ・夕方の色に変わる所（0〜1） */
-export const FIELD_TINT_AT = { noon: 0.34, dusk: 0.67 } as const
 
 /** 同じ絵が続いた数から、寄る倍率 */
 export function fieldDepthScale(step: number): number {
@@ -51,7 +44,7 @@ export function fieldIndexAt(count: number, zakoCount: number, i: number): numbe
 /**
  * 次の戦闘の前に歩く道の絵（M13 の D1、M15 の D7）。nextIndex は次に戦うザコの番号（そのステージで倒した数）。
  * 絵はステージの fields を倒した数で進め（i 体目は fields[floor(i × 枚数 ÷ ザコの数)]）、同じ絵が続けば奥へ寄る。
- * 時刻の色は、エリアの道のり（前のステージのザコの数＋倒した数 ÷ エリアのザコの数）で 朝 → 昼すぎ → 夕方。
+ * 道中は背景本来の色を保つ。
  * 最後のステージでザコを全部倒したらボスの手前（最後の絵に夜の色）。絵がなければ null
  */
 export function fieldSceneFor(
@@ -83,21 +76,6 @@ export function fieldSceneFor(
   // 同じ絵が続いた数：この絵が始まった番号から数える（ボスの手前は、最後の絵の続き）
   const first = Array.from({ length: zakoCount }, (_, i) => i).find((i) => indexAt(i) === index)
   const step = first === undefined ? 0 : Math.max(0, nextIndex - first)
-  const before =
-    area === undefined
-      ? 0
-      : stageIndex === null
-        ? 0
-        : area.stages.slice(0, Math.max(0, stageIndex)).reduce((sum, s) => sum + s.zakoCount, 0)
-  const total = area === undefined ? 0 : area.stages.reduce((sum, s) => sum + s.zakoCount, 0)
-  const progress = total === 0 ? 0 : (before + Math.min(nextIndex, zakoCount)) / total
-  const tint: FieldTint = boss
-    ? 'night'
-    : progress >= FIELD_TINT_AT.dusk
-      ? 'dusk'
-      : progress >= FIELD_TINT_AT.noon
-        ? 'noon'
-        : 'none'
   const found = name === undefined ? undefined : catalog.backdrops[name]
   const backdrop = found?.kind === 'field' ? found : null
   // 会話と直後の歩きで同じ構図を保つ。岩の左右の印、橋の左の岩柱、金の帯、本棚の右の本。
@@ -114,13 +92,13 @@ export function fieldSceneFor(
       encounter: zoomX(backdrop.encounter[0]),
     }
   }
-  return { name: backdrop === null ? null : (name ?? null), backdrop, tint, step, landmarks, boss }
+  return { name: backdrop === null ? null : (name ?? null), backdrop, step, landmarks, boss }
 }
 
 /**
  * ザコ戦の背景にする道の絵（M25、いその決定 2026-12-17）。直前に歩いた道の絵のまま戦い、敵が道から飛び出してきたように見せる。
  * stageIndex は修行なら null（FieldStage と同じ）。戦っているザコの番号で選ぶ（勝つと倒した数が先に増えるので、勝った後は1つ戻す。絵が勝った瞬間に変わらないように）。
- * 時刻の色も道と同じ。ボスの手前の夜にはしない（ザコ戦なので）。道の絵がなければ null（呼ぶ側が戦闘の絵にする）
+ * 道の絵がなければ null（呼ぶ側が戦闘の絵にする）
  */
 export function battleFieldScene(
   area: Area | undefined,
@@ -128,7 +106,7 @@ export function battleFieldScene(
   defeatedCount: number,
   won: boolean,
   catalog: ArtCatalog,
-): { readonly name: string; readonly focusY: number; readonly tint: FieldTint } | null {
+): { readonly name: string; readonly focusY: number } | null {
   const stage =
     area === undefined
       ? undefined
@@ -142,7 +120,6 @@ export function battleFieldScene(
   return {
     name: scene.name,
     focusY: scene.backdrop.encounter[1],
-    tint: scene.tint === 'night' ? 'dusk' : scene.tint,
   }
 }
 

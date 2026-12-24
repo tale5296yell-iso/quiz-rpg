@@ -57,7 +57,7 @@
   animation: q-fade 0.2s ease-out var(--wait, 0ms) both;
 }
 /* 場面ごと・窓と立っている子だけを、すっと消して終わる */
-.st-fade-out,
+.st.st-fade-out,
 .st-quick :is(.st-box, .st-mon) {
   animation: st-gone 0.25s ease-out both;
 }
@@ -365,8 +365,12 @@
 .st-road .field-top {
   transition: opacity 0.35s ease-out;
 }
-.st:not(.st-part) .st-road .field-top {
+.st:not(.st-part, .st-quick) .st-road .field-top {
   opacity: 0;
+}
+/* 挿絵に重ねる帰りの道には、会話用の足もとの暗がりを付けない。 */
+.st-resume .st-road::after {
+  content: none;
 }
 /* 話している子：足もとと影が見え、道に立っている大きさ（いその指摘 2026-12-14「大きいかな」「少し大きい」で2回小さくした） */
 .st-mon {
@@ -484,6 +488,7 @@
 }
 /* 足もとの暗がりも消して、歩きだす道と同じ明るさにそろえる */
 .st-part .st-road::after,
+.st-quick .st-road::after,
 .st-part .st-bg::after {
   animation: st-gone 0.38s 0.1s ease-in-out both;
 }
@@ -1305,6 +1310,9 @@ button.lt-env:active {
   .st .st-melt {
     animation: q-fade 0.2s linear both !important;
   }
+  .st:is(.st-part, .st-quick)[data-scene="road"] :is(.st-box, .st-mon) {
+    animation: st-gone 0.2s linear both !important;
+  }
 }
 
 /* ---------- プロローグの終わりから地図へ ---------- */
@@ -1765,14 +1773,21 @@ body:has(.ma) .map-tabs {
   inset: 0;
   background: radial-gradient(ellipse, transparent 48%, rgb(255 244 208 / 0.42) 100%);
 }
-/* 杖の跡が窓の下に隠れないように、足もとまで見せる。 */
+/* オアシス（道中と回想）。足跡のかかとは絵の上から89%、右の杖の跡は右端から7%。
+   絵の90%までを窓の上に残し、下の砂と左右の端だけを画面の端まで広げる。
+   背の低い端末では、頭の跡より上の水面を最大8%切って、足跡を大きく保つ。 */
 .st-bg[data-art="reviewOasisCane"] .st-page-frame {
-  height: calc(100% - min(205px, 36%));
+  container-type: size;
 }
-.st-bg[data-art="reviewOasisCane"] .st-page-art {
-  object-fit: contain;
-}
-.st-bg[data-art="reviewOasisCane"] .st-page-back {
-  display: block;
-  opacity: 0.22;
+.st-oasis {
+  --room: calc(100cqh - min(36cqh, 185px + max(20px, env(safe-area-inset-bottom))));
+  --art-h: min(100cqw * 16 / 9, var(--room) / 0.82);
+  --sand: calc(100cqh - min(var(--room), var(--art-h) * 0.9));
+  --side: calc((100cqw - var(--art-h) * 9 / 16) / 2);
+  position: absolute;
+  inset: auto 0 0;
+  height: calc(var(--art-h) * 0.9 + var(--sand));
+  border-image-slice: 0 6% 10% 10% fill;
+  border-image-width: 0 calc(var(--art-h) * 9 / 16 * 0.06 + var(--side)) var(--sand)
+    calc(var(--art-h) * 9 / 16 * 0.1 + var(--side));
 }

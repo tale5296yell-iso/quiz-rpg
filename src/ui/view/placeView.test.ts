@@ -61,7 +61,7 @@ describe('本番の地図：タイル4枚・入り口16・道15（M14 の D1・D
 
 describe('火山の谷・黒岩の曲がり角の会話', () => {
   const area = AreasFileSchema.parse(areasJson).find((a) => a.id === 'volcano')
-  const scene = fieldSceneFor(area, 2, 1, catalog)
+  const scene = fieldSceneFor(area, 3, 1, catalog)
   it.each([
     [375, 812],
     [390, 844],
@@ -73,24 +73,87 @@ describe('火山の谷・黒岩の曲がり角の会話', () => {
     if (!b) throw new Error('火山の道の絵がない')
     const box = { width, height }
     const p = placeField(box, b, scene.landmarks)
-    // 原画（742px）の左端の線からひびの右端まで。立ち絵の左側に収める。
-    const x = (px: number) =>
-      p.left + (b.vanish[0] + (px / 742 - b.vanish[0]) * fieldDepthScale(scene.step)) * p.width
-    expect(x(97)).toBeGreaterThanOrEqual(FIELD_MARGIN)
-    expect(x(207)).toBeLessThan(width * 0.3)
+    // 左の4本線と右のひびが、中央にいるゴツトカゲの両脇に見える。
+    const x = (u: number) =>
+      p.left + (b.vanish[0] + (u - b.vanish[0]) * fieldDepthScale(scene.step)) * p.width
+    expect(x(0.134)).toBeGreaterThanOrEqual(FIELD_MARGIN)
+    expect(x(0.21)).toBeLessThan(width * 0.3)
+    expect(x(0.78)).toBeGreaterThan(width * 0.7)
+    expect(x(0.836)).toBeLessThanOrEqual(width - FIELD_MARGIN)
     // 遭遇の最大ズーム中も「！」が右側に収まる。
-    expect(x(b.encounter[0] * 742) + 55 * 1.42 * fieldDepthScale(scene.step)).toBeLessThan(width)
+    expect(x(b.encounter[0]) + 55 * 1.42 * fieldDepthScale(scene.step)).toBeLessThan(width)
   })
 
-  it('同じ絵を使う別のステージや別の戦闘前は構図を変えない', () => {
+  it('別のステージや別の戦闘前は構図を変えない', () => {
     expect(fieldSceneFor(area, 1, 1, catalog).landmarks).toBeNull()
-    expect(fieldSceneFor(area, 2, 2, catalog).landmarks).toBeNull()
+    expect(fieldSceneFor(area, 3, 2, catalog).landmarks).toBeNull()
   })
 
   it.each(BOXES)('元々印の見える画面はそのまま（%o）', (box) => {
     const b = scene.backdrop
     if (!b) throw new Error('火山の道の絵がない')
     expect(placeField(box, b, scene.landmarks)).toEqual(placeField(box, b))
+  })
+})
+
+describe('橋の岩柱とエイモンを映す金の帯', () => {
+  const areas = AreasFileSchema.parse(areasJson)
+  it.each([
+    ['volcano', 4, 0.1, 0.22],
+    ['volcano', 5, 0.145, 0.38],
+    ['seatemple', 3, 0.7, 0.87],
+  ] as const)('%s の面番号 %i の手がかりが左右に切れない', (id, index, left, right) => {
+    const area = areas.find((a) => a.id === id)
+    const scene = fieldSceneFor(area, index, 1, catalog)
+    const b = scene.backdrop
+    if (!b) throw new Error('道の絵がない')
+    for (const box of [...BOXES, { width: 390, height: 844 }, { width: 320, height: 960 }]) {
+      const p = placeField(box, b, scene.landmarks)
+      const x = (u: number) =>
+        p.left + (b.vanish[0] + (u - b.vanish[0]) * fieldDepthScale(scene.step)) * p.width
+      expect(x(left)).toBeGreaterThan(0)
+      expect(x(right)).toBeLessThanOrEqual(box.width)
+      if (id === 'seatemple') {
+        // 高さの小さい画面でも、渦模様が「飛ばす」に隠れない。
+        const scale = fieldDepthScale(scene.step)
+        const cy = p.top + (b.vanish[1] + (0.285 - b.vanish[1]) * scale) * p.height
+        expect(cy - 0.05 * scale * p.width).toBeGreaterThan(FIELD_INSETS.top)
+        expect(p.covers).toBe(true)
+      }
+      expect(x(b.encounter[0]) + 55 * 1.42 * fieldDepthScale(scene.step)).toBeLessThan(box.width)
+    }
+  })
+})
+
+describe('魔法の図書館・浮かぶ本の広間の会話', () => {
+  const area = AreasFileSchema.parse(areasJson).find((a) => a.id === 'library')
+  const scene = fieldSceneFor(area, 6, 1, catalog)
+  it.each([
+    [375, 812],
+    [390, 844],
+    [360, 800],
+    [320, 800],
+    [320, 960],
+  ])('階段の3冊と次に飛び出す影絵が収まる（%i×%i）', (width, height) => {
+    const b = scene.backdrop
+    if (!b) throw new Error('広間の絵がない')
+    const p = placeField({ width, height }, b, scene.landmarks)
+    const scale = fieldDepthScale(scene.step)
+    const x = (u: number) => p.left + (b.vanish[0] + (u - b.vanish[0]) * scale) * p.width
+    expect(x(0.84)).toBeGreaterThan(width * 0.7) // 一番下の緑の本の中央はホウキンの右側
+    expect(x(0.98)).toBeLessThan(width) // 一番上の青い本まで見える
+    expect(x(1)).toBeGreaterThanOrEqual(width)
+    expect(x(b.encounter[0]) - 29 * 1.42 * scale).toBeGreaterThan(0)
+  })
+
+  it('広間の会話とその直後の歩きだけを調整する', () => {
+    expect(fieldSceneFor(area, 6, 0, catalog).landmarks).toBeNull()
+    expect(fieldSceneFor(area, 6, 2, catalog).landmarks).toBeNull()
+    for (const box of BOXES) {
+      const b = scene.backdrop
+      if (!b) throw new Error('広間の絵がない')
+      expect(placeField(box, b, scene.landmarks)).toEqual(placeField(box, b))
+    }
   })
 })
 

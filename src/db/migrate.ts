@@ -9,6 +9,7 @@
 // v7 に上げ、MIGRATIONS[6] とテストを足す。
 
 import { migrateV9toV10 } from './migrateV9.ts'
+import { migrateV11toV12 } from './migrateV11.ts'
 
 /** 今のアプリが書く保存データの版（saveSchema.ts の schemaVersion と同じ） */
 // v6 → v7（M19 の仲間が戦う形）は移行しない（M19 の N14、いその決定 2026-12-11。今は いそ のテストプレイだけ）。
@@ -17,7 +18,8 @@ import { migrateV9toV10 } from './migrateV9.ts'
 // v8 → v9（M21 の修行）は移行する
 // v9 → v10 は戦闘中の敵HPと、全滅直後に未付与の経験値を移す
 // v10 → v11 は進行中のステージと修行だけ旧スキルで続ける
-export const CURRENT_SCHEMA_VERSION = 11
+// v11 → v12 は92面版へ進行・記録・既読印を移し、進行中の敵の並びを保持する
+export const CURRENT_SCHEMA_VERSION = 12
 
 export type Migration = (raw: unknown) => unknown
 
@@ -238,6 +240,7 @@ export const MIGRATIONS: MigrationTable = {
   8: migrateV8toV9,
   9: migrateV9toV10,
   10: migrateV10toV11,
+  11: migrateV11toV12,
 }
 
 export type MigrateFailure = 'notObject' | 'noVersion' | 'newerVersion' | 'noMigration' | 'invalid'

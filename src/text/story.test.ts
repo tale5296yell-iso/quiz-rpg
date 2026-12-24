@@ -77,7 +77,7 @@ describe('物語の文', () => {
       const line = toPlainText(text)
       // いそが読み上げる図鑑の書き込みだけ、句点なしの原文をそのまま引用する。
       if (
-        key.startsWith('factory.road.3.') &&
+        key.startsWith('factory.road.4.') &&
         line
           .replaceAll(' ', '')
           .endsWith('『おれが字を書き終わるまで、ホリモグがずっと手元を照らしてくれた』')

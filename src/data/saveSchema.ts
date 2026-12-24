@@ -370,6 +370,8 @@ const RunFields = z.strictObject({
   spellCooldowns: z.partialRecord(SpellIdSchema, count),
   /** v10以前に始めたステージ・修行だけに付く印。新しい挑戦には引き継がない */
   legacySkills: z.literal(true).optional(),
+  /** 92面版より前に始めたステージの戦闘数を引き継ぐ。次の開始時には外す。 */
+  legacyZakoCount: z.literal(true).optional(),
   /** v11の保存範囲は各0〜4問。いその技を最後に使ってから仲間が短縮した実数だけを残す */
   spellCuts: z
     .partialRecord(SpellIdSchema.extract(['iyashi', 'mamorinotate', 'attakasupu']), count.max(4))
@@ -441,7 +443,7 @@ export const QuestionStatSchema = z
 export const SaveSchema = z.strictObject({
   /** crypto.randomUUID()（作るのは画面の側。ロジックは引数で受け取る） */
   id: nonEmpty,
-  schemaVersion: z.literal(11),
+  schemaVersion: z.literal(12),
   updatedAt: count,
   profile: z.strictObject({
     name: nonEmpty,

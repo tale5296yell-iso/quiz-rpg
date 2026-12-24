@@ -11,14 +11,16 @@ import { ArtCatalogSchema } from '../src/data/schema.ts'
 const art = ArtCatalogSchema.parse(catalog)
 const read = (file: string) => readFileSync(resolve('src', file))
 
-// docs/monster-roster.md「エリア11 海の底の神殿」の baseId（ザコ9・ぬし・レア）
+// 追加面の2体を含むザコ11種・ぬし・レア
 const BASE_IDS = [
   'chinana',
   'otoshigon',
+  'yuragon',
   'eimon',
   'ammonan',
   'kaigaraika',
   'kadoban',
+  'mobakajiki',
   'kabutozame',
   'ryugu',
   'shachigane',
@@ -27,9 +29,9 @@ const BASE_IDS = [
 ]
 const sprites = monsters.filter((m) => m.id.endsWith('-seatemple') && !m.id.startsWith('training'))
 
-it('海の底の神殿の11体は名簿どおりで、それぞれ専用の絵を持つ', () => {
+it('海の底の神殿の13体は名簿どおりで、それぞれ専用の絵を持つ', () => {
   expect(sprites.map((m) => m.baseId).sort()).toEqual([...BASE_IDS].sort())
-  expect(new Set(sprites.map((m) => m.art.image)).size).toBe(11)
+  expect(new Set(sprites.map((m) => m.art.image)).size).toBe(13)
 })
 
 it('通常と目閉じの寸法が合い、絵が違い、目の位置がある', () => {
@@ -54,7 +56,7 @@ it('通常と目閉じの寸法が合い、絵が違い、目の位置がある'
   }
 })
 
-it('地図の紋章・窓・ぬしの闘技場・道4枚の絵がある', () => {
+it('地図の紋章・窓・ぬしの闘技場・道9枚の絵がある', () => {
   expect(areas.find((a) => a.id === 'seatemple')?.art).toMatchObject({
     sheet: 'sheet-seatemple',
     boss: 'seatemple-lair',
@@ -63,7 +65,7 @@ it('地図の紋章・窓・ぬしの闘技場・道4枚の絵がある', () => 
     'emblem-seatemple',
     'sheet-seatemple',
     'seatemple-lair',
-    ...[1, 2, 3, 4].map((n) => `seatemple-field-${n}`),
+    ...[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `seatemple-field-${n}`),
   ]) {
     expect(art.backdrops[name], name).toBeDefined()
     expect(webpSize(read(`assets/art/backdrops/${name}.webp`)), name).not.toBeNull()

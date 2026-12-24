@@ -46,8 +46,15 @@ function patch(save: Save, change: Partial<BattleState>): Save {
 }
 
 function old(save: Save) {
-  const { legacySkills: _legacy, spellCuts: _cuts, ...run } = runOf(save)
-  return { ...save, run, schemaVersion: 9 }
+  const { legacySkills: _legacy, legacyZakoCount: _count, spellCuts: _cuts, ...run } = runOf(save)
+  // この見本は森・洞窟の第1面（旧2戦）か、図書館・火山の最終面（旧7面目）。
+  const boss = run.areaId === 'library' || run.areaId === 'volcano'
+  return {
+    ...save,
+    schemaVersion: 9,
+    progress: boss ? { ...save.progress, reachedStage: { [run.areaId]: 6 } } : save.progress,
+    run: boss ? { ...run, stageIndex: 6 } : { ...run, zakoIds: run.zakoIds.slice(0, 2) },
+  }
 }
 
 // ゴウエンに最後の1匹を倒され、答えの結果を表示しているところ。設定はのんびりに切替済み。
@@ -93,6 +100,19 @@ function defeated(id = 'kinokon-forest', areaId = 'volcano'): Save {
 
 describe('v9 → v10 の途中セーブ', () => {
   it('固定表を140体×全難易度で照合する。旧最大HP候補は各版の値を受け付ける', () => {
+    // 仮公開で強さを変えた9体の移行先は、当時の v10 のHPで照合する。
+    // 試作版の新しい値は level-enemies.test.ts で全難易度を別に検査する。
+    const v10Hp = new Map([
+      ['oodakon-cave', { relaxed: 165, normal: 249, challenge: 275 }],
+      ['shishiou-ruins', { relaxed: 181, normal: 306, challenge: 326 }],
+      ['kabaron-fruit', { relaxed: 270, normal: 460, challenge: 492 }],
+      ['yukiosa-snow', { relaxed: 305, normal: 525, challenge: 594 }],
+      ['mikeondo-festival', { relaxed: 428, normal: 851, challenge: 981 }],
+      ['takumin-factory', { relaxed: 532, normal: 1058, challenge: 1213 }],
+      ['tenmon-observatory', { relaxed: 750, normal: 1600, challenge: 1736 }],
+      ['shokan-library', { relaxed: 892, normal: 1930, challenge: 2037 }],
+      ['gouen-volcano', { relaxed: 1121, normal: 2288, challenge: 2794 }],
+    ])
     expect(Object.keys(V9_TO_V10)).toHaveLength(140)
     for (const [monsterId, [oldBases, relaxed, normal, challenge, exp]] of Object.entries(
       V9_TO_V10,
@@ -103,7 +123,8 @@ describe('v9 → v10 の途中セーブ', () => {
       expect(exp).toBe(isBoss ? monster.exp : undefined)
       expect(oldBases).toContain(monster.hp)
       for (const difficulty of DIFFICULTIES) {
-        const max = enemyStats(monster, difficulty, BALANCE).hp
+        const max =
+          v10Hp.get(monsterId)?.[difficulty] ?? enemyStats(monster, difficulty, BALANCE).hp
         expect({ relaxed, normal, challenge }[difficulty], monsterId).toBe(max)
         for (const base of oldBases) {
           const oldMax = Math.ceil(base * { relaxed: 1, normal: 1.5, challenge: 1.8 }[difficulty])
@@ -120,7 +141,7 @@ describe('v9 → v10 の途中セーブ', () => {
           const hp = Math.max(1, Math.round((max * enemyHp) / oldMax))
           expect(migrateSave({ schemaVersion: 9, run: { battle } })).toMatchObject({
             ok: true,
-            raw: { schemaVersion: 11, run: { battle: { enemyHp: hp, damageDealt: max - hp } } },
+            raw: { schemaVersion: 12, run: { battle: { enemyHp: hp, damageDealt: max - hp } } },
           })
         }
       }
@@ -208,14 +229,27 @@ describe('v9 → v10 の途中セーブ', () => {
     const tutorial = choose(enter(fresh(), ctx), ctx)
     const won = patch(defeated(), { enemyHp: 0, damageDealt: 375, phase: 'won' })
     for (const save of [tutorial, won]) {
-      expect(read(old(save))).toEqual({ ...save, run: { ...runOf(save), legacySkills: true } })
+      expect(read(old(save))).toEqual({
+        ...save,
+        run: {
+          ...runOf(save),
+          zakoIds: old(save).run.zakoIds,
+          legacySkills: true,
+          legacyZakoCount: true,
+        },
+      })
     }
     const question = choose(enter(veteran(), ctx), ctx)
     const monster = ctx.index.monsterById.get(battleOf(question).monsterId)
     if (!monster) throw new Error('相手がいません')
     expect(read(old(patch(question, { enemyHp: monster.hp })))).toEqual({
       ...question,
-      run: { ...runOf(question), legacySkills: true },
+      run: {
+        ...runOf(question),
+        zakoIds: runOf(question).zakoIds.slice(0, 2),
+        legacySkills: true,
+        legacyZakoCount: true,
+      },
     })
   })
 

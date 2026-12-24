@@ -66,7 +66,7 @@ export const FIELD_AREA: Readonly<Record<string, Readonly<Record<string, TextEnt
     walk6: t('bubble', '{遠|とお}くで {鈴|すず}の {音|おと}が {鳴|な}って いる…'),
     encounter: t('bubble', '{雪|ゆき}の {中|なか}から {何|なに}かが {飛|と}び{出|だ}して きた！'),
   },
-  // お祭りの町（M25）。道の絵は4枚とも ちょうちんが ある。音とにおいは絵の外を指す
+  // お祭りの町（M25）。ちょうちんの明かりは広場で日が暮れてから。音とにおいは絵の外を指す
   festival: {
     walk3: t('bubble', '{遠|とお}くで {太鼓|たいこ}の {音|おと}が {響|ひび}いて いる…'),
     walk4: t('bubble', 'どこからか {甘|あま}い {匂|にお}いが して くる…'),
@@ -74,7 +74,7 @@ export const FIELD_AREA: Readonly<Record<string, Readonly<Record<string, TextEnt
     walk6: t('bubble', 'ちょうちんの {明|あ}かりが ゆらゆら {揺|ゆ}れて いる…'),
     encounter: t('bubble', '{物陰|ものかげ}から {何|なに}かが {飛|と}び{出|だ}して きた！'),
   },
-  // からくり工場（M26）。道の絵がまだ無い（仮にお祭りの絵）ので、音とにおいだけで絵の外を指す。絵が届いたら照らし直す
+  // からくり工場（M26）。音とにおいは絵の外を指す。
   factory: {
     walk3: t('bubble', 'がしゃん、がしゃん。{機械|きかい}の {音|おと}が {聞|き}こえる…'),
     walk4: t('bubble', '{油|あぶら}と {鉄|てつ}の {匂|にお}いが して くる…'),

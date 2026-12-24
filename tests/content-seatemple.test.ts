@@ -1,4 +1,4 @@
-// 海の底の神殿（M30）。顔ぶれは docs/monster-roster.md のエリア11。
+// 海の底の神殿（M30）。会話のない2面と2体を追加した試作。
 // バランスの比較は、エリア補正と難易度補正を含む戦闘時の値で行う（design.md 4.4）。
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
@@ -43,25 +43,28 @@ describe('海の底の神殿（M30）', () => {
     expect(parsed.issues.filter((i) => !i.where.startsWith('questions/'))).toEqual([])
   })
 
-  it('11番目の土地。7ステージに4戦ずつ。道の絵・王冠・目安Lvがそろう', () => {
+  it('11番目の土地。9面で各4〜5戦。道の絵・王冠・目安Lvがそろう', () => {
     expect(temple.order).toBe(11)
     expect(temple.theme).toEqual(['ikimono', 'rekishi'])
     expect(temple.art).toEqual({ boss: 'seatemple-lair', sheet: 'sheet-seatemple' })
     expect(temple.stages.map((s) => s.fields)).toEqual(
-      [1, 2, 2, 3, 3, 4, 4].map((n) => [`seatemple-field-${n}`]),
+      [1, 2, 5, 6, 7, 8, 3, 9, 4].map((n) => [`seatemple-field-${n}`]),
     )
+    expect(temple.stages.map((s) => s.zakoCount)).toEqual([4, 4, 4, 5, 4, 4, 4, 5, 4])
+    expect(temple.stages[2]?.monsterIds[0]).toBe('yuragon-seatemple')
+    expect(temple.stages[5]?.monsterIds[0]).toBe('mobakajiki-seatemple')
     for (const s of temple.stages) {
       expect(s.name).toBeTruthy()
-      expect(s.zakoCount).toBe(4)
-      expect(new Set(s.monsterIds).size).toBe(4)
+      expect(s.monsterIds).toHaveLength(s.zakoCount)
+      expect(new Set(s.monsterIds).size).toBe(s.zakoCount)
       expect(s.missions).toHaveLength(3)
       expect(s.guide).toBeDefined()
     }
   })
 
-  it('ザコ9種・ぬし・レアの順で、姿・弱点・得意・技の型・体格が顔ぶれ表どおり', () => {
-    expect(zako).toHaveLength(9)
-    expect(zako.filter((id) => temple.theme.includes(monster(id).weakness))).toHaveLength(4)
+  it('ザコ11種・ぬし・レアの順で、姿・弱点・得意・技の型・体格が顔ぶれ表どおり', () => {
+    expect(zako).toHaveLength(11)
+    expect(zako.filter((id) => temple.theme.includes(monster(id).weakness))).toHaveLength(5)
     expect(temple.bossId).toBe('tamategame-seatemple')
     expect(rare).toEqual(['hikariruka-seatemple'])
     expect(
@@ -77,8 +80,10 @@ describe('海の底の神殿（M30）', () => {
       ['eimon', 'ikimono', 'geijutsu', 'chain', 'normal'],
       ['ammonan', 'rekishi', 'sansu', 'cover', 'sturdy'],
       ['kaigaraika', 'sansu', 'norimono', 'double', 'normal'],
+      ['yuragon', 'ikimono', 'geijutsu', 'cheer', 'normal'],
       ['kadoban', 'kotoba', 'rekishi', 'revive', 'sturdy'],
       ['kabutozame', 'eigo', 'sports', 'double', 'normal'],
+      ['mobakajiki', 'sports', 'norimono', 'double', 'normal'],
       ['ryugu', 'geijutsu', 'nazonazo', 'steadyDouble', 'frail'],
       ['shachigane', 'chiri', 'rika', 'cover', 'sturdy'],
       ['tamategame', 'chiri', 'tabemono', 'waveWall', 'sturdy'],
@@ -88,14 +93,8 @@ describe('海の底の神殿（M30）', () => {
 
   it('最終ステージのシャチガネとタマテガメがためる。全体攻撃はぬしだけ', () => {
     const orca = 'shachigane-seatemple'
-    expect(temple.stages.map((s) => s.monsterIds.includes(orca))).toEqual([
-      false,
-      false,
-      false,
-      false,
-      false,
-      false,
-      true,
+    expect(temple.stages.flatMap((s, i) => (s.monsterIds.includes(orca) ? [i + 1] : []))).toEqual([
+      9,
     ])
     expect(all.filter((m) => m.charge).map((m) => m.id)).toEqual([orca, temple.bossId])
     expect(all.filter((m) => m.sweep).map((m) => m.id)).toEqual([temple.bossId])

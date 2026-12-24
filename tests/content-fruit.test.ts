@@ -28,10 +28,10 @@ const zakoOf = (id: string) =>
   [...new Set(area(id).stages.flatMap((s) => s.monsterIds))].map(monster)
 
 describe('果物の島（M23 の D2・D3）', () => {
-  it('order 4・テーマは食べ物と生き物・ステージ5つ（名前つき）・ぬしはトロピケラ・レアはハナドリ・修行の子3段', () => {
+  it('order 4・テーマは食べ物と生き物・ステージ6つ（名前つき）・ぬしはトロピケラ・レアはハナドリ・修行の子3段', () => {
     expect(fruit.order).toBe(4)
     expect(fruit.theme).toEqual(['tabemono', 'ikimono'])
-    expect(fruit.stages).toHaveLength(5)
+    expect(fruit.stages).toHaveLength(6)
     expect(fruit.stages.every((s) => (s.name ?? '') !== '')).toBe(true)
     expect(fruit.bossId).toBe('kabaron-fruit')
     expect(monster('kabaron-fruit').name).toBe('トロピケラ')
@@ -51,9 +51,9 @@ describe('果物の島（M23 の D2・D3）', () => {
     expect(boss.attack).toBeLessThanOrEqual(BALANCE.party.hpTypes.normal.perLevel * PARTY_SIZE_MAX)
   })
 
-  it('ザコは9種。テーマの弱点は 4/9。いちばん攻撃力が高いのは奥のゴリンゴだけ', () => {
+  it('ザコは10種。テーマの弱点は 4/10。いちばん攻撃力が高いのは奥のゴリンゴだけ', () => {
     const zako = zakoOf('fruit')
-    expect(zako).toHaveLength(9)
+    expect(zako).toHaveLength(10)
     expect(zako.filter((m) => fruit.theme.includes(m.weakness))).toHaveLength(4)
     const top = Math.max(...zako.map((m) => m.attack))
     expect(zako.filter((m) => m.attack === top).map((m) => m.id)).toEqual(['goringo-fruit'])

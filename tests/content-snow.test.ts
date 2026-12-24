@@ -28,10 +28,10 @@ const zakoOf = (id: string) =>
   [...new Set(area(id).stages.flatMap((s) => s.monsterIds))].map(monster)
 
 describe('雪山の村（M24 の D4）', () => {
-  it('order 5・テーマは地理と食べ物・ステージ6つ（名前つき）・ぬしはユキオサ・レアはギンミミ・修行の子3段', () => {
+  it('order 5・テーマは地理と食べ物・ステージ8つ（名前つき）・ぬしはユキオサ・レアはギンミミ・修行の子3段', () => {
     expect(snow.order).toBe(5)
     expect(snow.theme).toEqual(['chiri', 'tabemono'])
-    expect(snow.stages).toHaveLength(6)
+    expect(snow.stages).toHaveLength(8)
     expect(snow.stages.every((s) => (s.name ?? '') !== '')).toBe(true)
     expect(snow.bossId).toBe('yukiosa-snow')
     expect(monster('yukiosa-snow').name).toBe('ユキオサ')
@@ -47,9 +47,9 @@ describe('雪山の村（M24 の D4）', () => {
     expect(boss.attack).toBeLessThanOrEqual(BALANCE.party.hpTypes.normal.perLevel * PARTY_SIZE_MAX)
   })
 
-  it('ザコは9種。テーマの弱点は 4/9。いちばん攻撃力が高いのは奥のユキヒョンだけ。ランク2の型（れんけい・おうえん・ふんばり）がそろう', () => {
+  it('ザコは11種。テーマの弱点は 4/11。いちばん攻撃力が高いのは奥のユキヒョンだけ。ランク2の型（れんけい・おうえん・ふんばり）がそろう', () => {
     const zako = zakoOf('snow')
-    expect(zako).toHaveLength(9)
+    expect(zako).toHaveLength(11)
     expect(zako.filter((m) => snow.theme.includes(m.weakness))).toHaveLength(4)
     const top = Math.max(...zako.map((m) => m.attack))
     expect(zako.filter((m) => m.attack === top).map((m) => m.id)).toEqual(['yukihyon-snow'])

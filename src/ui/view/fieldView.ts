@@ -20,8 +20,13 @@ export type FieldScene = {
   readonly tint: FieldTint
   /** 同じ絵が続いた数（0 から）。1つごとに消失点へ少し寄って、奥へ進んだように見せる */
   readonly step: number
-  /** 道の左の印と出会いの位置（奥へ寄った後の横座標、絵の幅に対する割合） */
-  readonly landmarks: { readonly mark: number; readonly encounter: number } | null
+  /** 道の目印と出会いの位置（奥へ寄った後の座標、絵の幅・高さに対する割合） */
+  readonly landmarks: {
+    readonly mark: number
+    readonly opposite?: number
+    readonly top?: number
+    readonly encounter: number
+  } | null
   /** ボスの手前 */
   readonly boss: boolean
 }
@@ -69,12 +74,14 @@ export function fieldSceneFor(
     isLastStage(area, stageIndex) &&
     nextIndex >= zakoCount
   const fields = stage?.fields ?? []
-  const index = boss ? fields.length - 1 : fieldIndexAt(fields.length, zakoCount, nextIndex)
+  // やぐらの広場だけは、初戦の後にヨーヨンと遊ぶ間に日が暮れる。
+  // 初戦の勝利画面までは昼、挿絵から道へ戻ったら、同じ広場の夕景。
+  const plaza = fields[0] === 'festival-field-7' && fields[1] === 'festival-field-2'
+  const indexAt = (i: number) => (plaza ? Number(i > 0) : fieldIndexAt(fields.length, zakoCount, i))
+  const index = boss ? fields.length - 1 : indexAt(nextIndex)
   const name = fields[index]
   // 同じ絵が続いた数：この絵が始まった番号から数える（ボスの手前は、最後の絵の続き）
-  const first = Array.from({ length: zakoCount }, (_, i) => i).find(
-    (i) => fieldIndexAt(fields.length, zakoCount, i) === index,
-  )
+  const first = Array.from({ length: zakoCount }, (_, i) => i).find((i) => indexAt(i) === index)
   const step = first === undefined ? 0 : Math.max(0, nextIndex - first)
   const before =
     area === undefined
@@ -93,12 +100,19 @@ export function fieldSceneFor(
         : 'none'
   const found = name === undefined ? undefined : catalog.backdrops[name]
   const backdrop = found?.kind === 'field' ? found : null
-  // 黒岩の曲がり角で、左の岩の4本線と右のひびを見比べる。会話から歩き出すときも同じ構図にする。
+  // 会話と直後の歩きで同じ構図を保つ。岩の左右の印、橋の左の岩柱、金の帯、本棚の右の本。
   let landmarks: FieldScene['landmarks'] = null
-  if (backdrop && name === 'volcano-field-2' && stageIndex === 2 && nextIndex === 1) {
+  const marks = name ? trailMarks[name] : undefined
+  if (backdrop && marks && nextIndex === 1) {
     const origin = backdrop.vanish[0]
     const zoomX = (x: number) => origin + (x - origin) * fieldDepthScale(step)
-    landmarks = { mark: zoomX(0.13), encounter: zoomX(backdrop.encounter[0]) }
+    const y = backdrop.vanish[1]
+    landmarks = {
+      mark: zoomX(marks.x),
+      opposite: marks.opposite === undefined ? undefined : zoomX(marks.opposite),
+      top: marks.top === undefined ? undefined : y + (marks.top - y) * fieldDepthScale(step),
+      encounter: zoomX(backdrop.encounter[0]),
+    }
   }
   return { name: backdrop === null ? null : (name ?? null), backdrop, tint, step, landmarks, boss }
 }
@@ -132,6 +146,15 @@ export function battleFieldScene(
   }
 }
 
+// 黒岩では両側の印を、海底では「飛ばす」ボタンの下に鏡面を見せる。
+const trailMarks: Readonly<Record<string, { x: number; opposite?: number; top?: number }>> = {
+  'volcano-field-2': { x: 0.13, opposite: 0.84 },
+  'volcano-field-7': { x: 0.1 },
+  'volcano-field-3': { x: 0.145 },
+  'seatemple-field-6': { x: 0.87, top: 0.255 },
+  'library-field-8': { x: 0.98 },
+}
+
 /** 道の画面の上の帯（エリアの名札・進み具合）と、下のメッセージの窓の高さ（px。CSS 変数で画面と共有する） */
 export const FIELD_INSETS: Insets = { top: 64, bottom: 150 }
 /** 大事な点（消失点・出会い・看板）を、帯と端からこれだけ離す */
@@ -151,8 +174,26 @@ export function placeField(
   landmarks: FieldScene['landmarks'] = null,
 ): Placement {
   const points = fieldNeedPoints(backdrop)
+  if (landmarks?.top !== undefined) points.push([backdrop.vanish[0], landmarks.top])
   const p = placeArt(box, backdrop.aspect, points, FIELD_INSETS, FIELD_MARGIN)
-  if (landmarks === null || p.left + landmarks.mark * p.width >= FIELD_MARGIN) return p
+  if (landmarks === null) return p
+  const markX = p.left + landmarks.mark * p.width
+  if (landmarks.opposite !== undefined) {
+    if (markX >= FIELD_MARGIN && p.left + landmarks.opposite * p.width <= box.width - FIELD_MARGIN)
+      return p
+    points.push([landmarks.mark, backdrop.vanish[1]], [landmarks.opposite, backdrop.vanish[1]])
+    return placeArt(box, backdrop.aspect, points, FIELD_INSETS, FIELD_MARGIN)
+  }
+  if (landmarks.mark > landmarks.encounter) {
+    if (markX <= box.width) return p
+    // 本や金の帯の右側に絵幅の1%を残す。細い画面でも遭遇時の影絵が左に切れないようにする。
+    const left = Math.max(
+      box.width - (landmarks.mark + 0.01) * p.width,
+      56 - landmarks.encounter * p.width,
+    )
+    return { ...p, left }
+  }
+  if (markX >= FIELD_MARGIN) return p
   // 印が隠れる分だけ右へずらす。出会いの位置まで隠れるほど細い画面では両方が入るように縮める。
   const left = Math.min(0, FIELD_MARGIN - landmarks.mark * p.width)
   // 遭遇時の「！」は中心より右に最大55px。道と奥行きの拡大を含め、右側に88px残す。
@@ -168,8 +209,37 @@ export function placeField(
  * 何番目の歩く文を出すか（count 個の中から）。ステージごとに始まりをずらし、同じステージの中では順に進む
  * （M16 の実機の指摘：どのステージでも同じ言葉が並ばないように）
  */
-export function walkLineIndex(nextIndex: number, stageIndex: number, count: number): number {
+export function walkLineIndex(
+  nextIndex: number,
+  stageIndex: number,
+  count: number,
+  field?: string,
+): number {
   if (count <= 0) return 0
-  const i = stageIndex * 2 + nextIndex - 1
+  // 会話を増やさず、今の絵に合う既存の短文を使う。石畳に足跡はなく、木陰からは柱が見える。
+  const matching = field ? scenicLines[field]?.[nextIndex - 1] : undefined
+  const i = matching ?? stageIndex * 2 + nextIndex - 1
   return ((i % count) + count) % count
+}
+
+// walkLinesOf の順番。先頭の3つは全エリア共通。
+const scenicLines: Readonly<Record<string, readonly number[]>> = {
+  'forest-field-steps': [3, 0],
+  'cave-field-6': [3, 5],
+  'ruins-field-5': [5],
+  'ruins-field-6': [3, 0],
+  'ruins-field-4': [3, 1, 2],
+  'fruit-field-5': [4],
+  'fruit-field-6': [6, 5],
+  'fruit-field-2': [4, 0],
+  'fruit-field-3': [1, 2, 5],
+  // 広場への道では、まだちょうちんに火が入っていない。
+  'festival-field-6': [4, 0, 5],
+  'festival-field-7': [6, 1, 3],
+  'festival-field-8': [6, 2],
+  'factory-field-6': [5, 0],
+  'factory-field-7': [2, 6],
+  'factory-field-8': [4, 1],
+  // 工房のそばでは大きな汽笛を鳴らさないと約束している。
+  'toyland-field-4': [2, 3, 5],
 }

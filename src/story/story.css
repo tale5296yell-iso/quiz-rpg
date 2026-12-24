@@ -1674,8 +1674,9 @@ body:has(.ma) .map-tabs {
 }
 .st-ray-mirror {
   position: absolute;
-  top: 26%;
-  left: 39%;
+  /* 海底の砂地の右の石柱。金の帯の中央に渦を映す。 */
+  top: 28.5%;
+  left: 78.5%;
   width: 10%;
   aspect-ratio: 1;
   border-radius: 50%;

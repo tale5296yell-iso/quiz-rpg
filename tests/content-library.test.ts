@@ -35,11 +35,11 @@ describe('魔法の図書館（M28 の A2）', () => {
     expect(parsed.issues.filter((i) => !i.where.startsWith('questions/'))).toEqual([])
   })
 
-  it('order 9・テーマは ことばと えいご・ステージ7つ（名前つき、M28 の Q2）・ぬしはショカン・レアはルミフェレ・修行の子3段', () => {
+  it('order 9・テーマは ことばと えいご・ステージ9つ（名前つき、M28 の Q2）・ぬしはショカン・レアはルミフェレ・修行の子3段', () => {
     expect(library.order).toBe(9)
     expect(library.theme).toEqual(['kotoba', 'eigo'])
-    expect(library.stages).toHaveLength(7)
-    expect(library.stages.every((s) => (s.name ?? '') !== '' && s.zakoCount === 4)).toBe(true)
+    expect(library.stages).toHaveLength(9)
+    expect(library.stages.every((s) => (s.name ?? '') !== '' && s.zakoCount >= 3)).toBe(true)
     expect(library.bossId).toBe('shokan-library')
     expect(monster('shokan-library').name).toBe('ショカン')
     expect(areaRareIds(library)).toEqual(['lumifere-library'])
@@ -61,14 +61,24 @@ describe('魔法の図書館（M28 の A2）', () => {
     expect(library.stages.every((s) => s.guide !== undefined)).toBe(true)
   })
 
-  it('ステージの道の絵の並び（7ステージ：S1[1]・S2[2]・S3[2]・S4[3]・S5[3]・S6[4]・S7[4]。ステージの名前の場所の絵で始まる）', () => {
+  it('9つの面で道の絵が重複しない', () => {
     expect(library.stages.map((s) => s.fields)).toEqual(
-      [1, 2, 2, 3, 3, 4, 4].map((n) => [`library-field-${n}`]),
+      [1, 5, 2, 6, 3, 7, 8, 9, 4].map((n) => [`library-field-${n}`]),
     )
   })
 
-  it('物語の道の話し手（下書きの道1〜7）が、そのステージに出る', () => {
-    const speakers = ['shiorin', 'pendori', 'yomimi', 'nazofin', 'houkin', 'mojikui', 'zousho']
+  it('道中の話し手と会話のない面の新顔が、それぞれのステージに出る', () => {
+    const speakers = [
+      'shiorin',
+      'mahorou',
+      'pendori',
+      'yomimi',
+      'nazofin',
+      'fudeimori',
+      'houkin',
+      'mojikui',
+      'zousho',
+    ]
     speakers.forEach((base, i) => {
       expect(library.stages[i]?.monsterIds, base).toContain(`${base}-library`)
     })
@@ -82,14 +92,14 @@ describe('魔法の図書館（M28 の A2）', () => {
     expect(boss.attack).toBeLessThanOrEqual(BALANCE.party.hpTypes.normal.perLevel * PARTY_SIZE_MAX)
   })
 
-  it('ザコは9種。テーマの弱点は 4/9。ためる攻撃のザコは奥のゾウショだけ（M28 の Q4）で、最後のステージにだけ出る', () => {
+  it('ザコは11種。テーマの弱点は 5/11。ためる攻撃のザコは奥のゾウショだけ（M28 の Q4）で、最後のステージにだけ出る', () => {
     const zako = zakoOf('library')
-    expect(zako).toHaveLength(9)
-    expect(zako.filter((m) => library.theme.includes(m.weakness))).toHaveLength(4)
+    expect(zako).toHaveLength(11)
+    expect(zako.filter((m) => library.theme.includes(m.weakness))).toHaveLength(5)
     expect(zako.filter((m) => m.charge === true).map((m) => m.id)).toEqual(['zousho-library'])
     expect(
       library.stages.flatMap((s, i) => (s.monsterIds.includes('zousho-library') ? [i + 1] : [])),
-    ).toEqual([7])
+    ).toEqual([9])
   })
 
   it('並びの決まり：ザコの HP の合計と ぬしの HP×攻撃力は、星の天文台より大きく、伸びは 1.5倍まで（手順書 2章）', () => {

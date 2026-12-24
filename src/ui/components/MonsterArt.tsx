@@ -64,6 +64,16 @@ export function MonsterArt({
   const onError = (url: string) => () => markArtFailed(url)
   const poseAttr = pose === 'idle' ? undefined : pose
 
+  const sparkles = glimmer ? (
+    <span className="mon-rare" aria-hidden="true">
+      <i />
+      <i />
+      <i />
+      <i />
+      <i />
+    </span>
+  ) : null
+
   if (view.kind === 'emoji') {
     return (
       <span
@@ -76,6 +86,7 @@ export function MonsterArt({
           <span className={`monster-emoji ${still ? '' : 'fx-idle'} ${emojiClassName}`}>
             {view.emoji}
           </span>
+          {sparkles}
         </span>
       </span>
     )
@@ -145,15 +156,7 @@ export function MonsterArt({
         </span>
         {/* 白く光る層（被弾・倒れる。opacity だけを動かす） */}
         <span className="monster-art-flash" style={flashStyle} />
-        {glimmer ? (
-          <span className="mon-rare" aria-hidden="true">
-            <i />
-            <i />
-            <i />
-            <i />
-            <i />
-          </span>
-        ) : null}
+        {sparkles}
         {showGuides ? <Guides view={view} /> : null}
       </span>
     </span>

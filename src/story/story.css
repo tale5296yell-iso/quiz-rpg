@@ -1373,6 +1373,7 @@ button.lt-env:active {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .sf-out,
   .st-ch-flash {
     display: none;
   }

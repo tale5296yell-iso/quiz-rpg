@@ -48,13 +48,17 @@ import img_tea from './assets/castle/tea.webp'
 import img_top from './assets/castle/top.webp'
 import img_travelhat from './assets/castle/travelhat.webp'
 import img_two from './assets/castle/two.webp'
+import sfx_call from './assets/foley/call.mp3'
 import sfx_click from './assets/foley/click.mp3'
+import sfx_climb from './assets/foley/climb.mp3'
 import sfx_cup from './assets/foley/cup.mp3'
 import sfx_horn from './assets/foley/horn.mp3'
 import sfx_leaves from './assets/foley/leaves.mp3'
 import sfx_owl from './assets/foley/owl.mp3'
+import sfx_reply from './assets/foley/reply.mp3'
 import sfx_spin from './assets/foley/spin.mp3'
 import sfx_steps from './assets/foley/steps.mp3'
+import sfx_together from './assets/foley/together.mp3'
 export const images: Readonly<Record<string, string>> = {
   b7: img_b7,
   blank: img_blank,
@@ -108,6 +112,10 @@ export const images: Readonly<Record<string, string>> = {
   b9,
 }
 export const sounds: Readonly<Record<string, string>> = {
+  climb: sfx_climb,
+  reply: sfx_reply,
+  together: sfx_together,
+  call: sfx_call,
   click: sfx_click,
   cup: sfx_cup,
   horn: sfx_horn,

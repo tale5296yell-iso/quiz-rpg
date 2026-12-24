@@ -186,6 +186,7 @@ function Lines({
                 // biome-ignore lint/suspicious/noArrayIndexKey: 手紙の字は動かない
                 key={k}
                 className="lt-ch"
+                data-stop={'、。！？）」』'.includes(x.ch) || undefined}
                 style={
                   {
                     '--pen': `${x.stroke.toFixed(2)}px`,

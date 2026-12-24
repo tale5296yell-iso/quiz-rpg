@@ -1027,6 +1027,10 @@
   white-space: pre;
   -webkit-text-stroke: var(--pen) currentColor;
 }
+.lt-text[data-long] .lt-ch[data-stop] {
+  display: inline;
+  white-space: normal;
+}
 .lt-text rt {
   font-family: "Zen Maru Gothic", sans-serif;
   font-size: 10px;

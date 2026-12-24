@@ -34,10 +34,11 @@ const splits: Record<number, string> = {
 }
 const questionsAt = [124, 130, 135]
 const sounds: Record<number, string> = {
-  205: 'spin',
-  275: 'owl',
-  292: 'owl',
-  294: 'owl',
+  275: 'together',
+  276: 'call',
+  287: 'owl',
+  292: 'call',
+  294: 'reply',
   248: 'click',
 }
 const pages: Page[] = []
@@ -52,20 +53,20 @@ for (const original of data.lines) {
   if (id === 79) sceneOnly('b9', 'steps')
   if (id === 106 || id === 140 || id === 328) sceneOnly(art)
   if (id === 146) {
-    sceneOnly('black', 'steps')
+    sceneOnly('black', 'climb')
     sceneOnly('garden')
   }
   if (id === 155 || id === 168) sceneOnly('garden')
-  if (id === 219) sceneOnly('k11')
+  if (id === 219) sceneOnly('k11', 'spin')
   if (id === 247) sceneOnly('box', 'click', 'light')
   if (id === 251) sceneOnly('seal', undefined, 'address')
   if (id === 252) sceneOnly('letter', undefined, 'letter')
-  if (id === 293) sceneOnly('forest')
+  if (id === 293) sceneOnly('forest', 'leaves')
   if (id === 340) sceneOnly('homeHug')
   if (id === 346) sceneOnly('hat')
   if (id === 350) sceneOnly('tea', 'cup')
   if (id === 359) sceneOnly('tea')
-  if (id === 367) sceneOnly('black')
+  if (id === 367) sceneOnly('tea')
   if (id === 372) sceneOnly('stars')
   const q = questionsAt.indexOf(id)
   const cut = splits[id]
@@ -78,8 +79,9 @@ for (const original of data.lines) {
       text: fragment,
       kind: 'line',
       question: q >= 0 ? q : undefined,
-      sound: sounds[id],
+      sound: (id >= 205 && id <= 209) || (id >= 213 && id <= 218) ? 'spin' : sounds[id],
     })
+  if (id === 8) sceneOnly('b1', 'climb')
   if (id === 372) sceneOnly('stars', undefined, 'end')
 }
 export function castlePages(scene: StoryScene): Page[] {

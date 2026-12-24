@@ -50,7 +50,13 @@ export function CastleLight({ moving }: { readonly moving: boolean }) {
       if (elapsed < 8120) frame = requestAnimationFrame(draw)
     }
     draw(start)
-    return () => cancelAnimationFrame(frame)
+    return () => {
+      cancelAnimationFrame(frame)
+      // 光の途中で次を読んでも、ふたには城まで続く道が残る。
+      line.style.strokeDashoffset = '0'
+      point.style.opacity = '0'
+      goal.style.opacity = '1'
+    }
   }, [moving])
   return (
     <svg className="castle-light" viewBox="0 0 344 688" aria-hidden="true">

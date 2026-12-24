@@ -133,6 +133,27 @@
   animation-delay: 1.5s;
   opacity: 0.6;
 }
+.cq[data-line="340"][data-kind="pause"] .cq-next span {
+  animation-delay: 3s;
+}
+.cq[data-line="367"][data-kind="pause"] .cq-frame {
+  background: #05070c;
+  animation: none;
+}
+.cq[data-line="367"][data-kind="pause"] .cq-frame[data-night="true"] {
+  filter: none;
+}
+.cq[data-line="367"][data-kind="pause"] .cq-picture {
+  animation: cq-nightfall 1.8s ease-in-out both;
+}
+@keyframes cq-nightfall {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
 .cq[data-kind="light"] .cq-next span {
   animation-delay: 7.6s;
 }
@@ -143,7 +164,7 @@
   color: #36251c;
   display: grid;
   place-items: center;
-  font-family: "Zen Kurenaido", serif;
+  font-family: "Iso Letter", serif;
   font-size: 2.2em;
   animation: cq-enter 0.7s;
 }

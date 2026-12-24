@@ -34,7 +34,14 @@ function useFoley(name: string | undefined, enabled: boolean) {
     if (!url) return
     const clip = new Audio(url)
     clip.loop = name === 'leaves'
-    clip.volume = name === 'leaves' ? 0.85 : name === 'horn' ? 0.23 : 0.44
+    clip.volume =
+      name === 'leaves'
+        ? 0.48
+        : name === 'horn' || name === 'reply'
+          ? 0.29
+          : name === 'spin' || name === 'cup'
+            ? 0.75
+            : 0.5
     const play = () => {
       if (document.hidden) clip.pause()
       else if (!clip.ended) void clip.play().catch(() => undefined)
@@ -78,7 +85,11 @@ function CastlePlayer({
   const input = useInputGuard(
     String(index),
     false,
-    page?.kind === 'pause' || id === 158 || id === 160 || id === 338 ? 600 : 270,
+    page?.kind === 'pause' && id === 340
+      ? 1450
+      : page?.kind === 'pause' || id === 158 || id === 160 || (id >= 337 && id <= 343)
+        ? 650
+        : 270,
   )
   const press = (fn: () => void) => input(guard(fn, { silent: true }), { silent: true })
   const q = page?.question === undefined ? undefined : questions[page.question]
@@ -87,7 +98,7 @@ function CastlePlayer({
   const clip = page?.sound
   const sfx = (sound ?? true) && !quiet
   useFoley(clip, sfx)
-  useFoley(id >= 146 && id <= 204 ? 'leaves' : undefined, sfx)
+  useFoley(page?.art !== 'black' && id >= 146 && id <= 204 ? 'leaves' : undefined, sfx)
   useEffect(() => {
     if (!isEnding || !page || checkpoint.current === id || !onArt) return
     if (

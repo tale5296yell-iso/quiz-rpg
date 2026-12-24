@@ -61,6 +61,14 @@ it('墓の前と帰宅の沈黙は読み手の操作を挟み、小箱は最後�
   )
   expect(finale.find((p) => p.kind === 'light')?.id).toBe(247)
 })
+it('こまの音は台詞をまたいで続き、森の呼び声と城の返事には葉ずれの間がある', () => {
+  const soundsAt = (from: number, to: number) =>
+    finale.filter((p) => p.id >= from && p.id <= to).map((p) => p.sound)
+  expect(soundsAt(205, 209)).toEqual(Array(5).fill('spin'))
+  expect(soundsAt(213, 219)).toEqual([...Array(7).fill('spin'), undefined])
+  expect(soundsAt(275, 276)).toEqual(['together', 'call'])
+  expect(soundsAt(292, 294)).toEqual(['call', 'leaves', undefined, 'reply'])
+})
 it('魔王初勝利を中断しても三問に戻れ、帰宅は一度だけ。手紙・仲間・クリアを残して森の地図へ', async () => {
   const game = createGameContext(await loadContent(), BALANCE)
   const vet = veteran(999999, ['kinokon-forest', 'shizumori-darkforest', 'amatsubasa-skytemple'])

@@ -54,9 +54,9 @@ describe('deferredMonsterImages（本番のデータ）', () => {
     }
   })
 
-  it('おもちゃの国までの絵とファイルの数を確かめる', () => {
-    expect(images).toHaveLength(140)
-    expect(deferredMonsterFiles(images, catalog)).toHaveLength(286)
+  it('魔王の城までの絵とファイルの数を確かめる', () => {
+    expect(images).toHaveLength(184)
+    expect(deferredMonsterFiles(images, catalog)).toHaveLength(330)
   })
 
   it('ファイルは art.json にある差分だけ（無い -blink を作らない）', () => {

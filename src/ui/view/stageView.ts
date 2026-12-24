@@ -11,6 +11,7 @@ import { countMet, type MissionProgress, missionProgress } from '../../game/miss
 import { averageLevel, companionInfo, partyHpTotals } from '../../game/party.ts'
 import { canExit, canStartWithoutParty } from '../../game/run.ts'
 import {
+  areaZakoIds,
   isLastStage,
   isStageClearScene,
   isTrainingClearScene,
@@ -101,6 +102,7 @@ export type StageSelectView = {
  * テーマの一言（「歴史・地理に 弱い 敵が 多いよ」）。テーマが2つ以上なら「・」でつなぐ（M17 の D4。遺跡が初めて）
  */
 export function themeHint(theme: readonly GenreId[]): string {
+  if (theme.length === 0) return say(MAP.mixedWeaknesses)
   return say(MAP.theme, {
     genre: theme.map((g) => say(GENRE_TEXT[g].short ?? GENRE_TEXT[g].name)).join('・'),
   })
@@ -127,7 +129,13 @@ export function stageGuideView(
   }
 }
 
-export function stageSelectView(save: Save, area: Area): StageSelectView {
+export function recommendedGenres(area: Area, ctx: GameContext): readonly GenreId[] {
+  // 空の神殿の「なぞなぞ」など、テーマのうち道中の誰の弱点でもないものは案内しない。
+  const weaknesses = new Set(areaZakoIds(area).map((id) => ctx.index.monsterById.get(id)?.weakness))
+  return area.theme.filter((genre) => weaknesses.has(genre))
+}
+
+export function stageSelectView(save: Save, area: Area, ctx: GameContext): StageSelectView {
   const areaCleared = save.progress.clearedAreaIds.includes(area.id)
   const reachable = reachableStageIndex(save, area)
   const record = save.records[area.id]
@@ -150,10 +158,11 @@ export function stageSelectView(save: Save, area: Area): StageSelectView {
       guide: stage.guide?.[save.profile.difficulty] ?? null,
     }
   })
+  const theme = recommendedGenres(area, ctx)
   return {
     area,
-    theme: area.theme,
-    themeHint: themeHint(area.theme),
+    theme,
+    themeHint: themeHint(theme),
     clears: record?.clears ?? 0,
     zukan: areaBestiary(area, save),
     stages,
@@ -330,6 +339,7 @@ export function partyPickView(
   })
   const levels = infos.filter((i) => party.includes(i.id)).map((i) => i.level)
   const top = Math.max(1, ...(levels.length > 0 ? levels : infos.map((i) => i.level)))
+  const theme = recommendedGenres(area, ctx)
   const list = infos.map((info) => ({
     id: info.id,
     name: info.monster.name,
@@ -342,7 +352,7 @@ export function partyPickView(
     skillName: skillNameOf(info),
     picked: party.includes(info.id),
     bond: info.bond,
-    recommended: area.theme.includes(info.monster.favorite),
+    recommended: theme.includes(info.monster.favorite),
     weak: info.level * 2 < top,
     watching: info.id === watching,
   }))

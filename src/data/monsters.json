@@ -3033,5 +3033,1081 @@
     "attackStyle": "light",
     "art": { "emoji": "🦅", "image": "training3" },
     "description": "{翼|つばさ}を {広|ひろ}げると、{辺|あた}りが {金色|きんいろ}に {輝|かがや}く。{胸|むね}の メダルは {卵|たまご}の {殻|から}で できている。"
+  },
+  {
+    "id": "soratsubame-skytemple",
+    "baseId": "soratsubame",
+    "name": "ソラツバメ",
+    "look": "mid",
+    "hp": 21,
+    "attack": 8,
+    "exp": 27,
+    "weakness": "sports",
+    "favorite": "chiri",
+    "skill": "favoriteCall",
+    "hpType": "frail",
+    "attackStyle": "wind",
+    "art": {
+      "emoji": "🐦",
+      "image": "soratsubame"
+    },
+    "description": "{胸|むね}に {金|きん}の {紋章|もんしょう}を {下|さ}げた ツバメ。{手|て}を {振|ふ}ると {翼|つばさ}で {返事|へんじ}を する。"
+  },
+  {
+    "id": "tsubasaneko-skytemple",
+    "baseId": "tsubasaneko",
+    "name": "ツバサネコ",
+    "look": "mid",
+    "hp": 22,
+    "attack": 8,
+    "exp": 28,
+    "weakness": "geijutsu",
+    "favorite": "sports",
+    "skill": "starUp",
+    "hpType": "frail",
+    "attackStyle": "slash",
+    "art": {
+      "emoji": "🐈",
+      "image": "tsubasaneko"
+    },
+    "description": "{白|しろ}い {翼|つばさ}の {茶|ちゃ}トラ。{雲|くも}に {飛|と}びついては、すぽんと {向|む}こうへ {抜|ぬ}ける。"
+  },
+  {
+    "id": "haneuma-skytemple",
+    "baseId": "haneuma",
+    "name": "ハネウマ",
+    "look": "cool",
+    "hp": 24,
+    "attack": 9,
+    "exp": 29,
+    "weakness": "eigo",
+    "favorite": "norimono",
+    "skill": "chain",
+    "hpType": "normal",
+    "attackStyle": "wind",
+    "art": {
+      "emoji": "🐎",
+      "image": "haneuma"
+    },
+    "description": "{金色|きんいろ}の たてがみを なびかせて {空|そら}を {駆|か}ける {馬|うま}。{雨粒|あまつぶ}と {競争|きょうそう}するのが {好|す}き。"
+  },
+  {
+    "id": "guriffu-skytemple",
+    "baseId": "guriffu",
+    "name": "グリッフ",
+    "look": "cool",
+    "hp": 25,
+    "attack": 9,
+    "exp": 30,
+    "weakness": "rekishi",
+    "favorite": "eigo",
+    "skill": "revive",
+    "hpType": "normal",
+    "attackStyle": "slash",
+    "art": {
+      "emoji": "🦅",
+      "image": "guriffu"
+    },
+    "description": "{前足|まえあし}を ぐっと {曲|ま}げて {飛|と}び{立|た}つ グリフォン。{着地|ちゃくち}の ときは しっぽで バランスを {取|と}る。"
+  },
+  {
+    "id": "hakucho-skytemple",
+    "baseId": "hakucho",
+    "name": "ハクチョ",
+    "look": "cool",
+    "hp": 26,
+    "attack": 10,
+    "exp": 30,
+    "weakness": "geijutsu",
+    "favorite": "kotoba",
+    "skill": "quickRead",
+    "hpType": "frail",
+    "attackStyle": "light",
+    "art": {
+      "emoji": "🦢",
+      "image": "hakucho"
+    },
+    "description": "{背中|せなか}に {金|きん}の {竪琴|たてごと}を {背負|せお}った {白鳥|はくちょう}。{風|かぜ}が {弦|げん}を {鳴|な}らすと {歌|うた}い{出|だ}す。"
+  },
+  {
+    "id": "kondoru-skytemple",
+    "baseId": "kondoru",
+    "name": "コンドール",
+    "look": "cool",
+    "hp": 28,
+    "attack": 10,
+    "exp": 32,
+    "weakness": "sports",
+    "favorite": "sansu",
+    "skill": "guardCircle",
+    "hpType": "normal",
+    "attackStyle": "wind",
+    "art": {
+      "emoji": "🦅",
+      "image": "kondoru"
+    },
+    "description": "{赤|あか}い {飾|かざ}り{羽|ばね}の かぶとを かぶった コンドル。{朝|あさ}の {鐘|かね}を {鳴|な}らすのが {日課|にっか}。"
+  },
+  {
+    "id": "gorotachi-skytemple",
+    "baseId": "gorotachi",
+    "name": "ゴロタチ",
+    "look": "cool",
+    "hp": 30,
+    "attack": 10,
+    "exp": 33,
+    "weakness": "rika",
+    "favorite": "geijutsu",
+    "skill": "double",
+    "hpType": "frail",
+    "attackStyle": "spark",
+    "art": {
+      "emoji": "⚡",
+      "image": "gorotachi"
+    },
+    "description": "{雷雲|かみなりぐも}のような {毛|け}の イタチ。{走|はし}ると しっぽの {先|さき}で ぱちぱちと {火花|ひばな}が {散|ち}る。"
+  },
+  {
+    "id": "kinwashi-skytemple",
+    "baseId": "kinwashi",
+    "name": "キンワシ",
+    "look": "cool",
+    "hp": 32,
+    "attack": 10,
+    "exp": 34,
+    "weakness": "chiri",
+    "favorite": "rika",
+    "skill": "endure",
+    "hpType": "sturdy",
+    "attackStyle": "slash",
+    "art": {
+      "emoji": "🦅",
+      "image": "kinwashi"
+    },
+    "description": "{金|きん}の よろいの イヌワシ。{雲|くも}の {上|うえ}から {爪|つめ}を {前|まえ}に {出|だ}して {舞|ま}い{降|お}りる。"
+  },
+  {
+    "id": "kumoryu-skytemple",
+    "baseId": "kumoryu",
+    "name": "クモリュウ",
+    "look": "cool",
+    "hp": 41,
+    "attack": 18,
+    "exp": 40,
+    "weakness": "kotoba",
+    "favorite": "nazonazo",
+    "skill": "cover",
+    "hpType": "sturdy",
+    "attackStyle": "wind",
+    "art": {
+      "emoji": "🐉",
+      "image": "kumoryu"
+    },
+    "charge": true,
+    "description": "{雲|くも}で できた {竜|りゅう}。{体|からだ}を いろんな {形|かたち}に {変|か}えて、なぞなぞを {出|だ}す。"
+  },
+  {
+    "id": "amatsubasa-skytemple",
+    "baseId": "amatsubasa",
+    "name": "アマツバサ",
+    "look": "cool",
+    "hp": 365,
+    "attack": 17,
+    "exp": 282,
+    "weakness": "norimono",
+    "favorite": "ikimono",
+    "skill": "tailwind",
+    "hpType": "sturdy",
+    "attackStyle": "wind",
+    "art": {
+      "emoji": "🦅",
+      "image": "amatsubasa"
+    },
+    "sweep": true,
+    "charge": true,
+    "description": "{空|そら}の {神殿|しんでん}の ぬし。{大人|おとな}を {背中|せなか}に {乗|の}せたまま、ひと{羽|は}ばたきで {雲|くも}を {抜|ぬ}ける。"
+  },
+  {
+    "id": "tenshiro-skytemple",
+    "baseId": "tenshiro",
+    "name": "テンシロ",
+    "look": "cute",
+    "hp": 31,
+    "attack": 8,
+    "exp": 104,
+    "weakness": "sansu",
+    "favorite": "tabemono",
+    "skill": "shards",
+    "hpType": "frail",
+    "attackStyle": "light",
+    "art": {
+      "emoji": "🐑",
+      "image": "tenshiro"
+    },
+    "description": "ちっちゃな {翼|つばさ}で ふわふわ {浮|う}かぶ {子羊|こひつじ}。お{昼寝|ひるね}の ときは {雲|くも}と {見分|みわ}けが つかない。"
+  },
+  {
+    "id": "training1-skytemple",
+    "baseId": "training1",
+    "name": "タマゴン",
+    "look": "cute",
+    "hp": 41,
+    "attack": 8,
+    "exp": 64,
+    "weakness": "tabemono",
+    "favorite": "nazonazo",
+    "skill": "double",
+    "hpType": "frail",
+    "attackStyle": "strike",
+    "art": {
+      "emoji": "🐣",
+      "image": "training1"
+    },
+    "description": "{金|きん}の {卵|たまご}の {殻|から}が お{気|き}に{入|い}り。かぶったまま {走|はし}るので、よく {転|ころ}ぶ。"
+  },
+  {
+    "id": "training2-skytemple",
+    "baseId": "training2",
+    "name": "ヒナゴン",
+    "look": "mid",
+    "hp": 51,
+    "attack": 8,
+    "exp": 96,
+    "weakness": "sports",
+    "favorite": "norimono",
+    "skill": "double",
+    "hpType": "normal",
+    "attackStyle": "wind",
+    "art": {
+      "emoji": "🐥",
+      "image": "training2"
+    },
+    "description": "{首|くび}に {下|さ}げた {殻|から}は、{小|ちい}さい ころの {思|おも}い{出|で}。{毎朝|まいあさ} {飛|と}ぶ {練習|れんしゅう}を する。"
+  },
+  {
+    "id": "training3-skytemple",
+    "baseId": "training3",
+    "name": "キンオウ",
+    "look": "cool",
+    "hp": 64,
+    "attack": 9,
+    "exp": 128,
+    "weakness": "chiri",
+    "favorite": "rekishi",
+    "skill": "double",
+    "hpType": "sturdy",
+    "attackStyle": "light",
+    "art": {
+      "emoji": "🦅",
+      "image": "training3"
+    },
+    "description": "{翼|つばさ}を {広|ひろ}げると、{辺|あた}りが {金色|きんいろ}に {輝|かがや}く。{胸|むね}の メダルは {卵|たまご}の {殻|から}で できている。"
+  },
+  {
+    "id": "yoroipen-ice",
+    "baseId": "yoroipen",
+    "name": "ヨロイペン",
+    "look": "mid",
+    "hp": 22,
+    "attack": 9,
+    "exp": 30,
+    "weakness": "eigo",
+    "favorite": "sports",
+    "skill": "favoriteCall",
+    "hpType": "normal",
+    "attackStyle": "strike",
+    "art": {
+      "emoji": "🐧",
+      "image": "yoroipen"
+    },
+    "description": "{氷|こおり}の よろいの ペンギン。{雪|ゆき}の {上|うえ}を {滑|すべ}るときは おなかも ぴかぴかに {磨|みが}く。"
+  },
+  {
+    "id": "koorigitsune-ice",
+    "baseId": "koorigitsune",
+    "name": "コオリギツネ",
+    "look": "mid",
+    "hp": 24,
+    "attack": 9,
+    "exp": 31,
+    "weakness": "kotoba",
+    "favorite": "chiri",
+    "skill": "quickRead",
+    "hpType": "frail",
+    "attackStyle": "wind",
+    "art": {
+      "emoji": "🦊",
+      "image": "koorigitsune"
+    },
+    "description": "{氷|こおり}の かぶとが {自慢|じまん}の キツネ。{雪|ゆき}に {潜|もぐ}っても {大|おお}きな しっぽが {出|で}ている。"
+  },
+  {
+    "id": "tateazarashi-ice",
+    "baseId": "tateazarashi",
+    "name": "タテアザラシ",
+    "look": "cool",
+    "hp": 26,
+    "attack": 10,
+    "exp": 32,
+    "weakness": "eigo",
+    "favorite": "ikimono",
+    "skill": "cover",
+    "hpType": "sturdy",
+    "attackStyle": "water",
+    "art": {
+      "emoji": "🦭",
+      "image": "tateazarashi"
+    },
+    "description": "{丸|まる}い {氷|こおり}の {盾|たて}を {持|も}つ アザラシ。{盾|たて}の {裏|うら}の おなかは すべすべで {暖|あたた}かい。"
+  },
+  {
+    "id": "kachikochin-ice",
+    "baseId": "kachikochin",
+    "name": "カチコチン",
+    "look": "cool",
+    "hp": 27,
+    "attack": 10,
+    "exp": 33,
+    "weakness": "sansu",
+    "favorite": "rekishi",
+    "skill": "endure",
+    "hpType": "sturdy",
+    "attackStyle": "water",
+    "art": {
+      "emoji": "🧊",
+      "image": "kachikochin"
+    },
+    "description": "{氷|こおり}の {塊|かたまり}で できた セイウチ。{千年|せんねん}も {前|まえ}から、{長|なが}い {牙|きば}で {城塞|じょうさい}を {守|まも}っている。"
+  },
+  {
+    "id": "yumiten-ice",
+    "baseId": "yumiten",
+    "name": "ユミテン",
+    "look": "cool",
+    "hp": 28,
+    "attack": 11,
+    "exp": 33,
+    "weakness": "sports",
+    "favorite": "geijutsu",
+    "skill": "steadyDouble",
+    "hpType": "frail",
+    "attackStyle": "slash",
+    "art": {
+      "emoji": "🏹",
+      "image": "yumiten"
+    },
+    "description": "{氷|こおり}の {弓|ゆみ}を {引|ひ}く {白|しろ}い テン。{雪|ゆき}に {落|お}ちた {矢|や}は {春|はる}に なると {水|みず}に {戻|もど}る。"
+  },
+  {
+    "id": "fubukizuno-ice",
+    "baseId": "fubukizuno",
+    "name": "フブキヅノ",
+    "look": "cool",
+    "hp": 30,
+    "attack": 11,
+    "exp": 35,
+    "weakness": "kotoba",
+    "favorite": "sansu",
+    "skill": "double",
+    "hpType": "normal",
+    "attackStyle": "strike",
+    "art": {
+      "emoji": "🐏",
+      "image": "fubukizuno"
+    },
+    "description": "ぐるりと {巻|ま}いた {角|つの}の ヒツジ。{吹雪|ふぶき}の {日|ひ}は {角|つの}の {中|なか}まで {雪|ゆき}が {積|つ}もる。"
+  },
+  {
+    "id": "tsunonaito-ice",
+    "baseId": "tsunonaito",
+    "name": "ツノナイト",
+    "look": "cool",
+    "hp": 32,
+    "attack": 11,
+    "exp": 36,
+    "weakness": "rika",
+    "favorite": "norimono",
+    "skill": "cheer",
+    "hpType": "sturdy",
+    "attackStyle": "light",
+    "art": {
+      "emoji": "🦌",
+      "image": "tsunonaito"
+    },
+    "description": "{氷|こおり}の {角|つの}の トナカイの {騎士|きし}。{仲間|なかま}を {乗|の}せた そりを {引|ひ}いて {雪原|せつげん}を {行|い}く。"
+  },
+  {
+    "id": "hyougaguma-ice",
+    "baseId": "hyougaguma",
+    "name": "ヒョウガグマ",
+    "look": "cool",
+    "hp": 34,
+    "attack": 11,
+    "exp": 37,
+    "weakness": "chiri",
+    "favorite": "tabemono",
+    "skill": "guardCircle",
+    "hpType": "sturdy",
+    "attackStyle": "strike",
+    "art": {
+      "emoji": "🐻",
+      "image": "hyougaguma"
+    },
+    "description": "{厚|あつ}い {氷|こおり}の よろいを {着|き}た シロクマ。{両手|りょうて}を {打|う}ち{合|あ}わせると {氷|こおり}の {粉|こな}が {舞|ま}う。"
+  },
+  {
+    "id": "ookiba-ice",
+    "baseId": "ookiba",
+    "name": "オオキバ",
+    "look": "cool",
+    "hp": 44,
+    "attack": 19,
+    "exp": 43,
+    "weakness": "rekishi",
+    "favorite": "rika",
+    "skill": "cover",
+    "hpType": "sturdy",
+    "attackStyle": "strike",
+    "art": {
+      "emoji": "🦣",
+      "image": "ookiba"
+    },
+    "charge": true,
+    "description": "{銀|ぎん}の {牙飾|きばかざ}りを つけた マンモス。{毎朝|まいあさ}、{門|もん}を {開|あ}ける {前|まえ}に ぬしに {挑|いど}む。"
+  },
+  {
+    "id": "shizukazuno-ice",
+    "baseId": "shizukazuno",
+    "name": "シズカヅノ",
+    "look": "cool",
+    "hp": 400,
+    "attack": 17,
+    "exp": 306,
+    "weakness": "geijutsu",
+    "favorite": "kotoba",
+    "skill": "iceHeart",
+    "hpType": "sturdy",
+    "attackStyle": "water",
+    "art": {
+      "emoji": "🫎",
+      "image": "shizukazuno"
+    },
+    "sweep": true,
+    "charge": true,
+    "description": "{氷|こおり}の {城塞|じょうさい}の ぬし。じっと {考|かんが}え{込|こ}むと、{大|おお}きな {角|つの}の {先|さき}まで しんと {静|しず}まる。"
+  },
+  {
+    "id": "kiraoko-ice",
+    "baseId": "kiraoko",
+    "name": "キラオコ",
+    "look": "cute",
+    "hp": 33,
+    "attack": 9,
+    "exp": 112,
+    "weakness": "rika",
+    "favorite": "eigo",
+    "skill": "expUp",
+    "hpType": "frail",
+    "attackStyle": "light",
+    "art": {
+      "emoji": "👑",
+      "image": "kiraoko"
+    },
+    "description": "{小|ちい}さな {冠|かんむり}を かぶった {白|しろ}い オコジョ。{黒|くろ}い しっぽの {先|さき}で {雪|ゆき}に {絵|え}を {描|か}く。"
+  },
+  {
+    "id": "training1-ice",
+    "baseId": "training1",
+    "name": "タマゴン",
+    "look": "cute",
+    "hp": 44,
+    "attack": 9,
+    "exp": 70,
+    "weakness": "tabemono",
+    "favorite": "nazonazo",
+    "skill": "double",
+    "hpType": "frail",
+    "attackStyle": "strike",
+    "art": {
+      "emoji": "🐣",
+      "image": "training1"
+    },
+    "description": "{金|きん}の {卵|たまご}の {殻|から}が お{気|き}に{入|い}り。かぶったまま {走|はし}るので、よく {転|ころ}ぶ。"
+  },
+  {
+    "id": "training2-ice",
+    "baseId": "training2",
+    "name": "ヒナゴン",
+    "look": "mid",
+    "hp": 55,
+    "attack": 9,
+    "exp": 105,
+    "weakness": "sports",
+    "favorite": "norimono",
+    "skill": "double",
+    "hpType": "normal",
+    "attackStyle": "wind",
+    "art": {
+      "emoji": "🐥",
+      "image": "training2"
+    },
+    "description": "{首|くび}に {下|さ}げた {殻|から}は、{小|ちい}さい ころの {思|おも}い{出|で}。{毎朝|まいあさ} {飛|と}ぶ {練習|れんしゅう}を する。"
+  },
+  {
+    "id": "training3-ice",
+    "baseId": "training3",
+    "name": "キンオウ",
+    "look": "cool",
+    "hp": 69,
+    "attack": 10,
+    "exp": 140,
+    "weakness": "chiri",
+    "favorite": "rekishi",
+    "skill": "double",
+    "hpType": "sturdy",
+    "attackStyle": "light",
+    "art": {
+      "emoji": "🦅",
+      "image": "training3"
+    },
+    "description": "{翼|つばさ}を {広|ひろ}げると、{辺|あた}りが {金色|きんいろ}に {輝|かがや}く。{胸|むね}の メダルは {卵|たまご}の {殻|から}で できている。"
+  },
+  {
+    "id": "yamineko-darkforest",
+    "baseId": "yamineko",
+    "name": "ヤミネコ",
+    "look": "mid",
+    "hp": 23,
+    "attack": 10,
+    "exp": 33,
+    "weakness": "rika",
+    "favorite": "nazonazo",
+    "skill": "favoriteCall",
+    "hpType": "frail",
+    "attackStyle": "light",
+    "art": {
+      "emoji": "🐈",
+      "image": "yamineko"
+    },
+    "description": "ランタンを くわえた {黒|くろ}ネコ。{夜道|よみち}で {自分|じぶん}の {影|かげ}と {追|お}いかけっこを する。"
+  },
+  {
+    "id": "kuromimi-darkforest",
+    "baseId": "kuromimi",
+    "name": "クロミミ",
+    "look": "mid",
+    "hp": 26,
+    "attack": 10,
+    "exp": 34,
+    "weakness": "sports",
+    "favorite": "kotoba",
+    "skill": "starUp",
+    "hpType": "frail",
+    "attackStyle": "leaf",
+    "art": {
+      "emoji": "🐇",
+      "image": "kuromimi"
+    },
+    "description": "{光|ひか}る キノコの {間|あいだ}で {耳|みみ}を {澄|す}ます {黒|くろ}ウサギ。{寝|ね}ていても {片耳|かたみみ}は ぴんと {立|た}つ。"
+  },
+  {
+    "id": "kitsunebi-darkforest",
+    "baseId": "kitsunebi",
+    "name": "キツネビ",
+    "look": "cool",
+    "hp": 28,
+    "attack": 11,
+    "exp": 35,
+    "weakness": "rekishi",
+    "favorite": "rika",
+    "skill": "steadyDouble",
+    "hpType": "normal",
+    "attackStyle": "fire",
+    "art": {
+      "emoji": "🦊",
+      "image": "kitsunebi"
+    },
+    "description": "{青|あお}い {火|ひ}を {連|つ}れた キツネ。{火|ひ}は ひんやり、しっぽは ぽかぽか。"
+  },
+  {
+    "id": "yorume-darkforest",
+    "baseId": "yorume",
+    "name": "ヨルメ",
+    "look": "cool",
+    "hp": 29,
+    "attack": 11,
+    "exp": 36,
+    "weakness": "kotoba",
+    "favorite": "chiri",
+    "skill": "quickRead",
+    "hpType": "frail",
+    "attackStyle": "light",
+    "art": {
+      "emoji": "🐒",
+      "image": "yorume"
+    },
+    "description": "{大|おお}きな {目|め}の メガネザル。{枝|えだ}に しがみついて、{夜|よる}の {森|もり}を {見渡|みわた}している。"
+  },
+  {
+    "id": "kagebishin-darkforest",
+    "baseId": "kagebishin",
+    "name": "カゲビシン",
+    "look": "cool",
+    "hp": 30,
+    "attack": 12,
+    "exp": 36,
+    "weakness": "eigo",
+    "favorite": "tabemono",
+    "skill": "chain",
+    "hpType": "normal",
+    "attackStyle": "slash",
+    "art": {
+      "emoji": "🐾",
+      "image": "kagebishin"
+    },
+    "description": "{影|かげ}に {紛|まぎ}れる ハクビシン。こっそり {近|ちか}づいても {白|しろ}い {鼻筋|はなすじ}が {目立|めだ}ってしまう。"
+  },
+  {
+    "id": "kinoshishi-darkforest",
+    "baseId": "kinoshishi",
+    "name": "キノシシ",
+    "look": "cool",
+    "hp": 32,
+    "attack": 12,
+    "exp": 38,
+    "weakness": "ikimono",
+    "favorite": "sansu",
+    "skill": "cover",
+    "hpType": "sturdy",
+    "attackStyle": "strike",
+    "art": {
+      "emoji": "🐗",
+      "image": "kinoshishi"
+    },
+    "description": "{背中|せなか}に キノコが {生|は}えた イノシシ。{暗|くら}い {道|みち}では {隣|となり}を {歩|ある}いて {照|て}らしてくれる。"
+  },
+  {
+    "id": "yamikiba-darkforest",
+    "baseId": "yamikiba",
+    "name": "ヤミキバ",
+    "look": "cool",
+    "hp": 34,
+    "attack": 12,
+    "exp": 39,
+    "weakness": "nazonazo",
+    "favorite": "sports",
+    "skill": "double",
+    "hpType": "normal",
+    "attackStyle": "wind",
+    "art": {
+      "emoji": "🐺",
+      "image": "yamikiba"
+    },
+    "description": "{岩|いわ}の {上|うえ}で {風|かぜ}を {嗅|か}ぐ {黒|くろ}い オオカミ。{一声|ひとこえ}で {遠|とお}くの {仲間|なかま}を {呼|よ}ぶ。"
+  },
+  {
+    "id": "kagehyou-darkforest",
+    "baseId": "kagehyou",
+    "name": "カゲヒョウ",
+    "look": "cool",
+    "hp": 36,
+    "attack": 12,
+    "exp": 40,
+    "weakness": "sansu",
+    "favorite": "eigo",
+    "skill": "revive",
+    "hpType": "normal",
+    "attackStyle": "slash",
+    "art": {
+      "emoji": "🐆",
+      "image": "kagehyou"
+    },
+    "description": "{金色|きんいろ}の {目|め}が {光|ひか}る {黒|くろ}ヒョウ。{落|お}ち{葉|ば}の {上|うえ}を {音|おと}も なく {歩|ある}く。"
+  },
+  {
+    "id": "kokejika-darkforest",
+    "baseId": "kokejika",
+    "name": "コケジカ",
+    "look": "cool",
+    "hp": 47,
+    "attack": 20,
+    "exp": 46,
+    "weakness": "geijutsu",
+    "favorite": "rekishi",
+    "skill": "guardCircle",
+    "hpType": "sturdy",
+    "attackStyle": "leaf",
+    "art": {
+      "emoji": "🦌",
+      "image": "kokejika"
+    },
+    "charge": true,
+    "description": "{角|つの}に {苔|こけ}が {生|は}えた {大|おお}きな シカ。{千年|せんねん}の {間|あいだ}、{毎年|まいとし} そこで {花|はな}を {咲|さ}かせてきた。"
+  },
+  {
+    "id": "shizumori-darkforest",
+    "baseId": "shizumori",
+    "name": "モリホウ",
+    "look": "cool",
+    "hp": 435,
+    "attack": 17,
+    "exp": 330,
+    "weakness": "tabemono",
+    "favorite": "geijutsu",
+    "skill": "shadowHide",
+    "hpType": "sturdy",
+    "attackStyle": "leaf",
+    "art": {
+      "emoji": "🦉",
+      "image": "shizumori"
+    },
+    "sweep": true,
+    "charge": true,
+    "description": "{闇|やみ}の {森|もり}の ぬし。{翼|つばさ}に {灯|あか}りを ともして、{大樹|たいじゅ}の {中|なか}で {返事|へんじ}を {待|ま}っている。"
+  },
+  {
+    "id": "hikarimonga-darkforest",
+    "baseId": "hikarimonga",
+    "name": "ヒカリモンガ",
+    "look": "cute",
+    "hp": 35,
+    "attack": 10,
+    "exp": 120,
+    "weakness": "norimono",
+    "favorite": "ikimono",
+    "skill": "shards",
+    "hpType": "frail",
+    "attackStyle": "light",
+    "art": {
+      "emoji": "🐿",
+      "image": "hikarimonga"
+    },
+    "description": "{白|しろ}く {光|ひか}る モモンガ。{枝|えだ}から {枝|えだ}へ {飛|と}び{移|うつ}ると、{足元|あしもと}の {花|はな}まで {明|あか}るくなる。"
+  },
+  {
+    "id": "training1-darkforest",
+    "baseId": "training1",
+    "name": "タマゴン",
+    "look": "cute",
+    "hp": 47,
+    "attack": 10,
+    "exp": 76,
+    "weakness": "tabemono",
+    "favorite": "nazonazo",
+    "skill": "double",
+    "hpType": "frail",
+    "attackStyle": "strike",
+    "art": {
+      "emoji": "🐣",
+      "image": "training1"
+    },
+    "description": "{金|きん}の {卵|たまご}の {殻|から}が お{気|き}に{入|い}り。かぶったまま {走|はし}るので、よく {転|ころ}ぶ。"
+  },
+  {
+    "id": "training2-darkforest",
+    "baseId": "training2",
+    "name": "ヒナゴン",
+    "look": "mid",
+    "hp": 59,
+    "attack": 10,
+    "exp": 114,
+    "weakness": "sports",
+    "favorite": "norimono",
+    "skill": "double",
+    "hpType": "normal",
+    "attackStyle": "wind",
+    "art": {
+      "emoji": "🐥",
+      "image": "training2"
+    },
+    "description": "{首|くび}に {下|さ}げた {殻|から}は、{小|ちい}さい ころの {思|おも}い{出|で}。{毎朝|まいあさ} {飛|と}ぶ {練習|れんしゅう}を する。"
+  },
+  {
+    "id": "training3-darkforest",
+    "baseId": "training3",
+    "name": "キンオウ",
+    "look": "cool",
+    "hp": 74,
+    "attack": 11,
+    "exp": 152,
+    "weakness": "chiri",
+    "favorite": "rekishi",
+    "skill": "double",
+    "hpType": "sturdy",
+    "attackStyle": "light",
+    "art": {
+      "emoji": "🦅",
+      "image": "training3"
+    },
+    "description": "{翼|つばさ}を {広|ひろ}げると、{辺|あた}りが {金色|きんいろ}に {輝|かがや}く。{胸|むね}の メダルは {卵|たまご}の {殻|から}で できている。"
+  },
+  {
+    "id": "rappagaeru-castle",
+    "baseId": "rappagaeru",
+    "name": "ラッパガエル",
+    "look": "mid",
+    "hp": 24,
+    "attack": 11,
+    "exp": 36,
+    "weakness": "geijutsu",
+    "favorite": "tabemono",
+    "skill": "favoriteCall",
+    "hpType": "normal",
+    "attackStyle": "wind",
+    "art": {
+      "emoji": "🐸",
+      "image": "rappagaeru"
+    },
+    "description": "{金色|きんいろ}の ラッパを {吹|ふ}く カエル。{朝|あさ}の {合図|あいず}は {塔|とう}の てっぺんまで {届|とど}く。"
+  },
+  {
+    "id": "hihiban-castle",
+    "baseId": "hihiban",
+    "name": "ヒヒバン",
+    "look": "mid",
+    "hp": 28,
+    "attack": 11,
+    "exp": 37,
+    "weakness": "kotoba",
+    "favorite": "rekishi",
+    "skill": "cover",
+    "hpType": "sturdy",
+    "attackStyle": "strike",
+    "art": {
+      "emoji": "🐒",
+      "image": "hihiban"
+    },
+    "description": "{大門|おおもん}を {守|まも}る ヒヒ。{腰|こし}の かぎは、どれも {違|ちが}う {時代|じだい}の {扉|とびら}を {開|あ}ける。"
+  },
+  {
+    "id": "gagoyagi-castle",
+    "baseId": "gagoyagi",
+    "name": "ガーゴヤギ",
+    "look": "cool",
+    "hp": 30,
+    "attack": 12,
+    "exp": 38,
+    "weakness": "rekishi",
+    "favorite": "geijutsu",
+    "skill": "quickRead",
+    "hpType": "frail",
+    "attackStyle": "wind",
+    "art": {
+      "emoji": "🐐",
+      "image": "gagoyagi"
+    },
+    "description": "{石|いし}の {翼|つばさ}を {持|も}つ ヤギ。{屋根|やね}の {上|うえ}から、{城|しろ}の {飾|かざ}りを {見回|みまわ}る。"
+  },
+  {
+    "id": "hatanoshishi-castle",
+    "baseId": "hatanoshishi",
+    "name": "ハタノシシ",
+    "look": "cool",
+    "hp": 31,
+    "attack": 12,
+    "exp": 39,
+    "weakness": "tabemono",
+    "favorite": "sports",
+    "skill": "double",
+    "hpType": "sturdy",
+    "attackStyle": "strike",
+    "art": {
+      "emoji": "🐗",
+      "image": "hatanoshishi"
+    },
+    "description": "{城|しろ}の {旗|はた}を {運|はこ}ぶ イノシシ。{向|む}かい{風|かぜ}の {日|ひ}ほど {張|は}り{切|き}って {走|はし}る。"
+  },
+  {
+    "id": "mantowashi-castle",
+    "baseId": "mantowashi",
+    "name": "マントワシ",
+    "look": "cool",
+    "hp": 32,
+    "attack": 13,
+    "exp": 39,
+    "weakness": "chiri",
+    "favorite": "eigo",
+    "skill": "steadyDouble",
+    "hpType": "normal",
+    "attackStyle": "slash",
+    "art": {
+      "emoji": "🦅",
+      "image": "mantowashi"
+    },
+    "description": "{青|あお}い マントを なびかせる ワシの {騎士|きし}。{遠|とお}い {国|くに}の {言葉|ことば}で あいさつする。"
+  },
+  {
+    "id": "urokohei-castle",
+    "baseId": "urokohei",
+    "name": "ウロコヘイ",
+    "look": "cool",
+    "hp": 34,
+    "attack": 13,
+    "exp": 41,
+    "weakness": "sansu",
+    "favorite": "nazonazo",
+    "skill": "chain",
+    "hpType": "normal",
+    "attackStyle": "slash",
+    "art": {
+      "emoji": "🛡️",
+      "image": "urokohei"
+    },
+    "description": "{大|おお}きな うろこに {包|つつ}まれた センザンコウ。なぞなぞを {考|かんが}える ときは {丸|まる}くなる。"
+  },
+  {
+    "id": "tatesai-castle",
+    "baseId": "tatesai",
+    "name": "タテサイ",
+    "look": "cool",
+    "hp": 36,
+    "attack": 13,
+    "exp": 42,
+    "weakness": "sports",
+    "favorite": "rika",
+    "skill": "endure",
+    "hpType": "sturdy",
+    "attackStyle": "strike",
+    "art": {
+      "emoji": "🦏",
+      "image": "tatesai"
+    },
+    "description": "{歯車|はぐるま}の ついた {大|おお}きな {盾|たて}を {持|も}つ サイ。{盾|たて}の {手入|てい}れは {自分|じぶん}で する。"
+  },
+  {
+    "id": "kanmurijishi-castle",
+    "baseId": "kanmurijishi",
+    "name": "カンムリジシ",
+    "look": "cool",
+    "hp": 38,
+    "attack": 13,
+    "exp": 43,
+    "weakness": "eigo",
+    "favorite": "kotoba",
+    "skill": "guardCircle",
+    "hpType": "normal",
+    "attackStyle": "slash",
+    "art": {
+      "emoji": "🦁",
+      "image": "kanmurijishi"
+    },
+    "description": "{王冠|おうかん}を かぶった ライオンの {騎士|きし}。{名乗|なの}りが とても {長|なが}いので {朝|あさ}は {早起|はやお}き。"
+  },
+  {
+    "id": "shirozou-castle",
+    "baseId": "shirozou",
+    "name": "シロゾウ",
+    "look": "cool",
+    "hp": 50,
+    "attack": 21,
+    "exp": 49,
+    "weakness": "rika",
+    "favorite": "chiri",
+    "skill": "revive",
+    "hpType": "sturdy",
+    "attackStyle": "strike",
+    "art": {
+      "emoji": "🐘",
+      "image": "shirozou"
+    },
+    "charge": true,
+    "description": "{城|しろ}の {職人|しょくにん}が {作|つく}った {石|いし}と {鉄|てつ}の ゾウ。{歩|ある}いた {道|みち}は {忘|わす}れない。"
+  },
+  {
+    "id": "maou-castle",
+    "baseId": "maou",
+    "name": "{魔王|まおう}",
+    "look": "cool",
+    "hp": 470,
+    "attack": 17,
+    "exp": 354,
+    "weakness": "ikimono",
+    "favorite": "nazonazo",
+    "skill": "honki",
+    "hpType": "sturdy",
+    "attackStyle": "light",
+    "art": {
+      "emoji": "🐉",
+      "image": "maou"
+    },
+    "sweep": true,
+    "charge": true,
+    "description": "{山|やま}の てっぺんに すむ {竜|りゅう}。{知恵比|ちえくら}べが {大好|だいす}きで、{友達|ともだち}との {約束|やくそく}を {大切|たいせつ}に する。"
+  },
+  {
+    "id": "kinyuni-castle",
+    "baseId": "kinyuni",
+    "name": "キンユニ",
+    "look": "cute",
+    "hp": 37,
+    "attack": 11,
+    "exp": 128,
+    "weakness": "nazonazo",
+    "favorite": "sansu",
+    "skill": "expUp",
+    "hpType": "frail",
+    "attackStyle": "light",
+    "art": {
+      "emoji": "🦄",
+      "image": "kinyuni"
+    },
+    "description": "{金色|きんいろ}の たてがみの ユニコーンの {子|こ}。{首|くび}の {鈴|すず}を {鳴|な}らして {数|かず}を {数|かぞ}える。"
+  },
+  {
+    "id": "training1-castle",
+    "baseId": "training1",
+    "name": "タマゴン",
+    "look": "cute",
+    "hp": 50,
+    "attack": 11,
+    "exp": 82,
+    "weakness": "tabemono",
+    "favorite": "nazonazo",
+    "skill": "double",
+    "hpType": "frail",
+    "attackStyle": "strike",
+    "art": {
+      "emoji": "🐣",
+      "image": "training1"
+    },
+    "description": "{金|きん}の {卵|たまご}の {殻|から}が お{気|き}に{入|い}り。かぶったまま {走|はし}るので、よく {転|ころ}ぶ。"
+  },
+  {
+    "id": "training2-castle",
+    "baseId": "training2",
+    "name": "ヒナゴン",
+    "look": "mid",
+    "hp": 63,
+    "attack": 11,
+    "exp": 123,
+    "weakness": "sports",
+    "favorite": "norimono",
+    "skill": "double",
+    "hpType": "normal",
+    "attackStyle": "wind",
+    "art": {
+      "emoji": "🐥",
+      "image": "training2"
+    },
+    "description": "{首|くび}に {下|さ}げた {殻|から}は、{小|ちい}さい ころの {思|おも}い{出|で}。{毎朝|まいあさ} {飛|と}ぶ {練習|れんしゅう}を する。"
+  },
+  {
+    "id": "training3-castle",
+    "baseId": "training3",
+    "name": "キンオウ",
+    "look": "cool",
+    "hp": 79,
+    "attack": 12,
+    "exp": 164,
+    "weakness": "chiri",
+    "favorite": "rekishi",
+    "skill": "double",
+    "hpType": "sturdy",
+    "attackStyle": "light",
+    "art": {
+      "emoji": "🦅",
+      "image": "training3"
+    },
+    "description": "{翼|つばさ}を {広|ひろ}げると、{辺|あた}りが {金色|きんいろ}に {輝|かがや}く。{胸|むね}の メダルは {卵|たまご}の {殻|から}で できている。"
   }
 ]

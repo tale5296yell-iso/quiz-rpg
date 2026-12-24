@@ -23,9 +23,13 @@ export function usedSupport(battle: BattleState, group: 'ally' | 'spell', ctx: G
   )
 }
 
+export function canAdvance(skill: CompanionSkillId | undefined) {
+  return skill !== 'tailwind' && !supportGroup(skill)
+}
+
 function cutTargets(run: RunState, ctx: GameContext) {
   return activeMembers(run.members).filter(
-    (m) => m.cooldown > 0 && !supportGroup(ctx.index.monsterById.get(m.id)?.skill),
+    (m) => m.cooldown > 0 && canAdvance(ctx.index.monsterById.get(m.id)?.skill),
   )
 }
 

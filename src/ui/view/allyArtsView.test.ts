@@ -51,7 +51,7 @@ describe('仲間の新しい技と画面表示', () => {
         }
       }
     }
-    expect(names.size).toBe(42)
+    expect(names.size).toBe(46)
     expect([...new Set(errors)]).toEqual([])
   })
   it.each([

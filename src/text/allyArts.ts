@@ -1,6 +1,6 @@
 // 仲間の技は同じ型でも仲間ごとに名前・回数・対象が違う。旧ステージは元の段別表示を維持する。
 import type { AllyArt, Balance } from '../game/balance.ts'
-import type { CompanionInfo } from '../game/party.ts'
+import { type CompanionInfo, tierValue } from '../game/party.ts'
 import { say, t } from './entry.ts'
 import { companionSkillName, companionSkillNote } from './names.ts'
 
@@ -14,6 +14,10 @@ const NAMES: Readonly<Record<AllyArt['n'], string>> = {
   何度でも: '{何度|なんど}でも',
   本気: '{本気|ほんき}',
   波の壁: '{波|なみ}の{壁|かべ}',
+  守りの輪: '{守|まも}りの{輪|わ}',
+  追い風: '{追|お}い{風|かぜ}',
+  氷の心: '{氷|こおり}の{心|こころ}',
+  闇隠れ: '{闇隠|やみがく}れ',
   びっくり箱: 'びっくり{箱|ばこ}',
   知恵の教え: '{知恵|ちえ}の{教|おし}え',
   実りの歌: '{実|みの}りの{歌|うた}',
@@ -64,6 +68,14 @@ function effect(art: AllyArt, info: CompanionInfo, balance: Balance): string {
   const exp = Number(info.expRate.toFixed(2))
   const ends = turns > 1 ? '。{間違|まちが}えると そこで {終|お}わる' : ''
   switch (n) {
+    case '守りの輪':
+      return `{次|つぎ}の ${turns}{回|かい}の {攻撃|こうげき}で 1{匹|ぴき}への ダメージを みんなで {分|わ}ける。{全体攻撃|ぜんたいこうげき}は そのまま`
+    case '追い風':
+      return `${turns}{問|もん}の {間|あいだ} {正解|せいかい}するたび {仲間|なかま}の スキルが さらに 1{回分|かいぶん} たまる。{仲間|なかま}の スキルを {早|はや}める {子|こ}は のぞく`
+    case '氷の心':
+      return `${turns}{回|かい}まで {間違|まちが}えても {敵|てき}の {番|ばん}に ならない。ためも {残|のこ}る`
+    case '闇隠れ':
+      return `{敵|てき}の {番|ばん}を ${turns}{回|かい} とばす。{敵|てき}が ためた {力|ちから}は {残|のこ}る`
     case 'びっくり箱':
       return `${next}は ダメージ${skills.double.power}{倍|ばい}か ★＋${skills.starUp.power}（★5まで）${ends}。いその スキルも ${amt}{問分|もんぶん} {早|はや}める`
     case '2倍':
@@ -87,7 +99,7 @@ function effect(art: AllyArt, info: CompanionInfo, balance: Balance): string {
     case '星の守り':
       return `{次|つぎ}の {問題|もんだい}に {正解|せいかい}すると ★1つ{分|ぶん} {強|つよ}く {攻撃|こうげき}する（★5まで）。{間違|まちが}えると {直後|ちょくご}に {受|う}ける ダメージが ${amt}％ {減|へ}る`
     case '連携':
-      return `{次|つぎ}の {問題|もんだい}に {正解|せいかい}すると、その ジャンルが {得意|とくい}な {仲間|なかま} 1{匹|ぴき}につき みんなの {力|ちから}＋1${extra ? '。1{匹|ぴき}でも いれば さらに＋1' : ''}`
+      return `{次|つぎ}の {問題|もんだい}に {正解|せいかい}すると、その ジャンルが {得意|とくい}な {仲間|なかま} 1{匹|ぴき}につき みんなの {力|ちから}＋1${extra ? `。1{匹|ぴき}でも いれば さらに＋${extra}` : ''}`
     case '引き比べ':
       return `{次|つぎ}に {仲間|なかま}の {得意|とくい}ジャンルを {選|えら}んで {正解|せいかい}すると、{得意|とくい}の {種類|しゅるい}だけ みんなの {力|ちから}が {増|ふ}える（＋${amt}まで）`
     case '先駆け':
@@ -126,9 +138,11 @@ function effect(art: AllyArt, info: CompanionInfo, balance: Balance): string {
     case '雪の砦':
       return `{次|つぎ}の {攻撃|こうげき}で 1{匹|ぴき}だけが {狙|ねら}われ、{気絶|きぜつ}しそうに なると、その {仲間|なかま}の HPが {最大|さいだい}HPの ${Math.round(rules.fortRate * 100)}％に なる`
     case '踏ん張り':
+      if (info.tier >= 5)
+        return '{次|つぎ}の {攻撃|こうげき}で {気絶|きぜつ}しそうな {仲間|なかま}は HPが 2 {残|のこ}る。HPが 1なら 1の まま'
       return '{次|つぎ}の {敵|てき}の {攻撃|こうげき}で {気絶|きぜつ}しそうな {仲間|なかま}は、みんな HPが 1 {残|のこ}る。{全体攻撃|ぜんたいこうげき}にも {効|き}く'
     case '起こす':
-      return `{気絶|きぜつ}した {仲間|なかま}の うち、{最大|さいだい}HPが {一番|いちばん} {高|たか}い 1{匹|ぴき}を HP${evolved ? '{満|まん}タン' : '{半分|はんぶん}'}で {起|お}こす`
+      return `{気絶|きぜつ}した {仲間|なかま}の うち、{最大|さいだい}HPが {一番|いちばん} {高|たか}い 1{匹|ぴき}を HP${tierValue(skills.revive, info.tier).healRate === 1 ? '{満|まん}タン' : '{半分|はんぶん}'}で {起|お}こす`
     case '囲炉裏端':
       return '{気絶|きぜつ}した {仲間|なかま}を みんな {起|お}こし、HPを {半分|はんぶん}まで {回復|かいふく}する'
     case '得意呼び':
@@ -166,6 +180,7 @@ export function skillRuleOf(info: CompanionInfo, balance: Balance): string | nul
           `1ステージ 1{回|かい}の {技|わざ}は {除|のぞ}く。{守|まも}りの{盾|たて}・{癒|いや}し・スープは それぞれ {次|つぎ}に {使|つか}うまで {合計|ごうけい}${balance.allyRules.cutLimit}{問分|もんぶん} {早|はや}められる`,
         ),
       )
+    case '追い風':
     case 'もう一押し':
     case '知恵の教え':
     case '応援':

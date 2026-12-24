@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs'
-import { resolve } from 'node:path'
+import { matchesGlob, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import {
   MAX_AREA_BACKDROP_BYTES,
@@ -42,6 +42,7 @@ import {
   deferredMonsterArea,
   isPrecacheExempt,
   MAX_PWA_ICON_BYTES,
+  PWA_PRECACHE_GLOBS,
 } from './lib/pwa-files.ts'
 
 const NOINDEX = '<meta name="robots" content="noindex, nofollow" />'
@@ -299,6 +300,16 @@ describe('PWA（M18 の D9）', () => {
 
   it('Service Worker の一覧を読む', () => {
     expect(precacheUrls(sw(['index.html', 'assets/a.js']))).toEqual(['index.html', 'assets/a.js'])
+  })
+
+  it('物語の効果音も先に保存し、オフラインで再生できるようにする', () => {
+    const sound = 'assets/click-BbQgPSfF.mp3'
+    expect(PWA_PRECACHE_GLOBS.some((glob) => matchesGlob(sound, glob))).toBe(true)
+    expect(isPrecacheExempt(sound)).toBe(false)
+    const files = [...allFiles, sound]
+    expect(
+      checkPwa({ swContent: sw(served), hasManifest: true, allFiles: files }).errors.join('\n'),
+    ).toContain(sound)
   })
 
   it('配るファイルがすべて先に保存され、manifest とアイコンがあれば、エラーなし', () => {

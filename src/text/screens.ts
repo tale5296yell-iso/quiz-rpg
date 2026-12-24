@@ -1,6 +1,6 @@
 // 画面ごとの文言（design.md 6.1、M3 の 2.4）。分かち書き。大人が漢字で書く語は漢字＋ふりがな（design.md 4.12）。
 
-import { t } from './entry.ts'
+import { type TextEntry, t } from './entry.ts'
 
 export const COMMON = {
   back: t('wide', '{戻|もど}る'),
@@ -69,6 +69,7 @@ export const MAP = {
   replay: t('half', 'もう{一度|いちど} {行|い}く'),
   continue: t('half', '{続|つづ}きから'),
   /** テーマの一言（M10 の D4 で B。エリアの theme のジャンルから作る）。ジャンルが2つでも1行に収まるように短く（M18 の後の実機の指摘。ヒントの T1 と同じ言い方） */
+  mixedWeaknesses: t('bubble', '{弱点|じゃくてん}は みんな ばらばらだよ'),
   theme: t('bubble', '<genre>に {弱|よわ}い {敵|てき}が {多|おお}いよ'),
   recordClears: t('label', 'クリア'),
   recordCombo: t('label', '{最大|さいだい} コンボ'),
@@ -194,12 +195,7 @@ export const STAGE = {
 } as const
 
 /** まだ作っていないエリアの名前（地図の入り口。art.json の spots の仮の ID。design.md 4.11 の案） */
-export const MAP_UPCOMING = {
-  skytemple: t('label', '{空|そら}の {神殿|しんでん}'),
-  ice: t('label', '{氷|こおり}の {城塞|じょうさい}'),
-  darkforest: t('label', '{闇|やみ}の {森|もり}'),
-  castle: t('label', '{魔王|まおう}の {城|しろ}'),
-} as const
+export const MAP_UPCOMING: Readonly<Record<string, TextEntry>> = {}
 
 /** ステータスの画面（M10 の C7） */
 export const STATUS = {

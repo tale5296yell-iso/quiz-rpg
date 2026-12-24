@@ -22,6 +22,8 @@ export type StoryScene =
       readonly areaId: string
       readonly first: boolean
       readonly cleared?: boolean
+      /** 初戦の前に手紙を読んで中断した。再開は手紙を閉じたところから */
+      readonly afterLetter?: true
     }
   /** E ぬしに勝った直後（ぬしの部屋で、本人が「まいった！」から技の話まで。はじめてのクリアだけ。この後にクリアの画面） */
   | { readonly kind: 'won'; readonly areaId: string }
@@ -202,7 +204,11 @@ export function roadAfter(
   has: HasScene,
   talkerOf: TalkerOf,
 ): StoryScene | null {
+  // 城では「勝負してください」と言ってから番人との知恵比べに入る。
+  const target = startTarget(save, bodies)
+  if (target?.areaId === 'castle') return roadScene(save, target, ctx, has)
   const { run } = save
+  if (run?.areaId === 'castle') return null
   const index = run === null ? null : stageNumber(run)
   if (run === null || run.battle === null || index === null || run.battle.isBoss) return null
   if (!bodies.every((b) => b.type === 'next')) return null
@@ -257,14 +263,17 @@ function battleSceneOf(save: Save, areaId: string): StoryScene | null {
     if (event.isBoss) {
       const first: StoryScene = { kind: 'boss', areaId, first: true }
       const cleared = save.progress.clearedAreaIds.includes(areaId)
-      return seen(save, first) || cleared ? { ...first, first: false, cleared } : first
+      if (seen(save, first) || cleared) return { ...first, first: false, cleared }
+      return areaId === 'skytemple' && save.tutorial.seenTips.includes(letterTip(areaId))
+        ? { ...first, afterLetter: true }
+        : first
     }
   }
   return null
 }
 
 /**
- * 受け取った手紙（章の順）。渡される前の手紙は並べない。渡されるのは章の終わりで、見終えたときに letterTip が付く。
+ * 受け取った手紙（章の順）。渡される前の手紙は並べない。13章は初戦前の手紙を閉じた時、他は章の終わりに letterTip が付く。
  * 物語を入れる前に勝っていたエリア（ぬしの前を見ていない）は、章の終わりが出ないので、はじめから並べる
  */
 export function receivedLetters(

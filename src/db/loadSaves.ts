@@ -5,6 +5,7 @@ import type { Save } from '../data/saveSchema.ts'
 import type { GameContext } from '../game/context.ts'
 import { byCreatedAt } from '../game/save.ts'
 import { decodeSave, rawSaveId } from './decode.ts'
+import { type MigrateOptions, versionOf } from './migrate.ts'
 import { createMemoryStore, type SaveStore } from './saveStore.ts'
 
 export type LoadedSaves = {
@@ -28,7 +29,11 @@ async function removed(store: SaveStore, id: string): Promise<boolean> {
   }
 }
 
-export async function loadSaves(store: SaveStore, ctx: GameContext): Promise<LoadedSaves> {
+export async function loadSaves(
+  store: SaveStore,
+  ctx: GameContext,
+  options: MigrateOptions = {},
+): Promise<LoadedSaves> {
   let rows: unknown[]
   let usable = store
   try {
@@ -46,7 +51,7 @@ export async function loadSaves(store: SaveStore, ctx: GameContext): Promise<Loa
     const id = rawSaveId(raw)
     let result: ReturnType<typeof decodeSave>
     try {
-      result = decodeSave(raw, ctx)
+      result = decodeSave(raw, ctx, options)
     } catch {
       result = { ok: false, reason: 'invalid' }
     }
@@ -54,7 +59,14 @@ export async function loadSaves(store: SaveStore, ctx: GameContext): Promise<Loa
       if (id === null) continue
       // 移行のない古い版（v6 以前。M19 で移行しないと決めた）は、二度と読めないので消す（いその決定 2026-12-15。
       // 残すと「読めない データが あります」が消えなかった）。消せなかったときは、これまでどおり知らせる
-      if (result.reason === 'noMigration' && (await removed(usable, id))) continue
+      const version = versionOf(raw)
+      if (
+        result.reason === 'noMigration' &&
+        version !== null &&
+        version <= 6 &&
+        (await removed(usable, id))
+      )
+        continue
       skippedIds.push(id)
       continue
     }

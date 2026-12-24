@@ -16,9 +16,13 @@ export type StorySceneProps = {
   readonly scene: StoryScene
   /** 物語の一覧には、会話の下に重ねる戦闘画面がない */
   readonly gallery?: boolean
+  readonly sound?: boolean
+  readonly startAt?: number
   readonly ctx: GameContext
   readonly mode: DisplayMode
   readonly guard: StoryGuard
+  /** 初戦前の手紙を閉じた時点で読了を保存する */
+  readonly onLetterRead?: () => void
   /** その絵を見たか（途中でやめた続きから始める。渡さなければ最初から） */
   readonly seenArt?: (art: string) => boolean
   /** 物語の1枚絵が出た */
@@ -74,6 +78,7 @@ export type LetterBookProps = {
 
 /** 物語の部品と文（src/story/index.tsx が作る） */
 export type StoryUi = {
+  readonly castleStrike?: string
   /** プロローグの曲を先に作っておく（プレイヤーを作る画面で呼ぶ） */
   readonly prepare: () => void
   /** ぬしと初めて話す曲を先に作っておく（戦闘の間に呼ぶ） */

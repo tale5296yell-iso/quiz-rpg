@@ -6,6 +6,7 @@ import type { BattleState, GenreOption, RunState, Save } from '../data/saveSchem
 import { guardState } from './allyGuard.ts'
 import { supportGroup, supportPlan, usedSupport } from './allySupport.ts'
 import type { AllyArt } from './balance.ts'
+import { guardConflict, isTimedEffect } from './battleEffects.ts'
 
 export { pausesOnBoost } from './allySupport.ts'
 
@@ -48,6 +49,7 @@ export type SkillBlock =
   | 'enduring'
   /** いろりばた：気絶している子がいない（M24 の D2） */
   | 'noneFainted'
+  | 'conflict'
   | 'tutorial'
 
 export type SkillStatus =
@@ -78,6 +80,15 @@ export function skillStatus(save: Save, companionId: string, ctx: GameContext): 
   if (battle.skillUsers.includes(companionId)) return { usable: false, reason: 'used' }
   const inSelect = battle.phase === 'selectGenre'
   const inQuestion = battle.phase === 'question' && battle.current?.answered === null
+  if (guardConflict(save, battle, companionId, skill, ctx))
+    return { usable: false, reason: 'conflict' }
+  if (run.legacySkills && (isTimedEffect(skill) || skill === 'guardCircle'))
+    return { usable: false, reason: 'noEffect' }
+  if (isTimedEffect(skill)) {
+    if (!inSelect && !inQuestion) return { usable: false, reason: 'phase' }
+    if (battle[skill]) return { usable: false, reason: 'noEffect' }
+    return { usable: true }
+  }
   if (info.art) {
     const n = info.art.n
     if (
@@ -93,7 +104,10 @@ export function skillStatus(save: Save, companionId: string, ctx: GameContext): 
         : { usable: false, reason: 'noEffect' }
     }
     if (
-      (skill === 'cover' || skill === 'endure' || skill === 'waveWall') &&
+      (skill === 'cover' ||
+        skill === 'endure' ||
+        skill === 'waveWall' ||
+        skill === 'guardCircle') &&
       (inSelect || inQuestion)
     ) {
       const enemy = ctx.index.monsterById.get(battle.monsterId)
@@ -172,6 +186,7 @@ export function skillStatus(save: Save, companionId: string, ctx: GameContext): 
       return hasWaitingSpells(save, ctx.balance)
         ? { usable: true }
         : { usable: false, reason: 'noEffect' }
+    case 'guardCircle':
     case 'waveWall':
     case 'cover':
       if (!inSelect && !inQuestion) return { usable: false, reason: 'phase' }
@@ -200,7 +215,12 @@ export function skillStatus(save: Save, companionId: string, ctx: GameContext): 
  * クールタイムを戻す技（ちえのおしえ・おうえん・なおしや）。同じく戻す技を持つ子には効かない（docs/monster-roster.md 3章）。
  * なおしや は いそ の スキルを戻す技だが、ちえのおしえ・おうえん で回すと CT より速く回るので対象から外す（M26 の計画レビュー G1）
  */
-const RESET_SKILLS: readonly CompanionSkillId[] = ['resetAllies', 'cheer', 'resetSpells']
+const RESET_SKILLS: readonly CompanionSkillId[] = [
+  'resetAllies',
+  'cheer',
+  'resetSpells',
+  'tailwind',
+]
 
 /**
  * ちえのおしえ・おうえん で クールタイムを戻せる子（気絶していない、ほかの子。戻す技を持つ子には効かない）。

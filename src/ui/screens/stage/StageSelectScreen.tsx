@@ -60,7 +60,7 @@ export function StageSelectScreen(props: PlayProps) {
   const { state, save, ctx, dispatch, guard, fixedSeed, story } = props
   const mode = save.profile.display
   const area = state.stageAreaId === null ? undefined : ctx.index.areaById.get(state.stageAreaId)
-  const view = area === undefined ? null : stageSelectView(save, area)
+  const view = area === undefined ? null : stageSelectView(save, area, ctx)
   // 目安 Lv と並べる、今の顔ぶれの平均 Lv（M25 の D6）
   const partyLevel = partyLevelNow(save, ctx.balance)
   const [selected, setSelected] = useState<number | null>(null)

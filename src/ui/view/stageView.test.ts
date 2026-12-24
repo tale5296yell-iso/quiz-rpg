@@ -39,7 +39,7 @@ const ctx = fixtureContext('full')
 const forest = ctx.index.areaById.get('forest')
 if (forest === undefined) throw new Error('森がありません')
 
-const view = (save: Save) => stageSelectView(save, forest)
+const view = (save: Save) => stageSelectView(save, forest, ctx)
 
 describe('stageSelectView', () => {
   it('はじめて：ステージ1だけ選べて「つぎは ここ」。ほかは錠。最初はステージ1を選ぶ', () => {
@@ -79,6 +79,9 @@ describe('stageSelectView', () => {
 })
 
 describe('themeHint（M17 の D4）', () => {
+  it('テーマがないエリアでは相手ごとに弱点が違うと伝える', () => {
+    expect(themeHint([])).toContain('ばらばら')
+  })
   it('テーマが2つなら「・」でつなぎ、吹き出しの字数と行数に収まる（遺跡：歴史・地理）', () => {
     const hint = themeHint(['rekishi', 'chiri'])
     expect(hint).toContain('{歴史|れきし}・{地理|ちり}に')
@@ -242,9 +245,13 @@ describe('目安 Lv（M25 の D6）', () => {
       ...base,
       profile: { ...base.profile, difficulty },
     })
-    expect(stageSelectView(as('normal'), area).stages.map((s) => s.guide)).toEqual([null, 5, null])
-    expect(stageSelectView(as('relaxed'), area).stages[1]?.guide).toBe(3)
-    expect(stageSelectView(as('challenge'), area).stages[1]?.guide).toBe(7)
+    expect(stageSelectView(as('normal'), area, c).stages.map((s) => s.guide)).toEqual([
+      null,
+      5,
+      null,
+    ])
+    expect(stageSelectView(as('relaxed'), area, c).stages[1]?.guide).toBe(3)
+    expect(stageSelectView(as('challenge'), area, c).stages[1]?.guide).toBe(7)
   })
 
   it('今の 仲間 Lv は、今の顔ぶれの平均（切り捨て）。顔ぶれが空なら null', () => {

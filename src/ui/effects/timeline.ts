@@ -583,6 +583,8 @@ export function buildTimeline(
         } else if (event.spell === 'mitooshi') {
           // みとおし（M28 の D4）：敵の次の番（状態は変わらない）
           push('mitooshi', mitooshiMessage(event, nameOf), 'flash')
+          if (prevBattle?.iceHeart && event.intent !== 'none')
+            push('mitooshi', say(SKILL_BATTLE.icePrediction), 'flash')
         } else if (event.spell === 'erabiboshi') {
           // えらびぼし（M27 の D3）：替わった札は、再生の後の画面で見える
           push(

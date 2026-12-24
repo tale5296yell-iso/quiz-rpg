@@ -63,6 +63,7 @@ export function enemyIntent(
   save?: Save,
   ctx?: GameContext,
 ): EnemyIntent {
+  if (battle.shadowHide) return { kind: 'none' }
   const turn = battle.enemyTurns + 1
   if (isChargeTurn(monster, turn, battle.charging, balance)) return { kind: 'charge' }
   const active = activeMembers(run.members)
@@ -94,7 +95,7 @@ export function enemyIntent(
   return {
     ...common,
     covered: false,
-    targetIds: sweep ? ids : [at(ids, aimIndex(run, battle, ids))],
+    targetIds: sweep || guard?.guardCircle ? ids : [at(ids, aimIndex(run, battle, ids))],
     low,
     high,
   }

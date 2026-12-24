@@ -431,6 +431,41 @@ function reduce(state: AppState, action: AppAction): AppState {
       return marked === save ? state : replacePlayer(state, { ...marked, updatedAt: action.now })
     }
 
+    case 'castleHome': {
+      // 最終戦の報酬はすでに加算済み。読了と帰宅を一回の保存で確定する。
+      const save = currentSave(state)
+      const ctx = readyCtx(state)
+      if (
+        !save ||
+        !ctx ||
+        !save.progress.clearedAreaIds.includes('castle') ||
+        save.tutorial.seenTips.includes('story:castle:ending')
+      )
+        return state
+      if (
+        save.run &&
+        (save.run.areaId !== 'castle' ||
+          !save.run.battle?.isBoss ||
+          save.run.battle.phase !== 'won')
+      )
+        return state
+      const done = save.run ? step(save, { type: 'next', seq: save.eventSeq }, ctx) : save
+      if (done.run) return state
+      const read = ['story:castle:letter', 'story:castle:ending'].reduce(markTipSeen, done)
+      return {
+        ...replacePlayer(state, {
+          ...read,
+          updatedAt: action.now,
+          progress: { ...read.progress, lastAreaId: 'forest' },
+        }),
+        ...CLOSED,
+        route: 'map',
+        stageAreaId: null,
+        transition: null,
+        playedKey: null,
+        storySeenKey: null,
+      }
+    }
     case 'storySeen': {
       const save = currentSave(state)
       if (save === null) return state

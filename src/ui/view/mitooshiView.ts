@@ -16,6 +16,6 @@ export function mitooshiMessage(event: MitooshiEvent, nameOf: (id: string) => st
   const values = { low: event.low, high: event.high, strong }
   const first = event.targetIds[0] ?? ''
   if (event.covered) return say(SKILL_BATTLE.mitooshiCovered, { ...values, target: nameOf(first) })
-  if (event.sweep) return say(SKILL_BATTLE.mitooshiSweep, values)
+  if (event.sweep || event.targetIds.length > 1) return say(SKILL_BATTLE.mitooshiSweep, values)
   return say(SKILL_BATTLE.mitooshi, { ...values, target: nameOf(first) })
 }

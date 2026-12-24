@@ -23,6 +23,15 @@ export const SKILL_BATTLE = {
   guardChip: t('label', '{守|まも}り{中|ちゅう}'),
   strength: t('label', '{力|ちから} ＋<n>'),
   skilledUp: t('bubble', '<newSkill>が {強|つよ}く なった！'),
+  conflict: t('label', 'この {守|まも}りとは {一緒|いっしょ}に {使|つか}えない'),
+  tailwind: t('label', '{追|お}い{風|かぜ} <n>{問|もん}'),
+  iceHeart: t('label', '{氷|こおり}の{心|こころ} <n>{回|かい}'),
+  shadowHide: t('label', '{闇隠|やみがく}れ <n>{回|かい}'),
+  guardCircle: t('label', '{守|まも}りの{輪|わ} <n>{回|かい}'),
+  icePrediction: t(
+    'bubble',
+    '{間違|まちが}えたら {氷|こおり}の{心|こころ}で {敵|てき}の {番|ばん}を とばすよ',
+  ),
   waveWallChip: t('label', '{波|なみ}の{壁|かべ} <n>{回|かい}'),
   shionoaizu: t(
     'bubble',

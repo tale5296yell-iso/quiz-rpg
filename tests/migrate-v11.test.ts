@@ -1,4 +1,5 @@
 // 旧本番72面のプレイ中・勝利直後を、92面の本番と同じ読み込み口から復元する。
+
 import { describe, expect, it } from 'vitest'
 import { readRawContent } from '../scripts/lib/fs-content.ts'
 import { parseContent } from '../src/data/parseContent.ts'
@@ -9,6 +10,7 @@ import { at } from '../src/game/array.ts'
 import { BALANCE } from '../src/game/balance.ts'
 import { createGameContext } from '../src/game/context.ts'
 import { markTipSeen } from '../src/game/save.ts'
+import { beforeV13 } from './fixtures/beforeV13.ts'
 import { deepFreeze } from './fixtures/deepFreeze.ts'
 import {
   act,
@@ -29,12 +31,20 @@ if (!content) throw new Error('本番コンテンツを読み込めません')
 const ctx = createGameContext(content, BALANCE)
 const old = routeV11Context(ctx)
 
+function oldSave(save: Save) {
+  return {
+    ...save,
+    schemaVersion: 11,
+    run: save.run && { ...save.run, battle: beforeV13(save.run.battle) },
+  }
+}
+
 function restore(save: Save) {
-  const raw = deepFreeze({ ...save, schemaVersion: 11 })
+  const raw = deepFreeze(oldSave(save))
   const decoded = decodeSave(raw, ctx)
   if (!decoded.ok) throw new Error(decoded.reason)
   expect(decoded.repairs).toEqual([])
-  expect(decoded.save.schemaVersion).toBe(12)
+  expect(decoded.save.schemaVersion).toBe(13)
   // 一度移行したセーブを読み直しても、番号が二重にずれない。
   expect(decodeSave(decoded.save, ctx)).toEqual(decoded)
   return decoded.save
@@ -126,7 +136,7 @@ describe('72面の保存から92面へ', () => {
           const file = JSON.stringify({
             app: 'shitteru-quest',
             kind: 'save',
-            save: { ...save, schemaVersion: 11 },
+            save: oldSave(save),
           })
           expect(parseImportText(file, ctx)).toEqual({ ok: true, save: won, repairs: [] })
         }

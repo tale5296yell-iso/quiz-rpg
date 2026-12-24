@@ -2622,5 +2622,1120 @@
       "boss": "toyland-lair",
       "sheet": "sheet-toyland"
     }
+  },
+  {
+    "id": "skytemple",
+    "order": 13,
+    "name": "{空|そら}の{神殿|しんでん}",
+    "theme": [
+      "geijutsu",
+      "nazonazo",
+      "sports"
+    ],
+    "stages": [
+      {
+        "name": "{雲|くも}の{階段|かいだん}",
+        "zakoCount": 5,
+        "monsterIds": [
+          "soratsubame-skytemple",
+          "tsubasaneko-skytemple",
+          "haneuma-skytemple",
+          "guriffu-skytemple",
+          "hakucho-skytemple"
+        ],
+        "fields": [
+          "skytemple-field-1"
+        ],
+        "guide": {
+          "relaxed": 32,
+          "normal": 32,
+          "challenge": 32
+        },
+        "missions": [
+          {
+            "kind": "weakness",
+            "count": 1
+          },
+          {
+            "kind": "combo",
+            "combo": 4
+          },
+          {
+            "kind": "keepHp"
+          }
+        ]
+      },
+      {
+        "name": "{空|そら}のかけ{橋|はし}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "tsubasaneko-skytemple",
+          "guriffu-skytemple",
+          "soratsubame-skytemple",
+          "hakucho-skytemple"
+        ],
+        "fields": [
+          "skytemple-field-2"
+        ],
+        "guide": {
+          "relaxed": 32,
+          "normal": 32,
+          "challenge": 32
+        },
+        "missions": [
+          {
+            "kind": "variety",
+            "count": 4
+          },
+          {
+            "kind": "stars",
+            "stars": 2,
+            "count": 4
+          },
+          {
+            "kind": "skill",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "name": "{滝|たき}の{浮島|うきしま}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "haneuma-skytemple",
+          "tsubasaneko-skytemple",
+          "guriffu-skytemple",
+          "kondoru-skytemple"
+        ],
+        "fields": [
+          "skytemple-field-3"
+        ],
+        "guide": {
+          "relaxed": 32,
+          "normal": 32,
+          "challenge": 32
+        },
+        "missions": [
+          {
+            "kind": "combo",
+            "combo": 3
+          },
+          {
+            "kind": "weakness",
+            "count": 2
+          },
+          {
+            "kind": "skill",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "name": "{風鈴|ふうりん}の{回廊|かいろう}",
+        "zakoCount": 5,
+        "monsterIds": [
+          "guriffu-skytemple",
+          "haneuma-skytemple",
+          "hakucho-skytemple",
+          "kondoru-skytemple",
+          "gorotachi-skytemple"
+        ],
+        "fields": [
+          "skytemple-field-4"
+        ],
+        "guide": {
+          "relaxed": 32,
+          "normal": 32,
+          "challenge": 32
+        },
+        "missions": [
+          {
+            "kind": "combo",
+            "combo": 3
+          },
+          {
+            "kind": "weakness",
+            "count": 2
+          },
+          {
+            "kind": "quick",
+            "questions": 24
+          }
+        ]
+      },
+      {
+        "name": "{雲|くも}のテラス",
+        "zakoCount": 4,
+        "monsterIds": [
+          "kondoru-skytemple",
+          "guriffu-skytemple",
+          "hakucho-skytemple",
+          "gorotachi-skytemple"
+        ],
+        "fields": [
+          "skytemple-field-5"
+        ],
+        "guide": {
+          "relaxed": 32,
+          "normal": 32,
+          "challenge": 33
+        },
+        "missions": [
+          {
+            "kind": "keepHp"
+          },
+          {
+            "kind": "skill",
+            "count": 3
+          },
+          {
+            "kind": "variety",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "name": "{金|きん}の{羽|はね}の{坂|さか}",
+        "zakoCount": 5,
+        "monsterIds": [
+          "hakucho-skytemple",
+          "kondoru-skytemple",
+          "gorotachi-skytemple",
+          "kinwashi-skytemple",
+          "guriffu-skytemple"
+        ],
+        "fields": [
+          "skytemple-field-6"
+        ],
+        "guide": {
+          "relaxed": 32,
+          "normal": 32,
+          "challenge": 33
+        },
+        "missions": [
+          {
+            "kind": "weakness",
+            "count": 3
+          },
+          {
+            "kind": "variety",
+            "count": 4
+          },
+          {
+            "kind": "keepHp"
+          }
+        ]
+      },
+      {
+        "name": "{夕映|ゆうば}えの{神殿|しんでん}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "kumoryu-skytemple",
+          "gorotachi-skytemple",
+          "kondoru-skytemple",
+          "kinwashi-skytemple"
+        ],
+        "fields": [
+          "skytemple-field-7"
+        ],
+        "guide": {
+          "relaxed": 33,
+          "normal": 33,
+          "challenge": 33
+        },
+        "missions": [
+          {
+            "kind": "stars",
+            "stars": 3,
+            "count": 2
+          },
+          {
+            "kind": "quick",
+            "questions": 23
+          },
+          {
+            "kind": "combo",
+            "combo": 4
+          }
+        ]
+      },
+      {
+        "name": "{鐘|かね}へ{続|つづ}く{階段|かいだん}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "kondoru-skytemple",
+          "gorotachi-skytemple",
+          "kinwashi-skytemple",
+          "kumoryu-skytemple"
+        ],
+        "fields": [
+          "skytemple-field-8"
+        ],
+        "guide": {
+          "relaxed": 33,
+          "normal": 33,
+          "challenge": 33
+        },
+        "missions": [
+          {
+            "kind": "skill",
+            "count": 3
+          },
+          {
+            "kind": "weakness",
+            "count": 3
+          },
+          {
+            "kind": "combo",
+            "combo": 5
+          }
+        ]
+      }
+    ],
+    "bossId": "amatsubasa-skytemple",
+    "rareMonsterId": "tenshiro-skytemple",
+    "trainingMonsterIds": [
+      "training1-skytemple",
+      "training2-skytemple",
+      "training3-skytemple"
+    ],
+    "art": {
+      "boss": "skytemple-lair",
+      "sheet": "sheet-skytemple"
+    }
+  },
+  {
+    "id": "ice",
+    "order": 14,
+    "name": "{氷|こおり}の{城塞|じょうさい}",
+    "theme": [
+      "eigo",
+      "kotoba"
+    ],
+    "stages": [
+      {
+        "name": "{白|しろ}い{雪原|せつげん}",
+        "zakoCount": 5,
+        "monsterIds": [
+          "yoroipen-ice",
+          "koorigitsune-ice",
+          "tateazarashi-ice",
+          "kachikochin-ice",
+          "yumiten-ice"
+        ],
+        "fields": [
+          "ice-field-1"
+        ],
+        "guide": {
+          "relaxed": 33,
+          "normal": 33,
+          "challenge": 33
+        },
+        "missions": [
+          {
+            "kind": "weakness",
+            "count": 1
+          },
+          {
+            "kind": "combo",
+            "combo": 4
+          },
+          {
+            "kind": "keepHp"
+          }
+        ]
+      },
+      {
+        "name": "{城塞|じょうさい}への{坂|さか}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "koorigitsune-ice",
+          "kachikochin-ice",
+          "yoroipen-ice",
+          "yumiten-ice"
+        ],
+        "fields": [
+          "ice-field-2"
+        ],
+        "guide": {
+          "relaxed": 33,
+          "normal": 33,
+          "challenge": 34
+        },
+        "missions": [
+          {
+            "kind": "variety",
+            "count": 4
+          },
+          {
+            "kind": "stars",
+            "stars": 2,
+            "count": 4
+          },
+          {
+            "kind": "skill",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "name": "{氷|こおり}の{橋|はし}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "tateazarashi-ice",
+          "koorigitsune-ice",
+          "kachikochin-ice",
+          "fubukizuno-ice"
+        ],
+        "fields": [
+          "ice-field-3"
+        ],
+        "guide": {
+          "relaxed": 33,
+          "normal": 33,
+          "challenge": 34
+        },
+        "missions": [
+          {
+            "kind": "combo",
+            "combo": 3
+          },
+          {
+            "kind": "weakness",
+            "count": 2
+          },
+          {
+            "kind": "skill",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "name": "{見張|みは}りの{塔|とう}",
+        "zakoCount": 5,
+        "monsterIds": [
+          "kachikochin-ice",
+          "tateazarashi-ice",
+          "yumiten-ice",
+          "fubukizuno-ice",
+          "tsunonaito-ice"
+        ],
+        "fields": [
+          "ice-field-4"
+        ],
+        "guide": {
+          "relaxed": 34,
+          "normal": 33,
+          "challenge": 34
+        },
+        "missions": [
+          {
+            "kind": "combo",
+            "combo": 3
+          },
+          {
+            "kind": "weakness",
+            "count": 2
+          },
+          {
+            "kind": "quick",
+            "questions": 26
+          }
+        ]
+      },
+      {
+        "name": "{雪|ゆき}の{中庭|なかにわ}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "fubukizuno-ice",
+          "kachikochin-ice",
+          "yumiten-ice",
+          "tsunonaito-ice"
+        ],
+        "fields": [
+          "ice-field-5"
+        ],
+        "guide": {
+          "relaxed": 34,
+          "normal": 34,
+          "challenge": 34
+        },
+        "missions": [
+          {
+            "kind": "keepHp"
+          },
+          {
+            "kind": "skill",
+            "count": 3
+          },
+          {
+            "kind": "variety",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "name": "つららの{廊下|ろうか}",
+        "zakoCount": 5,
+        "monsterIds": [
+          "yumiten-ice",
+          "fubukizuno-ice",
+          "tsunonaito-ice",
+          "hyougaguma-ice",
+          "kachikochin-ice"
+        ],
+        "fields": [
+          "ice-field-6"
+        ],
+        "guide": {
+          "relaxed": 34,
+          "normal": 34,
+          "challenge": 34
+        },
+        "missions": [
+          {
+            "kind": "weakness",
+            "count": 3
+          },
+          {
+            "kind": "variety",
+            "count": 4
+          },
+          {
+            "kind": "keepHp"
+          }
+        ]
+      },
+      {
+        "name": "オーロラの{門|もん}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "ookiba-ice",
+          "tsunonaito-ice",
+          "fubukizuno-ice",
+          "hyougaguma-ice"
+        ],
+        "fields": [
+          "ice-field-7"
+        ],
+        "guide": {
+          "relaxed": 34,
+          "normal": 34,
+          "challenge": 34
+        },
+        "missions": [
+          {
+            "kind": "stars",
+            "stars": 3,
+            "count": 2
+          },
+          {
+            "kind": "quick",
+            "questions": 25
+          },
+          {
+            "kind": "combo",
+            "combo": 4
+          }
+        ]
+      },
+      {
+        "name": "{銀|ぎん}の{灯|ひ}の{通路|つうろ}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "fubukizuno-ice",
+          "tsunonaito-ice",
+          "hyougaguma-ice",
+          "ookiba-ice"
+        ],
+        "fields": [
+          "ice-field-8"
+        ],
+        "guide": {
+          "relaxed": 34,
+          "normal": 34,
+          "challenge": 35
+        },
+        "missions": [
+          {
+            "kind": "skill",
+            "count": 3
+          },
+          {
+            "kind": "weakness",
+            "count": 3
+          },
+          {
+            "kind": "combo",
+            "combo": 5
+          }
+        ]
+      }
+    ],
+    "bossId": "shizukazuno-ice",
+    "rareMonsterId": "kiraoko-ice",
+    "trainingMonsterIds": [
+      "training1-ice",
+      "training2-ice",
+      "training3-ice"
+    ],
+    "art": {
+      "boss": "ice-lair",
+      "sheet": "sheet-ice"
+    }
+  },
+  {
+    "id": "darkforest",
+    "order": 15,
+    "name": "{闇|やみ}の{森|もり}",
+    "theme": [],
+    "stages": [
+      {
+        "name": "{森|もり}の{入口|いりぐち}",
+        "zakoCount": 5,
+        "monsterIds": [
+          "yamineko-darkforest",
+          "kuromimi-darkforest",
+          "kitsunebi-darkforest",
+          "yorume-darkforest",
+          "kagebishin-darkforest"
+        ],
+        "fields": [
+          "darkforest-field-1"
+        ],
+        "guide": {
+          "relaxed": 35,
+          "normal": 34,
+          "challenge": 35
+        },
+        "missions": [
+          {
+            "kind": "weakness",
+            "count": 1
+          },
+          {
+            "kind": "combo",
+            "combo": 4
+          },
+          {
+            "kind": "keepHp"
+          }
+        ]
+      },
+      {
+        "name": "{光|ひか}るきのこの{道|みち}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "kuromimi-darkforest",
+          "yorume-darkforest",
+          "yamineko-darkforest",
+          "kagebishin-darkforest"
+        ],
+        "fields": [
+          "darkforest-field-2"
+        ],
+        "guide": {
+          "relaxed": 35,
+          "normal": 34,
+          "challenge": 35
+        },
+        "missions": [
+          {
+            "kind": "variety",
+            "count": 4
+          },
+          {
+            "kind": "stars",
+            "stars": 2,
+            "count": 4
+          },
+          {
+            "kind": "skill",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "name": "{苔|こけ}の{小道|こみち}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "kitsunebi-darkforest",
+          "kuromimi-darkforest",
+          "yorume-darkforest",
+          "kinoshishi-darkforest"
+        ],
+        "fields": [
+          "darkforest-field-3"
+        ],
+        "guide": {
+          "relaxed": 35,
+          "normal": 35,
+          "challenge": 35
+        },
+        "missions": [
+          {
+            "kind": "combo",
+            "combo": 3
+          },
+          {
+            "kind": "weakness",
+            "count": 2
+          },
+          {
+            "kind": "skill",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "name": "{月夜|つきよ}の{飛|と}び{石|いし}",
+        "zakoCount": 5,
+        "monsterIds": [
+          "yorume-darkforest",
+          "kitsunebi-darkforest",
+          "kagebishin-darkforest",
+          "kinoshishi-darkforest",
+          "yamikiba-darkforest"
+        ],
+        "fields": [
+          "darkforest-field-4"
+        ],
+        "guide": {
+          "relaxed": 35,
+          "normal": 35,
+          "challenge": 35
+        },
+        "missions": [
+          {
+            "kind": "combo",
+            "combo": 3
+          },
+          {
+            "kind": "weakness",
+            "count": 2
+          },
+          {
+            "kind": "quick",
+            "questions": 28
+          }
+        ]
+      },
+      {
+        "name": "{霧|きり}の{坂|さか}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "kinoshishi-darkforest",
+          "yorume-darkforest",
+          "kagebishin-darkforest",
+          "yamikiba-darkforest"
+        ],
+        "fields": [
+          "darkforest-field-5"
+        ],
+        "guide": {
+          "relaxed": 35,
+          "normal": 35,
+          "challenge": 35
+        },
+        "missions": [
+          {
+            "kind": "keepHp"
+          },
+          {
+            "kind": "skill",
+            "count": 3
+          },
+          {
+            "kind": "variety",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "name": "{根|ね}っこのトンネル",
+        "zakoCount": 5,
+        "monsterIds": [
+          "kagebishin-darkforest",
+          "kinoshishi-darkforest",
+          "yamikiba-darkforest",
+          "kagehyou-darkforest",
+          "yorume-darkforest"
+        ],
+        "fields": [
+          "darkforest-field-6"
+        ],
+        "guide": {
+          "relaxed": 35,
+          "normal": 35,
+          "challenge": 36
+        },
+        "missions": [
+          {
+            "kind": "weakness",
+            "count": 3
+          },
+          {
+            "kind": "variety",
+            "count": 4
+          },
+          {
+            "kind": "keepHp"
+          }
+        ]
+      },
+      {
+        "name": "{大樹|たいじゅ}のとびら",
+        "zakoCount": 4,
+        "monsterIds": [
+          "kokejika-darkforest",
+          "yamikiba-darkforest",
+          "kinoshishi-darkforest",
+          "kagehyou-darkforest"
+        ],
+        "fields": [
+          "darkforest-field-7"
+        ],
+        "guide": {
+          "relaxed": 35,
+          "normal": 35,
+          "challenge": 36
+        },
+        "missions": [
+          {
+            "kind": "stars",
+            "stars": 3,
+            "count": 2
+          },
+          {
+            "kind": "quick",
+            "questions": 27
+          },
+          {
+            "kind": "combo",
+            "combo": 4
+          }
+        ]
+      },
+      {
+        "name": "{木|き}のうろの{道|みち}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "kinoshishi-darkforest",
+          "yamikiba-darkforest",
+          "kagehyou-darkforest",
+          "kokejika-darkforest"
+        ],
+        "fields": [
+          "darkforest-field-8"
+        ],
+        "guide": {
+          "relaxed": 36,
+          "normal": 36,
+          "challenge": 36
+        },
+        "missions": [
+          {
+            "kind": "skill",
+            "count": 3
+          },
+          {
+            "kind": "weakness",
+            "count": 3
+          },
+          {
+            "kind": "combo",
+            "combo": 5
+          }
+        ]
+      }
+    ],
+    "bossId": "shizumori-darkforest",
+    "rareMonsterId": "hikarimonga-darkforest",
+    "trainingMonsterIds": [
+      "training1-darkforest",
+      "training2-darkforest",
+      "training3-darkforest"
+    ],
+    "art": {
+      "boss": "darkforest-lair",
+      "sheet": "sheet-darkforest"
+    }
+  },
+  {
+    "id": "castle",
+    "order": 16,
+    "name": "{魔王|まおう}の{城|しろ}",
+    "theme": [],
+    "stages": [
+      {
+        "name": "{森|もり}の{向|む}こうの{星|ほし}",
+        "zakoCount": 5,
+        "monsterIds": [
+          "gagoyagi-castle",
+          "rappagaeru-castle",
+          "hihiban-castle",
+          "hatanoshishi-castle",
+          "mantowashi-castle"
+        ],
+        "fields": [
+          "castle-field-1"
+        ],
+        "guide": {
+          "relaxed": 38,
+          "normal": 38,
+          "challenge": 38
+        },
+        "missions": [
+          {
+            "kind": "weakness",
+            "count": 1
+          },
+          {
+            "kind": "combo",
+            "combo": 4
+          },
+          {
+            "kind": "keepHp"
+          }
+        ]
+      },
+      {
+        "name": "{灯|あか}りの{石橋|いしばし}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "rappagaeru-castle",
+          "gagoyagi-castle",
+          "hatanoshishi-castle",
+          "hihiban-castle"
+        ],
+        "fields": [
+          "castle-field-2"
+        ],
+        "guide": {
+          "relaxed": 38,
+          "normal": 38,
+          "challenge": 38
+        },
+        "missions": [
+          {
+            "kind": "variety",
+            "count": 4
+          },
+          {
+            "kind": "stars",
+            "stars": 2,
+            "count": 4
+          },
+          {
+            "kind": "skill",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "name": "{朝|あさ}の{大門|おおもん}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "hihiban-castle",
+          "gagoyagi-castle",
+          "hatanoshishi-castle",
+          "urokohei-castle"
+        ],
+        "fields": [
+          "castle-field-3"
+        ],
+        "guide": {
+          "relaxed": 38,
+          "normal": 38,
+          "challenge": 38
+        },
+        "missions": [
+          {
+            "kind": "combo",
+            "combo": 3
+          },
+          {
+            "kind": "weakness",
+            "count": 2
+          },
+          {
+            "kind": "skill",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "name": "{風|かぜ}を{読|よ}む{中庭|なかにわ}",
+        "zakoCount": 5,
+        "monsterIds": [
+          "hatanoshishi-castle",
+          "gagoyagi-castle",
+          "mantowashi-castle",
+          "urokohei-castle",
+          "tatesai-castle"
+        ],
+        "fields": [
+          "castle-field-4"
+        ],
+        "guide": {
+          "relaxed": 39,
+          "normal": 39,
+          "challenge": 39
+        },
+        "missions": [
+          {
+            "kind": "combo",
+            "combo": 3
+          },
+          {
+            "kind": "weakness",
+            "count": 2
+          },
+          {
+            "kind": "quick",
+            "questions": 28
+          }
+        ]
+      },
+      {
+        "name": "{空|そら}の{回廊|かいろう}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "mantowashi-castle",
+          "hatanoshishi-castle",
+          "urokohei-castle",
+          "tatesai-castle"
+        ],
+        "fields": [
+          "castle-field-5"
+        ],
+        "guide": {
+          "relaxed": 39,
+          "normal": 39,
+          "challenge": 39
+        },
+        "missions": [
+          {
+            "kind": "keepHp"
+          },
+          {
+            "kind": "skill",
+            "count": 3
+          },
+          {
+            "kind": "variety",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "name": "{長|なが}い{石段|いしだん}",
+        "zakoCount": 5,
+        "monsterIds": [
+          "tatesai-castle",
+          "urokohei-castle",
+          "mantowashi-castle",
+          "kanmurijishi-castle",
+          "hatanoshishi-castle"
+        ],
+        "fields": [
+          "castle-field-6"
+        ],
+        "guide": {
+          "relaxed": 39,
+          "normal": 39,
+          "challenge": 39
+        },
+        "missions": [
+          {
+            "kind": "weakness",
+            "count": 3
+          },
+          {
+            "kind": "variety",
+            "count": 4
+          },
+          {
+            "kind": "keepHp"
+          }
+        ]
+      },
+      {
+        "name": "{地図|ちず}の{間|ま}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "shirozou-castle",
+          "tatesai-castle",
+          "urokohei-castle",
+          "kanmurijishi-castle"
+        ],
+        "fields": [
+          "castle-field-7"
+        ],
+        "guide": {
+          "relaxed": 40,
+          "normal": 40,
+          "challenge": 40
+        },
+        "missions": [
+          {
+            "kind": "stars",
+            "stars": 3,
+            "count": 2
+          },
+          {
+            "kind": "quick",
+            "questions": 27
+          },
+          {
+            "kind": "combo",
+            "combo": 4
+          }
+        ]
+      },
+      {
+        "name": "{星|ほし}の{大扉|おおとびら}",
+        "zakoCount": 4,
+        "monsterIds": [
+          "kanmurijishi-castle",
+          "tatesai-castle",
+          "urokohei-castle",
+          "shirozou-castle"
+        ],
+        "fields": [
+          "castle-field-8"
+        ],
+        "guide": {
+          "relaxed": 40,
+          "normal": 40,
+          "challenge": 40
+        },
+        "missions": [
+          {
+            "kind": "skill",
+            "count": 3
+          },
+          {
+            "kind": "weakness",
+            "count": 3
+          },
+          {
+            "kind": "combo",
+            "combo": 5
+          }
+        ]
+      }
+    ],
+    "bossId": "maou-castle",
+    "rareMonsterId": "kinyuni-castle",
+    "trainingMonsterIds": [
+      "training1-castle",
+      "training2-castle",
+      "training3-castle"
+    ],
+    "art": {
+      "boss": "castle-lair",
+      "sheet": "sheet-observatory"
+    }
   }
 ]

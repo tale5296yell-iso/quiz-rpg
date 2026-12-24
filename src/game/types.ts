@@ -111,6 +111,10 @@ export const COMPANION_SKILL_IDS = [
   'honki',
   'waveWall',
   'surpriseBox',
+  'tailwind',
+  'iceHeart',
+  'shadowHide',
+  'guardCircle',
   'favoriteStar',
   'resetAllies',
   'harvest',
@@ -144,6 +148,7 @@ export const TIERED_SKILL_IDS = [
   'endure',
   'steadyDouble',
   'revive',
+  'guardCircle',
 ] as const satisfies readonly CompanionSkillId[]
 export type TieredSkillId = (typeof TIERED_SKILL_IDS)[number]
 

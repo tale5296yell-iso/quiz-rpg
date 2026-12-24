@@ -24,7 +24,10 @@ import { STORY_ZUKAN } from './storyZukan.ts'
 type Item = { readonly key: string; readonly kind: TextKind; readonly text: string }
 
 /** 章を書き終えたエリア（章を待つエリアを除く。M23 の 6章） */
-const writtenAreas = areasJson.filter((a) => !STORY_PENDING_AREAS.includes(a.id))
+// 魔王の城は専用の台本と画面で進む。
+const writtenAreas = areasJson.filter(
+  (a) => a.id !== 'castle' && !STORY_PENDING_AREAS.includes(a.id),
+)
 
 const talk = (key: string, lines: readonly StoryLine[]): Item[] =>
   lines.map((l, i) => ({ key: `${key}.${i}`, kind: 'talk', text: l.text }))
@@ -127,9 +130,12 @@ describe('物語の文', () => {
       const checked = key.startsWith('snow.boss.')
         ? text.replace('おまえまで {雪|ゆき}の {中|なか}で {倒|たお}れたら、', '')
         : text
+      // 「花畑が」の読みの末尾「けが」は、けがを示す語ではない。
       const parsed = parseFurigana(checked)
       const ruby = parsed.ok ? parsed.segs.map((s) => ('ruby' in s ? s.ruby : s.t)).join('') : ''
-      return banned.test(toPlainText(checked)) || banned.test(ruby)
+      return (
+        banned.test(toPlainText(checked)) || banned.test(ruby.replace('はなばたけが', '花畑が'))
+      )
     })
     expect(hits.map((x) => x.key)).toEqual([])
   })
@@ -145,7 +151,9 @@ describe('章の中身', () => {
       if (c === undefined) continue
       expect(c.entry.length, area.id).toBeGreaterThan(0)
       expect(c.road.length, area.id).toBeLessThanOrEqual(area.stages.length)
-      expect(c.letter.lines.at(-1), area.id).toBe('{父|ちち}より')
+      if (area.id === 'darkforest')
+        expect(c.letter.lines).toEqual(['いそ、 ここまで {来|き}たら、 もうすぐだ。'])
+      else expect(c.letter.lines.at(-1), area.id).toBe('{父|ちち}より')
       if (area.id === 'toyland') {
         expect(c.letter).toMatchObject({ chapter: 12, stage: 'trembling' })
         expect(c.letter.lines).toHaveLength(5)
@@ -174,6 +182,13 @@ describe('章の中身', () => {
             // 父の図鑑を読み上げている引用の中では、初対面でも名前を読める。
             const spoken = line.text.replace(/『[^』]*』/gu, '')
             if (!spoken.includes(name)) continue
+            // 闇の森のキノシシは最初の勝負で名札を見たあと、同じ相手が直前の窓で声をかけている。
+            if (area.id === 'darkforest' && name === 'キノシシ') {
+              expect(heard.at(-1)).toMatchObject({ who: 'kinoshishi' })
+              expect(heard.at(-1)?.noFace).not.toBe(true)
+              expect(baseIdOf(area.stages[4]?.monsterIds[0] ?? '')).toBe('kinoshishi')
+              continue
+            }
             expect(
               heard.some((l) => l.text.includes(name)),
               line.text,
@@ -202,13 +217,16 @@ describe('章の中身', () => {
     }
   })
 
-  it('ぬしは知恵比べの前に預かり物の話をし、その章の手紙は章末に開く', () => {
+  it('ぬしは知恵比べの前に預かり物の話をし、空の神殿だけはそこで手紙も開く', () => {
     for (const area of writtenAreas) {
       const c = STORY_CHAPTERS[area.id]
       const boss = baseIdOf(area.bossId)
       const plain = (lines: readonly StoryLine[] = []) =>
         toPlainText(lines.map((l) => l.text).join('')).replaceAll(' ', '')
       const promises: Partial<Record<string, string>> = {
+        skytemple: '勝ったら、次の地図を渡そう。',
+        ice: 'おまえたちが勝ったら、地図を渡して、ゆっくり話そう。',
+        darkforest: 'おまえの父さんから預かった地図は、ちゃんとここにある。',
         volcano: 'おまえが勝ったら、次の地図も渡すぞ。',
         seatemple: '次の地図を預かったんじゃ。「いそが勝ったら、渡してくれ」とな。',
         toyland: '勝ったら、次の地図を渡すんだったな。',
@@ -222,19 +240,32 @@ describe('章の中身', () => {
       const letters = c?.boss.flatMap((line) =>
         plain([line]).includes('手紙') ? [[line.who, plain([line])]] : [],
       )
-      expect(letters, area.id).toEqual(
-        area.id === 'festival'
-          ? [
-              [
-                'iso',
-                'お父さんの手紙に、お土産の果物がきっかけで二人は仲良くなったって書いてあったんです。',
-              ],
-            ]
-          : [],
-      )
+      if (area.id === 'skytemple') {
+        expect(plain(host)).toContain('勝負の前に渡してくれ')
+        expect(plain(c?.boss)).toContain('2通の「いそへ」')
+      } else if (area.id === 'darkforest') {
+        expect(plain(host)).toContain('あの城の主、魔王だ。')
+        expect(plain(host)).toContain('わしと魔王の、夜のあいさつだよ。')
+        expect(plain(host)).toContain('ひと声でも聞けたら、あいつが元気でおると分かるんだがな。')
+        expect(plain(c?.boss)).toContain('お父さんの隣で、一緒に笑ってたの、魔王だったんだ。')
+      } else
+        expect(letters, area.id).toEqual(
+          area.id === 'festival'
+            ? [
+                [
+                  'iso',
+                  'お父さんの手紙に、お土産の果物がきっかけで二人は仲良くなったって書いてあったんです。',
+                ],
+              ]
+            : [],
+        )
       for (const line of [c?.boss.at(-1), c?.bossShort, c?.after[0]])
         expect(line?.who, area.id).toBe(boss)
       const at = c?.ending.findIndex((p) => p.show === 'letter') ?? -1
+      if (area.id === 'skytemple') {
+        expect(at).toBe(-1)
+        continue
+      }
       expect(at, area.id).toBeGreaterThan(0)
       expect(plain(c?.ending[at - 1]?.lines), area.id).toContain(
         area.id === 'library' ? '薄い封筒を一通置いた。お父さんの字だ。' : '手紙',

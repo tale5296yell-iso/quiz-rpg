@@ -2,12 +2,16 @@
 // 届くまでは url を null にして、代わりの絵（stand：届いている物語の絵など）で出す。
 // 絵が届いたら：content/art/manifest.json の story に足して `pnpm art <名前>` → ここで import して url に入れる。
 
+import forestHall from '../assets/art/backdrops/darkforest-lair.webp'
 import factoryLair from '../assets/art/backdrops/factory-lair.webp'
 import festivalSteps from '../assets/art/backdrops/festival-field-4.webp'
+import iceHall from '../assets/art/backdrops/ice-lair.webp'
 import libraryLair from '../assets/art/backdrops/library-lair.webp'
 import observatoryLair from '../assets/art/backdrops/observatory-lair.webp'
 import seatempleBeach from '../assets/art/backdrops/seatemple-field-1.webp'
 import seatempleHall from '../assets/art/backdrops/seatemple-lair.webp'
+import skyMorning from '../assets/art/backdrops/skytemple-field-1.webp'
+import skyHall from '../assets/art/backdrops/skytemple-lair.webp'
 import toylandWorkshop from '../assets/art/backdrops/toyland-lair.webp'
 import volcanoBridge from '../assets/art/backdrops/volcano-field-3.webp'
 import type { StoryArt, StoryView, StoryWho } from '../text/story.ts'
@@ -15,7 +19,10 @@ import p1Cake from './assets/prologue-1-cake.webp'
 import p1Three from './assets/prologue-1-three.webp'
 import p3 from './assets/prologue-3.webp'
 import p5 from './assets/prologue-5.webp'
+import skyBlanket from './assets/story-blanket.webp'
 import campfire from './assets/story-campfire.webp'
+import cane from './assets/story-cane.webp'
+import caneMarks from './assets/story-cane-marks.webp'
 import desertNight from './assets/story-desert-night.webp'
 import doorway from './assets/story-doorway.webp'
 import faceMother from './assets/story-face-mother.webp'
@@ -23,6 +30,10 @@ import factoryBox from './assets/story-factory-box.webp'
 import factoryPasting from './assets/story-factory-pasting.webp'
 import festivalLantern from './assets/story-festival-lantern.webp'
 import festivalTags from './assets/story-festival-tags.webp'
+import flight from './assets/story-flight.webp'
+import iceFootprints from './assets/story-footprints.webp'
+import forestLid from './assets/story-forest-lid.webp'
+import iceDawn from './assets/story-ice-dawn.webp'
 import islandDusk from './assets/story-island-dusk.webp'
 import isoDrawing from './assets/story-iso-drawing.webp'
 import libraryJournal from './assets/story-library-journal.webp'
@@ -77,6 +88,8 @@ export type StoryPicture = {
    * 床が絵の下の3分の1で、文の窓より上に見える床が細い絵（屋根の上。望遠鏡と丸屋根の間に立たせ、星を隠さない）
    */
   readonly far?: true
+  /** 横長の挿絵。会話の窓の上に全体を収める */
+  readonly wide?: true
 }
 
 /** その窓の絵で、床に立つ子を離れた所の大きさで出すか */
@@ -163,6 +176,17 @@ export const STORY_ART: Readonly<Record<StoryArt, StoryPicture>> = {
   toylandMorning: { url: toylandMorning },
   toylandHagiguma: { url: toylandHagiguma, shows: ['tsugihagi'], focusY: 100 },
   toylandTop: { url: toylandTop },
+  skyHall: { url: skyHall },
+  skyMorning: { url: skyMorning },
+  iceHall: { url: iceHall },
+  forestHall: { url: forestHall },
+  forestLid: { url: forestLid, wide: true },
+  skyBlanket: { url: skyBlanket, wide: true },
+  flight: { url: flight, wide: true },
+  iceFootprints: { url: iceFootprints, wide: true },
+  iceDawn: { url: iceDawn, wide: true },
+  caneMarks: { url: caneMarks, wide: true },
+  cane: { url: cane, wide: true },
 }
 
 /** 話す人の顔（右向き。胸から上、地は透明）。窓の左上に小さく出す。いそは描かない（story.md 3章）。

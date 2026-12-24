@@ -5,6 +5,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import subsetFont from 'subset-font'
+import { castleLetter } from '../src/story/castleScript.ts'
 import { letterGlyphs } from '../src/story/handwriting.ts'
 import { STORY_CHAPTERS } from '../src/text/story.ts'
 import { isDirectRun } from './lib/cli.ts'
@@ -20,7 +21,7 @@ export const MAX_LETTER_FONT_BYTES = 100_000
 
 /** 全部の手紙で使う字 */
 export function neededGlyphs(): string {
-  return letterGlyphs(Object.values(STORY_CHAPTERS).map((c) => c.letter))
+  return letterGlyphs([...Object.values(STORY_CHAPTERS).map((c) => c.letter), castleLetter])
 }
 
 async function main(): Promise<void> {

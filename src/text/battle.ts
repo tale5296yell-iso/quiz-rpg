@@ -254,6 +254,22 @@ export const BOSS_SWEEP: Readonly<
     warn: t('bubble', '<monster>が {大|おお}きな {本|ほん}を ばさりと {開|ひら}いた！'),
     attack: t('bubble', '<monster>の ページの {嵐|あらし}！'),
   },
+  amatsubasa: {
+    warn: t('bubble', '<monster>が {両翼|りょうよく}を いっぱいに {広|ひろ}げた！'),
+    attack: t('bubble', '<monster>の {空|そら}を ゆらす {大風|おおかぜ}！'),
+  },
+  shizukazuno: {
+    warn: t('bubble', '<monster>の {杖|つえ}の {先|さき}に {光|ひかり}が {集|あつ}まる！'),
+    attack: t('bubble', '<monster>の {氷|こおり}の {嵐|あらし}！'),
+  },
+  maou: {
+    warn: t('bubble', '<monster>が {胸|むね}に {当|あ}てた {拳|こぶし}を ぐっと {握|にぎ}った！'),
+    attack: t('bubble', '<monster>の {星|ほし}を ゆらす {一撃|いちげき}！'),
+  },
+  shizumori: {
+    warn: t('bubble', '<monster>の {翼|つばさ}が ざわざわと {鳴|な}りだした！'),
+    attack: t('bubble', '<monster>の {木|こ}の{葉|は}の {渦|うず}！'),
+  },
   nikoperi: {
     warn: t('bubble', '<monster>が くちばしの {袋|ふくろ}を ぷくっと {膨|ふく}らませた！'),
     attack: t('bubble', '<monster>の おもちゃの {雨|あめ}！'),

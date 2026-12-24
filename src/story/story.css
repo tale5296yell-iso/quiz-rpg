@@ -137,6 +137,22 @@
     opacity: 0.22;
   }
 }
+/* 横長の挿絵。左右の足跡や杖の先が切れないように、会話の窓の上で全体を見せる。 */
+.st-page[data-wide] .st-page-back {
+  display: block;
+  position: absolute;
+  inset: 0;
+  opacity: 0.2;
+}
+.st-page[data-wide] .st-page-frame {
+  inset: 0 0 min(38%, 210px);
+  height: auto;
+  aspect-ratio: auto;
+  translate: none;
+}
+.st-page[data-wide] .st-page-art {
+  object-fit: contain;
+}
 /* 絵のどこを見せるか（storyViews.ts）。同じ絵のまま替わると、ゆっくり寄る・引く・見上げる */
 .st-page .st-page-art {
   transition: transform 2.4s ease-in-out;
@@ -246,6 +262,38 @@
   top: 39%;
   right: calc(360px * -0.42);
   transform: scale(0.58) rotate(-1deg);
+}
+/* 空の神殿。2通の「いそへ」を同じ高さに並べる。 */
+.st-letters:has(> :nth-child(2):last-child) {
+  --paper-scale: 0.42;
+  top: max(72px, 16%);
+  height: 72%;
+  z-index: 4;
+  pointer-events: none;
+}
+.st-letters:has(> :nth-child(2):last-child) .st-letters-one {
+  transform: scale(var(--paper-scale));
+}
+.st-letters:has(> :nth-child(2):last-child) .lt-paper {
+  /* 1通目は長い。紙の内側を指で送って読めるようにする。 */
+  max-height: calc(70dvh / var(--paper-scale));
+  pointer-events: auto;
+  touch-action: pan-y;
+  overscroll-behavior-y: contain;
+}
+.st-letters-one:nth-child(2):last-child {
+  top: 0;
+  left: 51%;
+}
+@media (min-width: 406px) {
+  .st-letters:has(> :nth-child(2):last-child) {
+    --paper-scale: 0.52;
+  }
+}
+@media (min-width: 550px) {
+  .st-letters:has(> :nth-child(2):last-child) {
+    --paper-scale: 0.7;
+  }
 }
 /* 星のかけらが降り、笛の胸の星に入る（ShardFall.tsx）。会話の窓のすぐ上、画面の左右まん中 */
 .sf {
@@ -938,6 +986,17 @@
   font-family: "Iso Letter", "Zen Maru Gothic", sans-serif;
   font-weight: 400;
 }
+.lt-text[data-friend] {
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-weight: 700;
+}
+.lt-text[data-friend] .lt-line:only-child {
+  /* 15章は署名なしで一行だけ。紙の内側（画面幅から両側の余白を引く）に収める。 */
+  margin: 0;
+  padding-block: 1.5em;
+  font-size: min(1em, calc((100vw - 72px) / 15));
+  text-align: center;
+}
 .lt-ruby {
   position: absolute;
   inset: 0;
@@ -955,6 +1014,13 @@
   display: inline-block;
   margin-right: 0.24em;
   white-space: nowrap;
+}
+.lt-text[data-long] .lt-line:empty {
+  height: 0.7em;
+}
+.lt-text[data-long] .lt-word {
+  display: inline;
+  white-space: normal;
 }
 .lt-ch {
   display: inline-block;

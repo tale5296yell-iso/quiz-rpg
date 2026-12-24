@@ -12,8 +12,10 @@ import {
   toBossGate,
   veteran,
 } from '../../../tests/fixtures/play.ts'
+import { loadContent } from '../../data/load.ts'
 import type { Save } from '../../data/saveSchema.ts'
 import { BALANCE } from '../../game/balance.ts'
+import { createGameContext } from '../../game/context.ts'
 import { lastStageIndex } from '../../game/stages.ts'
 import { appReducer } from '../state/appReducer.ts'
 import { currentSave, playKey } from '../state/appState.ts'
@@ -194,6 +196,25 @@ describe('戦闘の上の場面（キノコン・D）', () => {
       progress: { ...boss.progress, clearedAreaIds: ['forest'] },
     }
     expect(scene(cleared)).toMatchObject({ first: false, cleared: true })
+  })
+  it('13章は勝負前でも手紙を閉じると手紙帳に残り、初戦の中断からは手紙の後に戻る', async () => {
+    const full = createGameContext(await loadContent(), BALANCE)
+    const original = act(toBossGate(veteran(5000), ctx), { type: 'advance' }, ctx)
+    if (!original.run) throw new Error('冒険中ではない')
+    const areaId = 'skytemple'
+    const save = { ...original, run: { ...original.run, areaId } }
+    expect(scene(save)).toEqual({ kind: 'boss', areaId, first: true })
+    expect(receivedLetters(save, full, all)).toEqual([])
+    const state = appReducer(readyState([save]), { type: 'selectPlayer', id: save.id, now: 1 })
+    const next = appReducer(state, { type: 'storySeen', tips: [letterTip(areaId)], now: 2 })
+    const read = currentSave(next)
+    if (!read) throw new Error('手紙の既読印を保存できない')
+    expect(playKey(read)).toBe(playKey(save))
+    expect(scene(read)).toEqual({ kind: 'boss', areaId, first: true, afterLetter: true })
+    expect(receivedLetters(read, full, all)).toEqual([{ areaId, unread: false }])
+    const again = withTips(read, ['story:skytemple:boss'])
+    expect(scene(again)).toEqual({ kind: 'boss', areaId, first: false, cleared: false })
+    expect(receivedLetters(again, full, all)).toEqual([{ areaId, unread: false }])
   })
   it('部屋が夜のままなのは、ぬしの話を聞いてから、はじめて勝った直後まで', () => {
     const boss = act(toBossGate(veteran(5000), ctx), { type: 'advance' }, ctx)

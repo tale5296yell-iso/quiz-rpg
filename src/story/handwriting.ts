@@ -61,7 +61,19 @@ export const HANDS: Readonly<Record<LetterStage, Hand>> = {
   shaky: PENS[4],
   faint: PENS[8],
   trembling: PENS[10],
-  friend: PENS[0],
+  // 友達の代筆は太く、まっすぐで揺れが小さい。最初の手紙と並べても見分けられる。
+  friend: {
+    stroke: 1.38,
+    edge: 0,
+    grain: 0.076,
+    tilt: 0.6,
+    rise: 0.2,
+    scale: 0.02,
+    slope: 0,
+    slopeJitter: 0.03,
+    size: 24,
+    fading: 0,
+  },
 }
 
 export const handForLetter = (letter: StoryLetter): Hand =>
@@ -136,7 +148,7 @@ export function handLines(lines: readonly string[], hand: Hand): HandLine[] {
       words,
       slope: hand.slope + wobble(i + 2, 9) * hand.slopeJitter,
       indent: Math.abs(wobble(i, 7) * hand.slopeJitter * 6),
-      sign: i === lines.length - 1,
+      sign: lines.length > 1 && i === lines.length - 1,
     }
   })
 }

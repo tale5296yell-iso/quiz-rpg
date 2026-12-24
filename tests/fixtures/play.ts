@@ -134,8 +134,8 @@ export function veteran(exp = 0, party: readonly string[] = [FIRST_COMPANION]): 
  * ステージ1からザコをいつも正解で倒して［次の ステージへ］で進み、ボス戦の直前（最後のステージの、
  * ボスの手前のフィールド）まで進める
  */
-export function toBossGate(save: Save, ctx: GameContext, seed = 1): Save {
-  let current = enter(save, ctx, seed)
+export function toBossGate(save: Save, ctx: GameContext, seed = 1, areaId = 'forest'): Save {
+  let current = enter(save, ctx, seed, areaId)
   for (let i = 0; i < 1000; i++) {
     current = fightUntilEnd(current, ctx, true)
     const run = runOf(current)

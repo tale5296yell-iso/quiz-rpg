@@ -1274,6 +1274,11 @@ export const AREA_TRACKS: Readonly<Record<string, TrackId>> = {
   volcano: 'volcano',
   seatemple: 'seatemple',
   toyland: 'toyland',
+  // 後半の道中と一覧は、同じ雰囲気の章の曲を共用する。
+  skytemple: 'observatory',
+  ice: 'snow',
+  darkforest: 'library',
+  castle: 'observatory',
 }
 
 /** 次に要りそうな曲（先に書き出しておく。D1）。エリアに入ると 3 秒で戦闘の曲に変わるので、地図で両方を作っておく */

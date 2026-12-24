@@ -8,6 +8,7 @@ import type { BattleState, GameEvent, GenreOption, RunState, Save } from '../../
 import type { Monster, Question } from '../../data/schema.ts'
 import { guardState } from '../../game/allyGuard.ts'
 import { supportGroup, usedSupport } from '../../game/allySupport.ts'
+import { isTimedEffect } from '../../game/battleEffects.ts'
 import type { GameContext } from '../../game/context.ts'
 import { retryBoostActive, turnChainBonus } from '../../game/damage.ts'
 import { enemyStats, isChargeTurn, sweepComing } from '../../game/enemy.ts'
@@ -154,6 +155,7 @@ export type MemberView = {
   readonly pausePower: number | null
   readonly changes: readonly SkillChange[]
   readonly guarding: boolean
+  readonly activeEffect?: string
   readonly wallLeft?: number
   /** 輪の粒：満ちた数と、全部の数（つれているだけで効く子は 0・0） */
   readonly filled: number
@@ -333,6 +335,10 @@ function spellReason(save: Save, spell: SpellId, ctx: GameContext): string {
 /** ジャンル選択でも出題中でも使える型（それ以外は ジャンルを選ぶ前だけ） */
 const ANYTIME_SKILLS: readonly CompanionSkillId[] = [
   'cover',
+  'tailwind',
+  'iceHeart',
+  'shadowHide',
+  'guardCircle',
   'waveWall',
   'quickRead',
   'resetSpells',
@@ -346,6 +352,8 @@ const ANYTIME_SKILLS: readonly CompanionSkillId[] = [
 /** 仲間の スキルを使えない理由（ふりがな記法つき） */
 function skillReason(block: SkillBlock, skill: CompanionSkillId, cooldown: number): string {
   switch (block) {
+    case 'conflict':
+      return say(SKILL_BATTLE.conflict)
     case 'passive':
       return say(BATTLE.reasonPassive)
     case 'fainted':
@@ -432,7 +440,7 @@ function bubbleOf(
 
   // 1. 危険時の案内（毎回）。ボスが ためていて たてを勧められるなら、たてを勧める（M15 の D2）
   if (isHpDanger(save, ctx)) {
-    if (battle.charging && canShield) {
+    if (!battle.shadowHide && battle.charging && canShield) {
       return {
         bubble: bubble('dangerCharge', say(BATTLE.dangerCharge), place, null),
         highlight: 'spells',
@@ -452,7 +460,7 @@ function bubbleOf(
   }
 
   // 1.5 ボスが はじめて ためたジャンル選択（1回ずつ。M15 の D2）
-  if (battle.phase === 'selectGenre' && battle.charging && !battle.shield) {
+  if (battle.phase === 'selectGenre' && !battle.shadowHide && battle.charging && !battle.shield) {
     if (canShield && !seen.includes(UI_TIP.chargeShield)) {
       return {
         bubble: bubble('chargeShield', say(BATTLE.chargeShield), place, UI_TIP.chargeShield),
@@ -703,6 +711,15 @@ function memberViews(
     const info = companionInfo(save, m.id, ctx)
     if (info === null) return []
     const skill = info.monster.skill
+    const effect = isTimedEffect(skill)
+      ? battle[skill]
+      : skill === 'guardCircle'
+        ? run.battle?.cover
+        : null
+    const activeEffect =
+      effect?.by === m.id && (isTimedEffect(skill) || skill === 'guardCircle')
+        ? say(SKILL_BATTLE[skill], { n: effect.left })
+        : undefined
     const passive = isPassiveSkill(skill)
     const fainted = isFainted(m)
     const status = skillStatus(save, m.id, ctx)
@@ -753,6 +770,7 @@ function memberViews(
             ? (battle.prepared?.power ?? null)
             : null,
         changes: status.usable && info.art ? skillChanges(save, m.id, run, ctx) : [],
+        ...(activeEffect && !fainted ? { activeEffect } : {}),
         ...(skill === 'waveWall' && run.battle?.cover?.by === m.id && !fainted
           ? { wallLeft: run.battle.cover.left }
           : {}),
@@ -781,7 +799,13 @@ export function foreseenOf(
   save?: Save,
 ): BattleView['foreseen'] {
   if (battle.isTutorial) return null
-  if ((run.spellCooldowns.mitooshi ?? 0) < ctx.balance.spells.mitooshi.cooldown) return null
+  if (
+    (run.spellCooldowns.mitooshi ?? 0) <
+    (save
+      ? spellWaitAfterCast(save, 'mitooshi', ctx.balance)
+      : ctx.balance.spells.mitooshi.cooldown)
+  )
+    return null
   const intent = enemyIntent(run, battle, monster, ctx.balance, save, ctx)
   if (intent.kind !== 'attack' || intent.shielded) return null
   return { targetIds: intent.targetIds, low: intent.low, high: intent.high }
@@ -859,7 +883,9 @@ export function battleView(save: Save, ctx: GameContext): BattleView | null {
           ...(spell === 'shionoaizu' && castable ? { changes: tideChanges(run, ctx) } : {}),
         }
       })
-  const sweep = sweepComing(monster, battle.enemyTurns, battle.charging, ctx.balance)
+  // 闇隠れが切れるまでは敵のためを保持し、次の攻撃の予告だけを止める。
+  const enemyActs = !battle.shadowHide
+  const sweep = enemyActs && sweepComing(monster, battle.enemyTurns, battle.charging, ctx.balance)
   const guard = guardState(save, battle, sweep, ctx)
   // 受け流しの待機中や波の壁では、肩代わりの予告を出さない。
   const shownBattle = guard.skipCover ? { ...battle, cover: null } : battle
@@ -894,9 +920,10 @@ export function battleView(save: Save, ctx: GameContext): BattleView | null {
     // かばう の子が気絶していたら、敵の番では かばわない（run.ts の enemyTurn は気絶した子を除く。実装レビュー）
     coverBy: coverer(shownBattle.cover, members),
     danger: isHpDanger(save, ctx),
-    charging: battle.charging,
+    charging: enemyActs && battle.charging,
     sweepComing: sweep,
-    chargeTurnComing: isChargeTurn(monster, battle.enemyTurns + 1, battle.charging, ctx.balance),
+    chargeTurnComing:
+      enemyActs && isChargeTurn(monster, battle.enemyTurns + 1, battle.charging, ctx.balance),
     foreseen: foreseenOf(run, battle, monster, ctx, save),
     shield: battle.shield,
     rare: area !== undefined && isRareMonster(area, monster.id),
@@ -979,11 +1006,12 @@ function coverer(cover: BattleState['cover'], members: readonly MemberView[]): s
 /** 顔の札の文（ふりがな記法つき） */
 export function memberChip(
   m: Pick<MemberView, 'state' | 'usable'> &
-    Partial<Pick<MemberView, 'pausePower' | 'guarding' | 'wallLeft'>>,
+    Partial<Pick<MemberView, 'pausePower' | 'guarding' | 'wallLeft' | 'activeEffect'>>,
   wait: number,
   sweepComing: boolean,
 ): string {
   if (m.pausePower && wait > 0 && m.state !== 'charged') return say(SKILL_BATTLE.pauseChip)
+  if (m.activeEffect) return m.activeEffect
   if (m.wallLeft) return say(SKILL_BATTLE.waveWallChip, { n: m.wallLeft })
   if (m.guarding) return say(SKILL_BATTLE.guardChip)
   switch (m.state) {

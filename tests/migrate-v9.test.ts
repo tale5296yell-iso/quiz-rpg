@@ -1,4 +1,5 @@
 // v9 → v10。攻撃力と敵HPを変えても、中断した戦闘の進行と敗北時の経験値を保つ。
+
 import { IDBFactory, IDBKeyRange } from 'fake-indexeddb'
 import { describe, expect, it } from 'vitest'
 import { readRawContent } from '../scripts/lib/fs-content.ts'
@@ -15,6 +16,7 @@ import { BALANCE } from '../src/game/balance.ts'
 import { createGameContext } from '../src/game/context.ts'
 import { enemyStats } from '../src/game/enemy.ts'
 import { DIFFICULTIES } from '../src/game/types.ts'
+import { beforeV13 } from './fixtures/beforeV13.ts'
 import { deepFreeze } from './fixtures/deepFreeze.ts'
 import {
   act,
@@ -48,12 +50,15 @@ function patch(save: Save, change: Partial<BattleState>): Save {
 function old(save: Save) {
   const { legacySkills: _legacy, legacyZakoCount: _count, spellCuts: _cuts, ...run } = runOf(save)
   // この見本は森・洞窟の第1面（旧2戦）か、図書館・火山の最終面（旧7面目）。
+  const battle = beforeV13(run.battle)
   const boss = run.areaId === 'library' || run.areaId === 'volcano'
   return {
     ...save,
     schemaVersion: 9,
     progress: boss ? { ...save.progress, reachedStage: { [run.areaId]: 6 } } : save.progress,
-    run: boss ? { ...run, stageIndex: 6 } : { ...run, zakoIds: run.zakoIds.slice(0, 2) },
+    run: boss
+      ? { ...run, battle, stageIndex: 6 }
+      : { ...run, battle, zakoIds: run.zakoIds.slice(0, 2) },
   }
 }
 
@@ -141,7 +146,7 @@ describe('v9 → v10 の途中セーブ', () => {
           const hp = Math.max(1, Math.round((max * enemyHp) / oldMax))
           expect(migrateSave({ schemaVersion: 9, run: { battle } })).toMatchObject({
             ok: true,
-            raw: { schemaVersion: 12, run: { battle: { enemyHp: hp, damageDealt: max - hp } } },
+            raw: { schemaVersion: 13, run: { battle: { enemyHp: hp, damageDealt: max - hp } } },
           })
         }
       }
@@ -258,6 +263,9 @@ describe('v9 → v10 の途中セーブ', () => {
     const save = read(raw)
     expect(battleOf(save)).toEqual({
       ...raw.run?.battle,
+      tailwind: null,
+      iceHeart: null,
+      shadowHide: null,
       enemyHp: 763,
       damageDealt: 1525,
       legacyDefeatExp: 140,

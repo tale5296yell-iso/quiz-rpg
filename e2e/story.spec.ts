@@ -393,3 +393,78 @@ test('物語の一覧でも、火山の再挑戦・再訪にゴウエンと闘�
     await expect(boss).toHaveCount(0)
   }
 })
+
+test('空の神殿では初戦前に手紙を開き、森の手紙と並べる', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/?story')
+  await page.getByRole('button', { name: /空の神殿/ }).click()
+  await page.getByRole('button', { name: /ぬしの前（はじめて）/ }).click()
+  await page.locator('.st-skip').click()
+  await expect(page.locator('.lt-desk .lt-text[data-friend]')).toBeVisible()
+  await expect(page.locator('.lt-paper .sr-only')).toContainText('いそへ')
+  const behind = page.locator('.st-tap')
+  await expect(behind).toBeDisabled()
+  await behind.evaluate((button) => (button as HTMLButtonElement).focus())
+  await expect(behind).not.toBeFocused()
+  await expect(page.locator('.st-skip')).toHaveCount(0)
+  await page.waitForTimeout(GUARD_MS)
+  await behind.dispatchEvent('click')
+  await expect(page.locator('.lt-desk')).toBeVisible()
+  await page.waitForTimeout(GUARD_MS)
+  await page.locator('.lt-foot button').press('Enter')
+  await expect(behind).toBeEnabled()
+  for (let i = 0; i < 2; i++) {
+    await waitForLine(page, 'boss')
+    await page.locator('.st-tap').click()
+  }
+  await expect(page.locator('.st-letters-one')).toHaveCount(2)
+  await expect(page.locator('.st-letters-one:nth-child(2) .lt-text[data-friend]')).toBeVisible()
+  await atEachViewport(page, async ({ width, height }, label) => {
+    const [left, right] = await page
+      .locator('.st-letters-one')
+      .evaluateAll((nodes) => nodes.map((n) => n.getBoundingClientRect().toJSON()))
+    expect(left.right, label).toBeLessThan(right.left)
+    expect(left.top, label).toBeCloseTo(right.top, 0)
+    expect(left.left, label).toBeGreaterThanOrEqual(0)
+    expect(right.right, label).toBeLessThanOrEqual(width)
+    expect(Math.max(left.bottom, right.bottom), label).toBeLessThanOrEqual(height)
+    await page.screenshot({ path: `${SHOTS}/13-letters-${width}x${height}.png` })
+  })
+})
+
+test('闇の森の手紙は一行だけ。森の出口の杖に立ち絵を重ねない', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/?story')
+  await page.getByRole('button', { name: /闇の森/ }).click()
+  await page.getByRole('button', { name: /章の終わり/ }).click()
+  await page.locator('.st-skip').click()
+  await expect(page.locator('.lt-desk .lt-text[data-friend]')).toBeVisible()
+  await atEachViewport(page, async ({ width, height }, label) => {
+    const baselines = await page
+      .locator('.lt-ink .lt-word')
+      .evaluateAll((words) => words.map((w) => w.getBoundingClientRect().bottom))
+    expect(Math.max(...baselines) - Math.min(...baselines), label).toBeLessThan(12)
+    await expectInside(page, '.lt-foot', label)
+    await page.screenshot({ path: `${SHOTS}/15-letter-${width}x${height}.png` })
+  })
+  await page.locator('.lt-foot button').click()
+  const pages = STORY_CHAPTERS.darkforest?.ending ?? []
+  const after = pages.slice(pages.findIndex((p) => p.show === 'letter') + 1)
+  for (const line of after.flatMap((p) => p.lines).slice(0, -1)) {
+    await waitForLine(page, 'ending')
+    await expect(page.locator('.st-say, .st-card-text').first(), line.text).toBeVisible()
+    await page.locator('.st-tap').click()
+  }
+  await waitForLine(page, 'ending')
+  await expect(page.locator('.st-mon, .st-face')).toHaveCount(0)
+  await expect(page.locator('.st-text')).toContainText('てっぺんまで')
+  await atEachViewport(page, async ({ width, height }, label) => {
+    const art = page.locator('[data-art="cane"] .st-page-art')
+    await expect(art).toHaveCSS('object-fit', 'contain')
+    const image = await art.boundingBox()
+    const box = await page.locator('.st-say').boundingBox()
+    if (!image || !box) throw new Error('森の出口の絵か窓がない')
+    expect(image.y + image.height, label).toBeLessThanOrEqual(box.y)
+    await page.screenshot({ path: `${SHOTS}/15-cane-${width}x${height}.png` })
+  })
+})

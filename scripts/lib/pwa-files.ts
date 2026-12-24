@@ -22,7 +22,7 @@ export const MAX_PWA_ICON_BYTES = 100_000
  * Service Worker が先に保存するもの（workbox の globPatterns）。manifest と、manifest のアイコンは vite-plugin-pwa が
  * 自分で足すので入れない（入れると一覧に2回ずつ入る）。iPhone のアイコンは vite.config.ts の includeAssets で足す
  */
-export const PWA_PRECACHE_GLOBS = ['**/*.{js,css,html,webp,woff2}'] as const
+export const PWA_PRECACHE_GLOBS = ['**/*.{js,css,html,webp,woff2,mp3}'] as const
 
 /** Service Worker と manifest のファイル（dist の直下） */
 export const PWA_SW_FILE = 'sw.js'
@@ -68,6 +68,10 @@ export const DEFERRED_BACKDROP_AREA_IDS = [
   'volcano',
   'seatemple',
   'toyland',
+  'skytemple',
+  'ice',
+  'darkforest',
+  'castle',
 ] as const
 
 const DEFERRED_ALT = DEFERRED_BACKDROP_AREA_IDS.join('|')

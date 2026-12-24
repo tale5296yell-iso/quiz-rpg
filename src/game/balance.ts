@@ -73,7 +73,7 @@ export type CompanionSkillsBalance = {
   /** おうえん（ランク2）：ほかの仲間（気絶していない子）の クールタイムを amount ずつ へらす（戻す技を持つ子には効かない） */
   readonly cheer: Tiered<TierCooldown & { readonly amount: number }>
   /** ふんばり（ランク2）：このターンの敵の番、仲間は HP 0 にならず 1 で残る（新しい欄なし。battle.skillUsers から読む） */
-  readonly endure: Tiered<TierCooldown>
+  readonly endure: Tiered<TierCooldown & { readonly floor?: number }>
   /**
    * まけない2ばい（ランク3。M28 の D2）：次の正解 × power。まちがえても消えず、正解するまで残る。
    * uses 回の正解まで効く。2ばい より クールタイムを1つ重くして「消えない」の分を払う
@@ -93,6 +93,10 @@ export type CompanionSkillsBalance = {
   readonly openBook: SkillCooldown & { readonly starBoost: number }
   /** なんどでも（クマゴン）：次の正解 × power。まちがえても消えず、正解するまで残る */
   readonly persistDouble: SkillCooldown & { readonly power: number }
+  readonly guardCircle: Tiered<TierCooldown & { readonly times: number }>
+  readonly tailwind: SkillCooldown & { readonly uses: number; readonly evolvedUses: number }
+  readonly iceHeart: SkillCooldown & { readonly uses: number; readonly evolvedUses: number }
+  readonly shadowHide: SkillCooldown & { readonly uses: number; readonly evolvedUses: number }
   readonly surpriseBox: SkillCooldown
   /** 波の壁はかばうと同じ枠で、受け手を変えずに1匹ごとのダメージを抑える。 */
   readonly waveWall: SkillCooldown & {
@@ -187,6 +191,10 @@ const artFamily = {
   本気: 'honki',
   波の壁: 'waveWall',
   びっくり箱: 'surpriseBox',
+  守りの輪: 'guardCircle',
+  追い風: 'tailwind',
+  氷の心: 'iceHeart',
+  闇隠れ: 'shadowHide',
 } as const satisfies Readonly<Record<string, CompanionSkillId>>
 
 export type AllyArt = {
@@ -412,6 +420,18 @@ export type Balance = {
     }
     readonly shionoaizu: SpellBalance & { readonly amount: number }
     readonly yobinaoshi: SpellBalance & {
+      readonly evolveArea: string
+      readonly evolvedCooldown: number
+    }
+    readonly betsunomichi: SpellBalance & {
+      readonly evolveArea: string
+      readonly evolvedCooldown: number
+    }
+    readonly erabiboshi: SpellBalance & {
+      readonly evolveArea: string
+      readonly evolvedCooldown: number
+    }
+    readonly mitooshi: SpellBalance & {
       readonly evolveArea: string
       readonly evolvedCooldown: number
     }
@@ -773,6 +793,81 @@ export const BALANCE = {
     ...arts(['tamategame-seatemple'], '波の壁', { ct: 7, turns: 2 }, { ct: 7, turns: 3 }),
     ...arts(['komarisu-toyland'], '星上げ', { ct: 3, turns: 3 }, { ct: 3, turns: 4 }),
     ...arts(['nikoperi-toyland'], 'びっくり箱', { ct: 6, amt: 2 }, { ct: 6, turns: 2, amt: 2 }),
+    // ランク4。既存の仲間は変更せず、加入時から段5になる仲間にも進化前の値を用意する。
+    ...arts(
+      ['soratsubame-skytemple', 'yoroipen-ice', 'yamineko-darkforest', 'rappagaeru-castle'],
+      '得意呼び',
+      { ct: 2, amt: 2, extra: 1 },
+      { ct: 2, amt: 3, extra: 1 },
+    ),
+    ...arts(
+      ['tsubasaneko-skytemple', 'kuromimi-darkforest'],
+      '星上げ',
+      { ct: 3, turns: 4 },
+      { ct: 3, turns: 5 },
+    ),
+    ...arts(
+      ['haneuma-skytemple', 'kagebishin-darkforest', 'urokohei-castle'],
+      '連携',
+      { ct: 3, amt: 3, extra: 1 },
+      { ct: 3, amt: 3, extra: 2 },
+    ),
+    ...arts(
+      ['guriffu-skytemple', 'kagehyou-darkforest', 'shirozou-castle'],
+      '起こす',
+      { ct: 5 },
+      { ct: 4 },
+    ),
+    ...arts(
+      ['hakucho-skytemple', 'koorigitsune-ice', 'yorume-darkforest', 'gagoyagi-castle'],
+      '早読み',
+      { ct: 3, amt: 4 },
+      { ct: 3, amt: 5 },
+    ),
+    ...arts(
+      ['kondoru-skytemple', 'hyougaguma-ice', 'kokejika-darkforest', 'kanmurijishi-castle'],
+      '守りの輪',
+      { ct: 5, turns: 2 },
+      { ct: 5, turns: 3 },
+    ),
+    ...arts(
+      ['gorotachi-skytemple', 'fubukizuno-ice', 'yamikiba-darkforest', 'hatanoshishi-castle'],
+      '2倍',
+      { ct: 2, turns: 2 },
+      { ct: 2, turns: 3 },
+    ),
+    ...arts(
+      ['kinwashi-skytemple', 'kachikochin-ice', 'tatesai-castle'],
+      '踏ん張り',
+      { ct: 2, amt: 1 },
+      { ct: 2, amt: 2 },
+    ),
+    ...arts(
+      [
+        'kumoryu-skytemple',
+        'tateazarashi-ice',
+        'ookiba-ice',
+        'kinoshishi-darkforest',
+        'hihiban-castle',
+      ],
+      'かばう',
+      { ct: 3, turns: 4 },
+      { ct: 3, turns: 5 },
+    ),
+    ...arts(['tenshiro-skytemple', 'hikarimonga-darkforest'], 'かけら集め', { ct: 0 }, { ct: 0 }),
+    ...arts(
+      ['yumiten-ice', 'kitsunebi-darkforest', 'mantowashi-castle'],
+      '負けない2倍',
+      { ct: 3, turns: 2 },
+      { ct: 3, turns: 3 },
+    ),
+    // ★2でも闇隠れの2問だけで次の応援がたまらないようにする。
+    ...arts(['tsunonaito-ice'], '応援', { ct: 3, amt: 3 }, { ct: 3, amt: 4 }),
+    ...arts(['kiraoko-ice', 'kinyuni-castle'], '経験アップ', { ct: 0 }, { ct: 0 }),
+    ...arts(['amatsubasa-skytemple'], '追い風', { ct: 6, turns: 3 }, { ct: 6, turns: 5 }),
+    ...arts(['shizukazuno-ice'], '氷の心', { ct: 6 }, { ct: 6, turns: 2 }),
+    ...arts(['maou-castle'], '本気', { ct: 5 }, { ct: 4 }),
+    ...arts(['shizumori-darkforest'], '闇隠れ', { ct: 6, turns: 2 }, { ct: 5, turns: 2 }),
   },
   difficultyWeights: {
     relaxed: [40, 30, 20, 8, 2],
@@ -802,6 +897,10 @@ export const BALANCE = {
     volcano: { base: 520 },
     seatemple: { base: 600 },
     toyland: { base: 690 },
+    skytemple: { base: 660 },
+    ice: { base: 700 },
+    darkforest: { base: 760 },
+    castle: { base: 835 },
   },
   bossStats: {
     'kumagon-forest': { hp: { relaxed: 40, normal: 86, challenge: 96 }, attack: { relaxed: 5 } },
@@ -849,6 +948,22 @@ export const BALANCE = {
       hp: { relaxed: 1430, normal: 3200, challenge: 3720 },
       attack: { relaxed: 26, normal: 46, challenge: 48 },
     },
+    'amatsubasa-skytemple': {
+      hp: { relaxed: 1620, normal: 3660, challenge: 4230 },
+      attack: { relaxed: 30, normal: 51, challenge: 53 },
+    },
+    'shizukazuno-ice': {
+      hp: { relaxed: 1850, normal: 4130, challenge: 4820 },
+      attack: { relaxed: 32, normal: 54, challenge: 56 },
+    },
+    'maou-castle': {
+      hp: { relaxed: 2440, normal: 5330, challenge: 6150 },
+      attack: { relaxed: 36, normal: 60, challenge: 62 },
+    },
+    'shizumori-darkforest': {
+      hp: { relaxed: 2120, normal: 4700, challenge: 5500 },
+      attack: { relaxed: 34, normal: 57, challenge: 59 },
+    },
   },
   party: {
     // 最初の仲間 キノコン（ふつう。docs/monster-roster.md）1匹で、v0.3 までの いその HP（24 ＋6/Lv）から始める。
@@ -881,6 +996,7 @@ export const BALANCE = {
           { cooldown: 3, uses: 1 },
           { cooldown: 2, uses: 1 },
           { cooldown: 2, uses: 2 },
+          { cooldown: 2, uses: 3 },
         ],
         power: 2,
       },
@@ -891,6 +1007,7 @@ export const BALANCE = {
           { cooldown: 3, uses: 2 },
           { cooldown: 3, uses: 3 },
           { cooldown: 3, uses: 4 },
+          { cooldown: 3, uses: 5 },
         ],
         power: 1,
       },
@@ -901,6 +1018,7 @@ export const BALANCE = {
           { cooldown: 2, replaceBoost: 0, slots: 1 },
           { cooldown: 2, replaceBoost: 1, slots: 1 },
           { cooldown: 2, replaceBoost: 1, slots: 2 },
+          { cooldown: 2, replaceBoost: 1, slots: 3 },
         ],
         starBoost: 1,
       },
@@ -911,6 +1029,7 @@ export const BALANCE = {
           { cooldown: 4, amount: 3 },
           { cooldown: 3, amount: 3 },
           { cooldown: 3, amount: 4 },
+          { cooldown: 3, amount: 5 },
         ],
       },
       cover: {
@@ -920,6 +1039,7 @@ export const BALANCE = {
           { cooldown: 3, times: 2 },
           { cooldown: 3, times: 3 },
           { cooldown: 3, times: 4 },
+          { cooldown: 3, times: 5 },
         ],
       },
       // ランク2の型（M24 の D2。値は仮。雪山の sim と いそが触って決める）
@@ -929,6 +1049,7 @@ export const BALANCE = {
           { cooldown: 3, cap: 2 },
           { cooldown: 3, cap: 3 },
           { cooldown: 3, cap: 4 },
+          { cooldown: 3, cap: 5 },
         ],
       },
       cheer: {
@@ -937,16 +1058,21 @@ export const BALANCE = {
           { cooldown: 4, amount: 2 },
           { cooldown: 4, amount: 3 },
           { cooldown: 3, amount: 3 },
+          { cooldown: 3, amount: 4 },
         ],
       },
       // ふんばり の段4 は CT2（★2 は ランク3 から最大HP。CT2 を ★2 で下げると空振りになるため）
-      endure: { fromTier: 2, tiers: [{ cooldown: 4 }, { cooldown: 3 }, { cooldown: 2 }] },
+      endure: {
+        fromTier: 2,
+        tiers: [{ cooldown: 4 }, { cooldown: 3 }, { cooldown: 2 }, { cooldown: 2, floor: 2 }],
+      },
       // ランク3の型（M28 の D2。値は仮。図書館の sim と いそが触って決める）
       steadyDouble: {
         fromTier: 3,
         tiers: [
           { cooldown: 3, uses: 1 },
           { cooldown: 3, uses: 2 },
+          { cooldown: 3, uses: 3 },
         ],
         power: 2,
       },
@@ -955,11 +1081,22 @@ export const BALANCE = {
         tiers: [
           { cooldown: 6, healRate: 0.5 },
           { cooldown: 5, healRate: 1 },
+          { cooldown: 4, healRate: 1 },
         ],
       },
       // ひらくほん（ショカン。M28 の D3。仮）
       openBook: { cooldown: 6, evolvedCooldown: 5, starBoost: 1 },
       persistDouble: { cooldown: 6, evolvedCooldown: 5, power: 2 },
+      guardCircle: {
+        fromTier: 4,
+        tiers: [
+          { cooldown: 5, times: 2 },
+          { cooldown: 5, times: 3 },
+        ],
+      },
+      tailwind: { cooldown: 6, evolvedCooldown: 6, uses: 3, evolvedUses: 5 },
+      iceHeart: { cooldown: 6, evolvedCooldown: 6, uses: 1, evolvedUses: 2 },
+      shadowHide: { cooldown: 6, evolvedCooldown: 5, uses: 2, evolvedUses: 2 },
       surpriseBox: { cooldown: 6, evolvedCooldown: 6 },
       waveWall: { cooldown: 7, evolvedCooldown: 7, uses: 2, evolvedUses: 3, damage: 1 },
       honki: { cooldown: 6, evolvedCooldown: 5, power: 3 },
@@ -1056,12 +1193,16 @@ export const BALANCE = {
       persistDouble: 'cooldown',
       honki: 'cooldown',
       waveWall: 'cooldown',
+      guardCircle: 'cooldown',
+      tailwind: 'cooldown',
+      iceHeart: 'cooldown',
+      shadowHide: 'cooldown',
       surpriseBox: 'cooldown',
       favoriteStar: 'cooldown',
       resetAllies: 'cooldown',
       harvest: 'cooldown',
       chain: 'cooldown',
-      cheer: 'cooldown',
+      cheer: ['cooldown', 'cooldown', 'cooldown', 'maxHp'],
       endure: ['cooldown', 'cooldown', 'maxHp'],
       hearth: 'cooldown',
       oonigiwai: 'cooldown',
@@ -1089,7 +1230,12 @@ export const BALANCE = {
     mamorinotate: { cooldown: 6, learnAfterClears: 1 },
     futatsukeshi: { cooldown: 4, learnAfterClears: 2, removeCount: 2 },
     yobinaoshi: { cooldown: 3, learnAfterClears: 3, evolveArea: 'toyland', evolvedCooldown: 2 },
-    betsunomichi: { cooldown: 6, learnAfterClears: 4 },
+    betsunomichi: {
+      cooldown: 6,
+      learnAfterClears: 4,
+      evolveArea: 'darkforest',
+      evolvedCooldown: 5,
+    },
     // あったか スープ（M24 の Q1・D6。ユキオサに勝つと覚える。クールタイムは仮。雪山の sim で決める）
     attakasupu: { cooldown: 10, learnAfterClears: 5 },
     // サービス もんだい（M25 の Q1・D3 の案 A。ミケオンドに勝つと覚える。クールタイムは仮）
@@ -1098,9 +1244,9 @@ export const BALANCE = {
     // 下げた子を次の こうたい で満タンで戻せ、なおしや と組むと いやし より強い回復になっていた）。cooldown 1 は「使った」の印
     koutai: { cooldown: 1, learnAfterClears: 7, perStage: true },
     // えらびぼし（M27 の Q2・D3 の案 D。テンモンに勝つと覚える。クールタイムは仮）
-    erabiboshi: { cooldown: 6, learnAfterClears: 8 },
+    erabiboshi: { cooldown: 6, learnAfterClears: 8, evolveArea: 'skytemple', evolvedCooldown: 5 },
     // みとおし（M28 の D4・Q1）：敵の次の番（ねらう仲間とダメージの幅）を先に見せる。ショカンに勝って覚える
-    mitooshi: { cooldown: 5, learnAfterClears: 9 },
+    mitooshi: { cooldown: 5, learnAfterClears: 9, evolveArea: 'ice', evolvedCooldown: 4 },
     // わけあい（M29）：HPを移す。こうたいと別に1ステージ1回
     wakeai: { cooldown: 1, learnAfterClears: 10, perStage: true },
     shionoaizu: { cooldown: 1, learnAfterClears: 11, perStage: true, amount: 1 },

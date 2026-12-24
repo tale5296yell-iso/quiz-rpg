@@ -1,4 +1,5 @@
 // v10 → v11。途中のステージでは仲間の技を旧仕様で保ち、次の挑戦から新仕様を使う。
+
 import { describe, expect, it } from 'vitest'
 import { readRawContent } from '../scripts/lib/fs-content.ts'
 import { parseContent } from '../src/data/parseContent.ts'
@@ -9,6 +10,7 @@ import { BALANCE } from '../src/game/balance.ts'
 import { createGameContext } from '../src/game/context.ts'
 import { companionInfo } from '../src/game/party.ts'
 import { modernSkills } from '../src/game/skillRules.ts'
+import { beforeV13 } from './fixtures/beforeV13.ts'
 import { deepFreeze } from './fixtures/deepFreeze.ts'
 import {
   act,
@@ -79,7 +81,7 @@ function roundTrip(save: Save) {
 describe('仲間の技の更新 v10 → v11', () => {
   it('新規作成とステージ外の移行は新仕様。旧アプリは新版の保存を読み込まない', () => {
     const base = fresh()
-    expect(base.schemaVersion).toBe(12)
+    expect(base.schemaVersion).toBe(13)
     expect(modernSkills(base)).toBe(true)
     expect(read({ ...base, schemaVersion: 10 })).toEqual(base)
     expect(decodeSave(base, ctx, { current: 10 })).toEqual({ ok: false, reason: 'newerVersion' })
@@ -90,7 +92,7 @@ describe('仲間の技の更新 v10 → v11', () => {
     const field = read(raw)
     expect(field).toEqual({
       ...raw,
-      schemaVersion: 12,
+      schemaVersion: 13,
       run: { ...raw.run, legacySkills: true, legacyZakoCount: true },
     })
     expect(companionInfo(field, jelly, ctx)).toMatchObject({ art: null, maxHp: 17, cooldown: 3 })
@@ -98,7 +100,9 @@ describe('仲間の技の更新 v10 → v11', () => {
     expect(parseImportText(file, ctx)).toEqual({ ok: true, save: field, repairs: [] })
     const question = choose(act(field, { type: 'advance' }, ctx), ctx)
     const { legacySkills: _old, legacyZakoCount: _count, ...run } = runOf(question)
-    expect(read({ ...question, schemaVersion: 10, run })).toEqual(question)
+    expect(
+      read({ ...question, schemaVersion: 10, run: { ...run, battle: beforeV13(run.battle) } }),
+    ).toEqual(question)
     roundTrip(question)
   })
 
@@ -167,7 +171,7 @@ describe('仲間の技の更新 v10 → v11', () => {
           ...runOf(target),
           stageIndex: target === boss ? 4 : 0,
           members: runOf(old).members.map((m) => ({ ...m, hp: 0 })),
-          battle: { ...battleOf(target), phase: 'lost' },
+          battle: { ...beforeV13(battleOf(target)), phase: 'lost' },
         },
       })
       const retry = act(lost, { type: target === boss ? 'retryBoss' : 'restartStage' }, ctx)

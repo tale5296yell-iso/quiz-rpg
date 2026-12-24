@@ -45,3 +45,9 @@ describe('みとおし の知らせ（M28 の D4）', () => {
     )
   })
 })
+
+it('守りの輪で単体攻撃を分けるとき、全員にかかる値を知らせる', () => {
+  expect(mitooshiMessage({ ...base, targetIds: ['a', 'b'] }, nameOf)).toBe(
+    say(SKILL_BATTLE.mitooshiSweep, { low: 4, high: 6, strong: '' }),
+  )
+})

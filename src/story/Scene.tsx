@@ -134,6 +134,7 @@ export function Scene({
   mode,
   guard,
   seenArt,
+  onLetterRead,
   onArt,
   star = SAMPLE_STAR,
   gallery = false,
@@ -149,7 +150,12 @@ export function Scene({
   const showBoss = meeting || (gallery && scene.kind === 'boss')
   const over = scene.kind === 'tutorial' || (scene.kind === 'boss' && !showBoss)
   const [shown, setShown] = useState<Shown>(() => {
-    const index = seenArt === undefined ? 0 : resumeIndex(steps, seenArt)
+    const index =
+      meeting && scene.afterLetter
+        ? steps.findIndex((step) => step.kind === 'letter') + 1
+        : seenArt === undefined
+          ? 0
+          : resumeIndex(steps, seenArt)
     const first = meeting
       ? 'meet'
       : steps[index]?.kind === 'card'
@@ -377,7 +383,7 @@ export function Scene({
     for (const a of layer.current?.getAnimations() ?? []) a.updatePlaybackRate(HURRY)
   }
   forward.current = () => {
-    if (!leaving) go(index + 1)
+    if (!leaving && step.kind === 'still') go(index + 1)
   }
   const line = step.kind === 'talk' ? step.line : null
   const art = 'art' in step ? step.art : null
@@ -391,7 +397,8 @@ export function Scene({
   const onTap = stepGuard(
     guard(
       () => {
-        if (closing !== null) return
+        // 手紙を閉じる経路は［読んだよ］だけ。背後の会話を進めて読了印を飛ばさない。
+        if (closing !== null || letter !== null) return
         hurry()
         const passed = performance.now() - shownAt
         if (title && !leaving && !reduced && passed < TITLE_IN_MS) return
@@ -589,6 +596,7 @@ export function Scene({
         <button
           type="button"
           className="st-tap"
+          disabled={letter !== null}
           onClick={onTap}
           aria-label={toPlainText(STORY_LABEL.next)}
         />
@@ -613,7 +621,11 @@ export function Scene({
           heading={STORY_LABEL.letterGot}
           closing={closing !== null || leaving}
           onClose={stepGuard(
-            guard(() => go(index + 1)),
+            guard(() => {
+              if (closing !== null) return
+              onLetterRead?.()
+              go(index + 1)
+            }),
             { silent: true },
           )}
         />

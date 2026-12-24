@@ -491,7 +491,7 @@ function checkAreas(
     const themeCount = zako.filter((m) => theme.includes(m.weakness)).length
     const ratio = zako.length === 0 ? 0 : themeCount / zako.length
     const { min, max } = balance.contentRules.themeWeaknessRatio
-    if (ratio < min || ratio > max) {
+    if (theme.length > 0 && (ratio < min || ratio > max)) {
       warning(
         where,
         `テーマを弱点にするザコが ${themeCount}/${zako.length} です（目安は ${Math.round(min * 100)}〜${Math.round(max * 100)}%）`,

@@ -446,8 +446,18 @@ export function App() {
       return
     }
     const now = Date.now()
+    if (
+      (storyScene.kind === 'won' || storyScene.kind === 'ending') &&
+      storyScene.areaId === 'castle'
+    ) {
+      dispatch({ type: 'castleHome', now })
+      return
+    }
     const tip = sceneTip(storyScene)
-    const letter = storyScene.kind === 'ending' ? [letterTip(storyScene.areaId)] : []
+    const letter =
+      storyScene.kind === 'ending' && storyScene.areaId !== 'skytemple'
+        ? [letterTip(storyScene.areaId)]
+        : []
     if (tip !== null) dispatch({ type: 'storySeen', tips: [tip, ...letter], now })
     if (storyScene.kind === 'prologue') setArriving(true)
     if (storyScene.kind === 'boss' || storyScene.kind === 'tutorial' || storyScene.kind === 'won')
@@ -558,6 +568,7 @@ export function App() {
       <div
         ref={transition.hostRef}
         className="scr"
+        inert={storyScene !== null}
         data-tx={txName}
         style={phase === null ? undefined : ({ '--tx-ms': `${phase.ms}ms` } as CSSProperties)}
       >
@@ -619,9 +630,36 @@ export function App() {
         <story.Scene
           key={replay ? 'replay' : storyId}
           scene={storyScene}
+          sound={state.device.sound}
+          {...((storyScene.kind === 'won' || storyScene.kind === 'ending') &&
+          storyScene.areaId === 'castle' &&
+          save
+            ? {
+                seenArt: (page: string) =>
+                  save.tutorial.seenTips.includes(`story:castle:at:${page}`),
+                onArt: (page: string) =>
+                  dispatch({
+                    type: 'storySeen',
+                    tips: [`story:castle:at:${page}`],
+                    now: Date.now(),
+                  }),
+                onLetterRead: () =>
+                  dispatch({ type: 'storySeen', tips: [letterTip('castle')], now: Date.now() }),
+              }
+            : {})}
           ctx={ctx}
           mode={mode}
           guard={guard}
+          {...(storyScene.kind === 'boss' && storyScene.first
+            ? {
+                onLetterRead: () =>
+                  dispatch({
+                    type: 'storySeen',
+                    tips: [letterTip(storyScene.areaId)],
+                    now: Date.now(),
+                  }),
+              }
+            : {})}
           {...(storyScene.kind === 'prologue' && !replay && save !== null
             ? {
                 // 途中でアプリを閉じても、見ていた絵のはじめから（もう一度見るときは、最初から）

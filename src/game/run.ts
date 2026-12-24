@@ -1,6 +1,14 @@
 import { prepareArt } from './allyAttack.ts'
 import { guardState } from './allyGuard.ts'
-import { limitedSpell, pausesOnBoost, TIDE_USER, tidePlan } from './allySupport.ts'
+import {
+  canAdvance,
+  limitedSpell,
+  pausesOnBoost,
+  TIDE_USER,
+  tidePlan,
+  usedSupport,
+} from './allySupport.ts'
+import { duration, isTimedEffect, remainingEffects, skippedBy } from './battleEffects.ts'
 // エリアの進行と戦闘の状態遷移（design.md 3.2・4章・8.8、M2 の 2.3、M7 の D1〜D5、M13 の D3、M19 の D2〜D9）。
 // エリアはステージ（ザコ数体のまとまり）に分かれる。ステージの頭で仲間は全快、最後のステージの奥にボス。
 // 戦うのは仲間（つれていく3匹まで）。いそ は クイズに答え、スキルで支える（M19 の N1・N3）。
@@ -63,7 +71,6 @@ import { lossStreakOf } from './save.ts'
 import {
   applyFavoriteCall,
   applyOpenBook,
-  isEnduring,
   resetTargets,
   reviveTarget,
   reviveTargets,
@@ -650,6 +657,9 @@ function startBattle(
     current: null,
     prepared: null,
     cover: null,
+    tailwind: null,
+    iceHeart: null,
+    shadowHide: null,
     skillUsers: [],
     shield: false,
     rerolled: false,
@@ -770,10 +780,16 @@ function tickMembers(
   genre: GenreId,
   ctx: GameContext,
 ): Member[] {
+  const battle = save.run?.battle
+  const wind = battle?.tailwind && !usedSupport(battle, 'ally', ctx)
   return members.map((m) => {
     if (isFainted(m) || m.cooldown === 0 || pausesOnBoost(save, m.id, ctx)) return m
-    const favorite = ctx.index.monsterById.get(m.id)?.favorite === genre
-    return { ...m, cooldown: Math.max(0, m.cooldown - (favorite ? 2 : 1)) }
+    const monster = ctx.index.monsterById.get(m.id)
+    const extra = wind && canAdvance(monster?.skill) ? 1 : 0
+    return {
+      ...m,
+      cooldown: Math.max(0, m.cooldown - (monster?.favorite === genre ? 2 : 1) - extra),
+    }
   })
 }
 
@@ -896,7 +912,9 @@ function answer(c: BattleCtx, choice: string): Outcome | null {
           bestComboInRun: Math.max(base.bestComboInRun, comboAfter),
           battle: {
             ...c.battle,
+            cover: enemyHp === 0 ? null : c.battle.cover,
             ...turn?.battle,
+            ...remainingEffects(c.battle, afterTurn.members, enemyHp === 0 ? 'win' : 'correct'),
             phase: 'result',
             current: answeredCurrent,
             enemyHp,
@@ -919,7 +937,7 @@ function answer(c: BattleCtx, choice: string): Outcome | null {
   if (c.run.combo > 0) events.push({ type: 'comboReset', previous: c.run.combo })
   // ため は外すと消える（なんどでも は、正解するまで残る）
   const prepared = c.battle.prepared
-  const keep = prepared?.keepOnMiss === true
+  const keep = !!c.battle.iceHeart || prepared?.keepOnMiss === true
   if (prepared !== null && !keep) events.push({ type: 'preparedLost', prepared: prepared.kind })
   const turn = enemyTurn(c, base, true)
   events.push(...turn.events)
@@ -934,6 +952,7 @@ function answer(c: BattleCtx, choice: string): Outcome | null {
         battle: {
           ...c.battle,
           ...turn.battle,
+          ...remainingEffects(c.battle, turn.run.members, 'miss'),
           phase: 'result',
           current: answeredCurrent,
           prepared: keep ? prepared : null,
@@ -1034,6 +1053,16 @@ function enemyTurn(
   tutorial: Save['tutorial']
   battle: Pick<BattleState, 'enemyTurns' | 'charging' | 'shield' | 'cover'>
 } {
+  if (skippedBy(c.battle, miss)) {
+    const { enemyTurns, charging, shield, cover } = c.battle
+    return {
+      run,
+      taken: 0,
+      events: [],
+      tutorial: c.save.tutorial,
+      battle: { enemyTurns, charging, shield, cover },
+    }
+  }
   const enemyTurns = c.battle.enemyTurns + 1
   const { multiplier } = c.ctx.balance.bossCharge
   const chargeNow = isChargeTurn(c.monster, enemyTurns, c.battle.charging, c.ctx.balance)
@@ -1068,7 +1097,7 @@ function enemyTurn(
     // たてで防いだ番は、かばう を減らさない
     covered = !shielded
     coverAfter = cover
-  } else if (sweep) {
+  } else if (sweep || guard.guardCircle) {
     targets = active
   } else {
     // ねらう仲間は戦闘の状態から決める（みとおし で先に見せた とおりに。M28 の D4。enemyIntent.ts）
@@ -1084,7 +1113,7 @@ function enemyTurn(
     ]
   }
   // 全体攻撃でも1回だけ消費する。盾で防いだ番と、受け流しの待機中は残す。
-  if (coverAfter && (covered || (guard.waveWall && !shielded))) {
+  if (coverAfter && (covered || ((guard.guardCircle || guard.waveWall) && !shielded))) {
     coverAfter = coverAfter.left > 1 ? { ...coverAfter, left: coverAfter.left - 1 } : null
   }
   // 全体攻撃は1匹ぶんを強める（予告があるので。いその決定 2026-12-11）
@@ -1093,6 +1122,11 @@ function enemyTurn(
   const { low, high } = damageRange(base, c.ctx.balance)
   const rolled: number[] = []
   for (const _target of targets) {
+    // 守りの輪は単体攻撃を一度だけ引き、同じ量を分けて受ける。
+    if (guard.guardCircle && !sweep && rolled.length > 0) {
+      rolled.push(at(rolled, 0))
+      continue
+    }
     let sum = 0
     for (let k = 0; k < times; k++) {
       const [v, next] = nextInt(rng, low, high)
@@ -1101,9 +1135,13 @@ function enemyTurn(
     }
     rolled.push(sum)
   }
-  // ふんばり（M24 の D2）：このターンに使っていれば、仲間は HP 0 にならず 1 で残る（全体攻撃・ためた攻撃も）。
+  // ふんばり（M24 の D2）：このターンに使っていれば、仲間は HP 0 にならず 1（段5は2）で残る（全体攻撃・ためた攻撃も）。
   // hits を作った直後、fatal などの判定の前にかける。damage は攻撃の量のまま（受けた量の記録を スキルで買えないように）
-  const floor = isEnduring(c.battle, c.ctx) ? 1 : 0
+  const enduring = c.battle.skillUsers.find(
+    (id) => c.ctx.index.monsterById.get(id)?.skill === 'endure',
+  )
+  const info = enduring ? companionInfo(c.save, enduring, c.ctx) : null
+  const floor = info ? (tierValue(c.ctx.balance.party.skills.endure, info.tier).floor ?? 1) : 0
   const hits = targets.map((t, i) => {
     const damage = shielded ? 0 : at(rolled, i)
     const hpAfter =
@@ -1138,7 +1176,10 @@ function enemyTurn(
     events.push({ type: 'sweepWarning' })
   }
   // 発動した子が気絶したら防御を解除し、ほかの子の技を使えるようにする。
-  if (guard.waveWall && hits.some((h) => h.fainted && h.targetId === coverAfter?.by))
+  if (
+    (guard.guardCircle || guard.waveWall) &&
+    hits.some((h) => h.fainted && h.targetId === coverAfter?.by)
+  )
     coverAfter = null
   const afterRun: RunState = { ...run, members, rngState: rng }
   const showHealIntro = hits.some((h) =>
@@ -1564,6 +1605,14 @@ function applySkill(c: BattleCtx, companionId: string): Outcome | null {
   }
   let battle: BattleState = { ...c.battle, skillUsers: [...c.battle.skillUsers, companionId] }
   const events: GameEvent[] = [{ type: 'companionSkill', companionId, skill }]
+  if (isTimedEffect(skill)) {
+    const effect = { by: companionId, left: duration(skill, info.evolved, c.ctx) }
+    return { save: { ...c.save, run: { ...run, battle: { ...battle, [skill]: effect } } }, events }
+  }
+  if (skill === 'guardCircle') {
+    const cover = { by: companionId, left: tierValue(skills.guardCircle, info.tier).times }
+    return { save: { ...c.save, run: { ...run, battle: { ...battle, cover } } }, events }
+  }
   if (info.art) {
     const art = info.art
     const prepared = prepareArt(companionId, art, c.ctx)
@@ -2090,6 +2139,7 @@ function koutai(
   const [fresh] = freshMembers(c.save, [incoming], c.ctx)
   if (fresh === undefined) return null
   const prepared = c.battle.prepared?.by === out ? null : c.battle.prepared
+  const members = run.members.map((m) => (m.id === out ? fresh : m))
   const cover = c.battle.cover?.by === out ? null : c.battle.cover
   const events: GameEvent[] = [{ type: 'spellCast', spell: 'koutai', out, in: incoming }]
   if (c.battle.prepared !== null && prepared === null) {
@@ -2100,8 +2150,8 @@ function koutai(
       ...c.save,
       run: {
         ...run,
-        members: run.members.map((m) => (m.id === out ? fresh : m)),
-        battle: { ...c.battle, prepared, cover },
+        members,
+        battle: { ...c.battle, prepared, cover, ...remainingEffects(c.battle, members, 'swap') },
       },
     },
     events,

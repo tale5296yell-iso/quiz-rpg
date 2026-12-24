@@ -74,7 +74,7 @@ export type Scenario = {
   readonly training?: boolean
 }
 
-/** sim で遊ばせるエリア（森 → 洞窟 → 遺跡 → 果物の島 → 雪山の村 → お祭りの町 → からくり工場 → 星の天文台 → 魔法の図書館 → 火山の谷 → 海の底の神殿 → おもちゃの国 と続けて遊ぶ。M15 の D9。本物の値は M16・M17・M23〜M31） */
+/** sim で遊ばせるエリア（森 → 洞窟 → 遺跡 → 果物の島 → 雪山の村 → お祭りの町 → からくり工場 → 星の天文台 → 魔法の図書館 → 火山の谷 → 海の底の神殿 → おもちゃの国 → 空の神殿 → 氷の城塞 → 闇の森 と続けて遊ぶ。M15 の D9。本物の値は M16・M17・M23〜M34） */
 export const SIM_AREA_IDS = [
   'forest',
   'cave',
@@ -88,6 +88,10 @@ export const SIM_AREA_IDS = [
   'volcano',
   'seatemple',
   'toyland',
+  'skytemple',
+  'ice',
+  'darkforest',
+  'castle',
 ] as const
 export type SimAreaId = (typeof SIM_AREA_IDS)[number]
 export const SIM_AREA_LABELS: Readonly<Record<SimAreaId, string>> = {
@@ -103,6 +107,10 @@ export const SIM_AREA_LABELS: Readonly<Record<SimAreaId, string>> = {
   volcano: 'エリア10（火山の谷）',
   seatemple: 'エリア11（海の底の神殿）',
   toyland: 'エリア12（おもちゃの国）',
+  skytemple: 'エリア13（空の神殿）',
+  ice: 'エリア14（氷の城塞）',
+  darkforest: 'エリア15（闇の森）',
+  castle: 'エリア16（魔王の城）',
 }
 
 /**
@@ -165,6 +173,10 @@ export const PARTY_SIZE_BY_AREA: Readonly<Record<SimAreaId, number>> = {
   volcano: 3,
   seatemple: 3,
   toyland: 3,
+  skytemple: 3,
+  ice: 3,
+  darkforest: 3,
+  castle: 3,
 }
 /** 足す仲間のスキルの順（そのエリアまでのザコから、まだ仲間でない子を、この順に選ぶ。ありがちな「混ぜ」の組） */
 export const ADDED_SKILL_ORDER: readonly CompanionSkillId[] = [
@@ -421,7 +433,7 @@ const baseTargets = (area: SimAreaId): Target[] => [
           ? 125
           : area === 'festival' || area === 'factory' || area === 'observatory'
             ? 192
-            : area === 'library' || area === 'volcano' || area === 'seatemple' || area === 'toyland'
+            : SIM_AREA_IDS.indexOf(area) >= SIM_AREA_IDS.indexOf('library')
               ? 224
               : 160,
     area,

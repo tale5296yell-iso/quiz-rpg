@@ -119,15 +119,19 @@ describe('仲間の新しい技と画面表示', () => {
     expect(v?.members[0]?.need).toBe(4)
     expect(v?.members[0]?.skillRule).toBeNull()
   })
-  it('攻撃を強くした仲間とスキルがたまらないほかの仲間を区別する', () => {
+  it('倍率の発動とスキル待ちは顔の下に出さず、読み上げと詳細に残す', () => {
     const save = ready([mushroom, jelly])
     const next = act(save, { type: 'useSkill', companionId: mushroom }, ctx)
     const v = battleView(next, ctx)
     const m = v?.members[0]
     if (!m) throw new Error('仲間がいない')
     expect(m.pausePower).toBe(2)
-    expect(toPlainText(memberChip(m, m.need, false))).toBe('発動中')
-    expect(toPlainText(memberChip({ ...m, state: 'wait' }, m.need, false))).toBe('スキル待ち')
+    const waiting = { ...m, state: 'wait' as const }
+    expect(memberChip(m, m.need, false)).toBe('')
+    expect(memberChip(waiting, m.need, false)).toBe('')
+    expect(toPlainText(memberChip(m, m.need, false, 'aria'))).toBe('発動中')
+    expect(toPlainText(memberChip(waiting, m.need, false, 'aria'))).toBe('スキル待ち')
+    expect(next.run?.battle?.prepared?.power).toBe(2)
     expect(v?.members[1]?.pausePower).toBeNull()
   })
   it('巣立ちで経験値に差が出たら、顔の順に実際の獲得量を表示する', () => {

@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react'
 // 仲間の顔の欄（M19 の D11。なかまの帯の中に横に並べる。敵のすぐ下）と、顔を押したときの窓。
 // 顔のまわりの輪は、仲間の スキルの貯まり（正解の数の粒。得意で2つ）。顔の左上に得意のジャンルのアイコン（案 d）。
-// 顔の下の端は、発動できれば宝石、満タンでも使えなければ鍵。ため中・かばう・きぜつなどは文字で示す。
+// 顔の下の端は、発動できれば宝石、満タンでも使えなければ鍵。かばう・きぜつなどは文字で示す。
 // Lv は顔を押した窓にだけ出す（U1）。
 // 判断は battleView（純粋関数）。再生中は cue の HP と貯まりを出す（攻撃の後に輪が満ちる。U3）。
 
@@ -93,7 +93,9 @@ export function PartyRow({
         const jump = strike ? (strike.favorite ? 'face-jump-big' : 'face-jump') : ''
         const aim = fainted ? null : aimLabel(m, foreseen)
         const showAim = aim !== null
-        const chip = fainted ? say(BATTLE.faintedLabel) : (aim ?? memberChip(m, wait, sweepComing))
+        const priority = fainted ? say(BATTLE.faintedLabel) : aim
+        const chip = priority ?? memberChip(m, wait, sweepComing)
+        const status = priority ?? memberChip(m, wait, sweepComing, 'aria')
         // 知恵比べで仲間に なった瞬間：帯に ぽんと入る（M19 の D9）
         const joining = cue?.kind === 'joined'
         const ready = !fainted && m.need > 0 && wait === 0
@@ -112,7 +114,7 @@ export function PartyRow({
               className={`face ${ready ? 'face-ready' : ''}`}
               disabled={playing || fainted}
               onClick={onFace(m.id)}
-              aria-label={`${toPlainText(m.monster.name)} ${showMark ? toPlainText(skillName) : ''} ${toPlainText(chip)} HP ${hp}/${m.maxHp}`}
+              aria-label={`${toPlainText(m.monster.name)} ${showMark ? toPlainText(skillName) : ''} ${toPlainText(status)} HP ${hp}/${m.maxHp}`}
             >
               <span
                 className={`face-bust ${hit ? 'face-hit' : ''} ${jump}`}

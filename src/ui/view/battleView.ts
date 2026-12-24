@@ -161,7 +161,7 @@ export type MemberView = {
   readonly filled: number
   readonly need: number
   /**
-   * 顔の下の札：ready（技が満タン）・wait（せいかい あと N）・charged（ため中）・covering（かばう 中）・
+   * 仲間の状態。ready（技が満タン）・wait（たまる途中）・charged（発動中）・covering（かばう 中）・
    * enduring（ふんばり中。このターンに ふんばり を使った子。M24 の D2）・fainted（きぜつ）・passive（つれているだけで効く）
    */
   readonly state: 'ready' | 'wait' | 'charged' | 'covering' | 'enduring' | 'fainted' | 'passive'
@@ -1009,8 +1009,12 @@ export function memberChip(
     Partial<Pick<MemberView, 'pausePower' | 'guarding' | 'wallLeft' | 'activeEffect'>>,
   wait: number,
   sweepComing: boolean,
+  target: 'face' | 'aria' = 'face',
 ): string {
-  if (m.pausePower && wait > 0 && m.state !== 'charged') return say(SKILL_BATTLE.pauseChip)
+  // 倍率は問題窓の右上にまとめ、顔の下では繰り返さない。読み上げには誰の状態かを残す。
+  if (target === 'aria' && m.pausePower && wait > 0 && m.state !== 'charged') {
+    return say(SKILL_BATTLE.pauseChip)
+  }
   if (m.activeEffect) return m.activeEffect
   if (m.wallLeft) return say(SKILL_BATTLE.waveWallChip, { n: m.wallLeft })
   if (m.guarding) return say(SKILL_BATTLE.guardChip)
@@ -1018,7 +1022,7 @@ export function memberChip(
     case 'fainted':
       return say(BATTLE.faintedLabel)
     case 'charged':
-      return say(BATTLE.memberCharged)
+      return target === 'aria' ? say(BATTLE.memberCharged) : ''
     case 'covering':
       // 全体攻撃の予告中は、その子が みんなの分を まとめて受ける
       return sweepComing ? say(BATTLE.coverAllLabel) : say(COMPANION_SKILL_TEXT.cover.name)

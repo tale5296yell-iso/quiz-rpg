@@ -1,7 +1,5 @@
 // ステージクリアの画面（M13 の D4、M15 の D8 で4つの画面の骨組みにそろえた）。
 // ボスのいないステージの最後のザコに勝ったら、勝利のまとめの代わりにこの1枚を出す。
-// 見出し（ステージ N クリア！）と印 → 主役：倒した数のメダル → ごほうびの窓（経験値・レベル・覚えた呪文・次のレベルまで・
-// はじめての説明・ミッションの王冠3つ）→ ［次の ステージへ］（大きく）と［ステージ 一覧へ］。
 // M20 の D7：森のステージ1のクリアで、まだ笛をもらっていなければ、ボタンを押したときに先に母の窓 → 1回目の笛。
 // 笛の結果の窓を閉じたら、押したボタンの行き先へ進む（笛で events が置き換わり、まとめは出せなくなるため）。
 // D3：笛をもらっていて かけらが足りれば「笛で 呼べるよ（ステージ一覧で）」の一言。
@@ -9,7 +7,7 @@
 import { useEffect, useState } from 'react'
 import type { ActionBody } from '../../../game/run.ts'
 import { say } from '../../../text/entry.ts'
-import { STAGE, TRAINING, WHISTLE } from '../../../text/screens.ts'
+import { STAGE, TRAINING } from '../../../text/screens.ts'
 import { CmdButton } from '../../components/CmdButton.tsx'
 import {
   clearBadges,
@@ -29,8 +27,8 @@ import { firstWhistlePrompt, stageClearWhistleHint } from '../../view/whistleVie
 import { OverScreen } from '../OverScreen.tsx'
 import { enterTraining, type PlayProps, sendGame } from '../shared.ts'
 import { WhistleGift } from '../whistle/WhistleGift.tsx'
-import { WhistleIcon } from '../whistle/WhistleIcon.tsx'
-import { MissionList } from './Missions.tsx'
+
+import { StageCelebration } from './StageCelebration.tsx'
 
 export function StageClearScreen({
   state,
@@ -98,7 +96,27 @@ export function StageClearScreen({
     feathers: view.feathers,
     stage: true,
   })
-  let d = growth.next
+  if (stageIndex !== null)
+    return (
+      <>
+        <StageCelebration
+          view={view}
+          index={stageIndex}
+          missions={missions}
+          catalog={ctx.content.art}
+          mode={mode}
+          hint={hint}
+          tip={tip && say(tip)}
+          gains={growth.gains}
+          extras={growth.extras}
+          guard={guard}
+          next={() => press({ type: 'nextStage' })}
+          exit={() => press({ type: 'exit' })}
+        />
+        {gift}
+      </>
+    )
+  // 修行ではこれまでの報酬と再挑戦の画面を使う。
   return (
     <OverScreen
       area={view.area}
@@ -108,42 +126,18 @@ export function StageClearScreen({
       ray
     >
       <div className="clr stc">
-        <RewardHead
-          title={
-            stageIndex === null ? say(TRAINING.cleared) : say(STAGE.cleared, { n: stageIndex + 1 })
-          }
-          badges={clearBadges(view)}
-          mode={mode}
-        />
+        <RewardHead title={say(TRAINING.cleared)} badges={clearBadges(view)} mode={mode} />
         {/* 倒した数の丸は出さない（下のボタンが見切れてスクロールが要ったため。いその指摘 2026-12-11） */}
         <RewardCard>
           {growth.rows}
           {tip !== null ? (
-            <p className="rline stc-tip ruby-lines" style={rowDelay(d++)}>
+            <p className="rline stc-tip ruby-lines" style={rowDelay(growth.next)}>
               <Ruby text={say(tip)} mode={mode} />
             </p>
           ) : null}
-          {/* ミッションの王冠3つ（新しく取った王冠に「ゲット！」。M13 の 7.2） */}
-          {missions !== null ? (
-            <MissionList
-              missions={missions}
-              mode={mode}
-              className="mission-list-clear rline"
-              style={rowDelay(d++)}
-            />
-          ) : null}
         </RewardCard>
         <div className="stc-btns">
-          {!training ? (
-            <CmdButton
-              variant="primary"
-              wide
-              go
-              onClick={guard(() => press({ type: 'nextStage' }))}
-            >
-              <Ruby text={say(STAGE.nextStage)} mode={mode} />
-            </CmdButton>
-          ) : feathers > 0 ? (
+          {feathers > 0 ? (
             // はねが残っていれば、同じ顔ぶれで すぐ次の修行へ
             <CmdButton
               variant="primary"
@@ -167,24 +161,9 @@ export function StageClearScreen({
               </span>
             </CmdButton>
           ) : null}
-          {/* 笛が吹けるときは、［ステージ一覧へ］に笛の絵と吹き出しを付けて目立たせる（いその指摘「全く目に入らない」2026-12-12） */}
-          <CmdButton
-            wide
-            className={hint ? 'stc-to-list stc-to-list-whistle' : 'stc-to-list'}
-            onClick={guard(() => press({ type: 'exit' }))}
-          >
-            {!hint ? null : story === null ? (
-              <WhistleIcon className="stc-btn-whistle" />
-            ) : (
-              <story.WhistleStar fill={1} />
-            )}
+          <CmdButton wide className="stc-to-list" onClick={guard(() => press({ type: 'exit' }))}>
             <Ruby text={say(STAGE.toList)} mode={mode} />
           </CmdButton>
-          {hint ? (
-            <p className="stage-clear-whistle stc-whistle-tip ruby-lines" role="status">
-              <Ruby text={say(WHISTLE.clearHint)} mode={mode} />
-            </p>
-          ) : null}
         </div>
         {gift}
       </div>

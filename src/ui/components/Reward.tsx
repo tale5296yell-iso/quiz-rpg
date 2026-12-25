@@ -177,7 +177,7 @@ export function growthRows(
     readonly stage?: boolean
   },
   start = 0,
-): { rows: ReactNode; next: number } {
+): { rows: ReactNode; next: number; gains: ReactNode; extras: ReactNode } {
   let d = start
   const expRow =
     options.exp > 0 ? (
@@ -346,6 +346,13 @@ export function growthRows(
       view.members.map((m) => <NextLevelBar key={`next-${m.id}`} member={m} mode={mode} d={d++} />)
     )
   return {
+    gains,
+    extras: (
+      <>
+        {joined}
+        {spells}
+      </>
+    ),
     rows: (
       <>
         {gains}

@@ -101,6 +101,9 @@ export const MAP = {
 
 /** ステージ一覧とステージクリアの画面（M13 の D4） */
 export const STAGE = {
+  report: t('label', '{王冠|おうかん}と {成長|せいちょう}の{記録|きろく}'),
+  growth: t('label', '{仲間|なかま}の{成長|せいちょう}'),
+  whistleReady: t('label', '{笛|ふえ}で {仲間|なかま}を{呼|よ}べるよ'),
   /** ステージの札・見出し */
   name: t('label', 'ステージ <n>'),
   bossStage: t('label', 'ボスの ステージ'),

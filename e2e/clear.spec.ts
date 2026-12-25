@@ -165,21 +165,39 @@ test('森のクリア（本番のビルド） 375×667', async ({ page }) => {
       continue
     }
 
-    // ステージクリアの画面 →［次の ステージへ］（M13）。M15 から、スキル（旧・呪文）を覚えたザコの勝利・敗北の画面にも
-    // .stc が付く（同じ骨組み）ので、ステージクリアだけにあるボタンの並び .stc-btns で見分ける
+    // ステージクリアの画面 → 王冠と成長の記録 →［次の ステージへ］
     if (await page.locator('.stc-btns').isVisible()) {
       await page.waitForTimeout(LONG_GUARD_MS)
       await shotOnce('05-stage-clear')
       if (stageClears === 0) await expectLayout(page, 'ステージクリア')
-      // 2回目は、はねの使い道の案内が出て いちばん縦に長い（M21 の完了条件 10・11）。どの大きさでも主なボタンが見える
-      if (stageClears === 1) {
-        await expect(page.locator('.stc-tip')).toContainText('はね')
-        await shotOnce('05c-stage-clear-feather')
-      }
       if (stageClears <= 1) {
+        const crowns = page.locator('.stage-crowns')
+        const report = page.locator('.stage-report')
+        await expect(crowns.locator('svg')).toHaveCount(3)
+        await expect(report).toBeHidden()
         await atEachViewport(page, async (_, label) => {
+          await expectInside(page, '.stage-report-open', `記録のボタン（${label}）`)
           await expectInside(page, '.stc-btns .cbtn-primary', `ステージクリア（${label}）`)
         })
+        // 初回は王冠から開き、端末の「戻る」で記録だけが閉じる。次は記録のボタンから開く。
+        if (stageClears === 0) {
+          await crowns.click()
+          await expect(report).toBeVisible()
+          await expect(report.locator('.stc-tip')).toContainText('HP')
+          await page.goBack()
+          await expect(report).toBeHidden()
+          await expect(crowns).toBeVisible()
+        }
+        await page.locator('.stage-report-open').click()
+        await expect(report).toBeVisible()
+        await expect(report.locator('.mission-list li')).toHaveCount(3)
+        await expect(report).toContainText('キノコン')
+        if (stageClears === 1) {
+          await expect(report.locator('.stc-tip')).toContainText('はね')
+          await shotOnce('05c-stage-clear-feather')
+        }
+        await report.locator('.stage-report-close').click()
+        await expect(report).toBeHidden()
       }
       await page.locator('.stc-btns .cbtn-primary').click()
       stageClears++

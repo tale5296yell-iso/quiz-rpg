@@ -80,6 +80,7 @@ export function StageRoute({
         {/* 背景として表示する道しるべも、読み込み失敗時には一覧へ戻す。 */}
         <img hidden src={art.sign} alt="" onError={onError} />
         <img hidden src={art.boss} alt="" onError={onError} />
+        <div className="route-air" aria-hidden="true" />
         <ol>{children}</ol>
       </div>
     </div>

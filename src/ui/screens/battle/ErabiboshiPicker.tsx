@@ -14,6 +14,7 @@ import { CmdButton } from '../../components/CmdButton.tsx'
 import { GenreIcon } from '../../components/Icon.tsx'
 import { Ruby } from '../../components/Ruby.tsx'
 import { Window } from '../../components/Window.tsx'
+import { useDialogBack } from '../../effects/useDeviceBack.ts'
 import type { ErabiboshiChoice, ErabiboshiPickerView } from '../../view/erabiboshiView.ts'
 import { AffinityTags } from './CommandGrid.tsx'
 import { StarsText } from './MessageWindow.tsx'
@@ -64,6 +65,7 @@ function ChoiceButton({
 }
 
 export function ErabiboshiPicker({ view, mode, onFrom, onTo, onBack, onClose }: Props) {
+  useDialogBack(view.stage === 'from' ? onClose : onBack)
   const title =
     view.stage === 'from' ? SKILL_BATTLE.erabiboshiFromTitle : SKILL_BATTLE.erabiboshiToTitle
   return (

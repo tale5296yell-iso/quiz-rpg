@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react'
+import { useDialogBack } from '../../effects/useDeviceBack.ts'
 // 仲間の顔の欄（M19 の D11。なかまの帯の中に横に並べる。敵のすぐ下）と、顔を押したときの窓。
 // 顔のまわりの輪は、仲間の スキルの貯まり（正解の数の粒。得意で2つ）。顔の左上に得意のジャンルのアイコン（案 d）。
 // 顔の下の端は、発動できれば宝石、満タンでも使えなければ鍵。かばう・きぜつなどは文字で示す。
@@ -250,6 +251,7 @@ type SheetProps = {
  * 欄ごとに見出しの札を付け、「2ばい」がスキルの名前だと分かるようにする。いそ の スキルの窓とそろえる（U5）
  */
 export function MemberSheet({ member, catalog, mode, boss, onUse, onClose }: SheetProps) {
+  useDialogBack(onClose)
   const genre = say(GENRE_TEXT[member.favorite].name)
   return (
     <Window className="sheet msheet" boss={boss} role="dialog">

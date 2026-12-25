@@ -13,6 +13,7 @@ import { Icon } from '../../components/Icon.tsx'
 import { MonsterFace } from '../../components/MonsterFace.tsx'
 import { Ruby } from '../../components/Ruby.tsx'
 import { Window } from '../../components/Window.tsx'
+import { useDialogBack } from '../../effects/useDeviceBack.ts'
 import type { StoryUi } from '../../story/types.ts'
 import { starRatio, type WhistleConfirm } from '../../view/whistleView.ts'
 import { WhistleIcon } from './WhistleIcon.tsx'
@@ -32,6 +33,7 @@ export function WhistleConfirmSheet({
   readonly onCancel: () => void
   readonly onGo: () => void
 }) {
+  useDialogBack(onCancel)
   return (
     <div className="qmodal wh-confirm">
       {/* 窓の外を押したら やめる */}

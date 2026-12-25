@@ -13,6 +13,7 @@ import { COMMON, STAGE } from '../../../text/screens.ts'
 import { CmdButton } from '../../components/CmdButton.tsx'
 import { Ruby } from '../../components/Ruby.tsx'
 import { Window } from '../../components/Window.tsx'
+import { useDialogBack } from '../../effects/useDeviceBack.ts'
 import type { KoutaiPickerView } from '../../view/koutaiView.ts'
 import { type PickOrder, sortPicks } from '../../view/stageView.ts'
 import { PickFace } from '../stage/PartyPicker.tsx'
@@ -34,6 +35,7 @@ type Props = {
 }
 
 export function KoutaiPicker({ view, catalog, mode, onOut, onIn, onBack, onClose }: Props) {
+  useDialogBack(view.stage === 'out' ? onClose : onBack)
   const [order, setOrder] = useState<PickOrder>('recommend')
   const title = view.stage === 'out' ? SKILL_BATTLE.koutaiOutTitle : SKILL_BATTLE.koutaiInTitle
   const faint = say(BATTLE.faintedLabel)

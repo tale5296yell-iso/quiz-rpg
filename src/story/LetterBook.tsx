@@ -9,6 +9,7 @@ import { STORY_CHAPTERS, STORY_LABEL } from '../text/story.ts'
 import { CmdButton } from '../ui/components/CmdButton.tsx'
 import { Ruby } from '../ui/components/Ruby.tsx'
 import { INPUT_GUARD_MS } from '../ui/effects/playback.ts'
+import { useDialogBack } from '../ui/effects/useDeviceBack.ts'
 import { useInputGuard } from '../ui/effects/useInputGuard.ts'
 import type { LetterBookProps } from '../ui/story/types.ts'
 import { castleLetter } from './castleScript.ts'
@@ -20,6 +21,7 @@ export function LetterBook({ letters, more, ctx, mode, guard, onRead, onClose }:
   const stepGuard = useInputGuard(open ?? 'list', false, INPUT_GUARD_MS)
   const letter =
     open === null ? undefined : open === 'castle' ? castleLetter : STORY_CHAPTERS[open]?.letter
+  useDialogBack(open === null ? onClose : () => setOpen(null))
   const areaName = (id: string) => ctx.index.areaById.get(id)?.name ?? ''
   if (open !== null && letter !== undefined)
     return (

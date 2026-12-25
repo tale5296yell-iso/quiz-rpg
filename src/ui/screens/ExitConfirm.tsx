@@ -7,6 +7,7 @@ import { SETTINGS, TRAINING } from '../../text/screens.ts'
 import { CmdButton } from '../components/CmdButton.tsx'
 import { Ruby } from '../components/Ruby.tsx'
 import { Window } from '../components/Window.tsx'
+import { useDialogBack } from '../effects/useDeviceBack.ts'
 
 export function ExitConfirm({
   mode,
@@ -23,6 +24,7 @@ export function ExitConfirm({
   readonly onStay: () => void
   readonly onLeave: () => void
 }) {
+  useDialogBack(onStay)
   return (
     <div className="qmodal qmodal-top">
       <Window className="qmodal-win" role="alertdialog" ariaModal>

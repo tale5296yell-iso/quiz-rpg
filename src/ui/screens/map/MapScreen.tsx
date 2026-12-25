@@ -25,6 +25,7 @@ import { MonsterArt } from '../../components/MonsterArt.tsx'
 import { Ruby } from '../../components/Ruby.tsx'
 import { StorageNotice } from '../../components/StorageNotice.tsx'
 import { Window } from '../../components/Window.tsx'
+import { useDialogBack } from '../../effects/useDeviceBack.ts'
 import { useReducedMotion } from '../../effects/useReducedMotion.ts'
 import { cloudSea, isFar, partingPuffs } from '../../view/cloudSea.ts'
 import {
@@ -165,6 +166,9 @@ export function MapScreen(props: MapScreenProps) {
       : null
   const open = spots.find((s) => s.id === selected) ?? null
   const openSheet = open === null ? null : areaSheet(open)
+  // 既読を保存する知らせは、画面のボタンを押すまで待つ。
+  const waitForNotice = areaOpen !== null || trainingOpen !== null || joining === 'on'
+  useDialogBack(openSheet !== null ? () => setSelected(null) : waitForNotice ? 'wait' : null)
   const clearedArea = lastCleared === null ? undefined : ctx.index.areaById.get(lastCleared)
   // クリアした窓を閉じたら、旗の立ったエリアの次の入り口へ寄せる（新しく行ける所を見せる。M14 の D5）
   const nextAfterClear = spots[spots.findIndex((s) => s.id === afterClear) + 1] ?? null

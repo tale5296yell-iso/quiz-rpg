@@ -32,6 +32,7 @@ import { ImportDialog } from './ui/components/ImportDialog.tsx'
 import { applyUrlParams } from './ui/device/deviceSettings.ts'
 import { loadDeviceSettings, saveDeviceSettings } from './ui/device/deviceStorage.ts'
 import { areaSeed } from './ui/device/ids.ts'
+import { DialogBack, useDeviceBack } from './ui/effects/useDeviceBack.ts'
 import { useInputGuard } from './ui/effects/useInputGuard.ts'
 import { usePlayback } from './ui/effects/usePlayback.ts'
 import { useReducedMotion } from './ui/effects/useReducedMotion.ts'
@@ -62,6 +63,7 @@ import { useBgm } from './ui/sound/useBgm.ts'
 import { useSfx } from './ui/sound/useSfx.ts'
 import { appReducer, initialState } from './ui/state/appReducer.ts'
 import { type AppAction, currentSave, playKey, readyCtx } from './ui/state/appState.ts'
+import { deviceBackAction } from './ui/state/deviceBack.ts'
 import { planWrites } from './ui/state/persist.ts'
 import { inputGuardMs, sceneKey, screenOf } from './ui/state/screen.ts'
 import { needsUnloadGuard } from './ui/state/storageView.ts'
@@ -509,6 +511,21 @@ export function App() {
   const phase = transition.phase
   const txName = phase === null ? undefined : `${phase.kind}-${phase.stage}`
 
+  const registerBack = useDeviceBack(
+    screen !== 'title',
+    phase !== null ||
+      playback.playing ||
+      storyScene !== null ||
+      arriving ||
+      mistOut ||
+      gift ||
+      whistle !== null,
+    () => {
+      const action = deviceBackAction(screen, Date.now())
+      if (action !== null) transition.dispatch(action)
+    },
+  )
+
   let body: ReactNode
   if (save === null || ctx === null) {
     body =
@@ -593,7 +610,7 @@ export function App() {
   }
 
   return (
-    <>
+    <DialogBack value={registerBack}>
       <SvgDefs />
       <div
         ref={transition.hostRef}
@@ -781,6 +798,6 @@ export function App() {
           />
         </Suspense>
       ) : null}
-    </>
+    </DialogBack>
   )
 }

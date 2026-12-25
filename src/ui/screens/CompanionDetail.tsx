@@ -14,6 +14,7 @@ import { GenreIcon } from '../components/Icon.tsx'
 import { MonsterArt } from '../components/MonsterArt.tsx'
 import { Ruby } from '../components/Ruby.tsx'
 import { Window } from '../components/Window.tsx'
+import { useDialogBack } from '../effects/useDeviceBack.ts'
 import type { BondEffect, CompanionCard } from '../view/companionsView.ts'
 
 export function CompanionDetail({
@@ -30,6 +31,7 @@ export function CompanionDetail({
   /** 重ねる場所に合わせた外側の class（選ぶ窓の上に開くときなど） */
   readonly className?: string
 }) {
+  useDialogBack(onClose)
   /** 口ぐせ（K10。得意の手がかり） */
   const quote = catchphraseOf(card.monster.baseId)
   const genre = say(GENRE_TEXT[card.monster.favorite].name)

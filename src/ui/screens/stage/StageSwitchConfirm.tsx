@@ -1,4 +1,5 @@
 // 別のステージへ移る前に、どの続きが消えるのかを示す。最初のフォーカスは［戻る］。
+
 import { useId, useLayoutEffect, useRef } from 'react'
 import type { Area } from '../../../data/schema.ts'
 import type { DisplayMode } from '../../../game/types.ts'
@@ -8,6 +9,7 @@ import { CmdButton } from '../../components/CmdButton.tsx'
 import { Ruby } from '../../components/Ruby.tsx'
 import { Window } from '../../components/Window.tsx'
 import { INPUT_GUARD_MS } from '../../effects/playback.ts'
+import { useDialogBack } from '../../effects/useDeviceBack.ts'
 import { useInputGuard } from '../../effects/useInputGuard.ts'
 
 type Props = {
@@ -19,6 +21,7 @@ type Props = {
 }
 
 export function StageSwitchConfirm({ area, index, mode, onCancel, onConfirm }: Props) {
+  useDialogBack(onCancel)
   const title = useId()
   const dialog = useRef<HTMLDialogElement>(null)
   const name = area.stages[index]?.name

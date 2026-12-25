@@ -18,6 +18,7 @@ import { MonsterArt } from '../components/MonsterArt.tsx'
 import { MonsterShadow } from '../components/MonsterShadow.tsx'
 import { Ruby } from '../components/Ruby.tsx'
 import { Window } from '../components/Window.tsx'
+import { useDialogBack } from '../effects/useDeviceBack.ts'
 import { trainingZukan } from '../view/trainingView.ts'
 import { type ZukanEntry, zukanAreas } from '../view/zukanView.ts'
 import { MenuScreen } from './MenuScreen.tsx'
@@ -94,6 +95,7 @@ export function ZukanScreen({ save, ctx, dispatch, guard, story }: PlayProps) {
     [...areas.flatMap((a) => [...a.entries, ...a.rare]), ...(training ?? [])].find(
       (e) => e.monster.id === open,
     ) ?? null
+  useDialogBack(entry === null ? null : () => setOpen(null))
   const back = guard(() => dispatch({ type: 'navigate', route: 'map', now: Date.now() }))
   const mate =
     entry === null ? undefined : save.progress.companions.find((c) => c.id === entry.monster.id)

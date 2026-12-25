@@ -3,6 +3,7 @@ import { PWA } from '../../text/screens.ts'
 import { CmdButton } from '../components/CmdButton.tsx'
 import { Ruby } from '../components/Ruby.tsx'
 import { Window } from '../components/Window.tsx'
+import { useDialogBack } from '../effects/useDeviceBack.ts'
 import type { ScreenProps } from '../screens/shared.ts'
 import type { Screen } from '../state/screen.ts'
 import { shouldOfferUpdate } from '../view/pwaView.ts'
@@ -26,17 +27,16 @@ export function UpdatePrompt({
   guard,
   mode,
 }: UpdatePromptProps) {
-  if (
-    !shouldOfferUpdate(state, {
-      needRefresh: update.ready,
-      dismissed: update.dismissed,
-      saving,
-      screen,
-      playing,
-      panelOpen,
-    })
-  )
-    return null
+  const offer = shouldOfferUpdate(state, {
+    needRefresh: update.ready,
+    dismissed: update.dismissed,
+    saving,
+    screen,
+    playing,
+    panelOpen,
+  })
+  useDialogBack(!offer ? null : update.applying ? 'wait' : update.dismiss)
+  if (!offer) return null
   return (
     <div className="qmodal qmodal-top">
       <Window className="qmodal-win" role="alertdialog" ariaModal>

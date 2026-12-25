@@ -5,6 +5,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { checkLids } from './check-lids.ts'
 
 const root = resolve(import.meta.dirname, '..')
 const readJson = (...path: string[]): unknown =>
@@ -56,18 +57,19 @@ describe('魔法の図書館の絵：モンスター', () => {
   })
 
   it.each(libraryMonsters.map((m) => [m.id, m] as const))(
-    '%s：絵の名前（art.image）があり、絵と目閉じの WebP が実在する',
+    '%s：絵の名前（art.image）があり、絵と閉じ目のデータが実在する',
     (_id, m) => {
       const image = m.art?.image
       expect(image).toBe(m.baseId)
       if (image === undefined) return
       expect(webpProblem(monsterFile(image))).toBeNull()
-      expect(webpProblem(monsterFile(image, true))).toBeNull()
+      if (artJson.monsters[image]?.eyes) expect(webpProblem(monsterFile(image, true))).toBeNull()
+      else checkLids(image)
     },
   )
 
   it.each(libraryMonsters.map((m) => [m.id, m] as const))(
-    '%s：art.json に、縦横比と目閉じの位置が登録されている',
+    '%s：縦横比と目閉じの位置が登録されている',
     (_id, m) => {
       const image = m.art?.image
       if (image === undefined) throw new Error(`${m.id} に art.image がありません`)
@@ -76,8 +78,7 @@ describe('魔法の図書館の絵：モンスター', () => {
       if (entry === undefined) return
       expect(entry.aspect).toBeGreaterThan(0)
       const eyes = entry.eyes
-      expect(eyes, `${image} の eyes がありません`).toBeDefined()
-      if (eyes === undefined) return
+      if (eyes === undefined) return checkLids(image)
       for (const v of [eyes.x, eyes.y, eyes.rx, eyes.ry]) {
         expect(v).toBeGreaterThan(0)
         expect(v).toBeLessThanOrEqual(1)

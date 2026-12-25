@@ -7,6 +7,7 @@ import areas from '../src/data/areas.json'
 import catalog from '../src/data/art.json'
 import monsters from '../src/data/monsters.json'
 import { ArtCatalogSchema } from '../src/data/schema.ts'
+import { checkLids } from './check-lids.ts'
 
 const art = ArtCatalogSchema.parse(catalog)
 const read = (file: string) => readFileSync(resolve('src', file))
@@ -38,15 +39,16 @@ it('通常と目閉じの寸法が合い、絵が違い、目の位置がある'
   for (const { baseId, art: sprite } of sprites) {
     expect(sprite.image).toBe(baseId)
     const eyes = art.monsters[baseId]?.eyes
-    expect(eyes, baseId).toBeDefined()
-    if (eyes) {
-      expect(eyes.x, baseId).toBeGreaterThan(0)
-      expect(eyes.x, baseId).toBeLessThan(1)
-      expect(eyes.y, baseId).toBeGreaterThan(0)
-      expect(eyes.y, baseId).toBeLessThan(1)
-      expect(eyes.rx, baseId).toBeGreaterThan(0)
-      expect(eyes.ry, baseId).toBeGreaterThan(0)
+    if (!eyes) {
+      checkLids(baseId)
+      continue
     }
+    expect(eyes.x, baseId).toBeGreaterThan(0)
+    expect(eyes.x, baseId).toBeLessThan(1)
+    expect(eyes.y, baseId).toBeGreaterThan(0)
+    expect(eyes.y, baseId).toBeLessThan(1)
+    expect(eyes.rx, baseId).toBeGreaterThan(0)
+    expect(eyes.ry, baseId).toBeGreaterThan(0)
     const path = 'assets/art/monsters/' + baseId
     const normal = read(`${path}.webp`)
     const blink = read(`${path}-blink.webp`)

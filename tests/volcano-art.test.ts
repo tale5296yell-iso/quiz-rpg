@@ -7,6 +7,7 @@ import areas from '../src/data/areas.json'
 import catalog from '../src/data/art.json'
 import monsters from '../src/data/monsters.json'
 import { ArtCatalogSchema } from '../src/data/schema.ts'
+import { checkLids } from './check-lids.ts'
 
 const art = ArtCatalogSchema.parse(catalog)
 const read = (file: string) => readFileSync(resolve('src', file))
@@ -17,7 +18,10 @@ it('火山の13体はそれぞれ専用の絵を持ち、通常と目閉じの�
   expect(new Set(sprites.map((m) => m.art.image)).size).toBe(13)
   for (const { baseId, art: sprite } of sprites) {
     expect(sprite.image).toBe(baseId)
-    expect(art.monsters[baseId]?.eyes, baseId).toBeDefined()
+    if (!art.monsters[baseId]?.eyes) {
+      checkLids(baseId)
+      continue
+    }
     const path = 'assets/art/monsters/' + baseId
     const normal = read(`${path}.webp`)
     const blink = read(`${path}-blink.webp`)

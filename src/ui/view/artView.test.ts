@@ -513,3 +513,30 @@ describe('prefetchBackdropUrls（M25 の D5：行けるエリアの背景を裏�
     expect(prefetchBackdropUrls(areas, ['forest'], rest)).not.toContain(u('cave-lair'))
   })
 })
+
+it('まぶたを描く方式に切り替えた子も、仲間の丸には顔を大きく出す', () => {
+  for (const image of [
+    'tsukikujira',
+    'mahorou',
+    'fudeimori',
+    'shokan',
+    'akarisabi',
+    'gouen',
+    'tamategame',
+    'kadoban',
+    'chinana',
+  ]) {
+    const url = '/assets/' + image + '.webp'
+    const view = monsterFaceView(
+      { image, emoji: '🐋' },
+      { monsters: { [image]: { aspect: 1 } }, backdrops: {} },
+      { ['monsters/' + image]: url },
+      [],
+    )
+    expect(view.kind).toBe('image')
+    if (view.kind === 'image') {
+      expect(view.sizePct, image).toBeGreaterThanOrEqual(image === 'chinana' ? 100 : 140)
+      if (image === 'shokan') expect(view.sizePct).toBe(200)
+    }
+  }
+})

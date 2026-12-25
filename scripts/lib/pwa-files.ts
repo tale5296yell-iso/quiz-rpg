@@ -191,6 +191,7 @@ function deferredAssetsRule(basenames: readonly string[], extension: 'webp' | 'm
 export const DEFERRED_BGM_BASENAMES = [
   'cave',
   'library',
+  'volcano',
   'skytemple',
   'ice',
   'darkforest',

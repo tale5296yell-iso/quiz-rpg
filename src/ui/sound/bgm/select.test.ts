@@ -56,7 +56,7 @@ describe('bgmOf', () => {
     expect(bgmOf('stages', zako, null, null)).toEqual({ id: 'map', delayMs: 0 })
   })
 
-  it.each(['skytemple', 'ice', 'darkforest', 'castle'])(
+  it.each(['volcano', 'skytemple', 'ice', 'darkforest', 'castle'])(
     '%s は一覧と道中、クリア後に専用曲、戦闘は共通曲',
     (areaId) => {
       const save = { ...zako, run: { ...runOf(zako), areaId } }

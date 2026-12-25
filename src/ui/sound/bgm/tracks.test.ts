@@ -73,10 +73,10 @@ describe.each(SCORE_IDS)('曲 %s', (id) => {
 })
 
 describe('楽器とつながり', () => {
-  it('火山の谷は地図で準備し、道中は40秒以内でくり返し、戦闘は共通曲に戻る', () => {
+  it('火山の谷はエリアで録音を読み、戦闘は共通曲に戻る', () => {
     expect(AREA_TRACKS.volcano).toBe('volcano')
-    expect(NEXT_TRACKS.map).toContain('volcano')
-    expect(loopSeconds(TRACKS.volcano)).toBeLessThanOrEqual(40)
+    expect(AREA_RECORDING_IDS).toContain('volcano')
+    expect(NEXT_TRACKS.map).not.toContain('volcano')
     expect(NEXT_TRACKS.volcano).toEqual(['battle', 'boss'])
   })
 

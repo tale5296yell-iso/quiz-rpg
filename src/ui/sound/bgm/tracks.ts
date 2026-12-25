@@ -11,7 +11,6 @@ export const SCORE_IDS = [
   'festival',
   'factory',
   'observatory',
-  'volcano',
   'seatemple',
   'toyland',
   'battle',
@@ -27,6 +26,7 @@ export type ScoreId = (typeof SCORE_IDS)[number]
 export const LATER_RECORDING_IDS = [
   'cave',
   'library',
+  'volcano',
   'skytemple',
   'ice',
   'darkforest',
@@ -332,44 +332,6 @@ const OBSERVATORY: TrackDef = {
     { inst: 'celesta', gain: 0.09, notes: chordPart(OBSERVATORY_PROG, S, '. 10 . 12 . 10 . 8', 4) },
     { inst: 'cello', gain: 0.3, notes: chordPart(OBSERVATORY_PROG, S, '1 - - - - - - -', 2) },
     { inst: 'strings', gain: 0.1, notes: chordPart(OBSERVATORY_PROG, S, 'chord - - - - - - -', 3) },
-  ],
-}
-
-// ---- 火山の谷：チェロの低い刻みとティンパニで岩場を踏みしめる足取りを作る（ト短調、M29）。
-// 前半のホルンの呼びかけに、後半は高い音から答える。4小節ごとの切れ目は太鼓が次の一歩を促す ----
-const VOLCANO_PROG = 'Gm | Eb | Cm | D | Gm | Bb | F | D | Eb | F | Gm | Bb | Cm | Eb | Dsus4 | D'
-const VOLCANO_MELODY = joinParts(
-  'G4 - . D4 G4 - Bb4 -',
-  'G4 - - - . Eb4 F4 G4',
-  'C5 - . G4 Eb4 - C4 -',
-  'D4 - - - . . D4 F#4',
-  'G4 - . D4 G4 - Bb4 -',
-  'D5 - - - C5 Bb4 - -',
-  'A4 - F4 - C5 - A4 -',
-  'F#4 - - - . . . .',
-  'G5 - - - F5 Eb5 - -',
-  'C5 - . A4 C5 - F5 -',
-  'D5 - - Bb4 G4 - A4 -',
-  'Bb4 - - - . F4 G4 Bb4',
-  'C5 - . G4 C5 - Eb5 -',
-  'Bb4 - G4 - Eb4 - G4 -',
-  'A4 - - - G4 - A4 -',
-  'F#4 - - - . . D4 -',
-)
-const VOLCANO: TrackDef = {
-  bpm: 112,
-  stepsPerBar: S,
-  bars: 16,
-  parts: [
-    { inst: 'horn', gain: 0.3, notes: VOLCANO_MELODY },
-    { inst: 'cello', gain: 0.38, notes: chordPart(VOLCANO_PROG, S, '1 - . 5 8 - 5 .', 2) },
-    { inst: 'strings', gain: 0.1, notes: chordPart(VOLCANO_PROG, S, '. . chord - - - chord -', 3) },
-    { inst: 'timpani', gain: 0.32, notes: chordPart(VOLCANO_PROG, S, '1 . . . 5 . . .', 2) },
-    {
-      inst: 'drums',
-      gain: 0.26,
-      notes: repeatBar('k . h . s . h . | k . h k s . h . | k . h . s . h . | k . . k s . s s', 4),
-    },
   ],
 }
 
@@ -952,7 +914,6 @@ export const TRACKS: Readonly<Record<ScoreId, TrackDef>> = {
   festival: FESTIVAL,
   factory: FACTORY,
   observatory: OBSERVATORY,
-  volcano: VOLCANO,
   seatemple: SEATEMPLE,
   toyland: TOYLAND,
   battle: BATTLE,
@@ -995,7 +956,6 @@ export const NEXT_TRACKS: Readonly<Record<TrackId, readonly ScoreId[]>> = {
     'festival',
     'factory',
     'observatory',
-    'volcano',
     'seatemple',
     'toyland',
     'battle',

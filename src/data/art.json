@@ -2263,7 +2263,7 @@
     "world-map-4": {
       "kind": "mapTile",
       "aspect": 0.5629,
-      "widths": [1530, 960]
+      "widths": [1530]
     },
     "world-map": {
       "kind": "map",

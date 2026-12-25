@@ -146,7 +146,7 @@ describe('録音した曲', () => {
     })
   })
 
-  it.each(['forest', 'cave', 'library'] as const)(
+  it.each(['forest', 'cave', 'library', 'volcano'] as const)(
     '%s の一覧から道中まで録音を続ける',
     async (id) => {
       const { start, fetchAudio } = recordedBrowser()

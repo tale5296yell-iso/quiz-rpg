@@ -788,7 +788,7 @@ describe('エリア別に保存する道中曲', () => {
     bytes: Object.fromEntries(deferred.map((file) => [file, 200_000])),
   }
 
-  it('6曲を後から保存し、主題・地図・森・効果音と同名の絵は初回保存に残す', () => {
+  it('7曲を後から保存し、主題・地図・森・効果音と同名の絵は初回保存に残す', () => {
     expect(new Set(DEFERRED_BGM_BASENAMES)).toEqual(new Set(LATER_RECORDING_IDS))
     for (const file of input.allFiles) {
       expect(DEFERRED_BGM_GLOBS.some((glob) => matchesGlob(file, glob))).toBe(
@@ -797,7 +797,7 @@ describe('エリア別に保存する道中曲', () => {
     }
     const report = checkPwa(input)
     expect(report.errors).toEqual([])
-    expect(report.notes.join('\n')).toContain('道中曲 6 曲、合計 1200kB')
+    expect(report.notes.join('\n')).toContain('道中曲 7 曲、合計 1400kB')
     expect(report.notes.join('\n')).toContain('先に保存する量 0kB')
   })
 

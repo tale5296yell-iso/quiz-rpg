@@ -13,6 +13,7 @@ import library from '../../assets/bgm/library.mp3'
 import map from '../../assets/bgm/map.mp3'
 import skytemple from '../../assets/bgm/skytemple.mp3'
 import title from '../../assets/bgm/title.mp3'
+import volcano from '../../assets/bgm/volcano.mp3'
 import { planBgm, shouldRender } from './bgm/reconcile.ts'
 import { renderTrack } from './bgm/render.ts'
 import type { BgmChoice } from './bgm/select.ts'
@@ -226,6 +227,7 @@ const recordings: Readonly<Record<RecordingId, string>> = {
   forest,
   cave,
   library,
+  volcano,
   skytemple,
   ice,
   darkforest,

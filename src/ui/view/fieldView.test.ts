@@ -2,6 +2,7 @@
 
 import { describe, expect, it } from 'vitest'
 import type { Area, ArtCatalog } from '../../data/schema.ts'
+import { FIELD_AREA, walkLinesOf } from '../../text/field.ts'
 import {
   battleFieldScene,
   FIELD_DEPTH_MAX_STEPS,
@@ -147,6 +148,14 @@ describe('fieldDepthScale', () => {
 })
 
 describe('walkLineIndex', () => {
+  it('砂丘の入り口では日差しと砂の流れを順に見せる', () => {
+    const lines = walkLinesOf('ruins')
+    expect([1, 2].map((i) => lines[walkLineIndex(i, 0, lines.length, 'ruins-field-1')])).toEqual([
+      FIELD_AREA.ruins?.walk4,
+      FIELD_AREA.ruins?.walk3,
+    ])
+  })
+
   it('同じステージの中では順に、ステージが変わると始まりがずれる（M16 の実機の指摘）', () => {
     expect([1, 2, 3].map((i) => walkLineIndex(i, 0, 7))).toEqual([0, 1, 2])
     expect([1, 2, 3].map((i) => walkLineIndex(i, 1, 7))).toEqual([2, 3, 4])

@@ -55,6 +55,9 @@ it('城の入口から星空までの確認稿全372行を順に一度ずつ読�
   expect(castleLetter.stage).toBe('strong')
   expect(pages.flatMap((p) => (p.question === undefined ? [] : [p.question]))).toEqual([0, 1, 2])
   expect(questions.map((q) => q.art[q.answer])).toEqual(['kumagon', 'mother', 'star'])
+  for (const text of [...questions.map((q) => q.hint), ...castleLetter.lines]) {
+    expect(parseFurigana(text).ok, text).toBe(true)
+  }
   expect(finale.at(-1)?.kind).toBe('end')
   expect(toPlainText(finale.at(-2)?.text ?? '')).toBe('おやすみ、お父さん。')
 })
@@ -70,6 +73,14 @@ it('墓の前と帰宅の沈黙は読み手の操作を挟み、小箱は最後�
     true,
   )
   expect(finale.find((p) => p.kind === 'light')?.id).toBe(247)
+})
+it('初勝利でも途中再開でも棒に触れたところから始め、ひねる瞬間にこまを見せる', () => {
+  for (const pages of [finale, castlePages({ kind: 'ending', areaId })]) {
+    const start = pages.findIndex((p) => p.scene === 'top')
+    expect(pages[start]?.id).toBe(202)
+    expect(pages.slice(start, start + 3).map((p) => p.art)).toEqual(['pouch', 'pouch', 'top'])
+    expect(toPlainText(pages[start + 2]?.text ?? '')).toContain('ひねった')
+  }
 })
 it('こまの音は台詞をまたいで続き、森の呼び声と城の返事には葉ずれの間がある', () => {
   const soundsAt = (from: number, to: number) =>

@@ -104,13 +104,22 @@ describe('場面の並び', () => {
       for (const i of inserts) expect(onStage(steps, i, 'host')).toBeNull()
     }
   })
-  it('暗転中の掛け合いには名札を出し、火山と神殿の独り言には出さない', () => {
-    for (const areaId of ['factory', 'volcano', 'seatemple']) {
+  it('暗転中の掛け合いには名札を出し、図書館と神殿の独り言には出さない', () => {
+    for (const areaId of ['factory', 'library', 'seatemple']) {
       const spoken = sceneSteps({ kind: 'ending', areaId }).filter(
         (s) => s.kind === 'card' && s.line.who !== 'narration',
       )
       expect(spoken.length).toBeGreaterThan(0)
       for (const step of spoken) expect(step).toMatchObject({ showName: areaId === 'factory' })
+    }
+  })
+  it('第10〜12章では小箱に地図をはめる場面を残し、残りの枚数は繰り返さない', () => {
+    for (const areaId of ['volcano', 'seatemple', 'toyland']) {
+      const cards = sceneSteps({ kind: 'ending', areaId }).flatMap((s) =>
+        s.kind === 'card' ? [toPlainText(s.line.text).replaceAll(' ', '')] : [],
+      )
+      expect(cards.join(''), areaId).toContain('小箱のふたにはめた')
+      expect(cards.join(''), areaId).not.toMatch(/あと[0-9一二三四五六七八九]+枚/u)
     }
   })
   it('2回目からの ぬしの前は1窓。負けた後はお父さんの伝言、勝った後の遊び直しは別の文（決めていなければ同じ）', () => {

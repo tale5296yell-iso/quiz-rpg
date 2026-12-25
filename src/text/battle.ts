@@ -233,7 +233,7 @@ export const BOSS_SWEEP: Readonly<
   },
   // ミケオンド（M25。開いた扇子と、ひもの付いた大きな鈴）
   mikeondo: {
-    warn: t('bubble', '<monster>が {扇子|せんす}を ぱっと {広|ひろ}げた！'),
+    warn: t('bubble', '<monster>が {扇子|せんす}を {広|ひろ}げると、{鈴|すず}が しゃらん！'),
     attack: t('bubble', '<monster>の {鈴|すず}{振|ふ}り {大|おお}{踊|おど}り！'),
   },
   // タクミン（M26。ゴーグルと工具ベルト、ハンマー。絵はまだ無いので、roster の見た目から仮に。絵が届いたら照らす）
@@ -256,7 +256,7 @@ export const BOSS_SWEEP: Readonly<
   },
   amatsubasa: {
     warn: t('bubble', '<monster>が {両翼|りょうよく}を いっぱいに {広|ひろ}げた！'),
-    attack: t('bubble', '<monster>の {空|そら}を ゆらす {大風|おおかぜ}！'),
+    attack: t('bubble', '<monster>の {雲|くも}を {吹|ふ}き{飛|と}ばす {大風|おおかぜ}！'),
   },
   shizukazuno: {
     warn: t('bubble', '<monster>の {杖|つえ}の {先|さき}に {光|ひかり}が {集|あつ}まる！'),
@@ -275,11 +275,8 @@ export const BOSS_SWEEP: Readonly<
     attack: t('bubble', '<monster>の おもちゃの {雨|あめ}！'),
   },
   tamategame: {
-    warn: t(
-      'bubble',
-      '<monster>が ひれを {広|ひろ}げ、{海水|かいすい}を ぐっと {引|ひ}き{寄|よ}せた！',
-    ),
-    attack: t('bubble', '<monster>の {大波|おおなみ}！'),
+    warn: t('bubble', '<monster>が {海水|かいすい}を ぐっと {引|ひ}き{寄|よ}せた！'),
+    attack: t('bubble', '<monster>の {大渦潮|おおうずしお}！'),
   },
   gouen: {
     warn: t('bubble', '<monster>の グローブが {真|ま}っ{赤|か}に {熱|あつ}く なった！'),

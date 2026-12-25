@@ -211,6 +211,7 @@ export function walkLineIndex(
 const scenicLines: Readonly<Record<string, readonly number[]>> = {
   'forest-field-steps': [3, 0],
   'cave-field-6': [3, 5],
+  'ruins-field-1': [4, 3],
   'ruins-field-5': [5],
   'ruins-field-6': [3, 0],
   'ruins-field-4': [3, 1, 2],

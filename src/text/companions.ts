@@ -74,7 +74,7 @@ export const CATCHPHRASE: Readonly<Record<string, TextEntry>> = {
   mochiyaku: t('bubble', 'ぺったん、ぺったん。お{餅|もち}が できたら {呼|よ}んで あげる'),
   yukihyon: t('bubble', '……しっ。{足音|あしおと}を {立|た}てないで'),
   ginmimi: t('bubble', 'しーっ。{雪|ゆき}の {降|ふ}る {音|おと}を {聞|き}いてるの'),
-  yukiosa: t('bubble', 'ほっほ。{寒|さむ}かろう。まずは {火|ひ}に {当|あ}たって いけ'),
+  yukiosa: t('bubble', '{寒|さむ}かろう。まずは {火|ひ}に {当|あ}たって いけ'),
   // お祭りの町（M25）
   watapaka: t('bubble', 'この {綿|わた}あめ、{一口|ひとくち} どう？ ……ぼくの {毛|け}じゃ ないよ'),
   hatahari: t('bubble', 'ぼくの {旗|はた}が {見|み}える？ こっちだよ！'),
@@ -87,7 +87,7 @@ export const CATCHPHRASE: Readonly<Record<string, TextEntry>> = {
     'この {筒|つつ}、{夜|よる}に なったら {空|そら}へ どーんと {上|あ}げるんだ',
   ),
   akarisabi: t('bubble', '{暗|くら}い {道|みち}は、わたしが {照|て}らすね。'),
-  fuezuru: t('bubble', 'ぴーひゃら……この {笛|ふえ}の {音|ね}で、{祭|まつ}りが {始|はじ}まるのよ'),
+  fuezuru: t('bubble', 'ぴいひゃら……この {笛|ふえ}の {音|ね}で、{祭|まつ}りが {始|はじ}まりますよ'),
   shishimee: t('bubble', 'がおー！ ……なんてね。{頭|あたま}を かまれると {元気|げんき}に なれるよ'),
   wasshoi: t('bubble', 'わっしょい！ おみこしは {重|おも}いほど {楽|たの}しいぞ！'),
   kingyon: t('bubble', 'ぷくぷく……この {水|みず}の {玉|たま}、{割|わ}らないでね'),
@@ -260,7 +260,7 @@ export const CATCHPHRASE: Readonly<Record<string, TextEntry>> = {
   urokohei: t('bubble', 'まるくなっても {転|ころ}がらないもの、なーんだ？'),
   tatesai: t('bubble', 'この {歯車|はぐるま}を {回|まわ}すと、ほら。'),
   kanmurijishi: t('bubble', 'では、{改|あらた}めて {名乗|なの}らせていただこう！'),
-  shirozou: t('bubble', '{海|うみ}の {向|む}こうの {道|みち}も {知|し}っておる。'),
+  shirozou: t('bubble', '{海|うみ}の {向|む}こうの {道|みち}も、{覚|おぼ}えていますよ。'),
   maou: t('bubble', 'いい {顔|かお}だ。{今日|きょう}も ひと{勝負|しょうぶ}するか。'),
   kinyuni: t('bubble', 'チリン、チリン。{何回|なんかい} {鳴|な}った？'),
   hikarimonga: t('bubble', 'ほら、ここから そこまで ひとっ{飛|と}び！'),
@@ -305,7 +305,7 @@ export const BOSS_WHISTLE_LINE: Readonly<
   yukiosa: {
     first: t(
       'bubble',
-      'ほっほ、あいつの {笛|ふえ}の {音|ね}じゃな。{今度|こんど}は、わしが {看|み}て やろう',
+      'あいつの {笛|ふえ}の {音|ね}じゃな。{今度|こんど}は、わしが {看|み}て やろう',
     ),
     again: t('bubble', '{帽子|ぼうし}は {深|ふか}く かぶっとるか'),
   },
@@ -370,7 +370,7 @@ export const BOSS_WHISTLE_LINE: Readonly<
   shizukazuno: {
     first: t(
       'bubble',
-      'あいつとは {何度|なんど}も {勝負|しょうぶ}したな。いそ、わしも {仲間|なかま}に {入|い}れてくれ。',
+      'あいつとは {何度|なんど}も {勝負|しょうぶ}したな。いそ、わたしも {仲間|なかま}に {入|い}れてくれ。',
     ),
     again: t('bubble', 'おまえとなら、{何度|なんど}でも。'),
   },

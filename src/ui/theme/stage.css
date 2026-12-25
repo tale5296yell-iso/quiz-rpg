@@ -2134,7 +2134,7 @@
 }
 .stage-screen .stage-body-route .stage-head.sheetm.win {
   gap: 0;
-  padding: 19px 8px 13px;
+  padding: 22px 8px 12px;
   min-height: 0;
   border-image-slice: 0;
   border-image-width: 0;
@@ -2142,6 +2142,10 @@
   text-shadow: 0 2px 2px #000;
   z-index: 1;
   box-shadow: 0 6px 14px #030e1c99;
+}
+/* 果物の島のオレンジが最も下まで出る。読みがあるときだけ上に余白を取る。 */
+.stage-screen .stage-body-route .stage-head.sheetm.win:has(.sheetm-title ruby) {
+  padding-top: 29px;
 }
 /* 地図の見出しだけは、両端と中央の紋章を同じ縮尺にする。原画は幅1200。
    左右の半分ずつ、端から390〜440の飾りのない帯だけで横幅を吸収する。

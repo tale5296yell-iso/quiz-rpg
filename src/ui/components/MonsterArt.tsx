@@ -121,9 +121,14 @@ export function MonsterArt({
       aria-label={label}
       style={vars}
     >
+      {/* 戦闘では被弾や踏み込みで絵が動いても影は床に残す。 */}
+      {placement === 'battle' && (
+        <span className="mon-ground" aria-hidden="true">
+          <span className="monster-art-shadow" />
+        </span>
+      )}
       <span className="monster-art-frame">
-        {/* 影は動かない層（M8 の D6） */}
-        <span className="monster-art-shadow" />
+        {placement !== 'battle' && <span className="monster-art-shadow" />}
         <span className="monster-art-pic">
           {defeatedFace !== null ? (
             <img src={defeatedFace} alt="" draggable={false} onError={onError(defeatedFace)} />

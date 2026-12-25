@@ -261,6 +261,7 @@
 /* 足元の高さ：HUD が舞台に 30px 重なるので、その上に間をあける。高い画面ほど上げる（ユーザーの指摘、2026-12-09） */
 .mon-stage {
   --mon-bottom: clamp(34px, 16cqh, 64px);
+  --lunge-step: clamp(3px, var(--mon-bottom) - 31px, 14px);
   /* ザコはもう少し小さく（いその指摘、2026-12-11。0.55・180px → 0.5・164px） */
   --mon-h: min(164px, calc((100cqh - 36px - var(--mon-bottom)) * 0.5));
   position: absolute;
@@ -275,6 +276,9 @@
    名札の下端 61px ＋ 呼吸の余白 10px、仲間の帯の重なり 30px ＋ 足元の余白 6px を確保する。
    右端は進み具合の縦の札（右 8px ＋ 幅 28px）をよけ、呼吸で横に 3% 広がる分も残す。 */
 .mon-stage-boss {
+  /* 足先が仲間の帯に入らないよう、踏み込みも下端の余白に収める。 */
+  --lunge-step: 5px;
+  --lunge-zoom: 1.05;
   --mon-h: min(
     calc(100cqh - 107px - var(--boss-tip-space, 0px)),
     calc(min(420px, 100cqh - 40px) * var(--boss-zoom, 0.855))
@@ -283,7 +287,7 @@
   width: min(calc(96cqw - 76px), calc(var(--mon-h) * 1.2));
 }
 /* ぬしの大きさは BOSS_FRAMING で決まる。会話などの拡大率を重ねると、頭が名札の裏に入る。 */
-.mon-stage-boss > .monster-art > .monster-art-frame {
+.mon-stage-boss > .monster-art > :is(.monster-art-frame, .mon-ground) {
   --art-scale-cap: 1;
 }
 .mon-stage-boss::before {
@@ -306,7 +310,7 @@
 /* 横幅で縮んでいた大柄な敵も、足元を固定したまま戦闘用の倍率で表示する。
    左右に呼吸と攻撃の動きの余白を取り、上は進行表示の下まで。
    箱の高さの2倍＋36px＋名札の増分が、舞台上端から足元までの距離の下限。 */
-.mon-stage:not(.mon-stage-boss) > .monster-art > .monster-art-frame {
+.mon-stage:not(.mon-stage-boss) > .monster-art > :is(.monster-art-frame, .mon-ground) {
   flex-shrink: 0;
   max-width: min(
     124cqw,
@@ -314,6 +318,32 @@
     calc(min(200cqh - 60px, var(--tip-room, 200cqh)) * var(--art-aspect))
   );
 }
+/* 絵と同じ枠を足もとに固定。足先の濃い影を、広くぼかした影に重ねる。 */
+.mon-stage .mon-ground {
+  position: absolute;
+  bottom: 0;
+  pointer-events: none;
+}
+/* グリッフの爪の下には原画の約8％の余白がある。 */
+.mon-stage [data-sprite="guriffu"] .mon-ground {
+  bottom: 6%;
+}
+.mon-ground .monster-art-shadow {
+  left: 2%;
+  right: 2%;
+  height: 14%;
+  bottom: -5%;
+  background:
+    radial-gradient(ellipse 37% 26%, rgb(24 16 26 / 0.36), transparent),
+    radial-gradient(ellipse closest-side, rgb(25 20 32 / 0.34) 20%, transparent);
+}
+/* 滑空中は薄い影だけを少し下げる。縦の短い画面では仲間の帯までの余白が小さい。 */
+[data-footing="floating"] .monster-art-shadow {
+  bottom: calc(-5% - clamp(2px, 30cqh - 20px, 12px));
+  height: 10%;
+  background: radial-gradient(ellipse 35% 50%, rgb(25 20 32 / 0.28), transparent);
+}
+
 /* .monster-art は size のコンテナー（monsterArt.css）なので、cqh は箱の高さ */
 .mon-stage .monster-emoji {
   font-size: 60cqh;

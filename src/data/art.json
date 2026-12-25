@@ -16,7 +16,7 @@
       "scale": 1
     },
     "guriffu": {
-      "aspect": 1.0568,
+      "aspect": 1,
       "battleScale": 1.42,
       "scale": 1
     },
@@ -46,7 +46,7 @@
       "scale": 1
     },
     "amatsubasa": {
-      "aspect": 0.9961,
+      "aspect": 1,
       "scale": 1.2
     },
     "tenshiro": {
@@ -100,7 +100,7 @@
       "scale": 1
     },
     "shizukazuno": {
-      "aspect": 0.947,
+      "aspect": 0.9183,
       "scale": 1.2
     },
     "kiraoko": {
@@ -138,7 +138,7 @@
       "scale": 1
     },
     "yamikiba": {
-      "aspect": 1.0014,
+      "aspect": 1,
       "battleScale": 1.44,
       "scale": 1
     },
@@ -238,34 +238,16 @@
     "tsukikujira": {
       "aspect": 1.118,
       "battleScale": 1.29,
-      "scale": 1.2,
-      "eyes": {
-        "x": 0.733,
-        "y": 0.33,
-        "rx": 0.064,
-        "ry": 0.05
-      }
+      "scale": 1.2
     },
     "mahorou": {
       "aspect": 0.9514,
-      "scale": 1.1,
-      "eyes": {
-        "x": 0.324,
-        "y": 0.28,
-        "rx": 0.139,
-        "ry": 0.094
-      }
+      "scale": 1.1
     },
     "fudeimori": {
       "aspect": 0.9986,
       "battleScale": 1.33,
-      "scale": 1.25,
-      "eyes": {
-        "x": 0.219,
-        "y": 0.412,
-        "rx": 0.118,
-        "ry": 0.07
-      }
+      "scale": 1.25
     },
     "hatahari": {
       "aspect": 1.1613,
@@ -278,13 +260,7 @@
     },
     "akarisabi": {
       "aspect": 1.0098,
-      "scale": 1.15,
-      "eyes": {
-        "x": 0.681,
-        "y": 0.508,
-        "rx": 0.113,
-        "ry": 0.073
-      }
+      "scale": 1.15
     },
     "kantsutsuki": {
       "aspect": 0.7764,
@@ -1373,12 +1349,6 @@
     },
     "shokan": {
       "aspect": 1,
-      "eyes": {
-        "x": 0.416,
-        "y": 0.134,
-        "rx": 0.052,
-        "ry": 0.021
-      },
       "calm": true
     },
     "lumifere": {
@@ -1481,13 +1451,7 @@
       }
     },
     "gouen": {
-      "aspect": 0.8292,
-      "eyes": {
-        "x": 0.619,
-        "y": 0.1839,
-        "rx": 0.0898,
-        "ry": 0.0319
-      }
+      "aspect": 0.8609
     },
     "honoodori": {
       "aspect": 0.9833,
@@ -1500,14 +1464,8 @@
       }
     },
     "chinana": {
-      "aspect": 0.7958,
-      "battleScale": 1.23,
-      "eyes": {
-        "x": 0.7669,
-        "y": 0.1236,
-        "rx": 0.3078,
-        "ry": 0.1343
-      }
+      "aspect": 0.7944,
+      "battleScale": 1.23
     },
     "otoshigon": {
       "aspect": 0.6181,
@@ -1549,14 +1507,8 @@
       }
     },
     "kadoban": {
-      "aspect": 0.8708,
-      "battleScale": 1.16,
-      "eyes": {
-        "x": 0.2658,
-        "y": 0.302,
-        "rx": 0.1671,
-        "ry": 0.0741
-      }
+      "aspect": 0.8694,
+      "battleScale": 1.16
     },
     "kabutozame": {
       "aspect": 1.1465,
@@ -1589,13 +1541,7 @@
       }
     },
     "tamategame": {
-      "aspect": 1.048,
-      "eyes": {
-        "x": 0.8074,
-        "y": 0.3265,
-        "rx": 0.1461,
-        "ry": 0.0586
-      }
+      "aspect": 1
     },
     "hikariruka": {
       "aspect": 0.7708,

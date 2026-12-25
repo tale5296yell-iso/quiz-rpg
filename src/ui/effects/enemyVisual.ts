@@ -158,7 +158,7 @@ const visuals: Readonly<Record<string, EnemyVisual>> = {
   akatosaka: { style: 'flame', x: 0.92, y: 0.36 }, // くちばし
   magutora: { style: 'claw', x: 0.6, y: 0.93 }, // 前に出した爪
   kazandon: { style: 'flame', x: 0.568, y: 0.242 }, // 背中の火口
-  gouen: { style: 'punch', x: 0.25, y: 0.3 }, // 溶岩のグローブ
+  gouen: { style: 'punch', x: 0.13, y: 0.31 }, // 溶岩のグローブ
   honoodori: { style: 'flame', x: 0.23, y: 0.61 }, // 小さな翼
   // 海の底の神殿
   chinana: { style: 'aqua', x: 0.82, y: 0.19 }, // 口
@@ -172,7 +172,7 @@ const visuals: Readonly<Record<string, EnemyVisual>> = {
   kabutozame: { style: 'ram', x: 0.799, y: 0.312 }, // かぶと
   ryugu: { style: 'aqua', x: 0.755, y: 0.205 }, // 口
   shachigane: { style: 'ram', x: 0.84, y: 0.431 }, // 金の額当て
-  tamategame: { style: 'aqua', x: 0.826, y: 0.406 }, // 口
+  tamategame: { style: 'aqua', x: 0.43, y: 0.53 }, // 口
   hikariruka: { style: 'light', x: 0.679, y: 0.09 }, // 額の星
 
   // おもちゃの国
@@ -194,13 +194,13 @@ const visuals: Readonly<Record<string, EnemyVisual>> = {
   soratsubame: { style: 'wind', x: 0.13, y: 0.84 }, // くちばし
   tsubasaneko: { style: 'claw', x: 0.64, y: 0.84 }, // 伸ばした前足
   haneuma: { style: 'ram', x: 0.87, y: 0.43 }, // ひづめ
-  guriffu: { style: 'claw', x: 0.87, y: 0.82 }, // 爪
+  guriffu: { style: 'claw', x: 0.82, y: 0.85 }, // 爪
   hakucho: { style: 'light', x: 0.7, y: 0.26 }, // 竪琴
   kondoru: { style: 'wind', x: 0.5, y: 0.55 }, // 翼を広げた胸元
   gorotachi: { style: 'bolt', x: 0.32, y: 0.21 }, // 雷雲の尾
   kinwashi: { style: 'claw', x: 0.21, y: 0.83 }, // 伸ばした爪
   kumoryu: { style: 'wind', x: 0.5, y: 0.41 }, // 口
-  amatsubasa: { style: 'wind', x: 0.61, y: 0.41 }, // 胸飾り
+  amatsubasa: { style: 'wind', x: 0.32, y: 0.62 }, // 胸飾り
   tenshiro: { style: 'light', x: 0.5, y: 0.11 }, // 金の輪
 
   // 氷の城塞
@@ -213,17 +213,17 @@ const visuals: Readonly<Record<string, EnemyVisual>> = {
   tsunonaito: { style: 'light', x: 0.6, y: 0.13 }, // 角
   hyougaguma: { style: 'punch', x: 0.15, y: 0.41 }, // 拳
   ookiba: { style: 'ram', x: 0.6, y: 0.59 }, // 牙
-  shizukazuno: { style: 'aqua', x: 0.15, y: 0.14 }, // 杖の先
+  shizukazuno: { style: 'aqua', x: 0.1, y: 0.13 }, // 杖の先
   kiraoko: { style: 'light', x: 0.52, y: 0.09 }, // 冠
 
   // 闇の森
   yamineko: { style: 'light', x: 0.11, y: 0.78 }, // ランタン
   kuromimi: { style: 'leaf', x: 0.16, y: 0.75 }, // 光るきのこ
   kitsunebi: { style: 'flame', x: 0.42, y: 0.41 }, // 狐火
-  yorume: { style: 'light', x: 0.44, y: 0.37 }, // 目
+  yorume: { style: 'light', x: 0.42, y: 0.37 }, // 目
   kagebishin: { style: 'claw', x: 0.21, y: 0.91 }, // 前足
   kinoshishi: { style: 'ram', x: 0.67, y: 0.34 }, // 鼻先
-  yamikiba: { style: 'wind', x: 0.19, y: 0.12 }, // 鼻先
+  yamikiba: { style: 'wind', x: 0.16, y: 0.08 }, // 鼻先
   kagehyou: { style: 'claw', x: 0.42, y: 0.86 }, // 前足
   kokejika: { style: 'leaf', x: 0.57, y: 0.15 }, // 角の花
   shizumori: { style: 'leaf', x: 0.6, y: 0.46 }, // 木の胸飾り

@@ -119,7 +119,8 @@ export function battleFieldScene(
   if (scene.name === null || scene.backdrop === null) return null
   return {
     name: scene.name,
-    focusY: scene.backdrop.encounter[1],
+    // 月夜の飛び石は手前の岸まで見せる。足幅の広い子も水面に立たないようにする。
+    focusY: scene.name === 'darkforest-field-4' ? 0.93 : scene.backdrop.encounter[1],
   }
 }
 

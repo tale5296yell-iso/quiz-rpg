@@ -6,6 +6,25 @@ import { talkPortraits } from '../../story/deferredPictures.ts'
 import lids from '../art/lids.ts'
 import { MonsterArt } from './MonsterArt.tsx'
 
+it('戦闘の影は踏み込む絵の枠から独立し、普段の影は絵の枠に残る', () => {
+  const draw = (placement: 'battle' | 'normal') =>
+    renderToStaticMarkup(
+      <MonsterArt
+        art={{ emoji: '🍄', image: 'kinokon' }}
+        catalog={ArtCatalogSchema.parse(artData)}
+        label="キノコン"
+        placement={placement}
+        pose="lunge"
+      />,
+    )
+  const battle = draw('battle')
+  expect(battle.match(/class="monster-art-shadow"/g)).toHaveLength(1)
+  expect(battle).toMatch(
+    /class="mon-ground".*class="monster-art-shadow".*class="monster-art-frame"/,
+  )
+  expect(draw('normal')).toMatch(/class="monster-art-frame".*class="monster-art-shadow"/)
+})
+
 it('会話の閉じ目は透明な差分をそのまま重ね、普段の目のマスクを使わない', () => {
   const html = renderToStaticMarkup(
     <MonsterArt

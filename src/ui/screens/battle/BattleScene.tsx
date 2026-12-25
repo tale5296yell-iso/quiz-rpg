@@ -19,7 +19,7 @@ import { enemyStrike } from '../../effects/enemyVisual.ts'
 import type { Cue } from '../../effects/timeline.ts'
 import { backdropUrl } from '../../view/artView.ts'
 import type { BattleView } from '../../view/battleView.ts'
-import { enemyLook } from '../../view/sceneView.ts'
+import { enemyFooting, enemyLook } from '../../view/sceneView.ts'
 import { MonsterFx } from './BattleFx.tsx'
 import { EnemyAttack } from './EnemyAttack.tsx'
 
@@ -230,6 +230,7 @@ export function BattleScene({
 
       <div
         ref={stageRef}
+        data-footing={enemyFooting(view.monster.baseId, room === null ? backdrop : undefined)}
         className={`mon-stage ${heavyHit ? 'mon-heavy-hit' : ''} ${isBoss ? 'mon-stage-boss' : ''} ${look.join === 'joining' ? 'mon-join' : ''} ${look.join === 'gone' ? 'mon-gone' : ''}`}
         style={isBoss ? bossFraming(view.monster.baseId) : undefined}
       >
@@ -237,7 +238,6 @@ export function BattleScene({
           key={look.key}
           placement="battle"
           glimmer={view.rare && !beatenNow}
-          className={view.monster.baseId === 'hoshimonga' ? 'mon-gliding' : ''}
           art={view.monster.art}
           catalog={catalog}
           label={toPlainText(view.monster.name)}

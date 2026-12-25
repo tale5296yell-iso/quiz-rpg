@@ -15,7 +15,7 @@ import {
 import type { Save } from '../../data/saveSchema.ts'
 import { buildTimeline, type Cue } from '../effects/timeline.ts'
 import { battleView, UI_TIP } from './battleView.ts'
-import { canAutoNext, enemyLook } from './sceneView.ts'
+import { canAutoNext, enemyFooting, enemyLook } from './sceneView.ts'
 
 const ctx = fixtureContext('full')
 // 種 7 は、森の1体目（モコモコ）の弱点 ikimono が最初の候補に出る
@@ -26,6 +26,23 @@ function cueOf(prev: Save, next: Save, kind: Cue['kind']): Cue {
   if (found === undefined) throw new Error(`${kind} の cue がありません`)
   return found
 }
+
+describe('enemyFooting', () => {
+  it('飛行・滑空・遊泳の絵は砂や雪に触れず、足のついた鳥は地面に立つ', () => {
+    for (const id of ['bunbun', 'hoshimonga', 'yorupata', 'eimon', 'soratsubame', 'hikarimonga']) {
+      expect(enemyFooting(id, 'forest-field-1')).toBe('floating')
+    }
+    expect(enemyFooting('fuyubane', 'snow-field-5')).toBe('snow')
+    expect(enemyFooting('kondoru', 'skytemple-field-1')).toBe('ground')
+  })
+
+  it('浜辺だけに砂を出し、同じ洞窟の岩場や桟橋、海底の道、絵のない場所には出さない', () => {
+    expect(enemyFooting('hitoden', 'cave-field-1')).toBe('dust')
+    for (const backdrop of ['cave-field-5', 'cave-field-3', 'seatemple-field-6', undefined]) {
+      expect(enemyFooting('hitoden', backdrop)).toBe('ground')
+    }
+  })
+})
 
 describe('enemyLook', () => {
   it('登場・被弾・相手の攻撃は cue で決まり、cue ごとに key が変わる', () => {

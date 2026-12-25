@@ -108,6 +108,14 @@ describe('fieldSceneFor（M15 の D7）', () => {
 })
 
 describe('battleFieldScene（M25：ザコ戦の背景は道の絵）', () => {
+  it('月夜の飛び石では手前の岸に立つ。道中の出会いの位置はそのまま', () => {
+    const name = 'darkforest-field-4'
+    const pond = area([[3, [name]]])
+    const art = { ...catalog, backdrops: { [name]: field } }
+    expect(battleFieldScene(pond, 0, 0, false, art)).toEqual({ name, focusY: 0.93 })
+    expect(fieldSceneFor(pond, 0, 0, art).backdrop?.encounter).toEqual([0.7, 0.5])
+  })
+
   it('戦っているザコの道の絵。勝った後は倒した数が増えていても、同じ絵のまま', () => {
     // ステージ2の2体目（f2）。勝つと倒した数が 2 になるが、絵は f2 のまま
     expect(battleFieldScene(forest, 1, 1, false, catalog)).toEqual({

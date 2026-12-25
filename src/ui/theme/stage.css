@@ -2134,13 +2134,34 @@
 }
 .stage-screen .stage-body-route .stage-head.sheetm.win {
   gap: 0;
-  padding: 15px 8px 11px;
+  padding: 19px 8px 13px;
   min-height: 0;
-  border-image-width: 34px 44px 33px;
+  border-image-slice: 0;
+  border-image-width: 0;
   --at-title: #ffeabc;
   text-shadow: 0 2px 2px #000;
   z-index: 1;
   box-shadow: 0 6px 14px #030e1c99;
+}
+/* 地図の見出しだけは、両端と中央の紋章を同じ縮尺にする。原画は幅1200。
+   左右の半分ずつ、端から390〜440の飾りのない帯だけで横幅を吸収する。
+   中央から先の半枚（600 × 0.2 = 120px）は重ねて配置し、中央で1px重ねて端数の隙間を防ぐ。 */
+.stage-body-route .stage-head.sheetm-has-art::before,
+.stage-body-route .stage-head.sheetm-has-art::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(50% - 120px) 0 0;
+  border-image-source: inherit;
+  border-image-slice: 190 760 170 390 fill;
+  border-image-width: 38px 152px 34px 78px;
+  clip-path: inset(0 119px 0 0);
+}
+.stage-body-route .stage-head.sheetm-has-art::after {
+  inset: 0 0 0 calc(50% - 120px);
+  border-image-slice: 190 390 170 760 fill;
+  border-image-width: 38px 78px 34px 152px;
+  clip-path: inset(0 0 0 120px);
 }
 .stage-body-route .sheetm-title {
   font-size: 21px;

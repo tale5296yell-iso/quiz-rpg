@@ -106,7 +106,7 @@ export function StageSelectScreen(props: PlayProps) {
     ? partyPickView(save, area, null, trainPicked, ctx)
     : partyPickView(save, area, index, null, ctx)
   const theme = themeOf(area.id)
-  const sheetArt = route !== null ? null : areaSheetArt(area, ctx.content.art, ART_URLS)
+  const sheetArt = areaSheetArt(area, ctx.content.art, ART_URLS)
   const backdrop = battleBackdrop(area, false, ctx.content.art)
   const bgUrl = backdropUrl(backdrop.name, ART_URLS)
   const boss = ctx.index.monsterById.get(area.bossId)
@@ -200,7 +200,7 @@ export function StageSelectScreen(props: PlayProps) {
           bossUrl={bossUrlOf(chip)}
           bossLow={bossLow}
           selected={chip.index === index}
-          here={chip.index === view.runStageIndex}
+          runStageIndex={view.runStageIndex}
           guide={stageGuideView(chip.guide, partyLevel)}
           mode={mode}
           onSelect={guard(() => tap(chip.index))}
@@ -238,9 +238,9 @@ export function StageSelectScreen(props: PlayProps) {
             </>
           ) : null}
           <h1 className="sheetm-title ruby-lines">
-            {theme === null ? null : <Motif theme={theme} />}
+            {theme === null || route !== null ? null : <Motif theme={theme} />}
             <Ruby text={area.name} mode={mode} />
-            {theme === null ? null : <Motif theme={theme} />}
+            {theme === null || route !== null ? null : <Motif theme={theme} />}
           </h1>
           <p className="sheetm-hint ruby-lines">
             <Ruby text={view.themeHint} mode={mode} />
@@ -257,7 +257,11 @@ export function StageSelectScreen(props: PlayProps) {
 
         <div className="stage-btns">
           <CmdButton onClick={guard(toMap)}>
-            <Icon name="home" />
+            {route === null ? (
+              <Icon name="home" />
+            ) : (
+              <span className="route-back" aria-hidden="true" />
+            )}
             <Ruby text={say(STAGE.back)} mode={mode} />
           </CmdButton>
           {training !== null ? (
@@ -561,7 +565,7 @@ function StageCard({
   bossUrl,
   bossLow,
   selected,
-  here,
+  runStageIndex,
   guide,
   mode,
   onSelect,
@@ -574,7 +578,7 @@ function StageCard({
   readonly bossLow: boolean
   readonly selected: boolean
   readonly onRoute: boolean
-  readonly here: boolean
+  readonly runStageIndex: number | null
   /** 目安 Lv の行（目安が無いステージは null。M25 の D6） */
   readonly guide: ReturnType<typeof stageGuideView>
   readonly mode: PlayProps['mode']
@@ -584,7 +588,10 @@ function StageCard({
   // 見出しはステージの名前（番号は左の丸にある。名前の無いステージは「ステージ n」。いその案 2026-12-17）
   const title = chip.name ?? label
   const rec = chip.record
-  const badge = here ? say(STAGE.hereBadge) : chip.next ? say(STAGE.nextBadge) : null
+  // 地図の灯りは1か所。中断中なら、再挑戦中の面を次の未クリア面より優先する。
+  const next = chip.next && (!onRoute || runStageIndex === null)
+  const badge =
+    chip.index === runStageIndex ? say(STAGE.hereBadge) : next ? say(STAGE.nextBadge) : null
   const sub = !chip.reachable
     ? say(STAGE.locked)
     : rec !== null

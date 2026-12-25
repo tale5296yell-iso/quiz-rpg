@@ -2,7 +2,6 @@ import { type ReactNode, useRef } from 'react'
 import routeUrl from '../../../assets/darkforest-route.webp'
 import { say } from '../../../text/entry.ts'
 import { OUTCOME } from '../../../text/screens.ts'
-import { Icon } from '../../components/Icon.tsx'
 import { Ruby } from '../../components/Ruby.tsx'
 import type { StageChip, stageGuideView } from '../../view/stageView.ts'
 import type { PlayProps } from '../shared.ts'
@@ -82,50 +81,45 @@ export function RouteMarker({
   readonly label: string
   readonly onSelect: () => void
 }) {
+  const status =
+    badge === null ? null : (
+      <b className="route-badge" aria-hidden="true">
+        <Ruby text={badge} mode={mode} />
+      </b>
+    )
   return (
     <button
       type="button"
       data-stage={chip.index}
-      className={`route-marker ${chip.reachable ? '' : 'route-locked'} ${chip.boss ? 'route-boss' : ''}`}
+      className={`route-marker ${chip.reachable ? '' : 'route-locked'} ${chip.boss ? 'route-boss' : ''} ${badge === null ? '' : 'route-lit'}`}
       aria-label={label}
       aria-pressed={selected}
       onClick={onSelect}
     >
       <span className="route-medal" aria-hidden="true">
-        {!chip.reachable ? <Icon name="lock" className="route-icon" /> : chip.index + 1}
+        {chip.reachable ? <span className="route-number">{chip.index + 1}</span> : null}
         {chip.boss ? (
           <span className="route-crest">
             <Ruby text={say(OUTCOME.boss)} mode={mode} />
           </span>
         ) : null}
-        {chip.cleared ? (
-          <span className="route-flag">
-            <Icon name="flag" className="route-icon" />
-          </span>
-        ) : null}
       </span>
-      <CrownRow missions={chip.missions} />
-      {selected || badge !== null ? (
+      {chip.cleared ? <CrownRow missions={chip.missions} /> : null}
+      {selected ? (
         <span className="route-sign" aria-hidden="true">
-          {badge !== null ? (
-            <b className="route-badge">
-              <Ruby text={badge} mode={mode} />
-            </b>
-          ) : null}
-          {selected ? (
-            <>
-              <strong>
-                <Ruby text={title} mode={mode} />
-              </strong>
-              {guide !== null ? (
-                <span>
-                  <Ruby text={guide.guide} mode={mode} />
-                </span>
-              ) : null}
-            </>
+          {status}
+          <strong>
+            <Ruby text={title} mode={mode} />
+          </strong>
+          {guide !== null ? (
+            <span>
+              <Ruby text={guide.guide} mode={mode} />
+            </span>
           ) : null}
         </span>
-      ) : null}
+      ) : (
+        status
+      )}
     </button>
   )
 }

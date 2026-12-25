@@ -84,7 +84,8 @@ describe('楽器とつながり', () => {
   it('海の底の神殿は地図で準備する', () => {
     expect(AREA_TRACKS.seatemple).toBe('seatemple')
     expect(NEXT_TRACKS.map).toContain('seatemple')
-    expect(loopSeconds(TRACKS.seatemple)).toBeLessThanOrEqual(40)
+    expect(TRACKS.seatemple.bpm).toBe(100)
+    expect(loopSeconds(TRACKS.seatemple)).toBeCloseTo(38.4)
   })
 
   it('各エリアの曲は専用。録音は地図でまとめて読まない', () => {

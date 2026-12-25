@@ -316,6 +316,27 @@ describe('音と光', () => {
     }
     expect(at({ kind: 'road', areaId: 'forest', stageIndex: 0 })).toBe('forest')
   })
+  it.each(Object.keys(STORY_CHAPTERS))(
+    '%s：章末に地図の曲が混ざらず、手紙の前後は勝負後の曲',
+    (areaId) => {
+      const scene = { kind: 'ending', areaId } as const
+      const steps = sceneSteps(scene)
+      const music = steps.map((step) => sceneBgm(scene, step))
+      expect(music).toContain('bond')
+      // 章末は地図の上で開く。undefined のままだと地図の曲が流れる。
+      expect(music.every((id) => id === 'bond' || id === 'home' || id === null)).toBe(true)
+      const letter = steps.findIndex((step) => step.kind === 'letter')
+      if (areaId === 'skytemple') {
+        // 空の神殿だけは手紙を勝負前に受け取る。
+        expect(letter).toBe(-1)
+        return
+      }
+      expect(letter).toBeGreaterThan(0)
+      expect(music.slice(letter - 1, letter + 2)).toEqual(['bond', null, 'bond'])
+      const talk = steps.findIndex((step, i) => i > letter && step.kind === 'talk')
+      expect(music[talk]).toBe('bond')
+    },
+  )
   it('春の朝の回想が白い光に消えて、季節がめぐる。各章の出発は暗い画面で終わる', () => {
     const steps = sceneSteps({ kind: 'ending', areaId: 'forest' })
     const white = steps.findIndex((s) => s.kind === 'still' && s.veil === 'white')

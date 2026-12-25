@@ -223,7 +223,8 @@ export function sceneBgm(
   if (step?.quiet === true) return null
   if (step?.bgm !== undefined) return step.bgm
   if (scene.kind === 'boss' && scene.first) return 'meet'
-  if (scene.kind === 'won') return 'bond'
+  // 章末は地図の上で再生する。手紙の前後で背後の地図の曲に戻さない。
+  if (scene.kind === 'won' || scene.kind === 'ending') return 'bond'
   return scene.kind === 'road' ? AREA_TRACKS[scene.areaId] : undefined
 }
 

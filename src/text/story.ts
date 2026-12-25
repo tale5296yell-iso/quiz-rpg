@@ -195,7 +195,7 @@ export type StoryPage = {
   readonly noFace?: true
   /** 曲を止める場面 */
   readonly quiet?: true
-  /** 場面の曲（決めなければ、その画面の曲のまま） */
+  /** 場面の曲（章末は勝負後の曲が基本。回想などで別の曲に切り替える） */
   readonly bgm?: StoryBgm
   readonly sound?: StorySound
   /** 場面が出たときに、1回だけ鳴らす音 */
@@ -979,7 +979,6 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
       },
       {
         art: 'campfire',
-        bgm: 'home',
         sound: 'fire',
         still: 1300,
         lines: [
@@ -996,10 +995,9 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
           ),
         ],
       },
-      { art: 'campfire', bgm: 'home', sound: 'fire', show: 'letter', lines: [] },
+      { art: 'campfire', quiet: true, sound: 'fire', show: 'letter', lines: [] },
       {
         art: 'campfire',
-        bgm: 'home',
         sound: 'fire',
         still: 1200,
         lines: [
@@ -1103,7 +1101,6 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
       },
       {
         art: 'campfire',
-        bgm: 'home',
         sound: 'fire',
         slow: true,
         lines: [
@@ -1201,7 +1198,6 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
       {
         art: 'card',
         slow: true,
-        quiet: true,
         lines: [
           n(
             '{森|もり}を {出|で}る {朝|あさ}、クマゴンは {朝寝|あさね}も しないで、みんなを {見送|みおく}って くれた。',
@@ -1459,7 +1455,6 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
       },
       {
         art: 'nightSea',
-        quiet: true,
         sound: 'waves',
         still: 1500,
         lines: [
@@ -1475,7 +1470,6 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
       { art: 'nightSea', quiet: true, sound: 'waves', show: 'letter', lines: [] },
       {
         art: 'nightSea',
-        quiet: true,
         sound: 'waves',
         still: 1800,
         lines: [
@@ -1856,7 +1850,6 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
       },
       {
         art: 'desertNight',
-        quiet: true,
         sound: 'wind',
         still: 1500,
         lines: [
@@ -1873,7 +1866,6 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
       { art: 'desertNight', quiet: true, sound: 'wind', show: 'letter', lines: [] },
       {
         art: 'desertNight',
-        quiet: true,
         sound: 'wind',
         still: 1500,
         lines: [
@@ -1894,7 +1886,6 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
       },
       {
         art: 'desertNight',
-        quiet: true,
         sound: 'wind',
         lines: [
           n(
@@ -1941,7 +1932,6 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
       {
         art: 'card',
         slow: true,
-        quiet: true,
         lines: [
           n(
             '{砂漠|さばく}を {出|で}る {朝|あさ}、コブコブは {海辺|うみべ}まで ついて きて くれた。',
@@ -2268,7 +2258,6 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
       },
       {
         art: 'islandDusk',
-        quiet: true,
         sound: 'waves',
         still: 1500,
         lines: [
@@ -2286,7 +2275,6 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
       { art: 'islandDusk', quiet: true, sound: 'waves', show: 'letter', lines: [] },
       {
         art: 'islandDusk',
-        quiet: true,
         sound: 'waves',
         still: 1500,
         lines: [
@@ -2723,7 +2711,6 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
       },
       {
         art: 'snowHearth',
-        quiet: true,
         sound: 'fire',
         still: 1500,
         lines: [
@@ -2741,7 +2728,6 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
       { art: 'snowHearth', quiet: true, sound: 'fire', show: 'letter', lines: [] },
       {
         art: 'snowHearth',
-        quiet: true,
         sound: 'fire',
         still: 1500,
         lines: [
@@ -3197,7 +3183,6 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
       },
       {
         art: 'festivalLantern',
-        quiet: true,
         still: 1500,
         lines: [
           n(
@@ -3223,7 +3208,6 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
       { art: 'festivalLantern', quiet: true, show: 'letter', lines: [] },
       {
         art: 'festivalLantern',
-        quiet: true,
         still: 1500,
         lines: [
           iso('……{一度|いちど}も？'),
@@ -3251,7 +3235,6 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
       },
       {
         art: 'festivalTags',
-        quiet: true,
         lines: [
           n(
             'お{父|とう}さんの {古|ふる}い {札|ふだ}の {隣|となり}に、いそは {自分|じぶん}の {札|ふだ}を {下|さ}げた。',
@@ -3618,7 +3601,6 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
     ending: [
       {
         art: 'card',
-        quiet: true,
         lines: [
           n(
             '「{交代|こうたい}」を {覚|おぼ}えた いそは、{道具|どうぐ}の {手入|てい}れを {手伝|てつだ}った。',
@@ -3684,7 +3666,6 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
       },
       {
         art: 'factoryBox',
-        quiet: true,
         slow: true,
         still: 1500,
         lines: [
@@ -3712,7 +3693,6 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
       { art: 'factoryBox', quiet: true, show: 'letter', lines: [] },
       {
         art: 'factoryBox',
-        quiet: true,
         still: 1500,
         lines: [
           iso('……{慌|あわ}てるな、だって。'),
@@ -4050,7 +4030,6 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
       },
       {
         art: 'observatoryRoof',
-        bgm: 'home',
         sound: 'wind',
         still: 1500,
         lines: [
@@ -4179,24 +4158,18 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
           by('tenmon', '{昔|むかし}は じっと して いられない {男|おとこ}だったのにな。'),
           iso('……{僕|ぼく}の {星|ほし}を、{見|み}てたの？'),
           by('tenmon', 'ああ。ずっとな。'),
-          hush(
-            by(
-              'tenmon',
-              '{帰|かえ}り{際|ぎわ}に、ここで {渡|わた}して くれと、おまえへの {手紙|てがみ}を {置|お}いて いった。',
-            ),
+          by(
+            'tenmon',
+            '{帰|かえ}り{際|ぎわ}に、ここで {渡|わた}して くれと、おまえへの {手紙|てがみ}を {置|お}いて いった。',
           ),
-          hush(by('tenmon', '{背中|せなか}の マントの {内側|うちがわ}から {取|と}って くれ。')),
-          hush(
-            n(
-              'いそが {手|て}を {入|い}れると、{封筒|ふうとう}が {一通|いっつう}、{指|ゆび}に {触|ふ}れた。{取|と}り{出|だ}すと、お{父|とう}さんの {字|じ}だ。',
-            ),
+          by('tenmon', '{背中|せなか}の マントの {内側|うちがわ}から {取|と}って くれ。'),
+          n(
+            'いそが {手|て}を {入|い}れると、{封筒|ふうとう}が {一通|いっつう}、{指|ゆび}に {触|ふ}れた。{取|と}り{出|だ}すと、お{父|とう}さんの {字|じ}だ。',
           ),
           // 手紙を開く前にテンモンは階段へ向かう。
           unseen(
-            hush(
-              n(
-                'テンモンは 「{先|さき}に {下|お}りて いる。ゆっくり {読|よ}め」と {言|い}って、{階段|かいだん}の ほうへ {歩|ある}いて いった。',
-              ),
+            n(
+              'テンモンは 「{先|さき}に {下|お}りて いる。ゆっくり {読|よ}め」と {言|い}って、{階段|かいだん}の ほうへ {歩|ある}いて いった。',
             ),
           ),
         ],
@@ -4204,7 +4177,6 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
       { art: 'observatoryRoof', quiet: true, sound: 'wind', show: 'letter', lines: [] },
       {
         art: 'observatoryRoof',
-        quiet: true,
         sound: 'wind',
         still: 1500,
         lines: [
@@ -4264,7 +4236,6 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
       },
       {
         art: 'observatoryDome',
-        quiet: true,
         lines: [
           iso('……{朝|あさ}？'),
           enters(
@@ -4720,7 +4691,6 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
       },
       {
         art: 'libraryLair',
-        bgm: 'home',
         lines: [
           iso(
             '……どうして、お{父|とう}さんは これを {家|いえ}に {持|も}って {帰|かえ}らなかったんだろう。',
@@ -4747,18 +4717,15 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
               '『いそが {来|き}たら、{全部|ぜんぶ} {見|み}せて やって くれ。{恥|は}ずかしい ところも、ぜんぶだ』とね。',
             ),
           ),
-          hush(iso('……{全部|ぜんぶ}、{読|よ}んだよ、お{父|とう}さん。')),
-          hush(
-            n(
-              'いそが {日誌|にっし}を {閉|と}じると、ショカンが その {隣|となり}に、{薄|うす}い {封筒|ふうとう}を {一通|いっつう} {置|お}いた。お{父|とう}さんの {字|じ}だ。',
-            ),
+          iso('……{全部|ぜんぶ}、{読|よ}んだよ、お{父|とう}さん。'),
+          n(
+            'いそが {日誌|にっし}を {閉|と}じると、ショカンが その {隣|となり}に、{薄|うす}い {封筒|ふうとう}を {一通|いっつう} {置|お}いた。お{父|とう}さんの {字|じ}だ。',
           ),
         ],
       },
       { art: 'libraryLair', quiet: true, show: 'letter', lines: [] },
       {
         art: 'libraryLair',
-        quiet: true,
         still: 1500,
         lines: [
           rest(1000, enters('shokan', iso('……{笑|わら}わないよ。'))),
@@ -4789,7 +4756,6 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
       },
       {
         art: 'libraryLair',
-        quiet: true,
         lines: [
           n(
             '{次|つぎ}の {朝|あさ}、いそは ペンドリに もらった しおりを、{図鑑|ずかん}の {一番|いちばん} {初|はじ}めの ページに {挟|はさ}んだ。',
@@ -5129,7 +5095,6 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
       {
         art: 'volcanoBridge',
         view: 'bridgeFoot',
-        quiet: true,
         lines: [
           by(
             'gouen',
@@ -5155,7 +5120,6 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
       {
         art: 'volcanoBridge',
         view: 'bridgeFoot',
-        quiet: true,
         still: 1500,
         lines: [
           rest(
@@ -5604,7 +5568,6 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
       },
       {
         art: 'seatempleHall',
-        quiet: true,
         lines: [
           by('tamategame', 'ほう、ゴウエンにまで {勝|か}ったか。あの {負|ま}けず{嫌|ぎら}いに！'),
           iso(
@@ -5627,7 +5590,6 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
       { art: 'seatempleHall', quiet: true, show: 'letter', lines: [] },
       {
         art: 'seatempleHall',
-        quiet: true,
         still: 1500,
         lines: [
           rest(900, enters('tamategame', iso('……うん。お{父|とう}さんの {分|ぶん}も。'))),
@@ -6074,7 +6036,6 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
       },
       {
         art: 'toylandWorkshop',
-        quiet: true,
         lines: [
           n(
             'いそが {顔|かお}を {上|あ}げると、ニコペリは そっと {手紙|てがみ}を {差|さ}し{出|だ}した。',
@@ -6091,7 +6052,6 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
       { art: 'toylandWorkshop', quiet: true, show: 'letter', lines: [] },
       {
         art: 'toylandWorkshop',
-        quiet: true,
         still: 1400,
         lines: [
           enters(
@@ -7340,7 +7300,6 @@ export const STORY_CHAPTERS: Readonly<Record<string, StoryChapter>> = {
       {
         art: 'forestHall',
         still: 900,
-        quiet: true,
         lines: [
           { ...iso('……ふふっ。 お{父|とう}さんの『もうすぐ』だ。'), enters: 'shizumori' },
           by('shizumori', 'ほう。 よくそう{言|い}っておったのか？'),

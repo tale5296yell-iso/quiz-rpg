@@ -6,8 +6,10 @@ import { parsePart } from './score.ts'
 import {
   AREA_RECORDING_IDS,
   AREA_TRACKS,
+  LATER_RECORDING_IDS,
   loopSeconds,
   NEXT_TRACKS,
+  RECORDING_IDS,
   SCORE_IDS,
   TRACK_IDS,
   TRACKS,
@@ -73,34 +75,25 @@ describe.each(SCORE_IDS)('曲 %s', (id) => {
 })
 
 describe('楽器とつながり', () => {
-  it('火山の谷はエリアで録音を読み、戦闘は共通曲に戻る', () => {
-    expect(AREA_TRACKS.volcano).toBe('volcano')
-    expect(AREA_RECORDING_IDS).toContain('volcano')
-    expect(NEXT_TRACKS.map).not.toContain('volcano')
-    expect(NEXT_TRACKS.volcano).toEqual(['battle', 'boss'])
+  it('通常戦とぬし戦は全章共通の録音で、戦闘中に勝利後の曲を準備する', () => {
+    expect(RECORDING_IDS).toEqual(expect.arrayContaining(['battle', 'boss']))
+    expect(NEXT_TRACKS.battle).toEqual(['stageClear'])
+    expect(NEXT_TRACKS.boss).toEqual(['clear'])
   })
 
-  it('海の底の神殿は地図で準備し、戦闘は共通曲に戻る', () => {
+  it('海の底の神殿は地図で準備する', () => {
     expect(AREA_TRACKS.seatemple).toBe('seatemple')
     expect(NEXT_TRACKS.map).toContain('seatemple')
     expect(loopSeconds(TRACKS.seatemple)).toBeLessThanOrEqual(40)
-    expect(NEXT_TRACKS.seatemple).toEqual(['battle', 'boss'])
-  })
-
-  it('おもちゃの国は地図で準備し、戦闘は共通曲に戻る', () => {
-    expect(AREA_TRACKS.toyland).toBe('toyland')
-    expect(NEXT_TRACKS.map).toContain('toyland')
-    expect(loopSeconds(TRACKS.toyland)).toBeLessThanOrEqual(40)
-    expect(NEXT_TRACKS.toyland).toEqual(['battle', 'boss'])
   })
 
   it('各エリアの曲は専用。録音は地図でまとめて読まない', () => {
     const ids = Object.values(AREA_TRACKS)
     expect(new Set(ids).size).toBe(ids.length)
+    expect(LATER_RECORDING_IDS).toEqual(expect.arrayContaining(['volcano', 'toyland']))
     for (const id of AREA_RECORDING_IDS) {
       expect(AREA_TRACKS[id]).toBe(id)
       expect(NEXT_TRACKS.map).not.toContain(id)
-      expect(NEXT_TRACKS[id]).toEqual(['battle', 'boss'])
     }
   })
 

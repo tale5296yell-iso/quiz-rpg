@@ -2248,12 +2248,12 @@
     "world-map-1": {
       "kind": "mapTile",
       "aspect": 0.5629,
-      "widths": [1530, 960]
+      "widths": [1530]
     },
     "world-map-2": {
       "kind": "mapTile",
       "aspect": 0.5629,
-      "widths": [1530, 960]
+      "widths": [1530]
     },
     "world-map-3": {
       "kind": "mapTile",

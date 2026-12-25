@@ -1,8 +1,8 @@
 // BGM の曲（M11 の D2・D4）。純粋なデータ。
-// タイトル・地図と一部の道中には録音を使い、ほかの曲は従来の楽譜を使う。
+// タイトル・地図・戦闘と一部の道中には録音を使い、ほかの曲は従来の楽譜を使う。
 
 import type { InstrumentId } from './instruments.ts'
-import { chordPart, joinParts, stretch, thirdBelow, transpose } from './score.ts'
+import { chordPart, joinParts, thirdBelow, transpose } from './score.ts'
 
 export const SCORE_IDS = [
   'ruins',
@@ -12,9 +12,6 @@ export const SCORE_IDS = [
   'factory',
   'observatory',
   'seatemple',
-  'toyland',
-  'battle',
-  'boss',
   'clear',
   'stageClear',
   'home',
@@ -22,20 +19,21 @@ export const SCORE_IDS = [
   'bond',
 ] as const
 export type ScoreId = (typeof SCORE_IDS)[number]
-// タイトル・地図と最初の森は初回保存。ほかの録音は初めて聴くときに保存する。
+// タイトル・地図・戦闘と最初の森は初回保存。ほかの録音は初めて聴くときに保存する。
 export const LATER_RECORDING_IDS = [
   'cave',
   'library',
   'volcano',
+  'toyland',
   'skytemple',
   'ice',
   'darkforest',
   'castle',
 ] as const
 export const AREA_RECORDING_IDS = ['forest', ...LATER_RECORDING_IDS] as const
-export const RECORDING_IDS = ['title', 'map', ...AREA_RECORDING_IDS] as const
+export const RECORDING_IDS = ['title', 'map', 'battle', 'boss', ...AREA_RECORDING_IDS] as const
 export type RecordingId = (typeof RECORDING_IDS)[number]
-export const TRACK_IDS = ['title', 'map', ...SCORE_IDS, ...AREA_RECORDING_IDS] as const
+export const TRACK_IDS = [...RECORDING_IDS, ...SCORE_IDS] as const
 export type TrackId = (typeof TRACK_IDS)[number]
 
 export type PartDef = {
@@ -56,6 +54,8 @@ export type TrackDef = {
   readonly introBars?: number
   /** ほかの曲と比べた大きさ（なければ 1。物語の後ろで控えめに鳴らす曲だけ下げる） */
   readonly level?: number
+  /** 曲ごとの残響。指定しなければ共通の響き */
+  readonly acoustics?: 'temple'
   /** 入りの長さ（秒。なければ player.ts の決まり）。画面と同時に頭から鳴らす曲は短く、静かな曲は長く */
   readonly fadeIn?: number
   /** 前の曲が消えてから入る（静かな場面の曲。前の曲の尾と和音が重なって、ドンと聞こえないように） */
@@ -335,72 +335,17 @@ const OBSERVATORY: TrackDef = {
   ],
 }
 
-// おもちゃの国。ぜんまいの拍に合わせて行進する笛に、オルゴールが裏拍から答える。
-const TOY_PROG = 'G | D | Em | Bm | C | G | Am | D | G | Bm | C | D | Em | C | Am | D'
-const TOYLAND: TrackDef = {
-  bpm: 120,
-  stepsPerBar: S,
-  bars: 16,
-  parts: [
-    {
-      inst: 'oboe',
-      gain: 0.26,
-      notes: joinParts(
-        'B4 . D5 B4 G4 - . A4',
-        'F#4 A4 . D5 A4 - . .',
-        'B4 . E5 B4 G4 - . A4',
-        'F#4 - D4 - . . . .',
-        'E4 G4 . C5 B4 - A4 .',
-        'G4 . B4 D5 G5 - . .',
-        'E5 - C5 A4 . E5 D5 C5',
-        'A4 - - . . . . .',
-        'B4 . D5 B4 G4 - A4 B4',
-        'F#5 - D5 . . . . .',
-        'E5 . C5 G4 E4 G4 A4 C5',
-        'D5 - A4 - . . . .',
-        'G4 B4 E5 . . B4 G4 .',
-        'E4 G4 C5 . . E5 C5 .',
-        'A4 - E5 C5 B4 A4 G4 .',
-        'F#4 - A4 - . . D4 F#4',
-      ),
-    },
-    {
-      inst: 'celesta',
-      gain: 0.21,
-      notes: joinParts(
-        rest(1, S),
-        '. . . . . F#5 A5 D6',
-        rest(1, S),
-        '. . . . D5 F#5 B5 .',
-        rest(1, S),
-        '. . . . . D6 B5 G5',
-        rest(1, S),
-        '. . . A5 F#5 . D5 .',
-        rest(1, S),
-        '. . . F#5 B5 - D6 .',
-        rest(1, S),
-        '. . . . A5 F#5 D5 .',
-        '. . . G5 E5 . . B4',
-        '. . . G5 E5 . . C5',
-        '. C5 . E5 . . . .',
-        'D5 . F#5 A5 D6 - . .',
-      ),
-    },
-    { inst: 'pizz', gain: 0.24, notes: chordPart(TOY_PROG, S, '1 . chord . -5 . chord .', 3) },
-    { inst: 'drums', gain: 0.15, notes: repeatBar('k . h . s . h h', 16) },
-  ],
-}
-
 // 海の底の神殿。ハープのうねりの上で、笛が途切れるたびに遠くからチェレスタが答える。
 const TEMPLE_PROG = 'Dm | C | G | Dm | Bb | F | Gm | A | Dm | Am | G | C | Bb | Gm | A | A'
 const SEATEMPLE: TrackDef = {
   bpm: 100,
+  acoustics: 'temple',
   stepsPerBar: S,
   bars: 16,
   parts: [
     {
       inst: 'flute',
-      gain: 0.34,
+      gain: 0.29,
       notes: joinParts(
         '. A4 D5 - - E5 F5 -',
         'E5 - - G4 C5 - - -',
@@ -422,7 +367,7 @@ const SEATEMPLE: TrackDef = {
     },
     {
       inst: 'celesta',
-      gain: 0.23,
+      gain: 0.165,
       notes: joinParts(
         ...[
           'A5 - F5 E5 D5 - . .',
@@ -432,105 +377,8 @@ const SEATEMPLE: TrackDef = {
         ].flatMap((answer) => ['. . . . . . . .', '. . . . . . . .', '. . . . . . . .', answer]),
       ),
     },
-    { inst: 'harp', gain: 0.24, notes: chordPart(TEMPLE_PROG, S, '1 5 10 . 8 5 10 12', 3) },
-    { inst: 'strings', gain: 0.085, notes: chordPart(TEMPLE_PROG, S, 'chord - - - - - - .', 3) },
-  ],
-}
-
-// ---- 戦闘：ザコとの戦い（ホ短調。速い刻みと金管の旋律。全エリアで共通。M11 でユーザーの指示で道中の曲と分けた） ----
-const BATTLE_PROG = 'Em | C | D | Em | Em | C | Am | B | C | D | Bm | Em | Am | C | D | B'
-const BATTLE: TrackDef = {
-  bpm: 150,
-  stepsPerBar: S,
-  bars: 16,
-  parts: [
-    {
-      inst: 'brass',
-      gain: 0.36,
-      notes: joinParts(
-        'E5 - - B4 E5 - G5 -',
-        'G5 - E5 - C5 - E5 -',
-        'F#5 - - D5 A5 - - -',
-        'G5 - F#5 - E5 - - -',
-        'B5 - - G5 E5 - B4 -',
-        'C5 - E5 - G5 - C6 -',
-        'B5 - A5 - E5 - C5 -',
-        'D#5 - - - F#5 - - -',
-        'E5 - - - G5 - - E5',
-        'F#5 - - - A5 - - F#5',
-        'D5 - F#5 - B5 - A5 -',
-        'G5 - - - E5 - - -',
-        'A4 - C5 - E5 - A5 -',
-        'G5 - E5 - C5 - G4 -',
-        'F#4 - A4 - D5 - F#5 -',
-        'B5 - - - D#5 - F#5 -',
-      ),
-    },
-    { inst: 'cello', gain: 0.32, notes: chordPart(BATTLE_PROG, S, '1 1 8 1 1 1 8 1', 2) },
-    { inst: 'strings', gain: 0.12, notes: chordPart(BATTLE_PROG, S, 'chord - - - chord - - -', 3) },
-    {
-      inst: 'timpani',
-      gain: 0.45,
-      notes: chordPart(BATTLE_PROG, S, '1 . . . . . . .', 2),
-    },
-    { inst: 'drums', gain: 0.32, notes: repeatBar('k h s h k k s h', 16) },
-  ],
-}
-
-// ---- ボス：ぬしとの戦い（ニ短調。16分音符の低い弦の刻み、裏で打つ金管、太鼓の連打で激しく。M11 でユーザーの指示で激しくした） ----
-const B16 = 16
-const BOSS_PROG = 'Dm | Dm | Bb | C | Dm | Dm | Eb | A | Gm | Gm | Bb | A | Dm | Bb | Eb | A'
-const BOSS: TrackDef = {
-  bpm: 168,
-  stepsPerBar: B16,
-  bars: 16,
-  parts: [
-    {
-      inst: 'horn',
-      gain: 0.5,
-      notes: stretch(
-        joinParts(
-          'D5 - - D5 F5 - A5 -',
-          'C#6 - D6 - A5 - - -',
-          'Bb5 - A5 - G5 - F5 -',
-          'E5 - - - G5 - - -',
-          'D5 - - D5 F5 - A5 -',
-          'D6 - C6 - A5 - F5 -',
-          'G5 - - - Bb5 - - -',
-          'A5 - - - C#6 - E6 -',
-          'D6 - - Bb5 G5 - - -',
-          'A5 - Bb5 - C6 - D6 -',
-          'F6 - - D6 Bb5 - - -',
-          'E6 - - C#6 A5 - - -',
-          'F6 - E6 - D6 - A5 -',
-          'Bb5 - A5 - G5 - F5 -',
-          'G5 - Bb5 - Eb6 - - -',
-          'C#6 - - - E6 - - -',
-        ),
-        2,
-      ),
-    },
-    {
-      inst: 'cello',
-      gain: 0.3,
-      notes: chordPart(BOSS_PROG, B16, '1 1 8 1 1 1 8 1 1 1 8 1 5 1 8 1', 2),
-    },
-    {
-      inst: 'brass',
-      gain: 0.12,
-      notes: chordPart(BOSS_PROG, B16, 'chord . . chord . . chord . . . chord . chord . . .', 4),
-    },
-    {
-      inst: 'strings',
-      gain: 0.1,
-      notes: chordPart(BOSS_PROG, B16, 'chord - - - - - - - chord - - - - - - -', 3),
-    },
-    {
-      inst: 'timpani',
-      gain: 0.42,
-      notes: chordPart(BOSS_PROG, B16, '1 . . . . . . . 1 . . . 1 . 1 .', 2),
-    },
-    { inst: 'drums', gain: 0.34, notes: repeatBar('k h k h s h k h k h k h s h s s', 16) },
+    { inst: 'harp', gain: 0.22, notes: chordPart(TEMPLE_PROG, S, '1 5 10 . 8 5 10 12', 3) },
+    { inst: 'strings', gain: 0.12, notes: chordPart(TEMPLE_PROG, S, 'chord - - - - - - .', 3) },
   ],
 }
 
@@ -686,7 +534,7 @@ const HOME: TrackDef = {
 }
 
 // ---- 対面：ぬしと初めて会って話す間（M22。ニ短調・84bpm。いそが3案から選んだ 2026-12-14）。
-// ボスの曲の旋律の型と調を、半分の速さで低いホルンに置く（同じ旋律が、勝負の始まりで激しくなる）。前奏の1小節は
+// 旧ボス曲の旋律の型と調を、半分の速さで低いホルンに置く。前奏の1小節は
 // ホルンの呼びかけと遠いティンパニ。後半は木管とハープで温かくし、昔話を受ける。会話を読む邪魔をしないよう、太鼓の刻みはない ----
 const MEET_FIRST_PROG = 'Dm | Dm | Bb | C | Dm | Gm | Eb | A'
 const MEET_SECOND_PROG = 'F | C | Gm | Dm | Bb | C | Dm | A'
@@ -915,9 +763,6 @@ export const TRACKS: Readonly<Record<ScoreId, TrackDef>> = {
   factory: FACTORY,
   observatory: OBSERVATORY,
   seatemple: SEATEMPLE,
-  toyland: TOYLAND,
-  battle: BATTLE,
-  boss: BOSS,
   clear: CLEAR,
   stageClear: STAGE_CLEAR,
   home: HOME,
@@ -945,43 +790,32 @@ export const AREA_TRACKS: Readonly<Record<string, TrackId>> = {
   castle: 'castle',
 }
 
-/** 次に要りそうな曲（先に書き出しておく。D1）。エリアに入ると 3 秒で戦闘の曲に変わるので、地図で両方を作っておく */
+/** 次に要りそうな楽譜の曲を先に書き出しておく。録音は再生時に読み込む。 */
 export const NEXT_TRACKS: Readonly<Record<TrackId, readonly ScoreId[]>> = {
   title: [],
-  // 地図で楽譜の曲を先に作る。録音は通信・メモリを節約するため選んだエリアだけを読む。
-  map: [
-    'ruins',
-    'fruit',
-    'snow',
-    'festival',
-    'factory',
-    'observatory',
-    'seatemple',
-    'toyland',
-    'battle',
-  ],
-  forest: ['battle', 'boss'],
-  cave: ['battle', 'boss'],
-  ruins: ['battle', 'boss'],
-  fruit: ['battle', 'boss'],
-  snow: ['battle', 'boss'],
-  festival: ['battle', 'boss'],
-  factory: ['battle', 'boss'],
-  observatory: ['battle', 'boss'],
-  library: ['battle', 'boss'],
-  volcano: ['battle', 'boss'],
-  seatemple: ['battle', 'boss'],
-  toyland: ['battle', 'boss'],
-  skytemple: ['battle', 'boss'],
-  ice: ['battle', 'boss'],
-  darkforest: ['battle', 'boss'],
-  castle: ['battle', 'boss'],
+  map: ['ruins', 'fruit', 'snow', 'festival', 'factory', 'observatory', 'seatemple'],
+  forest: [],
+  cave: [],
+  ruins: [],
+  fruit: [],
+  snow: [],
+  festival: [],
+  factory: [],
+  observatory: [],
+  library: [],
+  volcano: [],
+  seatemple: [],
+  toyland: [],
+  skytemple: [],
+  ice: [],
+  darkforest: [],
+  castle: [],
   // ステージクリアの短い曲も、戦いの間に作っておく（画面が出たときに頭から鳴らすため）
-  battle: ['boss', 'stageClear'],
+  battle: ['stageClear'],
   boss: ['clear'],
   clear: [],
   stageClear: [],
   home: [],
-  meet: ['boss'],
+  meet: [],
   bond: ['clear'],
 }

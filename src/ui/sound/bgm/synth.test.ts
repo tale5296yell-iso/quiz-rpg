@@ -26,6 +26,20 @@ describe('波形の表', () => {
 })
 
 describe('残響', () => {
+  it('海の底の神殿だけ、直接音から少し間を置いて長く響き、つなぎ目までに減衰する', () => {
+    expect(SCORE_IDS.filter((id) => TRACKS[id].acoustics === 'temple')).toEqual(['seatemple'])
+    const rate = BGM_SAMPLE_RATE
+    const impulse = new Float32Array(Math.round(rate * TAIL_SECONDS))
+    impulse[0] = 1
+    const normal = reverb(impulse, rate)
+    const temple = reverb(impulse, rate, TRACKS.seatemple.acoustics)
+    expect(peakOf(normal.subarray(0, rate * 0.045))).toBeGreaterThan(0)
+    expect(peakOf(temple.subarray(0, rate * 0.045))).toBe(0)
+    expect(peakOf(temple.subarray(0, rate * 0.1))).toBeGreaterThan(0)
+    expect(rmsOf(temple.subarray(rate))).toBeGreaterThan(rmsOf(normal.subarray(rate)))
+    expect(peakOf(temple.subarray(-rate / 10))).toBeLessThan(0.0001)
+  })
+
   it('1つの音から、しだいに消える響きが続く', () => {
     const input = new Float32Array(BGM_SAMPLE_RATE * 2)
     input[0] = 1

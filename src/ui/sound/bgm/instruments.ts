@@ -181,5 +181,15 @@ export const REVERB = {
   wet: 0.32,
 } as const
 
+/** 海の底の神殿。最初の反射は約50ms後。高い音ほど早く減衰させ、反射を細かく散らす。 */
+export const TEMPLE_REVERB = {
+  ...REVERB,
+  combs: [2183, 2311, 2423, 2591, 2699, 2903],
+  allpasses: [701, 509, 307, 193],
+  feedback: 0.84,
+  damp: 0.38,
+  wet: 0.55,
+} as const
+
 /** ループのつなぎ目に足す余韻の長さ（秒。残響が消えるまで） */
 export const TAIL_SECONDS = 2.6

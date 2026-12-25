@@ -10,6 +10,7 @@ import {
   type InstrumentId,
   REVERB,
   TAIL_SECONDS,
+  TEMPLE_REVERB,
 } from './instruments.ts'
 import { loudness, normalize, wrapTail } from './loop.ts'
 import { type DrumId, midiToHz, parsePart } from './score.ts'
@@ -228,33 +229,38 @@ function addDrum(mix: Mix, drum: DrumId, t0: number, gain: number, noise: () => 
 // ---- 残響 ----
 
 /** Schroeder 型の残響（並んだ櫛形フィルタ → 直列のオールパス） */
-export function reverb(input: Float32Array, rate: number): Float32Array {
+export function reverb(
+  input: Float32Array,
+  rate: number,
+  acoustics?: TrackDef['acoustics'],
+): Float32Array {
+  const room = acoustics === 'temple' ? TEMPLE_REVERB : REVERB
   const scale = rate / 44_100
   const out = new Float32Array(input.length)
-  for (const delay of REVERB.combs) {
+  for (const delay of room.combs) {
     const buf = new Float32Array(Math.max(1, Math.round(delay * scale)))
     let idx = 0
     let store = 0
     for (let i = 0; i < input.length; i++) {
       const y = buf[idx] ?? 0
-      store = y * (1 - REVERB.damp) + store * REVERB.damp
-      buf[idx] = (input[i] ?? 0) + store * REVERB.feedback
+      store = y * (1 - room.damp) + store * room.damp
+      buf[idx] = (input[i] ?? 0) + store * room.feedback
       out[i] = (out[i] ?? 0) + y
       idx = idx + 1 === buf.length ? 0 : idx + 1
     }
   }
-  for (const delay of REVERB.allpasses) {
+  for (const delay of room.allpasses) {
     const buf = new Float32Array(Math.max(1, Math.round(delay * scale)))
     let idx = 0
     for (let i = 0; i < out.length; i++) {
       const x = out[i] ?? 0
       const b = buf[idx] ?? 0
-      buf[idx] = x + b * REVERB.allpassFeedback
+      buf[idx] = x + b * room.allpassFeedback
       out[i] = b - x
       idx = idx + 1 === buf.length ? 0 : idx + 1
     }
   }
-  const k = REVERB.wet / REVERB.combs.length
+  const k = room.wet / room.combs.length
   return out.map((v) => v * k)
 }
 
@@ -294,7 +300,7 @@ export function synthesize(track: TrackDef, rate = BGM_SAMPLE_RATE): Float32Arra
     }
   }
 
-  const wet = reverb(mix.send, rate)
+  const wet = reverb(mix.send, rate, track.acoustics)
   const out = mix.dry.map((v, i) => v + (wet[i] ?? 0))
   return loudness(
     // 1回だけ鳴らす曲は、余韻を後ろに残したまま

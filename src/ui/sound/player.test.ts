@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { BOSS_BGM_DELAY_MS } from './bgm/select.ts'
 
 afterEach(() => {
   vi.unstubAllGlobals()
@@ -146,7 +147,7 @@ describe('録音した曲', () => {
     })
   })
 
-  it.each(['forest', 'cave', 'library', 'volcano'] as const)(
+  it.each(['forest', 'cave', 'library', 'volcano', 'toyland'] as const)(
     '%s の一覧から道中まで録音を続ける',
     async (id) => {
       const { start, fetchAudio } = recordedBrowser()
@@ -156,12 +157,66 @@ describe('録音した曲', () => {
       await vi.waitFor(() => expect(player.currentBgmId()).toBe(id))
       player.setBgm({ id, delayMs: 0 })
       expect(fetchAudio).toHaveBeenCalledWith(
-        expect.stringContaining(id + '.mp3'),
+        expect.stringContaining(`${id}.mp3`),
         expect.anything(),
       )
       expect(start).toHaveBeenCalledTimes(1)
     },
   )
+
+  it('道中と通常戦は往復しても読み直さず、ぬし戦に替わると通常戦の録音だけを手放す', async () => {
+    const { fetchAudio, decode, createBufferSource, start } = recordedBrowser()
+    const player = await import('./player.ts')
+    player.setBgmEnabled(true)
+    player.setBgm({ id: 'toyland', delayMs: 0 })
+    await vi.waitFor(() => expect(player.currentBgmId()).toBe('toyland'))
+    expect(fetchAudio).toHaveBeenCalledOnce()
+    player.setBgm({ id: 'battle', delayMs: 0 })
+    await vi.waitFor(() => expect(player.currentBgmId()).toBe('battle'))
+    expect(createBufferSource.mock.results[1]?.value).toMatchObject({
+      loop: true,
+      loopStart: 0,
+      loopEnd: 30,
+    })
+    for (const id of ['toyland', 'battle', 'toyland'] as const) {
+      player.setBgm({ id, delayMs: 0 })
+      expect(player.currentBgmId()).toBe(id)
+    }
+    expect(decode).toHaveBeenCalledTimes(2)
+    player.setBgm({ id: 'boss', delayMs: BOSS_BGM_DELAY_MS })
+    await vi.waitFor(() => expect(player.currentBgmId()).toBe('boss'))
+    expect(start).toHaveBeenLastCalledWith(BOSS_BGM_DELAY_MS / 1000)
+    expect(createBufferSource.mock.results.at(-1)?.value).toMatchObject({
+      loop: true,
+      loopStart: 0,
+      loopEnd: 30,
+    })
+    player.setBgm({ id: 'toyland', delayMs: 0 })
+    expect(player.currentBgmId()).toBe('toyland')
+    player.setBgm({ id: 'battle', delayMs: 0 })
+    await vi.waitFor(() => expect(player.currentBgmId()).toBe('battle'))
+    expect(fetchAudio).toHaveBeenCalledTimes(4)
+    for (const [i, id] of ['toyland', 'battle', 'boss', 'battle'].entries()) {
+      expect(fetchAudio).toHaveBeenNthCalledWith(
+        i + 1,
+        expect.stringContaining(`${id}.mp3`),
+        expect.anything(),
+      )
+    }
+  })
+
+  it('ぬしとの会話で準備した戦闘曲は、指定されるまで鳴らさない', async () => {
+    const { fetchAudio, decode, start } = recordedBrowser()
+    const player = await import('./player.ts')
+    player.setBgmEnabled(true)
+    player.setSceneBgm('meet')
+    player.prepareBgm('boss')
+    await vi.waitFor(() => expect(decode).toHaveBeenCalledOnce())
+    expect(start).not.toHaveBeenCalled()
+    player.setSceneBgm('boss')
+    expect(player.currentBgmId()).toBe('boss')
+    expect(fetchAudio).toHaveBeenCalledOnce()
+  })
 
   it('オンのときだけ選んだ1曲を読み、復帰後も同じ音をくり返す', async () => {
     const { page, fetchAudio, start, createBufferSource } = recordedBrowser()

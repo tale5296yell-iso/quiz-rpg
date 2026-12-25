@@ -4,6 +4,8 @@
 // （タッチの pointerdown はブラウザが「ユーザーの操作」とみなさず、iPhone で鳴らないため。M9 のエンジニア役の必須2）。
 // BGM は「望む曲」と「今鳴っている曲」を別々に持ち、契機のたびに reconcile で合わせる（M11 の D9）。
 
+import battle from '../../assets/bgm/battle.mp3'
+import boss from '../../assets/bgm/boss.mp3'
 import castle from '../../assets/bgm/castle.mp3'
 import cave from '../../assets/bgm/cave.mp3'
 import darkforest from '../../assets/bgm/darkforest.mp3'
@@ -13,6 +15,7 @@ import library from '../../assets/bgm/library.mp3'
 import map from '../../assets/bgm/map.mp3'
 import skytemple from '../../assets/bgm/skytemple.mp3'
 import title from '../../assets/bgm/title.mp3'
+import toyland from '../../assets/bgm/toyland.mp3'
 import volcano from '../../assets/bgm/volcano.mp3'
 import { planBgm, shouldRender } from './bgm/reconcile.ts'
 import { renderTrack } from './bgm/render.ts'
@@ -224,10 +227,13 @@ const renders = new Map<ScoreId, Promise<boolean>>()
 const recordings: Readonly<Record<RecordingId, string>> = {
   title,
   map,
+  battle,
+  boss,
   forest,
   cave,
   library,
   volcano,
+  toyland,
   skytemple,
   ice,
   darkforest,
@@ -237,12 +243,12 @@ function isRecording(id: TrackId): id is RecordingId {
   return Object.hasOwn(recordings, id)
 }
 
-// 端末の再生周波数まで展開された録音は大きい。道中から戦闘を挟んでも使えるよう直近の1曲だけ保持する。
-let loaded: RecordingId | null = null
+// 端末の再生周波数まで展開された録音は大きい。道中と戦闘を行き来できるよう、それぞれ直近の1曲だけ残す。
+const loaded: Partial<Record<'combat' | 'other', RecordingId>> = {}
 let loading: { id: RecordingId; controller: AbortController } | null = null
 
 async function loadRecording(ctx: AudioContext, id: RecordingId): Promise<void> {
-  if (loaded === id || loading?.id === id) return
+  if (buffers.has(id) || loading?.id === id) return
   const controller = new AbortController()
   loading = { id, controller }
   try {
@@ -251,9 +257,11 @@ async function loadRecording(ctx: AudioContext, id: RecordingId): Promise<void> 
     const buffer = await ctx.decodeAudioData(await response.arrayBuffer())
     // デコードの途中で別の曲に移った場合、遅れて届いた音で新しい曲を上書きしない。
     if (controller.signal.aborted) return
-    if (loaded !== null) buffers.delete(loaded)
+    const slot = id === 'battle' || id === 'boss' ? 'combat' : 'other'
+    const previous = loaded[slot]
+    if (previous !== undefined) buffers.delete(previous)
     buffers.set(id, buffer)
-    loaded = id
+    loaded[slot] = id
     if (wanted()?.id === id) reconcile()
   } catch {
     // 通信できない場合もゲームを続ける。次にこの曲を選んだときに再試行する。
@@ -449,9 +457,16 @@ export function setSceneBgm(id: TrackId | null | undefined): void {
   else reconcile()
 }
 
-/** もうすぐ要る曲を、先に書き出しておく（M22。プロローグの頭で待たせないため） */
-export function prepareBgm(id: ScoreId): void {
-  if (bgmOn) void render(id)
+/** 物語でこの後に使う曲を準備する。対面中のぬし戦の録音は、再生用の読み込みを邪魔しないときだけ先に読む。 */
+export function prepareBgm(id: ScoreId | 'boss'): void {
+  if (!bgmOn) return
+  if (id !== 'boss') {
+    void render(id)
+    return
+  }
+  if (audio !== null && loading === null && document.visibilityState !== 'hidden') {
+    void loadRecording(audio, id)
+  }
 }
 
 /** 結果の音（勝利・レベルアップ・敗北）の間、BGM を下げる（M11 の D5） */

@@ -773,6 +773,8 @@ describe('エリア別に保存する道中曲', () => {
     'assets/title-AbCdEfGh.mp3',
     'assets/map-AbCdEfGh.mp3',
     'assets/forest-AbCdEfGh.mp3',
+    'assets/battle-AbCdEfGh.mp3',
+    'assets/boss-AbCdEfGh.mp3',
     'assets/steps-AbCdEfGh.mp3',
     'assets/ice-AbCdEfGh.webp',
     'assets/castle-bell-AbCdEfGh.mp3',
@@ -788,7 +790,7 @@ describe('エリア別に保存する道中曲', () => {
     bytes: Object.fromEntries(deferred.map((file) => [file, 200_000])),
   }
 
-  it('7曲を後から保存し、主題・地図・森・効果音と同名の絵は初回保存に残す', () => {
+  it('8曲を後から保存し、主題・地図・通常戦・ぬし戦・森・効果音と同名の絵は初回保存に残す', () => {
     expect(new Set(DEFERRED_BGM_BASENAMES)).toEqual(new Set(LATER_RECORDING_IDS))
     for (const file of input.allFiles) {
       expect(DEFERRED_BGM_GLOBS.some((glob) => matchesGlob(file, glob))).toBe(
@@ -797,7 +799,7 @@ describe('エリア別に保存する道中曲', () => {
     }
     const report = checkPwa(input)
     expect(report.errors).toEqual([])
-    expect(report.notes.join('\n')).toContain('道中曲 7 曲、合計 1400kB')
+    expect(report.notes.join('\n')).toContain('道中曲 8 曲、合計 1600kB')
     expect(report.notes.join('\n')).toContain('先に保存する量 0kB')
   })
 

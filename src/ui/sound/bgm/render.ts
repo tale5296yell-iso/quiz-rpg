@@ -1,7 +1,8 @@
 // 曲の波形を裏のスレッド（Web Worker）で作る（M11 の D1）。計算は synth.ts の純粋関数。
 // Worker を作れない環境では、主スレッドで計算する（少し待たせるが、鳴らないよりよい）。
 
-import { synthesize } from './synth.ts'
+import { balanceScore } from './level.ts'
+import { BGM_SAMPLE_RATE, synthesize } from './synth.ts'
 import { SCORE_IDS, type ScoreId, TRACKS } from './tracks.ts'
 
 type Pending = (samples: Float32Array | null) => void
@@ -43,7 +44,7 @@ function getWorker(): Worker | null {
 
 function synthesizeHere(id: ScoreId): Float32Array | null {
   try {
-    return synthesize(TRACKS[id])
+    return balanceScore(synthesize(TRACKS[id]), BGM_SAMPLE_RATE, TRACKS[id].level)
   } catch {
     return null
   }

@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { recordingGain } from './bgm/level.ts'
 import { BOSS_BGM_DELAY_MS } from './bgm/select.ts'
 
 afterEach(() => {
@@ -171,7 +172,7 @@ describe('録音した曲', () => {
     player.setBgmEnabled(true)
     player.setBgm({ id: 'toyland', delayMs: 0 })
     await vi.waitFor(() => expect(player.currentBgmId()).toBe('toyland'))
-    expect(ramp).toHaveBeenLastCalledWith(1, 0.3)
+    expect(ramp).toHaveBeenLastCalledWith(recordingGain('toyland'), 0.3)
     expect(fetchAudio).toHaveBeenCalledOnce()
     player.setBgm({ id: 'battle', delayMs: 0 })
     await vi.waitFor(() => expect(player.currentBgmId()).toBe('battle'))
@@ -188,7 +189,7 @@ describe('録音した曲', () => {
     expect(decode).toHaveBeenCalledTimes(2)
     player.setBgm({ id: 'boss', delayMs: BOSS_BGM_DELAY_MS })
     await vi.waitFor(() => expect(player.currentBgmId()).toBe('boss'))
-    expect(ramp).toHaveBeenLastCalledWith(1, BOSS_BGM_DELAY_MS / 1000 + 0.04)
+    expect(ramp).toHaveBeenLastCalledWith(recordingGain('boss'), BOSS_BGM_DELAY_MS / 1000 + 0.04)
     expect(start).toHaveBeenLastCalledWith(BOSS_BGM_DELAY_MS / 1000)
     expect(createBufferSource.mock.results.at(-1)?.value).toMatchObject({
       loop: true,

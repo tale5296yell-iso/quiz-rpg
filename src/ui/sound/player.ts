@@ -17,6 +17,7 @@ import skytemple from '../../assets/bgm/skytemple.mp3'
 import title from '../../assets/bgm/title.mp3'
 import toyland from '../../assets/bgm/toyland.mp3'
 import volcano from '../../assets/bgm/volcano.mp3'
+import { recordingGain } from './bgm/level.ts'
 import { planBgm, shouldRender } from './bgm/reconcile.ts'
 import { renderTrack } from './bgm/render.ts'
 import type { BgmChoice } from './bgm/select.ts'
@@ -375,7 +376,8 @@ function startTrack(choice: NonNullable<BgmChoice>, replacing: boolean): void {
   // 主題の金管と、戦闘の旋律の出だしを残す。
   const quick = choice.id === 'title' || choice.id === 'battle' || choice.id === 'boss'
   const fadeIn = quick ? 0.04 : (track?.fadeIn ?? BGM_FADE_IN)
-  gain.gain.linearRampToValueAtTime(1, start + fadeIn)
+  const level = isRecording(choice.id) ? recordingGain(choice.id) : 1
+  gain.gain.linearRampToValueAtTime(level, start + fadeIn)
   source.connect(gain)
   gain.connect(bgmBus)
   source.start(start)

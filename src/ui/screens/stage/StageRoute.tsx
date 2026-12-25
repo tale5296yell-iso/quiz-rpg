@@ -6,6 +6,21 @@ import type { routeArt } from '../../view/routeArt.ts'
 import type { StageChip, stageGuideView } from '../../view/stageView.ts'
 import type { PlayProps } from '../shared.ts'
 import { CrownRow } from './Missions.tsx'
+import '../../theme/routeMotion.css'
+
+// 入口から奥まで、道の両脇と中央に散らす。札の開閉でも位置と動きが続くよう配置を固定。
+const routeParticles = [19, 74, 9, 46, 89, 28, 63, 12, 83, 40, 91, 17, 57, 32, 80, 10, 68, 24].map(
+  (x, i, positions) => (
+    <i
+      key={x}
+      style={{
+        left: `${x}%`,
+        top: `${((i + 0.5) / positions.length) * 100}%`,
+        animationDelay: `-${1.3 + i * 1.57}s`,
+      }}
+    />
+  ),
+)
 
 /** 指とホイールは標準のスクロール。マウスも押したまま地図を動かせる。 */
 export function StageRoute({
@@ -80,7 +95,9 @@ export function StageRoute({
         {/* 背景として表示する道しるべも、読み込み失敗時には一覧へ戻す。 */}
         <img hidden src={art.sign} alt="" onError={onError} />
         <img hidden src={art.boss} alt="" onError={onError} />
-        <div className="route-air" aria-hidden="true" />
+        <div className="route-air" aria-hidden="true">
+          {routeParticles}
+        </div>
         <ol>{children}</ol>
       </div>
     </div>

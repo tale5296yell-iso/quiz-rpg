@@ -82,11 +82,12 @@ function recordedBrowser() {
   const fetchAudio = vi.fn(async () => new Response(new ArrayBuffer(1)))
   const source = () => ({ start, connect: vi.fn(), stop: vi.fn(), disconnect: vi.fn() })
   const createBufferSource = vi.fn(source)
+  const ramp = vi.fn()
   class Gain {
     gain = {
       value: 1,
       setValueAtTime: vi.fn(),
-      linearRampToValueAtTime: vi.fn(),
+      linearRampToValueAtTime: ramp,
       cancelScheduledValues: vi.fn(),
     }
     connect = vi.fn()
@@ -103,7 +104,7 @@ function recordedBrowser() {
   vi.stubGlobal('GainNode', Gain)
   vi.stubGlobal('document', page)
   vi.stubGlobal('fetch', fetchAudio)
-  return { page, fetchAudio, start, decode, createBufferSource }
+  return { page, fetchAudio, start, decode, createBufferSource, ramp }
 }
 
 describe('録音した曲', () => {
@@ -165,14 +166,16 @@ describe('録音した曲', () => {
   )
 
   it('道中と通常戦は往復しても読み直さず、ぬし戦に替わると通常戦の録音だけを手放す', async () => {
-    const { fetchAudio, decode, createBufferSource, start } = recordedBrowser()
+    const { fetchAudio, decode, createBufferSource, start, ramp } = recordedBrowser()
     const player = await import('./player.ts')
     player.setBgmEnabled(true)
     player.setBgm({ id: 'toyland', delayMs: 0 })
     await vi.waitFor(() => expect(player.currentBgmId()).toBe('toyland'))
+    expect(ramp).toHaveBeenLastCalledWith(1, 0.3)
     expect(fetchAudio).toHaveBeenCalledOnce()
     player.setBgm({ id: 'battle', delayMs: 0 })
     await vi.waitFor(() => expect(player.currentBgmId()).toBe('battle'))
+    expect(ramp).toHaveBeenLastCalledWith(1, 0.04)
     expect(createBufferSource.mock.results[1]?.value).toMatchObject({
       loop: true,
       loopStart: 0,
@@ -185,6 +188,7 @@ describe('録音した曲', () => {
     expect(decode).toHaveBeenCalledTimes(2)
     player.setBgm({ id: 'boss', delayMs: BOSS_BGM_DELAY_MS })
     await vi.waitFor(() => expect(player.currentBgmId()).toBe('boss'))
+    expect(ramp).toHaveBeenLastCalledWith(1, BOSS_BGM_DELAY_MS / 1000 + 0.04)
     expect(start).toHaveBeenLastCalledWith(BOSS_BGM_DELAY_MS / 1000)
     expect(createBufferSource.mock.results.at(-1)?.value).toMatchObject({
       loop: true,

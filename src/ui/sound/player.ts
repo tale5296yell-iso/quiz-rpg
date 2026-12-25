@@ -372,7 +372,7 @@ function startTrack(choice: NonNullable<BgmChoice>, replacing: boolean): void {
   // まっすぐ上げる（指数で上げると、頭の約0.25秒がほぼ無音のまま、最後に一気に開いてドンと聞こえる。2026-12-14）
   gain.gain.setValueAtTime(0, now)
   gain.gain.setValueAtTime(0, start)
-  // 主題の金管と、戦闘開始のドラムの一拍目を残す。
+  // 主題の金管と、戦闘の旋律の出だしを残す。
   const quick = choice.id === 'title' || choice.id === 'battle' || choice.id === 'boss'
   const fadeIn = quick ? 0.04 : (track?.fadeIn ?? BGM_FADE_IN)
   gain.gain.linearRampToValueAtTime(1, start + fadeIn)

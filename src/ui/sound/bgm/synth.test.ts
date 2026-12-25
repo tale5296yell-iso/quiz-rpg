@@ -26,8 +26,8 @@ describe('波形の表', () => {
 })
 
 describe('残響', () => {
-  it('遺跡から天文台の6曲だけ高音を抑え、静かな場所ほど長く響かせる', () => {
-    const areas = ['ruins', 'fruit', 'snow', 'festival', 'factory', 'observatory'] as const
+  it('遺跡から天文台の楽譜5曲だけ高音を抑え、静かな場所ほど長く響かせる', () => {
+    const areas = ['ruins', 'snow', 'festival', 'factory', 'observatory'] as const
     expect(SCORE_IDS.filter((id) => TRACKS[id].lowpassHz !== undefined)).toEqual(areas)
     const rate = BGM_SAMPLE_RATE
     const impulse = new Float32Array(Math.round(rate * TAIL_SECONDS))

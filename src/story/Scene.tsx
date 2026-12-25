@@ -253,15 +253,14 @@ export function Scene({
     const timer = window.setTimeout(() => done.current(), leaveMs)
     return () => window.clearTimeout(timer)
   }, [leaveMs, waitForRoad])
-  // ぬしに勝った会話の間に、次のクリアの画面と、章の終わりの場面の曲を作っておく（無音の間を作らない）。
+  // ぬしに勝った会話の間に、次のクリアの画面の曲を作っておく（無音の間を作らない）。
   // 焚き火などの背景の音も、場面が替わる所で作ると画面が止まるので、先に作る
   useEffect(() => {
     if (scene.kind === 'boss') prepareBgm('boss')
     if (scene.kind !== 'won') return
-    // 最初のひと言を読んでいる間に、続きの会話の曲を先に作る
+    // 最初のひと言を読んでいる間に、続きの会話の曲を先に読む
     prepareBgm('bond')
     prepareBgm('clear')
-    prepareBgm('home')
     prepareSounds(sceneSteps({ kind: 'ending', areaId: scene.areaId }))
   }, [scene])
   // この場面の絵を、出す順に先に読み込んでおく
@@ -301,6 +300,11 @@ export function Scene({
   // （曲が替わるたびに戻すと、間に画面の曲が一瞬 入ってしまう）
   const bgm = sceneBgm(scene, step)
   useEffect(() => setSceneBgm(bgm), [bgm])
+  // 家の曲を使う章末だけ、会話曲を優先してから回想の録音を読む。
+  const needsHome = scene.kind === 'ending' && steps.some((s) => s.bgm === 'home')
+  useEffect(() => {
+    if (needsHome) prepareBgm('home')
+  }, [needsHome])
   useEffect(() => () => setSceneBgm(undefined), [])
   // 背景の音。場面の間は鳴らし続け、終わったら消す（押すたびに呼ぶのは、まだ鳴らせなかったときに鳴らし直すため）
   const sound = step?.sound ?? null

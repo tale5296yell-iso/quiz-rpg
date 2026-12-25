@@ -197,9 +197,10 @@ export const { url: DEFERRED_ROUTE_URL, globs: DEFERRED_ROUTE_GLOBS } =
 export const AREA_ROUTES_CACHE = 'area-routes'
 export const AREA_ROUTES_MAX_ENTRIES = DEFERRED_ROUTE_BASENAMES.length * 2
 
-/** タイトル・地図・通常戦・ぬし戦・はじまりの森は初回保存。それ以外の道中曲は初めて聴くときに保存する。 */
+/** タイトル・地図・通常戦・ぬし戦・はじまりの森は初回保存。ほかの道中と物語の録音は必要な場面で保存する。 */
 export const DEFERRED_BGM_BASENAMES = [
   'cave',
+  'fruit',
   'library',
   'volcano',
   'toyland',
@@ -207,6 +208,8 @@ export const DEFERRED_BGM_BASENAMES = [
   'ice',
   'darkforest',
   'castle',
+  'home',
+  'bond',
 ] as const
 export const { url: DEFERRED_BGM_URL, globs: DEFERRED_BGM_GLOBS } = deferredAssetsRule(
   DEFERRED_BGM_BASENAMES,

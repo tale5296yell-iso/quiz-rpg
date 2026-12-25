@@ -313,7 +313,7 @@ export function synthesize(track: TrackDef, rate = BGM_SAMPLE_RATE): Float32Arra
   }
   return loudness(
     // 1回だけ鳴らす曲は、余韻を後ろに残したまま
-    track.once === true ? out : wrapTail(out, end, loopStart),
+    track.once === true ? out : wrapTail(out, end, loopStart, rate),
     TARGET_RMS * (track.level ?? 1),
     LIMIT_KNEE,
     LIMIT_CEILING,

@@ -19,6 +19,18 @@ describe('wrapTail', () => {
     expect(Array.from(wrapTail(samples, 4, 1))).toEqual([9, 1.5, 2, 3])
   })
 
+  it('前奏からも2周目からも同じ本編の頭に段差なくつながり、長さは変わらない', () => {
+    const source = new Float32Array(1200).fill(0.5)
+    const out = wrapTail(source, 1000, 300, 22050)
+    expect(out).toHaveLength(1000)
+    expect(out[299]).toBe(out[300])
+    expect(out[999]).toBe(out[300])
+    expect(out[200]).toBe(0.5)
+    expect(out[400]).toBe(1)
+    expect(out[900]).toBe(0.5)
+    expect(source[300]).toBe(0.5)
+  })
+
   it('余韻がなければそのまま（元を書き換えない）', () => {
     const samples = Float32Array.from([1, 2])
     const out = wrapTail(samples, 2)

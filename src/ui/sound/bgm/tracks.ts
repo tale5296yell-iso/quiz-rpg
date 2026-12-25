@@ -1,12 +1,11 @@
 // BGM の曲（M11 の D2・D4）。純粋なデータ。
-// タイトル・地図・戦闘と一部の道中には録音を使い、ほかの曲は従来の楽譜を使う。
+// タイトル・地図・戦闘と一部の道中・物語には録音を使い、ほかの曲は従来の楽譜を使う。
 
 import type { AREA_REVERB, InstrumentId } from './instruments.ts'
 import { chordPart, joinParts, thirdBelow, transpose } from './score.ts'
 
 export const SCORE_IDS = [
   'ruins',
-  'fruit',
   'snow',
   'festival',
   'factory',
@@ -14,14 +13,13 @@ export const SCORE_IDS = [
   'seatemple',
   'clear',
   'stageClear',
-  'home',
   'meet',
-  'bond',
 ] as const
 export type ScoreId = (typeof SCORE_IDS)[number]
 // タイトル・地図・戦闘と最初の森は初回保存。ほかの録音は初めて聴くときに保存する。
-export const LATER_RECORDING_IDS = [
+const LATER_AREA_RECORDING_IDS = [
   'cave',
+  'fruit',
   'library',
   'volcano',
   'toyland',
@@ -30,8 +28,17 @@ export const LATER_RECORDING_IDS = [
   'darkforest',
   'castle',
 ] as const
-export const AREA_RECORDING_IDS = ['forest', ...LATER_RECORDING_IDS] as const
-export const RECORDING_IDS = ['title', 'map', 'battle', 'boss', ...AREA_RECORDING_IDS] as const
+const STORY_RECORDING_IDS = ['home', 'bond'] as const
+export const AREA_RECORDING_IDS = ['forest', ...LATER_AREA_RECORDING_IDS] as const
+export const LATER_RECORDING_IDS = [...LATER_AREA_RECORDING_IDS, ...STORY_RECORDING_IDS] as const
+export const RECORDING_IDS = [
+  'title',
+  'map',
+  'battle',
+  'boss',
+  ...AREA_RECORDING_IDS,
+  ...STORY_RECORDING_IDS,
+] as const
 export type RecordingId = (typeof RECORDING_IDS)[number]
 export const TRACK_IDS = [...RECORDING_IDS, ...SCORE_IDS] as const
 export type TrackId = (typeof TRACK_IDS)[number]
@@ -157,48 +164,9 @@ const RUINS: TrackDef = {
   ],
 }
 
-// ---- 果物の島：明るい南の島（ヘ長調・108bpm。M23 の D6）。旋律はフルート、1オクターブ上にチェレスタを重ねて
-// スチールパンのような きらきらした音に。伴奏は裏拍で鳴るハープと、はずむベース、軽い打楽器。
-// 森（イ短調）・洞窟（ニ短調）・遺跡（ホ短調）と違って、はじめての長調の道中。ソ（G）の和音で少し晴れやかに ----
-const FRUIT_PROG = 'F | Bb | C | F | Dm | Bb | G | C | F | Am | Bb | F | Dm | G | C | C'
-const FRUIT_MELODY = joinParts(
-  'A4 - C5 F5 - - A5 -',
-  'G5 - F5 D5 - - Bb4 -',
-  'C5 - E5 G5 - - C6 -',
-  'A5 - - G5 F5 - - -',
-  'F5 - A5 - D5 - F5 -',
-  'D5 - F5 - Bb5 - A5 G5',
-  'B4 - D5 - G5 - F5 E5',
-  'E5 - - - G5 - . .',
-  'C6 - - A5 F5 - A5 -',
-  'E5 - - C5 A4 - C5 E5',
-  'D5 - F5 - Bb5 - - A5',
-  'A5 - - - F5 - - -',
-  'D5 - F5 A5 - - C6 -',
-  'B5 - - G5 D5 - - -',
-  'C5 - E5 - G5 - Bb5 -',
-  'C6 - - - - - . .',
-)
-const FRUIT: TrackDef = {
-  bpm: 108,
-  stepsPerBar: S,
-  bars: 16,
-  // 高い重ねを引き、裏拍のハープを浮かせる。
-  acoustics: 'fruit',
-  lowpassHz: 2500,
-  parts: [
-    { inst: 'flute', gain: 0.4, notes: FRUIT_MELODY },
-    { inst: 'celesta', gain: 0.075, notes: transpose(FRUIT_MELODY, 12) },
-    { inst: 'harp', gain: 0.26, notes: chordPart(FRUIT_PROG, S, '. 5 8 . 10 . 8 5', 3) },
-    { inst: 'bass', gain: 0.33, notes: chordPart(FRUIT_PROG, S, '1 . . 5 1 . 5 .', 2) },
-    { inst: 'strings', gain: 0.12, notes: chordPart(FRUIT_PROG, S, 'chord - - - - - - -', 3) },
-    { inst: 'drums', gain: 0.155, notes: repeatBar('k . h s . k s h', 16) },
-  ],
-}
-
 // ---- 雪山の村：雪の夜の あたたかい村（ト長調・100bpm。M24 の D6）。旋律はオーボエ、1オクターブ上にチェレスタを重ねて
 // 雪の結晶のような きらきらした音に。伴奏はピチカートの分散和音と、ゆったりした弦、そりの鈴（ハイハットの刻み）。
-// 果物の島（ヘ長調）の明るさより、しっとり あたたかく。くり返しは 16小節で 38.4 秒 ----
+// しっとり あたたかく。くり返しは 16小節で 38.4 秒 ----
 const SNOW_PROG = 'G | D | Em | C | G | Bm | C | D | Em | C | G | D | C | Am | D7 | D'
 const SNOW_MELODY = joinParts(
   'D5 - G5 - B5 - A5 G5',
@@ -518,47 +486,6 @@ const CLEAR: TrackDef = {
   ],
 }
 
-// ---- 家：プロローグのチェレスタと笛。丘で題が出るまでは家の旋律を残す ----
-const HOME_PROG = 'D | Bm | G | A | D | F#m | G | A | Bb | C | D | Bm | Em | G | A | A'
-const HOME_FIRST = joinParts(
-  'D5 - - - A5 - F#5 A5',
-  'D6 - - - - - C#6 B5',
-  'B5 - - A5 G5 - D5 -',
-  'E5 - - - - - . .',
-  'F#5 - - - A5 - D6 -',
-  'C#6 - - - - - B5 A5',
-  'B5 - - - D6 - - B5',
-  'A5 - - - - - . .',
-)
-const HOME_SECOND = joinParts(
-  'D6 - - - F6 - - D6',
-  'E6 - - - - - C6 -',
-  'F#6 - - - - - - -',
-  'D6 - - - B5 - - -',
-  'G5 - - - B5 - E6 -',
-  'D6 - - - - - B5 -',
-  'C#6 - - - E6 - - -',
-  'A5 - - - - - . .',
-)
-const HOME: TrackDef = {
-  bpm: 72,
-  // 章の終わりの焚き火などへ、静かに入る（いその指摘 2026-12-14「切り替わるタイミングでバーンと鳴る」）
-  fadeIn: 1.4,
-  afterPrevious: true,
-  // いその指摘 2026-12-14「少し音大きいかな」。0.6 は約 -4.4dB
-  level: 0.6,
-  stepsPerBar: S,
-  bars: 16,
-  parts: [
-    { inst: 'celesta', gain: 0.34, notes: joinParts(HOME_FIRST, rest(8, S)) },
-    { inst: 'flute', gain: 0.36, notes: joinParts(rest(8, S), transpose(HOME_SECOND, -12)) },
-    { inst: 'celesta', gain: 0.12, notes: joinParts(rest(8, S), HOME_SECOND) },
-    { inst: 'harp', gain: 0.2, notes: chordPart(HOME_PROG, S, '1 5 8 10 12 10 8 5', 3) },
-    { inst: 'strings', gain: 0.09, notes: chordPart(HOME_PROG, S, 'chord - - - - - - -', 3) },
-    { inst: 'bass', gain: 0.22, notes: chordPart(HOME_PROG, S, '1 - - - - - - -', 2) },
-  ],
-}
-
 // ---- 対面：ぬしと初めて会って話す間（M22。ニ短調・84bpm。いそが3案から選んだ 2026-12-14）。
 // 旧ボス曲の旋律の型と調を、半分の速さで低いホルンに置く。前奏の1小節は
 // ホルンの呼びかけと遠いティンパニ。後半は木管とハープで温かくし、昔話を受ける。会話を読む邪魔をしないよう、太鼓の刻みはない ----
@@ -637,77 +564,6 @@ const MEET: TrackDef = {
   ],
 }
 
-// ---- また、勝負しよう：ぬしと勝負の後で話す間（ニ長調・76bpm）。
-// 対面で短調だった「レ・ファ・ラ」を長調に開く。笛が息を継ぐところでチェレスタが答える。
-// 後半に一度だけ短調の下属和音を挟み、お父さんの話に少し懐かしさを残す ----
-const BOND_FIRST = 'Dmaj7 | F#m7 | Gmaj7 | Asus4 A | Bm7 | F#m7 | Em7 | Asus4 A'
-const BOND_SECOND = 'Gmaj7 | D | Em7 | Bm7 | G | Gm | D | Asus4 A'
-const BOND_PROG = joinParts(BOND_FIRST, BOND_SECOND)
-const BOND: TrackDef = {
-  bpm: 76,
-  stepsPerBar: S,
-  bars: 16,
-  fadeIn: 1.2,
-  afterPrevious: true,
-  level: 0.75,
-  parts: [
-    {
-      inst: 'flute',
-      gain: 0.31,
-      notes: joinParts(
-        '. . D4 F#4 A4 - - -',
-        'C#5 - - B4 A4 - . .',
-        'B4 - A4 - F#4 - G4 -',
-        'E4 - - - . . . .',
-        '. . D4 F#4 A4 - B4 -',
-        'C#5 - E5 - C#5 - . .',
-        'B4 - - A4 G4 - E4 -',
-        'D4 - - - E4 - . .',
-        rest(2, S),
-        '. . G4 A4 B4 - D5 -',
-        'F#5 - - E5 D5 - . .',
-        'B4 - D5 - A4 - G4 -',
-        'Bb4 - - A4 G4 - . .',
-        'F#4 - A4 - D4 - - -',
-        rest(1, S),
-      ),
-    },
-    {
-      inst: 'celesta',
-      gain: 0.22,
-      notes: joinParts(
-        rest(1, S),
-        '. . . . . . E5 -',
-        rest(1, S),
-        '. . . . A5 - E5 -',
-        rest(1, S),
-        '. . . . . . A5 -',
-        rest(1, S),
-        '. . . . . . E5 F#5',
-        'G5 - - D5 B5 - A5 -',
-        'F#5 - - E5 D5 - A4 -',
-        rest(1, S),
-        '. . . . . . F#5 -',
-        rest(1, S),
-        '. . . . . . D5 -',
-        rest(1, S),
-        'E5 - D5 - C#5 - . .',
-      ),
-    },
-    {
-      inst: 'harp',
-      gain: 0.21,
-      notes: joinParts(
-        chordPart(BOND_FIRST, S, '1 5 7 - 3 - 5 -', 3),
-        chordPart(BOND_SECOND, S, '1 - 5 8 10 - 5 -', 3),
-      ),
-    },
-    { inst: 'strings', gain: 0.1, notes: chordPart(BOND_PROG, S, 'chord - - - chord - - -', 3) },
-    { inst: 'bass', gain: 0.17, notes: chordPart(BOND_PROG, S, '1 - - - - - . .', 2) },
-  ],
-}
-
-/** 同じ1小節を n 回くり返す */
 // ---- ステージクリア：短い勝ちどき（ト長調・136bpm・3小節で約5秒。1回だけ鳴らし、エリアの曲に戻る。M25、いその依頼）。
 // 16分音符で駆け上がって高い音をのばし、属七の和音（D7）で ためて、主和音の高いソ（G6）で終わる。
 // ぬしに勝ったときのクリアの曲（ハ長調・3連符の行進）より短く軽く。既存の作品の旋律やリズムの型は写さず、新しく書いた ----
@@ -777,13 +633,13 @@ const STAGE_CLEAR: TrackDef = {
   ],
 }
 
+/** 同じ1小節を n 回くり返す */
 function repeatBar(bar: string, bars: number): string {
   return Array.from({ length: bars }, () => bar).join(' | ')
 }
 
 export const TRACKS: Readonly<Record<ScoreId, TrackDef>> = {
   ruins: RUINS,
-  fruit: FRUIT,
   snow: SNOW,
   festival: FESTIVAL,
   factory: FACTORY,
@@ -791,9 +647,7 @@ export const TRACKS: Readonly<Record<ScoreId, TrackDef>> = {
   seatemple: SEATEMPLE,
   clear: CLEAR,
   stageClear: STAGE_CLEAR,
-  home: HOME,
   meet: MEET,
-  bond: BOND,
 }
 
 /** エリアの曲（エリアの ID から引く。森以外のエリアは、そのエリアを作るときに足す） */
@@ -819,7 +673,7 @@ export const AREA_TRACKS: Readonly<Record<string, TrackId>> = {
 /** 次に要りそうな楽譜の曲を先に書き出しておく。録音は再生時に読み込む。 */
 export const NEXT_TRACKS: Readonly<Record<TrackId, readonly ScoreId[]>> = {
   title: [],
-  map: ['ruins', 'fruit', 'snow', 'festival', 'factory', 'observatory', 'seatemple'],
+  map: ['ruins', 'snow', 'festival', 'factory', 'observatory', 'seatemple'],
   forest: [],
   cave: [],
   ruins: [],

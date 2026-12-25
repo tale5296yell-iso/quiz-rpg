@@ -8,6 +8,7 @@ import {
   ASPECT_TOLERANCE,
   MAX_AREA_BACKDROP_BYTES,
   MAX_AREA_MONSTER_BYTES,
+  MAX_BGM_BYTES,
   MAX_IMAGE_BYTES,
   MAX_MAP_TILE_BYTES,
   MAX_MEDIA_TOTAL_BYTES,
@@ -294,6 +295,15 @@ describe('checkDist', () => {
       media: [{ path: 'assets/big-a1.webp', bytes: MAX_IMAGE_BYTES + 1 }],
     })
     expect(big.errors.join('\n')).toContain('big-a1.webp')
+    const bgm = { path: 'assets/home-AbCdEfGh.mp3', bytes: MAX_BGM_BYTES }
+    expect(checkDist({ ...media, media: [bgm] }).errors).toEqual([])
+    for (const file of [
+      { ...bgm, bytes: MAX_BGM_BYTES + 1 },
+      { ...bgm, path: 'assets/click-AbCdEfGh.mp3' },
+      { ...bgm, path: 'assets/home-AbCdEfGh.webp' },
+    ]) {
+      expect(checkDist({ ...media, media: [file] }).errors.join('\n')).toContain(file.path)
+    }
     const many = Array.from({ length: Math.ceil(MAX_MEDIA_TOTAL_BYTES / 200_000) + 1 }, (_, i) => ({
       path: `assets/a${i}.webp`,
       bytes: 200_000,
@@ -818,7 +828,7 @@ describe('エリア別に保存するステージ地図・木札', () => {
   })
 })
 
-describe('エリア別に保存する道中曲', () => {
+describe('必要な場面で保存する道中・物語の曲', () => {
   const served = [
     'pwa-192.png',
     'pwa-512.png',
@@ -831,6 +841,7 @@ describe('エリア別に保存する道中曲', () => {
     'assets/boss-AbCdEfGh.mp3',
     'assets/steps-AbCdEfGh.mp3',
     'assets/ice-AbCdEfGh.webp',
+    'assets/home-AbCdEfGh.webp',
     'assets/castle-bell-AbCdEfGh.mp3',
   ]
   const deferred = DEFERRED_BGM_BASENAMES.map((area) => `assets/${area}-Ab_d-fGh.mp3`)
@@ -844,7 +855,7 @@ describe('エリア別に保存する道中曲', () => {
     bytes: Object.fromEntries(deferred.map((file) => [file, 200_000])),
   }
 
-  it('8曲を後から保存し、主題・地図・通常戦・ぬし戦・森・効果音と同名の絵は初回保存に残す', () => {
+  it('11曲を後から保存し、主題・地図・通常戦・ぬし戦・森・効果音と同名の絵は初回保存に残す', () => {
     expect(new Set(DEFERRED_BGM_BASENAMES)).toEqual(new Set(LATER_RECORDING_IDS))
     for (const file of input.allFiles) {
       expect(DEFERRED_BGM_GLOBS.some((glob) => matchesGlob(file, glob))).toBe(
@@ -853,13 +864,13 @@ describe('エリア別に保存する道中曲', () => {
     }
     const report = checkPwa(input)
     expect(report.errors).toEqual([])
-    expect(report.notes.join('\n')).toContain('道中曲 8 曲、合計 1600kB')
+    expect(report.notes.join('\n')).toContain('道中・物語の曲 11 曲、合計 2200kB')
     expect(report.notes.join('\n')).toContain('先に保存する量 0kB')
   })
 
   it('曲の欠落、初回保存への混入、取得時に保存する決まりの漏れを検出する', () => {
     const missing = checkPwa({ ...input, allFiles: [...served, ...deferred.slice(1)] })
-    expect(missing.errors.join('\n')).toContain('道中曲 cave が dist に 0 件')
+    expect(missing.errors.join('\n')).toContain('道中・物語の曲 cave が dist に 0 件')
     const early = checkPwa({ ...input, swContent: `${input.swContent};{url:"${deferred[0]}"}` })
     expect(early.errors.join('\n')).toContain('が先に保存の一覧に入っています')
     expect(checkPwa({ ...input, swContent: precache }).errors.join('\n')).toContain(

@@ -10,7 +10,9 @@ test('録音は音を大きくせず、通常戦にそろえる', () => {
     expect(recordingGain(id)).toBeLessThanOrEqual(1)
   }
   expect(recordingGain('battle')).toBe(1)
-  expect(20 * Math.log10(recordingGain('ice'))).toBeCloseTo(-3)
+  expect(20 * Math.log10(recordingGain('ice'))).toBeCloseTo(-0.3)
+  expect(20 * Math.log10(recordingGain('home')) - 16.9).toBeCloseTo(-21.64, 2)
+  expect(20 * Math.log10(recordingGain('bond')) - 19.4).toBeCloseTo(-19.7, 2)
 })
 
 test('無音、400ms 未満、静かな素材は増幅しない', () => {

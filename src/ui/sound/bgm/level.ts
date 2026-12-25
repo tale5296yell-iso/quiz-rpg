@@ -5,23 +5,28 @@ const TARGET_LUFS = -17.2
 
 // 配信用の MP3 全体の実測値。差し替え時は ffmpeg の ebur128 の I を更新する。
 const recordingLufs: Readonly<Record<RecordingId, number>> = {
-  title: -14.7,
-  map: -16.3,
+  title: -16.9,
+  map: -17.2,
   battle: -17.2,
   boss: -16.8,
-  forest: -15.1,
+  forest: -17,
   cave: -17.2,
-  library: -17,
-  volcano: -15.5,
+  fruit: -16.9,
+  library: -17.2,
+  volcano: -16.9,
   toyland: -16.4,
   skytemple: -15.1,
-  ice: -14.2,
+  ice: -16.9,
   darkforest: -14.4,
   castle: -15.5,
+  home: -16.9,
+  bond: -19.4,
 }
 
 export function recordingGain(id: RecordingId): number {
-  return 10 ** ((TARGET_LUFS - recordingLufs[id]) / 20)
+  // 家と手紙の場面は、録音に切り替える前と同じ比率で会話の余白を残す。
+  const level = id === 'home' ? 0.6 : id === 'bond' ? 0.75 : 1
+  return Math.min(1, level * 10 ** ((TARGET_LUFS - recordingLufs[id]) / 20))
 }
 
 /** モノラルの統合ラウドネス（BS.1770）。400ms 窓を 100ms ずつずらし、無音と静かな余韻を除く。 */

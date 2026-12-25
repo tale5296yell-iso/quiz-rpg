@@ -149,7 +149,7 @@ describe('録音した曲', () => {
     })
   })
 
-  it.each(['forest', 'cave', 'library', 'volcano', 'toyland'] as const)(
+  it.each(['forest', 'cave', 'fruit', 'library', 'volcano', 'toyland'] as const)(
     '%s の一覧から道中まで録音を続ける',
     async (id) => {
       const { start, fetchAudio } = recordedBrowser()
@@ -165,6 +165,75 @@ describe('録音した曲', () => {
       expect(start).toHaveBeenCalledTimes(1)
     },
   )
+
+  it('作成画面でタイトルが読み込み中でも、主題に続いて序章の家を先読みする', async () => {
+    const { start, fetchAudio, decode, ramp } = recordedBrowser()
+    const player = await import('./player.ts')
+    player.prepareBgm('home')
+    expect(fetchAudio).not.toHaveBeenCalled()
+    player.setBgmEnabled(true)
+    player.setBgm({ id: 'title', delayMs: 0 })
+    player.prepareBgm('home')
+    expect(fetchAudio).toHaveBeenCalledOnce()
+    await vi.waitFor(() => expect(decode).toHaveBeenCalledTimes(2))
+    expect(fetchAudio).toHaveBeenLastCalledWith(
+      expect.stringContaining('home.mp3'),
+      expect.anything(),
+    )
+    expect(player.currentBgmId()).toBe('title')
+    player.setBgm({ id: 'title', delayMs: 0 })
+    expect(start).toHaveBeenCalledOnce()
+    player.setSceneBgm('home')
+    expect(player.currentBgmId()).toBe('home')
+    expect(start).toHaveBeenLastCalledWith(0.6)
+    expect(ramp).toHaveBeenLastCalledWith(recordingGain('home'), 2)
+    player.setSceneBgm('title')
+    expect(player.currentBgmId()).toBe('title')
+    expect(fetchAudio).toHaveBeenCalledTimes(2)
+  })
+
+  it('回想を先読み中に画面を隠しても、復帰後の会話と手紙の後に続く家の録音を残す', async () => {
+    const { page, fetchAudio, decode } = recordedBrowser()
+    const player = await import('./player.ts')
+    player.setBgmEnabled(true)
+    player.setSceneBgm('bond')
+    await vi.waitFor(() => expect(player.currentBgmId()).toBe('bond'))
+    player.prepareBgm('home')
+    page.visibilityState = 'hidden'
+    player.setPageHidden(true)
+    page.visibilityState = 'visible'
+    player.setPageHidden(false)
+    expect(player.currentBgmId()).toBe('bond')
+    await vi.waitFor(() => expect(decode).toHaveBeenCalledTimes(2))
+    player.setSceneBgm(null)
+    player.setSceneBgm('bond')
+    expect(player.currentBgmId()).toBe('bond')
+    player.setSceneBgm('home')
+    expect(player.currentBgmId()).toBe('home')
+    expect(fetchAudio).toHaveBeenCalledTimes(2)
+  })
+
+  it('勝利後の会話は読み込み中に消え始めた前曲を待ち、手紙を閉じて録音を再開する', async () => {
+    const { start, fetchAudio, ramp } = recordedBrowser()
+    const player = await import('./player.ts')
+    player.setBgmEnabled(true)
+    player.setSceneBgm('boss')
+    await vi.waitFor(() => expect(player.currentBgmId()).toBe('boss'))
+    player.setSceneBgm('bond')
+    expect(player.currentBgmId()).toBeNull()
+    await vi.waitFor(() => expect(player.currentBgmId()).toBe('bond'))
+    expect(fetchAudio).toHaveBeenLastCalledWith(
+      expect.stringContaining('bond.mp3'),
+      expect.anything(),
+    )
+    expect(start).toHaveBeenLastCalledWith(0.6)
+    expect(ramp).toHaveBeenLastCalledWith(recordingGain('bond'), 0.6 + 1.2)
+    player.setSceneBgm(null)
+    expect(player.currentBgmId()).toBeNull()
+    player.setSceneBgm('bond')
+    expect(player.currentBgmId()).toBe('bond')
+    expect(fetchAudio).toHaveBeenCalledTimes(2)
+  })
 
   it('道中と通常戦は往復しても読み直さず、ぬし戦に替わると通常戦の録音だけを手放す', async () => {
     const { fetchAudio, decode, createBufferSource, start, ramp } = recordedBrowser()

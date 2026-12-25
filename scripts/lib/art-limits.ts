@@ -14,6 +14,8 @@ export const BACKDROP_WEBP_QUALITY = 78
 
 /** 加工した絵の1枚の上限（バイト）。validate-content と check-dist が確かめる */
 export const MAX_IMAGE_BYTES = 300_000
+/** 録音したBGMは最長48秒、96kbpsで約577kB。初回と合計の上限は共通。 */
+export const MAX_BGM_BYTES = 600_000
 /** 地図のタイル1枚の上限（バイト。M14 の D3）。幅 1530 の4枚が 36〜47万バイト */
 export const MAX_MAP_TILE_BYTES = 500_000
 /**

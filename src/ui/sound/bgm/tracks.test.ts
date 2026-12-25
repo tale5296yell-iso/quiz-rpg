@@ -16,7 +16,7 @@ import {
   totalSeconds,
 } from './tracks.ts'
 
-/** 1周の長さの範囲（秒）。上限はメモリのため（モノラル 22kHz で 1曲 約4.8MB まで。D1。いちばん長いのは、ゆっくりした家の曲） */
+/** 1周の長さの範囲（秒）。上限はメモリのため（モノラル 22kHz で 1曲 約4.8MB まで。D1） */
 const MIN_LOOP_SECONDS = 10
 const MAX_LOOP_SECONDS = 55
 /** 1回だけ鳴らす曲の長さの範囲（秒） */
@@ -91,7 +91,9 @@ describe('楽器とつながり', () => {
   it('各エリアの曲は専用。録音は地図でまとめて読まない', () => {
     const ids = Object.values(AREA_TRACKS)
     expect(new Set(ids).size).toBe(ids.length)
-    expect(LATER_RECORDING_IDS).toEqual(expect.arrayContaining(['volcano', 'toyland']))
+    expect(LATER_RECORDING_IDS).toEqual(
+      expect.arrayContaining(['fruit', 'volcano', 'toyland', 'home', 'bond']),
+    )
     for (const id of AREA_RECORDING_IDS) {
       expect(AREA_TRACKS[id]).toBe(id)
       expect(NEXT_TRACKS.map).not.toContain(id)

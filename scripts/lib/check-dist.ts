@@ -3,10 +3,12 @@
 // - 本番の問題が、index.html から読むエントリーのチャンクではなく、別のチャンクにある（design.md 9.4）
 // - JS のチャンクが大きすぎない。検索よけの meta と、キャッシュのヘッダー（_headers）がある（M6 の D4・D5）
 
+import { RECORDING_IDS } from '../../src/ui/sound/bgm/tracks.ts'
 import {
   MAP_TILE_PREFIX,
   MAX_AREA_BACKDROP_BYTES,
   MAX_AREA_MONSTER_BYTES,
+  MAX_BGM_BYTES,
   MAX_IMAGE_BYTES,
   MAX_MAP_TILE_BYTES,
   MAX_MEDIA_TOTAL_BYTES,
@@ -27,6 +29,8 @@ import {
   PWA_SW_FILE,
   STORY_PICTURES_CACHE,
 } from './pwa-files.ts'
+
+const recordingName = assetPathMatcher(RECORDING_IDS, 'mp3')
 
 export type DistFile = { readonly path: string; readonly content: string }
 /** dist の画像・音のファイル（パスは dist からの相対、区切りは /） */
@@ -188,7 +192,7 @@ export type PwaInput = {
   readonly storyPictures?: readonly string[]
   /** はじまりの森以外のステージ地図・木札のファイル名（ハッシュの前）。 */
   readonly areaRoutes?: readonly string[]
-  /** エリア別に読む道中曲のファイル名（ハッシュの前）。 */
+  /** 必要な場面で読む道中・物語の曲のファイル名（ハッシュの前）。 */
   readonly areaBgm?: readonly string[]
 }
 
@@ -351,7 +355,7 @@ export function checkPwa(input: PwaInput): DistReport {
     cached,
     input.areaBgm,
     AREA_BGM_CACHE,
-    '道中曲',
+    '道中・物語の曲',
     errors,
     'mp3',
   )
@@ -409,7 +413,7 @@ export function checkPwa(input: PwaInput): DistReport {
     if (input.areaBgm !== undefined) {
       const total = [...deferredBgm.keys()].reduce((sum, file) => sum + (bytes[file] ?? 0), 0)
       notes.push(
-        `PWA：先に保存しない道中曲 ${deferredBgm.size} 曲、合計 ${Math.round(total / 1000)}kB`,
+        `PWA：先に保存しない道中・物語の曲 ${deferredBgm.size} 曲、合計 ${Math.round(total / 1000)}kB`,
       )
     }
     if (input.storyPictures !== undefined) {
@@ -508,7 +512,12 @@ export function checkDist(input: DistCheckInput): DistReport {
       continue
     }
     mediaTotal += file.bytes
-    const limit = isMapTilePath(file.path) ? MAX_MAP_TILE_BYTES : MAX_IMAGE_BYTES
+    const limit =
+      recordingName(file.path) !== null
+        ? MAX_BGM_BYTES
+        : isMapTilePath(file.path)
+          ? MAX_MAP_TILE_BYTES
+          : MAX_IMAGE_BYTES
     if (file.bytes > limit)
       errors.push(
         `${file.path} が ${Math.round(file.bytes / 1000)}kB あります（1つの上限 ${limit / 1000}kB）`,

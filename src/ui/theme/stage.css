@@ -1,6 +1,14 @@
 /* ---------- ステージ一覧（M13 の D4） ----------
    上の帯（エリアの窓の中身）→ ステージのカード（余った高さを全部もらう）→ ［地図へ］［行く！］。
    375×550 でスクロールしない。タップできる札は縦56px以上 */
+/* 地図の木札と、地図が読めないときの一覧で同じ番号を使う。 */
+@font-face {
+  font-family: "Patua One";
+  src: url("./patua-one-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0030-0039;
+}
 .stage-screen {
   position: relative;
   overflow: hidden;
@@ -374,6 +382,11 @@
   font-size: 22px;
   line-height: 1;
   text-shadow: 0 2px 0 var(--q-ink);
+}
+.stage-card-num:not(.tr-num) > b:not(.stage-card-bossmark),
+.route-number {
+  font-family: "Patua One", Georgia, serif;
+  font-weight: 400;
 }
 .stage-card-num svg {
   width: 24px;
@@ -2319,11 +2332,10 @@
   filter: drop-shadow(0 3px 2px #04020bee);
 }
 .route-number {
-  margin-top: 22%;
+  margin-top: 16%;
   color: #ffecb9;
-  font:
-    bold 25px / 1 Georgia,
-    serif;
+  font-size: 26.5px;
+  line-height: 1;
   text-shadow: 0 2px 1px #190c00;
 }
 .route-marker .crown-row {

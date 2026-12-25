@@ -20,6 +20,21 @@ it('闇の森だけ、入口からぬしまで各面に絵の中の地点が1つ
   }
 })
 
+it('幅320pxの地図で各面のタップ枠を離し、王冠も絵の中に収める', () => {
+  const width = 320
+  const height = (width * 12) / 5
+  const points = stageRoute(area, false) ?? []
+  let previous = height
+  for (const point of points) {
+    const x = (point.x * width) / 100
+    const y = (point.y * height) / 100
+    expect(Math.min(x, width - x)).toBeGreaterThanOrEqual(30)
+    expect(Math.min(y, height - y)).toBeGreaterThanOrEqual(40)
+    expect(previous - y).toBeGreaterThanOrEqual(60)
+    previous = y
+  }
+})
+
 it('地図の読み込みに失敗した場合や面の数が変わった場合はカード一覧に戻す', () => {
   expect(stageRoute(area, true)).toBeNull()
   expect(stageRoute({ ...area, stages: area.stages.slice(1) }, false)).toBeNull()

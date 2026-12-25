@@ -126,6 +126,11 @@ export const STAGE = {
   /** ミッションの見出し（選んだカードの下） */
   missionsHead: t('label', 'ミッション'),
   /** ステージの札の記録の見出し */
+  journalGoals: t('label', '<n> / <total> {達成|たっせい}'),
+  journalBest: t('label', '{自己|じこ}ベスト'),
+  journalFewest: t('label', '{最少|さいしょう} <n>{問|もん}'),
+  journalCombo: t('label', '{最大|さいだい} <n>コンボ'),
+  journalChange: t('label', '{入|い}れ{替|か}え'),
   recordsHead: t('label', '{記録|きろく}'),
   /** ステージの札（カードを押すと開く）の始めるボタン */
   start: t('half', 'スタート！'),

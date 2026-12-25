@@ -18,20 +18,34 @@ export function PartySlots({
   catalog,
   mode,
   onOpen,
+  journal = false,
 }: {
   readonly list: readonly PartyPick[]
   readonly party: readonly string[]
   readonly max: number
   readonly catalog: ArtCatalog
   readonly mode: DisplayMode
+  readonly journal?: boolean
   readonly onOpen: () => void
 }) {
   return (
     <>
-      <SheetDivider
-        label={`${say(STAGE.partyHead)} ${say(STAGE.partyCount, { n: party.length, max })}`}
-        mode={mode}
-      />
+      {journal ? (
+        <button type="button" className="journal-party" onClick={onOpen}>
+          <Ruby text={say(STAGE.partyHead)} mode={mode} />
+          <small>
+            <Ruby text={say(STAGE.partyCount, { n: party.length, max })} mode={mode} />
+          </small>
+          <span className="journal-change">
+            <Ruby text={say(STAGE.journalChange)} mode={mode} />
+          </span>
+        </button>
+      ) : (
+        <SheetDivider
+          label={`${say(STAGE.partyHead)} ${say(STAGE.partyCount, { n: party.length, max })}`}
+          mode={mode}
+        />
+      )}
       <div className="pp-slots pp-slots-sheet">
         {Array.from({ length: max }, (_, i) => {
           const m = list.find((x) => x.id === party[i])

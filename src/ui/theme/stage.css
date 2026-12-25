@@ -2181,16 +2181,21 @@
 .stage-route:active {
   cursor: grabbing;
 }
+/* 長い滝の途中で同じ絵の上下を重ねる。道や扉の縦横比は変えない。 */
 .stage-route-art {
   position: relative;
+  aspect-ratio: 5 / 12;
   background: #021125;
 }
 .stage-route-art > img {
   display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
 }
-/* 枝の下は夜の青、沢の上は霞。木の扉と灯籠には元絵の明かりを残す。 */
 .stage-route-art::before,
 .stage-route-art::after {
   content: "";
@@ -2199,33 +2204,36 @@
   pointer-events: none;
 }
 .stage-route-art::before {
-  background:
-    linear-gradient(90deg, #03082166, transparent 26% 74%, #03082166),
-    linear-gradient(
-      #04072138,
-      #02122c14 5%,
-      #08092e66 12%,
-      #02122c10 20%,
-      #05092766 31%,
-      #070c2959 64%,
-      #07092766 74%,
-      #040e221a 77%,
-      #070a2d6b 84%,
-      #06082747 95%,
-      #04091b77
-    );
+  z-index: 1;
+  background: var(--route-art) center bottom / cover no-repeat;
+  -webkit-mask-image: linear-gradient(transparent 28%, #000 36%);
+  mask-image: linear-gradient(transparent 28%, #000 36%);
 }
+/* つなぎ目は霞でなじませ、木の扉と灯籠には元絵の明かりを残す。 */
 .stage-route-art::after {
+  z-index: 1;
   background:
-    radial-gradient(ellipse 76% 4% at 10% 30%, #a0bded47, transparent),
-    radial-gradient(ellipse 90% 5% at 85% 42%, #839fd943, transparent),
-    radial-gradient(ellipse 60% 3% at 80% 54%, #c2d6ff38, transparent),
-    radial-gradient(ellipse 66% 3% at 5% 67%, #88b9e135, transparent);
+    radial-gradient(ellipse 75% 5% at 25% 31%, #8ca3c860, transparent),
+    radial-gradient(ellipse 80% 4% at 80% 43%, #bacce72e, transparent),
+    linear-gradient(90deg, #02042055, transparent 27% 75%, #02042055),
+    linear-gradient(
+      #020a242f,
+      #070f300f 7%,
+      #06133477 14%,
+      #06172a1c 23%,
+      #040f2c6e 34%,
+      #060d285e 65%,
+      #060d2b63 72%,
+      #05112c22 78%,
+      #0d103568 84%,
+      #0b0d3044 95%,
+      #020e205c
+    );
 }
 .stage-route-art ol {
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: 2;
   list-style: none;
 }
 .route-pin {
@@ -2448,22 +2456,11 @@
   border-radius: 12px 4px;
   text-shadow: none;
 }
-/* 岸に寄せた3面の札は、飛び石の王冠をよけて少し下へ。 */
-.route-marker[data-stage="2"] .route-sign {
-  padding-inline: 7px;
-  transform: translateY(clamp(0px, 91px - 18.6cqw, 32px));
-}
-@container (max-width: 370px) {
-  .route-marker[data-stage="1"] .route-sign {
-    transform: translateY(14px);
-  }
-  .route-marker[data-stage="3"] .route-sign {
-    transform: translateY(-5px);
-  }
-  .route-marker[data-stage="4"] .route-sign {
-    transform: translateY(5px);
-  }
-  .route-marker[data-stage="5"] .route-sign {
-    transform: translateY(-7px);
+/* クリア済みの面に「続き」が付くときは、上の王冠と下の屋根の間に札を収める。 */
+@container (max-width: 360px) {
+  .route-lit:has(.crown-row) .route-sign {
+    transform: translateY(4px);
+    gap: 0;
+    padding-block: 2px;
   }
 }

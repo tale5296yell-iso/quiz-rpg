@@ -1,4 +1,4 @@
-import { type ReactNode, useRef } from 'react'
+import { type CSSProperties, type ReactNode, useRef } from 'react'
 import routeUrl from '../../../assets/darkforest-route.webp'
 import { say } from '../../../text/entry.ts'
 import { OUTCOME } from '../../../text/screens.ts'
@@ -31,7 +31,7 @@ export function StageRoute({
         if (!(e.buttons & 1)) return end()
         const delta = drag.current.y - e.clientY
         const el = e.currentTarget
-        // タップとの区別がついてから捕まえ、メダルの上で離しても札が開かないようにする
+        // タップとの区別がついてから捕まえ、道しるべの上で離しても札が開かないようにする
         if (!el.hasPointerCapture(e.pointerId)) {
           if (Math.abs(delta) < 6) return
           el.setPointerCapture(e.pointerId)
@@ -41,7 +41,10 @@ export function StageRoute({
       onPointerUp={end}
       onPointerCancel={end}
     >
-      <div className="stage-route-art">
+      <div
+        className="stage-route-art"
+        style={{ '--route-art': `url("${routeUrl}")` } as CSSProperties}
+      >
         <img
           src={routeUrl}
           width={724}
@@ -49,10 +52,18 @@ export function StageRoute({
           alt=""
           draggable={false}
           onLoad={(e) => {
-            // 画像の実寸が分かってから、続きか次の面へ。札の開閉ではスクロールを戻さない。
-            e.currentTarget.parentElement
-              ?.querySelector('[aria-pressed="true"]')
-              ?.scrollIntoView({ block: 'center' })
+            // 地図を読み込んだら、続きか次の面へ。札の開閉ではスクロールを戻さない。
+            const art = e.currentTarget.parentElement
+            const viewport = art?.parentElement
+            const selected = art?.querySelector('[aria-pressed="true"]')
+            if (!art || !viewport || !selected) return
+            // 入口側と奥側のどちらかに寄せて見渡す。札が端に寄りすぎるときは中央へ。
+            const marker = selected.getBoundingClientRect()
+            const y = marker.top - art.getBoundingClientRect().top + marker.height / 2
+            const room = viewport.clientHeight
+            const height = art.clientHeight
+            const fits = Math.min(y, height - y) + marker.height <= room
+            viewport.scrollTop = fits ? (y < height / 2 ? 0 : height - room) : y - room / 2
           }}
           onError={onError}
         />

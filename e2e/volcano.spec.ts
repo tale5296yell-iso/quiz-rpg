@@ -122,7 +122,7 @@ async function stages(page: Page, area = 'volcano') {
   await spot.click()
   await expect(page.locator('.stage-screen')).toBeVisible()
   await settle(page)
-  await expect(page.locator('.stage-card[data-stage]')).toHaveCount(9)
+  await expect(page.locator('.route-marker[data-stage]')).toHaveCount(9)
 }
 
 async function enterFirst(page: Page, resume = false) {
@@ -139,10 +139,13 @@ async function enterFirst(page: Page, resume = false) {
 async function clearBoss(page: Page, area: 'library' | 'volcano', name: string) {
   await stages(page, area)
   await debugPress(page, 'ボスの まえへ')
-  const card = page.locator('.stage-card-boss')
-  await expect(card.locator('.stage-card-boss-art')).toHaveCSS('filter', /brightness\(0\)/)
-  await card.click()
-  await expect(page.locator('.msheet-banner-boss')).toHaveCSS('filter', /brightness\(0\)/)
+  const boss = page.locator('.route-marker.route-boss')
+  await expect(boss.locator('.route-medal')).toHaveCSS(
+    'background-image',
+    new RegExp(`emblem-${area}[-.]`),
+  )
+  await boss.click()
+  await expect(page.locator('.journal .msheet-banner-boss')).toHaveCSS('filter', /brightness\(0\)/)
   await page.locator('.msheet .cbtn-primary').click()
   expect(await playUntil(page, { until: '.gbtn:enabled', maxSteps: 100 })).toBe(true)
   await debugPress(page, 'ボスの まえへ')
@@ -193,9 +196,10 @@ test('図書館の初クリアで火山が開き、火山クリアで神殿が�
   await expect(page.locator('.map-screen')).toBeVisible()
   await settle(page)
   await stages(page)
-  await expect(page.locator('.stage-card-boss-art')).toHaveCSS('filter', 'none')
-  await page.locator('.stage-card-boss').click()
-  await expect(page.locator('.msheet-banner-boss')).toHaveCSS('filter', 'none')
+  const boss = page.locator('.route-marker.route-boss')
+  await expect(boss.locator('.route-medal')).toHaveCSS('background-image', /emblem-volcano[-.]/)
+  await boss.click()
+  await expect(page.locator('.journal .msheet-banner-boss')).toHaveCSS('filter', 'none')
   await expect(page.locator('.msheet .cbtn-primary')).toBeEnabled()
 })
 

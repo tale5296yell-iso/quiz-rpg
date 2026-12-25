@@ -52,8 +52,8 @@ export function isPwaIcon(relPath: string): boolean {
 
 /**
  * 先に保存しない、エリアの背景（M25 の D5。M24 の Q6 で いそが決めた：エリアの背景は、初めて入ったときに読む）。
- * 森（最初のエリア）より後のエリアの「戦闘・すみか・道1〜4」。窓の絵・地図・効果音・書体は先に保存。
- * モンスターの絵と後半の挿絵・道中曲は、別の一覧を使う。
+ * 森（最初のエリア）より後のエリアの「戦闘・すみか・道」。窓の絵・世界地図・効果音・書体は先に保存。
+ * ステージ地図・木札、モンスターの絵と後半の挿絵・道中曲は、別の一覧を使う。
  * 決まりはエリアの ID で頭を固定する（`*-lair-*` のように書くと、物語の部屋の絵 story-lair-evening にも当たる。計画レビュー E2）。
  * 並びは「areas.json の最初のエリア以外の ID」と一致する（check-dist.test.ts が確かめる）。festival は M25 の PR A で足す
  */
@@ -186,6 +186,16 @@ function deferredAssetsRule(basenames: readonly string[], extension: 'webp' | 'm
     globs: basenames.map((base) => `assets/${base}-????????.${extension}`),
   }
 }
+
+/** はじまりの森以外のステージ地図と木札。世界地図はすべて初回保存に残す。 */
+export const DEFERRED_ROUTE_BASENAMES = DEFERRED_BACKDROP_AREA_IDS.flatMap((id) => [
+  `${id}-route`,
+  `${id}-sign`,
+])
+export const { url: DEFERRED_ROUTE_URL, globs: DEFERRED_ROUTE_GLOBS } =
+  deferredAssetsRule(DEFERRED_ROUTE_BASENAMES)
+export const AREA_ROUTES_CACHE = 'area-routes'
+export const AREA_ROUTES_MAX_ENTRIES = DEFERRED_ROUTE_BASENAMES.length * 2
 
 /** タイトル・地図・通常戦・ぬし戦・はじまりの森は初回保存。それ以外の道中曲は初めて聴くときに保存する。 */
 export const DEFERRED_BGM_BASENAMES = [

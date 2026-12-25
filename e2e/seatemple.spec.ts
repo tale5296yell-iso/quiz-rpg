@@ -21,7 +21,7 @@ test('神殿の入口からステージ1をクリアする', async ({ page }) =>
   await transitionDone(page)
   await settle(page)
   await page.screenshot({ path: 'test-results/seatemple/02-stages.png' })
-  await page.locator('.stage-card').first().click()
+  await page.locator('.route-marker').first().click()
   await page.locator('.msheet .cbtn-primary').click()
   const cleared = await playUntil(page, {
     until: '.stc-btns',

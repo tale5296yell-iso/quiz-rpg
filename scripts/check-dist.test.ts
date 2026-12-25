@@ -39,6 +39,8 @@ import {
   AREA_BGM_MAX_ENTRIES,
   AREA_MONSTERS_CACHE,
   AREA_MONSTERS_MAX_ENTRIES,
+  AREA_ROUTES_CACHE,
+  AREA_ROUTES_MAX_ENTRIES,
   DEFERRED_BACKDROP_AREA_IDS,
   DEFERRED_BACKDROP_URL,
   DEFERRED_BGM_BASENAMES,
@@ -47,6 +49,9 @@ import {
   DEFERRED_MONSTER_BASENAMES,
   DEFERRED_MONSTER_GLOBS,
   DEFERRED_MONSTER_URL,
+  DEFERRED_ROUTE_BASENAMES,
+  DEFERRED_ROUTE_GLOBS,
+  DEFERRED_ROUTE_URL,
   DEFERRED_STORY_BASENAMES,
   DEFERRED_STORY_GLOBS,
   DEFERRED_STORY_URL,
@@ -761,6 +766,55 @@ describe('章ごとに保存する物語の挿絵', () => {
       expect(DEFERRED_STORY_URL?.test(`/${path}`)).toBe(false)
       expect(DEFERRED_STORY_GLOBS.some((glob) => matchesGlob(path, glob))).toBe(false)
     }
+  })
+})
+
+describe('エリア別に保存するステージ地図・木札', () => {
+  const served = [
+    'pwa-192.png',
+    'pwa-512.png',
+    'maskable-512.png',
+    'apple-touch-icon.png',
+    'assets/world-map-1-AbCdEfGh.webp',
+    'assets/forest-route-AbCdEfGh.webp',
+    'assets/forest-sign-AbCdEfGh.webp',
+    'assets/sheet-cave-AbCdEfGh.webp',
+  ]
+  const deferred = DEFERRED_BACKDROP_AREA_IDS.flatMap((id) => [
+    `assets/${id}-route-Ab_d-fGh.webp`,
+    `assets/${id}-sign-Ab_d-fGh.webp`,
+  ])
+  const precache = served.map((url) => `{url:"${url}"}`).join(',')
+  const route = `s.registerRoute(${DEFERRED_ROUTE_URL},new s.CacheFirst({cacheName:"${AREA_ROUTES_CACHE}",plugins:[new s.ExpirationPlugin({maxEntries:${AREA_ROUTES_MAX_ENTRIES}})]}),"GET")`
+  const input = {
+    swContent: `precacheAndRoute([${precache}]);${route}`,
+    hasManifest: true,
+    allFiles: [...served, ...deferred],
+    areaRoutes: DEFERRED_ROUTE_BASENAMES,
+    bytes: Object.fromEntries(deferred.map((file) => [file, 1000])),
+  }
+
+  it('世界地図と森を初回に残し、以降の15エリア分は2世代を別に保存する', () => {
+    for (const file of input.allFiles) {
+      expect(DEFERRED_ROUTE_GLOBS.some((glob) => matchesGlob(file, glob))).toBe(
+        deferred.includes(file),
+      )
+    }
+    expect(AREA_ROUTES_MAX_ENTRIES).toBe(60)
+    const report = checkPwa(input)
+    expect(report.errors).toEqual([])
+    expect(report.notes.join('\n')).toContain('ステージ地図・木札 30 個、合計 30kB')
+    expect(report.notes.join('\n')).toContain('先に保存する量 0kB')
+  })
+
+  it('地図の欠落・木札の初回保存への混入・取得時の保存先の漏れを検出する', () => {
+    const missing = checkPwa({ ...input, allFiles: [...served, ...deferred.slice(1)] })
+    expect(missing.errors.join('\n')).toContain('ステージ地図・木札 cave-route が dist に 0 件')
+    const early = checkPwa({ ...input, swContent: `${input.swContent};{url:"${deferred[1]}"}` })
+    expect(early.errors.join('\n')).toContain('が先に保存の一覧に入っています')
+    expect(checkPwa({ ...input, swContent: precache }).errors.join('\n')).toContain(
+      'area-routes）がありません',
+    )
   })
 })
 

@@ -165,7 +165,7 @@ test('物語の通し：プロローグから森のぬしと手紙まで', async
   await transitionDone(page)
   await readScene(page, 'entry', '02-entry', FOREST.entry)
   await settle(page)
-  await page.locator('.stage-card-selected').click()
+  await page.locator('.route-marker[aria-pressed="true"]').click()
   await settle(page)
   await page.locator('.msheet .cbtn-primary').click()
   expect(await playUntil(page, { until: '.st', maxSteps: MAX_STEPS })).toBe(true)
@@ -215,7 +215,7 @@ test('物語の通し：プロローグから森のぬしと手紙まで', async
   await page.screenshot({ path: `${SHOTS}/08-stage-list.png` })
 
   // ステージ3：最初の相手（ハナピョン）に勝った後に話す。それから、開発用パネルで ぬしの前へ
-  await page.locator('.stage-card-selected').click()
+  await page.locator('.route-marker[aria-pressed="true"]').click()
   await settle(page)
   await page.locator('.msheet .cbtn-primary').click()
   expect(await playUntil(page, { until: '.st', maxSteps: MAX_STEPS })).toBe(true)
@@ -493,9 +493,9 @@ test('工房のハギグマは横幅で縮まず、小さい画面では進行�
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/?debug&route=toyland&seed=7')
   await page.getByRole('button', { name: /^9\s/ }).click()
-  await expect(page.locator('.stage-card').last()).toBeVisible()
+  await expect(page.locator('.route-marker').last()).toBeVisible()
   await settle(page)
-  await page.locator('.stage-card').last().click()
+  await page.locator('.route-marker').last().click()
   await settle(page)
   await page
     .getByRole('button', { name: /スタート/ })

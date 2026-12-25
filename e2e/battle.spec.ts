@@ -1,8 +1,8 @@
 // 戦闘画面の計測（M9 の C8・C10・C7）：新しいプレイヤー → 地図 → 森（M10 で歩く演出が入った）→ 知恵比べ（M19 の D9。
 // 1体目の キノコン。HP の代わりに「あと ○問」、3問正解で なかまに なる）を通し、
 // 場面（ジャンル選択・出題中・結果表示・ザコの勝利のまとめ）ごとに、
-// スクロールがないこと・押せるものが縦56px以上であることを測る。ボス戦に飛んで、敵の箱の高さの比も測り、
-// なかまの帯から開く窓（いその［スキル］の窓・仲間の顔を押した窓。知恵比べでは帯が出ないので、ボス戦で）も測る。
+// スクロールがないこと・押せるものが縦56px以上であることを測る。仲間がいる通常戦とボス戦で敵の箱の高さを比べ、
+// なかまの帯から開く窓（いその［スキル］の窓・仲間の顔を押した窓）も測る。
 // 最後にボスを倒して、クリアの画面もスクロールなしで収まるかを測る（画面の写しを test-results/ に残す）。
 // 1ターンの長さ（回答 →［次へ］が押せるまで、［次へ］→ ジャンルが押せるまで）は記録として出す（合否にしない）。
 // 正解は、開発用の fixtures の DB に保存された出題中の問題から読む。
@@ -19,6 +19,7 @@ import {
   PARTY_FACE,
   passBossClear,
   passBossWin,
+  playUntil,
   settle,
   VIEWPORTS,
 } from './helpers.ts'
@@ -29,15 +30,28 @@ const MIN_ZAKO = 64
 const RATIO_MIN = 1.25
 const RATIO_MAX = 2
 
-/** 敵の箱の高さを、画面の大きさごとに測る（VIEWPORTS の並び） */
-async function stageHeights(page: Page): Promise<number[]> {
-  const heights: number[] = []
+/** 通常戦とボス戦で、同じ高さの舞台に立つ敵の箱を比べる。 */
+async function measureStages(page: Page) {
+  const stages: { scene: number; height: number; above: number; below: number }[] = []
   await atEachViewport(page, async () => {
-    heights.push(
-      await page.locator('.mon-stage').evaluate((el) => el.getBoundingClientRect().height),
+    stages.push(
+      await page.locator('.battle').evaluate((battle) => {
+        const box = (selector: string) => {
+          const el = battle.querySelector(selector)
+          if (!el) throw new Error(`${selector} が見つからない`)
+          return el.getBoundingClientRect()
+        }
+        const enemy = box('.mon-stage')
+        return {
+          scene: box('.scene').height,
+          height: enemy.height,
+          above: enemy.top - box('.ehp').bottom,
+          below: box('.pband').top - enemy.bottom,
+        }
+      }),
     )
   })
-  return heights
+  return stages
 }
 
 test('戦闘画面（3つの画面の大きさで測る）', async ({ page }) => {
@@ -55,12 +69,11 @@ test('戦闘画面（3つの画面の大きさで測る）', async ({ page }) =>
   await expect(page.locator('.stage-screen')).toBeVisible()
   await settle(page)
   // 光っているカード（最初は一番奥）を押すと札が開き、［スタート！］で始まる（M13 の 7.2）
-  await page.locator('.stage-card-selected').click()
+  await page.locator('[data-stage][aria-pressed="true"]').click()
   await page.locator('.msheet .cbtn-primary').click()
 
   await expect(page.locator('.battle')).toBeVisible()
   await idle(page)
-  const zako = await stageHeights(page)
 
   const turns: { answerToNext: number; nextToGenre: number }[] = []
   for (let turn = 0; turn < 12; turn++) {
@@ -116,6 +129,13 @@ test('戦闘画面（3つの画面の大きさで測る）', async ({ page }) =>
   await expectLayoutEverywhere(page, 'ザコの勝利のまとめ')
   await settle(page)
 
+  // 知恵比べの間は仲間の帯がなく、舞台が高い。仲間を連れて次の敵と戦うところで測る。
+  expect(await playUntil(page, { until: '.gbtn:enabled', maxSteps: 40 })).toBe(true)
+  await settle(page)
+  await expect(page.locator('.ehp-quiz, .mon-stage-boss')).toHaveCount(0)
+  await expect(page.locator(PARTY_FACE)).toHaveCount(1)
+  const normal = await measureStages(page)
+
   // ボス戦へ飛んで、敵の箱の高さを測る
   await page.locator(DEBUG_TOGGLE).first().click()
   await page.getByRole('button', { name: 'ボスの まえへ' }).click()
@@ -124,14 +144,21 @@ test('戦闘画面（3つの画面の大きさで測る）', async ({ page }) =>
   await page.locator('.cbtn-primary').first().click()
   await expect(page.locator('.mon-stage-boss')).toBeVisible()
   await idle(page)
-  const boss = await stageHeights(page)
+  const boss = await measureStages(page)
   await expectLayoutEverywhere(page, 'ボス戦のジャンル選択')
 
   console.log(JSON.stringify({ turns }))
   for (const [i, viewport] of VIEWPORTS.entries()) {
     const label = `${viewport.width}×${viewport.height}`
-    const zakoHeight = zako[i] ?? 0
-    const bossHeight = boss[i] ?? 0
+    const enemy = normal[i]
+    const chief = boss[i]
+    if (!enemy || !chief) throw new Error(`戦闘の計測がない（${label}）`)
+    expect(chief.scene, `通常戦とボス戦の舞台の高さ（${label}）`).toBeCloseTo(enemy.scene, 0)
+    // 呼吸で名札に頭が重ならず、踏み込んでも仲間の帯に足が隠れない余白（battle.css）。
+    expect(chief.above, `HP とボスの間（${label}）`).toBeGreaterThanOrEqual(10)
+    expect(chief.below, `ボスと仲間の帯の間（${label}）`).toBeGreaterThanOrEqual(6)
+    const zakoHeight = enemy.height
+    const bossHeight = chief.height
     const ratio = bossHeight / zakoHeight
     console.log(
       JSON.stringify({

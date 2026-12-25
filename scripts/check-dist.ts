@@ -17,6 +17,7 @@ import { PATHS } from './lib/paths.ts'
 import {
   DEFERRED_BGM_BASENAMES,
   DEFERRED_MONSTER_BASENAMES,
+  DEFERRED_ROUTE_BASENAMES,
   DEFERRED_STORY_BASENAMES,
   deferredMonsterAreaOf,
   PWA_MANIFEST_FILE,
@@ -84,6 +85,7 @@ function main(): number {
     ),
     monsters: { basenames: DEFERRED_MONSTER_BASENAMES, areaOf: deferredMonsterAreaOf },
     storyPictures: DEFERRED_STORY_BASENAMES,
+    areaRoutes: DEFERRED_ROUTE_BASENAMES,
     areaBgm: DEFERRED_BGM_BASENAMES,
   }
   const fixtureMarkers = firstQuestionTexts(fixturesDir)

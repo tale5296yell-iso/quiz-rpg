@@ -69,6 +69,7 @@ import type { StoryUi } from './ui/story/types.ts'
 import { artPrefetchUrls, memberDecodeUrls } from './ui/view/artLoadView.ts'
 import { areaArtUrls } from './ui/view/artView.ts'
 import { deferredMonsterImages, deferredMonsterUrls } from './ui/view/deferredArt.ts'
+import { routeArt } from './ui/view/routeArt.ts'
 import {
   battleScene,
   endingScene,
@@ -325,7 +326,16 @@ export function App() {
     if (areaUrls.length === 0 && members.length === 0) return
     void preloadImages([...areaUrls, ...members])
   }, [ctx, artAreaId, memberKey, onlineCount])
-  // 先に保存しない絵（背景・モンスター・物語の挿絵）を、手が空いたときに裏で読む（M25 の D5・案B の 4.3）。
+  // 先に保存しない絵（ステージ地図・木札・背景・モンスター・物語の挿絵）を裏で読む。
+  const routePictures = useMemo(() => {
+    const pictures: Record<string, string[]> = {}
+    for (const area of ctx?.content.areas ?? []) {
+      if (area.id === 'forest') continue
+      const art = routeArt(area.id)
+      if (art) pictures[area.id] = [art.map, art.sign]
+    }
+    return pictures
+  }, [ctx])
   // 保存の一覧を読んだとき（だれも選ぶ前に、家族全員の今つれている仲間の顔）・選んだとき・エリアが行けるようになったとき・
   // 仲間が増えたとき・電波が戻ったとき
   const prefetchKey =
@@ -339,6 +349,7 @@ export function App() {
           catalog: ctx.content.art,
           urls: ART_URLS,
           deferredImages,
+          routePictures,
           storyPictures: story?.storyPictures,
           selectedAreaId: artAreaId,
         }).join('\n')
@@ -355,9 +366,10 @@ export function App() {
                 ART_URLS,
               ),
               ...Object.values(story?.storyPictures ?? {}).flat(),
+              ...Object.values(routePictures).flat(),
             ],
       ),
-    [ctx, story],
+    [ctx, story, routePictures],
   )
   useEffect(() => {
     void onlineCount

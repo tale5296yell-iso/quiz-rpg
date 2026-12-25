@@ -2113,7 +2113,7 @@
   }
 }
 
-/* 闇の森。絵と印は一緒に動かし、エリア名と地図に戻るボタンは画面に残す。 */
+/* エリア地図。絵と印は一緒に動かし、エリア名と地図に戻るボタンは画面に残す。 */
 .stage-screen .stage-body-route {
   gap: 0;
   padding: env(safe-area-inset-top) 0 0;
@@ -2184,11 +2184,11 @@
 /* 長い滝の途中で同じ絵の上下を重ねる。道や扉の縦横比は変えない。 */
 .stage-route-art {
   position: relative;
-  aspect-ratio: 5 / 12;
   background: #021125;
 }
-.stage-route-art > img {
+.stage-route-art > img:not([hidden]) {
   display: block;
+  filter: saturate(0.92) contrast(0.94);
   position: absolute;
   inset: 0;
   width: 100%;
@@ -2196,22 +2196,27 @@
   object-fit: cover;
   object-position: center top;
 }
-.stage-route-art::before,
+.st-darkforest .stage-route-art::before,
 .stage-route-art::after {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
 }
-.stage-route-art::before {
+.st-darkforest .stage-route-art::before {
   z-index: 1;
   background: var(--route-art) center bottom / cover no-repeat;
   -webkit-mask-image: linear-gradient(transparent 28%, #000 36%);
   mask-image: linear-gradient(transparent 28%, #000 36%);
 }
-/* つなぎ目は霞でなじませ、木の扉と灯籠には元絵の明かりを残す。 */
 .stage-route-art::after {
   z-index: 1;
+  background:
+    linear-gradient(90deg, #120e2726, transparent 24% 76%, #120e2726),
+    linear-gradient(#11234026, #351f1212 48%, #121e2e2b);
+}
+/* つなぎ目は霞でなじませ、木の扉と灯籠には元絵の明かりを残す。 */
+.st-darkforest .stage-route-art::after {
   background:
     radial-gradient(ellipse 75% 5% at 25% 31%, #8ca3c860, transparent),
     radial-gradient(ellipse 80% 4% at 80% 43%, #bacce72e, transparent),
@@ -2229,6 +2234,56 @@
       #0b0d3044 95%,
       #020e205c
     );
+}
+.st-darkforest .stage-route-art > img:not([hidden]),
+.st-fruit .stage-route-art > img:not([hidden]) {
+  filter: none;
+}
+.st-forest .stage-route-art > img:not([hidden]) {
+  filter: brightness(1.065) saturate(0.95) contrast(0.9);
+}
+.st-ruins .stage-route-art > img:not([hidden]) {
+  filter: saturate(0.92) contrast(0.9);
+}
+.st-forest .stage-route-art::after {
+  background: radial-gradient(ellipse 54% 22% at 72% 34%, #fff4ac20, transparent);
+}
+.st-ruins .stage-route-art::after {
+  background: linear-gradient(#ffdda607, #ffdda60c);
+}
+.st-fruit .stage-route-art::after {
+  background: linear-gradient(#10223117, transparent 25% 80%, #11223617);
+}
+/* 湯気と光を風景の位置に合わせる。目印はこの層より手前に置く。 */
+.st-snow .stage-route-art::after {
+  background:
+    radial-gradient(ellipse 42% 5% at 70% 34%, #fff9e857, transparent),
+    radial-gradient(ellipse 36% 6% at 28% 42%, #d6f7ff4d, transparent),
+    linear-gradient(#34254216, transparent 23% 76%, #6385bc12);
+}
+.st-observatory .stage-route-art::after {
+  background:
+    radial-gradient(ellipse 29% 7% at 75% 35%, #bcdeff47, transparent),
+    radial-gradient(ellipse 38% 11% at 88% 5%, #a1caff2c, transparent),
+    linear-gradient(90deg, #0c14302e, transparent 37% 75%, #0c14302e);
+}
+.st-seatemple .stage-route-art::after {
+  background:
+    linear-gradient(
+      113deg,
+      transparent 34%,
+      #e3ffff29 38%,
+      transparent 42%,
+      #ccfcff1f 45%,
+      transparent 47%
+    )
+    top / 100% 78% no-repeat,
+    linear-gradient(#10246120, #0077a115 42%, transparent 79%);
+}
+.st-festival .stage-route-art::after {
+  background:
+    radial-gradient(ellipse 25% 9% at 33% 46%, #ffbc5929, transparent),
+    linear-gradient(#2618442b, #49305510 41%, #ffdc8719 80%, transparent);
 }
 .stage-route-art ol {
   position: absolute;
@@ -2260,7 +2315,7 @@
   height: 59px;
   display: grid;
   place-items: center;
-  background: url(../../assets/darkforest-sign.webp) center / contain no-repeat;
+  background: var(--route-sign) center / contain no-repeat;
   filter: drop-shadow(0 3px 2px #04020bee);
 }
 .route-number {
@@ -2305,12 +2360,22 @@
 .route-boss .route-medal {
   width: 62px;
   height: 62px;
-  background-image: url(../../assets/art/backdrops/emblem-darkforest.webp);
+  background-image: var(--route-emblem);
 }
 .route-boss .route-number {
+  display: none;
+}
+.st-darkforest .route-boss .route-number {
+  display: block;
   margin: 0 0 0 30%;
 }
 .route-boss.route-locked .route-medal::before {
+  width: 25px;
+  height: 30px;
+  margin: 16px 0 0;
+  filter: drop-shadow(0 1px 2px #150708);
+}
+.st-darkforest .route-boss.route-locked .route-medal::before {
   width: 25px;
   height: 30px;
   margin: 0 0 0 32%;
@@ -2320,7 +2385,7 @@
   bottom: -5px;
   padding: 2px 10px;
   background:
-    linear-gradient(#593853, #342137) padding-box,
+    linear-gradient(var(--st-card), rgb(var(--st-shade))) padding-box,
     var(--coin) border-box;
   border: 1px solid transparent;
   border-radius: 10px 3px;
@@ -2423,12 +2488,12 @@
   padding: 5px 11px;
   background:
     url(orn-rim.svg) left top / 15px 15px no-repeat padding-box,
-    linear-gradient(#163631fa, #091e21fd) padding-box,
+    linear-gradient(var(--st-card), rgb(var(--st-shade))) padding-box,
     linear-gradient(145deg, #f9d792, #926331 40%, #ffd894 85%, #915131) border-box;
   border: 2px solid transparent;
   border-radius: 9px;
   box-shadow: inset 0 0 0 1px #27180d;
-  color: #d7ecdb;
+  color: var(--st-sub);
   font-size: 13px;
   font-weight: 700;
   line-height: 1.36;
@@ -2462,5 +2527,34 @@
     transform: translateY(4px);
     gap: 0;
     padding-block: 2px;
+  }
+}
+
+.stage-screen:not(.st-darkforest) .stage-body-route .stage-btns {
+  background: linear-gradient(var(--st-card), rgb(var(--st-shade)));
+  --blue:
+    linear-gradient(
+      color-mix(in srgb, var(--st-card), white 22%),
+      var(--st-card) 68%,
+      rgb(var(--st-shade))
+    )
+    padding-box,
+    var(--edge) border-box;
+}
+.stage-screen:not(.st-darkforest) .stage-body-route .sheetm-hint {
+  color: #fff2cf;
+}
+.stage-screen:not(.st-darkforest) .route-lit:not(.route-boss) .route-number {
+  width: 54%;
+  height: 44%;
+  border-radius: 50%;
+  line-height: 26px;
+}
+@container (max-width: 365px) {
+  .route-sign {
+    padding-inline: 6px;
+  }
+  .route-sign strong {
+    font-size: 13px;
   }
 }

@@ -1,17 +1,21 @@
 import { type CSSProperties, type ReactNode, useRef } from 'react'
-import routeUrl from '../../../assets/darkforest-route.webp'
 import { say } from '../../../text/entry.ts'
 import { OUTCOME } from '../../../text/screens.ts'
 import { Ruby } from '../../components/Ruby.tsx'
+import type { routeArt } from '../../view/routeArt.ts'
 import type { StageChip, stageGuideView } from '../../view/stageView.ts'
 import type { PlayProps } from '../shared.ts'
 import { CrownRow } from './Missions.tsx'
 
 /** 指とホイールは標準のスクロール。マウスも押したまま地図を動かせる。 */
 export function StageRoute({
+  art,
+  aspect,
   children,
   onError,
 }: {
+  readonly art: NonNullable<ReturnType<typeof routeArt>>
+  readonly aspect: number
   readonly children: ReactNode
   readonly onError: () => void
 }) {
@@ -43,12 +47,18 @@ export function StageRoute({
     >
       <div
         className="stage-route-art"
-        style={{ '--route-art': `url("${routeUrl}")` } as CSSProperties}
+        style={
+          {
+            aspectRatio: 1 / aspect,
+            '--route-art': `url("${art.map}")`,
+            '--route-sign': `url("${art.sign}")`,
+            '--route-emblem': `url("${art.boss}")`,
+          } as CSSProperties
+        }
       >
         <img
-          src={routeUrl}
-          width={724}
-          height={2172}
+          src={art.map}
+          fetchPriority="high"
           alt=""
           draggable={false}
           onLoad={(e) => {
@@ -67,6 +77,9 @@ export function StageRoute({
           }}
           onError={onError}
         />
+        {/* 背景として表示する道しるべも、読み込み失敗時には一覧へ戻す。 */}
+        <img hidden src={art.sign} alt="" onError={onError} />
+        <img hidden src={art.boss} alt="" onError={onError} />
         <ol>{children}</ol>
       </div>
     </div>

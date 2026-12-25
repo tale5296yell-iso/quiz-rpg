@@ -40,29 +40,34 @@ type BossCase = {
 const CAVE: BossCase = { area: 'cave', name: '洞窟', clearBefore: 1, expClicks: 30 }
 const RUINS: BossCase = { area: 'ruins', name: '遺跡', clearBefore: 2, expClicks: 47 }
 
-test('ステージ一覧と出発の札は、ボスに挑めるようになっても初クリアまでは影のまま', async ({
-  page,
-}) => {
+test('森のぬしの目印は紋章で、手帳のぬしは初クリアまで影のまま', async ({ page }) => {
   await page.goto('/?seed=1&debug')
   await createPlayer(page)
   await page.locator('[data-spot="forest"]').click()
-  await transitionDone(page)
-  const card = page.locator('.stage-card-boss')
-  const picture = card.locator('.stage-card-boss-art')
-  const banner = page.locator('.msheet-banner-boss')
+  await settle(page)
+  const boss = page.locator('.route-marker.route-boss')
+  const emblem = boss.locator('.route-medal')
+  const banner = page.locator('.journal .msheet-banner-boss')
   const shadow = /brightness\(0\)/
-  await expect(picture).toHaveCSS('filter', shadow)
+  await expect(boss).toHaveClass(/route-locked/)
+  await expect(emblem).toHaveCSS('background-image', /emblem-forest[-.]/)
+  await boss.click()
+  await expect(banner).toHaveCSS('filter', shadow)
+  await expect(page.locator('.journal .cbtn-primary')).toHaveCount(0)
+  await page.locator('.msheet-x').click()
+  await expect(banner).toHaveCount(0)
+
   await debugPress(page, 'ボスの まえへ')
-  await expect(card).not.toHaveClass(/stage-card-locked/)
-  await expect(picture).toHaveCSS('filter', shadow)
-  await card.click()
+  await expect(boss).not.toHaveClass(/route-locked/)
+  await expect(emblem).toHaveCSS('background-image', /emblem-forest[-.]/)
+  await boss.click()
   await expect(banner).toHaveCSS('filter', shadow)
   await page.locator('.msheet-x').click()
   await expect(banner).toHaveCount(0)
 
   await debugPress(page, 'つぎの エリアを クリアずみに')
-  await expect(picture).toHaveCSS('filter', 'none')
-  await card.click()
+  await expect(emblem).toHaveCSS('background-image', /emblem-forest[-.]/)
+  await boss.click()
   await expect(banner).toHaveCSS('filter', 'none')
 })
 
@@ -87,7 +92,7 @@ async function clearArea(page: Page, c: BossCase): Promise<void> {
   await expect(page.locator('.stage-screen')).toBeVisible()
   await transitionDone(page)
   await settle(page)
-  await page.locator('.stage-card').first().click()
+  await page.locator('.route-marker').first().click()
   await page.locator('.msheet .cbtn-primary').click()
 
   // ステージ1の最初のザコのジャンル選択まで進めてから、ボスの直前（道中の再開の画面）へ飛ぶ
@@ -141,7 +146,7 @@ test('洞窟のボスを倒して、遺跡に行けるようになる 375×667',
   await expect(page.locator('.stage-screen')).toBeVisible()
   await transitionDone(page)
   await settle(page)
-  await page.locator('.stage-card').first().click()
+  await page.locator('.route-marker').first().click()
   await expect(page.locator('.msheet .cbtn-primary')).toContainText('スタート')
   await page.locator('.msheet-x').click()
   await expect(page.locator('.msheet')).toHaveCount(0)
@@ -180,7 +185,7 @@ test('遺跡のボスを倒すと果物の島が開く 375×667', async ({ page 
   await fruit.scrollIntoViewIfNeeded()
   await page.screenshot({ path: 'test-results/bosses/ruins-04-fruit-open.png' })
 
-  // 果物の島のステージ一覧に入れる
+  // 果物の島のステージ地図に入れる
   await fruit.click()
   await expect(page.locator('.stage-screen')).toBeVisible()
   await transitionDone(page)

@@ -1,4 +1,44 @@
-/* 闇の森の出発前だけ、森の見出し・紙の目標欄・深緑の編成欄を1冊にまとめる。 */
+/* 道の絵・紙の目標欄・編成欄を1冊にまとめる。表紙は stage.css のエリア色を使う。
+   木やれんがの茶色が続く所は、手帳に限って砂岩・果実・雪・鉄・夜空などの色を拾う。 */
+.st-ruins .journal {
+  --st-card: #5a381a;
+  --st-shade: 49 26 6;
+}
+.st-fruit .journal {
+  --st-card: #572439;
+  --st-shade: 47 13 29;
+}
+.st-snow .journal {
+  --st-card: #314e67;
+  --st-shade: 16 35 52;
+}
+.st-factory .journal {
+  --st-card: #39363c;
+  --st-shade: 24 21 27;
+}
+.st-observatory .journal {
+  --st-card: #2c285c;
+  --st-shade: 17 14 46;
+}
+.st-volcano .journal {
+  --st-card: #54251f;
+  --st-shade: 39 15 14;
+}
+.st-seatemple .journal {
+  --st-card: #11444b;
+  --st-shade: 4 34 43;
+}
+.st-toyland .journal {
+  --st-card: #56315e;
+  --st-shade: 44 19 55;
+}
+.st-darkforest .journal {
+  --st-card: #0b2c25;
+  --st-shade: 8 30 30;
+  --st-sub: #c8dcbd;
+  --journal-level: #cbdfca;
+  --journal-close: #071a18d9;
+}
 .stage-screen .msheet.journal {
   padding: max(10px, env(safe-area-inset-top)) 14px max(10px, env(safe-area-inset-bottom));
   background: #030c12bb;
@@ -11,7 +51,7 @@
   overflow: hidden;
   border-radius: 18px;
   background:
-    linear-gradient(#0b2c25, #081e1e) padding-box,
+    linear-gradient(var(--st-card), rgb(var(--st-shade))) padding-box,
     var(--coin) border-box;
   box-shadow: 0 13px 55px #020708df;
   font-weight: 700;
@@ -32,6 +72,13 @@
   border-color: #c5a369;
 }
 .journal .msheet-banner::after {
+  background: linear-gradient(
+    rgb(var(--st-shade) / 0.23) 5%,
+    rgb(var(--st-shade) / 0.63) 60%,
+    rgb(var(--st-shade) / 0.98)
+  );
+}
+.st-darkforest .journal .msheet-banner::after {
   background: linear-gradient(#04150c3b 5%, #020e10a0 60%, #091e1af9);
 }
 .journal .msheet-title {
@@ -67,6 +114,12 @@
   letter-spacing: 0.04em;
   line-height: 1.55;
 }
+@container (max-width: 315px) {
+  .journal .msheet-title .msheet-stage-name {
+    font-size: 19px;
+    letter-spacing: 0.02em;
+  }
+}
 .journal-level {
   color: #ffedc4;
   font-size: 13px;
@@ -77,7 +130,12 @@
   display: grid;
   place-items: center;
   font-size: 19px;
-  background: radial-gradient(circle, #071a18d9 15px, #cda560 16px, transparent 17px);
+  background: radial-gradient(
+    circle,
+    var(--journal-close, rgb(var(--st-shade) / 0.85)) 15px,
+    #cda560 16px,
+    transparent 17px
+  );
 }
 /* 高さが足りない場合も閉じる操作と出発は常に表示する。 */
 .journal-body {
@@ -157,7 +215,7 @@
 }
 .journal-party small {
   font-size: 13px;
-  color: #c8dcbd;
+  color: var(--st-sub);
 }
 .journal-change {
   margin-left: auto;
@@ -207,7 +265,7 @@
   overflow-wrap: anywhere;
 }
 .journal-body .pick .pick-sub {
-  color: #cbdfca;
+  color: var(--journal-level, var(--st-sub));
 }
 .stage-screen .journal .msheet-win > .cbtn {
   flex: none;

@@ -642,6 +642,24 @@
   right: 0;
   background: var(--ground);
 }
+/* 大きな絵の到着・展開を待つ間も同じ場所を見せる。元の WebP を幅112px、品質35で縮小し、
+   CSS に同梱する。地図のつなぎ目や、上から重ねる雲は原寸の絵と共通。 */
+.map-tile-art {
+  background: center / 100% 100% no-repeat;
+}
+.map-tile-art[data-tile="world-map-1"] {
+  background-image: url("../../assets/map-previews/world-map-1.webp?inline");
+}
+.map-tile-art[data-tile="world-map-2"] {
+  background-image: url("../../assets/map-previews/world-map-2.webp?inline");
+}
+.map-tile-art[data-tile="world-map-3"] {
+  background-image: url("../../assets/map-previews/world-map-3.webp?inline");
+}
+.map-tile-art[data-tile="world-map-4"] {
+  background-image: url("../../assets/map-previews/world-map-4.webp?inline");
+}
+.map-tile-art,
 .map-tile img {
   display: block;
   width: 100%;
@@ -670,8 +688,8 @@
   --start: 0.11;
   --end: 0.27;
 }
-.map-tile-library img,
-.map-tile-sky img {
+.map-tile-library .map-tile-art,
+.map-tile-sky .map-tile-art {
   --edge: linear-gradient(
     to top,
     transparent calc(var(--fade) * var(--start)),

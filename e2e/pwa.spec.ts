@@ -44,29 +44,59 @@ const DEFERRED =
 const AREA_CACHE = 'area-backdrops'
 /** 外したモンスターの絵をしまうキャッシュ（AREA_MONSTERS_CACHE） */
 const MONSTER_CACHE = 'area-monsters'
+const ROUTE_CACHE = 'area-routes'
 /** 森より後のぬしの絵（先に保存しない物の例。洞窟のエイゴン・遺跡のシシオウ・果物の島のカバロン・火山の谷のゴウエン） */
-const LATER_BOSS = /\/assets\/(?:eigon|shishiou|kabaron|gouen|gouen-blink)-[\w-]{8}\.webp$/
+const LATER_BOSS = /\/assets\/(?:eigon|shishiou|kabaron|gouen)-[\w-]{8}\.webp$/
 
-/** 先に保存のキャッシュ（workbox-precache-…）と area-backdrops・area-monsters の URL（パスだけ） */
+/** 先に保存した物と、エリアごとに保存した絵の URL（パスだけ） */
 async function cachedPaths(
   page: Page,
-): Promise<{ precache: string[]; area: string[]; monsters: string[] }> {
+): Promise<{ precache: string[]; area: string[]; monsters: string[]; routes: string[] }> {
   return page.evaluate(
-    async ([areaCache, monsterCache]) => {
+    async ([areaCache, monsterCache, routeCache]) => {
       const precache: string[] = []
       const area: string[] = []
       const monsters: string[] = []
+      const routes: string[] = []
       for (const name of await caches.keys()) {
         const keys = await (await caches.open(name)).keys()
         const paths = keys.map((r) => new URL(r.url).pathname)
         if (name === areaCache) area.push(...paths)
         else if (name === monsterCache) monsters.push(...paths)
-        else precache.push(...paths)
+        else if (name === routeCache) routes.push(...paths)
+        else if (name.startsWith('workbox-precache-')) precache.push(...paths)
       }
-      return { precache, area, monsters }
+      return { precache, area, monsters, routes }
     },
-    [AREA_CACHE, MONSTER_CACHE] as const,
+    [AREA_CACHE, MONSTER_CACHE, ROUTE_CACHE] as const,
   )
+}
+
+/** 一度読んだ地図と木札を電波なしで表示できる。 */
+async function expectRoute(page: Page, id: string): Promise<void> {
+  const map = page.locator('.stage-route-art > img:not([hidden])')
+  await expect(map).toBeVisible()
+  await expect(map).toHaveAttribute('src', new RegExp(`/assets/${id}-route-`))
+  await expect
+    .poll(() => map.evaluate((img: HTMLImageElement) => img.naturalWidth))
+    .toBeGreaterThan(0)
+  const sign = page.locator('.route-medal').first()
+  await expect(sign).toBeVisible()
+  await expect(sign).toHaveCSS('background-image', new RegExp(`/assets/${id}-sign-`))
+  // CSS の背景は URL が合っていても、通信の切れ目で未保存のことがある。
+  await decodeCachedImage(page, (await cachedPaths(page)).routes, `${id}-sign`)
+}
+
+/** 画面には直接出ない道・ぬしや、CSS の木札も実際の URL で開けるかを確かめる。 */
+async function decodeCachedImage(page: Page, paths: string[], name: string): Promise<void> {
+  const asset = new RegExp(`/assets/${name}-[\\w-]{8}\\.webp$`)
+  const url = paths.find((path) => asset.test(path))
+  if (!url) throw new Error(`${name} の画像が保存されていません`)
+  await page.evaluate(async (src) => {
+    const image = new Image()
+    image.src = src
+    await image.decode()
+  }, url)
 }
 
 /** 読めなかった img（壊れた絵）のうち、隠していない物の数と、読めなかった img の数 */
@@ -141,6 +171,10 @@ test('森より後のエリアの背景は先に保存せず、行けるよう�
   })
   // 先に保存に、外した背景は無い。森の背景と、窓の絵（sheet-cave）は入っている
   const first = await cachedPaths(page)
+  expect(first.routes).toEqual([])
+  expect(
+    first.precache.filter((path) => /-(?:route|sign)-[\w-]{8}\.webp$/.test(path)).sort(),
+  ).toEqual([expect.stringContaining('/forest-route-'), expect.stringContaining('/forest-sign-')])
   expect(
     first.precache.filter((p) => DEFERRED.test(p)),
     '先に保存に外した背景',
@@ -192,6 +226,7 @@ test('森より後のエリアの背景は先に保存せず、行けるよう�
   await expect(page.locator('.map-screen')).toBeVisible()
   await settle(page)
   await openRuins(page)
+  await expect(page.locator('.stage-list')).toBeVisible()
   await page.screenshot({ path: 'test-results/pwa/offline-ruins.png' })
   const offline = await brokenImages(page)
   expect(offline.broken, '読めなかった背景がある（まだ端末に無い）').toBeGreaterThan(0)
@@ -201,6 +236,14 @@ test('森より後のエリアの背景は先に保存せず、行けるよう�
   await context.setOffline(false)
   await page.reload()
   await continuePlayer(page)
+  await expect
+    .poll(async () => (await cachedPaths(page)).routes.sort(), { timeout: 60_000 })
+    .toEqual([
+      expect.stringContaining('/cave-route-'),
+      expect.stringContaining('/cave-sign-'),
+      expect.stringContaining('/ruins-route-'),
+      expect.stringContaining('/ruins-sign-'),
+    ])
   await expect.poll(async () => (await cachedPaths(page)).area.length, { timeout: 60_000 }).toBe(16)
   const area = (await cachedPaths(page)).area
   expect(area.every((p) => DEFERRED.test(p))).toBe(true)
@@ -229,6 +272,7 @@ test('森より後のエリアの背景は先に保存せず、行けるよう�
   // もう一度電波を切っても、一度読んだ背景は出る
   await context.setOffline(true)
   await openRuins(page)
+  await expectRoute(page, 'ruins')
   const again = await brokenImages(page)
   await page.screenshot({ path: 'test-results/pwa/offline-ruins-cached.png' })
   expect(again.broken, '一度読んだ背景は電波が無くても出る').toBe(0)
@@ -264,9 +308,10 @@ test('火山の道とすみか、ゴウエンは通信復帰で保存され、�
   const volcano = page.locator('[data-spot="volcano"]')
   await expect(volcano).toContainText('火山')
   const files = async () => {
-    const { area, monsters } = await cachedPaths(page)
+    const { area, monsters, routes } = await cachedPaths(page)
     return [
       ...area.filter((p) => p.includes('/assets/volcano-')),
+      ...routes.filter((p) => p.includes('/assets/volcano-')),
       ...monsters.filter((p) => p.includes('/assets/gouen-')),
     ]
       .map((p) => p.replace(/^.*\//, '').replace(/-[\w-]{8}\.webp$/, ''))
@@ -274,36 +319,32 @@ test('火山の道とすみか、ゴウエンは通信復帰で保存され、�
   }
   expect(await files()).toEqual([])
   await context.setOffline(false)
-  await expect
-    .poll(files, { timeout: 60_000 })
-    .toEqual([
-      'gouen',
-      'gouen-blink',
-      'volcano-field-1',
-      'volcano-field-2',
-      'volcano-field-3',
-      'volcano-field-4',
-      'volcano-field-5',
-      'volcano-field-6',
-      'volcano-field-7',
-      'volcano-field-8',
-      'volcano-field-9',
-      'volcano-lair',
-    ])
+  await expect.poll(files, { timeout: 60_000 }).toEqual([
+    'gouen', // 戦闘時のまぶたは lids.ts で描画。目閉じの画像は会話専用。
+    'volcano-field-1',
+    'volcano-field-2',
+    'volcano-field-3',
+    'volcano-field-4',
+    'volcano-field-5',
+    'volcano-field-6',
+    'volcano-field-7',
+    'volcano-field-8',
+    'volcano-field-9',
+    'volcano-lair',
+    'volcano-route',
+    'volcano-sign',
+  ])
   await context.setOffline(true)
   await page.reload()
   await continuePlayer(page)
   await volcano.click()
   await expect(page.locator('.stage-screen')).toBeVisible()
   await settle(page)
-  for (const selector of [
-    '[data-stage="0"] .stage-card-art',
-    '[data-stage="8"] .stage-card-art',
-    '.stage-card-boss-art',
-  ]) {
-    await expect
-      .poll(() => page.locator(selector).evaluate((img: HTMLImageElement) => img.naturalWidth))
-      .toBeGreaterThan(0)
+  await expectRoute(page, 'volcano')
+  await expect(page.locator('.route-marker')).toHaveCount(9)
+  const { area, monsters } = await cachedPaths(page)
+  for (const name of ['volcano-field-1', 'volcano-field-9', 'gouen']) {
+    await decodeCachedImage(page, [...area, ...monsters], name)
   }
   expect((await brokenImages(page)).shown).toBe(0)
   await page.screenshot({ path: 'test-results/pwa/offline-volcano.png' })

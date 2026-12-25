@@ -118,26 +118,31 @@ const FLOATING: Readonly<Record<string, string>> = {
   shachigane: 'st-mon-float',
 }
 
-/** 道中だけ、枠に収めた後の立ち絵を足もとから拡大する。
+/** 道中だけ、枠に収めた立ち絵を足もとを基準に拡大・縮小する。
  * 幅が同じでも翼や角が広い子は顔が小さくなる。戦闘の倍率とは別に、体格と顔の見え方で決める。
  * もともと幅の広いヨルパタと、背の高い子は［とばす］の下に収める。 */
 const ROAD_ZOOM: Readonly<Record<string, number>> = {
+  kinokon: 0.9,
+  hanapyon: 0.92,
   nossori: 1.28,
-  fukuron: 1.08,
-  hasamin: 1.12,
-  chouchin: 1.22,
+  hitoden: 0.9,
+  hasamin: 1.04,
+  chouchin: 1.12,
+  sunapyon: 0.9,
   sekizou: 1.32,
-  sasorin: 1.22,
-  oumun: 1.12,
-  suikame: 1.2,
+  sasorin: 1.1,
+  oumun: 1.04,
+  suikame: 1.11,
   goringo: 1.32,
+  yamaneru: 0.91,
   mochiyaku: 1.34,
   sorikuzuri: 1.25,
+  konmen: 0.92,
   shishimee: 1.15,
   fuezuru: 1.15,
-  karakurinu: 1.1,
-  horimogu: 1.1,
+  nejichu: 0.9,
   joukisai: 1.4,
+  tsukimin: 0.92,
   tsukiboe: 1.12,
   hoshikujaku: 1.2,
   tsukinowa: 1.22,

@@ -10,12 +10,16 @@ import {
   AREA_BGM_MAX_ENTRIES,
   AREA_MONSTERS_CACHE,
   AREA_MONSTERS_MAX_ENTRIES,
+  AREA_ROUTES_CACHE,
+  AREA_ROUTES_MAX_ENTRIES,
   DEFERRED_BACKDROP_GLOBS,
   DEFERRED_BACKDROP_URL,
   DEFERRED_BGM_GLOBS,
   DEFERRED_BGM_URL,
   DEFERRED_MONSTER_GLOBS,
   DEFERRED_MONSTER_URL,
+  DEFERRED_ROUTE_GLOBS,
+  DEFERRED_ROUTE_URL,
   DEFERRED_STORY_GLOBS,
   DEFERRED_STORY_URL,
   PWA_ICONS,
@@ -85,6 +89,7 @@ export default defineConfig(({ mode }) => ({
         globIgnores: [
           '**/node_modules/**/*',
           ...DEFERRED_BACKDROP_GLOBS,
+          ...DEFERRED_ROUTE_GLOBS,
           ...DEFERRED_MONSTER_GLOBS,
           ...DEFERRED_BGM_GLOBS,
           ...(withStory(mode) ? DEFERRED_STORY_GLOBS : []),
@@ -95,6 +100,11 @@ export default defineConfig(({ mode }) => ({
             urlPattern: DEFERRED_BACKDROP_URL,
             cacheName: AREA_BACKDROPS_CACHE,
             maxEntries: AREA_BACKDROPS_MAX_ENTRIES,
+          },
+          {
+            urlPattern: DEFERRED_ROUTE_URL,
+            cacheName: AREA_ROUTES_CACHE,
+            maxEntries: AREA_ROUTES_MAX_ENTRIES,
           },
           {
             urlPattern: DEFERRED_MONSTER_URL,
@@ -145,6 +155,8 @@ export default defineConfig(({ mode }) => ({
       output: {
         codeSplitting: {
           groups: [
+            // 全エリアのステージ地図の座標と素材の一覧を入口から分ける。
+            { name: 'stage-routes', test: /src[\\/]ui[\\/]view[\\/](stageRoute|routeArt)\.ts$/ },
             { name: 'react', test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/ },
             { name: 'vendor', test: /node_modules[\\/](dexie|zod)[\\/]/ },
             // 初回保存用の入口に画像の先読み処理をまとめて埋め込まない。

@@ -5,7 +5,7 @@ import { Ruby } from '../../components/Ruby.tsx'
 import type { StageChip } from '../../view/stageView.ts'
 import { MissionList } from './Missions.tsx'
 
-/** 闇の森の出発前の手帳。目標は全て達成しても、そのまま読み返せる。 */
+/** 出発前の手帳。目標は全て達成しても、そのまま読み返せる。 */
 export function JournalPage({
   chip,
   mode,

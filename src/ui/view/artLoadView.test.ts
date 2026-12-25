@@ -183,6 +183,38 @@ describe('monsterFaceView は通常の絵1枚で決める（重点レビュー2�
   })
 })
 
+describe('ステージ地図と木札の先読み', () => {
+  const child = player('kid', [])
+  const routePictures = {
+    cave: ['洞窟の地図', '洞窟の札'],
+    ruins: ['遺跡の地図', '遺跡の札'],
+    castle: ['城の地図', '城の札'],
+  }
+  const save = { ...child, progress: { ...child.progress, clearedAreaIds: ['forest', 'cave'] } }
+  const params = {
+    ...input([save], save),
+    areas: [...areas, area('ruins', 3, []), area('castle', 4, [])],
+    routePictures,
+  }
+  it('プレイヤーを選ぶまで地図を読まず、解放済みの地図と札だけを攻略中の章から読む', () => {
+    expect(artPrefetchUrls({ ...params, current: null })).toEqual([])
+    const plan = artPrefetchUrls({ ...params, selectedAreaId: 'castle' })
+    expect(plan.filter((url) => !url.includes('/'))).toEqual([
+      ...routePictures.ruins,
+      ...routePictures.cave,
+    ])
+  })
+  it('選んだ章の地図と札は攻略中の章や挿絵より先に一度だけ読む', () => {
+    const plan = artPrefetchUrls({
+      ...params,
+      selectedAreaId: 'cave',
+      storyPictures: { cave: ['洞窟の挿絵'] },
+    })
+    expect(plan.slice(0, 5)).toEqual([...routePictures.cave, ...routePictures.ruins, '洞窟の挿絵'])
+    expect(new Set(plan).size).toBe(plan.length)
+  })
+})
+
 describe('物語の挿絵の先読み', () => {
   const storyPictures = { cave: ['洞窟'], ruins: ['遺跡'], castle: ['城'] }
   const child = player('kid', [])

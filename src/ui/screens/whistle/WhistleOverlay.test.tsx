@@ -10,7 +10,9 @@ vi.mock('../../effects/useReducedMotion.ts', () => ({ useReducedMotion: () => tr
 
 const catalog = ArtCatalogSchema.parse(art)
 it.each([
-  ['kinokon', 'zako', 1],
+  ['kinokon', 'zako', art.monsters.kinokon.battleScale],
+  ['yoyon', 'zako', art.monsters.yoyon.battleScale],
+  ['hamugia', 'zako', 1],
   ['ookiba', 'zako', art.monsters.ookiba.battleScale],
   ['tenshiro', 'rare', art.monsters.tenshiro.battleScale],
   ['amatsubasa', 'boss', 1.75],

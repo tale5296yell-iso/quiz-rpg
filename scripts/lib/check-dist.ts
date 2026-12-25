@@ -16,6 +16,7 @@ import {
   AREA_BACKDROPS_CACHE,
   AREA_BGM_CACHE,
   AREA_MONSTERS_CACHE,
+  AREA_ROUTES_CACHE,
   assetPathMatcher,
   deferredBackdropArea,
   isPrecacheExempt,
@@ -185,6 +186,8 @@ export type PwaInput = {
   }
   /** 章ごとに読む挿絵のファイル名（ハッシュの前）。本番の検査では必ず指定する。 */
   readonly storyPictures?: readonly string[]
+  /** はじまりの森以外のステージ地図・木札のファイル名（ハッシュの前）。 */
+  readonly areaRoutes?: readonly string[]
   /** エリア別に読む道中曲のファイル名（ハッシュの前）。 */
   readonly areaBgm?: readonly string[]
 }
@@ -333,6 +336,15 @@ export function checkPwa(input: PwaInput): DistReport {
     '物語の挿絵',
     errors,
   )
+  const deferredRoutes = checkDeferredAssets(
+    input.allFiles,
+    input.swContent,
+    cached,
+    input.areaRoutes,
+    AREA_ROUTES_CACHE,
+    'ステージ地図・木札',
+    errors,
+  )
   const deferredBgm = checkDeferredAssets(
     input.allFiles,
     input.swContent,
@@ -349,6 +361,7 @@ export function checkPwa(input: PwaInput): DistReport {
       deferredBackdropArea(f) === null &&
       !deferredMonsters.has(f) &&
       !deferredStory.has(f) &&
+      !deferredRoutes.has(f) &&
       !deferredBgm.has(f) &&
       !cached.has(f),
   )
@@ -387,6 +400,12 @@ export function checkPwa(input: PwaInput): DistReport {
     notes.push(
       `PWA：先に保存しないエリアの背景 ${deferred.length} 個、合計 ${Math.round(deferredTotal / 1000)}kB`,
     )
+    if (input.areaRoutes !== undefined) {
+      const total = [...deferredRoutes.keys()].reduce((sum, file) => sum + (bytes[file] ?? 0), 0)
+      notes.push(
+        `PWA：先に保存しないステージ地図・木札 ${deferredRoutes.size} 個、合計 ${Math.round(total / 1000)}kB`,
+      )
+    }
     if (input.areaBgm !== undefined) {
       const total = [...deferredBgm.keys()].reduce((sum, file) => sum + (bytes[file] ?? 0), 0)
       notes.push(

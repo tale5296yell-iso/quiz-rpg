@@ -1,8 +1,8 @@
 // 森のクリアの通し（M12 の D2・C1、M13 でステージ制に、M19 の D18 で仲間が戦う形に）：本番のビルド（vite preview）で、
-// 新しいプレイヤー（仲間0匹）→ 地図 → 森のステージ一覧（札に「つれていく なかま」の欄は出ない）→
+// 新しいプレイヤー（仲間0匹）→ 地図 → 森のステージ地図（手帳に「つれていく なかま」の欄は出ない）→
 // 知恵比べ（HP の代わりに「あと ○問」。なかまの帯は出ない）→ 3問正解で キノコン が なかまに なる（帯に顔が1つ）→
 // ザコ → ステージクリア →［次の ステージへ］…→ 最後のステージのボスにわざと外して負ける（キノコンが気絶）→
-// ［もう一度 ボスへ］→ キノコンの スキル（顔を押して［つかう］）を使い、正解してクリア → 地図に旗・ステージ一覧のボスに記録、を通す。
+// ［もう一度 ボスへ］→ キノコンの スキル（顔を押して［つかう］）を使い、正解してクリア → 地図に旗・ボスの手帳に記録、を通す。
 // 開発用の機能（?content=fixtures・?seed・?debug）は本番に入らないので使わない。
 // 本物の問題・絵・チャンクの分け方で通ることを確かめる（design.md 4.10・4.11、11.1 の v0.1 の完了条件の1つ目）。
 //
@@ -32,7 +32,7 @@ import {
 } from './helpers.ts'
 
 const SHOTS = 'test-results/clear'
-/** 1手ずつ進める回数の上限（5ステージのザコ・ボス・負け・再挑戦を合わせて、ふつうは 450 手ほど。M13 の D8） */
+/** 1手ずつ進める回数の上限（6ステージのザコ・ボス・負け・再挑戦を合わせて、ふつうは 450 手ほど。M13 の D8） */
 const MAX_STEPS = 1800
 /** ボスに負けるまでに外す問題の上限 */
 const MAX_BOSS_WRONG = 60
@@ -109,16 +109,17 @@ test('森のクリア（本番のビルド） 375×667', async ({ page }) => {
   await settle(page)
   await shotOnce('02-map')
 
-  // 森の入り口（いまここ）→ ステージ一覧（窓は出ない。M13）→ カードを押し、札の［スタート！］
+  // 森の入り口（いまここ）→ ステージ地図（窓は出ない。M13）→ 木札を押し、手帳の［スタート！］
   await page.locator('[data-spot="forest"]').click()
   await expect(page.locator('.stage-screen')).toBeVisible()
   await transitionDone(page)
   await settle(page)
   await shotOnce('02-stages')
-  // 光っているカード（最初は一番奥）を押すと札が開き、［スタート！］で始まる（M13 の 7.2）。
-  // 仲間0匹の札には「つれていく なかま」の欄を出さない。それでも知恵比べのステージは始められる（M19 の D9・D10）
-  await page.locator('.stage-card-selected').click()
-  await expect(page.locator('.msheet .pick')).toHaveCount(0)
+  // 光っている木札を押すと手帳が開き、［スタート！］で始まる（M13 の 7.2）。
+  // 仲間0匹の手帳には「つれていく なかま」の欄を出さない。それでも知恵比べのステージは始められる（M19 の D9・D10）
+  await page.locator('.route-marker[aria-pressed="true"]').click()
+  await expect(page.locator('.journal')).toBeVisible()
+  await expect(page.locator('.journal .pick')).toHaveCount(0)
   await page.locator('.msheet .cbtn-primary').click()
 
   let lostOnce = false
@@ -294,13 +295,13 @@ test('森のクリア（本番のビルド） 375×667', async ({ page }) => {
 
   expect(cleared, `森をクリアして地図に戻る（${MAX_STEPS} 手以内）`).toBe(true)
   expect(lostOnce, 'ボスに一度負けた').toBe(true)
-  expect(stageClears, 'ボスの前のステージを順にクリアした').toBe(4)
+  expect(stageClears, 'ボスの前のステージを順にクリアした').toBe(5)
   expect(quizSeen, '知恵比べを通った').toBe(true)
   expect(joinedSeen, 'キノコンが なかまに なった').toBe(true)
   expect(skillTries, '勝つ段のボス戦で、仲間の顔を押して スキルの窓を開いた').toBeGreaterThan(0)
 
   // クリアの後の地図：まず「次は 海辺の 洞窟！」の窓が開く →［閉じる］→
-  // 森に旗。森のステージ一覧では、ボスのカードが選ばれていて、クリアの印と記録（何問でクリア）が出る
+  // 森に旗。森のステージ地図では、ボスが選ばれて王冠が出る。手帳に最少問題数が残る
   await transitionDone(page)
   await settle(page)
   await page.waitForTimeout(LONG_GUARD_MS)
@@ -328,11 +329,15 @@ test('森のクリア（本番のビルド） 375×667', async ({ page }) => {
   await expect(page.locator('[data-spot="ruins"]')).toContainText('？？？')
   await page.locator('[data-spot="forest"]').click()
   await expect(page.locator('.stage-screen')).toBeVisible()
-  await expect(
-    page.locator('.stage-card-boss.stage-card-cleared.stage-card-selected'),
-  ).toBeVisible()
-  await expect(page.locator('.stage-card-boss .stage-card-rec').first()).toContainText(/\d/)
+  await settle(page)
+  const boss = page.locator('.route-marker.route-boss[aria-pressed="true"]')
+  await expect(boss).toBeVisible()
+  await expect(boss).toHaveAccessibleName(/クリア/)
+  await expect(boss.locator('.crown-row .crown')).toHaveCount(3)
   await shotOnce('09-stages-after')
+  await boss.click()
+  await expect(page.locator('.journal-best')).toContainText(/\d+\s*問/)
+  await shotOnce('10-journal-after')
 
   expect(errors, 'ページの例外').toEqual([])
   // 記録（合否にしない）：通しの時間と答えた問題の数（演出はタップで飛ばしている）

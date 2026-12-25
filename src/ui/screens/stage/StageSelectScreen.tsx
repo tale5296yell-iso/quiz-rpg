@@ -1,14 +1,7 @@
 // ステージ一覧の画面（M13 の D4）。地図の入り口を押すと、エリアの窓の代わりにこの画面へ切り替わる。
 // 上の帯：エリアの名前・テーマの一言（エリアの窓の中身を移した。つぎの目標は地図の下の帯にあるので、ここには出さない）。
-// 闇の森は地図の木札を押すと、目標と記録をまとめた手帳が開く。
-// 真ん中：ステージを縦に並べたカード（ユーザーの指摘で、道のように並べた丸い札から改めた。モバイルの RPG・
-//   パズルで定番の「章・ステージのカードの一覧」）。カードには、そのステージの道の絵を敷き、番号・クリアの印・
-//   記録（何問でクリア・コンボ）・次に遊ぶ所の札を入れる。最後はボスのカード（ボスの絵がのぞく。初クリアまでは影）。
-//   カードを押すと、画面の真ん中に「ステージの札」が ふわっと開く（ミッション3つ・記録・つれていく 仲間・［スタート！］。
-//   仲間の欄は M19 の D10：顔を押して3匹まで選ぶ。前回の顔ぶれが入っている）。
-//   ［✕］か札の外を押すと閉じる（ユーザーの指摘：カードの下に開く板は大きすぎた。2回目に押すのは大きなボタン）。
-//   まだの所も札は開いてミッションは見えるが、ボタンの代わりに一言。光っているカードは、最後に押したカード
-//   （最初は一番奥。このエリアに run があれば、そのステージ）。
+// エリア地図の道しるべを押して、目標・記録・仲間の手帳を開く。
+// 地図が使えないときも一覧から各面の詳細を開ける。
 // 下：［地図へ］、ぬしに勝ったら［修行］、［呼び笛］（M20 の D3。笛をもらっていて、このエリアで倒した子がいるとき。かけらの数と、吹けない理由）。
 // 判断は stageView・trainingView・whistleView（純粋関数）。
 // 背景はエリアの戦闘の背景（カードが読めるよう暗くする）。カードが入りきらないときは一覧だけをスクロールし、
@@ -34,6 +27,7 @@ import {
   monsterArtView,
 } from '../../view/artView.ts'
 import { companionsView } from '../../view/companionsView.ts'
+import { routeArt } from '../../view/routeArt.ts'
 import { stageRoute } from '../../view/stageRoute.ts'
 import {
   partyLevelNow,
@@ -88,7 +82,8 @@ export function StageSelectScreen(props: PlayProps) {
   const [confirmBlow, setConfirmBlow] = useState(false)
   const [confirmSwitch, setConfirmSwitch] = useState(false)
   const [routeFailed, setRouteFailed] = useState(false)
-  const route = area === undefined ? null : stageRoute(area, routeFailed)
+  const art = area && !routeFailed ? routeArt(area.id) : null
+  const route = area === undefined ? null : stageRoute(area, art === null)
   const listRef = useRef<HTMLOListElement>(null)
   // 開いたときに一度だけ、光っているカードが見える所まで一覧を送る（入りきるときは動かない）
   useEffect(() => {
@@ -148,7 +143,7 @@ export function StageSelectScreen(props: PlayProps) {
     else enterTraining(dispatch, save, area.id, fixedSeed, pick.party)
   }
   const sheetChip = open === null || open === 'training' ? undefined : view.stages[open]
-  const journal = route !== null && sheetChip !== undefined
+  const journal = sheetChip !== undefined && stageRoute(area, false) !== null
   const partySlots = (
     <PartySlots
       journal={journal}
@@ -184,7 +179,7 @@ export function StageSelectScreen(props: PlayProps) {
 
   const cards = view.stages.map((chip) => {
     const { art, focusY } = artOf(chip)
-    const point = route?.[chip.index]
+    const point = route?.points[chip.index]
     return (
       // 見た目は上から ボス → … → ステージ1（下から登る）。DOM の順はステージ1が先
       <li
@@ -251,8 +246,10 @@ export function StageSelectScreen(props: PlayProps) {
           </p>
         </Window>
 
-        {route !== null ? (
-          <StageRoute onError={() => setRouteFailed(true)}>{cards}</StageRoute>
+        {route !== null && art !== null ? (
+          <StageRoute art={art} aspect={route.aspect} onError={() => setRouteFailed(true)}>
+            {cards}
+          </StageRoute>
         ) : (
           <ol className="stage-list" ref={listRef}>
             {cards}

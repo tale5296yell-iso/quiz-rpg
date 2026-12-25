@@ -1,8 +1,8 @@
 // 海辺の洞窟のステージ1（M16 の D7）：開発サーバー・本番のコンテンツで、開発用パネルから森をクリア済みにし、
 // 仲間3匹を足して、経験値を足して（森のボスに着くころの Lv）から、地図の「行けるように なった！」の窓を閉じ、
-// 洞窟の入り口 → ステージ一覧 → ステージ1 を通してステージクリアまで進める。
+// 洞窟の入り口 → ステージ地図 → ステージ1 を通してステージクリアまで進める。
 // M19 から主人公は戦わず、仲間0匹では知恵比べのないステージを始められない（D9）ので、先に［なかまを たす］を押す。
-// ステージの札で つれていく 仲間を選ぶ所（M19 の D10・D18）も、ここで確かめる。
+// ステージの手帳で つれていく 仲間を選ぶ所（M19 の D10・D18）も、ここで確かめる。
 // 乱数は ?seed=1 で固める。レアは単体テストで確かめ、ここでは扱わない（出ても同じ手順で進む）。
 
 import { expect, test } from '@playwright/test'
@@ -52,7 +52,7 @@ test('海辺の洞窟のステージ1 375×667', async ({ page }) => {
   // 閉じた知らせは2回出ない（1回だけの判断は mapView.test.ts で確かめる）
   await closeSheets(page)
 
-  // 洞窟の入り口（名前が見える）→ ステージ一覧 → ステージ1（札で選ばなくても、空きのある顔ぶれに3匹とも入っている）
+  // 洞窟の入り口（名前が見える）→ ステージ地図 → ステージ1（手帳で選ばなくても、空きのある顔ぶれに3匹とも入っている）
   const cave = page.locator('[data-spot="cave"]')
   await expect(cave).toContainText('洞窟')
   await cave.click()
@@ -60,7 +60,7 @@ test('海辺の洞窟のステージ1 375×667', async ({ page }) => {
   await transitionDone(page)
   await settle(page)
   await page.screenshot({ path: 'test-results/cave/02-stages.png' })
-  await page.locator('.stage-card').first().click()
+  await page.locator('.route-marker').first().click()
   await expect(page.locator('.msheet .pp-slots-sheet .pick-on')).toHaveCount(PARTY)
   await page.locator('.msheet .cbtn-primary').click()
 
@@ -74,7 +74,7 @@ test('海辺の洞窟のステージ1 375×667', async ({ page }) => {
   expect(errors, 'ページの例外').toEqual([])
 })
 
-test('ステージの札で つれていく 仲間を選ぶ 375×667', async ({ page }) => {
+test('ステージの手帳で つれていく 仲間を選ぶ 375×667', async ({ page }) => {
   test.setTimeout(3 * 60_000)
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(e.message))
@@ -93,10 +93,10 @@ test('ステージの札で つれていく 仲間を選ぶ 375×667', async ({ 
   await expect(page.locator('.stage-screen')).toBeVisible()
   await transitionDone(page)
   await settle(page)
-  await page.locator('.stage-card').first().click()
+  await page.locator('.route-marker').first().click()
 
-  // 札の「つれていく なかま」は、選んだ3匹の枠だけ（M20 の D8）。どれを押しても、選ぶ窓が開く
-  const sheet = page.locator('.msheet')
+  // 手帳の「つれていく なかま」は、顔と見出しのどちらからも選ぶ窓が開く。
+  const sheet = page.locator('.msheet.journal')
   await expect(sheet.locator('.pp-slots-sheet .pick')).toHaveCount(3)
   await sheet.locator('.pp-slots-sheet .pick').first().click()
   const picker = page.locator('.pp-modal')
@@ -147,14 +147,14 @@ test('ステージの札で つれていく 仲間を選ぶ 375×667', async ({ 
   await expect(page.locator('.stage-screen')).toBeVisible()
   await transitionDone(page)
   await settle(page)
-  await page.locator('.stage-card').first().click()
-  await sheet.locator('.pp-slots-sheet .pick').first().click()
+  await page.locator('.route-marker').first().click()
+  await sheet.locator('.journal-party').click()
   await expect(picker).toBeVisible()
   await expect(on).toHaveCount(3)
   await expect(picks.nth(0)).toHaveAttribute('aria-pressed', 'false')
   await expect(fourth).toHaveAttribute('aria-pressed', 'true')
 
-  // 全員外して窓を閉じると、札は［スタート！］の代わりに「仲間を 選んでね」
+  // 全員外して窓を閉じると、手帳は［スタート！］の代わりに「仲間を 選んでね」
   for (const i of [1, 2, 3]) await picks.nth(i).click()
   await expect(on).toHaveCount(0)
   await back.click()

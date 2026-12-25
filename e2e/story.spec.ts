@@ -457,7 +457,7 @@ test('闇の森の手紙は一行だけ。森の出口の杖に立ち絵を重�
   }
   await waitForLine(page, 'ending')
   await expect(page.locator('.st-mon, .st-face')).toHaveCount(0)
-  await expect(page.locator('.st-text')).toContainText('てっぺんまで')
+  await expect(page.locator('.st-text')).toContainText('もうちょっとだけ')
   await atEachViewport(page, async ({ width, height }, label) => {
     const art = page.locator('[data-art="cane"] .st-page-art')
     await expect(art).toHaveCSS('object-fit', 'contain')

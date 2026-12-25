@@ -7,6 +7,12 @@ import { artNameFromPath } from './art.ts'
 import { genreFromFileName, type Issue, parseContent, type RawContent } from './parseContent.ts'
 import type { Content } from './schema.ts'
 
+// 道しるべの背景には同じ名前の紋章を使う。地図と木札も URL のみをここで集める。
+export const ROUTE_URLS = import.meta.glob<string>(
+  ['../assets/routes/*.webp', '../assets/darkforest-{route,sign}.webp'],
+  { eager: true, query: '?no-inline', import: 'default' },
+)
+
 const questionModules = import.meta.glob<unknown>('./questions/*.json', { import: 'default' })
 
 /**

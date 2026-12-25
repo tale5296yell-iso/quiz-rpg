@@ -24,24 +24,33 @@
   --ray: rgb(255 120 80 / 0.5);
 }
 
-/* 舞台：縦長。広い画面では真ん中に */
+/* 帯・モンスター・せりふ・窓の4段を先に確保し、影絵から結果まで大きさと足元をそろえる。 */
 .wh-stage {
   position: relative;
-  display: block;
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: 100%;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  justify-items: center;
+  row-gap: 6px;
   width: 100%;
   max-width: 520px;
   height: 100%;
   margin: 0;
-  padding: 0;
+  padding: max(10px, env(safe-area-inset-top)) 0 max(10px, env(safe-area-inset-bottom));
   overflow: hidden;
   border: 0;
   background: #000;
-  cursor: pointer;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
-div.wh-stage {
-  cursor: default;
+.wh-skip {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
 }
 
 /* 道の絵：吹いた後、奥へ近づく */
@@ -117,7 +126,8 @@ div.wh-stage {
 /* 光の筋（目が開いてから） */
 .wh-rays {
   position: absolute;
-  top: 50%;
+  grid-row: 2 / 3;
+  top: calc(100% - var(--wh-height) / 2);
   left: 50%;
   width: 170%;
   aspect-ratio: 1;
@@ -139,22 +149,32 @@ div.wh-stage {
   }
 }
 
-/* 来る子 */
+/* 戦闘での大きさを基準に、ぬしは幅87.5%、オオキバは79.5%、キノコンは50%。
+   表示する絵の実際の高さを光の中心にも使う。目を開いた瞬間の1.06倍も帯と台詞の間に収める。 */
+.wh-mon,
+.wh-rays {
+  --wh-height: min(
+    92%,
+    min(30dvh, 222px) *
+    var(--wh-scale),
+    50cqw *
+    var(--wh-scale) /
+    var(--wh-aspect)
+  );
+}
 .wh-mon {
-  position: absolute;
-  bottom: 35%;
-  left: 50%;
-  /* 結果の場面（下の「結果のモンスターの大きさ」）と同じ大きさ・足元にそろえる。結果に変わるときに縮んで見えないように */
-  width: 42%;
-  height: min(29%, 204px);
-  transform: translateX(-50%);
+  grid-row: 2;
+  align-self: end;
+  position: relative;
+  min-height: 0;
+  width: calc(50% * var(--wh-scale));
+  height: var(--wh-height);
   transform-origin: 50% 100%;
   opacity: 0;
   pointer-events: none;
 }
-.wh-k-boss .wh-mon {
-  width: 59%;
-  height: min(32%, 288px);
+.wh-mon .monster-art-frame {
+  --art-scale: 1;
 }
 .wh-mon-art {
   width: 100%;
@@ -182,61 +202,61 @@ div.wh-stage {
 @keyframes wh-approach {
   0% {
     opacity: 0.2;
-    transform: translateX(-50%) translateY(-60%) scale(0.07);
+    transform: translateY(-60%) scale(0.07);
   }
   10% {
-    transform: translateX(-50%) translateY(-62%) scale(0.09);
+    transform: translateY(-62%) scale(0.09);
   }
   20% {
     opacity: 0.8;
-    transform: translateX(-50%) translateY(-46%) scale(0.13);
+    transform: translateY(-46%) scale(0.13);
   }
   30% {
-    transform: translateX(-50%) translateY(-46%) scale(0.2);
+    transform: translateY(-46%) scale(0.2);
   }
   40% {
-    transform: translateX(-50%) translateY(-32%) scale(0.27);
+    transform: translateY(-32%) scale(0.27);
   }
   50% {
-    transform: translateX(-50%) translateY(-31%) scale(0.37);
+    transform: translateY(-31%) scale(0.37);
   }
   60% {
     opacity: 1;
-    transform: translateX(-50%) translateY(-18%) scale(0.48);
+    transform: translateY(-18%) scale(0.48);
   }
   70% {
-    transform: translateX(-50%) translateY(-16%) scale(0.6);
+    transform: translateY(-16%) scale(0.6);
   }
   80% {
-    transform: translateX(-50%) translateY(-6%) scale(0.72);
+    transform: translateY(-6%) scale(0.72);
   }
   90% {
-    transform: translateX(-50%) translateY(-4%) scale(0.86);
+    transform: translateY(-4%) scale(0.86);
   }
   100% {
     opacity: 1;
-    transform: translateX(-50%) translateY(0) scale(1);
+    transform: translateY(0) scale(1);
   }
 }
 @keyframes wh-approach-boss {
   0% {
     opacity: 0.2;
-    transform: translateX(-50%) translateY(-44%) scale(0.07);
+    transform: translateY(-44%) scale(0.07);
   }
   33% {
     opacity: 1;
-    transform: translateX(-50%) translateY(-29%) scale(0.18);
+    transform: translateY(-29%) scale(0.18);
   }
   66% {
-    transform: translateX(-50%) translateY(-15%) scale(0.5);
+    transform: translateY(-15%) scale(0.5);
   }
   100% {
     opacity: 1;
-    transform: translateX(-50%) translateY(0) scale(1);
+    transform: translateY(0) scale(1);
   }
 }
 /* 光って、目を閉じた絵 → ぱちっと目が開く */
-.wh-p-closed .wh-mon .monster-art-pic img.monster-art-blink {
+.wh-p-closed .wh-mon .monster-art-pic .monster-art-blink {
   opacity: 1;
 }
 .wh-p-open .wh-mon {
@@ -244,7 +264,7 @@ div.wh-stage {
 }
 @keyframes wh-pop {
   50% {
-    transform: translateX(-50%) scale(1.06);
+    transform: scale(1.06);
   }
 }
 
@@ -339,12 +359,9 @@ div.wh-stage {
 
 /* 帯：めずらしい モンスター！・ぬしが 来た！！ */
 .wh-banner {
-  position: absolute;
-  top: 7%;
-  /* 中央寄せは余白で。translate で寄せて結果の段で取り消すと、公開用に縮めるときに取り消しだけが消え、
-     帯が左に見切れる（開発の画面では出ない。いその指摘 2026-12-12） */
-  left: 0;
-  right: 0;
+  position: relative;
+  grid-row: 1;
+  margin-top: 2px;
   width: max-content;
   max-width: 100%;
   margin-inline: auto;
@@ -374,7 +391,7 @@ div.wh-stage {
 
 .wh-hint {
   position: absolute;
-  top: 10px;
+  bottom: max(10px, env(safe-area-inset-bottom));
   right: 10px;
   padding: 3px 10px;
   border-radius: 999px;
@@ -522,38 +539,13 @@ div.wh-stage {
   pointer-events: none;
 }
 
-/* ── 結果の場面：上から 帯・モンスター・せりふ・窓 の4段。
-   モンスターは残りの高さの中で吹き出しの上に立ち、窓とは重ならない（大きさは下の「結果のモンスターの大きさ」。いその指摘・UI レビュー 2026-12-12） ── */
-.wh-p-result div.wh-stage {
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto auto;
-  justify-items: center;
-  row-gap: 6px;
-  padding: max(10px, env(safe-area-inset-top)) 0 max(10px, env(safe-area-inset-bottom));
+.wh-overlay:not(.wh-p-open, .wh-p-result) .wh-banner,
+.wh-overlay:not(.wh-p-result) :is(.wh-card, .wh-say) {
+  visibility: hidden;
+  animation: none;
 }
-.wh-p-result .wh-banner {
-  grid-row: 1;
-  position: relative;
-  top: auto;
-  left: auto;
-  right: auto;
-  margin-top: 2px;
-}
-.wh-p-result .wh-mon,
-.wh-k-boss.wh-p-result .wh-mon {
-  grid-row: 2;
-  align-self: end;
-  position: relative;
-  left: auto;
-  bottom: auto;
-  min-height: 0;
-  transform: none;
-  animation: wh-settle 0.35s ease-out;
-}
-@keyframes wh-settle {
-  from {
-    transform: translateY(6%) scale(1.04);
-  }
+.wh-overlay:not(.wh-p-result) .wh-card * {
+  animation: none;
 }
 
 /* せりふの吹き出し（明るい地なので影なし） */
@@ -674,10 +666,10 @@ div.wh-stage {
 
 /* 小さい画面：余白と見出しを詰める（字は14px以上、ボタンは56pxのまま） */
 @media (max-height: 640px) {
-  .wh-p-result div.wh-stage {
+  .wh-stage {
     row-gap: 4px;
   }
-  .wh-p-result .wh-banner {
+  .wh-banner {
     padding: 2px 16px;
     font-size: 18px;
   }
@@ -685,8 +677,20 @@ div.wh-stage {
     font-size: 18px;
   }
   .wh-card {
-    gap: 6px;
-    padding: 10px 12px 12px;
+    gap: 4px;
+    padding: 8px 10px 10px;
+  }
+  .wh-result-lines {
+    gap: 4px;
+  }
+  .wh-chip {
+    padding: 0 6px;
+  }
+  .wh-say,
+  .wh-chip,
+  .wh-result-guide {
+    font-size: 14px;
+    line-height: 1.85;
   }
 }
 
@@ -696,25 +700,6 @@ div.wh-stage {
 .wh-reduced .wh-say {
   animation: none !important;
 }
-/* 結果のモンスターの大きさ（いその決定 2026-12-13、写真で ふつうの子・レア 68%、ぬし 80%）。
-   後ろの光の筋は、モンスターの段を基準に置き、中心を体の真ん中（足元から高さの半分）に合わせる */
-.wh-p-result .wh-mon {
-  width: 42%;
-  height: min(60%, 29dvh, 204px);
-}
-.wh-k-boss.wh-p-result .wh-mon {
-  width: 59%;
-  height: min(80%, 32dvh, 288px);
-}
-.wh-p-result .wh-rays {
-  /* 終わりの線まで書く（書かないと、絶対配置の基準が画面の下まで伸びる） */
-  grid-row: 2 / 3;
-  top: calc(100% - min(30%, 14.5dvh, 102px));
-}
-.wh-k-boss.wh-p-result .wh-rays {
-  top: calc(100% - min(40%, 16dvh, 144px));
-}
-
 /* ステージクリアの「笛で 呼べるよ」（いその指摘「全く目に入らない」2026-12-12）：
    ［ステージ一覧へ］に笛の絵を付け、すぐ下に明るい吹き出し（しっぽは上のボタンを指す）。吹き出しはゆっくり上下に動く */
 .stc-to-list-whistle {
@@ -864,6 +849,21 @@ div.wh-stage {
   grid-template-columns: 1fr 1fr;
   gap: 10px;
   width: 100%;
+}
+
+/* 小さな画面でも、最低 Lv と吹く／やめるを一緒に見せる。 */
+@media (max-height: 680px) {
+  .wh-confirm .wh-confirm-win {
+    gap: 6px;
+  }
+  .wh-confirm .wh-gift-icon .ws {
+    width: 84px;
+    margin: 0;
+  }
+  .wh-confirm-face {
+    width: 34px;
+    height: 34px;
+  }
 }
 
 /* 吹き出しと見出しが2行になるとき、最後の一言だけが2行目に残らないようにする */

@@ -6,6 +6,7 @@ import { battleOf, enter, fresh, runOf } from '../../../../tests/fixtures/play.t
 import type { Save } from '../../../data/saveSchema.ts'
 import type { Cue, CueKind } from '../../effects/timeline.ts'
 import { BOSS_BGM_DELAY_MS, bgmOf } from './select.ts'
+import { AREA_TRACKS } from './tracks.ts'
 
 const ctx = fixtureContext('full')
 
@@ -56,6 +57,15 @@ describe('bgmOf', () => {
     expect(bgmOf('stages', zako, null, null)).toEqual({ id: 'map', delayMs: 0 })
   })
 
+  it.each(Object.keys(AREA_TRACKS))('%s は一覧と道中、クリア後に専用曲、戦闘は共通曲', (areaId) => {
+    const save = { ...zako, run: { ...runOf(zako), areaId } }
+    expect(bgmOf('stages', save, null, areaId)?.id).toBe(areaId)
+    expect(bgmOf('battle', save, cue('walk'))?.id).toBe(areaId)
+    expect(bgmOf('battle', save, cue('encounter'))?.id).toBe('battle')
+    expect(bgmOf('battle', save, cue('bossAppear'))?.id).toBe('boss')
+    expect(bgmOf('stageClear', save, null)?.after).toBe(areaId)
+  })
+
   it('ステージクリアは、短いクリアの曲を1回鳴らしてから、そのエリアの曲（戦闘の曲を引きずらない）', () => {
     expect(bgmOf('stageClear', zako, null)).toEqual({
       id: 'stageClear',
@@ -64,10 +74,14 @@ describe('bgmOf', () => {
     })
   })
 
-  it('地図・ステータス・図鑑は map', () => {
-    for (const screen of ['map', 'afterClear', 'status', 'zukan'] as const) {
+  it('地図・クリア後・ステータス・仲間・図鑑は同じ地図曲', () => {
+    for (const screen of ['map', 'afterClear', 'status', 'companions', 'zukan'] as const) {
       expect(bgmOf(screen, zako, null)).toEqual({ id: 'map', delayMs: 0 })
     }
+  })
+
+  it('エリアの曲がない場合はクリアの短い曲の後に地図曲を流す', () => {
+    expect(bgmOf('stageClear', null, null)?.after).toBe('map')
   })
 
   it('道中（歩く間・道中の再開の画面）はエリアの曲', () => {

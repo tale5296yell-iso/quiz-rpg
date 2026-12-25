@@ -7,6 +7,7 @@ import type { DisplayMode } from '../../game/types.ts'
 import { say } from '../../text/entry.ts'
 import { COMMON, IMPORT } from '../../text/screens.ts'
 import { formatSavedAt } from '../device/download.ts'
+import { useDialogBack } from '../effects/useDeviceBack.ts'
 import type { AppAction, AppState, ImportError } from '../state/appState.ts'
 import { importConfirmView } from '../state/storageView.ts'
 import { CmdButton } from './CmdButton.tsx'
@@ -43,6 +44,7 @@ export function ImportDialog({
   readonly balance: Balance
 }) {
   const prompt = state.importState
+  useDialogBack(prompt === null ? null : () => dispatch({ type: 'importDismiss' }))
   if (prompt === null) return null
   const close = guard(() => dispatch({ type: 'importDismiss' }))
 

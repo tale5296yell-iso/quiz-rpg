@@ -1,7 +1,7 @@
 // 冒険の画面の計測（M10 の D8・C5）。
 // fixtures（地図と道の絵がない）で、タイトル → 作成 → 地図（並べた形）→ エリアの窓 → ステータス → 図鑑 →［行く！］→
 // 歩く・出会う → 戦闘（1体目は知恵比べ。M19 の D9）→ 道中の再開（開発用の「ボスの まえへ」。仲間はまだ0匹なので、
-// 再開の窓に仲間の HP の行は出ない）→ エリアを出る → 図鑑の詳細 を通し、
+// 再開の窓に仲間の HP の行は出ない）→ ステージをやめる → 図鑑の詳細 を通し、
 // スクロールなし・押せるもの 56px 以上を測る。上の帯とメッセージの窓の実際の高さが、TS の定数以下であることも測る。
 // 本番のコンテンツ（絵と座標あり）では、地図の画面で、入り口16・開いたときの見え方・ドラッグ・［いまここへ］・焦点での寄せ・タップを確かめる（M14 の D9）。
 
@@ -104,7 +104,7 @@ test('冒険の画面（3つの画面の大きさで測る）', async ({ page })
   await settle(page)
   const goAt = Date.now()
   // 光っているカード（最初は一番奥）を押すと札が開き、［スタート！］で始まる（M13 の 7.2）
-  await page.locator('.stage-card-selected').click()
+  await page.locator('[data-stage][aria-pressed="true"]').click()
   await page.locator('.msheet .cbtn-primary').click()
   await expect(page.locator('.field-walk')).toBeVisible()
   await transitionDone(page)
@@ -141,10 +141,10 @@ test('冒険の画面（3つの画面の大きさで測る）', async ({ page })
   await settle(page)
   await expectLayoutEverywhere(page, '道中の再開')
 
-  // 設定 → エリアを出る → 地図 → 図鑑の詳細（1体目に出会った）
+  // 設定 → ステージをやめる → 地図 → 図鑑の詳細（1体目に出会った）
   await page.locator('.field-cmds .cbtn').first().click()
   await settle(page)
-  await page.getByRole('button', { name: /エリアを/ }).click()
+  await page.locator('.menu-action-exit').click()
   await settle(page)
   await page.locator('.qmodal-top .cbtn').last().click()
   await expect(page.locator('.map-screen')).toBeVisible()
@@ -155,6 +155,55 @@ test('冒険の画面（3つの画面の大きさで測る）', async ({ page })
   await expect(page.locator('.zk-detail')).toBeVisible()
   await settle(page)
   await expectLayoutEverywhere(page, '図鑑の詳細')
+})
+
+test('戦闘の設定から地図に戻り、別のステージを始める前に確認する', async ({ page }) => {
+  await page.setViewportSize(VIEWPORTS[0])
+  await page.goto('/?debug&route=forest&seed=1')
+  await page.getByRole('button', { name: /^2\s/ }).click()
+  await expect(page.locator('.stage-screen')).toBeVisible()
+  await settle(page)
+  const start = page.locator('.journal .cbtn-primary')
+  const second = page.locator('.route-marker[data-stage="1"]')
+  const badge = second.locator('.route-badge')
+  const confirm = page.getByRole('dialog', { name: 'ステージを 変える？' })
+  await expect(second).toHaveAttribute('aria-pressed', 'true')
+  await expect(badge).toHaveText('次は ここ')
+  await second.click()
+  await start.click()
+
+  async function tryFirstStage() {
+    await expect(page.locator('.gbtn').first()).toBeEnabled({ timeout: 15_000 })
+    await settle(page)
+    await page.locator('.scene-gear').click()
+    await settle(page)
+    await page.locator('.menu-action-normal').click()
+    await expect(page.locator('.map-screen')).toBeVisible()
+    await settle(page)
+    await page.locator('[data-spot="forest"]').click()
+    await expect(page.locator('.stage-screen')).toBeVisible()
+    await settle(page)
+    await expect(second).toHaveAttribute('aria-pressed', 'true')
+    await expect(badge).toHaveText('続き')
+    await page.locator('.route-marker[data-stage="0"]').click()
+    await expect(start).toContainText('スタート')
+    await start.click()
+    await expect(confirm).toContainText('はじまりの森 ステージ 2')
+    await expect(confirm).toContainText('木もれ日の小道')
+    await settle(page)
+  }
+
+  await tryFirstStage()
+  await confirm.getByRole('button', { name: '戻る' }).click()
+  await page.locator('.msheet-x').click()
+  await expect(badge).toHaveText('続き')
+  await second.click()
+  await expect(start).toContainText('続きから')
+  await start.click()
+
+  await tryFirstStage()
+  await confirm.getByRole('button', { name: '変えて 始める' }).click()
+  await expect(page.locator('.fw-stage-card-no')).toHaveText('ステージ 1')
 })
 
 /** 入り口の画面の上の位置（px）。上の端は見えている紋章の上（ボタンは紋章の上に透明な押せる余白を持つ。M14 の D16） */

@@ -5,6 +5,63 @@ import type { Cue } from '../effects/timeline.ts'
 import type { MonsterPose } from './artView.ts'
 import type { BattleView } from './battleView.ts'
 
+// 翼の有無ではなく、戦闘の絵で宙に浮いている子と水中を泳ぐ子。立っている鳥は含めない。
+const FLOATING = new Set([
+  'bunbun',
+  'yotsuban',
+  'fugutto',
+  'kasakurage',
+  'yorupata',
+  'chouchin',
+  'momonja',
+  'hanadori',
+  'akarisabi',
+  'kingyon',
+  'hoshimonga',
+  'tsukikujira',
+  'nagarerisu',
+  'houkin',
+  'hibayabusa',
+  'honoodori',
+  'otoshigon',
+  'yuragon',
+  'eimon',
+  'kaigaraika',
+  'mobakajiki',
+  'kabutozame',
+  'ryugu',
+  'shachigane',
+  'hikariruka',
+  'soratsubame',
+  'tsubasaneko',
+  'gorotachi',
+  'kinwashi',
+  'kumoryu',
+  'tenshiro',
+  'hikarimonga',
+])
+
+// 同じエリアでも道の中央は砂、石段、桟橋などが混在する。水辺や海底でも足もとに水面はない。
+const LOOSE_GROUND: Readonly<Record<string, 'dust' | 'snow'>> = {
+  'forest-field-1': 'dust',
+  'forest-field-sun': 'dust',
+  'forest-field-3': 'dust',
+  'cave-field-1': 'dust',
+  'cave-field-6': 'dust',
+  'ruins-field-1': 'dust',
+  'ruins-field-2': 'dust',
+  'ruins-field-5': 'dust',
+  'fruit-field-1': 'dust',
+  'snow-field-1': 'snow',
+  'snow-field-5': 'snow',
+  'ice-field-1': 'snow',
+}
+
+export function enemyFooting(baseId: string, backdrop: string | undefined) {
+  if (FLOATING.has(baseId)) return 'floating'
+  return backdrop ? (LOOSE_GROUND[backdrop] ?? 'ground') : 'ground'
+}
+
 export type EnemyLook = {
   readonly pose: MonsterPose
   /** 待機の動きを止める */

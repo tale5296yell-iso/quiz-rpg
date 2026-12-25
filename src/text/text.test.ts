@@ -209,6 +209,7 @@ describe('進化した スキルの名前（M20 の K9）', () => {
       'persistDouble',
       'resetAllies',
       'resetSpells',
+      'shadowHide',
     ])
     expect(companionSkillName('double', false)).toBe(COMPANION_SKILL_TEXT.double.name)
     expect(companionSkillName('double', true)).toBe(COMPANION_SKILL_TEXT.double.evolvedName)

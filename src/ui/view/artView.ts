@@ -8,6 +8,14 @@ import { areaMonsterIds, areaRareIds, areaTrainingIds, stageAt } from '../../gam
 
 export type ArtUrls = Readonly<Record<string, string>>
 
+/** 会話など、普段と姿勢の違う立ち絵。目や腕の位置も別になる。 */
+export type MonsterPortrait = {
+  readonly url: string
+  readonly aspect: number
+  /** 同寸で、まぶた以外は透明。読み込めない間も立ち絵は見せる。 */
+  readonly blink?: string
+}
+
 /** 敵の構え（M9 の D5）：待機・登場・被弾・攻撃（前に出る）・倒れる */
 export type MonsterPose = 'idle' | 'appear' | 'hit' | 'lunge' | 'down'
 
@@ -37,7 +45,10 @@ export type MonsterArtView =
        */
       readonly still: string
       readonly arms: readonly ArmView[]
-      readonly blink: { readonly url: string; readonly eyes: NonNullable<ArtSet['eyes']> } | null
+      readonly blink: {
+        readonly url: string
+        readonly eyes: NonNullable<ArtSet['eyes']> | null
+      } | null
       /** やられた顔（ボス。なければ・読めなければ null。M9 の D5） */
       readonly defeated: string | null
       /** この絵で読む URL の全部（やられた顔を含む） */
@@ -51,11 +62,32 @@ export function monsterArtView(
   urls: ArtUrls,
   failed: readonly string[],
   placement: 'battle' | 'normal' = 'normal',
+  portrait?: MonsterPortrait,
 ): MonsterArtView {
   const emoji: MonsterArtView = { kind: 'emoji', emoji: art.emoji }
   if (art.image === undefined) return emoji
   const set = catalog.monsters[art.image]
   if (set === undefined) return emoji
+  // 会話の姿だけで一組。戦闘の差分は重ねず、読めなければ普段の一組を使う。
+  if (placement === 'normal' && portrait !== undefined && !failed.includes(portrait.url)) {
+    const blink =
+      portrait.blink !== undefined && !failed.includes(portrait.blink)
+        ? { url: portrait.blink, eyes: null }
+        : null
+    return {
+      kind: 'image',
+      aspect: portrait.aspect,
+      scale: set.scale ?? 1,
+      calm: true,
+      base: portrait.url,
+      full: null,
+      still: portrait.url,
+      arms: [],
+      blink,
+      defeated: null,
+      urls: blink === null ? [portrait.url] : [portrait.url, blink.url],
+    }
+  }
   const files = artSetFiles(art.image, set)
   const url = (name: string | null): string | null => {
     if (name === null) return null
@@ -223,9 +255,72 @@ export type MonsterFaceView =
 /** 目がこれより下にある絵は「顔が下にある」（エイゴン）。下を切って大きく見せる所では、全身を入れる */
 const LOW_FACE_Y = 0.5
 
+// まぶたを重ねる方式に移した絵の顔枠。全身の閉じ目画像の有無とは独立して決める。
+const FACE_REGIONS: Readonly<Partial<Record<string, NonNullable<ArtSet['eyes']>>>> = {
+  tsukikujira: {
+    x: 0.733,
+    y: 0.33,
+    rx: 0.064,
+    ry: 0.05,
+  },
+  mahorou: {
+    x: 0.324,
+    y: 0.28,
+    rx: 0.139,
+    ry: 0.094,
+  },
+  fudeimori: {
+    x: 0.219,
+    y: 0.412,
+    rx: 0.118,
+    ry: 0.07,
+  },
+  shokan: {
+    x: 0.416,
+    y: 0.134,
+    rx: 0.052,
+    ry: 0.021,
+  },
+  akarisabi: {
+    x: 0.681,
+    y: 0.508,
+    rx: 0.113,
+    ry: 0.073,
+  },
+  chinana: {
+    x: 0.7669,
+    y: 0.1236,
+    rx: 0.3078,
+    ry: 0.1343,
+  },
+  kadoban: {
+    x: 0.2658,
+    y: 0.302,
+    rx: 0.1671,
+    ry: 0.0741,
+  },
+  gouen: {
+    x: 0.51,
+    y: 0.245,
+    rx: 0.085,
+    ry: 0.04,
+  },
+  tamategame: {
+    x: 0.429,
+    y: 0.46,
+    rx: 0.101,
+    ry: 0.055,
+  },
+}
+
+function faceRegion(image: string, set: ArtSet | undefined) {
+  return set?.eyes ?? FACE_REGIONS[image]
+}
+
 /** 顔が絵の下のほうにあるか（ステージ一覧のぬしのカードと札の見出し。M20） */
 export function hasLowFace(art: MonsterArt, catalog: ArtCatalog): boolean {
-  const eyes = art.image === undefined ? undefined : catalog.monsters[art.image]?.eyes
+  const eyes =
+    art.image === undefined ? undefined : faceRegion(art.image, catalog.monsters[art.image])
   return eyes !== undefined && eyes.y > LOW_FACE_Y
 }
 
@@ -265,7 +360,7 @@ export function monsterFaceView(
   // やられた顔は、ふつうの絵と同じ構図・同じ大きさなので、目の位置もそのまま使える
   const url = face === 'defeated' ? (usable(files.defeated) ?? still) : still
   const view = { aspect: set.aspect }
-  const eyes = set.eyes
+  const eyes = faceRegion(art.image, set)
   if (eyes === undefined) {
     // 全体を収める（幅か高さの長い方を丸に合わせ、下の中央にそろえる）
     const sizePct = view.aspect >= 1 ? 100 : 100 * view.aspect

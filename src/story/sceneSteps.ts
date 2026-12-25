@@ -177,7 +177,22 @@ export function sceneSteps(scene: StoryScene): readonly SceneStep[] {
     case 'road':
       return talk(chapter.road[scene.stageIndex] ?? [])
     case 'boss':
-      if (scene.first) return talk(chapter.boss)
+      if (scene.first) {
+        if (scene.areaId !== 'skytemple') return talk(chapter.boss)
+        // 初戦の前に先に読む。手紙を閉じたら大鐘の間に戻り、最初の手紙と字を見比べる。
+        const first = STORY_CHAPTERS.forest?.letter
+        const pair = first ? [first, chapter.letter] : [chapter.letter]
+        return talk(chapter.boss, 'skyHall').flatMap((step): SceneStep[] => {
+          if (step.kind !== 'talk' || step.line.papers === undefined) return [step]
+          const show = step.line.papers === 'open' ? 'letter' : 'letters'
+          const art = 'skyHall'
+          return [
+            step,
+            ...pages([{ art, show, quiet: true, still: 900, lines: [] }], pair),
+            ...pages([{ art, still: 680, lines: [] }]),
+          ]
+        })
+      }
       return talk([(scene.cleared ? chapter.bossAgain : undefined) ?? chapter.bossShort])
     case 'won':
       // 最初のひと言と、その直後の間だけ静かにする。間にも同じ指定が渡るよう、窓に分ける前に付ける
@@ -208,7 +223,8 @@ export function sceneBgm(
   if (step?.quiet === true) return null
   if (step?.bgm !== undefined) return step.bgm
   if (scene.kind === 'boss' && scene.first) return 'meet'
-  if (scene.kind === 'won') return 'bond'
+  // 章末は地図の上で再生する。手紙の前後で背後の地図の曲に戻さない。
+  if (scene.kind === 'won' || scene.kind === 'ending') return 'bond'
   return scene.kind === 'road' ? AREA_TRACKS[scene.areaId] : undefined
 }
 
@@ -230,6 +246,10 @@ const FLOOR_ARTS: ReadonlySet<StoryArt> = new Set([
   'seatempleBeach',
   'toylandWorkshop',
   'toylandMorning',
+  'skyHall',
+  'skyMorning',
+  'iceHall',
+  'forestHall',
 ])
 /** 立ち絵を出せる背景か（道・ぬしの部屋、床のある1枚絵） */
 const hasFloor = (art: StoryArt | null): boolean => art === null || FLOOR_ARTS.has(art)

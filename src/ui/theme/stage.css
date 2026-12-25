@@ -1,6 +1,14 @@
 /* ---------- ステージ一覧（M13 の D4） ----------
    上の帯（エリアの窓の中身）→ ステージのカード（余った高さを全部もらう）→ ［地図へ］［行く！］。
    375×550 でスクロールしない。タップできる札は縦56px以上 */
+/* 地図の木札と、地図が読めないときの一覧で同じ番号を使う。 */
+@font-face {
+  font-family: "Patua One";
+  src: url("./patua-one-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0030-0039;
+}
 .stage-screen {
   position: relative;
   overflow: hidden;
@@ -71,6 +79,30 @@
   --st-shade: 21 15 14;
   --st-num: #d67b42;
   --st-sub: #ffe3c8;
+}
+.stage-screen.st-skytemple {
+  --st-card: #234464;
+  --st-shade: 24 43 66;
+  --st-num: #ab681c;
+  --st-sub: #fff1ce;
+}
+.stage-screen.st-ice {
+  --st-card: #193059;
+  --st-shade: 9 21 56;
+  --st-num: #386198;
+  --st-sub: #d3f5ff;
+}
+.stage-screen.st-castle {
+  --st-card: #491c32;
+  --st-shade: 44 15 35;
+  --st-num: #9b3d33;
+  --st-sub: #ffe5a6;
+}
+.stage-screen.st-darkforest {
+  --st-card: #18372f;
+  --st-shade: 10 29 33;
+  --st-num: #2d6255;
+  --st-sub: #fff2bd;
 }
 .stage-screen.st-toyland {
   --st-card: #4a2417;
@@ -147,6 +179,9 @@
 .stage-head.sheetm.win.at-volcano.sheetm-has-art {
   /* 上中央の炎（y 70）を避け、下の岩（端から x 163）の内側に一言を置く */
   padding: calc(6cqw + 4px) 14cqw calc(3cqw + 4px);
+}
+.stage-head.sheetm.win:is(.at-skytemple, .at-ice, .at-darkforest, .at-castle).sheetm-has-art {
+  padding: calc(7cqw + 4px) 16cqw calc(4cqw + 4px);
 }
 .stage-head.sheetm.win.at-toyland.sheetm-has-art {
   padding: calc(6cqw + 4px) 16cqw calc(4cqw + 4px);
@@ -347,6 +382,11 @@
   font-size: 22px;
   line-height: 1;
   text-shadow: 0 2px 0 var(--q-ink);
+}
+.stage-card-num:not(.tr-num) > b:not(.stage-card-bossmark),
+.route-number {
+  font-family: "Patua One", Georgia, serif;
+  font-weight: 400;
 }
 .stage-card-num svg {
   width: 24px;
@@ -2083,5 +2123,709 @@
   .stage-screen .msheet .mission-list-sheet > li {
     padding: 4px 0;
     min-height: 34px;
+  }
+}
+
+/* エリア地図。絵と印は一緒に動かし、エリア名と地図に戻るボタンは画面に残す。 */
+.stage-screen .stage-body-route {
+  gap: 0;
+  padding: env(safe-area-inset-top) 0 0;
+  background: #061919;
+}
+.stage-screen .stage-body-route .stage-head.sheetm.win {
+  gap: 0;
+  padding: 22px 8px 12px;
+  min-height: 0;
+  border-image-slice: 0;
+  border-image-width: 0;
+  --at-title: #ffeabc;
+  text-shadow: 0 2px 2px #000;
+  z-index: 1;
+  box-shadow: 0 6px 14px #030e1c99;
+}
+/* 果物の島のオレンジが最も下まで出る。読みがあるときだけ上に余白を取る。 */
+.stage-screen .stage-body-route .stage-head.sheetm.win:has(.sheetm-title ruby) {
+  padding-top: 29px;
+}
+/* 地図の見出しだけは、両端と中央の紋章を同じ縮尺にする。原画は幅1200。
+   左右の半分ずつ、端から390〜440の飾りのない帯だけで横幅を吸収する。
+   中央から先の半枚（600 × 0.2 = 120px）は重ねて配置し、中央で1px重ねて端数の隙間を防ぐ。 */
+.stage-body-route .stage-head.sheetm-has-art::before,
+.stage-body-route .stage-head.sheetm-has-art::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(50% - 120px) 0 0;
+  border-image-source: inherit;
+  border-image-slice: 190 760 170 390 fill;
+  border-image-width: 38px 152px 34px 78px;
+  clip-path: inset(0 119px 0 0);
+}
+.stage-body-route .stage-head.sheetm-has-art::after {
+  inset: 0 0 0 calc(50% - 120px);
+  border-image-slice: 190 390 170 760 fill;
+  border-image-width: 38px 78px 34px 152px;
+  clip-path: inset(0 0 0 120px);
+}
+.stage-body-route .sheetm-title {
+  font-size: 21px;
+  letter-spacing: 0.08em;
+  line-height: 1.55;
+}
+.stage-body-route .sheetm-title::before,
+.stage-body-route .sheetm-title::after {
+  content: "";
+  width: 42px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #cc9852);
+}
+.stage-body-route .sheetm-title::after {
+  transform: scaleX(-1);
+}
+.stage-body-route .sheetm-hint {
+  color: #e2efd8;
+}
+.stage-screen .stage-body-route .stage-btns {
+  padding: 8px 9px max(10px, env(safe-area-inset-bottom));
+  border-top: 2px solid #ac8647;
+  background: linear-gradient(#0e302e, #061719);
+  box-shadow: 0 -6px 14px #030e1caa;
+  z-index: 1;
+  --blue: linear-gradient(#295953, #173c37 52%, #0b2323) padding-box, var(--edge) border-box;
+}
+.stage-body-route .stage-btns .cbtn-dim {
+  opacity: 0.74;
+}
+.stage-body-route .stage-btns .cbtn:not(.stage-whistle)::before {
+  background: none;
+}
+.route-back {
+  width: 13px;
+  height: 13px;
+  margin-right: 2px;
+  transform: rotate(45deg);
+  border: solid #ffdc92;
+  border-width: 0 0 3px 3px;
+}
+.stage-route {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  user-select: none;
+  cursor: grab;
+}
+.stage-route:active {
+  cursor: grabbing;
+}
+/* 長い滝の途中で同じ絵の上下を重ねる。道や扉の縦横比は変えない。 */
+.stage-route-art {
+  position: relative;
+  background: #021125;
+}
+.stage-route-art > img:not([hidden]) {
+  display: block;
+  filter: saturate(0.84) contrast(0.94);
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+.st-darkforest .stage-route-art::before,
+.stage-route-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.st-darkforest .stage-route-art::before {
+  z-index: 1;
+  background: var(--route-art) center bottom / cover no-repeat;
+  -webkit-mask-image: linear-gradient(transparent 28%, #000 36%);
+  mask-image: linear-gradient(transparent 28%, #000 36%);
+}
+.stage-route-art::after {
+  z-index: 1;
+  background:
+    linear-gradient(90deg, #120e2726, transparent 24% 76%, #120e2726),
+    linear-gradient(#11234026, #351f1212 48%, #121e2e2b);
+}
+/* つなぎ目は霞でなじませ、木の扉と灯籠には元絵の明かりを残す。 */
+.st-darkforest .stage-route-art::after {
+  background:
+    radial-gradient(ellipse 75% 5% at 25% 31%, #8ca3c860, transparent),
+    radial-gradient(ellipse 80% 4% at 80% 43%, #bacce72e, transparent),
+    linear-gradient(90deg, #02042055, transparent 27% 75%, #02042055),
+    linear-gradient(
+      #020a242f,
+      #070f300f 7%,
+      #06133477 14%,
+      #06172a1c 23%,
+      #040f2c6e 34%,
+      #060d285e 65%,
+      #060d2b63 72%,
+      #05112c22 78%,
+      #0d103568 84%,
+      #0b0d3044 95%,
+      #020e205c
+    );
+}
+.st-darkforest .stage-route-art::before,
+.st-darkforest .stage-route-art > img:not([hidden]),
+.st-fruit .stage-route-art > img:not([hidden]) {
+  filter: saturate(0.92);
+}
+.st-forest .stage-route-art > img:not([hidden]) {
+  filter: brightness(1.065) saturate(0.87) contrast(0.9);
+}
+.st-ruins .stage-route-art > img:not([hidden]) {
+  filter: saturate(0.84) contrast(0.9);
+}
+.st-forest .stage-route-art::after {
+  background: radial-gradient(ellipse 54% 22% at 72% 34%, #fff4ac20, transparent);
+}
+.st-ruins .stage-route-art::after {
+  background: linear-gradient(#ffdda607, #ffdda60c);
+}
+.st-fruit .stage-route-art::after {
+  background: linear-gradient(#10223117, transparent 25% 80%, #11223617);
+}
+/* 湯気と光を風景の位置に合わせる。目印はこの層より手前に置く。 */
+.st-snow .stage-route-art::after {
+  background:
+    radial-gradient(ellipse 42% 5% at 70% 34%, #fff9e857, transparent),
+    radial-gradient(ellipse 36% 6% at 28% 42%, #d6f7ff4d, transparent),
+    linear-gradient(#34254216, transparent 23% 76%, #6385bc12);
+}
+.st-observatory .stage-route-art::after {
+  background:
+    radial-gradient(ellipse 29% 7% at 75% 35%, #bcdeff47, transparent),
+    radial-gradient(ellipse 38% 11% at 88% 5%, #a1caff2c, transparent),
+    linear-gradient(90deg, #0c14302e, transparent 37% 75%, #0c14302e);
+}
+.st-seatemple .stage-route-art::after {
+  background:
+    linear-gradient(
+      113deg,
+      transparent 34%,
+      #e3ffff29 38%,
+      transparent 42%,
+      #ccfcff1f 45%,
+      transparent 47%
+    )
+    top / 100% 78% no-repeat,
+    linear-gradient(#10246120, #0077a115 42%, transparent 79%);
+}
+.st-festival .stage-route-art::after {
+  background:
+    radial-gradient(ellipse 25% 9% at 33% 46%, #ffbc5929, transparent),
+    linear-gradient(#2618442b, #49305510 41%, #ffdc8719 80%, transparent);
+}
+/* 地図と同じ座標で、地形に沿う霞と光源に留まる明かりを別々に動かす。 */
+.route-air {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 1;
+  pointer-events: none;
+}
+.route-air::before,
+.route-air::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.8;
+}
+.route-air::before {
+  background: var(--route-mist);
+}
+.route-air::after {
+  background: var(--route-light);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .route-air::before {
+    animation: route-drift 7s ease-in-out -2.5s infinite alternate;
+  }
+  .route-air::after {
+    animation: route-gleam 3.8s ease-in-out -2s infinite alternate;
+  }
+}
+@keyframes route-drift {
+  from {
+    opacity: 0.55;
+    transform: translate(-3%, 0.5%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(3%, -0.5%);
+  }
+}
+@keyframes route-gleam {
+  from {
+    opacity: 0.48;
+  }
+  to {
+    opacity: 1;
+  }
+}
+/* 木漏れ日と渓流。 */
+.st-forest .route-air {
+  --route-mist:
+    radial-gradient(ellipse 39% 5% at 42% 45%, #cefff058, transparent),
+    radial-gradient(ellipse 36% 4% at 63% 68%, #d8ffef4a, transparent);
+  --route-light:
+    radial-gradient(ellipse 18% 8% at 72% 35%, #ffffbb70, transparent),
+    radial-gradient(ellipse 30% 10% at 50% 87%, #fff5a961, transparent);
+}
+.st-cave .route-air {
+  --route-mist:
+    radial-gradient(ellipse 46% 6% at 32% 40%, #99f4ff60, transparent),
+    radial-gradient(ellipse 41% 4% at 42% 67%, #d3fff955, transparent);
+  --route-light:
+    radial-gradient(ellipse 19% 7% at 16% 27%, #ecd8ff8a, transparent),
+    radial-gradient(ellipse 34% 9% at 24% 89%, #85ffff65, transparent);
+}
+.st-ruins .route-air {
+  --route-mist:
+    radial-gradient(ellipse 54% 5% at 54% 47%, #ffebbc6b, transparent),
+    radial-gradient(ellipse 47% 4% at 38% 82%, #fff5ce66, transparent);
+  --route-light:
+    radial-gradient(ellipse 22% 10% at 54% 21%, #ffdc758a, transparent),
+    radial-gradient(ellipse 22% 6% at 24% 69%, #fffccb65, transparent);
+}
+.st-fruit .route-air {
+  --route-mist:
+    radial-gradient(ellipse 48% 5% at 51% 14%, #ffeed063, transparent),
+    radial-gradient(ellipse 25% 6% at 68% 34%, #ecffff66, transparent),
+    radial-gradient(ellipse 31% 4% at 60% 91%, #e8fff24d, transparent);
+  --route-light:
+    radial-gradient(ellipse 30% 11% at 53% 10%, #ffdf7899, transparent),
+    radial-gradient(ellipse 23% 11% at 68% 67%, #fff4ac59, transparent);
+}
+/* 温泉、提灯の映る川、蒸気管。 */
+.st-snow .route-air {
+  --route-mist:
+    radial-gradient(ellipse 26% 6% at 64% 39%, #fffaf98c, transparent),
+    radial-gradient(ellipse 41% 5% at 45% 73%, #f6fcff77, transparent);
+  --route-light:
+    radial-gradient(ellipse 21% 6% at 57% 9%, #ffd37b87, transparent),
+    radial-gradient(ellipse 24% 6% at 48% 56%, #ffcd6891, transparent);
+}
+.st-festival .route-air {
+  --route-mist:
+    radial-gradient(ellipse 28% 5% at 69% 34%, #ffcf935c, transparent),
+    radial-gradient(ellipse 39% 6% at 45% 60%, #ffddaf42, transparent);
+  --route-light:
+    radial-gradient(ellipse 14% 8% at 66% 31%, #ffb64b85, transparent),
+    radial-gradient(ellipse 22% 6% at 21% 74%, #ffbe528a, transparent),
+    radial-gradient(ellipse 22% 7% at 80% 80%, #ffbf5480, transparent);
+}
+.st-factory .route-air {
+  --route-mist:
+    radial-gradient(ellipse 24% 6% at 17% 46%, #fff9e595, transparent),
+    radial-gradient(ellipse 27% 5% at 65% 60%, #fffae280, transparent);
+  --route-light:
+    radial-gradient(ellipse 23% 12% at 52% 13%, #ffe79e69, transparent),
+    radial-gradient(ellipse 22% 7% at 50% 84%, #ffdf7955, transparent);
+}
+.st-observatory .route-air {
+  --route-mist:
+    radial-gradient(ellipse 33% 5% at 35% 25%, #b6d6ff60, transparent),
+    radial-gradient(ellipse 39% 5% at 58% 73%, #adc7ff55, transparent);
+  --route-light:
+    radial-gradient(ellipse 17% 7% at 87% 5%, #ceecff90, transparent),
+    radial-gradient(ellipse 14% 5% at 70% 36%, #d7ffff80, transparent),
+    radial-gradient(ellipse 18% 8% at 19% 78%, #ffdb636e, transparent);
+}
+.st-library .route-air {
+  --route-mist:
+    radial-gradient(ellipse 35% 4% at 58% 37%, #e0cdff57, transparent),
+    radial-gradient(ellipse 29% 5% at 40% 76%, #ffebbc59, transparent);
+  --route-light:
+    radial-gradient(ellipse 24% 11% at 77% 30%, #fff3b888, transparent),
+    radial-gradient(ellipse 27% 13% at 19% 65%, #fff2aa7a, transparent);
+}
+.st-volcano .route-air {
+  --route-mist:
+    radial-gradient(ellipse 40% 5% at 39% 28%, #fdd5a85c, transparent),
+    radial-gradient(ellipse 42% 6% at 60% 70%, #eec7a35e, transparent);
+  --route-light:
+    radial-gradient(ellipse 36% 6% at 39% 45%, #ff8a3980, transparent),
+    radial-gradient(ellipse 19% 14% at 81% 62%, #ff722866, transparent);
+}
+.st-seatemple .route-air {
+  --route-mist:
+    radial-gradient(ellipse 42% 6% at 55% 53%, #9dfff56e, transparent),
+    radial-gradient(ellipse 32% 6% at 54% 87%, #b8fff659, transparent);
+  --route-light:
+    radial-gradient(ellipse 24% 9% at 57% 13%, #ebffff87, transparent),
+    radial-gradient(ellipse 29% 9% at 66% 63%, #cffffd78, transparent);
+}
+/* 各流れの合流点、小さな滝、風車村の夕日と水面の照り返し。 */
+.st-toyland .route-air {
+  --route-mist:
+    radial-gradient(ellipse 30% 4% at 57% 45%, #fff6db69, transparent),
+    radial-gradient(ellipse 23% 5% at 66% 59%, #e2f9ff70, transparent),
+    radial-gradient(ellipse 26% 4% at 65% 57%, #edfaff60, transparent);
+  --route-light:
+    radial-gradient(ellipse 40% 14% at 18% 12%, #ffdc8e97, transparent),
+    radial-gradient(ellipse 12% 5% at 47% 66%, #ffea977e, transparent),
+    radial-gradient(ellipse 31% 9% at 70% 76%, #ffec9a53, transparent);
+}
+.st-skytemple .route-air {
+  --route-mist:
+    radial-gradient(ellipse 47% 7% at 42% 29%, #fff4e491, transparent),
+    radial-gradient(ellipse 41% 6% at 55% 67%, #f8faff99, transparent);
+  --route-light:
+    radial-gradient(ellipse 27% 8% at 45% 14%, #fffbc396, transparent),
+    radial-gradient(ellipse 30% 11% at 36% 83%, #fff8ca73, transparent);
+}
+.st-ice .route-air {
+  --route-mist:
+    radial-gradient(ellipse 43% 4% at 44% 42%, #cef6ff7e, transparent),
+    radial-gradient(ellipse 46% 5% at 50% 74%, #ddf5ff93, transparent);
+  --route-light:
+    radial-gradient(ellipse 30% 8% at 71% 7%, #84ffd568, transparent),
+    radial-gradient(ellipse 20% 8% at 19% 64%, #97efff70, transparent),
+    radial-gradient(ellipse 8% 3% at 14% 90%, #e8ffffbb, transparent),
+    radial-gradient(ellipse 9% 4% at 92% 97%, #82faffbb, transparent);
+}
+/* 空だけに光のひだを重ねる。城と手前の雪は動かさない。 */
+@media (prefers-reduced-motion: no-preference) {
+  .st-ice .stage-route-art::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+    inset: 0 0 auto 38%;
+    height: 14%;
+    background:
+      repeating-linear-gradient(102deg, #65ffca00, #d1fffc6b 4%, #79f4ff11 7%, transparent 14%),
+      radial-gradient(ellipse at 60% 32%, #49e9bfa8, transparent 65%);
+    mask-image: radial-gradient(ellipse 50% 50% at 56% 28%, black, transparent);
+    animation: route-aurora 5s ease-in-out -2s infinite alternate;
+  }
+}
+@keyframes route-aurora {
+  from {
+    opacity: 0.32;
+    transform: translate(-9%, -5%) skewX(-9deg);
+  }
+  to {
+    opacity: 0.95;
+    transform: translate(0, 7%) skewX(0);
+  }
+}
+.st-darkforest .route-air {
+  --route-mist:
+    radial-gradient(ellipse 43% 4% at 54% 38%, #c2daff65, transparent),
+    radial-gradient(ellipse 37% 5% at 40% 72%, #afccfa58, transparent);
+  --route-light:
+    radial-gradient(ellipse 17% 7% at 63% 22%, #ffb74471, transparent),
+    radial-gradient(ellipse 19% 8% at 23% 75%, #ffe67648, transparent);
+}
+.st-castle .route-air {
+  --route-mist:
+    radial-gradient(ellipse 36% 5% at 34% 35%, #e0dafa72, transparent),
+    radial-gradient(ellipse 45% 5% at 58% 72%, #d5efff70, transparent);
+  --route-light:
+    radial-gradient(ellipse 30% 8% at 67% 15%, #ffdf957a, transparent),
+    radial-gradient(ellipse 32% 10% at 20% 84%, #ffd3965e, transparent);
+}
+.stage-route-art ol {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  list-style: none;
+}
+.route-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+.route-marker {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 12px;
+  cursor: pointer;
+  scroll-margin-block: 32px;
+}
+.route-marker:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+.route-medal {
+  position: relative;
+  width: 59px;
+  height: 59px;
+  display: grid;
+  place-items: center;
+  background: var(--route-sign) center / contain no-repeat;
+  filter: drop-shadow(0 3px 2px #04020bee);
+}
+.route-number {
+  color: #ffecb9;
+  font-size: var(--number-size, 26px);
+  line-height: 22px;
+  text-shadow: 0 2px 1px #190c00;
+}
+/* 59px の札のうち、屋根の飾りと王冠にはさまれた部分の中央に数字を置く。 */
+.route-marker:where(:not(.route-boss)) .route-number {
+  position: absolute;
+  top: var(--number-center, 36px);
+  transform: translateY(-50%);
+}
+.st-cave,
+.st-snow,
+.st-seatemple,
+.st-skytemple,
+.st-ice,
+.st-castle {
+  --number-center: 37px;
+}
+.st-festival,
+.st-toyland {
+  --number-center: 37.5px;
+  --number-size: 25px;
+}
+.route-marker .crown-row {
+  position: absolute;
+  bottom: -9px;
+  gap: 0;
+  padding: 1px 3px;
+  background: linear-gradient(#341d13, #1e110c);
+  border: 1px solid #a77337;
+  border-radius: 4px 4px 10px 10px;
+  box-shadow: 0 2px 3px #030914aa;
+}
+.st-festival .route-marker:not(.route-boss) .crown-row,
+.st-toyland .route-marker:not(.route-boss) .crown-row {
+  bottom: -11px;
+}
+.route-marker .crown {
+  width: 15px;
+  height: 15px;
+  background: center / contain no-repeat url(crown-empty.svg);
+  filter: none;
+}
+.route-marker .crown-done {
+  background-image: url(crown-earned.svg);
+}
+.route-locked .route-medal {
+  width: 44px;
+  height: 44px;
+  filter: drop-shadow(0 2px 2px #010617) saturate(0.45) brightness(0.87);
+}
+.route-locked .route-medal::before {
+  content: "";
+  width: 17px;
+  height: 21px;
+  margin-top: 22%;
+  background: url(../../assets/art/backdrops/map-lock.webp) center / contain no-repeat;
+}
+.route-boss .route-medal {
+  width: 62px;
+  height: 62px;
+  background-image: var(--route-emblem);
+}
+.route-boss .route-number {
+  display: none;
+}
+.st-darkforest .route-boss .route-number {
+  display: block;
+  margin: 0 0 0 30%;
+}
+.route-boss.route-locked .route-medal::before {
+  width: 25px;
+  height: 30px;
+  margin: 16px 0 0;
+  filter: drop-shadow(0 1px 2px #150708);
+}
+.st-darkforest .route-boss.route-locked .route-medal::before {
+  width: 25px;
+  height: 30px;
+  margin: 0 0 0 32%;
+}
+.route-crest {
+  position: absolute;
+  bottom: -5px;
+  padding: 2px 10px;
+  background:
+    linear-gradient(var(--st-card), rgb(var(--st-shade))) padding-box,
+    var(--coin) border-box;
+  border: 1px solid transparent;
+  border-radius: 10px 3px;
+  color: #fff1c8;
+  font: 900 14px / 1 var(--font-sans);
+  white-space: nowrap;
+  text-shadow:
+    0 1px 2px #110018,
+    1px 0 3px #110018,
+    -1px 0 3px #110018;
+}
+.route-boss:has(.crown-row) .route-crest {
+  bottom: auto;
+  top: -8px;
+}
+.route-marker[aria-pressed="true"] .route-medal {
+  filter: drop-shadow(0 2px 2px #160c00) drop-shadow(0 0 4px #ffd268ab);
+}
+.route-marker.route-lit .route-medal {
+  filter: drop-shadow(0 2px 2px #261302) drop-shadow(0 0 5px #ffd353);
+}
+.route-lit:not(.route-boss) .route-number {
+  width: 66%;
+  height: 50%;
+  line-height: 29px;
+  border-radius: 45% 45% 1px 1px;
+  box-shadow:
+    0 0 6px #ffad22,
+    inset 0 0 6px #ffb21a;
+  color: #4b2108;
+  background: radial-gradient(ellipse, #fffdea 12%, #ffe693 54%, #f59424);
+  text-shadow: 0 1px #fff0b0;
+}
+.route-badge {
+  color: #ffda73;
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1.55;
+}
+.route-lit::before,
+.route-lit::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #fffbd9;
+  box-shadow:
+    0 0 3px 1px #ffdc6a,
+    0 0 7px 2px #ee9b24;
+}
+.route-lit::before {
+  top: 8px;
+  left: 6px;
+}
+.route-lit::after {
+  right: 11px;
+  top: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .route-lit::before,
+  .route-lit::after {
+    animation: route-firefly 3.6s ease-in-out infinite;
+  }
+  .route-lit::after {
+    animation-delay: -1.8s;
+  }
+}
+@keyframes route-firefly {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  45% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+.route-sign,
+.route-marker > .route-badge {
+  position: absolute;
+  left: calc(100% + 3px);
+  width: max-content;
+  white-space: nowrap;
+  filter: drop-shadow(0 3px 3px #030919cd);
+}
+.route-right :is(.route-sign, .route-marker > .route-badge) {
+  left: auto;
+  right: calc(100% + 3px);
+}
+.route-sign {
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  padding: 5px 11px;
+  background:
+    url(orn-rim.svg) left top / 15px 15px no-repeat padding-box,
+    linear-gradient(var(--st-card), rgb(var(--st-shade))) padding-box,
+    linear-gradient(145deg, #f9d792, #926331 40%, #ffd894 85%, #915131) border-box;
+  border: 2px solid transparent;
+  border-radius: 9px;
+  box-shadow: inset 0 0 0 1px #27180d;
+  color: var(--st-sub);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.36;
+  text-shadow: 0 2px 2px #040808;
+}
+.route-sign::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url(orn-rim.svg) left top / 15px 15px no-repeat;
+  transform: rotate(180deg);
+}
+.route-sign strong {
+  color: #fff1c4;
+  font-size: clamp(14px, 4.1cqw, 17px);
+  font-weight: 900;
+}
+.route-marker > .route-badge {
+  background: linear-gradient(#fff5bc, #efba51);
+  border: 1px solid #733c09;
+  box-shadow: inset 0 0 0 1px #ffeaa9;
+  padding: 3px 9px;
+  color: #401f08;
+  border-radius: 12px 4px;
+  text-shadow: none;
+}
+/* クリア済みの面に「続き」が付くときは、上の王冠と下の屋根の間に札を収める。 */
+@container (max-width: 360px) {
+  .route-lit:has(.crown-row) .route-sign {
+    transform: translateY(4px);
+    gap: 0;
+    padding-block: 2px;
+  }
+}
+
+.stage-screen:not(.st-darkforest) .stage-body-route .stage-btns {
+  background: linear-gradient(var(--st-card), rgb(var(--st-shade)));
+  --blue:
+    linear-gradient(
+      color-mix(in srgb, var(--st-card), white 22%),
+      var(--st-card) 68%,
+      rgb(var(--st-shade))
+    )
+    padding-box,
+    var(--edge) border-box;
+}
+.stage-screen:not(.st-darkforest) .stage-body-route .sheetm-hint {
+  color: #fff2cf;
+}
+.stage-screen:not(.st-darkforest) .route-lit:not(.route-boss) .route-number {
+  width: 54%;
+  height: 24px;
+  border-radius: 50%;
+  line-height: 24px;
+}
+@container (max-width: 365px) {
+  .route-sign {
+    padding-inline: 6px;
+  }
+  .route-sign strong {
+    font-size: 13px;
   }
 }

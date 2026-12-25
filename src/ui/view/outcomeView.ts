@@ -24,6 +24,7 @@ import {
   runLossAdvice,
   spellsLearnedOnWin,
 } from '../../game/save.ts'
+import { EVOLVING_SPELLS } from '../../game/spells.ts'
 import { isRareMonster, runHasBoss, stageNumber, zakoLeftInRun } from '../../game/stages.ts'
 import type { GenreId, SpellId } from '../../game/types.ts'
 import { skillNameOf } from '../../text/allyArts.ts'
@@ -216,6 +217,7 @@ export function outcomeView(save: Save, ctx: GameContext): OutcomeView | null {
   const nameOf = (id: string) => ctx.index.monsterById.get(id)?.name ?? ''
   // ボスならエリアのクリア、ボスのいないステージの最後のザコならステージクリア（記録の欄は同じ形）
   const cleared = eventsOf(events, 'areaCleared')[0] ?? eventsOf(events, 'stageCleared')[0]
+  const upgrade = EVOLVING_SPELLS.find((id) => ctx.balance.spells[id].evolveArea === area.id)
   const summary = bestiarySummary(save, ctx.content)
   return {
     result: battle.phase,
@@ -244,15 +246,13 @@ export function outcomeView(save: Save, ctx: GameContext): OutcomeView | null {
     }),
     joined: joinedId === undefined ? null : (ctx.index.monsterById.get(joinedId) ?? null),
     spellsLearned: spellsLearnedOnWin(save),
-    ...(cleared?.type === 'areaCleared' &&
-    cleared.firstClear &&
-    area.id === ctx.balance.spells.yobinaoshi.evolveArea
+    ...(cleared?.type === 'areaCleared' && cleared.firstClear && upgrade
       ? {
           spellUpgrade: {
-            spell: 'yobinaoshi',
+            spell: upgrade,
             note: say(OUTCOME.fasterSpell, {
-              from: ctx.balance.spells.yobinaoshi.cooldown,
-              to: ctx.balance.spells.yobinaoshi.evolvedCooldown,
+              from: ctx.balance.spells[upgrade].cooldown,
+              to: ctx.balance.spells[upgrade].evolvedCooldown,
             }),
           },
         }

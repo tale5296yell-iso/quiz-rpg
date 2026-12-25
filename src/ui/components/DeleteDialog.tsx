@@ -8,6 +8,7 @@ import type { DisplayMode } from '../../game/types.ts'
 import { say } from '../../text/entry.ts'
 import { COMMON, DELETE } from '../../text/screens.ts'
 import { formatSavedAt } from '../device/download.ts'
+import { useDialogBack } from '../effects/useDeviceBack.ts'
 import type { AppAction, AppState } from '../state/appState.ts'
 import { deleteConfirmView } from '../state/storageView.ts'
 import { CmdButton } from './CmdButton.tsx'
@@ -39,6 +40,7 @@ export function DeleteDialog({
   readonly balance: Balance
 }) {
   const { deletion } = state
+  useDialogBack(deletion === null ? null : () => dispatch({ type: 'deleteClose' }))
   if (deletion === null) return null
   const close = guard(() => dispatch({ type: 'deleteClose' }))
 

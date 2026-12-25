@@ -1,5 +1,5 @@
 // 修行を1回（M21 の完了条件 10・11）：開発サーバー・本番のコンテンツで、開発用パネルから森をクリア済みにし、仲間3匹と
-// 金の はねを足して、地図の案内 → 森のステージ一覧の修行のカード → 札 → 修行の3匹 → 修行クリア → 一覧 → 図鑑の金の ひな を通す。
+// 金の はねを足して、地図の案内 → 森のステージ地図の修行のカード → 札 → 修行の3匹 → 修行クリア → 一覧 → 図鑑の金の ひな を通す。
 // 一覧・札・修行クリアは、小さい画面でも主なボタンが見えることを、1回のプレイの中で測る（atEachViewport）。
 // 段の出方・始められない条件・負けたときの続きは、単体テスト（tests/training.test.ts・training-view.test.ts）で確かめる。
 
@@ -11,6 +11,7 @@ import {
   createPlayer,
   debugPress,
   expectInside,
+  MIN_TAP,
   playUntil,
   settle,
   transitionDone,
@@ -44,27 +45,23 @@ test('修行を1回クリアする 375×667', async ({ page }) => {
   const forest = page.locator('[data-spot="forest"]')
   await expect(forest.locator('.spot-training')).toBeVisible()
 
-  // ステージ一覧：入りきらなければ一覧だけがスクロールし、どのカードにも届く（いその指摘 2026-12-16：
-  // 6ステージのエリアで、ステージ1がスクロールしても見えなかった）。カードは縦 78px 以上
+  // 地図だけをスクロールして入口からぬしまでの全ての木札に届くことを確かめる。
   await forest.scrollIntoViewIfNeeded()
   await forest.click()
   await expect(page.locator('.stage-screen')).toBeVisible()
   await transitionDone(page)
   await settle(page)
-  // 光っているカードは、開いたときから見えている（開いたときの画面の大きさで1回だけ。下の画面の大きさごとの確かめは
-  // 一覧を端まで送るので、その後の大きさでは送った位置のまま。M25 でボスの札の高さを決めた値にして、550px で表に出た）
-  await expectWithin(
-    page.locator('.stage-card-selected'),
-    page.locator('.stage-list'),
-    '開いたとき',
-  )
+  const route = page.locator('.stage-route')
+  const markers = route.locator('.route-marker')
+  await expect(markers).toHaveCount(6)
+  // 開いた直後は選択中のぬしが見えている。画面の大きさを変えた後は手でスクロールする。
+  await expectWithin(route.locator('.route-boss[aria-pressed="true"]'), route, '開いたとき')
   await atEachViewport(page, async (_, label) => {
-    const list = page.locator('.stage-list')
-    for (const li of [list.locator('> li').first(), list.locator('> li').last()]) {
-      await li.evaluate((el) => el.scrollIntoView({ block: 'nearest' }))
-      await expectWithin(li, list, label)
-      const box = await li.boundingBox()
-      expect(box?.height ?? 0, `カードの高さ（${label}）`).toBeGreaterThanOrEqual(78)
+    for (const marker of await markers.all()) {
+      await marker.evaluate((el) => el.scrollIntoView({ block: 'nearest' }))
+      await expectWithin(marker, route, label)
+      const box = await marker.boundingBox()
+      expect(box?.height ?? 0, `木札のタップ高さ（${label}）`).toBeGreaterThanOrEqual(MIN_TAP)
     }
     await expectInside(page, '.tr-card', label)
     await page.screenshot({ path: `${SHOTS}/02-list-${label.replace('×', 'x')}.png` })
@@ -95,7 +92,7 @@ test('修行を1回クリアする 375×667', async ({ page }) => {
   })
   await page.screenshot({ path: `${SHOTS}/05-clear.png` })
 
-  // ステージ一覧へ → 地図 → 図鑑の最後に 金の ひな
+  // ステージ地図へ → 地図 → 図鑑の最後に 金の ひな
   await page.locator('.stc-to-list').click()
   await expect(page.locator('.tr-card')).toContainText('4')
   await settle(page)

@@ -9,15 +9,19 @@ import { STORY_CHAPTERS, STORY_LABEL } from '../text/story.ts'
 import { CmdButton } from '../ui/components/CmdButton.tsx'
 import { Ruby } from '../ui/components/Ruby.tsx'
 import { INPUT_GUARD_MS } from '../ui/effects/playback.ts'
+import { useDialogBack } from '../ui/effects/useDeviceBack.ts'
 import { useInputGuard } from '../ui/effects/useInputGuard.ts'
 import type { LetterBookProps } from '../ui/story/types.ts'
+import { castleLetter } from './castleScript.ts'
 import { LetterPaper } from './LetterPaper.tsx'
 
 export function LetterBook({ letters, more, ctx, mode, guard, onRead, onClose }: LetterBookProps) {
   const [open, setOpen] = useState<string | null>(null)
   // 手紙の［読んだよ］と一覧の［閉じる］は同じ場所にあるので、連打で一覧まで閉じないように
   const stepGuard = useInputGuard(open ?? 'list', false, INPUT_GUARD_MS)
-  const letter = open === null ? undefined : STORY_CHAPTERS[open]?.letter
+  const letter =
+    open === null ? undefined : open === 'castle' ? castleLetter : STORY_CHAPTERS[open]?.letter
+  useDialogBack(open === null ? onClose : () => setOpen(null))
   const areaName = (id: string) => ctx.index.areaById.get(id)?.name ?? ''
   if (open !== null && letter !== undefined)
     return (

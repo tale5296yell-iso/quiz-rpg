@@ -28,9 +28,11 @@ import { pictureBox, STORY_VIEWS, viewAnchor, viewTransform } from './storyViews
 import { layerStart, turnOf } from './turn.ts'
 
 describe('場面の並び', () => {
-  it('手紙は、勝った後の章の終わりで1回だけ（いその決定 2026-12-14）。ぬしの前と、勝った直後には出ない', () => {
+  it('手紙は空の神殿では初戦の前、ほかは章末に1回だけ', () => {
     for (const areaId of Object.keys(STORY_CHAPTERS)) {
-      const ending = sceneSteps({ kind: 'ending', areaId })
+      const ending = sceneSteps(
+        areaId === 'skytemple' ? { kind: 'boss', first: true, areaId } : { kind: 'ending', areaId },
+      )
       const at = ending.findIndex((s) => s.kind === 'letter')
       expect(ending.filter((s) => s.kind === 'letter')).toHaveLength(1)
       expect(ending[at]).toMatchObject({ letter: STORY_CHAPTERS[areaId]?.letter, cue: 'paper' })
@@ -39,7 +41,7 @@ describe('場面の並び', () => {
       expect(ending[scenery]?.kind, areaId).not.toBe('card')
       expect(layerStart(ending, at + 1), areaId).toBe(scenery)
       for (const scene of [
-        { kind: 'boss', areaId, first: true },
+        ...(areaId === 'skytemple' ? [] : [{ kind: 'boss', areaId, first: true } as const]),
         { kind: 'boss', areaId, first: false },
         { kind: 'won', areaId },
       ] as const)
@@ -49,13 +51,75 @@ describe('場面の並び', () => {
         ).toBe(true)
     }
   })
-  it('暗転中の掛け合いには名札を出し、火山と神殿の独り言には出さない', () => {
-    for (const areaId of ['factory', 'volcano', 'seatemple']) {
+  it('空の神殿では初戦前の手紙を飛ばせない。閉じてから森の手紙と並べ、再戦・章末では開かない', () => {
+    const areaId = 'skytemple'
+    const steps = sceneSteps({ kind: 'boss', areaId, first: true })
+    const at = steps.findIndex((s) => s.kind === 'letter')
+    expect(at).toBeGreaterThan(0)
+    expect(skipTo(steps, 0)).toBe(at)
+    expect(skipTo(steps, at + 1)).toBeNull()
+    const both = steps.findIndex((s) => s.kind === 'still' && s.letters.length > 0)
+    expect(both).toBeGreaterThan(at)
+    const music = steps.map((step) => sceneBgm({ kind: 'boss', areaId, first: true }, step))
+    for (const index of [at, both]) {
+      expect(music.slice(index - 1, index + 2)).toEqual(['meet', null, 'meet'])
+    }
+    expect(steps[both]).toMatchObject({
+      letters: [STORY_CHAPTERS.forest?.letter, STORY_CHAPTERS.skytemple?.letter],
+    })
+    expect(onStage(steps, both)).toBeNull()
+    for (const scene of [
+      { kind: 'ending', areaId },
+      { kind: 'boss', areaId, first: false, cleared: true },
+    ] as const)
+      expect(sceneSteps(scene).some((s) => s.kind === 'letter')).toBe(false)
+  })
+  it('闇の森は声だけで始め、枝から舞い下りたところで初めてモリホウを見せる', () => {
+    const steps = sceneSteps({ kind: 'boss', areaId: 'darkforest', first: true })
+    const entrance = steps.findIndex((s) => s.kind === 'talk' && s.line.enters === 'shizumori')
+    expect(entrance).toBeGreaterThan(0)
+    expect(
+      steps.slice(0, entrance).some((s) => s.kind === 'talk' && s.line.who === 'shizumori'),
+    ).toBe(true)
+    for (let i = 0; i < entrance; i++) {
+      expect(steps[i]?.noFace).toBe(true)
+      expect(onStage(steps, i, 'shizumori')).toBeNull()
+    }
+    expect(onStage(steps, entrance)).toBe('shizumori')
+    expect(steps[entrance]).toMatchObject({
+      kind: 'talk',
+      line: { text: expect.stringContaining('ふわりと') },
+    })
+    const first = sceneSteps({ kind: 'road', areaId: 'darkforest', stageIndex: 0 })
+    expect(first.every((s) => s.act !== 'hop')).toBe(true)
+  })
+  it('雪の中庭と霧の坂では、それぞれの足跡の挿絵の前にモンスターを立たせない', () => {
+    for (const [areaId, art] of [
+      ['ice', 'iceFootprints'],
+      ['darkforest', 'caneMarks'],
+    ] as const) {
+      const steps = sceneSteps({ kind: 'road', areaId, stageIndex: 4 })
+      const inserts = steps.flatMap((s, i) => (artOf(s) === art ? [i] : []))
+      expect(inserts.length).toBeGreaterThan(1)
+      for (const i of inserts) expect(onStage(steps, i, 'host')).toBeNull()
+    }
+  })
+  it('暗転中の掛け合いには名札を出し、図書館と神殿の独り言には出さない', () => {
+    for (const areaId of ['factory', 'library', 'seatemple']) {
       const spoken = sceneSteps({ kind: 'ending', areaId }).filter(
         (s) => s.kind === 'card' && s.line.who !== 'narration',
       )
       expect(spoken.length).toBeGreaterThan(0)
       for (const step of spoken) expect(step).toMatchObject({ showName: areaId === 'factory' })
+    }
+  })
+  it('第10〜12章では小箱に地図をはめる場面を残し、残りの枚数は繰り返さない', () => {
+    for (const areaId of ['volcano', 'seatemple', 'toyland']) {
+      const cards = sceneSteps({ kind: 'ending', areaId }).flatMap((s) =>
+        s.kind === 'card' ? [toPlainText(s.line.text).replaceAll(' ', '')] : [],
+      )
+      expect(cards.join(''), areaId).toContain('小箱のふたにはめた')
+      expect(cards.join(''), areaId).not.toMatch(/あと[0-9一二三四五六七八九]+枚/u)
     }
   })
   it('2回目からの ぬしの前は1窓。負けた後はお父さんの伝言、勝った後の遊び直しは別の文（決めていなければ同じ）', () => {
@@ -122,7 +186,12 @@ describe('場面の並び', () => {
     for (const areaId of Object.keys(STORY_CHAPTERS)) {
       const ending = sceneSteps({ kind: 'ending', areaId })
       const at = ending.findIndex((s) => s.kind !== 'card')
-      expect(at, areaId).toBeGreaterThan(0)
+      if (areaId === 'darkforest') {
+        expect(at).toBe(0)
+        expect(ending[0]).toMatchObject({ kind: 'still', art: 'forestLid', ms: 1050 })
+        expect(ending.slice(1, 5).map(artOf)).toEqual(Array(4).fill('forestLid'))
+        expect(onStage(ending, 1)).toBeNull()
+      } else expect(at, areaId).toBeGreaterThan(0)
       expect(ending[at], areaId).toMatchObject({ kind: 'still', letters: [], veil: null })
       expect(ending[at + 1]?.kind, areaId).toBe('talk')
     }
@@ -260,6 +329,29 @@ describe('音と光', () => {
     }
     expect(at({ kind: 'road', areaId: 'forest', stageIndex: 0 })).toBe('forest')
   })
+  it.each(Object.keys(STORY_CHAPTERS))(
+    '%s：章末に地図の曲が混ざらず、手紙の前後は勝負後の曲',
+    (areaId) => {
+      const scene = { kind: 'ending', areaId } as const
+      const steps = sceneSteps(scene)
+      const music = steps.map((step) => sceneBgm(scene, step))
+      expect(music).toContain('bond')
+      // 章末は地図の上で開く。undefined のままだと地図の曲が流れる。
+      expect(
+        music.every((id) => id === 'bond' || (id === 'home' && areaId === 'forest') || id === null),
+      ).toBe(true)
+      const letter = steps.findIndex((step) => step.kind === 'letter')
+      if (areaId === 'skytemple') {
+        // 空の神殿だけは手紙を勝負前に受け取る。
+        expect(letter).toBe(-1)
+        return
+      }
+      expect(letter).toBeGreaterThan(0)
+      expect(music.slice(letter - 1, letter + 2)).toEqual(['bond', null, 'bond'])
+      const talk = steps.findIndex((step, i) => i > letter && step.kind === 'talk')
+      expect(music[talk]).toBe('bond')
+    },
+  )
   it('春の朝の回想が白い光に消えて、季節がめぐる。各章の出発は暗い画面で終わる', () => {
     const steps = sceneSteps({ kind: 'ending', areaId: 'forest' })
     const white = steps.findIndex((s) => s.kind === 'still' && s.veil === 'white')
@@ -270,6 +362,27 @@ describe('音と光', () => {
     const ids = Object.keys(STORY_CHAPTERS)
     for (const [i, areaId] of ids.entries()) {
       const ending = sceneSteps({ kind: 'ending', areaId })
+      if (areaId === 'darkforest') {
+        expect(ending.slice(-4)).toMatchObject([
+          { kind: 'still', art: 'cane', ms: 2200, quiet: true },
+          {
+            kind: 'talk',
+            art: 'cane',
+            line: { who: 'iso', text: '……お{父|とう}さん。 もうすぐ{着|つ}くから。' },
+          },
+          { kind: 'still', art: 'cane', ms: 1400, quiet: true },
+          { kind: 'talk', art: 'cane' },
+        ])
+        expect(ending.at(-1)).toMatchObject({
+          kind: 'talk',
+          art: 'cane',
+          quiet: true,
+          noFace: true,
+          line: { who: 'iso', text: '……もうちょっとだけ、 {待|ま}ってて。' },
+        })
+        expect(onStage(ending, ending.length - 1)).toBeNull()
+        continue
+      }
       if (i === ids.length - 1 && ending.at(-1)?.kind === 'still') continue
       // 出発は、色に消えた後の暗い画面で始まり、暗い画面で終わる（途中に1枚絵の場面を挟んでもよい。6章の札。M26）
       const fade = ending.findLastIndex((s) => s.kind === 'still' && s.veil !== null)
@@ -352,7 +465,9 @@ describe('音と光', () => {
   })
   it('手紙を閉じた後は、文を出さずに、絵と音だけの間を置く', () => {
     for (const areaId of Object.keys(STORY_CHAPTERS)) {
-      const steps = sceneSteps({ kind: 'ending', areaId })
+      const steps = sceneSteps(
+        areaId === 'skytemple' ? { kind: 'boss', areaId, first: true } : { kind: 'ending', areaId },
+      )
       const letter = steps.findIndex((s) => s.kind === 'letter')
       expect(steps[letter + 1], areaId).toMatchObject({ kind: 'still', letters: [] })
     }
@@ -639,7 +754,7 @@ describe('道に立っているモンスター（onStage）', () => {
       expect(onStage(steps, i)).toBe(i < at ? 'pendori' : null)
     })
   })
-  it('立つ印は 2章のキノコン、7章の ぬしの前と、8章の屋根の上・朝の丸屋根の中、9〜12章の ぬしの前・章末だけ（ほかの章の見え方は変わらない）', () => {
+  it('立つ印は 2章のキノコン、7章の ぬしの前と、8章の屋根の上・朝の丸屋根の中、9章以降の ぬしの前・章末だけ', () => {
     const marked = Object.entries(STORY_CHAPTERS).flatMap(([id, c]) =>
       [
         ...c.entry,
@@ -668,6 +783,12 @@ describe('道に立っているモンスター（onStage）', () => {
       'toyland:nikoperi',
       'toyland:nikoperi',
       'toyland:nikoperi',
+      'skytemple:amatsubasa',
+      'skytemple:amatsubasa',
+      'skytemple:amatsubasa',
+      'ice:shizukazuno',
+      'darkforest:shizumori',
+      'darkforest:shizumori',
     ])
   })
   it('4章の ぬしの前：絵を しまう 地の文の窓に、トロピケラが 立っている', () => {
@@ -701,8 +822,14 @@ describe('手書きの字', () => {
   })
   it('手紙の筆圧と行の傾きは章ごとに緩やかに変わる', () => {
     const letters = Object.values(STORY_CHAPTERS).map((c) => c.letter)
-    expect(letters.map((l) => l.chapter)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12])
-    const hands = letters.map(handForLetter)
+    expect(letters.map((l) => l.chapter)).toEqual([
+      1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
+    ])
+    const hands = letters.slice(0, 12).map(handForLetter)
+    expect(letters.slice(12).map(handForLetter)).toEqual([HANDS.friend, HANDS.friend, HANDS.friend])
+    expect(HANDS.friend.fading).toBe(0)
+    expect(HANDS.friend.slope).toBeLessThan(HANDS.strong.slope)
+    expect(handLines(letters.at(-1)?.lines ?? [], HANDS.friend)[0]?.sign).toBe(false)
     for (const [index, hand] of hands.entries()) {
       const prev = hands[index - 1]
       if (prev === undefined) continue

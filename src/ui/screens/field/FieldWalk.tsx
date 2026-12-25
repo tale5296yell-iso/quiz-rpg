@@ -119,6 +119,7 @@ export function FieldWalk({ save, ctx, cue, cueIndex, mode }: Props) {
                 {shadow !== null ? (
                   <span
                     className="fw-shadow"
+                    data-sprite={monster?.art.image}
                     style={
                       {
                         aspectRatio: String(shadow.aspect),

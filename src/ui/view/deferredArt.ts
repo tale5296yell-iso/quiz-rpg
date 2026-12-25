@@ -50,13 +50,15 @@ export function deferredMonsterImages(
 }
 
 /**
- * 先に保存しない絵のファイルの名前（"monsters/<組>" と、art.json にある差分 "-blink"・"-noarms"・"-defeated" だけ）。
+ * 先に保存しない絵のファイルの名前（"monsters/<組>" と、art.json にある差分 "-blink"・"-noarms" だけ。絵の確認用の顔は除く）。
  * art.json に組が無い名前は入れない（ファイルが無い）
  */
 export function deferredMonsterFiles(images: readonly string[], catalog: ArtCatalog): string[] {
   return images.flatMap((image) => {
     const set = catalog.monsters[image]
-    return set === undefined ? [] : artSetFileList(image, set)
+    return set === undefined
+      ? []
+      : artSetFileList(image, set).filter((file) => !file.endsWith('-defeated'))
   })
 }
 

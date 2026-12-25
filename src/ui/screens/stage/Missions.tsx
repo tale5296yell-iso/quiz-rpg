@@ -12,6 +12,7 @@ import { COMMON, STAGE } from '../../../text/screens.ts'
 import { Icon } from '../../components/Icon.tsx'
 import { Ruby } from '../../components/Ruby.tsx'
 import { Window } from '../../components/Window.tsx'
+import { useDialogBack } from '../../effects/useDeviceBack.ts'
 import { type MissionNow, type MissionView, newlyMet } from '../../view/stageView.ts'
 
 type Mode = Save['profile']['display']
@@ -168,6 +169,7 @@ export function MissionSheet({
   children,
   banner,
   mark,
+  journal = false,
 }: {
   readonly title: ReactNode
   readonly onClose: () => void
@@ -176,6 +178,8 @@ export function MissionSheet({
   readonly banner?: ReactNode
   /** 見出しの左の印（カードと同じ番号の丸・「ボス」） */
   readonly mark?: ReactNode
+  /** 闇の森の手帳の見た目にする */
+  readonly journal?: boolean
 }) {
   const [closing, setClosing] = useState(false)
   const close = () => {
@@ -188,10 +192,11 @@ export function MissionSheet({
     setClosing(true)
     window.setTimeout(onClose, CLOSE_MS)
   }
+  useDialogBack(close)
   return (
     // biome-ignore lint/a11y/noStaticElementInteractions: 窓の外を押して閉じる（キーボードは［✕］と Esc）
     <div
-      className={`qmodal msheet ${closing ? 'msheet-closing' : ''}`}
+      className={`qmodal msheet ${journal ? 'journal' : ''} ${closing ? 'msheet-closing' : ''}`}
       onClick={(e) => {
         if (e.target === e.currentTarget) close()
       }}

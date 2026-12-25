@@ -24,6 +24,7 @@ import { backdropUrl } from '../ui/view/artView.ts'
 import type { StoryScene } from '../ui/view/storyView.ts'
 import { typeDurationMs } from '../ui/view/typewriter.ts'
 import { CHALLENGE_HOLD_MS, CHALLENGE_MS, ChallengeBack, ChallengeBand } from './Challenge.tsx'
+import { talkPortraits } from './deferredPictures.ts'
 import { storyText } from './glue.ts'
 import { LetterPaper, LetterSheet } from './LetterPaper.tsx'
 import { nextRoadUrl, RoadWalk, returnToRoad } from './RoadWalk.tsx'
@@ -117,15 +118,63 @@ const FLOATING: Readonly<Record<string, string>> = {
   shachigane: 'st-mon-float',
 }
 
-/** 道中だけ、枠に収めた後の立ち絵を足もとから拡大する。戦闘の倍率とは別に、体格で決める。 */
+/** 道中だけ、枠に収めた立ち絵を足もとを基準に拡大・縮小する。
+ * 幅が同じでも翼や角が広い子は顔が小さくなる。戦闘の倍率とは別に、体格と顔の見え方で決める。
+ * もともと幅の広いヨルパタと、背の高い子は［とばす］の下に収める。 */
 const ROAD_ZOOM: Readonly<Record<string, number>> = {
-  mochiyaku: 1.15,
-  mojikui: 1.08,
-  zousho: 1.13,
-  gotsutokage: 1.1,
-  yoroiwani: 1.15,
-  hinokiba: 1.15,
-  kazandon: 1.2,
+  kinokon: 0.9,
+  hanapyon: 0.92,
+  nossori: 1.28,
+  hitoden: 0.9,
+  hasamin: 1.04,
+  chouchin: 1.12,
+  sunapyon: 0.9,
+  sekizou: 1.32,
+  sasorin: 1.1,
+  oumun: 1.04,
+  suikame: 1.11,
+  goringo: 1.32,
+  yamaneru: 0.91,
+  mochiyaku: 1.34,
+  sorikuzuri: 1.25,
+  konmen: 0.92,
+  shishimee: 1.15,
+  fuezuru: 1.15,
+  nejichu: 0.9,
+  joukisai: 1.4,
+  tsukimin: 0.92,
+  tsukiboe: 1.12,
+  hoshikujaku: 1.2,
+  tsukinowa: 1.22,
+  nazofin: 1.12,
+  houkin: 1.18,
+  mojikui: 1.2,
+  zousho: 1.44,
+  kurozuno: 1.15,
+  gotsutokage: 1.22,
+  hibayabusa: 1.36,
+  yoroiwani: 1.35,
+  hinokiba: 1.38,
+  kazandon: 1.5,
+  eimon: 1.2,
+  kadoban: 1.14,
+  kabutozame: 1.38,
+  shachigane: 1.45,
+  kishabu: 1.22,
+  burikinaito: 1.36,
+  tsugihagi: 1.45,
+  soratsubame: 1.1,
+  haneuma: 1.46,
+  kondoru: 1.5,
+  kumoryu: 1.58,
+  yoroipen: 1.15,
+  tateazarashi: 1.2,
+  fubukizuno: 1.41,
+  ookiba: 1.59,
+  yamineko: 1.12,
+  kitsunebi: 1.22,
+  kinoshishi: 1.38,
+  kokejika: 1.53,
 }
 
 export function Scene({
@@ -134,6 +183,7 @@ export function Scene({
   mode,
   guard,
   seenArt,
+  onLetterRead,
   onArt,
   star = SAMPLE_STAR,
   gallery = false,
@@ -149,7 +199,12 @@ export function Scene({
   const showBoss = meeting || (gallery && scene.kind === 'boss')
   const over = scene.kind === 'tutorial' || (scene.kind === 'boss' && !showBoss)
   const [shown, setShown] = useState<Shown>(() => {
-    const index = seenArt === undefined ? 0 : resumeIndex(steps, seenArt)
+    const index =
+      meeting && scene.afterLetter
+        ? steps.findIndex((step) => step.kind === 'letter') + 1
+        : seenArt === undefined
+          ? 0
+          : resumeIndex(steps, seenArt)
     const first = meeting
       ? 'meet'
       : steps[index]?.kind === 'card'
@@ -198,15 +253,14 @@ export function Scene({
     const timer = window.setTimeout(() => done.current(), leaveMs)
     return () => window.clearTimeout(timer)
   }, [leaveMs, waitForRoad])
-  // ぬしに勝った会話の間に、次のクリアの画面と、章の終わりの場面の曲を作っておく（無音の間を作らない）。
+  // ぬしに勝った会話の間に、次のクリアの画面の曲を作っておく（無音の間を作らない）。
   // 焚き火などの背景の音も、場面が替わる所で作ると画面が止まるので、先に作る
   useEffect(() => {
     if (scene.kind === 'boss') prepareBgm('boss')
     if (scene.kind !== 'won') return
-    // 最初のひと言を読んでいる間に、続きの会話の曲を先に作る
+    // 最初のひと言を読んでいる間に、続きの会話の曲を先に読む
     prepareBgm('bond')
     prepareBgm('clear')
-    prepareBgm('home')
     prepareSounds(sceneSteps({ kind: 'ending', areaId: scene.areaId }))
   }, [scene])
   // この場面の絵を、出す順に先に読み込んでおく
@@ -246,6 +300,11 @@ export function Scene({
   // （曲が替わるたびに戻すと、間に画面の曲が一瞬 入ってしまう）
   const bgm = sceneBgm(scene, step)
   useEffect(() => setSceneBgm(bgm), [bgm])
+  // 家の曲を使う章末だけ、会話曲を優先してから回想の録音を読む。
+  const needsHome = scene.kind === 'ending' && steps.some((s) => s.bgm === 'home')
+  useEffect(() => {
+    if (needsHome) prepareBgm('home')
+  }, [needsHome])
   useEffect(() => () => setSceneBgm(undefined), [])
   // 背景の音。場面の間は鳴らし続け、終わったら消す（押すたびに呼ぶのは、まだ鳴らせなかったときに鳴らし直すため）
   const sound = step?.sound ?? null
@@ -377,7 +436,7 @@ export function Scene({
     for (const a of layer.current?.getAnimations() ?? []) a.updatePlaybackRate(HURRY)
   }
   forward.current = () => {
-    if (!leaving) go(index + 1)
+    if (!leaving && step.kind === 'still') go(index + 1)
   }
   const line = step.kind === 'talk' ? step.line : null
   const art = 'art' in step ? step.art : null
@@ -391,7 +450,8 @@ export function Scene({
   const onTap = stepGuard(
     guard(
       () => {
-        if (closing !== null) return
+        // 手紙を閉じる経路は［読んだよ］だけ。背後の会話を進めて読了印を飛ばさない。
+        if (closing !== null || letter !== null) return
         hurry()
         const passed = performance.now() - shownAt
         if (title && !leaving && !reduced && passed < TITLE_IN_MS) return
@@ -499,6 +559,7 @@ export function Scene({
             >
               <MonsterArt
                 art={standing.art}
+                portrait={talkPortraits.get(standing.baseId)}
                 catalog={ctx.content.art}
                 label={toPlainText(standing.name)}
                 imageRef={fadeIn ? waitForPortrait : undefined}
@@ -589,6 +650,7 @@ export function Scene({
         <button
           type="button"
           className="st-tap"
+          disabled={letter !== null}
           onClick={onTap}
           aria-label={toPlainText(STORY_LABEL.next)}
         />
@@ -613,7 +675,11 @@ export function Scene({
           heading={STORY_LABEL.letterGot}
           closing={closing !== null || leaving}
           onClose={stepGuard(
-            guard(() => go(index + 1)),
+            guard(() => {
+              if (closing !== null) return
+              onLetterRead?.()
+              go(index + 1)
+            }),
             { silent: true },
           )}
         />

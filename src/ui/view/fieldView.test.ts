@@ -2,6 +2,7 @@
 
 import { describe, expect, it } from 'vitest'
 import type { Area, ArtCatalog } from '../../data/schema.ts'
+import { FIELD_AREA, walkLinesOf } from '../../text/field.ts'
 import {
   battleFieldScene,
   FIELD_DEPTH_MAX_STEPS,
@@ -108,6 +109,14 @@ describe('fieldSceneFor（M15 の D7）', () => {
 })
 
 describe('battleFieldScene（M25：ザコ戦の背景は道の絵）', () => {
+  it('月夜の飛び石では手前の岸に立つ。道中の出会いの位置はそのまま', () => {
+    const name = 'darkforest-field-4'
+    const pond = area([[3, [name]]])
+    const art = { ...catalog, backdrops: { [name]: field } }
+    expect(battleFieldScene(pond, 0, 0, false, art)).toEqual({ name, focusY: 0.93 })
+    expect(fieldSceneFor(pond, 0, 0, art).backdrop?.encounter).toEqual([0.7, 0.5])
+  })
+
   it('戦っているザコの道の絵。勝った後は倒した数が増えていても、同じ絵のまま', () => {
     // ステージ2の2体目（f2）。勝つと倒した数が 2 になるが、絵は f2 のまま
     expect(battleFieldScene(forest, 1, 1, false, catalog)).toEqual({
@@ -139,6 +148,14 @@ describe('fieldDepthScale', () => {
 })
 
 describe('walkLineIndex', () => {
+  it('砂丘の入り口では日差しと砂の流れを順に見せる', () => {
+    const lines = walkLinesOf('ruins')
+    expect([1, 2].map((i) => lines[walkLineIndex(i, 0, lines.length, 'ruins-field-1')])).toEqual([
+      FIELD_AREA.ruins?.walk4,
+      FIELD_AREA.ruins?.walk3,
+    ])
+  })
+
   it('同じステージの中では順に、ステージが変わると始まりがずれる（M16 の実機の指摘）', () => {
     expect([1, 2, 3].map((i) => walkLineIndex(i, 0, 7))).toEqual([0, 1, 2])
     expect([1, 2, 3].map((i) => walkLineIndex(i, 1, 7))).toEqual([2, 3, 4])

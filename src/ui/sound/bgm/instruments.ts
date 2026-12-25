@@ -181,5 +181,25 @@ export const REVERB = {
   wet: 0.32,
 } as const
 
+/** 海の底の神殿。最初の反射は約50ms後。高い音ほど早く減衰させ、反射を細かく散らす。 */
+export const TEMPLE_REVERB = {
+  ...REVERB,
+  combs: [2183, 2311, 2423, 2591, 2699, 2903],
+  allpasses: [701, 509, 307, 193],
+  feedback: 0.84,
+  damp: 0.38,
+  wet: 0.55,
+} as const
+
+/** 道中の残響。刻みの細かい曲は反射を短く、雪と星の静かな曲は高音から先に減衰させる。 */
+export const AREA_REVERB = {
+  ruins: { ...REVERB, feedback: 0.84, damp: 0.42, wet: 0.48 },
+  snow: { ...REVERB, feedback: 0.86, damp: 0.58, wet: 0.56 },
+  festival: { ...REVERB, feedback: 0.73, damp: 0.4, wet: 0.46 },
+  factory: { ...REVERB, feedback: 0.81, damp: 0.33, wet: 0.51 },
+  observatory: { ...TEMPLE_REVERB, feedback: 0.83, damp: 0.52, wet: 0.49 },
+  temple: TEMPLE_REVERB,
+} as const
+
 /** ループのつなぎ目に足す余韻の長さ（秒。残響が消えるまで） */
 export const TAIL_SECONDS = 2.6

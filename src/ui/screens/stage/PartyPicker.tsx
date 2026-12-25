@@ -15,6 +15,7 @@ import { MonsterFace } from '../../components/MonsterFace.tsx'
 import { Ruby } from '../../components/Ruby.tsx'
 import { useLongPress } from '../../components/useLongPress.ts'
 import { Window } from '../../components/Window.tsx'
+import { useDialogBack } from '../../effects/useDeviceBack.ts'
 import { type PartyPick, type PickOrder, sortPicks } from '../../view/stageView.ts'
 
 export function PartyPicker({
@@ -41,6 +42,7 @@ export function PartyPicker({
   readonly onDetail: (id: string) => void
   readonly onClose: () => void
 }) {
+  useDialogBack(onClose)
   const [order, setOrder] = useState<PickOrder>('recommend')
   const picked = party.flatMap((id) => list.filter((m) => m.id === id))
   const slots = Array.from({ length: max }, (_, i) => picked[i] ?? null)

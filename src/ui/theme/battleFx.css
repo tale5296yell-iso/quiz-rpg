@@ -11,6 +11,29 @@
   overflow: hidden;
 }
 
+.bfx-castle-strike {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: rgb(18 11 28 / 0.86);
+  pointer-events: none;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bfx-castle-strike[data-active="true"] {
+    animation: bfx-castle-strike calc(0.5s * var(--enemy-scale, 1)) ease-in-out;
+  }
+}
+@keyframes bfx-castle-strike {
+  20%,
+  50% {
+    opacity: 1;
+  }
+}
+
 .bfx-shake {
   animation: bfx-shake 0.4s;
 }
@@ -18,8 +41,52 @@
 .bfx-shake-late {
   animation: bfx-shake calc(0.4s * var(--enemy-scale, 1)) var(--enemy-hit, 0.25s);
 }
+/* 影は登場・退場に合わせて濃さだけを変える。仲間の帯へ飛び込むときは影を残さない。 */
+.mon-join .mon-ground {
+  display: none;
+}
+.monster-art[data-pose="down"] .mon-ground {
+  animation: monster-fade 0.6s 0.3s forwards;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .monster-art[data-pose="appear"] .mon-ground {
+    animation: monster-fade 0.25s ease-out reverse both;
+  }
+  /* 着地で左右にふわっと舞う砂・粉雪。舞台の絵で確かめた道だけに出す。 */
+  [data-footing="snow"] {
+    --landing-color: #f5fcff;
+  }
+  :is([data-footing="dust"], [data-footing="snow"])
+    .monster-art[data-pose="appear"]
+    .mon-ground::after {
+    content: "";
+    position: absolute;
+    inset: 88% 0 -3%;
+    color: var(--landing-color, #ffdfaa);
+    background:
+      radial-gradient(ellipse 16% 35% at 17% 72%, currentColor, transparent),
+      radial-gradient(ellipse 8% 24% at 8% 54%, currentColor, transparent),
+      radial-gradient(ellipse 18% 35% at 82% 70%, currentColor, transparent),
+      radial-gradient(ellipse 9% 26% at 89% 47%, currentColor, transparent);
+    animation: bfx-landing 0.45s ease-out 0.16s both;
+  }
+}
+@keyframes bfx-landing {
+  0% {
+    opacity: 0;
+    transform: scale(0.65, 0.4);
+  }
+  30% {
+    opacity: 0.54;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-28%) scale(1.25, 1.1);
+  }
+}
+
 /* ボスの登場：暗くなって帯が出た後（1.2s）に、白く光って姿を現す */
-.mon-stage-boss .monster-art[data-pose="appear"] .monster-art-frame {
+.mon-stage-boss .monster-art[data-pose="appear"] :is(.monster-art-frame, .mon-ground) {
   animation-delay: 1.2s;
   animation-fill-mode: both;
 }
@@ -74,7 +141,7 @@
     transform: translateY(-3px);
   }
   40% {
-    transform: translateY(11px);
+    transform: translateY(var(--lunge-step, 11px));
   }
 }
 
@@ -1002,6 +1069,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .monster-art[data-pose="down"] .mon-ground {
+    animation-delay: 0s;
+  }
   .bfx-shake,
   .bfx-shake-late {
     animation: none;

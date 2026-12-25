@@ -2,7 +2,7 @@
 // 進み具合、設定、舞台の上の案内、敵のまわりの演出。仲間の顔は舞台に重ねず、すぐ下の なかまの帯に出す。
 // 判断は battleView・sceneView（純粋関数）。ここは表示に徹する。
 
-import type { CSSProperties, ReactNode } from 'react'
+import { type CSSProperties, type ReactNode, useLayoutEffect, useRef } from 'react'
 import { toPlainText } from '../../../data/furigana.ts'
 import { ART_URLS } from '../../../data/load.ts'
 import type { ArtCatalog } from '../../../data/schema.ts'
@@ -19,7 +19,7 @@ import { enemyStrike } from '../../effects/enemyVisual.ts'
 import type { Cue } from '../../effects/timeline.ts'
 import { backdropUrl } from '../../view/artView.ts'
 import type { BattleView } from '../../view/battleView.ts'
-import { enemyLook } from '../../view/sceneView.ts'
+import { enemyFooting, enemyLook } from '../../view/sceneView.ts'
 import { MonsterFx } from './BattleFx.tsx'
 import { EnemyAttack } from './EnemyAttack.tsx'
 
@@ -46,7 +46,7 @@ type Props = {
 /**
  * ぬしごとの寄り方（絵ごとに体の形が違うため。いその指摘 2026-12-11：シシオウは等身が高く、同じ寄り方では顔が小さかった）。
  * zoom は絵の高さの倍率。書いていない ぬしは 0.855（いその指摘 2026-12-11：少し大きすぎた。0.95 → その0.9倍）。
- * 上端は名札・HP ゲージのすぐ下にそろえる（battle.css の .mon-stage-boss）
+ * 名札・HP ゲージから仲間の帯までに収まる高さを上限にする（battle.css の .mon-stage-boss）
  */
 const BOSS_FRAMING: Readonly<Record<string, { readonly zoom: number }>> = {
   // エイゴン（内部の id は、入れ替える前の oodakon のまま。保存データに入っているため）。いそが写真で選んだ（2026-12-12）。
@@ -80,6 +80,33 @@ export function BattleScene({
 }: Props) {
   const strike = enemyStrike(cue)
   const isBoss = view.battle.isBoss
+  const stageRef = useRef<HTMLDivElement>(null)
+  const tipRef = useRef<HTMLDivElement>(null)
+  const hasTip = tip !== null
+  // ふりがなや画面幅で案内の行数が変わる。ぬしは案内の上、道中の敵は下に収める。
+  useLayoutEffect(() => {
+    const stage = stageRef.current
+    const bubble = tipRef.current
+    const scene = stage?.parentElement
+    if (!hasTip || !stage || !bubble || !scene) return
+    const measure = () => {
+      if (isBoss) {
+        stage.style.setProperty('--boss-tip-space', `${bubble.offsetHeight + 6}px`)
+        return
+      }
+      const room = stage.offsetTop + stage.offsetHeight - bubble.offsetTop - bubble.offsetHeight
+      stage.style.setProperty('--tip-room', `${Math.max(40, room - 5)}px`)
+    }
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(scene)
+    observer.observe(bubble)
+    return () => {
+      observer.disconnect()
+      stage.style.removeProperty('--tip-room')
+      stage.style.removeProperty('--boss-tip-space')
+    }
+  }, [hasTip, isBoss])
   const look = enemyLook(
     cue,
     cueIndex,
@@ -202,23 +229,15 @@ export function BattleScene({
       {tip !== null ? null : <ProgressPips view={view} />}
 
       <div
+        ref={stageRef}
+        data-footing={enemyFooting(view.monster.baseId, room === null ? backdrop : undefined)}
         className={`mon-stage ${heavyHit ? 'mon-heavy-hit' : ''} ${isBoss ? 'mon-stage-boss' : ''} ${look.join === 'joining' ? 'mon-join' : ''} ${look.join === 'gone' ? 'mon-gone' : ''}`}
         style={isBoss ? bossFraming(view.monster.baseId) : undefined}
       >
-        {/* レアモンスター（M16 の D3）：まわりに金のきらめきを小さく続ける（倒れたら消す） */}
-        {view.rare && !beatenNow ? (
-          <span className="mon-rare" aria-hidden="true">
-            <i />
-            <i />
-            <i />
-            <i />
-            <i />
-          </span>
-        ) : null}
         <MonsterArt
           key={look.key}
           placement="battle"
-          className={view.monster.baseId === 'hoshimonga' ? 'mon-gliding' : ''}
+          glimmer={view.rare && !beatenNow}
           art={view.monster.art}
           catalog={catalog}
           label={toPlainText(view.monster.name)}
@@ -244,7 +263,7 @@ export function BattleScene({
       )}
 
       {tip !== null ? (
-        <div className="scene-tip">
+        <div className="scene-tip" ref={tipRef}>
           <div className={`qtip ruby-lines ${tip.danger ? 'qtip-danger' : ''}`} role="status">
             <Ruby text={tip.text} mode={mode} />
           </div>

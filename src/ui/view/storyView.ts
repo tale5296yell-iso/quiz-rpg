@@ -22,6 +22,8 @@ export type StoryScene =
       readonly areaId: string
       readonly first: boolean
       readonly cleared?: boolean
+      /** 初戦の前に手紙を読んで中断した。再開は手紙を閉じたところから */
+      readonly afterLetter?: true
     }
   /** E ぬしに勝った直後（ぬしの部屋で、本人が「まいった！」から技の話まで。はじめてのクリアだけ。この後にクリアの画面） */
   | { readonly kind: 'won'; readonly areaId: string }
@@ -97,15 +99,17 @@ export function entryScene(save: Save, areaId: string, has: HasScene): StoryScen
   return scene
 }
 
-/**
- * 章の終わり（地図へ戻ったとき）。ぬしの前の物語を見て、勝ったエリアで、まだ見ていなければ出す。
- * 見終わる前にアプリを閉じても、次に地図を開いたときに出る。物語の前に勝っていたエリアでは出さない
- */
+// 物語が入る前に勝っていたエリアでは章末を省いて手紙だけを渡す。
+// 城の結末は例外。物語を読み込めなかったときも、復旧したら三問から読めるようにする。
+function skipEnding(save: Save, areaId: string): boolean {
+  return areaId !== 'castle' && !save.tutorial.seenTips.includes(bossTip(areaId))
+}
+
+/** 地図を開いたとき、クリアしたエリアの未読の章末を出す。途中で閉じても次に再開できる。 */
 export function endingScene(save: Save, has: HasScene): StoryScene | null {
   for (const areaId of save.progress.clearedAreaIds) {
     const scene: StoryScene = { kind: 'ending', areaId }
-    if (save.tutorial.seenTips.includes(bossTip(areaId)) && !seen(save, scene) && has(scene))
-      return scene
+    if (!skipEnding(save, areaId) && !seen(save, scene) && has(scene)) return scene
   }
   return null
 }
@@ -202,7 +206,11 @@ export function roadAfter(
   has: HasScene,
   talkerOf: TalkerOf,
 ): StoryScene | null {
+  // 城では「勝負してください」と言ってから番人との知恵比べに入る。
+  const target = startTarget(save, bodies)
+  if (target?.areaId === 'castle') return roadScene(save, target, ctx, has)
   const { run } = save
+  if (run?.areaId === 'castle') return null
   const index = run === null ? null : stageNumber(run)
   if (run === null || run.battle === null || index === null || run.battle.isBoss) return null
   if (!bodies.every((b) => b.type === 'next')) return null
@@ -257,15 +265,18 @@ function battleSceneOf(save: Save, areaId: string): StoryScene | null {
     if (event.isBoss) {
       const first: StoryScene = { kind: 'boss', areaId, first: true }
       const cleared = save.progress.clearedAreaIds.includes(areaId)
-      return seen(save, first) || cleared ? { ...first, first: false, cleared } : first
+      if (seen(save, first) || cleared) return { ...first, first: false, cleared }
+      return areaId === 'skytemple' && save.tutorial.seenTips.includes(letterTip(areaId))
+        ? { ...first, afterLetter: true }
+        : first
     }
   }
   return null
 }
 
 /**
- * 受け取った手紙（章の順）。渡される前の手紙は並べない。渡されるのは章の終わりで、見終えたときに letterTip が付く。
- * 物語を入れる前に勝っていたエリア（ぬしの前を見ていない）は、章の終わりが出ないので、はじめから並べる
+ * 受け取った手紙（章の順）。渡される前の手紙は並べない。13章は初戦前の手紙を閉じた時、他は章の終わりに letterTip が付く。
+ * 章の終わりを省くエリアの手紙は、はじめから並べる
  */
 export function receivedLetters(
   save: Save,
@@ -276,7 +287,7 @@ export function receivedLetters(
   return ctx.content.areas.flatMap(({ id }) =>
     hasLetter(id) &&
     (tips.includes(letterTip(id)) ||
-      (save.progress.clearedAreaIds.includes(id) && !tips.includes(bossTip(id))))
+      (save.progress.clearedAreaIds.includes(id) && skipEnding(save, id)))
       ? [{ areaId: id, unread: !tips.includes(letterTip(id)) }]
       : [],
   )

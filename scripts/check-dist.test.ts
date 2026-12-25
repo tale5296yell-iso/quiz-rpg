@@ -1,9 +1,14 @@
 import { readFileSync } from 'node:fs'
-import { resolve } from 'node:path'
-import { describe, expect, it } from 'vitest'
+import { matchesGlob, resolve } from 'node:path'
+import { assert, describe, expect, it } from 'vitest'
+import { talkPictures } from '../src/story/pictureGroups.ts'
+import { LATER_RECORDING_IDS } from '../src/ui/sound/bgm/tracks.ts'
+import { webpSize } from './lib/art-image.ts'
 import {
+  ASPECT_TOLERANCE,
   MAX_AREA_BACKDROP_BYTES,
   MAX_AREA_MONSTER_BYTES,
+  MAX_BGM_BYTES,
   MAX_IMAGE_BYTES,
   MAX_MAP_TILE_BYTES,
   MAX_MEDIA_TOTAL_BYTES,
@@ -31,17 +36,33 @@ import {
 import {
   AREA_BACKDROPS_CACHE,
   AREA_BACKDROPS_MAX_ENTRIES,
+  AREA_BGM_CACHE,
+  AREA_BGM_MAX_ENTRIES,
   AREA_MONSTERS_CACHE,
   AREA_MONSTERS_MAX_ENTRIES,
+  AREA_ROUTES_CACHE,
+  AREA_ROUTES_MAX_ENTRIES,
   DEFERRED_BACKDROP_AREA_IDS,
   DEFERRED_BACKDROP_URL,
+  DEFERRED_BGM_BASENAMES,
+  DEFERRED_BGM_GLOBS,
+  DEFERRED_BGM_URL,
   DEFERRED_MONSTER_BASENAMES,
   DEFERRED_MONSTER_GLOBS,
   DEFERRED_MONSTER_URL,
+  DEFERRED_ROUTE_BASENAMES,
+  DEFERRED_ROUTE_GLOBS,
+  DEFERRED_ROUTE_URL,
+  DEFERRED_STORY_BASENAMES,
+  DEFERRED_STORY_GLOBS,
+  DEFERRED_STORY_URL,
   deferredBackdropArea,
   deferredMonsterArea,
   isPrecacheExempt,
   MAX_PWA_ICON_BYTES,
+  PWA_PRECACHE_GLOBS,
+  STORY_PICTURES_CACHE,
+  STORY_PICTURES_MAX_ENTRIES,
 } from './lib/pwa-files.ts'
 
 const NOINDEX = '<meta name="robots" content="noindex, nofollow" />'
@@ -65,6 +86,21 @@ describe('containsText', () => {
 })
 
 describe('物語（M22。本番の dist にも入れる。Q7）', () => {
+  it.each(Object.entries(talkPictures))(
+    '%s の会話の立ち絵は指定の縦横比で、閉じ目も同寸',
+    (id, pose) => {
+      const size = (name: string) =>
+        webpSize(
+          readFileSync(resolve(import.meta.dirname, '../src/story/assets', `talk-${name}.webp`)),
+        )
+      const body = size(id)
+      assert(body !== null)
+      const actual = body.width / body.height
+      expect(Math.abs(actual - pose.aspect) / actual).toBeLessThanOrEqual(ASPECT_TOLERANCE)
+      if (pose.blink) expect(size(`${id}-blink`)).toEqual(body)
+    },
+  )
+
   it('目印は、それぞれのファイルに本当にある', () => {
     for (const [file, markers] of Object.entries(STORY_MARKERS_BY_FILE)) {
       const source = readFileSync(resolve(import.meta.dirname, '..', file), 'utf8')
@@ -259,6 +295,15 @@ describe('checkDist', () => {
       media: [{ path: 'assets/big-a1.webp', bytes: MAX_IMAGE_BYTES + 1 }],
     })
     expect(big.errors.join('\n')).toContain('big-a1.webp')
+    const bgm = { path: 'assets/home-AbCdEfGh.mp3', bytes: MAX_BGM_BYTES }
+    expect(checkDist({ ...media, media: [bgm] }).errors).toEqual([])
+    for (const file of [
+      { ...bgm, bytes: MAX_BGM_BYTES + 1 },
+      { ...bgm, path: 'assets/click-AbCdEfGh.mp3' },
+      { ...bgm, path: 'assets/home-AbCdEfGh.webp' },
+    ]) {
+      expect(checkDist({ ...media, media: [file] }).errors.join('\n')).toContain(file.path)
+    }
     const many = Array.from({ length: Math.ceil(MAX_MEDIA_TOTAL_BYTES / 200_000) + 1 }, (_, i) => ({
       path: `assets/a${i}.webp`,
       bytes: 200_000,
@@ -298,7 +343,18 @@ describe('PWA（M18 の D9）', () => {
   const allFiles = [...served, '_headers', 'sw.js', 'workbox-a1b2.js', 'assets/f-a1.woff']
 
   it('Service Worker の一覧を読む', () => {
+    expect(precacheUrls('precacheAndRoute([{ "url": "/index.html" }])')).toEqual(['index.html'])
     expect(precacheUrls(sw(['index.html', 'assets/a.js']))).toEqual(['index.html', 'assets/a.js'])
+  })
+
+  it('物語の効果音も先に保存し、オフラインで再生できるようにする', () => {
+    const sound = 'assets/click-BbQgPSfF.mp3'
+    expect(PWA_PRECACHE_GLOBS.some((glob) => matchesGlob(sound, glob))).toBe(true)
+    expect(isPrecacheExempt(sound)).toBe(false)
+    const files = [...allFiles, sound]
+    expect(
+      checkPwa({ swContent: sw(served), hasManifest: true, allFiles: files }).errors.join('\n'),
+    ).toContain(sound)
   })
 
   it('配るファイルがすべて先に保存され、manifest とアイコンがあれば、エラーなし', () => {
@@ -646,5 +702,179 @@ describe('先に保存しないモンスターの絵（M28 の前の案B）', ()
     expect(
       DEFERRED_MONSTER_URL?.test(`/assets/${DEFERRED_MONSTER_BASENAMES[0]}-AbCdEfGh.webp`),
     ).toBe(true)
+  })
+})
+
+describe('章ごとに保存する物語の挿絵', () => {
+  const served = [
+    'pwa-192.png',
+    'pwa-512.png',
+    'maskable-512.png',
+    'apple-touch-icon.png',
+    'assets/stars-night-AbCdEfGh.webp',
+  ]
+  const deferred = ['assets/stars-AbCdEfGh.webp', 'assets/story-festival-tags-Ab_d-fGh.webp']
+  const files = [...served, ...deferred]
+  const precache = served.map((url) => `{url:"${url}"}`).join(',')
+  const pattern = /\/assets\/(?:stars|story-festival-tags)-[\w-]{8}\.webp$/
+  const route = `s.registerRoute(${pattern},new s.CacheFirst({cacheName:"${STORY_PICTURES_CACHE}",plugins:[new s.ExpirationPlugin({maxEntries:4})]}),"GET")`
+  const swContent = `precacheAndRoute([${precache}]);${route}`
+  const input = {
+    swContent,
+    hasManifest: true,
+    allFiles: files,
+    storyPictures: ['stars', 'story-festival-tags'],
+    bytes: Object.fromEntries(files.map((f) => [f, deferred.includes(f) ? 1000 : 0])),
+  }
+
+  it('対象の挿絵だけを初回保存から外し、章ごとに保存する量を別に数える', () => {
+    const report = checkPwa(input)
+    expect(report.errors).toEqual([])
+    expect(report.notes.join('\n')).toContain('先に保存しない物語の挿絵 2 個、合計 2kB')
+    expect(report.notes.join('\n')).toContain('先に保存する量 0kB')
+  })
+
+  it('初回保存への混入、保存先の漏れや巻き込み、保存数の不足を検出する', () => {
+    for (const [content, message] of [
+      [`${swContent};{url:"${deferred[0]}"}`, 'が先に保存の一覧に入っています'],
+      [precache, 'story-pictures）がありません'],
+      [swContent.replace('stars|', ''), 'story-pictures の決まりに当たりません'],
+      [swContent.replace('stars|', 'stars|stars-night|'), 'story-pictures の対象外'],
+      [swContent.replace('maxEntries:4', 'maxEntries:3'), 'maxEntries（3）'],
+    ] as const) {
+      expect(checkPwa({ ...input, swContent: content }).errors.join('\n')).toContain(message)
+    }
+  })
+
+  it('ハッシュが8文字でない場合や同名の挿絵が重複した場合に検出する', () => {
+    const bad = [
+      ...served,
+      'assets/stars-AbCdEfG.webp',
+      'assets/story-festival-tags-Ab_d-fGh.webp',
+      'assets/story-festival-tags-12345678.webp',
+    ]
+    const errors = checkPwa({ ...input, allFiles: bad }).errors.join('\n')
+    expect(errors).toContain('stars が dist に 0 件')
+    expect(errors).toContain('story-festival-tags が dist に 2 件')
+  })
+
+  it('実データの全件で保存先と除外の対象が一致し、似た名前の画像には当たらない', () => {
+    expect(new Set(DEFERRED_STORY_BASENAMES).size).toBe(DEFERRED_STORY_BASENAMES.length)
+    expect(STORY_PICTURES_MAX_ENTRIES).toBe(DEFERRED_STORY_BASENAMES.length * 2)
+    for (const base of DEFERRED_STORY_BASENAMES) {
+      const file = `assets/${base}-Ab_d-fGh.webp`
+      expect(DEFERRED_STORY_GLOBS.filter((glob) => matchesGlob(file, glob))).toHaveLength(1)
+      expect(DEFERRED_STORY_URL?.test(`/${file}`)).toBe(true)
+      expect(DEFERRED_MONSTER_URL?.test(`/${file}`)).toBe(false)
+      expect(DEFERRED_BACKDROP_URL.test(`/${file}`)).toBe(false)
+    }
+    for (const path of [
+      ...served,
+      'assets/hat-123456789.webp',
+      'assets/story-festival-12345678.webp',
+    ]) {
+      expect(DEFERRED_STORY_URL?.test(`/${path}`)).toBe(false)
+      expect(DEFERRED_STORY_GLOBS.some((glob) => matchesGlob(path, glob))).toBe(false)
+    }
+  })
+})
+
+describe('エリア別に保存するステージ地図・木札', () => {
+  const served = [
+    'pwa-192.png',
+    'pwa-512.png',
+    'maskable-512.png',
+    'apple-touch-icon.png',
+    'assets/world-map-1-AbCdEfGh.webp',
+    'assets/forest-route-AbCdEfGh.webp',
+    'assets/forest-sign-AbCdEfGh.webp',
+    'assets/sheet-cave-AbCdEfGh.webp',
+  ]
+  const deferred = DEFERRED_BACKDROP_AREA_IDS.flatMap((id) => [
+    `assets/${id}-route-Ab_d-fGh.webp`,
+    `assets/${id}-sign-Ab_d-fGh.webp`,
+  ])
+  const precache = served.map((url) => `{url:"${url}"}`).join(',')
+  const route = `s.registerRoute(${DEFERRED_ROUTE_URL},new s.CacheFirst({cacheName:"${AREA_ROUTES_CACHE}",plugins:[new s.ExpirationPlugin({maxEntries:${AREA_ROUTES_MAX_ENTRIES}})]}),"GET")`
+  const input = {
+    swContent: `precacheAndRoute([${precache}]);${route}`,
+    hasManifest: true,
+    allFiles: [...served, ...deferred],
+    areaRoutes: DEFERRED_ROUTE_BASENAMES,
+    bytes: Object.fromEntries(deferred.map((file) => [file, 1000])),
+  }
+
+  it('世界地図と森を初回に残し、以降の15エリア分は2世代を別に保存する', () => {
+    for (const file of input.allFiles) {
+      expect(DEFERRED_ROUTE_GLOBS.some((glob) => matchesGlob(file, glob))).toBe(
+        deferred.includes(file),
+      )
+    }
+    expect(AREA_ROUTES_MAX_ENTRIES).toBe(60)
+    const report = checkPwa(input)
+    expect(report.errors).toEqual([])
+    expect(report.notes.join('\n')).toContain('ステージ地図・木札 30 個、合計 30kB')
+    expect(report.notes.join('\n')).toContain('先に保存する量 0kB')
+  })
+
+  it('地図の欠落・木札の初回保存への混入・取得時の保存先の漏れを検出する', () => {
+    const missing = checkPwa({ ...input, allFiles: [...served, ...deferred.slice(1)] })
+    expect(missing.errors.join('\n')).toContain('ステージ地図・木札 cave-route が dist に 0 件')
+    const early = checkPwa({ ...input, swContent: `${input.swContent};{url:"${deferred[1]}"}` })
+    expect(early.errors.join('\n')).toContain('が先に保存の一覧に入っています')
+    expect(checkPwa({ ...input, swContent: precache }).errors.join('\n')).toContain(
+      'area-routes）がありません',
+    )
+  })
+})
+
+describe('必要な場面で保存する道中・物語の曲', () => {
+  const served = [
+    'pwa-192.png',
+    'pwa-512.png',
+    'maskable-512.png',
+    'apple-touch-icon.png',
+    'assets/title-AbCdEfGh.mp3',
+    'assets/map-AbCdEfGh.mp3',
+    'assets/forest-AbCdEfGh.mp3',
+    'assets/battle-AbCdEfGh.mp3',
+    'assets/boss-AbCdEfGh.mp3',
+    'assets/steps-AbCdEfGh.mp3',
+    'assets/ice-AbCdEfGh.webp',
+    'assets/home-AbCdEfGh.webp',
+    'assets/castle-bell-AbCdEfGh.mp3',
+  ]
+  const deferred = DEFERRED_BGM_BASENAMES.map((area) => `assets/${area}-Ab_d-fGh.mp3`)
+  const precache = served.map((url) => `{url:"${url}"}`).join(',')
+  const route = `s.registerRoute(${DEFERRED_BGM_URL},new s.CacheFirst({cacheName:"${AREA_BGM_CACHE}",plugins:[new s.ExpirationPlugin({maxEntries:${AREA_BGM_MAX_ENTRIES}})]}),"GET")`
+  const input = {
+    swContent: `precacheAndRoute([${precache}]);${route}`,
+    hasManifest: true,
+    allFiles: [...served, ...deferred],
+    areaBgm: DEFERRED_BGM_BASENAMES,
+    bytes: Object.fromEntries(deferred.map((file) => [file, 200_000])),
+  }
+
+  it('11曲を後から保存し、主題・地図・通常戦・ぬし戦・森・効果音と同名の絵は初回保存に残す', () => {
+    expect(new Set(DEFERRED_BGM_BASENAMES)).toEqual(new Set(LATER_RECORDING_IDS))
+    for (const file of input.allFiles) {
+      expect(DEFERRED_BGM_GLOBS.some((glob) => matchesGlob(file, glob))).toBe(
+        deferred.includes(file),
+      )
+    }
+    const report = checkPwa(input)
+    expect(report.errors).toEqual([])
+    expect(report.notes.join('\n')).toContain('道中・物語の曲 11 曲、合計 2200kB')
+    expect(report.notes.join('\n')).toContain('先に保存する量 0kB')
+  })
+
+  it('曲の欠落、初回保存への混入、取得時に保存する決まりの漏れを検出する', () => {
+    const missing = checkPwa({ ...input, allFiles: [...served, ...deferred.slice(1)] })
+    expect(missing.errors.join('\n')).toContain('道中・物語の曲 cave が dist に 0 件')
+    const early = checkPwa({ ...input, swContent: `${input.swContent};{url:"${deferred[0]}"}` })
+    expect(early.errors.join('\n')).toContain('が先に保存の一覧に入っています')
+    expect(checkPwa({ ...input, swContent: precache }).errors.join('\n')).toContain(
+      'area-bgm）がありません',
+    )
   })
 })

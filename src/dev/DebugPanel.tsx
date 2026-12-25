@@ -57,15 +57,19 @@ export type DebugPanelProps = {
 
 export default function DebugPanel({ state, dispatch, play, story, talking }: DebugPanelProps) {
   const params = new URLSearchParams(window.location.search)
-  const forest = params.has('forest') || params.has('route')
+  const routeRequested = params.has('forest') || params.has('route')
   const [routeArea, setRouteArea] = useState(
     () => trialAreas.find((a) => a === params.get('route')) ?? 'forest',
   )
   const toy = params.has('toyland')
   const temple = !toy && params.has('seatemple')
   const trialId = toy ? 'toyland' : temple ? 'seatemple' : 'volcano'
+  const battleRequested = toy || temple || params.has('volcano')
+  const trialLabel = toy ? 'おもちゃの国' : temple ? '海の底の神殿' : '火山'
+  // ホーム画面からは章指定のない /?debug で起動する。専用の試遊リンクだけ戦闘を優先する。
+  const [chooseChapter, setChooseChapter] = useState(routeRequested || !battleRequested)
   const [open, setOpen] = useState(
-    () => state.route === 'title' && (forest || toy || temple || params.has('volcano')),
+    () => state.route === 'title' && (routeRequested || battleRequested),
   )
   const [trial, setTrial] = useState<Trial>('boss')
   const [listening, setListening] = useState<TrackId | null>(null)
@@ -74,8 +78,9 @@ export default function DebugPanel({ state, dispatch, play, story, talking }: De
   const ctx = readyCtx(state)
   const trialArea =
     open && state.route === 'title'
-      ? ctx?.index.areaById.get(forest ? routeArea : trialId)
+      ? ctx?.index.areaById.get(chooseChapter ? routeArea : trialId)
       : undefined
+  const chapters = ctx?.content.areas.filter((a) => trialAreas.includes(a.id)) ?? []
   const [prepared, setPrepared] = useState(false)
   // 試遊では一覧を経由しない。戦闘開始時の絵の写しを取る前に敵と仲間の読み込みを済ませる。
   useEffect(() => {
@@ -93,6 +98,12 @@ export default function DebugPanel({ state, dispatch, play, story, talking }: De
   // 進行中のステージのエリア。なければ、ステージを選ぶ画面で開いているエリア（ボスの まえへ で鍵を外す）
   const areaId = save?.run?.areaId ?? (state.route === 'stages' ? state.stageAreaId : null) ?? null
   const area = areaId === null || ctx === null ? undefined : ctx.index.areaById.get(areaId)
+  const trackName = (id: TrackId) => {
+    if (id === 'title') return 'メインテーマ'
+    if (id === 'map') return '冒険の地図'
+    const field = ctx?.index.areaById.get(id)
+    return field === undefined ? id : toPlainText(field.name)
+  }
   const log = save === null ? undefined : state.playtestLog.players[save.id]
   const inRun = save !== null && ctx !== null && save.run !== null && !talking
   /** 次へ進むと、道中の会話が出る */
@@ -124,22 +135,31 @@ export default function DebugPanel({ state, dispatch, play, story, talking }: De
       </button>
       {open ? (
         <div className="mt-1 flex max-h-[70dvh] flex-col gap-2 overflow-auto rounded border border-stone-400 bg-stone-50/95 p-2">
-          {forest && trialArea !== undefined ? (
+          {trialArea !== undefined && (
+            <button
+              type="button"
+              className={button}
+              onClick={() => setChooseChapter(!chooseChapter)}
+            >
+              {chooseChapter ? `${trialLabel}の戦闘テストに切り替える` : '章と面を選ぶ'}
+            </button>
+          )}
+          {chooseChapter && trialArea !== undefined ? (
             <section className="grid gap-1 rounded border border-emerald-500 bg-emerald-50 p-2">
-              <strong className="text-sm">第1〜12章・全92面</strong>
+              <strong className="text-sm">
+                第1〜{chapters.length}章・全{chapters.reduce((n, a) => n + a.stages.length, 0)}面
+              </strong>
               <select
                 className="rounded border bg-white p-2 text-base"
                 aria-label="試す章"
                 value={routeArea}
                 onChange={(e) => setRouteArea(e.target.value)}
               >
-                {ctx?.content.areas
-                  .filter((a) => trialAreas.includes(a.id))
-                  .map((a) => (
-                    <option key={a.id} value={a.id}>
-                      第{a.order}章　{toPlainText(a.name)}
-                    </option>
-                  ))}
+                {chapters.map((a) => (
+                  <option key={a.id} value={a.id}>
+                    第{a.order}章　{toPlainText(a.name)}
+                  </option>
+                ))}
               </select>
               <span>
                 選んだ面まで開いた新しい冒険で、一覧を表示します。
@@ -170,9 +190,7 @@ export default function DebugPanel({ state, dispatch, play, story, talking }: De
             </section>
           ) : trialArea !== undefined ? (
             <section className="grid gap-1 rounded border border-amber-500 bg-amber-50 p-2">
-              <strong className="text-sm">
-                {toy ? 'おもちゃの国' : temple ? '海の底の神殿' : '火山'}で試す（ふつう）
-              </strong>
+              <strong className="text-sm">{trialLabel}で試す（ふつう）</strong>
               {toy || temple ? (
                 <button
                   type="button"
@@ -271,7 +289,7 @@ export default function DebugPanel({ state, dispatch, play, story, talking }: De
               disabled={talking || state.storage === 'loading' || state.storage === 'writeFailed'}
               onClick={() => dispatch({ type: 'navigate', route: 'title', now: Date.now() })}
             >
-              {toy ? 'おもちゃの国' : temple ? '神殿' : '火山'}で試す（タイトルに戻って選ぶ）
+              {chooseChapter ? '章と面を選ぶ' : `${trialLabel}で試す`}（タイトルに戻って選ぶ）
             </button>
           ) : null}
           <div className="grid grid-cols-2 gap-1">
@@ -559,7 +577,9 @@ export default function DebugPanel({ state, dispatch, play, story, talking }: De
             </button>
           </div>
           <div>
-            <div className="mb-1">BGM を きく（いま：{listening ?? 'ばめんの きょく'}）</div>
+            <div className="mb-1">
+              BGM を きく（いま：{listening === null ? 'ばめんの きょく' : trackName(listening)}）
+            </div>
             <div className="grid grid-cols-3 gap-1">
               {TRACK_IDS.map((id) => (
                 <button
@@ -571,7 +591,7 @@ export default function DebugPanel({ state, dispatch, play, story, talking }: De
                     setBgmOverride(id)
                   }}
                 >
-                  {id}
+                  {trackName(id)}
                 </button>
               ))}
               <button

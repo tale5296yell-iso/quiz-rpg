@@ -54,9 +54,9 @@ describe('deferredMonsterImages（本番のデータ）', () => {
     }
   })
 
-  it('おもちゃの国までの絵とファイルの数を確かめる', () => {
-    expect(images).toHaveLength(140)
-    expect(deferredMonsterFiles(images, catalog)).toHaveLength(286)
+  it('魔王の城までの絵とファイルの数を確かめる', () => {
+    expect(images).toHaveLength(184)
+    expect(deferredMonsterFiles(images, catalog)).toHaveLength(316)
   })
 
   it('ファイルは art.json にある差分だけ（無い -blink を作らない）', () => {
@@ -67,7 +67,7 @@ describe('deferredMonsterImages（本番のデータ）', () => {
       expect(set, file).toBeDefined()
       if (match?.[2] === '-blink') expect(set?.eyes).toBeDefined()
       if (match?.[2] === '-noarms') expect(set?.arms).toBeDefined()
-      if (match?.[2] === '-defeated') expect(set?.defeated).toBe(true)
+      expect(file).not.toMatch(/-defeated$/)
     }
   })
 })

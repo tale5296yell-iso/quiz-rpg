@@ -25,7 +25,7 @@ export type NewSaveParams = {
 export function newSave(params: NewSaveParams): Save {
   return {
     id: params.id,
-    schemaVersion: 12,
+    schemaVersion: 13,
     updatedAt: params.now,
     profile: {
       name: params.name,
@@ -190,7 +190,7 @@ export function nextEnemyAttack(
   ctx: GameContext,
 ): { readonly perHit: number; readonly sweep: boolean } | null {
   const battle = save.run?.battle
-  if (battle === null || battle === undefined || battle.isTutorial) return null
+  if (battle === null || battle === undefined || battle.isTutorial || battle.shadowHide) return null
   const monster = ctx.index.monsterById.get(battle.monsterId)
   if (monster === undefined) return null
   const { attack } = enemyStats(monster, battle.difficulty, ctx.balance)
@@ -211,10 +211,10 @@ export function dangerMemberIds(save: Save, ctx: GameContext): string[] {
   if (next === null) return []
   const active = activeMembers(run.members)
   const guard = battle.cover ? guardState(save, battle, next.sweep, ctx) : null
-  const perHit = guard?.waveWall ? guard.reduce(next.perHit) : next.perHit
+  const perHit = guard?.waveWall || guard?.guardCircle ? guard.reduce(next.perHit) : next.perHit
   const limit = perHit * ctx.balance.danger.hpAtOrBelowEnemyAttackTimes
   // 全体攻撃を かばう で受ける子は、全員の分を受ける（いその決定 2026-12-11）
-  const coverBy = next.sweep && !guard?.waveWall ? (battle.cover?.by ?? null) : null
+  const coverBy = next.sweep && !guard?.skipCover ? (battle.cover?.by ?? null) : null
   return active
     .filter((m) => m.hp <= (m.id === coverBy ? limit * active.length : limit))
     .map((m) => m.id)

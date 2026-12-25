@@ -3,6 +3,7 @@
 
 import { normalizePlayerName } from '../data/playerName.ts'
 import { type Save, SaveSchema } from '../data/saveSchema.ts'
+import { validEffects } from '../game/battleEffects.ts'
 import type { GameContext } from '../game/context.ts'
 import { type RepairKind, repairSave } from '../game/repair.ts'
 import { type MigrateFailure, type MigrateOptions, migrateSave } from './migrate.ts'
@@ -22,7 +23,8 @@ export function decodeSave(
   const migrated = migrateSave(raw, options)
   if (!migrated.ok) return migrated
   const parsed = SaveSchema.safeParse(migrated.raw)
-  if (!parsed.success || !validLegacyDefeatExp(parsed.data)) return { ok: false, reason: 'invalid' }
+  if (!parsed.success || !validLegacyDefeatExp(parsed.data) || !validEffects(parsed.data, ctx))
+    return { ok: false, reason: 'invalid' }
   // 名前は画面のメッセージに差し込むので、作成の画面と同じ決まりを満たすものだけを通す（M3 の D8）
   if (normalizePlayerName(parsed.data.profile.name) !== parsed.data.profile.name) {
     return { ok: false, reason: 'invalid' }

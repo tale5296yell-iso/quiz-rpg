@@ -261,6 +261,7 @@
 /* 足元の高さ：HUD が舞台に 30px 重なるので、その上に間をあける。高い画面ほど上げる（ユーザーの指摘、2026-12-09） */
 .mon-stage {
   --mon-bottom: clamp(34px, 16cqh, 64px);
+  --lunge-step: clamp(3px, var(--mon-bottom) - 31px, 14px);
   /* ザコはもう少し小さく（いその指摘、2026-12-11。0.55・180px → 0.5・164px） */
   --mon-h: min(164px, calc((100cqh - 36px - var(--mon-bottom)) * 0.5));
   position: absolute;
@@ -271,19 +272,23 @@
   width: min(94cqw, calc(var(--mon-h) * 1.35));
   transform: translateX(-50%);
 }
-/* ぬしは大きく：舞台の高さいっぱいより大きくし、足もとは仲間の帯の後ろに隠す（収まりきらない大きさに見せる。
-   ぬしは等身が高く、全身を収めると顔が小さく こぢんまり見えた。いその指摘 2026-12-11）。
-   絵の上端を名札・HP ゲージのすぐ下にそろえ、上げられるだけ上げる（下を隠しすぎない。同日の指摘）。
-   背の高い画面では、下が仲間の帯から浮かないよう、少なくとも帯の後ろに入る所まで下げる。
-   後ろに うっすら暗い気配（動かさない） */
+/* ぬしは名札と仲間の帯の間を使い切る。100cqh は名札の増分を引いた舞台の高さ。
+   名札の下端 61px ＋ 呼吸の余白 10px、仲間の帯の重なり 30px ＋ 足元の余白 6px を確保する。
+   右端は進み具合の縦の札（右 8px ＋ 幅 28px）をよけ、呼吸で横に 3% 広がる分も残す。 */
 .mon-stage-boss {
-  /* ぬしごとの寄り方（BattleScene の BOSS_FRAMING。--boss-zoom は高さの倍率） */
-  --mon-h: calc(min(420px, calc(100cqh - 40px)) * var(--boss-zoom, 0.855));
-  /* 名札が伸びた分だけ、ぬしの頭の位置も下げる。 */
-  --boss-top: calc(66px + var(--plate-extra));
-  top: max(var(--boss-top), calc(100cqh + var(--plate-extra) - 16px - var(--mon-h)));
-  bottom: auto;
-  width: min(108cqw, calc(var(--mon-h) * 1.2));
+  /* 足先が仲間の帯に入らないよう、踏み込みも下端の余白に収める。 */
+  --lunge-step: 5px;
+  --lunge-zoom: 1.05;
+  --mon-h: min(
+    calc(100cqh - 107px - var(--boss-tip-space, 0px)),
+    calc(min(420px, 100cqh - 40px) * var(--boss-zoom, 0.855))
+  );
+  bottom: calc(36px + var(--boss-tip-space, 0px));
+  width: min(calc(96cqw - 76px), calc(var(--mon-h) * 1.2));
+}
+/* ぬしの大きさは BOSS_FRAMING で決まる。会話などの拡大率を重ねると、頭が名札の裏に入る。 */
+.mon-stage-boss > .monster-art > :is(.monster-art-frame, .mon-ground) {
+  --art-scale-cap: 1;
 }
 .mon-stage-boss::before {
   content: "";
@@ -302,6 +307,43 @@
   /* 戦闘の画面は上に空があるので、1.3 を越える scale も効かせる（monsterArt.css） */
   --art-scale-cap: 1.6;
 }
+/* 横幅で縮んでいた大柄な敵も、足元を固定したまま戦闘用の倍率で表示する。
+   左右に呼吸と攻撃の動きの余白を取り、上は進行表示の下まで。
+   箱の高さの2倍＋36px＋名札の増分が、舞台上端から足元までの距離の下限。 */
+.mon-stage:not(.mon-stage-boss) > .monster-art > :is(.monster-art-frame, .mon-ground) {
+  flex-shrink: 0;
+  max-width: min(
+    124cqw,
+    86vw,
+    calc(min(200cqh - 60px, var(--tip-room, 200cqh)) * var(--art-aspect))
+  );
+}
+/* 絵と同じ枠を足もとに固定。足先の濃い影を、広くぼかした影に重ねる。 */
+.mon-stage .mon-ground {
+  position: absolute;
+  bottom: 0;
+  pointer-events: none;
+}
+/* グリッフの爪の下には原画の約8％の余白がある。 */
+.mon-stage [data-sprite="guriffu"] .mon-ground {
+  bottom: 6%;
+}
+.mon-ground .monster-art-shadow {
+  left: 2%;
+  right: 2%;
+  height: 14%;
+  bottom: -5%;
+  background:
+    radial-gradient(ellipse 37% 26%, rgb(24 16 26 / 0.36), transparent),
+    radial-gradient(ellipse closest-side, rgb(25 20 32 / 0.34) 20%, transparent);
+}
+/* 滑空中は薄い影だけを少し下げる。縦の短い画面では仲間の帯までの余白が小さい。 */
+[data-footing="floating"] .monster-art-shadow {
+  bottom: calc(-5% - clamp(2px, 30cqh - 20px, 12px));
+  height: 10%;
+  background: radial-gradient(ellipse 35% 50%, rgb(25 20 32 / 0.28), transparent);
+}
+
 /* .monster-art は size のコンテナー（monsterArt.css）なので、cqh は箱の高さ */
 .mon-stage .monster-emoji {
   font-size: 60cqh;
@@ -323,19 +365,37 @@
   top: auto;
   bottom: 36px;
 }
-/* 縦が短い端末では、案内がある間だけ大きい敵の絵を抑える。
-   敵の箱・仲間の帯・問題・4択の位置は変えない。 */
+/* 小さい舞台では案内を横に並べ、長い説明でもぬしが豆粒になるのを防ぐ。 */
+@container (height < 310px) {
+  .mon-stage-boss:has(+ .scene-tip) {
+    --mon-h: min(100cqh - 107px, 39cqw);
+    bottom: 36px;
+    left: 21%;
+    width: 38cqw;
+  }
+  .mon-stage-boss + .scene-tip {
+    left: 42%;
+    right: 6px;
+    top: calc(66px + var(--plate-extra));
+    align-items: center;
+  }
+  .mon-stage-boss + .scene-tip .qtip {
+    padding: 2px 6px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+}
+/* 縦が短い端末でも、長い案内の下に敵の姿が見えるようにする。 */
 @container (height < 360px) {
   .scene-tip .qtip {
     padding-block: 2px;
   }
-  .mon-stage:not(.mon-stage-boss):has(+ .scene-tip) > .monster-art {
-    --art-scale-cap: 1.4;
-  }
 }
 @container (height < 280px) {
-  .mon-stage:not(.mon-stage-boss):has(+ .scene-tip) > .monster-art {
-    --art-scale-cap: 1.2;
+  .scene-tip .qtip {
+    font-size: 13px;
+    line-height: 1.65;
+    padding-inline: 6px;
   }
 }
 
@@ -683,7 +743,7 @@
 /* レアモンスター（M16 の D3）：敵のまわりに金のきらめきを小さく続ける。動かすのは transform と opacity だけ */
 .mon-rare {
   position: absolute;
-  inset: -6% -4% 0;
+  inset: -3% -5% 0;
   z-index: 1;
   pointer-events: none;
 }
@@ -695,52 +755,51 @@
   background: radial-gradient(circle, #fff 0, #ffe27a 35%, transparent 70%);
   clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
   opacity: 0;
-  animation: mon-rare-twinkle 2.4s ease-in-out infinite;
+  animation: mon-rare-twinkle 3.2s ease-in-out infinite;
 }
 .mon-rare i:nth-child(1) {
-  left: 8%;
-  top: 18%;
+  left: 9%;
+  top: 21%;
+  animation-delay: -0.48s;
 }
 .mon-rare i:nth-child(2) {
-  left: 88%;
-  top: 10%;
-  animation-delay: 0.5s;
+  left: 86%;
+  top: 12%;
+  animation-delay: -2.3s;
 }
 .mon-rare i:nth-child(3) {
-  left: 94%;
-  top: 62%;
-  animation-delay: 1s;
+  left: 96%;
+  top: 67%;
+  animation-delay: -3s;
 }
 .mon-rare i:nth-child(4) {
-  left: 4%;
-  top: 70%;
-  animation-delay: 1.5s;
+  left: 6%;
+  top: 72%;
+  animation-delay: -1.7s;
 }
 .mon-rare i:nth-child(5) {
-  left: 52%;
-  top: 0;
-  animation-delay: 1.9s;
+  left: 63%;
+  top: 4%;
+  animation-delay: -1.1s;
 }
 @keyframes mon-rare-twinkle {
-  0%,
+  0% {
+    opacity: 0;
+    transform: translateY(3px) scale(0.25);
+  }
+  14% {
+    opacity: 1;
+    transform: scale(1.15) rotate(12deg);
+  }
+  34%,
   100% {
     opacity: 0;
-    transform: scale(0.4) rotate(0deg);
-  }
-  20% {
-    opacity: 1;
-    transform: scale(1.1) rotate(30deg);
-  }
-  45% {
-    opacity: 0;
-    transform: scale(0.6) rotate(60deg);
+    transform: translateY(-5px) scale(0.3) rotate(25deg);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  /* 動かさず、光らせるだけ */
-  .mon-rare i {
-    animation: none;
-    opacity: 0.85;
+  .mon-rare {
+    display: none;
   }
 }
 
@@ -2694,6 +2753,15 @@
   gap: 8px;
   border-color: #d7ad5f;
   top: calc(66px + var(--plate-extra));
+}
+/* ぬしの戦闘では、進み具合を目標の下に縦に並べ、翼や角と重ねない。 */
+.battle .scene .prog:has(+ .mon-stage-boss) {
+  flex-direction: column;
+  gap: 6px;
+  padding: 7px 5px;
+  background:
+    linear-gradient(#ae8742, #c19045) center top 12px / 1px calc(100% - 28px) no-repeat,
+    linear-gradient(#21374aeb, #081423ef);
 }
 .battle .scene .prog i {
   width: 8px;

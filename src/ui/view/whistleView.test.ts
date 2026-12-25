@@ -106,6 +106,16 @@ describe('笛のボタン（ステージ一覧）', () => {
     for (const m of v.faces) expect(beaten.includes(m.id) || m.id === forest.bossId).toBe(true)
   })
 
+  it('かけらを使う前に表示した最低 Lv で、森の子が仲間になる', () => {
+    const save = ready(COST)
+    const high = veteran(BALANCE.expTable[30])
+    const player = { ...save, progress: { ...save.progress, companions: high.progress.companions } }
+    const view = whistleConfirmView(player, forest, ctx)
+    expect(view.levelFloor).toBe(31)
+    const blown = act(player, { type: 'blowWhistle', areaId: 'forest', seed: 1 }, ctx)
+    expect(whistleResultView(blown, null, ctx)?.levelTo).toBe(view.levelFloor)
+  })
+
   it('ステージクリアの一言は、笛をもらっていて かけらが足り、候補がいるとき', () => {
     expect(stageClearWhistleHint(ready(COST), forest, ctx)).toBe(true)
     expect(stageClearWhistleHint(ready(COST - 1), forest, ctx)).toBe(false)

@@ -49,6 +49,29 @@ const urls = {
 }
 
 describe('monsterArtView（M8 の C9）', () => {
+  it('会話では立ち絵と同じ姿勢のまばたきだけを重ね、戦闘や図鑑には持ち込まない', () => {
+    const art = { emoji: '🐻', image: 'kumagon' }
+    const pose = { aspect: 1.1, url: '/talk.webp', blink: '/talk-blink.webp' }
+    const normal = monsterArtView(art, catalog, urls, [])
+    expect(monsterArtView(art, catalog, urls, [], 'normal', pose)).toMatchObject({
+      kind: 'image',
+      aspect: pose.aspect,
+      scale: 0.8,
+      calm: true,
+      base: pose.url,
+      full: null,
+      arms: [],
+      blink: { url: pose.blink, eyes: null },
+      urls: [pose.url, pose.blink],
+    })
+    expect(monsterArtView(art, catalog, urls, [pose.blink], 'normal', pose)).toMatchObject({
+      base: pose.url,
+      blink: null,
+    })
+    expect(monsterArtView(art, catalog, urls, [pose.url], 'normal', pose)).toEqual(normal)
+    expect(monsterArtView(art, catalog, urls, [], 'battle', pose)).toEqual(normal)
+  })
+
   it('戦闘だけの倍率で図鑑・仲間・物語の絵は大きくならない。指定がなければ共通の倍率を使う', () => {
     const art = { emoji: '🍄', image: 'kinokon' }
     const sized = {
@@ -489,4 +512,31 @@ describe('prefetchBackdropUrls（M25 の D5：行けるエリアの背景を裏�
     const { [backdropFile('cave-lair')]: _gone, ...rest } = urls
     expect(prefetchBackdropUrls(areas, ['forest'], rest)).not.toContain(u('cave-lair'))
   })
+})
+
+it('まぶたを描く方式に切り替えた子も、仲間の丸には顔を大きく出す', () => {
+  for (const image of [
+    'tsukikujira',
+    'mahorou',
+    'fudeimori',
+    'shokan',
+    'akarisabi',
+    'gouen',
+    'tamategame',
+    'kadoban',
+    'chinana',
+  ]) {
+    const url = '/assets/' + image + '.webp'
+    const view = monsterFaceView(
+      { image, emoji: '🐋' },
+      { monsters: { [image]: { aspect: 1 } }, backdrops: {} },
+      { ['monsters/' + image]: url },
+      [],
+    )
+    expect(view.kind).toBe('image')
+    if (view.kind === 'image') {
+      expect(view.sizePct, image).toBeGreaterThanOrEqual(image === 'chinana' ? 100 : 140)
+      if (image === 'shokan') expect(view.sizePct).toBe(200)
+    }
+  }
 })

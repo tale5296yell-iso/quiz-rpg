@@ -119,7 +119,8 @@ export function battleFieldScene(
   if (scene.name === null || scene.backdrop === null) return null
   return {
     name: scene.name,
-    focusY: scene.backdrop.encounter[1],
+    // 月夜の飛び石は手前の岸まで見せる。足幅の広い子も水面に立たないようにする。
+    focusY: scene.name === 'darkforest-field-4' ? 0.93 : scene.backdrop.encounter[1],
   }
 }
 
@@ -152,14 +153,14 @@ export function placeField(
 ): Placement {
   const points = fieldNeedPoints(backdrop)
   if (landmarks?.top !== undefined) points.push([backdrop.vanish[0], landmarks.top])
-  const p = placeArt(box, backdrop.aspect, points, FIELD_INSETS, FIELD_MARGIN)
+  const p = placeArt(box, backdrop.aspect, points, FIELD_INSETS, FIELD_MARGIN, backdrop.vanish[0])
   if (landmarks === null) return p
   const markX = p.left + landmarks.mark * p.width
   if (landmarks.opposite !== undefined) {
     if (markX >= FIELD_MARGIN && p.left + landmarks.opposite * p.width <= box.width - FIELD_MARGIN)
       return p
     points.push([landmarks.mark, backdrop.vanish[1]], [landmarks.opposite, backdrop.vanish[1]])
-    return placeArt(box, backdrop.aspect, points, FIELD_INSETS, FIELD_MARGIN)
+    return placeArt(box, backdrop.aspect, points, FIELD_INSETS, FIELD_MARGIN, backdrop.vanish[0])
   }
   if (landmarks.mark > landmarks.encounter) {
     if (markX <= box.width) return p
@@ -178,7 +179,14 @@ export function placeField(
   if (left + landmarks.encounter * p.width <= box.width - right) return { ...p, left }
   points.push([landmarks.mark, backdrop.vanish[1]], [landmarks.encounter, backdrop.encounter[1]])
   const available = { ...box, width: Math.max(1, box.width - right + FIELD_MARGIN) }
-  return placeArt(available, backdrop.aspect, points, FIELD_INSETS, FIELD_MARGIN)
+  return placeArt(
+    available,
+    backdrop.aspect,
+    points,
+    FIELD_INSETS,
+    FIELD_MARGIN,
+    backdrop.vanish[0],
+  )
 }
 
 /** 歩く文の候補の数（進み具合で順に選ぶ。乱数は使わない） */
@@ -203,6 +211,7 @@ export function walkLineIndex(
 const scenicLines: Readonly<Record<string, readonly number[]>> = {
   'forest-field-steps': [3, 0],
   'cave-field-6': [3, 5],
+  'ruins-field-1': [4, 3],
   'ruins-field-5': [5],
   'ruins-field-6': [3, 0],
   'ruins-field-4': [3, 1, 2],

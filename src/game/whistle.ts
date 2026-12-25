@@ -6,7 +6,7 @@ import type { GameEvent, Save } from '../data/saveSchema.ts'
 import type { Area } from '../data/schema.ts'
 import type { GameContext } from './context.ts'
 import { addCompanionExp, duplicateExp, isMaxLevel } from './growth.ts'
-import { bondOf } from './party.ts'
+import { averageLevel, bondOf } from './party.ts'
 import { levelFromExp } from './progression.ts'
 import { nextFloat, type RngState } from './random.ts'
 import { areaRareIds, areaZakoIds, isRareMonster, isStageClearScene } from './stages.ts'
@@ -61,7 +61,12 @@ export function whistleBlock(save: Save, area: Area, ctx: GameContext): WhistleB
   return null
 }
 
-/** 笛で新しく来た子の Lv（そのエリアの入口の Lv。エリアの並びより先は最後の値） */
+/** 笛を吹く直前の編成で決める。控えや新しく来る子は平均に含めない。 */
+export function whistleLevelFloor(save: Save, ctx: GameContext): number {
+  return averageLevel(save, save.progress.party, ctx.balance) ?? 1
+}
+
+/** 新しい子に保証するエリア別の最低 Lv（そのエリアの入口の Lv。エリアの並びより先は最後の値） */
 export function joinLevel(area: Area, ctx: GameContext, kind: WhistleKind = 'zako'): number {
   const { joinLevels } = ctx.balance.whistle
   // ぬしは、そのぬしに勝った後にだけ来るので、次のエリアの入口の Lv（倒したころの Lv）で来る
@@ -123,7 +128,7 @@ export function rollWhistle(
 }
 
 /**
- * 来た子を仲間に入れる（新しい子は そのエリアの入口の Lv・来た回数1・顔ぶれに空きがあれば入れる。ダブりは経験値か かけら と来た回数 ＋1）。
+ * 来た子を仲間に入れる（新しい子は編成の平均とエリアの基準の高い方・来た回数1・顔ぶれに空きがあれば入れる。ダブりは経験値か かけら と来た回数 ＋1）。
  * 天井：ぬしに勝った後の笛なら、ぬしが来たら 0、来なければ ＋1（1回目の笛は動かさない）
  */
 export function arrive(
@@ -145,8 +150,9 @@ export function arrive(
     progress: { ...save.progress, whistle: { given: true, pity: nextPity } },
   }
   const existing = save.progress.companions.find((c) => c.id === id)
+  const floor = whistleLevelFloor(save, ctx)
   if (existing === undefined) {
-    const level = joinLevel(area, ctx, kind)
+    const level = Math.max(floor, joinLevel(area, ctx, kind))
     const exp = balance.expTable[level - 1] ?? 0
     const party =
       save.progress.party.length < PARTY_SIZE_MAX
@@ -181,7 +187,9 @@ export function arrive(
   const bondFrom = bondOf(existing.visits, balance)
   const visits = existing.visits + 1
   const bondTo = bondOf(visits, balance)
-  const atMax = isMaxLevel(existing.exp, balance)
+  // 先に平均まで追いつかせる。育てた分は減らさず、重複のボーナスはその後に判定する。
+  const baseExp = Math.max(existing.exp, balance.expTable[floor - 1] ?? 0)
+  const atMax = isMaxLevel(baseExp, balance)
   const exp = atMax ? 0 : duplicateExp(area, ctx)
   const shards =
     (atMax ? balance.growth.maxLevelDuplicateShards : 0) +
@@ -191,7 +199,9 @@ export function arrive(
     progress: {
       ...withPity.progress,
       shards: withPity.progress.shards + shards,
-      companions: withPity.progress.companions.map((c) => (c.id === id ? { ...c, visits } : c)),
+      companions: withPity.progress.companions.map((c) =>
+        c.id === id ? { ...c, visits, exp: baseExp } : c,
+      ),
     },
   }
   const grown = addCompanionExp(counted, id, exp, balance)

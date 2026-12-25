@@ -1,13 +1,7 @@
 // ステージ一覧の画面（M13 の D4）。地図の入り口を押すと、エリアの窓の代わりにこの画面へ切り替わる。
 // 上の帯：エリアの名前・テーマの一言（エリアの窓の中身を移した。つぎの目標は地図の下の帯にあるので、ここには出さない）。
-// 真ん中：ステージを縦に並べたカード（ユーザーの指摘で、道のように並べた丸い札から改めた。モバイルの RPG・
-//   パズルで定番の「章・ステージのカードの一覧」）。カードには、そのステージの道の絵を敷き、番号・クリアの印・
-//   記録（何問でクリア・コンボ）・次に遊ぶ所の札を入れる。最後はボスのカード（ボスの絵がのぞく。初クリアまでは影）。
-//   カードを押すと、画面の真ん中に「ステージの札」が ふわっと開く（ミッション3つ・記録・つれていく 仲間・［スタート！］。
-//   仲間の欄は M19 の D10：顔を押して3匹まで選ぶ。前回の顔ぶれが入っている）。
-//   ［✕］か札の外を押すと閉じる（ユーザーの指摘：カードの下に開く板は大きすぎた。2回目に押すのは大きなボタン）。
-//   まだの所も札は開いてミッションは見えるが、ボタンの代わりに一言。光っているカードは、最後に押したカード
-//   （最初は一番奥。このエリアに run があれば、そのステージ）。
+// エリア地図の道しるべを押して、目標・記録・仲間の手帳を開く。
+// 地図が使えないときも一覧から各面の詳細を開ける。
 // 下：［地図へ］、ぬしに勝ったら［修行］、［呼び笛］（M20 の D3。笛をもらっていて、このエリアで倒した子がいるとき。かけらの数と、吹けない理由）。
 // 判断は stageView・trainingView・whistleView（純粋関数）。
 // 背景はエリアの戦闘の背景（カードが読めるよう暗くする）。カードが入りきらないときは一覧だけをスクロールし、
@@ -16,6 +10,7 @@
 import { type CSSProperties, useEffect, useRef, useState } from 'react'
 import { toPlainText } from '../../../data/furigana.ts'
 import { ART_URLS } from '../../../data/load.ts'
+import { stageNumber } from '../../../game/stages.ts'
 import { say } from '../../../text/entry.ts'
 import { MAP, OUTCOME, STAGE, TRAINING, WHISTLE } from '../../../text/screens.ts'
 import { CmdButton } from '../../components/CmdButton.tsx'
@@ -32,6 +27,8 @@ import {
   monsterArtView,
 } from '../../view/artView.ts'
 import { companionsView } from '../../view/companionsView.ts'
+import { routeArt } from '../../view/routeArt.ts'
+import { stageRoute } from '../../view/stageRoute.ts'
 import {
   partyLevelNow,
   partyPickView,
@@ -50,9 +47,12 @@ import { ForestSprig, Motif, themeOf } from '../map/AreaSheet.tsx'
 import { enterStage, enterTraining, type PlayProps, sendGame } from '../shared.ts'
 import { WhistleConfirmSheet } from '../whistle/WhistleConfirmSheet.tsx'
 import { WhistleIcon } from '../whistle/WhistleIcon.tsx'
+import { JournalPage } from './JournalPage.tsx'
 import { CrownRow, crownsLabel, MissionList, MissionSheet, SheetDivider } from './Missions.tsx'
 import { PartyPicker } from './PartyPicker.tsx'
 import { PartySlots } from './PartySlots.tsx'
+import { RouteMarker, StageRoute } from './StageRoute.tsx'
+import { StageSwitchConfirm } from './StageSwitchConfirm.tsx'
 import { TrainingCard } from './TrainingCard.tsx'
 import { TrainingSheet } from './TrainingSheet.tsx'
 
@@ -60,7 +60,7 @@ export function StageSelectScreen(props: PlayProps) {
   const { state, save, ctx, dispatch, guard, fixedSeed, story } = props
   const mode = save.profile.display
   const area = state.stageAreaId === null ? undefined : ctx.index.areaById.get(state.stageAreaId)
-  const view = area === undefined ? null : stageSelectView(save, area)
+  const view = area === undefined ? null : stageSelectView(save, area, ctx)
   // 目安 Lv と並べる、今の顔ぶれの平均 Lv（M25 の D6）
   const partyLevel = partyLevelNow(save, ctx.balance)
   const [selected, setSelected] = useState<number | null>(null)
@@ -80,11 +80,16 @@ export function StageSelectScreen(props: PlayProps) {
   const [detailId, setDetailId] = useState<string | null>(null)
   /** 笛を吹く前の確かめの窓（いその指摘 2026-12-12：押すとすぐ吹けて、誤タップが怖い） */
   const [confirmBlow, setConfirmBlow] = useState(false)
+  const [confirmSwitch, setConfirmSwitch] = useState(false)
+  const [routeFailed, setRouteFailed] = useState(false)
+  const art = area && !routeFailed ? routeArt(area.id) : null
+  const route = area === undefined ? null : stageRoute(area, art === null)
   const listRef = useRef<HTMLOListElement>(null)
   // 開いたときに一度だけ、光っているカードが見える所まで一覧を送る（入りきるときは動かない）
   useEffect(() => {
-    listRef.current?.querySelector('.stage-card-selected')?.scrollIntoView({ block: 'nearest' })
-  }, [])
+    if (route === null)
+      listRef.current?.querySelector('.stage-card-selected')?.scrollIntoView({ block: 'nearest' })
+  }, [route])
   const refusedId = refused !== null && refused.stage === open ? refused.id : null
   if (area === undefined || view === null) return null
   const training = trainingCardView(save, area, ctx)
@@ -124,8 +129,8 @@ export function StageSelectScreen(props: PlayProps) {
     ])
   const go = () => {
     if (action === 'continue') dispatch({ type: 'navigate', route: 'play', now: Date.now() })
-    else if (action === 'enter' || action === 'switch')
-      enterStage(dispatch, save, area.id, index, fixedSeed, pick.party, action === 'switch')
+    else if (action === 'switch') setConfirmSwitch(true)
+    else if (action === 'enter') enterStage(dispatch, save, area.id, index, fixedSeed, pick.party)
   }
   // カードを押すと札を開く（光るカードも、押したカードにする）
   const tap = (i: number) => {
@@ -138,8 +143,10 @@ export function StageSelectScreen(props: PlayProps) {
     else enterTraining(dispatch, save, area.id, fixedSeed, pick.party)
   }
   const sheetChip = open === null || open === 'training' ? undefined : view.stages[open]
+  const journal = sheetChip !== undefined && stageRoute(area, false) !== null
   const partySlots = (
     <PartySlots
+      journal={journal}
       list={pick.list}
       party={pick.party}
       max={pick.max}
@@ -160,11 +167,46 @@ export function StageSelectScreen(props: PlayProps) {
   // 札の下の一言（始められないとき）
   const note = !sheetChip?.reachable
     ? say(STAGE.locked)
-    : view.runTraining
+    : view.runTraining || view.blocked
       ? say(TRAINING.runFirst)
-      : view.blocked
-        ? say(MAP.blocked)
+      : action === 'none'
+        ? say(STAGE.pendingResult)
         : null
+  const showParty = action !== 'continue' && note === null && pick.list.length > 0
+  const run = save.run
+  const from = run === null ? undefined : ctx.index.areaById.get(run.areaId)
+  const fromIndex = run === null ? null : stageNumber(run)
+
+  const cards = view.stages.map((chip) => {
+    const { art, focusY } = artOf(chip)
+    const point = route?.points[chip.index]
+    return (
+      // 見た目は上から ボス → … → ステージ1（下から登る）。DOM の順はステージ1が先
+      <li
+        key={chip.index}
+        style={
+          point === undefined ? { order: -chip.index } : { left: `${point.x}%`, top: `${point.y}%` }
+        }
+        className={
+          point === undefined ? undefined : point.x > 50 ? 'route-pin route-right' : 'route-pin'
+        }
+      >
+        <StageCard
+          chip={chip}
+          onRoute={point !== undefined}
+          art={art}
+          focusY={focusY}
+          bossUrl={bossUrlOf(chip)}
+          bossLow={bossLow}
+          selected={chip.index === index}
+          runStageIndex={view.runStageIndex}
+          guide={stageGuideView(chip.guide, partyLevel)}
+          mode={mode}
+          onSelect={guard(() => tap(chip.index))}
+        />
+      </li>
+    )
+  })
 
   return (
     <main className={`q-screen q-root stage-screen ${theme === null ? '' : `st-${theme}`}`}>
@@ -178,7 +220,7 @@ export function StageSelectScreen(props: PlayProps) {
           />
         ) : null}
       </div>
-      <div className="stage-body">
+      <div className={route === null ? 'stage-body' : 'stage-body stage-body-route'}>
         {/* 上の帯：エリアの窓の中身（名前・テーマの一言・つぎの目標） */}
         <Window
           className={`sheetm stage-head ${theme === null ? '' : `at at-${theme}`} ${sheetArt === null ? '' : 'sheetm-has-art'}`}
@@ -195,43 +237,32 @@ export function StageSelectScreen(props: PlayProps) {
             </>
           ) : null}
           <h1 className="sheetm-title ruby-lines">
-            {theme === null ? null : <Motif theme={theme} />}
+            {theme === null || route !== null ? null : <Motif theme={theme} />}
             <Ruby text={area.name} mode={mode} />
-            {theme === null ? null : <Motif theme={theme} />}
+            {theme === null || route !== null ? null : <Motif theme={theme} />}
           </h1>
           <p className="sheetm-hint ruby-lines">
             <Ruby text={view.themeHint} mode={mode} />
           </p>
         </Window>
 
-        {/* ステージのカード（下から上へ登る：ステージ1が一番下、ボスが一番上。ユーザーの指摘）。
-            各カードは、そのステージの道の絵を使用 */}
-        <ol className="stage-list" ref={listRef}>
-          {view.stages.map((chip) => {
-            const { art, focusY } = artOf(chip)
-            return (
-              // 見た目は上から ボス → … → ステージ1（下から登る）。DOM の順はステージ1が先
-              <li key={chip.index} style={{ order: -chip.index }}>
-                <StageCard
-                  chip={chip}
-                  art={art}
-                  focusY={focusY}
-                  bossUrl={bossUrlOf(chip)}
-                  bossLow={bossLow}
-                  selected={chip.index === index}
-                  here={chip.index === view.runStageIndex}
-                  guide={stageGuideView(chip.guide, partyLevel)}
-                  mode={mode}
-                  onSelect={guard(() => tap(chip.index))}
-                />
-              </li>
-            )
-          })}
-        </ol>
+        {route !== null && art !== null ? (
+          <StageRoute art={art} aspect={route.aspect} onError={() => setRouteFailed(true)}>
+            {cards}
+          </StageRoute>
+        ) : (
+          <ol className="stage-list" ref={listRef}>
+            {cards}
+          </ol>
+        )}
 
         <div className="stage-btns">
           <CmdButton onClick={guard(toMap)}>
-            <Icon name="home" />
+            {route === null ? (
+              <Icon name="home" />
+            ) : (
+              <span className="route-back" aria-hidden="true" />
+            )}
             <Ruby text={say(STAGE.back)} mode={mode} />
           </CmdButton>
           {training !== null ? (
@@ -279,20 +310,28 @@ export function StageSelectScreen(props: PlayProps) {
       {sheetChip !== undefined ? (
         <MissionSheet
           key={sheetChip.index}
+          journal={journal}
           title={
             <>
-              <Ruby
-                text={
-                  sheetChip.boss
-                    ? say(STAGE.bossStage)
-                    : say(STAGE.name, { n: sheetChip.index + 1 })
-                }
-                mode={mode}
-              />
+              <span className={journal ? 'journal-number' : undefined}>
+                <Ruby
+                  text={
+                    sheetChip.boss
+                      ? say(STAGE.bossStage)
+                      : say(STAGE.name, { n: sheetChip.index + 1 })
+                  }
+                  mode={mode}
+                />
+              </span>
               {sheetChip.name !== null ? (
                 <span className="msheet-stage-name">
                   <Ruby text={sheetChip.name} mode={mode} />
                 </span>
+              ) : null}
+              {journal && sheetChip.guide !== null ? (
+                <small className="journal-level">
+                  <Ruby text={say(STAGE.guideLevel, { n: sheetChip.guide })} mode={mode} />
+                </small>
               ) : null}
             </>
           }
@@ -305,48 +344,64 @@ export function StageSelectScreen(props: PlayProps) {
               bossLow={bossLow}
             />
           }
-          mark={<StageMark chip={sheetChip} mode={mode} />}
+          mark={journal ? undefined : <StageMark chip={sheetChip} mode={mode} />}
         >
-          <SheetDivider
-            label={say(STAGE.goal)}
-            mode={mode}
-            ornament={theme === null ? undefined : <Motif theme={theme} />}
-          />
-          <MissionList missions={sheetChip.missions} mode={mode} className="mission-list-sheet" />
-          {sheetChip.record !== null ? (
-            <SheetDivider label={say(STAGE.recordsHead)} mode={mode} />
-          ) : null}
-          {sheetChip.record !== null ? (
-            <p className="msheet-rec ruby-lines">
-              {sheetChip.record.fewestQuestions !== null ? (
-                <span>
-                  <Icon name="flag" />
-                  <Ruby
-                    text={say(STAGE.rowFewest, { n: sheetChip.record.fewestQuestions })}
-                    mode={mode}
-                  />
-                </span>
-              ) : null}
-              <span>
-                <Icon name="combo" />
-                <Ruby text={say(STAGE.rowCombo, { n: sheetChip.record.bestCombo })} mode={mode} />
-              </span>
-            </p>
-          ) : null}
-          {/* つれていく 仲間（続きから遊ぶときと、仲間0匹のときは出さない） */}
-          {action !== 'continue' && note === null && pick.list.length > 0 ? (
+          {journal ? (
+            <div className="journal-body">
+              <JournalPage chip={sheetChip} mode={mode} />
+              {showParty ? partySlots : null}
+            </div>
+          ) : (
             <>
-              <div className="party-hint">
-                <span aria-hidden="true">
-                  {view.theme.map((g) => (
-                    <GenreIcon key={g} genre={g} />
-                  ))}
-                </span>
-                <Ruby text={view.themeHint} mode={mode} />
-              </div>
-              {partySlots}
+              <SheetDivider
+                label={say(STAGE.goal)}
+                mode={mode}
+                ornament={theme === null ? undefined : <Motif theme={theme} />}
+              />
+              <MissionList
+                missions={sheetChip.missions}
+                mode={mode}
+                className="mission-list-sheet"
+              />
+              {sheetChip.record !== null ? (
+                <SheetDivider label={say(STAGE.recordsHead)} mode={mode} />
+              ) : null}
+              {sheetChip.record !== null ? (
+                <p className="msheet-rec ruby-lines">
+                  {sheetChip.record.fewestQuestions !== null ? (
+                    <span>
+                      <Icon name="flag" />
+                      <Ruby
+                        text={say(STAGE.rowFewest, { n: sheetChip.record.fewestQuestions })}
+                        mode={mode}
+                      />
+                    </span>
+                  ) : null}
+                  <span>
+                    <Icon name="combo" />
+                    <Ruby
+                      text={say(STAGE.rowCombo, { n: sheetChip.record.bestCombo })}
+                      mode={mode}
+                    />
+                  </span>
+                </p>
+              ) : null}
+              {/* つれていく 仲間（続きから遊ぶときと、仲間0匹のときは出さない） */}
+              {showParty ? (
+                <>
+                  <div className="party-hint">
+                    <span aria-hidden="true">
+                      {view.theme.map((g) => (
+                        <GenreIcon key={g} genre={g} />
+                      ))}
+                    </span>
+                    <Ruby text={view.themeHint} mode={mode} />
+                  </div>
+                  {partySlots}
+                </>
+              ) : null}
             </>
-          ) : null}
+          )}
           {action !== 'continue' && note === null && !pick.canStart ? (
             <p className="msheet-note ruby-lines">
               <Ruby text={say(STAGE.partyEmpty)} mode={mode} />
@@ -363,6 +418,18 @@ export function StageSelectScreen(props: PlayProps) {
             </CmdButton>
           )}
         </MissionSheet>
+      ) : null}
+      {confirmSwitch && action === 'switch' && fromIndex !== null && from !== undefined ? (
+        <StageSwitchConfirm
+          area={from}
+          index={fromIndex}
+          mode={mode}
+          onCancel={() => setConfirmSwitch(false)}
+          onConfirm={() => {
+            setConfirmSwitch(false)
+            enterStage(dispatch, save, area.id, index, fixedSeed, pick.party, true)
+          }}
+        />
       ) : null}
       {inTraining && training !== null ? (
         <TrainingSheet
@@ -517,12 +584,13 @@ function fieldFocusY(
 /** ステージのカード：道の絵・番号（ボスは「ボス」、まだなら錠）・名前と札・記録か一言・ミッションの王冠3つ */
 function StageCard({
   chip,
+  onRoute,
   art,
   focusY,
   bossUrl,
   bossLow,
   selected,
-  here,
+  runStageIndex,
   guide,
   mode,
   onSelect,
@@ -534,7 +602,8 @@ function StageCard({
   /** ぬしの顔が絵の下のほうにある（下を切らずに全身を入れる） */
   readonly bossLow: boolean
   readonly selected: boolean
-  readonly here: boolean
+  readonly onRoute: boolean
+  readonly runStageIndex: number | null
   /** 目安 Lv の行（目安が無いステージは null。M25 の D6） */
   readonly guide: ReturnType<typeof stageGuideView>
   readonly mode: PlayProps['mode']
@@ -544,7 +613,10 @@ function StageCard({
   // 見出しはステージの名前（番号は左の丸にある。名前の無いステージは「ステージ n」。いその案 2026-12-17）
   const title = chip.name ?? label
   const rec = chip.record
-  const badge = here ? say(STAGE.hereBadge) : chip.next ? say(STAGE.nextBadge) : null
+  // 地図の灯りは1か所。中断中なら、再挑戦中の面を次の未クリア面より優先する。
+  const next = chip.next && (!onRoute || runStageIndex === null)
+  const badge =
+    chip.index === runStageIndex ? say(STAGE.hereBadge) : next ? say(STAGE.nextBadge) : null
   const sub = !chip.reachable
     ? say(STAGE.locked)
     : rec !== null
@@ -563,6 +635,28 @@ function StageCard({
     guide?.guide ?? null,
     guide?.party ?? null,
   ].filter((m): m is string => m !== null)
+  const ariaLabel = [
+    label,
+    ...(chip.name === null ? [] : [chip.name]),
+    ...(badge === null ? [] : [badge]),
+    ...marks,
+  ]
+    .map((t) => toPlainText(t))
+    .join(' ')
+  if (onRoute) {
+    return (
+      <RouteMarker
+        chip={chip}
+        selected={selected}
+        title={title}
+        badge={badge}
+        guide={guide}
+        mode={mode}
+        label={ariaLabel}
+        onSelect={onSelect}
+      />
+    )
+  }
   const classes = [
     'stage-card',
     chip.boss ? 'stage-card-boss' : '',
@@ -576,14 +670,7 @@ function StageCard({
       data-stage={chip.index}
       className={classes}
       aria-pressed={selected}
-      aria-label={[
-        label,
-        ...(chip.name === null ? [] : [chip.name]),
-        ...(badge === null ? [] : [badge]),
-        ...marks,
-      ]
-        .map((t) => toPlainText(t))
-        .join(' ')}
+      aria-label={ariaLabel}
       onClick={onSelect}
     >
       {art !== null ? (

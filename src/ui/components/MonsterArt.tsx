@@ -7,8 +7,15 @@ import { ART_URLS } from '../../data/load.ts'
 import type { ArtCatalog, MonsterArt as MonsterArtData } from '../../data/schema.ts'
 import { useBlockedArt } from '../art/encounterArt.tsx'
 import { markArtFailed } from '../art/preload.ts'
-import { type ArmView, type MonsterPose, monsterArtView } from '../view/artView.ts'
+import {
+  type ArmView,
+  type MonsterPortrait,
+  type MonsterPose,
+  monsterArtView,
+} from '../view/artView.ts'
+import { Eyelids } from './Eyelids.tsx'
 import '../art/monsterArt.css'
+import '../art/rareBody.css'
 
 type Props = {
   readonly art: MonsterArtData
@@ -17,7 +24,10 @@ type Props = {
   readonly label: string
   /** 画像で表示するときだけ、絵全体の箱を渡す（物語の登場演出用） */
   readonly imageRef?: Ref<HTMLSpanElement>
+  /** 戦闘中のレアの光。呼吸・まばたきとは独立して、足もとを基準にする。 */
+  readonly glimmer?: boolean
   readonly placement?: 'battle' | 'normal'
+  readonly portrait?: MonsterPortrait
   /** 動きを止める（倒れた見た目・被弾のとき） */
   readonly still?: boolean
   /** 構え（M9 の D5）。cue ごとに key を変えて描き直すと、動きが始めからになる */
@@ -47,6 +57,8 @@ export function MonsterArt({
   label,
   imageRef,
   placement,
+  portrait,
+  glimmer = false,
   still = false,
   pose = 'idle',
   face = 'normal',
@@ -56,9 +68,19 @@ export function MonsterArt({
 }: Props) {
   // 読めない絵の一覧は preload.ts だけが持つ（戦闘の中は出会いの写し。M28 の前の案B）
   const blocked = useBlockedArt()
-  const view = monsterArtView(art, catalog, ART_URLS, blocked, placement)
+  const view = monsterArtView(art, catalog, ART_URLS, blocked, placement, portrait)
   const onError = (url: string) => () => markArtFailed(url)
   const poseAttr = pose === 'idle' ? undefined : pose
+
+  const sparkles = glimmer ? (
+    <span className="mon-rare" aria-hidden="true">
+      <i />
+      <i />
+      <i />
+      <i />
+      <i />
+    </span>
+  ) : null
 
   if (view.kind === 'emoji') {
     return (
@@ -72,6 +94,7 @@ export function MonsterArt({
           <span className={`monster-emoji ${still ? '' : 'fx-idle'} ${emojiClassName}`}>
             {view.emoji}
           </span>
+          {sparkles}
         </span>
       </span>
     )
@@ -89,6 +112,7 @@ export function MonsterArt({
     <span
       className={`monster-art ${className}`}
       ref={imageRef}
+      data-sprite={art.image}
       data-still={still || defeatedFace !== null ? '' : undefined}
       data-calm={view.calm ? '' : undefined}
       data-pose={poseAttr}
@@ -97,9 +121,14 @@ export function MonsterArt({
       aria-label={label}
       style={vars}
     >
+      {/* 戦闘では被弾や踏み込みで絵が動いても影は床に残す。 */}
+      {placement === 'battle' && (
+        <span className="mon-ground" aria-hidden="true">
+          <span className="monster-art-shadow" />
+        </span>
+      )}
       <span className="monster-art-frame">
-        {/* 影は動かない層（M8 の D6） */}
-        <span className="monster-art-shadow" />
+        {placement !== 'battle' && <span className="monster-art-shadow" />}
         <span className="monster-art-pic">
           {defeatedFace !== null ? (
             <img src={defeatedFace} alt="" draggable={false} onError={onError(defeatedFace)} />
@@ -119,20 +148,28 @@ export function MonsterArt({
                 />
               ))
             : null}
+          {defeatedFace === null && view.blink === null ? (
+            <Eyelids
+              sprite={art.image}
+              talk={portrait !== undefined && view.base === portrait.url}
+            />
+          ) : null}
           {defeatedFace === null && view.blink !== null ? (
             <img
               className="monster-art-blink"
-              data-art={art.image}
+              data-art={view.blink.eyes === null ? undefined : art.image}
               src={view.blink.url}
               alt=""
               draggable={false}
               style={
-                {
-                  '--eye-x': pct(view.blink.eyes.x),
-                  '--eye-y': pct(view.blink.eyes.y),
-                  '--eye-rx': pct(view.blink.eyes.rx),
-                  '--eye-ry': pct(view.blink.eyes.ry),
-                } as CSSProperties
+                (view.blink.eyes === null
+                  ? { '--eye-mask': 'none' }
+                  : {
+                      '--eye-x': pct(view.blink.eyes.x),
+                      '--eye-y': pct(view.blink.eyes.y),
+                      '--eye-rx': pct(view.blink.eyes.rx),
+                      '--eye-ry': pct(view.blink.eyes.ry),
+                    }) as CSSProperties & Record<`--eye-${string}`, string>
               }
               onError={onError(view.blink.url)}
             />
@@ -140,6 +177,7 @@ export function MonsterArt({
         </span>
         {/* 白く光る層（被弾・倒れる。opacity だけを動かす） */}
         <span className="monster-art-flash" style={flashStyle} />
+        {sparkles}
         {showGuides ? <Guides view={view} /> : null}
       </span>
     </span>
@@ -159,7 +197,7 @@ function Guides({
       preserveAspectRatio="none"
       aria-hidden="true"
     >
-      {view.blink !== null ? (
+      {view.blink !== null && view.blink.eyes !== null ? (
         <ellipse
           cx={view.blink.eyes.x * 100}
           cy={view.blink.eyes.y * 100}

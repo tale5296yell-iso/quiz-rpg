@@ -1,4 +1,5 @@
 // わけあい（M29）。決定するまでは HP も使用回数も変えない。
+
 import { useId, useLayoutEffect, useRef } from 'react'
 import type { DisplayMode } from '../../../game/types.ts'
 import { say } from '../../../text/entry.ts'
@@ -6,6 +7,7 @@ import { SKILL_BATTLE } from '../../../text/partySkills.ts'
 import { CmdButton } from '../../components/CmdButton.tsx'
 import { Ruby } from '../../components/Ruby.tsx'
 import { Window } from '../../components/Window.tsx'
+import { useDialogBack } from '../../effects/useDeviceBack.ts'
 import type { WakeaiView } from '../../view/battleView.ts'
 
 type Props = {
@@ -16,6 +18,7 @@ type Props = {
 }
 
 export function WakeaiConfirm({ view, mode, onClose, onConfirm }: Props) {
+  useDialogBack(onClose)
   const { from, to, amount, aims } = view
   const dialog = useRef<HTMLDialogElement>(null)
   const title = useId()

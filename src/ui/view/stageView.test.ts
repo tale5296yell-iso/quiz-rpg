@@ -39,7 +39,7 @@ const ctx = fixtureContext('full')
 const forest = ctx.index.areaById.get('forest')
 if (forest === undefined) throw new Error('森がありません')
 
-const view = (save: Save) => stageSelectView(save, forest)
+const view = (save: Save) => stageSelectView(save, forest, ctx)
 
 describe('stageSelectView', () => {
   it('はじめて：ステージ1だけ選べて「つぎは ここ」。ほかは錠。最初はステージ1を選ぶ', () => {
@@ -79,6 +79,9 @@ describe('stageSelectView', () => {
 })
 
 describe('themeHint（M17 の D4）', () => {
+  it('テーマがないエリアでは相手ごとに弱点が違うと伝える', () => {
+    expect(themeHint([])).toContain('ばらばら')
+  })
   it('テーマが2つなら「・」でつなぎ、吹き出しの字数と行数に収まる（遺跡：歴史・地理）', () => {
     const hint = themeHint(['rekishi', 'chiri'])
     expect(hint).toContain('{歴史|れきし}・{地理|ちり}に')
@@ -104,12 +107,32 @@ describe('stageAction', () => {
     expect(stageAction(v, 1, save)).toBe('none')
   })
 
-  it('ほかのエリアの冒険が続いていれば押せない', () => {
-    const playing = enter(veteran(), ctx)
+  it('同じエリアでも別のエリアでも、進行中のステージ以外は切り替えの確認に進む', () => {
+    const base = veteran()
+    const cleared = { ...base, progress: { ...base.progress, clearedAreaIds: ['forest'] } }
+    const playing = enter(cleared, ctx)
+    const here = view(playing)
+    expect(stageAction(here, 0, playing)).toBe('continue')
+    expect(stageAction(here, 1, playing)).toBe('switch')
+    expect(stageAction(here, 2, playing)).toBe('switch')
     const other: Save = { ...playing, run: { ...runOf(playing), areaId: 'cave' } }
     const v = view(other)
-    expect(v.blocked).toBe(true)
-    expect(stageAction(v, 0, other)).toBe('none')
+    expect(v.blocked).toBe(false)
+    expect(stageAction(v, 0, other)).toBe('switch')
+    expect(stageAction(v, 2, other)).toBe('switch')
+  })
+
+  it('続きがあっても、未解放のステージや勝敗確定前の撤退は許可しない', () => {
+    const playing = enter(veteran(), ctx)
+    const run = runOf(playing)
+    if (run.battle === null) throw new Error('戦闘がありません')
+    const other: Save = { ...playing, run: { ...run, areaId: 'cave' } }
+    expect(stageAction(view(other), 1, other)).toBe('none')
+    const result: Save = {
+      ...other,
+      run: { ...run, areaId: 'cave', battle: { ...run.battle, phase: 'result', enemyHp: 0 } },
+    }
+    expect(stageAction(view(result), 0, result)).toBe('none')
   })
 })
 
@@ -242,9 +265,13 @@ describe('目安 Lv（M25 の D6）', () => {
       ...base,
       profile: { ...base.profile, difficulty },
     })
-    expect(stageSelectView(as('normal'), area).stages.map((s) => s.guide)).toEqual([null, 5, null])
-    expect(stageSelectView(as('relaxed'), area).stages[1]?.guide).toBe(3)
-    expect(stageSelectView(as('challenge'), area).stages[1]?.guide).toBe(7)
+    expect(stageSelectView(as('normal'), area, c).stages.map((s) => s.guide)).toEqual([
+      null,
+      5,
+      null,
+    ])
+    expect(stageSelectView(as('relaxed'), area, c).stages[1]?.guide).toBe(3)
+    expect(stageSelectView(as('challenge'), area, c).stages[1]?.guide).toBe(7)
   })
 
   it('今の 仲間 Lv は、今の顔ぶれの平均（切り捨て）。顔ぶれが空なら null', () => {

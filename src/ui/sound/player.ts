@@ -4,11 +4,35 @@
 // （タッチの pointerdown はブラウザが「ユーザーの操作」とみなさず、iPhone で鳴らないため。M9 のエンジニア役の必須2）。
 // BGM は「望む曲」と「今鳴っている曲」を別々に持ち、契機のたびに reconcile で合わせる（M11 の D9）。
 
+import battle from '../../assets/bgm/battle.mp3'
+import bond from '../../assets/bgm/bond.mp3'
+import boss from '../../assets/bgm/boss.mp3'
+import castle from '../../assets/bgm/castle.mp3'
+import cave from '../../assets/bgm/cave.mp3'
+import darkforest from '../../assets/bgm/darkforest.mp3'
+import forest from '../../assets/bgm/forest.mp3'
+import fruit from '../../assets/bgm/fruit.mp3'
+import home from '../../assets/bgm/home.mp3'
+import ice from '../../assets/bgm/ice.mp3'
+import library from '../../assets/bgm/library.mp3'
+import map from '../../assets/bgm/map.mp3'
+import skytemple from '../../assets/bgm/skytemple.mp3'
+import title from '../../assets/bgm/title.mp3'
+import toyland from '../../assets/bgm/toyland.mp3'
+import volcano from '../../assets/bgm/volcano.mp3'
+import { recordingGain } from './bgm/level.ts'
 import { planBgm, shouldRender } from './bgm/reconcile.ts'
 import { renderTrack } from './bgm/render.ts'
 import type { BgmChoice } from './bgm/select.ts'
 import { BGM_SAMPLE_RATE } from './bgm/synth.ts'
-import { introSeconds, NEXT_TRACKS, TRACKS, type TrackId } from './bgm/tracks.ts'
+import {
+  introSeconds,
+  NEXT_TRACKS,
+  type RecordingId,
+  type ScoreId,
+  TRACKS,
+  type TrackId,
+} from './bgm/tracks.ts'
 import { SFX, SFX_VOLUME, type SfxId, type Tone } from './sfx.ts'
 
 /** BGM の全体の音量（効果音 SFX_VOLUME より小さく。ユーザーが聞いて決める。M11 の J1） */
@@ -197,12 +221,70 @@ let override: TrackId | null | undefined
 /** 物語の場面の曲（null なら無音。undefined なら画面の曲のまま） */
 let sceneBgm: TrackId | null | undefined
 let current: Playing | null = null
+/** 読み込み中に前の曲が消え始めたときも、会話の曲は消え終わるまで待つ。 */
+let fadeOutEnd = 0
 /** 書き出した波形（AudioContext ができる前にも作れるよう、波形のまま持つ） */
-const samples = new Map<TrackId, Float32Array>()
+const samples = new Map<ScoreId, Float32Array>()
 /** 鳴らすときに波形から作った音（作ったら波形は捨てる） */
 const buffers = new Map<TrackId, AudioBuffer>()
 /** 書き出し中・書き出した曲（失敗した曲も残し、何度も書き出し直さない） */
-const renders = new Map<TrackId, Promise<boolean>>()
+const renders = new Map<ScoreId, Promise<boolean>>()
+
+const recordings: Readonly<Record<RecordingId, string>> = {
+  title,
+  map,
+  battle,
+  boss,
+  forest,
+  cave,
+  fruit,
+  library,
+  volcano,
+  toyland,
+  skytemple,
+  ice,
+  darkforest,
+  castle,
+  home,
+  bond,
+}
+function isRecording(id: TrackId): id is RecordingId {
+  return Object.hasOwn(recordings, id)
+}
+
+// 展開した録音は2曲まで。道中と戦闘、主題や会話と家の回想は、それぞれ行き来するので別の枠に置く。
+function recordingSlot(id: RecordingId): 'main' | 'alternate' {
+  return id === 'battle' || id === 'boss' || id === 'home' ? 'alternate' : 'main'
+}
+const loaded: Partial<Record<ReturnType<typeof recordingSlot>, RecordingId>> = {}
+let loading: { id: RecordingId; controller: AbortController; next?: RecordingId } | null = null
+
+async function loadRecording(ctx: AudioContext, id: RecordingId): Promise<void> {
+  if (buffers.has(id) || loading?.id === id) return
+  const controller = new AbortController()
+  loading = { id, controller }
+  try {
+    const response = await fetch(recordings[id], { signal: controller.signal })
+    if (!response.ok) return
+    const buffer = await ctx.decodeAudioData(await response.arrayBuffer())
+    // デコードの途中で別の曲に移った場合、遅れて届いた音で新しい曲を上書きしない。
+    if (controller.signal.aborted) return
+    const slot = recordingSlot(id)
+    const previous = loaded[slot]
+    if (previous !== undefined) buffers.delete(previous)
+    buffers.set(id, buffer)
+    loaded[slot] = id
+    if (wanted()?.id === id) reconcile()
+  } catch {
+    // 通信できない場合もゲームを続ける。次にこの曲を選んだときに再試行する。
+  } finally {
+    if (loading?.controller === controller) {
+      const next = loading.next
+      loading = null
+      if (next !== undefined && wanted()?.id === id) prepareBgm(next)
+    }
+  }
+}
 
 /** 1回だけ鳴らす曲（once）が鳴り終わった（望む曲が変わったら消す） */
 let onceDone: TrackId | null = null
@@ -220,10 +302,10 @@ function wanted(): BgmChoice {
 }
 
 function isReady(id: TrackId): boolean {
-  return buffers.has(id) || samples.has(id)
+  return buffers.has(id) || (!isRecording(id) && samples.has(id))
 }
 
-function render(id: TrackId): Promise<boolean> {
+function render(id: ScoreId): Promise<boolean> {
   const known = renders.get(id)
   if (known !== undefined) return known
   const promise = renderTrack(id)
@@ -242,6 +324,7 @@ function render(id: TrackId): Promise<boolean> {
 function bufferOf(ctx: AudioContext, id: TrackId): AudioBuffer | null {
   const made = buffers.get(id)
   if (made !== undefined) return made
+  if (isRecording(id)) return null
   const wave = samples.get(id)
   if (wave === undefined) return null
   try {
@@ -269,19 +352,30 @@ function stopCurrent(immediate: boolean): void {
     return
   }
   const now = audio.currentTime
+  fadeOutEnd = now + BGM_FADE_OUT
   gain.gain.cancelScheduledValues(now)
   gain.gain.setValueAtTime(gain.gain.value, now)
-  gain.gain.linearRampToValueAtTime(0, now + BGM_FADE_OUT)
-  source.stop(now + BGM_FADE_OUT + 0.05)
+  gain.gain.linearRampToValueAtTime(0, fadeOutEnd)
+  source.stop(fadeOutEnd + 0.05)
 }
 
-function startTrack(choice: NonNullable<BgmChoice>, replacing: boolean): void {
+// 静かな場面は以前の楽譜と同じ間と長さで入る。主題と戦闘は旋律の出だしを残す。
+const recordingIntro: Partial<Record<RecordingId, { fadeIn: number; afterPrevious?: boolean }>> = {
+  title: { fadeIn: 0.04 },
+  battle: { fadeIn: 0.04 },
+  boss: { fadeIn: 0.04 },
+  home: { fadeIn: 1.4, afterPrevious: true },
+  bond: { fadeIn: 1.2, afterPrevious: true },
+}
+
+function startTrack(choice: NonNullable<BgmChoice>): void {
   if (audio === null || bgmBus === null) return
   const buffer = bufferOf(audio, choice.id)
   if (buffer === null) return
   const source = audio.createBufferSource()
   source.buffer = buffer
-  const once = TRACKS[choice.id].once === true
+  const track = isRecording(choice.id) ? null : TRACKS[choice.id]
+  const once = track?.once === true
   source.loop = !once
   if (once) {
     // 鳴り終わったら、続ける曲に合わせる（止めた・ほかの曲に替えたときは current が変わっているので何もしない）
@@ -293,18 +387,20 @@ function startTrack(choice: NonNullable<BgmChoice>, replacing: boolean): void {
     }
   }
   // 前奏のある曲は、2周目から前奏の後をくり返す（synth.ts と同じ標本の位置に丸める）
-  source.loopStart = Math.round(introSeconds(TRACKS[choice.id]) * BGM_SAMPLE_RATE) / BGM_SAMPLE_RATE
+  source.loopStart =
+    track === null ? 0 : Math.round(introSeconds(track) * BGM_SAMPLE_RATE) / BGM_SAMPLE_RATE
   source.loopEnd = buffer.duration
   // はじめから 0 で作る（作った直後に止めたとき、初期値の 1 を読んで大きく鳴らないように）
   const gain = new GainNode(audio, { gain: 0 })
   const now = audio.currentTime
-  const track = TRACKS[choice.id]
-  const wait = replacing && track.afterPrevious === true ? BGM_FADE_OUT : 0
-  const start = now + choice.delayMs / 1000 + wait
+  const intro = isRecording(choice.id) ? recordingIntro[choice.id] : track
+  const start = (intro?.afterPrevious ? Math.max(now, fadeOutEnd) : now) + choice.delayMs / 1000
   // まっすぐ上げる（指数で上げると、頭の約0.25秒がほぼ無音のまま、最後に一気に開いてドンと聞こえる。2026-12-14）
   gain.gain.setValueAtTime(0, now)
   gain.gain.setValueAtTime(0, start)
-  gain.gain.linearRampToValueAtTime(1, start + (track.fadeIn ?? BGM_FADE_IN))
+  const fadeIn = intro?.fadeIn ?? BGM_FADE_IN
+  const level = isRecording(choice.id) ? recordingGain(choice.id) : 1
+  gain.gain.linearRampToValueAtTime(level, start + fadeIn)
   source.connect(gain)
   gain.connect(bgmBus)
   source.start(start)
@@ -315,7 +411,24 @@ function startTrack(choice: NonNullable<BgmChoice>, replacing: boolean): void {
 function reconcile(): void {
   const want = wanted()
   const wantId = want?.id ?? null
-  if (wantId !== null && shouldRender(bgmOn, wantId, renders.has(wantId))) {
+  const hidden = typeof document !== 'undefined' && document.visibilityState === 'hidden'
+  // 再生に必要な曲を追い出さず、読み込みも邪魔しない先読みだけ続ける。
+  const conflict =
+    loading !== null &&
+    wantId !== null &&
+    isRecording(wantId) &&
+    loading.id !== wantId &&
+    (!buffers.has(wantId) || recordingSlot(wantId) === recordingSlot(loading.id))
+  if (loading !== null && (!bgmOn || conflict)) {
+    loading.controller.abort()
+    loading = null
+  }
+  if (wantId !== null && isRecording(wantId)) {
+    if (bgmOn && !hidden && audio !== null) {
+      void loadRecording(audio, wantId)
+      for (const next of NEXT_TRACKS[wantId]) void render(next)
+    }
+  } else if (wantId !== null && shouldRender(bgmOn, wantId, renders.has(wantId))) {
     void render(wantId).then((ok) => {
       // 望む曲が書き出せたら、次に要りそうな曲を先に書き出す（D1。Worker が1つずつ順に作る）
       if (ok && bgmOn && wanted()?.id === wantId)
@@ -325,8 +438,7 @@ function reconcile(): void {
   const plan = planBgm({
     enabled: bgmOn,
     // 隠れている間は鳴らさない（再開が隠れた後に終わっても、裏で曲が鳴り出さないように）
-    running:
-      isRunning() && !(typeof document !== 'undefined' && document.visibilityState === 'hidden'),
+    running: isRunning() && !hidden,
     desired: wantId,
     ready: wantId !== null && isReady(wantId),
     current: current?.id ?? null,
@@ -340,7 +452,7 @@ function reconcile(): void {
     case 'start':
     case 'switch':
       stopCurrent(false)
-      if (want !== null) startTrack(want, plan === 'switch')
+      if (want !== null) startTrack(want)
       return
   }
 }
@@ -375,9 +487,16 @@ export function setSceneBgm(id: TrackId | null | undefined): void {
   else reconcile()
 }
 
-/** もうすぐ要る曲を、先に書き出しておく（M22。プロローグの頭で待たせないため） */
+/** 物語でこの後に使う曲を準備する。再生用の読み込みを優先し、先読みはその後に行う。 */
 export function prepareBgm(id: TrackId): void {
-  if (bgmOn) void render(id)
+  if (!bgmOn) return
+  if (!isRecording(id)) {
+    void render(id)
+    return
+  }
+  if (audio === null || document.visibilityState === 'hidden' || buffers.has(id)) return
+  if (loading === null) void loadRecording(audio, id)
+  else if (loading.id !== id && loading.id === wanted()?.id) loading.next = id
 }
 
 /** 結果の音（勝利・レベルアップ・敗北）の間、BGM を下げる（M11 の D5） */

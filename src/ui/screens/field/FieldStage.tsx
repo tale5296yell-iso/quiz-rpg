@@ -75,7 +75,7 @@ export function FieldStage({
   const place =
     backdrop === null
       ? (box: { width: number; height: number }) =>
-          placeArt(box, NO_ART_ASPECT, [vanish, encounter], FIELD_INSETS, FIELD_MARGIN)
+          placeArt(box, NO_ART_ASPECT, [vanish, encounter], FIELD_INSETS, FIELD_MARGIN, vanish[0])
       : (box: { width: number; height: number }) => placeField(box, backdrop, scene.landmarks)
   const last = area === undefined || isLastStage(area, stageIndex)
   return (

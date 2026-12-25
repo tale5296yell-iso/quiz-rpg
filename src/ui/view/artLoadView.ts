@@ -53,15 +53,19 @@ export type ArtPrefetchInput = {
   readonly urls: ArtUrls
   /** 先に保存しない絵の組の名前（deferredMonsterImages） */
   readonly deferredImages: readonly string[]
+  /** はじまりの森を除く各エリアのステージ地図と木札。物語なしの版でも使う。 */
+  readonly routePictures?: Readonly<Record<string, readonly string[]>>
+  readonly storyPictures?: Readonly<Record<string, readonly string[]>> | undefined
+  readonly selectedAreaId?: string | null
 }
 
 /**
  * 裏で読む URL を、読む順にまるごと作る（呼ぶたびに作り直す。重点レビュー2回目 必須1）。
  * 0. 家族全員の今つれている仲間の通常の顔（だれも選んでいなくても。P2 の a）
- * 1. 選んでいる人の顔ぶれ（通常の顔 → 差分）
+ * 1. 選んでいる章と攻略中の章の地図・木札、挿絵、選んでいる人の顔ぶれ（通常の顔 → 差分）
  * 2. 選んでいる人の仲間全員（通常の顔 → 差分）
  * 3. 行けるエリアのうち、まだクリアしていないエリアのザコ・ぬし・レア
- * 4. 背景（prefetchBackdropUrls の順）
+ * 4. クリア済みの章の地図・木札、次の章の挿絵、背景（prefetchBackdropUrls の順）、クリア済みの章の挿絵
  * 5. 遊び済みのエリアのザコ・ぬし・レア
  * 同じ URL は最初の1回だけ。0番は、だれを選んでいても先頭に残る
  */
@@ -74,16 +78,31 @@ export function artPrefetchUrls(input: ArtPrefetchInput): string[] {
   if (current !== null) {
     const party = split(activeMemberIds(current))
     const owned = split(current.progress.companions.map((c) => c.id))
-    out.push(...party.stills, ...party.variants, ...owned.stills, ...owned.variants)
     const cleared = current.progress.clearedAreaIds
     const unlocked = unlockedAreaIds(areas, cleared)
     const sorted = [...areas].sort((a, b) => a.order - b.order)
     const areaIds = (area: Area) => [...areaMonsterIds(area), ...areaRareIds(area)]
     const open = sorted.filter((a) => unlocked.includes(a.id) && !cleared.includes(a.id))
     const done = sorted.filter((a) => unlocked.includes(a.id) && cleared.includes(a.id))
+    const pictures = (id: string) => input.storyPictures?.[id] ?? []
+    const route = (id: string) => input.routePictures?.[id] ?? []
+    const selected = input.selectedAreaId ?? current.run?.areaId ?? current.progress.lastAreaId
+    // 世界地図で選べるようになったら、章を開く前に地図と木札をそろえる。
+    if (selected && unlocked.includes(selected)) out.push(...route(selected))
+    for (const area of open) out.push(...route(area.id))
+    if (selected && unlocked.includes(selected)) out.push(...pictures(selected))
+    for (const area of open) out.push(...pictures(area.id))
+    out.push(...party.stills, ...party.variants, ...owned.stills, ...owned.variants)
     const openArt = split(open.flatMap(areaIds))
     out.push(...openArt.stills, ...openArt.variants)
+    for (const area of done) out.push(...route(area.id))
+    // 次の章だけを先取りする。たとえば闇の森を遊ぶ間に城の挿絵をそろえる。
+    for (const area of open) {
+      const next = sorted[sorted.indexOf(area) + 1]
+      if (next) out.push(...pictures(next.id))
+    }
     out.push(...prefetchBackdropUrls(areas, cleared, urls))
+    for (const area of done) out.push(...pictures(area.id))
     const doneArt = split(done.flatMap(areaIds))
     out.push(...doneArt.stills, ...doneArt.variants)
   }

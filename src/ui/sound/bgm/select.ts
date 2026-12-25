@@ -63,6 +63,11 @@ export function bgmOf(
       const battle = run.battle
       const isBoss = battle?.isBoss === true
       if (screen === 'victory') {
+        if (
+          run.areaId === 'castle' &&
+          save?.events.some((e) => e.type === 'areaCleared' && e.firstClear)
+        )
+          return null
         if (isBoss) return play('clear')
         // ザコに勝って呪文を覚えた画面は、戦闘の曲のまま
         return play('battle')

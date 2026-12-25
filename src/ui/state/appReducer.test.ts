@@ -266,6 +266,60 @@ describe('appReducer：通しの流れ', () => {
   })
 })
 
+describe('appReducer：ステージの切り替え', () => {
+  it('選び直しただけでは続きは消えず、入れない行き先なら撤退もしない', () => {
+    const playing = enterForest(veteranReady())
+    const selecting = dispatch(playing, {
+      type: 'navigate',
+      route: 'stages',
+      areaId: 'forest',
+      now: clock,
+    })
+    const save = saveOf(playing)
+    expect(saveOf(selecting)).toBe(save)
+    const rejected = dispatch(selecting, {
+      type: 'game',
+      seq: save.eventSeq,
+      via: 'button',
+      now: clock,
+      bodies: [
+        { type: 'exit' },
+        {
+          type: 'startStage',
+          areaId: 'forest',
+          stageIndex: 2,
+          seed: 1,
+          party: save.progress.party,
+        },
+      ],
+    })
+    expect(rejected).toBe(selecting)
+  })
+
+  it('確定で進行中の挑戦だけを入れ替え、クリアの記録と仲間は残す', () => {
+    const cleared = dispatch(veteranReady(15), {
+      type: 'debug',
+      apply: (s) => ({ ...s, progress: { ...s.progress, clearedAreaIds: ['forest'] } }),
+    })
+    const playing = enterForest(cleared)
+    const selecting = dispatch(playing, {
+      type: 'navigate',
+      route: 'stages',
+      areaId: 'forest',
+      now: clock,
+    })
+    const save = saveOf(selecting)
+    const switched = game(selecting, [
+      { type: 'exit' },
+      { type: 'startStage', areaId: 'forest', stageIndex: 2, seed: 1, party: save.progress.party },
+    ])
+    expect(switched.route).toBe('play')
+    expect(saveOf(switched).run).toMatchObject({ areaId: 'forest', stageIndex: 2 })
+    expect(saveOf(switched).progress.clearedAreaIds).toEqual(['forest'])
+    expect(saveOf(switched).progress.companions).toEqual(save.progress.companions)
+  })
+})
+
 describe('appReducer：つづきから（D20）', () => {
   it('タイトルへ戻ってプレイヤーを選ぶと、run があってもマップ。つづきからで戦闘に戻る', () => {
     let s = enterForest(ready())

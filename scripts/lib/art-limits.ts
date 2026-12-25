@@ -14,6 +14,8 @@ export const BACKDROP_WEBP_QUALITY = 78
 
 /** 加工した絵の1枚の上限（バイト）。validate-content と check-dist が確かめる */
 export const MAX_IMAGE_BYTES = 300_000
+/** 録音したBGMは最長48秒、96kbpsで約577kB。初回と合計の上限は共通。 */
+export const MAX_BGM_BYTES = 600_000
 /** 地図のタイル1枚の上限（バイト。M14 の D3）。幅 1530 の4枚が 36〜47万バイト */
 export const MAX_MAP_TILE_BYTES = 500_000
 /**
@@ -37,7 +39,9 @@ export const MAP_TILE_PREFIX = 'world-map-'
  * M31 で 34MB（おもちゃの国まで。挿絵を含む）。初回と各エリアの上限は据え置く。
  */
 // 第1〜12章の92面分（新しい背景44枚、広場の昼差分、新20体と描き直し33体の立ち絵・まばたき）。初回の22.4MBは据え置く。
-export const MAX_MEDIA_TOTAL_BYTES = 43_500_000
+// 第16章までの全124面の背景と帰宅までの挿絵を含めて約58MB。初回保存の上限は22.4MBのまま。
+// 全16エリアのステージ地図・木札を含めて67MB。初回保存は22.4MBのまま。
+export const MAX_MEDIA_TOTAL_BYTES = 67_000_000
 
 /**
  * Service Worker が先に保存する量（sw.js の一覧のファイルの合計。JS・CSS・書体・絵。バイト）の上限（M25 の D5）。

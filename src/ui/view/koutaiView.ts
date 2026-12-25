@@ -8,7 +8,7 @@ import type { GameContext } from '../../game/context.ts'
 import { companionInfo } from '../../game/party.ts'
 import { canCast, koutaiCandidates } from '../../game/spells.ts'
 import { skillNameOf } from '../../text/allyArts.ts'
-import type { PartyPick } from './stageView.ts'
+import { type PartyPick, recommendedGenres } from './stageView.ts'
 
 /** こうたい の札の1匹（気絶しているかを添える。色だけで示さず、札に「気絶」の印を出す） */
 export type KoutaiPick = PartyPick & {
@@ -41,7 +41,7 @@ function pickOf(save: Save, id: string, ctx: GameContext): KoutaiPick | null {
     skillName: skillNameOf(info),
     picked: false,
     bond: info.bond,
-    recommended: area?.theme.includes(info.monster.favorite) ?? false,
+    recommended: area !== undefined && recommendedGenres(area, ctx).includes(info.monster.favorite),
     weak: false,
     watching: false,
     fainted: hp === 0,

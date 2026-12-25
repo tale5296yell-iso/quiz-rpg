@@ -76,7 +76,7 @@ export function enterTraining(
 }
 
 /**
- * ステージに入る（シードは画面が作る。D11）。switchRun なら、このエリアの別のステージの run から出てから入る
+ * ステージに入る（シードは画面が作る。D11）。switchRun なら、確認済みの別のステージの run から出てから入る
  * （M13 の D4。出る → 入るを1回の操作で送る）
  */
 export function enterStage(

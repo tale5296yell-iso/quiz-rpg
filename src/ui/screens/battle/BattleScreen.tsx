@@ -293,6 +293,16 @@ export function BattleScreen(props: PlayProps) {
             }
       }
     >
+      {/* 戦闘の開始時に読み込み、ためた一撃だけに重ねる。再生時間・入力はそのまま。 */}
+      {isBoss && view.monster.baseId === 'maou' && props.story?.castleStrike && (
+        <img
+          className="bfx-castle-strike"
+          data-active={cue?.kind === 'enemyStrong'}
+          src={props.story.castleStrike}
+          alt=""
+          draggable={false}
+        />
+      )}
       <BattleScene
         view={view}
         catalog={ctx.content.art}
@@ -430,6 +440,7 @@ export function BattleScreen(props: PlayProps) {
               // ためている・たてが立っている（再生中は cue の値。ためる cue より先に札が出ないように）
               // 結果表示の間は、予告は「次の札」の中に出す（倒したら出さない）
               charging:
+                !view.battle.shadowHide &&
                 (cue?.charging ?? view.charging) &&
                 phase !== 'won' &&
                 phase !== 'lost' &&

@@ -1,0 +1,317 @@
+/* 道の絵・紙の目標欄・編成欄を1冊にまとめる。表紙は stage.css のエリア色を使う。
+   木やれんがの茶色が続く所は、手帳に限って砂岩・果実・雪・鉄・夜空などの色を拾う。 */
+.st-ruins .journal {
+  --st-card: #5a381a;
+  --st-shade: 49 26 6;
+}
+.st-fruit .journal {
+  --st-card: #572439;
+  --st-shade: 47 13 29;
+}
+.st-snow .journal {
+  --st-card: #314e67;
+  --st-shade: 16 35 52;
+}
+.st-factory .journal {
+  --st-card: #39363c;
+  --st-shade: 24 21 27;
+}
+.st-observatory .journal {
+  --st-card: #2c285c;
+  --st-shade: 17 14 46;
+}
+.st-volcano .journal {
+  --st-card: #54251f;
+  --st-shade: 39 15 14;
+}
+.st-seatemple .journal {
+  --st-card: #11444b;
+  --st-shade: 4 34 43;
+}
+.st-toyland .journal {
+  --st-card: #56315e;
+  --st-shade: 44 19 55;
+}
+.st-darkforest .journal {
+  --st-card: #0b2c25;
+  --st-shade: 8 30 30;
+  --st-sub: #c8dcbd;
+  --journal-level: #cbdfca;
+  --journal-close: #071a18d9;
+}
+.stage-screen .msheet.journal {
+  padding: max(10px, env(safe-area-inset-top)) 14px max(10px, env(safe-area-inset-bottom));
+  background: #030c12bb;
+}
+.stage-screen .journal .msheet-win {
+  max-width: 404px;
+  max-height: 100%;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 18px;
+  background:
+    linear-gradient(var(--st-card), rgb(var(--st-shade))) padding-box,
+    var(--coin) border-box;
+  box-shadow: 0 13px 55px #020708df;
+  font-weight: 700;
+  text-shadow: none;
+  color: #fff2cb;
+  container-type: inline-size;
+}
+.journal .msheet-win > .win-corner,
+.journal .msheet-win > .cbtn::before {
+  display: none;
+}
+.journal .msheet-head.msheet-head-art {
+  flex: none;
+  min-height: 122px;
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: 0;
+  border-color: #c5a369;
+}
+.journal .msheet-banner::after {
+  background: linear-gradient(
+    rgb(var(--st-shade) / 0.23) 5%,
+    rgb(var(--st-shade) / 0.63) 60%,
+    rgb(var(--st-shade) / 0.98)
+  );
+}
+.st-darkforest .journal .msheet-banner::after {
+  background: linear-gradient(#04150c3b 5%, #020e10a0 60%, #091e1af9);
+}
+.journal .msheet-title {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  line-height: 1.55;
+  color: #fff7dc;
+  text-shadow:
+    0 2px 6px #060c09,
+    0 0 3px #040e0a;
+}
+.journal .journal-number {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 14px;
+  color: #fff0b2;
+  letter-spacing: 0.08em;
+}
+.journal-number::before,
+.journal-number::after {
+  content: "";
+  background: #ffe096;
+  width: 4px;
+  height: 4px;
+  transform: rotate(45deg);
+}
+.journal .msheet-title .msheet-stage-name {
+  font-size: clamp(21px, 7cqw, 28px);
+  margin: 0;
+  color: inherit;
+  letter-spacing: 0.04em;
+  line-height: 1.55;
+}
+@container (max-width: 315px) {
+  .journal .msheet-title .msheet-stage-name {
+    font-size: 19px;
+    letter-spacing: 0.02em;
+  }
+}
+.journal-level {
+  color: #ffedc4;
+  font-size: 13px;
+}
+.journal .msheet-x.qmodal-x {
+  top: 0;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+  background: radial-gradient(
+    circle,
+    var(--journal-close, rgb(var(--st-shade) / 0.85)) 15px,
+    #cda560 16px,
+    transparent 17px
+  );
+}
+/* 高さが足りない場合も閉じる操作と出発は常に表示する。 */
+.journal-body {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.journal-page {
+  padding: 13px 19px 12px;
+  background: radial-gradient(ellipse at center, #fff8e2, #f7e9c7 80%, #e4ce9c);
+  color: #433222;
+  text-shadow: none;
+}
+.journal-page h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 30px;
+  font-size: 16px;
+  color: #4e381e;
+}
+.journal-tally {
+  font-size: 14px;
+  color: #745221;
+}
+.journal-page .mission-list {
+  gap: 0;
+}
+.journal-page .mission-list > li {
+  gap: 12px;
+  min-height: 39px;
+  font-size: clamp(14px, 4.5cqw, 17px);
+  color: inherit;
+  border-bottom: 1px solid #96753938;
+  line-height: 1.55;
+}
+.journal-page .mission-list .crown {
+  width: 23px;
+  height: 22px;
+  flex: none;
+  background: center / contain no-repeat url(crown-empty.svg);
+  filter: drop-shadow(0 1px 1px #431c1855);
+}
+.journal-page .mission-list .crown-done {
+  background-image: url(crown-earned.svg);
+}
+.journal-page .crown svg {
+  display: none;
+}
+.journal-best {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 3px 9px;
+  color: #705029;
+  font-size: 13px;
+  line-height: 1.55;
+  padding-top: 10px;
+}
+.journal-best > span:first-child {
+  margin-right: auto;
+}
+.journal-best > span + span + span::before {
+  content: "・";
+  margin-right: 6px;
+}
+.journal-party {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  padding: 0 18px;
+  gap: 6px;
+  color: #fff2cb;
+  font-size: 15px;
+  cursor: pointer;
+}
+.journal-party small {
+  font-size: 13px;
+  color: var(--st-sub);
+}
+.journal-change {
+  margin-left: auto;
+  font-size: 14px;
+  color: #ffdc8d;
+}
+.journal-change::after {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  transform: rotate(45deg);
+  border: solid currentColor;
+  border-width: 2px 2px 0 0;
+  margin: 0 2px 2px 4px;
+}
+.stage-screen .journal-body .pp-slots {
+  padding-inline: 12px;
+  gap: 3px;
+  margin: -3px 0 0;
+}
+.stage-screen .journal-body .pp-slots-sheet button {
+  background: none;
+  border: none;
+  padding: 0;
+  box-shadow: none;
+  min-width: 0;
+  justify-content: flex-start;
+}
+.stage-screen .journal-body .pp-slots-sheet .pp-slot-empty {
+  justify-content: center;
+}
+.journal-body .pp-slots .pick-pic {
+  width: 53px;
+  height: 53px;
+  background: radial-gradient(#ffe9ab, #a87434);
+  border: 2px solid #e5bb6b;
+  box-shadow: 0 2px 4px #071114;
+}
+.stage-screen .journal-body .pp-slots .pick-check,
+.journal-body .pick .face-fav {
+  display: none;
+}
+.journal-body .pick .pick-name {
+  font-size: clamp(12px, 4cqw, 14px);
+  color: #fff2cb;
+  overflow-wrap: anywhere;
+}
+.journal-body .pick .pick-sub {
+  color: var(--journal-level, var(--st-sub));
+}
+.stage-screen .journal .msheet-win > .cbtn {
+  flex: none;
+  min-height: 56px;
+  margin: 15px 16px 18px;
+  font-size: 20px;
+  border: 2px solid #ffe698;
+  background: linear-gradient(#fff1aa, #ffd671 45%, #edb344 56%, #dda03b);
+  box-shadow:
+    inset 0 0 0 1px #b4772177,
+    0 3px #8c541b,
+    0 5px 10px #0004;
+  color: #422209;
+  text-shadow: 0 1px #ffecc0;
+}
+.journal .msheet-note {
+  flex: none;
+  padding: 14px;
+}
+@media (max-height: 690px) {
+  .journal .msheet-head.msheet-head-art {
+    min-height: 96px;
+    padding-block: 4px;
+  }
+  .journal-page {
+    padding: 7px 14px 9px;
+  }
+  .journal-page .mission-list > li {
+    min-height: 34px;
+  }
+  .journal-best {
+    padding-top: 6px;
+  }
+  .journal-body .pp-slots .pick-pic {
+    width: 43px;
+    height: 43px;
+  }
+  .stage-screen .journal .msheet-win > .cbtn {
+    margin: 10px 12px 13px;
+  }
+}
+@media (max-height: 420px) {
+  .stage-screen .journal .msheet-win {
+    overflow-y: auto;
+  }
+  .journal .journal-body {
+    flex: none;
+  }
+}

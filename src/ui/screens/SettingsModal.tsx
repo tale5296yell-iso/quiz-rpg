@@ -1,10 +1,10 @@
 // メニュー（design.md 4.2・6.1、M3 の 2.4。M10 でユーザーの指摘を受けて作り直した）：
-// いちばん上に見出しと［✕］（スクロールしても押せる）、その下に「エリアを 出る」（エリアの中。扉の印の赤い大きな行。
-// 確かめをはさむ。M3 の D32・T7）か「プレイヤーを 変える」（地図などから）。設定（難しさ・文字の表示・効果音）は横に並べる。
+// ステージ中は「地図に 戻る」で続きが残る。続きが消える撤退は設定の下に分け、確かめをはさむ。
+// 修行は従来の撤退、地図などからはプレイヤーの変更を上に置く。
 // いちばん下の「大人の 人へ」の欄に、ファイルへの書き出し（M4 の D7）。保存の知らせ（M4 の 2.6）。
 // 選んでいるものは「〇」と枠で示す（色だけにしない）。
 
-import type { ReactNode } from 'react'
+import { type ReactNode, useState } from 'react'
 import { toPlainText } from '../../data/furigana.ts'
 import type { Save } from '../../data/saveSchema.ts'
 import { exportSave } from '../../db/exportImport.ts'
@@ -12,13 +12,14 @@ import { canExit } from '../../game/run.ts'
 import { DIFFICULTIES, DISPLAY_MODES } from '../../game/types.ts'
 import { say } from '../../text/entry.ts'
 import { DIFFICULTY_TEXT, DISPLAY_TEXT } from '../../text/names.ts'
-import { COMMON, MAP, SETTINGS } from '../../text/screens.ts'
+import { COMMON, MAP, PWA, SETTINGS } from '../../text/screens.ts'
 import { CmdButton } from '../components/CmdButton.tsx'
 import { Emblem, Icon } from '../components/Icon.tsx'
 import { Modal } from '../components/Modal.tsx'
 import { Ruby } from '../components/Ruby.tsx'
 import { ForAdults, StorageNotice } from '../components/StorageNotice.tsx'
 import { dateLabel, downloadText } from '../device/download.ts'
+import type { GameUpdate } from '../pwa/useGameUpdate.ts'
 import { isSaving } from '../state/storageView.ts'
 import type { StoryUi } from '../story/types.ts'
 import { ExitConfirm } from './ExitConfirm.tsx'
@@ -48,7 +49,7 @@ function Option({
   )
 }
 
-/** メニューのいちばん上の大きな行（エリアを出る・プレイヤーを変える）。設定の選ぶボタンと見分けがつく形と色 */
+/** メニューの大きな行。設定の選ぶボタンと見分けがつく形と色 */
 function MenuAction({
   icon,
   title,
@@ -106,8 +107,41 @@ function AudioOptions({ state, dispatch, guard, mode }: ScreenProps) {
   )
 }
 
-export function AudioSettingsModal(props: ScreenProps) {
-  const { mode, dispatch, guard } = props
+/** ［後で］を選んだ後でも、設定から新しい版の案内をもう一度開ける。 */
+function UpdateCheck({
+  update,
+  mode,
+  guard,
+  dispatch,
+}: Pick<ScreenProps, 'mode' | 'guard' | 'dispatch'> & { readonly update: GameUpdate }) {
+  const [requested, setRequested] = useState(false)
+  if (!update.available) return null
+  const busy = update.status === 'checking' || update.status === 'preparing'
+  const check = () => {
+    update.remind()
+    if (update.ready) {
+      dispatch({ type: 'settings', open: false, now: Date.now() })
+      return
+    }
+    setRequested(true)
+    update.check()
+  }
+  return (
+    <section className="menu-sec">
+      <CmdButton wide disabled={!update.ready && busy} onClick={guard(check)}>
+        <Ruby text={say(update.ready ? PWA.openUpdate : PWA.check)} mode={mode} />
+      </CmdButton>
+      {!update.ready && update.status !== 'ready' && (requested || busy) ? (
+        <p className="menu-note" role="status">
+          <Ruby text={say(PWA[update.status])} mode={mode} />
+        </p>
+      ) : null}
+    </section>
+  )
+}
+
+export function AudioSettingsModal(props: ScreenProps & { readonly update: GameUpdate }) {
+  const { mode, dispatch, guard, state } = props
   return (
     <Modal
       title={<Ruby text={say(COMMON.settings)} mode={mode} />}
@@ -117,6 +151,7 @@ export function AudioSettingsModal(props: ScreenProps) {
       tone="window"
     >
       <AudioOptions {...props} />
+      {state.route === 'title' && isSaving(state) ? <UpdateCheck {...props} /> : null}
     </Modal>
   )
 }
@@ -128,7 +163,9 @@ export function SettingsModal({
   guard,
   story,
   onPrologue,
+  update,
 }: ScreenProps & {
+  readonly update: GameUpdate
   readonly save: Save
   readonly story: StoryUi | null
   /** ［はじまりの お話］：プロローグをもう一度見る（M22 の D6） */
@@ -138,6 +175,16 @@ export function SettingsModal({
   // 遊んでいる最中で、決着した結果表示でなければ出られる（判定は step と同じ canExit）
   const inArea = state.route === 'play'
   const exitable = inArea && canExit(save)
+  const canPause = exitable && save.run?.mode === 'stage'
+  const leave = exitable ? (
+    <MenuAction
+      tone="exit"
+      icon={<Icon name="door" />}
+      title={<Ruby text={say(canPause ? SETTINGS.quitStage : SETTINGS.exitArea)} mode={mode} />}
+      sub={<Ruby text={say(canPause ? SETTINGS.discardNote : SETTINGS.exitAreaSub)} mode={mode} />}
+      onClick={guard(() => dispatch({ type: 'confirmExit', open: true }))}
+    />
+  ) : null
   const close = guard(() => dispatch({ type: 'settings', open: false, now: Date.now() }))
   const saving = isSaving(state)
   const exportFile = guard(() => {
@@ -154,17 +201,17 @@ export function SettingsModal({
       closeAria={toPlainText(say(COMMON.close))}
       tone="window"
     >
-      {/* いちばん上：エリアを出る（エリアの中）／プレイヤーを変える（地図などから）。ユーザーの指摘で、設定の下から上へ移し、形を変えた */}
-      {exitable ? (
+      {canPause ? (
         <MenuAction
-          tone="exit"
-          icon={<Icon name="door" />}
-          title={<Ruby text={say(SETTINGS.exitArea)} mode={mode} />}
-          sub={<Ruby text={say(SETTINGS.exitAreaSub)} mode={mode} />}
-          onClick={guard(() => dispatch({ type: 'confirmExit', open: true }))}
+          tone="normal"
+          icon={<Icon name="home" />}
+          title={<Ruby text={say(SETTINGS.returnToMap)} mode={mode} />}
+          sub={<Ruby text={say(SETTINGS.resumeNote)} mode={mode} />}
+          onClick={guard(() => dispatch({ type: 'navigate', route: 'map', now: Date.now() }))}
         />
-      ) : inArea ? null : (
-        // 戦闘の結果の場面など、エリアの中で出られないときは出さない（実装レビューの推奨）
+      ) : inArea ? (
+        leave
+      ) : (
         <>
           <MenuAction
             tone="normal"
@@ -263,6 +310,10 @@ export function SettingsModal({
         </div>
       </section>
       <AudioOptions state={state} dispatch={dispatch} guard={guard} mode={mode} />
+      {canPause ? leave : null}
+      {state.route === 'map' && saving ? (
+        <UpdateCheck update={update} mode={mode} guard={guard} dispatch={dispatch} />
+      ) : null}
       <ForAdults mode={mode}>
         <CmdButton variant="quiet" wide onClick={exportFile}>
           <Ruby text={say(SETTINGS.export)} mode={mode} />

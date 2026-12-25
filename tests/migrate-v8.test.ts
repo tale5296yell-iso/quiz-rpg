@@ -22,8 +22,8 @@ const DIR = resolve('tests/fixtures/saves/v8')
 const files = readdirSync(DIR).filter((f) => f.endsWith('.json'))
 
 describe('v8 → v9（M21）', () => {
-  it('今の版は 12。v8 の見本が3つある', () => {
-    expect(CURRENT_SCHEMA_VERSION).toBe(12)
+  it('今の版は 13。v8 の見本が3つある', () => {
+    expect(CURRENT_SCHEMA_VERSION).toBe(13)
     expect(files).toHaveLength(3)
   })
 
@@ -35,12 +35,21 @@ describe('v8 → v9（M21）', () => {
       const save = decoded.save
       expect(save).toEqual({
         ...raw,
-        schemaVersion: 12,
+        schemaVersion: 13,
         progress: { ...raw.progress, feathers: 0 },
         run:
           raw.run === null
             ? null
-            : { ...raw.run, mode: 'stage', legacySkills: true, legacyZakoCount: true },
+            : {
+                ...raw.run,
+                battle:
+                  raw.run.battle === null
+                    ? null
+                    : { ...raw.run.battle, tailwind: null, iceHeart: null, shadowHide: null },
+                mode: 'stage',
+                legacySkills: true,
+                legacyZakoCount: true,
+              },
       })
     })
   }

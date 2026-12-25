@@ -1,0 +1,6 @@
+/* 直筆の手紙を代筆に切り替えて見比べるときだけ必要な字。 */
+@font-face {
+  font-family: "Iso Friend Sample";
+  src: url("./letter-sample.woff2") format("woff2");
+  font-display: block;
+}

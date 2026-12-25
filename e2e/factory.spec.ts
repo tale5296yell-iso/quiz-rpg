@@ -1,6 +1,6 @@
 // からくり工場のステージ1（M26 の D10）：開発サーバー・本番のコンテンツで、開発用パネルから森〜お祭りの町をクリア済みにし、
 // 仲間を3匹（顔ぶれの上限）足して、経験値を足して（からくり工場の目安 Lv20）から、地図の「行けるように なった！」を閉じ、
-// からくり工場の入り口 → ステージ一覧 → ステージ1 を通してステージクリアまで進める。festival.spec.ts を写した。
+// からくり工場の入り口 → ステージ地図 → ステージ1 を通してステージクリアまで進める。festival.spec.ts を写した。
 // 戦闘の背景を作らないエリア（D12）なので、ステージクリアの画面の下敷きは道の絵（写真で見る）。
 // M19 から主人公は戦わず、仲間0匹では知恵比べのないステージを始められない（D9）ので、先に［なかまを たす］を押す。
 // 乱数は ?seed=1 で固める。レアは単体テストで確かめ、ここでは扱わない（出ても同じ手順で進む）。
@@ -49,7 +49,7 @@ test('からくり工場のステージ1 375×667', async ({ page }) => {
   await page.screenshot({ path: 'test-results/factory/01-area-open.png' })
   await closeSheets(page)
 
-  // からくり工場の入り口（名前が見える）→ ステージ一覧 → ステージ1
+  // からくり工場の入り口（名前が見える）→ ステージ地図 → ステージ1
   const factory = page.locator('[data-spot="factory"]')
   await expect(factory).toContainText('工場')
   await factory.scrollIntoViewIfNeeded()
@@ -58,7 +58,7 @@ test('からくり工場のステージ1 375×667', async ({ page }) => {
   await transitionDone(page)
   await settle(page)
   await page.screenshot({ path: 'test-results/factory/02-stages.png' })
-  await page.locator('.stage-card').first().click()
+  await page.locator('.route-marker').first().click()
   await page.locator('.msheet .cbtn-primary').click()
 
   const cleared = await playUntil(page, {

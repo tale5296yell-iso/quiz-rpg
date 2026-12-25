@@ -1,7 +1,169 @@
 {
   "monsters": {
+    "soratsubame": {
+      "aspect": 0.8987,
+      "battleScale": 1.1,
+      "scale": 1
+    },
+    "tsubasaneko": {
+      "aspect": 1.0345,
+      "battleScale": 1.16,
+      "scale": 1
+    },
+    "haneuma": {
+      "aspect": 1.0249,
+      "battleScale": 1.46,
+      "scale": 1
+    },
+    "guriffu": {
+      "aspect": 1,
+      "battleScale": 1.42,
+      "scale": 1
+    },
+    "hakucho": {
+      "aspect": 1.0206,
+      "battleScale": 1.32,
+      "scale": 1
+    },
+    "kondoru": {
+      "aspect": 1.0916,
+      "battleScale": 1.46,
+      "scale": 1
+    },
+    "gorotachi": {
+      "aspect": 0.9901,
+      "battleScale": 1.38,
+      "scale": 1
+    },
+    "kinwashi": {
+      "aspect": 0.9818,
+      "battleScale": 1.49,
+      "scale": 1
+    },
+    "kumoryu": {
+      "aspect": 0.9681,
+      "battleScale": 1.58,
+      "scale": 1
+    },
+    "amatsubasa": {
+      "aspect": 1,
+      "scale": 1.2
+    },
+    "tenshiro": {
+      "aspect": 0.9738,
+      "battleScale": 1.1,
+      "scale": 0.75
+    },
+    "yoroipen": {
+      "aspect": 1.0665,
+      "battleScale": 1.15,
+      "scale": 1
+    },
+    "koorigitsune": {
+      "aspect": 1.0696,
+      "battleScale": 1.27,
+      "scale": 1
+    },
+    "tateazarashi": {
+      "aspect": 1.1931,
+      "battleScale": 1.18,
+      "scale": 1
+    },
+    "kachikochin": {
+      "aspect": 1.1054,
+      "battleScale": 1.23,
+      "scale": 1
+    },
+    "yumiten": {
+      "aspect": 1.0658,
+      "battleScale": 1.3,
+      "scale": 1
+    },
+    "fubukizuno": {
+      "aspect": 1.0426,
+      "battleScale": 1.41,
+      "scale": 1
+    },
+    "tsunonaito": {
+      "aspect": 0.8167,
+      "battleScale": 1.54,
+      "scale": 1
+    },
+    "hyougaguma": {
+      "aspect": 1,
+      "battleScale": 1.51,
+      "scale": 1
+    },
+    "ookiba": {
+      "aspect": 1.0088,
+      "battleScale": 1.59,
+      "scale": 1
+    },
+    "shizukazuno": {
+      "aspect": 0.9183,
+      "scale": 1.2
+    },
+    "kiraoko": {
+      "aspect": 0.7667,
+      "battleScale": 1.14,
+      "scale": 0.75
+    },
+    "yamineko": {
+      "aspect": 1.1348,
+      "battleScale": 1.12,
+      "scale": 1
+    },
+    "kuromimi": {
+      "aspect": 0.8581,
+      "scale": 1
+    },
+    "kitsunebi": {
+      "aspect": 1.1515,
+      "battleScale": 1.22,
+      "scale": 1
+    },
+    "yorume": {
+      "aspect": 1,
+      "battleScale": 1.13,
+      "scale": 1
+    },
+    "kagebishin": {
+      "aspect": 1.0795,
+      "battleScale": 1.3,
+      "scale": 1
+    },
+    "kinoshishi": {
+      "aspect": 1.0193,
+      "battleScale": 1.38,
+      "scale": 1
+    },
+    "yamikiba": {
+      "aspect": 1,
+      "battleScale": 1.44,
+      "scale": 1
+    },
+    "kagehyou": {
+      "aspect": 0.9097,
+      "battleScale": 1.52,
+      "scale": 1
+    },
+    "kokejika": {
+      "aspect": 1.0155,
+      "battleScale": 1.53,
+      "scale": 1
+    },
+    "shizumori": {
+      "aspect": 1.0271,
+      "scale": 1.2
+    },
+    "hikarimonga": {
+      "aspect": 0.9849,
+      "battleScale": 1.1,
+      "scale": 0.75
+    },
     "namiuroko": {
       "aspect": 1.0155,
+      "battleScale": 1.35,
       "scale": 1,
       "eyes": {
         "x": 0.162,
@@ -12,6 +174,7 @@
     },
     "akatosaka": {
       "aspect": 0.9278,
+      "battleScale": 1.48,
       "scale": 1.2,
       "eyes": {
         "x": 0.825,
@@ -32,6 +195,7 @@
     },
     "mobakajiki": {
       "aspect": 1.2926,
+      "battleScale": 1.34,
       "scale": 1.1,
       "eyes": {
         "x": 0.31,
@@ -52,6 +216,7 @@
     },
     "achibashi": {
       "aspect": 1.2973,
+      "battleScale": 1.28,
       "scale": 0.9,
       "eyes": {
         "x": 0.246,
@@ -62,6 +227,7 @@
     },
     "hoshimonga": {
       "aspect": 1.0056,
+      "battleScale": 1.14,
       "scale": 1.25,
       "eyes": {
         "x": 0.279,
@@ -72,36 +238,21 @@
     },
     "tsukikujira": {
       "aspect": 1.118,
-      "scale": 1.2,
-      "eyes": {
-        "x": 0.733,
-        "y": 0.33,
-        "rx": 0.064,
-        "ry": 0.05
-      }
+      "battleScale": 1.29,
+      "scale": 1.2
     },
     "mahorou": {
       "aspect": 0.9514,
-      "scale": 1.1,
-      "eyes": {
-        "x": 0.324,
-        "y": 0.28,
-        "rx": 0.139,
-        "ry": 0.094
-      }
+      "scale": 1.1
     },
     "fudeimori": {
       "aspect": 0.9986,
-      "scale": 1.25,
-      "eyes": {
-        "x": 0.219,
-        "y": 0.412,
-        "rx": 0.118,
-        "ry": 0.07
-      }
+      "battleScale": 1.33,
+      "scale": 1.25
     },
     "hatahari": {
       "aspect": 1.1613,
+      "battleScale": 0.93,
       "eyes": {
         "x": 0.169,
         "y": 0.505,
@@ -111,16 +262,12 @@
     },
     "akarisabi": {
       "aspect": 1.0098,
-      "scale": 1.15,
-      "eyes": {
-        "x": 0.681,
-        "y": 0.508,
-        "rx": 0.113,
-        "ry": 0.073
-      }
+      "battleScale": 1.06,
+      "scale": 1.15
     },
     "kantsutsuki": {
       "aspect": 0.7764,
+      "battleScale": 1.2,
       "scale": 1.3,
       "eyes": {
         "x": 0.478,
@@ -141,6 +288,7 @@
     },
     "kinchapo": {
       "aspect": 0.9903,
+      "battleScale": 0.9,
       "eyes": {
         "x": 0.38,
         "y": 0.52,
@@ -150,6 +298,7 @@
     },
     "shikigame": {
       "aspect": 1.39,
+      "battleScale": 1.09,
       "eyes": {
         "x": 0.826,
         "y": 0.195,
@@ -159,6 +308,7 @@
     },
     "mitsujiro": {
       "aspect": 1.036,
+      "battleScale": 0.89,
       "eyes": {
         "x": 0.601,
         "y": 0.266,
@@ -168,6 +318,7 @@
     },
     "kanjiro": {
       "aspect": 0.9319,
+      "battleScale": 0.92,
       "eyes": {
         "x": 0.41,
         "y": 0.22,
@@ -177,6 +328,7 @@
     },
     "yukemaru": {
       "aspect": 0.8347,
+      "battleScale": 1.04,
       "eyes": {
         "x": 0.68,
         "y": 0.19,
@@ -186,6 +338,7 @@
     },
     "shibukichi": {
       "aspect": 1.1765,
+      "battleScale": 0.93,
       "eyes": {
         "x": 0.285,
         "y": 0.399,
@@ -195,6 +348,7 @@
     },
     "kinokon": {
       "aspect": 0.825,
+      "battleScale": 0.87,
       "eyes": {
         "x": 0.556,
         "y": 0.472,
@@ -204,6 +358,7 @@
     },
     "mokomoko": {
       "aspect": 0.9014,
+      "battleScale": 0.92,
       "eyes": {
         "x": 0.468,
         "y": 0.382,
@@ -213,6 +368,7 @@
     },
     "donguri": {
       "aspect": 0.7819,
+      "battleScale": 0.88,
       "eyes": {
         "x": 0.371,
         "y": 0.504,
@@ -222,6 +378,7 @@
     },
     "hanapyon": {
       "aspect": 0.6514,
+      "battleScale": 0.9,
       "eyes": {
         "x": 0.6125,
         "y": 0.497,
@@ -231,6 +388,7 @@
     },
     "maimain": {
       "aspect": 0.9375,
+      "battleScale": 0.89,
       "eyes": {
         "x": 0.214,
         "y": 0.343,
@@ -240,6 +398,7 @@
     },
     "fukuron": {
       "aspect": 0.7528,
+      "battleScale": 1.04,
       "eyes": {
         "x": 0.621,
         "y": 0.276,
@@ -249,6 +408,7 @@
     },
     "nossori": {
       "aspect": 1.1483,
+      "battleScale": 1.3,
       "eyes": {
         "x": 0.186,
         "y": 0.489,
@@ -258,6 +418,7 @@
     },
     "bunbun": {
       "aspect": 0.9833,
+      "battleScale": 0.87,
       "eyes": {
         "x": 0.674,
         "y": 0.414,
@@ -267,6 +428,7 @@
     },
     "piyokoro": {
       "aspect": 0.9028,
+      "battleScale": 0.86,
       "eyes": {
         "x": 0.56,
         "y": 0.327,
@@ -319,6 +481,7 @@
     },
     "hitoden": {
       "aspect": 0.95,
+      "battleScale": 0.89,
       "eyes": {
         "x": 0.547,
         "y": 0.415,
@@ -328,6 +491,7 @@
     },
     "yadorin": {
       "aspect": 0.9431,
+      "battleScale": 0.92,
       "eyes": {
         "x": 0.496,
         "y": 0.46,
@@ -337,6 +501,7 @@
     },
     "fugutto": {
       "aspect": 1.1765,
+      "battleScale": 0.88,
       "eyes": {
         "x": 0.683,
         "y": 0.403,
@@ -346,6 +511,7 @@
     },
     "kasakurage": {
       "aspect": 0.7111,
+      "battleScale": 0.92,
       "eyes": {
         "x": 0.523,
         "y": 0.356,
@@ -355,6 +521,7 @@
     },
     "pukapuka": {
       "aspect": 0.8236,
+      "battleScale": 0.93,
       "eyes": {
         "x": 0.347,
         "y": 0.312,
@@ -364,6 +531,7 @@
     },
     "amefura": {
       "aspect": 0.6903,
+      "battleScale": 1.18,
       "eyes": {
         "x": 0.786,
         "y": 0.462,
@@ -373,6 +541,7 @@
     },
     "hasamin": {
       "aspect": 1.0557,
+      "battleScale": 1.03,
       "eyes": {
         "x": 0.476,
         "y": 0.307,
@@ -382,6 +551,7 @@
     },
     "yorupata": {
       "aspect": 1.4876,
+      "battleScale": 1.15,
       "eyes": {
         "x": 0.465,
         "y": 0.384,
@@ -391,6 +561,7 @@
     },
     "chouchin": {
       "aspect": 1.2,
+      "battleScale": 1.12,
       "eyes": {
         "x": 0.656,
         "y": 0.448,
@@ -428,6 +599,7 @@
     },
     "togepon": {
       "aspect": 0.8292,
+      "battleScale": 0.9,
       "eyes": {
         "x": 0.477,
         "y": 0.347,
@@ -437,6 +609,7 @@
     },
     "sunapyon": {
       "aspect": 0.8111,
+      "battleScale": 0.88,
       "eyes": {
         "x": 0.3,
         "y": 0.35,
@@ -446,6 +619,7 @@
     },
     "korogashi": {
       "aspect": 0.9569,
+      "battleScale": 0.92,
       "eyes": {
         "x": 0.492,
         "y": 0.341,
@@ -455,6 +629,7 @@
     },
     "nagamimi": {
       "aspect": 0.8542,
+      "battleScale": 0.93,
       "eyes": {
         "x": 0.283,
         "y": 0.418,
@@ -464,6 +639,7 @@
     },
     "makimaki": {
       "aspect": 0.7986,
+      "battleScale": 0.92,
       "eyes": {
         "x": 0.468,
         "y": 0.3,
@@ -473,7 +649,7 @@
     },
     "kobukobu": {
       "aspect": 0.9069,
-      "battleScale": 1.2,
+      "battleScale": 1.38,
       "eyes": {
         "x": 0.789,
         "y": 0.178,
@@ -483,6 +659,7 @@
     },
     "tsubotto": {
       "aspect": 0.9194,
+      "battleScale": 0.92,
       "eyes": {
         "x": 0.504,
         "y": 0.443,
@@ -492,6 +669,7 @@
     },
     "sasorin": {
       "aspect": 1.0635,
+      "battleScale": 1.1,
       "eyes": {
         "x": 0.438,
         "y": 0.462,
@@ -501,6 +679,7 @@
     },
     "sekizou": {
       "aspect": 0.8792,
+      "battleScale": 1.46,
       "eyes": {
         "x": 0.577,
         "y": 0.302,
@@ -558,6 +737,7 @@
     },
     "cheris": {
       "aspect": 0.9917,
+      "battleScale": 0.9,
       "eyes": {
         "x": 0.235,
         "y": 0.238,
@@ -567,6 +747,7 @@
     },
     "mikankoro": {
       "aspect": 0.875,
+      "battleScale": 0.91,
       "eyes": {
         "x": 0.277,
         "y": 0.426,
@@ -576,6 +757,7 @@
     },
     "momonja": {
       "aspect": 1.118,
+      "battleScale": 0.92,
       "eyes": {
         "x": 0.619,
         "y": 0.296,
@@ -585,6 +767,7 @@
     },
     "yashizaru": {
       "aspect": 0.8667,
+      "battleScale": 0.93,
       "eyes": {
         "x": 0.43,
         "y": 0.324,
@@ -594,6 +777,7 @@
     },
     "paihari": {
       "aspect": 0.6194,
+      "battleScale": 0.93,
       "eyes": {
         "x": 0.499,
         "y": 0.456,
@@ -603,6 +787,7 @@
     },
     "oumun": {
       "aspect": 0.9361,
+      "battleScale": 1.06,
       "eyes": {
         "x": 0.524,
         "y": 0.228,
@@ -612,6 +797,7 @@
     },
     "suikame": {
       "aspect": 1.2392,
+      "battleScale": 0.93,
       "eyes": {
         "x": 0.141,
         "y": 0.334,
@@ -621,7 +807,7 @@
     },
     "doribu": {
       "aspect": 1.0169,
-      "battleScale": 1.15,
+      "battleScale": 1.25,
       "eyes": {
         "x": 0.258,
         "y": 0.391,
@@ -631,6 +817,7 @@
     },
     "goringo": {
       "aspect": 0.8375,
+      "battleScale": 1.48,
       "scale": 1.25,
       "eyes": {
         "x": 0.52,
@@ -660,6 +847,7 @@
     },
     "yukikko": {
       "aspect": 0.9736,
+      "battleScale": 0.93,
       "eyes": {
         "x": 0.351,
         "y": 0.21,
@@ -669,6 +857,7 @@
     },
     "minotanu": {
       "aspect": 0.8278,
+      "battleScale": 0.93,
       "eyes": {
         "x": 0.451,
         "y": 0.335,
@@ -687,6 +876,7 @@
     },
     "fuyubane": {
       "aspect": 0.9778,
+      "battleScale": 0.92,
       "eyes": {
         "x": 0.408,
         "y": 0.136,
@@ -696,6 +886,7 @@
     },
     "yamaneru": {
       "aspect": 0.7292,
+      "battleScale": 0.9,
       "eyes": {
         "x": 0.36,
         "y": 0.335,
@@ -705,7 +896,7 @@
     },
     "tsunoshika": {
       "aspect": 0.7361,
-      "battleScale": 1.15,
+      "battleScale": 1.37,
       "eyes": {
         "x": 0.74,
         "y": 0.303,
@@ -715,7 +906,7 @@
     },
     "sorikuzuri": {
       "aspect": 1.0286,
-      "battleScale": 1.15,
+      "battleScale": 1.32,
       "eyes": {
         "x": 0.166,
         "y": 0.34,
@@ -725,7 +916,7 @@
     },
     "mochiyaku": {
       "aspect": 0.9014,
-      "battleScale": 1.3,
+      "battleScale": 1.46,
       "eyes": {
         "x": 0.274,
         "y": 0.337,
@@ -735,7 +926,7 @@
     },
     "yukihyon": {
       "aspect": 0.9472,
-      "battleScale": 1.25,
+      "battleScale": 1.47,
       "eyes": {
         "x": 0.768,
         "y": 0.454,
@@ -764,6 +955,7 @@
     },
     "watapaka": {
       "aspect": 0.8611,
+      "battleScale": 1.06,
       "scale": 1.15,
       "eyes": {
         "x": 0.543,
@@ -774,6 +966,7 @@
     },
     "konmen": {
       "aspect": 0.6958,
+      "battleScale": 1.1,
       "scale": 1.2,
       "eyes": {
         "x": 0.43,
@@ -784,6 +977,7 @@
     },
     "yoyon": {
       "aspect": 1.0405,
+      "battleScale": 1,
       "scale": 1.1,
       "eyes": {
         "x": 0.537,
@@ -814,6 +1008,7 @@
     },
     "hanabiguma": {
       "aspect": 0.7222,
+      "battleScale": 1.35,
       "scale": 1.25,
       "eyes": {
         "x": 0.471,
@@ -824,6 +1019,7 @@
     },
     "fuezuru": {
       "aspect": 0.7292,
+      "battleScale": 1.47,
       "scale": 1.3,
       "eyes": {
         "x": 0.582,
@@ -834,6 +1030,7 @@
     },
     "shishimee": {
       "aspect": 0.7111,
+      "battleScale": 1.44,
       "scale": 1.25,
       "eyes": {
         "x": 0.37,
@@ -845,7 +1042,7 @@
     "wasshoi": {
       "aspect": 0.7028,
       "scale": 1.25,
-      "battleScale": 1.35,
+      "battleScale": 1.57,
       "eyes": {
         "x": 0.376,
         "y": 0.241,
@@ -874,6 +1071,7 @@
     },
     "spanabi": {
       "aspect": 0.975,
+      "battleScale": 0.93,
       "eyes": {
         "x": 0.566,
         "y": 0.173,
@@ -883,7 +1081,7 @@
     },
     "karakurinu": {
       "aspect": 0.8014,
-      "battleScale": 1.1,
+      "battleScale": 1,
       "eyes": {
         "x": 0.351,
         "y": 0.17,
@@ -902,6 +1100,7 @@
     },
     "nejichu": {
       "aspect": 0.8333,
+      "battleScale": 0.9,
       "eyes": {
         "x": 0.31,
         "y": 0.224,
@@ -920,7 +1119,7 @@
     },
     "horimogu": {
       "aspect": 0.7514,
-      "battleScale": 1.15,
+      "battleScale": 1.06,
       "eyes": {
         "x": 0.63,
         "y": 0.253,
@@ -941,7 +1140,7 @@
     "joukisai": {
       "aspect": 0.8958,
       "scale": 1.3,
-      "battleScale": 1.4,
+      "battleScale": 1.5,
       "eyes": {
         "x": 0.28,
         "y": 0.555,
@@ -951,6 +1150,7 @@
     },
     "tetsugyu": {
       "aspect": 1.0959,
+      "battleScale": 1.52,
       "scale": 1.3,
       "eyes": {
         "x": 0.804,
@@ -979,6 +1179,7 @@
     },
     "tsukimin": {
       "aspect": 0.6083,
+      "battleScale": 1.05,
       "scale": 1.15,
       "eyes": {
         "x": 0.7,
@@ -999,6 +1200,7 @@
     },
     "miastar": {
       "aspect": 0.6,
+      "battleScale": 1.06,
       "scale": 1.15,
       "eyes": {
         "x": 0.29,
@@ -1009,6 +1211,7 @@
     },
     "tsukiboe": {
       "aspect": 0.7278,
+      "battleScale": 1.4,
       "scale": 1.3,
       "eyes": {
         "x": 0.289,
@@ -1029,6 +1232,7 @@
     },
     "ringupen": {
       "aspect": 0.7542,
+      "battleScale": 1.06,
       "scale": 1.15,
       "eyes": {
         "x": 0.458,
@@ -1039,6 +1243,7 @@
     },
     "hoshiuma": {
       "aspect": 0.7542,
+      "battleScale": 1.52,
       "scale": 1.4,
       "eyes": {
         "x": 0.75,
@@ -1049,6 +1254,7 @@
     },
     "hoshikujaku": {
       "aspect": 0.7375,
+      "battleScale": 1.54,
       "scale": 1.4,
       "eyes": {
         "x": 0.3,
@@ -1059,6 +1265,7 @@
     },
     "tsukinowa": {
       "aspect": 0.6653,
+      "battleScale": 1.59,
       "scale": 1.4,
       "eyes": {
         "x": 0.38,
@@ -1132,7 +1339,7 @@
     "jishoreon": {
       "aspect": 0.9091,
       "scale": 1.15,
-      "battleScale": 1.2,
+      "battleScale": 1.3,
       "eyes": {
         "x": 0.7037,
         "y": 0.1717,
@@ -1165,7 +1372,7 @@
     "runkusu": {
       "aspect": 0.9213,
       "scale": 1.15,
-      "battleScale": 1.35,
+      "battleScale": 1.45,
       "eyes": {
         "x": 0.835,
         "y": 0.362,
@@ -1186,12 +1393,6 @@
     },
     "shokan": {
       "aspect": 1,
-      "eyes": {
-        "x": 0.416,
-        "y": 0.134,
-        "rx": 0.052,
-        "ry": 0.021
-      },
       "calm": true
     },
     "lumifere": {
@@ -1245,7 +1446,7 @@
     },
     "hibayabusa": {
       "aspect": 1,
-      "battleScale": 1.26,
+      "battleScale": 1.4,
       "eyes": {
         "x": 0.5857,
         "y": 0.3737,
@@ -1255,7 +1456,7 @@
     },
     "yoroiwani": {
       "aspect": 1.0056,
-      "battleScale": 1.29,
+      "battleScale": 1.4,
       "eyes": {
         "x": 0.5615,
         "y": 0.1407,
@@ -1265,7 +1466,7 @@
     },
     "hinokiba": {
       "aspect": 0.9847,
-      "battleScale": 1.35,
+      "battleScale": 1.43,
       "eyes": {
         "x": 0.8415,
         "y": 0.113,
@@ -1275,7 +1476,7 @@
     },
     "magutora": {
       "aspect": 0.7667,
-      "battleScale": 1.38,
+      "battleScale": 1.47,
       "eyes": {
         "x": 0.6855,
         "y": 0.3791,
@@ -1294,13 +1495,7 @@
       }
     },
     "gouen": {
-      "aspect": 0.8292,
-      "eyes": {
-        "x": 0.619,
-        "y": 0.1839,
-        "rx": 0.0898,
-        "ry": 0.0319
-      }
+      "aspect": 0.8609
     },
     "honoodori": {
       "aspect": 0.9833,
@@ -1313,14 +1508,8 @@
       }
     },
     "chinana": {
-      "aspect": 0.7958,
-      "battleScale": 1.23,
-      "eyes": {
-        "x": 0.7669,
-        "y": 0.1236,
-        "rx": 0.3078,
-        "ry": 0.1343
-      }
+      "aspect": 0.7944,
+      "battleScale": 1.23
     },
     "otoshigon": {
       "aspect": 0.6181,
@@ -1334,7 +1523,7 @@
     },
     "eimon": {
       "aspect": 0.9694,
-      "battleScale": 1.13,
+      "battleScale": 1.25,
       "eyes": {
         "x": 0.3552,
         "y": 0.6082,
@@ -1362,18 +1551,12 @@
       }
     },
     "kadoban": {
-      "aspect": 0.8708,
-      "battleScale": 1.16,
-      "eyes": {
-        "x": 0.2658,
-        "y": 0.302,
-        "rx": 0.1671,
-        "ry": 0.0741
-      }
+      "aspect": 0.8694,
+      "battleScale": 1.16
     },
     "kabutozame": {
       "aspect": 1.1465,
-      "battleScale": 1.25,
+      "battleScale": 1.38,
       "eyes": {
         "x": 0.7791,
         "y": 0.4161,
@@ -1383,7 +1566,7 @@
     },
     "ryugu": {
       "aspect": 0.8972,
-      "battleScale": 1.35,
+      "battleScale": 1.5,
       "eyes": {
         "x": 0.677,
         "y": 0.1489,
@@ -1393,7 +1576,7 @@
     },
     "shachigane": {
       "aspect": 1.2632,
-      "battleScale": 1.3,
+      "battleScale": 1.42,
       "eyes": {
         "x": 0.7366,
         "y": 0.5531,
@@ -1402,13 +1585,7 @@
       }
     },
     "tamategame": {
-      "aspect": 1.048,
-      "eyes": {
-        "x": 0.8074,
-        "y": 0.3265,
-        "rx": 0.1461,
-        "ry": 0.0586
-      }
+      "aspect": 1
     },
     "hikariruka": {
       "aspect": 0.7708,
@@ -1481,6 +1658,7 @@
     },
     "kishabu": {
       "aspect": 0.925,
+      "battleScale": 1.24,
       "scale": 1.1,
       "eyes": {
         "x": 0.645,
@@ -1491,6 +1669,7 @@
     },
     "burikinaito": {
       "aspect": 0.9333,
+      "battleScale": 1.43,
       "scale": 1.2,
       "eyes": {
         "x": 0.4594,
@@ -1501,6 +1680,7 @@
     },
     "tsugihagi": {
       "aspect": 1.0169,
+      "battleScale": 1.5,
       "scale": 1.15,
       "eyes": {
         "x": 0.6355,
@@ -1602,79 +1782,309 @@
         "rx": 0.1908,
         "ry": 0.1145
       }
+    },
+    "rappagaeru": {
+      "aspect": 0.9755,
+      "battleScale": 1.15,
+      "scale": 1
+    },
+    "hihiban": {
+      "aspect": 0.8618,
+      "battleScale": 1.25,
+      "scale": 1
+    },
+    "gagoyagi": {
+      "aspect": 1.0369,
+      "battleScale": 1.34,
+      "scale": 1
+    },
+    "hatanoshishi": {
+      "aspect": 1.0256,
+      "battleScale": 1.39,
+      "scale": 1
+    },
+    "mantowashi": {
+      "aspect": 1.0588,
+      "battleScale": 1.48,
+      "scale": 1
+    },
+    "urokohei": {
+      "aspect": 0.9912,
+      "battleScale": 1.37,
+      "scale": 1
+    },
+    "tatesai": {
+      "aspect": 1.1594,
+      "battleScale": 1.41,
+      "scale": 1
+    },
+    "kanmurijishi": {
+      "aspect": 0.9153,
+      "battleScale": 1.53,
+      "scale": 1
+    },
+    "shirozou": {
+      "aspect": 0.9583,
+      "battleScale": 1.56,
+      "scale": 1
+    },
+    "kinyuni": {
+      "aspect": 1.0345,
+      "battleScale": 1.19,
+      "scale": 0.75
+    },
+    "maou": {
+      "aspect": 1,
+      "scale": 1.2,
+      "calm": true
     }
   },
   "backdrops": {
+    "skytemple-field-1": {
+      "kind": "field",
+      "aspect": 0.5621,
+      "vanish": [0.5, 0.37],
+      "encounter": [0.6, 0.53]
+    },
+    "skytemple-field-2": {
+      "kind": "field",
+      "aspect": 0.5621,
+      "vanish": [0.5, 0.41],
+      "encounter": [0.6, 0.53]
+    },
+    "skytemple-field-3": {
+      "kind": "field",
+      "aspect": 0.5621,
+      "vanish": [0.5, 0.63],
+      "encounter": [0.6, 0.67]
+    },
+    "skytemple-field-4": {
+      "kind": "field",
+      "aspect": 0.5621,
+      "vanish": [0.79, 0.51],
+      "encounter": [0.6, 0.57]
+    },
+    "skytemple-field-5": {
+      "kind": "field",
+      "aspect": 0.5621,
+      "vanish": [0.56, 0.54],
+      "encounter": [0.6, 0.61]
+    },
+    "skytemple-field-6": {
+      "kind": "field",
+      "aspect": 0.5621,
+      "vanish": [0.54, 0.42],
+      "encounter": [0.6, 0.53]
+    },
+    "skytemple-field-7": {
+      "kind": "field",
+      "aspect": 0.5621,
+      "vanish": [0.5, 0.47],
+      "encounter": [0.6, 0.53]
+    },
+    "skytemple-field-8": {
+      "kind": "field",
+      "aspect": 0.5621,
+      "vanish": [0.5, 0.45],
+      "encounter": [0.6, 0.53]
+    },
+    "skytemple-lair": {
+      "kind": "battle",
+      "aspect": 0.5621,
+      "focusY": 0.4
+    },
+    "sheet-skytemple": {
+      "kind": "sheet",
+      "aspect": 2.0339
+    },
+    "ice-field-1": {
+      "kind": "field",
+      "aspect": 0.5621,
+      "vanish": [0.55, 0.45],
+      "encounter": [0.6, 0.53]
+    },
+    "ice-field-2": {
+      "kind": "field",
+      "aspect": 0.5621,
+      "vanish": [0.5, 0.38],
+      "encounter": [0.6, 0.53]
+    },
+    "ice-field-3": {
+      "kind": "field",
+      "aspect": 0.5621,
+      "vanish": [0.5, 0.39],
+      "encounter": [0.6, 0.53]
+    },
+    "ice-field-4": {
+      "kind": "field",
+      "aspect": 0.5621,
+      "vanish": [0.73, 0.63],
+      "encounter": [0.6, 0.67]
+    },
+    "ice-field-5": {
+      "kind": "field",
+      "aspect": 0.5621,
+      "vanish": [0.64, 0.53],
+      "encounter": [0.6, 0.6]
+    },
+    "ice-field-6": {
+      "kind": "field",
+      "aspect": 0.5621,
+      "vanish": [0.61, 0.57],
+      "encounter": [0.6, 0.64]
+    },
+    "ice-field-7": {
+      "kind": "field",
+      "aspect": 0.5621,
+      "vanish": [0.5, 0.6],
+      "encounter": [0.6, 0.67]
+    },
+    "ice-field-8": {
+      "kind": "field",
+      "aspect": 0.5621,
+      "vanish": [0.5, 0.59],
+      "encounter": [0.6, 0.66]
+    },
+    "ice-lair": {
+      "kind": "battle",
+      "aspect": 0.5621,
+      "focusY": 0.4
+    },
+    "sheet-ice": {
+      "kind": "sheet",
+      "aspect": 2.0339
+    },
+    "darkforest-field-1": {
+      "kind": "field",
+      "aspect": 0.5621,
+      "vanish": [0.5, 0.57],
+      "encounter": [0.6, 0.64]
+    },
+    "darkforest-field-2": {
+      "kind": "field",
+      "aspect": 0.5621,
+      "vanish": [0.5, 0.37],
+      "encounter": [0.6, 0.53]
+    },
+    "darkforest-field-3": {
+      "kind": "field",
+      "aspect": 0.5621,
+      "vanish": [0.5, 0.42],
+      "encounter": [0.6, 0.53]
+    },
+    "darkforest-field-4": {
+      "kind": "field",
+      "aspect": 0.5621,
+      "vanish": [0.5, 0.38],
+      "encounter": [0.6, 0.53]
+    },
+    "darkforest-field-5": {
+      "kind": "field",
+      "aspect": 0.5621,
+      "vanish": [0.5, 0.36],
+      "encounter": [0.6, 0.53]
+    },
+    "darkforest-field-6": {
+      "kind": "field",
+      "aspect": 0.5621,
+      "vanish": [0.5, 0.42],
+      "encounter": [0.6, 0.53]
+    },
+    "darkforest-field-7": {
+      "kind": "field",
+      "aspect": 0.5621,
+      "vanish": [0.5, 0.61],
+      "encounter": [0.6, 0.67]
+    },
+    "darkforest-field-8": {
+      "kind": "field",
+      "aspect": 0.5621,
+      "vanish": [0.5, 0.49],
+      "encounter": [0.6, 0.55]
+    },
+    "darkforest-lair": {
+      "kind": "battle",
+      "aspect": 0.5621,
+      "focusY": 0.4
+    },
+    "sheet-castle": {
+      "kind": "sheet",
+      "aspect": 2.0339
+    },
+    "sheet-darkforest": {
+      "kind": "sheet",
+      "aspect": 2.0339
+    },
     "observatory-field-5": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.4, 0.41],
+      "vanish": [0.5, 0.41],
       "encounter": [0.46, 0.55]
     },
     "observatory-field-6": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.43, 0.51],
+      "vanish": [0.5, 0.51],
       "encounter": [0.54, 0.59]
     },
     "observatory-field-7": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.6, 0.37],
+      "vanish": [0.5, 0.37],
       "encounter": [0.49, 0.555]
     },
     "observatory-field-8": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.76, 0.405],
-      "encounter": [0.61, 0.55]
+      "vanish": [0.67, 0.405],
+      "encounter": [0.6, 0.55]
     },
     "library-field-5": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.63, 0.49],
+      "vanish": [0.6, 0.49],
       "encounter": [0.54, 0.6]
     },
     "library-field-6": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.2, 0.47],
-      "encounter": [0.43, 0.64]
+      "vanish": [0.3, 0.47],
+      "encounter": [0.4, 0.64]
     },
     "library-field-7": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.52, 0.36],
+      "vanish": [0.5, 0.36],
       "encounter": [0.51, 0.56]
     },
     "library-field-8": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.49, 0.5],
+      "vanish": [0.5, 0.5],
       "encounter": [0.52, 0.61]
     },
     "library-field-9": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.49, 0.5],
+      "vanish": [0.5, 0.5],
       "encounter": [0.51, 0.59]
     },
     "festival-field-5": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.47, 0.46],
+      "vanish": [0.5, 0.46],
       "encounter": [0.52, 0.55]
     },
     "festival-field-6": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.62, 0.49],
+      "vanish": [0.57, 0.49],
       "encounter": [0.52, 0.56]
     },
     "festival-field-7": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.53, 0.53],
+      "vanish": [0.5, 0.53],
       "encounter": [0.55, 0.6]
     },
     "festival-field-8": {
@@ -1686,91 +2096,91 @@
     "festival-field-9": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.49, 0.503],
+      "vanish": [0.5, 0.503],
       "encounter": [0.54, 0.57]
     },
     "factory-field-5": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.52, 0.536],
+      "vanish": [0.5, 0.536],
       "encounter": [0.56, 0.602]
     },
     "factory-field-6": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.68, 0.529],
+      "vanish": [0.6, 0.529],
       "encounter": [0.59, 0.59]
     },
     "factory-field-7": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.39, 0.49],
+      "vanish": [0.5, 0.49],
       "encounter": [0.55, 0.56]
     },
     "factory-field-8": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.325, 0.51],
-      "encounter": [0.53, 0.58]
+      "vanish": [0.38, 0.51],
+      "encounter": [0.48, 0.58]
     },
     "cave-field-5": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.819, 0.365],
-      "encounter": [0.673, 0.489]
+      "vanish": [0.64, 0.365],
+      "encounter": [0.6, 0.489]
     },
     "cave-field-6": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.57, 0.404],
-      "encounter": [0.614, 0.511]
+      "vanish": [0.56, 0.404],
+      "encounter": [0.6, 0.511]
     },
     "ruins-field-5": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.23, 0.441],
-      "encounter": [0.608, 0.52]
+      "vanish": [0.5, 0.441],
+      "encounter": [0.6, 0.52]
     },
     "ruins-field-6": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.577, 0.391],
-      "encounter": [0.7, 0.511]
+      "vanish": [0.5, 0.391],
+      "encounter": [0.6, 0.511]
     },
     "fruit-field-5": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.585, 0.448],
-      "encounter": [0.717, 0.53]
+      "vanish": [0.5, 0.448],
+      "encounter": [0.6, 0.53]
     },
     "fruit-field-6": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.51, 0.45],
-      "encounter": [0.636, 0.531]
+      "vanish": [0.5, 0.45],
+      "encounter": [0.6, 0.531]
     },
     "snow-field-5": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.55, 0.384],
-      "encounter": [0.69, 0.502]
+      "vanish": [0.5, 0.384],
+      "encounter": [0.6, 0.502]
     },
     "snow-field-6": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.56, 0.36],
-      "encounter": [0.653, 0.5]
+      "vanish": [0.55, 0.36],
+      "encounter": [0.6, 0.5]
     },
     "snow-field-7": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.498, 0.416],
+      "vanish": [0.5, 0.416],
       "encounter": [0.57, 0.525]
     },
     "snow-field-8": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.68, 0.405],
+      "vanish": [0.56, 0.405],
       "encounter": [0.6, 0.52]
     },
     "forest-battle": {
@@ -1786,64 +2196,64 @@
     "forest-field-1": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.4975, 0.5],
+      "vanish": [0.5, 0.5],
       "sign": {
         "x": 0.2805,
         "y": 0.5507,
         "w": 0.1015,
         "rot": -7
       },
-      "encounter": [0.7056, 0.5229]
+      "encounter": [0.6, 0.5229]
     },
     "forest-field-sun": {
       "kind": "field",
       "aspect": 0.5625,
-      "vanish": [0.18, 0.365],
+      "vanish": [0.56, 0.365],
       "encounter": [0.6, 0.53]
     },
     "forest-field-steps": {
       "kind": "field",
       "aspect": 0.5625,
-      "vanish": [0.647, 0.395],
-      "encounter": [0.735, 0.47]
+      "vanish": [0.56, 0.395],
+      "encounter": [0.6, 0.47]
     },
     "forest-field-2": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.514, 0.524],
-      "encounter": [0.75, 0.53]
+      "vanish": [0.5, 0.524],
+      "encounter": [0.6, 0.53]
     },
     "forest-field-3": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.514, 0.52],
-      "encounter": [0.75, 0.51]
+      "vanish": [0.5, 0.52],
+      "encounter": [0.6, 0.51]
     },
     "forest-field-4": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.507, 0.536],
-      "encounter": [0.76, 0.51]
+      "vanish": [0.5, 0.536],
+      "encounter": [0.6, 0.51]
     },
     "world-map-1": {
       "kind": "mapTile",
       "aspect": 0.5629,
-      "widths": [1530, 960]
+      "widths": [1530]
     },
     "world-map-2": {
       "kind": "mapTile",
       "aspect": 0.5629,
-      "widths": [1530, 960]
+      "widths": [1530]
     },
     "world-map-3": {
       "kind": "mapTile",
       "aspect": 0.5629,
-      "widths": [1530, 960]
+      "widths": [1530]
     },
     "world-map-4": {
       "kind": "mapTile",
       "aspect": 0.5629,
-      "widths": [1530, 960]
+      "widths": [1530]
     },
     "world-map": {
       "kind": "map",
@@ -2073,6 +2483,13 @@
           "tile": 3,
           "x": 0.243,
           "y": 0.719,
+          "critters": [
+            {
+              "tile": 3,
+              "x": 0.079,
+              "y": 0.743
+            }
+          ],
           "emblem": "emblem-skytemple"
         },
         {
@@ -2080,6 +2497,13 @@
           "tile": 3,
           "x": 0.79,
           "y": 0.497,
+          "critters": [
+            {
+              "tile": 3,
+              "x": 0.908,
+              "y": 0.473
+            }
+          ],
           "emblem": "emblem-ice"
         },
         {
@@ -2087,6 +2511,13 @@
           "tile": 3,
           "x": 0.294,
           "y": 0.4,
+          "critters": [
+            {
+              "tile": 3,
+              "x": 0.093,
+              "y": 0.456
+            }
+          ],
           "emblem": "emblem-darkforest"
         },
         {
@@ -2094,6 +2525,13 @@
           "tile": 3,
           "x": 0.666,
           "y": 0.169,
+          "critters": [
+            {
+              "tile": 3,
+              "x": 0.876,
+              "y": 0.209
+            }
+          ],
           "emblem": "emblem-castle"
         }
       ],
@@ -2926,13 +3364,13 @@
       "kind": "field",
       "aspect": 0.5621,
       "vanish": [0.5, 0.52],
-      "encounter": [0.66, 0.56]
+      "encounter": [0.6, 0.56]
     },
     "cave-field-2": {
       "kind": "field",
       "aspect": 0.5621,
       "vanish": [0.5, 0.5],
-      "encounter": [0.68, 0.56]
+      "encounter": [0.6, 0.56]
     },
     "cave-field-3": {
       "kind": "field",
@@ -2944,7 +3382,7 @@
       "kind": "field",
       "aspect": 0.5621,
       "vanish": [0.5, 0.5],
-      "encounter": [0.62, 0.58]
+      "encounter": [0.6, 0.58]
     },
     "sheet-cave": {
       "kind": "sheet",
@@ -2964,25 +3402,25 @@
       "kind": "field",
       "aspect": 0.5621,
       "vanish": [0.5, 0.5],
-      "encounter": [0.76, 0.57]
+      "encounter": [0.6, 0.57]
     },
     "ruins-field-2": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.53, 0.52],
-      "encounter": [0.78, 0.62]
+      "vanish": [0.5, 0.52],
+      "encounter": [0.6, 0.62]
     },
     "ruins-field-3": {
       "kind": "field",
       "aspect": 0.5621,
       "vanish": [0.5, 0.52],
-      "encounter": [0.68, 0.58]
+      "encounter": [0.6, 0.58]
     },
     "ruins-field-4": {
       "kind": "field",
       "aspect": 0.5621,
       "vanish": [0.5, 0.5],
-      "encounter": [0.74, 0.6]
+      "encounter": [0.6, 0.6]
     },
     "sheet-ruins": {
       "kind": "sheet",
@@ -3011,7 +3449,7 @@
     "library-field-1": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.55, 0.39],
+      "vanish": [0.5, 0.39],
       "encounter": [0.52, 0.6]
     },
     "library-field-2": {
@@ -3044,13 +3482,13 @@
     "observatory-field-1": {
       "kind": "field",
       "aspect": 0.5625,
-      "vanish": [0.47, 0.495],
+      "vanish": [0.5, 0.495],
       "encounter": [0.52, 0.62]
     },
     "observatory-field-2": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.46, 0.51],
+      "vanish": [0.5, 0.51],
       "encounter": [0.52, 0.62]
     },
     "observatory-field-3": {
@@ -3062,7 +3500,7 @@
     "observatory-field-4": {
       "kind": "field",
       "aspect": 0.5625,
-      "vanish": [0.51, 0.53],
+      "vanish": [0.5, 0.53],
       "encounter": [0.5, 0.64]
     },
     "factory-field-1": {
@@ -3106,14 +3544,14 @@
     "festival-field-2": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.53, 0.53],
+      "vanish": [0.5, 0.53],
       "encounter": [0.55, 0.6]
     },
     "festival-field-3": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.72, 0.45],
-      "encounter": [0.66, 0.6]
+      "vanish": [0.7, 0.45],
+      "encounter": [0.6, 0.6]
     },
     "festival-field-4": {
       "kind": "field",
@@ -3138,25 +3576,25 @@
     "snow-field-1": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.52, 0.5],
+      "vanish": [0.5, 0.5],
       "encounter": [0.58, 0.6]
     },
     "snow-field-2": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.55, 0.52],
+      "vanish": [0.5, 0.52],
       "encounter": [0.6, 0.6]
     },
     "snow-field-3": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.55, 0.55],
+      "vanish": [0.5, 0.55],
       "encounter": [0.56, 0.64]
     },
     "snow-field-4": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.52, 0.5],
+      "vanish": [0.5, 0.5],
       "encounter": [0.56, 0.6]
     },
     "sheet-snow": {
@@ -3176,8 +3614,8 @@
     "fruit-field-1": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.55, 0.55],
-      "encounter": [0.64, 0.63]
+      "vanish": [0.5, 0.55],
+      "encounter": [0.6, 0.63]
     },
     "fruit-field-2": {
       "kind": "field",
@@ -3188,13 +3626,13 @@
     "fruit-field-3": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.55, 0.53],
-      "encounter": [0.62, 0.6]
+      "vanish": [0.5, 0.53],
+      "encounter": [0.6, 0.6]
     },
     "fruit-field-4": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.53, 0.52],
+      "vanish": [0.5, 0.52],
       "encounter": [0.6, 0.6]
     },
     "sheet-fruit": {
@@ -3286,12 +3724,12 @@
       "kind": "field",
       "aspect": 0.5621,
       "vanish": [0.5, 0.46],
-      "encounter": [0.7, 0.54]
+      "encounter": [0.6, 0.54]
     },
     "volcano-field-2": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.49, 0.47],
+      "vanish": [0.5, 0.47],
       "encounter": [0.5, 0.59]
     },
     "volcano-field-3": {
@@ -3303,8 +3741,8 @@
     "volcano-field-4": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.52, 0.48],
-      "encounter": [0.7, 0.55]
+      "vanish": [0.5, 0.48],
+      "encounter": [0.6, 0.55]
     },
     "sheet-volcano": {
       "kind": "sheet",
@@ -3319,25 +3757,25 @@
       "kind": "field",
       "aspect": 0.5606,
       "vanish": [0.5, 0.49],
-      "encounter": [0.7, 0.54]
+      "encounter": [0.6, 0.54]
     },
     "seatemple-field-2": {
       "kind": "field",
       "aspect": 0.5614,
       "vanish": [0.5, 0.41],
-      "encounter": [0.7, 0.54]
+      "encounter": [0.6, 0.54]
     },
     "seatemple-field-3": {
       "kind": "field",
       "aspect": 0.5629,
       "vanish": [0.5, 0.46],
-      "encounter": [0.7, 0.54]
+      "encounter": [0.6, 0.54]
     },
     "seatemple-field-4": {
       "kind": "field",
       "aspect": 0.5606,
       "vanish": [0.5, 0.47],
-      "encounter": [0.7, 0.54]
+      "encounter": [0.6, 0.54]
     },
     "sheet-seatemple": {
       "kind": "sheet",
@@ -3352,25 +3790,25 @@
       "kind": "field",
       "aspect": 0.5621,
       "vanish": [0.5, 0.46],
-      "encounter": [0.7, 0.54]
+      "encounter": [0.6, 0.54]
     },
     "toyland-field-2": {
       "kind": "field",
       "aspect": 0.5621,
       "vanish": [0.5, 0.45],
-      "encounter": [0.7, 0.54]
+      "encounter": [0.6, 0.54]
     },
     "toyland-field-3": {
       "kind": "field",
       "aspect": 0.5621,
       "vanish": [0.5, 0.4],
-      "encounter": [0.7, 0.54]
+      "encounter": [0.6, 0.54]
     },
     "toyland-field-4": {
       "kind": "field",
       "aspect": 0.5621,
       "vanish": [0.5, 0.44],
-      "encounter": [0.7, 0.54]
+      "encounter": [0.6, 0.54]
     },
     "sheet-toyland": {
       "kind": "sheet",
@@ -3379,19 +3817,19 @@
     "volcano-field-5": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.49, 0.48],
+      "vanish": [0.5, 0.48],
       "encounter": [0.53, 0.58]
     },
     "volcano-field-6": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.68, 0.35],
+      "vanish": [0.56, 0.35],
       "encounter": [0.45, 0.58]
     },
     "volcano-field-7": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.32, 0.33],
+      "vanish": [0.56, 0.33],
       "encounter": [0.56, 0.58]
     },
     "volcano-field-8": {
@@ -3403,25 +3841,25 @@
     "volcano-field-9": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.71, 0.26],
+      "vanish": [0.5, 0.26],
       "encounter": [0.49, 0.54]
     },
     "seatemple-field-5": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.53, 0.33],
+      "vanish": [0.5, 0.33],
       "encounter": [0.48, 0.55]
     },
     "seatemple-field-6": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.44, 0.49],
+      "vanish": [0.5, 0.49],
       "encounter": [0.48, 0.57]
     },
     "seatemple-field-7": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.47, 0.42],
+      "vanish": [0.5, 0.42],
       "encounter": [0.54, 0.54]
     },
     "seatemple-field-8": {
@@ -3433,38 +3871,91 @@
     "seatemple-field-9": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.44, 0.31],
+      "vanish": [0.5, 0.31],
       "encounter": [0.5, 0.54]
     },
     "toyland-field-5": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.49, 0.44],
+      "vanish": [0.5, 0.44],
       "encounter": [0.49, 0.58]
     },
     "toyland-field-6": {
       "kind": "field",
       "aspect": 0.5621,
-      "vanish": [0.49, 0.36],
+      "vanish": [0.5, 0.36],
       "encounter": [0.51, 0.55]
     },
     "toyland-field-7": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.46, 0.38],
+      "vanish": [0.5, 0.38],
       "encounter": [0.47, 0.56]
     },
     "toyland-field-8": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.51, 0.48],
+      "vanish": [0.5, 0.48],
       "encounter": [0.51, 0.59]
     },
     "toyland-field-9": {
       "kind": "field",
       "aspect": 0.5629,
-      "vanish": [0.49, 0.42],
+      "vanish": [0.5, 0.42],
       "encounter": [0.51, 0.57]
+    },
+    "castle-field-1": {
+      "kind": "field",
+      "aspect": 0.5621,
+      "vanish": [0.5, 0.53],
+      "encounter": [0.5, 0.6]
+    },
+    "castle-field-2": {
+      "kind": "field",
+      "aspect": 0.5621,
+      "vanish": [0.55, 0.52],
+      "encounter": [0.5, 0.6]
+    },
+    "castle-field-3": {
+      "kind": "field",
+      "aspect": 0.5621,
+      "vanish": [0.5, 0.61],
+      "encounter": [0.5, 0.6]
+    },
+    "castle-field-4": {
+      "kind": "field",
+      "aspect": 0.5621,
+      "vanish": [0.5, 0.6],
+      "encounter": [0.5, 0.6]
+    },
+    "castle-field-5": {
+      "kind": "field",
+      "aspect": 0.5621,
+      "vanish": [0.3, 0.53],
+      "encounter": [0.4, 0.6]
+    },
+    "castle-field-6": {
+      "kind": "field",
+      "aspect": 0.5621,
+      "vanish": [0.54, 0.27],
+      "encounter": [0.5, 0.6]
+    },
+    "castle-field-7": {
+      "kind": "field",
+      "aspect": 0.5625,
+      "vanish": [0.5, 0.6],
+      "encounter": [0.5, 0.6]
+    },
+    "castle-field-8": {
+      "kind": "field",
+      "aspect": 0.5621,
+      "vanish": [0.5, 0.56],
+      "encounter": [0.5, 0.6]
+    },
+    "castle-lair": {
+      "kind": "battle",
+      "aspect": 0.5621,
+      "focusY": 0.5
     }
   }
 }

@@ -90,6 +90,7 @@ function Picture({
   return (
     <div
       data-art={art}
+      data-wide={picture?.wide}
       data-memory={memory || undefined}
       className={`st-bg ${picture === null ? '' : 'st-page'} ${picture?.url === null && picture.night === true ? 'st-night' : ''}`}
     >

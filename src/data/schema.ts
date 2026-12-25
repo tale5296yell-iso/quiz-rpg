@@ -344,47 +344,52 @@ export const StageSchema = z.strictObject({
 })
 export type Stage = z.infer<typeof StageSchema>
 
-export const AreaSchema = z.strictObject({
-  id: slug,
-  order: positiveInt,
-  /** ふりがな記法つき */
-  name: nonEmpty,
-  /** 弱点の傾向（説明・ヒント用） */
-  theme: z.array(GenreIdSchema).min(1).refine(unique, 'theme が重複しています'),
-  /**
-   * ステージ（ザコ数体のまとまり。M13 の D1）。最後のステージの奥にボス。
-   * エリアのザコの一覧は、ステージの monsterIds の和（areaZakoIds）
-   */
-  stages: z.array(StageSchema).min(1),
-  bossId: slug,
-  /** チュートリアル戦で使うザコ（最初のエリアだけ） */
-  tutorialMonsterId: slug.optional(),
-  /**
-   * レアモンスター（M16 の D3）。ステージの頭でザコを選ぶとき、BALANCE.rare.chancePerStage の割合で1体と入れ替わる。
-   * ステージの monsterIds には入れない。図鑑のエリア・全体の数には数えず、「レア n/M」と別に数える
-   */
-  rareMonsterId: slug.optional(),
-  /**
-   * 修行の子（M21 の D1）。1段目・2段目・3段目の順。ぬしに勝った後の「修行」にだけ出る。
-   * 図鑑の数・笛の候補・仲間の一覧には入れない（areaMonsterIds に入らない）
-   */
-  trainingMonsterIds: z
-    .array(slug)
-    .length(TRAINING_FORMS)
-    .refine(unique, 'trainingMonsterIds が重複しています')
-    .optional(),
-  /** 再挑戦時にまれに出る隠しモンスター（v1.0。レアとは別の枠） */
-  hiddenMonsterIds: z.array(slug).refine(unique, 'hiddenMonsterIds が重複しています').optional(),
-  /** 背景（art.json の backdrops のキー）。道の絵はステージの field（M13 の D1） */
-  art: z
-    .strictObject({
-      battle: slug.optional(),
-      boss: slug.optional(),
-      /** 地図のエリアの窓の絵（M10。なければ CSS の窓） */
-      sheet: slug.optional(),
-    })
-    .optional(),
-})
+export const AreaSchema = z
+  .strictObject({
+    id: slug,
+    order: positiveInt,
+    /** ふりがな記法つき */
+    name: nonEmpty,
+    /** 弱点の傾向（説明・ヒント用） */
+    theme: z.array(GenreIdSchema).refine(unique, 'theme が重複しています'),
+    /**
+     * ステージ（ザコ数体のまとまり。M13 の D1）。最後のステージの奥にボス。
+     * エリアのザコの一覧は、ステージの monsterIds の和（areaZakoIds）
+     */
+    stages: z.array(StageSchema).min(1),
+    bossId: slug,
+    /** チュートリアル戦で使うザコ（最初のエリアだけ） */
+    tutorialMonsterId: slug.optional(),
+    /**
+     * レアモンスター（M16 の D3）。ステージの頭でザコを選ぶとき、BALANCE.rare.chancePerStage の割合で1体と入れ替わる。
+     * ステージの monsterIds には入れない。図鑑のエリア・全体の数には数えず、「レア n/M」と別に数える
+     */
+    rareMonsterId: slug.optional(),
+    /**
+     * 修行の子（M21 の D1）。1段目・2段目・3段目の順。ぬしに勝った後の「修行」にだけ出る。
+     * 図鑑の数・笛の候補・仲間の一覧には入れない（areaMonsterIds に入らない）
+     */
+    trainingMonsterIds: z
+      .array(slug)
+      .length(TRAINING_FORMS)
+      .refine(unique, 'trainingMonsterIds が重複しています')
+      .optional(),
+    /** 再挑戦時にまれに出る隠しモンスター（v1.0。レアとは別の枠） */
+    hiddenMonsterIds: z.array(slug).refine(unique, 'hiddenMonsterIds が重複しています').optional(),
+    /** 背景（art.json の backdrops のキー）。道の絵はステージの field（M13 の D1） */
+    art: z
+      .strictObject({
+        battle: slug.optional(),
+        boss: slug.optional(),
+        /** 地図のエリアの窓の絵（M10。なければ CSS の窓） */
+        sheet: slug.optional(),
+      })
+      .optional(),
+  })
+  .refine((a) => a.theme.length > 0 || a.id === 'darkforest' || a.id === 'castle', {
+    message: 'テーマを指定してください',
+    path: ['theme'],
+  })
 export type Area = z.infer<typeof AreaSchema>
 
 export const QuestionFileSchema = z.array(QuestionSchema)

@@ -97,6 +97,17 @@ const trails = [
       [5, 'achibashi'],
     ]),
   },
+  // 13〜15章の偶数面は会話がなく、最初に出会う相手も固定しない。
+  ...['skytemple', 'ice', 'darkforest'].map((areaId) => ({
+    areaId,
+    counts: [5, 4, 4, 5, 4, 5, 4, 4],
+    debut: new Map([
+      [1, null],
+      [3, null],
+      [5, null],
+      [7, null],
+    ]),
+  })),
 ]
 
 function restore(save: Save) {
@@ -138,6 +149,7 @@ describe('道中の挿絵から、次に歩く道へ', () => {
       'observatory-7',
       'library-3',
       'seatemple-2',
+      'ice-5',
     ])
   })
   it('同じ道が続く場合は立ち去る動きだけで、絵を重ね直さない', () => {
@@ -166,7 +178,7 @@ describe('道中の挿絵から、次に歩く道へ', () => {
   })
 })
 
-describe('会話のない追加面を含む第2〜12章', () => {
+describe('会話のない追加面を含む第2〜15章', () => {
   it.each(trails)(
     '$areaId の入口から各面、初対面、道中の会話、報酬を経てぬしまで進む',
     ({ areaId, counts, debut }) => {
@@ -205,7 +217,11 @@ describe('会話のない追加面を含む第2〜12章', () => {
             : { type: 'nextStage' },
         )
         expect(save.run?.stageIndex).toBe(index)
-        expect(save.run?.zakoIds[0]).toBe(`${first}-${areaId}`)
+        if (first === null)
+          expect([...stage.monsterIds, area.rareMonsterId].filter(Boolean)).toContain(
+            save.run?.zakoIds[0],
+          )
+        else expect(save.run?.zakoIds[0]).toBe(`${first}-${areaId}`)
         save = restore(save)
         for (let n = 0; n < stage.zakoCount + Number(last); n++) {
           const boss = n === stage.zakoCount

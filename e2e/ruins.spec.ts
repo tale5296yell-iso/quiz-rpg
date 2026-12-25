@@ -1,6 +1,6 @@
 // 砂漠の遺跡のステージ1（M17 の D7）：開発サーバー・本番のコンテンツで、開発用パネルから森と洞窟をクリア済みにし、
 // 仲間を3匹（顔ぶれの上限）足して、経験値を足して（遺跡のボスに着くころの手前の Lv11）から、地図の「行けるように なった！」を閉じ、
-// 遺跡の入り口 → ステージ一覧 → ステージ1 を通してステージクリアまで進める。cave.spec.ts を写した。
+// 遺跡の入り口 → ステージ地図 → ステージ1 を通してステージクリアまで進める。cave.spec.ts を写した。
 // M19 から主人公は戦わず、仲間0匹では知恵比べのないステージを始められない（D9）ので、先に［なかまを たす］を押す。
 // 乱数は ?seed=1 で固める。レアは単体テストで確かめ、ここでは扱わない（出ても同じ手順で進む）。
 // 開発用パネルにボタンは足さない（「けいけんち +100」を足すと cave.spec.ts の /けいけんち \+/ が2つに当たる。M17 の計画レビュー）
@@ -49,7 +49,7 @@ test('砂漠の遺跡のステージ1 375×667', async ({ page }) => {
   await page.screenshot({ path: 'test-results/ruins/01-area-open.png' })
   await closeSheets(page)
 
-  // 遺跡の入り口（名前が見える）→ ステージ一覧 → ステージ1
+  // 遺跡の入り口（名前が見える）→ ステージ地図 → ステージ1
   const ruins = page.locator('[data-spot="ruins"]')
   await expect(ruins).toContainText('遺跡')
   await ruins.scrollIntoViewIfNeeded()
@@ -58,7 +58,7 @@ test('砂漠の遺跡のステージ1 375×667', async ({ page }) => {
   await transitionDone(page)
   await settle(page)
   await page.screenshot({ path: 'test-results/ruins/02-stages.png' })
-  await page.locator('.stage-card').first().click()
+  await page.locator('.route-marker').first().click()
   await page.locator('.msheet .cbtn-primary').click()
 
   const cleared = await playUntil(page, {

@@ -1,6 +1,7 @@
 // モーダル（設定、隠しパネル、確かめの画面）。設定は窓の見た目（M9 の D1）、大人の隠しパネルは今の明るい見た目
 
 import type { ReactNode } from 'react'
+import { useDialogBack } from '../effects/useDeviceBack.ts'
 import { Window } from './Window.tsx'
 
 export type ModalProps = {
@@ -22,6 +23,7 @@ export function Modal({
   closeAria,
   tone = 'plain',
 }: ModalProps) {
+  useDialogBack(onClose ?? null)
   if (tone === 'window') {
     return (
       <div className="qmodal">
@@ -78,6 +80,7 @@ export type ConfirmDialogProps = {
 
 /** 確かめの画面（大人向け。D27） */
 export function ConfirmDialog({ message, yes, no, onYes, onNo }: ConfirmDialogProps) {
+  useDialogBack(onNo)
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-stone-900/60 p-4">
       <div

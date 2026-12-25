@@ -332,6 +332,13 @@ describe('ファイルの検査（C7）', () => {
       'forest-battle.webp: ファイルがありません',
     ],
     [
+      '縦横比が正しくても小さい背景は検出する',
+      ok.map((f) =>
+        f.name === 'backdrops/forest-battle' ? { ...f, size: { width: 414, height: 552 } } : f,
+      ),
+      '道中・戦闘の背景は幅600px',
+    ],
+    [
       '背景の aspect が絵と合わない',
       ok.map((f) =>
         f.name === 'backdrops/forest-battle' ? { ...f, size: { width: 1400, height: 1400 } } : f,

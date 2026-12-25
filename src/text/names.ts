@@ -340,6 +340,54 @@ export const COMPANION_SKILL_TEXT: Readonly<
       ),
     },
   },
+  guardCircle: {
+    name: t('half', '{守|まも}りの{輪|わ}'),
+    evolvedName: t('half', '{大|おお}きな {守|まも}りの{輪|わ}'),
+    note: t(
+      'note',
+      '{次|つぎ}の 2{回|かい}の ひとりへの {攻撃|こうげき}を みんなで {分|わ}けて {受|う}ける',
+    ),
+    tierNotes: {
+      5: t(
+        'note',
+        '{次|つぎ}の 3{回|かい}の ひとりへの {攻撃|こうげき}を みんなで {分|わ}けて {受|う}ける',
+      ),
+    },
+  },
+  tailwind: {
+    name: t('half', '{追|お}い{風|かぜ}'),
+    evolvedName: t('half', '{強|つよ}い {追|お}い{風|かぜ}'),
+    note: t(
+      'note',
+      '3{問|もん}の {間|あいだ} {正解|せいかい}すると {仲間|なかま}の スキルが さらに 1つ たまる',
+    ),
+    tierNotes: {
+      2: t(
+        'note',
+        '5{問|もん}の {間|あいだ} {正解|せいかい}すると {仲間|なかま}の スキルが さらに 1つ たまる',
+      ),
+    },
+  },
+  iceHeart: {
+    name: t('half', '{氷|こおり}の{心|こころ}'),
+    evolvedName: t('half', 'ゆるがぬ {氷|こおり}の{心|こころ}'),
+    note: t(
+      'note',
+      '1{回|かい} {間違|まちが}えても {敵|てき}の {番|ばん}に ならず ためが {残|のこ}る',
+    ),
+    tierNotes: {
+      2: t(
+        'note',
+        '2{回|かい} {間違|まちが}えても {敵|てき}の {番|ばん}に ならず ためが {残|のこ}る',
+      ),
+    },
+  },
+  shadowHide: {
+    name: t('half', '{闇隠|やみがく}れ'),
+    evolvedName: t('half', 'すばやい {闇隠|やみがく}れ'),
+    note: t('note', '{敵|てき}の {番|ばん}を 2{回|かい} とばす'),
+    faster: true,
+  },
   waveWall: {
     name: t('half', '{波|なみ}の{壁|かべ}'),
     evolvedName: t('half', '{大波|おおなみ}の{壁|かべ}'),
@@ -567,8 +615,8 @@ export function companionSkillName(
 }
 
 /** 段ごとの文の鍵（段2〜4。ランク3 の子が進化すると段4。M28 の D2） */
-type SkillTierKey = 2 | 3 | 4
-const SKILL_TIER_KEYS: readonly SkillTierKey[] = [4, 3, 2]
+type SkillTierKey = 2 | 3 | 4 | 5
+const SKILL_TIER_KEYS: readonly SkillTierKey[] = [5, 4, 3, 2]
 
 /** 段 tier 以下で、いちばん上の段の文（無ければ undefined） */
 function byTier(

@@ -785,6 +785,21 @@
   border-image-width: 34px 11px 27px;
   padding: 22px 40px 16px;
 }
+/* 第13〜16章。ステージ一覧と同じ位置で切り、札の幅 280px に合わせる。 */
+.fw-stage-card.fw-card-art:is(.at-skytemple, .at-ice, .at-darkforest, .at-castle) {
+  min-height: 112px;
+  border-image-slice: 26% 16% 25% fill;
+  border-image-width: 35px 45px 34px;
+  padding: 23px 43px 16px;
+}
+.fw-stage-card.fw-card-art.at-ice {
+  --at-title: #f4fdff;
+  --at-accent: #bff0ff;
+}
+.fw-stage-card.fw-card-art.at-darkforest {
+  --at-title: #eaf6e0;
+  --at-accent: #b8f0a0;
+}
 .fw-stage-card.fw-card-art.at-toyland {
   --at-title: #fff4dc;
   --at-accent: #ffda74;
@@ -868,9 +883,8 @@
   .fw-speedlines {
     display: none;
   }
-  /* 動きを減らす設定では、きらめきは動かさず光らせるだけ */
-  .fw-sparkles i {
-    animation: none;
-    opacity: 0.9;
+  /* 金の「！」を残し、止まった星は出さない。 */
+  .fw-sparkles {
+    display: none;
   }
 }

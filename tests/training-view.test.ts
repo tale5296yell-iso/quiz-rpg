@@ -61,6 +61,12 @@ const train = (save: Save) =>
   act(save, { type: 'startTraining', areaId: 'forest', seed: 1, party: PARTY }, ctx)
 const cardOf = (save: Save, area = forest) => trainingCardView(save, area, ctx)?.state ?? null
 
+it('ステージ一覧のヒントでは空の神殿のテーマから道中の敵が弱点に持つものだけを伝える', () => {
+  const view = stageSelectView(player(0), areaOf('skytemple'), ctx)
+  expect(view.theme).toEqual(['geijutsu', 'sports'])
+  expect(view.themeHint).not.toContain('なぞなぞ')
+})
+
 describe('ステージ一覧の修行ボタン', () => {
   it('ぬしに勝ったエリアだけに出し、はねがなければ始められない', () => {
     expect(cardOf(player(0, []))).toBeNull()
@@ -75,20 +81,20 @@ describe('ステージ一覧の修行ボタン', () => {
   it('修行の続き：このエリアの修行は続きから、ステージは入れない。ほかのエリアは どちらも入れない', () => {
     const save = train(player(1))
     expect(trainingCardView(save, forest, ctx)).toMatchObject({ state: 'continue', feathers: 0 })
-    const view = stageSelectView(save, forest)
+    const view = stageSelectView(save, forest, ctx)
     expect(view).toMatchObject({ runTraining: true, runStageIndex: null, blocked: false })
     for (const s of view.stages) expect(stageAction(view, s.index, save)).toBe('none')
     expect(
       cardOf({ ...save, progress: { ...save.progress, clearedAreaIds: ['forest', 'cave'] } }, cave),
     ).toBe('run')
-    expect(stageSelectView(save, cave).blocked).toBe(true)
+    expect(stageSelectView(save, cave, ctx).blocked).toBe(true)
   })
 
   it('ステージの続き：修行は入れない（このエリアでも、ほかのエリアでも）', () => {
     const save = enter(player(3, ['forest', 'cave']), ctx)
     expect(cardOf(save)).toBe('run')
     expect(cardOf(save, cave)).toBe('run')
-    expect(stageSelectView(save, forest).runTraining).toBe(false)
+    expect(stageSelectView(save, forest, ctx).runTraining).toBe(false)
   })
 
   it('修行には、ぬしも連れていける。顔ぶれが空なら始められない', () => {

@@ -4,6 +4,7 @@ import areasJson from '../../src/data/areas.json' with { type: 'json' }
 import artJson from '../../src/data/art.json' with { type: 'json' }
 import monstersJson from '../../src/data/monsters.json' with { type: 'json' }
 import { AreasFileSchema, ArtCatalogSchema, MonstersFileSchema } from '../../src/data/schema.ts'
+import { castlePictures, chapterPictures, talkPictures } from '../../src/story/pictureGroups.ts'
 import { deferredMonsterFiles, deferredMonsterImages } from '../../src/ui/view/deferredArt.ts'
 
 /** アイコン（public/ の直下に置き、dist の直下に配る。ハッシュは付かない） */
@@ -22,7 +23,7 @@ export const MAX_PWA_ICON_BYTES = 100_000
  * Service Worker が先に保存するもの（workbox の globPatterns）。manifest と、manifest のアイコンは vite-plugin-pwa が
  * 自分で足すので入れない（入れると一覧に2回ずつ入る）。iPhone のアイコンは vite.config.ts の includeAssets で足す
  */
-export const PWA_PRECACHE_GLOBS = ['**/*.{js,css,html,webp,woff2}'] as const
+export const PWA_PRECACHE_GLOBS = ['**/*.{js,css,html,webp,woff2,mp3}'] as const
 
 /** Service Worker と manifest のファイル（dist の直下） */
 export const PWA_SW_FILE = 'sw.js'
@@ -51,8 +52,8 @@ export function isPwaIcon(relPath: string): boolean {
 
 /**
  * 先に保存しない、エリアの背景（M25 の D5。M24 の Q6 で いそが決めた：エリアの背景は、初めて入ったときに読む）。
- * 森（最初のエリア）より後のエリアの「戦闘・すみか・道1〜4」。窓の絵（sheet-<area>）・モンスター・地図・物語の絵
- * （story-lair-* など）・音・書体は今までどおり先に保存する。
+ * 森（最初のエリア）より後のエリアの「戦闘・すみか・道」。窓の絵・世界地図・効果音・書体は先に保存。
+ * ステージ地図・木札、モンスターの絵と後半の挿絵・道中曲は、別の一覧を使う。
  * 決まりはエリアの ID で頭を固定する（`*-lair-*` のように書くと、物語の部屋の絵 story-lair-evening にも当たる。計画レビュー E2）。
  * 並びは「areas.json の最初のエリア以外の ID」と一致する（check-dist.test.ts が確かめる）。festival は M25 の PR A で足す
  */
@@ -68,6 +69,10 @@ export const DEFERRED_BACKDROP_AREA_IDS = [
   'volcano',
   'seatemple',
   'toyland',
+  'skytemple',
+  'ice',
+  'darkforest',
+  'castle',
 ] as const
 
 const DEFERRED_ALT = DEFERRED_BACKDROP_AREA_IDS.join('|')
@@ -162,27 +167,78 @@ const HASH = '[\\w-]{8}'
  * 外すファイルの名前の一覧から、dist からの相対パス（assets/eigon-blink-xxxxxxxx.webp）を見分ける関数を作る。
  * 当たれば、そのファイルの名前（ハッシュの前）。一覧が空なら、いつも null
  */
-export function monsterPathMatcher(
+export function assetPathMatcher(
   basenames: readonly string[],
+  extension: 'webp' | 'mp3' = 'webp',
 ): (relPath: string) => string | null {
   if (basenames.length === 0) return () => null
-  const pattern = new RegExp(`^assets/(${basenames.map(escapeRegExp).join('|')})-${HASH}\\.webp$`)
+  const pattern = new RegExp(
+    `^assets/(${basenames.map(escapeRegExp).join('|')})-${HASH}\\.${extension}$`,
+  )
   return (relPath) => pattern.exec(relPath)?.[1] ?? null
 }
 
-const MONSTER_ALT = DEFERRED_MONSTER_BASENAMES.map(escapeRegExp).join('|')
-const matchDeferredMonster = monsterPathMatcher(DEFERRED_MONSTER_BASENAMES)
+/** 外す素材をファイル名で厳密に指定する。ハッシュ部分は glob でも8文字に限る。 */
+function deferredAssetsRule(basenames: readonly string[], extension: 'webp' | 'mp3' = 'webp') {
+  const names = basenames.map(escapeRegExp).join('|')
+  return {
+    url: names.length === 0 ? null : new RegExp(`/assets/(?:${names})-${HASH}\\.${extension}$`),
+    globs: basenames.map((base) => `assets/${base}-????????.${extension}`),
+  }
+}
 
-/** runtimeCaching で当てる URL の決まり（一覧が空なら null。そのときはルートを作らない） */
-export const DEFERRED_MONSTER_URL: RegExp | null =
-  DEFERRED_MONSTER_BASENAMES.length === 0
-    ? null
-    : new RegExp(`/assets/(?:${MONSTER_ALT})-${HASH}\\.webp$`)
+/** はじまりの森以外のステージ地図と木札。世界地図はすべて初回保存に残す。 */
+export const DEFERRED_ROUTE_BASENAMES = DEFERRED_BACKDROP_AREA_IDS.flatMap((id) => [
+  `${id}-route`,
+  `${id}-sign`,
+])
+export const { url: DEFERRED_ROUTE_URL, globs: DEFERRED_ROUTE_GLOBS } =
+  deferredAssetsRule(DEFERRED_ROUTE_BASENAMES)
+export const AREA_ROUTES_CACHE = 'area-routes'
+export const AREA_ROUTES_MAX_ENTRIES = DEFERRED_ROUTE_BASENAMES.length * 2
 
-/** workbox の globIgnores（ハッシュは8文字の ?） */
-export const DEFERRED_MONSTER_GLOBS: readonly string[] = DEFERRED_MONSTER_BASENAMES.map(
-  (base) => `assets/${base}-????????.webp`,
+/** タイトル・地図・通常戦・ぬし戦・はじまりの森は初回保存。ほかの道中と物語の録音は必要な場面で保存する。 */
+export const DEFERRED_BGM_BASENAMES = [
+  'cave',
+  'fruit',
+  'library',
+  'volcano',
+  'toyland',
+  'skytemple',
+  'ice',
+  'darkforest',
+  'castle',
+  'home',
+  'bond',
+] as const
+export const { url: DEFERRED_BGM_URL, globs: DEFERRED_BGM_GLOBS } = deferredAssetsRule(
+  DEFERRED_BGM_BASENAMES,
+  'mp3',
 )
+export const AREA_BGM_CACHE = 'area-bgm'
+export const AREA_BGM_MAX_ENTRIES = DEFERRED_BGM_BASENAMES.length * 2
+
+const matchDeferredMonster = assetPathMatcher(DEFERRED_MONSTER_BASENAMES)
+export const { url: DEFERRED_MONSTER_URL, globs: DEFERRED_MONSTER_GLOBS } = deferredAssetsRule(
+  DEFERRED_MONSTER_BASENAMES,
+)
+
+/** 物語の先読みと同じ一覧。短い名前の挿絵もあるので、接頭辞では判定しない。 */
+export const DEFERRED_STORY_BASENAMES: readonly string[] = [
+  ...Object.entries(talkPictures).flatMap(([id, { blink }]) =>
+    blink ? [`talk-${id}`, `talk-${id}-blink`] : [`talk-${id}`],
+  ),
+  ...Object.values(chapterPictures)
+    .flat()
+    .map((key) => `story-${key.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}`),
+  ...castlePictures.map((key) =>
+    ['eigon', 'kumagon', 'mother', 'shishiou'].includes(key) ? `castle-${key}` : key,
+  ),
+]
+export const { url: DEFERRED_STORY_URL, globs: DEFERRED_STORY_GLOBS } =
+  deferredAssetsRule(DEFERRED_STORY_BASENAMES)
+export const STORY_PICTURES_CACHE = 'story-pictures'
+export const STORY_PICTURES_MAX_ENTRIES = DEFERRED_STORY_BASENAMES.length * 2
 
 /** 外したモンスターの絵を、初めて読んだときにしまうキャッシュの名前 */
 export const AREA_MONSTERS_CACHE = 'area-monsters'

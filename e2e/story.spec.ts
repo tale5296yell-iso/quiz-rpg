@@ -165,7 +165,7 @@ test('物語の通し：プロローグから森のぬしと手紙まで', async
   await transitionDone(page)
   await readScene(page, 'entry', '02-entry', FOREST.entry)
   await settle(page)
-  await page.locator('.stage-card-selected').click()
+  await page.locator('.route-marker[aria-pressed="true"]').click()
   await settle(page)
   await page.locator('.msheet .cbtn-primary').click()
   expect(await playUntil(page, { until: '.st', maxSteps: MAX_STEPS })).toBe(true)
@@ -215,7 +215,7 @@ test('物語の通し：プロローグから森のぬしと手紙まで', async
   await page.screenshot({ path: `${SHOTS}/08-stage-list.png` })
 
   // ステージ3：最初の相手（ハナピョン）に勝った後に話す。それから、開発用パネルで ぬしの前へ
-  await page.locator('.stage-card-selected').click()
+  await page.locator('.route-marker[aria-pressed="true"]').click()
   await settle(page)
   await page.locator('.msheet .cbtn-primary').click()
   expect(await playUntil(page, { until: '.st', maxSteps: MAX_STEPS })).toBe(true)
@@ -392,4 +392,209 @@ test('物語の一覧でも、火山の再挑戦・再訪にゴウエンと闘�
     await page.locator('.st-tap').click()
     await expect(boss).toHaveCount(0)
   }
+})
+
+test('空の神殿では初戦前に手紙を開き、森の手紙と並べる', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/?story')
+  await page.getByRole('button', { name: /空の神殿/ }).click()
+  await page.getByRole('button', { name: /ぬしの前（はじめて）/ }).click()
+  await page.locator('.st-skip').click()
+  await expect(page.locator('.lt-desk .lt-text[data-friend]')).toBeVisible()
+  await expect(page.locator('.lt-paper .sr-only')).toContainText('いそへ')
+  const behind = page.locator('.st-tap')
+  await expect(behind).toBeDisabled()
+  await behind.evaluate((button) => (button as HTMLButtonElement).focus())
+  await expect(behind).not.toBeFocused()
+  await expect(page.locator('.st-skip')).toHaveCount(0)
+  await page.waitForTimeout(GUARD_MS)
+  await behind.dispatchEvent('click')
+  await expect(page.locator('.lt-desk')).toBeVisible()
+  await page.waitForTimeout(GUARD_MS)
+  await page.locator('.lt-foot button').press('Enter')
+  await expect(behind).toBeEnabled()
+  for (let i = 0; i < 2; i++) {
+    await waitForLine(page, 'boss')
+    await page.locator('.st-tap').click()
+  }
+  await expect(page.locator('.st-letters-one')).toHaveCount(2)
+  await expect(page.locator('.st-letters-one:nth-child(2) .lt-text[data-friend]')).toBeVisible()
+  await atEachViewport(page, async ({ width, height }, label) => {
+    const [left, right] = await page
+      .locator('.st-letters-one')
+      .evaluateAll((nodes) => nodes.map((n) => n.getBoundingClientRect().toJSON()))
+    expect(left.right, label).toBeLessThan(right.left)
+    expect(left.top, label).toBeCloseTo(right.top, 0)
+    expect(left.left, label).toBeGreaterThanOrEqual(0)
+    expect(right.right, label).toBeLessThanOrEqual(width)
+    expect(Math.max(left.bottom, right.bottom), label).toBeLessThanOrEqual(height)
+    await page.screenshot({ path: `${SHOTS}/13-letters-${width}x${height}.png` })
+  })
+})
+
+test('闇の森の手紙は一行だけ。森の出口の杖に立ち絵を重ねない', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/?story')
+  await page.getByRole('button', { name: /闇の森/ }).click()
+  await page.getByRole('button', { name: /章の終わり/ }).click()
+  await page.locator('.st-skip').click()
+  await expect(page.locator('.lt-desk .lt-text[data-friend]')).toBeVisible()
+  await atEachViewport(page, async ({ width, height }, label) => {
+    const baselines = await page
+      .locator('.lt-ink .lt-word')
+      .evaluateAll((words) => words.map((w) => w.getBoundingClientRect().bottom))
+    expect(Math.max(...baselines) - Math.min(...baselines), label).toBeLessThan(12)
+    await expectInside(page, '.lt-foot', label)
+    await page.screenshot({ path: `${SHOTS}/15-letter-${width}x${height}.png` })
+  })
+  await page.locator('.lt-foot button').click()
+  const pages = STORY_CHAPTERS.darkforest?.ending ?? []
+  const after = pages.slice(pages.findIndex((p) => p.show === 'letter') + 1)
+  for (const line of after.flatMap((p) => p.lines).slice(0, -1)) {
+    await waitForLine(page, 'ending')
+    await expect(page.locator('.st-say, .st-card-text').first(), line.text).toBeVisible()
+    await page.locator('.st-tap').click()
+  }
+  await waitForLine(page, 'ending')
+  await expect(page.locator('.st-mon, .st-face')).toHaveCount(0)
+  await expect(page.locator('.st-text')).toContainText('もうちょっとだけ')
+  await atEachViewport(page, async ({ width, height }, label) => {
+    const art = page.locator('[data-art="cane"] .st-page-art')
+    await expect(art).toHaveCSS('object-fit', 'contain')
+    const image = await art.boundingBox()
+    const box = await page.locator('.st-say').boundingBox()
+    if (!image || !box) throw new Error('森の出口の絵か窓がない')
+    expect(image.y + image.height, label).toBeLessThanOrEqual(box.y)
+    await page.screenshot({ path: `${SHOTS}/15-cane-${width}x${height}.png` })
+  })
+})
+
+test('開発版アプリの起動URLから章と面を選べる', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 667 })
+  const response = await page.request.get('/manifest.webmanifest')
+  const manifest = await response.json()
+  expect(manifest.start_url).toBe('/?debug')
+  await page.goto(manifest.start_url)
+  const panel = page.locator('[data-debug-panel]')
+  await panel.getByRole('button', { name: 'debug ▲' }).click()
+  const select = panel.getByRole('combobox', { name: '試す章' })
+  await expect(select.locator('option')).toHaveCount(16)
+  await expect(panel).toContainText('第1〜16章・全124面')
+  await select.selectOption('castle')
+  await panel.getByRole('button', { name: '火山の戦闘テストに切り替える' }).click()
+  await expect(panel.getByRole('button', { name: 'Lv50 で開始' })).toBeVisible()
+  await panel.getByRole('button', { name: '章と面を選ぶ' }).click()
+  await expect(select).toHaveValue('castle')
+  await panel.getByRole('button', { name: /^1\s/ }).click()
+  await expect(page.locator('.cq[data-line="1"]')).toBeVisible()
+})
+
+test('工房のハギグマは横幅で縮まず、小さい画面では進行表示と仲間の間に収まる', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/?debug&route=toyland&seed=7')
+  await page.getByRole('button', { name: /^9\s/ }).click()
+  await expect(page.locator('.route-marker').last()).toBeVisible()
+  await settle(page)
+  await page.locator('.route-marker').last().click()
+  await settle(page)
+  await page
+    .getByRole('button', { name: /スタート/ })
+    .last()
+    .click()
+  await expect(page.locator('.gbtn:enabled').first()).toBeVisible({ timeout: 30000 })
+  const enemy = page.locator('.mon-stage .monster-art[aria-label="ハギグマ"]')
+  await expect(enemy).toBeVisible()
+  await atEachViewport(
+    page,
+    async ({ height }, label) => {
+      const image = await enemy.locator('.monster-art-frame').boundingBox()
+      const box = await enemy.boundingBox()
+      const prog = await page.locator('.scene .prog').boundingBox()
+      const hud = await page.locator('.hud').boundingBox()
+      if (!image || !box || !prog || !hud) throw new Error(`${label}：戦闘の絵がない`)
+      if (height >= 760) expect(image.height / box.height, label).toBeCloseTo(1.5, 2)
+      expect(image.y, label).toBeGreaterThan(prog.y + prog.height)
+      expect(image.y + image.height, label).toBeLessThan(hud.y)
+    },
+    [
+      { width: 394, height: 763 },
+      { width: 320, height: 568 },
+      { width: 375, height: 550 },
+      { width: 390, height: 844 },
+    ],
+  )
+})
+
+test('アマツバサの戦闘絵は、名札・進み具合・仲間の帯に隠れない', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/?debug&route=skytemple&seed=31')
+  await page.getByRole('button', { name: /^8\s/ }).click()
+  const stage = page.locator('[data-stage="7"]')
+  await expect(stage).toBeVisible()
+  await settle(page)
+  await stage.click()
+  await settle(page)
+  await page.locator('.msheet .cbtn-primary').click()
+  await expect(page.locator('.gbtn:enabled').first()).toBeVisible({ timeout: 30000 })
+  await debugPress(page, /ボスの まえへ/)
+  expect(await playUntil(page, { until: '.st', maxSteps: MAX_STEPS })).toBe(true)
+  await page.locator('.st-skip').click()
+  await page.locator('.lt-desk').waitFor()
+  await page.waitForTimeout(GUARD_MS)
+  await page.locator('.lt-foot button').press('Enter')
+  await expect(page.locator('.lt-desk')).toHaveCount(0)
+  await waitForLine(page, 'boss')
+  await page.locator('.st-skip').click()
+  await expect(page.locator('.st')).toHaveCount(0)
+  const enemy = page
+    .locator('.mon-stage-boss [data-sprite="amatsubasa"] .monster-art-pic img')
+    .first()
+  await expect(enemy).toBeVisible()
+  await settle(page)
+  await atEachViewport(
+    page,
+    async (_, label) => {
+      const image = await enemy.boundingBox()
+      const plate = await page.locator('.scene .plate').boundingBox()
+      const prog = await page.locator('.scene .prog').boundingBox()
+      const hud = await page.locator('.hud').boundingBox()
+      if (!image || !plate || !prog || !hud) throw new Error(`${label}：ぬしの戦闘画面がない`)
+      expect(image.y, label).toBeGreaterThan(plate.y + plate.height)
+      expect(image.y + image.height, label).toBeLessThan(hud.y)
+      // 息を吸うと、中央を基準に横に3%広がる。
+      expect(image.y > prog.y + prog.height || image.x + image.width * 1.015 < prog.x, label).toBe(
+        true,
+      )
+    },
+    [
+      { width: 394, height: 763 },
+      { width: 320, height: 568 },
+      { width: 375, height: 550 },
+      { width: 390, height: 844 },
+      { width: 430, height: 932 },
+    ],
+  )
+
+  await debugPress(page, 'なかまの HP を 1')
+  await page.locator('.gbtn:enabled').first().click()
+  await expect(page.locator('.scene-tip .qtip-danger')).toBeVisible()
+  await atEachViewport(
+    page,
+    async (_, label) => {
+      const image = await enemy.boundingBox()
+      const tip = await page.locator('.scene-tip .qtip').boundingBox()
+      const hud = await page.locator('.hud').boundingBox()
+      if (!image || !tip || !hud) throw new Error(`${label}：危険時の案内がない`)
+      expect(image.height, label).toBeGreaterThan(80)
+      expect(image.y + image.height < tip.y || image.x + image.width * 1.015 < tip.x, label).toBe(
+        true,
+      )
+      expect(tip.y + tip.height, label).toBeLessThan(hud.y)
+    },
+    [
+      { width: 394, height: 763 },
+      { width: 320, height: 568 },
+      { width: 375, height: 550 },
+    ],
+  )
 })

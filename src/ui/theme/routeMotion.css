@@ -1,0 +1,256 @@
+/* 全体地図（map.css）の amb-* の軌道も使う。遠景は小さく遅く、手前は大きく速く。 */
+.route-air > i {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .route-air > i {
+    animation: var(--flight) calc(var(--period) * var(--pace, 1)) linear infinite;
+  }
+}
+.route-air > i:nth-child(3n + 2) {
+  --pace: 1.23;
+  scale: 0.65;
+}
+.route-air > i:nth-child(3n) {
+  --pace: 0.83;
+  scale: 1.15;
+}
+
+/* 風に返る木の葉、果樹の花びら、雲間を舞う羽根。 */
+.st-forest .route-air,
+.st-fruit .route-air,
+.st-skytemple .route-air {
+  --flight: amb-flutter;
+  --period: 5.6s;
+}
+.st-forest .route-air > i {
+  width: 15px;
+  height: 9px;
+  border-radius: 0 95%;
+  background: linear-gradient(145deg, #edf790, #aed04b 48%, #679e32 52%, #a4ba29);
+  box-shadow: 0 1px 2px #2d591c99;
+}
+.st-forest .route-air > i:where(:nth-child(even)) {
+  background: linear-gradient(145deg, #fff383, #e59c2c);
+}
+.st-fruit .route-air > i {
+  border-radius: 75% 60% 75% 0;
+  background: linear-gradient(45deg, #ed669c, #ffdae3 60%, white);
+  box-shadow: 0 1px 2px #9a313d99;
+}
+.st-skytemple .route-air > i {
+  width: 19px;
+  height: 8px;
+  border-radius: 100% 0;
+  background: linear-gradient(156deg, white 44%, #97c6e1 46% 51%, #fffada 55%);
+  box-shadow: 0 1px 3px #336ea6aa;
+}
+
+/* 雪山と城塞。奥の粉雪は一粒ずつ描画せず、同じ風に流れる数粒をまとめる。 */
+.st-ice .route-air,
+.st-snow .route-air {
+  --flight: route-snow;
+  --period: 5s;
+}
+:is(.st-ice, .st-snow) .route-air > i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 1px 3px #366597ac,
+    0 0 6px 2px #d7faff9c,
+    52px -24px 1px -1px #ffffffcf,
+    -43px 28px 0 -2px white;
+}
+.st-ice .route-air > i:where(:nth-child(3n))::before,
+.st-ice .route-air > i:where(:nth-child(3n))::after {
+  content: "";
+  position: absolute;
+  inset: -4px 2.5px;
+  background: #f2ffff;
+  border-radius: 50%;
+  rotate: 45deg;
+}
+.st-ice .route-air > i:where(:nth-child(3n))::after {
+  rotate: -45deg;
+}
+@keyframes route-snow {
+  0% {
+    transform: translate(-10px, -76px);
+  }
+  14%,
+  82% {
+    opacity: 0.95;
+  }
+  33% {
+    transform: translate(12px, -24px) rotate(9deg);
+  }
+  66% {
+    transform: translate(-6px, 26px) rotate(-5deg);
+  }
+  100% {
+    transform: translate(19px, 80px) rotate(8deg);
+  }
+}
+
+/* 洞窟で落ちるしずくと海中を上がる気泡。 */
+.st-cave .route-air {
+  --flight: amb-fall;
+  --period: 2.9s;
+}
+.st-seatemple .route-air {
+  --flight: amb-bubble;
+  --period: 3.5s;
+}
+:is(.st-cave, .st-seatemple) .route-air > i {
+  border: 1px solid #e0ffff;
+  border-radius: 50%;
+  background: radial-gradient(circle at 29% 27%, white 12%, #65d8fd30 31%, #bbffff91);
+  box-shadow: 0 0 5px #7df8ffd9;
+}
+.st-cave .route-air > i {
+  width: 6px;
+  border-radius: 50% 50% 60% 60% / 75% 75% 34% 34%;
+  animation-timing-function: ease-in;
+}
+.st-seatemple .route-air > i:where(:nth-child(3n))::after {
+  content: "";
+  position: absolute;
+  inset: 11px 10px auto auto;
+  width: 5px;
+  height: 5px;
+  border: inherit;
+  border-radius: inherit;
+}
+
+/* 遺跡の砂を、風が横にさらう。 */
+.st-ruins .route-air {
+  --flight: route-sand;
+  --period: 3.3s;
+}
+.st-ruins .route-air > i {
+  width: 42px;
+  height: 3px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, transparent, #fff8b5);
+  box-shadow: -12px 7px 1px -1px #fff5b5;
+}
+@keyframes route-sand {
+  from {
+    transform: translate(-71px, 15px);
+  }
+  35%,
+  65% {
+    opacity: 0.88;
+  }
+  to {
+    transform: translate(63px, -10px) rotate(-13deg);
+  }
+}
+
+/* 天文台では星が瞬き、空にだけ尾を引いて流れる。図書館では金紫の光が昇る。 */
+.st-observatory .route-air {
+  --flight: amb-twinkle;
+  --period: 2.6s;
+}
+.st-library .route-air {
+  --flight: amb-rise;
+  --period: 4.5s;
+}
+:is(.st-library, .st-observatory) .route-air > i {
+  width: 15px;
+  height: 19px;
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  background: #fff9b6;
+}
+.st-library .route-air > i:where(:nth-child(even)) {
+  background: #f6c8ff;
+}
+.st-observatory .route-air > i:where(:nth-child(2)) {
+  --flight: route-meteor;
+  --period: 3.5s;
+  width: 105px;
+  height: 3px;
+  clip-path: none;
+  background: linear-gradient(90deg, white, transparent);
+  box-shadow: 0 0 5px #c2edff;
+}
+@keyframes route-meteor {
+  from {
+    transform: translate(26px, -42px) rotate(-25deg);
+  }
+  8% {
+    opacity: 1;
+  }
+  25%,
+  100% {
+    transform: translate(-175px, 52px) rotate(-25deg);
+    opacity: 0;
+  }
+}
+
+/* 祭りの灯火、工場の蒸気、火山と城の火の粉。 */
+:is(.st-festival, .st-factory, .st-volcano, .st-castle) .route-air {
+  --flight: amb-rise;
+  --period: 3.4s;
+}
+.st-festival .route-air > i {
+  --period: 5.4s;
+  border-radius: 35%;
+  background: radial-gradient(ellipse at bottom, white, #ffcd5e 45%, #e95d24);
+  box-shadow: 0 0 8px 3px #ffa52f99;
+}
+.st-factory .route-air > i {
+  width: 36px;
+  height: 26px;
+  background: radial-gradient(ellipse, #fff9dfba, transparent 70%);
+  --flight: amb-bubble;
+}
+:is(.st-volcano, .st-castle) .route-air > i {
+  width: 5px;
+  height: 9px;
+  border-radius: 100% 0 75% 40%;
+  background: linear-gradient(#fff37c, #ff7f19);
+  box-shadow: 0 0 6px 2px #ff5017;
+}
+.st-castle .route-air > i:where(:nth-child(odd)) {
+  --flight: amb-firefly;
+  background: #fff5bb;
+  border-radius: 50%;
+  box-shadow: 0 0 9px 3px #ffbf47;
+}
+
+/* おもちゃの国の紙ふぶき、暗い森のほたる。 */
+.st-toyland .route-air {
+  --flight: amb-flutter;
+  --period: 4s;
+}
+.st-toyland .route-air > i {
+  height: 5px;
+  background: #ff5673;
+  box-shadow: 0 1px 2px #96422888;
+}
+.st-toyland .route-air > i:where(:nth-child(3n)) {
+  background: #fce355;
+}
+.st-toyland .route-air > i:where(:nth-child(3n + 1)) {
+  background: #36e8ed;
+}
+.st-darkforest .route-air {
+  --flight: amb-firefly;
+  --period: 4.2s;
+}
+.st-darkforest .route-air > i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffffaf;
+  box-shadow:
+    0 0 6px 2px #c8ff65,
+    0 0 16px 4px #8df6668f;
+  animation-timing-function: ease-in-out;
+}

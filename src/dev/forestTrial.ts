@@ -1,4 +1,4 @@
-// 第1〜12章を試すため、指定の面の直前まで進んだ新規プレイヤーを作る。
+// 第1〜16章を試すため、指定の面の直前まで進んだ新規プレイヤーを作る。
 // お話や戦闘を直接呼ばず、一覧で選ぶところから通常の流れに乗せる。
 import { newSave } from '../game/save.ts'
 import { type AppAction, type AppState, readyCtx } from '../ui/state/appState.ts'
@@ -19,6 +19,10 @@ export const trialAreas = [
   'volcano',
   'seatemple',
   'toyland',
+  'skytemple',
+  'ice',
+  'darkforest',
+  'castle',
 ]
 
 export function forestTrial(
@@ -75,6 +79,10 @@ export function forestTrial(
     volcano: ['mahorou-library', 'fudeimori-library'],
     seatemple: ['namiuroko-volcano', 'akatosaka-volcano'],
     toyland: ['yuragon-seatemple', 'mobakajiki-seatemple'],
+    skytemple: ['tsugihagi-toyland', 'kishabu-toyland'],
+    ice: ['kinwashi-skytemple', 'guriffu-skytemple'],
+    darkforest: ['hyougaguma-ice', 'yoroipen-ice'],
+    castle: ['yamineko-darkforest', 'kokejika-darkforest'],
   }
   const reserves = previousDebuts[areaId] ?? []
   const reserveExp = Math.floor(exp * ctx.balance.party.notTakenExpRate)

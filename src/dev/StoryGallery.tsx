@@ -2,12 +2,14 @@
 // はじめは章の一覧：章 → 場面の一覧 → ▶ で、実際の見え方で流す（いその依頼 2026-12-16：エリア → ステージ → 場面と
 // 掘っていけるように）。「全部の文」では、全部の場面の文・手紙の段階・図鑑の書き込み・笛の星を1枚に並べる。
 
+import './letter-sample.css'
 import { useState } from 'react'
 import { toPlainText } from '../data/furigana.ts'
 import type { GameContext } from '../game/context.ts'
 import type { DisplayMode } from '../game/types.ts'
+import { hasStory, StoryPlayer as Scene } from '../story/CastlePlayer.tsx'
+import { castleLetter, castlePages } from '../story/castleScript.ts'
 import { LetterPaper, LetterSheet } from '../story/LetterPaper.tsx'
-import { Scene } from '../story/Scene.tsx'
 import { sceneSteps } from '../story/sceneSteps.ts'
 import { WhistleStar } from '../story/WhistleStar.tsx'
 import { type LetterStage, STORY_CHAPTERS, STORY_LABEL, STORY_WHISTLE } from '../text/story.ts'
@@ -15,7 +17,7 @@ import { STORY_ZUKAN } from '../text/storyZukan.ts'
 import { Ruby } from '../ui/components/Ruby.tsx'
 import { type StoryScene, sceneId } from '../ui/view/storyView.ts'
 
-const STAGES: readonly LetterStage[] = ['strong', 'thin', 'shaky', 'faint', 'trembling']
+const STAGES: readonly LetterStage[] = ['strong', 'thin', 'shaky', 'faint', 'trembling', 'friend']
 const pass = (fn: () => void) => () => fn()
 
 function scenesOf(ctx: GameContext): readonly { title: string; scenes: readonly StoryScene[] }[] {
@@ -44,7 +46,7 @@ function scenesOf(ctx: GameContext): readonly { title: string; scenes: readonly 
         { kind: 'boss', areaId: area.id, first: false, cleared: true } as const,
         { kind: 'won', areaId: area.id } as const,
         { kind: 'ending', areaId: area.id } as const,
-      ].filter((s) => sceneSteps(s).length > 0),
+      ].filter((s) => hasStory(s) && !(area.id === 'castle' && s.kind === 'ending')),
     })),
   ]
 }
@@ -69,15 +71,49 @@ function sceneLabel(scene: StoryScene): string {
           ? 'D ぬしの前（勝った後に また来た）'
           : 'D ぬしの前（負けて もう一度）'
     case 'won':
-      return 'E ぬしに勝った直後'
+      return scene.areaId === 'castle' ? '父さんからの三問と、そのあと' : 'E ぬしに勝った直後'
     case 'ending':
+      if (scene.areaId === 'skytemple') return '章の終わり（夜 → 翌朝の鐘）'
+      if (scene.areaId === 'darkforest') return '章の終わり（手紙 → 森の出口）'
       return '章の終わり（手紙 → 余韻 → 次の朝の出発）'
   }
 }
 
+function CastleText({ scene, mode }: { scene: StoryScene; mode: DisplayMode }) {
+  return castlePages(scene).map((page) => {
+    if (page.kind === 'letter')
+      return <LetterSheet key="castle-letter" letter={castleLetter} mode={mode} />
+    if (!page.text) return null
+    return (
+      <p key={page.id + page.text} className="leading-8">
+        {page.who !== '-' && (
+          <small className="text-amber-200">
+            <Ruby text={page.who} mode={mode} />{' '}
+          </small>
+        )}
+        <Ruby text={page.text} mode={mode} />
+      </p>
+    )
+  })
+}
+const castleChapters = [
+  [146, '小さな木の下'],
+  [205, 'こま'],
+  [247, '小箱の光'],
+  [252, '父の手紙'],
+  [270, '帰り道'],
+  [319, 'ただいま'],
+  [348, 'お母さんと勝負'],
+  [367, '星の夜'],
+] as const
+
 export default function StoryGallery({ ctx }: { readonly ctx: GameContext }) {
   const [mode, setMode] = useState<DisplayMode>('furigana')
-  const [scene, setScene] = useState<StoryScene | null>(null)
+  const from = new URLSearchParams(location.search).get('castle')
+  const [startAt, setStartAt] = useState<number | undefined>(from ? Number(from) : undefined)
+  const [scene, setScene] = useState<StoryScene | null>(
+    from ? { kind: 'won', areaId: 'castle' } : null,
+  )
   /** 開いている章（null は章の一覧、'all' は全部の文） */
   const [chapter, setChapter] = useState<string | null>(null)
   /** 場面の一覧で、文を開いている場面 */
@@ -155,6 +191,24 @@ export default function StoryGallery({ ctx }: { readonly ctx: GameContext }) {
                     {peek === sceneId(s) ? '文を とじる' : '文'}
                   </button>
                 </div>
+                {s.kind === 'won' && s.areaId === 'castle' && (
+                  <div className="grid grid-cols-2 gap-2">
+                    {castleChapters.map(([line, name]) => (
+                      <button
+                        key={line}
+                        className="rounded-lg bg-stone-600 p-3"
+                        type="button"
+                        onClick={() => {
+                          setStartAt(line)
+                          setScene(s)
+                        }}
+                      >
+                        ▶ {name}
+                      </button>
+                    ))}
+                  </div>
+                )}
+                {peek === sceneId(s) && <CastleText scene={s} mode={mode} />}
                 {peek === sceneId(s)
                   ? sceneSteps(s).map((step, i) =>
                       step.kind === 'letter' || step.kind === 'still' ? (
@@ -190,6 +244,7 @@ export default function StoryGallery({ ctx }: { readonly ctx: GameContext }) {
                     >
                       ▶ {sceneId(s)}
                     </button>
+                    <CastleText scene={s} mode={mode} />
                     {sceneSteps(s).map((step, i) =>
                       step.kind === 'letter' || step.kind === 'still' ? (
                         <p
@@ -259,10 +314,14 @@ export default function StoryGallery({ ctx }: { readonly ctx: GameContext }) {
           key={sceneId(scene)}
           scene={scene}
           gallery
+          startAt={startAt}
           ctx={ctx}
           mode={mode}
           guard={pass}
-          onDone={() => setScene(null)}
+          onDone={() => {
+            setStartAt(undefined)
+            setScene(null)
+          }}
         />
       ) : null}
       {letter !== null && open !== undefined ? (

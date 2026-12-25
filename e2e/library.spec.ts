@@ -1,6 +1,6 @@
 // 魔法の図書館のステージ1（M28 の A2）：開発サーバー・本番のコンテンツで、開発用パネルから森〜星の天文台をクリア済みにし、
 // 仲間を3匹（顔ぶれの上限）足して、経験値を足して（魔法の図書館の目安 Lv23）から、地図の「行けるように なった！」を閉じ、
-// 魔法の図書館の入り口 → ステージ一覧 → ステージ1 を通してステージクリアまで進める。星の天文台の spec を写した。
+// 魔法の図書館の入り口 → ステージ地図 → ステージ1 を通してステージクリアまで進める。星の天文台の spec を写した。
 // 戦闘の背景を作らないエリア（M26 の D12）なので、ステージクリアの画面の下敷きは道の絵（写真で見る）。
 // M19 から主人公は戦わず、仲間0匹では知恵比べのないステージを始められない（D9）ので、先に［なかまを たす］を押す。
 // 乱数は ?seed=1 で固める。レアは単体テストで確かめ、ここでは扱わない（出ても同じ手順で進む）。
@@ -49,7 +49,7 @@ test('魔法の図書館のステージ1 375×667', async ({ page }) => {
   await page.screenshot({ path: 'test-results/library/01-area-open.png' })
   await closeSheets(page)
 
-  // 魔法の図書館の入り口（名前が見える）→ ステージ一覧 → ステージ1
+  // 魔法の図書館の入り口（名前が見える）→ ステージ地図 → ステージ1
   const library = page.locator('[data-spot="library"]')
   await expect(library).toContainText('図書館')
   await library.scrollIntoViewIfNeeded()
@@ -62,7 +62,7 @@ test('魔法の図書館のステージ1 375×667', async ({ page }) => {
     /sheet-library[-.]/,
   )
   await page.screenshot({ path: 'test-results/library/02-stages.png' })
-  await page.locator('.stage-card').first().click()
+  await page.locator('.route-marker').first().click()
   await page.locator('.msheet .cbtn-primary').click()
   // 道中（図書館の道1）
   await page.waitForTimeout(1500)

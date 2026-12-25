@@ -199,6 +199,7 @@ export type AppAction =
   /** 笛の演出と結果の窓を閉じた（M20 の D9） */
   | { readonly type: 'whistleSeen'; readonly key: string }
   /** 物語の場面・手紙を見終えた印を付ける（M22 の D9） */
+  | { readonly type: 'castleHome'; readonly now: number }
   | { readonly type: 'storySeen'; readonly tips: readonly string[]; readonly now: number }
   /** 戦闘の上に出す場面を見終えた（この演出の間は、もう出さない） */
   | { readonly type: 'storyPlayed'; readonly key: string }

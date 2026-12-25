@@ -3,9 +3,20 @@
 import { describe, expect, it } from 'vitest'
 import { DRUMS, INSTRUMENTS } from './instruments.ts'
 import { parsePart } from './score.ts'
-import { AREA_TRACKS, loopSeconds, NEXT_TRACKS, TRACK_IDS, TRACKS, totalSeconds } from './tracks.ts'
+import {
+  AREA_RECORDING_IDS,
+  AREA_TRACKS,
+  LATER_RECORDING_IDS,
+  loopSeconds,
+  NEXT_TRACKS,
+  RECORDING_IDS,
+  SCORE_IDS,
+  TRACK_IDS,
+  TRACKS,
+  totalSeconds,
+} from './tracks.ts'
 
-/** 1周の長さの範囲（秒）。上限はメモリのため（モノラル 22kHz で 1曲 約4.8MB まで。D1。いちばん長いのは、ゆっくりした家の曲） */
+/** 1周の長さの範囲（秒）。上限はメモリのため（モノラル 22kHz で 1曲 約4.8MB まで。D1） */
 const MIN_LOOP_SECONDS = 10
 const MAX_LOOP_SECONDS = 55
 /** 1回だけ鳴らす曲の長さの範囲（秒） */
@@ -15,7 +26,7 @@ const MAX_ONCE_SECONDS = 8
 const LOWEST = 24
 const HIGHEST = 96
 
-describe.each(TRACK_IDS)('曲 %s', (id) => {
+describe.each(SCORE_IDS)('曲 %s', (id) => {
   const track = TRACKS[id]
 
   it('くり返す部分の長さと、前奏を合わせた長さが範囲の中', () => {
@@ -64,25 +75,29 @@ describe.each(TRACK_IDS)('曲 %s', (id) => {
 })
 
 describe('楽器とつながり', () => {
-  it('火山の谷は地図で準備し、道中は40秒以内でくり返し、戦闘は共通曲に戻る', () => {
-    expect(AREA_TRACKS.volcano).toBe('volcano')
-    expect(NEXT_TRACKS.map).toContain('volcano')
-    expect(loopSeconds(TRACKS.volcano)).toBeLessThanOrEqual(40)
-    expect(NEXT_TRACKS.volcano).toEqual(['battle', 'boss'])
+  it('通常戦とぬし戦は全章共通の録音で、戦闘中に勝利後の曲を準備する', () => {
+    expect(RECORDING_IDS).toEqual(expect.arrayContaining(['battle', 'boss']))
+    expect(NEXT_TRACKS.battle).toEqual(['stageClear'])
+    expect(NEXT_TRACKS.boss).toEqual(['clear'])
   })
 
-  it('海の底の神殿は地図で準備し、戦闘は共通曲に戻る', () => {
+  it('海の底の神殿は地図で準備する', () => {
     expect(AREA_TRACKS.seatemple).toBe('seatemple')
     expect(NEXT_TRACKS.map).toContain('seatemple')
-    expect(loopSeconds(TRACKS.seatemple)).toBeLessThanOrEqual(40)
-    expect(NEXT_TRACKS.seatemple).toEqual(['battle', 'boss'])
+    expect(TRACKS.seatemple.bpm).toBe(100)
+    expect(loopSeconds(TRACKS.seatemple)).toBeCloseTo(38.4)
   })
 
-  it('おもちゃの国は地図で準備し、戦闘は共通曲に戻る', () => {
-    expect(AREA_TRACKS.toyland).toBe('toyland')
-    expect(NEXT_TRACKS.map).toContain('toyland')
-    expect(loopSeconds(TRACKS.toyland)).toBeLessThanOrEqual(40)
-    expect(NEXT_TRACKS.toyland).toEqual(['battle', 'boss'])
+  it('各エリアの曲は専用。録音は地図でまとめて読まない', () => {
+    const ids = Object.values(AREA_TRACKS)
+    expect(new Set(ids).size).toBe(ids.length)
+    expect(LATER_RECORDING_IDS).toEqual(
+      expect.arrayContaining(['fruit', 'volcano', 'toyland', 'home', 'bond']),
+    )
+    for (const id of AREA_RECORDING_IDS) {
+      expect(AREA_TRACKS[id]).toBe(id)
+      expect(NEXT_TRACKS.map).not.toContain(id)
+    }
   })
 
   it('楽器の数値が正しい範囲', () => {
@@ -98,6 +113,10 @@ describe('楽器とつながり', () => {
 
   it('エリアの曲と、先に書き出す曲が、ある曲を指す', () => {
     for (const id of Object.values(AREA_TRACKS)) expect(TRACK_IDS).toContain(id)
-    for (const next of Object.values(NEXT_TRACKS).flat()) expect(TRACK_IDS).toContain(next)
+    expect(new Set(TRACK_IDS).size).toBe(TRACK_IDS.length)
+    expect(TRACK_IDS[0]).toBe('title')
+    expect(SCORE_IDS).toContain('observatory')
+    expect(AREA_RECORDING_IDS).toEqual(expect.arrayContaining(['forest', 'cave', 'library']))
+    for (const next of Object.values(NEXT_TRACKS).flat()) expect(SCORE_IDS).toContain(next)
   })
 })

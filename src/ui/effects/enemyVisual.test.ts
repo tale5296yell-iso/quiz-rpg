@@ -16,7 +16,11 @@ describe('敵の通常攻撃とためた攻撃', () => {
   })
 
   it.each([
-    ['gouen', 'punch', 0.25, 0.3],
+    ['gouen', 'punch', 0.13, 0.31],
+    ['tamategame', 'aqua', 0.43, 0.53],
+    ['amatsubasa', 'wind', 0.32, 0.62],
+    ['shizukazuno', 'aqua', 0.1, 0.13],
+    ['maou', 'punch', 0.31, 0.33],
     ['takumin', 'hammer', 0.84, 0.17],
     ['magutora', 'claw', 0.6, 0.93],
     ['mokomoko', 'ram', 0.5, 0.59],
@@ -30,11 +34,13 @@ describe('敵の通常攻撃とためた攻撃', () => {
     expect(enemyVisual(baseId)).toEqual({ style, x, y })
   })
 
-  it('拳で攻撃するのはグローブ・空いた拳・組んだ腕がある4種', () => {
+  it('拳で攻撃するのはグローブ・空いた拳・組んだ腕がある6種', () => {
     const punches = monsters.filter((m) => enemyVisual(m.baseId).style === 'punch')
     expect(punches.map((m) => m.baseId).sort()).toEqual([
       'goringo',
       'gouen',
+      'hyougaguma',
+      'maou',
       'tsugihagi',
       'yoroiwani',
     ])

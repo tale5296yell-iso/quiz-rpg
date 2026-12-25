@@ -137,12 +137,19 @@ export function LetterSheet({
   return (
     <div className={letter.sandy ? 'lt-paper lt-sandy' : 'lt-paper'}>
       <div className="sr-only">
-        {letter.lines.map((line) => (
-          <p key={line}>{toPlainText(line)}</p>
+        {letter.lines.map((line, index) => (
+          // biome-ignore lint/suspicious/noArrayIndexKey: 空行を含む手紙の順序は固定
+          <p key={index}>{toPlainText(line)}</p>
         ))}
       </div>
       <InkFilter id={filterId} hand={hand} bleed={letter.sandy === true} />
-      <div className="lt-text" aria-hidden="true" style={{ fontSize: `${hand.size}px` }}>
+      <div
+        className="lt-text"
+        data-long={letter.chapter >= 13 || undefined}
+        data-friend={letter.stage === 'friend' || undefined}
+        aria-hidden="true"
+        style={{ fontSize: `${hand.size}px` }}
+      >
         <div className="lt-ink" style={{ filter: `url(#${filterId})` }}>
           <Lines lines={lines} mode={mode} />
         </div>
@@ -179,6 +186,7 @@ function Lines({
                 // biome-ignore lint/suspicious/noArrayIndexKey: 手紙の字は動かない
                 key={k}
                 className="lt-ch"
+                data-stop={'、。！？）」』'.includes(x.ch) || undefined}
                 style={
                   {
                     '--pen': `${x.stroke.toFixed(2)}px`,

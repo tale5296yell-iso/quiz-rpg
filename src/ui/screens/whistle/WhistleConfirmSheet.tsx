@@ -13,6 +13,7 @@ import { Icon } from '../../components/Icon.tsx'
 import { MonsterFace } from '../../components/MonsterFace.tsx'
 import { Ruby } from '../../components/Ruby.tsx'
 import { Window } from '../../components/Window.tsx'
+import { useDialogBack } from '../../effects/useDeviceBack.ts'
 import type { StoryUi } from '../../story/types.ts'
 import { starRatio, type WhistleConfirm } from '../../view/whistleView.ts'
 import { WhistleIcon } from './WhistleIcon.tsx'
@@ -32,6 +33,7 @@ export function WhistleConfirmSheet({
   readonly onCancel: () => void
   readonly onGo: () => void
 }) {
+  useDialogBack(onCancel)
   return (
     <div className="qmodal wh-confirm">
       {/* 窓の外を押したら やめる */}
@@ -83,6 +85,9 @@ export function WhistleConfirmSheet({
             </div>
           </div>
         ) : null}
+        <p className="m-0 font-bold text-amber-200 ruby-lines">
+          <Ruby text={say(WHISTLE.confirmLevel, { n: view.levelFloor })} mode={mode} />
+        </p>
         <div className="wh-confirm-btns">
           <CmdButton onClick={onCancel}>
             <Ruby text={say(WHISTLE.confirmCancel)} mode={mode} />

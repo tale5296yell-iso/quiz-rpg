@@ -2,14 +2,13 @@
 
 import { readFileSync, statSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { LETTER_FONT, MAX_LETTER_FONT_BYTES, neededGlyphs } from './letter-font.ts'
+import { LETTER_FONTS, MAX_LETTER_FONT_BYTES } from './letter-font.ts'
 
-describe('手紙の書体', () => {
+describe.each(LETTER_FONTS)('手紙の書体（$woff2）', ({ chars, glyphs, woff2 }) => {
   it('手紙で使う字が、すべて入っている', () => {
-    const have = new Set(readFileSync(LETTER_FONT.glyphs, 'utf8').trim())
-    expect([...neededGlyphs()].filter((ch) => !have.has(ch))).toEqual([])
+    expect(readFileSync(glyphs, 'utf8').trim()).toBe(chars)
   })
   it('大きさが上限に収まる', () => {
-    expect(statSync(LETTER_FONT.woff2).size).toBeLessThanOrEqual(MAX_LETTER_FONT_BYTES)
+    expect(statSync(woff2).size).toBeLessThanOrEqual(MAX_LETTER_FONT_BYTES)
   })
 })

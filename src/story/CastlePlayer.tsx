@@ -1,0 +1,254 @@
+import { useEffect, useRef, useState } from 'react'
+import { Ruby } from '../ui/components/Ruby.tsx'
+import { useInputGuard } from '../ui/effects/useInputGuard.ts'
+import { setSceneBgm } from '../ui/sound/player.ts'
+import type { StorySceneProps } from '../ui/story/types.ts'
+import type { StoryScene } from '../ui/view/storyView.ts'
+import { CastleLight } from './CastleLight.tsx'
+import { castleLetter, castlePages, type Page, questions } from './castleScript.ts'
+import { LetterPaper } from './LetterPaper.tsx'
+import { Scene } from './Scene.tsx'
+import { sceneSteps } from './sceneSteps.ts'
+import './castle.css'
+
+export { castleTalker } from './castleScript.ts'
+
+import { images, sounds } from './castleImages.ts'
+
+function picture(art: string) {
+  return images[art]
+}
+function isCastle(scene: StoryScene) {
+  return 'areaId' in scene && scene.areaId === 'castle'
+}
+export function hasStory(s: StoryScene) {
+  return isCastle(s) ? castlePages(s).length > 0 : sceneSteps(s).length > 0
+}
+export function StoryPlayer(props: StorySceneProps) {
+  return isCastle(props.scene) ? <CastlePlayer {...props} /> : <Scene {...props} />
+}
+function useFoley(name: string | undefined, enabled: boolean) {
+  useEffect(() => {
+    if (!name || !enabled) return
+    const url = sounds[name]
+    if (!url) return
+    const clip = new Audio(url)
+    clip.loop = name === 'leaves'
+    clip.volume =
+      name === 'leaves'
+        ? 0.48
+        : name === 'horn' || name === 'reply'
+          ? 0.29
+          : name === 'spin' || name === 'cup'
+            ? 0.75
+            : 0.5
+    const play = () => {
+      if (document.hidden) clip.pause()
+      else if (!clip.ended) void clip.play().catch(() => undefined)
+    }
+    document.addEventListener('visibilitychange', play)
+    play()
+    return () => {
+      document.removeEventListener('visibilitychange', play)
+      clip.pause()
+    }
+  }, [name, enabled])
+}
+function CastlePlayer({
+  scene,
+  mode,
+  onDone,
+  guard,
+  seenArt,
+  onArt,
+  onLetterRead,
+  gallery,
+  sound,
+  startAt,
+}: StorySceneProps) {
+  const [pages] = useState(() => castlePages(scene))
+  const [index, setIndex] = useState(() => {
+    if (startAt)
+      return Math.max(
+        0,
+        pages.findIndex((p) => p.id === startAt),
+      )
+    const found = pages.findLastIndex((p) => seenArt?.(String(p.id)) === true)
+    return found < 0 ? 0 : pages.findIndex((p) => p.id === pages[found]?.id)
+  })
+  const [hint, setHint] = useState(false)
+  const page = pages[index]
+  const id = page?.id ?? 0
+  const checkpoint = useRef(0)
+  const [quiet, setQuiet] = useState(false)
+  const isEnding = scene.kind === 'won' || scene.kind === 'ending'
+  const input = useInputGuard(
+    String(index),
+    false,
+    page?.kind === 'pause' && id === 340
+      ? 1450
+      : page?.kind === 'pause' || id === 158 || id === 160 || (id >= 337 && id <= 343)
+        ? 650
+        : 270,
+  )
+  const press = (fn: () => void) => input(guard(fn, { silent: true }), { silent: true })
+  const q = page?.question === undefined ? undefined : questions[page.question]
+  const last = page?.kind === 'end'
+  const voice = page?.who === '-' ? '' : page?.who
+  const clip = page?.sound
+  const sfx = (sound ?? true) && !quiet
+  useFoley(clip, sfx)
+  useFoley(page?.art !== 'black' && id >= 146 && id <= 204 ? 'leaves' : undefined, sfx)
+  useEffect(() => {
+    if (!isEnding || !page || checkpoint.current === id || !onArt) return
+    if (
+      pages[index - 1]?.scene !== page.scene ||
+      q ||
+      [159, 168, 247, 251, 253, 340, 367, 372].includes(id)
+    ) {
+      checkpoint.current = id
+      onArt(String(id))
+    }
+  }, [isEnding, page, index, id, onArt, pages, q])
+  useEffect(() => {
+    if (!isEnding) return
+    setSceneBgm(null)
+    return () => setSceneBgm(undefined)
+  }, [isEnding])
+  useEffect(() => {
+    const next = pages[index + 1]
+    if (next && next.art !== page?.art) {
+      const url = picture(next.art)
+      if (url) new Image().src = url
+    }
+  }, [index, pages, page])
+  function move() {
+    if (page?.kind === 'letter') onLetterRead?.()
+    setHint(false)
+    if (index + 1 < pages.length) setIndex(index + 1)
+    else onDone()
+  }
+  if (!page) return null
+  const url = picture(page.art)
+  const box = page.art === 'box'
+  const night = id >= 367 && id <= 371
+  const castleEnd = last && gallery
+  const stage =
+    page.kind === 'letter' ? null : (
+      <div className="cq-frame" key={page.art} data-night={night} data-art={page.art}>
+        {url ? (
+          <div className="cq-picture">
+            <img src={url} alt="" draggable={false} />
+            {box && (page.kind === 'light' || id >= 247) ? (
+              <CastleLight moving={page.kind === 'light'} />
+            ) : null}
+          </div>
+        ) : null}
+      </div>
+    )
+  return (
+    <section
+      className="cq"
+      role="dialog"
+      aria-label="魔王の城"
+      aria-modal="true"
+      data-line={id}
+      data-kind={page.kind}
+      data-question={q ? 'yes' : 'no'}
+    >
+      {gallery && (
+        <button className="cq-exit" type="button" onClick={onDone}>
+          閉じる
+        </button>
+      )}
+      {page.kind === 'letter' ? (
+        <LetterPaper letter={castleLetter} heading="いそへ" mode={mode} onClose={press(move)} />
+      ) : last ? (
+        <div className="cq-finish">
+          {stage}
+          <h2>おしまい</h2>
+          <button type="button" className="cq-to-map" onClick={press(move)}>
+            {castleEnd ? (
+              'お話の一覧へ'
+            ) : (
+              <Ruby mode={mode} text="{冒険|ぼうけん}の{地図|ちず}へ" />
+            )}
+          </button>
+        </div>
+      ) : (
+        <>
+          {stage}
+          {page.kind === 'address' && <div className="cq-address">いそへ</div>}
+          {page.text && (
+            <div className="cq-copy" aria-live="polite" key={index}>
+              {voice && (
+                <strong>
+                  <Ruby text={voice} mode={mode} />
+                </strong>
+              )}
+              <div className="cq-text">
+                <Ruby text={page.text} mode={mode} />
+              </div>
+            </div>
+          )}
+          {q ? (
+            <div className="cq-question">
+              <div className="cq-options">
+                {q.art.map((art, i) => (
+                  <button
+                    type="button"
+                    key={art}
+                    onClick={press(() => {
+                      if (i === q.answer) move()
+                      else setHint(true)
+                    })}
+                  >
+                    <img src={picture(art)} alt="" />
+                    <Ruby text={q.labels[i] ?? ''} mode={mode} />
+                  </button>
+                ))}
+              </div>
+              <div className="cq-hint" aria-live="polite">
+                {hint ? (
+                  <Ruby text={q.hint} mode={mode} />
+                ) : (
+                  <button type="button" onClick={() => setHint(true)}>
+                    ヒントをもらう
+                  </button>
+                )}
+              </div>
+            </div>
+          ) : (
+            <button type="button" className="cq-next" aria-label="つぎへ" onClick={press(move)}>
+              <span>▾</span>
+            </button>
+          )}
+          {!isEnding && (
+            <button type="button" className="cq-skip" onClick={press(onDone)}>
+              とばす
+            </button>
+          )}
+          {gallery && (
+            <div className="cq-dev">
+              <button
+                type="button"
+                disabled={index === 0}
+                onClick={() => {
+                  setHint(false)
+                  setIndex(Math.max(0, index - 1))
+                }}
+              >
+                戻る
+              </button>
+              <button type="button" onClick={() => setQuiet(!quiet)}>
+                {quiet ? '音なし' : '音あり'}
+              </button>
+            </div>
+          )}
+        </>
+      )}
+    </section>
+  )
+}
+
+export type { Page }

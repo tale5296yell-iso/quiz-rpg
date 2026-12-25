@@ -11,6 +11,7 @@ import {
   type WhistleBlock,
   whistleBlock,
   whistleCandidates,
+  whistleLevelFloor,
 } from '../../game/whistle.ts'
 import { playKey } from '../state/appState.ts'
 import { type AttackRise, attackRise } from './attackView.ts'
@@ -39,6 +40,7 @@ export type WhistleConfirm = {
   /** 吹く前と後の かけらの数 */
   readonly from: number
   readonly to: number
+  readonly levelFloor: number
   /** 来るかも しれない子（そのエリアで勝ったザコ・レア、ぬしに勝っていれば ぬし。勝った子だけなので、驚きは減らない） */
   readonly faces: readonly Monster[]
 }
@@ -54,7 +56,13 @@ export function whistleConfirmView(save: Save, area: Area, ctx: GameContext): Wh
     const m = ctx.index.monsterById.get(id)
     return m === undefined ? [] : [m]
   })
-  return { cost, from, to: Math.max(0, from - cost), faces }
+  return {
+    cost,
+    from,
+    to: Math.max(0, from - cost),
+    levelFloor: whistleLevelFloor(save, ctx),
+    faces,
+  }
 }
 
 /** ステージクリアの画面の一言「笛で 呼べるよ（ステージ一覧で）」（D3：笛をもらっていて、かけらが足り、候補がいる） */

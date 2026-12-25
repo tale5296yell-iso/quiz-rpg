@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 50 590 209.63" preserveAspectRatio="none">
+  <title>おもちゃの国の積み木から空の神殿の橋へ続く坂道</title>
+  <!-- 上の道を左へ曲げながら幅を絞り、下の赤い積み木の幅に合わせる。 -->
+  <defs>
+    <radialGradient id="bank">
+      <stop stop-color="#96a762"/>
+      <stop offset=".65" stop-color="#a7b96a"/>
+      <stop offset="1" stop-color="#b4c578" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="road" x2=".23" y2="1">
+      <stop stop-color="#ddc391" stop-opacity="0"/>
+      <stop offset=".41" stop-color="#ebd2a0"/>
+      <stop offset=".88" stop-color="#e9c887"/>
+      <stop offset="1" stop-color="#b28b51"/>
+    </linearGradient>
+  </defs>
+  <ellipse fill="url(#bank)" cx="299" cy="216" rx="40" ry="20"/>
+  <path fill="#a7b86d" d="M275 212Q299 213 316 203L312 222 315 230Q302 221 283 221Z"/>
+  <path fill="url(#road)" d="M355 176Q347 186 320 199C301 209 310 225 315 233Q327 236 337 233C335 217 356 208 376 192Z"/>
+  <g fill="none" stroke="#80623f" stroke-width=".9" opacity=".78">
+    <path d="M333 193C304 205 305 214 315 233Q327 236 337 233C335 217 356 208 368 198"/>
+    <path stroke="#fff0ba" d="M319 228Q310 216 320 208M335 218L346 208"/>
+  </g>
+  <path fill="#697a46" d="M306 219l-7-5 6 1-1-7 4 6 2-4 1 8ZM341 230l2-8 1 5 5-4-3 6Z"/>
+  <path fill="#dce88a" d="M298 222l-5-4 5 1 1-4 2 4 5 1ZM345 222l2-6 1 4 5-2-3 4Z"/>
+  <g stroke="#8b7651" stroke-width=".85" stroke-linejoin="round">
+    <path fill="#caa36c" d="M313 228Q326 232 337 229V234Q326 236 315 233Z"/>
+    <path fill="#f6df9d" d="M313 228L312 222Q324 225 340 222L337 230Q325 232 313 228Z"/>
+    <path fill="#e5c98c" d="M315 218L315 213 324 215 324 220ZM327 220L328 215 341 214 339 219Z"/>
+    <path fill="#dec188" d="M326 209L330 206 337 206 335 209Z"/>
+    <path fill="none" d="M326 224V231"/>
+  </g>
+</svg>

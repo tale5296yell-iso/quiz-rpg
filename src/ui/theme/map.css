@@ -642,6 +642,24 @@
   right: 0;
   background: var(--ground);
 }
+/* 大きな絵の到着・展開を待つ間も同じ場所を見せる。元の WebP を幅112px、品質35で縮小し、
+   CSS に同梱する。地図のつなぎ目や、上から重ねる雲は原寸の絵と共通。 */
+.map-tile-art {
+  background: center / 100% 100% no-repeat;
+}
+.map-tile-art[data-tile="world-map-1"] {
+  background-image: url("../../assets/map-previews/world-map-1.webp?inline");
+}
+.map-tile-art[data-tile="world-map-2"] {
+  background-image: url("../../assets/map-previews/world-map-2.webp?inline");
+}
+.map-tile-art[data-tile="world-map-3"] {
+  background-image: url("../../assets/map-previews/world-map-3.webp?inline");
+}
+.map-tile-art[data-tile="world-map-4"] {
+  background-image: url("../../assets/map-previews/world-map-4.webp?inline");
+}
+.map-tile-art,
 .map-tile img {
   display: block;
   width: 100%;
@@ -654,26 +672,39 @@
   -webkit-mask-image: linear-gradient(to top, transparent 0, #000 var(--fade));
   mask-image: linear-gradient(to top, transparent 0, #000 var(--fade));
 }
-/* 天文台と図書館の境だけ、雲の中で道が二股に透けないよう絵のぼかし幅を狭める。
+/* 雲の中で道が二股に透けないよう、境目ごとに絵のぼかし幅を狭める。
    飛び石はぼかしの外で重ねる。地図をつなぐ演出も同じタイルを使う。 */
-.map-tile-library {
+.map-tile-library,
+.map-tile-sky {
   background: transparent;
 }
-.map-tile-library img {
+.map-tile-library {
+  --pass: url("./library-pass.svg?inline");
+  --start: 0.4;
+  --end: 0.65;
+}
+.map-tile-sky {
+  --pass: url("./sky-pass.svg?inline");
+  --start: 0.11;
+  --end: 0.27;
+}
+.map-tile-library .map-tile-art,
+.map-tile-sky .map-tile-art {
   --edge: linear-gradient(
     to top,
-    transparent calc(var(--fade) * 0.4),
-    #000 calc(var(--fade) * 0.65)
+    transparent calc(var(--fade) * var(--start)),
+    #000 calc(var(--fade) * var(--end))
   );
   -webkit-mask-image: var(--edge);
   mask-image: var(--edge);
 }
-.map-tile-library::after {
+.map-tile-library::after,
+.map-tile-sky::after {
   content: "";
   position: absolute;
   inset: auto 0 0;
   height: var(--fade);
-  background: url("./library-pass.svg?inline") center / 100% 100% no-repeat;
+  background: var(--pass) center / 100% 100% no-repeat;
   pointer-events: none;
 }
 /* たどった道（金の点線） */
@@ -1145,7 +1176,17 @@
   margin: 0 calc(9cqw - 8px);
 }
 
-/* 海の底の神殿。上の真珠と四隅のサンゴを残し、石の部分を伸ばす */
+/* 第13〜16章。中央の地だけを伸ばし、上の紋章と四隅を保つ。 */
+.sheetm.win:is(.at-skytemple, .at-ice, .at-darkforest, .at-castle).sheetm-has-art {
+  border-image-slice: 26% 16% 25% fill;
+  border-image-width: 12.6cqw 16cqw 12.2cqw;
+  padding: calc(7cqw + 8px) calc(6cqw + 8px) calc(4cqw + 8px);
+}
+.sheetm.win:is(.at-skytemple, .at-ice, .at-darkforest, .at-castle).sheetm-has-art .sheetm-btns {
+  margin: 0 calc(10cqw - 8px);
+}
+
+/* おもちゃの国 */
 .sheetm.win.at-toyland.sheetm-has-art {
   --at-title: #fff4dc;
   --at-accent: #ffda74;
@@ -1156,6 +1197,7 @@
 .sheetm.win.at-toyland.sheetm-has-art .sheetm-btns {
   margin: 0 calc(10cqw - 8px);
 }
+/* 海の底の神殿。上の真珠と四隅のサンゴを残し、石の部分を伸ばす */
 .sheetm.win.at-seatemple.sheetm-has-art {
   --at-title: #f0fffa;
   --at-accent: #8deee5;

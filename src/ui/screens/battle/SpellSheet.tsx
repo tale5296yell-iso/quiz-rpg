@@ -1,4 +1,5 @@
 // 主人公のスキル。技をタップしても選択が変わるだけ。発動や次の窓へ進む操作は下のボタンだけにする。
+
 import { useState } from 'react'
 import type { DisplayMode, SpellId } from '../../../game/types.ts'
 import { BATTLE } from '../../../text/battle.ts'
@@ -11,6 +12,7 @@ import { Icon } from '../../components/Icon.tsx'
 import { Ruby } from '../../components/Ruby.tsx'
 import { SPELL_ICON, spellCooldownText } from '../../components/SpellCard.tsx'
 import { Window } from '../../components/Window.tsx'
+import { useDialogBack } from '../../effects/useDeviceBack.ts'
 import type { BattleView } from '../../view/battleView.ts'
 import { spellGroups } from '../../view/spellGroups.ts'
 
@@ -24,6 +26,7 @@ type Props = {
   readonly onClose: () => void
 }
 export function SpellSheet({ view, mode, boss, glow, returnSpell, onCast, onClose }: Props) {
+  useDialogBack(onClose)
   const groups = spellGroups(view.spells)
   // 確認を取り消した時は元の技へ。初回の案内やピンチなら該当する分類だけを開き、技は選択しない。
   const [tab, setTab] = useState(

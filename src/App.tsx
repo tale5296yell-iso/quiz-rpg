@@ -32,12 +32,14 @@ import { ImportDialog } from './ui/components/ImportDialog.tsx'
 import { applyUrlParams } from './ui/device/deviceSettings.ts'
 import { loadDeviceSettings, saveDeviceSettings } from './ui/device/deviceStorage.ts'
 import { areaSeed } from './ui/device/ids.ts'
+import { DialogBack, useDeviceBack } from './ui/effects/useDeviceBack.ts'
 import { useInputGuard } from './ui/effects/useInputGuard.ts'
 import { usePlayback } from './ui/effects/usePlayback.ts'
 import { useReducedMotion } from './ui/effects/useReducedMotion.ts'
 import { useScreenTransition } from './ui/effects/useScreenTransition.ts'
 import { loadPlaytestLog, savePlaytestLog } from './ui/playtest/storage.ts'
 import { UpdatePrompt } from './ui/pwa/UpdatePrompt.tsx'
+import { useGameUpdate } from './ui/pwa/useGameUpdate.ts'
 import { AdultPanel } from './ui/screens/AdultPanel.tsx'
 import { BattleScreen } from './ui/screens/battle/BattleScreen.tsx'
 import { CompanionsScreen } from './ui/screens/CompanionsScreen.tsx'
@@ -61,6 +63,7 @@ import { useBgm } from './ui/sound/useBgm.ts'
 import { useSfx } from './ui/sound/useSfx.ts'
 import { appReducer, initialState } from './ui/state/appReducer.ts'
 import { type AppAction, currentSave, playKey, readyCtx } from './ui/state/appState.ts'
+import { deviceBackAction } from './ui/state/deviceBack.ts'
 import { planWrites } from './ui/state/persist.ts'
 import { inputGuardMs, sceneKey, screenOf } from './ui/state/screen.ts'
 import { needsUnloadGuard } from './ui/state/storageView.ts'
@@ -68,6 +71,7 @@ import type { StoryUi } from './ui/story/types.ts'
 import { artPrefetchUrls, memberDecodeUrls } from './ui/view/artLoadView.ts'
 import { areaArtUrls } from './ui/view/artView.ts'
 import { deferredMonsterImages, deferredMonsterUrls } from './ui/view/deferredArt.ts'
+import { routeArt } from './ui/view/routeArt.ts'
 import {
   battleScene,
   endingScene,
@@ -155,6 +159,8 @@ export function App() {
 
   // 保存先（M4 の 2.2）。起動の effect が開き、保存の effect が使う
   const storeRef = useRef<SaveStore | null>(null)
+  const update = useGameUpdate()
+  const [pendingWrites, setPendingWrites] = useState(0)
   /** 最後に保存の判断をした players（読み込み直後は null。M4 の 2.2） */
   const baselineRef = useRef<readonly Save[] | null>(null)
 
@@ -235,11 +241,15 @@ export function App() {
     if (store === null) return
     const plan = planWrites(baselineRef.current, state.players, state.storage, state.failedIds)
     baselineRef.current = plan.baseline
+    if (plan.writes.length > 0) setPendingWrites((n) => n + plan.writes.length)
     for (const save of plan.writes) {
-      store.put(save).then(
-        () => dispatch({ type: 'writeResult', id: save.id, ok: true }),
-        () => dispatch({ type: 'writeResult', id: save.id, ok: false }),
-      )
+      store
+        .put(save)
+        .then(
+          () => dispatch({ type: 'writeResult', id: save.id, ok: true }),
+          () => dispatch({ type: 'writeResult', id: save.id, ok: false }),
+        )
+        .finally(() => setPendingWrites((n) => n - 1))
     }
   }, [state.players, state.storage, state.failedIds])
 
@@ -318,7 +328,16 @@ export function App() {
     if (areaUrls.length === 0 && members.length === 0) return
     void preloadImages([...areaUrls, ...members])
   }, [ctx, artAreaId, memberKey, onlineCount])
-  // 先に保存しない絵（森より後の背景とモンスター）を、手が空いたときに裏で読む（M25 の D5・案B の 4.3）。
+  // 先に保存しない絵（ステージ地図・木札・背景・モンスター・物語の挿絵）を裏で読む。
+  const routePictures = useMemo(() => {
+    const pictures: Record<string, string[]> = {}
+    for (const area of ctx?.content.areas ?? []) {
+      if (area.id === 'forest') continue
+      const art = routeArt(area.id)
+      if (art) pictures[area.id] = [art.map, art.sign]
+    }
+    return pictures
+  }, [ctx])
   // 保存の一覧を読んだとき（だれも選ぶ前に、家族全員の今つれている仲間の顔）・選んだとき・エリアが行けるようになったとき・
   // 仲間が増えたとき・電波が戻ったとき
   const prefetchKey =
@@ -332,25 +351,38 @@ export function App() {
           catalog: ctx.content.art,
           urls: ART_URLS,
           deferredImages,
+          routePictures,
+          storyPictures: story?.storyPictures,
+          selectedAreaId: artAreaId,
         }).join('\n')
   const quickUrls = useMemo(
     () =>
       new Set(
         ctx === null
           ? []
-          : deferredMonsterUrls(
-              ctx.content.areas,
-              ctx.index.monsterById,
-              ctx.content.art,
-              ART_URLS,
-            ),
+          : [
+              ...deferredMonsterUrls(
+                ctx.content.areas,
+                ctx.index.monsterById,
+                ctx.content.art,
+                ART_URLS,
+              ),
+              ...Object.values(story?.storyPictures ?? {}).flat(),
+              ...Object.values(routePictures).flat(),
+            ],
       ),
-    [ctx],
+    [ctx, story, routePictures],
   )
   useEffect(() => {
     void onlineCount
-    if (prefetchKey === '') return
-    prefetchArt(prefetchKey.split('\n'), quickUrls)
+    const urls = prefetchKey ? prefetchKey.split('\n') : []
+    prefetchArt(urls, quickUrls)
+    // 初回の先読みがインストールより早かった分を、制御開始後にキャッシュへ入れ直す。
+    const sw = navigator.serviceWorker
+    if (!sw || sw.controller) return
+    const claimed = () => prefetchArt(urls, quickUrls)
+    sw.addEventListener('controllerchange', claimed, { once: true })
+    return () => sw.removeEventListener('controllerchange', claimed)
   }, [prefetchKey, quickUrls, onlineCount])
   // 戦闘の間に出す物語の場面（登場の演出が終わってから出す）
   const battleTalk =
@@ -446,8 +478,18 @@ export function App() {
       return
     }
     const now = Date.now()
+    if (
+      (storyScene.kind === 'won' || storyScene.kind === 'ending') &&
+      storyScene.areaId === 'castle'
+    ) {
+      dispatch({ type: 'castleHome', now })
+      return
+    }
     const tip = sceneTip(storyScene)
-    const letter = storyScene.kind === 'ending' ? [letterTip(storyScene.areaId)] : []
+    const letter =
+      storyScene.kind === 'ending' && storyScene.areaId !== 'skytemple'
+        ? [letterTip(storyScene.areaId)]
+        : []
     if (tip !== null) dispatch({ type: 'storySeen', tips: [tip, ...letter], now })
     if (storyScene.kind === 'prologue') setArriving(true)
     if (storyScene.kind === 'boss' || storyScene.kind === 'tutorial' || storyScene.kind === 'won')
@@ -468,6 +510,21 @@ export function App() {
   const beforePlay = screen === 'title' || screen === 'create' || screen === 'select'
   const phase = transition.phase
   const txName = phase === null ? undefined : `${phase.kind}-${phase.stage}`
+
+  const registerBack = useDeviceBack(
+    screen !== 'title',
+    phase !== null ||
+      playback.playing ||
+      storyScene !== null ||
+      arriving ||
+      mistOut ||
+      gift ||
+      whistle !== null,
+    () => {
+      const action = deviceBackAction(screen, Date.now())
+      if (action !== null) transition.dispatch(action)
+    },
+  )
 
   let body: ReactNode
   if (save === null || ctx === null) {
@@ -553,11 +610,12 @@ export function App() {
   }
 
   return (
-    <>
+    <DialogBack value={registerBack}>
       <SvgDefs />
       <div
         ref={transition.hostRef}
         className="scr"
+        inert={storyScene !== null}
         data-tx={txName}
         style={phase === null ? undefined : ({ '--tx-ms': `${phase.ms}ms` } as CSSProperties)}
       >
@@ -603,10 +661,11 @@ export function App() {
         />
       ) : null}
       {state.settingsOpen && beforePlay ? (
-        <AudioSettingsModal {...base} />
+        <AudioSettingsModal {...base} update={update} />
       ) : state.settingsOpen && save !== null ? (
         <SettingsModal
           {...base}
+          update={update}
           save={save}
           story={story}
           onPrologue={() => {
@@ -619,9 +678,36 @@ export function App() {
         <story.Scene
           key={replay ? 'replay' : storyId}
           scene={storyScene}
+          sound={state.device.sound}
+          {...((storyScene.kind === 'won' || storyScene.kind === 'ending') &&
+          storyScene.areaId === 'castle' &&
+          save
+            ? {
+                seenArt: (page: string) =>
+                  save.tutorial.seenTips.includes(`story:castle:at:${page}`),
+                onArt: (page: string) =>
+                  dispatch({
+                    type: 'storySeen',
+                    tips: [`story:castle:at:${page}`],
+                    now: Date.now(),
+                  }),
+                onLetterRead: () =>
+                  dispatch({ type: 'storySeen', tips: [letterTip('castle')], now: Date.now() }),
+              }
+            : {})}
           ctx={ctx}
           mode={mode}
           guard={guard}
+          {...(storyScene.kind === 'boss' && storyScene.first
+            ? {
+                onLetterRead: () =>
+                  dispatch({
+                    type: 'storySeen',
+                    tips: [letterTip(storyScene.areaId)],
+                    now: Date.now(),
+                  }),
+              }
+            : {})}
           {...(storyScene.kind === 'prologue' && !replay && save !== null
             ? {
                 // 途中でアプリを閉じても、見ていた絵のはじめから（もう一度見るときは、最初から）
@@ -672,10 +758,14 @@ export function App() {
         />
       ) : null}
       <UpdatePrompt
+        update={update}
+        saving={pendingWrites > 0}
         state={state}
         screen={screen}
-        playing={playback.playing}
-        panelOpen={adultOpen || storyScene !== null}
+        playing={playback.playing || transition.phase !== null}
+        panelOpen={
+          adultOpen || storyScene !== null || whistle !== null || gift || arriving || mistOut
+        }
         guard={guard}
         mode={mode}
       />
@@ -708,6 +798,6 @@ export function App() {
           />
         </Suspense>
       ) : null}
-    </>
+    </DialogBack>
   )
 }

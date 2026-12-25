@@ -9,21 +9,25 @@ import { STORY_CHAPTERS, STORY_LABEL, STORY_WHISTLE } from '../text/story.ts'
 import { STORY_ZUKAN } from '../text/storyZukan.ts'
 import { prepareBgm } from '../ui/sound/player.ts'
 import type { StoryUi } from '../ui/story/types.ts'
+import castleStrike from './assets/castle/k3.webp'
+import { castleTalker, hasStory, StoryPlayer } from './CastlePlayer.tsx'
+import { storyPictures } from './deferredPictures.ts'
 import { LetterBook } from './LetterBook.tsx'
 import { MapArrival } from './MapArrival.tsx'
 import { MapJoin } from './MapJoin.tsx'
 import { bossRoomUrl } from './roomLight.ts'
-import { Scene } from './Scene.tsx'
-import { roadTalker, sceneSteps } from './sceneSteps.ts'
+import { roadTalker } from './sceneSteps.ts'
 import { WhistleStar } from './WhistleStar.tsx'
 
 export const storyUi: StoryUi = {
+  castleStrike,
+  storyPictures,
   prepare: () => prepareBgm('home'),
   prepareMeet: () => prepareBgm('meet'),
-  has: (scene) => sceneSteps(scene).length > 0,
-  talker: roadTalker,
-  hasLetter: (areaId) => STORY_CHAPTERS[areaId] !== undefined,
-  Scene,
+  has: hasStory,
+  talker: (area, index) => (area === 'castle' ? castleTalker(index) : roadTalker(area, index)),
+  hasLetter: (areaId) => areaId === 'castle' || STORY_CHAPTERS[areaId] !== undefined,
+  Scene: StoryPlayer,
   MapArrival,
   MapJoin,
   LetterBook,

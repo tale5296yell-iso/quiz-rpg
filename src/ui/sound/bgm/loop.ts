@@ -7,12 +7,28 @@
  * 書き出した音（前奏＋1周＋余韻）を、余韻をループの頭に重ねた長さ end にする。
  * loopStart はループの頭（前奏がなければ 0）
  */
-export function wrapTail(samples: Float32Array, end: number, loopStart = 0): Float32Array {
+export function wrapTail(
+  samples: Float32Array,
+  end: number,
+  loopStart = 0,
+  rate = 0,
+): Float32Array {
   const out = samples.slice(0, end)
   const loopLength = end - loopStart
   for (let i = end; i < samples.length; i++) {
     const j = loopStart + ((i - end) % loopLength)
     out[j] = (out[j] ?? 0) + (samples[i] ?? 0)
+  }
+  // 前奏の末尾と曲の末尾は波形が違う。どちらから本編に入っても段差が出ないよう、
+  // 前後3msだけ滑らかにゼロへ寄せる。余韻を重ねた後に行い、拍の位置は変えない。
+  if (loopStart > 0) {
+    const width = Math.min(Math.round(rate * 0.003), loopStart, Math.floor(loopLength / 2))
+    for (let i = 0; i < width; i++) {
+      const gain = 0.5 - 0.5 * Math.cos((Math.PI * i) / width)
+      for (const index of [loopStart - 1 - i, loopStart + i, end - 1 - i]) {
+        out[index] = (out[index] ?? 0) * gain
+      }
+    }
   }
   return out
 }

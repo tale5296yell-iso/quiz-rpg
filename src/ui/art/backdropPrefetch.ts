@@ -7,7 +7,8 @@
 import { markArtLoaded } from './preload.ts'
 
 /** 読み終わった URL */
-const done = new Set<string>()
+let done = new Set<string>()
+let controller: ServiceWorker | null = null
 /** これから読む URL（順に1枚ずつ） */
 let queue: string[] = []
 /** 手が空くのを待たずに続けて読む URL（モンスターの絵。159枚を2秒ずつ待つと長すぎる） */
@@ -42,12 +43,13 @@ function pump(): void {
       running = null
       return
     }
+    const started = done
     fetch(next)
       .then(async (response) => {
         // 中身まで読み切る（Service Worker の無い初回も、ブラウザのキャッシュに残るように）
         await response.arrayBuffer()
         if (response.ok) {
-          done.add(next)
+          started.add(next)
           // 前に読めなかった絵なら、戦闘の外の絵は描き直して戻す
           markArtLoaded(next)
         }
@@ -65,8 +67,14 @@ function pump(): void {
  * quickUrls は、手が空くのを待たずに読む URL
  */
 export function prefetchArt(urls: readonly string[], quickUrls: ReadonlySet<string>): void {
+  const active = navigator.serviceWorker?.controller ?? null
+  const changed = active !== controller
+  if (changed) {
+    controller = active
+    done = new Set()
+  }
   if (offline()) return
   quick = quickUrls
-  queue = [...new Set(urls)].filter((url) => !done.has(url) && url !== running)
+  queue = [...new Set(urls)].filter((url) => !done.has(url) && (changed || url !== running))
   pump()
 }

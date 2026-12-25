@@ -5,7 +5,8 @@ import { loadContent } from '../data/load.ts'
 import { decodeSave } from '../db/decode.ts'
 import { BALANCE } from '../game/balance.ts'
 import { type ActionBody, step } from '../game/run.ts'
-import { roadTalker, sceneSteps } from '../story/sceneSteps.ts'
+import { hasStory } from '../story/CastlePlayer.tsx'
+import { roadTalker } from '../story/sceneSteps.ts'
 import { appReducer } from '../ui/state/appReducer.ts'
 import { currentSave, readyCtx } from '../ui/state/appState.ts'
 import { fieldSceneFor, walkLineIndex } from '../ui/view/fieldView.ts'
@@ -23,7 +24,7 @@ const state = appReducer(readyState([original]), {
 const ctx = readyCtx(state)
 const area = ctx?.index.areaById.get('forest')
 if (!ctx || !area) throw new Error('コンテンツがありません')
-const has: HasScene = (scene) => sceneSteps(scene).length > 0
+const has: HasScene = hasStory
 function trial(index: number) {
   const next = forestTrial(state, index, 'trial', 1).reduce(appReducer, state)
   const save = currentSave(next)
@@ -39,7 +40,7 @@ describe('森の6面試作', () => {
   it('各面の戦闘数、道の絵と会話の有無を照合する', () => {
     expect(area.stages.map((s) => s.zakoCount)).toEqual([3, 3, 3, 3, 3, 4])
     expect(area.stages.map((s) => s.fields)).toEqual(
-      ['1', 'sun', '2', 'steps', '3', '4'].map((k) => ['forest-field-' + k]),
+      ['1', 'sun', '2', 'steps', '3', '4'].map((k) => [`forest-field-${k}`]),
     )
     for (const [i, s] of area.stages.entries()) {
       expect(has({ kind: 'road', areaId: 'forest', stageIndex: i })).toBe(i !== 0 && i !== 3)
@@ -61,7 +62,7 @@ describe('森の6面試作', () => {
     if (!start) throw new Error('開始不可')
     const first = step(save, { ...start, seq: save.eventSeq }, ctx)
     const who = [undefined, undefined, 'hanapyon', 'shibukichi', 'nossori', 'fukuron'][i]
-    if (who) expect(first.run?.zakoIds[0]).toBe(who + '-forest')
+    if (who) expect(first.run?.zakoIds[0]).toBe(`${who}-forest`)
     if (i === 3) expect(first.run?.zakoIds).toHaveLength(3)
     expect(decodeSave(first, ctx)).toEqual({ ok: true, save: first, repairs: [] })
     const fight = step(first, { type: 'advance', seq: first.eventSeq }, ctx)
@@ -79,7 +80,7 @@ describe('森の6面試作', () => {
       const next = step(clear, { ...go, seq: clear.eventSeq }, ctx)
       expect(next.run?.stageIndex).toBe(i + 1)
       expect(next.run?.zakoIds[0]).toBe(
-        ['', 'hanapyon', 'shibukichi', 'nossori', 'fukuron'][i] + '-forest',
+        `${['', 'hanapyon', 'shibukichi', 'nossori', 'fukuron'][i]}-forest`,
       )
     }
   })
@@ -107,9 +108,9 @@ it('初回の第1面から、橋と石段を抜け、セーブしながらぬし
   expect(save.progress.clearedAreaIds).toContain('forest')
 })
 
-describe('第1〜12章の試遊パネル', () => {
+describe('第1〜16章の試遊パネル', () => {
   it('92面の道はすべて別の絵で、通常戦は各面3戦以上', () => {
-    const stages = ctx.content.areas.flatMap((area) => area.stages)
+    const stages = ctx.content.areas.slice(0, 12).flatMap((area) => area.stages)
     expect(stages).toHaveLength(92)
     const fields = stages.map((stage) => stage.fields?.[0])
     expect(fields).not.toContain(undefined)
@@ -130,6 +131,10 @@ describe('第1〜12章の試遊パネル', () => {
     'volcano',
     'seatemple',
     'toyland',
+    'skytemple',
+    'ice',
+    'darkforest',
+    'castle',
   ])('%s の全ステージで試遊を新規に開始し、試遊セーブを復元できる', (areaId) => {
     const target = ctx.index.areaById.get(areaId)
     if (!target) throw new Error(areaId)
@@ -151,7 +156,7 @@ describe('第1〜12章の試遊パネル', () => {
 })
 
 it('道を足しても笛で後の場面を先に見せず、ヤシの木陰から石柱へ進む', () => {
-  for (const a of ctx.content.areas.filter((a) => a.order <= 12)) {
+  for (const a of ctx.content.areas) {
     expect(whistleField(a, 'zako')).toBe(`${a.id}-field-3`)
     expect(whistleField(a, 'boss')).toBe(a.stages.at(-1)?.fields?.[0])
   }

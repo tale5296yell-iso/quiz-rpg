@@ -18,6 +18,7 @@ type Props = {
   readonly lose?: boolean
   /** 光の筋（クリア） */
   readonly ray?: boolean
+  readonly stageField?: string
   /** ［次へ］が1つだけの画面：どこを押しても進む（ボタン・窓の中は除く。tapAnywhere.ts） */
   readonly onTap?: () => void
 }
@@ -30,10 +31,11 @@ export function OverScreen({
   children,
   lose = false,
   ray = false,
+  stageField,
   onTap,
 }: Props) {
   const backdrop = battleBackdrop(area, isBoss, catalog, stageIndex)
-  const url = backdropUrl(backdrop.name, ART_URLS)
+  const url = backdropUrl(stageField, ART_URLS) ?? backdropUrl(backdrop.name, ART_URLS)
   return (
     // biome-ignore lint/a11y/useKeyWithClickEvents: キーボードでは画面の［次へ］のボタンを使う（ここは押せる場所を広げる補い）
     <main

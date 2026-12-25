@@ -1,6 +1,6 @@
 // お祭りの町のステージ1（M25 の D7）：開発サーバー・本番のコンテンツで、開発用パネルから森・洞窟・遺跡・果物の島・雪山の村をクリア済みにし、
 // 仲間を3匹（顔ぶれの上限）足して、経験値を足して（お祭りの町の入口の Lv17 の次の Lv18）から、地図の「行けるように なった！」を閉じ、
-// お祭りの町の入り口 → ステージ一覧 → ステージ1 を通してステージクリアまで進める。snow.spec.ts を写した。
+// お祭りの町の入り口 → ステージ地図 → ステージ1 を通してステージクリアまで進める。snow.spec.ts を写した。
 // M19 から主人公は戦わず、仲間0匹では知恵比べのないステージを始められない（D9）ので、先に［なかまを たす］を押す。
 // 乱数は ?seed=1 で固める。レアは単体テストで確かめ、ここでは扱わない（出ても同じ手順で進む）。
 // 開発用パネルにボタンは足さない（「けいけんち +100」を足すと cave.spec.ts の /けいけんち \+/ が2つに当たる。M17 の計画レビュー）
@@ -48,7 +48,7 @@ test('お祭りの町のステージ1 375×667', async ({ page }) => {
   await page.screenshot({ path: 'test-results/festival/01-area-open.png' })
   await closeSheets(page)
 
-  // お祭りの町の入り口（名前が見える）→ ステージ一覧 → ステージ1
+  // お祭りの町の入り口（名前が見える）→ ステージ地図 → ステージ1
   const festival = page.locator('[data-spot="festival"]')
   await expect(festival).toContainText('祭')
   await festival.scrollIntoViewIfNeeded()
@@ -57,7 +57,7 @@ test('お祭りの町のステージ1 375×667', async ({ page }) => {
   await transitionDone(page)
   await settle(page)
   await page.screenshot({ path: 'test-results/festival/02-stages.png' })
-  await page.locator('.stage-card').first().click()
+  await page.locator('.route-marker').first().click()
   await page.locator('.msheet .cbtn-primary').click()
 
   const cleared = await playUntil(page, {

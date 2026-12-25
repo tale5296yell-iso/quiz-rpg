@@ -1,6 +1,6 @@
 // 画面ごとの文言（design.md 6.1、M3 の 2.4）。分かち書き。大人が漢字で書く語は漢字＋ふりがな（design.md 4.12）。
 
-import { t } from './entry.ts'
+import { type TextEntry, t } from './entry.ts'
 
 export const COMMON = {
   back: t('wide', '{戻|もど}る'),
@@ -69,6 +69,7 @@ export const MAP = {
   replay: t('half', 'もう{一度|いちど} {行|い}く'),
   continue: t('half', '{続|つづ}きから'),
   /** テーマの一言（M10 の D4 で B。エリアの theme のジャンルから作る）。ジャンルが2つでも1行に収まるように短く（M18 の後の実機の指摘。ヒントの T1 と同じ言い方） */
+  mixedWeaknesses: t('bubble', '{弱点|じゃくてん}は みんな ばらばらだよ'),
   theme: t('bubble', '<genre>に {弱|よわ}い {敵|てき}が {多|おお}いよ'),
   recordClears: t('label', 'クリア'),
   recordCombo: t('label', '{最大|さいだい} コンボ'),
@@ -82,7 +83,6 @@ export const MAP = {
   lockedBody: t('note', 'まだ {行|い}けないよ。<area>の ぬしに {勝|か}つと {道|みち}が つながるよ'),
   /** 1つ前のエリアも まだ作っていないとき（ない ぬしを探させない。実装レビューの推奨） */
   lockedFar: t('note', 'まだ {行|い}けないよ。この {先|さき}は {準備中|じゅんびちゅう}だよ'),
-  blocked: t('note', '{他|ほか}の エリアの {冒険|ぼうけん}が {続|つづ}いて いるよ'),
   /** クリアした直後に地図の上に1回出す（D6） */
   // はじめてのクリアだけ。「クリア！」はクリアの画面で出したので、次のエリアを主役にする（M20）
   clearedSoonTitle: t('bubble', '{次|つぎ}の エリアは {準備中|じゅんびちゅう}だよ'),
@@ -101,6 +101,9 @@ export const MAP = {
 
 /** ステージ一覧とステージクリアの画面（M13 の D4） */
 export const STAGE = {
+  report: t('label', '{王冠|おうかん}と {成長|せいちょう}の{記録|きろく}'),
+  growth: t('label', '{仲間|なかま}の{成長|せいちょう}'),
+  whistleReady: t('label', '{笛|ふえ}で {仲間|なかま}を{呼|よ}べるよ'),
   /** ステージの札・見出し */
   name: t('label', 'ステージ <n>'),
   bossStage: t('label', 'ボスの ステージ'),
@@ -126,9 +129,22 @@ export const STAGE = {
   /** ミッションの見出し（選んだカードの下） */
   missionsHead: t('label', 'ミッション'),
   /** ステージの札の記録の見出し */
+  journalGoals: t('label', '<n> / <total> {達成|たっせい}'),
+  journalBest: t('label', '{自己|じこ}ベスト'),
+  journalFewest: t('label', '{最少|さいしょう} <n>{問|もん}'),
+  journalCombo: t('label', '{最大|さいだい} <n>コンボ'),
+  journalChange: t('label', '{入|い}れ{替|か}え'),
   recordsHead: t('label', '{記録|きろく}'),
   /** ステージの札（カードを押すと開く）の始めるボタン */
   start: t('half', 'スタート！'),
+  switchTitle: t('label', 'ステージを {変|か}える？'),
+  switchCurrent: t('label', '{途中|とちゅう}の ステージ'),
+  switchWarning: t(
+    'note',
+    'この ステージの {続|つづ}きが {消|き}えるよ。レベルや クリアの {記録|きろく}は {残|のこ}るよ',
+  ),
+  switchGo: t('half', '{変|か}えて {始|はじ}める'),
+  pendingResult: t('note', '{先|さき}に {勝負|しょうぶ}の {結果|けっか}を {見|み}てね'),
   /** ステージの札の「つれていく 仲間」（M19 の D10。押して3匹まで選ぶ） */
   partyHead: t('label', '{連|つ}れていく {仲間|なかま}'),
   partyCount: t('label', '<n>/<max>'),
@@ -194,12 +210,7 @@ export const STAGE = {
 } as const
 
 /** まだ作っていないエリアの名前（地図の入り口。art.json の spots の仮の ID。design.md 4.11 の案） */
-export const MAP_UPCOMING = {
-  skytemple: t('label', '{空|そら}の {神殿|しんでん}'),
-  ice: t('label', '{氷|こおり}の {城塞|じょうさい}'),
-  darkforest: t('label', '{闇|やみ}の {森|もり}'),
-  castle: t('label', '{魔王|まおう}の {城|しろ}'),
-} as const
+export const MAP_UPCOMING: Readonly<Record<string, TextEntry>> = {}
 
 /** ステータスの画面（M10 の C7） */
 export const STATUS = {
@@ -387,7 +398,11 @@ export const SETTINGS = {
   sound: t('label', '{効果音|こうかおん}'),
   soundOn: t('half', 'あり'),
   soundOff: t('half', 'なし'),
-  /** 撤退（戦闘中も。M3 の D32） */
+  returnToMap: t('wide', '{地図|ちず}に {戻|もど}る'),
+  resumeNote: t('label', '{続|つづ}きから {遊|あそ}べるよ'),
+  quitStage: t('wide', 'ステージを やめる'),
+  discardNote: t('label', 'この ステージの {続|つづ}きは {消|き}えるよ'),
+  /** 修行からの撤退 */
   exitArea: t('wide', 'エリアを {出|で}る'),
   exitAreaSub: t('label', '{地図|ちず}に {戻|もど}る'),
   /** 地図などから開いたとき */
@@ -395,13 +410,14 @@ export const SETTINGS = {
   /** タイトルへ（地図の上の帯から、メニューの窓へ移した。UI レビュー 2026-12-12） */
   toTitle: t('wide', 'タイトルに {戻|もど}る'),
   toTitleSub: t('label', '{始|はじ}めの {画面|がめん}へ'),
-  exitTitle: t('label', 'エリアを {出|で}る？'),
+  exitTitle: t('label', 'ステージを やめる？'),
   exitConfirm: t(
     'note',
-    '{出|で}ると この ステージは {初|はじ}めから。レベルと {経験値|けいけんち}は {減|へ}らないよ',
+    'やめると この ステージは {初|はじ}めから。レベルと {経験値|けいけんち}は {減|へ}らないよ',
   ),
   exitStay: t('wide', '{冒険|ぼうけん}を {続|つづ}ける'),
   exitLeave: t('half', '{出|で}る'),
+  quit: t('half', 'やめる'),
   /** 撤退の確かめに、保存できているときだけ足す（M4 の D11） */
   exitResume: t('note', 'やめる ときは {出|で}なくて いいよ。{次|つぎ}も ここから {遊|あそ}べるよ'),
   /** 保存できているときだけ（M4 の D11） */
@@ -447,6 +463,12 @@ export const STORAGE = {
 /** アプリ（PWA）の知らせ（M18 の D9）。「版」「更新」は子どもに通じにくいので使わない */
 export const PWA = {
   /** 新しい版が届いた（冒険の途中と、保存できていないときは出さない。pwaView.shouldOfferUpdate） */
+  check: t('wide', '{更新|こうしん}を {確認|かくにん}する'),
+  checking: t('note', '{新|あたら}しい {版|はん}を {探|さが}しているよ'),
+  preparing: t('note', '{更新|こうしん}の {準備|じゅんび}を しているよ'),
+  current: t('note', '{今|いま}の ゲームは {最新|さいしん}だよ'),
+  failed: t('note', '{確認|かくにん}できなかったよ。{通信|つうしん}を {確|たし}かめてね'),
+  openUpdate: t('wide', '{更新|こうしん}の {案内|あんない}を {見|み}る'),
   updateTitle: t('bubble', 'ゲームが {新|あたら}しく なったよ'),
   updateNow: t('wide', '{新|あたら}しく する'),
   updateLater: t('wide', '{後|あと}で'),
@@ -500,6 +522,7 @@ export const WHISTLE = {
   /** 吹く前の確かめの窓（誤タップを防ぐ一手間。いその指摘 2026-12-12） */
   confirmTitle: t('wide', '{呼|よ}び{笛|ぶえ}を {吹|ふ}く？'),
   confirmCost: t('label', '{星|ほし}の かけらを <n>{個|こ} {使|つか}うよ'),
+  confirmLevel: t('label', 'どの {子|こ}も Lv<n> {以上|いじょう}で {来|く}るよ'),
   confirmWho: t('label', '{来|く}るかも しれない {仲間|なかま}'),
   confirmGo: t('half', '{吹|ふ}く！'),
   confirmCancel: t('half', 'やめる'),

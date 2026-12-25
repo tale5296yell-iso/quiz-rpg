@@ -19,7 +19,8 @@ import { migrateV11toV12 } from './migrateV11.ts'
 // v9 → v10 は戦闘中の敵HPと、全滅直後に未付与の経験値を移す
 // v10 → v11 は進行中のステージと修行だけ旧スキルで続ける
 // v11 → v12 は92面版へ進行・記録・既読印を移し、進行中の敵の並びを保持する
-export const CURRENT_SCHEMA_VERSION = 12
+// v12 → v13 は進行中の戦闘にぬしの技の残数を加える
+export const CURRENT_SCHEMA_VERSION = 13
 
 export type Migration = (raw: unknown) => unknown
 
@@ -229,6 +230,19 @@ function migrateV10toV11(raw: unknown): unknown {
   return { ...raw, schemaVersion: 11, run: { ...run, legacySkills: true } }
 }
 
+// v12 → v13。道中・戦闘外では版だけを更新する。旧版に新しい効果を混ぜて持ち込ませない。
+function migrateV12toV13(raw: unknown): unknown {
+  if (!isObject(raw)) return raw
+  const run = raw.run
+  const next = { ...raw, schemaVersion: 13 }
+  if (!isObject(run) || !isObject(run.battle)) return next
+  const battle = run.battle
+  return {
+    ...next,
+    run: { ...run, battle: { ...battle, tailwind: null, iceHeart: null, shadowHide: null } },
+  }
+}
+
 export const MIGRATIONS: MigrationTable = {
   1: migrateV1toV2,
   2: migrateV2toV3,
@@ -241,6 +255,7 @@ export const MIGRATIONS: MigrationTable = {
   9: migrateV9toV10,
   10: migrateV10toV11,
   11: migrateV11toV12,
+  12: migrateV12toV13,
 }
 
 export type MigrateFailure = 'notObject' | 'noVersion' | 'newerVersion' | 'noMigration' | 'invalid'
@@ -254,7 +269,7 @@ export type MigrateOptions = {
   readonly migrations?: MigrationTable
 }
 
-function versionOf(raw: unknown): number | null {
+export function versionOf(raw: unknown): number | null {
   if (typeof raw !== 'object' || raw === null || !('schemaVersion' in raw)) return null
   const version = raw.schemaVersion
   return typeof version === 'number' && Number.isInteger(version) && version >= 1 ? version : null
@@ -269,6 +284,11 @@ export function migrateSave(raw: unknown, options: MigrateOptions = {}): Migrate
   const start = versionOf(raw)
   if (start === null) return { ok: false, reason: 'noVersion' }
   if (start > current) return { ok: false, reason: 'newerVersion' }
+  if (start < 13 && isObject(raw) && isObject(raw.run) && isObject(raw.run.battle)) {
+    const battle = raw.run.battle
+    if ('tailwind' in battle || 'iceHeart' in battle || 'shadowHide' in battle)
+      return { ok: false, reason: 'invalid' }
+  }
   let value: unknown = raw
   for (let from = start; from < current; from++) {
     const migrate = migrations[from]

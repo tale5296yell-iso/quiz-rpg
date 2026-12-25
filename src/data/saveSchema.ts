@@ -282,6 +282,9 @@ export const CurrentQuestionSchema = z.strictObject({
 })
 export type CurrentQuestion = z.infer<typeof CurrentQuestionSchema>
 
+const timedEffect = (max: number) =>
+  z.strictObject({ by: nonEmpty, left: z.int().min(1).max(max) }).nullable()
+
 export const BattleStateSchema = z.strictObject({
   monsterId: nonEmpty,
   isBoss: z.boolean(),
@@ -315,6 +318,10 @@ export const BattleStateSchema = z.strictObject({
     .nullable(),
   /** かばう・波の壁の発動元と残り回数（波の壁は肩代わりせずに軽減） */
   cover: z.strictObject({ by: nonEmpty, left: z.int().min(1) }).nullable(),
+  /** 追い風の残り問題数、氷の心の誤答を防げる回数、闇隠れで飛ばせる敵の番 */
+  tailwind: timedEffect(5),
+  iceHeart: timedEffect(2),
+  shadowHide: timedEffect(2),
   /** このターンに スキルを使った仲間と潮の合図の印（1匹1ターン1回。答えると空。docs/monster-roster.md 3章） */
   skillUsers: z.array(nonEmpty),
   /** まもりのたて が立っている（次の敵の攻撃を1回 0 に。M15 の D2） */
@@ -443,7 +450,7 @@ export const QuestionStatSchema = z
 export const SaveSchema = z.strictObject({
   /** crypto.randomUUID()（作るのは画面の側。ロジックは引数で受け取る） */
   id: nonEmpty,
-  schemaVersion: z.literal(12),
+  schemaVersion: z.literal(13),
   updatedAt: count,
   profile: z.strictObject({
     name: nonEmpty,

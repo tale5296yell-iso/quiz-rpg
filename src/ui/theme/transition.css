@@ -83,9 +83,9 @@
   animation-timing-function: ease-out;
 }
 
-/* ---------- タイトル → 地図：光に包まれ、空から地図へ降りる ---------- */
+/* ---------- タイトル → 地図：空から地図へ降りる。切り替えの幕で画面全体を白く光らせない ---------- */
 .scr[data-tx^="depart"] .tx-veil {
-  background: #fff3d2;
+  background: linear-gradient(#30536c, #132c40);
 }
 .scr[data-tx="depart-cover"] > .q-screen {
   transform-origin: 50% 40%;

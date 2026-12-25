@@ -1,6 +1,129 @@
-/* ぬしのクリアの画面（M20。BossClearScreen.tsx）。大きさは、いそが見本の写真で決めた（2026-12-12）。
-   出る動きは、要素ごとの --at（秒）。途中で押したら .bc-skip で全部出す */
-.bc {
+/* エリアクリアも通常面と同じお祝いの画面。ぬし戦では光の筋と大きな見出しを添える。 */
+.bc-area,
+.bc-clear {
+  display: block;
+}
+.bc-area {
+  font-size: clamp(18px, 5.3vw, 23px);
+  letter-spacing: 0.08em;
+  color: #fff5d6;
+}
+.bc-clear {
+  font-size: clamp(35px, 10.6vw, 47px);
+  line-height: 1.24;
+  color: #ffeda4;
+  text-shadow:
+    0 3px 0 #704013,
+    0 3px 9px #28190b,
+    0 0 20px #ffbf3899;
+}
+.bc-records {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 2px 12px;
+  margin: 6px auto;
+  font-size: 14px;
+}
+.bc-records b {
+  color: #ffda81;
+}
+.celebration .msg-next-label {
+  color: inherit;
+  text-shadow: inherit;
+  font-size: inherit;
+}
+.bc.celebration .victory-ribbon {
+  max-width: calc(100% - 40px);
+  text-wrap: balance;
+}
+.bc.celebration .stage-crowns {
+  margin-top: 4px;
+}
+.bc.celebration .clr-gain-pair > .clr-gain {
+  grid-template-columns: 18px auto;
+  gap: 3px;
+}
+.bc.celebration .clr-gain-pair .clr-mark {
+  width: 18px;
+}
+@media (max-width: 360px) {
+  .bc.celebration .clr-gain-pair {
+    gap: 3px;
+  }
+  .bc.celebration .clr-gain-pair .clr-gain-body b {
+    font-size: 12px;
+  }
+}
+.over-screen:has(.bc.celebration) .over-ray {
+  top: 19%;
+  opacity: 0.7;
+}
+.bc-bar {
+  width: 76%;
+  margin: 4px auto;
+  height: 7px;
+  border: 1px solid #aa8e50;
+  border-radius: 8px;
+  background: #081820;
+  overflow: hidden;
+}
+.bc-bar i {
+  display: block;
+  width: calc(var(--to) * 100%);
+  height: 100%;
+  background: linear-gradient(#fff0b0, #e8b840);
+}
+@keyframes bc-bar {
+  from {
+    width: calc(var(--from) * 100%);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bc-reveal .bc-clear {
+    animation: q-rise 0.35s ease-out both;
+  }
+  .bc-reveal .stage-crowns svg {
+    animation: q-fade 0.3s 0.25s both;
+  }
+  .bc-reveal .stage-crowns svg:nth-child(2) {
+    animation-delay: 0.4s;
+  }
+  .bc-reveal .stage-crowns svg:last-child {
+    animation-delay: 0.55s;
+  }
+  .bc-reveal .victory-ribbon {
+    animation: q-fade 0.3s 0.6s both;
+  }
+  .bc-reveal .clr-next {
+    animation: q-fade 0.25s 0.7s both;
+  }
+  .bc-reveal .celebration-panel {
+    animation: q-rise 0.35s 0.65s both;
+  }
+  .bc-reveal .bc-bar i {
+    animation: bc-bar 0.6s 0.85s ease-out backwards;
+  }
+}
+@media (max-height: 706px) {
+  .bc-area {
+    font-size: 16px;
+  }
+  .bc-clear {
+    font-size: 31px;
+  }
+  .bc-bar {
+    margin: 2px auto;
+  }
+  .bc.celebration .clr-next {
+    min-height: 56px;
+    padding-block: 4px;
+  }
+}
+
+/* 続けて見せる新しいスキル */
+.bc.bc-spell {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -12,259 +135,12 @@
   font-weight: 700;
   word-break: keep-all;
 }
-.bc-spell {
-  padding-bottom: 36px;
-}
-.bc .win {
-  width: 100%;
-  box-sizing: border-box;
-  animation: none;
-}
-.bc .clr-card {
-  gap: 8px;
-}
-.bc .clr-card.clr-card-next {
-  padding: 12px 12px 44px;
-}
-.bc .clr-card-next .clr-next {
-  padding: 0 16px 4px;
-}
-
-/* 見出し：エリアの名前は小さく、「クリア！」をゲームでいちばん大きく */
-.bc-title {
-  display: grid;
-  justify-items: center;
-  margin: 0;
-}
-.bc-area {
-  font-size: 21px;
-  line-height: 1.9;
-  color: #fff3c0;
-  animation: q-fade 0.3s both;
-}
-.bc-clear {
-  margin-top: -6px;
-  font-size: 54px;
-  line-height: 1.25;
-  letter-spacing: 0.06em;
-  color: #fff3b0;
-  -webkit-text-stroke: 3px #5a3a00;
-  paint-order: stroke fill;
-  text-shadow:
-    0 0 24px #ffc23a,
-    0 5px 0 #5a3a00;
-  animation: q-pop-in 0.6s 0.3s cubic-bezier(0.3, 1.6, 0.5, 1) both;
-}
-.bc-badges {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 6px;
-  margin: 0;
-  animation: q-fade 0.3s 0.8s both;
-}
-.bc-tag {
-  padding: 1px 12px;
-  border: 2px solid #fff;
-  border-radius: 999px;
-  background: linear-gradient(180deg, #fff3b8, #f0c850);
-  color: #4a2c00;
-  font-size: 14px;
-  font-style: normal;
-  line-height: 1.9;
-  white-space: nowrap;
-  text-shadow: none;
-}
 .bc-head {
   margin: 0;
   font-size: 23px;
   line-height: 1.8;
   color: #fff3c0;
   text-shadow: 0 2px 4px rgb(0 0 0 / 0.7);
-}
-
-/* 2回目から：小さい額と見出しを横に */
-.bc-top {
-  display: grid;
-  grid-template-columns: 104px auto;
-  justify-content: center;
-  align-items: center;
-  gap: 16px;
-}
-.bc-top-text {
-  display: grid;
-  justify-items: center;
-  gap: 4px;
-}
-.bc-top .bc-area {
-  font-size: 18px;
-}
-.bc-top .bc-clear {
-  font-size: 40px;
-  animation-delay: 0s;
-}
-.bc-top .bc-badges {
-  animation-delay: 0s;
-}
-.bc-top .bc-tag {
-  padding: 0 12px;
-  font-size: 13px;
-}
-.bc-face,
-.bc-member-face {
-  display: block;
-  box-sizing: border-box;
-  overflow: hidden;
-  border-radius: 50%;
-}
-.bc-face {
-  width: 104px;
-  height: 104px;
-  border: 3px solid #f0c860;
-  background: #4a2f1c;
-  box-shadow:
-    0 0 0 3px #3a2408,
-    0 0 18px rgb(255 214 110 / 0.55);
-}
-
-/* もらった もの */
-.bc-team,
-.bc-row {
-  border-radius: 10px;
-  background: rgb(8 22 30 / 0.75);
-}
-.bc-team {
-  padding: 6px 6px 8px;
-}
-.bc-exp {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-  margin: 0;
-  font-size: 20px;
-  line-height: 1.9;
-  color: #fff3c0;
-}
-.bc-exp svg {
-  width: 24px;
-  height: 24px;
-}
-.bc-members {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 106px);
-  justify-content: center;
-  gap: 5px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.bc-member {
-  display: grid;
-  justify-items: center;
-  align-content: start;
-  padding: 8px 3px 5px;
-  border-radius: 9px;
-}
-.bc-member-up {
-  background: rgb(158 240 160 / 0.16);
-  box-shadow: inset 0 0 0 1.5px rgb(200 255 208 / 0.7);
-}
-.bc-member-face {
-  width: 58px;
-  height: 58px;
-  border: 2.5px solid #e2b64a;
-  background: #16303c;
-}
-.bc-lv {
-  position: relative;
-  margin-top: -11px;
-  padding: 0 8px;
-  border: 1.5px solid #6a8a96;
-  border-radius: 999px;
-  background: #10222c;
-  font-size: 13px;
-  line-height: 18px;
-}
-.bc-member-up .bc-lv {
-  border-color: #c8ffd0;
-  background: #2f8a4a;
-}
-.bc-name {
-  font-size: 13px;
-  line-height: 1.7;
-  white-space: nowrap;
-}
-.bc-bar {
-  width: 88%;
-  height: 9px;
-  overflow: hidden;
-  border: 1px solid #7a6230;
-  border-radius: 9px;
-  background: #081018;
-}
-.bc-bar i {
-  display: block;
-  width: calc(var(--to) * 100%);
-  height: 100%;
-  background: linear-gradient(180deg, #fff0b0, #e8b840);
-  animation: bc-bar 0.6s 0.2s ease-out backwards;
-}
-@keyframes bc-bar {
-  from {
-    width: calc(var(--from) * 100%);
-  }
-}
-.bc-grow {
-  margin-top: 3px;
-  font-size: 12.5px;
-  word-spacing: -0.35em;
-  line-height: 1.7;
-  text-align: center;
-  white-space: nowrap;
-}
-.bc-grow-up {
-  color: #c8ffd0;
-  animation: q-fade 0.3s 0.8s both;
-}
-.bc-evolved {
-  margin: 6px 0 0;
-  font-size: 14px;
-  line-height: 1.8;
-  text-align: center;
-  color: #ffe08a;
-  animation: q-fade 0.3s 0.9s both;
-}
-.bc-row {
-  display: grid;
-  grid-template-columns: 26px 1fr auto;
-  align-items: center;
-  gap: 8px;
-  min-height: 40px;
-  padding: 1px 10px;
-  font-size: 14px;
-  line-height: 2;
-  animation: q-row-in 0.3s var(--at, 0s) ease-out both;
-}
-.bc-row-icon .crown {
-  width: 26px;
-  height: 26px;
-}
-.bc-row-icon svg {
-  display: block;
-  width: 26px;
-  height: 26px;
-}
-.bc-row-value {
-  font-size: 21px;
-  line-height: 1.7;
-  color: #fff3c0;
-}
-.bc-tag.bc-tag-small {
-  padding: 0 10px;
-  border-width: 0;
-  font-size: 13px;
 }
 
 /* 新しい スキル */
@@ -336,61 +212,20 @@
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
-.bc .msg-next-label {
+.bc-spell .msg-next-label {
   font-size: 17px;
   animation: q-fade 0.2s var(--ready, 0s) both;
 }
 
-/* 途中で押したら、出る動きを止めて全部出す */
-.bc-skip :is(.bc-row, .bc-bar i, .bc-grow-up, .bc-evolved, .bc-clear, .bc-area, .bc-badges) {
-  animation: none;
-}
 @media (prefers-reduced-motion: reduce) {
-  .bc :is(.bc-row, .bc-bar i, .bc-grow-up, .bc-evolved, .bc-clear, .bc-area, .bc-badges),
   .bc :is(.bc-spell-icon, .bc-spell-name, .bc-spell-note, .bc-spell-when) {
     animation: none;
   }
 }
-
-/* 低い画面（ブラウザの帯が太いスマホ）：すき間と字を少し詰める */
 @media (max-height: 620px) {
-  .bc {
+  .bc.bc-spell {
     gap: 8px;
     min-height: calc(var(--app-h, 100dvh) - 24px);
     margin: -8px 0;
-  }
-  .bc-clear {
-    font-size: 46px;
-  }
-  .bc-top {
-    grid-template-columns: 84px auto;
-  }
-  .bc-face {
-    width: 84px;
-    height: 84px;
-  }
-  .bc-top .bc-clear {
-    font-size: 34px;
-  }
-  .bc-top .bc-area {
-    font-size: 16px;
-    line-height: 1.7;
-  }
-  .bc .clr-card {
-    gap: 5px;
-  }
-  .bc .clr-card.clr-card-next {
-    padding: 8px 12px 38px;
-  }
-  .bc-member {
-    padding-top: 5px;
-  }
-  .bc-member-face {
-    width: 50px;
-    height: 50px;
-  }
-  .bc-row {
-    min-height: 34px;
-    line-height: 1.8;
   }
 }

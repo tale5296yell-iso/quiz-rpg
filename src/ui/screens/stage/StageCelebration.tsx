@@ -1,4 +1,4 @@
-import { type ReactNode, useLayoutEffect, useRef, useState } from 'react'
+import { type CSSProperties, type ReactNode, useLayoutEffect, useRef, useState } from 'react'
 import { toPlainText } from '../../../data/furigana.ts'
 import type { ArtCatalog } from '../../../data/schema.ts'
 import type { DisplayMode } from '../../../game/types.ts'
@@ -20,18 +20,23 @@ import './celebration.css'
 
 type Props = {
   view: OutcomeView
-  index: number
   missions: readonly MissionView[] | null
   catalog: ArtCatalog
   mode: DisplayMode
-  hint: boolean
   tip: string | null
   gains: ReactNode
   extras: ReactNode
   guard: PlayProps['guard']
-  next: () => void
-  exit: () => void
-}
+} & (
+  | { index: number; hint: boolean; next: () => void; exit: () => void }
+  | {
+      index: null
+      next: () => void
+      nextLabel: ReactNode
+      from: (id: string) => number
+      reveal: boolean
+    }
+)
 
 function Medal({ done }: { done: boolean }) {
   return (
@@ -84,6 +89,7 @@ function Report({
   return (
     <dialog
       ref={ref}
+      data-own-tap=""
       aria-label={toPlainText(say(STAGE.report))}
       className="stage-report"
       onCancel={close}
@@ -123,47 +129,52 @@ function Report({
   )
 }
 
-export function StageCelebration({
-  view,
-  index,
-  mode,
-  missions,
-  catalog,
-  hint,
-  tip,
-  gains,
-  extras,
-  guard,
-  next,
-  exit,
-}: Props) {
+/** 通常面とぬし戦で、王冠・仲間・報酬・記録の見せ方をそろえる。 */
+export function StageCelebration(props: Props) {
+  const { view, index, mode, missions, catalog, tip, gains, extras, guard, next } = props
+  const boss = index === null
   const [open, setOpen] = useState(false)
   const show = guard(() => setOpen(true))
-  const stage = view.area.stages[index]
+  const stage = boss ? undefined : view.area.stages[index]
   const badges = clearBadges(view)
   const title = say(STAGE.report)
   return (
     <OverScreen
       area={view.area}
-      isBoss={false}
+      isBoss={boss}
       stageIndex={index}
       catalog={catalog}
       stageField={stage?.fields?.at(-1)}
+      ray={boss}
+      onTap={boss && !open ? next : undefined}
     >
-      <div className="celebration">
+      <div className={boss ? `celebration bc ${props.reveal ? 'bc-reveal' : ''}` : 'celebration'}>
         <header>
-          <p>
-            <Ruby text={view.area.name} mode={mode} />
-            {stage?.name && (
-              <>
-                {' '}
-                ・ <Ruby text={stage.name} mode={mode} />
-              </>
-            )}
-          </p>
-          <h1>
-            <Ruby text={say(STAGE.cleared, { n: index + 1 })} mode={mode} />
-          </h1>
+          {boss ? (
+            <h1 aria-label={toPlainText(say(OUTCOME.areaCleared, { area: view.area.name }))}>
+              <span className="bc-area">
+                <Ruby text={view.area.name} mode={mode} />
+              </span>
+              <span className="bc-clear">
+                <Ruby text={say(OUTCOME.clearWord)} mode={mode} />
+              </span>
+            </h1>
+          ) : (
+            <>
+              <p>
+                <Ruby text={view.area.name} mode={mode} />
+                {stage?.name && (
+                  <>
+                    {' '}
+                    ・ <Ruby text={stage.name} mode={mode} />
+                  </>
+                )}
+              </p>
+              <h1>
+                <Ruby text={say(STAGE.cleared, { n: index + 1 })} mode={mode} />
+              </h1>
+            </>
+          )}
           {missions && (
             <button
               type="button"
@@ -225,6 +236,16 @@ export function StageCelebration({
                       }
                     />
                   </small>
+                  {boss && m.progress !== null && (
+                    <span
+                      className="bc-bar"
+                      role="img"
+                      aria-label={`${Math.round(m.progress * 100)}%`}
+                      style={{ '--from': props.from(m.id), '--to': m.progress } as CSSProperties}
+                    >
+                      <i />
+                    </span>
+                  )}
                   {up?.evolved && (
                     <small>
                       <Ruby text={say(OUTCOME.evolvedShort)} mode={mode} />
@@ -240,22 +261,28 @@ export function StageCelebration({
             <Ruby text={title} mode={mode} />
           </button>
         </section>
-        <div className="stc-btns">
-          <CmdButton variant="primary" wide go onClick={guard(next)}>
-            <Ruby text={say(STAGE.nextStage)} mode={mode} />
+        {boss ? (
+          <CmdButton className="clr-next" variant="primary" wide go onClick={next}>
+            <span className="msg-next-label">{props.nextLabel}</span>
           </CmdButton>
-          <button type="button" className="stc-to-list" onClick={guard(exit)}>
-            {hint && <WhistleIcon />}
-            <span>
-              <Ruby text={say(STAGE.toList)} mode={mode} />
-              {hint && (
-                <small>
-                  <Ruby text={say(STAGE.whistleReady)} mode={mode} />
-                </small>
-              )}
-            </span>
-          </button>
-        </div>
+        ) : (
+          <div className="stc-btns">
+            <CmdButton variant="primary" wide go onClick={guard(next)}>
+              <Ruby text={say(STAGE.nextStage)} mode={mode} />
+            </CmdButton>
+            <button type="button" className="stc-to-list" onClick={guard(props.exit)}>
+              {props.hint && <WhistleIcon />}
+              <span>
+                <Ruby text={say(STAGE.toList)} mode={mode} />
+                {props.hint && (
+                  <small>
+                    <Ruby text={say(STAGE.whistleReady)} mode={mode} />
+                  </small>
+                )}
+              </span>
+            </button>
+          </div>
+        )}
       </div>
       {open && (
         <Report

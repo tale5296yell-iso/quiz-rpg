@@ -273,6 +273,7 @@
   animation: none;
 }
 .stage-report .stage-report-close {
+  width: 100%;
   margin-top: 15px;
 }
 @media (max-height: 706px) {

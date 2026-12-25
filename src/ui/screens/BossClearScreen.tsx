@@ -2,17 +2,13 @@
 // 流れは view/bossClearView.ts、経緯は docs/plans/M20-boss-clear-redesign.md。
 // 枚の進みは、この画面の中の表示の状態だけ（保存も run も変えない）。［次へ］の行動（next）は最後の枚でだけ送る。
 
-import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from 'react'
-import { toPlainText } from '../../data/furigana.ts'
+import { type CSSProperties, useEffect, useRef, useState } from 'react'
 import type { RecordField } from '../../data/saveSchema.ts'
-import { BATTLE } from '../../text/battle.ts'
 import { say } from '../../text/entry.ts'
 import { SPELL_TEXT } from '../../text/names.ts'
-import { COMMON, OUTCOME, STAGE, TRAINING, WHISTLE } from '../../text/screens.ts'
-import { AttackGrowth } from '../components/AttackGrowth.tsx'
+import { COMMON, OUTCOME } from '../../text/screens.ts'
 import { Icon } from '../components/Icon.tsx'
-import { MonsterFace } from '../components/MonsterFace.tsx'
-import { clearBadges, EvolvedLines, RewardCard } from '../components/Reward.tsx'
+import { growthRows } from '../components/Reward.tsx'
 import { Ruby } from '../components/Ruby.tsx'
 import { SPELL_ICON } from '../components/SpellCard.tsx'
 import { INPUT_GUARD_MS } from '../effects/playback.ts'
@@ -30,14 +26,12 @@ import { type OutcomeView, stageExpText } from '../view/outcomeView.ts'
 import { missionsAfterClear } from '../view/stageView.ts'
 import { OverScreen } from './OverScreen.tsx'
 import { type PlayProps, sendGame } from './shared.ts'
-import { Crown, missionText } from './stage/Missions.tsx'
+import { StageCelebration } from './stage/StageCelebration.tsx'
 
 type Props = PlayProps & { readonly view: OutcomeView }
 
-/** 「レベルアップ！」の札が出るころ（clear.css） */
+/** 仲間の成長を表示するころ */
 const LEVEL_UP_AT_MS = 800
-/** 出る時刻（秒） */
-const at = (seconds: number) => ({ '--at': `${seconds}s` }) as CSSProperties
 
 export function BossClearScreen(props: Props) {
   const { save, ctx, dispatch, guard, view } = props
@@ -50,9 +44,10 @@ export function BossClearScreen(props: Props) {
   const page = pages[index] ?? 'again'
   const last = index >= pages.length - 1
 
-  const crowns = (missionsAfterClear(save, ctx) ?? []).filter((m) => m.isNew)
+  const missions = missionsAfterClear(save, ctx)
+  const newCrown = missions?.some((m) => m.isNew) ?? false
   const records = clearRecords(view)
-  const extras = view.levelUps.length > 0 || records.length > 0 || crowns.length > 0
+  const extras = view.levelUps.length > 0 || records.length > 0 || newCrown
   const timing = clearTiming(page, extras, reduced)
 
   // 枚が変わった直後の連打を捨てる（App の guard は、場面が変わったときしか止めない）
@@ -89,76 +84,51 @@ export function BossClearScreen(props: Props) {
   )
 
   const nextLabel = <Ruby text={say(last ? OUTCOME.toMap : COMMON.next)} mode={mode} />
-  const badges = clearBadges(view)
-  const title = (
-    <h1
-      className="bc-title"
-      aria-label={toPlainText(say(OUTCOME.areaCleared, { area: view.area.name }))}
-    >
-      <span className="bc-area">
-        <Ruby text={view.area.name} mode={mode} />
-      </span>
-      <span className="bc-clear">
-        <Ruby text={say(OUTCOME.clearWord)} mode={mode} />
-      </span>
-    </h1>
-  )
-  const badgeRow =
-    badges.length === 0 ? null : (
-      <p className="bc-badges">
-        {badges.map((text) => (
-          <span key={text} className="bc-tag">
-            <Ruby text={text} mode={mode} />
-          </span>
-        ))}
-      </p>
+  if (page !== 'spell') {
+    const { gains } = growthRows(view, mode, {
+      exp: view.exp,
+      expText: stageExpText(save, view.exp),
+      shards: view.stageShards,
+      feathers: view.feathers,
+      stage: true,
+      spells: false,
+      cooldown: (spell) => ctx.balance.spells[spell].cooldown,
+      catalog: ctx.content.art,
+    })
+    return (
+      <StageCelebration
+        view={view}
+        index={null}
+        missions={missions}
+        catalog={ctx.content.art}
+        mode={mode}
+        guard={guard}
+        tip={null}
+        gains={gains}
+        extras={
+          records.length > 0 && (
+            <div className="bc-records">
+              <b>
+                <Ruby text={say(OUTCOME.newRecord)} mode={mode} />
+              </b>
+              {records.map((field) => (
+                <span key={field}>
+                  <Ruby text={recordText(field, view)} mode={mode} />
+                </span>
+              ))}
+            </div>
+          )
+        }
+        from={(id) => progressBefore(save, id, view, ctx)}
+        reveal={!skipped && timing.revealMs > 0}
+        next={onNext}
+        nextLabel={nextLabel}
+      />
     )
-  const gains = (
-    <RewardCard next={{ label: nextLabel, onNext }}>
-      <Team {...props} />
-      {view.stageShards > 0 ? (
-        <Row icon={<Icon name="shard" />} delay={0.9} value={`+${view.stageShards}`}>
-          <Ruby text={say(WHISTLE.shardsLabel)} mode={mode} />
-        </Row>
-      ) : null}
-      {view.feathers > 0 ? (
-        <Row icon={<Icon name="feather" />} delay={0.95} value={`+${view.feathers}`}>
-          <Ruby text={say(TRAINING.feathersLabel)} mode={mode} />
-        </Row>
-      ) : null}
-      {records.map((field) => (
-        <Row
-          key={field}
-          icon={<Icon name={field === 'bestCombo' ? 'combo' : 'flag'} />}
-          delay={1}
-          tag={<Ruby text={say(OUTCOME.newRecord)} mode={mode} />}
-        >
-          <Ruby text={recordText(field, view)} mode={mode} />
-        </Row>
-      ))}
-      {crowns.map((m, i) => (
-        <Row
-          key={missionText(m.mission)}
-          icon={<Crown done />}
-          delay={1.1 + i * 0.1}
-          tag={<Ruby text={say(STAGE.missionNew)} mode={mode} />}
-        >
-          <Ruby text={missionText(m.mission)} mode={mode} />
-        </Row>
-      ))}
-    </RewardCard>
-  )
-
-  const body: Readonly<Record<typeof page, () => ReactNode>> = {
-    gains: () => (
-      <>
-        {title}
-        {badgeRow}
-        {gains}
-      </>
-    ),
-    spell: () => (
-      <>
+  }
+  return (
+    <OverScreen area={view.area} isBoss catalog={ctx.content.art} ray onTap={onNext}>
+      <div className="bc bc-spell" style={{ '--ready': `${timing.guardMs}ms` } as CSSProperties}>
         <h1 className="bc-head">
           <Ruby text={spells.title} mode={mode} />
         </h1>
@@ -178,46 +148,14 @@ export function BossClearScreen(props: Props) {
             </p>
           </div>
         ))}
-      </>
-    ),
-    again: () => (
-      <>
-        <div className="bc-top">
-          <span className="bc-face">
-            <MonsterFace
-              art={view.monster.art}
-              catalog={ctx.content.art}
-              label={toPlainText(view.monster.name)}
-            />
+        <button type="button" className="bc-next clr-next" onClick={onNext}>
+          <span className="msg-next-label">
+            {nextLabel}
+            <i className="msg-next-arrow" aria-hidden="true">
+              ▼
+            </i>
           </span>
-          <div className="bc-top-text">
-            {title}
-            {badgeRow}
-          </div>
-        </div>
-        {gains}
-      </>
-    ),
-  }
-  const inCard = page === 'gains' || page === 'again'
-  return (
-    <OverScreen area={view.area} isBoss catalog={ctx.content.art} ray onTap={onNext}>
-      <div
-        key={page}
-        className={`bc bc-${page} ${skipped ? 'bc-skip' : ''}`}
-        style={{ '--ready': `${timing.guardMs}ms` } as CSSProperties}
-      >
-        {body[page]()}
-        {inCard ? null : (
-          <button type="button" className="bc-next clr-next" onClick={onNext}>
-            <span className="msg-next-label">
-              {nextLabel}
-              <i className="msg-next-arrow" aria-hidden="true">
-                ▼
-              </i>
-            </span>
-          </button>
-        )}
+        </button>
       </div>
     </OverScreen>
   )
@@ -228,99 +166,4 @@ function recordText(field: RecordField, view: OutcomeView): string {
   return field === 'bestCombo'
     ? say(OUTCOME.recordCombo, { n: view.cleared?.combo ?? 0 })
     : say(OUTCOME.recordFewest, { n: view.cleared?.questions ?? 0 })
-}
-
-/** もらった物の1行：印・名前・右に数か札 */
-function Row({
-  icon,
-  delay,
-  value,
-  tag,
-  children,
-}: {
-  readonly icon: ReactNode
-  readonly delay: number
-  readonly value?: string
-  readonly tag?: ReactNode
-  readonly children: ReactNode
-}) {
-  return (
-    <div className="bc-row" style={at(delay)}>
-      <span className="bc-row-icon" aria-hidden="true">
-        {icon}
-      </span>
-      <span className="bc-row-text">{children}</span>
-      {value === undefined ? null : <b className="bc-row-value">{value}</b>}
-      {tag === undefined ? null : <em className="bc-tag bc-tag-small">{tag}</em>}
-    </div>
-  )
-}
-
-/** 経験値と、育った仲間（1つのまとまり。上がった子だけ緑の枠で目立たせる） */
-function Team({ save, ctx, view }: Props) {
-  const mode = save.profile.display
-  const evolved = view.levelUps.filter((u) => u.evolved)
-  return (
-    <section className="bc-team">
-      {view.exp > 0 ? (
-        <h2 className="bc-exp">
-          <Icon name="star" />
-          <Ruby text={stageExpText(save, view.exp)} mode={mode} />
-        </h2>
-      ) : null}
-      <ul className="bc-members">
-        {view.members.map((m) => {
-          const up = view.levelUps.find((u) => u.id === m.id)
-          return (
-            <li key={m.id} className={up === undefined ? 'bc-member' : 'bc-member bc-member-up'}>
-              <span className="bc-member-face">
-                <MonsterFace
-                  art={m.monster.art}
-                  catalog={ctx.content.art}
-                  label={toPlainText(m.monster.name)}
-                />
-              </span>
-              <b className="bc-lv">{say(BATTLE.level, { n: m.level })}</b>
-              <span className="bc-name">
-                <Ruby text={m.monster.name} mode={mode} />
-              </span>
-              {m.progress === null ? (
-                <small className="bc-grow">
-                  <Ruby text={say(OUTCOME.maxLevelShort)} mode={mode} />
-                </small>
-              ) : (
-                <span
-                  className="bc-bar"
-                  role="img"
-                  aria-label={`${Math.round(m.progress * 100)}%`}
-                  style={
-                    {
-                      '--from': progressBefore(save, m.id, view, ctx),
-                      '--to': m.progress,
-                    } as CSSProperties
-                  }
-                >
-                  <i />
-                </span>
-              )}
-              {up === undefined ? null : (
-                <small className="bc-grow bc-grow-up">
-                  <Ruby text={say(OUTCOME.bossLevelUp)} mode={mode} />
-                  <br />
-                  <Ruby text={say(OUTCOME.growth, { hp: up.maxHpGain })} mode={mode} />
-                  <AttackGrowth attack={up.attack} mode={mode} compact />
-                </small>
-              )}
-            </li>
-          )
-        })}
-      </ul>
-      {evolved.map((u) => (
-        <p key={u.id} className="bc-evolved">
-          <Ruby text={u.name} mode={mode} />
-          <EvolvedLines monster={u.monster} tier={u.tier} mode={mode} artName={u.artName} />
-        </p>
-      ))}
-    </section>
-  )
 }

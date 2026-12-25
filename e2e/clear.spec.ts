@@ -207,6 +207,16 @@ test('森のクリア（本番のビルド） 375×667', async ({ page }) => {
 
     // クリアの画面 →［次へ］で地図へ
     if (await page.locator('.bc').isVisible()) {
+      await page.waitForTimeout(LONG_GUARD_MS)
+      const result = page.locator('.bc.celebration')
+      await expect(result.locator('.stage-crowns svg')).toHaveCount(3)
+      await expect(result.locator('.celebration-party .monster-art').first()).toBeVisible()
+      await result.locator('.stage-report-open').click()
+      const report = page.locator('.stage-report')
+      await expect(report.locator('.mission-list li')).toHaveCount(3)
+      await report.locator('.stage-report-close').click()
+      await expect(report).toBeHidden()
+      await expect(result).toBeVisible()
       await passBossClear(page, (i) => shotOnce(`07-clear-${i + 1}`))
       cleared = true
       continue

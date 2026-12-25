@@ -27,8 +27,7 @@
   font-weight: 800;
 }
 .clr-party .atk-compact,
-.clr-lvmany .atk-compact,
-.bc-grow .atk-compact {
+.clr-lvmany .atk-compact {
   margin-block: 2px;
 }
 .mhead-name small {
@@ -83,13 +82,4 @@
 }
 .msg-xp-up {
   line-height: 1.4;
-}
-
-/* ぬしの報酬は3枚の札。小さい画面で長い名前が隣の札に食い込まないように折り返す。 */
-.bc-member {
-  grid-template-columns: minmax(0, 1fr);
-}
-.bc-name {
-  text-align: center;
-  white-space: normal;
 }

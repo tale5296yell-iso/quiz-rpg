@@ -60,6 +60,10 @@ describe('場面の並び', () => {
     expect(skipTo(steps, at + 1)).toBeNull()
     const both = steps.findIndex((s) => s.kind === 'still' && s.letters.length > 0)
     expect(both).toBeGreaterThan(at)
+    const music = steps.map((step) => sceneBgm({ kind: 'boss', areaId, first: true }, step))
+    for (const index of [at, both]) {
+      expect(music.slice(index - 1, index + 2)).toEqual(['meet', null, 'meet'])
+    }
     expect(steps[both]).toMatchObject({
       letters: [STORY_CHAPTERS.forest?.letter, STORY_CHAPTERS.skytemple?.letter],
     })
@@ -324,7 +328,9 @@ describe('音と光', () => {
       const music = steps.map((step) => sceneBgm(scene, step))
       expect(music).toContain('bond')
       // 章末は地図の上で開く。undefined のままだと地図の曲が流れる。
-      expect(music.every((id) => id === 'bond' || id === 'home' || id === null)).toBe(true)
+      expect(
+        music.every((id) => id === 'bond' || (id === 'home' && areaId === 'forest') || id === null),
+      ).toBe(true)
       const letter = steps.findIndex((step) => step.kind === 'letter')
       if (areaId === 'skytemple') {
         // 空の神殿だけは手紙を勝負前に受け取る。

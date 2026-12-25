@@ -1,7 +1,7 @@
 // BGM の曲（M11 の D2・D4）。純粋なデータ。
 // タイトル・地図・戦闘と一部の道中には録音を使い、ほかの曲は従来の楽譜を使う。
 
-import type { InstrumentId } from './instruments.ts'
+import type { AREA_REVERB, InstrumentId } from './instruments.ts'
 import { chordPart, joinParts, thirdBelow, transpose } from './score.ts'
 
 export const SCORE_IDS = [
@@ -52,10 +52,12 @@ export type TrackDef = {
   readonly bars: number
   /** 前奏の小節の数（最初の1回だけ鳴り、2周目からはその後をくり返す。なければ 0） */
   readonly introBars?: number
-  /** ほかの曲と比べた大きさ（なければ 1。物語の後ろで控えめに鳴らす曲だけ下げる） */
+  /** ほかの曲と比べた大きさ（なければ 1） */
   readonly level?: number
   /** 曲ごとの残響。指定しなければ共通の響き */
-  readonly acoustics?: 'temple'
+  readonly acoustics?: keyof typeof AREA_REVERB
+  /** ミックス全体の高音を丸める低域通過の周波数（Hz） */
+  readonly lowpassHz?: number
   /** 入りの長さ（秒。なければ player.ts の決まり）。画面と同時に頭から鳴らす曲は短く、静かな曲は長く */
   readonly fadeIn?: number
   /** 前の曲が消えてから入る（静かな場面の曲。前の曲の尾と和音が重なって、ドンと聞こえないように） */
@@ -107,6 +109,9 @@ const RUINS: TrackDef = {
   bpm: 100,
   stepsPerBar: S,
   bars: 16,
+  // 乾いた弦を手前に、遠くで鳴る鐘とオーボエには石壁の余韻を残す。
+  acoustics: 'ruins',
+  lowpassHz: 1650,
   parts: [
     {
       inst: 'oboe',
@@ -133,7 +138,7 @@ const RUINS: TrackDef = {
     {
       // 遠くの光：4小節ごとに、高い音が2つ
       inst: 'celesta',
-      gain: 0.16,
+      gain: 0.12,
       notes: joinParts(
         rest(3, S),
         '. . . . B6 . E6 .',
@@ -145,10 +150,10 @@ const RUINS: TrackDef = {
         '. . . . F#6 . D#6 .',
       ),
     },
-    { inst: 'pizz', gain: 0.22, notes: chordPart(RUINS_PROG, S, '1 . 5 . 8 . 5 3', 3) },
-    { inst: 'bass', gain: 0.36, notes: chordPart(RUINS_PROG, S, '1 - . 1 . . 5 .', 2) },
-    { inst: 'strings', gain: 0.1, notes: chordPart(RUINS_PROG, S, 'chord - - - - - - -', 3) },
-    { inst: 'drums', gain: 0.22, notes: repeatBar('k . h k . h s h', 16) },
+    { inst: 'pizz', gain: 0.25, notes: chordPart(RUINS_PROG, S, '1 . 5 . 8 . 5 3', 3) },
+    { inst: 'bass', gain: 0.3, notes: chordPart(RUINS_PROG, S, '1 - . 1 . . 5 .', 2) },
+    { inst: 'strings', gain: 0.15, notes: chordPart(RUINS_PROG, S, 'chord - - - - - - -', 3) },
+    { inst: 'drums', gain: 0.135, notes: repeatBar('k . h k . h s h', 16) },
   ],
 }
 
@@ -178,13 +183,16 @@ const FRUIT: TrackDef = {
   bpm: 108,
   stepsPerBar: S,
   bars: 16,
+  // 高い重ねを引き、裏拍のハープを浮かせる。
+  acoustics: 'fruit',
+  lowpassHz: 2500,
   parts: [
     { inst: 'flute', gain: 0.4, notes: FRUIT_MELODY },
-    { inst: 'celesta', gain: 0.14, notes: transpose(FRUIT_MELODY, 12) },
-    { inst: 'harp', gain: 0.2, notes: chordPart(FRUIT_PROG, S, '. 5 8 . 10 . 8 5', 3) },
-    { inst: 'bass', gain: 0.38, notes: chordPart(FRUIT_PROG, S, '1 . . 5 1 . 5 .', 2) },
-    { inst: 'strings', gain: 0.09, notes: chordPart(FRUIT_PROG, S, 'chord - - - - - - -', 3) },
-    { inst: 'drums', gain: 0.22, notes: repeatBar('k . h s . k s h', 16) },
+    { inst: 'celesta', gain: 0.075, notes: transpose(FRUIT_MELODY, 12) },
+    { inst: 'harp', gain: 0.26, notes: chordPart(FRUIT_PROG, S, '. 5 8 . 10 . 8 5', 3) },
+    { inst: 'bass', gain: 0.33, notes: chordPart(FRUIT_PROG, S, '1 . . 5 1 . 5 .', 2) },
+    { inst: 'strings', gain: 0.12, notes: chordPart(FRUIT_PROG, S, 'chord - - - - - - -', 3) },
+    { inst: 'drums', gain: 0.155, notes: repeatBar('k . h s . k s h', 16) },
   ],
 }
 
@@ -214,13 +222,17 @@ const SNOW: TrackDef = {
   bpm: 100,
   stepsPerBar: S,
   bars: 16,
+  // 鈴を遠ざけ、オーボエをやわらかい弦で包む。
+  acoustics: 'snow',
+  lowpassHz: 1400,
+  level: 0.88,
   parts: [
     { inst: 'oboe', gain: 0.36, notes: SNOW_MELODY },
-    { inst: 'celesta', gain: 0.16, notes: transpose(SNOW_MELODY, 12) },
-    { inst: 'pizz', gain: 0.22, notes: chordPart(SNOW_PROG, S, '1 5 8 5 10 5 8 5', 3) },
-    { inst: 'bass', gain: 0.32, notes: chordPart(SNOW_PROG, S, '1 - - - 5 - - -', 2) },
-    { inst: 'strings', gain: 0.12, notes: chordPart(SNOW_PROG, S, 'chord - - - - - - -', 3) },
-    { inst: 'drums', gain: 0.16, notes: repeatBar('k h h h . h h h', 16) },
+    { inst: 'celesta', gain: 0.065, notes: transpose(SNOW_MELODY, 12) },
+    { inst: 'pizz', gain: 0.18, notes: chordPart(SNOW_PROG, S, '1 5 8 5 10 5 8 5', 3) },
+    { inst: 'bass', gain: 0.25, notes: chordPart(SNOW_PROG, S, '1 - - - 5 - - -', 2) },
+    { inst: 'strings', gain: 0.21, notes: chordPart(SNOW_PROG, S, 'chord - - - - - - -', 3) },
+    { inst: 'drums', gain: 0.065, notes: repeatBar('k h h h . h h h', 16) },
   ],
 }
 
@@ -250,12 +262,15 @@ const FESTIVAL: TrackDef = {
   bpm: 120,
   stepsPerBar: S,
   bars: 16,
+  // 笛と太鼓の歯切れを残し、弦の合いの手を聞かせる。
+  acoustics: 'festival',
+  lowpassHz: 2600,
   parts: [
     { inst: 'flute', gain: 0.42, notes: FESTIVAL_MELODY },
-    { inst: 'pizz', gain: 0.2, notes: chordPart(FESTIVAL_PROG, S, '1 . 8 . 5 . 8 .', 3) },
-    { inst: 'bass', gain: 0.36, notes: chordPart(FESTIVAL_PROG, S, '1 . 1 . 5 . 1 .', 2) },
-    { inst: 'strings', gain: 0.08, notes: chordPart(FESTIVAL_PROG, S, 'chord - - - - - - -', 3) },
-    { inst: 'drums', gain: 0.3, notes: repeatBar('k . k h s . k h', 16) },
+    { inst: 'pizz', gain: 0.26, notes: chordPart(FESTIVAL_PROG, S, '1 . 8 . 5 . 8 .', 3) },
+    { inst: 'bass', gain: 0.31, notes: chordPart(FESTIVAL_PROG, S, '1 . 1 . 5 . 1 .', 2) },
+    { inst: 'strings', gain: 0.11, notes: chordPart(FESTIVAL_PROG, S, 'chord - - - - - - -', 3) },
+    { inst: 'drums', gain: 0.235, notes: repeatBar('k . k h s . k h', 16) },
   ],
 }
 
@@ -287,13 +302,16 @@ const FACTORY: TrackDef = {
   bpm: 100,
   stepsPerBar: S,
   bars: 16,
+  // 蒸気の高音を抑え、チェロの刻みと低い太鼓に重心を置く。
+  acoustics: 'factory',
+  lowpassHz: 1550,
   parts: [
-    { inst: 'brass', gain: 0.36, notes: FACTORY_MELODY },
-    { inst: 'cello', gain: 0.32, notes: chordPart(FACTORY_PROG, S, '1 1 5 1 1 1 5 1', 2) },
-    { inst: 'pizz', gain: 0.16, notes: chordPart(FACTORY_PROG, S, '. 8 . 5 . 8 . 5', 3) },
-    { inst: 'timpani', gain: 0.36, notes: chordPart(FACTORY_PROG, S, '1 . . . 1 . . .', 2) },
-    { inst: 'strings', gain: 0.08, notes: chordPart(FACTORY_PROG, S, 'chord - - - - - - -', 3) },
-    { inst: 'drums', gain: 0.3, notes: repeatBar('k . s h k . s h', 16) },
+    { inst: 'brass', gain: 0.38, notes: FACTORY_MELODY },
+    { inst: 'cello', gain: 0.33, notes: chordPart(FACTORY_PROG, S, '1 1 5 1 1 1 5 1', 2) },
+    { inst: 'pizz', gain: 0.175, notes: chordPart(FACTORY_PROG, S, '. 8 . 5 . 8 . 5', 3) },
+    { inst: 'timpani', gain: 0.29, notes: chordPart(FACTORY_PROG, S, '1 . . . 1 . . .', 2) },
+    { inst: 'strings', gain: 0.13, notes: chordPart(FACTORY_PROG, S, 'chord - - - - - - -', 3) },
+    { inst: 'drums', gain: 0.15, notes: repeatBar('k . s h k . s h', 16) },
   ],
 }
 
@@ -326,12 +344,20 @@ const OBSERVATORY: TrackDef = {
   stepsPerBar: S,
   bars: 16,
   fadeIn: 2.5,
+  // ホルンの長い旋律の奥で、星のまたたきが静かに響く。
+  acoustics: 'observatory',
+  lowpassHz: 1250,
+  level: 0.74,
   parts: [
     { inst: 'horn', gain: 0.3, notes: OBSERVATORY_MELODY },
-    { inst: 'harp', gain: 0.2, notes: chordPart(OBSERVATORY_PROG, S, '1 5 8 10 12 10 8 5', 4) },
-    { inst: 'celesta', gain: 0.09, notes: chordPart(OBSERVATORY_PROG, S, '. 10 . 12 . 10 . 8', 4) },
-    { inst: 'cello', gain: 0.3, notes: chordPart(OBSERVATORY_PROG, S, '1 - - - - - - -', 2) },
-    { inst: 'strings', gain: 0.1, notes: chordPart(OBSERVATORY_PROG, S, 'chord - - - - - - -', 3) },
+    { inst: 'harp', gain: 0.125, notes: chordPart(OBSERVATORY_PROG, S, '1 5 8 10 12 10 8 5', 4) },
+    { inst: 'celesta', gain: 0.05, notes: chordPart(OBSERVATORY_PROG, S, '. 10 . 12 . 10 . 8', 4) },
+    { inst: 'cello', gain: 0.21, notes: chordPart(OBSERVATORY_PROG, S, '1 - - - - - - -', 2) },
+    {
+      inst: 'strings',
+      gain: 0.16,
+      notes: chordPart(OBSERVATORY_PROG, S, 'chord - - - - - - -', 3),
+    },
   ],
 }
 

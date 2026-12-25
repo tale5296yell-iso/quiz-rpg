@@ -191,5 +191,16 @@ export const TEMPLE_REVERB = {
   wet: 0.55,
 } as const
 
+/** 道中の残響。刻みの細かい曲は反射を短く、雪と星の静かな曲は高音から先に減衰させる。 */
+export const AREA_REVERB = {
+  ruins: { ...REVERB, feedback: 0.84, damp: 0.42, wet: 0.48 },
+  fruit: { ...REVERB, feedback: 0.78, damp: 0.35, wet: 0.44 },
+  snow: { ...REVERB, feedback: 0.86, damp: 0.58, wet: 0.56 },
+  festival: { ...REVERB, feedback: 0.73, damp: 0.4, wet: 0.46 },
+  factory: { ...REVERB, feedback: 0.81, damp: 0.33, wet: 0.51 },
+  observatory: { ...TEMPLE_REVERB, feedback: 0.83, damp: 0.52, wet: 0.49 },
+  temple: TEMPLE_REVERB,
+} as const
+
 /** ループのつなぎ目に足す余韻の長さ（秒。残響が消えるまで） */
 export const TAIL_SECONDS = 2.6

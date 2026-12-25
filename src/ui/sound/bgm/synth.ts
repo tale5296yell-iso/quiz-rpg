@@ -4,13 +4,13 @@
 // 同じ曲は毎回同じ音になり（ノイズも決まった乱数）、テストで確かめられる。
 
 import {
+  AREA_REVERB,
   DRUMS,
   INSTRUMENTS,
   type Instrument,
   type InstrumentId,
   REVERB,
   TAIL_SECONDS,
-  TEMPLE_REVERB,
 } from './instruments.ts'
 import { loudness, normalize, wrapTail } from './loop.ts'
 import { type DrumId, midiToHz, parsePart } from './score.ts'
@@ -234,7 +234,7 @@ export function reverb(
   rate: number,
   acoustics?: TrackDef['acoustics'],
 ): Float32Array {
-  const room = acoustics === 'temple' ? TEMPLE_REVERB : REVERB
+  const room = acoustics === undefined ? REVERB : AREA_REVERB[acoustics]
   const scale = rate / 44_100
   const out = new Float32Array(input.length)
   for (const delay of room.combs) {
@@ -302,6 +302,15 @@ export function synthesize(track: TrackDef, rate = BGM_SAMPLE_RATE): Float32Arra
 
   const wet = reverb(mix.send, rate, track.acoustics)
   const out = mix.dry.map((v, i) => v + (wet[i] ?? 0))
+  // 余韻も含めてから高音を抑え、ループの境目でフィルタの音が途切れないようにする。
+  if (track.lowpassHz !== undefined) {
+    const k = onePole(track.lowpassHz, rate)
+    let low = 0
+    for (let i = 0; i < out.length; i++) {
+      low += ((out[i] ?? 0) - low) * k
+      out[i] = low
+    }
+  }
   return loudness(
     // 1回だけ鳴らす曲は、余韻を後ろに残したまま
     track.once === true ? out : wrapTail(out, end, loopStart),

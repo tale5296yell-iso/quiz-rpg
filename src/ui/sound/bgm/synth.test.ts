@@ -26,7 +26,25 @@ describe('波形の表', () => {
 })
 
 describe('残響', () => {
-  it('海の底の神殿だけ、直接音から少し間を置いて長く響き、つなぎ目までに減衰する', () => {
+  it('遺跡から天文台の6曲だけ高音を抑え、静かな場所ほど長く響かせる', () => {
+    const areas = ['ruins', 'fruit', 'snow', 'festival', 'factory', 'observatory'] as const
+    expect(SCORE_IDS.filter((id) => TRACKS[id].lowpassHz !== undefined)).toEqual(areas)
+    const rate = BGM_SAMPLE_RATE
+    const impulse = new Float32Array(Math.round(rate * TAIL_SECONDS))
+    impulse[0] = 1
+    const tails = areas.map((id) => {
+      expect(TRACKS[id].acoustics).toBe(id)
+      const wet = reverb(impulse, rate, TRACKS[id].acoustics)
+      expect(peakOf(wet.subarray(-rate / 10))).toBeLessThan(0.0001)
+      return rmsOf(wet.subarray(rate / 2))
+    })
+    expect(new Set(tails).size).toBe(areas.length)
+    expect(tails[areas.indexOf('festival')]).toBe(Math.min(...tails))
+    expect(tails[areas.indexOf('observatory')]).toBe(Math.max(...tails))
+    expect(TRACKS.observatory.level).toBeLessThan(TRACKS.snow.level ?? 1)
+  })
+
+  it('海の底の神殿では直接音から少し間を置いて長く響き、つなぎ目までに減衰する', () => {
     expect(SCORE_IDS.filter((id) => TRACKS[id].acoustics === 'temple')).toEqual(['seatemple'])
     const rate = BGM_SAMPLE_RATE
     const impulse = new Float32Array(Math.round(rate * TAIL_SECONDS))

@@ -1,5 +1,6 @@
 // ステージ一覧の画面（M13 の D4）。地図の入り口を押すと、エリアの窓の代わりにこの画面へ切り替わる。
 // 上の帯：エリアの名前・テーマの一言（エリアの窓の中身を移した。つぎの目標は地図の下の帯にあるので、ここには出さない）。
+// 闇の森では道の絵の上のメダルを押して、同じ札を開く。
 // 真ん中：ステージを縦に並べたカード（ユーザーの指摘で、道のように並べた丸い札から改めた。モバイルの RPG・
 //   パズルで定番の「章・ステージのカードの一覧」）。カードには、そのステージの道の絵を敷き、番号・クリアの印・
 //   記録（何問でクリア・コンボ）・次に遊ぶ所の札を入れる。最後はボスのカード（ボスの絵がのぞく。初クリアまでは影）。
@@ -33,6 +34,7 @@ import {
   monsterArtView,
 } from '../../view/artView.ts'
 import { companionsView } from '../../view/companionsView.ts'
+import { stageRoute } from '../../view/stageRoute.ts'
 import {
   partyLevelNow,
   partyPickView,
@@ -54,6 +56,7 @@ import { WhistleIcon } from '../whistle/WhistleIcon.tsx'
 import { CrownRow, crownsLabel, MissionList, MissionSheet, SheetDivider } from './Missions.tsx'
 import { PartyPicker } from './PartyPicker.tsx'
 import { PartySlots } from './PartySlots.tsx'
+import { RouteMarker, StageRoute } from './StageRoute.tsx'
 import { StageSwitchConfirm } from './StageSwitchConfirm.tsx'
 import { TrainingCard } from './TrainingCard.tsx'
 import { TrainingSheet } from './TrainingSheet.tsx'
@@ -83,11 +86,14 @@ export function StageSelectScreen(props: PlayProps) {
   /** 笛を吹く前の確かめの窓（いその指摘 2026-12-12：押すとすぐ吹けて、誤タップが怖い） */
   const [confirmBlow, setConfirmBlow] = useState(false)
   const [confirmSwitch, setConfirmSwitch] = useState(false)
+  const [routeFailed, setRouteFailed] = useState(false)
+  const route = area === undefined ? null : stageRoute(area, routeFailed)
   const listRef = useRef<HTMLOListElement>(null)
   // 開いたときに一度だけ、光っているカードが見える所まで一覧を送る（入りきるときは動かない）
   useEffect(() => {
-    listRef.current?.querySelector('.stage-card-selected')?.scrollIntoView({ block: 'nearest' })
-  }, [])
+    if (route === null)
+      listRef.current?.querySelector('.stage-card-selected')?.scrollIntoView({ block: 'nearest' })
+  }, [route])
   const refusedId = refused !== null && refused.stage === open ? refused.id : null
   if (area === undefined || view === null) return null
   const training = trainingCardView(save, area, ctx)
@@ -100,7 +106,7 @@ export function StageSelectScreen(props: PlayProps) {
     ? partyPickView(save, area, null, trainPicked, ctx)
     : partyPickView(save, area, index, null, ctx)
   const theme = themeOf(area.id)
-  const sheetArt = areaSheetArt(area, ctx.content.art, ART_URLS)
+  const sheetArt = route !== null ? null : areaSheetArt(area, ctx.content.art, ART_URLS)
   const backdrop = battleBackdrop(area, false, ctx.content.art)
   const bgUrl = backdropUrl(backdrop.name, ART_URLS)
   const boss = ctx.index.monsterById.get(area.bossId)
@@ -172,6 +178,37 @@ export function StageSelectScreen(props: PlayProps) {
   const from = run === null ? undefined : ctx.index.areaById.get(run.areaId)
   const fromIndex = run === null ? null : stageNumber(run)
 
+  const cards = view.stages.map((chip) => {
+    const { art, focusY } = artOf(chip)
+    const point = route?.[chip.index]
+    return (
+      // 見た目は上から ボス → … → ステージ1（下から登る）。DOM の順はステージ1が先
+      <li
+        key={chip.index}
+        style={
+          point === undefined ? { order: -chip.index } : { left: `${point.x}%`, top: `${point.y}%` }
+        }
+        className={
+          point === undefined ? undefined : point.x > 50 ? 'route-pin route-right' : 'route-pin'
+        }
+      >
+        <StageCard
+          chip={chip}
+          onRoute={point !== undefined}
+          art={art}
+          focusY={focusY}
+          bossUrl={bossUrlOf(chip)}
+          bossLow={bossLow}
+          selected={chip.index === index}
+          here={chip.index === view.runStageIndex}
+          guide={stageGuideView(chip.guide, partyLevel)}
+          mode={mode}
+          onSelect={guard(() => tap(chip.index))}
+        />
+      </li>
+    )
+  })
+
   return (
     <main className={`q-screen q-root stage-screen ${theme === null ? '' : `st-${theme}`}`}>
       <div className="over-bg" aria-hidden="true">
@@ -184,7 +221,7 @@ export function StageSelectScreen(props: PlayProps) {
           />
         ) : null}
       </div>
-      <div className="stage-body">
+      <div className={route === null ? 'stage-body' : 'stage-body stage-body-route'}>
         {/* 上の帯：エリアの窓の中身（名前・テーマの一言・つぎの目標） */}
         <Window
           className={`sheetm stage-head ${theme === null ? '' : `at at-${theme}`} ${sheetArt === null ? '' : 'sheetm-has-art'}`}
@@ -210,30 +247,13 @@ export function StageSelectScreen(props: PlayProps) {
           </p>
         </Window>
 
-        {/* ステージのカード（下から上へ登る：ステージ1が一番下、ボスが一番上。ユーザーの指摘）。
-            各カードは、そのステージの道の絵を使用 */}
-        <ol className="stage-list" ref={listRef}>
-          {view.stages.map((chip) => {
-            const { art, focusY } = artOf(chip)
-            return (
-              // 見た目は上から ボス → … → ステージ1（下から登る）。DOM の順はステージ1が先
-              <li key={chip.index} style={{ order: -chip.index }}>
-                <StageCard
-                  chip={chip}
-                  art={art}
-                  focusY={focusY}
-                  bossUrl={bossUrlOf(chip)}
-                  bossLow={bossLow}
-                  selected={chip.index === index}
-                  here={chip.index === view.runStageIndex}
-                  guide={stageGuideView(chip.guide, partyLevel)}
-                  mode={mode}
-                  onSelect={guard(() => tap(chip.index))}
-                />
-              </li>
-            )
-          })}
-        </ol>
+        {route !== null ? (
+          <StageRoute onError={() => setRouteFailed(true)}>{cards}</StageRoute>
+        ) : (
+          <ol className="stage-list" ref={listRef}>
+            {cards}
+          </ol>
+        )}
 
         <div className="stage-btns">
           <CmdButton onClick={guard(toMap)}>
@@ -535,6 +555,7 @@ function fieldFocusY(
 /** ステージのカード：道の絵・番号（ボスは「ボス」、まだなら錠）・名前と札・記録か一言・ミッションの王冠3つ */
 function StageCard({
   chip,
+  onRoute,
   art,
   focusY,
   bossUrl,
@@ -552,6 +573,7 @@ function StageCard({
   /** ぬしの顔が絵の下のほうにある（下を切らずに全身を入れる） */
   readonly bossLow: boolean
   readonly selected: boolean
+  readonly onRoute: boolean
   readonly here: boolean
   /** 目安 Lv の行（目安が無いステージは null。M25 の D6） */
   readonly guide: ReturnType<typeof stageGuideView>
@@ -581,6 +603,28 @@ function StageCard({
     guide?.guide ?? null,
     guide?.party ?? null,
   ].filter((m): m is string => m !== null)
+  const ariaLabel = [
+    label,
+    ...(chip.name === null ? [] : [chip.name]),
+    ...(badge === null ? [] : [badge]),
+    ...marks,
+  ]
+    .map((t) => toPlainText(t))
+    .join(' ')
+  if (onRoute) {
+    return (
+      <RouteMarker
+        chip={chip}
+        selected={selected}
+        title={title}
+        badge={badge}
+        guide={guide}
+        mode={mode}
+        label={ariaLabel}
+        onSelect={onSelect}
+      />
+    )
+  }
   const classes = [
     'stage-card',
     chip.boss ? 'stage-card-boss' : '',
@@ -594,14 +638,7 @@ function StageCard({
       data-stage={chip.index}
       className={classes}
       aria-pressed={selected}
-      aria-label={[
-        label,
-        ...(chip.name === null ? [] : [chip.name]),
-        ...(badge === null ? [] : [badge]),
-        ...marks,
-      ]
-        .map((t) => toPlainText(t))
-        .join(' ')}
+      aria-label={ariaLabel}
       onClick={onSelect}
     >
       {art !== null ? (

@@ -2112,3 +2112,198 @@
     min-height: 34px;
   }
 }
+
+/* 闇の森。絵と印は一緒に動かし、エリア名と地図に戻るボタンは画面に残す。 */
+.stage-screen .stage-body-route {
+  gap: 0;
+  padding: 0;
+  background: var(--tile), linear-gradient(#152e40, #071727);
+}
+.stage-body-route .stage-head.sheetm.win {
+  gap: 0;
+  padding: max(5px, env(safe-area-inset-top)) 12px 9px;
+  border-width: 0 0 2px;
+  border-radius: 0;
+  background: var(--paper);
+  --at-title: #ffe9a8;
+  --at-accent: #e9c16b;
+}
+.stage-body-route .sheetm-title {
+  font-size: 21px;
+  line-height: 1.65;
+}
+.stage-screen .stage-body-route .stage-btns {
+  padding: 8px 8px max(10px, env(safe-area-inset-bottom));
+  border-top: 2px solid #d1aa60;
+}
+.stage-route {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  user-select: none;
+  cursor: grab;
+}
+.stage-route:active {
+  cursor: grabbing;
+}
+.stage-route-art {
+  position: relative;
+}
+.stage-route-art > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.stage-route-art ol {
+  position: absolute;
+  inset: 0;
+  list-style: none;
+}
+.route-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+.route-marker {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  cursor: pointer;
+  scroll-margin-block: 32px;
+}
+.route-marker:focus-visible {
+  outline: 3px solid #fff;
+}
+.route-medal {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  background:
+    radial-gradient(at 45% 15%, #275472, #051628 82%) padding-box,
+    var(--coin) border-box;
+  color: #ffecac;
+  font:
+    bold 29px / 1 Georgia,
+    serif;
+  box-shadow:
+    inset 0 0 0 2px #38240c,
+    0 0 0 2px #372617,
+    0 4px 6px #000b;
+}
+.route-locked .route-medal {
+  width: 46px;
+  height: 46px;
+  background:
+    radial-gradient(at 45% 15%, #374b60, #101829 82%) padding-box,
+    linear-gradient(140deg, #fff5ce, #897040 64%, #ffdc87) border-box;
+}
+.route-icon {
+  width: 26px;
+  height: 26px;
+}
+.route-marker[aria-pressed="true"] .route-medal {
+  width: 56px;
+  height: 56px;
+  box-shadow:
+    inset 0 0 0 2px #713817,
+    0 0 0 2px #613815,
+    0 0 0 4px #fff8bd,
+    0 0 18px 6px #ffc641cc;
+}
+.route-marker[aria-pressed="true"]:not(.route-locked) .route-medal {
+  background:
+    radial-gradient(at 45% 15%, #fffeed, #ffda61 48%, #bd6222) padding-box,
+    var(--coin) border-box;
+  color: #532604;
+  text-shadow: none;
+}
+.route-marker .crown-row {
+  position: absolute;
+  bottom: -5px;
+  gap: 0;
+  filter: drop-shadow(0 1px 2px #000);
+}
+.route-marker .crown {
+  width: 19px;
+  height: 19px;
+  background: center / contain no-repeat url(crown-empty.svg);
+}
+.route-marker .crown-done {
+  background-image: url(crown-earned.svg);
+}
+.route-marker .crown:nth-child(2) {
+  transform: translateY(3px);
+}
+.route-flag {
+  position: absolute;
+  top: -9px;
+  right: -11px;
+  transform: rotate(12deg);
+  filter: drop-shadow(0 1px 1px #000);
+}
+.route-crest {
+  position: absolute;
+  bottom: calc(100% - 3px);
+  padding: 4px 14px;
+  background: linear-gradient(#cf4141, #831923);
+  border-block: 2px solid #ffd478;
+  color: #fff1c2;
+  font: 900 13px / 1 var(--font-sans);
+  white-space: nowrap;
+  clip-path: polygon(0 0, 100% 0, 89% 50%, 100% 100%, 0 100%, 11% 50%);
+}
+.route-sign {
+  position: absolute;
+  left: calc(100% + 7px);
+  display: grid;
+  justify-items: center;
+  width: max-content;
+  padding: 4px 10px;
+  border-radius: 9px;
+  border: 2px solid transparent;
+  background: var(--paper);
+  box-shadow:
+    0 2px 6px #050c1bd9,
+    inset 0 0 0 1px #0f151f;
+  color: #e1f6fe;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.55;
+  white-space: nowrap;
+}
+.route-right .route-sign {
+  left: auto;
+  right: calc(100% + 7px);
+}
+.route-sign strong {
+  color: #fff1c4;
+  font-size: clamp(14px, 4.1cqw, 17px);
+  font-weight: 900;
+}
+.route-badge {
+  margin-top: -14px;
+  padding: 1px 12px;
+  border-radius: 20px;
+  background: linear-gradient(#ffefaf, #edb64b);
+  color: #482305;
+  text-shadow: none;
+}
+/* 飛び石の前後では道が急に折り返す。とくに小さい画面で、隣の王冠と案内札を離す。 */
+.route-marker[data-stage="2"] .route-sign {
+  padding-inline: 6px;
+  transform: translateY(clamp(0px, 91px - 18.6cqw, 32px));
+}
+.route-marker[data-stage="3"] .route-sign {
+  transform: translateY(clamp(-8px, 18.6cqw - 68px, 0px));
+}
+.route-marker[data-stage="4"] .route-sign {
+  transform: translateY(clamp(0px, 91px - 23.1cqw, 17px));
+}

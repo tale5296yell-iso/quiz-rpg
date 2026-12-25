@@ -176,8 +176,9 @@ export function MissionSheet({
   /** 見出しに敷く絵（ステージの道の絵・ボスの絵。カードと同じ。なければ窓の色だけ） */
   readonly banner?: ReactNode
   /** 見出しの左の印（カードと同じ番号の丸・「ボス」） */
-  readonly journal?: boolean
   readonly mark?: ReactNode
+  /** 闇の森の手帳の見た目にする */
+  readonly journal?: boolean
 }) {
   const [closing, setClosing] = useState(false)
   const close = () => {

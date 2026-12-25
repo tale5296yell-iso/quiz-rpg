@@ -55,14 +55,14 @@ export function StageRoute({
             // 地図を読み込んだら、続きか次の面へ。札の開閉ではスクロールを戻さない。
             const art = e.currentTarget.parentElement
             const viewport = art?.parentElement
-            const selected = art?.querySelector('[aria-pressed="true"]')
-            if (!art || !viewport || !selected) return
+            const pin = art?.querySelector('[aria-pressed="true"]')?.parentElement
+            if (!art || !viewport || !pin) return
             // 入口側と奥側のどちらかに寄せて見渡す。札が端に寄りすぎるときは中央へ。
-            const marker = selected.getBoundingClientRect()
-            const y = marker.top - art.getBoundingClientRect().top + marker.height / 2
+            // 木札は中心を top に合わせている。画面遷移の拡大率を含まない座標を使う。
+            const y = pin.offsetTop
             const room = viewport.clientHeight
             const height = art.clientHeight
-            const fits = Math.min(y, height - y) + marker.height <= room
+            const fits = Math.min(y, height - y) + pin.offsetHeight <= room
             viewport.scrollTop = fits ? (y < height / 2 ? 0 : height - room) : y - room / 2
           }}
           onError={onError}

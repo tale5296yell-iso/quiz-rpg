@@ -2234,6 +2234,7 @@
   object-fit: cover;
   object-position: center top;
 }
+.st-cave .stage-route-art::before,
 .st-darkforest .stage-route-art::before,
 .stage-route-art::after {
   content: "";
@@ -2286,6 +2287,18 @@
 }
 .st-forest .stage-route-art::after {
   background: radial-gradient(ellipse 54% 22% at 72% 34%, #fff4ac20, transparent);
+}
+/* 3面の洞穴（高さ56%）から手前へ影をほどき、砂浜と浅瀬に日差しを入れる。 */
+.st-cave .stage-route-art::after {
+  mask-image: linear-gradient(#000 55%, transparent 76%);
+}
+.st-cave .stage-route-art::before {
+  z-index: 1;
+  background:
+    radial-gradient(ellipse 65% 23% at 57% 82%, #ffce6b38, transparent),
+    radial-gradient(ellipse 55% 20% at 9% 86%, #65eaff32, transparent),
+    radial-gradient(ellipse 74% 17% at 14% 71%, #fff2bc21, transparent);
+  mix-blend-mode: screen;
 }
 .st-ruins .stage-route-art::after {
   background: linear-gradient(#ffdda607, #ffdda60c);

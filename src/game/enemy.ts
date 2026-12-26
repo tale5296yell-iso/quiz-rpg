@@ -2,6 +2,7 @@
 // 敵の HP・攻撃力は、モンスターの値を直接読まず、ここを通す（tests/architecture.test.ts が検査する）。
 // 経験値には掛けない。知恵比べ（チュートリアル戦）の敵は、ここを通さない（HP の代わりに「あと ○問」）。
 
+import type { BattleState } from '../data/saveSchema.ts'
 import type { Monster } from '../data/schema.ts'
 import type { Balance } from './balance.ts'
 import { ceilByRate } from './rate.ts'
@@ -81,4 +82,11 @@ export function enemyStats(monster: Monster, difficulty: Difficulty, balance: Ba
   const percent = difficulty === 'relaxed' ? (rates?.relaxed ?? rates?.base) : rates?.base
   const baseHp = percent === undefined ? monster.hp : Math.round((monster.hp * percent) / 100)
   return { hp: ceilByRate(baseHp, scale.hp), attack }
+}
+
+/** HP引き下げ前に始めた戦闘では、累積ダメージと残HPの合計を下回らない。
+ * 敗北時の経験値・削った割合・結果表示中のHPバーで分母をそろえる。 */
+export function battleMaxHp(monster: Monster, battle: BattleState, balance: Balance): number {
+  const hp = enemyStats(monster, battle.difficulty, balance).hp
+  return battle.isBoss ? Math.max(hp, battle.enemyHp + battle.damageDealt) : hp
 }

@@ -16,6 +16,7 @@ import { BALANCE } from '../src/game/balance.ts'
 import { createGameContext } from '../src/game/context.ts'
 import { enemyStats } from '../src/game/enemy.ts'
 import { DIFFICULTIES } from '../src/game/types.ts'
+import { outcomeView } from '../src/ui/view/outcomeView.ts'
 import { beforeV13 } from './fixtures/beforeV13.ts'
 import { deepFreeze } from './fixtures/deepFreeze.ts'
 import {
@@ -319,6 +320,7 @@ describe('v9 → v10 の途中セーブ', () => {
         patch(down, { difficulty: 'relaxed', enemyHp: 1177 - damage, damageDealt: damage }),
       )
       const lost = act(read(save), { type: 'next' }, ctx)
+      expect(outcomeView(lost, ctx)?.dealtRatio).toBeCloseTo(damage / 1177)
       expect(lost.progress.companions[0]?.exp).toBe(Math.floor((210 * damage) / 1177))
       expect(tryAct(read(lost), { type: 'next' }, ctx)).toEqual(lost)
     }

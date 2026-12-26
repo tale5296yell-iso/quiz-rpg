@@ -160,7 +160,7 @@ const routes: Readonly<Record<string, ReturnType<typeof path>>> = {
     [69, 41],
     [32, 31],
     [63, 21],
-    [42, 10],
+    [58, 11],
   ]),
 }
 

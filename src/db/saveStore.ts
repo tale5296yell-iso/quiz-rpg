@@ -137,25 +137,26 @@ export function isReconnectable(error: unknown): boolean {
  * （列が次の新しい save へ進んだ後で、古い save が上書きして巻き戻らないように。エンジニア役の再レビューの推奨1）
  */
 export function withReconnect<T>(
-  write: (value: T) => Promise<unknown>,
+  write: (value: T, signal: AbortSignal) => Promise<unknown>,
   reconnect: () => Promise<unknown>,
   canReconnect: () => boolean,
   timeoutMs: number,
 ): (value: T) => Promise<unknown> {
   return (value) => {
-    let expired = false
+    const controller = new AbortController()
+    const { signal } = controller
     const attempt = (async () => {
       try {
-        return await write(value)
+        return await write(value, signal)
       } catch (error) {
-        if (!canReconnect() || !isReconnectable(error)) throw error
+        if (signal.aborted || !canReconnect() || !isReconnectable(error)) throw error
         await reconnect()
-        if (expired) throw error
-        return await write(value)
+        if (signal.aborted || !canReconnect()) throw error
+        return await write(value, signal)
       }
     })()
     return withTimeout(attempt, timeoutMs).catch((error: unknown) => {
-      if (error instanceof Error && error.name === SAVE_TIMEOUT_ERROR) expired = true
+      if (error instanceof Error && error.name === SAVE_TIMEOUT_ERROR) controller.abort()
       throw error
     })
   }
@@ -167,7 +168,7 @@ function dexieStore(
   closedOnPurpose: () => boolean,
   markClosed: () => void,
 ): SaveStore {
-  const reconnecting = <T>(work: (value: T) => Promise<unknown>) =>
+  const reconnecting = <T>(work: (value: T, signal: AbortSignal) => Promise<unknown>) =>
     withReconnect(
       work,
       async () => {
@@ -181,9 +182,16 @@ function dexieStore(
   // 生データで比較し、旧版の移行・修復結果を別タブの変更と取り違えない。
   const expected = new Map<string, string>()
   const change = reconnecting(
-    async ({ id, save, beforeWrite }: { id: string; save?: Save; beforeWrite?: () => void }) => {
-      await db.dexie.transaction('rw', db.saves, async () => {
+    async (
+      { id, save, beforeWrite }: { id: string; save?: Save; beforeWrite?: () => void },
+      signal,
+    ) => {
+      await db.dexie.transaction('rw', db.saves, async (tx) => {
+        // 別の接続待ちで時間切れになった書き込みや削除を、後から実行しない。
+        signal.throwIfAborted()
+        signal.addEventListener('abort', () => tx.abort(), { once: true })
         const stored = await db.saves.get(id)
+        signal.throwIfAborted()
         if (JSON.stringify(stored) !== expected.get(id))
           throw new Error('別の画面で記録が変わりました')
         beforeWrite?.()

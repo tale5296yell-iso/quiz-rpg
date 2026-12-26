@@ -63,6 +63,27 @@ describe('openSaveStore（IndexedDB）', () => {
     reopened.close()
   })
 
+  it('時間切れの取込は連携を外さず、遅れて書き込むこともない', async () => {
+    const store = await openSaveStore(options(new IDBFactory()))
+    const original = inBattle('a')
+    await store.put(original)
+    const before = vi.fn()
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+    try {
+      const pending = store.put(withId(veteran(5), 'a'), before)
+      const failed = expect(pending).rejects.toMatchObject({ name: SAVE_TIMEOUT_ERROR })
+      await Promise.resolve()
+      vi.advanceTimersByTime(WRITE_TIMEOUT_MS)
+      await failed
+    } finally {
+      vi.useRealTimers()
+    }
+    expect(await store.loadAll()).toEqual([original])
+    expect(before).not.toHaveBeenCalled()
+    await store.put(withId(veteran(6), 'a'))
+    store.close()
+  })
+
   it('複数のプレイヤーを持てる。同じ ID の put は上書き', async () => {
     const store = await openSaveStore(options(new IDBFactory()))
     await store.put(withId(veteran(0), 'a', 1))

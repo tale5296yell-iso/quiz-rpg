@@ -135,7 +135,12 @@ export function recommendedGenres(area: Area, ctx: GameContext): readonly GenreI
   return area.theme.filter((genre) => weaknesses.has(genre))
 }
 
-export function stageSelectView(save: Save, area: Area, ctx: GameContext): StageSelectView {
+export function stageSelectView(
+  save: Save,
+  area: Area,
+  ctx: GameContext,
+  paused: readonly string[] = [],
+): StageSelectView {
   const areaCleared = save.progress.clearedAreaIds.includes(area.id)
   const reachable = reachableStageIndex(save, area)
   const record = save.records[area.id]
@@ -169,7 +174,7 @@ export function stageSelectView(save: Save, area: Area, ctx: GameContext): Stage
     defaultIndex: runStageIndex ?? reachable,
     runStageIndex,
     runTraining: runHere && runStageIndex === null,
-    blocked: save.run?.mode === 'training' && !runHere,
+    blocked: save.run?.mode === 'training' && !runHere && !paused.includes(save.run.areaId),
   }
 }
 

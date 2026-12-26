@@ -29,6 +29,7 @@ import { shouldAutoAdvance } from './field.ts'
 export function initialState(device: DeviceSettings, playtestLog: PlaytestLog): AppState {
   return {
     content: { status: 'loading' },
+    paused: [],
     players: [],
     currentId: null,
     route: 'title',
@@ -168,6 +169,7 @@ function reduce(state: AppState, action: AppAction): AppState {
       const balance = { ...action.balance, starPreview: state.device.starPreview }
       return {
         ...state,
+        paused: action.paused ?? [],
         content: {
           status: 'ready',
           content: action.content,
@@ -316,12 +318,13 @@ function reduce(state: AppState, action: AppAction): AppState {
           const areaId = action.areaId ?? state.stageAreaId
           const ctx = readyCtx(state)
           if (save === null || areaId === null || ctx === null) return state
-          if (!ctx.index.areaById.has(areaId)) return state
+          if (!ctx.index.areaById.has(areaId) || state.paused.includes(areaId)) return state
           return { ...state, ...CLOSED, route: 'stages', stageAreaId: areaId }
         }
         case 'play':
           // つづきから（run があるときだけ）
-          if (save === null || save.run === null) return state
+          if (save === null || save.run === null || state.paused.includes(save.run.areaId))
+            return state
           return { ...state, ...CLOSED, route: 'play', playedKey: playKey(save), transition: null }
       }
       return state
@@ -333,6 +336,21 @@ function reduce(state: AppState, action: AppAction): AppState {
       if (ctx === null || save === null) return state
       const first = action.bodies[0]
       if (first === undefined) return state
+      // 切り替え先が休止中なら、今の冒険を終了する前に操作全体を止める。
+      if (action.bodies.some((body) => 'areaId' in body && state.paused.includes(body.areaId)))
+        return state
+      // 休止前の続きは保存したまま。確認済みの「別のステージに変える」だけ許す。
+      if (
+        save.run &&
+        state.paused.includes(save.run.areaId) &&
+        !(
+          state.route === 'stages' &&
+          action.bodies.length === 2 &&
+          first.type === 'exit' &&
+          action.bodies[1]?.type === 'startStage'
+        )
+      )
+        return state
       // ステージ一覧から：入る（startStage）か、別のステージの run から出て入る（exit → startStage）
       // 修行（M21 の D2）も、ステージ一覧から始める
       const fromStages =

@@ -84,9 +84,9 @@ describe('containsText', () => {
 })
 
 describe('物語（M22。本番の dist にも入れる。Q7）', () => {
-  it('アマツバサの共通立ち絵は提供された2048角の解像度を保つ', () => {
+  it('アマツバサの共通立ち絵は提供された1280角の解像度を保つ', () => {
     const file = resolve(import.meta.dirname, '../src/assets/art/monsters/amatsubasa.webp')
-    expect(webpSize(readFileSync(file))).toEqual({ width: 2048, height: 2048 })
+    expect(webpSize(readFileSync(file))).toEqual({ width: 1280, height: 1280 })
   })
 
   it('目印は、それぞれのファイルに本当にある', () => {

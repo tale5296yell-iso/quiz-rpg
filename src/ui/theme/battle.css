@@ -286,18 +286,52 @@
   bottom: calc(36px + var(--boss-tip-space, 0px));
   width: min(calc(96cqw - 76px), calc(var(--mon-h) * 1.2));
 }
-/* 光輪の上端は原画の上から9%。呼吸や踏み込みでも名札との間に余白を残す。 */
+/* 右寄りの顔と左に流れるマントの中間を画面中央に置く。 */
+.mon-stage-boss:has([data-sprite="maou"]) {
+  translate: -3.5% 0;
+}
+/* 光輪は名札から離し、左右の翼まで収める。 */
 .mon-stage-boss:has([data-sprite="amatsubasa"]):not(:has(+ .scene-tip)) {
-  --mon-h: min(420px, (100cqh - 107px) * 1.08);
-  width: min(92cqw, var(--mon-h));
+  --mon-h: min(414px, 100cqh - 107px);
+  width: min(89cqw, var(--mon-h));
+}
+/* 輪を描く胴を名札の下に、爪を仲間の帯の上に収める。 */
+.mon-stage-boss:has([data-sprite="shizukazuno"]):not(:has(+ .scene-tip)) {
+  --mon-h: min(422px, 100cqh - 101px);
+  bottom: 32px;
+  width: min(88cqw, var(--mon-h));
+}
+/* ゴウエンの尾の先を名札の下に、踏み出した足を仲間の帯の上に収める。 */
+.mon-stage-boss:has([data-sprite="gouen"]):not(:has(+ .scene-tip)) {
+  --mon-h: min(422px, 100cqh - 94px);
+  bottom: 31px;
+  width: min(89cqw, var(--mon-h) * 1.095);
 }
 /* タマテガメは横長。背の貝の両脇が空くので、下のひれまで幅を使う。 */
 .mon-stage-boss:has([data-sprite="tamategame"]):not(:has(+ .scene-tip)) {
   width: min(86cqw, var(--mon-h) * 1.46);
 }
-/* 魔王の角の上の透明部分は3%。上端の余白だけを使う。 */
+/* 魔王の角は名札の下に残し、足先のみ仲間の帯に重ねる。 */
 .mon-stage-boss:has([data-sprite="maou"]):not(:has(+ .scene-tip)) {
-  --mon-h: min(420px, (100cqh - 107px) * 1.02);
+  --maou-step: clamp(0px, min(70px, (100cqh - 107px) * 0.3), 93cqw - 100cqh + 125px);
+  --mon-h: min(465px, 100cqh - 107px + var(--maou-step) + 5px);
+  bottom: calc(36px - var(--maou-step));
+  width: min(93cqw, var(--mon-h));
+}
+/* 絵の左右と上下に12%ずつ、火の先と放電が消える余白を取る。 */
+.maou-aura {
+  position: absolute;
+  pointer-events: none;
+  bottom: -12%;
+  left: -12%;
+  width: 124%;
+  height: auto;
+  background: radial-gradient(
+    ellipse 48% 34% at 50% 46%,
+    #894be2ad 40%,
+    #7b47d85e 71%,
+    transparent
+  );
 }
 /* ぬしの大きさは BOSS_FRAMING で決まる。会話などの拡大率を重ねると、頭が名札の裏に入る。 */
 .mon-stage-boss > .monster-art > :is(.monster-art-frame, .mon-ground) {

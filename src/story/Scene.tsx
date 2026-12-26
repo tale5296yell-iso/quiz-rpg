@@ -117,6 +117,8 @@ const FLOATING: Readonly<Record<string, string>> = {
   kaigaraika: 'st-mon-float',
   kabutozame: 'st-mon-float',
   shachigane: 'st-mon-float',
+  shizukazuno: 'st-mon-float',
+  shizumori: 'st-mon-float',
 }
 
 /** 道中だけ、枠に収めた立ち絵を足もとを基準に拡大・縮小する。

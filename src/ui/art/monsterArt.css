@@ -329,3 +329,9 @@
   place-items: center;
   line-height: 1;
 }
+
+/* 翼の左右差を残して胸を起こす。まぶたも含め、影は地面に残す。 */
+:is(.st-mon, .mon-stage-boss) [data-sprite="amatsubasa"] .monster-art-pic {
+  rotate: -8deg;
+  translate: 7% 0;
+}

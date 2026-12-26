@@ -98,7 +98,7 @@ function jewel(c: Brush, ink: Ink) {
   }
 }
 
-function flame(c: Brush, h: number, w: number, twist: number, ink: Ink) {
+export function flame(c: Brush, h: number, w: number, twist: number, ink: Ink = colors.fire) {
   const curl = twist - 0.7 * w
   c.fillStyle = blend(c, -h, 6, `${ink[0]}b0`, ink[1], `${ink[2]}22`)
   c.beginPath()

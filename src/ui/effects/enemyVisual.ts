@@ -3,7 +3,7 @@ import type { Cue } from './timeline.ts'
 /** 敵の技の描画時刻。再生時には絵と音の両方に enemyScale を掛ける。 */
 export const ENEMY_HIT_MS = 250
 
-// 敵の通常攻撃・ためた攻撃の見た目。仲間になったときの attackStyle や、ぬしの全体技とは分ける。
+// 敵の通常攻撃・ためた攻撃の見た目。仲間になったときの attackStyle や、ほかのぬしの全体技とは分ける。
 export type EnemyStyle =
   | 'punch'
   | 'hammer'
@@ -21,6 +21,15 @@ type EnemyVisual = {
   readonly x: number
   readonly y: number
 }
+
+// ゴウエンの炎の先。金色の部分を左端から順にたどる。
+export const FOX_TAILS = [
+  { x: 0.09, y: 0.46 },
+  { x: 0.18, y: 0.17 },
+  { x: 0.48, y: 0.069 },
+  { x: 0.8, y: 0.17 },
+  { x: 0.91, y: 0.45 },
+] as const
 
 // baseId ごとに、立ち絵の左上を (0, 0)、右下を (1, 1) とした位置。絵の形は変えない。
 const visuals: Readonly<Record<string, EnemyVisual>> = {
@@ -158,7 +167,7 @@ const visuals: Readonly<Record<string, EnemyVisual>> = {
   akatosaka: { style: 'flame', x: 0.92, y: 0.36 }, // くちばし
   magutora: { style: 'claw', x: 0.6, y: 0.93 }, // 前に出した爪
   kazandon: { style: 'flame', x: 0.568, y: 0.242 }, // 背中の火口
-  gouen: { style: 'punch', x: 0.32, y: 0.41 }, // 溶岩のグローブ
+  gouen: { style: 'flame', ...FOX_TAILS[0] }, // 通常は左下の尾
   honoodori: { style: 'flame', x: 0.23, y: 0.61 }, // 小さな翼
   // 海の底の神殿
   chinana: { style: 'aqua', x: 0.82, y: 0.19 }, // 口
@@ -200,7 +209,7 @@ const visuals: Readonly<Record<string, EnemyVisual>> = {
   gorotachi: { style: 'bolt', x: 0.32, y: 0.21 }, // 雷雲の尾
   kinwashi: { style: 'claw', x: 0.21, y: 0.83 }, // 伸ばした爪
   kumoryu: { style: 'wind', x: 0.5, y: 0.41 }, // 口
-  amatsubasa: { style: 'wind', x: 0.323, y: 0.531 }, // 胸飾り
+  amatsubasa: { style: 'wind', x: 0.383, y: 0.573 }, // 左に8度回転した絵の外接矩形に対する胸飾り
   tenshiro: { style: 'light', x: 0.5, y: 0.11 }, // 金の輪
 
   // 氷の城塞
@@ -213,7 +222,7 @@ const visuals: Readonly<Record<string, EnemyVisual>> = {
   tsunonaito: { style: 'light', x: 0.6, y: 0.13 }, // 角
   hyougaguma: { style: 'punch', x: 0.15, y: 0.41 }, // 拳
   ookiba: { style: 'ram', x: 0.6, y: 0.59 }, // 牙
-  shizukazuno: { style: 'aqua', x: 0.1, y: 0.12 }, // 杖の先
+  shizukazuno: { style: 'aqua', x: 0.474, y: 0.626 }, // 額の宝石
   kiraoko: { style: 'light', x: 0.52, y: 0.09 }, // 冠
 
   // 闇の森
@@ -255,10 +264,16 @@ export function enemyVisual(baseId: string): EnemyVisual {
   return visual ?? fallback
 }
 
-// ぬしの全体技・たてで防いだときは、従来の専用演出だけにする。
+// 全体技で弾を飛ばすのはゴウエンだけ。たてで防いだときは従来の防御演出だけにする。
 export function enemyStrike(
   cue: Pick<Cue, 'kind' | 'effect' | 'targets' | 'targetAmounts' | 'amount'> | null,
+  baseId?: string,
 ) {
+  if (baseId === 'gouen' && cue?.kind === 'sweep' && cue.effect === 'memberHit') {
+    const sweepTargets = cue.targets.filter((_, i) => (cue.targetAmounts[i] ?? 0) > 0)
+    const target = sweepTargets[0]
+    return target ? { target, strong: true, sweepTargets } : null
+  }
   if (cue?.kind !== 'enemyAttack' && cue?.kind !== 'enemyStrong') return null
   const target = cue.targets[0]
   if (cue.effect !== 'memberHit' || !target || (cue.targetAmounts[0] ?? cue.amount ?? 0) <= 0)

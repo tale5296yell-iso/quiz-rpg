@@ -2,7 +2,7 @@
 // 進み具合、設定、舞台の上の案内、敵のまわりの演出。仲間の顔は舞台に重ねず、すぐ下の なかまの帯に出す。
 // 判断は battleView・sceneView（純粋関数）。ここは表示に徹する。
 
-import { type CSSProperties, type ReactNode, useLayoutEffect, useRef } from 'react'
+import { type CSSProperties, type ReactNode, useLayoutEffect, useMemo, useRef } from 'react'
 import { toPlainText } from '../../../data/furigana.ts'
 import { ART_URLS } from '../../../data/load.ts'
 import type { ArtCatalog } from '../../../data/schema.ts'
@@ -22,6 +22,7 @@ import type { BattleView } from '../../view/battleView.ts'
 import { enemyFooting, enemyLook } from '../../view/sceneView.ts'
 import { MonsterFx } from './BattleFx.tsx'
 import { EnemyAttack } from './EnemyAttack.tsx'
+import { MaouAura } from './MaouAura.tsx'
 
 type Props = {
   readonly view: BattleView
@@ -78,7 +79,7 @@ export function BattleScene({
   tip,
   corner,
 }: Props) {
-  const strike = enemyStrike(cue)
+  const strike = useMemo(() => enemyStrike(cue, view.monster.baseId), [cue, view.monster.baseId])
   const isBoss = view.battle.isBoss
   const stageRef = useRef<HTMLDivElement>(null)
   const tipRef = useRef<HTMLDivElement>(null)
@@ -234,6 +235,7 @@ export function BattleScene({
         className={`mon-stage ${heavyHit ? 'mon-heavy-hit' : ''} ${isBoss ? 'mon-stage-boss' : ''} ${look.join === 'joining' ? 'mon-join' : ''} ${look.join === 'gone' ? 'mon-gone' : ''}`}
         style={isBoss ? bossFraming(view.monster.baseId) : undefined}
       >
+        {isBoss && view.monster.baseId === 'maou' && enemyHp > 0 && <MaouAura />}
         <MonsterArt
           key={look.key}
           placement="battle"

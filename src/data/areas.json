@@ -3707,8 +3707,8 @@
         ],
         "guide": {
           "relaxed": 40,
-          "normal": 40,
-          "challenge": 40
+          "normal": 46,
+          "challenge": 48
         },
         "missions": [
           {

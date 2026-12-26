@@ -92,6 +92,10 @@ it('魔王の城は第2～8面の先頭に話し手を配置。魔王はため�
   expect(monster(castle.bossId).charge).toBe(true)
 })
 
+it('魔王戦はのんびりの目安を保ち、ふつう・ちょうせんは育成後のレベルを案内する', () => {
+  expect(area('castle').stages.at(-1)?.guide).toEqual({ relaxed: 40, normal: 46, challenge: 48 })
+})
+
 describe.each(chapters)(
   '第$order章（$id）',
   ({ id, previous, order, theme, speakers, boss, skill }) => {
@@ -132,7 +136,7 @@ describe.each(chapters)(
       expect(exp.every((e, i) => e > (exp[i - 1] ?? 0))).toBe(true)
     })
     it.each(DIFFICULTIES)(
-      '最終面の4匹とぬしのHP×攻撃力は前章を超え、1.5倍以内（%s）',
+      '最終面のHP×攻撃力の伸びは1.5倍以内、ふつう・ちょうせんの魔王のみ2～2.5倍（%s）',
       (difficulty) => {
         const power = (key: string) => {
           const { hp, attack } = enemyStats(monster(key), difficulty, BALANCE)
@@ -144,12 +148,16 @@ describe.each(chapters)(
           return stage.monsterIds.reduce((sum, key) => sum + power(key), 0)
         }
         const prev = area(previous)
-        for (const ratio of [
-          last(chapter) / last(prev),
-          power(chapter.bossId) / power(prev.bossId),
-        ]) {
-          expect(ratio).toBeGreaterThan(1)
-          expect(ratio).toBeLessThanOrEqual(1.5)
+        const stageRatio = last(chapter) / last(prev)
+        expect(stageRatio).toBeGreaterThan(1)
+        expect(stageRatio).toBeLessThanOrEqual(1.5)
+        const bossRatio = power(chapter.bossId) / power(prev.bossId)
+        if (id === 'castle' && difficulty !== 'relaxed') {
+          expect(bossRatio).toBeGreaterThanOrEqual(2)
+          expect(bossRatio).toBeLessThanOrEqual(2.5)
+        } else {
+          expect(bossRatio).toBeGreaterThan(1)
+          expect(bossRatio).toBeLessThanOrEqual(1.5)
         }
       },
     )

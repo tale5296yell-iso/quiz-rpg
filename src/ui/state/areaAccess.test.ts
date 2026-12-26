@@ -1,11 +1,19 @@
 import { expect, it } from 'vitest'
 import { readyState } from '../../../tests/fixtures/appState.ts'
-import { act, enter, startAction, veteran } from '../../../tests/fixtures/play.ts'
+import {
+  act,
+  answerRight,
+  answerWrong,
+  choose,
+  enter,
+  startAction,
+  veteran,
+} from '../../../tests/fixtures/play.ts'
 import { loadContent } from '../../data/load.ts'
 import type { Save } from '../../data/saveSchema.ts'
 import { BALANCE } from '../../game/balance.ts'
 import { createGameContext } from '../../game/context.ts'
-import type { ActionBody } from '../../game/run.ts'
+import { type ActionBody, canExit } from '../../game/run.ts'
 import { areaSheet, mapSpots, openedByClear, pendingAreaOpen } from '../view/mapView.ts'
 import { stageAction, stageSelectView } from '../view/stageView.ts'
 import { endingScene } from '../view/storyView.ts'
@@ -121,3 +129,39 @@ it('途中の戦闘・修行は再開を止め、休止解除でそのまま再�
     )
   }
 })
+
+it.each([true, false])(
+  '図書館の決着直後から前半へ切替。確定時だけ勝敗を一度反映する（正解 %s）',
+  (correct) => {
+    let pending = enter(save, ctx, 1, 'library')
+    for (let i = 0; i < 100; i++) {
+      pending = (correct ? answerRight : answerWrong)(choose(pending, ctx), ctx)
+      if (!canExit(pending)) break
+      pending = act(pending, { type: 'next' }, ctx)
+    }
+    expect(canExit(pending)).toBe(false)
+    const expected = act(pending, { type: 'next' }, ctx)
+    expect(expected.run?.battle?.phase).toBe(correct ? 'won' : 'lost')
+    const state = stages(loaded(pending), 'forest')
+    for (const area of areas.slice(0, 8)) {
+      const view = stageSelectView(pending, area, ctx, paused)
+      expect(stageAction(view, 0, pending)).toBe('switch')
+    }
+    expect(currentSave(appReducer(state, { type: 'navigate', route: 'map', now }))).toBe(pending)
+    expect(game(state, { type: 'exit' }, startAction(pending, 1, 'forest', 999))).toBe(state)
+    const sent = {
+      type: 'game',
+      seq: pending.eventSeq,
+      bodies: [{ type: 'exit' }, startAction(pending)],
+      via: 'button',
+      now,
+    } as const
+    const moved = appReducer(state, sent)
+    const after = currentSave(moved)
+    expect(after?.run?.areaId).toBe('forest')
+    expect(after?.progress.lossStreaks.library).toEqual(expected.progress.lossStreaks.library)
+    expect(after?.progress.companions).toEqual(expected.progress.companions)
+    expect(after?.bestiary).toMatchObject(expected.bestiary)
+    expect(appReducer(moved, sent)).toBe(moved)
+  },
+)

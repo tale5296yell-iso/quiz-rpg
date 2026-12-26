@@ -7,7 +7,7 @@ import type { Save } from '../../data/saveSchema.ts'
 import type { GameContext } from '../../game/context.ts'
 import { createGameContext } from '../../game/context.ts'
 import { setParty } from '../../game/party.ts'
-import { type ActionBody, step } from '../../game/run.ts'
+import { type ActionBody, canExit, step } from '../../game/run.ts'
 import {
   byCreatedAt,
   markTipSeen,
@@ -340,9 +340,9 @@ function reduce(state: AppState, action: AppAction): AppState {
       if (action.bodies.some((body) => 'areaId' in body && state.paused.includes(body.areaId)))
         return state
       // 休止前の続きは保存したまま。確認済みの「別のステージに変える」だけ許す。
+      const pausedRun = save.run !== null && state.paused.includes(save.run.areaId)
       if (
-        save.run &&
-        state.paused.includes(save.run.areaId) &&
+        pausedRun &&
         !(
           state.route === 'stages' &&
           action.bodies.length === 2 &&
@@ -370,6 +370,13 @@ function reduce(state: AppState, action: AppAction): AppState {
       if (state.route !== 'play' && first.type !== 'startStage' && !fromStages) return state
       let next = save
       let seq = action.seq
+      // 決着済みで「次へ」の直前に中断していたら、確認された切替の中で勝敗を一度だけ反映。
+      // exit または新ステージ開始に失敗した場合は、下の処理で反映ごと取り消す。
+      if (pausedRun && !canExit(save)) {
+        next = step(save, { type: 'next', seq }, ctx)
+        if (next === save) return state
+        seq = next.eventSeq
+      }
       for (const body of action.bodies) {
         const stepped = step(next, { ...body, seq }, ctx)
         if (stepped === next) {

@@ -96,6 +96,7 @@ export type StageSelectView = {
   readonly runTraining: boolean
   /** ほかのエリアで修行中は、金のはねを使った修行を中断させない */
   readonly blocked: boolean
+  readonly pausedRun: boolean
 }
 
 /**
@@ -174,6 +175,7 @@ export function stageSelectView(
     defaultIndex: runStageIndex ?? reachable,
     runStageIndex,
     runTraining: runHere && runStageIndex === null,
+    pausedRun: save.run !== null && paused.includes(save.run.areaId),
     blocked: save.run?.mode === 'training' && !runHere && !paused.includes(save.run.areaId),
   }
 }
@@ -192,7 +194,7 @@ export function stageAction(view: StageSelectView, selected: number, save: Save)
   if (view.runStageIndex === selected) return 'continue'
   if (!chip.reachable) return 'none'
   if (save.run === null) return 'enter'
-  return canExit(save) ? 'switch' : 'none'
+  return view.pausedRun || canExit(save) ? 'switch' : 'none'
 }
 
 /** ステージクリアの画面のまとめ（倒した数と、このステージでもらった経験値。ステージクリアの場面でなければ null） */

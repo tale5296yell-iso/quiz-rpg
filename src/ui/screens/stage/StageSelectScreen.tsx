@@ -170,11 +170,7 @@ export function StageSelectScreen(props: PlayProps) {
     : view.runTraining || view.blocked
       ? say(TRAINING.runFirst)
       : action === 'none'
-        ? say(
-            save.run && state.paused.includes(save.run.areaId)
-              ? STAGE.pausedResult
-              : STAGE.pendingResult,
-          )
+        ? say(STAGE.pendingResult)
         : null
   const showParty = action !== 'continue' && note === null && pick.list.length > 0
   const run = save.run

@@ -47,6 +47,7 @@
     },
     "amatsubasa": {
       "aspect": 1,
+      "calm": true,
       "scale": 1.2
     },
     "tenshiro": {

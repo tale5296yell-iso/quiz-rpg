@@ -112,10 +112,11 @@ export function mapSpots(
   catalog: ArtCatalog,
   save: Save,
   upcomingNames: Readonly<Record<string, string>>,
+  paused: readonly string[] = [],
 ): SpotView[] {
   const map = worldMap(catalog)
   const layout = map === null ? null : mapLayout(catalog, map.backdrop)
-  const byId = new Map(areas.map((a) => [a.id, a]))
+  const byId = new Map(areas.filter((a) => !paused.includes(a.id)).map((a) => [a.id, a]))
   const order: { id: string; pos: readonly [number, number] | null }[] =
     map === null
       ? [...areas].sort((a, b) => a.order - b.order).map((a) => ({ id: a.id, pos: null }))
@@ -131,14 +132,14 @@ export function mapSpots(
   // ③まだクリアしていない遊べるエリア ④遊べるエリアのうち最後のもの
   const last = save.progress.lastAreaId
   const here =
-    save.run?.areaId ??
+    (save.run && playable(save.run.areaId) ? save.run.areaId : undefined) ??
     (last !== null && playable(last) ? last : undefined) ??
     playableIds.find((id) => !cleared.includes(id)) ??
     playableIds[playableIds.length - 1] ??
     null
   const allCleared = playableIds.length > 0 && playableIds.every((id) => cleared.includes(id))
   const soonId = allCleared ? (order.find((o) => !byId.has(o.id))?.id ?? null) : null
-  const nameOf = (id: string) => byId.get(id)?.name ?? upcomingNames[id] ?? id
+  const nameOf = (id: string) => areas.find((a) => a.id === id)?.name ?? upcomingNames[id] ?? id
   const lockedOf = (id: string) => !playable(id) && id !== soonId
   return order.map((o, i) => {
     const prev = order[i - 1]
@@ -153,7 +154,7 @@ export function mapSpots(
       playable: isPlayable,
       marks: {
         here: o.id === here,
-        flag: cleared.includes(o.id),
+        flag: !paused.includes(o.id) && cleared.includes(o.id),
         soon,
         locked,
         hidden: locked,

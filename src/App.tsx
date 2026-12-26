@@ -64,6 +64,7 @@ import { useBgm } from './ui/sound/useBgm.ts'
 import { useSfx } from './ui/sound/useSfx.ts'
 import { appReducer, initialState } from './ui/state/appReducer.ts'
 import { type AppAction, currentSave, playKey, readyCtx } from './ui/state/appState.ts'
+import { pausedAreaIds } from './ui/state/areaAccess.ts'
 import { deviceBackAction } from './ui/state/deviceBack.ts'
 import { planWrites } from './ui/state/persist.ts'
 import { inputGuardMs, sceneKey, screenOf } from './ui/state/screen.ts'
@@ -190,7 +191,12 @@ export function App() {
           ? await loadContent()
           : await loadFixtureContent(source === 'fixtures-full' ? 'full' : 'sparse')
       if (cancelled) return
-      dispatch({ type: 'contentLoaded', content, balance: BALANCE })
+      dispatch({
+        type: 'contentLoaded',
+        content,
+        balance: BALANCE,
+        paused: pausedAreaIds(content.areas, window.location.origin),
+      })
 
       // 物語は、プレイヤーを画面に渡す前に読み終える（起動直後の操作で場面が抜けないように）。
       // 読めなければ、物語なしで遊べる
@@ -437,9 +443,11 @@ export function App() {
     save !== null &&
     ctx !== null &&
     (screen === 'map' || screen === 'stages') &&
+    !(save.run && state.paused.includes(save.run.areaId)) &&
     firstWhistlePrompt(save, ctx)
   const prologue = story !== null && save !== null && onMap ? prologueScene(save, story.has) : null
-  const ending = story !== null && save !== null && onMap ? endingScene(save, story.has) : null
+  const ending =
+    story !== null && save !== null && onMap ? endingScene(save, story.has, state.paused) : null
   const top = mapTop({
     prologue: prologue !== null && whistle === null,
     ending: ending !== null && whistle === null,

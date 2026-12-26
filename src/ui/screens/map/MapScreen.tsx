@@ -116,7 +116,7 @@ export function MapScreen(props: MapScreenProps) {
   // いまクリアしたエリア（ボスに勝ったエリア）。clearedAreaIds の最後は「最後にはじめてクリアしたエリア」なので、
   // やり直しのクリアでは別のエリアを指す（M16 の実装レビューの必須）
   const lastCleared = justCleared ? state.stageAreaId : null
-  const allSpots = mapSpots(ctx.content.areas, ctx.content.art, save, UPCOMING_NAMES)
+  const allSpots = mapSpots(ctx.content.areas, ctx.content.art, save, UPCOMING_NAMES, state.paused)
   // はじめてクリアした直後：クリアの窓を閉じるまで、晴れる予定の入り口は雲の下のまま（M14 の D13）
   const spots = holdReveal(
     allSpots,
@@ -162,7 +162,7 @@ export function MapScreen(props: MapScreenProps) {
   }, [afterClear, joining, nameDelay])
   const trainingOpen =
     quiet && areaOpen === null && !state.settingsOpen && (afterClear === null || cloudsGone)
-      ? pendingTrainingOpen(save, ctx)
+      ? pendingTrainingOpen(save, ctx, state.paused)
       : null
   const open = spots.find((s) => s.id === selected) ?? null
   const openSheet = open === null ? null : areaSheet(open)
@@ -213,7 +213,7 @@ export function MapScreen(props: MapScreenProps) {
     const theme = themeOf(spot.id)
     const crowns = spot.area === undefined || !spot.playable ? null : areaCrowns(save, spot.area)
     // つなげる演出の間は、札を出さない（紙がなじんだ後に「道が つながった！」）
-    const revealed = spot.id === revealId && joining !== 'on'
+    const revealed = spot.playable && spot.id === revealId && joining !== 'on'
     const classes = [
       'spot',
       theme === null ? '' : `at-${theme}`,
@@ -274,7 +274,7 @@ export function MapScreen(props: MapScreenProps) {
             </span>
           </span>
           {spot.marks.flag ? <ClearMedal /> : null}
-          {hasTrainingMark(save, spot.id, ctx) ? (
+          {spot.playable && hasTrainingMark(save, spot.id, ctx) ? (
             <span
               className="spot-training"
               role="img"

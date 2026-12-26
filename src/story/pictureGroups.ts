@@ -11,10 +11,7 @@ export const chapterPictures = {
 
 // 会話の姿は戦闘の絵とは別。キーはぬしの baseId、aspect は透過画像の幅÷高さ。
 export const talkPictures = {
-  gouen: { area: 'volcano', aspect: 0.8611, blink: true },
-  tamategame: { area: 'seatemple', aspect: 1.4575, blink: true },
   amatsubasa: { area: 'skytemple', aspect: 1, blink: false },
-  shizukazuno: { area: 'ice', aspect: 0.9194, blink: false },
 } as const
 
 // 城の道とぬしの間の背景は既存のエリア別キャッシュに残す。k3 は戦闘時の一枚絵。

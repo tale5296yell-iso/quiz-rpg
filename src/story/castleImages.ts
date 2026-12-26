@@ -37,7 +37,6 @@ import img_k11 from './assets/castle/k11.webp'
 import img_k12 from './assets/castle/k12.webp'
 import img_k14 from './assets/castle/k14.webp'
 import img_k15 from './assets/castle/k15.webp'
-import img_lidStar from './assets/castle/lidStar.webp'
 import img_map from './assets/castle/map.webp'
 import img_pouch from './assets/castle/pouch.webp'
 import img_reply from './assets/castle/reply.webp'
@@ -89,7 +88,6 @@ export const images: Readonly<Record<string, string>> = {
   k8: img_k8,
   k9: img_k9,
   kumagon: img_kumagon,
-  lidStar: img_lidStar,
   map: img_map,
   mother: img_mother,
   pouch: img_pouch,

@@ -286,6 +286,13 @@
   bottom: calc(36px + var(--boss-tip-space, 0px));
   width: min(calc(96cqw - 76px), calc(var(--mon-h) * 1.2));
 }
+/* アマツバサは顔が上から約3割。翼と光輪の先は名札の奥まで使い、足元は動かさない。
+   案内が出たらほかのぬしと同じ配置に戻す。 */
+.mon-stage-boss:has([data-sprite="amatsubasa"]):not(:has(+ .scene-tip)) {
+  --room: calc(100cqh - 107px);
+  --mon-h: min(420px, var(--room) + 76px, var(--room) * 1.35);
+  width: min(92cqw, var(--mon-h));
+}
 /* ぬしの大きさは BOSS_FRAMING で決まる。会話などの拡大率を重ねると、頭が名札の裏に入る。 */
 .mon-stage-boss > .monster-art > :is(.monster-art-frame, .mon-ground) {
   --art-scale-cap: 1;

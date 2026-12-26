@@ -192,17 +192,19 @@ export async function deleteCloud(id: string) {
 export function prepareCloudWrite(save: Save) {
   const imported = imports.get(save)
   if (imported !== undefined) {
-    // 新しいIDのファイル移行は、連携情報が使えなくても端末だけに保存できる。
+    // ファイル移行は、連携情報が読めなくても（既存IDでも）端末だけに保存できる。
     const prior = sessions.get(save.id)
-    if (imported === null && !prior) {
+    if (imported === null) {
       let existing: string | null = null
       try {
         existing = localStorage.getItem(key(save.id))
       } catch {
         /* 端末内だけで続ける */
       }
-      if (existing !== null) throw new CloudError()
-      session(save.id, null, null, 'off')
+      if (existing !== null) {
+        if (!prior) throw new CloudError()
+        disconnectCloud(save.id)
+      } else session(save.id, null, null, 'off')
     } else disconnectCloud(save.id)
   }
   const s = sessions.get(save.id)

@@ -299,18 +299,9 @@ const FACE_REGIONS: Readonly<Partial<Record<string, NonNullable<ArtSet['eyes']>>
     rx: 0.1671,
     ry: 0.0741,
   },
-  gouen: {
-    x: 0.51,
-    y: 0.245,
-    rx: 0.085,
-    ry: 0.04,
-  },
-  tamategame: {
-    x: 0.429,
-    y: 0.46,
-    rx: 0.101,
-    ry: 0.055,
-  },
+  shizukazuno: { x: 0.487, y: 0.22, rx: 0.044, ry: 0.035 },
+  gouen: { x: 0.443, y: 0.202, rx: 0.062, ry: 0.035 },
+  tamategame: { x: 0.298, y: 0.49, rx: 0.079, ry: 0.042 },
 }
 
 function faceRegion(image: string, set: ArtSet | undefined) {

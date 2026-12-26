@@ -158,7 +158,7 @@ const visuals: Readonly<Record<string, EnemyVisual>> = {
   akatosaka: { style: 'flame', x: 0.92, y: 0.36 }, // くちばし
   magutora: { style: 'claw', x: 0.6, y: 0.93 }, // 前に出した爪
   kazandon: { style: 'flame', x: 0.568, y: 0.242 }, // 背中の火口
-  gouen: { style: 'punch', x: 0.13, y: 0.31 }, // 溶岩のグローブ
+  gouen: { style: 'punch', x: 0.32, y: 0.41 }, // 溶岩のグローブ
   honoodori: { style: 'flame', x: 0.23, y: 0.61 }, // 小さな翼
   // 海の底の神殿
   chinana: { style: 'aqua', x: 0.82, y: 0.19 }, // 口
@@ -172,7 +172,7 @@ const visuals: Readonly<Record<string, EnemyVisual>> = {
   kabutozame: { style: 'ram', x: 0.799, y: 0.312 }, // かぶと
   ryugu: { style: 'aqua', x: 0.755, y: 0.205 }, // 口
   shachigane: { style: 'ram', x: 0.84, y: 0.431 }, // 金の額当て
-  tamategame: { style: 'aqua', x: 0.43, y: 0.53 }, // 口
+  tamategame: { style: 'aqua', x: 0.31, y: 0.57 }, // 口
   hikariruka: { style: 'light', x: 0.679, y: 0.09 }, // 額の星
 
   // おもちゃの国
@@ -213,7 +213,7 @@ const visuals: Readonly<Record<string, EnemyVisual>> = {
   tsunonaito: { style: 'light', x: 0.6, y: 0.13 }, // 角
   hyougaguma: { style: 'punch', x: 0.15, y: 0.41 }, // 拳
   ookiba: { style: 'ram', x: 0.6, y: 0.59 }, // 牙
-  shizukazuno: { style: 'aqua', x: 0.1, y: 0.13 }, // 杖の先
+  shizukazuno: { style: 'aqua', x: 0.1, y: 0.12 }, // 杖の先
   kiraoko: { style: 'light', x: 0.52, y: 0.09 }, // 冠
 
   // 闇の森

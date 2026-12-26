@@ -11,7 +11,7 @@ import { MonsterArt } from '../components/MonsterArt.tsx'
 import { Ruby } from '../components/Ruby.tsx'
 import { Window } from '../components/Window.tsx'
 import { useDialogBack } from '../effects/useDeviceBack.ts'
-import { quizBook } from '../view/quizBook.ts'
+import { quizBook, reviewChoices } from '../view/quizBook.ts'
 import { MenuScreen } from './MenuScreen.tsx'
 import type { PlayProps } from './shared.ts'
 import './quizBook.css'
@@ -249,9 +249,23 @@ export function QuizBook({
                       <p>{label(breakSentences(entry.question.explanation))}</p>
                     </div>
                   ) : (
-                    <CmdButton variant="primary" wide onClick={guard(() => setAnswer(true))}>
-                      {label(say(BOOK.answer))}
-                    </CmdButton>
+                    <>
+                      <ul className="qb-choices">
+                        {reviewChoices(entry.question).map((choice) => (
+                          <li key={choice}>{label(choice)}</li>
+                        ))}
+                      </ul>
+                      <CmdButton
+                        variant="primary"
+                        wide
+                        onClick={guard(() => {
+                          setAnswer(true)
+                          panel.current?.scrollTo(0, 0)
+                        })}
+                      >
+                        {label(say(BOOK.answer))}
+                      </CmdButton>
+                    </>
                   )}
                   <p className="qb-stat">
                     {label(say(BOOK.shown, { n: entry.shown }))}　

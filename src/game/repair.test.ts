@@ -226,6 +226,24 @@ describe('repairSave：切り詰め', () => {
     expect(runOf(result.save).battle?.enemyHp).toBe(1)
   })
 
+  it('開発用の仮問題を含む中断データは、同じ問題を収録した版でだけ再開する', () => {
+    const save = choose(enter(veteran(30), ctx, 7), ctx, 'ikimono')
+    const run = runOf(save)
+    const battle = run.battle
+    if (!battle?.current) throw new Error('出題中ではありません')
+    const question = { ...battle.current.question, id: 'ikimono-10838' }
+    const preview = {
+      ...save,
+      run: { ...run, battle: { ...battle, current: { ...battle.current, question } } },
+    }
+    const dev = withContent((x) => ({ ...x, questions: [...x.questions, question] }))
+    expect(repairSave(preview, dev).save.run).toEqual(preview.run)
+    expect(repairSave(preview, ctx)).toEqual({
+      save: { ...save, run: null },
+      repairs: ['runDropped'],
+    })
+  })
+
   it('最大値以下なら、そのまま（同じ参照）', () => {
     const save = inBattle()
     const result = repairSave(save, ctx)

@@ -9,6 +9,7 @@ import { toPlainText } from '../../data/furigana.ts'
 import { normalizePlayerName, PLAYER_NAME_MAX } from '../../data/playerName.ts'
 import type { Save } from '../../data/saveSchema.ts'
 import { exportSave } from '../../db/exportImport.ts'
+import { isPreviewQuestion } from '../../game/previewQuestion.ts'
 import { canExit } from '../../game/run.ts'
 import { DIFFICULTIES, DISPLAY_MODES } from '../../game/types.ts'
 import { CLOUD_SETTINGS } from '../../text/cloudSettings.ts'
@@ -396,9 +397,15 @@ export function SettingsModal({
         <CmdButton variant="quiet" wide onClick={guard(() => setCloudOpen(true))}>
           <Ruby text={say(CLOUD_SETTINGS.title)} mode={mode} />
         </CmdButton>
-        <CmdButton variant="quiet" wide onClick={exportFile}>
-          <Ruby text={say(SETTINGS.export)} mode={mode} />
-        </CmdButton>
+        {isPreviewQuestion(save.run?.battle?.current?.question) ? (
+          <p className="menu-note">
+            <Ruby text={say(SETTINGS.previewQuestion)} mode={mode} />
+          </p>
+        ) : (
+          <CmdButton variant="quiet" wide onClick={exportFile}>
+            <Ruby text={say(SETTINGS.export)} mode={mode} />
+          </CmdButton>
+        )}
         {state.exported ? (
           <p role="status" className="menu-note menu-note-ok">
             <span aria-hidden="true" className="mr-1">

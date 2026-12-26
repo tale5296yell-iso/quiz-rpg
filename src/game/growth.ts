@@ -27,7 +27,11 @@ export function bossLossExp(monster: Monster, battle: BattleState, balance: Bala
     floorByRate(
       monster.exp * battle.damageDealt,
       balance.bossDefeatExpRate,
-      enemyStats(monster, battle.difficulty, balance).hp,
+      // HP引き下げ前の戦闘は残HPと累積ダメージの合計を下回る分母にしない。
+      Math.max(
+        enemyStats(monster, battle.difficulty, balance).hp,
+        battle.enemyHp + battle.damageDealt,
+      ),
     )
   )
 }

@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest'
 import { fixtureContext } from '../../../tests/fixtures/content.ts'
 import { answerWrong, battleOf, choose, enter, fresh } from '../../../tests/fixtures/play.ts'
-import { quizBook } from './quizBook.ts'
+import { quizBook, reviewChoices } from './quizBook.ts'
 
 const ctx = fixtureContext('full')
 it('進行中の問題を隠し、答えた後に初めて表示する。復習はセーブを書き換えない', () => {
@@ -11,6 +11,9 @@ it('進行中の問題を隠し、答えた後に初めて表示する。復習�
   const before = JSON.stringify(answered)
   const book = quizBook(answered, ctx)
   expect(book.total).toBe(1)
+  const q = battleOf(asked).current?.question
+  if (!q) throw new Error('出題がありません')
+  expect(reviewChoices(q).sort()).toEqual([q.correct, ...q.wrong].sort())
   expect(book.genres.get('ikimono')).toEqual([
     { question: battleOf(asked).current?.question, shown: 1, correct: 0 },
   ])

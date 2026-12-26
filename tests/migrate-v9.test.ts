@@ -298,6 +298,32 @@ describe('v9 → v10 の途中セーブ', () => {
     ).not.toHaveProperty('legacyDefeatExp')
   })
 
+  it('旧のんびりの全滅直後を保存し直しても読み込めて、以前の割合で1度だけ経験値を配る', () => {
+    const down = defeated()
+    for (const [hp, damage] of [
+      [246, 0],
+      [205, 41],
+    ] as const) {
+      const save = read(
+        old(patch(down, { difficulty: 'relaxed', enemyHp: hp, damageDealt: damage })),
+      )
+      const restored = read(JSON.parse(JSON.stringify(save)))
+      expect(restored).toEqual(save)
+      const lost = act(restored, { type: 'next' }, ctx)
+      expect(battleOf(lost)).not.toHaveProperty('legacyDefeatExp')
+      expect(lost.progress.companions[0]?.exp).toBe(Math.floor((210 * damage) / 246))
+      expect(tryAct(read(lost), { type: 'next' }, ctx)).toEqual(lost)
+    }
+    for (const damage of [1000, 100]) {
+      const save = read(
+        patch(down, { difficulty: 'relaxed', enemyHp: 1177 - damage, damageDealt: damage }),
+      )
+      const lost = act(read(save), { type: 'next' }, ctx)
+      expect(lost.progress.companions[0]?.exp).toBe(Math.floor((210 * damage) / 1177))
+      expect(tryAct(read(lost), { type: 'next' }, ctx)).toEqual(lost)
+    }
+  })
+
   it('旧経験値0と、けいけんアップ・控えの配分を維持する', () => {
     const save = defeated('shinjun-cave')
     const lost = act(read(old(save)), { type: 'next' }, ctx)

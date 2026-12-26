@@ -27,6 +27,7 @@ import {
   STORY_PICTURES_CACHE,
   STORY_PICTURES_MAX_ENTRIES,
 } from './scripts/lib/pwa-files.ts'
+import { packQuestions } from './scripts/lib/question-pack.ts'
 
 /** 画面の地の色（src/index.css の body）。manifest とアドレスバーの色にも使う */
 const GROUND = '#08131b'
@@ -50,6 +51,16 @@ export default defineConfig(({ mode }) => ({
     'import.meta.env.VITE_STORY': JSON.stringify(withStory(mode) ? '1' : ''),
   },
   plugins: [
+    {
+      name: 'pack-questions',
+      apply: 'build',
+      enforce: 'pre',
+      transform(source, id) {
+        const genre = /\/src\/data\/questions\/([a-z]+)\.json$/.exec(id)?.[1]
+        if (!genre) return
+        return { code: JSON.stringify(packQuestions(source, genre)), map: null }
+      },
+    },
     react(),
     tailwindcss(),
     // PWA（M18 の D9。design.md 8.10）：ホーム画面に追加して全画面で開き、1回開いたら電波がなくても遊べる。

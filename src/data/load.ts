@@ -6,6 +6,7 @@ import { BALANCE } from '../game/balance.ts'
 import { artNameFromPath } from './art.ts'
 import { genreFromFileName, type Issue, parseContent, type RawContent } from './parseContent.ts'
 import type { Content } from './schema.ts'
+import { unpackQuestions } from './unpackQuestions.ts'
 
 // 道しるべの背景には同じ名前の紋章を使う。地図と木札も URL のみをここで集める。
 export const ROUTE_URLS = import.meta.glob<string>(
@@ -54,9 +55,10 @@ export class ContentError extends Error {
 /** 検証する前の生の値を読む（テストで警告まで確かめるために公開する） */
 export async function loadRawContent(): Promise<RawContent> {
   const questionEntries = await Promise.all(
-    Object.entries(questionModules).map(
-      async ([path, load]) => [genreFromFileName(path), await load()] as const,
-    ),
+    Object.entries(questionModules).map(async ([path, load]) => {
+      const genre = genreFromFileName(path)
+      return [genre, unpackQuestions(await load(), genre)] as const
+    }),
   )
   const [monsters, areas, retiredIds, art] = await Promise.all([
     import('./monsters.json').then((m) => m.default),
@@ -65,24 +67,6 @@ export async function loadRawContent(): Promise<RawContent> {
     import('./art.json').then((m) => m.default),
   ])
   const questionFiles = Object.fromEntries(questionEntries)
-  // 承認前の問題は開発パネル付きの仮公開でのみ試遊する。本番の問題集とIDは分ける。
-  if (import.meta.env.DEV && import.meta.env.MODE === 'story') {
-    const drafts = import.meta.glob<{ draftId: string; genre: string; warn?: string }[]>(
-      '../../content/drafts/*-v{10,11}.json',
-      { import: 'default' },
-    )
-    for (const [genre, pool] of questionEntries) {
-      if (Array.isArray(pool)) questionFiles[genre] = [...pool]
-    }
-    for (const group of await Promise.all(Object.values(drafts).map((load) => load()))) {
-      for (const { draftId, warn: _warn, ...question } of group) {
-        const pool = questionFiles[question.genre]
-        if (!Array.isArray(pool)) throw new Error(draftId)
-        const number = Number(draftId.split('-').at(-1))
-        pool.push({ ...question, id: `${question.genre}-${10000 + number}` })
-      }
-    }
-  }
   return { questionFiles, monsters, areas, retiredIds, art }
 }
 

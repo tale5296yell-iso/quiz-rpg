@@ -27082,5 +27082,4805 @@
     "id": "tabemono-0412",
     "tsv": "tabemono-20261222-2.tsv",
     "note": "チャットで確認：新問1,100問を個別確認なしで本番反映まで進める一括許可"
+  },
+  "draft-chiri-801": {
+    "status": "OK",
+    "id": "chiri-0409",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-802": {
+    "status": "OK",
+    "id": "chiri-0410",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-803": {
+    "status": "OK",
+    "id": "chiri-0411",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-804": {
+    "status": "OK",
+    "id": "chiri-0412",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-805": {
+    "status": "OK",
+    "id": "chiri-0413",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-806": {
+    "status": "OK",
+    "id": "chiri-0414",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-807": {
+    "status": "OK",
+    "id": "chiri-0415",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-808": {
+    "status": "OK",
+    "id": "chiri-0416",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-809": {
+    "status": "OK",
+    "id": "chiri-0417",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-810": {
+    "status": "OK",
+    "id": "chiri-0418",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-811": {
+    "status": "OK",
+    "id": "chiri-0419",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-812": {
+    "status": "OK",
+    "id": "chiri-0420",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-813": {
+    "status": "OK",
+    "id": "chiri-0421",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-814": {
+    "status": "OK",
+    "id": "chiri-0422",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-815": {
+    "status": "OK",
+    "id": "chiri-0423",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-816": {
+    "status": "OK",
+    "id": "chiri-0424",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-817": {
+    "status": "OK",
+    "id": "chiri-0425",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-818": {
+    "status": "OK",
+    "id": "chiri-0426",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-819": {
+    "status": "OK",
+    "id": "chiri-0427",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-820": {
+    "status": "OK",
+    "id": "chiri-0428",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-821": {
+    "status": "OK",
+    "id": "chiri-0429",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-822": {
+    "status": "OK",
+    "id": "chiri-0430",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-823": {
+    "status": "OK",
+    "id": "chiri-0431",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-824": {
+    "status": "OK",
+    "id": "chiri-0432",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-825": {
+    "status": "OK",
+    "id": "chiri-0433",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-826": {
+    "status": "OK",
+    "id": "chiri-0434",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-827": {
+    "status": "OK",
+    "id": "chiri-0435",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-828": {
+    "status": "OK",
+    "id": "chiri-0436",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-829": {
+    "status": "OK",
+    "id": "chiri-0437",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-830": {
+    "status": "OK",
+    "id": "chiri-0438",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-831": {
+    "status": "OK",
+    "id": "chiri-0439",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-832": {
+    "status": "OK",
+    "id": "chiri-0440",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-833": {
+    "status": "OK",
+    "id": "chiri-0441",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-834": {
+    "status": "OK",
+    "id": "chiri-0442",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-835": {
+    "status": "OK",
+    "id": "chiri-0443",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-836": {
+    "status": "OK",
+    "id": "chiri-0444",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-837": {
+    "status": "OK",
+    "id": "chiri-0445",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-838": {
+    "status": "OK",
+    "id": "chiri-0446",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-839": {
+    "status": "OK",
+    "id": "chiri-0447",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-840": {
+    "status": "OK",
+    "id": "chiri-0448",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-841": {
+    "status": "OK",
+    "id": "chiri-0449",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-842": {
+    "status": "OK",
+    "id": "chiri-0450",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-843": {
+    "status": "OK",
+    "id": "chiri-0451",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-844": {
+    "status": "OK",
+    "id": "chiri-0452",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-845": {
+    "status": "OK",
+    "id": "chiri-0453",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-846": {
+    "status": "OK",
+    "id": "chiri-0454",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-847": {
+    "status": "OK",
+    "id": "chiri-0455",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-848": {
+    "status": "OK",
+    "id": "chiri-0456",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-849": {
+    "status": "OK",
+    "id": "chiri-0457",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-850": {
+    "status": "OK",
+    "id": "chiri-0458",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-851": {
+    "status": "OK",
+    "id": "chiri-0459",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-852": {
+    "status": "OK",
+    "id": "chiri-0460",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-853": {
+    "status": "OK",
+    "id": "chiri-0461",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-854": {
+    "status": "OK",
+    "id": "chiri-0462",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-855": {
+    "status": "OK",
+    "id": "chiri-0463",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-856": {
+    "status": "OK",
+    "id": "chiri-0464",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-857": {
+    "status": "OK",
+    "id": "chiri-0465",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-858": {
+    "status": "OK",
+    "id": "chiri-0466",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-859": {
+    "status": "OK",
+    "id": "chiri-0467",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-860": {
+    "status": "OK",
+    "id": "chiri-0468",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-861": {
+    "status": "OK",
+    "id": "chiri-0469",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-862": {
+    "status": "OK",
+    "id": "chiri-0470",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-863": {
+    "status": "OK",
+    "id": "chiri-0471",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-864": {
+    "status": "OK",
+    "id": "chiri-0472",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-865": {
+    "status": "OK",
+    "id": "chiri-0473",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-866": {
+    "status": "OK",
+    "id": "chiri-0474",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-867": {
+    "status": "OK",
+    "id": "chiri-0475",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-868": {
+    "status": "OK",
+    "id": "chiri-0476",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-869": {
+    "status": "OK",
+    "id": "chiri-0477",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-870": {
+    "status": "OK",
+    "id": "chiri-0478",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-871": {
+    "status": "OK",
+    "id": "chiri-0479",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-872": {
+    "status": "OK",
+    "id": "chiri-0480",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-873": {
+    "status": "OK",
+    "id": "chiri-0481",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-874": {
+    "status": "OK",
+    "id": "chiri-0482",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-875": {
+    "status": "OK",
+    "id": "chiri-0483",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-876": {
+    "status": "OK",
+    "id": "chiri-0484",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-877": {
+    "status": "OK",
+    "id": "chiri-0485",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-878": {
+    "status": "OK",
+    "id": "chiri-0486",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-879": {
+    "status": "OK",
+    "id": "chiri-0487",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-chiri-880": {
+    "status": "OK",
+    "id": "chiri-0488",
+    "tsv": "chiri-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-801": {
+    "status": "OK",
+    "id": "eigo-0420",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-802": {
+    "status": "OK",
+    "id": "eigo-0421",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-803": {
+    "status": "OK",
+    "id": "eigo-0422",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-804": {
+    "status": "OK",
+    "id": "eigo-0423",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-805": {
+    "status": "OK",
+    "id": "eigo-0424",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-806": {
+    "status": "OK",
+    "id": "eigo-0425",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-807": {
+    "status": "OK",
+    "id": "eigo-0426",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-808": {
+    "status": "OK",
+    "id": "eigo-0427",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-809": {
+    "status": "OK",
+    "id": "eigo-0428",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-810": {
+    "status": "OK",
+    "id": "eigo-0429",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-811": {
+    "status": "OK",
+    "id": "eigo-0430",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-812": {
+    "status": "OK",
+    "id": "eigo-0431",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-813": {
+    "status": "OK",
+    "id": "eigo-0432",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-814": {
+    "status": "OK",
+    "id": "eigo-0433",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-815": {
+    "status": "OK",
+    "id": "eigo-0434",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-816": {
+    "status": "OK",
+    "id": "eigo-0435",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-817": {
+    "status": "OK",
+    "id": "eigo-0436",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-818": {
+    "status": "OK",
+    "id": "eigo-0437",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-819": {
+    "status": "OK",
+    "id": "eigo-0438",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-820": {
+    "status": "OK",
+    "id": "eigo-0439",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-821": {
+    "status": "OK",
+    "id": "eigo-0440",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-822": {
+    "status": "OK",
+    "id": "eigo-0441",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-823": {
+    "status": "OK",
+    "id": "eigo-0442",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-824": {
+    "status": "OK",
+    "id": "eigo-0443",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-825": {
+    "status": "OK",
+    "id": "eigo-0444",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-826": {
+    "status": "OK",
+    "id": "eigo-0445",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-827": {
+    "status": "OK",
+    "id": "eigo-0446",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-828": {
+    "status": "OK",
+    "id": "eigo-0447",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-829": {
+    "status": "OK",
+    "id": "eigo-0448",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-830": {
+    "status": "OK",
+    "id": "eigo-0449",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-831": {
+    "status": "OK",
+    "id": "eigo-0450",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-832": {
+    "status": "OK",
+    "id": "eigo-0451",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-833": {
+    "status": "OK",
+    "id": "eigo-0452",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-834": {
+    "status": "OK",
+    "id": "eigo-0453",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-835": {
+    "status": "OK",
+    "id": "eigo-0454",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-836": {
+    "status": "OK",
+    "id": "eigo-0455",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-837": {
+    "status": "OK",
+    "id": "eigo-0456",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-838": {
+    "status": "OK",
+    "id": "eigo-0457",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-839": {
+    "status": "OK",
+    "id": "eigo-0458",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-840": {
+    "status": "OK",
+    "id": "eigo-0459",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-841": {
+    "status": "OK",
+    "id": "eigo-0460",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-842": {
+    "status": "OK",
+    "id": "eigo-0461",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-843": {
+    "status": "OK",
+    "id": "eigo-0462",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-844": {
+    "status": "OK",
+    "id": "eigo-0463",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-845": {
+    "status": "OK",
+    "id": "eigo-0464",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-846": {
+    "status": "OK",
+    "id": "eigo-0465",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-847": {
+    "status": "OK",
+    "id": "eigo-0466",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-848": {
+    "status": "OK",
+    "id": "eigo-0467",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-849": {
+    "status": "OK",
+    "id": "eigo-0468",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-850": {
+    "status": "OK",
+    "id": "eigo-0469",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-851": {
+    "status": "OK",
+    "id": "eigo-0470",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-852": {
+    "status": "OK",
+    "id": "eigo-0471",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-853": {
+    "status": "OK",
+    "id": "eigo-0472",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-854": {
+    "status": "OK",
+    "id": "eigo-0473",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-855": {
+    "status": "OK",
+    "id": "eigo-0474",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-856": {
+    "status": "OK",
+    "id": "eigo-0475",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-857": {
+    "status": "OK",
+    "id": "eigo-0476",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-858": {
+    "status": "OK",
+    "id": "eigo-0477",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-859": {
+    "status": "OK",
+    "id": "eigo-0478",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-860": {
+    "status": "OK",
+    "id": "eigo-0479",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-861": {
+    "status": "OK",
+    "id": "eigo-0480",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-862": {
+    "status": "OK",
+    "id": "eigo-0481",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-863": {
+    "status": "OK",
+    "id": "eigo-0482",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-864": {
+    "status": "OK",
+    "id": "eigo-0483",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-865": {
+    "status": "OK",
+    "id": "eigo-0484",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-866": {
+    "status": "OK",
+    "id": "eigo-0485",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-867": {
+    "status": "OK",
+    "id": "eigo-0486",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-868": {
+    "status": "OK",
+    "id": "eigo-0487",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-869": {
+    "status": "OK",
+    "id": "eigo-0488",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-870": {
+    "status": "OK",
+    "id": "eigo-0489",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-871": {
+    "status": "OK",
+    "id": "eigo-0490",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-872": {
+    "status": "OK",
+    "id": "eigo-0491",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-873": {
+    "status": "OK",
+    "id": "eigo-0492",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-874": {
+    "status": "OK",
+    "id": "eigo-0493",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-875": {
+    "status": "OK",
+    "id": "eigo-0494",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-876": {
+    "status": "OK",
+    "id": "eigo-0495",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-877": {
+    "status": "OK",
+    "id": "eigo-0496",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-878": {
+    "status": "OK",
+    "id": "eigo-0497",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-879": {
+    "status": "OK",
+    "id": "eigo-0498",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-eigo-880": {
+    "status": "OK",
+    "id": "eigo-0499",
+    "tsv": "eigo-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-801": {
+    "status": "OK",
+    "id": "geijutsu-0408",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-802": {
+    "status": "OK",
+    "id": "geijutsu-0409",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-803": {
+    "status": "OK",
+    "id": "geijutsu-0410",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-804": {
+    "status": "OK",
+    "id": "geijutsu-0411",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-805": {
+    "status": "OK",
+    "id": "geijutsu-0412",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-806": {
+    "status": "OK",
+    "id": "geijutsu-0413",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-807": {
+    "status": "OK",
+    "id": "geijutsu-0414",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-808": {
+    "status": "OK",
+    "id": "geijutsu-0415",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-809": {
+    "status": "OK",
+    "id": "geijutsu-0416",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-810": {
+    "status": "OK",
+    "id": "geijutsu-0417",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-811": {
+    "status": "OK",
+    "id": "geijutsu-0418",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-812": {
+    "status": "OK",
+    "id": "geijutsu-0419",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-813": {
+    "status": "OK",
+    "id": "geijutsu-0420",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-814": {
+    "status": "OK",
+    "id": "geijutsu-0421",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-815": {
+    "status": "OK",
+    "id": "geijutsu-0422",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-816": {
+    "status": "OK",
+    "id": "geijutsu-0423",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-817": {
+    "status": "OK",
+    "id": "geijutsu-0424",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-818": {
+    "status": "OK",
+    "id": "geijutsu-0425",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-819": {
+    "status": "OK",
+    "id": "geijutsu-0426",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-820": {
+    "status": "OK",
+    "id": "geijutsu-0427",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-821": {
+    "status": "OK",
+    "id": "geijutsu-0428",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-822": {
+    "status": "OK",
+    "id": "geijutsu-0429",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-823": {
+    "status": "OK",
+    "id": "geijutsu-0430",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-824": {
+    "status": "OK",
+    "id": "geijutsu-0431",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-825": {
+    "status": "OK",
+    "id": "geijutsu-0432",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-826": {
+    "status": "OK",
+    "id": "geijutsu-0433",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-827": {
+    "status": "OK",
+    "id": "geijutsu-0434",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-828": {
+    "status": "OK",
+    "id": "geijutsu-0435",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-829": {
+    "status": "OK",
+    "id": "geijutsu-0436",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-830": {
+    "status": "OK",
+    "id": "geijutsu-0437",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-831": {
+    "status": "OK",
+    "id": "geijutsu-0438",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-832": {
+    "status": "OK",
+    "id": "geijutsu-0439",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-833": {
+    "status": "OK",
+    "id": "geijutsu-0440",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-834": {
+    "status": "OK",
+    "id": "geijutsu-0441",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-835": {
+    "status": "OK",
+    "id": "geijutsu-0442",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-836": {
+    "status": "OK",
+    "id": "geijutsu-0443",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-837": {
+    "status": "OK",
+    "id": "geijutsu-0444",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-838": {
+    "status": "OK",
+    "id": "geijutsu-0445",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-839": {
+    "status": "OK",
+    "id": "geijutsu-0446",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-840": {
+    "status": "OK",
+    "id": "geijutsu-0447",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-841": {
+    "status": "OK",
+    "id": "geijutsu-0448",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-842": {
+    "status": "OK",
+    "id": "geijutsu-0449",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-843": {
+    "status": "OK",
+    "id": "geijutsu-0450",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-844": {
+    "status": "OK",
+    "id": "geijutsu-0451",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-845": {
+    "status": "OK",
+    "id": "geijutsu-0452",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-846": {
+    "status": "OK",
+    "id": "geijutsu-0453",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-847": {
+    "status": "OK",
+    "id": "geijutsu-0454",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-848": {
+    "status": "OK",
+    "id": "geijutsu-0455",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-849": {
+    "status": "OK",
+    "id": "geijutsu-0456",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-850": {
+    "status": "OK",
+    "id": "geijutsu-0457",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-851": {
+    "status": "OK",
+    "id": "geijutsu-0458",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-852": {
+    "status": "OK",
+    "id": "geijutsu-0459",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-853": {
+    "status": "OK",
+    "id": "geijutsu-0460",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-854": {
+    "status": "OK",
+    "id": "geijutsu-0461",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-855": {
+    "status": "OK",
+    "id": "geijutsu-0462",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-856": {
+    "status": "OK",
+    "id": "geijutsu-0463",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-857": {
+    "status": "OK",
+    "id": "geijutsu-0464",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-858": {
+    "status": "OK",
+    "id": "geijutsu-0465",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-859": {
+    "status": "OK",
+    "id": "geijutsu-0466",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-860": {
+    "status": "OK",
+    "id": "geijutsu-0467",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-861": {
+    "status": "OK",
+    "id": "geijutsu-0468",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-862": {
+    "status": "OK",
+    "id": "geijutsu-0469",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-863": {
+    "status": "OK",
+    "id": "geijutsu-0470",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-864": {
+    "status": "OK",
+    "id": "geijutsu-0471",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-865": {
+    "status": "OK",
+    "id": "geijutsu-0472",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-866": {
+    "status": "OK",
+    "id": "geijutsu-0473",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-867": {
+    "status": "OK",
+    "id": "geijutsu-0474",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-868": {
+    "status": "OK",
+    "id": "geijutsu-0475",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-869": {
+    "status": "OK",
+    "id": "geijutsu-0476",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-870": {
+    "status": "OK",
+    "id": "geijutsu-0477",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-871": {
+    "status": "OK",
+    "id": "geijutsu-0478",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-872": {
+    "status": "OK",
+    "id": "geijutsu-0479",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-873": {
+    "status": "OK",
+    "id": "geijutsu-0480",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-874": {
+    "status": "OK",
+    "id": "geijutsu-0481",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-875": {
+    "status": "OK",
+    "id": "geijutsu-0482",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-876": {
+    "status": "OK",
+    "id": "geijutsu-0483",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-877": {
+    "status": "OK",
+    "id": "geijutsu-0484",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-878": {
+    "status": "OK",
+    "id": "geijutsu-0485",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-879": {
+    "status": "OK",
+    "id": "geijutsu-0486",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-geijutsu-880": {
+    "status": "OK",
+    "id": "geijutsu-0487",
+    "tsv": "geijutsu-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-801": {
+    "status": "OK",
+    "id": "ikimono-0410",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-802": {
+    "status": "OK",
+    "id": "ikimono-0411",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-803": {
+    "status": "OK",
+    "id": "ikimono-0412",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-804": {
+    "status": "OK",
+    "id": "ikimono-0413",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-805": {
+    "status": "OK",
+    "id": "ikimono-0414",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-806": {
+    "status": "OK",
+    "id": "ikimono-0415",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-807": {
+    "status": "OK",
+    "id": "ikimono-0416",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-808": {
+    "status": "OK",
+    "id": "ikimono-0417",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-809": {
+    "status": "OK",
+    "id": "ikimono-0418",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-810": {
+    "status": "OK",
+    "id": "ikimono-0419",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-811": {
+    "status": "OK",
+    "id": "ikimono-0420",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-812": {
+    "status": "OK",
+    "id": "ikimono-0421",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-813": {
+    "status": "OK",
+    "id": "ikimono-0422",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-814": {
+    "status": "OK",
+    "id": "ikimono-0423",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-815": {
+    "status": "OK",
+    "id": "ikimono-0424",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-816": {
+    "status": "OK",
+    "id": "ikimono-0425",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-817": {
+    "status": "OK",
+    "id": "ikimono-0426",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-818": {
+    "status": "OK",
+    "id": "ikimono-0427",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-819": {
+    "status": "OK",
+    "id": "ikimono-0428",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-820": {
+    "status": "OK",
+    "id": "ikimono-0429",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-821": {
+    "status": "OK",
+    "id": "ikimono-0430",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-822": {
+    "status": "OK",
+    "id": "ikimono-0431",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-823": {
+    "status": "OK",
+    "id": "ikimono-0432",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-824": {
+    "status": "OK",
+    "id": "ikimono-0433",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-825": {
+    "status": "OK",
+    "id": "ikimono-0434",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-826": {
+    "status": "OK",
+    "id": "ikimono-0435",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-827": {
+    "status": "OK",
+    "id": "ikimono-0436",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-828": {
+    "status": "OK",
+    "id": "ikimono-0437",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-829": {
+    "status": "OK",
+    "id": "ikimono-0438",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-830": {
+    "status": "OK",
+    "id": "ikimono-0439",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-831": {
+    "status": "OK",
+    "id": "ikimono-0440",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-832": {
+    "status": "OK",
+    "id": "ikimono-0441",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-833": {
+    "status": "OK",
+    "id": "ikimono-0442",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-834": {
+    "status": "OK",
+    "id": "ikimono-0443",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-835": {
+    "status": "OK",
+    "id": "ikimono-0444",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-836": {
+    "status": "OK",
+    "id": "ikimono-0445",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-837": {
+    "status": "OK",
+    "id": "ikimono-0446",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-838": {
+    "status": "OK",
+    "id": "ikimono-0447",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-839": {
+    "status": "OK",
+    "id": "ikimono-0448",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-840": {
+    "status": "OK",
+    "id": "ikimono-0449",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-841": {
+    "status": "OK",
+    "id": "ikimono-0450",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-842": {
+    "status": "OK",
+    "id": "ikimono-0451",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-843": {
+    "status": "OK",
+    "id": "ikimono-0452",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-844": {
+    "status": "OK",
+    "id": "ikimono-0453",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-845": {
+    "status": "OK",
+    "id": "ikimono-0454",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-846": {
+    "status": "OK",
+    "id": "ikimono-0455",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-847": {
+    "status": "OK",
+    "id": "ikimono-0456",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-848": {
+    "status": "OK",
+    "id": "ikimono-0457",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-849": {
+    "status": "OK",
+    "id": "ikimono-0458",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-850": {
+    "status": "OK",
+    "id": "ikimono-0459",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-851": {
+    "status": "OK",
+    "id": "ikimono-0460",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-852": {
+    "status": "OK",
+    "id": "ikimono-0461",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-853": {
+    "status": "OK",
+    "id": "ikimono-0462",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-854": {
+    "status": "OK",
+    "id": "ikimono-0463",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-855": {
+    "status": "OK",
+    "id": "ikimono-0464",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-856": {
+    "status": "OK",
+    "id": "ikimono-0465",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-857": {
+    "status": "OK",
+    "id": "ikimono-0466",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-858": {
+    "status": "OK",
+    "id": "ikimono-0467",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-859": {
+    "status": "OK",
+    "id": "ikimono-0468",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-860": {
+    "status": "OK",
+    "id": "ikimono-0469",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-861": {
+    "status": "OK",
+    "id": "ikimono-0470",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-862": {
+    "status": "OK",
+    "id": "ikimono-0471",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-863": {
+    "status": "OK",
+    "id": "ikimono-0472",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-864": {
+    "status": "OK",
+    "id": "ikimono-0473",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-865": {
+    "status": "OK",
+    "id": "ikimono-0474",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-866": {
+    "status": "OK",
+    "id": "ikimono-0475",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-867": {
+    "status": "OK",
+    "id": "ikimono-0476",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-868": {
+    "status": "OK",
+    "id": "ikimono-0477",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-869": {
+    "status": "OK",
+    "id": "ikimono-0478",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-870": {
+    "status": "OK",
+    "id": "ikimono-0479",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-871": {
+    "status": "OK",
+    "id": "ikimono-0480",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-872": {
+    "status": "OK",
+    "id": "ikimono-0481",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-873": {
+    "status": "OK",
+    "id": "ikimono-0482",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-874": {
+    "status": "OK",
+    "id": "ikimono-0483",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-875": {
+    "status": "OK",
+    "id": "ikimono-0484",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-876": {
+    "status": "OK",
+    "id": "ikimono-0485",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-877": {
+    "status": "OK",
+    "id": "ikimono-0486",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-878": {
+    "status": "OK",
+    "id": "ikimono-0487",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-879": {
+    "status": "OK",
+    "id": "ikimono-0488",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-ikimono-880": {
+    "status": "OK",
+    "id": "ikimono-0489",
+    "tsv": "ikimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-801": {
+    "status": "OK",
+    "id": "kotoba-0408",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-802": {
+    "status": "OK",
+    "id": "kotoba-0409",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-803": {
+    "status": "OK",
+    "id": "kotoba-0410",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-804": {
+    "status": "OK",
+    "id": "kotoba-0411",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-805": {
+    "status": "OK",
+    "id": "kotoba-0412",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-806": {
+    "status": "OK",
+    "id": "kotoba-0413",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-807": {
+    "status": "OK",
+    "id": "kotoba-0414",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-808": {
+    "status": "OK",
+    "id": "kotoba-0415",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-809": {
+    "status": "OK",
+    "id": "kotoba-0416",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-810": {
+    "status": "OK",
+    "id": "kotoba-0417",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-811": {
+    "status": "OK",
+    "id": "kotoba-0418",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-812": {
+    "status": "OK",
+    "id": "kotoba-0419",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-813": {
+    "status": "OK",
+    "id": "kotoba-0420",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-814": {
+    "status": "OK",
+    "id": "kotoba-0421",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-815": {
+    "status": "OK",
+    "id": "kotoba-0422",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-816": {
+    "status": "OK",
+    "id": "kotoba-0423",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-817": {
+    "status": "OK",
+    "id": "kotoba-0424",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-818": {
+    "status": "OK",
+    "id": "kotoba-0425",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-819": {
+    "status": "OK",
+    "id": "kotoba-0426",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-820": {
+    "status": "OK",
+    "id": "kotoba-0427",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-821": {
+    "status": "OK",
+    "id": "kotoba-0428",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-822": {
+    "status": "OK",
+    "id": "kotoba-0429",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-823": {
+    "status": "OK",
+    "id": "kotoba-0430",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-824": {
+    "status": "OK",
+    "id": "kotoba-0431",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-825": {
+    "status": "OK",
+    "id": "kotoba-0432",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-826": {
+    "status": "OK",
+    "id": "kotoba-0433",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-827": {
+    "status": "OK",
+    "id": "kotoba-0434",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-828": {
+    "status": "OK",
+    "id": "kotoba-0435",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-829": {
+    "status": "OK",
+    "id": "kotoba-0436",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-830": {
+    "status": "OK",
+    "id": "kotoba-0437",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-831": {
+    "status": "OK",
+    "id": "kotoba-0438",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-832": {
+    "status": "OK",
+    "id": "kotoba-0439",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-833": {
+    "status": "OK",
+    "id": "kotoba-0440",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-834": {
+    "status": "OK",
+    "id": "kotoba-0441",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-835": {
+    "status": "OK",
+    "id": "kotoba-0442",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-836": {
+    "status": "OK",
+    "id": "kotoba-0443",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-837": {
+    "status": "OK",
+    "id": "kotoba-0444",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-838": {
+    "status": "OK",
+    "id": "kotoba-0445",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-839": {
+    "status": "OK",
+    "id": "kotoba-0446",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-840": {
+    "status": "OK",
+    "id": "kotoba-0447",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-841": {
+    "status": "OK",
+    "id": "kotoba-0448",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-842": {
+    "status": "OK",
+    "id": "kotoba-0449",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-843": {
+    "status": "OK",
+    "id": "kotoba-0450",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-844": {
+    "status": "OK",
+    "id": "kotoba-0451",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-845": {
+    "status": "OK",
+    "id": "kotoba-0452",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-846": {
+    "status": "OK",
+    "id": "kotoba-0453",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-847": {
+    "status": "OK",
+    "id": "kotoba-0454",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-848": {
+    "status": "OK",
+    "id": "kotoba-0455",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-849": {
+    "status": "OK",
+    "id": "kotoba-0456",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-850": {
+    "status": "OK",
+    "id": "kotoba-0457",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-851": {
+    "status": "OK",
+    "id": "kotoba-0458",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-852": {
+    "status": "OK",
+    "id": "kotoba-0459",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-853": {
+    "status": "OK",
+    "id": "kotoba-0460",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-854": {
+    "status": "OK",
+    "id": "kotoba-0461",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-855": {
+    "status": "OK",
+    "id": "kotoba-0462",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-856": {
+    "status": "OK",
+    "id": "kotoba-0463",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-857": {
+    "status": "OK",
+    "id": "kotoba-0464",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-858": {
+    "status": "OK",
+    "id": "kotoba-0465",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-859": {
+    "status": "OK",
+    "id": "kotoba-0466",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-860": {
+    "status": "OK",
+    "id": "kotoba-0467",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-861": {
+    "status": "OK",
+    "id": "kotoba-0468",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-862": {
+    "status": "OK",
+    "id": "kotoba-0469",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-863": {
+    "status": "OK",
+    "id": "kotoba-0470",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-864": {
+    "status": "OK",
+    "id": "kotoba-0471",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-865": {
+    "status": "OK",
+    "id": "kotoba-0472",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-866": {
+    "status": "OK",
+    "id": "kotoba-0473",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-867": {
+    "status": "OK",
+    "id": "kotoba-0474",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-868": {
+    "status": "OK",
+    "id": "kotoba-0475",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-869": {
+    "status": "OK",
+    "id": "kotoba-0476",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-870": {
+    "status": "OK",
+    "id": "kotoba-0477",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-871": {
+    "status": "OK",
+    "id": "kotoba-0478",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-872": {
+    "status": "OK",
+    "id": "kotoba-0479",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-873": {
+    "status": "OK",
+    "id": "kotoba-0480",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-874": {
+    "status": "OK",
+    "id": "kotoba-0481",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-875": {
+    "status": "OK",
+    "id": "kotoba-0482",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-876": {
+    "status": "OK",
+    "id": "kotoba-0483",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-877": {
+    "status": "OK",
+    "id": "kotoba-0484",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-878": {
+    "status": "OK",
+    "id": "kotoba-0485",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-879": {
+    "status": "OK",
+    "id": "kotoba-0486",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-kotoba-880": {
+    "status": "OK",
+    "id": "kotoba-0487",
+    "tsv": "kotoba-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-801": {
+    "status": "OK",
+    "id": "norimono-0407",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-802": {
+    "status": "OK",
+    "id": "norimono-0408",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-803": {
+    "status": "OK",
+    "id": "norimono-0409",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-804": {
+    "status": "OK",
+    "id": "norimono-0410",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-805": {
+    "status": "OK",
+    "id": "norimono-0411",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-806": {
+    "status": "OK",
+    "id": "norimono-0412",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-807": {
+    "status": "OK",
+    "id": "norimono-0413",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-808": {
+    "status": "OK",
+    "id": "norimono-0414",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-809": {
+    "status": "OK",
+    "id": "norimono-0415",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-810": {
+    "status": "OK",
+    "id": "norimono-0416",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-811": {
+    "status": "OK",
+    "id": "norimono-0417",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-812": {
+    "status": "OK",
+    "id": "norimono-0418",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-813": {
+    "status": "OK",
+    "id": "norimono-0419",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-814": {
+    "status": "OK",
+    "id": "norimono-0420",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-815": {
+    "status": "OK",
+    "id": "norimono-0421",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-816": {
+    "status": "OK",
+    "id": "norimono-0422",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-817": {
+    "status": "OK",
+    "id": "norimono-0423",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-818": {
+    "status": "OK",
+    "id": "norimono-0424",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-819": {
+    "status": "OK",
+    "id": "norimono-0425",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-820": {
+    "status": "OK",
+    "id": "norimono-0426",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-821": {
+    "status": "OK",
+    "id": "norimono-0427",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-822": {
+    "status": "OK",
+    "id": "norimono-0428",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-823": {
+    "status": "OK",
+    "id": "norimono-0429",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-824": {
+    "status": "OK",
+    "id": "norimono-0430",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-825": {
+    "status": "OK",
+    "id": "norimono-0431",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-826": {
+    "status": "OK",
+    "id": "norimono-0432",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-827": {
+    "status": "OK",
+    "id": "norimono-0433",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-828": {
+    "status": "OK",
+    "id": "norimono-0434",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-829": {
+    "status": "OK",
+    "id": "norimono-0435",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-830": {
+    "status": "OK",
+    "id": "norimono-0436",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-831": {
+    "status": "OK",
+    "id": "norimono-0437",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-832": {
+    "status": "OK",
+    "id": "norimono-0438",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-833": {
+    "status": "OK",
+    "id": "norimono-0439",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-834": {
+    "status": "OK",
+    "id": "norimono-0440",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-835": {
+    "status": "OK",
+    "id": "norimono-0441",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-836": {
+    "status": "OK",
+    "id": "norimono-0442",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-837": {
+    "status": "OK",
+    "id": "norimono-0443",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-838": {
+    "status": "OK",
+    "id": "norimono-0444",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-839": {
+    "status": "OK",
+    "id": "norimono-0445",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-840": {
+    "status": "OK",
+    "id": "norimono-0446",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-841": {
+    "status": "OK",
+    "id": "norimono-0447",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-842": {
+    "status": "OK",
+    "id": "norimono-0448",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-843": {
+    "status": "OK",
+    "id": "norimono-0449",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-844": {
+    "status": "OK",
+    "id": "norimono-0450",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-845": {
+    "status": "OK",
+    "id": "norimono-0451",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-846": {
+    "status": "OK",
+    "id": "norimono-0452",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-847": {
+    "status": "OK",
+    "id": "norimono-0453",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-848": {
+    "status": "OK",
+    "id": "norimono-0454",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-849": {
+    "status": "OK",
+    "id": "norimono-0455",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-850": {
+    "status": "OK",
+    "id": "norimono-0456",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-851": {
+    "status": "OK",
+    "id": "norimono-0457",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-852": {
+    "status": "OK",
+    "id": "norimono-0458",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-853": {
+    "status": "OK",
+    "id": "norimono-0459",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-854": {
+    "status": "OK",
+    "id": "norimono-0460",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-855": {
+    "status": "OK",
+    "id": "norimono-0461",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-856": {
+    "status": "OK",
+    "id": "norimono-0462",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-857": {
+    "status": "OK",
+    "id": "norimono-0463",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-858": {
+    "status": "OK",
+    "id": "norimono-0464",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-859": {
+    "status": "OK",
+    "id": "norimono-0465",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-860": {
+    "status": "OK",
+    "id": "norimono-0466",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-861": {
+    "status": "OK",
+    "id": "norimono-0467",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-862": {
+    "status": "OK",
+    "id": "norimono-0468",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-863": {
+    "status": "OK",
+    "id": "norimono-0469",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-864": {
+    "status": "OK",
+    "id": "norimono-0470",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-865": {
+    "status": "OK",
+    "id": "norimono-0471",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-866": {
+    "status": "OK",
+    "id": "norimono-0472",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-867": {
+    "status": "OK",
+    "id": "norimono-0473",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-868": {
+    "status": "OK",
+    "id": "norimono-0474",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-869": {
+    "status": "OK",
+    "id": "norimono-0475",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-870": {
+    "status": "OK",
+    "id": "norimono-0476",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-871": {
+    "status": "OK",
+    "id": "norimono-0477",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-872": {
+    "status": "OK",
+    "id": "norimono-0478",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-873": {
+    "status": "OK",
+    "id": "norimono-0479",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-874": {
+    "status": "OK",
+    "id": "norimono-0480",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-875": {
+    "status": "OK",
+    "id": "norimono-0481",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-876": {
+    "status": "OK",
+    "id": "norimono-0482",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-877": {
+    "status": "OK",
+    "id": "norimono-0483",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-878": {
+    "status": "OK",
+    "id": "norimono-0484",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-879": {
+    "status": "OK",
+    "id": "norimono-0485",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-norimono-880": {
+    "status": "OK",
+    "id": "norimono-0486",
+    "tsv": "norimono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-801": {
+    "status": "OK",
+    "id": "rekishi-0411",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-802": {
+    "status": "OK",
+    "id": "rekishi-0412",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-803": {
+    "status": "OK",
+    "id": "rekishi-0413",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-804": {
+    "status": "OK",
+    "id": "rekishi-0414",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-805": {
+    "status": "OK",
+    "id": "rekishi-0415",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-806": {
+    "status": "OK",
+    "id": "rekishi-0416",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-807": {
+    "status": "OK",
+    "id": "rekishi-0417",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-808": {
+    "status": "OK",
+    "id": "rekishi-0418",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-809": {
+    "status": "OK",
+    "id": "rekishi-0419",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-810": {
+    "status": "OK",
+    "id": "rekishi-0420",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-811": {
+    "status": "OK",
+    "id": "rekishi-0421",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-812": {
+    "status": "OK",
+    "id": "rekishi-0422",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-813": {
+    "status": "OK",
+    "id": "rekishi-0423",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-814": {
+    "status": "OK",
+    "id": "rekishi-0424",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-815": {
+    "status": "OK",
+    "id": "rekishi-0425",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-816": {
+    "status": "OK",
+    "id": "rekishi-0426",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-817": {
+    "status": "OK",
+    "id": "rekishi-0427",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-818": {
+    "status": "OK",
+    "id": "rekishi-0428",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-819": {
+    "status": "OK",
+    "id": "rekishi-0429",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-820": {
+    "status": "OK",
+    "id": "rekishi-0430",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-821": {
+    "status": "OK",
+    "id": "rekishi-0431",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-822": {
+    "status": "OK",
+    "id": "rekishi-0432",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-823": {
+    "status": "OK",
+    "id": "rekishi-0433",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-824": {
+    "status": "OK",
+    "id": "rekishi-0434",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-825": {
+    "status": "OK",
+    "id": "rekishi-0435",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-826": {
+    "status": "OK",
+    "id": "rekishi-0436",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-827": {
+    "status": "OK",
+    "id": "rekishi-0437",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-828": {
+    "status": "OK",
+    "id": "rekishi-0438",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-829": {
+    "status": "OK",
+    "id": "rekishi-0439",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-830": {
+    "status": "OK",
+    "id": "rekishi-0440",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-831": {
+    "status": "OK",
+    "id": "rekishi-0441",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-832": {
+    "status": "OK",
+    "id": "rekishi-0442",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-833": {
+    "status": "OK",
+    "id": "rekishi-0443",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-834": {
+    "status": "OK",
+    "id": "rekishi-0444",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-835": {
+    "status": "OK",
+    "id": "rekishi-0445",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-836": {
+    "status": "OK",
+    "id": "rekishi-0446",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-837": {
+    "status": "OK",
+    "id": "rekishi-0447",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-838": {
+    "status": "OK",
+    "id": "rekishi-0448",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-839": {
+    "status": "OK",
+    "id": "rekishi-0449",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-840": {
+    "status": "OK",
+    "id": "rekishi-0450",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-841": {
+    "status": "OK",
+    "id": "rekishi-0451",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-842": {
+    "status": "OK",
+    "id": "rekishi-0452",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-843": {
+    "status": "OK",
+    "id": "rekishi-0453",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-844": {
+    "status": "OK",
+    "id": "rekishi-0454",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-845": {
+    "status": "OK",
+    "id": "rekishi-0455",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-846": {
+    "status": "OK",
+    "id": "rekishi-0456",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-847": {
+    "status": "OK",
+    "id": "rekishi-0457",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-848": {
+    "status": "OK",
+    "id": "rekishi-0458",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-849": {
+    "status": "OK",
+    "id": "rekishi-0459",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-850": {
+    "status": "OK",
+    "id": "rekishi-0460",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-851": {
+    "status": "OK",
+    "id": "rekishi-0461",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-852": {
+    "status": "OK",
+    "id": "rekishi-0462",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-853": {
+    "status": "OK",
+    "id": "rekishi-0463",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-854": {
+    "status": "OK",
+    "id": "rekishi-0464",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-855": {
+    "status": "OK",
+    "id": "rekishi-0465",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-856": {
+    "status": "OK",
+    "id": "rekishi-0466",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-857": {
+    "status": "OK",
+    "id": "rekishi-0467",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-858": {
+    "status": "OK",
+    "id": "rekishi-0468",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-859": {
+    "status": "OK",
+    "id": "rekishi-0469",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-860": {
+    "status": "OK",
+    "id": "rekishi-0470",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-861": {
+    "status": "OK",
+    "id": "rekishi-0471",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-862": {
+    "status": "OK",
+    "id": "rekishi-0472",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-863": {
+    "status": "OK",
+    "id": "rekishi-0473",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-864": {
+    "status": "OK",
+    "id": "rekishi-0474",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-865": {
+    "status": "OK",
+    "id": "rekishi-0475",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-866": {
+    "status": "OK",
+    "id": "rekishi-0476",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-867": {
+    "status": "OK",
+    "id": "rekishi-0477",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-868": {
+    "status": "OK",
+    "id": "rekishi-0478",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-869": {
+    "status": "OK",
+    "id": "rekishi-0479",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-870": {
+    "status": "OK",
+    "id": "rekishi-0480",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-871": {
+    "status": "OK",
+    "id": "rekishi-0481",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-872": {
+    "status": "OK",
+    "id": "rekishi-0482",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-873": {
+    "status": "OK",
+    "id": "rekishi-0483",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-874": {
+    "status": "OK",
+    "id": "rekishi-0484",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-875": {
+    "status": "OK",
+    "id": "rekishi-0485",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-876": {
+    "status": "OK",
+    "id": "rekishi-0486",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-877": {
+    "status": "OK",
+    "id": "rekishi-0487",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-878": {
+    "status": "OK",
+    "id": "rekishi-0488",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-879": {
+    "status": "OK",
+    "id": "rekishi-0489",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rekishi-880": {
+    "status": "OK",
+    "id": "rekishi-0490",
+    "tsv": "rekishi-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-801": {
+    "status": "OK",
+    "id": "rika-0408",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-802": {
+    "status": "OK",
+    "id": "rika-0409",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-803": {
+    "status": "OK",
+    "id": "rika-0410",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-804": {
+    "status": "OK",
+    "id": "rika-0411",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-805": {
+    "status": "OK",
+    "id": "rika-0412",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-806": {
+    "status": "OK",
+    "id": "rika-0413",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-807": {
+    "status": "OK",
+    "id": "rika-0414",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-808": {
+    "status": "OK",
+    "id": "rika-0415",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-809": {
+    "status": "OK",
+    "id": "rika-0416",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-810": {
+    "status": "OK",
+    "id": "rika-0417",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-811": {
+    "status": "OK",
+    "id": "rika-0418",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-812": {
+    "status": "OK",
+    "id": "rika-0419",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-813": {
+    "status": "OK",
+    "id": "rika-0420",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-814": {
+    "status": "OK",
+    "id": "rika-0421",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-815": {
+    "status": "OK",
+    "id": "rika-0422",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-816": {
+    "status": "OK",
+    "id": "rika-0423",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-817": {
+    "status": "OK",
+    "id": "rika-0424",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-818": {
+    "status": "OK",
+    "id": "rika-0425",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-819": {
+    "status": "OK",
+    "id": "rika-0426",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-820": {
+    "status": "OK",
+    "id": "rika-0427",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-821": {
+    "status": "OK",
+    "id": "rika-0428",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-822": {
+    "status": "OK",
+    "id": "rika-0429",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-823": {
+    "status": "OK",
+    "id": "rika-0430",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-824": {
+    "status": "OK",
+    "id": "rika-0431",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-825": {
+    "status": "OK",
+    "id": "rika-0432",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-826": {
+    "status": "OK",
+    "id": "rika-0433",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-827": {
+    "status": "OK",
+    "id": "rika-0434",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-828": {
+    "status": "OK",
+    "id": "rika-0435",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-829": {
+    "status": "OK",
+    "id": "rika-0436",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-830": {
+    "status": "OK",
+    "id": "rika-0437",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-831": {
+    "status": "OK",
+    "id": "rika-0438",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-832": {
+    "status": "OK",
+    "id": "rika-0439",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-833": {
+    "status": "OK",
+    "id": "rika-0440",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-834": {
+    "status": "OK",
+    "id": "rika-0441",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-835": {
+    "status": "OK",
+    "id": "rika-0442",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-836": {
+    "status": "OK",
+    "id": "rika-0443",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-837": {
+    "status": "OK",
+    "id": "rika-0444",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-838": {
+    "status": "OK",
+    "id": "rika-0445",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-839": {
+    "status": "OK",
+    "id": "rika-0446",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-840": {
+    "status": "OK",
+    "id": "rika-0447",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-841": {
+    "status": "OK",
+    "id": "rika-0448",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-842": {
+    "status": "OK",
+    "id": "rika-0449",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-843": {
+    "status": "OK",
+    "id": "rika-0450",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-844": {
+    "status": "OK",
+    "id": "rika-0451",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-845": {
+    "status": "OK",
+    "id": "rika-0452",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-846": {
+    "status": "OK",
+    "id": "rika-0453",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-847": {
+    "status": "OK",
+    "id": "rika-0454",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-848": {
+    "status": "OK",
+    "id": "rika-0455",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-849": {
+    "status": "OK",
+    "id": "rika-0456",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-850": {
+    "status": "OK",
+    "id": "rika-0457",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-851": {
+    "status": "OK",
+    "id": "rika-0458",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-852": {
+    "status": "OK",
+    "id": "rika-0459",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-853": {
+    "status": "OK",
+    "id": "rika-0460",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-854": {
+    "status": "OK",
+    "id": "rika-0461",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-855": {
+    "status": "OK",
+    "id": "rika-0462",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-856": {
+    "status": "OK",
+    "id": "rika-0463",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-857": {
+    "status": "OK",
+    "id": "rika-0464",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-858": {
+    "status": "OK",
+    "id": "rika-0465",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-859": {
+    "status": "OK",
+    "id": "rika-0466",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-860": {
+    "status": "OK",
+    "id": "rika-0467",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-861": {
+    "status": "OK",
+    "id": "rika-0468",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-862": {
+    "status": "OK",
+    "id": "rika-0469",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-863": {
+    "status": "OK",
+    "id": "rika-0470",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-864": {
+    "status": "OK",
+    "id": "rika-0471",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-865": {
+    "status": "OK",
+    "id": "rika-0472",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-866": {
+    "status": "OK",
+    "id": "rika-0473",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-867": {
+    "status": "OK",
+    "id": "rika-0474",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-868": {
+    "status": "OK",
+    "id": "rika-0475",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-869": {
+    "status": "OK",
+    "id": "rika-0476",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-870": {
+    "status": "OK",
+    "id": "rika-0477",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-871": {
+    "status": "OK",
+    "id": "rika-0478",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-872": {
+    "status": "OK",
+    "id": "rika-0479",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-873": {
+    "status": "OK",
+    "id": "rika-0480",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-874": {
+    "status": "OK",
+    "id": "rika-0481",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-875": {
+    "status": "OK",
+    "id": "rika-0482",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-876": {
+    "status": "OK",
+    "id": "rika-0483",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-877": {
+    "status": "OK",
+    "id": "rika-0484",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-878": {
+    "status": "OK",
+    "id": "rika-0485",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-879": {
+    "status": "OK",
+    "id": "rika-0486",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-rika-880": {
+    "status": "OK",
+    "id": "rika-0487",
+    "tsv": "rika-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-801": {
+    "status": "OK",
+    "id": "sports-0412",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-802": {
+    "status": "OK",
+    "id": "sports-0413",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-803": {
+    "status": "OK",
+    "id": "sports-0414",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-804": {
+    "status": "OK",
+    "id": "sports-0415",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-805": {
+    "status": "OK",
+    "id": "sports-0416",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-806": {
+    "status": "OK",
+    "id": "sports-0417",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-807": {
+    "status": "OK",
+    "id": "sports-0418",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-808": {
+    "status": "OK",
+    "id": "sports-0419",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-809": {
+    "status": "OK",
+    "id": "sports-0420",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-810": {
+    "status": "OK",
+    "id": "sports-0421",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-811": {
+    "status": "OK",
+    "id": "sports-0422",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-812": {
+    "status": "OK",
+    "id": "sports-0423",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-813": {
+    "status": "OK",
+    "id": "sports-0424",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-814": {
+    "status": "OK",
+    "id": "sports-0425",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-815": {
+    "status": "OK",
+    "id": "sports-0426",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-816": {
+    "status": "OK",
+    "id": "sports-0427",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-817": {
+    "status": "OK",
+    "id": "sports-0428",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-818": {
+    "status": "OK",
+    "id": "sports-0429",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-819": {
+    "status": "OK",
+    "id": "sports-0430",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-820": {
+    "status": "OK",
+    "id": "sports-0431",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-821": {
+    "status": "OK",
+    "id": "sports-0432",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-822": {
+    "status": "OK",
+    "id": "sports-0433",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-823": {
+    "status": "OK",
+    "id": "sports-0434",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-824": {
+    "status": "OK",
+    "id": "sports-0435",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-825": {
+    "status": "OK",
+    "id": "sports-0436",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-826": {
+    "status": "OK",
+    "id": "sports-0437",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-827": {
+    "status": "OK",
+    "id": "sports-0438",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-828": {
+    "status": "OK",
+    "id": "sports-0439",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-829": {
+    "status": "OK",
+    "id": "sports-0440",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-830": {
+    "status": "OK",
+    "id": "sports-0441",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-831": {
+    "status": "OK",
+    "id": "sports-0442",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-832": {
+    "status": "OK",
+    "id": "sports-0443",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-833": {
+    "status": "OK",
+    "id": "sports-0444",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-834": {
+    "status": "OK",
+    "id": "sports-0445",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-835": {
+    "status": "OK",
+    "id": "sports-0446",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-836": {
+    "status": "OK",
+    "id": "sports-0447",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-837": {
+    "status": "OK",
+    "id": "sports-0448",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-838": {
+    "status": "OK",
+    "id": "sports-0449",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-839": {
+    "status": "OK",
+    "id": "sports-0450",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-840": {
+    "status": "OK",
+    "id": "sports-0451",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-841": {
+    "status": "OK",
+    "id": "sports-0452",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-842": {
+    "status": "OK",
+    "id": "sports-0453",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-843": {
+    "status": "OK",
+    "id": "sports-0454",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-844": {
+    "status": "OK",
+    "id": "sports-0455",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-845": {
+    "status": "OK",
+    "id": "sports-0456",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-846": {
+    "status": "OK",
+    "id": "sports-0457",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-847": {
+    "status": "OK",
+    "id": "sports-0458",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-848": {
+    "status": "OK",
+    "id": "sports-0459",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-849": {
+    "status": "OK",
+    "id": "sports-0460",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-850": {
+    "status": "OK",
+    "id": "sports-0461",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-851": {
+    "status": "OK",
+    "id": "sports-0462",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-852": {
+    "status": "OK",
+    "id": "sports-0463",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-853": {
+    "status": "OK",
+    "id": "sports-0464",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-854": {
+    "status": "OK",
+    "id": "sports-0465",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-855": {
+    "status": "OK",
+    "id": "sports-0466",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-856": {
+    "status": "OK",
+    "id": "sports-0467",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-857": {
+    "status": "OK",
+    "id": "sports-0468",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-858": {
+    "status": "OK",
+    "id": "sports-0469",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-859": {
+    "status": "OK",
+    "id": "sports-0470",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-860": {
+    "status": "OK",
+    "id": "sports-0471",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-861": {
+    "status": "OK",
+    "id": "sports-0472",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-862": {
+    "status": "OK",
+    "id": "sports-0473",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-863": {
+    "status": "OK",
+    "id": "sports-0474",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-864": {
+    "status": "OK",
+    "id": "sports-0475",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-865": {
+    "status": "OK",
+    "id": "sports-0476",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-866": {
+    "status": "OK",
+    "id": "sports-0477",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-867": {
+    "status": "OK",
+    "id": "sports-0478",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-868": {
+    "status": "OK",
+    "id": "sports-0479",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-869": {
+    "status": "OK",
+    "id": "sports-0480",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-870": {
+    "status": "OK",
+    "id": "sports-0481",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-871": {
+    "status": "OK",
+    "id": "sports-0482",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-872": {
+    "status": "OK",
+    "id": "sports-0483",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-873": {
+    "status": "OK",
+    "id": "sports-0484",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-874": {
+    "status": "OK",
+    "id": "sports-0485",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-875": {
+    "status": "OK",
+    "id": "sports-0486",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-876": {
+    "status": "OK",
+    "id": "sports-0487",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-877": {
+    "status": "OK",
+    "id": "sports-0488",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-878": {
+    "status": "OK",
+    "id": "sports-0489",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-879": {
+    "status": "OK",
+    "id": "sports-0490",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-sports-880": {
+    "status": "OK",
+    "id": "sports-0491",
+    "tsv": "sports-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-801": {
+    "status": "OK",
+    "id": "tabemono-0413",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-802": {
+    "status": "OK",
+    "id": "tabemono-0414",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-803": {
+    "status": "OK",
+    "id": "tabemono-0415",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-804": {
+    "status": "OK",
+    "id": "tabemono-0416",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-805": {
+    "status": "OK",
+    "id": "tabemono-0417",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-806": {
+    "status": "OK",
+    "id": "tabemono-0418",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-807": {
+    "status": "OK",
+    "id": "tabemono-0419",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-808": {
+    "status": "OK",
+    "id": "tabemono-0420",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-809": {
+    "status": "OK",
+    "id": "tabemono-0421",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-810": {
+    "status": "OK",
+    "id": "tabemono-0422",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-811": {
+    "status": "OK",
+    "id": "tabemono-0423",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-812": {
+    "status": "OK",
+    "id": "tabemono-0424",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-813": {
+    "status": "OK",
+    "id": "tabemono-0425",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-814": {
+    "status": "OK",
+    "id": "tabemono-0426",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-815": {
+    "status": "OK",
+    "id": "tabemono-0427",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-816": {
+    "status": "OK",
+    "id": "tabemono-0428",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-817": {
+    "status": "OK",
+    "id": "tabemono-0429",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-818": {
+    "status": "OK",
+    "id": "tabemono-0430",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-819": {
+    "status": "OK",
+    "id": "tabemono-0431",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-820": {
+    "status": "OK",
+    "id": "tabemono-0432",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-821": {
+    "status": "OK",
+    "id": "tabemono-0433",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-822": {
+    "status": "OK",
+    "id": "tabemono-0434",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-823": {
+    "status": "OK",
+    "id": "tabemono-0435",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-824": {
+    "status": "OK",
+    "id": "tabemono-0436",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-825": {
+    "status": "OK",
+    "id": "tabemono-0437",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-826": {
+    "status": "OK",
+    "id": "tabemono-0438",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-827": {
+    "status": "OK",
+    "id": "tabemono-0439",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-828": {
+    "status": "OK",
+    "id": "tabemono-0440",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-829": {
+    "status": "OK",
+    "id": "tabemono-0441",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-830": {
+    "status": "OK",
+    "id": "tabemono-0442",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-831": {
+    "status": "OK",
+    "id": "tabemono-0443",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-832": {
+    "status": "OK",
+    "id": "tabemono-0444",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-833": {
+    "status": "OK",
+    "id": "tabemono-0445",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-834": {
+    "status": "OK",
+    "id": "tabemono-0446",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-835": {
+    "status": "OK",
+    "id": "tabemono-0447",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-836": {
+    "status": "OK",
+    "id": "tabemono-0448",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-837": {
+    "status": "OK",
+    "id": "tabemono-0449",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-838": {
+    "status": "OK",
+    "id": "tabemono-0450",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-839": {
+    "status": "OK",
+    "id": "tabemono-0451",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-840": {
+    "status": "OK",
+    "id": "tabemono-0452",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-841": {
+    "status": "OK",
+    "id": "tabemono-0453",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-842": {
+    "status": "OK",
+    "id": "tabemono-0454",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-843": {
+    "status": "OK",
+    "id": "tabemono-0455",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-844": {
+    "status": "OK",
+    "id": "tabemono-0456",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-845": {
+    "status": "OK",
+    "id": "tabemono-0457",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-846": {
+    "status": "OK",
+    "id": "tabemono-0458",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-847": {
+    "status": "OK",
+    "id": "tabemono-0459",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-848": {
+    "status": "OK",
+    "id": "tabemono-0460",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-849": {
+    "status": "OK",
+    "id": "tabemono-0461",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-850": {
+    "status": "OK",
+    "id": "tabemono-0462",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-851": {
+    "status": "OK",
+    "id": "tabemono-0463",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-852": {
+    "status": "OK",
+    "id": "tabemono-0464",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-853": {
+    "status": "OK",
+    "id": "tabemono-0465",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-854": {
+    "status": "OK",
+    "id": "tabemono-0466",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-855": {
+    "status": "OK",
+    "id": "tabemono-0467",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-856": {
+    "status": "OK",
+    "id": "tabemono-0468",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-857": {
+    "status": "OK",
+    "id": "tabemono-0469",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-858": {
+    "status": "OK",
+    "id": "tabemono-0470",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-859": {
+    "status": "OK",
+    "id": "tabemono-0471",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-860": {
+    "status": "OK",
+    "id": "tabemono-0472",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-861": {
+    "status": "OK",
+    "id": "tabemono-0473",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-862": {
+    "status": "OK",
+    "id": "tabemono-0474",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-863": {
+    "status": "OK",
+    "id": "tabemono-0475",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-864": {
+    "status": "OK",
+    "id": "tabemono-0476",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-865": {
+    "status": "OK",
+    "id": "tabemono-0477",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-866": {
+    "status": "OK",
+    "id": "tabemono-0478",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-867": {
+    "status": "OK",
+    "id": "tabemono-0479",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-868": {
+    "status": "OK",
+    "id": "tabemono-0480",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-869": {
+    "status": "OK",
+    "id": "tabemono-0481",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-870": {
+    "status": "OK",
+    "id": "tabemono-0482",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-871": {
+    "status": "OK",
+    "id": "tabemono-0483",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-872": {
+    "status": "OK",
+    "id": "tabemono-0484",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-873": {
+    "status": "OK",
+    "id": "tabemono-0485",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-874": {
+    "status": "OK",
+    "id": "tabemono-0486",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-875": {
+    "status": "OK",
+    "id": "tabemono-0487",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-876": {
+    "status": "OK",
+    "id": "tabemono-0488",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-877": {
+    "status": "OK",
+    "id": "tabemono-0489",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-878": {
+    "status": "OK",
+    "id": "tabemono-0490",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-879": {
+    "status": "OK",
+    "id": "tabemono-0491",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-tabemono-880": {
+    "status": "OK",
+    "id": "tabemono-0492",
+    "tsv": "tabemono-20261226.tsv",
+    "note": "チャットで確認。新作800問をすべて採用"
   }
 }

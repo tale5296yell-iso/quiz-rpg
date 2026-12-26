@@ -32,6 +32,10 @@ beforeEach(() => {
   vi.stubGlobal('document', new EventTarget())
   data = new Map()
   vi.stubGlobal('localStorage', {
+    get length() {
+      return data.size
+    },
+    key: (i: number) => [...data.keys()][i] ?? null,
     getItem: (k: string) => data.get(k) ?? null,
     setItem: (k: string, v: string) => data.set(k, v),
     removeItem: (k: string) => data.delete(k),
@@ -164,4 +168,15 @@ it('復元した端末で連携情報を保存できないときは端末のみ�
   })
   expect(await commit()).toBe('localOnly')
   expect(cloudStatus(id)).toBe('unavailable')
+})
+
+it('端末の記録だけ消えて連携が残った場合にもコードから復元できる', async () => {
+  await enableCloud(save, code)
+  finish()
+  finish = startCloud([])
+  stageCloudRestore(newer, code, 2)
+  await prepareCloudWrite(newer)()
+  expect(cloudStatus(id)).toBe('saved')
+  expect(cloudCode(id)).toBe(code)
+  expect(cloudWrite).not.toHaveBeenCalled()
 })

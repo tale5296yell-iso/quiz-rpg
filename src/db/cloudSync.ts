@@ -260,7 +260,17 @@ export function startCloud(players: readonly Save[], skippedIds: readonly string
   for (const s of sessions.values()) clearTimeout(s.timer)
   sessions.clear()
   // 読めない記録も連携情報だけ控え、上書き確認後に限って復元可能にする。送信はしない。
-  for (const id of skippedIds) {
+  // IndexedDB の行だけを失った場合も、残った連携が復元を妨げないようにする。
+  const inactive = new Set(skippedIds)
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const name = localStorage.key(i)
+      if (name?.startsWith(prefix)) inactive.add(name.slice(prefix.length))
+    }
+  } catch {
+    /* ローカル専用の端末では一覧が取得できない場合がある */
+  }
+  for (const id of inactive) {
     try {
       session(id, localStorage.getItem(key(id)), null, 'off')
     } catch {

@@ -298,3 +298,20 @@ describe('出題記録（8.7 の手順 6）', () => {
     expect([...order].sort()).toEqual(['あ', 'い', 'う', 'え'])
   })
 })
+
+describe('のんびりの復習', () => {
+  const ctx = ctxWith([q('a', 1), q('b', 1), q('c', 2), q('d', 2)])
+  const seen = ['a', 'b', 'c']
+  it('★1を見尽くしても直近と別の★1を選び、★2の履歴は残す', () => {
+    expect(resolveStars('ikimono', 1, seen, ['b'], ctx, 'relaxed')).toBe(1)
+    const [picked] = pickQuestion(seedRng(1), 'ikimono', 1, seen, ['b'], ctx, 'relaxed')
+    expect(picked?.question.id).toBe('a')
+    expect(picked?.seenIds).toEqual(['c'])
+  })
+  it('直近にしか★1がなければ★2。ほかのモードは未出題優先のまま', () => {
+    expect(resolveStars('ikimono', 1, seen, ['a', 'b'], ctx, 'relaxed')).toBe(2)
+    for (const mode of ['normal', 'challenge'] as const) {
+      expect(resolveStars('ikimono', 1, seen, ['b'], ctx, mode)).toBe(2)
+    }
+  })
+})

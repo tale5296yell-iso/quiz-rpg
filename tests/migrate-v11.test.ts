@@ -9,6 +9,7 @@ import { parseImportText } from '../src/db/exportImport.ts'
 import { at } from '../src/game/array.ts'
 import { BALANCE } from '../src/game/balance.ts'
 import { createGameContext } from '../src/game/context.ts'
+import { enemyStats } from '../src/game/enemy.ts'
 import { markTipSeen } from '../src/game/save.ts'
 import { beforeV13 } from './fixtures/beforeV13.ts'
 import { deepFreeze } from './fixtures/deepFreeze.ts'
@@ -39,14 +40,22 @@ function oldSave(save: Save) {
   }
 }
 
+// 旧版の残りHPが新しい最大HPを超えている場合だけ、読み込み時の上限補正が入る。
+function cappedBattle(save: Save) {
+  const b = battleOf(save)
+  const enemy = ctx.index.monsterById.get(b.monsterId)
+  if (!enemy || b.isTutorial) return b
+  const hp = enemyStats(enemy, b.difficulty, BALANCE).hp
+  return b.enemyHp > hp ? { ...b, enemyHp: hp } : b
+}
 function restore(save: Save) {
   const raw = deepFreeze(oldSave(save))
   const decoded = decodeSave(raw, ctx)
   if (!decoded.ok) throw new Error(decoded.reason)
-  expect(decoded.repairs).toEqual([])
+  expect(decoded.repairs).toEqual(cappedBattle(save) === battleOf(save) ? [] : ['enemyHpClamped'])
   expect(decoded.save.schemaVersion).toBe(13)
   // 一度移行したセーブを読み直しても、番号が二重にずれない。
-  expect(decodeSave(decoded.save, ctx)).toEqual(decoded)
+  expect(decodeSave(decoded.save, ctx)).toEqual({ ...decoded, repairs: [] })
   return decoded.save
 }
 
@@ -105,7 +114,11 @@ describe('72面の保存から92面へ', () => {
             const resumed = restore(asked)
             expect(resumed.progress).toEqual({ ...asked.progress, reachedStage: { [id]: index } })
             expect(resumed.tutorial.seenTips).toEqual(tips)
-            expect(runOf(resumed)).toMatchObject({ ...runOf(asked), stageIndex: index })
+            expect(runOf(resumed)).toMatchObject({
+              ...runOf(asked),
+              battle: cappedBattle(asked),
+              stageIndex: index,
+            })
             expect(battleOf(resumed).isBoss).toBe(j === count)
             expect(battleOf(answerRight(resumed, ctx)).phase).toBe('result')
           }

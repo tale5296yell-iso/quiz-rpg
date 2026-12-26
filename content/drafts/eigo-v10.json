@@ -1,0 +1,522 @@
+[
+  {
+    "draftId": "draft-eigo-801",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "「ベビーカー」の ベビーって {英語|えいご}で だれ？",
+    "correct": "{赤|あか}ちゃん",
+    "wrong": [
+      "おじいさん",
+      "おばあさん",
+      "お{父|とう}さん"
+    ],
+    "explanation": "baby は {赤|あか}ちゃん。{動物|どうぶつ}の {赤|あか}ちゃんにも {使|つか}うよ。"
+  },
+  {
+    "draftId": "draft-eigo-802",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "{英語|えいご}で「{家族|かぞく}」は？",
+    "correct": "ファミリー",
+    "wrong": [
+      "チーム",
+      "クラス",
+      "グループ"
+    ],
+    "explanation": "family は {家族|かぞく}。{家族|かぞく}の {写真|しゃしん}は family photo だよ。"
+  },
+  {
+    "draftId": "draft-eigo-803",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "トランプの K。{英語|えいご}の「キング」って だれ？",
+    "correct": "{王様|おうさま}",
+    "wrong": [
+      "{王子様|おうじさま}",
+      "お{姫様|ひめさま}",
+      "{魔法使|まほうつか}い"
+    ],
+    "explanation": "king の {初|はじ}めの {文字|もじ}が K。{王冠|おうかん}を かぶって いるね。"
+  },
+  {
+    "draftId": "draft-eigo-804",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "{英語|えいご}で「お{姫様|ひめさま}」は？",
+    "correct": "プリンセス",
+    "wrong": [
+      "プリンス",
+      "キング",
+      "スーパーマン"
+    ],
+    "explanation": "princess は お{姫様|ひめさま}。{王子様|おうじさま}は prince だよ。"
+  },
+  {
+    "draftId": "draft-eigo-805",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "{英語|えいご}の「クイーン」は どの {人|ひと}？",
+    "correct": "{女王|じょおう}",
+    "wrong": [
+      "{大臣|だいじん}",
+      "{兵士|へいし}",
+      "{船長|せんちょう}"
+    ],
+    "explanation": "queen は {女王|じょおう}。{女王|じょおう}バチも queen bee と {呼|よ}ぶよ。"
+  },
+  {
+    "draftId": "draft-eigo-806",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "{英語|えいご}で「{城|しろ}」は？",
+    "correct": "キャッスル",
+    "wrong": [
+      "ホテル",
+      "レストラン",
+      "タワー"
+    ],
+    "explanation": "castle は お{城|しろ}。{砂|すな}で {作|つく}った お{城|しろ}は sandcastle だよ。"
+  },
+  {
+    "draftId": "draft-eigo-807",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "「ライス ボール」の ライスは {何|なに}？",
+    "correct": "{米|こめ}",
+    "wrong": [
+      "{麦|むぎ}",
+      "{豆|まめ}",
+      "{芋|いも}"
+    ],
+    "explanation": "rice は {米|こめ}や ご{飯|はん}。rice ball は おにぎりの ことだよ。"
+  },
+  {
+    "draftId": "draft-eigo-808",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "{英語|えいご}で「{果物|くだもの}」は？",
+    "correct": "フルーツ",
+    "wrong": [
+      "ミート",
+      "ソルト",
+      "ベジタブル"
+    ],
+    "explanation": "fruit は {果物|くだもの}。{果物|くだもの}の {汁|しる}は fruit juice だよ。"
+  },
+  {
+    "draftId": "draft-eigo-809",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "「ハニー トースト」の ハニーは {何|なに}？",
+    "correct": "はちみつ",
+    "wrong": [
+      "{生|なま}クリーム",
+      "{砂糖|さとう}",
+      "{牛乳|ぎゅうにゅう}"
+    ],
+    "explanation": "honey は はちみつ。ミツバチは honeybee だよ。"
+  },
+  {
+    "draftId": "draft-eigo-810",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "「ポップコーン」の コーンは どれ？",
+    "correct": "トウモロコシ",
+    "wrong": [
+      "ニンジン",
+      "カボチャ",
+      "キャベツ"
+    ],
+    "explanation": "corn は トウモロコシ。pop は ぽんと はじける ことだよ。"
+  },
+  {
+    "draftId": "draft-eigo-811",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "{英語|えいご}で「カボチャ」は？",
+    "correct": "パンプキン",
+    "wrong": [
+      "ポテト",
+      "キャロット",
+      "トマト"
+    ],
+    "explanation": "pumpkin は カボチャ。ハロウィーンの お{化|ば}けの ランタンにも なるね。"
+  },
+  {
+    "draftId": "draft-eigo-812",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "「ピーチ ティー」の ピーチは どの {果物|くだもの}？",
+    "correct": "モモ",
+    "wrong": [
+      "リンゴ",
+      "ブドウ",
+      "ミカン"
+    ],
+    "explanation": "peach は モモ。tea は お{茶|ちゃ}の ことだよ。"
+  },
+  {
+    "draftId": "draft-eigo-813",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "「チキン カレー」の チキンは {何|なん}の {肉|にく}？",
+    "correct": "ニワトリ",
+    "wrong": [
+      "ウシ",
+      "ブタ",
+      "ヒツジ"
+    ],
+    "explanation": "chicken は ニワトリの こと。{鶏肉|とりにく}も {同|おな}じ {言葉|ことば}だよ。"
+  },
+  {
+    "draftId": "draft-eigo-814",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "{英語|えいご}で「{砂糖|さとう}」は？",
+    "correct": "シュガー",
+    "wrong": [
+      "バター",
+      "ミルク",
+      "ペッパー"
+    ],
+    "explanation": "sugar は {砂糖|さとう}。{角砂糖|かくざとう}は sugar cube と {言|い}うよ。"
+  },
+  {
+    "draftId": "draft-eigo-815",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "{英語|えいご}の「ソルト」は どんな {味|あじ}？",
+    "correct": "しょっぱい",
+    "wrong": [
+      "{甘|あま}い",
+      "すっぱい",
+      "{苦|にが}い"
+    ],
+    "explanation": "salt は {塩|しお}。{海|うみ}の {水|みず}が しょっぱいのは {塩|しお}が {溶|と}けて いるからだよ。"
+  },
+  {
+    "draftId": "draft-eigo-816",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "{英語|えいご}で「{氷|こおり}」は？",
+    "correct": "アイス",
+    "wrong": [
+      "レイン",
+      "ウインド",
+      "サンド"
+    ],
+    "explanation": "ice は {氷|こおり}。{氷|こおり}の {上|うえ}を {滑|すべ}るのが アイススケートだね。"
+  },
+  {
+    "draftId": "draft-eigo-817",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "「スノーマン」って {雪|ゆき}で {作|つく}る {何|なに}？",
+    "correct": "{雪|ゆき}だるま",
+    "wrong": [
+      "かまくら",
+      "{雪|ゆき}の {壁|かべ}",
+      "{雪玉|ゆきだま}"
+    ],
+    "explanation": "snow は {雪|ゆき}、man は {男|おとこ}の {人|ひと}。{二|ふた}つを {合|あ}わせて snowman だよ。"
+  },
+  {
+    "draftId": "draft-eigo-818",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "{英語|えいご}で「{風|かぜ}」は？",
+    "correct": "ウインド",
+    "wrong": [
+      "ムーン",
+      "スター",
+      "サン"
+    ],
+    "explanation": "wind は {風|かぜ}。{風|かぜ}の {強|つよ}い {日|ひ}は windy と {言|い}うよ。"
+  },
+  {
+    "draftId": "draft-eigo-819",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "{英語|えいご}の「クラウド」。{空|そら}に {浮|う}かぶ どれ？",
+    "correct": "{雲|くも}",
+    "wrong": [
+      "{太陽|たいよう}",
+      "{月|つき}",
+      "{星|ほし}"
+    ],
+    "explanation": "cloud は {雲|くも}。{雲|くも}が {多|おお}い {空|そら}は cloudy だよ。"
+  },
+  {
+    "draftId": "draft-eigo-820",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "{英語|えいご}で「{森|もり}」は？",
+    "correct": "フォレスト",
+    "wrong": [
+      "リバー",
+      "レイク",
+      "マウンテン"
+    ],
+    "explanation": "forest は {木|き}が たくさん {生|は}えて いる {森|もり}の ことだよ。"
+  },
+  {
+    "draftId": "draft-eigo-821",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "「リーフ パイ」の リーフは {木|き}の どの {部分|ぶぶん}？",
+    "correct": "{葉|は}",
+    "wrong": [
+      "{根|ね}",
+      "{枝|えだ}",
+      "{実|み}"
+    ],
+    "explanation": "leaf は {葉|は}っぱ。{葉|は}の {形|かたち}を した パイなんだね。"
+  },
+  {
+    "draftId": "draft-eigo-822",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "{英語|えいご}で「{島|しま}」は？",
+    "correct": "アイランド",
+    "wrong": [
+      "ビーチ",
+      "ヒル",
+      "オーシャン"
+    ],
+    "explanation": "island は {周|まわ}りを {水|みず}に {囲|かこ}まれた {島|しま}の ことだよ。"
+  },
+  {
+    "draftId": "draft-eigo-823",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "{英語|えいご}の「ドルフィン」は {海|うみ}に いる どれ？",
+    "correct": "イルカ",
+    "wrong": [
+      "イソギンチャク",
+      "エビ",
+      "カニ"
+    ],
+    "explanation": "dolphin は イルカ。イルカの ショーは dolphin show だよ。"
+  },
+  {
+    "draftId": "draft-eigo-824",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "{英語|えいご}で「サメ」は？",
+    "correct": "シャーク",
+    "wrong": [
+      "ホエール",
+      "ペンギン",
+      "オクトパス"
+    ],
+    "explanation": "shark は サメ。{大|おお}きな ジンベエザメは whale shark だよ。"
+  },
+  {
+    "draftId": "draft-eigo-825",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "{英語|えいご}の「タイガー」は どの {動物|どうぶつ}？",
+    "correct": "トラ",
+    "wrong": [
+      "キリン",
+      "ゾウ",
+      "カバ"
+    ],
+    "explanation": "tiger は トラ。しま {模様|もよう}が {目印|めじるし}だね。"
+  },
+  {
+    "draftId": "draft-eigo-826",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "「シープ」の {毛|け}で セーターを {編|あ}んだよ。どの {動物|どうぶつ}？",
+    "correct": "ヒツジ",
+    "wrong": [
+      "ウマ",
+      "ウシ",
+      "ブタ"
+    ],
+    "explanation": "sheep は ヒツジ。ヒツジの {毛|け}は wool と {言|い}うよ。"
+  },
+  {
+    "draftId": "draft-eigo-827",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "{英語|えいご}で「カエル」は？",
+    "correct": "フロッグ",
+    "wrong": [
+      "スネーク",
+      "ダック",
+      "マウス"
+    ],
+    "explanation": "frog は カエル。オタマジャクシは tadpole と {言|い}うよ。"
+  },
+  {
+    "draftId": "draft-eigo-828",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "{英語|えいご}で「アヒル」は？",
+    "correct": "ダック",
+    "wrong": [
+      "ペンギン",
+      "スワン",
+      "イーグル"
+    ],
+    "explanation": "duck は アヒルや カモ。お{風呂|ふろ}に {浮|う}かべる ゴムの アヒルは rubber duck だよ。"
+  },
+  {
+    "draftId": "draft-eigo-829",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "{英語|えいご}の「ビー」。ぶんぶん {飛|と}ぶ {虫|むし}は？",
+    "correct": "ハチ",
+    "wrong": [
+      "セミ",
+      "トンボ",
+      "ホタル"
+    ],
+    "explanation": "bee は ミツバチや マルハナバチの {仲間|なかま}だよ。"
+  },
+  {
+    "draftId": "draft-eigo-830",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "{雨|あめ}の {日|ひ}の {長靴|ながぐつ}を {英語|えいご}で {言|い}うと？",
+    "correct": "レインブーツ",
+    "wrong": [
+      "レインコート",
+      "スニーカー",
+      "サンダル"
+    ],
+    "explanation": "boots は {足首|あしくび}より {上|うえ}まで ある {靴|くつ}。rain boots は {雨|あめ}の {日|ひ}の {長靴|ながぐつ}だよ。"
+  },
+  {
+    "draftId": "draft-eigo-831",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "{英語|えいご}で「{靴下|くつした}」は どれ？",
+    "correct": "ソックス",
+    "wrong": [
+      "シャツ",
+      "コート",
+      "グローブ"
+    ],
+    "explanation": "socks は {靴下|くつした}。{片方|かたほう}だけなら sock と {言|い}うよ。"
+  },
+  {
+    "draftId": "draft-eigo-832",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "{英語|えいご}の「バッグ」。{何|なに}を {持|も}って いく？",
+    "correct": "かばん",
+    "wrong": [
+      "{帽子|ぼうし}",
+      "{靴|くつ}",
+      "{時計|とけい}"
+    ],
+    "explanation": "bag は かばんや {袋|ふくろ}。{買|か}い{物|もの}{袋|ぶくろ}は shopping bag だよ。"
+  },
+  {
+    "draftId": "draft-eigo-833",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "「ネックレス」の ネックは {体|からだ}の どこ？",
+    "correct": "{首|くび}",
+    "wrong": [
+      "{腕|うで}",
+      "{腰|こし}",
+      "{胸|むね}"
+    ],
+    "explanation": "neck は {首|くび}。{首|くび}に {巻|ま}く ネクタイにも neck が {入|はい}って いるよ。"
+  },
+  {
+    "draftId": "draft-eigo-834",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "{英語|えいご}で「{鍵|かぎ}」は？",
+    "correct": "キー",
+    "wrong": [
+      "ドア",
+      "ボタン",
+      "ベル"
+    ],
+    "explanation": "key は {鍵|かぎ}。{鍵穴|かぎあな}は keyhole だよ。"
+  },
+  {
+    "draftId": "draft-eigo-835",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "{英語|えいご}の「ミラー」に {映|うつ}ったよ。{何|なに}に {映|うつ}った？",
+    "correct": "{鏡|かがみ}",
+    "wrong": [
+      "{壁|かべ}",
+      "{床|ゆか}",
+      "{天井|てんじょう}"
+    ],
+    "explanation": "mirror は {鏡|かがみ}。{手鏡|てかがみ}は hand mirror だよ。"
+  },
+  {
+    "draftId": "draft-eigo-836",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "{英語|えいご}で「{箱|はこ}」は？",
+    "correct": "ボックス",
+    "wrong": [
+      "カップ",
+      "ボトル",
+      "プレート"
+    ],
+    "explanation": "box は {箱|はこ}。お{弁当箱|べんとうばこ}は lunch box と {言|い}うよ。"
+  },
+  {
+    "draftId": "draft-eigo-837",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "「バースデー カード」の デーは どんな {意味|いみ}？",
+    "correct": "{日|ひ}",
+    "wrong": [
+      "{年|とし}",
+      "{月|つき}",
+      "{週|しゅう}"
+    ],
+    "explanation": "day は {日|ひ}。{生|う}まれた {日|ひ}が birthday だよ。"
+  },
+  {
+    "draftId": "draft-eigo-838",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "{英語|えいご}で「{夢|ゆめ}」は？",
+    "correct": "ドリーム",
+    "wrong": [
+      "ナイト",
+      "ベッド",
+      "モーニング"
+    ],
+    "explanation": "dream は {夢|ゆめ}。{寝|ね}て {見|み}る {夢|ゆめ}も {将来|しょうらい}の {夢|ゆめ}も そう {言|い}うよ。"
+  },
+  {
+    "draftId": "draft-eigo-839",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "「スタート！」と いう {合図|あいず}。{何|なに}を する？",
+    "correct": "{始|はじ}める",
+    "wrong": [
+      "{終|お}わる",
+      "{休|やす}む",
+      "{戻|もど}る"
+    ],
+    "explanation": "start は {始|はじ}める こと。{走|はし}り {始|はじ}める {線|せん}は スタートラインだね。"
+  },
+  {
+    "draftId": "draft-eigo-840",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "「キャッチ ボール」の キャッチは どんな {動|うご}き？",
+    "correct": "{受|う}け{取|と}る",
+    "wrong": [
+      "{蹴|け}る",
+      "{投|な}げる",
+      "{転|ころ}がす"
+    ],
+    "explanation": "catch は {捕|つか}まえる こと。ボールが {飛|と}んで きたら {両手|りょうて}で キャッチ！"
+  }
+]

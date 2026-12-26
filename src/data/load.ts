@@ -64,7 +64,26 @@ export async function loadRawContent(): Promise<RawContent> {
     import('./retired-ids.json').then((m) => m.default),
     import('./art.json').then((m) => m.default),
   ])
-  return { questionFiles: Object.fromEntries(questionEntries), monsters, areas, retiredIds, art }
+  const questionFiles = Object.fromEntries(questionEntries)
+  // 承認前の★1は開発パネル付きの仮公開でのみ試遊する。本番の問題集とIDは分ける。
+  if (import.meta.env.DEV && import.meta.env.MODE === 'story') {
+    const drafts = import.meta.glob<{ draftId: string; genre: string; warn?: string }[]>(
+      '../../content/drafts/*-v10.json',
+      { import: 'default' },
+    )
+    for (const [genre, pool] of questionEntries) {
+      if (Array.isArray(pool)) questionFiles[genre] = [...pool]
+    }
+    for (const group of await Promise.all(Object.values(drafts).map((load) => load()))) {
+      for (const { draftId, warn: _warn, ...question } of group) {
+        const pool = questionFiles[question.genre]
+        if (!Array.isArray(pool)) throw new Error(draftId)
+        const number = Number(draftId.split('-').at(-1))
+        pool.push({ ...question, id: `${question.genre}-${10000 + number}` })
+      }
+    }
+  }
+  return { questionFiles, monsters, areas, retiredIds, art }
 }
 
 async function loadUncached(): Promise<Content> {

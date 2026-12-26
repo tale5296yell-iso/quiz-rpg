@@ -870,7 +870,7 @@ export const BALANCE = {
     ...arts(['shizumori-darkforest'], '闇隠れ', { ct: 6, turns: 2 }, { ct: 5, turns: 2 }),
   },
   difficultyWeights: {
-    relaxed: [40, 30, 20, 8, 2],
+    relaxed: [70, 20, 7, 2, 1],
     normal: [15, 25, 30, 20, 10],
     challenge: [2, 8, 20, 30, 40],
   },
@@ -879,7 +879,7 @@ export const BALANCE = {
   weaknessMultiplier: 2,
   enemyFavoriteResist: 1,
   enemyScale: {
-    relaxed: { hp: 1, attack: 1 },
+    relaxed: { hp: 0.78, attack: 1 },
     // ふつう・ちょうせん は大人向け（いその決定 2026-12-11）。歯ごたえは攻撃の痛さで出し、HP は控えめ（戦いを長くしない）
     normal: { hp: 1.5, attack: 2.2 },
     challenge: { hp: 1.8, attack: 2.4 },
@@ -903,65 +903,65 @@ export const BALANCE = {
     castle: { base: 835 },
   },
   bossStats: {
-    'kumagon-forest': { hp: { relaxed: 40, normal: 86, challenge: 96 }, attack: { relaxed: 5 } },
+    'kumagon-forest': { hp: { relaxed: 22, normal: 86, challenge: 96 }, attack: { relaxed: 5 } },
     'oodakon-cave': {
-      hp: { relaxed: 170, normal: 263, challenge: 284 },
+      hp: { relaxed: 102, normal: 263, challenge: 284 },
       attack: { relaxed: 7, normal: 15, challenge: 16 },
     },
     'shishiou-ruins': {
-      hp: { relaxed: 181, normal: 328, challenge: 341 },
+      hp: { relaxed: 109, normal: 328, challenge: 341 },
       attack: { relaxed: 9, normal: 20, challenge: 21 },
     },
     'kabaron-fruit': {
-      hp: { relaxed: 276, normal: 474, challenge: 507 },
+      hp: { relaxed: 166, normal: 474, challenge: 507 },
       attack: { relaxed: 10, normal: 21, challenge: 23 },
     },
     'yukiosa-snow': {
-      hp: { relaxed: 305, normal: 551, challenge: 612 },
+      hp: { relaxed: 183, normal: 551, challenge: 612 },
       attack: { relaxed: 11, normal: 23, challenge: 25 },
     },
     'mikeondo-festival': {
-      hp: { relaxed: 458, normal: 911, challenge: 1050 },
+      hp: { relaxed: 275, normal: 911, challenge: 1050 },
       attack: { relaxed: 17, normal: 30, challenge: 32 },
     },
     'takumin-factory': {
-      hp: { relaxed: 569, normal: 1132, challenge: 1298 },
+      hp: { relaxed: 341, normal: 1132, challenge: 1298 },
       attack: { relaxed: 18, normal: 31, challenge: 33 },
     },
     'tenmon-observatory': {
-      hp: { relaxed: 780, normal: 1696, challenge: 1840 },
+      hp: { relaxed: 468, normal: 1696, challenge: 1840 },
       attack: { relaxed: 21, normal: 38, challenge: 39 },
     },
     'shokan-library': {
-      hp: { relaxed: 937, normal: 2162, challenge: 2343 },
+      hp: { relaxed: 562, normal: 2162, challenge: 2343 },
       attack: { relaxed: 21, normal: 38, challenge: 39 },
     },
     'gouen-volcano': {
-      hp: { relaxed: 1177, normal: 2563, challenge: 3018 },
+      hp: { relaxed: 706, normal: 2563, challenge: 3018 },
       attack: { relaxed: 21, normal: 39 },
     },
     'tamategame-seatemple': {
-      hp: { relaxed: 1310, normal: 2750, challenge: 3300 },
+      hp: { relaxed: 786, normal: 2750, challenge: 3300 },
       attack: { relaxed: 24, normal: 44, challenge: 45 },
     },
     'nikoperi-toyland': {
-      hp: { relaxed: 1430, normal: 3200, challenge: 3720 },
+      hp: { relaxed: 858, normal: 3200, challenge: 3720 },
       attack: { relaxed: 26, normal: 46, challenge: 48 },
     },
     'amatsubasa-skytemple': {
-      hp: { relaxed: 1620, normal: 3660, challenge: 4230 },
+      hp: { relaxed: 972, normal: 3660, challenge: 4230 },
       attack: { relaxed: 30, normal: 51, challenge: 53 },
     },
     'shizukazuno-ice': {
-      hp: { relaxed: 1850, normal: 4130, challenge: 4820 },
+      hp: { relaxed: 1110, normal: 4130, challenge: 4820 },
       attack: { relaxed: 32, normal: 54, challenge: 56 },
     },
     'maou-castle': {
-      hp: { relaxed: 2440, normal: 5330, challenge: 6150 },
+      hp: { relaxed: 1300, normal: 5330, challenge: 6150 },
       attack: { relaxed: 36, normal: 60, challenge: 62 },
     },
     'shizumori-darkforest': {
-      hp: { relaxed: 2120, normal: 4700, challenge: 5500 },
+      hp: { relaxed: 1272, normal: 4700, challenge: 5500 },
       attack: { relaxed: 34, normal: 57, challenge: 59 },
     },
   },

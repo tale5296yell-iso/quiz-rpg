@@ -28,7 +28,7 @@ describe('v8 → v9（M21）', () => {
   })
 
   for (const file of files) {
-    it(`${file}：今の版で読め、新しい欄のほかは変わらない`, () => {
+    it(`${file}：今の版で読め、新しい欄と敵HPの上限補正のほかは変わらない`, () => {
       const raw = deepFreeze(JSON.parse(readFileSync(resolve(DIR, file), 'utf8')))
       const decoded = decodeSave(raw, production)
       if (!decoded.ok) throw new Error(`読めません: ${decoded.reason}`)
@@ -45,7 +45,13 @@ describe('v8 → v9（M21）', () => {
                 battle:
                   raw.run.battle === null
                     ? null
-                    : { ...raw.run.battle, tailwind: null, iceHeart: null, shadowHide: null },
+                    : {
+                        ...raw.run.battle,
+                        enemyHp: Math.min(5, raw.run.battle.enemyHp),
+                        tailwind: null,
+                        iceHeart: null,
+                        shadowHide: null,
+                      },
                 mode: 'stage',
                 legacySkills: true,
                 legacyZakoCount: true,

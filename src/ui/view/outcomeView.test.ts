@@ -128,13 +128,15 @@ describe('outcomeView', () => {
       const run = runOf(boss)
       const battle = run.battle
       if (!battle) throw new Error('戦闘中ではありません')
+      // のんびりでは、最大HPの半分を削って負ける条件を固定する。
+      const damage = difficulty === 'relaxed' ? 11 : 20
       const lost = fightUntilEnd(
         {
           ...boss,
           run: {
             ...run,
             members: run.members.map((m) => ({ ...m, hp: 1 })),
-            battle: { ...battle, enemyHp: battle.enemyHp - 20, damageDealt: 20 },
+            battle: { ...battle, enemyHp: battle.enemyHp - damage, damageDealt: damage },
           },
         },
         game,

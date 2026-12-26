@@ -36,10 +36,10 @@ const ctx = (() => {
   return createGameContext(content, BALANCE)
 })()
 
-function read(raw: unknown): Save {
+function read(raw: unknown, clamped = false): Save {
   const result = decodeSave(raw, ctx)
   if (!result.ok) throw new Error(result.reason)
-  expect(result.repairs).toEqual([])
+  expect(result.repairs).toEqual(clamped ? ['enemyHpClamped'] : [])
   return result.save
 }
 
@@ -105,9 +105,14 @@ function defeated(id = 'kinokon-forest', areaId = 'volcano'): Save {
 
 describe('v9 → v10 の途中セーブ', () => {
   it('固定表を140体×全難易度で照合する。旧最大HP候補は各版の値を受け付ける', () => {
-    // 仮公開で強さを変えた9体の移行先は、当時の v10 のHPで照合する。
+    // 移行先は当時の v10 の倍率・ぬしHPで照合する。
+    const v10Balance = {
+      ...BALANCE,
+      enemyScale: { ...BALANCE.enemyScale, relaxed: { hp: 1, attack: 1 } },
+    }
     // 試作版の新しい値は level-enemies.test.ts で全難易度を別に検査する。
     const v10Hp = new Map([
+      ['kumagon-forest', { relaxed: 40, normal: 86, challenge: 96 }],
       ['oodakon-cave', { relaxed: 165, normal: 249, challenge: 275 }],
       ['shishiou-ruins', { relaxed: 181, normal: 306, challenge: 326 }],
       ['kabaron-fruit', { relaxed: 270, normal: 460, challenge: 492 }],
@@ -129,7 +134,7 @@ describe('v9 → v10 の途中セーブ', () => {
       expect(oldBases).toContain(monster.hp)
       for (const difficulty of DIFFICULTIES) {
         const max =
-          v10Hp.get(monsterId)?.[difficulty] ?? enemyStats(monster, difficulty, BALANCE).hp
+          v10Hp.get(monsterId)?.[difficulty] ?? enemyStats(monster, difficulty, v10Balance).hp
         expect({ relaxed, normal, challenge }[difficulty], monsterId).toBe(max)
         for (const base of oldBases) {
           const oldMax = Math.ceil(base * { relaxed: 1, normal: 1.5, challenge: 1.8 }[difficulty])
@@ -193,11 +198,16 @@ describe('v9 → v10 の途中セーブ', () => {
       [10, 4, 15],
     ] as const) {
       const raw = deepFreeze(old(patch(cave, { enemyHp, damageDealt })))
-      const restored = read(raw)
-      expect(battleOf(restored)).toMatchObject({ enemyHp: hp, damageDealt: 19 - hp })
+      // v10への移行後、現在ののんびりの上限（19×0.78切り上げ）だけを適用する。
+      const restored = read(raw, hp > 15)
+      expect(battleOf(restored)).toMatchObject({ enemyHp: Math.min(15, hp), damageDealt: 19 - hp })
       expect(read(restored)).toEqual(restored)
       const file = JSON.stringify({ app: 'shitteru-quest', kind: 'save', save: raw })
-      expect(parseImportText(file, ctx)).toEqual({ ok: true, save: restored, repairs: [] })
+      expect(parseImportText(file, ctx)).toEqual({
+        ok: true,
+        save: restored,
+        repairs: hp > 15 ? ['enemyHpClamped'] : [],
+      })
     }
     for (const [enemyHp, damageDealt] of [
       [14, 1],
@@ -247,7 +257,9 @@ describe('v9 → v10 の途中セーブ', () => {
     const question = choose(enter(veteran(), ctx), ctx)
     const monster = ctx.index.monsterById.get(battleOf(question).monsterId)
     if (!monster) throw new Error('相手がいません')
-    expect(read(old(patch(question, { enemyHp: monster.hp })))).toEqual({
+    expect(
+      read(old(patch(question, { enemyHp: monster.hp })), battleOf(question).enemyHp < monster.hp),
+    ).toEqual({
       ...question,
       run: {
         ...runOf(question),

@@ -2,7 +2,7 @@
 // 字は2つの層：インクの層（SVG フィルターで線のふちをゆらす）と、ふりがなの層（活字。ゆがませない）。
 // 読み上げには全文をそのまま渡す。読んでいる間は曲を小さくする。
 
-import { type CSSProperties, useEffect, useId, useRef, useState } from 'react'
+import { type CSSProperties, type ReactNode, useEffect, useId, useRef, useState } from 'react'
 import { toPlainText } from '../data/furigana.ts'
 import type { DisplayMode } from '../game/types.ts'
 import { STORY_LABEL, type StoryLetter } from '../text/story.ts'
@@ -20,12 +20,14 @@ export function LetterPaper({
   letter,
   mode,
   heading,
+  logButton,
   closing = false,
   onClose,
 }: {
   readonly letter: StoryLetter
   readonly mode: DisplayMode
   readonly heading: string
+  readonly logButton?: ReactNode
   /** 机ごと片づけている間（会話の場面で、次の窓へ進むとき） */
   readonly closing?: boolean
   readonly onClose: () => void
@@ -52,6 +54,11 @@ export function LetterPaper({
       paper.removeEventListener('scroll', check)
     }
   }, [])
+  const band = (
+    <p className="lt-band ruby-lines">
+      <Ruby text={heading} mode={mode} />
+    </p>
+  )
   return (
     <div
       ref={desk}
@@ -60,9 +67,14 @@ export function LetterPaper({
       aria-modal="true"
       aria-label={toPlainText(heading)}
     >
-      <p className="lt-band ruby-lines">
-        <Ruby text={heading} mode={mode} />
-      </p>
+      {logButton ? (
+        <div className="lt-log-head">
+          {logButton}
+          {band}
+        </div>
+      ) : (
+        band
+      )}
       <LetterSheet letter={letter} mode={mode} />
       <div className="lt-foot">
         {more ? (

@@ -7,7 +7,9 @@ import type { StoryScene } from '../ui/view/storyView.ts'
 import { CastleLight } from './CastleLight.tsx'
 import { castleLetter, castlePages, type Page, questions } from './castleScript.ts'
 import { LetterPaper } from './LetterPaper.tsx'
+import { readLetter } from './logEntries.ts'
 import { Scene } from './Scene.tsx'
+import { useStoryLog } from './StoryLog.tsx'
 import { sceneSteps } from './sceneSteps.ts'
 import './castle.css'
 
@@ -82,9 +84,10 @@ function CastlePlayer({
   const checkpoint = useRef(0)
   const [quiet, setQuiet] = useState(false)
   const isEnding = scene.kind === 'won' || scene.kind === 'ending'
+  const log = useStoryLog(index, mode)
   const input = useInputGuard(
-    String(index),
-    false,
+    `${index}:${log.open}`,
+    log.open,
     page?.kind === 'pause' && id === 340
       ? 1450
       : page?.kind === 'pause' || id === 158 || id === 160 || (id >= 337 && id <= 343)
@@ -122,7 +125,9 @@ function CastlePlayer({
       if (url) new Image().src = url
     }
   }, [index, pages, page])
+  const currentLine = () => (page?.text ? { speaker: voice || null, text: page.text } : null)
   function move() {
+    log.remember(page?.kind === 'letter' ? readLetter(castleLetter) : currentLine())
     if (page?.kind === 'letter') onLetterRead?.()
     setHint(false)
     if (index + 1 < pages.length) setIndex(index + 1)
@@ -162,7 +167,13 @@ function CastlePlayer({
         </button>
       )}
       {page.kind === 'letter' ? (
-        <LetterPaper letter={castleLetter} heading="いそへ" mode={mode} onClose={press(move)} />
+        <LetterPaper
+          letter={castleLetter}
+          heading="いそへ"
+          mode={mode}
+          logButton={log.button(currentLine)}
+          onClose={press(move)}
+        />
       ) : last ? (
         <div className="cq-finish">
           {stage}
@@ -247,6 +258,8 @@ function CastlePlayer({
           )}
         </>
       )}
+      {page.kind !== 'letter' && log.button(currentLine)}
+      {log.dialog}
     </section>
   )
 }

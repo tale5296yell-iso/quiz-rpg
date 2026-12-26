@@ -27,9 +27,11 @@ import { CHALLENGE_HOLD_MS, CHALLENGE_MS, ChallengeBack, ChallengeBand } from '.
 import { talkPortraits } from './deferredPictures.ts'
 import { storyText } from './glue.ts'
 import { LetterPaper, LetterSheet } from './LetterPaper.tsx'
+import { type LogEntry, readLetter, speakerName, typedSoFar } from './logEntries.ts'
 import { nextRoadUrl, RoadWalk, returnToRoad } from './RoadWalk.tsx'
 import { pictureUrl, SceneLayer } from './SceneLayer.tsx'
 import { SHARD_LAND_MS, ShardFall } from './ShardFall.tsx'
+import { useStoryLog } from './StoryLog.tsx'
 import { faceOf, standsFar } from './sceneArt.ts'
 import {
   artKey,
@@ -224,6 +226,7 @@ export function Scene({
   })
   const { index, under, turn, at: shownAt } = shown
   const step = steps[index]
+  const log = useStoryLog(index, mode)
   const [revealed, setRevealed] = useState(false)
   /** 押されたら、待たずに全部出す */
   const lead = revealed ? 0 : shown.wait
@@ -342,8 +345,8 @@ export function Scene({
   }, [stillMs, index])
   // 会話から手紙に替わった直後の連打で、手紙を閉じてしまわないように
   const stepGuard = useInputGuard(
-    `${step?.kind}:${layerStart(steps, index)}`,
-    false,
+    `${step?.kind}:${layerStart(steps, index)}:${log.open}`,
+    log.open,
     INPUT_GUARD_MS,
   )
   // 次の窓へ：絵が替わるなら、前の1枚を下に残して、次の1枚を上から溶かす
@@ -388,6 +391,17 @@ export function Scene({
   }, [under, meltMs, melted])
   if (step === undefined) return null
 
+  // この場面で実際に出た文だけ。途中から再開したり、手紙まで飛ばしたりしても先を見せない。
+  const currentLine = (): LogEntry | null => {
+    if (step.kind !== 'talk' && step.kind !== 'card') return null
+    const elapsed = performance.now() - shownAt
+    if (!revealed && elapsed < 0) return null
+    const text = storyText(step.line.text, mode)
+    return {
+      speaker: speakerName(step.line, monsterOf(step.line.who, ctx)?.name),
+      text: step.kind === 'talk' && !revealed && !reduced ? typedSoFar(text, elapsed) : text,
+    }
+  }
   // 別れ終わる時。入り口の会話は、そのあとステージ一覧へふわっと移る
   const goneAt = partMs(stage !== null, reduced)
   const go = (to: number | null) => {
@@ -425,6 +439,7 @@ export function Scene({
       return
     }
     // 窓が閉じる・開く所と、絵が替わる所は、前の窓を閉じてから。続く窓は、すぐ替える
+    log.remember(step.kind === 'letter' ? readLetter(step.letter) : currentLine())
     const turns = !over && turnOf(steps, index, to) !== null
     if (turns || (step.kind !== 'card' && (!hasBox(step) || !hasBox(steps[to])))) setClosing(to)
     else show(to)
@@ -655,12 +670,23 @@ export function Scene({
         {leaving && !parting ? (
           <div className="st-mist" style={{ animationDuration: `${leaveMs}ms` }} />
         ) : null}
+        {!leaving &&
+        closing === null &&
+        letter === null &&
+        (step.kind !== 'still' || awaitsTap(step))
+          ? log.button(currentLine)
+          : null}
         {!parting &&
         !title &&
         letter === null &&
         canSkip(scene) &&
         skippable(scene, index, steps.length - (isPause(steps.at(-1)) ? 1 : 0)) ? (
-          <button type="button" className="st-skip" onClick={guard(() => go(skipTo(steps, index)))}>
+          <button
+            type="button"
+            className="st-skip"
+            disabled={log.open}
+            onClick={guard(() => go(skipTo(steps, index)))}
+          >
             <Ruby text={STORY_LABEL.skip} mode={mode} />
             <span aria-hidden="true">▶▶</span>
           </button>
@@ -671,6 +697,7 @@ export function Scene({
           letter={letter}
           mode={mode}
           heading={STORY_LABEL.letterGot}
+          logButton={log.button(currentLine, closing !== null || leaving)}
           closing={closing !== null || leaving}
           onClose={stepGuard(
             guard(() => {
@@ -682,6 +709,7 @@ export function Scene({
           )}
         />
       )}
+      {log.dialog}
     </>
   )
 }
@@ -720,13 +748,6 @@ function partMs(withMonster: boolean, reduced: boolean): number {
   return withMonster ? PART_MS.withMonster : PART_MS.windowOnly
 }
 
-/** 人の名前（モンスターの名前はコンテンツから） */
-const PERSON_NAME: Readonly<Record<string, string | undefined>> = {
-  iso: STORY_LABEL.iso,
-  mother: STORY_LABEL.mother,
-  father: STORY_LABEL.father,
-}
-
 /** 名前の札。地の文は付けない */
 function SpeakerName({
   line,
@@ -737,11 +758,11 @@ function SpeakerName({
   readonly name: string | undefined
   readonly mode: StorySceneProps['mode']
 }) {
-  const text = PERSON_NAME[line.who] ?? name ?? null
+  const text = speakerName(line, name)
   if (text === null) return null
   return (
     <span className="st-name">
-      <Ruby text={line.together ? STORY_LABEL.iso + 'と' + text : text} mode={mode} />
+      <Ruby text={text} mode={mode} />
     </span>
   )
 }

@@ -1006,9 +1006,6 @@
 .lt-text[data-friend] {
   font-family: "Iso Friend", "Iso Friend Sample", "Zen Maru Gothic", sans-serif;
 }
-.lt-text[data-friend] .lt-line {
-  text-wrap: balance;
-}
 .lt-text[data-friend] .lt-line:only-child {
   /* 15章は署名なしで一行だけ。紙の内側（画面幅から両側の余白を引く）に収める。 */
   margin: 0;
@@ -1021,6 +1018,9 @@
   inset: 0;
 }
 .lt-line {
+  /* 小さな画面でも一行におよそ13文字。筆跡ごとの原寸を上限にする。 */
+  font-size: min(1em, max(19px, (100vw - 74px) / 13));
+  text-wrap: balance;
   margin: 0 0 3px;
   line-height: 1.5;
   transform-origin: left;
@@ -1031,24 +1031,22 @@
 }
 .lt-word {
   display: inline-block;
-  margin-right: 0.24em;
+  margin-right: 0.16em;
   white-space: nowrap;
 }
 .lt-text[data-long] .lt-line:empty {
   height: 0.7em;
 }
-.lt-text[data-long] .lt-word {
-  display: inline;
-  white-space: normal;
+.lt-word:last-child {
+  margin-right: 0;
 }
 .lt-ch {
   display: inline-block;
   white-space: pre;
   -webkit-text-stroke: var(--pen) currentColor;
 }
-.lt-text[data-long] .lt-ch[data-stop] {
-  display: inline;
-  white-space: normal;
+.lt-ch[data-stop] {
+  width: 0.66em;
 }
 .lt-text rt {
   font-family: "Zen Maru Gothic", sans-serif;
@@ -1075,18 +1073,17 @@
 /* 紙に続きがあるときの印（下まで読んだら消える） */
 .lt-more {
   position: absolute;
-  top: -44px;
-  left: 50%;
+  top: -42px;
+  right: 0;
   z-index: 2;
-  width: 34px;
-  height: 34px;
-  margin-left: -17px;
-  border-radius: 50%;
+  width: 16px;
+  height: 22px;
+  border-radius: 6px 0 0 6px;
   background: rgb(58 34 4 / 0.82);
   color: #fff3c0;
-  font-size: 16px;
+  font-size: 12px;
   font-style: normal;
-  line-height: 34px;
+  line-height: 22px;
   text-align: center;
   pointer-events: none;
   animation: st-bob 1s ease-in-out infinite;

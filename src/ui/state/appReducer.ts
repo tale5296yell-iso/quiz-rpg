@@ -34,6 +34,7 @@ export function initialState(device: DeviceSettings, playtestLog: PlaytestLog): 
     route: 'title',
     stageAreaId: null,
     settingsOpen: false,
+    renameOpen: false,
     spellMenuOpen: false,
     confirmExit: false,
     device,
@@ -56,6 +57,7 @@ export function initialState(device: DeviceSettings, playtestLog: PlaytestLog): 
 /** 場面が変わるときに閉じるもの（モーダル・その場だけの知らせ） */
 const CLOSED = {
   settingsOpen: false,
+  renameOpen: false,
   spellMenuOpen: false,
   confirmExit: false,
   notice: null,
@@ -420,6 +422,34 @@ function reduce(state: AppState, action: AppAction): AppState {
       return replacePlayer(state, { ...changed, updatedAt: action.now })
     }
 
+    case 'editName':
+      // プレイヤー選択・作成中は、直前に遊んでいた人の ID が残る場合がある。
+      if (
+        state.renameOpen === action.open ||
+        !state.settingsOpen ||
+        state.confirmExit ||
+        state.route === 'title' ||
+        state.route === 'select' ||
+        state.route === 'create' ||
+        currentSave(state) === null
+      )
+        return state
+      return { ...state, renameOpen: action.open }
+    case 'renamePlayer': {
+      const save = currentSave(state)
+      if (!state.renameOpen || save === null || save.id !== action.playerId) return state
+      const name = normalizePlayerName(action.name)
+      if (name === null || name === save.profile.name) return state
+      return {
+        ...replacePlayer(state, {
+          ...save,
+          profile: { ...save.profile, name },
+          updatedAt: action.now,
+        }),
+        renameOpen: false,
+        exported: false,
+      }
+    }
     case 'spellMenu':
       return state.spellMenuOpen === action.open ? state : { ...state, spellMenuOpen: action.open }
     case 'settings':
@@ -428,6 +458,7 @@ function reduce(state: AppState, action: AppAction): AppState {
         : {
             ...state,
             settingsOpen: action.open,
+            renameOpen: false,
             spellMenuOpen: false,
             confirmExit: false,
             exported: false,

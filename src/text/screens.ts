@@ -385,6 +385,11 @@ export const DEFEAT = {
 
 export const SETTINGS = {
   heading: t('label', 'メニュー'),
+  rename: t('wide', '{名前|なまえ}を {変|か}える'),
+  newName: t('label', '{新|あたら}しい {名前|なまえ}'),
+  useName: t('wide', 'この {名前|なまえ}に する'),
+  nameLength: t('note', '1〜8{文字|もじ}で {入|い}れてね'),
+  nameSymbol: t('note', '{使|つか}えない {記号|きごう}が あるよ'),
   battleSpeed: t('label', '{攻撃|こうげき}の {速|はや}さ'),
   battleSpeedNote: t('label', '{仲間|なかま}と {敵|てき}の {演出|えんしゅつ}だけ'),
   standardBattle: t('half', '{標準|ひょうじゅん}'),

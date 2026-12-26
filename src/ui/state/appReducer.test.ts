@@ -14,7 +14,8 @@ import { WIN_INPUT_GUARD_MS } from '../effects/playback.ts'
 import { UI_TIP } from '../view/battleView.ts'
 import { appReducer } from './appReducer.ts'
 import { type AppAction, type AppState, currentSave, isPlaying, playKey } from './appState.ts'
-import { inputGuardMs, type Screen, screenOf } from './screen.ts'
+import { planWrites } from './persist.ts'
+import { inputGuardMs, type Screen, sceneKey, screenOf } from './screen.ts'
 
 let clock = 1_000_000
 
@@ -431,6 +432,65 @@ describe('appReducer：開発用の操作（D21・C4）', () => {
   it('debug の関数が同じ save を返したら、何もしない', () => {
     const s = ready()
     expect(dispatch(s, { type: 'debug', apply: (save) => save })).toBe(s)
+  })
+})
+
+describe('設定から名前を変える', () => {
+  function edit(state: AppState) {
+    const settings = dispatch(state, { type: 'settings', open: true, now: clock })
+    return dispatch(settings, { type: 'editName', open: true })
+  }
+
+  it('冒険の途中でも選択中の人だけを同じ ID で保存し、重複操作は捨てる', () => {
+    const battleState = enterForest(ready())
+    const before = saveOf(battleState)
+    const other = { ...before, id: 'p2' }
+    const editing = edit({ ...battleState, players: [before, other] })
+    const change = {
+      type: 'renamePlayer',
+      playerId: before.id,
+      name: '  あいうえおかき🌸 ',
+      now: clock + 100,
+    } as const
+    expect(dispatch(editing, { ...change, playerId: other.id })).toBe(editing)
+    const changed = dispatch(editing, change)
+    const after = saveOf(changed)
+    expect(after).toEqual({
+      ...before,
+      profile: { ...before.profile, name: 'あいうえおかき🌸' },
+      updatedAt: change.now,
+    })
+    expect(after.run).toBe(before.run)
+    expect(changed.players[1]).toBe(other)
+    expect(changed.playtestLog.players.p1?.name).toBe(after.profile.name)
+    expect(planWrites(editing.players, changed.players, changed.storage, []).writes).toEqual([
+      after,
+    ])
+    expect(changed.settingsOpen).toBe(true)
+    expect(changed.renameOpen).toBe(false)
+    expect(sceneKey(editing, 'battle', false)).not.toBe(sceneKey(changed, 'battle', false))
+    expect(dispatch(changed, change)).toBe(changed)
+  })
+
+  it('使えない名前・変更なし・取り消した後の確定は保存しない', () => {
+    const editing = edit(ready())
+    const change = { type: 'renamePlayer', playerId: 'p1', now: clock, name: 'たろう' } as const
+    for (const name of ['  ', ' はなこ ', 'あいうえおかきくけ', '{名|な}', 'a|b']) {
+      expect(dispatch(editing, { ...change, name })).toBe(editing)
+    }
+    const cancelled = dispatch(editing, { type: 'editName', open: false })
+    expect(cancelled.players).toBe(editing.players)
+    expect(dispatch(cancelled, change)).toBe(cancelled)
+    const closed = dispatch(editing, { type: 'settings', open: false, now: clock })
+    expect(closed.renameOpen).toBe(false)
+    expect(dispatch(closed, change)).toBe(closed)
+  })
+
+  it('プレイヤー選択前は前の人の ID が残っていても開かない', () => {
+    for (const route of ['title', 'select', 'create'] as const) {
+      const state = dispatch(ready(), { type: 'navigate', route, now: clock })
+      expect(edit(state).renameOpen).toBe(false)
+    }
   })
 })
 

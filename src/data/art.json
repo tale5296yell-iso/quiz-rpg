@@ -100,7 +100,8 @@
       "scale": 1
     },
     "shizukazuno": {
-      "aspect": 0.9183,
+      "aspect": 0.9194,
+      "calm": true,
       "scale": 1.2
     },
     "kiraoko": {
@@ -1495,7 +1496,8 @@
       }
     },
     "gouen": {
-      "aspect": 0.8609
+      "aspect": 0.8042,
+      "calm": true
     },
     "honoodori": {
       "aspect": 0.9833,
@@ -1585,7 +1587,8 @@
       }
     },
     "tamategame": {
-      "aspect": 1
+      "aspect": 1.4575,
+      "calm": true
     },
     "hikariruka": {
       "aspect": 0.7708,

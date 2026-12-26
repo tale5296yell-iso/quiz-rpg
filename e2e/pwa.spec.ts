@@ -320,7 +320,7 @@ test('火山の道とすみか、ゴウエンは通信復帰で保存され、�
   expect(await files()).toEqual([])
   await context.setOffline(false)
   await expect.poll(files, { timeout: 60_000 }).toEqual([
-    'gouen', // 戦闘時のまぶたは lids.ts で描画。目閉じの画像は会話専用。
+    'gouen', // 戦闘と会話のまぶたは共通で lids.ts から描画。
     'volcano-field-1',
     'volcano-field-2',
     'volcano-field-3',

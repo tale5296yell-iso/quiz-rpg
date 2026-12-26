@@ -63,6 +63,27 @@ describe('openSaveStore（IndexedDB）', () => {
     reopened.close()
   })
 
+  it('時間切れの取込は連携を外さず、遅れて書き込むこともない', async () => {
+    const store = await openSaveStore(options(new IDBFactory()))
+    const original = inBattle('a')
+    await store.put(original)
+    const before = vi.fn()
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+    try {
+      const pending = store.put(withId(veteran(5), 'a'), before)
+      const failed = expect(pending).rejects.toMatchObject({ name: SAVE_TIMEOUT_ERROR })
+      await Promise.resolve()
+      vi.advanceTimersByTime(WRITE_TIMEOUT_MS)
+      await failed
+    } finally {
+      vi.useRealTimers()
+    }
+    expect(await store.loadAll()).toEqual([original])
+    expect(before).not.toHaveBeenCalled()
+    await store.put(withId(veteran(6), 'a'))
+    store.close()
+  })
+
   it('複数のプレイヤーを持てる。同じ ID の put は上書き', async () => {
     const store = await openSaveStore(options(new IDBFactory()))
     await store.put(withId(veteran(0), 'a', 1))
@@ -356,4 +377,24 @@ describe('書き込みの時間の上限（M6 の D7。エンジニア役の実�
   it('時間内に終われば、その値のまま返す', async () => {
     await expect(withTimeout(Promise.resolve(3), WRITE_TIMEOUT_MS)).resolves.toBe(3)
   })
+})
+
+it('空の画面を含め、別タブで変わった同じIDの取込・削除を連携解除より前に止める', async () => {
+  const factory = new IDBFactory()
+  const a = await openSaveStore(options(factory))
+  const b = await openSaveStore(options(factory))
+  await b.loadAll()
+  const original = withId(veteran(10), 'a', 42)
+  await a.put(original)
+  const before = vi.fn()
+  await expect(b.put(withId(veteran(0), 'a'), before)).rejects.toThrow()
+  expect(before).not.toHaveBeenCalled()
+  await b.loadAll()
+  const newer = withId(veteran(20), 'a', 42)
+  await a.put(newer)
+  await expect(b.put(original)).rejects.toThrow()
+  await expect(b.remove('a')).rejects.toThrow()
+  expect(await a.loadAll()).toEqual([newer])
+  a.close()
+  b.close()
 })

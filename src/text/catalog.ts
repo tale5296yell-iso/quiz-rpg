@@ -2,9 +2,12 @@
 // 差し込みの見本は、いちばん長くなる値にする（行数の検査を最悪の長さで行うため）。
 
 import { BATTLE, BOSS_SWEEP } from './battle.ts'
+import { CLOUD_RESTORE } from './cloudRestore.ts'
+import { CLOUD_SETTINGS } from './cloudSettings.ts'
 import { BOSS_WHISTLE_LINE, CATCHPHRASE } from './companions.ts'
 import type { TextEntry } from './entry.ts'
 import { FIELD, FIELD_AREA } from './field.ts'
+import { INSTALL } from './install.ts'
 import {
   COMPANION_SKILL_TEXT,
   DIFFICULTY_TEXT,
@@ -134,6 +137,9 @@ export const TEXT_CATALOG: readonly CatalogItem[] = [
   ...group('field', FIELD),
   ...nested('fieldArea', FIELD_AREA),
   ...group('settings', SETTINGS),
+  ...group('install', INSTALL),
+  ...group('cloudRestore', CLOUD_RESTORE),
+  ...group('cloudSettings', CLOUD_SETTINGS),
   ...group('storage', STORAGE),
   ...group('import', IMPORT),
   ...group('delete', DELETE),

@@ -43,7 +43,7 @@ export type SaveStore = {
   /** 検証の前の生の値 */
   loadAll(): Promise<unknown[]>
   /** 直列に実行する。失敗は reject */
-  put(save: Save): Promise<void>
+  put(save: Save, beforeWrite?: () => void): Promise<void>
   /** 1人分を消す（put と同じ列に並ぶ。元に戻せない）。失敗は reject */
   remove(id: string): Promise<void>
   close(): void
@@ -60,7 +60,7 @@ export type OpenOptions = SaveDbDeps & {
 
 /** 書き込みと削除を1つの列に並べ、最初の保存の成功の後で onFirstSuccess を1回だけ呼ぶ */
 function serialWrites(
-  write: (save: Save) => Promise<unknown>,
+  write: (save: Save, beforeWrite?: () => void) => Promise<unknown>,
   erase: (id: string) => Promise<unknown>,
   onFirstSuccess: (() => Promise<unknown>) | undefined,
 ): Pick<SaveStore, 'put' | 'remove'> {
@@ -73,8 +73,8 @@ function serialWrites(
     return run
   }
   return {
-    put: (save) =>
-      enqueue(() => write(save)).then(() => {
+    put: (save, beforeWrite) =>
+      enqueue(() => write(save, beforeWrite)).then(() => {
         if (succeeded) return
         succeeded = true
         onFirstSuccess?.().catch(() => undefined)
@@ -137,25 +137,26 @@ export function isReconnectable(error: unknown): boolean {
  * （列が次の新しい save へ進んだ後で、古い save が上書きして巻き戻らないように。エンジニア役の再レビューの推奨1）
  */
 export function withReconnect<T>(
-  write: (value: T) => Promise<unknown>,
+  write: (value: T, signal: AbortSignal) => Promise<unknown>,
   reconnect: () => Promise<unknown>,
   canReconnect: () => boolean,
   timeoutMs: number,
 ): (value: T) => Promise<unknown> {
   return (value) => {
-    let expired = false
+    const controller = new AbortController()
+    const { signal } = controller
     const attempt = (async () => {
       try {
-        return await write(value)
+        return await write(value, signal)
       } catch (error) {
-        if (!canReconnect() || !isReconnectable(error)) throw error
+        if (signal.aborted || !canReconnect() || !isReconnectable(error)) throw error
         await reconnect()
-        if (expired) throw error
-        return await write(value)
+        if (signal.aborted || !canReconnect()) throw error
+        return await write(value, signal)
       }
     })()
     return withTimeout(attempt, timeoutMs).catch((error: unknown) => {
-      if (error instanceof Error && error.name === SAVE_TIMEOUT_ERROR) expired = true
+      if (error instanceof Error && error.name === SAVE_TIMEOUT_ERROR) controller.abort()
       throw error
     })
   }
@@ -167,7 +168,7 @@ function dexieStore(
   closedOnPurpose: () => boolean,
   markClosed: () => void,
 ): SaveStore {
-  const reconnecting = <T>(work: (value: T) => Promise<unknown>) =>
+  const reconnecting = <T>(work: (value: T, signal: AbortSignal) => Promise<unknown>) =>
     withReconnect(
       work,
       async () => {
@@ -177,15 +178,41 @@ function dexieStore(
       () => !closedOnPurpose(),
       WRITE_TIMEOUT_MS,
     )
+  // 別のタブが読み込み後に更新した記録は、取込や削除でも巻き戻さない。
+  // 生データで比較し、旧版の移行・修復結果を別タブの変更と取り違えない。
+  const expected = new Map<string, string>()
+  const change = reconnecting(
+    async (
+      { id, save, beforeWrite }: { id: string; save?: Save; beforeWrite?: () => void },
+      signal,
+    ) => {
+      await db.dexie.transaction('rw', db.saves, async (tx) => {
+        // 別の接続待ちで時間切れになった書き込みや削除を、後から実行しない。
+        signal.throwIfAborted()
+        signal.addEventListener('abort', () => tx.abort(), { once: true })
+        const stored = await db.saves.get(id)
+        signal.throwIfAborted()
+        if (JSON.stringify(stored) !== expected.get(id))
+          throw new Error('別の画面で記録が変わりました')
+        beforeWrite?.()
+        if (save) await db.saves.put(save)
+        else await db.saves.delete(id)
+      })
+      if (save) expected.set(id, JSON.stringify(save))
+      else expected.delete(id)
+    },
+  )
   return {
     kind: 'indexeddb',
     loadAll: async () => {
-      const rows: unknown[] = await db.saves.toArray()
+      const rows = await db.saves.toArray()
+      expected.clear()
+      for (const row of rows) expected.set(row.id, JSON.stringify(row))
       return rows
     },
     ...serialWrites(
-      reconnecting((save: Save) => db.saves.put(save)),
-      reconnecting((id: string) => db.saves.delete(id)),
+      (save, beforeWrite) => change({ id: save.id, save, beforeWrite }),
+      (id) => change({ id }),
       persist,
     ),
     close: () => {

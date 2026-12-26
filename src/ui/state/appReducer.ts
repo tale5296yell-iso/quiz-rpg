@@ -117,7 +117,18 @@ function addImported(state: AppState, incoming: Save, runDropped: boolean): AppS
       ? [...without(state.droppedRunIds, incoming.id), incoming.id]
       : without(state.droppedRunIds, incoming.id),
     route: 'select',
-    importState: { kind: 'done', name: incoming.profile.name },
+    importState:
+      state.storage === 'unavailable'
+        ? { kind: 'done', name: incoming.profile.name }
+        : {
+            kind: 'writing',
+            save: incoming,
+            before: {
+              players: state.players,
+              skippedIds: state.skippedIds,
+              droppedRunIds: state.droppedRunIds,
+            },
+          },
     ...(replacedCurrent ? { currentId: null, playedKey: null, transition: null } : {}),
   }
 }
@@ -176,8 +187,19 @@ function reduce(state: AppState, action: AppAction): AppState {
         droppedRunIds: action.droppedRunIds,
       }
     }
-    case 'writeResult':
-      return applyWriteResult(state, action.id, action.ok)
+    case 'writeResult': {
+      const next = applyWriteResult(state, action.id, action.ok)
+      if (state.importState?.kind !== 'writing' || action.save !== state.importState.save)
+        return next
+      return {
+        ...(action.ok ? next : { ...state, ...state.importState.before }),
+        importState: action.ok
+          ? action.localOnly
+            ? { kind: 'localOnly' }
+            : { kind: 'done', name: action.save.profile.name }
+          : { kind: 'error', reason: 'failed' },
+      }
+    }
 
     case 'importLoaded': {
       // 保存先を読み終える前は受け付けない（savesLoaded が players を置き換えるため）
@@ -206,7 +228,9 @@ function reduce(state: AppState, action: AppAction): AppState {
         : { ...state, importState: null }
     }
     case 'importDismiss':
-      return state.importState === null ? state : { ...state, importState: null }
+      return state.importState === null || state.importState.kind === 'writing'
+        ? state
+        : { ...state, importState: null }
     case 'deleteOpen':
       if (state.route !== 'select' || state.storage === 'loading') return state
       return state.players.length === 0 ? state : { ...state, deletion: { kind: 'choose' } }

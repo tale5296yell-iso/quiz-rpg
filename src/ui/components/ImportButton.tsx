@@ -1,12 +1,15 @@
-// ファイルから読み込むボタン（M4 の 2.7）。読む前に大きさを確かめ、中身を検証して importLoaded に渡す。
+// 大人向けの読み込み操作。ファイルとコードのどちらも検証後に importLoaded に渡す。
 
-import { type ChangeEvent, type Dispatch, useRef } from 'react'
+import { type ChangeEvent, type Dispatch, useRef, useState } from 'react'
+import { stageFileImport } from '../../db/cloudSync.ts'
 import { isTooLarge, parseImportText } from '../../db/exportImport.ts'
 import type { DisplayMode } from '../../game/types.ts'
+import { CLOUD_RESTORE } from '../../text/cloudRestore.ts'
 import { say } from '../../text/entry.ts'
 import { IMPORT } from '../../text/screens.ts'
 import type { AppAction, AppState } from '../state/appState.ts'
 import { readyCtx } from '../state/appState.ts'
+import { CloudRestore } from './CloudRestore.tsx'
 import { CmdButton } from './CmdButton.tsx'
 import { Ruby } from './Ruby.tsx'
 
@@ -22,7 +25,11 @@ export function ImportButton({
   readonly mode: DisplayMode
 }) {
   const input = useRef<HTMLInputElement | null>(null)
+  const [restoring, setRestoring] = useState(false)
+  const [reading, setReading] = useState(false)
   const ctx = readyCtx(state)
+  const disabled =
+    ctx === null || state.storage === 'loading' || state.importState !== null || reading
   const onChange = (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
     // 同じファイルを続けて選んでも change が起きるように
@@ -32,9 +39,12 @@ export function ImportButton({
       dispatch({ type: 'importLoaded', outcome: { ok: false, reason: 'tooLarge' } })
       return
     }
+    setReading(true)
     file.text().then(
       (text) => {
+        setReading(false)
         const result = parseImportText(text, ctx)
+        if (result.ok) stageFileImport(result.save)
         dispatch({
           type: 'importLoaded',
           outcome: result.ok
@@ -42,7 +52,10 @@ export function ImportButton({
             : result,
         })
       },
-      () => dispatch({ type: 'importLoaded', outcome: { ok: false, reason: 'failed' } }),
+      () => {
+        setReading(false)
+        dispatch({ type: 'importLoaded', outcome: { ok: false, reason: 'failed' } })
+      },
     )
   }
   return (
@@ -57,11 +70,22 @@ export function ImportButton({
       <CmdButton
         variant="quiet"
         wide
-        disabled={ctx === null || state.storage === 'loading'}
+        disabled={disabled}
         onClick={guard(() => input.current?.click())}
       >
         <Ruby text={say(IMPORT.button)} mode={mode} />
       </CmdButton>
+      <CmdButton variant="quiet" wide disabled={disabled} onClick={guard(() => setRestoring(true))}>
+        <Ruby text={say(CLOUD_RESTORE.button)} mode={mode} />
+      </CmdButton>
+      {restoring ? (
+        <CloudRestore
+          state={state}
+          dispatch={dispatch}
+          mode={mode}
+          close={() => setRestoring(false)}
+        />
+      ) : null}
     </>
   )
 }

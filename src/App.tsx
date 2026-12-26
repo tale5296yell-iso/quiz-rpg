@@ -16,6 +16,7 @@ import {
 import { toPlainText } from './data/furigana.ts'
 import { ART_URLS, loadContent, loadFixtureContent } from './data/load.ts'
 import type { Save } from './data/saveSchema.ts'
+import { disconnectCloud, prepareCloudWrite, startCloud } from './db/cloudSync.ts'
 import { SAVE_DB_NAME } from './db/db.ts'
 import { loadSaves } from './db/loadSaves.ts'
 import { openSaveStore, type SaveStore } from './db/saveStore.ts'
@@ -168,6 +169,7 @@ export function App() {
   useEffect(() => {
     let cancelled = false
     let opened: SaveStore | null = null
+    let stopCloud: (() => void) | undefined
     const boot = async () => {
       let source: ContentSource = 'production'
       if (import.meta.env.DEV) {
@@ -215,6 +217,8 @@ export function App() {
       const loaded = await loadSaves(store, createGameContext(content, BALANCE))
       if (cancelled) return
       storeRef.current = loaded.store
+      if (source === 'production' && loaded.store.kind === 'indexeddb')
+        stopCloud = startCloud(loaded.players)
       dispatch({
         type: 'savesLoaded',
         players: loaded.players,
@@ -228,6 +232,7 @@ export function App() {
     })
     return () => {
       cancelled = true
+      stopCloud?.()
       opened?.close()
       // 閉じた store に書かないように（開発中の Fast Refresh で起動がやり直されるとき）
       storeRef.current = null
@@ -243,10 +248,21 @@ export function App() {
     baselineRef.current = plan.baseline
     if (plan.writes.length > 0) setPendingWrites((n) => n + plan.writes.length)
     for (const save of plan.writes) {
+      let saved: (() => Promise<void>) | undefined
+      try {
+        if (store.kind === 'indexeddb') saved = prepareCloudWrite(save)
+      } catch {
+        dispatch({ type: 'writeResult', id: save.id, ok: false })
+        setPendingWrites((n) => n - 1)
+        continue
+      }
       store
         .put(save)
         .then(
-          () => dispatch({ type: 'writeResult', id: save.id, ok: true }),
+          () => {
+            dispatch({ type: 'writeResult', id: save.id, ok: true })
+            void saved?.()
+          },
           () => dispatch({ type: 'writeResult', id: save.id, ok: false }),
         )
         .finally(() => setPendingWrites((n) => n - 1))
@@ -262,7 +278,14 @@ export function App() {
     if (store === null) done(false)
     else
       store.remove(deletingId).then(
-        () => done(true),
+        () => {
+          try {
+            disconnectCloud(deletingId)
+          } catch {
+            /* クラウド本体の記録は残す */
+          }
+          done(true)
+        },
         () => done(false),
       )
   }, [deletingId])

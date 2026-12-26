@@ -10,9 +10,11 @@ import type { Save } from '../../data/saveSchema.ts'
 import { exportSave } from '../../db/exportImport.ts'
 import { canExit } from '../../game/run.ts'
 import { DIFFICULTIES, DISPLAY_MODES } from '../../game/types.ts'
+import { CLOUD_SETTINGS } from '../../text/cloudSettings.ts'
 import { say } from '../../text/entry.ts'
 import { DIFFICULTY_TEXT, DISPLAY_TEXT } from '../../text/names.ts'
 import { COMMON, MAP, PWA, SETTINGS } from '../../text/screens.ts'
+import { CloudSettings } from '../components/CloudSettings.tsx'
 import { CmdButton } from '../components/CmdButton.tsx'
 import { Emblem, Icon } from '../components/Icon.tsx'
 import { Modal } from '../components/Modal.tsx'
@@ -172,6 +174,17 @@ export function SettingsModal({
   readonly onPrologue: () => void
 }) {
   const mode = save.profile.display
+  const [cloudOpen, setCloudOpen] = useState(false)
+  if (cloudOpen) {
+    return (
+      <CloudSettings
+        key={save.id}
+        save={save}
+        saving={isSaving(state)}
+        onClose={() => setCloudOpen(false)}
+      />
+    )
+  }
   // 遊んでいる最中で、決着した結果表示でなければ出られる（判定は step と同じ canExit）
   const inArea = state.route === 'play'
   const exitable = inArea && canExit(save)
@@ -315,6 +328,9 @@ export function SettingsModal({
         <UpdateCheck update={update} mode={mode} guard={guard} dispatch={dispatch} />
       ) : null}
       <ForAdults mode={mode}>
+        <CmdButton variant="quiet" wide onClick={guard(() => setCloudOpen(true))}>
+          <Ruby text={say(CLOUD_SETTINGS.title)} mode={mode} />
+        </CmdButton>
         <CmdButton variant="quiet" wide onClick={exportFile}>
           <Ruby text={say(SETTINGS.export)} mode={mode} />
         </CmdButton>

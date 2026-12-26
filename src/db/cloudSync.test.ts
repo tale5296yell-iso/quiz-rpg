@@ -1,0 +1,127 @@
+import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+import { veteran } from '../../tests/fixtures/play.ts'
+import { CloudError, cloudCreate, cloudDelete, cloudWrite, newCloudCode } from './cloudApi.ts'
+import {
+  cloudCode,
+  cloudStatus,
+  deleteCloud,
+  disconnectCloud,
+  enableCloud,
+  prepareCloudWrite,
+  retryCloud,
+  stageCloudRestore,
+  stageFileImport,
+  startCloud,
+} from './cloudSync.ts'
+
+vi.mock('./cloudApi.ts', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('./cloudApi.ts')>()),
+  cloudCreate: vi.fn(),
+  cloudWrite: vi.fn(),
+  cloudDelete: vi.fn(),
+}))
+const save = veteran(10)
+const newer = { ...save, updatedAt: save.updatedAt + 1 }
+const code = newCloudCode()
+const id = save.id
+let finish: () => void
+let data: Map<string, string>
+beforeEach(() => {
+  vi.useFakeTimers()
+  vi.stubGlobal('window', new EventTarget())
+  vi.stubGlobal('document', new EventTarget())
+  data = new Map()
+  vi.stubGlobal('localStorage', {
+    getItem: (k: string) => data.get(k) ?? null,
+    setItem: (k: string, v: string) => data.set(k, v),
+    removeItem: (k: string) => data.delete(k),
+  })
+  finish = startCloud([save])
+  vi.mocked(cloudCreate).mockResolvedValue(1)
+  vi.mocked(cloudWrite).mockResolvedValue(2)
+})
+afterEach(() => {
+  finish()
+  vi.useRealTimers()
+  vi.unstubAllGlobals()
+  vi.resetAllMocks()
+})
+it('明示的に登録するまで端末の記録を送らず、登録後は最後の変更をまとめて送る', async () => {
+  await prepareCloudWrite(save)()
+  expect(cloudCreate).not.toHaveBeenCalled()
+  await enableCloud(save, code)
+  expect(cloudStatus(id)).toBe('saved')
+  await prepareCloudWrite(newer)()
+  const third = { ...newer, updatedAt: 30 }
+  await prepareCloudWrite(third)()
+  expect(cloudStatus(id)).toBe('pending')
+  await vi.advanceTimersByTimeAsync(1600)
+  expect(cloudWrite).toHaveBeenCalledExactlyOnceWith(code, 1, third)
+  expect(cloudStatus(id)).toBe('saved')
+  await deleteCloud(id)
+  expect(cloudDelete).toHaveBeenCalledWith(code, 2)
+  expect(cloudCode(id)).toBeNull()
+})
+it('復元の取消と上書き確認では連携を変えず、確定後は端末書込成功を待つ', async () => {
+  await enableCloud(save, code)
+  const second = newCloudCode()
+  stageCloudRestore(newer, second, 4)
+  expect(cloudCode(id)).toBe(code)
+  const done = prepareCloudWrite(newer)
+  expect(cloudCode(id)).toBeNull()
+  await done()
+  expect(cloudCode(id)).toBe(second)
+  expect(cloudWrite).not.toHaveBeenCalled()
+  stageFileImport(save)
+  prepareCloudWrite(save)
+  expect(cloudCode(id)).toBeNull()
+  expect(data.size).toBe(0)
+})
+it('競合したら再送や削除をせず、端末解除時もクラウドを消さない', async () => {
+  await enableCloud(save, code)
+  vi.mocked(cloudWrite).mockRejectedValueOnce(new CloudError(409))
+  await retryCloud(newer)
+  expect(cloudStatus(id)).toBe('conflict')
+  await prepareCloudWrite(save)()
+  window.dispatchEvent(new Event('online'))
+  await vi.advanceTimersByTimeAsync(2500)
+  expect(cloudWrite).toHaveBeenCalledTimes(1)
+  await expect(deleteCloud(id)).rejects.toThrow()
+  disconnectCloud(id)
+  expect(cloudDelete).not.toHaveBeenCalled()
+})
+it('別タブが連携を解除した後に通信が完了しても復活させない', async () => {
+  await enableCloud(save, code)
+  vi.mocked(cloudWrite).mockImplementationOnce(async () => {
+    data.clear()
+    return 2
+  })
+  await retryCloud(newer)
+  expect(cloudStatus(id)).toBe('unavailable')
+  expect(data.size).toBe(0)
+})
+it('通信失敗はオンライン復帰で再試行。クラウドに無ければ再作成しない', async () => {
+  await enableCloud(save, code)
+  vi.mocked(cloudWrite)
+    .mockRejectedValueOnce(new CloudError())
+    .mockRejectedValueOnce(new CloudError(404))
+  await retryCloud(newer)
+  expect(cloudStatus(id)).toBe('failed')
+  window.dispatchEvent(new Event('online'))
+  await vi.advanceTimersByTimeAsync(10)
+  expect(cloudStatus(id)).toBe('missing')
+  expect(cloudCreate).toHaveBeenCalledOnce()
+})
+it('起動時に送信待ちと記録が一致したときだけ再送', async () => {
+  vi.useRealTimers()
+  await enableCloud(save, code)
+  await prepareCloudWrite(newer)()
+  finish()
+  finish = startCloud([save])
+  await vi.waitFor(() => expect(cloudStatus(id)).toBe('conflict'))
+  expect(cloudWrite).not.toHaveBeenCalled()
+  finish()
+  finish = startCloud([newer])
+  await vi.waitFor(() => expect(cloudStatus(id)).toBe('saved'), { timeout: 4000 })
+  expect(cloudWrite).toHaveBeenCalledExactlyOnceWith(code, 1, newer)
+})

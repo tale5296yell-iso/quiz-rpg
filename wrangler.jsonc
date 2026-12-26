@@ -1,11 +1,19 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  // ゲーム（dist/ の静的ファイル）だけを配る Worker。コードは動かさない（M6 の D1。過去作の iso-shooting と同じ形）
+  // ゲームは静的配信。クラウド保存の API だけ Worker で処理する。
   // 公開は Actions の「本番の公開」（deploy.yml。いそ が動かす）か、PC の `pnpm release`（pnpm check の後に wrangler deploy）。ユーザーの許可を得てから行う
   // 公開した後は name を変えない。URL（オリジン）が変わると、家族の保存データ（IndexedDB・localStorage）が見えなくなる（M6 の D10）
   "name": "shitteru-quest",
   "compatibility_date": "2026-12-08",
+  "main": "worker/index.ts",
+  // 仮公開2種類の既定値。本番は check:release で別の D1 を明示する。
+  "d1_databases": [{ "binding": "SAVES", "database_name": "iso-quest-preview-v1" }],
+  "vars": { "SAVE_ENV": "preview" },
+  "ratelimits": [
+    { "name": "CREATE_LIMITER", "namespace_id": "3101", "simple": { "limit": 10, "period": 60 } }
+  ],
   "assets": {
+    "run_worker_first": ["/api/cloud/*"],
     "directory": "./dist"
   },
   // 公開先は https://shitteru-quest.<アカウントのサブドメイン>.workers.dev

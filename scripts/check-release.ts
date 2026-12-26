@@ -1,3 +1,5 @@
+import { pathToFileURL } from 'node:url'
+import { prepareProduction } from './cloud-config.ts'
 // 本番の公開の前だけ回す検査（M23 の実装レビューの必須。deploy.yml と pnpm release）。
 // 章を待つエリア（STORY_PENDING_AREAS）が残っていれば止める：その間に遊んだ人は、到着・ぬしとの初めての話・
 // 手紙の場面を二度と見られないため（M23 の計画レビュー E5）。仮公開（preview.yml）は止めない。
@@ -13,6 +15,8 @@ export function releaseBlocker(pending: readonly string[]): string | null {
 
 const blocker = releaseBlocker(STORY_PENDING_AREAS)
 if (blocker === null) {
+  if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url)
+    prepareProduction()
   console.log('check-release: 〇 本番に公開してよい')
 } else {
   console.error(`check-release: × ${blocker}`)

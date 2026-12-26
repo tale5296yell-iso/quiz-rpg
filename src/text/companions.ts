@@ -229,7 +229,7 @@ export const CATCHPHRASE: Readonly<Record<string, TextEntry>> = {
   gorotachi: t('bubble', 'ごろごろ、どーん！ びっくりした？'),
   kinwashi: t('bubble', 'この {爪|つめ}で {雲|くも}を つかめると {思|おも}うか？'),
   kumoryu: t('bubble', 'わしの しっぽは どこじゃろう？'),
-  amatsubasa: t('bubble', '{鐘|かね}が {鳴|な}ったら {出発|しゅっぱつ}だ！'),
+  amatsubasa: t('bubble', '{鐘|かね}が {鳴|な}ったら、{飛|と}び{立|た}ちましょう。'),
   tenshiro: t('bubble', 'ふわあ。あの {雲|くも}、おいしそう…'),
   yoroipen: t('bubble', 'きゅっ、きゅっ。ぼくと {歩|ある}こう！'),
   koorigitsune: t('bubble', 'しっぽに {雪|ゆき}が くっついちゃった'),
@@ -363,9 +363,9 @@ export const BOSS_WHISTLE_LINE: Readonly<
   amatsubasa: {
     first: t(
       'bubble',
-      '{空|そら}の {旅|たび}、あいつも {好|す}きだったなあ。もう {少|すこ}し {遠|とお}くまで {飛|と}ぶか？',
+      'お{父|とう}さんも {空|そら}の {旅|たび}が {好|す}きでしたね。もう {少|すこ}し {遠|とお}くまで {飛|と}びますか？',
     ),
-    again: t('bubble', 'おう、いそ！ {風|かぜ}に {乗|の}って {行|い}くぞ！'),
+    again: t('bubble', 'さあ、いそ。{風|かぜ}に {乗|の}って {行|い}きましょう。'),
   },
   shizukazuno: {
     first: t(

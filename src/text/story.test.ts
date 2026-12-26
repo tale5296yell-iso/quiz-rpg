@@ -224,7 +224,7 @@ describe('章の中身', () => {
       const plain = (lines: readonly StoryLine[] = []) =>
         toPlainText(lines.map((l) => l.text).join('')).replaceAll(' ', '')
       const promises: Partial<Record<string, string>> = {
-        skytemple: '勝ったら、次の地図を渡そう。',
+        skytemple: 'わたしに勝ったら、次の地図を渡しましょう。',
         ice: 'おまえたちが勝ったら、地図を渡して、ゆっくり話そう。',
         darkforest: 'おまえの父さんから預かった地図は、ちゃんとここにある。',
         volcano: 'おまえが勝ったら、次の地図も渡すぞ。',

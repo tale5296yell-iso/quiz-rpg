@@ -89,8 +89,7 @@
   margin-bottom: 10px;
 }
 .qb-count p,
-.qb-note,
-.qb-stat {
+.qb-note {
   font-size: 14px;
   margin: 4px 0;
   color: #ccdedc;
@@ -218,8 +217,26 @@
   font-size: 14px;
 }
 .qb-stat {
-  margin: 18px 0 4px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 14px 0 0;
+  padding-block: 8px;
+  border-radius: 10px;
+  background: #091e29;
+  color: #ccdedc;
+  font-size: 14px;
+  line-height: 1.8;
   text-align: center;
+}
+.qb-stat > div + div {
+  border-left: 1px solid #eed69a66;
+}
+.qb-stat dd {
+  margin: 0;
+  color: #ffe19a;
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 .qb-detail .cbtn {
   width: 100%;

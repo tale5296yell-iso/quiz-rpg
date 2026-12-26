@@ -447,8 +447,14 @@
   bottom: calc(max(20px, env(safe-area-inset-bottom)) + 186px);
   height: min(42%, 360px);
 }
-/* 翼やひれを斜めに広げる二人は、顔が小さくならないよう左右の余白を使う。 */
-.st-mon-boss:has([data-sprite="amatsubasa"], [data-sprite="tamategame"]) {
+/* アマツバサは冠羽が鐘に触れないよう、短い画面では足もとから鐘までに収める。 */
+.st-mon-boss:has([data-sprite="amatsubasa"]) {
+  --mon-w: min(90%, 414px);
+  --art-scale-cap: 1;
+  height: clamp(120px, 68% - max(20px, env(safe-area-inset-bottom)) - 186px, 360px);
+}
+/* ひれを広げるタマテガメは、顔が小さくならないよう左右の余白を使う。 */
+.st-mon-boss:has([data-sprite="tamategame"]) {
   --mon-w: min(90%, 414px);
   --art-scale-cap: 1;
 }

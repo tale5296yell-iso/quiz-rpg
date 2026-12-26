@@ -303,10 +303,16 @@ export function QuizBook({
                       </CmdButton>
                     </>
                   )}
-                  <p className="qb-stat">
-                    {label(say(BOOK.shown, { n: entry.shown }))}　
-                    {label(say(BOOK.correct, { n: entry.correct }))}
-                  </p>
+                  <dl className="qb-stat">
+                    <div>
+                      <dt>{label(say(BOOK.shown))}</dt>
+                      <dd>{label(say(BOOK.times, { n: entry.shown }))}</dd>
+                    </div>
+                    <div>
+                      <dt>{label(say(BOOK.solved))}</dt>
+                      <dd>{label(say(BOOK.times, { n: entry.correct }))}</dd>
+                    </div>
+                  </dl>
                 </section>
               )}
             </>

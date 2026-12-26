@@ -120,7 +120,15 @@ function addImported(state: AppState, incoming: Save, runDropped: boolean): AppS
     importState:
       state.storage === 'unavailable'
         ? { kind: 'done', name: incoming.profile.name }
-        : { kind: 'writing', save: incoming },
+        : {
+            kind: 'writing',
+            save: incoming,
+            before: {
+              players: state.players,
+              skippedIds: state.skippedIds,
+              droppedRunIds: state.droppedRunIds,
+            },
+          },
     ...(replacedCurrent ? { currentId: null, playedKey: null, transition: null } : {}),
   }
 }
@@ -184,9 +192,11 @@ function reduce(state: AppState, action: AppAction): AppState {
       if (state.importState?.kind !== 'writing' || action.save !== state.importState.save)
         return next
       return {
-        ...next,
+        ...(action.ok ? next : { ...state, ...state.importState.before }),
         importState: action.ok
-          ? { kind: 'done', name: action.save.profile.name }
+          ? action.localOnly
+            ? { kind: 'localOnly' }
+            : { kind: 'done', name: action.save.profile.name }
           : { kind: 'error', reason: 'failed' },
       }
     }

@@ -206,17 +206,18 @@ export function prepareCloudWrite(save: Save) {
     } else disconnectCloud(save.id)
   }
   const s = sessions.get(save.id)
-  return async () => {
-    if (!s || sessions.get(save.id) !== s) return
+  return async (): Promise<'localOnly' | undefined> => {
+    if (!s || sessions.get(save.id) !== s) return imported ? 'localOnly' : undefined
     if (imported !== undefined) {
       imports.delete(save)
       if (imported) {
         try {
           const hash = await digest(save)
-          if (!saveLink(s, { ...imported, status: 'saved', digest: hash })) return
+          if (!saveLink(s, { ...imported, status: 'saved', digest: hash })) return 'localOnly'
           if (s.latest) await queue(s, s.latest)
         } catch {
           stop(s, 'unavailable')
+          return 'localOnly'
         }
       }
       return
@@ -255,9 +256,17 @@ async function resume(save: Save) {
   }
 }
 
-export function startCloud(players: readonly Save[]) {
+export function startCloud(players: readonly Save[], skippedIds: readonly string[] = []) {
   for (const s of sessions.values()) clearTimeout(s.timer)
   sessions.clear()
+  // 読めない記録も連携情報だけ控え、上書き確認後に限って復元可能にする。送信はしない。
+  for (const id of skippedIds) {
+    try {
+      session(id, localStorage.getItem(key(id)), null, 'off')
+    } catch {
+      session(id, null, null, 'unavailable')
+    }
+  }
   for (const save of players) void resume(save)
   const retry = () => {
     for (const s of sessions.values()) {

@@ -218,7 +218,7 @@ export function App() {
       if (cancelled) return
       storeRef.current = loaded.store
       if (source === 'production' && loaded.store.kind === 'indexeddb')
-        stopCloud = startCloud(loaded.players)
+        stopCloud = startCloud(loaded.players, loaded.skippedIds)
       dispatch({
         type: 'savesLoaded',
         players: loaded.players,
@@ -248,21 +248,26 @@ export function App() {
     baselineRef.current = plan.baseline
     if (plan.writes.length > 0) setPendingWrites((n) => n + plan.writes.length)
     for (const save of plan.writes) {
-      let saved: (() => Promise<void>) | undefined
+      let saved: ReturnType<typeof prepareCloudWrite> | undefined
       store
         .put(save, () => {
           saved = prepareCloudWrite(save)
         })
         .then(
           async () => {
-            await saved?.()
-            dispatch({ type: 'writeResult', save, id: save.id, ok: true })
+            const localOnly = (await saved?.()) === 'localOnly'
+            dispatch({ type: 'writeResult', save, id: save.id, ok: true, localOnly })
           },
-          () => dispatch({ type: 'writeResult', save, id: save.id, ok: false }),
+          () => {
+            // 失敗した取込前の表示に戻すとき、古い記録を新たな更新とみなして再送しない。
+            if (state.importState?.kind === 'writing' && state.importState.save === save)
+              baselineRef.current = state.importState.before.players
+            dispatch({ type: 'writeResult', save, id: save.id, ok: false })
+          },
         )
         .finally(() => setPendingWrites((n) => n - 1))
     }
-  }, [state.players, state.storage, state.failedIds])
+  }, [state.players, state.storage, state.failedIds, state.importState])
 
   // 確かめの後で、保存先から1人分を消す。消えたことを確かめてから、画面の一覧から外す
   const deletingId = state.deletion?.kind === 'working' ? state.deletion.id : null

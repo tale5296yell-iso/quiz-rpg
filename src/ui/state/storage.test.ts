@@ -218,6 +218,9 @@ describe('ファイルからの読み込み（C10）', () => {
       kind: 'error',
       reason: 'failed',
     })
+    expect(run(s, { ...action, ok: true, localOnly: true }).importState).toEqual({
+      kind: 'localOnly',
+    })
     expect(run(s, { ...action, ok: true }).importState).toEqual({ kind: 'done', name: 'pb' })
   })
 
@@ -386,4 +389,19 @@ describe('セーブデータを消す', () => {
     const s = run(base(), { type: 'selectPlayer', id: 'a', now: 2 })
     expect(run(s, { type: 'deleteOpen' })).toBe(s)
   })
+})
+it('取込の書込失敗では旧一覧と読めないIDに戻し、完了にしない', () => {
+  const save = player('a', 30)
+  for (const initial of [readyState([player('a', 10)]), { ...readyState(), skippedIds: ['a'] }]) {
+    const failed = run(
+      initial,
+      { type: 'importLoaded', outcome: { ok: true, save, runDropped: true } },
+      { type: 'importResolve', accept: true },
+      { type: 'writeResult', save, id: 'a', ok: false },
+    )
+    expect(failed.players).toBe(initial.players)
+    expect(failed.skippedIds).toBe(initial.skippedIds)
+    expect(failed.droppedRunIds).toBe(initial.droppedRunIds)
+    expect(failed.importState?.kind).toBe('error')
+  }
 })

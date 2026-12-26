@@ -4,6 +4,7 @@
 import type { Dispatch, ReactNode } from 'react'
 import type { Balance } from '../../game/balance.ts'
 import type { DisplayMode } from '../../game/types.ts'
+import { CLOUD_RESTORE } from '../../text/cloudRestore.ts'
 import { say } from '../../text/entry.ts'
 import { COMMON, IMPORT } from '../../text/screens.ts'
 import { formatSavedAt } from '../device/download.ts'
@@ -116,7 +117,9 @@ export function ImportDialog({
   const message =
     prompt.kind === 'error'
       ? say(ERROR_TEXT[prompt.reason])
-      : say(IMPORT.done, { name: prompt.name })
+      : prompt.kind === 'localOnly'
+        ? say(CLOUD_RESTORE.localOnly)
+        : say(IMPORT.done, { name: prompt.name })
   return (
     <Frame>
       <p className="text-ui ruby-lines text-lg font-bold">

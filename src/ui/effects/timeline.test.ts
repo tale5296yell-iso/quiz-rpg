@@ -284,7 +284,7 @@ describe('buildTimeline', () => {
     }
     expect(kinds).toEqual([
       ['correct', 'tutorialPoint'],
-      ['correct', 'tutorialPoint'],
+      ['correct', 'tutorialPoint', 'weaknessRevealed'],
       ['correct', 'tutorialGiveUp'],
     ])
     const won = act(s, { type: 'next' }, ctx)

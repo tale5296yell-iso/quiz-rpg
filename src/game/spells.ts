@@ -182,6 +182,7 @@ export function saabisuOptions(
       save.questions.seenIds,
       run.recentQuestionIds,
       ctx,
+      battle.difficulty,
     )
     if (resolved >= stars) return o
     lowered += 1
@@ -274,6 +275,7 @@ export function erabiboshiOptions(
             save.questions.seenIds,
             run.recentQuestionIds,
             ctx,
+            run.battle?.difficulty,
           ),
         }
   return next

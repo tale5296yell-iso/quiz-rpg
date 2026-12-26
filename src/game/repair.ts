@@ -11,6 +11,7 @@ import type { GameContext } from './context.ts'
 import { enemyStats } from './enemy.ts'
 import { legacyStageCount } from './legacyStages.ts'
 import { companionInfo } from './party.ts'
+import { isPreviewQuestion } from './previewQuestion.ts'
 import { learnedSpellsOf } from './spells.ts'
 import { areaTrainingIds, lastStageIndex, runZakoDone, stageNumber, stageOfRun } from './stages.ts'
 import { PARTY_SIZE_MAX, SPELL_IDS } from './types.ts'
@@ -62,6 +63,15 @@ function hasBrokenReference(save: Save, ctx: GameContext): boolean {
     if (run.battle === null && runZakoDone(run)) return true
   }
   if (run.battle !== null && !monsters.has(run.battle.monsterId)) return true // R6
+  // 開発用の仮番号（10801〜10880）の問題を持ち出したときだけ、通常版で未確認の問題を再開させない。
+  // 廃止済みの正式な問題や、算数の途中セーブは従来どおり再開できる。
+  const current = run.battle?.current?.question
+  if (
+    current &&
+    isPreviewQuestion(current) &&
+    !ctx.index.byGenre.get(current.genre)?.some((q) => q.id === current.id)
+  )
+    return true
   // R7：顔ぶれが、仲間にいない・コンテンツにいない・重複・多すぎる（M19 の D2）
   const ids = run.members.map((m) => m.id)
   const companions = save.progress.companions.map((c) => c.id)
@@ -186,7 +196,11 @@ function repairRun(save: Save, ctx: GameContext): RepairResult {
         : battle.isTutorial
           ? ctx.balance.tutorial.correctToWin
           : enemyStats(monster, battle.difficulty, ctx.balance).hp
-    if (battle.enemyHp > maxEnemyHp) {
+    // 全滅後は戦闘が進まない。旧HPを残し、v9の未払い経験値の検証と敗北時の割合を保つ。
+    const defeatedBoss =
+      battle.isBoss &&
+      (battle.phase === 'lost' || (battle.phase === 'result' && members.every((m) => m.hp === 0)))
+    if (!defeatedBoss && battle.enemyHp > maxEnemyHp) {
       battle = { ...battle, enemyHp: maxEnemyHp }
       add('enemyHpClamped')
     }

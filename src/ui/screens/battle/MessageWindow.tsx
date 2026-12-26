@@ -3,6 +3,7 @@
 
 import { toPlainText } from '../../../data/furigana.ts'
 import type { ArtCatalog } from '../../../data/schema.ts'
+import { generatedQuestionId, isGeneratedQuestionId } from '../../../game/sansu/index.ts'
 import type { DisplayMode, GenreId, PreparedKind, Stars } from '../../../game/types.ts'
 import { STARS } from '../../../game/types.ts'
 import { BATTLE } from '../../../text/battle.ts'
@@ -123,7 +124,11 @@ export function MessageWindow({
           <Ruby text={say(GENRE_TEXT[tab.genre].name)} mode={mode} />
           <StarsText stars={tab.stars} />
           {showQuestionId && question !== null ? (
-            <span className="msg-qid">{question.id}</span>
+            <span className="msg-qid" title={question.id}>
+              {isGeneratedQuestionId(question.id)
+                ? generatedQuestionId(question.stars)
+                : question.id}
+            </span>
           ) : null}
         </div>
       ) : null}

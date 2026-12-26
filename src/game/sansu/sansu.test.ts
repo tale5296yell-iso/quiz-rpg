@@ -335,3 +335,20 @@ describe('計算ミスの道具', () => {
     expect(generateSansu(seedRng(5), 3, BALANCE)).toEqual(generateSansu(seedRng(5), 3, BALANCE))
   })
 })
+
+it('★1は従来の126式と、十の位を動かさない90式を出せる', () => {
+  let rng = seedRng(165)
+  const formulas = new Set<string>()
+  for (let i = 0; i < N; i++) {
+    const { spec, next } = generateSansu(rng, 1, BALANCE)
+    rng = next
+    if (spec.kind !== 'add' && spec.kind !== 'sub') throw new Error(spec.kind)
+    if (spec.a >= 10) {
+      const answer = Number(expectedAnswer(spec))
+      expect(answer).toBeGreaterThanOrEqual(10)
+      expect(answer).toBeLessThanOrEqual(19)
+    }
+    formulas.add(`${spec.a}:${spec.kind}:${spec.b}`)
+  }
+  expect(formulas.size).toBe(216)
+})

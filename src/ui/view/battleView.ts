@@ -11,7 +11,7 @@ import { supportGroup, usedSupport } from '../../game/allySupport.ts'
 import { isTimedEffect } from '../../game/battleEffects.ts'
 import type { GameContext } from '../../game/context.ts'
 import { retryBoostActive, turnChainBonus } from '../../game/damage.ts'
-import { enemyStats, isChargeTurn, sweepComing } from '../../game/enemy.ts'
+import { battleMaxHp, isChargeTurn, sweepComing } from '../../game/enemy.ts'
 import { enemyIntent } from '../../game/enemyIntent.ts'
 import { activeFavorites, companionInfo, isFainted, isPassiveSkill } from '../../game/party.ts'
 import {
@@ -900,7 +900,7 @@ export function battleView(save: Save, ctx: GameContext): BattleView | null {
     enemyFavorite,
     enemyMaxHp: battle.isTutorial
       ? ctx.balance.tutorial.correctToWin
-      : enemyStats(monster, battle.difficulty, ctx.balance).hp,
+      : battleMaxHp(monster, battle, ctx.balance),
     tutorialLeft: battle.isTutorial ? battle.enemyHp : null,
     playerName: save.profile.name,
     retryRate: retryBoostActive(save, ctx.balance)

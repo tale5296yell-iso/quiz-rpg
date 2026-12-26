@@ -34,7 +34,12 @@ const foe = {
 } as const
 const ctx = createGameContext(
   { ...content, monsters: [...content.monsters, foe] },
-  { ...BALANCE, enemyDamageSpread: 0 },
+  // テスト用の敵だけ、残り500が半分になるよう最大HPを固定する。
+  {
+    ...BALANCE,
+    enemyDamageSpread: 0,
+    enemyScale: { ...BALANCE.enemyScale, relaxed: { hp: 1, attack: 1 } },
+  },
 )
 const evolved = at(BALANCE.expTable, 24)
 const parry = 'mokomoko-forest'

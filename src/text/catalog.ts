@@ -16,6 +16,7 @@ import {
   SPELL_TEXT,
 } from './names.ts'
 import { SKILL_BATTLE } from './partySkills.ts'
+import { BOOK } from './quizBook.ts'
 import {
   COMMON,
   COMPANIONS,
@@ -131,6 +132,7 @@ export const TEXT_CATALOG: readonly CatalogItem[] = [
   ...group('mapUpcoming', MAP_UPCOMING),
   ...group('status', STATUS),
   ...group('zukan', ZUKAN),
+  ...group('quizBook', BOOK),
   ...group('whistle', WHISTLE),
   ...group('training', TRAINING),
   ...group('companions', COMPANIONS),

@@ -58,9 +58,9 @@ describe('BALANCE の整合', () => {
     expect(normal.perLevel).toBeGreaterThanOrEqual(frail.perLevel)
   })
 
-  it('敵の強さの倍率は、のんびり が 1 で、難易度が上がるほど下がらない（M19 の D13）', () => {
+  it('敵の強さの倍率は、のんびり はHPのみ軽くし、難易度が上がるほど下がらない（M19 の D13）', () => {
     const { relaxed, normal, challenge } = BALANCE.enemyScale
-    expect(relaxed).toEqual({ hp: 1, attack: 1 })
+    expect(relaxed).toEqual({ hp: 0.78, attack: 1 })
     expect(normal.hp).toBeGreaterThanOrEqual(relaxed.hp)
     expect(challenge.hp).toBeGreaterThanOrEqual(normal.hp)
     expect(normal.attack).toBeGreaterThanOrEqual(relaxed.attack)

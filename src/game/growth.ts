@@ -5,7 +5,7 @@ import type { BattleState, Save } from '../data/saveSchema.ts'
 import type { Area, Monster } from '../data/schema.ts'
 import type { Balance } from './balance.ts'
 import type { GameContext } from './context.ts'
-import { enemyStats } from './enemy.ts'
+import { battleMaxHp } from './enemy.ts'
 import { levelFromExp } from './progression.ts'
 import { floorByRate } from './rate.ts'
 import { areaZakoIds, isRareMonster } from './stages.ts'
@@ -27,7 +27,7 @@ export function bossLossExp(monster: Monster, battle: BattleState, balance: Bala
     floorByRate(
       monster.exp * battle.damageDealt,
       balance.bossDefeatExpRate,
-      enemyStats(monster, battle.difficulty, balance).hp,
+      battleMaxHp(monster, battle, balance),
     )
   )
 }

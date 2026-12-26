@@ -2,7 +2,7 @@
 import type { BattleState, RunState, Save } from '../data/saveSchema.ts'
 import type { AllyArt } from './balance.ts'
 import type { GameContext } from './context.ts'
-import { enemyStats } from './enemy.ts'
+import { battleMaxHp } from './enemy.ts'
 import { activeFavorites, activeMembers, allyArt, companionInfo } from './party.ts'
 import type { GenreId, PreparedKind } from './types.ts'
 
@@ -81,7 +81,7 @@ export function effectiveArt(save: Save, ctx: GameContext, genre: GenreId, stars
     case '追い打ち': {
       const enemy = ctx.index.monsterById.get(battle.monsterId)
       if (!enemy) return p
-      const front = battle.enemyHp * 2 > enemyStats(enemy, battle.difficulty, ctx.balance).hp
+      const front = battle.enemyHp * 2 > battleMaxHp(enemy, battle, ctx.balance)
       return { ...p, power: art.amt + (front === (art.n === '先駆け') ? rules.halfBonus : 0) }
     }
     case '遠吠え':

@@ -92,7 +92,7 @@ it.each([
           run: {
             ...runOf(boss),
             spellCooldowns: { [spell]: wait },
-            battle: { ...battleOf(boss), enemyHp: 1 },
+            battle: { ...battleOf(boss), genreOptions: [{ genre: 'sansu', stars: 3 }], enemyHp: 1 },
           },
         },
         game,

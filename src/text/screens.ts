@@ -385,6 +385,11 @@ export const DEFEAT = {
 
 export const SETTINGS = {
   heading: t('label', 'メニュー'),
+  rename: t('wide', '{名前|なまえ}を {変|か}える'),
+  newName: t('label', '{新|あたら}しい {名前|なまえ}'),
+  useName: t('wide', 'この {名前|なまえ}に する'),
+  nameLength: t('note', '1〜8{文字|もじ}で {入|い}れてね'),
+  nameSymbol: t('note', '{使|つか}えない {記号|きごう}が あるよ'),
   battleSpeed: t('label', '{攻撃|こうげき}の {速|はや}さ'),
   battleSpeedNote: t('label', '{仲間|なかま}と {敵|てき}の {演出|えんしゅつ}だけ'),
   standardBattle: t('half', '{標準|ひょうじゅん}'),
@@ -423,6 +428,10 @@ export const SETTINGS = {
   /** 保存できているときだけ（M4 の D11） */
   autoSave: t('note', '{冒険|ぼうけん}は {自動|じどう}で セーブ されるよ'),
   /** ファイルに書き出す（大人向けの欄。M4 の D7） */
+  previewQuestion: t(
+    'note',
+    'おためしの クイズが {終|お}わってから、ファイルに {書|か}き{出|だ}してね。',
+  ),
   export: t('wide', 'ファイルに {書|か}き{出|だ}す'),
   exported: t('bubble', 'ファイルに {書|か}き{出|だ}したよ'),
   /** 絵の出どころ（大人向けの欄。生成 AI の絵を人が描いたと偽らない。M8 の D2） */

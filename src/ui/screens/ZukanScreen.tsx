@@ -10,6 +10,7 @@ import type { DisplayMode } from '../../game/types.ts'
 import { BATTLE } from '../../text/battle.ts'
 import { say } from '../../text/entry.ts'
 import { GENRE_TEXT } from '../../text/names.ts'
+import { BOOK } from '../../text/quizBook.ts'
 import { COMMON, COMPANIONS, OUTCOME, TRAINING, ZUKAN } from '../../text/screens.ts'
 import { breakSentences } from '../../text/sentences.ts'
 import { CmdButton } from '../components/CmdButton.tsx'
@@ -22,6 +23,7 @@ import { useDialogBack } from '../effects/useDeviceBack.ts'
 import { trainingZukan } from '../view/trainingView.ts'
 import { type ZukanEntry, zukanAreas } from '../view/zukanView.ts'
 import { MenuScreen } from './MenuScreen.tsx'
+import { BookTabs, QuizBook } from './QuizBook.tsx'
 import type { PlayProps } from './shared.ts'
 
 function Tile({
@@ -84,6 +86,7 @@ function Tile({
 const TRAINING_PAGE = 'training:'
 
 export function ZukanScreen({ save, ctx, dispatch, guard, story }: PlayProps) {
+  const [quizzes, setQuizzes] = useState(false)
   const mode = save.profile.display
   const areas = zukanAreas(ctx.content.areas, ctx.index.monsterById, save)
   // 金の ひな（修行の子。会ってから、いちばん最後に1ページ。図鑑の数には入れない。M21 の K2）
@@ -105,11 +108,21 @@ export function ZukanScreen({ save, ctx, dispatch, guard, story }: PlayProps) {
       ? null
       : (story?.zukanNote(entry.monster.baseId) ?? null)
   const bond = mate === undefined ? null : bondOf(mate.visits, ctx.balance)
+  if (quizzes)
+    return (
+      <QuizBook
+        save={save}
+        ctx={ctx}
+        guard={guard}
+        onBack={back}
+        onSwitch={() => setQuizzes(false)}
+      />
+    )
   return (
     <MenuScreen
       catalog={ctx.content.art}
       progress={{ areas: ctx.content.areas, save }}
-      heading={say(ZUKAN.heading)}
+      heading={say(BOOK.heading)}
       mode={mode}
       footer={
         <CmdButton variant="primary" wide onClick={back}>
@@ -117,6 +130,7 @@ export function ZukanScreen({ save, ctx, dispatch, guard, story }: PlayProps) {
         </CmdButton>
       }
     >
+      <BookTabs save={save} quizzes={false} guard={guard} onSwitch={() => setQuizzes(true)} />
       {areas.map((area) => (
         <Window key={area.area.id} className="zk-win">
           <p className="zk-area">

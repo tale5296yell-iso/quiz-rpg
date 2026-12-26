@@ -481,7 +481,12 @@ export function updateLog(prev: AppState, action: AppAction, next: AppState): Pl
     ...log,
     players: {
       ...log.players,
-      [save.id]: { ...player, entries: [...player.entries, ...entries], last },
+      [save.id]: {
+        ...player,
+        name: save.profile.name,
+        entries: [...player.entries, ...entries],
+        last,
+      },
     },
   }
 }

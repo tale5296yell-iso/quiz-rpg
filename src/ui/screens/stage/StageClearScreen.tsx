@@ -103,7 +103,7 @@ export function StageClearScreen({
           view={view}
           index={stageIndex}
           missions={missions}
-          catalog={ctx.content.art}
+          content={ctx.content}
           mode={mode}
           hint={hint}
           tip={tip && say(tip)}

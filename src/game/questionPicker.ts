@@ -93,7 +93,7 @@ export function makeGenreOptions(
     state = next
     options.push({
       genre,
-      stars: resolveStars(genre, drawn, history.seenIds, history.recentIds, ctx),
+      stars: resolveStars(genre, drawn, history.seenIds, history.recentIds, ctx, difficulty),
     })
   }
   return [options, state]
@@ -125,14 +125,19 @@ export function pickHandmadeQuestion(
   seenIds: readonly string[],
   recentIds: readonly string[],
   ctx: GameContext,
+  difficulty?: Difficulty,
 ): RngResult<PickedQuestion | null> {
-  const found = findCandidates(genre, stars, seenIds, recentIds, ctx)
+  const found = findCandidates(genre, stars, seenIds, recentIds, ctx, difficulty)
   if (found === null) return [null, rng]
   const [index, next] = nextInt(rng, 0, found.candidates.length - 1)
   const question = at(found.candidates, index)
   if (!found.resetSeen) return [{ question, seenIds }, next]
-  // (3)(4) ではジャンル G の既出をリセットする
-  const genreIds = new Set((ctx.index.byGenre.get(genre) ?? []).map((q) => q.id))
+  // のんびりの復習では、ほかの★の既出記録を残す。
+  const resetPool =
+    difficulty === 'relaxed'
+      ? ctx.index.byGenreStars.get(genreStarsKey(genre, question.stars))
+      : ctx.index.byGenre.get(genre)
+  const genreIds = new Set((resetPool ?? []).map((q) => q.id))
   return [{ question, seenIds: seenIds.filter((id) => !genreIds.has(id)) }, next]
 }
 
@@ -146,6 +151,7 @@ function findCandidates(
   seenIds: readonly string[],
   recentIds: readonly string[],
   ctx: GameContext,
+  difficulty?: Difficulty,
 ): { readonly stars: Stars; readonly candidates: Question[]; readonly resetSeen: boolean } | null {
   const order = starSearchOrder(stars)
   const pool = (s: Stars) => ctx.index.byGenreStars.get(genreStarsKey(genre, s)) ?? []
@@ -157,6 +163,20 @@ function findCandidates(
       if (candidates.length > 0) return { stars: s, candidates }
     }
     return null
+  }
+  // のんびりは★ごとに一巡させる。終盤に★1を見尽くしても難しくしない。
+  // 同じ★がすべて直近なら、近い★を探して連続出題を避ける。
+  if (difficulty === 'relaxed') {
+    for (const s of order) {
+      const available = pool(s).filter((q) => !recent.has(q.id))
+      if (available.length === 0) continue
+      const fresh = available.filter((q) => !seen.has(q.id))
+      return {
+        stars: s,
+        candidates: fresh.length ? fresh : available,
+        resetSeen: fresh.length === 0,
+      }
+    }
   }
   // (1)(2)
   const fresh = firstMatch((q) => !seen.has(q.id) && !recent.has(q.id))
@@ -179,9 +199,10 @@ export function resolveStars(
   seenIds: readonly string[],
   recentIds: readonly string[],
   ctx: GameContext,
+  difficulty?: Difficulty,
 ): Stars {
   if (isGeneratedGenre(genre)) return stars
-  return findCandidates(genre, stars, seenIds, recentIds, ctx)?.stars ?? stars
+  return findCandidates(genre, stars, seenIds, recentIds, ctx, difficulty)?.stars ?? stars
 }
 
 /** 問題を選ぶ（さんすうはその場で生成する）。ジャンルに問題がなければ null */
@@ -192,12 +213,13 @@ export function pickQuestion(
   seenIds: readonly string[],
   recentIds: readonly string[],
   ctx: GameContext,
+  difficulty?: Difficulty,
 ): RngResult<PickedQuestion | null> {
   if (isGeneratedGenre(genre)) {
     const generated = generateSansu(rng, stars, ctx.balance)
     return [{ question: generated.question, seenIds }, generated.next]
   }
-  return pickHandmadeQuestion(rng, genre, stars, seenIds, recentIds, ctx)
+  return pickHandmadeQuestion(rng, genre, stars, seenIds, recentIds, ctx, difficulty)
 }
 
 /** 選択肢（正解とまちがい3つ）を並べ替える */

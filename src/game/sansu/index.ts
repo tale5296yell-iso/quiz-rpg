@@ -1,9 +1,9 @@
 // さんすうの自動生成（design.md 5.4、M2 の 2.5）。
-// 生成した問題も Question の形にそろえる。出題記録（seenIds・recentQuestionIds・stats）には入れない。
+// 生成した問題も Question の形にそろえる。既出判定には使わず、回答時だけ図鑑に記録する。
 
 import type { Question } from '../../data/schema.ts'
 import type { Balance } from '../balance.ts'
-import type { RngState } from '../random.ts'
+import { type RngState, seedFromText } from '../random.ts'
 import type { Stars } from '../types.ts'
 import {
   type FractionSpec,
@@ -54,7 +54,7 @@ export function generatedQuestionId(stars: Stars): string {
   return `sansu-gen-${stars}`
 }
 
-/** 生成した問題か（出題記録に入れない） */
+/** 生成した問題か（旧版の ID も含む） */
 export function isGeneratedQuestionId(id: string): boolean {
   return id.startsWith('sansu-gen-')
 }
@@ -111,6 +111,15 @@ function questionFromPuzzle(
 }
 
 export function generateSansu(rng: RngState, stars: Stars, balance: Balance): GeneratedSansu {
+  const result = generate(rng, stars, balance)
+  const { question } = result
+  // 出題中に中断しても、回答時に同じ問題を再現できるようにする。
+  // 生成器が変わったときに別の式を表示しないよう、問題文の照合値も残す。
+  const id = `${question.id}-${rng}-${seedFromText(question.text)}`
+  return { ...result, question: { ...question, id } }
+}
+
+function generate(rng: RngState, stars: Stars, balance: Balance): GeneratedSansu {
   const [spec, r1] = GENERATORS[stars](rng)
   if (spec.kind === 'fractionAdd') {
     const [wrong, r2] = pickWrongFractions(r1, spec)

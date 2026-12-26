@@ -114,6 +114,8 @@ export type AppState = {
   /** ステージ一覧で開いているエリア（route が stages のとき。M13 の D4）。route が afterClear のときは、ボスに勝ったエリア（M16） */
   readonly stageAreaId: string | null
   readonly settingsOpen: boolean
+  /** 名前の編集は設定の中だけ。入力中の名前は保存しない。 */
+  readonly renameOpen: boolean
   readonly spellMenuOpen: boolean
   /** 撤退の確かめを開いている（設定のモーダルの上。sceneKey に含めて入力止めを効かせる。M3 の T7） */
   readonly confirmExit: boolean
@@ -199,6 +201,13 @@ export type AppAction =
   | { readonly type: 'setDisplay'; readonly display: DisplayMode; readonly now: number }
   | { readonly type: 'spellMenu'; readonly open: boolean; readonly now: number }
   | { readonly type: 'settings'; readonly open: boolean; readonly now: number }
+  | { readonly type: 'editName'; readonly open: boolean }
+  | {
+      readonly type: 'renamePlayer'
+      readonly playerId: string
+      readonly name: string
+      readonly now: number
+    }
   | { readonly type: 'confirmExit'; readonly open: boolean }
   | { readonly type: 'resetTutorial'; readonly playerId: string }
   /** 地図の「おぼえた！」の知らせを閉じた（M15 の D4） */

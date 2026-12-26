@@ -1,0 +1,72 @@
+.st-log-button {
+  position: absolute;
+  top: max(10px, env(safe-area-inset-top));
+  left: max(10px, env(safe-area-inset-left));
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 88px;
+  min-height: 56px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 2px solid rgb(255 243 192 / 0.6);
+  background: rgb(8 19 27 / 0.9);
+  color: var(--q-cream);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.st-log-button svg {
+  color: var(--q-gold);
+}
+.lt-log-head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+.lt-log-head .lt-band {
+  flex: 0 1 auto;
+  min-width: 0;
+  text-wrap: balance;
+  margin: auto;
+  padding: 4px 10px;
+}
+.lt-log-head .st-log-button {
+  position: static;
+  flex: none;
+}
+.cq .cq-dev ~ .st-log-button {
+  top: calc(max(10px, env(safe-area-inset-top)) + 40px);
+}
+.st-log .qmodal-win {
+  max-height: min(90dvh, 44rem);
+  overflow: hidden;
+}
+.st-log-list {
+  min-height: 0;
+  padding: 0 6px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  font-size: 17px;
+  line-height: 2;
+  white-space: pre-line;
+}
+.st-log-list li {
+  padding: 10px 0;
+}
+.st-log-list li + li {
+  border-top: 1px solid rgb(240 199 90 / 0.25);
+}
+.st-log-list strong {
+  display: block;
+  font-size: 15px;
+  color: var(--q-gold);
+}

@@ -151,6 +151,8 @@ export default defineConfig(({ mode }) => ({
   // 依存パッケージを入口のチャンクから分ける（M6 の D5）。Vite 8（rolldown）では manualChunks ではなく codeSplitting.groups で書く。
   // パスの区切りは Windows の \ にも合わせる。問題（src/data）は今までどおり別のチャンク（check-dist が確かめる）
   build: {
+    // 小さなフォントも別ファイルで配信する。CSSへのbase64埋め込みと旧端末用woffの初回保存を避ける。
+    assetsInlineLimit: (path) => (/\.woff2?$/.test(path) ? false : undefined),
     rolldownOptions: {
       output: {
         codeSplitting: {

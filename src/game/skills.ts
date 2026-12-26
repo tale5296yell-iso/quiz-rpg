@@ -352,7 +352,14 @@ function optionStars(
   if (option.stars !== undefined) return [option.stars, rng]
   const [drawn, next] = decideStars(rng, option.genre, battle.difficulty, null, ctx.balance)
   return [
-    resolveStars(option.genre, drawn, save.questions.seenIds, run.recentQuestionIds, ctx),
+    resolveStars(
+      option.genre,
+      drawn,
+      save.questions.seenIds,
+      run.recentQuestionIds,
+      ctx,
+      battle.difficulty,
+    ),
     next,
   ]
 }
@@ -366,7 +373,14 @@ function boostedStars(
   ctx: GameContext,
 ): Stars {
   const target = capStars(stars + boost)
-  const resolved = resolveStars(genre, target, save.questions.seenIds, run.recentQuestionIds, ctx)
+  const resolved = resolveStars(
+    genre,
+    target,
+    save.questions.seenIds,
+    run.recentQuestionIds,
+    ctx,
+    run.battle?.difficulty,
+  )
   // 出せる問題が近い★にしかなければ、それでも元より下げない
   return resolved > stars ? resolved : target
 }

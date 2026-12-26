@@ -67,6 +67,7 @@ import {
 } from './questionPicker.ts'
 import { nextFloat, nextInt, type RngState, seedRng, shuffle } from './random.ts'
 import { ceilByRate } from './rate.ts'
+import { recordSansuAnswer } from './sansu/history.ts'
 import { lossStreakOf } from './save.ts'
 import {
   applyFavoriteCall,
@@ -737,6 +738,7 @@ function chooseGenre(c: BattleCtx, genre: GenreId): Outcome | null {
     c.save.questions.seenIds,
     c.run.recentQuestionIds,
     c.ctx,
+    c.battle.difficulty,
   )
   if (picked === null) return refreshOptions(c)
   const [choiceOrder, r2] = shuffleChoices(r1, picked.question)
@@ -809,6 +811,23 @@ function answer(c: BattleCtx, choice: string): Outcome | null {
   if (!current.choiceOrder.includes(choice) || current.removed.includes(choice)) return null
   const { question } = current
   const correct = choice === question.correct
+  // 正誤や知恵比べの分岐に入る前に、実際に答えた問題だけを一度記録する。
+  const questions =
+    question.genre === 'sansu'
+      ? recordSansuAnswer(c.save.questions, question, correct, c.ctx)
+      : correct
+        ? recordCorrect(c.save.questions, question)
+        : c.save.questions
+  return finishAnswer({ ...c, save: { ...c.save, questions } }, current, choice, correct)
+}
+
+function finishAnswer(
+  c: BattleCtx,
+  current: CurrentQuestion,
+  choice: string,
+  correct: boolean,
+): Outcome {
+  const { question } = current
   const weakness = question.genre === c.monster.weakness
   const base: RunState = {
     ...c.run,
@@ -891,7 +910,6 @@ function answer(c: BattleCtx, choice: string): Outcome | null {
     return {
       save: {
         ...addShards(c.save, perCorrect),
-        questions: recordCorrect(c.save.questions, question),
         bestiary:
           revealWeakness || revealFavorite
             ? {
@@ -1010,7 +1028,6 @@ function answerTutorial(
   return {
     save: {
       ...addShards(c.save, perCorrect),
-      questions: recordCorrect(c.save.questions, question),
       bestiary: reveal
         ? { ...c.save.bestiary, [c.monster.id]: { ...entry, status: 'weaknessKnown' } }
         : c.save.bestiary,

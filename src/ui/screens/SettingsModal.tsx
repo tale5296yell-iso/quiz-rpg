@@ -6,14 +6,16 @@
 
 import { type ReactNode, useState } from 'react'
 import { toPlainText } from '../../data/furigana.ts'
+import { normalizePlayerName, PLAYER_NAME_MAX } from '../../data/playerName.ts'
 import type { Save } from '../../data/saveSchema.ts'
 import { exportSave } from '../../db/exportImport.ts'
+import { isPreviewQuestion } from '../../game/previewQuestion.ts'
 import { canExit } from '../../game/run.ts'
 import { DIFFICULTIES, DISPLAY_MODES } from '../../game/types.ts'
 import { CLOUD_SETTINGS } from '../../text/cloudSettings.ts'
 import { say } from '../../text/entry.ts'
 import { DIFFICULTY_TEXT, DISPLAY_TEXT } from '../../text/names.ts'
-import { COMMON, MAP, PWA, SETTINGS } from '../../text/screens.ts'
+import { COMMON, CREATE, MAP, PWA, SETTINGS } from '../../text/screens.ts'
 import { CloudSettings } from '../components/CloudSettings.tsx'
 import { CmdButton } from '../components/CmdButton.tsx'
 import { Emblem, Icon } from '../components/Icon.tsx'
@@ -158,6 +160,58 @@ export function AudioSettingsModal(props: ScreenProps & { readonly update: GameU
   )
 }
 
+/** 確定したときだけ名前を渡す。閉じる・端末の戻るでは入力ごと破棄する。 */
+function RenamePlayer({
+  save,
+  guard,
+  dispatch,
+}: Pick<ScreenProps, 'dispatch' | 'guard'> & { readonly save: Save }) {
+  const mode = save.profile.display
+  const [draft, setDraft] = useState(save.profile.name)
+  const name = normalizePlayerName(draft)
+  const length = [...draft.trim()].length
+  const error = length < 1 || length > PLAYER_NAME_MAX ? SETTINGS.nameLength : SETTINGS.nameSymbol
+  return (
+    <Modal
+      title={<Ruby text={say(SETTINGS.rename)} mode={mode} />}
+      onClose={guard(() => dispatch({ type: 'editName', open: false }))}
+      closeLabel={<Ruby text={say(SETTINGS.quit)} mode={mode} />}
+      closeAria={toPlainText(say(COMMON.close))}
+      tone="window"
+    >
+      <label className="flex min-w-0 flex-col gap-1">
+        <span className="create-label">
+          <Ruby text={say(SETTINGS.newName)} mode={mode} />
+          <span className="create-hint">
+            <Ruby text={say(CREATE.nameHint)} mode={mode} />
+          </span>
+        </span>
+        <input
+          value={draft}
+          onChange={(e) => setDraft(e.target.value)}
+          className="create-input min-w-0"
+          autoComplete="off"
+          aria-invalid={name === null}
+        />
+      </label>
+      {name === null ? (
+        <p className="menu-note" role="status">
+          <Ruby text={say(error)} mode={mode} />
+        </p>
+      ) : null}
+      <CmdButton
+        wide
+        disabled={name === null || name === save.profile.name}
+        onClick={guard(() =>
+          dispatch({ type: 'renamePlayer', playerId: save.id, name: draft, now: Date.now() }),
+        )}
+      >
+        <Ruby text={say(SETTINGS.useName)} mode={mode} />
+      </CmdButton>
+    </Modal>
+  )
+}
+
 export function SettingsModal({
   state,
   save,
@@ -175,6 +229,9 @@ export function SettingsModal({
 }) {
   const mode = save.profile.display
   const [cloudOpen, setCloudOpen] = useState(false)
+  if (state.renameOpen) {
+    return <RenamePlayer key={save.id} save={save} guard={guard} dispatch={dispatch} />
+  }
   if (cloudOpen) {
     return (
       <CloudSettings
@@ -322,6 +379,15 @@ export function SettingsModal({
           ))}
         </div>
       </section>
+      <section className="menu-sec">
+        <h3 className="menu-sec-head">
+          <Ruby text={say(CREATE.name)} mode={mode} />
+          <bdi>{save.profile.name}</bdi>
+        </h3>
+        <CmdButton wide onClick={guard(() => dispatch({ type: 'editName', open: true }))}>
+          <Ruby text={say(SETTINGS.rename)} mode={mode} />
+        </CmdButton>
+      </section>
       <AudioOptions state={state} dispatch={dispatch} guard={guard} mode={mode} />
       {canPause ? leave : null}
       {state.route === 'map' && saving ? (
@@ -331,9 +397,15 @@ export function SettingsModal({
         <CmdButton variant="quiet" wide onClick={guard(() => setCloudOpen(true))}>
           <Ruby text={say(CLOUD_SETTINGS.title)} mode={mode} />
         </CmdButton>
-        <CmdButton variant="quiet" wide onClick={exportFile}>
-          <Ruby text={say(SETTINGS.export)} mode={mode} />
-        </CmdButton>
+        {isPreviewQuestion(save.run?.battle?.current?.question) ? (
+          <p className="menu-note">
+            <Ruby text={say(SETTINGS.previewQuestion)} mode={mode} />
+          </p>
+        ) : (
+          <CmdButton variant="quiet" wide onClick={exportFile}>
+            <Ruby text={say(SETTINGS.export)} mode={mode} />
+          </CmdButton>
+        )}
         {state.exported ? (
           <p role="status" className="menu-note menu-note-ok">
             <span aria-hidden="true" className="mr-1">

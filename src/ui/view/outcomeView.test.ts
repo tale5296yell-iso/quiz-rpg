@@ -22,7 +22,13 @@ import { say } from '../../text/entry.ts'
 import { OUTCOME } from '../../text/screens.ts'
 import { battleView } from './battleView.ts'
 import { clearPages, clearSpellCards } from './bossClearView.ts'
-import { nextPrompt, outcomeView, partyColumns, stageLevelUps } from './outcomeView.ts'
+import {
+  celebrationParty,
+  nextPrompt,
+  outcomeView,
+  partyColumns,
+  stageLevelUps,
+} from './outcomeView.ts'
 import { statusView } from './statusView.ts'
 
 const ctx = fixtureContext('full')
@@ -42,6 +48,29 @@ function bossBattle(exp: number): Save {
   const atBoss: Save = { ...entered, run: { ...run, defeatedCount: last.zakoCount, battle: null } }
   return act(atBoss, { type: 'advance' }, ctx)
 }
+
+describe('クリア画面の仲間の大きさ', () => {
+  async function party(...images: string[]) {
+    const content = await loadContent()
+    const members = images.map((image) => {
+      const monster = content.monsters.find((m) => m.art.image === image)
+      if (!monster) throw new Error(image)
+      return { id: monster.id, monster }
+    })
+    return celebrationParty(members, content)
+  }
+
+  it('空の神殿の3匹は並び順を保ち、戦闘用の倍率と絵の縦横比を使う', async () => {
+    const members = await party('kinokon', 'mokomoko', 'guriffu')
+    expect(members.map((m) => m.scale)).toEqual([0.87, 0.92, 1.42])
+    expect(members.map((m) => m.aspect)).toEqual([0.825, 0.9014, 1])
+  })
+
+  it('別のエリアのぬしも大きくし、戦闘専用の倍率がない仲間は既定の倍率を使う', async () => {
+    const members = await party('kumagon', 'kurekirin', 'amatsubasa')
+    expect(members.map((m) => m.scale)).toEqual([1.75, 1.6, 1.75])
+  })
+})
 
 describe('outcomeView', () => {
   it('呼び直しはニコペリに初めて勝つと進化。再戦後も表示と実際の待ちは2問', async () => {
@@ -128,13 +157,15 @@ describe('outcomeView', () => {
       const run = runOf(boss)
       const battle = run.battle
       if (!battle) throw new Error('戦闘中ではありません')
+      // のんびりでは、最大HPの半分を削って負ける条件を固定する。
+      const damage = difficulty === 'relaxed' ? 11 : 20
       const lost = fightUntilEnd(
         {
           ...boss,
           run: {
             ...run,
             members: run.members.map((m) => ({ ...m, hp: 1 })),
-            battle: { ...battle, enemyHp: battle.enemyHp - 20, damageDealt: 20 },
+            battle: { ...battle, enemyHp: battle.enemyHp - damage, damageDealt: damage },
           },
         },
         game,

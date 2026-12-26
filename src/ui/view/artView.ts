@@ -299,6 +299,8 @@ const FACE_REGIONS: Readonly<Partial<Record<string, NonNullable<ArtSet['eyes']>>
     rx: 0.1671,
     ry: 0.0741,
   },
+  maou: { x: 0.571, y: 0.262, rx: 0.04, ry: 0.023 },
+  amatsubasa: { x: 0.388, y: 0.328, rx: 0.05, ry: 0.031 },
   shizukazuno: { x: 0.487, y: 0.22, rx: 0.044, ry: 0.035 },
   gouen: { x: 0.443, y: 0.202, rx: 0.062, ry: 0.035 },
   tamategame: { x: 0.298, y: 0.49, rx: 0.079, ry: 0.042 },

@@ -200,7 +200,7 @@ const visuals: Readonly<Record<string, EnemyVisual>> = {
   gorotachi: { style: 'bolt', x: 0.32, y: 0.21 }, // 雷雲の尾
   kinwashi: { style: 'claw', x: 0.21, y: 0.83 }, // 伸ばした爪
   kumoryu: { style: 'wind', x: 0.5, y: 0.41 }, // 口
-  amatsubasa: { style: 'wind', x: 0.32, y: 0.62 }, // 胸飾り
+  amatsubasa: { style: 'wind', x: 0.323, y: 0.531 }, // 胸飾り
   tenshiro: { style: 'light', x: 0.5, y: 0.11 }, // 金の輪
 
   // 氷の城塞
@@ -239,7 +239,7 @@ const visuals: Readonly<Record<string, EnemyVisual>> = {
   tatesai: { style: 'ram', x: 0.82, y: 0.51 },
   kanmurijishi: { style: 'claw', x: 0.3, y: 0.92 },
   shirozou: { style: 'hammer', x: 0.8, y: 0.68 },
-  maou: { style: 'punch', x: 0.31, y: 0.33 },
+  maou: { style: 'punch', x: 0.86, y: 0.4 }, // 画面右の握った拳
   kinyuni: { style: 'light', x: 0.25, y: 0.09 },
   // 修行（全章共通）
   training1: { style: 'ram', x: 0.42, y: 0.22 }, // 金の卵の殻

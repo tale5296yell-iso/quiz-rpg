@@ -18,9 +18,9 @@ describe('敵の通常攻撃とためた攻撃', () => {
   it.each([
     ['gouen', 'punch', 0.32, 0.41],
     ['tamategame', 'aqua', 0.31, 0.57],
-    ['amatsubasa', 'wind', 0.32, 0.62],
+    ['amatsubasa', 'wind', 0.323, 0.531],
     ['shizukazuno', 'aqua', 0.1, 0.12],
-    ['maou', 'punch', 0.31, 0.33],
+    ['maou', 'punch', 0.86, 0.4],
     ['takumin', 'hammer', 0.84, 0.17],
     ['magutora', 'claw', 0.6, 0.93],
     ['mokomoko', 'ram', 0.5, 0.59],

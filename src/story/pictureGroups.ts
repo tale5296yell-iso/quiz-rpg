@@ -9,11 +9,6 @@ export const chapterPictures = {
   toyland: ['toylandTop', 'toylandMorning', 'toylandHagiguma'],
 } as const
 
-// 会話の姿は戦闘の絵とは別。キーはぬしの baseId、aspect は透過画像の幅÷高さ。
-export const talkPictures = {
-  amatsubasa: { area: 'skytemple', aspect: 1, blink: false },
-} as const
-
 // 城の道とぬしの間の背景は既存のエリア別キャッシュに残す。k3 は戦闘時の一枚絵。
 export const castlePictures = [
   'b7',

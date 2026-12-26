@@ -1,18 +1,27 @@
-// 敵の通常攻撃とためた一撃。表示だけを担当し、当たり判定や進行には関与しない。
+// 敵の通常攻撃、ためた一撃、ゴウエンの全体技。表示だけを担当し、当たり判定や進行には関与しない。
 import { useLayoutEffect, useRef } from 'react'
-import { ENEMY_FX_MS, paintEnemyAttack } from '../../effects/enemyPaint.ts'
-import { enemyVisual } from '../../effects/enemyVisual.ts'
+import { ENEMY_FX_MS, paintEnemyAttack, paintFoxFire } from '../../effects/enemyPaint.ts'
+import { enemyVisual, FOX_TAILS } from '../../effects/enemyVisual.ts'
 
-type Props = { baseId: string; target: string; strong: boolean; timeScale: number }
+type Props = {
+  baseId: string
+  target: string
+  sweepTargets?: readonly string[]
+  strong: boolean
+  timeScale: number
+}
 
-export function EnemyAttack({ baseId, target, strong, timeScale }: Props) {
+export function EnemyAttack({ baseId, target, strong, timeScale, sweepTargets }: Props) {
   const node = useRef<HTMLCanvasElement>(null)
   useLayoutEffect(() => {
     const canvas = node.current
     const scene = canvas?.closest('.scene')
     const art = scene?.querySelector('.monster-art-pic')
     const faces = scene?.closest('.battle')?.querySelectorAll<HTMLElement>('.face-col')
-    const face = faces && Array.from(faces).find((el) => el.dataset.member === target)
+    const cards = Array.from(faces ?? []).filter((el) =>
+      sweepTargets ? sweepTargets.includes(el.dataset.member ?? '') : el.dataset.member === target,
+    )
+    const face = cards[0]
     if (!canvas || !scene || !art || !face) return
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
     if (reduced.matches) return
@@ -38,17 +47,27 @@ export function EnemyAttack({ baseId, target, strong, timeScale }: Props) {
       const scale =
         Math.max(0.45, Math.min(1.18, width / 360, (height - 60) / 175)) * (strong ? 1.12 : 1)
       c.setTransform(pixel * scale, 0, 0, pixel * scale, x * pixel, height * pixel)
-      return {
-        x: (pic.left + visual.x * pic.width - room.left - x) / scale,
-        y: Math.min(-12, (pic.top + visual.y * pic.height - room.top - height) / scale),
+      const point = ({ x: fx, y: fy }: { x: number; y: number }) => ({
+        x: (pic.left + fx * pic.width - room.left - x) / scale,
+        y: Math.min(-12, (pic.top + fy * pic.height - room.top - height) / scale),
+      })
+      if (baseId === 'gouen' && strong) {
+        const tails = FOX_TAILS.map(point)
+        const targets = cards.map((el) => {
+          const rect = el.getBoundingClientRect()
+          return (rect.left + rect.width / 2 - room.left - x) / scale
+        })
+        return (time: number) => paintFoxFire(c, tails, targets, time)
       }
+      const origin = point(visual)
+      return (time: number) => paintEnemyAttack(c, visual.style, origin, time)
     }
-    let origin = measure()
+    let paint = measure()
     const observer = new ResizeObserver(() => {
-      origin = measure()
+      paint = measure()
     })
     observer.observe(scene)
-    observer.observe(face)
+    for (const el of cards) observer.observe(el)
     observer.observe(art)
     const draw = () => {
       c.save()
@@ -60,7 +79,7 @@ export function EnemyAttack({ baseId, target, strong, timeScale }: Props) {
         observer.disconnect()
         return
       }
-      paintEnemyAttack(c, visual.style, origin, elapsed)
+      paint(elapsed)
       frame = requestAnimationFrame(draw)
     }
     draw()
@@ -69,7 +88,7 @@ export function EnemyAttack({ baseId, target, strong, timeScale }: Props) {
       delete canvas.dataset.ready
       cancelAnimationFrame(frame)
     }
-  }, [baseId, target, strong, timeScale])
+  }, [baseId, target, strong, timeScale, sweepTargets])
   return (
     <div aria-hidden="true">
       <canvas ref={node} className="bfx-enemy" />

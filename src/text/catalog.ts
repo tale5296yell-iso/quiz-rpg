@@ -44,13 +44,13 @@ import { SPELL_HINT, TIPS, TUTORIAL } from './tips.ts'
 export const PLACEHOLDER_SAMPLES: Readonly<Record<string, string>> = {
   /** プレイヤーの名前（8文字まで。D8） */
   name: 'ああああああああ',
-  /** モンスターの名前（6文字まで。BALANCE.contentLimits.monsterName） */
-  monster: 'アイウエオカ',
+  /** モンスターの名前（ぬしの7文字まで。BALANCE.contentLimits.bossName） */
+  monster: 'アイウエオカキ',
   /** こうたい で出ていった子・来た子の名前（M26。モンスターの名前と同じ長さ） */
-  out: 'アイウエオカ',
-  in: 'アイウエオカ',
+  out: 'アイウエオカキ',
+  in: 'アイウエオカキ',
   /** みとおし で当たる子の名前（M28。モンスターの名前と同じ長さ） */
-  target: 'アイウエオカ',
+  target: 'アイウエオカキ',
   /** みとおし の1匹が受ける量の幅（ためた後の強い攻撃・かばう で全体攻撃を受けるときの大きい数） */
   low: '999',
   high: '999',

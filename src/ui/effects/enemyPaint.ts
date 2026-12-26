@@ -1,5 +1,6 @@
 // 座標の原点は仲間の札の上端。上が負。弾の到着を画面の赤い縁が出る250msにそろえる。
 import { type EnemyStyle, ENEMY_HIT_MS as hitMs } from './enemyVisual.ts'
+import { flame } from './spellPaint.ts'
 import { enemyWater } from './waterPaint.ts'
 
 type Brush = CanvasRenderingContext2D
@@ -308,6 +309,59 @@ function impact(c: Brush, style: EnemyStyle, age: number) {
   glow(c, 0, 0, 59, 35, col, flash)
   glow(c, 0, 0, 25, 22, '#fffbe6', flash)
   glow(c, 0, 0, 77, 3, '#fff6d9', flash)
+}
+
+// 左右の尾の火は外に膨らみ、中央の火は顔の右を回り込む。出発をずらし、着弾はそろえる。
+export function paintFoxFire(c: Brush, tails: Point[], targets: number[], time: number) {
+  if (!targets.length || time < 0 || time >= ENEMY_FX_MS) return
+  c.save()
+  c.globalCompositeOperation = 'lighter'
+  const fade = clamp((hitMs + 90 - time) / 90)
+  if (fade) {
+    for (const [i, from] of tails.entries()) {
+      const start = 34 + 16 * Math.abs(i - 2)
+      const strength = fade * clamp((time - start + 28) / 64)
+      const t = clamp((time - start) / (hitMs - start))
+      const target = targets[Math.floor(((i + 0.5) * targets.length) / tails.length)] ?? 0
+      const bend = [-25, -7, 52, 10, 30][i] ?? 0
+      const at = (u: number) => ({
+        x: from.x + (target - from.x) * u * u + bend * sin(PI * u),
+        y: from.y * (1 - u),
+      })
+      const tip = at(t)
+      glow(c, from.x, from.y, 26, 21, '#ff8e15', strength * (1 - t))
+      for (let j = 1; j <= 12; j++) {
+        const u = t - j * 0.034
+        if (u < 0) break
+        const pt = at(u)
+        const size = 15 - j
+        const drift = 7 * sin(j + i * 4 + u * 6)
+        glow(c, pt.x + drift, pt.y, size, size * 1.25, '#fa4004', strength * 0.58)
+        ray(c, pt.x + drift, pt.y, drift * 0.3, -7 * noise(j + 15 * i), 1.8, '#ffe78c', strength)
+      }
+      const ahead = at(t + 0.01)
+      glow(c, tip.x, tip.y, 28, 27, '#ff9722', strength)
+      c.save()
+      c.translate(tip.x, tip.y)
+      c.rotate(Math.atan2(tip.x - ahead.x, ahead.y - tip.y))
+      c.globalCompositeOperation = 'source-over'
+      c.globalAlpha = strength
+      flame(c, 34 + t * 11, 12, 10 * sin(i + t * 9))
+      c.restore()
+      glow(c, tip.x, tip.y, 11, 11, '#fff7b8', strength)
+    }
+  }
+  if (time >= hitMs) {
+    // 札ごとに一度だけ。残り一人でも五重に光らせない。
+    for (const x of targets) {
+      c.save()
+      c.translate(x, 0)
+      c.scale(0.72, 0.72)
+      impact(c, 'flame', time - hitMs)
+      c.restore()
+    }
+  }
+  c.restore()
 }
 
 export function paintEnemyAttack(c: Brush, style: EnemyStyle, from: Point, time: number) {

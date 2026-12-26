@@ -27,8 +27,8 @@ it('戦闘の影は踏み込む絵の枠から独立し、普段の影は絵の�
 it('会話の閉じ目は透明な差分をそのまま重ね、普段の目のマスクを使わない', () => {
   const html = renderToStaticMarkup(
     <MonsterArt
-      art={{ emoji: '🦘', image: 'gouen' }}
-      catalog={{ monsters: { gouen: { aspect: 0.8 } }, backdrops: {} }}
+      art={{ emoji: '🦊', image: 'gouen' }}
+      catalog={{ monsters: { gouen: { aspect: 1.0946 } }, backdrops: {} }}
       label="ゴウエン"
       portrait={{ url: '/talk.webp', aspect: 1, blink: '/talk-blink.webp' }}
     />,

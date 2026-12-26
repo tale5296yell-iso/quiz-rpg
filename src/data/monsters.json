@@ -2447,10 +2447,10 @@
     "skill": "honki",
     "hpType": "sturdy",
     "attackStyle": "fire",
-    "art": { "emoji": "🦘", "image": "gouen" },
+    "art": { "emoji": "🦊", "image": "gouen" },
     "sweep": true,
     "charge": true,
-    "description": "{炎|ほのお}の はちまきを しめた {大|おお}きな カンガルー。{両手|りょうて}に {溶岩|ようがん}の グローブを はめて いる。"
+    "description": "{赤|あか}い {鉢巻|はちま}きの キツネ。「{勝負|しょうぶ}」と {聞|き}くと、{五本|ごほん}の しっぽが {燃|も}え{上|あ}がる。"
   },
   {
     "id": "honoodori-volcano",
@@ -3478,7 +3478,7 @@
   {
     "id": "shizukazuno-ice",
     "baseId": "shizukazuno",
-    "name": "シズカヅノ",
+    "name": "ヒョウガリュウ",
     "look": "cool",
     "hp": 400,
     "attack": 17,
@@ -3489,7 +3489,7 @@
     "hpType": "sturdy",
     "attackStyle": "water",
     "art": {
-      "emoji": "🫎",
+      "emoji": "🐉",
       "image": "shizukazuno"
     },
     "sweep": true,

@@ -408,7 +408,7 @@ test('空の神殿では初戦前に手紙を開き、森の手紙と並べる',
     canvas.height = 40
     const ctx = canvas.getContext('2d')
     if (!ctx) throw new Error('アマツバサの目元を検査できない')
-    ctx.drawImage(image, -472, -396)
+    ctx.drawImage(image, -501, -351)
     const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height)
     return data.every((value, index) => index % 4 !== 3 || value === 255)
   })
@@ -561,7 +561,7 @@ test('アマツバサは戦闘中に光輪から足元まで札や仲間の帯�
   await page.locator('.st-skip').click()
   await expect(page.locator('.st')).toHaveCount(0)
   const enemy = page
-    .locator('.mon-stage-boss [data-sprite="amatsubasa"] .monster-art-pic img')
+    .locator('.mon-stage-boss [data-sprite="amatsubasa"] .monster-art-frame')
     .first()
   await expect(enemy).toBeVisible()
   await settle(page)
@@ -573,12 +573,12 @@ test('アマツバサは戦闘中に光輪から足元まで札や仲間の帯�
       const prog = await page.locator('.scene .prog').boundingBox()
       const hud = await page.locator('.hud').boundingBox()
       if (!image || !plate || !prog || !hud) throw new Error(`${label}：ぬしの戦闘画面がない`)
-      // 光輪の上端は約9%。呼吸で上に1.2%伸びても頭が隠れない。
-      expect(image.y + image.height * 0.075, label).toBeGreaterThan(plate.y + plate.height + 3)
+      // 光輪の先は回転後も枠内にある。透明な四隅を含む回転後の外接矩形ではなく、描画枠を測る。
+      expect(image.y, label).toBeGreaterThan(plate.y + plate.height + 3)
       expect(image.x + image.width * 0.52, label).toBeLessThan(prog.x)
       expect(image.y + image.height, label).toBeLessThan(hud.y)
       const room = hud.y - plate.y - plate.height
-      expect(image.height, label).toBeGreaterThan(Math.min((room - 16) * 1.04, hud.width * 0.88))
+      expect(image.height, label).toBeGreaterThan(Math.min(room - 18, hud.width * 0.88))
     },
     [
       { width: 394, height: 763 },

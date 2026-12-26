@@ -84,9 +84,11 @@ describe('containsText', () => {
 })
 
 describe('物語（M22。本番の dist にも入れる。Q7）', () => {
-  it('アマツバサの共通立ち絵は提供された1280角の解像度を保つ', () => {
+  it('アマツバサとヒョウガリュウの共通立ち絵は配信用の解像度を保つ', () => {
     const file = resolve(import.meta.dirname, '../src/assets/art/monsters/amatsubasa.webp')
-    expect(webpSize(readFileSync(file))).toEqual({ width: 1280, height: 1280 })
+    expect(webpSize(readFileSync(file))).toEqual({ width: 1080, height: 1080 })
+    const ice = resolve(import.meta.dirname, '../src/assets/art/monsters/shizukazuno.webp')
+    expect(webpSize(readFileSync(ice))).toEqual({ width: 1254, height: 1254 })
   })
 
   it('目印は、それぞれのファイルに本当にある', () => {

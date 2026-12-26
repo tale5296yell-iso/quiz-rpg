@@ -101,7 +101,7 @@
       "scale": 1
     },
     "shizukazuno": {
-      "aspect": 0.9194,
+      "aspect": 1,
       "calm": true,
       "scale": 1.2
     },
@@ -1497,7 +1497,7 @@
       }
     },
     "gouen": {
-      "aspect": 0.8042,
+      "aspect": 1.0946,
       "calm": true
     },
     "honoodori": {

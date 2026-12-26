@@ -1,6 +1,7 @@
 // 手紙の手書きの字のゆれ（M22 の D5）。純粋関数。文字の位置から決まる値だけを使うので、毎回同じ形になる。
 // インクの色は固定。確認用台本で決めた章ごとの筆圧・行の傾き・線の揺れを使う。
 import { isRubySeg, parseFurigana } from '../data/furigana.ts'
+import { letterPhrases } from '../text/letterPhrases.ts'
 import type { LetterStage, StoryLetter } from '../text/story.ts'
 
 export type Hand = {
@@ -108,6 +109,35 @@ export function wobble(a: number, b: number): number {
 
 const KANJI = /[一-鿿]/
 
+/** 筆跡が決まってから文節に分ける。ルビの親文字は常にひとまとまり。 */
+function wrapWord(word: HandWord): HandWord[] {
+  const text = word.flatMap((group) => group.glyphs.map((g) => g.ch)).join('')
+  const phrases = text
+    .replaceAll(/([、。])(?![」』])/gu, '$1 ')
+    .trimEnd()
+    .split(' ')
+    .flatMap((part) => letterPhrases.get(part) ?? [part])
+  if (phrases.length === 1) return [word]
+
+  const result: HandWord[] = []
+  let phrase: GlyphGroup[] = []
+  let size = 0
+  for (const group of word) {
+    const units =
+      group.ruby === null ? group.glyphs.map((g) => ({ glyphs: [g], ruby: null })) : [group]
+    for (const unit of units) {
+      phrase.push(unit)
+      size += unit.glyphs.length
+      if (size !== phrases[result.length]?.length) continue
+      result.push(phrase)
+      phrase = []
+      size = 0
+    }
+  }
+  if (phrase.length > 0) result.push(phrase)
+  return result
+}
+
 /** 手紙の段落を、1字ずつの形にする */
 export function handLines(lines: readonly string[], hand: Hand): HandLine[] {
   let at = 0
@@ -145,7 +175,7 @@ export function handLines(lines: readonly string[], hand: Hand): HandLine[] {
         )
       })
     return {
-      words,
+      words: words.flatMap(wrapWord),
       slope: hand.slope + wobble(i + 2, 9) * hand.slopeJitter,
       indent: Math.abs(wobble(i, 7) * hand.slopeJitter * 6),
       sign: lines.length > 1 && i === lines.length - 1,

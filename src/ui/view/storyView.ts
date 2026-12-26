@@ -106,8 +106,13 @@ function skipEnding(save: Save, areaId: string): boolean {
 }
 
 /** 地図を開いたとき、クリアしたエリアの未読の章末を出す。途中で閉じても次に再開できる。 */
-export function endingScene(save: Save, has: HasScene): StoryScene | null {
+export function endingScene(
+  save: Save,
+  has: HasScene,
+  paused: readonly string[] = [],
+): StoryScene | null {
   for (const areaId of save.progress.clearedAreaIds) {
+    if (paused.includes(areaId)) continue
     const scene: StoryScene = { kind: 'ending', areaId }
     if (!skipEnding(save, areaId) && !seen(save, scene) && has(scene)) return scene
   }

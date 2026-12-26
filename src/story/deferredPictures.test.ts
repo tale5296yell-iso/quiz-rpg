@@ -2,7 +2,7 @@ import { expect, it } from 'vitest'
 import { DEFERRED_STORY_BASENAMES } from '../../scripts/lib/pwa-files.ts'
 import { storyPictures } from './deferredPictures.ts'
 
-it('初回保存から外す挿絵と、各章で先読みする絵は同じ57枚で、重複しない', () => {
+it('初回保存から外す挿絵と、各章で先読みする絵は同じ56枚で、重複しない', () => {
   const names = Object.values(storyPictures)
     .flat()
     .map((url) =>
@@ -11,7 +11,7 @@ it('初回保存から外す挿絵と、各章で先読みする絵は同じ57�
         .at(-1)
         ?.replace(/\.webp(?:\?.*)?$/, ''),
     )
-  expect(new Set(names).size).toBe(57)
+  expect(new Set(names).size).toBe(56)
   expect(names.sort()).toEqual([...DEFERRED_STORY_BASENAMES].sort())
 })
 

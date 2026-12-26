@@ -25,7 +25,7 @@ import { castleLetter, castlePages, questions } from './castleScript.ts'
 
 const areaId = 'castle'
 const finale = castlePages({ kind: 'won', areaId })
-it('城の入口から星空までの確認稿全372行を順に一度ずつ読み、手紙と三問を挟む', () => {
+it('城の入口から星空までの全368行を順に一度ずつ読み、手紙と三問を挟む', () => {
   const pages = [
     ...castlePages({ kind: 'entry', areaId }),
     ...Array.from({ length: 8 }, (_, stageIndex) =>
@@ -36,7 +36,8 @@ it('城の入口から星空までの確認稿全372行を順に一度ずつ読�
   ]
   const spoken = pages.filter((p) => p.kind === 'line')
   expect([...new Set(spoken.map((p) => p.id))]).toEqual(
-    Array.from({ length: 372 }, (_, i) => i + 1),
+    // 既存の再開位置と効果音の番号を保ち、冒頭で削った行だけ欠番にする。
+    Array.from({ length: 372 }, (_, i) => i + 1).filter((id) => ![2, 4, 5, 7].includes(id)),
   )
   for (const l of data.lines) {
     expect(
@@ -60,6 +61,16 @@ it('城の入口から星空までの確認稿全372行を順に一度ずつ読�
   }
   expect(finale.at(-1)?.kind).toBe('end')
   expect(toPlainText(finale.at(-2)?.text ?? '')).toBe('おやすみ、お父さん。')
+})
+it('森の出口から城の灯りを見る場面は、同じ景色のまま父に返事をする', () => {
+  const opening = castlePages({ kind: 'entry', areaId }).filter((p) => p.kind === 'line')
+  expect(opening.map((p) => p.art)).toEqual(['b1', 'b1', 'b1', 'b1'])
+  expect(opening.map((p) => toPlainText(p.text))).toEqual([
+    '闇の森を抜けると、東の空が、細く桃色に染まっていた。',
+    '雲の向こうに、お城の灯りが見えた。',
+    '……見えるよ、お父さん。ここから、ちゃんと見えるよ。',
+    '……よし。行こう。',
+  ])
 })
 it('墓の前と帰宅の沈黙は読み手の操作を挟み、小箱は最後の板をはめてから光る', () => {
   for (const id of [155, 168, 247, 340, 372]) expect(finale.find((p) => p.id === id)?.text).toBe('')

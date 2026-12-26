@@ -3,7 +3,7 @@ import { GENRE_IDS, type GenreId, STARS } from '../../game/types.ts'
 import { say } from '../../text/entry.ts'
 import { GENRE_TEXT } from '../../text/names.ts'
 import { BOOK } from '../../text/quizBook.ts'
-import { COMMON } from '../../text/screens.ts'
+import { STAGE } from '../../text/screens.ts'
 import { breakSentences } from '../../text/sentences.ts'
 import { CmdButton } from '../components/CmdButton.tsx'
 import { GenreIcon } from '../components/Icon.tsx'
@@ -79,17 +79,22 @@ export function QuizBook({
       lastRow.current = null
     }
   }, [genre, index])
+  function showGenres() {
+    lastRow.current = null
+    setAnswer(false)
+    setIndex(null)
+    setGenre(null)
+    setLimit(PAGE_SIZE)
+    setReview(false)
+    setStars(0)
+  }
   function back() {
     if (index !== null) {
       lastRow.current = index
       setIndex(null)
       setAnswer(false)
-    } else if (genre !== null) {
-      setGenre(null)
-      setLimit(PAGE_SIZE)
-      setReview(false)
-      setStars(0)
-    } else onBack()
+    } else if (genre !== null) showGenres()
+    else onBack()
   }
   useDialogBack(genre !== null ? back : null)
   const label = (text: string) => <Ruby text={text} mode={mode} />
@@ -106,6 +111,37 @@ export function QuizBook({
       heading={say(BOOK.heading)}
       mode={mode}
       className="qb-screen"
+      cornerLeft={
+        entry ? (
+          <button type="button" className="menu-corner-btn qb-jump" onClick={guard(showGenres)}>
+            <svg viewBox="0 0 20 20" aria-hidden="true" fill="currentColor">
+              {[2, 11].flatMap((x) =>
+                [2, 11].map((y) => (
+                  <rect key={x * 20 + y} x={x} y={y} width="7" height="7" rx="1.6" />
+                )),
+              )}
+            </svg>
+            {label(say(BOOK.genres))}
+          </button>
+        ) : undefined
+      }
+      corner={
+        genre ? (
+          <button type="button" className="menu-corner-btn qb-jump" onClick={onBack}>
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.9"
+              strokeLinejoin="round"
+            >
+              <path d="M2 5 9 3 15 5 22 3V19L15 21 9 19 2 21Z M9 3V19 M15 5V21" />
+            </svg>
+            {label(say(STAGE.back))}
+          </button>
+        ) : undefined
+      }
       footer={
         <div className="qb-footer">
           <CmdButton
@@ -113,7 +149,7 @@ export function QuizBook({
             wide
             onClick={genre === null ? onBack : guard(back)}
           >
-            {label(say(entry ? BOOK.list : genre ? BOOK.genres : COMMON.back))}
+            {label(say(entry ? BOOK.list : genre ? BOOK.genres : STAGE.back))}
           </CmdButton>
           {entry && index !== null && index + 1 < list.length ? (
             <CmdButton

@@ -221,6 +221,9 @@
   margin: 18px 0 4px;
   text-align: center;
 }
+.qb-detail .cbtn {
+  width: 100%;
+}
 .qb-footer .cbtn {
   flex: 1;
   width: auto;
@@ -237,4 +240,30 @@
   .qb-frame.win {
     padding: 10px;
   }
+}
+/* 見出しの左右を使い、問題をスクロールしても移動先を隠さない。 */
+.qb-screen .menu-head {
+  padding: max(4px, env(safe-area-inset-top)) 0 0;
+  display: grid;
+  min-height: calc(56px + max(4px, env(safe-area-inset-top)));
+  place-content: center;
+}
+.qb-screen .menu-corner {
+  right: 12px;
+}
+.qb-screen .menu-corner-left {
+  left: 12px;
+  right: auto;
+}
+.qb-screen .qb-jump {
+  flex-direction: row;
+  gap: 5px;
+  min-width: clamp(96px, 29vw, 116px);
+  padding-inline: 6px;
+  font-size: clamp(13px, 3.7vw, 15px);
+}
+.qb-jump svg {
+  width: 17px;
+  height: 17px;
+  color: #ffdd8b;
 }

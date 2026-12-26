@@ -82,9 +82,14 @@ export function showsFeatherFirst(save: Save, area: Area, ctx: GameContext): boo
 }
 
 /** 地図で「修行 できるよ」と1回だけ知らせるエリア（最後に ぬしに勝った、修行できる所。なければ null） */
-export function pendingTrainingOpen(save: Save, ctx: GameContext): Area | null {
+export function pendingTrainingOpen(
+  save: Save,
+  ctx: GameContext,
+  paused: readonly string[] = [],
+): Area | null {
   if (save.tutorial.seenTips.includes(UI_TIP.trainingOpen)) return null
   for (const id of [...save.progress.clearedAreaIds].reverse()) {
+    if (paused.includes(id)) continue
     const area = ctx.index.areaById.get(id)
     if (area !== undefined && trainingBlock(save, area, ctx) === null) return area
   }

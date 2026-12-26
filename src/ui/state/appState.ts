@@ -95,6 +95,8 @@ export type DeletionState =
 
 export type AppState = {
   readonly content: ContentState
+  /** 本番で一時休止中のエリア。セーブには書き込まない。 */
+  readonly paused: readonly string[]
   readonly players: readonly Save[]
   readonly storage: StorageStatus
   /** 書けなかったプレイヤーの ID（正はここだけ。次の変更で書き直す。M4 の 2.2） */
@@ -134,7 +136,12 @@ export type AppState = {
 export type Via = 'menu' | 'button'
 
 export type AppAction =
-  | { readonly type: 'contentLoaded'; readonly content: Content; readonly balance: Balance }
+  | {
+      readonly type: 'contentLoaded'
+      readonly content: Content
+      readonly balance: Balance
+      readonly paused?: readonly string[]
+    }
   | { readonly type: 'contentFailed'; readonly message: string }
   /** 起動時に保存先を読み終えた（players は検証・修復の後。作った順） */
   | {

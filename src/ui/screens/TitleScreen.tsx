@@ -13,6 +13,7 @@ import { CmdButton } from '../components/CmdButton.tsx'
 import { Ruby } from '../components/Ruby.tsx'
 import { SettingsButton } from '../components/SettingsButton.tsx'
 import { StorageNotice } from '../components/StorageNotice.tsx'
+import { InstallButton } from '../pwa/InstallButton.tsx'
 import { startRoute } from '../state/storageView.ts'
 import { backdropUrl } from '../view/artView.ts'
 import type { ScreenProps } from './shared.ts'
@@ -175,6 +176,7 @@ export function TitleScreen({ state, dispatch, guard, onOpenAdmin }: TitleScreen
       <div className="menu-corner">
         <SettingsButton dispatch={dispatch} guard={guard} mode={TITLE_MODE} />
       </div>
+      <InstallButton guard={guard} />
     </main>
   )
 }

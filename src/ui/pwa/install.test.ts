@@ -63,6 +63,7 @@ describe('ホーム画面に追加', () => {
       expect(installSteps(ua, 5)).toContain(INSTALL.restore)
     }
     expect(installSteps('Android', 5)).toContain(INSTALL.chrome)
+    expect(installSteps('Android', 5)).toContain(INSTALL.restore)
     expect(installSteps('Macintosh', 0)).toContain(INSTALL.desktop)
   })
   it('文言のふりがな・行数を守る', () => {

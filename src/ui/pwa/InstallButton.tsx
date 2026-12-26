@@ -50,22 +50,23 @@ export function InstallButton({ guard }: Pick<ScreenProps, 'guard'>) {
           closeAria={toPlainText(say(COMMON.close))}
           closeLabel={<Ruby text={say(COMMON.close)} mode="kanji" />}
         >
-          {steps.includes(INSTALL.safari) && (
-            <div className="rounded-lg border border-[#d6b370]/60 bg-black/25 p-3 text-sm leading-relaxed">
-              <h3 className="mb-1 font-bold text-[#ffdb80]">
-                <Ruby text={say(INSTALL.notice)} mode="kanji" />
-              </h3>
-              <p>
-                <Ruby text={say(INSTALL.separate)} mode="kanji" />
-              </p>
-              <p>
-                <Ruby text={say(INSTALL.backup)} mode="kanji" />
-              </p>
-              <p>
-                <Ruby text={say(INSTALL.saved)} mode="kanji" />
-              </p>
-            </div>
-          )}
+          <div className="rounded-lg border border-[#d6b370]/60 bg-black/25 p-3 text-sm leading-relaxed">
+            <h3 className="mb-1 font-bold text-[#ffdb80]">
+              <Ruby text={say(INSTALL.notice)} mode="kanji" />
+            </h3>
+            <p>
+              <Ruby
+                text={say(steps.includes(INSTALL.safari) ? INSTALL.separate : INSTALL.browser)}
+                mode="kanji"
+              />
+            </p>
+            <p>
+              <Ruby text={say(INSTALL.backup)} mode="kanji" />
+            </p>
+            <p>
+              <Ruby text={say(INSTALL.saved)} mode="kanji" />
+            </p>
+          </div>
           {ready && (
             <CmdButton wide onClick={guard(ask)}>
               <Ruby text={say(INSTALL.install)} mode="kanji" />

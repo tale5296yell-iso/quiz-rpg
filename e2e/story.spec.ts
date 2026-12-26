@@ -552,6 +552,8 @@ test('アマツバサは戦闘中に光輪から足元まで札や仲間の帯�
   await expect(page.locator('.gbtn:enabled').first()).toBeVisible({ timeout: 30000 })
   await debugPress(page, /ボスの まえへ/)
   expect(await playUntil(page, { until: '.st', maxSteps: MAX_STEPS })).toBe(true)
+  // 会話が見えた直後は誤タップ防止中。最初の行を読み終えてから手紙まで飛ばす。
+  await waitForLine(page, 'boss')
   await page.locator('.st-skip').click()
   await page.locator('.lt-desk').waitFor()
   await page.waitForTimeout(GUARD_MS)

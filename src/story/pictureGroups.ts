@@ -13,7 +13,7 @@ export const chapterPictures = {
 export const talkPictures = {
   gouen: { area: 'volcano', aspect: 0.8611, blink: true },
   tamategame: { area: 'seatemple', aspect: 1.4575, blink: true },
-  amatsubasa: { area: 'skytemple', aspect: 1.3333, blink: false },
+  amatsubasa: { area: 'skytemple', aspect: 1, blink: false },
   shizukazuno: { area: 'ice', aspect: 0.9194, blink: false },
 } as const
 

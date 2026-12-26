@@ -249,21 +249,16 @@ export function App() {
     if (plan.writes.length > 0) setPendingWrites((n) => n + plan.writes.length)
     for (const save of plan.writes) {
       let saved: (() => Promise<void>) | undefined
-      try {
-        if (store.kind === 'indexeddb') saved = prepareCloudWrite(save)
-      } catch {
-        dispatch({ type: 'writeResult', id: save.id, ok: false })
-        setPendingWrites((n) => n - 1)
-        continue
-      }
       store
-        .put(save)
+        .put(save, () => {
+          saved = prepareCloudWrite(save)
+        })
         .then(
-          () => {
-            dispatch({ type: 'writeResult', id: save.id, ok: true })
-            void saved?.()
+          async () => {
+            await saved?.()
+            dispatch({ type: 'writeResult', save, id: save.id, ok: true })
           },
-          () => dispatch({ type: 'writeResult', id: save.id, ok: false }),
+          () => dispatch({ type: 'writeResult', save, id: save.id, ok: false }),
         )
         .finally(() => setPendingWrites((n) => n - 1))
     }

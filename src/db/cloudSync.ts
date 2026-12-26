@@ -170,7 +170,7 @@ export async function retryCloud(save: Save) {
 }
 export function disconnectCloud(id: string) {
   const s = sessions.get(id)
-  if (s && !current(s)) throw new CloudError()
+  if (s ? !current(s) : localStorage.getItem(key(id)) !== null) throw new CloudError()
   localStorage.removeItem(key(id))
   session(id, null, null, 'off')
 }
@@ -192,13 +192,17 @@ export async function deleteCloud(id: string) {
 export function prepareCloudWrite(save: Save) {
   const imported = imports.get(save)
   if (imported !== undefined) {
-    // ブラウザが連携情報を使えないときも、未連携なら従来のファイル移行を残す。
-    if (
-      imported === null &&
-      sessions.get(save.id)?.status === 'unavailable' &&
-      !cloudCode(save.id)
-    ) {
-      if (sessions.get(save.id)?.raw !== null) throw new CloudError()
+    // 新しいIDのファイル移行は、連携情報が使えなくても端末だけに保存できる。
+    const prior = sessions.get(save.id)
+    if (imported === null && !prior) {
+      let existing: string | null = null
+      try {
+        existing = localStorage.getItem(key(save.id))
+      } catch {
+        /* 端末内だけで続ける */
+      }
+      if (existing !== null) throw new CloudError()
+      session(save.id, null, null, 'off')
     } else disconnectCloud(save.id)
   }
   const s = sessions.get(save.id)

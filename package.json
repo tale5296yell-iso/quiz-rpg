@@ -28,7 +28,7 @@
     "pwa-icons": "tsx scripts/pwa-icons.ts",
     "check": "pnpm typecheck && pnpm lint && pnpm validate:content && pnpm test && vite build && tsx scripts/check-dist.ts",
     "check:release": "tsx scripts/check-release.ts",
-    "release": "pnpm check && pnpm check:release && wrangler deploy"
+    "release": "pnpm check && pnpm check:release && wrangler deploy --config .wrangler/deploy/production.jsonc"
   },
   "packageManager": "pnpm@12.26.0",
   "engines": {

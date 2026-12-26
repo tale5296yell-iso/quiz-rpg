@@ -125,3 +125,21 @@ it('起動時に送信待ちと記録が一致したときだけ再送', async (
   await vi.waitFor(() => expect(cloudStatus(id)).toBe('saved'), { timeout: 4000 })
   expect(cloudWrite).toHaveBeenCalledExactlyOnceWith(code, 1, newer)
 })
+it('別タブで新しく連携した人を取り込む前に止め、端末の連携を消さない', () => {
+  const imported = { ...save, id: 'another' }
+  data.set('shitteru-quest:cloud:v1:another', 'new-link')
+  stageFileImport(imported)
+  expect(() => prepareCloudWrite(imported)).toThrow()
+  expect(data.size).toBe(1)
+})
+it('連携情報の保存先が使えなくても新しい人のファイル移行は妨げない', async () => {
+  vi.stubGlobal('localStorage', {
+    getItem: () => {
+      throw Error()
+    },
+  })
+  const imported = { ...save, id: 'new' }
+  stageFileImport(imported)
+  await prepareCloudWrite(imported)()
+  expect(cloudCode(imported.id)).toBeNull()
+})

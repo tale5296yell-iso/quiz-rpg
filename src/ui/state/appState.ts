@@ -63,6 +63,7 @@ export type ImportError = 'failed' | 'newer' | 'tooLarge'
 
 /** 読み込みの画面の状態（M4 の 2.7） */
 export type ImportState =
+  | { readonly kind: 'writing'; readonly save: Save }
   | null
   /** 上書きの確かめ。current が 'unreadable' なら、この端末の読めないデータを上書きする（D13） */
   | {
@@ -133,7 +134,12 @@ export type AppAction =
       readonly droppedRunIds: readonly string[]
     }
   /** 1件の put の結果 */
-  | { readonly type: 'writeResult'; readonly id: string; readonly ok: boolean }
+  | {
+      readonly type: 'writeResult'
+      readonly save?: Save
+      readonly id: string
+      readonly ok: boolean
+    }
   /** ファイルを読み込んだ（検証の後） */
   | { readonly type: 'importLoaded'; readonly outcome: ImportOutcome }
   /** 上書きの確かめに答えた */

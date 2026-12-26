@@ -208,7 +208,17 @@ describe('ファイルからの読み込み（C10）', () => {
     })
     expect(s.players.map((p) => p.id)).toEqual(['a', 'b'])
     expect(s.route).toBe('select')
-    expect(s.importState).toEqual({ kind: 'done', name: 'pb' })
+    expect(s.importState?.kind).toBe('writing')
+    const action = {
+      type: 'writeResult' as const,
+      id: 'b',
+      save: s.players.find((p) => p.id === 'b'),
+    }
+    expect(run(s, { ...action, ok: false }).importState).toEqual({
+      kind: 'error',
+      reason: 'failed',
+    })
+    expect(run(s, { ...action, ok: true }).importState).toEqual({ kind: 'done', name: 'pb' })
   })
 
   it('作成の画面（プレイヤーなし）から読み込んでも、選択の画面に移る', () => {

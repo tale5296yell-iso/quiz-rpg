@@ -48,6 +48,14 @@ export function ImportDialog({
   if (prompt === null) return null
   const close = guard(() => dispatch({ type: 'importDismiss' }))
 
+  if (prompt.kind === 'writing')
+    return (
+      <Frame>
+        <p role="status">
+          <Ruby text={say(COMMON.loading)} mode={mode} />
+        </p>
+      </Frame>
+    )
   if (prompt.kind === 'confirm') {
     const view = importConfirmView(state, balance)
     if (view === null) return null

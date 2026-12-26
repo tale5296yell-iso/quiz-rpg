@@ -124,12 +124,10 @@ const FLOATING: Readonly<Record<string, string>> = {
 const ROAD_ZOOM: Readonly<Record<string, number>> = {
   kinokon: 0.9,
   hanapyon: 0.92,
-  nossori: 1.28,
   hitoden: 0.9,
   hasamin: 1.04,
   chouchin: 1.12,
   sunapyon: 0.9,
-  sekizou: 1.32,
   sasorin: 1.1,
   oumun: 1.04,
   suikame: 1.11,

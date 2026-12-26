@@ -5,7 +5,7 @@
 // 1回目の笛は飛ばせない。2回目からは舞台を押すと結果へ。動きを減らす設定では、影絵 → 目を閉じた絵 → 結果 だけ。
 // 状態はすでに保存済み（吹いた時点）。ここは見せるだけ。閉じると whistleSeen。
 
-import { type CSSProperties, useEffect, useMemo, useState } from 'react'
+import { type CSSProperties, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { toPlainText } from '../../../data/furigana.ts'
 import { ART_URLS } from '../../../data/load.ts'
 import type { ArtCatalog } from '../../../data/schema.ts'
@@ -57,6 +57,23 @@ export function WhistleOverlay({
   const [step, setStep] = useState(0)
   const phase: WhistlePhase = timeline[step]?.phase ?? 'result'
   const kind = result.kind
+  const monsterRef = useRef<HTMLSpanElement>(null)
+  useLayoutEffect(() => {
+    if (phase !== 'approach') return
+    const monster = monsterRef.current
+    const stage = monster?.offsetParent
+    if (!monster || !(stage instanceof HTMLElement)) return
+    // 結果の札が増えると着地点が上がる。変形前の中心と舞台中央の差だけ、出発点を補正する。
+    const measure = () => {
+      const center = monster.offsetTop + monster.offsetHeight / 2
+      monster.style.setProperty('--wh-origin-y', `${stage.clientHeight / 2 - center}px`)
+    }
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(stage)
+    observer.observe(monster)
+    return () => observer.disconnect()
+  }, [phase])
   const refill = starRatio(result.shards, result.cost)
   useEffect(() => {
     const ms = timeline[step]?.ms ?? 0
@@ -136,7 +153,11 @@ export function WhistleOverlay({
       <span className="wh-fog" aria-hidden="true" />
       <span className="wh-dim" aria-hidden="true" />
       <span className="wh-rays" aria-hidden="true" />
-      <span className={`wh-mon ${shown ? '' : 'wh-mon-shadow'}`} aria-hidden="true">
+      <span
+        ref={monsterRef}
+        className={`wh-mon ${shown ? '' : 'wh-mon-shadow'}`}
+        aria-hidden="true"
+      >
         <MonsterArt
           art={result.monster.art}
           catalog={catalog}

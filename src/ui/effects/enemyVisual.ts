@@ -200,7 +200,7 @@ const visuals: Readonly<Record<string, EnemyVisual>> = {
   gorotachi: { style: 'bolt', x: 0.32, y: 0.21 }, // 雷雲の尾
   kinwashi: { style: 'claw', x: 0.21, y: 0.83 }, // 伸ばした爪
   kumoryu: { style: 'wind', x: 0.5, y: 0.41 }, // 口
-  amatsubasa: { style: 'wind', x: 0.32, y: 0.62 }, // 胸飾り
+  amatsubasa: { style: 'wind', x: 0.323, y: 0.531 }, // 胸飾り
   tenshiro: { style: 'light', x: 0.5, y: 0.11 }, // 金の輪
 
   // 氷の城塞

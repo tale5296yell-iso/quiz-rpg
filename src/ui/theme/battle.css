@@ -286,12 +286,18 @@
   bottom: calc(36px + var(--boss-tip-space, 0px));
   width: min(calc(96cqw - 76px), calc(var(--mon-h) * 1.2));
 }
-/* アマツバサは顔が上から約3割。翼と光輪の先は名札の奥まで使い、足元は動かさない。
-   案内が出たらほかのぬしと同じ配置に戻す。 */
+/* 光輪の上端は原画の上から9%。呼吸や踏み込みでも名札との間に余白を残す。 */
 .mon-stage-boss:has([data-sprite="amatsubasa"]):not(:has(+ .scene-tip)) {
-  --room: calc(100cqh - 107px);
-  --mon-h: min(420px, var(--room) + 76px, var(--room) * 1.35);
+  --mon-h: min(420px, (100cqh - 107px) * 1.08);
   width: min(92cqw, var(--mon-h));
+}
+/* タマテガメは横長。背の貝の両脇が空くので、下のひれまで幅を使う。 */
+.mon-stage-boss:has([data-sprite="tamategame"]):not(:has(+ .scene-tip)) {
+  width: min(86cqw, var(--mon-h) * 1.46);
+}
+/* 魔王の角の上の透明部分は3%。上端の余白だけを使う。 */
+.mon-stage-boss:has([data-sprite="maou"]):not(:has(+ .scene-tip)) {
+  --mon-h: min(420px, (100cqh - 107px) * 1.02);
 }
 /* ぬしの大きさは BOSS_FRAMING で決まる。会話などの拡大率を重ねると、頭が名札の裏に入る。 */
 .mon-stage-boss > .monster-art > :is(.monster-art-frame, .mon-ground) {

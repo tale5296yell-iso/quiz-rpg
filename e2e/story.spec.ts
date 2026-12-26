@@ -399,6 +399,20 @@ test('空の神殿では初戦前に手紙を開き、森の手紙と並べる',
   await page.goto('/?story')
   await page.getByRole('button', { name: /空の神殿/ }).click()
   await page.getByRole('button', { name: /ぬしの前（はじめて）/ }).click()
+  // 黒い背景を透過するとき、まばたきの下にある黒い瞳まで抜くと鐘や空が透ける。
+  const bird = page.locator('.st-mon [data-sprite="amatsubasa"] .monster-art-pic img').first()
+  const eyeOpaque = await bird.evaluate(async (image: HTMLImageElement) => {
+    await image.decode()
+    const canvas = document.createElement('canvas')
+    canvas.width = 48
+    canvas.height = 40
+    const ctx = canvas.getContext('2d')
+    if (!ctx) throw new Error('アマツバサの目元を検査できない')
+    ctx.drawImage(image, -472, -396)
+    const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height)
+    return data.every((value, index) => index % 4 !== 3 || value === 255)
+  })
+  expect(eyeOpaque).toBe(true)
   await page.locator('.st-skip').click()
   await expect(page.locator('.lt-desk .lt-text[data-friend]')).toBeVisible()
   await expect(page.locator('.lt-paper .sr-only')).toContainText('いそへ')
@@ -525,7 +539,7 @@ test('工房のハギグマは横幅で縮まず、小さい画面では進行�
   )
 })
 
-test('アマツバサの戦闘絵は翼を大きく広げ、顔と足元は札や仲間の帯に隠れない', async ({ page }) => {
+test('アマツバサは戦闘中に光輪から足元まで札や仲間の帯に隠れない', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/?debug&route=skytemple&seed=31')
   await page.getByRole('button', { name: /^8\s/ }).click()
@@ -559,12 +573,12 @@ test('アマツバサの戦闘絵は翼を大きく広げ、顔と足元は札�
       const prog = await page.locator('.scene .prog').boundingBox()
       const hud = await page.locator('.hud').boundingBox()
       if (!image || !plate || !prog || !hud) throw new Error(`${label}：ぬしの戦闘画面がない`)
-      // 翼の先は名札・進み具合の奥に出てよい。冠羽の下の顔は原画の上から約3割、右端は中央あたり。
-      expect(image.y + image.height * 0.3, label).toBeGreaterThan(plate.y + plate.height)
+      // 光輪の上端は約9%。呼吸で上に1.2%伸びても頭が隠れない。
+      expect(image.y + image.height * 0.075, label).toBeGreaterThan(plate.y + plate.height + 3)
       expect(image.x + image.width * 0.52, label).toBeLessThan(prog.x)
       expect(image.y + image.height, label).toBeLessThan(hud.y)
       const room = hud.y - plate.y - plate.height
-      expect(image.height, label).toBeGreaterThan(Math.min((room - 16) * 1.25, hud.width * 0.88))
+      expect(image.height, label).toBeGreaterThan(Math.min((room - 16) * 1.04, hud.width * 0.88))
     },
     [
       { width: 394, height: 763 },

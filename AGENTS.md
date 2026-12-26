@@ -55,6 +55,12 @@
 | 仮公開（PR ごと） | 文書だけの変更を除き、「レビュー待ち」になると `.github/workflows/preview.yml` が通常版と開発用パネル入り版の URL を PR に書く。本番は変わらない |
 | 公開（Cloudflare） | **人の許可を得てから**。人が「公開して」と言ったら、AI が Actions の「本番の公開」（`.github/workflows/deploy.yml`）を動かしてよい。人が自分で動かすか、PC で `pnpm release`（`pnpm check` の後に `wrangler deploy`）でもよい。`pnpm deploy` は pnpm 自身のコマンドなので使わない。設定は `wrangler.jsonc` |
 
+## 「仮公開して」の固定先（2026-12-26、いその指定）
+
+- 「仮公開して」「いつもの仮公開」は、毎回 [開発パネル付きの固定版](https://pr-202-dev-shitteru-quest.kondate-home.workers.dev/?debug) に反映する依頼。このリンクを先に返す。[通常版](https://pr-202-shitteru-quest.kondate-home.workers.dev/) と [物語一覧](https://pr-202-dev-shitteru-quest.kondate-home.workers.dev/?story) も同じ番号。PR 別の自動仮公開だけで完了としない。
+- [固定先の更新手順](docs/plans/fixed-preview.md) に従う。対象を指定して一度に一件だけ更新し、別件や未承認の変更を混ぜない。通常・開発両方の配信、版、実画面を確認する。仮公開の依頼だけで本番を更新しない。
+- 専用 PR #202（codex/fixed-preview）は配信だけに使用。統合・削除・古い実行の再実行は禁止。専用 PR に限り review:skip を維持し、更新後は下書きに戻す。実装 PR のレビューは省略しない。本人の指定なく固定 URL を変えない。
+
 ## Code Review Rules
 
 - 指摘には、壊れる具体的な場面（どんな入力や操作で、何がまずくなるか）を添える。書き方の好みは指摘しない。

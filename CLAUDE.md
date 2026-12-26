@@ -30,6 +30,10 @@
 - レビューへの対応（反映した・見送った、その理由）は、`docs/plans/M<n>.md` の「レビュー対応」節に書く。
 - 小さな修正（数行の直しなど）にまで、このサイクルを回す必要はない。
 
+### いつもの仮公開
+
+いそから「仮公開して」と言われたら、AGENTS.md「『仮公開して』の固定先」と [更新手順](docs/plans/fixed-preview.md) に従って専用 PR #202 を更新し、[開発パネル付きの固定リンク](https://pr-202-dev-shitteru-quest.kondate-home.workers.dev/?debug) を返す。個別の PR の URL は実装確認用。専用 PR は統合・削除しない。
+
 ### AI の相互レビュー（dev-kit。2026-12-15 から試している）
 
 標準の実装は AGENTS.md の「標準レビューの進め方」に従い、進行担当が本人を介さず独立した新しい Codex サブエージェントに確認を頼む。重要箇所とワークフローは AGENTS.md の「危ない所」に従う。GitHub の Codex の確認で自動修正の対象になった場合、Actions の Claude が現版の P0・P1・必須を直す（`.github/workflows/ai-review.yml`・`ai-fix.yml`。自動修正は2回まで）。文書だけの変更（`docs/` 以下・`*.md`）を除き、仮公開（`preview.yml`）も回り、確認用の URL（`https://pr-<番号>-shitteru-quest.<サブドメイン>.workers.dev`）が PR に書かれる。仕組みと困ったときは dev-kit の GUIDE.md（PC は `C:\dev\dev-kit\docs\GUIDE.md`、クラウドは https://github.com/tale5296yell-iso/dev-kit/blob/main/docs/GUIDE.md ）。

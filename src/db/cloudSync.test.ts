@@ -180,3 +180,30 @@ it('端末の記録だけ消えて連携が残った場合にもコードから�
   expect(cloudCode(id)).toBe(code)
   expect(cloudWrite).not.toHaveBeenCalled()
 })
+
+it('既存の人でも連携情報が読めないときはファイルを端末だけに復元し、旧連携に送らない', async () => {
+  vi.useRealTimers()
+  await enableCloud(save, code)
+  finish()
+  const read = vi.spyOn(localStorage, 'getItem').mockImplementation(() => {
+    throw new Error('読み取り不可')
+  })
+  finish = startCloud([save])
+  expect(cloudStatus(id)).toBe('unavailable')
+  stageFileImport(newer)
+  await prepareCloudWrite(newer)()
+  expect(cloudCode(id)).toBeNull()
+  read.mockRestore()
+  finish()
+  finish = startCloud([newer])
+  await vi.waitFor(() => expect(cloudStatus(id)).toBe('conflict'))
+  expect(cloudWrite).not.toHaveBeenCalled()
+})
+
+it('既存の人のファイル復元時も他タブの新しい連携は上書きしない', () => {
+  const key = `shitteru-quest:cloud:v1:${id}`
+  data.set(key, 'another-tab')
+  stageFileImport(newer)
+  expect(() => prepareCloudWrite(newer)).toThrow()
+  expect(data.get(key)).toBe('another-tab')
+})

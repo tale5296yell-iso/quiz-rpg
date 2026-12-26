@@ -100,7 +100,7 @@ export function BossClearScreen(props: Props) {
         view={view}
         index={null}
         missions={missions}
-        catalog={ctx.content.art}
+        content={ctx.content}
         mode={mode}
         guard={guard}
         tip={null}

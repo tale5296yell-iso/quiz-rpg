@@ -1,6 +1,6 @@
 import { type CSSProperties, type ReactNode, useLayoutEffect, useRef, useState } from 'react'
 import { toPlainText } from '../../../data/furigana.ts'
-import type { ArtCatalog } from '../../../data/schema.ts'
+import type { Content } from '../../../data/schema.ts'
 import type { DisplayMode } from '../../../game/types.ts'
 import { say } from '../../../text/entry.ts'
 import { COMMON, OUTCOME, STAGE } from '../../../text/screens.ts'
@@ -10,7 +10,7 @@ import { MonsterArt } from '../../components/MonsterArt.tsx'
 import { clearBadges, EvolvedLines, NextLevelBar } from '../../components/Reward.tsx'
 import { Ruby } from '../../components/Ruby.tsx'
 import { useDialogBack } from '../../effects/useDeviceBack.ts'
-import type { OutcomeView } from '../../view/outcomeView.ts'
+import { celebrationParty, type OutcomeView } from '../../view/outcomeView.ts'
 import type { MissionView } from '../../view/stageView.ts'
 import { OverScreen } from '../OverScreen.tsx'
 import type { PlayProps } from '../shared.ts'
@@ -21,7 +21,7 @@ import './celebration.css'
 type Props = {
   view: OutcomeView
   missions: readonly MissionView[] | null
-  catalog: ArtCatalog
+  content: Pick<Content, 'art' | 'areas'>
   mode: DisplayMode
   tip: string | null
   gains: ReactNode
@@ -131,7 +131,8 @@ function Report({
 
 /** 通常面とぬし戦で、王冠・仲間・報酬・記録の見せ方をそろえる。 */
 export function StageCelebration(props: Props) {
-  const { view, index, mode, missions, catalog, tip, gains, extras, guard, next } = props
+  const { view, index, mode, missions, content, tip, gains, extras, guard, next } = props
+  const party = celebrationParty(view.members, content)
   const boss = index === null
   const [open, setOpen] = useState(false)
   const show = guard(() => setOpen(true))
@@ -143,7 +144,7 @@ export function StageCelebration(props: Props) {
       area={view.area}
       isBoss={boss}
       stageIndex={index}
-      catalog={catalog}
+      catalog={content.art}
       stageField={stage?.fields?.at(-1)}
       ray={boss}
       onTap={boss && !open ? next : undefined}
@@ -195,14 +196,22 @@ export function StageCelebration(props: Props) {
             </div>
           )}
         </header>
-        <div className="celebration-party">
-          {view.members.map(({ monster, id }) => (
-            <MonsterArt
+        <div
+          className="celebration-party"
+          style={{ '--tallest': Math.max(1, ...party.map((m) => m.scale)) } as CSSProperties}
+        >
+          {party.map(({ monster, id, scale, aspect }) => (
+            <div
               key={id}
-              art={monster.art}
-              catalog={catalog}
-              label={toPlainText(monster.name)}
-            />
+              className="celebration-member"
+              style={{ '--member-scale': scale, '--member-aspect': aspect } as CSSProperties}
+            >
+              <MonsterArt
+                art={monster.art}
+                catalog={content.art}
+                label={toPlainText(monster.name)}
+              />
+            </div>
           ))}
         </div>
         <section className="celebration-panel">

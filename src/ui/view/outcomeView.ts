@@ -3,7 +3,7 @@
 // いそ の スキルは ぬしに勝ったときに覚える（N7）。
 
 import type { GameEvent, RecordField, Save } from '../../data/saveSchema.ts'
-import type { Area, Monster } from '../../data/schema.ts'
+import type { Area, Content, Monster } from '../../data/schema.ts'
 import type { GameContext } from '../../game/context.ts'
 import { retryBoostNext } from '../../game/damage.ts'
 import { enemyStats } from '../../game/enemy.ts'
@@ -32,6 +32,20 @@ import { BATTLE } from '../../text/battle.ts'
 import { say } from '../../text/entry.ts'
 import { OUTCOME } from '../../text/screens.ts'
 import { type AttackRise, attackRise, rateText } from './attackView.ts'
+
+/** クリア時の横並び。ぬしは呼び笛と同じ大きさ、ほかの仲間は戦闘用の倍率を使う。 */
+export function celebrationParty(
+  members: readonly { readonly id: string; readonly monster: Monster }[],
+  content: Pick<Content, 'art' | 'areas'>,
+) {
+  return members.map(({ id, monster }) => {
+    const image = monster.art.image
+    const art = image === undefined ? undefined : content.art.monsters[image]
+    const boss = content.areas.some((area) => area.bossId === id)
+    const scale = boss ? 1.75 : Math.min(1.6, art?.battleScale ?? art?.scale ?? 1)
+    return { id, monster, scale, aspect: art?.aspect ?? 1 }
+  })
+}
 
 export type OutcomeView = {
   readonly result: 'won' | 'lost'

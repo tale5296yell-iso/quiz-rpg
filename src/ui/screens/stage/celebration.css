@@ -23,10 +23,11 @@
   text-shadow: 0 1px 2px #141707;
 }
 .celebration {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-evenly;
-  min-height: var(--app-h, 100dvh);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(76px, 178px) auto auto;
+  align-content: space-evenly;
+  height: var(--app-h, 100dvh);
   gap: 7px;
   padding: 15px 15px 10px;
 }
@@ -106,20 +107,39 @@
   right: -20px;
   transform: scaleX(-1);
 }
-.celebration-party,
 .celebration-stats {
   display: flex;
   justify-content: center;
 }
+/* 見出しと成長欄の間に全員を足元でそろえる。呼吸で横に3%、縦に1.2%広がる分を空ける。 */
 .celebration-party {
-  padding-inline: 10px;
-  margin: 6px 0 -5px;
+  display: flex;
+  container-type: size;
+  align-items: flex-end;
+  justify-content: space-evenly;
+  gap: 8px;
+  margin-block: 4px;
 }
-.celebration-party .monster-art {
-  width: 45%;
+/* いちばん背の高い仲間が収まる高さを基準にする。幅が足りないときは
+   flex-shrink で全員を同じ比率で縮め、背の差と絵の縦横比を保つ。 */
+.celebration-member {
+  display: grid;
+  width: calc(min(145px, 100cqh / var(--tallest)) * var(--member-scale) * var(--member-aspect));
+  aspect-ratio: var(--member-aspect);
   min-width: 0;
-  height: clamp(90px, 16.7dvh, 155px);
-  --art-scale-cap: 1;
+}
+.celebration-member .monster-art-frame {
+  --art-scale: 1;
+}
+/* グリッフは爪の下に約8%の余白がある。影の位置を保ち、絵だけ下げる。 */
+.celebration-member [data-sprite="guriffu"] .monster-art-pic {
+  overflow: clip;
+}
+.celebration-member [data-sprite="guriffu"] .monster-art-pic > * {
+  translate: 0 7%;
+}
+.celebration-member .monster-emoji {
+  font-size: min(72cqw, 72cqh);
 }
 .celebration-panel,
 .stage-report {
@@ -278,6 +298,7 @@
 }
 @media (max-height: 706px) {
   .celebration {
+    grid-template-rows: auto minmax(72px, 154px) auto auto;
     padding: 7px 10px 4px;
     gap: 4px;
   }
@@ -299,12 +320,6 @@
     margin-top: -9px;
     padding: 0 8px;
   }
-  .celebration-party {
-    margin: 3px 0 0;
-  }
-  .celebration-party .monster-art {
-    height: clamp(62px, 12dvh, 90px);
-  }
   .celebration-panel {
     padding: 6px 6px 0;
   }
@@ -320,9 +335,24 @@
   .celebration .clr-gain-pair {
     min-height: 38px;
   }
+  .celebration .clr-gain-pair > .clr-gain {
+    grid-template-columns: 18px auto;
+  }
   .celebration .stc-to-list,
   .celebration .stc-btns .cbtn {
     min-height: 56px;
     padding-block: 4px;
+  }
+}
+@media (max-height: 590px) {
+  .celebration:not(.bc) h1 {
+    font-size: 22px;
+  }
+  .celebration-party {
+    margin-block: 2px;
+  }
+  .celebration .clr-gain-pair {
+    padding-block: 2px;
+    min-height: 31px;
   }
 }

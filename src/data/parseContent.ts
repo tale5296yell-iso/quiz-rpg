@@ -211,13 +211,6 @@ export function parseContent(
     }
     checkNotation(`${where} name`, m.name)
     checkNotation(`${where} description`, m.description)
-    const nameLength = plainLength(m.name)
-    if (nameLength !== null && nameLength > balance.contentLimits.monsterName) {
-      warning(
-        `${where} name`,
-        `名前が長すぎます（${nameLength}文字。目安は${balance.contentLimits.monsterName}文字まで）`,
-      )
-    }
     const descriptionLength = plainLength(m.description)
     if (
       descriptionLength !== null &&
@@ -589,6 +582,16 @@ function checkAreas(
       .flatMap((a) => a.stages.flatMap((s) => s.monsterIds)),
   )
   for (const m of monsterById.values()) {
+    const nameLimit = bossIds.has(m.id)
+      ? balance.contentLimits.bossName
+      : balance.contentLimits.monsterName
+    const nameLength = plainLength(m.name)
+    if (nameLength !== null && nameLength > nameLimit) {
+      warning(
+        `monsters.json ${m.id} name`,
+        `名前が長すぎます（${nameLength}文字。目安は${nameLimit}文字まで）`,
+      )
+    }
     if (m.charge === true && !bossIds.has(m.id) && !chargeZakoIds.has(m.id))
       error(
         `monsters.json ${m.id}`,

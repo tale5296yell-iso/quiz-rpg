@@ -733,8 +733,13 @@ describe('parseContent：警告（content は返す）', () => {
       'monsters.json t1 description',
     ],
     [
+      '17 ぬしの8文字の名前は長い',
+      withMonsters(replaceMonster('boss', { name: 'アイウエオカキク' })),
+      '名前が長すぎます',
+    ],
+    [
       '17 モンスター名が長い',
-      withMonsters(replaceMonster('t1', { name: 'ナガイナマエダヨ' })),
+      withMonsters(replaceMonster('t1', { name: 'アイウエオカキ' })),
       '名前が長すぎます',
     ],
     [

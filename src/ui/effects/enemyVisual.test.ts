@@ -16,11 +16,11 @@ describe('敵の通常攻撃とためた攻撃', () => {
   })
 
   it.each([
-    ['gouen', 'punch', 0.32, 0.41],
+    ['gouen', 'flame', 0.09, 0.46],
     ['tamategame', 'aqua', 0.31, 0.57],
-    ['amatsubasa', 'wind', 0.32, 0.62],
-    ['shizukazuno', 'aqua', 0.1, 0.12],
-    ['maou', 'punch', 0.31, 0.33],
+    ['amatsubasa', 'wind', 0.383, 0.573],
+    ['shizukazuno', 'aqua', 0.474, 0.626],
+    ['maou', 'punch', 0.86, 0.4],
     ['takumin', 'hammer', 0.84, 0.17],
     ['magutora', 'claw', 0.6, 0.93],
     ['mokomoko', 'ram', 0.5, 0.59],
@@ -34,11 +34,10 @@ describe('敵の通常攻撃とためた攻撃', () => {
     expect(enemyVisual(baseId)).toEqual({ style, x, y })
   })
 
-  it('拳で攻撃するのはグローブ・空いた拳・組んだ腕がある6種', () => {
+  it('拳で攻撃するのは前足・空いた拳・組んだ腕がある5種', () => {
     const punches = monsters.filter((m) => enemyVisual(m.baseId).style === 'punch')
     expect(punches.map((m) => m.baseId).sort()).toEqual([
       'goringo',
-      'gouen',
       'hyougaguma',
       'maou',
       'tsugihagi',
@@ -61,6 +60,22 @@ describe('敵の一撃を描く相手', () => {
       target: 'mokomoko',
       strong: true,
     })
+  })
+  it('ゴウエンの全体技は命中した札にだけ狐火を飛ばす', () => {
+    const sweep = {
+      ...hit,
+      kind: 'sweep',
+      targets: ['a', 'b', 'c'],
+      targetAmounts: [0, 2, 4],
+    } as const
+    expect(enemyStrike(sweep, 'gouen')).toEqual({
+      target: 'b',
+      strong: true,
+      sweepTargets: ['b', 'c'],
+    })
+    expect(enemyStrike({ ...sweep, targetAmounts: [0, 0, 0] }, 'gouen')).toBeNull()
+    expect(enemyStrike({ ...sweep, kind: 'shieldBlock' }, 'gouen')).toBeNull()
+    expect(enemyStrike(sweep, 'maou')).toBeNull()
   })
   it('全体技・防御・ダメージなし・対象なしでは描かない', () => {
     expect(enemyStrike({ ...hit, kind: 'sweep' })).toBeNull()

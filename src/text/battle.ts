@@ -259,7 +259,7 @@ export const BOSS_SWEEP: Readonly<
     attack: t('bubble', '<monster>の {雲|くも}を {吹|ふ}き{飛|と}ばす {大風|おおかぜ}！'),
   },
   shizukazuno: {
-    warn: t('bubble', '<monster>の {杖|つえ}の {先|さき}に {光|ひかり}が {集|あつ}まる！'),
+    warn: t('bubble', '<monster>の {額|ひたい}の {宝石|ほうせき}に {光|ひかり}が {集|あつ}まる！'),
     attack: t('bubble', '<monster>の {氷|こおり}の {嵐|あらし}！'),
   },
   maou: {
@@ -279,7 +279,10 @@ export const BOSS_SWEEP: Readonly<
     attack: t('bubble', '<monster>の {大渦潮|おおうずしお}！'),
   },
   gouen: {
-    warn: t('bubble', '<monster>の グローブが {真|ま}っ{赤|か}に {熱|あつ}く なった！'),
-    attack: t('bubble', '<monster>の ふんかパンチ！'),
+    warn: t(
+      'bubble',
+      '<monster>の {五本|ごほん}の しっぽが {一斉|いっせい}に {燃|も}え{上|あ}がった！',
+    ),
+    attack: t('bubble', '<monster>の {五|いつ}つ{火|び}の {舞|まい}！'),
   },
 }

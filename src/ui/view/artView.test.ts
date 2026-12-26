@@ -521,6 +521,8 @@ it('まぶたを描く方式に切り替えた子も、仲間の丸には顔を�
     'fudeimori',
     'shokan',
     'akarisabi',
+    'maou',
+    'amatsubasa',
     'shizukazuno',
     'gouen',
     'tamategame',

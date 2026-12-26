@@ -2,12 +2,12 @@
 
 - 使い方・共通の決まりは [README.md](README.md)。顔ぶれ（名前・弱点・得意）は [../../monster-roster.md](../../monster-roster.md) の「エリア10」の表。ここの名前はすべて仮
 - 主な色は、1組目が朱色と金／炭色と白／銀灰色と黒、2組目が岩の灰色／えんじとクリーム／深緑。3組目は灰と残り火／オレンジと黒／赤と岩。
-- 緑の背景（#00FF00）で作る絵：なし（すべて青の背景）
-- 枚数：ザコ 3枚×2（目閉じは一括）、ぬし 4枚、レア 2枚、背景 7枚
+- 背景はゴウエンのみ透過、ほかのモンスターは青。
+- 枚数：ザコ 3枚×2（目閉じは一括）、ぬし 1枚、レア 2枚、背景 7枚
 
 ## M29 で採用した絵
 
-採用原画は `content/art/raw/` の PNG 17枚。3組の通常と目閉じ、ゴウエンとホノオドリの通常と目閉じ、道4枚、闘技場、窓、岩の寄り絵。ザコ戦には道を使い、腕なしとやられ顔は作らない。道2は左に4本の刻み目、道3は石橋の岩柱に上下13本ずつ。章末の `story-volcano-marks` は同じ岩の下段右端に白い線が1本増える。元の岩が再び見えないよう、以後は橋のたもとに画角を移す。
+M29当初の採用原画は `content/art/raw/` の PNG 17枚。3組の通常と目閉じ、ゴウエンとホノオドリの通常と目閉じ、道4枚、闘技場、窓、岩の寄り絵。ザコ戦には道を使い、腕なしとやられ顔は作らない。道2は左に4本の刻み目、道3は石橋の岩柱に上下13本ずつ。章末の `story-volcano-marks` は同じ岩の下段右端に白い線が1本増える。元の岩が再び見えないよう、以後は橋のたもとに画角を移す。
 
 ### 仮公開後にいそが選んだ8体
 
@@ -75,39 +75,13 @@ Background: one flat, solid, pure blue color (#0050FF) only, everywhere around a
 After you finish this image, also give me a second image: an edit of that exact same image where only the eyes of all three characters are gently closed, like happy curved lines. Everything else in the second image (characters, poses, sizes, positions, colors, background) must stay exactly the same as the first.
 ```
 
-## 2. ぬし（4枚1組）
+## 2. ぬし ゴウエン（`gouen`）
 
-### 2-1. ゴウエン（`gouen`・`gouen-blink`）
+会話と戦闘は同じ透過立ち絵を使う。採用した五尾の火狐は `src/assets/art/monsters/gouen.webp`。まばたきは `src/ui/art/lids.ts` のまぶたを重ねる。
 
-**新しいチャット**で、見本に `content/art/raw/kumagon.jpg`（クマゴン） を添付する。2枚出たら1枚目を `gouen`、2枚目を `gouen-blink` で保存する。
-
-```
-Use the attached image ONLY as a reference for the drawing style (outline, shading, colors, level of detail). The character must be completely different from the attached one: do not copy its body shape, pose, framing or composition. The design is original.
-Style: an original, bright storybook-fantasy look for a family quiz RPG played on phones. Hand-painted digital illustration with soft cel shading, clean warm dark-brown outlines (not black), gentle rim light, warm soft sunlight, rich but soft colors (fresh greens, warm golds, sky blue), a light painterly texture, simple readable shapes that still look good when small. Cute and friendly, never scary. No text, no letters, no logos, no UI, no watermark.
-The guardian (boss monster) of a fiery volcano valley: the hot-blooded champion of the volcano valley, the lifelong rival of the hero's father. A huge, powerful kangaroo with reddish-brown fur, strong legs and tail, and a fiery, fired-up grin.
-Outfit and gear: a red flame-patterned headband with long tails, big boxing gloves that glow like molten lava, a sleeveless black-and-red champion vest covering the chest, a golden champion belt. The upper body is fully clothed (no bare chest or belly).
-Pose: standing tall on its legs and tail, body turned three-quarters to the right, both gloved fists raised high in a fighting stance, ready for the match of a lifetime. Both arms are clearly away from the body, with blue background visible between the arms and the body.
-Strength level: this is the guardian of the tenth area of a sixteen-area adventure, so it looks bigger, more impressive and more powerful than the guardian of the area before, and clearly bigger and more imposing than every small monster of its own area. Still friendly for kids, never scary. It must look the most seriously strong and fired-up of all the guardians so far, but heroic, not mean.
-Do not use any blue, cyan or purple colors on the character or its gear. Full body, centered, about 85% of the image height, with empty space around it. Square 1:1 image.
-Background: one flat, solid, pure blue color (#0050FF) only. No gradient, no floor, no cast shadow, no other objects.
-After you finish this image, also give me a second image: an edit of that exact same image where only the eyes are gently closed, like happy curved lines. Everything else in the second image (character, pose, size, position, colors, background) must stay exactly the same as the first.
-```
-
-### 2-2. 腕のない絵（`gouen-noarms`）
-
-同じチャットの続きで、**2-1 の1枚目（目を開けた絵）を添付**する。
-
-```
-Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors and the same flat blue background. Remove only the two raised arms completely (from the shoulders), together with the boxing gloves, and fill the shoulders and the sides of the body naturally, as if those arms were not there. Everything else (the face, the headband, the vest, the champion belt, the tail and the legs) stays exactly as it is. Do not move, redraw or add anything else.
-```
-
-### 2-3. やられた顔（`gouen-defeated`）
-
-同じチャットの続きで、**2-1 の1枚目を添付**する。全ぬし共通の文（「負けたー」と目をぎゅっとつぶった顔。汗は白）。
-
-```
-Edit the attached image. Keep everything exactly the same: the same character, pose, size, position, colors, all of its clothes, items and accessories and the same flat blue background. Change only the face: a classic "I lost!" defeated face: both eyes squeezed tightly shut (drawn as simple curved lines), eyebrows tilted up in a troubled way, mouth open in a wobbly, frustrated "aww" shape. It looks like it lost a fair match: not hurt, not crying, not scary, and no swirly eyes. Add one small sweat drop on the forehead, drawn in pure white (not light blue, not blue). Do not move, redraw or add anything else.
-```
+- 火山の谷のぬし。父の生涯のライバルで、知恵比べが大好き。金色の目をまっすぐに向け、楽しそうに口元を緩めて、前足を一歩踏み出す。
+- 赤い鉢巻きと白い胸の毛が目印。胸には火山をかたどった金の飾りと赤い宝石、赤と紺の房。両前足には金の飾りを付ける。
+- 大きなしっぽは中央に1本、左右に2本ずつ。先の炎は黄金色に燃え、顔を囲むように広がる。全体攻撃「五つ火の舞」はこの五つの炎を使う。
 
 ## 3. レア：ホノオドリ（`rare-volcano`・`rare-volcano-blink`）
 

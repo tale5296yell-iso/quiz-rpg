@@ -474,6 +474,8 @@ export type Balance = {
     readonly explanation: number
     /** モンスターの名前（表示文字の数） */
     readonly monsterName: number
+    /** ぬしは名札の上段に7文字まで収まる（幅320pxのヒョウガリュウで確認）。 */
+    readonly bossName: number
     /** モンスターの説明文（表示文字の数。倒したときの cue の欄に収まる長さ。M3 の D31） */
     readonly monsterDescription: number
   }
@@ -956,9 +958,11 @@ export const BALANCE = {
       hp: { relaxed: 1110, normal: 4130, challenge: 4820 },
       attack: { relaxed: 32, normal: 54, challenge: 56 },
     },
+    // 魔王だけは、ふつう・ちょうせんの初戦で Lv46・48 前後を目安にする。
+    // 2敗後の攻撃補正はそのまま。補正がないのんびりは、前章の HP×攻撃力の 1.5 倍以内。
     'maou-castle': {
-      hp: { relaxed: 1300, normal: 5330, challenge: 6150 },
-      attack: { relaxed: 36, normal: 60, challenge: 62 },
+      hp: { relaxed: 1650, normal: 8400, challenge: 10800 },
+      attack: { relaxed: 39, normal: 68, challenge: 70 },
     },
     'shizumori-darkforest': {
       hp: { relaxed: 1272, normal: 4700, challenge: 5500 },
@@ -1269,6 +1273,7 @@ export const BALANCE = {
     choice: 12,
     explanation: 80,
     monsterName: 6,
+    bossName: 7,
     monsterDescription: 45,
   },
   contentTargets: {

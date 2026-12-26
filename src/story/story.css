@@ -453,6 +453,14 @@
   --art-scale-cap: 1;
   height: clamp(120px, 68% - max(20px, env(safe-area-inset-bottom)) - 186px, 360px);
 }
+.st-mon [data-sprite="amatsubasa"] .monster-art-pic {
+  rotate: -8deg;
+  translate: 7% 0;
+}
+/* ゴウエンの五本の尾を広く見せ、短い画面では枠の高さで抑える。 */
+.st-mon-boss:has([data-sprite="gouen"]) {
+  --mon-w: min(91%, 410px);
+}
 /* ひれを広げるタマテガメは、顔が小さくならないよう左右の余白を使う。 */
 .st-mon-boss:has([data-sprite="tamategame"]) {
   --mon-w: min(90%, 414px);
@@ -490,6 +498,26 @@
 }
 .st-mon-float {
   --lift: 34px;
+}
+/* ヒョウガリュウとモリホウ。床に影を残し、短い画面では翼や背がログに重ならない高さに抑える。 */
+.st-mon-boss.st-mon-float {
+  --lift: clamp(24px, 30dvh - 150px, 92px);
+  height: min(
+    42%,
+    360px,
+    (
+      100% -
+      max(20px, env(safe-area-inset-bottom)) -
+      186px -
+      var(--lift) -
+      max(10px, env(safe-area-inset-top)) -
+      64px
+    ) /
+    1.2
+  );
+}
+.st-mon-boss.st-mon-float .monster-art-shadow {
+  opacity: 0.65;
 }
 :is(.st-mon-wing, .st-mon-float) :is(.monster-art-pic, .monster-art-flash) {
   translate: 0 calc(var(--lift) * -1);

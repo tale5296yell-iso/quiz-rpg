@@ -194,6 +194,9 @@
 }
 /* 影絵が奥から、はずみながら近づく（ぬしは3歩で重く） */
 .wh-p-approach .wh-mon {
+  /* 道の中央に集まった光の粒の手前に影を出す。 */
+  z-index: 1;
+  transform-origin: center;
   animation: wh-approach 1.3s linear both;
 }
 .wh-k-boss.wh-p-approach .wh-mon {
@@ -202,57 +205,65 @@
 @keyframes wh-approach {
   0% {
     opacity: 0.2;
-    transform: translateY(-60%) scale(0.07);
+    translate: 0 var(--wh-origin-y);
+    transform: scale(0.07);
   }
   10% {
-    transform: translateY(-62%) scale(0.09);
+    transform: translateY(-2%) scale(0.09);
   }
   20% {
     opacity: 0.8;
-    transform: translateY(-46%) scale(0.13);
+    translate: 0 var(--wh-origin-y);
+    transform: translateY(0) scale(0.13);
   }
   30% {
-    transform: translateY(-46%) scale(0.2);
+    transform: translateY(-4%) scale(0.2);
   }
   40% {
-    transform: translateY(-32%) scale(0.27);
+    transform: translateY(0) scale(0.27);
   }
   50% {
-    transform: translateY(-31%) scale(0.37);
+    transform: translateY(-5%) scale(0.37);
   }
   60% {
     opacity: 1;
-    transform: translateY(-18%) scale(0.48);
+    transform: translateY(0) scale(0.48);
   }
   70% {
-    transform: translateY(-16%) scale(0.6);
+    transform: translateY(-6%) scale(0.6);
   }
   80% {
-    transform: translateY(-6%) scale(0.72);
+    transform: translateY(0) scale(0.72);
   }
   90% {
-    transform: translateY(-4%) scale(0.86);
+    transform: translateY(-5%) scale(0.86);
   }
   100% {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    translate: 0 0;
+    transform: scale(1);
   }
 }
 @keyframes wh-approach-boss {
   0% {
     opacity: 0.2;
-    transform: translateY(-44%) scale(0.07);
+    translate: 0 var(--wh-origin-y);
+    transform: scale(0.07);
+  }
+  20% {
+    translate: 0 var(--wh-origin-y);
   }
   33% {
     opacity: 1;
-    transform: translateY(-29%) scale(0.18);
+    transform: scale(0.18);
   }
   66% {
-    transform: translateY(-15%) scale(0.5);
+    transform: scale(0.5);
   }
   100% {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    translate: 0 0;
+    transform: scale(1);
   }
 }
 /* 光って、目を閉じた絵 → ぱちっと目が開く */
@@ -449,6 +460,9 @@
 }
 
 /* 動きを減らす：ズーム・揺れ・はずみをなくし、影絵 → 目を閉じた絵 → 結果 だけ */
+.wh-reduced.wh-p-approach .wh-mon {
+  translate: 0 var(--wh-origin-y);
+}
 .wh-reduced .wh-bg {
   transition: none;
 }

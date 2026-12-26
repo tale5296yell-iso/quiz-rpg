@@ -207,3 +207,28 @@ it('既存の人のファイル復元時も他タブの新しい連携は上書�
   expect(() => prepareCloudWrite(newer)).toThrow()
   expect(data.get(key)).toBe('another-tab')
 })
+
+it.each(['new', id])('連携を読めないときもコードから端末だけに復元できる（%s）', async (player) => {
+  finish()
+  const read = vi.spyOn(localStorage, 'getItem').mockImplementation(() => {
+    throw new Error('読み取り不可')
+  })
+  finish = startCloud([save])
+  const restored = { ...newer, id: player }
+  stageCloudRestore(restored, code, 1)
+  const commit = prepareCloudWrite(restored)
+  read.mockRestore()
+  expect(await commit()).toBe('localOnly')
+  expect(cloudCode(player)).toBeNull()
+  expect(cloudStatus(player)).toBe('unavailable')
+  expect(cloudWrite).not.toHaveBeenCalled()
+  expect(data.size).toBe(0)
+})
+
+it('コード復元でも別タブで始めた連携を消さない', () => {
+  const key = `shitteru-quest:cloud:v1:${id}`
+  data.set(key, 'another-tab')
+  stageCloudRestore(newer, code, 1)
+  expect(() => prepareCloudWrite(newer)).toThrow()
+  expect(data.get(key)).toBe('another-tab')
+})

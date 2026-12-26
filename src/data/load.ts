@@ -65,10 +65,10 @@ export async function loadRawContent(): Promise<RawContent> {
     import('./art.json').then((m) => m.default),
   ])
   const questionFiles = Object.fromEntries(questionEntries)
-  // 承認前の★1は開発パネル付きの仮公開でのみ試遊する。本番の問題集とIDは分ける。
+  // 承認前の問題は開発パネル付きの仮公開でのみ試遊する。本番の問題集とIDは分ける。
   if (import.meta.env.DEV && import.meta.env.MODE === 'story') {
     const drafts = import.meta.glob<{ draftId: string; genre: string; warn?: string }[]>(
-      '../../content/drafts/*-v10.json',
+      '../../content/drafts/*-v{10,11}.json',
       { import: 'default' },
     )
     for (const [genre, pool] of questionEntries) {

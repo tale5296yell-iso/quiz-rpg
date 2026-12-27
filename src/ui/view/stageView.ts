@@ -131,7 +131,7 @@ export function stageGuideView(
 }
 
 export function recommendedGenres(area: Area, ctx: GameContext): readonly GenreId[] {
-  // 空の神殿の「なぞなぞ」など、テーマのうち道中の誰の弱点でもないものは案内しない。
+  // テーマのうち道中の誰の弱点でもないものは案内しない。
   const weaknesses = new Set(areaZakoIds(area).map((id) => ctx.index.monsterById.get(id)?.weakness))
   return area.theme.filter((genre) => weaknesses.has(genre))
 }

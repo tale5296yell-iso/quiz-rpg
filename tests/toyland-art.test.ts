@@ -8,10 +8,12 @@ import catalog from '../src/data/art.json'
 import monsters from '../src/data/monsters.json'
 import { ArtCatalogSchema } from '../src/data/schema.ts'
 
+import { checkLids } from './check-lids.ts'
+
 const art = ArtCatalogSchema.parse(catalog)
 const read = (file: string) => readFileSync(resolve('src', file))
 
-// 追加面の2体を含むザコ11種・ぬし・レア
+// 追加面の2体を含むザコ13種・ぬし・レア
 const BASE_IDS = [
   'pandama',
   'komarisu',
@@ -24,30 +26,33 @@ const BASE_IDS = [
   'kishabu',
   'burikinaito',
   'tsugihagi',
+  'kendawani',
+  'tekagezaru',
   'nikoperi',
   'merigo',
 ]
 const sprites = monsters.filter((m) => m.id.endsWith('-toyland') && !m.id.startsWith('training'))
 
-it('おもちゃの国の13体は名簿どおりで、それぞれ専用の絵を持つ', () => {
+it('おもちゃの国の15体は名簿どおりで、それぞれ専用の絵を持つ', () => {
   expect(sprites.map((m) => m.baseId).sort()).toEqual([...BASE_IDS].sort())
-  expect(new Set(sprites.map((m) => m.art.image)).size).toBe(13)
+  expect(new Set(sprites.map((m) => m.art.image)).size).toBe(15)
 })
 
 it('通常と目閉じの寸法が合い、絵が違い、目の位置がある', () => {
-  expect(sprites).toHaveLength(13)
+  expect(sprites).toHaveLength(15)
   for (const { baseId, art: sprite } of sprites) {
     expect(sprite.image).toBe(baseId)
     const eyes = art.monsters[baseId]?.eyes
-    expect(eyes, baseId).toBeDefined()
-    if (eyes) {
-      expect(eyes.x, baseId).toBeGreaterThan(0)
-      expect(eyes.x, baseId).toBeLessThan(1)
-      expect(eyes.y, baseId).toBeGreaterThan(0)
-      expect(eyes.y, baseId).toBeLessThan(1)
-      expect(eyes.rx, baseId).toBeGreaterThan(0)
-      expect(eyes.ry, baseId).toBeGreaterThan(0)
+    if (!eyes) {
+      checkLids(baseId)
+      continue
     }
+    expect(eyes.x, baseId).toBeGreaterThan(0)
+    expect(eyes.x, baseId).toBeLessThan(1)
+    expect(eyes.y, baseId).toBeGreaterThan(0)
+    expect(eyes.y, baseId).toBeLessThan(1)
+    expect(eyes.rx, baseId).toBeGreaterThan(0)
+    expect(eyes.ry, baseId).toBeGreaterThan(0)
     const path = 'assets/art/monsters/' + baseId
     const normal = read(`${path}.webp`)
     const blink = read(`${path}-blink.webp`)

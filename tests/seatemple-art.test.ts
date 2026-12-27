@@ -12,7 +12,7 @@ import { checkLids } from './check-lids.ts'
 const art = ArtCatalogSchema.parse(catalog)
 const read = (file: string) => readFileSync(resolve('src', file))
 
-// 追加面の2体を含むザコ11種・ぬし・レア
+// 追加面の2体を含むザコ13種・ぬし・レア
 const BASE_IDS = [
   'chinana',
   'otoshigon',
@@ -25,14 +25,16 @@ const BASE_IDS = [
   'kabutozame',
   'ryugu',
   'shachigane',
+  'mozahirame',
+  'shionone',
   'tamategame',
   'hikariruka',
 ]
 const sprites = monsters.filter((m) => m.id.endsWith('-seatemple') && !m.id.startsWith('training'))
 
-it('海の底の神殿の13体は名簿どおりで、それぞれ専用の絵を持つ', () => {
+it('海の底の神殿の15体は名簿どおりで、それぞれ専用の絵を持つ', () => {
   expect(sprites.map((m) => m.baseId).sort()).toEqual([...BASE_IDS].sort())
-  expect(new Set(sprites.map((m) => m.art.image)).size).toBe(13)
+  expect(new Set(sprites.map((m) => m.art.image)).size).toBe(15)
 })
 
 it('通常と目閉じの寸法が合い、絵が違い、目の位置がある', () => {

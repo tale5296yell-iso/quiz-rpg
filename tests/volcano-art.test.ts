@@ -13,9 +13,9 @@ const art = ArtCatalogSchema.parse(catalog)
 const read = (file: string) => readFileSync(resolve('src', file))
 const sprites = monsters.filter((m) => m.id.endsWith('-volcano') && !m.id.startsWith('training'))
 
-it('火山の13体はそれぞれ専用の絵を持ち、通常と目閉じの寸法が合う', () => {
-  expect(sprites).toHaveLength(13)
-  expect(new Set(sprites.map((m) => m.art.image)).size).toBe(13)
+it('火山の15体はそれぞれ専用の絵を持ち、通常と目閉じの寸法が合う', () => {
+  expect(sprites).toHaveLength(15)
+  expect(new Set(sprites.map((m) => m.art.image)).size).toBe(15)
   for (const { baseId, art: sprite } of sprites) {
     expect(sprite.image).toBe(baseId)
     if (!art.monsters[baseId]?.eyes) {

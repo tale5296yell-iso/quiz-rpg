@@ -315,7 +315,7 @@
         "monsterIds": [
           "hasamin-cave",
           "yorupata-cave",
-          "chouchin-cave",
+          "pukapuka-cave",
           "amefura-cave"
         ],
         "fields": ["cave-field-4"],
@@ -783,7 +783,8 @@
           "yuzaru-snow",
           "fuyubane-snow",
           "yamaneru-snow",
-          "tsunoshika-snow"
+          "tsunoshika-snow",
+          "hisashimaru-snow"
         ],
         "fields": ["snow-field-2"],
         "guide": { "relaxed": 16, "normal": 17, "challenge": 17 },
@@ -836,7 +837,8 @@
           "fuyubane-snow",
           "tsunoshika-snow",
           "sorikuzuri-snow",
-          "yukemaru-snow"
+          "yukemaru-snow",
+          "hisashimaru-snow"
         ],
         "fields": ["snow-field-8"],
         "guide": { "relaxed": 17, "normal": 17, "challenge": 17 },
@@ -983,7 +985,8 @@
           "konmen-festival",
           "yoyon-festival",
           "sukuio-festival",
-          "happinu-festival"
+          "happinu-festival",
+          "wanagedako-festival"
         ],
         "fields": ["festival-field-6"],
         "guide": { "relaxed": 18, "normal": 19, "challenge": 19 },
@@ -1036,7 +1039,8 @@
           "sukuio-festival",
           "happinu-festival",
           "hanabiguma-festival",
-          "fuezuru-festival"
+          "fuezuru-festival",
+          "wanagedako-festival"
         ],
         "fields": ["festival-field-3"],
         "guide": { "relaxed": 19, "normal": 19, "challenge": 19 },
@@ -1186,7 +1190,8 @@
           "karakurinu-factory",
           "torokkapi-factory",
           "nejichu-factory",
-          "hamugia-factory"
+          "hamugia-factory",
+          "hankogani-factory"
         ],
         "fields": ["factory-field-5"],
         "guide": { "relaxed": 21, "normal": 21, "challenge": 21 },
@@ -1236,10 +1241,10 @@
         "zakoCount": 3,
         "monsterIds": [
           "torokkapi-factory",
-          "nejichu-factory",
           "hamugia-factory",
           "horimogu-factory",
-          "kantsutsuki-factory"
+          "kantsutsuki-factory",
+          "hankogani-factory"
         ],
         "fields": ["factory-field-6"],
         "guide": { "relaxed": 21, "normal": 21, "challenge": 21 },
@@ -1262,7 +1267,7 @@
         "name": "{地下|ちか}の{線路|せんろ}",
         "zakoCount": 4,
         "monsterIds": [
-          "nejichu-factory",
+          "kantsutsuki-factory",
           "hamugia-factory",
           "horimogu-factory",
           "kurekirin-factory"
@@ -1467,7 +1472,8 @@
           "miastar-observatory",
           "tsukiboe-observatory",
           "yumebaku-observatory",
-          "ringupen-observatory"
+          "ringupen-observatory",
+          "hoshiwatari-observatory"
         ],
         "fields": ["observatory-field-2"],
         "guide": { "relaxed": 23, "normal": 23, "challenge": 24 },
@@ -1521,7 +1527,8 @@
           "yumebaku-observatory",
           "ringupen-observatory",
           "hoshiuma-observatory",
-          "tsukikujira-observatory"
+          "tsukikujira-observatory",
+          "hoshiwatari-observatory"
         ],
         "fields": ["observatory-field-7"],
         "guide": { "relaxed": 23, "normal": 24, "challenge": 24 },
@@ -1668,7 +1675,8 @@
           "pendori-library",
           "yomimi-library",
           "jishoreon-library",
-          "nazofin-library"
+          "nazofin-library",
+          "tanahebi-library"
         ],
         "fields": ["library-field-2"],
         "guide": { "relaxed": 25, "normal": 25, "challenge": 25 },
@@ -1721,7 +1729,8 @@
           "jishoreon-library",
           "nazofin-library",
           "houkin-library",
-          "mojikui-library"
+          "mojikui-library",
+          "tanahebi-library"
         ],
         "fields": ["library-field-3"],
         "guide": { "relaxed": 25, "normal": 25, "challenge": 26 },
@@ -1773,7 +1782,8 @@
           "nazofin-library",
           "houkin-library",
           "mojikui-library",
-          "runkusu-library"
+          "runkusu-library",
+          "tojitsubasa-library"
         ],
         "fields": ["library-field-8"],
         "guide": { "relaxed": 26, "normal": 26, "challenge": 26 },
@@ -1825,7 +1835,8 @@
           "mojikui-library",
           "runkusu-library",
           "zousho-library",
-          "houkin-library"
+          "houkin-library",
+          "tojitsubasa-library"
         ],
         "fields": ["library-field-4"],
         "guide": { "relaxed": 26, "normal": 26, "challenge": 27 },
@@ -1869,7 +1880,8 @@
           "hiimori-volcano",
           "hinotoge-volcano",
           "kurozuno-volcano",
-          "gotsutokage-volcano"
+          "gotsutokage-volcano",
+          "iwapyon-volcano"
         ],
         "fields": ["volcano-field-1"],
         "guide": { "relaxed": 26, "normal": 27, "challenge": 27 },
@@ -1921,7 +1933,8 @@
           "namiuroko-volcano",
           "kurozuno-volcano",
           "gotsutokage-volcano",
-          "hibayabusa-volcano"
+          "hibayabusa-volcano",
+          "iwapyon-volcano"
         ],
         "fields": ["volcano-field-6"],
         "guide": { "relaxed": 27, "normal": 27, "challenge": 27 },
@@ -1973,7 +1986,8 @@
           "gotsutokage-volcano",
           "hibayabusa-volcano",
           "yoroiwani-volcano",
-          "hinokiba-volcano"
+          "hinokiba-volcano",
+          "ifrit-volcano"
         ],
         "fields": ["volcano-field-7"],
         "guide": { "relaxed": 27, "normal": 27, "challenge": 27 },
@@ -2025,7 +2039,8 @@
           "akatosaka-volcano",
           "yoroiwani-volcano",
           "hinokiba-volcano",
-          "magutora-volcano"
+          "magutora-volcano",
+          "ifrit-volcano"
         ],
         "fields": ["volcano-field-8"],
         "guide": { "relaxed": 27, "normal": 28, "challenge": 28 },
@@ -2203,7 +2218,8 @@
           "ammonan-seatemple",
           "kaigaraika-seatemple",
           "kadoban-seatemple",
-          "otoshigon-seatemple"
+          "otoshigon-seatemple",
+          "mozahirame-seatemple"
         ],
         "fields": ["seatemple-field-6"],
         "guide": { "relaxed": 29, "normal": 29, "challenge": 29 },
@@ -2252,9 +2268,9 @@
         "zakoCount": 4,
         "monsterIds": [
           "mobakajiki-seatemple",
-          "kaigaraika-seatemple",
           "kadoban-seatemple",
-          "kabutozame-seatemple"
+          "kabutozame-seatemple",
+          "mozahirame-seatemple"
         ],
         "fields": ["seatemple-field-8"],
         "guide": { "relaxed": 29, "normal": 29, "challenge": 29 },
@@ -2277,10 +2293,10 @@
         "name": "{泡|あわ}の{回廊|かいろう}",
         "zakoCount": 4,
         "monsterIds": [
-          "kaigaraika-seatemple",
           "kadoban-seatemple",
           "kabutozame-seatemple",
-          "ryugu-seatemple"
+          "ryugu-seatemple",
+          "shionone-seatemple"
         ],
         "fields": ["seatemple-field-3"],
         "guide": { "relaxed": 29, "normal": 29, "challenge": 29 },
@@ -2308,7 +2324,7 @@
           "kadoban-seatemple",
           "kabutozame-seatemple",
           "ryugu-seatemple",
-          "kaigaraika-seatemple"
+          "mobakajiki-seatemple"
         ],
         "fields": ["seatemple-field-9"],
         "guide": { "relaxed": 30, "normal": 29, "challenge": 30 },
@@ -2333,7 +2349,8 @@
           "kadoban-seatemple",
           "kabutozame-seatemple",
           "ryugu-seatemple",
-          "shachigane-seatemple"
+          "shachigane-seatemple",
+          "shionone-seatemple"
         ],
         "fields": ["seatemple-field-4"],
         "guide": { "relaxed": 30, "normal": 30, "challenge": 30 },
@@ -2382,7 +2399,8 @@
           "komarisu-toyland",
           "ahiruppu-toyland",
           "pazushima-toyland",
-          "tsumikoara-toyland"
+          "tsumikoara-toyland",
+          "kendawani-toyland"
         ],
         "fields": ["toyland-field-1"],
         "guide": { "relaxed": 30, "normal": 30, "challenge": 30 },
@@ -2434,7 +2452,8 @@
           "kurumimi-toyland",
           "ahiruppu-toyland",
           "pazushima-toyland",
-          "tsumikoara-toyland"
+          "tsumikoara-toyland",
+          "kendawani-toyland"
         ],
         "fields": ["toyland-field-6"],
         "guide": { "relaxed": 30, "normal": 30, "challenge": 30 },
@@ -2538,7 +2557,8 @@
           "tsumikoara-toyland",
           "banegaeru-toyland",
           "kishabu-toyland",
-          "burikinaito-toyland"
+          "burikinaito-toyland",
+          "tekagezaru-toyland"
         ],
         "fields": ["toyland-field-3"],
         "guide": { "relaxed": 31, "normal": 31, "challenge": 31 },
@@ -2591,7 +2611,8 @@
           "banegaeru-toyland",
           "kishabu-toyland",
           "burikinaito-toyland",
-          "tsugihagi-toyland"
+          "tsugihagi-toyland",
+          "tekagezaru-toyland"
         ],
         "fields": ["toyland-field-4"],
         "guide": { "relaxed": 32, "normal": 31, "challenge": 32 },
@@ -2672,7 +2693,8 @@
           "tsubasaneko-skytemple",
           "guriffu-skytemple",
           "soratsubame-skytemple",
-          "hakucho-skytemple"
+          "hakucho-skytemple",
+          "nijibire-skytemple"
         ],
         "fields": [
           "skytemple-field-2"
@@ -2738,7 +2760,8 @@
           "haneuma-skytemple",
           "hakucho-skytemple",
           "kondoru-skytemple",
-          "gorotachi-skytemple"
+          "gorotachi-skytemple",
+          "rinkomori-skytemple"
         ],
         "fields": [
           "skytemple-field-4"
@@ -2770,7 +2793,8 @@
           "kondoru-skytemple",
           "guriffu-skytemple",
           "hakucho-skytemple",
-          "gorotachi-skytemple"
+          "gorotachi-skytemple",
+          "nijibire-skytemple"
         ],
         "fields": [
           "skytemple-field-5"
@@ -2802,7 +2826,8 @@
           "kondoru-skytemple",
           "gorotachi-skytemple",
           "kinwashi-skytemple",
-          "guriffu-skytemple"
+          "guriffu-skytemple",
+          "hanebashiri-skytemple"
         ],
         "fields": [
           "skytemple-field-6"
@@ -2833,7 +2858,8 @@
           "kumoryu-skytemple",
           "gorotachi-skytemple",
           "kondoru-skytemple",
-          "kinwashi-skytemple"
+          "kinwashi-skytemple",
+          "rinkomori-skytemple"
         ],
         "fields": [
           "skytemple-field-7"
@@ -2866,7 +2892,7 @@
           "kondoru-skytemple",
           "gorotachi-skytemple",
           "kinwashi-skytemple",
-          "kumoryu-skytemple"
+          "hanebashiri-skytemple"
         ],
         "fields": [
           "skytemple-field-8"
@@ -2951,8 +2977,8 @@
         "monsterIds": [
           "koorigitsune-ice",
           "kachikochin-ice",
-          "yoroipen-ice",
-          "yumiten-ice"
+          "yumiten-ice",
+          "gizapafi-ice"
         ],
         "fields": [
           "ice-field-2"
@@ -3015,10 +3041,10 @@
         "zakoCount": 5,
         "monsterIds": [
           "kachikochin-ice",
-          "tateazarashi-ice",
           "yumiten-ice",
           "fubukizuno-ice",
-          "tsunonaito-ice"
+          "tsunonaito-ice",
+          "shimotsubasa-ice"
         ],
         "fields": [
           "ice-field-4"
@@ -3050,7 +3076,8 @@
           "fubukizuno-ice",
           "kachikochin-ice",
           "yumiten-ice",
-          "tsunonaito-ice"
+          "tsunonaito-ice",
+          "gizapafi-ice"
         ],
         "fields": [
           "ice-field-5"
@@ -3082,7 +3109,8 @@
           "fubukizuno-ice",
           "tsunonaito-ice",
           "hyougaguma-ice",
-          "kachikochin-ice"
+          "kachikochin-ice",
+          "tsuraratego-ice"
         ],
         "fields": [
           "ice-field-6"
@@ -3113,7 +3141,8 @@
           "ookiba-ice",
           "tsunonaito-ice",
           "fubukizuno-ice",
-          "hyougaguma-ice"
+          "hyougaguma-ice",
+          "shimotsubasa-ice"
         ],
         "fields": [
           "ice-field-7"
@@ -3146,7 +3175,8 @@
           "fubukizuno-ice",
           "tsunonaito-ice",
           "hyougaguma-ice",
-          "ookiba-ice"
+          "ookiba-ice",
+          "tsuraratego-ice"
         ],
         "fields": [
           "ice-field-8"
@@ -3228,8 +3258,8 @@
         "monsterIds": [
           "kuromimi-darkforest",
           "yorume-darkforest",
-          "yamineko-darkforest",
-          "kagebishin-darkforest"
+          "kagebishin-darkforest",
+          "tsuyuhada-darkforest"
         ],
         "fields": [
           "darkforest-field-2"
@@ -3295,7 +3325,8 @@
           "kitsunebi-darkforest",
           "kagebishin-darkforest",
           "kinoshishi-darkforest",
-          "yamikiba-darkforest"
+          "yamikiba-darkforest",
+          "tsukikage-darkforest"
         ],
         "fields": [
           "darkforest-field-4"
@@ -3327,7 +3358,8 @@
           "kinoshishi-darkforest",
           "yorume-darkforest",
           "kagebishin-darkforest",
-          "yamikiba-darkforest"
+          "yamikiba-darkforest",
+          "tsuyuhada-darkforest"
         ],
         "fields": [
           "darkforest-field-5"
@@ -3356,10 +3388,10 @@
         "zakoCount": 5,
         "monsterIds": [
           "kagebishin-darkforest",
-          "kinoshishi-darkforest",
           "yamikiba-darkforest",
           "kagehyou-darkforest",
-          "yorume-darkforest"
+          "yorume-darkforest",
+          "tanemajiro-darkforest"
         ],
         "fields": [
           "darkforest-field-6"
@@ -3389,8 +3421,8 @@
         "monsterIds": [
           "kokejika-darkforest",
           "yamikiba-darkforest",
-          "kinoshishi-darkforest",
-          "kagehyou-darkforest"
+          "kagehyou-darkforest",
+          "tsukikage-darkforest"
         ],
         "fields": [
           "darkforest-field-7"
@@ -3420,10 +3452,10 @@
         "name": "{木|き}のうろの{道|みち}",
         "zakoCount": 4,
         "monsterIds": [
-          "kinoshishi-darkforest",
           "yamikiba-darkforest",
           "kagehyou-darkforest",
-          "kokejika-darkforest"
+          "kokejika-darkforest",
+          "tanemajiro-darkforest"
         ],
         "fields": [
           "darkforest-field-8"
@@ -3472,7 +3504,7 @@
         "zakoCount": 5,
         "monsterIds": [
           "gagoyagi-castle",
-          "rappagaeru-castle",
+          "urokohei-castle",
           "hihiban-castle",
           "hatanoshishi-castle",
           "mantowashi-castle"
@@ -3506,7 +3538,8 @@
           "rappagaeru-castle",
           "gagoyagi-castle",
           "hatanoshishi-castle",
-          "hihiban-castle"
+          "hihiban-castle",
+          "tomoshingo-castle"
         ],
         "fields": [
           "castle-field-2"
@@ -3572,7 +3605,8 @@
           "gagoyagi-castle",
           "mantowashi-castle",
           "urokohei-castle",
-          "tatesai-castle"
+          "tatesai-castle",
+          "kazemia-castle"
         ],
         "fields": [
           "castle-field-4"
@@ -3604,7 +3638,8 @@
           "mantowashi-castle",
           "hatanoshishi-castle",
           "urokohei-castle",
-          "tatesai-castle"
+          "tatesai-castle",
+          "tomoshingo-castle"
         ],
         "fields": [
           "castle-field-5"
@@ -3636,7 +3671,8 @@
           "urokohei-castle",
           "mantowashi-castle",
           "kanmurijishi-castle",
-          "hatanoshishi-castle"
+          "hatanoshishi-castle",
+          "shikigorira-castle"
         ],
         "fields": [
           "castle-field-6"
@@ -3667,7 +3703,8 @@
           "shirozou-castle",
           "tatesai-castle",
           "urokohei-castle",
-          "kanmurijishi-castle"
+          "kanmurijishi-castle",
+          "kazemia-castle"
         ],
         "fields": [
           "castle-field-7"
@@ -3700,7 +3737,8 @@
           "kanmurijishi-castle",
           "tatesai-castle",
           "urokohei-castle",
-          "shirozou-castle"
+          "shirozou-castle",
+          "shikigorira-castle"
         ],
         "fields": [
           "castle-field-8"

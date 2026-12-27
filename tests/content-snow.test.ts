@@ -47,10 +47,10 @@ describe('雪山の村（M24 の D4）', () => {
     expect(boss.attack).toBeLessThanOrEqual(BALANCE.party.hpTypes.normal.perLevel * PARTY_SIZE_MAX)
   })
 
-  it('ザコは11種。テーマの弱点は 4/11。いちばん攻撃力が高いのは奥のユキヒョンだけ。ランク2の型（れんけい・おうえん・ふんばり）がそろう', () => {
+  it('ザコは12種。テーマの弱点は 5/12。いちばん攻撃力が高いのは奥のユキヒョンだけ。ランク2の型（れんけい・おうえん・ふんばり）がそろう', () => {
     const zako = zakoOf('snow')
-    expect(zako).toHaveLength(11)
-    expect(zako.filter((m) => snow.theme.includes(m.weakness))).toHaveLength(4)
+    expect(zako).toHaveLength(12)
+    expect(zako.filter((m) => snow.theme.includes(m.weakness))).toHaveLength(5)
     const top = Math.max(...zako.map((m) => m.attack))
     expect(zako.filter((m) => m.attack === top).map((m) => m.id)).toEqual(['yukihyon-snow'])
     const skills = new Set(zako.map((m) => m.skill))

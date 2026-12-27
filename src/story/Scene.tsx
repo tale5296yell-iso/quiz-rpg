@@ -215,7 +215,7 @@ export function Scene({
         : over
           ? 'over'
           : 'full'
-    const before = reduced ? 0 : FIRST_WAIT_MS[first]
+    const before = reduced ? 0 : scene.kind === 'road' && index === 0 ? 1450 : FIRST_WAIT_MS[first]
     return {
       index,
       under: null,
@@ -498,6 +498,9 @@ export function Scene({
           'st',
           over ? 'st-over' : 'st-full',
           index === 0 ? 'st-first' : '',
+          scene.kind === 'road' && index === 0 && !revealed && !leaving && !quick
+            ? 'st-arrive'
+            : '',
           meeting || scene.kind === 'won' || (index === 0 && step.kind === 'card')
             ? 'st-at-once'
             : '',

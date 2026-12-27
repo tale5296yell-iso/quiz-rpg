@@ -75,13 +75,22 @@ describe('音楽の開始', () => {
 })
 
 // 音源そのものは作らず、読込完了と画面の切替順を変えて再生先を調べる。
-function recordedBrowser() {
-  vi.doMock('./bgm/render.ts', () => ({ renderTrack: async () => null }))
+function recordedBrowser(withScores = false) {
+  vi.doMock('./bgm/render.ts', () => ({
+    renderTrack: async () => (withScores ? new Float32Array(1) : null),
+  }))
+  const clock = { now: 0 }
   const page = { visibilityState: 'visible' }
   const start = vi.fn()
   const decode = vi.fn(async () => ({ duration: 30 }))
   const fetchAudio = vi.fn(async () => new Response(new ArrayBuffer(1)))
-  const source = () => ({ start, connect: vi.fn(), stop: vi.fn(), disconnect: vi.fn() })
+  const source = () => ({
+    start,
+    connect: vi.fn(),
+    stop: vi.fn(),
+    disconnect: vi.fn(),
+    onended: () => {},
+  })
   const createBufferSource = vi.fn(source)
   const ramp = vi.fn()
   class Gain {
@@ -95,7 +104,10 @@ function recordedBrowser() {
   }
   class Context {
     state = 'running'
-    currentTime = 0
+    get currentTime() {
+      return clock.now
+    }
+    createBuffer = () => ({ duration: 30, getChannelData: () => ({ set: vi.fn() }) })
     createGain = () => new Gain()
     createBufferSource = createBufferSource
     decodeAudioData = decode
@@ -105,7 +117,7 @@ function recordedBrowser() {
   vi.stubGlobal('GainNode', Gain)
   vi.stubGlobal('document', page)
   vi.stubGlobal('fetch', fetchAudio)
-  return { page, fetchAudio, start, decode, createBufferSource, ramp }
+  return { page, fetchAudio, start, decode, createBufferSource, ramp, clock }
 }
 
 describe('録音した曲', () => {
@@ -277,6 +289,84 @@ describe('録音した曲', () => {
         expect.anything(),
       )
     }
+  })
+
+  it('道中だけを積算し、戦闘・無音を挟んで曲の終わりを越えたら折り返す', async () => {
+    const { clock, start } = recordedBrowser()
+    const player = await import('./player.ts')
+    const walk = () => player.setBgm({ id: 'forest', delayMs: 0 })
+    const battle = () => player.setBgm({ id: 'battle', delayMs: 0 })
+    player.setBgmEnabled(true)
+    walk()
+    await vi.waitFor(() => expect(player.currentBgmId()).toBe('forest'))
+    clock.now = 3
+    battle()
+    await vi.waitFor(() => expect(player.currentBgmId()).toBe('battle'))
+    clock.now = 23
+    walk()
+    expect(start).toHaveBeenLastCalledWith(23, 3)
+    clock.now = 26
+    player.setBgm(null)
+    clock.now = 27
+    battle()
+    expect(start).toHaveBeenLastCalledWith(27)
+    clock.now = 43
+    walk()
+    expect(start).toHaveBeenLastCalledWith(43, 6)
+    clock.now = 69
+    battle()
+    clock.now = 79
+    walk()
+    expect(start).toHaveBeenLastCalledWith(79, 2)
+    clock.now = 81
+    battle()
+    player.setBgm({ id: 'map', delayMs: 0 })
+    walk()
+    expect(start).toHaveBeenLastCalledWith(81)
+  })
+
+  it('楽譜の道中曲もクリア曲の終了後に続きから鳴らす', async () => {
+    const { clock, start, createBufferSource } = recordedBrowser(true)
+    const player = await import('./player.ts')
+    player.setBgmEnabled(true)
+    player.setBgm({ id: 'ruins', delayMs: 0 })
+    await vi.waitFor(() => expect(player.currentBgmId()).toBe('ruins'))
+    clock.now = 4
+    player.setBgm({ id: 'battle', delayMs: 0 })
+    await vi.waitFor(() => expect(player.currentBgmId()).toBe('battle'))
+    clock.now = 20
+    player.setBgm({ id: 'stageClear', delayMs: 0, after: 'ruins' })
+    await vi.waitFor(() => expect(player.currentBgmId()).toBe('stageClear'))
+    expect(start).toHaveBeenLastCalledWith(20)
+    clock.now = 23
+    createBufferSource.mock.results.at(-1)?.value.onended()
+    expect(player.currentBgmId()).toBe('ruins')
+    expect(start).toHaveBeenLastCalledWith(23, 4)
+  })
+
+  it('同じエリアの道中会話は続きを鳴らし、試聴の時間は含めない', async () => {
+    const { clock, start } = recordedBrowser()
+    const player = await import('./player.ts')
+    player.setBgmEnabled(true)
+    player.setBgm({ id: 'forest', delayMs: 0 })
+    await vi.waitFor(() => expect(player.currentBgmId()).toBe('forest'))
+    clock.now = 3
+    player.setBgm({ id: 'battle', delayMs: 0 })
+    await vi.waitFor(() => expect(player.currentBgmId()).toBe('battle'))
+    clock.now = 13
+    player.setBgmOverride('forest')
+    expect(start).toHaveBeenLastCalledWith(13)
+    clock.now = 15
+    player.setBgmOverride(undefined)
+    player.setSceneBgm('forest')
+    expect(start).toHaveBeenLastCalledWith(15, 3)
+    clock.now = 19
+    player.setSceneBgm(undefined)
+    await Promise.resolve()
+    expect(player.currentBgmId()).toBe('battle')
+    clock.now = 23
+    player.setBgm({ id: 'forest', delayMs: 0 })
+    expect(start).toHaveBeenLastCalledWith(23, 7)
   })
 
   it('ぬしとの会話で準備した戦闘曲は、指定されるまで鳴らさない', async () => {

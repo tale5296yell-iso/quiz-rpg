@@ -1,4 +1,5 @@
-@import "tailwindcss";
+/* ゲームの画面だけを対象にし、資料や検査用の例から不要なスタイルを作らない。 */
+@import "tailwindcss" source("./");
 
 /* フォント（M3 の D14）。日本語は unicode-range で分割されるので、使う字のファイルだけを読む */
 @theme {

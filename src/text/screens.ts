@@ -215,10 +215,12 @@ export const MAP_UPCOMING: Readonly<Record<string, TextEntry>> = {}
 /** ステータスの画面（M10 の C7） */
 export const STATUS = {
   heading: t('label', 'ステータス'),
+  cleared: t('label', 'クリア'),
+  rare: t('label', 'レア'),
   exp: t('label', '{経験値|けいけんち}'),
   spells: t('label', '<name>の スキル'),
   /** まだ覚えていないスキル（ぬしを倒した数で覚える。N7） */
-  notYet: t('label', 'ぬし <n>{体|たい}に {勝|か}つと {覚|おぼ}える'),
+  notYet: t('label', 'ぬし <n>{体|たい}に {勝|か}つと\n{覚|おぼ}える'),
   members: t('label', '{仲間|なかま}'),
   /** 前回つれていった子の札 */
   inParty: t('label', '{連|つ}れている'),

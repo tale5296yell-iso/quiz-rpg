@@ -338,6 +338,22 @@
   bottom: 18%;
   transform: scale(0.33);
 }
+/* 石橋では足元と背景を同じ速さで寄せる。挨拶の後も寄ったままにする。 */
+.cq-frame[data-art="b2"] .cq-guide[data-far="true"] {
+  bottom: 4%;
+  transform: translateY(-16%) scale(0.55);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cq-frame[data-art="b2"] :is(.cq-guide, .cq-picture) {
+    transition: transform 2s ease-in-out;
+  }
+  .cq-frame[data-art="b2"] .cq-picture {
+    transform-origin: 54% 34%;
+  }
+  .cq-frame[data-art="b2"]:has(.cq-guide[data-far="false"]) .cq-picture {
+    transform: scale(1.04);
+  }
+}
 .cq-guide .cq-guide-art {
   width: 100%;
   height: 100%;

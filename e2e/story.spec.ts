@@ -640,7 +640,7 @@ test('魔王の城の石橋は画面幅まで広がり、ラッパガエルが�
     [320, 568],
     [768, 1024],
     [844, 390],
-  ]) {
+  ] as const) {
     await page.setViewportSize({ width, height })
     const picture = await bridge.boundingBox()
     const actor = await frog.boundingBox()

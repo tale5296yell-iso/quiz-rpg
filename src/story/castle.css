@@ -363,7 +363,7 @@
   .st-arrive .cq-copy {
     animation: cq-enter 0.38s 1.45s both;
   }
-  .st-arrive .st-cue {
+  .cq.st-arrive .st-cue {
     opacity: 0;
     animation: none;
   }

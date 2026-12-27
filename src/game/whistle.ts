@@ -137,7 +137,7 @@ export function arrive(
   kind: WhistleKind,
   first: boolean,
   ctx: GameContext,
-): { readonly save: Save; readonly event: GameEvent } {
+): { readonly save: Save; readonly event: Extract<GameEvent, { type: 'whistleBlown' }> } {
   const { balance } = ctx
   const pity = save.progress.whistle.pity
   const nextPity =

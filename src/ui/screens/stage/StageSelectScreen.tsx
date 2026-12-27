@@ -123,7 +123,7 @@ export function StageSelectScreen(props: PlayProps) {
   const whistle = whistleButtonView(save, area, ctx)
   const blown =
     state.whistleSeen === playKey(save) &&
-    save.events.some((e) => e.type === 'whistleBlown' && e.areaId === area.id)
+    save.events.findLast((e) => e.type === 'whistleBlown')?.areaId === area.id
   const blow = () =>
     sendGame(dispatch, save, [
       { type: 'blowWhistle', areaId: area.id, seed: areaSeed(fixedSeed, save.eventSeq) },

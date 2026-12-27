@@ -148,7 +148,7 @@ export function whistleResultView(
 ): WhistleResult | null {
   const key = playKey(save)
   if (seen === key) return null
-  const event = save.events.find(
+  const event = save.events.findLast(
     (e): e is Extract<GameEvent, { type: 'whistleBlown' }> => e.type === 'whistleBlown',
   )
   if (event === undefined) return null

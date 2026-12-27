@@ -135,11 +135,50 @@ export function defeatedHeadline(view: Pick<OutcomeView, 'monster' | 'rare'>): s
 
 type LevelUp = OutcomeView['levelUps'][number]
 
+// 決着後に笛で育った仲間だけ、表示用に戦闘終了時の値へ戻す。
+// 報酬の倍率・巣立ちの対象・昇級・HP増加を、後から変わったレベルや★で計算しない。
+export function battleResultSave(save: Save): Save {
+  const run = save.run
+  if (!run || (run.battle?.phase !== 'won' && run.battle?.phase !== 'lost')) return save
+  const gains = new Map<string, { exp: number; visits: number }>()
+  for (const e of save.events) {
+    if (
+      e.type !== 'whistleBlown' ||
+      e.first ||
+      e.isNew ||
+      !run.members.some((m) => m.id === e.companionId)
+    )
+      continue
+    const gain = gains.get(e.companionId) ?? { exp: 0, visits: 0 }
+    gain.exp += e.expGained
+    gain.visits++
+    gains.set(e.companionId, gain)
+  }
+  if (!gains.size) return save
+  const companions = save.progress.companions.map((c) => {
+    const gain = gains.get(c.id)
+    return gain
+      ? { ...c, exp: Math.max(0, c.exp - gain.exp), visits: Math.max(1, c.visits - gain.visits) }
+      : c
+  })
+  const startExp = run.startExp.map((c) => ({
+    ...c,
+    exp: Math.max(0, c.exp - (gains.get(c.id)?.exp ?? 0)),
+  }))
+  return {
+    ...save,
+    progress: { ...save.progress, companions },
+    run: { ...run, startExp },
+    events: save.events.filter((e) => e.type !== 'whistleBlown'),
+  }
+}
+
 /**
  * このステージで上がったレベル（ステージクリアの画面。途中の戦闘で上がった子も出す。いその指摘）。
  * ステージの頭の経験値（run.startExp）と今を比べる。頭の記録が無ければ null（最後の戦闘の分だけ出す）
  */
-export function stageLevelUps(save: Save, ctx: GameContext): readonly LevelUp[] | null {
+export function stageLevelUps(current: Save, ctx: GameContext): readonly LevelUp[] | null {
+  const save = battleResultSave(current)
   const run = save.run
   if (run === null || run.startExp.length === 0) return null
   const start = new Map(run.startExp.map((c) => [c.id, c.exp]))
@@ -199,7 +238,8 @@ function formatGains(gains: number[], fallback: number): string {
 }
 
 /** 勝利・敗北の画面の見え方（決着の場面でなければ null） */
-export function outcomeView(save: Save, ctx: GameContext): OutcomeView | null {
+export function outcomeView(current: Save, ctx: GameContext): OutcomeView | null {
+  const save = battleResultSave(current)
   const run = save.run
   const battle = run?.battle
   if (run === null || battle === null || battle === undefined) return null

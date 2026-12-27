@@ -9,7 +9,7 @@ import { levelProgress } from '../../game/progression.ts'
 import { say } from '../../text/entry.ts'
 import { SPELL_TEXT } from '../../text/names.ts'
 import { OUTCOME } from '../../text/screens.ts'
-import type { OutcomeView } from './outcomeView.ts'
+import { battleResultSave, type OutcomeView } from './outcomeView.ts'
 
 export type ClearPage = 'gains' | 'spell' | 'again'
 
@@ -57,12 +57,13 @@ export function clearTiming(
 
 /** 次のレベルまでのバーが伸び始める所（もらう前の進み。レベルが上がった子は 0 から） */
 export function progressBefore(
-  save: Save,
+  current: Save,
   id: string,
   view: Pick<OutcomeView, 'exp' | 'levelUps'>,
   ctx: GameContext,
 ): number {
   if (view.levelUps.some((u) => u.id === id)) return 0
+  const save = battleResultSave(current)
   const start = save.run?.startExp.find((c) => c.id === id)
   return levelProgress(start?.exp ?? Math.max(0, companionExp(save, id) - view.exp), ctx.balance)
 }

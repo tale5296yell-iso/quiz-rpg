@@ -303,10 +303,19 @@ function blowWhistle(save: Save, areaId: string, seed: number, ctx: GameContext)
   const members = run.members.map((m) =>
     m.id === id && info && m.cooldown > info.cooldown ? { ...m, cooldown: info.cooldown } : m,
   )
-  // 結果画面や再開に必要なイベントは保持し、笛の結果だけを差し替える。
+  // 決着後に限り、戦闘時のレベルと仲よし★を復元できるよう、顔ぶれに効いた笛を残す。
+  // 結果の窓に出すのは末尾の一回だけ。次の戦闘行動で通常どおりイベントは入れ替わる。
+  const settled = run.battle?.phase === 'won' || run.battle?.phase === 'lost'
+  const events = save.events.filter(
+    (e) =>
+      e.type !== 'whistleBlown' ||
+      (settled && !e.first && !e.isNew && members.some((m) => m.id === e.companionId)),
+  )
+  const whistle =
+    settled && members.some((m) => m.id === id) ? { ...out.event, expGained: delta } : out.event
   return {
     save: { ...out.save, run: { ...run, startExp, members } },
-    events: [...save.events.filter((e) => e.type !== 'whistleBlown'), out.event],
+    events: [...events, whistle],
   }
 }
 

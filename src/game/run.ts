@@ -1126,6 +1126,8 @@ function enemyTurn(
           run,
           c.battle,
           active.map((m) => m.id),
+          c.monster,
+          c.ctx.balance,
         ),
       ),
     ]

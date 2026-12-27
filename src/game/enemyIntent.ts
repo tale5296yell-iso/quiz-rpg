@@ -42,16 +42,27 @@ export type EnemyIntent =
  */
 export function aimIndex(
   run: Pick<RunState, 'areaId' | 'defeatedCount'>,
-  battle: Pick<BattleState, 'monsterId' | 'enemyTurns'>,
+  battle: Pick<BattleState, 'enemyTurns' | 'charging'>,
   activeIds: readonly string[],
+  monster: Pick<Monster, 'id' | 'baseId'>,
+  balance: Balance,
 ): number {
   if (activeIds.length <= 1) return 0
+  // 魔王の「星の矢」は、ため攻撃の周期ごとに最初の狙いを決め、続く矢を隣の子に向ける。
+  // 顔ぶれが同じなら、みとおしや中断からの再開でも、前の狙いを保存せずに再現できる。
+  const offset =
+    monster.baseId === 'maou' && !battle.charging ? battle.enemyTurns % balance.bossCharge.every : 0
   const seed = seedFromText(
-    [run.areaId, run.defeatedCount, battle.monsterId, battle.enemyTurns, activeIds.join(',')].join(
-      '|',
-    ),
+    [
+      run.areaId,
+      run.defeatedCount,
+      monster.id,
+      battle.enemyTurns - offset,
+      activeIds.join(','),
+    ].join('|'),
   )
-  return nextInt(seed, 0, activeIds.length - 1)[0]
+  const first = nextInt(seed, 0, activeIds.length - 1)[0]
+  return (first + offset) % activeIds.length
 }
 
 /** 敵の次の番（敵の番の処理と同じ決まり。run.ts の enemyTurn） */
@@ -95,7 +106,8 @@ export function enemyIntent(
   return {
     ...common,
     covered: false,
-    targetIds: sweep || guard?.guardCircle ? ids : [at(ids, aimIndex(run, battle, ids))],
+    targetIds:
+      sweep || guard?.guardCircle ? ids : [at(ids, aimIndex(run, battle, ids, monster, balance))],
     low,
     high,
   }

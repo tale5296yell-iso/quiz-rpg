@@ -22,6 +22,7 @@ import { enduredIds } from '../view/battleView.ts'
 import { walkLineIndex } from '../view/fieldView.ts'
 import { mitooshiMessage } from '../view/mitooshiView.ts'
 import { type AttackSequence, attackSequence, attackTime } from './attackSequence.ts'
+import { MAOU_HIT_MS } from './enemyVisual.ts'
 
 /** cue の時点の仲間（顔の欄の HP と スキルの貯まり） */
 export type CueMember = RunState['members'][number]
@@ -97,6 +98,8 @@ export type Cue = {
   readonly enemyHp: number
   /** 仲間の HP と スキルの貯まり（つれている順） */
   readonly members: readonly CueMember[]
+  /** 敵の技が飛んでいる間だけ出す、命中前の仲間の HP とスキルの貯まり */
+  readonly beforeImpact?: readonly CueMember[]
   /** memberHit で揺らす仲間（ねらわれた子。全体攻撃なら全員） */
   readonly targets: readonly string[]
   /** targets と同じ並びで、1匹ずつ受けたダメージ（全体攻撃は それぞれ違う） */
@@ -120,6 +123,8 @@ export type Cue = {
   readonly attack?: AttackSequence
   /** 敵の通常・強・全体攻撃で、絵・音・文字・再生時間に共通の倍率 */
   readonly enemyScale?: number
+  /** 敵の技が仲間に当たるまでの時間（速度補正前。指定のない技は共通の時刻） */
+  readonly enemyHitMs?: number
   /** 攻撃の種類（attack の cue だけ） */
   readonly attackKind: AttackKind | null
   /** 最初の攻撃がその子の得意だった。連撃は各自の attack.hits を参照 */
@@ -226,6 +231,7 @@ export function buildTimeline(
   const nameOf = (id: string) => ctx.index.monsterById.get(id)?.name ?? ''
   const monster = monsterId === undefined ? undefined : ctx.index.monsterById.get(monsterId)
   const monsterName = monster?.name ?? ''
+  const maou = monster?.baseId === 'maou'
   /** ぬしの全体攻撃の予告と技の名前（いその要望 2026-12-11） */
   const sweepMove = monster === undefined ? undefined : BOSS_SWEEP[monster.baseId]
   const runArea = run === null ? undefined : ctx.index.areaById.get(run.areaId)
@@ -239,6 +245,7 @@ export function buildTimeline(
     amount: number | null = null,
     extra: {
       readonly blockedSweep?: boolean
+      readonly beforeImpact?: readonly CueMember[]
       readonly attack?: AttackSequence
       readonly attackKind?: AttackKind
       readonly praise?: number
@@ -256,11 +263,13 @@ export function buildTimeline(
       amount,
       ...values,
       members: [...values.members],
+      beforeImpact: extra.beforeImpact,
       targets: extra.targets ?? [],
       targetAmounts: extra.targetAmounts ?? [],
       blockedSweep: extra.blockedSweep,
       attack: extra.attack,
       enemyScale: effect === 'memberHit' ? attackTime(1000, fastBattle) / 1000 : undefined,
+      enemyHitMs: maou && effect === 'memberHit' ? MAOU_HIT_MS : undefined,
       attackKind: extra.attackKind ?? null,
       favorite: extra.favorite ?? false,
       attacker: extra.attacker ?? null,
@@ -438,22 +447,22 @@ export function buildTimeline(
         }
         const targets = event.hits.map((h) => h.targetId)
         if (event.covered) push('covered', say(BATTLE.covered, { name: nameOf(targets[0] ?? '') }))
+        const beforeImpact = maou ? values.members : undefined
         values.members = values.members.map((m) => {
           const hit = event.hits.find((h) => h.targetId === m.id)
           return hit === undefined ? m : { ...m, hp: hit.hpAfter }
         })
-        const text = event.sweep
-          ? (sweepMove?.attack ?? BATTLE.sweep)
-          : event.charged
-            ? BATTLE.enemyStrong
-            : BATTLE.enemyAttack
-        push(
-          event.sweep ? 'sweep' : event.charged ? 'enemyStrong' : 'enemyAttack',
-          say(text, { monster: monsterName }),
-          'memberHit',
-          event.damage,
-          { targets, targetAmounts: event.hits.map((h) => h.damage) },
-        )
+        const kind = event.sweep ? 'sweep' : event.charged ? 'enemyStrong' : 'enemyAttack'
+        const moves = {
+          sweep: sweepMove?.attack ?? BATTLE.sweep,
+          enemyStrong: maou ? BATTLE.maouFist : BATTLE.enemyStrong,
+          enemyAttack: maou ? BATTLE.maouArrow : BATTLE.enemyAttack,
+        }
+        push(kind, say(moves[kind], { monster: monsterName }), 'memberHit', event.damage, {
+          beforeImpact,
+          targets,
+          targetAmounts: event.hits.map((h) => h.damage),
+        })
         for (const hit of event.hits) {
           if (hit.fainted) push('fainted', say(BATTLE.fainted, { name: nameOf(hit.targetId) }))
         }
@@ -468,7 +477,10 @@ export function buildTimeline(
         break
       case 'enemyCharge':
         values.charging = true
-        push('enemyCharge', say(BATTLE.enemyCharge, { monster: monsterName }))
+        push(
+          'enemyCharge',
+          say(maou ? BATTLE.maouCharge : BATTLE.enemyCharge, { monster: monsterName }),
+        )
         break
       case 'companionSkill': {
         values.prepared = run?.battle?.prepared ?? null

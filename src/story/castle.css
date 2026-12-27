@@ -521,7 +521,7 @@
     visibility: hidden;
   }
 }
-/* 掌と目、仲間三人、こまと角、地図の両端は一緒に読める大きさまで。 */
+/* 掌と目、旅の仲間、こまと角、地図の両端は一緒に読める大きさまで。 */
 /* 初対面と差し出す手は縦絵。台詞や端末の縦横比で角や指先を切らない。
    直前の絵も同じ寸法にして、重なる間の拡大を防ぐ。 */
 .cq :is([data-art="k0"], [data-art="k1"]) > .cq-picture {
@@ -585,9 +585,11 @@
   --limit: 81cqw;
   --edge: 4%;
 }
-.cq [data-art="companions"] {
-  --limit: 72cqw;
-  --edge: 5%;
+.cq [data-art="companions"] > .cq-picture {
+  width: auto;
+  height: min(100%, 150cqw);
+  aspect-ratio: 2 / 3;
+  --edge: 4%;
 }
 .cq [data-art="garden"] {
   --x: 65%;
@@ -701,24 +703,11 @@
   }
 }
 
-/* 同じ広間のまま、言葉が消えてから一拍。暗がりの中で戦う姿へ溶かす。 */
+/* 戦いに移るときも、帰るときも操作を残さない。 */
 .cq[data-exit] :is(.cq-skip, .cq-exit, .cq-dev, .st-log-button) {
   visibility: hidden;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .cq[data-exit="duel"] {
-    animation: cq-unveil var(--exit-ms) ease-in-out both;
-  }
-  .cq[data-exit="duel"] .cq-copy {
-    animation: cq-dissolve 0.38s ease-in both;
-  }
-  .cq[data-exit="duel"]::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse at 50% 35%, #1c112dcd, #100d27fa 72%);
-    animation: cq-gather var(--exit-ms) ease-in-out both;
-  }
   .cq[data-exit="home"] {
     animation: cq-night-out var(--exit-ms) ease-in both;
   }
@@ -745,7 +734,8 @@
   }
 }
 .cq[data-exit][data-paused],
-.cq[data-exit][data-paused]::after,
+.cq[data-exit][data-paused] .cq-challenge,
+.cq[data-exit][data-paused] .cq-challenge *,
 .cq[data-exit][data-paused] :is(.cq-copy, .lt-desk) {
   animation-play-state: paused;
 }
@@ -755,16 +745,6 @@
   }
   to {
     filter: brightness(0.55) saturate(0.7);
-  }
-}
-@keyframes cq-gather {
-  0%,
-  20% {
-    opacity: 0;
-  }
-  56%,
-  100% {
-    opacity: 1;
   }
 }
 @keyframes cq-night-out {
@@ -780,42 +760,6 @@
 .cq-hint button,
 .cq-skip {
   min-height: 56px;
-}
-.cq[data-party="true"] [data-art="companions"] {
-  --limit: 158cqw;
-  --x: 50%;
-}
-@container (aspect-ratio > 1 / 1) {
-  .cq[data-party="true"] [data-art="companions"] > .cq-picture {
-    width: min(100%, 108cqh);
-  }
-  .cq[data-party="true"] [data-art="companions"] > .cq-picture img {
-    object-fit: cover;
-    object-position: 50% 75%;
-  }
-}
-.cq-party {
-  position: absolute;
-  inset: 29% 0 6%;
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-  gap: 1%;
-  margin-inline: auto;
-  width: min(96%, 108cqh);
-  background: radial-gradient(ellipse at 50% 84%, #ffc6684a, transparent 65%);
-}
-.cq-party .cq-friend {
-  --art-scale-cap: 1;
-  width: 43%;
-  height: 92%;
-  filter: drop-shadow(0 5px 4px #2a0c1570);
-}
-.cq-party .cq-friend:only-child {
-  width: 65%;
-}
-.cq-party .cq-friend:nth-child(2):not(:last-child) {
-  translate: 0 -16%;
 }
 .cq-signed {
   position: absolute;

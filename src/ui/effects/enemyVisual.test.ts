@@ -63,21 +63,21 @@ describe('敵の一撃を描く相手', () => {
       strong: true,
     })
   })
-  it('ゴウエンの全体技は命中した札にだけ狐火を飛ばす', () => {
+  it.each(['gouen', 'maou'])('%sの全体技は命中した札にだけ飛ばす', (id) => {
     const sweep = {
       ...hit,
       kind: 'sweep',
       targets: ['a', 'b', 'c'],
       targetAmounts: [0, 2, 4],
     } as const
-    expect(enemyStrike(sweep, 'gouen')).toEqual({
+    expect(enemyStrike(sweep, id)).toEqual({
       target: 'b',
       strong: true,
       sweepTargets: ['b', 'c'],
     })
-    expect(enemyStrike({ ...sweep, targetAmounts: [0, 0, 0] }, 'gouen')).toBeNull()
-    expect(enemyStrike({ ...sweep, kind: 'shieldBlock' }, 'gouen')).toBeNull()
-    expect(enemyStrike(sweep, 'maou')).toBeNull()
+    expect(enemyStrike({ ...sweep, targetAmounts: [0, 0, 0] }, id)).toBeNull()
+    expect(enemyStrike({ ...sweep, kind: 'shieldBlock' }, id)).toBeNull()
+    expect(enemyStrike(sweep, 'amatsubasa')).toBeNull()
   })
   it('全体技・防御・ダメージなし・対象なしでは描かない', () => {
     expect(enemyStrike({ ...hit, kind: 'sweep' })).toBeNull()

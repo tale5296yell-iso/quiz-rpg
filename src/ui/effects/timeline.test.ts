@@ -21,6 +21,7 @@ import { BALANCE } from '../../game/balance.ts'
 import { createGameContext } from '../../game/context.ts'
 import { say } from '../../text/entry.ts'
 import { GENRE_TEXT } from '../../text/names.ts'
+import { enemyImpact } from './enemyVisual.ts'
 import { buildTimeline, untilMeeting } from './timeline.ts'
 
 const ctx = fixtureContext('full')
@@ -193,6 +194,64 @@ describe('buildTimeline', () => {
     expect(block?.blockedSweep).toBe(true)
     expect(block?.targets).toEqual(sweep.find((c) => c.kind === 'sweep')?.targets)
     expect(sweep.find((c) => c.kind === 'sweep')?.text).toContain('{大暴|おおあば}れ')
+    expect(sweep.find((c) => c.kind === 'sweep')?.enemyHitMs).toBeUndefined()
+    expect(sweep.find((c) => c.kind === 'sweep')?.beforeImpact).toBeUndefined()
+  })
+
+  it('魔王の星の矢、ためてからの竜王のこぶし、予告つきの全体技の順と命中時刻', () => {
+    const content = fixtureContent('full')
+    const castle = createGameContext(
+      {
+        ...content,
+        monsters: content.monsters.map((m) =>
+          m.id === 'kumagon-forest'
+            ? { ...m, baseId: 'maou', name: '{魔王|まおう}', sweep: true, charge: true }
+            : m,
+        ),
+      },
+      { ...BALANCE, enemyDamageSpread: 0 },
+    )
+    const party = [FIRST_COMPANION, 'mokomoko-forest', 'donguri-forest']
+    const gate = toBossGate(veteran(5000, party), castle)
+    let save = act(gate, { type: 'advance' }, castle)
+    const turn = () => {
+      const asked = choose(save, castle)
+      const answered = answerWrong(asked, castle)
+      save = act(answered, { type: 'next' }, castle)
+      const cues = buildTimeline(asked, answered, castle)
+      for (const cue of cues) {
+        if (cue.effect === 'memberHit') {
+          expect(cue.enemyHitMs).toBe(550)
+          expect(enemyImpact(cue)).toBe(660)
+          expect(cue.beforeImpact).toEqual(runOf(asked).members)
+          expect(cue.members).toEqual(runOf(answered).members)
+        } else {
+          expect(cue.enemyHitMs).toBeUndefined()
+          expect(cue.beforeImpact).toBeUndefined()
+        }
+      }
+      for (const cue of buildTimeline(asked, answered, castle, true)) {
+        if (cue.effect === 'memberHit') expect(enemyImpact(cue)).toBe(330)
+      }
+      return cues
+    }
+    const arrow = turn().find((c) => c.kind === 'enemyAttack')
+    expect(arrow?.text).toContain('{星|ほし}の {矢|や}')
+    expect(arrow?.targets).toHaveLength(1)
+    expect(turn().find((c) => c.kind === 'enemyAttack')?.text).toBe(arrow?.text)
+    expect(turn().find((c) => c.kind === 'enemyCharge')?.text).toContain(
+      '{拳|こぶし}に {力|ちから}',
+    )
+    const fist = turn().find((c) => c.kind === 'enemyStrong')
+    expect(fist?.text).toContain('{竜王|りゅうおう}の こぶし')
+    expect(fist?.amount).toBe((arrow?.amount ?? 0) * BALANCE.bossCharge.multiplier)
+    expect(turn().some((c) => c.kind === 'sweepWarning')).toBe(true)
+    const sweep = turn().find((c) => c.kind === 'sweep')
+    expect(sweep?.text).toContain('{星|ほし}を ゆらす {一撃|いちげき}')
+    expect(sweep?.targets).toEqual(party)
+    save = { ...save, run: { ...runOf(save), battle: { ...battleOf(save), shield: true } } }
+    turn()
+    expect(turn().map((c) => c.kind)).toContain('shieldBlock')
   })
 
   it('弱点の欄は「じゃくてんは …！」の cue で判明に変わる（それより前の cue では「？」のまま）', () => {

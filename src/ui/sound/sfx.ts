@@ -4,7 +4,7 @@
 
 import type { Save } from '../../data/saveSchema.ts'
 import { attackVisual } from '../effects/attackVisual.ts'
-import { ENEMY_HIT_MS } from '../effects/enemyVisual.ts'
+import { ENEMY_HIT_MS, enemyImpact } from '../effects/enemyVisual.ts'
 import type { Cue } from '../effects/timeline.ts'
 
 export type SfxId =
@@ -232,7 +232,7 @@ export function cueSfx(cue: Cue): SfxPlay | null {
     case 'enemyAttack':
     case 'enemyStrong':
     case 'sweep':
-      return play('hit', ENEMY_HIT_MS * (cue.enemyScale ?? 1))
+      return play('hit', enemyImpact(cue))
     case 'tutorialGiveUp':
       return play('weakness')
     case 'encounter':

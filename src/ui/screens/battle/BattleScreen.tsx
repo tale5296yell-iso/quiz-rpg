@@ -10,7 +10,7 @@ import { stageNumber } from '../../../game/stages.ts'
 import type { SpellId } from '../../../game/types.ts'
 import { BATTLE } from '../../../text/battle.ts'
 import { say } from '../../../text/entry.ts'
-import { ENEMY_HIT_MS } from '../../effects/enemyVisual.ts'
+import { enemyImpact } from '../../effects/enemyVisual.ts'
 import { INPUT_GUARD_MS } from '../../effects/playback.ts'
 import { tapAdvances } from '../../effects/tapAnywhere.ts'
 import { isFieldCue } from '../../effects/timeline.ts'
@@ -282,7 +282,7 @@ export function BattleScreen(props: PlayProps) {
           ? undefined
           : ({
               '--enemy-scale': cue.enemyScale,
-              '--enemy-hit': `${ENEMY_HIT_MS * cue.enemyScale}ms`,
+              '--enemy-hit': `${enemyImpact(cue)}ms`,
             } as CSSProperties)
       }
       onClick={

@@ -108,19 +108,19 @@ describe.each(chapters)(
       expect(chapter.stages.map((s) => s.zakoCount)).toEqual([5, 4, 4, 5, 4, 5, 4, 4])
       chapter.stages.forEach((s, i) => {
         expect(s.fields).toEqual([`${id}-field-${i + 1}`])
-        expect(s.monsterIds).toHaveLength(s.zakoCount)
-        expect(new Set(s.monsterIds).size).toBe(s.zakoCount)
+        expect(s.monsterIds.length).toBeGreaterThanOrEqual(s.zakoCount)
+        expect(new Set(s.monsterIds).size).toBe(s.monsterIds.length)
         expect(s.missions).toHaveLength(3)
         expect(s.guide).toBeDefined()
         if (i % 2 === 0) expect(s.monsterIds[0]).toBe(`${speakers[i / 2]}-${id}`)
       })
     })
-    it('9種の道中の仲間・ぬし・レアはランク4。闇の森と魔王の城では9種の弱点がすべて違う', () => {
-      expect(zako).toHaveLength(9)
+    it('12種の道中の仲間・ぬし・レアはランク4。闇の森と魔王の城では12種の弱点がすべて違う', () => {
+      expect(zako).toHaveLength(12)
       expect(chapter.theme).toEqual(theme)
       const weaknesses = zako.map((id) => monster(id).weakness)
-      if (id === 'darkforest' || id === 'castle') expect(new Set(weaknesses).size).toBe(9)
-      else expect(weaknesses.filter((w) => theme.includes(w))).toHaveLength(4)
+      if (id === 'darkforest' || id === 'castle') expect(new Set(weaknesses).size).toBe(12)
+      else expect(weaknesses.filter((w) => theme.includes(w))).toHaveLength(5)
       expect(rare).toHaveLength(1)
       expect(chapter.bossId).toBe(`${boss}-${id}`)
       expect(monster(chapter.bossId).skill).toBe(skill)
@@ -145,7 +145,10 @@ describe.each(chapters)(
         const last = (a: Area) => {
           const stage = a.stages.at(-1)
           if (!stage) throw new Error(a.id)
-          return stage.monsterIds.reduce((sum, key) => sum + power(key), 0)
+          return (
+            (stage.monsterIds.reduce((sum, key) => sum + power(key), 0) * stage.zakoCount) /
+            stage.monsterIds.length
+          )
         }
         const prev = area(previous)
         const stageRatio = last(chapter) / last(prev)

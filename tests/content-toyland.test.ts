@@ -45,16 +45,16 @@ describe('おもちゃの国（M31）', () => {
     expect(toyland.stages[5]?.monsterIds[0]).toBe('achibashi-toyland')
     for (const stage of toyland.stages) {
       expect(stage.name).toBeTruthy()
-      expect(stage.monsterIds).toHaveLength(stage.zakoCount)
-      expect(new Set(stage.monsterIds).size).toBe(stage.zakoCount)
+      expect(stage.monsterIds.length).toBeGreaterThanOrEqual(stage.zakoCount)
+      expect(new Set(stage.monsterIds).size).toBe(stage.monsterIds.length)
       expect(stage.missions).toHaveLength(3)
       expect(stage.guide).toBeDefined()
     }
   })
 
-  it('ランク3のザコ11種・ぬし・レア。弱点・得意・技・体格は顔ぶれ表どおり', () => {
-    expect(zako).toHaveLength(11)
-    expect(zako.filter((id) => toyland.theme.includes(monster(id).weakness))).toHaveLength(5)
+  it('ランク3のザコ13種・ぬし・レア。弱点・得意・技・体格は顔ぶれ表どおり', () => {
+    expect(zako).toHaveLength(13)
+    expect(zako.filter((id) => toyland.theme.includes(monster(id).weakness))).toHaveLength(6)
     expect(toyland.bossId).toBe('nikoperi-toyland')
     expect(rare).toEqual(['merigo-toyland'])
     for (const m of roster) {
@@ -68,11 +68,13 @@ describe('おもちゃの国（M31）', () => {
       ['ahiruppu', 'norimono', 'kotoba', 'quickRead', 'normal'],
       ['pazushima', 'nazonazo', 'chiri', 'steadyDouble', 'normal'],
       ['tsumikoara', 'sansu', 'ikimono', 'chain', 'sturdy'],
+      ['kendawani', 'norimono', 'eigo', 'revive', 'normal'],
       ['kurumimi', 'nazonazo', 'sports', 'quickRead', 'frail'],
       ['banegaeru', 'rika', 'sports', 'double', 'normal'],
       ['kishabu', 'norimono', 'tabemono', 'cheer', 'sturdy'],
       ['achibashi', 'chiri', 'norimono', 'endure', 'sturdy'],
       ['burikinaito', 'eigo', 'rekishi', 'endure', 'sturdy'],
+      ['tekagezaru', 'ikimono', 'kotoba', 'chain', 'normal'],
       ['tsugihagi', 'kotoba', 'rika', 'cover', 'sturdy'],
       ['nikoperi', 'rika', 'nazonazo', 'surpriseBox', 'sturdy'],
       ['merigo', 'geijutsu', 'norimono', 'expUp', 'frail'],
@@ -105,7 +107,10 @@ describe('おもちゃの国（M31）', () => {
       const last = (a: Area) => {
         const stage = a.stages.at(-1)
         if (!stage) throw new Error(a.id)
-        return stage.monsterIds.reduce((sum, id) => sum + power(id), 0)
+        return (
+          (stage.monsterIds.reduce((sum, id) => sum + power(id), 0) * stage.zakoCount) /
+          stage.monsterIds.length
+        )
       }
       for (const ratio of [
         last(toyland) / last(temple),

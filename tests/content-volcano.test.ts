@@ -30,7 +30,7 @@ const volcano = area('volcano')
 const zakoOf = (id: string) =>
   [...new Set(area(id).stages.flatMap((s) => s.monsterIds))].map(monster)
 
-/** 追加面の2体を含むザコ11種。下の STAGES の番号順。 */
+/** 追加面の2体を含むザコ13種。下の STAGES の番号順。 */
 const ZAKO = [
   { base: 'hiimori', weakness: 'rika', favorite: 'eigo', skill: 'favoriteCall', hpType: 'frail' },
   { base: 'hinotoge', weakness: 'chiri', favorite: 'sansu', skill: 'cover', hpType: 'sturdy' },
@@ -55,18 +55,20 @@ const ZAKO = [
   { base: 'akatosaka', weakness: 'ikimono', favorite: 'rika', skill: 'double', hpType: 'normal' },
   { base: 'magutora', weakness: 'eigo', favorite: 'geijutsu', skill: 'chain', hpType: 'normal' },
   { base: 'kazandon', weakness: 'rekishi', favorite: 'tabemono', skill: 'cheer', hpType: 'sturdy' },
+  { base: 'iwapyon', weakness: 'chiri', favorite: 'kotoba', skill: 'quickRead', hpType: 'normal' },
+  { base: 'ifrit', weakness: 'nazonazo', favorite: 'rekishi', skill: 'revive', hpType: 'normal' },
 ] as const
 const zakoId = (n: number) => `${ZAKO[n - 1]?.base ?? ''}-volcano`
 
 /** 出現候補・道中の話し手（会話がない面は初登場の相手）・道の絵 */
 const STAGES = [
-  { candidates: [1, 2, 4, 5], featured: 1, field: 1 },
+  { candidates: [1, 2, 4, 5, 12], featured: 1, field: 1 },
   { candidates: [2, 4, 5, 6], featured: 4, field: 5 },
-  { candidates: [3, 4, 5, 6], featured: 3, field: 6 },
+  { candidates: [3, 4, 5, 6, 12], featured: 3, field: 6 },
   { candidates: [4, 5, 6, 7], featured: 5, field: 2 },
-  { candidates: [5, 6, 7, 8], featured: 6, field: 7 },
+  { candidates: [5, 6, 7, 8, 13], featured: 6, field: 7 },
   { candidates: [6, 7, 8, 10], featured: 7, field: 3 },
-  { candidates: [9, 7, 8, 10], featured: 9, field: 8 },
+  { candidates: [9, 7, 8, 10, 13], featured: 9, field: 8 },
   { candidates: [5, 7, 8, 10], featured: 8, field: 4 },
   { candidates: [7, 8, 10, 11], featured: 11, field: 9 },
 ] as const
@@ -96,7 +98,7 @@ describe('火山の谷（M29）', () => {
     expect(volcano.stages.every((s) => s.guide !== undefined)).toBe(true)
   })
 
-  it('各ステージ4種の出現候補が表どおり', () => {
+  it('各ステージ4〜5種の出現候補が表どおり', () => {
     expect(volcano.stages.map((s) => s.monsterIds)).toEqual(
       STAGES.map((s) => s.candidates.map(zakoId)),
     )
@@ -115,10 +117,10 @@ describe('火山の谷（M29）', () => {
     expect(volcano.art?.battle).toBeUndefined()
   })
 
-  it('ザコは11種。弱点・得意・スキル・体格が顔ぶれ表どおりで、テーマの弱点は 5/11', () => {
+  it('ザコは13種。弱点・得意・スキル・体格が顔ぶれ表どおりで、テーマの弱点は 6/13', () => {
     const zako = zakoOf('volcano')
-    expect(zako).toHaveLength(11)
-    expect(zako.filter((m) => volcano.theme.includes(m.weakness))).toHaveLength(5)
+    expect(zako).toHaveLength(13)
+    expect(zako.filter((m) => volcano.theme.includes(m.weakness))).toHaveLength(6)
     ZAKO.forEach((z, i) => {
       const m = monster(zakoId(i + 1))
       expect(m.baseId, z.base).toBe(z.base)

@@ -146,13 +146,13 @@ it('空の神殿では一覧・仲間選び・交代で同じ弱点のジャン�
       clearedAreaIds: game.content.areas.slice(0, 12).map((a) => a.id),
     },
   }
-  expect(stageSelectView(save, area, game).theme).toEqual(['geijutsu', 'sports'])
+  expect(stageSelectView(save, area, game).theme).toEqual(['geijutsu', 'nazonazo', 'sports'])
   expect(
     partyPickView(save, area, 0, null, game).list.find((m) => m.id === standby)?.recommended,
-  ).toBe(false)
+  ).toBe(true)
   const start = enter(save, game, 1, area.id)
   expect(
     koutaiPickerView(start, 'kinokon-forest', game)?.list.find((m) => m.id === standby)
       ?.recommended,
-  ).toBe(false)
+  ).toBe(true)
 })

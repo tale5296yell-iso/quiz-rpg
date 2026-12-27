@@ -610,7 +610,13 @@ export const BALANCE = {
       { ct: 0 },
     ),
     ...arts(
-      ['korogashi-ruins', 'sekizou-ruins', 'namakeboshi-observatory', 'hoshimonga-observatory'],
+      [
+        'korogashi-ruins',
+        'sekizou-ruins',
+        'namakeboshi-observatory',
+        'hoshimonga-observatory',
+        'hoshiwatari-observatory',
+      ],
       '星拾い',
       { ct: 3, amt: 3 },
       { ct: 3, amt: 4 },
@@ -672,7 +678,7 @@ export const BALANCE = {
       { ct: 3 },
       { ct: 2 },
     ),
-    ...arts(['sorikuzuri-snow'], '雪の砦', { ct: 4 }, { ct: 3 }),
+    ...arts(['sorikuzuri-snow', 'hisashimaru-snow'], '雪の砦', { ct: 4 }, { ct: 3 }),
     ...arts(
       ['mochiyaku-snow', 'horimogu-factory', 'tetsugyu-factory', 'tsukinowa-observatory'],
       'かばう',
@@ -698,8 +704,11 @@ export const BALANCE = {
       [
         'fuezuru-festival',
         'kurekirin-factory',
+        'hankogani-factory',
         'hoshiuma-observatory',
+        'tanahebi-library',
         'gotsutokage-volcano',
+        'mozahirame-seatemple',
         'burikinaito-toyland',
         'achibashi-toyland',
       ],
@@ -708,7 +717,12 @@ export const BALANCE = {
       { ct: 2 },
     ),
     ...arts(['mikeondo-festival'], '大にぎわい', { ct: 5, turns: 3 }, { ct: 4, turns: 3 }),
-    ...arts(['hatahari-festival', 'torokkapi-factory'], 'もう一押し', { ct: 4 }, { ct: 3 }),
+    ...arts(
+      ['hatahari-festival', 'wanagedako-festival', 'torokkapi-factory'],
+      'もう一押し',
+      { ct: 4 },
+      { ct: 3 },
+    ),
     ...arts(['akarisabi-festival', 'nejichu-factory'], '道しるべ', { ct: 2 }, { ct: 2, extra: 1 }),
     ...arts(
       ['hamugia-factory', 'pendori-library', 'kurozuno-volcano'],
@@ -721,13 +735,19 @@ export const BALANCE = {
     ...arts(['tenmon-observatory'], '星読み', { ct: 4, turns: 2 }, { ct: 4, turns: 3 }),
     ...arts(['nagarerisu-observatory'], '流れ星', { ct: 0 }, { ct: 0 }),
     ...arts(
-      ['mahorou-library', 'yomimi-library', 'ahiruppu-toyland', 'kurumimi-toyland'],
+      [
+        'mahorou-library',
+        'yomimi-library',
+        'iwapyon-volcano',
+        'ahiruppu-toyland',
+        'kurumimi-toyland',
+      ],
       '早読み',
       { ct: 3, amt: 3 },
       { ct: 3, amt: 4 },
     ),
     ...arts(
-      ['nazofin-library', 'pazushima-toyland'],
+      ['nazofin-library', 'tojitsubasa-library', 'pazushima-toyland'],
       '負けない2倍',
       { ct: 3 },
       { ct: 3, turns: 2 },
@@ -739,7 +759,12 @@ export const BALANCE = {
       { ct: 2 },
       { ct: 2, turns: 2 },
     ),
-    ...arts(['mojikui-library', 'kadoban-seatemple'], '起こす', { ct: 5 }, { ct: 5 }),
+    ...arts(
+      ['mojikui-library', 'ifrit-volcano', 'kadoban-seatemple', 'kendawani-toyland'],
+      '起こす',
+      { ct: 5 },
+      { ct: 5 },
+    ),
     ...arts(
       ['runkusu-library', 'kazandon-volcano', 'kishabu-toyland', 'yuragon-seatemple'],
       '応援',
@@ -768,7 +793,7 @@ export const BALANCE = {
     ...arts(['hinokiba-volcano'], '遠吠え', { ct: 3, amt: 3 }, { ct: 3, amt: 4 }),
     ...arts(['gouen-volcano'], '本気', { ct: 6 }, { ct: 5 }),
     ...arts(
-      ['eimon-seatemple', 'tsumikoara-toyland'],
+      ['eimon-seatemple', 'tsumikoara-toyland', 'tekagezaru-toyland'],
       '連携',
       { ct: 3, amt: 3 },
       { ct: 2, amt: 3 },
@@ -793,7 +818,12 @@ export const BALANCE = {
     ),
     ...arts(['ryugu-seatemple'], '負けない2倍', { ct: 3 }, { ct: 2 }),
     ...arts(['tamategame-seatemple'], '波の壁', { ct: 7, turns: 2 }, { ct: 7, turns: 3 }),
-    ...arts(['komarisu-toyland'], '星上げ', { ct: 3, turns: 3 }, { ct: 3, turns: 4 }),
+    ...arts(
+      ['shionone-seatemple', 'komarisu-toyland'],
+      '星上げ',
+      { ct: 3, turns: 3 },
+      { ct: 3, turns: 4 },
+    ),
     ...arts(['nikoperi-toyland'], 'びっくり箱', { ct: 6, amt: 2 }, { ct: 6, turns: 2, amt: 2 }),
     // ランク4。既存の仲間は変更せず、加入時から段5になる仲間にも進化前の値を用意する。
     ...arts(
@@ -803,19 +833,19 @@ export const BALANCE = {
       { ct: 2, amt: 3, extra: 1 },
     ),
     ...arts(
-      ['tsubasaneko-skytemple', 'kuromimi-darkforest'],
+      ['tsubasaneko-skytemple', 'shimotsubasa-ice', 'kuromimi-darkforest', 'tomoshingo-castle'],
       '星上げ',
       { ct: 3, turns: 4 },
       { ct: 3, turns: 5 },
     ),
     ...arts(
-      ['haneuma-skytemple', 'kagebishin-darkforest', 'urokohei-castle'],
+      ['haneuma-skytemple', 'gizapafi-ice', 'kagebishin-darkforest', 'urokohei-castle'],
       '連携',
       { ct: 3, amt: 3, extra: 1 },
       { ct: 3, amt: 3, extra: 2 },
     ),
     ...arts(
-      ['guriffu-skytemple', 'kagehyou-darkforest', 'shirozou-castle'],
+      ['guriffu-skytemple', 'tsuraratego-ice', 'kagehyou-darkforest', 'shirozou-castle'],
       '起こす',
       { ct: 5 },
       { ct: 4 },
@@ -827,7 +857,14 @@ export const BALANCE = {
       { ct: 3, amt: 5 },
     ),
     ...arts(
-      ['kondoru-skytemple', 'hyougaguma-ice', 'kokejika-darkforest', 'kanmurijishi-castle'],
+      [
+        'kondoru-skytemple',
+        'hanebashiri-skytemple',
+        'hyougaguma-ice',
+        'kokejika-darkforest',
+        'kanmurijishi-castle',
+        'shikigorira-castle',
+      ],
       '守りの輪',
       { ct: 5, turns: 2 },
       { ct: 5, turns: 3 },
@@ -839,7 +876,7 @@ export const BALANCE = {
       { ct: 2, turns: 3 },
     ),
     ...arts(
-      ['kinwashi-skytemple', 'kachikochin-ice', 'tatesai-castle'],
+      ['kinwashi-skytemple', 'kachikochin-ice', 'tanemajiro-darkforest', 'tatesai-castle'],
       '踏ん張り',
       { ct: 2, amt: 1 },
       { ct: 2, amt: 2 },
@@ -858,13 +895,24 @@ export const BALANCE = {
     ),
     ...arts(['tenshiro-skytemple', 'hikarimonga-darkforest'], 'かけら集め', { ct: 0 }, { ct: 0 }),
     ...arts(
-      ['yumiten-ice', 'kitsunebi-darkforest', 'mantowashi-castle'],
+      [
+        'nijibire-skytemple',
+        'yumiten-ice',
+        'kitsunebi-darkforest',
+        'tsukikage-darkforest',
+        'mantowashi-castle',
+      ],
       '負けない2倍',
       { ct: 3, turns: 2 },
       { ct: 3, turns: 3 },
     ),
     // ★2でも闇隠れの2問だけで次の応援がたまらないようにする。
-    ...arts(['tsunonaito-ice'], '応援', { ct: 3, amt: 3 }, { ct: 3, amt: 4 }),
+    ...arts(
+      ['rinkomori-skytemple', 'tsunonaito-ice', 'tsuyuhada-darkforest', 'kazemia-castle'],
+      '応援',
+      { ct: 3, amt: 3 },
+      { ct: 3, amt: 4 },
+    ),
     ...arts(['kiraoko-ice', 'kinyuni-castle'], '経験アップ', { ct: 0 }, { ct: 0 }),
     ...arts(['amatsubasa-skytemple'], '追い風', { ct: 6, turns: 3 }, { ct: 6, turns: 5 }),
     ...arts(['shizukazuno-ice'], '氷の心', { ct: 6 }, { ct: 6, turns: 2 }),

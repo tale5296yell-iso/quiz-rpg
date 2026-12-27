@@ -54,7 +54,7 @@
   position: absolute;
   inset: 0;
   display: block;
-  width: min(100%, 85cqh);
+  width: min(100%, var(--scene-width, 85cqh));
   margin: auto;
 }
 .cq-frame[data-art="black"] {
@@ -274,8 +274,10 @@
 .cq-frame[data-art="b6"] {
   --focus: 12%;
 }
+/* 壁の地図は右上の城と左下の家を同時に見せる。 */
 .cq-frame[data-art="b7"] {
-  --focus: 22%;
+  --scene-width: 61cqh;
+  --focus: 0%;
 }
 .cq-frame[data-art="island"] {
   --focus: 28%;
@@ -329,7 +331,7 @@
   object-position: 50% var(--focus, 50%);
 }
 @container (aspect-ratio <= 85 / 100) {
-  .cq-frame[data-landscape="true"] .cq-bleed {
+  .cq-frame[data-landscape="true"]:not([data-art="b7"]) .cq-bleed {
     display: none;
   }
 }

@@ -656,8 +656,16 @@ test('魔王の城の石橋は画面幅まで広がり、ラッパガエルが�
 })
 
 test('石橋でラッパが鳴る間も足場が動かず、とばすの見た目より広く押せる', async ({ page }) => {
+  await checkTrumpet(page, 390, 795)
+})
+
+test('横画面の石橋でもラッパの前後で足場と橋の大きさが動かない', async ({ page }) => {
+  await checkTrumpet(page, 844, 390)
+})
+
+async function checkTrumpet(page: Page, width: number, height: number) {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
-  await page.setViewportSize({ width: 390, height: 795 })
+  await page.setViewportSize({ width, height })
   await page.goto('/?story')
   await page
     .getByRole('button', { name: /魔王の城/ })
@@ -725,7 +733,7 @@ test('石橋でラッパが鳴る間も足場が動かず、とばすの見た�
   await settle(page)
   await skip.click({ position: { x: size.width / 2, y: size.offset / 2 } })
   await expect(scene).toHaveCount(0)
-})
+}
 
 test('城門では風景、番人、地の文、第一声の順に現れ、途中のタップで地の文を飛ばさない', async ({
   page,

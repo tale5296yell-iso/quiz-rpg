@@ -540,6 +540,10 @@
   .cq-copy .st-text {
     min-height: 3.4em;
   }
+  /* 石橋の地の文・ラッパの間・いその返事は、ルビを含む2行の高さを揃える。 */
+  .cq:is([data-line="18"], [data-line="19"]) .cq-copy .st-text {
+    min-height: 4.2em;
+  }
   .cq-picture img {
     max-height: 45cqh;
   }

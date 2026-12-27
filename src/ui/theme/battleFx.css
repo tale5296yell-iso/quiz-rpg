@@ -11,29 +11,6 @@
   overflow: hidden;
 }
 
-.bfx-castle-strike {
-  position: absolute;
-  inset: 0;
-  z-index: 7;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  background: rgb(18 11 28 / 0.86);
-  pointer-events: none;
-  opacity: 0;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .bfx-castle-strike[data-active="true"] {
-    animation: bfx-castle-strike calc(0.5s * var(--enemy-scale, 1)) ease-in-out;
-  }
-}
-@keyframes bfx-castle-strike {
-  20%,
-  50% {
-    opacity: 1;
-  }
-}
-
 .bfx-shake {
   animation: bfx-shake 0.4s;
 }
@@ -119,11 +96,22 @@
   pointer-events: none;
 }
 @media (prefers-reduced-motion: no-preference) {
+  /* 星を放つ間は胸飾りの位置を保ち、拳だけは命中に合わせて踏み込む。 */
+  .scene:has(.bfx-enemy[data-ready]) [data-sprite="maou"][data-pose="lunge"] .monster-art-frame {
+    animation: none;
+  }
+  .scene:has(.bfx-enemy[data-ready="enemyStrong"])
+    [data-sprite="maou"][data-pose="lunge"]
+    .monster-art-frame {
+    animation: bfx-step calc(0.5s * var(--enemy-scale, 1))
+      calc(var(--enemy-hit) - 0.2s * var(--enemy-scale, 1)) ease-in-out;
+  }
   /* 拳の命中で一歩前へ。腕や体の形は変えない。 */
   .scene:has(.bfx-enemy[data-ready="punch"]) .monster-art[data-pose="lunge"] .monster-art-frame {
     animation: bfx-step calc(0.5s * var(--enemy-scale, 1)) calc(0.05s * var(--enemy-scale, 1))
       ease-in-out;
   }
+  .scene:has(.bfx-enemy[data-ready]) [data-sprite="maou"] :is(.monster-art-pic, .monster-art-arm),
   .scene:has(.bfx-enemy[data-ready="punch"]) .monster-art-pic,
   .scene:has(.bfx-enemy[data-ready="punch"]) .monster-art-arm {
     animation: none;

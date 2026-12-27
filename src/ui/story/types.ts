@@ -18,7 +18,8 @@ export type StorySceneProps = {
   readonly gallery?: boolean
   readonly sound?: boolean
   readonly startAt?: number
-  readonly companions?: readonly string[]
+  /** 魔王の初勝利から続くときだけ。手元の絵が広間を覆ったら、背後の勝利画面を外す。 */
+  readonly onVictoryShown?: () => void
   readonly ctx: GameContext
   readonly mode: DisplayMode
   readonly guard: StoryGuard
@@ -79,7 +80,6 @@ export type LetterBookProps = {
 
 /** 物語の部品と文（src/story/index.tsx が作る） */
 export type StoryUi = {
-  readonly castleStrike?: string
   readonly storyPictures: Readonly<Record<string, readonly string[]>>
   /** プロローグの曲を先に作っておく（プレイヤーを作る画面で呼ぶ） */
   readonly prepare: () => void

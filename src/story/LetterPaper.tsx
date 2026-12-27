@@ -20,6 +20,7 @@ export function LetterPaper({
   letter,
   mode,
   heading,
+  hideHeading = false,
   logButton,
   closing = false,
   onClose,
@@ -27,6 +28,7 @@ export function LetterPaper({
   readonly letter: StoryLetter
   readonly mode: DisplayMode
   readonly heading: string
+  readonly hideHeading?: boolean
   readonly logButton?: ReactNode
   /** 机ごと片づけている間（会話の場面で、次の窓へ進むとき） */
   readonly closing?: boolean
@@ -54,7 +56,7 @@ export function LetterPaper({
       paper.removeEventListener('scroll', check)
     }
   }, [])
-  const band = (
+  const band = !hideHeading && (
     <p className="lt-band ruby-lines">
       <Ruby text={heading} mode={mode} />
     </p>

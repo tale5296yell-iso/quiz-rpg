@@ -10,7 +10,7 @@ import { stageNumber } from '../../../game/stages.ts'
 import type { SpellId } from '../../../game/types.ts'
 import { BATTLE } from '../../../text/battle.ts'
 import { say } from '../../../text/entry.ts'
-import { ENEMY_HIT_MS } from '../../effects/enemyVisual.ts'
+import { enemyImpact } from '../../effects/enemyVisual.ts'
 import { INPUT_GUARD_MS } from '../../effects/playback.ts'
 import { tapAdvances } from '../../effects/tapAnywhere.ts'
 import { isFieldCue } from '../../effects/timeline.ts'
@@ -31,7 +31,7 @@ import {
 } from '../../view/outcomeView.ts'
 import { canAutoNext } from '../../view/sceneView.ts'
 import { missionsNow } from '../../view/stageView.ts'
-import { afterBossTalk } from '../../view/storyView.ts'
+import { afterBossTalk, firstCastleWin } from '../../view/storyView.ts'
 import { FieldWalk } from '../field/FieldWalk.tsx'
 import { type PlayProps, sendGame } from '../shared.ts'
 import { MissionToast, StageMissionsButton } from '../stage/Missions.tsx'
@@ -239,12 +239,17 @@ export function BattleScreen(props: PlayProps) {
           rare: view.rare,
         })
   // ザコへの とどめは、倒した後のまとめを飛ばして次の場面へ（1回の［次へ］。ステージクリアになるときは飛ばさない）
-  const onNext = guard(() =>
-    sendGame(
-      dispatch,
-      save,
-      winPreview?.skipSummary === true ? [{ type: 'next' }, { type: 'next' }] : [{ type: 'next' }],
-    ),
+  const toHall = props.story !== null && firstCastleWin(save)
+  const onNext = guard(
+    () =>
+      sendGame(
+        dispatch,
+        save,
+        winPreview?.skipSummary === true
+          ? [{ type: 'next' }, { type: 'next' }]
+          : [{ type: 'next' }],
+      ),
+    { silent: toHall },
   )
 
   // ぬしに勝った瞬間は、戦闘の枠を外して、部屋と ぬしだけにする
@@ -252,6 +257,7 @@ export function BattleScreen(props: PlayProps) {
     return (
       <main className="q-screen q-root battle q-boss">
         <BossWin
+          toHall={toHall}
           monster={view.monster}
           catalog={ctx.content.art}
           background={room ?? backdropUrl(backdrop.name, ART_URLS)}
@@ -282,7 +288,7 @@ export function BattleScreen(props: PlayProps) {
           ? undefined
           : ({
               '--enemy-scale': cue.enemyScale,
-              '--enemy-hit': `${ENEMY_HIT_MS * cue.enemyScale}ms`,
+              '--enemy-hit': `${enemyImpact(cue)}ms`,
             } as CSSProperties)
       }
       onClick={
@@ -293,16 +299,6 @@ export function BattleScreen(props: PlayProps) {
             }
       }
     >
-      {/* 戦闘の開始時に読み込み、ためた一撃だけに重ねる。再生時間・入力はそのまま。 */}
-      {isBoss && view.monster.baseId === 'maou' && props.story?.castleStrike && (
-        <img
-          className="bfx-castle-strike"
-          data-active={cue?.kind === 'enemyStrong'}
-          src={props.story.castleStrike}
-          alt=""
-          draggable={false}
-        />
-      )}
       <BattleScene
         view={view}
         catalog={ctx.content.art}

@@ -69,6 +69,27 @@
 .cq-frame[data-art="black"] {
   background: #05070c;
 }
+/* 白紙の余韻を残し、階段を下りたあとの二つの地の文を中央で読む。 */
+.cq[data-line="263"] .cq-frame {
+  background: radial-gradient(ellipse at 50% 42%, #30242a, #0b101d 74%);
+}
+.cq[data-line="263"] .cq-copy {
+  position: absolute;
+  padding: 0;
+}
+.cq[data-line="263"] .cq-copy .st-say.st-plain {
+  padding-block: 3em;
+  background: none;
+}
+.cq[data-line="263"] .st-text {
+  min-height: 0;
+  padding: 0;
+  text-align: center;
+}
+.cq[data-line="263"] .st-cue {
+  inset: auto 0 0;
+  text-align: center;
+}
 .cq-frame[data-night="true"] {
   filter: brightness(0.55) saturate(0.7);
 }
@@ -101,7 +122,8 @@
   font-size: clamp(14px, min(4.7cqw, 2.65cqh), 17px);
   padding-right: 1.2em;
 }
-.cq[data-line="6"] .st-text {
+.cq-copy .st-text,
+.cq-copy .ruby-break {
   text-wrap: balance;
 }
 .cq-options rt,
@@ -192,7 +214,8 @@
 .cq-address {
   position: absolute;
   inset: 0;
-  background: #f7e8c9;
+  background: radial-gradient(ellipse, #fff5da, #efdbb4);
+  padding-bottom: 22cqh;
   color: #36251c;
   display: grid;
   place-items: center;
@@ -246,13 +269,96 @@
   text-decoration: underline;
   padding: 4px 12px;
 }
-.castle-light {
+/* 紙の折り目と、ふたの枠の内側。完成した後も同じ赤い屋根を残す。 */
+.castle-light,
+.castle-light svg {
   position: absolute;
-  inset: 4.01% 7%;
-  width: 86%;
-  height: 91.98%;
-  overflow: visible;
-  filter: drop-shadow(0 0 3px #f9b647) drop-shadow(0 0 6px #ffae36);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.cq-home-tile {
+  position: absolute;
+  inset: 84.76% 50.62% 4.21% 7.13%;
+  border-radius: 4% / 8%;
+  background-size: 110% 360%;
+  background-position: 50% 78%;
+  box-shadow: inset 0 0 4px #391607;
+}
+.cq-window,
+.cq-tower {
+  opacity: 0.72;
+}
+.cq-halo {
+  opacity: 0;
+}
+.cq-tip {
+  filter: drop-shadow(0 0 8px #ffda69);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cq[data-kind="light"] .cq-window {
+    animation: cq-window 3.2s 0.35s both;
+  }
+  .cq[data-kind="light"] .cq-halo {
+    animation: cq-rise 2.65s 0.96s linear both;
+  }
+  .cq[data-kind="light"] .cq-tower {
+    animation: cq-window 1.1s 2.92s both;
+  }
+  .cq[data-kind="light"] .cq-tip {
+    animation: cq-enter 0.7s 3.21s both;
+  }
+  .cq [data-art="seal"] > .cq-previous[data-art="box"] {
+    background: #110f10;
+    animation-name: cq-lid;
+    animation-duration: 1.55s;
+    animation-delay: 0.54s;
+    transform-origin: 50% 0;
+  }
+  .cq:is([data-paused], [data-reading="true"]) .cq-frame :is(.castle-light svg *, .cq-previous) {
+    animation-play-state: paused;
+  }
+}
+@keyframes cq-window {
+  0% {
+    opacity: 0;
+  }
+  42% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.72;
+  }
+}
+@keyframes cq-rise {
+  0% {
+    transform: translate(135px, 1355px) scale(0.45);
+    opacity: 0;
+  }
+  22% {
+    opacity: 0.84;
+  }
+  50% {
+    transform: translate(368px, 728px);
+  }
+  76% {
+    opacity: 0.76;
+  }
+  100% {
+    transform: translate(618px, 99px) scale(0.66);
+    opacity: 0;
+  }
+}
+@keyframes cq-lid {
+  from {
+    opacity: 1;
+  }
+  to {
+    transform: perspective(130cqh) rotateX(32deg) translateY(-12%);
+    opacity: 0;
+    visibility: hidden;
+  }
 }
 .cq-finish {
   position: relative;
@@ -521,7 +627,7 @@
     visibility: hidden;
   }
 }
-/* 掌と目、仲間三人、こまと角、地図の両端は一緒に読める大きさまで。 */
+/* 掌と目、旅の仲間、こまと角、地図の両端は一緒に読める大きさまで。 */
 /* 初対面と差し出す手は縦絵。台詞や端末の縦横比で角や指先を切らない。
    直前の絵も同じ寸法にして、重なる間の拡大を防ぐ。 */
 .cq :is([data-art="k0"], [data-art="k1"]) > .cq-picture {
@@ -585,9 +691,24 @@
   --limit: 81cqw;
   --edge: 4%;
 }
-.cq [data-art="companions"] {
-  --limit: 72cqw;
-  --edge: 5%;
+.cq :is(.cq-frame, .cq-previous)[data-art="map"] > .cq-picture,
+.cq [data-art="companions"] > .cq-picture {
+  width: auto;
+  height: min(100%, 150cqw);
+  aspect-ratio: 2 / 3;
+  --edge: 4%;
+}
+/* 物語一覧では上部に操作列がある。熊の頭に乗ったリスも収める。 */
+@media (orientation: portrait) {
+  .cq:has(.cq-dev) [data-art="companions"] > .cq-picture {
+    top: 44px;
+    height: min(calc(100% - 44px), 150cqw);
+  }
+  .cq:has(.cq-frame[data-art="companions"]) .st-log-button {
+    min-width: 0;
+    padding-inline: 6px;
+    gap: 3px;
+  }
 }
 .cq [data-art="garden"] {
   --x: 65%;
@@ -596,9 +717,15 @@
   --limit: 109cqw;
   --edge: 6%;
 }
-.cq [data-art="map"] {
-  --limit: 66.66cqw;
-  --edge: 4%;
+/* 最後の板から封筒へ。切り替え中も絵と光を一枚のふたとして扱う。 */
+.cq :is(.cq-frame, .cq-previous)[data-art="box"] > .cq-picture {
+  width: auto;
+  height: min(96%, 187cqw);
+  aspect-ratio: 800 / 1496;
+  mask-image: none;
+}
+.cq [data-art="box"] > .cq-bleed {
+  opacity: 0.28;
 }
 .cq :is([data-art="hat"], [data-art="empty"]) {
   --x: 22%;
@@ -607,13 +734,13 @@
   --x: 68%;
 }
 .cq [data-art="homeHug"] {
-  --x: 46%;
-  --limit: 120cqw;
+  --x: 50%;
+  --limit: 152cqw;
   --edge: 5%;
 }
 .cq :is([data-art="tea"], [data-art="two"]) {
-  --x: 32%;
-  --limit: 85cqw;
+  --x: 50%;
+  --limit: 72cqw;
   --edge: 5%;
 }
 .cq [data-art="pouch"] {
@@ -668,8 +795,27 @@
   .cq[data-line="183"] .cq-previous {
     animation-delay: 0.68s;
   }
-  .cq[data-line="279"] .cq-frame {
-    animation-duration: 1.05s;
+  .cq[data-return="true"] .cq-frame {
+    animation-duration: 0.95s;
+    animation-timing-function: ease-in-out;
+  }
+  .cq[data-exit="journey"] .cq-frame {
+    animation: cq-away var(--exit-ms) ease-in-out both;
+  }
+  .cq[data-exit="journey"] .cq-copy {
+    animation: cq-dissolve 0.32s ease-in both;
+  }
+  .cq[data-exit="journey"][data-paused] .cq-frame {
+    animation-play-state: paused;
+  }
+}
+@keyframes cq-away {
+  0%,
+  32% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
   }
 }
 @keyframes cq-look-up {
@@ -701,24 +847,11 @@
   }
 }
 
-/* 同じ広間のまま、言葉が消えてから一拍。暗がりの中で戦う姿へ溶かす。 */
-.cq[data-exit] :is(.cq-skip, .cq-exit, .cq-dev, .st-log-button) {
+/* 戦いに移るときも、帰るときも操作を残さない。 */
+.cq[data-exit]:not([data-exit="journey"]) :is(.cq-skip, .cq-exit, .cq-dev, .st-log-button) {
   visibility: hidden;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .cq[data-exit="duel"] {
-    animation: cq-unveil var(--exit-ms) ease-in-out both;
-  }
-  .cq[data-exit="duel"] .cq-copy {
-    animation: cq-dissolve 0.38s ease-in both;
-  }
-  .cq[data-exit="duel"]::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse at 50% 35%, #1c112dcd, #100d27fa 72%);
-    animation: cq-gather var(--exit-ms) ease-in-out both;
-  }
   .cq[data-exit="home"] {
     animation: cq-night-out var(--exit-ms) ease-in both;
   }
@@ -739,13 +872,14 @@
     animation-duration: 1.4s;
   }
   .cq[data-line="372"] .cq-previous .cq-picture {
-    --limit: 85cqw;
+    --limit: 72cqw;
     --edge: 5%;
-    --x: 32%;
+    --x: 50%;
   }
 }
 .cq[data-exit][data-paused],
-.cq[data-exit][data-paused]::after,
+.cq[data-exit][data-paused] .cq-challenge,
+.cq[data-exit][data-paused] .cq-challenge *,
 .cq[data-exit][data-paused] :is(.cq-copy, .lt-desk) {
   animation-play-state: paused;
 }
@@ -755,16 +889,6 @@
   }
   to {
     filter: brightness(0.55) saturate(0.7);
-  }
-}
-@keyframes cq-gather {
-  0%,
-  20% {
-    opacity: 0;
-  }
-  56%,
-  100% {
-    opacity: 1;
   }
 }
 @keyframes cq-night-out {
@@ -780,42 +904,6 @@
 .cq-hint button,
 .cq-skip {
   min-height: 56px;
-}
-.cq[data-party="true"] [data-art="companions"] {
-  --limit: 158cqw;
-  --x: 50%;
-}
-@container (aspect-ratio > 1 / 1) {
-  .cq[data-party="true"] [data-art="companions"] > .cq-picture {
-    width: min(100%, 108cqh);
-  }
-  .cq[data-party="true"] [data-art="companions"] > .cq-picture img {
-    object-fit: cover;
-    object-position: 50% 75%;
-  }
-}
-.cq-party {
-  position: absolute;
-  inset: 29% 0 6%;
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-  gap: 1%;
-  margin-inline: auto;
-  width: min(96%, 108cqh);
-  background: radial-gradient(ellipse at 50% 84%, #ffc6684a, transparent 65%);
-}
-.cq-party .cq-friend {
-  --art-scale-cap: 1;
-  width: 43%;
-  height: 92%;
-  filter: drop-shadow(0 5px 4px #2a0c1570);
-}
-.cq-party .cq-friend:only-child {
-  width: 65%;
-}
-.cq-party .cq-friend:nth-child(2):not(:last-child) {
-  translate: 0 -16%;
 }
 .cq-signed {
   position: absolute;
@@ -835,13 +923,36 @@
   rotate: -3deg;
   text-shadow: none;
 }
-.cq-signed p:last-child {
+.cq-signed p {
+  text-wrap: balance;
+}
+.cq-signed .cq-signature {
   margin-top: 1.5em;
   text-align: right;
 }
 .cq-frame:has(.cq-signed) > .cq-picture {
   opacity: 0.18;
 }
-.cq[data-line="252"] .cq-signed {
+.cq:is([data-line="252"], [data-line="254"]) .cq-signed {
   animation: cq-enter 0.8s ease-in both;
+}
+
+/* 実戦では手元だけでなく、周囲のぼかしと地色も広間に重ねて出す。 */
+.cq[data-victory="waiting"] {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cq:is([data-victory="hand"], [data-victory="hall"]) {
+    animation: cq-enter var(--hand-ms) ease-in-out both;
+  }
+  .cq:is([data-victory="hand"], [data-victory="hall"]) .st-log-button {
+    animation: cq-enter 0.4s var(--hand-ms) both;
+  }
+  .cq[data-victory]:is([data-paused], [data-reading="true"]),
+  .cq[data-victory]:is([data-paused], [data-reading="true"]) .st-log-button {
+    animation-play-state: paused;
+  }
+  .cq[data-line="106"][data-kind="line"] .cq-copy {
+    animation-duration: 0.6s;
+  }
 }

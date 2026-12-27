@@ -2,6 +2,13 @@ import type { Cue } from './timeline.ts'
 
 /** 敵の技の描画時刻。再生時には絵と音の両方に enemyScale を掛ける。 */
 export const ENEMY_HIT_MS = 250
+export function maouHitMs(kind: Cue['kind']) {
+  return kind === 'enemyStrong' ? 820 : 550
+}
+
+export function enemyImpact(cue: Pick<Cue, 'enemyHitMs' | 'enemyScale'>) {
+  return (cue.enemyHitMs ?? ENEMY_HIT_MS) * (cue.enemyScale ?? 1)
+}
 
 // 敵の通常攻撃・ためた攻撃の見た目。仲間になったときの attackStyle や、ほかのぬしの全体技とは分ける。
 export type EnemyStyle =
@@ -288,12 +295,16 @@ export function enemyVisual(baseId: string): EnemyVisual {
   return visual ?? fallback
 }
 
-// 全体技で弾を飛ばすのはゴウエンだけ。たてで防いだときは従来の防御演出だけにする。
+// 全体技で弾を飛ばすのはゴウエンと魔王。たてで防いだときは従来の防御演出だけにする。
 export function enemyStrike(
   cue: Pick<Cue, 'kind' | 'effect' | 'targets' | 'targetAmounts' | 'amount'> | null,
   baseId?: string,
 ) {
-  if (baseId === 'gouen' && cue?.kind === 'sweep' && cue.effect === 'memberHit') {
+  if (
+    (baseId === 'gouen' || baseId === 'maou') &&
+    cue?.kind === 'sweep' &&
+    cue.effect === 'memberHit'
+  ) {
     const sweepTargets = cue.targets.filter((_, i) => (cue.targetAmounts[i] ?? 0) > 0)
     const target = sweepTargets[0]
     return target ? { target, strong: true, sweepTargets } : null

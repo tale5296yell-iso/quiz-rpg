@@ -1,4 +1,3 @@
-import castleStrike from './assets/castle/k3.webp'
 import { images } from './castleImages.ts'
 import { castlePictures, chapterPictures } from './pictureGroups.ts'
 import { STORY_ART } from './sceneArt.ts'
@@ -11,7 +10,7 @@ const byArea: Record<string, string[]> = {
       keys.flatMap((key) => STORY_ART[key].url ?? []),
     ]),
   ),
-  castle: castlePictures.flatMap((key) => (key === 'k3' ? castleStrike : (images[key] ?? []))),
+  castle: castlePictures.flatMap((key) => images[key] ?? []),
 }
 
 export const storyPictures: Readonly<Record<string, readonly string[]>> = byArea

@@ -279,6 +279,20 @@ function battleSceneOf(save: Save, areaId: string): StoryScene | null {
   return null
 }
 
+/** 初勝利の答え合わせ。城だけは、続く会話で立ち絵から手元の一枚絵に移る。 */
+export function firstCastleWin(save: Save | null): boolean {
+  if (save === null) return false
+  const run = save.run
+  const battle = run?.battle
+  return (
+    run?.areaId === 'castle' &&
+    battle?.isBoss === true &&
+    battle.phase === 'result' &&
+    battle.enemyHp === 0 &&
+    !save.progress.clearedAreaIds.includes('castle')
+  )
+}
+
 /**
  * 受け取った手紙（章の順）。渡される前の手紙は並べない。13章は初戦前の手紙を閉じた時、他は章の終わりに letterTip が付く。
  * 章の終わりを省くエリアの手紙は、はじめから並べる

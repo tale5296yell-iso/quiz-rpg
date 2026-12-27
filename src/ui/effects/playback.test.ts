@@ -215,3 +215,16 @@ describe('canInterrupt（スキル・呪文の知らせの途中で、ジャン�
     expect(canInterrupt([cue('skill')], 1)).toBe(false)
   })
 })
+
+it.each([1.2, 0.6])(
+  '魔王の技は着弾まで飛ばさず、音とHPの更新後に進める（倍率 %s）',
+  (enemyScale) => {
+    const strike = { ...cue('enemyAttack'), enemyHitMs: 550, enemyScale }
+    const state = { ...startPlayback('maou', 0), cueStartedAt: 1000 }
+    const impact = 550 * enemyScale
+    expect(canSkip(state, [strike], 1000 + impact - 1)).toBe(false)
+    expect(canSkip(state, [strike], 1000 + impact + 150)).toBe(true)
+    expect(turnDurationMs([strike], { reduced: false, skip: false })).toBe(2 * impact)
+    expect(turnDurationMs([strike], { reduced: true, skip: false })).toBeGreaterThan(impact)
+  },
+)

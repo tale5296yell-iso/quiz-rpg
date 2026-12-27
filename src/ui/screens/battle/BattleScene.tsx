@@ -237,7 +237,7 @@ export function BattleScene({
       >
         {isBoss && view.monster.baseId === 'maou' && enemyHp > 0 && <MaouAura />}
         <MonsterArt
-          key={look.key}
+          key={view.monster.baseId === 'maou' && look.pose === 'lunge' ? 'idle' : look.key}
           placement="battle"
           glimmer={view.rare && !beatenNow}
           art={view.monster.art}

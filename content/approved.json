@@ -31882,5 +31882,1391 @@
     "id": "tabemono-0492",
     "tsv": "tabemono-20261226.tsv",
     "note": "チャットで確認。新作800問をすべて採用"
+  },
+  "draft-audit-kotoba-0063": {
+    "status": "OK",
+    "id": "kotoba-0488",
+    "tsv": "kotoba-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-kotoba-0066": {
+    "status": "OK",
+    "id": "kotoba-0489",
+    "tsv": "kotoba-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-kotoba-0112": {
+    "status": "OK",
+    "id": "kotoba-0490",
+    "tsv": "kotoba-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-kotoba-0114": {
+    "status": "OK",
+    "id": "kotoba-0491",
+    "tsv": "kotoba-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-kotoba-0119": {
+    "status": "OK",
+    "id": "kotoba-0492",
+    "tsv": "kotoba-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-kotoba-0128": {
+    "status": "OK",
+    "id": "kotoba-0493",
+    "tsv": "kotoba-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-kotoba-0129": {
+    "status": "OK",
+    "id": "kotoba-0494",
+    "tsv": "kotoba-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-kotoba-0249": {
+    "status": "OK",
+    "id": "kotoba-0495",
+    "tsv": "kotoba-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-kotoba-0256": {
+    "status": "OK",
+    "id": "kotoba-0496",
+    "tsv": "kotoba-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-kotoba-0258": {
+    "status": "OK",
+    "id": "kotoba-0497",
+    "tsv": "kotoba-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-kotoba-0263": {
+    "status": "OK",
+    "id": "kotoba-0498",
+    "tsv": "kotoba-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-kotoba-0449": {
+    "status": "OK",
+    "id": "kotoba-0499",
+    "tsv": "kotoba-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-kotoba-0034": {
+    "status": "OK",
+    "id": "kotoba-0500",
+    "tsv": "kotoba-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-kotoba-0072": {
+    "status": "OK",
+    "id": "kotoba-0501",
+    "tsv": "kotoba-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-kotoba-0075": {
+    "status": "OK",
+    "id": "kotoba-0502",
+    "tsv": "kotoba-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-kotoba-0077": {
+    "status": "OK",
+    "id": "kotoba-0503",
+    "tsv": "kotoba-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-kotoba-0141": {
+    "status": "OK",
+    "id": "kotoba-0504",
+    "tsv": "kotoba-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-kotoba-0144": {
+    "status": "OK",
+    "id": "kotoba-0505",
+    "tsv": "kotoba-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-kotoba-0157": {
+    "status": "OK",
+    "id": "kotoba-0506",
+    "tsv": "kotoba-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-kotoba-0203": {
+    "status": "OK",
+    "id": "kotoba-0507",
+    "tsv": "kotoba-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-kotoba-0276": {
+    "status": "OK",
+    "id": "kotoba-0508",
+    "tsv": "kotoba-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-kotoba-0329": {
+    "status": "OK",
+    "id": "kotoba-0509",
+    "tsv": "kotoba-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-kotoba-0040": {
+    "status": "OK",
+    "id": "kotoba-0510",
+    "tsv": "kotoba-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-kotoba-0081": {
+    "status": "OK",
+    "id": "kotoba-0511",
+    "tsv": "kotoba-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-kotoba-0158": {
+    "status": "OK",
+    "id": "kotoba-0512",
+    "tsv": "kotoba-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-kotoba-0292": {
+    "status": "OK",
+    "id": "kotoba-0513",
+    "tsv": "kotoba-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-kotoba-0304": {
+    "status": "OK",
+    "id": "kotoba-0514",
+    "tsv": "kotoba-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-kotoba-0343": {
+    "status": "OK",
+    "id": "kotoba-0515",
+    "tsv": "kotoba-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-kotoba-0025": {
+    "status": "OK",
+    "id": "kotoba-0516",
+    "tsv": "kotoba-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-kotoba-0088": {
+    "status": "OK",
+    "id": "kotoba-0517",
+    "tsv": "kotoba-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-kotoba-0164": {
+    "status": "OK",
+    "id": "kotoba-0518",
+    "tsv": "kotoba-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-kotoba-0167": {
+    "status": "OK",
+    "id": "kotoba-0519",
+    "tsv": "kotoba-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-kotoba-0171": {
+    "status": "OK",
+    "id": "kotoba-0520",
+    "tsv": "kotoba-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-kotoba-0243": {
+    "status": "OK",
+    "id": "kotoba-0521",
+    "tsv": "kotoba-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-geijutsu-0103": {
+    "status": "OK",
+    "id": "geijutsu-0488",
+    "tsv": "geijutsu-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-geijutsu-0180": {
+    "status": "OK",
+    "id": "geijutsu-0489",
+    "tsv": "geijutsu-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-geijutsu-0030": {
+    "status": "OK",
+    "id": "geijutsu-0490",
+    "tsv": "geijutsu-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-geijutsu-0119": {
+    "status": "OK",
+    "id": "geijutsu-0491",
+    "tsv": "geijutsu-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-geijutsu-0201": {
+    "status": "OK",
+    "id": "geijutsu-0492",
+    "tsv": "geijutsu-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-geijutsu-0251": {
+    "status": "OK",
+    "id": "geijutsu-0493",
+    "tsv": "geijutsu-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-geijutsu-0261": {
+    "status": "OK",
+    "id": "geijutsu-0494",
+    "tsv": "geijutsu-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-geijutsu-0266": {
+    "status": "OK",
+    "id": "geijutsu-0495",
+    "tsv": "geijutsu-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-geijutsu-0459": {
+    "status": "OK",
+    "id": "geijutsu-0496",
+    "tsv": "geijutsu-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-geijutsu-0461": {
+    "status": "OK",
+    "id": "geijutsu-0497",
+    "tsv": "geijutsu-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-geijutsu-0033": {
+    "status": "OK",
+    "id": "geijutsu-0498",
+    "tsv": "geijutsu-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-geijutsu-0035": {
+    "status": "OK",
+    "id": "geijutsu-0499",
+    "tsv": "geijutsu-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-geijutsu-0071": {
+    "status": "OK",
+    "id": "geijutsu-0500",
+    "tsv": "geijutsu-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-geijutsu-0136": {
+    "status": "OK",
+    "id": "geijutsu-0501",
+    "tsv": "geijutsu-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-geijutsu-0139": {
+    "status": "OK",
+    "id": "geijutsu-0502",
+    "tsv": "geijutsu-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-geijutsu-0214": {
+    "status": "OK",
+    "id": "geijutsu-0503",
+    "tsv": "geijutsu-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-geijutsu-0277": {
+    "status": "OK",
+    "id": "geijutsu-0504",
+    "tsv": "geijutsu-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-geijutsu-0287": {
+    "status": "OK",
+    "id": "geijutsu-0505",
+    "tsv": "geijutsu-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-geijutsu-0470": {
+    "status": "OK",
+    "id": "geijutsu-0506",
+    "tsv": "geijutsu-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-geijutsu-0472": {
+    "status": "OK",
+    "id": "geijutsu-0507",
+    "tsv": "geijutsu-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-geijutsu-0084": {
+    "status": "OK",
+    "id": "geijutsu-0508",
+    "tsv": "geijutsu-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-geijutsu-0086": {
+    "status": "OK",
+    "id": "geijutsu-0509",
+    "tsv": "geijutsu-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-geijutsu-0145": {
+    "status": "OK",
+    "id": "geijutsu-0510",
+    "tsv": "geijutsu-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-geijutsu-0149": {
+    "status": "OK",
+    "id": "geijutsu-0511",
+    "tsv": "geijutsu-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-geijutsu-0295": {
+    "status": "OK",
+    "id": "geijutsu-0512",
+    "tsv": "geijutsu-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-geijutsu-0305": {
+    "status": "OK",
+    "id": "geijutsu-0513",
+    "tsv": "geijutsu-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-geijutsu-0042": {
+    "status": "OK",
+    "id": "geijutsu-0514",
+    "tsv": "geijutsu-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-geijutsu-0091": {
+    "status": "OK",
+    "id": "geijutsu-0515",
+    "tsv": "geijutsu-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-geijutsu-0095": {
+    "status": "OK",
+    "id": "geijutsu-0516",
+    "tsv": "geijutsu-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-geijutsu-0160": {
+    "status": "OK",
+    "id": "geijutsu-0517",
+    "tsv": "geijutsu-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-geijutsu-0166": {
+    "status": "OK",
+    "id": "geijutsu-0518",
+    "tsv": "geijutsu-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-geijutsu-0168": {
+    "status": "OK",
+    "id": "geijutsu-0519",
+    "tsv": "geijutsu-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-geijutsu-0171": {
+    "status": "OK",
+    "id": "geijutsu-0520",
+    "tsv": "geijutsu-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-ikimono-0436": {
+    "status": "OK",
+    "id": "ikimono-0490",
+    "tsv": "ikimono-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-ikimono-0066": {
+    "status": "OK",
+    "id": "ikimono-0491",
+    "tsv": "ikimono-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-ikimono-0251": {
+    "status": "OK",
+    "id": "ikimono-0492",
+    "tsv": "ikimono-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-ikimono-0265": {
+    "status": "OK",
+    "id": "ikimono-0493",
+    "tsv": "ikimono-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-ikimono-0267": {
+    "status": "OK",
+    "id": "ikimono-0494",
+    "tsv": "ikimono-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-ikimono-0269": {
+    "status": "OK",
+    "id": "ikimono-0495",
+    "tsv": "ikimono-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-ikimono-0020": {
+    "status": "OK",
+    "id": "ikimono-0496",
+    "tsv": "ikimono-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-ikimono-0069": {
+    "status": "OK",
+    "id": "ikimono-0497",
+    "tsv": "ikimono-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-ikimono-0134": {
+    "status": "OK",
+    "id": "ikimono-0498",
+    "tsv": "ikimono-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-ikimono-0137": {
+    "status": "OK",
+    "id": "ikimono-0499",
+    "tsv": "ikimono-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-ikimono-0139": {
+    "status": "OK",
+    "id": "ikimono-0500",
+    "tsv": "ikimono-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-ikimono-0277": {
+    "status": "OK",
+    "id": "ikimono-0501",
+    "tsv": "ikimono-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-ikimono-0080": {
+    "status": "OK",
+    "id": "ikimono-0502",
+    "tsv": "ikimono-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-ikimono-0151": {
+    "status": "OK",
+    "id": "ikimono-0503",
+    "tsv": "ikimono-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-ikimono-0226": {
+    "status": "OK",
+    "id": "ikimono-0504",
+    "tsv": "ikimono-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-ikimono-0246": {
+    "status": "OK",
+    "id": "ikimono-0505",
+    "tsv": "ikimono-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-ikimono-0407": {
+    "status": "OK",
+    "id": "ikimono-0506",
+    "tsv": "ikimono-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-rika-0053": {
+    "status": "OK",
+    "id": "rika-0488",
+    "tsv": "rika-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-rika-0173": {
+    "status": "OK",
+    "id": "rika-0489",
+    "tsv": "rika-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-rika-0031": {
+    "status": "OK",
+    "id": "rika-0490",
+    "tsv": "rika-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-rika-0120": {
+    "status": "OK",
+    "id": "rika-0491",
+    "tsv": "rika-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-rika-0248": {
+    "status": "OK",
+    "id": "rika-0492",
+    "tsv": "rika-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-rika-0255": {
+    "status": "OK",
+    "id": "rika-0493",
+    "tsv": "rika-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-rika-0262": {
+    "status": "OK",
+    "id": "rika-0494",
+    "tsv": "rika-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-rika-0269": {
+    "status": "OK",
+    "id": "rika-0495",
+    "tsv": "rika-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-rika-0282": {
+    "status": "OK",
+    "id": "rika-0496",
+    "tsv": "rika-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-rika-0080": {
+    "status": "OK",
+    "id": "rika-0497",
+    "tsv": "rika-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-rika-0143": {
+    "status": "OK",
+    "id": "rika-0498",
+    "tsv": "rika-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-rika-0292": {
+    "status": "OK",
+    "id": "rika-0499",
+    "tsv": "rika-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-rika-0295": {
+    "status": "OK",
+    "id": "rika-0500",
+    "tsv": "rika-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-rika-0298": {
+    "status": "OK",
+    "id": "rika-0501",
+    "tsv": "rika-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-rika-0046": {
+    "status": "OK",
+    "id": "rika-0502",
+    "tsv": "rika-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-rika-0091": {
+    "status": "OK",
+    "id": "rika-0503",
+    "tsv": "rika-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-rika-0094": {
+    "status": "OK",
+    "id": "rika-0504",
+    "tsv": "rika-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-chiri-0002": {
+    "status": "OK",
+    "id": "chiri-0489",
+    "tsv": "chiri-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-chiri-0004": {
+    "status": "OK",
+    "id": "chiri-0490",
+    "tsv": "chiri-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-chiri-0052": {
+    "status": "OK",
+    "id": "chiri-0491",
+    "tsv": "chiri-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-chiri-0103": {
+    "status": "OK",
+    "id": "chiri-0492",
+    "tsv": "chiri-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-chiri-0104": {
+    "status": "OK",
+    "id": "chiri-0493",
+    "tsv": "chiri-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-chiri-0414": {
+    "status": "OK",
+    "id": "chiri-0494",
+    "tsv": "chiri-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-chiri-0115": {
+    "status": "OK",
+    "id": "chiri-0495",
+    "tsv": "chiri-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-chiri-0189": {
+    "status": "OK",
+    "id": "chiri-0496",
+    "tsv": "chiri-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-chiri-0195": {
+    "status": "OK",
+    "id": "chiri-0497",
+    "tsv": "chiri-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-chiri-0267": {
+    "status": "OK",
+    "id": "chiri-0498",
+    "tsv": "chiri-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-chiri-0327": {
+    "status": "OK",
+    "id": "chiri-0499",
+    "tsv": "chiri-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-chiri-0131": {
+    "status": "OK",
+    "id": "chiri-0500",
+    "tsv": "chiri-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-chiri-0209": {
+    "status": "OK",
+    "id": "chiri-0501",
+    "tsv": "chiri-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-chiri-0276": {
+    "status": "OK",
+    "id": "chiri-0502",
+    "tsv": "chiri-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-chiri-0148": {
+    "status": "OK",
+    "id": "chiri-0503",
+    "tsv": "chiri-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-chiri-0293": {
+    "status": "OK",
+    "id": "chiri-0504",
+    "tsv": "chiri-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-chiri-0044": {
+    "status": "OK",
+    "id": "chiri-0505",
+    "tsv": "chiri-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-chiri-0088": {
+    "status": "OK",
+    "id": "chiri-0506",
+    "tsv": "chiri-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-chiri-0091": {
+    "status": "OK",
+    "id": "chiri-0507",
+    "tsv": "chiri-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-chiri-0092": {
+    "status": "OK",
+    "id": "chiri-0508",
+    "tsv": "chiri-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-chiri-0237": {
+    "status": "OK",
+    "id": "chiri-0509",
+    "tsv": "chiri-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-rekishi-0053": {
+    "status": "OK",
+    "id": "rekishi-0491",
+    "tsv": "rekishi-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-rekishi-0101": {
+    "status": "OK",
+    "id": "rekishi-0492",
+    "tsv": "rekishi-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-rekishi-0417": {
+    "status": "OK",
+    "id": "rekishi-0493",
+    "tsv": "rekishi-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-rekishi-0009": {
+    "status": "OK",
+    "id": "rekishi-0494",
+    "tsv": "rekishi-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-rekishi-0029": {
+    "status": "OK",
+    "id": "rekishi-0495",
+    "tsv": "rekishi-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-rekishi-0032": {
+    "status": "OK",
+    "id": "rekishi-0496",
+    "tsv": "rekishi-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-rekishi-0033": {
+    "status": "OK",
+    "id": "rekishi-0497",
+    "tsv": "rekishi-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-rekishi-0112": {
+    "status": "OK",
+    "id": "rekishi-0498",
+    "tsv": "rekishi-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-rekishi-0123": {
+    "status": "OK",
+    "id": "rekishi-0499",
+    "tsv": "rekishi-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-rekishi-0186": {
+    "status": "OK",
+    "id": "rekishi-0500",
+    "tsv": "rekishi-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-rekishi-0197": {
+    "status": "OK",
+    "id": "rekishi-0501",
+    "tsv": "rekishi-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-rekishi-0263": {
+    "status": "OK",
+    "id": "rekishi-0502",
+    "tsv": "rekishi-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-rekishi-0264": {
+    "status": "OK",
+    "id": "rekishi-0503",
+    "tsv": "rekishi-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-rekishi-0266": {
+    "status": "OK",
+    "id": "rekishi-0504",
+    "tsv": "rekishi-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-rekishi-0374": {
+    "status": "OK",
+    "id": "rekishi-0505",
+    "tsv": "rekishi-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-rekishi-0380": {
+    "status": "OK",
+    "id": "rekishi-0506",
+    "tsv": "rekishi-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-rekishi-0466": {
+    "status": "OK",
+    "id": "rekishi-0507",
+    "tsv": "rekishi-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-rekishi-0035": {
+    "status": "OK",
+    "id": "rekishi-0508",
+    "tsv": "rekishi-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-rekishi-0135": {
+    "status": "OK",
+    "id": "rekishi-0509",
+    "tsv": "rekishi-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-rekishi-0136": {
+    "status": "OK",
+    "id": "rekishi-0510",
+    "tsv": "rekishi-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-rekishi-0202": {
+    "status": "OK",
+    "id": "rekishi-0511",
+    "tsv": "rekishi-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-rekishi-0205": {
+    "status": "OK",
+    "id": "rekishi-0512",
+    "tsv": "rekishi-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-rekishi-0282": {
+    "status": "OK",
+    "id": "rekishi-0513",
+    "tsv": "rekishi-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-rekishi-0150": {
+    "status": "OK",
+    "id": "rekishi-0514",
+    "tsv": "rekishi-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-rekishi-0218": {
+    "status": "OK",
+    "id": "rekishi-0515",
+    "tsv": "rekishi-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-rekishi-0231": {
+    "status": "OK",
+    "id": "rekishi-0516",
+    "tsv": "rekishi-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-rekishi-0298": {
+    "status": "OK",
+    "id": "rekishi-0517",
+    "tsv": "rekishi-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-rekishi-0046": {
+    "status": "OK",
+    "id": "rekishi-0518",
+    "tsv": "rekishi-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-rekishi-0165": {
+    "status": "OK",
+    "id": "rekishi-0519",
+    "tsv": "rekishi-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-rekishi-0166": {
+    "status": "OK",
+    "id": "rekishi-0520",
+    "tsv": "rekishi-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-tabemono-0005": {
+    "status": "OK",
+    "id": "tabemono-0493",
+    "tsv": "tabemono-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-tabemono-0049": {
+    "status": "OK",
+    "id": "tabemono-0494",
+    "tsv": "tabemono-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-tabemono-0109": {
+    "status": "OK",
+    "id": "tabemono-0495",
+    "tsv": "tabemono-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-tabemono-0110": {
+    "status": "OK",
+    "id": "tabemono-0496",
+    "tsv": "tabemono-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-tabemono-0029": {
+    "status": "OK",
+    "id": "tabemono-0497",
+    "tsv": "tabemono-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-tabemono-0130": {
+    "status": "OK",
+    "id": "tabemono-0498",
+    "tsv": "tabemono-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-tabemono-0262": {
+    "status": "OK",
+    "id": "tabemono-0499",
+    "tsv": "tabemono-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-tabemono-0268": {
+    "status": "OK",
+    "id": "tabemono-0500",
+    "tsv": "tabemono-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-tabemono-0036": {
+    "status": "OK",
+    "id": "tabemono-0501",
+    "tsv": "tabemono-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-tabemono-0273": {
+    "status": "OK",
+    "id": "tabemono-0502",
+    "tsv": "tabemono-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-tabemono-0086": {
+    "status": "OK",
+    "id": "tabemono-0503",
+    "tsv": "tabemono-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-tabemono-0145": {
+    "status": "OK",
+    "id": "tabemono-0504",
+    "tsv": "tabemono-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-tabemono-0218": {
+    "status": "OK",
+    "id": "tabemono-0505",
+    "tsv": "tabemono-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-tabemono-0161": {
+    "status": "OK",
+    "id": "tabemono-0506",
+    "tsv": "tabemono-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-tabemono-0164": {
+    "status": "OK",
+    "id": "tabemono-0507",
+    "tsv": "tabemono-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-tabemono-0165": {
+    "status": "OK",
+    "id": "tabemono-0508",
+    "tsv": "tabemono-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-tabemono-0232": {
+    "status": "OK",
+    "id": "tabemono-0509",
+    "tsv": "tabemono-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-tabemono-0246": {
+    "status": "OK",
+    "id": "tabemono-0510",
+    "tsv": "tabemono-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-sports-0013": {
+    "status": "OK",
+    "id": "sports-0492",
+    "tsv": "sports-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-sports-0124": {
+    "status": "OK",
+    "id": "sports-0493",
+    "tsv": "sports-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-sports-0125": {
+    "status": "OK",
+    "id": "sports-0494",
+    "tsv": "sports-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-sports-0128": {
+    "status": "OK",
+    "id": "sports-0495",
+    "tsv": "sports-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-sports-0193": {
+    "status": "OK",
+    "id": "sports-0496",
+    "tsv": "sports-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-sports-0194": {
+    "status": "OK",
+    "id": "sports-0497",
+    "tsv": "sports-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-sports-0252": {
+    "status": "OK",
+    "id": "sports-0498",
+    "tsv": "sports-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-sports-0032": {
+    "status": "OK",
+    "id": "sports-0499",
+    "tsv": "sports-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-sports-0071": {
+    "status": "OK",
+    "id": "sports-0500",
+    "tsv": "sports-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-sports-0093": {
+    "status": "OK",
+    "id": "sports-0501",
+    "tsv": "sports-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-sports-0131": {
+    "status": "OK",
+    "id": "sports-0502",
+    "tsv": "sports-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-sports-0280": {
+    "status": "OK",
+    "id": "sports-0503",
+    "tsv": "sports-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-sports-0283": {
+    "status": "OK",
+    "id": "sports-0504",
+    "tsv": "sports-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-sports-0079": {
+    "status": "OK",
+    "id": "sports-0505",
+    "tsv": "sports-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-sports-0144": {
+    "status": "OK",
+    "id": "sports-0506",
+    "tsv": "sports-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-sports-0293": {
+    "status": "OK",
+    "id": "sports-0507",
+    "tsv": "sports-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-sports-0300": {
+    "status": "OK",
+    "id": "sports-0508",
+    "tsv": "sports-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-sports-0040": {
+    "status": "OK",
+    "id": "sports-0509",
+    "tsv": "sports-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-sports-0042": {
+    "status": "OK",
+    "id": "sports-0510",
+    "tsv": "sports-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-sports-0157": {
+    "status": "OK",
+    "id": "sports-0511",
+    "tsv": "sports-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-sports-0163": {
+    "status": "OK",
+    "id": "sports-0512",
+    "tsv": "sports-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-sports-0234": {
+    "status": "OK",
+    "id": "sports-0513",
+    "tsv": "sports-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-sports-0243": {
+    "status": "OK",
+    "id": "sports-0514",
+    "tsv": "sports-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-norimono-0050": {
+    "status": "OK",
+    "id": "norimono-0487",
+    "tsv": "norimono-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-norimono-0174": {
+    "status": "OK",
+    "id": "norimono-0488",
+    "tsv": "norimono-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-norimono-0182": {
+    "status": "OK",
+    "id": "norimono-0489",
+    "tsv": "norimono-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-norimono-0117": {
+    "status": "OK",
+    "id": "norimono-0490",
+    "tsv": "norimono-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-norimono-0119": {
+    "status": "OK",
+    "id": "norimono-0491",
+    "tsv": "norimono-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-norimono-0253": {
+    "status": "OK",
+    "id": "norimono-0492",
+    "tsv": "norimono-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-norimono-0373": {
+    "status": "OK",
+    "id": "norimono-0493",
+    "tsv": "norimono-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-norimono-0035": {
+    "status": "OK",
+    "id": "norimono-0494",
+    "tsv": "norimono-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-norimono-0074": {
+    "status": "OK",
+    "id": "norimono-0495",
+    "tsv": "norimono-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-norimono-0139": {
+    "status": "OK",
+    "id": "norimono-0496",
+    "tsv": "norimono-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-norimono-0207": {
+    "status": "OK",
+    "id": "norimono-0497",
+    "tsv": "norimono-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-norimono-0275": {
+    "status": "OK",
+    "id": "norimono-0498",
+    "tsv": "norimono-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-norimono-0276": {
+    "status": "OK",
+    "id": "norimono-0499",
+    "tsv": "norimono-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-norimono-0080": {
+    "status": "OK",
+    "id": "norimono-0500",
+    "tsv": "norimono-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-norimono-0147": {
+    "status": "OK",
+    "id": "norimono-0501",
+    "tsv": "norimono-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-norimono-0289": {
+    "status": "OK",
+    "id": "norimono-0502",
+    "tsv": "norimono-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-norimono-0092": {
+    "status": "OK",
+    "id": "norimono-0503",
+    "tsv": "norimono-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-norimono-0167": {
+    "status": "OK",
+    "id": "norimono-0504",
+    "tsv": "norimono-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-norimono-0233": {
+    "status": "OK",
+    "id": "norimono-0505",
+    "tsv": "norimono-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-norimono-0482": {
+    "status": "OK",
+    "id": "norimono-0506",
+    "tsv": "norimono-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-norimono-0486": {
+    "status": "OK",
+    "id": "norimono-0507",
+    "tsv": "norimono-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-eigo-0378": {
+    "status": "OK",
+    "id": "eigo-0500",
+    "tsv": "eigo-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-eigo-0219": {
+    "status": "OK",
+    "id": "eigo-0501",
+    "tsv": "eigo-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-eigo-0294": {
+    "status": "OK",
+    "id": "eigo-0502",
+    "tsv": "eigo-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-eigo-0031": {
+    "status": "OK",
+    "id": "eigo-0503",
+    "tsv": "eigo-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-eigo-0034": {
+    "status": "OK",
+    "id": "eigo-0504",
+    "tsv": "eigo-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-eigo-0092": {
+    "status": "OK",
+    "id": "eigo-0505",
+    "tsv": "eigo-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-eigo-0148": {
+    "status": "OK",
+    "id": "eigo-0506",
+    "tsv": "eigo-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-eigo-0162": {
+    "status": "OK",
+    "id": "eigo-0507",
+    "tsv": "eigo-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-eigo-0227": {
+    "status": "OK",
+    "id": "eigo-0508",
+    "tsv": "eigo-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-eigo-0308": {
+    "status": "OK",
+    "id": "eigo-0509",
+    "tsv": "eigo-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-eigo-0311": {
+    "status": "OK",
+    "id": "eigo-0510",
+    "tsv": "eigo-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-eigo-0315": {
+    "status": "OK",
+    "id": "eigo-0511",
+    "tsv": "eigo-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-eigo-0047": {
+    "status": "OK",
+    "id": "eigo-0512",
+    "tsv": "eigo-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-eigo-0177": {
+    "status": "OK",
+    "id": "eigo-0513",
+    "tsv": "eigo-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-eigo-0241": {
+    "status": "OK",
+    "id": "eigo-0514",
+    "tsv": "eigo-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-eigo-0242": {
+    "status": "OK",
+    "id": "eigo-0515",
+    "tsv": "eigo-20261227.tsv",
+    "note": "チャットで確認（231問版）"
+  },
+  "draft-audit-eigo-0247": {
+    "status": "OK",
+    "id": "eigo-0516",
+    "tsv": "eigo-20261227.tsv",
+    "note": "チャットで確認（231問版）"
   }
 }

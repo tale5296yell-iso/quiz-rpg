@@ -196,3 +196,32 @@
     animation: none;
   }
 }
+
+/* 魔王の初勝利。広間の星の光が残り、目線が全身から手元へ寄っていく。 */
+@media (prefers-reduced-motion: no-preference) {
+  .bw[data-castle="true"] .bw-flash {
+    background: radial-gradient(ellipse at 50% 35%, #fffde7, #ffe8bf 55%, #ecd9ca);
+    animation-duration: 0.95s;
+  }
+  .bw-out[data-castle="true"] :is(.bw-room, .bw-mon) {
+    transform: scale(1.11);
+    transform-origin: 60% 45%;
+    transition: transform 2s cubic-bezier(0.4, 0, 0.28, 1);
+  }
+  .bw-out[data-castle="true"] .bw-light {
+    transition-duration: 0.8s;
+  }
+  .bw-out[data-castle="true"] .bw-flash {
+    background: radial-gradient(ellipse at 62% 38%, #ffe2a080, #f5ca861a 54%, transparent 80%);
+    animation: bw-afterglow 1.92s ease-in-out both;
+  }
+  @keyframes bw-afterglow {
+    from,
+    to {
+      opacity: 0;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+}

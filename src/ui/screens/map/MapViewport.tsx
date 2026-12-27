@@ -101,7 +101,7 @@ export function MapViewport(props: MapViewportProps) {
   const [hereVisible, setHereVisible] = useState(true)
   const [showHint, setShowHint] = useState(() => !mapMemory.hintShown)
 
-  const width = view === null ? 0 : mapDisplayWidth(view.width)
+  const width = view === null ? 0 : mapDisplayWidth(view)
   const height = width * heightRatio
 
   const offsetRef = useRef<Vec>({ x: 0, y: 0 })

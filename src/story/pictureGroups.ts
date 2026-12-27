@@ -33,7 +33,6 @@ export const castlePictures = [
   'k12',
   'hat',
   'map',
-  'lidStar',
   'box',
   'seal',
   'drawing',

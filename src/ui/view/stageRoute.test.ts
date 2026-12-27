@@ -26,14 +26,15 @@ it.each(areas)('$id の各面のタップ枠を離し、幅320pxでも王冠と�
   if (!route) throw new Error(area.id)
   const width = 320
   const height = width * route.aspect
-  let prev = height
+  // ふりがな付きの「続き」の札と、上の面の王冠にも余白を確保する。
+  let prev = null
   expect(route.points).toHaveLength(area.stages.length)
   for (const point of route.points) {
     const x = (point.x * width) / 100
     const y = (point.y * height) / 100
     expect(Math.min(x, width - x)).toBeGreaterThanOrEqual(30)
     expect(Math.min(y, height - y)).toBeGreaterThanOrEqual(40)
-    expect(prev - y).toBeGreaterThanOrEqual(60)
+    if (prev !== null) expect(prev - y).toBeGreaterThanOrEqual(86)
     prev = y
   }
 })

@@ -71,6 +71,11 @@
   margin: 0 auto max(6cqh, 36px);
   animation: cq-enter 0.33s ease-out;
 }
+.cq[data-line="6"] .cq-copy {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
 .cq-copy strong {
   display: block;
   color: #f4ce8a;
@@ -246,6 +251,21 @@
   to {
     opacity: 1;
     visibility: visible;
+  }
+}
+/* 森の出口から望む塔。星を操作ボタンより下に残し、手前の道を少しだけ切る。 */
+@container (aspect-ratio <= 3 / 4) {
+  .cq-frame[data-art="b1"] .cq-picture {
+    position: absolute;
+    inset: 0;
+    display: block;
+  }
+  .cq-frame[data-art="b1"] .cq-picture img {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    object-fit: cover;
+    object-position: 50% 23%;
   }
 }
 @container (max-height: 680px) {

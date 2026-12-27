@@ -15,7 +15,7 @@ export type PanBounds = {
 
 /** 地図の幅＝画面の幅のこの倍（左右に少し動かせる。1.3 だと両端の入り口が窓のふちに付く。M14 の D4） */
 export const MAP_WIDTH_RATIO = 1
-/** 地図の幅の上限（px。PC・タブレットでは画面より狭くなり、横は動かさない） */
+/** 横長の窓での地図の幅の上限（px） */
 export const MAP_MAX_WIDTH = 760
 /** これ以上動いたらドラッグ（px）。未満で離したらタップ。子どもの指のぶれは実機で見る（計画レビューの参考） */
 export const TAP_SLOP = 10
@@ -36,8 +36,9 @@ export const WHEEL_LINE_PX = 40
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v))
 
 /** 地図を表示する幅（px） */
-export function mapDisplayWidth(viewWidth: number): number {
-  return Math.round(Math.min(viewWidth * MAP_WIDTH_RATIO, MAP_MAX_WIDTH))
+export function mapDisplayWidth(view: Size): number {
+  const width = view.width * MAP_WIDTH_RATIO
+  return Math.round(view.width <= view.height ? width : Math.min(width, MAP_MAX_WIDTH))
 }
 
 /**

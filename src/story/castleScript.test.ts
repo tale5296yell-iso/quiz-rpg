@@ -237,12 +237,14 @@ it('結末の復旧時に別の面の解答を中断していても、読了し�
   expect(resumed.route).toBe('play')
   expect(currentSave(resumed)?.run?.battle?.phase).toBe('question')
 })
-it('魔王の視線、いその呼び声、手のひらの順で見せ、再戦や三問の操作は待たせない', () => {
+it('魔王の視線、いそのつぶやき、手のひらの順で見せ、再戦や三問の操作は待たせない', () => {
   const duel = castlePages({ kind: 'boss', areaId, first: true })
   const first = duel.filter((p) => p.id === 79)
   expect(first.map((p) => p.art)).toEqual(['b9', 'k0'])
   expect(first[1]?.delay).toBeGreaterThan(1700)
-  const reach = duel.filter((p) => p.id === 87 || p.id === 88)
+  const reach = duel.filter((p) => p.id >= 86 && p.id <= 88)
+  expect(toPlainText(reach[0]?.text ?? '')).toBe('待っていた……')
+  expect(reach[1]?.delay).toBeGreaterThan(1000)
   expect(reach.map((p) => [p.art, toPlainText(p.who)])).toEqual([
     ['k0', 'いそ'],
     ['k0', '-'],

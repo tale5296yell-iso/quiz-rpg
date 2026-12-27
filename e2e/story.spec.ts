@@ -714,9 +714,9 @@ test('海の底の神殿でエイモンの一回転が終わっても登場し�
   await expect(page.locator('.st-entrance')).toHaveCSS('opacity', '1')
 })
 
-test('魔王との初対面ではいその声のあとに手が開き、間を詰めても文は飛ばない', async ({ page }) => {
+test('初対面でいそのつぶやきのあとに手が開き、間を詰めても文は飛ばない', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
-  await page.goto('/?story&castle=87')
+  await page.goto('/?story&castle=86')
   await page.addStyleTag({
     content: '.cq[data-hold="true"] .cq-copy { animation-play-state: paused !important }',
   })
@@ -732,7 +732,7 @@ test('魔王との初対面ではいその声のあとに手が開き、間を�
   }
   await tap()
   await expect(text).toBeVisible()
-  await expect(text).toContainText('着')
+  await expect(text).toContainText('っていた……')
   await tap()
   await expect(frame).toHaveAttribute('data-art', 'k0')
   await tap()

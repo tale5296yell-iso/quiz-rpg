@@ -740,8 +740,15 @@ test('魔王との初対面ではいその声のあとに手が開き、間を�
   await tap()
   await expect(frame).toHaveAttribute('data-art', 'k1')
   await expect(text).toBeHidden()
-  await tap()
-  await expect(text).toContainText('ひらいた')
+  // 間を詰めた指がもう一度当たっても、表示したばかりの文を送らない。
+  await page.waitForTimeout(400)
+  await next.evaluate(async (button) => {
+    if (!(button instanceof HTMLButtonElement)) throw new Error('つぎへのボタンが見つかりません')
+    button.click()
+    await new Promise((resolve) => window.setTimeout(resolve, 60))
+    button.click()
+  })
+  await expect(text).toContainText('開')
   await expect(text).toBeVisible()
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await tap()

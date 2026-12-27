@@ -2,7 +2,7 @@
 // ゆっくり出す（M22。いその指摘 2026-12-14「ぱっと切り替わるのがぶつ切り感」）。重ねるのは2枚まで。
 // 層には必ず不透明な地を敷く（story.css の st-layer）。前の絵がすぐ消えると、暗く落ちて見える。
 
-import type { CSSProperties, Ref } from 'react'
+import { type CSSProperties, type Ref, useEffect, useRef } from 'react'
 import { ART_URLS } from '../data/load.ts'
 import type { GameContext } from '../game/context.ts'
 import { stageAt } from '../game/stages.ts'
@@ -16,6 +16,24 @@ import { SeasonDrift } from './SeasonDrift.tsx'
 import { STORY_ART } from './sceneArt.ts'
 import { artOf, dawnLevel, lightOf, type SceneStep } from './sceneSteps.ts'
 import { type Box, viewTransform } from './storyViews.ts'
+
+// ごく小さな色面を一度だけ描く。端末で画面全体を毎フレームぼかさない。
+function PictureColors({ url }: { readonly url: string }) {
+  const ref = useRef<HTMLCanvasElement>(null)
+  useEffect(() => {
+    const canvas = ref.current
+    if (!canvas) return
+    const image = new Image()
+    image.onload = () => {
+      canvas.getContext('2d')?.drawImage(image, 0, 0, canvas.width, canvas.height)
+    }
+    image.src = url
+    return () => {
+      image.onload = null
+    }
+  }, [url])
+  return <canvas ref={ref} className="st-page-back" width={9} height={14} inert />
+}
 
 type Props = {
   readonly scene: StoryScene
@@ -98,9 +116,7 @@ function Picture({
       {bg === null ? null : (
         <>
           {/* 絵を切らずに残したいときは、上下や左右を同じ絵のぼかしでつなぐ */}
-          {picture !== null ? (
-            <img className="st-page-back" src={bg} alt="" draggable={false} decoding="sync" />
-          ) : null}
+          {picture !== null ? <PictureColors key={bg} url={bg} /> : null}
           <div className="st-page-frame">
             {art === 'reviewOasisCane' ? (
               <div className="st-page-art st-oasis" style={{ borderImageSource: `url("${bg}")` }} />

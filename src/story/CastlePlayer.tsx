@@ -118,7 +118,7 @@ function CastlePlayer({
   const isEnding = scene.kind === 'won' || scene.kind === 'ending'
   const log = useStoryLog(index, mode)
   const input = useInputGuard(
-    `${index}:${log.open}`,
+    `${index}:${log.open}:${holding}`,
     log.open,
     !reduced && id === 275
       ? 1420

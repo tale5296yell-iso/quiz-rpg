@@ -13,10 +13,6 @@ export type PanBounds = {
   readonly maxY: number
 }
 
-/** 地図の幅＝画面の幅のこの倍（左右に少し動かせる。1.3 だと両端の入り口が窓のふちに付く。M14 の D4） */
-export const MAP_WIDTH_RATIO = 1
-/** 横長の窓での地図の幅の上限（px） */
-export const MAP_MAX_WIDTH = 760
 /** これ以上動いたらドラッグ（px）。未満で離したらタップ。子どもの指のぶれは実機で見る（計画レビューの参考） */
 export const TAP_SLOP = 10
 /** 慣性の減り方（ms。速さが 1/e になるまでの時間） */
@@ -35,10 +31,16 @@ export const WHEEL_LINE_PX = 40
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v))
 
-/** 地図を表示する幅（px） */
-export function mapDisplayWidth(view: Size): number {
-  const width = view.width * MAP_WIDTH_RATIO
-  return Math.round(view.width <= view.height ? width : Math.min(width, MAP_MAX_WIDTH))
+/** 地図を離れている間に端末を回転しても、窓の中心に見えていた地点を復元する。 */
+export function centerFraction(offset: Vec, view: Size, map: Size): Vec {
+  return {
+    x: (view.width / 2 - offset.x) / map.width,
+    y: (view.height / 2 - offset.y) / map.height,
+  }
+}
+
+export function fromCenter(center: Vec, view: Size, map: Size): Vec {
+  return { x: view.width / 2 - center.x * map.width, y: view.height / 2 - center.y * map.height }
 }
 
 /**

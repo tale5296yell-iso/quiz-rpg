@@ -167,7 +167,12 @@ async function expectScreenWidth(page: Page, selector: string): Promise<void> {
       expect(bounds.width, `${selector}の幅（${label}）`).toBe(expected)
       expect(bounds.left, `${selector}の左端（${label}）`).toBe((width - expected) / 2)
     },
-    [...VIEWPORTS, { width: 768, height: 1024 }, { width: 1024, height: 1366 }],
+    [
+      ...VIEWPORTS,
+      { width: 768, height: 1024 },
+      { width: 1024, height: 1366 },
+      { width: 1024, height: 1050 },
+    ],
   )
 }
 

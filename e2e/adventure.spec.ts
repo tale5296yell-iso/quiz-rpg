@@ -167,7 +167,7 @@ async function expectScreenWidth(page: Page, selector: string): Promise<void> {
       expect(bounds.width, `${selector}の幅（${label}）`).toBe(expected)
       expect(bounds.left, `${selector}の左端（${label}）`).toBe((width - expected) / 2)
     },
-    [...VIEWPORTS, { width: 768, height: 1024 }],
+    [...VIEWPORTS, { width: 768, height: 1024 }, { width: 1024, height: 1366 }],
   )
 }
 
@@ -196,7 +196,7 @@ test('戦闘の設定から地図に戻り、別のステージを始める前�
     await page.locator('.menu-action-normal').click()
     await expect(page.locator('.map-screen')).toBeVisible()
     await settle(page)
-    await expectScreenWidth(page, '.map-screen')
+    await expectScreenWidth(page, '.map-world')
     await page.locator('[data-spot="forest"]').click()
     await expect(page.locator('.stage-screen')).toBeVisible()
     await settle(page)

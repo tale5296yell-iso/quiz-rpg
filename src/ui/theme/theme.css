@@ -4,12 +4,20 @@
    transition も transform と opacity だけ。tests/monster-art-css.test.ts が検査する */
 
 :root {
+  --q-screen-max: 100%;
   --q-cream: #fbf3dc;
   --q-gold: #f0c75a;
   --q-ink: #061015;
   --q-ok: #9ef0a0;
   --q-ng: #ffb0a8;
   --q-frame: linear-gradient(180deg, #fff0b8, #e2b24a 30%, #8d5f17 65%, #f3d27a);
+}
+
+/* 縦画面ではタブレットも画面いっぱいに描く。横画面では縦長の背景と操作列を中央に保つ。 */
+@media (orientation: landscape) {
+  :root {
+    --q-screen-max: 480px;
+  }
 }
 
 /* 新しい見た目の画面の根：暗い地、クリーム色の字 */

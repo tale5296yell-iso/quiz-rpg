@@ -47,6 +47,7 @@ import { CompanionsScreen } from './ui/screens/CompanionsScreen.tsx'
 import { DefeatScreen } from './ui/screens/DefeatScreen.tsx'
 import { FieldScreen } from './ui/screens/field/FieldScreen.tsx'
 import { MapScreen } from './ui/screens/map/MapScreen.tsx'
+import { mapMemory } from './ui/screens/map/mapMemory.ts'
 import { PlayerCreateScreen } from './ui/screens/PlayerCreateScreen.tsx'
 import { PlayerSelectScreen } from './ui/screens/PlayerSelectScreen.tsx'
 import { AudioSettingsModal, SettingsModal } from './ui/screens/SettingsModal.tsx'
@@ -78,6 +79,7 @@ import {
   battleScene,
   endingScene,
   entryScene,
+  firstCastleWin,
   letterTip,
   mapTop,
   prologueArtTip,
@@ -467,6 +469,16 @@ export function App() {
     if (state.route === 'play' && state.playedKey === playKey(save)) return battleTalk
     return null
   })()
+  // 初勝利の直後だけ、手元が映るまで背後に同じ広間と魔王を残す。再開時は前の戦闘を作らない。
+  const [leftHall, setLeftHall] = useState(false)
+  const beforeWin = state.transition?.from ?? null
+  const hall =
+    !leftHall &&
+    storyScene?.kind === 'won' &&
+    storyScene.areaId === 'castle' &&
+    firstCastleWin(beforeWin)
+      ? beforeWin
+      : null
   const gift = top === 'gift' && !arriving
   const firstArea = ctx?.content.areas[0]
   const storyId = sceneId(storyScene)
@@ -513,6 +525,9 @@ export function App() {
       (storyScene.kind === 'won' || storyScene.kind === 'ending') &&
       storyScene.areaId === 'castle'
     ) {
+      setLeftHall(false)
+      // 初読直後だけ、城を見ていたときの表示位置を忘れて家のある森を映す。
+      if (!save.run || storyScene.kind === 'won') mapMemory.centers.delete(save.id)
       dispatch({ type: 'castleHome', now })
       return
     }
@@ -596,7 +611,14 @@ export function App() {
         body = <PlayerCreateScreen {...base} />
         break
       case 'map':
-        body = <MapScreen {...play} />
+        // 終章の途中から再開したとき、裏の地図を城の位置で先に描かない。
+        body =
+          ending?.kind === 'ending' &&
+          ending.areaId === 'castle' &&
+          !save.run &&
+          storyScene === ending ? null : (
+            <MapScreen {...play} />
+          )
         break
       case 'afterClear':
         body = <MapScreen {...play} justCleared />
@@ -630,7 +652,7 @@ export function App() {
         // 勝った後の顔も、その出会いの写しで出す（案B の 4.4）
         body = (
           <EncounterArt save={save} ctx={ctx}>
-            <VictoryScreen {...play} />
+            {hall ? <BattleScreen {...play} save={hall} /> : <VictoryScreen {...play} />}
           </EncounterArt>
         )
         break
@@ -709,6 +731,7 @@ export function App() {
         <story.Scene
           key={replay ? 'replay' : storyId}
           scene={storyScene}
+          {...(hall ? { onVictoryShown: () => setLeftHall(true) } : {})}
           sound={state.device.sound}
           {...((storyScene.kind === 'won' || storyScene.kind === 'ending') &&
           storyScene.areaId === 'castle' &&

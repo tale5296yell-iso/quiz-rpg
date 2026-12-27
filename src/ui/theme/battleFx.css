@@ -11,31 +11,6 @@
   overflow: hidden;
 }
 
-.bfx-castle-strike {
-  position: absolute;
-  /* 拳の予告は舞台の上にだけ重ね、技名と狙われた仲間の札を隠さない。 */
-  top: 6%;
-  left: 0;
-  z-index: 7;
-  width: 100%;
-  height: 37%;
-  object-fit: contain;
-  mask-image: linear-gradient(transparent, black 10%, black 89%, transparent);
-  pointer-events: none;
-  opacity: 0;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .bfx-castle-strike[data-active="true"] {
-    animation: bfx-castle-strike calc(0.32s * var(--enemy-scale, 1)) ease-in-out;
-  }
-}
-@keyframes bfx-castle-strike {
-  20%,
-  50% {
-    opacity: 1;
-  }
-}
-
 .bfx-shake {
   animation: bfx-shake 0.4s;
 }
@@ -128,8 +103,8 @@
   .scene:has(.bfx-enemy[data-ready="enemyStrong"])
     [data-sprite="maou"][data-pose="lunge"]
     .monster-art-frame {
-    animation: bfx-step calc(0.5s * var(--enemy-scale, 1)) calc(0.35s * var(--enemy-scale, 1))
-      ease-in-out;
+    animation: bfx-step calc(0.5s * var(--enemy-scale, 1))
+      calc(var(--enemy-hit) - 0.2s * var(--enemy-scale, 1)) ease-in-out;
   }
   /* 拳の命中で一歩前へ。腕や体の形は変えない。 */
   .scene:has(.bfx-enemy[data-ready="punch"]) .monster-art[data-pose="lunge"] .monster-art-frame {

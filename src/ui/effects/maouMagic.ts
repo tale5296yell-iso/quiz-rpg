@@ -135,62 +135,138 @@ function meteor(c: Brush, { head, mid, tail }: Shot, size: number, t: number, ra
   }
 }
 
-// パンチの一枚絵に重ねる、角と爪をかたどった竜のオーラ。
-function dragon(c: Brush, { head, target }: Shot, from: Point, scale: number, t: number) {
+// 握り拳に火の粉を吸い込み、踏み込んだ瞬間だけ、進行方向に沿って空気を裂く。
+function dragon(
+  c: Brush,
+  { head, target }: Shot,
+  from: Point,
+  scale: number,
+  t: number,
+  progress: number,
+) {
+  const charge = clamp(progress / 0.26)
+  const travel = t * t
+  const d = Math.hypot(head.x - from.x, head.y - from.y) / scale
   c.save()
   c.translate(head.x, head.y)
   c.rotate(Math.atan2(from.x - target.x, target.y - from.y))
-  const s = scale * (0.48 + t * 0.64)
-  c.scale(s, s)
-  glow(c, 0, -15, 76, violet)
-  const armor = c.createLinearGradient(0, -31, 0, 8)
-  armor.addColorStop(0, '#2a1353')
-  armor.addColorStop(0.46, '#8345cf')
-  armor.addColorStop(0.61, '#c59eff')
-  armor.addColorStop(1, '#56279a')
+  c.scale(scale, scale)
+  // ためている間は手元が透けるよう、芯の光を抑える。
+  glow(c, 0, -6, 56 + charge * 36, '#401070')
+  c.globalCompositeOperation = 'lighter'
+  for (let i = 0; i < 32; i++) {
+    const a = i * 2.4 + progress * 4
+    const f = (charge + i * 0.618) % 1
+    const r = 16 + 86 * (1 - f) ** 2
+    c.save()
+    c.globalAlpha *= sin(PI * f) * (1 - t)
+    c.rotate(a)
+    c.beginPath()
+    c.moveTo(r, 0)
+    c.quadraticCurveTo(r + 4, -4, r + 14, -5)
+    stroke(c, i % 3 ? gold : violet, 1 + (i % 3))
+    c.restore()
+  }
+  const width = 16 + charge * 11 + travel * 21
+  const length = d + width * 1.7
+  const fire = c.createLinearGradient(0, -length, 0, 5)
+  fire.addColorStop(0, '#57239500')
+  fire.addColorStop(0.45, '#7d3cf87a')
+  fire.addColorStop(0.82, '#f97124c9')
+  fire.addColorStop(1, pearl)
+  c.save()
+  c.globalAlpha *= 0.24 + 0.18 * t
+  c.fillStyle = fire
+  for (let i = 0; i < 24; i++) {
+    const phase = i * 2.4 + progress * (i % 2 ? 11 : 17)
+    const x = cos(phase) * width
+    const y = -length * (0.76 + 0.23 * sin(i * 44))
+    c.beginPath()
+    c.moveTo(x * 0.15, 5)
+    c.bezierCurveTo(x * 1.35, 0, x * 1.14, y * 0.45, x * 0.3, y)
+    c.quadraticCurveTo(x * 0.32, y * 0.45, x * 0.15, 5)
+    c.fill()
+  }
+  c.restore()
+  // 拳の先端で押された空気が両側へ流れる。
+  for (const side of [-1, 1]) {
+    c.beginPath()
+    c.moveTo(0, 11)
+    c.bezierCurveTo(
+      side * width * 1.2,
+      8,
+      side * width * 1.35,
+      -20,
+      side * width * 1.6,
+      -length * 0.62,
+    )
+    stroke(c, '#ffa03d55', 7)
+    stroke(c, '#fffbd9db', 1.8)
+  }
+  glow(c, 0, -4, width * 1.38, '#ff7816')
+  glow(c, 0, -8, width * 0.75, pearl)
+  c.restore()
+}
+
+// 着弾時に一度だけ白い芯がつぶれ、左右へ金色の衝撃が走る。欠片と火の粉は別の速度で落ちる。
+function shockwave(c: Brush, age: number) {
+  const t = clamp((age - 0.065) / 0.935)
+  const burst = 1 - (1 - t) ** 5
+  const radius = 18 + burst * 180
+  glow(c, 0, -12, 155 * (1 - t), '#421261')
+  for (let i = 0; i < 21; i++) {
+    const a = 0.15 + ((i * 2.39) % 2.81),
+      speed = 95 + sin(i * 31) * 63
+    const x = cos(a) * speed * t * 1.7,
+      y = -sin(a) * speed * t * 3 + 320 * t * t
+    c.save()
+    c.translate(x, y)
+    c.rotate(a + t * 9)
+    const size = (4 + (i % 6)) * (1 - t)
+    c.beginPath()
+    c.moveTo(-size, 0)
+    c.lineTo(size * 0.33, -size * 0.65)
+    c.lineTo(size, size)
+    c.closePath()
+    c.fillStyle = '#311839'
+    c.fill()
+    stroke(c, '#fd963d', 0.9)
+    c.restore()
+  }
+  c.globalCompositeOperation = 'lighter'
+  glow(c, 0, -10, 126 * (1 - burst), '#ffb233')
+  c.save()
+  c.scale(1, 0.18)
+  glow(c, 0, -9, 225 * (1 - t) ** 3, '#ffbc65')
+  c.restore()
   for (const side of [-1, 1]) {
     c.save()
     c.scale(side, 1)
-    c.beginPath()
-    c.moveTo(0, 5)
-    c.bezierCurveTo(30, 4, 69, -32, 62, -87)
-    c.quadraticCurveTo(52, -58, 38, -55)
-    c.lineTo(39, -71)
-    c.quadraticCurveTo(33, -45, 0, -34)
-    c.fillStyle = '#421976dd'
-    c.fill()
-    stroke(c, '#bb83ff', 3)
-    c.beginPath()
-    c.moveTo(15, -17)
-    c.quadraticCurveTo(57, -41, 62, -87)
-    c.quadraticCurveTo(59, -32, 15, -17)
-    c.fillStyle = gold
-    c.fill()
-    c.beginPath()
-    c.moveTo(5, -22)
-    c.lineTo(32, -40)
-    c.quadraticCurveTo(24, -19, 5, -22)
-    c.fillStyle = pearl
-    c.fill()
-    for (let i = 0; i < 2; i++) {
-      const x = 10 + i * 19
-      const y = i * -5
+    for (let i = 0; i < 3; i++) {
+      const r = radius * (1 - 0.14 * i)
       c.beginPath()
-      c.moveTo(x - 10, y - 10)
-      c.quadraticCurveTo(x - 7, y - 21, x + 9, y - 18)
-      c.quadraticCurveTo(x + 14, y - 8, x + 7, y + 3)
-      c.quadraticCurveTo(x - 10, y + 11, x - 10, y - 10)
-      c.fillStyle = armor
+      c.moveTo(r, 0)
+      c.bezierCurveTo(r, -r * 0.36, r * 0.48, -r * 0.54, r * 0.21, -r * 0.58)
+      c.bezierCurveTo(r * 0.7, -r * 0.52, r * 0.84, -r * 0.2, r * 0.85, 0)
+      c.fillStyle = i === 0 ? '#ff951f99' : '#a871ff61'
       c.fill()
-      stroke(c, gold, 2)
-      c.beginPath()
-      c.moveTo(x - 6, y - 8)
-      c.lineTo(x + 4, y - 12)
-      stroke(c, '#fffadf90', 2)
+      stroke(c, i === 0 ? '#fff3abbd' : '#d291fc80', 1.8)
     }
     c.restore()
   }
-  c.restore()
+  for (let i = 0; i < 68; i++) {
+    const a = 0.05 + ((i * 2.399) % 3.04),
+      speed = 60 + 52 * sin(47 * i) + i
+    const d = 10 + speed * t * 2
+    const x = d * cos(a),
+      y = -d * sin(a) + 128 * t * t
+    const tail = speed * (0.72 * (1 - burst) + 0.06)
+    c.beginPath()
+    c.moveTo(x, y)
+    c.lineTo(x - tail * cos(a), y + tail * (sin(a) - t))
+    stroke(c, i % 4 ? '#ffa646' : '#ffdfae', (i % 6 ? 1.5 : 5) * (1 - t))
+    if (i % 4 === 0) glow(c, x, y, 10, '#ff6d20')
+  }
 }
 
 // 天球の環を左右に割り、星座の線ごと傾ける。
@@ -242,30 +318,28 @@ function globe(c: Brush, width: number, y: number, scale: number, p: number) {
 
 // 着弾点は札の上端。衝撃も星くずも上半分へ放つ。
 function impact(c: Brush, target: Point, move: Move, scale: number, age: number) {
-  const heavy = move === 'enemyStrong'
-  const size = scale * (heavy ? 1.45 : move === 'sweep' ? 0.72 : 1)
+  const size = scale * (move === 'sweep' ? 0.72 : 1)
   const reach = 1 - (1 - age) ** 3
   c.save()
   c.translate(target.x, target.y)
   c.scale(size, size)
   c.globalAlpha *= 1 - age
-  glow(c, 0, 0, 56 * (1 - age), heavy ? violet : gold)
+  if (move === 'enemyStrong') {
+    shockwave(c, age)
+    c.restore()
+    return
+  }
+  glow(c, 0, 0, 56 * (1 - age), gold)
   const radius = 14 + reach * 79
   c.beginPath()
-  c.ellipse(0, 0, radius, radius * (heavy ? 0.64 : 0.39), 0, PI, 2 * PI)
-  stroke(c, heavy ? '#9249f8bf' : '#ffa64899', 9 * (1 - age))
+  c.ellipse(0, 0, radius, radius * 0.39, 0, PI, 2 * PI)
+  stroke(c, '#ffa64899', 9 * (1 - age))
   stroke(c, pearl, 2 * (1 - age))
   for (let i = 0; i < 13; i++) {
     const angle = (PI * (i + 1)) / 14
     const d = (22 + reach * 77) * (0.76 + 0.25 * sin(i * 17))
     const x = cos(angle) * d
     const y = -sin(angle) * d + 27 * age ** 2
-    if (heavy) {
-      c.beginPath()
-      c.moveTo(x * reach, y * reach)
-      c.lineTo(x, y)
-      stroke(c, i % 2 ? gold : '#d1a1ff', i % 2 ? 3 : 6)
-    }
     star(c, x, y, (i % 3 ? 4 : 8) * (1 - age), age * 2 + i)
   }
   c.restore()
@@ -287,12 +361,16 @@ export function paintMaouMagic(
   ctx.lineJoin = 'round'
   ctx.lineCap = 'round'
   ctx.globalAlpha *= clamp(progress * 12)
+  if (move === 'enemyStrong') {
+    ctx.fillStyle = `rgba(18, 7, 38, ${0.38 * clamp(progress * 5) * (1 - clamp(age * 3))})`
+    ctx.fillRect(0, 0, width, height)
+  }
   if (move === 'sweep') globe(ctx, width, frame.sphereY, scale, progress)
   for (const shot of shots) {
     if (age < 0.24 && (move !== 'sweep' || flight > 0)) {
       ctx.save()
       ctx.globalAlpha *= (1 - age / 0.24) * (move === 'sweep' ? clamp(flight * 4) : 1)
-      if (move === 'enemyStrong') dragon(ctx, shot, from, scale, flight)
+      if (move === 'enemyStrong') dragon(ctx, shot, from, scale, flight, progress)
       else meteor(ctx, shot, scale * (move === 'sweep' ? 14 : 25), flight, move === 'sweep')
       ctx.restore()
     }

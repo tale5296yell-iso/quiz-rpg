@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import areas from '../../data/areas.json'
 import monsters from '../../data/monsters.json'
 import { enemyStrike, enemyVisual } from './enemyVisual.ts'
 
@@ -63,22 +64,25 @@ describe('敵の一撃を描く相手', () => {
       strong: true,
     })
   })
-  it.each(['gouen', 'maou'])('%sの全体技は命中した札にだけ飛ばす', (id) => {
-    const sweep = {
-      ...hit,
-      kind: 'sweep',
-      targets: ['a', 'b', 'c'],
-      targetAmounts: [0, 2, 4],
-    } as const
-    expect(enemyStrike(sweep, id)).toEqual({
-      target: 'b',
-      strong: true,
-      sweepTargets: ['b', 'c'],
-    })
-    expect(enemyStrike({ ...sweep, targetAmounts: [0, 0, 0] }, id)).toBeNull()
-    expect(enemyStrike({ ...sweep, kind: 'shieldBlock' }, id)).toBeNull()
-    expect(enemyStrike(sweep, 'amatsubasa')).toBeNull()
-  })
+  it.each(areas.map((a) => a.bossId.split('-')[0] ?? ''))(
+    '%sの全体技は命中した札にだけ飛ばす',
+    (id) => {
+      const sweep = {
+        ...hit,
+        kind: 'sweep',
+        targets: ['a', 'b', 'c'],
+        targetAmounts: [0, 2, 4],
+      } as const
+      expect(enemyStrike(sweep, id)).toEqual({
+        target: 'b',
+        strong: true,
+        sweepTargets: ['b', 'c'],
+      })
+      expect(enemyStrike({ ...sweep, targetAmounts: [0, 0, 0] }, id)).toBeNull()
+      expect(enemyStrike({ ...sweep, kind: 'shieldBlock' }, id)).toBeNull()
+      expect(enemyStrike(sweep, 'kinokon')).toBeNull()
+    },
+  )
   it('全体技・防御・ダメージなし・対象なしでは描かない', () => {
     expect(enemyStrike({ ...hit, kind: 'sweep' })).toBeNull()
     expect(enemyStrike({ ...hit, kind: 'shieldBlock', effect: 'none' })).toBeNull()

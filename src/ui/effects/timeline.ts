@@ -22,7 +22,7 @@ import { enduredIds } from '../view/battleView.ts'
 import { walkLineIndex } from '../view/fieldView.ts'
 import { mitooshiMessage } from '../view/mitooshiView.ts'
 import { type AttackSequence, attackSequence, attackTime } from './attackSequence.ts'
-import { MAOU_HIT_MS } from './enemyVisual.ts'
+import { specialHitMs } from './enemyVisual.ts'
 
 /** cue の時点の仲間（顔の欄の HP と スキルの貯まり） */
 export type CueMember = RunState['members'][number]
@@ -269,7 +269,7 @@ export function buildTimeline(
       blockedSweep: extra.blockedSweep,
       attack: extra.attack,
       enemyScale: effect === 'memberHit' ? attackTime(1000, fastBattle) / 1000 : undefined,
-      enemyHitMs: maou && effect === 'memberHit' ? MAOU_HIT_MS : undefined,
+      enemyHitMs: effect === 'memberHit' ? specialHitMs(monster?.baseId, kind) : undefined,
       attackKind: extra.attackKind ?? null,
       favorite: extra.favorite ?? false,
       attacker: extra.attacker ?? null,
@@ -447,7 +447,10 @@ export function buildTimeline(
         }
         const targets = event.hits.map((h) => h.targetId)
         if (event.covered) push('covered', say(BATTLE.covered, { name: nameOf(targets[0] ?? '') }))
-        const beforeImpact = maou ? values.members : undefined
+        const beforeImpact =
+          maou || (event.sweep && specialHitMs(monster?.baseId, 'sweep'))
+            ? values.members
+            : undefined
         values.members = values.members.map((m) => {
           const hit = event.hits.find((h) => h.targetId === m.id)
           return hit === undefined ? m : { ...m, hp: hit.hpAfter }

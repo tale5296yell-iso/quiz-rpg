@@ -21,7 +21,7 @@ import { backdropUrl } from '../../view/artView.ts'
 import type { BattleView } from '../../view/battleView.ts'
 import { enemyFooting, enemyLook } from '../../view/sceneView.ts'
 import { MonsterFx } from './BattleFx.tsx'
-import { EnemyAttack } from './EnemyAttack.tsx'
+import { EnemyAttack, prepareSweeps } from './EnemyAttack.tsx'
 import { MaouAura } from './MaouAura.tsx'
 
 type Props = {
@@ -79,8 +79,11 @@ export function BattleScene({
   tip,
   corner,
 }: Props) {
-  const strike = useMemo(() => enemyStrike(cue, view.monster.baseId), [cue, view.monster.baseId])
   const isBoss = view.battle.isBoss
+  useLayoutEffect(() => {
+    if (isBoss) prepareSweeps(view.monster.baseId)
+  }, [isBoss, view.monster.baseId])
+  const strike = useMemo(() => enemyStrike(cue, view.monster.baseId), [cue, view.monster.baseId])
   const stageRef = useRef<HTMLDivElement>(null)
   const tipRef = useRef<HTMLDivElement>(null)
   const hasTip = tip !== null
@@ -237,7 +240,7 @@ export function BattleScene({
       >
         {isBoss && view.monster.baseId === 'maou' && enemyHp > 0 && <MaouAura />}
         <MonsterArt
-          key={look.key}
+          key={view.monster.baseId === 'maou' && look.pose === 'lunge' ? 'idle' : look.key}
           placement="battle"
           glimmer={view.rare && !beatenNow}
           art={view.monster.art}

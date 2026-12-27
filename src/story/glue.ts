@@ -27,3 +27,21 @@ export function storyText(text: string, mode: DisplayMode): string {
   const glued = glueRuby(lines)
   return mode === 'kanji' ? glued.replace(/(?<![！？]) /gu, BREAK) : glued
 }
+
+// 城の台本は読点と分かち書きが文節の境目。どちらの表示でも空白を見せず、
+// その中で「す／ぐ」や名前が割れないよう、ルビ記法を一つの単位としてつなぐ。
+export function castleText(text: string, mode: DisplayMode): string {
+  return breakSentences(text)
+    .replace(/([。！？]\n)[ 　]+/gu, '$1')
+    .replace(/(?<![！？]) /gu, BREAK)
+    .replace(/[^\s\u200b、。！？]+/gu, (phrase) => {
+      const units = phrase.match(/\{[^}]+\}|./gu) ?? []
+      return units
+        .map((unit) =>
+          mode === 'kanji' && unit.startsWith('{')
+            ? Array.from(unit.slice(1, unit.indexOf('|'))).join(GLUE)
+            : unit,
+        )
+        .join(GLUE)
+    })
+}

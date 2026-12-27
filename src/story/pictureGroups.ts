@@ -9,7 +9,7 @@ export const chapterPictures = {
   toyland: ['toylandTop', 'toylandMorning', 'toylandHagiguma'],
 } as const
 
-// 城の道とぬしの間の背景は既存のエリア別キャッシュに残す。k3 は戦闘時の一枚絵。
+// 城の道とぬしの間の背景は既存のエリア別キャッシュに残す。
 export const castlePictures = [
   'b7',
   'shishiou',
@@ -17,7 +17,6 @@ export const castlePictures = [
   'k1',
   'k2',
   'companions',
-  'k3',
   'k4',
   'k5',
   'k6',

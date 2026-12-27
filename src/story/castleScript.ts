@@ -40,6 +40,28 @@ export type Page = {
   readonly sound?: string
   readonly delay?: number
 }
+// 読むもののないカットだけ自動で送る。光は地図をたどり終えてから。
+// 入口の最後の景色は、地図への移り変わりも含めた時間。
+export function interludeMs(page: Page, reduced: boolean): number | null {
+  if (page.kind === 'address') return 2100
+  if (page.kind === 'light') return reduced ? 1200 : 8200
+  if (page.kind !== 'pause') return null
+  if (reduced) return 650
+  switch (page.id) {
+    case 8:
+      return 2600
+    case 19:
+      return 2400
+    case 79:
+    case 367:
+      return 2000
+    case 340:
+      return 3000
+    default:
+      return 1450
+  }
+}
+
 const splits: Record<number, string> = {
   337: 'ずっと',
   338: '……',

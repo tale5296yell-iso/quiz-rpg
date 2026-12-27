@@ -755,3 +755,38 @@ test('魔王との初対面ではいその声のあとに手が開き、間を�
   await expect(text).toBeVisible()
   await expect(text).toContainText('今')
 })
+
+test('城の入口では無言の絵だけが自動で進み、朝もやの向こうに地図が開く', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.setViewportSize({ width: 394, height: 763 })
+  await page.goto('/?debug&route=castle')
+  await page.getByRole('button', { name: /^1\s/ }).first().click()
+  const line = page.locator('.cq-copy .st-text')
+  await expect(line).toContainText('桃色', { timeout: 60000 })
+  await page.waitForTimeout(1700)
+  await expect(line).toContainText('桃色')
+  for (const word of ['灯', 'ちゃんと', 'よし']) {
+    await page.waitForTimeout(450)
+    await page.locator('.cq-next').click()
+    await expect(line).toContainText(word)
+  }
+  await page.waitForTimeout(450)
+  await page.locator('.cq-next').click()
+  await expect(page.locator('.cq-dawn')).toBeAttached()
+  await expect(page.locator('.cq-next')).toHaveCount(0)
+  await expect(page.locator('.cq')).toHaveCount(0, { timeout: 6500 })
+  await expect(page.locator('.stage-route-art')).toBeVisible()
+})
+
+test('魔王の登場はログを閉じたら自動で進み、最初の文で止まる', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/?story&castle=79')
+  const frame = page.locator('.cq-frame')
+  await expect(frame).toHaveAttribute('data-art', 'b9', { timeout: 60000 })
+  await page.locator('.st-log-button').click()
+  await page.waitForTimeout(800)
+  await expect(frame).toHaveAttribute('data-art', 'b9')
+  await page.locator('.st-log .qmodal-x').click()
+  await expect(frame).toHaveAttribute('data-art', 'k0')
+  await expect(page.locator('.cq-copy .st-text')).toContainText('あご')
+})

@@ -21,7 +21,14 @@ import { currentSave } from '../ui/state/appState.ts'
 import { mapSpots } from '../ui/view/mapView.ts'
 import { battleScene, endingScene, receivedLetters } from '../ui/view/storyView.ts'
 import { images, sounds } from './castleImages.ts'
-import { castleActor, castleLetter, castlePages, castleTalker, questions } from './castleScript.ts'
+import {
+  castleActor,
+  castleLetter,
+  castlePages,
+  castleTalker,
+  interludeMs,
+  questions,
+} from './castleScript.ts'
 
 const areaId = 'castle'
 const finale = castlePages({ kind: 'won', areaId })
@@ -53,6 +60,14 @@ it('城の入口から星空までの全368行を順に一度ずつ読み、手�
   for (const page of pages) {
     if (!['letter', 'black'].includes(page.art)) expect(images[page.art], page.art).toBeTruthy()
     if (page.sound) expect(sounds[page.sound]).toBeTruthy()
+  }
+  for (const reduced of [false, true]) {
+    for (const page of pages) {
+      const ms = interludeMs(page, reduced)
+      if (page.text || page.question !== undefined || page.kind === 'letter' || page.kind === 'end')
+        expect(ms, String(page.id)).toBeNull()
+      else expect(ms, String(page.id)).toBeGreaterThan(0)
+    }
   }
   expect(pages.filter((p) => p.kind === 'letter')).toHaveLength(1)
   expect(castleLetter.stage).toBe('strong')
@@ -101,7 +116,7 @@ it('番人や白い竜は、出会いの地の文の間に姿を見せ、次の�
   }
   expect(finale.find((p) => p.id === 285)?.art).toBe('b2')
 })
-it('墓の前と帰宅の沈黙は読み手の操作を挟み、小箱は最後の板をはめてから光る', () => {
+it('墓の前と帰宅は無言の間を置き、小箱は最後の板をはめてから光る', () => {
   for (const id of [155, 168, 247, 340, 372]) expect(finale.find((p) => p.id === id)?.text).toBe('')
   expect(finale.find((p) => p.id === 158)?.art).toBe('garden')
   expect(finale.find((p) => p.id === 159)?.art).toBe('k8')

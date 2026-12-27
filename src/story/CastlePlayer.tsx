@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
+import { toPlainText } from '../data/furigana.ts'
+import { MonsterArt } from '../ui/components/MonsterArt.tsx'
 import { Ruby } from '../ui/components/Ruby.tsx'
 import { useInputGuard } from '../ui/effects/useInputGuard.ts'
 import { setSceneBgm } from '../ui/sound/player.ts'
 import type { StorySceneProps } from '../ui/story/types.ts'
 import type { StoryScene } from '../ui/view/storyView.ts'
 import { CastleLight } from './CastleLight.tsx'
-import { castleLetter, castlePages, type Page, questions } from './castleScript.ts'
+import { castleActor, castleLetter, castlePages, type Page, questions } from './castleScript.ts'
 import { LetterPaper } from './LetterPaper.tsx'
 import { readLetter } from './logEntries.ts'
 import { Scene } from './Scene.tsx'
@@ -16,6 +18,22 @@ import './castle.css'
 export { castleTalker } from './castleScript.ts'
 
 import { images, sounds } from './castleImages.ts'
+
+const landscapes = new Set([
+  'b1',
+  'b2',
+  'b3',
+  'b4',
+  'b5',
+  'b6',
+  'b7',
+  'b8',
+  'b9',
+  'forest',
+  'ice',
+  'island',
+  'drawing',
+])
 
 function picture(art: string) {
   return images[art]
@@ -58,6 +76,7 @@ function useFoley(name: string | undefined, enabled: boolean) {
 }
 function CastlePlayer({
   scene,
+  ctx,
   mode,
   onDone,
   guard,
@@ -135,12 +154,22 @@ function CastlePlayer({
   }
   if (!page) return null
   const url = picture(page.art)
+  const landscape = landscapes.has(page.art)
   const box = page.art === 'box'
+  const guide = castleActor(id)
+  const actor = guide && ctx.content.monsters.find((m) => m.baseId === guide)
   const night = id >= 367 && id <= 371
   const castleEnd = last && gallery
   const stage =
     page.kind === 'letter' ? null : (
-      <div className="cq-frame" key={page.art} data-night={night} data-art={page.art}>
+      <div
+        className="cq-frame"
+        key={page.art}
+        data-night={night}
+        data-art={page.art}
+        data-landscape={landscape}
+      >
+        {(box || landscape) && <img className="cq-bleed" src={url} alt="" draggable={false} />}
         {url ? (
           <div className="cq-picture">
             <img src={url} alt="" draggable={false} />
@@ -149,6 +178,17 @@ function CastlePlayer({
             ) : null}
           </div>
         ) : null}
+        {actor && (
+          <div className="cq-guide" data-far={id === 9 || id === 34 || id === 304}>
+            <MonsterArt
+              art={actor.art}
+              catalog={ctx.content.art}
+              label={toPlainText(actor.name)}
+              className="cq-guide-art"
+              still={id === 18}
+            />
+          </div>
+        )}
       </div>
     )
   return (

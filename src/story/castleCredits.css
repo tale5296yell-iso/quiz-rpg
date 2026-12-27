@@ -59,6 +59,7 @@
   font-size: clamp(17px, 5cqw, 26px);
 }
 .cq-reel button {
+  min-height: 56px;
   position: absolute;
   bottom: max(4px, env(safe-area-inset-bottom));
   right: max(8px, env(safe-area-inset-right));

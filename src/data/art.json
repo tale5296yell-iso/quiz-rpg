@@ -4067,7 +4067,7 @@
     "castle-field-7": {
       "kind": "field",
       "aspect": 0.5625,
-      "vanish": [0.5, 0.6],
+      "vanish": [0.5, 0.405],
       "encounter": [0.5, 0.6]
     },
     "castle-field-8": {

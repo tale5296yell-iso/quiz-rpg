@@ -22,6 +22,8 @@ const BREAK = '\u200b'
  * ふりがなの表示（子ども向け）では、分かち書きのまま
  */
 export function storyText(text: string, mode: DisplayMode): string {
-  const glued = glueRuby(breakSentences(text))
+  // 引用内の「！　」などは残し、文の区切りで改行した後に残る空白だけを除く。
+  const lines = breakSentences(text).replace(/([。！？]\n)[ \u3000]+/gu, '$1')
+  const glued = glueRuby(lines)
   return mode === 'kanji' ? glued.replace(/(?<![！？]) /gu, BREAK) : glued
 }

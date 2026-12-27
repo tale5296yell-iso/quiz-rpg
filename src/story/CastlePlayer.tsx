@@ -229,8 +229,20 @@ function CastlePlayer({
       setIndex(index + 1)
     } else onDone()
   })
+  const sceneRoot = useRef<HTMLElement>(null)
   useEffect(() => {
-    if (exiting) return afterVisible(exitMs, finish)
+    if (!exiting) return
+    // 画面を離れても、戦闘画面だけ先に現れないよう暗転と操作の待ち時間をそろえる。
+    const root = sceneRoot.current
+    const sync = () => root?.toggleAttribute('data-paused', document.hidden)
+    sync()
+    document.addEventListener('visibilitychange', sync)
+    const cancel = afterVisible(exitMs, finish)
+    return () => {
+      cancel()
+      document.removeEventListener('visibilitychange', sync)
+      root?.removeAttribute('data-paused')
+    }
   }, [exiting, exitMs])
   function move() {
     if (exiting) return
@@ -370,6 +382,7 @@ function CastlePlayer({
     )
   return (
     <section
+      ref={sceneRoot}
       className={departing ? 'cq cq-depart' : arriving && !reduced ? 'cq st-arrive' : 'cq'}
       role="dialog"
       aria-label="魔王の城"

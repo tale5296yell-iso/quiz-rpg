@@ -744,6 +744,11 @@
     --x: 32%;
   }
 }
+.cq[data-exit][data-paused],
+.cq[data-exit][data-paused]::after,
+.cq[data-exit][data-paused] :is(.cq-copy, .lt-desk) {
+  animation-play-state: paused;
+}
 @keyframes cq-evening {
   from {
     filter: brightness(1) saturate(1);

@@ -151,6 +151,12 @@ it('初勝利でも途中再開でも棒に触れたところから始め、ひ�
     expect(toPlainText(pages[start + 2]?.text ?? '')).toContain('ひねった')
   }
 })
+it('星の話を聞いた魔王が片膝をつくときは、鎧の音を鳴らさない', () => {
+  const knee = finale.find((page) => page.id === 139)
+  expect(knee?.art).toBe('k6')
+  expect(knee?.sound).toBeUndefined()
+  expect(finaleMusic(139)).toBe(finaleMusic(138))
+})
 it('こまの音は台詞をまたいで続き、森の呼び声と城の返事には葉ずれの間がある', () => {
   const soundsAt = (from: number, to: number) =>
     finale.filter((p) => p.id >= from && p.id <= to).map((p) => p.sound)

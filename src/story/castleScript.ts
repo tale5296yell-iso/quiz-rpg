@@ -187,7 +187,6 @@ const introBeats: Readonly<Partial<Record<number, number>>> = {
 const sounds: Record<number, string> = {
   96: 'step',
   103: 'armor',
-  139: 'armor',
   178: 'cloth',
   221: 'cloth',
   226: 'paper',

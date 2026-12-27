@@ -6,7 +6,7 @@ import { CLOUD_RESTORE } from './cloudRestore.ts'
 import { CLOUD_SETTINGS } from './cloudSettings.ts'
 import { BOSS_WHISTLE_LINE, CATCHPHRASE } from './companions.ts'
 import type { TextEntry } from './entry.ts'
-import { FIELD, FIELD_AREA } from './field.ts'
+import { FIELD, FIELD_AREA, FIELD_SCENE } from './field.ts'
 import { INSTALL } from './install.ts'
 import {
   COMPANION_SKILL_TEXT,
@@ -138,6 +138,7 @@ export const TEXT_CATALOG: readonly CatalogItem[] = [
   ...group('companions', COMPANIONS),
   ...group('field', FIELD),
   ...nested('fieldArea', FIELD_AREA),
+  ...nested('fieldScene', FIELD_SCENE),
   ...group('settings', SETTINGS),
   ...group('install', INSTALL),
   ...group('cloudRestore', CLOUD_RESTORE),

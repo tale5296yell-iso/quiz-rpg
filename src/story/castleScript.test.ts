@@ -45,7 +45,8 @@ it('城の入口から星空までの全368行を順に一度ずつ読み、手�
         .filter((p) => p.id === l.id)
         .map((p) => p.text)
         .join(''),
-    ).toBe(l.text)
+    ).toBe((l.intro ?? '') + l.text)
+    if (l.intro) expect(parseFurigana(l.intro).ok).toBe(true)
     expect(parseFurigana(l.text).ok).toBe(true)
   }
   for (const page of pages) {
@@ -71,6 +72,33 @@ it('森の出口から城の灯りを見る場面は、同じ景色のまま父�
     '……見えるよ、お父さん。ここから、ちゃんと見えるよ。',
     '……よし。行こう。',
   ])
+})
+it('番人や白い竜は、出会いの地の文の間に姿を見せ、次の窓で話し始める', () => {
+  for (const [stage, id] of [
+    [3, 21],
+    [5, 42],
+    [6, 48],
+    [7, 63],
+    [8, 70],
+    [0, 295],
+  ] as const) {
+    const pages = stage ? castlePages({ kind: 'road', areaId, stageIndex: stage - 1 }) : finale
+    const start = pages.findIndex((p) => p.id === id)
+    const intro = pages[start]
+    const speech = pages[start + 1]
+    expect(intro?.who).toBe('-')
+    expect(intro?.text).toBeTruthy()
+    expect(castleActor(id)).toBeTruthy()
+    expect(speech?.id).toBe(id)
+    expect(speech?.who).not.toBe('-')
+    expect(speech?.art).toBe(intro?.art)
+    if (id === 63) {
+      expect(toPlainText(pages[start - 1]?.text ?? '')).toContain('うちだ！')
+      expect(toPlainText(intro?.text ?? '')).toContain('足音')
+      expect(speech?.who).toBe('シロゾウ')
+    }
+  }
+  expect(finale.find((p) => p.id === 285)?.art).toBe('b2')
 })
 it('墓の前と帰宅の沈黙は読み手の操作を挟み、小箱は最後の板をはめてから光る', () => {
   for (const id of [155, 168, 247, 340, 372]) expect(finale.find((p) => p.id === id)?.text).toBe('')

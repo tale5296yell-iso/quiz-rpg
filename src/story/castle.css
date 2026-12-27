@@ -57,46 +57,53 @@
   width: min(100%, var(--scene-width, 85cqh));
   margin: auto;
 }
+/* 立ち絵の足場は保ったまま、縦の風景の続きを字幕の下へ。 */
+.cq[data-kind="line"] .cq-frame[data-landscape="true"] .cq-picture {
+  inset-block: var(--focus, 50%) auto;
+  translate: 0 calc(-1 * var(--focus, 50%));
+  aspect-ratio: 9 / 16;
+  min-height: 100%;
+  max-height: none;
+  mask-image: linear-gradient(black 90%, transparent);
+}
 .cq-frame[data-art="black"] {
   background: #05070c;
 }
 .cq-frame[data-night="true"] {
   filter: brightness(0.32) saturate(0.5);
 }
+/* ふつうの会話窓と地の文は同じ高さを確保し、話者が替わるたびに背景が動くのを防ぐ。 */
 .cq-copy {
   flex: none;
-  width: min(95%, 34em);
-  border: 1px solid #eac687a8;
-  border-radius: 13px;
-  box-shadow:
-    inset 0 0 0 4px #121524,
-    inset 0 0 0 5px #eed39338;
-  background: linear-gradient(120deg, #232a3e, #141824);
-  font-size: clamp(15px, min(5.1cqw, 2.7cqh), 24px);
-  padding: 0.54em 1em 1em;
-  line-height: 1.8;
-  min-height: min(9.5em, 30cqh);
-  margin: 0 auto max(6cqh, 36px);
-  animation: cq-enter 0.33s ease-out;
-}
-.cq[data-line="6"] .cq-copy {
+  position: relative;
+  width: 100%;
+  padding-top: 18px;
+  color: var(--q-cream);
   word-break: keep-all;
   overflow-wrap: anywhere;
+  animation: cq-enter 0.33s ease-out;
+  pointer-events: none;
+}
+.cq-copy .st-say {
+  position: relative;
+  inset: auto;
+  margin: 0 auto;
+  transform: none;
+}
+.cq-copy .st-say.win {
+  margin: 40px auto max(20px, env(safe-area-inset-bottom));
+  padding: 22px 12px 10px;
+}
+.cq-copy .st-text {
+  font-size: clamp(14px, min(4.7cqw, 2.65cqh), 17px);
+  padding-right: 1.2em;
+}
+.cq[data-line="6"] .st-text {
   text-wrap: balance;
 }
-.cq-copy strong {
-  display: block;
-  color: #f4ce8a;
-  font-size: 0.87em;
-  margin-bottom: 0.15em;
-}
-.cq-copy rt,
 .cq-options rt,
 .cq-hint rt {
   font-size: 0.55em;
-}
-.cq-text {
-  font-weight: 500;
 }
 .cq-next {
   position: absolute;
@@ -134,8 +141,7 @@
   right: auto;
 }
 .cq-exit ~ .cq-skip {
-  top: auto;
-  bottom: 3px;
+  right: 80px;
 }
 .cq[data-kind="pause"] .cq-picture img,
 .cq[data-kind="light"] .cq-picture img {
@@ -181,10 +187,14 @@
   font-size: 2.2em;
   animation: cq-enter 0.7s;
 }
-.cq[data-question="yes"] .cq-copy {
-  min-height: auto;
-  margin-bottom: 1cqh;
-  font-size: clamp(14px, min(4.4cqw, 2.5cqh), 21px);
+.cq[data-question="yes"] .st-say.win {
+  margin: 0 auto 1cqh;
+  min-height: 0;
+}
+.cq[data-question="yes"] .st-text {
+  min-height: 0;
+  padding-right: 0;
+  font-size: clamp(14px, min(4.4cqw, 2.5cqh), 17px);
 }
 .cq[data-question="yes"] .cq-picture img {
   max-height: 33cqh;
@@ -288,7 +298,6 @@
 .cq-frame[data-landscape="true"] {
   container-type: size;
 }
-.cq-frame[data-landscape="true"],
 .cq-frame[data-art="box"] {
   overflow: hidden;
 }
@@ -354,7 +363,7 @@
   .st-arrive .cq-copy {
     animation: cq-enter 0.38s 1.45s both;
   }
-  .st-arrive .cq-next span {
+  .st-arrive .st-cue {
     opacity: 0;
     animation: none;
   }
@@ -377,8 +386,17 @@
 }
 @container (max-height: 680px) {
   .cq-copy {
-    font-size: clamp(13px, 2.53cqh, 17px);
-    line-height: 1.63;
+    padding-top: 0;
+  }
+  .cq-copy .st-text {
+    line-height: 1.7;
+    min-height: 6.8em;
+  }
+  .cq-copy .st-say.win {
+    margin-top: 24px;
+  }
+  .cq-copy .st-say.st-plain {
+    padding-top: 48px;
   }
   .cq-picture img {
     max-height: 54cqh;
@@ -388,14 +406,14 @@
   }
 }
 @container (aspect-ratio > 1 / 1) {
-  .cq-copy {
-    font-size: clamp(13px, 3.6cqh, 21px);
-    line-height: 1.5;
+  .cq-copy .st-say {
     min-height: 0;
-    margin-bottom: 12px;
+  }
+  .cq-copy .st-text {
+    min-height: 3.4em;
   }
   .cq-picture img {
-    max-height: 56cqh;
+    max-height: 45cqh;
   }
   .cq-options img {
     height: 12cqh;

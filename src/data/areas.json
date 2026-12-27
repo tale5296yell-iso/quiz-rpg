@@ -1343,7 +1343,7 @@
         ]
       },
       {
-        "name": "{時計塔|とけいとう}の{工房|こうぼう}",
+        "name": "{時計塔|とけいとう}の{前|まえ}",
         "zakoCount": 4,
         "monsterIds": [
           "horimogu-factory",
@@ -3500,7 +3500,7 @@
     "theme": [],
     "stages": [
       {
-        "name": "{森|もり}の{向|む}こうの{星|ほし}",
+        "name": "{森|もり}の{向|む}こうの{城|しろ}",
         "zakoCount": 5,
         "monsterIds": [
           "gagoyagi-castle",

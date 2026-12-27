@@ -310,9 +310,7 @@
   height: 64%;
   translate: -50%;
   transform-origin: 50% 100%;
-  transition:
-    transform 0.65s ease-out,
-    bottom 0.65s ease-out;
+  transition: transform 2s ease-in-out;
   pointer-events: none;
 }
 /* 橋の消失点は中央より少し右。 */
@@ -334,9 +332,32 @@
 .cq-frame[data-art="b5"] .monster-art-pic {
   translate: 0 -16%;
 }
+/* 橋・中庭・浜辺で遠くから近づくときは、足元と背景をゆっくり寄せる。 */
 .cq-guide[data-far="true"] {
-  bottom: 18%;
-  transform: scale(0.33);
+  transform: translateY(-16%) scale(0.55);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cq-frame:is([data-art="b2"], [data-art="b4"], [data-art="island"]) .cq-picture {
+    transform-origin: 54% 34%;
+    transition: transform 2s ease-in-out;
+  }
+  .cq-frame:is([data-art="b2"], [data-art="b4"], [data-art="island"]):has(
+      .cq-guide[data-far="false"]
+    )
+    .cq-picture {
+    transform: scale(1.04);
+  }
+  .st-arrive .cq-frame {
+    animation-duration: 1s;
+    animation-timing-function: ease-in-out;
+  }
+  .st-arrive .cq-copy {
+    animation: cq-enter 0.38s 1.45s both;
+  }
+  .st-arrive .cq-next span {
+    opacity: 0;
+    animation: none;
+  }
 }
 .cq-guide .cq-guide-art {
   width: 100%;

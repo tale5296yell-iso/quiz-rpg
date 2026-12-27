@@ -3,6 +3,7 @@ import { toPlainText } from '../data/furigana.ts'
 import { MonsterArt } from '../ui/components/MonsterArt.tsx'
 import { Ruby } from '../ui/components/Ruby.tsx'
 import { useInputGuard } from '../ui/effects/useInputGuard.ts'
+import { useReducedMotion } from '../ui/effects/useReducedMotion.ts'
 import { setSceneBgm } from '../ui/sound/player.ts'
 import type { StorySceneProps } from '../ui/story/types.ts'
 import type { StoryScene } from '../ui/view/storyView.ts'
@@ -97,6 +98,8 @@ function CastlePlayer({
     const found = pages.findLastIndex((p) => seenArt?.(String(p.id)) === true)
     return found < 0 ? 0 : pages.findIndex((p) => p.id === pages[found]?.id)
   })
+  const reduced = useReducedMotion()
+  const [arriving, setArriving] = useState(!reduced && index === 0 && scene.kind === 'road')
   const [hint, setHint] = useState(false)
   const page = pages[index]
   const id = page?.id ?? 0
@@ -146,6 +149,11 @@ function CastlePlayer({
   }, [index, pages, page])
   const currentLine = () => (page?.text ? { speaker: voice || null, text: page.text } : null)
   function move() {
+    // 登場中のタップは最初の文を表示するだけ。読み飛ばさない。
+    if (arriving && !reduced) {
+      setArriving(false)
+      return
+    }
     log.remember(page?.kind === 'letter' ? readLetter(castleLetter) : currentLine())
     if (page?.kind === 'letter') onLetterRead?.()
     setHint(false)
@@ -193,7 +201,7 @@ function CastlePlayer({
     )
   return (
     <section
-      className="cq"
+      className={arriving && !reduced ? 'cq st-arrive' : 'cq'}
       role="dialog"
       aria-label="魔王の城"
       aria-modal="true"
@@ -231,7 +239,14 @@ function CastlePlayer({
           {stage}
           {page.kind === 'address' && <div className="cq-address">いそへ</div>}
           {page.text && (
-            <div className="cq-copy" aria-live="polite" key={index}>
+            <div
+              className="cq-copy"
+              aria-live="polite"
+              key={index}
+              onAnimationEnd={(e) => {
+                if (e.target === e.currentTarget) setArriving(false)
+              }}
+            >
               {voice && (
                 <strong>
                   <Ruby text={voice} mode={mode} />

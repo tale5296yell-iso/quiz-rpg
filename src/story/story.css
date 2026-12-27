@@ -527,6 +527,7 @@
     --lift: 56px;
   }
 }
+.st-entrance,
 .st-mon-act,
 .st-mon-art {
   width: 100%;
@@ -563,6 +564,33 @@
   from {
     opacity: 0;
     transform: translateY(14px);
+  }
+}
+/* 初めの一度だけ、風景 → 相手 → 会話の順。退場や固有の身振りは外側に残す。 */
+@media (prefers-reduced-motion: no-preference) {
+  .st-arrive .st-layer {
+    animation: q-fade 1s ease-in-out both;
+  }
+  /* 同じ相手が次の文に残る間も外側の登場を再生し直さない。 */
+  :where(.st[data-scene="road"]) .st-mon {
+    animation: none;
+  }
+  :where(.st[data-scene="road"]) .st-entrance,
+  .cq-guide-art {
+    transform-origin: 50% 100%;
+    animation: st-approach 1.6s ease-in-out both;
+  }
+  .st-arrive :is(.cq-guide-art, .st-entrance) {
+    animation-delay: 0.4s;
+  }
+}
+@keyframes st-approach {
+  from {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+  55% {
+    opacity: 1;
   }
 }
 /* 道中の会話の終わり：窓が閉じる → 話していた子が、はねて道のわきへ下がる（旅の仲間は、いっしょに前へ） */

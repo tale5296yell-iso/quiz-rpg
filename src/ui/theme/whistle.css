@@ -207,6 +207,10 @@
   opacity: 0;
   pointer-events: none;
 }
+/* 胸を起こしたアマツバサの爪先と吹き出しの先に間を空ける。 */
+.wh-p-result .wh-mon:has([data-sprite="amatsubasa"]) {
+  translate: 0 -6px;
+}
 .wh-mon .monster-art-frame {
   --art-scale: 1;
 }

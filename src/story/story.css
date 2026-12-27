@@ -453,10 +453,6 @@
   --art-scale-cap: 1;
   height: clamp(120px, 68% - max(20px, env(safe-area-inset-bottom)) - 186px, 360px);
 }
-.st-mon [data-sprite="amatsubasa"] .monster-art-pic {
-  rotate: -8deg;
-  translate: 7% 0;
-}
 /* ゴウエンの五本の尾を広く見せ、短い画面では枠の高さで抑える。 */
 .st-mon-boss:has([data-sprite="gouen"]) {
   --mon-w: min(91%, 410px);

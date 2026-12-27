@@ -14,7 +14,10 @@ export const ROUTE_URLS = import.meta.glob<string>(
   { eager: true, query: '?no-inline', import: 'default' },
 )
 
-const questionModules = import.meta.glob<unknown>('./questions/*.json', { import: 'default' })
+const questionModules = import.meta.glob<unknown>(
+  ['./questions/*.json', '!./questions/nazonazo.json'],
+  { import: 'default' },
+)
 
 /**
  * 加工した絵（src/assets/art）の「名前 → ハッシュ付きの URL」の表（M8 の D5）。

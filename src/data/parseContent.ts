@@ -13,6 +13,7 @@ import {
   HANDMADE_GENRE_IDS,
   type HandmadeGenreId,
   PARTY_SIZE_MAX,
+  PLAYABLE_GENRE_IDS,
   type StarCounts,
   type Stars,
 } from '../game/types.ts'
@@ -509,7 +510,7 @@ function checkAreas(
     const others = zako.filter((m) => !theme.includes(m.weakness))
     const counts = new Map<GenreId, number>()
     for (const m of others) counts.set(m.weakness, (counts.get(m.weakness) ?? 0) + 1)
-    const allowed = Math.ceil(others.length / (GENRE_IDS.length - theme.length))
+    const allowed = Math.ceil(others.length / (PLAYABLE_GENRE_IDS.length - theme.length))
     for (const [genre, count] of counts) {
       if (count > allowed) {
         warning(where, `テーマ以外のザコの弱点が ${genre} に ${count} 種かたよっています`)

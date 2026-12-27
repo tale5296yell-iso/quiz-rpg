@@ -4,7 +4,7 @@ import type { GameContext } from '../../game/context.ts'
 import { shuffleChoices } from '../../game/questionPicker.ts'
 import { seedFromText } from '../../game/random.ts'
 import { sansuHistory } from '../../game/sansu/history.ts'
-import { GENRE_IDS, type GenreId } from '../../game/types.ts'
+import { type GenreId, PLAYABLE_GENRE_IDS } from '../../game/types.ts'
 
 // 答えの位置を固定せず、冒険の乱数も進めない。
 export function reviewChoices(question: Question) {
@@ -21,7 +21,7 @@ export type QuizEntry = {
 export function quizBook(save: Save, ctx: GameContext) {
   const current = save.run?.battle?.current
   const pending = current?.answered === null ? current.question : null
-  const genres = new Map<GenreId, QuizEntry[]>(GENRE_IDS.map((g) => [g, []]))
+  const genres = new Map<GenreId, QuizEntry[]>(PLAYABLE_GENRE_IDS.map((g) => [g, []]))
   let total = 0
   for (const question of ctx.content.questions) {
     const stat = save.questions.stats[question.id]

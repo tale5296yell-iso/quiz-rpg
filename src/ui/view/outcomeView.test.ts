@@ -10,18 +10,21 @@ import {
   fightUntilEnd,
   fresh,
   runOf,
+  toStageClear,
   veteran,
 } from '../../../tests/fixtures/play.ts'
 import { toPlainText } from '../../data/furigana.ts'
 import { loadContent } from '../../data/load.ts'
 import type { Save } from '../../data/saveSchema.ts'
+import { at } from '../../game/array.ts'
 import { BALANCE } from '../../game/balance.ts'
 import { createGameContext } from '../../game/context.ts'
+import { levelProgress } from '../../game/progression.ts'
 import { BATTLE } from '../../text/battle.ts'
 import { say } from '../../text/entry.ts'
 import { OUTCOME } from '../../text/screens.ts'
 import { battleView } from './battleView.ts'
-import { clearPages, clearSpellCards } from './bossClearView.ts'
+import { clearPages, clearSpellCards, progressBefore } from './bossClearView.ts'
 import {
   celebrationParty,
   nextPrompt,
@@ -257,6 +260,47 @@ describe('outcomeView', () => {
 })
 
 describe('stageLevelUps（ステージで上がったレベル。いその指摘）', () => {
+  it('初回の森で途中加入したキノコンの成長を面のまとめに残す', async () => {
+    const game = createGameContext(await loadContent(), BALANCE)
+    const clear = toStageClear(enter(fresh(), game), game)
+    expect(runOf(clear).startExp).toEqual([{ id: FIRST_COMPANION, exp: 0 }])
+    expect(clear.events.some((e) => e.type === 'levelUp')).toBe(false)
+    expect(outcomeView(clear, game)?.levelUps).toMatchObject([{ id: FIRST_COMPANION, to: 2 }])
+  })
+
+  it('ぬしの面も道中の成長を含め、上がらなかった子のバーは出発時から伸ばす', async () => {
+    const game = createGameContext(await loadContent(), BALANCE)
+    const area = game.index.areaById.get('forest')
+    if (!area) throw new Error('森がありません')
+    const last = area.stages.length - 1
+    const second = 'mokomoko-forest'
+    const evolve = BALANCE.party.evolveLevel
+    const before = at(BALANCE.expTable, evolve - 1) - 1
+    const base = veteran(3000, [FIRST_COMPANION, second])
+    const save: Save = {
+      ...base,
+      progress: {
+        ...base.progress,
+        reachedStage: { forest: last },
+        companions: base.progress.companions.map((m) =>
+          m.id === FIRST_COMPANION ? { ...m, exp: before } : m,
+        ),
+      },
+    }
+    let current = enter(save, game, 1, 'forest', last)
+    while (!battleOf(current).isBoss) {
+      const won = fightUntilEnd(current, game, true)
+      current = act(act(won, { type: 'next' }, game), { type: 'advance' }, game)
+    }
+    const clear = fightUntilEnd(current, game, true)
+    const view = outcomeView(clear, game)
+    if (!view?.cleared) throw new Error('ぬしに勝てません')
+    expect(clear.events.some((e) => e.type === 'levelUp')).toBe(false)
+    expect(view.levelUps).toMatchObject([{ id: FIRST_COMPANION, to: evolve, evolved: true }])
+    expect(progressBefore(clear, FIRST_COMPANION, view, game)).toBe(0)
+    expect(progressBefore(clear, second, view, game)).toBe(levelProgress(3000, BALANCE))
+  })
+
   it('ステージの頭の経験値と比べて、上がった仲間を出す', () => {
     const entered = enter(veteran(justBeforeLv2), ctx, 5)
     expect(runOf(entered).startExp).toEqual([{ id: FIRST_COMPANION, exp: justBeforeLv2 }])

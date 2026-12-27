@@ -224,7 +224,9 @@ export function sceneBgm(
   if (step?.bgm !== undefined) return step.bgm
   if (scene.kind === 'boss' && scene.first) return 'meet'
   // 章末は地図の上で再生する。手紙の前後で背後の地図の曲に戻さない。
-  if (scene.kind === 'won' || scene.kind === 'ending') return 'bond'
+  // 城の結末は勝利直後も中断からの再開も、足音や葉ずれなどの効果音だけ。
+  if (scene.kind === 'won' || scene.kind === 'ending')
+    return scene.areaId === 'castle' ? null : 'bond'
   return scene.kind === 'road' ? AREA_TRACKS[scene.areaId] : undefined
 }
 

@@ -48,7 +48,7 @@ const ZAKO = [
   {
     base: 'hinokiba',
     weakness: 'rika',
-    favorite: 'nazonazo',
+    favorite: 'sports',
     skill: 'steadyDouble',
     hpType: 'normal',
   },
@@ -56,7 +56,7 @@ const ZAKO = [
   { base: 'magutora', weakness: 'eigo', favorite: 'geijutsu', skill: 'chain', hpType: 'normal' },
   { base: 'kazandon', weakness: 'rekishi', favorite: 'tabemono', skill: 'cheer', hpType: 'sturdy' },
   { base: 'iwapyon', weakness: 'chiri', favorite: 'kotoba', skill: 'quickRead', hpType: 'normal' },
-  { base: 'ifrit', weakness: 'nazonazo', favorite: 'rekishi', skill: 'revive', hpType: 'normal' },
+  { base: 'ifrit', weakness: 'norimono', favorite: 'rekishi', skill: 'revive', hpType: 'normal' },
 ] as const
 const zakoId = (n: number) => `${ZAKO[n - 1]?.base ?? ''}-volcano`
 

@@ -18,6 +18,9 @@ export const GENRE_IDS = [
 ] as const
 export type GenreId = (typeof GENRE_IDS)[number]
 
+/** 旧セーブ・取り込み台帳ではなぞなぞの ID を読めるままにし、遊べる一覧から外す。 */
+export const PLAYABLE_GENRE_IDS: readonly GenreId[] = GENRE_IDS.filter((g) => g !== 'nazonazo')
+
 /** 自動生成するジャンル（問題のファイルを持たない。design.md 5.4） */
 export const GENERATED_GENRE_IDS = ['sansu'] as const satisfies readonly GenreId[]
 export type GeneratedGenreId = (typeof GENERATED_GENRE_IDS)[number]

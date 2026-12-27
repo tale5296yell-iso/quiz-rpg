@@ -36,7 +36,7 @@ const roster = [...zako, toyland.bossId, ...rare].map(monster)
 describe('おもちゃの国（M31）', () => {
   it('9面それぞれの道で4〜5戦。目安Lvと王冠3つがある', () => {
     expect(toyland.order).toBe(12)
-    expect(toyland.theme).toEqual(['nazonazo', 'norimono'])
+    expect(toyland.theme).toEqual(['geijutsu', 'norimono'])
     expect(toyland.stages.map((s) => s.fields)).toEqual(
       [1, 5, 6, 2, 7, 8, 3, 9, 4].map((n) => [`toyland-field-${n}`]),
     )
@@ -63,20 +63,20 @@ describe('おもちゃの国（M31）', () => {
       expect(index.rankById.get(m.id)).toBe(3)
     }
     expect(roster.map((m) => [m.baseId, m.weakness, m.favorite, m.skill, m.hpType])).toEqual([
-      ['pandama', 'nazonazo', 'geijutsu', 'favoriteCall', 'frail'],
+      ['pandama', 'geijutsu', 'kotoba', 'favoriteCall', 'frail'],
       ['komarisu', 'sports', 'sansu', 'starUp', 'frail'],
       ['ahiruppu', 'norimono', 'kotoba', 'quickRead', 'normal'],
-      ['pazushima', 'nazonazo', 'chiri', 'steadyDouble', 'normal'],
+      ['pazushima', 'geijutsu', 'chiri', 'steadyDouble', 'normal'],
       ['tsumikoara', 'sansu', 'ikimono', 'chain', 'sturdy'],
       ['kendawani', 'norimono', 'eigo', 'revive', 'normal'],
-      ['kurumimi', 'nazonazo', 'sports', 'quickRead', 'frail'],
+      ['kurumimi', 'geijutsu', 'sports', 'quickRead', 'frail'],
       ['banegaeru', 'rika', 'sports', 'double', 'normal'],
       ['kishabu', 'norimono', 'tabemono', 'cheer', 'sturdy'],
       ['achibashi', 'chiri', 'norimono', 'endure', 'sturdy'],
       ['burikinaito', 'eigo', 'rekishi', 'endure', 'sturdy'],
       ['tekagezaru', 'ikimono', 'kotoba', 'chain', 'normal'],
       ['tsugihagi', 'kotoba', 'rika', 'cover', 'sturdy'],
-      ['nikoperi', 'rika', 'nazonazo', 'surpriseBox', 'sturdy'],
+      ['nikoperi', 'rika', 'geijutsu', 'surpriseBox', 'sturdy'],
       ['merigo', 'geijutsu', 'norimono', 'expUp', 'frail'],
     ])
   })

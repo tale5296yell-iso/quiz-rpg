@@ -96,7 +96,7 @@ function withEnemyHp(save: Save, enemyHp: number): Save {
 
 /** 森のザコ戦に入り、敵の HP を1にして正解し、とどめの結果表示（「次へ」の前）まで進める */
 function finishingBlow(save: Save): Save {
-  const s = answerRight(choose(withEnemyHp(enter(save, ctx), 1), ctx), ctx)
+  const s = answerRight(choose(withEnemyHp(enter(save, ctx), 1), ctx, 'ikimono'), ctx)
   expect(battleOf(s).enemyHp).toBe(0)
   return s
 }

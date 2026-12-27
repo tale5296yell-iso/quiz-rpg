@@ -1,5 +1,5 @@
 import { useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { GENRE_IDS, type GenreId, STARS } from '../../game/types.ts'
+import { type GenreId, PLAYABLE_GENRE_IDS, STARS } from '../../game/types.ts'
 import { say } from '../../text/entry.ts'
 import { GENRE_TEXT } from '../../text/names.ts'
 import { BOOK } from '../../text/quizBook.ts'
@@ -184,7 +184,7 @@ export function QuizBook({
                 </div>
               </div>
               <div className="qb-grid">
-                {GENRE_IDS.map((g) => {
+                {PLAYABLE_GENRE_IDS.map((g) => {
                   const n = genres.get(g)?.length ?? 0
                   return (
                     <button

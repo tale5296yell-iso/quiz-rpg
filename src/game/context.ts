@@ -4,14 +4,21 @@
 
 import type { Area, Content, Monster, Question } from '../data/schema.ts'
 import type { Balance } from './balance.ts'
-import { GENERATED_GENRE_IDS, GENRE_IDS, type GenreId, STARS, type Stars } from './types.ts'
+import { isSuspended } from './questionAvailability.ts'
+import {
+  GENERATED_GENRE_IDS,
+  type GenreId,
+  PLAYABLE_GENRE_IDS,
+  STARS,
+  type Stars,
+} from './types.ts'
 
 export type QuestionIndex = {
   /** ジャンルごとの問題（コンテンツの並び順のまま） */
   readonly byGenre: ReadonlyMap<GenreId, readonly Question[]>
   /** ジャンル × ★ ごとの問題 */
   readonly byGenreStars: ReadonlyMap<string, readonly Question[]>
-  /** 問題が1問以上あるジャンル（自動生成のジャンルは常に含む。GENRE_IDS の順） */
+  /** 問題が1問以上あるジャンル（自動生成のジャンルは常に含む。PLAYABLE_GENRE_IDS の順） */
   readonly availableGenres: readonly GenreId[]
   readonly monsterById: ReadonlyMap<string, Monster>
   readonly areaById: ReadonlyMap<string, Area>
@@ -47,22 +54,23 @@ export function createGameContext(content: Content, balance: Balance): GameConte
     if (list === undefined) map.set(key, [q])
     else list.push(q)
   }
-  for (const q of content.questions) {
+  const questions = content.questions.filter((q) => !isSuspended(q))
+  for (const q of questions) {
     push(byGenre, q.genre, q)
     push(byGenreStars, genreStarsKey(q.genre, q.stars), q)
   }
   // 並びを決めるため、★の空の枠も作っておく
-  for (const genre of GENRE_IDS) {
+  for (const genre of PLAYABLE_GENRE_IDS) {
     for (const stars of STARS) {
       const key = genreStarsKey(genre, stars)
       if (!byGenreStars.has(key)) byGenreStars.set(key, [])
     }
   }
-  const availableGenres = GENRE_IDS.filter(
+  const availableGenres = PLAYABLE_GENRE_IDS.filter(
     (genre) => isGeneratedGenre(genre) || (byGenre.get(genre)?.length ?? 0) > 0,
   )
   return {
-    content,
+    content: { ...content, questions },
     balance,
     index: {
       byGenre,

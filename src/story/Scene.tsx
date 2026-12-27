@@ -566,22 +566,24 @@ export function Scene({
             }
             className={`st-mon ${joined ? 'st-mon-joined' : standsFar(steps[pictureIndex]) ? 'st-mon-far' : showBoss || scene.kind === 'won' || scene.kind === 'ending' ? 'st-mon-boss' : stage === COMPANION ? 'st-mon-with' : ''} ${light === null ? '' : `st-tint-${light}`} ${FLOATING[standing.baseId] ?? ''}`}
           >
-            <div
-              className={[
-                'st-mon-act',
-                backForChallenge || step.act === undefined ? '' : `st-act-${step.act}`,
-                !backForChallenge && step.flip === true ? 'st-flip' : '',
-                !backForChallenge && step.asleep === true ? 'st-asleep' : '',
-              ].join(' ')}
-            >
-              <MonsterArt
-                art={standing.art}
-                catalog={ctx.content.art}
-                label={toPlainText(standing.name)}
-                imageRef={fadeIn ? waitForPortrait : undefined}
-                className={fadeIn ? 'st-mon-art st-appear' : 'st-mon-art'}
-                emojiClassName="text-8xl"
-              />
+            <div className="st-entrance">
+              <div
+                className={[
+                  'st-mon-act',
+                  backForChallenge || step.act === undefined ? '' : `st-act-${step.act}`,
+                  !backForChallenge && step.flip === true ? 'st-flip' : '',
+                  !backForChallenge && step.asleep === true ? 'st-asleep' : '',
+                ].join(' ')}
+              >
+                <MonsterArt
+                  art={standing.art}
+                  catalog={ctx.content.art}
+                  label={toPlainText(standing.name)}
+                  imageRef={fadeIn ? waitForPortrait : undefined}
+                  className={fadeIn ? 'st-mon-art st-appear' : 'st-mon-art'}
+                  emojiClassName="text-8xl"
+                />
+              </div>
             </div>
           </div>
         ) : null}

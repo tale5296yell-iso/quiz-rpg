@@ -325,6 +325,33 @@ describe('録音した曲', () => {
     expect(start).toHaveBeenLastCalledWith(81)
   })
 
+  it.each(['別エリア', '音楽オフ', '非表示'])(
+    '%s にすると途中の再生位置を忘れる',
+    async (action) => {
+      const { clock, start } = recordedBrowser()
+      const player = await import('./player.ts')
+      player.setBgmEnabled(true)
+      player.setBgm({ id: 'forest', delayMs: 0 })
+      await vi.waitFor(() => expect(player.currentBgmId()).toBe('forest'))
+      clock.now = 5
+      player.setBgm({ id: 'battle', delayMs: 0 })
+      await vi.waitFor(() => expect(player.currentBgmId()).toBe('battle'))
+      if (action === '別エリア') player.setBgm({ id: 'cave', delayMs: 0 })
+      if (action === '音楽オフ') {
+        player.setBgmEnabled(false)
+        player.setBgmEnabled(true)
+      }
+      if (action === '非表示') {
+        player.setPageHidden(true)
+        player.setPageHidden(false)
+      }
+      clock.now = 13
+      player.setBgm({ id: 'forest', delayMs: 0 })
+      await vi.waitFor(() => expect(player.currentBgmId()).toBe('forest'))
+      expect(start).toHaveBeenLastCalledWith(13)
+    },
+  )
+
   it('楽譜の道中曲もクリア曲の終了後に続きから鳴らす', async () => {
     const { clock, start, createBufferSource } = recordedBrowser(true)
     const player = await import('./player.ts')

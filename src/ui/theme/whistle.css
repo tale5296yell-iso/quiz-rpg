@@ -1,7 +1,4 @@
-/* 呼び笛（M20 の D7・D9）。演出は試作（artifact HABstE6GM7s2t3K3Gmtqcq）の流れと見た目。
-   場面は .wh-p-<場面>（blow・peer・omen・up・approach・closed・open・result）、種類は .wh-k-<zako|rare|boss>。
-   動かすのは transform・opacity が中心（影絵の filter は止まったまま）。 */
-
+/* 呼び笛。道の風景を奥に残し、仲間の前後で光を重ねる。 */
 .wh-overlay {
   position: fixed;
   inset: 0;
@@ -11,7 +8,7 @@
   justify-content: center;
   background: #000;
   animation: q-fade 0.25s ease-out;
-  --fog: rgb(255 255 255 / 0.7);
+
   --glow: #fff7c8;
   --ray: rgb(255 250 220 / 0.45);
 }
@@ -34,7 +31,7 @@
   justify-items: center;
   row-gap: 6px;
   width: 100%;
-  max-width: 520px;
+  max-width: max(520px, 80dvh);
   height: 100%;
   margin: 0;
   padding: max(10px, env(safe-area-inset-top)) 0 max(10px, env(safe-area-inset-bottom));
@@ -47,7 +44,7 @@
 .wh-skip {
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: 2;
   background: transparent;
   border: 0;
   cursor: pointer;
@@ -69,39 +66,77 @@
   transform: scale(1.22);
 }
 
-/* 霧（ふつう白・レアは金） */
-.wh-fog {
+/* 色と光は同じ座標系で重ね、前景の虹を手前に通す。 */
+.wh-magic {
   position: absolute;
-  top: 30%;
-  left: -20%;
-  right: -20%;
-  height: 40%;
-  background: radial-gradient(ellipse at 50% 55%, var(--fog), transparent 62%);
-  filter: blur(6px);
-  opacity: 0;
-  transition: opacity 0.9s;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
-.wh-deep .wh-fog {
-  opacity: 0.55;
+.wh-overlay:not(.wh-p-result) .wh-stage {
+  padding: 0;
 }
-.wh-k-rare.wh-p-omen:not(.wh-up),
-.wh-k-rare.wh-p-up,
-.wh-k-rare.wh-p-approach,
-.wh-k-rare.wh-p-closed,
-.wh-k-rare.wh-p-open,
-.wh-k-rare.wh-p-result {
-  --fog: rgb(255 214 90 / 0.85);
+.wh-overlay:not(.wh-p-result) .wh-mon {
+  position: absolute;
+  grid-row: auto;
+  top: 43.33%;
+  left: 50%;
+  translate: -50% -50%;
+  width: min(84%, 47dvh);
+  height: 43%;
+  transform-origin: center;
 }
-.wh-p-result .wh-fog {
-  opacity: 0;
+.wh-overlay:not(.wh-p-result) .wh-mon-art {
+  align-items: center;
 }
-.wh-k-rare.wh-p-result .wh-fog {
-  opacity: 0.35;
+.wh-overlay:not(.wh-p-result) .monster-art-shadow {
+  display: none;
 }
-.wh-k-boss:not(.wh-p-blow):not(.wh-p-peer) .wh-fog {
-  opacity: 0.2;
+.wh-p-approach .wh-mon-shadow .monster-art {
+  filter: brightness(0) drop-shadow(0 0 14px #cab8ffab);
 }
-
+.wh-name {
+  position: absolute;
+  top: 69%;
+  width: min(96%, 56dvh);
+  text-align: center;
+  visibility: hidden;
+  color: #fffde1;
+  font-weight: 700;
+  font-size: clamp(18px, 5.5cqw, 30px);
+  text-shadow:
+    0 2px 3px #000,
+    0 0 9px #0c2942;
+}
+.wh-ribbon {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.wh-join {
+  margin-top: 1%;
+  line-height: 1.7;
+}
+.wh-p-open:not(.wh-reduced) .wh-name {
+  visibility: visible;
+  animation: wh-in 0.36s ease-out both;
+}
+.wh-p-result .wh-name {
+  visibility: visible;
+  position: relative;
+  grid-row: 1;
+  top: auto;
+  width: min(92%, 42dvh);
+}
+.wh-p-result .wh-banner {
+  display: none;
+}
+.wh-overlay:not(.wh-p-result) .wh-banner {
+  position: absolute;
+  top: max(5%, env(safe-area-inset-top));
+  grid-row: auto;
+}
 /* ぬし：音が止まり、空が暗くなる（予兆の途中から） */
 .wh-dim {
   position: absolute;
@@ -139,7 +174,6 @@
   transition: opacity 0.4s;
   animation: wh-spin 14s linear infinite;
 }
-.wh-p-open .wh-rays,
 .wh-p-result .wh-rays {
   opacity: 1;
 }
@@ -192,78 +226,27 @@
 .wh-p-result .wh-mon {
   opacity: 1;
 }
-/* 影絵が奥から、はずみながら近づく（ぬしは3歩で重く） */
+/* 画面中央の光の奥からせり出し、開眼で少し跳ねる。 */
 .wh-p-approach .wh-mon {
-  /* 道の中央に集まった光の粒の手前に影を出す。 */
-  z-index: 1;
-  transform-origin: center;
-  animation: wh-approach 1.3s linear both;
+  animation: wh-approach 1.45s ease-out both;
 }
 .wh-k-boss.wh-p-approach .wh-mon {
-  animation: wh-approach-boss 1.9s linear both;
+  animation-duration: 2.05s;
 }
 @keyframes wh-approach {
-  0% {
-    opacity: 0.2;
-    translate: 0 var(--wh-origin-y);
-    transform: scale(0.07);
+  from {
+    opacity: 0;
+    transform: translateY(15.51%) scale(0.17);
   }
-  10% {
-    transform: translateY(-2%) scale(0.09);
-  }
-  20% {
-    opacity: 0.8;
-    translate: 0 var(--wh-origin-y);
-    transform: translateY(0) scale(0.13);
-  }
-  30% {
-    transform: translateY(-4%) scale(0.2);
-  }
-  40% {
-    transform: translateY(0) scale(0.27);
-  }
-  50% {
-    transform: translateY(-5%) scale(0.37);
-  }
-  60% {
+  48% {
     opacity: 1;
-    transform: translateY(0) scale(0.48);
-  }
-  70% {
-    transform: translateY(-6%) scale(0.6);
-  }
-  80% {
-    transform: translateY(0) scale(0.72);
+    transform: scale(0.8);
   }
   90% {
-    transform: translateY(-5%) scale(0.86);
+    transform: scale(0.88);
   }
-  100% {
-    opacity: 1;
-    translate: 0 0;
-    transform: scale(1);
-  }
-}
-@keyframes wh-approach-boss {
-  0% {
-    opacity: 0.2;
-    translate: 0 var(--wh-origin-y);
-    transform: scale(0.07);
-  }
-  20% {
-    translate: 0 var(--wh-origin-y);
-  }
-  33% {
-    opacity: 1;
-    transform: scale(0.18);
-  }
-  66% {
-    transform: scale(0.5);
-  }
-  100% {
-    opacity: 1;
-    translate: 0 0;
-    transform: scale(1);
+  to {
+    transform: scale(1.06);
   }
 }
 /* 光って、目を閉じた絵 → ぱちっと目が開く */
@@ -279,40 +262,14 @@
   }
 }
 
-.wh-flash {
-  position: absolute;
-  inset: 0;
-  background: #fff;
-  opacity: 0;
-  pointer-events: none;
-}
-.wh-p-closed .wh-flash {
-  animation: wh-flash 0.52s ease-out;
-}
-@keyframes wh-flash {
-  50% {
-    opacity: 0.95;
-  }
-}
-
-/* 光の粒（canvas） */
-.wh-sparks,
-.wh-sparks canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-/* 笛を吹く：大きな笛と音符 */
+/* 音が光に変わる位置で、笛を奥に引く。 */
 .wh-whistle {
   position: absolute;
-  top: 56%;
+  top: 50%;
   left: 50%;
-  width: 52%;
+  width: min(60%, 34dvh);
   translate: -50% -50%;
-  animation: wh-blow 0.7s ease-out both;
+  animation: wh-blow 1.48s ease-in-out both;
 }
 .wh-whistle .wh-icon {
   width: 100%;
@@ -320,54 +277,23 @@
   aspect-ratio: 1.47;
 }
 @keyframes wh-blow {
-  0% {
+  from {
     opacity: 0;
-    transform: scale(0.7) rotate(0);
+    transform: scale(0.72) translateY(20%);
   }
-  60% {
+  35% {
     opacity: 1;
-    transform: scale(1.12) rotate(-10deg);
+    transform: rotate(4deg) scale(0.95);
   }
-  100% {
+  62% {
     opacity: 1;
-    transform: scale(1.05) rotate(-6deg);
+    transform: rotate(-6deg) scale(1.08);
   }
-}
-.wh-note {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  font-size: 28px;
-  font-style: normal;
-  color: #fff;
-  text-shadow: 0 0 8px #ffe78a;
-  opacity: 0;
-  animation: wh-note 1.3s ease-out both;
-  animation-delay: calc(var(--i) * 110ms);
-}
-@keyframes wh-note {
-  20% {
-    opacity: 1;
-  }
-  100% {
+  to {
     opacity: 0;
-    transform: translate(var(--dx), -200px);
+    transform: translateY(55%) scale(0.32);
   }
 }
-
-.wh-calling {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 10%;
-  font-size: 22px;
-  font-weight: 900;
-  text-align: center;
-  color: #fff;
-  text-shadow: 0 2px 6px #000;
-  animation: q-fade 0.4s ease-out;
-}
-
 /* 帯：めずらしい モンスター！・ぬしが 来た！！ */
 .wh-banner {
   position: relative;
@@ -411,65 +337,18 @@
   background: rgb(0 0 0 / 0.45);
 }
 
-/* ぬし：予兆で地面が揺れ、近づくとき3歩ごとに揺れる */
-.wh-k-boss.wh-p-omen .wh-bg,
-.wh-k-boss.wh-p-omen .wh-mon {
-  animation: wh-shake 0.12s linear 0.95s infinite;
-}
-.wh-k-boss.wh-p-approach .wh-bg {
-  animation: wh-stomp 1.9s linear both;
-}
-@keyframes wh-shake {
-  0% {
-    translate: 0 0;
-  }
-  25% {
-    translate: -5px 3px;
-  }
-  50% {
-    translate: 4px -3px;
-  }
-  75% {
-    translate: -3px -4px;
-  }
-}
-@keyframes wh-stomp {
-  0%,
-  28%,
-  38%,
-  61%,
-  71%,
-  94%,
-  100% {
-    translate: 0 0;
-  }
-  31%,
-  64%,
-  97% {
-    translate: -6px 4px;
-  }
-  34%,
-  67% {
-    translate: 5px -4px;
-  }
-}
-
 .wh-icon {
   width: 72px;
   height: 45px;
 }
 
 /* 動きを減らす：ズーム・揺れ・はずみをなくし、影絵 → 目を閉じた絵 → 結果 だけ */
-.wh-reduced.wh-p-approach .wh-mon {
-  translate: 0 var(--wh-origin-y);
-}
 .wh-reduced .wh-bg {
   transition: none;
 }
 .wh-reduced .wh-mon,
 .wh-reduced .wh-bg,
 .wh-reduced .wh-rays,
-.wh-reduced .wh-flash,
 .wh-reduced .wh-banner {
   animation: none !important;
 }

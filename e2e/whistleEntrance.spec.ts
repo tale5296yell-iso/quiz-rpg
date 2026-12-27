@@ -15,19 +15,24 @@ test('呼び笛で同じ子を続けて呼んでも、ぬしを呼んでも影�
     await page.getByRole('button', { name: 'よぶ', exact: true }).click()
     await panel.click()
     // 描画速度によらず、近づく動きの先頭で座標を比べる。
-    const offset = await page.locator('.wh-p-approach .wh-mon-shadow').evaluate((el) => {
-      const animation = el.getAnimations()[0]
-      if (!animation) throw new Error('登場の動きがありません')
+    const position = await page.waitForFunction(() => {
+      const el = document.querySelector('.wh-p-approach .wh-mon-shadow')
+      const animation = el?.getAnimations()[0]
+      if (!el || !animation) return null
       animation.pause()
       animation.currentTime = 0
       const box = el.getBoundingClientRect()
-      return Math.hypot(
-        box.x + box.width / 2 - innerWidth / 2,
-        box.y + box.height / 2 - innerHeight / 2,
-      )
+      return {
+        offset: Math.hypot(
+          box.x + box.width / 2 - innerWidth / 2,
+          box.y + box.height / 2 - innerHeight / 2,
+        ),
+      }
     })
-    expect(offset, id).toBeLessThan(2)
+    expect((await position.jsonValue()).offset, id).toBeLessThan(2)
     await page.locator('.wh-skip').click()
+    await expect(page.locator('.wh-stage[data-area="forest"] .wh-ribbon')).toBeVisible()
+    await expect(page.locator('.wh-magic')).toHaveCount(0)
     await page.locator('.wh-card .cbtn-primary').click()
     await expect(page.locator('.wh-overlay')).toHaveCount(0)
   }

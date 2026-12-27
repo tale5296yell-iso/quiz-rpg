@@ -1,7 +1,5 @@
 // 呼び笛の演出と結果の窓（M20 の D9）。どの画面の上にも重ねる（App が出す）。
-// 流れは試作（artifact HABstE6GM7s2t3K3Gmtqcq。いそ「意外と良い」）のとおり：吹いたエリアの道の絵を舞台に、
-// 笛 → 道の奥へ（ズームと霧）→ 予兆（ふつう白・レア虹と金の霧・ぬしは暗く揺れる）→ 影絵が奥から近づく
-// → 光って目を閉じた絵 → ぱちっと目が開く → 結果（舞台の上に札）。
+// 光の軌跡は仲間の前後、名前はエリアの紋章入りリボンに描く。
 // 1回目の笛は飛ばせない。2回目からは舞台を押すと結果へ。動きを減らす設定では、影絵 → 目を閉じた絵 → 結果 だけ。
 // 状態はすでに保存済み（吹いた時点）。ここは見せるだけ。閉じると whistleSeen。
 
@@ -31,10 +29,60 @@ import {
   whistleTimeline,
 } from '../../view/whistleView.ts'
 import { WhistleIcon } from './WhistleIcon.tsx'
-import { type SparkBurst, type SparkEmit, WhistleSparks } from './WhistleSparks.tsx'
+import { WhistleRibbon } from './WhistleRibbon.tsx'
+import { createMagic } from './whistleMagic.ts'
 
-/** 笛から出る音符（試作の6つ） */
-const NOTES = [0, 1, 2, 3, 4, 5] as const
+// 光の時刻を各場面に合わせる。格上げやぬしの長い予兆でも開眼と光がずれないようにする。
+const cues = {
+  blow: 0,
+  peer: 1.1,
+  omen: 2,
+  up: 2.38,
+  approach: 3,
+  closed: 4.45,
+  open: 4.97,
+  result: 6.42,
+}
+function useMagic(
+  kind: WhistleResult['kind'],
+  upgrade: boolean,
+  phase: WhistlePhase,
+  next: WhistlePhase,
+  ms: number,
+  reduced: boolean,
+) {
+  const back = useRef<HTMLCanvasElement>(null)
+  const front = useRef<HTMLCanvasElement>(null)
+  const draw = useRef<ReturnType<typeof createMagic> | null>(null)
+  const active = !reduced && phase !== 'result'
+  useLayoutEffect(() => {
+    if (!active || !back.current || !front.current) return
+    draw.current = createMagic(back.current, front.current)
+    return () => {
+      draw.current = null
+    }
+  }, [active])
+  useLayoutEffect(() => {
+    const paint = draw.current
+    if (!active || !paint || !ms) return
+    const start = performance.now()
+    const from = cues[phase],
+      to = cues[next]
+    let frame = 0,
+      last = -Infinity
+    const tick = (now: number) => {
+      const u = Math.min(1, Math.max(0, (now - start) / ms))
+      if (now - last >= 1000 / 32 || u === 1) {
+        paint(from + (to - from) * u, kind, upgrade)
+        last = now
+      }
+      if (u < 1) frame = requestAnimationFrame(tick)
+    }
+    tick(start)
+    return () => cancelAnimationFrame(frame)
+  }, [kind, upgrade, phase, next, ms, active])
+  return { back, front, active }
+}
 
 export function WhistleOverlay({
   result,
@@ -57,23 +105,14 @@ export function WhistleOverlay({
   const [step, setStep] = useState(0)
   const phase: WhistlePhase = timeline[step]?.phase ?? 'result'
   const kind = result.kind
-  const monsterRef = useRef<HTMLSpanElement>(null)
-  useLayoutEffect(() => {
-    if (phase !== 'approach') return
-    const monster = monsterRef.current
-    const stage = monster?.offsetParent
-    if (!monster || !(stage instanceof HTMLElement)) return
-    // 結果の札が増えると着地点が上がる。変形前の中心と舞台中央の差だけ、出発点を補正する。
-    const measure = () => {
-      const center = monster.offsetTop + monster.offsetHeight / 2
-      monster.style.setProperty('--wh-origin-y', `${stage.clientHeight / 2 - center}px`)
-    }
-    measure()
-    const observer = new ResizeObserver(measure)
-    observer.observe(stage)
-    observer.observe(monster)
-    return () => observer.disconnect()
-  }, [phase])
+  const magic = useMagic(
+    kind,
+    result.upgrade,
+    phase,
+    timeline[step + 1]?.phase ?? 'result',
+    timeline[step]?.ms ?? 0,
+    reduced,
+  )
   const refill = starRatio(result.shards, result.cost)
   useEffect(() => {
     const ms = timeline[step]?.ms ?? 0
@@ -96,33 +135,6 @@ export function WhistleOverlay({
   const skip = () => {
     if (!result.first && phase !== 'result') setStep(timeline.length - 1)
   }
-  // 光の粒（試作）：予兆で流し、笛と目が開いたときに はじける
-  const emit: SparkEmit | null =
-    phase === 'omen'
-      ? kind === 'boss'
-        ? { color: 'red', speed: 2.4, rate: 3 }
-        : kind === 'rare' && !result.upgrade
-          ? { color: 'rainbow', speed: 2.2, rate: 3 }
-          : { color: 'white', speed: kind === 'rare' ? 2.2 : 1.4, rate: 2 }
-      : phase === 'up' || (phase === 'approach' && kind === 'rare')
-        ? { color: 'rainbow', speed: 2.6, rate: 4 }
-        : phase === 'approach' && kind === 'boss'
-          ? { color: 'red', speed: 2.4, rate: 2 }
-          : null
-  const burst: SparkBurst | null =
-    phase === 'blow'
-      ? { key: 'blow', color: 'white', speed: 3, count: 24, y: 0.56 }
-      : phase === 'up'
-        ? { key: 'up', color: 'rainbow', speed: 6, count: 90, y: 0.5 }
-        : phase === 'open' || phase === 'result'
-          ? {
-              key: 'open',
-              color: kind === 'rare' ? 'rainbow' : kind === 'boss' ? 'gold' : 'white',
-              speed: kind === 'zako' ? 4 : 7,
-              count: kind === 'zako' ? 60 : 140,
-              y: 0.6,
-            }
-          : null
   const fieldUrl = backdropUrl(result.field ?? undefined, ART_URLS)
   const name = result.monster.name
   const label = toPlainText(name)
@@ -150,14 +162,12 @@ export function WhistleOverlay({
       <span className="wh-bg" aria-hidden="true">
         {fieldUrl !== null ? <img src={fieldUrl} alt="" draggable={false} /> : null}
       </span>
-      <span className="wh-fog" aria-hidden="true" />
       <span className="wh-dim" aria-hidden="true" />
       <span className="wh-rays" aria-hidden="true" />
-      <span
-        ref={monsterRef}
-        className={`wh-mon ${shown ? '' : 'wh-mon-shadow'}`}
-        aria-hidden="true"
-      >
+      {magic.active ? (
+        <canvas className="wh-magic" ref={magic.back} width={540} height={960} />
+      ) : null}
+      <span className={`wh-mon ${shown ? '' : 'wh-mon-shadow'}`} aria-hidden="true">
         <MonsterArt
           art={result.monster.art}
           catalog={catalog}
@@ -166,35 +176,23 @@ export function WhistleOverlay({
           className="wh-mon-art"
         />
       </span>
-      <WhistleSparks emit={emit} burst={burst} disabled={reduced} />
-      <span className="wh-flash" aria-hidden="true" />
-      {phase === 'blow' ? (
+      {phase === 'blow' || phase === 'peer' ? (
         <span className="wh-whistle" aria-hidden="true">
           {/* 光った星から始める（今の保存は、もう かけらを使った後の値。M22 の D7） */}
           {story === null ? <WhistleIcon /> : <story.WhistleStar fill={1} className="ws-blow" />}
-          {NOTES.map((i) => (
-            <i
-              key={i}
-              className="wh-note"
-              style={{ '--i': i, '--dx': `${(i % 2 ? 1 : -1) * (20 + i * 9)}px` } as CSSProperties}
-            >
-              {i % 2 ? '♪' : '♫'}
-            </i>
-          ))}
         </span>
       ) : null}
-      {/* 星の光が、音と一緒に道の奥へ飛んでいく（この光の先から、だれかが来る） */}
-      {story !== null && (phase === 'blow' || phase === 'peer') ? (
-        <span key="fly" className="ws-fly" aria-hidden="true">
-          <i />
-          <i />
-        </span>
+      {magic.active ? (
+        <canvas className="wh-magic" ref={magic.front} width={540} height={960} />
       ) : null}
-      {phase === 'peer' || phase === 'omen' || phase === 'up' ? (
-        <span className="wh-calling ruby-lines">
-          <Ruby text={say(WHISTLE.calling)} mode={mode} />
-        </span>
-      ) : null}
+      <div className="wh-name" aria-hidden="true">
+        <WhistleRibbon area={result.areaId} name={label} />
+        {phase === 'open' && !reduced ? (
+          <div className="wh-join">
+            <Ruby text={say(result.isNew ? WHISTLE.revealNew : WHISTLE.revealAgain)} mode={mode} />
+          </div>
+        ) : null}
+      </div>
       {banner !== null ? (
         <span className={`wh-banner ${kind === 'boss' ? 'wh-banner-boss' : ''}`}>
           <Ruby text={say(banner)} mode={mode} />
@@ -210,12 +208,12 @@ export function WhistleOverlay({
 
   return (
     <div
-      className={`wh-overlay wh-k-${kind} wh-p-${phase} ${deep ? 'wh-deep' : ''} ${result.upgrade ? 'wh-up' : ''} ${reduced ? 'wh-reduced' : ''}`}
+      className={`wh-overlay wh-k-${kind} wh-p-${phase} ${deep ? 'wh-deep' : ''} ${reduced ? 'wh-reduced' : ''}`}
       role="dialog"
       aria-modal="true"
       aria-label={toPlainText(say(WHISTLE.calling))}
     >
-      <div className="wh-stage" style={frame}>
+      <div className="wh-stage" data-area={result.areaId} style={frame}>
         {stage}
         {!result.first && phase !== 'result' ? (
           <button
@@ -225,7 +223,7 @@ export function WhistleOverlay({
             aria-label={toPlainText(say(COMMON.skip))}
           />
         ) : null}
-        {/* 結果：上から 帯・モンスター・せりふの吹き出し・窓 の4段（grid）。モンスターと窓は重ならない（UI レビュー 2026-12-12） */}
+        {/* 結果：上から リボン・モンスター・せりふの吹き出し・窓 の4段（grid）。モンスターと窓は重ならない（UI レビュー 2026-12-12） */}
         {quote !== null ? (
           <p className="wh-say ruby-lines">
             <Ruby text={say(quote)} mode={mode} />

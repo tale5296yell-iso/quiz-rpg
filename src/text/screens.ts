@@ -323,6 +323,7 @@ export const TRAINING = {
   gained: t('label', '{金|きん}の はね +<n>'),
   /** 経験値・かけらと並べて1段に収めるときの短い形 */
   gainedShort: t('label', 'はね +<n>'),
+  runBlocked: t('label', '{続|つづ}きを {終|お}えてね'),
   noFeathers: t('label', 'クリアで 1{枚|まい}'),
   /** 修行の途中に、ステージの札を開いたとき */
   runFirst: t('bubble', '{修行|しゅぎょう}の {続|つづ}きを {終|お}えてからね'),
@@ -528,16 +529,16 @@ export const WHISTLE = {
   /** ステージ一覧の笛のボタン */
   button: t('half', '{呼|よ}び{笛|ぶえ}'),
   shards: t('label', '{星|ほし}の かけら <n>'),
-  /** 笛のボタンの下：かけらが足りない・ほかのエリアの続きがある */
+  /** 笛のボタンの下：かけらが足りない */
   need: t('label', 'かけら あと <n>{個|こ}'),
   /** 吹く前の確かめの窓（誤タップを防ぐ一手間。いその指摘 2026-12-12） */
   confirmTitle: t('wide', '{呼|よ}び{笛|ぶえ}を {吹|ふ}く？'),
   confirmCost: t('label', '{星|ほし}の かけらを <n>{個|こ} {使|つか}うよ'),
   confirmLevel: t('label', 'どの {子|こ}も Lv<n> {以上|いじょう}で {来|く}るよ'),
   confirmWho: t('label', '{来|く}るかも しれない {仲間|なかま}'),
+  confirmReserve: t('label', '{新|あたら}しい {仲間|なかま}は {控|ひか}えに {入|はい}るよ'),
   confirmGo: t('half', '{吹|ふ}く！'),
   confirmCancel: t('half', 'やめる'),
-  runBlocked: t('label', '{続|つづ}きを {終|お}えてね'),
   /** ステージクリアの画面の一言 */
   clearHint: t('label', '{笛|ふえ}で {呼|よ}べるよ（ステージ{一覧|いちらん}で）'),
   /** 母の窓（1回目の笛。story.md 5章。M22 のプロローグで置き換える） */
@@ -570,6 +571,8 @@ export const WHISTLE = {
   shardsShort: t('label', 'かけら +<n>'),
   shardsGained: t('label', '{星|ほし}の かけら ＋<n>'),
   shardsLabel: t('label', '{星|ほし}の かけら'),
+  reserve: t('label', '{控|ひか}えに {入|はい}ったよ'),
+  hpKept: t('label', '{残|のこ}りの HPは そのまま'),
   partyIn: t('label', '{連|つ}れていく {仲間|なかま}に {入|はい}ったよ'),
   /** 1回目の笛の後の案内（1回）。物語の場面の文なので、言葉は「こめる・友だち」のまま（story.md 14.3 の T14。いその決定。字は常用漢字の決まりで漢字＋ふりがな） */
   guide: t(

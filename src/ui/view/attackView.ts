@@ -13,6 +13,18 @@ export function levelAttackRate(level: number, balance: Balance): string {
 
 export type AttackRise = { readonly was: string; readonly rate: string }
 
+/** 笛でもレベルが上がり、戦闘だけの伸びを一続きにできない場合は区間を分ける。 */
+export type BattleAttackRise = AttackRise & { readonly previous?: readonly AttackRise[] }
+
+export function appendBattleRise(
+  before: BattleAttackRise | undefined,
+  next: AttackRise,
+): BattleAttackRise {
+  if (!before) return next
+  if (before.rate === next.was) return { ...before, rate: next.rate }
+  return { ...next, previous: [...(before.previous ?? []), { was: before.was, rate: before.rate }] }
+}
+
 /** 一度に複数レベル上がったときも、最初と最後だけを比べる。 */
 export function attackRise(from: number, to: number, balance: Balance): AttackRise {
   return { was: levelAttackRate(from, balance), rate: levelAttackRate(to, balance) }

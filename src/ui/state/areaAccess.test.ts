@@ -105,6 +105,44 @@ it('本番では一覧・直接開始・修行・笛を止め、切替拒否時�
     'observatory',
   )
 })
+it.each(['observatory', 'castle'])(
+  '別のエリア（%s）の続きがあっても、開いた森の一覧から森の笛だけを吹ける',
+  (id) => {
+    const player = enter(
+      {
+        ...save,
+        progress: {
+          ...save.progress,
+          whistle: { given: true, pity: {} },
+          shards: BALANCE.whistle.cost,
+        },
+        bestiary: {
+          ...save.bestiary,
+          'mokomoko-forest': { status: 'met', defeated: 1, favoriteKnown: false },
+        },
+      },
+      ctx,
+      1,
+      id,
+    )
+    const early = stages(loaded(player), 'forest')
+    const body = { type: 'blowWhistle', areaId: 'forest', seed: 3 } as const
+    const elsewhere = stages(early, 'observatory')
+    expect(game(elsewhere, body)).toBe(elsewhere)
+    const blown = game(early, body)
+    expect(blown).toMatchObject({ route: 'stages', stageAreaId: 'forest' })
+    const after = currentSave(blown)
+    expect(after?.events).toContainEqual(
+      expect.objectContaining({ type: 'whistleBlown', areaId: 'forest' }),
+    )
+    expect(after?.run?.areaId).toBe(id)
+    expect(after?.run?.battle).toEqual(player.run?.battle)
+    expect(appReducer(blown, { type: 'navigate', route: 'play', now }).route).toBe(
+      paused.includes(id) ? 'stages' : 'play',
+    )
+  },
+)
+
 it('途中の戦闘・修行は再開を止め、休止解除でそのまま再開。確認後の前半への切替は可能', () => {
   const training = act(
     save,

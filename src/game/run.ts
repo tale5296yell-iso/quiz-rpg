@@ -44,6 +44,7 @@ import { updateMissions } from './missions.ts'
 import {
   activeMembers,
   allFainted,
+  companionExp,
   companionInfo,
   freshMembers,
   healedMembers,
@@ -161,7 +162,7 @@ export type ActionBody =
   | { readonly type: 'restartStage'; readonly firstZako?: string }
   /** ステージクリアの後、次のステージの頭へ */
   | { readonly type: 'nextStage'; readonly firstZako?: string }
-  /** 呼び笛を吹く（ステージ一覧から。run がないときだけ。seed は画面が作る。M20 の D3） */
+  /** 呼び笛を吹く（ステージ一覧から。中断した挑戦は残す。seed は画面が作る。M20 の D3） */
   | { readonly type: 'blowWhistle'; readonly areaId: string; readonly seed: number }
   /** 1回目の笛（母の窓から。かけらを使わない。森のステージ1のクリアの後。M20 の D7） */
   | { readonly type: 'firstWhistle'; readonly seed: number }
@@ -180,7 +181,16 @@ export function step(save: Save, action: Action, ctx: GameContext): Save {
   if (action.seq !== save.eventSeq) return save
   const outcome = apply(save, action, ctx)
   if (outcome === null) return save
-  return { ...outcome.save, events: [...outcome.events], eventSeq: save.eventSeq + 1 }
+  // 同じ面の間だけ、笛で増えた経験値・レベル・仲よし★を今回の出来事より前に残す。
+  // 控えも「こうたい」で参加できる。別の面や最初からのやり直しには引き継がない。
+  const continuing =
+    save.run &&
+    outcome.save.run &&
+    action.type !== 'blowWhistle' &&
+    action.type !== 'nextStage' &&
+    !(action.type === 'restartStage' && stageNumber(save.run) !== null)
+  const history = continuing ? save.events.filter(whistleGrowth) : []
+  return { ...outcome.save, events: [...history, ...outcome.events], eventSeq: save.eventSeq + 1 }
 }
 
 /**
@@ -273,6 +283,10 @@ function apply(save: Save, action: Action, ctx: GameContext): Outcome | null {
 
 // ── 呼び笛（M20 の D3・D7） ──
 
+function whistleGrowth(e: GameEvent): boolean {
+  return e.type === 'whistleBlown' && !e.first && !e.isNew
+}
+
 /** 笛を吹く。かけらを引き、来た子を仲間に入れる（1つの状態の変化。乱数は画面の seed。run の乱数は動かさない） */
 function blowWhistle(save: Save, areaId: string, seed: number, ctx: GameContext): Outcome | null {
   const area = ctx.index.areaById.get(areaId)
@@ -285,7 +299,30 @@ function blowWhistle(save: Save, areaId: string, seed: number, ctx: GameContext)
     progress: { ...save.progress, shards: save.progress.shards - ctx.balance.whistle.cost },
   }
   const out = arrive(paid, area, rolled.id, rolled.kind, false, ctx)
-  return { save: out.save, events: [out.event] }
+  const run = save.run
+  if (!run) return { save: out.save, events: [out.event] }
+
+  // 笛で育った分（平均レベルへの追いつきも含む）は、面をクリアしたときの経験値に数えない。
+  const id = rolled.id
+  const exp = companionExp(out.save, id)
+  const delta = exp - companionExp(save, id)
+  const startExp = run.startExp.map((entry) =>
+    entry.id === id ? { id, exp: entry.exp + delta } : entry,
+  )
+  if (startExp.length && !startExp.some((entry) => entry.id === id)) startExp.push({ id, exp })
+
+  // 進化で必要な正解数が減った場合だけ、再読込時と同じ上限に揃える。気絶・残りHPはそのまま。
+  const info = companionInfo(out.save, id, ctx)
+  const members = run.members.map((m) =>
+    m.id === id && info && m.cooldown > info.cooldown ? { ...m, cooldown: info.cooldown } : m,
+  )
+  // 結果の窓には末尾の一回だけを出す。成長の記録には追いつき分も含める。
+  const events = save.events.filter((e) => e.type !== 'whistleBlown' || whistleGrowth(e))
+  const whistle = out.event.isNew ? out.event : { ...out.event, expGained: delta }
+  return {
+    save: { ...out.save, run: { ...run, startExp, members } },
+    events: [...events, whistle],
+  }
 }
 
 /** 1回目の笛（かけらを使わず、天井も動かさない。まだ仲間でない子が来る） */

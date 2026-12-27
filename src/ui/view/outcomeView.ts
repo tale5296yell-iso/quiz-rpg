@@ -38,7 +38,13 @@ import { skillNameOf } from '../../text/allyArts.ts'
 import { BATTLE } from '../../text/battle.ts'
 import { say } from '../../text/entry.ts'
 import { OUTCOME } from '../../text/screens.ts'
-import { type AttackRise, attackRise, rateText } from './attackView.ts'
+import {
+  type AttackRise,
+  appendBattleRise,
+  attackRise,
+  type BattleAttackRise,
+  rateText,
+} from './attackView.ts'
 
 /** クリア時の横並び。ぬしは呼び笛と同じ大きさ、ほかの仲間は戦闘用の倍率を使う。 */
 export function celebrationParty(
@@ -75,7 +81,7 @@ export type OutcomeView = {
     /** その子（レベルアップの行に絵を出す。いその要望） */
     readonly monster: Monster | null
     readonly to: number
-    readonly attack: AttackRise
+    readonly attack: BattleAttackRise
     readonly maxHpGain: number
     /** スキルが つよく なった（Lv10。N12） */
     readonly evolved: boolean
@@ -135,42 +141,95 @@ export function defeatedHeadline(view: Pick<OutcomeView, 'monster' | 'rare'>): s
 
 type LevelUp = OutcomeView['levelUps'][number]
 
+// 決着後に笛で育った仲間だけ、表示用に戦闘終了時の値へ戻す。
+// 報酬の倍率・巣立ちの対象・昇級・HP増加を、後から変わったレベルや★で計算しない。
+export function battleResultSave(save: Save): Save {
+  const run = save.run
+  if (!run || (run.battle?.phase !== 'won' && run.battle?.phase !== 'lost')) return save
+  const gains = new Map<string, { exp: number; visits: number }>()
+  // 戦闘を再開した後は、以前の笛は勝敗イベントより前にある。巻き戻すのは決着後だけ。
+  const end = save.events.findLastIndex((e) => e.type !== 'whistleBlown') + 1
+  for (const e of save.events.slice(end)) {
+    if (
+      e.type !== 'whistleBlown' ||
+      e.first ||
+      e.isNew ||
+      !run.members.some((m) => m.id === e.companionId)
+    )
+      continue
+    const gain = gains.get(e.companionId) ?? { exp: 0, visits: 0 }
+    gain.exp += e.expGained
+    gain.visits++
+    gains.set(e.companionId, gain)
+  }
+  if (!gains.size) return save
+  const companions = save.progress.companions.map((c) => {
+    const gain = gains.get(c.id)
+    return gain
+      ? { ...c, exp: Math.max(0, c.exp - gain.exp), visits: Math.max(1, c.visits - gain.visits) }
+      : c
+  })
+  const startExp = run.startExp.map((c) => ({
+    ...c,
+    exp: Math.max(0, c.exp - (gains.get(c.id)?.exp ?? 0)),
+  }))
+  return {
+    ...save,
+    progress: { ...save.progress, companions },
+    run: { ...run, startExp },
+    events: save.events.slice(0, end),
+  }
+}
+
 /**
  * このステージで上がったレベル（ステージクリアの画面。途中の戦闘で上がった子も出す。いその指摘）。
  * ステージの頭の経験値（run.startExp）と今を比べる。頭の記録が無ければ null（最後の戦闘の分だけ出す）
  */
-export function stageLevelUps(save: Save, ctx: GameContext): readonly LevelUp[] | null {
+export function stageLevelUps(current: Save, ctx: GameContext): readonly LevelUp[] | null {
+  const save = battleResultSave(current)
   const run = save.run
   if (run === null || run.startExp.length === 0) return null
   const start = new Map(run.startExp.map((c) => [c.id, c.exp]))
-  // ステージの頭の経験値に戻した保存（companionInfo でその時のレベルと最大HP を読む）
-  const before: Save = {
-    ...save,
-    progress: {
-      ...save.progress,
-      companions: save.progress.companions.map((c) => ({ ...c, exp: start.get(c.id) ?? c.exp })),
-    },
-  }
-  // 連れている子だけ（控えの子は出さない。いその指摘 2026-12-12）
+  const whistles = eventsOf(save.events, 'whistleBlown').filter((e) => !e.first && !e.isNew)
   const taken = new Set(run.members.map((m) => m.id))
   return save.progress.companions.flatMap((c): LevelUp[] => {
-    if (!taken.has(c.id)) return []
-    const was = companionInfo(before, c.id, ctx)
-    const now = companionInfo(save, c.id, ctx)
-    if (was === null || now === null || now.level <= was.level) return []
-    return [
-      {
-        id: c.id,
-        name: now.monster.name,
-        monster: now.monster,
-        to: now.level,
-        attack: attackRise(was.level, now.level, ctx.balance),
-        maxHpGain: now.maxHp - was.maxHp,
-        evolved: now.evolved && !was.evolved,
-        tier: now.tier,
-        artName: now.art ? skillNameOf(now) : null,
-      },
-    ]
+    const initial = start.get(c.id)
+    if (!taken.has(c.id) || initial === undefined) return []
+    const mine = whistles.filter((e) => e.companionId === c.id)
+    // startExp は経験値合計のため笛の分だけ進めてある。昇級は実際に境界を越えた順に見る。
+    const info = (exp: number, visits: number) =>
+      companionInfo(
+        {
+          ...save,
+          progress: { ...save.progress, companions: [{ ...c, exp, visits }] },
+        },
+        c.id,
+        ctx,
+      )
+    let visits = Math.max(1, c.visits - mine.length)
+    let was = info(initial - mine.reduce((sum, e) => sum + e.expGained, 0), visits)
+    let up: LevelUp | undefined
+    // 笛の直前までと直後からを別々に比較。HP増加と進化は戦闘分だけを積み上げる。
+    for (const e of [...mine, null]) {
+      const now = e
+        ? info(ctx.balance.expTable[e.levelFrom - 1] ?? c.exp, visits)
+        : companionInfo(save, c.id, ctx)
+      if (was && now && now.level > was.level) {
+        up = {
+          id: c.id,
+          name: now.monster.name,
+          monster: now.monster,
+          to: now.level,
+          attack: appendBattleRise(up?.attack, attackRise(was.level, now.level, ctx.balance)),
+          maxHpGain: (up?.maxHpGain ?? 0) + now.maxHp - was.maxHp,
+          evolved: (up?.evolved ?? false) || (now.evolved && !was.evolved),
+          tier: now.tier,
+          artName: now.art ? skillNameOf(now) : null,
+        }
+      }
+      if (e) was = info(ctx.balance.expTable[e.levelTo - 1] ?? c.exp, ++visits)
+    }
+    return up ? [up] : []
   })
 }
 
@@ -199,7 +258,8 @@ function formatGains(gains: number[], fallback: number): string {
 }
 
 /** 勝利・敗北の画面の見え方（決着の場面でなければ null） */
-export function outcomeView(save: Save, ctx: GameContext): OutcomeView | null {
+export function outcomeView(current: Save, ctx: GameContext): OutcomeView | null {
+  const save = battleResultSave(current)
   const run = save.run
   const battle = run?.battle
   if (run === null || battle === null || battle === undefined) return null

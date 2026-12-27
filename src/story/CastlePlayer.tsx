@@ -354,6 +354,8 @@ function CastlePlayer({
   const address = id === 251
   const guide = castleActor(id)
   const actor = guide && ctx.content.monsters.find((m) => m.baseId === guide)
+  // ラッパの間も台詞の高さを残し、橋と足元を同じ位置に保つ。
+  const keepGuide = page.kind === 'pause' && !!actor
   const night = id >= 367 && id <= 371
   const castleEnd = last && gallery
   // 一覧の「戻る」で自動のカットに戻ると同じ台詞との往復になってしまう。
@@ -438,6 +440,7 @@ function CastlePlayer({
                 ? ({ '--beat': `${delay}ms` } as CSSProperties)
                 : undefined
       }
+      data-guide-pause={keepGuide || undefined}
       data-kind={page.kind}
       data-question={q ? 'yes' : 'no'}
     >
@@ -491,7 +494,7 @@ function CastlePlayer({
               )}
             </div>
           )}
-          {(page.kind === 'pause' || page.kind === 'light') && film && (
+          {(page.kind === 'pause' || page.kind === 'light') && (film || keepGuide) && (
             <div className="cq-copy cq-reserve" aria-hidden="true">
               <TalkBox who="narration">
                 <p className="st-text" />

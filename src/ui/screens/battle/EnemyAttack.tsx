@@ -1,8 +1,24 @@
-// 敵の通常攻撃、ためた一撃、ゴウエンの全体技、魔王の三つの技。表示だけを担当し、当たり判定や進行には関与しない。
+// 敵の通常攻撃、ためた一撃、ぬしの全体技、魔王の三つの技。表示だけを担当し、当たり判定や進行には関与しない。
 import { useLayoutEffect, useRef } from 'react'
 import { ENEMY_FX_MS, paintEnemyAttack, paintFoxFire } from '../../effects/enemyPaint.ts'
-import { enemyVisual, FOX_TAILS, maouHitMs } from '../../effects/enemyVisual.ts'
+import { enemyVisual, FOX_TAILS, hasSweep, specialHitMs } from '../../effects/enemyVisual.ts'
 import { paintMaouMagic } from '../../effects/maouMagic.ts'
+
+// 初期画面のコードから専用技を分離。戦闘に入った時点で読み、描画時計は取得完了を待たない。
+let sweeps: typeof import('../../effects/bossSweeps.ts').bossSweeps | undefined
+let loading: Promise<void> | undefined
+
+export function prepareSweeps(baseId: string) {
+  if (!hasSweep(baseId) || sweeps || loading) return
+  loading = import('../../effects/bossSweeps.ts')
+    .then((module) => {
+      sweeps = module.bossSweeps
+    })
+    .catch(() => {
+      // 回線が戻ったら次の技で再試行する。通常の被弾とダメージ表示は続ける。
+      loading = undefined
+    })
+}
 
 type Props = {
   baseId: string
@@ -29,10 +45,11 @@ export function EnemyAttack({ baseId, target, strong, timeScale, sweepTargets }:
     const c = canvas.getContext('2d')
     if (!c) return
     const visual = enemyVisual(baseId)
-    const magic = baseId === 'maou'
     const move = sweepTargets ? 'sweep' : strong ? 'enemyStrong' : 'enemyAttack'
-    const duration = magic ? maouHitMs(move) * 2 : ENEMY_FX_MS
-    canvas.dataset.ready = magic ? move : visual.style
+    if (sweepTargets) prepareSweeps(baseId)
+    const hit = specialHitMs(baseId, move)
+    const duration = hit ? hit * 2 : ENEMY_FX_MS
+    canvas.dataset.ready = hit ? move : visual.style
     const start = performance.now()
     let frame = 0
     // 絵の上の起点と、実際に攻撃を受ける仲間の札の上端を結ぶ。
@@ -47,13 +64,19 @@ export function EnemyAttack({ baseId, target, strong, timeScale, sweepTargets }:
       if (canvas.width !== Math.round(width * pixel)) canvas.width = Math.round(width * pixel)
       if (canvas.height !== Math.round(height * pixel)) canvas.height = Math.round(height * pixel)
       canvas.style.height = `${height}px`
-      if (magic) {
+      if (hit) {
         c.setTransform(pixel, 0, 0, pixel, 0, 0)
-        const from = {
-          // ため攻撃は画面右の握った拳、星の技は胸の宝石から。
-          x: pic.left + pic.width * (move === 'enemyStrong' ? 0.86 : 0.598) - room.left,
-          y: pic.top + pic.height * 0.405 - room.top,
-        }
+        const from =
+          baseId !== 'maou'
+            ? {
+                x: pic.left + pic.width * visual.x - room.left,
+                y: pic.top + pic.height * visual.y - room.top,
+              }
+            : {
+                // ため攻撃は画面右の握った拳、星の技は胸の宝石から。
+                x: pic.left + pic.width * (move === 'enemyStrong' ? 0.86 : 0.598) - room.left,
+                y: pic.top + pic.height * 0.405 - room.top,
+              }
         const targets = cards.map((el) => {
           const rect = el.getBoundingClientRect()
           return { x: rect.left + rect.width / 2 - room.left, y: height - 2 }
@@ -61,7 +84,24 @@ export function EnemyAttack({ baseId, target, strong, timeScale, sweepTargets }:
         return (time: number) => {
           if (width <= 0 || height < 4) return
           c.save()
-          paintMaouMagic(c, move, time / duration, from, targets, width, height)
+          const t = time / duration
+          if (baseId === 'maou') paintMaouMagic(c, move, t, from, targets, width, height)
+          else if (hasSweep(baseId) && t > 0 && t < 1 && targets.length) {
+            const at = (x: number, y: number) => ({
+              x: pic.left + pic.width * x - room.left,
+              y: pic.top + pic.height * y - room.top,
+            })
+            sweeps?.[baseId]({
+              c,
+              t,
+              from,
+              targets,
+              width,
+              height,
+              s: Math.min(1.5, width / 350, height / 226),
+              at,
+            })
+          }
           c.restore()
         }
       }

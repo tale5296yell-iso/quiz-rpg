@@ -160,43 +160,96 @@ describe('buildTimeline', () => {
     expect(fast.find((c) => c.attack)?.attack?.durationMs).toBe(780)
   })
 
-  it('ぬしの全体攻撃：1つ前の番に ぬしごとの予告、全体攻撃の番は ぬしごとの技の名前（いその決定 2026-12-11）', () => {
-    const content = fixtureContent('full')
-    const sweepCtx = createGameContext(
-      {
-        ...content,
-        monsters: content.monsters.map((m) =>
-          m.id === 'kumagon-forest' ? { ...m, sweep: true } : m,
-        ),
-      },
-      BALANCE,
-    )
-    const gate = toBossGate(veteran(), sweepCtx)
-    const boss = act(gate, { type: 'advance' }, sweepCtx)
-    const withTurns = (turns: number): Save => {
-      const run = runOf(boss)
-      return { ...boss, run: { ...run, battle: { ...battleOf(boss), enemyTurns: turns } } }
-    }
-    const every = BALANCE.bossSweep.every
-    const warnAsked = choose(withTurns(every - 2), sweepCtx)
-    const warn = buildTimeline(warnAsked, answerWrong(warnAsked, sweepCtx), sweepCtx)
-    expect(warn.map((c) => c.kind)).toContain('sweepWarning')
-    expect(warn.find((c) => c.kind === 'sweepWarning')?.text).toContain('{腕|うで}')
-    const sweepAsked = choose(withTurns(every - 1), sweepCtx)
-    const sweep = buildTimeline(sweepAsked, answerWrong(sweepAsked, sweepCtx), sweepCtx)
-    const guarded = {
-      ...sweepAsked,
-      run: { ...runOf(sweepAsked), battle: { ...battleOf(sweepAsked), shield: true } },
-    }
-    const block = buildTimeline(guarded, answerWrong(guarded, sweepCtx), sweepCtx).find(
-      (c) => c.kind === 'shieldBlock',
-    )
-    expect(block?.blockedSweep).toBe(true)
-    expect(block?.targets).toEqual(sweep.find((c) => c.kind === 'sweep')?.targets)
-    expect(sweep.find((c) => c.kind === 'sweep')?.text).toContain('{大暴|おおあば}れ')
-    expect(sweep.find((c) => c.kind === 'sweep')?.enemyHitMs).toBeUndefined()
-    expect(sweep.find((c) => c.kind === 'sweep')?.beforeImpact).toBeUndefined()
-  })
+  it.each([
+    ['kumagon', '{腕|うで}', '{大暴|おおあば}れ', 800],
+    ['oodakon', 'ひれ', '{大波|おおなみ}', 1000],
+    ['shishiou', '{息|いき}', '{炎|ほのお}', 870],
+    ['kabaron', '{大|おお}きく {足|あし}を {踏|ふ}み{鳴|な}らした', '{地響|じひび}き', 820],
+    ['yukiosa', 'マントを {大|おお}きく {翻|ひるがえ}した', '{吹雪|ふぶき}おろし', 980],
+    [
+      'mikeondo',
+      '{扇子|せんす}を {広|ひろ}げると、{鈴|すず}が しゃらん',
+      '{鈴|すず}{振|ふ}り {大|おお}{踊|おど}り',
+      920,
+    ],
+    ['takumin', 'ハンマーを {高|たか}く {振|ふ}り{上|あ}げた', 'ハンマー {連打|れんだ}', 850],
+    [
+      'tenmon',
+      '{首|くび}を {高|たか}く {上|あ}げ、{角|つの}の {星|ほし}を {光|ひか}らせた',
+      '{流|なが}れ{星|ぼし}の {雨|あめ}',
+      1000,
+    ],
+    ['shokan', '{大|おお}きな {本|ほん}を ばさりと {開|ひら}いた', 'ページの {嵐|あらし}', 940],
+    [
+      'gouen',
+      '{五本|ごほん}の しっぽが {一斉|いっせい}に {燃|も}え{上|あ}がった',
+      '{五|いつ}つ{火|び}の {舞|まい}',
+      950,
+    ],
+    ['tamategame', '{海水|かいすい}を ぐっと {引|ひ}き{寄|よ}せた', '{大渦潮|おおうずしお}', 1000],
+    [
+      'nikoperi',
+      'くちばしの {袋|ふくろ}を ぷくっと {膨|ふく}らませた',
+      'おもちゃの {雨|あめ}',
+      950,
+    ],
+    [
+      'amatsubasa',
+      '{両翼|りょうよく}を いっぱいに {広|ひろ}げた',
+      '{雲|くも}を {吹|ふ}き{飛|と}ばす {大風|おおかぜ}',
+      980,
+    ],
+    [
+      'shizukazuno',
+      '{額|ひたい}の {宝石|ほうせき}に {光|ひかり}が {集|あつ}まる',
+      '{氷|こおり}の {嵐|あらし}',
+      990,
+    ],
+    ['shizumori', '{翼|つばさ}が ざわざわと {鳴|な}りだした', '{木|こ}の{葉|は}の {渦|うず}', 960],
+  ] as const)(
+    '%sの全体攻撃：予告と技名、専用の絵の打点でHPが減る',
+    (baseId, warning, attack, hit) => {
+      const content = fixtureContent('full')
+      const sweepCtx = createGameContext(
+        {
+          ...content,
+          monsters: content.monsters.map((m) =>
+            m.id === 'kumagon-forest' ? { ...m, baseId, sweep: true } : m,
+          ),
+        },
+        BALANCE,
+      )
+      const gate = toBossGate(veteran(), sweepCtx)
+      const boss = act(gate, { type: 'advance' }, sweepCtx)
+      const withTurns = (turns: number): Save => {
+        const run = runOf(boss)
+        return { ...boss, run: { ...run, battle: { ...battleOf(boss), enemyTurns: turns } } }
+      }
+      const every = BALANCE.bossSweep.every
+      const warnAsked = choose(withTurns(every - 2), sweepCtx)
+      const warn = buildTimeline(warnAsked, answerWrong(warnAsked, sweepCtx), sweepCtx)
+      expect(warn.map((c) => c.kind)).toContain('sweepWarning')
+      expect(warn.find((c) => c.kind === 'sweepWarning')?.text).toContain(warning)
+      const sweepAsked = choose(withTurns(every - 1), sweepCtx)
+      const sweep = buildTimeline(sweepAsked, answerWrong(sweepAsked, sweepCtx), sweepCtx)
+      const guarded = {
+        ...sweepAsked,
+        run: { ...runOf(sweepAsked), battle: { ...battleOf(sweepAsked), shield: true } },
+      }
+      const block = buildTimeline(guarded, answerWrong(guarded, sweepCtx), sweepCtx).find(
+        (c) => c.kind === 'shieldBlock',
+      )
+      expect(block?.blockedSweep).toBe(true)
+      expect(block?.targets).toEqual(sweep.find((c) => c.kind === 'sweep')?.targets)
+      expect(sweep.find((c) => c.kind === 'sweep')?.text).toContain(attack)
+      const impact = sweep.find((c) => c.kind === 'sweep')
+      expect(impact?.enemyHitMs).toBe(hit)
+      expect(impact?.beforeImpact?.map((m) => m.hp)).toEqual(
+        hit ? runOf(sweepAsked).members.map((m) => m.hp) : undefined,
+      )
+      expect(block?.enemyHitMs).toBeUndefined()
+    },
+  )
 
   it('魔王の星の矢、ためてからの竜王のこぶし、予告つきの全体技の順と命中時刻', () => {
     const content = fixtureContent('full')

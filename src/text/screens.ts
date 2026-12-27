@@ -555,6 +555,8 @@ export const WHISTLE = {
   /** 2回目から：演出を飛ばせる */
   skipHint: t('label', 'タップで {飛|と}ばす'),
   /** 結果の窓 */
+  revealNew: t('label', '{仲間|なかま}になった！'),
+  revealAgain: t('label', '{遊|あそ}びに{来|き}た！'),
   joined: t('bubble', '<monster>が {仲間|なかま}に なった！'),
   bossJoined: t('bubble', 'ぬしの <monster>が {来|き}て くれた！'),
   /** ダブり（「また」は同じ1匹に読めるので省いた。いその指摘 2026-12-12） */

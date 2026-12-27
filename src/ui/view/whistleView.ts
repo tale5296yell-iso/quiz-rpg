@@ -108,6 +108,7 @@ export function firstWhistlePrompt(save: Save, ctx: GameContext): boolean {
 
 /** 笛の結果（演出と結果の窓）。見せる笛がなければ null */
 export type WhistleResult = {
+  readonly areaId: string
   readonly key: string
   readonly monster: Monster
   readonly kind: WhistleKind
@@ -153,6 +154,7 @@ export function whistleResultView(
   return {
     key,
     monster,
+    areaId: event.areaId,
     kind: event.kind,
     first: event.first,
     isNew: event.isNew,
@@ -225,7 +227,7 @@ export function whistleTimeline(
     ...(kind === 'rare' && upgrade ? [{ phase: 'up' as const, ms: 900 }] : []),
     { phase: 'approach', ms: kind === 'boss' ? 2050 : 1450 },
     { phase: 'closed', ms: 520 },
-    { phase: 'open', ms: 400 },
+    { phase: 'open', ms: 1450 },
     { phase: 'result', ms: 0 },
   ]
 }

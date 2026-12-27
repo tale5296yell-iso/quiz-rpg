@@ -178,6 +178,7 @@ it('全ステージの道中文が重複せず、景色ごとの文が実際の�
         (_, i) => lines[walkLineIndex(i + 1, stageIndex, lines.length, id)]?.text,
       )
       expect(new Set(shown).size, id).toBe(shown.length)
+      expect(shown.filter((line) => line?.includes('{進|すす}')).length, id).toBeLessThanOrEqual(1)
       expect(shown, id).not.toContain(undefined)
       const encounter = encounterLineOf(area.id, id)
       if (FIELD_SCENE[id]) {

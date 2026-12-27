@@ -156,10 +156,56 @@ export const FIELD_AREA: Readonly<Record<string, Readonly<Record<string, TextEnt
 
 // その道の絵と物語に結びつく文。背景の識別子を使い、ステージを並べ替えても同じ絵に合わせる。
 export const FIELD_SCENE: typeof FIELD_AREA = {
+  'skytemple-field-4': {
+    walk4: t('bubble', 'ちりん。{風鈴|ふうりん}が {一|ひと}つ {鳴|な}った…'),
+  },
+  'toyland-field-9': {
+    walk4: t('bubble', '{夕焼|ゆうや}けの {道|みち}に、{長|なが}い {影|かげ}が {伸|の}びて いる…'),
+  },
+  'seatemple-field-9': {
+    walk4: t('bubble', '{真珠|しんじゅ}の {明|あ}かりが {道|みち}を {照|て}らして いる…'),
+  },
+  'seatemple-field-7': {
+    walk4: t('bubble', '{石|いし}の {柱|はしら}が ずらりと {並|なら}ぶ…'),
+  },
+  'seatemple-field-6': {
+    walk4: t('bubble', '{柱|はしら}の {金色|きんいろ}の {飾|かざ}りが きらりと {光|ひか}った…'),
+  },
+  'library-field-9': {
+    walk6: t('bubble', '{扉|とびら}の {金色|きんいろ}の かぎが {近|ちか}づいて きた…'),
+  },
+  'factory-field-3': {
+    walk6: t('bubble', 'ごとん、ごとん。トロッコの {車輪|しゃりん}が {鳴|な}る…'),
+  },
+  'festival-field-3': {
+    walk6: t('bubble', '{川|かわ}に {浮|う}かぶ {灯籠|とうろう}が ゆらゆら {揺|ゆ}れる…'),
+  },
+  'snow-field-7': {
+    walk6: t('bubble', '{道|みち}の {両側|りょうがわ}から {白|しろ}い {湯気|ゆげ}が {上|のぼ}る…'),
+  },
+  'fruit-field-3': {
+    walk3: t('bubble', '{滝|たき}の しぶきが {頬|ほお}に かかった…'),
+  },
+  'ruins-field-4': {
+    walk5: t('bubble', '{石|いし}の {獅子|しし}が {二頭|にとう}、{門|もん}を {守|まも}って いる…'),
+  },
+  'ruins-field-3': {
+    walk5: t('bubble', '{道|みち}の {両側|りょうがわ}に {太|ふと}い {柱|はしら}が {並|なら}ぶ…'),
+  },
+  'cave-field-2': {
+    walk4: t('bubble', '{水晶|すいしょう}の {光|ひかり}が {水|みず}に {映|うつ}って いる…'),
+  },
+  'cave-field-1': {
+    walk4: t('bubble', '{足元|あしもと}まで {白|しろ}い {波|なみ}が やって きた…'),
+  },
+  'forest-field-steps': {
+    walk6: t('bubble', '{川|かわ}の {音|おと}を {聞|き}きながら {石段|いしだん}を {上|のぼ}る…'),
+  },
   'forest-field-4': {
     walk3: t('bubble', '{大木|たいぼく}の {根元|ねもと}に、{暗|くら}い {穴|あな}が {見|み}える…'),
   },
   'cave-field-3': {
+    walk6: t('bubble', 'ぎしっ。{足元|あしもと}の {板|いた}が {鳴|な}った…'),
     encounter: t('bubble', '{桟橋|さんばし}の {先|さき}で {何|なに}かが {動|うご}いた！'),
   },
   'cave-field-4': {
@@ -186,9 +232,11 @@ export const FIELD_SCENE: typeof FIELD_AREA = {
     encounter: t('bubble', '{橋|はし}の {向|む}こうで {何|なに}かが {動|うご}いた！'),
   },
   'factory-field-4': {
+    walk5: t('bubble', '{見上|みあ}げると、{時計塔|とけいとう}が すぐ そこだ…'),
     walk0: t('bubble', '{時計塔|とけいとう}へ {続|つづ}く {道|みち}を {進|すす}む…'),
   },
   'library-field-1': {
+    walk5: t('bubble', '{青空|あおぞら}を {本|ほん}が すいすい {飛|と}んで いく…'),
     encounter: t('bubble', '{庭|にわ}の {小道|こみち}で {何|なに}かが {動|うご}いた！'),
     walk2: t('bubble', '{庭|にわ}の {小道|こみち}を {扉|とびら}の ほうへ {進|すす}む…'),
   },
@@ -239,10 +287,13 @@ export const FIELD_SCENE: typeof FIELD_AREA = {
     walk2: t('bubble', '{石|いし}から {石|いし}へ、そっと {渡|わた}る…'),
   },
   'darkforest-field-8': {
+    walk4: t('bubble', '{木|き}の {匂|にお}いが する…'),
     encounter: t('bubble', 'きのこの {明|あ}かりの {中|なか}で {影|かげ}が {動|うご}いた！'),
     walk2: t('bubble', '{木|き}の {中|なか}に {足音|あしおと}が {響|ひび}く…'),
   },
   'castle-field-1': {
+    walk6: t('bubble', '{木|き}の {枝|えだ}が ざわっと {揺|ゆ}れた…'),
+    walk4: t('bubble', '{足元|あしもと}で {葉|は}っぱが かさりと {鳴|な}った…'),
     walk3: t('bubble', '{木々|きぎ}の {間|あいだ}から {城|しろ}が {見|み}える…'),
     encounter: t('bubble', '{木々|きぎ}の {間|あいだ}で {何|なに}かが {動|うご}いた！'),
   },

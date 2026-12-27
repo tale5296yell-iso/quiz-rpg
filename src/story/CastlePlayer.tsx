@@ -15,13 +15,14 @@ import {
   castleLetter,
   castlePages,
   finaleMusic,
+  gardenBirds,
   HAND_FADE_MS,
   interludeMs,
   type Page,
   questions,
 } from './castleScript.ts'
 import { waitForHand } from './castleVictory.ts'
-import { storyText } from './glue.ts'
+import { castleText } from './glue.ts'
 import { LetterPaper } from './LetterPaper.tsx'
 import { readLetter } from './logEntries.ts'
 import { Scene } from './Scene.tsx'
@@ -67,10 +68,11 @@ const foleyLevels: Readonly<Record<string, number>> = {
   distant: 0.14,
   farewell: 0.15,
   leaves: 0.22,
+  gardenLeaves: 0.055,
+  songbirds: 0.09,
   cloth: 0.13,
   armor: 0.17,
   cup: 0.23,
-  spin: 0.25,
   steps: 0.2,
   climb: 0.2,
 }
@@ -80,7 +82,7 @@ function useFoley(name: string | undefined, enabled: boolean, wait = 0, cut?: nu
     const url = sounds[name]
     if (!url) return
     const clip = new Audio(url)
-    clip.loop = name === 'leaves' || name === 'spin'
+    clip.loop = name === 'songbirds' || name === 'leaves'
     clip.volume = foleyLevels[name] ?? 0.28
     const soften = () => {
       if (!clip.loop && Number.isFinite(clip.duration)) {
@@ -178,13 +180,17 @@ function CastlePlayer({
   const clip = page?.sound
   const sfx = (sound ?? true) && !quiet
   const duration = waiting || !page ? null : interludeMs(page, reduced)
+  useFoley(gardenBirds(page), sfx)
   useFoley(
     clip,
     sfx,
     id === 276 && !reduced ? 830 : 0,
-    clip === 'steps' || clip === 'climb' || clip === 'horn' ? (duration ?? undefined) : undefined,
+    clip === 'gardenLeaves'
+      ? 3000
+      : clip === 'steps' || clip === 'climb' || clip === 'horn'
+        ? (duration ?? undefined)
+        : undefined,
   )
-  useFoley(page?.art !== 'black' && id >= 146 && id <= 204 ? 'leaves' : undefined, sfx)
   useEffect(() => {
     if (!isEnding || !page || checkpoint.current === id || !onArt) return
     if (
@@ -211,12 +217,13 @@ function CastlePlayer({
         ? finaleMusic(id)
         : sceneBgm(scene, undefined)
   useEffect(() => {
-    if (id === 106) prepareBgm('bond')
+    if (id === 106 || id === 183) prepareBgm('bond')
     if (id === 340) prepareBgm('home')
   }, [id])
   useEffect(() => {
     if (bgm === undefined) return
-    setSceneBgm(bgm)
+    if (bgm === 'garden') setSceneBgm('bond', 'garden')
+    else setSceneBgm(bgm)
     if (bgm === 'meet') prepareBgm('boss')
     return () => setSceneBgm(undefined)
   }, [bgm])
@@ -229,7 +236,7 @@ function CastlePlayer({
     }
   }, [index, pages, page])
   const currentLine = () =>
-    page?.text ? { speaker: voice || null, text: storyText(page.text, mode) } : null
+    page?.text ? { speaker: voice || null, text: castleText(page.text, mode) } : null
   const finish = useEffectEvent(() => {
     if (exit === 'letter') {
       onLetterRead?.()
@@ -252,8 +259,16 @@ function CastlePlayer({
       root?.removeAttribute('data-paused')
     }
   }, [exiting, entering, exitMs])
-  function move() {
+  function move(automatic = false) {
     if (exiting) return
+    // 別タブで経過した時間は入力制限に含めず、実際の重なりが終わるまで待つ。
+    if (
+      !automatic &&
+      entering &&
+      !reduced &&
+      sceneRoot.current?.getAnimations().some((a) => a.playState !== 'finished')
+    )
+      return
     // 登場中のタップは最初の文を表示するだけ。読み飛ばさない。
     if (arriving && !reduced) {
       setArriving(false)
@@ -278,7 +293,7 @@ function CastlePlayer({
   }
   const departing = page?.kind === 'pause' && id === 8
   const advance = useEffectEvent((from: number) => {
-    if (index === from && !log.open && !document.hidden) move()
+    if (index === from && !log.open && !document.hidden) move(true)
   })
   // ログを閉じたら、小箱の光と同じところから自動送りも再開する。
   const pause = useRef<{ index: number; duration: number; left: number } | null>(null)
@@ -465,7 +480,7 @@ function CastlePlayer({
                   </strong>
                 )}
                 <p className="st-text ruby-lines">
-                  <Ruby text={storyText(page.text, mode)} mode={mode} />
+                  <Ruby text={castleText(page.text, mode)} mode={mode} />
                 </p>
                 {!q && (
                   <i className="st-cue" aria-hidden="true">

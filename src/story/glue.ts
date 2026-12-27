@@ -27,3 +27,34 @@ export function storyText(text: string, mode: DisplayMode): string {
   const glued = glueRuby(lines)
   return mode === 'kanji' ? glued.replace(/(?<![！？]) /gu, BREAK) : glued
 }
+
+// 城は分かち書きのない文が多い。短い引用と文末の数文字を、ルビを崩さずまとめる。
+export function castleText(text: string, mode: DisplayMode): string {
+  return storyText(text, mode).replace(/[^\n、。！？]+/gu, (phrase) => {
+    const units: string[] = phrase.replaceAll(GLUE, '').match(/\{[^}]+\}|./gu) ?? []
+    const tail = Math.max(0, units.length - 5)
+    let quoteEnd = -1
+    let line = ''
+    for (const [i, unit] of units.entries()) {
+      const prev = units[i - 1]
+      if (unit === '「' || unit === '『') {
+        const end = units.indexOf(unit === '「' ? '」' : '』', i + 1)
+        if (end > i && end - i <= 10)
+          quoteEnd = units[end + 1] === 'っ' && units[end + 2] === 'て' ? end + 2 : end
+      }
+      if (prev && !/[\s\u200b]/u.test(prev + unit)) {
+        if ((unit === '「' || unit === '『') && quoteEnd > i) line += BREAK
+        else if (
+          i <= quoteEnd ||
+          i > tail ||
+          unit.startsWith('{') ||
+          prev.endsWith('}') ||
+          prev === '…'
+        )
+          line += GLUE
+      }
+      line += unit
+    }
+    return line
+  })
+}

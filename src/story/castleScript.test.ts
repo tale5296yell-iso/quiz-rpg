@@ -28,6 +28,7 @@ import {
   castlePages,
   castleTalker,
   finaleMusic,
+  gardenBirds,
   HAND_FADE_MS,
   interludeMs,
   questions,
@@ -157,11 +158,22 @@ it('星の話を聞いた魔王が片膝をつくときは、鎧の音を鳴ら�
   expect(knee?.sound).toBeUndefined()
   expect(finaleMusic(139)).toBe(finaleMusic(138))
 })
-it('こまの音は台詞をまたいで続き、森の呼び声と城の返事には葉ずれの間がある', () => {
+it('庭で小鳥の声をつなぎ、葉ずれは一コマだけで、隣に座る音は入れない', () => {
+  const birds = finale.filter(gardenBirds)
+  expect(birds[0]?.art).toBe('garden')
+  expect(birds.at(-1)?.id).toBe(262)
+  expect(birds.some((p) => p.art === 'black')).toBe(false)
+  expect(birds.some((p) => p.id === 178)).toBe(true)
+  const garden = finale.filter((p) => p.id >= 146 && p.id <= 204 && p.art !== 'black' && p.sound)
+  expect(garden.map((p) => [p.id, p.sound])).toEqual([[174, 'gardenLeaves']])
+  expect(finale.find((p) => p.id === 221)?.sound).toBe('cloth')
+})
+
+it('こまは回転音を入れずに庭の曲を続け、森の呼び声と城の返事には葉ずれの間がある', () => {
   const soundsAt = (from: number, to: number) =>
     finale.filter((p) => p.id >= from && p.id <= to).map((p) => p.sound)
-  expect(soundsAt(205, 209)).toEqual(Array(5).fill('spin'))
-  expect(soundsAt(213, 219)).toEqual([...Array(7).fill('spin'), undefined, undefined])
+  const top = finale.filter((p) => p.id >= 205 && p.id <= 219)
+  expect(top.every((p) => !p.sound && finaleMusic(p.id) === 'garden')).toBe(true)
   expect(soundsAt(275, 276)).toEqual(['together', 'call'])
   expect(soundsAt(292, 294)).toEqual(['call', 'leaves', undefined, 'reply'])
 })
@@ -300,7 +312,7 @@ it('父への報告、帽子と白紙を見つける順、見送りの握手を�
   expect(toPlainText(lines.filter((p) => p.id === 278).at(-1)?.text ?? '')).toContain('握り返して')
 })
 
-it('勝利と帰宅の曲を場面ごとに戻し、庭・手紙・呼び声と消灯後は静かにする', () => {
+it('勝利と帰宅の曲を場面ごとに戻し、庭の入り口・手紙・呼び声と消灯後は静かにする', () => {
   for (const kind of ['won', 'ending'] as const) {
     const pages = castlePages({ kind, areaId })
     expect(
@@ -311,6 +323,8 @@ it('勝利と帰宅の曲を場面ごとに戻し、庭・手紙・呼び声と�
       [106, null],
       [109, 'bond'],
       [146, null],
+      [184, 'garden'],
+      [245, null],
       [342, 'home'],
       [367, null],
     ])

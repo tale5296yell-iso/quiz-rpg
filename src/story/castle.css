@@ -101,7 +101,8 @@
   font-size: clamp(14px, min(4.7cqw, 2.65cqh), 17px);
   padding-right: 1.2em;
 }
-.cq[data-line="6"] .st-text {
+.cq-copy .st-text,
+.cq-copy .ruby-break {
   text-wrap: balance;
 }
 .cq-options rt,

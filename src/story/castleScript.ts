@@ -187,7 +187,7 @@ const introBeats: Readonly<Partial<Record<number, number>>> = {
 const sounds: Record<number, string> = {
   96: 'step',
   103: 'armor',
-  178: 'cloth',
+  174: 'gardenLeaves',
   221: 'cloth',
   226: 'paper',
   250: 'paper',
@@ -220,7 +220,7 @@ for (const original of data.lines) {
   }
   if (id === 168) sceneOnly(art)
   if (id === 155) sceneOnly('garden')
-  if (id === 219) sceneOnly('k11', 'spin')
+  if (id === 219) sceneOnly('k11')
   if (id === 247) sceneOnly('box', 'click', 'light')
   if (id === 251) sceneOnly('seal', undefined, 'address')
   if (id === 252) sceneOnly('letter', undefined, 'letter')
@@ -253,7 +253,7 @@ for (const original of data.lines) {
       kind: 'line',
       delay: beats[id],
       question: q >= 0 ? q : undefined,
-      sound: (id >= 205 && id <= 209) || (id >= 213 && id <= 218) ? 'spin' : sounds[id],
+      sound: sounds[id],
     })
   if (original.outro)
     pages.push({
@@ -288,9 +288,15 @@ export function castlePages(scene: StoryScene): Page[] {
   }
 }
 
-// 勝った喜びは仲間の声で始め、庭では風の音を聞く。帰宅して母に旅を話せたところで家の曲へ。
+// 階段を上ったところから、広間へ戻るまで。絵が替わっても鳥の声は続ける。
+export function gardenBirds(page: Page | undefined) {
+  return page && page.id >= 146 && page.id < 263 && page.art !== 'black' ? 'songbirds' : undefined
+}
+
+// 父の小袋を見つけてから、小箱を取り出すまで、勝利後の曲を遠くで響かせる。
 export function finaleMusic(id: number) {
   if (id >= 109 && id <= 145) return 'bond'
+  if (id >= 184 && id < 245) return 'garden'
   if (id >= 342 && id <= 366) return 'home'
   return null
 }

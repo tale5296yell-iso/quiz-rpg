@@ -45,7 +45,15 @@ function stroke(c: Brush, w: number, col: string, a = 1) {
   c.restore()
 }
 
-function drop(c: Brush, x: number, y: number, r: number, angle: number, stretch: number, a = 1) {
+export function drop(
+  c: Brush,
+  x: number,
+  y: number,
+  r: number,
+  angle: number,
+  stretch: number,
+  a = 1,
+) {
   if (r < 0.18 || a <= 0) return
   if (r < 0.96) {
     dot(c, x, y, r, '#efffff', a)
@@ -86,7 +94,7 @@ function spat(c: Brush, x: number, y: number, s: number, a: number) {
 }
 // 一枚の水膜。根元は太く、くびれの上で薄く裂けていく。
 
-function sheet(
+export function sheet(
   c: Brush,
   seed: number,
   t: number,

@@ -1,8 +1,31 @@
 import type { Cue } from './timeline.ts'
 
+const sweepHits = {
+  kumagon: 800,
+  oodakon: 1000,
+  shishiou: 870,
+  kabaron: 820,
+  yukiosa: 980,
+  mikeondo: 920,
+  takumin: 850,
+  tenmon: 1000,
+  shokan: 940,
+  gouen: 950,
+  tamategame: 1000,
+  nikoperi: 950,
+  amatsubasa: 980,
+  shizukazuno: 990,
+  shizumori: 960,
+}
+export type SweepId = keyof typeof sweepHits
+export const hasSweep = (id: string | undefined): id is SweepId =>
+  id !== undefined && Object.hasOwn(sweepHits, id)
+
 /** 敵の技の描画時刻。再生時には絵と音の両方に enemyScale を掛ける。 */
 export const ENEMY_HIT_MS = 250
-export function maouHitMs(kind: Cue['kind']) {
+export function specialHitMs(baseId: string | undefined, kind: Cue['kind']) {
+  if (kind === 'sweep' && hasSweep(baseId)) return sweepHits[baseId]
+  if (baseId !== 'maou') return undefined
   return kind === 'enemyStrong' ? 820 : 550
 }
 
@@ -295,13 +318,13 @@ export function enemyVisual(baseId: string): EnemyVisual {
   return visual ?? fallback
 }
 
-// 全体技で弾を飛ばすのはゴウエンと魔王。たてで防いだときは従来の防御演出だけにする。
+// 専用の全体攻撃は当たった仲間だけを狙う。たてで防いだときは従来の防御演出だけにする。
 export function enemyStrike(
   cue: Pick<Cue, 'kind' | 'effect' | 'targets' | 'targetAmounts' | 'amount'> | null,
   baseId?: string,
 ) {
   if (
-    (baseId === 'gouen' || baseId === 'maou') &&
+    specialHitMs(baseId, 'sweep') !== undefined &&
     cue?.kind === 'sweep' &&
     cue.effect === 'memberHit'
   ) {

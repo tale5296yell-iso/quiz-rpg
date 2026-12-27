@@ -160,43 +160,54 @@ describe('buildTimeline', () => {
     expect(fast.find((c) => c.attack)?.attack?.durationMs).toBe(780)
   })
 
-  it('ぬしの全体攻撃：1つ前の番に ぬしごとの予告、全体攻撃の番は ぬしごとの技の名前（いその決定 2026-12-11）', () => {
-    const content = fixtureContent('full')
-    const sweepCtx = createGameContext(
-      {
-        ...content,
-        monsters: content.monsters.map((m) =>
-          m.id === 'kumagon-forest' ? { ...m, sweep: true } : m,
-        ),
-      },
-      BALANCE,
-    )
-    const gate = toBossGate(veteran(), sweepCtx)
-    const boss = act(gate, { type: 'advance' }, sweepCtx)
-    const withTurns = (turns: number): Save => {
-      const run = runOf(boss)
-      return { ...boss, run: { ...run, battle: { ...battleOf(boss), enemyTurns: turns } } }
-    }
-    const every = BALANCE.bossSweep.every
-    const warnAsked = choose(withTurns(every - 2), sweepCtx)
-    const warn = buildTimeline(warnAsked, answerWrong(warnAsked, sweepCtx), sweepCtx)
-    expect(warn.map((c) => c.kind)).toContain('sweepWarning')
-    expect(warn.find((c) => c.kind === 'sweepWarning')?.text).toContain('{腕|うで}')
-    const sweepAsked = choose(withTurns(every - 1), sweepCtx)
-    const sweep = buildTimeline(sweepAsked, answerWrong(sweepAsked, sweepCtx), sweepCtx)
-    const guarded = {
-      ...sweepAsked,
-      run: { ...runOf(sweepAsked), battle: { ...battleOf(sweepAsked), shield: true } },
-    }
-    const block = buildTimeline(guarded, answerWrong(guarded, sweepCtx), sweepCtx).find(
-      (c) => c.kind === 'shieldBlock',
-    )
-    expect(block?.blockedSweep).toBe(true)
-    expect(block?.targets).toEqual(sweep.find((c) => c.kind === 'sweep')?.targets)
-    expect(sweep.find((c) => c.kind === 'sweep')?.text).toContain('{大暴|おおあば}れ')
-    expect(sweep.find((c) => c.kind === 'sweep')?.enemyHitMs).toBeUndefined()
-    expect(sweep.find((c) => c.kind === 'sweep')?.beforeImpact).toBeUndefined()
-  })
+  it.each([
+    ['kumagon', '{腕|うで}', '{大暴|おおあば}れ', 800],
+    ['oodakon', 'ひれ', '{大波|おおなみ}', 1000],
+    ['shishiou', '{息|いき}', '{炎|ほのお}', 870],
+  ] as const)(
+    '%sの全体攻撃：予告と技名、専用の絵の打点でHPが減る',
+    (baseId, warning, attack, hit) => {
+      const content = fixtureContent('full')
+      const sweepCtx = createGameContext(
+        {
+          ...content,
+          monsters: content.monsters.map((m) =>
+            m.id === 'kumagon-forest' ? { ...m, baseId, sweep: true } : m,
+          ),
+        },
+        BALANCE,
+      )
+      const gate = toBossGate(veteran(), sweepCtx)
+      const boss = act(gate, { type: 'advance' }, sweepCtx)
+      const withTurns = (turns: number): Save => {
+        const run = runOf(boss)
+        return { ...boss, run: { ...run, battle: { ...battleOf(boss), enemyTurns: turns } } }
+      }
+      const every = BALANCE.bossSweep.every
+      const warnAsked = choose(withTurns(every - 2), sweepCtx)
+      const warn = buildTimeline(warnAsked, answerWrong(warnAsked, sweepCtx), sweepCtx)
+      expect(warn.map((c) => c.kind)).toContain('sweepWarning')
+      expect(warn.find((c) => c.kind === 'sweepWarning')?.text).toContain(warning)
+      const sweepAsked = choose(withTurns(every - 1), sweepCtx)
+      const sweep = buildTimeline(sweepAsked, answerWrong(sweepAsked, sweepCtx), sweepCtx)
+      const guarded = {
+        ...sweepAsked,
+        run: { ...runOf(sweepAsked), battle: { ...battleOf(sweepAsked), shield: true } },
+      }
+      const block = buildTimeline(guarded, answerWrong(guarded, sweepCtx), sweepCtx).find(
+        (c) => c.kind === 'shieldBlock',
+      )
+      expect(block?.blockedSweep).toBe(true)
+      expect(block?.targets).toEqual(sweep.find((c) => c.kind === 'sweep')?.targets)
+      expect(sweep.find((c) => c.kind === 'sweep')?.text).toContain(attack)
+      const impact = sweep.find((c) => c.kind === 'sweep')
+      expect(impact?.enemyHitMs).toBe(hit)
+      expect(impact?.beforeImpact?.map((m) => m.hp)).toEqual(
+        hit ? runOf(sweepAsked).members.map((m) => m.hp) : undefined,
+      )
+      expect(block?.enemyHitMs).toBeUndefined()
+    },
+  )
 
   it('魔王の星の矢、ためてからの竜王のこぶし、予告つきの全体技の順と命中時刻', () => {
     const content = fixtureContent('full')

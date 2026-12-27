@@ -2726,19 +2726,12 @@
     transform: translateY(-6px);
   }
 }
-.route-sign,
-.route-marker > .route-badge {
+.route-sign {
   position: absolute;
   left: calc(100% + 3px);
   width: max-content;
   white-space: nowrap;
   filter: drop-shadow(0 3px 3px #030919cd);
-}
-.route-right :is(.route-sign, .route-marker > .route-badge) {
-  left: auto;
-  right: calc(100% + 3px);
-}
-.route-sign {
   display: grid;
   justify-items: center;
   gap: 1px;
@@ -2756,6 +2749,10 @@
   line-height: 1.36;
   text-shadow: 0 2px 2px #040808;
 }
+.route-right .route-sign {
+  left: auto;
+  right: calc(100% + 3px);
+}
 .route-sign::after {
   content: "";
   position: absolute;
@@ -2769,14 +2766,27 @@
   font-size: clamp(14px, 4.1cqw, 17px);
   font-weight: 900;
 }
+/* 別の面の手帳を閉じた後は、案内札の横に割り込まないよう元の木札の屋根に印を置く。 */
 .route-marker > .route-badge {
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  white-space: nowrap;
+  font-size: 12px;
+  line-height: 1.25;
   background: linear-gradient(#fff5bc, #efba51);
   border: 1px solid #733c09;
   box-shadow: inset 0 0 0 1px #ffeaa9;
-  padding: 3px 9px;
+  padding: 2px 3px;
   color: #401f08;
   border-radius: 12px 4px;
   text-shadow: none;
+}
+/* クリア済みのぬしは王冠が下、ボスの札が上にあるため、さらにその上へ。 */
+.route-boss:has(.crown-row) > .route-badge {
+  top: -37px;
 }
 /* クリア済みの面に「続き」が付くときは、上の王冠と下の屋根の間に札を収める。 */
 @container (max-width: 360px) {

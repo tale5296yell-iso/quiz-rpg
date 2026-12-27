@@ -65,7 +65,6 @@ export function StageRoute({
         style={
           {
             aspectRatio: 1 / aspect,
-            '--route-art': `url("${art.map}")`,
             '--route-sign': `url("${art.sign}")`,
             '--route-emblem': `url("${art.boss}")`,
           } as CSSProperties

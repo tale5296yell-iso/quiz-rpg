@@ -51,12 +51,11 @@ export function firstWhistleReady(save: Save, ctx: GameContext): boolean {
 }
 
 /** 笛を吹けない理由（吹けるなら null）。ステージ一覧のボタンが使う（M20 の D3） */
-export type WhistleBlock = 'notGiven' | 'noCandidate' | 'run' | 'shards'
+export type WhistleBlock = 'notGiven' | 'noCandidate' | 'shards'
 
 export function whistleBlock(save: Save, area: Area, ctx: GameContext): WhistleBlock | null {
   if (!save.progress.whistle.given) return 'notGiven'
   if (whistleCandidates(save, area, ctx).length === 0) return 'noCandidate'
-  if (save.run !== null) return 'run'
   if (save.progress.shards < ctx.balance.whistle.cost) return 'shards'
   return null
 }
@@ -155,7 +154,7 @@ export function arrive(
     const level = Math.max(floor, joinLevel(area, ctx, kind))
     const exp = balance.expTable[level - 1] ?? 0
     const party =
-      save.progress.party.length < PARTY_SIZE_MAX
+      (first || !save.run) && save.progress.party.length < PARTY_SIZE_MAX
         ? [...save.progress.party, id]
         : save.progress.party
     return {

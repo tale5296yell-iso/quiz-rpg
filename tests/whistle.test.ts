@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest'
 import { readRawContent } from '../scripts/lib/fs-content.ts'
 import { parseContent } from '../src/data/parseContent.ts'
 import type { Save } from '../src/data/saveSchema.ts'
+import { decodeSave } from '../src/db/decode.ts'
 import { at } from '../src/game/array.ts'
 import { BALANCE } from '../src/game/balance.ts'
 import { createGameContext } from '../src/game/context.ts'
@@ -23,6 +24,7 @@ import {
 import { deepFreeze } from './fixtures/deepFreeze.ts'
 import {
   act,
+  answerRight,
   battleOf,
   choose,
   enter,
@@ -84,21 +86,65 @@ describe('笛の候補と、吹けない理由（D3）', () => {
     expect(whistleCandidates(save, forest, ctx).sort()).toEqual(['mokomoko-forest', RARE].sort())
   })
 
-  it('笛をもらっていない・候補がいない・run がある・かけらが足りない', () => {
+  it('笛をもらっていない・候補がいない・かけらが足りない', () => {
     expect(whistleBlock(veteran(0), forest, ctx)).toBe('notGiven')
     expect(whistleBlock(ready([]), forest, ctx)).toBe('noCandidate')
     expect(whistleBlock(ready(['mokomoko-forest'], COST - 1), forest, ctx)).toBe('shards')
     expect(whistleBlock(ready(['mokomoko-forest']), forest, ctx)).toBeNull()
     const inRun = enter(ready(['mokomoko-forest']), ctx)
-    expect(whistleBlock(inRun, forest, ctx)).toBe('run')
+    expect(whistleBlock(inRun, forest, ctx)).toBeNull()
   })
 
   it('吹けないときは step が何もしない（同じ save）', () => {
     for (const save of [veteran(0), ready([]), ready(['mokomoko-forest'], COST - 1)]) {
       expect(blow(save)).toBe(save)
     }
-    const inRun = enter(ready(['mokomoko-forest']), ctx)
+    const inRun = enter(ready(['mokomoko-forest'], COST - 1), ctx)
     expect(blow(inRun)).toBe(inRun)
+  })
+})
+
+describe('続きからを残した呼び笛', () => {
+  it.each(['forest', 'cave'])(
+    '森で問題を開き、%sで呼んだ子は空きがあっても控え。保存して同じ問題に答えられる',
+    (areaId) => {
+      const id = ctx.index.areaById
+        .get(areaId)
+        ?.stages[0]?.monsterIds.find((x) => x !== FIRST_COMPANION)
+      if (!id) throw new Error('候補なし')
+      const paused = choose(enter(ready([id]), ctx), ctx)
+      const next = act(paused, { type: 'blowWhistle', areaId, seed: 7 }, ctx)
+      expect(next.progress.shards).toBe(0)
+      expect(next.progress.party).toEqual(paused.progress.party)
+      expect(lastWhistle(next)).toMatchObject({ isNew: true, companionId: id })
+      expect(runOf(next).members).toEqual(runOf(paused).members)
+      expect(runOf(next).battle).toEqual(runOf(paused).battle)
+      expect(runOf(next).rngState).toEqual(runOf(paused).rngState)
+      expect(runOf(next).startExp.find((m) => m.id === id)?.exp).toBe(
+        next.progress.companions.find((m) => m.id === id)?.exp,
+      )
+      const restored = decodeSave(JSON.parse(JSON.stringify(next)), ctx)
+      expect(restored).toEqual({ ok: true, save: next, repairs: [] })
+      if (restored.ok)
+        expect(answerRight(restored.save, ctx).events.some((e) => e.type === 'answered')).toBe(true)
+    },
+  )
+  it('続けて呼んでも途中の記録は残り、HPを回復せず、笛で育った分を戦闘に計上しない', () => {
+    const id = FIRST_COMPANION
+    const base = enter(ready([id], COST * 2), ctx)
+    const before = {
+      ...base,
+      run: { ...runOf(base), members: runOf(base).members.map((m) => ({ ...m, hp: 1 })) },
+    }
+    const next = blow(blow(before))
+    expect(next.progress.shards).toBe(0)
+    expect(next.events.filter((e) => e.type === 'whistleBlown')).toHaveLength(1)
+    expect(next.events.slice(0, -1)).toEqual(before.events)
+    expect(next.progress.companions[0]?.visits).toBe(3)
+    expect(next.progress.companions[0]?.exp).toBeGreaterThan(0)
+    expect(runOf(next).members[0]?.hp).toBe(1)
+    expect(runOf(next).startExp[0]?.exp).toBe(next.progress.companions[0]?.exp)
+    expect(decodeSave(next, ctx)).toEqual({ ok: true, save: next, repairs: [] })
   })
 })
 

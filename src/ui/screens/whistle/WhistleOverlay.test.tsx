@@ -34,6 +34,7 @@ it.each([
     bondTo: 0,
     nextBondIn: 1,
     inParty: false,
+    runNote: null,
     cost: 30,
     shards: 0,
     field: null,

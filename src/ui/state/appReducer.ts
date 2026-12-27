@@ -155,11 +155,14 @@ function blowFrom(
   const next = step(save, { ...body, seq }, ctx)
   if (next === save) return state
   const stamped = { ...next, updatedAt: now }
-  // ステージクリアの場面では、再生の印も進める（cue はないので、再生し直さない）
+  // 笛は戦闘の再生を伴わない。中断前に見終えた物語だけ、笛の後のキーに引き継ぐ。
+  const key = playKey(stamped)
   return {
     ...replacePlayer(state, stamped),
     ...CLOSED,
-    playedKey: state.route === 'play' ? playKey(stamped) : state.playedKey,
+    playedKey: key,
+    transition: null,
+    storySeenKey: state.storySeenKey === playKey(save) ? key : state.storySeenKey,
   }
 }
 
@@ -339,7 +342,21 @@ function reduce(state: AppState, action: AppAction): AppState {
       // 切り替え先が休止中なら、今の冒険を終了する前に操作全体を止める。
       if (action.bodies.some((body) => 'areaId' in body && state.paused.includes(body.areaId)))
         return state
-      // 休止前の続きは保存したまま。確認済みの「別のステージに変える」だけ許す。
+      // 笛は必ず単独の操作。別の操作に続けて戦闘中に吹いたり、意図せず中断を捨てたりしない。
+      if (
+        action.bodies.length > 1 &&
+        action.bodies.some((body) => body.type === 'blowWhistle' || body.type === 'firstWhistle')
+      )
+        return state
+      // 中断中の通常笛は、いま開いたステージ一覧のエリアでだけ。休止前の続きも残す。
+      if (first.type === 'blowWhistle') {
+        const allowed =
+          save.run === null
+            ? state.route === 'stages' || state.route === 'map'
+            : state.route === 'stages' && state.stageAreaId === first.areaId
+        return allowed ? blowFrom(state, save, first, action.seq, action.now, ctx) : state
+      }
+      // 休止している冒険自体の操作は、確認済みの「別のステージに変える」だけ許す。
       const pausedRun = save.run !== null && state.paused.includes(save.run.areaId)
       if (
         pausedRun &&
@@ -358,15 +375,12 @@ function reduce(state: AppState, action: AppAction): AppState {
         (first.type === 'startStage' ||
           first.type === 'startTraining' ||
           (first.type === 'exit' && action.bodies[1]?.type === 'startStage'))
-      // 笛（M20 の D3・D7）：ステージ一覧・地図から吹く。1回目の笛は ステージクリアの場面（play）からも
-      const whistle =
-        action.bodies.length === 1 &&
-        (first.type === 'blowWhistle' || first.type === 'firstWhistle') &&
-        (state.route === 'stages' ||
-          state.route === 'map' ||
-          (first.type === 'firstWhistle' && state.route === 'play'))
-      if (whistle) return blowFrom(state, save, first, action.seq, action.now, ctx)
-      if (first.type === 'blowWhistle' || first.type === 'firstWhistle') return state
+      // 1回目の笛は母の窓から。ステージクリアの場面（play）でも受け付ける。
+      if (first.type === 'firstWhistle') {
+        return state.route === 'stages' || state.route === 'map' || state.route === 'play'
+          ? blowFrom(state, save, first, action.seq, action.now, ctx)
+          : state
+      }
       if (state.route !== 'play' && first.type !== 'startStage' && !fromStages) return state
       let next = save
       let seq = action.seq

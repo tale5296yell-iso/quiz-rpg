@@ -122,7 +122,8 @@ export function StageSelectScreen(props: PlayProps) {
   const toMap = () => dispatch({ type: 'navigate', route: 'map', now: Date.now() })
   const whistle = whistleButtonView(save, area, ctx)
   const blown =
-    state.whistleSeen === playKey(save) && save.events.some((e) => e.type === 'whistleBlown')
+    state.whistleSeen === playKey(save) &&
+    save.events.some((e) => e.type === 'whistleBlown' && e.areaId === area.id)
   const blow = () =>
     sendGame(dispatch, save, [
       { type: 'blowWhistle', areaId: area.id, seed: areaSeed(fixedSeed, save.eventSeq) },
@@ -292,11 +293,9 @@ export function StageSelectScreen(props: PlayProps) {
               <span className="stage-action-note ruby-lines">
                 <Ruby
                   text={
-                    whistle.block === 'run'
-                      ? say(WHISTLE.runBlocked)
-                      : whistle.block === 'shards'
-                        ? say(WHISTLE.need, { n: whistle.need })
-                        : say(WHISTLE.shards, { n: whistle.shards })
+                    whistle.block === 'shards'
+                      ? say(WHISTLE.need, { n: whistle.need })
+                      : say(WHISTLE.shards, { n: whistle.shards })
                   }
                   mode={mode}
                 />

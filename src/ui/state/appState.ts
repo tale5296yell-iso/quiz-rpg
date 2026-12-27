@@ -126,6 +126,8 @@ export type AppState = {
   readonly playedKey: string | null
   /** 見終えた笛の結果の key（`save.id:eventSeq`。M20 の D3・D9。whistleBlown のある save で違えば、笛の演出を出す） */
   readonly whistleSeen: string | null
+  /** 同じ一覧で今吹いた笛だけ、結果を閉じたら星を満たす。保存した成長履歴とは分ける。 */
+  readonly whistleRefill: string | null
   /** 見終えた物語の場面の key（戦闘の上に出す場面を1回にする。M22 の D3） */
   readonly storySeenKey: string | null
   readonly transition: Transition | null

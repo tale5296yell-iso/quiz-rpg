@@ -200,6 +200,11 @@ describe('appReducer：ステージ一覧から吹くと、画面は元のまま
     expect(whistleResultView(save, blown.whistleSeen, ctx)).not.toBeNull()
     const seen = appReducer(blown, { type: 'whistleSeen', key: playKey(save) })
     expect(whistleResultView(save, seen.whistleSeen, ctx)).toBeNull()
+    expect(seen.whistleRefill).toBe(playKey(save))
+    expect(appReducer(seen, { type: 'navigate', route: 'map', now: 4 }).whistleRefill).toBeNull()
+    const reloaded = appReducer(readyState([save]), { type: 'selectPlayer', id: save.id, now: 5 })
+    expect(reloaded.whistleSeen).toBe(playKey(save))
+    expect(reloaded.whistleRefill).toBeNull()
   })
 
   it('地図・ステージ一覧のほかの画面（図鑑など）からは受け付けない', () => {

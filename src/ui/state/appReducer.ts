@@ -41,6 +41,7 @@ export function initialState(device: DeviceSettings, playtestLog: PlaytestLog): 
     device,
     playedKey: null,
     whistleSeen: null,
+    whistleRefill: null,
     storySeenKey: null,
     transition: null,
     playtestLog,
@@ -57,6 +58,7 @@ export function initialState(device: DeviceSettings, playtestLog: PlaytestLog): 
 
 /** 場面が変わるときに閉じるもの（モーダル・その場だけの知らせ） */
 const CLOSED = {
+  whistleRefill: null,
   settingsOpen: false,
   renameOpen: false,
   spellMenuOpen: false,
@@ -162,6 +164,7 @@ function blowFrom(
     ...CLOSED,
     playedKey: key,
     transition: null,
+    whistleRefill: state.route === 'stages' ? key : null,
     storySeenKey: state.storySeenKey === playKey(save) ? key : state.storySeenKey,
   }
 }

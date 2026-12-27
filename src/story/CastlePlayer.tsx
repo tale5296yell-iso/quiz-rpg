@@ -28,6 +28,7 @@ import './castle.css'
 export { castleTalker } from './castleScript.ts'
 
 import { images, sounds } from './castleImages.ts'
+import { afterVisible } from './visibleTimer.ts'
 
 const landscapes = new Set([
   'b1',
@@ -83,10 +84,10 @@ function useFoley(name: string | undefined, enabled: boolean, wait = 0) {
       document.addEventListener('visibilitychange', play)
       play()
     }
-    const timer = wait ? window.setTimeout(begin, wait) : undefined
+    const cancel = wait ? afterVisible(wait, begin) : undefined
     if (!wait) begin()
     return () => {
-      window.clearTimeout(timer)
+      cancel?.()
       document.removeEventListener('visibilitychange', play)
       clip.pause()
     }
@@ -160,7 +161,7 @@ function CastlePlayer({
     }
   }, [isEnding, page, index, id, onArt, pages, q])
   // 初対面では会話の曲を使い、読み終えたときも飛ばしたときも戦闘の曲に戻す。
-  const bgm = scene.kind === 'boss' ? sceneBgm(scene, undefined) : isEnding ? null : undefined
+  const bgm = sceneBgm(scene, undefined)
   useEffect(() => {
     if (bgm === undefined) return
     setSceneBgm(bgm)
@@ -201,26 +202,7 @@ function CastlePlayer({
   })
   useEffect(() => {
     if (!duration || log.open) return
-    let remaining = duration
-    let start = performance.now()
-    let timer: number | undefined
-    const schedule = () => {
-      if (timer !== undefined) {
-        window.clearTimeout(timer)
-        remaining -= performance.now() - start
-        timer = undefined
-      }
-      if (!document.hidden) {
-        start = performance.now()
-        timer = window.setTimeout(() => advance(index), remaining)
-      }
-    }
-    schedule()
-    document.addEventListener('visibilitychange', schedule)
-    return () => {
-      window.clearTimeout(timer)
-      document.removeEventListener('visibilitychange', schedule)
-    }
+    return afterVisible(duration, () => advance(index))
   }, [duration, index, log.open])
   if (!page) return null
   const url = picture(page.art)

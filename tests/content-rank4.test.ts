@@ -30,7 +30,7 @@ const chapters = [
     id: 'skytemple',
     previous: 'toyland',
     order: 13,
-    theme: ['geijutsu', 'nazonazo', 'sports'],
+    theme: ['geijutsu', 'ikimono', 'sports'],
     speakers: ['soratsubame', 'haneuma', 'kondoru', 'kumoryu'],
     boss: 'amatsubasa',
     skill: 'tailwind',
@@ -115,11 +115,11 @@ describe.each(chapters)(
         if (i % 2 === 0) expect(s.monsterIds[0]).toBe(`${speakers[i / 2]}-${id}`)
       })
     })
-    it('12種の道中の仲間・ぬし・レアはランク4。闇の森と魔王の城では12種の弱点がすべて違う', () => {
+    it('12種の道中の仲間・ぬし・レアはランク4。闇の森と魔王の城では11ジャンルすべてが弱点に出る', () => {
       expect(zako).toHaveLength(12)
       expect(chapter.theme).toEqual(theme)
       const weaknesses = zako.map((id) => monster(id).weakness)
-      if (id === 'darkforest' || id === 'castle') expect(new Set(weaknesses).size).toBe(12)
+      if (id === 'darkforest' || id === 'castle') expect(new Set(weaknesses).size).toBe(11)
       else expect(weaknesses.filter((w) => theme.includes(w))).toHaveLength(5)
       expect(rare).toHaveLength(1)
       expect(chapter.bossId).toBe(`${boss}-${id}`)

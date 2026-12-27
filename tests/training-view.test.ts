@@ -63,8 +63,8 @@ const cardOf = (save: Save, area = forest) => trainingCardView(save, area, ctx)?
 
 it('ステージ一覧のヒントではニジビレの弱点も含めて空の神殿の3つのテーマを伝える', () => {
   const view = stageSelectView(player(0), areaOf('skytemple'), ctx)
-  expect(view.theme).toEqual(['geijutsu', 'nazonazo', 'sports'])
-  expect(view.themeHint).toContain('なぞなぞ')
+  expect(view.theme).toEqual(['geijutsu', 'ikimono', 'sports'])
+  expect(view.themeHint).toContain('{生|い}き{物|もの}')
 })
 
 describe('ステージ一覧の修行ボタン', () => {

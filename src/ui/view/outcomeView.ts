@@ -25,7 +25,14 @@ import {
   spellsLearnedOnWin,
 } from '../../game/save.ts'
 import { EVOLVING_SPELLS } from '../../game/spells.ts'
-import { isRareMonster, runHasBoss, stageNumber, zakoLeftInRun } from '../../game/stages.ts'
+import {
+  isRareMonster,
+  isStageClearScene,
+  isTrainingClearScene,
+  runHasBoss,
+  stageNumber,
+  zakoLeftInRun,
+} from '../../game/stages.ts'
 import type { GenreId, SpellId } from '../../game/types.ts'
 import { skillNameOf } from '../../text/allyArts.ts'
 import { BATTLE } from '../../text/battle.ts'
@@ -61,7 +68,7 @@ export type OutcomeView = {
   readonly stageShards: number
   /** 今回のクリアで もらった 金の はね（なければ 0。M21 の D4） */
   readonly feathers: number
-  /** レベルが上がった仲間（仲間ごとに1つ。つれていない仲間も含む） */
+  /** 連れている仲間のレベルアップ（クリア時は面全体、それ以外は直前の戦闘だけ） */
   readonly levelUps: readonly {
     readonly id: string
     readonly name: string
@@ -231,6 +238,12 @@ export function outcomeView(save: Save, ctx: GameContext): OutcomeView | null {
   const nameOf = (id: string) => ctx.index.monsterById.get(id)?.name ?? ''
   // ボスならエリアのクリア、ボスのいないステージの最後のザコならステージクリア（記録の欄は同じ形）
   const cleared = eventsOf(events, 'areaCleared')[0] ?? eventsOf(events, 'stageCleared')[0]
+  // クリアのまとめでは、ぬしの面も修行も、経験値と同じく面全体で成長を示す。
+  const stageUps =
+    battle.phase === 'won' &&
+    (battle.isBoss || isStageClearScene(save, area) || isTrainingClearScene(save))
+      ? stageLevelUps(save, ctx)
+      : null
   const upgrade = EVOLVING_SPELLS.find((id) => ctx.balance.spells[id].evolveArea === area.id)
   const summary = bestiarySummary(save, ctx.content)
   return {
@@ -243,21 +256,23 @@ export function outcomeView(save: Save, ctx: GameContext): OutcomeView | null {
     ...(expText ? { expText } : {}),
     stageShards: run.stageShards,
     feathers: eventsOf(events, 'featherGained').reduce((sum, e) => sum + e.amount, 0),
-    levelUps: [...new Set(levelUps.map((e) => e.companionId))].map((id) => {
-      const mine = levelUps.filter((e) => e.companionId === id)
-      const info = companionInfo(save, id, ctx)
-      return {
-        id,
-        name: nameOf(id),
-        monster: ctx.index.monsterById.get(id) ?? null,
-        to: mine.at(-1)?.to ?? 1,
-        attack: attackRise(mine[0]?.from ?? 1, mine.at(-1)?.to ?? 1, ctx.balance),
-        maxHpGain: mine.reduce((sum, e) => sum + e.maxHpGain, 0),
-        evolved: mine.some((e) => e.evolved),
-        tier: info?.tier ?? 1,
-        artName: info?.art ? skillNameOf(info) : null,
-      }
-    }),
+    levelUps:
+      stageUps ??
+      [...new Set(levelUps.map((e) => e.companionId))].map((id) => {
+        const mine = levelUps.filter((e) => e.companionId === id)
+        const info = companionInfo(save, id, ctx)
+        return {
+          id,
+          name: nameOf(id),
+          monster: ctx.index.monsterById.get(id) ?? null,
+          to: mine.at(-1)?.to ?? 1,
+          attack: attackRise(mine[0]?.from ?? 1, mine.at(-1)?.to ?? 1, ctx.balance),
+          maxHpGain: mine.reduce((sum, e) => sum + e.maxHpGain, 0),
+          evolved: mine.some((e) => e.evolved),
+          tier: info?.tier ?? 1,
+          artName: info?.art ? skillNameOf(info) : null,
+        }
+      }),
     joined: joinedId === undefined ? null : (ctx.index.monsterById.get(joinedId) ?? null),
     spellsLearned: spellsLearnedOnWin(save),
     ...(cleared?.type === 'areaCleared' && cleared.firstClear && upgrade

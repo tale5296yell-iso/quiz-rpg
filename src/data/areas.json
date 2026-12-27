@@ -2387,7 +2387,7 @@
     "order": 12,
     "name": "おもちゃの{国|くに}",
     "theme": [
-      "nazonazo",
+      "geijutsu",
       "norimono"
     ],
     "stages": [
@@ -2650,7 +2650,7 @@
     "name": "{空|そら}の{神殿|しんでん}",
     "theme": [
       "geijutsu",
-      "nazonazo",
+      "ikimono",
       "sports"
     ],
     "stages": [

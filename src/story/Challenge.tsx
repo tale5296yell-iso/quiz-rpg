@@ -7,6 +7,7 @@ import type { DisplayMode } from '../game/types.ts'
 import { STORY_LABEL } from '../text/story.ts'
 import { Ruby } from '../ui/components/Ruby.tsx'
 import { playSfx, setSceneBgm } from '../ui/sound/player.ts'
+import { afterVisible } from './visibleTimer.ts'
 
 /** 始まってから戦闘の画面になるまで（ミリ秒）。reduced は、動きを減らす設定のとき（帯を読む時間だけ） */
 export const CHALLENGE_MS = { full: 2300, reduced: 1500 } as const
@@ -35,11 +36,11 @@ export function ChallengeBand({
   const [loud, setLoud] = useState(false)
   useEffect(() => setSceneBgm(loud ? 'boss' : null), [loud])
   useEffect(() => {
-    const growl = window.setTimeout(() => playSfx('boss'), GROWL_MS)
-    const music = window.setTimeout(() => setLoud(true), BGM_MS)
+    const cancelGrowl = afterVisible(GROWL_MS, () => playSfx('boss'))
+    const cancelMusic = afterVisible(BGM_MS, () => setLoud(true))
     return () => {
-      window.clearTimeout(growl)
-      window.clearTimeout(music)
+      cancelGrowl()
+      cancelMusic()
     }
   }, [])
   return (

@@ -29,9 +29,20 @@ import {
   interludeMs,
   questions,
 } from './castleScript.ts'
+import { sceneBgm } from './sceneSteps.ts'
 
 const areaId = 'castle'
 const finale = castlePages({ kind: 'won', areaId })
+it('城の道中は城の曲、初対面は対面の曲、再戦は戦闘画面の曲、結末は再開しても効果音だけ', () => {
+  expect(sceneBgm({ kind: 'road', areaId, stageIndex: 1 }, undefined)).toBe('castle')
+  expect(sceneBgm({ kind: 'boss', areaId, first: true }, undefined)).toBe('meet')
+  for (const cleared of [false, true]) {
+    expect(sceneBgm({ kind: 'boss', areaId, first: false, cleared }, undefined)).toBeUndefined()
+  }
+  expect(sceneBgm({ kind: 'won', areaId }, undefined)).toBeNull()
+  expect(sceneBgm({ kind: 'ending', areaId }, undefined)).toBeNull()
+})
+
 it('城の入口から星空までの全368行を順に一度ずつ読み、手紙と三問を挟む', () => {
   const pages = [
     ...castlePages({ kind: 'entry', areaId }),

@@ -16,7 +16,7 @@ import {
   starSearchOrder,
 } from './questionPicker.ts'
 import { seedRng } from './random.ts'
-import { GENRE_IDS } from './types.ts'
+import { PLAYABLE_GENRE_IDS } from './types.ts'
 
 const q = (
   id: string,
@@ -150,7 +150,7 @@ describe('makeGenreOptions（4.3）', () => {
     expect(options.map((o) => o.genre).sort()).toEqual(['ikimono', 'rika', 'sansu'])
   })
 
-  it('12ジャンルすべてが、いつかは候補に出る', () => {
+  it('11ジャンルすべてが、いつかは候補に出る', () => {
     const ctx = fixtureContext('sparse')
     const seen = new Set<string>()
     let rng = seedRng(3)
@@ -159,7 +159,7 @@ describe('makeGenreOptions（4.3）', () => {
       rng = next
       for (const o of options) seen.add(o.genre)
     }
-    expect(seen.size).toBe(GENRE_IDS.length)
+    expect(seen.size).toBe(PLAYABLE_GENRE_IDS.length)
   })
 
   it('チュートリアル戦では、弱点のジャンルが毎回入る', () => {

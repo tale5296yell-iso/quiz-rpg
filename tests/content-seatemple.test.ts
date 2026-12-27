@@ -85,11 +85,11 @@ describe('海の底の神殿（M30）', () => {
       ['mozahirame', 'rekishi', 'chiri', 'endure', 'sturdy'],
       ['kabutozame', 'eigo', 'sports', 'double', 'normal'],
       ['mobakajiki', 'sports', 'norimono', 'double', 'normal'],
-      ['ryugu', 'geijutsu', 'nazonazo', 'steadyDouble', 'frail'],
+      ['ryugu', 'geijutsu', 'chiri', 'steadyDouble', 'frail'],
       ['shionone', 'norimono', 'ikimono', 'starUp', 'frail'],
       ['shachigane', 'chiri', 'rika', 'cover', 'sturdy'],
       ['tamategame', 'chiri', 'tabemono', 'waveWall', 'sturdy'],
-      ['hikariruka', 'nazonazo', 'eigo', 'shards', 'frail'],
+      ['hikariruka', 'rika', 'eigo', 'shards', 'frail'],
     ])
   })
 

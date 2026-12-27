@@ -70,7 +70,10 @@
   background: #05070c;
 }
 .cq-frame[data-night="true"] {
-  filter: brightness(0.32) saturate(0.5);
+  filter: brightness(0.55) saturate(0.7);
+}
+.cq[data-dark="true"] .cq-frame {
+  filter: brightness(0.13) saturate(0.36);
 }
 /* ふつうの会話窓と地の文は同じ高さを確保し、話者が替わるたびに背景が動くのを防ぐ。 */
 .cq-copy {
@@ -79,7 +82,7 @@
   width: 100%;
   padding-top: 18px;
   color: var(--q-cream);
-  word-break: keep-all;
+  word-break: normal;
   overflow-wrap: anywhere;
   animation: cq-enter 0.33s ease-out;
   pointer-events: none;
@@ -139,24 +142,6 @@
 .cq[data-kind="pause"] .cq-picture img,
 .cq[data-kind="light"] .cq-picture img {
   max-height: 92cqh;
-}
-.cq[data-line="367"][data-kind="pause"] .cq-frame {
-  background: #05070c;
-  animation: none;
-}
-.cq[data-line="367"][data-kind="pause"] .cq-frame[data-night="true"] {
-  filter: none;
-}
-.cq[data-line="367"][data-kind="pause"] .cq-picture {
-  animation: cq-nightfall 1.8s ease-in-out both;
-}
-@keyframes cq-nightfall {
-  from {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
-  }
 }
 /* 「行こう」のあとも同じ位置に城を残し、足音と朝もやの向こうに実際の地図を出す。 */
 .cq-depart {
@@ -270,23 +255,28 @@
   filter: drop-shadow(0 0 3px #f9b647) drop-shadow(0 0 6px #ffae36);
 }
 .cq-finish {
+  position: relative;
   width: 100%;
+}
+.cq-credits {
+  position: absolute;
+  inset: 0;
+  justify-content: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-}
-.cq-finish .cq-frame {
-  animation: none;
 }
 .cq-finish h2 {
   font-family: "Yu Mincho", serif;
   font-size: clamp(21px, 6cqw, 31px);
   letter-spacing: 0.45em;
   text-indent: 0.45em;
-  margin: 6cqh 0 3cqh;
+  margin: 0 0 min(2cqh, 14px);
+  text-shadow: 0 0 18px #efcd8266;
   animation: cq-enter 1.55s 1.6s both;
 }
 .cq-to-map {
+  min-height: 56px;
   padding: 0.55em 1.4em;
   border-bottom: 1px solid #d3b9818c;
   animation: cq-enter 1s 3.6s both;
@@ -638,12 +628,6 @@
   --limit: 115cqw;
   --edge: 5%;
 }
-.cq[data-kind="pause"][data-line="367"] .cq-bleed {
-  display: none;
-}
-.cq[data-kind="end"] .cq-bleed {
-  opacity: 0.21;
-}
 @container (aspect-ratio > 1 / 1) {
   .cq-frame[data-film="true"] .cq-picture {
     width: min(100%, 76cqh);
@@ -656,7 +640,7 @@
   .cq[data-hold="true"] .cq-copy {
     animation: cq-enter 0.36s var(--beat) both;
   }
-  .cq[data-hold="false"] .cq-copy[data-beat="true"] {
+  .cq[data-hold="false"]:not([data-exit]) .cq-copy[data-beat="true"] {
     animation: none;
   }
   .cq-frame[data-art="k0"] > .cq-picture img {
@@ -715,4 +699,149 @@
   to {
     transform: none;
   }
+}
+
+/* 同じ広間のまま、言葉が消えてから一拍。暗がりの中で戦う姿へ溶かす。 */
+.cq[data-exit] :is(.cq-skip, .cq-exit, .cq-dev, .st-log-button) {
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cq[data-exit="duel"] {
+    animation: cq-unveil var(--exit-ms) ease-in-out both;
+  }
+  .cq[data-exit="duel"] .cq-copy {
+    animation: cq-dissolve 0.38s ease-in both;
+  }
+  .cq[data-exit="duel"]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 35%, #1c112dcd, #100d27fa 72%);
+    animation: cq-gather var(--exit-ms) ease-in-out both;
+  }
+  .cq[data-exit="home"] {
+    animation: cq-night-out var(--exit-ms) ease-in both;
+  }
+  .cq[data-intro="true"] .cq-frame,
+  .cq[data-line="146"] .cq-frame[data-art="garden"],
+  .cq[data-line="252"] .cq-frame[data-art="seal"],
+  .cq[data-line="319"] .cq-frame[data-art="home"] {
+    animation: cq-enter 0.93s ease-in-out both;
+  }
+  .cq[data-line="367"][data-kind="pause"] .cq-frame[data-night="true"] {
+    animation: cq-evening 1.8s ease-in-out both;
+  }
+  .cq-frame[data-night="true"] {
+    transition: filter 1.2s ease-in-out;
+  }
+  .cq[data-line="372"] .cq-previous {
+    filter: brightness(0.13) saturate(0.36);
+    animation-duration: 1.4s;
+  }
+  .cq[data-line="372"] .cq-previous .cq-picture {
+    --limit: 85cqw;
+    --edge: 5%;
+    --x: 32%;
+  }
+}
+.cq[data-exit][data-paused],
+.cq[data-exit][data-paused]::after,
+.cq[data-exit][data-paused] :is(.cq-copy, .lt-desk) {
+  animation-play-state: paused;
+}
+@keyframes cq-evening {
+  from {
+    filter: brightness(1) saturate(1);
+  }
+  to {
+    filter: brightness(0.55) saturate(0.7);
+  }
+}
+@keyframes cq-gather {
+  0%,
+  20% {
+    opacity: 0;
+  }
+  56%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes cq-night-out {
+  to {
+    filter: brightness(0);
+  }
+}
+.cq-options:has(> :nth-child(2):last-child) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 70%;
+  margin-inline: auto;
+}
+.cq-hint button,
+.cq-skip {
+  min-height: 56px;
+}
+.cq[data-party="true"] [data-art="companions"] {
+  --limit: 158cqw;
+  --x: 50%;
+}
+@container (aspect-ratio > 1 / 1) {
+  .cq[data-party="true"] [data-art="companions"] > .cq-picture {
+    width: min(100%, 108cqh);
+  }
+  .cq[data-party="true"] [data-art="companions"] > .cq-picture img {
+    object-fit: cover;
+    object-position: 50% 75%;
+  }
+}
+.cq-party {
+  position: absolute;
+  inset: 29% 0 6%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 1%;
+  margin-inline: auto;
+  width: min(96%, 108cqh);
+  background: radial-gradient(ellipse at 50% 84%, #ffc6684a, transparent 65%);
+}
+.cq-party .cq-friend {
+  --art-scale-cap: 1;
+  width: 43%;
+  height: 92%;
+  filter: drop-shadow(0 5px 4px #2a0c1570);
+}
+.cq-party .cq-friend:only-child {
+  width: 65%;
+}
+.cq-party .cq-friend:nth-child(2):not(:last-child) {
+  translate: 0 -16%;
+}
+.cq-signed {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  translate: -50% -50%;
+  width: min(85cqw, 56cqh, 390px);
+  padding: 2.2em 1.6em;
+  background: linear-gradient(110deg, #fffbeb, #f5e6c6 60%, #ebd5ae);
+  color: #45301e;
+  box-shadow:
+    0 5px 18px #25100088,
+    inset 0 0 27px #bb803048;
+  font:
+    clamp(11px, min(4.1cqw, 2.1cqh), 18px) / 1.9 "Iso Letter",
+    serif;
+  rotate: -3deg;
+  text-shadow: none;
+}
+.cq-signed p:last-child {
+  margin-top: 1.5em;
+  text-align: right;
+}
+.cq-frame:has(.cq-signed) > .cq-picture {
+  opacity: 0.18;
+}
+.cq[data-line="252"] .cq-signed {
+  animation: cq-enter 0.8s ease-in both;
 }

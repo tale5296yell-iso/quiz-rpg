@@ -1,5 +1,9 @@
 // 裏では音声が休止するため、効果音や自動送りも画面を見ている間だけ数える。
-export function afterVisible(ms: number, run: () => void): () => void {
+export function afterVisible(
+  ms: number,
+  run: () => void,
+  onStop?: (remaining: number) => void,
+): () => void {
   let remaining = ms
   let start = 0
   let timer: number | undefined
@@ -23,5 +27,8 @@ export function afterVisible(ms: number, run: () => void): () => void {
   }
   document.addEventListener('visibilitychange', schedule)
   schedule()
-  return cancel
+  return () => {
+    cancel()
+    onStop?.(Math.max(0, remaining - (timer === undefined ? 0 : performance.now() - start)))
+  }
 }

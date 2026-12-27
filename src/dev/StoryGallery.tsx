@@ -132,7 +132,10 @@ export default function StoryGallery({ ctx }: { readonly ctx: GameContext }) {
     who
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-stone-800 p-3 text-stone-100">
-      <div className="mx-auto flex max-w-[480px] flex-col gap-4">
+      <div
+        className="mx-auto flex max-w-[480px] flex-col gap-4"
+        inert={scene !== null || letter !== null}
+      >
         <h1 className="text-lg font-black">物語の文の確認（開発用。?story）</h1>
         <button
           type="button"

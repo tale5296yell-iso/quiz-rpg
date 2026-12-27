@@ -350,3 +350,31 @@ test('火山の道とすみか、ゴウエンは通信復帰で保存され、�
   await page.screenshot({ path: 'test-results/pwa/offline-volcano.png' })
   await context.setOffline(false)
 })
+
+test('更新を選んだら旧画面に残らず、一度で新しい版に切り替わる', async ({ page }) => {
+  test.setTimeout(3 * 60_000)
+  await page.goto('/')
+  // ダイアログ表示後のタップでタブの絵を取り直すと、停止中の旧版が再起動してしまう。
+  await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', /^data:image\/png;/)
+  await page.evaluate(async () => {
+    await navigator.serviceWorker.ready
+  })
+  await page.reload()
+  await expect(page.locator('.title-foot .cbtn-primary')).toBeEnabled({ timeout: 30_000 })
+  // URL だけを変えて、同じ配信内容で実際の待機・切り替えを起こす。
+  await page.evaluate(async () => {
+    await navigator.serviceWorker.register('/sw.js?update-test')
+  })
+  const update = page.locator('[role=alertdialog] .cbtn-primary')
+  await expect(update).toBeVisible({ timeout: 60_000 })
+  await settle(page)
+  const navigation = page.waitForEvent('framenavigated', {
+    predicate: (frame) => frame === page.mainFrame(),
+    timeout: 15_000,
+  })
+  await update.click()
+  await navigation
+  await expect(page.locator('.title-foot .cbtn-primary')).toBeEnabled({ timeout: 30_000 })
+  const controller = await page.evaluate(() => navigator.serviceWorker.controller?.scriptURL)
+  expect(controller).toMatch(/\/sw\.js\?update-test$/)
+})

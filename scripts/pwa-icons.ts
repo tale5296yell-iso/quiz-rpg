@@ -1,6 +1,6 @@
 // PWA のアイコンを書き出す（M18 の D9）：`pnpm pwa-icons [元の絵]`。
 // 元の絵は、背景を四すみまで1色で塗った正方形（いその Gemini の絵。content/art/raw/app-icon.jpg）。
-// 背景の色は絵の左上のすみから取る。public/ の直下に4つの大きさで書き出す。
+// 背景の色は絵の左上のすみから取る。public/ の直下に4種類、src/assets にタブ用の小さい絵を書き出す。
 //   - pwa-192.png・pwa-512.png・apple-touch-icon.png（180）：絵をそのまま縮める（iPhone は角を少し丸めるだけ）
 //   - maskable-512.png：Android は丸や角丸に切り抜くので、絵を MASKABLE_RATIO に縮め、まわりを背景の色で埋める
 //     （maskable の安全な円は直径 8 割。キノコンは上下いっぱいに描かれているので、それより小さく）
@@ -44,7 +44,7 @@ async function write(
   const art = await sharp(source)
     .resize(inner, inner, { fit: 'contain', background: { ...ground, alpha: given ? 1 : 0 } })
     .toBuffer()
-  const out = resolve('public', file)
+  const out = resolve(file === 'favicon.png' ? 'src/assets' : 'public', file)
   const info = await sharp({
     create: { width: size, height: size, channels: 4, background: { ...ground, alpha: 1 } },
   })
@@ -64,3 +64,4 @@ await write(PWA_ICONS.icon192, 192, full, ground)
 await write(PWA_ICONS.icon512, 512, full, ground)
 await write(PWA_ICONS.maskable512, 512, given === undefined ? 0.6 : MASKABLE_RATIO, ground)
 await write(PWA_ICONS.appleTouch, 180, full, ground)
+await write('favicon.png', 32, full, ground)

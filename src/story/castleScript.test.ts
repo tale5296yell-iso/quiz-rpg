@@ -277,9 +277,12 @@ it('魔王の視線、いそのつぶやき、手のひらの順で見せ、再�
   expect(reach.filter((p) => p.id === 88).map((p) => p.sound)).toEqual([undefined, undefined])
   expect(castlePages({ kind: 'boss', areaId, first: false }).map((p) => p.id)).toEqual([105])
   expect(finale.filter((p) => p.question !== undefined).every((p) => !p.delay)).toBe(true)
-  expect(
-    finale.filter((p) => p.id >= 119 && p.id <= 121).every((p) => p.art === 'companions'),
-  ).toBe(true)
+})
+it('勝負を頼むときから階段を下りて戻るまで、旅の仲間は同じ一枚絵で見せる', () => {
+  const duel = castlePages({ kind: 'boss', areaId, first: true })
+  expect([...duel, ...finale].filter((p) => p.art === 'companions').map((p) => p.id)).toEqual([
+    99, 100, 101, 101, 102, 110, 119, 120, 121, 263, 263,
+  ])
 })
 it('父への報告、帽子と白紙を見つける順、見送りの握手を再開後にも残す', () => {
   const lines = finale.filter((p) => p.kind === 'line')
@@ -308,4 +311,16 @@ it('勝利と帰宅の曲を場面ごとに戻し、庭・手紙・呼び声と�
     expect(pages.filter((p) => p.id === 263).map((p) => p.who)).toEqual(['-', '-'])
     expect(pages.find((p) => p.id === 263)?.delay).toBeGreaterThan(1000)
   }
+})
+
+it('開戦の一コマは帯を読む時間を残し、再戦では短く、動きを減らすときは静止して見せる', async () => {
+  const { duelTiming } = await import('./CastleChallenge.tsx')
+  const full = duelTiming(true, false)
+  const short = duelTiming(false, false)
+  const reduced = duelTiming(true, true)
+  expect(full.cue).toBeGreaterThan(1000)
+  expect(short.duration).toBeLessThan(full.duration)
+  expect(reduced.cue).toBe(0)
+  for (const { duration, cue } of [full, short, reduced])
+    expect(duration - cue).toBeGreaterThanOrEqual(1800)
 })

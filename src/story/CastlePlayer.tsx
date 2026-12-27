@@ -7,6 +7,7 @@ import { useReducedMotion } from '../ui/effects/useReducedMotion.ts'
 import { prepareBgm, setSceneBgm } from '../ui/sound/player.ts'
 import type { StorySceneProps } from '../ui/story/types.ts'
 import type { StoryScene } from '../ui/view/storyView.ts'
+import { CastleChallenge, duelTiming, prepareChallenge } from './CastleChallenge.tsx'
 import { CastleLight } from './CastleLight.tsx'
 import {
   castleActor,
@@ -117,7 +118,6 @@ function CastlePlayer({
   gallery,
   sound,
   startAt,
-  companions = [],
 }: StorySceneProps) {
   const [pages] = useState(() => castlePages(scene))
   const [index, setIndex] = useState(() => {
@@ -143,15 +143,8 @@ function CastlePlayer({
   const isEnding = scene.kind === 'won' || scene.kind === 'ending'
   const [exit, setExit] = useState<'duel' | 'home' | 'letter' | null>(null)
   const exiting = exit !== null
-  const exitMs = reduced
-    ? 180
-    : exit === 'letter'
-      ? 330
-      : exit === 'home'
-        ? 900
-        : scene.kind === 'boss' && scene.first
-          ? 1950
-          : 800
+  const duel = exit === 'duel' && scene.kind === 'boss' ? duelTiming(scene.first, reduced) : null
+  const exitMs = duel?.duration ?? (reduced ? 180 : exit === 'letter' ? 330 : 900)
   const log = useStoryLog(index, mode)
   const input = useInputGuard(
     `${index}:${log.open}:${holding}`,
@@ -197,9 +190,16 @@ function CastlePlayer({
     }
   }, [isEnding, page, index, id, onArt, pages, q])
   // 初対面では会話の曲を使い、読み終えたときも飛ばしたときも戦闘の曲に戻す。
-  const bgm =
-    quiet || (exit === 'duel' && scene.kind === 'boss' && scene.first)
-      ? null
+  const [challenged, setChallenged] = useState(false)
+  useEffect(() => {
+    if (duel && !challenged) return afterVisible(duel.cue, () => setChallenged(true))
+  }, [duel, challenged])
+  const bgm = quiet
+    ? null
+    : duel && scene.kind === 'boss' && scene.first
+      ? challenged
+        ? 'boss'
+        : null
       : isEnding
         ? finaleMusic(id)
         : sceneBgm(scene, undefined)
@@ -215,11 +215,12 @@ function CastlePlayer({
   }, [bgm])
   useEffect(() => {
     const next = pages[index + 1]
+    if (page?.id === 105) prepareChallenge(picture('b9'))
     if (next && next.art !== page?.art) {
-      const url = picture(next.art === 'companions' && companions.length ? 'b9' : next.art)
+      const url = picture(next.art)
       if (url) new Image().src = url
     }
-  }, [index, pages, page, companions.length])
+  }, [index, pages, page])
   const currentLine = () =>
     page?.text ? { speaker: voice || null, text: storyText(page.text, mode) } : null
   const finish = useEffectEvent(() => {
@@ -290,24 +291,7 @@ function CastlePlayer({
     )
   }, [duration, index, log.open])
   if (!page) return null
-  // 勝負を挑むときも帰り道も、その面を一緒に戦った顔ぶれを残す。
-  const friends = companions.flatMap((key) => ctx.index.monsterById.get(key) ?? [])
-  const artUrl = (art: string) => picture(art === 'companions' && friends.length ? 'b9' : art)
-  const party = friends.length ? (
-    <div className="cq-party">
-      {friends.map((m) => (
-        <MonsterArt
-          key={m.id}
-          art={m.art}
-          catalog={ctx.content.art}
-          label={toPlainText(m.name)}
-          className="cq-friend"
-          still
-        />
-      ))}
-    </div>
-  ) : null
-  const url = artUrl(page.art)
+  const url = picture(page.art)
   const landscape = landscapes.has(page.art)
   const film = !!url && !landscape && page.art !== 'box'
   // 再開時や一覧で戻ったときは、直前の場面を再生しない。
@@ -321,7 +305,7 @@ function CastlePlayer({
     previous.kind !== 'letter' &&
     !landscapes.has(previous.art) &&
     previous.art !== 'box' &&
-    artUrl(previous.art)
+    picture(previous.art)
   const box = page.art === 'box'
   const guide = castleActor(id)
   const actor = guide && ctx.content.monsters.find((m) => m.baseId === guide)
@@ -350,14 +334,12 @@ function CastlePlayer({
             ) : null}
           </div>
         ) : null}
-        {page.art === 'companions' && party}
         {dissolve && (
           <div className="cq-previous" data-art={previous.art} aria-hidden="true">
             <img className="cq-bleed" src={dissolve} alt="" />
             <div className="cq-picture">
               <img src={dissolve} alt="" />
             </div>
-            {previous.art === 'companions' && party}
           </div>
         )}
         {id >= 252 && id <= 256 && (
@@ -388,8 +370,8 @@ function CastlePlayer({
       aria-label="魔王の城"
       aria-modal="true"
       data-line={id}
-      data-party={friends.length > 0}
       data-exit={exit}
+      data-short={duel?.short}
       data-intro={id === 106 && index === 0 && !forward}
       data-dark={id >= 369 && id <= 371}
       inert={exiting}
@@ -413,6 +395,7 @@ function CastlePlayer({
         </button>
       )}
       {stage}
+      {duel && <CastleChallenge mode={mode} title={page.who} room={picture('b9')} />}
       {page.kind === 'letter' ? (
         <LetterPaper
           closing={exit === 'letter'}

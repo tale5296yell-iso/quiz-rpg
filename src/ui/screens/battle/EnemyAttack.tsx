@@ -1,7 +1,8 @@
-// 敵の通常攻撃、ためた一撃、ゴウエンの全体技。表示だけを担当し、当たり判定や進行には関与しない。
+// 敵の通常攻撃、ためた一撃、ゴウエンの全体技、魔王の三つの技。表示だけを担当し、当たり判定や進行には関与しない。
 import { useLayoutEffect, useRef } from 'react'
 import { ENEMY_FX_MS, paintEnemyAttack, paintFoxFire } from '../../effects/enemyPaint.ts'
-import { enemyVisual, FOX_TAILS } from '../../effects/enemyVisual.ts'
+import { enemyVisual, FOX_TAILS, MAOU_HIT_MS } from '../../effects/enemyVisual.ts'
+import { paintMaouMagic } from '../../effects/maouMagic.ts'
 
 type Props = {
   baseId: string
@@ -28,7 +29,10 @@ export function EnemyAttack({ baseId, target, strong, timeScale, sweepTargets }:
     const c = canvas.getContext('2d')
     if (!c) return
     const visual = enemyVisual(baseId)
-    canvas.dataset.ready = visual.style
+    const magic = baseId === 'maou'
+    const duration = magic ? MAOU_HIT_MS * 2 : ENEMY_FX_MS
+    const move = sweepTargets ? 'sweep' : strong ? 'enemyStrong' : 'enemyAttack'
+    canvas.dataset.ready = magic ? move : visual.style
     const start = performance.now()
     let frame = 0
     // 絵の上の起点と、実際に攻撃を受ける仲間の札の上端を結ぶ。
@@ -43,6 +47,23 @@ export function EnemyAttack({ baseId, target, strong, timeScale, sweepTargets }:
       if (canvas.width !== Math.round(width * pixel)) canvas.width = Math.round(width * pixel)
       if (canvas.height !== Math.round(height * pixel)) canvas.height = Math.round(height * pixel)
       canvas.style.height = `${height}px`
+      if (magic) {
+        c.setTransform(pixel, 0, 0, pixel, 0, 0)
+        const from = {
+          x: pic.left + pic.width * 0.598 - room.left,
+          y: pic.top + pic.height * 0.405 - room.top,
+        }
+        const targets = cards.map((el) => {
+          const rect = el.getBoundingClientRect()
+          return { x: rect.left + rect.width / 2 - room.left, y: height - 2 }
+        })
+        return (time: number) => {
+          if (width <= 0 || height < 4) return
+          c.save()
+          paintMaouMagic(c, move, time / duration, from, targets, width, height)
+          c.restore()
+        }
+      }
       const x = card.left + card.width / 2 - room.left
       const scale =
         Math.max(0.45, Math.min(1.18, width / 360, (height - 60) / 175)) * (strong ? 1.12 : 1)
@@ -75,7 +96,7 @@ export function EnemyAttack({ baseId, target, strong, timeScale, sweepTargets }:
       c.clearRect(0, 0, canvas.width, canvas.height)
       c.restore()
       const elapsed = (performance.now() - start) / timeScale
-      if (elapsed >= ENEMY_FX_MS || reduced.matches) {
+      if (elapsed >= duration || reduced.matches) {
         observer.disconnect()
         return
       }

@@ -337,16 +337,51 @@ describe('みとおし（mitooshi。M28 の D4）と、敵のねらい', () => {
   it('ねらう子は、同じ状態なら いつも同じ。番が進むと いろいろな子に当たる', () => {
     const run = { areaId: 'forest', defeatedCount: 0 }
     const ids = [LIB_A, LIB_B, LIB_C]
+    const monster = { id: 'kinokon-forest', baseId: 'kinokon' }
     const seen = new Set<number>()
     for (let turns = 0; turns < 30; turns++) {
-      const battle = { monsterId: 'kinokon-forest', enemyTurns: turns }
-      const index = aimIndex(run, battle, ids)
-      expect(aimIndex(run, battle, ids)).toBe(index)
+      const battle = { charging: false, enemyTurns: turns }
+      const index = aimIndex(run, battle, ids, monster, BALANCE)
+      expect(aimIndex(run, battle, ids, monster, BALANCE)).toBe(index)
       expect(index).toBeGreaterThanOrEqual(0)
       expect(index).toBeLessThan(ids.length)
       seen.add(index)
     }
     expect(seen.size).toBe(ids.length)
-    expect(aimIndex(run, { monsterId: 'x', enemyTurns: 0 }, [LIB_A])).toBe(0)
+    expect(aimIndex(run, { charging: false, enemyTurns: 0 }, [LIB_A], monster, BALANCE)).toBe(0)
+  })
+
+  it('魔王の星の矢は続けて同じ子を狙わず、2本ともみとおしと一致する。かばうがあれば優先', () => {
+    const cc = ctxWith({ [LIB_BOSS]: { baseId: 'maou', charge: true, sweep: true } })
+    const monster = cc.index.monsterById.get(LIB_BOSS)
+    if (monster === undefined) throw new Error('魔王がいない')
+    const start = withBattle(battleWith(player(9, EVOLVED), cc), {
+      monsterId: LIB_BOSS,
+      isBoss: true,
+    })
+    const arrow = (save: Save) => {
+      const intent = enemyIntent(runOf(save), battleOf(save), monster, BALANCE)
+      const after = answerWrong(choose(save, cc), cc)
+      const attack = after.events.find((e) => e.type === 'enemyAttack')
+      if (!attack) throw new Error('星の矢が飛んでいない')
+      const target = at(attack.hits, 0).targetId
+      expect(attack.hits).toHaveLength(1)
+      expect(intent).toMatchObject({
+        kind: 'attack',
+        charged: false,
+        sweep: false,
+        targetIds: [target],
+        low: attack.damage,
+        high: attack.damage,
+      })
+      return { after, target }
+    }
+    const first = arrow(start)
+    const next = act(first.after, { type: 'next' }, cc)
+    const second = arrow(next)
+    expect(second.target).toBe(PARTY[(PARTY.indexOf(first.target) + 1) % PARTY.length])
+    const covered = withBattle(next, { cover: { by: first.target, left: 1 } })
+    expect(arrow(covered).target).toBe(first.target)
+    expect(arrow(withHp(next, { [LIB_B]: 0, [LIB_C]: 0 })).target).toBe(LIB_A)
   })
 })

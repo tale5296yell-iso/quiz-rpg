@@ -177,7 +177,10 @@ export default defineConfig(({ mode }) => ({
             // 各画面に共通のアイコンをまとめ、入口の JavaScript を 500kB 以内に保つ。
             { name: 'ui-icons', test: /src[\\/]ui[\\/]components[\\/]Icon\.tsx$/ },
             // 技の作画は独立した描画関数のみ。ゲーム本体の入口と分ける。
-            { name: 'battle-art', test: /src[\\/]ui[\\/]effects[\\/]spellPaint\.ts$/ },
+            {
+              name: 'battle-art',
+              test: /src[\\/]ui[\\/]effects[\\/](spellPaint|maouMagic|maouPaint)\.ts$/,
+            },
             // 旧セーブを換算するコードと固定表。現行のゲーム設定に依存せず、入口の肥大化を防ぐ。
             { name: 'save-migration', test: /src[\\/]db[\\/](migrateV9|migrationStatsV9)\.ts$/ },
             // 画面の文言・技の説明・名前と共通の文言処理をまとめ、入口のサイズを抑える。

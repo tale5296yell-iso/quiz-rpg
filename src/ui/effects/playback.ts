@@ -192,7 +192,9 @@ export function startPlayback(key: string, now: number): PlaybackState {
 function durationOf(cue: Cue, reduced: boolean): number {
   if (cue.attack) return cue.attack.durationMs
   const ms = cueDuration(cue.kind, reduced, cue.text, cue.attackKind)
-  return Math.round(ms * (cue.enemyScale ?? 1))
+  // 魔王の星が着弾したあとも、余波と被弾の数字が見える長さを残す。
+  const end = cue.enemyHitMs ? cue.enemyHitMs * (reduced ? 1.5 : 2) : 0
+  return Math.round(Math.max(ms, end) * (cue.enemyScale ?? 1))
 }
 
 /** 着弾または cue の終わりまでの、cue の始まりからの時間 */
@@ -204,6 +206,7 @@ export function nextTickMs(state: PlaybackState, cue: Cue, reduced: boolean): nu
 
 /** 弱点は正解や技名を出した時刻ではなく「効果抜群！」を重ねる攻撃の頭から保護する */
 function minimumMs(cue: Cue): number {
+  if (cue.enemyHitMs) return Math.round((cue.enemyHitMs + 120) * (cue.enemyScale ?? 1))
   return MIN_MS[cue.attack?.weakness ? 'weaknessHit' : cue.kind] ?? 0
 }
 

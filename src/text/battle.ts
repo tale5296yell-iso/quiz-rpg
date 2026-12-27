@@ -35,6 +35,10 @@ export const BATTLE = {
   /** ボスの ためる攻撃（M15 の D2）：ためる番・次の番の強い攻撃・たてで防いだ */
   enemyCharge: t('bubble', '<monster>は {力|ちから}を ためている！'),
   enemyStrong: t('bubble', '<monster>の {強|つよ}い {攻撃|こうげき}！'),
+  /** 魔王の単体技。全体技とその予告は BOSS_SWEEP にまとめる */
+  maouArrow: t('bubble', '<monster>の {星|ほし}の {矢|や}！'),
+  maouCharge: t('bubble', '<monster>は {拳|こぶし}に {力|ちから}を ためている！'),
+  maouFist: t('bubble', '<monster>の {竜王|りゅうおう}の こぶし！'),
   shieldBlock: t('bubble', '{守|まも}りの{盾|たて}が {防|ふせ}いだ！'),
   shieldCast: t('bubble', '{守|まも}りの{盾|たて}！ {次|つぎ}の {攻撃|こうげき}を {防|ふせ}ぐ'),
   yobinaoshi: t('bubble', '{呼|よ}び{直|なお}し！ ジャンルが {変|か}わった'),

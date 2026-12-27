@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react'
+import { type CSSProperties, useEffect, useState } from 'react'
 import { useDialogBack } from '../../effects/useDeviceBack.ts'
 // 仲間の顔の欄（M19 の D11。なかまの帯の中に横に並べる。敵のすぐ下）と、顔を押したときの窓。
 // 顔のまわりの輪は、仲間の スキルの貯まり（正解の数の粒。得意で2つ）。顔の左上に得意のジャンルのアイコン（案 d）。
@@ -21,6 +21,7 @@ import { Ruby } from '../../components/Ruby.tsx'
 import { Window } from '../../components/Window.tsx'
 import { flightMs } from '../../effects/attackSequence.ts'
 import { attackVisual } from '../../effects/attackVisual.ts'
+import { enemyImpact } from '../../effects/enemyVisual.ts'
 import type { Cue } from '../../effects/timeline.ts'
 import { aimLabel, type BattleView, type MemberView, memberChip } from '../../view/battleView.ts'
 
@@ -76,6 +77,14 @@ export function PartyRow({
   sweepComing,
   foreseen,
 }: RowProps) {
+  // 魔王の予備動作中は直前の HP。攻撃の再生自体を作り直さず、札だけを更新する。
+  const [landed, setLanded] = useState<Cue | null>(null)
+  useEffect(() => {
+    if (!cue?.beforeImpact) return
+    const timer = window.setTimeout(() => setLanded(cue), enemyImpact(cue))
+    return () => window.clearTimeout(timer)
+  }, [cue])
+  const displayed = cue?.beforeImpact && landed !== cue ? cue.beforeImpact : cue?.members
   if (members.length === 0) return null
   const playing = cue !== null
   return (
@@ -83,7 +92,7 @@ export function PartyRow({
       {members.map((m) => {
         // 再生中は cue の HP と貯まり（攻撃の cue の後に輪が満ちる）。
         // 顔のまわりの粒は外した（光の輪と、顔を押したときの「あと ○回」で足りる。いその指摘 2026-12-11）
-        const live = cue?.members.find((x) => x.id === m.id)
+        const live = displayed?.find((x) => x.id === m.id)
         const hp = live?.hp ?? m.hp
         const wait = Math.min(live?.cooldown ?? m.need - m.filled, m.need)
         const filled = m.need - wait

@@ -7,7 +7,7 @@ import { setSceneBgm } from '../ui/sound/player.ts'
 import type { StorySceneProps } from '../ui/story/types.ts'
 import type { StoryScene } from '../ui/view/storyView.ts'
 import { CastleLight } from './CastleLight.tsx'
-import { castleLetter, castlePages, castleTalker, type Page, questions } from './castleScript.ts'
+import { castleActor, castleLetter, castlePages, type Page, questions } from './castleScript.ts'
 import { LetterPaper } from './LetterPaper.tsx'
 import { readLetter } from './logEntries.ts'
 import { Scene } from './Scene.tsx'
@@ -156,8 +156,7 @@ function CastlePlayer({
   const url = picture(page.art)
   const landscape = landscapes.has(page.art)
   const box = page.art === 'box'
-  // 橋の上で羽根飾りが見えてから、返事やラッパの音だけの間も同じ相手を残す。
-  const guide = scene.kind === 'road' && page.art === 'b2' ? castleTalker(scene.stageIndex) : null
+  const guide = castleActor(id)
   const actor = guide && ctx.content.monsters.find((m) => m.baseId === guide)
   const night = id >= 367 && id <= 371
   const castleEnd = last && gallery
@@ -180,7 +179,7 @@ function CastlePlayer({
           </div>
         ) : null}
         {actor && (
-          <div className="cq-guide" data-far={id === 9}>
+          <div className="cq-guide" data-far={id === 9 || id === 34 || id === 304}>
             <MonsterArt
               art={actor.art}
               catalog={ctx.content.art}

@@ -21,7 +21,7 @@ import { currentSave } from '../ui/state/appState.ts'
 import { mapSpots } from '../ui/view/mapView.ts'
 import { battleScene, endingScene, receivedLetters } from '../ui/view/storyView.ts'
 import { images, sounds } from './castleImages.ts'
-import { castleLetter, castlePages, questions } from './castleScript.ts'
+import { castleActor, castleLetter, castlePages, castleTalker, questions } from './castleScript.ts'
 
 const areaId = 'castle'
 const finale = castlePages({ kind: 'won', areaId })
@@ -102,6 +102,26 @@ it('こまの音は台詞をまたいで続き、森の呼び声と城の返事�
   expect(soundsAt(292, 294)).toEqual(['call', 'leaves', undefined, 'reply'])
 })
 const game = createGameContext(await loadContent(), BALANCE)
+it('城と帰り道で話す10体は台詞の名前と立ち絵が一致する', () => {
+  const speakers = new Set<string>()
+  for (const { id, who } of data.lines) {
+    const name = toPlainText(who)
+    if (['-', 'いそ', 'お母さん', '魔王', 'いそと魔王'].includes(name)) continue
+    const actor = game.content.monsters.find((m) => m.baseId === castleActor(id))
+    expect(actor?.name, String(id)).toBe(name)
+    speakers.add(name)
+  }
+  expect(speakers.size).toBe(10)
+})
+it('返事や見送りで姿を残し、風景や親子の絵を見せる間は立ち絵を外す', () => {
+  expect(castleActor(19)).toBe(castleTalker(1))
+  for (const id of [279, 284]) expect(castleActor(id)).toBe(castleTalker(7))
+  for (const id of [8, 32, 33, 40, 41, 46, 47, 58, 62, 69, 79, 285, 293, 303, 311, 312, 319]) {
+    expect(castleActor(id), String(id)).toBeNull()
+  }
+  expect(finale.find((p) => p.id === 312)?.art).toBe('drawing')
+  expect(finale.find((p) => p.id === 313)?.art).toBe('island')
+})
 function firstVictory() {
   const vet = veteran(999999, ['kinokon-forest', 'shizumori-darkforest', 'amatsubasa-skytemple'])
   const ready = {

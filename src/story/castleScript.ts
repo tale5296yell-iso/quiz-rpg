@@ -38,6 +38,7 @@ export type Page = {
   readonly kind: 'line' | 'pause' | 'letter' | 'light' | 'end' | 'address'
   readonly question?: number
   readonly sound?: string
+  readonly delay?: number
 }
 const splits: Record<number, string> = {
   337: 'ずっと',
@@ -47,7 +48,86 @@ const splits: Record<number, string> = {
   343: 'よかったね',
 }
 const questionsAt = [124, 130, 135]
+// 読み手を待たせるのは、視線が移るときと言葉が返ってこないときだけ。
+// ミリ秒。無言の絵・選択肢には付けない。再戦の一言も待たせない。
+const beats: Readonly<Partial<Record<number, number>>> = {
+  // 見上げる。父を呼んだ声が消え、ようやく手が伸びる。
+  79: 2050,
+  80: 850,
+  83: 370,
+  84: 1050,
+  86: 560,
+  87: 1280,
+  88: 450,
+  90: 500,
+  94: 420,
+  95: 900,
+  97: 680,
+  99: 760,
+  103: 1050,
+  105: 680,
+  // 勝利。仲間を振り返り、三問のあと初めて目の高さがそろう。
+  108: 660,
+  110: 620,
+  111: 760,
+  119: 530,
+  122: 420,
+  126: 470,
+  136: 400,
+  139: 1150,
+  143: 370,
+  144: 720,
+  // 庭。名を読み切るまで、答えを急がない。
+  148: 830,
+  154: 500,
+  158: 860,
+  159: 1350,
+  160: 1040,
+  161: 1400,
+  169: 580,
+  170: 830,
+  174: 780,
+  178: 990,
+  183: 1600,
+  193: 830,
+  200: 600,
+  // こま、帽子、白紙。窓辺で声が返るまで。
+  207: 520,
+  217: 730,
+  218: 1100,
+  219: 730,
+  221: 1200,
+  226: 630,
+  229: 650,
+  249: 510,
+  253: 530,
+  257: 860,
+  258: 750,
+  263: 680,
+  264: 780,
+  266: 870,
+  271: 810,
+  273: 700,
+  274: 590,
+  276: 980,
+  279: 850,
+  288: 580,
+  294: 840,
+  341: 700,
+  348: 1050,
+}
 const sounds: Record<number, string> = {
+  88: 'cloth',
+  96: 'step',
+  103: 'armor',
+  139: 'armor',
+  178: 'cloth',
+  221: 'cloth',
+  226: 'paper',
+  250: 'paper',
+  257: 'paper',
+  264: 'distant',
+  285: 'farewell',
   275: 'together',
   276: 'call',
   287: 'owl',
@@ -85,7 +165,16 @@ for (const original of data.lines) {
   if (id === 367) sceneOnly('tea')
   if (id === 372) sceneOnly('stars')
   // 姿を見せてから話し始める。再開位置は共通にし、同じ立ち絵を残す。
-  if (intro) pages.push({ ...row, kind: 'line', who: '-', text: intro })
+  if (intro)
+    pages.push({
+      ...row,
+      kind: 'line',
+      who: original.introWho ?? '-',
+      art: original.introArt ?? row.art,
+      text: intro,
+      delay: id === 88 ? 1420 : id === 87 || id === 219 ? 560 : undefined,
+      sound: id === 88 ? 'cloth' : undefined,
+    })
   const q = questionsAt.indexOf(id)
   const cut = splits[id]
   const at = cut ? text.indexOf(cut) : -1
@@ -96,8 +185,20 @@ for (const original of data.lines) {
       scene,
       text: fragment,
       kind: 'line',
+      delay: beats[id],
       question: q >= 0 ? q : undefined,
       sound: (id >= 205 && id <= 209) || (id >= 213 && id <= 218) ? 'spin' : sounds[id],
+    })
+  if (original.outro)
+    pages.push({
+      ...row,
+      who: '-',
+      // いその姿は描かず、二人が返事をした窓に夕日を残す。
+      art: id === 278 ? 'reply' : row.art,
+      sound: id === 278 ? 'cloth' : undefined,
+      text: original.outro,
+      kind: 'line',
+      delay: id === 278 ? 940 : 450,
     })
   if (id === 8) sceneOnly('b1', 'climb')
   if (id === 372) sceneOnly('stars', undefined, 'end')

@@ -237,6 +237,16 @@ it('結末の復旧時に別の面の解答を中断していても、読了し�
   expect(resumed.route).toBe('play')
   expect(currentSave(resumed)?.run?.battle?.phase).toBe('question')
 })
+it('いそは魔王だと確かめ、うなずきを待ってから父のことを尋ねる', () => {
+  const greeting = castlePages({ kind: 'boss', areaId, first: true }).filter(
+    (p) => p.id >= 81 && p.id <= 83,
+  )
+  expect(greeting.map((p) => p.who)).toEqual(['いそ', '-', 'いそ', 'いそ'])
+  expect(toPlainText(greeting[0]?.text ?? '')).toBe('はい。魔王さん……ですか。')
+  expect(greeting[1]?.delay).toBeGreaterThanOrEqual(800)
+  expect(greeting[1]?.text).toContain('うなずく')
+  expect(toPlainText(greeting[2]?.text ?? '')).toBe('……あの、お父さんは？')
+})
 it('魔王の視線、いそのつぶやき、手のひらの順で見せ、再戦や三問の操作は待たせない', () => {
   const duel = castlePages({ kind: 'boss', areaId, first: true })
   const first = duel.filter((p) => p.id === 79)

@@ -215,6 +215,8 @@ export const MAP_UPCOMING: Readonly<Record<string, TextEntry>> = {}
 /** ステータスの画面（M10 の C7） */
 export const STATUS = {
   heading: t('label', 'ステータス'),
+  cleared: t('label', 'クリア'),
+  rare: t('label', 'レア'),
   exp: t('label', '{経験値|けいけんち}'),
   spells: t('label', '<name>の スキル'),
   /** まだ覚えていないスキル（ぬしを倒した数で覚える。N7） */

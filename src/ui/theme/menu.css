@@ -800,136 +800,6 @@
   color: #c4d4da;
 }
 
-/* ---------- ステータス ---------- */
-.st-win.win {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 12px 12px 10px;
-}
-.st-hero {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.st-hero .emblem {
-  width: 32px;
-  height: 36px;
-}
-.st-hero-text {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-  font-size: 19px;
-}
-.st-lv {
-  color: #ffe2a0;
-  font-weight: 700;
-}
-.st-row {
-  display: grid;
-  grid-template-columns: 60px 1fr 64px;
-  align-items: center;
-  gap: 8px;
-}
-.st-key {
-  font-weight: 700;
-  color: #ffe2a0;
-}
-.st-val {
-  text-align: right;
-  font-weight: 700;
-}
-.st-val small,
-.st-recs small {
-  font-size: 12px;
-  opacity: 0.8;
-}
-.st-exp {
-  position: relative;
-  height: 10px;
-  border-radius: 999px;
-  overflow: hidden;
-  background: #061015;
-  border: 1px solid #c99a3f;
-}
-.st-exp i {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, #f6d27a, #d29a32);
-  transform-origin: 0 50%;
-  transform: scaleX(var(--ratio));
-}
-.st-next {
-  text-align: right;
-  font-size: 13px;
-  color: #c4d4da;
-}
-.st-sec {
-  font-weight: 700;
-  color: #fff3c0;
-}
-.st-spells {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px;
-}
-.st-spells li {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4px;
-  min-height: 40px;
-  padding: 4px 8px;
-  font-size: 15px;
-  border-radius: 6px;
-  background: rgb(6 16 21 / 0.5);
-  border: 1px solid rgb(201 154 63 / 0.6);
-}
-.st-spell-name {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 700;
-}
-.st-spell-name {
-  gap: 4px;
-}
-.st-spell-name svg {
-  width: 18px;
-  height: 18px;
-  flex: none;
-}
-.st-spell-no {
-  opacity: 0.6;
-  border-style: dashed;
-}
-.st-mp {
-  font-size: 12px;
-  color: #a6dcff;
-  white-space: nowrap;
-}
-.st-recs {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
-}
-.st-recs > div {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  padding: 4px;
-  border-radius: 6px;
-  background: rgb(6 16 21 / 0.5);
-  font-size: 12px;
-  text-align: center;
-}
-.st-recs b {
-  font-size: 19px;
-  color: #fff3c0;
-}
-
 /* ---------- 図鑑 ---------- */
 .zk-win.win {
   display: flex;
@@ -1163,10 +1033,6 @@
   .menu-foot {
     padding-top: 4px;
   }
-  .st-win.win {
-    gap: 4px;
-    padding: 10px 12px 8px;
-  }
   .zk-detail-art {
     height: 110px;
   }
@@ -1226,78 +1092,6 @@
   background: linear-gradient(#fff0a8, #e8b030);
   border-color: #fff6d0;
 }
-.st-rare {
-  display: block;
-  font-size: 11px;
-  font-weight: 700;
-  color: #ffe27a;
-}
-
-/* ステータスの仲間の欄（M19 の D12） */
-.st-members {
-  display: grid;
-  gap: 6px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.st-member {
-  display: grid;
-  grid-template-columns: 52px 1fr;
-  gap: 8px;
-  align-items: center;
-}
-.st-member-pic {
-  position: relative;
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 50% 35%, #3d6676, #10222c 75%);
-}
-.st-member-pic .face-art {
-  border-radius: 50%;
-  overflow: hidden;
-}
-.st-member-pic .face-fav {
-  width: 20px;
-  height: 20px;
-  left: -4px;
-  top: -4px;
-}
-.st-member-pic .face-fav .gi {
-  width: 13px;
-  height: 13px;
-}
-.st-member-body {
-  display: grid;
-  gap: 2px;
-  min-width: 0;
-}
-.st-member-head {
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
-}
-.st-party {
-  font-size: 10px;
-  font-weight: 700;
-  padding: 0 5px;
-  border-radius: 6px;
-  background: var(--q-gold);
-  color: var(--q-ink);
-  /* 明るい地の札：窓の字の影を受け継ぐと二重に見える */
-  text-shadow: none;
-}
-.st-member-skill {
-  font-size: 11px;
-  color: #c4d4da;
-}
-.st-mp svg {
-  width: 12px;
-  height: 12px;
-  vertical-align: -1px;
-}
-
 /* 仲間の一覧（M20 の D8） */
 .cp-shards {
   margin: 0 0 6px;
@@ -1665,33 +1459,6 @@
   height: 13px;
 }
 
-/* ステータスのスキル（いその指摘 2026-12-12）：待ちの時計と数を横に並べ（絵が block なので縦に分かれていた）、
-   6文字の名前（まもりのたて）が1行に入る大きさにする */
-.st-spells li {
-  padding: 4px 6px;
-  font-size: 14px;
-}
-.st-spell-name {
-  white-space: nowrap;
-}
-.st-mp {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  gap: 2px;
-}
-.st-mp svg {
-  width: 13px;
-  height: 13px;
-}
-/* まだ覚えていないスキルの案内は、横いっぱいの1行 */
-.st-spells .st-spell-no {
-  grid-column: 1 / -1;
-}
-.st-spell-no .st-spell-name {
-  line-height: 1.8;
-  white-space: normal;
-}
 /* メニューの難しさ（3つ並び）：「のんびり」が「のんび／り」と折れないようにする（2026-12-12） */
 .menu-opts-3 .q-option {
   padding: 4px 4px 4px 7px;

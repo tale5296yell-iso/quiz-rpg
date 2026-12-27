@@ -745,15 +745,27 @@
   }
 }
 @keyframes cq-evening {
-  from { filter: brightness(1) saturate(1); }
-  to { filter: brightness(0.55) saturate(0.7); }
+  from {
+    filter: brightness(1) saturate(1);
+  }
+  to {
+    filter: brightness(0.55) saturate(0.7);
+  }
 }
 @keyframes cq-gather {
-  0%, 20% { opacity: 0; }
-  56%, 100% { opacity: 1; }
+  0%,
+  20% {
+    opacity: 0;
+  }
+  56%,
+  100% {
+    opacity: 1;
+  }
 }
 @keyframes cq-night-out {
-  to { filter: brightness(0); }
+  to {
+    filter: brightness(0);
+  }
 }
 .cq-options:has(> :nth-child(2):last-child) {
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -809,8 +821,12 @@
   padding: 2.2em 1.6em;
   background: linear-gradient(110deg, #fffbeb, #f5e6c6 60%, #ebd5ae);
   color: #45301e;
-  box-shadow: 0 5px 18px #25100088, inset 0 0 27px #bb803048;
-  font: clamp(11px, min(4.1cqw, 2.1cqh), 18px)/1.9 "Iso Letter", serif;
+  box-shadow:
+    0 5px 18px #25100088,
+    inset 0 0 27px #bb803048;
+  font:
+    clamp(11px, min(4.1cqw, 2.1cqh), 18px) / 1.9 "Iso Letter",
+    serif;
   rotate: -3deg;
   text-shadow: none;
 }

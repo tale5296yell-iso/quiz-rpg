@@ -2,7 +2,14 @@ import { useEffect, useRef } from 'react'
 import { route } from './castleRoute.ts'
 
 // 16枚をたどる光。通った後の道だけを残し、最後の点から塔へ光を移す。
-export function CastleLight({ moving }: { readonly moving: boolean }) {
+export function CastleLight({
+  moving,
+  paused,
+}: {
+  readonly moving: boolean
+  readonly paused: boolean
+}) {
+  const progress = useRef(0)
   const path = useRef<SVGPathElement>(null)
   const spark = useRef<SVGCircleElement>(null)
   const star = useRef<SVGPathElement>(null)
@@ -10,14 +17,16 @@ export function CastleLight({ moving }: { readonly moving: boolean }) {
     const line = path.current,
       point = spark.current,
       goal = star.current
-    if (
-      !line ||
-      !point ||
-      !goal ||
-      !moving ||
-      matchMedia('(prefers-reduced-motion: reduce)').matches
-    )
+    if (!line || !point || !goal) return
+    if (!moving || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      progress.current = 0
+      // 光の途中で次を読んでも、ふたには城まで続く道が残る。
+      line.style.strokeDashoffset = '0'
+      point.style.opacity = '0'
+      goal.style.opacity = '1'
       return
+    }
+    if (paused) return
     const total = line.getTotalLength()
     const probe = line.cloneNode(false) as SVGPathElement
     const parts = route.split(' C')
@@ -27,11 +36,12 @@ export function CastleLight({ moving }: { readonly moving: boolean }) {
       stops.push(probe.getTotalLength())
     }
     line.style.strokeDasharray = String(total)
-    const start = performance.now()
+    let start = performance.now() - progress.current
     let frame = 0
     function draw(now: number) {
       if (!line || !point || !goal) return
       const elapsed = now - start
+      progress.current = elapsed
       const u = Math.max(0, Math.min(1, (elapsed - 520) / 6150)) * (stops.length - 1)
       const n = Math.min(Math.floor(u), stops.length - 2),
         f = u - n
@@ -49,15 +59,20 @@ export function CastleLight({ moving }: { readonly moving: boolean }) {
       goal.style.opacity = String(0.25 + 0.75 * bloom)
       if (elapsed < 8120) frame = requestAnimationFrame(draw)
     }
-    draw(start)
-    return () => {
+    const onChange = () => {
       cancelAnimationFrame(frame)
-      // 光の途中で次を読んでも、ふたには城まで続く道が残る。
-      line.style.strokeDashoffset = '0'
-      point.style.opacity = '0'
-      goal.style.opacity = '1'
+      if (!document.hidden) {
+        start = performance.now() - progress.current
+        draw(performance.now())
+      }
     }
-  }, [moving])
+    document.addEventListener('visibilitychange', onChange)
+    onChange()
+    return () => {
+      document.removeEventListener('visibilitychange', onChange)
+      cancelAnimationFrame(frame)
+    }
+  }, [moving, paused])
   return (
     <svg className="castle-light" viewBox="0 0 344 688" aria-hidden="true">
       <defs>

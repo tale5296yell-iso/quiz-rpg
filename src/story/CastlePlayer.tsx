@@ -12,6 +12,7 @@ import {
   castleActor,
   castleLetter,
   castlePages,
+  finaleMusic,
   interludeMs,
   type Page,
   questions,
@@ -58,23 +59,33 @@ export function hasStory(s: StoryScene) {
 export function StoryPlayer(props: StorySceneProps) {
   return isCastle(props.scene) ? <CastlePlayer {...props} /> : <Scene {...props} />
 }
-function useFoley(name: string | undefined, enabled: boolean, wait = 0) {
+const foleyLevels: Readonly<Record<string, number>> = {
+  distant: 0.14,
+  farewell: 0.15,
+  leaves: 0.22,
+  cloth: 0.13,
+  armor: 0.17,
+  cup: 0.23,
+  spin: 0.25,
+  steps: 0.2,
+  climb: 0.2,
+}
+function useFoley(name: string | undefined, enabled: boolean, wait = 0, cut?: number) {
   useEffect(() => {
     if (!name || !enabled) return
     const url = sounds[name]
     if (!url) return
     const clip = new Audio(url)
-    clip.loop = name === 'leaves'
-    clip.volume =
-      name === 'distant' || name === 'farewell'
-        ? 0.15
-        : name === 'leaves'
-          ? 0.48
-          : name === 'horn' || name === 'reply'
-            ? 0.29
-            : name === 'spin' || name === 'cup'
-              ? 0.75
-              : 0.5
+    clip.loop = name === 'leaves' || name === 'spin'
+    clip.volume = foleyLevels[name] ?? 0.28
+    const soften = () => {
+      if (!clip.loop && Number.isFinite(clip.duration)) {
+        const end = Math.min(clip.duration, cut ? cut / 1000 : Infinity)
+        clip.volume =
+          (foleyLevels[name] ?? 0.28) * Math.min(1, Math.max(0, (end - clip.currentTime) / 0.45))
+      }
+    }
+    clip.addEventListener('timeupdate', soften)
     const play = () => {
       if (document.hidden) clip.pause()
       else if (!clip.ended) void clip.play().catch(() => undefined)
@@ -88,10 +99,11 @@ function useFoley(name: string | undefined, enabled: boolean, wait = 0) {
     if (!wait) begin()
     return () => {
       cancel?.()
+      clip.removeEventListener('timeupdate', soften)
       document.removeEventListener('visibilitychange', play)
       clip.pause()
     }
-  }, [name, enabled, wait])
+  }, [name, enabled, wait, cut])
 }
 function CastlePlayer({
   scene,
@@ -105,6 +117,7 @@ function CastlePlayer({
   gallery,
   sound,
   startAt,
+  companions = [],
 }: StorySceneProps) {
   const [pages] = useState(() => castlePages(scene))
   const [index, setIndex] = useState(() => {
@@ -128,17 +141,34 @@ function CastlePlayer({
   const checkpoint = useRef(0)
   const [quiet, setQuiet] = useState(false)
   const isEnding = scene.kind === 'won' || scene.kind === 'ending'
+  const [exit, setExit] = useState<'duel' | 'home' | 'letter' | null>(null)
+  const exiting = exit !== null
+  const exitMs = reduced
+    ? 180
+    : exit === 'letter'
+      ? 330
+      : exit === 'home'
+        ? 900
+        : scene.kind === 'boss' && scene.first
+          ? 1950
+          : 800
   const log = useStoryLog(index, mode)
   const input = useInputGuard(
     `${index}:${log.open}:${holding}`,
-    log.open,
-    !reduced && id === 275
-      ? 1420
-      : page?.kind === 'pause' && id === 340
-        ? 1450
-        : page?.kind === 'pause' || id === 158 || id === 160 || (id >= 337 && id <= 343)
-          ? 650
-          : 270,
+    log.open || exiting,
+    page?.kind === 'light'
+      ? reduced
+        ? 650
+        : 2100
+      : !reduced && id === 275
+        ? 1420
+        : !reduced && id === 276
+          ? 1350
+          : page?.kind === 'pause' && id === 340
+            ? 1450
+            : page?.kind === 'pause' || id === 158 || id === 160 || (id >= 337 && id <= 343)
+              ? 650
+              : 270,
   )
   const press = (fn: () => void) => input(guard(fn, { silent: true }), { silent: true })
   const q = page?.question === undefined ? undefined : questions[page.question]
@@ -147,7 +177,13 @@ function CastlePlayer({
   const speaker = !voice ? 'narration' : voice === 'いそ' ? 'iso' : voice
   const clip = page?.sound
   const sfx = (sound ?? true) && !quiet
-  useFoley(clip, sfx, id === 276 && !reduced ? 830 : 0)
+  const duration = page && interludeMs(page, reduced)
+  useFoley(
+    clip,
+    sfx,
+    id === 276 && !reduced ? 830 : 0,
+    clip === 'steps' || clip === 'climb' || clip === 'horn' ? (duration ?? undefined) : undefined,
+  )
   useFoley(page?.art !== 'black' && id >= 146 && id <= 204 ? 'leaves' : undefined, sfx)
   useEffect(() => {
     if (!isEnding || !page || checkpoint.current === id || !onArt) return
@@ -161,7 +197,16 @@ function CastlePlayer({
     }
   }, [isEnding, page, index, id, onArt, pages, q])
   // 初対面では会話の曲を使い、読み終えたときも飛ばしたときも戦闘の曲に戻す。
-  const bgm = sceneBgm(scene, undefined)
+  const bgm =
+    quiet || (exit === 'duel' && scene.kind === 'boss' && scene.first)
+      ? null
+      : isEnding
+        ? finaleMusic(id)
+        : sceneBgm(scene, undefined)
+  useEffect(() => {
+    if (id === 106) prepareBgm('bond')
+    if (id === 340) prepareBgm('home')
+  }, [id])
   useEffect(() => {
     if (bgm === undefined) return
     setSceneBgm(bgm)
@@ -171,13 +216,36 @@ function CastlePlayer({
   useEffect(() => {
     const next = pages[index + 1]
     if (next && next.art !== page?.art) {
-      const url = picture(next.art)
+      const url = picture(next.art === 'companions' && companions.length ? 'b9' : next.art)
       if (url) new Image().src = url
     }
-  }, [index, pages, page])
+  }, [index, pages, page, companions.length])
   const currentLine = () =>
     page?.text ? { speaker: voice || null, text: storyText(page.text, mode) } : null
+  const finish = useEffectEvent(() => {
+    if (exit === 'letter') {
+      onLetterRead?.()
+      setExit(null)
+      setIndex(index + 1)
+    } else onDone()
+  })
+  const sceneRoot = useRef<HTMLElement>(null)
+  useEffect(() => {
+    if (!exiting) return
+    // 画面を離れても、戦闘画面だけ先に現れないよう暗転と操作の待ち時間をそろえる。
+    const root = sceneRoot.current
+    const sync = () => root?.toggleAttribute('data-paused', document.hidden)
+    sync()
+    document.addEventListener('visibilitychange', sync)
+    const cancel = afterVisible(exitMs, finish)
+    return () => {
+      cancel()
+      document.removeEventListener('visibilitychange', sync)
+      root?.removeAttribute('data-paused')
+    }
+  }, [exiting, exitMs])
   function move() {
+    if (exiting) return
     // 登場中のタップは最初の文を表示するだけ。読み飛ばさない。
     if (arriving && !reduced) {
       setArriving(false)
@@ -188,26 +256,60 @@ function CastlePlayer({
       return
     }
     setForward(true)
-    setShown(false)
+    if (index + 1 < pages.length) setShown(false)
     log.remember(page?.kind === 'letter' ? readLetter(castleLetter) : currentLine())
-    if (page?.kind === 'letter') onLetterRead?.()
+    if (page?.kind === 'letter') {
+      setExit('letter')
+      return
+    }
     setHint(false)
     if (index + 1 < pages.length) setIndex(index + 1)
+    else if (scene.kind === 'boss') setExit('duel')
+    else if (last) setExit('home')
     else onDone()
   }
-  const duration = page && interludeMs(page, reduced)
   const departing = page?.kind === 'pause' && id === 8
   const advance = useEffectEvent((from: number) => {
     if (index === from && !log.open && !document.hidden) move()
   })
+  // ログを閉じたら、小箱の光と同じところから自動送りも再開する。
+  const pause = useRef<{ index: number; duration: number; left: number } | null>(null)
   useEffect(() => {
-    if (!duration || log.open) return
-    return afterVisible(duration, () => advance(index))
+    if (!duration || log.open) {
+      if (!duration) pause.current = null
+      return
+    }
+    const saved = pause.current
+    const ms = saved?.index === index && saved.duration === duration ? saved.left : duration
+    return afterVisible(
+      ms,
+      () => advance(index),
+      (left) => {
+        pause.current = { index, duration, left }
+      },
+    )
   }, [duration, index, log.open])
   if (!page) return null
-  const url = picture(page.art)
+  // 勝負を挑むときも帰り道も、その面を一緒に戦った顔ぶれを残す。
+  const friends = companions.flatMap((key) => ctx.index.monsterById.get(key) ?? [])
+  const artUrl = (art: string) => picture(art === 'companions' && friends.length ? 'b9' : art)
+  const party = friends.length ? (
+    <div className="cq-party">
+      {friends.map((m) => (
+        <MonsterArt
+          key={m.id}
+          art={m.art}
+          catalog={ctx.content.art}
+          label={toPlainText(m.name)}
+          className="cq-friend"
+          still
+        />
+      ))}
+    </div>
+  ) : null
+  const url = artUrl(page.art)
   const landscape = landscapes.has(page.art)
-  const film = !!url && !landscape && page.art !== 'box' && !last
+  const film = !!url && !landscape && page.art !== 'box'
   // 再開時や一覧で戻ったときは、直前の場面を再生しない。
   const previous = pages[index - 1]
   const dissolve =
@@ -219,7 +321,7 @@ function CastlePlayer({
     previous.kind !== 'letter' &&
     !landscapes.has(previous.art) &&
     previous.art !== 'box' &&
-    picture(previous.art)
+    artUrl(previous.art)
   const box = page.art === 'box'
   const guide = castleActor(id)
   const actor = guide && ctx.content.monsters.find((m) => m.baseId === guide)
@@ -244,16 +346,25 @@ function CastlePlayer({
           <div className="cq-picture">
             <img src={url} alt="" draggable={false} />
             {box && (page.kind === 'light' || id >= 247) ? (
-              <CastleLight moving={page.kind === 'light'} />
+              <CastleLight moving={page.kind === 'light'} paused={log.open} />
             ) : null}
           </div>
         ) : null}
+        {page.art === 'companions' && party}
         {dissolve && (
           <div className="cq-previous" data-art={previous.art} aria-hidden="true">
             <img className="cq-bleed" src={dissolve} alt="" />
             <div className="cq-picture">
               <img src={dissolve} alt="" />
             </div>
+            {previous.art === 'companions' && party}
+          </div>
+        )}
+        {id >= 252 && id <= 256 && (
+          <div className="cq-signed" aria-hidden="true">
+            {castleLetter.lines
+              .slice(-4)
+              .map((line) => line && <p key={line}>{toPlainText(line)}</p>)}
           </div>
         )}
         {actor && (
@@ -271,19 +382,27 @@ function CastlePlayer({
     )
   return (
     <section
+      ref={sceneRoot}
       className={departing ? 'cq cq-depart' : arriving && !reduced ? 'cq st-arrive' : 'cq'}
       role="dialog"
       aria-label="魔王の城"
       aria-modal="true"
       data-line={id}
+      data-party={friends.length > 0}
+      data-exit={exit}
+      data-intro={id === 106 && index === 0 && !forward}
+      data-dark={id >= 369 && id <= 371}
+      inert={exiting}
       data-hold={holding}
       data-close={id >= 94 && id <= 98}
       style={
-        departing
-          ? ({ '--journey': `${duration}ms` } as CSSProperties)
-          : delay
-            ? ({ '--beat': `${delay}ms` } as CSSProperties)
-            : undefined
+        exiting
+          ? ({ '--exit-ms': `${exitMs}ms` } as CSSProperties)
+          : departing
+            ? ({ '--journey': `${duration}ms` } as CSSProperties)
+            : delay
+              ? ({ '--beat': `${delay}ms` } as CSSProperties)
+              : undefined
       }
       data-kind={page.kind}
       data-question={q ? 'yes' : 'no'}
@@ -293,8 +412,10 @@ function CastlePlayer({
           閉じる
         </button>
       )}
+      {stage}
       {page.kind === 'letter' ? (
         <LetterPaper
+          closing={exit === 'letter'}
           letter={castleLetter}
           heading="いそへ"
           mode={mode}
@@ -303,19 +424,24 @@ function CastlePlayer({
         />
       ) : last ? (
         <div className="cq-finish">
-          {stage}
-          <h2>おしまい</h2>
-          <button type="button" className="cq-to-map" onClick={press(move)}>
-            {castleEnd ? (
-              'お話の一覧へ'
-            ) : (
-              <Ruby mode={mode} text="{冒険|ぼうけん}の{地図|ちず}へ" />
-            )}
-          </button>
+          <div className="cq-copy cq-reserve" aria-hidden="true">
+            <TalkBox who="narration">
+              <p className="st-text" />
+            </TalkBox>
+          </div>
+          <div className="cq-credits">
+            <h2>おしまい</h2>
+            <button type="button" className="cq-to-map" onClick={press(move)}>
+              {castleEnd ? (
+                'お話の一覧へ'
+              ) : (
+                <Ruby mode={mode} text="{冒険|ぼうけん}の{地図|ちず}へ" />
+              )}
+            </button>
+          </div>
         </div>
       ) : (
         <>
-          {stage}
           {departing && <div className="cq-dawn" aria-hidden="true" />}
           {page.kind === 'address' && <div className="cq-address">いそへ</div>}
           {page.kind === 'pause' && film && (
@@ -332,7 +458,7 @@ function CastlePlayer({
               aria-live="polite"
               key={index}
               onAnimationEnd={(e) => {
-                if (e.target !== e.currentTarget) return
+                if (exiting || e.target !== e.currentTarget) return
                 if (holding) setShown(true)
                 setArriving(false)
               }}
@@ -381,7 +507,7 @@ function CastlePlayer({
                 )}
               </div>
             </div>
-          ) : departing ? null : (
+          ) : departing || exiting ? null : (
             <button type="button" className="cq-next" aria-label="つぎへ" onClick={press(move)} />
           )}
           {!isEnding && !departing && (

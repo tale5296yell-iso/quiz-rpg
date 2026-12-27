@@ -28,13 +28,27 @@ describe('v8 → v9（M21）', () => {
   })
 
   for (const file of files) {
-    it(`${file}：今の版で読め、新しい欄と敵HPの上限補正のほかは変わらない`, () => {
+    it(`${file}：今の版で読め、新しい欄・敵HPの補正・終了した出題の更新以外は変わらない`, () => {
       const raw = deepFreeze(JSON.parse(readFileSync(resolve(DIR, file), 'utf8')))
       const decoded = decodeSave(raw, production)
       if (!decoded.ok) throw new Error(`読めません: ${decoded.reason}`)
       const save = decoded.save
+      const swapped = file === 'question.json'
+      if (swapped) {
+        const battle = save.run?.battle
+        expect(battle?.current?.question.genre).toBe('ikimono')
+        expect(battle?.current?.drawnStars).toBe(3)
+        expect(battle?.genreOptions).toEqual([
+          { genre: 'ikimono', stars: 3 },
+          ...raw.run.battle.genreOptions.slice(1),
+        ])
+        expect(save.questions.stats['nazonazo-0177']).toEqual(raw.questions.stats['nazonazo-0177'])
+        expect(save.events).toEqual([{ ...raw.events[0], genre: 'ikimono' }])
+        expect(decodeSave(save, production)).toEqual({ ok: true, save, repairs: [] })
+      }
       expect(save).toEqual({
         ...raw,
+        ...(swapped ? { events: save.events, questions: save.questions } : {}),
         schemaVersion: 13,
         progress: { ...raw.progress, feathers: 0 },
         run:
@@ -42,11 +56,20 @@ describe('v8 → v9（M21）', () => {
             ? null
             : {
                 ...raw.run,
+                ...(swapped
+                  ? { rngState: save.run?.rngState, recentQuestionIds: save.run?.recentQuestionIds }
+                  : {}),
                 battle:
                   raw.run.battle === null
                     ? null
                     : {
                         ...raw.run.battle,
+                        ...(swapped
+                          ? {
+                              current: save.run?.battle?.current,
+                              genreOptions: save.run?.battle?.genreOptions,
+                            }
+                          : {}),
                         enemyHp: Math.min(5, raw.run.battle.enemyHp),
                         tailwind: null,
                         iceHeart: null,

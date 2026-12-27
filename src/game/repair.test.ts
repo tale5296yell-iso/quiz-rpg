@@ -356,3 +356,60 @@ describe('repairSave：顔ぶれ・ため・かばう（M19）', () => {
     expect(repairSave(odd, ctx).repairs).toEqual(['preparedDropped'])
   })
 })
+
+it('旧なぞなぞの未解答だけを差し替え、戦闘と二つ消し・過去の記録を引き継ぐ', () => {
+  const before = inBattle()
+  const battle = before.run?.battle
+  if (!battle?.current) throw new Error('出題前')
+  battle.genreOptions[0] = { genre: 'nazonazo', stars: 3 }
+  battle.current.question = { ...battle.current.question, genre: 'nazonazo', id: 'nazonazo-0001' }
+  battle.current.removed = battle.current.question.wrong.slice(0, 2)
+  before.questions.stats['nazonazo-0001'] = { shown: 4, correct: 2 }
+  const { save, repairs } = repairSave(deepFreeze(before), ctx)
+  expect(repairs).toEqual(['questionUpdated'])
+  const after = save.run?.battle
+  if (!after?.current) throw new Error('中断が消えた')
+  expect(after.phase).toBe('question')
+  expect(after.questionCount).toBe(battle.questionCount)
+  expect(after.current.drawnStars).toBe(battle.current.drawnStars)
+  expect(after.current.question.genre).not.toBe('nazonazo')
+  expect(after.current.removed).toHaveLength(2)
+  expect(after.current.removed).not.toContain(after.current.question.correct)
+  expect(save.questions.stats['nazonazo-0001']).toEqual({ shown: 4, correct: 2 })
+  const genres = after.genreOptions.map((o) => o.genre)
+  expect(genres).not.toContain('nazonazo')
+  expect(new Set(genres).size).toBe(battle.genreOptions.length)
+  expect(repairSave(save, ctx).save).toBe(save)
+})
+
+it('旧なぞなぞの差し替えは、選択前なら在庫に合う★を見せ、回答中なら表示済みの★を守る', () => {
+  const before = inBattle()
+  const battle = before.run?.battle
+  if (!battle?.current) throw new Error('出題前')
+  battle.difficulty = 'normal'
+  battle.genreOptions = [
+    { genre: 'nazonazo', stars: 3 },
+    { genre: 'eigo', stars: 3 },
+  ]
+  battle.current.question = {
+    ...battle.current.question,
+    genre: 'nazonazo',
+    id: 'nazonazo-0177',
+    stars: 3,
+  }
+  battle.current.drawnStars = 3
+  before.questions.seenIds = ctx.content.questions.filter((q) => q.stars === 3).map((q) => q.id)
+  const asked = repairSave(before, ctx).save
+  expect(asked.run?.battle?.current?.question.stars).toBe(3)
+  battle.phase = 'selectGenre'
+  battle.current = null
+  const selected = repairSave(before, ctx).save
+  const options = selected.run?.battle?.genreOptions
+  if (!options) throw new Error('候補消失')
+  expect(options).toHaveLength(2)
+  for (const o of options) {
+    expect(o.stars).toBe(2)
+    expect(choose(selected, ctx, o.genre).run?.battle?.current?.question.stars).toBe(o.stars)
+  }
+  expect(repairSave(selected, ctx).save).toBe(selected)
+})

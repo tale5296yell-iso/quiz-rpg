@@ -12,9 +12,11 @@ import { enemyStats } from './enemy.ts'
 import { legacyStageCount } from './legacyStages.ts'
 import { companionInfo } from './party.ts'
 import { isPreviewQuestion } from './previewQuestion.ts'
+import { isSuspended } from './questionAvailability.ts'
+import { pickSwapQuestion, recordShown, resolveStars, shuffleChoices } from './questionPicker.ts'
 import { learnedSpellsOf } from './spells.ts'
 import { areaTrainingIds, lastStageIndex, runZakoDone, stageNumber, stageOfRun } from './stages.ts'
-import { PARTY_SIZE_MAX, SPELL_IDS } from './types.ts'
+import { PARTY_SIZE_MAX, PLAYABLE_GENRE_IDS, SPELL_IDS } from './types.ts'
 
 export type RepairKind =
   | 'runDropped'
@@ -24,6 +26,7 @@ export type RepairKind =
   | 'enemyHpClamped'
   | 'preparedDropped'
   | 'coverDropped'
+  | 'questionUpdated'
   /** たどり着いたステージ・ステージの記録を、今のステージの数に切り詰めた */
   | 'stagesClamped'
   /** 顔ぶれから、いない子を取り除いた */
@@ -187,9 +190,85 @@ function repairRun(save: Save, ctx: GameContext): RepairResult {
     if (clamped !== left) add('spellCooldownClamped')
     if (clamped > 0) spellCooldowns[spell] = clamped
   }
+  let { questions, events } = save
+  let { rngState, recentQuestionIds } = run
   let battle = run.battle
   if (battle !== null) {
     const monster = ctx.index.monsterById.get(battle.monsterId)
+    // 出題停止前の中断データ。解答後の採点結果と履歴は変えず、未解答の1問だけを同じ★で引き直す。
+    const { genreOptions, current } = battle
+    const available = ctx.index.availableGenres
+    const replacement =
+      available.find((g) => g === monster?.weakness && !genreOptions.some((o) => o.genre === g)) ??
+      available.find((g) => !genreOptions.some((o) => o.genre === g))
+    if (
+      (battle.phase === 'selectGenre' || battle.phase === 'question') &&
+      genreOptions.some((o) => !PLAYABLE_GENRE_IDS.includes(o.genre))
+    ) {
+      battle = {
+        ...battle,
+        genreOptions: genreOptions.flatMap((o) =>
+          PLAYABLE_GENRE_IDS.includes(o.genre)
+            ? [o]
+            : replacement
+              ? [{ ...o, genre: replacement }]
+              : [],
+        ),
+      }
+      add('questionUpdated')
+    }
+    if (battle.phase === 'selectGenre') {
+      // 出題停止で最後の未出問題を失った枠も、次に選ぶと実際に出る★に合わせる。
+      const { difficulty, genreOptions: options } = battle
+      const adjusted = options.map((o) => {
+        if (o.stars === undefined) return o
+        const stars = resolveStars(
+          o.genre,
+          o.stars,
+          questions.seenIds,
+          recentQuestionIds,
+          ctx,
+          difficulty,
+        )
+        return stars === o.stars ? o : { ...o, stars }
+      })
+      if (adjusted.some((o, i) => o !== options[i])) {
+        battle = { ...battle, genreOptions: adjusted }
+        add('questionUpdated')
+      }
+    }
+    if (battle.phase === 'question' && current && isSuspended(current.question)) {
+      const genre = available.includes(current.question.genre)
+        ? current.question.genre
+        : (replacement ?? 'sansu')
+      const [question, next] = pickSwapQuestion(
+        rngState,
+        { ...current.question, genre },
+        questions.seenIds,
+        recentQuestionIds,
+        ctx,
+      )
+      if (question) {
+        const [choiceOrder, rng] = shuffleChoices(next, question)
+        const removed = choiceOrder
+          .filter((c) => c !== question.correct)
+          .slice(0, current.removed.length)
+        const shown = recordShown(
+          questions,
+          recentQuestionIds,
+          question,
+          ctx.balance.recentQuestionWindow,
+        )
+        questions = shown.questions
+        recentQuestionIds = shown.recentIds
+        events = events.map((e) =>
+          e.type === 'questionShown' ? { ...e, genre: question.genre, stars: question.stars } : e,
+        )
+        rngState = rng
+        battle = { ...battle, current: { ...current, question, choiceOrder, removed } }
+        add('questionUpdated')
+      }
+    }
     const maxEnemyHp =
       monster === undefined
         ? battle.enemyHp
@@ -215,11 +294,21 @@ function repairRun(save: Save, ctx: GameContext): RepairResult {
       battle = { ...battle, prepared: null }
       add('preparedDropped')
     }
-    if (battle.cover !== null && !ids.includes(battle.cover.by)) {
+    // 気絶した子の防御が残ると、ほかの子が防御できない。旧仕様の挑戦では当時の状態を保つ。
+    const cover = battle.cover
+    if (cover && !members.some((m) => m.id === cover.by && (run.legacySkills || m.hp > 0))) {
       battle = { ...battle, cover: null }
       add('coverDropped')
     }
   }
   if (repairs.length === 0) return { save, repairs }
-  return { save: { ...save, run: { ...run, members, spellCooldowns, battle } }, repairs }
+  return {
+    save: {
+      ...save,
+      questions,
+      events,
+      run: { ...run, rngState, recentQuestionIds, members, spellCooldowns, battle },
+    },
+    repairs,
+  }
 }

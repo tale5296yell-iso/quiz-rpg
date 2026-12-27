@@ -277,7 +277,10 @@ describe('buildTimeline', () => {
     expect(battleOf(s).isTutorial).toBe(true)
     const kinds: string[][] = []
     for (let i = 0; i < 3; i++) {
-      const asked = choose(s, ctx)
+      // 抽選順に依存せず、2問目で初めて弱点に正解する。
+      const genre =
+        i === 1 ? 'ikimono' : battleOf(s).genreOptions.find((o) => o.genre !== 'ikimono')?.genre
+      const asked = choose(s, ctx, genre)
       s = answerRight(asked, ctx)
       kinds.push(buildTimeline(asked, s, ctx).map((c) => c.kind))
       if (i < 2) s = act(s, { type: 'next' }, ctx)

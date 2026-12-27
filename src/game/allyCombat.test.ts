@@ -281,6 +281,36 @@ describe('海の底の神殿の技', () => {
 })
 
 describe('防御を発動して受ける攻撃', () => {
+  it('かばうの途中で気絶したら、再開後も次の仲間が防御できる', () => {
+    const save = setup([cover, parry], evolved)
+    const run = runOf(save)
+    const weak = {
+      ...save,
+      run: { ...run, members: run.members.map((m) => (m.id === cover ? { ...m, hp: 1 } : m)) },
+    }
+    const guarding = use(weak, cover)
+    expect(battleOf(guarding).cover?.left).toBe(2)
+    const down = miss(guarding)
+    expect(at(runOf(down).members, 0).hp).toBe(0)
+    expect(battleOf(down).cover).toBeNull()
+    const nextGuard = use(next(reload(down)), parry)
+    expect(battleOf(nextGuard).cover?.by).toBe(parry)
+  })
+  it('気絶した子のかばうが残った保存を読み直す。旧仕様の挑戦は変えない', () => {
+    const save = setup([cover, parry], evolved)
+    const run = runOf(save)
+    const stale = {
+      ...run,
+      members: run.members.map((m) => (m.id === cover ? { ...m, hp: 0 } : m)),
+      battle: { ...battleOf(save), cover: { by: cover, left: 1 } },
+    }
+    const restored = decodeSave({ ...save, run: stale }, ctx)
+    if (!restored.ok) throw new Error(restored.reason)
+    expect(restored.repairs).toEqual(['coverDropped'])
+    expect(battleOf(use(restored.save, parry)).cover?.by).toBe(parry)
+    const old = reload({ ...save, run: { ...stale, legacySkills: true } })
+    expect(battleOf(old).cover).toEqual(stale.battle.cover)
+  })
   it('盾が先に効く。再開と全体攻撃を挟んでも受け流しは次の単体まで残る', () => {
     const save = setup([parry, star], 0, 1)
     const blocked = act(use(save, parry), shield, ctx)

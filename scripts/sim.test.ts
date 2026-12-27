@@ -110,7 +110,7 @@ describe('シナリオ', () => {
 describe('合成の問題（D21）', () => {
   it('1回目のプレイテストの組は、森の弱点の手作業ジャンル（今は6つ）', () => {
     expect(firstAreaWeaknessGenres(productionContent()).sort()).toEqual(
-      ['geijutsu', 'ikimono', 'nazonazo', 'rekishi', 'rika', 'tabemono'].sort(),
+      ['geijutsu', 'ikimono', 'chiri', 'rekishi', 'rika', 'tabemono'].sort(),
     )
   })
 

@@ -63,5 +63,6 @@ export function progressBefore(
   ctx: GameContext,
 ): number {
   if (view.levelUps.some((u) => u.id === id)) return 0
-  return levelProgress(Math.max(0, companionExp(save, id) - view.exp), ctx.balance)
+  const start = save.run?.startExp.find((c) => c.id === id)
+  return levelProgress(start?.exp ?? Math.max(0, companionExp(save, id) - view.exp), ctx.balance)
 }

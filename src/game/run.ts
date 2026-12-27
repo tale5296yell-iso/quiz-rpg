@@ -69,6 +69,7 @@ import { nextFloat, nextInt, type RngState, seedRng, shuffle } from './random.ts
 import { ceilByRate } from './rate.ts'
 import { recordSansuAnswer } from './sansu/history.ts'
 import { lossStreakOf } from './save.ts'
+import { modernSkills } from './skillRules.ts'
 import {
   applyFavoriteCall,
   applyOpenBook,
@@ -1194,7 +1195,7 @@ function enemyTurn(
   }
   // 発動した子が気絶したら防御を解除し、ほかの子の技を使えるようにする。
   if (
-    (guard.guardCircle || guard.waveWall) &&
+    (modernSkills(c.save) || guard.waveWall) &&
     hits.some((h) => h.fainted && h.targetId === coverAfter?.by)
   )
     coverAfter = null
@@ -1327,6 +1328,7 @@ function joinTutorialMonster(c: BattleCtx): { save: Save; run: RunState; events:
   const id = c.monster.id
   const events: GameEvent[] = []
   let save = c.save
+  let run = c.run
   if (!save.progress.companions.some((x) => x.id === id)) {
     save = {
       ...save,
@@ -1335,9 +1337,10 @@ function joinTutorialMonster(c: BattleCtx): { save: Save; run: RunState; events:
         companions: [...save.progress.companions, { id, exp: 0, visits: 1 }],
       },
     }
+    // 途中で加わった子も、最初の経験値から面全体の成長を振り返れるようにする。
+    run = { ...run, startExp: [...run.startExp, { id, exp: 0 }] }
     events.push({ type: 'companionJoined', companionId: id })
   }
-  let run = c.run
   if (run.members.length === 0) {
     if (save.progress.party.length === 0) {
       save = { ...save, progress: { ...save.progress, party: [id] } }

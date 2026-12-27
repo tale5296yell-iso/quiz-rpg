@@ -1992,6 +1992,12 @@ body:has(.ma) .map-tabs {
     calc(var(--art-h) * 9 / 16 * 0.1 + var(--side));
 }
 
+/* アプリを離れたときは、勝負の帯を効果音と一緒に止める。 */
+.st.st-full.st-challenge[data-paused],
+.st.st-full.st-challenge[data-paused] * {
+  animation-play-state: paused;
+}
+
 /* 日本語版の中太字に含まれない星印も、従来と同じ書体で表示する。 */
 @font-face {
   font-family: "Zen Maru Gothic";

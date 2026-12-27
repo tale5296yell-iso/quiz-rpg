@@ -265,7 +265,12 @@ it('闇隠れと氷の心を仲よし★2のツノナイトで応援し続けて
     for (const id of [shadow, ice, cheer]) {
       if (skillStatus(current, id, ctx).usable) current = use(current, id)
     }
-    current = turn(reload(current), ctx, i % 4 !== 0)
+    // 抽選順に左右されず、得意ジャンルの追加短縮なしで技の組み合わせを検査する。
+    const genre = battleOf(current).genreOptions.find(
+      (o) =>
+        ![shadow, ice, cheer].some((id) => ctx.index.monsterById.get(id)?.favorite === o.genre),
+    )?.genre
+    current = turn(reload(current), ctx, i % 4 !== 0, genre)
     if (battleOf(current).enemyTurns > 0) break
   }
   expect(battleOf(current).enemyTurns).toBeGreaterThan(0)

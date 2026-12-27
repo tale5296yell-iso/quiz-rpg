@@ -62,6 +62,7 @@ import {
   turnOf,
 } from './turn.ts'
 import { useScreenSize } from './useScreenSize.ts'
+import { afterVisible } from './visibleTimer.ts'
 
 /** 白い霧が、画面をおおうまで（story.css の st-mist） */
 const MIST_IN_MS = { end: 1800, skip: 1100 } as const
@@ -245,15 +246,29 @@ export function Scene({
       ? (reduced ? TURN_REDUCED : TURN_MS.melt).ms
       : 0
   const waitForRoad = roadMs > 0 && !roadReady
-  /** ぬしが勝負を仕掛けてくる演出を始めた時刻（始まるまでは null） */
-  const [challengeAt, setChallengeAt] = useState<number | null>(null)
+  const challenge = meeting && leaving
+  const sceneRoot = useRef<HTMLDivElement>(null)
+  const canSkipChallenge = useRef(false)
+  useEffect(() => {
+    if (!challenge) return
+    // 裏で帯だけが消えてしまわないように、効果音と同じところで動きと入力待ちも止める。
+    const sync = () => sceneRoot.current?.toggleAttribute('data-paused', document.hidden)
+    sync()
+    document.addEventListener('visibilitychange', sync)
+    const cancel = afterVisible(CHALLENGE_HOLD_MS, () => {
+      canSkipChallenge.current = true
+    })
+    return () => {
+      document.removeEventListener('visibilitychange', sync)
+      cancel()
+    }
+  }, [challenge])
   const rival = scene.kind === 'road' ? roadTalker(scene.areaId, scene.stageIndex) : null
   const done = useRef(onDone)
   done.current = onDone
   useEffect(() => {
     if (leaveMs === null || waitForRoad) return
-    const timer = window.setTimeout(() => done.current(), leaveMs)
-    return () => window.clearTimeout(timer)
+    return afterVisible(leaveMs, () => done.current())
   }, [leaveMs, waitForRoad])
   // ぬしに勝った会話の間に、次のクリアの画面の曲を作っておく（無音の間を作らない）。
   // 焚き火などの背景の音も、場面が替わる所で作ると画面が止まるので、先に作る
@@ -329,11 +344,10 @@ export function Scene({
   const cued = useRef(-1)
   useEffect(() => {
     if (cue === undefined || cued.current === index) return
-    const timer = window.setTimeout(() => {
+    return afterVisible(cueDelay, () => {
       cued.current = index
       playCue(cue)
-    }, cueDelay)
-    return () => window.clearTimeout(timer)
+    })
   }, [cue, index, cueDelay])
   // 絵だけを見せる間は、時間で次へ進む
   const forward = useRef(() => {})
@@ -341,8 +355,7 @@ export function Scene({
   // biome-ignore lint/correctness/useExhaustiveDependencies: 窓が替わるたびに数え直す
   useEffect(() => {
     if (stillMs === null) return
-    const timer = window.setTimeout(() => forward.current(), stillMs + shown.wait)
-    return () => window.clearTimeout(timer)
+    return afterVisible(stillMs + shown.wait, () => forward.current())
   }, [stillMs, index])
   // 会話から手紙に替わった直後の連打で、手紙を閉じてしまわないように
   const stepGuard = useInputGuard(
@@ -409,7 +422,7 @@ export function Scene({
     // 終わり方の間は、プロローグの霧なら待ち、道中なら押せばすぐ歩きだす
     if (leaving) {
       if (roadMs > 0) return
-      if (challengeAt !== null && performance.now() - challengeAt < CHALLENGE_HOLD_MS) return
+      if (challenge && !canSkipChallenge.current) return
       if (scene.kind !== 'prologue') onDone()
       return
     }
@@ -418,7 +431,6 @@ export function Scene({
       if (scene.kind === 'prologue') setLeaveMs(MIST_IN_MS[to === null ? 'skip' : 'end'])
       // ぬしと初めて話した後は、飛ばした人にも、勝負が始まる合図を見せる
       else if (meeting) {
-        setChallengeAt(performance.now())
         setLeaveMs(CHALLENGE_MS[reduced ? 'reduced' : 'full'])
       }
       // 最後の1枚も窓間と同じように溶かす。飛ばしたときは別れの動きだけ省く。
@@ -482,7 +494,7 @@ export function Scene({
   const speaker = line === null ? undefined : monsterOf(line.who, ctx)
   // 日誌のアップや、ぬしが出る前に飛ばしたら、最後の窓の部屋とぬしで勝負を始める。
   // 読んだ位置は動かさず、飛ばしたせりふや効果音を出さない。
-  const backForChallenge = challengeAt !== null && stage === null
+  const backForChallenge = challenge && stage === null
   const pictureIndex = backForChallenge ? steps.length - 1 : index
   const actor = backForChallenge ? onStage(steps, pictureIndex) : stage
   const standing = actor === null ? undefined : monsterOf(actor, ctx)
@@ -494,6 +506,7 @@ export function Scene({
   return (
     <>
       <div
+        ref={sceneRoot}
         className={[
           'st',
           over ? 'st-over' : 'st-full',
@@ -509,7 +522,7 @@ export function Scene({
           // 次の窓でも同じ子が立っているなら、窓だけを閉じる
           closing !== null && onStage(steps, closing, rival) === stage ? 'st-stay' : '',
           step.quietly === true ? 'st-quietly' : '',
-          challengeAt !== null
+          challenge
             ? 'st-challenge'
             : quick === null
               ? parting
@@ -554,7 +567,7 @@ export function Scene({
           </div>
         ) : null}
         {fx === null ? null : <ShardFall fx={fx} star={star} />}
-        {challengeAt === null ? null : <ChallengeBack />}
+        {!challenge ? null : <ChallengeBack />}
         {standing !== undefined && (!over || joined) ? (
           <div
             key={standing.id}
@@ -662,7 +675,7 @@ export function Scene({
             </i>
           </div>
         ) : null}
-        {challengeAt === null || standing === undefined ? null : (
+        {!challenge || standing === undefined ? null : (
           <ChallengeBand name={standing.name} mode={mode} />
         )}
         <button

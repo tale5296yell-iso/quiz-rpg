@@ -140,7 +140,6 @@ const beats: Readonly<Partial<Record<number, number>>> = {
   348: 1050,
 }
 const sounds: Record<number, string> = {
-  88: 'cloth',
   96: 'step',
   103: 'armor',
   139: 'armor',
@@ -196,7 +195,6 @@ for (const original of data.lines) {
       art: original.introArt ?? row.art,
       text: intro,
       delay: id === 88 ? 1420 : id === 219 ? 560 : undefined,
-      sound: id === 88 ? 'cloth' : undefined,
     })
   const q = questionsAt.indexOf(id)
   const cut = splits[id]

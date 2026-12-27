@@ -79,7 +79,13 @@ it('城の入口から星空までの全368行を順に一度ずつ読み、手�
   for (const reduced of [false, true]) {
     for (const page of pages) {
       const ms = interludeMs(page, reduced)
-      if (page.text || page.question !== undefined || page.kind === 'letter' || page.kind === 'end')
+      if (
+        page.text ||
+        page.question !== undefined ||
+        page.kind === 'address' ||
+        page.kind === 'letter' ||
+        page.kind === 'end'
+      )
         expect(ms, String(page.id)).toBeNull()
       else expect(ms, String(page.id)).toBeGreaterThan(0)
     }
@@ -161,12 +167,13 @@ it('星の話を聞いた魔王が片膝をつくときは、鎧の音を鳴ら�
 it('庭で小鳥の声をつなぎ、葉ずれは一コマだけで、隣に座る音は入れない', () => {
   const birds = finale.filter(gardenBirds)
   expect(birds[0]?.art).toBe('garden')
-  expect(birds.at(-1)?.id).toBe(262)
+  expect(birds.at(-1)?.id).toBe(220)
   expect(birds.some((p) => p.art === 'black')).toBe(false)
   expect(birds.some((p) => p.id === 178)).toBe(true)
   const garden = finale.filter((p) => p.id >= 146 && p.id <= 204 && p.art !== 'black' && p.sound)
   expect(garden.map((p) => [p.id, p.sound])).toEqual([[174, 'gardenLeaves']])
-  expect(finale.find((p) => p.id === 221)?.sound).toBe('cloth')
+  const hat = finale.filter((p) => p.art === 'k12')
+  expect(hat.every((p) => !gardenBirds(p) && !p.sound && finaleMusic(p.id) === 'garden')).toBe(true)
 })
 
 it('こまは回転音を入れずに庭の曲を続け、森の呼び声と城の返事には葉ずれの間がある', () => {
@@ -360,4 +367,42 @@ it('魔王初勝利は広間と手元の重なる間に送れず、無言の絵�
     expect(interludeMs(line, reduced)).toBeNull()
     expect(castleGuardMs(line, reduced, false)).toBeGreaterThan(600)
   }
+})
+
+it('小箱は最後の一枚をはめてから光る。ふたが開く間は自動で待ち、宛名と手紙は自分で送る', () => {
+  const cuts = finale.filter((p) => p.id >= 245 && p.id <= 252)
+  expect(cuts.map((p) => [p.id, p.kind, p.art])).toEqual([
+    [245, 'line', 'map'],
+    [246, 'line', 'map'],
+    [247, 'light', 'box'],
+    [247, 'line', 'box'],
+    [248, 'line', 'box'],
+    [249, 'pause', 'seal'],
+    [249, 'line', 'seal'],
+    [250, 'line', 'seal'],
+    [251, 'address', 'seal'],
+    [251, 'line', 'seal'],
+    [252, 'letter', 'letter'],
+    [252, 'line', 'seal'],
+  ])
+  for (const p of cuts) {
+    if (p.kind === 'pause' || p.kind === 'light') {
+      expect(interludeMs(p, false)).toBeGreaterThan(2500)
+      expect(interludeMs(p, true)).toBeGreaterThan(0)
+    } else {
+      expect(interludeMs(p, false)).toBeNull()
+      expect(interludeMs(p, true)).toBeNull()
+    }
+  }
+})
+
+it('手紙の結びといその朗読は同じ二行で、白紙の意味は問いかけのままにする', () => {
+  const last = castleLetter.lines.filter(Boolean).slice(-3, -1).map(toPlainText)
+  expect(last).toEqual(['おれの地図は、ここまでだ。', 'ここからは、お前の地図を描くんだ。'])
+  expect(
+    finale.filter((p) => p.id === 255 || p.id === 256).map((p) => toPlainText(p.text)),
+  ).toEqual(last.map((text) => `「${text}」`))
+  expect(toPlainText(finale.find((p) => p.id === 258)?.text ?? '')).toBe(
+    '……ここに、僕の地図を描くのかな。',
+  )
 })

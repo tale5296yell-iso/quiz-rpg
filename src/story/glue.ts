@@ -47,13 +47,17 @@ export function castleText(text: string, mode: DisplayMode): string {
         else if (
           i <= quoteEnd ||
           i > tail ||
-          unit.startsWith('{') ||
-          prev.endsWith('}') ||
+          (unit.startsWith('{') && (mode !== 'kanji' || prev === 'お' || prev.endsWith('}'))) ||
+          (prev.endsWith('}') && (mode !== 'kanji' || /^[ぁ-ゖ]/u.test(unit))) ||
           prev === '…'
         )
           line += GLUE
       }
-      line += unit
+      // 漢字表示では Ruby が読みを外す際に、熟語の内部も折り返し候補になってしまう。
+      line +=
+        mode === 'kanji' && unit.startsWith('{')
+          ? Array.from(unit.slice(1, unit.indexOf('|'))).join(GLUE)
+          : unit
     }
     return line
   })

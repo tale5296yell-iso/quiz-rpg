@@ -47,7 +47,9 @@ export function castleGuardMs(page: Page | undefined, reduced: boolean, entering
   const { id, kind } = page
   if (entering && !reduced) return HAND_FADE_MS
   if (id === 106 && kind === 'line') return 750
-  if (kind === 'light') return reduced ? 650 : 2100
+  if (kind === 'address') return reduced ? 400 : 900
+  if (kind === 'light') return reduced ? 650 : 3400
+  if (id === 249) return 650
   if (!reduced && id === 275) return 1420
   if (!reduced && id === 276) return 1350
   if (kind === 'pause' && id === 340) return 1450
@@ -55,11 +57,10 @@ export function castleGuardMs(page: Page | undefined, reduced: boolean, entering
   return 270
 }
 
-// 読むもののないカットだけ自動で送る。光は地図をたどり終えてから。
+// 読むもののないカットだけ自動で送る。家の灯りが城に届き、ふたが開くのを待つ。
 // 入口の最後の景色は、地図への移り変わりも含めた時間。
 export function interludeMs(page: Page, reduced: boolean): number | null {
-  if (page.kind === 'address') return 2100
-  if (page.kind === 'light') return reduced ? 1200 : 8200
+  if (page.kind === 'light') return reduced ? 1200 : 4200
   if (page.kind !== 'pause') return null
   if (reduced) return 650
   switch (page.id) {
@@ -74,6 +75,8 @@ export function interludeMs(page: Page, reduced: boolean): number | null {
       return HAND_FADE_MS + 900
     case 372:
       return 1920
+    case 249:
+      return 2800
     case 350:
       return 2200
     case 340:
@@ -144,9 +147,12 @@ const beats: Readonly<Partial<Record<number, number>>> = {
   221: 1200,
   226: 820,
   229: 650,
-  249: 510,
+  246: 650,
+  248: 460,
   252: 950,
   253: 900,
+  254: 790,
+  256: 830,
   257: 860,
   258: 750,
   263: 360,
@@ -188,7 +194,6 @@ const sounds: Record<number, string> = {
   96: 'step',
   103: 'armor',
   174: 'gardenLeaves',
-  221: 'cloth',
   226: 'paper',
   250: 'paper',
   257: 'paper',
@@ -222,6 +227,7 @@ for (const original of data.lines) {
   if (id === 155) sceneOnly('garden')
   if (id === 219) sceneOnly('k11')
   if (id === 247) sceneOnly('box', 'click', 'light')
+  if (id === 249) sceneOnly('seal')
   if (id === 251) sceneOnly('seal', undefined, 'address')
   if (id === 252) sceneOnly('letter', undefined, 'letter')
   if (id === 293) sceneOnly('forest', 'leaves')
@@ -288,9 +294,9 @@ export function castlePages(scene: StoryScene): Page[] {
   }
 }
 
-// 階段を上ったところから、広間へ戻るまで。絵が替わっても鳥の声は続ける。
+// 階段を上ったところから、帽子を差し出す直前まで。絵が替わっても鳥の声は続ける。
 export function gardenBirds(page: Page | undefined) {
-  return page && page.id >= 146 && page.id < 263 && page.art !== 'black' ? 'songbirds' : undefined
+  return page && page.id >= 146 && page.id < 221 && page.art !== 'black' ? 'songbirds' : undefined
 }
 
 // 父の小袋を見つけてから、小箱を取り出すまで、勝利後の曲を遠くで響かせる。

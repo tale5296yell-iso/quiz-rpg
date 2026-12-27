@@ -25,7 +25,12 @@ describe('城の会話の折り返し', () => {
       for (const word of ['いそへ', 'かないで', 'なぞった', 'っていた']) {
         expect(output).toContain([...word].join('\u2060'))
       }
-      expect(output.replace(/[\u2060\u200b\n]/gu, '')).toBe(text)
+      const plain = output.replace(/[\u2060\u200b\n]/gu, '')
+      expect(plain).toBe(
+        mode === 'kanji'
+          ? '「行かないで」って。手紙の「いそへ」。指でなぞった。座っていた。'
+          : text,
+      )
     })
   }
 })

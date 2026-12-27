@@ -51,7 +51,6 @@ import armor from './assets/foley/armor.mp3'
 import sfx_call from './assets/foley/call.mp3'
 import sfx_click from './assets/foley/click.mp3'
 import sfx_climb from './assets/foley/climb.mp3'
-import cloth from './assets/foley/cloth.mp3'
 import sfx_cup from './assets/foley/cup.mp3'
 import sfx_horn from './assets/foley/horn.mp3'
 import sfx_leaves from './assets/foley/leaves.mp3'
@@ -115,7 +114,6 @@ export const images: Readonly<Record<string, string>> = {
 }
 export const sounds: Readonly<Record<string, string>> = {
   armor,
-  cloth,
   paper,
   step,
   distant: sfx_call,

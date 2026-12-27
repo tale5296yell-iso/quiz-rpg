@@ -20,6 +20,7 @@ const HOLD_MS = { full: 1500, reduced: 700 } as const
 const OUT_MS = 420
 
 export function BossWin({
+  toHall,
   monster,
   catalog,
   background,
@@ -29,6 +30,7 @@ export function BossWin({
   mode,
   onNext,
 }: {
+  readonly toHall: boolean
   readonly monster: Monster
   readonly catalog: ArtCatalog
   readonly background: string | null
@@ -45,13 +47,21 @@ export function BossWin({
     shownAt.current = performance.now()
   }, [])
   const [leaving, setLeaving] = useState(false)
+  const sent = useRef(false)
   const next = useRef(onNext)
   useEffect(() => {
     next.current = onNext
   })
   useEffect(() => {
-    if (!leaving) return
-    const timer = window.setTimeout(() => next.current(), reduced ? 0 : OUT_MS)
+    // 広間を残している間に端末の動きの設定が変わっても、次へ進むのは一度だけ。
+    if (!leaving || sent.current) return
+    const timer = window.setTimeout(
+      () => {
+        sent.current = true
+        next.current()
+      },
+      reduced ? 0 : OUT_MS,
+    )
     return () => window.clearTimeout(timer)
   }, [leaving, reduced])
   const onTap = () => {
@@ -60,7 +70,7 @@ export function BossWin({
     setLeaving(true)
   }
   return (
-    <div className={`bw ${leaving ? 'bw-out' : ''}`}>
+    <div className={`bw ${leaving ? 'bw-out' : ''}`} data-castle={toHall}>
       <div className="bw-room">
         {background === null ? null : <img src={background} alt="" draggable={false} />}
       </div>

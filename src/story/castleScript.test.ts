@@ -23,10 +23,12 @@ import { battleScene, endingScene, receivedLetters } from '../ui/view/storyView.
 import { images, sounds } from './castleImages.ts'
 import {
   castleActor,
+  castleGuardMs,
   castleLetter,
   castlePages,
   castleTalker,
   finaleMusic,
+  HAND_FADE_MS,
   interludeMs,
   questions,
 } from './castleScript.ts'
@@ -323,4 +325,19 @@ it('開戦の一コマは帯を読む時間を残し、再戦では短く、動�
   expect(reduced.cue).toBe(0)
   for (const { duration, cue } of [full, short, reduced])
     expect(duration - cue).toBeGreaterThanOrEqual(1800)
+})
+
+it('魔王初勝利は広間と手元の重なる間に送れず、無言の絵から最初の台詞だけを自動で出す', () => {
+  const [hand, line] = finale
+  if (!hand || !line) throw new Error('決着の場面がない')
+  expect(hand).toMatchObject({ id: 106, kind: 'pause', art: 'k4', text: '' })
+  expect(line).toMatchObject({ id: 106, kind: 'line', art: hand.art })
+  expect(toPlainText(line.text)).toBe('……見事だ。')
+  expect(castleGuardMs(hand, false, true)).toBe(HAND_FADE_MS)
+  expect(interludeMs(hand, false)).toBeGreaterThan(HAND_FADE_MS + 600)
+  expect(interludeMs(hand, true)).toBeLessThan(HAND_FADE_MS)
+  for (const reduced of [true, false]) {
+    expect(interludeMs(line, reduced)).toBeNull()
+    expect(castleGuardMs(line, reduced, false)).toBeGreaterThan(600)
+  }
 })

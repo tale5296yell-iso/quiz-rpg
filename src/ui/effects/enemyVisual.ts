@@ -2,7 +2,9 @@ import type { Cue } from './timeline.ts'
 
 /** 敵の技の描画時刻。再生時には絵と音の両方に enemyScale を掛ける。 */
 export const ENEMY_HIT_MS = 250
-export const MAOU_HIT_MS = 550
+export function maouHitMs(kind: Cue['kind']) {
+  return kind === 'enemyStrong' ? 820 : 550
+}
 
 export function enemyImpact(cue: Pick<Cue, 'enemyHitMs' | 'enemyScale'>) {
   return (cue.enemyHitMs ?? ENEMY_HIT_MS) * (cue.enemyScale ?? 1)

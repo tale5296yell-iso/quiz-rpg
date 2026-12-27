@@ -40,6 +40,21 @@ export type Page = {
   readonly sound?: string
   readonly delay?: number
 }
+// 広間から手元へ溶かす間と、最初のひと言が現れる間は、勝利画面の連打を受け流す。
+export const HAND_FADE_MS = 1580
+export function castleGuardMs(page: Page | undefined, reduced: boolean, entering: boolean) {
+  if (!page) return 270
+  const { id, kind } = page
+  if (entering && !reduced) return HAND_FADE_MS
+  if (id === 106 && kind === 'line') return 750
+  if (kind === 'light') return reduced ? 650 : 2100
+  if (!reduced && id === 275) return 1420
+  if (!reduced && id === 276) return 1350
+  if (kind === 'pause' && id === 340) return 1450
+  if (kind === 'pause' || id === 158 || id === 160 || (id >= 337 && id <= 343)) return 650
+  return 270
+}
+
 // 読むもののないカットだけ自動で送る。光は地図をたどり終えてから。
 // 入口の最後の景色は、地図への移り変わりも含めた時間。
 export function interludeMs(page: Page, reduced: boolean): number | null {
@@ -56,6 +71,7 @@ export function interludeMs(page: Page, reduced: boolean): number | null {
     case 367:
       return 2000
     case 106:
+      return HAND_FADE_MS + 900
     case 372:
       return 1920
     case 350:

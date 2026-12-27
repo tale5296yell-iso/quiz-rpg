@@ -11,13 +11,16 @@ import { CastleChallenge, duelTiming, prepareChallenge } from './CastleChallenge
 import { CastleLight } from './CastleLight.tsx'
 import {
   castleActor,
+  castleGuardMs,
   castleLetter,
   castlePages,
   finaleMusic,
+  HAND_FADE_MS,
   interludeMs,
   type Page,
   questions,
 } from './castleScript.ts'
+import { waitForHand } from './castleVictory.ts'
 import { storyText } from './glue.ts'
 import { LetterPaper } from './LetterPaper.tsx'
 import { readLetter } from './logEntries.ts'
@@ -118,6 +121,7 @@ function CastlePlayer({
   gallery,
   sound,
   startAt,
+  onVictoryShown,
 }: StorySceneProps) {
   const [pages] = useState(() => castlePages(scene))
   const [index, setIndex] = useState(() => {
@@ -146,22 +150,25 @@ function CastlePlayer({
   const duel = exit === 'duel' && scene.kind === 'boss' ? duelTiming(scene.first, reduced) : null
   const exitMs = duel?.duration ?? (reduced ? 180 : exit === 'letter' ? 330 : 900)
   const log = useStoryLog(index, mode)
+  const entering = !!onVictoryShown && index === 0
+  const [hand, setHand] = useState<'waiting' | 'hand' | 'hall'>(entering ? 'waiting' : 'hand')
+  const waiting = hand === 'waiting'
+  const portrait = useRef<HTMLImageElement>(null)
+  useEffect(() => {
+    if (!waiting) return
+    if (!portrait.current) {
+      setHand('hall')
+      return
+    }
+    return waitForHand(portrait.current, (ready) => setHand(ready ? 'hand' : 'hall'))
+  }, [waiting])
+  useEffect(() => {
+    if (index > 0) onVictoryShown?.()
+  }, [index, onVictoryShown])
   const input = useInputGuard(
-    `${index}:${log.open}:${holding}`,
-    log.open || exiting,
-    page?.kind === 'light'
-      ? reduced
-        ? 650
-        : 2100
-      : !reduced && id === 275
-        ? 1420
-        : !reduced && id === 276
-          ? 1350
-          : page?.kind === 'pause' && id === 340
-            ? 1450
-            : page?.kind === 'pause' || id === 158 || id === 160 || (id >= 337 && id <= 343)
-              ? 650
-              : 270,
+    `${index}:${log.open}:${holding}:${waiting}`,
+    log.open || exiting || waiting,
+    castleGuardMs(page, reduced, entering),
   )
   const press = (fn: () => void) => input(guard(fn, { silent: true }), { silent: true })
   const q = page?.question === undefined ? undefined : questions[page.question]
@@ -170,7 +177,7 @@ function CastlePlayer({
   const speaker = !voice ? 'narration' : voice === 'いそ' ? 'iso' : voice
   const clip = page?.sound
   const sfx = (sound ?? true) && !quiet
-  const duration = page && interludeMs(page, reduced)
+  const duration = waiting || !page ? null : interludeMs(page, reduced)
   useFoley(
     clip,
     sfx,
@@ -232,19 +239,19 @@ function CastlePlayer({
   })
   const sceneRoot = useRef<HTMLElement>(null)
   useEffect(() => {
-    if (!exiting) return
+    if (!exiting && !entering) return
     // 画面を離れても、戦闘画面だけ先に現れないよう暗転と操作の待ち時間をそろえる。
     const root = sceneRoot.current
     const sync = () => root?.toggleAttribute('data-paused', document.hidden)
     sync()
     document.addEventListener('visibilitychange', sync)
-    const cancel = afterVisible(exitMs, finish)
+    const cancel = exiting ? afterVisible(exitMs, finish) : undefined
     return () => {
-      cancel()
+      cancel?.()
       document.removeEventListener('visibilitychange', sync)
       root?.removeAttribute('data-paused')
     }
-  }, [exiting, exitMs])
+  }, [exiting, entering, exitMs])
   function move() {
     if (exiting) return
     // 登場中のタップは最初の文を表示するだけ。読み飛ばさない。
@@ -291,7 +298,8 @@ function CastlePlayer({
     )
   }, [duration, index, log.open])
   if (!page) return null
-  const url = picture(page.art)
+  const still = (art: string) => picture(hand === 'hall' && art === 'k4' ? 'b9' : art)
+  const url = still(page.art)
   const landscape = landscapes.has(page.art)
   const film = !!url && !landscape && page.art !== 'box'
   // 再開時や一覧で戻ったときは、直前の場面を再生しない。
@@ -305,7 +313,7 @@ function CastlePlayer({
     previous.kind !== 'letter' &&
     !landscapes.has(previous.art) &&
     previous.art !== 'box' &&
-    picture(previous.art)
+    still(previous.art)
   const box = page.art === 'box'
   const guide = castleActor(id)
   const actor = guide && ctx.content.monsters.find((m) => m.baseId === guide)
@@ -328,7 +336,7 @@ function CastlePlayer({
         {url && <img className="cq-bleed" src={url} alt="" draggable={false} />}
         {url ? (
           <div className="cq-picture">
-            <img src={url} alt="" draggable={false} />
+            <img ref={portrait} src={url} alt="" draggable={false} />
             {box && (page.kind === 'light' || id >= 247) ? (
               <CastleLight moving={page.kind === 'light'} paused={log.open} />
             ) : null}
@@ -372,19 +380,23 @@ function CastlePlayer({
       data-line={id}
       data-exit={exit}
       data-short={duel?.short}
-      data-intro={id === 106 && index === 0 && !forward}
+      data-intro={!entering && id === 106 && index === 0 && !forward}
+      data-victory={entering ? hand : undefined}
+      data-reading={log.open}
       data-dark={id >= 369 && id <= 371}
-      inert={exiting}
+      inert={exiting || waiting}
       data-hold={holding}
       data-close={id >= 94 && id <= 98}
       style={
-        exiting
-          ? ({ '--exit-ms': `${exitMs}ms` } as CSSProperties)
-          : departing
-            ? ({ '--journey': `${duration}ms` } as CSSProperties)
-            : delay
-              ? ({ '--beat': `${delay}ms` } as CSSProperties)
-              : undefined
+        entering
+          ? ({ '--hand-ms': `${HAND_FADE_MS}ms` } as CSSProperties)
+          : exiting
+            ? ({ '--exit-ms': `${exitMs}ms` } as CSSProperties)
+            : departing
+              ? ({ '--journey': `${duration}ms` } as CSSProperties)
+              : delay
+                ? ({ '--beat': `${delay}ms` } as CSSProperties)
+                : undefined
       }
       data-kind={page.kind}
       data-question={q ? 'yes' : 'no'}

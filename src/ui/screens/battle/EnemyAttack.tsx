@@ -1,7 +1,7 @@
 // 敵の通常攻撃、ためた一撃、ゴウエンの全体技、魔王の三つの技。表示だけを担当し、当たり判定や進行には関与しない。
 import { useLayoutEffect, useRef } from 'react'
 import { ENEMY_FX_MS, paintEnemyAttack, paintFoxFire } from '../../effects/enemyPaint.ts'
-import { enemyVisual, FOX_TAILS, MAOU_HIT_MS } from '../../effects/enemyVisual.ts'
+import { enemyVisual, FOX_TAILS, maouHitMs } from '../../effects/enemyVisual.ts'
 import { paintMaouMagic } from '../../effects/maouMagic.ts'
 
 type Props = {
@@ -30,8 +30,8 @@ export function EnemyAttack({ baseId, target, strong, timeScale, sweepTargets }:
     if (!c) return
     const visual = enemyVisual(baseId)
     const magic = baseId === 'maou'
-    const duration = magic ? MAOU_HIT_MS * 2 : ENEMY_FX_MS
     const move = sweepTargets ? 'sweep' : strong ? 'enemyStrong' : 'enemyAttack'
+    const duration = magic ? maouHitMs(move) * 2 : ENEMY_FX_MS
     canvas.dataset.ready = magic ? move : visual.style
     const start = performance.now()
     let frame = 0

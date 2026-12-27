@@ -18,6 +18,8 @@ export type StorySceneProps = {
   readonly gallery?: boolean
   readonly sound?: boolean
   readonly startAt?: number
+  /** 魔王の初勝利から続くときだけ。手元の絵が広間を覆ったら、背後の勝利画面を外す。 */
+  readonly onVictoryShown?: () => void
   readonly ctx: GameContext
   readonly mode: DisplayMode
   readonly guard: StoryGuard

@@ -135,62 +135,68 @@ function meteor(c: Brush, { head, mid, tail }: Shot, size: number, t: number, ra
   }
 }
 
-// パンチの一枚絵に重ねる、角と爪をかたどった竜のオーラ。
+// 拳の残光。進む向きに座標を合わせ、先端に収束する金と紫の軌跡を重ねる。
 function dragon(c: Brush, { head, target }: Shot, from: Point, scale: number, t: number) {
   c.save()
   c.translate(head.x, head.y)
   c.rotate(Math.atan2(from.x - target.x, target.y - from.y))
-  const s = scale * (0.48 + t * 0.64)
-  c.scale(s, s)
-  glow(c, 0, -15, 76, violet)
-  const armor = c.createLinearGradient(0, -31, 0, 8)
-  armor.addColorStop(0, '#2a1353')
-  armor.addColorStop(0.46, '#8345cf')
-  armor.addColorStop(0.61, '#c59eff')
-  armor.addColorStop(1, '#56279a')
-  for (const side of [-1, 1]) {
-    c.save()
-    c.scale(side, 1)
+  c.scale(scale, scale)
+  const power = t * t
+  const length = 48 + 160 * power
+  glow(c, 0, -16, 55 + 48 * power, '#7930fa')
+  const flame = c.createLinearGradient(0, -length, 0, 0)
+  flame.addColorStop(0, '#6520e800')
+  flame.addColorStop(0.45, '#973ffaab')
+  flame.addColorStop(0.82, '#ff8e32')
+  flame.addColorStop(1, pearl)
+  c.globalCompositeOperation = 'lighter'
+  for (let i = 0; i < 14; i++) {
+    const phase = i * 2.4 + t * 5
+    const x = sin(phase) * (38 + power * 47)
+    const y = -length * (0.77 + 0.23 * cos(i * 7))
+    const bend = cos(phase) * 55
     c.beginPath()
-    c.moveTo(0, 5)
-    c.bezierCurveTo(30, 4, 69, -32, 62, -87)
-    c.quadraticCurveTo(52, -58, 38, -55)
-    c.lineTo(39, -71)
-    c.quadraticCurveTo(33, -45, 0, -34)
-    c.fillStyle = '#421976dd'
+    c.moveTo(0, 0)
+    c.bezierCurveTo(x, y * 0.2, bend, y * 0.66, x * 0.7, y)
+    c.quadraticCurveTo(bend, y * 0.44, 0, 0)
+    c.fillStyle = flame
     c.fill()
-    stroke(c, '#bb83ff', 3)
-    c.beginPath()
-    c.moveTo(15, -17)
-    c.quadraticCurveTo(57, -41, 62, -87)
-    c.quadraticCurveTo(59, -32, 15, -17)
-    c.fillStyle = gold
-    c.fill()
-    c.beginPath()
-    c.moveTo(5, -22)
-    c.lineTo(32, -40)
-    c.quadraticCurveTo(24, -19, 5, -22)
-    c.fillStyle = pearl
-    c.fill()
-    for (let i = 0; i < 2; i++) {
-      const x = 10 + i * 19
-      const y = i * -5
-      c.beginPath()
-      c.moveTo(x - 10, y - 10)
-      c.quadraticCurveTo(x - 7, y - 21, x + 9, y - 18)
-      c.quadraticCurveTo(x + 14, y - 8, x + 7, y + 3)
-      c.quadraticCurveTo(x - 10, y + 11, x - 10, y - 10)
-      c.fillStyle = armor
-      c.fill()
-      stroke(c, gold, 2)
-      c.beginPath()
-      c.moveTo(x - 6, y - 8)
-      c.lineTo(x + 4, y - 12)
-      stroke(c, '#fffadf90', 2)
-    }
-    c.restore()
+    c.strokeStyle = flame
+    c.lineWidth = i % 3 ? 1.2 : 3
+    c.stroke()
   }
+  glow(c, 0, -6, 30, gold)
   c.restore()
+}
+
+// 一瞬だけ衝撃を留め、割れた光の輪と、重力で落ちていく火の粉を残す。
+function shockwave(c: Brush, age: number) {
+  const t = clamp((age - 0.055) / 0.945)
+  const reach = 1 - (1 - t) ** 4
+  glow(c, 0, -9, 128 * (1 - t), '#6f31ed')
+  c.globalCompositeOperation = 'lighter'
+  glow(c, 0, -4, 92 * (1 - reach), '#ff9429')
+  for (let i = 0; i < 10; i++) {
+    const r = (25 + 150 * reach) * (i < 5 ? 1 : 0.76)
+    const a = PI + ((i % 5) * PI) / 5
+    c.beginPath()
+    c.ellipse(0, 0, r, r * (i < 5 ? 0.5 : 0.9), 0, a, a + 0.62 - t * 0.32)
+    stroke(c, i < 5 ? '#fa77149c' : '#984dffbf', 12 * (1 - reach) + 2)
+    stroke(c, pearl, 2 * (1 - t))
+  }
+  for (let i = 0; i < 46; i++) {
+    const a = (PI * (i + 0.5)) / 46
+    const speed = 92 + 48 * sin(47 * i)
+    const d = (0.2 + 1.8 * t) * speed
+    const x = d * cos(a)
+    const y = -d * sin(a) + 180 * t * t
+    const tail = 0.6 * speed * (1 - reach) + 4
+    c.beginPath()
+    c.moveTo(x, y)
+    c.lineTo(x - tail * cos(a), y + tail * (sin(a) - 2 * t))
+    stroke(c, i % 3 ? gold : '#dfabff', (i % 5 ? 1.6 : 5) * (1 - t))
+    if (i % 4 === 0) glow(c, x, y, 11, i % 3 ? '#ff8420' : violet)
+  }
 }
 
 // 天球の環を左右に割り、星座の線ごと傾ける。
@@ -242,30 +248,28 @@ function globe(c: Brush, width: number, y: number, scale: number, p: number) {
 
 // 着弾点は札の上端。衝撃も星くずも上半分へ放つ。
 function impact(c: Brush, target: Point, move: Move, scale: number, age: number) {
-  const heavy = move === 'enemyStrong'
-  const size = scale * (heavy ? 1.45 : move === 'sweep' ? 0.72 : 1)
+  const size = scale * (move === 'sweep' ? 0.72 : 1)
   const reach = 1 - (1 - age) ** 3
   c.save()
   c.translate(target.x, target.y)
   c.scale(size, size)
   c.globalAlpha *= 1 - age
-  glow(c, 0, 0, 56 * (1 - age), heavy ? violet : gold)
+  if (move === 'enemyStrong') {
+    shockwave(c, age)
+    c.restore()
+    return
+  }
+  glow(c, 0, 0, 56 * (1 - age), gold)
   const radius = 14 + reach * 79
   c.beginPath()
-  c.ellipse(0, 0, radius, radius * (heavy ? 0.64 : 0.39), 0, PI, 2 * PI)
-  stroke(c, heavy ? '#9249f8bf' : '#ffa64899', 9 * (1 - age))
+  c.ellipse(0, 0, radius, radius * 0.39, 0, PI, 2 * PI)
+  stroke(c, '#ffa64899', 9 * (1 - age))
   stroke(c, pearl, 2 * (1 - age))
   for (let i = 0; i < 13; i++) {
     const angle = (PI * (i + 1)) / 14
     const d = (22 + reach * 77) * (0.76 + 0.25 * sin(i * 17))
     const x = cos(angle) * d
     const y = -sin(angle) * d + 27 * age ** 2
-    if (heavy) {
-      c.beginPath()
-      c.moveTo(x * reach, y * reach)
-      c.lineTo(x, y)
-      stroke(c, i % 2 ? gold : '#d1a1ff', i % 2 ? 3 : 6)
-    }
     star(c, x, y, (i % 3 ? 4 : 8) * (1 - age), age * 2 + i)
   }
   c.restore()

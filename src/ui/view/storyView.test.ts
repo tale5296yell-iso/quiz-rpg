@@ -24,6 +24,7 @@ import {
   battleScene,
   endingScene,
   entryScene,
+  firstCastleWin,
   letterTip,
   mapTop,
   prologueScene,
@@ -320,4 +321,23 @@ describe('reducer の印', () => {
     expect(played.storySeenKey).toBe('k')
     expect(appReducer(played, { type: 'storyPlayed', key: 'k' })).toBe(played)
   })
+})
+
+it('城の初勝利の答え合わせだけを、広間から続く会話の背景にする', () => {
+  const boss = act(toBossGate(veteran(5000), ctx), { type: 'advance' }, ctx)
+  if (!boss.run?.battle) throw new Error('ぬしがいない')
+  const battle = { ...boss.run.battle, phase: 'result' as const, enemyHp: 0 }
+  const win = { ...boss, run: { ...boss.run, areaId: 'castle', battle } }
+  expect(firstCastleWin(win)).toBe(true)
+  expect(firstCastleWin(null)).toBe(false)
+  expect(
+    firstCastleWin({ ...win, progress: { ...win.progress, clearedAreaIds: ['castle'] } }),
+  ).toBe(false)
+  expect(firstCastleWin({ ...win, run: { ...win.run, areaId: 'forest' } })).toBe(false)
+  expect(firstCastleWin({ ...win, run: { ...win.run, battle: { ...battle, enemyHp: 1 } } })).toBe(
+    false,
+  )
+  expect(
+    firstCastleWin({ ...win, run: { ...win.run, battle: { ...battle, isBoss: false } } }),
+  ).toBe(false)
 })

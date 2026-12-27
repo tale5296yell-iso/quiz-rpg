@@ -221,8 +221,8 @@ describe('buildTimeline', () => {
       const cues = buildTimeline(asked, answered, castle)
       for (const cue of cues) {
         if (cue.effect === 'memberHit') {
-          expect(cue.enemyHitMs).toBe(550)
-          expect(enemyImpact(cue)).toBe(660)
+          expect(cue.enemyHitMs).toBe(cue.kind === 'enemyStrong' ? 820 : 550)
+          expect(enemyImpact(cue)).toBe(cue.kind === 'enemyStrong' ? 984 : 660)
           expect(cue.beforeImpact).toEqual(runOf(asked).members)
           expect(cue.members).toEqual(runOf(answered).members)
         } else {
@@ -231,7 +231,8 @@ describe('buildTimeline', () => {
         }
       }
       for (const cue of buildTimeline(asked, answered, castle, true)) {
-        if (cue.effect === 'memberHit') expect(enemyImpact(cue)).toBe(330)
+        if (cue.effect === 'memberHit')
+          expect(enemyImpact(cue)).toBe(cue.kind === 'enemyStrong' ? 492 : 330)
       }
       return cues
     }

@@ -591,6 +591,18 @@
   aspect-ratio: 2 / 3;
   --edge: 4%;
 }
+/* 物語一覧では上部に操作列がある。熊の頭に乗ったリスも収める。 */
+@media (orientation: portrait) {
+  .cq:has(.cq-dev) [data-art="companions"] > .cq-picture {
+    top: 44px;
+    height: min(calc(100% - 44px), 150cqw);
+  }
+  .cq:has(.cq-frame[data-art="companions"]) .st-log-button {
+    min-width: 0;
+    padding-inline: 6px;
+    gap: 3px;
+  }
+}
 .cq [data-art="garden"] {
   --x: 65%;
 }
@@ -788,4 +800,24 @@
 }
 .cq[data-line="252"] .cq-signed {
   animation: cq-enter 0.8s ease-in both;
+}
+
+/* 実戦では手元だけでなく、周囲のぼかしと地色も広間に重ねて出す。 */
+.cq[data-victory="waiting"] {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cq:is([data-victory="hand"], [data-victory="hall"]) {
+    animation: cq-enter var(--hand-ms) ease-in-out both;
+  }
+  .cq:is([data-victory="hand"], [data-victory="hall"]) .st-log-button {
+    animation: cq-enter 0.4s var(--hand-ms) both;
+  }
+  .cq[data-victory]:is([data-paused], [data-reading="true"]),
+  .cq[data-victory]:is([data-paused], [data-reading="true"]) .st-log-button {
+    animation-play-state: paused;
+  }
+  .cq[data-line="106"][data-kind="line"] .cq-copy {
+    animation-duration: 0.6s;
+  }
 }

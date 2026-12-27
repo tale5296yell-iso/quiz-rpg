@@ -22,7 +22,7 @@ import { enduredIds } from '../view/battleView.ts'
 import { walkLineIndex } from '../view/fieldView.ts'
 import { mitooshiMessage } from '../view/mitooshiView.ts'
 import { type AttackSequence, attackSequence, attackTime } from './attackSequence.ts'
-import { MAOU_HIT_MS } from './enemyVisual.ts'
+import { maouHitMs } from './enemyVisual.ts'
 
 /** cue の時点の仲間（顔の欄の HP と スキルの貯まり） */
 export type CueMember = RunState['members'][number]
@@ -269,7 +269,7 @@ export function buildTimeline(
       blockedSweep: extra.blockedSweep,
       attack: extra.attack,
       enemyScale: effect === 'memberHit' ? attackTime(1000, fastBattle) / 1000 : undefined,
-      enemyHitMs: maou && effect === 'memberHit' ? MAOU_HIT_MS : undefined,
+      enemyHitMs: maou && effect === 'memberHit' ? maouHitMs(kind) : undefined,
       attackKind: extra.attackKind ?? null,
       favorite: extra.favorite ?? false,
       attacker: extra.attacker ?? null,

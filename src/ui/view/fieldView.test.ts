@@ -188,6 +188,7 @@ it('全ステージの道中文が重複せず、景色ごとの文が実際の�
         }
       }
       if (area.id === 'skytemple') expect(shown.join('')).not.toMatch(/鐘.*音/)
+      if (id === 'seatemple-field-1') expect(shown.join('')).not.toMatch(/波打.*際.*まで/)
       if (area.id === 'seatemple' && stageIndex > 0) expect(shown.join('')).not.toContain('空気')
       if (id === 'castle-field-7') {
         expect(shown.join('')).toMatch(/窓.*じゅうたん.*地図/)

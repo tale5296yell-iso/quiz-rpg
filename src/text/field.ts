@@ -172,7 +172,7 @@ export const FIELD_SCENE: typeof FIELD_AREA = {
     walk4: t('bubble', '{柱|はしら}の {金色|きんいろ}の {飾|かざ}りが きらりと {光|ひか}った…'),
   },
   'library-field-9': {
-    walk6: t('bubble', '{扉|とびら}の {金色|きんいろ}の かぎが {近|ちか}づいて きた…'),
+    walk6: t('bubble', '{扉|とびら}の {金色|きんいろ}の {鍵|かぎ}が {近|ちか}づいて きた…'),
   },
   'factory-field-3': {
     walk6: t('bubble', 'ごとん、ごとん。トロッコの {車輪|しゃりん}が {鳴|な}る…'),
@@ -256,7 +256,7 @@ export const FIELD_SCENE: typeof FIELD_AREA = {
   'seatemple-field-1': {
     walk0: t('bubble', '{石段|いしだん}の {先|さき}で {波|なみ}が {光|ひか}って いる…'),
     encounter: t('bubble', '{波打|なみう}ち{際|ぎわ}で {何|なに}かが {動|うご}いた！'),
-    walk2: t('bubble', '{波打|なみう}ち{際|ぎわ}まで {下|お}りて きた…'),
+    walk2: t('bubble', '{足元|あしもと}に {白|しろ}い {泡|あわ}が {広|ひろ}がった…'),
   },
   'seatemple-field-2': {
     walk4: t('bubble', 'さんごの {間|あいだ}を {光|ひかり}が すり{抜|ぬ}ける…'),

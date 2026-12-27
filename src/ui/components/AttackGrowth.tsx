@@ -4,7 +4,7 @@ import { toPlainText } from '../../data/furigana.ts'
 import type { DisplayMode } from '../../game/types.ts'
 import { BATTLE } from '../../text/battle.ts'
 import { say } from '../../text/entry.ts'
-import type { AttackRise } from '../view/attackView.ts'
+import type { BattleAttackRise } from '../view/attackView.ts'
 import { Icon } from './Icon.tsx'
 import { Ruby } from './Ruby.tsx'
 
@@ -13,21 +13,31 @@ export function AttackGrowth({
   mode,
   compact = false,
 }: {
-  readonly attack: AttackRise
+  readonly attack: BattleAttackRise
   readonly mode: DisplayMode
   readonly compact?: boolean
 }) {
-  const text = say(BATTLE.attackRise, attack)
+  const lines = [...(attack.previous ?? []), attack].map(({ was, rate }) =>
+    say(BATTLE.attackRise, { was, rate }),
+  )
   if (compact)
     return (
-      <span className="atk-growth atk-compact" role="img" aria-label={toPlainText(text)}>
+      <span
+        className="atk-growth atk-compact"
+        role="img"
+        aria-label={toPlainText(lines.join('、'))}
+      >
         <Icon name="power" />
         <b>×{attack.rate}</b>
       </span>
     )
   return (
-    <span className="atk-growth ruby-lines">
-      <Ruby text={text} mode={mode} />
-    </span>
+    <>
+      {lines.map((text) => (
+        <span key={text} className="atk-growth ruby-lines">
+          <Ruby text={text} mode={mode} />
+        </span>
+      ))}
+    </>
   )
 }

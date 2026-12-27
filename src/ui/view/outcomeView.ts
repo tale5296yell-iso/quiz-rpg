@@ -38,7 +38,13 @@ import { skillNameOf } from '../../text/allyArts.ts'
 import { BATTLE } from '../../text/battle.ts'
 import { say } from '../../text/entry.ts'
 import { OUTCOME } from '../../text/screens.ts'
-import { type AttackRise, attackRise, rateText } from './attackView.ts'
+import {
+  type AttackRise,
+  appendBattleRise,
+  attackRise,
+  type BattleAttackRise,
+  rateText,
+} from './attackView.ts'
 
 /** クリア時の横並び。ぬしは呼び笛と同じ大きさ、ほかの仲間は戦闘用の倍率を使う。 */
 export function celebrationParty(
@@ -75,7 +81,7 @@ export type OutcomeView = {
     /** その子（レベルアップの行に絵を出す。いその要望） */
     readonly monster: Monster | null
     readonly to: number
-    readonly attack: AttackRise
+    readonly attack: BattleAttackRise
     readonly maxHpGain: number
     /** スキルが つよく なった（Lv10。N12） */
     readonly evolved: boolean
@@ -214,7 +220,7 @@ export function stageLevelUps(current: Save, ctx: GameContext): readonly LevelUp
           name: now.monster.name,
           monster: now.monster,
           to: now.level,
-          attack: attackRise(was.level, now.level, ctx.balance),
+          attack: appendBattleRise(up?.attack, attackRise(was.level, now.level, ctx.balance)),
           maxHpGain: (up?.maxHpGain ?? 0) + now.maxHp - was.maxHp,
           evolved: (up?.evolved ?? false) || (now.evolved && !was.evolved),
           tier: now.tier,

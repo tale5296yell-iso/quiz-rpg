@@ -64,6 +64,13 @@ export function progressBefore(
 ): number {
   if (view.levelUps.some((u) => u.id === id)) return 0
   const save = battleResultSave(current)
+  // 笛だけで昇級したときも、前のレベルの進みと比べるとバーが逆に縮む。
+  if (
+    save.events.some(
+      (e) => e.type === 'whistleBlown' && e.companionId === id && e.levelTo > e.levelFrom,
+    )
+  )
+    return 0
   const start = save.run?.startExp.find((c) => c.id === id)
   return levelProgress(start?.exp ?? Math.max(0, companionExp(save, id) - view.exp), ctx.balance)
 }

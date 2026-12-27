@@ -416,6 +416,8 @@ describe('決着後の笛で育っても戦闘時の結果を保つ', () => {
     [32, []],
     [40, [4]],
     [2, [4]],
+    [93, [7]],
+    [3, [4]],
   ] as const)(
     '道中で笛を吹いて再開した面（開始経験値 %i）では戦闘の昇級だけを出す',
     async (exp, levels) => {
@@ -437,6 +439,13 @@ describe('決着後の笛で育っても戦闘時の結果を保つ', () => {
       const clear = toStageClear(act(paused, { type: 'advance' }, game), game)
       const ups = outcomeView(clear, game)?.levelUps
       expect(ups?.map((u) => u.to)).toEqual(levels)
+      if (exp === 93) expect(ups?.[0]?.attack).toEqual({ was: '1.36', rate: '1.59' })
+      if (exp === 3)
+        expect(ups?.[0]?.attack).toEqual({
+          previous: [{ was: '1.00', rate: '1.08' }],
+          was: '1.17',
+          rate: '1.26',
+        })
       if (exp === 40) expect(ups).toEqual(outcomeView(won, game)?.levelUps)
       expect(whistleResultView(clear, null, game)).toBeNull()
       expect(outcomeView(blow(clear, game, 7), game)?.levelUps).toEqual(ups)
@@ -445,6 +454,30 @@ describe('決着後の笛で育っても戦闘時の結果を保つ', () => {
       ).toBe(false)
     },
   )
+  it('ぬしの面で笛だけで昇級したとき、前のレベルの経験値バーを引き継がない', async () => {
+    const game = createGameContext(await loadContent(), BALANCE)
+    const base = setup(veteran(260))
+    const save: Save = {
+      ...base,
+      bestiary: { [FIRST_COMPANION]: { status: 'met', defeated: 1, favoriteKnown: false } },
+      progress: { ...base.progress, reachedStage: { forest: 5 } },
+    }
+    const won = fightUntilEnd(enter(save, game, 2, 'forest', 5), game, true)
+    const paused = blow(act(won, { type: 'next' }, game), game, 7)
+    let current = act(paused, { type: 'advance' }, game)
+    while (!battleOf(current).isBoss)
+      current = act(
+        act(fightUntilEnd(current, game, true), { type: 'next' }, game),
+        { type: 'advance' },
+        game,
+      )
+    const clear = fightUntilEnd(current, game, true)
+    const view = outcomeView(clear, game)
+    if (!view?.cleared) throw new Error('ぬしに勝てません')
+    expect(view.levelUps).toEqual([])
+    expect(view.members[0]?.level).toBe(10)
+    expect(progressBefore(clear, FIRST_COMPANION, view, game)).toBe(0)
+  })
   it.each([25, 40])('開始時の経験値 %i：昇級の有無と最大HP増加を変えない', async (exp) => {
     const game = createGameContext(await loadContent(), BALANCE)
     const clear = toStageClear(enter(setup(veteran(exp)), game, 2), game)

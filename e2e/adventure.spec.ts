@@ -157,12 +157,32 @@ test('冒険の画面（3つの画面の大きさで測る）', async ({ page })
   await expectLayoutEverywhere(page, '図鑑の詳細')
 })
 
+/** 地図と戦闘は同じ幅を使う。縦のタブレットに左右の帯を残さず、横長のPCは中央の1列に収める。 */
+async function expectScreenWidth(page: Page, selector: string): Promise<void> {
+  await atEachViewport(
+    page,
+    async ({ width, height }, label) => {
+      const bounds = await page.locator(selector).evaluate((el) => el.getBoundingClientRect())
+      const expected = width <= height ? width : 480
+      expect(bounds.width, `${selector}の幅（${label}）`).toBe(expected)
+      expect(bounds.left, `${selector}の左端（${label}）`).toBe((width - expected) / 2)
+    },
+    [
+      ...VIEWPORTS,
+      { width: 768, height: 1024 },
+      { width: 1024, height: 1366 },
+      { width: 1024, height: 1050 },
+    ],
+  )
+}
+
 test('戦闘の設定から地図に戻り、別のステージを始める前に確認する', async ({ page }) => {
   await page.setViewportSize(VIEWPORTS[0])
   await page.goto('/?debug&route=forest&seed=1')
   await page.getByRole('button', { name: /^2\s/ }).click()
   await expect(page.locator('.stage-screen')).toBeVisible()
   await settle(page)
+  await expectScreenWidth(page, '.stage-body')
   const start = page.locator('.journal .cbtn-primary')
   const second = page.locator('.route-marker[data-stage="1"]')
   const badge = second.locator('.route-badge')
@@ -175,11 +195,13 @@ test('戦闘の設定から地図に戻り、別のステージを始める前�
   async function tryFirstStage() {
     await expect(page.locator('.gbtn').first()).toBeEnabled({ timeout: 15_000 })
     await settle(page)
+    await expectScreenWidth(page, '.battle')
     await page.locator('.scene-gear').click()
     await settle(page)
     await page.locator('.menu-action-normal').click()
     await expect(page.locator('.map-screen')).toBeVisible()
     await settle(page)
+    await expectScreenWidth(page, '.map-world')
     await page.locator('[data-spot="forest"]').click()
     await expect(page.locator('.stage-screen')).toBeVisible()
     await settle(page)

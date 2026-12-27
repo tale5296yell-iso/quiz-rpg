@@ -20,15 +20,16 @@ import {
 import { useReducedMotion } from '../../effects/useReducedMotion.ts'
 import { MAP_INSETS } from '../../view/mapView.ts'
 import {
+  centerFraction,
   clampPan,
   easeInOut,
   focusOffset,
+  fromCenter,
   glideAt,
   inertiaStep,
   isOutside,
   isPointVisible,
   isTap,
-  mapDisplayWidth,
   type PanBounds,
   type PointerSample,
   panBounds,
@@ -101,7 +102,8 @@ export function MapViewport(props: MapViewportProps) {
   const [hereVisible, setHereVisible] = useState(true)
   const [showHint, setShowHint] = useState(() => !mapMemory.hintShown)
 
-  const width = view === null ? 0 : mapDisplayWidth(view.width)
+  // 画面幅の制限は外枠の CSS に揃える。上帯を除いた高さでは縦横を判定しない。
+  const width = view?.width ?? 0
   const height = width * heightRatio
 
   const offsetRef = useRef<Vec>({ x: 0, y: 0 })
@@ -223,35 +225,32 @@ export function MapViewport(props: MapViewportProps) {
     boundsRef.current = panBounds(view, map, MAP_INSETS)
     if (!placedRef.current) {
       placedRef.current = true
-      const remembered = mapMemory.offsets.get(memoryKey)
+      const remembered = mapMemory.centers.get(memoryKey)
       apply(
         remembered !== undefined
-          ? clampPan(remembered, boundsRef.current)
+          ? clampPan(fromCenter(remembered, view, map), boundsRef.current)
           : focusY === null
             ? clampPan({ x: 0, y: boundsRef.current.maxY }, boundsRef.current)
             : focusOn(focusY),
       )
     } else if (old.map.width > 0 && (old.map.width !== width || old.view.height !== view.height)) {
       // 大きさが変わったら（向きを変えたなど）、窓の真ん中に見ていた所を保つ
-      const o = offsetRef.current
-      const fx = (old.view.width / 2 - o.x) / old.map.width
-      const fy = (old.view.height / 2 - o.y) / old.map.height
-      apply(
-        clampPan(
-          { x: view.width / 2 - fx * width, y: view.height / 2 - fy * height },
-          boundsRef.current,
-        ),
-      )
+      stopAnim()
+      const center = centerFraction(offsetRef.current, old.view, old.map)
+      apply(clampPan(fromCenter(center, view, map), boundsRef.current))
     } else {
       apply(clampPan(offsetRef.current, boundsRef.current))
     }
-  }, [view, width, height, memoryKey, focusY, apply, focusOn])
+  }, [view, width, height, memoryKey, focusY, apply, focusOn, stopAnim])
 
   // 離れるときに位置を覚える（アンマウントの1回だけ）
   useEffect(
     () => () => {
       stopAnim()
-      if (placedRef.current) mapMemory.offsets.set(memoryKey, offsetRef.current)
+      const { view, map } = geometryRef.current
+      if (placedRef.current && map.width > 0 && map.height > 0) {
+        mapMemory.centers.set(memoryKey, centerFraction(offsetRef.current, view, map))
+      }
     },
     [memoryKey, stopAnim],
   )

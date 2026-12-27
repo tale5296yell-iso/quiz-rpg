@@ -2,17 +2,17 @@
 
 import { describe, expect, it } from 'vitest'
 import {
+  centerFraction,
   clampPan,
   FOCUS_ANCHOR_Y,
   focusOffset,
+  fromCenter,
   GLIDE_MS,
   glideAt,
   inertiaStep,
   isOutside,
   isPointVisible,
   isTap,
-  MAP_MAX_WIDTH,
-  mapDisplayWidth,
   panBounds,
   releaseVelocity,
   TAP_SLOP,
@@ -22,11 +22,19 @@ import {
 const INSETS = { top: 72, bottom: 0 }
 const PHONE = { width: 375, height: 667 }
 
-describe('mapDisplayWidth・panBounds（範囲）', () => {
-  it('地図の幅は画面の幅と同じ（左右には動かない。M14 の実機の指摘）、上限あり', () => {
-    expect(mapDisplayWidth(375)).toBe(375)
-    expect(mapDisplayWidth(2000)).toBe(MAP_MAX_WIDTH)
+it('地図を離れている間に縦向きにしても同じ地点が窓の中心に戻る', () => {
+  const center = centerFraction(
+    { x: 0, y: -1560 },
+    { width: 480, height: 720 },
+    { width: 480, height: 2880 },
+  )
+  expect(fromCenter(center, { width: 1024, height: 1320 }, { width: 1024, height: 6144 })).toEqual({
+    x: 0,
+    y: -3436,
   })
+})
+
+describe('panBounds（範囲）', () => {
   it('地図が窓より広い：左右と上下に動かせる。地図はいつも窓を覆う（上の端も窓の上まで）', () => {
     const b = panBounds(PHONE, { width: 450, height: 3000 }, INSETS)
     expect(b).toEqual({ minX: -75, maxX: 0, minY: 667 - 3000, maxY: 0 })

@@ -29,7 +29,7 @@ test('呼び笛で同じ子を続けて呼んでも、ぬしを呼んでも影�
         ),
       }
     })
-    expect((await position.jsonValue()).offset, id).toBeLessThan(2)
+    expect((await position.jsonValue())?.offset, id).toBeLessThan(2)
     await page.locator('.wh-skip').click()
     await expect(page.locator('.wh-stage[data-area="forest"] .wh-ribbon')).toBeVisible()
     await expect(page.locator('.wh-magic')).toHaveCount(0)

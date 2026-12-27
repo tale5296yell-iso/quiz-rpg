@@ -4,7 +4,7 @@ import { MonsterArt } from '../ui/components/MonsterArt.tsx'
 import { Ruby } from '../ui/components/Ruby.tsx'
 import { useInputGuard } from '../ui/effects/useInputGuard.ts'
 import { useReducedMotion } from '../ui/effects/useReducedMotion.ts'
-import { setSceneBgm } from '../ui/sound/player.ts'
+import { prepareBgm, setSceneBgm } from '../ui/sound/player.ts'
 import type { StorySceneProps } from '../ui/story/types.ts'
 import type { StoryScene } from '../ui/view/storyView.ts'
 import { CastleLight } from './CastleLight.tsx'
@@ -21,7 +21,7 @@ import { LetterPaper } from './LetterPaper.tsx'
 import { readLetter } from './logEntries.ts'
 import { Scene } from './Scene.tsx'
 import { useStoryLog } from './StoryLog.tsx'
-import { sceneSteps } from './sceneSteps.ts'
+import { sceneBgm, sceneSteps } from './sceneSteps.ts'
 import { TalkBox } from './TalkBox.tsx'
 import './castle.css'
 
@@ -159,11 +159,14 @@ function CastlePlayer({
       onArt(String(id))
     }
   }, [isEnding, page, index, id, onArt, pages, q])
+  // 初対面では会話の曲を使い、読み終えたときも飛ばしたときも戦闘の曲に戻す。
+  const bgm = scene.kind === 'boss' ? sceneBgm(scene, undefined) : isEnding ? null : undefined
   useEffect(() => {
-    if (!isEnding) return
-    setSceneBgm(null)
+    if (bgm === undefined) return
+    setSceneBgm(bgm)
+    if (bgm === 'meet') prepareBgm('boss')
     return () => setSceneBgm(undefined)
-  }, [isEnding])
+  }, [bgm])
   useEffect(() => {
     const next = pages[index + 1]
     if (next && next.art !== page?.art) {

@@ -61,10 +61,10 @@ const train = (save: Save) =>
   act(save, { type: 'startTraining', areaId: 'forest', seed: 1, party: PARTY }, ctx)
 const cardOf = (save: Save, area = forest) => trainingCardView(save, area, ctx)?.state ?? null
 
-it('ステージ一覧のヒントでは空の神殿のテーマから道中の敵が弱点に持つものだけを伝える', () => {
+it('ステージ一覧のヒントではニジビレの弱点も含めて空の神殿の3つのテーマを伝える', () => {
   const view = stageSelectView(player(0), areaOf('skytemple'), ctx)
-  expect(view.theme).toEqual(['geijutsu', 'sports'])
-  expect(view.themeHint).not.toContain('なぞなぞ')
+  expect(view.theme).toEqual(['geijutsu', 'nazonazo', 'sports'])
+  expect(view.themeHint).toContain('なぞなぞ')
 })
 
 describe('ステージ一覧の修行ボタン', () => {

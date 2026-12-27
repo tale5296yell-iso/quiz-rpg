@@ -1,5 +1,5 @@
 // 魔法の図書館（M28）の絵の完成状態の検査。
-// 通常の11体とぬし・レアの全13体の絵と目閉じ、道の背景、ぬしの部屋、窓の絵、物語の2枚の絵が、登録されていて、WebP の実体があることを確かめる。
+// 通常の13体とぬし・レアの全15体の絵と目閉じ、道の背景、ぬしの部屋、窓の絵、物語の2枚の絵が、登録されていて、WebP の実体があることを確かめる。
 // データの決まり（ステージ・HP など）は content-library.test.ts が確かめるので、ここでは絵だけを見る。
 
 import { existsSync, readFileSync } from 'node:fs'
@@ -49,9 +49,9 @@ const backdropFile = (name: string) =>
 const storyFile = (name: string) => resolve(root, 'src', 'story', 'assets', `${name}.webp`)
 
 describe('魔法の図書館の絵：モンスター', () => {
-  it('図書館には、ぬし・レアを含めて通常の13体（ザコ11・ぬし・レア）がいる', () => {
+  it('図書館には、ぬし・レアを含めて通常の15体（ザコ13・ぬし・レア）がいる', () => {
     expect(library).toBeDefined()
-    expect(libraryMonsters).toHaveLength(13)
+    expect(libraryMonsters).toHaveLength(15)
     expect(libraryMonsters.map((m) => m.id)).toContain(library?.bossId)
     expect(libraryMonsters.map((m) => m.id)).toContain(library?.rareMonsterId)
   })
@@ -86,7 +86,7 @@ describe('魔法の図書館の絵：モンスター', () => {
     },
   )
 
-  it('絵の名前は13体で重ならない（別のモンスターの絵を使い回していない）', () => {
+  it('絵の名前は15体で重ならない（別のモンスターの絵を使い回していない）', () => {
     const images = libraryMonsters.map((m) => m.art?.image)
     expect(new Set(images).size).toBe(images.length)
   })

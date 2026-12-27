@@ -1,5 +1,125 @@
 {
   "monsters": {
+    "hisashimaru": {
+      "aspect": 1.0096,
+      "battleScale": 1.06,
+      "scale": 1
+    },
+    "wanagedako": {
+      "aspect": 1.037,
+      "battleScale": 1.18,
+      "scale": 1
+    },
+    "hankogani": {
+      "aspect": 1.0553,
+      "battleScale": 1.01,
+      "scale": 1
+    },
+    "hoshiwatari": {
+      "aspect": 0.9643,
+      "battleScale": 1.26,
+      "scale": 1
+    },
+    "tanahebi": {
+      "aspect": 0.9286,
+      "battleScale": 1.22,
+      "scale": 1
+    },
+    "tojitsubasa": {
+      "aspect": 1.0096,
+      "battleScale": 1.45,
+      "scale": 1
+    },
+    "iwapyon": {
+      "aspect": 0.9762,
+      "battleScale": 1.16,
+      "scale": 1
+    },
+    "ifrit": {
+      "aspect": 0.9667,
+      "battleScale": 1.42,
+      "scale": 1
+    },
+    "mozahirame": {
+      "aspect": 0.9786,
+      "battleScale": 1.2,
+      "scale": 1
+    },
+    "shionone": {
+      "aspect": 0.9738,
+      "battleScale": 1.41,
+      "scale": 1
+    },
+    "kendawani": {
+      "aspect": 1.2389,
+      "battleScale": 1.24,
+      "scale": 1
+    },
+    "tekagezaru": {
+      "aspect": 0.8952,
+      "battleScale": 1.43,
+      "scale": 1
+    },
+    "nijibire": {
+      "aspect": 1.0048,
+      "battleScale": 1.27,
+      "scale": 1
+    },
+    "rinkomori": {
+      "aspect": 1.0422,
+      "battleScale": 1.43,
+      "scale": 1
+    },
+    "hanebashiri": {
+      "aspect": 0.9714,
+      "battleScale": 1.5,
+      "scale": 1
+    },
+    "gizapafi": {
+      "aspect": 0.9952,
+      "battleScale": 1.23,
+      "scale": 1
+    },
+    "shimotsubasa": {
+      "aspect": 1.0219,
+      "battleScale": 1.49,
+      "scale": 1
+    },
+    "tsuraratego": {
+      "aspect": 1.1141,
+      "battleScale": 1.54,
+      "scale": 1
+    },
+    "tsuyuhada": {
+      "aspect": 1.0145,
+      "battleScale": 1.29,
+      "scale": 1
+    },
+    "tsukikage": {
+      "aspect": 0.9833,
+      "battleScale": 1.4,
+      "scale": 1
+    },
+    "tanemajiro": {
+      "aspect": 0.9976,
+      "battleScale": 1.51,
+      "scale": 1
+    },
+    "tomoshingo": {
+      "aspect": 0.9357,
+      "battleScale": 1.25,
+      "scale": 1
+    },
+    "kazemia": {
+      "aspect": 0.9714,
+      "battleScale": 1.43,
+      "scale": 1
+    },
+    "shikigorira": {
+      "aspect": 1.0219,
+      "battleScale": 1.53,
+      "scale": 1
+    },
     "soratsubame": {
       "aspect": 0.8987,
       "battleScale": 1.1,

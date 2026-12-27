@@ -55,16 +55,16 @@ describe('海の底の神殿（M30）', () => {
     expect(temple.stages[5]?.monsterIds[0]).toBe('mobakajiki-seatemple')
     for (const s of temple.stages) {
       expect(s.name).toBeTruthy()
-      expect(s.monsterIds).toHaveLength(s.zakoCount)
-      expect(new Set(s.monsterIds).size).toBe(s.zakoCount)
+      expect(s.monsterIds.length).toBeGreaterThanOrEqual(s.zakoCount)
+      expect(new Set(s.monsterIds).size).toBe(s.monsterIds.length)
       expect(s.missions).toHaveLength(3)
       expect(s.guide).toBeDefined()
     }
   })
 
-  it('ザコ11種・ぬし・レアの順で、姿・弱点・得意・技の型・体格が顔ぶれ表どおり', () => {
-    expect(zako).toHaveLength(11)
-    expect(zako.filter((id) => temple.theme.includes(monster(id).weakness))).toHaveLength(5)
+  it('ザコ13種・ぬし・レアの順で、姿・弱点・得意・技の型・体格が顔ぶれ表どおり', () => {
+    expect(zako).toHaveLength(13)
+    expect(zako.filter((id) => temple.theme.includes(monster(id).weakness))).toHaveLength(6)
     expect(temple.bossId).toBe('tamategame-seatemple')
     expect(rare).toEqual(['hikariruka-seatemple'])
     expect(
@@ -82,9 +82,11 @@ describe('海の底の神殿（M30）', () => {
       ['kaigaraika', 'sansu', 'norimono', 'double', 'normal'],
       ['yuragon', 'ikimono', 'geijutsu', 'cheer', 'normal'],
       ['kadoban', 'kotoba', 'rekishi', 'revive', 'sturdy'],
+      ['mozahirame', 'rekishi', 'chiri', 'endure', 'sturdy'],
       ['kabutozame', 'eigo', 'sports', 'double', 'normal'],
       ['mobakajiki', 'sports', 'norimono', 'double', 'normal'],
       ['ryugu', 'geijutsu', 'nazonazo', 'steadyDouble', 'frail'],
+      ['shionone', 'norimono', 'ikimono', 'starUp', 'frail'],
       ['shachigane', 'chiri', 'rika', 'cover', 'sturdy'],
       ['tamategame', 'chiri', 'tabemono', 'waveWall', 'sturdy'],
       ['hikariruka', 'nazonazo', 'eigo', 'shards', 'frail'],
@@ -121,7 +123,10 @@ describe('海の底の神殿（M30）', () => {
       const last = (a: Area) => {
         const stage = a.stages.at(-1)
         if (!stage) throw new Error(a.id)
-        return stage.monsterIds.reduce((sum, id) => sum + power(id), 0)
+        return (
+          (stage.monsterIds.reduce((sum, id) => sum + power(id), 0) * stage.zakoCount) /
+          stage.monsterIds.length
+        )
       }
       for (const [before, after] of [
         [last(volcano), last(temple)],

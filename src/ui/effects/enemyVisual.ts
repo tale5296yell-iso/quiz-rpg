@@ -90,6 +90,7 @@ const visuals: Readonly<Record<string, EnemyVisual>> = {
   kanjiro: { style: 'ram', x: 0.25, y: 0.8 },
   minotanu: { style: 'leaf', x: 0.47, y: 0.66 }, // みのの裾
   yuzaru: { style: 'aqua', x: 0.72, y: 0.67 }, // かごの周り
+  hisashimaru: { style: 'ram', x: 0.34, y: 0.32 }, // おでこの雪
   fuyubane: { style: 'wind', x: 0.75, y: 0.5 }, // 白い両翼
   yukemaru: { style: 'aqua', x: 0.52, y: 0.52 },
   yamaneru: { style: 'hammer', x: 0.25, y: 0.62 }, // 抱えた実
@@ -104,6 +105,7 @@ const visuals: Readonly<Record<string, EnemyVisual>> = {
   hatahari: { style: 'wind', x: 0.84, y: 0.18 }, // 赤い旗
   konmen: { style: 'flame', x: 0.58, y: 0.16 }, // キツネのお面
   yoyon: { style: 'aqua', x: 0.9, y: 0.65 }, // 水ヨーヨー
+  wanagedako: { style: 'hammer', x: 0.82, y: 0.13 }, // 振り上げた腕
   sukuio: { style: 'aqua', x: 0.09, y: 0.23 }, // 手のポイ
   happinu: { style: 'wind', x: 0.21, y: 0.13 }, // うちわ
   hanabiguma: { style: 'flame', x: 0.65, y: 0.16 }, // 花火の筒
@@ -118,6 +120,7 @@ const visuals: Readonly<Record<string, EnemyVisual>> = {
   karakurinu: { style: 'claw', x: 0.3, y: 0.33 }, // 口元
   torokkapi: { style: 'ram', x: 0.19, y: 0.63 }, // トロッコの前面
   nejichu: { style: 'ram', x: 0.65, y: 0.42 }, // 肩の大きなナット
+  hankogani: { style: 'hammer', x: 0.29, y: 0.89 }, // 赤い角印
   hamugia: { style: 'bolt', x: 0.74, y: 0.9 }, // 回し車の歯
   kantsutsuki: { style: 'hammer', x: 0.05, y: 0.11 }, // くちばしの先
   horimogu: { style: 'hammer', x: 0.12, y: 0.23 }, // つるはしの先
@@ -135,6 +138,7 @@ const visuals: Readonly<Record<string, EnemyVisual>> = {
   tsukiboe: { style: 'wind', x: 0.09, y: 0.23 }, // 開いた口
   yumebaku: { style: 'light', x: 0.48, y: 0.57 }, // 星空模様の肩
   tsukikujira: { style: 'light', x: 0.211, y: 0.32 }, // 三日月の尾びれ
+  hoshiwatari: { style: 'light', x: 0.15, y: 0.49 }, // 額の星
   ringupen: { style: 'aqua', x: 0.5, y: 0.65 }, // 金色の輪
   hoshiuma: { style: 'hammer', x: 0.91, y: 0.6 }, // 持ち上げた前足
   hoshikujaku: { style: 'light', x: 0.46, y: 0.24 }, // 広げた飾り羽
@@ -145,23 +149,27 @@ const visuals: Readonly<Record<string, EnemyVisual>> = {
   shiorin: { style: 'light', x: 0.5, y: 0.65 }, // 手のランプ
   mahorou: { style: 'light', x: 0.781, y: 0.432 }, // 羽根ペンの先
   pendori: { style: 'claw', x: 0.09, y: 0.04 }, // 金のペン先
+  tanahebi: { style: 'ram', x: 0.94, y: 0.14 }, // 鼻先
   jishoreon: { style: 'ram', x: 0.38, y: 0.28 }, // 背中の辞書
   yomimi: { style: 'light', x: 0.39, y: 0.35 }, // 丸い眼鏡
   nazofin: { style: 'light', x: 0.28, y: 0.89 }, // 前足の下の本
   fudeimori: { style: 'aqua', x: 0.174, y: 0.2 }, // インクの竜の口
   houkin: { style: 'wind', x: 0.82, y: 0.88 }, // ほうきの穂先
   mojikui: { style: 'hammer', x: 0.87, y: 0.41 }, // 長い舌の先
+  tojitsubasa: { style: 'wind', x: 0.17, y: 0.21 }, // 紙の翼
   runkusu: { style: 'light', x: 0.41, y: 0.38 }, // 背中の魔法陣
   zousho: { style: 'ram', x: 0.4, y: 0.5 }, // 厚い肩
   shokan: { style: 'light', x: 0.19, y: 0.46 }, // 開いた本の中央
   lumifere: { style: 'light', x: 0.74, y: 0.29 }, // 体の青い模様
   // 10章
+  iwapyon: { style: 'ram', x: 0.16, y: 0.9 }, // 軽石の靴
   hiimori: { style: 'flame', x: 0.24, y: 0.21 }, // しっぽの火
   hinotoge: { style: 'claw', x: 0.388, y: 0.156 }, // 背中の針
   namiuroko: { style: 'ram', x: 0.81, y: 0.23 }, // うろこの尾
   kurozuno: { style: 'ram', x: 0.49, y: 0.13 }, // 黒い角
   gotsutokage: { style: 'ram', x: 0.48, y: 0.45 }, // 岩のよろい
   hibayabusa: { style: 'wind', x: 0.51, y: 0.53 }, // 大きく広げた翼
+  ifrit: { style: 'flame', x: 0.24, y: 0.63 }, // 燃える拳
   yoroiwani: { style: 'punch', x: 0.61, y: 0.476 }, // 組んだ腕
   hinokiba: { style: 'flame', x: 0.946, y: 0.115 }, // 上を向いた口
   akatosaka: { style: 'flame', x: 0.92, y: 0.36 }, // くちばし
@@ -175,9 +183,11 @@ const visuals: Readonly<Record<string, EnemyVisual>> = {
   yuragon: { style: 'aqua', x: 0.64, y: 0.57 }, // 胸の貝殻
   eimon: { style: 'wind', x: 0.73, y: 0.32 }, // ひれ
   ammonan: { style: 'ram', x: 0.35, y: 0.32 }, // 巻き貝
+  mozahirame: { style: 'light', x: 0.55, y: 0.49 }, // 背中の星
   kaigaraika: { style: 'aqua', x: 0.71, y: 0.65 }, // 舵輪
   kadoban: { style: 'ram', x: 0.38, y: 0.15 }, // かぶと
   mobakajiki: { style: 'claw', x: 0.033, y: 0.957 }, // 長いくちばしの先
+  shionone: { style: 'aqua', x: 0.59, y: 0.33 }, // 胸の真珠
   kabutozame: { style: 'ram', x: 0.799, y: 0.312 }, // かぶと
   ryugu: { style: 'aqua', x: 0.755, y: 0.205 }, // 口
   shachigane: { style: 'ram', x: 0.84, y: 0.431 }, // 金の額当て
@@ -189,11 +199,13 @@ const visuals: Readonly<Record<string, EnemyVisual>> = {
   komarisu: { style: 'wind', x: 0.19, y: 0.18 }, // こま
   kurumimi: { style: 'wind', x: 0.6, y: 0.245 }, // 耳のかざぐるま
   ahiruppu: { style: 'ram', x: 0.92, y: 0.27 }, // くちばし
+  kendawani: { style: 'hammer', x: 0.15, y: 0.13 }, // けん玉の玉
   pazushima: { style: 'hammer', x: 0.92, y: 0.58 }, // 前脚
   tsumikoara: { style: 'hammer', x: 0.17, y: 0.3 }, // 三角の積み木
   achibashi: { style: 'ram', x: 0.42, y: 0.56 }, // 肩の歯車
   banegaeru: { style: 'ram', x: 0.17, y: 0.84 }, // ばねの靴
   kishabu: { style: 'ram', x: 0.31, y: 0.53 }, // 機関車の先頭
+  tekagezaru: { style: 'punch', x: 0.77, y: 0.14 }, // 積み木の指
   burikinaito: { style: 'light', x: 0.8, y: 0.65 }, // 盾の星
   tsugihagi: { style: 'punch', x: 0.846, y: 0.502 }, // 突き出した前足の肉球
   nikoperi: { style: 'hammer', x: 0.21, y: 0.08 }, // 木づち
@@ -203,23 +215,29 @@ const visuals: Readonly<Record<string, EnemyVisual>> = {
   soratsubame: { style: 'wind', x: 0.13, y: 0.84 }, // くちばし
   tsubasaneko: { style: 'claw', x: 0.64, y: 0.84 }, // 伸ばした前足
   haneuma: { style: 'ram', x: 0.87, y: 0.43 }, // ひづめ
+  nijibire: { style: 'wind', x: 0.73, y: 0.24 }, // 虹色のひれ
   guriffu: { style: 'claw', x: 0.82, y: 0.85 }, // 爪
   hakucho: { style: 'light', x: 0.7, y: 0.26 }, // 竪琴
+  rinkomori: { style: 'wind', x: 0.76, y: 0.76 }, // 翼の風鈴
   kondoru: { style: 'wind', x: 0.5, y: 0.55 }, // 翼を広げた胸元
   gorotachi: { style: 'bolt', x: 0.32, y: 0.21 }, // 雷雲の尾
+  hanebashiri: { style: 'ram', x: 0.32, y: 0.92 }, // 蹴り出した足
   kinwashi: { style: 'claw', x: 0.21, y: 0.83 }, // 伸ばした爪
   kumoryu: { style: 'wind', x: 0.5, y: 0.41 }, // 口
   amatsubasa: { style: 'wind', x: 0.383, y: 0.573 }, // 左に8度回転した絵の外接矩形に対する胸飾り
   tenshiro: { style: 'light', x: 0.5, y: 0.11 }, // 金の輪
 
   // 氷の城塞
+  gizapafi: { style: 'claw', x: 0.14, y: 0.76 }, // 氷の爪
   yoroipen: { style: 'claw', x: 0.96, y: 0.05 }, // 槍の穂先
   koorigitsune: { style: 'wind', x: 0.24, y: 0.49 }, // かぶと
   tateazarashi: { style: 'ram', x: 0.56, y: 0.63 }, // 盾
   kachikochin: { style: 'aqua', x: 0.79, y: 0.53 }, // 氷の牙
   yumiten: { style: 'claw', x: 0.98, y: 0.36 }, // 矢の先
   fubukizuno: { style: 'ram', x: 0.54, y: 0.27 }, // 角の間
+  shimotsubasa: { style: 'light', x: 0.8, y: 0.09 }, // 翼の結晶
   tsunonaito: { style: 'light', x: 0.6, y: 0.13 }, // 角
+  tsuraratego: { style: 'hammer', x: 0.8, y: 0.07 }, // 尾のとげ
   hyougaguma: { style: 'punch', x: 0.15, y: 0.41 }, // 拳
   ookiba: { style: 'ram', x: 0.6, y: 0.59 }, // 牙
   shizukazuno: { style: 'aqua', x: 0.474, y: 0.626 }, // 額の宝石
@@ -230,9 +248,12 @@ const visuals: Readonly<Record<string, EnemyVisual>> = {
   kuromimi: { style: 'leaf', x: 0.16, y: 0.75 }, // 光るきのこ
   kitsunebi: { style: 'flame', x: 0.42, y: 0.41 }, // 狐火
   yorume: { style: 'light', x: 0.42, y: 0.37 }, // 目
+  tsuyuhada: { style: 'aqua', x: 0.56, y: 0.39 }, // 背中の露
   kagebishin: { style: 'claw', x: 0.21, y: 0.91 }, // 前足
+  tsukikage: { style: 'light', x: 0.43, y: 0.17 }, // 三日月の尾
   kinoshishi: { style: 'ram', x: 0.67, y: 0.34 }, // 鼻先
   yamikiba: { style: 'wind', x: 0.16, y: 0.08 }, // 鼻先
+  tanemajiro: { style: 'leaf', x: 0.46, y: 0.25 }, // 甲羅の種
   kagehyou: { style: 'claw', x: 0.42, y: 0.86 }, // 前足
   kokejika: { style: 'leaf', x: 0.57, y: 0.15 }, // 角の花
   shizumori: { style: 'leaf', x: 0.6, y: 0.46 }, // 木の胸飾り
@@ -240,12 +261,15 @@ const visuals: Readonly<Record<string, EnemyVisual>> = {
 
   // 魔王の城
   rappagaeru: { style: 'wind', x: 0.92, y: 0.11 },
+  tomoshingo: { style: 'light', x: 0.68, y: 0.76 }, // 足に下げたランプ
   hihiban: { style: 'claw', x: 0.15, y: 0.06 },
   gagoyagi: { style: 'wind', x: 0.64, y: 0.16 },
   hatanoshishi: { style: 'ram', x: 0.11, y: 0.4 },
   mantowashi: { style: 'claw', x: 0.83, y: 0.9 },
   urokohei: { style: 'claw', x: 0.33, y: 0.53 },
+  kazemia: { style: 'wind', x: 0.21, y: 0.05 }, // 赤い吹き流し
   tatesai: { style: 'ram', x: 0.82, y: 0.51 },
+  shikigorira: { style: 'punch', x: 0.38, y: 0.92 }, // 白手袋の拳
   kanmurijishi: { style: 'claw', x: 0.3, y: 0.92 },
   shirozou: { style: 'hammer', x: 0.8, y: 0.68 },
   maou: { style: 'punch', x: 0.86, y: 0.4 }, // 画面右の握った拳

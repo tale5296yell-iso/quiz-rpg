@@ -92,10 +92,10 @@ describe('魔法の図書館（M28 の A2）', () => {
     expect(boss.attack).toBeLessThanOrEqual(BALANCE.party.hpTypes.normal.perLevel * PARTY_SIZE_MAX)
   })
 
-  it('ザコは11種。テーマの弱点は 5/11。ためる攻撃のザコは奥のゾウショだけ（M28 の Q4）で、最後のステージにだけ出る', () => {
+  it('ザコは13種。テーマの弱点は 6/13。ためる攻撃のザコは奥のゾウショだけ（M28 の Q4）で、最後のステージにだけ出る', () => {
     const zako = zakoOf('library')
-    expect(zako).toHaveLength(11)
-    expect(zako.filter((m) => library.theme.includes(m.weakness))).toHaveLength(5)
+    expect(zako).toHaveLength(13)
+    expect(zako.filter((m) => library.theme.includes(m.weakness))).toHaveLength(6)
     expect(zako.filter((m) => m.charge === true).map((m) => m.id)).toEqual(['zousho-library'])
     expect(
       library.stages.flatMap((s, i) => (s.monsterIds.includes('zousho-library') ? [i + 1] : [])),

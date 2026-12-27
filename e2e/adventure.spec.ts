@@ -176,6 +176,30 @@ async function expectScreenWidth(page: Page, selector: string): Promise<void> {
   )
 }
 
+test('図書館の手帳を閉じても8面の案内と隣のボスの印が重ならない', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 660 })
+  await page.goto('/?debug&route=library&seed=1')
+  await page.getByRole('button', { name: /^9\s/ }).click()
+  const eighth = page.locator('.route-marker[data-stage="7"]')
+  const boss = page.locator('.route-boss')
+  await expect(boss).toHaveAttribute('aria-pressed', 'true')
+  await settle(page)
+  await eighth.click()
+  await page.locator('.msheet-x').click()
+  const sign = eighth.locator('.route-sign')
+  const next = boss.locator('.route-badge')
+  await expect(next).toHaveText('次は ここ')
+  await expect(sign).toBeVisible()
+  await settle(page)
+  const a = await sign.boundingBox()
+  const b = await next.boundingBox()
+  if (!a || !b) throw new Error('案内札と印の位置が取れません')
+  expect(a.x + a.width).toBeLessThanOrEqual(b.x)
+  await sign.click({ position: { x: a.width - 8, y: a.height / 2 } })
+  await expect(eighth).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.locator('.journal')).toBeVisible()
+})
+
 test('戦闘の設定から地図に戻り、別のステージを始める前に確認する', async ({ page }) => {
   await page.setViewportSize(VIEWPORTS[0])
   await page.goto('/?debug&route=forest&seed=1')

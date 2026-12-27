@@ -1,4 +1,4 @@
-import { type CSSProperties, useEffect, useRef, useState } from 'react'
+import { type CSSProperties, useEffect, useEffectEvent, useRef, useState } from 'react'
 import { toPlainText } from '../data/furigana.ts'
 import { MonsterArt } from '../ui/components/MonsterArt.tsx'
 import { Ruby } from '../ui/components/Ruby.tsx'
@@ -8,7 +8,14 @@ import { setSceneBgm } from '../ui/sound/player.ts'
 import type { StorySceneProps } from '../ui/story/types.ts'
 import type { StoryScene } from '../ui/view/storyView.ts'
 import { CastleLight } from './CastleLight.tsx'
-import { castleActor, castleLetter, castlePages, type Page, questions } from './castleScript.ts'
+import {
+  castleActor,
+  castleLetter,
+  castlePages,
+  interludeMs,
+  type Page,
+  questions,
+} from './castleScript.ts'
 import { storyText } from './glue.ts'
 import { LetterPaper } from './LetterPaper.tsx'
 import { readLetter } from './logEntries.ts'
@@ -164,7 +171,8 @@ function CastlePlayer({
       if (url) new Image().src = url
     }
   }, [index, pages, page])
-  const currentLine = () => (page?.text ? { speaker: voice || null, text: page.text } : null)
+  const currentLine = () =>
+    page?.text ? { speaker: voice || null, text: storyText(page.text, mode) } : null
   function move() {
     // 登場中のタップは最初の文を表示するだけ。読み飛ばさない。
     if (arriving && !reduced) {
@@ -183,6 +191,34 @@ function CastlePlayer({
     if (index + 1 < pages.length) setIndex(index + 1)
     else onDone()
   }
+  const duration = page && interludeMs(page, reduced)
+  const departing = page?.kind === 'pause' && id === 8
+  const advance = useEffectEvent((from: number) => {
+    if (index === from && !log.open && !document.hidden) move()
+  })
+  useEffect(() => {
+    if (!duration || log.open) return
+    let remaining = duration
+    let start = performance.now()
+    let timer: number | undefined
+    const schedule = () => {
+      if (timer !== undefined) {
+        window.clearTimeout(timer)
+        remaining -= performance.now() - start
+        timer = undefined
+      }
+      if (!document.hidden) {
+        start = performance.now()
+        timer = window.setTimeout(() => advance(index), remaining)
+      }
+    }
+    schedule()
+    document.addEventListener('visibilitychange', schedule)
+    return () => {
+      window.clearTimeout(timer)
+      document.removeEventListener('visibilitychange', schedule)
+    }
+  }, [duration, index, log.open])
   if (!page) return null
   const url = picture(page.art)
   const landscape = landscapes.has(page.art)
@@ -204,6 +240,10 @@ function CastlePlayer({
   const actor = guide && ctx.content.monsters.find((m) => m.baseId === guide)
   const night = id >= 367 && id <= 371
   const castleEnd = last && gallery
+  // 一覧の「戻る」で自動のカットに戻ると同じ台詞との往復になってしまう。
+  const back = gallery
+    ? pages.findLastIndex((p, i) => i < index && interludeMs(p, reduced) === null)
+    : -1
   const stage =
     page.kind === 'letter' ? null : (
       <div
@@ -246,14 +286,20 @@ function CastlePlayer({
     )
   return (
     <section
-      className={arriving && !reduced ? 'cq st-arrive' : 'cq'}
+      className={departing ? 'cq cq-depart' : arriving && !reduced ? 'cq st-arrive' : 'cq'}
       role="dialog"
       aria-label="魔王の城"
       aria-modal="true"
       data-line={id}
       data-hold={holding}
       data-close={id >= 94 && id <= 98}
-      style={delay ? ({ '--beat': `${delay}ms` } as CSSProperties) : undefined}
+      style={
+        departing
+          ? ({ '--journey': `${duration}ms` } as CSSProperties)
+          : delay
+            ? ({ '--beat': `${delay}ms` } as CSSProperties)
+            : undefined
+      }
       data-kind={page.kind}
       data-question={q ? 'yes' : 'no'}
     >
@@ -285,6 +331,7 @@ function CastlePlayer({
       ) : (
         <>
           {stage}
+          {departing && <div className="cq-dawn" aria-hidden="true" />}
           {page.kind === 'address' && <div className="cq-address">いそへ</div>}
           {page.kind === 'pause' && film && (
             <div className="cq-copy cq-reserve" aria-hidden="true">
@@ -349,12 +396,10 @@ function CastlePlayer({
                 )}
               </div>
             </div>
-          ) : (
-            <button type="button" className="cq-next" aria-label="つぎへ" onClick={press(move)}>
-              {!page.text && <span>▾</span>}
-            </button>
+          ) : departing ? null : (
+            <button type="button" className="cq-next" aria-label="つぎへ" onClick={press(move)} />
           )}
-          {!isEnding && (
+          {!isEnding && !departing && (
             <button type="button" className="cq-skip" onClick={press(onDone)}>
               とばす
             </button>
@@ -363,12 +408,12 @@ function CastlePlayer({
             <div className="cq-dev">
               <button
                 type="button"
-                disabled={index === 0}
+                disabled={back < 0}
                 onClick={() => {
                   setForward(false)
                   setShown(false)
                   setHint(false)
-                  setIndex(Math.max(0, index - 1))
+                  setIndex(back)
                 }}
               >
                 戻る
@@ -380,7 +425,7 @@ function CastlePlayer({
           )}
         </>
       )}
-      {page.kind !== 'letter' && log.button(holding ? () => null : currentLine)}
+      {!departing && page.kind !== 'letter' && log.button(holding ? () => null : currentLine)}
       {log.dialog}
     </section>
   )

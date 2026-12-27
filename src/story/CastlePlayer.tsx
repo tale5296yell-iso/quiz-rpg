@@ -198,7 +198,7 @@ function CastlePlayer({
   }, [isEnding, page, index, id, onArt, pages, q])
   // 初対面では会話の曲を使い、読み終えたときも飛ばしたときも戦闘の曲に戻す。
   const bgm =
-    exit === 'duel' && scene.kind === 'boss' && scene.first
+    quiet || (exit === 'duel' && scene.kind === 'boss' && scene.first)
       ? null
       : isEnding
         ? finaleMusic(id)

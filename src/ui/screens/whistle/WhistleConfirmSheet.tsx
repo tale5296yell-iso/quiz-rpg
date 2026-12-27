@@ -88,6 +88,11 @@ export function WhistleConfirmSheet({
         <p className="m-0 font-bold text-amber-200 ruby-lines">
           <Ruby text={say(WHISTLE.confirmLevel, { n: view.levelFloor })} mode={mode} />
         </p>
+        {view.reserveNew ? (
+          <p className="m-0 text-sm ruby-lines">
+            <Ruby text={say(WHISTLE.confirmReserve)} mode={mode} />
+          </p>
+        ) : null}
         <div className="wh-confirm-btns">
           <CmdButton onClick={onCancel}>
             <Ruby text={say(WHISTLE.confirmCancel)} mode={mode} />

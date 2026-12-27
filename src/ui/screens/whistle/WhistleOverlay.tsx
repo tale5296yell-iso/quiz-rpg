@@ -284,7 +284,9 @@ function lineText(line: WhistleLine): string {
     case 'level':
       return say(WHISTLE.level, { n: line.n })
     case 'partyIn':
-      return say(WHISTLE.partyIn)
+    case 'reserve':
+    case 'hpKept':
+      return say(WHISTLE[line.kind])
     case 'exp':
       return say(WHISTLE.exp, { n: line.n })
     case 'levelUp':

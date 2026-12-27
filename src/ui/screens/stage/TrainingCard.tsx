@@ -3,7 +3,7 @@
 import { toPlainText } from '../../../data/furigana.ts'
 import type { DisplayMode } from '../../../game/types.ts'
 import { say } from '../../../text/entry.ts'
-import { TRAINING, WHISTLE } from '../../../text/screens.ts'
+import { TRAINING } from '../../../text/screens.ts'
 import { Icon } from '../../components/Icon.tsx'
 import { Ruby } from '../../components/Ruby.tsx'
 import type { TrainingCardState, TrainingCardView } from '../../view/trainingView.ts'
@@ -12,7 +12,7 @@ const NOTE: Readonly<Record<TrainingCardState, string | null>> = {
   ready: null,
   continue: null,
   feathers: say(TRAINING.noFeathers),
-  run: say(WHISTLE.runBlocked),
+  run: say(TRAINING.runBlocked),
 }
 
 export function TrainingCard({

@@ -10,12 +10,15 @@ import {
   fightUntilEnd,
   fresh,
   runOf,
+  toBossGate,
   toStageClear,
+  turn,
   veteran,
 } from '../../../tests/fixtures/play.ts'
 import { toPlainText } from '../../data/furigana.ts'
 import { loadContent } from '../../data/load.ts'
 import type { Save } from '../../data/saveSchema.ts'
+import { decodeSave } from '../../db/decode.ts'
 import { at } from '../../game/array.ts'
 import { BALANCE } from '../../game/balance.ts'
 import { createGameContext } from '../../game/context.ts'
@@ -33,6 +36,7 @@ import {
   stageLevelUps,
 } from './outcomeView.ts'
 import { statusView } from './statusView.ts'
+import { whistleResultView } from './whistleView.ts'
 
 const ctx = fixtureContext('full')
 
@@ -389,5 +393,121 @@ describe('partyColumns（ステージクリアの仲間の列。1画面に収め
     expect(partyColumns({ members: [member('a')], levelUps: [up('a')] })).toBeNull()
     expect(partyColumns({ members: [member('a'), member('b')], levelUps: [] })).toBeNull()
     expect(partyColumns({ members: [member('a'), member('b')], levelUps: [up('c')] })).toBeNull()
+  })
+})
+
+describe('決着後の笛で育っても戦闘時の結果を保つ', () => {
+  const blow = (s: Save, game: typeof ctx, seed: number) => {
+    const next = act(s, { type: 'blowWhistle', areaId: 'forest', seed }, game)
+    expect(next.events.at(-1)).toMatchObject({
+      type: 'whistleBlown',
+      companionId: FIRST_COMPANION,
+      isNew: false,
+    })
+    const decoded = decodeSave(JSON.parse(JSON.stringify(next)), game)
+    if (!decoded.ok) throw Error('保存を読み直せない')
+    return decoded.save
+  }
+  const setup = (s: Save): Save => ({
+    ...s,
+    progress: { ...s.progress, shards: 400, whistle: { given: true, pity: {} } },
+  })
+  it.each([
+    [32, []],
+    [40, [4]],
+    [2, [4]],
+    [93, [7]],
+    [3, [4]],
+  ] as const)(
+    '道中で笛を吹いて再開した面（開始経験値 %i）では戦闘の昇級だけを出す',
+    async (exp, levels) => {
+      const game = createGameContext(await loadContent(), BALANCE)
+      const won = fightUntilEnd(
+        enter(
+          setup({
+            ...veteran(exp),
+            bestiary: { [FIRST_COMPANION]: { status: 'met', defeated: 1, favoriteKnown: false } },
+          }),
+          game,
+          2,
+        ),
+        game,
+        true,
+      )
+      const field = act(won, { type: 'next' }, game)
+      const paused = blow(field, game, 7)
+      const clear = toStageClear(act(paused, { type: 'advance' }, game), game)
+      const ups = outcomeView(clear, game)?.levelUps
+      expect(ups?.map((u) => u.to)).toEqual(levels)
+      if (exp === 93) expect(ups?.[0]?.attack).toEqual({ was: '1.36', rate: '1.59' })
+      if (exp === 3)
+        expect(ups?.[0]?.attack).toEqual({
+          previous: [{ was: '1.00', rate: '1.08' }],
+          was: '1.17',
+          rate: '1.26',
+        })
+      if (exp === 40) expect(ups).toEqual(outcomeView(won, game)?.levelUps)
+      expect(whistleResultView(clear, null, game)).toBeNull()
+      expect(outcomeView(blow(clear, game, 7), game)?.levelUps).toEqual(ups)
+      expect(
+        act(clear, { type: 'nextStage' }, game).events.some((e) => e.type === 'whistleBlown'),
+      ).toBe(false)
+    },
+  )
+  it('ぬしの面で笛だけで昇級したとき、前のレベルの経験値バーを引き継がない', async () => {
+    const game = createGameContext(await loadContent(), BALANCE)
+    const base = setup(veteran(260))
+    const save: Save = {
+      ...base,
+      bestiary: { [FIRST_COMPANION]: { status: 'met', defeated: 1, favoriteKnown: false } },
+      progress: { ...base.progress, reachedStage: { forest: 5 } },
+    }
+    const won = fightUntilEnd(enter(save, game, 2, 'forest', 5), game, true)
+    const paused = blow(act(won, { type: 'next' }, game), game, 7)
+    let current = act(paused, { type: 'advance' }, game)
+    while (!battleOf(current).isBoss)
+      current = act(
+        act(fightUntilEnd(current, game, true), { type: 'next' }, game),
+        { type: 'advance' },
+        game,
+      )
+    const clear = fightUntilEnd(current, game, true)
+    const view = outcomeView(clear, game)
+    if (!view?.cleared) throw new Error('ぬしに勝てません')
+    expect(view.levelUps).toEqual([])
+    expect(view.members[0]?.level).toBe(10)
+    expect(progressBefore(clear, FIRST_COMPANION, view, game)).toBe(0)
+  })
+  it.each([25, 40])('開始時の経験値 %i：昇級の有無と最大HP増加を変えない', async (exp) => {
+    const game = createGameContext(await loadContent(), BALANCE)
+    const clear = toStageClear(enter(setup(veteran(exp)), game, 2), game)
+    const before = outcomeView(clear, game)
+    expect(before?.levelUps.length).toBe(exp === 25 ? 0 : 1)
+    let after = clear
+    for (let i = 0; i < 3; i++) {
+      after = blow(after, game, 7)
+      expect(outcomeView(after, game)?.levelUps).toEqual(before?.levelUps)
+      expect(outcomeView(after, game)?.members).toEqual(before?.members)
+      expect(stageLevelUps(after, game)).toEqual(before?.levelUps)
+    }
+    expect(after.progress.companions[0]?.exp).toBeGreaterThan(
+      clear.progress.companions[0]?.exp ?? 0,
+    )
+  })
+  it('ぬし敗北後、巣立ちの加算先と気絶を保つ', async () => {
+    const game = createGameContext(await loadContent(), BALANCE)
+    const base = setup(veteran(70, [FIRST_COMPANION, 'hanadori-fruit']))
+    const v = {
+      ...base,
+      progress: { ...base.progress, clearedAreaIds: game.content.areas.map((a) => a.id) },
+    }
+    const boss = act(toBossGate(v, game, 2), { type: 'advance' }, game)
+    const lost = fightUntilEnd(turn(boss, game, true), game, false)
+    const original = outcomeView(lost, game)
+    expect(original?.result).toBe('lost')
+    expect(original?.expText).toContain('+19 / +13')
+    const after = blow(blow(lost, game, 1), game, 1)
+    expect(outcomeView(after, game)?.expText).toEqual(original?.expText)
+    expect(runOf(after).members.map((m) => m.hp)).toEqual([0, 0])
   })
 })

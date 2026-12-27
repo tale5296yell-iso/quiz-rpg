@@ -1,6 +1,6 @@
 // 呼び笛の画面の判断（M20 の D3・D7・D9）。純粋関数。コンポーネントは表示に徹する。
 
-import type { GameEvent, Save } from '../../data/saveSchema.ts'
+import type { Save } from '../../data/saveSchema.ts'
 import type { Area, Monster } from '../../data/schema.ts'
 import type { GameContext } from '../../game/context.ts'
 import { bondOf } from '../../game/party.ts'
@@ -41,6 +41,8 @@ export type WhistleConfirm = {
   readonly from: number
   readonly to: number
   readonly levelFloor: number
+  /** 中断中、新しい仲間が来る可能性があれば事前に控え入りを知らせる */
+  readonly reserveNew: boolean
   /** 来るかも しれない子（そのエリアで勝ったザコ・レア、ぬしに勝っていれば ぬし。勝った子だけなので、驚きは減らない） */
   readonly faces: readonly Monster[]
 }
@@ -61,6 +63,8 @@ export function whistleConfirmView(save: Save, area: Area, ctx: GameContext): Wh
     from,
     to: Math.max(0, from - cost),
     levelFloor: whistleLevelFloor(save, ctx),
+    reserveNew:
+      save.run !== null && faces.some((m) => !save.progress.companions.some((c) => c.id === m.id)),
     faces,
   }
 }
@@ -125,6 +129,8 @@ export type WhistleResult = {
   readonly nextBondIn: number | null
   /** 新しく来て、顔ぶれに入った */
   readonly inParty: boolean
+  /** 中断中の通常の笛で、進行中の顔ぶれに影響するかを結果に添える */
+  readonly runNote: 'reserve' | 'hpKept' | null
   /** 1回目の笛で来たとき、次に吹ける かけらの数（案内に出す） */
   readonly cost: number
   /** 吹いた後に残っている かけら（笛の星が空から満ち直す分。M22 の D7） */
@@ -142,15 +148,23 @@ export function whistleResultView(
 ): WhistleResult | null {
   const key = playKey(save)
   if (seen === key) return null
-  const event = save.events.find(
-    (e): e is Extract<GameEvent, { type: 'whistleBlown' }> => e.type === 'whistleBlown',
-  )
-  if (event === undefined) return null
+  const event = save.events.at(-1)
+  if (event?.type !== 'whistleBlown') return null
   const monster = ctx.index.monsterById.get(event.companionId)
   if (monster === undefined) return null
   const visits = save.progress.companions.find((c) => c.id === event.companionId)?.visits ?? 1
   const { star2Visits, star3Visits } = ctx.balance.bond
   const bond = bondOf(visits, ctx.balance)
+  const inParty = event.isNew && save.progress.party.includes(event.companionId)
+  let runNote: WhistleResult['runNote'] = null
+  if (save.run && !event.first) {
+    if (event.isNew && !inParty) runNote = 'reserve'
+    else if (
+      event.levelTo > event.levelFrom &&
+      save.run.members.some((m) => m.id === event.companionId)
+    )
+      runNote = 'hpKept'
+  }
   return {
     key,
     monster,
@@ -166,7 +180,8 @@ export function whistleResultView(
     bondFrom: event.bondFrom,
     bondTo: event.bondTo,
     nextBondIn: bond >= 3 ? null : (bond === 1 ? star2Visits : star3Visits) - visits,
-    inParty: event.isNew && save.progress.party.includes(event.companionId),
+    inParty,
+    runNote,
     cost: ctx.balance.whistle.cost,
     shards: save.progress.shards,
     field: whistleField(ctx.index.areaById.get(event.areaId), event.kind),
@@ -240,7 +255,7 @@ export function whistleGlow(kind: WhistleKind): 'white' | 'rainbow' | 'dark' {
 /** 笛の結果の窓に並べる札1つ（文は画面が src/text から引く）。hi は金の札（大事な知らせ） */
 export type WhistleLine =
   | { readonly kind: 'level'; readonly n: number; readonly hi: true }
-  | { readonly kind: 'partyIn'; readonly hi: false }
+  | { readonly kind: 'partyIn' | 'reserve' | 'hpKept'; readonly hi: false }
   | { readonly kind: 'exp'; readonly n: number; readonly hi: false }
   | { readonly kind: 'levelUp'; readonly n: number; readonly hi: true; readonly attack: AttackRise }
   | { readonly kind: 'bondUp'; readonly n: number; readonly hi: true }
@@ -264,6 +279,7 @@ export function whistleResultLines(r: WhistleResult): WhistleLine[] {
     else if (r.nextBondIn !== null)
       lines.push({ kind: 'bondNext', n: r.nextBondIn, s: r.bondTo + 1, hi: false })
   }
+  if (r.runNote) lines.push({ kind: r.runNote, hi: false })
   if (r.shardsGained > 0) lines.push({ kind: 'shards', n: r.shardsGained, hi: false })
   return lines
 }

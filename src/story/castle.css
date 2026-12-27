@@ -58,7 +58,9 @@
   margin: auto;
 }
 /* 立ち絵の足場は保ったまま、縦の風景の続きを字幕の下へ。 */
-.cq:is([data-kind="line"], .cq-depart) .cq-frame[data-landscape="true"] .cq-picture {
+.cq:is([data-kind="line"], [data-guide-pause], .cq-depart)
+  .cq-frame[data-landscape="true"]
+  .cq-picture {
   inset-block: var(--focus, 50%) auto;
   translate: 0 calc(-1 * var(--focus, 50%));
   aspect-ratio: 9 / 16;
@@ -538,6 +540,10 @@
   .cq-copy .st-text {
     min-height: 3.4em;
   }
+  /* 石橋の地の文・ラッパの間・いその返事は、ルビを含む2行の高さを揃える。 */
+  .cq:is([data-line="18"], [data-line="19"]) .cq-copy .st-text {
+    min-height: 4.2em;
+  }
   .cq-picture img {
     max-height: 45cqh;
   }
@@ -901,9 +907,26 @@
   width: 70%;
   margin-inline: auto;
 }
-.cq-hint button,
+.cq-hint button {
+  min-height: 56px;
+}
+/* 指で押せる範囲を保ち、透けた背景だけを横長にする。 */
 .cq-skip {
   min-height: 56px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  background: transparent;
+  isolation: isolate;
+}
+.cq-skip::before {
+  content: "";
+  position: absolute;
+  inset: 9px 0;
+  z-index: -1;
+  border-radius: 999px;
+  background: #101927cc;
+  box-shadow: inset 0 0 0 1px #fff1ce66;
 }
 .cq-signed {
   position: absolute;

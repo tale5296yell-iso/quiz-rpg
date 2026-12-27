@@ -23,6 +23,7 @@ import {
   debugPress,
   expectInside,
   expectLayout,
+  MIN_TAP,
   PROD_DB_NAME,
   passBossClear,
   playUntil,
@@ -653,6 +654,86 @@ test('魔王の城の石橋は画面幅まで広がり、ラッパガエルが�
     expect(actor.y + actor.height).toBeLessThan(text.y)
   }
 })
+
+test('石橋でラッパが鳴る間も足場が動かず、とばすの見た目より広く押せる', async ({ page }) => {
+  await checkTrumpet(page, 390, 795)
+})
+
+test('横画面の石橋でもラッパの前後で足場と橋の大きさが動かない', async ({ page }) => {
+  await checkTrumpet(page, 844, 390)
+})
+
+async function checkTrumpet(page: Page, width: number, height: number) {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.setViewportSize({ width, height })
+  await page.goto('/?story')
+  await page
+    .getByRole('button', { name: /魔王の城/ })
+    .first()
+    .click()
+  await page
+    .getByRole('button', { name: /ステージ 2/ })
+    .first()
+    .click()
+  const scene = page.locator('.cq')
+  const next = scene.locator('.cq-next')
+  await expect(scene).toBeVisible({ timeout: 60000 })
+  await expect(page.locator('.cq.st-arrive')).toHaveCount(0)
+  for (let line = 9; line < 18; line++) {
+    await expect(scene).toHaveAttribute('data-line', String(line))
+    await page.waitForTimeout(GUARD_MS)
+    await next.click()
+  }
+  await expect(scene).toHaveAttribute('data-line', '18')
+  await settle(page)
+  // 息を吸う前後で絵の呼吸は再開する。伸縮の影響を受けない外枠と橋の実寸を比べる。
+  const measure = () =>
+    scene.evaluate((root) =>
+      [
+        '.cq-guide [data-sprite="rappagaeru"] .monster-art-frame',
+        '.cq-frame[data-art="b2"] .cq-picture img',
+      ].map((selector) => {
+        const el = root.querySelector(selector)
+        if (!el) throw new Error(`${selector} がありません`)
+        const { x, y, width, height } = el.getBoundingClientRect()
+        return { x, y, width, height }
+      }),
+    )
+  const before = await measure()
+  await next.click()
+  await expect(scene).toHaveAttribute('data-line', '19')
+  await expect(scene).toHaveAttribute('data-kind', 'pause')
+  await expect(scene.locator('.cq-copy')).toBeHidden()
+  expect(await measure()).toEqual(before)
+  await expect(scene).toHaveAttribute('data-kind', 'line')
+  await expect(scene).toHaveAttribute('data-line', '19')
+  await expect(scene.locator('.st-say-iso')).toBeVisible()
+  expect(await measure()).toEqual(before)
+
+  const skip = scene.getByRole('button', { name: 'とばす' })
+  const size = await skip.evaluate((el) => {
+    const { width, height } = el.getBoundingClientRect()
+    const bg = getComputedStyle(el, '::before')
+    return {
+      width,
+      height,
+      painted: Number.parseFloat(bg.height),
+      offset: Number.parseFloat(bg.top),
+      color: bg.backgroundColor,
+    }
+  })
+  expect(size.height).toBeGreaterThanOrEqual(MIN_TAP)
+  expect(size.width).toBeGreaterThanOrEqual(MIN_TAP)
+  expect(size.painted).toBeGreaterThan(0)
+  expect(size.painted).toBeLessThan(size.height)
+  expect(size.color).not.toBe('rgba(0, 0, 0, 0)')
+  expect(size.offset * 2 + size.painted).toBeCloseTo(size.height, 0)
+  await expect(skip).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+  // 横長の背景より上の透明部分に当たっても会話が終わる。
+  await settle(page)
+  await skip.click({ position: { x: size.width / 2, y: size.offset / 2 } })
+  await expect(scene).toHaveCount(0)
+}
 
 test('城門では風景、番人、地の文、第一声の順に現れ、途中のタップで地の文を飛ばさない', async ({
   page,

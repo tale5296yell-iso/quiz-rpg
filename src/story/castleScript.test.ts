@@ -424,6 +424,25 @@ it('手紙の結びといその朗読は同じ二行で、白紙の意味は問�
   )
 })
 
+it('父の願いを魔王が伝え、黙って見送る約束と迷いは帰宅後に母が明かす', () => {
+  const line = (id: number) => {
+    const row = data.lines.find((l) => l.id === id)
+    return toPlainText((row?.intro ?? '') + (row?.text ?? '')).replace(/\s/g, '')
+  }
+  expect(line(197)).toContain('会わせたいやつら')
+  expect(line(199)).toContain('帰ったら聞いてみるといい')
+  expect(finale.filter((p) => p.id < 334).some((p) => line(p.id).includes('黙っていてくれ'))).toBe(
+    false,
+  )
+  expect(line(334)).toContain(
+    'もし、おれが死んでも、いそが十三歳になって旅に出るまでは、黙っていてくれ',
+  )
+  expect(line(335)).toContain('旅に出るのをやめるかもしれない')
+  expect(line(336)).toMatch(/てっぺんまで.*広い世界.*靴ひも.*言いかけた/)
+  expect(line(337)).toContain('知らないで、ずっと待ってたよ')
+  expect(line(338)).toContain('いそが決めることだった')
+})
+
 it('おやすみのあとと手紙の宛名は待ち、母の出題と結果の間だけに間を置く', () => {
   const timing = (id: number) =>
     finale.filter((p) => p.id === id).map((p) => [p.kind, interludeMs(p, false)])

@@ -202,6 +202,8 @@ function entriesFor(
   switch (action.type) {
     case 'game': {
       if (before === null || after === null || before === after) return out
+      // 中断中の笛は、再開画面用に残した戦闘の出来事をもう一度記録しない。
+      if (action.bodies[0]?.type === 'blowWhistle') return out
       const prevBattle = before.run?.battle ?? null
       // 実際に通った行動だけを記録する（2つ目が無効なら、1つ目だけ。通った数は eventSeq の差）
       const passed = action.bodies.slice(0, after.eventSeq - before.eventSeq)

@@ -11,6 +11,7 @@ import {
   enter,
   FIRST_COMPANION,
   runOf,
+  toBossGate,
   toStageClear,
   veteran,
 } from '../../../tests/fixtures/play.ts'
@@ -20,9 +21,19 @@ import { createGameContext } from '../../game/context.ts'
 import { companionInfo } from '../../game/party.ts'
 import { appReducer } from '../state/appReducer.ts'
 import { type AppState, currentSave, playKey } from '../state/appState.ts'
+import { battleView } from './battleView.ts'
 import { bondSteps, companionsView } from './companionsView.ts'
-import { zakoWinPreview } from './outcomeView.ts'
-import { type PartyPick, sortPicks } from './stageView.ts'
+import { outcomeView, stageExpText, zakoWinPreview } from './outcomeView.ts'
+import {
+  missionsAfterClear,
+  type PartyPick,
+  runMembers,
+  sortPicks,
+  stageAction,
+  stageClearSummary,
+  stageSelectView,
+} from './stageView.ts'
+import { battleScene } from './storyView.ts'
 import {
   firstWhistlePrompt,
   stageClearWhistleHint,
@@ -189,6 +200,11 @@ describe('appReducer：ステージ一覧から吹くと、画面は元のまま
     expect(whistleResultView(save, blown.whistleSeen, ctx)).not.toBeNull()
     const seen = appReducer(blown, { type: 'whistleSeen', key: playKey(save) })
     expect(whistleResultView(save, seen.whistleSeen, ctx)).toBeNull()
+    expect(seen.whistleRefill).toBe(playKey(save))
+    expect(appReducer(seen, { type: 'navigate', route: 'map', now: 4 }).whistleRefill).toBeNull()
+    const reloaded = appReducer(readyState([save]), { type: 'selectPlayer', id: save.id, now: 5 })
+    expect(reloaded.whistleSeen).toBe(playKey(save))
+    expect(reloaded.whistleRefill).toBeNull()
   })
 
   it('地図・ステージ一覧のほかの画面（図鑑など）からは受け付けない', () => {
@@ -204,6 +220,121 @@ describe('appReducer：ステージ一覧から吹くと、画面は元のまま
       now: 3,
     })
     expect(next).toBe(zukan)
+  })
+})
+
+describe('続きがあるときの呼び笛', () => {
+  const body = { type: 'blowWhistle', areaId: 'forest', seed: 3 } as const
+  const resume = { type: 'navigate', route: 'play', now: 4 } as const
+  const blow = (save: Save) =>
+    ({ type: 'game', seq: save.eventSeq, bodies: [body], via: 'button', now: 3 }) as const
+  function stages(save: Save) {
+    const map = appReducer(readyState([save]), { type: 'selectPlayer', id: save.id, now: 1 })
+    return appReducer(map, { type: 'navigate', route: 'stages', areaId: 'forest', now: 2 })
+  }
+  it('同じエリアの新しい仲間は控え。出題を重複記録せず、同じ質問に戻る', () => {
+    const asked = choose(enter(ready(COST), ctx, 2), ctx)
+    expect(asked.events.some((e) => e.type === 'questionShown')).toBe(true)
+    expect(whistleButtonView(asked, forest, ctx)?.block).toBeNull()
+    expect(whistleConfirmView(asked, forest, ctx).reserveNew).toBe(true)
+    const onStages = stages(asked)
+    const blown = appReducer(onStages, blow(asked))
+    const after = currentSave(blown)
+    if (!after) throw Error('保存がない')
+    const result = whistleResultView(after, blown.whistleSeen, ctx)
+    if (!result) throw Error('結果がない')
+    expect(result).toMatchObject({ inParty: false, runNote: 'reserve', isNew: true })
+    expect(whistleResultLines(result)).toContainEqual({ kind: 'reserve', hi: false })
+    expect(after.progress.party).toEqual(asked.progress.party)
+    expect(after.progress.shards).toBe(0)
+    expect(blown.playtestLog.players[asked.id]?.entries).toEqual(
+      onStages.playtestLog.players[asked.id]?.entries,
+    )
+    expect(blown).toMatchObject({ route: 'stages', playedKey: playKey(after), transition: null })
+    expect(stageAction(stageSelectView(after, forest, ctx), 0, after)).toBe('continue')
+    const seen = appReducer(blown, { type: 'whistleSeen', key: playKey(after) })
+    const resumed = appReducer(seen, resume)
+    expect(resumed.route).toBe('play')
+    expect(currentSave(resumed)?.run?.battle).toEqual(asked.run?.battle)
+    expect(whistleResultView(after, resumed.whistleSeen, ctx)).toBeNull()
+  })
+  it('連れている子のレベルが上がっても、続きの表示と戦闘の表示で残りHPを保つ', () => {
+    const base = ready(COST)
+    const asked = choose(
+      enter(
+        {
+          ...base,
+          bestiary: { [FIRST_COMPANION]: { status: 'met', defeated: 1, favoriteKnown: false } },
+          progress: {
+            ...base.progress,
+            companions: veteran((BALANCE.expTable[1] ?? 1) - 1).progress.companions,
+          },
+        },
+        ctx,
+        2,
+      ),
+      ctx,
+    )
+    const run = runOf(asked)
+    const wounded = {
+      ...asked,
+      run: { ...run, members: run.members.map((m) => ({ ...m, hp: 1 })) },
+    }
+    expect(whistleConfirmView(wounded, forest, ctx).reserveNew).toBe(false)
+    const after = currentSave(appReducer(stages(wounded), blow(wounded)))
+    if (!after) throw Error('保存がない')
+    const result = whistleResultView(after, null, ctx)
+    if (!result) throw Error('結果がない')
+    expect(whistleResultLines(result)).toContainEqual({ kind: 'hpKept', hi: false })
+    const member = {
+      id: FIRST_COMPANION,
+      level: result.levelTo,
+      hp: 1,
+      maxHp: companionInfo(after, FIRST_COMPANION, ctx)?.maxHp,
+    }
+    expect(runMembers(after, ctx)[0]).toMatchObject(member)
+    expect(battleView(after, ctx)?.members[0]).toMatchObject(member)
+  })
+  it('面のクリア後に続けて吹いても、まとめの経験値やミッションに笛の分を混ぜない', () => {
+    const clear = toStageClear(enter(ready(COST * 2), ctx, 2), ctx)
+    const summary = stageClearSummary(clear, ctx)
+    if (!summary) throw Error('まとめがない')
+    const first = appReducer(stages(clear), blow(clear))
+    const once = currentSave(first)
+    if (!once) throw Error('保存がない')
+    const seen = appReducer(first, { type: 'whistleSeen', key: playKey(once) })
+    const twice = appReducer(seen, blow(once))
+    const after = currentSave(twice)
+    if (!after) throw Error('保存がない')
+    expect(after.eventSeq).toBe(clear.eventSeq + 2)
+    expect(after.events.filter((e) => e.type === 'whistleBlown')).toHaveLength(1)
+    expect(whistleResultView(after, twice.whistleSeen, ctx)?.key).toBe(playKey(after))
+    expect(stageClearSummary(after, ctx)).toEqual(summary)
+    expect(missionsAfterClear(after, ctx)).toEqual(missionsAfterClear(clear, ctx))
+    expect(stageExpText(after, summary.exp)).toEqual(stageExpText(clear, summary.exp))
+    expect(outcomeView(after, ctx)?.stageShards).toBe(outcomeView(clear, ctx)?.stageShards)
+  })
+  it.each([true, false])('ぬしの会話は見終えた場合だけ再表示しない（既読 %s）', (seen) => {
+    const boss = act(toBossGate(ready(COST), ctx), { type: 'advance' }, ctx)
+    const before = stages(boss)
+    const state = seen ? appReducer(before, { type: 'storyPlayed', key: playKey(boss) }) : before
+    const blown = appReducer(state, blow(boss))
+    const after = currentSave(blown)
+    if (!after) throw Error('保存がない')
+    expect(after.eventSeq).toBe(boss.eventSeq + 1)
+    const resumed = appReducer(blown, resume)
+    expect(battleScene(after, playKey(after), resumed.storySeenKey, () => true)?.kind).toBe(
+      seen ? undefined : 'boss',
+    )
+  })
+  it('中断時は地図や戦闘からの直接操作と、別の操作に混ぜた笛を拒む', () => {
+    const asked = choose(enter(ready(COST), ctx, 2), ctx)
+    const play = appReducer(stages(asked), resume)
+    const map = appReducer(play, { type: 'navigate', route: 'map', now: 5 })
+    expect(appReducer(map, blow(asked))).toBe(map)
+    expect(appReducer(play, blow(asked))).toBe(play)
+    expect(appReducer(play, { ...blow(asked), bodies: [{ type: 'exit' }, body] })).toBe(play)
+    expect(appReducer(play, { ...blow(asked), bodies: [body, { type: 'exit' }] })).toBe(play)
   })
 })
 

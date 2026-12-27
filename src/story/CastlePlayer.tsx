@@ -583,7 +583,14 @@ function CastlePlayer({
           )}
         </>
       )}
-      {rolling && <CastleCredits mode={mode} paused={log.open} onFinish={() => setRolled(true)} />}
+      {rolling && (
+        <CastleCredits
+          reduced={reduced}
+          mode={mode}
+          paused={log.open}
+          onFinish={() => setRolled(true)}
+        />
+      )}
       {!departing && page.kind !== 'letter' && log.button(holding ? () => null : currentLine)}
       {log.dialog}
     </section>

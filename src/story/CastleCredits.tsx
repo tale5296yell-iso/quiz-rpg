@@ -1,35 +1,32 @@
-import { useEffect, useRef, useState } from 'react'
+import { type CSSProperties, useEffect, useRef, useState } from 'react'
 import type { DisplayMode } from '../game/types.ts'
-import { farewell } from '../text/castleStory.ts'
+import { journeyCredits, creditsText as text } from '../text/castleCredits.ts'
 import { Ruby } from '../ui/components/Ruby.tsx'
 import { images } from './castleImages.ts'
 import { STORY_ART } from './sceneArt.ts'
 import { afterVisible } from './visibleTimer.ts'
 import './castleCredits.css'
 
-// 場所の説明ではなく、いそが帰ってから母さんに話せる思い出を、出会った順に。
-const memories = [
-  [STORY_ART.campfire.url, 'はじめてのたき{火|び}', 'キノコン　クマゴン'],
-  [STORY_ART.sunrise.url, '{金色|きんいろ}のしぶき', 'エイゴン'],
-  [STORY_ART.isoDrawing.url, 'ずっと{大事|だいじ}にしてくれた{絵|え}', 'トロピケラ'],
-  [
-    STORY_ART.festivalLantern.url,
-    '{灯籠|とうろう}の{中|なか}のふたり',
-    'お{父|とう}さん　お{母|かあ}さん',
-  ],
-  [STORY_ART.observatoryRoof.url, '{僕|ぼく}の{名前|なまえ}がついた{星|ほし}', 'テンモン'],
-  [STORY_ART.toylandTop.url, 'ふたりで、おっとっと', 'ニコペリ'],
-  [images.k11, '{隣|となり}に{座|すわ}ってくれた{友達|ともだち}', '{魔王|まおう}'],
-  [STORY_ART.reviewHatTable.url, '{企画|きかく}・{構成|こうせい}', 'いそ（パパ）'],
-  [images.blank, 'お{父|とう}さんから、いそへ', farewell[1].replace('、', '、\n')],
-] as const
-const beat = 5500
-type Props = { mode: DisplayMode; paused: boolean; onFinish: () => void }
+const staff = [
+  { url: STORY_ART.leave.url, lines: [text.staff, text.title] },
+  ...journeyCredits.map(([art, ...roles]) => ({
+    url: art === 'castle' ? images.k0 : STORY_ART[art].url,
+    focus: art === 'campfire' ? 'center 95%' : art === 'observatoryRoof' ? 'center 20%' : undefined,
+    roles,
+  })),
+  { url: images.k10, lines: text.support },
+  { url: images.k12, lines: text.fonts },
+  { url: images.seal, lines: text.letter },
+  { url: images.home, lines: ['', ...text.thanks] },
+]
 
-export function CastleCredits({ mode, paused, onFinish }: Props) {
+const intro = 2400
+const beat = 6400
+type Props = { mode: DisplayMode; paused: boolean; reduced: boolean; onFinish: () => void }
+
+export function CastleCredits({ mode, paused, reduced, onFinish }: Props) {
   const [index, setIndex] = useState(-1)
-  const left = useRef(2500)
-  const card = memories[index]
+  const left = useRef(intro)
   const finish = useRef(onFinish)
   useEffect(() => {
     finish.current = onFinish
@@ -42,7 +39,7 @@ export function CastleCredits({ mode, paused, onFinish }: Props) {
       () => {
         done = true
         left.current = beat
-        if (index === memories.length - 1) finish.current()
+        if (index === staff.length - 1) finish.current()
         else setIndex(index + 1)
       },
       (ms) => {
@@ -51,41 +48,71 @@ export function CastleCredits({ mode, paused, onFinish }: Props) {
     )
   }, [index, paused])
   useEffect(() => {
-    const url = memories[index + 1]?.[0]
+    const url = staff[index + 1]?.url
     if (url) new Image().src = url
   }, [index])
+  const card = staff[index]
   return (
-    <section className="cq-reel" aria-label="旅の思い出">
+    <section
+      className="cq-reel"
+      aria-label={text.label}
+      style={
+        {
+          '--beat-time': `${beat}ms`,
+          '--total-time': `${staff.length * beat}ms`,
+          '--roll-end': `${(0.5 - staff.length) * 100}%`,
+        } as CSSProperties
+      }
+    >
       {card && (
-        <div className="cq-roll" data-final={index === memories.length - 1}>
-          <figure
-            key={index}
-            data-wide={card[0] === images.k11 || card[0] === images.blank}
-            style={{ animationDuration: beat + 'ms' }}
-          >
-            {card[0] && (
+        <div className="cq-roll" data-final={index === staff.length - 1}>
+          <figure key={index}>
+            {card.url && (
               <img
-                src={card[0]}
+                src={card.url}
+                style={{ objectPosition: 'focus' in card ? card.focus : undefined }}
                 alt=""
                 onError={(e) => {
                   e.currentTarget.hidden = true
                 }}
               />
             )}
-            <figcaption>
-              <small>
-                <Ruby mode={mode} text={card[1]} />
-              </small>
-              <span>
-                <Ruby mode={mode} text={card[2]} />
-              </span>
-            </figcaption>
           </figure>
+          <div className="cq-staff-window">
+            <div className="cq-staff-list">
+              {staff.map((group, i) => (
+                <div className="cq-staff-group" key={group.url} hidden={reduced && i !== index}>
+                  {'roles' in group
+                    ? group.roles.map((role) => (
+                        <div key={role} className="cq-staff-row">
+                          <span>
+                            <Ruby mode={mode} text={role} />
+                          </span>
+                          <span>{text.name}</span>
+                        </div>
+                      ))
+                    : group.lines.map((line, j) =>
+                        j === 0 ? (
+                          line && (
+                            <small key={line}>
+                              <Ruby mode={mode} text={line} />
+                            </small>
+                          )
+                        ) : (
+                          <div key={line}>
+                            <Ruby mode={mode} text={line} />
+                          </div>
+                        ),
+                      )}
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       )}
       {card && (
         <button type="button" onClick={onFinish}>
-          とばす
+          {text.skip}
         </button>
       )}
     </section>

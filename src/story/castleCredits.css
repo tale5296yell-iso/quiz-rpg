@@ -5,12 +5,11 @@
   z-index: 3;
 }
 .cq-roll {
-  display: grid;
-  background: radial-gradient(ellipse at 50% 42%, #222942, #080d19 75%);
+  background: radial-gradient(ellipse at 50% 35%, #1b2740, #080d19 73%);
   animation: cq-enter 1.15s both;
 }
 .cq-roll[data-final="true"] {
-  animation: cq-roll-away 1.1s 4.4s both;
+  animation: cq-roll-away 1.15s calc(var(--beat-time) - 1.15s) both;
 }
 @keyframes cq-roll-away {
   to {
@@ -19,44 +18,78 @@
 }
 .cq-roll figure {
   margin: 0;
-  display: grid;
   position: absolute;
-  inset: max(8cqh, 64px) 0 max(8cqh, 54px);
-  grid-template-rows: minmax(0, 1fr) auto;
-  place-items: center;
-  animation: cq-recall ease-in-out both;
+  inset: 0 0 42%;
+  animation: cq-recall var(--beat-time) ease-in-out both;
+  mask-image: linear-gradient(transparent, #000 15% 75%, transparent);
 }
 .cq-roll img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  mask-image: linear-gradient(transparent, #000 9% 89%, transparent);
+  object-fit: cover;
+  object-position: center 60%;
 }
-.cq-roll figcaption {
-  grid-row: 2;
-  display: grid;
-  place-items: center;
-  text-align: center;
+.cq-staff-window {
+  position: absolute;
+  inset: 54% 0 max(7%, 54px);
+  overflow: hidden;
+  mask-image: linear-gradient(transparent, #000 21% 79%, transparent);
   font-family: "Yu Mincho", serif;
-  letter-spacing: 0.08em;
+  text-align: center;
   text-shadow: 0 1px 9px #000;
-  line-height: 1.8;
-  padding-top: min(2cqh, 16px);
 }
-.cq-roll small {
+.cq-staff-list {
+  height: 100%;
+  animation: cq-roll-names var(--total-time) linear both;
+}
+.cq-staff-group:not([hidden]) {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(17px, min(5cqw, 3.5cqh), 27px);
+  letter-spacing: 0.06em;
+  line-height: 1.75;
+}
+.cq-staff-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: baseline;
+  width: 100%;
+  height: 29%;
+  align-content: center;
+  gap: 1.5em;
+  font-size: clamp(15px, 4.65cqw, 25px);
+  white-space: nowrap;
+  text-align: left;
+}
+.cq-staff-row span:first-child {
+  font-size: 0.86em;
+  letter-spacing: 0.04em;
+  text-align: right;
   color: #f0ce8f;
-  font-size: clamp(13px, 3.8cqw, 19px);
 }
-.cq-roll small::after {
+.cq-staff-group small {
+  color: #f0ce8f;
+  letter-spacing: 0.19em;
+  font: inherit;
+  font-size: 0.76em;
+}
+.cq-staff-group small::after {
   content: "";
   display: block;
-  width: 7em;
+  width: 8em;
   height: 1px;
   background: linear-gradient(90deg, transparent, #eec884, transparent);
-  margin: 0.55em auto;
+  margin: 0.65em auto;
 }
-.cq-roll span {
-  font-size: clamp(17px, 5cqw, 26px);
+.cq-staff-group:first-child div {
+  font-size: 1.3em;
+  letter-spacing: 0.19em;
+}
+.cq-staff-group:last-child {
+  font-size: clamp(15px, min(4.7cqw, 3.3cqh), 24px);
 }
 .cq-reel button {
   min-height: 56px;
@@ -73,22 +106,17 @@
   100% {
     opacity: 0;
   }
-  21%,
-  78% {
+  18%,
+  82% {
     opacity: 1;
   }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .cq-roll figcaption {
-    animation: cq-scroll 5.5s linear both;
-  }
-}
-@keyframes cq-scroll {
+@keyframes cq-roll-names {
   from {
-    transform: translateY(14px);
+    transform: translateY(50%);
   }
   to {
-    transform: translateY(-14px);
+    transform: translateY(var(--roll-end));
   }
 }
 .cq:is([data-paused], [data-reading="true"]) .cq-reel * {
@@ -96,27 +124,19 @@
 }
 @media (orientation: landscape) {
   .cq-roll figure {
-    inset: 12% 6%;
-    grid-template-columns: 52% 48%;
-    grid-template-rows: 100%;
+    inset: 0 50% 0 0;
+    mask-image: linear-gradient(90deg, #000 75%, transparent);
   }
-  .cq-roll figcaption {
-    grid-row: 1;
-    grid-column: 2;
-    padding: 0;
+  .cq-staff-window {
+    inset: 16% 0 16% 48%;
   }
-  .cq-roll span {
-    font-size: clamp(15px, 3cqw, 24px);
+  .cq-staff-group:not([hidden]) {
+    font-size: clamp(15px, 2.6cqw, 25px);
   }
-  .cq-roll small {
-    font-size: clamp(12px, 2.3cqw, 18px);
+  .cq-staff-row {
+    font-size: clamp(14px, 2.4cqw, 24px);
   }
-}
-
-@media (orientation: portrait) {
-  .cq-roll figure[data-wide="true"] {
-    align-content: center;
-    grid-template-rows: minmax(0, min(65cqw, 50cqh)) auto;
-    row-gap: min(5cqh, 36px);
+  .cq-staff-group:last-child {
+    font-size: clamp(14px, 2.3cqw, 22px);
   }
 }

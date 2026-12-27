@@ -26,6 +26,12 @@ type Props = { mode: DisplayMode; paused: boolean; reduced: boolean; onFinish: (
 
 export function CastleCredits({ mode, paused, reduced, onFinish }: Props) {
   const [index, setIndex] = useState(-1)
+  // 途中で動きを減らしたら、今回の上映は最後まで場面ごとに表示。
+  // CSS のスクロールを再開すると、文字だけ最初に戻ってしまう。
+  const [still, setStill] = useState(reduced)
+  useEffect(() => {
+    if (reduced) setStill(true)
+  }, [reduced])
   const left = useRef(intro)
   const finish = useRef(onFinish)
   useEffect(() => {
@@ -79,9 +85,9 @@ export function CastleCredits({ mode, paused, reduced, onFinish }: Props) {
             )}
           </figure>
           <div className="cq-staff-window">
-            <div className="cq-staff-list">
+            <div className="cq-staff-list" data-still={still}>
               {staff.map((group, i) => (
-                <div className="cq-staff-group" key={group.url} hidden={reduced && i !== index}>
+                <div className="cq-staff-group" key={group.url} hidden={still && i !== index}>
                   {'roles' in group
                     ? group.roles.map((role) => (
                         <div key={role} className="cq-staff-row">

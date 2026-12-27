@@ -42,6 +42,9 @@
   height: 100%;
   animation: cq-roll-names var(--total-time) linear both;
 }
+.cq-staff-list[data-still="true"] {
+  animation: none;
+}
 .cq-staff-group:not([hidden]) {
   height: 100%;
   display: flex;

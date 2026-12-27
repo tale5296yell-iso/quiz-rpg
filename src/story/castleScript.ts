@@ -73,7 +73,7 @@ const questionsAt = [124, 130, 135]
 // 読み手を待たせるのは、視線が移るときと言葉が返ってこないときだけ。
 // ミリ秒。無言の絵・選択肢には付けない。再戦の一言も待たせない。
 const beats: Readonly<Partial<Record<number, number>>> = {
-  // 見上げる。父を呼んだ声が消え、ようやく手が伸びる。
+  // 見上げる。いそが過去形を繰り返し、ひと呼吸おいて手が伸びる。
   79: 2050,
   80: 850,
   83: 370,
@@ -194,7 +194,7 @@ for (const original of data.lines) {
       who: original.introWho ?? '-',
       art: original.introArt ?? row.art,
       text: intro,
-      delay: id === 88 ? 1420 : id === 87 || id === 219 ? 560 : undefined,
+      delay: id === 88 ? 1420 : id === 219 ? 560 : undefined,
       sound: id === 88 ? 'cloth' : undefined,
     })
   const q = questionsAt.indexOf(id)

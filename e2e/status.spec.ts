@@ -34,6 +34,7 @@ test('ステータスで全スキルの条件と仲間を見て、地図に戻�
   await skills.last().click()
   await expect(page.getByRole('dialog')).toContainText('1ステージ')
   await page.locator('.qmodal .cbtn').click()
+  await expect(skills.last()).toBeFocused()
   await page.setViewportSize({ width: 320, height: 568 })
   await settle(page)
   await page.locator('.st-switch button').last().click()

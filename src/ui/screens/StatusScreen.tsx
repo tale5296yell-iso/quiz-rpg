@@ -2,9 +2,10 @@
 // いそ の スキル（覚えたもの・まだのもの）、仲間ごとの欄（顔・得意・名前・Lv・HP・スキル・次の Lv まで）。
 // 判断は statusView（純粋関数）。地図の上の帯のプレイヤーの札から開き、［戻る］で地図へ。
 
-import { useRef, useState } from 'react'
+import { useId, useLayoutEffect, useRef, useState } from 'react'
 import { toPlainText } from '../../data/furigana.ts'
 import { ART_URLS } from '../../data/load.ts'
+import type { DisplayMode, SpellId } from '../../game/types.ts'
 import { BATTLE } from '../../text/battle.ts'
 import { say } from '../../text/entry.ts'
 import { SPELL_TEXT } from '../../text/names.ts'
@@ -12,11 +13,11 @@ import { COMMON, OUTCOME, STATUS } from '../../text/screens.ts'
 import { Bar } from '../components/Bar.tsx'
 import { CmdButton } from '../components/CmdButton.tsx'
 import { Emblem, GenreIcon, Icon } from '../components/Icon.tsx'
-import { Modal } from '../components/Modal.tsx'
 import { MonsterFace } from '../components/MonsterFace.tsx'
 import { Ruby } from '../components/Ruby.tsx'
 import { SPELL_ICON, spellCooldownText } from '../components/SpellCard.tsx'
 import { Window } from '../components/Window.tsx'
+import { useDialogBack } from '../effects/useDeviceBack.ts'
 import { menuBackdropUrl } from '../view/mapView.ts'
 import { statusView } from '../view/statusView.ts'
 import { MenuScreen } from './MenuScreen.tsx'
@@ -199,29 +200,72 @@ export function StatusScreen({ save, ctx, dispatch, guard }: PlayProps) {
         )}
       </MenuScreen>
       {spell !== null ? (
-        <Modal
-          tone="window"
-          title={<Ruby text={say(SPELL_TEXT[spell.id].name)} mode={mode} />}
-          onClose={() => setSpell(null)}
-          closeLabel={<Ruby text={say(COMMON.close)} mode={mode} />}
-          closeAria={toPlainText(say(COMMON.close))}
-        >
-          <div className="st-detail ruby-lines">
-            <span className="st-gem">
-              <Icon name={SPELL_ICON[spell.id]} />
-            </span>
-            <b>
-              <Ruby text={spellCooldownText(spell.id, spell.cooldown)} mode={mode} />
-            </b>
-            <p>
-              <Ruby text={say(SPELL_TEXT[spell.id].learned)} mode={mode} />
-            </p>
-            <p>
-              <Ruby text={say(SPELL_TEXT[spell.id].when)} mode={mode} />
-            </p>
-          </div>
-        </Modal>
+        <SpellDetail spell={spell} mode={mode} close={() => setSpell(null)} />
       ) : null}
     </>
+  )
+}
+
+function SpellDetail({
+  spell,
+  mode,
+  close,
+}: {
+  spell: { id: SpellId; cooldown: number }
+  mode: DisplayMode
+  close: () => void
+}) {
+  const title = useId()
+  const dialog = useRef<HTMLDialogElement>(null)
+  useDialogBack(close)
+  useLayoutEffect(() => {
+    const node = dialog.current
+    node?.showModal()
+    return () => node?.close()
+  }, [])
+  return (
+    <dialog
+      ref={dialog}
+      className="qmodal"
+      aria-labelledby={title}
+      onCancel={(event) => {
+        event.preventDefault()
+        close()
+      }}
+    >
+      <Window className="qmodal-win">
+        <div className="qmodal-headbar">
+          <h2 id={title} className="qmodal-title">
+            <Ruby text={say(SPELL_TEXT[spell.id].name)} mode={mode} />
+          </h2>
+          <button
+            type="button"
+            className="qmodal-x"
+            aria-label={toPlainText(say(COMMON.close))}
+            onClick={close}
+          >
+            ✕
+          </button>
+        </div>
+        <div className="st-detail ruby-lines">
+          <span className="st-gem">
+            <Icon name={SPELL_ICON[spell.id]} />
+          </span>
+          <b>
+            <Ruby text={spellCooldownText(spell.id, spell.cooldown)} mode={mode} />
+          </b>
+          <p>
+            <Ruby text={say(SPELL_TEXT[spell.id].learned)} mode={mode} />
+          </p>
+          <p>
+            <Ruby text={say(SPELL_TEXT[spell.id].when)} mode={mode} />
+          </p>
+        </div>
+
+        <CmdButton variant="primary" wide onClick={close}>
+          <Ruby text={say(COMMON.close)} mode={mode} />
+        </CmdButton>
+      </Window>
+    </dialog>
   )
 }

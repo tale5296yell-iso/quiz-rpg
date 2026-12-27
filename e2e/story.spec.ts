@@ -614,3 +614,42 @@ test('アマツバサは戦闘中に光輪から足元まで札や仲間の帯�
     ],
   )
 })
+
+test('魔王の城の石橋は画面幅まで広がり、ラッパガエルが話すときに手前に来る', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.setViewportSize({ width: 394, height: 763 })
+  await page.goto('/?story')
+  await page
+    .getByRole('button', { name: /魔王の城/ })
+    .first()
+    .click()
+  await page
+    .getByRole('button', { name: /ステージ 2/ })
+    .first()
+    .click()
+  const bridge = page.locator('.cq-frame[data-art="b2"] .cq-picture img')
+  const frog = page.locator('.cq-guide [data-sprite="rappagaeru"] .monster-art-pic img').first()
+  await expect(bridge).toHaveCSS('object-fit', 'cover')
+  await expect(frog).toBeVisible()
+  const far = await frog.boundingBox()
+  await settle(page)
+  await page.locator('.cq-next').click()
+  await expect(page.locator('.cq-copy strong')).toHaveText('ラッパガエル')
+  for (const [width, height] of [
+    [394, 763],
+    [320, 568],
+    [768, 1024],
+    [844, 390],
+  ]) {
+    await page.setViewportSize({ width, height })
+    const picture = await bridge.boundingBox()
+    const actor = await frog.boundingBox()
+    const text = await page.locator('.cq-copy').boundingBox()
+    if (!picture || !actor || !text || !far) throw new Error('橋、話し相手、会話窓が揃っていない')
+    if (width < 500) expect(picture.width).toBeCloseTo(width, 0)
+    expect(actor.width).toBeGreaterThan(far.width)
+    expect(actor.x).toBeGreaterThanOrEqual(picture.x)
+    expect(actor.x + actor.width).toBeLessThanOrEqual(picture.x + picture.width)
+    expect(actor.y + actor.height).toBeLessThan(text.y)
+  }
+})

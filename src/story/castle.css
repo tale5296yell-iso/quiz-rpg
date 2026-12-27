@@ -49,6 +49,14 @@
   max-height: 62cqh;
   object-fit: contain;
 }
+/* 横に広いときは中央の風景の外側だけに同じ絵の色を敷く。橋の床と遠景を同時に残す。 */
+.cq-frame[data-landscape="true"] .cq-picture {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: min(100%, 85cqh);
+  margin: auto;
+}
 .cq-frame[data-art="black"] {
   background: #05070c;
 }
@@ -253,19 +261,76 @@
     visibility: visible;
   }
 }
-/* 森の出口から望む塔。星を操作ボタンより下に残し、手前の道を少しだけ切る。 */
-@container (aspect-ratio <= 3 / 4) {
-  .cq-frame[data-art="b1"] .cq-picture {
-    position: absolute;
-    inset: 0;
-    display: block;
-  }
-  .cq-frame[data-art="b1"] .cq-picture img {
-    width: 100%;
-    height: 100%;
-    max-height: none;
-    object-fit: cover;
-    object-position: 50% 23%;
+/* 縦の風景は会話欄の上いっぱいに。塔や壁の地図、手元の絵が残るように主題ごとに合わせる。 */
+.cq-frame[data-art="b1"] {
+  --focus: 23%;
+}
+.cq-frame[data-art="b2"] {
+  --focus: 4%;
+}
+.cq-frame[data-art="b4"] {
+  --focus: 14%;
+}
+.cq-frame[data-art="b6"] {
+  --focus: 12%;
+}
+.cq-frame[data-art="b7"] {
+  --focus: 22%;
+}
+.cq-frame[data-art="island"] {
+  --focus: 28%;
+}
+.cq-frame[data-art="drawing"] {
+  --focus: 31%;
+}
+.cq-frame[data-landscape="true"] {
+  container-type: size;
+}
+.cq-frame[data-landscape="true"],
+.cq-frame[data-art="box"] {
+  overflow: hidden;
+}
+.cq-bleed {
+  position: absolute;
+  inset: -8%;
+  width: 116%;
+  height: 116%;
+  max-width: none;
+  object-fit: cover;
+  opacity: 0.44;
+  filter: blur(16px);
+}
+.cq-guide {
+  position: absolute;
+  left: calc(50% + min(4cqw, 3.4cqh));
+  bottom: 4%;
+  width: min(61cqw, 56cqh);
+  height: 64%;
+  translate: -50%;
+  transform-origin: 50% 100%;
+  transition:
+    transform 0.65s ease-out,
+    bottom 0.65s ease-out;
+  pointer-events: none;
+}
+.cq-guide[data-far="true"] {
+  bottom: 18%;
+  transform: scale(0.33);
+}
+.cq-guide .cq-guide-art {
+  width: 100%;
+  height: 100%;
+}
+.cq-frame[data-landscape="true"] .cq-picture img {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+  object-position: 50% var(--focus, 50%);
+}
+@container (aspect-ratio <= 85 / 100) {
+  .cq-frame[data-landscape="true"] .cq-bleed {
+    display: none;
   }
 }
 @container (max-height: 680px) {
@@ -301,6 +366,9 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .cq-guide {
+    transition: none;
+  }
   .cq * {
     animation: none !important;
   }

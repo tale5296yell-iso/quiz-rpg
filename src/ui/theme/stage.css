@@ -123,7 +123,7 @@
   flex-direction: column;
   gap: 10px;
   height: var(--app-h, 100dvh);
-  max-width: 480px;
+  max-width: var(--q-screen-max);
   margin: 0 auto;
   padding: max(10px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom));
   /* 上の帯の窓の絵（cqw）を、エリアの窓と同じ縮尺にする */

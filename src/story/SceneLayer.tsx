@@ -97,7 +97,7 @@ function Picture({
       {art === 'dawn' ? <Daybreak level={dawnLevel(steps, index)} /> : null}
       {bg === null ? null : (
         <>
-          {/* 横長の画面では、縦長の物語の絵を丸ごと見せ、左右は同じ絵を暗く敷いて埋める */}
+          {/* 絵を切らずに残したいときは、上下や左右を同じ絵のぼかしでつなぐ */}
           {picture !== null ? (
             <img className="st-page-back" src={bg} alt="" draggable={false} decoding="sync" />
           ) : null}

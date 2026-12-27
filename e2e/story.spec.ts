@@ -713,3 +713,38 @@ test('海の底の神殿でエイモンの一回転が終わっても登場し�
   await expect(actor).toHaveCSS('animation-name', 'none')
   await expect(page.locator('.st-entrance')).toHaveCSS('opacity', '1')
 })
+
+test('魔王との初対面ではいその声のあとに手が開き、間を詰めても文は飛ばない', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto('/?story&castle=87')
+  await page.addStyleTag({
+    content: '.cq[data-hold="true"] .cq-copy { animation-play-state: paused !important }',
+  })
+  const next = page.locator('.cq-next')
+  const text = page.locator('.cq-copy .st-text')
+  const frame = page.locator('.cq-frame')
+  await frame.waitFor({ timeout: 60000 })
+  await expect(frame).toHaveAttribute('data-art', 'k0')
+  await expect(text).toBeHidden()
+  const tap = async () => {
+    await page.waitForTimeout(400)
+    await next.click()
+  }
+  await tap()
+  await expect(text).toBeVisible()
+  await expect(text).toContainText('着')
+  await tap()
+  await expect(frame).toHaveAttribute('data-art', 'k0')
+  await tap()
+  await expect(text).toContainText('腕')
+  await tap()
+  await expect(frame).toHaveAttribute('data-art', 'k1')
+  await expect(text).toBeHidden()
+  await tap()
+  await expect(text).toContainText('ひらいた')
+  await expect(text).toBeVisible()
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await tap()
+  await expect(text).toBeVisible()
+  await expect(text).toContainText('今')
+})

@@ -433,3 +433,248 @@
     animation: none !important;
   }
 }
+
+/* 会話用の横絵。顔だけの構図は縦いっぱい、二人や手元を読む構図は左右の端を残す。
+   会話欄の下まで絵の色をつなぎ、無言の間にも同じ構図を保つ。 */
+.cq-reserve {
+  visibility: hidden;
+  animation: none;
+}
+.cq-frame[data-film="true"] {
+  isolation: isolate;
+  animation: none;
+}
+.cq-frame[data-film="true"] .cq-bleed {
+  height: 125cqh;
+  top: -12cqh;
+  opacity: 0.61;
+}
+.cq-frame[data-film="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 -100cqh;
+  background: linear-gradient(
+    transparent calc(100% - 106cqh),
+    #080e1400 calc(100% - 100cqh),
+    #080e14ed calc(100% - 84cqh)
+  );
+  pointer-events: none;
+}
+.cq-frame[data-film="true"] .cq-picture {
+  position: absolute;
+  inset: 0;
+  width: min(100%, 118cqh);
+  height: min(100%, var(--limit, 160cqw));
+  margin: auto;
+  overflow: hidden;
+  mask-image: linear-gradient(transparent, black var(--edge, 0%), black 95%, transparent);
+}
+.cq .cq-frame[data-film="true"] .cq-picture img {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+  object-position: var(--x, 50%) 35%;
+}
+.cq-previous {
+  position: absolute;
+  inset: 0;
+  --limit: 160cqw;
+  --edge: 0%;
+  --x: 50%;
+  animation: cq-dissolve 0.88s ease-in-out both;
+}
+@keyframes cq-dissolve {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+/* 掌と目、仲間三人、こまと角、地図の両端は一緒に読める大きさまで。 */
+.cq [data-art="k0"] {
+  --x: 56%;
+}
+.cq [data-art="k1"] {
+  --x: 19%;
+  --limit: 145cqw;
+}
+.cq [data-art="k2"] {
+  --x: 55%;
+}
+.cq [data-art="k4"] {
+  --x: 87%;
+  --limit: 113cqw;
+  --edge: 5%;
+}
+.cq [data-art="k5"] {
+  --x: 55%;
+}
+.cq [data-art="k6"] {
+  --limit: 126cqw;
+  --edge: 4%;
+}
+.cq [data-art="k7"] {
+  --x: 65%;
+  --limit: 103cqw;
+  --edge: 6%;
+}
+.cq [data-art="k8"] {
+  --x: 61%;
+  --limit: 104cqw;
+  --edge: 5%;
+}
+.cq [data-art="k9"] {
+  --x: 32%;
+  --limit: 94cqw;
+  --edge: 6%;
+}
+.cq [data-art="k10"] {
+  --limit: 80cqw;
+  --edge: 6%;
+}
+.cq [data-art="k11"] {
+  --x: 48%;
+  --limit: 75cqw;
+  --edge: 6%;
+}
+.cq [data-art="k12"] {
+  --x: 38%;
+  --limit: 80cqw;
+  --edge: 6%;
+}
+.cq :is([data-art="k14"], [data-art="k15"]) {
+  --x: 43%;
+  --limit: 104cqw;
+  --edge: 6%;
+}
+.cq [data-art="companions"] {
+  --limit: 72cqw;
+  --edge: 5%;
+}
+.cq [data-art="garden"] {
+  --x: 65%;
+}
+.cq :is([data-art="seal"], [data-art="blank"]) {
+  --limit: 109cqw;
+  --edge: 6%;
+}
+.cq [data-art="map"] {
+  --limit: 66.66cqw;
+  --edge: 4%;
+}
+.cq :is([data-art="hat"], [data-art="empty"]) {
+  --x: 22%;
+}
+.cq [data-art="home"] {
+  --x: 68%;
+}
+.cq [data-art="homeHug"] {
+  --x: 46%;
+  --limit: 120cqw;
+  --edge: 5%;
+}
+.cq :is([data-art="tea"], [data-art="two"]) {
+  --x: 32%;
+  --limit: 85cqw;
+  --edge: 5%;
+}
+.cq [data-art="pouch"] {
+  --x: 33%;
+  --limit: 104cqw;
+  --edge: 5%;
+}
+.cq [data-art="stars"] {
+  --x: 66%;
+}
+.cq [data-art="top"] {
+  --limit: 115cqw;
+  --edge: 5%;
+}
+.cq-frame[data-film="true"] [data-art="k1"] .cq-picture,
+.cq-frame[data-film="true"][data-art="k1"] > .cq-picture {
+  max-width: 92cqh;
+}
+.cq[data-kind="pause"][data-line="367"] .cq-bleed {
+  display: none;
+}
+.cq[data-kind="end"] .cq-bleed {
+  opacity: 0.21;
+}
+@container (aspect-ratio > 1 / 1) {
+  .cq-frame[data-film="true"] .cq-picture {
+    width: min(100%, 76cqh);
+  }
+  .cq .cq-frame[data-film="true"] .cq-picture img {
+    object-fit: contain;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cq[data-hold="true"] .cq-copy {
+    animation: cq-enter 0.36s var(--beat) both;
+  }
+  .cq[data-hold="false"] .cq-copy[data-beat="true"] {
+    animation: none;
+  }
+  .cq[data-line="79"][data-kind="pause"] .cq-next span {
+    animation-delay: 1.95s;
+  }
+  .cq-frame[data-art="k0"] > .cq-picture img {
+    transform-origin: 52% 34%;
+    animation: cq-look-up 2.45s cubic-bezier(0.33, 0, 0.22, 1) both;
+  }
+  .cq-frame[data-art="k1"] > .cq-picture {
+    transition: scale 1.38s ease-in-out;
+    transform-origin: 16% 52%;
+  }
+  .cq[data-close="true"] .cq-frame[data-art="k1"] > .cq-picture {
+    scale: 1.11;
+  }
+  .cq-frame[data-art="k1"] > .cq-picture img {
+    transform-origin: 66% 35%;
+    animation: cq-offer 1.94s ease-in-out both;
+  }
+  .cq-frame[data-art="k6"] > .cq-picture img {
+    transform-origin: 50% 25%;
+    animation: cq-kneel 1.65s ease-in-out both;
+  }
+  .cq[data-line="79"] .cq-frame[data-art="k0"] {
+    animation: cq-enter 0.72s ease-out;
+  }
+  .cq[data-line="183"] .cq-previous {
+    animation-delay: 0.68s;
+  }
+  .cq[data-line="279"] .cq-frame {
+    animation-duration: 1.05s;
+  }
+}
+@keyframes cq-look-up {
+  0% {
+    transform: translateY(-22%) scale(1.43);
+    filter: brightness(0.32);
+  }
+  86% {
+    filter: brightness(1);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes cq-offer {
+  from {
+    transform: scale(1.14);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes cq-kneel {
+  from {
+    transform: translateY(-12%) scale(1.23);
+  }
+  to {
+    transform: none;
+  }
+}

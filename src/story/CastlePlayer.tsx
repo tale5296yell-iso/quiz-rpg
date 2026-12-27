@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { type CSSProperties, useEffect, useRef, useState } from 'react'
 import { toPlainText } from '../data/furigana.ts'
 import { MonsterArt } from '../ui/components/MonsterArt.tsx'
 import { Ruby } from '../ui/components/Ruby.tsx'
@@ -50,7 +50,7 @@ export function hasStory(s: StoryScene) {
 export function StoryPlayer(props: StorySceneProps) {
   return isCastle(props.scene) ? <CastlePlayer {...props} /> : <Scene {...props} />
 }
-function useFoley(name: string | undefined, enabled: boolean) {
+function useFoley(name: string | undefined, enabled: boolean, wait = 0) {
   useEffect(() => {
     if (!name || !enabled) return
     const url = sounds[name]
@@ -58,24 +58,28 @@ function useFoley(name: string | undefined, enabled: boolean) {
     const clip = new Audio(url)
     clip.loop = name === 'leaves'
     clip.volume =
-      name === 'leaves'
-        ? 0.48
-        : name === 'horn' || name === 'reply'
-          ? 0.29
-          : name === 'spin' || name === 'cup'
-            ? 0.75
-            : 0.5
+      name === 'distant' || name === 'farewell'
+        ? 0.15
+        : name === 'leaves'
+          ? 0.48
+          : name === 'horn' || name === 'reply'
+            ? 0.29
+            : name === 'spin' || name === 'cup'
+              ? 0.75
+              : 0.5
     const play = () => {
       if (document.hidden) clip.pause()
       else if (!clip.ended) void clip.play().catch(() => undefined)
     }
     document.addEventListener('visibilitychange', play)
-    play()
+    const timer = wait ? window.setTimeout(play, wait) : undefined
+    if (!wait) play()
     return () => {
+      window.clearTimeout(timer)
       document.removeEventListener('visibilitychange', play)
       clip.pause()
     }
-  }, [name, enabled])
+  }, [name, enabled, wait])
 }
 function CastlePlayer({
   scene,
@@ -105,6 +109,10 @@ function CastlePlayer({
   const [hint, setHint] = useState(false)
   const page = pages[index]
   const id = page?.id ?? 0
+  const [forward, setForward] = useState(false)
+  const [shown, setShown] = useState(false)
+  const delay = !reduced && pages.length > 1 ? page?.delay : undefined
+  const holding = !!delay && !shown
   const checkpoint = useRef(0)
   const [quiet, setQuiet] = useState(false)
   const isEnding = scene.kind === 'won' || scene.kind === 'ending'
@@ -112,11 +120,13 @@ function CastlePlayer({
   const input = useInputGuard(
     `${index}:${log.open}`,
     log.open,
-    page?.kind === 'pause' && id === 340
-      ? 1450
-      : page?.kind === 'pause' || id === 158 || id === 160 || (id >= 337 && id <= 343)
-        ? 650
-        : 270,
+    !reduced && id === 275
+      ? 1420
+      : page?.kind === 'pause' && id === 340
+        ? 1450
+        : page?.kind === 'pause' || id === 158 || id === 160 || (id >= 337 && id <= 343)
+          ? 650
+          : 270,
   )
   const press = (fn: () => void) => input(guard(fn, { silent: true }), { silent: true })
   const q = page?.question === undefined ? undefined : questions[page.question]
@@ -125,7 +135,7 @@ function CastlePlayer({
   const speaker = !voice ? 'narration' : voice === 'いそ' ? 'iso' : voice
   const clip = page?.sound
   const sfx = (sound ?? true) && !quiet
-  useFoley(clip, sfx)
+  useFoley(clip, sfx, id === 276 && !reduced ? 830 : 0)
   useFoley(page?.art !== 'black' && id >= 146 && id <= 204 ? 'leaves' : undefined, sfx)
   useEffect(() => {
     if (!isEnding || !page || checkpoint.current === id || !onArt) return
@@ -157,6 +167,12 @@ function CastlePlayer({
       setArriving(false)
       return
     }
+    if (holding) {
+      setShown(true)
+      return
+    }
+    setForward(true)
+    setShown(false)
     log.remember(page?.kind === 'letter' ? readLetter(castleLetter) : currentLine())
     if (page?.kind === 'letter') onLetterRead?.()
     setHint(false)
@@ -166,6 +182,19 @@ function CastlePlayer({
   if (!page) return null
   const url = picture(page.art)
   const landscape = landscapes.has(page.art)
+  const film = !!url && !landscape && page.art !== 'box' && !last
+  // 再開時や一覧で戻ったときは、直前の場面を再生しない。
+  const previous = pages[index - 1]
+  const dissolve =
+    film &&
+    forward &&
+    !reduced &&
+    previous &&
+    previous.art !== page.art &&
+    previous.kind !== 'letter' &&
+    !landscapes.has(previous.art) &&
+    previous.art !== 'box' &&
+    picture(previous.art)
   const box = page.art === 'box'
   const guide = castleActor(id)
   const actor = guide && ctx.content.monsters.find((m) => m.baseId === guide)
@@ -175,12 +204,13 @@ function CastlePlayer({
     page.kind === 'letter' ? null : (
       <div
         className="cq-frame"
+        data-film={film}
         key={page.art}
         data-night={night}
         data-art={page.art}
         data-landscape={landscape}
       >
-        {(box || landscape) && <img className="cq-bleed" src={url} alt="" draggable={false} />}
+        {url && <img className="cq-bleed" src={url} alt="" draggable={false} />}
         {url ? (
           <div className="cq-picture">
             <img src={url} alt="" draggable={false} />
@@ -189,6 +219,14 @@ function CastlePlayer({
             ) : null}
           </div>
         ) : null}
+        {dissolve && (
+          <div className="cq-previous" data-art={previous.art} aria-hidden="true">
+            <img className="cq-bleed" src={dissolve} alt="" />
+            <div className="cq-picture">
+              <img src={dissolve} alt="" />
+            </div>
+          </div>
+        )}
         {actor && (
           <div className="cq-guide" data-far={id === 9 || id === 34 || id === 304}>
             <MonsterArt
@@ -209,6 +247,9 @@ function CastlePlayer({
       aria-label="魔王の城"
       aria-modal="true"
       data-line={id}
+      data-hold={holding}
+      data-close={id >= 94 && id <= 98}
+      style={delay ? ({ '--beat': `${delay}ms` } as CSSProperties) : undefined}
       data-kind={page.kind}
       data-question={q ? 'yes' : 'no'}
     >
@@ -241,13 +282,23 @@ function CastlePlayer({
         <>
           {stage}
           {page.kind === 'address' && <div className="cq-address">いそへ</div>}
+          {page.kind === 'pause' && film && (
+            <div className="cq-copy cq-reserve" aria-hidden="true">
+              <TalkBox who="narration">
+                <p className="st-text" />
+              </TalkBox>
+            </div>
+          )}
           {page.text && (
             <div
               className="cq-copy"
+              data-beat={delay !== undefined}
               aria-live="polite"
               key={index}
               onAnimationEnd={(e) => {
-                if (e.target === e.currentTarget) setArriving(false)
+                if (e.target !== e.currentTarget) return
+                if (holding) setShown(true)
+                setArriving(false)
               }}
             >
               <TalkBox who={speaker}>
@@ -310,6 +361,8 @@ function CastlePlayer({
                 type="button"
                 disabled={index === 0}
                 onClick={() => {
+                  setForward(false)
+                  setShown(false)
                   setHint(false)
                   setIndex(Math.max(0, index - 1))
                 }}
@@ -323,7 +376,7 @@ function CastlePlayer({
           )}
         </>
       )}
-      {page.kind !== 'letter' && log.button(currentLine)}
+      {page.kind !== 'letter' && log.button(holding ? () => null : currentLine)}
       {log.dialog}
     </section>
   )

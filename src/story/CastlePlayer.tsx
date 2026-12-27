@@ -9,11 +9,13 @@ import type { StorySceneProps } from '../ui/story/types.ts'
 import type { StoryScene } from '../ui/view/storyView.ts'
 import { CastleLight } from './CastleLight.tsx'
 import { castleActor, castleLetter, castlePages, type Page, questions } from './castleScript.ts'
+import { storyText } from './glue.ts'
 import { LetterPaper } from './LetterPaper.tsx'
 import { readLetter } from './logEntries.ts'
 import { Scene } from './Scene.tsx'
 import { useStoryLog } from './StoryLog.tsx'
 import { sceneSteps } from './sceneSteps.ts'
+import { TalkBox } from './TalkBox.tsx'
 import './castle.css'
 
 export { castleTalker } from './castleScript.ts'
@@ -120,6 +122,7 @@ function CastlePlayer({
   const q = page?.question === undefined ? undefined : questions[page.question]
   const last = page?.kind === 'end'
   const voice = page?.who === '-' ? '' : page?.who
+  const speaker = !voice ? 'narration' : voice === 'いそ' ? 'iso' : voice
   const clip = page?.sound
   const sfx = (sound ?? true) && !quiet
   useFoley(clip, sfx)
@@ -247,14 +250,21 @@ function CastlePlayer({
                 if (e.target === e.currentTarget) setArriving(false)
               }}
             >
-              {voice && (
-                <strong>
-                  <Ruby text={voice} mode={mode} />
-                </strong>
-              )}
-              <div className="cq-text">
-                <Ruby text={page.text} mode={mode} />
-              </div>
+              <TalkBox who={speaker}>
+                {voice && (
+                  <strong className="st-name">
+                    <Ruby text={voice} mode={mode} />
+                  </strong>
+                )}
+                <p className="st-text ruby-lines">
+                  <Ruby text={storyText(page.text, mode)} mode={mode} />
+                </p>
+                {!q && (
+                  <i className="st-cue" aria-hidden="true">
+                    ▼
+                  </i>
+                )}
+              </TalkBox>
             </div>
           )}
           {q ? (
@@ -286,7 +296,7 @@ function CastlePlayer({
             </div>
           ) : (
             <button type="button" className="cq-next" aria-label="つぎへ" onClick={press(move)}>
-              <span>▾</span>
+              {!page.text && <span>▾</span>}
             </button>
           )}
           {!isEnding && (

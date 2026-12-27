@@ -117,6 +117,8 @@ export function battleFieldScene(
   const index = Math.max(0, Math.min(zakoCount - 1, defeatedCount - (won ? 1 : 0)))
   const scene = fieldSceneFor(area, stageIndex, index, catalog)
   if (scene.name === null || scene.backdrop === null) return null
+  // 地図の間は額の下端を残し、手前のじゅうたんに足が着くようにする。
+  if (scene.name === 'castle-field-7') return { name: scene.name, focusY: 0.3 }
   return {
     name: scene.name,
     // 月夜の飛び石は手前の岸まで見せる。足幅の広い子も水面に立たないようにする。
@@ -212,7 +214,7 @@ const scenicLines: Readonly<Record<string, readonly number[]>> = {
   'forest-field-steps': [3, 0],
   'cave-field-6': [3, 5],
   'ruins-field-1': [4, 3],
-  'ruins-field-5': [5],
+  'ruins-field-5': [4, 5],
   'ruins-field-6': [3, 0],
   'ruins-field-4': [3, 1, 2],
   'fruit-field-5': [4],

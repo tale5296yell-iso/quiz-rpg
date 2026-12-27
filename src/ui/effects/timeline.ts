@@ -303,14 +303,16 @@ export function buildTimeline(
         const walkedIndex = run?.defeatedCount ?? 0
         const areaName = run === null ? '' : (ctx.index.areaById.get(run.areaId)?.name ?? '')
         if (event.isBoss) {
-          push('walkBoss', say(FIELD.walkBoss))
-          push('lair', say(FIELD.lair), 'flash')
+          const castle = run?.areaId === 'castle'
+          push('walkBoss', say(castle ? FIELD.castleDoor : FIELD.walkBoss))
+          push('lair', say(castle ? FIELD.castleHall : FIELD.lair), 'flash')
         } else {
           const areaId = run?.areaId ?? ''
-          const lines = walkLinesOf(areaId)
           const number = run === null ? 0 : stageNumber(run)
           const training = number === null
           const stageIndex = number ?? 0
+          const field = training ? undefined : runArea?.stages[stageIndex]?.fields?.[0]
+          const lines = walkLinesOf(areaId, field)
           const stageName =
             run === null || runArea === undefined ? '' : (stageOfRun(runArea, run)?.name ?? '')
           // 最初の歩き：ステージ1は「エリアに やってきた」、2 からは「ステージの名前に たどりついた」（M16 の実機の指摘）
@@ -327,19 +329,12 @@ export function buildTimeline(
             push(
               'walk',
               say(
-                lines[
-                  walkLineIndex(
-                    walkedIndex,
-                    stageIndex,
-                    lines.length,
-                    training ? undefined : runArea?.stages[stageIndex]?.fields?.[0],
-                  )
-                ] ?? FIELD.walk0,
+                lines[walkLineIndex(walkedIndex, stageIndex, lines.length, field)] ?? FIELD.walk0,
               ),
             )
           push(
             'encounter',
-            say(training ? FIELD.encounterTraining : encounterLineOf(areaId)),
+            say(training ? FIELD.encounterTraining : encounterLineOf(areaId, field)),
             'flash',
           )
         }

@@ -1,8 +1,9 @@
 // 道中の判断（M10 の D2、M15 の D7：倒すたびに道が進む）
 
 import { describe, expect, it } from 'vitest'
+import { loadContent } from '../../data/load.ts'
 import type { Area, ArtCatalog } from '../../data/schema.ts'
-import { FIELD_AREA, walkLinesOf } from '../../text/field.ts'
+import { encounterLineOf, FIELD_AREA, FIELD_SCENE, walkLinesOf } from '../../text/field.ts'
 import {
   battleFieldScene,
   FIELD_DEPTH_MAX_STEPS,
@@ -162,4 +163,36 @@ describe('walkLineIndex', () => {
     expect(walkLineIndex(4, 3, 7)).toBe(2)
     expect(walkLineIndex(1, 0, 0)).toBe(0)
   })
+})
+
+it('全ステージの道中文が重複せず、景色ごとの文が実際の進行で使われる', async () => {
+  const { areas } = await loadContent()
+  const used = new Set<string>()
+  for (const area of areas) {
+    for (const [stageIndex, stage] of area.stages.entries()) {
+      const id = stage.fields?.[0]
+      if (!id) continue
+      const lines = walkLinesOf(area.id, id)
+      const shown = Array.from(
+        { length: stage.zakoCount - 1 },
+        (_, i) => lines[walkLineIndex(i + 1, stageIndex, lines.length, id)]?.text,
+      )
+      expect(new Set(shown).size, id).toBe(shown.length)
+      expect(shown, id).not.toContain(undefined)
+      const encounter = encounterLineOf(area.id, id)
+      if (FIELD_SCENE[id]) {
+        used.add(id)
+        for (const entry of Object.values(FIELD_SCENE[id])) {
+          expect([...shown, encounter.text], id).toContain(entry.text)
+        }
+      }
+      if (area.id === 'skytemple') expect(shown.join('')).not.toMatch(/鐘.*音/)
+      if (area.id === 'seatemple' && stageIndex > 0) expect(shown.join('')).not.toContain('空気')
+      if (id === 'castle-field-7') {
+        expect(shown.join('')).toMatch(/窓.*じゅうたん.*地図/)
+        expect(shown.join('')).not.toMatch(/雲|旗/)
+      }
+    }
+  }
+  expect([...used].sort()).toEqual(Object.keys(FIELD_SCENE).sort())
 })

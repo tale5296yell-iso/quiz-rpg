@@ -57,10 +57,10 @@ const sounds: Record<number, string> = {
 }
 const pages: Page[] = []
 for (const original of data.lines) {
-  const { id, art, scene, text } = original
+  const { id, art, scene, text, intro } = original
   // 親子の絵を見せた後、トロピケラの返事で浜辺に戻る。
   const backdrop = art === 'drawing' && id >= 313 ? 'island' : art
-  const row = { ...original, art: id >= 367 && id <= 371 ? 'tea' : backdrop }
+  const row = { id, scene, who: original.who, text, art: id >= 367 && id <= 371 ? 'tea' : backdrop }
   const sceneOnly = (art: string, sound?: string, kind: Page['kind'] = 'pause') => {
     pages.push({ ...row, art, sound, kind, text: '', who: '-' })
   }
@@ -84,6 +84,8 @@ for (const original of data.lines) {
   if (id === 359) sceneOnly('tea')
   if (id === 367) sceneOnly('tea')
   if (id === 372) sceneOnly('stars')
+  // 姿を見せてから話し始める。再開位置は共通にし、同じ立ち絵を残す。
+  if (intro) pages.push({ ...row, kind: 'line', who: '-', text: intro })
   const q = questionsAt.indexOf(id)
   const cut = splits[id]
   const at = cut ? text.indexOf(cut) : -1

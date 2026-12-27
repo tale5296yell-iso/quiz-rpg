@@ -654,9 +654,13 @@ test('魔王の城の石橋は画面幅まで広がり、ラッパガエルが�
   }
 })
 
-test('城門では風景、番人、第一声の順に現れ、途中のタップで第一声を飛ばさない', async ({ page }) => {
+test('城門では風景、番人、地の文、第一声の順に現れ、途中のタップで地の文を飛ばさない', async ({
+  page,
+}) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.goto('/?story')
+  // 重い端末でもタップを登場中に当て、自然に表示が終わるのと区別する。
+  await page.addStyleTag({ content: '.cq.st-arrive .cq-copy { animation-play-state: paused }' })
   await page
     .getByRole('button', { name: /魔王の城/ })
     .first()
@@ -676,10 +680,14 @@ test('城門では風景、番人、第一声の順に現れ、途中のタッ�
   expect(timing[2]).toBeGreaterThan(timing[1] ?? 0)
   await settle(page)
   await page.locator('.cq-next').click()
-  await expect(first.locator('.cq-copy strong')).toHaveText('ヒヒバン')
+  await expect(first.locator('.cq-copy .st-plain')).toBeVisible()
+  await expect(first.locator('.cq-copy strong')).toHaveCount(0)
   await settle(page)
   await page.locator('.cq-next').click()
-  await expect(page.locator('.cq[data-line="22"]')).toBeVisible()
+  await expect(first.locator('.cq-copy .win .st-name')).toHaveText('ヒヒバン')
+  await settle(page)
+  await page.locator('.cq-next').click()
+  await expect(page.locator('.cq[data-line="22"] .st-say-iso .st-name')).toHaveText('いそ')
 })
 
 test('海の底の神殿でエイモンの一回転が終わっても登場し直さない', async ({ page }) => {

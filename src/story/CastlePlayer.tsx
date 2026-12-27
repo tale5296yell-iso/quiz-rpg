@@ -71,9 +71,13 @@ function useFoley(name: string | undefined, enabled: boolean, wait = 0) {
       if (document.hidden) clip.pause()
       else if (!clip.ended) void clip.play().catch(() => undefined)
     }
-    document.addEventListener('visibilitychange', play)
-    const timer = wait ? window.setTimeout(play, wait) : undefined
-    if (!wait) play()
+    // 森からの返事を待つ間に画面へ戻っても、声を先に鳴らさない。
+    const begin = () => {
+      document.addEventListener('visibilitychange', play)
+      play()
+    }
+    const timer = wait ? window.setTimeout(begin, wait) : undefined
+    if (!wait) begin()
     return () => {
       window.clearTimeout(timer)
       document.removeEventListener('visibilitychange', play)

@@ -1,7 +1,9 @@
 // 物語の部品と文（M22）。物語を入れた版（本番のビルド・pnpm dev:story・build:story）でだけ、App が動的 import で読む（D1・Q7）。
 
 // 会話の文だけが使う、中くらいの太さ（いその決定 2026-12-14）。ほかの画面は 400 と 700（main.tsx）
-import '@fontsource/zen-maru-gothic/500.css'
+// 物語の中太字は日本語と欧文をまとめて保存し、分割ファイルの重複を除く。
+import '@fontsource/zen-maru-gothic/japanese-500.css'
+import '@fontsource/zen-maru-gothic/latin-500.css'
 import './story.css'
 import { fill } from '../text/entry.ts'
 import { breakSentences } from '../text/sentences.ts'

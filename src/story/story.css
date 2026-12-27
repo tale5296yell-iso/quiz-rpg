@@ -1939,3 +1939,13 @@ body:has(.ma) .map-tabs {
   border-image-width: 0 calc(var(--art-h) * 9 / 16 * 0.06 + var(--side)) var(--sand)
     calc(var(--art-h) * 9 / 16 * 0.1 + var(--side));
 }
+
+/* 日本語版の中太字に含まれない星印も、従来と同じ書体で表示する。 */
+@font-face {
+  font-family: "Zen Maru Gothic";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("@fontsource/zen-maru-gothic/files/zen-maru-gothic-108-500-normal.woff2") format("woff2");
+  unicode-range: U+2605-2606;
+}

@@ -127,7 +127,7 @@ describe('笛の結果の窓と whistleSeen', () => {
   it('吹いた save では結果を出し、見終えた key では出さない', () => {
     const blown = act(ready(COST), { type: 'blowWhistle', areaId: 'forest', seed: 1 }, ctx)
     const result = whistleResultView(blown, null, ctx)
-    expect(result).toMatchObject({ isNew: true, first: false, kind: 'zako' })
+    expect(result).toMatchObject({ areaId: 'forest', isNew: true, first: false, kind: 'zako' })
     expect(whistleResultView(blown, playKey(blown), ctx)).toBeNull()
     expect(whistleResultView(ready(COST), null, ctx)).toBeNull()
   })

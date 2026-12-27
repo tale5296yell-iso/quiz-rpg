@@ -20,6 +20,7 @@ it.each([
   const monster = MonsterSchema.parse(monsters.find((m) => m.art.image === image))
   const result: WhistleResult = {
     key: image,
+    areaId: 'forest',
     monster,
     kind,
     first: false,

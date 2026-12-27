@@ -215,7 +215,7 @@ export function Scene({
         : over
           ? 'over'
           : 'full'
-    const before = reduced ? 0 : FIRST_WAIT_MS[first]
+    const before = reduced ? 0 : scene.kind === 'road' && index === 0 ? 1450 : FIRST_WAIT_MS[first]
     return {
       index,
       under: null,
@@ -498,6 +498,9 @@ export function Scene({
           'st',
           over ? 'st-over' : 'st-full',
           index === 0 ? 'st-first' : '',
+          scene.kind === 'road' && index === 0 && !revealed && !leaving && !quick
+            ? 'st-arrive'
+            : '',
           meeting || scene.kind === 'won' || (index === 0 && step.kind === 'card')
             ? 'st-at-once'
             : '',
@@ -563,22 +566,24 @@ export function Scene({
             }
             className={`st-mon ${joined ? 'st-mon-joined' : standsFar(steps[pictureIndex]) ? 'st-mon-far' : showBoss || scene.kind === 'won' || scene.kind === 'ending' ? 'st-mon-boss' : stage === COMPANION ? 'st-mon-with' : ''} ${light === null ? '' : `st-tint-${light}`} ${FLOATING[standing.baseId] ?? ''}`}
           >
-            <div
-              className={[
-                'st-mon-act',
-                backForChallenge || step.act === undefined ? '' : `st-act-${step.act}`,
-                !backForChallenge && step.flip === true ? 'st-flip' : '',
-                !backForChallenge && step.asleep === true ? 'st-asleep' : '',
-              ].join(' ')}
-            >
-              <MonsterArt
-                art={standing.art}
-                catalog={ctx.content.art}
-                label={toPlainText(standing.name)}
-                imageRef={fadeIn ? waitForPortrait : undefined}
-                className={fadeIn ? 'st-mon-art st-appear' : 'st-mon-art'}
-                emojiClassName="text-8xl"
-              />
+            <div className="st-entrance">
+              <div
+                className={[
+                  'st-mon-act',
+                  backForChallenge || step.act === undefined ? '' : `st-act-${step.act}`,
+                  !backForChallenge && step.flip === true ? 'st-flip' : '',
+                  !backForChallenge && step.asleep === true ? 'st-asleep' : '',
+                ].join(' ')}
+              >
+                <MonsterArt
+                  art={standing.art}
+                  catalog={ctx.content.art}
+                  label={toPlainText(standing.name)}
+                  imageRef={fadeIn ? waitForPortrait : undefined}
+                  className={fadeIn ? 'st-mon-art st-appear' : 'st-mon-art'}
+                  emojiClassName="text-8xl"
+                />
+              </div>
             </div>
           </div>
         ) : null}

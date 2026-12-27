@@ -653,3 +653,55 @@ test('魔王の城の石橋は画面幅まで広がり、ラッパガエルが�
     expect(actor.y + actor.height).toBeLessThan(text.y)
   }
 })
+
+test('城門では風景、番人、第一声の順に現れ、途中のタップで第一声を飛ばさない', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto('/?story')
+  await page
+    .getByRole('button', { name: /魔王の城/ })
+    .first()
+    .click()
+  await page
+    .getByRole('button', { name: /ステージ 3/ })
+    .first()
+    .click()
+  const first = page.locator('.cq[data-line="21"]')
+  await expect(first).toBeVisible()
+  const timing = await first.evaluate((root) =>
+    ['.cq-frame', '.cq-guide-art', '.cq-copy'].map((selector) =>
+      Number.parseFloat(getComputedStyle(root.querySelector(selector) as Element).animationDelay),
+    ),
+  )
+  expect(timing[1]).toBeGreaterThan(timing[0] ?? 0)
+  expect(timing[2]).toBeGreaterThan(timing[1] ?? 0)
+  await settle(page)
+  await page.locator('.cq-next').click()
+  await expect(first.locator('.cq-copy strong')).toHaveText('ヒヒバン')
+  await settle(page)
+  await page.locator('.cq-next').click()
+  await expect(page.locator('.cq[data-line="22"]')).toBeVisible()
+})
+
+test('海の底の神殿でエイモンの一回転が終わっても登場し直さない', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto('/?story')
+  await page
+    .getByRole('button', { name: /海の底の神殿/ })
+    .first()
+    .click()
+  await page.getByRole('button', { name: /道中：ステージ 4$/ }).click()
+  const actor = page.locator('.st-mon-art')
+  await expect(actor).toHaveAttribute('data-sprite', 'eimon')
+  const advance = async () => {
+    await settle(page)
+    await page.locator('.st-tap').click()
+  }
+  for (let i = 0; i < 8 && !(await page.locator('.st-act-loop').count()); i++) await advance()
+  await expect(actor).toHaveCSS('animation-name', 'st-loop')
+  await page.waitForTimeout(1100)
+  await advance()
+  if (await page.locator('.st-act-loop').count()) await advance()
+  await expect(page.locator('.st-act-loop')).toHaveCount(0)
+  await expect(actor).toHaveCSS('animation-name', 'none')
+  await expect(page.locator('.st-entrance')).toHaveCSS('opacity', '1')
+})

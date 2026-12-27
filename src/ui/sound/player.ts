@@ -26,6 +26,7 @@ import { renderTrack } from './bgm/render.ts'
 import type { BgmChoice } from './bgm/select.ts'
 import { BGM_SAMPLE_RATE } from './bgm/synth.ts'
 import {
+  AREA_TRACKS,
   introSeconds,
   NEXT_TRACKS,
   type RecordingId,
@@ -125,6 +126,7 @@ export function setSoundEnabled(on: boolean): void {
 
 export function setBgmEnabled(on: boolean): void {
   bgmOn = on
+  if (!on) fieldResume = null
   if (on) unlockAudio()
   else sleepIfIdle()
   reconcile()
@@ -138,6 +140,7 @@ export function setPageHidden(hidden: boolean): void {
     reconcile()
     return
   }
+  fieldResume = null
   if (audio !== null) {
     stopCurrent(true)
     // 再開の途中で隠れたときも止める（state を見ずに suspend。閉じたものは除く）
@@ -213,8 +216,11 @@ type Playing = {
   readonly id: TrackId
   readonly source: AudioBufferSourceNode
   readonly gain: GainNode
+  readonly fieldStart: number | null
+  readonly offset: number
 }
 
+let fieldResume: { id: TrackId; offset: number } | null = null
 let desired: BgmChoice = null
 /** 開発用のパネルで聞く曲（undefined なら使わない。null なら無音） */
 let override: TrackId | null | undefined
@@ -340,7 +346,7 @@ function bufferOf(ctx: AudioContext, id: TrackId): AudioBuffer | null {
 
 function stopCurrent(immediate: boolean): void {
   if (current === null || audio === null) return
-  const { source, gain } = current
+  const { source, gain, id, fieldStart, offset } = current
   current = null
   if (immediate) {
     try {
@@ -352,6 +358,22 @@ function stopCurrent(immediate: boolean): void {
     return
   }
   const now = audio.currentTime
+  // 戦闘中や読み込み待ちの時間を数えないよう、道中曲が消え始める時点を覚える。
+  const next = wanted()
+  if (
+    fieldStart !== null &&
+    bgmOn &&
+    override === undefined &&
+    audio.state === 'running' &&
+    (!next || next.id === 'battle' || next.id === 'boss' || next.after === id)
+  ) {
+    const pos = offset + Math.max(0, now - fieldStart)
+    const { loopStart, loopEnd } = source
+    fieldResume = {
+      id,
+      offset: pos < loopEnd ? pos : loopStart + ((pos - loopStart) % (loopEnd - loopStart)),
+    }
+  }
   fadeOutEnd = now + BGM_FADE_OUT
   gain.gain.cancelScheduledValues(now)
   gain.gain.setValueAtTime(gain.gain.value, now)
@@ -403,8 +425,16 @@ function startTrack(choice: NonNullable<BgmChoice>): void {
   gain.gain.linearRampToValueAtTime(level, start + fadeIn)
   source.connect(gain)
   gain.connect(bgmBus)
-  source.start(start)
-  current = { id: choice.id, source, gain }
+  let offset = 0
+  // 道中の会話も同じエリアの曲。開発用の試聴は再開の対象外。
+  const field = override === undefined && Object.values(AREA_TRACKS).includes(choice.id)
+  if (field && fieldResume?.id === choice.id) {
+    offset = fieldResume.offset
+    fieldResume = null
+  }
+  if (offset > 0) source.start(start, offset)
+  else source.start(start)
+  current = { id: choice.id, source, gain, fieldStart: field ? start : null, offset }
 }
 
 /** 望む状態に合わせる（契機：曲の指定・オンオフ・書き出しの完了・AudioContext の状態の変化） */
@@ -459,6 +489,9 @@ function reconcile(): void {
 
 /** 今の場面の曲を指定する（useBgm から） */
 export function setBgm(choice: BgmChoice): void {
+  // 戦闘・無音・同じエリアのクリア曲を挟んでも続ける。地図や別エリアへ出たら忘れる。
+  const next = choice?.after ?? choice?.id
+  if (next && next !== 'battle' && next !== 'boss' && next !== fieldResume?.id) fieldResume = null
   if (choice?.id !== desired?.id) onceDone = null
   desired = choice
   reconcile()

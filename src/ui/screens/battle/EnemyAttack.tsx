@@ -1,9 +1,24 @@
 // 敵の通常攻撃、ためた一撃、ぬしの全体技、魔王の三つの技。表示だけを担当し、当たり判定や進行には関与しない。
 import { useLayoutEffect, useRef } from 'react'
-import { bossSweeps } from '../../effects/bossSweeps.ts'
 import { ENEMY_FX_MS, paintEnemyAttack, paintFoxFire } from '../../effects/enemyPaint.ts'
 import { enemyVisual, FOX_TAILS, hasSweep, specialHitMs } from '../../effects/enemyVisual.ts'
 import { paintMaouMagic } from '../../effects/maouMagic.ts'
+
+// 初期画面のコードから専用技を分離。戦闘に入った時点で読み、描画時計は取得完了を待たない。
+let sweeps: typeof import('../../effects/bossSweeps.ts').bossSweeps | undefined
+let loading: Promise<void> | undefined
+
+export function prepareSweeps(baseId: string) {
+  if (!hasSweep(baseId) || sweeps || loading) return
+  loading = import('../../effects/bossSweeps.ts')
+    .then((module) => {
+      sweeps = module.bossSweeps
+    })
+    .catch(() => {
+      // 回線が戻ったら次の技で再試行する。通常の被弾とダメージ表示は続ける。
+      loading = undefined
+    })
+}
 
 type Props = {
   baseId: string
@@ -31,6 +46,7 @@ export function EnemyAttack({ baseId, target, strong, timeScale, sweepTargets }:
     if (!c) return
     const visual = enemyVisual(baseId)
     const move = sweepTargets ? 'sweep' : strong ? 'enemyStrong' : 'enemyAttack'
+    if (sweepTargets) prepareSweeps(baseId)
     const hit = specialHitMs(baseId, move)
     const duration = hit ? hit * 2 : ENEMY_FX_MS
     canvas.dataset.ready = hit ? move : visual.style
@@ -75,7 +91,7 @@ export function EnemyAttack({ baseId, target, strong, timeScale, sweepTargets }:
               x: pic.left + pic.width * x - room.left,
               y: pic.top + pic.height * y - room.top,
             })
-            bossSweeps[baseId]({
+            sweeps?.[baseId]({
               c,
               t,
               from,

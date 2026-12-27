@@ -13,7 +13,7 @@ import { legacyStageCount } from './legacyStages.ts'
 import { companionInfo } from './party.ts'
 import { isPreviewQuestion } from './previewQuestion.ts'
 import { isSuspended } from './questionAvailability.ts'
-import { pickQuestion, recordShown, shuffleChoices } from './questionPicker.ts'
+import { pickSwapQuestion, recordShown, resolveStars, shuffleChoices } from './questionPicker.ts'
 import { learnedSpellsOf } from './spells.ts'
 import { areaTrainingIds, lastStageIndex, runZakoDone, stageNumber, stageOfRun } from './stages.ts'
 import { PARTY_SIZE_MAX, PLAYABLE_GENRE_IDS, SPELL_IDS } from './types.ts'
@@ -217,27 +217,44 @@ function repairRun(save: Save, ctx: GameContext): RepairResult {
       }
       add('questionUpdated')
     }
+    if (battle.phase === 'selectGenre') {
+      // 出題停止で最後の未出問題を失った枠も、次に選ぶと実際に出る★に合わせる。
+      const { difficulty, genreOptions: options } = battle
+      const adjusted = options.map((o) => {
+        if (o.stars === undefined) return o
+        const stars = resolveStars(
+          o.genre,
+          o.stars,
+          questions.seenIds,
+          recentQuestionIds,
+          ctx,
+          difficulty,
+        )
+        return stars === o.stars ? o : { ...o, stars }
+      })
+      if (adjusted.some((o, i) => o !== options[i])) {
+        battle = { ...battle, genreOptions: adjusted }
+        add('questionUpdated')
+      }
+    }
     if (battle.phase === 'question' && current && isSuspended(current.question)) {
       const genre = available.includes(current.question.genre)
         ? current.question.genre
         : (replacement ?? 'sansu')
-      const [picked, next] = pickQuestion(
+      const [question, next] = pickSwapQuestion(
         rngState,
-        genre,
-        current.drawnStars,
+        { ...current.question, genre },
         questions.seenIds,
         recentQuestionIds,
         ctx,
-        battle.difficulty,
       )
-      if (picked) {
-        const { question } = picked
+      if (question) {
         const [choiceOrder, rng] = shuffleChoices(next, question)
         const removed = choiceOrder
           .filter((c) => c !== question.correct)
           .slice(0, current.removed.length)
         const shown = recordShown(
-          { ...questions, seenIds: [...picked.seenIds] },
+          questions,
           recentQuestionIds,
           question,
           ctx.balance.recentQuestionWindow,

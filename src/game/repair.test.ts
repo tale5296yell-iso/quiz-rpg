@@ -381,3 +381,35 @@ it('旧なぞなぞの未解答だけを差し替え、戦闘と二つ消し・�
   expect(new Set(genres).size).toBe(battle.genreOptions.length)
   expect(repairSave(save, ctx).save).toBe(save)
 })
+
+it('旧なぞなぞの差し替えは、選択前なら在庫に合う★を見せ、回答中なら表示済みの★を守る', () => {
+  const before = inBattle()
+  const battle = before.run?.battle
+  if (!battle?.current) throw new Error('出題前')
+  battle.difficulty = 'normal'
+  battle.genreOptions = [
+    { genre: 'nazonazo', stars: 3 },
+    { genre: 'eigo', stars: 3 },
+  ]
+  battle.current.question = {
+    ...battle.current.question,
+    genre: 'nazonazo',
+    id: 'nazonazo-0177',
+    stars: 3,
+  }
+  battle.current.drawnStars = 3
+  before.questions.seenIds = ctx.content.questions.filter((q) => q.stars === 3).map((q) => q.id)
+  const asked = repairSave(before, ctx).save
+  expect(asked.run?.battle?.current?.question.stars).toBe(3)
+  battle.phase = 'selectGenre'
+  battle.current = null
+  const selected = repairSave(before, ctx).save
+  const options = selected.run?.battle?.genreOptions
+  if (!options) throw new Error('候補消失')
+  expect(options).toHaveLength(2)
+  for (const o of options) {
+    expect(o.stars).toBe(2)
+    expect(choose(selected, ctx, o.genre).run?.battle?.current?.question.stars).toBe(o.stars)
+  }
+  expect(repairSave(selected, ctx).save).toBe(selected)
+})

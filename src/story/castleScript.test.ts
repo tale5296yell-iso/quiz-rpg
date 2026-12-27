@@ -273,6 +273,7 @@ it('魔王の視線、いそのつぶやき、手のひらの順で見せ、再�
     ['k1', '魔王'],
   ])
   expect(reach[2]?.delay).toBeGreaterThan(1000)
+  expect(reach.filter((p) => p.id === 88).map((p) => p.sound)).toEqual([undefined, undefined])
   expect(castlePages({ kind: 'boss', areaId, first: false }).map((p) => p.id)).toEqual([105])
   expect(finale.filter((p) => p.question !== undefined).every((p) => !p.delay)).toBe(true)
   expect(

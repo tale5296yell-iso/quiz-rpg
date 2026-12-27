@@ -26,6 +26,7 @@ import {
   castleLetter,
   castlePages,
   castleTalker,
+  finaleMusic,
   interludeMs,
   questions,
 } from './castleScript.ts'
@@ -33,7 +34,7 @@ import { sceneBgm } from './sceneSteps.ts'
 
 const areaId = 'castle'
 const finale = castlePages({ kind: 'won', areaId })
-it('城の道中は城の曲、初対面は対面の曲、再戦は戦闘画面の曲、結末は再開しても効果音だけ', () => {
+it('城の道中は城の曲、初対面は対面の曲、再戦は戦闘画面の曲、結末では背後の画面の曲を止める', () => {
   expect(sceneBgm({ kind: 'road', areaId, stageIndex: 1 }, undefined)).toBe('castle')
   expect(sceneBgm({ kind: 'boss', areaId, first: true }, undefined)).toBe('meet')
   for (const cleared of [false, true]) {
@@ -286,4 +287,25 @@ it('父への報告、帽子と白紙を見つける順、見送りの握手を�
   expect(lines.find((p) => p.art === 'k12')?.id).toBe(221)
   expect(lines.find((p) => p.art === 'blank')?.id).toBe(257)
   expect(toPlainText(lines.filter((p) => p.id === 278).at(-1)?.text ?? '')).toContain('握り返して')
+})
+
+it('勝利と帰宅の曲を場面ごとに戻し、庭・手紙・呼び声と消灯後は静かにする', () => {
+  for (const kind of ['won', 'ending'] as const) {
+    const pages = castlePages({ kind, areaId })
+    expect(
+      pages
+        .filter((p, i) => i === 0 || finaleMusic(p.id) !== finaleMusic(pages[i - 1]?.id ?? 0))
+        .map((p) => [p.id, finaleMusic(p.id)]),
+    ).toEqual([
+      [106, null],
+      [109, 'bond'],
+      [146, null],
+      [342, 'home'],
+      [367, null],
+    ])
+    expect(pages.filter((p) => p.id >= 217 && p.id <= 220).every((p) => p.art === 'k11')).toBe(true)
+    expect(pages.filter((p) => p.id === 372).map((p) => p.art)).toEqual(['stars', 'stars', 'stars'])
+    expect(pages.filter((p) => p.id === 263).map((p) => p.who)).toEqual(['-', '-'])
+    expect(pages.find((p) => p.id === 263)?.delay).toBeGreaterThan(1000)
+  }
 })

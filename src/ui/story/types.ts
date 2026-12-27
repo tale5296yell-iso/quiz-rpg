@@ -18,6 +18,7 @@ export type StorySceneProps = {
   readonly gallery?: boolean
   readonly sound?: boolean
   readonly startAt?: number
+  readonly companions?: readonly string[]
   readonly ctx: GameContext
   readonly mode: DisplayMode
   readonly guard: StoryGuard

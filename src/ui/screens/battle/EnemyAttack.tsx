@@ -50,7 +50,8 @@ export function EnemyAttack({ baseId, target, strong, timeScale, sweepTargets }:
       if (magic) {
         c.setTransform(pixel, 0, 0, pixel, 0, 0)
         const from = {
-          x: pic.left + pic.width * 0.598 - room.left,
+          // ため攻撃は画面右の握った拳、星の技は胸の宝石から。
+          x: pic.left + pic.width * (move === 'enemyStrong' ? 0.86 : 0.598) - room.left,
           y: pic.top + pic.height * 0.405 - room.top,
         }
         const targets = cards.map((el) => {

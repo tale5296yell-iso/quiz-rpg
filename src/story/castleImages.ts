@@ -60,7 +60,6 @@ import sfx_reply from './assets/foley/reply.mp3'
 import songbirds from './assets/foley/songbirds.mp3'
 import step from './assets/foley/step.mp3'
 import sfx_steps from './assets/foley/steps.mp3'
-import sfx_together from './assets/foley/together.mp3'
 export const images: Readonly<Record<string, string>> = {
   b7: img_b7,
   blank: img_blank,
@@ -120,12 +119,10 @@ export const sounds: Readonly<Record<string, string>> = {
   farewell: sfx_horn,
   climb: sfx_climb,
   reply: sfx_reply,
-  together: sfx_together,
   call: sfx_call,
   click: sfx_click,
   cup: sfx_cup,
   horn: sfx_horn,
-  leaves: sfx_leaves,
   gardenLeaves: sfx_leaves,
   songbirds,
   owl: sfx_owl,

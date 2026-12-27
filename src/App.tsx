@@ -47,6 +47,7 @@ import { CompanionsScreen } from './ui/screens/CompanionsScreen.tsx'
 import { DefeatScreen } from './ui/screens/DefeatScreen.tsx'
 import { FieldScreen } from './ui/screens/field/FieldScreen.tsx'
 import { MapScreen } from './ui/screens/map/MapScreen.tsx'
+import { mapMemory } from './ui/screens/map/mapMemory.ts'
 import { PlayerCreateScreen } from './ui/screens/PlayerCreateScreen.tsx'
 import { PlayerSelectScreen } from './ui/screens/PlayerSelectScreen.tsx'
 import { AudioSettingsModal, SettingsModal } from './ui/screens/SettingsModal.tsx'
@@ -525,6 +526,8 @@ export function App() {
       storyScene.areaId === 'castle'
     ) {
       setLeftHall(false)
+      // 初読直後だけ、城を見ていたときの表示位置を忘れて家のある森を映す。
+      if (!save.run || storyScene.kind === 'won') mapMemory.centers.delete(save.id)
       dispatch({ type: 'castleHome', now })
       return
     }
@@ -608,7 +611,14 @@ export function App() {
         body = <PlayerCreateScreen {...base} />
         break
       case 'map':
-        body = <MapScreen {...play} />
+        // 終章の途中から再開したとき、裏の地図を城の位置で先に描かない。
+        body =
+          ending?.kind === 'ending' &&
+          ending.areaId === 'castle' &&
+          !save.run &&
+          storyScene === ending ? null : (
+            <MapScreen {...play} />
+          )
         break
       case 'afterClear':
         body = <MapScreen {...play} justCleared />

@@ -27,6 +27,7 @@ import {
   castleLetter,
   castlePages,
   castleTalker,
+  departureMs,
   finaleMusic,
   gardenBirds,
   HAND_FADE_MS,
@@ -142,8 +143,8 @@ it('墓の前と帰宅は無言の間を置き、小箱は最後の板をはめ�
   expect(finale.find((p) => p.id === 158)?.art).toBe('garden')
   expect(finale.find((p) => p.id === 159)?.art).toBe('k8')
   expect(finale.filter((p) => p.id === 338).map((p) => toPlainText(p.text))).toEqual([
-    'うん。',
-    '……ごめんね。いそ。',
+    'うん。母さんが、先に\n話さなきゃいけなかった。',
+    '行くかどうかは、\nいそが 決めることだったのに。……ごめんね、いそ。',
   ])
   expect(finale.filter((p) => p.id >= 328 && p.id <= 343).every((p) => p.art === 'homeHug')).toBe(
     true,
@@ -176,13 +177,20 @@ it('庭で小鳥の声をつなぎ、葉ずれは一コマだけで、隣に座�
   expect(hat.every((p) => !gardenBirds(p) && !p.sound && finaleMusic(p.id) === 'garden')).toBe(true)
 })
 
-it('こまは回転音を入れずに庭の曲を続け、森の呼び声と城の返事には葉ずれの間がある', () => {
+it('こまは回転音を入れずに庭の曲を続け、森の呼び声と城の返事の間は静かに待つ', () => {
   const soundsAt = (from: number, to: number) =>
     finale.filter((p) => p.id >= from && p.id <= to).map((p) => p.sound)
   const top = finale.filter((p) => p.id >= 205 && p.id <= 219)
   expect(top.every((p) => !p.sound && finaleMusic(p.id) === 'garden')).toBe(true)
-  expect(soundsAt(275, 276)).toEqual(['together', 'call'])
-  expect(soundsAt(292, 294)).toEqual(['call', 'leaves', undefined, 'reply'])
+  expect(soundsAt(274, 276)).toEqual([undefined, undefined, 'call'])
+  expect(soundsAt(292, 294)).toEqual(['call', undefined, 'reply'])
+})
+it('帰り道では景色を送ってから次の土地を見せる。台詞や同じ絵では止めない', () => {
+  const stops = finale.filter((to, i) => departureMs(finale[i - 1], to, false))
+  expect(stops.map((p) => p.id)).toEqual([279, 285, 286, 295, 303, 311, 313, 319])
+  expect(stops.every((p) => (p.delay ?? 0) >= 600)).toBe(true)
+  expect(finale.every((to, i) => !departureMs(finale[i - 1], to, true))).toBe(true)
+  expect(finale.find((p) => p.id === 293)?.delay).toBeGreaterThan(1200)
 })
 const game = createGameContext(await loadContent(), BALANCE)
 it('城と帰り道で話す10体は台詞の名前と立ち絵が一致する', () => {
@@ -305,15 +313,16 @@ it('魔王の視線、いそのつぶやき、手のひらの順で見せ、再�
   expect(castlePages({ kind: 'boss', areaId, first: false }).map((p) => p.id)).toEqual([105])
   expect(finale.filter((p) => p.question !== undefined).every((p) => !p.delay)).toBe(true)
 })
-it('勝負を頼むときから階段を下りて戻るまで、旅の仲間は同じ一枚絵で見せる', () => {
+it('旅の仲間の一枚絵は開戦前の一度だけ。階段での再会は文章で見せる', () => {
   const duel = castlePages({ kind: 'boss', areaId, first: true })
   expect([...duel, ...finale].filter((p) => p.art === 'companions').map((p) => p.id)).toEqual([
-    99, 100, 101, 101, 102, 110, 119, 120, 121, 263, 263,
+    99, 100, 101, 101, 102,
   ])
+  expect(finale.filter((p) => p.id === 263).map((p) => p.art)).toEqual(['black', 'black'])
 })
 it('父への報告、帽子と白紙を見つける順、見送りの握手を再開後にも残す', () => {
   const lines = finale.filter((p) => p.kind === 'line')
-  expect(lines.filter((p) => p.id === 219).map((p) => p.who)).toEqual(['いそ', '-'])
+  expect(lines.filter((p) => p.id === 219).map((p) => p.who)).toEqual(['いそ', '-', '-'])
   expect(lines.find((p) => p.art === 'k12')?.id).toBe(221)
   expect(lines.find((p) => p.art === 'blank')?.id).toBe(257)
   expect(toPlainText(lines.filter((p) => p.id === 278).at(-1)?.text ?? '')).toContain('握り返して')
@@ -332,6 +341,14 @@ it('勝利と帰宅の曲を場面ごとに戻し、庭の入り口・手紙・�
       [146, null],
       [184, 'garden'],
       [245, null],
+      [257, 'starlight'],
+      [264, null],
+      [278, 'journey'],
+      [291, null],
+      [295, 'journey'],
+      [307, null],
+      [311, 'garden'],
+      [325, null],
       [342, 'home'],
       [367, null],
     ])
@@ -405,4 +422,24 @@ it('手紙の結びといその朗読は同じ二行で、白紙の意味は問�
   expect(toPlainText(finale.find((p) => p.id === 258)?.text ?? '')).toBe(
     '……ここに、僕の地図を描くのかな。',
   )
+})
+
+it('おやすみのあとと手紙の宛名は待ち、母の出題と結果の間だけに間を置く', () => {
+  const timing = (id: number) =>
+    finale.filter((p) => p.id === id).map((p) => [p.kind, interludeMs(p, false)])
+  expect(timing(358)).toEqual([
+    ['line', null],
+    ['pause', 1450],
+    ['line', null],
+  ])
+  expect(timing(359)).toEqual([['line', null]])
+  expect(timing(372)).toEqual([
+    ['pause', 1920],
+    ['line', null],
+    ['end', null],
+  ])
+  expect(timing(251)).toEqual([
+    ['address', null],
+    ['line', null],
+  ])
 })

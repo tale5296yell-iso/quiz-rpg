@@ -299,16 +299,6 @@ export function BattleScreen(props: PlayProps) {
             }
       }
     >
-      {/* 戦闘の開始時に読み込み、ためた一撃だけに重ねる。再生時間・入力はそのまま。 */}
-      {isBoss && view.monster.baseId === 'maou' && props.story?.castleStrike && (
-        <img
-          className="bfx-castle-strike"
-          data-active={cue?.kind === 'enemyStrong'}
-          src={props.story.castleStrike}
-          alt=""
-          draggable={false}
-        />
-      )}
       <BattleScene
         view={view}
         catalog={ctx.content.art}

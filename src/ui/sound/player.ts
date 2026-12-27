@@ -226,7 +226,8 @@ let desired: BgmChoice = null
 let override: TrackId | null | undefined
 /** 物語の場面の曲（null なら無音。undefined なら画面の曲のまま） */
 let sceneBgm: TrackId | null | undefined
-let sceneMix: 'garden' | undefined
+type SceneMix = 'garden' | 'soft'
+let sceneMix: SceneMix | undefined
 let current: Playing | null = null
 /** 読み込み中に前の曲が消え始めたときも、会話の曲は消え終わるまで待つ。 */
 let fadeOutEnd = 0
@@ -422,9 +423,13 @@ function startTrack(choice: NonNullable<BgmChoice>): void {
   gain.gain.setValueAtTime(0, now)
   gain.gain.setValueAtTime(0, start)
   const garden = override === undefined && sceneMix === 'garden' && choice.id === 'bond'
-  const fadeIn = garden ? 6 : (intro?.fadeIn ?? BGM_FADE_IN)
+  const soft = override === undefined && sceneMix === 'soft'
+  const fadeIn = garden ? 6 : soft ? 3.8 : (intro?.fadeIn ?? BGM_FADE_IN)
   const level = isRecording(choice.id) ? recordingGain(choice.id) : 1
-  gain.gain.linearRampToValueAtTime(garden ? level * 0.38 : level, start + fadeIn)
+  gain.gain.linearRampToValueAtTime(
+    garden ? level * 0.38 : soft ? level * 0.43 : level,
+    start + fadeIn,
+  )
   source.connect(gain)
   gain.connect(bgmBus)
   let offset = 0
@@ -511,7 +516,7 @@ export function setBgmOverride(id: TrackId | null | undefined): void {
 }
 
 /** 物語の場面の曲を決める（M22）。null で止める。場面が終わったら必ず undefined に戻す（画面の曲に戻る） */
-export function setSceneBgm(id: TrackId | null | undefined, mix?: 'garden'): void {
+export function setSceneBgm(id: TrackId | null | undefined, mix?: SceneMix): void {
   sceneMix = mix
   sceneBgm = id
   // 入りの遅れは、画面の出だしの音（勝ったときのファンファーレなど）の後に曲を入れるため。場面を見ている間に

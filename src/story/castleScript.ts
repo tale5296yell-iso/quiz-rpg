@@ -40,6 +40,23 @@ export type Page = {
   readonly sound?: string
   readonly delay?: number
 }
+// 帰り道の区切り。前の台詞を消し、景色を残してから次の場所へ移る。
+// 島で絵を開き、浜辺に視線を戻すところは少し短くする。
+const departures: Readonly<Partial<Record<number, number>>> = {
+  279: 1060,
+  285: 730,
+  286: 1020,
+  295: 1280,
+  303: 1120,
+  311: 680,
+  313: 680,
+  319: 1400,
+}
+export function departureMs(from: Page | undefined, to: Page | undefined, reduced: boolean) {
+  if (reduced || !from || !to || from.art === to.art) return 0
+  return departures[to.id] ?? 0
+}
+
 // 広間から手元へ溶かす間と、最初のひと言が現れる間は、勝利画面の連打を受け流す。
 export const HAND_FADE_MS = 1580
 export function castleGuardMs(page: Page | undefined, reduced: boolean, entering: boolean) {
@@ -50,7 +67,6 @@ export function castleGuardMs(page: Page | undefined, reduced: boolean, entering
   if (kind === 'address') return reduced ? 400 : 900
   if (kind === 'light') return reduced ? 650 : 3400
   if (id === 249) return 650
-  if (!reduced && id === 275) return 1420
   if (!reduced && id === 276) return 1350
   if (kind === 'pause' && id === 340) return 1450
   if (kind === 'pause' || id === 158 || id === 160 || (id >= 337 && id <= 343)) return 650
@@ -87,8 +103,11 @@ export function interludeMs(page: Page, reduced: boolean): number | null {
 }
 
 const splits: Record<number, string> = {
+  69: 'それから、',
+  149: '{空|そら}の{神殿',
+  219: '{二人|ふたり}で{話',
   337: 'ずっと',
-  338: '……',
+  338: '{行|い}くかどうかは、',
   340: 'お{父',
   342: '……',
   343: 'よかったね',
@@ -158,28 +177,36 @@ const beats: Readonly<Partial<Record<number, number>>> = {
   263: 360,
   264: 780,
   266: 870,
+  270: 710,
   271: 810,
   273: 700,
   274: 590,
   276: 980,
-  279: 850,
+  279: 1190,
   285: 690,
-  286: 820,
+  286: 1250,
   288: 580,
+  293: 1580,
   294: 840,
-  303: 850,
+  303: 1280,
   307: 640,
   309: 950,
   311: 720,
-  319: 1250,
+  313: 750,
+  314: 360,
+  319: 1650,
   321: 620,
   326: 550,
   330: 880,
+  334: 830,
+  335: 720,
   336: 580,
   341: 700,
   344: 1040,
   347: 810,
   348: 1050,
+  356: 380,
+  358: 600,
   361: 580,
   369: 850,
 }
@@ -188,7 +215,13 @@ const introBeats: Readonly<Partial<Record<number, number>>> = {
   101: 570,
   219: 560,
   263: 1350,
-  295: 850,
+  295: 1300,
+  313: 970,
+  314: 720,
+  358: 650,
+  334: 860,
+  335: 580,
+  336: 370,
 }
 const sounds: Record<number, string> = {
   96: 'step',
@@ -199,7 +232,6 @@ const sounds: Record<number, string> = {
   257: 'paper',
   264: 'distant',
   285: 'farewell',
-  275: 'together',
   276: 'call',
   287: 'owl',
   292: 'call',
@@ -230,11 +262,9 @@ for (const original of data.lines) {
   if (id === 249) sceneOnly('seal')
   if (id === 251) sceneOnly('seal', undefined, 'address')
   if (id === 252) sceneOnly('letter', undefined, 'letter')
-  if (id === 293) sceneOnly('forest', 'leaves')
   if (id === 340) sceneOnly('homeHug')
   if (id === 346) sceneOnly('hat')
   if (id === 350) sceneOnly('tea', 'cup')
-  if (id === 359) sceneOnly('tea')
   if (id === 367) sceneOnly('tea')
   if (id === 372) sceneOnly('stars')
   // 姿を見せてから話し始める。再開位置は共通にし、同じ立ち絵を残す。
@@ -247,6 +277,7 @@ for (const original of data.lines) {
       text: intro,
       delay: introBeats[id],
     })
+  if (id === 358) sceneOnly('tea')
   const q = questionsAt.indexOf(id)
   const cut = splits[id]
   const at = cut ? text.indexOf(cut) : -1
@@ -270,7 +301,7 @@ for (const original of data.lines) {
       sound: undefined,
       text: original.outro,
       kind: 'line',
-      delay: id === 278 ? 940 : 450,
+      delay: id === 278 || id === 366 ? 940 : 450,
     })
   if (id === 8) sceneOnly('b1', 'climb')
   if (id === 372) sceneOnly('stars', undefined, 'end')
@@ -303,6 +334,11 @@ export function gardenBirds(page: Page | undefined) {
 export function finaleMusic(id: number) {
   if (id >= 109 && id <= 145) return 'bond'
   if (id >= 184 && id < 245) return 'garden'
+  // 白紙を見つけたところで星の天文台の曲。窓辺の呼び交わしに入る前に引く。
+  if (id >= 257 && id <= 263) return 'starlight'
+  // 見送りと帰り道を、モリホウが耳をすますよう促すところだけで区切る。
+  if ((id >= 278 && id <= 290) || (id >= 295 && id <= 306)) return 'journey'
+  if (id >= 311 && id <= 324) return 'garden'
   if (id >= 342 && id <= 366) return 'home'
   return null
 }

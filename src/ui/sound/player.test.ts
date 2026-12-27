@@ -237,6 +237,19 @@ describe('録音した曲', () => {
     expect(ramp).toHaveBeenLastCalledWith(recordingGain('bond'), 0.6 + 1.2)
   })
 
+  it('帰り道は小さく入れ、呼び声を聴く間は止める。通常の雪山には持ち越さない', async () => {
+    const { ramp } = recordedBrowser(true)
+    const player = await import('./player.ts')
+    player.setBgmEnabled(true)
+    player.setSceneBgm('snow', 'soft')
+    await vi.waitFor(() => expect(player.currentBgmId()).toBe('snow'))
+    expect(ramp).toHaveBeenLastCalledWith(0.43, 3.8)
+    player.setSceneBgm(null)
+    expect(player.currentBgmId()).toBeNull()
+    player.setSceneBgm('snow')
+    expect(ramp.mock.lastCall?.[0]).toBe(1)
+  })
+
   it('勝利後の会話は読み込み中に消え始めた前曲を待ち、手紙を閉じて録音を再開する', async () => {
     const { start, fetchAudio, ramp } = recordedBrowser()
     const player = await import('./player.ts')

@@ -21,7 +21,7 @@ describe('魔王の三つの技', () => {
     },
   )
 
-  it('星の矢は弧を描き、拳は胸からまっすぐ進む', () => {
+  it('星の矢は弧を描き、拳は発射点からまっすぐ進む', () => {
     const arrow = maouMagicFrame('enemyAttack', 0.29, chest, party, 360, 300)?.shots[0]
     const fist = maouMagicFrame('enemyStrong', 0.33, chest, party, 360, 300)?.shots[0]
     expect(arrow?.tail).toEqual(chest)

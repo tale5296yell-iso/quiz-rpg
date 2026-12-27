@@ -69,6 +69,27 @@
 .cq-frame[data-art="black"] {
   background: #05070c;
 }
+/* 白紙の余韻を残し、階段を下りたあとの二つの地の文を中央で読む。 */
+.cq[data-line="263"] .cq-frame {
+  background: radial-gradient(ellipse at 50% 42%, #30242a, #0b101d 74%);
+}
+.cq[data-line="263"] .cq-copy {
+  position: absolute;
+  padding: 0;
+}
+.cq[data-line="263"] .cq-copy .st-say.st-plain {
+  padding-block: 3em;
+  background: none;
+}
+.cq[data-line="263"] .st-text {
+  min-height: 0;
+  padding: 0;
+  text-align: center;
+}
+.cq[data-line="263"] .st-cue {
+  inset: auto 0 0;
+  text-align: center;
+}
 .cq-frame[data-night="true"] {
   filter: brightness(0.55) saturate(0.7);
 }
@@ -295,7 +316,7 @@
     animation-delay: 0.54s;
     transform-origin: 50% 0;
   }
-  .cq:is([data-paused], [data-reading="true"]) :is(.castle-light svg *, .cq-previous) {
+  .cq:is([data-paused], [data-reading="true"]) .cq-frame :is(.castle-light svg *, .cq-previous) {
     animation-play-state: paused;
   }
 }
@@ -713,13 +734,13 @@
   --x: 68%;
 }
 .cq [data-art="homeHug"] {
-  --x: 46%;
-  --limit: 120cqw;
+  --x: 50%;
+  --limit: 152cqw;
   --edge: 5%;
 }
 .cq :is([data-art="tea"], [data-art="two"]) {
-  --x: 32%;
-  --limit: 85cqw;
+  --x: 50%;
+  --limit: 72cqw;
   --edge: 5%;
 }
 .cq [data-art="pouch"] {
@@ -774,8 +795,27 @@
   .cq[data-line="183"] .cq-previous {
     animation-delay: 0.68s;
   }
-  .cq[data-line="279"] .cq-frame {
-    animation-duration: 1.05s;
+  .cq[data-return="true"] .cq-frame {
+    animation-duration: 0.95s;
+    animation-timing-function: ease-in-out;
+  }
+  .cq[data-exit="journey"] .cq-frame {
+    animation: cq-away var(--exit-ms) ease-in-out both;
+  }
+  .cq[data-exit="journey"] .cq-copy {
+    animation: cq-dissolve 0.32s ease-in both;
+  }
+  .cq[data-exit="journey"][data-paused] .cq-frame {
+    animation-play-state: paused;
+  }
+}
+@keyframes cq-away {
+  0%,
+  32% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
   }
 }
 @keyframes cq-look-up {
@@ -808,7 +848,7 @@
 }
 
 /* 戦いに移るときも、帰るときも操作を残さない。 */
-.cq[data-exit] :is(.cq-skip, .cq-exit, .cq-dev, .st-log-button) {
+.cq[data-exit]:not([data-exit="journey"]) :is(.cq-skip, .cq-exit, .cq-dev, .st-log-button) {
   visibility: hidden;
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -832,9 +872,9 @@
     animation-duration: 1.4s;
   }
   .cq[data-line="372"] .cq-previous .cq-picture {
-    --limit: 85cqw;
+    --limit: 72cqw;
     --edge: 5%;
-    --x: 32%;
+    --x: 50%;
   }
 }
 .cq[data-exit][data-paused],

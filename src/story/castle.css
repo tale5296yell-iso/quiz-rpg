@@ -304,9 +304,9 @@
 }
 .cq-guide {
   position: absolute;
-  left: calc(50% + min(4cqw, 3.4cqh));
+  left: 50%;
   bottom: 4%;
-  width: min(61cqw, 56cqh);
+  width: min(72cqw, 64cqh);
   height: 64%;
   translate: -50%;
   transform-origin: 50% 100%;
@@ -314,6 +314,25 @@
     transform 0.65s ease-out,
     bottom 0.65s ease-out;
   pointer-events: none;
+}
+/* 橋の消失点は中央より少し右。 */
+.cq-frame[data-art="b2"] .cq-guide {
+  left: calc(50% + min(4cqw, 3.4cqh));
+  width: min(61cqw, 56cqh);
+}
+/* 地図の左下の家を隠さず、右上の城より下に立つ。 */
+.cq-frame[data-art="b7"] .cq-guide {
+  left: calc(50% + min(7cqw, 5cqh));
+  width: min(57cqw, 47cqh);
+}
+.cq-frame:is([data-art="forest"], [data-art="ice"]) .cq-guide {
+  width: min(63cqw, 50cqh);
+}
+.cq-frame:is([data-art="forest"], [data-art="ice"]) .monster-art-pic {
+  translate: 0 -22%;
+}
+.cq-frame[data-art="b5"] .monster-art-pic {
+  translate: 0 -16%;
 }
 .cq-guide[data-far="true"] {
   bottom: 18%;

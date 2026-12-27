@@ -4,17 +4,31 @@ import type { StoryScene } from '../ui/view/storyView.ts'
 
 export const castleLetter: StoryLetter = { chapter: 16, stage: 'strong', lines: data.letter }
 export const questions = data.questions
-export const castleTalker = (stage: number) =>
-  [
-    null,
-    'rappagaeru',
-    'hihiban',
-    'hatanoshishi',
-    'mantowashi',
-    'tatesai',
-    'shirozou',
-    'kanmurijishi',
-  ][stage] ?? null
+// 面の会話相手と、実際に姿を見せる台本の範囲。風景を見せる前後の行は空けておく。
+const guards = [
+  null,
+  ['rappagaeru', 9, 20],
+  ['hihiban', 21, 31],
+  ['hatanoshishi', 34, 39],
+  ['mantowashi', 42, 45],
+  ['tatesai', 48, 57],
+  ['shirozou', 63, 68],
+  ['kanmurijishi', 70, 78],
+] as const
+export const castleTalker = (stage: number) => guards[stage]?.[0] ?? null
+
+// 再開・読み返しでも同じ位置に出す。いその返事やラッパだけの間も、相手を残す。
+export function castleActor(id: number) {
+  for (const guard of guards) {
+    if (guard && id >= guard[1] && id <= guard[2]) return guard[0]
+  }
+  if (id >= 279 && id <= 284) return castleTalker(7)
+  if (id >= 288 && id <= 292) return 'shizumori'
+  if (id >= 295 && id <= 302) return 'shizukazuno'
+  if ((id >= 304 && id <= 310) || (id >= 313 && id <= 318)) return 'kabaron'
+  return null
+}
+
 export type Page = {
   readonly id: number
   readonly art: string
@@ -44,7 +58,9 @@ const sounds: Record<number, string> = {
 const pages: Page[] = []
 for (const original of data.lines) {
   const { id, art, scene, text } = original
-  const row = { ...original, art: id >= 367 && id <= 371 ? 'tea' : art }
+  // 親子の絵を見せた後、トロピケラの返事で浜辺に戻る。
+  const backdrop = art === 'drawing' && id >= 313 ? 'island' : art
+  const row = { ...original, art: id >= 367 && id <= 371 ? 'tea' : backdrop }
   const sceneOnly = (art: string, sound?: string, kind: Page['kind'] = 'pause') => {
     pages.push({ ...row, art, sound, kind, text: '', who: '-' })
   }

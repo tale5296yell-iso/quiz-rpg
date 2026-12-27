@@ -45,7 +45,8 @@ it('城の入口から星空までの全368行を順に一度ずつ読み、手�
         .filter((p) => p.id === l.id)
         .map((p) => p.text)
         .join(''),
-    ).toBe((l.intro ?? '') + l.text)
+    ).toBe((l.intro ?? '') + l.text + (l.outro ?? ''))
+    if (l.outro) expect(parseFurigana(l.outro).ok).toBe(true)
     if (l.intro) expect(parseFurigana(l.intro).ok).toBe(true)
     expect(parseFurigana(l.text).ok).toBe(true)
   }
@@ -125,7 +126,7 @@ it('こまの音は台詞をまたいで続き、森の呼び声と城の返事�
   const soundsAt = (from: number, to: number) =>
     finale.filter((p) => p.id >= from && p.id <= to).map((p) => p.sound)
   expect(soundsAt(205, 209)).toEqual(Array(5).fill('spin'))
-  expect(soundsAt(213, 219)).toEqual([...Array(7).fill('spin'), undefined])
+  expect(soundsAt(213, 219)).toEqual([...Array(7).fill('spin'), undefined, undefined])
   expect(soundsAt(275, 276)).toEqual(['together', 'call'])
   expect(soundsAt(292, 294)).toEqual(['call', 'leaves', undefined, 'reply'])
 })
@@ -220,4 +221,30 @@ it('結末の復旧時に別の面の解答を中断していても、読了し�
   const resumed = appReducer(result, { type: 'navigate', route: 'play', now: 101 })
   expect(resumed.route).toBe('play')
   expect(currentSave(resumed)?.run?.battle?.phase).toBe('question')
+})
+it('魔王の視線、いその呼び声、手のひらの順で見せ、再戦や三問の操作は待たせない', () => {
+  const duel = castlePages({ kind: 'boss', areaId, first: true })
+  const first = duel.filter((p) => p.id === 79)
+  expect(first.map((p) => p.art)).toEqual(['b9', 'k0'])
+  expect(first[1]?.delay).toBeGreaterThan(1700)
+  const reach = duel.filter((p) => p.id === 87 || p.id === 88)
+  expect(reach.map((p) => [p.art, toPlainText(p.who)])).toEqual([
+    ['k0', 'いそ'],
+    ['k0', '-'],
+    ['k1', '-'],
+    ['k1', '魔王'],
+  ])
+  expect(reach[2]?.delay).toBeGreaterThan(1000)
+  expect(castlePages({ kind: 'boss', areaId, first: false }).map((p) => p.id)).toEqual([105])
+  expect(finale.filter((p) => p.question !== undefined).every((p) => !p.delay)).toBe(true)
+  expect(
+    finale.filter((p) => p.id >= 119 && p.id <= 121).every((p) => p.art === 'companions'),
+  ).toBe(true)
+})
+it('父への報告、帽子と白紙を見つける順、見送りの握手を再開後にも残す', () => {
+  const lines = finale.filter((p) => p.kind === 'line')
+  expect(lines.filter((p) => p.id === 219).map((p) => p.who)).toEqual(['いそ', '-'])
+  expect(lines.find((p) => p.art === 'k12')?.id).toBe(221)
+  expect(lines.find((p) => p.art === 'blank')?.id).toBe(257)
+  expect(toPlainText(lines.filter((p) => p.id === 278).at(-1)?.text ?? '')).toContain('握り返して')
 })

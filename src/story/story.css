@@ -107,8 +107,15 @@
   height: 100%;
   object-fit: cover;
 }
-.st-page-back {
+/* 手がかりを残すために絵が画面の端まで届かないときは、同じ絵の色をぼかしてつなぐ。 */
+.st-page .st-page-back {
   display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: scale(1.22);
+  opacity: 0.9;
 }
 /* 絵が届くまでの代わり（sceneArt.ts の night）：今ある絵に、夜の色を重ねる */
 .st-bg.st-night::after {
@@ -125,43 +132,88 @@
 /* 縦長の画面で左右が切れるとき、絵のどこを残すか（sceneArt.ts の focusX） */
 .st-page .st-page-art {
   object-position: var(--focus-x, 50%) var(--focus-y, 50%);
+  /* 絵のどこを見せるか（storyViews.ts）。同じ絵のまま替わると、ゆっくり寄る・引く・見上げる */
+  transition: transform 2.4s ease-in-out;
 }
 /* 紙芝居の絵は縦長。横長の画面で幅に合わせて広げると、顔が切れる */
 @media (min-aspect-ratio: 3 / 4) {
   /* 絵の形の枠の中だけで寄る（枠がないと、寄ったときに絵が横へはみ出して、片側に切れ目が出る） */
-  .st-page .st-page-frame {
+  .st-page:not([data-wide]) .st-page-frame {
     left: 50%;
     right: auto;
     height: 100%;
     aspect-ratio: 9 / 16;
     translate: -50%;
+    mask-image: linear-gradient(90deg, transparent, black 4%, black 96%, transparent);
   }
   .st-page .st-page-back {
     display: block;
-    position: absolute;
-    inset: 0;
-    opacity: 0.22;
   }
 }
-/* 横長の挿絵。左右の足跡や杖の先が切れないように、会話の窓の上で全体を見せる。 */
+/* 横長の挿絵と小箱のふた。会話の窓の上で、手がかりが絵の端まであるときは上のボタンも避ける。 */
 .st-page[data-wide] .st-page-back {
   display: block;
-  position: absolute;
-  inset: 0;
-  opacity: 0.2;
 }
 .st-page[data-wide] .st-page-frame {
-  inset: 0 0 min(38%, 210px);
-  height: auto;
-  aspect-ratio: auto;
-  translate: none;
+  bottom: min(57%, 200px + max(20px, env(safe-area-inset-bottom)));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  container-type: size;
 }
+@media (max-aspect-ratio: 3 / 2) {
+  .st-page:is(
+      [data-art="forestLid"],
+      [data-art="iceFootprints"],
+      [data-art="caneMarks"],
+      [data-art="cane"]
+    )
+    .st-page-frame {
+    top: calc(60px + max(10px, env(safe-area-inset-top)));
+  }
+}
+/* 横絵は約3:2。高さに合わせて広げ、絵ごとの上限で止める。左右のはみ出し分だけ中心をずらす。 */
 .st-page[data-wide] .st-page-art {
+  flex: none;
+  width: min(150cqh, var(--art-width, 100%));
+  max-width: none;
+  height: auto;
+  max-height: 100%;
   object-fit: contain;
+  translate: calc(min(0px, 100cqw - 100%) * var(--art-offset, 0));
 }
-/* 絵のどこを見せるか（storyViews.ts）。同じ絵のまま替わると、ゆっくり寄る・引く・見上げる */
-.st-page .st-page-art {
-  transition: transform 2.4s ease-in-out;
+.st-page[data-wide]:not([data-art="forestLid"]) .st-page-art {
+  mask-image: linear-gradient(transparent, black var(--art-edge, 14%), black 93%, transparent);
+}
+@container (min-aspect-ratio: 3 / 2) {
+  .st-page[data-wide]:not([data-art="forestLid"]) .st-page-art {
+    mask-image: linear-gradient(90deg, transparent, black 5%, black 95%, transparent);
+  }
+}
+/* 毛布の左端と房、氷の門の両側、大小の足跡、杖の跡、木に立てかけた杖と月を残す。 */
+.st-page[data-art="skyBlanket"] {
+  --art-width: 130%;
+  --art-offset: -0.19;
+}
+.st-page[data-art="flight"] {
+  --art-width: 255%;
+}
+.st-page[data-art="iceDawn"] {
+  --art-width: 123%;
+}
+.st-page[data-art="iceFootprints"] {
+  --art-width: 160%;
+  --art-offset: 0.1;
+  --art-edge: 3%;
+}
+.st-page[data-art="caneMarks"] {
+  --art-width: 225%;
+  --art-edge: 3%;
+}
+.st-page[data-art="cane"] {
+  --art-width: 119%;
+  --art-offset: 0.29;
+  --art-edge: 3%;
 }
 /* 夜明け前（絵なし）：水平線が、窓ごとに白、うす赤、金色と明るくなる */
 .st-daybreak {

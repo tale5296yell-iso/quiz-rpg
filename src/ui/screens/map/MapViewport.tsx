@@ -235,12 +235,13 @@ export function MapViewport(props: MapViewportProps) {
       )
     } else if (old.map.width > 0 && (old.map.width !== width || old.view.height !== view.height)) {
       // 大きさが変わったら（向きを変えたなど）、窓の真ん中に見ていた所を保つ
+      stopAnim()
       const center = centerFraction(offsetRef.current, old.view, old.map)
       apply(clampPan(fromCenter(center, view, map), boundsRef.current))
     } else {
       apply(clampPan(offsetRef.current, boundsRef.current))
     }
-  }, [view, width, height, memoryKey, focusY, apply, focusOn])
+  }, [view, width, height, memoryKey, focusY, apply, focusOn, stopAnim])
 
   // 離れるときに位置を覚える（アンマウントの1回だけ）
   useEffect(

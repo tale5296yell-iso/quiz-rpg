@@ -214,6 +214,11 @@
 .wh-mon .monster-art-frame {
   --art-scale: 1;
 }
+/* 登場中の枠は光の中心に固定し、絵だけを戦闘時の体格に合わせる。
+   小さな子も枠の6割は確保し、倍率1.5以上の大きな子とぬしは従来のまま。 */
+.wh-overlay:not(.wh-p-result) .wh-mon .monster-art-frame {
+  --art-scale: clamp(0.6, calc(var(--wh-scale) / 1.5), 1);
+}
 .wh-mon-art {
   width: 100%;
   height: 100%;

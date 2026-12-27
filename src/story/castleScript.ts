@@ -55,6 +55,11 @@ export function interludeMs(page: Page, reduced: boolean): number | null {
     case 79:
     case 367:
       return 2000
+    case 106:
+    case 372:
+      return 1920
+    case 350:
+      return 2200
     case 340:
       return 3000
     default:
@@ -87,6 +92,7 @@ const beats: Readonly<Partial<Record<number, number>>> = {
   95: 900,
   97: 680,
   99: 760,
+  101: 580,
   103: 1050,
   105: 680,
   // 勝利。仲間を振り返り、三問のあと初めて目の高さがそろう。
@@ -120,13 +126,14 @@ const beats: Readonly<Partial<Record<number, number>>> = {
   218: 1100,
   219: 730,
   221: 1200,
-  226: 630,
+  226: 820,
   229: 650,
   249: 510,
-  253: 530,
+  252: 950,
+  253: 900,
   257: 860,
   258: 750,
-  263: 680,
+  263: 360,
   264: 780,
   266: 870,
   271: 810,
@@ -134,10 +141,32 @@ const beats: Readonly<Partial<Record<number, number>>> = {
   274: 590,
   276: 980,
   279: 850,
+  285: 690,
+  286: 820,
   288: 580,
   294: 840,
+  303: 850,
+  307: 640,
+  309: 950,
+  311: 720,
+  319: 1250,
+  321: 620,
+  326: 550,
+  330: 880,
+  336: 580,
   341: 700,
+  344: 1040,
+  347: 810,
   348: 1050,
+  361: 580,
+  369: 850,
+}
+const introBeats: Readonly<Partial<Record<number, number>>> = {
+  88: 1420,
+  101: 570,
+  219: 560,
+  263: 1350,
+  295: 850,
 }
 const sounds: Record<number, string> = {
   96: 'step',
@@ -174,7 +203,8 @@ for (const original of data.lines) {
     sceneOnly('black', 'climb')
     sceneOnly('garden')
   }
-  if (id === 155 || id === 168) sceneOnly('garden')
+  if (id === 168) sceneOnly(art)
+  if (id === 155) sceneOnly('garden')
   if (id === 219) sceneOnly('k11', 'spin')
   if (id === 247) sceneOnly('box', 'click', 'light')
   if (id === 251) sceneOnly('seal', undefined, 'address')
@@ -194,7 +224,7 @@ for (const original of data.lines) {
       who: original.introWho ?? '-',
       art: original.introArt ?? row.art,
       text: intro,
-      delay: id === 88 ? 1420 : id === 219 ? 560 : undefined,
+      delay: introBeats[id],
     })
   const q = questionsAt.indexOf(id)
   const cut = splits[id]
@@ -216,7 +246,7 @@ for (const original of data.lines) {
       who: '-',
       // いその姿は描かず、二人が返事をした窓に夕日を残す。
       art: id === 278 ? 'reply' : row.art,
-      sound: id === 278 ? 'cloth' : undefined,
+      sound: undefined,
       text: original.outro,
       kind: 'line',
       delay: id === 278 ? 940 : 450,
@@ -241,4 +271,11 @@ export function castlePages(scene: StoryScene): Page[] {
     default:
       return []
   }
+}
+
+// 勝った喜びは仲間の声で始め、庭では風の音を聞く。帰宅して母に旅を話せたところで家の曲へ。
+export function finaleMusic(id: number) {
+  if (id >= 109 && id <= 145) return 'bond'
+  if (id >= 342 && id <= 366) return 'home'
+  return null
 }

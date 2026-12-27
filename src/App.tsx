@@ -709,6 +709,14 @@ export function App() {
         <story.Scene
           key={replay ? 'replay' : storyId}
           scene={storyScene}
+          {...(save && 'areaId' in storyScene && storyScene.areaId === 'castle'
+            ? {
+                companions:
+                  save.run?.areaId === 'castle'
+                    ? save.run.members.map((m) => m.id)
+                    : save.progress.party,
+              }
+            : {})}
           sound={state.device.sound}
           {...((storyScene.kind === 'won' || storyScene.kind === 'ending') &&
           storyScene.areaId === 'castle' &&

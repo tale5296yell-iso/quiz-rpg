@@ -36,6 +36,7 @@ import {
   stageLevelUps,
 } from './outcomeView.ts'
 import { statusView } from './statusView.ts'
+import { whistleResultView } from './whistleView.ts'
 
 const ctx = fixtureContext('full')
 
@@ -411,6 +412,39 @@ describe('決着後の笛で育っても戦闘時の結果を保つ', () => {
     ...s,
     progress: { ...s.progress, shards: 400, whistle: { given: true, pity: {} } },
   })
+  it.each([
+    [32, []],
+    [40, [4]],
+    [2, [4]],
+  ] as const)(
+    '道中で笛を吹いて再開した面（開始経験値 %i）では戦闘の昇級だけを出す',
+    async (exp, levels) => {
+      const game = createGameContext(await loadContent(), BALANCE)
+      const won = fightUntilEnd(
+        enter(
+          setup({
+            ...veteran(exp),
+            bestiary: { [FIRST_COMPANION]: { status: 'met', defeated: 1, favoriteKnown: false } },
+          }),
+          game,
+          2,
+        ),
+        game,
+        true,
+      )
+      const field = act(won, { type: 'next' }, game)
+      const paused = blow(field, game, 7)
+      const clear = toStageClear(act(paused, { type: 'advance' }, game), game)
+      const ups = outcomeView(clear, game)?.levelUps
+      expect(ups?.map((u) => u.to)).toEqual(levels)
+      if (exp === 40) expect(ups).toEqual(outcomeView(won, game)?.levelUps)
+      expect(whistleResultView(clear, null, game)).toBeNull()
+      expect(outcomeView(blow(clear, game, 7), game)?.levelUps).toEqual(ups)
+      expect(
+        act(clear, { type: 'nextStage' }, game).events.some((e) => e.type === 'whistleBlown'),
+      ).toBe(false)
+    },
+  )
   it.each([25, 40])('開始時の経験値 %i：昇級の有無と最大HP増加を変えない', async (exp) => {
     const game = createGameContext(await loadContent(), BALANCE)
     const clear = toStageClear(enter(setup(veteran(exp)), game, 2), game)

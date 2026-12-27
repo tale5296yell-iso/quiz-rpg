@@ -141,7 +141,9 @@ export function battleResultSave(save: Save): Save {
   const run = save.run
   if (!run || (run.battle?.phase !== 'won' && run.battle?.phase !== 'lost')) return save
   const gains = new Map<string, { exp: number; visits: number }>()
-  for (const e of save.events) {
+  // 戦闘を再開した後は、以前の笛は勝敗イベントより前にある。巻き戻すのは決着後だけ。
+  const end = save.events.findLastIndex((e) => e.type !== 'whistleBlown') + 1
+  for (const e of save.events.slice(end)) {
     if (
       e.type !== 'whistleBlown' ||
       e.first ||
@@ -169,7 +171,7 @@ export function battleResultSave(save: Save): Save {
     ...save,
     progress: { ...save.progress, companions },
     run: { ...run, startExp },
-    events: save.events.filter((e) => e.type !== 'whistleBlown'),
+    events: save.events.slice(0, end),
   }
 }
 
@@ -182,34 +184,46 @@ export function stageLevelUps(current: Save, ctx: GameContext): readonly LevelUp
   const run = save.run
   if (run === null || run.startExp.length === 0) return null
   const start = new Map(run.startExp.map((c) => [c.id, c.exp]))
-  // ステージの頭の経験値に戻した保存（companionInfo でその時のレベルと最大HP を読む）
-  const before: Save = {
-    ...save,
-    progress: {
-      ...save.progress,
-      companions: save.progress.companions.map((c) => ({ ...c, exp: start.get(c.id) ?? c.exp })),
-    },
-  }
-  // 連れている子だけ（控えの子は出さない。いその指摘 2026-12-12）
+  const whistles = eventsOf(save.events, 'whistleBlown').filter((e) => !e.first && !e.isNew)
   const taken = new Set(run.members.map((m) => m.id))
   return save.progress.companions.flatMap((c): LevelUp[] => {
-    if (!taken.has(c.id)) return []
-    const was = companionInfo(before, c.id, ctx)
-    const now = companionInfo(save, c.id, ctx)
-    if (was === null || now === null || now.level <= was.level) return []
-    return [
-      {
-        id: c.id,
-        name: now.monster.name,
-        monster: now.monster,
-        to: now.level,
-        attack: attackRise(was.level, now.level, ctx.balance),
-        maxHpGain: now.maxHp - was.maxHp,
-        evolved: now.evolved && !was.evolved,
-        tier: now.tier,
-        artName: now.art ? skillNameOf(now) : null,
-      },
-    ]
+    const initial = start.get(c.id)
+    if (!taken.has(c.id) || initial === undefined) return []
+    const mine = whistles.filter((e) => e.companionId === c.id)
+    // startExp は経験値合計のため笛の分だけ進めてある。昇級は実際に境界を越えた順に見る。
+    const info = (exp: number, visits: number) =>
+      companionInfo(
+        {
+          ...save,
+          progress: { ...save.progress, companions: [{ ...c, exp, visits }] },
+        },
+        c.id,
+        ctx,
+      )
+    let visits = Math.max(1, c.visits - mine.length)
+    let was = info(initial - mine.reduce((sum, e) => sum + e.expGained, 0), visits)
+    let up: LevelUp | undefined
+    // 笛の直前までと直後からを別々に比較。HP増加と進化は戦闘分だけを積み上げる。
+    for (const e of [...mine, null]) {
+      const now = e
+        ? info(ctx.balance.expTable[e.levelFrom - 1] ?? c.exp, visits)
+        : companionInfo(save, c.id, ctx)
+      if (was && now && now.level > was.level) {
+        up = {
+          id: c.id,
+          name: now.monster.name,
+          monster: now.monster,
+          to: now.level,
+          attack: attackRise(was.level, now.level, ctx.balance),
+          maxHpGain: (up?.maxHpGain ?? 0) + now.maxHp - was.maxHp,
+          evolved: (up?.evolved ?? false) || (now.evolved && !was.evolved),
+          tier: now.tier,
+          artName: now.art ? skillNameOf(now) : null,
+        }
+      }
+      if (e) was = info(ctx.balance.expTable[e.levelTo - 1] ?? c.exp, ++visits)
+    }
+    return up ? [up] : []
   })
 }
 

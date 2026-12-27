@@ -1,6 +1,6 @@
 // 呼び笛の画面の判断（M20 の D3・D7・D9）。純粋関数。コンポーネントは表示に徹する。
 
-import type { GameEvent, Save } from '../../data/saveSchema.ts'
+import type { Save } from '../../data/saveSchema.ts'
 import type { Area, Monster } from '../../data/schema.ts'
 import type { GameContext } from '../../game/context.ts'
 import { bondOf } from '../../game/party.ts'
@@ -148,10 +148,8 @@ export function whistleResultView(
 ): WhistleResult | null {
   const key = playKey(save)
   if (seen === key) return null
-  const event = save.events.findLast(
-    (e): e is Extract<GameEvent, { type: 'whistleBlown' }> => e.type === 'whistleBlown',
-  )
-  if (event === undefined) return null
+  const event = save.events.at(-1)
+  if (event?.type !== 'whistleBlown') return null
   const monster = ctx.index.monsterById.get(event.companionId)
   if (monster === undefined) return null
   const visits = save.progress.companions.find((c) => c.id === event.companionId)?.visits ?? 1

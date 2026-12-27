@@ -181,7 +181,16 @@ export function step(save: Save, action: Action, ctx: GameContext): Save {
   if (action.seq !== save.eventSeq) return save
   const outcome = apply(save, action, ctx)
   if (outcome === null) return save
-  return { ...outcome.save, events: [...outcome.events], eventSeq: save.eventSeq + 1 }
+  // 同じ面の間だけ、笛で増えた経験値・レベル・仲よし★を今回の出来事より前に残す。
+  // 控えも「こうたい」で参加できる。別の面や最初からのやり直しには引き継がない。
+  const continuing =
+    save.run &&
+    outcome.save.run &&
+    action.type !== 'blowWhistle' &&
+    action.type !== 'nextStage' &&
+    !(action.type === 'restartStage' && stageNumber(save.run) !== null)
+  const history = continuing ? save.events.filter(whistleGrowth) : []
+  return { ...outcome.save, events: [...history, ...outcome.events], eventSeq: save.eventSeq + 1 }
 }
 
 /**
@@ -274,6 +283,10 @@ function apply(save: Save, action: Action, ctx: GameContext): Outcome | null {
 
 // ── 呼び笛（M20 の D3・D7） ──
 
+function whistleGrowth(e: GameEvent): boolean {
+  return e.type === 'whistleBlown' && !e.first && !e.isNew
+}
+
 /** 笛を吹く。かけらを引き、来た子を仲間に入れる（1つの状態の変化。乱数は画面の seed。run の乱数は動かさない） */
 function blowWhistle(save: Save, areaId: string, seed: number, ctx: GameContext): Outcome | null {
   const area = ctx.index.areaById.get(areaId)
@@ -303,16 +316,9 @@ function blowWhistle(save: Save, areaId: string, seed: number, ctx: GameContext)
   const members = run.members.map((m) =>
     m.id === id && info && m.cooldown > info.cooldown ? { ...m, cooldown: info.cooldown } : m,
   )
-  // 決着後に限り、戦闘時のレベルと仲よし★を復元できるよう、顔ぶれに効いた笛を残す。
-  // 結果の窓に出すのは末尾の一回だけ。次の戦闘行動で通常どおりイベントは入れ替わる。
-  const settled = run.battle?.phase === 'won' || run.battle?.phase === 'lost'
-  const events = save.events.filter(
-    (e) =>
-      e.type !== 'whistleBlown' ||
-      (settled && !e.first && !e.isNew && members.some((m) => m.id === e.companionId)),
-  )
-  const whistle =
-    settled && members.some((m) => m.id === id) ? { ...out.event, expGained: delta } : out.event
+  // 結果の窓には末尾の一回だけを出す。成長の記録には追いつき分も含める。
+  const events = save.events.filter((e) => e.type !== 'whistleBlown' || whistleGrowth(e))
+  const whistle = out.event.isNew ? out.event : { ...out.event, expGained: delta }
   return {
     save: { ...out.save, run: { ...run, startExp, members } },
     events: [...events, whistle],

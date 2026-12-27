@@ -435,6 +435,8 @@ function reduce(state: AppState, action: AppAction): AppState {
         ...CLOSED,
         route,
         stageAreaId,
+        // 何も起きないターン切替では、面の集計用に残した笛の演出を再生しない。
+        whistleSeen: next.events.at(-1)?.type === 'whistleBlown' ? key : state.whistleSeen,
         playedKey: cues.length === 0 ? key : state.playedKey,
         transition: { key, from: save, fastBattle: state.device.fastBattle },
       }

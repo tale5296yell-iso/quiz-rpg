@@ -75,7 +75,7 @@ function ready(
 const blow = (save: Save, seed = 1) =>
   tryAct(save, { type: 'blowWhistle', areaId: 'forest', seed }, ctx)
 const lastWhistle = (save: Save) => {
-  const e = save.events.find((x) => x.type === 'whistleBlown')
+  const e = save.events.findLast((x) => x.type === 'whistleBlown')
   if (e === undefined || e.type !== 'whistleBlown') throw new Error('whistleBlown がない')
   return e
 }
@@ -138,8 +138,8 @@ describe('続きからを残した呼び笛', () => {
     }
     const next = blow(blow(before))
     expect(next.progress.shards).toBe(0)
-    expect(next.events.filter((e) => e.type === 'whistleBlown')).toHaveLength(1)
-    expect(next.events.slice(0, -1)).toEqual(before.events)
+    expect(next.events.filter((e) => e.type === 'whistleBlown')).toHaveLength(2)
+    expect(next.events.slice(0, -2)).toEqual(before.events)
     expect(next.progress.companions[0]?.visits).toBe(3)
     expect(next.progress.companions[0]?.exp).toBeGreaterThan(0)
     expect(runOf(next).members[0]?.hp).toBe(1)

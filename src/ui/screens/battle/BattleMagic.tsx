@@ -1,8 +1,10 @@
 // 攻撃中だけ1枚の画布を敵の手前・数字の奥に置く。仲間の顔の位置を使うのは発射時だけ。
 // 着弾と残りHPは attackSequence が決める。途中で描画を止めても進行や音には触れない。
+
 import { useLayoutEffect, useRef } from 'react'
 import { type AttackSequence, attackTime, flightMs } from '../../effects/attackSequence.ts'
 import { attackVisual } from '../../effects/attackVisual.ts'
+import { memberAnchor } from '../../effects/memberAnchor.ts'
 import { burst, fly } from '../../effects/spellPaint.ts'
 
 type Props = {
@@ -54,9 +56,8 @@ export function BattleMagic({ attack, strong, fallback }: Props) {
       canvas.style.top = `${-y}px`
       const faces = Array.from(battle.querySelectorAll<HTMLElement>('.face-col'))
       for (const shot of shots) {
-        const face = faces
-          .find((f) => f.dataset.member === shot.hit.attacker)
-          ?.getBoundingClientRect()
+        const card = faces.find((f) => f.dataset.member === shot.hit.attacker)
+        const face = card && memberAnchor(card).getBoundingClientRect()
         shot.origin = face ? face.left + face.width / 2 - mark.left : 0
       }
       bottom = room.height - y - 5

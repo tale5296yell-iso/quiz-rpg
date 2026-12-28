@@ -473,6 +473,12 @@ it('父の願いを魔王が伝え、黙って見送る約束と迷いは帰宅�
   expect(line(335)).toContain('旅に出るのをやめるかもしれない')
   expect(line(336)).toMatch(/てっぺんまで.*広い世界.*靴ひも.*言いかけた/)
   expect(line(337)).toContain('知らないで、ずっと待ってたよ')
+  expect(
+    finale.filter((p) => p.id === 343).map((p) => [toPlainText(p.who), toPlainText(p.text)]),
+  ).toEqual([
+    ['-', 'お母さんは、いそをもう一度、\nぎゅっと抱きしめた。'],
+    ['お母さん', '……うん。\n会えたんだね、いそ。'],
+  ])
 })
 
 it('おやすみのあとと手紙の宛名は待ち、母の出題と結果の間だけに間を置く', () => {

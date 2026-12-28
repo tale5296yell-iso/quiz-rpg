@@ -202,19 +202,18 @@ function CastlePlayer({
   useEffect(() => {
     if (duel && !challenged) return afterVisible(duel.cue, () => setChallenged(true))
   }, [duel, challenged])
-  // おやすみからスタッフロールまで家の曲を続け、「おしまい」で静かに止める。
-  const bgm =
-    quiet || (last && rolled)
-      ? null
-      : duel && scene.kind === 'boss' && scene.first
-        ? challenged
-          ? 'boss'
-          : null
-        : isEnding
-          ? id === 342 && !page?.text.startsWith('……')
-            ? null
-            : finaleMusic(id)
-          : sceneBgm(scene, undefined)
+  // スタッフロールの終了・スキップでは曲を替えず、「おしまい」を閉じるまで家の曲を続ける。
+  const bgm = quiet
+    ? null
+    : duel && scene.kind === 'boss' && scene.first
+      ? challenged
+        ? 'boss'
+        : null
+      : isEnding
+        ? id === 342 && !page?.text.startsWith('……')
+          ? null
+          : finaleMusic(id)
+        : sceneBgm(scene, undefined)
   useEffect(() => {
     if (id === 106 || id === 183 || id === 307) prepareBgm('bond')
     if (id === 254) prepareBgm('observatory')

@@ -191,6 +191,9 @@ export function startPlayback(key: string, now: number): PlaybackState {
 
 function durationOf(cue: Cue, reduced: boolean): number {
   if (cue.attack) return cue.attack.durationMs
+  // 技の絵は倍速に合わせ、名前の文字送りと読み終える時間は守る。
+  if (cue.ally)
+    return Math.max(cue.ally.durationMs, typeDurationMs(cue.text, reduced) + AFTER_TYPED_MS)
   const ms = cueDuration(cue.kind, reduced, cue.text, cue.attackKind)
   // 魔王の星が着弾したあとも、余波と被弾の数字が見える長さを残す。
   const end = cue.enemyHitMs ? cue.enemyHitMs * (reduced ? 1.5 : 2) : 0

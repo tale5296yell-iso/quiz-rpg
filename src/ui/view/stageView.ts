@@ -290,6 +290,7 @@ export type PartyPick = {
   readonly evolved: boolean
   /** スキルの段（進化した名前の数を選ぶ。M24 の D3） */
   readonly tier: number
+  readonly legacySkill?: boolean
   readonly skillName: string
   readonly picked: boolean
   /** 仲よし★（M20 の D4） */
@@ -356,6 +357,7 @@ export function partyPickView(
     skill: info.monster.skill,
     evolved: info.evolved,
     tier: info.tier,
+    legacySkill: info.art === null,
     skillName: skillNameOf(info),
     picked: party.includes(info.id),
     bond: info.bond,

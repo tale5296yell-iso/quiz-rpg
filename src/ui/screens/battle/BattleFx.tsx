@@ -227,7 +227,7 @@ export function ScreenFx({
   readonly cueIndex: number
   readonly mode: DisplayMode
 }) {
-  if (cue === null || cue.iso) return null
+  if (cue === null || cue.iso || cue.ally) return null
   let body: ReactNode = null
   switch (cue.kind) {
     case 'appear':

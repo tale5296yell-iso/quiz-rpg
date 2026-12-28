@@ -1,0 +1,278 @@
+.cs-dialog {
+  margin: auto auto 0;
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: min(100%, 540px);
+  max-width: 100%;
+  max-height: calc(var(--app-h, 100dvh) - max(env(safe-area-inset-top), 10px));
+  padding: 0;
+  border: 1px solid #f2ca79;
+  border-radius: 20px 20px 0 0;
+  background: linear-gradient(144deg, #183a52, #0e253d 65%, #101f34);
+  color: #fff7df;
+  box-shadow:
+    0 -5px 32px #0005,
+    inset 0 0 0 3px #040c19;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.45;
+  color-scheme: dark;
+  overflow: hidden;
+}
+.cs-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.cs-dialog::backdrop {
+  background: #020a15b5;
+  backdrop-filter: blur(2px);
+}
+.cs-dialog :is(header, footer, .cs-line, .cs-query) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+}
+.cs-dialog :is(header, footer) {
+  flex: none;
+  padding: 0 14px;
+  border-bottom: 1px solid #c8ae785f;
+}
+.cs-dialog header {
+  padding-right: 4px;
+}
+.cs-dialog button,
+.cs-dialog select {
+  min-height: 56px;
+}
+.cs-dialog :where(header) button {
+  width: 56px;
+  font-size: 23px;
+}
+.cs-dialog h2 {
+  font-size: 18px;
+}
+.cs-dialog h3 {
+  font-size: 15px;
+}
+.cs-body {
+  padding: 12px 14px 4px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+}
+.cs-query,
+.cs-dialog select {
+  background: #07182b;
+  border: 1px solid #728ea8;
+  border-radius: 10px;
+  min-width: 0;
+  min-height: 56px;
+  padding: 0 10px;
+}
+.cs-query:focus-within {
+  border-color: #ffe7a6;
+}
+.cs-query input {
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 500;
+  outline: none;
+  min-height: 56px;
+  user-select: text;
+}
+.cs-query input::placeholder {
+  color: #c4d4e3;
+  font-size: 14px;
+}
+.cs-line {
+  margin: 13px 0 9px;
+}
+.cs-line small {
+  color: #c9deeb;
+  font-size: 12px;
+  font-weight: 500;
+}
+.cs-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.cs-cat,
+.cs-exact button {
+  border-radius: 10px;
+  background: linear-gradient(150deg, #254663, #142e49);
+  border: 1px solid #68849b;
+  box-shadow:
+    inset 0 1px 1px #fff2,
+    0 2px 3px #0006;
+}
+.cs-cat {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  padding: 8px 6px;
+  gap: 6px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.cs-cat small {
+  display: block;
+  color: #f2d699;
+  font-size: 10px;
+  margin-top: 2px;
+}
+.cs-seal {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  color: #ffecbe;
+  border: 1px solid #d6b270;
+  box-shadow:
+    inset 0 0 0 2px #0c192655,
+    0 2px 5px #0004;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 35% 0, var(--seal, #cf5540), #0c1d31 118%);
+}
+.cs-cat[data-role="1"] {
+  --seal: #4e90ea;
+}
+.cs-cat[data-role="2"] {
+  --seal: #2fbb8b;
+}
+.cs-cat[data-role="3"] {
+  --seal: #a076e8;
+}
+.cs-cat[data-role="4"] {
+  --seal: #28a6ad;
+}
+.cs-cat[data-role="5"] {
+  --seal: #dc9c34;
+}
+.cs-num {
+  color: #c7dbec;
+  font-size: 12px;
+  margin-left: auto;
+}
+.cs-dialog button[aria-pressed="true"] {
+  background: linear-gradient(160deg, #15515e, #133f45);
+  color: #aff9ec;
+  border-color: #84e7d1;
+}
+.cs-cat[aria-pressed="true"] :is(small, .cs-num) {
+  color: #9ef2e1;
+}
+.cs-cat[aria-pressed="true"] .cs-num {
+  font-size: 16px;
+}
+.cs-exact,
+.cs-fields {
+  margin-top: 14px;
+}
+.cs-exact h3 {
+  margin-bottom: 6px;
+}
+.cs-dialog select {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  font-size: 14px;
+  font-weight: 500;
+  padding-inline: 6px;
+}
+.cs-dialog label {
+  min-width: 0;
+}
+.cs-dialog details {
+  margin-top: 12px;
+  border-top: 1px solid #71849b69;
+}
+.cs-dialog summary {
+  color: #efd18e;
+  cursor: pointer;
+  padding: 16px 0;
+  min-height: 56px;
+}
+.cs-dialog details[open] {
+  padding-bottom: 12px;
+}
+.cs-dialog footer {
+  padding: 6px 14px max(9px, env(safe-area-inset-bottom));
+  border-top: 1px solid #b696555c;
+  border-bottom: 0;
+}
+.cs-apply {
+  border-radius: 10px;
+  background: linear-gradient(#fff2bf, #f3c467 55%, #d69938);
+  color: #37210d;
+  box-shadow:
+    inset 0 0 0 1px #ffeaab,
+    0 2px 4px #0005;
+  flex: 1;
+  font-size: 15px;
+}
+.cs-apply:disabled {
+  background: #25435a;
+  color: #efdcc6;
+  font-size: 13px;
+  box-shadow: none;
+}
+.cs-reset {
+  padding: 0 12px;
+  color: #ffe09b;
+}
+@media (max-width: 375px) {
+  .cs-cat {
+    padding: 6px 4px;
+    gap: 4px;
+    font-size: 12px;
+  }
+  .cs-seal {
+    width: 27px;
+    height: 27px;
+  }
+  .cs-body {
+    padding-inline: 9px;
+  }
+  .cs-pair {
+    gap: 6px;
+  }
+  .cs-line small {
+    font-size: 10px;
+  }
+  .cs-exact button {
+    font-size: 12px;
+  }
+}
+@media (min-width: 620px) {
+  .cs-dialog {
+    margin: auto;
+    border-radius: 18px;
+  }
+  .cs-body {
+    padding-inline: 20px;
+  }
+  .cs-cat {
+    font-size: 16px;
+    gap: 10px;
+    padding: 12px;
+  }
+  .cs-cat small {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cs-dialog[open] {
+    animation: cs-in 0.18s ease-out;
+  }
+  @keyframes cs-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+}

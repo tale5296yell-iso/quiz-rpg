@@ -15,13 +15,14 @@ import { Bar } from '../../components/Bar.tsx'
 import { GenreIcon, Icon } from '../../components/Icon.tsx'
 import { MonsterArt } from '../../components/MonsterArt.tsx'
 import { Ruby } from '../../components/Ruby.tsx'
+import { AllyEffect } from '../../effects/ally/AllyEffect.tsx'
 import { enemyStrike } from '../../effects/enemyVisual.ts'
 import type { Cue } from '../../effects/timeline.ts'
 import { backdropUrl } from '../../view/artView.ts'
 import type { BattleView } from '../../view/battleView.ts'
 import { enemyFooting, enemyLook } from '../../view/sceneView.ts'
 import { MonsterFx } from './BattleFx.tsx'
-import { EnemyAttack, prepareSweeps } from './EnemyAttack.tsx'
+import { EnemyAttack, prepareBattlePaint, prepareSweeps } from './EnemyAttack.tsx'
 import { MaouAura } from './MaouAura.tsx'
 
 type Props = {
@@ -36,6 +37,7 @@ type Props = {
   readonly weakness: GenreId | null
   readonly cue: Cue | null
   readonly cueIndex: number
+  readonly cueStartedAt: number | null
   readonly mode: DisplayMode
   readonly onSettings: () => void
   /** 舞台の上の案内（出題中・結果表示の吹き出し） */
@@ -74,14 +76,17 @@ export function BattleScene({
   weakness,
   cue,
   cueIndex,
+  cueStartedAt,
   mode,
   onSettings,
   tip,
   corner,
 }: Props) {
+  const genre = cue?.ally?.genres[0]
   const isBoss = view.battle.isBoss
   useLayoutEffect(() => {
     if (isBoss) void prepareSweeps()
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) prepareBattlePaint()
   }, [isBoss])
   const strike = useMemo(() => enemyStrike(cue, view.monster.baseId), [cue, view.monster.baseId])
   const stageRef = useRef<HTMLDivElement>(null)
@@ -258,6 +263,21 @@ export function BattleScene({
           mode={mode}
         />
       </div>
+
+      {cue?.ally && cueStartedAt !== null && (
+        <AllyEffect
+          key={cueStartedAt}
+          name={cue.ally.name}
+          startedAt={cueStartedAt}
+          durationMs={cue.ally.durationMs}
+          casterIndex={cue.members.findIndex((m) => m.id === cue.ally?.caster)}
+          partySize={cue.members.length}
+          spellBoost={cue.ally.spellBoost}
+          recipientIndices={cue.ally.recipientIndices}
+          genre={genre && toPlainText(say(GENRE_TEXT[genre].short ?? GENRE_TEXT[genre].name))}
+          surprise={cue.ally.surprise}
+        />
+      )}
 
       {(cue?.kind === 'enemyCharge' || cue?.kind === 'sweepWarning') && (
         <EnemyAttack

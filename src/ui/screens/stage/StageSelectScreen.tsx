@@ -447,6 +447,7 @@ export function StageSelectScreen(props: PlayProps) {
       ) : null}
       {pickerOpen && (sheetChip !== undefined || inTraining) ? (
         <PartyPicker
+          ctx={ctx}
           training={inTraining}
           list={pick.list}
           party={pick.party}

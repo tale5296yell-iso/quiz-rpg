@@ -318,12 +318,14 @@ export function BattleScreen(props: PlayProps) {
       data-castle-talk={isBoss && view.run.areaId === 'castle' && props.storyOpen}
       className={`q-screen q-root battle ${isBoss ? 'q-boss' : ''} ${shake}`}
       style={
-        cue?.enemyScale === undefined
-          ? undefined
-          : ({
-              '--enemy-scale': cue.enemyScale,
-              '--enemy-hit': `${enemyImpact(cue)}ms`,
-            } as CSSProperties)
+        cue?.ally
+          ? ({ '--ally-duration': `${cue.ally.durationMs}ms` } as CSSProperties)
+          : cue?.enemyScale === undefined
+            ? undefined
+            : ({
+                '--enemy-scale': cue.enemyScale,
+                '--enemy-hit': `${enemyImpact(cue)}ms`,
+              } as CSSProperties)
       }
       onClick={
         prompt === null
@@ -343,6 +345,7 @@ export function BattleScreen(props: PlayProps) {
         weakness={weakness}
         cue={cue}
         cueIndex={cueIndex}
+        cueStartedAt={cueStartedAt}
         mode={mode}
         onSettings={guard(() => dispatch({ type: 'settings', open: true, now: Date.now() }))}
         tip={tipOf('enemy')}
@@ -500,6 +503,7 @@ export function BattleScreen(props: PlayProps) {
             <CommandGrid
               view={view}
               playing={playing && !quick}
+              changedGenres={cue?.ally?.genres}
               highlight={highlight}
               mode={mode}
               onGenre={(genre) => choose({ type: 'chooseGenre', genre })}

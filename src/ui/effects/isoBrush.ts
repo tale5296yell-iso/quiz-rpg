@@ -44,9 +44,15 @@ export function isoBrush(g: CanvasRenderingContext2D, stage: IsoStage, t: number
     off = s((t - 0.72) / 0.29),
     amp = on * (1 - off),
     cl = colors[stage.spell]
+  return { ...stage, u, on, off, amp, cl, ...effectBrush(g, t) }
+}
+
+// 仲間の技では輪郭を二色で重ね、きらめきの先を筆先のように細める。
+export function effectBrush(g: CanvasRenderingContext2D, t: number, ink = false) {
   function glow(x: number, y: number, w: number, h: number, col: string, a: number) {
     g.save()
     g.translate(x, y)
+    if (ink && w > 105) g.globalAlpha *= 0.88
     g.scale(w, h)
     g.globalAlpha *= clamp(a)
     const d = g.createRadialGradient(0, 0, 0, 0, 0, 1)
@@ -58,7 +64,7 @@ export function isoBrush(g: CanvasRenderingContext2D, stage: IsoStage, t: number
     g.fillRect(-1, -1, 2, 2)
     g.restore()
   }
-  function path(points: readonly Point[], width: number, col: string, a: number) {
+  function path(points: readonly Point[], width: number, col: Color, a: number) {
     g.save()
     g.strokeStyle = col
     g.lineWidth = width
@@ -89,6 +95,31 @@ export function isoBrush(g: CanvasRenderingContext2D, stage: IsoStage, t: number
     g.restore()
   }
   function star(x: number, y: number, w: number, a: number) {
+    if (ink && w <= 42) {
+      paint(() => {
+        g.translate(x, y)
+        g.rotate(0.14 * sin(5 * t + x))
+        g.globalAlpha *= clamp(a)
+        glow(0, 0, w * 1.65, w * 1.25, '#ffbb3d', 0.95)
+        polygon(
+          [
+            [0, -w],
+            [w * 0.13, -w * 0.16],
+            [0.75 * w, 0],
+            [w * 0.14, w * 0.13],
+            [0, w],
+            [-w * 0.14, w * 0.16],
+            [-0.76 * w, 0],
+            [-w * 0.13, -w * 0.12],
+          ],
+          '#fff8c5',
+          0.68,
+          '#f3be64',
+          false,
+        )
+      })
+      return
+    }
     glow(x, y, w, w, '#ff7921', a)
     glow(x, y, w * 0.42, w * 0.37, '#ffe6ae', a)
     g.save()
@@ -114,7 +145,7 @@ export function isoBrush(g: CanvasRenderingContext2D, stage: IsoStage, t: number
   }
   function plus(fn: () => void) {
     paint(() => {
-      g.globalCompositeOperation = 'lighter'
+      g.globalCompositeOperation = ink ? 'screen' : 'lighter'
       fn()
     })
   }
@@ -134,19 +165,42 @@ export function isoBrush(g: CanvasRenderingContext2D, stage: IsoStage, t: number
       g.stroke()
     }
   }
-  function polygon(pts: readonly Point[], color: Color, l = 0, b = pale) {
+  function polygon(pts: readonly Point[], color: Color, l = 0, b = pale, textured = ink) {
     g.beginPath()
     for (const [x, y] of pts) g.lineTo(x, y)
     g.closePath()
     g.fillStyle = color
     g.fill()
-    if (l) {
+    if (textured && l && pts[0]) {
+      const line: Point[] = [pts[0]],
+        shade: Point[] = [pts[0]]
+      let [x, y] = pts[0]
+      for (const [i, [u, v]] of pts.entries()) {
+        if (!i) continue
+        const m = Math.max(1, Math.round(Math.hypot(u - x, v - y) / 9))
+        for (let j = 1; j <= m; j++) {
+          const f = j / m,
+            h = sin(f * pi),
+            z = 1.15 * sin(f * 7 + i * 3.5) * h + 0.26 * sin(i * 0.87)
+          const a = x + (u - x) * f + z,
+            b = y + (v - y) * f - z * 0.7
+          line.push([a, b])
+          shade.push([a + 0.9 * h + 1, b + 1 + h * 2])
+        }
+        x = u
+        y = v
+      }
+      line.push(pts[0])
+      shade.push(pts[0])
+      path(shade, l * 1.2 + 0.45, '#86372b', 0.42)
+      path(line, l * 1.2, b, 1)
+    } else if (l) {
       g.strokeStyle = b
       g.lineWidth = l
       g.stroke()
     }
   }
-  function disc(x: number, y: number, d: number, col: string, l = 0, b = pale) {
+  function disc(x: number, y: number, d: number, col: Color, l = 0, b = pale) {
     g.beginPath()
     g.arc(x, y, d, 0, tau)
     g.fillStyle = col
@@ -157,7 +211,7 @@ export function isoBrush(g: CanvasRenderingContext2D, stage: IsoStage, t: number
       g.stroke()
     }
   }
-  function five(x: number, y: number, d: number, col: string, a = 0) {
+  function five(x: number, y: number, d: number, col: Color, a = 0) {
     polygon(
       Array.from({ length: 10 }, (_, i) => [
         x + sin((i * pi) / 5 + a) * d * (i % 2 ? 0.47 : 1),
@@ -175,6 +229,15 @@ export function isoBrush(g: CanvasRenderingContext2D, stage: IsoStage, t: number
     )
   }
   function thread(pts: readonly Point[], color: string, a: number, l = 1) {
+    if (ink) {
+      path(
+        pts.map(([x, y], i) => [x + sin(i * 0.32 + t * 2) * 3.7, y + cos(i * 0.27 + t * 3) * 3.3]),
+        l * 0.88,
+        '#ffe4a4',
+        a * 0.69,
+      )
+      l *= 1.23
+    }
     streak(pts, 9 * l, color, 0.075 * a)
     streak(pts, 4 * l, color, 0.21 * a)
     streak(pts, 1.55 * l, color, 0.64 * a)
@@ -215,14 +278,8 @@ export function isoBrush(g: CanvasRenderingContext2D, stage: IsoStage, t: number
     }
   }
   return {
-    ...stage,
     g,
     t,
-    u,
-    on,
-    off,
-    amp,
-    cl,
     plus,
     paint,
     grad,

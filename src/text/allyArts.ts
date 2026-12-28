@@ -99,7 +99,7 @@ function effect(art: AllyArt, info: CompanionInfo, balance: Balance): string {
     case '星の守り':
       return `{次|つぎ}の {問題|もんだい}に {正解|せいかい}すると ★1つ{分|ぶん} {強|つよ}く {攻撃|こうげき}する（★5まで）。{間違|まちが}えると {直後|ちょくご}に {受|う}ける ダメージが ${amt}％ {減|へ}る`
     case '連携':
-      return `{次|つぎ}の {問題|もんだい}に {正解|せいかい}すると、その ジャンルが {得意|とくい}な {仲間|なかま} 1{匹|ぴき}につき みんなの {力|ちから}＋1${extra ? `。1{匹|ぴき}でも いれば さらに＋${extra}` : ''}`
+      return `{次|つぎ}の {問題|もんだい}に {正解|せいかい}すると、その ジャンルが {得意|とくい}な {仲間|なかま}の {数|かず}で みんなの {力|ちから}が {上|あ}がる。1{匹|ぴき}で＋${1 + extra}、2{匹|ひき}で＋${2 + extra}、3{匹|びき}で＋${3 + extra}`
     case '引き比べ':
       return `{次|つぎ}に {仲間|なかま}の {得意|とくい}ジャンルを {選|えら}んで {正解|せいかい}すると、{得意|とくい}の {種類|しゅるい}だけ みんなの {力|ちから}が {増|ふ}える（＋${amt}まで）`
     case '先駆け':
@@ -169,6 +169,8 @@ function effect(art: AllyArt, info: CompanionInfo, balance: Balance): string {
 /** 効果の説明と、同じ種類の技に共通する制限を分ける。旧ステージに新しい制限は出さない。 */
 export function skillRuleOf(info: CompanionInfo, balance: Balance): string | null {
   switch (info.art?.n) {
+    case '連携':
+      return say(t('note', '{気絶|きぜつ}した {仲間|なかま}は {数|かぞ}えない'))
     case 'びっくり箱':
     case '早読み':
     case '直し屋':

@@ -2,9 +2,10 @@
 // 上：選んだ3匹（押すと外す）。真ん中：並べ方（レベル順・おすすめ）。下：仲間ぜんぶ（押して選ぶ・外す。スクロールしてよい）。
 // おすすめの子には「おすすめ」の印（判断は stageView）。「まだ 弱い」の印は出さない（いその指摘 2026-12-12）。
 
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import { toPlainText } from '../../../data/furigana.ts'
 import type { ArtCatalog } from '../../../data/schema.ts'
+import type { GameContext } from '../../../game/context.ts'
 import type { DisplayMode } from '../../../game/types.ts'
 import { say } from '../../../text/entry.ts'
 import { COMMON, STAGE } from '../../../text/screens.ts'
@@ -18,7 +19,10 @@ import { Window } from '../../components/Window.tsx'
 import { useDialogBack } from '../../effects/useDeviceBack.ts'
 import { type PartyPick, type PickOrder, sortPicks } from '../../view/stageView.ts'
 
+const SearchControls = lazy(() => import('../SearchControls.tsx'))
+
 export function PartyPicker({
+  ctx,
   list,
   party,
   max,
@@ -30,6 +34,7 @@ export function PartyPicker({
   onDetail,
   onClose,
 }: {
+  readonly ctx: GameContext
   readonly list: readonly PartyPick[]
   readonly party: readonly string[]
   readonly max: number
@@ -44,6 +49,8 @@ export function PartyPicker({
 }) {
   useDialogBack(onClose)
   const [order, setOrder] = useState<PickOrder>('recommend')
+  const [ids, setIds] = useState<ReadonlySet<string> | null>(null)
+  const candidates = ids ? list.filter((m) => ids.has(m.id)) : list
   const picked = party.flatMap((id) => list.filter((m) => m.id === id))
   const slots = Array.from({ length: max }, (_, i) => picked[i] ?? null)
   return (
@@ -93,23 +100,18 @@ export function PartyPicker({
             <Ruby text={say(STAGE.partyFull, { max })} mode={mode} />
           </p>
         ) : null}
-        <div className="pp-order">
-          {(['recommend', 'level'] as const).map((o) => (
-            <button
-              key={o}
-              type="button"
-              aria-pressed={order === o}
-              className={`pp-order-btn ${order === o ? 'pp-order-on' : ''}`}
-              onClick={() => setOrder(o)}
-            >
-              {order === o ? '✓ ' : ''}
-              <Ruby
-                text={say(o === 'level' ? STAGE.orderLevel : STAGE.orderRecommend)}
-                mode={mode}
-              />
-            </button>
-          ))}
-        </div>
+        <Suspense fallback={<div className="h-14" />}>
+          <SearchControls
+            party
+            items={list}
+            mode={mode}
+            ctx={ctx}
+            count={candidates.length}
+            level={order === 'level'}
+            onLevel={(value) => setOrder(value ? 'level' : 'recommend')}
+            onChange={setIds}
+          />
+        </Suspense>
         <p className="pp-hold-hint ruby-lines">
           <Ruby
             text={say(party.length >= max ? STAGE.pickLimit : STAGE.pickHoldHint)}
@@ -117,7 +119,7 @@ export function PartyPicker({
           />
         </p>
         <div className={`pick-list pp-list ${refusedId !== null ? 'pick-list-full' : ''}`}>
-          {sortPicks(list, order).map((m) => (
+          {sortPicks(candidates, order).map((m) => (
             <PickFace
               key={m.id}
               member={m}

@@ -32,6 +32,7 @@ export type CompanionCard = {
   readonly evolved: boolean
   /** スキルの段（説明文の数を選ぶ。M24 の D3） */
   readonly tier: number
+  readonly legacySkill?: boolean
   readonly skillName: string
   readonly skillNote: string
   readonly skillRule: string | null
@@ -136,6 +137,7 @@ export function companionsView(save: Save, ctx: GameContext): CompanionsView {
           toNext: next === null ? null : Math.max(0, next - c.exp),
           evolved: info.evolved,
           tier: info.tier,
+          legacySkill: info.art === null,
           skillName: skillNameOf(info),
           skillNote: skillNoteOf(info, ctx.balance),
           skillRule: skillRuleOf(info, ctx.balance),

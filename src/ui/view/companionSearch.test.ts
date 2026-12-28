@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { veteran } from '../../../tests/fixtures/play.ts'
+import { enter, runOf, veteran } from '../../../tests/fixtures/play.ts'
 import { toPlainText } from '../../data/furigana.ts'
 import { loadContent } from '../../data/load.ts'
 import { at } from '../../game/array.ts'
@@ -99,4 +99,19 @@ describe('仲間一覧と編成の検索', () => {
       true,
     )
   })
+})
+
+it('旧ステージが残る間は新しい回復効果を検索に出さない', () => {
+  const save = enter(veteran(0, ['yuzaru-snow', 'kasakurage-cave']), ctx)
+  const legacy = { ...save, run: { ...runOf(save), legacySkills: true as const } }
+  const picks = partyPickView(legacy, forest, 0, null, ctx).list
+  const owned = companionsView(legacy, ctx).groups.flatMap((g) => g.cards)
+  for (const list of [picks, owned]) {
+    const rows = searchEntries(list, ctx)
+    expect(rows).toHaveLength(2)
+    for (const row of rows) {
+      expect(row.roles).toEqual([3])
+      expect(row.recovery).toBeNull()
+    }
+  }
 })

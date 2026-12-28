@@ -5,10 +5,11 @@ import type { AllyArt } from '../../game/balance.ts'
 import type { GameContext } from '../../game/context.ts'
 import { allyArt } from '../../game/party.ts'
 import { areaMonsterIds, areaRareIds, isRareMonster } from '../../game/stages.ts'
-import type { GenreId } from '../../game/types.ts'
+import type { CompanionSkillId, GenreId } from '../../game/types.ts'
 
 export type SearchItem = {
   readonly id: string
+  readonly legacySkill?: boolean
   readonly skillName: string
   readonly evolved: boolean
 }
@@ -40,6 +41,36 @@ export function emptyFilter(): SearchFilter {
 }
 
 type ArtName = AllyArt['n']
+const LEGACY: Record<CompanionSkillId, ArtName> = {
+  double: '2倍',
+  starUp: '星上げ',
+  favoriteCall: '得意呼び',
+  quickRead: '早読み',
+  cover: 'かばう',
+  persistDouble: '何度でも',
+  honki: '本気',
+  waveWall: '波の壁',
+  surpriseBox: 'びっくり箱',
+  tailwind: '追い風',
+  iceHeart: '氷の心',
+  shadowHide: '闇隠れ',
+  guardCircle: '守りの輪',
+  favoriteStar: '満ち潮',
+  resetAllies: '知恵の教え',
+  harvest: '実りの歌',
+  chain: '連携',
+  cheer: '応援',
+  endure: '踏ん張り',
+  hearth: '囲炉裏端',
+  oonigiwai: '大にぎわい',
+  resetSpells: '直し屋',
+  starRead: '星読み',
+  steadyDouble: '負けない2倍',
+  revive: '起こす',
+  openBook: '開く本',
+  shards: 'かけら集め',
+  expUp: '経験アップ',
+}
 const HEAL: readonly ArtName[] = ['湯けむり', '傘のしずく']
 const REVIVE: readonly ArtName[] = ['起こす', '囲炉裏端']
 
@@ -122,12 +153,14 @@ export function searchEntries(items: readonly SearchItem[], ctx: GameContext): S
     }
   }
   const entries: SearchEntry[] = []
-  for (const { id, skillName, evolved } of items) {
+  for (const { id, skillName, evolved, legacySkill } of items) {
     const monster = ctx.index.monsterById.get(id)
     const area = home.get(id)
     if (!monster || !area) continue
     const art = allyArt(id, evolved, ctx.balance, monster.skill)
-    const roles = art ? ROLES.flatMap((names, i) => (names.includes(art.n) ? [i] : [])) : []
+    // 移行前のステージを中断中なら、カードと同じ旧スキルで分類する。
+    const name = legacySkill ? LEGACY[monster.skill] : art?.n
+    const roles = name ? ROLES.flatMap((names, i) => (names.includes(name) ? [i] : [])) : []
     entries.push({
       id,
       skill: skillName,
@@ -137,7 +170,7 @@ export function searchEntries(items: readonly SearchItem[], ctx: GameContext): S
       evolved,
       roles,
       recovery:
-        art && HEAL.includes(art.n) ? 'heal' : art && REVIVE.includes(art.n) ? 'revive' : null,
+        name && HEAL.includes(name) ? 'heal' : name && REVIVE.includes(name) ? 'revive' : null,
       keys: [...searchKeys(monster.name), ...searchKeys(skillName)],
     })
   }

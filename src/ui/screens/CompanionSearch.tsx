@@ -24,10 +24,11 @@ import {
 import '../theme/companionSearch.css'
 
 type Props = {
+  scope?: ReadonlySet<string>
   items: readonly SearchItem[]
   ctx: GameContext
   mode: DisplayMode
-  onChange: (ids: ReadonlySet<string> | null) => void
+  onChange: (ids: ReadonlySet<string> | null, clearAll: boolean) => void
 }
 type Choice = 'skill' | 'genre' | 'area' | 'kind' | 'evo'
 const unique = (a: string[]) => [...new Set(a)].map((x) => [x, x] as const)
@@ -62,17 +63,18 @@ function filterTags(f: SearchFilter) {
   return tags
 }
 
-export default function CompanionSearch({ items, ctx, mode, onChange }: Props) {
+export default function CompanionSearch({ scope, items, ctx, mode, onChange }: Props) {
   const [filter, setFilter] = useState(emptyFilter)
   const [draft, setDraft] = useState<SearchFilter | null>(null)
   const tags = filterTags(filter)
   const entries = draft ? searchEntries(items, ctx) : []
-  const apply = (next: SearchFilter) => {
+  const apply = (next: SearchFilter, clearAll = false) => {
     const rows = entries.length ? entries : searchEntries(items, ctx)
     onChange(
       filterTags(next).length
         ? new Set(rows.filter((x) => matches(x, next)).map((x) => x.id))
         : null,
+      clearAll,
     )
     setFilter(next)
     setDraft(null)
@@ -94,7 +96,7 @@ export default function CompanionSearch({ items, ctx, mode, onChange }: Props) {
       </button>
       {tags.length > 0 && (
         <div className="cs-tags">
-          <button type="button" className="cs-clear" onClick={() => apply(emptyFilter())}>
+          <button type="button" className="cs-clear" onClick={() => apply(emptyFilter(), true)}>
             <Ruby mode={mode} text={say(S.clear)} />
           </button>
           {tags.map(({ label, query, remove }) => (
@@ -108,6 +110,7 @@ export default function CompanionSearch({ items, ctx, mode, onChange }: Props) {
         <SearchDialog
           mode={mode}
           entries={entries}
+          scope={scope}
           draft={draft}
           update={setDraft}
           apply={apply}
@@ -120,12 +123,14 @@ export default function CompanionSearch({ items, ctx, mode, onChange }: Props) {
 
 function SearchDialog({
   entries,
+  scope,
   mode,
   draft,
   update,
   apply,
   close,
 }: {
+  scope?: ReadonlySet<string>
   entries: SearchEntry[]
   mode: DisplayMode
   draft: SearchFilter
@@ -142,7 +147,7 @@ function SearchDialog({
   }, [])
   const count = (patch: Partial<SearchFilter>) => {
     const f = { ...draft, ...patch }
-    return entries.filter((e) => matches(e, f)).length
+    return entries.filter((e) => (!scope || scope.has(e.id)) && matches(e, f)).length
   }
   const n = count({})
   const roles = draft.roles

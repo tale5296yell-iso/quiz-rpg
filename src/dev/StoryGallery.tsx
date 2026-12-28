@@ -97,6 +97,7 @@ function CastleText({ scene, mode }: { scene: StoryScene; mode: DisplayMode }) {
   })
 }
 const castleChapters = [
+  [139, '魔王との会話から'],
   [146, '小さな木の下'],
   [205, 'こま'],
   [247, '小箱の光'],

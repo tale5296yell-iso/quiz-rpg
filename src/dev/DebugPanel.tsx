@@ -135,14 +135,23 @@ export default function DebugPanel({ state, dispatch, play, story, talking }: De
       </button>
       {open ? (
         <div className="mt-1 flex max-h-[70dvh] flex-col gap-2 overflow-auto rounded border border-stone-400 bg-stone-50/95 p-2">
-          {import.meta.env.VITE_STORY && (
-            <button
-              type="button"
-              className="min-h-14 shrink-0 rounded border border-stone-400 bg-white px-2"
-              onClick={() => window.location.assign('/?story&castle=328')}
-            >
-              お母さんとの再会から
-            </button>
+          {story !== null && (
+            <div className="grid grid-cols-2 gap-1">
+              <button
+                type="button"
+                className="min-h-14 rounded border border-stone-400 bg-white px-2"
+                onClick={() => window.location.assign('/?story&castle=139')}
+              >
+                魔王との会話から
+              </button>
+              <button
+                type="button"
+                className="min-h-14 rounded border border-stone-400 bg-white px-2"
+                onClick={() => window.location.assign('/?story&castle=328')}
+              >
+                お母さんとの再会から
+              </button>
+            </div>
           )}
           {trialArea !== undefined && (
             <button

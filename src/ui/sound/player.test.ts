@@ -316,6 +316,30 @@ describe('録音した曲', () => {
     }
   })
 
+  it('氷の城塞を頭から鳴らし、2周した後の戦闘からは補正後の位置に戻る', async () => {
+    const { clock, start, decode, createBufferSource } = recordedBrowser()
+    const getChannelData = vi.fn(() => new Float32Array(48000 * 36))
+    const ice = { duration: 36, sampleRate: 48000, numberOfChannels: 1, getChannelData }
+    decode.mockResolvedValueOnce(ice)
+    const player = await import('./player.ts')
+    player.setBgmEnabled(true)
+    player.setBgm({ id: 'ice', delayMs: 0 })
+    await vi.waitFor(() => expect(player.currentBgmId()).toBe('ice'))
+    expect(start).toHaveBeenLastCalledWith(0)
+    const loopStart = 0.085
+    const period = Math.round(33.48612 * 48000) / 48000
+    const bounds = { loop: true, loopStart, loopEnd: loopStart + period }
+    expect(createBufferSource.mock.results[0]?.value).toMatchObject(bounds)
+    clock.now = 2 * period + 1
+    player.setBgm({ id: 'battle', delayMs: 0 })
+    await vi.waitFor(() => expect(player.currentBgmId()).toBe('battle'))
+    clock.now = 80
+    player.setBgm({ id: 'ice', delayMs: 0 })
+    expect(start).toHaveBeenLastCalledWith(80, expect.closeTo(1, 6))
+    expect(createBufferSource.mock.results.at(-1)?.value).toMatchObject(bounds)
+    expect(getChannelData).toHaveBeenCalledOnce()
+  })
+
   it('道中だけを積算し、戦闘・無音を挟んで曲の終わりを越えたら折り返す', async () => {
     const { clock, start } = recordedBrowser()
     const player = await import('./player.ts')

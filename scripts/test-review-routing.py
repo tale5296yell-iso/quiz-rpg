@@ -100,17 +100,10 @@ class ReviewRouting(unittest.TestCase):
     def test_標準から外部確認や自動修正が始まらない(self):
         self.assertEqual(self.jobs["codex"]["if"],
                          "needs.gate.outputs.mode == 'codex' || needs.gate.outputs.mode == 'full'")
-        self.assertEqual(set(self.jobs), {"gate", "codex", "codex-fix"})
+        self.assertEqual(set(self.jobs), {"gate", "codex"})
         self.assertNotIn("claude", json.dumps(self.jobs).lower())
-        caller = self.jobs["codex-fix"]
-        self.assertEqual(caller["needs"], ["gate", "codex"])
-        self.assertIn("needs.gate.outputs.workflow == 'no'", caller["if"])
-        self.assertIn("needs.gate.outputs.mode == 'full'", caller["if"])
-        self.assertIn("needs.codex.outputs.requested == 'yes'", caller["if"])
-        fix = yaml.load((WORKFLOWS / "ai-fix.yml").read_text(), Loader=yaml.BaseLoader)
-        self.assertEqual(list(fix["on"]), ["workflow_call"])
-        self.assertEqual(set(caller["with"]), set(fix["on"]["workflow_call"]["inputs"]))
-        self.assertIn("inputs.review_mode == 'full'", fix["jobs"]["fix"]["if"])
+        for file in ("ai-fix.yml", "deep-review-fix.yml"):
+            self.assertFalse((WORKFLOWS / file).exists())
 
     def test_依頼時に対象を再照合し今回の投稿の記録だけを渡す(self):
         request = next(s["run"] for s in self.jobs["codex"]["steps"] if s.get("id") == "request")

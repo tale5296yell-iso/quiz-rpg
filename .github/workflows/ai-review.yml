@@ -4,7 +4,7 @@
 # 通常実装は独立した Codex サブエージェントが確認。Actions は区分だけを示し、外部へ依頼しない。
 # 重要箇所と review:full は GitHub の Codex、ワークフロー変更は Codex と本人が確認する。
 # 通常の文書だけの変更と小変更は省略する。過去の依頼ラベルは完了を証明しない。
-# ワークフロー変更では自動修正しない。下書きの PR では依頼しない。
+# 指摘は実装担当が確認する。自動修正は行わない。下書きの PR では依頼しない。
 #
 # Codex の GitHub アプリと、人の fine-grained PAT（AI_PUSH_TOKEN）が必要。
 # 変えられる値（リポジトリの Variables）：AI_REVIEW_SMALL_LINES（既定 30）
@@ -170,7 +170,7 @@ jobs:
           日本語で、P0・P1 の指摘だけを書いてください。"
           else
             echo "::warning::AI_PUSH_TOKEN が無いので、Codex を呼べません"
-            body="シークレット AI_PUSH_TOKEN が無いので、Codex を呼べませんでした（Codex はボットの呼びかけに応じない）。人が「@&#8203;codex review」と書いてください。"
+            body="シークレット AI_PUSH_TOKEN が無いので、Codex を呼べませんでした（Codex はボットの呼びかけに応じない）。人がコメントの1行目に「@&#8203;codex review」、2行目に「対象の版 $HEAD_SHA」と書いてください。"
           fi
           if [ "$WORKFLOW" = yes ] && [ "$MODE" = codex ]; then
             body+=$'\nワークフロー変更のため自動修正は見送ります。マージ前に本人の確認が必要です。'
@@ -182,22 +182,3 @@ jobs:
             at=$(jq -er '.created_at | strings | select(fromdateiso8601 > 0)' <<<"$posted")
             printf 'request_id=%s\nrequested_at=%s\nrequested=yes\n' "$id" "$at" >>"$GITHUB_OUTPUT"
           fi
-
-  codex-fix:
-    name: Codex の結果で1回だけ判定
-    needs: [gate, codex]
-    if: >-
-      !cancelled() && needs.gate.result == 'success' && needs.gate.outputs.workflow == 'no' &&
-      needs.gate.outputs.mode == 'full' && needs.codex.result == 'success' &&
-      needs.codex.outputs.requested == 'yes'
-    permissions:
-      contents: write
-      pull-requests: write
-      issues: write
-      id-token: write
-    uses: ./.github/workflows/ai-fix.yml
-    with:
-      review_mode: ${{ needs.gate.outputs.mode }}
-      codex_request_id: ${{ needs.codex.outputs.request_id }}
-      codex_requested_at: ${{ needs.codex.outputs.requested_at }}
-    secrets: inherit

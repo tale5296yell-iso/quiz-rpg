@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   act,
   answerRight,
+  answerWrong,
   battleOf,
   choose,
   enter,
@@ -15,6 +16,7 @@ import type { Save } from '../../data/saveSchema.ts'
 import { BALANCE } from '../../game/balance.ts'
 import { createGameContext } from '../../game/context.ts'
 import { playKey } from '../state/appState.ts'
+import { zakoWinPreview } from './outcomeView.ts'
 import { rewardArts } from './rewardArts.ts'
 
 const ctx = createGameContext(await loadContent(), BALANCE)
@@ -28,7 +30,13 @@ function finish(entered: Save) {
   let current = entered
   const onRoad: string[][] = []
   for (let i = 0; i < 150; i++) {
-    const from = answerRight(choose(current, ctx), ctx)
+    const asked = choose(current, ctx)
+    const from = answerRight(asked, ctx)
+    if (zakoWinPreview(from, ctx)?.skipSummary) {
+      const shown = rewardArts(from, { from: asked, key: playKey(from) }, ctx)
+      onRoad.push(shown.map((a) => a.name))
+      expect(rewardArts(from, null, ctx)).toEqual([])
+    }
     current = act(from, { type: 'next' }, ctx)
     if (battleOf(current).phase !== 'won') continue
     const tx = { from, key: playKey(current) }
@@ -42,7 +50,7 @@ function finish(entered: Save) {
       for (const art of arts) expect(toPlainText(art.label)).toBe(art.name)
       return { save: current, tx, onRoad, names: arts.map((a) => a.name) }
     }
-    onRoad.push(arts.map((a) => a.name))
+
     current = act(act(current, { type: 'next' }, ctx), { type: 'advance' }, ctx)
   }
   throw new Error('決着しません')
@@ -103,4 +111,31 @@ describe('報酬の常時技', () => {
     )
     expect(finish(act(trained, { type: 'advance' }, ctx)).names).toEqual(['巣立ち', '流れ星'])
   })
+})
+
+it('ぬしに負けたときも、与えたダメージによる経験値が増えた場合だけ出す', () => {
+  const gate = toBossGate(withBench([up, nest, star]), ctx)
+  const initial = act(gate, { type: 'advance' }, ctx)
+  for (const damageDealt of [0, 50]) {
+    const run = runOf(initial)
+    const weak = {
+      ...initial,
+      run: {
+        ...run,
+        members: run.members.map((m) => ({ ...m, hp: 1 })),
+        battle: { ...battleOf(initial), damageDealt },
+      },
+    }
+    let current: Save = weak
+    for (let i = 0; i < 40; i++) {
+      const from = answerWrong(choose(current, ctx), ctx)
+      current = act(from, { type: 'next' }, ctx)
+      if (battleOf(current).phase !== 'lost') continue
+      const names = rewardArts(current, { from, key: playKey(current) }, ctx).map((a) => a.name)
+      if (damageDealt) expect(names).toContain('経験アップ')
+      else expect(names).toEqual([])
+      break
+    }
+    expect(battleOf(current).phase).toBe('lost')
+  }
 })

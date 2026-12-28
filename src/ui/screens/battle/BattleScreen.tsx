@@ -337,7 +337,7 @@ export function BattleScreen(props: PlayProps) {
       }
     >
       <BattleScene
-        reward={won && <RewardArts save={save} ctx={ctx} state={state} />}
+        reward={winPreview?.skipSummary && <RewardArts save={save} ctx={ctx} state={state} />}
         view={view}
         catalog={ctx.content.art}
         backdrop={backdrop.name}

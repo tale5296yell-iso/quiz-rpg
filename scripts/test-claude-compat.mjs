@@ -225,3 +225,45 @@ test('ジョブの実行 id・実行回・版のどれかが違えば採用し�
 test('実行が1つも無ければ未確認', () => {
   assert.equal(evidenceOf([]), 'missing')
 })
+
+test('同一の実行の再試行に失敗・省略しても初回の必須指摘が残る', () => {
+  const { run, jobs } = entry({
+    id: 15,
+    steps: [findings],
+    run: { run_attempt: 3, conclusion: 'failure' },
+  })
+  const first = jobs[0]
+  for (const conclusion of ['failure', 'cancelled', 'skipped']) {
+    const calls = []
+    const get = (path) => {
+      if (path === `repos/${repo}/actions/runs?head_sha=${head}&per_page=100`) return [run]
+      const n = 3 - calls.length
+      assert.equal(path, `repos/${repo}/actions/runs/15/attempts/${n}/jobs?per_page=100`)
+      calls.push(n)
+      return n === 1 ? [first] : [{ ...first, run_attempt: n, steps: [], conclusion }]
+    }
+    assert.equal(claudeEvidence({ get, repo, head, number: 1 }), 'findings')
+    assert.deepEqual(calls, [3, 2, 1])
+  }
+})
+
+test('旧レビューの再実行履歴が欠けるか、対象と異なるときは保留する', () => {
+  const { run, jobs } = entry({
+    id: 15,
+    steps: [findings],
+    run: { run_attempt: 2, conclusion: 'failure' },
+  })
+  for (const bad of [
+    [],
+    [{ ...jobs[0], run_attempt: 2 }],
+    [{ ...jobs[0], head_sha: '2'.repeat(40) }],
+  ]) {
+    const get = (path) => {
+      if (path.includes('head_sha=')) return [run]
+      if (path.includes('/attempts/2/'))
+        return [{ ...jobs[0], run_attempt: 2, conclusion: 'failure' }]
+      return bad
+    }
+    assert.throws(() => claudeEvidence({ get, repo, head, number: 1 }), /再実行履歴/)
+  }
+})

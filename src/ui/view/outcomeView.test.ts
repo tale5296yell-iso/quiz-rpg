@@ -300,7 +300,9 @@ describe('stageLevelUps（ステージで上がったレベル。いその指摘
     const view = outcomeView(clear, game)
     if (!view?.cleared) throw new Error('ぬしに勝てません')
     expect(clear.events.some((e) => e.type === 'levelUp')).toBe(false)
-    expect(view.levelUps).toMatchObject([{ id: FIRST_COMPANION, to: evolve, evolved: true }])
+    expect(view.levelUps).toMatchObject([
+      { id: FIRST_COMPANION, to: evolve, evolved: true, growthNote: expect.stringContaining('→') },
+    ])
     expect(progressBefore(clear, FIRST_COMPANION, view, game)).toBe(0)
     expect(progressBefore(clear, second, view, game)).toBe(levelProgress(3000, BALANCE))
   })

@@ -194,10 +194,10 @@ export function Scene({
   const reduced = useReducedMotion()
   const screen = useScreenSize()
   const steps = sceneSteps(scene)
-  // 戦闘の画面の上に窓だけを重ねるのは、知恵比べと、ぬしの前の2回目から（1窓）。
+  // 戦闘の画面の上に窓だけを重ねるのは、知恵比べと、ぬしの前の2回目から。
   // ぬしと初めて話すときは、ぬしの部屋だけを見せる（いその決定 2026-12-14。どの ぬしも）
   const meeting = scene.kind === 'boss' && scene.first
-  // 一覧で再戦の一言を読むときは、戦闘画面の代わりに部屋と立ち絵を出す。
+  // 一覧で再戦の会話を読むときは、戦闘画面の代わりに部屋と立ち絵を出す。
   const showBoss = meeting || (gallery && scene.kind === 'boss')
   const over = scene.kind === 'tutorial' || (scene.kind === 'boss' && !showBoss)
   const [shown, setShown] = useState<Shown>(() => {

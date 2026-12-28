@@ -1,5 +1,6 @@
 // 場面を、出す順の並び（会話の窓・暗い画面の文・手紙）にする（M22 の D2・D4）。純粋関数。
 
+import { castleRematches, castleRetry } from '../text/castleStory.ts'
 import {
   PROLOGUE,
   STORY_BEFORE_WHISTLE,
@@ -169,6 +170,11 @@ export function sceneSteps(scene: StoryScene): readonly SceneStep[] {
   if (scene.kind === 'prologue') return pages(PROLOGUE)
   if (scene.kind === 'whistle') return talk(STORY_BEFORE_WHISTLE)
   if (scene.kind === 'tutorial') return talk(STORY_TUTORIAL[scene.part])
+  if (scene.kind === 'boss' && scene.areaId === 'castle' && !scene.first) {
+    const index = (Math.max(1, scene.clears ?? 1) - 1) % castleRematches.length
+    const lines = scene.cleared ? (castleRematches[index] ?? castleRematches[0]) : castleRetry
+    return talk(lines, null, { noFace: true })
+  }
   const chapter = STORY_CHAPTERS[scene.areaId]
   if (chapter === undefined) return []
   switch (scene.kind) {

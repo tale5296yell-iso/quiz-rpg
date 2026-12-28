@@ -24,6 +24,11 @@
   background: linear-gradient(#0f2419, #08100c 60%);
 }
 
+/* 魔王との会話の下で、ログや台詞に重なる操作だけ隠す。舞台の高さは変えない。 */
+.battle[data-castle-talk="true"] :is(.scene-gear, .mbtn, .msg-room) {
+  visibility: hidden;
+}
+
 /* 知恵比べは HP バーの代わりに残りの問題数を表示する。 */
 .battle:has(.ehp-quiz) {
   --plate-extra: 0px;

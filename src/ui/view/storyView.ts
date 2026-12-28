@@ -22,6 +22,8 @@ export type StoryScene =
       readonly areaId: string
       readonly first: boolean
       readonly cleared?: boolean
+      /** 城の再戦会話は、保存済みのクリア回数で選ぶ。 */
+      readonly clears?: number
       /** 初戦の前に手紙を読んで中断した。再開は手紙を閉じたところから */
       readonly afterLetter?: true
     }
@@ -273,6 +275,8 @@ function battleSceneOf(save: Save, areaId: string): StoryScene | null {
     if (event.isBoss) {
       const first: StoryScene = { kind: 'boss', areaId, first: true }
       const cleared = save.progress.clearedAreaIds.includes(areaId)
+      if (areaId === 'castle' && cleared)
+        return { ...first, first: false, cleared, clears: save.records[areaId]?.clears ?? 1 }
       if (seen(save, first) || cleared) return { ...first, first: false, cleared }
       return areaId === 'skytemple' && save.tutorial.seenTips.includes(letterTip(areaId))
         ? { ...first, afterLetter: true }

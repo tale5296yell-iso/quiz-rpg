@@ -723,11 +723,6 @@
 .wh-confirm-who {
   width: 100%;
 }
-.wh-confirm-who-head {
-  margin: 0 0 6px;
-  font-size: 14px;
-  color: #c4d4da;
-}
 .wh-confirm-faces {
   display: flex;
   flex-wrap: wrap;
@@ -772,4 +767,202 @@
 .wh-say,
 .wh-result-title {
   text-wrap: balance;
+}
+
+/* 笛を吹く前の抽選一覧。操作は一覧の外に置き、戻ったときに笛を吹かないようにする。 */
+.wh-odds-open {
+  cursor: pointer;
+  background: linear-gradient(#224b61, #112a40);
+  color: #ffe9a8;
+  border: 1px solid #bfa367;
+  border-radius: 10px;
+  font-weight: 700;
+  width: 100%;
+  min-height: 56px;
+  margin-top: 10px;
+}
+.wh-odds-open span {
+  margin-left: 8px;
+  font-size: 20px;
+}
+.wh-odds {
+  position: relative;
+  max-height: 100%;
+  width: min(100%, 440px);
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% -10%, #295069, transparent 60%),
+    linear-gradient(#142d40, #081929);
+  font-variant-numeric: tabular-nums;
+}
+.wh-odds > :not(.wh-odds-list) {
+  flex: none;
+}
+.wh-odds header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.wh-odds header .wh-icon {
+  width: 40px;
+  height: 40px;
+}
+.wh-odds h2 {
+  margin: 0;
+  font-size: 20px;
+  color: #ffe6a1;
+}
+.wh-odds header span {
+  margin-left: auto;
+  font-size: 14px;
+  color: #dbe5eb;
+}
+.wh-odds-summary {
+  border-block: 1px solid #b49658;
+  padding: 6px 8px 9px;
+  background: linear-gradient(90deg, transparent, #071929a1, transparent);
+}
+.wh-odds-summary div,
+.wh-odds-summary p {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  justify-content: center;
+}
+.wh-odds-summary div {
+  font-size: 15px;
+  justify-content: space-between;
+}
+.wh-odds-summary strong {
+  font-size: 24px;
+  color: #91f4d4;
+  white-space: nowrap;
+}
+.wh-odds-summary p {
+  margin: 4px 0 0;
+  color: #ffe099;
+  font-size: 14px;
+}
+.wh-odds-summary svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.wh-odds-list {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  min-height: 0;
+  padding: 0 3px;
+}
+.wh-odds-list h3 {
+  color: #ffe29b;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 4px;
+}
+.wh-odds-list h3:after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, #b5904b, transparent);
+}
+.wh-odds-list section + section {
+  margin-top: 16px;
+}
+.wh-odds-row {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 7px 5px;
+  border-bottom: 1px solid #8eb9d129;
+  font-weight: 700;
+}
+.wh-odds-row .wh-confirm-face {
+  width: 44px;
+  height: 44px;
+  background: radial-gradient(#508376, #193043);
+}
+.wh-odds-row small {
+  display: flex;
+  gap: 6px;
+  color: #ffda71;
+  align-items: center;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.wh-odds-row small b {
+  color: #ffe6b5;
+  font-size: 12px;
+  padding: 0 6px;
+  border-radius: 5px;
+  background: #754327;
+}
+.wh-odds-row i {
+  color: #9ab2c0;
+  font-style: normal;
+}
+.wh-odds-row strong {
+  color: #fff0ce;
+  font-size: 18px;
+}
+.wh-odds-list p {
+  font-size: 14px;
+  color: #bcd1df;
+  margin: 12px 0;
+}
+@media (max-width: 370px) {
+  .wh-odds {
+    padding-inline: 10px;
+  }
+  .wh-odds header .wh-icon {
+    display: none;
+  }
+  .wh-odds h2 {
+    font-size: 17px;
+  }
+  .wh-odds-summary div,
+  .wh-odds-row {
+    font-size: 14px;
+  }
+  .wh-odds-summary strong {
+    font-size: 20px;
+  }
+  .wh-odds-row {
+    gap: 6px;
+    padding-inline: 0;
+  }
+}
+
+@media (max-height: 450px) {
+  .wh-odds {
+    gap: 4px;
+    padding-block: 8px;
+  }
+  .wh-odds header .wh-icon {
+    display: none;
+  }
+  .wh-odds-summary {
+    padding-block: 0;
+  }
+  .wh-odds-summary p {
+    margin-top: 0;
+  }
+  .wh-odds-summary strong {
+    font-size: 18px;
+  }
+}
+@media (max-height: 315px) {
+  .wh-odds {
+    overflow-y: auto;
+  }
+  .wh-odds-list {
+    flex: none;
+    overflow: visible;
+  }
 }

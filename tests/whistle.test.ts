@@ -13,13 +13,14 @@ import { createGameContext } from '../src/game/context.ts'
 import { defeatExp, duplicateExp } from '../src/game/growth.ts'
 import { bondOf, companionInfo } from '../src/game/party.ts'
 import { levelFromExp } from '../src/game/progression.ts'
-import { seedRng } from '../src/game/random.ts'
+import { nextFloat, seedRng } from '../src/game/random.ts'
 import { isStageClearScene, stagePartyIds, watchingId } from '../src/game/stages.ts'
 import {
   firstWhistleReady,
   rollWhistle,
   whistleBlock,
   whistleCandidates,
+  whistleOdds,
 } from '../src/game/whistle.ts'
 import { deepFreeze } from './fixtures/deepFreeze.ts'
 import {
@@ -104,6 +105,84 @@ describe('笛の候補と、吹けない理由（D3）', () => {
   })
 })
 
+describe('呼び笛の確率と抽選', () => {
+  const other = 'mokomoko-forest'
+
+  it.each([
+    [0, 1],
+    [1, 0.65],
+    [2, 0.55],
+    [3, 0.5],
+    [4, 0.15],
+    [20, 0.15],
+  ])('来た回数が %i 回の通常の子とレアにそれぞれ同じ倍率を掛ける', (visits, weight) => {
+    for (const id of [FIRST_COMPANION, RARE]) {
+      const save = ready([other, id], COST, {
+        companions: visits ? [{ id, exp: 0, visits }] : [],
+      })
+      const odds = whistleOdds(save, forest, ctx)
+      const adjusted = id === RARE ? weight : 2 * weight
+      expect(odds.find((o) => o.id === id)?.probability).toBeCloseTo(adjusted / (2 + adjusted), 12)
+      expect(odds.find((o) => o.id === other)?.probability).toBeCloseTo(2 / (2 + adjusted), 12)
+    }
+  })
+
+  it.each([
+    [0, 1.4 / 5],
+    [1, 1 / 5],
+  ])('レアが %i 回のときの上限はぬしを除いて計算し、残りを通常の重みで分ける', (visits, cap) => {
+    const save = ready([FIRST_COMPANION, other, RARE], COST, {
+      clearedAreaIds: ['forest'],
+      companions: [
+        { id: FIRST_COMPANION, exp: 0, visits: 3 },
+        { id: other, exp: 0, visits: 4 },
+        ...(visits ? [{ id: RARE, exp: 0, visits }] : []),
+      ],
+    })
+    const odds = whistleOdds(save, forest, ctx)
+    const chance = (id: string) => odds.find((o) => o.id === id)?.probability
+    expect(chance(forest.bossId)).toBe(0.03)
+    expect(chance(RARE)).toBeCloseTo(0.97 * cap, 12)
+    const first = ((1 - cap) * 0.5) / (0.5 + 0.15)
+    expect(chance(FIRST_COMPANION)).toBeCloseTo(0.97 * first, 12)
+    expect(chance(other)).toBeCloseTo(0.97 * (1 - cap - first), 12)
+    // ぬしを先に引き、外れたら次の乱数で表示と同じ比率から選ぶ。
+    for (let seed = 1; seed <= 100; seed++) {
+      const [boss, next] = nextFloat(seedRng(seed))
+      const [roll, end] = nextFloat(next)
+      const id = roll < first ? FIRST_COMPANION : roll < 1 - cap ? other : RARE
+      expect(rollWhistle(seedRng(seed), save, forest, ctx, false)).toMatchObject(
+        boss < 0.03 ? { id: forest.bossId, rng: next } : { id, rng: end },
+      )
+    }
+  })
+
+  it('候補なしなら空、レアしかいなければぬし以外の確率をすべてレアに割り当てる', () => {
+    const cleared = { clearedAreaIds: ['forest'] }
+    expect(whistleOdds(ready([], COST, cleared), forest, ctx)).toEqual([])
+    expect(whistleOdds(ready([RARE], COST, cleared), forest, ctx)).toEqual([
+      { id: forest.bossId, kind: 'boss', probability: 0.03 },
+      { id: RARE, kind: 'rare', probability: 0.97 },
+    ])
+  })
+
+  it('10回外した後は乱数を使わずぬしだけ。初回無料の笛なら天井もぬしも対象外', () => {
+    const save = ready([FIRST_COMPANION, RARE], COST, {
+      clearedAreaIds: ['forest'],
+      whistle: { given: true, pity: { forest: 10 } },
+    })
+    expect(whistleOdds(save, forest, ctx)).toEqual([
+      { id: forest.bossId, kind: 'boss', probability: 1 },
+    ])
+    expect(rollWhistle(7, save, forest, ctx, false)).toEqual({
+      id: forest.bossId,
+      kind: 'boss',
+      rng: 7,
+    })
+    expect(rollWhistle(7, save, forest, ctx, true)?.id).toBe(RARE)
+  })
+})
+
 describe('続きからを残した呼び笛', () => {
   it.each(['forest', 'cave'])(
     '森で問題を開き、%sで呼んだ子は空きがあっても控え。保存して同じ問題に答えられる',
@@ -182,7 +261,7 @@ describe('笛を吹く（D3）', () => {
     expect(next.progress.party).toEqual(save.progress.party)
   })
 
-  it('まだ仲間でない子を優先しない（仲間の子も同じ重みで来る）', () => {
+  it('まだ仲間でない子がいても、すでに仲間の子も来ることがある', () => {
     const save = ready(['mokomoko-forest', FIRST_COMPANION])
     const ids = new Set<string>()
     for (let seed = 1; seed <= 60; seed++) ids.add(lastWhistle(blow(save, seed)).companionId)

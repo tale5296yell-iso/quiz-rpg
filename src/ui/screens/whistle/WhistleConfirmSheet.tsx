@@ -3,6 +3,7 @@
 // 中身：笛の絵・「呼び笛を 吹く？」・使う かけらと前→後・来るかも しれない子の顔・［やめる］［吹く！］。
 // 判断は whistleConfirmView（純粋関数）。
 
+import { useState } from 'react'
 import { toPlainText } from '../../../data/furigana.ts'
 import type { ArtCatalog } from '../../../data/schema.ts'
 import type { DisplayMode } from '../../../game/types.ts'
@@ -33,7 +34,110 @@ export function WhistleConfirmSheet({
   readonly onCancel: () => void
   readonly onGo: () => void
 }) {
-  useDialogBack(onCancel)
+  const [details, setDetails] = useState(false)
+  const back = () => setDetails(false)
+  useDialogBack(details ? back : onCancel)
+  if (details) {
+    return (
+      <div className="qmodal wh-confirm">
+        <button
+          type="button"
+          className="wh-confirm-back"
+          aria-hidden="true"
+          tabIndex={-1}
+          onClick={back}
+        />
+        <Window className="qmodal-win wh-odds" role="dialog" ariaModal>
+          <header>
+            <WhistleIcon />
+            <h2 className="ruby-lines">
+              <Ruby text={say(WHISTLE.oddsTitle)} mode={mode} />
+            </h2>
+            <span className="ruby-lines">
+              <Ruby text={view.areaName} mode={mode} />
+            </span>
+          </header>
+          <div className="wh-odds-summary">
+            <div className="ruby-lines">
+              <Ruby text={say(WHISTLE.oddsNew)} mode={mode} />
+              <strong>{view.nextNew}</strong>
+            </div>
+            <p className="ruby-lines">
+              <Icon name="crown" />
+              <Ruby
+                text={
+                  view.bossIn === null
+                    ? say(WHISTLE.oddsLocked)
+                    : view.bossIn === 1
+                      ? say(WHISTLE.oddsSure)
+                      : say(WHISTLE.oddsUntil, { n: view.bossIn })
+                }
+                mode={mode}
+              />
+            </p>
+          </div>
+          <div className="wh-odds-list">
+            {[true, false].map((fresh) => {
+              const rows = view.chances.filter((c) => (c.bond === 0) === fresh)
+              if (!rows.length) return null
+              return (
+                <section key={String(fresh)}>
+                  <h3 className="ruby-lines">
+                    <Ruby text={say(fresh ? WHISTLE.oddsFresh : WHISTLE.oddsOwned)} mode={mode} />
+                  </h3>
+                  {rows.map(({ monster: m, kind, bond, percent }) => (
+                    <div className="wh-odds-row" key={m.id}>
+                      <span className="wh-confirm-face">
+                        <MonsterFace
+                          art={m.art}
+                          catalog={catalog}
+                          label=""
+                          className="face-art face-emoji"
+                        />
+                      </span>
+                      <div>
+                        <Ruby text={m.name} mode={mode} />
+                        {(bond > 0 || kind !== 'zako') && (
+                          <small>
+                            {kind !== 'zako' && (
+                              <b>
+                                <Ruby
+                                  text={say(kind === 'rare' ? WHISTLE.oddsRare : WHISTLE.oddsBoss)}
+                                  mode={mode}
+                                />
+                              </b>
+                            )}
+                            {bond > 0 && (
+                              <span>
+                                {'★'.repeat(bond)}
+                                <i>{'☆'.repeat(3 - bond)}</i>
+                              </span>
+                            )}
+                          </small>
+                        )}
+                      </div>
+                      <strong>{percent}</strong>
+                    </div>
+                  ))}
+                </section>
+              )
+            })}
+            <p className="ruby-lines">
+              <Ruby text={say(WHISTLE.oddsHint)} mode={mode} />
+            </p>
+            {view.chances.length > 1 && (
+              <p className="ruby-lines">
+                <Ruby text={say(WHISTLE.oddsRound)} mode={mode} />
+              </p>
+            )}
+          </div>
+          <CmdButton onClick={back}>
+            <Ruby text={say(WHISTLE.oddsBack)} mode={mode} />
+          </CmdButton>
+        </Window>
+      </div>
+    )
+  }
   return (
     <div className="qmodal wh-confirm">
       {/* 窓の外を押したら やめる */}
@@ -68,9 +172,6 @@ export function WhistleConfirmSheet({
         </div>
         {view.faces.length > 0 ? (
           <div className="wh-confirm-who">
-            <p className="wh-confirm-who-head ruby-lines">
-              <Ruby text={say(WHISTLE.confirmWho)} mode={mode} />
-            </p>
             <div className="wh-confirm-faces">
               {view.faces.map((m) => (
                 <span key={m.id} className="wh-confirm-face">
@@ -83,6 +184,14 @@ export function WhistleConfirmSheet({
                 </span>
               ))}
             </div>
+            <button
+              className="wh-odds-open ruby-lines"
+              type="button"
+              onClick={() => setDetails(true)}
+            >
+              <Ruby text={say(WHISTLE.oddsButton)} mode={mode} />
+              <span aria-hidden="true"> ›</span>
+            </button>
           </div>
         ) : null}
         <p className="m-0 font-bold text-amber-200 ruby-lines">

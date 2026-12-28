@@ -37,8 +37,6 @@ export const castlePictures = [
   'drawing',
   'blank',
   'reply',
-  'k14',
-  'k15',
   'star',
   'travelhat',
   'ice',

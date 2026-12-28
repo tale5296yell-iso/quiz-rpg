@@ -35,8 +35,6 @@ import img_k9 from './assets/castle/k9.webp'
 import img_k10 from './assets/castle/k10.webp'
 import img_k11 from './assets/castle/k11.webp'
 import img_k12 from './assets/castle/k12.webp'
-import img_k14 from './assets/castle/k14.webp'
-import img_k15 from './assets/castle/k15.webp'
 import img_map from './assets/castle/map.webp'
 import img_pouch from './assets/castle/pouch.webp'
 import img_reply from './assets/castle/reply.webp'
@@ -47,13 +45,10 @@ import img_tea from './assets/castle/tea.webp'
 import img_top from './assets/castle/top.webp'
 import img_travelhat from './assets/castle/travelhat.webp'
 import img_two from './assets/castle/two.webp'
-import sfx_call from './assets/foley/call.mp3'
 import sfx_click from './assets/foley/click.mp3'
 import sfx_climb from './assets/foley/climb.mp3'
 import sfx_cup from './assets/foley/cup.mp3'
 import sfx_horn from './assets/foley/horn.mp3'
-import sfx_owl from './assets/foley/owl.mp3'
-import sfx_reply from './assets/foley/reply.mp3'
 import songbirds from './assets/foley/songbirds.mp3'
 import step from './assets/foley/step.mp3'
 import sfx_steps from './assets/foley/steps.mp3'
@@ -77,8 +72,6 @@ export const images: Readonly<Record<string, string>> = {
   k10: img_k10,
   k11: img_k11,
   k12: img_k12,
-  k14: img_k14,
-  k15: img_k15,
   k2: img_k2,
   k4: img_k4,
   k5: img_k5,
@@ -110,15 +103,11 @@ export const images: Readonly<Record<string, string>> = {
 }
 export const sounds: Readonly<Record<string, string>> = {
   step,
-  distant: sfx_call,
   farewell: sfx_horn,
   climb: sfx_climb,
-  reply: sfx_reply,
-  call: sfx_call,
   click: sfx_click,
   cup: sfx_cup,
   horn: sfx_horn,
   songbirds,
-  owl: sfx_owl,
   steps: sfx_steps,
 }

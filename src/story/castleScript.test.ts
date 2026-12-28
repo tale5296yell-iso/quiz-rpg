@@ -471,6 +471,18 @@ it('小箱は最後の一枚をはめてから光る。ふたが開く間は自�
   }
 })
 
+it('秋の父が待ち望むのは十三歳の誕生日で、到着を待つのは出発後の願い', () => {
+  const autumn = finale
+    .filter((p) => p.id === 172)
+    .map((p) => toPlainText(p.text))
+    .join('')
+  expect(autumn.replaceAll(' ', '')).toContain('いそが十三になるのが、待ち遠しい')
+  const letter = castleLetter.lines.map(toPlainText).join('')
+  expect(letter).toMatch(
+    /三つ目のカップ.*歩けるうちに.*十三になって、うちを出たらな。.*いそは、まだかな/,
+  )
+})
+
 it('父が最初にかける言葉は前後に二行ずつ間を空け、結びの二行と分ける', () => {
   const lines = castleLetter.lines.map(toPlainText)
   const i = lines.indexOf('よく来たな、いそ。')

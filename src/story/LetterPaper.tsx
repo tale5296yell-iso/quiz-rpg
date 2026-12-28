@@ -140,18 +140,23 @@ function InkFilter({
 export function LetterSheet({
   letter,
   mode,
+  excerpt,
 }: {
   readonly letter: StoryLetter
   readonly mode: DisplayMode
+  readonly excerpt?: { from: string; count?: number }
 }) {
   const hand = handForLetter(letter)
-  const lines = handLines(letter.lines, hand)
+  // 字の形は全文中の位置で決まる。筆跡を作ってから該当する行だけを抜き出す。
+  const start = excerpt ? letter.lines.indexOf(excerpt.from) : 0
+  const end = excerpt?.count === undefined ? letter.lines.length : start + excerpt.count
+  const lines = handLines(letter.lines, hand).slice(start, end)
   // 一覧と開いた手紙とで、筆跡が同じでもにじみの有無が違うことがある。
   const filterId = `lt-ink-${useId()}`
   return (
     <div className={letter.sandy ? 'lt-paper lt-sandy' : 'lt-paper'}>
       <div className="sr-only">
-        {letter.lines.map((line, index) => (
+        {letter.lines.slice(start, end).map((line, index) => (
           // biome-ignore lint/suspicious/noArrayIndexKey: 空行を含む手紙の順序は固定
           <p key={index}>{toPlainText(line)}</p>
         ))}

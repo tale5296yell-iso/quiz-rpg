@@ -864,6 +864,7 @@
   .cq[data-intro="true"] .cq-frame,
   .cq[data-line="146"] .cq-frame[data-art="garden"],
   .cq[data-line="252"] .cq-frame[data-art="seal"],
+  .cq .cq-frame[data-art="reply"],
   .cq[data-line="319"] .cq-frame[data-art="home"] {
     animation: cq-enter 0.93s ease-in-out both;
   }
@@ -933,25 +934,15 @@
   top: 52%;
   left: 50%;
   translate: -50% -50%;
-  width: min(85cqw, 56cqh, 390px);
-  padding: 2.2em 1.6em;
-  background: linear-gradient(110deg, #fffbeb, #f5e6c6 60%, #ebd5ae);
-  color: #45301e;
-  box-shadow:
-    0 5px 18px #25100088,
-    inset 0 0 27px #bb803048;
-  font:
-    clamp(11px, min(4.1cqw, 2.1cqh), 18px) / 1.9 "Iso Letter",
-    serif;
+  width: min(92cqw, 78cqh, 420px);
   rotate: -3deg;
-  text-shadow: none;
 }
-.cq-signed p {
-  text-wrap: balance;
+.cq-signed .lt-paper {
+  animation: none;
+  overflow: visible;
 }
-.cq-signed .cq-signature {
-  margin-top: 1.5em;
-  text-align: right;
+.cq-signed .lt-line {
+  font-size: min(1em, (92cqw - 40px) / 13, 3.4cqh);
 }
 .cq-frame:has(.cq-signed) > .cq-picture {
   opacity: 0.18;

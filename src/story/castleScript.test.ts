@@ -396,7 +396,8 @@ it('魔王初勝利は広間と手元の重なる間に送れず、無言の絵�
 
 it('小箱は最後の一枚をはめてから光る。ふたが開く間は自動で待ち、宛名と手紙は自分で送る', () => {
   const cuts = finale.filter((p) => p.id >= 245 && p.id <= 252)
-  expect(cuts.filter((p) => p.sound).map((p) => [p.id, p.sound])).toEqual([
+  const openingSounds = finale.filter((p) => p.id >= 245 && p.id <= 258 && p.sound)
+  expect(openingSounds.map((p) => [p.id, p.sound])).toEqual([
     [247, 'click'],
     [248, 'click'],
   ])
@@ -423,6 +424,14 @@ it('小箱は最後の一枚をはめてから光る。ふたが開く間は自�
       expect(interludeMs(p, true)).toBeNull()
     }
   }
+})
+
+it('父が最初にかける言葉は前後に二行ずつ間を空け、結びの二行と分ける', () => {
+  const lines = castleLetter.lines.map(toPlainText)
+  const i = lines.indexOf('よく来たな、いそ。')
+  expect(lines[i - 3]).toContain('最初になんて声をかけようかって。')
+  expect(lines.slice(i - 2, i + 3)).toEqual(['', '', 'よく来たな、いそ。', '', ''])
+  expect(lines[i + 3]).toBe('おれの地図は、ここまでだ。')
 })
 
 it('手紙の結びといその朗読は同じ二行で、白紙の意味は問いかけのままにする', () => {

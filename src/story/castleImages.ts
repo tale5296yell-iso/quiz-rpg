@@ -53,7 +53,6 @@ import sfx_climb from './assets/foley/climb.mp3'
 import sfx_cup from './assets/foley/cup.mp3'
 import sfx_horn from './assets/foley/horn.mp3'
 import sfx_owl from './assets/foley/owl.mp3'
-import paper from './assets/foley/paper.mp3'
 import sfx_reply from './assets/foley/reply.mp3'
 import songbirds from './assets/foley/songbirds.mp3'
 import step from './assets/foley/step.mp3'
@@ -110,7 +109,6 @@ export const images: Readonly<Record<string, string>> = {
   b9,
 }
 export const sounds: Readonly<Record<string, string>> = {
-  paper,
   step,
   distant: sfx_call,
   farewell: sfx_horn,

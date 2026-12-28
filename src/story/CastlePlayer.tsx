@@ -26,7 +26,7 @@ import {
 } from './castleScript.ts'
 import { waitForHand } from './castleVictory.ts'
 import { castleText } from './glue.ts'
-import { LetterPaper } from './LetterPaper.tsx'
+import { LetterPaper, LetterSheet } from './LetterPaper.tsx'
 import { readLetter } from './logEntries.ts'
 import { Scene } from './Scene.tsx'
 import { useStoryLog } from './StoryLog.tsx'
@@ -384,12 +384,13 @@ function CastlePlayer({
         )}
         {id >= 252 && id <= 256 && (
           <div className="cq-signed" key={id < 254 ? 'hand' : 'map'} aria-hidden="true">
-            {(id < 254 ? bedside : farewell).map((line) => (
-              <p key={line}>{toPlainText(line)}</p>
-            ))}
-            {id >= 254 && (
-              <p className="cq-signature">{toPlainText(castleLetter.lines.at(-1) ?? '')}</p>
-            )}
+            <LetterSheet
+              letter={castleLetter}
+              mode={mode}
+              excerpt={
+                id < 254 ? { from: bedside[0], count: bedside.length } : { from: farewell[0] }
+              }
+            />
           </div>
         )}
         {actor && (

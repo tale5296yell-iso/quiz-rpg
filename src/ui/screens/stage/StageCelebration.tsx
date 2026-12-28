@@ -112,7 +112,13 @@ function Report({
             <NextLevelBar member={m} d={0} mode={mode} />
             {up && <AttackGrowth attack={up.attack} mode={mode} />}
             {up?.evolved && (
-              <EvolvedLines monster={m.monster} tier={up.tier} mode={mode} artName={up.artName} />
+              <EvolvedLines
+                monster={m.monster}
+                tier={up.tier}
+                mode={mode}
+                artName={up.artName}
+                growthNote={up.growthNote}
+              />
             )}
           </div>
         )

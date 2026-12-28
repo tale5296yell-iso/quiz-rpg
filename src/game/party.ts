@@ -174,14 +174,26 @@ export type CompanionInfo = {
 export function companionInfo(save: Save, id: string, ctx: GameContext): CompanionInfo | null {
   const monster = ctx.index.monsterById.get(id)
   if (monster === undefined) return null
-  const { balance } = ctx
-  const level = companionLevel(save, id, balance)
+  const level = companionLevel(save, id, ctx.balance)
   const visits = save.progress.companions.find((c) => c.id === id)?.visits ?? 1
+  return companionAtLevel(monster, level, visits, modernSkills(save), ctx)
+}
+
+/** 進化前後の比較にも、戦闘と同じ仲良し補正を使う。 */
+export function companionAtLevel(
+  monster: Monster,
+  level: number,
+  visits: number,
+  modern: boolean,
+  ctx: GameContext,
+): CompanionInfo {
+  const { balance } = ctx
+  const { id } = monster
   const bond = bondOf(visits, balance)
   const evolved = isEvolved(level, balance)
   const rank = rankOf(id, ctx)
   const tier = skillTier(monster.skill, rank, evolved)
-  const art = modernSkills(save) ? allyArt(id, evolved, balance, monster.skill) : null
+  const art = modern ? allyArt(id, evolved, balance, monster.skill) : null
   const star2 = bond >= 2 ? star2Kind(monster.skill, rank, balance, art) : null
   const hpSteps = (bond >= 3 ? 1 : 0) + (star2 === 'maxHp' ? 1 : 0)
   const shards = balance.party.skills.shards

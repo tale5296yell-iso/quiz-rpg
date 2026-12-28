@@ -13,16 +13,20 @@ import {
   skillCooldown,
   star2Kind,
 } from '../../game/party.ts'
-import { nextLevelExp } from '../../game/progression.ts'
+import { levelProgress, nextLevelExp } from '../../game/progression.ts'
 import { areaMonsterIds, areaRareIds } from '../../game/stages.ts'
 import { skillNameOf, skillNoteOf, skillRuleOf } from '../../text/allyArts.ts'
+import { skillGrowth } from '../../text/skillGrowth.ts'
 import { levelAttackRate } from './attackView.ts'
 
 export type CompanionCard = {
   readonly id: string
+  readonly area: Area
+  readonly progress: number
   readonly monster: Monster
   readonly level: number
   readonly attackRate: string
+  readonly currentHp: number
   readonly maxHp: number
   readonly bond: 1 | 2 | 3
   /** 次の★まで あと何回 来ればよいか（★3 なら null） */
@@ -33,6 +37,8 @@ export type CompanionCard = {
   /** スキルの段（説明文の数を選ぶ。M24 の D3） */
   readonly tier: number
   readonly legacySkill?: boolean
+  readonly evolutionLevel: number
+  readonly skillGrowth: string
   readonly skillName: string
   readonly skillNote: string
   readonly skillRule: string | null
@@ -127,9 +133,12 @@ export function companionsView(save: Save, ctx: GameContext): CompanionsView {
       return [
         {
           id: c.id,
+          area,
+          progress: levelProgress(c.exp, ctx.balance),
           monster: info.monster,
           level: info.level,
           attackRate: levelAttackRate(info.level, ctx.balance),
+          currentHp: save.run?.members.find((m) => m.id === c.id)?.hp ?? info.maxHp,
           maxHp: info.maxHp,
           bond: info.bond,
           nextBondIn:
@@ -138,6 +147,8 @@ export function companionsView(save: Save, ctx: GameContext): CompanionsView {
           evolved: info.evolved,
           tier: info.tier,
           legacySkill: info.art === null,
+          evolutionLevel: ctx.balance.party.evolveLevel,
+          skillGrowth: skillGrowth(info, ctx),
           skillName: skillNameOf(info),
           skillNote: skillNoteOf(info, ctx.balance),
           skillRule: skillRuleOf(info, ctx.balance),

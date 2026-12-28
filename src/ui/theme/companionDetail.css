@@ -1,0 +1,420 @@
+/* 仲間一覧と編成の共通の窓。狭い端末や長い説明だけ中身をスクロールする。 */
+.sheetm-wrap.zk-detail-wrap:has(.cp-detail) {
+  padding-top: max(8px, env(safe-area-inset-top));
+  align-items: center;
+  justify-content: center;
+}
+.cp-detail.win.sheetm {
+  width: min(100%, 560px);
+  max-height: 100%;
+  height: min(100%, 890px);
+  padding: 3px 3px 10px;
+  gap: 8px;
+  background:
+    linear-gradient(145deg, #1b394b, #0b1e2e 74%) padding-box,
+    var(--q-frame) border-box;
+}
+.cp-detail .cbtn {
+  flex: none;
+  width: calc(100% - 18px);
+  align-self: center;
+}
+.cp-scroll {
+  min-height: 0;
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #ab9466 transparent;
+}
+.cp-portrait {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  width: 100%;
+  padding: 8px 10px 20px;
+  background: radial-gradient(ellipse, #4c806d, #0d2739);
+  border: 0;
+  color: #fff5ce;
+}
+.cp-scene {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-size: cover;
+}
+.cp-portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg, #172f40 0%, transparent 22%),
+    radial-gradient(ellipse, transparent 35%, #031b3269);
+  z-index: -1;
+}
+.cp-detail .zk-detail-art {
+  height: clamp(155px, 100dvh - 605px, 300px);
+  --art-scale-cap: 1;
+}
+.cp-glass {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  background: #071b2cd9;
+  border: 1px solid #fce4a0;
+  border-radius: 50%;
+}
+.cp-name {
+  padding: 0 6px 8px;
+  text-align: center;
+  background: linear-gradient(#172f40, transparent);
+  position: relative;
+}
+.cp-name .sheetm-title {
+  font-size: clamp(20px, 5.8vw, 26px);
+  margin: 0;
+  line-height: 1.38;
+  word-break: normal;
+}
+.cp-lv {
+  font-size: 16px;
+  margin-left: 10px;
+  color: #fff6d5;
+}
+.cp-quote {
+  font-size: 15px;
+  color: #f5ecda;
+  line-height: 1.55;
+  text-wrap: balance;
+  margin: 3px 0 0;
+}
+.cp-quote::before {
+  content: "「";
+}
+.cp-quote::after {
+  content: "」";
+}
+.cp-scroll[data-zoom="true"] .zk-detail-art {
+  height: min(66dvh, 100cqw, 510px);
+}
+.cp-scroll[data-zoom="true"] .cp-name {
+  padding-bottom: 18px;
+}
+.cp-numbers {
+  margin: 0 10px;
+  border-block: 1px solid #ab9162;
+  background: #07192370;
+  padding: 8px 5px;
+}
+.cp-values {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+}
+.cp-values p {
+  margin: 0;
+  text-align: center;
+  font-size: clamp(15px, 4.35vw, 19px);
+  font-weight: 800;
+  line-height: 1.5;
+}
+.cp-values p + p {
+  border-left: 1px solid #938662;
+}
+.cp-values svg,
+.cp-ready svg {
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 5px;
+  width: 21px;
+  height: 21px;
+}
+.cp-hp-bonus {
+  font-size: 14px;
+  color: #adf1b8;
+  display: block;
+}
+.cp-growth {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #dceaf2;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 5px 9px 0;
+}
+.cp-growth p.ruby-lines {
+  margin: 0;
+}
+.cp-growth > span {
+  flex: 1;
+  max-width: 150px;
+  height: 7px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #05121e;
+  box-shadow: 0 1px #36546a;
+}
+.cp-growth i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(#fff2af, #ecae45 60%, #a6681d);
+  border-radius: 8px;
+}
+.cp-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #091b2c;
+  border: 1px solid #937a4a;
+  border-radius: 10px;
+  margin: 10px 10px 0;
+}
+.cp-switch button {
+  position: relative;
+  min-height: 56px;
+  padding: 2px;
+  font-size: clamp(15px, 4.2vw, 18px);
+  color: #f8edd3;
+  font-weight: 800;
+  background: none;
+  border: 0;
+  border-radius: 8px;
+}
+.cp-switch [aria-pressed="true"] {
+  color: #39220f;
+  text-shadow: 0 1px #fff3c2;
+  background: linear-gradient(#ffeeb4, #f5c05a);
+  box-shadow: inset 0 0 0 2px #ffe498;
+}
+.cp-switch [aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 7px solid transparent;
+  border-top-color: #ffe498;
+}
+.cp-bond-stars {
+  display: inline-flex;
+  gap: 2px;
+  margin-left: 6px;
+  font-size: 17px;
+}
+.cp-star-on {
+  color: var(--q-gold);
+}
+.cp-star-off {
+  color: #b2c2cc;
+}
+[aria-pressed="true"] .cp-bond-stars span {
+  color: #5a340a;
+}
+.cp-skills,
+.cp-friendship {
+  padding: 6px 16px 0;
+  font-size: clamp(15px, 4.1vw, 18px);
+  line-height: 1.55;
+  font-weight: 600;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.cp-skills section {
+  padding: 7px 0;
+}
+.cp-skills section + section {
+  border-top: 1px solid #c8ae6b66;
+}
+.cp-skills h3 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  color: var(--q-gold);
+  font-weight: 700;
+}
+.cp-skills h3 b {
+  color: #fff5d9;
+  font-size: 1.2em;
+}
+.cp-token {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 31px;
+  height: 31px;
+  color: #fff5d4;
+  border: 1px solid #ffe0a2;
+  border-radius: 50%;
+  background: radial-gradient(at 40% 20%, #417866, #143932);
+  box-shadow: 0 1px 3px #0007;
+}
+.cp-skills section + section .cp-token {
+  background: radial-gradient(at 40% 20%, #3965a2, #202743);
+}
+.cp-token svg {
+  width: 22px;
+  height: 22px;
+}
+.cp-skills section p,
+.cp-bond-about {
+  margin: 4px 0 0;
+  color: #e4eef3;
+}
+.cp-skills section .cp-ready {
+  color: #ffe39b;
+}
+.cp-ready svg {
+  width: 18px;
+  height: 18px;
+}
+.cp-bond-about {
+  margin-bottom: 6px;
+}
+.cp-friendship .cp-bond-steps li {
+  font-size: 15px;
+  line-height: 1.45;
+}
+.cp-friendship .cp-step-off {
+  color: #dbe6f0;
+}
+.cp-friendship .cp-step-off .cp-step-star {
+  color: #b3c6d6;
+}
+.cp-friendship .cp-step-state,
+.cp-friendship .cp-bond-after {
+  font-size: 14px;
+}
+@media (max-height: 760px) {
+  .cp-detail .zk-detail-art {
+    height: clamp(115px, 100dvh - 569px, 190px);
+  }
+  .cp-portrait {
+    padding-block: 6px 14px;
+  }
+  .cp-quote {
+    margin-top: 0;
+  }
+  .cp-name {
+    padding-bottom: 4px;
+  }
+  .cp-numbers {
+    padding-block: 4px;
+  }
+  .cp-growth {
+    margin-top: 2px;
+  }
+  .cp-switch {
+    margin-top: 6px;
+  }
+  .cp-skills {
+    padding-top: 4px;
+    line-height: 1.42;
+  }
+  .cp-skills section {
+    padding-block: 5px;
+  }
+}
+@media (max-width: 365px) {
+  .cp-skills,
+  .cp-friendship {
+    padding-inline: 10px;
+  }
+  .cp-values svg {
+    width: 17px;
+    height: 17px;
+  }
+  .cp-switch {
+    margin-inline: 6px;
+  }
+  .cp-bond-stars {
+    font-size: 15px;
+    margin-left: 3px;
+  }
+}
+
+.cp-detail .cp-friendship p,
+.cp-detail .cp-skills section p,
+.cp-detail .cp-step-text {
+  line-height: 1.55;
+}
+.cp-detail .cp-friendship:has(ruby) p,
+.cp-detail .cp-skills:has(ruby) section p,
+.cp-friendship:has(ruby) .cp-step-text {
+  line-height: 1.9;
+}
+.cp-scroll[data-zoom="true"] {
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+}
+.cp-scroll[data-zoom="true"] .cp-portrait {
+  flex: none;
+}
+.cp-scroll[data-zoom="true"] .cp-name {
+  background: linear-gradient(#172f40, transparent);
+}
+.cp-scroll[data-zoom="true"] .cp-scene {
+  mask-image: linear-gradient(transparent, #000 17%);
+}
+@media (max-height: 700px) {
+  .cp-detail .cp-skills section p {
+    line-height: 1.42;
+  }
+  .cp-detail .cp-skills:has(ruby) section p {
+    line-height: 1.85;
+  }
+  .cp-detail .cp-ready {
+    font-size: 14px;
+  }
+  .cp-quote {
+    font-size: 14px;
+  }
+  .cp-skills section {
+    padding-block: 3px;
+  }
+}
+.cp-detail .cp-skills .cp-evolution {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: #ffe7b2;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.6;
+  flex-wrap: wrap;
+  row-gap: 1px;
+}
+.cp-evolution strong {
+  color: #caeaff;
+  border: 1px solid #669baa;
+  background: #163951;
+  padding: 0 7px;
+  border-radius: 7px;
+  font-size: 14px;
+}
+.cp-evolution[data-evolved="true"] strong {
+  color: #8dffd2;
+  background: #103c38;
+  border-color: #56b499;
+}
+.cp-scroll[data-zoom="false"]:has(ruby) .zk-detail-art {
+  height: clamp(110px, 100dvh - 654px, 262px);
+}
+@media (max-height: 760px) {
+  .cp-scroll[data-zoom="false"]:has(ruby) .zk-detail-art {
+    height: clamp(104px, 100dvh - 617px, 160px);
+  }
+}
+@media (max-width: 365px) {
+  .cp-detail .cp-skills .cp-evolution {
+    gap: 4px;
+    font-size: 14px;
+  }
+}

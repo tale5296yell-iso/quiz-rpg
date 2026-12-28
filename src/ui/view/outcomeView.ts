@@ -38,6 +38,7 @@ import { skillNameOf } from '../../text/allyArts.ts'
 import { BATTLE } from '../../text/battle.ts'
 import { say } from '../../text/entry.ts'
 import { OUTCOME } from '../../text/screens.ts'
+import { skillGrowth } from '../../text/skillGrowth.ts'
 import {
   type AttackRise,
   appendBattleRise,
@@ -83,11 +84,12 @@ export type OutcomeView = {
     readonly to: number
     readonly attack: BattleAttackRise
     readonly maxHpGain: number
-    /** スキルが つよく なった（Lv10。N12） */
+    /** スキルが つよく なった（仲間の進化レベルを通過） */
     readonly evolved: boolean
     /** スキルの段（進化した名前の数を選ぶ。M24 の D3） */
     readonly tier: number
     readonly artName: string | null
+    readonly growthNote?: string | undefined
   }[]
   /** 知恵比べに勝って仲間になった子（なければ null。M19 の D9） */
   readonly joined: Monster | null
@@ -225,6 +227,9 @@ export function stageLevelUps(current: Save, ctx: GameContext): readonly LevelUp
           evolved: (up?.evolved ?? false) || (now.evolved && !was.evolved),
           tier: now.tier,
           artName: now.art ? skillNameOf(now) : null,
+          growthNote:
+            up?.growthNote ??
+            (now.evolved && !was.evolved && now.art ? skillGrowth(now, ctx) : undefined),
         }
       }
       if (e) was = info(ctx.balance.expTable[e.levelTo - 1] ?? c.exp, ++visits)
@@ -331,6 +336,7 @@ export function outcomeView(current: Save, ctx: GameContext): OutcomeView | null
           evolved: mine.some((e) => e.evolved),
           tier: info?.tier ?? 1,
           artName: info?.art ? skillNameOf(info) : null,
+          growthNote: info?.art && mine.some((e) => e.evolved) ? skillGrowth(info, ctx) : undefined,
         }
       }),
     joined: joinedId === undefined ? null : (ctx.index.monsterById.get(joinedId) ?? null),

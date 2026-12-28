@@ -22,7 +22,7 @@ export const SKILL_BATTLE = {
   allyHeal: t('bubble', '<name>の HPが <hp> {回復|かいふく}！'),
   guardChip: t('label', '{守|まも}り{中|ちゅう}'),
   strength: t('label', '{力|ちから} ＋<n>'),
-  skilledUp: t('bubble', '<newSkill>が {強|つよ}く なった！'),
+  skilledUp: t('bubble', '「<newSkill>」が {進化|しんか}した！'),
   conflict: t('label', 'この {守|まも}りとは {一緒|いっしょ}に {使|つか}えない'),
   tailwind: t('label', '{追|お}い{風|かぜ} <n>{問|もん}'),
   iceHeart: t('label', '{氷|こおり}の{心|こころ} <n>{回|かい}'),

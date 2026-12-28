@@ -1,0 +1,64 @@
+import { describe, expect, it } from 'vitest'
+import { veteran } from '../../../tests/fixtures/play.ts'
+import { findBareKanji, parseFurigana, toPlainText } from '../../data/furigana.ts'
+import { loadContent } from '../../data/load.ts'
+import { at } from '../../game/array.ts'
+import { BALANCE } from '../../game/balance.ts'
+import { createGameContext } from '../../game/context.ts'
+import { companionsView } from './companionsView.ts'
+
+const ctx = createGameContext(await loadContent(), BALANCE)
+const ids = [...ctx.index.rankById.keys()]
+const target = at(BALANCE.expTable, BALANCE.party.evolveLevel - 1)
+function cards(exp: number, visits: number) {
+  const save = veteran(exp, ids)
+  return companionsView(
+    {
+      ...save,
+      progress: {
+        ...save.progress,
+        companions: save.progress.companions.map((c) => ({ ...c, visits })),
+      },
+    },
+    ctx,
+  ).groups.flatMap((g) => g.cards)
+}
+describe('仲間の進化を同じ仲良しの段で比べる', () => {
+  it.each([1, BALANCE.bond.star2Visits, BALANCE.bond.star3Visits])(
+    '来た回数 %i で進化前後の表示が一致する',
+    (visits) => {
+      const before = cards(target - 1, visits)
+      const after = cards(target, visits)
+      expect(after).toHaveLength(ids.length)
+      expect(new Set(after.map((c) => c.skillName)).size).toBe(46)
+      expect(after.every((c) => c.evolved && c.level === c.evolutionLevel)).toBe(true)
+      expect(before.every((c) => !c.evolved && c.level === c.evolutionLevel - 1)).toBe(true)
+      expect(after.map((c) => c.skillGrowth)).toEqual(before.map((c) => c.skillGrowth))
+      for (const card of after) {
+        expect(card.skillGrowth, card.id).toBeTruthy()
+        const parsed = parseFurigana(card.skillGrowth)
+        expect(parsed.ok && findBareKanji(parsed.segs), card.id).toEqual([])
+      }
+    },
+  )
+  it('同名の2倍も、長く効く子と早く使える子を区別する', () => {
+    const group = cards(target, 1)
+    const kin = group.find((c) => c.id === 'kinokon-forest')
+    expect(toPlainText(kin?.skillGrowth ?? '')).toBe('効果 1問 → 2問')
+    expect(
+      group.some(
+        (c) =>
+          c.skillName === kin?.skillName && toPlainText(c.skillGrowth) === '必要な 正解 3回 → 2回',
+      ),
+    ).toBe(true)
+  })
+  it('仲良しの短縮が下限に届いているときは、最大HPへの切り替えを示す', () => {
+    const one = cards(target, 1)
+    const two = cards(target, BALANCE.bond.star2Visits)
+    const id = 'kumagon-forest'
+    expect(toPlainText(one.find((c) => c.id === id)?.skillGrowth ?? '')).toBe(
+      '必要な 正解 3回 → 2回',
+    )
+    expect(toPlainText(two.find((c) => c.id === id)?.skillGrowth ?? '')).toContain('最大HP')
+  })
+})

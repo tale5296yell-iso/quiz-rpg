@@ -165,14 +165,15 @@ it('星の話を聞いた魔王が片膝をつくときは、鎧の音を鳴ら�
   expect(knee?.sound).toBeUndefined()
   expect(finaleMusic(139)).toBe(finaleMusic(138))
 })
-it('庭で小鳥の声をつなぎ、葉ずれは一コマだけで、隣に座る音は入れない', () => {
+it('庭で小鳥の声をつなぎ、葉ずれや隣に座る音は入れない', () => {
   const birds = finale.filter(gardenBirds)
   expect(birds[0]?.art).toBe('garden')
   expect(birds.at(-1)?.id).toBe(220)
   expect(birds.some((p) => p.art === 'black')).toBe(false)
   expect(birds.some((p) => p.id === 178)).toBe(true)
   const garden = finale.filter((p) => p.id >= 146 && p.id <= 204 && p.art !== 'black' && p.sound)
-  expect(garden.map((p) => [p.id, p.sound])).toEqual([[174, 'gardenLeaves']])
+  expect(garden).toHaveLength(0)
+  expect(birds.find((p) => p.id === 174)).toMatchObject({ art: 'garden', delay: 780 })
   const hat = finale.filter((p) => p.art === 'k12')
   expect(hat.every((p) => !gardenBirds(p) && !p.sound && finaleMusic(p.id) === 'garden')).toBe(true)
 })

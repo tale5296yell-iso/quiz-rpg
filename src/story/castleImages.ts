@@ -52,7 +52,6 @@ import sfx_click from './assets/foley/click.mp3'
 import sfx_climb from './assets/foley/climb.mp3'
 import sfx_cup from './assets/foley/cup.mp3'
 import sfx_horn from './assets/foley/horn.mp3'
-import sfx_leaves from './assets/foley/leaves.mp3'
 import sfx_owl from './assets/foley/owl.mp3'
 import paper from './assets/foley/paper.mp3'
 import sfx_reply from './assets/foley/reply.mp3'
@@ -121,7 +120,6 @@ export const sounds: Readonly<Record<string, string>> = {
   click: sfx_click,
   cup: sfx_cup,
   horn: sfx_horn,
-  gardenLeaves: sfx_leaves,
   songbirds,
   owl: sfx_owl,
   steps: sfx_steps,

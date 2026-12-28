@@ -1,4 +1,4 @@
-import data, { rematch } from '../text/castleStory.ts'
+import data from '../text/castleStory.ts'
 import type { StoryLetter } from '../text/story.ts'
 import type { StoryScene } from '../ui/view/storyView.ts'
 
@@ -310,16 +310,8 @@ export function castlePages(scene: StoryScene): Page[] {
         ? []
         : pages.filter((p) => p.scene === `s16-${scene.stageIndex + 1}`)
     case 'boss':
-      // 初勝利前の再挑戦は従来の一言。クリア後は開戦直前の絵と位置だけを共有する。
-      if (scene.cleared)
-        return rematch.map((line) => ({
-          id: 105,
-          scene: 'rematch',
-          art: 'k2',
-          kind: 'line',
-          ...line,
-        }))
-      return pages.filter((p) => (scene.first ? p.scene === 'duel' : p.id === 105))
+      // 再挑戦は他のぬしと同じく戦闘画面の上で話す。
+      return scene.first ? pages.filter((p) => p.scene === 'duel') : []
     case 'won':
     case 'ending':
       return pages.filter((p) => p.id >= 106)

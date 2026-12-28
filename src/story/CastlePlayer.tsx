@@ -58,14 +58,14 @@ const landscapes = new Set([
 function picture(art: string) {
   return images[art]
 }
-function isCastle(scene: StoryScene) {
-  return 'areaId' in scene && scene.areaId === 'castle'
+function usesCastlePlayer(scene: StoryScene) {
+  return 'areaId' in scene && scene.areaId === 'castle' && (scene.kind !== 'boss' || scene.first)
 }
 export function hasStory(s: StoryScene) {
-  return isCastle(s) ? castlePages(s).length > 0 : sceneSteps(s).length > 0
+  return usesCastlePlayer(s) ? castlePages(s).length > 0 : sceneSteps(s).length > 0
 }
 export function StoryPlayer(props: StorySceneProps) {
-  return isCastle(props.scene) ? <CastlePlayer {...props} /> : <Scene {...props} />
+  return usesCastlePlayer(props.scene) ? <CastlePlayer {...props} /> : <Scene {...props} />
 }
 const foleyLevels: Readonly<Record<string, number>> = {
   distant: 0.14,

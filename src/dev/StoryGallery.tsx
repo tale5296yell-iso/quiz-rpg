@@ -109,13 +109,21 @@ const castleChapters = [
 
 export default function StoryGallery({ ctx }: { readonly ctx: GameContext }) {
   const [mode, setMode] = useState<DisplayMode>('furigana')
-  const from = new URLSearchParams(location.search).get('castle')
+  const params = new URLSearchParams(location.search)
+  const from = params.get('castle')
+  const round = Number(params.get('round'))
   const [startAt, setStartAt] = useState<number | undefined>(
     from && from !== 'rematch' ? Number(from) : undefined,
   )
   const [scene, setScene] = useState<StoryScene | null>(
     from === 'rematch'
-      ? { kind: 'boss', areaId: 'castle', first: false, cleared: true }
+      ? {
+          kind: 'boss',
+          areaId: 'castle',
+          first: false,
+          cleared: true,
+          clears: Number.isSafeInteger(round) && round >= 2 ? round - 1 : 1,
+        }
       : from && Number(from) >= 79 && Number(from) <= 105
         ? { kind: 'boss', areaId: 'castle', first: true }
         : from

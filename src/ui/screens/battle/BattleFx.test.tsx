@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { ATTACK_STYLES } from '../../../game/types.ts'
 import type { Cue } from '../../effects/timeline.ts'
 import { MonsterFx, ScreenFx } from './BattleFx.tsx'
+import { EnemyAttack } from './EnemyAttack.tsx'
 
 const attack: Cue = {
   kind: 'attack',
@@ -48,6 +49,23 @@ describe('仲間の攻撃の演出', () => {
   it('相手の番には仲間の攻撃が残らない', () => {
     expect(render({ ...attack, kind: 'enemyAttack', effect: 'memberHit' })).toBe('')
   })
+})
+
+describe('敵の予告', () => {
+  it.each(['enemyCharge', 'sweepWarning'] as const)(
+    '%s は舞台の画布だけで描き、矢印や旧演出を重ねない',
+    (kind) => {
+      const cue: Cue = { ...attack, kind, effect: 'none' }
+      expect(render(cue)).toBe('')
+      expect(renderToStaticMarkup(<ScreenFx cue={cue} cueIndex={1} mode="kanji" />)).toBe('')
+      const html = renderToStaticMarkup(
+        <EnemyAttack baseId="shishiou" warning={kind} timeScale={0.6} />,
+      )
+      expect(html.match(/<canvas/g)).toHaveLength(1)
+      expect(html).toContain('--warning-ms:780ms')
+      expect(html).not.toMatch(/bfx-enemy|<svg/)
+    },
+  )
 })
 
 describe('表示する連撃の合計', () => {

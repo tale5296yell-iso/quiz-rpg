@@ -87,6 +87,8 @@
   background: #a6dcff;
 }
 /* 飛ぶ効果は舞台の中だけ。赤い縁は命中の合図として薄く残す。 */
+.bfx-warning::before,
+.bfx-warning canvas,
 .bfx-enemy {
   position: absolute;
   left: 0;
@@ -95,7 +97,21 @@
   z-index: 3;
   pointer-events: none;
 }
+/* 予告は名札と仲間の帯の間だけを暗くして、立ち絵の上に光を足す。 */
+.bfx-warning::before,
+.bfx-warning canvas {
+  height: 100%;
+  clip-path: inset(calc(60px + var(--plate-extra)) 0 0);
+}
+.bfx-warning canvas {
+  mix-blend-mode: plus-lighter;
+}
 @media (prefers-reduced-motion: no-preference) {
+  .bfx-warning::before {
+    content: "";
+    background: radial-gradient(ellipse 55% 64% at 48% 52%, #14072232 9%, #0c011aca);
+    animation: bfx-warning-dim var(--warning-ms) ease-in-out both;
+  }
   /* 星を放つ間は胸飾りの位置を保ち、拳だけは命中に合わせて踏み込む。 */
   .scene:has(.bfx-enemy[data-ready]) [data-sprite="maou"][data-pose="lunge"] .monster-art-frame {
     animation: none;
@@ -124,6 +140,18 @@
   }
 }
 
+@keyframes bfx-warning-dim {
+  0%,
+  76%,
+  100% {
+    opacity: 0;
+  }
+  18%,
+  58% {
+    opacity: 1;
+  }
+}
+
 @keyframes bfx-step {
   16% {
     transform: translateY(-3px);
@@ -144,33 +172,6 @@
 .bfx-red-strong {
   box-shadow: inset 0 0 90px 36px rgb(255 20 20 / 0.85);
   animation-duration: calc(0.9s * var(--enemy-scale, 1));
-}
-/* ボスが ちからを ためる：画面の端を暗い赤に */
-.bfx-charge-dim {
-  position: absolute;
-  inset: 0;
-  box-shadow: inset 0 0 80px 30px rgb(120 0 30 / 0.6);
-  opacity: 0;
-  animation: bfx-charge-dim 1.3s ease-in-out forwards;
-}
-/* ためる：敵のまわりに赤い気が集まる（粒が外から中へ） */
-.bfx-charge-aura {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 180px;
-  height: 180px;
-  margin: -90px 0 0 -90px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgb(255 60 60 / 0.45), transparent 65%);
-  opacity: 0;
-  animation: bfx-charge-aura 1.3s ease-in-out forwards;
-}
-.bfx-particle.bfx-gather {
-  background: #ff6a6a;
-  box-shadow: 0 0 8px #ff2a2a;
-  animation-name: bfx-gather;
-  animation-duration: 0.9s;
 }
 /* まもりのたて：主人公の欄に青い六角の光（張る・防ぐ） */
 .bfx-shield {
@@ -654,45 +655,6 @@
     transform: scale(2.4);
   }
 }
-@keyframes bfx-charge-dim {
-  0% {
-    opacity: 0;
-  }
-  40%,
-  70% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0.5;
-  }
-}
-@keyframes bfx-charge-aura {
-  0% {
-    transform: scale(1.4);
-    opacity: 0;
-  }
-  60% {
-    transform: scale(0.9);
-    opacity: 1;
-  }
-  100% {
-    transform: scale(1);
-    opacity: 0.7;
-  }
-}
-@keyframes bfx-gather {
-  from {
-    transform: translate(var(--dx), var(--dy)) scale(1.2);
-    opacity: 0;
-  }
-  30% {
-    opacity: 1;
-  }
-  to {
-    transform: translate(0, 0) scale(0.4);
-    opacity: 0;
-  }
-}
 @keyframes bfx-shield {
   0% {
     transform: scale(0.6);
@@ -1076,7 +1038,6 @@
   .bfx-heal,
   .bfx-ring,
   .bfx-fizzle,
-  .bfx-charge-aura,
   .bfx-shield,
   .bfx-burst {
     animation: none;
@@ -1088,7 +1049,6 @@
   .bfx-flash,
   .bfx-sp-dim,
   .bfx-red,
-  .bfx-charge-dim,
   .bfx-dim,
   .bfx-dark {
     animation: none;
@@ -1361,14 +1321,6 @@
   color: #91fbff;
   border-radius: 50% 50% 50% 18%;
   background: linear-gradient(45deg, #08a7b826, #83fff9ba 44%, #fff9 49%, #27c4ed38 56%);
-}
-.bfx-forecast {
-  position: absolute;
-  top: max(66px, calc((var(--app-h, 100dvh) - 415px) * 0.6));
-  left: 50%;
-  width: min(110px, 24vw);
-  transform: translateX(-50%);
-  opacity: 0.9;
 }
 @keyframes repel {
   0% {

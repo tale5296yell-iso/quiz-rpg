@@ -81,8 +81,8 @@ export function BattleScene({
 }: Props) {
   const isBoss = view.battle.isBoss
   useLayoutEffect(() => {
-    if (isBoss) prepareSweeps(view.monster.baseId)
-  }, [isBoss, view.monster.baseId])
+    if (isBoss) void prepareSweeps()
+  }, [isBoss])
   const strike = useMemo(() => enemyStrike(cue, view.monster.baseId), [cue, view.monster.baseId])
   const stageRef = useRef<HTMLDivElement>(null)
   const tipRef = useRef<HTMLDivElement>(null)
@@ -131,8 +131,9 @@ export function BattleScene({
     last.amount > 0 &&
     last.enemyHp === enemyHp &&
     (cue?.attackKind !== 'normal' || (isBoss && enemyHp === 0))
-  // 知恵比べは倒さないので、倒れたときの光の粒は出さない
-  const beatenNow = cue === null && enemyHp === 0 && !view.battle.isTutorial
+  // 知恵比べと勝利後も舞台で話す魔王には、倒れたときの光の粒を出さない
+  const beatenNow =
+    cue === null && enemyHp === 0 && !view.battle.isTutorial && view.monster.baseId !== 'maou'
   return (
     <div className="scene">
       {url !== null ? (
@@ -258,6 +259,14 @@ export function BattleScene({
         />
       </div>
 
+      {(cue?.kind === 'enemyCharge' || cue?.kind === 'sweepWarning') && (
+        <EnemyAttack
+          key={cueIndex}
+          baseId={view.monster.baseId}
+          timeScale={cue.enemyScale ?? 1}
+          warning={cue.kind}
+        />
+      )}
       {strike && (
         <EnemyAttack
           key={cueIndex}

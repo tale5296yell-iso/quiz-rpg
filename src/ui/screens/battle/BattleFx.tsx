@@ -217,27 +217,6 @@ function styleFx(style: Visual, strong: boolean) {
   )
 }
 
-// 技を出す前の予告。単体は赤、全体は橙。色に加え本数でも違いを伝える。
-function Forecast({ sweep }: { readonly sweep: boolean }) {
-  const enemyColor = sweep ? '#ff9945' : '#ff4951'
-  return (
-    <svg
-      className="bfx-forecast"
-      aria-hidden="true"
-      viewBox="-65 0 130 75"
-      fill="none"
-      strokeLinecap="round"
-    >
-      {(sweep ? [-1, 0, 1] : [0]).map((i) => (
-        <g key={i} transform={`rotate(${i * 42} 0 8)`}>
-          <path d="M0 8 Q-10 28 0 58 L-12 48 M0 58 L8 45" stroke={enemyColor} strokeWidth="9" />
-          <path d="M0 8 Q-10 28 0 58 L-12 48 M0 58 L8 45" stroke="#fff6da" strokeWidth="3" />
-        </g>
-      ))}
-    </svg>
-  )
-}
-
 /** 画面ぜんたいの演出（アイリス・フラッシュ・カットイン・帯・赤いふち） */
 export function ScreenFx({
   cue,
@@ -291,9 +270,6 @@ export function ScreenFx({
     case 'sweep':
       body = <i className="bfx-red bfx-red-strong" />
       break
-    case 'enemyCharge':
-      body = <i className="bfx-charge-dim" />
-      break
     case 'shieldBlock':
       body = (
         <i className="bfx-flash bfx-flash-blue" style={{ animationDelay: '0.25s', opacity: 0 }} />
@@ -316,12 +292,9 @@ export function ScreenFx({
     default:
       body = null
   }
-  if (body === null && !cue.attack && cue.kind !== 'sweepWarning') return null
+  if (body === null && !cue.attack) return null
   return (
     <div className="bfx-layer" key={`screen-${cueIndex}`} aria-hidden="true">
-      {cue.kind === 'sweepWarning' || cue.kind === 'enemyCharge' ? (
-        <Forecast sweep={cue.kind === 'sweepWarning'} />
-      ) : null}
       {body}
     </div>
   )
@@ -375,14 +348,6 @@ export function MonsterFx({
         >
           {amount}
         </b>
-      </>
-    )
-  } else if (cue.kind === 'enemyCharge') {
-    // 赤い気が外から集まる
-    body = (
-      <>
-        <i className="bfx-charge-aura" />
-        {particles('bfx-gather', 110, 90, 0, 0.1)}
       </>
     )
   }

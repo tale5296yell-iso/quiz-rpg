@@ -24,7 +24,7 @@ import {
   type Page,
   questions,
 } from './castleScript.ts'
-import { waitForHand } from './castleVictory.ts'
+import { victoryStage, waitForHand } from './castleVictory.ts'
 import { castleText } from './glue.ts'
 import { LetterPaper, LetterSheet } from './LetterPaper.tsx'
 import { readLetter } from './logEntries.ts'
@@ -155,21 +155,23 @@ function CastlePlayer({
       ? departure
       : (duel?.duration ?? (reduced ? 180 : exit === 'letter' ? 330 : 900))
   const log = useStoryLog(index, mode)
-  const entering = !!onVictoryShown && index === 0
-  const [hand, setHand] = useState<'waiting' | 'hand' | 'hall'>(entering ? 'waiting' : 'hand')
-  const waiting = hand === 'waiting'
+  const [handReady, setHandReady] = useState<boolean | null>(null)
+  const victory = victoryStage(page, !!onVictoryShown, handReady)
+  const overBattle = victory === 'battle'
+  const waiting = victory === 'waiting'
+  const entering = victory === 'hand'
   const portrait = useRef<HTMLImageElement>(null)
   useEffect(() => {
     if (!waiting) return
     if (!portrait.current) {
-      setHand('hall')
+      setHandReady(false)
       return
     }
-    return waitForHand(portrait.current, (ready) => setHand(ready ? 'hand' : 'hall'))
+    return waitForHand(portrait.current, setHandReady)
   }, [waiting])
   useEffect(() => {
-    if (index > 0) onVictoryShown?.()
-  }, [index, onVictoryShown])
+    if (!victory) onVictoryShown?.()
+  }, [victory, onVictoryShown])
   const input = useInputGuard(
     `${index}:${log.open}:${holding}:${waiting}`,
     log.open || exiting || waiting,
@@ -330,8 +332,7 @@ function CastlePlayer({
     )
   }, [duration, index, log.open])
   if (!page) return null
-  const still = (art: string) => picture(hand === 'hall' && art === 'k4' ? 'b9' : art)
-  const url = still(page.art)
+  const url = picture(page.art)
   const landscape = landscapes.has(page.art)
   const film = (!!url || id === 263) && !landscape
   // 再開時や一覧で戻ったときは、直前の場面を再生しない。
@@ -344,9 +345,10 @@ function CastlePlayer({
     previous.art !== page.art &&
     previous.kind !== 'letter' &&
     !landscapes.has(previous.art) &&
-    still(previous.art)
+    !(handReady === false && previous.art === 'k4') &&
+    picture(previous.art)
   const address = id === 251
-  const guide = castleActor(id)
+  const guide = overBattle ? null : castleActor(id)
   const actor = guide && ctx.content.monsters.find((m) => m.baseId === guide)
   // ラッパの間も台詞の高さを残し、橋と足元を同じ位置に保つ。
   const keepGuide = page.kind === 'pause' && !!actor
@@ -357,7 +359,7 @@ function CastlePlayer({
     ? pages.findLastIndex((p, i) => i < index && interludeMs(p, reduced) === null)
     : -1
   const stage =
-    page.kind === 'letter' ? null : (
+    overBattle || page.kind === 'letter' ? null : (
       <div
         className="cq-frame"
         data-film={film}
@@ -409,7 +411,16 @@ function CastlePlayer({
   return (
     <section
       ref={sceneRoot}
-      className={departing ? 'cq cq-depart' : arriving && !reduced ? 'cq st-arrive' : 'cq'}
+      className={
+        overBattle
+          ? 'st st-over'
+          : departing
+            ? 'cq cq-depart'
+            : arriving && !reduced
+              ? 'cq st-arrive'
+              : 'cq'
+      }
+      data-maou-talk={overBattle || undefined}
       role="dialog"
       aria-label="魔王の城"
       aria-modal="true"
@@ -417,8 +428,8 @@ function CastlePlayer({
       data-return={id >= 279 && id <= 319}
       data-exit={exit}
       data-short={duel?.short}
-      data-intro={!entering && id === 106 && index === 0 && !forward}
-      data-victory={entering ? hand : undefined}
+      data-intro={id === 106 && index === 0 && !forward}
+      data-victory={victory}
       data-reading={log.open}
       data-dark={id >= 369 && id <= 371}
       inert={exiting || waiting}
@@ -498,7 +509,7 @@ function CastlePlayer({
           )}
           {page.text && (
             <div
-              className="cq-copy"
+              className={overBattle ? 'st-box' : 'cq-copy'}
               data-beat={delay !== undefined}
               aria-live="polite"
               key={index}

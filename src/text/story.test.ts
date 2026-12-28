@@ -245,8 +245,8 @@ describe('章の中身', () => {
         expect(plain(c?.boss)).toContain('2通の「いそへ」')
       } else if (area.id === 'darkforest') {
         expect(plain(host)).toContain('あの城の主、魔王だ。')
-        expect(plain(host)).toContain('わしと魔王の、夜のあいさつだよ。')
-        expect(plain(host)).toContain('ひと声でも聞けたら、あいつが元気でおると分かるんだがな。')
+        expect(plain(c?.boss)).not.toMatch(/伝言|夜のあいさつ|返事をくれ/)
+        expect(plain(host)).toContain('この扉の前で、おまえを待っておるよ。')
         expect(plain(c?.boss)).toContain('お父さんの隣で、一緒に笑ってたの、魔王だったんだ。')
       } else
         expect(letters, area.id).toEqual(

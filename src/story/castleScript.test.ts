@@ -55,7 +55,7 @@ it('城の道中は城の曲、初対面は対面の曲、再戦は戦闘画面�
   expect(sceneBgm({ kind: 'ending', areaId }, undefined)).toBeNull()
 })
 
-it('城の入口から星空までの全368行を順に一度ずつ読み、手紙と三問を挟む', () => {
+it('城の入口から星空までの全348行を順に一度ずつ読み、手紙と三問を挟む', () => {
   const pages = [
     ...castlePages({ kind: 'entry', areaId }),
     ...Array.from({ length: 8 }, (_, stageIndex) =>
@@ -66,8 +66,11 @@ it('城の入口から星空までの全368行を順に一度ずつ読み、手�
   ]
   const spoken = pages.filter((p) => p.kind === 'line')
   expect([...new Set(spoken.map((p) => p.id))]).toEqual(
-    // 既存の再開位置と効果音の番号を保ち、冒頭で削った行だけ欠番にする。
-    Array.from({ length: 372 }, (_, i) => i + 1).filter((id) => ![2, 4, 5, 7].includes(id)),
+    // 既存の再開位置と効果音の番号を保ち、削った行だけ欠番にする。
+    Array.from({ length: 372 }, (_, i) => i + 1).filter(
+      (id) =>
+        ![2, 4, 5, 7, 287].includes(id) && !(id >= 264 && id <= 277) && !(id >= 290 && id <= 294),
+    ),
   )
   for (const l of data.lines) {
     expect(
@@ -188,20 +191,28 @@ it('庭で小鳥の声をつなぎ、葉ずれや隣に座る音は入れない'
   expect(hat.every((p) => !gardenBirds(p) && !p.sound && finaleMusic(p.id) === 'garden')).toBe(true)
 })
 
-it('こまは回転音を入れずに庭の曲を続け、森の呼び声と城の返事の間は静かに待つ', () => {
-  const soundsAt = (from: number, to: number) =>
-    finale.filter((p) => p.id >= from && p.id <= to).map((p) => p.sound)
+it('こまは回転音を入れずに庭の曲を続ける', () => {
   const top = finale.filter((p) => p.id >= 205 && p.id <= 219)
   expect(top.every((p) => !p.sound && finaleMusic(p.id) === 'garden')).toBe(true)
-  expect(soundsAt(274, 276)).toEqual([undefined, undefined, 'call'])
-  expect(soundsAt(292, 294)).toEqual(['call', undefined, 'reply'])
+})
+it('帽子をしまった直後は夕暮れの握手。森ではモリホウと再会し、鳴き交わさず次の土地へ進む', () => {
+  const farewell = finale.filter((p) => p.id >= 263 && p.id < 279)
+  expect(farewell.map((p) => p.id)).toEqual([263, 263, 278])
+  expect(farewell.at(-1)).toMatchObject({ art: 'reply', who: '-', delay: 940 })
+  const forest = finale.filter((p) => p.id >= 286 && p.id < 295)
+  expect(forest.map((p) => toPlainText(p.text))).toEqual([
+    '闇の森に着くと、モリホウが大樹の扉の前で待っていた。',
+    'おかえり、いそ。',
+    'ただいま、モリホウさん。',
+  ])
+  expect([...farewell, ...forest].every((p) => !p.sound)).toBe(true)
+  expect(forest.every((p) => castleActor(p.id) === 'shizumori')).toBe(true)
 })
 it('帰り道では景色を送ってから次の土地を見せる。台詞や同じ絵では止めない', () => {
   const stops = finale.filter((to, i) => departureMs(finale[i - 1], to, false))
   expect(stops.map((p) => p.id)).toEqual([279, 285, 286, 295, 303, 311, 313, 319])
   expect(stops.every((p) => (p.delay ?? 0) >= 600)).toBe(true)
   expect(finale.every((to, i) => !departureMs(finale[i - 1], to, true))).toBe(true)
-  expect(finale.find((p) => p.id === 293)?.delay).toBeGreaterThan(1200)
 })
 const game = createGameContext(await loadContent(), BALANCE)
 it('城と帰り道で話す10体は台詞の名前と立ち絵が一致する', () => {
@@ -218,7 +229,7 @@ it('城と帰り道で話す10体は台詞の名前と立ち絵が一致する',
 it('返事や見送りで姿を残し、風景や親子の絵を見せる間は立ち絵を外す', () => {
   expect(castleActor(19)).toBe(castleTalker(1))
   for (const id of [279, 284]) expect(castleActor(id)).toBe(castleTalker(7))
-  for (const id of [8, 32, 33, 40, 41, 46, 47, 58, 62, 69, 79, 285, 293, 303, 311, 312, 319]) {
+  for (const id of [8, 32, 33, 40, 41, 46, 47, 58, 62, 69, 79, 278, 285, 303, 311, 312, 319]) {
     expect(castleActor(id), String(id)).toBeNull()
   }
   expect(finale.find((p) => p.id === 312)?.art).toBe('drawing')
@@ -348,7 +359,7 @@ it('父への報告、帽子と白紙を見つける順、見送りの握手を�
   expect(toPlainText(lines.filter((p) => p.id === 278).at(-1)?.text ?? '')).toContain('握り返して')
 })
 
-it('勝利と帰宅の曲を場面ごとに戻し、庭の入り口・手紙・呼び声と消灯後は静かにする', () => {
+it('勝利と帰宅の曲を場面ごとに戻し、庭の入り口・手紙と消灯後は静かにする', () => {
   for (const kind of ['won', 'ending'] as const) {
     const pages = castlePages({ kind, areaId })
     expect(
@@ -362,10 +373,7 @@ it('勝利と帰宅の曲を場面ごとに戻し、庭の入り口・手紙・�
       [184, 'garden'],
       [245, null],
       [257, 'starlight'],
-      [264, null],
       [278, 'journey'],
-      [291, null],
-      [295, 'journey'],
       [307, null],
       [311, 'garden'],
       [325, null],

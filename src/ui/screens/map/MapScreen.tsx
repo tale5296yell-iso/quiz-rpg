@@ -397,7 +397,6 @@ export function MapScreen(props: MapScreenProps) {
           >
             <span className="mtab-icon" aria-hidden="true">
               <Icon name="star" />
-              <span className="mtab-badge">{save.progress.companions.length}</span>
             </span>
             <span className="mtab-label ruby-lines">
               <Ruby text={say(COMPANIONS.mapButton)} mode={mode} />

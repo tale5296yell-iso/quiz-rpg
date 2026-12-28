@@ -21,6 +21,12 @@ import { backdropUrl, battleBackdrop } from '../view/artView.ts'
 import '../theme/companionDetail.css'
 import type { BondEffect, CompanionCard } from '../view/companionsView.ts'
 
+const TABS = [
+  ['skill', BATTLE.skillHead],
+  ['talent', BATTLE.favorite],
+  ['bond', COMPANIONS.bondHead],
+] as const
+
 export function CompanionDetail({
   card,
   catalog,
@@ -35,7 +41,7 @@ export function CompanionDetail({
   /** 重ねる場所に合わせた外側の class（選ぶ窓の上に開くときなど） */
   readonly className?: string
 }) {
-  const [bond, setBond] = useState(false)
+  const [tab, setTab] = useState<(typeof TABS)[number][0]>('skill')
   const [zoom, setZoom] = useState(false)
   const scroll = useRef<HTMLDivElement>(null)
   const end = useRef<HTMLDivElement>(null)
@@ -123,7 +129,7 @@ export function CompanionDetail({
               ) : null}
             </h2>
             {quote !== null ? (
-              <p className="cp-quote ruby-lines">
+              <p className="cp-quote ruby-flow">
                 <Ruby text={say(quote)} mode={mode} />
               </p>
             ) : null}
@@ -138,7 +144,14 @@ export function CompanionDetail({
                   </p>
                   <p className="ruby-lines">
                     <Icon name="mate" />
-                    <Ruby text={say(COMPANIONS.maxHp, { n: card.maxHp })} mode={mode} />
+                    <Ruby
+                      text={
+                        card.currentHp < card.maxHp
+                          ? say(COMMON.hp, { hp: card.currentHp, maxHp: card.maxHp })
+                          : say(COMPANIONS.maxHp, { n: card.maxHp })
+                      }
+                      mode={mode}
+                    />
                     {card.maxHpBonus > 0 ? (
                       <span className="cp-hp-bonus">
                         <Ruby
@@ -166,22 +179,83 @@ export function CompanionDetail({
                 </div>
               </div>
               <div className="cp-switch">
-                <button type="button" aria-pressed={!bond} onClick={() => setBond(false)}>
-                  <Ruby text={say(COMPANIONS.abilities)} mode={mode} />
-                </button>
-                <button type="button" aria-pressed={bond} onClick={() => setBond(true)}>
-                  <Ruby text={say(COMPANIONS.bondHead)} mode={mode} />
-                  <span className="cp-bond-stars" aria-label={`★${card.bond}`} role="img">
-                    {[1, 2, 3].map((i) => (
-                      <span key={i} className={i <= card.bond ? 'cp-star-on' : 'cp-star-off'}>
-                        {i <= card.bond ? '★' : '☆'}
-                      </span>
-                    ))}
-                  </span>
-                </button>
+                {TABS.map(([id, label]) => (
+                  <button
+                    key={id}
+                    type="button"
+                    aria-pressed={tab === id}
+                    onClick={() => setTab(id)}
+                  >
+                    <Ruby text={say(label)} mode={mode} />
+                  </button>
+                ))}
               </div>
-              {bond ? (
+              {tab === 'skill' && (
+                <section className="cp-skills">
+                  <div className="cp-skill-head">
+                    <h3>
+                      <Icon name="spell" />
+                      <Ruby text={card.skillName} mode={mode} />
+                    </h3>
+                    {card.skillEvery !== null && (
+                      <p className="cp-ready ruby-lines">
+                        <Icon name="clock" />
+                        <Ruby
+                          text={say(COMPANIONS.skillEvery, { n: card.skillEvery })}
+                          mode={mode}
+                        />
+                      </p>
+                    )}
+                  </div>
+                  <p className="cp-note ruby-lines">
+                    <Ruby text={card.skillNote} mode={mode} />
+                  </p>
+                  {card.skillRule && (
+                    <p className="cp-rule ruby-lines">
+                      <Ruby text={card.skillRule} mode={mode} />
+                    </p>
+                  )}
+                  <p className="cp-evolution ruby-lines" data-evolved={card.evolved}>
+                    <strong>
+                      <Ruby
+                        text={say(card.evolved ? COMPANIONS.didEvolve : COMPANIONS.willEvolve, {
+                          n: card.evolutionLevel,
+                        })}
+                        mode={mode}
+                      />
+                    </strong>
+                    <span>
+                      <Ruby text={card.skillGrowth} mode={mode} />
+                    </span>
+                  </p>
+                </section>
+              )}
+              {tab === 'talent' && (
+                <section className="cp-talent">
+                  <h3>
+                    <GenreIcon genre={card.monster.favorite} />
+                    <Ruby text={genre} mode={mode} />
+                  </h3>
+                  <p className="cp-note ruby-lines">
+                    <Ruby
+                      text={say(COMPANIONS.talent, { genre, monster: card.monster.name })}
+                      mode={mode}
+                    />
+                  </p>
+                </section>
+              )}
+              {tab === 'bond' && (
                 <section className="cp-friendship">
+                  <h3>
+                    <Ruby text={say(COMPANIONS.bondHead)} mode={mode} />
+                    <span className="cp-bond-stars" aria-label={`★${card.bond}`} role="img">
+                      {[1, 2, 3].map((i) => (
+                        <span key={i} className={i <= card.bond ? 'cp-star-on' : 'cp-star-off'}>
+                          {i <= card.bond ? '★' : '☆'}
+                        </span>
+                      ))}
+                    </span>
+                  </h3>
                   <p className="cp-bond-about ruby-lines">
                     <Ruby text={say(COMPANIONS.bondAbout)} mode={mode} />
                   </p>
@@ -211,64 +285,6 @@ export function CompanionDetail({
                     </p>
                   ) : null}
                 </section>
-              ) : (
-                <div className="cp-skills">
-                  <section>
-                    <h3>
-                      <span className="cp-token">
-                        <GenreIcon genre={card.monster.favorite} />
-                      </span>
-                      <Ruby text={say(BATTLE.favorite)} mode={mode} />
-                      <b>
-                        <Ruby text={genre} mode={mode} />
-                      </b>
-                    </h3>
-                    <p className="ruby-lines">
-                      <Ruby text={say(COMPANIONS.talent)} mode={mode} />
-                    </p>
-                  </section>
-                  <section>
-                    <h3>
-                      <span className="cp-token">
-                        <Icon name="spell" />
-                      </span>
-                      <Ruby text={say(BATTLE.skillHead)} mode={mode} />
-                      <b>
-                        <Ruby text={card.skillName} mode={mode} />
-                      </b>
-                    </h3>
-                    <p className="cp-evolution ruby-lines" data-evolved={card.evolved}>
-                      <strong>
-                        <Ruby
-                          text={say(card.evolved ? COMPANIONS.didEvolve : COMPANIONS.willEvolve, {
-                            n: card.evolutionLevel,
-                          })}
-                          mode={mode}
-                        />
-                      </strong>
-                      <span>
-                        <Ruby text={card.skillGrowth} mode={mode} />
-                      </span>
-                    </p>
-                    <p className="ruby-lines">
-                      <Ruby text={card.skillNote} mode={mode} />
-                    </p>
-                    {card.skillRule && (
-                      <p className="ruby-lines">
-                        <Ruby text={card.skillRule} mode={mode} />
-                      </p>
-                    )}
-                    {card.skillEvery !== null && (
-                      <p className="cp-ready ruby-lines">
-                        <Icon name="clock" />
-                        <Ruby
-                          text={say(COMPANIONS.skillEvery, { n: card.skillEvery })}
-                          mode={mode}
-                        />
-                      </p>
-                    )}
-                  </section>
-                </div>
               )}
             </>
           )}

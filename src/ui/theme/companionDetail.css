@@ -88,7 +88,7 @@
 .cp-quote {
   font-size: 15px;
   color: #f5ecda;
-  line-height: 1.55;
+  line-height: 1.8;
   text-wrap: balance;
   margin: 3px 0 0;
 }
@@ -133,6 +133,10 @@
   width: 21px;
   height: 21px;
 }
+.cp-ready svg {
+  width: 18px;
+  height: 18px;
+}
 .cp-hp-bonus {
   font-size: 14px;
   color: #adf1b8;
@@ -168,43 +172,100 @@
 }
 .cp-switch {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  background: #091b2c;
-  border: 1px solid #937a4a;
-  border-radius: 10px;
-  margin: 10px 10px 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 9px 10px 0;
+  border-bottom: 1px solid #5c7580;
 }
 .cp-switch button {
   position: relative;
   min-height: 56px;
   padding: 2px;
   font-size: clamp(15px, 4.2vw, 18px);
-  color: #f8edd3;
+  letter-spacing: 0.03em;
+  color: #b3c5d3;
   font-weight: 800;
   background: none;
   border: 0;
-  border-radius: 8px;
 }
 .cp-switch [aria-pressed="true"] {
-  color: #39220f;
-  text-shadow: 0 1px #fff3c2;
-  background: linear-gradient(#ffeeb4, #f5c05a);
-  box-shadow: inset 0 0 0 2px #ffe498;
+  color: #ffda81;
+  background: linear-gradient(transparent, #c1994e20);
 }
 .cp-switch [aria-pressed="true"]::after {
   content: "";
   position: absolute;
-  top: 100%;
-  left: 50%;
-  transform: translateX(-50%);
-  border: 7px solid transparent;
-  border-top-color: #ffe498;
+  inset: auto 4px -1px;
+  border-bottom: 3px solid #ffda81;
+}
+.cp-skills,
+.cp-talent,
+.cp-friendship {
+  padding: 18px;
+  font-size: clamp(15px, 4.1vw, 18px);
+  color: #f3f6f8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.cp-detail h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: clamp(18px, 5.2vw, 22px);
+  font-weight: 800;
+  line-height: 1.6;
+  letter-spacing: 0.03em;
+  color: #ffe199;
+}
+.cp-detail h3 svg {
+  flex: none;
+  width: 26px;
+  height: 26px;
+}
+.cp-talent h3 {
+  color: #ecf6e7;
+}
+.cp-talent h3 svg {
+  color: #b1dfc2;
+}
+.cp-skill-head,
+.cp-evolution {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+.cp-skill-head {
+  justify-content: space-between;
+}
+.cp-ready {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffdf93;
+}
+.cp-note {
+  margin: 14px 0 0;
+  line-height: 1.85;
+  letter-spacing: 0.01em;
+}
+.cp-rule,
+.cp-bond-about {
+  margin: 8px 0;
+  line-height: 1.75;
+  color: #d7e6ee;
+}
+.cp-evolution {
+  margin: 18px 0 0;
+  padding-top: 13px;
+  border-top: 1px solid #536675;
+  color: #b1ebd3;
+  font-weight: 700;
+  line-height: 1.7;
 }
 .cp-bond-stars {
   display: inline-flex;
   gap: 2px;
-  margin-left: 6px;
-  font-size: 17px;
 }
 .cp-star-on {
   color: var(--q-gold);
@@ -212,74 +273,10 @@
 .cp-star-off {
   color: #b2c2cc;
 }
-[aria-pressed="true"] .cp-bond-stars span {
-  color: #5a340a;
-}
-.cp-skills,
-.cp-friendship {
-  padding: 6px 16px 0;
-  font-size: clamp(15px, 4.1vw, 18px);
-  line-height: 1.55;
-  font-weight: 600;
-  word-break: keep-all;
-  overflow-wrap: anywhere;
-}
-.cp-skills section {
-  padding: 7px 0;
-}
-.cp-skills section + section {
-  border-top: 1px solid #c8ae6b66;
-}
-.cp-skills h3 {
-  margin: 0;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 15px;
-  color: var(--q-gold);
-  font-weight: 700;
-}
-.cp-skills h3 b {
-  color: #fff5d9;
-  font-size: 1.2em;
-}
-.cp-token {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 31px;
-  height: 31px;
-  color: #fff5d4;
-  border: 1px solid #ffe0a2;
-  border-radius: 50%;
-  background: radial-gradient(at 40% 20%, #417866, #143932);
-  box-shadow: 0 1px 3px #0007;
-}
-.cp-skills section + section .cp-token {
-  background: radial-gradient(at 40% 20%, #3965a2, #202743);
-}
-.cp-token svg {
-  width: 22px;
-  height: 22px;
-}
-.cp-skills section p,
-.cp-bond-about {
-  margin: 4px 0 0;
-  color: #e4eef3;
-}
-.cp-skills section .cp-ready {
-  color: #ffe39b;
-}
-.cp-ready svg {
-  width: 18px;
-  height: 18px;
-}
-.cp-bond-about {
-  margin-bottom: 6px;
-}
 .cp-friendship .cp-bond-steps li {
+  grid-template-columns: auto minmax(0, 1fr) auto;
   font-size: 15px;
-  line-height: 1.45;
+  line-height: 1.55;
 }
 .cp-friendship .cp-step-off {
   color: #dbe6f0;
@@ -291,63 +288,11 @@
 .cp-friendship .cp-bond-after {
   font-size: 14px;
 }
-@media (max-height: 760px) {
-  .cp-detail .zk-detail-art {
-    height: clamp(115px, 100dvh - 569px, 190px);
-  }
-  .cp-portrait {
-    padding-block: 6px 14px;
-  }
-  .cp-quote {
-    margin-top: 0;
-  }
-  .cp-name {
-    padding-bottom: 4px;
-  }
-  .cp-numbers {
-    padding-block: 4px;
-  }
-  .cp-growth {
-    margin-top: 2px;
-  }
-  .cp-switch {
-    margin-top: 6px;
-  }
-  .cp-skills {
-    padding-top: 4px;
-    line-height: 1.42;
-  }
-  .cp-skills section {
-    padding-block: 5px;
-  }
-}
-@media (max-width: 365px) {
-  .cp-skills,
-  .cp-friendship {
-    padding-inline: 10px;
-  }
-  .cp-values svg {
-    width: 17px;
-    height: 17px;
-  }
-  .cp-switch {
-    margin-inline: 6px;
-  }
-  .cp-bond-stars {
-    font-size: 15px;
-    margin-left: 3px;
-  }
-}
-
-.cp-detail .cp-friendship p,
-.cp-detail .cp-skills section p,
-.cp-detail .cp-step-text {
+.cp-step-text {
   line-height: 1.55;
 }
-.cp-detail .cp-friendship:has(ruby) p,
-.cp-detail .cp-skills:has(ruby) section p,
-.cp-friendship:has(ruby) .cp-step-text {
-  line-height: 1.9;
+.cp-detail :is(.cp-note, .cp-rule, .cp-evolution, .cp-bond-about, .cp-step-text):has(ruby) {
+  line-height: 1.95;
 }
 .cp-scroll[data-zoom="true"] {
   display: flex;
@@ -363,60 +308,61 @@
 .cp-scroll[data-zoom="true"] .cp-scene {
   mask-image: linear-gradient(transparent, #000 17%);
 }
-@media (max-height: 700px) {
-  .cp-detail .cp-skills section p {
-    margin-top: 2px;
-    line-height: 1.42;
-  }
-  .cp-detail .cp-skills:has(ruby) section p {
-    line-height: 1.8;
-  }
-  .cp-detail .cp-ready {
-    font-size: 14px;
-  }
-  .cp-quote {
-    font-size: 14px;
-  }
-  .cp-skills section {
-    padding-block: 3px;
-  }
-}
-.cp-detail .cp-skills .cp-evolution {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  color: #ffe7b2;
-  font-weight: 700;
-  font-size: 15px;
-  line-height: 1.6;
-  flex-wrap: wrap;
-  row-gap: 1px;
-}
-.cp-evolution strong {
-  color: #caeaff;
-  border: 1px solid #669baa;
-  background: #163951;
-  padding: 0 7px;
-  border-radius: 7px;
-  font-size: 14px;
-}
-.cp-evolution[data-evolved="true"] strong {
-  color: #8dffd2;
-  background: #103c38;
-  border-color: #56b499;
-}
+
 .cp-scroll[data-zoom="false"]:has(ruby) .zk-detail-art {
   height: clamp(110px, 100dvh - 654px, 262px);
 }
 @media (max-height: 760px) {
+  .cp-detail .zk-detail-art {
+    height: clamp(115px, 100dvh - 569px, 190px);
+  }
   .cp-scroll[data-zoom="false"]:has(ruby) .zk-detail-art {
     height: clamp(104px, 100dvh - 617px, 160px);
   }
+  .cp-portrait {
+    padding-block: 6px 14px;
+  }
+  .cp-numbers {
+    padding-block: 5px;
+  }
 }
-@media (max-width: 365px) {
-  .cp-detail .cp-skills .cp-evolution {
-    gap: 4px;
+@media (max-width: 365px), (max-height: 680px) {
+  .cp-skills,
+  .cp-talent,
+  .cp-friendship {
+    padding: 10px;
+  }
+  .cp-values svg {
+    width: 17px;
+    height: 17px;
+  }
+  .cp-switch {
+    margin: 5px 6px 0;
+  }
+  .cp-note {
+    margin-top: 7px;
+    line-height: 1.65;
+  }
+  .cp-evolution {
+    margin-top: 10px;
+    padding-top: 8px;
+  }
+  .cp-quote {
     font-size: 14px;
+  }
+}
+@media (max-height: 660px) {
+  .cp-portrait {
+    padding-block: 4px 6px;
+  }
+  .cp-name {
+    padding-bottom: 1px;
+  }
+  .cp-detail .cp-numbers {
+    padding-block: 1px;
+  }
+  .cp-quote {
+    line-height: 1.4;
   }
 }
 
@@ -441,38 +387,4 @@
   text-shadow:
     0 1px 2px #000,
     0 0 5px #071b2d;
-}
-@media (max-height: 700px) {
-  .cp-detail .cp-skills {
-    font-size: 14px;
-  }
-  .cp-detail .cp-skills section {
-    padding-block: 2px;
-  }
-  .cp-skills h3 {
-    gap: 5px;
-  }
-  .cp-skills h3 b {
-    font-size: 16px;
-  }
-  .cp-detail .cp-skills .cp-evolution {
-    line-height: 1.55;
-  }
-}
-@media (max-height: 660px) {
-  .cp-portrait {
-    padding-block: 4px 6px;
-  }
-  .cp-name {
-    padding-bottom: 1px;
-  }
-  .cp-detail .cp-numbers {
-    padding-block: 1px;
-  }
-  .cp-skills {
-    padding-top: 2px;
-  }
-  .cp-quote {
-    line-height: 1.4;
-  }
 }

@@ -36,10 +36,12 @@ describe('仲間の進化を同じ仲良しの段で比べる', () => {
     ).groups.flatMap((g) => g.cards)
     expect(card?.currentHp).toBe(0)
     expect(card?.skillEvery).toBe(4)
-    expect(toPlainText(card?.skillGrowth ?? '')).toContain('必要な 正解 4回 → 3回')
+    const growth = toPlainText(card?.skillGrowth ?? '')
+    expect(growth).toContain('正解 3回で たまる')
+    expect(growth).not.toContain('正解 4回')
   })
   it.each([1, BALANCE.bond.star2Visits, BALANCE.bond.star3Visits])(
-    '来た回数 %i で進化前後の表示が一致する',
+    '来た回数 %i で進化前後の差を示し、現在の正解数を重ねない',
     (visits) => {
       const before = cards(target - 1, visits)
       const after = cards(target, visits)
@@ -47,8 +49,24 @@ describe('仲間の進化を同じ仲良しの段で比べる', () => {
       expect(new Set(after.map((c) => c.skillName)).size).toBe(46)
       expect(after.every((c) => c.evolved && c.level === c.evolutionLevel)).toBe(true)
       expect(before.every((c) => !c.evolved && c.level === c.evolutionLevel - 1)).toBe(true)
-      expect(after.map((c) => c.skillGrowth)).toEqual(before.map((c) => c.skillGrowth))
-      for (const card of after) {
+      for (const [index, old] of before.entries()) {
+        const next = at(after, index)
+        expect(next.id).toBe(old.id)
+        if (old.skillEvery === next.skillEvery) {
+          expect(old.skillGrowth, old.id).toBe(next.skillGrowth)
+          continue
+        }
+        const will = toPlainText(old.skillGrowth)
+        const did = toPlainText(next.skillGrowth)
+        const future = `正解 ${next.skillEvery}回で たまる`
+        const past = `進化前は 正解 ${old.skillEvery}回`
+        expect(will, old.id).toContain(future)
+        expect(will, old.id).not.toContain(`正解 ${old.skillEvery}回`)
+        expect(did, old.id).toContain(past)
+        expect(did, old.id).not.toContain(`正解 ${next.skillEvery}回`)
+        expect(will.replace(future, ''), old.id).toBe(did.replace(past, ''))
+      }
+      for (const card of [...before, ...after]) {
         expect(card.skillGrowth, card.id).toBeTruthy()
         const parsed = parseFurigana(card.skillGrowth)
         expect(parsed.ok && findBareKanji(parsed.segs), card.id).toEqual([])
@@ -62,7 +80,9 @@ describe('仲間の進化を同じ仲良しの段で比べる', () => {
     expect(
       group.some(
         (c) =>
-          c.skillName === kin?.skillName && toPlainText(c.skillGrowth) === '必要な 正解 3回 → 2回',
+          c.skillName === kin?.skillName &&
+          c.skillEvery === 2 &&
+          toPlainText(c.skillGrowth) === '進化前は 正解 3回',
       ),
     ).toBe(true)
   })
@@ -70,9 +90,7 @@ describe('仲間の進化を同じ仲良しの段で比べる', () => {
     const one = cards(target, 1)
     const two = cards(target, BALANCE.bond.star2Visits)
     const id = 'kumagon-forest'
-    expect(toPlainText(one.find((c) => c.id === id)?.skillGrowth ?? '')).toBe(
-      '必要な 正解 3回 → 2回',
-    )
+    expect(toPlainText(one.find((c) => c.id === id)?.skillGrowth ?? '')).toBe('進化前は 正解 3回')
     expect(toPlainText(two.find((c) => c.id === id)?.skillGrowth ?? '')).toContain('最大HP')
   })
 })

@@ -148,7 +148,7 @@ export function companionsView(save: Save, ctx: GameContext): CompanionsView {
           tier: info.tier,
           legacySkill: info.art === null,
           evolutionLevel: ctx.balance.party.evolveLevel,
-          skillGrowth: skillGrowth(info, ctx),
+          skillGrowth: skillGrowth(info, ctx, 'detail'),
           skillName: skillNameOf(info),
           skillNote: skillNoteOf(info, ctx.balance),
           skillRule: skillRuleOf(info, ctx.balance),

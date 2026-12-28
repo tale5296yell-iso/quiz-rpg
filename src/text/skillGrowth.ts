@@ -2,8 +2,14 @@
 import type { GameContext } from '../game/context.ts'
 import { type CompanionInfo, companionAtLevel, tierValue } from '../game/party.ts'
 import { skillNameOf } from './allyArts.ts'
+import { say } from './entry.ts'
+import { COMPANIONS } from './screens.ts'
 
-export function skillGrowth(info: CompanionInfo, ctx: GameContext): string {
+export function skillGrowth(
+  info: CompanionInfo,
+  ctx: GameContext,
+  display: 'result' | 'detail' = 'result',
+): string {
   const { balance } = ctx
   const level = balance.party.evolveLevel
   const atLevel = (lv: number) =>
@@ -18,7 +24,16 @@ export function skillGrowth(info: CompanionInfo, ctx: GameContext): string {
     if (x !== y) changes.push(`${label} ${x}${unit} → ${y}${unit}`)
   }
   if (before.cooldown !== after.cooldown) {
-    compare('{必要|ひつよう}な {正解|せいかい}', before.cooldown, after.cooldown, '{回|かい}')
+    // 詳細では今の正解数をスキル名の横に出すので、進化欄にはもう一方だけを載せる。
+    if (display === 'detail') {
+      changes.push(
+        info.evolved
+          ? say(COMPANIONS.skillBefore, { n: before.cooldown })
+          : say(COMPANIONS.skillEvery, { n: after.cooldown }),
+      )
+    } else {
+      compare('{必要|ひつよう}な {正解|せいかい}', before.cooldown, after.cooldown, '{回|かい}')
+    }
   }
   if (!a || !b) {
     changes.unshift(`${skillNameOf(before)} → ${skillNameOf(after)}`)

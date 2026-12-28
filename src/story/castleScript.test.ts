@@ -463,7 +463,9 @@ it('父の願いを魔王が伝え、黙って見送る約束と迷いは帰宅�
   expect(finale.filter((p) => p.id < 334).some((p) => line(p.id).includes('黙っていてくれ'))).toBe(
     false,
   )
-  expect(line(330)).toContain('お父さんのお墓に、うちの木の実があったよ。')
+  expect(line(329)).toContain('僕、てっぺんまで行けたよ。ちゃんと、自分の足で。')
+  expect(line(330)).toMatch(/よく歩いたね、いそ。.*お父さんのお墓に、うちの木の実があったよ。/)
+  expect(line(331)).toMatch(/亡くなったこと。……ええ。$/)
   expect(line(331)).toContain('僕が旅に出た朝も、もう知ってたんだね。お父さんが亡くなったこと。')
   expect(line(334)).toContain(
     'もし、おれが死んでも、いそが十三歳になって旅に出るまでは、黙っていてくれ',
@@ -471,6 +473,12 @@ it('父の願いを魔王が伝え、黙って見送る約束と迷いは帰宅�
   expect(line(335)).toContain('旅に出るのをやめるかもしれない')
   expect(line(336)).toMatch(/てっぺんまで.*広い世界.*靴ひも.*言いかけた/)
   expect(line(337)).toContain('知らないで、ずっと待ってたよ')
+  expect(
+    finale.filter((p) => p.id === 343).map((p) => [toPlainText(p.who), toPlainText(p.text)]),
+  ).toEqual([
+    ['-', 'お母さんは、いそをもう一度、\nぎゅっと抱きしめた。'],
+    ['お母さん', '……うん。\n会えたんだね、いそ。'],
+  ])
 })
 
 it('おやすみのあとと手紙の宛名は待ち、母の出題と結果の間だけに間を置く', () => {

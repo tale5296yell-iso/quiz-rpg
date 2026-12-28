@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef } from 'react'
+import { memberAnchor } from '../memberAnchor.ts'
 import type { EffectOptions } from './brush.ts'
 
 type Props = EffectOptions & {
@@ -12,6 +13,7 @@ export function AllyEffect({
   name,
   startedAt,
   durationMs,
+  spellBoost,
   genre,
   surprise,
   casterIndex,
@@ -46,6 +48,15 @@ export function AllyEffect({
       end()
       return
     }
+    const options: EffectOptions = {
+      spellBoost,
+      name,
+      genre,
+      surprise,
+      casterIndex,
+      partySize,
+      recipientIndices,
+    }
     const resize = () => {
       const dpr = Math.min(
         2,
@@ -54,11 +65,23 @@ export function AllyEffect({
       )
       canvas.width = Math.round(canvas.clientWidth * dpr)
       canvas.height = Math.round(canvas.clientHeight * dpr)
+      const battle = canvas.closest('.battle')
+      if (!battle || reward) return
+      const room = canvas.getBoundingClientRect()
+      const scale = Math.min(room.width / 592, room.height / 474)
+      if (!scale) return
+      const center = (el: Element) => {
+        const rect = memberAnchor(el).getBoundingClientRect()
+        return 296 + (rect.left + rect.width / 2 - room.left - room.width / 2) / scale
+      }
+      const xs = Array.from(battle.querySelectorAll('.face-col'), center)
+      const skill = battle.querySelector('.pband-skill')
+      if (skill) xs[3] = center(skill)
+      options.cardX = xs
     }
     const observer = new ResizeObserver(resize)
     observer.observe(canvas)
     resize()
-    const options = { name, genre, surprise, casterIndex, partySize, recipientIndices }
     const reduce = () => {
       if (media.matches) end()
     }
@@ -102,7 +125,17 @@ export function AllyEffect({
       observer.disconnect()
       media.removeEventListener('change', reduce)
     }
-  }, [name, startedAt, durationMs, genre, surprise, casterIndex, partySize, recipientIndices])
+  }, [
+    name,
+    spellBoost,
+    startedAt,
+    durationMs,
+    genre,
+    surprise,
+    casterIndex,
+    partySize,
+    recipientIndices,
+  ])
   return (
     <canvas
       ref={ref}

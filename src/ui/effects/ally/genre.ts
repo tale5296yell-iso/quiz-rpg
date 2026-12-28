@@ -829,8 +829,10 @@ export function drawGenre(
         pop * live(),
       )
     }
-    gift(319, 270, 526, 0.785, G, 81)
-    plus(() => glow(526, 552, 77, 76, G, q(0.72, 0.8) * (1 - q(0.82, 0.98))))
+    if (brush.spellBoost) {
+      gift(319, 270, brush.skillX, 0.785, G, 81)
+      plus(() => glow(brush.skillX, 552, 77, 76, G, q(0.72, 0.8) * (1 - q(0.82, 0.98))))
+    }
   }
 
   const drawings = {

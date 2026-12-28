@@ -1,4 +1,4 @@
-// 常時技は、実際に上乗せされた報酬をクリア時に一度だけ祝う。
+// 常時技は、実際に上乗せされた報酬を各勝利で一度だけ祝う。
 // かけらは合算・経験値は最大倍率で計算済み。同じ技の絵は一度にまとめる。
 import type { Save } from '../../data/saveSchema.ts'
 import type { AllyArt } from '../../game/balance.ts'
@@ -26,10 +26,7 @@ export function rewardArts(
     transition.key !== playKey(save) ||
     before.run?.battle?.phase !== 'result' ||
     run?.battle?.phase !== 'won' ||
-    run.legacySkills ||
-    !save.events.some(
-      (e) => e.type === 'stageCleared' || e.type === 'areaCleared' || e.type === 'trainingCleared',
-    )
+    run.legacySkills
   )
     return []
   const monster = ctx.index.monsterById.get(run.battle.monsterId)

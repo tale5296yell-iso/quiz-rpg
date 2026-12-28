@@ -148,9 +148,8 @@ export function drawFlame(brush: AllyBrush, skill: '本気' | '囲炉裏端') {
         glow(x, y - 66, 148, 148, red, v * (1 - burst))
         star(x, y - 66, 94 * v, 1 - burst)
       })
-      for (let j = 0; j < 3; j++) {
-        const a = pick(X, j),
-          i = j === 1 ? 0 : 0.065,
+      for (const [j, a] of brush.targets.entries()) {
+        const i = j === 1 ? 0 : 0.065,
           local = t - i
         const life = s((local - 0.28) / 0.09) * s((0.91 - local) / 0.28)
         if (!life) continue
@@ -321,12 +320,12 @@ export function drawFlame(brush: AllyBrush, skill: '本気' | '囲炉裏端') {
         sparks(0, -10, 120, 218, 92, 1.1 * t, a, 72)
         plus(() => glow(0, -47, 134, 105, '#ff9534', a * 0.38))
       })
-      for (const j of [0, 2]) {
+      for (const j of brush.recipientIndices) {
         const side = j - 1,
           dt = t - (j === 0 ? 0.55 : 0.66),
           q = (dt + 0.32) / 0.34
         const flight = (f: number): Point => [
-          px + side * (151 * f + 76 * sin(pi * f)),
+          px + (pick(X, j) - px) * f + side * 76 * sin(pi * f),
           361 + 186 * f - 177 * sin(pi * f),
         ]
         const z = s((dt + 0.04) / 0.135) * s((0.34 - dt) / 0.21)

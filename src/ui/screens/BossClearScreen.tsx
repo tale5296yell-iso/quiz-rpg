@@ -105,9 +105,7 @@ export function BossClearScreen(props: Props) {
         mode={mode}
         guard={guard}
         tip={null}
-        rewardArts={
-          !skipped && <RewardArts save={save} ctx={ctx} transition={props.state.transition} />
-        }
+        rewardArts={!skipped && <RewardArts save={save} ctx={ctx} state={props.state} />}
         gains={gains}
         extras={
           records.length > 0 && (

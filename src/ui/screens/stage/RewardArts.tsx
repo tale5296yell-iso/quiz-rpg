@@ -9,10 +9,8 @@ import type { PlayProps } from '../shared.ts'
 export function RewardArts({
   save,
   ctx,
-  transition,
-}: Pick<PlayProps, 'save' | 'ctx'> & {
-  readonly transition: PlayProps['state']['transition']
-}) {
+  state: { transition },
+}: Pick<PlayProps, 'save' | 'ctx' | 'state'>) {
   const [arts] = useState(() => rewardArts(save, transition, ctx))
   const [index, setIndex] = useState(0)
   const reduced = useReducedMotion()

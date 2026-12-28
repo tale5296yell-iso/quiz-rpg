@@ -22,6 +22,7 @@ export function drawSupport(
 ) {
   const {
     X,
+    skillX,
     recipientIndices,
     source,
     gold,
@@ -132,12 +133,12 @@ export function drawSupport(
     gem(x, y, d * 0.65, col)
     star(x - d * 0.5, y - d * 0.57, d * 0.53, 0.99)
   }
-  function send(x: number, y: number, color: string, targets = [0, 2], when = 0.772) {
-    const indices = recipientIndices?.length
-      ? [...recipientIndices, ...targets.filter((j) => j === 3)]
-      : targets
+  function send(x: number, y: number, color: string, when = 0.772) {
+    // 空配列は回復・短縮した仲間なし。盾以外だけを早めた場合など。
+    const indices = [...recipientIndices]
+    if (brush.spellBoost) indices.push(3)
     indices.forEach((j, i) => {
-      gift(x, y, j === 3 ? 527 : pick(X, j), when + i * 0.026, color, (j - 1) * 67)
+      gift(x, y, j === 3 ? skillX : pick(X, j), when + i * 0.026, color, (j - 1) * 67)
     })
   }
 
@@ -430,7 +431,7 @@ export function drawSupport(
         for (let i = 0; i < 11; i++) star(...line(f * r(i + 23)), 6 + 7 * sin(34 * t + i), 0.85)
       })
     })
-    send(x, y, ice, [3])
+    send(x, y, ice)
   }
   function jellyfish() {
     const fall = clock(0.323, 0.66),
@@ -545,7 +546,7 @@ export function drawSupport(
       })
     })
     flash(296, 426, 0.63, 0.24, ice, 0.69)
-    send(296, 406, ice, [3, 0], 0.797)
+    send(296, 406, ice, 0.797)
   }
   function conch() {
     const tone = '#ffa8cb'
@@ -674,7 +675,7 @@ export function drawSupport(
       )
     })
     flash(412, 298, 0.519, 0.22, tone, 0.69)
-    send(422, 301, tone, [3])
+    send(422, 301, tone)
   }
   function peacock() {
     const fan = clock(0.11, 0.42),
@@ -872,7 +873,7 @@ export function drawSupport(
       })
     })
     flash(296, 132, 0.528, 0.273, gold, 1)
-    send(296, 146, gold, [0], 0.763)
+    send(296, 146, gold, 0.763)
   }
   function tapestry() {
     const f = clock(0.129, 0.423),
@@ -1260,7 +1261,7 @@ export function drawSupport(
       0.06,
       0.73,
     )
-    send(302, 285, mint, [0, 2], 0.73)
+    send(302, 285, mint, 0.73)
   }
   function bath() {
     const pour = clock(0.28, 0.604),
@@ -1381,8 +1382,8 @@ export function drawSupport(
         })
       }
     })
-    send(164, 332, rose, [0], 0.735)
-    send(370, 211, ice, [0], 0.787)
+    send(164, 332, rose, 0.735)
+    send(370, 211, ice, 0.787)
   }
   function bell() {
     const swing = sin((t - 0.4) * 13) * (0.81 - 0.56 * clock(0.3, 0.65))
@@ -1498,11 +1499,13 @@ export function drawSupport(
         }
     })
     flash(290, 329, 0.506, 0.27, gold, 0.87)
-    send(298, 333, gold, [0], 0.74)
+    send(298, 333, gold, 0.74)
     plus(() => {
       const a = clock(0.6, 0.756) * (1 - clock(0.78, 0.98))
-      glitter(84, 505, 139, 214, 62, gold, a, 2.4)
-      glow(84, 594, 64, 74, pale, a * 0.65)
+      for (const i of recipientIndices) {
+        glitter(pick(X, i), 505, 139, 214, 62, gold, a, 2.4)
+        glow(pick(X, i), 594, 64, 74, pale, a * 0.65)
+      }
     })
   }
 

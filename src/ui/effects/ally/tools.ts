@@ -7,6 +7,7 @@ const pi = Math.PI,
 const { sin, cos, max } = Math
 export function drawTools(brush: AllyBrush, skill: '開く本' | '直し屋') {
   const {
+    skillX,
     gold,
     ice,
     pale,
@@ -538,7 +539,7 @@ export function drawTools(brush: AllyBrush, skill: '開く本' | '直し屋') {
       for (let j = -1; j <= 1; j++)
         shoot(
           (f) => [
-            283 + 244 * sin(f * pi * 0.5) + j * 16 * sin(f * 14) * sin(f * pi),
+            283 + (skillX - 283) * sin(f * pi * 0.5) + j * 16 * sin(f * 14) * sin(f * pi),
             291 + 279 * f * f + j * 22 * sin(f * pi),
           ],
           z,
@@ -548,23 +549,23 @@ export function drawTools(brush: AllyBrush, skill: '開く本' | '直し屋') {
         )
       const w = (t - 0.75) / 0.237
       if (w >= 0 && w < 1) {
-        glow(527, 570, 91, 90, ice, 0.68 * (1 - w))
-        star(527, 570, 62, (1 - w) ** 3)
+        glow(skillX, 570, 91, 90, ice, 0.68 * (1 - w))
+        star(skillX, 570, 62, (1 - w) ** 3)
         for (let j = 0; j < 2; j++) {
           const d = 45 + 41 * s(w * 1.37) + j * 6
-          ring(527, 570, d, d, j ? gold : ice, 1 - w, 2)
+          ring(skillX, 570, d, d, j ? gold : ice, 1 - w, 2)
         }
         for (let j = 0; j < 16; j++) {
           const a = (j * tau) / 16 + w,
             d = 43 + 48 * s(w)
           streak(
-            arc((f) => [527 + cos(a) * (d + f * 14), 570 + sin(a) * (d + f * 14)], 6),
+            arc((f) => [skillX + cos(a) * (d + f * 14), 570 + sin(a) * (d + f * 14)], 6),
             2.3,
             pale,
             1 - w,
           )
         }
-        glitter(527, 563, 140, 166, 21, ice, 1 - w, 2)
+        glitter(skillX, 563, 140, 166, 21, ice, 1 - w, 2)
       }
     })
   }

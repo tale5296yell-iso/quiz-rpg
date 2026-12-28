@@ -404,7 +404,12 @@ export function drawDefense(
     const angle = 0.96 * (1 - q) + 0.09 * k - 0.36 * out
     const swipe = (f: number): Point => [x - 111 + 339 * f, y + 14 - 204 * f * f + 17 * sin(pi * f)]
     plus(() => {
-      shoot((f) => [235 - 128 * sin(pi * f) + 61 * f, 547 - 218 * f], t / 0.3, ice, 1.6)
+      shoot(
+        (f) => [source - 128 * sin(pi * f) + (296 - source) * f, 547 - 218 * f],
+        t / 0.3,
+        ice,
+        1.6,
+      )
       shoot((f) => [177 + 101 * f, 40 + 269 * f], (t - 0.235) / 0.163, red, 2.96, 0.63)
       for (let i = 0; i < 5; i++)
         thread(
@@ -503,7 +508,7 @@ export function drawDefense(
       }
     })
     punch(279, 314, sun, 0.395, 1.22)
-    send(471, 165, sun, 0.673, [235])
+    send(471, 165, sun, 0.673, [source])
   }
   function wreath() {
     const inq = phase(0.05, 0.41),

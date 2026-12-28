@@ -7,7 +7,7 @@ const pi = Math.PI,
 const { sin, cos, abs } = Math
 export function drawSky(brush: AllyBrush, skill: '星読み' | '闇隠れ') {
   const {
-    X,
+    targets,
     gold,
     pale,
     t,
@@ -217,7 +217,7 @@ export function drawSky(brush: AllyBrush, skill: '星読み' | '闇隠れ') {
       glow(cx, cy + 61, 247, 20, gold, 0.71 * p)
       glow(cx, cy + 61, 100, 99, aqua, p)
     })
-    X.forEach((x, i) => {
+    targets.forEach((x, i) => {
       for (const j of [-1, 1]) {
         const z = (t - 0.426 - (j + 1) * 0.012) / 0.282
         const xy = (f: number): Point => {

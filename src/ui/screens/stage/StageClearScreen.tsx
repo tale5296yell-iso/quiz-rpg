@@ -94,7 +94,7 @@ export function StageClearScreen({
     feathers: view.feathers,
     stage: true,
   })
-  const rewardArts = <RewardArts save={save} ctx={ctx} transition={state.transition} />
+  const rewardArts = <RewardArts save={save} ctx={ctx} state={state} />
   if (stageIndex !== null)
     return (
       <>

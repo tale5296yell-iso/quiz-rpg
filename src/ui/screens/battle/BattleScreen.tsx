@@ -35,6 +35,7 @@ import { afterBossTalk, firstCastleWin } from '../../view/storyView.ts'
 import { FieldWalk } from '../field/FieldWalk.tsx'
 import { type PlayProps, sendGame } from '../shared.ts'
 import { MissionToast, StageMissionsButton } from '../stage/Missions.tsx'
+import { RewardArts } from '../stage/RewardArts.tsx'
 import { ScreenFx } from './BattleFx.tsx'
 import { BattleScene } from './BattleScene.tsx'
 import { BossWin } from './BossWin.tsx'
@@ -336,6 +337,7 @@ export function BattleScreen(props: PlayProps) {
       }
     >
       <BattleScene
+        reward={won && <RewardArts save={save} ctx={ctx} state={state} />}
         view={view}
         catalog={ctx.content.art}
         backdrop={backdrop.name}

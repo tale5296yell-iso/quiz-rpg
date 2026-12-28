@@ -26,6 +26,7 @@ const spare = 'kinokon-forest'
 
 function finish(entered: Save) {
   let current = entered
+  const onRoad: string[][] = []
   for (let i = 0; i < 150; i++) {
     const from = answerRight(choose(current, ctx), ctx)
     current = act(from, { type: 'next' }, ctx)
@@ -39,9 +40,9 @@ function finish(entered: Save) {
       )
     ) {
       for (const art of arts) expect(toPlainText(art.label)).toBe(art.name)
-      return { save: current, tx, names: arts.map((a) => a.name) }
+      return { save: current, tx, onRoad, names: arts.map((a) => a.name) }
     }
-    expect(arts).toEqual([])
+    onRoad.push(arts.map((a) => a.name))
     current = act(act(current, { type: 'next' }, ctx), { type: 'advance' }, ctx)
   }
   throw new Error('決着しません')
@@ -80,7 +81,9 @@ describe('報酬の常時技', () => {
     ).toEqual(['経験アップ'])
   })
   it('倍率が上がっても、切り捨てで獲得値が変わらなければ表示しない', () => {
-    expect(finish(enter(withBench([up, star], 1000), ctx)).names).toEqual([])
+    const { names, onRoad } = finish(enter(withBench([up, star], 1000), ctx))
+    expect(onRoad).toEqual([['経験アップ'], ['経験アップ']])
+    expect(names).toEqual([])
   })
   it('ぬし戦のごほうびの対象も含む', () => {
     const gate = toBossGate(withBench([up, star, shards]), ctx)

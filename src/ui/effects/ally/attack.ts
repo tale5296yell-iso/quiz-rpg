@@ -19,7 +19,6 @@ export function drawAttack(
     | '引き比べ',
 ) {
   const {
-    X,
     targets,
     source,
     shine,
@@ -1659,7 +1658,7 @@ export function drawAttack(
     const k = q(0.116, 0.345),
       j = q(0.31, 0.516)
     stage(() => {
-      X.forEach((x, i) => {
+      targets.forEach((x, i) => {
         chain(x, 505, 1, pick([A, W, G], i))
       })
       at(

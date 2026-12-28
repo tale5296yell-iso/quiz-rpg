@@ -3463,26 +3463,12 @@
   box-shadow: 0 0 10px #ffb239;
 }
 .battle [data-ally-received]:not(:focus-visible) {
+  box-shadow: 0 0 9px #64f4c3;
   outline: 2px solid #91ffdf;
   outline-offset: -3px;
 }
 @media (prefers-reduced-motion: no-preference) {
   .face-bust[data-ally-caster]::before {
     animation: face-cast calc(var(--ally-duration) * 0.38) ease-out both;
-  }
-  .battle [data-ally-received]:not(:focus-visible) {
-    animation: ally-arrival var(--ally-duration) ease-out both;
-  }
-}
-@keyframes ally-arrival {
-  0%,
-  58%,
-  100% {
-    outline-color: transparent;
-    filter: none;
-  }
-  74% {
-    outline-color: #e8fff4;
-    filter: brightness(1.4) drop-shadow(0 0 5px #64f4c3);
   }
 }

@@ -4,9 +4,11 @@ export type Color = string | CanvasGradient
 export type ArtName = AllyArt['n']
 export type EffectOptions = {
   name: ArtName
+  spellBoost?: boolean
   genre?: string
   surprise?: 'double' | 'starUp'
   casterIndex?: number
+  cardX?: readonly number[]
   partySize?: number
   recipientIndices?: readonly number[]
 }
@@ -49,12 +51,14 @@ export function allyBrush(g: CanvasRenderingContext2D, options: EffectOptions, t
     r,
   } = b
   const amp = s(t / 0.17) * (1 - s((t - 0.73) / 0.24))
-  const X: [number, number, number] = [84, 235, 386],
+  const X = options.cardX ?? [84, 235, 386],
     gold = '#ffcf65',
     ice = '#7bfbff',
     pale = '#fff6d5'
   const targets = X.slice(0, options.partySize ?? 3)
+  const recipients = options.recipientIndices ?? []
   const source = X[options.casterIndex ?? 1] ?? 235
+  const skillX = X[3] ?? 527
   const cl = colors[options.name] ?? gold
   const fire = '#fa732a',
     steel = '#92d8fb',
@@ -210,9 +214,11 @@ export function allyBrush(g: CanvasRenderingContext2D, options: EffectOptions, t
   return {
     ...b,
     ...options,
+    recipientIndices: recipients,
     X,
     targets,
     source,
+    skillX,
     gold,
     ice,
     pale,

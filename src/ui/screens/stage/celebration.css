@@ -424,3 +424,12 @@
     opacity: 1;
   }
 }
+/* 道中の勝利は敵が退いた場所に出す。呪文習得時も札の操作は妨げない。 */
+.scene > .reward-art,
+.clr > .reward-art {
+  inset: 20% 0 5%;
+  z-index: 3;
+}
+.clr > .reward-art {
+  inset: 16% 0 30%;
+}

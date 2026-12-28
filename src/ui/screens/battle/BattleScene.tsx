@@ -37,6 +37,7 @@ type Props = {
   readonly weakness: GenreId | null
   readonly cue: Cue | null
   readonly cueIndex: number
+  readonly reward?: import('react').ReactNode
   readonly cueStartedAt: number | null
   readonly mode: DisplayMode
   readonly onSettings: () => void
@@ -76,6 +77,7 @@ export function BattleScene({
   weakness,
   cue,
   cueIndex,
+  reward,
   cueStartedAt,
   mode,
   onSettings,
@@ -264,6 +266,7 @@ export function BattleScene({
         />
       </div>
 
+      {reward}
       {cue?.ally && cueStartedAt !== null && (
         <AllyEffect
           key={cueStartedAt}
@@ -272,6 +275,7 @@ export function BattleScene({
           durationMs={cue.ally.durationMs}
           casterIndex={cue.members.findIndex((m) => m.id === cue.ally?.caster)}
           partySize={cue.members.length}
+          spellBoost={cue.ally.spellBoost}
           recipientIndices={cue.ally.recipientIndices}
           genre={genre && toPlainText(say(GENRE_TEXT[genre].short ?? GENRE_TEXT[genre].name))}
           surprise={cue.ally.surprise}

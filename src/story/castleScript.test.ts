@@ -99,6 +99,10 @@ it('城の入口から星空までの全368行を順に一度ずつ読み、手�
     expect(parseFurigana(text).ok, text).toBe(true)
   }
   expect(finale.at(-1)?.kind).toBe('end')
+  expect(finale.at(-3)?.who).toBe('-')
+  expect(toPlainText(finale.at(-3)?.text ?? '')).toBe(
+    '夜空に、星がふたつ。\n寄り添うように、\nやさしくまたたいていた。',
+  )
   expect(toPlainText(finale.at(-2)?.text ?? '')).toBe('おやすみ、お父さん。')
 })
 it('森の出口から城の灯りを見る場面は、同じ景色のまま父に返事をする', () => {
@@ -360,7 +364,12 @@ it('勝利と帰宅の曲を場面ごとに戻し、庭の入り口・手紙・�
       [367, null],
     ])
     expect(pages.filter((p) => p.id >= 217 && p.id <= 220).every((p) => p.art === 'k11')).toBe(true)
-    expect(pages.filter((p) => p.id === 372).map((p) => p.art)).toEqual(['stars', 'stars', 'stars'])
+    expect(pages.filter((p) => p.id === 372).map((p) => p.art)).toEqual([
+      'stars',
+      'stars',
+      'stars',
+      'stars',
+    ])
     expect(pages.filter((p) => p.id === 263).map((p) => p.who)).toEqual(['-', '-'])
     expect(pages.find((p) => p.id === 263)?.delay).toBeGreaterThan(1000)
   }
@@ -475,6 +484,7 @@ it('おやすみのあとと手紙の宛名は待ち、母の出題と結果の�
   expect(timing(359)).toEqual([['line', null]])
   expect(timing(372)).toEqual([
     ['pause', 1920],
+    ['line', null],
     ['line', null],
     ['end', null],
   ])

@@ -6,7 +6,7 @@
 //
 // GitHub Actions で回す：gh workflow run e2e.yml --ref <ブランチ名> -f spec="story"
 
-import { expect, type Page, test } from '@playwright/test'
+import { expect, type Locator, type Page, test } from '@playwright/test'
 import { toPlainText } from '../src/data/furigana.ts'
 import {
   PROLOGUE,
@@ -795,6 +795,15 @@ test('海の底の神殿でエイモンの一回転が終わっても登場し�
   await expect(page.locator('.st-entrance')).toHaveCSS('opacity', '1')
 })
 
+// 城の台詞は折り返し用の不可視文字が入る。見える文字と順番はそのまま照合する。
+async function expectCastleText(line: Locator, word: string, timeout = 5000) {
+  await expect
+    .poll(async () => (await line.textContent({ timeout }))?.replace(/[\u200b\u2060]/gu, ''), {
+      timeout,
+    })
+    .toContain(word)
+}
+
 test('初対面でいそのつぶやきのあとに手が開き、間を詰めても文は飛ばない', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.goto('/?story&castle=86')
@@ -813,11 +822,11 @@ test('初対面でいそのつぶやきのあとに手が開き、間を詰め�
   }
   await tap()
   await expect(text).toBeVisible()
-  await expect(text).toContainText('っていた……')
+  await expectCastleText(text, 'っていた……')
   await tap()
   await expect(frame).toHaveAttribute('data-art', 'k0')
   await tap()
-  await expect(text).toContainText('腕')
+  await expectCastleText(text, '腕')
   await tap()
   await expect(frame).toHaveAttribute('data-art', 'k1')
   await expect(text).toBeHidden()
@@ -829,12 +838,12 @@ test('初対面でいそのつぶやきのあとに手が開き、間を詰め�
     await new Promise((resolve) => window.setTimeout(resolve, 60))
     button.click()
   })
-  await expect(text).toContainText('開')
+  await expectCastleText(text, '開')
   await expect(text).toBeVisible()
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await tap()
   await expect(text).toBeVisible()
-  await expect(text).toContainText('今')
+  await expectCastleText(text, '今')
 })
 
 test('城の入口では無言の絵だけが自動で進み、朝もやの向こうに地図が開く', async ({ page }) => {
@@ -843,13 +852,13 @@ test('城の入口では無言の絵だけが自動で進み、朝もやの向�
   await page.goto('/?debug&route=castle')
   await page.getByRole('button', { name: /^1\s/ }).first().click()
   const line = page.locator('.cq-copy .st-text')
-  await expect(line).toContainText('桃色', { timeout: 60000 })
+  await expectCastleText(line, '桃色', 60000)
   await page.waitForTimeout(1700)
-  await expect(line).toContainText('桃色')
+  await expectCastleText(line, '桃色')
   for (const word of ['灯', 'ちゃんと', 'よし']) {
     await page.waitForTimeout(450)
     await page.locator('.cq-next').click()
-    await expect(line).toContainText(word)
+    await expectCastleText(line, word)
   }
   await page.waitForTimeout(450)
   await page.locator('.cq-next').click()
@@ -869,5 +878,5 @@ test('魔王の登場はログを閉じたら自動で進み、最初の文で�
   await expect(frame).toHaveAttribute('data-art', 'b9')
   await page.locator('.st-log .qmodal-x').click()
   await expect(frame).toHaveAttribute('data-art', 'k0')
-  await expect(page.locator('.cq-copy .st-text')).toContainText('あご')
+  await expectCastleText(page.locator('.cq-copy .st-text'), 'あご')
 })

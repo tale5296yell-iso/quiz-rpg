@@ -589,8 +589,6 @@ export const COMPANIONS = {
   compare: t('label', 'スキルを {比|くら}べる'),
   pickArea: t('label', 'エリアを {選|えら}ぶ'),
   pickLevel: t('label', 'レベルを {選|えら}ぶ'),
-  nextArea: t('label', '{次|つぎ}の エリア'),
-  previous: t('label', '{前|まえ}へ'),
   reserve: t('label', '{控|ひか}えの {仲間|なかま}'),
   onlyTeam: t('note', '{連|つ}れている {仲間|なかま}だけだよ'),
   noReserve: t('note', '{控|ひか}えの {仲間|なかま}は まだ いないよ'),

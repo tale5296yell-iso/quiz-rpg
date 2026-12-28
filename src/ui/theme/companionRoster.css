@@ -247,7 +247,7 @@
 .cp-window {
   display: flex;
   flex: 1;
-  min-height: 0;
+  min-height: 124px;
 }
 .cp-track {
   width: 3px;

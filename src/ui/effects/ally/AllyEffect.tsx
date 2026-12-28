@@ -4,8 +4,7 @@ import type { EffectOptions } from './brush.ts'
 
 type Props = EffectOptions & {
   durationMs: number
-  startedAt?: number
-  onComplete?: () => void
+  startedAt: number
 }
 
 // 初回ロードに原画を含めない。進行・報酬は描画の成否に依存しない。
@@ -19,20 +18,14 @@ export function AllyEffect({
   casterIndex,
   partySize,
   recipientIndices,
-  onComplete,
 }: Props) {
   const ref = useRef<HTMLCanvasElement>(null)
-  const complete = useRef(onComplete)
-  useLayoutEffect(() => {
-    complete.current = onComplete
-  }, [onComplete])
   useLayoutEffect(() => {
     const canvas = ref.current
     if (!canvas) return
     const g = canvas.getContext('2d')
     const media = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const reward = startedAt === undefined
-    const start = startedAt ?? performance.now()
+    const start = startedAt
     let disposed = false,
       frame = 0,
       timer = 0
@@ -42,7 +35,6 @@ export function AllyEffect({
       cancelAnimationFrame(frame)
       clearTimeout(timer)
       canvas.style.opacity = '0'
-      complete.current?.()
     }
     if (!g || media.matches || durationMs <= 0) {
       end()
@@ -66,7 +58,7 @@ export function AllyEffect({
       canvas.width = Math.round(canvas.clientWidth * dpr)
       canvas.height = Math.round(canvas.clientHeight * dpr)
       const battle = canvas.closest('.battle')
-      if (!battle || reward) return
+      if (!battle) return
       const room = canvas.getBoundingClientRect()
       const scale = Math.min(room.width / 592, room.height / 474)
       if (!scale) return
@@ -103,10 +95,8 @@ export function AllyEffect({
           if (now - previous >= 1000 / 32) {
             previous = now
             try {
-              paintAlly(g, options, t, reward)
-              canvas.style.opacity = String(
-                Math.max(0, Math.min(1, t / 0.072, (1 - t) / (reward ? 0.16 : 0.13))),
-              )
+              paintAlly(g, options, t)
+              canvas.style.opacity = String(Math.max(0, Math.min(1, t / 0.072, (1 - t) / 0.13)))
             } catch (error) {
               console.error('仲間の技の描画を中止しました', error)
               end()

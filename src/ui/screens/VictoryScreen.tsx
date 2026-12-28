@@ -15,8 +15,6 @@ import { BossClearScreen } from './BossClearScreen.tsx'
 import { OverScreen } from './OverScreen.tsx'
 import { type PlayProps, sendGame } from './shared.ts'
 
-import { RewardArts } from './stage/RewardArts.tsx'
-
 export function VictoryScreen(props: PlayProps) {
   const { save, ctx, dispatch, guard } = props
   const mode = save.profile.display
@@ -61,7 +59,6 @@ export function VictoryScreen(props: PlayProps) {
             />
           ))}
         </div>
-        <RewardArts save={save} ctx={ctx} state={props.state} />
         <RewardCard>{growth.rows}</RewardCard>
         {/* next の後は、止まらずに歩いて次の戦闘へ（M10 の D2） */}
         <CmdButton

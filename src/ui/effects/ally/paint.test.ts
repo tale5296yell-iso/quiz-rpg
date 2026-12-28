@@ -1,10 +1,12 @@
 import { afterEach, expect, it, vi } from 'vitest'
+import { BALANCE } from '../../../game/balance.ts'
+import { isPassiveSkill } from '../../../game/party.ts'
 import { type ArtName, allyBrush } from './brush.ts'
 import { drawings, paintAlly } from './paint.ts'
 
 afterEach(() => vi.unstubAllGlobals())
 
-it('全46技を発動から収束まで有限の座標で描き、各フレームの描画状態を元に戻す', () => {
+it('戦闘42技を発動から収束まで有限の座標で描き、各フレームの描画状態を元に戻す', () => {
   let depth = 0
   let marks = 0
   function draw(...values: unknown[]) {
@@ -28,12 +30,11 @@ it('全46技を発動から収束まで有限の座標で描き、各フレー�
   vi.stubGlobal('Path2D', class {})
   vi.stubGlobal('document', { createElement: () => ({ ...canvas }) })
   const names = Object.keys(drawings) as ArtName[]
-  expect(names).toHaveLength(46)
+  expect(names).toHaveLength(42)
   for (const name of names) {
-    const reward = ['かけら集め', '経験アップ', '巣立ち', '流れ星'].includes(name)
     marks = 0
     for (const t of [0, 0.15, 0.37, 0.55, 0.75, 0.91, 1]) {
-      paintAlly(g, { name, casterIndex: 1, partySize: 3, recipientIndices: [0, 2] }, t, reward)
+      paintAlly(g, { name, casterIndex: 1, partySize: 3, recipientIndices: [0, 2] }, t)
       expect(depth, name).toBe(0)
     }
     expect(marks, name).toBeGreaterThan(50)
@@ -61,7 +62,9 @@ it('並び順と実測した顔の位置、復活先、短縮の有無を描画�
     gift.mockClear()
     glow.mockClear()
     const b = cast(name, ids, boost)
-    drawings[name]({ ...b, gift, glow })
+    const draw = drawings[name]
+    if (!draw) throw new Error(name)
+    draw({ ...b, gift, glow })
     return gift.mock.calls.map((c) => c[2])
   }
   expect(show('傘のしずく', [], true)).toEqual([532])
@@ -71,4 +74,19 @@ it('並び順と実測した顔の位置、復活先、短縮の有無を描画�
   expect(show('びっくり箱', [], true)).toEqual([532])
   show('囲炉裏端', [1])
   expect(glow.mock.calls.filter((c) => c[1] === 548).map((c) => c[0])).toEqual([302])
+})
+
+it('戦闘で使える技だけに原画があり、常時技は演出なし', () => {
+  const passive = new Set<ArtName>()
+  for (const pair of Object.values(BALANCE.allyArts)) {
+    for (const art of [pair.before, pair.after]) {
+      if (isPassiveSkill(pair.family)) {
+        passive.add(art.n)
+        expect(drawings[art.n]).toBeUndefined()
+      } else {
+        expect(drawings[art.n], art.n).toBeTypeOf('function')
+      }
+    }
+  }
+  expect(passive).toEqual(new Set(['流れ星', '巣立ち', '経験アップ', 'かけら集め']))
 })

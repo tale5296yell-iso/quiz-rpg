@@ -37,7 +37,6 @@ type Props = {
   readonly weakness: GenreId | null
   readonly cue: Cue | null
   readonly cueIndex: number
-  readonly reward?: import('react').ReactNode
   readonly cueStartedAt: number | null
   readonly mode: DisplayMode
   readonly onSettings: () => void
@@ -77,7 +76,6 @@ export function BattleScene({
   weakness,
   cue,
   cueIndex,
-  reward,
   cueStartedAt,
   mode,
   onSettings,
@@ -266,7 +264,6 @@ export function BattleScene({
         />
       </div>
 
-      {reward}
       {cue?.ally && cueStartedAt !== null && (
         <AllyEffect
           key={cueStartedAt}

@@ -4,12 +4,11 @@ import { drawClassic } from './classic.ts'
 import { drawDefense } from './defense.ts'
 import { drawFlame } from './flame.ts'
 import { drawGenre } from './genre.ts'
-import { drawRewards } from './rewards.ts'
 import { drawSky } from './sky.ts'
 import { drawSupport } from './support.ts'
 import { drawTools } from './tools.ts'
 import { drawWater } from './water.ts'
-export const drawings = {
+export const drawings: Partial<Record<ArtName, (b: AllyBrush) => void>> = {
   '2倍': (b) => drawClassic(b, '2倍'),
   星上げ: (b) => drawClassic(b, '星上げ'),
   かばう: (b) => drawClassic(b, 'かばう'),
@@ -52,45 +51,35 @@ export const drawings = {
   追い風: (b) => drawSupport(b, '追い風'),
   湯けむり: (b) => drawSupport(b, '湯けむり'),
   起こす: (b) => drawSupport(b, '起こす'),
-  かけら集め: (b) => drawRewards(b, 0),
-  経験アップ: (b) => drawRewards(b, 1),
-  巣立ち: (b) => drawRewards(b, 2),
-  流れ星: (b) => drawRewards(b, 3),
-} satisfies Record<ArtName, (b: AllyBrush) => void>
+}
 
 // セリフ・選択肢・報酬の数字は実画面に任せ、原画の舞台だけを等倍で合わせる。
-export function paintAlly(
-  g: CanvasRenderingContext2D,
-  options: EffectOptions,
-  t: number,
-  reward: boolean,
-) {
+export function paintAlly(g: CanvasRenderingContext2D, options: EffectOptions, t: number) {
   const { width, height } = g.canvas
   g.clearRect(0, 0, width, height)
   if (t <= 0 || t >= 1 || width === 0 || height === 0) return
+  // 連れているだけで効く常時技には演出を付けない。
+  const draw = drawings[options.name]
+  if (!draw) return
   const b = allyBrush(g, options, t)
-  const scale = Math.min(width / 592, height / (reward ? 540 : 474))
+  const scale = Math.min(width / 592, height / 474)
   g.save()
   try {
     g.lineJoin = 'round'
     g.lineCap = 'round'
-    if (!reward) {
-      g.fillStyle = b.grad(0, height, '#0b062200', '#010313', '#071526')
-      g.globalAlpha = 0.57 * b.amp
-      g.fillRect(0, 0, width, height)
-      g.globalAlpha = 1
-    }
+    g.fillStyle = b.grad(0, height, '#0b062200', '#010313', '#071526')
+    g.globalAlpha = 0.57 * b.amp
+    g.fillRect(0, 0, width, height)
+    g.globalAlpha = 1
     g.translate(width / 2, height / 2)
     g.scale(scale, scale)
-    g.translate(-296, reward ? -270 : -265)
-    if (!reward) {
-      const bottom = 265 + height / (2 * scale)
-      // 縦長端末でも発動光が顔の近くから入るようにする。
-      if (bottom > 545 && t < 0.19) {
-        b.plus(() => b.shoot((f) => [b.source, bottom - (bottom - 505) * f], t / 0.12, b.cl, 1.15))
-      }
+    g.translate(-296, -265)
+    const bottom = 265 + height / (2 * scale)
+    // 縦長端末でも発動光が顔の近くから入るようにする。
+    if (bottom > 545 && t < 0.19) {
+      b.plus(() => b.shoot((f) => [b.source, bottom - (bottom - 505) * f], t / 0.12, b.cl, 1.15))
     }
-    drawings[options.name](b)
+    draw(b)
   } finally {
     g.restore()
   }

@@ -24,7 +24,6 @@ type Props = {
   content: Pick<Content, 'art' | 'areas'>
   mode: DisplayMode
   tip: string | null
-  rewardArts: ReactNode
   gains: ReactNode
   extras: ReactNode
   guard: PlayProps['guard']
@@ -214,7 +213,6 @@ export function StageCelebration(props: Props) {
               />
             </div>
           ))}
-          {props.rewardArts}
         </div>
         <section className="celebration-panel">
           <h2>

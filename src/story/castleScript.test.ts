@@ -328,6 +328,10 @@ it('父への報告、帽子と白紙を見つける順、見送りの握手を�
   const lines = finale.filter((p) => p.kind === 'line')
   expect(lines.filter((p) => p.id === 219).map((p) => p.who)).toEqual(['いそ', '-', '-'])
   expect(lines.find((p) => p.art === 'k12')?.id).toBe(221)
+  expect(lines.filter((p) => p.id === 226).map((p) => [p.art, p.sound])).toEqual([
+    ['k12', undefined],
+    ['map', undefined],
+  ])
   expect(lines.find((p) => p.art === 'blank')?.id).toBe(257)
   expect(toPlainText(lines.filter((p) => p.id === 278).at(-1)?.text ?? '')).toContain('握り返して')
 })

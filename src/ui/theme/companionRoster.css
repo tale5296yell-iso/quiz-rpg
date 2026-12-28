@@ -1,4 +1,4 @@
-/* 編成と操作を固定し、残りの高さを控えの3行または5行で分ける。 */
+/* 編成と操作を固定し、控えだけを縦にスクロールする。 */
 .cp-roster .menu-bg::after {
   background: linear-gradient(#071d2dc9, #0a1e2ee8 40%, #061523fb);
 }
@@ -19,9 +19,7 @@
 .cp-tools,
 .cp-formats,
 .cp-pager,
-.cp-turn,
 .cp-jump,
-.cp-turn button,
 .cp-index header {
   display: flex;
   align-items: center;
@@ -232,8 +230,7 @@
   font-weight: 700;
   gap: 6px;
 }
-.cp-jump,
-.cp-turn button {
+.cp-jump {
   min-height: 56px;
 }
 .cp-jump span {
@@ -247,27 +244,40 @@
   font-size: clamp(12px, 3.4vw, 16px);
   white-space: nowrap;
 }
-.cp-turn button {
-  font: 30px / 1 sans-serif;
-  justify-content: center;
-  color: #ffdf95;
-  min-width: clamp(36px, 10.5vw, 54px);
+.cp-window {
+  display: flex;
+  flex: 1;
+  min-height: 124px;
 }
-.cp-turn small {
-  font: 700 clamp(12px, 3.45vw, 15px) / 1.5 var(--font-sans, sans-serif);
-  margin-right: 4px;
+.cp-track {
+  width: 3px;
+  margin: 3px 0 3px 5px;
+  border-radius: 2px;
+  background: #ffebb624;
+  overflow: hidden;
 }
-.cp-turn button:where(:disabled) {
-  opacity: 0.3;
+.cp-track::before {
+  content: "";
+  display: block;
+  height: 100%;
+  background: #efce85;
+  transform-origin: top;
+  transform: translateY(var(--offset)) scaleY(var(--size));
 }
 .cp-grid {
   container-type: size;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  align-content: start;
+  grid-auto-rows: clamp(106px, 15.8dvh, 180px);
+  padding-block: 2px 4px;
+  scrollbar-width: none;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
 
   gap: min(7px, 1dvh);
   flex: 1;
-  min-height: 155px;
+  min-height: 0;
   touch-action: pan-y;
 }
 .cp-grid .cp-card {
@@ -281,6 +291,7 @@
   gap: 1px;
 }
 .cp-grid .cp-figure {
+  --art-scale-cap: 1;
   flex: 1;
   min-height: 0;
   width: 95%;
@@ -299,7 +310,7 @@
 .cp-grid[data-skills="true"] {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 
-  min-height: 124px;
+  grid-auto-rows: minmax(clamp(65px, 9.6dvh, 108px), auto);
 }
 .cp-grid[data-skills="true"] .cp-card {
   flex-direction: row;
@@ -444,9 +455,6 @@
   }
 }
 @media (max-width: 365px) {
-  .cp-turn small {
-    display: none;
-  }
   .cp-grid[data-skills="true"] .cp-card {
     font-size: 12px;
     gap: 7px;

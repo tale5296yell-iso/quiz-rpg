@@ -1,4 +1,4 @@
-// 編成は固定し、控えのページだけを切り替える。表示設定はこの画面を離れるまで保持。
+// 編成は固定し、選んだグループの控えだけを縦にスクロールする。表示設定はこの画面を離れるまで保持。
 import { lazy, Suspense, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { toPlainText } from '../../data/furigana.ts'
 import type { DisplayMode } from '../../game/types.ts'
@@ -13,7 +13,7 @@ import { MonsterFace } from '../components/MonsterFace.tsx'
 import { Ruby } from '../components/Ruby.tsx'
 import { useDialogBack } from '../effects/useDeviceBack.ts'
 import '../theme/companionRoster.css'
-import { companionRoster, rosterPosition, rosterRows, swipePage } from '../view/companionRoster.ts'
+import { companionRoster } from '../view/companionRoster.ts'
 import { type CompanionCard, companionsView } from '../view/companionsView.ts'
 import { CompanionDetail } from './CompanionDetail.tsx'
 import { MenuScreen } from './MenuScreen.tsx'
@@ -31,41 +31,36 @@ export function CompanionsScreen({ save, ctx, dispatch, guard }: PlayProps) {
   const [picking, setPicking] = useState(false)
   const [positions, setPositions] = useState<{ area?: string; level?: string }>({})
   const order = level ? 'level' : 'area'
-  const start = useRef<{ x: number; y: number } | null>(null)
   const all = view.groups.flatMap((g) => g.cards)
   const grid = useRef<HTMLDivElement>(null)
-  const [height, setHeight] = useState(360)
-  const rows = rosterRows(
-    height,
-    skills,
-    all.some((c) => c.legacySkill),
-  )
-  const { team, pages, jumps } = companionRoster(
-    view,
-    save.progress.party,
-    ids,
-    level,
-    skills,
-    rows,
-  )
-  const hasPages = pages.length > 0
+  const track = useRef<HTMLDivElement>(null)
+  const { team, groups } = companionRoster(view, save.progress.party, ids, level)
+  const group = groups.find((g) => g.label === positions[order]) ?? groups[0]
+  const title = say(level ? C.pickLevel : C.pickArea)
+  const canJump = groups.length > 1
+  const back = guard(() => dispatch({ type: 'navigate', route: 'map', now: Date.now() }))
+  // タッチ端末で標準のスクロールバーが消えても、一覧の続きと現在位置が分かるようにする。
   useLayoutEffect(() => {
     const el = grid.current
-    if (!hasPages || !el) return
-    const resize = () => setHeight(el.clientHeight)
-    resize()
-    const observer = new ResizeObserver(resize)
+    const bar = track.current
+    if (!el || !bar) return
+    const update = () => {
+      const { clientHeight, scrollHeight, scrollTop } = el
+      bar.hidden = scrollHeight <= clientHeight
+      bar.style.setProperty('--size', String(clientHeight / scrollHeight))
+      bar.style.setProperty('--offset', `${(100 * scrollTop) / scrollHeight}%`)
+    }
+    update()
+    const observer = new ResizeObserver(update)
     observer.observe(el)
-    return () => observer.disconnect()
-  }, [hasPages])
-  const index = rosterPosition(pages, positions[order])
-  const page = pages[index]
-  const title = say(level ? C.pickLevel : C.pickArea)
-  const canJump = ids === null && jumps.length > 1
-  const back = guard(() => dispatch({ type: 'navigate', route: 'map', now: Date.now() }))
-  function go(to: number) {
-    const first = pages[to]?.cards[0]
-    if (first) setPositions({ ...positions, [order]: first.id })
+    el.addEventListener('scroll', update)
+    return () => {
+      observer.disconnect()
+      el.removeEventListener('scroll', update)
+    }
+  })
+  function go(label: string) {
+    setPositions({ ...positions, [order]: label })
     setPicking(false)
   }
   function card(c: CompanionCard) {
@@ -160,6 +155,7 @@ export function CompanionsScreen({ save, ctx, dispatch, guard }: PlayProps) {
               level={level}
               onLevel={setLevel}
               onChange={(next) => {
+                if (grid.current) grid.current.scrollTop = 0
                 setIds(next)
                 setPositions({})
               }}
@@ -188,7 +184,7 @@ export function CompanionsScreen({ save, ctx, dispatch, guard }: PlayProps) {
           </div>
         </div>
       )}
-      {page ? (
+      {group ? (
         <>
           <div className="cp-pager">
             {canJump ? (
@@ -198,64 +194,28 @@ export function CompanionsScreen({ save, ctx, dispatch, guard }: PlayProps) {
                 aria-haspopup="dialog"
                 onClick={guard(() => setPicking(true))}
               >
-                <Ruby mode={mode} text={page.label} />
+                <Ruby mode={mode} text={group.label} />
                 <span aria-hidden="true">⌄</span>
               </button>
             ) : (
               <h2>
-                <Ruby mode={mode} text={ids ? say(C.reserve) : page.label} />
+                <Ruby mode={mode} text={ids ? say(C.reserve) : group.label} />
               </h2>
             )}
             <span aria-live="polite">
-              {page.cards.length < page.count &&
-                `${page.start + 1}〜${page.start + page.cards.length} / `}
-              <Ruby text={say(C.count, { n: page.count })} mode={mode} />
+              <Ruby text={say(C.count, { n: group.cards.length })} mode={mode} />
             </span>
-            {pages.length > 1 && (
-              <div className="cp-turn">
-                <button
-                  type="button"
-                  disabled={index === 0}
-                  aria-label={toPlainText(say(C.previous))}
-                  onClick={guard(() => go(index - 1))}
-                >
-                  ‹
-                </button>
-                <button
-                  type="button"
-                  disabled={index === pages.length - 1}
-                  aria-label={toPlainText(say(COMMON.next))}
-                  onClick={guard(() => go(index + 1))}
-                >
-                  {!level && !ids && index === 0 && page.cards.length === page.count && (
-                    <small>
-                      <Ruby text={say(C.nextArea)} mode={mode} />
-                    </small>
-                  )}
-                  ›
-                </button>
-              </div>
-            )}
           </div>
-          <div
-            className="cp-grid"
-            ref={grid}
-            style={{ gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))` }}
-            data-skills={skills}
-            onTouchStart={(e) => {
-              const t = e.touches[0]
-              start.current = t && e.touches.length === 1 ? { x: t.clientX, y: t.clientY } : null
-            }}
-            onTouchEnd={(e) => {
-              const from = start.current
-              start.current = null
-              const to = e.changedTouches[0]
-              if (!from || !to) return
-              const delta = swipePage(to.clientX - from.x, to.clientY - from.y)
-              if (delta) guard(() => go(index + delta), { silent: true })()
-            }}
-          >
-            {page.cards.map(card)}
+          <div className="cp-window">
+            <div
+              className="cp-grid"
+              key={order + group.label + skills}
+              ref={grid}
+              data-skills={skills}
+            >
+              {group.cards.map(card)}
+            </div>
+            <div className="cp-track" ref={track} aria-hidden="true" hidden />
           </div>
         </>
       ) : (
@@ -272,8 +232,8 @@ export function CompanionsScreen({ save, ctx, dispatch, guard }: PlayProps) {
         <RosterJump
           title={title}
           mode={mode}
-          jumps={jumps}
-          label={page?.label}
+          jumps={groups}
+          label={group?.label}
           onPick={go}
           onClose={() => setPicking(false)}
         />
@@ -300,9 +260,9 @@ function RosterJump({
 }: {
   title: string
   mode: DisplayMode
-  jumps: readonly { label: string; page: number }[]
+  jumps: readonly { label: string }[]
   label: string | undefined
-  onPick: (index: number) => void
+  onPick: (label: string) => void
   onClose: () => void
 }) {
   const dialog = useRef<HTMLDialogElement>(null)
@@ -334,9 +294,9 @@ function RosterJump({
         {jumps.map((j) => (
           <button
             type="button"
-            key={j.page}
+            key={j.label}
             aria-pressed={label === j.label}
-            onClick={() => onPick(j.page)}
+            onClick={() => onPick(j.label)}
           >
             {label === j.label ? '✓ ' : null}
             <Ruby text={j.label} mode={mode} />

@@ -346,10 +346,11 @@ test('森のクリア（本番のビルド） 375×667', async ({ page }) => {
   await expect(page.locator('.tr-open')).toBeVisible()
   await shotOnce('08b-training-open')
   await closeTrainingOpen(page)
-  // 地図の下の帯の［仲間］に、仲間の数の札（M19 の D12。2026-12-12 に上の帯から下の帯へ）
+  // 地図では人数の札を出さず、読み上げ用の名前に人数を残す。
   // 知恵比べのキノコンと、1回目の笛で来た子の2匹（M20 の D7）
   expect(whistled, '母の窓から1回目の笛を吹いた').toBe(true)
-  await expect(page.locator('.mtab-party .mtab-badge')).toHaveText('2')
+  await expect(page.locator('.mtab-party .mtab-badge')).toHaveCount(0)
+  await expect(page.locator('.mtab-party')).toHaveAccessibleName(/仲間\s*2匹/)
   // 洞窟は行ける（名前が見え、準備中の札はない。M16）。その先の行けないエリアは名前を伏せる（M14 の実機の指摘）。
   // はじめてのクリアの窓を閉じたので、「行けるように なった！」の窓は重ねて出ない（M16 の D4）
   await expect(page.locator('[data-spot="cave"]')).toContainText('洞窟')

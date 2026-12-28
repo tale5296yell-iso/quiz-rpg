@@ -44,6 +44,7 @@ test('ステータスで全スキルを確認し、仲間は地図から開い�
   await settle(page)
   const cards = page.locator('.cp-card')
   await expect(cards).toHaveCount(3)
+  await expect(page.locator('.cp-heading h1 small')).toContainText('3')
   const portrait = cards.first().locator('.face-art')
   await expect(portrait).toBeVisible()
   expect(await portrait.evaluate((el) => el.getBoundingClientRect().height)).toBeGreaterThan(40)

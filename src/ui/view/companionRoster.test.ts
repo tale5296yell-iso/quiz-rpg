@@ -77,6 +77,7 @@ describe('仲間一覧', () => {
       rosterRows(242, true),
       rosterRows(330, true),
     ]).toEqual([2, 3, 3, 5])
+    expect(rosterRows(320, true, true)).toBe(3)
     for (const rows of [2, 3, 4]) {
       const { pages, team } = companionRoster(view, party, null, false, true, rows)
       expect(pages.every((p) => p.cards.length <= rows * 2)).toBe(true)

@@ -35,7 +35,11 @@ export function CompanionsScreen({ save, ctx, dispatch, guard }: PlayProps) {
   const all = view.groups.flatMap((g) => g.cards)
   const grid = useRef<HTMLDivElement>(null)
   const [height, setHeight] = useState(360)
-  const rows = rosterRows(height, skills)
+  const rows = rosterRows(
+    height,
+    skills,
+    all.some((c) => c.legacySkill),
+  )
   const { team, pages, jumps } = companionRoster(
     view,
     save.progress.party,
@@ -90,9 +94,11 @@ export function CompanionsScreen({ save, ctx, dispatch, guard }: PlayProps) {
           </b>
           {!c.inParty &&
             (skills ? (
-              <span className="cp-ability">
+              <span className="cp-ability" data-legacy={c.legacySkill}>
                 <Icon name="spell" />
-                <Ruby text={c.skillName} mode={mode} />
+                <span>
+                  <Ruby text={c.skillName} mode={mode} />
+                </span>
               </span>
             ) : (
               <small>Lv{c.level}</small>

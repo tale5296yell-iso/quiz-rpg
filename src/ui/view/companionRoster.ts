@@ -9,9 +9,9 @@ export type RosterPage = {
 }
 
 /** 画面に収まる行数で区切る。控えのカードは最低でも56pxを確保する。 */
-export function rosterRows(height: number, skills: boolean) {
+export function rosterRows(height: number, skills: boolean, legacy = false) {
   if (!skills) return height < 236 ? 2 : 3
-  return Math.max(2, Math.min(5, Math.floor((height + 6) / 63)))
+  return Math.max(2, Math.min(5, Math.floor((height + 6) / (legacy ? 86 : 63))))
 }
 
 /** 編成は検索・並べ替えの外に固定。控えはエリアとレベル帯の境目で改ページする。 */

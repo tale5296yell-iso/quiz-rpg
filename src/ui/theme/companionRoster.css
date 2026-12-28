@@ -336,6 +336,23 @@
   width: 1.15em;
   height: 1.15em;
 }
+/* 旧版の進化名には「大いなる 知恵の教え」など、長い名前もある。 */
+.cp-grid .cp-summary {
+  min-width: 0;
+}
+.cp-ability[data-legacy="true"] {
+  white-space: normal;
+  line-height: 1.5;
+  margin-top: 1px;
+  font-size: clamp(12px, 3vw, 16px);
+}
+.cp-ability[data-legacy="true"]:has(ruby) {
+  line-height: 1.85;
+  margin-top: 1px;
+}
+.cp-ability[data-legacy="true"] svg {
+  display: none;
+}
 .cp-empty {
   margin: auto;
   text-align: center;

@@ -72,7 +72,6 @@ const foleyLevels: Readonly<Record<string, number>> = {
   farewell: 0.15,
   gardenLeaves: 0.055,
   songbirds: 0.09,
-  armor: 0.17,
   cup: 0.23,
   steps: 0.2,
   climb: 0.2,

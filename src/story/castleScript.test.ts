@@ -310,6 +310,9 @@ it('魔王の視線、いそのつぶやき、手のひらの順で見せ、再�
   ])
   expect(reach[2]?.delay).toBeGreaterThan(1000)
   expect(reach.filter((p) => p.id === 88).map((p) => p.sound)).toEqual([undefined, undefined])
+  // 仲間を見渡して手を握る間は、鎧の音を鳴らさない。
+  const fist = duel.filter((p) => p.id === 103)
+  expect(fist.map((p) => [p.art, p.delay, p.sound])).toEqual([['k2', 1050, undefined]])
   expect(castlePages({ kind: 'boss', areaId, first: false }).map((p) => p.id)).toEqual([105])
   expect(finale.filter((p) => p.question !== undefined).every((p) => !p.delay)).toBe(true)
 })

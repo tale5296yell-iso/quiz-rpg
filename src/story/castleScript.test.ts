@@ -40,6 +40,7 @@ import {
   interludeMs,
   questions,
 } from './castleScript.ts'
+import { victoryStage } from './castleVictory.ts'
 import { canSkip, sceneBgm, sceneSteps } from './sceneSteps.ts'
 
 const areaId = 'castle'
@@ -395,19 +396,47 @@ it('開戦の一コマは帯を読む時間を残し、再戦では短く、動�
     expect(duration - cue).toBeGreaterThanOrEqual(1800)
 })
 
-it('魔王初勝利は広間と手元の重なる間に送れず、無言の絵から最初の台詞だけを自動で出す', () => {
-  const [hand, line] = finale
-  if (!hand || !line) throw new Error('決着の場面がない')
-  expect(hand).toMatchObject({ id: 106, kind: 'pause', art: 'k4', text: '' })
-  expect(line).toMatchObject({ id: 106, kind: 'line', art: hand.art })
+it('魔王初勝利は「見事だ」まで戦闘画面を残し、手を見つめる地の文で絵に移る', () => {
+  const [pause, line, hand, next] = finale
+  if (!pause || !line || !hand || !next) throw new Error('決着の場面がない')
+  expect(pause).toMatchObject({ id: 106, kind: 'pause', art: 'b9', text: '' })
+  expect(line).toMatchObject({ id: 106, kind: 'line', art: pause.art })
   expect(toPlainText(line.text)).toBe('……見事だ。')
+  expect(hand).toMatchObject({ id: 107, kind: 'line', art: 'k4' })
+  expect(toPlainText(hand.text)).toMatch(/^魔王は自分の手を見つめた。/)
+  expect(victoryStage(pause, true, null)).toBe('battle')
+  expect(victoryStage(line, true, null)).toBe('battle')
+  expect(victoryStage(hand, true, null)).toBe('waiting')
+  expect(victoryStage(hand, true, true)).toBe('hand')
+  expect(victoryStage(next, true, true)).toBeUndefined()
   expect(castleGuardMs(hand, false, true)).toBe(HAND_FADE_MS)
-  expect(interludeMs(hand, false)).toBeGreaterThan(HAND_FADE_MS + 600)
-  expect(interludeMs(hand, true)).toBeLessThan(HAND_FADE_MS)
+  expect(castleGuardMs(hand, true, true)).toBeLessThan(HAND_FADE_MS)
   for (const reduced of [true, false]) {
+    expect(interludeMs(pause, reduced)).toBeGreaterThan(0)
     expect(interludeMs(line, reduced)).toBeNull()
+    expect(interludeMs(hand, reduced)).toBeNull()
     expect(castleGuardMs(line, reduced, false)).toBeGreaterThan(600)
   }
+})
+
+it('一覧や途中再開でも魔王を出し、実戦で手元の絵が届かないときは次の絵まで戦闘画面を保つ', () => {
+  const replay = castlePages({ kind: 'ending', areaId })
+  expect(replay.slice(0, 3).map((p) => [p.art, castleActor(p.id)])).toEqual([
+    ['b9', 'maou'],
+    ['b9', 'maou'],
+    ['k4', null],
+  ])
+  for (const page of replay.slice(0, 3)) expect(victoryStage(page, false, null)).toBeUndefined()
+  for (const page of finale.filter((p) => p.art === 'k4')) {
+    expect(victoryStage(page, true, false)).toBe('battle')
+  }
+  expect(
+    victoryStage(
+      finale.find((p) => p.id === 111),
+      true,
+      false,
+    ),
+  ).toBeUndefined()
 })
 
 it('小箱は最後の一枚をはめてから光る。ふたが開く間は自動で待ち、宛名と手紙は自分で送る', () => {

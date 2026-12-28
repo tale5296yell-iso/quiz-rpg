@@ -1,55 +1,68 @@
 // 敵の通常攻撃、ためた一撃、ぬしの全体技、魔王の三つの技。表示だけを担当し、当たり判定や進行には関与しない。
-import { useLayoutEffect, useRef } from 'react'
+import { type CSSProperties, useLayoutEffect, useRef } from 'react'
 import { ENEMY_FX_MS, paintEnemyAttack, paintFoxFire } from '../../effects/enemyPaint.ts'
 import { enemyVisual, FOX_TAILS, hasSweep, specialHitMs } from '../../effects/enemyVisual.ts'
 import { paintMaouMagic } from '../../effects/maouMagic.ts'
+import { CUE_MS } from '../../effects/playback.ts'
 
 // 初期画面のコードから専用技を分離。戦闘に入った時点で読み、描画時計は取得完了を待たない。
-let sweeps: typeof import('../../effects/bossSweeps.ts').bossSweeps | undefined
+let sweeps: typeof import('../../effects/bossSweeps.ts') | undefined
 let loading: Promise<void> | undefined
 
-export function prepareSweeps(baseId: string) {
-  if (!hasSweep(baseId) || sweeps || loading) return
+export function prepareSweeps() {
+  if (loading) return loading
   loading = import('../../effects/bossSweeps.ts')
     .then((module) => {
-      sweeps = module.bossSweeps
+      sweeps = module
     })
     .catch(() => {
       // 回線が戻ったら次の技で再試行する。通常の被弾とダメージ表示は続ける。
       loading = undefined
     })
+  return loading
 }
 
 type Props = {
   baseId: string
-  target: string
-  sweepTargets?: readonly string[]
-  strong: boolean
   timeScale: number
-}
+} & (
+  | {
+      warning: 'sweepWarning' | 'enemyCharge'
+      target?: never
+      sweepTargets?: never
+      strong?: never
+    }
+  | { warning?: never; target: string; sweepTargets?: readonly string[]; strong: boolean }
+)
 
-export function EnemyAttack({ baseId, target, strong, timeScale, sweepTargets }: Props) {
+export function EnemyAttack({ baseId, target, strong, timeScale, sweepTargets, warning }: Props) {
   const node = useRef<HTMLCanvasElement>(null)
   useLayoutEffect(() => {
     const canvas = node.current
     const scene = canvas?.closest('.scene')
-    const art = scene?.querySelector('.monster-art-pic')
+    const portrait = scene?.querySelector('.monster-art-pic')
+    // 立ち絵が届かず絵文字で遊ぶときも、予告は中央に出す。
+    const art = portrait ?? (warning ? scene?.querySelector('.mon-stage .monster-emoji') : null)
     const faces = scene?.closest('.battle')?.querySelectorAll<HTMLElement>('.face-col')
     const cards = Array.from(faces ?? []).filter((el) =>
-      sweepTargets ? sweepTargets.includes(el.dataset.member ?? '') : el.dataset.member === target,
+      warning
+        ? !el.classList.contains('face-out')
+        : sweepTargets
+          ? sweepTargets.includes(el.dataset.member ?? '')
+          : el.dataset.member === target,
     )
     const face = cards[0]
     if (!canvas || !scene || !art || !face) return
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
-    if (reduced.matches) return
+    if (reduced.matches && !warning) return
     const c = canvas.getContext('2d')
     if (!c) return
     const visual = enemyVisual(baseId)
     const move = sweepTargets ? 'sweep' : strong ? 'enemyStrong' : 'enemyAttack'
-    if (sweepTargets) prepareSweeps(baseId)
+    const pending = sweepTargets || warning ? prepareSweeps() : undefined
     const hit = specialHitMs(baseId, move)
-    const duration = hit ? hit * 2 : ENEMY_FX_MS
-    canvas.dataset.ready = hit ? move : visual.style
+    const duration = warning ? CUE_MS[warning] : hit ? hit * 2 : ENEMY_FX_MS
+    canvas.dataset.ready = warning ?? (hit ? move : visual.style)
     const start = performance.now()
     let frame = 0
     // 絵の上の起点と、実際に攻撃を受ける仲間の札の上端を結ぶ。
@@ -64,7 +77,7 @@ export function EnemyAttack({ baseId, target, strong, timeScale, sweepTargets }:
       if (canvas.width !== Math.round(width * pixel)) canvas.width = Math.round(width * pixel)
       if (canvas.height !== Math.round(height * pixel)) canvas.height = Math.round(height * pixel)
       canvas.style.height = `${height}px`
-      if (hit) {
+      if (hit || warning) {
         c.setTransform(pixel, 0, 0, pixel, 0, 0)
         const from =
           baseId !== 'maou'
@@ -85,13 +98,21 @@ export function EnemyAttack({ baseId, target, strong, timeScale, sweepTargets }:
           if (width <= 0 || height < 4) return
           c.save()
           const t = time / duration
-          if (baseId === 'maou') paintMaouMagic(c, move, t, from, targets, width, height)
+          const at = (x: number, y: number) => ({
+            x: pic.left + pic.width * x - room.left,
+            y: pic.top + pic.height * y - room.top,
+          })
+          if (warning) {
+            if (sweeps) {
+              const origin = sweeps.warningOrigin(baseId, warning, !!portrait)
+              sweeps.paintEnemyWarning(
+                { c, t, from: at(origin.x, origin.y), width, height, targets },
+                warning,
+              )
+            }
+          } else if (baseId === 'maou') paintMaouMagic(c, move, t, from, targets, width, height)
           else if (hasSweep(baseId) && t > 0 && t < 1 && targets.length) {
-            const at = (x: number, y: number) => ({
-              x: pic.left + pic.width * x - room.left,
-              y: pic.top + pic.height * y - room.top,
-            })
-            sweeps?.[baseId]({
+            sweeps?.bossSweeps[baseId]({
               c,
               t,
               from,
@@ -125,18 +146,37 @@ export function EnemyAttack({ baseId, target, strong, timeScale, sweepTargets }:
       return (time: number) => paintEnemyAttack(c, visual.style, origin, time)
     }
     let paint = measure()
+    let active = true
+    const still = () => {
+      if (active && warning && reduced.matches) {
+        c.clearRect(0, 0, canvas.width, canvas.height)
+        paint(duration * 0.6)
+      }
+    }
     const observer = new ResizeObserver(() => {
       paint = measure()
+      still()
     })
     observer.observe(scene)
     for (const el of cards) observer.observe(el)
     observer.observe(art)
+    let previous = -Infinity
     const draw = () => {
+      const elapsed = (performance.now() - start) / timeScale
+      // 予告の試作は毎秒30コマ。高速でも時計を基準にし、遅れたコマは追いかけない。
+      if (warning && !reduced.matches && elapsed < duration && elapsed - previous < 31) {
+        frame = requestAnimationFrame(draw)
+        return
+      }
+      previous = elapsed
       c.save()
       c.resetTransform()
       c.clearRect(0, 0, canvas.width, canvas.height)
       c.restore()
-      const elapsed = (performance.now() - start) / timeScale
+      if (warning && reduced.matches) {
+        still()
+        return
+      }
       if (elapsed >= duration || reduced.matches) {
         observer.disconnect()
         return
@@ -145,15 +185,25 @@ export function EnemyAttack({ baseId, target, strong, timeScale, sweepTargets }:
       frame = requestAnimationFrame(draw)
     }
     draw()
+    if (warning && pending && !sweeps) void pending.then(still)
     return () => {
+      active = false
       observer.disconnect()
       delete canvas.dataset.ready
       cancelAnimationFrame(frame)
     }
-  }, [baseId, target, strong, timeScale, sweepTargets])
+  }, [baseId, target, strong, timeScale, sweepTargets, warning])
   return (
-    <div aria-hidden="true">
-      <canvas ref={node} className="bfx-enemy" />
+    <div
+      aria-hidden="true"
+      className={warning ? 'bfx-warning' : undefined}
+      style={
+        warning
+          ? ({ '--warning-ms': `${CUE_MS[warning] * timeScale}ms` } as CSSProperties)
+          : undefined
+      }
+    >
+      <canvas ref={node} className={warning ? undefined : 'bfx-enemy'} />
     </div>
   )
 }

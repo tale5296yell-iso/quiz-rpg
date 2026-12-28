@@ -117,3 +117,5 @@ export const bossSweeps = {
   gouen,
   ...skySweeps,
 } satisfies Record<SweepId, SweepPainter>
+
+export { paintEnemyWarning, warningOrigin } from './enemyWarning.ts'

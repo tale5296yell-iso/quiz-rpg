@@ -359,7 +359,7 @@ it('父への報告、帽子と白紙を見つける順、見送りの握手を�
   expect(toPlainText(lines.filter((p) => p.id === 278).at(-1)?.text ?? '')).toContain('握り返して')
 })
 
-it('勝利と帰宅の曲を場面ごとに戻し、庭の入り口・手紙と消灯後は静かにする', () => {
+it('庭と手紙の間を守り、家の曲はおやすみと星空を経てスタッフロールまで続ける', () => {
   for (const kind of ['won', 'ending'] as const) {
     const pages = castlePages({ kind, areaId })
     expect(
@@ -378,7 +378,6 @@ it('勝利と帰宅の曲を場面ごとに戻し、庭の入り口・手紙と�
       [311, 'garden'],
       [325, null],
       [342, 'home'],
-      [367, null],
     ])
     expect(pages.filter((p) => p.id >= 217 && p.id <= 220).every((p) => p.art === 'k11')).toBe(true)
     expect(pages.filter((p) => p.id === 372).map((p) => p.art)).toEqual([

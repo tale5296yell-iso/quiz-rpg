@@ -486,7 +486,16 @@ it('秋の父が待ち望むのは十三歳の誕生日で、到着を待つの�
   expect(autumn.replaceAll(' ', '')).toContain('いそが十三になるのが、待ち遠しい')
   const letter = castleLetter.lines.map(toPlainText).join('')
   expect(letter).toMatch(
-    /三つ目のカップ.*歩けるうちに.*十三になって、うちを出たらな。.*いそは、まだかな/,
+    /三つ目のカップ.*半年ほど前の秋.*あの山を登れない.*歩けるうちに.*十三になって、うちを出たら、.*いそは、まだかな/,
+  )
+})
+
+it('小箱の手紙は、父が一緒に歩きたかった気持ちと、手紙に託した約束を残す', () => {
+  const letter = castleLetter.lines.map(toPlainText).join('')
+  expect(letter).toMatch(/一枚ずつ預けてくるよ。.*おまえの隣を歩いて.*おれの息子だ/)
+  expect(letter).toMatch(/十六枚の地図をぜんぶはめると開く小箱.*うちの地図.*二人で、はめたい/)
+  expect(letter).toMatch(
+    /もしものこと.*そっと隠す.*おれの代わりに、この手紙が、ずっとここで待ってたんだよ。/,
   )
 })
 

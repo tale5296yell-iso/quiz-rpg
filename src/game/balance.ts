@@ -327,6 +327,10 @@ export type Balance = {
     /** 来る子の重み（ザコ1匹あたり・レア1匹あたり） */
     readonly zakoWeight: number
     readonly rareWeight: number
+    /** 来た回数ごとに重みに掛ける倍率（0 は未加入。表の先は最後の倍率） */
+    readonly visitWeights: readonly number[]
+    /** まだ仲間でないレアの確率の上限（来た回数で重みを変える前の何倍か） */
+    readonly newRareCapMultiplier: number
     /**
      * 新しく来た子の Lv（エリアの並びの順。そのエリアの入口の Lv。いその決定 2026-12-11）。
      * scripts/lib/exp-table.ts の joinLevels で計算する（テストが一致を確かめる）。並びより先のエリアは最後の値
@@ -1192,6 +1196,8 @@ export const BALANCE = {
     pityLimit: 10,
     zakoWeight: 2,
     rareWeight: 1,
+    visitWeights: [1, 0.65, 0.55, 0.5, 0.15],
+    newRareCapMultiplier: 1.4,
     joinLevels: [1, 6, 10, 12, 15, 17, 19, 20, 22, 24, 26, 28, 30, 31, 33, 35],
   },
   growth: {

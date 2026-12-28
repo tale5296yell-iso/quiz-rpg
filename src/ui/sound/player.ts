@@ -22,6 +22,7 @@ import toyland from '../../assets/bgm/toyland.mp3'
 import volcano from '../../assets/bgm/volcano.mp3'
 import { recordingGain } from './bgm/level.ts'
 import { planBgm, shouldRender } from './bgm/reconcile.ts'
+import { prepareRecordingLoop } from './bgm/recordingLoop.ts'
 import { renderTrack } from './bgm/render.ts'
 import type { BgmChoice } from './bgm/select.ts'
 import { BGM_SAMPLE_RATE } from './bgm/synth.ts'
@@ -234,7 +235,8 @@ let fadeOutEnd = 0
 /** 書き出した波形（AudioContext ができる前にも作れるよう、波形のまま持つ） */
 const samples = new Map<ScoreId, Float32Array>()
 /** 鳴らすときに波形から作った音（作ったら波形は捨てる） */
-const buffers = new Map<TrackId, AudioBuffer>()
+type PreparedTrack = { buffer: AudioBuffer; loopStart: number; loopEnd: number }
+const buffers = new Map<TrackId, PreparedTrack>()
 /** 書き出し中・書き出した曲（失敗した曲も残し、何度も書き出し直さない） */
 const renders = new Map<ScoreId, Promise<boolean>>()
 
@@ -277,10 +279,11 @@ async function loadRecording(ctx: AudioContext, id: RecordingId): Promise<void> 
     const buffer = await ctx.decodeAudioData(await response.arrayBuffer())
     // デコードの途中で別の曲に移った場合、遅れて届いた音で新しい曲を上書きしない。
     if (controller.signal.aborted) return
+    const prepared = { buffer, ...prepareRecordingLoop(id, buffer) }
     const slot = recordingSlot(id)
     const previous = loaded[slot]
     if (previous !== undefined) buffers.delete(previous)
-    buffers.set(id, buffer)
+    buffers.set(id, prepared)
     loaded[slot] = id
     if (wanted()?.id === id) reconcile()
   } catch {
@@ -329,7 +332,7 @@ function render(id: ScoreId): Promise<boolean> {
   return promise
 }
 
-function bufferOf(ctx: AudioContext, id: TrackId): AudioBuffer | null {
+function bufferOf(ctx: AudioContext, id: TrackId): PreparedTrack | null {
   const made = buffers.get(id)
   if (made !== undefined) return made
   if (isRecording(id)) return null
@@ -338,9 +341,12 @@ function bufferOf(ctx: AudioContext, id: TrackId): AudioBuffer | null {
   try {
     const buffer = ctx.createBuffer(1, wave.length, BGM_SAMPLE_RATE)
     buffer.getChannelData(0).set(wave)
-    buffers.set(id, buffer)
+    // 前奏の後をくり返す。synth.ts と同じ標本の位置に丸める。
+    const loopStart = Math.round(introSeconds(TRACKS[id]) * BGM_SAMPLE_RATE) / BGM_SAMPLE_RATE
+    const prepared = { buffer, loopStart, loopEnd: buffer.duration }
+    buffers.set(id, prepared)
     samples.delete(id)
-    return buffer
+    return prepared
   } catch {
     return null
   }
@@ -394,10 +400,12 @@ const recordingIntro: Partial<Record<RecordingId, { fadeIn: number; afterPreviou
 
 function startTrack(choice: NonNullable<BgmChoice>): void {
   if (audio === null || bgmBus === null) return
-  const buffer = bufferOf(audio, choice.id)
-  if (buffer === null) return
+  const prepared = bufferOf(audio, choice.id)
+  if (prepared === null) return
   const source = audio.createBufferSource()
-  source.buffer = buffer
+  source.buffer = prepared.buffer
+  source.loopStart = prepared.loopStart
+  source.loopEnd = prepared.loopEnd
   const track = isRecording(choice.id) ? null : TRACKS[choice.id]
   const once = track?.once === true
   source.loop = !once
@@ -410,10 +418,6 @@ function startTrack(choice: NonNullable<BgmChoice>): void {
       reconcile()
     }
   }
-  // 前奏のある曲は、2周目から前奏の後をくり返す（synth.ts と同じ標本の位置に丸める）
-  source.loopStart =
-    track === null ? 0 : Math.round(introSeconds(track) * BGM_SAMPLE_RATE) / BGM_SAMPLE_RATE
-  source.loopEnd = buffer.duration
   // はじめから 0 で作る（作った直後に止めたとき、初期値の 1 を読んで大きく鳴らないように）
   const gain = new GainNode(audio, { gain: 0 })
   const now = audio.currentTime

@@ -93,7 +93,12 @@ export function skillGrowth(
     case '道しるべ':
     case '満ち潮':
     case '小さな扉':
-      compare('{得意|とくい}ジャンル', a.amt, b.amt, 'つ')
+      compare(
+        a.n === '得意呼び' ? '{新|あら}たに {出|だ}せる {数|かず}' : '{得意|とくい}ジャンル',
+        a.amt,
+        b.amt,
+        'つ',
+      )
       if (a.extra !== b.extra) changes.push('{出|だ}した {得意|とくい}に ★＋1')
       break
     case '先駆け':

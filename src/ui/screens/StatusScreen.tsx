@@ -1,6 +1,4 @@
-// ステータスの画面（M10 の C7・D9。ユーザーの要望1、M19 の D12）：いそ の名前と記録（図鑑・弱点・コンボ）、
-// いそ の スキル（覚えたもの・まだのもの）、仲間ごとの欄（顔・得意・名前・Lv・HP・スキル・次の Lv まで）。
-// 判断は statusView（純粋関数）。地図の上の帯のプレイヤーの札から開き、［戻る］で地図へ。
+// 主人公の冒険の記録と、覚える順に並ぶスキル。仲間の成長は地図の「仲間」にまとめる。
 
 import { useId, useLayoutEffect, useRef, useState } from 'react'
 import { toPlainText } from '../../data/furigana.ts'
@@ -9,11 +7,9 @@ import type { DisplayMode, SpellId } from '../../game/types.ts'
 import { BATTLE } from '../../text/battle.ts'
 import { say } from '../../text/entry.ts'
 import { SPELL_TEXT } from '../../text/names.ts'
-import { COMMON, OUTCOME, STATUS } from '../../text/screens.ts'
-import { Bar } from '../components/Bar.tsx'
+import { COMMON, STATUS } from '../../text/screens.ts'
 import { CmdButton } from '../components/CmdButton.tsx'
-import { Emblem, GenreIcon, Icon } from '../components/Icon.tsx'
-import { MonsterFace } from '../components/MonsterFace.tsx'
+import { Emblem, Icon } from '../components/Icon.tsx'
 import { Ruby } from '../components/Ruby.tsx'
 import { SPELL_ICON, spellCooldownText } from '../components/SpellCard.tsx'
 import { Window } from '../components/Window.tsx'
@@ -24,16 +20,9 @@ import { MenuScreen } from './MenuScreen.tsx'
 import type { PlayProps } from './shared.ts'
 
 export function StatusScreen({ save, ctx, dispatch, guard }: PlayProps) {
-  const [showMembers, setShowMembers] = useState(false)
   const mode = save.profile.display
   const v = statusView(save, ctx)
   const [spell, setSpell] = useState<(typeof v.spells)[number] | null>(null)
-  const tabs = useRef<HTMLDivElement>(null)
-  const switchList = (members: boolean) => {
-    if (showMembers === members) return
-    setShowMembers(members)
-    tabs.current?.parentElement?.scrollTo(0, 0)
-  }
   const landscape = menuBackdropUrl(ctx.content.art, 'title', ART_URLS)
   const back = guard(() => dispatch({ type: 'navigate', route: 'map', now: Date.now() }))
   return (
@@ -86,118 +75,40 @@ export function StatusScreen({ save, ctx, dispatch, guard }: PlayProps) {
           </dl>
         </Window>
 
-        <div className="st-switch" ref={tabs}>
-          <button
-            type="button"
-            aria-pressed={!showMembers}
-            onClick={guard(() => switchList(false))}
-          >
-            <Icon name="spell" />
-            <Ruby text={say(BATTLE.skillHead)} mode={mode} />
-            <small>
-              {v.spells.filter((s) => s.learned).length}/{v.spells.length}
-            </small>
-          </button>
-          <button
-            type="button"
-            aria-pressed={showMembers}
-            disabled={!v.members.length}
-            onClick={guard(() => switchList(true))}
-          >
-            <Icon name="mate" />
-            <Ruby text={say(STATUS.members)} mode={mode} />
-            <small>{v.members.length}</small>
-          </button>
-        </div>
-        {!showMembers ? (
-          <ul className="st-spells">
-            {v.spells.map((s) => (
-              <li key={s.id}>
-                {s.learned ? (
-                  <button type="button" onClick={guard(() => setSpell(s))} aria-haspopup="dialog">
-                    <span className="st-gem">
-                      <Icon name={SPELL_ICON[s.id]} />
-                    </span>
-                    <span>
-                      <b>
-                        <Ruby text={say(SPELL_TEXT[s.id].name)} mode={mode} />
-                      </b>
-                      <small>
-                        <Icon
-                          name={SPELL_TEXT[s.id].cooldownNote === undefined ? 'clock' : 'flag'}
-                        />
-                        <Ruby text={spellCooldownText(s.id, s.cooldown)} mode={mode} />
-                      </small>
-                    </span>
-                  </button>
-                ) : (
-                  <div className="st-locked">
-                    <Icon name="lock" />
-                    <Ruby text={say(STATUS.notYet, { n: s.clears })} mode={mode} />
-                  </div>
-                )}
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <ul className="st-members">
-            {[...v.members]
-              .sort((a, b) => Number(b.inParty) - Number(a.inParty))
-              .map((m) => (
-                <li key={m.id} className="st-member">
-                  <span className="st-member-pic">
-                    <MonsterFace
-                      art={m.monster.art}
-                      catalog={ctx.content.art}
-                      label={toPlainText(m.monster.name)}
-                      className="face-art face-emoji"
-                    />
-                    <span className="face-fav">
-                      <GenreIcon genre={m.monster.favorite} />
-                    </span>
+        <h2 className="st-skill-head">
+          <Icon name="spell" />
+          <Ruby text={say(BATTLE.skillHead)} mode={mode} />
+          <small>
+            {v.spells.filter((s) => s.learned).length}/{v.spells.length}
+          </small>
+        </h2>
+        <ul className="st-spells">
+          {v.spells.map((s) => (
+            <li key={s.id}>
+              {s.learned ? (
+                <button type="button" onClick={guard(() => setSpell(s))} aria-haspopup="dialog">
+                  <span className="st-gem" data-spell={s.id}>
+                    <Icon name={SPELL_ICON[s.id]} />
                   </span>
-                  <span className="st-member-body">
-                    <span className="st-member-head">
-                      <b className="ruby-lines">
-                        <Ruby text={m.monster.name} mode={mode} />
-                      </b>
-                      <span className="st-lv">Lv {m.level}</span>
-                      {m.inParty ? (
-                        <span className="st-party ruby-lines">
-                          <Ruby text={say(STATUS.inParty)} mode={mode} />
-                        </span>
-                      ) : null}
-                    </span>
-                    <span className="st-row">
-                      <span className="st-key">HP</span>
-                      <Bar value={m.hp} max={m.maxHp} tone="hp" />
-                      <span className="st-val">
-                        {m.hp}
-                        <small>/{m.maxHp}</small>
-                      </span>
-                    </span>
-                    <span className="st-member-skill ruby-lines">
-                      <Icon name="spell" />
-                      <Ruby text={m.skillName} mode={mode} />
-                    </span>
-                    <span className="st-next ruby-lines">
-                      <span aria-hidden="true">
-                        <i style={{ transform: `scaleX(${m.expRate})` }} />
-                      </span>
-                      <Ruby
-                        text={
-                          m.toNext === null
-                            ? say(OUTCOME.maxLevel)
-                            : say(OUTCOME.nextLevel, { exp: m.toNext })
-                        }
-                        mode={mode}
-                      />
-                    </span>
+                  <span>
+                    <b>
+                      <Ruby text={say(SPELL_TEXT[s.id].name)} mode={mode} />
+                    </b>
+                    <small>
+                      <Icon name={SPELL_TEXT[s.id].cooldownNote === undefined ? 'clock' : 'flag'} />
+                      <Ruby text={spellCooldownText(s.id, s.cooldown)} mode={mode} />
+                    </small>
                   </span>
-                </li>
-              ))}
-          </ul>
-        )}
+                </button>
+              ) : (
+                <div className="st-locked">
+                  <Icon name="lock" />
+                  <Ruby text={say(STATUS.notYet, { n: s.clears })} mode={mode} />
+                </div>
+              )}
+            </li>
+          ))}
+        </ul>
       </MenuScreen>
       {spell !== null ? (
         <SpellDetail spell={spell} mode={mode} close={() => setSpell(null)} />
@@ -248,7 +159,7 @@ function SpellDetail({
           </button>
         </div>
         <div className="st-detail ruby-lines">
-          <span className="st-gem">
+          <span className="st-gem" data-spell={spell.id}>
             <Icon name={SPELL_ICON[spell.id]} />
           </span>
           <b>

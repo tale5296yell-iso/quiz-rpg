@@ -585,13 +585,30 @@ export const WHISTLE = {
 
 /** 仲間の一覧（M20 の D8）。地図の上の帯から開く */
 export const COMPANIONS = {
+  faces: t('label', '{顔|かお}で {探|さが}す'),
+  compare: t('label', 'スキルを {比|くら}べる'),
+  pickArea: t('label', 'エリアを {選|えら}ぶ'),
+  pickLevel: t('label', 'レベルを {選|えら}ぶ'),
+  nextArea: t('label', '{次|つぎ}の エリア'),
+  previous: t('label', '{前|まえ}へ'),
+  reserve: t('label', '{控|ひか}えの {仲間|なかま}'),
+  onlyTeam: t('note', '{連|つ}れている {仲間|なかま}だけだよ'),
+  noReserve: t('note', '{控|ひか}えの {仲間|なかま}は まだ いないよ'),
+  willEvolve: t('label', 'Lv<n>で {進化|しんか}'),
+  didEvolve: t('label', 'Lv<n>で {進化|しんか}ずみ'),
+  talent: t(
+    'note',
+    '<genre>の {問題|もんだい}に {正解|せいかい}すると、その {攻撃|こうげき}だけ <monster>の {力|ちから}が 1 {増|ふ}えるよ。',
+  ),
+  enlarge: t('label', '{絵|え}を {大|おお}きく {見|み}る'),
   heading: t('label', '{仲間|なかま}'),
   mapButton: t('label', '{仲間|なかま}'),
   empty: t('bubble', '{仲間|なかま}は まだ いないよ'),
   count: t('label', '<n>{匹|ひき}'),
   maxHp: t('label', '{最大|さいだい}HP <n>'),
   /** スキルの欄：何回 正解するたびに使えるか（いその指摘 2026-12-12） */
-  skillEvery: t('label', '{正解|せいかい} <n>{回分|かいぶん}で たまる'),
+  skillEvery: t('label', '{正解|せいかい} <n>{回|かい}で たまる'),
+  skillBefore: t('label', '{進化前|しんかまえ}は {正解|せいかい} <n>{回|かい}'),
   bondHead: t('label', '{仲良|なかよ}し'),
   bondMax: t('label', '{仲良|なかよ}し ★3！'),
   /** 仲よしの欄（いその指摘で作り直した 2026-12-12）：何か・段ごとに何が強くなるか */

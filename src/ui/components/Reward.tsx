@@ -299,7 +299,13 @@ export function growthRows(
               <Ruby text={say(OUTCOME.growth, { hp: u.maxHpGain })} mode={mode} />
               <AttackGrowth attack={u.attack} mode={mode} />
               {u.evolved ? (
-                <EvolvedLines monster={u.monster} tier={u.tier} mode={mode} artName={u.artName} />
+                <EvolvedLines
+                  monster={u.monster}
+                  tier={u.tier}
+                  mode={mode}
+                  artName={u.artName}
+                  growthNote={u.growthNote}
+                />
               ) : null}
             </>
           }
@@ -589,6 +595,7 @@ function LevelUpMany({
 /** スキルが進化した行（M20 の K9）：新しい名前。ぬしの技は「早く 使える ように なった」も */
 export function EvolvedLines({
   artName,
+  growthNote,
   monster,
   tier,
   mode,
@@ -597,6 +604,7 @@ export function EvolvedLines({
   /** スキルの段（名前に数が入っている型の、進化した名前を選ぶ。M24 の D3） */
   readonly tier: number
   readonly artName: string | null
+  readonly growthNote?: string | undefined
   readonly mode: DisplayMode
 }) {
   if (monster === null)
@@ -610,6 +618,12 @@ export function EvolvedLines({
     return (
       <span className="clr-evolved ruby-lines">
         <Ruby text={say(SKILL_BATTLE.skilledUp, { newSkill: artName })} mode={mode} />
+        {growthNote && (
+          <>
+            <br />
+            <Ruby text={growthNote} mode={mode} />
+          </>
+        )}
       </span>
     )
   const text = COMPANION_SKILL_TEXT[monster.skill]

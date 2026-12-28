@@ -1,0 +1,389 @@
+/* 仲間一覧と編成の共通の窓。狭い端末や長い説明だけ中身をスクロールする。 */
+.sheetm-wrap.zk-detail-wrap:has(.cp-detail) {
+  padding-top: max(8px, env(safe-area-inset-top));
+  align-items: center;
+  justify-content: center;
+}
+.cp-detail.win.sheetm {
+  width: min(100%, 560px);
+  max-height: 100%;
+  height: min(100%, 890px);
+  padding: 3px 3px 10px;
+  gap: 18px;
+  background:
+    linear-gradient(145deg, #1b394b, #0b1e2e 74%) padding-box,
+    var(--q-frame) border-box;
+}
+.cp-detail .cbtn {
+  flex: none;
+  width: calc(100% - 18px);
+  align-self: center;
+}
+.cp-scroll {
+  min-height: 0;
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #ab9466 transparent;
+}
+.cp-portrait {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  width: 100%;
+  padding: 8px 10px 20px;
+  background: radial-gradient(ellipse, #4c806d, #0d2739);
+  border: 0;
+  color: #fff5ce;
+}
+.cp-scene {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-size: cover;
+}
+.cp-portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg, #172f40 0%, transparent 22%),
+    radial-gradient(ellipse, transparent 35%, #031b3269);
+  z-index: -1;
+}
+.cp-detail .zk-detail-art {
+  height: clamp(155px, 100dvh - 609px, 300px);
+  --art-scale-cap: 1;
+}
+.cp-glass {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  background: #071b2cd9;
+  border: 1px solid #fce4a0;
+  border-radius: 50%;
+}
+.cp-name {
+  padding: 0 6px 8px;
+  text-align: center;
+  background: linear-gradient(#172f40, transparent);
+  position: relative;
+}
+.cp-name .sheetm-title {
+  font-size: clamp(20px, 5.8vw, 26px);
+  margin: 0;
+  line-height: 1.38;
+  word-break: normal;
+}
+.cp-lv {
+  font-size: 16px;
+  margin-left: 10px;
+  color: #fff6d5;
+}
+.cp-quote {
+  font-size: 15px;
+  color: #f5ecda;
+  line-height: 1.8;
+  text-wrap: balance;
+  margin: 3px 0 0;
+}
+.cp-quote::before {
+  content: "「";
+}
+.cp-quote::after {
+  content: "」";
+}
+.cp-scroll[data-zoom="true"] .zk-detail-art {
+  height: min(66dvh, 100cqw, 510px);
+}
+.cp-scroll[data-zoom="true"] .cp-name {
+  padding-bottom: 18px;
+}
+.cp-numbers {
+  margin: 0 10px;
+  border-block: 1px solid #ab9162;
+  background: #07192370;
+  padding: 8px 5px;
+}
+.cp-values {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+}
+.cp-values p {
+  margin: 0;
+  text-align: center;
+  font-size: clamp(15px, 4.35vw, 19px);
+  font-weight: 800;
+  line-height: 1.5;
+}
+.cp-values p + p {
+  border-left: 1px solid #938662;
+}
+.cp-values svg,
+.cp-ready svg {
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 5px;
+  width: 21px;
+  height: 21px;
+}
+.cp-ready svg {
+  width: 18px;
+  height: 18px;
+}
+.cp-hp-bonus {
+  font-size: 14px;
+  color: #adf1b8;
+  display: block;
+}
+.cp-growth {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #dceaf2;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 5px 9px 0;
+}
+.cp-growth p.ruby-lines {
+  margin: 0;
+}
+.cp-growth > span {
+  flex: 1;
+  max-width: 150px;
+  height: 7px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #05121e;
+  box-shadow: 0 1px #36546a;
+}
+.cp-growth i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(#fff2af, #ecae45 60%, #a6681d);
+  border-radius: 8px;
+}
+.cp-switch {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 9px 10px 0;
+  border-bottom: 1px solid #5c7580;
+}
+.cp-switch button {
+  position: relative;
+  min-height: 56px;
+  padding: 2px;
+  font-size: clamp(15px, 4.2vw, 18px);
+  letter-spacing: 0.03em;
+  color: #b3c5d3;
+  font-weight: 800;
+  background: none;
+  border: 0;
+}
+.cp-switch [aria-pressed="true"] {
+  color: #ffda81;
+  background: linear-gradient(transparent, #c1994e20);
+}
+.cp-switch [aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 4px -1px;
+  border-bottom: 3px solid #ffda81;
+}
+.cp-skills,
+.cp-talent,
+.cp-friendship {
+  padding: 18px;
+  font-size: clamp(15px, 4.1vw, 18px);
+  color: #f3f6f8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.cp-detail h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: clamp(18px, 5.2vw, 22px);
+  font-weight: 800;
+  line-height: 1.6;
+  letter-spacing: 0.03em;
+  color: #ffe199;
+}
+.cp-detail h3 svg {
+  flex: none;
+  width: 26px;
+  height: 26px;
+}
+.cp-talent h3 {
+  color: #ecf6e7;
+}
+.cp-talent h3 svg {
+  color: #b1dfc2;
+}
+.cp-skill-head,
+.cp-evolution {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+.cp-skill-head {
+  justify-content: space-between;
+}
+.cp-ready {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffdf93;
+}
+.cp-note {
+  margin: 14px 0 0;
+  line-height: 1.85;
+  letter-spacing: 0.01em;
+}
+.cp-rule,
+.cp-bond-about {
+  margin: 8px 0;
+  line-height: 1.75;
+  color: #d7e6ee;
+}
+.cp-evolution {
+  margin: 18px 0 0;
+  padding-top: 13px;
+  border-top: 1px solid #536675;
+  color: #b1ebd3;
+  font-weight: 700;
+  line-height: 1.7;
+}
+.cp-bond-stars {
+  display: inline-flex;
+  gap: 2px;
+}
+.cp-star-on {
+  color: var(--q-gold);
+}
+.cp-star-off {
+  color: #b2c2cc;
+}
+.cp-friendship .cp-bond-steps li {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.cp-friendship .cp-step-off {
+  color: #dbe6f0;
+}
+.cp-friendship .cp-step-off .cp-step-star {
+  color: #b3c6d6;
+}
+.cp-friendship .cp-step-state,
+.cp-friendship .cp-bond-after {
+  font-size: 14px;
+}
+.cp-step-text {
+  line-height: 1.55;
+}
+.cp-detail :is(.cp-note, .cp-rule, .cp-evolution, .cp-bond-about, .cp-step-text):has(ruby) {
+  line-height: 1.95;
+}
+.cp-scroll[data-zoom="true"] {
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+}
+.cp-scroll[data-zoom="true"] .cp-portrait {
+  flex: none;
+}
+.cp-scroll[data-zoom="true"] .cp-name {
+  background: linear-gradient(#172f40, transparent);
+}
+.cp-scroll[data-zoom="true"] .cp-scene {
+  mask-image: linear-gradient(transparent, #000 17%);
+}
+
+.cp-scroll[data-zoom="false"]:has(ruby) .zk-detail-art {
+  height: clamp(110px, 100dvh - 654px, 262px);
+}
+@media (max-height: 760px) {
+  .cp-detail .zk-detail-art {
+    height: clamp(115px, 100dvh - 569px, 190px);
+  }
+  .cp-scroll[data-zoom="false"]:has(ruby) .zk-detail-art {
+    height: clamp(104px, 100dvh - 617px, 160px);
+  }
+  .cp-portrait {
+    padding-block: 6px 14px;
+  }
+  .cp-numbers {
+    padding-block: 5px;
+  }
+}
+@media (max-width: 365px), (max-height: 680px) {
+  .cp-skills,
+  .cp-talent,
+  .cp-friendship {
+    padding: 10px;
+  }
+  .cp-values svg {
+    width: 17px;
+    height: 17px;
+  }
+  .cp-switch {
+    margin: 5px 6px 0;
+  }
+  .cp-note {
+    margin-top: 7px;
+    line-height: 1.65;
+  }
+  .cp-evolution {
+    margin-top: 10px;
+    padding-top: 8px;
+  }
+  .cp-quote {
+    font-size: 14px;
+  }
+}
+@media (max-height: 660px) {
+  .cp-portrait {
+    padding-block: 4px 6px;
+  }
+  .cp-name {
+    padding-bottom: 1px;
+  }
+  .cp-detail .cp-numbers {
+    padding-block: 1px;
+  }
+  .cp-quote {
+    line-height: 1.4;
+  }
+}
+
+/* 詳細の続きがある間は、閉じるボタンの上の余白に印を出す。表示を切り替えても本文の高さは一定。 */
+.cp-scroll-end {
+  height: 1px;
+  flex: none;
+}
+.cp-scroll-hint {
+  position: relative;
+  align-self: flex-end;
+  flex: none;
+  margin: -18px 14px 0 0;
+  height: 0;
+  pointer-events: none;
+  color: #ffe48e;
+  font-size: 14px;
+  line-height: 18px;
+  text-align: center;
+  width: 22px;
+  text-shadow:
+    0 1px 2px #000,
+    0 0 5px #071b2d;
+}

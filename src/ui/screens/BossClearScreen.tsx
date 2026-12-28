@@ -26,7 +26,6 @@ import { type OutcomeView, stageExpText } from '../view/outcomeView.ts'
 import { missionsAfterClear } from '../view/stageView.ts'
 import { OverScreen } from './OverScreen.tsx'
 import { type PlayProps, sendGame } from './shared.ts'
-import { RewardArts } from './stage/RewardArts.tsx'
 import { StageCelebration } from './stage/StageCelebration.tsx'
 
 type Props = PlayProps & { readonly view: OutcomeView }
@@ -105,7 +104,6 @@ export function BossClearScreen(props: Props) {
         mode={mode}
         guard={guard}
         tip={null}
-        rewardArts={!skipped && <RewardArts save={save} ctx={ctx} state={props.state} />}
         gains={gains}
         extras={
           records.length > 0 && (

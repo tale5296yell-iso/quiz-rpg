@@ -25,8 +25,6 @@ import { ExitConfirm } from './ExitConfirm.tsx'
 import { OverScreen } from './OverScreen.tsx'
 import { type PlayProps, sendGame } from './shared.ts'
 
-import { RewardArts } from './stage/RewardArts.tsx'
-
 export function DefeatScreen({ state, save, ctx, dispatch, guard }: PlayProps) {
   const mode = save.profile.display
   const view = outcomeView(save, ctx)
@@ -55,7 +53,6 @@ export function DefeatScreen({ state, save, ctx, dispatch, guard }: PlayProps) {
       lose
     >
       <div className="clr stc dft">
-        {view.isBoss && view.exp > 0 && <RewardArts save={save} state={state} ctx={ctx} />}
         {/* 「経験値は 減らないよ」の安心の一言を先に（4.10）。ボスに負けても経験値をもらえたら、その因果も */}
         <RewardHead
           title={say(DEFEAT.lost)}

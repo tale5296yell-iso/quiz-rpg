@@ -28,7 +28,6 @@ import { OverScreen } from '../OverScreen.tsx'
 import { enterTraining, type PlayProps, sendGame } from '../shared.ts'
 import { WhistleGift } from '../whistle/WhistleGift.tsx'
 
-import { RewardArts } from './RewardArts.tsx'
 import { StageCelebration } from './StageCelebration.tsx'
 
 export function StageClearScreen({
@@ -94,7 +93,6 @@ export function StageClearScreen({
     feathers: view.feathers,
     stage: true,
   })
-  const rewardArts = <RewardArts save={save} ctx={ctx} state={state} />
   if (stageIndex !== null)
     return (
       <>
@@ -106,7 +104,6 @@ export function StageClearScreen({
           mode={mode}
           hint={hint}
           tip={tip && say(tip)}
-          rewardArts={rewardArts}
           gains={growth.gains}
           extras={growth.extras}
           guard={guard}
@@ -126,10 +123,7 @@ export function StageClearScreen({
       ray
     >
       <div className="clr stc">
-        <div className="training-title">
-          <RewardHead title={say(TRAINING.cleared)} badges={clearBadges(view)} mode={mode} />
-          {rewardArts}
-        </div>
+        <RewardHead title={say(TRAINING.cleared)} badges={clearBadges(view)} mode={mode} />
         {/* 倒した数の丸は出さない（下のボタンが見切れてスクロールが要ったため。いその指摘 2026-12-11） */}
         <RewardCard>
           {growth.rows}

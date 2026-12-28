@@ -38,6 +38,13 @@
   text-align: center;
   text-shadow: 0 1px 9px #000;
 }
+/* 最後は絵とお礼を中央に残し、全体を一緒に消す。 */
+.cq-roll[data-final="true"] :is(figure, .cq-staff-window) {
+  animation: cq-enter 1.1s ease-in-out both;
+}
+.cq-roll[data-final="true"] .cq-staff-window {
+  mask-image: none;
+}
 .cq-staff-list {
   height: 100%;
   animation: cq-roll-names var(--total-time) linear both;

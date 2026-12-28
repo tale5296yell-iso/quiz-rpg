@@ -58,6 +58,7 @@ export function CastleCredits({ mode, paused, reduced, onFinish }: Props) {
     if (url) new Image().src = url
   }, [index])
   const card = staff[index]
+  const final = index === staff.length - 1
   return (
     <section
       className="cq-reel"
@@ -71,7 +72,7 @@ export function CastleCredits({ mode, paused, reduced, onFinish }: Props) {
       }
     >
       {card && (
-        <div className="cq-roll" data-final={index === staff.length - 1}>
+        <div className="cq-roll" data-final={final}>
           <figure key={index}>
             {card.url && (
               <img
@@ -85,9 +86,13 @@ export function CastleCredits({ mode, paused, reduced, onFinish }: Props) {
             )}
           </figure>
           <div className="cq-staff-window">
-            <div className="cq-staff-list" data-still={still}>
+            <div className="cq-staff-list" data-still={still || final}>
               {staff.map((group, i) => (
-                <div className="cq-staff-group" key={group.url} hidden={still && i !== index}>
+                <div
+                  className="cq-staff-group"
+                  key={group.url}
+                  hidden={still || final ? i !== index : i === staff.length - 1}
+                >
                   {'roles' in group
                     ? group.roles.map((role) => (
                         <div key={role} className="cq-staff-row">

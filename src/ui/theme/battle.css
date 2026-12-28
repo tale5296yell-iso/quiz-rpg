@@ -2893,6 +2893,58 @@
     0 0 0 1px #0c1822,
     0 2px 4px #0008;
 }
+/* 縦のタブレットは、顔の隣に名前と状態を並べる。横向きは従来の幅480px。 */
+.face-name {
+  display: none;
+}
+@media (min-width: 600px) and (orientation: portrait) {
+  .battle .win.pband {
+    grid-template-columns: minmax(0, 1fr) 94px;
+    gap: 16px;
+    padding-inline: 4px;
+  }
+  .battle .party {
+    gap: 8px;
+    justify-content: center;
+  }
+  .battle .face-col {
+    max-width: max(190px, 33.34%);
+    container-type: inline-size;
+  }
+  .battle .party .face .face-bust {
+    left: max(11px, 50% - 77px);
+    top: 6px;
+  }
+  .battle .party .face-name,
+  .battle .party .face-chip {
+    position: absolute;
+    left: max(66px, 50% - 23px);
+    right: max(4px, 50% - 85px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    white-space: nowrap;
+  }
+  .battle .party .face-name {
+    top: 22px;
+    height: 21px;
+    font-weight: 700;
+    font-size: clamp(10.75px, (100cqi - 75px) / 7, 15px);
+    line-height: 1.2;
+    pointer-events: none;
+  }
+  .battle .party .face:has(.face-chip) .face-name {
+    top: 14px;
+  }
+  .battle .party .face-chip {
+    top: 36px;
+    min-height: 20px;
+  }
+  .battle .party .face-hp {
+    width: 89%;
+  }
+}
 /* 本文と紋章 */
 .battle .msg,
 .battle .sheet {

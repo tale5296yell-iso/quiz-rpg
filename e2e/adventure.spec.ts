@@ -166,6 +166,11 @@ async function expectScreenWidth(page: Page, selector: string): Promise<void> {
       const expected = width <= height ? width : 480
       expect(bounds.width, `${selector}の幅（${label}）`).toBe(expected)
       expect(bounds.left, `${selector}の左端（${label}）`).toBe((width - expected) / 2)
+      if (selector === '.battle') {
+        const name = page.locator('.party .face-name').first()
+        await expect(name).toBeAttached()
+        await expect(name).toBeVisible({ visible: width >= 600 && width <= height })
+      }
     },
     [
       ...VIEWPORTS,

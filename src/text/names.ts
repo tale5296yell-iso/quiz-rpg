@@ -286,6 +286,7 @@ export const COMPANION_SKILL_TEXT: Readonly<
       3: t('note', favoriteCallNote(1, 1)),
       // 段4（ランク3 の子が進化）は 2つの枠を入れ替える（M28 の D2）
       4: t('note', favoriteCallNote(2, 1)),
+      5: t('note', favoriteCallNote(3, 1)),
     },
   },
   quickRead: {

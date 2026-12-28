@@ -117,6 +117,37 @@ describe('笛のボタン（ステージ一覧）', () => {
     for (const m of v.faces) expect(beaten.includes(m.id) || m.id === forest.bossId).toBe(true)
   })
 
+  it('来る確率は未加入を先に、ぬし確定の回にはぬしだけを出す', () => {
+    const base = ready(COST)
+    const forPity = (count: number) =>
+      whistleConfirmView(
+        {
+          ...base,
+          progress: {
+            ...base.progress,
+            clearedAreaIds: [forest.id],
+            whistle: { given: true, pity: { [forest.id]: count } },
+            companions: [{ id: forest.bossId, visits: 1, exp: 0 }],
+          },
+        },
+        forest,
+        ctx,
+      )
+    const view = forPity(6)
+    expect(view.bossIn).toBe(5)
+    expect(view.nextNew).toBe('97%')
+    expect(view.chances[0]?.bond).toBe(0)
+    expect(view.chances.at(-1)).toMatchObject({ kind: 'boss', bond: 1, percent: '3%' })
+    const sure = forPity(BALANCE.whistle.pityLimit)
+    expect(sure.faces.map((m) => m.id)).toEqual([forest.bossId])
+    expect(sure).toMatchObject({
+      nextNew: '0%',
+      bossIn: 1,
+      chances: [{ kind: 'boss', percent: '100%' }],
+    })
+    expect(whistleConfirmView(base, forest, ctx).bossIn).toBeNull()
+  })
+
   it('かけらを使う前に表示した最低 Lv で、森の子が仲間になる', () => {
     const save = ready(COST)
     const high = veteran(BALANCE.expTable[30])

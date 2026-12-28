@@ -6,12 +6,12 @@ import type { GameContext } from '../../game/context.ts'
 import { bondOf } from '../../game/party.ts'
 import type { WhistleKind } from '../../game/types.ts'
 import {
-  bossBeaten,
   firstWhistleReady,
   type WhistleBlock,
   whistleBlock,
   whistleCandidates,
   whistleLevelFloor,
+  whistleOdds,
 } from '../../game/whistle.ts'
 import { playKey } from '../state/appState.ts'
 import { type AttackRise, attackRise } from './attackView.ts'
@@ -45,26 +45,45 @@ export type WhistleConfirm = {
   readonly reserveNew: boolean
   /** 来るかも しれない子（そのエリアで勝ったザコ・レア、ぬしに勝っていれば ぬし。勝った子だけなので、驚きは減らない） */
   readonly faces: readonly Monster[]
+  readonly areaName: string
+  readonly nextNew: string
+  readonly bossIn: number | null
+  readonly chances: readonly {
+    readonly monster: Monster
+    readonly kind: WhistleKind
+    readonly bond: number
+    readonly percent: string
+  }[]
 }
 
 export function whistleConfirmView(save: Save, area: Area, ctx: GameContext): WhistleConfirm {
   const cost = ctx.balance.whistle.cost
   const from = save.progress.shards
-  const ids = [
-    ...whistleCandidates(save, area, ctx),
-    ...(bossBeaten(save, area) ? [area.bossId] : []),
-  ]
-  const faces = ids.flatMap((id) => {
-    const m = ctx.index.monsterById.get(id)
-    return m === undefined ? [] : [m]
+  const odds = whistleOdds(save, area, ctx)
+  const owned = new Map(save.progress.companions.map((c) => [c.id, c.visits]))
+  const percent = (p: number) => `${Number((100 * p).toFixed(2))}%`
+  const chances = odds.flatMap(({ id, kind, probability }) => {
+    const monster = ctx.index.monsterById.get(id)
+    const visits = owned.get(id)
+    const bond = visits === undefined ? 0 : bondOf(visits, ctx.balance)
+    return monster ? [{ monster, kind, bond, percent: percent(probability), probability }] : []
   })
+  // 初めて来る子を先に。同じグループでは確率の高い順に並べる。
+  chances.sort((a, b) => Number(a.bond > 0) - Number(b.bond > 0) || b.probability - a.probability)
+  const fresh = chances.reduce((sum, c) => (c.bond === 0 ? sum + c.probability : sum), 0)
+  const faces = chances.map((c) => c.monster)
   return {
+    areaName: area.name,
+    chances,
+    nextNew: percent(fresh),
+    bossIn: odds.some((o) => o.kind === 'boss')
+      ? Math.max(1, ctx.balance.whistle.pityLimit + 1 - (save.progress.whistle.pity[area.id] ?? 0))
+      : null,
     cost,
     from,
     to: Math.max(0, from - cost),
     levelFloor: whistleLevelFloor(save, ctx),
-    reserveNew:
-      save.run !== null && faces.some((m) => !save.progress.companions.some((c) => c.id === m.id)),
+    reserveNew: save.run !== null && fresh > 0,
     faces,
   }
 }

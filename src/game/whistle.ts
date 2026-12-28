@@ -4,11 +4,12 @@
 
 import type { GameEvent, Save } from '../data/saveSchema.ts'
 import type { Area } from '../data/schema.ts'
+import { at } from './array.ts'
 import type { GameContext } from './context.ts'
 import { addCompanionExp, duplicateExp, isMaxLevel } from './growth.ts'
 import { averageLevel, bondOf } from './party.ts'
 import { levelFromExp } from './progression.ts'
-import { nextFloat, type RngState } from './random.ts'
+import { nextFloat, pickWeighted, type RngState } from './random.ts'
 import { areaRareIds, areaZakoIds, isRareMonster, isStageClearScene } from './stages.ts'
 import { PARTY_SIZE_MAX, type WhistleKind } from './types.ts'
 
@@ -75,26 +76,66 @@ export function joinLevel(area: Area, ctx: GameContext, kind: WhistleKind = 'zak
   return Math.min(Math.max(1, level), ctx.balance.expTable.length)
 }
 
-/** 重みつきで1つ選ぶ（重みの合計が 0 なら null） */
-function pickWeighted(
-  rng: RngState,
-  items: readonly { readonly id: string; readonly weight: number }[],
-): [string | null, RngState] {
-  const total = items.reduce((s, it) => s + it.weight, 0)
-  if (total <= 0) return [null, rng]
-  const [roll, next] = nextFloat(rng)
-  let left = roll * total
-  for (const it of items) {
-    left -= it.weight
-    if (left < 0) return [it.id, next]
-  }
-  return [items.at(-1)?.id ?? null, next]
+type WhistleOdd = {
+  readonly id: string
+  readonly kind: WhistleKind
+  readonly probability: number
 }
 
-/**
- * 笛で来る子を決める（M20 の D3）。ぬしに勝っていれば、天井に届いていれば ぬし、でなければ bossChance で ぬし。
- * それ以外は候補から重み（ザコ・レア）で1匹。onlyNew（1回目の笛）なら、まだ仲間でない子から（いなければ全員から）
- */
+/** 笛を吹く前の表示と実際の抽選で共用する、ぬしを含めた1匹ごとの確率（0〜1） */
+export function whistleOdds(
+  save: Save,
+  area: Area,
+  ctx: GameContext,
+  onlyNew = false,
+): WhistleOdd[] {
+  const all = whistleCandidates(save, area, ctx)
+  if (all.length === 0) return []
+
+  const { bossChance, pityLimit, zakoWeight, rareWeight, visitWeights, newRareCapMultiplier } =
+    ctx.balance.whistle
+  const odds: WhistleOdd[] = []
+  let remaining = 1
+  if (!onlyNew && bossBeaten(save, area) && ctx.index.monsterById.has(area.bossId)) {
+    const pity = save.progress.whistle.pity[area.id] ?? 0
+    if (pity >= pityLimit) return [{ id: area.bossId, kind: 'boss', probability: 1 }]
+    odds.push({ id: area.bossId, kind: 'boss', probability: bossChance })
+    remaining -= bossChance
+  }
+
+  // 1回目の笛は未加入の子だけ（いなければ全員）。来た回数による補正もかけない。
+  const visits = new Map(save.progress.companions.map((c) => [c.id, c.visits]))
+  const fresh = onlyNew ? all.filter((id) => !visits.has(id)) : []
+  const pool = fresh.length > 0 ? fresh : all
+  const multiplier = (id: string) =>
+    onlyNew ? 1 : (visitWeights[visits.get(id) ?? 0] ?? visitWeights.at(-1) ?? 1)
+  const rare = pool.find((id) => isRareMonster(area, id))
+  const zako = pool
+    .filter((id) => id !== rare)
+    .map((id) => ({ id, weight: zakoWeight * multiplier(id) }))
+  const zakoTotal = zako.reduce((sum, z) => sum + z.weight, 0)
+
+  // ぬしが来なかった場合のレアの確率。上限は来た回数で補正する前の確率を基準にする。
+  let rareChance = 0
+  if (rare !== undefined) {
+    const weight = rareWeight * multiplier(rare)
+    const baseChance = rareWeight / (zakoWeight * zako.length + rareWeight)
+    const cap = baseChance * (visits.has(rare) ? 1 : newRareCapMultiplier)
+    rareChance = Math.min(weight / (zakoTotal + weight), cap)
+  }
+  // 残りをザコの重みで分ける。レアしかいないときはこのループを通らない。
+  for (const { id, weight } of zako) {
+    odds.push({
+      id,
+      kind: 'zako',
+      probability: (remaining * (1 - rareChance) * weight) / zakoTotal,
+    })
+  }
+  if (rare !== undefined) odds.push({ id: rare, kind: 'rare', probability: remaining * rareChance })
+  return odds
+}
+
+/** 天井では乱数を使わず、それ以外はぬしを先に引き、外れたら残りから1匹選ぶ。 */
 export function rollWhistle(
   rng: RngState,
   save: Save,
@@ -102,28 +143,23 @@ export function rollWhistle(
   ctx: GameContext,
   onlyNew: boolean,
 ): { readonly id: string; readonly kind: WhistleKind; readonly rng: RngState } | null {
-  const { balance } = ctx
+  const odds = whistleOdds(save, area, ctx, onlyNew)
+  if (odds.length === 0) return null
+  const boss = odds.find((o) => o.kind === 'boss')
   let r = rng
-  if (!onlyNew && bossBeaten(save, area) && ctx.index.monsterById.has(area.bossId)) {
-    const pity = save.progress.whistle.pity[area.id] ?? 0
-    if (pity >= balance.whistle.pityLimit) return { id: area.bossId, kind: 'boss', rng: r }
+  if (boss !== undefined) {
+    if (boss.probability === 1) return { id: boss.id, kind: 'boss', rng }
     const [roll, next] = nextFloat(r)
     r = next
-    if (roll < balance.whistle.bossChance) return { id: area.bossId, kind: 'boss', rng: r }
+    if (roll < boss.probability) return { id: boss.id, kind: 'boss', rng: r }
   }
-  const all = whistleCandidates(save, area, ctx)
-  const owned = new Set(save.progress.companions.map((c) => c.id))
-  const fresh = all.filter((id) => !owned.has(id))
-  const pool = onlyNew && fresh.length > 0 ? fresh : all
-  const [id, next] = pickWeighted(
+  const rest = odds.filter((o) => o.kind !== 'boss')
+  const [index, next] = pickWeighted(
     r,
-    pool.map((m) => ({
-      id: m,
-      weight: isRareMonster(area, m) ? balance.whistle.rareWeight : balance.whistle.zakoWeight,
-    })),
+    rest.map((o) => o.probability),
   )
-  if (id === null) return null
-  return { id, kind: isRareMonster(area, id) ? 'rare' : 'zako', rng: next }
+  const { id, kind } = at(rest, index)
+  return { id, kind, rng: next }
 }
 
 /**

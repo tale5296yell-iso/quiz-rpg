@@ -4,7 +4,7 @@
 
 import { useEffect, useState } from 'react'
 import { toPlainText } from '../../../data/furigana.ts'
-import type { DisplayMode } from '../../../game/types.ts'
+import type { DisplayMode, GenreId } from '../../../game/types.ts'
 import { BATTLE } from '../../../text/battle.ts'
 import { say } from '../../../text/entry.ts'
 import { GENRE_TEXT } from '../../../text/names.ts'
@@ -17,6 +17,7 @@ import { StarsText } from './MessageWindow.tsx'
 type Props = {
   readonly view: BattleView
   readonly playing: boolean
+  readonly changedGenres?: readonly GenreId[]
   readonly highlight: Highlight
   readonly mode: DisplayMode
   readonly onGenre: (genre: BattleView['genres'][number]['genre']) => () => void
@@ -58,6 +59,7 @@ function AnswerGrid(props: Props) {
 function Grid({
   view,
   playing,
+  changedGenres,
   highlight,
   mode,
   onGenre,
@@ -78,6 +80,7 @@ function Grid({
             <button
               key={g.genre}
               data-genre={g.genre}
+              data-ally-received={changedGenres?.includes(g.genre) || undefined}
               type="button"
               className={`cbtn gbtn ${glow ? 'q-glow' : ''}`}
               disabled={playing}

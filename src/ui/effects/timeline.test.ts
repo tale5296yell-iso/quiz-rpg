@@ -374,6 +374,8 @@ describe('buildTimeline', () => {
     const healed = act(asked, { type: 'castSpell', spell: 'iyashi' }, ctx)
     const cues = buildTimeline(asked, healed, ctx)
     expect(cues.map((c) => c.kind)).toEqual(['heal'])
+    expect(cues[0]?.iso?.event.spell).toBe('iyashi')
+    expect(cues[0]?.iso?.members).toEqual(runOf(asked).members)
     expect(cues[0]?.members.map((m) => m.hp)).toEqual(runOf(healed).members.map((m) => m.hp))
     expect(runOf(healed).members[0]?.hp ?? 0).toBeGreaterThan(2)
   })
@@ -450,6 +452,7 @@ describe('M27 の知らせ：ほしよみ は ためた子の技の名前で、�
     }
     const used = act(ready, { type: 'useSkill', companionId: FIRST_COMPANION }, starCtx)
     const skill = buildTimeline(ready, used, starCtx).find((c) => c.kind === 'skill')
+    expect(skill?.iso).toBeUndefined()
     expect(skill?.text).toContain('{星|ほし}{読|よ}み')
     const asked = choose(used, starCtx)
     const hit = answerRight(asked, starCtx)

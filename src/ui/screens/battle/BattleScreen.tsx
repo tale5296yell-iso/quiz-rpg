@@ -11,7 +11,7 @@ import type { SpellId } from '../../../game/types.ts'
 import { BATTLE } from '../../../text/battle.ts'
 import { say } from '../../../text/entry.ts'
 import { enemyImpact } from '../../effects/enemyVisual.ts'
-import { INPUT_GUARD_MS } from '../../effects/playback.ts'
+import { cueDuration, INPUT_GUARD_MS } from '../../effects/playback.ts'
 import { tapAdvances } from '../../effects/tapAnywhere.ts'
 import { isFieldCue } from '../../effects/timeline.ts'
 import { useInputGuard } from '../../effects/useInputGuard.ts'
@@ -65,6 +65,31 @@ export function BattleScreen(props: PlayProps) {
     state,
   } = props
   const view = battleView(save, ctx)
+  const isoCanvas = useRef<HTMLCanvasElement>(null)
+  const cast = cue?.iso
+  const stage = view?.battle
+  // 描画は戦闘時にだけ読み込む。初回の読み込み中も操作やメッセージは待たせない。
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const canvas = isoCanvas.current
+    const controller = new AbortController()
+    void import('../../effects/isoPaint.ts').then(
+      ({ playIso }) => {
+        if (canvas && stage && cast && cue && cueStartedAt !== null && !controller.signal.aborted)
+          playIso(
+            canvas,
+            cast,
+            stage,
+            cue.members,
+            cueStartedAt,
+            cueDuration(cue.kind, false, cue.text),
+            controller.signal,
+          )
+      },
+      () => undefined,
+    )
+    return () => controller.abort()
+  }, [cast, cue, cueStartedAt, stage])
   // 顔を押して開いた仲間の窓（表示だけの一時的な状態。行動が進んだら閉じる）
   const [memberOpen, setMemberOpen] = useState<{
     readonly id: string
@@ -570,6 +595,15 @@ export function BattleScreen(props: PlayProps) {
             )
           : ''}
       </span>
+      {/* 入力できる札（hud-quick、31）の上に描き、タップは下に通す。 */}
+      {cast ? (
+        <canvas
+          ref={isoCanvas}
+          data-iso-spell={cast.event.spell}
+          className="bfx-layer"
+          style={{ width: '100%', height: '100%', zIndex: 32 }}
+        />
+      ) : null}
       <ScreenFx cue={cue} cueIndex={cueIndex} mode={mode} />
       {/* 道中（M10 の D2）：次の戦闘の頭の cue の間は、全面に一人称の道を出す */}
       {cue !== null && isFieldCue(cue.kind) ? (

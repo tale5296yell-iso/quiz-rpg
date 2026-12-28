@@ -4,7 +4,7 @@
 // （「じゃくてんは いきもの！」より先に弱点の欄が変わらないように）。
 // 仲間の スキルの輪は、攻撃の cue の後に満ちる（M19 の U3：正解の攻撃の後に、輪が順に貯まる）。
 
-import type { RunState, Save } from '../../data/saveSchema.ts'
+import type { BattleState, GameEvent, RunState, Save } from '../../data/saveSchema.ts'
 import { at } from '../../game/array.ts'
 import type { GameContext } from '../../game/context.ts'
 import { enemyStats } from '../../game/enemy.ts'
@@ -88,7 +88,15 @@ export type CueKind =
 /** 演出の効果（CSS のアニメーションに対応する） */
 export type CueEffect = 'enemyHit' | 'memberHit' | 'flash' | 'heal' | 'none'
 
+// いそのスキルだけに付ける。仲間の回復や、みとおしの追加メッセージでは再発動しない。
+export type IsoCast = {
+  event: Extract<GameEvent, { type: 'spellCast' }>
+  members: readonly CueMember[]
+  options: BattleState['genreOptions']
+}
+
 export type Cue = {
+  readonly iso?: IsoCast
   readonly kind: CueKind
   /** ふりがな記法つきのメッセージ */
   readonly text: string
@@ -553,6 +561,7 @@ export function buildTimeline(
         values.combo = 0
         break
       case 'spellCast': {
+        const first = cues.length
         if (event.spell === 'iyashi' || event.spell === 'wakeai') {
           values.members = values.members.map((m) => ({
             ...m,
@@ -589,6 +598,8 @@ export function buildTimeline(
             'flash',
           )
         } else if (event.spell === 'shionoaizu') {
+          // 波が通るときに、実際に貯まった仲間だけ輪を進める。
+          values.members = [...after]
           push('shionoaizu', say(SKILL_BATTLE.shionoaizu), 'flash')
         } else if (event.spell === 'mitooshi') {
           // みとおし（M28 の D4）：敵の次の番（状態は変わらない）
@@ -622,6 +633,16 @@ export function buildTimeline(
         } else {
           push('futatsukeshi', say(BATTLE.futatsukeshi))
         }
+        const cue = cues[first]
+        if (cue)
+          cues[first] = {
+            ...cue,
+            iso: {
+              event,
+              members: prevRun?.members ?? [],
+              options: prevBattle?.genreOptions ?? [],
+            },
+          }
         break
       }
       case 'playerDefeated':

@@ -5,7 +5,7 @@
 ## 次の担当と作業
 
 - **仮公開の範囲** は第13〜16章とエンディングまで。確認稿を反映した試遊版で、進行・挿絵・間・効果音を確認する。本番公開と統合は保留。保存形式v13の実装は承認済み。容量、実機での確認、残課題は[進捗](PROGRESS.md)を参照。
-- **Codex** は [AGENTS.md](../AGENTS.md)、[CLAUDE.md](../CLAUDE.md)、[進捗と本人の継続指示](PROGRESS.md) を確認し、最新の `main`・本番の公開履歴・進行中のPR・手元の差分を照合する。実装前には [dev-kit #31](https://github.com/tale5296yell-iso/dev-kit/issues/31) も確認する。
+- **開発を依頼された側の進行担当**は [AGENTS.md](../AGENTS.md)、[CLAUDE.md](../CLAUDE.md)、[進捗と本人の継続指示](PROGRESS.md) を確認し、最新の `main`・本番の公開履歴・進行中のPR・手元の差分を照合する。実装前には [dev-kit #31](https://github.com/tale5296yell-iso/dev-kit/issues/31) も確認する。
 - 追加依頼は項目別に管理し、独立した作業をサブエージェントと並行する。報告では完了範囲、残り、次に誰が何をするかを明示する。相談・試作・仮公開・本番公開の範囲を区別する。
 
 ## 公開を確認した版
@@ -42,6 +42,6 @@
 
 ## 次回の確認と公開
 
-- [#181](https://github.com/tale5296yell-iso/quiz-rpg/pull/181) 以降はCodexがレビューする。Claudeレビューは本人が個別に希望した場合のみ。重要箇所ではGitHubのCodexの確認対象が最新コミットか照合する。追加課金はしない。
+- Claude の案件は Claude 内、Codex の案件は Codex 内で、作成・修正に関わっていない新しい独立担当が毎回確認する。基点・先頭が変われば再確認し、重要変更には本人確認も必要。外部への自動依頼や追加課金は行わない。
 - 仮公開はCloudflareのPRごとのURLを使う。PRの自動コメントと先頭コミットを照合し、通常版と開発パネル付きの直接リンクを渡す。例は [#186 通常版](https://pr-186-shitteru-quest.kondate-home.workers.dev/) と [#186 開発パネル・雪山](https://pr-186-dev-shitteru-quest.kondate-home.workers.dev/?debug&route=snow)。次回は該当PRのURLを使い、不要な仮公開版を増やさない。
 - 新エリアは入口から該当範囲を確認。軽微な修正は対象の表示・操作と通常の自動検査を中心にする。全編の通しプレイは本人の指定時に行う。公開後は配信された内容まで照合する。

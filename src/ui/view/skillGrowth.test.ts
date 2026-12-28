@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { veteran } from '../../../tests/fixtures/play.ts'
+import { enter, runOf, veteran } from '../../../tests/fixtures/play.ts'
 import { findBareKanji, parseFurigana, toPlainText } from '../../data/furigana.ts'
 import { loadContent } from '../../data/load.ts'
 import { at } from '../../game/array.ts'
@@ -24,6 +24,20 @@ function cards(exp: number, visits: number) {
   ).groups.flatMap((g) => g.cards)
 }
 describe('仲間の進化を同じ仲良しの段で比べる', () => {
+  it('旧ステージの中断中は旧スキルの待ち回数と残りHPを保つ', () => {
+    const save = enter(veteran(target - 1, ['kinokon-forest']), ctx)
+    const run = runOf(save)
+    const [card] = companionsView(
+      {
+        ...save,
+        run: { ...run, legacySkills: true, members: run.members.map((m) => ({ ...m, hp: 0 })) },
+      },
+      ctx,
+    ).groups.flatMap((g) => g.cards)
+    expect(card?.currentHp).toBe(0)
+    expect(card?.skillEvery).toBe(4)
+    expect(toPlainText(card?.skillGrowth ?? '')).toContain('必要な 正解 4回 → 3回')
+  })
   it.each([1, BALANCE.bond.star2Visits, BALANCE.bond.star3Visits])(
     '来た回数 %i で進化前後の表示が一致する',
     (visits) => {

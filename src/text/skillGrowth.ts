@@ -12,7 +12,6 @@ export function skillGrowth(info: CompanionInfo, ctx: GameContext): string {
   const after = info.evolved ? info : atLevel(level)
   const a = before.art
   const b = after.art
-  if (!a || !b) return `${skillNameOf(before)} → ${skillNameOf(after)}`
 
   const changes: string[] = []
   const compare = (label: string, x: number, y: number, unit = '') => {
@@ -20,7 +19,12 @@ export function skillGrowth(info: CompanionInfo, ctx: GameContext): string {
   }
   if (before.cooldown !== after.cooldown) {
     compare('{必要|ひつよう}な {正解|せいかい}', before.cooldown, after.cooldown, '{回|かい}')
-  } else if (a.ct !== b.ct) {
+  }
+  if (!a || !b) {
+    changes.unshift(`${skillNameOf(before)} → ${skillNameOf(after)}`)
+    return changes.join('　')
+  }
+  if (before.cooldown === after.cooldown && a.ct !== b.ct) {
     // 正解数が下限に届くと、★2の効き目が待ち時間短縮から最大HP増加に替わる。
     changes.push(
       `★2の {効果|こうか}が {最大|さいだい}HP＋${Math.round(balance.bond.maxHpRate * 100)}％に`,

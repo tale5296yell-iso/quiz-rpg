@@ -253,7 +253,15 @@ export function BattleScreen(props: PlayProps) {
   )
 
   // ぬしに勝った瞬間は、戦闘の枠を外して、部屋と ぬしだけにする
-  if (isBoss && defeatedNow && !playing && view.result !== null && view.question !== null) {
+  // 魔王の「見事だ」は再戦の会話と同じ戦闘画面。勝利の文字や答えをもう一度出さない。
+  if (
+    isBoss &&
+    defeatedNow &&
+    !playing &&
+    !(toHall && props.storyOpen) &&
+    view.result !== null &&
+    view.question !== null
+  ) {
     return (
       <main className="q-screen q-root battle q-boss">
         <BossWin

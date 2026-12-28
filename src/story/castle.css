@@ -956,17 +956,18 @@
   opacity: 0;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .cq:is([data-victory="hand"], [data-victory="hall"]) {
+  .cq[data-victory="hand"] {
     animation: cq-enter var(--hand-ms) ease-in-out both;
   }
-  .cq:is([data-victory="hand"], [data-victory="hall"]) .st-log-button {
+  .cq[data-victory="hand"] .st-log-button {
     animation: cq-enter 0.4s var(--hand-ms) both;
   }
   .cq[data-victory]:is([data-paused], [data-reading="true"]),
   .cq[data-victory]:is([data-paused], [data-reading="true"]) .st-log-button {
     animation-play-state: paused;
   }
-  .cq[data-line="106"][data-kind="line"] .cq-copy {
+  .cq[data-line="106"][data-kind="line"] .cq-copy,
+  .st[data-line="106"] .st-box {
     animation-duration: 0.6s;
   }
 }

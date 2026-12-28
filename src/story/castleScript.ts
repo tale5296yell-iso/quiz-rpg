@@ -22,6 +22,8 @@ export function castleActor(id: number) {
   for (const guard of guards) {
     if (guard && id >= guard[1] && id <= guard[2]) return guard[0]
   }
+  // 一覧と途中再開では背後に戦闘画面がないので、広間に魔王を立たせる。
+  if (id === 106) return 'maou'
   if (id >= 279 && id <= 284) return castleTalker(7)
   if (id >= 288 && id <= 292) return 'shizumori'
   if (id >= 295 && id <= 302) return 'shizukazuno'
@@ -88,7 +90,7 @@ export function interludeMs(page: Page, reduced: boolean): number | null {
     case 367:
       return 2000
     case 106:
-      return HAND_FADE_MS + 900
+      return 900
     case 372:
       return 1920
     case 249:

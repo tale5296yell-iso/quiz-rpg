@@ -784,7 +784,7 @@ const data = {
     {
       id: 106,
       scene: 'alone',
-      art: 'k4',
+      art: 'b9',
       who: '{魔王|まおう}',
       text: '……{見事|みごと}だ。',
     },

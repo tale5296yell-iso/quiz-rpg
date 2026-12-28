@@ -143,8 +143,7 @@ it('墓の前と帰宅は無言の間を置き、小箱は最後の板をはめ�
   expect(finale.find((p) => p.id === 158)?.art).toBe('garden')
   expect(finale.find((p) => p.id === 159)?.art).toBe('k8')
   expect(finale.filter((p) => p.id === 338).map((p) => toPlainText(p.text))).toEqual([
-    'うん。母さんが、先に\n話さなきゃいけなかった。',
-    '行くかどうかは、\nいそが 決めることだったのに。……ごめんね、いそ。',
+    '……話してあげられなくて、\nごめんね、いそ。',
   ])
   expect(finale.filter((p) => p.id >= 328 && p.id <= 343).every((p) => p.art === 'homeHug')).toBe(
     true,
@@ -455,13 +454,14 @@ it('父の願いを魔王が伝え、黙って見送る約束と迷いは帰宅�
   expect(finale.filter((p) => p.id < 334).some((p) => line(p.id).includes('黙っていてくれ'))).toBe(
     false,
   )
+  expect(line(330)).toContain('お父さんのお墓に、うちの木の実があったよ。')
+  expect(line(331)).toContain('僕が旅に出た朝も、もう知ってたんだね。お父さんが亡くなったこと。')
   expect(line(334)).toContain(
     'もし、おれが死んでも、いそが十三歳になって旅に出るまでは、黙っていてくれ',
   )
   expect(line(335)).toContain('旅に出るのをやめるかもしれない')
   expect(line(336)).toMatch(/てっぺんまで.*広い世界.*靴ひも.*言いかけた/)
   expect(line(337)).toContain('知らないで、ずっと待ってたよ')
-  expect(line(338)).toContain('いそが決めることだった')
 })
 
 it('おやすみのあとと手紙の宛名は待ち、母の出題と結果の間だけに間を置く', () => {

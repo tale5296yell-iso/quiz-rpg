@@ -9,7 +9,7 @@
   max-height: 100%;
   height: min(100%, 890px);
   padding: 3px 3px 10px;
-  gap: 8px;
+  gap: 18px;
   background:
     linear-gradient(145deg, #1b394b, #0b1e2e 74%) padding-box,
     var(--q-frame) border-box;
@@ -366,7 +366,7 @@
   }
 }
 
-/* 詳細の続きがある間は、手紙と同じ下向きの印を欄の右下に表示。 */
+/* 詳細の続きがある間は、閉じるボタンの上の余白に印を出す。表示を切り替えても本文の高さは一定。 */
 .cp-scroll-end {
   height: 1px;
   flex: none;
@@ -375,12 +375,12 @@
   position: relative;
   align-self: flex-end;
   flex: none;
-  margin: -8px 14px 0 0;
+  margin: -18px 14px 0 0;
   height: 0;
   pointer-events: none;
   color: #ffe48e;
   font-size: 14px;
-  line-height: 20px;
+  line-height: 18px;
   text-align: center;
   width: 22px;
   transform: translateY(-18px);

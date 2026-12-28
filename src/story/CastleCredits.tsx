@@ -3,7 +3,7 @@ import type { DisplayMode } from '../game/types.ts'
 import { journeyCredits, creditsText as text } from '../text/castleCredits.ts'
 import { Ruby } from '../ui/components/Ruby.tsx'
 import { images } from './castleImages.ts'
-import { beat, creditFrame } from './creditFrame.ts'
+import { beat, creditFrame, lastBeat } from './creditFrame.ts'
 import { STORY_ART } from './sceneArt.ts'
 import './castleCredits.css'
 
@@ -42,7 +42,7 @@ export function CastleCredits({ mode, paused, reduced, onFinish }: Props) {
     const roll = reel.current?.querySelector<HTMLElement>('.cq-roll')
     const list = roll?.querySelector<HTMLElement>('.cq-staff-list')
     const image = roll?.querySelector('figure')
-    const duration = index < 0 ? intro : beat
+    const duration = index < 0 ? intro : final && !still ? lastBeat : beat
     let last: number | undefined
     let frame: number
     let done = false

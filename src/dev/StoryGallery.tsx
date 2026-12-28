@@ -97,12 +97,14 @@ function CastleText({ scene, mode }: { scene: StoryScene; mode: DisplayMode }) {
   })
 }
 const castleChapters = [
+  [139, '魔王との会話から'],
   [146, '小さな木の下'],
   [205, 'こま'],
   [247, '小箱の光'],
   [252, '父の手紙'],
-  [270, '帰り道'],
+  [263, '帰り道'],
   [319, 'ただいま'],
+  [328, 'お母さんとの再会から'],
   [348, 'お母さんと勝負'],
   [367, '星の夜'],
 ] as const
@@ -113,7 +115,8 @@ export default function StoryGallery({ ctx }: { readonly ctx: GameContext }) {
   const from = params.get('castle')
   const round = Number(params.get('round'))
   const [startAt, setStartAt] = useState<number | undefined>(
-    from && from !== 'rematch' ? Number(from) : undefined,
+    // 旧版の帰り道のリンクも、階段を下りたところから開く。
+    from === '270' ? 263 : from && from !== 'rematch' ? Number(from) : undefined,
   )
   const [scene, setScene] = useState<StoryScene | null>(
     from === 'rematch'

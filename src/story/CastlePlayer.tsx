@@ -68,14 +68,13 @@ export function StoryPlayer(props: StorySceneProps) {
   return usesCastlePlayer(props.scene) ? <CastlePlayer {...props} /> : <Scene {...props} />
 }
 const foleyLevels: Readonly<Record<string, number>> = {
-  distant: 0.14,
   farewell: 0.15,
   songbirds: 0.09,
   cup: 0.23,
   steps: 0.2,
   climb: 0.2,
 }
-function useFoley(name: string | undefined, enabled: boolean, wait = 0, cut?: number) {
+function useFoley(name: string | undefined, enabled: boolean, cut?: number) {
   useEffect(() => {
     if (!name || !enabled) return
     const url = sounds[name]
@@ -95,20 +94,14 @@ function useFoley(name: string | undefined, enabled: boolean, wait = 0, cut?: nu
       if (document.hidden) clip.pause()
       else if (!clip.ended) void clip.play().catch(() => undefined)
     }
-    // 森からの返事を待つ間に画面へ戻っても、声を先に鳴らさない。
-    const begin = () => {
-      document.addEventListener('visibilitychange', play)
-      play()
-    }
-    const cancel = wait ? afterVisible(wait, begin) : undefined
-    if (!wait) begin()
+    document.addEventListener('visibilitychange', play)
+    play()
     return () => {
-      cancel?.()
       clip.removeEventListener('timeupdate', soften)
       document.removeEventListener('visibilitychange', play)
       clip.pause()
     }
-  }, [name, enabled, wait, cut])
+  }, [name, enabled, cut])
 }
 function CastlePlayer({
   scene,
@@ -191,7 +184,6 @@ function CastlePlayer({
   useFoley(
     clip,
     sfx,
-    id === 276 && !reduced ? 830 : 0,
     clip === 'steps' || clip === 'climb' || clip === 'horn' ? (duration ?? undefined) : undefined,
   )
   useEffect(() => {
@@ -210,29 +202,28 @@ function CastlePlayer({
   useEffect(() => {
     if (duel && !challenged) return afterVisible(duel.cue, () => setChallenged(true))
   }, [duel, challenged])
-  const bgm = quiet
-    ? null
-    : duel && scene.kind === 'boss' && scene.first
-      ? challenged
-        ? 'boss'
-        : null
-      : isEnding
-        ? rolling
-          ? 'reel'
-          : id === 342 && !page?.text.startsWith('……')
+  // おやすみからスタッフロールまで家の曲を続け、「おしまい」で静かに止める。
+  const bgm =
+    quiet || (last && rolled)
+      ? null
+      : duel && scene.kind === 'boss' && scene.first
+        ? challenged
+          ? 'boss'
+          : null
+        : isEnding
+          ? id === 342 && !page?.text.startsWith('……')
             ? null
             : finaleMusic(id)
-        : sceneBgm(scene, undefined)
+          : sceneBgm(scene, undefined)
   useEffect(() => {
     if (id === 106 || id === 183 || id === 307) prepareBgm('bond')
     if (id === 254) prepareBgm('observatory')
-    if (id === 276) prepareBgm('snow')
-    if (id === 340 || id === 372) prepareBgm('home')
+    if (id === 263) prepareBgm('snow')
+    if (id === 340) prepareBgm('home')
   }, [id])
   useEffect(() => {
     if (bgm === undefined) return
-    if (bgm === 'reel') setSceneBgm('home', 'soft')
-    else if (bgm === 'garden') setSceneBgm('bond', 'garden')
+    if (bgm === 'garden') setSceneBgm('bond', 'garden')
     else if (bgm === 'starlight') setSceneBgm('observatory', 'soft')
     else if (bgm === 'journey') setSceneBgm('snow', 'soft')
     else setSceneBgm(bgm)

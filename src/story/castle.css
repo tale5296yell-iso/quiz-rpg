@@ -692,11 +692,6 @@
   --limit: 69cqw;
   --edge: 4%;
 }
-.cq :is([data-art="k14"], [data-art="k15"]) {
-  --x: 14%;
-  --limit: 81cqw;
-  --edge: 4%;
-}
 .cq :is(.cq-frame, .cq-previous)[data-art="map"] > .cq-picture,
 .cq [data-art="companions"] > .cq-picture {
   width: auto;
@@ -864,7 +859,7 @@
   .cq[data-intro="true"] .cq-frame,
   .cq[data-line="146"] .cq-frame[data-art="garden"],
   .cq[data-line="252"] .cq-frame[data-art="seal"],
-  .cq:is([data-line="264"], [data-line="265"]) .cq-frame[data-art="reply"],
+  .cq[data-line="278"] .cq-frame[data-art="reply"],
   .cq[data-line="319"] .cq-frame[data-art="home"] {
     animation: cq-enter 0.93s ease-in-out both;
   }

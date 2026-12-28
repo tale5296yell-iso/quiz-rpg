@@ -25,7 +25,7 @@ export function castleActor(id: number) {
   // 一覧と途中再開では背後に戦闘画面がないので、広間に魔王を立たせる。
   if (id === 106) return 'maou'
   if (id >= 279 && id <= 284) return castleTalker(7)
-  if (id >= 288 && id <= 292) return 'shizumori'
+  if (id >= 286 && id <= 289) return 'shizumori'
   if (id >= 295 && id <= 302) return 'shizukazuno'
   if ((id >= 304 && id <= 310) || (id >= 313 && id <= 318)) return 'kabaron'
   return null
@@ -69,7 +69,6 @@ export function castleGuardMs(page: Page | undefined, reduced: boolean, entering
   if (kind === 'address') return reduced ? 400 : 900
   if (kind === 'light') return reduced ? 650 : 3400
   if (id === 249) return 650
-  if (!reduced && id === 276) return 1350
   if (kind === 'pause' && id === 340) return 1450
   if (kind === 'pause' || id === 158 || id === 160 || (id >= 337 && id <= 343)) return 650
   return 270
@@ -176,19 +175,11 @@ const beats: Readonly<Partial<Record<number, number>>> = {
   257: 860,
   258: 750,
   263: 360,
-  264: 780,
-  266: 870,
-  270: 710,
-  271: 810,
-  273: 700,
-  274: 590,
-  276: 980,
+  278: 940,
   279: 1190,
   285: 690,
   286: 1250,
   288: 580,
-  293: 1580,
-  294: 840,
   303: 1280,
   307: 640,
   309: 950,
@@ -226,12 +217,7 @@ const introBeats: Readonly<Partial<Record<number, number>>> = {
 }
 const sounds: Record<number, string> = {
   96: 'step',
-  264: 'distant',
   285: 'farewell',
-  276: 'call',
-  287: 'owl',
-  292: 'call',
-  294: 'reply',
   248: 'click',
 }
 const pages: Page[] = []
@@ -292,12 +278,10 @@ for (const original of data.lines) {
     pages.push({
       ...row,
       who: '-',
-      // いその姿は描かず、二人が返事をした窓に夕日を残す。
-      art: id === 278 ? 'reply' : row.art,
       sound: undefined,
       text: original.outro,
       kind: 'line',
-      delay: id === 278 || id === 366 ? 940 : 450,
+      delay: id === 366 ? 940 : 450,
     })
   if (id === 8) sceneOnly('b1', 'climb')
   if (id === 372) sceneOnly('stars', undefined, 'end')
@@ -331,11 +315,11 @@ export function gardenBirds(page: Page | undefined) {
 export function finaleMusic(id: number) {
   if (id >= 109 && id <= 145) return 'bond'
   if (id >= 184 && id < 245) return 'garden'
-  // 白紙を見つけたところで星の天文台の曲。窓辺の呼び交わしに入る前に引く。
+  // 白紙を見つけたところで星の天文台の曲。仲間が帽子をしまうのを手伝うところまで。
   if (id >= 257 && id <= 263) return 'starlight'
-  // 見送りと帰り道を、モリホウが耳をすますよう促すところだけで区切る。
-  if ((id >= 278 && id <= 290) || (id >= 295 && id <= 306)) return 'journey'
+  // 魔王が握り返すところから、森を通って帰る道に曲をつなぐ。
+  if (id >= 278 && id <= 306) return 'journey'
   if (id >= 311 && id <= 324) return 'garden'
-  if (id >= 342 && id <= 366) return 'home'
+  if (id >= 342 && id <= 372) return 'home'
   return null
 }

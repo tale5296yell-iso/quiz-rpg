@@ -53,7 +53,7 @@
   z-index: -1;
 }
 .cp-detail .zk-detail-art {
-  height: clamp(155px, 100dvh - 605px, 300px);
+  height: clamp(155px, 100dvh - 609px, 300px);
   --art-scale-cap: 1;
 }
 .cp-glass {
@@ -365,10 +365,11 @@
 }
 @media (max-height: 700px) {
   .cp-detail .cp-skills section p {
+    margin-top: 2px;
     line-height: 1.42;
   }
   .cp-detail .cp-skills:has(ruby) section p {
-    line-height: 1.85;
+    line-height: 1.8;
   }
   .cp-detail .cp-ready {
     font-size: 14px;
@@ -416,5 +417,62 @@
   .cp-detail .cp-skills .cp-evolution {
     gap: 4px;
     font-size: 14px;
+  }
+}
+
+/* 詳細の続きがある間は、手紙と同じ下向きの印を欄の右下に表示。 */
+.cp-scroll-end {
+  height: 1px;
+  flex: none;
+}
+.cp-scroll-hint {
+  position: relative;
+  align-self: flex-end;
+  flex: none;
+  margin: -8px 14px 0 0;
+  height: 0;
+  pointer-events: none;
+  color: #ffe48e;
+  font-size: 14px;
+  line-height: 20px;
+  text-align: center;
+  width: 22px;
+  transform: translateY(-18px);
+  text-shadow:
+    0 1px 2px #000,
+    0 0 5px #071b2d;
+}
+@media (max-height: 700px) {
+  .cp-detail .cp-skills {
+    font-size: 14px;
+  }
+  .cp-detail .cp-skills section {
+    padding-block: 2px;
+  }
+  .cp-skills h3 {
+    gap: 5px;
+  }
+  .cp-skills h3 b {
+    font-size: 16px;
+  }
+  .cp-detail .cp-skills .cp-evolution {
+    line-height: 1.55;
+  }
+}
+@media (max-height: 660px) {
+  .cp-portrait {
+    padding-block: 4px 6px;
+  }
+  .cp-name {
+    padding-bottom: 1px;
+  }
+  .cp-detail .cp-numbers {
+    padding-block: 1px;
+  }
+  .cp-skills {
+    padding-top: 2px;
+  }
+  .cp-quote {
+    line-height: 1.4;
   }
 }

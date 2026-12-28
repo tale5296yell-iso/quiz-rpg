@@ -1,7 +1,7 @@
 // 仲間の詳しい窓（M20 の D8）：大きな絵・Lv と最大HP・次の Lv まで・とくい・スキル・仲よし。
 // 仲間の一覧で押したときと、顔ぶれを選ぶ窓で長押ししたとき（いその指摘 2026-12-12）に開く。
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { toPlainText } from '../../data/furigana.ts'
 import { ART_URLS } from '../../data/load.ts'
 import type { ArtCatalog } from '../../data/schema.ts'
@@ -37,6 +37,20 @@ export function CompanionDetail({
 }) {
   const [bond, setBond] = useState(false)
   const [zoom, setZoom] = useState(false)
+  const scroll = useRef<HTMLDivElement>(null)
+  const end = useRef<HTMLDivElement>(null)
+  const [more, setMore] = useState(false)
+  useEffect(() => {
+    if (!scroll.current || !end.current || typeof IntersectionObserver === 'undefined') return
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry) setMore(!entry.isIntersecting)
+      },
+      { root: scroll.current },
+    )
+    observer.observe(end.current)
+    return () => observer.disconnect()
+  }, [])
   const close = zoom ? () => setZoom(false) : onClose
   useDialogBack(close)
   const backdrop = battleBackdrop(card.area, false, catalog)
@@ -54,7 +68,7 @@ export function CompanionDetail({
         onClick={close}
       />
       <Window className="sheetm zk-detail cp-detail" role="dialog" ariaModal>
-        <div className="cp-scroll" data-zoom={zoom}>
+        <div className="cp-scroll" data-zoom={zoom} ref={scroll}>
           <button
             type="button"
             className="cp-portrait"
@@ -258,7 +272,13 @@ export function CompanionDetail({
               )}
             </>
           )}
+          <div ref={end} aria-hidden="true" className="cp-scroll-end" />
         </div>
+        {more && (
+          <span className="cp-scroll-hint" aria-hidden="true">
+            ▼
+          </span>
+        )}
         <CmdButton wide onClick={close}>
           <Ruby text={say(zoom ? COMMON.back : COMMON.close)} mode={mode} />
         </CmdButton>

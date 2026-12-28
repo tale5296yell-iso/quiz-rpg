@@ -587,10 +587,7 @@ export const WHISTLE = {
 export const COMPANIONS = {
   willEvolve: t('label', 'Lv<n>で {進化|しんか}'),
   didEvolve: t('label', 'Lv<n>で {進化|しんか}ずみ'),
-  talent: t(
-    'note',
-    '{正解|せいかい}すると この {子|こ}の {力|ちから}＋1（その {攻撃|こうげき}だけ）',
-  ),
+  talent: t('note', '{正解|せいかい}で この {子|こ}の {力|ちから}＋1（その {攻撃|こうげき}だけ）'),
   abilities: t('label', '{得意|とくい}・スキル'),
   enlarge: t('label', '{絵|え}を {大|おお}きく {見|み}る'),
   heading: t('label', '{仲間|なかま}'),

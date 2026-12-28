@@ -16,7 +16,7 @@ export type StoryScene =
       readonly areaId: string
       readonly part: 'before' | 'after' | 'again'
     }
-  /** ぬしの前。first なら全文、でなければ短い1窓（負けた後と、cleared：勝った後の遊び直しで文が違う） */
+  /** ぬしの前。first なら全文、でなければ短い会話（負けた後と、cleared：勝った後の遊び直しで文が違う） */
   | {
       readonly kind: 'boss'
       readonly areaId: string
@@ -94,6 +94,7 @@ export function afterBossTalk(save: Save, areaId: string): boolean {
 
 /** A エリアの入り口（ステージ一覧を開いたとき、まだ遊んでいないエリアなら） */
 export function entryScene(save: Save, areaId: string, has: HasScene): StoryScene | null {
+  if (areaId === 'castle' && save.progress.clearedAreaIds.includes(areaId)) return null
   const scene: StoryScene = { kind: 'entry', areaId }
   if (save.records[areaId] !== undefined || seen(save, scene) || !has(scene)) return null
   return scene
@@ -140,6 +141,8 @@ function roadScene(
   has: HasScene,
 ): StoryScene | null {
   if (target === null) return null
+  if (target.areaId === 'castle' && save.progress.clearedAreaIds.includes(target.areaId))
+    return null
   const area = ctx.index.areaById.get(target.areaId)
   if (area === undefined || target.stageIndex > lastStageIndex(area)) return null
   const scene: StoryScene = { kind: 'road', ...target }

@@ -10,6 +10,11 @@ describe('力をためる予告と全体技の予告', () => {
     expect(warningOrigin('maou', 'sweepWarning')).toEqual({ x: 0.598, y: 0.405 })
     expect(warningOrigin('takumin', 'enemyCharge')).toMatchObject(enemyVisual('takumin'))
   })
+  it('絵文字のときは両方の予告を絵文字の中央に集める', () => {
+    for (const type of ['enemyCharge', 'sweepWarning'] as const) {
+      expect(warningOrigin('shishiou', type, false)).toEqual({ x: 0.5, y: 0.5 })
+    }
+  })
   it('動きを減らす設定の静止画でも、赤い一点と橙の扇を区別できる', () => {
     expect(warningFrame(0.6, 'enemyCharge')).toMatchObject({ hue: '#ff1820', core: 1, fan: 0 })
     expect(warningFrame(0.6, 'sweepWarning')).toMatchObject({ hue: '#ff8122', core: 1, fan: 1 })

@@ -7,7 +7,8 @@ type Brush = SweepFrame['c']
 type Point = SweepFrame['from']
 const { sin, cos, PI, max, min } = Math
 
-export function warningOrigin(baseId: string, warning: Warning): Point {
+export function warningOrigin(baseId: string, warning: Warning, hasPortrait = true): Point {
+  if (!hasPortrait) return { x: 0.5, y: 0.5 }
   const all = warning === 'sweepWarning'
   if (baseId === 'shishiou') return all ? { x: 0.46, y: 0.41 } : { x: 0.79, y: 0.6 }
   if (baseId === 'maou') return { x: all ? 0.598 : 0.86, y: 0.405 }

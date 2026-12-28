@@ -40,7 +40,9 @@ export function EnemyAttack({ baseId, target, strong, timeScale, sweepTargets, w
   useLayoutEffect(() => {
     const canvas = node.current
     const scene = canvas?.closest('.scene')
-    const art = scene?.querySelector('.monster-art-pic')
+    const portrait = scene?.querySelector('.monster-art-pic')
+    // 立ち絵が届かず絵文字で遊ぶときも、予告は中央に出す。
+    const art = portrait ?? (warning ? scene?.querySelector('.mon-stage .monster-emoji') : null)
     const faces = scene?.closest('.battle')?.querySelectorAll<HTMLElement>('.face-col')
     const cards = Array.from(faces ?? []).filter((el) =>
       warning
@@ -102,7 +104,7 @@ export function EnemyAttack({ baseId, target, strong, timeScale, sweepTargets, w
           })
           if (warning) {
             if (sweeps) {
-              const origin = sweeps.warningOrigin(baseId, warning)
+              const origin = sweeps.warningOrigin(baseId, warning, !!portrait)
               sweeps.paintEnemyWarning(
                 { c, t, from: at(origin.x, origin.y), width, height, targets },
                 warning,

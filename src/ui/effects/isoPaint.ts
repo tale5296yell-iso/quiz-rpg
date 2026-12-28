@@ -1,8 +1,10 @@
 // 戦闘の実際の配置に、一度だけ原画の座標を合わせる。札や顔の文字は描き直さない。
+
 import type { BattleState } from '../../data/saveSchema.ts'
 import { type IsoBrush, type IsoStage, isoBrush, type Point } from './isoBrush.ts'
 import { paintCards } from './isoCards.ts'
 import { paintParty } from './isoParty.ts'
+import { memberAnchor } from './memberAnchor.ts'
 import type { CueMember, IsoCast } from './timeline.ts'
 
 const { PI: pi, cos, sin } = Math
@@ -90,7 +92,7 @@ export function playIso(
     const members = new Map(
       Array.from(layer.querySelectorAll<HTMLElement>('.face-col'), (el) => [
         el.dataset.member,
-        center(el.querySelector('.face') ?? el),
+        center(memberAnchor(el.querySelector('.face') ?? el)),
       ]),
     )
     const enemy =

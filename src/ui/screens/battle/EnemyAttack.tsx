@@ -1,8 +1,10 @@
 // 敵の通常攻撃、ためた一撃、ぬしの全体技、魔王の三つの技。表示だけを担当し、当たり判定や進行には関与しない。
+
 import { type CSSProperties, useLayoutEffect, useRef } from 'react'
 import { ENEMY_FX_MS, paintEnemyAttack, paintFoxFire } from '../../effects/enemyPaint.ts'
 import { enemyVisual, FOX_TAILS, hasSweep, specialHitMs } from '../../effects/enemyVisual.ts'
 import { paintMaouMagic } from '../../effects/maouMagic.ts'
+import { memberAnchor } from '../../effects/memberAnchor.ts'
 import { CUE_MS } from '../../effects/playback.ts'
 
 // 初期画面のコードから専用技を分離。戦闘に入った時点で読み、描画時計は取得完了を待たない。
@@ -91,7 +93,7 @@ export function EnemyAttack({ baseId, target, strong, timeScale, sweepTargets, w
                 y: pic.top + pic.height * 0.405 - room.top,
               }
         const targets = cards.map((el) => {
-          const rect = el.getBoundingClientRect()
+          const rect = memberAnchor(el).getBoundingClientRect()
           return { x: rect.left + rect.width / 2 - room.left, y: height - 2 }
         })
         return (time: number) => {
@@ -126,7 +128,8 @@ export function EnemyAttack({ baseId, target, strong, timeScale, sweepTargets, w
           c.restore()
         }
       }
-      const x = card.left + card.width / 2 - room.left
+      const aim = memberAnchor(face).getBoundingClientRect()
+      const x = aim.left + aim.width / 2 - room.left
       const scale =
         Math.max(0.45, Math.min(1.18, width / 360, (height - 60) / 175)) * (strong ? 1.12 : 1)
       c.setTransform(pixel * scale, 0, 0, pixel * scale, x * pixel, height * pixel)
@@ -137,7 +140,7 @@ export function EnemyAttack({ baseId, target, strong, timeScale, sweepTargets, w
       if (baseId === 'gouen' && strong) {
         const tails = FOX_TAILS.map(point)
         const targets = cards.map((el) => {
-          const rect = el.getBoundingClientRect()
+          const rect = memberAnchor(el).getBoundingClientRect()
           return (rect.left + rect.width / 2 - room.left - x) / scale
         })
         return (time: number) => paintFoxFire(c, tails, targets, time)

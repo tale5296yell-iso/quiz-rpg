@@ -215,6 +215,9 @@ export function PartyRow({
                   <GenreIcon genre={m.favorite} />
                 </span>
               </span>
+              <span className="face-name" aria-hidden="true">
+                <Ruby text={m.monster.name} mode={mode} />
+              </span>
               {showMark ? (
                 <span className={`face-chip face-skill ${m.usable ? 'skill-lit' : 'skill-sealed'}`}>
                   <SkillMark active={m.usable} />

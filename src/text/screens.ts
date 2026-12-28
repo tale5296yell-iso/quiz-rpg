@@ -605,6 +605,8 @@ export const WHISTLE = {
 export const COMPANIONS = {
   faces: t('label', '{顔|かお}で {探|さが}す'),
   compare: t('label', 'スキルを {比|くら}べる'),
+  allAreas: t('label', 'すべてのエリア'),
+  allLevels: t('label', 'すべてのレベル'),
   pickArea: t('label', 'エリアを {選|えら}ぶ'),
   pickLevel: t('label', 'レベルを {選|えら}ぶ'),
   reserve: t('label', '{控|ひか}えの {仲間|なかま}'),

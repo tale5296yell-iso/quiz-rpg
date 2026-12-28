@@ -224,13 +224,10 @@
   justify-content: space-between;
   gap: 5px;
 }
-.cp-pager h2,
 .cp-jump {
   font-size: clamp(14px, 4.3vw, 19px);
   font-weight: 700;
   gap: 6px;
-}
-.cp-jump {
   min-height: 56px;
 }
 .cp-jump span {
@@ -417,6 +414,9 @@
   background: #0b2234;
   border: 1px solid #688496;
   border-radius: 8px;
+}
+.cp-index > div button:first-child {
+  grid-column: 1 / -1;
 }
 .cp-index button[aria-pressed="true"] {
   background: linear-gradient(#ffeeb5, #ecc063);

@@ -536,6 +536,7 @@ export function Scene({
         aria-modal="true"
         aria-hidden={letter === null ? undefined : true}
         data-scene={scene.kind}
+        data-maou-talk={(over && scene.kind === 'boss' && scene.areaId === 'castle') || undefined}
         style={{ '--gone-at': `${goneAt}ms`, '--wait': `${lead}ms` } as CSSProperties}
       >
         {/* 前の1枚の上に、今の1枚。key は「いつから続いている1枚か」なので、下に回っても作り直されない */}

@@ -2007,3 +2007,14 @@ body:has(.ma) .map-tabs {
   src: url("@fontsource/zen-maru-gothic/files/zen-maru-gothic-108-500-normal.woff2") format("woff2");
   unicode-range: U+2605-2606;
 }
+
+/* 魔王との再戦中は、上の名札と弱点を隠さず、戦闘のコマンドの位置で会話を送る。 */
+@media (min-height: 540px) and (orientation: portrait) {
+  .st[data-maou-talk] :is(.st-log-button, .st-skip) {
+    top: auto;
+    bottom: max(10px, env(safe-area-inset-bottom));
+  }
+  .st[data-maou-talk] .st-say {
+    bottom: calc(max(10px, env(safe-area-inset-bottom)) + 74px);
+  }
+}

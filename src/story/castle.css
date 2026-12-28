@@ -864,7 +864,7 @@
   .cq[data-intro="true"] .cq-frame,
   .cq[data-line="146"] .cq-frame[data-art="garden"],
   .cq[data-line="252"] .cq-frame[data-art="seal"],
-  .cq .cq-frame[data-art="reply"],
+  .cq:is([data-line="264"], [data-line="265"]) .cq-frame[data-art="reply"],
   .cq[data-line="319"] .cq-frame[data-art="home"] {
     animation: cq-enter 0.93s ease-in-out both;
   }

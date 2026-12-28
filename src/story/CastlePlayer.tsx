@@ -70,7 +70,6 @@ export function StoryPlayer(props: StorySceneProps) {
 const foleyLevels: Readonly<Record<string, number>> = {
   distant: 0.14,
   farewell: 0.15,
-  gardenLeaves: 0.055,
   songbirds: 0.09,
   cup: 0.23,
   steps: 0.2,
@@ -191,11 +190,7 @@ function CastlePlayer({
     clip,
     sfx,
     id === 276 && !reduced ? 830 : 0,
-    clip === 'gardenLeaves'
-      ? 3000
-      : clip === 'steps' || clip === 'climb' || clip === 'horn'
-        ? (duration ?? undefined)
-        : undefined,
+    clip === 'steps' || clip === 'climb' || clip === 'horn' ? (duration ?? undefined) : undefined,
   )
   useEffect(() => {
     if (!isEnding || !page || checkpoint.current === id || !onArt) return

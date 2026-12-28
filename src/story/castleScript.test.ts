@@ -396,6 +396,10 @@ it('魔王初勝利は広間と手元の重なる間に送れず、無言の絵�
 
 it('小箱は最後の一枚をはめてから光る。ふたが開く間は自動で待ち、宛名と手紙は自分で送る', () => {
   const cuts = finale.filter((p) => p.id >= 245 && p.id <= 252)
+  expect(cuts.filter((p) => p.sound).map((p) => [p.id, p.sound])).toEqual([
+    [247, 'click'],
+    [248, 'click'],
+  ])
   expect(cuts.map((p) => [p.id, p.kind, p.art])).toEqual([
     [245, 'line', 'map'],
     [246, 'line', 'map'],

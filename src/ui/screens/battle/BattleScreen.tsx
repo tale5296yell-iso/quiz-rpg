@@ -282,6 +282,7 @@ export function BattleScreen(props: PlayProps) {
     // 答え合わせ・とどめの間は、画面のどこを押しても［次へ］（ボタン・窓の中は除く。tapAnywhere.ts。いその要望）
     // biome-ignore lint/a11y/useKeyWithClickEvents: キーボードでは［次へ］のボタン（メッセージの窓・下の札）を使う
     <main
+      data-castle-talk={isBoss && view.run.areaId === 'castle' && props.storyOpen}
       className={`q-screen q-root battle ${isBoss ? 'q-boss' : ''} ${shake}`}
       style={
         cue?.enemyScale === undefined

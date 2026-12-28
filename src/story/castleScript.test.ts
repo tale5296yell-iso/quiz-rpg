@@ -40,7 +40,7 @@ import {
   interludeMs,
   questions,
 } from './castleScript.ts'
-import { sceneBgm } from './sceneSteps.ts'
+import { canSkip, sceneBgm, sceneSteps } from './sceneSteps.ts'
 
 const areaId = 'castle'
 const finale = castlePages({ kind: 'won', areaId })
@@ -323,7 +323,9 @@ it('魔王の視線、いそのつぶやき、手のひらの順で見せ、再�
   // 仲間を見渡して手を握る間は、鎧の音を鳴らさない。
   const fist = duel.filter((p) => p.id === 103)
   expect(fist.map((p) => [p.art, p.delay, p.sound])).toEqual([['k2', 1050, undefined]])
-  expect(castlePages({ kind: 'boss', areaId, first: false }).map((p) => p.id)).toEqual([105])
+  const retry = { kind: 'boss', areaId, first: false } as const
+  expect(castlePages(retry)).toEqual([])
+  expect(sceneSteps(retry)).toHaveLength(2)
   expect(finale.filter((p) => p.question !== undefined).every((p) => !p.delay)).toBe(true)
 })
 it('旅の仲間の一枚絵は開戦前の一度だけ。階段での再会は文章で見せる', () => {
@@ -539,15 +541,28 @@ it('帰宅後は魔王から再戦を申し込む。再勝利でも三問・手�
   if (scene?.kind !== 'boss' || !scene.cleared || scene.first)
     throw Error('魔王との再戦になっていません')
   expect(battleScene(start, 'again', 'again', has)).toBeNull()
-  const talk = castlePages(scene)
-  expect(talk.map((p) => toPlainText(p.who))).toEqual(['魔王', 'いそ', '魔王', 'いそ', '魔王'])
-  expect(
-    talk.every(
-      (p) =>
-        p.kind === 'line' && images[p.art] && parseFurigana(p.text).ok && p.scene === 'rematch',
-    ),
-  ).toBe(true)
-  expect(toPlainText(talk[2]?.text ?? '')).toBe('もう一回！')
+  expect(scene.clears).toBe(1)
+  const script = (clears: number) => {
+    const replay = { ...scene, clears }
+    expect(castlePages(replay)).toEqual([])
+    expect(canSkip(replay)).toBe(true)
+    return sceneSteps(replay)
+      .map((p) => {
+        if (p.kind !== 'talk') throw Error('再戦は会話のみ')
+        expect(p.art).toBeNull()
+        expect(p.noFace).toBe(true)
+        expect(parseFurigana(p.line.text).ok).toBe(true)
+        expect(['maou', 'iso']).toContain(p.line.who)
+        return toPlainText(p.line.text)
+      })
+      .join('')
+  }
+  const rounds = [1, 2, 3].map(script)
+  expect(new Set(rounds).size).toBe(3)
+  expect(rounds[0]).toContain('もう一回！')
+  expect(rounds.join('')).not.toMatch(/お母さん|お父さん|お墓/)
+  expect(script(4)).toEqual(rounds[0])
+  expect(script(0)).toEqual(rounds[0])
   const won = fightUntilEnd(start, game, true)
   expect(won.events).toContainEqual(
     expect.objectContaining({ type: 'areaCleared', firstClear: false }),
@@ -557,4 +572,11 @@ it('帰宅後は魔王から再戦を申し込む。再勝利でも三問・手�
   if (!loaded.ok) throw Error(loaded.reason)
   expect(endingScene(loaded.save, has)).toBeNull()
   expect(loaded.save.tutorial.seenTips).toContain('story:castle:letter')
+  const third = act(toBossGate(loaded.save, game, 47, areaId), { type: 'advance' }, game)
+  expect(battleScene(third, 'third', null, has)).toMatchObject({
+    kind: 'boss',
+    first: false,
+    cleared: true,
+    clears: 2,
+  })
 })

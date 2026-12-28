@@ -463,7 +463,9 @@ it('父の願いを魔王が伝え、黙って見送る約束と迷いは帰宅�
   expect(finale.filter((p) => p.id < 334).some((p) => line(p.id).includes('黙っていてくれ'))).toBe(
     false,
   )
-  expect(line(330)).toContain('お父さんのお墓に、うちの木の実があったよ。')
+  expect(line(329)).toContain('僕、てっぺんまで行けたよ。ちゃんと、自分の足で。')
+  expect(line(330)).toMatch(/よく歩いたね、いそ。.*お父さんのお墓に、うちの木の実があったよ。/)
+  expect(line(331)).toMatch(/亡くなったこと。……ええ。$/)
   expect(line(331)).toContain('僕が旅に出た朝も、もう知ってたんだね。お父さんが亡くなったこと。')
   expect(line(334)).toContain(
     'もし、おれが死んでも、いそが十三歳になって旅に出るまでは、黙っていてくれ',

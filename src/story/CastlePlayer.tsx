@@ -202,29 +202,28 @@ function CastlePlayer({
   useEffect(() => {
     if (duel && !challenged) return afterVisible(duel.cue, () => setChallenged(true))
   }, [duel, challenged])
-  const bgm = quiet
-    ? null
-    : duel && scene.kind === 'boss' && scene.first
-      ? challenged
-        ? 'boss'
-        : null
-      : isEnding
-        ? rolling
-          ? 'reel'
-          : id === 342 && !page?.text.startsWith('……')
+  // おやすみからスタッフロールまで家の曲を続け、「おしまい」で静かに止める。
+  const bgm =
+    quiet || (last && rolled)
+      ? null
+      : duel && scene.kind === 'boss' && scene.first
+        ? challenged
+          ? 'boss'
+          : null
+        : isEnding
+          ? id === 342 && !page?.text.startsWith('……')
             ? null
             : finaleMusic(id)
-        : sceneBgm(scene, undefined)
+          : sceneBgm(scene, undefined)
   useEffect(() => {
     if (id === 106 || id === 183 || id === 307) prepareBgm('bond')
     if (id === 254) prepareBgm('observatory')
     if (id === 263) prepareBgm('snow')
-    if (id === 340 || id === 372) prepareBgm('home')
+    if (id === 340) prepareBgm('home')
   }, [id])
   useEffect(() => {
     if (bgm === undefined) return
-    if (bgm === 'reel') setSceneBgm('home', 'soft')
-    else if (bgm === 'garden') setSceneBgm('bond', 'garden')
+    if (bgm === 'garden') setSceneBgm('bond', 'garden')
     else if (bgm === 'starlight') setSceneBgm('observatory', 'soft')
     else if (bgm === 'journey') setSceneBgm('snow', 'soft')
     else setSceneBgm(bgm)

@@ -320,6 +320,6 @@ export function finaleMusic(id: number) {
   // 魔王が握り返すところから、森を通って帰る道に曲をつなぐ。
   if (id >= 278 && id <= 306) return 'journey'
   if (id >= 311 && id <= 324) return 'garden'
-  if (id >= 342 && id <= 366) return 'home'
+  if (id >= 342 && id <= 372) return 'home'
   return null
 }

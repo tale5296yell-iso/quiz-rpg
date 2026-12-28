@@ -55,6 +55,18 @@ describe('仲間の新しい技と画面表示', () => {
     expect([...new Set(errors)]).toEqual([])
   })
   it.each([
+    ['yamaneru-snow', 0, '1匹で＋1、2匹で＋2、3匹で＋3'],
+    ['yamaneru-snow', evolved, '1匹で＋2、2匹で＋3、3匹で＋4'],
+    ['eimon-seatemple', evolved, '1匹で＋1、2匹で＋2、3匹で＋3'],
+    ['haneuma-skytemple', evolved, '1匹で＋3、2匹で＋4、3匹で＋5'],
+  ] as const)('連携は得意な仲間の数ごとに合計を示す（%s、経験値%s）', (id, exp, totals) => {
+    const info = companionInfo(veteran(exp, [id]), id, ctx)
+    if (!info) throw new Error(id)
+    expect(toPlainText(skillNoteOf(info, BALANCE))).toContain(totals)
+    expect(toPlainText(skillRuleOf(info, BALANCE) ?? '')).toContain('気絶した 仲間は 数えない')
+  })
+
+  it.each([
     [0, '2倍'],
     [1, '星上げ'],
   ] as const)(

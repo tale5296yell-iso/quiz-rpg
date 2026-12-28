@@ -239,7 +239,7 @@ function CastlePlayer({
   }, [bgm])
   useEffect(() => {
     const next = pages[index + 1]
-    if (page?.id === 105) prepareChallenge(picture('b9'))
+    if (page?.id === 105 && !next) prepareChallenge(picture('b9'))
     if (next && next.art !== page?.art) {
       const url = picture(next.art)
       if (url) new Image().src = url

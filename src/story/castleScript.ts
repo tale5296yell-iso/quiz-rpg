@@ -1,4 +1,4 @@
-import data from '../text/castleStory.ts'
+import data, { rematch } from '../text/castleStory.ts'
 import type { StoryLetter } from '../text/story.ts'
 import type { StoryScene } from '../ui/view/storyView.ts'
 
@@ -106,6 +106,7 @@ const splits: Record<number, string> = {
   69: 'それから、',
   149: '{空|そら}の{神殿',
   219: '{二人|ふたり}で{話',
+  330: '……お{母',
   337: 'ずっと',
   340: 'お{父',
   342: '……',
@@ -309,6 +310,15 @@ export function castlePages(scene: StoryScene): Page[] {
         ? []
         : pages.filter((p) => p.scene === `s16-${scene.stageIndex + 1}`)
     case 'boss':
+      // 初勝利前の再挑戦は従来の一言。クリア後は開戦直前の絵と位置だけを共有する。
+      if (scene.cleared)
+        return rematch.map((line) => ({
+          id: 105,
+          scene: 'rematch',
+          art: 'k2',
+          kind: 'line',
+          ...line,
+        }))
       return pages.filter((p) => (scene.first ? p.scene === 'duel' : p.id === 105))
     case 'won':
     case 'ending':

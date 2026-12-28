@@ -19,7 +19,13 @@ import data from '../text/castleStory.ts'
 import { appReducer } from '../ui/state/appReducer.ts'
 import { currentSave } from '../ui/state/appState.ts'
 import { mapSpots } from '../ui/view/mapView.ts'
-import { battleScene, endingScene, receivedLetters } from '../ui/view/storyView.ts'
+import {
+  battleScene,
+  endingScene,
+  entryScene,
+  receivedLetters,
+  roadAfter,
+} from '../ui/view/storyView.ts'
 import { images, sounds } from './castleImages.ts'
 import {
   castleActor,
@@ -464,7 +470,16 @@ it('父の願いを魔王が伝え、黙って見送る約束と迷いは帰宅�
     false,
   )
   expect(line(329)).toContain('僕、てっぺんまで行けたよ。ちゃんと、自分の足で。')
-  expect(line(330)).toMatch(/よく歩いたね、いそ。.*お父さんのお墓に、うちの木の実があったよ。/)
+  expect(
+    finale
+      .filter((p) => p.id === 330)
+      .slice(0, 3)
+      .map((p) => toPlainText(p.text).replace(/\s/g, '')),
+  ).toEqual([
+    '……うん。よく歩いたね、いそ。',
+    'てっぺんには、お父さんの……お墓があったよ。',
+    '……お母さん。お父さんのお墓に、うちの木の実があったよ。',
+  ])
   expect(line(331)).toMatch(/亡くなったこと。……ええ。$/)
   expect(line(331)).toContain('僕が旅に出た朝も、もう知ってたんだね。お父さんが亡くなったこと。')
   expect(line(334)).toContain(
@@ -500,4 +515,46 @@ it('おやすみのあとと手紙の宛名は待ち、母の出題と結果の�
     ['address', null],
     ['line', null],
   ])
+})
+
+it('帰宅後は魔王から再戦を申し込む。再勝利でも三問・手紙・エピローグは繰り返さない', () => {
+  const home = currentSave(
+    appReducer(stateFor(firstVictory(), 'play'), { type: 'castleHome', now: 100 }),
+  )
+  if (!home) throw Error('帰宅できません')
+  const has = () => true
+  const old = { ...home, records: {} }
+  expect(entryScene(old, areaId, has)).toBeNull()
+  expect(
+    roadAfter(
+      old,
+      [{ type: 'startStage', areaId, stageIndex: 7, seed: 1, party: old.progress.party }],
+      game,
+      has,
+      (_, index) => castleTalker(index),
+    ),
+  ).toBeNull()
+  const start = act(toBossGate(home, game, 42, areaId), { type: 'advance' }, game)
+  const scene = battleScene(start, 'again', null, has)
+  if (scene?.kind !== 'boss' || !scene.cleared || scene.first)
+    throw Error('魔王との再戦になっていません')
+  expect(battleScene(start, 'again', 'again', has)).toBeNull()
+  const talk = castlePages(scene)
+  expect(talk.map((p) => toPlainText(p.who))).toEqual(['魔王', 'いそ', '魔王', 'いそ', '魔王'])
+  expect(
+    talk.every(
+      (p) =>
+        p.kind === 'line' && images[p.art] && parseFurigana(p.text).ok && p.scene === 'rematch',
+    ),
+  ).toBe(true)
+  expect(toPlainText(talk[2]?.text ?? '')).toBe('もう一回！')
+  const won = fightUntilEnd(start, game, true)
+  expect(won.events).toContainEqual(
+    expect.objectContaining({ type: 'areaCleared', firstClear: false }),
+  )
+  expect(battleScene(won, 'won', null, has)).toBeNull()
+  const loaded = decodeSave(act(won, { type: 'next' }, game), game)
+  if (!loaded.ok) throw Error(loaded.reason)
+  expect(endingScene(loaded.save, has)).toBeNull()
+  expect(loaded.save.tutorial.seenTips).toContain('story:castle:letter')
 })

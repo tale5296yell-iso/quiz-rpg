@@ -99,6 +99,10 @@ it('城の入口から星空までの全368行を順に一度ずつ読み、手�
     expect(parseFurigana(text).ok, text).toBe(true)
   }
   expect(finale.at(-1)?.kind).toBe('end')
+  expect(finale.at(-3)?.who).toBe('-')
+  expect(toPlainText(finale.at(-3)?.text ?? '')).toBe(
+    '夜空に、星がふたつ。\n寄り添うように、\nやさしくまたたいていた。',
+  )
   expect(toPlainText(finale.at(-2)?.text ?? '')).toBe('おやすみ、お父さん。')
 })
 it('森の出口から城の灯りを見る場面は、同じ景色のまま父に返事をする', () => {
@@ -143,8 +147,7 @@ it('墓の前と帰宅は無言の間を置き、小箱は最後の板をはめ�
   expect(finale.find((p) => p.id === 158)?.art).toBe('garden')
   expect(finale.find((p) => p.id === 159)?.art).toBe('k8')
   expect(finale.filter((p) => p.id === 338).map((p) => toPlainText(p.text))).toEqual([
-    'うん。母さんが、先に\n話さなきゃいけなかった。',
-    '行くかどうかは、\nいそが 決めることだったのに。……ごめんね、いそ。',
+    '……話してあげられなくて、\nごめんね、いそ。',
   ])
   expect(finale.filter((p) => p.id >= 328 && p.id <= 343).every((p) => p.art === 'homeHug')).toBe(
     true,
@@ -361,7 +364,12 @@ it('勝利と帰宅の曲を場面ごとに戻し、庭の入り口・手紙・�
       [367, null],
     ])
     expect(pages.filter((p) => p.id >= 217 && p.id <= 220).every((p) => p.art === 'k11')).toBe(true)
-    expect(pages.filter((p) => p.id === 372).map((p) => p.art)).toEqual(['stars', 'stars', 'stars'])
+    expect(pages.filter((p) => p.id === 372).map((p) => p.art)).toEqual([
+      'stars',
+      'stars',
+      'stars',
+      'stars',
+    ])
     expect(pages.filter((p) => p.id === 263).map((p) => p.who)).toEqual(['-', '-'])
     expect(pages.find((p) => p.id === 263)?.delay).toBeGreaterThan(1000)
   }
@@ -455,13 +463,22 @@ it('父の願いを魔王が伝え、黙って見送る約束と迷いは帰宅�
   expect(finale.filter((p) => p.id < 334).some((p) => line(p.id).includes('黙っていてくれ'))).toBe(
     false,
   )
+  expect(line(329)).toContain('僕、てっぺんまで行けたよ。ちゃんと、自分の足で。')
+  expect(line(330)).toMatch(/よく歩いたね、いそ。.*お父さんのお墓に、うちの木の実があったよ。/)
+  expect(line(331)).toMatch(/亡くなったこと。……ええ。$/)
+  expect(line(331)).toContain('僕が旅に出た朝も、もう知ってたんだね。お父さんが亡くなったこと。')
   expect(line(334)).toContain(
     'もし、おれが死んでも、いそが十三歳になって旅に出るまでは、黙っていてくれ',
   )
   expect(line(335)).toContain('旅に出るのをやめるかもしれない')
   expect(line(336)).toMatch(/てっぺんまで.*広い世界.*靴ひも.*言いかけた/)
   expect(line(337)).toContain('知らないで、ずっと待ってたよ')
-  expect(line(338)).toContain('いそが決めることだった')
+  expect(
+    finale.filter((p) => p.id === 343).map((p) => [toPlainText(p.who), toPlainText(p.text)]),
+  ).toEqual([
+    ['-', 'お母さんは、いそをもう一度、\nぎゅっと抱きしめた。'],
+    ['お母さん', '……うん。\n会えたんだね、いそ。'],
+  ])
 })
 
 it('おやすみのあとと手紙の宛名は待ち、母の出題と結果の間だけに間を置く', () => {
@@ -475,6 +492,7 @@ it('おやすみのあとと手紙の宛名は待ち、母の出題と結果の�
   expect(timing(359)).toEqual([['line', null]])
   expect(timing(372)).toEqual([
     ['pause', 1920],
+    ['line', null],
     ['line', null],
     ['end', null],
   ])

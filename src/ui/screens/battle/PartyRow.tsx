@@ -89,7 +89,7 @@ export function PartyRow({
   const playing = cue !== null
   return (
     <div className={`party party-${members.length}`}>
-      {members.map((m) => {
+      {members.map((m, index) => {
         // 再生中は cue の HP と貯まり（攻撃の cue の後に輪が満ちる）。
         // 顔のまわりの粒は外した（光の輪と、顔を押したときの「あと ○回」で足りる。いその指摘 2026-12-11）
         const live = displayed?.find((x) => x.id === m.id)
@@ -122,6 +122,7 @@ export function PartyRow({
             <button
               type="button"
               className={`face ${ready ? 'face-ready' : ''}`}
+              data-ally-received={cue?.ally?.recipientIndices.includes(index) || undefined}
               disabled={playing || fainted}
               onClick={onFace(m.id)}
               aria-label={`${toPlainText(m.monster.name)} ${showMark ? toPlainText(skillName) : ''} ${toPlainText(status)} HP ${hp}/${m.maxHp}`}
@@ -130,6 +131,7 @@ export function PartyRow({
                 className={`face-bust ${hit ? 'face-hit' : ''} ${jump}`}
                 // 演出の key を変えて、跳ね・揺れを cue ごとに始めから
                 key={`${m.id}-${hit || jump !== '' ? cueIndex : 'idle'}`}
+                data-ally-caster={cue?.ally?.caster === m.id || undefined}
                 data-attack={strike ? attackVisual(strike) : undefined}
                 style={
                   strike && cue?.attack

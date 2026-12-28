@@ -1,11 +1,28 @@
 // 敵の通常攻撃、ためた一撃、ぬしの全体技、魔王の三つの技。表示だけを担当し、当たり判定や進行には関与しない。
 
 import { type CSSProperties, useLayoutEffect, useRef } from 'react'
-import { ENEMY_FX_MS, paintEnemyAttack, paintFoxFire } from '../../effects/enemyPaint.ts'
-import { enemyVisual, FOX_TAILS, hasSweep, specialHitMs } from '../../effects/enemyVisual.ts'
+import {
+  ENEMY_FX_MS,
+  enemyVisual,
+  FOX_TAILS,
+  hasSweep,
+  specialHitMs,
+} from '../../effects/enemyVisual.ts'
 import { paintMaouMagic } from '../../effects/maouMagic.ts'
 import { memberAnchor } from '../../effects/memberAnchor.ts'
 import { CUE_MS } from '../../effects/playback.ts'
+
+// 敵と仲間の絵は入場時に先読み。取得中にも進行や数値の表示は止めない。
+let enemy: typeof import('../../effects/enemyPaint.ts') | undefined
+export function prepareBattlePaint() {
+  void import('../../effects/enemyPaint.ts').then(
+    (module) => {
+      enemy = module
+    },
+    () => undefined,
+  )
+  void import('../../effects/ally/paint.ts').catch(() => undefined)
+}
 
 // 初期画面のコードから専用技を分離。戦闘に入った時点で読み、描画時計は取得完了を待たない。
 let sweeps: typeof import('../../effects/bossSweeps.ts') | undefined
@@ -61,6 +78,7 @@ export function EnemyAttack({ baseId, target, strong, timeScale, sweepTargets, w
     if (!c) return
     const visual = enemyVisual(baseId)
     const move = sweepTargets ? 'sweep' : strong ? 'enemyStrong' : 'enemyAttack'
+    if (!enemy && !warning && !sweepTargets) prepareBattlePaint()
     const pending = sweepTargets || warning ? prepareSweeps() : undefined
     const hit = specialHitMs(baseId, move)
     const duration = warning ? CUE_MS[warning] : hit ? hit * 2 : ENEMY_FX_MS
@@ -143,10 +161,10 @@ export function EnemyAttack({ baseId, target, strong, timeScale, sweepTargets, w
           const rect = memberAnchor(el).getBoundingClientRect()
           return (rect.left + rect.width / 2 - room.left - x) / scale
         })
-        return (time: number) => paintFoxFire(c, tails, targets, time)
+        return (time: number) => enemy?.paintFoxFire(c, tails, targets, time)
       }
       const origin = point(visual)
-      return (time: number) => paintEnemyAttack(c, visual.style, origin, time)
+      return (time: number) => enemy?.paintEnemyAttack(c, visual.style, origin, time)
     }
     let paint = measure()
     let active = true

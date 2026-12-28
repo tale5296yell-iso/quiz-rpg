@@ -51,6 +51,7 @@ export function StatusWindow({
         <button
           type="button"
           className={`abtn pband-skill ${spellsGlow ? 'q-glow q-glow-green' : ''}`}
+          data-ally-received={cue?.ally?.spellBoost || undefined}
           disabled={playing || view.spells.length === 0}
           onClick={onSpells}
           aria-label={`${toPlainText(say(BATTLE.spells))} ${toPlainText(say(BATTLE.skillCount, { n: ready }))}`}

@@ -51,6 +51,24 @@ describe('仲間の攻撃の演出', () => {
   })
 })
 
+it('仲間の個別技の絵には全画面の金色の光を重ねない', () => {
+  const skill: Cue = { ...attack, kind: 'skill', effect: 'flash' }
+  const ally = {
+    name: '2倍',
+    caster: 'kinokon-forest',
+    recipientIndices: [],
+    genres: [],
+    durationMs: 1920,
+    spellBoost: false,
+  } as const
+  expect(
+    renderToStaticMarkup(<ScreenFx cue={{ ...skill, ally }} cueIndex={0} mode="kanji" />),
+  ).toBe('')
+  expect(renderToStaticMarkup(<ScreenFx cue={skill} cueIndex={0} mode="kanji" />)).toContain(
+    'bfx-flash-gold',
+  )
+})
+
 describe('敵の予告', () => {
   it.each(['enemyCharge', 'sweepWarning'] as const)(
     '%s は舞台の画布だけで描き、矢印や旧演出を重ねない',

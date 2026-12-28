@@ -3450,3 +3450,39 @@
   margin-left: auto;
   color: #99efcc;
 }
+
+/* 仲間の技は術者の顔から始め、実際に変わった札と回復した仲間へ光を渡す。 */
+.face-bust[data-ally-caster]::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: -3px;
+  border-radius: 50%;
+  border: 2px solid #fff6b4;
+  background: radial-gradient(closest-side, #ffeb88 50%, #ffac36aa 76%, transparent);
+  box-shadow: 0 0 10px #ffb239;
+}
+.battle [data-ally-received]:not(:focus-visible) {
+  outline: 2px solid #91ffdf;
+  outline-offset: -3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .face-bust[data-ally-caster]::before {
+    animation: face-cast calc(var(--ally-duration) * 0.38) ease-out both;
+  }
+  .battle [data-ally-received]:not(:focus-visible) {
+    animation: ally-arrival var(--ally-duration) ease-out both;
+  }
+}
+@keyframes ally-arrival {
+  0%,
+  58%,
+  100% {
+    outline-color: transparent;
+    filter: none;
+  }
+  74% {
+    outline-color: #e8fff4;
+    filter: brightness(1.4) drop-shadow(0 0 5px #64f4c3);
+  }
+}

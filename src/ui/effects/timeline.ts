@@ -21,6 +21,7 @@ import { SKILL_BATTLE } from '../../text/partySkills.ts'
 import { enduredIds } from '../view/battleView.ts'
 import { walkLineIndex } from '../view/fieldView.ts'
 import { mitooshiMessage } from '../view/mitooshiView.ts'
+import { type AllyCast, allyCast } from './allyCast.ts'
 import { type AttackSequence, attackSequence, attackTime } from './attackSequence.ts'
 import { specialHitMs } from './enemyVisual.ts'
 
@@ -97,6 +98,7 @@ export type IsoCast = {
 
 export type Cue = {
   readonly iso?: IsoCast
+  readonly ally?: AllyCast
   readonly kind: CueKind
   /** ふりがな記法つきのメッセージ */
   readonly text: string
@@ -252,6 +254,7 @@ export function buildTimeline(
     effect: CueEffect = 'none',
     amount: number | null = null,
     extra: {
+      readonly ally?: AllyCast
       readonly blockedSweep?: boolean
       readonly beforeImpact?: readonly CueMember[]
       readonly attack?: AttackSequence
@@ -274,6 +277,7 @@ export function buildTimeline(
       beforeImpact: extra.beforeImpact,
       targets: extra.targets ?? [],
       targetAmounts: extra.targetAmounts ?? [],
+      ally: extra.ally,
       blockedSweep: extra.blockedSweep,
       attack: extra.attack,
       enemyScale: effect === 'memberHit' ? attackTime(1000, fastBattle) / 1000 : undefined,
@@ -510,6 +514,8 @@ export function buildTimeline(
                 skill: skillOf(event.companionId, event.skill),
               }),
           'flash',
+          null,
+          { ally: allyCast(prevRun ?? null, next, event, ctx, fastBattle) },
         )
         // 早めた仲間や盾の追加回復を、短縮とは別に見せる。
         for (const member of values.members) {

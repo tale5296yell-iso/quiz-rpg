@@ -22,6 +22,7 @@ export const hasSweep = (id: string | undefined): id is SweepId =>
   id !== undefined && Object.hasOwn(sweepHits, id)
 
 /** 敵の技の描画時刻。再生時には絵と音の両方に enemyScale を掛ける。 */
+export const ENEMY_FX_MS = 560
 export const ENEMY_HIT_MS = 250
 export function specialHitMs(baseId: string | undefined, kind: Cue['kind']) {
   if (kind === 'sweep' && hasSweep(baseId)) return sweepHits[baseId]

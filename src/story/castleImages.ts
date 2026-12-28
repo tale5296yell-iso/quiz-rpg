@@ -47,7 +47,6 @@ import img_tea from './assets/castle/tea.webp'
 import img_top from './assets/castle/top.webp'
 import img_travelhat from './assets/castle/travelhat.webp'
 import img_two from './assets/castle/two.webp'
-import armor from './assets/foley/armor.mp3'
 import sfx_call from './assets/foley/call.mp3'
 import sfx_click from './assets/foley/click.mp3'
 import sfx_climb from './assets/foley/climb.mp3'
@@ -112,7 +111,6 @@ export const images: Readonly<Record<string, string>> = {
   b9,
 }
 export const sounds: Readonly<Record<string, string>> = {
-  armor,
   paper,
   step,
   distant: sfx_call,

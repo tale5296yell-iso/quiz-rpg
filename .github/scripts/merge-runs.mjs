@@ -18,21 +18,33 @@ const succeeded = (item) => item.status === 'completed' && item.conclusion === '
 const active = (run) => run.status !== 'completed'
 
 // pull_requests の先頭と基点は後で変わる。PR 番号だけを使い、版は実行とジョブで照合する。
-function runJob({ get, repo, head, number }, run, name) {
+function runJob({ get, repo, head, number }, run, name, attempt) {
   if (
     !run ||
     active(run) ||
     !Number.isSafeInteger(run.run_attempt) ||
     run.head_repository?.full_name !== repo ||
     !run.pull_requests?.some((pr) => pr.number === number)
-  )
+  ) {
+    if (attempt) throw Error('旧レビューの再実行履歴を照合できません')
     return null
-  const jobs = get(`repos/${repo}/actions/runs/${run.id}/jobs?per_page=100`)
+  }
+  const suffix = attempt ? `/attempts/${attempt}` : ''
+  const jobs = get(`repos/${repo}/actions/runs/${run.id}${suffix}/jobs?per_page=100`)
+  // 旧レビューを再実行したときだけ各回を参照する。取得漏れや別の版の混入は保留。
+  if (
+    attempt &&
+    (!jobs.length ||
+      jobs.some(
+        (job) => job.run_id !== run.id || job.run_attempt !== attempt || job.head_sha !== head,
+      ))
+  )
+    throw Error('旧レビューの再実行履歴を照合できません')
   return jobs.find(
     (job) =>
       job.name === name &&
       job.run_id === run.id &&
-      job.run_attempt === run.run_attempt &&
+      job.run_attempt === (attempt ?? run.run_attempt) &&
       job.head_sha === head,
   )
 }
@@ -81,15 +93,28 @@ export function claudeEvidence(options) {
   if (reviews.some(active)) return 'pending'
   let result = 'missing'
   for (const run of reviews) {
-    const job = runJob(options, run, 'Claude のレビュー')
-    if (job && active(job)) return 'pending'
-    if (job?.conclusion === 'skipped') continue
-    if (job && succeeded(job)) {
-      const steps = job.steps?.filter(succeeded).map((s) => s.name) ?? []
-      if (steps.includes('Claude の完了を確認（必須あり）')) return 'findings'
-      if (succeeded(run) && steps.includes('Claude の完了を確認（必須なし）')) return 'clean'
+    if (!Number.isSafeInteger(run.run_attempt) || run.run_attempt < 1) {
+      result = 'invalid'
+      continue
     }
-    result = 'invalid'
+    // 同一 ID で再実行すると通常の jobs 一覧から初回の必須指摘が消える。
+    // 各回を新しい順に確認し、最新の実行全体が成功したときだけ「必須なし」を使う。
+    for (let n = run.run_attempt; n > 0; n--) {
+      const job = runJob(options, run, 'Claude のレビュー', run.run_attempt > 1 ? n : undefined)
+      if (job && active(job)) return 'pending'
+      if (job?.conclusion === 'skipped') continue
+      if (job && succeeded(job)) {
+        const steps = job.steps?.filter(succeeded).map((s) => s.name) ?? []
+        if (steps.includes('Claude の完了を確認（必須あり）')) return 'findings'
+        if (
+          n === run.run_attempt &&
+          succeeded(run) &&
+          steps.includes('Claude の完了を確認（必須なし）')
+        )
+          return 'clean'
+      }
+      result = 'invalid'
+    }
   }
   return result
 }

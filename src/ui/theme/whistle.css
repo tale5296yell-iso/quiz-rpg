@@ -911,21 +911,6 @@
   color: #fff0ce;
   font-size: 18px;
 }
-.wh-odds-row[data-kind="boss"] {
-  border-radius: 10px;
-  border-color: transparent;
-  background: linear-gradient(
-    105deg,
-    rgb(246 185 66 / 22%),
-    rgb(238 173 51 / 10%) 65%,
-    rgb(251 202 91 / 18%)
-  );
-  box-shadow: inset 0 0 0 1px rgb(255 213 123 / 55%);
-}
-.wh-odds-row[data-kind="boss"] .wh-confirm-face {
-  border-color: #ffda79;
-  background: radial-gradient(#dac172, #533813);
-}
 .wh-odds-row[data-kind="boss"] small b {
   display: inline-flex;
   align-items: center;

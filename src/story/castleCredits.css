@@ -6,21 +6,11 @@
 }
 .cq-roll {
   background: radial-gradient(ellipse at 50% 35%, #1b2740, #080d19 73%);
-  animation: cq-enter 1.15s both;
-}
-.cq-roll[data-final="true"] {
-  animation: cq-roll-away 1.15s calc(var(--beat-time) - 1.15s) both;
-}
-@keyframes cq-roll-away {
-  to {
-    opacity: 0;
-  }
 }
 .cq-roll figure {
   margin: 0;
   position: absolute;
   inset: 0 0 42%;
-  animation: cq-recall var(--beat-time) ease-in-out both;
   mask-image: linear-gradient(transparent, #000 15% 75%, transparent);
 }
 .cq-roll img {
@@ -38,12 +28,11 @@
   text-align: center;
   text-shadow: 0 1px 9px #000;
 }
+.cq-roll[data-final="true"] .cq-staff-window {
+  mask-image: none;
+}
 .cq-staff-list {
   height: 100%;
-  animation: cq-roll-names var(--total-time) linear both;
-}
-.cq-staff-list[data-still="true"] {
-  animation: none;
 }
 .cq-staff-group:not([hidden]) {
   height: 100%;
@@ -103,27 +92,6 @@
   font-size: 14px;
   z-index: 4;
   opacity: 0.8;
-}
-@keyframes cq-recall {
-  0%,
-  100% {
-    opacity: 0;
-  }
-  18%,
-  82% {
-    opacity: 1;
-  }
-}
-@keyframes cq-roll-names {
-  from {
-    transform: translateY(50%);
-  }
-  to {
-    transform: translateY(var(--roll-end));
-  }
-}
-.cq:is([data-paused], [data-reading="true"]) .cq-reel * {
-  animation-play-state: paused;
 }
 @media (orientation: landscape) {
   .cq-roll figure {

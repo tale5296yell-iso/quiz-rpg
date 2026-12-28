@@ -15,3 +15,16 @@ test('全ジャンルで配布用に短縮しても、ID・選択肢・解説・
     expect(unpackQuestions(rows, genre)).toStrictEqual(raw)
   }
 })
+
+test('本文が短縮記号を含む場合も、辞書と混同しない', () => {
+  const source = readFileSync(new URL('eigo.json', directory), 'utf8')
+  const raw = JSON.parse(source).slice(0, 10)
+  raw[0].text = '~00'
+  const packed = packQuestions(JSON.stringify(raw), 'eigo')
+  expect(packed[0]?.length).toBeGreaterThan(0)
+  expect(unpackQuestions(packed, 'eigo')).toStrictEqual(raw)
+  raw[2].correct = '~0a'
+  const plain = packQuestions(JSON.stringify(raw), 'eigo')
+  expect(plain[0]).toEqual([])
+  expect(unpackQuestions(plain, 'eigo')).toStrictEqual(raw)
+})

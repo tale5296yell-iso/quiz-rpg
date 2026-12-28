@@ -1,3 +1,6 @@
+import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
@@ -87,6 +90,25 @@ export default defineConfig(({ mode }) => ({
           { src: PWA_ICONS.icon512, sizes: '512x512', type: 'image/png' },
           { src: PWA_ICONS.maskable512, sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
+      },
+      integration: {
+        beforeBuildServiceWorker({ workbox }) {
+          // 配信切り替え中に旧 HTML が返っても、新版の入口として保存しない。
+          // 旧形式のキーに残った不一致の HTML も再利用しないよう、キーにも同じ値を使う。
+          if (!workbox.globDirectory) throw new Error('ビルドの出力先がありません')
+          const html = readFileSync(join(workbox.globDirectory, 'index.html'))
+          const integrity = `sha256-${createHash('sha256').update(html).digest('base64')}`
+          workbox.manifestTransforms = [
+            ...(workbox.manifestTransforms ?? []),
+            (manifest) => {
+              const entry = manifest.find((file) => file.url === 'index.html')
+              if (!entry) throw new Error('初回保存の一覧に起動ページがありません')
+              entry.integrity = integrity
+              entry.revision = integrity
+              return { manifest, warnings: [] }
+            },
+          ]
+        },
       },
       workbox: {
         // 初回も登録直後から絵の先読みをキャッシュする。更新時は今までどおり、切り替えの操作を待つ。

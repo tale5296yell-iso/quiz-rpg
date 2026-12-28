@@ -1,6 +1,7 @@
 // pnpm check の最後に、ビルド結果（dist）を検査する（M3 の 2.10）。判定は scripts/lib/check-dist.ts。
 // エラーがあれば終了コード1。
 
+import { createHash } from 'node:crypto'
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative, resolve } from 'node:path'
 import {
@@ -106,6 +107,13 @@ function main(): number {
     pwa,
   })
   for (const note of report.notes) console.log(`check-dist: ${note}`)
+  // 起動ページの保存キーと取得時の検証値は、どちらも今回配る HTML に一致させる。
+  const integrity = `sha256-${createHash('sha256').update(readFileSync(indexPath)).digest('base64')}`
+  const entry = pwa.swContent?.match(/\{[^{}]*\burl:\s*"index\.html"[^{}]*\}/)?.[0]
+  if (!entry?.includes(`integrity:"${integrity}"`) || !entry.includes(`revision:"${integrity}"`)) {
+    console.error('check-dist: ✗ 起動ページの保存キーか検証値がビルド結果と一致しません')
+    return 1
+  }
   for (const error of report.errors) console.error(`check-dist: ✗ ${error}`)
   if (report.errors.length === 0) console.log('check-dist: 〇 ビルド結果に問題はありません')
   return report.errors.length === 0 ? 0 : 1

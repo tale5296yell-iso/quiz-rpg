@@ -17,6 +17,7 @@ export default function SearchControls({
   level,
   onLevel,
   onChange,
+  scope,
   party = false,
   count,
 }: {
@@ -25,7 +26,8 @@ export default function SearchControls({
   mode: DisplayMode
   level: boolean
   onLevel: (level: boolean) => void
-  onChange: (ids: ReadonlySet<string> | null) => void
+  onChange: (ids: ReadonlySet<string> | null, clearAll: boolean) => void
+  scope?: ReadonlySet<string>
   party?: boolean
   count: number
 }) {
@@ -62,8 +64,9 @@ export default function SearchControls({
         mode={mode}
         ctx={ctx}
         items={items}
-        onChange={(ids) => {
-          onChange(ids)
+        scope={scope}
+        onChange={(ids, clearAll) => {
+          onChange(ids, clearAll)
           resetScroll()
         }}
       />

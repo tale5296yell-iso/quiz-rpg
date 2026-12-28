@@ -34,8 +34,13 @@ export function CompanionsScreen({ save, ctx, dispatch, guard }: PlayProps) {
   const all = view.groups.flatMap((g) => g.cards)
   const grid = useRef<HTMLDivElement>(null)
   const track = useRef<HTMLDivElement>(null)
-  const { team, groups } = companionRoster(view, save.progress.party, ids, level)
-  const group = groups.find((g) => g.label === positions[order]) ?? groups[0]
+  const { team, groups, range, cards, scope, count } = companionRoster(
+    view,
+    save.progress.party,
+    ids,
+    level,
+    positions[order],
+  )
   const title = say(level ? C.pickLevel : C.pickArea)
   const canJump = groups.length > 1
   const back = guard(() => dispatch({ type: 'navigate', route: 'map', now: Date.now() }))
@@ -151,13 +156,14 @@ export function CompanionsScreen({ save, ctx, dispatch, guard }: PlayProps) {
               items={all}
               ctx={ctx}
               mode={mode}
-              count={ids?.size ?? all.length}
+              count={ids ? count : all.length}
+              scope={scope}
               level={level}
               onLevel={setLevel}
-              onChange={(next) => {
+              onChange={(next, clearAll) => {
                 if (grid.current) grid.current.scrollTop = 0
                 setIds(next)
-                setPositions({})
+                if (clearAll) setPositions({})
               }}
             />
           </Suspense>
@@ -184,45 +190,40 @@ export function CompanionsScreen({ save, ctx, dispatch, guard }: PlayProps) {
           </div>
         </div>
       )}
-      {group ? (
-        <>
-          <div className="cp-pager">
-            {canJump ? (
-              <button
-                className="cp-jump"
-                type="button"
-                aria-haspopup="dialog"
-                onClick={guard(() => setPicking(true))}
-              >
-                <Ruby mode={mode} text={group.label} />
-                <span aria-hidden="true">⌄</span>
-              </button>
-            ) : (
-              <h2>
-                <Ruby mode={mode} text={ids ? say(C.reserve) : group.label} />
-              </h2>
-            )}
-            <span aria-live="polite">
-              <Ruby text={say(C.count, { n: group.cards.length })} mode={mode} />
-            </span>
+      {canJump && (
+        <div className="cp-pager">
+          <button
+            className="cp-jump"
+            type="button"
+            aria-haspopup="dialog"
+            onClick={guard(() => setPicking(true))}
+          >
+            <Ruby mode={mode} text={range.label} />
+            <span aria-hidden="true">⌄</span>
+          </button>
+
+          <span aria-live="polite">
+            <Ruby text={say(C.count, { n: cards.length })} mode={mode} />
+          </span>
+        </div>
+      )}
+      {cards.length ? (
+        <div className="cp-window">
+          <div
+            className="cp-grid"
+            key={order + range.label + skills}
+            ref={grid}
+            data-skills={skills}
+          >
+            {cards.map(card)}
           </div>
-          <div className="cp-window">
-            <div
-              className="cp-grid"
-              key={order + group.label + skills}
-              ref={grid}
-              data-skills={skills}
-            >
-              {group.cards.map(card)}
-            </div>
-            <div className="cp-track" ref={track} aria-hidden="true" hidden />
-          </div>
-        </>
+          <div className="cp-track" ref={track} aria-hidden="true" hidden />
+        </div>
       ) : (
         <p className="cp-empty ruby-lines">
           <Ruby
             text={say(
-              !all.length ? C.empty : !ids ? C.noReserve : ids.size ? C.onlyTeam : SEARCH.none,
+              !all.length ? C.empty : !ids ? C.noReserve : count ? C.onlyTeam : SEARCH.none,
             )}
             mode={mode}
           />
@@ -233,7 +234,7 @@ export function CompanionsScreen({ save, ctx, dispatch, guard }: PlayProps) {
           title={title}
           mode={mode}
           jumps={groups}
-          label={group?.label}
+          label={range.label}
           onPick={go}
           onClose={() => setPicking(false)}
         />

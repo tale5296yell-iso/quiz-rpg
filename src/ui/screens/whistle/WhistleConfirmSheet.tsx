@@ -86,7 +86,7 @@ export function WhistleConfirmSheet({
                     <Ruby text={say(fresh ? WHISTLE.oddsFresh : WHISTLE.oddsOwned)} mode={mode} />
                   </h3>
                   {rows.map(({ monster: m, kind, bond, percent }) => (
-                    <div className="wh-odds-row" key={m.id}>
+                    <div className="wh-odds-row" data-kind={kind} key={m.id}>
                       <span className="wh-confirm-face">
                         <MonsterFace
                           art={m.art}
@@ -101,6 +101,7 @@ export function WhistleConfirmSheet({
                           <small>
                             {kind !== 'zako' && (
                               <b>
+                                {kind === 'boss' && <Icon name="crown" />}
                                 <Ruby
                                   text={say(kind === 'rare' ? WHISTLE.oddsRare : WHISTLE.oddsBoss)}
                                   mode={mode}

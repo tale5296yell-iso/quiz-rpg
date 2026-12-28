@@ -110,13 +110,17 @@ const castleChapters = [
 export default function StoryGallery({ ctx }: { readonly ctx: GameContext }) {
   const [mode, setMode] = useState<DisplayMode>('furigana')
   const from = new URLSearchParams(location.search).get('castle')
-  const [startAt, setStartAt] = useState<number | undefined>(from ? Number(from) : undefined)
+  const [startAt, setStartAt] = useState<number | undefined>(
+    from && from !== 'rematch' ? Number(from) : undefined,
+  )
   const [scene, setScene] = useState<StoryScene | null>(
-    from && Number(from) >= 79 && Number(from) <= 105
-      ? { kind: 'boss', areaId: 'castle', first: true }
-      : from
-        ? { kind: 'won', areaId: 'castle' }
-        : null,
+    from === 'rematch'
+      ? { kind: 'boss', areaId: 'castle', first: false, cleared: true }
+      : from && Number(from) >= 79 && Number(from) <= 105
+        ? { kind: 'boss', areaId: 'castle', first: true }
+        : from
+          ? { kind: 'won', areaId: 'castle' }
+          : null,
   )
   /** 開いている章（null は章の一覧、'all' は全部の文） */
   const [chapter, setChapter] = useState<string | null>(null)

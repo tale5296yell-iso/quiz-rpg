@@ -206,7 +206,7 @@ export const SPELL_TEXT: Readonly<
 export function favoriteCallNote(count: number, bonus: number): string {
   const amount = count === 1 ? '1つ' : `${count}つまで`
   const boost = bonus ? ` ★＋${bonus}で` : ''
-  return `{仲間|なかま}の {得意|とくい}ジャンルが 1つも なければ ${amount}${boost} {出|だ}す。すでに あれば その {中|なか}で ★が {一番|いちばん} {少|すく}ない 1つだけ ★＋1`
+  return `{今|いま} {選|えら}べる {中|なか}に {仲間|なかま}の {得意|とくい}が なければ ${amount}${boost} {出|だ}す。あれば その {中|なか}で ★が {一番|いちばん} {少|すく}ない 1つだけ ★＋1`
 }
 
 /**

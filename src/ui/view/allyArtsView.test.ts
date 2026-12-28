@@ -62,8 +62,9 @@ describe('仲間の新しい技と画面表示', () => {
     const info = companionInfo(veteran(exp, [id]), id, ctx)
     if (!info) throw new Error(id)
     const note = toPlainText(skillNoteOf(info, BALANCE))
-    expect(note).toContain(`1つも なければ ${amount}つまで ★＋1で 出す`)
-    expect(note).toContain('すでに あれば その 中で ★が 一番 少ない 1つだけ ★＋1')
+    expect(note).toContain(`今 選べる 中に 仲間の 得意が なければ ${amount}つまで ★＋1で 出す`)
+    expect(toPlainText(skillRuleOf(info, BALANCE) ?? '')).toContain('得意が 全部 ★5なら 使えない')
+    expect(note).toContain('あれば その 中で ★が 一番 少ない 1つだけ ★＋1')
   })
   it.each([
     ['yamaneru-snow', 0, '1匹で＋1、2匹で＋2、3匹で＋3'],

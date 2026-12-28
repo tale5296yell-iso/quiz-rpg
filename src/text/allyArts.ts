@@ -172,6 +172,19 @@ export function skillRuleOf(info: CompanionInfo, balance: Balance): string | nul
     case '道しるべ':
       return say(t('note', favoriteCallNote(1, info.art.extra)))
     case '得意呼び':
+      return balance.starPreview
+        ? say(
+            t(
+              'note',
+              '{出|で}て いる {得意|とくい}が {全部|ぜんぶ} ★5なら {使|つか}えない。{気絶|きぜつ}した {子|こ}は {数|かぞ}えず、{分|わ}かって いる {弱点|じゃくてん}は {残|のこ}す',
+            ),
+          )
+        : say(
+            t(
+              'note',
+              '{気絶|きぜつ}した {仲間|なかま}の {得意|とくい}は {数|かぞ}えない。{分|わ}かって いる {敵|てき}の {弱点|じゃくてん}は {残|のこ}す',
+            ),
+          )
     case '満ち潮':
     case '小さな扉':
       return say(

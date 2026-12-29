@@ -125,6 +125,8 @@ export function playIso(
     stage = measure(root, g)
   })
   resize.observe(root)
+  // 盾の原画は発動中だけ保持する。画面の回転後も位置は最新の stage で決める。
+  const shieldArt = stage.spell === 'mamorinotate' ? prepareShield(stage) : null
   let frame = 0
   const draw = (now: number) => {
     clear()
@@ -133,7 +135,7 @@ export function playIso(
     const b = isoBrush(g, stage, t)
     g.save()
     if (b.spell === 'miyaburu') reveal(b)
-    else if (b.spell === 'mamorinotate') shield(b)
+    else if (shieldArt) shield(b, shieldArt)
     else if (b.spell === 'mitooshi') vision(b)
     else {
       paintParty(b)
@@ -190,19 +192,18 @@ function reveal(b: IsoBrush) {
     glitter(x, y, 257, 232, 60, cl, amp)
   })
 }
-function shield(b: IsoBrush) {
-  const { g, t, cl, amp, u, s, paint, plus, arc, grad, star, polygon, thread, glitter } = b
-  const x = b.members.length ? b.members.reduce((sum, p) => sum + p[0], 0) / b.members.length : 296
-  const y = b.members[0]?.[1] ?? b.enemy[1] + 235
-  const z = s(t * 2.5),
-    a = amp
-  paint(() => {
-    g.translate(x, y - 90 * z)
-    g.scale(0.4 + 0.6 * z, 0.3 + 0.7 * z)
-    g.globalAlpha = a
-    const outline = new Path2D(
-      'M0 -138 C53 -101 134 -102 211 -104 C209 6 161 102 0 142 C-161 102 -209 6 -211 -104 C-134 -102 -53 -101 0 -138 Z',
-    )
+// 六角形の模様と発光する縁は変わらない。最大描画倍率で一度だけ描き、
+// 星や光の粒にまで shadowBlur がかからないよう描画先を分ける。
+function prepareShield(stage: IsoStage) {
+  const outline = new Path2D(
+    'M0 -138 C53 -101 134 -102 211 -104 C209 6 161 102 0 142 C-161 102 -209 6 -211 -104 C-134 -102 -53 -101 0 -138 Z',
+  )
+
+  const layer = document.createElement('canvas')
+  layer.width = 768
+  layer.height = 576
+  const ctx = layer.getContext('2d')
+  const drawBase = ({ g, paint, grad, arc, polygon, cl }: IsoBrush) => {
     paint(() => {
       g.clip(outline)
       g.fillStyle = grad(-138, 280, '#d1ffff98', '#186ad75e', '#152a836b', '#65edffc4')
@@ -214,6 +215,40 @@ function shield(b: IsoBrush) {
           const pts = arc((f) => [x + 28 * sin(tau * f), y + 28 * cos(tau * f)], 6)
           polygon(pts, '#8bc5ff10', 1, '#9fefff73')
         }
+    })
+    paint(() => {
+      g.shadowBlur = 21
+      g.shadowColor = cl
+      g.lineWidth = 6
+      g.strokeStyle = '#79dfff'
+      g.stroke(outline)
+      g.lineWidth = 2
+      g.strokeStyle = '#fffde3'
+      g.stroke(outline)
+    })
+  }
+  if (ctx) {
+    ctx.translate(layer.width / 2, layer.height / 2)
+    ctx.scale(1.5, 1.5)
+    ctx.lineJoin = 'round'
+    drawBase(isoBrush(ctx, stage, 1))
+  }
+  return { outline, layer: ctx ? layer : null, drawBase }
+}
+
+function shield(b: IsoBrush, { outline, layer, drawBase }: ReturnType<typeof prepareShield>) {
+  const { g, t, cl, amp, u, s, paint, plus, grad, star, polygon, thread, glitter } = b
+  const x = b.members.length ? b.members.reduce((sum, p) => sum + p[0], 0) / b.members.length : 296
+  const y = b.members[0]?.[1] ?? b.enemy[1] + 235
+  const z = s(t * 2.5)
+  paint(() => {
+    g.translate(x, y - 90 * z)
+    g.scale(0.4 + 0.6 * z, 0.3 + 0.7 * z)
+    g.globalAlpha = amp
+    if (layer) g.drawImage(layer, -256, -192, 512, 384)
+    else drawBase(b)
+    paint(() => {
+      g.clip(outline)
       plus(() => {
         const p = 760 * u - 370
         thread(
@@ -228,14 +263,6 @@ function shield(b: IsoBrush) {
         )
       })
     })
-    g.shadowBlur = 21
-    g.shadowColor = cl
-    g.lineWidth = 6
-    g.strokeStyle = '#79dfff'
-    g.stroke(outline)
-    g.lineWidth = 2
-    g.strokeStyle = '#fffde3'
-    g.stroke(outline)
     g.scale(0.952, 0.93)
     g.lineWidth = 1.7
     g.strokeStyle = '#fadd90'

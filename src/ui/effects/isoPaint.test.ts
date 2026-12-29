@@ -1,7 +1,7 @@
-import { expect, it } from 'vitest'
+import { expect, it, vi } from 'vitest'
 import { fixtureContext } from '../../../tests/fixtures/content.ts'
 import { battleOf, choose, enter, runOf, veteran } from '../../../tests/fixtures/play.ts'
-import { isoTargets } from './isoPaint.ts'
+import { isoTargets, playIso } from './isoPaint.ts'
 import { buildTimeline, type IsoCast } from './timeline.ts'
 
 const ctx = fixtureContext('full')
@@ -71,4 +71,53 @@ it('潮の合図の演出開始時に短縮された待ち時間を使う', () =
   )
   if (!cue?.iso) throw new Error('潮の合図の演出がありません')
   expect(isoTargets(cue.iso, battleOf(saved), cue.members)).toEqual([first.id])
+})
+
+it('守りの盾は縁だけを初回にぼかし、粒を描くときは原画を再利用する', () => {
+  const drawImage = vi.fn()
+  function context() {
+    return new Proxy(
+      { drawImage, shadowBlur: 0 },
+      {
+        get: (target, key) => Reflect.get(target, key) ?? (() => ({ addColorStop: () => {} })),
+      },
+    )
+  }
+  const main = context()
+  const art = context()
+  const layer = { getContext: () => art }
+  const createElement = vi.fn(() => layer)
+  const canvas = {
+    getContext: () => main,
+    closest: () => ({ querySelectorAll: () => [], querySelector: () => null }),
+    getBoundingClientRect: () => ({ width: 800, height: 1280 }),
+  } as unknown as HTMLCanvasElement
+  let frame: FrameRequestCallback = () => {}
+  vi.stubGlobal('Path2D', class {})
+  vi.stubGlobal('window', { devicePixelRatio: 2, matchMedia: () => ({ matches: false }) })
+  vi.stubGlobal('document', { createElement })
+  vi.stubGlobal(
+    'ResizeObserver',
+    class {
+      observe() {}
+      disconnect() {}
+    },
+  )
+  vi.stubGlobal('requestAnimationFrame', (f: FrameRequestCallback) => {
+    frame = f
+    return 1
+  })
+  vi.stubGlobal('cancelAnimationFrame', () => {})
+  try {
+    const ctl = new AbortController()
+    const cast: IsoCast = { members, options, event: { type: 'spellCast', spell: 'mamorinotate' } }
+    playIso(canvas, cast, battle, members, 0, 1000, ctl.signal)
+    for (const t of [100, 500, 900]) frame(t)
+    ctl.abort()
+    expect(createElement).toHaveBeenCalledTimes(1)
+    expect(drawImage.mock.calls.map((call) => call[0])).toEqual([layer, layer, layer])
+    expect(main.shadowBlur).toBe(0)
+  } finally {
+    vi.unstubAllGlobals()
+  }
 })

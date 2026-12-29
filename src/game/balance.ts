@@ -268,6 +268,8 @@ export type Balance = {
   readonly enemyScale: Readonly<
     Record<Difficulty, { readonly hp: number; readonly attack: number }>
   >
+  /** 調整前から続くのんびりの戦闘で、残HPと累積ダメージの合計を照合する。 */
+  readonly previousRelaxedHpScale: number
   /** 案B。通常・レア・修行のHPをエリアごとに引き上げる百分率。難易度倍率の前に四捨五入する */
   readonly enemyHpPercent: Readonly<
     Record<string, { readonly base: number; readonly relaxed?: number }>
@@ -277,6 +279,7 @@ export type Balance = {
     Record<
       string,
       {
+        readonly previousRelaxedHp?: number
         readonly hp: Readonly<Record<Difficulty, number>>
         readonly attack: Readonly<Partial<Record<Difficulty, number>>>
       }
@@ -933,11 +936,13 @@ export const BALANCE = {
   weaknessMultiplier: 2,
   enemyFavoriteResist: 1,
   enemyScale: {
-    relaxed: { hp: 0.78, attack: 1 },
+    // のんびりは HP・攻撃とも従来より約5%増。小さな反撃は四捨五入で据え置く。
+    relaxed: { hp: 0.82, attack: 1.05 },
     // ふつう・ちょうせん は大人向け（いその決定 2026-12-11）。歯ごたえは攻撃の痛さで出し、HP は控えめ（戦いを長くしない）
     normal: { hp: 1.5, attack: 2.2 },
     challenge: { hp: 1.8, attack: 2.4 },
   },
+  previousRelaxedHpScale: 0.78,
   enemyHpPercent: {
     forest: { base: 105, relaxed: 94 },
     cave: { base: 148 },
@@ -959,66 +964,81 @@ export const BALANCE = {
   bossStats: {
     'kumagon-forest': { hp: { relaxed: 22, normal: 86, challenge: 96 }, attack: { relaxed: 5 } },
     'oodakon-cave': {
-      hp: { relaxed: 102, normal: 263, challenge: 284 },
+      previousRelaxedHp: 102,
+      hp: { relaxed: 107, normal: 263, challenge: 284 },
       attack: { relaxed: 7, normal: 15, challenge: 16 },
     },
     'shishiou-ruins': {
-      hp: { relaxed: 109, normal: 328, challenge: 341 },
+      previousRelaxedHp: 109,
+      hp: { relaxed: 114, normal: 328, challenge: 341 },
       attack: { relaxed: 9, normal: 20, challenge: 21 },
     },
     'kabaron-fruit': {
-      hp: { relaxed: 166, normal: 474, challenge: 507 },
-      attack: { relaxed: 10, normal: 21, challenge: 23 },
+      previousRelaxedHp: 166,
+      hp: { relaxed: 174, normal: 474, challenge: 507 },
+      attack: { relaxed: 11, normal: 21, challenge: 23 },
     },
     'yukiosa-snow': {
-      hp: { relaxed: 183, normal: 551, challenge: 612 },
-      attack: { relaxed: 11, normal: 23, challenge: 25 },
+      previousRelaxedHp: 183,
+      hp: { relaxed: 192, normal: 551, challenge: 612 },
+      attack: { relaxed: 12, normal: 23, challenge: 25 },
     },
     'mikeondo-festival': {
-      hp: { relaxed: 275, normal: 911, challenge: 1050 },
-      attack: { relaxed: 17, normal: 30, challenge: 32 },
+      previousRelaxedHp: 275,
+      hp: { relaxed: 289, normal: 911, challenge: 1050 },
+      attack: { relaxed: 18, normal: 30, challenge: 32 },
     },
     'takumin-factory': {
-      hp: { relaxed: 341, normal: 1132, challenge: 1298 },
-      attack: { relaxed: 18, normal: 31, challenge: 33 },
+      previousRelaxedHp: 341,
+      hp: { relaxed: 358, normal: 1132, challenge: 1298 },
+      attack: { relaxed: 19, normal: 31, challenge: 33 },
     },
     'tenmon-observatory': {
-      hp: { relaxed: 468, normal: 1696, challenge: 1840 },
-      attack: { relaxed: 21, normal: 38, challenge: 39 },
+      previousRelaxedHp: 468,
+      hp: { relaxed: 491, normal: 1696, challenge: 1840 },
+      attack: { relaxed: 22, normal: 38, challenge: 39 },
     },
     'shokan-library': {
-      hp: { relaxed: 562, normal: 2162, challenge: 2343 },
-      attack: { relaxed: 21, normal: 38, challenge: 39 },
+      previousRelaxedHp: 562,
+      hp: { relaxed: 590, normal: 2162, challenge: 2343 },
+      attack: { relaxed: 22, normal: 38, challenge: 39 },
     },
     'gouen-volcano': {
-      hp: { relaxed: 706, normal: 2563, challenge: 3018 },
-      attack: { relaxed: 21, normal: 39 },
+      previousRelaxedHp: 706,
+      hp: { relaxed: 741, normal: 2563, challenge: 3018 },
+      attack: { relaxed: 22, normal: 39 },
     },
     'tamategame-seatemple': {
-      hp: { relaxed: 786, normal: 2750, challenge: 3300 },
-      attack: { relaxed: 24, normal: 44, challenge: 45 },
+      previousRelaxedHp: 786,
+      hp: { relaxed: 825, normal: 2750, challenge: 3300 },
+      attack: { relaxed: 25, normal: 44, challenge: 45 },
     },
     'nikoperi-toyland': {
-      hp: { relaxed: 858, normal: 3200, challenge: 3720 },
-      attack: { relaxed: 26, normal: 46, challenge: 48 },
+      previousRelaxedHp: 858,
+      hp: { relaxed: 901, normal: 3200, challenge: 3720 },
+      attack: { relaxed: 27, normal: 46, challenge: 48 },
     },
     'amatsubasa-skytemple': {
-      hp: { relaxed: 972, normal: 3660, challenge: 4230 },
-      attack: { relaxed: 30, normal: 51, challenge: 53 },
+      previousRelaxedHp: 972,
+      hp: { relaxed: 1021, normal: 3660, challenge: 4230 },
+      attack: { relaxed: 32, normal: 51, challenge: 53 },
     },
     'shizukazuno-ice': {
-      hp: { relaxed: 1110, normal: 4130, challenge: 4820 },
-      attack: { relaxed: 32, normal: 54, challenge: 56 },
+      previousRelaxedHp: 1110,
+      hp: { relaxed: 1166, normal: 4130, challenge: 4820 },
+      attack: { relaxed: 34, normal: 54, challenge: 56 },
     },
     // 魔王だけは、ふつう・ちょうせんの初戦で Lv46・48 前後を目安にする。
     // 2敗後の攻撃補正はそのまま。補正がないのんびりは、前章の HP×攻撃力の 1.5 倍以内。
     'maou-castle': {
-      hp: { relaxed: 1650, normal: 8400, challenge: 10800 },
-      attack: { relaxed: 39, normal: 68, challenge: 70 },
+      previousRelaxedHp: 1650,
+      hp: { relaxed: 1733, normal: 8400, challenge: 10800 },
+      attack: { relaxed: 41, normal: 68, challenge: 70 },
     },
     'shizumori-darkforest': {
-      hp: { relaxed: 1272, normal: 4700, challenge: 5500 },
-      attack: { relaxed: 34, normal: 57, challenge: 59 },
+      previousRelaxedHp: 1272,
+      hp: { relaxed: 1336, normal: 4700, challenge: 5500 },
+      attack: { relaxed: 36, normal: 57, challenge: 59 },
     },
   },
   party: {

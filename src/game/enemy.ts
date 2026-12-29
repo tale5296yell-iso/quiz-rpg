@@ -70,9 +70,18 @@ export function enemyStats(monster: Monster, difficulty: Difficulty, balance: Ba
   const fixed = Object.hasOwn(balance.bossStats, monster.id)
     ? balance.bossStats[monster.id]
     : undefined
-  const attack = fixed?.attack[difficulty] ?? ceilByRate(monster.attack, scale.attack)
+  // のんびりの小さな反撃（森の2〜3など）が切り上げで急に強くなるのを避ける。
+  const attack =
+    fixed?.attack[difficulty] ??
+    (difficulty === 'relaxed'
+      ? Math.round(monster.attack * scale.attack)
+      : ceilByRate(monster.attack, scale.attack))
   if (fixed !== undefined) return { hp: fixed.hp[difficulty], attack }
 
+  return { hp: ceilByRate(areaHp(monster, difficulty, balance), scale.hp), attack }
+}
+
+function areaHp(monster: Monster, difficulty: Difficulty, balance: Balance): number {
   // 本番の個体IDは「基本ID-エリアID」。通常・レア・修行の全件で検査する。
   const prefix = `${monster.baseId}-`
   const areaId = monster.id.startsWith(prefix) ? monster.id.slice(prefix.length) : ''
@@ -80,13 +89,27 @@ export function enemyStats(monster: Monster, difficulty: Difficulty, balance: Ba
     ? balance.enemyHpPercent[areaId]
     : undefined
   const percent = difficulty === 'relaxed' ? (rates?.relaxed ?? rates?.base) : rates?.base
-  const baseHp = percent === undefined ? monster.hp : Math.round((monster.hp * percent) / 100)
-  return { hp: ceilByRate(baseHp, scale.hp), attack }
+  return percent === undefined ? monster.hp : Math.round((monster.hp * percent) / 100)
 }
 
 /** HP引き下げ前に始めた戦闘では、累積ダメージと残HPの合計を下回らない。
  * 敗北時の経験値・削った割合・結果表示中のHPバーで分母をそろえる。 */
 export function battleMaxHp(monster: Monster, battle: BattleState, balance: Balance): number {
   const hp = enemyStats(monster, battle.difficulty, balance).hp
-  return battle.isBoss ? Math.max(hp, battle.enemyHp + battle.damageDealt) : hp
+  const total = battle.enemyHp + battle.damageDealt
+  // 新しく始めた戦闘は、残HPと実際に削った量の合計が常に開始時のHPになる。
+  // それより小さい旧戦闘では、前版と同じ計算を保つ。さらに古い戦闘の上限補正も含む。
+  if (battle.difficulty === 'relaxed' && total < hp) {
+    if (battle.isBoss) {
+      const previous = balance.bossStats[monster.id]?.previousRelaxedHp
+      if (previous !== undefined) return Math.max(previous, total)
+    } else {
+      const previous = ceilByRate(
+        areaHp(monster, battle.difficulty, balance),
+        balance.previousRelaxedHpScale,
+      )
+      if (battle.enemyHp <= previous) return previous
+    }
+  }
+  return battle.isBoss ? Math.max(hp, total) : hp
 }

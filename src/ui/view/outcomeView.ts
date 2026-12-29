@@ -34,6 +34,7 @@ import {
   zakoLeftInRun,
 } from '../../game/stages.ts'
 import type { GenreId, SpellId } from '../../game/types.ts'
+import { whistleBlock } from '../../game/whistle.ts'
 import { skillNameOf } from '../../text/allyArts.ts'
 import { BATTLE } from '../../text/battle.ts'
 import { say } from '../../text/entry.ts'
@@ -124,6 +125,7 @@ export type OutcomeView = {
   } | null
   readonly bestiary: { readonly met: number; readonly total: number; readonly known: number }
   readonly advice: LossAdvice
+  readonly partyHint: 'partyHint' | 'whistleHint' | 'levelHint' | null
   readonly retryRate: string | null
 }
 
@@ -311,6 +313,19 @@ export function outcomeView(current: Save, ctx: GameContext): OutcomeView | null
       : null
   const upgrade = EVOLVING_SPELLS.find((id) => ctx.balance.spells[id].evolveArea === area.id)
   const summary = bestiarySummary(save, ctx.content)
+  const advice = runLossAdvice(save, ctx.balance)
+  let partyHint: OutcomeView['partyHint'] = null
+  if (
+    battle.phase === 'lost' &&
+    battle.isBoss &&
+    advice.recommendRetry &&
+    save.profile.difficulty === 'relaxed'
+  ) {
+    if (save.progress.companions.length > save.progress.party.length) partyHint = 'partyHint'
+    else if (ctx.content.areas.some((a) => whistleBlock(save, a, ctx) === null))
+      partyHint = 'whistleHint'
+    else partyHint = 'levelHint'
+  }
   return {
     result: battle.phase,
     monster,
@@ -389,7 +404,8 @@ export function outcomeView(current: Save, ctx: GameContext): OutcomeView | null
             noDamage: run.damageTaken === 0,
           },
     bestiary: { met: summary.met, total: summary.total, known: summary.weaknessKnown },
-    advice: runLossAdvice(save, ctx.balance),
+    advice,
+    partyHint,
     retryRate: retryBoostNext(save, ctx.balance)
       ? rateText(ctx.balance.relief.retryAttackPercent)
       : null,

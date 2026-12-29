@@ -236,6 +236,39 @@ describe('outcomeView', () => {
     expect(outcomeView(before, ctx)?.joined?.id).toBe(FIRST_COMPANION)
   })
 
+  it('のんびりのぬしに連敗したら、控えと笛の状況に合わせて次の手を伝える', () => {
+    const once = fightUntilEnd(bossBattle(0), ctx, false)
+    expect(outcomeView(once, ctx)?.partyHint).toBeNull()
+    const twice = fightUntilEnd(
+      act(act(once, { type: 'retryBoss' }, ctx), { type: 'advance' }, ctx),
+      ctx,
+      false,
+    )
+    expect(outcomeView(twice, ctx)?.partyHint).toBe('levelHint')
+    const ready: Save = {
+      ...twice,
+      bestiary: { [FIRST_COMPANION]: { status: 'met', defeated: 1, favoriteKnown: false } },
+      progress: {
+        ...twice.progress,
+        whistle: { given: true, pity: {} },
+        shards: ctx.balance.whistle.cost,
+      },
+    }
+    expect(outcomeView(ready, ctx)?.partyHint).toBe('whistleHint')
+    const extra: Save = {
+      ...ready,
+      progress: {
+        ...ready.progress,
+        companions: [...ready.progress.companions, { id: 'mokomoko-forest', exp: 0, visits: 1 }],
+      },
+    }
+    expect(outcomeView(extra, ctx)?.partyHint).toBe('partyHint')
+    expect(
+      outcomeView({ ...extra, profile: { ...extra.profile, difficulty: 'normal' } }, ctx)
+        ?.partyHint,
+    ).toBeNull()
+  })
+
   it('2敗した後だけ次のボス戦の補正を案内し、のんびりに切り替えると消える', () => {
     const lost = fightUntilEnd(bossBattle(0), ctx, false)
     const first: Save = { ...lost, profile: { ...lost.profile, difficulty: 'normal' } }

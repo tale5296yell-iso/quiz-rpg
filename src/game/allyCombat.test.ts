@@ -423,9 +423,13 @@ describe('攻撃強化を発動して正解する', () => {
     ['fugutto-cave', 5, 3],
     ['goringo-fruit', 3, 5],
   ] as const)('%s は敵の残りHP半分を境に上乗せが変わる', (id, above, half) => {
-    const hit = (enemyHp: number) => hits(use(question(setup([id]), 1, 'sansu', { enemyHp }), id))
-    expect(hit(501)).toEqual([above])
-    expect(hit(500)).toEqual([half])
+    // 保存された累積ダメージと残HPから、調整前・後のどちらの戦闘かを区別する。
+    const hit = (maxHp: number, enemyHp: number) =>
+      hits(use(question(setup([id]), 1, 'sansu', { enemyHp, damageDealt: maxHp - enemyHp }), id))
+    expect(hit(1000, 501)).toEqual([above])
+    expect(hit(1000, 500)).toEqual([half])
+    expect(hit(780, 391)).toEqual([above])
+    expect(hit(780, 390)).toEqual([half])
   })
   it('遠吠えは誤答で消えず、気絶した仲間がいれば力＋6', () => {
     const id = 'hinokiba-volcano'

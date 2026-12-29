@@ -14,7 +14,7 @@ import { V9_TO_V10 } from '../src/db/migrationStatsV9.ts'
 import { openSaveStore } from '../src/db/saveStore.ts'
 import { BALANCE } from '../src/game/balance.ts'
 import { createGameContext } from '../src/game/context.ts'
-import { enemyStats } from '../src/game/enemy.ts'
+import { battleMaxHp, enemyStats } from '../src/game/enemy.ts'
 import { DIFFICULTIES } from '../src/game/types.ts'
 import { outcomeView } from '../src/ui/view/outcomeView.ts'
 import { beforeV13 } from './fixtures/beforeV13.ts'
@@ -297,6 +297,19 @@ describe('v9 → v10 の途中セーブ', () => {
     expect(
       battleOf(act(act(alreadyLost, { type: 'retryBoss' }, ctx), { type: 'advance' }, ctx)),
     ).not.toHaveProperty('legacyDefeatExp')
+  })
+
+  it('のんびりで調整前の戦闘を再開すると、割合と敗北経験値を保ち、再戦から新しいHPになる', () => {
+    const down = defeated()
+    const save = read(patch(down, { difficulty: 'relaxed', enemyHp: 66, damageDealt: 640 }))
+    const lost = act(read(save), { type: 'next' }, ctx)
+    expect(outcomeView(lost, ctx)?.dealtRatio).toBeCloseTo(640 / 706)
+    expect(lost.progress.companions[0]?.exp).toBe(190)
+    const retry = act(act(lost, { type: 'retryBoss' }, ctx), { type: 'advance' }, ctx)
+    expect(battleOf(retry).enemyHp).toBe(741)
+    const boss = ctx.index.monsterById.get('gouen-volcano')
+    if (!boss) throw new Error('ゴウエンがいません')
+    expect(battleMaxHp(boss, { ...battleOf(save), damageDealt: 1 }, BALANCE)).toBe(741)
   })
 
   it('旧のんびりの全滅直後を保存し直しても読み込めて、以前の割合で1度だけ経験値を配る', () => {

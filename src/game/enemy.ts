@@ -78,6 +78,10 @@ export function enemyStats(monster: Monster, difficulty: Difficulty, balance: Ba
       : ceilByRate(monster.attack, scale.attack))
   if (fixed !== undefined) return { hp: fixed.hp[difficulty], attack }
 
+  return { hp: ceilByRate(areaHp(monster, difficulty, balance), scale.hp), attack }
+}
+
+function areaHp(monster: Monster, difficulty: Difficulty, balance: Balance): number {
   // 本番の個体IDは「基本ID-エリアID」。通常・レア・修行の全件で検査する。
   const prefix = `${monster.baseId}-`
   const areaId = monster.id.startsWith(prefix) ? monster.id.slice(prefix.length) : ''
@@ -85,13 +89,20 @@ export function enemyStats(monster: Monster, difficulty: Difficulty, balance: Ba
     ? balance.enemyHpPercent[areaId]
     : undefined
   const percent = difficulty === 'relaxed' ? (rates?.relaxed ?? rates?.base) : rates?.base
-  const baseHp = percent === undefined ? monster.hp : Math.round((monster.hp * percent) / 100)
-  return { hp: ceilByRate(baseHp, scale.hp), attack }
+  return percent === undefined ? monster.hp : Math.round((monster.hp * percent) / 100)
 }
 
 /** HP引き下げ前に始めた戦闘では、累積ダメージと残HPの合計を下回らない。
  * 敗北時の経験値・削った割合・結果表示中のHPバーで分母をそろえる。 */
 export function battleMaxHp(monster: Monster, battle: BattleState, balance: Balance): number {
   const hp = enemyStats(monster, battle.difficulty, balance).hp
-  return battle.isBoss ? Math.max(hp, battle.enemyHp + battle.damageDealt) : hp
+  const total = battle.enemyHp + battle.damageDealt
+  // 引き上げ前からの戦闘は旧版の最大HPと一致したときだけ、その値で割合と敗北経験値を計算する。
+  if (battle.difficulty === 'relaxed' && total < hp && total > 0) {
+    const previous = battle.isBoss
+      ? balance.bossStats[monster.id]?.previousRelaxedHp
+      : ceilByRate(areaHp(monster, battle.difficulty, balance), balance.previousRelaxedHpScale)
+    if (total === previous) return total
+  }
+  return battle.isBoss ? Math.max(hp, total) : hp
 }

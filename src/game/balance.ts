@@ -268,6 +268,8 @@ export type Balance = {
   readonly enemyScale: Readonly<
     Record<Difficulty, { readonly hp: number; readonly attack: number }>
   >
+  /** 調整前から続くのんびりの戦闘で、残HPと累積ダメージの合計を照合する。 */
+  readonly previousRelaxedHpScale: number
   /** 案B。通常・レア・修行のHPをエリアごとに引き上げる百分率。難易度倍率の前に四捨五入する */
   readonly enemyHpPercent: Readonly<
     Record<string, { readonly base: number; readonly relaxed?: number }>
@@ -277,6 +279,7 @@ export type Balance = {
     Record<
       string,
       {
+        readonly previousRelaxedHp?: number
         readonly hp: Readonly<Record<Difficulty, number>>
         readonly attack: Readonly<Partial<Record<Difficulty, number>>>
       }
@@ -939,6 +942,7 @@ export const BALANCE = {
     normal: { hp: 1.5, attack: 2.2 },
     challenge: { hp: 1.8, attack: 2.4 },
   },
+  previousRelaxedHpScale: 0.78,
   enemyHpPercent: {
     forest: { base: 105, relaxed: 94 },
     cave: { base: 148 },
@@ -960,64 +964,79 @@ export const BALANCE = {
   bossStats: {
     'kumagon-forest': { hp: { relaxed: 22, normal: 86, challenge: 96 }, attack: { relaxed: 5 } },
     'oodakon-cave': {
+      previousRelaxedHp: 102,
       hp: { relaxed: 107, normal: 263, challenge: 284 },
       attack: { relaxed: 7, normal: 15, challenge: 16 },
     },
     'shishiou-ruins': {
+      previousRelaxedHp: 109,
       hp: { relaxed: 114, normal: 328, challenge: 341 },
       attack: { relaxed: 9, normal: 20, challenge: 21 },
     },
     'kabaron-fruit': {
+      previousRelaxedHp: 166,
       hp: { relaxed: 174, normal: 474, challenge: 507 },
       attack: { relaxed: 11, normal: 21, challenge: 23 },
     },
     'yukiosa-snow': {
+      previousRelaxedHp: 183,
       hp: { relaxed: 192, normal: 551, challenge: 612 },
       attack: { relaxed: 12, normal: 23, challenge: 25 },
     },
     'mikeondo-festival': {
+      previousRelaxedHp: 275,
       hp: { relaxed: 289, normal: 911, challenge: 1050 },
       attack: { relaxed: 18, normal: 30, challenge: 32 },
     },
     'takumin-factory': {
+      previousRelaxedHp: 341,
       hp: { relaxed: 358, normal: 1132, challenge: 1298 },
       attack: { relaxed: 19, normal: 31, challenge: 33 },
     },
     'tenmon-observatory': {
+      previousRelaxedHp: 468,
       hp: { relaxed: 491, normal: 1696, challenge: 1840 },
       attack: { relaxed: 22, normal: 38, challenge: 39 },
     },
     'shokan-library': {
+      previousRelaxedHp: 562,
       hp: { relaxed: 590, normal: 2162, challenge: 2343 },
       attack: { relaxed: 22, normal: 38, challenge: 39 },
     },
     'gouen-volcano': {
+      previousRelaxedHp: 706,
       hp: { relaxed: 741, normal: 2563, challenge: 3018 },
       attack: { relaxed: 22, normal: 39 },
     },
     'tamategame-seatemple': {
+      previousRelaxedHp: 786,
       hp: { relaxed: 825, normal: 2750, challenge: 3300 },
       attack: { relaxed: 25, normal: 44, challenge: 45 },
     },
     'nikoperi-toyland': {
+      previousRelaxedHp: 858,
       hp: { relaxed: 901, normal: 3200, challenge: 3720 },
       attack: { relaxed: 27, normal: 46, challenge: 48 },
     },
     'amatsubasa-skytemple': {
+      previousRelaxedHp: 972,
       hp: { relaxed: 1021, normal: 3660, challenge: 4230 },
       attack: { relaxed: 32, normal: 51, challenge: 53 },
     },
     'shizukazuno-ice': {
+      previousRelaxedHp: 1110,
       hp: { relaxed: 1166, normal: 4130, challenge: 4820 },
       attack: { relaxed: 34, normal: 54, challenge: 56 },
     },
     // 魔王だけは、ふつう・ちょうせんの初戦で Lv46・48 前後を目安にする。
     // 2敗後の攻撃補正はそのまま。補正がないのんびりは、前章の HP×攻撃力の 1.5 倍以内。
     'maou-castle': {
+      previousRelaxedHp: 1650,
       hp: { relaxed: 1733, normal: 8400, challenge: 10800 },
       attack: { relaxed: 41, normal: 68, challenge: 70 },
     },
     'shizumori-darkforest': {
+      previousRelaxedHp: 1272,
       hp: { relaxed: 1336, normal: 4700, challenge: 5500 },
       attack: { relaxed: 36, normal: 57, challenge: 59 },
     },

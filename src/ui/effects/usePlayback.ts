@@ -19,6 +19,7 @@ import {
   isPlaying,
   playKey,
 } from '../state/appState.ts'
+import { afterImpact } from './afterImpact.ts'
 import {
   advancePlayback,
   canInterrupt,
@@ -96,18 +97,33 @@ export function usePlayback(
     if (pb.index >= cues.length) dispatch({ type: 'playbackDone', key, now: Date.now() })
   }, [wanted, key, cues, pb, dispatch])
 
+  // 描画に時間がかかったときも、画布が動き始める前の時間を飛行時間に含めない。
+  const attack = cue?.attack
+  const attackStart = useRef(0)
+  useLayoutEffect(() => {
+    if (attack) attackStart.current = performance.now()
+  }, [attack])
+
   // 途中の着弾で HP を減らし、表示時間を使い切ったら次の cue へ進む。
   useEffect(() => {
     if (current === null || cue === null || current.index >= cues.length) return
-    const elapsed = performance.now() - current.cueStartedAt
+    const start = attack
+      ? Math.max(attackStart.current, current.cueStartedAt)
+      : current.cueStartedAt
+    const elapsed = performance.now() - start
     const wait = Math.max(0, Math.ceil(nextTickMs(current, cue, reduced) - elapsed))
-    const timer = window.setTimeout(() => {
+    const tick = () => {
       const now = performance.now()
       // 直前にタップで進めた場合、古いタイマーで次の予告まで飛ばさない。
-      setPb((s) => (s === current ? advancePlayback(s, cues, { type: 'tick', now }).state : s))
-    }, wait)
+      setPb((s) => {
+        if (s !== current) return s
+        return advancePlayback({ ...s, cueStartedAt: start }, cues, { type: 'tick', now }).state
+      })
+    }
+    if (attack?.hits[current.landed]) return afterImpact(wait, tick)
+    const timer = window.setTimeout(tick, wait)
     return () => window.clearTimeout(timer)
-  }, [current, cue, cues, reduced])
+  }, [current, cue, cues, reduced, attack])
 
   // タップは最新の状態で判定する
   const latest = useRef({ current, cues, reduced })

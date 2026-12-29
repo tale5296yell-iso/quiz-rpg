@@ -459,10 +459,8 @@ export function buildTimeline(
         }
         const targets = event.hits.map((h) => h.targetId)
         if (event.covered) push('covered', say(BATTLE.covered, { name: nameOf(targets[0] ?? '') }))
-        const beforeImpact =
-          maou || (event.sweep && specialHitMs(monster?.baseId, 'sweep'))
-            ? values.members
-            : undefined
+        // 通常攻撃も、飛んでいる間は直前の HP を出す。たてで防いだ場合は上で除外済み。
+        const beforeImpact = values.members
         values.members = values.members.map((m) => {
           const hit = event.hits.find((h) => h.targetId === m.id)
           return hit === undefined ? m : { ...m, hp: hit.hpAfter }

@@ -314,7 +314,17 @@ describe('v9 → v10 の途中セーブ', () => {
     expect(battleOf(retry).enemyHp).toBe(741)
     const boss = ctx.index.monsterById.get('gouen-volcano')
     if (!boss) throw new Error('ゴウエンがいません')
-    expect(battleMaxHp(boss, { ...battleOf(save), damageDealt: 1 }, BALANCE)).toBe(741)
+    expect(battleMaxHp(boss, { ...battleOf(save), damageDealt: 1 }, BALANCE)).toBe(706)
+  })
+
+  it('さらに古い魔王戦でも前版の最大HPを下限にして割合と経験値を維持する', () => {
+    const down = defeated('kinokon-forest', 'castle')
+    for (const enemyHp of [1119, 1300]) {
+      const save = read(patch(down, { difficulty: 'relaxed', enemyHp, damageDealt: 181 }))
+      const lost = act(save, { type: 'next' }, ctx)
+      expect(outcomeView(lost, ctx)?.dealtRatio).toBeCloseTo((1650 - enemyHp) / 1650)
+      expect(lost.progress.companions[0]?.exp).toBe(38)
+    }
   })
 
   it('旧のんびりの全滅直後を保存し直しても読み込めて、以前の割合で1度だけ経験値を配る', () => {

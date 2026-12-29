@@ -36,6 +36,10 @@ export function DefeatScreen({ state, save, ctx, dispatch, guard }: PlayProps) {
   const training = view.stageIndex === null
   const exit = guard(() => sendGame(dispatch, save, [{ type: 'exit' }]))
   const recommend = view.isBoss && view.advice.recommendRetry
+  const suggestParty =
+    recommend &&
+    save.profile.difficulty === 'relaxed' &&
+    save.progress.companions.length > save.progress.party.length
   const showRetryNote = recommend || view.retryRate !== null
   const growth = growthRows(view, mode, {
     exp: view.exp,
@@ -91,6 +95,11 @@ export function DefeatScreen({ state, save, ctx, dispatch, guard }: PlayProps) {
           {view.isBoss && view.exp > 0 ? (
             <p className="rline ruby-lines msg-em">
               <Ruby text={say(DEFEAT.keepGrowth)} mode={mode} />
+            </p>
+          ) : null}
+          {suggestParty ? (
+            <p className="rline ruby-lines msg-em">
+              <Ruby text={say(DEFEAT.partyHint)} mode={mode} />
             </p>
           ) : null}
         </RewardCard>

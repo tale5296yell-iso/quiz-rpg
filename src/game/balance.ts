@@ -995,38 +995,38 @@ export const BALANCE = {
     },
     'tenmon-observatory': {
       previousRelaxedHp: 468,
-      hp: { relaxed: 491, normal: 1696, challenge: 1840 },
-      attack: { relaxed: 22, normal: 38, challenge: 39 },
+      hp: { relaxed: 536, normal: 1696, challenge: 1840 },
+      attack: { relaxed: 26, normal: 38, challenge: 39 },
     },
     'shokan-library': {
       previousRelaxedHp: 562,
-      hp: { relaxed: 590, normal: 2162, challenge: 2343 },
-      attack: { relaxed: 22, normal: 38, challenge: 39 },
+      hp: { relaxed: 680, normal: 2162, challenge: 2343 },
+      attack: { relaxed: 28, normal: 38, challenge: 39 },
     },
     'gouen-volcano': {
       previousRelaxedHp: 706,
-      hp: { relaxed: 741, normal: 2563, challenge: 3018 },
-      attack: { relaxed: 22, normal: 39 },
+      hp: { relaxed: 870, normal: 2563, challenge: 3018 },
+      attack: { relaxed: 30, normal: 39 },
     },
     'tamategame-seatemple': {
       previousRelaxedHp: 786,
-      hp: { relaxed: 825, normal: 2750, challenge: 3300 },
-      attack: { relaxed: 25, normal: 44, challenge: 45 },
+      hp: { relaxed: 995, normal: 2750, challenge: 3300 },
+      attack: { relaxed: 33, normal: 44, challenge: 45 },
     },
     'nikoperi-toyland': {
       previousRelaxedHp: 858,
-      hp: { relaxed: 901, normal: 3200, challenge: 3720 },
-      attack: { relaxed: 27, normal: 46, challenge: 48 },
+      hp: { relaxed: 1080, normal: 3200, challenge: 3720 },
+      attack: { relaxed: 35, normal: 46, challenge: 48 },
     },
     'amatsubasa-skytemple': {
       previousRelaxedHp: 972,
-      hp: { relaxed: 1021, normal: 3660, challenge: 4230 },
-      attack: { relaxed: 32, normal: 51, challenge: 53 },
+      hp: { relaxed: 1170, normal: 3660, challenge: 4230 },
+      attack: { relaxed: 38, normal: 51, challenge: 53 },
     },
     'shizukazuno-ice': {
       previousRelaxedHp: 1110,
-      hp: { relaxed: 1166, normal: 4130, challenge: 4820 },
-      attack: { relaxed: 34, normal: 54, challenge: 56 },
+      hp: { relaxed: 1320, normal: 4130, challenge: 4820 },
+      attack: { relaxed: 39, normal: 54, challenge: 56 },
     },
     // 魔王だけは、ふつう・ちょうせんの初戦で Lv46・48 前後を目安にする。
     // 2敗後の攻撃補正はそのまま。補正がないのんびりは、前章の HP×攻撃力の 1.5 倍以内。
@@ -1037,8 +1037,8 @@ export const BALANCE = {
     },
     'shizumori-darkforest': {
       previousRelaxedHp: 1272,
-      hp: { relaxed: 1336, normal: 4700, challenge: 5500 },
-      attack: { relaxed: 36, normal: 57, challenge: 59 },
+      hp: { relaxed: 1520, normal: 4700, challenge: 5500 },
+      attack: { relaxed: 40, normal: 57, challenge: 59 },
     },
   },
   party: {

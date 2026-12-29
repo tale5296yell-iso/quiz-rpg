@@ -19,6 +19,7 @@ import { GenreIcon } from '../../components/Icon.tsx'
 import { MonsterFace } from '../../components/MonsterFace.tsx'
 import { Ruby } from '../../components/Ruby.tsx'
 import { Window } from '../../components/Window.tsx'
+import { afterImpact } from '../../effects/afterImpact.ts'
 import { flightMs } from '../../effects/attackSequence.ts'
 import { attackVisual } from '../../effects/attackVisual.ts'
 import { enemyImpact } from '../../effects/enemyVisual.ts'
@@ -77,12 +78,11 @@ export function PartyRow({
   sweepComing,
   foreseen,
 }: RowProps) {
-  // 魔王の予備動作中は直前の HP。攻撃の再生自体を作り直さず、札だけを更新する。
+  // 敵の攻撃が届くまでは直前の HP。攻撃の再生自体を作り直さず、札だけを更新する。
   const [landed, setLanded] = useState<Cue | null>(null)
   useEffect(() => {
     if (!cue?.beforeImpact) return
-    const timer = window.setTimeout(() => setLanded(cue), enemyImpact(cue))
-    return () => window.clearTimeout(timer)
+    return afterImpact(enemyImpact(cue), () => setLanded(cue))
   }, [cue])
   const displayed = cue?.beforeImpact && landed !== cue ? cue.beforeImpact : cue?.members
   if (members.length === 0) return null
@@ -103,7 +103,8 @@ export function PartyRow({
         const jump = strike ? (strike.favorite ? 'face-jump-big' : 'face-jump') : ''
         const aim = fainted ? null : aimLabel(m, foreseen)
         const showAim = aim !== null
-        const priority = fainted ? say(BATTLE.faintedLabel) : aim
+        // 戦闘結果ではすでに気絶していても、札と読み上げには着弾後に反映する。
+        const priority = fainted ? say(BATTLE.faintedLabel) : m.state === 'fainted' ? '' : aim
         const chip = priority ?? memberChip(m, wait, sweepComing)
         const status = priority ?? memberChip(m, wait, sweepComing, 'aria')
         // 知恵比べで仲間に なった瞬間：帯に ぽんと入る（M19 の D9）

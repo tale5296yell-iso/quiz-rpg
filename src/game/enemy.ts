@@ -70,7 +70,12 @@ export function enemyStats(monster: Monster, difficulty: Difficulty, balance: Ba
   const fixed = Object.hasOwn(balance.bossStats, monster.id)
     ? balance.bossStats[monster.id]
     : undefined
-  const attack = fixed?.attack[difficulty] ?? ceilByRate(monster.attack, scale.attack)
+  // のんびりの小さな反撃（森の2〜3など）が切り上げで急に強くなるのを避ける。
+  const attack =
+    fixed?.attack[difficulty] ??
+    (difficulty === 'relaxed'
+      ? Math.round(monster.attack * scale.attack)
+      : ceilByRate(monster.attack, scale.attack))
   if (fixed !== undefined) return { hp: fixed.hp[difficulty], attack }
 
   // 本番の個体IDは「基本ID-エリアID」。通常・レア・修行の全件で検査する。

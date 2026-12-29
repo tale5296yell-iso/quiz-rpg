@@ -307,6 +307,8 @@ describe('sim のボット（M25）', () => {
   it('サービス もんだい：候補の いちばん低い★が botMinStars 以上なら使う。none なら使わない', () => {
     const balance: Balance = {
       ...BALANCE,
+      // 戦闘の長さや乱数に左右されず、必ず使用条件の★2を提示する。
+      difficultyWeights: { ...BALANCE.difficultyWeights, relaxed: [0, 100, 0, 0, 0] },
       spells: { ...BALANCE.spells, saabisu: { ...BALANCE.spells.saabisu, botMinStars: 2 } },
     }
     const c = ctxWith({}, balance)

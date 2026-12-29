@@ -199,15 +199,15 @@ describe('v9 → v10 の途中セーブ', () => {
       [10, 4, 15],
     ] as const) {
       const raw = deepFreeze(old(patch(cave, { enemyHp, damageDealt })))
-      // v10への移行後、現在ののんびりの上限（19×0.78切り上げ）だけを適用する。
-      const restored = read(raw, hp > 15)
-      expect(battleOf(restored)).toMatchObject({ enemyHp: Math.min(15, hp), damageDealt: 19 - hp })
+      // v10への移行後、現在ののんびりの上限（19×0.82切り上げ）だけを適用する。
+      const restored = read(raw, hp > 16)
+      expect(battleOf(restored)).toMatchObject({ enemyHp: Math.min(16, hp), damageDealt: 19 - hp })
       expect(read(restored)).toEqual(restored)
       const file = JSON.stringify({ app: 'shitteru-quest', kind: 'save', save: raw })
       expect(parseImportText(file, ctx)).toEqual({
         ok: true,
         save: restored,
-        repairs: hp > 15 ? ['enemyHpClamped'] : [],
+        repairs: hp > 16 ? ['enemyHpClamped'] : [],
       })
     }
     for (const [enemyHp, damageDealt] of [

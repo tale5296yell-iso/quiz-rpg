@@ -34,7 +34,7 @@ const ctx = createGameContext(content, BALANCE)
 const host = 'shitteru-quest.kondate-home.workers.dev'
 const paused = pausedAreaIds(areas, `https://${host}`)
 const all = areas.map((a) => a.id)
-const firstTwelve = all.slice(0, 12)
+const firstFifteen = all.slice(0, 15)
 const vet = veteran(1000)
 const save = {
   ...vet,
@@ -60,41 +60,50 @@ const game = (state: AppState, ...bodies: ActionBody[]) =>
     via: 'button',
     now,
   })
-it('本番だけ空の神殿から魔王の城まで休止。通常と開発の仮公開先は全域を維持', () => {
-  expect(paused).toEqual(['skytemple', 'ice', 'darkforest', 'castle'])
+it('本番は魔王の城だけ休止。通常と開発の仮公開先は全域を維持', () => {
+  expect(paused).toEqual(['castle'])
   for (const prefix of ['pr-202-', 'pr-202-dev-', 'pr-205-']) {
     const open = pausedAreaIds(areas, `https://${prefix}${host}`)
     expect(open).toEqual([])
     expect(mapSpots(areas, art, save, {}, open).filter((s) => s.playable)).toHaveLength(16)
   }
 })
-it('おもちゃの国クリア後は空の神殿だけ準備中。既に全クリアしていても未公開の道を開かない', () => {
-  for (const ids of [firstTwelve, all]) {
-    const player = { ...save, progress: { ...save.progress, clearedAreaIds: ids } }
+it('闇の森クリア後は魔王の城だけ準備中。既に全クリアしていても未公開の道を開かない', () => {
+  for (const ids of [firstFifteen, all]) {
+    const player = {
+      ...save,
+      tutorial: { ...save.tutorial, seenTips: firstFifteen.map(areaOpenTip) },
+      progress: { ...save.progress, clearedAreaIds: ids },
+      records: { ...save.records, darkforest: { stages: {}, boss: null, clears: 1 } },
+    }
     const spots = mapSpots(areas, art, player, {}, paused)
-    expect(spots.filter((s) => s.playable).map((s) => s.id)).toEqual(firstTwelve)
-    expect(spots.filter((s) => s.marks.soon).map((s) => s.id)).toEqual(['skytemple'])
-    expect(spots.filter((s) => s.marks.here).map((s) => s.id)).toEqual(['toyland'])
-    expect(spots.filter((s) => s.marks.flag).map((s) => s.id)).toEqual(firstTwelve)
-    expect(spots.filter((s) => s.marks.locked)).toHaveLength(3)
-    expect(spots.filter((s) => areaSheet(s) === null)).toHaveLength(12)
-    expect(openedByClear(spots, 'toyland', player)).toBeNull()
-    expect(pendingAreaOpen(spots, player)?.id).not.toBe('skytemple')
-    expect(pendingTrainingOpen(player, ctx, paused)?.id).toBe('toyland')
+    expect(spots.filter((s) => s.playable).map((s) => s.id)).toEqual(firstFifteen)
+    expect(spots.filter((s) => s.marks.soon).map((s) => s.id)).toEqual(['castle'])
+    expect(spots.filter((s) => s.marks.here).map((s) => s.id)).toEqual(['darkforest'])
+    expect(spots.filter((s) => s.marks.flag).map((s) => s.id)).toEqual(firstFifteen)
+    expect(spots.filter((s) => s.marks.locked)).toHaveLength(0)
+    expect(spots.filter((s) => areaSheet(s) === null)).toHaveLength(15)
+    expect(openedByClear(spots, 'darkforest', player)).toBeNull()
+    expect(pendingAreaOpen(spots, player)).toBeNull()
+    expect(pendingTrainingOpen(player, ctx, paused)?.id).toBe('darkforest')
     expect(endingScene(player, () => true, paused)).toBeNull()
   }
 })
-it.each(['library', 'volcano', 'seatemple', 'toyland'])(
+it.each(['library', 'volcano', 'seatemple', 'toyland', 'skytemple', 'ice', 'darkforest'])(
   '本番で直前のエリアをクリアすると %s を遊べる',
   (id) => {
     const ids = all.slice(0, all.indexOf(id))
+    const previous = ids.at(-1)
+    if (!previous) throw Error(id)
     const player = {
       ...save,
       tutorial: { ...save.tutorial, seenTips: ids.map(areaOpenTip) },
+      records: { ...save.records, [previous]: { stages: {}, boss: null, clears: 1 } },
       progress: { ...save.progress, clearedAreaIds: ids },
     }
     const spots = mapSpots(areas, art, player, {}, paused)
     expect(spots.filter((s) => s.playable).map((s) => s.id)).toEqual([...ids, id])
+    expect(openedByClear(spots, previous, player)).toBe(id)
     expect(pendingAreaOpen(spots, player)?.id).toBe(id)
     const state = stages(loaded(player), id)
     expect(state.stageAreaId).toBe(id)
@@ -103,21 +112,23 @@ it.each(['library', 'volcano', 'seatemple', 'toyland'])(
 )
 it('本番では一覧・直接開始・修行・笛を止め、切替拒否時には前の冒険を保つ', () => {
   const state = loaded(save)
-  const prev = loaded(enter(save, ctx, 1, 'toyland'))
+  const prev = loaded(enter(save, ctx, 1, 'darkforest'))
   const early = stages(prev, 'forest')
   for (const id of paused) {
     expect(stages(state, id)).toBe(state)
     expect(game(state, startAction(save, 1, id))).toBe(state)
     expect(game(early, { type: 'exit' }, startAction(save, 1, id))).toBe(early)
-    const allowed = stages(state, 'toyland')
+    const allowed = stages(state, 'darkforest')
     expect(
       game(allowed, { type: 'startTraining', areaId: id, seed: 2, party: save.progress.party }),
     ).toBe(allowed)
     expect(game(allowed, { type: 'blowWhistle', areaId: id, seed: 2 })).toBe(allowed)
   }
-  expect(currentSave(game(state, startAction(save, 1, 'toyland')))?.run?.areaId).toBe('toyland')
+  expect(currentSave(game(state, startAction(save, 1, 'darkforest')))?.run?.areaId).toBe(
+    'darkforest',
+  )
 })
-it.each(['toyland', 'castle'])(
+it.each(['darkforest', 'castle'])(
   '別のエリア（%s）の続きがあっても、開いた森の一覧から森の笛だけを吹ける',
   (id) => {
     const player = enter(
@@ -139,7 +150,7 @@ it.each(['toyland', 'castle'])(
     )
     const early = stages(loaded(player), 'forest')
     const body = { type: 'blowWhistle', areaId: 'forest', seed: 3 } as const
-    const elsewhere = stages(early, 'toyland')
+    const elsewhere = stages(early, 'darkforest')
     expect(game(elsewhere, body)).toBe(elsewhere)
     const blown = game(early, body)
     expect(blown).toMatchObject({ route: 'stages', stageAreaId: 'forest' })
@@ -155,10 +166,10 @@ it.each(['toyland', 'castle'])(
   },
 )
 
-it('途中の戦闘・修行は再開を止め、休止解除でそのまま再開。確認後の前半への切替は可能', () => {
+it('途中の戦闘・修行は再開を止め、休止解除でそのまま再開。確認後の別のエリアへの切替は可能', () => {
   const training = act(
     save,
-    { type: 'startTraining', areaId: 'skytemple', party: save.progress.party, seed: 1 },
+    { type: 'startTraining', areaId: 'castle', party: save.progress.party, seed: 1 },
     ctx,
   )
   const forest = areas[0]
@@ -169,7 +180,9 @@ it('途中の戦闘・修行は再開を止め、休止解除でそのまま再�
     expect(appReducer(state, resume)).toBe(state)
     expect(currentSave(state)).toBe(player)
     expect(appReducer(loaded(player, []), resume).route).toBe('play')
-    expect(mapSpots(areas, art, player, {}, paused).find((s) => s.marks.here)?.id).toBe('toyland')
+    expect(mapSpots(areas, art, player, {}, paused).find((s) => s.marks.here)?.id).toBe(
+      'darkforest',
+    )
     expect(stageAction(stageSelectView(player, forest, ctx, paused), 0, player)).toBe('switch')
     const early = stages(state, 'forest')
     expect(currentSave(game(early, { type: 'exit' }, startAction(player)))?.run?.areaId).toBe(
@@ -179,14 +192,14 @@ it('途中の戦闘・修行は再開を止め、休止解除でそのまま再�
 })
 
 it.each([true, false])(
-  '空の神殿の決着直後から前半へ切替。確定時だけ勝敗を一度反映する（正解 %s）',
+  '魔王の城の決着直後から森へ切替。確定時だけ勝敗を一度反映する（正解 %s）',
   (correct) => {
     const team = veteran(999999)
     let pending = enter(
       { ...team, progress: { ...team.progress, clearedAreaIds: all } },
       ctx,
       1,
-      'skytemple',
+      'castle',
     )
     for (let i = 0; i < 100; i++) {
       pending = (correct ? answerRight : answerWrong)(choose(pending, ctx), ctx)
@@ -197,7 +210,7 @@ it.each([true, false])(
     const expected = act(pending, { type: 'next' }, ctx)
     expect(expected.run?.battle?.phase).toBe(correct ? 'won' : 'lost')
     const state = stages(loaded(pending), 'forest')
-    for (const area of areas.slice(0, 12)) {
+    for (const area of areas.slice(0, 15)) {
       const view = stageSelectView(pending, area, ctx, paused)
       expect(stageAction(view, 0, pending)).toBe('switch')
     }
@@ -213,7 +226,7 @@ it.each([true, false])(
     const moved = appReducer(state, sent)
     const after = currentSave(moved)
     expect(after?.run?.areaId).toBe('forest')
-    expect(after?.progress.lossStreaks.skytemple).toEqual(expected.progress.lossStreaks.skytemple)
+    expect(after?.progress.lossStreaks.castle).toEqual(expected.progress.lossStreaks.castle)
     expect(after?.progress.companions).toEqual(expected.progress.companions)
     expect(after?.bestiary).toMatchObject(expected.bestiary)
     expect(appReducer(moved, sent)).toBe(moved)

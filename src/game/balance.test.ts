@@ -18,6 +18,10 @@ describe('BALANCE の整合', () => {
     }
   })
 
+  it('のんびりの敵の強さを調整しても、★1〜5の出現率は変えない', () => {
+    expect(BALANCE.difficultyWeights.relaxed).toEqual([70, 20, 7, 2, 1])
+  })
+
   it('難易度が上がるほど、★の期待値が上がる', () => {
     const expected = DIFFICULTIES.map((d) =>
       BALANCE.difficultyWeights[d].reduce((sum, w, i) => sum + (w * (i + 1)) / 100, 0),
@@ -58,9 +62,9 @@ describe('BALANCE の整合', () => {
     expect(normal.perLevel).toBeGreaterThanOrEqual(frail.perLevel)
   })
 
-  it('敵の強さの倍率は、のんびり はHPのみ軽くし、難易度が上がるほど下がらない（M19 の D13）', () => {
+  it('敵の強さの倍率は、難易度が上がるほど下がらない（M19 の D13）', () => {
     const { relaxed, normal, challenge } = BALANCE.enemyScale
-    expect(relaxed).toEqual({ hp: 0.78, attack: 1 })
+    expect(relaxed).toEqual({ hp: 0.82, attack: 1.05 })
     expect(normal.hp).toBeGreaterThanOrEqual(relaxed.hp)
     expect(challenge.hp).toBeGreaterThanOrEqual(normal.hp)
     expect(normal.attack).toBeGreaterThanOrEqual(relaxed.attack)

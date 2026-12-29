@@ -305,6 +305,11 @@ describe('v9 → v10 の途中セーブ', () => {
     const lost = act(read(save), { type: 'next' }, ctx)
     expect(outcomeView(lost, ctx)?.dealtRatio).toBeCloseTo(640 / 706)
     expect(lost.progress.companions[0]?.exp).toBe(190)
+    // 旧HP1177から7削った後、前版で残HPだけが706に切り詰められた戦闘。
+    const capped = read(patch(down, { difficulty: 'relaxed', enemyHp: 706, damageDealt: 7 }))
+    const after = act(capped, { type: 'next' }, ctx)
+    expect(outcomeView(after, ctx)?.dealtRatio).toBeCloseTo(7 / 713)
+    expect(after.progress.companions[0]?.exp).toBe(2)
     const retry = act(act(lost, { type: 'retryBoss' }, ctx), { type: 'advance' }, ctx)
     expect(battleOf(retry).enemyHp).toBe(741)
     const boss = ctx.index.monsterById.get('gouen-volcano')

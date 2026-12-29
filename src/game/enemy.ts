@@ -97,12 +97,15 @@ function areaHp(monster: Monster, difficulty: Difficulty, balance: Balance): num
 export function battleMaxHp(monster: Monster, battle: BattleState, balance: Balance): number {
   const hp = enemyStats(monster, battle.difficulty, balance).hp
   const total = battle.enemyHp + battle.damageDealt
-  // 引き上げ前からの戦闘は旧版の最大HPと一致したときだけ、その値で割合と敗北経験値を計算する。
+  // 前版で残HPが切り詰められたぬしは、累積ダメージとの合計が前版の最大HPより大きくなる。
+  // その場合も前版の分母（最大HPと合計の大きい方）を維持する。
   if (battle.difficulty === 'relaxed' && total < hp && total > 0) {
     const previous = battle.isBoss
       ? balance.bossStats[monster.id]?.previousRelaxedHp
       : ceilByRate(areaHp(monster, battle.difficulty, balance), balance.previousRelaxedHpScale)
-    if (total === previous) return total
+    if (previous !== undefined && total >= previous && battle.enemyHp <= previous) {
+      return battle.isBoss ? total : previous
+    }
   }
   return battle.isBoss ? Math.max(hp, total) : hp
 }

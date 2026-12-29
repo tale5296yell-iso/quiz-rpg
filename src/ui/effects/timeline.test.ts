@@ -248,6 +248,7 @@ describe('buildTimeline', () => {
         hit ? runOf(sweepAsked).members.map((m) => m.hp) : undefined,
       )
       expect(block?.enemyHitMs).toBeUndefined()
+      expect(block?.beforeImpact).toBeUndefined()
     },
   )
 
@@ -345,7 +346,22 @@ describe('buildTimeline', () => {
     expect(cues.find((c) => c.kind === 'enemyAttack')?.typed).toBe(true)
   })
 
-  it('不正解：× → てきの こうげき（仲間の HP はこうげきの cue で減り、ねらわれた子を揺らす）', () => {
+  it.each([false, true])('敵の通常攻撃とため攻撃は着弾まで気絶前のHPを保つ（倍速 %s）', (fast) => {
+    const save = withMembersHp(enter(), 1)
+    for (const charging of [false, true]) {
+      const run = { ...runOf(save), battle: { ...battleOf(save), charging } }
+      const asked = choose({ ...save, run }, ctx)
+      const answered = answerWrong(asked, ctx)
+      const hit = buildTimeline(asked, answered, ctx, fast).find((c) => c.effect === 'memberHit')
+      if (!hit) throw new Error('攻撃がありません')
+      expect(hit.kind).toBe(charging ? 'enemyStrong' : 'enemyAttack')
+      expect(enemyImpact(hit)).toBe(fast ? 150 : 300)
+      expect(hit.beforeImpact?.[0]?.hp).toBe(1)
+      expect(hit.members[0]?.hp).toBe(0)
+    }
+  })
+
+  it('不正解：× → てきの こうげき（ねらわれた子を揺らす）', () => {
     const asked = choose(enter(), ctx, 'ikimono')
     const answered = answerWrong(asked, ctx)
     const cues = buildTimeline(asked, answered, ctx)

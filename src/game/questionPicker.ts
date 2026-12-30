@@ -7,7 +7,7 @@ import { at } from './array.ts'
 import type { Balance } from './balance.ts'
 import { type GameContext, genreStarsKey, isGeneratedGenre } from './context.ts'
 import { rollStars } from './difficulty.ts'
-import { nextInt, type RngResult, type RngState, sample, shuffle } from './random.ts'
+import { nextInt, pickWeighted, type RngResult, type RngState, sample, shuffle } from './random.ts'
 import { generateSansu, isGeneratedQuestionId } from './sansu/index.ts'
 import { type Difficulty, type GenreId, STARS, type Stars } from './types.ts'
 
@@ -110,29 +110,22 @@ type PlayerStats = Save['questions']['stats']
 function weightedQuestion(
   rng: RngState,
   pool: readonly Question[],
+  balance: Balance,
   stats?: PlayerStats,
 ): RngResult<Question> {
+  const [fresh, missed, once, known] = balance.questionWeights
   const weights = pool.map(({ id }) => {
     const stat = stats?.[id]
-    if (!stat?.shown) return 4
-    if (!stat.correct) return 3
-    return stat.correct === 1 ? 2 : 1
+    if (!stat?.shown) return fresh
+    if (!stat.correct) return missed
+    return stat.correct === 1 ? once : known
   })
   // 同じ重みなら以前と同じ範囲・乱数で引く。
   if (weights.every((w) => w === weights[0])) {
     const [index, next] = nextInt(rng, 0, pool.length - 1)
     return [at(pool, index), next]
   }
-  const [draw, next] = nextInt(
-    rng,
-    1,
-    weights.reduce((sum, w) => sum + w, 0),
-  )
-  let cumulative = 0
-  const index = weights.findIndex((w) => {
-    cumulative += w
-    return cumulative >= draw
-  })
+  const [index, next] = pickWeighted(rng, weights)
   return [at(pool, index), next]
 }
 
@@ -162,7 +155,7 @@ export function pickHandmadeQuestion(
 ): RngResult<PickedQuestion | null> {
   const found = findCandidates(genre, stars, seenIds, recentIds, ctx, difficulty)
   if (found === null) return [null, rng]
-  const [question, next] = weightedQuestion(rng, found.candidates, stats)
+  const [question, next] = weightedQuestion(rng, found.candidates, ctx.balance, stats)
   if (!found.resetSeen) return [{ question, seenIds }, next]
   // のんびりの復習では、ほかの★の既出記録を残す。
   const resetPool =
@@ -336,5 +329,5 @@ export function pickSwapQuestion(
   const notRecent = pool.filter((q) => !recent.has(q.id))
   const candidates = fresh.length > 0 ? fresh : notRecent.length > 0 ? notRecent : pool
   if (candidates.length === 0) return [null, rng]
-  return weightedQuestion(rng, candidates, stats)
+  return weightedQuestion(rng, candidates, ctx.balance, stats)
 }

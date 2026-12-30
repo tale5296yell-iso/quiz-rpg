@@ -9,6 +9,7 @@ import {
   makeGenreOptions,
   pickHandmadeQuestion,
   pickQuestion,
+  pickSwapQuestion,
   recordCorrect,
   recordShown,
   resolveStars,
@@ -324,6 +325,18 @@ describe('プレイヤーごとの出題履歴', () => {
     c: { shown: 2, correct: 1 },
     d: { shown: 2, correct: 2 },
   }
+  it('同率に設定すると通常・べつのみちの両方で履歴に左右されない', () => {
+    const equal = ctxWith(pool, { ...BALANCE, questionWeights: [1, 1, 1, 1] })
+    const current = q('d', 2)
+    for (let i = 0; i < 100; i++) {
+      expect(pickQuestion(i, 'ikimono', 2, [], [], equal, 'normal', stats)).toEqual(
+        pickQuestion(i, 'ikimono', 2, [], [], equal),
+      )
+      expect(pickSwapQuestion(i, current, [], [], equal, stats)).toEqual(
+        pickSwapQuestion(i, current, [], [], equal),
+      )
+    }
+  })
   it('同じ★では未表示、正解なし、正解1回、正解2回以上を4:3:2:1で引く', () => {
     const counts: Record<string, number> = {}
     for (let seed = 0; seed < 10000; seed++) {

@@ -4,6 +4,7 @@
 import { toPlainText } from '../../../data/furigana.ts'
 import type { ArtCatalog } from '../../../data/schema.ts'
 import { generatedQuestionId, isGeneratedQuestionId } from '../../../game/sansu/index.ts'
+import { SHUFFLE_MULTIPLIER } from '../../../game/shufflePanel.ts'
 import type { DisplayMode, GenreId, PreparedKind, Stars } from '../../../game/types.ts'
 import { STARS } from '../../../game/types.ts'
 import { BATTLE } from '../../../text/battle.ts'
@@ -101,6 +102,7 @@ export function MessageWindow({
   next,
 }: Props) {
   const question = view.question
+  const shuffle = view.battle.phase === 'question' && view.battle.current?.shuffleBonus
   const afterBattle = cue?.kind === 'playerDefeated'
   const tab: { genre: GenreId; stars: Stars } | null =
     question !== null && win === null && !afterBattle
@@ -114,8 +116,12 @@ export function MessageWindow({
       ariaLive="polite"
     >
       {tab !== null ? (
-        <div className="msg-tab">
-          {view.battle.phase === 'question' ? (
+        <div className={shuffle ? 'msg-tab shuffle-reveal' : 'msg-tab'}>
+          {shuffle ? (
+            <span className="shuffle-rate">
+              <span className="sr-only">{say(BATTLE.shuffle)}</span>×{SHUFFLE_MULTIPLIER}
+            </span>
+          ) : view.battle.phase === 'question' ? (
             <span className="msg-kind">
               <Ruby text={say(BATTLE.questionHead)} mode={mode} />
             </span>

@@ -1,3 +1,4 @@
+import { visiblePanels } from './shufflePanel.ts'
 // いそ の スキル（v0.3 までの呪文）を使えるか、効き目の量（design.md 4.8、M19 の D6）。
 // MP はなく、使うと クールタイム（答えた回数）を待つ。覚えているかは、倒した ぬし の数から決める（N7）。
 // 使っても ターンは消費しない（敵は攻撃しない）。効き目がない場面では使えない。
@@ -171,19 +172,22 @@ export function saabisuOptions(
   const battle = run?.battle
   if (run === null || run === undefined || battle === null || battle === undefined) return null
   let lowered = 0
-  const options = battle.genreOptions.map((o): GenreOption => {
+  const options = battle.genreOptions.map((o, i): GenreOption => {
     const stars = o.stars
     if (stars === undefined) return o
     const below = STARS.find((s) => s === stars - 1)
     if (below === undefined) return o
-    const resolved: Stars = resolveStars(
-      o.genre,
-      below,
-      save.questions.seenIds,
-      run.recentQuestionIds,
-      ctx,
-      battle.difficulty,
-    )
+    const resolved: Stars =
+      i === battle.shuffleIndex
+        ? below
+        : resolveStars(
+            o.genre,
+            below,
+            save.questions.seenIds,
+            run.recentQuestionIds,
+            ctx,
+            battle.difficulty,
+          )
     if (resolved >= stars) return o
     lowered += 1
     return { genre: o.genre, stars: resolved }
@@ -240,7 +244,7 @@ export function erabiboshiGenres(save: Save, ctx: GameContext): GenreId[] {
   const battle = run?.battle
   if (run === null || run === undefined || battle === null || battle === undefined) return []
   if (run.mode !== 'stage' || battle.isTutorial || battle.phase !== 'selectGenre') return []
-  const offered = battle.genreOptions.map((o) => o.genre)
+  const offered = visiblePanels(battle).map((o) => o.genre)
   return ctx.index.availableGenres.filter((g) => !offered.includes(g))
 }
 

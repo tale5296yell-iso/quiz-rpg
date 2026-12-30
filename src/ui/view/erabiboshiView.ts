@@ -7,12 +7,14 @@ import type { Save } from '../../data/saveSchema.ts'
 import type { GameContext } from '../../game/context.ts'
 import { activeFavorites } from '../../game/party.ts'
 import { isFavoriteKnown, isWeaknessKnown } from '../../game/save.ts'
+import { changedPanels, visiblePanels } from '../../game/shufflePanel.ts'
 import { canCast, erabiboshiGenres, erabiboshiOptions } from '../../game/spells.ts'
 import type { GenreId, Stars } from '../../game/types.ts'
 
 /** 選ぶ窓の札の1つ（ジャンルを選ぶ段の札と同じ印。色だけで示さず、字を添える） */
-export type ErabiboshiChoice = {
-  readonly genre: GenreId
+export type ErabiboshiChoice<G extends GenreId | null = GenreId> = {
+  readonly genre: G
+  readonly losesShuffle?: boolean
   /** ★（★の先出しが無ければ null）。2段目は、替えたら付く★（1段目の枠の★。問題が無ければ近い★） */
   readonly stars: Stars | null
   /** 分かっている敵の弱点 */
@@ -27,12 +29,12 @@ export type ErabiboshiPickerView =
   /** 1段目：今の候補から、替える枠を選ぶ（index は候補の番号） */
   | {
       readonly stage: 'from'
-      readonly slots: readonly (ErabiboshiChoice & { readonly index: number })[]
+      readonly slots: readonly (ErabiboshiChoice<GenreId | null> & { readonly index: number })[]
     }
   /** 2段目：今の候補に無いジャンルから、替えた後のジャンルを選ぶ（from は1段目で選んだ枠） */
   | {
       readonly stage: 'to'
-      readonly from: ErabiboshiChoice & { readonly index: number }
+      readonly from: ErabiboshiChoice<GenreId | null> & { readonly index: number }
       readonly genres: readonly ErabiboshiChoice[]
     }
 
@@ -55,19 +57,27 @@ export function erabiboshiPickerView(
   const resisted =
     monster !== undefined && isFavoriteKnown(save, monster.id) ? monster.favorite : null
   const favorites = activeFavorites(run.members, ctx)
-  const choice = (genre: GenreId, stars: Stars | undefined): ErabiboshiChoice => ({
+  const choice = <G extends GenreId | null>(
+    genre: G,
+    stars: Stars | undefined,
+  ): ErabiboshiChoice<G> => ({
     genre,
     stars: stars ?? null,
-    isWeakness: genre === weakness,
-    isFavorite: favorites.includes(genre),
-    isResisted: genre === resisted,
+    isWeakness: genre !== null && genre === weakness,
+    isFavorite: genre !== null && favorites.includes(genre),
+    isResisted: genre !== null && genre === resisted,
   })
-  const slots = battle.genreOptions.map((o, i) => ({ ...choice(o.genre, o.stars), index: i }))
+  const slots = visiblePanels(battle).map((o, i) => ({ ...choice(o.genre, o.stars), index: i }))
   const from = index === null ? undefined : slots[index]
   if (from === undefined) return { stage: 'from', slots }
   const genres = erabiboshiGenres(save, ctx).flatMap((genre) => {
-    const next = erabiboshiOptions(save, from.index, genre, ctx)?.[from.index]
-    return next === undefined ? [] : [choice(genre, next.stars)]
+    const options = erabiboshiOptions(save, from.index, genre, ctx)
+    if (!options) return []
+    const after = changedPanels(save, run, battle, options, ctx, from.index)
+    const next = after.genreOptions[from.index]
+    if (!next) return []
+    const losesShuffle = battle.shuffleIndex !== undefined && after.shuffleIndex === undefined
+    return [{ ...choice(genre, next.stars), losesShuffle }]
   })
   return { stage: 'to', from, genres }
 }

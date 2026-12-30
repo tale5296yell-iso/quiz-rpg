@@ -487,10 +487,11 @@ describe('M27 の知らせ：ほしよみ は ためた子の技の名前で、�
       progress: { ...v.progress, clearedAreaIds: ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'] },
     })
     const options = battleOf(save).genreOptions
-    const from = options[0]?.genre
+    const index = options.findIndex((_, i) => i !== battleOf(save).shuffleIndex)
+    const from = options[index]?.genre
     const genre = ctx.index.availableGenres.find((g) => !options.some((o) => o.genre === g))
     if (from === undefined || genre === undefined) throw new Error('前提が合いません')
-    const used = act(save, { type: 'castSpell', spell: 'erabiboshi', index: 0, genre }, ctx)
+    const used = act(save, { type: 'castSpell', spell: 'erabiboshi', index, genre }, ctx)
     const cues = buildTimeline(save, used, ctx)
     expect(cues.map((c) => c.kind)).toEqual(['erabiboshi'])
     const names = { from: genreLabel(from), genre: genreLabel(genre) }

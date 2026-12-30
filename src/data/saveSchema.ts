@@ -200,7 +200,7 @@ export const GameEventSchema = z.discriminatedUnion('type', [
     z.strictObject({
       type: z.literal('spellCast'),
       spell: z.literal('erabiboshi'),
-      from: GenreIdSchema,
+      from: GenreIdSchema.nullable(),
       genre: GenreIdSchema,
     }),
     /**

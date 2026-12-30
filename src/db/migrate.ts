@@ -291,6 +291,15 @@ export function migrateSave(raw: unknown, options: MigrateOptions = {}): Migrate
   const start = versionOf(raw)
   if (start === null) return { ok: false, reason: 'noVersion' }
   if (start > current) return { ok: false, reason: 'newerVersion' }
+  if (
+    start < 14 &&
+    isObject(raw) &&
+    Array.isArray(raw.events) &&
+    raw.events.some(
+      (e) => isObject(e) && e.type === 'spellCast' && e.spell === 'erabiboshi' && e.from === null,
+    )
+  )
+    return { ok: false, reason: 'invalid' }
   if (start < 14 && isObject(raw) && isObject(raw.run) && isObject(raw.run.battle)) {
     const battle = raw.run.battle
     if ('shuffleIndex' in battle || (isObject(battle.current) && 'shuffleBonus' in battle.current))

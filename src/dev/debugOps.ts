@@ -89,7 +89,7 @@ function winningMove(save: Save): ActionBody | null {
   const battle = save.run?.battle
   if (save.run === null || battle === undefined) return null
   if (battle === null) return { type: 'advance' }
-  const genre = battle.genreOptions[0]?.genre
+  const genre = battle.genreOptions.find((_, i) => i !== battle.shuffleIndex)?.genre
   switch (battle.phase) {
     case 'selectGenre':
       return genre === undefined ? null : { type: 'chooseGenre', genre }

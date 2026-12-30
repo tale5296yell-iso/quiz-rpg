@@ -70,6 +70,16 @@ import { nextFloat, nextInt, type RngState, seedRng, shuffle } from './random.ts
 import { ceilByRate } from './rate.ts'
 import { recordSansuAnswer } from './sansu/history.ts'
 import { lossStreakOf } from './save.ts'
+import {
+  allyPanels,
+  boostShuffle,
+  changedPanels,
+  dealPanels,
+  drawShuffle,
+  ordinaryPanels,
+  shuffleAlternates,
+  visiblePanels,
+} from './shufflePanel.ts'
 import { modernSkills } from './skillRules.ts'
 import {
   applyFavoriteCall,
@@ -136,6 +146,7 @@ export type ActionBody =
     }
   | { readonly type: 'advance' }
   | { readonly type: 'exit' }
+  | { readonly type: 'chooseShuffle'; readonly index: number }
   | { readonly type: 'chooseGenre'; readonly genre: GenreId }
   | { readonly type: 'answer'; readonly choice: string }
   /**
@@ -251,6 +262,13 @@ function apply(save: Save, action: Action, ctx: GameContext): Outcome | null {
 
   switch (battle.phase) {
     case 'selectGenre':
+      if (action.type === 'chooseShuffle') {
+        if (battle.shuffleIndex === undefined || battle.shuffleIndex !== action.index) return null
+        const q = drawShuffle(save, run, battle, ctx)
+        return q
+          ? showQuestion(c, q, q.stars, save.questions.seenIds, run.rngState, true)
+          : refreshOptions(c)
+      }
       if (action.type === 'chooseGenre') return chooseGenre(c, action.genre)
       if (action.type === 'castSpell') return castSpell(c, action.spell, action)
       if (action.type === 'useSkill') return applySkill(c, action.companionId)
@@ -722,7 +740,11 @@ function startBattle(
         ...save.bestiary,
         [monsterId]: known ?? { status: 'met', defeated: 0, favoriteKnown: false },
       },
-      run: { ...run, rngState: rng, battle: { ...battle, genreOptions } },
+      run: {
+        ...run,
+        rngState: rng,
+        battle: dealPanels(save, run, { ...battle, genreOptions }, rng, ctx),
+      },
     },
     events: [
       {
@@ -746,13 +768,16 @@ function refreshOptions(c: BattleCtx): Outcome {
     c.ctx,
   )
   return {
-    save: { ...c.save, run: { ...c.run, rngState: rng, battle: { ...c.battle, genreOptions } } },
+    save: {
+      ...c.save,
+      run: { ...c.run, rngState: rng, battle: { ...ordinaryPanels(c.battle), genreOptions } },
+    },
     events: [{ type: 'genreOptionsRefreshed' }],
   }
 }
 
 function chooseGenre(c: BattleCtx, genre: GenreId): Outcome | null {
-  const option = c.battle.genreOptions.find((o) => o.genre === genre)
+  const option = visiblePanels(c.battle).find((o) => o.genre === genre)
   if (option === undefined) return null
   if (!c.ctx.index.availableGenres.includes(genre)) return refreshOptions(c)
 
@@ -780,11 +805,23 @@ function chooseGenre(c: BattleCtx, genre: GenreId): Outcome | null {
     c.save.questions.stats,
   )
   if (picked === null) return refreshOptions(c)
-  const [choiceOrder, r2] = shuffleChoices(r1, picked.question)
+  return showQuestion(c, picked.question, drawnStars, picked.seenIds, r1, false)
+}
+
+function showQuestion(
+  c: BattleCtx,
+  question: CurrentQuestion['question'],
+  drawnStars: CurrentQuestion['drawnStars'],
+  seenIds: readonly string[],
+  rng: RngState,
+  bonus: boolean,
+): Outcome {
+  const { genre } = question
+  const [choiceOrder, r2] = shuffleChoices(rng, question)
   const recorded = recordShown(
-    { ...c.save.questions, seenIds: [...picked.seenIds] },
+    { ...c.save.questions, seenIds: [...seenIds] },
     c.run.recentQuestionIds,
-    picked.question,
+    question,
     c.ctx.balance.recentQuestionWindow,
   )
   return {
@@ -796,11 +833,12 @@ function chooseGenre(c: BattleCtx, genre: GenreId): Outcome | null {
         rngState: r2,
         recentQuestionIds: recorded.recentIds,
         battle: {
-          ...c.battle,
+          ...ordinaryPanels(c.battle),
           phase: 'question',
           questionCount: c.battle.questionCount + 1,
           current: {
-            question: picked.question,
+            question,
+            ...(bonus ? { shuffleBonus: true as const } : {}),
             drawnStars,
             choiceOrder,
             removed: [],
@@ -809,7 +847,7 @@ function chooseGenre(c: BattleCtx, genre: GenreId): Outcome | null {
         },
       },
     },
-    events: [{ type: 'questionShown', genre, drawnStars, stars: picked.question.stars }],
+    events: [{ type: 'questionShown', genre, drawnStars, stars: question.stars }],
   }
 }
 
@@ -879,7 +917,8 @@ function finishAnswer(
       { genre: question.genre, stars: question.stars, correct, weakness },
     ],
   }
-  const answeredCurrent: CurrentQuestion = { ...current, answered: choice }
+  const { shuffleBonus, ...ordinary } = current
+  const answeredCurrent: CurrentQuestion = { ...ordinary, answered: choice }
   if (c.battle.isTutorial) {
     return answerTutorial(c, base, answeredCurrent, choice, correct, weakness)
   }
@@ -896,12 +935,13 @@ function finishAnswer(
     const prepared = c.battle.prepared
     // 仲間は1匹ずつ攻撃する（M19 の N17）
     const calculate = attackForTurn(c.save, c.ctx)
-    const attack = calculate({
+    const normalAttack = calculate({
       genre: question.genre,
       stars: question.stars,
       weakness,
       resisted,
     })
+    const attack = shuffleBonus ? boostShuffle(normalAttack) : normalAttack
     const damage = attack.total
     const favorite = attack.hits.some((h) => h.favorite)
     const enemyHp = Math.max(0, c.battle.enemyHp - damage)
@@ -1346,14 +1386,20 @@ function resolveResult(c: BattleCtx): Outcome | null {
         ...c.run,
         rngState: rng,
         // よびなおし は1ターンに1回、仲間のスキルは1匹1ターン1回（新しいターンで、また使える）
-        battle: {
-          ...c.battle,
-          phase: 'selectGenre',
-          genreOptions,
-          current: null,
-          rerolled: false,
-          skillUsers: [],
-        },
+        battle: dealPanels(
+          c.save,
+          c.run,
+          {
+            ...c.battle,
+            phase: 'selectGenre',
+            genreOptions,
+            current: null,
+            rerolled: false,
+            skillUsers: [],
+          },
+          rng,
+          c.ctx,
+        ),
       },
     },
     events: [],
@@ -1695,7 +1741,7 @@ function applySkill(c: BattleCtx, companionId: string): Outcome | null {
     } else if (prepared) battle = { ...battle, prepared }
     if (plan) {
       if (plan.options) {
-        battle = { ...battle, genreOptions: [...plan.options] }
+        battle = allyPanels(c.save, c.run, battle, [...plan.options], c.ctx)
         events.push({ type: 'genreOptionsRefreshed' })
       }
       run = {
@@ -1823,7 +1869,7 @@ function applySkill(c: BattleCtx, companionId: string): Outcome | null {
       if (result === null) return null
       const [genreOptions, rng] = result
       run = { ...run, rngState: rng }
-      battle = { ...battle, genreOptions }
+      battle = allyPanels(c.save, c.run, battle, genreOptions, c.ctx)
       events.push({ type: 'genreOptionsRefreshed' })
       break
     }
@@ -1840,7 +1886,7 @@ function applySkill(c: BattleCtx, companionId: string): Outcome | null {
       if (result === null) return null
       const [genreOptions, rng] = result
       run = { ...run, rngState: rng }
-      battle = { ...battle, genreOptions }
+      battle = allyPanels(c.save, c.run, battle, genreOptions, c.ctx)
       events.push({ type: 'genreOptionsRefreshed' })
       break
     }
@@ -2027,12 +2073,16 @@ function castSpell(
         tutorialStarsOf(c.battle, c.monster),
         { seenIds: c.save.questions.seenIds, recentIds: c.run.recentQuestionIds },
         c.ctx,
-        c.battle.genreOptions.map((o) => o.genre),
+        visiblePanels(c.battle).flatMap((o) => (o.genre ? [o.genre] : [])),
       )
       return {
         save: {
           ...c.save,
-          run: { ...run, rngState: rng, battle: { ...c.battle, genreOptions, rerolled: true } },
+          run: {
+            ...run,
+            rngState: rng,
+            battle: { ...ordinaryPanels(c.battle), genreOptions, rerolled: true },
+          },
         },
         events: [{ type: 'spellCast', spell }, { type: 'genreOptionsRefreshed' }],
       }
@@ -2047,14 +2097,18 @@ function castSpell(
       // 今の問題を、同じジャンル・同じ★の別の問題に替える（M23 の D7）。★の先出しの★（drawnStars）は そのまま
       const current = c.battle.current
       if (current === null) return null
-      const [question, r1] = pickSwapQuestion(
-        c.run.rngState,
-        current.question,
-        c.save.questions.seenIds,
-        c.run.recentQuestionIds,
-        c.ctx,
-        c.save.questions.stats,
-      )
+      const alternates = shuffleAlternates(c.save, c.ctx)
+      const [index, next] = nextInt(c.run.rngState, 0, Math.max(0, alternates.length - 1))
+      const [question, r1] = alternates.length
+        ? ([at(alternates, index), next] as const)
+        : pickSwapQuestion(
+            c.run.rngState,
+            current.question,
+            c.save.questions.seenIds,
+            c.run.recentQuestionIds,
+            c.ctx,
+            c.save.questions.stats,
+          )
       if (question === null) return null
       const [choiceOrder, r2] = shuffleChoices(r1, question)
       const recorded = recordShown(
@@ -2073,7 +2127,14 @@ function castSpell(
             recentQuestionIds: recorded.recentIds,
             battle: {
               ...c.battle,
-              current: { ...current, question, choiceOrder, removed: [], answered: null },
+              current: {
+                drawnStars: current.drawnStars,
+                ...(alternates.length ? { shuffleBonus: true as const } : {}),
+                question,
+                choiceOrder,
+                removed: [],
+                answered: null,
+              },
             },
           },
         },
@@ -2103,7 +2164,7 @@ function castSpell(
       return {
         save: {
           ...c.save,
-          run: { ...run, battle: { ...c.battle, genreOptions: result.options } },
+          run: { ...run, battle: changedPanels(c.save, c.run, c.battle, result.options, c.ctx) },
         },
         events: [{ type: 'spellCast', spell, lowered: result.lowered }],
       }
@@ -2135,11 +2196,17 @@ function castSpell(
     }
     case 'erabiboshi': {
       // えらびぼし（M27 の D3 の案 D）：候補 index の枠を genre に替える。★は その枠の★のまま（乱数を引かない）
-      const from = c.battle.genreOptions[swap.index ?? -1]?.genre
+      const from = visiblePanels(c.battle)[swap.index ?? -1]?.genre
       const genreOptions = erabiboshiOptions(c.save, swap.index, swap.genre, c.ctx)
       if (genreOptions === null || from === undefined || swap.genre === undefined) return null
       return {
-        save: { ...c.save, run: { ...run, battle: { ...c.battle, genreOptions } } },
+        save: {
+          ...c.save,
+          run: {
+            ...run,
+            battle: changedPanels(c.save, c.run, c.battle, genreOptions, c.ctx, swap.index),
+          },
+        },
         events: [
           { type: 'spellCast', spell, from, genre: swap.genre },
           { type: 'genreOptionsRefreshed' },

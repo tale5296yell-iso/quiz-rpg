@@ -9,6 +9,7 @@ import type { Save } from '../../data/saveSchema.ts'
 import { BALANCE } from '../../game/balance.ts'
 import type { ActionBody } from '../../game/run.ts'
 import { spellsLearnedOnWin } from '../../game/save.ts'
+import { visiblePanels } from '../../game/shufflePanel.ts'
 import { DEFAULT_DEVICE } from '../device/deviceSettings.ts'
 import { WIN_INPUT_GUARD_MS } from '../effects/playback.ts'
 import { UI_TIP } from '../view/battleView.ts'
@@ -77,12 +78,16 @@ function answer(state: AppState, correct: boolean): AppState {
   return game(state, [{ type: 'answer', choice }])
 }
 
+function chooseVisible(state: AppState, genre?: string) {
+  const options = visiblePanels(battle(state))
+  const pick = options.find((o) => o.genre === genre) ?? options.find((o) => o.genre !== null)
+  if (!pick?.genre) throw new Error('候補がありません')
+  return game(state, [{ type: 'chooseGenre', genre: pick.genre }])
+}
+
 /** 1ターン（ジャンルを選び、答えて、つぎへ） */
 function turn(state: AppState, correct: boolean, genre?: string): AppState {
-  const options = battle(state).genreOptions
-  const pick = options.find((o) => o.genre === genre) ?? options[0]
-  if (pick === undefined) throw new Error('候補がありません')
-  const asked = game(state, [{ type: 'chooseGenre', genre: pick.genre }])
+  const asked = chooseVisible(state, genre)
   return game(answer(asked, correct), [{ type: 'next' }])
 }
 
@@ -365,9 +370,29 @@ describe('appReducer：二重の操作（C3）', () => {
     expect(answers).toHaveLength(1)
   })
 
+  it('シャッフルを連打しても実ジャンルで1問だけ記録する', () => {
+    const state = enterForest(veteranReady())
+    const index = battle(state).shuffleIndex
+    if (index === undefined) throw new Error('シャッフル札がありません')
+    const action: AppAction = {
+      type: 'game',
+      seq: saveOf(state).eventSeq,
+      bodies: [{ type: 'chooseShuffle', index }],
+      via: 'button',
+      now: clock,
+    }
+    const once = dispatch(state, action)
+    expect(dispatch(once, action)).toBe(once)
+    const q = battle(once).current?.question
+    if (!q) throw new Error('出題されていません')
+    expect(saveOf(once).questions.stats[q.id]?.shown).toBe(1)
+    const genres = once.playtestLog.players.p1?.entries.filter((e) => e.type === 'genre')
+    expect(genres).toMatchObject([{ genre: q.genre, stars: q.stars }])
+  })
+
   it('いやしを同じ seq で2回押しても、1回しか唱えない', () => {
     let s = enterForest(veteranReady())
-    s = game(s, [{ type: 'chooseGenre', genre: battle(s).genreOptions[0]?.genre ?? 'ikimono' }])
+    s = chooseVisible(s)
     s = withHp(game(answer(s, false), [{ type: 'next' }]), 2)
     const action: AppAction = {
       type: 'game',
@@ -389,7 +414,7 @@ describe('appReducer：説明の記録（D24・C10）', () => {
   /** 仲間（キノコン）のいる戦闘で、不正解の結果表示まで */
   function afterWrong(): AppState {
     let s = enterForest(veteranReady())
-    s = game(s, [{ type: 'chooseGenre', genre: battle(s).genreOptions[0]?.genre ?? 'ikimono' }])
+    s = chooseVisible(s)
     return answer(s, false)
   }
 
@@ -399,7 +424,7 @@ describe('appReducer：説明の記録（D24・C10）', () => {
     const lowered = withHp(s, 10, ['healIntro'])
     s = game(lowered, [{ type: 'next' }])
     expect(saveOf(s).tutorial.seenTips).not.toContain(UI_TIP.healIntroShown)
-    s = game(s, [{ type: 'chooseGenre', genre: battle(s).genreOptions[0]?.genre ?? 'ikimono' }])
+    s = chooseVisible(s)
     expect(saveOf(s).tutorial.seenTips).toContain(UI_TIP.healIntroShown)
     const tips = s.playtestLog.players.p1?.entries.filter((e) => e.type === 'tip') ?? []
     expect(tips.map((e) => (e.type === 'tip' ? e.tip : ''))).toContain(UI_TIP.healIntroShown)
@@ -508,8 +533,7 @@ describe('appReducer：その他', () => {
   function wonWith(exp: number): AppState {
     let s = enterForest(veteranReady(exp))
     while (battle(s).phase !== 'result' || battle(s).enemyHp > 0) {
-      const genre = battle(s).genreOptions[0]?.genre ?? 'ikimono'
-      s = answer(game(s, [{ type: 'chooseGenre', genre }]), true)
+      s = answer(chooseVisible(s), true)
       if (battle(s).enemyHp > 0) s = game(s, [{ type: 'next' }])
     }
     clock += 1000
@@ -578,9 +602,7 @@ describe('appReducer：その他', () => {
     expect(fast.device.fastBattle).toBe(true)
     expect(fast.players).toBe(s.players)
     expect(fast.content).toBe(s.content)
-    const option = battle(fast).genreOptions[0]
-    if (!option) throw new Error('候補がありません')
-    const asked = game(fast, [{ type: 'chooseGenre', genre: option.genre }])
+    const asked = chooseVisible(fast)
     const current = battle(asked).current
     if (!current) throw new Error('出題中ではありません')
     const hit = dispatch(asked, {

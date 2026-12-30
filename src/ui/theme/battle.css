@@ -544,6 +544,19 @@
 .cmd .cbtn:not(.gbtn) > .ruby-lines {
   font-size: 17px;
 }
+/* 左端の余白に印を置き、長い答えやふりがなと重ねない。 */
+.cmd .cbtn-mark {
+  left: -7px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 20px;
+  border-radius: 8px;
+  background: #08171f;
+  font-size: 14px;
+  line-height: 1;
+}
 /* 答えの4択は ふわっと出る（ジャンルから問題に変わったことが目でわかるように。押せるのは出てから約0.45秒後。
    いその指摘 2026-12-11：ジャンルを2回押して誤答した） */
 .cmd-answers .cbtn {

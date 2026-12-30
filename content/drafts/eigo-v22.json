@@ -1,0 +1,268 @@
+[
+  {
+    "draftId": "draft-eigo-2202",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "キャンプで 「テント」を {張|は}ろう。どんな もの？",
+    "correct": "{中|なか}で {寝|ね}る {布|ぬの}の {家|いえ}",
+    "wrong": [
+      "{体|からだ}に {巻|ま}く {毛布|もうふ}",
+      "{荷物|にもつ}を {運|はこ}ぶ {大|おお}きな {袋|ふくろ}",
+      "{雨|あめ}の {日|ひ}に {着|き}る {上着|うわぎ}"
+    ],
+    "explanation": "{英語|えいご}で {書|か}くと tent。{棒|ぼう}や ロープなどで {支|ささ}えて {立|た}てるよ。",
+    "warn": "出典：ケンブリッジ英和辞典「tent」https://dictionary.cambridge.org/dictionary/english-japanese/tent"
+  },
+  {
+    "draftId": "draft-eigo-2203",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "「パズル」で {一枚|いちまい}の {絵|え}を {作|つく}るよ。どう する？",
+    "correct": "ピースを {組|く}む",
+    "wrong": [
+      "{筆|ふで}で {色|いろ}を {塗|ぬ}る",
+      "{糸|いと}で {模様|もよう}を {縫|ぬ}う",
+      "{紙|かみ}を {細|こま}かく ちぎる"
+    ],
+    "explanation": "{英語|えいご}の puzzle には、{頭|あたま}を {使|つか}って {解|と}く なぞなぞなども {含|ふく}まれるよ。",
+    "warn": "出典：ケンブリッジ英和辞典「puzzle」https://dictionary.cambridge.org/dictionary/english-japanese/puzzle"
+  },
+  {
+    "draftId": "draft-eigo-2204",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "プレゼントの {箱|はこ}に 「リボン」。どんな {飾|かざ}り？",
+    "correct": "{結|むす}べる {細長|ほそなが}い {布|ぬの}",
+    "wrong": [
+      "{絵|え}が {動|うご}く カード",
+      "{音|おと}が {鳴|な}る {小|ちい}さな {鈴|すず}",
+      "{丸|まる}く {膨|ふく}らむ {風船|ふうせん}"
+    ],
+    "explanation": "{英語|えいご}で {書|か}くと ribbon。{髪|かみ}に {結|むす}ぶ リボンも {同|おな}じ {言葉|ことば}だよ。",
+    "warn": "出典：ケンブリッジ英和辞典「ribbon」https://dictionary.cambridge.org/dictionary/english-japanese/ribbon"
+  },
+  {
+    "draftId": "draft-eigo-2205",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "ズボンの 「ベルト」は {体|からだ}の どこに {巻|ま}く？",
+    "correct": "{腰|こし}",
+    "wrong": [
+      "{首|くび}",
+      "{手首|てくび}",
+      "{足首|あしくび}"
+    ],
+    "explanation": "{英語|えいご}で {書|か}くと belt。{車|くるま}の シートベルトにも この {言葉|ことば}が {入|はい}って いるね。",
+    "warn": "出典：ケンブリッジ英和辞典「belt」https://dictionary.cambridge.org/dictionary/english-japanese/belt"
+  },
+  {
+    "draftId": "draft-eigo-2206",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "{動物園|どうぶつえん}で gorilla の {看板|かんばん}。どの {動物|どうぶつ}？",
+    "correct": "ゴリラ",
+    "wrong": [
+      "チンパンジー",
+      "オランウータン",
+      "マントヒヒ"
+    ],
+    "explanation": "gorilla の {終|お}わりの 3{文字|もじ}は lla。l を 2つ {重|かさ}ねるのが ポイントだよ。",
+    "warn": "出典：ケンブリッジ英和辞典「gorilla」https://dictionary.cambridge.org/dictionary/english-japanese/gorilla"
+  },
+  {
+    "draftId": "draft-eigo-2207",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "{給食|きゅうしょく}の tomato soup。{何|なん}の スープ？",
+    "correct": "トマト",
+    "wrong": [
+      "コーン",
+      "カボチャ",
+      "ジャガイモ"
+    ],
+    "explanation": "tomato を {見|み}て みよう。{初|はじ}めと {終|お}わりに to が あるね。",
+    "warn": "出典：ケンブリッジ英和辞典「tomato」https://dictionary.cambridge.org/dictionary/english-japanese/tomato"
+  },
+  {
+    "draftId": "draft-eigo-2208",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "「ギターを {弾|ひ}く」の ギターを {英語|えいご}で {書|か}くと？",
+    "correct": "guitar",
+    "wrong": [
+      "violin",
+      "trumpet",
+      "flute"
+    ],
+    "explanation": "エレキギターは {英語|えいご}で electric guitar と {言|い}うよ。",
+    "warn": "出典：ケンブリッジ英和辞典「guitar」https://dictionary.cambridge.org/dictionary/english-japanese/guitar"
+  },
+  {
+    "draftId": "draft-eigo-2209",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "{森|もり}で {見|み}た two deer。{何|なに}が 2{頭|とう} いた？",
+    "correct": "シカ",
+    "wrong": [
+      "クマ",
+      "ウマ",
+      "イノシシ"
+    ],
+    "explanation": "1{頭|とう}でも 2{頭|とう}でも deer。{数|かず}が {増|ふ}えても、{後|うし}ろに s を {付|つ}けないんだ。",
+    "warn": "出典：ケンブリッジ英和辞典「deer」https://dictionary.cambridge.org/dictionary/english-japanese/deer"
+  },
+  {
+    "draftId": "draft-eigo-2210",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "おもちゃの {箱|はこ}に doll。{中|なか}に あるのは？",
+    "correct": "{人形|にんぎょう}",
+    "wrong": [
+      "{積|つ}み{木|き}",
+      "ミニカー",
+      "{絵本|えほん}"
+    ],
+    "explanation": "{子|こ}どもが {遊|あそ}ぶ {人|ひと}の {形|かたち}を した おもちゃだよ。{着|き}せ{替|か}え{人形|にんぎょう}も doll なんだ。",
+    "warn": "出典：ケンブリッジ英和辞典「doll」https://dictionary.cambridge.org/dictionary/english-japanese/doll"
+  },
+  {
+    "draftId": "draft-eigo-2211",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "{寒|さむ}い {日|ひ}に winter jacket。どれを {選|えら}ぶ？",
+    "correct": "{冬|ふゆ}の {上着|うわぎ}",
+    "wrong": [
+      "{毛糸|けいと}の {帽子|ぼうし}",
+      "{厚手|あつで}の ズボン",
+      "{長|なが}い {靴下|くつした}"
+    ],
+    "explanation": "jacket は シャツなどの {上|うえ}に {着|き}る {服|ふく}だよ。{日本語|にほんご}でも ジャケットと {呼|よ}ぶね。",
+    "warn": "出典：ケンブリッジ英和辞典「jacket」https://dictionary.cambridge.org/dictionary/english-japanese/jacket"
+  },
+  {
+    "draftId": "draft-eigo-2212",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "{公園|こうえん}で 「Let's go on the swing!」。どれに {乗|の}る？",
+    "correct": "ブランコ",
+    "wrong": [
+      "シーソー",
+      "{三輪車|さんりんしゃ}",
+      "{一輪車|いちりんしゃ}"
+    ],
+    "explanation": "swing には 「{揺|ゆ}れる」という {意味|いみ}も あるよ。{座|すわ}って こぐと {前後|ぜんご}に {揺|ゆ}れるね。",
+    "warn": "出典：ケンブリッジ英和辞典「swing」https://dictionary.cambridge.org/dictionary/english-japanese/swing"
+  },
+  {
+    "draftId": "draft-eigo-2213",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "It's noisy here. ここは どんな {所|ところ}？",
+    "correct": "{騒|さわ}がしい",
+    "wrong": [
+      "{薄暗|うすぐら}い",
+      "{蒸|む}し{暑|あつ}い",
+      "{風|かぜ}が {強|つよ}い"
+    ],
+    "explanation": "{大|おお}きな {音|おと}や {声|こえ}が たくさん {聞|き}こえて くる ときに {使|つか}うよ。",
+    "warn": "出典：ケンブリッジ英和辞典「noisy」https://dictionary.cambridge.org/dictionary/english-japanese/noisy"
+  },
+  {
+    "draftId": "draft-eigo-2214",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "She waved goodbye. {別|わか}れ{際|ぎわ}に {何|なに}を した？",
+    "correct": "{手|て}を {振|ふ}った",
+    "wrong": [
+      "お{辞儀|じぎ}を した",
+      "{握手|あくしゅ}を した",
+      "{投|な}げキスを した"
+    ],
+    "explanation": "wave は {手|て}を {上|あ}げて {左右|さゆう}に {動|うご}かす こと。{人|ひと}に {気付|きづ}いて ほしい ときにも するね。",
+    "warn": "出典：ケンブリッジ英和辞典「wave」https://dictionary.cambridge.org/dictionary/english-japanese/wave"
+  },
+  {
+    "draftId": "draft-eigo-2215",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "Fetch my bag. かばんを どう して ほしい？",
+    "correct": "{取|と}って きて",
+    "wrong": [
+      "{預|あず}かって いて",
+      "{中|なか}を {調|しら}べて",
+      "{片付|かたづ}けて おいて"
+    ],
+    "explanation": "fetch は {物|もの}を {取|と}りに {行|い}って {持|も}ち{帰|かえ}る こと。{人|ひと}なら {連|つ}れて くる ことだよ。",
+    "warn": "出典：ケンブリッジ英和辞典「fetch」https://dictionary.cambridge.org/ja/dictionary/english-japanese/fetch"
+  },
+  {
+    "draftId": "draft-eigo-2216",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "ジュースを {飲|の}み、「A refill, please.」。{頼|たの}んだのは？",
+    "correct": "お{代|か}わり",
+    "wrong": [
+      "お{会計|かいけい}",
+      "{空|から}の グラス",
+      "{新|あたら}しい ストロー"
+    ],
+    "explanation": "{空|から}に なった グラスなどに、もう {一度|いちど} {飲|の}み{物|もの}を {注|そそ}いで ほしいんだね。",
+    "warn": "出典：ケンブリッジ英和辞典「refill」https://dictionary.cambridge.org/dictionary/english-japanese/refill"
+  },
+  {
+    "draftId": "draft-eigo-2217",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{図書館|としょかん}から Your book is overdue. {借|か}りた {本|ほん}は？",
+    "correct": "{返|かえ}す {日|ひ}を {過|す}ぎた",
+    "wrong": [
+      "{返|かえ}す {日|ひ}が {延|の}びた",
+      "{次|つぎ}の {予約|よやく}が {入|はい}った",
+      "{返却|へんきゃく}の {手続|てつづ}きが {済|す}んだ"
+    ],
+    "explanation": "overdue は {決|き}められた {期限|きげん}を {過|す}ぎて いる こと。{提出|ていしゅつ}が {遅|おく}れた {宿題|しゅくだい}にも {使|つか}うよ。",
+    "warn": "出典：ケンブリッジ英和辞典「overdue」https://dictionary.cambridge.org/ja/dictionary/english-japanese/overdue"
+  },
+  {
+    "draftId": "draft-eigo-2218",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{優勝|ゆうしょう}した {友達|ともだち}に You deserve it! どんな {意味|いみ}？",
+    "correct": "{君|きみ}に ふさわしいよ",
+    "wrong": [
+      "{君|きみ}の おかげだよ",
+      "{次|つぎ}は {僕|ぼく}も {頑張|がんば}るよ",
+      "{約束|やくそく}を {覚|おぼ}えて いてね"
+    ],
+    "explanation": "deserve は それだけの {価値|かち}が ある という こと。{友達|ともだち}の {努力|どりょく}が {実|みの}った ことを {喜|よろこ}んで いるね。",
+    "warn": "出典：ケンブリッジ英和辞典「deserve」https://dictionary.cambridge.org/dictionary/english-japanese/deserve"
+  },
+  {
+    "draftId": "draft-eigo-2219",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "I took her help for granted. どういう {意味|いみ}？",
+    "correct": "{当|あ}たり{前|まえ}と {思|おも}った",
+    "wrong": [
+      "{心|こころ}から {感謝|かんしゃ}した",
+      "{意外|いがい}な ことに {驚|おどろ}いた",
+      "{迷惑|めいわく}だと {感|かん}じた"
+    ],
+    "explanation": "take … for granted は {当|あ}たり{前|まえ}と {思|おも}う こと。{彼女|かのじょ}の {助|たす}けの ありがたさに {気付|きづ}かなかったんだね。",
+    "warn": "出典：ケンブリッジ英和辞典「grant」https://dictionary.cambridge.org/dictionary/english-japanese/grant"
+  },
+  {
+    "draftId": "draft-eigo-2220",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "「ハンモック」で お{昼寝|ひるね}しよう。どんな もの？",
+    "correct": "つるす ベッド",
+    "wrong": [
+      "{床|ゆか}に {敷|し}く マット",
+      "{頭|あたま}を のせる まくら",
+      "{体|からだ}を {包|つつ}む {寝袋|ねぶくろ}"
+    ],
+    "explanation": "{英語|えいご}で {書|か}くと hammock。{木|き}と {木|き}の {間|あいだ}などに {布|ぬの}や {網|あみ}を つるすと、ゆらゆら {揺|ゆ}れるよ。",
+    "warn": "出典：Cambridge Dictionary「hammock」https://dictionary.cambridge.org/dictionary/english/hammock"
+  }
+]

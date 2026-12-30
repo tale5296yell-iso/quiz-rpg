@@ -1,0 +1,352 @@
+[
+  {
+    "draftId": "draft-eigo-2701",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "{机|つくえ}の {上|うえ}に a lamp。{置|お}いて あるのは？",
+    "correct": "ランプ",
+    "wrong": [
+      "ペン",
+      "ノート",
+      "コップ"
+    ],
+    "explanation": "lamp は {明|あ}かりを {付|つ}ける ランプの ことだよ。",
+    "warn": "出典：Cambridge 英和辞典「lamp」 https://dictionary.cambridge.org/ja/dictionary/english-japanese/lamp"
+  },
+  {
+    "draftId": "draft-eigo-2726",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "おもちゃの {箱|はこ}に yo-yo と {書|か}いて あるよ。{中|なか}に あるのは？",
+    "correct": "ヨーヨー",
+    "wrong": [
+      "こま",
+      "けん{玉|だま}",
+      "ビー{玉|だま}"
+    ],
+    "explanation": "yo-yo は、ひもで {上|うえ}や {下|した}に {動|うご}かして {遊|あそ}ぶ ヨーヨーだよ。",
+    "warn": "出典：Cambridge Dictionary「yo-yo」 https://dictionary.cambridge.org/dictionary/learner-english/yo-yo"
+  },
+  {
+    "draftId": "draft-eigo-2727",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "Let’s play chess! {何|なに}を して {遊|あそ}ぶ？",
+    "correct": "チェス",
+    "wrong": [
+      "トランプ",
+      "オセロ",
+      "すごろく"
+    ],
+    "explanation": "chess は、{白|しろ}と {黒|くろ}の マスが ある {盤|ばん}の {上|うえ}で {駒|こま}を {動|うご}かす ゲームだよ。",
+    "warn": "出典：Cambridge Dictionary「chess」 https://dictionary.cambridge.org/dictionary/english-japanese/chess"
+  },
+  {
+    "draftId": "draft-eigo-2704",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "サラダに cabbage を {入|い}れたよ。どの {野菜|やさい}？",
+    "correct": "キャベツ",
+    "wrong": [
+      "ニンジン",
+      "キュウリ",
+      "トマト"
+    ],
+    "explanation": "キャベツは {英語|えいご}で cabbage と {書|か}くよ。",
+    "warn": "出典：Cambridge 英和辞典「cabbage」 https://dictionary.cambridge.org/ja/dictionary/english-japanese/cabbage"
+  },
+  {
+    "draftId": "draft-eigo-2705",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "school uniform を {着|き}て {登校|とうこう}。{着|き}て いるのは？",
+    "correct": "{制服|せいふく}",
+    "wrong": [
+      "{水着|みずぎ}",
+      "パジャマ",
+      "{浴衣|ゆかた}"
+    ],
+    "explanation": "uniform は、みんなで おそろいに する {服|ふく}。school uniform は {学校|がっこう}の {制服|せいふく}だよ。",
+    "warn": "出典：Cambridge 英和辞典「uniform」 https://dictionary.cambridge.org/ja/dictionary/english-japanese/uniform"
+  },
+  {
+    "draftId": "draft-eigo-2706",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "garlic toast の garlic は、どの {食|た}べ{物|もの}？",
+    "correct": "ニンニク",
+    "wrong": [
+      "チーズ",
+      "バター",
+      "ハチミツ"
+    ],
+    "explanation": "garlic は ニンニク。ニンニクの {香|かお}りが する トーストだね。",
+    "warn": "出典：Cambridge 英和辞典「garlic」 https://dictionary.cambridge.org/ja/dictionary/english-japanese/garlic"
+  },
+  {
+    "draftId": "draft-eigo-2707",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "{果物屋|くだものや}さんで a pear を {買|か}ったよ。どの {果物|くだもの}？",
+    "correct": "{洋|よう}ナシ",
+    "wrong": [
+      "リンゴ",
+      "スモモ",
+      "カキ"
+    ],
+    "explanation": "pear は {洋|よう}ナシ。{上|うえ}の {方|ほう}が すぼまった {形|かたち}の ものが {多|おお}いよ。",
+    "warn": "出典：Cambridge 英和辞典「pear」 https://dictionary.cambridge.org/ja/dictionary/english-japanese/pear"
+  },
+  {
+    "draftId": "draft-eigo-2730",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "{公園|こうえん}で sandbox に {行|い}ったよ。どこで {遊|あそ}ぶ？",
+    "correct": "{砂場|すなば}",
+    "wrong": [
+      "ブランコ",
+      "ジャングルジム",
+      "{滑|すべ}り{台|だい}"
+    ],
+    "explanation": "アメリカ{英語|えいご}では、{砂|すな}を {入|い}れた {遊|あそ}び{場|ば}を sandbox と {呼|よ}ぶよ。",
+    "warn": "出典：Cambridge Dictionary「sandbox」 https://dictionary.cambridge.org/dictionary/english/sandbox"
+  },
+  {
+    "draftId": "draft-eigo-2728",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "{洗面所|せんめんじょ}で soap を {使|つか}ったよ。{何|なに}を {使|つか}った？",
+    "correct": "{石|せっ}けん",
+    "wrong": [
+      "くし",
+      "{歯|は}ブラシ",
+      "タオル"
+    ],
+    "explanation": "soap は 「{石|せっ}けん」。{手|て}を {洗|あら}う ときなどに {使|つか}うよ。",
+    "warn": "出典：Cambridge Dictionary「soap」 https://dictionary.cambridge.org/dictionary/english-japanese/soap"
+  },
+  {
+    "draftId": "draft-eigo-2710",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "{遊園地|ゆうえんち}で Entrance の {看板|かんばん}を {見|み}つけたよ。ここは？",
+    "correct": "{入|い}り{口|ぐち}",
+    "wrong": [
+      "{出口|でぐち}",
+      "{売店|ばいてん}",
+      "{休憩所|きゅうけいじょ}"
+    ],
+    "explanation": "entrance は 「{入|い}り{口|ぐち}」。ここから {中|なか}へ {入|はい}れるよ。",
+    "warn": "出典：Cambridge 英和辞典「entrance」 https://dictionary.cambridge.org/ja/dictionary/english-japanese/entrance"
+  },
+  {
+    "draftId": "draft-eigo-2711",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "I fixed my bike. {自転車|じてんしゃ}を どう した？",
+    "correct": "{直|なお}した",
+    "wrong": [
+      "{借|か}りた",
+      "{売|う}った",
+      "{洗|あら}った"
+    ],
+    "explanation": "fix には 「{修理|しゅうり}する」という {意味|いみ}が あるよ。fixed は {過去|かこ}の {形|かたち}だよ。",
+    "warn": "出典：Cambridge 英和辞典「fix」 https://dictionary.cambridge.org/ja/dictionary/english-japanese/fix"
+  },
+  {
+    "draftId": "draft-eigo-2712",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "I invited Ken to my party. ケンを どう した？",
+    "correct": "{招待|しょうたい}した",
+    "wrong": [
+      "{迎|むか}えに {行|い}った",
+      "{紹介|しょうかい}した",
+      "{見送|みおく}った"
+    ],
+    "explanation": "invite は 「{招|まね}く」。パーティーに {来|き}て ほしいと {伝|つた}えたんだよ。",
+    "warn": "出典：Cambridge 英和辞典「invite」 https://dictionary.cambridge.org/ja/dictionary/english-japanese/invite"
+  },
+  {
+    "draftId": "draft-eigo-2713",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "The baby is asleep. {赤|あか}ちゃんの {様子|ようす}は？",
+    "correct": "{眠|ねむ}って いる",
+    "wrong": [
+      "{笑|わら}って いる",
+      "{泣|な}いて いる",
+      "{遊|あそ}んで いる"
+    ],
+    "explanation": "asleep は、もう {眠|ねむ}りに ついて いる {状態|じょうたい}だよ。",
+    "warn": "出典：Cambridge 英和辞典「asleep」 https://dictionary.cambridge.org/ja/dictionary/english-japanese/asleep"
+  },
+  {
+    "draftId": "draft-eigo-2729",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "The king wore a crown. {王様|おうさま}が {身|み}に {着|つ}けたのは？",
+    "correct": "{王冠|おうかん}",
+    "wrong": [
+      "{指輪|ゆびわ}",
+      "{首飾|くびかざ}り",
+      "マント"
+    ],
+    "explanation": "crown は、{王様|おうさま}や {女王様|じょおうさま}が {頭|あたま}に かぶる {冠|かんむり}だよ。",
+    "warn": "出典：Cambridge Dictionary「crown」 https://dictionary.cambridge.org/dictionary/english-japanese/crown"
+  },
+  {
+    "draftId": "draft-eigo-2715",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "a thick book を {借|か}りたよ。どんな {本|ほん}？",
+    "correct": "{厚|あつ}い {本|ほん}",
+    "wrong": [
+      "{薄|うす}い {本|ほん}",
+      "{古|ふる}い {本|ほん}",
+      "{高|たか}い {本|ほん}"
+    ],
+    "explanation": "{本|ほん}や {板|いた}について thick と {言|い}うと、{厚|あつ}みが ある という ことだよ。",
+    "warn": "出典：Cambridge 英和辞典「thick」 https://dictionary.cambridge.org/ja/dictionary/english-japanese/thick"
+  },
+  {
+    "draftId": "draft-eigo-2716",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "She left without her bag. {彼女|かのじょ}が {出|で}かけた とき、かばんは？",
+    "correct": "{持|も}たずに {出|で}た",
+    "wrong": [
+      "{肩|かた}に {掛|か}けた",
+      "{手|て}に {持|も}って いた",
+      "{背負|せお}って いた"
+    ],
+    "explanation": "without は 「〜なしで」。かばんを {持|も}たずに {出|で}かけたんだ。",
+    "warn": "出典：Cambridge 英和辞典「without」 https://dictionary.cambridge.org/ja/dictionary/english-japanese/without"
+  },
+  {
+    "draftId": "draft-eigo-2717",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "Nobody answered the phone. {電話|でんわ}に {出|で}たのは？",
+    "correct": "だれも {出|で}なかった",
+    "wrong": [
+      "{全員|ぜんいん}が {出|で}た",
+      "{1人|ひとり}だけ {出|で}た",
+      "{2人|ふたり}が {出|で}た"
+    ],
+    "explanation": "nobody は 「だれも 〜ない」。{出|で}た {人|ひと}は ゼロだよ。",
+    "warn": "出典：Cambridge 英和辞典「nobody」 https://dictionary.cambridge.org/ja/dictionary/english-japanese/nobody"
+  },
+  {
+    "draftId": "draft-eigo-2718",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "Come back immediately. いつ {戻|もど}って きて ほしい？",
+    "correct": "{今|いま}すぐ",
+    "wrong": [
+      "{来週|らいしゅう}",
+      "{明日|あした}の {朝|あさ}",
+      "{日暮|ひぐ}れに"
+    ],
+    "explanation": "immediately は 「すぐに」。{待|ま}たずに {戻|もど}って ほしいんだね。",
+    "warn": "出典：Cambridge 英和辞典「immediately」 https://dictionary.cambridge.org/ja/dictionary/english-japanese/immediately"
+  },
+  {
+    "draftId": "draft-eigo-2719",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "They canceled the picnic. ピクニックは どう なった？",
+    "correct": "{中止|ちゅうし}に なった",
+    "wrong": [
+      "{始|はじ}まった",
+      "{長引|ながび}いた",
+      "{予定|よてい}より {早|はや}まった"
+    ],
+    "explanation": "cancel は 「{取|と}り{消|け}す」。{予定|よてい}して いた ピクニックを やめたんだ。",
+    "warn": "出典：Cambridge 英和辞典「cancel」 https://dictionary.cambridge.org/ja/dictionary/english-japanese/cancel"
+  },
+  {
+    "draftId": "draft-eigo-2720",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "Compare the two pictures. 2{枚|まい}の {絵|え}を どう する？",
+    "correct": "{見比|みくら}べる",
+    "wrong": [
+      "{描|か}き{直|なお}す",
+      "{裏返|うらがえ}す",
+      "{切|き}り{取|と}る"
+    ],
+    "explanation": "compare は 「{比|くら}べる」。{似|に}た ところや {違|ちが}う ところを {探|さが}すよ。",
+    "warn": "出典：Cambridge 英和辞典「compare」 https://dictionary.cambridge.org/ja/dictionary/english-japanese/compare"
+  },
+  {
+    "draftId": "draft-eigo-2721",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "We protect the forest. {私|わたし}たちは {森|もり}を どう する？",
+    "correct": "{守|まも}る",
+    "wrong": [
+      "{調|しら}べる",
+      "{通|とお}り{抜|ぬ}ける",
+      "{見下|みお}ろす"
+    ],
+    "explanation": "protect は、{危険|きけん}などから 「{守|まも}る」という {意味|いみ}だよ。",
+    "warn": "出典：Cambridge 英和辞典「protect」 https://dictionary.cambridge.org/ja/dictionary/english-japanese/protect"
+  },
+  {
+    "draftId": "draft-eigo-2722",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "Neither answer is right. {答|こた}えが 2つ あるよ。{正|ただ}しいのは？",
+    "correct": "どちらも {違|ちが}う",
+    "wrong": [
+      "{両方|りょうほう}とも {正|ただ}しい",
+      "{一|ひと}つ{目|め}だけ",
+      "{二|ふた}つ{目|め}だけ"
+    ],
+    "explanation": "neither は、2つの うち 「どちらも 〜ない」と {言|い}う ときに {使|つか}うよ。",
+    "warn": "出典：Cambridge 英和辞典「neither」 https://dictionary.cambridge.org/ja/dictionary/english-japanese/neither"
+  },
+  {
+    "draftId": "draft-eigo-2723",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "It is likely to rain. {雨|あめ}が {降|ふ}る {見込|みこ}みは？",
+    "correct": "{降|ふ}る {可能性|かのうせい}が {高|たか}い",
+    "wrong": [
+      "{絶対|ぜったい}に {降|ふ}る",
+      "まず {降|ふ}らない",
+      "{絶対|ぜったい}に {降|ふ}らない"
+    ],
+    "explanation": "likely は 「〜しそうだ」。{必|かなら}ず そう なると {決|き}まった わけでは ないよ。",
+    "warn": "出典：Cambridge 英和辞典「likely」 https://dictionary.cambridge.org/ja/dictionary/english-japanese/likely"
+  },
+  {
+    "draftId": "draft-eigo-2724",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "I took your pen by accident. どんな ふうに ペンを {取|と}った？",
+    "correct": "うっかり",
+    "wrong": [
+      "わざと",
+      "{許可|きょか}を {得|え}て",
+      "{交代|こうたい}で"
+    ],
+    "explanation": "by accident は 「うっかり、{間違|まちが}って」。ここでは {事故|じこ}の {話|はなし}では ないよ。",
+    "warn": "出典：Cambridge 英和辞典「accident」 https://dictionary.cambridge.org/ja/dictionary/english-japanese/accident"
+  },
+  {
+    "draftId": "draft-eigo-2725",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "I miss my old school. {前|まえ}の {学校|がっこう}を どう {思|おも}って いる？",
+    "correct": "{懐|なつ}かしくて {恋|こい}しい",
+    "wrong": [
+      "{戻|もど}るのが {怖|こわ}い",
+      "{思|おも}い{出|だ}したく ない",
+      "{何|なん}とも {思|おも}わない"
+    ],
+    "explanation": "miss には、{離|はな}れて さびしく {思|おも}う という {意味|いみ}も あるよ。",
+    "warn": "出典：Cambridge 英和辞典「miss」 https://dictionary.cambridge.org/ja/dictionary/english-japanese/miss"
+  }
+]

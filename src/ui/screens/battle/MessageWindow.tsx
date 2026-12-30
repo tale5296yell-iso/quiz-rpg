@@ -4,7 +4,6 @@
 import { toPlainText } from '../../../data/furigana.ts'
 import type { ArtCatalog } from '../../../data/schema.ts'
 import { generatedQuestionId, isGeneratedQuestionId } from '../../../game/sansu/index.ts'
-import { SHUFFLE_MULTIPLIER } from '../../../game/shufflePanel.ts'
 import type { DisplayMode, GenreId, PreparedKind, Stars } from '../../../game/types.ts'
 import { STARS } from '../../../game/types.ts'
 import { BATTLE } from '../../../text/battle.ts'
@@ -119,7 +118,7 @@ export function MessageWindow({
         <div className={shuffle ? 'msg-tab shuffle-reveal' : 'msg-tab'}>
           {shuffle ? (
             <span className="shuffle-rate">
-              <span className="sr-only">{say(BATTLE.shuffle)}</span>×{SHUFFLE_MULTIPLIER}
+              <span className="sr-only">{say(BATTLE.shuffle)}</span>×{view.shuffleRate}
             </span>
           ) : view.battle.phase === 'question' ? (
             <span className="msg-kind">

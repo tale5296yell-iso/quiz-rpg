@@ -13,6 +13,7 @@ import type { GenreId, Stars } from '../../game/types.ts'
 
 /** 選ぶ窓の札の1つ（ジャンルを選ぶ段の札と同じ印。色だけで示さず、字を添える） */
 export type ErabiboshiChoice<G extends GenreId | null = GenreId> = {
+  readonly shuffleRate: number
   readonly genre: G
   readonly losesShuffle?: boolean
   /** ★（★の先出しが無ければ null）。2段目は、替えたら付く★（1段目の枠の★。問題が無ければ近い★） */
@@ -62,6 +63,7 @@ export function erabiboshiPickerView(
     stars: Stars | undefined,
   ): ErabiboshiChoice<G> => ({
     genre,
+    shuffleRate: ctx.balance.shuffleMultiplier,
     stars: stars ?? null,
     isWeakness: genre !== null && genre === weakness,
     isFavorite: genre !== null && favorites.includes(genre),

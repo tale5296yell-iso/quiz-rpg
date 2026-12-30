@@ -2,8 +2,9 @@
 
 import { describe, expect, it } from 'vitest'
 import { readyState } from '../../../tests/fixtures/appState.ts'
-import { fixtureContent } from '../../../tests/fixtures/content.ts'
+import { fixtureContent, fixtureContext } from '../../../tests/fixtures/content.ts'
 import { FIRST_COMPANION } from '../../../tests/fixtures/play.ts'
+import { shuffleSaves } from '../../../tests/fixtures/shuffleSave.ts'
 import { normalizePlayerName } from '../../data/playerName.ts'
 import type { Save } from '../../data/saveSchema.ts'
 import { BALANCE } from '../../game/balance.ts'
@@ -625,4 +626,24 @@ describe('appReducer：その他', () => {
     const off = dispatch(s, { type: 'setDevice', device: { ...s.device, sound: false } })
     expect(off.device.sound).toBe(false)
   })
+})
+
+it('★非表示で再開・切り替え時はシャッフルだけを通常枠に戻し、選択済みの印は保つ', () => {
+  const { before, after } = shuffleSaves(fixtureContext())
+  const off = { ...DEFAULT_DEVICE, starPreview: false }
+  const switched = dispatch(readyState([before, after]), { type: 'setDevice', device: off })
+  expect(switched.players[0]?.run?.battle?.shuffleIndex).toBeUndefined()
+  expect(switched.players[1]).toBe(after)
+  const loading = dispatch(
+    { ...readyState(), storage: 'loading' },
+    { type: 'setDevice', device: off },
+  )
+  const resumed = dispatch(loading, {
+    type: 'savesLoaded',
+    players: [before, after],
+    storage: 'ready',
+    skippedIds: [],
+    droppedRunIds: [],
+  })
+  expect(resumed.players).toEqual(switched.players)
 })

@@ -7,7 +7,6 @@ import {
   allyPanels,
   canKeepShuffleBonus,
   changedPanels,
-  SHUFFLE_MULTIPLIER,
   visiblePanels,
 } from '../../game/shufflePanel.ts'
 import { skillPreview } from '../../game/skills.ts'
@@ -95,7 +94,7 @@ export function spellPreview(
         {
           key: spell,
           from: say(BATTLE.shuffle),
-          to: say(BATTLE.shuffleLost, { rate: SHUFFLE_MULTIPLIER }),
+          to: say(BATTLE.shuffleLost, { rate: ctx.balance.shuffleMultiplier }),
         },
       ],
     }

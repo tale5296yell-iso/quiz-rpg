@@ -6,10 +6,8 @@ import { type GameContext, genreStarsKey, isGeneratedGenre } from './context.ts'
 import type { AttackHit } from './damage.ts'
 import { activeFavorites } from './party.ts'
 import { resolveStars } from './questionPicker.ts'
-import { nextFloat, nextInt, seedRng } from './random.ts'
+import { nextFloat, nextInt, pickWeighted, seedRng } from './random.ts'
 import { stageNumber, stageOfRun, stageRecordOf } from './stages.ts'
-
-export const SHUFFLE_MULTIPLIER = 1.3
 
 export function visiblePanels(battle: BattleState) {
   return battle.genreOptions.map((o, i) => ({
@@ -182,13 +180,12 @@ export function drawShuffle(save: Save, run: RunState, battle: BattleState, ctx:
     [...counts].sort((a, b) => a - b),
     Math.floor((counts.length - 1) / 2),
   )
-  const weighted = choices.flatMap((c, i) => (at(counts, i) <= median ? [c, c] : [c]))
-  const [which, next] = nextInt(
+  const weights = counts.map((n) => (n <= median ? ctx.balance.shuffleLowPlayWeight : 1))
+  const [which, next] = pickWeighted(
     seedRng(run.rngState ^ 0x72f246a1 ^ battle.questionCount),
-    0,
-    weighted.length - 1,
+    weights,
   )
-  const pool = at(weighted, which).questions
+  const pool = at(choices, which).questions
   const [id] = nextInt(next, 0, pool.length - 1)
   return at(pool, id)
 }
@@ -207,15 +204,19 @@ export function canKeepShuffleBonus(save: Save, ctx: GameContext) {
   return shuffleAlternates(save, ctx).length > 0
 }
 
-export function boostShuffle(attack: {
-  readonly hits: readonly AttackHit[]
-  readonly total: number
-}) {
+export function boostShuffle(
+  attack: {
+    readonly hits: readonly AttackHit[]
+    readonly total: number
+  },
+  balance: GameContext['balance'],
+) {
   let base = 0,
     total = 0
   const hits = attack.hits.map((hit) => {
     base += hit.damage
-    const boosted = base === 0 ? 0 : Math.max(base + 1, Math.round(base * SHUFFLE_MULTIPLIER))
+    const boosted =
+      base === 0 ? 0 : Math.max(base + 1, Math.round(base * balance.shuffleMultiplier))
     const damage = boosted - total
     total = boosted
     return { ...hit, damage }

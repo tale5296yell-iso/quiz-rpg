@@ -6,7 +6,7 @@ import type { Save } from '../src/data/saveSchema.ts'
 import { BALANCE } from '../src/game/balance.ts'
 import { createGameContext, type GameContext, isGeneratedGenre } from '../src/game/context.ts'
 import { newSave } from '../src/game/save.ts'
-import { SHUFFLE_MULTIPLIER, visiblePanels } from '../src/game/shufflePanel.ts'
+import { visiblePanels } from '../src/game/shufflePanel.ts'
 import { type SimPolicy, simulateArea } from '../src/game/simulate.ts'
 import { DIFFICULTIES } from '../src/game/types.ts'
 import { parseArgs } from './lib/cli.ts'
@@ -105,7 +105,7 @@ function measure(game: GameContext, save: Save, policy: SimPolicy) {
 }
 
 console.log(
-  `森、各${runs}回、シード${seed}〜${seed + runs - 1}、上限${SIM_DEFAULTS.maxQuestions}問。配札抽選${rate(BALANCE.shuffleChance, 1)}、正解時×${SHUFFLE_MULTIPLIER}。`,
+  `森、各${runs}回、シード${seed}〜${seed + runs - 1}、上限${SIM_DEFAULTS.maxQuestions}問。配札抽選${rate(BALANCE.shuffleChance, 1)}、正解時×${BALANCE.shuffleMultiplier}。`,
 )
 console.log(
   '通常は判明済みの弱点、なければ最低★。差ありは森の弱点と算数以外で「知っている」確率を35ポイント下げる（下限0）。',

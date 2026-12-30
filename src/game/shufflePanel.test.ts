@@ -24,7 +24,7 @@ import {
   shuffleAlternates,
   visiblePanels,
 } from './shufflePanel.ts'
-import { erabiboshiGenres, erabiboshiOptions } from './spells.ts'
+import { erabiboshiGenres, erabiboshiOptions, saabisuOptions } from './spells.ts'
 
 const ctx = fixtureContext('full')
 const { before, dealt } = shuffleSaves(ctx)
@@ -133,10 +133,10 @@ describe('シャッフル', () => {
         { by: 'a', damage, favorite: false },
         { by: 'b', damage: 0, favorite: false },
       ]
-      expect(boostShuffle({ hits, total: damage }).total).toBe(want)
+      expect(boostShuffle({ hits, total: damage }, BALANCE).total).toBe(want)
     }
     const hits = ['a', 'b', 'c'].map((by) => ({ by, damage: 3, favorite: false }))
-    expect(boostShuffle({ hits, total: 9 }).hits.map((h) => h.damage)).toEqual([4, 4, 4])
+    expect(boostShuffle({ hits, total: 9 }, BALANCE).hits.map((h) => h.damage)).toEqual([4, 4, 4])
     const right = answerRight(asked, ctx),
       wrong = answerWrong(asked, ctx)
     expect(battleOf(wrong).enemyHp).toBe(battleOf(asked).enemyHp)
@@ -146,4 +146,25 @@ describe('シャッフル', () => {
     expect(attack?.damage).toBe(attack?.hits.reduce((n, h) => n + h.damage, 0))
     expect(battleOf(right).damageDealt).toBe(Math.min(attack?.damage ?? 0, battleOf(asked).enemyHp))
   })
+})
+
+it('サービス問題でシャッフルが通常に戻っても★が下がらなければ消費しない', () => {
+  const b = battleOf(before),
+    run = runOf(before)
+  const save: Save = {
+    ...before,
+    questions: {
+      ...before.questions,
+      seenIds: ctx.content.questions.filter((q) => q.stars === 1).map((q) => q.id),
+    },
+    run: {
+      ...run,
+      battle: {
+        ...b,
+        difficulty: 'normal',
+        genreOptions: b.genreOptions.map((o, i) => (i ? { ...o, stars: 1 } : o)),
+      },
+    },
+  }
+  expect(saabisuOptions(save, ctx)).toBeNull()
 })

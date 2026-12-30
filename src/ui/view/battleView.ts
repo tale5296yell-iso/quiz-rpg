@@ -252,6 +252,7 @@ export type BattleView = {
   readonly rare: boolean
   /** 光らせる いそ の スキル（窓の中。新しいスキルの案内・危険時・ためる攻撃の案内） */
   readonly glowSpell: SpellId | null
+  readonly shuffleRate: number
   readonly genres: readonly GenreButton[]
   readonly question: Question | null
   readonly choices: readonly ChoiceButton[]
@@ -932,6 +933,7 @@ export function battleView(save: Save, ctx: GameContext): BattleView | null {
     shield: battle.shield,
     rare: area !== undefined && isRareMonster(area, monster.id),
     glowSpell: shown.glow ?? null,
+    shuffleRate: ctx.balance.shuffleMultiplier,
     genres:
       battle.phase === 'selectGenre'
         ? genreButtons(

@@ -43,7 +43,15 @@ function ChoiceButton({
   readonly onClick: () => void
 }) {
   if (choice.genre === null)
-    return <ShuffleButton stars={choice.stars} mode={mode} picked={picked} onClick={onClick} />
+    return (
+      <ShuffleButton
+        rate={choice.shuffleRate}
+        stars={choice.stars}
+        mode={mode}
+        picked={picked}
+        onClick={onClick}
+      />
+    )
   return (
     <button
       type="button"

@@ -257,6 +257,8 @@ export type Balance = {
   readonly genreChoicesPerTurn: number
   /** 道中の新しい配札でシャッフルを試す確率 */
   readonly shuffleChance: number
+  readonly shuffleMultiplier: number
+  readonly shuffleLowPlayWeight: number
   /** ★の先出し（design.md 4.3。v0.2 から初期値オン。画面では端末の設定で上書きする） */
   readonly starPreview: boolean
   /** 弱点を突いたときの倍率 */
@@ -937,6 +939,8 @@ export const BALANCE = {
   },
   genreChoicesPerTurn: 4,
   shuffleChance: 0.2,
+  shuffleMultiplier: 1.3,
+  shuffleLowPlayWeight: 2,
   starPreview: true,
   weaknessMultiplier: 2,
   enemyFavoriteResist: 1,

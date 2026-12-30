@@ -4,7 +4,6 @@
 
 import { useEffect, useState } from 'react'
 import { toPlainText } from '../../../data/furigana.ts'
-import { SHUFFLE_MULTIPLIER } from '../../../game/shufflePanel.ts'
 import type { DisplayMode, GenreId, Stars } from '../../../game/types.ts'
 import { BATTLE } from '../../../text/battle.ts'
 import { say } from '../../../text/entry.ts'
@@ -78,6 +77,7 @@ function Grid({
             return (
               <ShuffleButton
                 key="shuffle"
+                rate={view.shuffleRate}
                 stars={g.stars}
                 mode={mode}
                 disabled={playing}
@@ -174,6 +174,7 @@ function Grid({
 
 /** 元のジャンルを受け取らず、通常の4択と選び星で同じ文を読み上げる。 */
 export function ShuffleButton({
+  rate,
   stars,
   mode,
   disabled,
@@ -181,6 +182,7 @@ export function ShuffleButton({
   glow,
   onClick,
 }: {
+  readonly rate: number
   readonly stars: Stars | null
   readonly mode: DisplayMode
   readonly disabled?: boolean
@@ -190,7 +192,7 @@ export function ShuffleButton({
 }) {
   const label = say(BATTLE.shuffle)
   const rank = stars === null ? '' : `★${stars}`
-  const bonus = say(BATTLE.shuffleBonus, { rate: SHUFFLE_MULTIPLIER })
+  const bonus = say(BATTLE.shuffleBonus, { rate })
   return (
     <button
       type="button"

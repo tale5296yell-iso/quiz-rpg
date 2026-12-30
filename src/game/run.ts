@@ -941,7 +941,7 @@ function finishAnswer(
       weakness,
       resisted,
     })
-    const attack = shuffleBonus ? boostShuffle(normalAttack) : normalAttack
+    const attack = shuffleBonus ? boostShuffle(normalAttack, c.ctx.balance) : normalAttack
     const damage = attack.total
     const favorite = attack.hits.some((h) => h.favorite)
     const enemyHp = Math.max(0, c.battle.enemyHp - damage)

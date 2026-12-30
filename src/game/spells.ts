@@ -1,4 +1,4 @@
-import { visiblePanels } from './shufflePanel.ts'
+import { changedPanels, visiblePanels } from './shufflePanel.ts'
 // いそ の スキル（v0.3 までの呪文）を使えるか、効き目の量（design.md 4.8、M19 の D6）。
 // MP はなく、使うと クールタイム（答えた回数）を待つ。覚えているかは、倒した ぬし の数から決める（N7）。
 // 使っても ターンは消費しない（敵は攻撃しない）。効き目がない場面では使えない。
@@ -192,6 +192,19 @@ export function saabisuOptions(
     lowered += 1
     return { genre: o.genre, stars: resolved }
   })
+  // シャッフルの★を下げても未表示候補が足りない場合は通常札に戻る。
+  // 実際に下がらない場合はこの枠を変えず、ほかにも対象がなければ技を消費しない。
+  const i = battle.shuffleIndex
+  if (i !== undefined) {
+    const orig = battle.genreOptions[i]
+    if (orig && options[i] !== orig) {
+      const after = changedPanels(save, run, battle, options, ctx).genreOptions[i]
+      if ((after?.stars ?? Infinity) >= (orig.stars ?? 0)) {
+        options[i] = orig
+        lowered--
+      }
+    }
+  }
   return lowered === 0 ? null : { options, lowered }
 }
 

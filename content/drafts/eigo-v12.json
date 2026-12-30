@@ -1,0 +1,44 @@
+[
+  {
+    "draftId": "draft-eigo-1201",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "ズボンの 「pocket」って、どの {部分|ぶぶん}？",
+    "correct": "ポケット",
+    "wrong": [
+      "ベルト",
+      "ファスナー",
+      "ボタン"
+    ],
+    "explanation": "{服|ふく}に {付|つ}いた {小|ちい}さな {袋|ふくろ}だよ。「in my pocket」なら 「{私|わたし}の ポケットの {中|なか}に」だね。",
+    "warn": "出典：ケンブリッジ英和辞典「pocket」"
+  },
+  {
+    "draftId": "draft-eigo-1202",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "{図工|ずこう}の {時間|じかん}に 「scissors」を {使|つか}うよ。どの {道具|どうぐ}？",
+    "correct": "はさみ",
+    "wrong": [
+      "{定規|じょうぎ}",
+      "{絵|え}の {具|ぐ}",
+      "のり"
+    ],
+    "explanation": "{刃|は}が 2{枚|まい}で {一組|ひとくみ}に なって いるね。はさみ {一丁|いっちょう}は {英語|えいご}で 「a pair of scissors」だよ。",
+    "warn": "出典：ケンブリッジ英和辞典「scissors」"
+  },
+  {
+    "draftId": "draft-eigo-1203",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "「Look at the ceiling.」{部屋|へや}の どこを {見|み}る？",
+    "correct": "{天井|てんじょう}",
+    "wrong": [
+      "{床|ゆか}",
+      "{壁|かべ}",
+      "{窓枠|まどわく}"
+    ],
+    "explanation": "ぐっと {上|うえ}を {向|む}いた ときに {見|み}える {所|ところ}だよ。{天井|てんじょう}の {高|たか}い {部屋|へや}なら 「a room with a high ceiling」だね。",
+    "warn": "出典：ケンブリッジ英和辞典「ceiling」"
+  }
+]

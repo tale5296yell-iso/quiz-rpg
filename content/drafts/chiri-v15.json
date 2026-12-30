@@ -1,0 +1,282 @@
+[
+  {
+    "draftId": "draft-chiri-1501",
+    "genre": "chiri",
+    "stars": 1,
+    "text": "ゾウや キリンを {飼|か}って {見|み}せるのは どこ？",
+    "correct": "{動物園|どうぶつえん}",
+    "wrong": [
+      "{植物園|しょくぶつえん}",
+      "{遊園地|ゆうえんち}",
+      "{美術館|びじゅつかん}"
+    ],
+    "explanation": "{東京|とうきょう}の {上野動物園|うえのどうぶつえん}は {東|ひがし}と {西|にし}に {分|わ}かれて いるよ。「いそっぷ{橋|ばし}」を {渡|わた}って {行|い}き{来|き}できるんだ。",
+    "warn": "出典：東京都恩賜上野動物園「上野動物園について」 https://www.tokyo-zoo.net/ueno/about/、園内マップ https://www.tokyo-zoo.net/zoo/ueno/img/group_information_ueno.pdf#page=7"
+  },
+  {
+    "draftId": "draft-chiri-1502",
+    "genre": "chiri",
+    "stars": 1,
+    "text": "「{道|みち}の {駅|えき}」の {案内図|あんないず}で 「P」の マークは？",
+    "correct": "{駐車場|ちゅうしゃじょう}",
+    "wrong": [
+      "{売店|ばいてん}",
+      "トイレ",
+      "レストラン"
+    ],
+    "explanation": "{車|くるま}を {止|と}めて おく {場所|ばしょ}だよ。{町|まち}の {中|なか}にも 「P」の {看板|かんばん}が {立|た}って いるね。",
+    "warn": "出典：国土交通省「案内板、ホームページ、携帯電話等に使用するピクトグラム記号」駐車場、アップルパーク「P看板とは？」 https://www.mlit.go.jp/road/Michi-no-Eki/pdf/base_guide.pdf#page=11 https://www.applepark.jp/contents/w0007/"
+  },
+  {
+    "draftId": "draft-chiri-1503",
+    "genre": "chiri",
+    "stars": 2,
+    "text": "{沖縄|おきなわ}の {昔|むかし}ながらの {家|いえ}で よく {見|み}る {瓦|かわら}の {色|いろ}は？",
+    "correct": "{赤|あか}",
+    "wrong": [
+      "{青|あお}",
+      "{緑|みどり}",
+      "{紫|むらさき}"
+    ],
+    "explanation": "{台風|たいふう}の {風|かぜ}で {飛|と}ばされないように、{瓦|かわら}を しっくいで しっかり {固|かた}めて いるんだ。",
+    "warn": "出典：沖縄県「気候風土が育んだ 実用性と美を備えた沖縄らしい家」 https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/018/861/churashima475_06.pdf#page=1"
+  },
+  {
+    "draftId": "draft-chiri-1504",
+    "genre": "chiri",
+    "stars": 2,
+    "text": "アメリカの {国旗|こっき}の {青|あお}い {部分|ぶぶん}に {並|なら}ぶ {白|しろ}い {形|かたち}は？",
+    "correct": "{星|ほし}",
+    "wrong": [
+      "{丸|まる}",
+      "{三角|さんかく}",
+      "{四角|しかく}"
+    ],
+    "explanation": "{一|ひと}つ {一|ひと}つが アメリカの {州|しゅう}を {表|あらわ}して いるよ。{州|しゅう}が {増|ふ}えると、{星|ほし}も {増|ふ}えて きたんだ。",
+    "warn": "出典：外務省「北米の国旗」星条旗の星の数と、線の数、米国政府「The American flag and other national symbols」 https://www.mofa.go.jp/mofaj/kids/kokki/files/national_flags_pamphlet.pdf#page=3 https://www.usa.gov/flag"
+  },
+  {
+    "draftId": "draft-chiri-1505",
+    "genre": "chiri",
+    "stars": 2,
+    "text": "{畑|はたけ}の {土|つち}が {舞|ま}うのを {防|ふせ}ぐため、{木|き}を {並|なら}べて {何|なに}を {弱|よわ}める？",
+    "correct": "{強|つよ}い {風|かぜ}",
+    "wrong": [
+      "{大雨|おおあめ}",
+      "{地面|じめん}の {揺|ゆ}れ",
+      "{川|かわ}の {流|なが}れ"
+    ],
+    "explanation": "{北海道|ほっかいどう}の {畑|はたけ}などで {見|み}られる {防風林|ぼうふうりん}だよ。{畑|はたけ}の {土|つち}が {吹|ふ}き{飛|と}ばされるのも {防|ふせ}ぐんだ。",
+    "warn": "出典：林野庁北海道森林管理局「防風林の管理について」第3節 https://www.rinya.maff.go.jp/hokkaido/policy/business/moriwotukuru/attach/pdf/index-3.pdf#page=2"
+  },
+  {
+    "draftId": "draft-chiri-1506",
+    "genre": "chiri",
+    "stars": 3,
+    "text": "{美瑛|びえい}で、{色|いろ}とりどりの {畑|はたけ}が {並|なら}ぶ {丘|おか}の {呼|よ}び{名|な}は？",
+    "correct": "パッチワークの {丘|おか}",
+    "wrong": [
+      "オルゴールの {丘|おか}",
+      "キャンドルの {丘|おか}",
+      "メリーゴーランドの {丘|おか}"
+    ],
+    "explanation": "{小麦|こむぎ}や ジャガイモなど、{畑|はたけ}ごとに {葉|は}の {色|いろ}が {違|ちが}うよ。まるで {布|ぬの}を つなぎ{合|あ}わせたように {見|み}えるんだ。",
+    "warn": "出典：美瑛町観光協会「なぜ『パッチワークの丘』と呼ばれるの？」 https://www.biei-hokkaido.jp/ja/28058"
+  },
+  {
+    "draftId": "draft-chiri-1507",
+    "genre": "chiri",
+    "stars": 2,
+    "text": "{愛媛県|えひめけん}の {今治市|いまばりし}が {産地|さんち}として {有名|ゆうめい}な ものは？",
+    "correct": "タオル",
+    "wrong": [
+      "{歯|は}ブラシ",
+      "スリッパ",
+      "せっけん"
+    ],
+    "explanation": "{地元|じもと}の {川|かわ}の {下|した}を {流|なが}れる {水|みず}が、{綿|めん}の {柔|やわ}らかさを {引|ひ}き{出|だ}すのに {向|む}いて いるんだ。",
+    "warn": "出典：今治タオル工業組合「今治タオルとは」蒼社川の伏流水 https://www.imabaritowel.jp/"
+  },
+  {
+    "draftId": "draft-chiri-1508",
+    "genre": "chiri",
+    "stars": 3,
+    "text": "フランスでも イタリアでも {使|つか}う お{金|かね}の {単位|たんい}は？",
+    "correct": "ユーロ",
+    "wrong": [
+      "ポンド",
+      "ペソ",
+      "ルピー"
+    ],
+    "explanation": "パリで お{釣|つ}りに もらった {硬貨|こうか}を、ローマでも そのまま {使|つか}えるんだよ。",
+    "warn": "出典：欧州連合「Using the euro」 https://europa.eu/youreurope/citizens/travel/carry/using-euro/index_en.htm"
+  },
+  {
+    "draftId": "draft-chiri-1509",
+    "genre": "chiri",
+    "stars": 3,
+    "text": "{西表島|いりおもてじま}の {仲間川|なかまがわ}で、{海|うみ}の {水|みず}が {入|はい}って くる {所|ところ}に {広|ひろ}がる {森|もり}は？",
+    "correct": "マングローブ",
+    "wrong": [
+      "ブナの {森林|しんりん}",
+      "カラマツの {森林|しんりん}",
+      "シラカバの {森林|しんりん}"
+    ],
+    "explanation": "{塩分|えんぶん}の ある {水|みず}でも {育|そだ}つ {木|き}が {集|あつ}まって いるよ。タコの {足|あし}のように {根|ね}を {張|は}る {木|き}も あるんだ。",
+    "warn": "出典：環境省「管内の国立公園」西表石垣国立公園、同「サンゴ礁学習プログラム」マングローブ https://kyushu.env.go.jp/okinawa/park.html https://kyushu.env.go.jp/okinawa/coral_reef_study/mangrove/index.html"
+  },
+  {
+    "draftId": "draft-chiri-1510",
+    "genre": "chiri",
+    "stars": 3,
+    "text": "{町|まち}の {真|ま}ん{中|なか}に 「{湯畑|ゆばたけ}」が ある {群馬県|ぐんまけん}の {温泉|おんせん}は？",
+    "correct": "{草津温泉|くさつおんせん}",
+    "wrong": [
+      "{伊香保温泉|いかほおんせん}",
+      "{四万温泉|しまおんせん}",
+      "{水上温泉|みなかみおんせん}"
+    ],
+    "explanation": "{名物|めいぶつ}の 「{湯|ゆ}もみ」は、{熱|あつ}い お{湯|ゆ}を {水|みず}で {薄|うす}めずに {冷|さ}ますための {工夫|くふう}なんだ。",
+    "warn": "出典：群馬県観光公式サイト「自家用車がなくてもOK！高速バスで行ける群馬の名湯」草津温泉 https://gunma-kanko.jp/features/149"
+  },
+  {
+    "draftId": "draft-chiri-1511",
+    "genre": "chiri",
+    "stars": 3,
+    "text": "{阿波|あわ}おどりの {本場|ほんば}は、{四国|しこく}の どの {県|けん}？",
+    "correct": "{徳島県|とくしまけん}",
+    "wrong": [
+      "{香川県|かがわけん}",
+      "{高知県|こうちけん}",
+      "{愛媛県|えひめけん}"
+    ],
+    "explanation": "{徳島市|とくしまし}では、{初|はじ}めての {人|ひと}も 「にわか{連|れん}」に {加|くわ}わって {一緒|いっしょ}に {踊|おど}れるよ。",
+    "warn": "出典：徳島県観光情報サイト阿波ナビ「にわか連で踊ろう」、ツーリズム徳島「阿波おどりについて」 https://www.awanavi.jp/archives/event/1730 https://tokushima-tour.jp/faq/division/qa-awaodori"
+  },
+  {
+    "draftId": "draft-chiri-1512",
+    "genre": "chiri",
+    "stars": 3,
+    "text": "{大|おお}きな {石|いし}の {像|ぞう}「モアイ」が {並|なら}ぶ チリの {島|しま}は？",
+    "correct": "イースター{島|とう}",
+    "wrong": [
+      "タヒチ{島|とう}",
+      "ニューギニア{島|とう}",
+      "マウイ{島|とう}"
+    ],
+    "explanation": "{火山|かざん}の {活動|かつどう}で できた {島|しま}で、「ラパ・ヌイ」と いう {名前|なまえ}も あるよ。",
+    "warn": "出典：チリ政府観光局「Itinerary through the must-see spots of Rapa Nui」 https://chile.travel/en/itineraries/itinerary-through-the-must-see-spots-of-rapa-nui/"
+  },
+  {
+    "draftId": "draft-chiri-1513",
+    "genre": "chiri",
+    "stars": 3,
+    "text": "{春|はる}に ホタルイカの {漁|りょう}で {知|し}られる {滑川漁港|なめりかわぎょこう}が {面|めん}する {湾|わん}は？",
+    "correct": "{富山湾|とやまわん}",
+    "wrong": [
+      "{若狭湾|わかさわん}",
+      "{駿河湾|するがわん}",
+      "{相模湾|さがみわん}"
+    ],
+    "explanation": "{春|はる}に なると、ホタルイカが {卵|たまご}を {産|う}むために {深|ふか}い {海|うみ}から {岸|きし}に {近|ちか}づいて くるよ。",
+    "warn": "出典：富山県観光公式サイト「富山湾からの春だより、シロエビ・ホタルイカ」、海上保安庁「滑川漁港」 https://www.info-toyama.com/stories/gourmet-spring https://www1.kaiho.mlit.go.jp/KAN9/tori-naru/toyama/07__namerikawa-gyoko.html"
+  },
+  {
+    "draftId": "draft-chiri-1514",
+    "genre": "chiri",
+    "stars": 4,
+    "text": "{針葉樹林|しんようじゅりん}の {地図記号|ちずきごう}は、{何|なん}の {木|き}を {横|よこ}から {見|み}た {形|かたち}？",
+    "correct": "スギ",
+    "wrong": [
+      "マツ",
+      "イチョウ",
+      "カラマツ"
+    ],
+    "explanation": "マツや カラマツが {茂|しげ}る {林|はやし}にも {同|おな}じ {記号|きごう}を {使|つか}うんだ。",
+    "warn": "出典：国土地理院「地図記号：針葉樹林」 https://www.gsi.go.jp/KIDS/map-sign-tizukigou-2022-sinyoujurin.htm"
+  },
+  {
+    "draftId": "draft-chiri-1515",
+    "genre": "chiri",
+    "stars": 4,
+    "text": "{高知県|こうちけん}の {四万十川|しまんとがわ}で、{水|みず}が {増|ふ}えると {水面|すいめん}の {下|した}に {隠|かく}れるよう {造|つく}った {橋|はし}は？",
+    "correct": "{沈下橋|ちんかばし}",
+    "wrong": [
+      "{跳|は}ね{橋|ばし}",
+      "つり{橋|ばし}",
+      "{浮|う}き{橋|はし}"
+    ],
+    "explanation": "{佐田沈下橋|さだちんかばし}には {欄干|らんかん}が ないよ。{水|みず}の {流|なが}れを {受|う}けにくく して、{橋|はし}が {流|なが}されるのを {防|ふせ}ぐんだ。",
+    "warn": "出典：高知県観光情報「こうち旅ネット」佐田沈下橋 https://kochi-tabi.jp/search_spot_sightseeing.html?id=709"
+  },
+  {
+    "draftId": "draft-chiri-1516",
+    "genre": "chiri",
+    "stars": 4,
+    "text": "{鳥取砂丘|とっとりさきゅう}で、{乾|かわ}いた {砂|すな}の {上|うえ}に できる {波|なみ}のような しま{模様|もよう}は？",
+    "correct": "{風紋|ふうもん}",
+    "wrong": [
+      "{砂柱|さちゅう}",
+      "{砂簾|されん}",
+      "{砂州|さす}"
+    ],
+    "explanation": "{風|かぜ}が {砂|すな}を {動|うご}かして {作|つく}るんだ。{模様|もよう}は {形|かたち}を {変|か}えながら、{少|すこ}しずつ {風下|かざしも}へ {移|うつ}って いくよ。",
+    "warn": "出典：鳥取県「砂丘はキャンバスだ！砂と風がつくりだす芸術作品」、鳥取砂丘ビジターセンター「探検マップ」風の芸術 https://www.pref.tottori.lg.jp/153180.htm https://www.sakyu-vc.com/jp/wp-content/uploads/2019/02/tankenmap201810.pdf#page=1"
+  },
+  {
+    "draftId": "draft-chiri-1517",
+    "genre": "chiri",
+    "stars": 4,
+    "text": "トルコで 「{妖精|ようせい}の {煙突|えんとつ}」と {呼|よ}ばれる キノコ{形|がた}の {岩|いわ}が {並|なら}ぶのは？",
+    "correct": "カッパドキア",
+    "wrong": [
+      "パムッカレ",
+      "アンタルヤ",
+      "サフランボル"
+    ],
+    "explanation": "{火山|かざん}の {活動|かつどう}で できた {大地|だいち}が {削|けず}られたんだ。{岩|いわ}を {掘|ほ}って {造|つく}った {住|す}まいや、{地下|ちか}の {町|まち}も {残|のこ}って いるよ。",
+    "warn": "出典：ユネスコ世界遺産センター「Göreme National Park and the Rock Sites of Cappadocia」、トルコ航空「Places to Visit in Cappadocia」 https://whc.unesco.org/en/list/357 https://blog.turkishairlines.com/en/places-to-visit-in-cappadocia/"
+  },
+  {
+    "draftId": "draft-chiri-1518",
+    "genre": "chiri",
+    "stars": 4,
+    "text": "ペルーで ハチドリや サルの {巨大|きょだい}な {地上絵|ちじょうえ}が {残|のこ}る {砂漠|さばく}は？",
+    "correct": "ナスカ{砂漠|さばく}",
+    "wrong": [
+      "アタカマ{砂漠|さばく}",
+      "ナミブ{砂漠|さばく}",
+      "モハーベ{砂漠|さばく}"
+    ],
+    "explanation": "{海岸|かいがん}に {近|ちか}い {乾|かわ}いた {平野|へいや}で、{地面|じめん}の {表面|ひょうめん}を {削|けず}って {線|せん}を {描|えが}いたんだ。クモの {絵|え}も あるよ。",
+    "warn": "出典：ペルー政府観光庁「Flights over the Nasca lines, read them from the air」、ユネスコ世界遺産センター「Lines and Geoglyphs of Nasca and Palpa」 https://www.peru.travel/experiences/fly-over-the-nasca-lines https://whc.unesco.org/en/list/700"
+  },
+  {
+    "draftId": "draft-chiri-1519",
+    "genre": "chiri",
+    "stars": 5,
+    "text": "{秋吉台|あきよしだい}で、{石灰岩|せっかいがん}が {溶|と}けて できた すり{鉢|ばち}{状|じょう}の くぼ{地|ち}は？",
+    "correct": "ドリーネ",
+    "wrong": [
+      "カール",
+      "カルデラ",
+      "クレーター"
+    ],
+    "explanation": "くぼ{地|ち}の {底|そこ}を {畑|はたけ}に した {場所|ばしょ}も あるよ。{周|まわ}りの {草|くさ}を {刈|か}って {土|つち}に {混|ま}ぜ、{野菜|やさい}などを {育|そだ}てて きたんだ。",
+    "warn": "出典：山口県文化財「中尾洞」、Mine秋吉台ジオパーク「帰水のドリーネ畑」 https://bunkazai.pref.yamaguchi.lg.jp/sp/bunkazai/summary.asp?mid=30019 https://mine-geo.com/img/document/sitecard.pdf#page=53"
+  },
+  {
+    "draftId": "draft-chiri-1520",
+    "genre": "chiri",
+    "stars": 5,
+    "text": "オカバンゴ{川|がわ}が {内陸|ないりく}に {大|おお}きな デルタを {作|つく}る アフリカ{南部|なんぶ}の {国|くに}は？",
+    "correct": "ボツワナ",
+    "wrong": [
+      "ジンバブエ",
+      "ザンビア",
+      "モザンビーク"
+    ],
+    "explanation": "{水|みず}が あふれて {平野|へいや}に {広|ひろ}がるのは、{地元|じもと}では {雨|あめ}の {少|すく}ない {乾季|かんき}なんだ。{川|かわ}の {始|はじ}まりは アンゴラの {高地|こうち}だよ。",
+    "warn": "出典：ユネスコ世界遺産センター「Okavango Delta」「Okavango Delta, a Ramsar Site and World Heritage Property」 https://whc.unesco.org/en/list/1432 https://whc.unesco.org/document/176075#page=3"
+  }
+]

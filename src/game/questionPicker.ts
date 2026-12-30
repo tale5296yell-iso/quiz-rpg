@@ -104,6 +104,38 @@ export function starSearchOrder(stars: Stars): Stars[] {
   return [...STARS].sort((a, b) => Math.abs(a - stars) - Math.abs(b - stars) || a - b)
 }
 
+type PlayerStats = Save['questions']['stats']
+
+/** ★・一巡・直近の条件を満たした候補の中でだけ、まだ見ていない問題を優先する。 */
+function weightedQuestion(
+  rng: RngState,
+  pool: readonly Question[],
+  stats?: PlayerStats,
+): RngResult<Question> {
+  const weights = pool.map(({ id }) => {
+    const stat = stats?.[id]
+    if (!stat?.shown) return 4
+    if (!stat.correct) return 3
+    return stat.correct === 1 ? 2 : 1
+  })
+  // 同じ重みなら以前と同じ範囲・乱数で引く。
+  if (weights.every((w) => w === weights[0])) {
+    const [index, next] = nextInt(rng, 0, pool.length - 1)
+    return [at(pool, index), next]
+  }
+  const [draw, next] = nextInt(
+    rng,
+    1,
+    weights.reduce((sum, w) => sum + w, 0),
+  )
+  let cumulative = 0
+  const index = weights.findIndex((w) => {
+    cumulative += w
+    return cumulative >= draw
+  })
+  return [at(pool, index), next]
+}
+
 export type PickedQuestion = {
   readonly question: Question
   /** 手順 (3) で、ジャンルの既出をリセットしたあとの seenIds */
@@ -111,7 +143,7 @@ export type PickedQuestion = {
 }
 
 /**
- * 手作業のジャンルの問題を選ぶ（8.7 の手順 4）。次の順に試し、候補が1件以上になった時点で一様に抽選する。
+ * 手作業のジャンルの問題を選ぶ（8.7 の手順 4）。次の順に試し、候補が1件以上になった時点でプレイヤーの履歴を使って抽選する。
  * (1) (G, ★s) で、seenIds にも recentIds にもないもの
  * (2) 近い★で、(1) と同じ条件のもの
  * (3) ジャンル G の ID を seenIds から除き、(G, ★s) → 近い★の順に、recentIds にないもの
@@ -126,11 +158,11 @@ export function pickHandmadeQuestion(
   recentIds: readonly string[],
   ctx: GameContext,
   difficulty?: Difficulty,
+  stats?: PlayerStats,
 ): RngResult<PickedQuestion | null> {
   const found = findCandidates(genre, stars, seenIds, recentIds, ctx, difficulty)
   if (found === null) return [null, rng]
-  const [index, next] = nextInt(rng, 0, found.candidates.length - 1)
-  const question = at(found.candidates, index)
+  const [question, next] = weightedQuestion(rng, found.candidates, stats)
   if (!found.resetSeen) return [{ question, seenIds }, next]
   // のんびりの復習では、ほかの★の既出記録を残す。
   const resetPool =
@@ -214,12 +246,13 @@ export function pickQuestion(
   recentIds: readonly string[],
   ctx: GameContext,
   difficulty?: Difficulty,
+  stats?: PlayerStats,
 ): RngResult<PickedQuestion | null> {
   if (isGeneratedGenre(genre)) {
     const generated = generateSansu(rng, stars, ctx.balance)
     return [{ question: generated.question, seenIds }, generated.next]
   }
-  return pickHandmadeQuestion(rng, genre, stars, seenIds, recentIds, ctx, difficulty)
+  return pickHandmadeQuestion(rng, genre, stars, seenIds, recentIds, ctx, difficulty, stats)
 }
 
 /** 選択肢（正解とまちがい3つ）を並べ替える */
@@ -283,6 +316,7 @@ export function pickSwapQuestion(
   seenIds: readonly string[],
   recentIds: readonly string[],
   ctx: GameContext,
+  stats?: PlayerStats,
 ): RngResult<Question | null> {
   if (isGeneratedGenre(current.genre)) {
     let next = rng
@@ -302,6 +336,5 @@ export function pickSwapQuestion(
   const notRecent = pool.filter((q) => !recent.has(q.id))
   const candidates = fresh.length > 0 ? fresh : notRecent.length > 0 ? notRecent : pool
   if (candidates.length === 0) return [null, rng]
-  const [index, next] = nextInt(rng, 0, candidates.length - 1)
-  return [at(candidates, index), next]
+  return weightedQuestion(rng, candidates, stats)
 }

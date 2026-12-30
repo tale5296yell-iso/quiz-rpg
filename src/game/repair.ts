@@ -247,6 +247,7 @@ function repairRun(save: Save, ctx: GameContext): RepairResult {
         questions.seenIds,
         recentQuestionIds,
         ctx,
+        questions.stats,
       )
       if (question) {
         const [choiceOrder, rng] = shuffleChoices(next, question)

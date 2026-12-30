@@ -315,3 +315,43 @@ describe('のんびりの復習', () => {
     }
   })
 })
+
+describe('プレイヤーごとの出題履歴', () => {
+  const pool = ['a', 'b', 'c', 'd'].map((id) => q(id, 2))
+  const ctx = ctxWith(pool)
+  const stats = {
+    b: { shown: 1, correct: 0 },
+    c: { shown: 2, correct: 1 },
+    d: { shown: 2, correct: 2 },
+  }
+  it('同じ★では未表示、正解なし、正解1回、正解2回以上を4:3:2:1で引く', () => {
+    const counts: Record<string, number> = {}
+    for (let seed = 0; seed < 10000; seed++) {
+      const [pick, next] = pickQuestion(seed, 'ikimono', 2, [], [], ctx, 'relaxed', stats)
+      const id = pick?.question.id ?? ''
+      counts[id] = (counts[id] ?? 0) + 1
+      if (seed < 100) {
+        const [original, after] = pickQuestion(seed, 'ikimono', 2, [], [], ctx, 'relaxed')
+        expect(next).toBe(after)
+        expect(pickQuestion(seed, 'ikimono', 2, [], [], ctx, 'relaxed', {})).toEqual([
+          original,
+          after,
+        ])
+      }
+    }
+    for (const [id, n] of Object.entries({ a: 4000, b: 3000, c: 2000, d: 1000 }))
+      expect(Math.abs((counts[id] ?? 0) - n)).toBeLessThan(170)
+  })
+  it('未表示でも一巡・直近の除外が先。別のプレイヤーへ履歴を書き込まない', () => {
+    const other = {}
+    for (let i = 0; i < 30; i++) {
+      expect(
+        pickQuestion(i, 'ikimono', 2, ['a', 'b'], ['c'], ctx, 'normal', stats)[0]?.question.id,
+      ).toBe('d')
+      expect(pickQuestion(i, 'ikimono', 2, [], [], ctx, 'normal', other)).toEqual(
+        pickQuestion(i, 'ikimono', 2, [], [], ctx, 'normal'),
+      )
+    }
+    expect(other).toEqual({})
+  })
+})

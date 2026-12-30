@@ -273,7 +273,9 @@ export const CurrentQuestionSchema = z.strictObject({
   question: QuestionSchema,
   /** 抽選した★（在庫がなく近い★の問題を出したときは、question.stars と違う） */
   drawnStars: StarsSchema,
-  /** シャッフル後の並び */
+  /** シャッフル札から出した未回答の問題だけに付ける */
+  shuffleBonus: z.literal(true).optional(),
+  /** 選択肢を並べ替えた順序 */
   choiceOrder: z.array(nonEmpty).length(4),
   /** ふたつけしで消した選択肢 */
   removed: z.array(nonEmpty),
@@ -300,6 +302,8 @@ export const BattleStateSchema = z.strictObject({
   difficulty: DifficultySchema,
   phase: z.enum(BATTLE_PHASES),
   genreOptions: z.array(GenreOptionSchema),
+  /** シャッフル札の位置。genreOptions には通常札に戻すための元の4枚を残す */
+  shuffleIndex: z.int().min(0).max(3).optional(),
   /** この戦闘で出した問題の数 */
   questionCount: count,
   current: CurrentQuestionSchema.nullable(),
@@ -450,7 +454,7 @@ export const QuestionStatSchema = z
 export const SaveSchema = z.strictObject({
   /** crypto.randomUUID()（作るのは画面の側。ロジックは引数で受け取る） */
   id: nonEmpty,
-  schemaVersion: z.literal(13),
+  schemaVersion: z.literal(14),
   updatedAt: count,
   profile: z.strictObject({
     name: nonEmpty,

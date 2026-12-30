@@ -25,7 +25,7 @@ export type NewSaveParams = {
 export function newSave(params: NewSaveParams): Save {
   return {
     id: params.id,
-    schemaVersion: 13,
+    schemaVersion: 14,
     updatedAt: params.now,
     profile: {
       name: params.name,

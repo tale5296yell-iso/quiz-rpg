@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { fixtureContext } from '../../tests/fixtures/content.ts'
 import { veteran } from '../../tests/fixtures/play.ts'
+import { shuffleSaves } from '../../tests/fixtures/shuffleSave.ts'
 import {
   CloudError,
   cloudCreate,
@@ -42,7 +43,12 @@ describe('復元コード', () => {
 })
 
 describe('クラウドとの通信', () => {
-  it('認証値と暗号文だけで作成し、同じ記録の更新でもIVを変え、復元・削除する', async () => {
+  const { before, after } = shuffleSaves(ctx)
+  it.each([
+    ['拠点', save],
+    ['シャッフル選択前', before],
+    ['シャッフル出題中', after],
+  ] as const)('%sを暗号化し、更新でIVを変え、復元・削除する', async (_, save) => {
     let token: string | null = null
     let payload = ''
     const fetch = vi.fn(async (url: string, init: RequestInit) => {

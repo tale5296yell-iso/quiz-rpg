@@ -20,7 +20,8 @@ import { migrateV11toV12 } from './migrateV11.ts'
 // v10 → v11 は進行中のステージと修行だけ旧スキルで続ける
 // v11 → v12 は92面版へ進行・記録・既読印を移し、進行中の敵の並びを保持する
 // v12 → v13 は進行中の戦闘にぬしの技の残数を加える
-export const CURRENT_SCHEMA_VERSION = 13
+// v13 → v14 はシャッフル札と出題中のボーナス印を任意にする
+export const CURRENT_SCHEMA_VERSION = 14
 
 export type Migration = (raw: unknown) => unknown
 
@@ -243,6 +244,11 @@ function migrateV12toV13(raw: unknown): unknown {
   }
 }
 
+/** v13 → v14。旧版の札と出題中の問題はすべて通常扱い。任意の欄は足さない */
+function migrateV13toV14(raw: unknown): unknown {
+  return isObject(raw) ? { ...raw, schemaVersion: 14 } : raw
+}
+
 export const MIGRATIONS: MigrationTable = {
   1: migrateV1toV2,
   2: migrateV2toV3,
@@ -256,6 +262,7 @@ export const MIGRATIONS: MigrationTable = {
   10: migrateV10toV11,
   11: migrateV11toV12,
   12: migrateV12toV13,
+  13: migrateV13toV14,
 }
 
 export type MigrateFailure = 'notObject' | 'noVersion' | 'newerVersion' | 'noMigration' | 'invalid'
@@ -284,9 +291,11 @@ export function migrateSave(raw: unknown, options: MigrateOptions = {}): Migrate
   const start = versionOf(raw)
   if (start === null) return { ok: false, reason: 'noVersion' }
   if (start > current) return { ok: false, reason: 'newerVersion' }
-  if (start < 13 && isObject(raw) && isObject(raw.run) && isObject(raw.run.battle)) {
+  if (start < 14 && isObject(raw) && isObject(raw.run) && isObject(raw.run.battle)) {
     const battle = raw.run.battle
-    if ('tailwind' in battle || 'iceHeart' in battle || 'shadowHide' in battle)
+    if ('shuffleIndex' in battle || (isObject(battle.current) && 'shuffleBonus' in battle.current))
+      return { ok: false, reason: 'invalid' }
+    if (start < 13 && ('tailwind' in battle || 'iceHeart' in battle || 'shadowHide' in battle))
       return { ok: false, reason: 'invalid' }
   }
   let value: unknown = raw

@@ -84,18 +84,18 @@
     "warn": "出典：OpenStax 教科書 College Physics 2e（Molecular Transport Phenomena: Diffusion, Osmosis, and Related Processes） https://raw.githubusercontent.com/openstax/osbooks-college-physics-bundle/main/modules/m42212/index.cnxml"
   },
   {
-    "draftId": "draft-rika-3107",
+    "draftId": "draft-rika-3128",
     "genre": "rika",
     "stars": 2,
-    "text": "{色|いろ}だけ {違|ちが}う {紙|かみ}を {日|ひ}なたに {並|なら}べたよ。{熱|あつ}く なりやすいのは？",
-    "correct": "{黒|くろ}い {紙|かみ}",
+    "text": "{地球|ちきゅう}から {見|み}た {満月|まんげつ}と {太陽|たいよう}。{見|み}かけの {大|おお}きさは？",
+    "correct": "ほぼ {同|おな}じ",
     "wrong": [
-      "{白|しろ}い {紙|かみ}",
-      "{薄|うす}い {黄色|きいろ}の {紙|かみ}",
-      "{淡|あわ}い {水色|みずいろ}の {紙|かみ}"
+      "{太陽|たいよう}が {約|やく}10{倍|ばい}",
+      "{満月|まんげつ}が {約|やく}10{倍|ばい}",
+      "{太陽|たいよう}が {約|やく}400{倍|ばい}"
     ],
-    "explanation": "{黒|くろ}は {光|ひかり}を あまり {跳|は}ね{返|かえ}さずに、よく {吸|す}い{取|と}るんだ。{光|ひかり}の エネルギーが {熱|ねつ}に {変|か}わるよ。",
-    "warn": "出典：OpenStax 教科書 College Physics 2e（Radiation） https://raw.githubusercontent.com/openstax/osbooks-college-physics-bundle/main/modules/m42230/index.cnxml"
+    "explanation": "{太陽|たいよう}の {直径|ちょっけい}は {月|つき}の {約|やく}400{倍|ばい}。その {分|ぶん}、{地球|ちきゅう}から {約|やく}400{倍|ばい}も {遠|とお}いから、{空|そら}では {同|おな}じくらいの {大|おお}きさに {見|み}えるんだ。",
+    "warn": "出典：OpenStax 教科書 Astronomy 2e（Eclipses of the Sun and Moon） https://raw.githubusercontent.com/openstax/osbooks-astronomy/main/modules/m59790/index.cnxml"
   },
   {
     "draftId": "draft-rika-3108",

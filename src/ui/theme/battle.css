@@ -540,6 +540,10 @@
 .cmd .cbtn {
   font-size: 18px;
 }
+/* 正誤を表示する間も、4択の文字サイズを保つ。 */
+.cmd .cbtn:not(.gbtn) > .ruby-lines {
+  font-size: 17px;
+}
 /* 答えの4択は ふわっと出る（ジャンルから問題に変わったことが目でわかるように。押せるのは出てから約0.45秒後。
    いその指摘 2026-12-11：ジャンルを2回押して誤答した） */
 .cmd-answers .cbtn {
@@ -3007,7 +3011,7 @@
 .battle .msg-q {
   margin: 0;
   line-height: 1.62;
-  font-size: 17px;
+  font-size: 16px;
   color: #fff8e7;
   /* 分かち書きの切れ目を優先し、1行より長い語も枠内で折り返す。 */
   word-break: keep-all;
@@ -3018,7 +3022,6 @@
     --question-inset: 10px;
   }
   .battle .msg-q {
-    font-size: 16px;
     letter-spacing: -0.02em;
     line-height: 1.55;
   }

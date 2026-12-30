@@ -1,0 +1,352 @@
+[
+  {
+    "draftId": "draft-eigo-2501",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "お{風呂|ふろ}で {使|つか}う 「シャンプー」。どこを {洗|あら}う もの？",
+    "correct": "{髪|かみ}",
+    "wrong": [
+      "{歯|は}",
+      "{手|て}",
+      "{顔|かお}"
+    ],
+    "explanation": "{髪|かみ}を {洗|あら}う シャンプーは、{英語|えいご}で shampoo と {書|か}くよ。",
+    "warn": "出典：Merriam-Webster「shampoo」 https://www.merriam-webster.com/dictionary/shampoo"
+  },
+  {
+    "draftId": "draft-eigo-2526",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "「ハンガー」は、{服|ふく}を どうする ときに {使|つか}う？",
+    "correct": "かける",
+    "wrong": [
+      "あらう",
+      "たたむ",
+      "ぬう"
+    ],
+    "explanation": "{英語|えいご}で hanger と {書|か}くよ。シャツや コートを かけて おく {道具|どうぐ}だよ。",
+    "warn": "出典：Cambridge Dictionary「hanger」 https://dictionary.cambridge.org/dictionary/english/hanger"
+  },
+  {
+    "draftId": "draft-eigo-2503",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "{誕生日|たんじょうび}の 「ギフト」。{同|おな}じ {意味|いみ}なのは？",
+    "correct": "プレゼント",
+    "wrong": [
+      "パーティー",
+      "メッセージ",
+      "カレンダー"
+    ],
+    "explanation": "{英語|えいご}の gift は 「{贈|おく}り{物|もの}」。{誕生日|たんじょうび}の プレゼントは a birthday gift だよ。",
+    "warn": "出典：Merriam-Webster「gift」 https://www.merriam-webster.com/dictionary/gift"
+  },
+  {
+    "draftId": "draft-eigo-2504",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "{駅前|えきまえ}で a taxi を {呼|よ}んだよ。どれに {乗|の}る？",
+    "correct": "タクシー",
+    "wrong": [
+      "リムジンバス",
+      "モノレール",
+      "レンタカー"
+    ],
+    "explanation": "taxi は タクシー。{英語|えいご}で call a taxi は 「タクシーを {呼|よ}ぶ」だよ。",
+    "warn": "出典：Merriam-Webster「taxi」 https://www.merriam-webster.com/dictionary/taxi ／ taxicab https://www.merriam-webster.com/dictionary/taxicab"
+  },
+  {
+    "draftId": "draft-eigo-2505",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "メニューに green salad。{注文|ちゅうもん}すると {何|なに}が {来|く}る？",
+    "correct": "サラダ",
+    "wrong": [
+      "スープ",
+      "サンドイッチ",
+      "ジュース"
+    ],
+    "explanation": "salad は サラダ。green salad には レタスなどの {葉|は}もの{野菜|やさい}が {入|はい}って いるよ。",
+    "warn": "出典：Merriam-Webster「salad」 https://www.merriam-webster.com/dictionary/salad"
+  },
+  {
+    "draftId": "draft-eigo-2506",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "「パスタ」を {英語|えいご}で {書|か}くと？",
+    "correct": "pasta",
+    "wrong": [
+      "pizza",
+      "bread",
+      "steak"
+    ],
+    "explanation": "スパゲッティも マカロニも、{英語|えいご}で pasta と {呼|よ}ぶ {食|た}べ{物|もの}の {仲間|なかま}だよ。",
+    "warn": "出典：Merriam-Webster「pasta」 https://www.merriam-webster.com/dictionary/pasta"
+  },
+  {
+    "draftId": "draft-eigo-2507",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "{食事中|しょくじちゅう}に A fork, please. {渡|わた}すのは？",
+    "correct": "フォーク",
+    "wrong": [
+      "スプーン",
+      "ナイフ",
+      "ストロー"
+    ],
+    "explanation": "fork は、{先|さき}が {何本|なんぼん}かに {分|わ}かれた フォークだよ。",
+    "warn": "出典：Merriam-Webster「fork」 https://www.merriam-webster.com/dictionary/fork"
+  },
+  {
+    "draftId": "draft-eigo-2508",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "{宝石店|ほうせきてん}に a gold ring。{金色|きんいろ}に {輝|かがや}くのは？",
+    "correct": "{指輪|ゆびわ}",
+    "wrong": [
+      "{首飾|くびかざ}り",
+      "イヤリング",
+      "ブローチ"
+    ],
+    "explanation": "{指|ゆび}に はめる {指輪|ゆびわ}は ring。a gold ring は 「{金|きん}の {指輪|ゆびわ}」だよ。",
+    "warn": "出典：Merriam-Webster「ring」 https://www.merriam-webster.com/dictionary/ring"
+  },
+  {
+    "draftId": "draft-eigo-2509",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "{財布|さいふ}に a coin。{入|はい}って いるのは？",
+    "correct": "{硬貨|こうか}",
+    "wrong": [
+      "お{札|さつ}",
+      "カード",
+      "レシート"
+    ],
+    "explanation": "coin は コイン、つまり {硬貨|こうか}の こと。10{円玉|えんだま}も coin だよ。",
+    "warn": "出典：Merriam-Webster「coin」 https://www.merriam-webster.com/dictionary/coin"
+  },
+  {
+    "draftId": "draft-eigo-2510",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "Ken is angry. ケンは どんな {気持|きも}ち？",
+    "correct": "{怒|おこ}って いる",
+    "wrong": [
+      "{喜|よろこ}んで いる",
+      "{驚|おどろ}いて いる",
+      "{悲|かな}しんで いる"
+    ],
+    "explanation": "angry は 「{腹|はら}を {立|た}てて いる」という {意味|いみ}だよ。",
+    "warn": "出典：Merriam-Webster「angry」 https://www.merriam-webster.com/dictionary/angry"
+  },
+  {
+    "draftId": "draft-eigo-2511",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "{図工|ずこう}の {時間|じかん}に Draw a cat. {何|なに}を する？",
+    "correct": "ネコの {絵|え}を {描|か}く",
+    "wrong": [
+      "ネコの {写真|しゃしん}を {撮|と}る",
+      "ネコの {色|いろ}を {選|えら}ぶ",
+      "ネコの {名前|なまえ}を {書|か}く"
+    ],
+    "explanation": "draw は {鉛筆|えんぴつ}などで {線|せん}を {引|ひ}いて、{絵|え}を {描|か}くことだよ。",
+    "warn": "出典：Merriam-Webster「draw」 https://www.merriam-webster.com/dictionary/draw"
+  },
+  {
+    "draftId": "draft-eigo-2512",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "Please carry this box. {箱|はこ}を どう して ほしい？",
+    "correct": "{運|はこ}んで ほしい",
+    "wrong": [
+      "{開|あ}けて ほしい",
+      "{探|さが}して ほしい",
+      "{包|つつ}んで ほしい"
+    ],
+    "explanation": "carry は、{物|もの}を {手|て}に {持|も}ったり {背負|せお}ったり して {運|はこ}ぶことだよ。",
+    "warn": "出典：Merriam-Webster「carry」 https://www.merriam-webster.com/dictionary/carry"
+  },
+  {
+    "draftId": "draft-eigo-2513",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "A bird is on my shoulder. {鳥|とり}が {止|と}まったのは？",
+    "correct": "{肩|かた}",
+    "wrong": [
+      "{頭|あたま}",
+      "{膝|ひざ}",
+      "{指|ゆび}"
+    ],
+    "explanation": "shoulder は 「{肩|かた}」。on my shoulder で 「{私|わたし}の {肩|かた}の {上|うえ}に」だよ。",
+    "warn": "出典：Merriam-Webster「shoulder」 https://www.merriam-webster.com/dictionary/shoulder"
+  },
+  {
+    "draftId": "draft-eigo-2514",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "Please feed the fish. {魚|さかな}に {何|なに}を して あげる？",
+    "correct": "{餌|えさ}を やる",
+    "wrong": [
+      "{水|みず}を {替|か}える",
+      "{名前|なまえ}を {付|つ}ける",
+      "{水草|みずくさ}を {植|う}える"
+    ],
+    "explanation": "feed には、{動物|どうぶつ}に {食|た}べ{物|もの}を {与|あた}える という {意味|いみ}が あるよ。",
+    "warn": "出典：Merriam-Webster「feed」 https://www.merriam-webster.com/dictionary/feed"
+  },
+  {
+    "draftId": "draft-eigo-2515",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "Sit beside me. どこに {座|すわ}って ほしい？",
+    "correct": "{私|わたし}の {隣|となり}",
+    "wrong": [
+      "{私|わたし}の {正面|しょうめん}",
+      "{私|わたし}の {後|うし}ろ",
+      "{私|わたし}の {膝|ひざ}の {上|うえ}"
+    ],
+    "explanation": "beside は 「すぐ {横|よこ}に」。beside me は 「{私|わたし}の {隣|となり}に」という {意味|いみ}だよ。",
+    "warn": "出典：Merriam-Webster「beside」 https://www.merriam-webster.com/dictionary/beside"
+  },
+  {
+    "draftId": "draft-eigo-2516",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "She has curly hair. どんな {髪|かみ}？",
+    "correct": "くるくる {巻|ま}いた {髪|かみ}",
+    "wrong": [
+      "まっすぐな {髪|かみ}",
+      "ごわごわした {髪|かみ}",
+      "つやの ある {髪|かみ}"
+    ],
+    "explanation": "curly は 「カールした」。curly hair は {巻|ま}き{毛|げ}を {表|あらわ}すよ。",
+    "warn": "出典：Merriam-Webster「curly」 https://www.merriam-webster.com/dictionary/curly"
+  },
+  {
+    "draftId": "draft-eigo-2517",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "{宿題|しゅくだい}について「I've almost finished.」どこまで できた？",
+    "correct": "あと {少|すこ}しで {終|お}わる",
+    "wrong": [
+      "{全部|ぜんぶ} {終|お}わった",
+      "{半分|はんぶん}まで {終|お}わった",
+      "まだ {始|はじ}めた ばかり"
+    ],
+    "explanation": "almost は 「ほとんど」。{全部|ぜんぶ}は {終|お}わって いないけれど、{残|のこ}りは わずかだよ。",
+    "warn": "出典：Merriam-Webster「almost」 https://www.merriam-webster.com/dictionary/almost"
+  },
+  {
+    "draftId": "draft-eigo-2518",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "A bee stung me. ハチに どう された？",
+    "correct": "{刺|さ}された",
+    "wrong": [
+      "{追|お}われた",
+      "{近|ちか}くを {飛|と}ばれた",
+      "{腕|うで}に {止|と}まられた"
+    ],
+    "explanation": "stung は sting の {過去形|かこけい}。ハチなどが {針|はり}で {刺|さ}したことを {表|あらわ}すよ。",
+    "warn": "出典：Merriam-Webster「sting」 https://www.merriam-webster.com/dictionary/sting"
+  },
+  {
+    "draftId": "draft-eigo-2519",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "Stick out your tongue. {医者|いしゃ}に {何|なに}を {出|だ}すように {言|い}われた？",
+    "correct": "{舌|した}",
+    "wrong": [
+      "{手|て}",
+      "{足|あし}",
+      "{腕|うで}"
+    ],
+    "explanation": "tongue は 「{舌|した}」。stick out は 「{突|つ}き{出|だ}す」という {意味|いみ}だよ。",
+    "warn": "出典：Merriam-Webster「tongue」 https://www.merriam-webster.com/dictionary/tongue"
+  },
+  {
+    "draftId": "draft-eigo-2520",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "My coach encouraged me. コーチは {何|なに}を した？",
+    "correct": "{励|はげ}ました",
+    "wrong": [
+      "{質問|しつもん}した",
+      "{手本|てほん}を {見|み}せた",
+      "{注意|ちゅうい}した"
+    ],
+    "explanation": "encourage は、{相手|あいて}が {自信|じしん}や {勇気|ゆうき}を {持|も}てるように {励|はげ}ますことだよ。",
+    "warn": "出典：Merriam-Webster「encourage」 https://www.merriam-webster.com/dictionary/encourage"
+  },
+  {
+    "draftId": "draft-eigo-2521",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "{発表|はっぴょう}の {前|まえ}に I'm nervous. どんな {気持|きも}ち？",
+    "correct": "{緊張|きんちょう}して いる",
+    "wrong": [
+      "ほっと して いる",
+      "{得意|とくい}に なって いる",
+      "{退屈|たいくつ}して いる"
+    ],
+    "explanation": "nervous は、うまく いくか {心配|しんぱい}で どきどき して いる {様子|ようす}だよ。",
+    "warn": "出典：Merriam-Webster「nervous」 https://www.merriam-webster.com/dictionary/nervous"
+  },
+  {
+    "draftId": "draft-eigo-2527",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "Don't exaggerate. {失敗|しっぱい}した {話|はなし}を したら こう {言|い}われた。どんな {意味|いみ}？",
+    "correct": "{大|おお}げさに {言|い}わないで",
+    "wrong": [
+      "{途中|とちゅう}で やめないで",
+      "{同|おな}じ {話|はなし}を しないで",
+      "{人|ひと}の せいに しないで"
+    ],
+    "explanation": "exaggerate は、{実際|じっさい}よりも {大|おお}きく {見|み}せたり、{話|はなし}を おおげさに したり する ことだよ。",
+    "warn": "出典：Cambridge Dictionary「exaggerate」 https://dictionary.cambridge.org/dictionary/english/exaggerate"
+  },
+  {
+    "draftId": "draft-eigo-2523",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "Our room overlooks the lake. {部屋|へや}と {湖|みずうみ}の {関係|かんけい}は？",
+    "correct": "{湖|みずうみ}を {見下|みお}ろせる",
+    "wrong": [
+      "{湖|みずうみ}の {下|した}に ある",
+      "{湖|みずうみ}に {浮|う}いて いる",
+      "{湖|みずうみ}に {背|せ}を {向|む}けて いる"
+    ],
+    "explanation": "overlook は、{高|たか}い ところから {景色|けしき}を {見渡|みわた}せる という {意味|いみ}でも {使|つか}うよ。",
+    "warn": "出典：Merriam-Webster「overlook」 https://www.merriam-webster.com/dictionary/overlook"
+  },
+  {
+    "draftId": "draft-eigo-2524",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "Sorry to interrupt. {何|なに}を {謝|あやま}って いる？",
+    "correct": "{話|はなし}を {遮|さえぎ}る こと",
+    "wrong": [
+      "{約束|やくそく}に {遅|おく}れた こと",
+      "{名前|なまえ}を {忘|わす}れた こと",
+      "{誘|さそ}いを {断|ことわ}る こと"
+    ],
+    "explanation": "interrupt は、{人|ひと}の {話|はなし}や {作業|さぎょう}を {途中|とちゅう}で {遮|さえぎ}ることだよ。",
+    "warn": "出典：Merriam-Webster「interrupt」 https://www.merriam-webster.com/dictionary/interrupt"
+  },
+  {
+    "draftId": "draft-eigo-2525",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "We'll play outside unless it rains. {外|そと}で {遊|あそ}ぶのは？",
+    "correct": "{雨|あめ}が {降|ふ}らなければ",
+    "wrong": [
+      "{雨|あめ}が {降|ふ}るときだけ",
+      "{雨|あめ}が やんだ {直後|ちょくご}だけ",
+      "{雨|あめ}が {強|つよ}く なったら"
+    ],
+    "explanation": "unless は 「もし 〜で なければ」。ここでは {雨|あめ}が {降|ふ}る {場合|ばあい}を {除|のぞ}いて いるよ。",
+    "warn": "出典：Merriam-Webster「unless」 https://www.merriam-webster.com/dictionary/unless"
+  }
+]

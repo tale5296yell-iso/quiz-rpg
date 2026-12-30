@@ -1,0 +1,352 @@
+[
+  {
+    "draftId": "draft-rekishi-3327",
+    "genre": "rekishi",
+    "stars": 1,
+    "text": "{昔|むかし}の お{化粧|けしょう}で 「{紅筆|べにふで}」を {使|つか}って {赤|あか}く {塗|ぬ}るのは？",
+    "correct": "{唇|くちびる}",
+    "wrong": [
+      "{眉毛|まゆげ}",
+      "{鼻|はな}の {頭|あたま}",
+      "{耳|みみ}たぶ"
+    ],
+    "explanation": "{小|ちい}さな {筆|ふで}の {先|さき}に {紅|べに}を {付|つ}けて、{唇|くちびる}の {形|かたち}に {沿|そ}って {塗|ぬ}るんだ。",
+    "warn": "出典：和英辞典 JMdict 2400200（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rekishi-3302",
+    "genre": "rekishi",
+    "stars": 1,
+    "text": "{昔|むかし}から ある 「たらい{船|ぶね}」を {上|うえ}から {見|み}ると どんな {形|かたち}？",
+    "correct": "{丸|まる}い",
+    "wrong": [
+      "{四角|しかく}い",
+      "{三角形|さんかくけい}",
+      "{星形|ほしがた}"
+    ],
+    "explanation": "{水|みず}を {入|い}れる たらいを、{人|ひと}が {乗|の}れる くらい {大|おお}きく した ような {船|ふね}だよ。",
+    "warn": "出典：和英辞典 JMdict 2061610・2096310（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rekishi-3303",
+    "genre": "rekishi",
+    "stars": 1,
+    "text": "ピーターラビットの お{話|はなし}で、ピーターが {着|き}て いたのは？",
+    "correct": "{青|あお}い {上着|うわぎ}",
+    "wrong": [
+      "{赤|あか}い セーター",
+      "{緑|みどり}の コート",
+      "{黄色|きいろ}い シャツ"
+    ],
+    "explanation": "{新品|しんぴん}の {上着|うわぎ}に {付|つ}いて いた {大|おお}きな ボタンが、{畑|はたけ}で {網|あみ}に {引|ひ}っ{掛|か}かるんだ。",
+    "warn": "出典：児童文学 Standard Ebooks 『ピーターラビットのおはなし』 https://raw.githubusercontent.com/standardebooks/beatrix-potter_short-fiction/master/src/epub/text/the-tale-of-peter-rabbit.xhtml"
+  },
+  {
+    "draftId": "draft-rekishi-3304",
+    "genre": "rekishi",
+    "stars": 1,
+    "text": "{昔|むかし}から ある {座|すわ}り{方|かた} 「あぐら」では、{足|あし}を どう する？",
+    "correct": "{前|まえ}で {組|く}む",
+    "wrong": [
+      "{前|まえ}に {伸|の}ばす",
+      "{横|よこ}に {流|なが}す",
+      "お{尻|しり}の {下|した}に {敷|し}く"
+    ],
+    "explanation": "{両方|りょうほう}の {膝|ひざ}を {外|そと}に {開|ひら}いて、{体|からだ}の {前|まえ}で {足|あし}を {交差|こうさ}させるんだ。",
+    "warn": "出典：和英辞典 JMdict 1267530（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rekishi-3305",
+    "genre": "rekishi",
+    "stars": 2,
+    "text": "{昔|むかし}、{夜道|よみち}で 「カンテラ」を {使|つか}ったのは {何|なん}の ため？",
+    "correct": "{足元|あしもと}を {照|て}らす",
+    "wrong": [
+      "{時刻|じこく}を {知|し}る",
+      "{方角|ほうがく}を {調|しら}べる",
+      "{荷物|にもつ}を {運|はこ}ぶ"
+    ],
+    "explanation": "{手|て}に {持|も}って {歩|ある}ける {明|あ}かりだよ。{油|あぶら}を {燃|も}やして {光|ひか}る ものが あったんだ。",
+    "warn": "出典：和英辞典 JMdict 1039410（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rekishi-3306",
+    "genre": "rekishi",
+    "stars": 2,
+    "text": "イソップの お{話|はなし}で、キツネが コウノトリに スープを {出|だ}した {器|うつわ}は？",
+    "correct": "{平|たい}らな {皿|さら}",
+    "wrong": [
+      "{細長|ほそなが}い つぼ",
+      "{深|ふか}い おわん",
+      "{大|おお}きな コップ"
+    ],
+    "explanation": "キツネは ぺろぺろ なめられるけど、くちばしの {長|なが}い コウノトリは {飲|の}めなかったんだ。",
+    "warn": "出典：イソップ寓話集 Standard Ebooks 『キツネとコウノトリ』 https://raw.githubusercontent.com/standardebooks/aesop_fables_v-s-vernon-jones/master/src/epub/text/fables.xhtml"
+  },
+  {
+    "draftId": "draft-rekishi-3307",
+    "genre": "rekishi",
+    "stars": 2,
+    "text": "{紙|かみ}で {作|つく}る 「{姉様人形|あねさまにんぎょう}」は どんな {姿|すがた}？",
+    "correct": "{着物|きもの}の {女性|じょせい}",
+    "wrong": [
+      "ドレスの {女性|じょせい}",
+      "{水着|みずぎ}の {女|おんな}の {子|こ}",
+      "{制服|せいふく}の {女子生徒|じょしせいと}"
+    ],
+    "explanation": "{紙|かみ}を {使|つか}って、{和服|わふく}を {着|き}た {女|おんな}の {人|ひと}を {表|あらわ}した {人形|にんぎょう}だよ。",
+    "warn": "出典：和英辞典 JMdict 1725700（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rekishi-3308",
+    "genre": "rekishi",
+    "stars": 2,
+    "text": "アメリカで {高|たか}い ビルが {増|ふ}える きっかけに なった、{人|ひと}を {運|はこ}ぶ {発明|はつめい}は？",
+    "correct": "{電動|でんどう}エレベーター",
+    "wrong": [
+      "ロープウェー",
+      "{電動|でんどう}の {動|うご}く {歩道|ほどう}",
+      "ケーブルカー"
+    ],
+    "explanation": "{人|ひと}を {乗|の}せた {箱|はこ}が {電気|でんき}の {力|ちから}で {上下|じょうげ}するので、{長|なが}い {階段|かいだん}を {上|のぼ}らずに すむんだ。",
+    "warn": "出典：米国史教科書 OpenStax U.S. History https://raw.githubusercontent.com/openstax/osbooks-us-history/main/modules/m50109/index.cnxml"
+  },
+  {
+    "draftId": "draft-rekishi-3326",
+    "genre": "rekishi",
+    "stars": 2,
+    "text": "{年中行事|ねんちゅうぎょうじ}の 「{仕事始|しごとはじ}め」は、どの お{休|やす}みの {後|あと}？",
+    "correct": "お{正月|しょうがつ}",
+    "wrong": [
+      "お{盆|ぼん}",
+      "{春休|はるやす}み",
+      "{秋休|あきやす}み"
+    ],
+    "explanation": "{年|とし}が {明|あ}けて、{初|はじ}めて {仕事|しごと}を する {日|ひ}の ことだよ。",
+    "warn": "出典：和英辞典 JMdict 2133380（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rekishi-3310",
+    "genre": "rekishi",
+    "stars": 2,
+    "text": "グリムの 『{金|きん}の がちょう』で、{娘|むすめ}が {羽|はね}に {触|さわ}ると？",
+    "correct": "{手|て}が くっついた",
+    "wrong": [
+      "{手|て}が {金色|きんいろ}に なった",
+      "{羽|はね}が {白|しろ}く なった",
+      "{羽|はね}が {空|そら}に {飛|と}んだ"
+    ],
+    "explanation": "{金|きん}の {羽|はね}が {欲|ほ}しかったんだね。{後|あと}から {来|き}た {妹|いもうと}たちまで くっついたよ。",
+    "warn": "出典：グリム童話 Standard Ebooks 『金のがちょう』 https://raw.githubusercontent.com/standardebooks/jacob-grimm_wilhelm-grimm_household-tales_margaret-hunt/master/src/epub/text/the-golden-goose.xhtml"
+  },
+  {
+    "draftId": "draft-rekishi-3311",
+    "genre": "rekishi",
+    "stars": 3,
+    "text": "アラブの {船乗|ふなの}りが {使|つか}った 「ラティーンセイル」。この {帆|ほ}は どんな {形|かたち}？",
+    "correct": "{三角形|さんかくけい}",
+    "wrong": [
+      "{長方形|ちょうほうけい}",
+      "{半円形|はんえんけい}",
+      "ひし{形|がた}"
+    ],
+    "explanation": "{風|かぜ}が {吹|ふ}いて くる {方|ほう}へも、{船|ふね}を {斜|なな}めに {進|すす}められる {帆|ほ}だよ。",
+    "warn": "出典：世界史教科書 OpenStax World History https://raw.githubusercontent.com/openstax/osbooks-world-history/main/modules/m00064/index.cnxml"
+  },
+  {
+    "draftId": "draft-rekishi-3312",
+    "genre": "rekishi",
+    "stars": 3,
+    "text": "アメリカの ホイットニーが {作|つく}った {綿繰|わたく}り{機|き}は、{綿|わた}から {何|なに}を {取|と}り{除|のぞ}く？",
+    "correct": "{種|たね}",
+    "wrong": [
+      "{水分|すいぶん}",
+      "{色|いろ}",
+      "{香|かお}り"
+    ],
+    "explanation": "ハンドルを {回|まわ}すと、{糸|いと}の もとに なる ふわふわの {部分|ぶぶん}と {種|たね}を {分|わ}けられたんだ。",
+    "warn": "出典：米国史教科書 OpenStax U.S. History https://raw.githubusercontent.com/openstax/osbooks-us-history/main/modules/m50045/index.cnxml"
+  },
+  {
+    "draftId": "draft-rekishi-3313",
+    "genre": "rekishi",
+    "stars": 3,
+    "text": "{江戸時代|えどじだい}の {店先|みせさき}で 「{板舟|いたぶね}」という {台|だい}に {並|なら}べた {商品|しょうひん}は？",
+    "correct": "{魚|さかな}や {貝|かい}",
+    "wrong": [
+      "{筆|ふで}や {墨|すみ}",
+      "{皿|さら}や {茶|ちゃ}わん",
+      "くしや かんざし"
+    ],
+    "explanation": "{水|みず}に {浮|う}かべる いかだの ほかに、{魚屋|さかなや}さんの {商品|しょうひん}を {見|み}せる {台|だい}も こう {呼|よ}んだよ。",
+    "warn": "出典：和英辞典 JMdict 2828393（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rekishi-3314",
+    "genre": "rekishi",
+    "stars": 3,
+    "text": "1959{年|ねん}、{探査機|たんさき} 「ルナ3{号|ごう}」が {世界|せかい}で {初|はじ}めて {写真|しゃしん}に {撮|と}ったのは？",
+    "correct": "{月|つき}の {裏側|うらがわ}",
+    "wrong": [
+      "{火星|かせい}の {地面|じめん}",
+      "{金星|きんせい}の {雲|くも}の {下|した}",
+      "{木星|もくせい}の {南極|なんきょく}"
+    ],
+    "explanation": "{地球|ちきゅう}からは {見|み}えない {側|がわ}が どんな {様子|ようす}なのか、{写真|しゃしん}で {見|み}られる ように なったよ。",
+    "warn": "出典：天文学教科書 OpenStax Astronomy 2e https://raw.githubusercontent.com/openstax/osbooks-astronomy/main/modules/m59831/index.cnxml"
+  },
+  {
+    "draftId": "draft-rekishi-3328",
+    "genre": "rekishi",
+    "stars": 3,
+    "text": "1927{年|ねん}の 『ジャズ・シンガー』の ような、せりふが {聞|き}こえる {映画|えいが}の {呼|よ}び{名|な}は？",
+    "correct": "トーキー",
+    "wrong": [
+      "サイレント",
+      "モノクロ",
+      "アニメーション"
+    ],
+    "explanation": "{俳優|はいゆう}が {話|はな}す {声|こえ}を {映像|えいぞう}に {合|あ}わせて {流|なが}す {映画|えいが}が、この ころから {広|ひろ}まったよ。",
+    "warn": "出典：米国史教科書 OpenStax U.S. History https://raw.githubusercontent.com/openstax/osbooks-us-history/main/modules/m50149/index.cnxml"
+  },
+  {
+    "draftId": "draft-rekishi-3316",
+    "genre": "rekishi",
+    "stars": 3,
+    "text": "1980{年代|ねんだい}、パソコンで {電子掲示板|でんしけいじばん}に つなぐのに {使|つか}ったのは？",
+    "correct": "{電話回線|でんわかいせん}",
+    "wrong": [
+      "テレビの {放送|ほうそう}",
+      "ラジオの {放送|ほうそう}",
+      "{家庭|かてい}の {電灯線|でんとうせん}"
+    ],
+    "explanation": "{遠|とお}くに かけると {電話代|でんわだい}が {高|たか}いので、{近|ちか}くに {住|す}む {人同士|ひとどうし}が {集|あつ}まりやすかったんだ。",
+    "warn": "出典：世界史教科書 OpenStax World History https://raw.githubusercontent.com/openstax/osbooks-world-history/main/modules/m00082/index.cnxml"
+  },
+  {
+    "draftId": "draft-rekishi-3317",
+    "genre": "rekishi",
+    "stars": 4,
+    "text": "{木目込人形|きめこみにんぎょう}の {着物|きもの}を {作|つく}る とき、{布|ぬの}の {端|はし}を どこに {押|お}し{込|こ}む？",
+    "correct": "{人形|にんぎょう}に {彫|ほ}った {溝|みぞ}",
+    "wrong": [
+      "{帯|おび}に {開|あ}けた {穴|あな}",
+      "{袖|そで}の {内側|うちがわ}の {袋|ふくろ}",
+      "{台座|だいざ}の {裏|うら}の {隙間|すきま}"
+    ],
+    "explanation": "{木|き}で できた {体|からだ}に {細|ほそ}い {溝|みぞ}を {作|つく}り、そこに {布|ぬの}の {端|はし}を {入|い}れて {着物|きもの}の {形|かたち}に するよ。",
+    "warn": "出典：和英辞典 JMdict 2079880（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rekishi-3318",
+    "genre": "rekishi",
+    "stars": 4,
+    "text": "1926{年|ねん}、{水泳選手|すいえいせんしゅ}の エダリーが {泳|およ}いで {渡|わた}ったのは？",
+    "correct": "イギリス{海峡|かいきょう}",
+    "wrong": [
+      "ベーリング{海峡|かいきょう}",
+      "マゼラン{海峡|かいきょう}",
+      "マラッカ{海峡|かいきょう}"
+    ],
+    "explanation": "イギリスと フランスの {間|あいだ}の {海|うみ}を、{女性|じょせい}として {初|はじ}めて {泳|およ}いで {渡|わた}ったんだ。",
+    "warn": "出典：米国史教科書 OpenStax U.S. History https://raw.githubusercontent.com/openstax/osbooks-us-history/main/modules/m50149/index.cnxml"
+  },
+  {
+    "draftId": "draft-rekishi-3319",
+    "genre": "rekishi",
+    "stars": 4,
+    "text": "1582{年|ねん}に {登場|とうじょう}して、{今|いま}も {世界|せかい}で {広|ひろ}く {使|つか}われて いる {暦|こよみ}は？",
+    "correct": "グレゴリオ{暦|れき}",
+    "wrong": [
+      "ユリウス{暦|れき}",
+      "フランス{革命暦|かくめいれき}",
+      "マヤ{暦|れき}"
+    ],
+    "explanation": "この {暦|こよみ}を {使|つか}い{始|はじ}めた とき、1582{年|ねん}10{月|がつ}{4日|よっか}の {翌日|よくじつ}を {15日|じゅうごにち}に した {国|くに}が あるよ。",
+    "warn": "出典：天文学教科書 OpenStax Astronomy 2e https://raw.githubusercontent.com/openstax/osbooks-astronomy/main/modules/m59787/index.cnxml"
+  },
+  {
+    "draftId": "draft-rekishi-3320",
+    "genre": "rekishi",
+    "stars": 4,
+    "text": "{江戸時代|えどじだい}の {後半|こうはん}に {人気|にんき}を {集|あつ}めた 「{合巻|ごうかん}」とは どんな {本|ほん}？",
+    "correct": "{絵入|えい}りの {物語|ものがたり}",
+    "wrong": [
+      "{地図|ちず}を {集|あつ}めた {本|ほん}",
+      "{計算|けいさん}の {問題集|もんだいしゅう}",
+      "{料理|りょうり}の {手引|てび}き"
+    ],
+    "explanation": "お{話|はなし}を {読|よ}みながら、{場面|ばめん}に {合|あ}わせた {絵|え}も {楽|たの}しめたんだ。",
+    "warn": "出典：和英辞典 JMdict 2521330（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rekishi-3321",
+    "genre": "rekishi",
+    "stars": 4,
+    "text": "1930{年|ねん}、トンボーが 2{枚|まい}の {写真|しゃしん}を {見比|みくら}べて {発見|はっけん}した {天体|てんたい}は？",
+    "correct": "{冥王星|めいおうせい}",
+    "wrong": [
+      "{海王星|かいおうせい}",
+      "{天王星|てんのうせい}",
+      "ハレーすい{星|せい}"
+    ],
+    "explanation": "{6日間|むいかかん}で、{周|まわ}りの {星|ほし}に {対|たい}して {位置|いち}が {変|か}わった {小|ちい}さな {光|ひかり}を {見|み}つけたんだ。",
+    "warn": "出典：天文学教科書 OpenStax Astronomy 2e https://raw.githubusercontent.com/openstax/osbooks-astronomy/main/modules/m59864/index.cnxml"
+  },
+  {
+    "draftId": "draft-rekishi-3322",
+    "genre": "rekishi",
+    "stars": 5,
+    "text": "{昔|むかし}の {日本|にほん}の {建物|たてもの}で、「しとみ{戸|ど}」の {表面|ひょうめん}に {見|み}られる {木|き}の {組|く}み{方|かた}は？",
+    "correct": "{縦横|たてよこ}の {格子|こうし}",
+    "wrong": [
+      "{縦|たて}の {棒|ぼう}だけ",
+      "{横|よこ}の {棒|ぼう}だけ",
+      "{扇|おうぎ}の ような {形|かたち}"
+    ],
+    "explanation": "{細長|ほそなが}い {木|き}を {縦|たて}と {横|よこ}に {組|く}むと、{小|ちい}さな {四角|しかく}が たくさん {並|なら}ぶよ。",
+    "warn": "出典：和英辞典 JMdict 2586650（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rekishi-3323",
+    "genre": "rekishi",
+    "stars": 5,
+    "text": "エジソンが {世界|せかい}から {科学者|かがくしゃ}を {集|あつ}めた {研究所|けんきゅうじょ}が あったのは？",
+    "correct": "メンロパーク",
+    "wrong": [
+      "ケンブリッジ",
+      "フィラデルフィア",
+      "ピッツバーグ"
+    ],
+    "explanation": "{多|おお}い ときには 25{人|にん}もの {科学者|かがくしゃ}が この {研究所|けんきゅうじょ}で {働|はたら}いて いたんだ。",
+    "warn": "出典：米国史教科書 OpenStax U.S. History https://raw.githubusercontent.com/openstax/osbooks-us-history/main/modules/m50104/index.cnxml"
+  },
+  {
+    "draftId": "draft-rekishi-3324",
+    "genre": "rekishi",
+    "stars": 5,
+    "text": "1884{年|ねん}、{船|ふね}を {動|うご}かすのに {役立|やくだ}つ {蒸気|じょうき}タービンを {発明|はつめい}したのは？",
+    "correct": "パーソンズ",
+    "wrong": [
+      "スティーブンソン",
+      "ディーゼル",
+      "フルトン"
+    ],
+    "explanation": "{蒸気|じょうき}で {羽根車|はねぐるま}を {回|まわ}す {仕組|しく}みで、{川|かわ}や {海|うみ}を {走|はし}る {船|ふね}の {動力|どうりょく}に なったよ。",
+    "warn": "出典：世界史教科書 OpenStax World History https://raw.githubusercontent.com/openstax/osbooks-world-history/main/modules/m00068/index.cnxml"
+  },
+  {
+    "draftId": "draft-rekishi-3325",
+    "genre": "rekishi",
+    "stars": 5,
+    "text": "{古代|こだい}の {天文学|てんもんがく}を 『アルマゲスト』という {本|ほん}に まとめたのは？",
+    "correct": "プトレマイオス",
+    "wrong": [
+      "ヒッパルコス",
+      "エラトステネス",
+      "アリスタルコス"
+    ],
+    "explanation": "{地球|ちきゅう}を {中心|ちゅうしん}に した {模型|もけい}で、{惑星|わくせい}が {空|そら}で {逆向|ぎゃくむ}きに {動|うご}いて {見|み}える ことも {説明|せつめい}したんだ。",
+    "warn": "出典：天文学教科書 OpenStax Astronomy 2e https://raw.githubusercontent.com/openstax/osbooks-astronomy/main/modules/m59763/index.cnxml"
+  }
+]

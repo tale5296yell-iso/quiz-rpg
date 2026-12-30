@@ -185,6 +185,16 @@ function forDevice(save: Save, ctx: GameContext | null): Save {
     return save
   return { ...save, run: { ...run, battle: restorePanels(save, run, battle, ctx) } }
 }
+function playersForDevice(players: readonly Save[], ctx: GameContext | null) {
+  if (
+    !ctx ||
+    ctx.balance.starPreview ||
+    !players.some((p) => p.run?.battle?.shuffleIndex !== undefined)
+  )
+    return players
+  return players.map((player) => forDevice(player, ctx))
+}
+
 function reduce(state: AppState, action: AppAction): AppState {
   switch (action.type) {
     case 'contentLoaded': {
@@ -193,7 +203,7 @@ function reduce(state: AppState, action: AppAction): AppState {
       return {
         ...state,
         paused: action.paused ?? [],
-        players: state.players.map((p) => forDevice(p, ctx)),
+        players: playersForDevice(state.players, ctx),
         content: {
           status: 'ready',
           content: action.content,
@@ -209,7 +219,7 @@ function reduce(state: AppState, action: AppAction): AppState {
       if (state.storage !== 'loading') return state
       return {
         ...state,
-        players: action.players.map((p) => forDevice(p, readyCtx(state))),
+        players: playersForDevice(action.players, readyCtx(state)),
         storage: action.storage,
         skippedIds: action.skippedIds,
         droppedRunIds: action.droppedRunIds,
@@ -621,7 +631,7 @@ function reduce(state: AppState, action: AppAction): AppState {
       return {
         ...state,
         device,
-        players: state.players.map((p) => forDevice(p, ctx)),
+        players: playersForDevice(state.players, ctx),
         content: { ...content, ctx },
       }
     }

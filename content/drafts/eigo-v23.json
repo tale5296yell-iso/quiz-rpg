@@ -1,0 +1,16 @@
+[
+  {
+    "draftId": "draft-eigo-2301",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "「パジャマ」に {着替|きが}えよう。いつ {着|き}る {服|ふく}？",
+    "correct": "{寝|ね}る とき",
+    "wrong": [
+      "{泳|およ}ぐ とき",
+      "{試合|しあい}に {出|で}る とき",
+      "{雨|あめ}の {中|なか}を {歩|ある}く とき"
+    ],
+    "explanation": "アメリカの {英語|えいご}では pajamas と {書|か}くよ。{上|うえ}と {下|した}に {分|わ}かれた {寝巻|ねま}きだよ。",
+    "warn": "出典：Cambridge Dictionary「pajamas」https://dictionary.cambridge.org/dictionary/english/pajamas?topic=nightwear"
+  }
+]

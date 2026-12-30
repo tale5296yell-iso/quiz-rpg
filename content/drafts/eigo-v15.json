@@ -14,20 +14,6 @@
     "warn": "出典：ケンブリッジ英和辞典「button」"
   },
   {
-    "draftId": "draft-eigo-1502",
-    "genre": "eigo",
-    "stars": 1,
-    "text": "{自転車|じてんしゃ}に {乗|の}る とき、{頭|あたま}を {守|まも}るのは？",
-    "correct": "ヘルメット",
-    "wrong": [
-      "グローブ",
-      "サングラス",
-      "スニーカー"
-    ],
-    "explanation": "{英語|えいご}で {書|か}くと helmet だよ。{野球|やきゅう}の バッターが かぶる ものも そうだね。",
-    "warn": "出典：ケンブリッジ英和辞典「helmet」"
-  },
-  {
     "draftId": "draft-eigo-1503",
     "genre": "eigo",
     "stars": 2,

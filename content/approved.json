@@ -45580,5 +45580,6005 @@
     "id": "tabemono-0690",
     "tsv": "tabemono-20261228.tsv",
     "note": "チャットで確認（クイズ・日本語の両レビュー通過分を公開可）"
+  },
+  "draft-chiri-1301": {
+    "status": "OK",
+    "id": "chiri-0737",
+    "tsv": "chiri-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-chiri-1201": {
+    "status": "OK",
+    "id": "chiri-0738",
+    "tsv": "chiri-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-chiri-1302": {
+    "status": "OK",
+    "id": "chiri-0739",
+    "tsv": "chiri-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-chiri-1303": {
+    "status": "OK",
+    "id": "chiri-0740",
+    "tsv": "chiri-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-chiri-1202": {
+    "status": "OK",
+    "id": "chiri-0741",
+    "tsv": "chiri-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-chiri-1304": {
+    "status": "OK",
+    "id": "chiri-0742",
+    "tsv": "chiri-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-chiri-1305": {
+    "status": "OK",
+    "id": "chiri-0743",
+    "tsv": "chiri-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-chiri-1203": {
+    "status": "OK",
+    "id": "chiri-0744",
+    "tsv": "chiri-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-chiri-1306": {
+    "status": "OK",
+    "id": "chiri-0745",
+    "tsv": "chiri-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-chiri-1307": {
+    "status": "OK",
+    "id": "chiri-0746",
+    "tsv": "chiri-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-chiri-1308": {
+    "status": "OK",
+    "id": "chiri-0747",
+    "tsv": "chiri-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-eigo-1301": {
+    "status": "OK",
+    "id": "eigo-0737",
+    "tsv": "eigo-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-eigo-1201": {
+    "status": "OK",
+    "id": "eigo-0738",
+    "tsv": "eigo-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-eigo-1302": {
+    "status": "OK",
+    "id": "eigo-0739",
+    "tsv": "eigo-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-eigo-1303": {
+    "status": "OK",
+    "id": "eigo-0740",
+    "tsv": "eigo-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-eigo-1202": {
+    "status": "OK",
+    "id": "eigo-0741",
+    "tsv": "eigo-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-eigo-1304": {
+    "status": "OK",
+    "id": "eigo-0742",
+    "tsv": "eigo-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-eigo-1305": {
+    "status": "OK",
+    "id": "eigo-0743",
+    "tsv": "eigo-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-eigo-1203": {
+    "status": "OK",
+    "id": "eigo-0744",
+    "tsv": "eigo-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-eigo-1306": {
+    "status": "OK",
+    "id": "eigo-0745",
+    "tsv": "eigo-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-eigo-1307": {
+    "status": "OK",
+    "id": "eigo-0746",
+    "tsv": "eigo-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-eigo-1308": {
+    "status": "OK",
+    "id": "eigo-0747",
+    "tsv": "eigo-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-geijutsu-1301": {
+    "status": "OK",
+    "id": "geijutsu-0735",
+    "tsv": "geijutsu-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-geijutsu-1201": {
+    "status": "OK",
+    "id": "geijutsu-0736",
+    "tsv": "geijutsu-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-geijutsu-1302": {
+    "status": "OK",
+    "id": "geijutsu-0737",
+    "tsv": "geijutsu-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-geijutsu-1303": {
+    "status": "OK",
+    "id": "geijutsu-0738",
+    "tsv": "geijutsu-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-geijutsu-1202": {
+    "status": "OK",
+    "id": "geijutsu-0739",
+    "tsv": "geijutsu-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-geijutsu-1304": {
+    "status": "OK",
+    "id": "geijutsu-0740",
+    "tsv": "geijutsu-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-geijutsu-1203": {
+    "status": "OK",
+    "id": "geijutsu-0741",
+    "tsv": "geijutsu-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-geijutsu-1305": {
+    "status": "OK",
+    "id": "geijutsu-0742",
+    "tsv": "geijutsu-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-geijutsu-1306": {
+    "status": "OK",
+    "id": "geijutsu-0743",
+    "tsv": "geijutsu-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-geijutsu-1307": {
+    "status": "OK",
+    "id": "geijutsu-0744",
+    "tsv": "geijutsu-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-geijutsu-1308": {
+    "status": "OK",
+    "id": "geijutsu-0745",
+    "tsv": "geijutsu-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-ikimono-1301": {
+    "status": "OK",
+    "id": "ikimono-0710",
+    "tsv": "ikimono-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-ikimono-1201": {
+    "status": "OK",
+    "id": "ikimono-0711",
+    "tsv": "ikimono-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-ikimono-1302": {
+    "status": "OK",
+    "id": "ikimono-0712",
+    "tsv": "ikimono-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-ikimono-1303": {
+    "status": "OK",
+    "id": "ikimono-0713",
+    "tsv": "ikimono-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-ikimono-1202": {
+    "status": "OK",
+    "id": "ikimono-0714",
+    "tsv": "ikimono-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-ikimono-1304": {
+    "status": "OK",
+    "id": "ikimono-0715",
+    "tsv": "ikimono-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-ikimono-1305": {
+    "status": "OK",
+    "id": "ikimono-0716",
+    "tsv": "ikimono-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-ikimono-1203": {
+    "status": "OK",
+    "id": "ikimono-0717",
+    "tsv": "ikimono-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-ikimono-1306": {
+    "status": "OK",
+    "id": "ikimono-0718",
+    "tsv": "ikimono-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-ikimono-1307": {
+    "status": "OK",
+    "id": "ikimono-0719",
+    "tsv": "ikimono-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-ikimono-1308": {
+    "status": "OK",
+    "id": "ikimono-0720",
+    "tsv": "ikimono-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-kotoba-1301": {
+    "status": "OK",
+    "id": "kotoba-0735",
+    "tsv": "kotoba-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-kotoba-1201": {
+    "status": "OK",
+    "id": "kotoba-0736",
+    "tsv": "kotoba-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-kotoba-1302": {
+    "status": "OK",
+    "id": "kotoba-0737",
+    "tsv": "kotoba-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-kotoba-1303": {
+    "status": "OK",
+    "id": "kotoba-0738",
+    "tsv": "kotoba-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-kotoba-1304": {
+    "status": "OK",
+    "id": "kotoba-0739",
+    "tsv": "kotoba-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-kotoba-1202": {
+    "status": "OK",
+    "id": "kotoba-0740",
+    "tsv": "kotoba-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-kotoba-1305": {
+    "status": "OK",
+    "id": "kotoba-0741",
+    "tsv": "kotoba-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-kotoba-1203": {
+    "status": "OK",
+    "id": "kotoba-0742",
+    "tsv": "kotoba-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-kotoba-1306": {
+    "status": "OK",
+    "id": "kotoba-0743",
+    "tsv": "kotoba-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-kotoba-1307": {
+    "status": "OK",
+    "id": "kotoba-0744",
+    "tsv": "kotoba-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-kotoba-1308": {
+    "status": "OK",
+    "id": "kotoba-0745",
+    "tsv": "kotoba-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-norimono-1301": {
+    "status": "OK",
+    "id": "norimono-0709",
+    "tsv": "norimono-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-norimono-1201": {
+    "status": "OK",
+    "id": "norimono-0710",
+    "tsv": "norimono-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-norimono-1302": {
+    "status": "OK",
+    "id": "norimono-0711",
+    "tsv": "norimono-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-norimono-1303": {
+    "status": "OK",
+    "id": "norimono-0712",
+    "tsv": "norimono-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-norimono-1202": {
+    "status": "OK",
+    "id": "norimono-0713",
+    "tsv": "norimono-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-norimono-1304": {
+    "status": "OK",
+    "id": "norimono-0714",
+    "tsv": "norimono-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-norimono-1305": {
+    "status": "OK",
+    "id": "norimono-0715",
+    "tsv": "norimono-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-norimono-1306": {
+    "status": "OK",
+    "id": "norimono-0716",
+    "tsv": "norimono-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-norimono-1203": {
+    "status": "OK",
+    "id": "norimono-0717",
+    "tsv": "norimono-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-norimono-1307": {
+    "status": "OK",
+    "id": "norimono-0718",
+    "tsv": "norimono-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-norimono-1308": {
+    "status": "OK",
+    "id": "norimono-0719",
+    "tsv": "norimono-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-rekishi-1301": {
+    "status": "OK",
+    "id": "rekishi-0710",
+    "tsv": "rekishi-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-rekishi-1201": {
+    "status": "OK",
+    "id": "rekishi-0711",
+    "tsv": "rekishi-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-rekishi-1302": {
+    "status": "OK",
+    "id": "rekishi-0712",
+    "tsv": "rekishi-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-rekishi-1303": {
+    "status": "OK",
+    "id": "rekishi-0713",
+    "tsv": "rekishi-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-rekishi-1202": {
+    "status": "OK",
+    "id": "rekishi-0714",
+    "tsv": "rekishi-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-rekishi-1304": {
+    "status": "OK",
+    "id": "rekishi-0715",
+    "tsv": "rekishi-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-rekishi-1305": {
+    "status": "OK",
+    "id": "rekishi-0716",
+    "tsv": "rekishi-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-rekishi-1203": {
+    "status": "OK",
+    "id": "rekishi-0717",
+    "tsv": "rekishi-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-rekishi-1306": {
+    "status": "OK",
+    "id": "rekishi-0718",
+    "tsv": "rekishi-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-rekishi-1307": {
+    "status": "OK",
+    "id": "rekishi-0719",
+    "tsv": "rekishi-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-rekishi-1308": {
+    "status": "OK",
+    "id": "rekishi-0720",
+    "tsv": "rekishi-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-rika-1301": {
+    "status": "OK",
+    "id": "rika-0718",
+    "tsv": "rika-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-rika-1201": {
+    "status": "OK",
+    "id": "rika-0719",
+    "tsv": "rika-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-rika-1302": {
+    "status": "OK",
+    "id": "rika-0720",
+    "tsv": "rika-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-rika-1303": {
+    "status": "OK",
+    "id": "rika-0721",
+    "tsv": "rika-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-rika-1202": {
+    "status": "OK",
+    "id": "rika-0722",
+    "tsv": "rika-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-rika-1304": {
+    "status": "OK",
+    "id": "rika-0723",
+    "tsv": "rika-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-rika-1305": {
+    "status": "OK",
+    "id": "rika-0724",
+    "tsv": "rika-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-rika-1203": {
+    "status": "OK",
+    "id": "rika-0725",
+    "tsv": "rika-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-rika-1306": {
+    "status": "OK",
+    "id": "rika-0726",
+    "tsv": "rika-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-rika-1307": {
+    "status": "OK",
+    "id": "rika-0727",
+    "tsv": "rika-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-rika-1308": {
+    "status": "OK",
+    "id": "rika-0728",
+    "tsv": "rika-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-sports-1301": {
+    "status": "OK",
+    "id": "sports-0707",
+    "tsv": "sports-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-sports-1201": {
+    "status": "OK",
+    "id": "sports-0708",
+    "tsv": "sports-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-sports-1302": {
+    "status": "OK",
+    "id": "sports-0709",
+    "tsv": "sports-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-sports-1303": {
+    "status": "OK",
+    "id": "sports-0710",
+    "tsv": "sports-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-sports-1202": {
+    "status": "OK",
+    "id": "sports-0711",
+    "tsv": "sports-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-sports-1304": {
+    "status": "OK",
+    "id": "sports-0712",
+    "tsv": "sports-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-sports-1203": {
+    "status": "OK",
+    "id": "sports-0713",
+    "tsv": "sports-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-sports-1306": {
+    "status": "OK",
+    "id": "sports-0714",
+    "tsv": "sports-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-sports-1307": {
+    "status": "OK",
+    "id": "sports-0715",
+    "tsv": "sports-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-sports-1308": {
+    "status": "OK",
+    "id": "sports-0716",
+    "tsv": "sports-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-tabemono-1301": {
+    "status": "OK",
+    "id": "tabemono-0691",
+    "tsv": "tabemono-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-tabemono-1201": {
+    "status": "OK",
+    "id": "tabemono-0692",
+    "tsv": "tabemono-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-tabemono-1302": {
+    "status": "OK",
+    "id": "tabemono-0693",
+    "tsv": "tabemono-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-tabemono-1303": {
+    "status": "OK",
+    "id": "tabemono-0694",
+    "tsv": "tabemono-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-tabemono-1202": {
+    "status": "OK",
+    "id": "tabemono-0695",
+    "tsv": "tabemono-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-tabemono-1304": {
+    "status": "OK",
+    "id": "tabemono-0696",
+    "tsv": "tabemono-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-tabemono-1305": {
+    "status": "OK",
+    "id": "tabemono-0697",
+    "tsv": "tabemono-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-tabemono-1203": {
+    "status": "OK",
+    "id": "tabemono-0698",
+    "tsv": "tabemono-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-tabemono-1306": {
+    "status": "OK",
+    "id": "tabemono-0699",
+    "tsv": "tabemono-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-tabemono-1307": {
+    "status": "OK",
+    "id": "tabemono-0700",
+    "tsv": "tabemono-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-tabemono-1308": {
+    "status": "OK",
+    "id": "tabemono-0701",
+    "tsv": "tabemono-20261230.tsv",
+    "note": "チャットで確認（2026-12-30、先行109問すべて採用）"
+  },
+  "draft-chiri-1501": {
+    "status": "OK",
+    "id": "chiri-0748",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-1502": {
+    "status": "OK",
+    "id": "chiri-0749",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-1602": {
+    "status": "OK",
+    "id": "chiri-0750",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-1803": {
+    "status": "OK",
+    "id": "chiri-0751",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-1805": {
+    "status": "OK",
+    "id": "chiri-0752",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-2101": {
+    "status": "OK",
+    "id": "chiri-0753",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-2102": {
+    "status": "OK",
+    "id": "chiri-0754",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-2103": {
+    "status": "OK",
+    "id": "chiri-0755",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-2104": {
+    "status": "OK",
+    "id": "chiri-0756",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-2201": {
+    "status": "OK",
+    "id": "chiri-0757",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-2202": {
+    "status": "OK",
+    "id": "chiri-0758",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-2203": {
+    "status": "OK",
+    "id": "chiri-0759",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-2204": {
+    "status": "OK",
+    "id": "chiri-0760",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-2205": {
+    "status": "OK",
+    "id": "chiri-0761",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-1503": {
+    "status": "OK",
+    "id": "chiri-0762",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-1504": {
+    "status": "OK",
+    "id": "chiri-0763",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-1505": {
+    "status": "OK",
+    "id": "chiri-0764",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-1507": {
+    "status": "OK",
+    "id": "chiri-0765",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-1604": {
+    "status": "OK",
+    "id": "chiri-0766",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-1606": {
+    "status": "OK",
+    "id": "chiri-0767",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-1806": {
+    "status": "OK",
+    "id": "chiri-0768",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-2105": {
+    "status": "OK",
+    "id": "chiri-0769",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-2106": {
+    "status": "OK",
+    "id": "chiri-0770",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-2107": {
+    "status": "OK",
+    "id": "chiri-0771",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-2108": {
+    "status": "OK",
+    "id": "chiri-0772",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-2109": {
+    "status": "OK",
+    "id": "chiri-0773",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-2110": {
+    "status": "OK",
+    "id": "chiri-0774",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-2206": {
+    "status": "OK",
+    "id": "chiri-0775",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-2207": {
+    "status": "OK",
+    "id": "chiri-0776",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-2208": {
+    "status": "OK",
+    "id": "chiri-0777",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-2209": {
+    "status": "OK",
+    "id": "chiri-0778",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-2210": {
+    "status": "OK",
+    "id": "chiri-0779",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-2211": {
+    "status": "OK",
+    "id": "chiri-0780",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-2212": {
+    "status": "OK",
+    "id": "chiri-0781",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-1506": {
+    "status": "OK",
+    "id": "chiri-0782",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-1508": {
+    "status": "OK",
+    "id": "chiri-0783",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-1509": {
+    "status": "OK",
+    "id": "chiri-0784",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-1510": {
+    "status": "OK",
+    "id": "chiri-0785",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-1511": {
+    "status": "OK",
+    "id": "chiri-0786",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-1512": {
+    "status": "OK",
+    "id": "chiri-0787",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-1513": {
+    "status": "OK",
+    "id": "chiri-0788",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-1603": {
+    "status": "OK",
+    "id": "chiri-0789",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-1605": {
+    "status": "OK",
+    "id": "chiri-0790",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-1607": {
+    "status": "OK",
+    "id": "chiri-0791",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-1608": {
+    "status": "OK",
+    "id": "chiri-0792",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-1613": {
+    "status": "OK",
+    "id": "chiri-0793",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-1807": {
+    "status": "OK",
+    "id": "chiri-0794",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-2111": {
+    "status": "OK",
+    "id": "chiri-0795",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-2213": {
+    "status": "OK",
+    "id": "chiri-0796",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-2214": {
+    "status": "OK",
+    "id": "chiri-0797",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-2215": {
+    "status": "OK",
+    "id": "chiri-0798",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-2216": {
+    "status": "OK",
+    "id": "chiri-0799",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-2217": {
+    "status": "OK",
+    "id": "chiri-0800",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-2218": {
+    "status": "OK",
+    "id": "chiri-0801",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-2219": {
+    "status": "OK",
+    "id": "chiri-0802",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-1514": {
+    "status": "OK",
+    "id": "chiri-0803",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-1515": {
+    "status": "OK",
+    "id": "chiri-0804",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-1516": {
+    "status": "OK",
+    "id": "chiri-0805",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-1517": {
+    "status": "OK",
+    "id": "chiri-0806",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-1518": {
+    "status": "OK",
+    "id": "chiri-0807",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-1610": {
+    "status": "OK",
+    "id": "chiri-0808",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-1611": {
+    "status": "OK",
+    "id": "chiri-0809",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-1612": {
+    "status": "OK",
+    "id": "chiri-0810",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-1808": {
+    "status": "OK",
+    "id": "chiri-0811",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-1809": {
+    "status": "OK",
+    "id": "chiri-0812",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-2113": {
+    "status": "OK",
+    "id": "chiri-0813",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-2114": {
+    "status": "OK",
+    "id": "chiri-0814",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-2115": {
+    "status": "OK",
+    "id": "chiri-0815",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-2116": {
+    "status": "OK",
+    "id": "chiri-0816",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-2121": {
+    "status": "OK",
+    "id": "chiri-0817",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-2220": {
+    "status": "OK",
+    "id": "chiri-0818",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-2221": {
+    "status": "OK",
+    "id": "chiri-0819",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-2222": {
+    "status": "OK",
+    "id": "chiri-0820",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-2223": {
+    "status": "OK",
+    "id": "chiri-0821",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-2224": {
+    "status": "OK",
+    "id": "chiri-0822",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-1519": {
+    "status": "OK",
+    "id": "chiri-0823",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-1520": {
+    "status": "OK",
+    "id": "chiri-0824",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-1614": {
+    "status": "OK",
+    "id": "chiri-0825",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-1810": {
+    "status": "OK",
+    "id": "chiri-0826",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-1811": {
+    "status": "OK",
+    "id": "chiri-0827",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-1812": {
+    "status": "OK",
+    "id": "chiri-0828",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-2117": {
+    "status": "OK",
+    "id": "chiri-0829",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-2118": {
+    "status": "OK",
+    "id": "chiri-0830",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-2119": {
+    "status": "OK",
+    "id": "chiri-0831",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-2120": {
+    "status": "OK",
+    "id": "chiri-0832",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-2225": {
+    "status": "OK",
+    "id": "chiri-0833",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-2226": {
+    "status": "OK",
+    "id": "chiri-0834",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-2227": {
+    "status": "OK",
+    "id": "chiri-0835",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-chiri-2228": {
+    "status": "OK",
+    "id": "chiri-0836",
+    "tsv": "chiri-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-1501": {
+    "status": "OK",
+    "id": "eigo-0748",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-1502": {
+    "status": "OK",
+    "id": "eigo-0749",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-1702": {
+    "status": "OK",
+    "id": "eigo-0750",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-1703": {
+    "status": "OK",
+    "id": "eigo-0751",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-1704": {
+    "status": "OK",
+    "id": "eigo-0752",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-2001": {
+    "status": "OK",
+    "id": "eigo-0753",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-2002": {
+    "status": "OK",
+    "id": "eigo-0754",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-2003": {
+    "status": "OK",
+    "id": "eigo-0755",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-2004": {
+    "status": "OK",
+    "id": "eigo-0756",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-2202": {
+    "status": "OK",
+    "id": "eigo-0757",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-2203": {
+    "status": "OK",
+    "id": "eigo-0758",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-2204": {
+    "status": "OK",
+    "id": "eigo-0759",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-2205": {
+    "status": "OK",
+    "id": "eigo-0760",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-2220": {
+    "status": "OK",
+    "id": "eigo-0761",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-1401": {
+    "status": "OK",
+    "id": "eigo-0762",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-1402": {
+    "status": "OK",
+    "id": "eigo-0763",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-1403": {
+    "status": "OK",
+    "id": "eigo-0764",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-1404": {
+    "status": "OK",
+    "id": "eigo-0765",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-1503": {
+    "status": "OK",
+    "id": "eigo-0766",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-1516": {
+    "status": "OK",
+    "id": "eigo-0767",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-1705": {
+    "status": "OK",
+    "id": "eigo-0768",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-1706": {
+    "status": "OK",
+    "id": "eigo-0769",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-1707": {
+    "status": "OK",
+    "id": "eigo-0770",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-1708": {
+    "status": "OK",
+    "id": "eigo-0771",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-2005": {
+    "status": "OK",
+    "id": "eigo-0772",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-2006": {
+    "status": "OK",
+    "id": "eigo-0773",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-2007": {
+    "status": "OK",
+    "id": "eigo-0774",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-2008": {
+    "status": "OK",
+    "id": "eigo-0775",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-2206": {
+    "status": "OK",
+    "id": "eigo-0776",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-2207": {
+    "status": "OK",
+    "id": "eigo-0777",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-2208": {
+    "status": "OK",
+    "id": "eigo-0778",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-2209": {
+    "status": "OK",
+    "id": "eigo-0779",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-2210": {
+    "status": "OK",
+    "id": "eigo-0780",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-2211": {
+    "status": "OK",
+    "id": "eigo-0781",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-1405": {
+    "status": "OK",
+    "id": "eigo-0782",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-1406": {
+    "status": "OK",
+    "id": "eigo-0783",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-1407": {
+    "status": "OK",
+    "id": "eigo-0784",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-1408": {
+    "status": "OK",
+    "id": "eigo-0785",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-1504": {
+    "status": "OK",
+    "id": "eigo-0786",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-1505": {
+    "status": "OK",
+    "id": "eigo-0787",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-1506": {
+    "status": "OK",
+    "id": "eigo-0788",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-1507": {
+    "status": "OK",
+    "id": "eigo-0789",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-1508": {
+    "status": "OK",
+    "id": "eigo-0790",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-1509": {
+    "status": "OK",
+    "id": "eigo-0791",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-1510": {
+    "status": "OK",
+    "id": "eigo-0792",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-1517": {
+    "status": "OK",
+    "id": "eigo-0793",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-1709": {
+    "status": "OK",
+    "id": "eigo-0794",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-1710": {
+    "status": "OK",
+    "id": "eigo-0795",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-1711": {
+    "status": "OK",
+    "id": "eigo-0796",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-2010": {
+    "status": "OK",
+    "id": "eigo-0797",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-2011": {
+    "status": "OK",
+    "id": "eigo-0798",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-2013": {
+    "status": "OK",
+    "id": "eigo-0799",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-2014": {
+    "status": "OK",
+    "id": "eigo-0800",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-2212": {
+    "status": "OK",
+    "id": "eigo-0801",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-2213": {
+    "status": "OK",
+    "id": "eigo-0802",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-1409": {
+    "status": "OK",
+    "id": "eigo-0803",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-1410": {
+    "status": "OK",
+    "id": "eigo-0804",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-1411": {
+    "status": "OK",
+    "id": "eigo-0805",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-1412": {
+    "status": "OK",
+    "id": "eigo-0806",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-1511": {
+    "status": "OK",
+    "id": "eigo-0807",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-1512": {
+    "status": "OK",
+    "id": "eigo-0808",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-1513": {
+    "status": "OK",
+    "id": "eigo-0809",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-1712": {
+    "status": "OK",
+    "id": "eigo-0810",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-1713": {
+    "status": "OK",
+    "id": "eigo-0811",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-1714": {
+    "status": "OK",
+    "id": "eigo-0812",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-1715": {
+    "status": "OK",
+    "id": "eigo-0813",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-1716": {
+    "status": "OK",
+    "id": "eigo-0814",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-1721": {
+    "status": "OK",
+    "id": "eigo-0815",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-2017": {
+    "status": "OK",
+    "id": "eigo-0816",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-2018": {
+    "status": "OK",
+    "id": "eigo-0817",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-2019": {
+    "status": "OK",
+    "id": "eigo-0818",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-2214": {
+    "status": "OK",
+    "id": "eigo-0819",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-2215": {
+    "status": "OK",
+    "id": "eigo-0820",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-2216": {
+    "status": "OK",
+    "id": "eigo-0821",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-1514": {
+    "status": "OK",
+    "id": "eigo-0822",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-1515": {
+    "status": "OK",
+    "id": "eigo-0823",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-1717": {
+    "status": "OK",
+    "id": "eigo-0824",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-1718": {
+    "status": "OK",
+    "id": "eigo-0825",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-1719": {
+    "status": "OK",
+    "id": "eigo-0826",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-1720": {
+    "status": "OK",
+    "id": "eigo-0827",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-2020": {
+    "status": "OK",
+    "id": "eigo-0828",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-2021": {
+    "status": "OK",
+    "id": "eigo-0829",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-2022": {
+    "status": "OK",
+    "id": "eigo-0830",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-2023": {
+    "status": "OK",
+    "id": "eigo-0831",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-2024": {
+    "status": "OK",
+    "id": "eigo-0832",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-2025": {
+    "status": "OK",
+    "id": "eigo-0833",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-2217": {
+    "status": "OK",
+    "id": "eigo-0834",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-2218": {
+    "status": "OK",
+    "id": "eigo-0835",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-eigo-2219": {
+    "status": "OK",
+    "id": "eigo-0836",
+    "tsv": "eigo-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-1501": {
+    "status": "OK",
+    "id": "geijutsu-0746",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-1502": {
+    "status": "OK",
+    "id": "geijutsu-0747",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-1503": {
+    "status": "OK",
+    "id": "geijutsu-0748",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-1701": {
+    "status": "OK",
+    "id": "geijutsu-0749",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-1702": {
+    "status": "OK",
+    "id": "geijutsu-0750",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-1703": {
+    "status": "OK",
+    "id": "geijutsu-0751",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-1704": {
+    "status": "OK",
+    "id": "geijutsu-0752",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-2001": {
+    "status": "OK",
+    "id": "geijutsu-0753",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-2002": {
+    "status": "OK",
+    "id": "geijutsu-0754",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-2004": {
+    "status": "OK",
+    "id": "geijutsu-0755",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-2301": {
+    "status": "OK",
+    "id": "geijutsu-0756",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-2302": {
+    "status": "OK",
+    "id": "geijutsu-0757",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-2303": {
+    "status": "OK",
+    "id": "geijutsu-0758",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-2304": {
+    "status": "OK",
+    "id": "geijutsu-0759",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-1504": {
+    "status": "OK",
+    "id": "geijutsu-0760",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-1505": {
+    "status": "OK",
+    "id": "geijutsu-0761",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-1506": {
+    "status": "OK",
+    "id": "geijutsu-0762",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-1507": {
+    "status": "OK",
+    "id": "geijutsu-0763",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-1508": {
+    "status": "OK",
+    "id": "geijutsu-0764",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-1705": {
+    "status": "OK",
+    "id": "geijutsu-0765",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-1706": {
+    "status": "OK",
+    "id": "geijutsu-0766",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-1707": {
+    "status": "OK",
+    "id": "geijutsu-0767",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-2005": {
+    "status": "OK",
+    "id": "geijutsu-0768",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-2006": {
+    "status": "OK",
+    "id": "geijutsu-0769",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-2007": {
+    "status": "OK",
+    "id": "geijutsu-0770",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-2008": {
+    "status": "OK",
+    "id": "geijutsu-0771",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-2009": {
+    "status": "OK",
+    "id": "geijutsu-0772",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-2305": {
+    "status": "OK",
+    "id": "geijutsu-0773",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-2306": {
+    "status": "OK",
+    "id": "geijutsu-0774",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-2307": {
+    "status": "OK",
+    "id": "geijutsu-0775",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-2308": {
+    "status": "OK",
+    "id": "geijutsu-0776",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-2309": {
+    "status": "OK",
+    "id": "geijutsu-0777",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-2310": {
+    "status": "OK",
+    "id": "geijutsu-0778",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-2311": {
+    "status": "OK",
+    "id": "geijutsu-0779",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-1509": {
+    "status": "OK",
+    "id": "geijutsu-0780",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-1510": {
+    "status": "OK",
+    "id": "geijutsu-0781",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-1511": {
+    "status": "OK",
+    "id": "geijutsu-0782",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-1512": {
+    "status": "OK",
+    "id": "geijutsu-0783",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-1513": {
+    "status": "OK",
+    "id": "geijutsu-0784",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-1709": {
+    "status": "OK",
+    "id": "geijutsu-0785",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-1710": {
+    "status": "OK",
+    "id": "geijutsu-0786",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-1711": {
+    "status": "OK",
+    "id": "geijutsu-0787",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-1712": {
+    "status": "OK",
+    "id": "geijutsu-0788",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-2010": {
+    "status": "OK",
+    "id": "geijutsu-0789",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-2011": {
+    "status": "OK",
+    "id": "geijutsu-0790",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-2012": {
+    "status": "OK",
+    "id": "geijutsu-0791",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-2013": {
+    "status": "OK",
+    "id": "geijutsu-0792",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-2014": {
+    "status": "OK",
+    "id": "geijutsu-0793",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-2015": {
+    "status": "OK",
+    "id": "geijutsu-0794",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-2016": {
+    "status": "OK",
+    "id": "geijutsu-0795",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-2312": {
+    "status": "OK",
+    "id": "geijutsu-0796",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-2313": {
+    "status": "OK",
+    "id": "geijutsu-0797",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-2314": {
+    "status": "OK",
+    "id": "geijutsu-0798",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-2315": {
+    "status": "OK",
+    "id": "geijutsu-0799",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-2316": {
+    "status": "OK",
+    "id": "geijutsu-0800",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-2317": {
+    "status": "OK",
+    "id": "geijutsu-0801",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-1514": {
+    "status": "OK",
+    "id": "geijutsu-0802",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-1515": {
+    "status": "OK",
+    "id": "geijutsu-0803",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-1516": {
+    "status": "OK",
+    "id": "geijutsu-0804",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-1517": {
+    "status": "OK",
+    "id": "geijutsu-0805",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-1713": {
+    "status": "OK",
+    "id": "geijutsu-0806",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-1714": {
+    "status": "OK",
+    "id": "geijutsu-0807",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-1715": {
+    "status": "OK",
+    "id": "geijutsu-0808",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-1716": {
+    "status": "OK",
+    "id": "geijutsu-0809",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-2017": {
+    "status": "OK",
+    "id": "geijutsu-0810",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-2018": {
+    "status": "OK",
+    "id": "geijutsu-0811",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-2019": {
+    "status": "OK",
+    "id": "geijutsu-0812",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-2020": {
+    "status": "OK",
+    "id": "geijutsu-0813",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-2021": {
+    "status": "OK",
+    "id": "geijutsu-0814",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-2318": {
+    "status": "OK",
+    "id": "geijutsu-0815",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-2319": {
+    "status": "OK",
+    "id": "geijutsu-0816",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-2320": {
+    "status": "OK",
+    "id": "geijutsu-0817",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-2321": {
+    "status": "OK",
+    "id": "geijutsu-0818",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-2322": {
+    "status": "OK",
+    "id": "geijutsu-0819",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-2328": {
+    "status": "OK",
+    "id": "geijutsu-0820",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-1518": {
+    "status": "OK",
+    "id": "geijutsu-0821",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-1519": {
+    "status": "OK",
+    "id": "geijutsu-0822",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-1520": {
+    "status": "OK",
+    "id": "geijutsu-0823",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-1717": {
+    "status": "OK",
+    "id": "geijutsu-0824",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-1718": {
+    "status": "OK",
+    "id": "geijutsu-0825",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-1719": {
+    "status": "OK",
+    "id": "geijutsu-0826",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-1720": {
+    "status": "OK",
+    "id": "geijutsu-0827",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-2023": {
+    "status": "OK",
+    "id": "geijutsu-0828",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-2024": {
+    "status": "OK",
+    "id": "geijutsu-0829",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-2025": {
+    "status": "OK",
+    "id": "geijutsu-0830",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-2324": {
+    "status": "OK",
+    "id": "geijutsu-0831",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-2325": {
+    "status": "OK",
+    "id": "geijutsu-0832",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-2326": {
+    "status": "OK",
+    "id": "geijutsu-0833",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-geijutsu-2327": {
+    "status": "OK",
+    "id": "geijutsu-0834",
+    "tsv": "geijutsu-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1501": {
+    "status": "OK",
+    "id": "ikimono-0721",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1502": {
+    "status": "OK",
+    "id": "ikimono-0722",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1601": {
+    "status": "OK",
+    "id": "ikimono-0723",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1602": {
+    "status": "OK",
+    "id": "ikimono-0724",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1901": {
+    "status": "OK",
+    "id": "ikimono-0725",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1902": {
+    "status": "OK",
+    "id": "ikimono-0726",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1903": {
+    "status": "OK",
+    "id": "ikimono-0727",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1905": {
+    "status": "OK",
+    "id": "ikimono-0728",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-2301": {
+    "status": "OK",
+    "id": "ikimono-0729",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-2302": {
+    "status": "OK",
+    "id": "ikimono-0730",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-2303": {
+    "status": "OK",
+    "id": "ikimono-0731",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-2304": {
+    "status": "OK",
+    "id": "ikimono-0732",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-2305": {
+    "status": "OK",
+    "id": "ikimono-0733",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-2306": {
+    "status": "OK",
+    "id": "ikimono-0734",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1503": {
+    "status": "OK",
+    "id": "ikimono-0735",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1504": {
+    "status": "OK",
+    "id": "ikimono-0736",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1505": {
+    "status": "OK",
+    "id": "ikimono-0737",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1506": {
+    "status": "OK",
+    "id": "ikimono-0738",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1507": {
+    "status": "OK",
+    "id": "ikimono-0739",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1604": {
+    "status": "OK",
+    "id": "ikimono-0740",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1605": {
+    "status": "OK",
+    "id": "ikimono-0741",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1606": {
+    "status": "OK",
+    "id": "ikimono-0742",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1904": {
+    "status": "OK",
+    "id": "ikimono-0743",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1906": {
+    "status": "OK",
+    "id": "ikimono-0744",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1907": {
+    "status": "OK",
+    "id": "ikimono-0745",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1908": {
+    "status": "OK",
+    "id": "ikimono-0746",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1909": {
+    "status": "OK",
+    "id": "ikimono-0747",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1910": {
+    "status": "OK",
+    "id": "ikimono-0748",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1911": {
+    "status": "OK",
+    "id": "ikimono-0749",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1912": {
+    "status": "OK",
+    "id": "ikimono-0750",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-2307": {
+    "status": "OK",
+    "id": "ikimono-0751",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-2308": {
+    "status": "OK",
+    "id": "ikimono-0752",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-2309": {
+    "status": "OK",
+    "id": "ikimono-0753",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-2310": {
+    "status": "OK",
+    "id": "ikimono-0754",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1508": {
+    "status": "OK",
+    "id": "ikimono-0755",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1509": {
+    "status": "OK",
+    "id": "ikimono-0756",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1510": {
+    "status": "OK",
+    "id": "ikimono-0757",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1511": {
+    "status": "OK",
+    "id": "ikimono-0758",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1512": {
+    "status": "OK",
+    "id": "ikimono-0759",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1513": {
+    "status": "OK",
+    "id": "ikimono-0760",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1607": {
+    "status": "OK",
+    "id": "ikimono-0761",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1608": {
+    "status": "OK",
+    "id": "ikimono-0762",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1609": {
+    "status": "OK",
+    "id": "ikimono-0763",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1913": {
+    "status": "OK",
+    "id": "ikimono-0764",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1914": {
+    "status": "OK",
+    "id": "ikimono-0765",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1915": {
+    "status": "OK",
+    "id": "ikimono-0766",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1916": {
+    "status": "OK",
+    "id": "ikimono-0767",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1917": {
+    "status": "OK",
+    "id": "ikimono-0768",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1918": {
+    "status": "OK",
+    "id": "ikimono-0769",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-2311": {
+    "status": "OK",
+    "id": "ikimono-0770",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-2312": {
+    "status": "OK",
+    "id": "ikimono-0771",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-2313": {
+    "status": "OK",
+    "id": "ikimono-0772",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-2314": {
+    "status": "OK",
+    "id": "ikimono-0773",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-2315": {
+    "status": "OK",
+    "id": "ikimono-0774",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-2316": {
+    "status": "OK",
+    "id": "ikimono-0775",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-2319": {
+    "status": "OK",
+    "id": "ikimono-0776",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1514": {
+    "status": "OK",
+    "id": "ikimono-0777",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1515": {
+    "status": "OK",
+    "id": "ikimono-0778",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1516": {
+    "status": "OK",
+    "id": "ikimono-0779",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1517": {
+    "status": "OK",
+    "id": "ikimono-0780",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1518": {
+    "status": "OK",
+    "id": "ikimono-0781",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1610": {
+    "status": "OK",
+    "id": "ikimono-0782",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1611": {
+    "status": "OK",
+    "id": "ikimono-0783",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1612": {
+    "status": "OK",
+    "id": "ikimono-0784",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1919": {
+    "status": "OK",
+    "id": "ikimono-0785",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1920": {
+    "status": "OK",
+    "id": "ikimono-0786",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1921": {
+    "status": "OK",
+    "id": "ikimono-0787",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1922": {
+    "status": "OK",
+    "id": "ikimono-0788",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1923": {
+    "status": "OK",
+    "id": "ikimono-0789",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1924": {
+    "status": "OK",
+    "id": "ikimono-0790",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-2317": {
+    "status": "OK",
+    "id": "ikimono-0791",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-2318": {
+    "status": "OK",
+    "id": "ikimono-0792",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-2320": {
+    "status": "OK",
+    "id": "ikimono-0793",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-2321": {
+    "status": "OK",
+    "id": "ikimono-0794",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-2322": {
+    "status": "OK",
+    "id": "ikimono-0795",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1519": {
+    "status": "OK",
+    "id": "ikimono-0796",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1520": {
+    "status": "OK",
+    "id": "ikimono-0797",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1613": {
+    "status": "OK",
+    "id": "ikimono-0798",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1614": {
+    "status": "OK",
+    "id": "ikimono-0799",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1615": {
+    "status": "OK",
+    "id": "ikimono-0800",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1925": {
+    "status": "OK",
+    "id": "ikimono-0801",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1926": {
+    "status": "OK",
+    "id": "ikimono-0802",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1927": {
+    "status": "OK",
+    "id": "ikimono-0803",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1928": {
+    "status": "OK",
+    "id": "ikimono-0804",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1929": {
+    "status": "OK",
+    "id": "ikimono-0805",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-1930": {
+    "status": "OK",
+    "id": "ikimono-0806",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-2323": {
+    "status": "OK",
+    "id": "ikimono-0807",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-2324": {
+    "status": "OK",
+    "id": "ikimono-0808",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-ikimono-2325": {
+    "status": "OK",
+    "id": "ikimono-0809",
+    "tsv": "ikimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1501": {
+    "status": "OK",
+    "id": "kotoba-0746",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1502": {
+    "status": "OK",
+    "id": "kotoba-0747",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1503": {
+    "status": "OK",
+    "id": "kotoba-0748",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1601": {
+    "status": "OK",
+    "id": "kotoba-0749",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1603": {
+    "status": "OK",
+    "id": "kotoba-0750",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1901": {
+    "status": "OK",
+    "id": "kotoba-0751",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1902": {
+    "status": "OK",
+    "id": "kotoba-0752",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1903": {
+    "status": "OK",
+    "id": "kotoba-0753",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1904": {
+    "status": "OK",
+    "id": "kotoba-0754",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1905": {
+    "status": "OK",
+    "id": "kotoba-0755",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1907": {
+    "status": "OK",
+    "id": "kotoba-0756",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-2201": {
+    "status": "OK",
+    "id": "kotoba-0757",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-2203": {
+    "status": "OK",
+    "id": "kotoba-0758",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-2223": {
+    "status": "OK",
+    "id": "kotoba-0759",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1504": {
+    "status": "OK",
+    "id": "kotoba-0760",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1505": {
+    "status": "OK",
+    "id": "kotoba-0761",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1506": {
+    "status": "OK",
+    "id": "kotoba-0762",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1507": {
+    "status": "OK",
+    "id": "kotoba-0763",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1508": {
+    "status": "OK",
+    "id": "kotoba-0764",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1509": {
+    "status": "OK",
+    "id": "kotoba-0765",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1604": {
+    "status": "OK",
+    "id": "kotoba-0766",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1605": {
+    "status": "OK",
+    "id": "kotoba-0767",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1606": {
+    "status": "OK",
+    "id": "kotoba-0768",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1607": {
+    "status": "OK",
+    "id": "kotoba-0769",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1608": {
+    "status": "OK",
+    "id": "kotoba-0770",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1610": {
+    "status": "OK",
+    "id": "kotoba-0771",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1906": {
+    "status": "OK",
+    "id": "kotoba-0772",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1908": {
+    "status": "OK",
+    "id": "kotoba-0773",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1909": {
+    "status": "OK",
+    "id": "kotoba-0774",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1910": {
+    "status": "OK",
+    "id": "kotoba-0775",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1915": {
+    "status": "OK",
+    "id": "kotoba-0776",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1916": {
+    "status": "OK",
+    "id": "kotoba-0777",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-2204": {
+    "status": "OK",
+    "id": "kotoba-0778",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1510": {
+    "status": "OK",
+    "id": "kotoba-0779",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1511": {
+    "status": "OK",
+    "id": "kotoba-0780",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1512": {
+    "status": "OK",
+    "id": "kotoba-0781",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1513": {
+    "status": "OK",
+    "id": "kotoba-0782",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1609": {
+    "status": "OK",
+    "id": "kotoba-0783",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1612": {
+    "status": "OK",
+    "id": "kotoba-0784",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1613": {
+    "status": "OK",
+    "id": "kotoba-0785",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1911": {
+    "status": "OK",
+    "id": "kotoba-0786",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1912": {
+    "status": "OK",
+    "id": "kotoba-0787",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1913": {
+    "status": "OK",
+    "id": "kotoba-0788",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1914": {
+    "status": "OK",
+    "id": "kotoba-0789",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1917": {
+    "status": "OK",
+    "id": "kotoba-0790",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-2205": {
+    "status": "OK",
+    "id": "kotoba-0791",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-2206": {
+    "status": "OK",
+    "id": "kotoba-0792",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-2207": {
+    "status": "OK",
+    "id": "kotoba-0793",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-2208": {
+    "status": "OK",
+    "id": "kotoba-0794",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-2209": {
+    "status": "OK",
+    "id": "kotoba-0795",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-2210": {
+    "status": "OK",
+    "id": "kotoba-0796",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-2211": {
+    "status": "OK",
+    "id": "kotoba-0797",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-2212": {
+    "status": "OK",
+    "id": "kotoba-0798",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-2213": {
+    "status": "OK",
+    "id": "kotoba-0799",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-2214": {
+    "status": "OK",
+    "id": "kotoba-0800",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1514": {
+    "status": "OK",
+    "id": "kotoba-0801",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1515": {
+    "status": "OK",
+    "id": "kotoba-0802",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1516": {
+    "status": "OK",
+    "id": "kotoba-0803",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1517": {
+    "status": "OK",
+    "id": "kotoba-0804",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1518": {
+    "status": "OK",
+    "id": "kotoba-0805",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1615": {
+    "status": "OK",
+    "id": "kotoba-0806",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1616": {
+    "status": "OK",
+    "id": "kotoba-0807",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1617": {
+    "status": "OK",
+    "id": "kotoba-0808",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1618": {
+    "status": "OK",
+    "id": "kotoba-0809",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1619": {
+    "status": "OK",
+    "id": "kotoba-0810",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1918": {
+    "status": "OK",
+    "id": "kotoba-0811",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1919": {
+    "status": "OK",
+    "id": "kotoba-0812",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1920": {
+    "status": "OK",
+    "id": "kotoba-0813",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1921": {
+    "status": "OK",
+    "id": "kotoba-0814",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1922": {
+    "status": "OK",
+    "id": "kotoba-0815",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1925": {
+    "status": "OK",
+    "id": "kotoba-0816",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-2215": {
+    "status": "OK",
+    "id": "kotoba-0817",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-2216": {
+    "status": "OK",
+    "id": "kotoba-0818",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-2217": {
+    "status": "OK",
+    "id": "kotoba-0819",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-2218": {
+    "status": "OK",
+    "id": "kotoba-0820",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1519": {
+    "status": "OK",
+    "id": "kotoba-0821",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1520": {
+    "status": "OK",
+    "id": "kotoba-0822",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1620": {
+    "status": "OK",
+    "id": "kotoba-0823",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1621": {
+    "status": "OK",
+    "id": "kotoba-0824",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1622": {
+    "status": "OK",
+    "id": "kotoba-0825",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1923": {
+    "status": "OK",
+    "id": "kotoba-0826",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1924": {
+    "status": "OK",
+    "id": "kotoba-0827",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1926": {
+    "status": "OK",
+    "id": "kotoba-0828",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1927": {
+    "status": "OK",
+    "id": "kotoba-0829",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-1928": {
+    "status": "OK",
+    "id": "kotoba-0830",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-2219": {
+    "status": "OK",
+    "id": "kotoba-0831",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-2220": {
+    "status": "OK",
+    "id": "kotoba-0832",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-2221": {
+    "status": "OK",
+    "id": "kotoba-0833",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-kotoba-2222": {
+    "status": "OK",
+    "id": "kotoba-0834",
+    "tsv": "kotoba-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-1601": {
+    "status": "OK",
+    "id": "norimono-0720",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-1602": {
+    "status": "OK",
+    "id": "norimono-0721",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-1603": {
+    "status": "OK",
+    "id": "norimono-0722",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-1604": {
+    "status": "OK",
+    "id": "norimono-0723",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-1901": {
+    "status": "OK",
+    "id": "norimono-0724",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-1902": {
+    "status": "OK",
+    "id": "norimono-0725",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-1903": {
+    "status": "OK",
+    "id": "norimono-0726",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-1904": {
+    "status": "OK",
+    "id": "norimono-0727",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-1905": {
+    "status": "OK",
+    "id": "norimono-0728",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-1918": {
+    "status": "OK",
+    "id": "norimono-0729",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-2301": {
+    "status": "OK",
+    "id": "norimono-0730",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-2302": {
+    "status": "OK",
+    "id": "norimono-0731",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-2303": {
+    "status": "OK",
+    "id": "norimono-0732",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-2304": {
+    "status": "OK",
+    "id": "norimono-0733",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-1401": {
+    "status": "OK",
+    "id": "norimono-0734",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-1402": {
+    "status": "OK",
+    "id": "norimono-0735",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-1403": {
+    "status": "OK",
+    "id": "norimono-0736",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-1404": {
+    "status": "OK",
+    "id": "norimono-0737",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-1606": {
+    "status": "OK",
+    "id": "norimono-0738",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-1607": {
+    "status": "OK",
+    "id": "norimono-0739",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-1608": {
+    "status": "OK",
+    "id": "norimono-0740",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-1609": {
+    "status": "OK",
+    "id": "norimono-0741",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-1906": {
+    "status": "OK",
+    "id": "norimono-0742",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-1907": {
+    "status": "OK",
+    "id": "norimono-0743",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-1908": {
+    "status": "OK",
+    "id": "norimono-0744",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-1909": {
+    "status": "OK",
+    "id": "norimono-0745",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-1910": {
+    "status": "OK",
+    "id": "norimono-0746",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-2305": {
+    "status": "OK",
+    "id": "norimono-0747",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-2306": {
+    "status": "OK",
+    "id": "norimono-0748",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-2307": {
+    "status": "OK",
+    "id": "norimono-0749",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-2308": {
+    "status": "OK",
+    "id": "norimono-0750",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-2309": {
+    "status": "OK",
+    "id": "norimono-0751",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-2310": {
+    "status": "OK",
+    "id": "norimono-0752",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-2311": {
+    "status": "OK",
+    "id": "norimono-0753",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-1405": {
+    "status": "OK",
+    "id": "norimono-0754",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-1406": {
+    "status": "OK",
+    "id": "norimono-0755",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-1407": {
+    "status": "OK",
+    "id": "norimono-0756",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-1610": {
+    "status": "OK",
+    "id": "norimono-0757",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-1611": {
+    "status": "OK",
+    "id": "norimono-0758",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-1612": {
+    "status": "OK",
+    "id": "norimono-0759",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-1614": {
+    "status": "OK",
+    "id": "norimono-0760",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-1911": {
+    "status": "OK",
+    "id": "norimono-0761",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-1913": {
+    "status": "OK",
+    "id": "norimono-0762",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-1914": {
+    "status": "OK",
+    "id": "norimono-0763",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-1915": {
+    "status": "OK",
+    "id": "norimono-0764",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-1916": {
+    "status": "OK",
+    "id": "norimono-0765",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-1917": {
+    "status": "OK",
+    "id": "norimono-0766",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-2312": {
+    "status": "OK",
+    "id": "norimono-0767",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-2313": {
+    "status": "OK",
+    "id": "norimono-0768",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-2314": {
+    "status": "OK",
+    "id": "norimono-0769",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-2315": {
+    "status": "OK",
+    "id": "norimono-0770",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-2316": {
+    "status": "OK",
+    "id": "norimono-0771",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-2317": {
+    "status": "OK",
+    "id": "norimono-0772",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-2318": {
+    "status": "OK",
+    "id": "norimono-0773",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-1409": {
+    "status": "OK",
+    "id": "norimono-0774",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-1410": {
+    "status": "OK",
+    "id": "norimono-0775",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-1412": {
+    "status": "OK",
+    "id": "norimono-0776",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-1615": {
+    "status": "OK",
+    "id": "norimono-0777",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-1616": {
+    "status": "OK",
+    "id": "norimono-0778",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-1617": {
+    "status": "OK",
+    "id": "norimono-0779",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-1618": {
+    "status": "OK",
+    "id": "norimono-0780",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-1619": {
+    "status": "OK",
+    "id": "norimono-0781",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-1620": {
+    "status": "OK",
+    "id": "norimono-0782",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-1621": {
+    "status": "OK",
+    "id": "norimono-0783",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-1912": {
+    "status": "OK",
+    "id": "norimono-0784",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-1919": {
+    "status": "OK",
+    "id": "norimono-0785",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-1920": {
+    "status": "OK",
+    "id": "norimono-0786",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-1921": {
+    "status": "OK",
+    "id": "norimono-0787",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-1922": {
+    "status": "OK",
+    "id": "norimono-0788",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-1923": {
+    "status": "OK",
+    "id": "norimono-0789",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-1924": {
+    "status": "OK",
+    "id": "norimono-0790",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-2319": {
+    "status": "OK",
+    "id": "norimono-0791",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-2320": {
+    "status": "OK",
+    "id": "norimono-0792",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-2321": {
+    "status": "OK",
+    "id": "norimono-0793",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-2322": {
+    "status": "OK",
+    "id": "norimono-0794",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-1623": {
+    "status": "OK",
+    "id": "norimono-0795",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-1624": {
+    "status": "OK",
+    "id": "norimono-0796",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-1625": {
+    "status": "OK",
+    "id": "norimono-0797",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-1925": {
+    "status": "OK",
+    "id": "norimono-0798",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-1926": {
+    "status": "OK",
+    "id": "norimono-0799",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-1927": {
+    "status": "OK",
+    "id": "norimono-0800",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-1928": {
+    "status": "OK",
+    "id": "norimono-0801",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-1929": {
+    "status": "OK",
+    "id": "norimono-0802",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-1930": {
+    "status": "OK",
+    "id": "norimono-0803",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-2323": {
+    "status": "OK",
+    "id": "norimono-0804",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-2324": {
+    "status": "OK",
+    "id": "norimono-0805",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-2325": {
+    "status": "OK",
+    "id": "norimono-0806",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-2326": {
+    "status": "OK",
+    "id": "norimono-0807",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-norimono-2327": {
+    "status": "OK",
+    "id": "norimono-0808",
+    "tsv": "norimono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-1501": {
+    "status": "OK",
+    "id": "rekishi-0721",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-1502": {
+    "status": "OK",
+    "id": "rekishi-0722",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-1701": {
+    "status": "OK",
+    "id": "rekishi-0723",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-1702": {
+    "status": "OK",
+    "id": "rekishi-0724",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-1703": {
+    "status": "OK",
+    "id": "rekishi-0725",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-1704": {
+    "status": "OK",
+    "id": "rekishi-0726",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-2001": {
+    "status": "OK",
+    "id": "rekishi-0727",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-2003": {
+    "status": "OK",
+    "id": "rekishi-0728",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-2004": {
+    "status": "OK",
+    "id": "rekishi-0729",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-2005": {
+    "status": "OK",
+    "id": "rekishi-0730",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-2301": {
+    "status": "OK",
+    "id": "rekishi-0731",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-2302": {
+    "status": "OK",
+    "id": "rekishi-0732",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-2304": {
+    "status": "OK",
+    "id": "rekishi-0733",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-2328": {
+    "status": "OK",
+    "id": "rekishi-0734",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-1503": {
+    "status": "OK",
+    "id": "rekishi-0735",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-1504": {
+    "status": "OK",
+    "id": "rekishi-0736",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-1505": {
+    "status": "OK",
+    "id": "rekishi-0737",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-1506": {
+    "status": "OK",
+    "id": "rekishi-0738",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-1507": {
+    "status": "OK",
+    "id": "rekishi-0739",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-1705": {
+    "status": "OK",
+    "id": "rekishi-0740",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-1706": {
+    "status": "OK",
+    "id": "rekishi-0741",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-1707": {
+    "status": "OK",
+    "id": "rekishi-0742",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-1708": {
+    "status": "OK",
+    "id": "rekishi-0743",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-2006": {
+    "status": "OK",
+    "id": "rekishi-0744",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-2007": {
+    "status": "OK",
+    "id": "rekishi-0745",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-2008": {
+    "status": "OK",
+    "id": "rekishi-0746",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-2009": {
+    "status": "OK",
+    "id": "rekishi-0747",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-2010": {
+    "status": "OK",
+    "id": "rekishi-0748",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-2305": {
+    "status": "OK",
+    "id": "rekishi-0749",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-2306": {
+    "status": "OK",
+    "id": "rekishi-0750",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-2307": {
+    "status": "OK",
+    "id": "rekishi-0751",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-2308": {
+    "status": "OK",
+    "id": "rekishi-0752",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-2309": {
+    "status": "OK",
+    "id": "rekishi-0753",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-2310": {
+    "status": "OK",
+    "id": "rekishi-0754",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-1509": {
+    "status": "OK",
+    "id": "rekishi-0755",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-1510": {
+    "status": "OK",
+    "id": "rekishi-0756",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-1511": {
+    "status": "OK",
+    "id": "rekishi-0757",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-1512": {
+    "status": "OK",
+    "id": "rekishi-0758",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-1513": {
+    "status": "OK",
+    "id": "rekishi-0759",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-1709": {
+    "status": "OK",
+    "id": "rekishi-0760",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-1710": {
+    "status": "OK",
+    "id": "rekishi-0761",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-1711": {
+    "status": "OK",
+    "id": "rekishi-0762",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-1712": {
+    "status": "OK",
+    "id": "rekishi-0763",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-2011": {
+    "status": "OK",
+    "id": "rekishi-0764",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-2012": {
+    "status": "OK",
+    "id": "rekishi-0765",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-2013": {
+    "status": "OK",
+    "id": "rekishi-0766",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-2015": {
+    "status": "OK",
+    "id": "rekishi-0767",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-2311": {
+    "status": "OK",
+    "id": "rekishi-0768",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-2312": {
+    "status": "OK",
+    "id": "rekishi-0769",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-2313": {
+    "status": "OK",
+    "id": "rekishi-0770",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-2314": {
+    "status": "OK",
+    "id": "rekishi-0771",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-2315": {
+    "status": "OK",
+    "id": "rekishi-0772",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-2316": {
+    "status": "OK",
+    "id": "rekishi-0773",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-2317": {
+    "status": "OK",
+    "id": "rekishi-0774",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-2318": {
+    "status": "OK",
+    "id": "rekishi-0775",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-1514": {
+    "status": "OK",
+    "id": "rekishi-0776",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-1515": {
+    "status": "OK",
+    "id": "rekishi-0777",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-1516": {
+    "status": "OK",
+    "id": "rekishi-0778",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-1517": {
+    "status": "OK",
+    "id": "rekishi-0779",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-1518": {
+    "status": "OK",
+    "id": "rekishi-0780",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-1713": {
+    "status": "OK",
+    "id": "rekishi-0781",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-1714": {
+    "status": "OK",
+    "id": "rekishi-0782",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-1715": {
+    "status": "OK",
+    "id": "rekishi-0783",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-1716": {
+    "status": "OK",
+    "id": "rekishi-0784",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-2016": {
+    "status": "OK",
+    "id": "rekishi-0785",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-2017": {
+    "status": "OK",
+    "id": "rekishi-0786",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-2018": {
+    "status": "OK",
+    "id": "rekishi-0787",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-2019": {
+    "status": "OK",
+    "id": "rekishi-0788",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-2020": {
+    "status": "OK",
+    "id": "rekishi-0789",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-2319": {
+    "status": "OK",
+    "id": "rekishi-0790",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-2320": {
+    "status": "OK",
+    "id": "rekishi-0791",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-2321": {
+    "status": "OK",
+    "id": "rekishi-0792",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-2322": {
+    "status": "OK",
+    "id": "rekishi-0793",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-2323": {
+    "status": "OK",
+    "id": "rekishi-0794",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-2324": {
+    "status": "OK",
+    "id": "rekishi-0795",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-1519": {
+    "status": "OK",
+    "id": "rekishi-0796",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-1520": {
+    "status": "OK",
+    "id": "rekishi-0797",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-1717": {
+    "status": "OK",
+    "id": "rekishi-0798",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-1718": {
+    "status": "OK",
+    "id": "rekishi-0799",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-1719": {
+    "status": "OK",
+    "id": "rekishi-0800",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-1720": {
+    "status": "OK",
+    "id": "rekishi-0801",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-2021": {
+    "status": "OK",
+    "id": "rekishi-0802",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-2022": {
+    "status": "OK",
+    "id": "rekishi-0803",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-2023": {
+    "status": "OK",
+    "id": "rekishi-0804",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-2024": {
+    "status": "OK",
+    "id": "rekishi-0805",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-2025": {
+    "status": "OK",
+    "id": "rekishi-0806",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-2325": {
+    "status": "OK",
+    "id": "rekishi-0807",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-2326": {
+    "status": "OK",
+    "id": "rekishi-0808",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rekishi-2327": {
+    "status": "OK",
+    "id": "rekishi-0809",
+    "tsv": "rekishi-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-1501": {
+    "status": "OK",
+    "id": "rika-0729",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-1502": {
+    "status": "OK",
+    "id": "rika-0730",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-1503": {
+    "status": "OK",
+    "id": "rika-0731",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-1601": {
+    "status": "OK",
+    "id": "rika-0732",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-1602": {
+    "status": "OK",
+    "id": "rika-0733",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-1603": {
+    "status": "OK",
+    "id": "rika-0734",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-1901": {
+    "status": "OK",
+    "id": "rika-0735",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-2301": {
+    "status": "OK",
+    "id": "rika-0736",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-2302": {
+    "status": "OK",
+    "id": "rika-0737",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-2303": {
+    "status": "OK",
+    "id": "rika-0738",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-2304": {
+    "status": "OK",
+    "id": "rika-0739",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-2306": {
+    "status": "OK",
+    "id": "rika-0740",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-2307": {
+    "status": "OK",
+    "id": "rika-0741",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-2331": {
+    "status": "OK",
+    "id": "rika-0742",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-1504": {
+    "status": "OK",
+    "id": "rika-0743",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-1505": {
+    "status": "OK",
+    "id": "rika-0744",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-1507": {
+    "status": "OK",
+    "id": "rika-0745",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-1508": {
+    "status": "OK",
+    "id": "rika-0746",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-1604": {
+    "status": "OK",
+    "id": "rika-0747",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-1606": {
+    "status": "OK",
+    "id": "rika-0748",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-1607": {
+    "status": "OK",
+    "id": "rika-0749",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-1608": {
+    "status": "OK",
+    "id": "rika-0750",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-1902": {
+    "status": "OK",
+    "id": "rika-0751",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-1903": {
+    "status": "OK",
+    "id": "rika-0752",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-1904": {
+    "status": "OK",
+    "id": "rika-0753",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-1905": {
+    "status": "OK",
+    "id": "rika-0754",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-2101": {
+    "status": "OK",
+    "id": "rika-0755",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-2308": {
+    "status": "OK",
+    "id": "rika-0756",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-2309": {
+    "status": "OK",
+    "id": "rika-0757",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-2310": {
+    "status": "OK",
+    "id": "rika-0758",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-2311": {
+    "status": "OK",
+    "id": "rika-0759",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-2312": {
+    "status": "OK",
+    "id": "rika-0760",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-2314": {
+    "status": "OK",
+    "id": "rika-0761",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-2332": {
+    "status": "OK",
+    "id": "rika-0762",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-1509": {
+    "status": "OK",
+    "id": "rika-0763",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-1510": {
+    "status": "OK",
+    "id": "rika-0764",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-1511": {
+    "status": "OK",
+    "id": "rika-0765",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-1512": {
+    "status": "OK",
+    "id": "rika-0766",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-1513": {
+    "status": "OK",
+    "id": "rika-0767",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-1609": {
+    "status": "OK",
+    "id": "rika-0768",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-1610": {
+    "status": "OK",
+    "id": "rika-0769",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-1612": {
+    "status": "OK",
+    "id": "rika-0770",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-1613": {
+    "status": "OK",
+    "id": "rika-0771",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-1906": {
+    "status": "OK",
+    "id": "rika-0772",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-1907": {
+    "status": "OK",
+    "id": "rika-0773",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-1908": {
+    "status": "OK",
+    "id": "rika-0774",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-1909": {
+    "status": "OK",
+    "id": "rika-0775",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-2102": {
+    "status": "OK",
+    "id": "rika-0776",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-2103": {
+    "status": "OK",
+    "id": "rika-0777",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-2315": {
+    "status": "OK",
+    "id": "rika-0778",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-2316": {
+    "status": "OK",
+    "id": "rika-0779",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-2317": {
+    "status": "OK",
+    "id": "rika-0780",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-2318": {
+    "status": "OK",
+    "id": "rika-0781",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-2319": {
+    "status": "OK",
+    "id": "rika-0782",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-2320": {
+    "status": "OK",
+    "id": "rika-0783",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-1514": {
+    "status": "OK",
+    "id": "rika-0784",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-1515": {
+    "status": "OK",
+    "id": "rika-0785",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-1516": {
+    "status": "OK",
+    "id": "rika-0786",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-1517": {
+    "status": "OK",
+    "id": "rika-0787",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-1614": {
+    "status": "OK",
+    "id": "rika-0788",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-1616": {
+    "status": "OK",
+    "id": "rika-0789",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-1617": {
+    "status": "OK",
+    "id": "rika-0790",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-1618": {
+    "status": "OK",
+    "id": "rika-0791",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-1619": {
+    "status": "OK",
+    "id": "rika-0792",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-1910": {
+    "status": "OK",
+    "id": "rika-0793",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-1911": {
+    "status": "OK",
+    "id": "rika-0794",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-1912": {
+    "status": "OK",
+    "id": "rika-0795",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-2104": {
+    "status": "OK",
+    "id": "rika-0796",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-2105": {
+    "status": "OK",
+    "id": "rika-0797",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-2108": {
+    "status": "OK",
+    "id": "rika-0798",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-2321": {
+    "status": "OK",
+    "id": "rika-0799",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-2322": {
+    "status": "OK",
+    "id": "rika-0800",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-2323": {
+    "status": "OK",
+    "id": "rika-0801",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-2324": {
+    "status": "OK",
+    "id": "rika-0802",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-2325": {
+    "status": "OK",
+    "id": "rika-0803",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-1518": {
+    "status": "OK",
+    "id": "rika-0804",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-1519": {
+    "status": "OK",
+    "id": "rika-0805",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-1520": {
+    "status": "OK",
+    "id": "rika-0806",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-1620": {
+    "status": "OK",
+    "id": "rika-0807",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-1621": {
+    "status": "OK",
+    "id": "rika-0808",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-1622": {
+    "status": "OK",
+    "id": "rika-0809",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-1913": {
+    "status": "OK",
+    "id": "rika-0810",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-1915": {
+    "status": "OK",
+    "id": "rika-0811",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-2106": {
+    "status": "OK",
+    "id": "rika-0812",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-2107": {
+    "status": "OK",
+    "id": "rika-0813",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-2109": {
+    "status": "OK",
+    "id": "rika-0814",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-2326": {
+    "status": "OK",
+    "id": "rika-0815",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-2327": {
+    "status": "OK",
+    "id": "rika-0816",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-rika-2328": {
+    "status": "OK",
+    "id": "rika-0817",
+    "tsv": "rika-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1602": {
+    "status": "OK",
+    "id": "sports-0717",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1604": {
+    "status": "OK",
+    "id": "sports-0718",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1901": {
+    "status": "OK",
+    "id": "sports-0719",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1902": {
+    "status": "OK",
+    "id": "sports-0720",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1903": {
+    "status": "OK",
+    "id": "sports-0721",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1904": {
+    "status": "OK",
+    "id": "sports-0722",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1905": {
+    "status": "OK",
+    "id": "sports-0723",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1906": {
+    "status": "OK",
+    "id": "sports-0724",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1907": {
+    "status": "OK",
+    "id": "sports-0725",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-2201": {
+    "status": "OK",
+    "id": "sports-0726",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-2202": {
+    "status": "OK",
+    "id": "sports-0727",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-2203": {
+    "status": "OK",
+    "id": "sports-0728",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-2204": {
+    "status": "OK",
+    "id": "sports-0729",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-2205": {
+    "status": "OK",
+    "id": "sports-0730",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1401": {
+    "status": "OK",
+    "id": "sports-0731",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1402": {
+    "status": "OK",
+    "id": "sports-0732",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1403": {
+    "status": "OK",
+    "id": "sports-0733",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1404": {
+    "status": "OK",
+    "id": "sports-0734",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1605": {
+    "status": "OK",
+    "id": "sports-0735",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1606": {
+    "status": "OK",
+    "id": "sports-0736",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1607": {
+    "status": "OK",
+    "id": "sports-0737",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1608": {
+    "status": "OK",
+    "id": "sports-0738",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1609": {
+    "status": "OK",
+    "id": "sports-0739",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1610": {
+    "status": "OK",
+    "id": "sports-0740",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1908": {
+    "status": "OK",
+    "id": "sports-0741",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1909": {
+    "status": "OK",
+    "id": "sports-0742",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1910": {
+    "status": "OK",
+    "id": "sports-0743",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1912": {
+    "status": "OK",
+    "id": "sports-0744",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-2206": {
+    "status": "OK",
+    "id": "sports-0745",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-2207": {
+    "status": "OK",
+    "id": "sports-0746",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-2208": {
+    "status": "OK",
+    "id": "sports-0747",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-2209": {
+    "status": "OK",
+    "id": "sports-0748",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-2210": {
+    "status": "OK",
+    "id": "sports-0749",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-2211": {
+    "status": "OK",
+    "id": "sports-0750",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1405": {
+    "status": "OK",
+    "id": "sports-0751",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1406": {
+    "status": "OK",
+    "id": "sports-0752",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1407": {
+    "status": "OK",
+    "id": "sports-0753",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1408": {
+    "status": "OK",
+    "id": "sports-0754",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1611": {
+    "status": "OK",
+    "id": "sports-0755",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1612": {
+    "status": "OK",
+    "id": "sports-0756",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1613": {
+    "status": "OK",
+    "id": "sports-0757",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1614": {
+    "status": "OK",
+    "id": "sports-0758",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1615": {
+    "status": "OK",
+    "id": "sports-0759",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1616": {
+    "status": "OK",
+    "id": "sports-0760",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1911": {
+    "status": "OK",
+    "id": "sports-0761",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1913": {
+    "status": "OK",
+    "id": "sports-0762",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1914": {
+    "status": "OK",
+    "id": "sports-0763",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1916": {
+    "status": "OK",
+    "id": "sports-0764",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1917": {
+    "status": "OK",
+    "id": "sports-0765",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-2212": {
+    "status": "OK",
+    "id": "sports-0766",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-2213": {
+    "status": "OK",
+    "id": "sports-0767",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-2214": {
+    "status": "OK",
+    "id": "sports-0768",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-2215": {
+    "status": "OK",
+    "id": "sports-0769",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-2216": {
+    "status": "OK",
+    "id": "sports-0770",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-2217": {
+    "status": "OK",
+    "id": "sports-0771",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-2218": {
+    "status": "OK",
+    "id": "sports-0772",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1409": {
+    "status": "OK",
+    "id": "sports-0773",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1410": {
+    "status": "OK",
+    "id": "sports-0774",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1411": {
+    "status": "OK",
+    "id": "sports-0775",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1412": {
+    "status": "OK",
+    "id": "sports-0776",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1617": {
+    "status": "OK",
+    "id": "sports-0777",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1618": {
+    "status": "OK",
+    "id": "sports-0778",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1619": {
+    "status": "OK",
+    "id": "sports-0779",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1620": {
+    "status": "OK",
+    "id": "sports-0780",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1621": {
+    "status": "OK",
+    "id": "sports-0781",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1915": {
+    "status": "OK",
+    "id": "sports-0782",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1918": {
+    "status": "OK",
+    "id": "sports-0783",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1919": {
+    "status": "OK",
+    "id": "sports-0784",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1920": {
+    "status": "OK",
+    "id": "sports-0785",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1922": {
+    "status": "OK",
+    "id": "sports-0786",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1923": {
+    "status": "OK",
+    "id": "sports-0787",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1929": {
+    "status": "OK",
+    "id": "sports-0788",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-2219": {
+    "status": "OK",
+    "id": "sports-0789",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-2220": {
+    "status": "OK",
+    "id": "sports-0790",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-2221": {
+    "status": "OK",
+    "id": "sports-0791",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-2222": {
+    "status": "OK",
+    "id": "sports-0792",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1622": {
+    "status": "OK",
+    "id": "sports-0793",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1623": {
+    "status": "OK",
+    "id": "sports-0794",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1625": {
+    "status": "OK",
+    "id": "sports-0795",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1921": {
+    "status": "OK",
+    "id": "sports-0796",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1924": {
+    "status": "OK",
+    "id": "sports-0797",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1925": {
+    "status": "OK",
+    "id": "sports-0798",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1926": {
+    "status": "OK",
+    "id": "sports-0799",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1927": {
+    "status": "OK",
+    "id": "sports-0800",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1928": {
+    "status": "OK",
+    "id": "sports-0801",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-1930": {
+    "status": "OK",
+    "id": "sports-0802",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-2223": {
+    "status": "OK",
+    "id": "sports-0803",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-2224": {
+    "status": "OK",
+    "id": "sports-0804",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-2225": {
+    "status": "OK",
+    "id": "sports-0805",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-sports-2226": {
+    "status": "OK",
+    "id": "sports-0806",
+    "tsv": "sports-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-1501": {
+    "status": "OK",
+    "id": "tabemono-0702",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-1502": {
+    "status": "OK",
+    "id": "tabemono-0703",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-1503": {
+    "status": "OK",
+    "id": "tabemono-0704",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-1701": {
+    "status": "OK",
+    "id": "tabemono-0705",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-1702": {
+    "status": "OK",
+    "id": "tabemono-0706",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-1703": {
+    "status": "OK",
+    "id": "tabemono-0707",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-1704": {
+    "status": "OK",
+    "id": "tabemono-0708",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-2001": {
+    "status": "OK",
+    "id": "tabemono-0709",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-2002": {
+    "status": "OK",
+    "id": "tabemono-0710",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-2003": {
+    "status": "OK",
+    "id": "tabemono-0711",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-2004": {
+    "status": "OK",
+    "id": "tabemono-0712",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-2301": {
+    "status": "OK",
+    "id": "tabemono-0713",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-2302": {
+    "status": "OK",
+    "id": "tabemono-0714",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-2303": {
+    "status": "OK",
+    "id": "tabemono-0715",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-1504": {
+    "status": "OK",
+    "id": "tabemono-0716",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-1505": {
+    "status": "OK",
+    "id": "tabemono-0717",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-1506": {
+    "status": "OK",
+    "id": "tabemono-0718",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-1507": {
+    "status": "OK",
+    "id": "tabemono-0719",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-1705": {
+    "status": "OK",
+    "id": "tabemono-0720",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-1706": {
+    "status": "OK",
+    "id": "tabemono-0721",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-1707": {
+    "status": "OK",
+    "id": "tabemono-0722",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-1708": {
+    "status": "OK",
+    "id": "tabemono-0723",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-2005": {
+    "status": "OK",
+    "id": "tabemono-0724",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-2006": {
+    "status": "OK",
+    "id": "tabemono-0725",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-2007": {
+    "status": "OK",
+    "id": "tabemono-0726",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-2008": {
+    "status": "OK",
+    "id": "tabemono-0727",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-2009": {
+    "status": "OK",
+    "id": "tabemono-0728",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-2010": {
+    "status": "OK",
+    "id": "tabemono-0729",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-2304": {
+    "status": "OK",
+    "id": "tabemono-0730",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-2305": {
+    "status": "OK",
+    "id": "tabemono-0731",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-2306": {
+    "status": "OK",
+    "id": "tabemono-0732",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-2307": {
+    "status": "OK",
+    "id": "tabemono-0733",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-2308": {
+    "status": "OK",
+    "id": "tabemono-0734",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-2309": {
+    "status": "OK",
+    "id": "tabemono-0735",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-1509": {
+    "status": "OK",
+    "id": "tabemono-0736",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-1510": {
+    "status": "OK",
+    "id": "tabemono-0737",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-1511": {
+    "status": "OK",
+    "id": "tabemono-0738",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-1512": {
+    "status": "OK",
+    "id": "tabemono-0739",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-1513": {
+    "status": "OK",
+    "id": "tabemono-0740",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-1709": {
+    "status": "OK",
+    "id": "tabemono-0741",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-1710": {
+    "status": "OK",
+    "id": "tabemono-0742",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-1711": {
+    "status": "OK",
+    "id": "tabemono-0743",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-1712": {
+    "status": "OK",
+    "id": "tabemono-0744",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-2011": {
+    "status": "OK",
+    "id": "tabemono-0745",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-2012": {
+    "status": "OK",
+    "id": "tabemono-0746",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-2013": {
+    "status": "OK",
+    "id": "tabemono-0747",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-2014": {
+    "status": "OK",
+    "id": "tabemono-0748",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-2015": {
+    "status": "OK",
+    "id": "tabemono-0749",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-2016": {
+    "status": "OK",
+    "id": "tabemono-0750",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-2310": {
+    "status": "OK",
+    "id": "tabemono-0751",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-2311": {
+    "status": "OK",
+    "id": "tabemono-0752",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-2312": {
+    "status": "OK",
+    "id": "tabemono-0753",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-2313": {
+    "status": "OK",
+    "id": "tabemono-0754",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-2314": {
+    "status": "OK",
+    "id": "tabemono-0755",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-2315": {
+    "status": "OK",
+    "id": "tabemono-0756",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-1514": {
+    "status": "OK",
+    "id": "tabemono-0757",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-1515": {
+    "status": "OK",
+    "id": "tabemono-0758",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-1516": {
+    "status": "OK",
+    "id": "tabemono-0759",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-1517": {
+    "status": "OK",
+    "id": "tabemono-0760",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-1713": {
+    "status": "OK",
+    "id": "tabemono-0761",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-1714": {
+    "status": "OK",
+    "id": "tabemono-0762",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-1715": {
+    "status": "OK",
+    "id": "tabemono-0763",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-1716": {
+    "status": "OK",
+    "id": "tabemono-0764",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-2017": {
+    "status": "OK",
+    "id": "tabemono-0765",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-2018": {
+    "status": "OK",
+    "id": "tabemono-0766",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-2019": {
+    "status": "OK",
+    "id": "tabemono-0767",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-2020": {
+    "status": "OK",
+    "id": "tabemono-0768",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-2021": {
+    "status": "OK",
+    "id": "tabemono-0769",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-2316": {
+    "status": "OK",
+    "id": "tabemono-0770",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-2317": {
+    "status": "OK",
+    "id": "tabemono-0771",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-2318": {
+    "status": "OK",
+    "id": "tabemono-0772",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-2319": {
+    "status": "OK",
+    "id": "tabemono-0773",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-2320": {
+    "status": "OK",
+    "id": "tabemono-0774",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-2321": {
+    "status": "OK",
+    "id": "tabemono-0775",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-2322": {
+    "status": "OK",
+    "id": "tabemono-0776",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-1518": {
+    "status": "OK",
+    "id": "tabemono-0777",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-1519": {
+    "status": "OK",
+    "id": "tabemono-0778",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-1520": {
+    "status": "OK",
+    "id": "tabemono-0779",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-1717": {
+    "status": "OK",
+    "id": "tabemono-0780",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-1718": {
+    "status": "OK",
+    "id": "tabemono-0781",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-1719": {
+    "status": "OK",
+    "id": "tabemono-0782",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-1720": {
+    "status": "OK",
+    "id": "tabemono-0783",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-2022": {
+    "status": "OK",
+    "id": "tabemono-0784",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-2023": {
+    "status": "OK",
+    "id": "tabemono-0785",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-2024": {
+    "status": "OK",
+    "id": "tabemono-0786",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-2025": {
+    "status": "OK",
+    "id": "tabemono-0787",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-2323": {
+    "status": "OK",
+    "id": "tabemono-0788",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-2324": {
+    "status": "OK",
+    "id": "tabemono-0789",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
+  },
+  "draft-tabemono-2325": {
+    "status": "OK",
+    "id": "tabemono-0790",
+    "tsv": "tabemono-20261231.tsv",
+    "note": "チャットで確認（2026-12-30、純増6,000問の一括許可。Codexのクイズ・日本語の独立校閲合格）"
   }
 }

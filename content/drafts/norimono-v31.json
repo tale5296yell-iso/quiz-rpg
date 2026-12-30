@@ -322,18 +322,18 @@
     "warn": "出典：和英辞典 JMdict 2600140（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet（03644197-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml"
   },
   {
-    "draftId": "draft-norimono-3124",
+    "draftId": "draft-norimono-3139",
     "genre": "norimono",
     "stars": 5,
-    "text": "カーブで {働|はたら}く {差動歯車|さどうはぐるま}。{左右|さゆう}の {車輪|しゃりん}で {変|か}えられるのは？",
-    "correct": "{回転|かいてん}の {速|はや}さ",
+    "text": "{歯車|はぐるま}の {一種|いっしゅ}、ウォームギア。ホイールと かみ{合|あ}う 「ウォーム」の {形|かたち}は？",
+    "correct": "ねじの {形|かたち}",
     "wrong": [
-      "タイヤの {太|ふと}さ",
-      "{溝|みぞ}の {深|ふか}さ",
-      "{空気圧|くうきあつ}"
+      "{円板|えんばん}の {形|かたち}",
+      "{球|たま}の {形|かたち}",
+      "{鎖|くさり}の {形|かたち}"
     ],
-    "explanation": "カーブでは {外側|そとがわ}の {車輪|しゃりん}が {内側|うちがわ}より {長|なが}い {距離|きょり}を {進|すす}むんだ。",
-    "warn": "出典：和英辞典 JMdict 2833229（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet（03198981-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml"
+    "explanation": "{軸|じく}の {周|まわ}りに ぐるぐると ねじ{山|やま}が あるよ。{軸|じく}が {回|まわ}ると、ねじ{山|やま}が ホイールの {歯|は}を {押|お}して {回|まわ}すんだ。",
+    "warn": "出典：和英辞典 JMdict 1026580（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet（04612164-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml"
   },
   {
     "draftId": "draft-norimono-3125",

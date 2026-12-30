@@ -1,0 +1,352 @@
+[
+  {
+    "draftId": "draft-kotoba-3401",
+    "genre": "kotoba",
+    "stars": 1,
+    "text": "{蛇口|じゃぐち}から {水|みず}が 「ぽたぽた」。どんな {様子|ようす}？",
+    "correct": "{一滴|いってき}ずつ {落|お}ちる",
+    "wrong": [
+      "{勢|いきお}いよく {飛|と}ぶ",
+      "{泡|あわ}が {出|で}て いる",
+      "すっかり {止|と}まる"
+    ],
+    "explanation": "{続|つづ}けて {滴|しずく}が {落|お}ちる {音|おと}を {表|あらわ}すよ。",
+    "warn": "出典：和英辞典 JMdict 1011960（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-kotoba-3402",
+    "genre": "kotoba",
+    "stars": 1,
+    "text": "{遊|あそ}んで 「もう へとへとだよ」。どんな {気分|きぶん}？",
+    "correct": "すごく {疲|つか}れた",
+    "wrong": [
+      "もっと {遊|あそ}びたい",
+      "おなかが すいた",
+      "とても {楽|たの}しい"
+    ],
+    "explanation": "{力|ちから}を {使|つか}い{切|き}って、{動|うご}くのも {大変|たいへん}な くらいだよ。",
+    "warn": "出典：和英辞典 JMdict 1011330（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-kotoba-3426",
+    "genre": "kotoba",
+    "stars": 1,
+    "text": "「この {帽子|ぼうし}が {気|き}に {入|い}ったよ」。どんな {気持|きも}ち？",
+    "correct": "この {帽子|ぼうし}が {好|す}き",
+    "wrong": [
+      "{少|すこ}し {迷|まよ}って いる",
+      "ほかの {帽子|ぼうし}が いい",
+      "この {帽子|ぼうし}は {嫌|いや}だ"
+    ],
+    "explanation": "「これが いいな」と {思|おも}った ときに {使|つか}うよ。",
+    "warn": "出典：和英辞典 JMdict 1221740（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-kotoba-3404",
+    "genre": "kotoba",
+    "stars": 1,
+    "text": "{困|こま}った ときに つく 「ため{息|いき}」。どんな {音|おと}かな？",
+    "correct": "はあー",
+    "wrong": [
+      "くしゅん",
+      "ごほごほ",
+      "ひっく"
+    ],
+    "explanation": "{悩|なや}んだり、ほっと したり した ときに {長|なが}く {息|いき}を {吐|は}く ことだよ。",
+    "warn": "出典：和英辞典 JMdict 1597190（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-kotoba-3405",
+    "genre": "kotoba",
+    "stars": 2,
+    "text": "お{兄|にい}さんは 「{照|て}れ{屋|や}」だよ。どんな {人|ひと}？",
+    "correct": "{恥|は}ずかしがる {人|ひと}",
+    "wrong": [
+      "すぐに {怒|おこ}る {人|ひと}",
+      "{冗談|じょうだん}が {好|す}きな {人|ひと}",
+      "{負|ま}けず{嫌|ぎら}いな {人|ひと}"
+    ],
+    "explanation": "{褒|ほ}められると、{恥|は}ずかしくて {顔|かお}を {隠|かく}したり するんだね。",
+    "warn": "出典：和英辞典 JMdict 1350890（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-kotoba-3406",
+    "genre": "kotoba",
+    "stars": 2,
+    "text": "{階段|かいだん}を {上|のぼ}って 「{息|いき}が {切|き}れた」。どう なった？",
+    "correct": "はあはあ した",
+    "wrong": [
+      "{喉|のど}が {渇|かわ}いた",
+      "{声|こえ}が かれた",
+      "{耳|みみ}が {痛|いた}く なった"
+    ],
+    "explanation": "{急|いそ}いで {走|はし}った ときなどに、{呼吸|こきゅう}が {苦|くる}しく なる ことだよ。",
+    "warn": "出典：和英辞典 JMdict 2656000（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-kotoba-3407",
+    "genre": "kotoba",
+    "stars": 2,
+    "text": "{転校生|てんこうせい}と 「{気|き}が {合|あ}う」よ。どんな {二人|ふたり}？",
+    "correct": "すぐに {仲良|なかよ}く なれる",
+    "wrong": [
+      "よく けんかを する",
+      "{顔|かお}が そっくり",
+      "{背|せ}の {高|たか}さが {同|おな}じ"
+    ],
+    "explanation": "{好|す}きな ことや {考|かんが}え{方|かた}が {似|に}て いて、{一緒|いっしょ}に いて {楽|たの}しいんだね。",
+    "warn": "出典：和英辞典 JMdict 1221570（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-kotoba-3408",
+    "genre": "kotoba",
+    "stars": 2,
+    "text": "アリが 「せっせと」 {餌|えさ}を {運|はこ}ぶ。どんな {運|はこ}び{方|かた}？",
+    "correct": "{休|やす}まず {一生懸命|いっしょうけんめい}に",
+    "wrong": [
+      "{遊|あそ}びながら",
+      "{嫌々|いやいや}、{少|すこ}しずつ",
+      "{時々|ときどき} {休|やす}んで のんびり"
+    ],
+    "explanation": "{何度|なんど}も {行|い}ったり {来|き}たり して、よく {働|はたら}いて いるんだね。",
+    "warn": "出典：和英辞典 JMdict 2008620（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-kotoba-3409",
+    "genre": "kotoba",
+    "stars": 2,
+    "text": "{宿題|しゅくだい}の {途中|とちゅう}で 「{気|き}が {散|ち}る」。どんな とき？",
+    "correct": "ほかの ことを {考|かんが}える",
+    "wrong": [
+      "{答|こた}えが ひらめく",
+      "やる{気|き}が {出|で}る",
+      "{夢中|むちゅう}で {解|と}く"
+    ],
+    "explanation": "{近|ちか}くの {話|はな}し{声|ごえ}などに {気|き}を {取|と}られ、{集中|しゅうちゅう}できないんだ。",
+    "warn": "出典：和英辞典 JMdict 2056660（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-kotoba-3410",
+    "genre": "kotoba",
+    "stars": 2,
+    "text": "{写真|しゃしん}を 「まじまじと」 {見|み}た。どう {見|み}た？",
+    "correct": "じっと {見|み}つめた",
+    "wrong": [
+      "ちらっと {見|み}た",
+      "{逆|さか}さに {見|み}た",
+      "{横目|よこめ}で {見|み}た"
+    ],
+    "explanation": "{目|め}を {離|はな}さずに、よく {見|み}る {様子|ようす}だよ。",
+    "warn": "出典：和英辞典 JMdict 2261260（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-kotoba-3411",
+    "genre": "kotoba",
+    "stars": 3,
+    "text": "{話|はなし}を {聞|き}いて 「{早合点|はやがてん}」した。どう したの？",
+    "correct": "{途中|とちゅう}で {決|き}めつけた",
+    "wrong": [
+      "{何度|なんど}も {聞|き}き{返|かえ}した",
+      "{全|すべ}て {書|か}き{取|と}った",
+      "{要点|ようてん}を まとめた"
+    ],
+    "explanation": "よく {確|たし}かめずに、もう {分|わ}かったと {思|おも}い{込|こ}む ことだよ。",
+    "warn": "出典：和英辞典 JMdict 1581280（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-kotoba-3412",
+    "genre": "kotoba",
+    "stars": 3,
+    "text": "{駅|えき}で 「まごまご」して いたら、{電車|でんしゃ}が {出|で}て しまった。どんな {様子|ようす}？",
+    "correct": "{戸惑|とまど}って いた",
+    "wrong": [
+      "おしゃべりに {夢中|むちゅう}",
+      "うとうと して いた",
+      "{走|はし}り{回|まわ}って いた"
+    ],
+    "explanation": "どう すれば いいか {分|わ}からず、すぐに {動|うご}けない {様子|ようす}だよ。",
+    "warn": "出典：和英辞典 JMdict 1012110（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-kotoba-3413",
+    "genre": "kotoba",
+    "stars": 3,
+    "text": "{食事|しょくじ}の {後|あと}に 「お{口|くち}に {合|あ}いましたか」。{何|なに}を {聞|き}いて いる？",
+    "correct": "{好|す}きな {味|あじ}だったか",
+    "wrong": [
+      "{量|りょう}は {足|た}りたか",
+      "{食|た}べやすい {大|おお}きさか",
+      "{何|なに}を {先|さき}に {食|た}べたか"
+    ],
+    "explanation": "{料理|りょうり}が おいしかったかを {丁寧|ていねい}に {尋|たず}ねて いるよ。",
+    "warn": "出典：和英辞典 JMdict 1872140（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-kotoba-3427",
+    "genre": "kotoba",
+    "stars": 3,
+    "text": "{友達|ともだち}の {家|いえ}で 「{長居|ながい}して ごめんね」。どう したの？",
+    "correct": "なかなか {帰|かえ}らなかった",
+    "wrong": [
+      "{遅|おく}れて {着|つ}いた",
+      "{約束|やくそく}より {早|はや}く {来|き}た",
+      "すぐに {帰|かえ}った"
+    ],
+    "explanation": "{楽|たの}しくて、{思|おも}って いたよりも {長|なが}い {時間|じかん}を そこで {過|す}ごしたんだね。",
+    "warn": "出典：和英辞典 JMdict 1429920（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-kotoba-3415",
+    "genre": "kotoba",
+    "stars": 3,
+    "text": "{家|いえ}の 「{門限|もんげん}」が {夕方|ゆうがた}の 6{時|じ}。6{時|じ}までに するのは？",
+    "correct": "{家|いえ}に {帰|かえ}る",
+    "wrong": [
+      "{夕食|ゆうしょく}を {済|す}ませる",
+      "{宿題|しゅくだい}を {終|お}える",
+      "{家|いえ}を {出|で}る"
+    ],
+    "explanation": "{外出|がいしゅつ}した {人|ひと}が それまでに {戻|もど}る よう {決|き}められた {時刻|じこく}だよ。",
+    "warn": "出典：和英辞典 JMdict 1536170（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-kotoba-3416",
+    "genre": "kotoba",
+    "stars": 3,
+    "text": "「{気|き}が {重|おも}い」と {言|い}うのは、どんな とき？",
+    "correct": "やりたくなくて {悩|なや}む",
+    "wrong": [
+      "{楽|たの}しみで たまらない",
+      "{悔|くや}しくて {腹|はら}が {立|た}つ",
+      "やる{気|き}に {満|み}ちて いる"
+    ],
+    "explanation": "やりたくない ことを {考|かんが}えて、{心|こころ}が {晴|は}れないんだね。",
+    "warn": "出典：和英辞典 JMdict 1221590（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-kotoba-3417",
+    "genre": "kotoba",
+    "stars": 4,
+    "text": "{秘密|ひみつ}の ことで 「{口|くち}を {滑|すべ}らせた」。どう した？",
+    "correct": "つい {漏|も}らした",
+    "wrong": [
+      "{言|い}い{直|なお}した",
+      "わざと {黙|だま}った",
+      "{話題|わだい}を {変|か}えた"
+    ],
+    "explanation": "{言|い}わずに おこうと したのに、うっかり {言|い}って しまう ことだよ。",
+    "warn": "出典：和英辞典 JMdict 2835388（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-kotoba-3418",
+    "genre": "kotoba",
+    "stars": 4,
+    "text": "「{自分|じぶん}の ことは {棚|たな}に {上|あ}げて」と {言|い}われた。どんな {行動|こうどう}を した？",
+    "correct": "{自分|じぶん}の ミスを {無視|むし}した",
+    "wrong": [
+      "{自分|じぶん}から {謝|あやま}った",
+      "{失敗|しっぱい}を {書|か}き{留|と}めた",
+      "{人|ひと}の {手伝|てつだ}いを した"
+    ],
+    "explanation": "{自分|じぶん}も {遅刻|ちこく}したのに、{友達|ともだち}の {遅刻|ちこく}だけを {責|せ}める ような ときに {使|つか}うよ。",
+    "warn": "出典：和英辞典 JMdict 2086780（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-kotoba-3419",
+    "genre": "kotoba",
+    "stars": 4,
+    "text": "{遠足|えんそく}の おやつ{代|だい}で 「{足|あし}が {出|で}た」。どう なった？",
+    "correct": "{予算|よさん}を {超|こ}えた",
+    "wrong": [
+      "{代金|だいきん}を {立|た}て{替|か}えた",
+      "お{金|かね}が {余|あま}った",
+      "{値引|ねび}きして もらった"
+    ],
+    "explanation": "{用意|ようい}した お{金|かね}よりも {多|おお}く かかって しまったんだ。",
+    "warn": "出典：和英辞典 JMdict 1404640（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-kotoba-3420",
+    "genre": "kotoba",
+    "stars": 4,
+    "text": "「{腰|こし}を {据|す}えて {研究|けんきゅう}する」。どう する こと？",
+    "correct": "じっくり {取|と}り{組|く}む",
+    "wrong": [
+      "{短時間|たんじかん}で {終|お}わらせる",
+      "{片手間|かたてま}に {進|すす}める",
+      "{人任|ひとまか}せに する"
+    ],
+    "explanation": "{落|お}ち{着|つ}いて、{一|ひと}つの ことに {力|ちから}を {注|そそ}ぐんだね。",
+    "warn": "出典：和英辞典 JMdict 1876650（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-kotoba-3421",
+    "genre": "kotoba",
+    "stars": 4,
+    "text": "{委員会|いいんかい}の {案|あん}が 「{満場一致|まんじょういっち}」で {通|とお}った。どんな {結果|けっか}？",
+    "correct": "{出席者|しゅっせきしゃ}が {全員|ぜんいん} {賛成|さんせい}",
+    "wrong": [
+      "{半数|はんすう}が {賛成|さんせい}",
+      "{委員長|いいんちょう}だけ {賛成|さんせい}",
+      "{賛成|さんせい}が {少|すこ}し {多|おお}い"
+    ],
+    "explanation": "その {場|ば}に いた {人|ひと}の {意見|いけん}が、ぴったり そろったんだ。",
+    "warn": "出典：和英辞典 JMdict 1526830（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-kotoba-3422",
+    "genre": "kotoba",
+    "stars": 4,
+    "text": "「{途方|とほう}に {暮|く}れた」 ときの せりふは どれ？",
+    "correct": "どう したら いいんだ",
+    "wrong": [
+      "あと {一歩|いっぽ}で できるぞ",
+      "やっと {終|お}わったぞ",
+      "{思|おも}い{通|どお}りだね"
+    ],
+    "explanation": "{手段|しゅだん}が {見|み}つからず、{困|こま}り{果|は}てて いるんだね。",
+    "warn": "出典：和英辞典 JMdict 1854560（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-kotoba-3423",
+    "genre": "kotoba",
+    "stars": 5,
+    "text": "{交渉|こうしょう}で 「{四面楚歌|しめんそか}」に {陥|おちい}った。どんな {状況|じょうきょう}？",
+    "correct": "{周|まわ}りが {敵|てき}ばかり",
+    "wrong": [
+      "{双方|そうほう}が {譲|ゆず}り{合|あ}う",
+      "{味方|みかた}が {次々|つぎつぎ}に {増|ふ}える",
+      "{意見|いけん}が まとまる"
+    ],
+    "explanation": "どこを {向|む}いても {味方|みかた}が おらず、{孤立|こりつ}して いるよ。",
+    "warn": "出典：和英辞典 JMdict 1307390（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-kotoba-3424",
+    "genre": "kotoba",
+    "stars": 5,
+    "text": "「{荒唐無稽|こうとうむけい}な {話|はなし}」を {聞|き}いた。どんな {話|はなし}？",
+    "correct": "でたらめな {話|はなし}",
+    "wrong": [
+      "{筋|すじ}の {通|とお}った {話|はなし}",
+      "{誰|だれ}もが {知|し}る {話|はなし}",
+      "{感動|かんどう}する {話|はなし}"
+    ],
+    "explanation": "{根拠|こんきょ}が なく、あまりにも ばかげて いる ことを いうよ。",
+    "warn": "出典：和英辞典 JMdict 1281600（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-kotoba-3425",
+    "genre": "kotoba",
+    "stars": 5,
+    "text": "{会議|かいぎ}で 「{快刀乱麻|かいとうらんま}」の {働|はたら}き。どんな {働|はたら}き？",
+    "correct": "{難問|なんもん}を {鮮|あざ}やかに {解決|かいけつ}",
+    "wrong": [
+      "{意見|いけん}を {細|こま}かく {分類|ぶんるい}",
+      "{議論|ぎろん}を {混乱|こんらん}させる",
+      "{決定|けってい}を {先延|さきの}ばしに"
+    ],
+    "explanation": "{絡|から}んだ {麻|あさ}の {糸|いと}を {鋭|するど}い {刀|かたな}で すぱっと {切|き}る ように、{問題|もんだい}を {解|と}く ことだよ。",
+    "warn": "出典：和英辞典 JMdict 1200150（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  }
+]

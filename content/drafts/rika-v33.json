@@ -1,0 +1,352 @@
+[
+  {
+    "draftId": "draft-rika-3301",
+    "genre": "rika",
+    "stars": 1,
+    "text": "{水|みず}に {土|つち}を {一握|ひとにぎ}り {入|い}れて {混|ま}ぜたよ。{水|みず}は？",
+    "correct": "{濁|にご}る",
+    "wrong": [
+      "{凍|こお}る",
+      "{透|す}き{通|とお}る",
+      "{沸|わ}き{立|た}つ"
+    ],
+    "explanation": "{細|こま}かい {土|つち}の {粒|つぶ}が {水|みず}の {中|なか}に {広|ひろ}がると、{底|そこ}が {見|み}えにくく なるよ。",
+    "warn": "出典：和英辞典 JMdict 1436970・1415960（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rika-3302",
+    "genre": "rika",
+    "stars": 1,
+    "text": "{川|かわ}に {渦|うず}が できたよ。{水|みず}は どう {動|うご}く？",
+    "correct": "ぐるぐる {回|まわ}る",
+    "wrong": [
+      "まっすぐ {流|なが}れる",
+      "ぴたりと {止|と}まる",
+      "{上|うえ}に {噴|ふ}き{出|だ}す"
+    ],
+    "explanation": "{真|ま}ん{中|なか}を {囲|かこ}む ように、{水|みず}が くるくる {回|まわ}って いるよ。",
+    "warn": "出典：和英辞典 JMdict 1172310・1172320（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rika-3303",
+    "genre": "rika",
+    "stars": 1,
+    "text": "{風|かぜ}の ない {日|ひ}に {自転車|じてんしゃ}で {走|はし}ると、{顔|かお}に {何|なに}を {感|かん}じる？",
+    "correct": "{前|まえ}からの {風|かぜ}",
+    "wrong": [
+      "{後|うし}ろからの {風|かぜ}",
+      "{右|みぎ}からの {風|かぜ}",
+      "{左|ひだり}からの {風|かぜ}"
+    ],
+    "explanation": "{止|と}まって いる {空気|くうき}の {中|なか}を {自分|じぶん}が {進|すす}むと、{顔|かお}に {空気|くうき}が {当|あ}たるんだ。",
+    "warn": "出典：OpenStax 教科書 College Physics 2e（Motion of an Object in a Viscous Fluid） https://raw.githubusercontent.com/openstax/osbooks-college-physics-bundle/main/modules/m42211/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-3304",
+    "genre": "rika",
+    "stars": 1,
+    "text": "{丸|まる}い {小石|こいし}を {四角|しかく}い {箱|はこ}に {入|い}れたよ。{小石|こいし}の {形|かたち}は？",
+    "correct": "{丸|まる}いまま",
+    "wrong": [
+      "{四角|しかく}く なる",
+      "{平|たい}らに なる",
+      "{細長|ほそなが}く なる"
+    ],
+    "explanation": "{石|いし}の ような {固|かた}い {物|もの}は、{入|い}れ{物|もの}を {替|か}えても {形|かたち}が {変|か}わらないよ。",
+    "warn": "出典：OpenStax 教科書 College Physics 2e（What Is a Fluid?） https://raw.githubusercontent.com/openstax/osbooks-college-physics-bundle/main/modules/m42186/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-3305",
+    "genre": "rika",
+    "stars": 2,
+    "text": "{冬|ふゆ}の {屋外|おくがい}。{気温|きおん}は {同|おな}じでも、{風|かぜ}が {強|つよ}まると どう {感|かん}じる？",
+    "correct": "より {寒|さむ}く {感|かん}じる",
+    "wrong": [
+      "より {暖|あたた}かく {感|かん}じる",
+      "{寒|さむ}さは {変|か}わらない",
+      "{風|かぜ}が やんでから {冷|ひ}える"
+    ],
+    "explanation": "{風|かぜ}が {吹|ふ}くと、{体|からだ}の そばで {温|あたた}まった {空気|くうき}が {冷|つめ}たい {空気|くうき}と {入|い}れ{替|か}わるよ。",
+    "warn": "出典：OpenStax 教科書 College Physics 2e（Convection） https://raw.githubusercontent.com/openstax/osbooks-college-physics-bundle/main/modules/m42229/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-3306",
+    "genre": "rika",
+    "stars": 2,
+    "text": "コップの {水|みず}に {砂糖|さとう}を どんどん {入|い}れて {混|ま}ぜると？",
+    "correct": "やがて {溶|と}け{残|のこ}る",
+    "wrong": [
+      "いつまでも {溶|と}ける",
+      "{全部|ぜんぶ} {泡|あわ}に なる",
+      "{水|みず}だけが {消|き}える"
+    ],
+    "explanation": "{水|みず}の {量|りょう}と {温度|おんど}が {同|おな}じなら、{溶|と}ける {砂糖|さとう}の {量|りょう}には {限|かぎ}りが あるよ。",
+    "warn": "出典：OpenStax 教科書 Chemistry 2e（Solubility） https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/modules/m68782/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-3307",
+    "genre": "rika",
+    "stars": 2,
+    "text": "エアホッケーで {円盤|えんばん}が よく {滑|すべ}るのは なぜ？",
+    "correct": "{下|した}から {空気|くうき}が {出|で}る",
+    "wrong": [
+      "{台|だい}が {凍|こお}って いる",
+      "{台|だい}に {水|みず}が {流|なが}れる",
+      "{円盤|えんばん}に {車輪|しゃりん}が ある"
+    ],
+    "explanation": "{空気|くうき}で {円盤|えんばん}が ほんの {少|すこ}し {浮|う}くと、{台|だい}と こすれにくく なるんだ。",
+    "warn": "出典：OpenStax 教科書 College Physics 2e（Newton’s First Law of Motion: Inertia） https://raw.githubusercontent.com/openstax/osbooks-college-physics-bundle/main/modules/m42130/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-3308",
+    "genre": "rika",
+    "stars": 2,
+    "text": "{夕方|ゆうがた}の {西|にし}の {空|そら}に {三日月|みかづき}が {見|み}えたよ。{明|あか}るい {部分|ぶぶん}は {次|つぎ}の {3日間|みっかかん}で どう なる？",
+    "correct": "{太|ふと}く なる",
+    "wrong": [
+      "{細|ほそ}く なる",
+      "{丸|まる}く {満|み}ちる",
+      "{細|ほそ}いまま"
+    ],
+    "explanation": "{新月|しんげつ}から {満月|まんげつ}に {向|む}かう {間|あいだ}は、{地球|ちきゅう}から {見|み}える {明|あか}るい {部分|ぶぶん}が {増|ふ}えるよ。",
+    "warn": "出典：OpenStax 教科書 Astronomy 2e（Phases and Motions of the Moon） https://raw.githubusercontent.com/openstax/osbooks-astronomy/main/modules/m59788/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-3309",
+    "genre": "rika",
+    "stars": 2,
+    "text": "コップに {注|そそ}いだ サイダー。{一晩|ひとばん} そのままに すると？",
+    "correct": "{泡|あわ}が {減|へ}る",
+    "wrong": [
+      "{泡|あわ}が {増|ふ}え{続|つづ}ける",
+      "{泡|あわ}が {底|そこ}に たまる",
+      "{泡|あわ}が {固|かた}まる"
+    ],
+    "explanation": "{中|なか}に {溶|と}けて いた {気体|きたい}が、{少|すこ}しずつ {空気|くうき}の {中|なか}へ {逃|に}げて いくんだ。",
+    "warn": "出典：OpenStax 教科書 Chemistry 2e（Solubility） https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/modules/m68782/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-3310",
+    "genre": "rika",
+    "stars": 2,
+    "text": "{冷水|れいすい}で {冷|ひ}えた {手|て}で ぬるま{湯|ゆ}に {触|ふ}れると？",
+    "correct": "{温|あたた}かく {感|かん}じる",
+    "wrong": [
+      "もっと {冷|つめ}たく {感|かん}じる",
+      "{冷水|れいすい}と {同|おな}じに {感|かん}じる",
+      "{熱|あつ}さを {感|かん}じなく なる"
+    ],
+    "explanation": "{同|おな}じ ぬるま{湯|ゆ}でも、{手|て}が {温|あたた}まって いると、{逆|ぎゃく}に {冷|つめ}たく {感|かん}じる ことが あるよ。",
+    "warn": "出典：OpenStax 教科書 College Physics 2e（Temperature） https://raw.githubusercontent.com/openstax/osbooks-college-physics-bundle/main/modules/m42214/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-3311",
+    "genre": "rika",
+    "stars": 3,
+    "text": "{地球|ちきゅう}の {北極点|ほっきょくてん}で {夜空|よぞら}を {見|み}るよ。{北極星|ほっきょくせい}は どこ？",
+    "correct": "ほぼ {真上|まうえ}",
+    "wrong": [
+      "{地平線|ちへいせん}の すぐ {上|うえ}",
+      "{真上|まうえ}と {地平線|ちへいせん}の {中間|ちゅうかん}",
+      "{地平線|ちへいせん}の すぐ {下|した}"
+    ],
+    "explanation": "{地球|ちきゅう}が {回|まわ}る {軸|じく}を {北|きた}へ {延|の}ばすと、{北極星|ほっきょくせい}の すぐ そばを {通|とお}るんだ。",
+    "warn": "出典：OpenStax 教科書 Astronomy 2e（The Sky Above） https://raw.githubusercontent.com/openstax/osbooks-astronomy/main/modules/m59770/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-3312",
+    "genre": "rika",
+    "stars": 3,
+    "text": "{水|みず}の {中|なか}を {沈|しず}む {石|いし}に、{浮力|ふりょく}は どう {働|はたら}く？",
+    "correct": "{上|うえ}に {働|はたら}く",
+    "wrong": [
+      "{下|した}に {働|はたら}く",
+      "{横|よこ}に {働|はたら}く",
+      "{働|はたら}かない"
+    ],
+    "explanation": "{水|みず}は {石|いし}を {押|お}し{上|あ}げて いるよ。それでも {沈|しず}むのは、{石|いし}に {働|はたら}く {重力|じゅうりょく}の ほうが {大|おお}きいからだよ。",
+    "warn": "出典：OpenStax 教科書 College Physics 2e（Archimedes’ Principle） https://raw.githubusercontent.com/openstax/osbooks-college-physics-bundle/main/modules/m42196/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-3313",
+    "genre": "rika",
+    "stars": 3,
+    "text": "{月|つき}で {水|みず}の {氷|こおり}が {見|み}つかったのは、どんな {所|ところ}？",
+    "correct": "ずっと {日陰|ひかげ}の {穴|あな}",
+    "wrong": [
+      "{日当|ひあ}たりの いい {山頂|さんちょう}",
+      "{赤道|せきどう}の {砂地|すなち}",
+      "{日|ひ}の {当|あ}たる {平地|へいち}"
+    ],
+    "explanation": "{月|つき}の {北極|ほっきょく}や {南極|なんきょく}の {近|ちか}くには、{底|そこ}に {日|ひ}が {当|あ}たらない クレーターが あるんだ。",
+    "warn": "出典：OpenStax 教科書 Astronomy 2e（General Properties of the Moon） https://raw.githubusercontent.com/openstax/osbooks-astronomy/main/modules/m59831/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-3314",
+    "genre": "rika",
+    "stars": 3,
+    "text": "{乾電池|かんでんち}と {豆電球|まめでんきゅう}を 1つずつ つなぐよ。{豆電球|まめでんきゅう}を {通|とお}る {前後|ぜんご}で {電流|でんりゅう}の {大|おお}きさは？",
+    "correct": "{変|か}わらない",
+    "wrong": [
+      "{半分|はんぶん}に なる",
+      "ゼロに なる",
+      "2{倍|ばい}に なる"
+    ],
+    "explanation": "{電球|でんきゅう}が {光|ひか}っても、{電流|でんりゅう}が そこで {使|つか}い{切|き}られて しまう わけでは ないよ。",
+    "warn": "出典：OpenStax 教科書 College Physics 2e（Resistors in Series and Parallel） https://raw.githubusercontent.com/openstax/osbooks-college-physics-bundle/main/modules/m42356/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-3315",
+    "genre": "rika",
+    "stars": 3,
+    "text": "{地球|ちきゅう}からは {細|ほそ}い {月|つき}に {見|み}える {夜|よる}。{月|つき}の {表面|ひょうめん}で {日|ひ}が {当|あ}たるのは {全体|ぜんたい}の どれくらい？",
+    "correct": "およそ {半分|はんぶん}",
+    "wrong": [
+      "ほんの {少|すこ}し",
+      "ほぼ {全部|ぜんぶ}",
+      "およそ 4{分|ぶん}の3"
+    ],
+    "explanation": "ボールと {同|おな}じで、{太陽|たいよう}を {向|む}く {側|がわ}に {日|ひ}が {当|あ}たるよ。その {一部|いちぶ}だけが {地球|ちきゅう}から {見|み}えるんだ。",
+    "warn": "出典：OpenStax 教科書 Astronomy 2e（Phases and Motions of the Moon） https://raw.githubusercontent.com/openstax/osbooks-astronomy/main/modules/m59788/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-3316",
+    "genre": "rika",
+    "stars": 3,
+    "text": "ダムの {壁|かべ}を {下|した}の ほうほど {厚|あつ}く するのは、{何|なに}に {耐|た}える ため？",
+    "correct": "{水|みず}が {押|お}す {力|ちから}",
+    "wrong": [
+      "{風|かぜ}が {吹|ふ}き{付|つ}ける {力|ちから}",
+      "{太陽|たいよう}の {光|ひかり}",
+      "{雨粒|あまつぶ}が {当|あ}たる {力|ちから}"
+    ],
+    "explanation": "ダムに たまった {水|みず}は、{底|そこ}だけで なく {横|よこ}の {壁|かべ}も {押|お}して いるよ。",
+    "warn": "出典：OpenStax 教科書 College Physics 2e（Variation of Pressure with Depth in a Fluid） https://raw.githubusercontent.com/openstax/osbooks-college-physics-bundle/main/modules/m42192/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-3317",
+    "genre": "rika",
+    "stars": 4,
+    "text": "{閉|と}じ{込|こ}めた {液体|えきたい}に {加|くわ}えた {圧力|あつりょく}の {変化|へんか}が、{全体|ぜんたい}に そのまま {伝|つた}わる {原理|げんり}は？",
+    "correct": "パスカルの {原理|げんり}",
+    "wrong": [
+      "アルキメデスの {原理|げんり}",
+      "てこの {原理|げんり}",
+      "ベルヌーイの {定理|ていり}"
+    ],
+    "explanation": "{自動車|じどうしゃ}の ブレーキで、{液体|えきたい}を {通|とお}して {力|ちから}を {伝|つた}えるのに {役立|やくだ}って いるよ。",
+    "warn": "出典：OpenStax 教科書 College Physics 2e（Pascal’s Principle） https://raw.githubusercontent.com/openstax/osbooks-college-physics-bundle/main/modules/m42193/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-3318",
+    "genre": "rika",
+    "stars": 4,
+    "text": "{油|あぶら}が {細|こま}かい {粒|つぶ}に なって、{水|みず}の {中|なか}に {散|ち}らばる ことを {何|なん}と {言|い}う？",
+    "correct": "{乳化|にゅうか}",
+    "wrong": [
+      "{凝固|ぎょうこ}",
+      "{昇華|しょうか}",
+      "{沈殿|ちんでん}"
+    ],
+    "explanation": "{牛乳|ぎゅうにゅう}では、タンパク{質|しつ}の {働|はたら}きで {脂肪|しぼう}の {小|ちい}さな {粒同士|つぶどうし}が くっつきにくく なるよ。",
+    "warn": "出典：OpenStax 教科書 Chemistry 2e（Colloids） https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/modules/m68784/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-3319",
+    "genre": "rika",
+    "stars": 4,
+    "text": "{地球|ちきゅう}が {太陽|たいよう}に {一番|いちばん} {近|ちか}づくのは、{何月|なんがつ}ごろ？",
+    "correct": "1{月|がつ}",
+    "wrong": [
+      "4{月|がつ}",
+      "7{月|がつ}",
+      "10{月|がつ}"
+    ],
+    "explanation": "{日本|にほん}では {冬|ふゆ}の ころだよ。{太陽|たいよう}に {近|ちか}い ときが {夏|なつ}とは {限|かぎ}らないんだ。",
+    "warn": "出典：OpenStax 教科書 Astronomy 2e（The Seasons） https://raw.githubusercontent.com/openstax/osbooks-astronomy/main/modules/m59785/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-3320",
+    "genre": "rika",
+    "stars": 4,
+    "text": "{青|あお}い {光|ひかり}だけを {反射|はんしゃ}する {紙|かみ}。{赤|あか}い {光|ひかり}だけを {当|あ}てると {何色|なにいろ}に {見|み}える？",
+    "correct": "{黒|くろ}",
+    "wrong": [
+      "{赤|あか}",
+      "{青|あお}",
+      "{紫|むらさき}"
+    ],
+    "explanation": "{赤|あか}い {光|ひかり}を {吸収|きゅうしゅう}して しまうので、{紙|かみ}から {目|め}に {届|とど}く {光|ひかり}が ないんだ。",
+    "warn": "出典：OpenStax 教科書 College Physics 2e（Color and Color Vision） https://raw.githubusercontent.com/openstax/osbooks-college-physics-bundle/main/modules/m42487/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-3321",
+    "genre": "rika",
+    "stars": 4,
+    "text": "{熱|ねつ}で {伸|の}びる {割合|わりあい}の {違|ちが}う 2{枚|まい}の {金属板|きんぞくばん}を {貼|は}り{合|あ}わせた バイメタル。{温|あたた}めると？",
+    "correct": "{曲|ま}がる",
+    "wrong": [
+      "2{枚|まい}に {分|わ}かれる",
+      "{縮|ちぢ}むだけ",
+      "{変化|へんか}しない"
+    ],
+    "explanation": "{大|おお}きく {伸|の}びる {側|がわ}が {外側|そとがわ}に なる ように、{板|いた}が {反|そ}るんだ。",
+    "warn": "出典：OpenStax 教科書 College Physics 2e（Thermal Expansion of Solids and Liquids） https://raw.githubusercontent.com/openstax/osbooks-college-physics-bundle/main/modules/m42215/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-3322",
+    "genre": "rika",
+    "stars": 5,
+    "text": "{摂氏|せっし}0{度|ど}を {華氏|かし}で {表|あらわ}すと {何度|なんど}？",
+    "correct": "32{度|ど}",
+    "wrong": [
+      "0{度|ど}",
+      "16{度|ど}",
+      "64{度|ど}"
+    ],
+    "explanation": "{華氏|かし}の {目盛|めも}りでは、1{気圧|きあつ}で {水|みず}が {沸騰|ふっとう}する {温度|おんど}は 212{度|ど}だよ。",
+    "warn": "出典：OpenStax 教科書 College Physics 2e（Temperature） https://raw.githubusercontent.com/openstax/osbooks-college-physics-bundle/main/modules/m42214/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-3323",
+    "genre": "rika",
+    "stars": 5,
+    "text": "{海王星|かいおうせい}の {軌道|きどう}の すぐ {外側|そとがわ}に {円盤状|えんばんじょう}に {広|ひろ}がる、{氷|こおり}を {含|ふく}む {小天体|しょうてんたい}の {集|あつ}まりは？",
+    "correct": "カイパーベルト",
+    "wrong": [
+      "オールトの {雲|くも}",
+      "{小惑星帯|しょうわくせいたい}",
+      "バンアレン{帯|たい}"
+    ],
+    "explanation": "{短|みじか}い {周期|しゅうき}で {戻|もど}って くる {彗星|すいせい}の ふるさとの {一|ひと}つと {考|かんが}えられて いるよ。",
+    "warn": "出典：OpenStax 教科書 Astronomy 2e（The Origin and Fate of Comets and Related Objects） https://raw.githubusercontent.com/openstax/osbooks-astronomy/main/modules/m59869/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-3324",
+    "genre": "rika",
+    "stars": 5,
+    "text": "{木星|もくせい}の ガリレオ{衛星|えいせい}で、{一番|いちばん} {外側|そとがわ}の {軌道|きどう}を {回|まわ}るのは？",
+    "correct": "カリスト",
+    "wrong": [
+      "ガニメデ",
+      "イオ",
+      "エウロパ"
+    ],
+    "explanation": "{木星|もくせい}の {周|まわ}りを およそ 17{日|にち}で 1{周|しゅう}するよ。",
+    "warn": "出典：OpenStax 教科書 Astronomy 2e（The Galilean Moons of Jupiter） https://raw.githubusercontent.com/openstax/osbooks-astronomy/main/modules/m59862/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-3325",
+    "genre": "rika",
+    "stars": 5,
+    "text": "{火星|かせい}の マリネリス{峡谷|きょうこく}。{名前|なまえ}の {由来|ゆらい}は？",
+    "correct": "{探査機|たんさき}",
+    "wrong": [
+      "{天文学者|てんもんがくしゃ}",
+      "{古代|こだい}の {都市|とし}",
+      "{地球|ちきゅう}の {山脈|さんみゃく}"
+    ],
+    "explanation": "{巨大|きょだい}な {峡谷|きょうこく}を {発見|はっけん}した {探査機|たんさき}、マリナー9{号|ごう}に ちなんだ {名前|なまえ}だよ。",
+    "warn": "出典：OpenStax 教科書 Astronomy 2e（The Geology of Mars） https://raw.githubusercontent.com/openstax/osbooks-astronomy/main/modules/m59843/index.cnxml"
+  }
+]

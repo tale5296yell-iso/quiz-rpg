@@ -1,0 +1,352 @@
+[
+  {
+    "draftId": "draft-eigo-2401",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "{夏|なつ}に {履|は}く 「サンダル」。どんな {履物|はきもの}？",
+    "correct": "{足|あし}が {見|み}える {軽|かる}い {靴|くつ}",
+    "wrong": [
+      "{膝|ひざ}まで ある {長靴|ながぐつ}",
+      "{氷|こおり}を {滑|すべ}る {靴|くつ}",
+      "{雪|ゆき}の {日|ひ}の ブーツ"
+    ],
+    "explanation": "{英語|えいご}で {一足|いっそく}の サンダルは a pair of sandals。{足|あし}の {一部|いちぶ}が {見|み}える {軽|かる}い {履物|はきもの}だよ。",
+    "warn": "出典：ケンブリッジ英和辞典「sandal」https://dictionary.cambridge.org/dictionary/english-japanese/sandal"
+  },
+  {
+    "draftId": "draft-eigo-2402",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "ソファーに {置|お}く 「クッション」は どれ？",
+    "correct": "ふかふかの {小|ちい}さな {袋|ふくろ}",
+    "wrong": [
+      "{床|ゆか}に {敷|し}く {長|なが}い マット",
+      "{窓|まど}に {掛|か}ける {布|ぬの}",
+      "{服|ふく}を {包|つつ}む {風呂敷|ふろしき}"
+    ],
+    "explanation": "{英語|えいご}では cushion。{布|ぬの}の {中|なか}に {柔|やわ}らかい ものが {詰|つ}まって いるよ。",
+    "warn": "出典：ケンブリッジ英和辞典「cushion」https://dictionary.cambridge.org/dictionary/english-japanese/cushion"
+  },
+  {
+    "draftId": "draft-eigo-2403",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "かばんの 「ジッパー」。{同|おな}じ ものを {指|さ}す {言葉|ことば}は？",
+    "correct": "ファスナー",
+    "wrong": [
+      "ベルト",
+      "ボタン",
+      "{結|むす}びひも"
+    ],
+    "explanation": "{英語|えいご}では zipper。つまみを {引|ひ}くと、{左右|さゆう}の {小|ちい}さな {歯|は}が かみ{合|あ}うよ。",
+    "warn": "出典：ケンブリッジ英和辞典「zipper」https://dictionary.cambridge.org/dictionary/english-japanese/zipper"
+  },
+  {
+    "draftId": "draft-eigo-2404",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "「スカート」を {選|えら}ぶよ。どんな {服|ふく}？",
+    "correct": "{腰|こし}から {下|した}に {垂|た}れる {服|ふく}",
+    "wrong": [
+      "{肩|かた}に {羽織|はお}る {上着|うわぎ}",
+      "{首|くび}に {巻|ま}く {細|ほそ}い {布|ぬの}",
+      "{頭|あたま}に かぶる {帽子|ぼうし}"
+    ],
+    "explanation": "{英語|えいご}で {書|か}くと skirt。ズボンの ように {左右|さゆう}に {分|わ}かれず、{短|みじか}い ものも {長|なが}い ものも あるね。",
+    "warn": "出典：ケンブリッジ英和辞典「skirt」https://dictionary.cambridge.org/dictionary/english-japanese/skirt"
+  },
+  {
+    "draftId": "draft-eigo-2405",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "{動物園|どうぶつえん}で koala を {探|さが}すよ。どの {動物|どうぶつ}？",
+    "correct": "コアラ",
+    "wrong": [
+      "カンガルー",
+      "パンダ",
+      "キリン"
+    ],
+    "explanation": "koala は {木|き}の {上|うえ}で {暮|く}らす オーストラリアの {動物|どうぶつ}だよ。",
+    "warn": "出典：ケンブリッジ英和辞典「koala」https://dictionary.cambridge.org/dictionary/english-japanese/koala"
+  },
+  {
+    "draftId": "draft-eigo-2406",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "{絵|え}を {描|か}くよ。red crayon は どれ？",
+    "correct": "{赤|あか}い クレヨン",
+    "wrong": [
+      "{赤|あか}い {色鉛筆|いろえんぴつ}",
+      "{赤|あか}い チョーク",
+      "{赤|あか}い {絵|え}の{具|ぐ}"
+    ],
+    "explanation": "crayon は クレヨン。ろうに {色|いろ}を {付|つ}けて {棒|ぼう}の {形|かたち}に したものだよ。",
+    "warn": "出典：ケンブリッジ英和辞典「crayon」https://dictionary.cambridge.org/dictionary/english-japanese/crayon"
+  },
+  {
+    "draftId": "draft-eigo-2407",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "「テニスを しよう」の テニスを {英語|えいご}で {書|か}くと？",
+    "correct": "tennis",
+    "wrong": [
+      "soccer",
+      "golf",
+      "baseball"
+    ],
+    "explanation": "tennis は n が 2つ {並|なら}ぶよ。{英語|えいご}で 「テニスを する」は play tennis。",
+    "warn": "出典：ケンブリッジ英和辞典「tennis」https://dictionary.cambridge.org/dictionary/english-japanese/tennis"
+  },
+  {
+    "draftId": "draft-eigo-2408",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "{旅行|りょこう}の {持|も}ち{物|もの}に camera。どれを {持|も}って いく？",
+    "correct": "カメラ",
+    "wrong": [
+      "タオル",
+      "スリッパ",
+      "{目覚|めざ}まし{時計|どけい}"
+    ],
+    "explanation": "camera は {写真|しゃしん}を {撮|と}る {道具|どうぐ}だよ。デジタルカメラは digital camera と {言|い}うんだ。",
+    "warn": "出典：ケンブリッジ英和辞典「camera」https://dictionary.cambridge.org/dictionary/english-japanese/camera"
+  },
+  {
+    "draftId": "draft-eigo-2409",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "{友達|ともだち}の ペットは a hamster。{何|なに}を {飼|か}って いる？",
+    "correct": "ハムスター",
+    "wrong": [
+      "モルモット",
+      "インコ",
+      "ウサギ"
+    ],
+    "explanation": "hamster の {最初|さいしょ}の 3{文字|もじ}は ham。{続|つづ}けて ster と {書|か}くよ。",
+    "warn": "出典：ケンブリッジ英和辞典「hamster」https://dictionary.cambridge.org/dictionary/english-japanese/hamster"
+  },
+  {
+    "draftId": "draft-eigo-2410",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "a park bench は {公園|こうえん}に ある {何|なに}？",
+    "correct": "ベンチ",
+    "wrong": [
+      "すべり{台|だい}",
+      "{噴水|ふんすい}",
+      "ブランコ"
+    ],
+    "explanation": "bench は {何人|なんにん}かが {並|なら}んで {座|すわ}れる {長|なが}い {椅子|いす}の ことだよ。",
+    "warn": "出典：ケンブリッジ英和辞典「bench」https://dictionary.cambridge.org/dictionary/english-japanese/bench"
+  },
+  {
+    "draftId": "draft-eigo-2411",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "Let's take a nap. {何|なに}を しよう？",
+    "correct": "{昼寝|ひるね}",
+    "wrong": [
+      "{散歩|さんぽ}",
+      "お{絵描|えか}き",
+      "かくれんぼ"
+    ],
+    "explanation": "nap は {短|みじか}い {眠|ねむ}りの こと。take a nap で 「{少|すこ}し {眠|ねむ}る」だよ。",
+    "warn": "出典：ケンブリッジ英和辞典「nap」https://dictionary.cambridge.org/dictionary/english-japanese/nap"
+  },
+  {
+    "draftId": "draft-eigo-2412",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "My elbow hurts. {痛|いた}いのは どこ？",
+    "correct": "{肘|ひじ}",
+    "wrong": [
+      "{肩|かた}",
+      "{手首|てくび}",
+      "{足首|あしくび}"
+    ],
+    "explanation": "elbow は {腕|うで}の {途中|とちゅう}で {曲|ま}がる ところだよ。{机|つくえ}に {肘|ひじ}を つく ときに {当|あ}たるね。",
+    "warn": "出典：ケンブリッジ英和辞典「elbow」https://dictionary.cambridge.org/dictionary/english-japanese/elbow"
+  },
+  {
+    "draftId": "draft-eigo-2413",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "The dog chased a ball. イヌは ボールを どう した？",
+    "correct": "{追|お}い{掛|か}けた",
+    "wrong": [
+      "くわえた",
+      "{穴|あな}に {埋|う}めた",
+      "{前足|まえあし}で {押|お}した"
+    ],
+    "explanation": "chase は {追|お}い{掛|か}ける こと。chased だと、もう {起|お}きた ことを {話|はな}して いるよ。",
+    "warn": "出典：ケンブリッジ英和辞典「chase」https://dictionary.cambridge.org/dictionary/english-japanese/chase"
+  },
+  {
+    "draftId": "draft-eigo-2414",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "The bus is crowded. バスの {中|なか}は どんな {様子|ようす}？",
+    "correct": "{混|こ}んで いる",
+    "wrong": [
+      "すいて いる",
+      "{暖|あたた}かい",
+      "{暗|くら}い"
+    ],
+    "explanation": "crowded は {人|ひと}が たくさん いて、ぎゅうぎゅうに {混|こ}み{合|あ}って いる ときに {使|つか}うよ。",
+    "warn": "出典：ケンブリッジ英和辞典「crowded」https://dictionary.cambridge.org/dictionary/english-japanese/crowded"
+  },
+  {
+    "draftId": "draft-eigo-2415",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "The leaf floats. {水|みず}に {入|い}れた {葉|は}は？",
+    "correct": "{浮|う}いて いる",
+    "wrong": [
+      "{沈|しず}んで いる",
+      "{溶|と}けて いる",
+      "{底|そこ}に {付|つ}いて いる"
+    ],
+    "explanation": "float は 「{浮|う}く」。{葉|は}が {水|みず}の {上|うえ}に ある ことを {伝|つた}えて いるよ。",
+    "warn": "出典：ケンブリッジ英和辞典「float」https://dictionary.cambridge.org/ja/dictionary/english-japanese/float"
+  },
+  {
+    "draftId": "draft-eigo-2416",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "{食事|しょくじ}の {後|あと}、Wipe the table, please. {何|なに}を {頼|たの}まれた？",
+    "correct": "テーブルを {拭|ふ}く",
+    "wrong": [
+      "テーブルを {運|はこ}ぶ",
+      "テーブルを {畳|たた}む",
+      "テーブルを {並|なら}べる"
+    ],
+    "explanation": "wipe は {布|ぬの}などで {拭|ふ}く こと。ここでは テーブルを きれいに して ほしいんだね。",
+    "warn": "出典：ケンブリッジ英和辞典「wipe」https://dictionary.cambridge.org/dictionary/english-japanese/wipe"
+  },
+  {
+    "draftId": "draft-eigo-2417",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "These pants are too loose. ズボンは どう？",
+    "correct": "ゆるすぎる",
+    "wrong": [
+      "きつすぎる",
+      "{短|みじか}すぎる",
+      "{厚|あつ}すぎる"
+    ],
+    "explanation": "{服|ふく}に {使|つか}う loose は、{体|からだ}に ぴったり {付|つ}かず ゆとりが ある という {意味|いみ}だよ。",
+    "warn": "出典：ケンブリッジ英和辞典「loose」https://dictionary.cambridge.org/us/dictionary/english-japanese/loose"
+  },
+  {
+    "draftId": "draft-eigo-2418",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "かゆくて I scratched my head. {頭|あたま}を どう した？",
+    "correct": "かいた",
+    "wrong": [
+      "{洗|あら}った",
+      "{下|さ}げた",
+      "{横|よこ}に {振|ふ}った"
+    ],
+    "explanation": "scratch は {爪|つめ}で かく こと。{頭|あたま}が かゆい ときに する {動|うご}きだよ。",
+    "warn": "出典：ケンブリッジ英和辞典「scratch」https://dictionary.cambridge.org/dictionary/english-japanese/scratch"
+  },
+  {
+    "draftId": "draft-eigo-2419",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "I felt embarrassed. どんな {気持|きも}ちだった？",
+    "correct": "{恥|は}ずかしい",
+    "wrong": [
+      "{誇|ほこ}らしい",
+      "{待|ま}ち{遠|どお}しい",
+      "{懐|なつ}かしい"
+    ],
+    "explanation": "{人前|ひとまえ}で {言|い}い{間違|まちが}いを して、{顔|かお}が {赤|あか}く なる ような ときに {使|つか}うよ。",
+    "warn": "出典：ケンブリッジ英和辞典「embarrassed」https://dictionary.cambridge.org/dictionary/english-japanese/embarrassed"
+  },
+  {
+    "draftId": "draft-eigo-2420",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "{棚|たな}を {指|ゆび}さして I can't reach it. {何|なに}に {困|こま}って いる？",
+    "correct": "{手|て}が {届|とど}かない",
+    "wrong": [
+      "どこか {分|わ}からない",
+      "{重|おも}くて {運|はこ}べない",
+      "{開|あ}け{方|かた}が {分|わ}からない"
+    ],
+    "explanation": "reach は ここでは 「{手|て}が {届|とど}く」。{腕|うで}を {伸|の}ばしても {触|さわ}れないんだね。",
+    "warn": "出典：ケンブリッジ英和辞典「reach」https://dictionary.cambridge.org/dictionary/english-japanese/reach"
+  },
+  {
+    "draftId": "draft-eigo-2421",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "a bumpy road は、どんな {道|みち}？",
+    "correct": "でこぼこの {道|みち}",
+    "wrong": [
+      "{平|たい}らな {道|みち}",
+      "まっすぐな {道|みち}",
+      "{幅|はば}の {広|ひろ}い {道|みち}"
+    ],
+    "explanation": "bumpy は {表面|ひょうめん}に でこぼこが ある という こと。{車|くるま}に {乗|の}って いると がたがたするね。",
+    "warn": "出典：ケンブリッジ英和辞典「bumpy」https://dictionary.cambridge.org/dictionary/english-japanese/bumpy"
+  },
+  {
+    "draftId": "draft-eigo-2422",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "{山登|やまのぼ}りを {終|お}えて I'm exhausted! どんな {状態|じょうたい}？",
+    "correct": "くたくただ",
+    "wrong": [
+      "{元気|げんき}いっぱいだ",
+      "{道|みち}に {迷|まよ}った",
+      "{退屈|たいくつ}して いる"
+    ],
+    "explanation": "exhausted は、とても {疲|つか}れて もう {力|ちから}が {残|のこ}って いない ような {状態|じょうたい}だよ。",
+    "warn": "出典：ケンブリッジ英和辞典「exhausted」https://dictionary.cambridge.org/dictionary/english-japanese/exhausted"
+  },
+  {
+    "draftId": "draft-eigo-2423",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "I overheard their plan. {計画|けいかく}を どうやって {知|し}った？",
+    "correct": "{話|はなし}が {耳|みみ}に {入|はい}った",
+    "wrong": [
+      "{手紙|てがみ}で {知|し}らされた",
+      "{自分|じぶん}で {予想|よそう}した",
+      "{直接|ちょくせつ} {相談|そうだん}を {受|う}けた"
+    ],
+    "explanation": "overhear は、{自分|じぶん}に {向|む}けられた わけでは ない {話|はなし}が {聞|き}こえて くる ことだよ。",
+    "warn": "出典：ケンブリッジ英和辞典「overhear」https://dictionary.cambridge.org/dictionary/english-japanese/overhear"
+  },
+  {
+    "draftId": "draft-eigo-2424",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "Please reconsider your decision. {相手|あいて}に して ほしいのは？",
+    "correct": "{考|かんが}え{直|なお}す こと",
+    "wrong": [
+      "{理由|りゆう}を {話|はな}す こと",
+      "{決定|けってい}を {急|いそ}ぐ こと",
+      "{結果|けっか}を {発表|はっぴょう}する こと"
+    ],
+    "explanation": "reconsider は、{一度|いちど} {決|き}めた ことを {変|か}えるか どうか、もう {一度|いちど} {考|かんが}える ことだよ。",
+    "warn": "出典：ケンブリッジ英和辞典「reconsider」https://dictionary.cambridge.org/ja/dictionary/english-japanese/reconsider"
+  },
+  {
+    "draftId": "draft-eigo-2425",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "She was on the verge of tears. どんな {様子|ようす}だった？",
+    "correct": "{今|いま}にも {泣|な}きそう",
+    "wrong": [
+      "{泣|な}き{疲|つか}れて いた",
+      "もう {泣|な}きやんだ",
+      "{涙|なみだ}を {拭|ふ}いて いた"
+    ],
+    "explanation": "on the verge of は 「もうすぐ そう なる ところ」。まだ {涙|なみだ}が こぼれる {前|まえ}なんだね。",
+    "warn": "出典：Cambridge Dictionary「on the verge (of)」https://dictionary.cambridge.org/dictionary/english/on-the-verge-of"
+  }
+]

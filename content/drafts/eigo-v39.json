@@ -1,0 +1,352 @@
+[
+  {
+    "draftId": "draft-eigo-3901",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "ビルで elevator に {乗|の}るよ。どれ？",
+    "correct": "エレベーター",
+    "wrong": [
+      "エスカレーター",
+      "モノレール",
+      "ロープウェー"
+    ],
+    "explanation": "{箱|はこ}に {乗|の}って {上|うえ}の {階|かい}や {下|した}の {階|かい}へ {行|い}けるよ。",
+    "warn": "出典：和英辞典 JMdict 1030630（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3902",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "{雨|あめ}の {日|ひ}に raincoat を {着|き}たよ。どれ？",
+    "correct": "レインコート",
+    "wrong": [
+      "セーター",
+      "パジャマ",
+      "エプロン"
+    ],
+    "explanation": "rain は {雨|あめ}、coat は コートだよ。{雨|あめ}に {濡|ぬ}れない ように {着|き}るんだね。",
+    "warn": "出典：和英辞典 JMdict 1144700（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3903",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "{湖|みずうみ}で canoe を こいだよ。どの {乗|の}り{物|もの}？",
+    "correct": "カヌー",
+    "wrong": [
+      "ヨット",
+      "フェリー",
+      "モーターボート"
+    ],
+    "explanation": "パドルを {持|も}って {水|みず}を かき、すいすい {進|すす}むよ。",
+    "warn": "出典：和英辞典 JMdict 1037930・1102020（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3904",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "お{泊|と}まりに toothbrush を {持|も}って きたよ。どれ？",
+    "correct": "{歯|は}ブラシ",
+    "wrong": [
+      "くし",
+      "タオル",
+      "マグカップ"
+    ],
+    "explanation": "tooth は {歯|は}、brush は ブラシ。{二|ふた}つの {言葉|ことば}を つなげると、{歯|は}を {磨|みが}く {道具|どうぐ}に なるよ。",
+    "warn": "出典：和英辞典 JMdict 1313070（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3905",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "supermarket へ {買|か}い{物|もの}に {行|い}くよ。どこ？",
+    "correct": "スーパー",
+    "wrong": [
+      "{本屋|ほんや}",
+      "{花屋|はなや}",
+      "{靴屋|くつや}"
+    ],
+    "explanation": "{野菜|やさい}や {肉|にく}など、いろいろな {品物|しなもの}を {選|えら}んで {買|か}える お{店|みせ}だよ。",
+    "warn": "出典：和英辞典 JMdict 1066930・1066710（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3906",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "メニューの noodles の {欄|らん}に ある {料理|りょうり}は？",
+    "correct": "ラーメン",
+    "wrong": [
+      "おにぎり",
+      "{焼|や}き{魚|ざかな}",
+      "サンドイッチ"
+    ],
+    "explanation": "うどんや ラーメンなどの {麺類|めんるい}の ことだよ。{日本語|にほんご}でも ヌードルと {言|い}うね。",
+    "warn": "出典：和英辞典 JMdict 1533610・1533620（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3907",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "ポケットに money が あるよ。{何|なに}が {入|はい}って いる？",
+    "correct": "お{金|かね}",
+    "wrong": [
+      "{手紙|てがみ}",
+      "{鍵|かぎ}",
+      "{切手|きって}"
+    ],
+    "explanation": "{硬貨|こうか}も お{札|さつ}も、{買|か}い{物|もの}に {使|つか}う お{金|かね}だよ。",
+    "warn": "出典：和英辞典 JMdict 1001820（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3908",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "{牧場|ぼくじょう}で donkey に {餌|えさ}を あげたよ。どの {動物|どうぶつ}？",
+    "correct": "ロバ",
+    "wrong": [
+      "ヤギ",
+      "ウシ",
+      "ブタ"
+    ],
+    "explanation": "ウマの {仲間|なかま}だよ。ぴんと {立|た}った {長|なが}い {耳|みみ}が {目印|めじるし}だね。",
+    "warn": "出典：和英辞典 JMdict 1574640（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3909",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "「Hana is my classmate.」ハナは どんな {人|ひと}？",
+    "correct": "{同|おな}じ クラスの {子|こ}",
+    "wrong": [
+      "{隣|となり}の {家|いえ}の {子|こ}",
+      "{学校|がっこう}の {先生|せんせい}",
+      "クラブの {先輩|せんぱい}"
+    ],
+    "explanation": "{一緒|いっしょ}の クラスで {勉強|べんきょう}する {仲間|なかま}だよ。{日本語|にほんご}の 「{同級生|どうきゅうせい}」に {当|あ}たるね。",
+    "warn": "出典：和英辞典 JMdict 1452120・1044140（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3910",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "{朝|あさ}、comb で {髪|かみ}を {整|ととの}えたよ。{使|つか}ったのは？",
+    "correct": "くし",
+    "wrong": [
+      "{鏡|かがみ}",
+      "ドライヤー",
+      "ヘアゴム"
+    ],
+    "explanation": "{細|ほそ}い {歯|は}が ずらっと {並|なら}んで いるよ。comb の {最後|さいご}の b は {発音|はつおん}しないんだ。",
+    "warn": "出典：和英辞典 JMdict 1246490（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3911",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "「I read the newspaper.」{何|なに}を {読|よ}んだ？",
+    "correct": "{新聞|しんぶん}",
+    "wrong": [
+      "{絵本|えほん}",
+      "{手紙|てがみ}",
+      "{日記|にっき}"
+    ],
+    "explanation": "news は ニュース、paper は {紙|かみ}。{世|よ}の{中|なか}の {出来事|できごと}を {伝|つた}えるよ。",
+    "warn": "出典：和英辞典 JMdict 1362360（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3912",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "{動物園|どうぶつえん}の {案内板|あんないばん}で camel を {見|み}つけたよ。どの {動物|どうぶつ}？",
+    "correct": "ラクダ",
+    "wrong": [
+      "シマウマ",
+      "カンガルー",
+      "カバ"
+    ],
+    "explanation": "{背中|せなか}に こぶが あるよ。こぶが {一|ひと}つの {種類|しゅるい}と {二|ふた}つの {種類|しゅるい}が いるんだ。",
+    "warn": "出典：和英辞典 JMdict 1574540（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3913",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "「My ankle hurts.」どこが {痛|いた}い？",
+    "correct": "{足首|あしくび}",
+    "wrong": [
+      "{手首|てくび}",
+      "{膝|ひざ}",
+      "{肘|ひじ}"
+    ],
+    "explanation": "{脚|あし}と {足先|あしさき}の つなぎ{目|め}だよ。{靴|くつ}の すぐ {上|うえ}の {辺|あた}りだね。",
+    "warn": "出典：和英辞典 JMdict 1404840（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3914",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "「We crossed a desert.」どこを {横切|よこぎ}った？",
+    "correct": "{砂漠|さばく}",
+    "wrong": [
+      "{草原|そうげん}",
+      "{大通|おおどお}り",
+      "{氷河|ひょうが}"
+    ],
+    "explanation": "{雨|あめ}が とても {少|すく}ない {土地|とち}だよ。{食後|しょくご}の デザートは s が {二|ふた}つの dessert だよ。",
+    "warn": "出典：和英辞典 JMdict 1593800（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3915",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "「Use a dictionary.」{何|なに}を {使|つか}う ように {言|い}われた？",
+    "correct": "{辞書|じしょ}",
+    "wrong": [
+      "{地図帳|ちずちょう}",
+      "{計算機|けいさんき}",
+      "{定規|じょうぎ}"
+    ],
+    "explanation": "{言葉|ことば}の {意味|いみ}や つづりを {調|しら}べたい ときに {役立|やくだ}つよ。",
+    "warn": "出典：和英辞典 JMdict 1318970（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3916",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "{図鑑|ずかん}の planets の ページ。{何|なに}の {特集|とくしゅう}？",
+    "correct": "{惑星|わくせい}",
+    "wrong": [
+      "{恒星|こうせい}",
+      "{衛星|えいせい}",
+      "すい{星|せい}"
+    ],
+    "explanation": "{地球|ちきゅう}や {火星|かせい}の ように {太陽|たいよう}の {周|まわ}りを {回|まわ}る {惑星|わくせい}を planet と {言|い}うよ。",
+    "warn": "出典：和英辞典 JMdict 1562600（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3917",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "「Shake the bottle.」{瓶|びん}を どう する？",
+    "correct": "{振|ふ}る",
+    "wrong": [
+      "{冷|ひ}やす",
+      "{開|あ}ける",
+      "{洗|あら}う"
+    ],
+    "explanation": "{手|て}で {持|も}って シャカシャカと {動|うご}かすよ。ドレッシングを {混|ま}ぜる ときを {思|おも}い{出|だ}してね。",
+    "warn": "出典：和英辞典 JMdict 1361330（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3918",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "「The wind is weak.」{風|かぜ}は どんな {様子|ようす}？",
+    "correct": "{弱|よわ}い",
+    "wrong": [
+      "{強|つよ}い",
+      "{冷|つめ}たい",
+      "{温|あたた}かい"
+    ],
+    "explanation": "{勢|いきお}いが あまり ないんだね。{反対|はんたい}に {強|つよ}いと {言|い}う ときは strong だよ。",
+    "warn": "出典：和英辞典 JMdict 1324520（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3919",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "「Try again!」{何|なん}と {言|い}われた？",
+    "correct": "もう {一度|いちど} やって",
+    "wrong": [
+      "ゆっくり {休|やす}んで",
+      "{順番|じゅんばん}を {代|か}わって",
+      "ここで {終|お}わりに して"
+    ],
+    "explanation": "again は 「もう {一度|いちど}」。うまく いかなくても また {挑戦|ちょうせん}して ほしいんだね。",
+    "warn": "出典：和英辞典 JMdict 1292300（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3920",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "「I used a telescope.」{何|なに}を {使|つか}った？",
+    "correct": "{望遠鏡|ぼうえんきょう}",
+    "wrong": [
+      "{顕微鏡|けんびきょう}",
+      "{温度計|おんどけい}",
+      "{方位磁針|ほういじしん}"
+    ],
+    "explanation": "{遠|とお}くに ある ものを {大|おお}きく {見|み}る {道具|どうぐ}だよ。{月|つき}の {模様|もよう}も よく {見|み}えるね。",
+    "warn": "出典：和英辞典 JMdict 1519650（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3921",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「I occasionally cook.」どのくらい {料理|りょうり}を する？",
+    "correct": "たまに",
+    "wrong": [
+      "ほぼ {毎日|まいにち}",
+      "{毎食|まいしょく} {必|かなら}ず",
+      "{一度|いちど}も しない"
+    ],
+    "explanation": "occasionally は 「ときどき」と いう {意味|いみ}だよ。いつもでは ないけれど、{料理|りょうり}を する {日|ひ}も あるんだね。",
+    "warn": "出典：和英辞典 JMdict 1634500（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3922",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「I barely caught the bus.」バスには？",
+    "correct": "ぎりぎり {乗|の}れた",
+    "wrong": [
+      "{余裕|よゆう}で {乗|の}れた",
+      "{惜|お}しくも {乗|の}り{遅|おく}れた",
+      "{乗|の}るのを やめた"
+    ],
+    "explanation": "barely は 「かろうじて」。もう {少|すこ}しで {乗|の}り{遅|おく}れる ところだったけれど、{間|ま}に {合|あ}ったんだね。",
+    "warn": "出典：和英辞典 JMdict 1365870・1003660・1215260（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3923",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「I looked everywhere.」どんな ふうに {探|さが}した？",
+    "correct": "あちこち {残|のこ}らず",
+    "wrong": [
+      "{少|すこ}しずつ {毎日|まいにち}",
+      "{誰|だれ}にも {言|い}わず",
+      "{机|つくえ}の {下|した}だけ"
+    ],
+    "explanation": "{調|しら}べられる {所|ところ}を {全部|ぜんぶ} {見|み}たと {言|い}って いるんだ。{探|さが}し{物|もの}は {見|み}つかったかな。",
+    "warn": "出典：和英辞典 JMdict 1311880（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3924",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「She shared generously.」どんな ふうに {分|わ}けて くれた？",
+    "correct": "{気前|きまえ}よく",
+    "wrong": [
+      "こっそり",
+      "{出|だ}し{惜|お}しみして",
+      "しぶしぶ {少|すこ}しだけ"
+    ],
+    "explanation": "generously は 「{気前|きまえ}よく」。おやつを {分|わ}けるなら、{惜|お}しまずに たっぷり くれる {様子|ようす}だよ。",
+    "warn": "出典：和英辞典 JMdict 2836111・1503020（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3925",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「We both spoke simultaneously.」{二人|ふたり}は どう {話|はな}した？",
+    "correct": "{同時|どうじ}に",
+    "wrong": [
+      "{交互|こうご}に",
+      "{少|すこ}し ずれて",
+      "{時間|じかん}を {空|あ}けて"
+    ],
+    "explanation": "simultaneously は 「{同時|どうじ}に」。{二人|ふたり}の {声|こえ}が ぴったり {重|かさ}なったんだね。",
+    "warn": "出典：和英辞典 JMdict 1452510・1162930（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  }
+]

@@ -119,7 +119,8 @@ describe('クラウドとの通信', () => {
     await expect(cloudRead(code)).rejects.toBeInstanceOf(CloudError)
   })
 
-  it('暗号文が512KiBを超えると送信しない', async () => {
+  it('圧縮を使えず暗号文が512KiBを超えると送信しない', async () => {
+    vi.stubGlobal('CompressionStream', undefined)
     const fetch = vi.fn()
     vi.stubGlobal('fetch', fetch)
     const large = { ...save, profile: { ...save.profile, name: 'あ'.repeat(180_000) } }
@@ -159,7 +160,7 @@ describe('クラウドとの通信', () => {
   })
 })
 
-// 送信側は従来のまま。将来の圧縮済みバックアップを端末内だけで用意する。
+// 送信側と独立して圧縮済みバックアップを端末内だけで用意する。
 async function compressedBackup(data: Uint8Array<ArrayBuffer>, truncate = false) {
   const gzip = new Blob([data]).stream().pipeThrough(new CompressionStream('gzip'))
   const compressed = await new Response(gzip).arrayBuffer()

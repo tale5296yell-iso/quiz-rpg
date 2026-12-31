@@ -1,4 +1,5 @@
 import { CloudError, cloudRead, normalizeCode } from '../../db/cloudApi.ts'
+import { canCompressCloud } from '../../db/cloudCompression.ts'
 import { CloudPayloadError } from '../../db/cloudPayload.ts'
 import { parseImportText } from '../../db/exportImport.ts'
 import type { GameContext } from '../../game/context.ts'
@@ -37,8 +38,8 @@ export async function previewRestore(
     if (!result.ok) return { kind: 'error', reason: result.reason === 'newer' ? 'newer' : 'broken' }
     return {
       kind: 'preview',
-      // 読み取り先行版では、圧縮された記録を更新するための連携を作らない。
-      ...(compressed ? { localOnly: true as const } : { code, revision }),
+      // 圧縮送信に対応しない端末は、復元後に自動保存を始めない。
+      ...(compressed && !canCompressCloud() ? { localOnly: true as const } : { code, revision }),
       level: highestCompanionLevel(result.save, ctx.balance) ?? 1,
       outcome: { ok: true, save: result.save, runDropped: result.repairs.includes('runDropped') },
     }

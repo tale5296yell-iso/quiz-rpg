@@ -3,6 +3,7 @@ import { readyState } from '../../../tests/fixtures/appState.ts'
 import { fixtureContext } from '../../../tests/fixtures/content.ts'
 import { enter, veteran } from '../../../tests/fixtures/play.ts'
 import { CloudError } from '../../db/cloudApi.ts'
+import * as compression from '../../db/cloudCompression.ts'
 import { CloudPayloadError } from '../../db/cloudPayload.ts'
 import { exportSave } from '../../db/exportImport.ts'
 import { appReducer } from '../state/appReducer.ts'
@@ -37,13 +38,22 @@ describe('クラウドからの復元', () => {
   })
 
   it('圧縮版は端末だけの復元を提示し、コードと版を引き継がない', async () => {
+    const unavailable = vi.spyOn(compression, 'canCompressCloud').mockReturnValue(false)
     const result = await previewRestore(code, ctx, async () => ({ ...reply, compressed: true }))
+    unavailable.mockRestore()
     expect(result).toEqual({
       kind: 'preview',
       localOnly: true,
       level: expect.any(Number),
       outcome: { ok: true, save, runDropped: false },
     })
+  })
+
+  it('圧縮・展開両対応の端末では復元時に連携を引き継ぐ', async () => {
+    const supported = vi.spyOn(compression, 'canCompressCloud').mockReturnValue(true)
+    const result = await previewRestore(code, ctx, async () => ({ ...reply, compressed: true }))
+    supported.mockRestore()
+    expect(result).toMatchObject({ kind: 'preview', revision: 7, code })
   })
 
   it('破損や新しい版の記録は候補にしない', async () => {

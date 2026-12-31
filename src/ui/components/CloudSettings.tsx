@@ -118,11 +118,12 @@ export function CloudSettings({
         <>
           {view.showStatus && (
             <p role="status" className="ruby-lines text-center font-bold">
-              {text(C[status])}
+              {text(status === 'oversize' && view.canRetry ? C.paused : C[status])}
             </p>
           )}
           {!saving && <p className="notice-kid ruby-lines">{text(C.local)}</p>}
           {status === 'conflict' && <p className="ruby-lines">{text(C.compare)}</p>}
+          {view.showCompatibility && <p className="ruby-lines text-sm">{text(C.compatibility)}</p>}
           {view.canRetry && (
             <CmdButton wide onClick={guard(() => void run(() => retryCloud(save)))}>
               {text(C.retry)}

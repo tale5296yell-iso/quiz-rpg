@@ -1,4 +1,5 @@
-import { expect, it } from 'vitest'
+import { expect, it, vi } from 'vitest'
+import * as compression from '../../db/cloudCompression.ts'
 import { cloudSettingsView } from './cloudSettings.ts'
 
 it('初回保存は連携がなく端末保存ができるときだけ', () => {
@@ -44,4 +45,17 @@ it('連携情報を更新できないときはコードの確認だけにする'
     canDelete: false,
     showCode: true,
   })
+})
+
+it('容量超過後の再送は連携済みで、圧縮送信にも端末保存にも対応するときだけ', () => {
+  const support = vi.spyOn(compression, 'canCompressCloud').mockReturnValue(true)
+  try {
+    expect(cloudSettingsView('oversize', true, true).canRetry).toBe(true)
+    expect(cloudSettingsView('oversize', false, true).canRetry).toBe(false)
+    expect(cloudSettingsView('oversize', true, false).canRetry).toBe(false)
+    support.mockReturnValue(false)
+    expect(cloudSettingsView('oversize', true, true).canRetry).toBe(false)
+  } finally {
+    support.mockRestore()
+  }
 })

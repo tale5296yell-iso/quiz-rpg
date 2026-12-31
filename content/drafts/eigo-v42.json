@@ -1,0 +1,352 @@
+[
+  {
+    "draftId": "draft-eigo-4201",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "{暑|あつ}い {日|ひ}に ice cream を {食|た}べよう。どれかな？",
+    "correct": "アイスクリーム",
+    "wrong": [
+      "クリームパン",
+      "ホットケーキ",
+      "シュークリーム"
+    ],
+    "explanation": "ice は 「{氷|こおり}」。ice cream は {冷|つめ}たい おやつの アイスクリームだよ。",
+    "warn": "出典：和英辞典 JMdict 1013980（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4202",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "{体育館|たいいくかん}で badminton を しよう。どの スポーツ？",
+    "correct": "バドミントン",
+    "wrong": [
+      "バスケットボール",
+      "ハンドボール",
+      "バレーボール"
+    ],
+    "explanation": "バドミントンは ラケットで シャトルを {打|う}ち{合|あ}うよ。{英語|えいご}でも badminton だね。",
+    "warn": "出典：和英辞典 JMdict 1099390（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4203",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "スマホで app を {開|ひら}こう。{何|なに}を {開|ひら}く？",
+    "correct": "アプリ",
+    "wrong": [
+      "アルバムの {写真|しゃしん}",
+      "スマホの カバー",
+      "メールの {本文|ほんぶん}"
+    ],
+    "explanation": "app は application を {短|みじか}くした {言葉|ことば}で、アプリの ことだよ。",
+    "warn": "出典：和英辞典 JMdict 1018190（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4204",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "プールで {服|ふく}を locker に {入|い}れたよ。どこかな？",
+    "correct": "ロッカー",
+    "wrong": [
+      "バスケット",
+      "リュックサック",
+      "ビニール{袋|ぶくろ}"
+    ],
+    "explanation": "locker は {荷物|にもつ}を しまう ロッカーだよ。{鍵|かぎ}を {掛|か}けられる ものも あるね。",
+    "warn": "出典：和英辞典 JMdict 1147560（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4205",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "「I'm the team captain.」サッカーチームでの {役目|やくめ}は？",
+    "correct": "キャプテン",
+    "wrong": [
+      "ゴールキーパー",
+      "コーチ",
+      "マネージャー"
+    ],
+    "explanation": "captain は チームを まとめる {主将|しゅしょう}の ことだよ。",
+    "warn": "出典：和英辞典 JMdict 1041850（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4206",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "{寝|ね}る {前|まえ}に alarm clock を セットしたよ。どれ？",
+    "correct": "{目覚|めざ}まし{時計|どけい}",
+    "wrong": [
+      "{砂時計|すなどけい}",
+      "ストップウォッチ",
+      "{日|ひ}めくりカレンダー"
+    ],
+    "explanation": "alarm は {音|おと}などの {合図|あいず}。{決|き}めた {時刻|じこく}に {起|お}こして くれる {時計|とけい}が alarm clock だよ。",
+    "warn": "出典：和英辞典 JMdict 1604940（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4207",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "{川辺|かわべ}で firefly を {見|み}つけたよ。どの {虫|むし}？",
+    "correct": "ホタル",
+    "wrong": [
+      "トンボ",
+      "バッタ",
+      "カブトムシ"
+    ],
+    "explanation": "fire は 「{火|ひ}」。firefly は {暗|くら}い {所|ところ}で ぴかっと {光|ひか}る ホタルだよ。",
+    "warn": "出典：和英辞典 JMdict 1252000（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4208",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "{夜空|よぞら}を {見|み}て 「A shooting star!」。{何|なに}が {見|み}えた？",
+    "correct": "{流|なが}れ{星|ぼし}",
+    "wrong": [
+      "{満月|まんげつ}",
+      "{天|あま}の{川|がわ}",
+      "{北極星|ほっきょくせい}"
+    ],
+    "explanation": "すっと {光|ひか}って {消|き}える {流|なが}れ{星|ぼし}を shooting star と {呼|よ}ぶよ。",
+    "warn": "出典：和英辞典 JMdict 1552200（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4209",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "「I want to be a painter.」この {子|こ}の {夢|ゆめ}は？",
+    "correct": "{画家|がか}",
+    "wrong": [
+      "{歌手|かしゅ}",
+      "{俳優|はいゆう}",
+      "{写真家|しゃしんか}"
+    ],
+    "explanation": "paint は 「{絵|え}の{具|ぐ}で {描|か}く」。painter は {絵|え}を {描|か}く {人|ひと}だよ。",
+    "warn": "出典：和英辞典 JMdict 1197120（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4210",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "{森|もり}の お{話|はなし}で a little fairy が {登場|とうじょう}。{小|ちい}さな {何|なに}？",
+    "correct": "{妖精|ようせい}",
+    "wrong": [
+      "{王子|おうじ}",
+      "{魔法使|まほうつか}い",
+      "{竜|りゅう}"
+    ],
+    "explanation": "fairy は {物語|ものがたり}に {出|で}て くる {妖精|ようせい}の ことだよ。",
+    "warn": "出典：和英辞典 JMdict 1545330（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4211",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "「We saw a volcano.」{旅先|たびさき}で {見|み}たのは？",
+    "correct": "{火山|かざん}",
+    "wrong": [
+      "{灯台|とうだい}",
+      "{滝|たき}",
+      "{湖|みずうみ}"
+    ],
+    "explanation": "volcano は {火山|かざん}の こと。{噴火|ふんか}して いない ときも volcano と {呼|よ}ぶよ。",
+    "warn": "出典：和英辞典 JMdict 1193910（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4212",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "スープに 「Add some seaweed.」。{何|なに}を {加|くわ}える？",
+    "correct": "{海藻|かいそう}",
+    "wrong": [
+      "{貝|かい}",
+      "{魚|さかな}の {切|き}り{身|み}",
+      "エビ"
+    ],
+    "explanation": "sea は 「{海|うみ}」。seaweed は ワカメや コンブなどの {海藻|かいそう}の ことだよ。",
+    "warn": "出典：和英辞典 JMdict 1201590（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4213",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "「Mia is my granddaughter.」{話|はな}して いる {人|ひと}に とって ミアは？",
+    "correct": "{孫|まご}",
+    "wrong": [
+      "{妹|いもうと}",
+      "おば",
+      "めい"
+    ],
+    "explanation": "daughter は 「{娘|むすめ}」。granddaughter は {自分|じぶん}の {子供|こども}の {娘|むすめ}、つまり {女|おんな}の {子|こ}の {孫|まご}だよ。",
+    "warn": "出典：和英辞典 JMdict 1406260（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4214",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "「Please tidy up your desk.」{机|つくえ}を どう して ほしいの？",
+    "correct": "{片付|かたづ}ける",
+    "wrong": [
+      "{運|はこ}ぶ",
+      "{組|く}み{立|た}てる",
+      "{修理|しゅうり}する"
+    ],
+    "explanation": "tidy up は 「{片付|かたづ}ける」。{机|つくえ}の {上|うえ}に {出|だ}した ものを {整理|せいり}して ほしいんだね。",
+    "warn": "出典：和英辞典 JMdict 1511790（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4215",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "「Find Japan on the globe.」{何|なに}を {使|つか}って {日本|にほん}を {探|さが}す？",
+    "correct": "{地球儀|ちきゅうぎ}",
+    "wrong": [
+      "{時刻表|じこくひょう}",
+      "{星座早見盤|せいざはやみばん}",
+      "{国旗|こっき}の {一覧表|いちらんひょう}"
+    ],
+    "explanation": "globe には 「{地球|ちきゅう}」や、{地球|ちきゅう}の {形|かたち}を まねた 「{地球儀|ちきゅうぎ}」と いう {意味|いみ}が あるよ。",
+    "warn": "出典：和英辞典 JMdict 1421000（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4216",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "{本|ほん}の {紹介|しょうかい}に 「Meet the author!」。{誰|だれ}に {会|あ}える？",
+    "correct": "{本|ほん}を {書|か}いた {人|ひと}",
+    "wrong": [
+      "{本|ほん}を {売|う}る {人|ひと}",
+      "{本|ほん}を {印刷|いんさつ}した {人|ひと}",
+      "{本|ほん}を {買|か}った {人|ひと}"
+    ],
+    "explanation": "author は {文章|ぶんしょう}を {書|か}いた {人|ひと}の こと。{本|ほん}では 「{著者|ちょしゃ}」だよ。",
+    "warn": "出典：和英辞典 JMdict 1297510（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4217",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "「Check the timetable.」{駅|えき}で {確|たし}かめるのは？",
+    "correct": "{時刻表|じこくひょう}",
+    "wrong": [
+      "{運賃表|うんちんひょう}",
+      "{路線図|ろせんず}",
+      "{座席表|ざせきひょう}"
+    ],
+    "explanation": "timetable は {時間|じかん}の {予定|よてい}を まとめた {表|ひょう}。{駅|えき}では {列車|れっしゃ}の {時刻表|じこくひょう}だね。",
+    "warn": "出典：和英辞典 JMdict 1316230（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4218",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "「This bird can mimic my voice.」この {鳥|とり}に できるのは？",
+    "correct": "{私|わたし}の {声|こえ}を まねる",
+    "wrong": [
+      "{私|わたし}の {声|こえ}を {聞|き}き{分|わ}ける",
+      "{私|わたし}の {声|こえ}に {返事|へんじ}する",
+      "{私|わたし}の {声|こえ}で {目|め}を {覚|さ}ます"
+    ],
+    "explanation": "mimic は 「まねを する」。その {人|ひと}に {似|に}た {声|こえ}を {出|だ}せるんだ。",
+    "warn": "出典：和英辞典 JMdict 1363760（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4219",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "「Bring a thermometer.」{持|も}って いくのは？",
+    "correct": "{温度計|おんどけい}",
+    "wrong": [
+      "{方位磁針|ほういじしん}",
+      "{望遠鏡|ぼうえんきょう}",
+      "{巻|ま}き{尺|じゃく}"
+    ],
+    "explanation": "thermometer は {温度|おんど}を {測|はか}る {道具|どうぐ}だよ。{体温計|たいおんけい}にも {使|つか}う {言葉|ことば}なんだ。",
+    "warn": "出典：和英辞典 JMdict 1183520（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4220",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "「The coach scolded me.」コーチは {私|わたし}に {何|なに}を した？",
+    "correct": "{叱|しか}った",
+    "wrong": [
+      "{褒|ほ}めた",
+      "{誘|さそ}った",
+      "{励|はげ}ました"
+    ],
+    "explanation": "scold は 「{叱|しか}る」。scolded は {過去|かこ}の ことを {言|い}う {形|かたち}だよ。",
+    "warn": "出典：和英辞典 JMdict 1319580（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4221",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "「A sandstorm is coming.」{何|なに}が {来|く}ると {言|い}って いる？",
+    "correct": "{砂嵐|すなあらし}",
+    "wrong": [
+      "{吹雪|ふぶき}",
+      "{熱波|ねっぱ}",
+      "{洪水|こうずい}"
+    ],
+    "explanation": "sand は 「{砂|すな}」、storm は 「{嵐|あらし}」。{強|つよ}い {風|かぜ}が {砂|すな}を {巻|ま}き{上|あ}げる {砂嵐|すなあらし}だよ。",
+    "warn": "出典：和英辞典 JMdict 1291650（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4222",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「That was reckless!」{友達|ともだち}の {行動|こうどう}を どう {思|おも}った？",
+    "correct": "{無謀|むぼう}だった",
+    "wrong": [
+      "{慎重|しんちょう}だった",
+      "{見事|みごと}だった",
+      "{親切|しんせつ}だった"
+    ],
+    "explanation": "reckless は {危険|きけん}を よく {考|かんが}えずに {行動|こうどう}する {様子|ようす}だよ。",
+    "warn": "出典：和英辞典 JMdict 1530880（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4223",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「There's one exception.」ルールの {説明|せつめい}で、{一|ひと}つ あると {言|い}ったのは？",
+    "correct": "{例外|れいがい}",
+    "wrong": [
+      "{追加|ついか}",
+      "{間違|まちが}い",
+      "{変更|へんこう}"
+    ],
+    "explanation": "exception は {決|き}められた ルールなどが {当|あ}てはまらない {特別|とくべつ}な {場合|ばあい}だよ。",
+    "warn": "出典：和英辞典 JMdict 1556410（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4224",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「I'm a descendant of that poet.」{詩人|しじん}と どんな {関係|かんけい}？",
+    "correct": "{子孫|しそん}",
+    "wrong": [
+      "{弟子|でし}",
+      "{同僚|どうりょう}",
+      "{恩師|おんし}"
+    ],
+    "explanation": "descendant は {子供|こども}や {孫|まご}など、ある {人|ひと}から {続|つづ}く {後|あと}の {世代|せだい}の {人|ひと}だよ。",
+    "warn": "出典：和英辞典 JMdict 1307990（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4225",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「I found a contradiction.」{二|ふた}つの {説明|せつめい}に {何|なに}を {見|み}つけた？",
+    "correct": "{矛盾|むじゅん}",
+    "wrong": [
+      "{共通点|きょうつうてん}",
+      "{工夫|くふう}",
+      "{証拠|しょうこ}"
+    ],
+    "explanation": "contradiction は {矛盾|むじゅん}の こと。{一方|いっぽう}が {正|ただ}しければ もう {一方|いっぽう}は {成|な}り{立|た}たないんだ。",
+    "warn": "出典：和英辞典 JMdict 1531090（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  }
+]

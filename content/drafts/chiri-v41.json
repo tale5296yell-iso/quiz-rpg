@@ -1,0 +1,352 @@
+[
+  {
+    "draftId": "draft-chiri-4101",
+    "genre": "chiri",
+    "stars": 1,
+    "text": "{町|まち}の {時計台|とけいだい}の {針|はり}を {見|み}ると {何|なに}が {分|わ}かる？",
+    "correct": "{何時|なんじ}{何分|なんぷん}か",
+    "wrong": [
+      "{町|まち}の {広|ひろ}さ",
+      "{気温|きおん}が {何度|なんど}か",
+      "{風|かぜ}の {向|む}き"
+    ],
+    "explanation": "{短|みじか}い {針|はり}が {何時|なんじ}か、{長|なが}い {針|はり}が {何分|なんぷん}かを {教|おし}えて くれるよ。{待|ま}ち{合|あ}わせの {目印|めじるし}にも なるね。",
+    "warn": "出典：和英辞典 JMdict 1316170「時計台」・1316140「時計」・1316220「時刻」・1418770「短針」・1623180「長針」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-chiri-4102",
+    "genre": "chiri",
+    "stars": 1,
+    "text": "{冬|ふゆ}の {町|まち}の 「{雪捨|ゆきす}て{場|ば}」。{何|なに}が {集|あつ}まる？",
+    "correct": "{道|みち}の {雪|ゆき}",
+    "wrong": [
+      "{公園|こうえん}の {落|お}ち{葉|ば}",
+      "{川|かわ}の {石|いし}",
+      "{浜辺|はまべ}の {砂|すな}"
+    ],
+    "explanation": "{道|みち}に {積|つ}もった {雪|ゆき}を {片付|かたづ}けて、ここに {運|はこ}ぶよ。{町中|まちじゅう}から {集|あつ}めたら、{大|おお}きな {雪|ゆき}の {山|やま}に なるね。",
+    "warn": "出典：和英辞典 JMdict 2848330「雪捨て場」・1842580「雪かき」・1842240「雪山」・1980830「町中」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-chiri-4103",
+    "genre": "chiri",
+    "stars": 1,
+    "text": "{公園|こうえん}の {地図|ちず}に 「{貸|か}しボート」。どこで {乗|の}る？",
+    "correct": "{池|いけ}の {上|うえ}",
+    "wrong": [
+      "{芝生|しばふ}の {上|うえ}",
+      "{砂場|すなば}の {中|なか}",
+      "{林|はやし}の {中|なか}"
+    ],
+    "explanation": "{水|みず}に {浮|う}かべて {乗|の}る {小|ちい}さな {船|ふね}を {借|か}りられるよ。{池|いけ}の {真|ま}ん{中|なか}からは、{公園|こうえん}が どう {見|み}えるかな？",
+    "warn": "出典：和英辞典 JMdict 1411120「貸しボート」・1123440「ボート」・2725080「手漕ぎ」・1400530「漕ぐ」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-chiri-4104",
+    "genre": "chiri",
+    "stars": 1,
+    "text": "{森|もり}の 「{丸太小屋|まるたごや}」。{何|なに}を {組|く}んで {建|た}てる？",
+    "correct": "{太|ふと}い {木|き}",
+    "wrong": [
+      "{大|おお}きな {石|いし}",
+      "{赤|あか}い れんが",
+      "{厚|あつ}い {氷|こおり}"
+    ],
+    "explanation": "{切|き}り{口|くち}が {丸|まる}い ままの {木|き}を {組|く}んで {建|た}てるよ。{角|かど}に {丸|まる}い {切|き}り{口|くち}が {並|なら}んで いる ことも あるんだ。",
+    "warn": "出典：和英辞典 JMdict 1216580「丸太小屋」・1216560「丸太」・2075450「ログハウス」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-chiri-4105",
+    "genre": "chiri",
+    "stars": 2,
+    "text": "サケが {川|かわ}の せきを {越|こ}える ための {通|とお}り{道|みち}は？",
+    "correct": "{魚道|ぎょどう}",
+    "wrong": [
+      "{水車小屋|すいしゃごや}",
+      "{船着|ふなつ}き{場|ば}",
+      "{防波堤|ぼうはてい}"
+    ],
+    "explanation": "せきで {川|かわ}に {段差|だんさ}が できても、{魚|さかな}が {泳|およ}いで {上|のぼ}れるように {作|つく}った {水|みず}の {通|とお}り{道|みち}だよ。",
+    "warn": "出典：和英辞典 JMdict 1810860「魚道」・1955830「堰」・1372290「水路」・1939530「水車小屋」・1657020「船着き場」・1520560「防波堤」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-chiri-4106",
+    "genre": "chiri",
+    "stars": 2,
+    "text": "イギリスの {国旗|こっき}に ある 3{色|しょく}は？",
+    "correct": "{赤|あか}・{白|しろ}・{青|あお}",
+    "wrong": [
+      "{赤|あか}・{白|しろ}・{緑|みどり}",
+      "{黒|くろ}・{黄|き}・{赤|あか}",
+      "{緑|みどり}・{黄|き}・{青|あお}"
+    ],
+    "explanation": "{青|あお}い {旗|はた}に、{白|しろ}で {縁取|ふちど}った {赤|あか}い {十字|じゅうじ}が あるよ。{斜|なな}めにも {赤|あか}と {白|しろ}の {線|せん}が {走|はし}って いるね。",
+    "warn": "出典：国旗図集 Country Flags（イギリスの国旗の地色と縦・横・斜めの線） https://raw.githubusercontent.com/hjnilsson/country-flags/master/svg/gb.svg"
+  },
+  {
+    "draftId": "draft-chiri-4107",
+    "genre": "chiri",
+    "stars": 2,
+    "text": "ウシや ブタなどを {育|そだ}てる {仕事|しごと}を {何|なん}と {言|い}う？",
+    "correct": "{畜産|ちくさん}",
+    "wrong": [
+      "{稲作|いなさく}",
+      "{林業|りんぎょう}",
+      "{漁業|ぎょぎょう}"
+    ],
+    "explanation": "{肉|にく}や {乳|ちち}などを {取|と}る ために {飼|か}う {動物|どうぶつ}を 「{家畜|かちく}」と {言|い}うよ。ニワトリを {育|そだ}てて {卵|たまご}を {取|と}るのも {畜産|ちくさん}だよ。",
+    "warn": "出典：和英辞典 JMdict 1422180「畜産」・1192240「家畜」・1547120「養鶏」・1253040「鶏卵」・1167870「稲作」・1555470「林業」・1232990「漁業」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-chiri-4108",
+    "genre": "chiri",
+    "stars": 2,
+    "text": "{海|うみ}で {地引|じび}き{網|あみ}の {漁|りょう}。{網|あみ}を どこへ {引|ひ}き{寄|よ}せる？",
+    "correct": "{浜辺|はまべ}へ",
+    "wrong": [
+      "{遠|とお}い {沖|おき}へ",
+      "{海|うみ}の {底|そこ}へ",
+      "{船|ふね}の {上|うえ}へ"
+    ],
+    "explanation": "{海|うみ}に {広|ひろ}げた {網|あみ}を {陸|りく}から {引|ひ}くよ。{網|あみ}と {一緒|いっしょ}に どんな {魚|さかな}が {上|あ}がって くるかな？",
+    "warn": "出典：和英辞典 JMdict 1763250「地引き網」・2574610「地引網漁」・1201750「海辺」・1182500「沖」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-chiri-4109",
+    "genre": "chiri",
+    "stars": 2,
+    "text": "{県|けん}の {形|かたち}だけを {描|か}いて、{名前|なまえ}を {入|い}れずに {作|つく}った {地図|ちず}は？",
+    "correct": "{白地図|はくちず}",
+    "wrong": [
+      "{道路地図|どうろちず}",
+      "{路線図|ろせんず}",
+      "{歴史地図|れきしちず}"
+    ],
+    "explanation": "{地名|ちめい}などを {入|い}れずに、{輪郭|りんかく}を {残|のこ}した {地図|ちず}だよ。{行|い}った ことが ある {県|けん}を {塗|ぬ}って みるのも {楽|たの}しいね。",
+    "warn": "出典：和英辞典 JMdict 1841250「白地図」・1873900「県境」・1944230「道路地図」・2178430「路線図」・1558140「歴史地図」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-chiri-4110",
+    "genre": "chiri",
+    "stars": 2,
+    "text": "{兵庫県|ひょうごけん}の {県庁|けんちょう}が あるのは どの {市|し}？",
+    "correct": "{神戸市|こうべし}",
+    "wrong": [
+      "{高松市|たかまつし}",
+      "{長崎市|ながさきし}",
+      "{仙台市|せんだいし}"
+    ],
+    "explanation": "{地図|ちず}で {大阪市|おおさかし}の {中心|ちゅうしん}から {西|にし}へ {目|め}を {移|うつ}して みよう。すぐ {近|ちか}くに {神戸市|こうべし}が {見|み}つかるよ。",
+    "warn": "出典：地図資料 Natural Earth（神戸市・高松市・長崎市・仙台市の所属・州県都の区分・位置、ADM1NAME・FEATURECLA・LATITUDE・LONGITUDE） https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places.geojson ／ 地図資料 Natural Earth（大阪市の所属・緯度・経度） https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places.geojson ／ 和英辞典 JMdict 2164600「神戸」・2845011「兵庫」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-chiri-4111",
+    "genre": "chiri",
+    "stars": 3,
+    "text": "{二|ふた}つの {町|まち}が {交流|こうりゅう}を {続|つづ}ける {約束|やくそく}を したよ。この {関係|かんけい}を {何|なん}と {呼|よ}ぶ？",
+    "correct": "{姉妹都市|しまいとし}",
+    "wrong": [
+      "{学園都市|がくえんとし}",
+      "{工業都市|こうぎょうとし}",
+      "{衛星都市|えいせいとし}"
+    ],
+    "explanation": "{町|まち}と {町|まち}を {家族|かぞく}に {例|たと}えて いるよ。お{互|たが}いの {町|まち}の {子供|こども}が {手紙|てがみ}で お{祭|まつ}りを {紹介|しょうかい}し{合|あ}うのも {楽|たの}しそうだね。",
+    "warn": "出典：和英辞典 JMdict 1307700「姉妹都市」・1622150「文化交流」・1947900「友好関係」・1931930「学園都市」・1935010「工業都市」・1666900「衛星都市」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-chiri-4112",
+    "genre": "chiri",
+    "stars": 3,
+    "text": "{茨城県|いばらきけん}の {県庁所在地|けんちょうしょざいち}は どこ？",
+    "correct": "{水戸市|みとし}",
+    "wrong": [
+      "{前橋市|まえばしし}",
+      "{甲府市|こうふし}",
+      "{盛岡市|もりおかし}"
+    ],
+    "explanation": "{北|きた}を {上|うえ}に した {地図|ちず}で、{群馬県|ぐんまけん}の {前橋市|まえばしし}から まっすぐ {右|みぎ}へ。ほぼ {同|おな}じ {緯度|いど}に {水戸市|みとし}が あるよ。",
+    "warn": "出典：地図資料 Natural Earth（水戸市・前橋市・甲府市・盛岡市の所属・州県都の区分・位置、ADM1NAME・FEATURECLA・LATITUDE・LONGITUDE） https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places.geojson ／ 和英辞典 JMdict 2845114「水戸」・2845113「茨城」・2150680「関東地方」・1258890「県庁所在地」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-chiri-4113",
+    "genre": "chiri",
+    "stars": 3,
+    "text": "{作物|さくもつ}を {植|う}えるのを {一時的|いちじてき}に やめて いる {農地|のうち}の {呼|よ}び{名|な}は？",
+    "correct": "{休耕地|きゅうこうち}",
+    "wrong": [
+      "{牧草地|ぼくそうち}",
+      "{干拓地|かんたくち}",
+      "{住宅地|じゅうたくち}"
+    ],
+    "explanation": "{田|た}んぼでも {畑|はたけ}でも、{作物|さくもつ}を {育|そだ}てるのを ひとまず {休|やす}んで いるんだ。「{耕|こう}」は {土|つち}を {耕|たがや}すと いう {意味|いみ}だよ。",
+    "warn": "出典：和英辞典 JMdict 2842359「休耕地」・1836020「休耕」・1470740「農地」・1593700「作付け」・1521810「牧草地」・1757430「干拓地」・1334170「住宅地」・1280950「耕す」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-chiri-4114",
+    "genre": "chiri",
+    "stars": 3,
+    "text": "モスクワで {買|か}い{物|もの}を するよ。ロシアの お{金|かね}の {単位|たんい}は？",
+    "correct": "ルーブル",
+    "wrong": [
+      "ポンド",
+      "ルピー",
+      "ズウォティ"
+    ],
+    "explanation": "ロシアの お{金|かね}を アルファベットの 3{文字|もじ}で {表|あらわ}すと 「RUB」だよ。インドの ルピーは 「INR」なんだ。",
+    "warn": "出典：各国の地理データ Countries（ロシア・イギリス・インド・ポーランドの通貨と首都） https://raw.githubusercontent.com/mledoze/countries/master/countries.json ／ 和英辞典 JMdict 2844189「ルーブル」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-chiri-4115",
+    "genre": "chiri",
+    "stars": 3,
+    "text": "{二|ふた}つの {川|かわ}を {下流|かりゅう}へ たどると、{途中|とちゅう}で {一|ひと}つに なったよ。これを {何|なん}と {言|い}う？",
+    "correct": "{合流|ごうりゅう}",
+    "wrong": [
+      "{分流|ぶんりゅう}",
+      "{逆流|ぎゃくりゅう}",
+      "{伏流|ふくりゅう}"
+    ],
+    "explanation": "{小|ちい}さな {川|かわ}が {大|おお}きな {川|かわ}に {流|なが}れ{込|こ}む {所|ところ}を {探|さが}して みよう。アルファベットの Ｙのように {見|み}える ことが あるよ。",
+    "warn": "出典：和英辞典 JMdict 1285390「合流」・1504410「分流」・1227270「逆流」・1772310「伏流」・1310330「支流」・1523280「本流」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-chiri-4116",
+    "genre": "chiri",
+    "stars": 3,
+    "text": "{東北地方|とうほくちほう}の {三|みっ}つの {市|し}を、{北|きた}から {順|じゅん}に {並|なら}べると？",
+    "correct": "{青森|あおもり}・{秋田|あきた}・{仙台|せんだい}",
+    "wrong": [
+      "{秋田|あきた}・{青森|あおもり}・{仙台|せんだい}",
+      "{仙台|せんだい}・{青森|あおもり}・{秋田|あきた}",
+      "{青森|あおもり}・{仙台|せんだい}・{秋田|あきた}"
+    ],
+    "explanation": "{秋田市|あきたし}は {青森市|あおもりし}より {南|みなみ}、{仙台市|せんだいし}より {北|きた}だよ。{東西|とうざい}の {位置|いち}を {比|くら}べると、ほかの {二|ふた}つの {市|し}より {西|にし}に あるんだ。",
+    "warn": "出典：地図資料 Natural Earth（青森市・秋田市・仙台市の所属・緯度・経度） https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places.geojson ／ 和英辞典 JMdict 2557980「東北地方」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-chiri-4117",
+    "genre": "chiri",
+    "stars": 4,
+    "text": "ヨーロッパの {国|くに}、セルビアの {首都|しゅと}は？",
+    "correct": "ベオグラード",
+    "wrong": [
+      "ザグレブ",
+      "ブカレスト",
+      "ソフィア"
+    ],
+    "explanation": "ほかの {三|みっ}つも、セルビアと {国境|こっきょう}を {接|せっ}する {国|くに}の {首都|しゅと}だよ。{例|たと}えば ザグレブは クロアチアに あるんだ。",
+    "warn": "出典：各国の地理データ Countries（セルビア・クロアチア・ルーマニア・ブルガリアの首都と国境） https://raw.githubusercontent.com/mledoze/countries/master/countries.json"
+  },
+  {
+    "draftId": "draft-chiri-4118",
+    "genre": "chiri",
+    "stars": 4,
+    "text": "カルデラの {縁|ふち}に {連|つら}なる {山並|やまな}みの {呼|よ}び{名|な}は？",
+    "correct": "{外輪山|がいりんざん}",
+    "wrong": [
+      "{火口原|かこうげん}",
+      "{火口湖|かこうこ}",
+      "{溶岩台地|ようがんだいち}"
+    ],
+    "explanation": "{大|おお}きな くぼみの {周|まわ}りに {高|たか}い {所|ところ}が {続|つづ}くよ。{真上|まうえ}から {見|み}ると、{輪|わ}を {描|えが}くように {山|やま}が {連|つら}なって いるんだ。",
+    "warn": "出典：和英辞典 JMdict 1628380「外輪山」・1039040「カルデラ」・1193860「火口」・1636200「火口原」・1193870「火口湖」・2217700「溶岩台地」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-chiri-4119",
+    "genre": "chiri",
+    "stars": 4,
+    "text": "インドの {国旗|こっき}で、{白|しろ}い {帯|おび}の {中央|ちゅうおう}に {描|えが}かれた {青|あお}い {模様|もよう}は？",
+    "correct": "{車輪|しゃりん}",
+    "wrong": [
+      "{三日月|みかづき}",
+      "{星形|ほしがた}",
+      "{木|き}の {葉|は}"
+    ],
+    "explanation": "{中心|ちゅうしん}から {輪|わ}の {縁|ふち}に {向|む}かって、{細|ほそ}い {線|せん}が {何本|なんぼん}も {伸|の}びて いるよ。{下|した}の {帯|おび}は {緑色|みどりいろ}だね。",
+    "warn": "出典：国旗図集 Country Flags（インドの国旗の中央部、円と放射状の線・上下の帯） https://raw.githubusercontent.com/hjnilsson/country-flags/master/svg/in.svg ／ 和英辞典 JMdict 1323280「車輪」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-chiri-4120",
+    "genre": "chiri",
+    "stars": 4,
+    "text": "{次|つぎ}の うち、ポルトガル{語|ご}を {公用語|こうようご}に して いる アフリカの {国|くに}は？",
+    "correct": "モザンビーク",
+    "wrong": [
+      "ケニア",
+      "ガーナ",
+      "マダガスカル"
+    ],
+    "explanation": "{首都|しゅと}は マプトだよ。{同|おな}じく ポルトガル{語|ご}を {公用語|こうようご}に して いる アフリカの {国|くに}には、アンゴラも あるんだ。",
+    "warn": "出典：各国の地理データ Countries（モザンビーク・ケニア・ガーナ・アンゴラ・マダガスカルの言語と首都） https://raw.githubusercontent.com/mledoze/countries/master/countries.json"
+  },
+  {
+    "draftId": "draft-chiri-4121",
+    "genre": "chiri",
+    "stars": 4,
+    "text": "{地球儀|ちきゅうぎ}で {東京|とうきょう}の 「{対蹠地|たいせきち}」を {探|さが}すよ。どこに ある？",
+    "correct": "{地球|ちきゅう}の {真裏|まうら}",
+    "wrong": [
+      "{真北|まきた}の {北極|ほっきょく}",
+      "{真南|まみなみ}の {南極|なんきょく}",
+      "{真南|まみなみ}の {赤道|せきどう}"
+    ],
+    "explanation": "{東京|とうきょう}から {地球|ちきゅう}の {中心|ちゅうしん}を {通|とお}る {直線|ちょくせん}を {引|ひ}いて みよう。{反対側|はんたいがわ}で {地球|ちきゅう}の {表面|ひょうめん}と {交|まじ}わる {所|ところ}だよ。",
+    "warn": "出典：和英辞典 JMdict 1663160「対蹠地」・1421000「地球儀」・1480720「反対側」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／ 地図資料 Natural Earth（東京都の所属・緯度・経度） https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places.geojson"
+  },
+  {
+    "draftId": "draft-chiri-4122",
+    "genre": "chiri",
+    "stars": 5,
+    "text": "{田畑|たはた}の {中|なか}に {家|いえ}が {一軒|いっけん}ずつ {離|はな}れて {建|た}つ {集落|しゅうらく}は？",
+    "correct": "{散村|さんそん}",
+    "wrong": [
+      "{集村|しゅうそん}",
+      "{塊村|かいそん}",
+      "{宿場町|しゅくばまち}"
+    ],
+    "explanation": "{家|いえ}が あちこちに {散|ち}らばって いるよ。{地図|ちず}で {家|いえ}を {点|てん}に すると、{点|てん}と {点|てん}の {間|あいだ}に {広|ひろ}い {隙間|すきま}が できるね。",
+    "warn": "出典：和英辞典 JMdict 2632270「散村」・2632260「集村」・1976440「塊村」・2794890「宿場町」・1333800「集落」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-chiri-4123",
+    "genre": "chiri",
+    "stars": 5,
+    "text": "{中央|ちゅうおう}アジアで、ウズベキスタンと ロシアの {両方|りょうほう}に {接|せっ}する {国|くに}は？",
+    "correct": "カザフスタン",
+    "wrong": [
+      "キルギス",
+      "タジキスタン",
+      "トルクメニスタン"
+    ],
+    "explanation": "{首都|しゅと}は アスタナ。ほかの {三|みっ}つの {国|くに}も ウズベキスタンの {隣|となり}だけれど、ロシアとの {国境|こっきょう}は ないよ。",
+    "warn": "出典：各国の地理データ Countries（カザフスタン・キルギス・タジキスタン・トルクメニスタン・ウズベキスタンの国境と首都） https://raw.githubusercontent.com/mledoze/countries/master/countries.json"
+  },
+  {
+    "draftId": "draft-chiri-4124",
+    "genre": "chiri",
+    "stars": 5,
+    "text": "{西|にし}アフリカの ナイジェリア。{首都|しゅと}は どこ？",
+    "correct": "アブジャ",
+    "wrong": [
+      "ラゴス",
+      "アクラ",
+      "ヤウンデ"
+    ],
+    "explanation": "{同|おな}じ {国|くに}の {都市|とし}、ラゴスの {北東|ほくとう}に あるよ。アクラは ガーナ、ヤウンデは カメルーンの {首都|しゅと}なんだ。",
+    "warn": "出典：各国の地理データ Countries（ナイジェリア・ガーナ・カメルーンの首都） https://raw.githubusercontent.com/mledoze/countries/master/countries.json ／ 地図資料 Natural Earth（アブジャ・ラゴス・アクラ・ヤウンデの所属・緯度・経度） https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places.geojson"
+  },
+  {
+    "draftId": "draft-chiri-4125",
+    "genre": "chiri",
+    "stars": 5,
+    "text": "ペルーの リマと {同|おな}じく、{中心部|ちゅうしんぶ}が {南緯|なんい}12{度台|どだい}に ある オーストラリアの {都市|とし}は？",
+    "correct": "ダーウィン",
+    "wrong": [
+      "ブリスベン",
+      "ホバート",
+      "メルボルン"
+    ],
+    "explanation": "リマは {南緯|なんい} {約|やく}12.0{度|ど}、ダーウィンは {約|やく}12.4{度|ど}だよ。{遠|とお}く {離|はな}れた {二|ふた}つの {町|まち}を {緯線|いせん}に {沿|そ}って {探|さが}して みよう。",
+    "warn": "出典：地図資料 Natural Earth（ダーウィン・ブリスベン・ホバート・メルボルン・リマの所属・緯度・経度） https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places.geojson"
+  }
+]

@@ -16,7 +16,7 @@ import { say, type TextEntry } from '../../text/entry.ts'
 import { COMMON, DELETE } from '../../text/screens.ts'
 import { INPUT_GUARD_MS } from '../effects/playback.ts'
 import { useInputGuard } from '../effects/useInputGuard.ts'
-import { cloudSettingsView } from '../view/cloudSettings.ts'
+import { canBackUpToFile, cloudSettingsView } from '../view/cloudSettings.ts'
 import { CmdButton } from './CmdButton.tsx'
 import { Modal } from './Modal.tsx'
 import { Ruby } from './Ruby.tsx'
@@ -118,8 +118,11 @@ export function CloudSettings({
         <>
           {view.showStatus && (
             <p role="status" className="ruby-lines text-center font-bold">
-              {text(status === 'oversize' && view.canRetry ? C.paused : C[status])}
+              {text(status === 'oversize' ? C.paused : C[status])}
             </p>
+          )}
+          {status === 'oversize' && saving && canBackUpToFile(save) && (
+            <p className="ruby-lines">{text(C.fileBackup)}</p>
           )}
           {!saving && <p className="notice-kid ruby-lines">{text(C.local)}</p>}
           {status === 'conflict' && <p className="ruby-lines">{text(C.compare)}</p>}

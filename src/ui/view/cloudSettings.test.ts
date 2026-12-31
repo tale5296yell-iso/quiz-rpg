@@ -1,6 +1,8 @@
 import { expect, it, vi } from 'vitest'
+import { veteran } from '../../../tests/fixtures/play.ts'
 import * as compression from '../../db/cloudCompression.ts'
-import { cloudSettingsView } from './cloudSettings.ts'
+import { MAX_IMPORT_BYTES } from '../../db/exportImport.ts'
+import { canBackUpToFile, cloudSettingsView } from './cloudSettings.ts'
 
 it('初回保存は連携がなく端末保存ができるときだけ', () => {
   expect(cloudSettingsView('off', false, true).canStart).toBe(true)
@@ -58,4 +60,11 @@ it('容量超過後の再送は連携済みで、圧縮送信にも端末保存�
   } finally {
     support.mockRestore()
   }
+})
+
+it('ファイルでの予備保存は日本語も含めた実バイト数が読み込み上限内のときだけ勧める', () => {
+  const save = veteran(10)
+  expect(canBackUpToFile(save)).toBe(true)
+  const name = '海'.repeat(Math.ceil(MAX_IMPORT_BYTES / 3))
+  expect(canBackUpToFile({ ...save, profile: { ...save.profile, name } })).toBe(false)
 })

@@ -224,7 +224,11 @@ export async function deleteCloud(id: string) {
     await cloudDelete(link.code, link.revision)
     if (current(s)) disconnectCloud(id)
   } catch (e) {
-    saveLink(s, { ...link, status: failed(e) })
+    // 削除の通信失敗だけで容量超過の停止を解除すると、再接続時に自動で上書きしてしまう。
+    const status = failed(e)
+    if (s.link === link && !(link.status === 'oversize' && status === 'failed')) {
+      saveLink(s, { ...link, status })
+    }
     throw e
   }
 }

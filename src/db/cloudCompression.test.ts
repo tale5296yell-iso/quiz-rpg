@@ -4,6 +4,7 @@ import { enter, veteran } from '../../tests/fixtures/play.ts'
 import { cloudCreate, cloudRead, cloudWrite, newCloudCode } from './cloudApi.ts'
 import {
   cloudStatus,
+  deleteCloud,
   disconnectCloud,
   enableCloud,
   prepareCloudWrite,
@@ -219,3 +220,30 @@ it('圧縮中に通信期限を過ぎたときは送信せず、以前のバッ�
   await expect(cloudWrite(code, 1, large)).rejects.toMatchObject({ status: 0 })
   expect(fetchMock).not.toHaveBeenCalled()
 })
+
+it.each([
+  [503, 'oversize'],
+  [404, 'missing'],
+  [409, 'conflict'],
+] as const)(
+  '容量超過後の削除が %i で失敗しても再接続だけで書き込まない',
+  async (status, expected) => {
+    await enableCloud(save, code)
+    const original = CompressionStream
+    vi.stubGlobal('CompressionStream', undefined)
+    await retryCloud(large)
+    expect(cloudStatus(save.id)).toBe('oversize')
+    vi.stubGlobal('CompressionStream', original)
+    finish()
+    finish = startCloud([large])
+    await vi.waitFor(() => expect(cloudStatus(save.id)).toBe('oversize'))
+    fetchMock.mockResolvedValueOnce(new Response(null, { status }))
+    await expect(deleteCloud(save.id)).rejects.toThrow()
+    window.dispatchEvent(new Event('online'))
+    expect(cloudStatus(save.id)).toBe(expected)
+    expect(fetchMock.mock.calls.map(([url]) => url)).toEqual([
+      '/api/cloud/create',
+      '/api/cloud/delete',
+    ])
+  },
+)

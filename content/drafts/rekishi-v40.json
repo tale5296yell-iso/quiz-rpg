@@ -56,20 +56,6 @@
     "warn": "出典：和英辞典 JMdict 1542840（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
   },
   {
-    "draftId": "draft-rekishi-4005",
-    "genre": "rekishi",
-    "stars": 2,
-    "text": "{着物|きもの}の 「{振|ふ}り{袖|そで}」で、ひらひらと {長|なが}く {垂|た}れて いるのは？",
-    "correct": "{腕|うで}を {通|とお}す {部分|ぶぶん}",
-    "wrong": [
-      "{首|くび}を {囲|かこ}む {部分|ぶぶん}",
-      "{腰|こし}に {巻|ま}く {部分|ぶぶん}",
-      "{背中|せなか}の {結|むす}び{目|め}"
-    ],
-    "explanation": "{腕|うで}を {上|あ}げると、{長|なが}い {袖|そで}が {下|した}に {垂|た}れるよ。",
-    "warn": "出典：和英辞典 JMdict 1602980（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
-  },
-  {
     "draftId": "draft-rekishi-4006",
     "genre": "rekishi",
     "stars": 2,

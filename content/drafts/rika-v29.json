@@ -1,0 +1,352 @@
+[
+  {
+    "draftId": "draft-rika-2901",
+    "genre": "rika",
+    "stars": 1,
+    "text": "{同|おな}じ {買|か}い{物|もの}カートを {押|お}すよ。{動|うご}かしやすいのは？",
+    "correct": "{空|から}の カート",
+    "wrong": [
+      "{米|こめ}を {積|つ}んだ カート",
+      "{本|ほん}を {積|つ}んだ カート",
+      "{缶詰|かんづめ}を {積|つ}んだ カート"
+    ],
+    "explanation": "{重|おも}い {物|もの}を {載|の}せると、{同|おな}じ {力|ちから}で {押|お}しても なかなか {速|はや}く ならないんだ。",
+    "warn": "出典：OpenStax 教科書 Physics（Newton's First Law of Motion: Inertia） https://raw.githubusercontent.com/openstax/osbooks-physics/main/modules/m54138/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-2902",
+    "genre": "rika",
+    "stars": 1,
+    "text": "コップに {注|そそ}ぐと、{白|しろ}くて {底|そこ}が {見|み}えなく なるのは？",
+    "correct": "{牛乳|ぎゅうにゅう}",
+    "wrong": [
+      "{水|みず}",
+      "{塩水|しおみず}",
+      "{砂糖水|さとうみず}"
+    ],
+    "explanation": "{小|ちい}さな {粒|つぶ}が たくさん {浮|う}かんで いて、{光|ひかり}を あちこちに {散|ち}らすから {白|しろ}く {見|み}えるんだ。",
+    "warn": "出典：OpenStax 教科書 Chemistry 2e（Colloids） https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/modules/m68784/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-2903",
+    "genre": "rika",
+    "stars": 1,
+    "text": "プールの {壁|かべ}を {両足|りょうあし}で まっすぐ {押|お}すと、{体|からだ}は？",
+    "correct": "{壁|かべ}から {離|はな}れる",
+    "wrong": [
+      "{壁|かべ}に {近|ちか}づく",
+      "{壁|かべ}に {沿|そ}って {進|すす}む",
+      "その {場|ば}で {回|まわ}る"
+    ],
+    "explanation": "{足|あし}で {壁|かべ}を {押|お}すと、{壁|かべ}も {足|あし}を {反対|はんたい}の {向|む}きに {押|お}し{返|かえ}すんだ。",
+    "warn": "出典：OpenStax 教科書 Physics（Newton's Third Law of Motion） https://raw.githubusercontent.com/openstax/osbooks-physics/main/modules/m54131/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-2904",
+    "genre": "rika",
+    "stars": 1,
+    "text": "スプーンを {傾|かたむ}けると、とろりと ゆっくり {流|なが}れるのは？",
+    "correct": "{蜂蜜|はちみつ}",
+    "wrong": [
+      "{麦茶|むぎちゃ}",
+      "{緑茶|りょくちゃ}",
+      "{水|みず}"
+    ],
+    "explanation": "{水|みず}よりも {粘|ねば}りが {強|つよ}いから、スプーンから すぐには {流|なが}れ{落|お}ちないよ。",
+    "warn": "出典：OpenStax 教科書 Chemistry 2e（Properties of Liquids） https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/modules/m68764/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-2905",
+    "genre": "rika",
+    "stars": 2,
+    "text": "{池|いけ}に {浮|う}かぶ ボートに {一人|ひとり} {乗|の}ると、ボートの {底|そこ}は？",
+    "correct": "{少|すこ}し {沈|しず}む",
+    "wrong": [
+      "{少|すこ}し {浮|う}き{上|あ}がる",
+      "{同|おな}じ {深|ふか}さの まま",
+      "{池|いけ}の {底|そこ}まで {沈|しず}む"
+    ],
+    "explanation": "{人|ひと}の {重|おも}さも {支|ささ}えるには、ボートが {前|まえ}より たくさんの {水|みず}を {押|お}しのける {必要|ひつよう}が あるよ。",
+    "warn": "出典：OpenStax 教科書 College Physics 2e（Archimedes’ Principle） https://raw.githubusercontent.com/openstax/osbooks-college-physics-bundle/main/modules/m42196/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-2906",
+    "genre": "rika",
+    "stars": 2,
+    "text": "{東京|とうきょう}で お{昼|ひる}の {太陽|たいよう}が {一年|いちねん}で {一番|いちばん} {高|たか}く なるのは？",
+    "correct": "6{月|がつ}",
+    "wrong": [
+      "3{月|がつ}",
+      "9{月|がつ}",
+      "12{月|がつ}"
+    ],
+    "explanation": "{夏至|げし}の {頃|ころ}は、{頭|あたま}の {真上|まうえ}に {近|ちか}い {所|ところ}から {日|ひ}が {差|さ}すよ。お{昼|ひる}の {影|かげ}も {短|みじか}く なるんだ。",
+    "warn": "出典：OpenStax 教科書 Astronomy 2e（The Seasons） 東京は北回帰線より北にあり、太陽の南中高度は夏至の頃に最大。https://raw.githubusercontent.com/openstax/osbooks-astronomy/main/modules/m59785/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-2907",
+    "genre": "rika",
+    "stars": 2,
+    "text": "{静電気|せいでんき}の {実験|じっけん}。{髪|かみ}に {同|おな}じ {種類|しゅるい}の {電気|でんき}が たまると？",
+    "correct": "{広|ひろ}がる",
+    "wrong": [
+      "まとまる",
+      "{短|みじか}く なる",
+      "{白|しろ}く なる"
+    ],
+    "explanation": "{同|おな}じ {種類|しゅるい}の {電気|でんき}は {反発|はんぱつ}し{合|あ}うよ。{髪|かみ}の {毛|け}が {互|たが}いに {離|はな}れようと して、{逆立|さかだ}つんだ。",
+    "warn": "出典：OpenStax 教科書 Physics（Electrical Charges, Conservation of Charge, and Transfer of Charge） https://raw.githubusercontent.com/openstax/osbooks-physics/main/modules/m54410/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-2908",
+    "genre": "rika",
+    "stars": 2,
+    "text": "{汗|あせ}を かいた {後|あと}、{風|かぜ}に {当|あ}たると {涼|すず}しいのは なぜ？",
+    "correct": "{汗|あせ}が {乾|かわ}くから",
+    "wrong": [
+      "{汗|あせ}が {凍|こお}るから",
+      "{汗|あせ}が {肌|はだ}に {戻|もど}るから",
+      "{汗|あせ}が {泡|あわ}に なるから"
+    ],
+    "explanation": "{風|かぜ}が {吹|ふ}くと {汗|あせ}が {乾|かわ}きやすいよ。{汗|あせ}が {水蒸気|すいじょうき}に なる ときに、{肌|はだ}の {熱|ねつ}を {奪|うば}うんだ。",
+    "warn": "出典：OpenStax 教科書 College Physics 2e（Convection） https://raw.githubusercontent.com/openstax/osbooks-college-physics-bundle/main/modules/m42229/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-2909",
+    "genre": "rika",
+    "stars": 2,
+    "text": "{左端|ひだりはし}を {軸|じく}に {開|ひら}く ドア。{楽|らく}に {開|あ}けるには どこを {押|お}す？",
+    "correct": "{右端|みぎはし}",
+    "wrong": [
+      "{真|ま}ん{中|なか}",
+      "{左端|ひだりはし}",
+      "どこでも {同|おな}じ"
+    ],
+    "explanation": "{回|まわ}る {軸|じく}から {遠|とお}い {所|ところ}を {押|お}すほど、{同|おな}じ {力|ちから}でも ドアを {回|まわ}す {働|はたら}きが {大|おお}きく なるよ。",
+    "warn": "出典：OpenStax 教科書 College Physics 2e（The Second Condition for Equilibrium） https://raw.githubusercontent.com/openstax/osbooks-college-physics-bundle/main/modules/m42171/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-2910",
+    "genre": "rika",
+    "stars": 2,
+    "text": "{同|おな}じ {重|おも}さの {水|みず}と {乾|かわ}いた {砂|すな}に、{同|おな}じだけ {熱|ねつ}を {加|くわ}えると？",
+    "correct": "{砂|すな}が より {温|あたた}まる",
+    "wrong": [
+      "{水|みず}が より {温|あたた}まる",
+      "{同|おな}じだけ {温度|おんど}が {上|あ}がる",
+      "{水|みず}だけ {温度|おんど}が {上|あ}がる"
+    ],
+    "explanation": "{水|みず}は {温度|おんど}を 1{度|ど} {上|あ}げるのに、{同|おな}じ {重|おも}さの {砂|すな}より たくさんの {熱|ねつ}が {要|い}るんだ。",
+    "warn": "出典：OpenStax 教科書 College Physics 2e（Temperature Change and Heat Capacity） https://raw.githubusercontent.com/openstax/osbooks-college-physics-bundle/main/modules/m42224/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-2911",
+    "genre": "rika",
+    "stars": 3,
+    "text": "{日本|にほん}で {満月|まんげつ}が {東|ひがし}の {空|そら}に {昇|のぼ}るのは いつ{頃|ごろ}？",
+    "correct": "{日|ひ}の{入|い}り",
+    "wrong": [
+      "{日|ひ}の{出|で}",
+      "{正午|しょうご}",
+      "{真夜中|まよなか}"
+    ],
+    "explanation": "{真|ま}ん{丸|まる}の {月|つき}は、{地球|ちきゅう}から {見|み}て {太陽|たいよう}と ほぼ {反対|はんたい}の ほうに あるよ。{太陽|たいよう}が {沈|しず}む {頃|ころ}に {昇|のぼ}るんだ。",
+    "warn": "出典：OpenStax 教科書 Astronomy 2e（Phases and Motions of the Moon） https://raw.githubusercontent.com/openstax/osbooks-astronomy/main/modules/m59788/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-2912",
+    "genre": "rika",
+    "stars": 3,
+    "text": "{氷|こおり}の {上|うえ}で スピンする {選手|せんしゅ}。{広|ひろ}げた {両腕|りょううで}を {胸|むね}に {引|ひ}き{寄|よ}せると？",
+    "correct": "{速|はや}く {回|まわ}る",
+    "wrong": [
+      "{遅|おそ}く {回|まわ}る",
+      "{逆|ぎゃく}に {回|まわ}る",
+      "{同|おな}じ {速|はや}さで {回|まわ}る"
+    ],
+    "explanation": "{腕|うで}を {回転|かいてん}の {軸|じく}に {近|ちか}づけると、{一回|ひとまわ}りに かかる {時間|じかん}が {短|みじか}く なるよ。{腕|うで}を {広|ひろ}げると {遅|おそ}く なるんだ。",
+    "warn": "出典：OpenStax 教科書 College Physics 2e（Angular Momentum and Its Conservation） https://raw.githubusercontent.com/openstax/osbooks-college-physics-bundle/main/modules/m42182/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-2913",
+    "genre": "rika",
+    "stars": 3,
+    "text": "{同|おな}じ {大|おお}きさで {中|なか}まで {詰|つ}まった {金属|きんぞく}の {球|たま}。{鉄|てつ}の 2{倍|ばい}より {重|おも}いのは？",
+    "correct": "{金|きん}",
+    "wrong": [
+      "{銅|どう}",
+      "{鉛|なまり}",
+      "アルミニウム"
+    ],
+    "explanation": "1{立方|りっぽう}センチメートルの {重|おも}さは、{鉄|てつ}が {約|やく}8グラム、{金|きん}が {約|やく}19グラムだよ。{鉛|なまり}でも {約|やく}11グラムなんだ。",
+    "warn": "出典：OpenStax 教科書 College Physics 2e（Density） https://raw.githubusercontent.com/openstax/osbooks-college-physics-bundle/main/modules/m42187/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-2914",
+    "genre": "rika",
+    "stars": 3,
+    "text": "{平|たい}らな {鏡|かがみ}の 1メートル {前|まえ}に {人形|にんぎょう}。{人形|にんぎょう}から {鏡|かがみ}の {中|なか}の {像|ぞう}までの {距離|きょり}は？",
+    "correct": "2メートル",
+    "wrong": [
+      "0.5メートル",
+      "1メートル",
+      "3メートル"
+    ],
+    "explanation": "{鏡|かがみ}の {奥|おく}にも 1メートル {離|はな}れて {見|み}えるよ。{手前|てまえ}と {奥|おく}を {合|あ}わせて 2メートルだね。",
+    "warn": "出典：OpenStax 教科書 Physics（Reflection） https://raw.githubusercontent.com/openstax/osbooks-physics/main/modules/m54357/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-2915",
+    "genre": "rika",
+    "stars": 3,
+    "text": "{冷|つめ}たい {水道水|すいどうすい}が {室温|しつおん}に {戻|もど}る とき、コップの {内側|うちがわ}に {付|つ}く {泡|あわ}の {正体|しょうたい}は？",
+    "correct": "{溶|と}けて いた {空気|くうき}",
+    "wrong": [
+      "{水|みず}が {変|か}わった {水蒸気|すいじょうき}",
+      "{水|みず}から できた {水素|すいそ}",
+      "{水|みず}から できた {酸素|さんそ}"
+    ],
+    "explanation": "{水|みず}の {温度|おんど}が {上|あ}がると、{溶|と}けて いられる {空気|くうき}の {量|りょう}が {減|へ}るよ。{余|あま}った {分|ぶん}が {泡|あわ}に なるんだ。",
+    "warn": "出典：OpenStax 教科書 Chemistry 2e（Solubility） https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/modules/m68782/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-2916",
+    "genre": "rika",
+    "stars": 4,
+    "text": "{長|なが}さと {温度|おんど}が {同|おな}じ {銅線|どうせん}。{断面積|だんめんせき}が 3{倍|ばい}だと、{電気抵抗|でんきていこう}は？",
+    "correct": "3{分|ぶん}の1",
+    "wrong": [
+      "9{分|ぶん}の1",
+      "3{倍|ばい}",
+      "9{倍|ばい}"
+    ],
+    "explanation": "{電流|でんりゅう}の {通|とお}り{道|みち}が {広|ひろ}がるほど、{電気|でんき}は {流|なが}れやすく なるよ。{抵抗|ていこう}は {断面積|だんめんせき}に {反比例|はんぴれい}するんだ。",
+    "warn": "出典：OpenStax 教科書 College Physics 2e（Resistance and Resistivity） https://raw.githubusercontent.com/openstax/osbooks-college-physics-bundle/main/modules/m42346/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-2917",
+    "genre": "rika",
+    "stars": 4,
+    "text": "{近視|きんし}の {目|め}で {裸眼|らがん}の まま {遠|とお}くを {見|み}ると、{光|ひかり}が {焦点|しょうてん}を {結|むす}ぶのは？",
+    "correct": "{網膜|もうまく}の {手前|てまえ}",
+    "wrong": [
+      "{網膜|もうまく}の {上|うえ}",
+      "{網膜|もうまく}の {奥|おく}",
+      "{角膜|かくまく}より {外|そと}"
+    ],
+    "explanation": "{遠|とお}くからの {光|ひかり}を {集|あつ}めすぎるので、{凹|おう}レンズで {光|ひかり}を {少|すこ}し {広|ひろ}げると {網膜|もうまく}に ピントが {合|あ}うよ。",
+    "warn": "出典：OpenStax 教科書 College Physics 2e（Vision Correction） https://raw.githubusercontent.com/openstax/osbooks-college-physics-bundle/main/modules/m42484/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-2918",
+    "genre": "rika",
+    "stars": 4,
+    "text": "1{気圧|きあつ}で、{水|みず}に {食塩|しょくえん}を {少|すこ}し {溶|と}かすと、{沸点|ふってん}は どう なる？",
+    "correct": "{少|すこ}し {上|あ}がる",
+    "wrong": [
+      "{少|すこ}し {下|さ}がる",
+      "{変|か}わらない",
+      "{半分|はんぶん}に なる"
+    ],
+    "explanation": "{食塩|しょくえん}を {溶|と}かすと、{同|おな}じ {温度|おんど}でも {蒸気圧|じょうきあつ}が {下|さ}がるよ。{沸騰|ふっとう}には もっと {高|たか}い {温度|おんど}が {要|い}るんだ。",
+    "warn": "出典：OpenStax 教科書 Chemistry 2e（Colligative Properties） https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/modules/m68783/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-2919",
+    "genre": "rika",
+    "stars": 4,
+    "text": "{南|みなみ}アメリカと アフリカの {化石|かせき}の {共通点|きょうつうてん}を {根拠|こんきょ}に、{大陸移動説|たいりくいどうせつ}を {唱|とな}えたのは？",
+    "correct": "ウェゲナー",
+    "wrong": [
+      "ダーウィン",
+      "メンデル",
+      "ガリレオ"
+    ],
+    "explanation": "{今|いま}は {大西洋|たいせいよう}を {挟|はさ}む {二|ふた}つの {大陸|たいりく}。{海岸線|かいがんせん}の {形|かたち}も パズルの ように {合|あ}う {所|ところ}が あるんだ。",
+    "warn": "出典：OpenStax 教科書 Astronomy 2e（Earth’s Crust） https://raw.githubusercontent.com/openstax/osbooks-astronomy/main/modules/m59826/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-2920",
+    "genre": "rika",
+    "stars": 4,
+    "text": "{過酸化水素|かさんかすいそ}の {分子|ぶんし}を {化学式|かがくしき}で {表|あらわ}すと？",
+    "correct": "H₂O₂",
+    "wrong": [
+      "H₂O",
+      "HO₂",
+      "H₂O₃"
+    ],
+    "explanation": "{水|みず}の {分子|ぶんし}より {酸素原子|さんそげんし}が {一|ひと}つ {多|おお}いよ。{水素原子|すいそげんし}と {酸素原子|さんそげんし}が {二|ふた}つずつ あるんだ。",
+    "warn": "出典：OpenStax 教科書 Chemistry 2e（Chemical Formulas） https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/modules/m68693/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-2921",
+    "genre": "rika",
+    "stars": 4,
+    "text": "{風|かぜ}の ない {乾|かわ}いた {空気|くうき}の {中|なか}。{音|おと}が {一番|いちばん} {速|はや}く {伝|つた}わる {気温|きおん}は？",
+    "correct": "30{度|ど}",
+    "wrong": [
+      "20{度|ど}",
+      "10{度|ど}",
+      "0{度|ど}"
+    ],
+    "explanation": "{気温|きおん}が {高|たか}いほど {音|おと}は {速|はや}く {伝|つた}わるよ。0{度|ど}では {秒速|びょうそく} {約|やく}331メートル、20{度|ど}では {約|やく}343メートルだよ。",
+    "warn": "出典：OpenStax 教科書 College Physics 2e（Speed of Sound, Frequency, and Wavelength） 選択肢の気温を比較。乾いた空気中の音速は絶対温度の平方根に比例。https://raw.githubusercontent.com/openstax/osbooks-college-physics-bundle/main/modules/m42256/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-2922",
+    "genre": "rika",
+    "stars": 5,
+    "text": "コロイドの {粒子|りゅうし}が {光|ひかり}を {散乱|さんらん}させ、{横|よこ}から {光|ひかり}の {道筋|みちすじ}が {見|み}える {現象|げんしょう}は？",
+    "correct": "チンダル{現象|げんしょう}",
+    "wrong": [
+      "ブラウン{運動|うんどう}",
+      "ドップラー{効果|こうか}",
+      "{光電効果|こうでんこうか}"
+    ],
+    "explanation": "{霧|きり}の {中|なか}で サーチライトの {光|ひかり}が {筋|すじ}に {見|み}えるのも、{小|ちい}さな {水滴|すいてき}が {光|ひかり}を {散|ち}らすからだよ。",
+    "warn": "出典：OpenStax 教科書 Chemistry 2e（Colloids） https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/modules/m68784/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-2923",
+    "genre": "rika",
+    "stars": 5,
+    "text": "{探査機|たんさき} ボイジャー1{号|ごう}が {火山|かざん}の {噴火|ふんか}を {捉|とら}えた {木星|もくせい}の {衛星|えいせい}は？",
+    "correct": "イオ",
+    "wrong": [
+      "カリスト",
+      "ガニメデ",
+      "エウロパ"
+    ],
+    "explanation": "1979{年|ねん}の {観測|かんそく}で、{八|やっ}つもの {火山|かざん}が {噴火|ふんか}して いるのが {見|み}つかったんだ。",
+    "warn": "出典：OpenStax 教科書 Astronomy 2e（The Galilean Moons of Jupiter） https://raw.githubusercontent.com/openstax/osbooks-astronomy/main/modules/m59862/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-2924",
+    "genre": "rika",
+    "stars": 5,
+    "text": "{真空|しんくう}で {二|ふた}つの {点電荷|てんでんか}の {距離|きょり}だけを 2{倍|ばい}に すると、{静電気力|せいでんきりょく}の {大|おお}きさは？",
+    "correct": "4{分|ぶん}の1",
+    "wrong": [
+      "2{分|ぶん}の1",
+      "2{倍|ばい}",
+      "4{倍|ばい}"
+    ],
+    "explanation": "クーロンの {法則|ほうそく}では、{力|ちから}の {大|おお}きさは {距離|きょり}の 2{乗|じょう}に {反比例|はんぴれい}するよ。{距離|きょり}が 3{倍|ばい}なら {力|ちから}は 9{分|ぶん}の1だよ。",
+    "warn": "出典：OpenStax 教科書 Physics（Coulomb's law） https://raw.githubusercontent.com/openstax/osbooks-physics/main/modules/m54414/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-2925",
+    "genre": "rika",
+    "stars": 5,
+    "text": "{水|みず}の {沸点|ふってん}が {分子量|ぶんしりょう}の {割|わり}に {高|たか}いのは、{分子|ぶんし}の {間|あいだ}に どんな {結合|けつごう}が あるから？",
+    "correct": "{水素結合|すいそけつごう}",
+    "wrong": [
+      "{共有結合|きょうゆうけつごう}",
+      "{金属結合|きんぞくけつごう}",
+      "イオン{結合|けつごう}"
+    ],
+    "explanation": "{隣|とな}り{合|あ}う {分子|ぶんし}の {水素原子|すいそげんし}と {酸素原子|さんそげんし}が {引|ひ}き{合|あ}うよ。{分子|ぶんし}を {引|ひ}き{離|はな}すのに エネルギーが {要|い}るんだ。",
+    "warn": "出典：OpenStax 教科書 Chemistry 2e（Intermolecular Forces） https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/modules/m68761/index.cnxml"
+  }
+]

@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { fixtureContext } from '../../tests/fixtures/content.ts'
 import { enter, veteran } from '../../tests/fixtures/play.ts'
+import { shuffleSaves } from '../../tests/fixtures/shuffleSave.ts'
 import {
   CloudError,
   cloudCreate,
@@ -42,7 +43,12 @@ describe('復元コード', () => {
 })
 
 describe('クラウドとの通信', () => {
-  it('認証値と暗号文だけで作成し、同じ記録の更新でもIVを変え、復元・削除する', async () => {
+  const { before, after } = shuffleSaves(ctx)
+  it.each([
+    ['拠点', save],
+    ['シャッフル選択前', before],
+    ['シャッフル出題中', after],
+  ] as const)('%sを暗号化し、更新でIVを変え、復元・削除する', async (_, save) => {
     let token: string | null = null
     let payload = ''
     const fetch = vi.fn(async (url: string, init: RequestInit) => {
@@ -119,7 +125,8 @@ describe('クラウドとの通信', () => {
     await expect(cloudRead(code)).rejects.toBeInstanceOf(CloudError)
   })
 
-  it('暗号文が512KiBを超えると送信しない', async () => {
+  it('圧縮を使えず暗号文が512KiBを超えると送信しない', async () => {
+    vi.stubGlobal('CompressionStream', undefined)
     const fetch = vi.fn()
     vi.stubGlobal('fetch', fetch)
     const large = { ...save, profile: { ...save.profile, name: 'あ'.repeat(180_000) } }
@@ -159,7 +166,7 @@ describe('クラウドとの通信', () => {
   })
 })
 
-// 送信側は従来のまま。将来の圧縮済みバックアップを端末内だけで用意する。
+// 送信側と独立して圧縮済みバックアップを端末内だけで用意する。
 async function compressedBackup(data: Uint8Array<ArrayBuffer>, truncate = false) {
   const gzip = new Blob([data]).stream().pipeThrough(new CompressionStream('gzip'))
   const compressed = await new Response(gzip).arrayBuffer()

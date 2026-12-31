@@ -1,0 +1,352 @@
+[
+  {
+    "draftId": "draft-ikimono-2901",
+    "genre": "ikimono",
+    "stars": 1,
+    "text": "{池|いけ}を {泳|およ}ぐ ハクチョウ。すらりと {長|なが}いのは？",
+    "correct": "{首|くび}",
+    "wrong": [
+      "しっぽ",
+      "くちばし",
+      "{足|あし}の {指|ゆび}"
+    ],
+    "explanation": "{頭|あたま}と {体|からだ}が ずいぶん {離|はな}れて {見|み}えるね。{水辺|みずべ}で {暮|く}らす {大|おお}きな {鳥|とり}だよ。",
+    "warn": "出典：英語辞典 Open English Wordnet (swan, 01861082-n) https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml"
+  },
+  {
+    "draftId": "draft-ikimono-2902",
+    "genre": "ikimono",
+    "stars": 1,
+    "text": "{巻|ま}き{毛|げ}が くるくる。プードルは どの {動物|どうぶつ}？",
+    "correct": "イヌ",
+    "wrong": [
+      "ネコ",
+      "ウサギ",
+      "ハムスター"
+    ],
+    "explanation": "{毛|け}が たっぷり {生|は}えるよ。{毛|け}を カットして、いろいろな {形|かたち}に {整|ととの}える ことも あるんだ。",
+    "warn": "出典：英語辞典 Open English Wordnet (poodle, 02115987-n) https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml"
+  },
+  {
+    "draftId": "draft-ikimono-2903",
+    "genre": "ikimono",
+    "stars": 1,
+    "text": "サボテンに たくさん ある、ちくちくした ものは？",
+    "correct": "とげ",
+    "wrong": [
+      "つる",
+      "つぼみ",
+      "{綿毛|わたげ}"
+    ],
+    "explanation": "とがった ものが たくさん {並|なら}んで いるね。{雨|あめ}が {少|すく}ない {土地|とち}で {育|そだ}つ サボテンが {多|おお}いよ。",
+    "warn": "出典：英語辞典 Open English Wordnet (cactus, 11862673-n) https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml"
+  },
+  {
+    "draftId": "draft-ikimono-2904",
+    "genre": "ikimono",
+    "stars": 1,
+    "text": "キツネの しっぽの {毛|け}は どんな {感|かん}じ？",
+    "correct": "ふさふさ",
+    "wrong": [
+      "つるつる",
+      "ちくちく",
+      "ぺたぺた"
+    ],
+    "explanation": "たっぷりの {毛|け}で しっぽが {太|ふと}く {見|み}えるよ。ぴんと とがった {耳|みみ}も {目印|めじるし}だね。",
+    "warn": "出典：英語辞典 Open English Wordnet (fox, 02120985-n) https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml"
+  },
+  {
+    "draftId": "draft-ikimono-2905",
+    "genre": "ikimono",
+    "stars": 2,
+    "text": "ティラノサウルスは {何本|なんぼん}の {足|あし}で {歩|ある}いた？",
+    "correct": "2{本|ほん}",
+    "wrong": [
+      "4{本|ほん}",
+      "6{本|ぽん}",
+      "8{本|ぽん}"
+    ],
+    "explanation": "{後|うし}ろの {足|あし}で {大|おお}きな {体|からだ}を {支|ささ}えたよ。{口|くち}には {縁|ふち}が ぎざぎざの {歯|は}が {並|なら}んで いたんだ。",
+    "warn": "出典：英語辞典 Open English Wordnet (tyrannosaur, 01716405-n) https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml"
+  },
+  {
+    "draftId": "draft-ikimono-2926",
+    "genre": "ikimono",
+    "stars": 2,
+    "text": "{長|なが}い {牙|きば}を {持|も}つ マンモスは {何|なん}の {仲間|なかま}？",
+    "correct": "ゾウ",
+    "wrong": [
+      "サイ",
+      "カバ",
+      "ウシ"
+    ],
+    "explanation": "{大|おお}きな {体|からだ}に {毛|け}が びっしり {生|は}えた マンモスも いたよ。{牙|きば}は {上|うえ}に {向|む}かって ぐんと {曲|ま}がって いたんだ。",
+    "warn": "出典：英語辞典 Open English Wordnet (mammoth, 02507401-n) https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml"
+  },
+  {
+    "draftId": "draft-ikimono-2907",
+    "genre": "ikimono",
+    "stars": 2,
+    "text": "イチゴの {花|はな}は {何色|なにいろ}の ものが {多|おお}い？",
+    "correct": "{白|しろ}",
+    "wrong": [
+      "{青|あお}",
+      "{紫|むらさき}",
+      "{緑|みどり}"
+    ],
+    "explanation": "{花|はな}が {咲|さ}いた {後|あと}に、あの {赤|あか}い イチゴが {育|そだ}つよ。{外側|そとがわ}には つぶつぶが たくさん {並|なら}ぶんだ。",
+    "warn": "出典：英語辞典 Open English Wordnet (strawberry, 12650905-n) https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml"
+  },
+  {
+    "draftId": "draft-ikimono-2908",
+    "genre": "ikimono",
+    "stars": 2,
+    "text": "シマリスの {顔|かお}で、{袋|ふくろ}が あるのは どこ？",
+    "correct": "{頬|ほお}",
+    "wrong": [
+      "おでこ",
+      "{耳|みみ}の {先|さき}",
+      "{鼻|はな}の {頭|あたま}"
+    ],
+    "explanation": "{口|くち}の {両側|りょうがわ}に {頬袋|ほおぶくろ}が あるよ。{背中|せなか}には {濃|こ}い {色|いろ}と {薄|うす}い {色|いろ}の しまが {並|なら}んで いるんだ。",
+    "warn": "出典：英語辞典 Open English Wordnet (chipmunk, 02362934-n) https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml"
+  },
+  {
+    "draftId": "draft-ikimono-2909",
+    "genre": "ikimono",
+    "stars": 2,
+    "text": "アヒルの くちばしを {上|うえ}から {見|み}ると？",
+    "correct": "{幅|はば}が {広|ひろ}い",
+    "wrong": [
+      "{針|はり}の ように {細|ほそ}い",
+      "{先|さき}が とがる",
+      "{横|よこ}に {曲|ま}がる"
+    ],
+    "explanation": "{口|くち}の {先|さき}まで {横|よこ}に {広|ひろ}いよ。{短|みじか}い {足|あし}には {水|みず}かきが あって、{泳|およ}ぎが {得意|とくい}なんだ。",
+    "warn": "出典：英語辞典 Open English Wordnet (duck, 01848972-n) https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml"
+  },
+  {
+    "draftId": "draft-ikimono-2910",
+    "genre": "ikimono",
+    "stars": 2,
+    "text": "シャチが {泳|およ}ぐ とき、{水|みず}の {上|うえ}に {高|たか}く {立|た}つ ひれは？",
+    "correct": "{背|せ}びれ",
+    "wrong": [
+      "{胸|むな}びれ",
+      "{尾|お}びれ",
+      "{腹|はら}びれ"
+    ],
+    "explanation": "{背中|せなか}に {大|おお}きな ひれが あるよ。{白|しろ}と {黒|くろ}の {模様|もよう}も {目立|めだ}つ、{海|うみ}の {動物|どうぶつ}だよ。",
+    "warn": "出典：英語辞典 Open English Wordnet (killer whale, 02073946-n) https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml"
+  },
+  {
+    "draftId": "draft-ikimono-2911",
+    "genre": "ikimono",
+    "stars": 3,
+    "text": "{薄|うす}い {羽|はね}で {飛|と}ぶ カゲロウ。{幼虫|ようちゅう}の {頃|ころ}は どこで {育|そだ}つ？",
+    "correct": "{水|みず}の {中|なか}",
+    "wrong": [
+      "{木|き}の {皮|かわ}の {下|した}",
+      "{草|くさ}の {葉|は}の {裏|うら}",
+      "{竹|たけ}の {筒|つつ}の {中|なか}"
+    ],
+    "explanation": "{羽|はね}が {生|は}えて {水|みず}を {離|はな}れるよ。{成虫|せいちゅう}に なってから {生|い}きる {時間|じかん}は とても {短|みじか}いんだ。",
+    "warn": "出典：英語辞典 Open English Wordnet (mayfly, 02265101-n) https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml"
+  },
+  {
+    "draftId": "draft-ikimono-2927",
+    "genre": "ikimono",
+    "stars": 3,
+    "text": "{顔|かお}や {耳|みみ}の {毛|け}の {色|いろ}が {濃|こ}い シャムネコ。{目|め}は {何色|なにいろ}？",
+    "correct": "{青|あお}",
+    "wrong": [
+      "{緑|みどり}",
+      "{黄色|きいろ}",
+      "{茶色|ちゃいろ}"
+    ],
+    "explanation": "{体|からだ}の {毛|け}は {淡|あわ}い {色|いろ}なのに、{足先|あしさき}や しっぽの {先|さき}まで {濃|こ}い {色|いろ}に なるよ。ほっそりした {体|からだ}も {特徴|とくちょう}なんだ。",
+    "warn": "出典：英語辞典 Open English Wordnet (Siamese cat, 02126249-n) https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml"
+  },
+  {
+    "draftId": "draft-ikimono-2913",
+    "genre": "ikimono",
+    "stars": 3,
+    "text": "{空|そら}の {高|たか}い ところで、{羽|は}ばたきながら さえずる ことで {有名|ゆうめい}な {鳥|とり}は？",
+    "correct": "ヒバリ",
+    "wrong": [
+      "キジ",
+      "カルガモ",
+      "ニワトリ"
+    ],
+    "explanation": "{空|そら}の {一点|いってん}に {浮|う}かんで いる ように {見|み}えるよ。{小|ちい}さな {姿|すがた}を {探|さが}すには、{声|こえ}が {手掛|てが}かりに なるね。",
+    "warn": "出典：英語辞典 Open English Wordnet (skylark, 01530558-n) https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml"
+  },
+  {
+    "draftId": "draft-ikimono-2914",
+    "genre": "ikimono",
+    "stars": 3,
+    "text": "ヤモリの {仲間|なかま}の {多|おお}くが、{虫|むし}を {探|さが}して {活発|かっぱつ}に {動|うご}くのは？",
+    "correct": "{夜|よる}",
+    "wrong": [
+      "{朝日|あさひ}の {昇|のぼ}った {後|あと}",
+      "{昼頃|ひるごろ}",
+      "{昼下|ひるさ}がり"
+    ],
+    "explanation": "{暗|くら}く なってから {活動|かつどう}する ことを {夜行性|やこうせい}と {言|い}うよ。ヤモリは トカゲの {仲間|なかま}なんだ。",
+    "warn": "出典：英語辞典 Open English Wordnet (gecko, 01677631-n) https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml"
+  },
+  {
+    "draftId": "draft-ikimono-2915",
+    "genre": "ikimono",
+    "stars": 3,
+    "text": "プラナリアが {体|からだ}の {一部|いちぶ}を {失|うしな}っても、そこが また できる {現象|げんしょう}は？",
+    "correct": "{再生|さいせい}",
+    "wrong": [
+      "{変態|へんたい}",
+      "{脱皮|だっぴ}",
+      "{変色|へんしょく}"
+    ],
+    "explanation": "{平|ひら}たい {体|からだ}を した {小|ちい}さな {動物|どうぶつ}だよ。{体|からだ}を {作|つく}り{直|なお}す {仕組|しく}みの {研究|けんきゅう}にも {使|つか}われるんだ。",
+    "warn": "出典：英語辞典 Open English Wordnet (planarian, 01927911-n) https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml"
+  },
+  {
+    "draftId": "draft-ikimono-2916",
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "{野生|やせい}の イヌ、ディンゴが {暮|く}らす {大陸|たいりく}は？",
+    "correct": "オーストラリア",
+    "wrong": [
+      "アフリカ",
+      "{北|きた}アメリカ",
+      "{南|みなみ}アメリカ"
+    ],
+    "explanation": "オオカミに {似|に}た {姿|すがた}を して いるよ。{黄色|きいろ}がかった {茶色|ちゃいろ}の {毛|け}が {特徴|とくちょう}なんだ。",
+    "warn": "出典：英語辞典 Open English Wordnet (dingo, 02118293-n) https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml"
+  },
+  {
+    "draftId": "draft-ikimono-2917",
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "アワビの {貝殻|かいがら}を {内側|うちがわ}から {見|み}たよ。{形|かたち}が {似|に}て いるのは？",
+    "correct": "{耳|みみ}",
+    "wrong": [
+      "{指|ゆび}",
+      "{歯|は}",
+      "{目玉|めだま}"
+    ],
+    "explanation": "{少|すこ}し くぼんだ {内側|うちがわ}には、{真珠|しんじゅ}の ような {光沢|こうたく}が あるよ。{海|うみ}に すむ {巻|ま}き{貝|がい}の {仲間|なかま}なんだ。",
+    "warn": "出典：英語辞典 Open English Wordnet (abalone, 01945510-n) https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml"
+  },
+  {
+    "draftId": "draft-ikimono-2918",
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "クマバチが {卵|たまご}を {産|う}む ために、トンネルを {掘|ほ}るのは？",
+    "correct": "{木|き}の {中|なか}",
+    "wrong": [
+      "{砂地|すなち}",
+      "{粘土|ねんど}の {崖|がけ}",
+      "{落|お}ち{葉|ば}の {山|やま}"
+    ],
+    "explanation": "{大|おお}きな {体|からだ}を した ハチだよ。{大勢|おおぜい}で {一緒|いっしょ}に {巣|す}を {作|つく}らず、メスが 1{匹|ぴき}で {穴|あな}を {掘|ほ}るんだ。",
+    "warn": "出典：英語辞典 Open English Wordnet (carpenter bee, 02212006-n) https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml"
+  },
+  {
+    "draftId": "draft-ikimono-2919",
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "スイセンの {花|はな}の {中央|ちゅうおう}から {突|つ}き{出|で}た {部分|ぶぶん}。{何|なに}に {似|に}て いる？",
+    "correct": "ラッパ",
+    "wrong": [
+      "{扇|おうぎ}",
+      "{車輪|しゃりん}",
+      "{風船|ふうせん}"
+    ],
+    "explanation": "{筒|つつ}の {先|さき}が ぱっと {広|ひろ}がって いるよ。この {部分|ぶぶん}が {長|なが}く {伸|の}びる ものに ラッパスイセンが あるんだ。",
+    "warn": "出典：英語辞典 Open English Wordnet (daffodil, 12442188-n) https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml"
+  },
+  {
+    "draftId": "draft-ikimono-2920",
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "シビレエイの {発電|はつでん}する {器官|きかん}は、どこに 1{対|つい} ある？",
+    "correct": "{頭|あたま}の {両側|りょうがわ}",
+    "wrong": [
+      "{尾|お}の {先端|せんたん}",
+      "{目|め}の {内側|うちがわ}",
+      "{背|せ}びれの {中|なか}"
+    ],
+    "explanation": "{海底|かいてい}で {暮|く}らす {平|ひら}たい {魚|さかな}だよ。{頭|あたま}を {左右|さゆう}から {挟|はさ}む ように、{強|つよ}い {電気|でんき}を {起|お}こす {器官|きかん}が あるんだ。",
+    "warn": "出典：英語辞典 Open English Wordnet (electric ray, 01498972-n) https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml"
+  },
+  {
+    "draftId": "draft-ikimono-2921",
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "ニワシドリの オスが {小屋|こや}の ような ものを {作|つく}り、{飾|かざ}り{付|つ}ける {目的|もくてき}は？",
+    "correct": "メスを {引|ひ}き{付|つ}ける",
+    "wrong": [
+      "ひなを {寒|さむ}さから {守|まも}る",
+      "{餌|えさ}を {蓄|たくわ}える",
+      "{卵|たまご}を {隠|かく}す"
+    ],
+    "explanation": "{手|て}の {込|こ}んだ {飾|かざ}り{付|つ}けも {求愛|きゅうあい}の {一部|いちぶ}だよ。オスは ここに メスを {迎|むか}えるんだ。",
+    "warn": "出典：英語辞典 Open English Wordnet (bowerbird, 01603298-n) https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml"
+  },
+  {
+    "draftId": "draft-ikimono-2922",
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "メカジキが {特別|とくべつ}な {仕組|しく}みで {温|あたた}める、2つの {器官|きかん}は？",
+    "correct": "{脳|のう}と {目|め}",
+    "wrong": [
+      "{心臓|しんぞう}と えら",
+      "{胃|い}と {腸|ちょう}",
+      "{肝臓|かんぞう}と {腎臓|じんぞう}"
+    ],
+    "explanation": "{海|うみ}の {冷|つめ}たい {深|ふか}みまで {餌|えさ}を {探|さが}しに {行|い}くよ。{頭|あたま}の {中|なか}の {一部|いちぶ}を {周|まわ}りの {水|みず}より {温|あたた}かく {保|たも}てるんだ。",
+    "warn": "出典：英語辞典 Open English Wordnet (swordfish, 02632346-n) https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml"
+  },
+  {
+    "draftId": "draft-ikimono-2923",
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "ハイエナの {仲間|なかま}、アードウルフの {主食|しゅしょく}は？",
+    "correct": "{昆虫|こんちゅう}",
+    "wrong": [
+      "{鳥|とり}の {卵|たまご}",
+      "{草|くさ}の {根|ね}",
+      "{小型|こがた}の {魚|さかな}"
+    ],
+    "explanation": "アフリカに {暮|く}らす しま{模様|もよう}の ハイエナだよ。{大|おお}きな {動物|どうぶつ}よりも、{小|ちい}さな {虫|むし}を たくさん {食|た}べるんだ。",
+    "warn": "出典：英語辞典 Open English Wordnet (aardwolf, 02120828-n) https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml"
+  },
+  {
+    "draftId": "draft-ikimono-2924",
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "{水面|すいめん}に {浮|う}いて {育|そだ}ち、{青紫色|あおむらさきいろ}の {花|はな}を {穂|ほ}の ように {咲|さ}かせる {水草|みずくさ}は？",
+    "correct": "ホテイアオイ",
+    "wrong": [
+      "ヒツジグサ",
+      "オオオニバス",
+      "ミズバショウ"
+    ],
+    "explanation": "{熱帯|ねったい}の {水草|みずくさ}だよ。{水面|すいめん}を {覆|おお}うほど {増|ふ}えて、{水|みず}の {通|とお}り{道|みち}を {塞|ふさ}いで しまう ことも あるんだ。",
+    "warn": "出典：英語辞典 Open English Wordnet (water hyacinth, 12631089-n) https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml"
+  },
+  {
+    "draftId": "draft-ikimono-2925",
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "ミツバチや シロアリに {似|に}た {社会|しゃかい}を {作|つく}る、{東|ひがし}アフリカの {哺乳類|ほにゅうるい}は？",
+    "correct": "ハダカデバネズミ",
+    "wrong": [
+      "ミーアキャット",
+      "ケープハイラックス",
+      "シママングース"
+    ],
+    "explanation": "{群|む}れで {暮|く}らす げっ{歯類|しるい}だよ。{地面|じめん}の {下|した}に できる イモなどを {食|た}べるんだ。",
+    "warn": "出典：英語辞典 Open English Wordnet (naked mole rat, 02372332-n) https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml"
+  }
+]

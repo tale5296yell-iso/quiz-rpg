@@ -1,0 +1,352 @@
+[
+  {
+    "draftId": "draft-norimono-3201",
+    "genre": "norimono",
+    "stars": 1,
+    "text": "{自転車|じてんしゃ}の {鍵|かぎ}を {差|さ}し{込|こ}むのは？",
+    "correct": "{鍵穴|かぎあな}",
+    "wrong": [
+      "ペダル",
+      "ベル",
+      "サドル"
+    ],
+    "explanation": "{鍵|かぎ}の {先|さき}が ぴったり {入|はい}るように、{細|ほそ}い {穴|あな}が {開|あ}いて いるよ。",
+    "warn": "出典：和英辞典 JMdict 1260510（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet（03619991-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml"
+  },
+  {
+    "draftId": "draft-norimono-3202",
+    "genre": "norimono",
+    "stars": 1,
+    "text": "{駅|えき}で おやつや {飲|の}み{物|もの}を {売|う}る {小|ちい}さな お{店|みせ}は？",
+    "correct": "{売店|ばいてん}",
+    "wrong": [
+      "{改札口|かいさつぐち}",
+      "{待合室|まちあいしつ}",
+      "{駅長室|えきちょうしつ}"
+    ],
+    "explanation": "{電車|でんしゃ}を {待|ま}つ {間|あいだ}に、お{弁当|べんとう}を {買|か}える お{店|みせ}も あるよ。",
+    "warn": "出典：和英辞典 JMdict 1474040（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet（04306353-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml"
+  },
+  {
+    "draftId": "draft-norimono-3203",
+    "genre": "norimono",
+    "stars": 1,
+    "text": "{引|ひ}っ{越|こ}しの {箱|はこ}に ぺたり。{蓋|ふた}を {留|と}めるのは？",
+    "correct": "ガムテープ",
+    "wrong": [
+      "{物差|ものさ}し",
+      "{色鉛筆|いろえんぴつ}",
+      "{消|け}しゴム"
+    ],
+    "explanation": "{幅|はば}の {広|ひろ}い テープを {蓋|ふた}の {合|あ}わせ{目|め}に {貼|は}ると、{運|はこ}ぶ ときに {開|ひら}きにくいよ。",
+    "warn": "出典：和英辞典 JMdict 1040360、2147070（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet（02683191-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml"
+  },
+  {
+    "draftId": "draft-norimono-3204",
+    "genre": "norimono",
+    "stars": 1,
+    "text": "{軽|けい}トラックを {短|みじか}く {呼|よ}ぶと？",
+    "correct": "{軽|けい}トラ",
+    "wrong": [
+      "ミニバン",
+      "タクシー",
+      "ダンプカー"
+    ],
+    "explanation": "{小|ちい}さな トラックだよ。{荷台|にだい}に {野菜|やさい}の {箱|はこ}などを {載|の}せて {運|はこ}べるよ。",
+    "warn": "出典：和英辞典 JMdict 1925420、2257420（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet（03936868-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml"
+  },
+  {
+    "draftId": "draft-norimono-3228",
+    "genre": "norimono",
+    "stars": 2,
+    "text": "{雨|あめ}の {後|あと}、{車|くるま}が 「ぬかるみ」に はまったよ。{道|みち}は どんな {様子|ようす}？",
+    "correct": "{泥|どろ}で ぐにゃぐにゃ",
+    "wrong": [
+      "{氷|こおり}で つるつる",
+      "{石|いし}で ごつごつ",
+      "{砂|すな}で さらさら"
+    ],
+    "explanation": "{土|つち}が {水|みず}を {吸|す}って {柔|やわ}らかく なった ところだよ。タイヤが {沈|しず}みやすいんだ。",
+    "warn": "出典：和英辞典 JMdict 1437020（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-norimono-3229",
+    "genre": "norimono",
+    "stars": 2,
+    "text": "{細|ほそ}い {山道|やまみち}に ある 「{待避所|たいひじょ}」。そこだけ {道|みち}が {広|ひろ}いのは なぜ？",
+    "correct": "{車|くるま}が すれ{違|ちが}う ため",
+    "wrong": [
+      "{車|くるま}を {洗|あら}う ため",
+      "{料金|りょうきん}を {払|はら}う ため",
+      "{荷物|にもつ}を {積|つ}む ため"
+    ],
+    "explanation": "{車|くるま}が {1台|いちだい}ずつしか {通|とお}れない {道|みち}でも、ここなら {向|む}こうから {来|き}た {車|くるま}を {通|とお}せるよ。",
+    "warn": "出典：和英辞典 JMdict 1941820（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-norimono-3207",
+    "genre": "norimono",
+    "stars": 2,
+    "text": "{何階|なんがい}にも {分|わ}けて {車|くるま}を {止|と}められる {建物|たてもの}は？",
+    "correct": "{立体駐車場|りったいちゅうしゃじょう}",
+    "wrong": [
+      "{自動車学校|じどうしゃがっこう}",
+      "{整備工場|せいびこうじょう}",
+      "ガソリンスタンド"
+    ],
+    "explanation": "{上|うえ}の {階|かい}にも {車|くるま}を {置|お}けるから、{同|おな}じ {広|ひろ}さの {土地|とち}に たくさん {止|と}められるよ。",
+    "warn": "出典：和英辞典 JMdict 2117380（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-norimono-3208",
+    "genre": "norimono",
+    "stars": 2,
+    "text": "{電車|でんしゃ}の ドアのように、{横|よこ}に {滑|すべ}らせて {開|あ}ける {戸|と}は？",
+    "correct": "{引|ひ}き{戸|ど}",
+    "wrong": [
+      "{開|ひら}き{戸|ど}",
+      "シャッター",
+      "{回転|かいてん}ドア"
+    ],
+    "explanation": "{戸|と}が {壁|かべ}に {沿|そ}って {動|うご}くから、{手前|てまえ}に {大|おお}きく {飛|と}び{出|だ}さないよ。",
+    "warn": "出典：和英辞典 JMdict 1601760（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet（04246180-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml"
+  },
+  {
+    "draftId": "draft-norimono-3209",
+    "genre": "norimono",
+    "stars": 2,
+    "text": "{車|くるま}の ガソリンが あと どれだけ あるか {分|わ}かるのは？",
+    "correct": "{燃料計|ねんりょうけい}",
+    "wrong": [
+      "{速度計|そくどけい}",
+      "{走行距離計|そうこうきょりけい}",
+      "{回転計|かいてんけい}"
+    ],
+    "explanation": "タンクに {残|のこ}った {量|りょう}が {分|わ}かると、ガソリンを {入|い}れる {時期|じき}を {決|き}めやすいね。",
+    "warn": "出典：和英辞典 JMdict 1469660（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet（03406044-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml"
+  },
+  {
+    "draftId": "draft-norimono-3210",
+    "genre": "norimono",
+    "stars": 2,
+    "text": "{飛行機|ひこうき}で かばんを 「{機内|きない}{持|も}ち{込|こ}み」に するよ。どうする？",
+    "correct": "{自分|じぶん}で {客室|きゃくしつ}に {運|はこ}ぶ",
+    "wrong": [
+      "{空港|くうこう}に {預|あず}けて おく",
+      "ホテルに {送|おく}る",
+      "{家|いえ}に {置|お}いて いく"
+    ],
+    "explanation": "{一緒|いっしょ}に {客室|きゃくしつ}まで {運|はこ}ぶから、{飛|と}んで いる {間|あいだ}に {使|つか}う ものも {入|い}れられるよ。",
+    "warn": "出典：和英辞典 JMdict 2153200（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet（90009211-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml"
+  },
+  {
+    "draftId": "draft-norimono-3211",
+    "genre": "norimono",
+    "stars": 3,
+    "text": "{川|かわ}に {架|か}かる {跳|は}ね{橋|ばし}。{高|たか}い マストの {船|ふね}を どう {通|とお}す？",
+    "correct": "{橋|はし}の {一部|いちぶ}を {上|あ}げる",
+    "wrong": [
+      "{橋|はし}を {水|みず}に {沈|しず}める",
+      "{橋|はし}を {横|よこ}に {回|まわ}す",
+      "{橋|はし}を {岸|きし}に {引|ひ}き{込|こ}む"
+    ],
+    "explanation": "{道|みち}の {部分|ぶぶん}を {持|も}ち{上|あ}げると、{背|せ}の {高|たか}い {船|ふね}も そこを {通|とお}れるんだ。",
+    "warn": "出典：和英辞典 JMdict 1808580（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet（03238447-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml"
+  },
+  {
+    "draftId": "draft-norimono-3212",
+    "genre": "norimono",
+    "stars": 3,
+    "text": "お{祭|まつ}りの {日|ひ}に {電車|でんしゃ}を 「{増発|ぞうはつ}」するよ。{何|なに}が {変|か}わる？",
+    "correct": "{走|はし}る {本数|ほんすう}",
+    "wrong": [
+      "1{本|ぽん}の {電車|でんしゃ}の {長|なが}さ",
+      "{止|と}まる {駅|えき}の {数|かず}",
+      "{座席|ざせき}の {広|ひろ}さ"
+    ],
+    "explanation": "{例|たと}えば、いつもは {1時間|いちじかん}に 4{本|ほん}の ところを 6{本|ぽん}に するんだ。",
+    "warn": "出典：和英辞典 JMdict 1771750（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-norimono-3213",
+    "genre": "norimono",
+    "stars": 3,
+    "text": "{満席|まんせき}の {飛行機|ひこうき}で 「キャンセル{待|ま}ち」。{何|なに}を {待|ま}つの？",
+    "correct": "{予約|よやく}の {取|と}り{消|け}し",
+    "wrong": [
+      "{荷物|にもつ}の {積|つ}み{込|こ}み",
+      "{機体|きたい}の {点検|てんけん}",
+      "{搭乗口|とうじょうぐち}の {変更|へんこう}"
+    ],
+    "explanation": "{誰|だれ}かが {乗|の}るのを やめると、{席|せき}が {空|あ}いて、その {飛行機|ひこうき}に {乗|の}れる ことが あるよ。",
+    "warn": "出典：和英辞典 JMdict 2118640、2098500（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-norimono-3214",
+    "genre": "norimono",
+    "stars": 3,
+    "text": "{駅|えき}の {係|かかり}の {人|ひと}が、{離|はな}れた {仲間|なかま}と {無線|むせん}で {話|はな}せる {道具|どうぐ}は？",
+    "correct": "トランシーバー",
+    "wrong": [
+      "スピーカー",
+      "ポケットラジオ",
+      "ボイスレコーダー"
+    ],
+    "explanation": "1{台|だい}で、{声|こえ}を {電波|でんぱ}に {乗|の}せて {送|おく}る ことも、{相手|あいて}の {声|こえ}を {受|う}け{取|と}る ことも できるよ。",
+    "warn": "出典：和英辞典 JMdict 1086150、1530390（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet（04553144-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml"
+  },
+  {
+    "draftId": "draft-norimono-3215",
+    "genre": "norimono",
+    "stars": 3,
+    "text": "{畑|はたけ}で {使|つか}う 「{耕運機|こううんき}」。{種|たね}を まく {前|まえ}に どんな {仕事|しごと}を する？",
+    "correct": "{土|つち}を ほぐす",
+    "wrong": [
+      "{水|みず}を くみ{上|あ}げる",
+      "{種|たね}を {選|えら}び{分|わ}ける",
+      "{草|くさ}を {束|たば}ねる"
+    ],
+    "explanation": "{固|かた}く なった {土|つち}を {崩|くず}すと、{土|つち}の {中|なか}に {空気|くうき}が {入|はい}りやすく なるよ。",
+    "warn": "出典：和英辞典 JMdict 1592940（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet（03151512-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml"
+  },
+  {
+    "draftId": "draft-norimono-3216",
+    "genre": "norimono",
+    "stars": 3,
+    "text": "{昔|むかし}の {港|みなと}で、{木|き}の {板|いた}を {組|く}み{合|あ}わせて {船|ふね}を {造|つく}った {職人|しょくにん}は？",
+    "correct": "{船大工|ふなだいく}",
+    "wrong": [
+      "{船頭|せんどう}",
+      "{船主|せんしゅ}",
+      "{船長|せんちょう}"
+    ],
+    "explanation": "{家|いえ}を {建|た}てる {大工|だいく}さんが いるように、{船|ふね}を {造|つく}る {専門|せんもん}の {大工|だいく}さんも いるんだ。",
+    "warn": "出典：和英辞典 JMdict 1736010（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-norimono-3217",
+    "genre": "norimono",
+    "stars": 4,
+    "text": "{旅客機|りょかくき}の 「ワイドボディー{機|き}」。{客室|きゃくしつ}の {前後|ぜんご}を {結|むす}ぶ {通路|つうろ}の {配置|はいち}は？",
+    "correct": "{左右|さゆう}に 1{本|ぽん}ずつ",
+    "wrong": [
+      "{中央|ちゅうおう}に 1{本|ぽん}だけ",
+      "{左端|ひだりはし}に 1{本|ぽん}だけ",
+      "{中央|ちゅうおう}と {左右|さゆう}に 1{本|ぽん}ずつ"
+    ],
+    "explanation": "{座席|ざせき}が {左|ひだり}、{中央|ちゅうおう}、{右|みぎ}に {分|わ}かれ、その {間|あいだ}に {合計|ごうけい} 2{本|ほん}の {通路|つうろ}が あるよ。",
+    "warn": "出典：Open English Wordnet（04590906-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml"
+  },
+  {
+    "draftId": "draft-norimono-3218",
+    "genre": "norimono",
+    "stars": 4,
+    "text": "{整備|せいび}で {使|つか}う モンキーレンチ。ナットに {合|あ}わせて {変|か}えられるのは？",
+    "correct": "{口|くち}の {開|ひら}き{幅|はば}",
+    "wrong": [
+      "{柄|え}の {太|ふと}さ",
+      "{金属|きんぞく}の {硬|かた}さ",
+      "{先端|せんたん}の {厚|あつ}さ"
+    ],
+    "explanation": "ナットを {挟|はさ}む {部分|ぶぶん}の {片方|かたほう}が {動|うご}くよ。1{本|ぽん}で いろいろな {大|おお}きさの ナットを {回|まわ}せるんだ。",
+    "warn": "出典：和英辞典 JMdict 1136050（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet（03788327-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml"
+  },
+  {
+    "draftId": "draft-norimono-3219",
+    "genre": "norimono",
+    "stars": 4,
+    "text": "{横浜|よこはま}を {出|で}た {船|ふね}が {神戸|こうべ}に {着|つ}き、{次|つぎ}は {長崎|ながさき}へ。{途中|とちゅう}の {神戸|こうべ}は {何|なん}と {呼|よ}ぶ？",
+    "correct": "{寄港地|きこうち}",
+    "wrong": [
+      "{出発地|しゅっぱつち}",
+      "{最終目的地|さいしゅうもくてきち}",
+      "{帰着地|きちゃくち}"
+    ],
+    "explanation": "{航海|こうかい}の {途中|とちゅう}で {港|みなと}に {立|た}ち{寄|よ}る ことを 「{寄港|きこう}」と {言|い}うよ。",
+    "warn": "出典：和英辞典 JMdict 1932670、1219700（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-norimono-3220",
+    "genre": "norimono",
+    "stars": 4,
+    "text": "{燃料|ねんりょう}を シリンダーの {中|なか}で {燃|も}やす {仕組|しく}みの {例|れい}は？",
+    "correct": "ガソリンエンジン",
+    "wrong": [
+      "{蒸気|じょうき}タービン",
+      "{蒸気機関車|じょうききかんしゃ}の {機関|きかん}",
+      "{電動|でんどう}モーター"
+    ],
+    "explanation": "シリンダーの {中|なか}で ガソリンと {空気|くうき}の {混合気|こんごうき}を {燃|も}やすと、{膨|ふく}らんだ ガスが ピストンを {押|お}すよ。",
+    "warn": "出典：和英辞典 JMdict 1030950、1040250（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet（03585151-n、03429540-n、03393836-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml"
+  },
+  {
+    "draftId": "draft-norimono-3221",
+    "genre": "norimono",
+    "stars": 4,
+    "text": "{車|くるま}の ドラムブレーキ。ブレーキシューを {押|お}し{付|つ}けるのは どこ？",
+    "correct": "ドラムの {内側|うちがわ}",
+    "wrong": [
+      "ドラムの {外側|そとがわ}",
+      "{車軸|しゃじく}の {両端|りょうたん}",
+      "リムの {側面|そくめん}"
+    ],
+    "explanation": "{車輪|しゃりん}と {一緒|いっしょ}に {回|まわ}る ドラムに、シューが {内側|うちがわ}から {触|ふ}れるよ。その {摩擦|まさつ}で {回転|かいてん}が {遅|おそ}く なるんだ。",
+    "warn": "出典：和英辞典 JMdict 2483820（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet（03254792-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml"
+  },
+  {
+    "draftId": "draft-norimono-3222",
+    "genre": "norimono",
+    "stars": 5,
+    "text": "{飛行艇|ひこうてい}が {水面|すいめん}に {下|お}りた とき、{機体|きたい}を {浮|う}かせる {主|おも}な {部分|ぶぶん}は？",
+    "correct": "{胴体|どうたい}そのもの",
+    "wrong": [
+      "{主翼|しゅよく}の {先端|せんたん}",
+      "{胴体|どうたい}の {下|した}の フロート",
+      "{水平尾翼|すいへいびよく}"
+    ],
+    "explanation": "{胴体|どうたい}の {底|そこ}が {船|ふね}のように {水|みず}に {浸|つ}かるんだ。{胴体|どうたい}の {下|した}に {浮|う}きを {付|つ}ける フロート{機|き}とは そこが {違|ちが}うよ。",
+    "warn": "出典：和英辞典 JMdict 1689870（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet（03378457-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml"
+  },
+  {
+    "draftId": "draft-norimono-3223",
+    "genre": "norimono",
+    "stars": 5,
+    "text": "{自転車|じてんしゃ}の {後輪|こうりん}で チェーンと かみ{合|あ}う {歯|は}の ある {部品|ぶひん}は？",
+    "correct": "スプロケット",
+    "wrong": [
+      "シフトレバー",
+      "クランクアーム",
+      "フリーハブ"
+    ],
+    "explanation": "{歯|は}が チェーンの {隙間|すきま}に {入|はい}るんだ。チェーンが {動|うご}くと この {部品|ぶひん}も {回|まわ}るよ。",
+    "warn": "出典：和英辞典 JMdict 2497460（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet（04296828-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml"
+  },
+  {
+    "draftId": "draft-norimono-3224",
+    "genre": "norimono",
+    "stars": 5,
+    "text": "{電気式|でんきしき}ディーゼル{機関車|きかんしゃ}。{走|はし}る ための {電力|でんりょく}は どう {得|え}る？",
+    "correct": "エンジンで {作|つく}る",
+    "wrong": [
+      "{架線|かせん}から {受|う}け{取|と}る",
+      "{第三軌条|だいさんきじょう}から {取|と}る",
+      "{駅|えき}で {充電|じゅうでん}して おく"
+    ],
+    "explanation": "{車内|しゃない}の ディーゼルエンジンで {発電機|はつでんき}を {回|まわ}すよ。{作|つく}った {電気|でんき}で モーターを {動|うご}かして {走|はし}るんだ。",
+    "warn": "出典：和英辞典 JMdict 1965990、2396810（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet（03197944-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml"
+  },
+  {
+    "draftId": "draft-norimono-3225",
+    "genre": "norimono",
+    "stars": 5,
+    "text": "{昔|むかし}の {船|ふね}で、{結|むす}び{目|め}の ある {綱|つな}と {浮|う}きを {使|つか}う 「{測程器|そくていき}」。{測|はか}ったのは？",
+    "correct": "{船|ふね}の {速|はや}さ",
+    "wrong": [
+      "{海|うみ}の {深|ふか}さ",
+      "{波|なみ}の {高|たか}さ",
+      "{風|かぜ}の {向|む}き"
+    ],
+    "explanation": "{同|おな}じ {時間|じかん}に {船|ふね}から {繰|く}り{出|だ}された {綱|つな}が {長|なが}いほど、{船|ふね}が {速|はや}く {進|すす}んだと {分|わ}かるんだ。",
+    "warn": "出典：和英辞典 JMdict 1825970（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet（03691984-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml"
+  }
+]

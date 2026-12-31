@@ -3488,3 +3488,95 @@
     animation: face-cast calc(var(--ally-duration) * 0.38) ease-out both;
   }
 }
+
+/* シャッフルも通常札と同じ2段。短い画面でも答えの位置を動かさない。 */
+/* ジャンルを伏せた札。通常の枠の高さと、選び星での選択表示を保つ。 */
+.battle .cmd .gbtn.shuffle-btn {
+  --ocean: linear-gradient(170deg, #355e77, #23445c 49%, #142b40 95%);
+  --raised:
+    inset 0 0 0 1px #392414, inset 0 2px 2px #fff7dc55, inset 0 -4px 0 #25130366, 0 2px 0 #41270c,
+    0 3px 5px #0009;
+  color: #fff6db;
+  grid-template-columns: clamp(24px, 7.6vw, 32px) max-content;
+  align-content: center;
+  justify-content: center;
+  gap: 1px clamp(3px, 1.2vw, 7px);
+  padding: 3px 2px 5px;
+  text-shadow: 0 1px 1px #140f0b;
+  overflow: hidden;
+}
+.shuffle-deck {
+  grid-row: 1;
+}
+.shuffle-deck svg {
+  display: block;
+  width: 100%;
+}
+.shuffle-heading {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+.battle .cmd .shuffle-btn .gbtn-name {
+  font-size: clamp(14px, 4.4vw, 17px);
+  color: inherit;
+}
+.battle .cmd .shuffle-heading .q-stars {
+  font-size: clamp(13px, 3.9vw, 16px);
+  letter-spacing: 0;
+  color: #ffdc82;
+  text-shadow: inherit;
+}
+.shuffle-bonus {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: #ffe6a6;
+  font-size: clamp(12px, 3.55vw, 15px);
+  white-space: nowrap;
+}
+/* 選び星の窓は通常のコマンドより狭い。選択済みの札には点線だけを残す。 */
+.battle .eb-grid .shuffle-btn.eb-picked {
+  --raised: inset 0 0 0 1px #392414;
+}
+@media (max-width: 430px) {
+  .battle .eb-grid .gbtn.shuffle-btn {
+    grid-template-columns: max-content;
+    gap: 2px;
+  }
+  .eb-grid .shuffle-deck {
+    display: none;
+  }
+  .eb-grid .shuffle-bonus {
+    grid-column: 1;
+    font-size: clamp(11px, 3.45vw, 13px);
+  }
+  .battle .eb-grid .shuffle-btn .gbtn-name {
+    font-size: 13px;
+  }
+  .eb-grid .shuffle-heading {
+    justify-content: center;
+  }
+}
+.eb-shuffle-off {
+  grid-column: 1 / -1;
+  color: #ffe5a4;
+  text-align: center;
+  font-size: 12px;
+}
+.shuffle-rate {
+  color: #a5ffdd;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shuffle-reveal {
+    transform-origin: left center;
+    animation: shuffle-open 0.32s ease-out;
+  }
+}
+@keyframes shuffle-open {
+  from {
+    transform: perspective(320px) rotateX(-90deg);
+  }
+  to {
+    transform: none;
+  }
+}

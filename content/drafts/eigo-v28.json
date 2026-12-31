@@ -1,0 +1,352 @@
+[
+  {
+    "draftId": "draft-eigo-2801",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "{公園|こうえん}に a skateboard を {持|も}って いくよ。どれ？",
+    "correct": "スケートボード",
+    "wrong": [
+      "バット",
+      "ラケット",
+      "フリスビー"
+    ],
+    "explanation": "skateboard は、{車輪|しゃりん}の {付|つ}いた {板|いた}に {乗|の}って {滑|すべ}る {道具|どうぐ}だよ。",
+    "warn": "出典：Cambridge Dictionary「skateboard」 https://dictionary.cambridge.org/ja/dictionary/english-japanese/skateboard"
+  },
+  {
+    "draftId": "draft-eigo-2802",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "{表彰式|ひょうしょうしき}で a medal を もらったよ。どれかな？",
+    "correct": "メダル",
+    "wrong": [
+      "トロフィー",
+      "{賞状|しょうじょう}",
+      "{花束|はなたば}"
+    ],
+    "explanation": "medal は メダル。{金|きん}メダルは a gold medal だよ。",
+    "warn": "出典：Cambridge Dictionary「medal」 https://dictionary.cambridge.org/ja/dictionary/english-japanese/medal"
+  },
+  {
+    "draftId": "draft-eigo-2826",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "Put on your helmet. {身|み}に {着|つ}けるのは？",
+    "correct": "ヘルメット",
+    "wrong": [
+      "ベルト",
+      "マフラー",
+      "エプロン"
+    ],
+    "explanation": "helmet は {頭|あたま}を {守|まも}る ために かぶる ヘルメットだよ。",
+    "warn": "出典：Cambridge Dictionary「helmet」 https://dictionary.cambridge.org/dictionary/english-japanese/helmet"
+  },
+  {
+    "draftId": "draft-eigo-2804",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "お{弁当|べんとう}に broccoli が {入|はい}って いたよ。どの {野菜|やさい}？",
+    "correct": "ブロッコリー",
+    "wrong": [
+      "ミニトマト",
+      "カボチャ",
+      "ニンジン"
+    ],
+    "explanation": "broccoli は、{小|ちい}さな つぼみが {集|あつ}まった ブロッコリーだよ。",
+    "warn": "出典：Cambridge Dictionary「broccoli」 https://dictionary.cambridge.org/ja/dictionary/english-japanese/broccoli"
+  },
+  {
+    "draftId": "draft-eigo-2805",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "{旅行|りょこう}に jeans を {持|も}って きたよ。{体|からだ}の どこを {覆|おお}う {服|ふく}？",
+    "correct": "{腰|こし}から {下|した}",
+    "wrong": [
+      "{頭|あたま}",
+      "{首|くび}",
+      "{手|て}"
+    ],
+    "explanation": "jeans は デニムの ズボン。1{本|ぽん}でも jeans と {言|い}うよ。",
+    "warn": "出典：Cambridge Dictionary「jeans」 https://dictionary.cambridge.org/ja/dictionary/english-japanese/jeans"
+  },
+  {
+    "draftId": "draft-eigo-2827",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "new sneakers を {買|か}ったよ。{買|か}ったのは どれ？",
+    "correct": "{運動靴|うんどうぐつ}",
+    "wrong": [
+      "{手袋|てぶくろ}",
+      "{靴下|くつした}",
+      "{水着|みずぎ}"
+    ],
+    "explanation": "sneakers は スニーカーの こと。{底|そこ}が ゴムで できた {軽|かる}い {靴|くつ}だよ。",
+    "warn": "出典：Cambridge Dictionary「sneaker」 https://dictionary.cambridge.org/dictionary/english-japanese/sneaker"
+  },
+  {
+    "draftId": "draft-eigo-2807",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "{先生|せんせい}が white chalk を {使|つか}ったよ。{使|つか}ったのは どれ？",
+    "correct": "チョーク",
+    "wrong": [
+      "{紙|かみ}",
+      "{絵|え}の{具|ぐ}",
+      "ペン"
+    ],
+    "explanation": "chalk は {黒板|こくばん}などに {字|じ}を {書|か}く チョークだよ。",
+    "warn": "出典：Cambridge Dictionary「chalk」 https://dictionary.cambridge.org/ja/dictionary/english-japanese/chalk"
+  },
+  {
+    "draftId": "draft-eigo-2808",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "red boots を {履|は}いたよ。どの {履物|はきもの}？",
+    "correct": "{赤|あか}い ブーツ",
+    "wrong": [
+      "{赤|あか}い サンダル",
+      "{青|あお}い ブーツ",
+      "{青|あお}い サンダル"
+    ],
+    "explanation": "red は {赤|あか}。boot は {足首|あしくび}の {上|うえ}まで {覆|おお}う {靴|くつ}だよ。",
+    "warn": "出典：Cambridge Dictionary「boot」 https://dictionary.cambridge.org/ja/dictionary/english-japanese/boot"
+  },
+  {
+    "draftId": "draft-eigo-2828",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "お{昼|ひる}は a cucumber sandwich。{何|なに}を はさんだ サンドイッチ？",
+    "correct": "キュウリ",
+    "wrong": [
+      "ハム",
+      "チーズ",
+      "{卵|たまご}"
+    ],
+    "explanation": "cucumber は キュウリ。{具|ぐ}の {名前|なまえ}を sandwich の {前|まえ}に {置|お}いて いるよ。",
+    "warn": "出典：プログレッシブ英和中辞典「cucumber」 https://kotobank.jp/ejword/cucumber"
+  },
+  {
+    "draftId": "draft-eigo-2810",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "I wake up at six. 6{時|じ}に どう する？",
+    "correct": "{目|め}を {覚|さ}ます",
+    "wrong": [
+      "{家|いえ}を {出|で}る",
+      "{朝食|ちょうしょく}を {食|た}べる",
+      "{顔|かお}を {洗|あら}う"
+    ],
+    "explanation": "wake up は {目|め}を {覚|さ}ます こと。at six は 「6{時|じ}に」という {意味|いみ}だよ。",
+    "warn": "出典：Cambridge Dictionary「wake up」 https://dictionary.cambridge.org/ja/dictionary/english-japanese/wake-up"
+  },
+  {
+    "draftId": "draft-eigo-2811",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "{買|か}い{物|もの}メモに toothpaste。{何|なに}を {買|か}う？",
+    "correct": "{歯|は}みがき{粉|こ}",
+    "wrong": [
+      "{歯|は}ブラシ",
+      "せっけん",
+      "シャンプー"
+    ],
+    "explanation": "tooth は {歯|は}。toothpaste は {歯|は}を みがく ときに {使|つか}う {歯|は}みがき{粉|こ}だよ。",
+    "warn": "出典：Cambridge Dictionary「toothpaste」 https://dictionary.cambridge.org/ja/dictionary/english-japanese/toothpaste"
+  },
+  {
+    "draftId": "draft-eigo-2812",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "I took my medicine. {何|なに}を した？",
+    "correct": "{薬|くすり}を {飲|の}んだ",
+    "wrong": [
+      "{熱|ねつ}を {測|はか}った",
+      "{病院|びょういん}に {行|い}った",
+      "{薬|くすり}を {買|か}った"
+    ],
+    "explanation": "medicine は {薬|くすり}。{薬|くすり}を {飲|の}む ときには take を {使|つか}うよ。",
+    "warn": "出典：Cambridge Dictionary「medicine」 https://dictionary.cambridge.org/ja/dictionary/english-japanese/medicine"
+  },
+  {
+    "draftId": "draft-eigo-2813",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "My older brother is shy. {兄|あに}は どんな {人|ひと}？",
+    "correct": "{恥|は}ずかしがり{屋|や}",
+    "wrong": [
+      "おしゃべり",
+      "{力持|ちからも}ち",
+      "せっかち"
+    ],
+    "explanation": "shy は、{人前|ひとまえ}で {恥|は}ずかしがる {様子|ようす}を {表|あらわ}すよ。",
+    "warn": "出典：Cambridge Dictionary「shy」 https://dictionary.cambridge.org/ja/dictionary/english-japanese/shy"
+  },
+  {
+    "draftId": "draft-eigo-2814",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "a famous singer って、どんな {歌手|かしゅ}？",
+    "correct": "{有名|ゆうめい}な {歌手|かしゅ}",
+    "wrong": [
+      "{若|わか}い {歌手|かしゅ}",
+      "{声|こえ}が {高|たか}い {歌手|かしゅ}",
+      "{外国|がいこく}の {歌手|かしゅ}"
+    ],
+    "explanation": "famous は、たくさんの {人|ひと}に {知|し}られて いる という {意味|いみ}だよ。",
+    "warn": "出典：Cambridge Dictionary「famous」 https://dictionary.cambridge.org/ja/dictionary/english-japanese/famous"
+  },
+  {
+    "draftId": "draft-eigo-2815",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "We sailed to the island. {島|しま}まで {何|なに}で {行|い}った？",
+    "correct": "{船|ふね}",
+    "wrong": [
+      "{飛行機|ひこうき}",
+      "{車|くるま}",
+      "{電車|でんしゃ}"
+    ],
+    "explanation": "sail は {船|ふね}で {進|すす}む こと。sailed は {過去|かこ}の {出来事|できごと}を {表|あらわ}すよ。",
+    "warn": "出典：Cambridge Dictionary「sail」 https://dictionary.cambridge.org/dictionary/english-japanese/sail"
+  },
+  {
+    "draftId": "draft-eigo-2816",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "Don't give up! {試合中|しあいちゅう}の {友達|ともだち}に なんと {声|こえ}を {掛|か}けた？",
+    "correct": "あきらめないで",
+    "wrong": [
+      "{急|いそ}がないで",
+      "{怒|おこ}らないで",
+      "{振|ふ}り{返|かえ}らないで"
+    ],
+    "explanation": "give up は あきらめる こと。Don't を {付|つ}けて、あきらめないで と {励|はげ}まして いるよ。",
+    "warn": "出典：Cambridge Dictionary「give up」 https://dictionary.cambridge.org/ja/dictionary/english-japanese/give-up"
+  },
+  {
+    "draftId": "draft-eigo-2817",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "Please sweep the floor. {床|ゆか}を どう して ほしい？",
+    "correct": "{掃|は}いて ほしい",
+    "wrong": [
+      "{拭|ふ}いて ほしい",
+      "{磨|みが}いて ほしい",
+      "ぬらして ほしい"
+    ],
+    "explanation": "sweep は、ほうきなどで ごみを {掃|は}く ことだよ。",
+    "warn": "出典：Cambridge Dictionary「sweep」 https://dictionary.cambridge.org/ja/dictionary/english-japanese/sweep"
+  },
+  {
+    "draftId": "draft-eigo-2818",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "Weigh this box. {箱|はこ}の {何|なに}を {調|しら}べる？",
+    "correct": "{重|おも}さ",
+    "wrong": [
+      "{高|たか}さ",
+      "{幅|はば}",
+      "{中身|なかみ}"
+    ],
+    "explanation": "weigh の {後|あと}に {物|もの}の {名前|なまえ}が {来|く}ると、その {重|おも}さを {量|はか}る という {意味|いみ}に なるよ。",
+    "warn": "出典：Cambridge Dictionary「weigh」 https://dictionary.cambridge.org/ja/dictionary/english-japanese/weigh"
+  },
+  {
+    "draftId": "draft-eigo-2819",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "Can I try this on? {服屋|ふくや}さんで したい ことは？",
+    "correct": "{試着|しちゃく}する",
+    "wrong": [
+      "{取|と}り{替|か}える",
+      "{予約|よやく}する",
+      "{返品|へんぴん}する"
+    ],
+    "explanation": "try と on の {間|あいだ}に、{試|ため}しに {着|き}て みたい {物|もの}を {入|い}れて いるよ。",
+    "warn": "出典：Cambridge Dictionary「try on」 https://dictionary.cambridge.org/dictionary/english-japanese/try-on"
+  },
+  {
+    "draftId": "draft-eigo-2820",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "I took part in the race. {意味|いみ}が {一番|いちばん} {近|ちか}いのは？",
+    "correct": "レースに {出|で}た",
+    "wrong": [
+      "レースを {見|み}た",
+      "レースを {延期|えんき}した",
+      "レースを {欠場|けつじょう}した"
+    ],
+    "explanation": "take part in は {参加|さんか}する こと。took は take の {過去形|かこけい}だよ。",
+    "warn": "出典：Cambridge Dictionary「part」 https://dictionary.cambridge.org/ja/dictionary/english-japanese/part"
+  },
+  {
+    "draftId": "draft-eigo-2821",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "I look forward to the trip. {旅行|りょこう}を どう {思|おも}って いる？",
+    "correct": "{楽|たの}しみだ",
+    "wrong": [
+      "{心配|しんぱい}だ",
+      "{面倒|めんどう}だ",
+      "{退屈|たいくつ}だ"
+    ],
+    "explanation": "look forward to は、これからの ことを {楽|たの}しみに する ときに {使|つか}うよ。",
+    "warn": "出典：Cambridge Dictionary「look forward to」 https://dictionary.cambridge.org/dictionary/english-japanese/look-forward-to"
+  },
+  {
+    "draftId": "draft-eigo-2822",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "I no longer play tennis. テニスを どう したの？",
+    "correct": "もう やめた",
+    "wrong": [
+      "ずっと {続|つづ}けて いる",
+      "{今|いま} {始|はじ}めた",
+      "{今日|きょう}は {休|やす}んだ"
+    ],
+    "explanation": "no longer は、{前|まえ}は して いたけれど {今|いま}は もう して いない という ことだよ。",
+    "warn": "出典：Cambridge Dictionary「no longer」 https://dictionary.cambridge.org/ja/dictionary/english/no-longer"
+  },
+  {
+    "draftId": "draft-eigo-2823",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "We had tea instead of milk. {飲|の}んだのは？",
+    "correct": "お{茶|ちゃ}だけ",
+    "wrong": [
+      "{牛乳|ぎゅうにゅう}だけ",
+      "{両方|りょうほう}",
+      "どちらでも ない"
+    ],
+    "explanation": "instead of は 「〜の {代|か}わりに」。{牛乳|ぎゅうにゅう}の {代|か}わりに お{茶|ちゃ}を {飲|の}んだよ。",
+    "warn": "出典：Cambridge Dictionary「instead」 https://dictionary.cambridge.org/ja/dictionary/english-japanese/instead"
+  },
+  {
+    "draftId": "draft-eigo-2824",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "We have a lot in common. {私|わたし}たちに ついて {何|なん}と {言|い}って いる？",
+    "correct": "{共通点|きょうつうてん}が {多|おお}い",
+    "wrong": [
+      "よく けんかする",
+      "{毎日|まいにち} {会|あ}う",
+      "{家|いえ}が {近|ちか}い"
+    ],
+    "explanation": "have ～ in common は、{同|おな}じ {所|ところ}が ある という {意味|いみ}だよ。",
+    "warn": "出典：Cambridge Dictionary「common」 https://dictionary.cambridge.org/ja/dictionary/english-japanese/common"
+  },
+  {
+    "draftId": "draft-eigo-2825",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "Bring at least three pens. ペンの {本数|ほんすう}の {条件|じょうけん}は？",
+    "correct": "3{本以上|ぼんいじょう}",
+    "wrong": [
+      "3{本以下|ぼんいか}",
+      "3{本|ぼん}だけ",
+      "3{本未満|ぼんみまん}"
+    ],
+    "explanation": "at least は 「{少|すく}なくとも」。3{本|ぼん}か、それより {多|おお}く {持|も}って いくよ。",
+    "warn": "出典：Cambridge Dictionary「least」 https://dictionary.cambridge.org/ja/dictionary/english-japanese/least"
+  }
+]

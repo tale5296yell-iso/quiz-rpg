@@ -1,0 +1,352 @@
+[
+  {
+    "draftId": "draft-chiri-3801",
+    "genre": "chiri",
+    "stars": 1,
+    "text": "{浜辺|はまべ}で {砂山|すなやま}を {作|つく}るよ。{何|なに}を {集|あつ}める？",
+    "correct": "{砂|すな}",
+    "wrong": [
+      "{貝殻|かいがら}",
+      "{流木|りゅうぼく}",
+      "{海藻|かいそう}"
+    ],
+    "explanation": "すくって {積|つ}み{上|あ}げると、{小|ちい}さな {山|やま}が できるね。",
+    "warn": "出典：和英辞典 JMdict 1754460（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-chiri-3802",
+    "genre": "chiri",
+    "stars": 1,
+    "text": "{森林公園|しんりんこうえん}を {散歩|さんぽ}。{何|なに}が たくさん {生|は}えて いる？",
+    "correct": "{木|き}",
+    "wrong": [
+      "イネ",
+      "ワカメ",
+      "ムギ"
+    ],
+    "explanation": "{森|もり}の {中|なか}を {歩|ある}いたり、{木陰|こかげ}で {休|やす}んだり できるよ。",
+    "warn": "出典：和英辞典 JMdict 1814350・1362530（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-chiri-3803",
+    "genre": "chiri",
+    "stars": 1,
+    "text": "{地図|ちず}で {確|たし}かめる 「{東西南北|とうざいなんぼく}」。{何|なに}の こと？",
+    "correct": "{方角|ほうがく}",
+    "wrong": [
+      "{季節|きせつ}",
+      "{天気|てんき}",
+      "{時刻|じこく}"
+    ],
+    "explanation": "{東|ひがし}、{西|にし}、{南|みなみ}、{北|きた}の {四|よっ}つだよ。どちらに {進|すす}むか {伝|つた}えるのに {便利|べんり}だね。",
+    "warn": "出典：和英辞典 JMdict 1447930・1516950（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-chiri-3804",
+    "genre": "chiri",
+    "stars": 1,
+    "text": "{大海原|おおうなばら}に {出|で}たよ。{何|なに}が {広|ひろ}がって いる？",
+    "correct": "{海|うみ}",
+    "wrong": [
+      "{畑|はたけ}",
+      "{森|もり}",
+      "{草原|そうげん}"
+    ],
+    "explanation": "{見渡|みわた}す {限|かぎ}り {波|なみ}が {続|つづ}く ような、{広|ひろ}い {海|うみ}の ことだよ。",
+    "warn": "出典：和英辞典 JMdict 1786160（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-chiri-3805",
+    "genre": "chiri",
+    "stars": 2,
+    "text": "{学校|がっこう}の {裏|うら}の 「{雑木林|ぞうきばやし}」。{木|き}の {種類|しゅるい}は？",
+    "correct": "いろいろ {交|ま}じる",
+    "wrong": [
+      "マツばかり",
+      "スギばかり",
+      "サクラばかり"
+    ],
+    "explanation": "{葉|は}の {形|かたち}や {木|き}の {皮|かわ}の {模様|もよう}を {見比|みくら}べると、{違|ちが}いが {分|わ}かるよ。",
+    "warn": "出典：和英辞典 JMdict 1299570（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-chiri-3806",
+    "genre": "chiri",
+    "stars": 2,
+    "text": "ウクライナの {国旗|こっき}。{上|うえ}は {青|あお}。{下|した}は {何色|なにいろ}？",
+    "correct": "{黄色|きいろ}",
+    "wrong": [
+      "{白色|しろいろ}",
+      "{赤色|あかいろ}",
+      "{緑色|みどりいろ}"
+    ],
+    "explanation": "{横|よこ}に {長|なが}い {帯|おび}が {上下|じょうげ}に {並|なら}ぶよ。{二|ふた}つの {帯|おび}は {同|おな}じ {幅|はば}だよ。",
+    "warn": "出典：公開国旗図集 Country Flags https://raw.githubusercontent.com/hjnilsson/country-flags/master/svg/ua.svg"
+  },
+  {
+    "draftId": "draft-chiri-3807",
+    "genre": "chiri",
+    "stars": 2,
+    "text": "{町|まち}の 「{住宅街|じゅうたくがい}」に {多|おお}いのは？",
+    "correct": "マンションや {一軒家|いっけんや}",
+    "wrong": [
+      "{工場|こうじょう}や {倉庫|そうこ}",
+      "{田|た}んぼや {畑|はたけ}",
+      "{牧場|ぼくじょう}や {牛舎|ぎゅうしゃ}"
+    ],
+    "explanation": "{人|ひと}が {暮|く}らす {家|いえ}が {集|あつ}まって いる {所|ところ}だよ。",
+    "warn": "出典：和英辞典 JMdict 1334160（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-chiri-3808",
+    "genre": "chiri",
+    "stars": 2,
+    "text": "「{起伏|きふく}の {多|おお}い {土地|とち}」を {歩|ある}くと どう なる？",
+    "correct": "{坂|さか}を {上|のぼ}ったり {下|くだ}ったり",
+    "wrong": [
+      "{平|たい}らな {道|みち}が {続|つづ}く",
+      "ずっと {下|くだ}り{坂|ざか}が {続|つづ}く",
+      "ずっと {上|のぼ}り{坂|ざか}が {続|つづ}く"
+    ],
+    "explanation": "{高|たか}い {所|ところ}と {低|ひく}い {所|ところ}が {交互|こうご}に あるんだね。",
+    "warn": "出典：和英辞典 JMdict 1223930（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-chiri-3809",
+    "genre": "chiri",
+    "stars": 2,
+    "text": "{長崎市|ながさきし}から {九州|きゅうしゅう}の {中|なか}を {旅|たび}するよ。{行|い}き{先|さき}は どれ？",
+    "correct": "{大分市|おおいたし}",
+    "wrong": [
+      "{高松市|たかまつし}",
+      "{松山市|まつやまし}",
+      "{高知市|こうちし}"
+    ],
+    "explanation": "{長崎市|ながさきし}から {東|ひがし}の ほうへ {進|すす}むよ。ほかの {三|みっ}つは {四国|しこく}だね。",
+    "warn": "出典：地図資料 Natural Earth（都市の位置・所属） https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places.geojson"
+  },
+  {
+    "draftId": "draft-chiri-3810",
+    "genre": "chiri",
+    "stars": 2,
+    "text": "{横浜市|よこはまし}から {西|にし}の ほうへ。{着|つ}いたのは？",
+    "correct": "{静岡市|しずおかし}",
+    "wrong": [
+      "{札幌市|さっぽろし}",
+      "{仙台市|せんだいし}",
+      "{釧路市|くしろし}"
+    ],
+    "explanation": "{町|まち}の {中心|ちゅうしん}を {地図|ちず}で {比|くら}べて みよう。ほかの {三|みっ}つは {横浜市|よこはまし}より {東|ひがし}だよ。",
+    "warn": "出典：地図資料 Natural Earth（都市の位置・所属） https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places.geojson"
+  },
+  {
+    "draftId": "draft-chiri-3811",
+    "genre": "chiri",
+    "stars": 3,
+    "text": "{山道|やまみち}の {分岐点|ぶんきてん}に {着|つ}いたよ。{道|みち}は どう なって いる？",
+    "correct": "{進|すす}む {先|さき}を {選|えら}べる",
+    "wrong": [
+      "まっすぐな {一本道|いっぽんみち}",
+      "ここで {行|い}き{止|ど}まり",
+      "{階段|かいだん}に {変|か}わる"
+    ],
+    "explanation": "{進|すす}む {道|みち}を {選|えら}ぶ {所|ところ}だよ。{三|みっ}つ {以上|いじょう}の {道|みち}に {分|わ}かれる ことも あるよ。",
+    "warn": "出典：和英辞典 JMdict 1503370（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-chiri-3812",
+    "genre": "chiri",
+    "stars": 3,
+    "text": "{鳥取市|とっとりし}の {中心|ちゅうしん}から ほぼ {真西|まにし}に ある {町|まち}は？",
+    "correct": "{松江市|まつえし}",
+    "wrong": [
+      "{神戸市|こうべし}",
+      "{高松市|たかまつし}",
+      "{京都市|きょうとし}"
+    ],
+    "explanation": "どちらの {町|まち}も {中心部|ちゅうしんぶ}は {北緯|ほくい}およそ 35.5{度|ど}。{北|きた}が {上|うえ}の {地図|ちず}で、ほぼ {横|よこ}に {並|なら}ぶよ。",
+    "warn": "出典：地図資料 Natural Earth（都市の位置・所属） https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places.geojson"
+  },
+  {
+    "draftId": "draft-chiri-3813",
+    "genre": "chiri",
+    "stars": 3,
+    "text": "りんごの {箱|はこ}に {書|か}かれた 「{産地|さんち}」。どこを {指|さ}す？",
+    "correct": "{育|そだ}てた {所|ところ}",
+    "wrong": [
+      "{箱|はこ}を {作|つく}った {所|ところ}",
+      "{売|う}る {予定|よてい}の {店|みせ}",
+      "{届|とど}ける {先|さき}の {家|いえ}"
+    ],
+    "explanation": "{農作物|のうさくぶつ}なら、その {作物|さくもつ}が とれた {地域|ちいき}の ことだよ。",
+    "warn": "出典：和英辞典 JMdict 1303820（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-chiri-3814",
+    "genre": "chiri",
+    "stars": 3,
+    "text": "{北|きた}から {南|みなみ}へ {並|なら}べると、{仙台|せんだい}と {名古屋|なごや}の {間|あいだ}に {入|はい}るのは？",
+    "correct": "{長野市|ながのし}",
+    "wrong": [
+      "{盛岡市|もりおかし}",
+      "{神戸市|こうべし}",
+      "{広島市|ひろしまし}"
+    ],
+    "explanation": "{町|まち}の {中心|ちゅうしん}は {北緯|ほくい}およそ 37{度|ど}。{仙台|せんだい}は およそ 38{度|ど}、{名古屋|なごや}は およそ 35{度|ど}だよ。",
+    "warn": "出典：地図資料 Natural Earth（都市の位置・所属） https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places.geojson"
+  },
+  {
+    "draftId": "draft-chiri-3815",
+    "genre": "chiri",
+    "stars": 3,
+    "text": "オーストラリアの この 4{組|くみ}で、{東西|とうざい}に {最|もっと}も {離|はな}れた {町|まち}の {組|く}み{合|あ}わせは？",
+    "correct": "パースと シドニー",
+    "wrong": [
+      "パースと メルボルン",
+      "シドニーと ブリスベン",
+      "メルボルンと ブリスベン"
+    ],
+    "explanation": "パースは {西|にし}に あるよ。{東|ひがし}に ある シドニーは、メルボルンより さらに {東|ひがし}だよ。",
+    "warn": "出典：地図資料 Natural Earth（都市の位置・所属） 経度差は正答から順に約35.3、29.1、1.8、8.1度 https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places.geojson"
+  },
+  {
+    "draftId": "draft-chiri-3816",
+    "genre": "chiri",
+    "stars": 3,
+    "text": "「{幹線道路|かんせんどうろ}」とは、どんな {道|みち}の こと？",
+    "correct": "{交通|こうつう}の {中心|ちゅうしん}に なる {道|みち}",
+    "wrong": [
+      "{家|いえ}の {間|あいだ}の {細|ほそ}い {路地|ろじ}",
+      "{森|もり}を {歩|ある}く {遊歩道|ゆうほどう}",
+      "{畑|はたけ}の {間|あいだ}の あぜ{道|みち}"
+    ],
+    "explanation": "{木|き}の {幹|みき}に {枝|えだ}が つながる ように、たくさんの {道|みち}が つながる {大事|だいじ}な {道路|どうろ}だよ。",
+    "warn": "出典：和英辞典 JMdict 1212150（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-chiri-3817",
+    "genre": "chiri",
+    "stars": 4,
+    "text": "タイと {陸|りく}で {接|せっ}する {国|くに}で、インドとも {国境|こっきょう}を {接|せっ}するのは？",
+    "correct": "ミャンマー",
+    "wrong": [
+      "ラオス",
+      "マレーシア",
+      "カンボジア"
+    ],
+    "explanation": "ほかに {中国|ちゅうごく}、バングラデシュ、ラオスとも {国境|こっきょう}を {接|せっ}して いるよ。",
+    "warn": "出典：各国の地理データ Countries https://raw.githubusercontent.com/mledoze/countries/master/countries.json"
+  },
+  {
+    "draftId": "draft-chiri-3818",
+    "genre": "chiri",
+    "stars": 4,
+    "text": "フランスの {三|みっ}つの {都市|とし}を {北|きた}から {並|なら}べると？",
+    "correct": "パリ、リヨン、ニース",
+    "wrong": [
+      "リヨン、パリ、ニース",
+      "パリ、ニース、リヨン",
+      "ニース、リヨン、パリ"
+    ],
+    "explanation": "{中心部|ちゅうしんぶ}の {緯度|いど}は {北|きた}から {順|じゅん}に、{北緯|ほくい}およそ 49{度|ど}、46{度|ど}、44{度|ど}だよ。",
+    "warn": "出典：地図資料 Natural Earth（都市の位置・所属） https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places.geojson"
+  },
+  {
+    "draftId": "draft-chiri-3819",
+    "genre": "chiri",
+    "stars": 4,
+    "text": "ケニアとの {間|あいだ}に {国境|こっきょう}が 「ない」 {国|くに}は？",
+    "correct": "ザンビア",
+    "wrong": [
+      "タンザニア",
+      "ウガンダ",
+      "エチオピア"
+    ],
+    "explanation": "ケニアから タンザニアを {越|こ}えた {先|さき}に あるよ。",
+    "warn": "出典：各国の地理データ Countries https://raw.githubusercontent.com/mledoze/countries/master/countries.json"
+  },
+  {
+    "draftId": "draft-chiri-3820",
+    "genre": "chiri",
+    "stars": 4,
+    "text": "アメリカの 4{都市|とし}で、{中心部|ちゅうしんぶ}が {最|もっと}も {東|ひがし}に あるのは？",
+    "correct": "ボストン",
+    "wrong": [
+      "シカゴ",
+      "ニューヨーク",
+      "ロサンゼルス"
+    ],
+    "explanation": "{西経|せいけい}およそ 71{度|ど}。ニューヨークは {西経|せいけい}およそ 74{度|ど}で、{少|すこ}し {西|にし}だよ。",
+    "warn": "出典：地図資料 Natural Earth（都市の位置・所属） https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places.geojson"
+  },
+  {
+    "draftId": "draft-chiri-3821",
+    "genre": "chiri",
+    "stars": 4,
+    "text": "ブルガリアの {首都|しゅと}は？",
+    "correct": "ソフィア",
+    "wrong": [
+      "ブカレスト",
+      "ベオグラード",
+      "アテネ"
+    ],
+    "explanation": "ほかの {三|みっ}つは、どれも ブルガリアの {隣|となり}の {国|くに}の {首都|しゅと}だよ。",
+    "warn": "出典：各国の地理データ Countries https://raw.githubusercontent.com/mledoze/countries/master/countries.json"
+  },
+  {
+    "draftId": "draft-chiri-3822",
+    "genre": "chiri",
+    "stars": 4,
+    "text": "{九州|きゅうしゅう}で、{長崎市|ながさきし}の {中心|ちゅうしん}と ほぼ {同|おな}じ {緯度|いど}に {中心部|ちゅうしんぶ}が あるのは？",
+    "correct": "{熊本市|くまもとし}",
+    "wrong": [
+      "{福岡市|ふくおかし}",
+      "{鹿児島市|かごしまし}",
+      "{宮崎市|みやざきし}"
+    ],
+    "explanation": "どちらも {北緯|ほくい}およそ 32.8{度|ど}。{二|ふた}つの {町|まち}の {中心|ちゅうしん}を {結|むす}ぶと、ほぼ {真横|まよこ}に {線|せん}が {引|ひ}けるね。",
+    "warn": "出典：地図資料 Natural Earth（都市の位置・所属） https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places.geojson"
+  },
+  {
+    "draftId": "draft-chiri-3823",
+    "genre": "chiri",
+    "stars": 5,
+    "text": "アフリカの {国|くに}で、{首都|しゅと}が リーブルヴィルなのは？",
+    "correct": "ガボン",
+    "wrong": [
+      "カメルーン",
+      "マリ",
+      "ガーナ"
+    ],
+    "explanation": "カメルーン、コンゴ{共和国|きょうわこく}、{赤道|せきどう}ギニアと {国境|こっきょう}を {接|せっ}して いるよ。",
+    "warn": "出典：各国の地理データ Countries https://raw.githubusercontent.com/mledoze/countries/master/countries.json"
+  },
+  {
+    "draftId": "draft-chiri-3824",
+    "genre": "chiri",
+    "stars": 5,
+    "text": "ケニアと タンザニアと ウガンダ。{三|みっ}つの {国|くに}に {共通|きょうつう}する お{金|かね}の {単位|たんい}は？",
+    "correct": "シリング",
+    "wrong": [
+      "ディナール",
+      "フラン",
+      "ランド"
+    ],
+    "explanation": "{単位|たんい}の {名前|なまえ}は {同|おな}じでも、{国|くに}ごとに {別々|べつべつ}の {通貨|つうか}だよ。",
+    "warn": "出典：各国の地理データ Countries https://raw.githubusercontent.com/mledoze/countries/master/countries.json"
+  },
+  {
+    "draftId": "draft-chiri-3825",
+    "genre": "chiri",
+    "stars": 5,
+    "text": "マドリードから リスボンへ。{町|まち}の {中心部|ちゅうしんぶ}の {緯度|いど}は どう {変|か}わる？",
+    "correct": "{約|やく}2{度|ど} {低|ひく}く なる",
+    "wrong": [
+      "{約|やく}2{度|ど} {高|たか}く なる",
+      "{約|やく}10{度|ど} {低|ひく}く なる",
+      "{約|やく}10{度|ど} {高|たか}く なる"
+    ],
+    "explanation": "{北緯|ほくい}およそ 40.4{度|ど}から 38.7{度|ど}へ。スペインから ポルトガルへ {少|すこ}し {南|みなみ}に {移動|いどう}するよ。",
+    "warn": "出典：地図資料 Natural Earth（都市の位置・所属） https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places.geojson"
+  }
+]

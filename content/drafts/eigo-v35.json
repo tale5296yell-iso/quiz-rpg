@@ -1,0 +1,352 @@
+[
+  {
+    "draftId": "draft-eigo-3501",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "{果物|くだもの}の {絵|え}に mango。どれかな？",
+    "correct": "マンゴー",
+    "wrong": [
+      "パイナップル",
+      "バナナ",
+      "メロン"
+    ],
+    "explanation": "ジュースに すると、mango juice と {言|い}うよ。",
+    "warn": "出典：和英辞典 JMdict 1130020・1065950（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3502",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "「コンサート」と {書|か}いて あるのは？",
+    "correct": "concert",
+    "wrong": [
+      "festival",
+      "picnic",
+      "parade"
+    ],
+    "explanation": "{音楽会|おんがくかい}の ことだよ。{最初|さいしょ}の {文字|もじ}は c だね。",
+    "warn": "出典：和英辞典 JMdict 1051970・1183740（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3503",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "{鳥|とり}の カードで flamingo を {探|さが}そう。どれ？",
+    "correct": "フラミンゴ",
+    "wrong": [
+      "ペンギン",
+      "インコ",
+      "ダチョウ"
+    ],
+    "explanation": "{日本語|にほんご}の フラミンゴと {音|おと}が {似|に}て いるね。",
+    "warn": "出典：和英辞典 JMdict 2034210（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3504",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "{車|くるま}に POLICE の {文字|もじ}。どこの {車|くるま}？",
+    "correct": "{警察|けいさつ}",
+    "wrong": [
+      "{消防署|しょうぼうしょ}",
+      "{郵便局|ゆうびんきょく}",
+      "{病院|びょういん}"
+    ],
+    "explanation": "そこで {働|はたら}く {警察官|けいさつかん}は police officer と {言|い}うよ。",
+    "warn": "出典：和英辞典 JMdict 1252390・1252400（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3505",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "I feel sad. どんな {気持|きも}ち？",
+    "correct": "{悲|かな}しい",
+    "wrong": [
+      "うれしい",
+      "びっくりした",
+      "{腹|はら}が {立|た}つ"
+    ],
+    "explanation": "{友達|ともだち}との お{別|わか}れで {涙|なみだ}が {出|で}そうな ときにも {使|つか}えるよ。",
+    "warn": "出典：和英辞典 JMdict 1483190（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3506",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "{庭|にわ}で a spider を {見|み}つけたよ。どれ？",
+    "correct": "クモ",
+    "wrong": [
+      "バッタ",
+      "アリ",
+      "チョウ"
+    ],
+    "explanation": "{糸|いと}で {作|つく}った クモの {巣|す}は spider web と {言|い}うよ。",
+    "warn": "出典：和英辞典 JMdict 1421960・1939780（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3507",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "お{店|みせ}で a paper bag。どんな {袋|ふくろ}？",
+    "correct": "{紙|かみ}の {袋|ふくろ}",
+    "wrong": [
+      "{布|ぬの}の {袋|ふくろ}",
+      "ビニールの {袋|ふくろ}",
+      "{革|かわ}の {袋|ふくろ}"
+    ],
+    "explanation": "コップも {紙|かみ}で できて いたら paper cup だよ。",
+    "warn": "出典：和英辞典 JMdict 1311580・2800300（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3508",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "スープに {振|ふ}る pepper は どれ？",
+    "correct": "こしょう",
+    "wrong": [
+      "{砂糖|さとう}",
+      "{粉|こな}チーズ",
+      "{塩|しお}"
+    ],
+    "explanation": "{黒|くろ}こしょうなら black pepper と {言|い}うよ。",
+    "warn": "出典：和英辞典 JMdict 1267600・2131870（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3509",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "{漫画|まんが}を {読|よ}んで 「It's funny!」 {感想|かんそう}は？",
+    "correct": "{面白|おもしろ}い",
+    "wrong": [
+      "{難|むずか}しい",
+      "{長|なが}すぎる",
+      "{短|みじか}すぎる"
+    ],
+    "explanation": "{思|おも}わず {笑|わら}って しまうような {面白|おもしろ}さだよ。",
+    "warn": "出典：和英辞典 JMdict 1533580（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3510",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "Pull the rope. ロープを どうする？",
+    "correct": "{引|ひ}く",
+    "wrong": [
+      "{結|むす}ぶ",
+      "{緩|ゆる}める",
+      "{切|き}る"
+    ],
+    "explanation": "{綱引|つなひ}きで {自分|じぶん}の ほうへ ぐっと {引|ひ}く {動|うご}きだよ。",
+    "warn": "出典：和英辞典 JMdict 1169250・1146750（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3511",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "I live in Osaka. この {人|ひと}に とって {大阪|おおさか}は？",
+    "correct": "{住|す}んで いる {所|ところ}",
+    "wrong": [
+      "{生|う}まれた {所|ところ}",
+      "{旅行|りょこう}したい {所|ところ}",
+      "{働|はたら}きたい {所|ところ}"
+    ],
+    "explanation": "live in の {後|あと}に、{暮|く}らして いる {町|まち}や {国|くに}の {名前|なまえ}を {入|い}れるよ。",
+    "warn": "出典：和英辞典 JMdict 1334040（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3512",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "{顔|かお}に シールを {貼|は}るよ。on my cheek なら どこ？",
+    "correct": "{頬|ほお}",
+    "wrong": [
+      "{鼻|はな}",
+      "{額|ひたい}",
+      "{耳|みみ}"
+    ],
+    "explanation": "ほっぺの ことだよ。cheek は h の {後|あと}に e が 2つ {並|なら}ぶよ。",
+    "warn": "出典：和英辞典 JMdict 1584160・1520620（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3513",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "{友達|ともだち}が 「Make a wish!」 {何|なに}を して ほしいのかな？",
+    "correct": "{願|ねが}い{事|ごと}",
+    "wrong": [
+      "{記念撮影|きねんさつえい}",
+      "{深呼吸|しんこきゅう}",
+      "{自己紹介|じこしょうかい}"
+    ],
+    "explanation": "「こう なったら いいな」と {心|こころ}に {思|おも}う ことが wish だよ。",
+    "warn": "出典：和英辞典 JMdict 1600050（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3514",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "We sell flowers. {花|はな}を どうする {人|ひと}たち？",
+    "correct": "{売|う}る",
+    "wrong": [
+      "{育|そだ}てる",
+      "{買|か}う",
+      "{飾|かざ}る"
+    ],
+    "explanation": "{店|みせ}で お{金|かね}を もらって {品物|しなもの}を {渡|わた}す {側|がわ}だね。",
+    "warn": "出典：和英辞典 JMdict 1473950・1194500（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3515",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "かばんに swimsuit を {入|い}れたよ。どの {服|ふく}？",
+    "correct": "{水着|みずぎ}",
+    "wrong": [
+      "{寝巻|ねま}き",
+      "{体操服|たいそうふく}",
+      "{雨具|あまぐ}"
+    ],
+    "explanation": "{初|はじ}めの swim が {手掛|てが}かりだよ。{泳|およ}ぐ ときに {着|き}るんだね。",
+    "warn": "出典：和英辞典 JMdict 1371830・1174340（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3516",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "What's the reason? {何|なに}を {尋|たず}ねて いる？",
+    "correct": "{理由|りゆう}",
+    "wrong": [
+      "{日時|にちじ}",
+      "{方法|ほうほう}",
+      "{場所|ばしょ}"
+    ],
+    "explanation": "「なぜ そう なったの？」に {答|こた}えると、reason を {説明|せつめい}できるよ。",
+    "warn": "出典：和英辞典 JMdict 1550140（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3517",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "{写真|しゃしん}の {説明|せつめい}に wild horses。どんな {馬|うま}？",
+    "correct": "{野生|やせい}の {馬|うま}",
+    "wrong": [
+      "{競走用|きょうそうよう}の {馬|うま}",
+      "{生|う}まれたての {馬|うま}",
+      "{年|とし}を {取|と}った {馬|うま}"
+    ],
+    "explanation": "{人|ひと}に {飼|か}われずに {暮|く}らす {動物|どうぶつ}を wild animal と {言|い}うよ。",
+    "warn": "出典：和英辞典 JMdict 1537470・1537480・1471560（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3518",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "Ken is reliable. ケンの どんな {点|てん}を {褒|ほ}めた？",
+    "correct": "{頼|たの}もしい",
+    "wrong": [
+      "{話|はなし}が {面白|おもしろ}い",
+      "{物静|ものしず}かだ",
+      "{好奇心|こうきしん}が {強|つよ}い"
+    ],
+    "explanation": "{困|こま}った ときにも {安心|あんしん}して {頼|たよ}れる {人|ひと}だと {褒|ほ}めて いるよ。",
+    "warn": "出典：和英辞典 JMdict 1548380（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3519",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "{机|つくえ}に {触|さわ}って 「It feels smooth.」 {手触|てざわ}りは？",
+    "correct": "{滑|なめ}らか",
+    "wrong": [
+      "ざらざら",
+      "でこぼこ",
+      "べたべた"
+    ],
+    "explanation": "{指|ゆび}で なでた ときに、{引|ひ}っ{掛|か}かりが なく すべすべ して いるんだ。",
+    "warn": "出典：和英辞典 JMdict 1208560（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3520",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "{話|はなし}を {聞|き}いた {友達|ともだち}が 「I believe you.」 どんな {返事|へんじ}？",
+    "correct": "{君|きみ}を {信|しん}じるよ",
+    "wrong": [
+      "{君|きみ}を {待|ま}つよ",
+      "{君|きみ}を {手伝|てつだ}うよ",
+      "{君|きみ}を {紹介|しょうかい}するよ"
+    ],
+    "explanation": "{相手|あいて}の {言|い}った ことを {本当|ほんとう}だと {思|おも}って いるんだね。",
+    "warn": "出典：和英辞典 JMdict 1359040（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3521",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "メールの {件名|けんめい}に Important。{何|なに}を {伝|つた}える {印|しるし}？",
+    "correct": "{重要|じゅうよう}な {内容|ないよう}",
+    "wrong": [
+      "{前回|ぜんかい}の {続|つづ}き",
+      "{予定|よてい}の {変更|へんこう}",
+      "{質問|しつもん}への {回答|かいとう}"
+    ],
+    "explanation": "{見落|みお}として ほしく ない {大事|だいじ}な {知|し}らせに {付|つ}ける ことが あるよ。",
+    "warn": "出典：和英辞典 JMdict 1336820（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3522",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "「この {曲|きょく}は {人気|にんき}が ある」を {英語|えいご}で。This song is （）.",
+    "correct": "popular",
+    "wrong": [
+      "familiar",
+      "original",
+      "unusual"
+    ],
+    "explanation": "たくさんの {人|ひと}に {好|す}かれて いる ことを {表|あらわ}すよ。",
+    "warn": "出典：和英辞典 JMdict 2847376（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3523",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "We ran despite the rain. どう {訳|やく}す？",
+    "correct": "{雨|あめ}なのに {走|はし}った",
+    "wrong": [
+      "{雨|あめ}だから {走|はし}った",
+      "{雨|あめ}の {前|まえ}に {走|はし}った",
+      "{雨|あめ}が やんで {走|はし}った"
+    ],
+    "explanation": "despite は 「〜にも かかわらず」。{雨|あめ}が {降|ふ}って いたのに {走|はし}ったんだね。",
+    "warn": "出典：和英辞典 JMdict 1612900・1171900・1402540（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3524",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "かばんの {札|ふだ}に genuine leather。{素材|そざい}は？",
+    "correct": "{本革|ほんがわ}",
+    "wrong": [
+      "{合成皮革|ごうせいひかく}",
+      "{毛織物|けおりもの}",
+      "{綿|めん}の {布|ぬの}"
+    ],
+    "explanation": "leather は 「{革|かわ}」。genuine は それが {本物|ほんもの}だと {示|しめ}すよ。",
+    "warn": "出典：和英辞典 JMdict 1364040・2212070・1483805・1523180（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3525",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "It gradually got dark. どう {暗|くら}く なった？",
+    "correct": "{少|すこ}しずつ",
+    "wrong": [
+      "{急|きゅう}に",
+      "いつもより {早|はや}く",
+      "いつもより {遅|おそ}く"
+    ],
+    "explanation": "{時間|じかん}を かけて {徐々|じょじょ}に {変|か}わって いく {様子|ようす}を {表|あらわ}すよ。",
+    "warn": "出典：和英辞典 JMdict 1595480・1154330（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  }
+]

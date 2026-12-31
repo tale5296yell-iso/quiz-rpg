@@ -1,6 +1,7 @@
 // 復元コードと平文は端末内だけで扱う。保存の包み・復元後の検証はファイル移行と共通。
 import { z } from 'zod'
 import type { Save } from '../data/saveSchema.ts'
+import { canCompressCloud } from './cloudCompression.ts'
 import { type CloudPayload, CloudPayloadError, readCloudPayload } from './cloudPayload.ts'
 import { exportSave } from './exportImport.ts'
 
@@ -45,11 +46,35 @@ async function keyFor(code: string, usage: 'encrypt' | 'decrypt') {
   return crypto.subtle.importKey('raw', await derive(code, 'key'), 'AES-GCM', false, [usage])
 }
 
-async function encrypt(code: string, save: Save): Promise<string> {
+// 送信の上限は従来のまま。大きな記録だけ、復元できると確かめてから暗号化する。
+async function prepareBytes(save: Save) {
   const file = exportSave(save, { exportedAt: Date.now(), dateLabel: '' })
   const bytes = encoder.encode(JSON.stringify(JSON.parse(file.text)))
-  if (IV_BYTES + bytes.length + TAG_BYTES > MAX_BYTES) throw new CloudError(413)
+  const limit = MAX_BYTES - IV_BYTES - TAG_BYTES
+  if (bytes.length <= limit) return bytes
+  if (bytes.length > 3 * 1024 * 1024 || !canCompressCloud()) throw new CloudError(413)
+  try {
+    const gzip = new Blob([bytes]).stream().pipeThrough(new CompressionStream('gzip'))
+    const packed = await new Response(gzip).arrayBuffer()
+    if (packed.byteLength > limit) throw new CloudError(413)
+    const result = await readCloudPayload(packed)
+    const restored = encoder.encode(result.text)
+    if (
+      !result.compressed ||
+      restored.length !== bytes.length ||
+      !bytes.every((b, i) => restored[i] === b)
+    ) {
+      throw new CloudError(413)
+    }
+    return new Uint8Array(packed)
+  } catch {
+    // 圧縮・検証に失敗した場合も容量超過で停止し、通信エラー扱いで自動再送しない。
+    throw new CloudError(413)
+  }
+}
 
+async function encrypt(code: string, save: Save): Promise<string> {
+  const bytes = await prepareBytes(save)
   const iv = crypto.getRandomValues(new Uint8Array(IV_BYTES))
   const key = await keyFor(code, 'encrypt')
   const encrypted = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, bytes)
@@ -72,8 +97,8 @@ async function decrypt(code: string, payload: string): Promise<CloudPayload> {
 }
 
 type Operation =
-  | { op: 'create'; save: Save }
-  | { op: 'write'; revision: number; save: Save }
+  | { op: 'create'; save: Save; current?: () => boolean }
+  | { op: 'write'; revision: number; save: Save; current?: () => boolean }
   | { op: 'read' }
   | { op: 'delete'; revision: number }
 
@@ -85,6 +110,9 @@ async function request(raw: string, action: Operation) {
     const payload = 'save' in action ? await encrypt(code, action.save) : undefined
     const revision = 'revision' in action ? action.revision : undefined
     const token = hex(new Uint8Array(await derive(code, 'token')))
+    if (controller.signal.aborted || ('save' in action && action.current && !action.current())) {
+      throw new CloudError()
+    }
     const response = await fetch(`/api/cloud/${action.op}`, {
       method: 'POST',
       mode: 'same-origin',
@@ -113,12 +141,21 @@ async function request(raw: string, action: Operation) {
   }
 }
 
-export async function cloudCreate(code: string, save: Save): Promise<number> {
-  return (await request(code, { op: 'create', save })).revision
+export async function cloudCreate(
+  code: string,
+  save: Save,
+  current?: () => boolean,
+): Promise<number> {
+  return (await request(code, { op: 'create', save, current })).revision
 }
 
-export async function cloudWrite(code: string, revision: number, save: Save): Promise<number> {
-  return (await request(code, { op: 'write', revision, save })).revision
+export async function cloudWrite(
+  code: string,
+  revision: number,
+  save: Save,
+  current?: () => boolean,
+): Promise<number> {
+  return (await request(code, { op: 'write', revision, save, current })).revision
 }
 
 export async function cloudRead(code: string): Promise<CloudPayload & { revision: number }> {

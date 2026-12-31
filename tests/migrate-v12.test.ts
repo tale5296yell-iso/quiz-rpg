@@ -131,7 +131,7 @@ describe('ぬしの技の保存と、v12からの移行', () => {
         id: `v${schemaVersion}`,
       })),
       save,
-      { ...save, id: 'future', schemaVersion: 14 },
+      { ...save, id: 'future', schemaVersion: 15 },
       {
         ...save,
         id: 'broken',

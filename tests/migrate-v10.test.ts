@@ -81,7 +81,7 @@ function roundTrip(save: Save) {
 describe('仲間の技の更新 v10 → v11', () => {
   it('新規作成とステージ外の移行は新仕様。旧アプリは新版の保存を読み込まない', () => {
     const base = fresh()
-    expect(base.schemaVersion).toBe(13)
+    expect(base.schemaVersion).toBe(14)
     expect(modernSkills(base)).toBe(true)
     expect(read({ ...base, schemaVersion: 10 })).toEqual(base)
     expect(decodeSave(base, ctx, { current: 10 })).toEqual({ ok: false, reason: 'newerVersion' })
@@ -92,7 +92,7 @@ describe('仲間の技の更新 v10 → v11', () => {
     const field = read(raw)
     expect(field).toEqual({
       ...raw,
-      schemaVersion: 13,
+      schemaVersion: 14,
       run: { ...raw.run, legacySkills: true, legacyZakoCount: true },
     })
     expect(companionInfo(field, jelly, ctx)).toMatchObject({ art: null, maxHp: 17, cooldown: 3 })

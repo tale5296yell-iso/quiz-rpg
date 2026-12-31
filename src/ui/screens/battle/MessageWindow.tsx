@@ -101,6 +101,7 @@ export function MessageWindow({
   next,
 }: Props) {
   const question = view.question
+  const shuffle = view.battle.phase === 'question' && view.battle.current?.shuffleBonus
   const afterBattle = cue?.kind === 'playerDefeated'
   const tab: { genre: GenreId; stars: Stars } | null =
     question !== null && win === null && !afterBattle
@@ -114,8 +115,12 @@ export function MessageWindow({
       ariaLive="polite"
     >
       {tab !== null ? (
-        <div className="msg-tab">
-          {view.battle.phase === 'question' ? (
+        <div className={shuffle ? 'msg-tab shuffle-reveal' : 'msg-tab'}>
+          {shuffle ? (
+            <span className="shuffle-rate">
+              <span className="sr-only">{say(BATTLE.shuffle)}</span>×{view.shuffleRate}
+            </span>
+          ) : view.battle.phase === 'question' ? (
             <span className="msg-kind">
               <Ruby text={say(BATTLE.questionHead)} mode={mode} />
             </span>

@@ -8,6 +8,7 @@ import { at } from '../../game/array.ts'
 import type { GameContext } from '../../game/context.ts'
 import { highestCompanionLevel, partyHpTotals } from '../../game/party.ts'
 import { isHpDanger, isWeaknessKnown, runLossAdvice } from '../../game/save.ts'
+import { visiblePanels } from '../../game/shufflePanel.ts'
 import { canCast } from '../../game/spells.ts'
 import {
   type BattlePhase,
@@ -245,6 +246,7 @@ function entriesFor(
             }
             break
           }
+          case 'chooseShuffle':
           case 'chooseGenre':
             if (prevBattle !== null) {
               const monster = ctx.index.monsterById.get(prevBattle.monsterId)
@@ -252,19 +254,27 @@ function entriesFor(
               const areaId = before.run?.areaId
               const theme =
                 areaId === undefined ? undefined : ctx.index.areaById.get(areaId)?.theme[0]
-              const optionGenres = prevBattle.genreOptions.map((o) => o.genre)
+              const options = visiblePanels(prevBattle)
+              const genre =
+                body.type === 'chooseGenre'
+                  ? body.genre
+                  : after.run?.battle?.current?.question.genre
+              if (genre === undefined) break
+              const optionGenres = options.map((o) => o.genre)
               out.push({
                 ...base,
                 type: 'genre',
-                genre: body.genre,
+                genre,
                 battle: battleKind(before),
                 weaknessKnown: known,
-                isWeakness: monster?.weakness === body.genre,
+                isWeakness: monster?.weakness === genre,
                 weaknessInOptions: monster !== undefined && optionGenres.includes(monster.weakness),
                 themeInOptions: theme !== undefined && optionGenres.includes(theme),
-                isTheme: theme === body.genre,
-                optionStars: prevBattle.genreOptions.map((o) => o.stars ?? null),
-                stars: prevBattle.genreOptions.find((o) => o.genre === body.genre)?.stars ?? null,
+                isTheme: theme === genre,
+                optionStars: options.map((o) => o.stars ?? null),
+                stars:
+                  options.find((o) => o.genre === (body.type === 'chooseShuffle' ? null : genre))
+                    ?.stars ?? null,
               })
             }
             break

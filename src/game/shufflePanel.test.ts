@@ -139,6 +139,8 @@ describe('シャッフル', () => {
     expect(boostShuffle({ hits, total: 9 }, BALANCE).hits.map((h) => h.damage)).toEqual([4, 4, 4])
     const right = answerRight(asked, ctx),
       wrong = answerWrong(asked, ctx)
+    expect(answerRight(saved(asked), ctx)).toEqual(right)
+    expect(answerWrong(saved(asked), ctx)).toEqual(wrong)
     expect(battleOf(wrong).enemyHp).toBe(battleOf(asked).enemyHp)
     expect(battleOf(right).current?.shuffleBonus).toBeUndefined()
     expect(battleOf(wrong).current?.shuffleBonus).toBeUndefined()

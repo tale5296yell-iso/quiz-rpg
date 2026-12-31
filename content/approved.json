@@ -75646,5 +75646,17 @@
     "id": "tabemono-1192",
     "tsv": "tabemono-20261231-7.tsv",
     "note": "2026-12-30 本人の一括許可・Codexのクイズと日本語の独立校閲合格。重複による tabemono-1146 の欠番に伴う新問"
+  },
+  "draft-rika-3932": {
+    "status": "OK",
+    "id": "rika-1223",
+    "tsv": "rika-20261231-7.tsv",
+    "note": "2026-12-30 本人の一括許可・Codexのクイズと日本語の独立校閲合格。重複による rika-1123 の欠番に伴う新問"
+  },
+  "draft-norimono-3932": {
+    "status": "OK",
+    "id": "norimono-1210",
+    "tsv": "norimono-20261231-7.tsv",
+    "note": "2026-12-30 本人の一括許可・Codexのクイズと日本語の独立校閲合格。重複による norimono-1164 の欠番に伴う新問"
   }
 }

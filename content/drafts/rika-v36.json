@@ -1,19 +1,5 @@
 [
   {
-    "draftId": "draft-rika-3601",
-    "genre": "rika",
-    "stars": 1,
-    "text": "{屋根|やね}から ぽつぽつと {雨音|あまおと}。{何|なに}が {当|あ}たる {音|おと}？",
-    "correct": "{雨|あめ}の {粒|つぶ}",
-    "wrong": [
-      "{風|かぜ}",
-      "{木|き}の {枝|えだ}",
-      "{落|お}ち{葉|ば}"
-    ],
-    "explanation": "{空|そら}から {降|ふ}って きた {水|みず}の {粒|つぶ}が {屋根|やね}を たたいて いるよ。",
-    "warn": "出典：和英辞典 JMdict 2202900（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
-  },
-  {
     "draftId": "draft-rika-3602",
     "genre": "rika",
     "stars": 1,

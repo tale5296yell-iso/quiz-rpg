@@ -3,6 +3,7 @@ import { readyState } from '../../../tests/fixtures/appState.ts'
 import { fixtureContext } from '../../../tests/fixtures/content.ts'
 import { enter, veteran } from '../../../tests/fixtures/play.ts'
 import { CloudError } from '../../db/cloudApi.ts'
+import { CloudPayloadError } from '../../db/cloudPayload.ts'
 import { exportSave } from '../../db/exportImport.ts'
 import { appReducer } from '../state/appReducer.ts'
 import { previewRestore } from './cloudRestore.ts'
@@ -35,6 +36,16 @@ describe('クラウドからの復元', () => {
     })
   })
 
+  it('圧縮版は端末だけの復元を提示し、コードと版を引き継がない', async () => {
+    const result = await previewRestore(code, ctx, async () => ({ ...reply, compressed: true }))
+    expect(result).toEqual({
+      kind: 'preview',
+      localOnly: true,
+      level: expect.any(Number),
+      outcome: { ok: true, save, runDropped: false },
+    })
+  })
+
   it('破損や新しい版の記録は候補にしない', async () => {
     const newer = JSON.stringify({
       app: 'shitteru-quest',
@@ -45,16 +56,24 @@ describe('クラウドからの復元', () => {
       ['{', 'broken'],
       [newer, 'newer'],
     ] as const) {
-      expect(await previewRestore(code, ctx, async () => ({ ...reply, text }))).toEqual({
-        kind: 'error',
-        reason,
-      })
+      for (const compressed of [undefined, true] as const) {
+        expect(
+          await previewRestore(code, ctx, async () => ({ ...reply, text, compressed })),
+        ).toEqual({
+          kind: 'error',
+          reason,
+        })
+      }
     }
   })
 
   it('未登録と通信失敗の案内を分け、例外の中身は返さない', async () => {
     for (const [error, reason] of [
       [new CloudError(404), 'missing'],
+      [new CloudError(413), 'tooLarge'],
+      [new CloudPayloadError('unsupported'), 'unsupported'],
+      [new CloudPayloadError('tooLarge'), 'tooLarge'],
+      [new CloudPayloadError('broken'), 'broken'],
       [new Error(code), 'failed'],
     ] as const) {
       expect(
@@ -75,14 +94,16 @@ describe('クラウドからの復元', () => {
     })
   })
 
-  it.each(['existing', 'unreadable'])(
+  it.each(['existing', 'unreadable', 'compressed'])(
     '同じIDなら上書きを確認し、取り消しても端末の記録は変わらない（%s）',
     async (kind) => {
       const initial =
-        kind === 'existing'
+        kind !== 'unreadable'
           ? readyState([{ ...save, updatedAt: 500 }])
           : { ...readyState(), skippedIds: [save.id] }
-      const preview = await previewRestore(code, ctx, async () => reply)
+      const preview = await previewRestore(code, ctx, async () =>
+        kind === 'compressed' ? { ...reply, compressed: true } : reply,
+      )
       if (preview.kind !== 'preview') throw new Error('復元候補がありません')
       const prompted = appReducer(initial, { type: 'importLoaded', outcome: preview.outcome })
       expect(prompted.importState?.kind).toBe('confirm')

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { fixtureContext } from '../../tests/fixtures/content.ts'
-import { veteran } from '../../tests/fixtures/play.ts'
+import { enter, veteran } from '../../tests/fixtures/play.ts'
 import {
   CloudError,
   cloudCreate,
@@ -10,7 +10,7 @@ import {
   newCloudCode,
   normalizeCode,
 } from './cloudApi.ts'
-import { parseImportText } from './exportImport.ts'
+import { exportSave, parseImportText } from './exportImport.ts'
 
 const code = '0123-4567-89ab-cdef-0123-4567-89ab-cdef'
 const save = veteran(12)
@@ -156,5 +156,84 @@ describe('クラウドとの通信', () => {
     await started
     await vi.advanceTimersByTimeAsync(15_000)
     await result
+  })
+})
+
+// 送信側は従来のまま。将来の圧縮済みバックアップを端末内だけで用意する。
+async function compressedBackup(data: Uint8Array<ArrayBuffer>, truncate = false) {
+  const gzip = new Blob([data]).stream().pipeThrough(new CompressionStream('gzip'))
+  const compressed = await new Response(gzip).arrayBuffer()
+  const iv = crypto.getRandomValues(new Uint8Array(12))
+  const secret = new TextEncoder().encode(`iso-quest/cloud/v1/key/${code}`)
+  const raw = await crypto.subtle.digest('SHA-256', secret)
+  const key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['encrypt'])
+  const encrypted = await crypto.subtle.encrypt(
+    { name: 'AES-GCM', iv },
+    key,
+    truncate ? compressed.slice(0, -1) : compressed,
+  )
+  let binary = String.fromCharCode(...iv)
+  for (const byte of new Uint8Array(encrypted)) binary += String.fromCharCode(byte)
+  return btoa(binary)
+}
+
+describe('圧縮したクラウド記録の読み取り', () => {
+  it('復元した冒険と履歴は元の記録と一致し、追加の通信も発生しない', async () => {
+    const active = enter(save, ctx, 11)
+    const text = exportSave(active, { exportedAt: 1, dateLabel: '' }).text
+    const payload = await compressedBackup(new TextEncoder().encode(text))
+    const fetch = vi.fn(async () => Response.json({ revision: 1, payload }))
+    vi.stubGlobal('fetch', fetch)
+    const result = await cloudRead(code)
+    expect(result).toEqual({ text, revision: 1, compressed: true })
+    expect(parseImportText(result.text, ctx)).toEqual({ ok: true, save: active, repairs: [] })
+    expect(fetch).toHaveBeenCalledTimes(1)
+  })
+
+  it('512KiBを超す応答は展開前に拒否する', async () => {
+    const payload = btoa('a'.repeat(512 * 1024 + 1))
+    const unpack = vi.fn()
+    vi.stubGlobal('DecompressionStream', unpack)
+    vi.stubGlobal('fetch', async () => Response.json({ revision: 1, payload }))
+    await expect(cloudRead(code)).rejects.toMatchObject({ status: 413 })
+    expect(unpack).not.toHaveBeenCalled()
+  })
+
+  it('展開後に3MiBちょうどの記録を、マルチバイト文字を含めて復元できる', async () => {
+    const text = '森'.repeat(1024 * 1024)
+    const payload = await compressedBackup(new TextEncoder().encode(text))
+    const fetch = vi.fn(async () => Response.json({ revision: 8, payload }))
+    vi.stubGlobal('fetch', fetch)
+    const result = await cloudRead(code)
+    expect(result.compressed).toBe(true)
+    expect(result.text === text).toBe(true)
+    expect(result.revision).toBe(8)
+    expect(fetch).toHaveBeenCalledTimes(1)
+  })
+
+  it('3MiBを1バイトでも超えたら読み取りを中止する', async () => {
+    const payload = await compressedBackup(new Uint8Array(3 * 1024 * 1024 + 1))
+    vi.stubGlobal('fetch', async () => Response.json({ revision: 1, payload }))
+    await expect(cloudRead(code)).rejects.toMatchObject({ reason: 'tooLarge' })
+  })
+
+  it('壊れたgzipや不正なUTF-8を読めたことにしない', async () => {
+    for (const payload of [
+      await compressedBackup(new TextEncoder().encode('{}'), true),
+      await compressedBackup(new Uint8Array([0xff])),
+    ]) {
+      vi.stubGlobal('fetch', async () => Response.json({ revision: 1, payload }))
+      await expect(cloudRead(code)).rejects.toMatchObject({ reason: 'broken' })
+    }
+  })
+
+  it('認証成功後にだけ展開し、展開未対応の端末でも従来の記録は読める', async () => {
+    let payload = await compressedBackup(new TextEncoder().encode('{}'))
+    vi.stubGlobal('fetch', async () => Response.json({ revision: 1, payload }))
+    vi.stubGlobal('DecompressionStream', undefined)
+    await expect(cloudRead(newCloudCode())).rejects.toBeInstanceOf(CloudError)
+    await expect(cloudRead(code)).rejects.toMatchObject({ reason: 'unsupported' })
+    payload = 'AAECAwQFBgcICQoLUWXS7Ih/9mMzWaIKxLoMXjj2/pQjlkn10SU4S3jAHt7v'
+    expect(await cloudRead(code)).toEqual({ revision: 1, text: '{"name":"いそ"}' })
   })
 })

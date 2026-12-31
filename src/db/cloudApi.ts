@@ -1,6 +1,7 @@
 // 復元コードと平文は端末内だけで扱う。保存の包み・復元後の検証はファイル移行と共通。
 import { z } from 'zod'
 import type { Save } from '../data/saveSchema.ts'
+import { type CloudPayload, CloudPayloadError, readCloudPayload } from './cloudPayload.ts'
 import { exportSave } from './exportImport.ts'
 
 const MAX_BYTES = 512 * 1024
@@ -58,7 +59,7 @@ async function encrypt(code: string, save: Save): Promise<string> {
   return btoa(binary)
 }
 
-async function decrypt(code: string, payload: string): Promise<string> {
+async function decrypt(code: string, payload: string): Promise<CloudPayload> {
   if (payload.length > 4 * Math.ceil(MAX_BYTES / 3)) throw new CloudError(413)
   const binary = atob(payload)
   if (binary.length > MAX_BYTES) throw new CloudError(413)
@@ -67,7 +68,7 @@ async function decrypt(code: string, payload: string): Promise<string> {
   const iv = bytes.subarray(0, IV_BYTES)
   const key = await keyFor(code, 'decrypt')
   const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, bytes.subarray(IV_BYTES))
-  return new TextDecoder('utf-8', { fatal: true }).decode(plain)
+  return readCloudPayload(plain)
 }
 
 type Operation =
@@ -100,11 +101,13 @@ async function request(raw: string, action: Operation) {
     if (action.op === 'delete' && reply.revision !== action.revision) throw new CloudError()
     if (action.op === 'read') {
       if (!reply.payload) throw new CloudError()
-      return { revision: reply.revision, text: await decrypt(code, reply.payload) }
+      return { revision: reply.revision, data: await decrypt(code, reply.payload) }
     }
     return { revision: reply.revision }
   } catch (error) {
-    throw error instanceof CloudError ? error : new CloudError()
+    throw error instanceof CloudError || error instanceof CloudPayloadError
+      ? error
+      : new CloudError()
   } finally {
     clearTimeout(timer)
   }
@@ -118,10 +121,10 @@ export async function cloudWrite(code: string, revision: number, save: Save): Pr
   return (await request(code, { op: 'write', revision, save })).revision
 }
 
-export async function cloudRead(code: string): Promise<{ revision: number; text: string }> {
-  const { revision, text } = await request(code, { op: 'read' })
-  if (text === undefined) throw new CloudError()
-  return { revision, text }
+export async function cloudRead(code: string): Promise<CloudPayload & { revision: number }> {
+  const { revision, data } = await request(code, { op: 'read' })
+  if (data === undefined) throw new CloudError()
+  return { revision, ...data }
 }
 
 export async function cloudDelete(code: string, revision: number): Promise<void> {

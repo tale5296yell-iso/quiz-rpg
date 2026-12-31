@@ -13,11 +13,6 @@ import {
 } from './cloudSync.ts'
 import { exportSave } from './exportImport.ts'
 
-vi.mock('./cloudCompression.ts', async (original) => {
-  const real = await original<typeof import('./cloudCompression.ts')>()
-  return { ...real, canCompressCloud: () => real.canCompressCloud(true) }
-})
-
 const ctx = fixtureContext('full')
 const save = enter(veteran(), ctx)
 const code = newCloudCode()

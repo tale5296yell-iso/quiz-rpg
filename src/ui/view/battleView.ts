@@ -4,7 +4,7 @@
 // 「つよい こうげきが くる！」の札は吹き出しと別に、ためている間ずっと出す。
 // 画面が出した説明は、seenTips に画面の ID で記録する（D24）。その判定は visibleTipIds が1か所で行う。
 
-import type { BattleState, GameEvent, GenreOption, RunState, Save } from '../../data/saveSchema.ts'
+import type { BattleState, GameEvent, RunState, Save } from '../../data/saveSchema.ts'
 import type { Monster, Question } from '../../data/schema.ts'
 import { guardState } from '../../game/allyGuard.ts'
 import { supportGroup, usedSupport } from '../../game/allySupport.ts'
@@ -21,6 +21,7 @@ import {
   isWeaknessKnown,
   spellsLearnedOnWin,
 } from '../../game/save.ts'
+import { visiblePanels } from '../../game/shufflePanel.ts'
 import { isEnduring, pausesOnBoost, type SkillBlock, skillStatus } from '../../game/skills.ts'
 import {
   anyoneHurt,
@@ -53,7 +54,7 @@ import { COMPANION_SKILL_TEXT, GENRE_TEXT, preparedSkillOf } from '../../text/na
 import { SKILL_BATTLE } from '../../text/partySkills.ts'
 import { SPELL_HINT, TIPS, TUTORIAL } from '../../text/tips.ts'
 import { levelAttackRate, rateText } from './attackView.ts'
-import { type SkillChange, skillChanges, tideChanges } from './skillPreviewView.ts'
+import { type SkillChange, skillChanges, spellPreview } from './skillPreviewView.ts'
 
 /** 画面が seenTips に記録する説明の ID */
 export const UI_TIP = {
@@ -172,7 +173,8 @@ export type MemberView = {
 }
 
 export type GenreButton = {
-  readonly genre: GenreId
+  /** シャッフルは選ぶまでジャンルを持たない */
+  readonly genre: GenreId | null
   readonly stars: Stars | null
   /** 判明している弱点のジャンル */
   readonly isWeakness: boolean
@@ -250,6 +252,7 @@ export type BattleView = {
   readonly rare: boolean
   /** 光らせる いそ の スキル（窓の中。新しいスキルの案内・危険時・ためる攻撃の案内） */
   readonly glowSpell: SpellId | null
+  readonly shuffleRate: number
   readonly genres: readonly GenreButton[]
   readonly question: Question | null
   readonly choices: readonly ChoiceButton[]
@@ -501,7 +504,7 @@ function bubbleOf(
   if (battle.isTutorial) {
     const weakness = monster.weakness
     if (battle.phase === 'selectGenre' && !battle.weaknessHit) {
-      if (battle.genreOptions.some((o) => o.genre === weakness)) {
+      if (visiblePanels(battle).some((o) => o.genre === weakness)) {
         const text = say(TUTORIAL.chooseWeakness, { genre: say(GENRE_TEXT[weakness].name) })
         return {
           bubble: bubble('tutorialChooseWeakness', text, place, null),
@@ -598,7 +601,9 @@ function bubbleOf(
       worth: () => {
         const weakness = isWeaknessKnown(save, monster.id) ? monster.weakness : null
         const favorites = activeFavorites(run.members, ctx)
-        return !battle.genreOptions.some((o) => o.genre === weakness || favorites.includes(o.genre))
+        return !visiblePanels(battle).some(
+          (o) => o.genre !== null && (o.genre === weakness || favorites.includes(o.genre)),
+        )
       },
     },
     { spell: 'shionoaizu', when: 'selectGenre', id: 'spellHintShionoaizu' },
@@ -615,19 +620,19 @@ function bubbleOf(
 }
 
 function genreButtons(
-  options: readonly GenreOption[],
+  battle: BattleState,
   weakness: GenreId | null,
   favorites: readonly GenreId[],
   enemyFavorite: GenreId | null,
   chainOf: (genre: GenreId) => number | null,
 ): GenreButton[] {
-  return options.map((o) => ({
+  return visiblePanels(battle).map((o) => ({
     genre: o.genre,
     stars: o.stars ?? null,
     isWeakness: weakness !== null && o.genre === weakness,
-    isFavorite: favorites.includes(o.genre),
+    isFavorite: o.genre !== null && favorites.includes(o.genre),
     isResisted: enemyFavorite !== null && o.genre === enemyFavorite,
-    chainBonus: chainOf(o.genre),
+    chainBonus: o.genre === null ? null : chainOf(o.genre),
   }))
 }
 
@@ -880,7 +885,7 @@ export function battleView(save: Save, ctx: GameContext): BattleView | null {
           wait: spellCooldownOf(save, spell),
           waitMax: spellWaitAfterCast(save, spell, ctx.balance),
           perStage: isPerStageSpell(spell, ctx.balance),
-          ...(spell === 'shionoaizu' && castable ? { changes: tideChanges(run, ctx) } : {}),
+          ...(castable ? spellPreview(save, spell, run, ctx) : {}),
         }
       })
   // 闇隠れが切れるまでは敵のためを保持し、次の攻撃の予告だけを止める。
@@ -928,10 +933,11 @@ export function battleView(save: Save, ctx: GameContext): BattleView | null {
     shield: battle.shield,
     rare: area !== undefined && isRareMonster(area, monster.id),
     glowSpell: shown.glow ?? null,
+    shuffleRate: ctx.balance.shuffleMultiplier,
     genres:
       battle.phase === 'selectGenre'
         ? genreButtons(
-            battle.genreOptions,
+            battle,
             weakness,
             battle.isTutorial ? [] : activeFavorites(run.members, ctx),
             enemyFavorite,

@@ -1,0 +1,352 @@
+[
+  {
+    "draftId": "draft-eigo-2601",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "{仮装|かそう}パーティーの 「マスク」。どこを かくす？",
+    "correct": "{顔|かお}",
+    "wrong": [
+      "{足|あし}",
+      "おなか",
+      "{背中|せなか}"
+    ],
+    "explanation": "{英語|えいご}で mask と {書|か}くよ。{仮装|かそう}に {使|つか}う お{面|めん}も マスクだよ。",
+    "warn": "出典：Merriam-Webster「mask」 https://www.merriam-webster.com/dictionary/mask"
+  },
+  {
+    "draftId": "draft-eigo-2626",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "{動物園|どうぶつえん}で giant panda（ジャイアントパンダ）を {見|み}たよ。giant は どんな {意味|いみ}？",
+    "correct": "とても {大|おお}きい",
+    "wrong": [
+      "とても {小|ちい}さい",
+      "とても {速|はや}い",
+      "とても {長|なが}い"
+    ],
+    "explanation": "giant は 「とても {大|おお}きい」という {意味|いみ}だよ。",
+    "warn": "出典：Cambridge 英語-日本語辞典「giant」 https://dictionary.cambridge.org/ja/dictionary/english-japanese/giant"
+  },
+  {
+    "draftId": "draft-eigo-2627",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "{服|ふく}の お{店|みせ}で a shirtを {買|か}ったよ。どれかな？",
+    "correct": "シャツ",
+    "wrong": [
+      "ズボン",
+      "スカート",
+      "くつ{下|した}"
+    ],
+    "explanation": "シャツは {英語|えいご}で shirt と {書|か}くよ。",
+    "warn": "出典：コトバンク英和辞典「shirt」 https://kotobank.jp/ejword/shirt"
+  },
+  {
+    "draftId": "draft-eigo-2604",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "お{出|で}かけに {持|も}って いく 「ハンドバッグ」は どれ？",
+    "correct": "{小物|こもの}を {入|い}れる かばん",
+    "wrong": [
+      "{手|て}を ふく {布|ぬの}",
+      "{腕|うで}に つける {時計|とけい}",
+      "{日|ひ}ざしを よける かさ"
+    ],
+    "explanation": "{英語|えいご}で handbag と {書|か}くよ。お{金|かね}や {小物|こもの}を {入|い}れて、{手|て}に {持|も}ったり {肩|かた}に かけたり するよ。",
+    "warn": "出典：Merriam-Webster「handbag」 https://www.merriam-webster.com/dictionary/handbag"
+  },
+  {
+    "draftId": "draft-eigo-2605",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "I play the violin. {何|なに}を {演奏|えんそう}する？",
+    "correct": "バイオリン",
+    "wrong": [
+      "ピアノ",
+      "フルート",
+      "トランペット"
+    ],
+    "explanation": "violin は バイオリン。play the violin で「バイオリンを {弾|ひ}く」という {意味|いみ}だよ。",
+    "warn": "出典：Merriam-Webster「violin」 https://www.merriam-webster.com/dictionary/violin"
+  },
+  {
+    "draftId": "draft-eigo-2606",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "ポテトに ketchup を つけたよ。{何|なに}を つけた？",
+    "correct": "ケチャップ",
+    "wrong": [
+      "マヨネーズ",
+      "マスタード",
+      "バター"
+    ],
+    "explanation": "ketchup は ケチャップ。トマトから {作|つく}る ものが よく {知|し}られて いるよ。",
+    "warn": "出典：Merriam-Webster「ketchup」 https://www.merriam-webster.com/dictionary/ketchup"
+  },
+  {
+    "draftId": "draft-eigo-2607",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "{朝|あさ}ごはんに a muffin。{食|た}べるのは？",
+    "correct": "マフィン",
+    "wrong": [
+      "ワッフル",
+      "クロワッサン",
+      "パンケーキ"
+    ],
+    "explanation": "muffin は マフィン。カップ{型|がた}で {焼|や}いた ものも あるよ。",
+    "warn": "出典：Merriam-Webster「muffin」 https://www.merriam-webster.com/dictionary/muffin"
+  },
+  {
+    "draftId": "draft-eigo-2608",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "おやつに a chocolate doughnut。チョコの ついた {何|なに}？",
+    "correct": "ドーナツ",
+    "wrong": [
+      "プリン",
+      "アイスクリーム",
+      "ビスケット"
+    ],
+    "explanation": "doughnut は ドーナツ。まん{中|なか}に {穴|あな}が ある {形|かたち}が おなじみだね。",
+    "warn": "出典：Merriam-Webster「doughnut」 https://www.merriam-webster.com/dictionary/doughnut"
+  },
+  {
+    "draftId": "draft-eigo-2609",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "{水族館|すいぞくかん}で a baby penguin を {見|み}たよ。{何|なん}の {赤|あか}ちゃん？",
+    "correct": "ペンギン",
+    "wrong": [
+      "アザラシ",
+      "イルカ",
+      "ラッコ"
+    ],
+    "explanation": "penguin は ペンギン。{空|そら}を {飛|と}ぶ かわりに、{翼|つばさ}を {使|つか}って {水|みず}の {中|なか}を {泳|およ}ぐ {鳥|とり}だよ。",
+    "warn": "出典：Merriam-Webster「penguin」 https://www.merriam-webster.com/dictionary/penguin"
+  },
+  {
+    "draftId": "draft-eigo-2610",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "{川|かわ}の ほとりに a crocodile。どんな {生|い}き{物|もの}が いた？",
+    "correct": "ワニ",
+    "wrong": [
+      "カバ",
+      "カメ",
+      "カエル"
+    ],
+    "explanation": "crocodile は ワニの {仲間|なかま}。{長|なが}い {口|くち}と ぶあつい {皮膚|ひふ}を もって いるよ。",
+    "warn": "出典：Merriam-Webster「crocodile」 https://www.merriam-webster.com/dictionary/crocodile"
+  },
+  {
+    "draftId": "draft-eigo-2611",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "Count the stars. {星|ほし}を どう する？",
+    "correct": "{数|かぞ}える",
+    "wrong": [
+      "{絵|え}に かく",
+      "{写真|しゃしん}に とる",
+      "{名前|なまえ}を {調|しら}べる"
+    ],
+    "explanation": "count は「{数|かぞ}える」。{星|ほし}が いくつ あるか {数|かぞ}えて ほしいんだね。",
+    "warn": "出典：Merriam-Webster「count」 https://www.merriam-webster.com/dictionary/count"
+  },
+  {
+    "draftId": "draft-eigo-2612",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "Brush your teeth. {歯|は}を どう する？",
+    "correct": "みがく",
+    "wrong": [
+      "{見|み}せる",
+      "{食|く}いしばる",
+      "{数|かぞ}える"
+    ],
+    "explanation": "brush には「ブラシを かける」という {意味|いみ}が あるよ。{歯|は}なら {歯|は}ブラシで みがくんだ。",
+    "warn": "出典：Merriam-Webster「brush」 https://www.merriam-webster.com/dictionary/brush"
+  },
+  {
+    "draftId": "draft-eigo-2613",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "The dog dug a hole. イヌは {何|なに}を した？",
+    "correct": "{穴|あな}を {掘|ほ}った",
+    "wrong": [
+      "{穴|あな}に {落|お}ちた",
+      "{穴|あな}を のぞいた",
+      "{穴|あな}を うめた"
+    ],
+    "explanation": "dig は「{掘|ほ}る」。もう {掘|ほ}った ことを {話|はな}す ときは dug に なるよ。",
+    "warn": "出典：Merriam-Webster「dig」 https://www.merriam-webster.com/dictionary/dig"
+  },
+  {
+    "draftId": "draft-eigo-2614",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "I went home alone. どんな ふうに {帰|かえ}った？",
+    "correct": "{一人|ひとり}で",
+    "wrong": [
+      "{兄|あに}と {二人|ふたり}で",
+      "{友達|ともだち}と {一緒|いっしょ}に",
+      "{家族|かぞく}みんなで"
+    ],
+    "explanation": "alone は「{一人|ひとり}で」。だれとも {一緒|いっしょ}に {帰|かえ}らなかったんだね。",
+    "warn": "出典：Merriam-Webster「alone」 https://www.merriam-webster.com/dictionary/alone"
+  },
+  {
+    "draftId": "draft-eigo-2615",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "I decided to go. {行|い}くか どうか、{決|き}まった？",
+    "correct": "{行|い}くと {決|き}めた",
+    "wrong": [
+      "まだ {迷|まよ}って いる",
+      "{行|い}くのを やめた",
+      "くじで {決|き}める {予定|よてい}"
+    ],
+    "explanation": "decide は「{決|き}める」。decided to go で「{行|い}くと {決|き}めた」だよ。",
+    "warn": "出典：Merriam-Webster「decide」 https://www.merriam-webster.com/dictionary/decide"
+  },
+  {
+    "draftId": "draft-eigo-2616",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "We rescued a kitten. {私|わたし}たちは {何|なに}を した？",
+    "correct": "{助|たす}けた",
+    "wrong": [
+      "{名前|なまえ}を つけた",
+      "{絵|え}を かいた",
+      "{追|お}いかけた"
+    ],
+    "explanation": "rescue は「{危|あぶ}ない ところから {助|たす}ける」。{子猫|こねこ}を {助|たす}けたんだね。",
+    "warn": "出典：Merriam-Webster「rescue」 https://www.merriam-webster.com/dictionary/rescue"
+  },
+  {
+    "draftId": "draft-eigo-2617",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "I spent an hour reading. どんな {意味|いみ}？",
+    "correct": "1{時間|じかん} {読書|どくしょ}を した",
+    "wrong": [
+      "1{時間後|じかんご}に {読|よ}む",
+      "1{時間|じかん} {本|ほん}を {探|さが}した",
+      "1{時間前|じかんまえ}に {読|よ}み{終|お}えた"
+    ],
+    "explanation": "spent は spend の {過去形|かこけい}。ここでは {本|ほん}を {読|よ}んで 1{時間|じかん}を {過|す}ごした ことを {表|あらわ}すよ。",
+    "warn": "出典：Merriam-Webster「spend」 https://www.merriam-webster.com/dictionary/spend"
+  },
+  {
+    "draftId": "draft-eigo-2618",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "{順番|じゅんばん}を {待|ま}つ {列|れつ}で Be patient. どう して ほしい？",
+    "correct": "あせらず {待|ま}って",
+    "wrong": [
+      "{列|れつ}から {出|で}て",
+      "{先|さき}に {行|い}って",
+      "{前|まえ}に つめて"
+    ],
+    "explanation": "patient は ここでは「{辛抱強|しんぼうづよ}い」。いらいらせずに {待|ま}って ほしいんだね。",
+    "warn": "出典：Merriam-Webster「patient」 https://www.merriam-webster.com/dictionary/patient"
+  },
+  {
+    "draftId": "draft-eigo-2619",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "That was rude. {言|い}い{方|かた}について こう {言|い}われた。どう {思|おも}われた？",
+    "correct": "{失礼|しつれい}だった",
+    "wrong": [
+      "{親切|しんせつ}だった",
+      "{丁寧|ていねい}だった",
+      "{分|わ}かりやすかった"
+    ],
+    "explanation": "rude は「{失礼|しつれい}な」。{言葉|ことば}づかいや {態度|たいど}に {礼儀|れいぎ}が {足|た}りない ことを {表|あらわ}すよ。",
+    "warn": "出典：Merriam-Webster「rude」 https://www.merriam-webster.com/dictionary/rude"
+  },
+  {
+    "draftId": "draft-eigo-2620",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "I was delighted to see you. {会|あ}えた ときの {気持|きも}ちは？",
+    "correct": "とても うれしかった",
+    "wrong": [
+      "ひどく {困|こま}った",
+      "ちょっと がっかりした",
+      "すごく {心配|しんぱい}だった"
+    ],
+    "explanation": "delighted は「とても うれしい」。{会|あ}えた {喜|よろこ}びを {伝|つた}えて いるよ。",
+    "warn": "出典：Merriam-Webster「delighted」 https://www.merriam-webster.com/dictionary/delighted"
+  },
+  {
+    "draftId": "draft-eigo-2621",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "He warned us about the ice. {氷|こおり}について {彼|かれ}は {何|なに}を した？",
+    "correct": "{注意|ちゅうい}を うながした",
+    "wrong": [
+      "{厚|あつ}さを {質問|しつもん}した",
+      "{作|つく}り{方|かた}を {教|おし}えた",
+      "{値段|ねだん}を {調|しら}べた"
+    ],
+    "explanation": "warn は「{警告|けいこく}する」。{氷|こおり}に {気|き}を つけるように {教|おし}えて くれたんだね。",
+    "warn": "出典：Merriam-Webster「warn」 https://www.merriam-webster.com/dictionary/warn"
+  },
+  {
+    "draftId": "draft-eigo-2622",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "She hesitated before answering. {返事|へんじ}の {前|まえ}に {彼女|かのじょ}は どう した？",
+    "correct": "ためらった",
+    "wrong": [
+      "うなずいた",
+      "{手|て}を たたいた",
+      "{笑|わら}い{出|だ}した"
+    ],
+    "explanation": "hesitate は「ためらう」。すぐには {答|こた}えずに、ちょっと {迷|まよ}ったんだね。",
+    "warn": "出典：Merriam-Webster「hesitate」 https://www.merriam-webster.com/dictionary/hesitate"
+  },
+  {
+    "draftId": "draft-eigo-2623",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "The rain prevented us from leaving. {雨|あめ}の せいで どう なった？",
+    "correct": "{出発|しゅっぱつ}できなかった",
+    "wrong": [
+      "{帰|かえ}り{道|みち}に {迷|まよ}った",
+      "{出発|しゅっぱつ}を {早|はや}めた",
+      "{雨宿|あまやど}りを やめた"
+    ],
+    "explanation": "prevent は「さまたげる」。prevented us from leaving で「{私|わたし}たちの {出発|しゅっぱつ}を さまたげた」だよ。",
+    "warn": "出典：Merriam-Webster「prevent」 https://www.merriam-webster.com/dictionary/prevent"
+  },
+  {
+    "draftId": "draft-eigo-2624",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "I appreciate your help. {手伝|てつだ}って くれた {人|ひと}に {何|なに}を {伝|つた}えて いる？",
+    "correct": "{感謝|かんしゃ}して いる",
+    "wrong": [
+      "もう {少|すこ}し {手伝|てつだ}って",
+      "{手伝|てつだ}いは {必要|ひつよう}ない",
+      "{今度|こんど}は {私|わたし}が {手伝|てつだ}う"
+    ],
+    "explanation": "ここでの appreciate は「ありがたく {思|おも}う」。{手助|てだす}けへの お{礼|れい}を {伝|つた}える {言|い}い{方|かた}だよ。",
+    "warn": "出典：Merriam-Webster「appreciate」 https://www.merriam-webster.com/dictionary/appreciate"
+  },
+  {
+    "draftId": "draft-eigo-2625",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "I confessed to breaking the vase. {花瓶|かびん}を {割|わ}った ことを どう した？",
+    "correct": "{正直|しょうじき}に {認|みと}めた",
+    "wrong": [
+      "{友達|ともだち}の せいに した",
+      "{最後|さいご}まで {隠|かく}した",
+      "うっかり {忘|わす}れた"
+    ],
+    "explanation": "confess は「{白状|はくじょう}する」。{自分|じぶん}が {花瓶|かびん}を {割|わ}ったと {認|みと}めたんだね。",
+    "warn": "出典：Merriam-Webster「confess」 https://www.merriam-webster.com/dictionary/confess"
+  }
+]

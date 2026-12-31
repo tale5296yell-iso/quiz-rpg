@@ -1,0 +1,352 @@
+[
+  {
+    "draftId": "draft-rika-3226",
+    "genre": "rika",
+    "stars": 1,
+    "text": "{海|うみ}の {波|なみ}が ざぶんと {崩|くず}れたよ。{泡立|あわだ}った ところは {何色|なにいろ}？",
+    "correct": "{白|しろ}",
+    "wrong": [
+      "{青|あお}",
+      "{緑|みどり}",
+      "{黒|くろ}"
+    ],
+    "explanation": "{波|なみ}の {上|うえ}の ほうが {白|しろ}く {見|み}えるのを 「{白波|しらなみ}が {立|た}つ」と {言|い}うよ。",
+    "warn": "出典：和英辞典 JMdict 1841330（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rika-3202",
+    "genre": "rika",
+    "stars": 1,
+    "text": "{乾|かわ}いた {砂場|すなば}で {強|つよ}い {風|かぜ}が {吹|ふ}いたよ。{舞|ま}い{上|あ}がりやすいのは？",
+    "correct": "{細|こま}かい {砂|すな}",
+    "wrong": [
+      "{丸|まる}い {小石|こいし}",
+      "{砂|すな}の {入|はい}った {缶|かん}",
+      "{水|みず}の {入|はい}った バケツ"
+    ],
+    "explanation": "とても {軽|かる}い {粒|つぶ}が {風|かぜ}に {乗|の}って {飛|と}ぶと、{辺|あた}りが {砂|すな}ぼこりで かすむよ。",
+    "warn": "出典：和英辞典 JMdict 1754510（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rika-3203",
+    "genre": "rika",
+    "stars": 1,
+    "text": "{水|みず}を よく はじく {生地|きじ}に {雨|あめ}が ぽつり。しずくの {形|かたち}は？",
+    "correct": "{丸|まる}い {粒|つぶ}",
+    "wrong": [
+      "{細長|ほそなが}い {線|せん}",
+      "{薄|うす}く {広|ひろ}い {膜|まく}",
+      "{小|ちい}さな {輪|わ}"
+    ],
+    "explanation": "{生地|きじ}に {広|ひろ}がるよりも、{水|みず}どうしが くっついて、ころんと まとまるんだ。",
+    "warn": "出典：OpenStax 教科書 Chemistry 2e（Properties of Liquids） https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/modules/m68764/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-3204",
+    "genre": "rika",
+    "stars": 1,
+    "text": "{体育館|たいいくかん}で {履|は}く {靴|くつ}の {底|そこ}に、ゴムを {使|つか}うと どんな いい ことが ある？",
+    "correct": "{滑|すべ}りにくい",
+    "wrong": [
+      "{足音|あしおと}が {消|き}える",
+      "{靴|くつ}ひもが {緩|ゆる}まない",
+      "{靴下|くつした}が {乾|かわ}く"
+    ],
+    "explanation": "ゴムは {床|ゆか}に ぴたっと くっつきやすいよ。{急|きゅう}に {止|と}まったり、{向|む}きを {変|か}えたり する ときに {役立|やくだ}つんだ。",
+    "warn": "出典：OpenStax 教科書 College Physics 2e（Friction） https://raw.githubusercontent.com/openstax/osbooks-college-physics-bundle/main/modules/m42139/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-3205",
+    "genre": "rika",
+    "stars": 2,
+    "text": "{紙|かみ}タオルの {下|した}の {端|はし}を {色水|いろみず}に {浸|ひた}すと、{色水|いろみず}は？",
+    "correct": "{紙|かみ}を {上|のぼ}って いく",
+    "wrong": [
+      "{触|ふ}れた {所|ところ}で {止|と}まる",
+      "{紙|かみ}から {離|はな}れる",
+      "{表面|ひょうめん}で {玉|たま}に なる"
+    ],
+    "explanation": "{紙|かみ}には {細|ほそ}い {糸|いと}の ような {繊維|せんい}が たくさん あるよ。{狭|せま}い {隙間|すきま}を {水|みず}が {伝|つた}って いくんだ。",
+    "warn": "出典：OpenStax 教科書 Chemistry 2e（Properties of Liquids） https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/modules/m68764/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-3227",
+    "genre": "rika",
+    "stars": 2,
+    "text": "{月|つき}に {降|お}り{立|た}った {宇宙飛行士|うちゅうひこうし}。{昼|ひる}でも {空|そら}は {何色|なにいろ}に {見|み}える？",
+    "correct": "{黒|くろ}",
+    "wrong": [
+      "{水色|みずいろ}",
+      "オレンジ{色|いろ}",
+      "{真|ま}っ{白|しろ}"
+    ],
+    "explanation": "{月|つき}には {空気|くうき}が ほとんど ないよ。{地球|ちきゅう}の ように {空気|くうき}が {太陽|たいよう}の {光|ひかり}を {散|ち}らして、{空|そら}を {明|あか}るく する ことが ないんだ。",
+    "warn": "出典：OpenStax 教科書 Astronomy 2e（General Properties of the Moon） https://raw.githubusercontent.com/openstax/osbooks-astronomy/main/modules/m59831/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-3207",
+    "genre": "rika",
+    "stars": 2,
+    "text": "{風|かぜ}が {海|うみ}から {山|やま}へ {吹|ふ}くよ。{間|あいだ}に いる {人|ひと}から {見|み}て {風上|かざかみ}は？",
+    "correct": "{海|うみ}の ほう",
+    "wrong": [
+      "{山|やま}の ほう",
+      "{頭|あたま}の {真上|まうえ}",
+      "{足元|あしもと}の {地面|じめん}"
+    ],
+    "explanation": "{風|かぜ}が {吹|ふ}いて くる ほうを {指|さ}すよ。{反対|はんたい}に、{風|かぜ}が {吹|ふ}いて いく ほうは {風下|かざしも}だよ。",
+    "warn": "出典：和英辞典 JMdict 1609520（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rika-3208",
+    "genre": "rika",
+    "stars": 2,
+    "text": "{人|ひと}の {目|め}で、{月明|つきあ}かりだけだと {見分|みわ}けにくいのは？",
+    "correct": "{花|はな}びらの {色|いろ}",
+    "wrong": [
+      "{山|やま}の {大|おお}きな {形|かたち}",
+      "{月|つき}の {明|あか}るさ",
+      "{空|そら}と {地面|じめん}の {境目|さかいめ}"
+    ],
+    "explanation": "{目|め}の {奥|おく}で {色|いろ}を {感|かん}じる {細胞|さいぼう}は、{光|ひかり}が とても {弱|よわ}いと あまり {働|はたら}けないんだ。",
+    "warn": "出典：OpenStax 教科書 College Physics 2e（Color and Color Vision） https://raw.githubusercontent.com/openstax/osbooks-college-physics-bundle/main/modules/m42487/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-3209",
+    "genre": "rika",
+    "stars": 2,
+    "text": "{気温|きおん}も {風|かぜ}も {同|おな}じ。{洗|あら}った シャツが {乾|かわ}きやすい {部屋|へや}は？",
+    "correct": "{空気|くうき}が {乾|かわ}いた {部屋|へや}",
+    "wrong": [
+      "{湯気|ゆげ}が こもる {部屋|へや}",
+      "じめじめした {部屋|へや}",
+      "{霧|きり}が {立|た}つ {部屋|へや}"
+    ],
+    "explanation": "{空気|くうき}に {水蒸気|すいじょうき}が {少|すく}ないほど、シャツの {水|みず}が {蒸発|じょうはつ}しやすいよ。",
+    "warn": "出典：OpenStax 教科書 College Physics 2e（Humidity, Evaporation, and Boiling） https://raw.githubusercontent.com/openstax/osbooks-college-physics-bundle/main/modules/m42219/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-3210",
+    "genre": "rika",
+    "stars": 2,
+    "text": "{夏|なつ}の {服|ふく}で 「{通気性|つうきせい}が いい」 {布|ぬの}は、{何|なに}を {通|とお}しやすい？",
+    "correct": "{空気|くうき}",
+    "wrong": [
+      "{日光|にっこう}",
+      "{電気|でんき}",
+      "{雨粒|あまつぶ}"
+    ],
+    "explanation": "{布|ぬの}の {隙間|すきま}を {風|かぜ}が {通|とお}り{抜|ぬ}けて、{服|ふく}の {中|なか}の {空気|くうき}が {入|い}れ{替|か}わりやすいんだ。",
+    "warn": "出典：和英辞典 JMdict 2271170（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rika-3211",
+    "genre": "rika",
+    "stars": 3,
+    "text": "{電気|でんき}コードの {銅線|どうせん}を ビニールで {覆|おお}うのは、ビニールの どんな {性質|せいしつ}を {利用|りよう}して いる？",
+    "correct": "{電気|でんき}を {通|とお}しにくい",
+    "wrong": [
+      "{熱|ねつ}を {出|だ}しやすい",
+      "{電気|でんき}を {作|つく}りやすい",
+      "{磁石|じしゃく}に {付|つ}きやすい"
+    ],
+    "explanation": "{中|なか}の {銅線|どうせん}には {電流|でんりゅう}が {流|なが}れるよ。{外側|そとがわ}の ビニールで、{電流|でんりゅう}が {外|そと}へ {漏|も}れるのを {防|ふせ}ぐんだ。",
+    "warn": "出典：OpenStax 教科書 Physics（Electrical Charges, Conservation of Charge, and Transfer of Charge） https://raw.githubusercontent.com/openstax/osbooks-physics/main/modules/m54410/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-3212",
+    "genre": "rika",
+    "stars": 3,
+    "text": "{床|ゆか}の {箱|はこ}を {右|みぎ}に {押|お}しても {動|うご}かない。{床|ゆか}から {箱|はこ}に {働|はたら}く {摩擦力|まさつりょく}の {向|む}きは？",
+    "correct": "{左向|ひだりむ}き",
+    "wrong": [
+      "{右向|みぎむ}き",
+      "{真上|まうえ}",
+      "{真下|ました}"
+    ],
+    "explanation": "{箱|はこ}が {滑|すべ}り{出|だ}そうと するのを {妨|さまた}げる {力|ちから}だよ。{止|と}まって いる {間|あいだ}は、{押|お}す {力|ちから}と {釣|つ}り{合|あ}って いるんだ。",
+    "warn": "出典：OpenStax 教科書 College Physics 2e（Friction） https://raw.githubusercontent.com/openstax/osbooks-college-physics-bundle/main/modules/m42139/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-3213",
+    "genre": "rika",
+    "stars": 3,
+    "text": "とろりと した シロップを {少|すこ}し {温|あたた}めたよ。{水分|すいぶん}が {減|へ}らなければ、{粘|ねば}り{気|け}は？",
+    "correct": "{弱|よわ}く なる",
+    "wrong": [
+      "{強|つよ}く なる",
+      "そのまま",
+      "{一度|いちど} {強|つよ}く なり {戻|もど}る"
+    ],
+    "explanation": "{温度|おんど}が {上|あ}がると、{中|なか}の {小|ちい}さな {粒|つぶ}が よく {動|うご}くように なり、さらっと {流|なが}れやすく なるよ。",
+    "warn": "出典：OpenStax 教科書 Chemistry 2e（Properties of Liquids） https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/modules/m68764/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-3214",
+    "genre": "rika",
+    "stars": 3,
+    "text": "{気体|きたい}が {容器|ようき}の {壁|かべ}を {押|お}すのは、{分子|ぶんし}が {壁|かべ}に {何|なに}を するから？",
+    "correct": "ぶつかる",
+    "wrong": [
+      "{染|し}み{込|こ}む",
+      "{沿|そ}って {並|なら}ぶ",
+      "くっついて {止|と}まる"
+    ],
+    "explanation": "{分子|ぶんし}は あちこちに {飛|と}び{回|まわ}って いるよ。{数|かぞ}えきれないほどの {衝突|しょうとつ}が、{壁|かべ}を {押|お}す {力|ちから}に なるんだ。",
+    "warn": "出典：OpenStax 教科書 College Physics 2e（Kinetic Theory: Atomic and Molecular Explanation of Pressure and Temperature） https://raw.githubusercontent.com/openstax/osbooks-college-physics-bundle/main/modules/m42217/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-3215",
+    "genre": "rika",
+    "stars": 3,
+    "text": "{木星|もくせい}が {太陽|たいよう}を {一周|いっしゅう}する {間|あいだ}に、{地球|ちきゅう}では およそ {何年|なんねん}が {過|す}ぎる？",
+    "correct": "12{年|ねん}",
+    "wrong": [
+      "2{年|ねん}",
+      "30{年|ねん}",
+      "84{年|ねん}"
+    ],
+    "explanation": "{太陽|たいよう}から {木星|もくせい}までの {距離|きょり}は、{太陽|たいよう}から {地球|ちきゅう}までの {距離|きょり}の {約|やく}5{倍|ばい}だよ。",
+    "warn": "出典：OpenStax 教科書 Astronomy 2e（The Giant Planets） https://raw.githubusercontent.com/openstax/osbooks-astronomy/main/modules/m59858/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-3216",
+    "genre": "rika",
+    "stars": 3,
+    "text": "{地球|ちきゅう}と {月|つき}が {引|ひ}き{合|あ}う {力|ちから}。{地球|ちきゅう}が {月|つき}を {引|ひ}く {力|ちから}の {大|おお}きさは、{逆向|ぎゃくむ}きの {力|ちから}の {何倍|なんばい}？",
+    "correct": "1{倍|ばい}",
+    "wrong": [
+      "{約|やく}6{倍|ばい}",
+      "{約|やく}81{倍|ばい}",
+      "{約|やく}3{倍|ばい}"
+    ],
+    "explanation": "{重|おも}い {地球|ちきゅう}も {軽|かる}い {月|つき}も、{同|おな}じ {大|おお}きさの {力|ちから}で {引|ひ}き{合|あ}うよ。{向|む}きは {反対|はんたい}なんだ。",
+    "warn": "出典：OpenStax 教科書 College Physics 2e（Newton’s Universal Law of Gravitation） https://raw.githubusercontent.com/openstax/osbooks-college-physics-bundle/main/modules/m42143/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-3217",
+    "genre": "rika",
+    "stars": 4,
+    "text": "{丸|まる}い {穴|あな}の ある {鉄板|てっぱん}。{全体|ぜんたい}を {均一|きんいつ}に {温|あたた}めると、{穴|あな}は どう {変化|へんか}する？",
+    "correct": "{少|すこ}し {広|ひろ}がる",
+    "wrong": [
+      "{少|すこ}し {狭|せま}く なる",
+      "{楕円形|だえんけい}に なる",
+      "{変|か}わらない"
+    ],
+    "explanation": "{鉄板|てっぱん}が {膨張|ぼうちょう}するときは、{図|ず}を {拡大|かくだい}する ように、{穴|あな}の {縁|ふち}も {外側|そとがわ}へ {動|うご}くんだ。",
+    "warn": "出典：OpenStax 教科書 College Physics 2e（Thermal Expansion of Solids and Liquids） https://raw.githubusercontent.com/openstax/osbooks-college-physics-bundle/main/modules/m42215/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-3218",
+    "genre": "rika",
+    "stars": 4,
+    "text": "{窓|まど}ガラスの ように、{粒子|りゅうし}の {規則的|きそくてき}な {並|なら}びが {遠|とお}くまで {続|つづ}かない {固体|こたい}は？",
+    "correct": "{非晶質|ひしょうしつ}",
+    "wrong": [
+      "{単結晶|たんけっしょう}",
+      "{分子結晶|ぶんしけっしょう}",
+      "{金属結晶|きんぞくけっしょう}"
+    ],
+    "explanation": "アモルファスとも {呼|よ}ばれるよ。{結晶|けっしょう}の ように {決|き}まった {並|なら}びが {繰|く}り{返|かえ}される {構造|こうぞう}を {持|も}たないんだ。",
+    "warn": "出典：OpenStax 教科書 Chemistry 2e（The Solid State of Matter） https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/modules/m68770/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-3219",
+    "genre": "rika",
+    "stars": 4,
+    "text": "{直進|ちょくしん}する {物体|ぶったい}の {速|はや}さが 3{倍|ばい}に。{質量|しつりょう}が {同|おな}じなら、{運動|うんどう}エネルギーは？",
+    "correct": "9{倍|ばい}",
+    "wrong": [
+      "3{倍|ばい}",
+      "6{倍|ばい}",
+      "27{倍|ばい}"
+    ],
+    "explanation": "{運動|うんどう}エネルギーは {速|はや}さの 2{乗|じょう}に {比例|ひれい}するよ。3に 3を {掛|か}けると 9に なるね。",
+    "warn": "出典：OpenStax 教科書 College Physics 2e（Kinetic Energy and the Work-Energy Theorem） https://raw.githubusercontent.com/openstax/osbooks-college-physics-bundle/main/modules/m42147/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-3220",
+    "genre": "rika",
+    "stars": 4,
+    "text": "{太陽系|たいようけい}の {惑星|わくせい}で、{全体|ぜんたい}の {平均密度|へいきんみつど}が {水|みず}よりも {小|ちい}さいのは？",
+    "correct": "{土星|どせい}",
+    "wrong": [
+      "{木星|もくせい}",
+      "{海王星|かいおうせい}",
+      "{天王星|てんのうせい}"
+    ],
+    "explanation": "{水素|すいそ}や ヘリウムを たっぷり {含|ふく}むよ。{平均密度|へいきんみつど}は {水|みず}の およそ 0.7{倍|ばい}しか ないんだ。",
+    "warn": "出典：OpenStax 教科書 Astronomy 2e（The Giant Planets） https://raw.githubusercontent.com/openstax/osbooks-astronomy/main/modules/m59858/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-3221",
+    "genre": "rika",
+    "stars": 4,
+    "text": "{理想気体|りそうきたい}の {量|りょう}と {温度|おんど}を {一定|いってい}に して、{体積|たいせき}を {半分|はんぶん}に すると {圧力|あつりょく}は？",
+    "correct": "2{倍|ばい}",
+    "wrong": [
+      "{半分|はんぶん}",
+      "4{倍|ばい}",
+      "{変|か}わらない"
+    ],
+    "explanation": "この {条件|じょうけん}では {圧力|あつりょく}と {体積|たいせき}の {積|せき}が {一定|いってい}だよ。{片方|かたほう}を {半分|はんぶん}に すると、もう {片方|かたほう}は 2{倍|ばい}に なるよ。",
+    "warn": "出典：OpenStax 教科書 College Physics 2e（The Ideal Gas Law） https://raw.githubusercontent.com/openstax/osbooks-college-physics-bundle/main/modules/m42216/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-3222",
+    "genre": "rika",
+    "stars": 5,
+    "text": "{冥王星|めいおうせい}の {直径|ちょっけい}の {半分|はんぶん}ほども ある、{冥王星|めいおうせい}の {衛星|えいせい}は？",
+    "correct": "カロン",
+    "wrong": [
+      "トリトン",
+      "フォボス",
+      "ガニメデ"
+    ],
+    "explanation": "{直径|ちょっけい}は およそ 1200キロメートルだよ。{親|おや}の {天体|てんたい}と {比|くら}べて、とても {大|おお}きな {衛星|えいせい}なんだ。",
+    "warn": "出典：OpenStax 教科書 Astronomy 2e（Pluto and Charon） https://raw.githubusercontent.com/openstax/osbooks-astronomy/main/modules/m59864/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-3223",
+    "genre": "rika",
+    "stars": 5,
+    "text": "{荷物|にもつ}を {真上|まうえ}に 20ニュートンの {力|ちから}で {支|ささ}え、{水平|すいへい}に 3メートル {運|はこ}んだよ。この {力|ちから}が した {仕事|しごと}は？",
+    "correct": "0ジュール",
+    "wrong": [
+      "60ジュール",
+      "20ジュール",
+      "3ジュール"
+    ],
+    "explanation": "{仕事|しごと}に {関係|かんけい}するのは、{力|ちから}の {向|む}きに {動|うご}いた {距離|きょり}だよ。{荷物|にもつ}は {上|うえ}には {動|うご}いて いないんだ。",
+    "warn": "出典：OpenStax 教科書 College Physics 2e（Work: The Scientific Definition） https://raw.githubusercontent.com/openstax/osbooks-college-physics-bundle/main/modules/m42146/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-3224",
+    "genre": "rika",
+    "stars": 5,
+    "text": "{氷|こおり}・{液体|えきたい}の {水|みず}・{水蒸気|すいじょうき}が {共存|きょうぞん}し、{平衡|へいこう}に ある {温度|おんど}と {圧力|あつりょく}の {組|く}み{合|あ}わせは？",
+    "correct": "{三重点|さんじゅうてん}",
+    "wrong": [
+      "{臨界点|りんかいてん}",
+      "{露点|ろてん}",
+      "{引火点|いんかてん}"
+    ],
+    "explanation": "{温度|おんど}と {圧力|あつりょく}で {物質|ぶっしつ}の {状態|じょうたい}を {示|しめ}す {図|ず}が あるよ。その {図|ず}で、{三|みっ}つの {領域|りょういき}が {出合|であ}う {点|てん}なんだ。",
+    "warn": "出典：OpenStax 教科書 Chemistry 2e（Phase Diagrams） https://raw.githubusercontent.com/openstax/osbooks-chemistry-bundle/main/modules/m68769/index.cnxml"
+  },
+  {
+    "draftId": "draft-rika-3225",
+    "genre": "rika",
+    "stars": 5,
+    "text": "{北緯|ほくい}35{度|ど}の {場所|ばしょ}で、{真上|まうえ}の {点|てん}から {天|てん}の {北極|ほっきょく}までの {角度|かくど}は？",
+    "correct": "55{度|ど}",
+    "wrong": [
+      "35{度|ど}",
+      "70{度|ど}",
+      "90{度|ど}"
+    ],
+    "explanation": "{地平線|ちへいせん}から {天|てん}の {北極|ほっきょく}までの {角度|かくど}は {緯度|いど}と {同|おな}じ 35{度|ど}。{真上|まうえ}は 90{度|ど}だから、{差|さ}は 55{度|ど}だよ。",
+    "warn": "出典：OpenStax 教科書 Astronomy 2e（The Sky Above） https://raw.githubusercontent.com/openstax/osbooks-astronomy/main/modules/m59770/index.cnxml"
+  }
+]

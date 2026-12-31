@@ -47,7 +47,7 @@ const ctx = (() => {
         m.id === EXP_UP || m.id === EXP_UP_2 ? { ...m, skill: 'expUp' as const } : m,
       ),
     },
-    BALANCE,
+    { ...BALANCE, shuffleChance: 0 },
   )
 })()
 

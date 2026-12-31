@@ -7,8 +7,8 @@ import type { GameContext } from '../game/context.ts'
 import type { RepairKind } from '../game/repair.ts'
 import { decodeSave } from './decode.ts'
 
-/** 読み込むファイルの大きさの上限（1人分は数十KB。読む前に確かめる） */
-export const MAX_IMPORT_BYTES = 1024 * 1024
+/** 読み込むファイルの大きさの上限（全問の履歴を含む整形済みJSONを想定。読み込み前に確かめる） */
+export const MAX_IMPORT_BYTES = 3 * 1024 * 1024
 
 const EXPORT_APP = 'shitteru-quest'
 const EXPORT_KIND = 'save'

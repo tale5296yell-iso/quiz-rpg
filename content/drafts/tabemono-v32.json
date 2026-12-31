@@ -1,0 +1,352 @@
+[
+  {
+    "draftId": "draft-tabemono-3201",
+    "genre": "tabemono",
+    "stars": 1,
+    "text": "{丸|まる}い パンを {割|わ}ると、{中|なか}に {甘|あま}い チョコが たっぷり。どの パン？",
+    "correct": "チョコパン",
+    "wrong": [
+      "カレーパン",
+      "コロッケパン",
+      "あんパン"
+    ],
+    "explanation": "{生地|きじ}の {中|なか}に チョコレートを {包|つつ}んだ パンだよ。",
+    "warn": "出典：和英辞典 JMdict 2832163（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-tabemono-3202",
+    "genre": "tabemono",
+    "stars": 1,
+    "text": "フルーツサラダを {作|つく}るよ。{果物|くだもの}だけの {組|く}み{合|あ}わせは？",
+    "correct": "リンゴと バナナ",
+    "wrong": [
+      "レタスと ツナ",
+      "ハムと チーズ",
+      "ニンジンと ポテト"
+    ],
+    "explanation": "{好|す}きな {果物|くだもの}を {一口大|ひとくちだい}に {切|き}って {合|あ}わせると、{彩|いろど}りも きれいだね。",
+    "warn": "出典：Open English Wordnet（fruit salad, 07823898-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.food.yaml"
+  },
+  {
+    "draftId": "draft-tabemono-3203",
+    "genre": "tabemono",
+    "stars": 1,
+    "text": "{暑|あつ}い {日|ひ}に アイスティーを {頼|たの}んだよ。どんな {飲|の}み{物|もの}？",
+    "correct": "{冷|つめ}たい {紅茶|こうちゃ}",
+    "wrong": [
+      "{熱|あつ}い {紅茶|こうちゃ}",
+      "{冷|つめ}たい {牛乳|ぎゅうにゅう}",
+      "{熱|あつ}い ココア"
+    ],
+    "explanation": "{氷|こおり}を {入|い}れた グラスに {紅茶|こうちゃ}を {注|そそ}いで {冷|ひ}やすよ。",
+    "warn": "出典：Open English Wordnet（ice tea, 07950522-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.food.yaml"
+  },
+  {
+    "draftId": "draft-tabemono-3204",
+    "genre": "tabemono",
+    "stars": 1,
+    "text": "ハムサンドを {作|つく}るよ。パンと パンの {間|あいだ}に {挟|はさ}むのは どれ？",
+    "correct": "ハム",
+    "wrong": [
+      "ジャム",
+      "あんこ",
+      "マーマレード"
+    ],
+    "explanation": "{薄|うす}く {切|き}った ハムを パンに {挟|はさ}んだ サンドイッチだよ。",
+    "warn": "出典：和英辞典 JMdict 2464260（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-tabemono-3205",
+    "genre": "tabemono",
+    "stars": 2,
+    "text": "カレーライスに、{豚肉|ぶたにく}に {衣|ころも}を {付|つ}けて {揚|あ}げた ものを {載|の}せたよ。これは？",
+    "correct": "カツカレー",
+    "wrong": [
+      "シーフードカレー",
+      "キーマカレー",
+      "スープカレー"
+    ],
+    "explanation": "とんかつと カレーライスを {一皿|ひとさら}で {味|あじ}わえるよ。",
+    "warn": "出典：和英辞典 JMdict 2835851（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-tabemono-3206",
+    "genre": "tabemono",
+    "stars": 2,
+    "text": "お{祭|まつ}りの {屋台|やたい}で {買|か}う ベビーカステラ。どんな {大|おお}きさ？",
+    "correct": "{一口|ひとくち}で {食|た}べられる",
+    "wrong": [
+      "おにぎりくらい",
+      "どんぶりくらい",
+      "{食|しょく}パン 1{枚分|まいぶん}"
+    ],
+    "explanation": "{小|ちい}さな {型|かた}に {生地|きじ}を {流|なが}して {焼|や}く、ころんと した お{菓子|かし}だよ。",
+    "warn": "出典：和英辞典 JMdict 2840966（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-tabemono-3207",
+    "genre": "tabemono",
+    "stars": 2,
+    "text": "パン{屋|や}さんで 「{山形|やまがた}{食|しょく}パン」を {選|えら}ぶよ。{上|うえ}は どんな {形|かたち}？",
+    "correct": "{丸|まる}く {盛|も}り{上|あ}がる",
+    "wrong": [
+      "{平|たい}らで {真|ま}っすぐ",
+      "{細長|ほそなが}い {穴|あな}が {開|あ}く",
+      "{真|ま}ん{中|なか}が へこむ"
+    ],
+    "explanation": "{上|うえ}の {部分|ぶぶん}が ふっくら {膨|ふく}らんで、{山|やま}の ように {見|み}えるんだ。",
+    "warn": "出典：和英辞典 JMdict 2693000（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-tabemono-3208",
+    "genre": "tabemono",
+    "stars": 2,
+    "text": "ミルクシェイクは、{牛乳|ぎゅうにゅう}や アイスを どう して {作|つく}る？",
+    "correct": "{泡立|あわだ}つまで {混|ま}ぜる",
+    "wrong": [
+      "お{湯|ゆ}で {煮詰|につ}める",
+      "{薄|うす}く {広|ひろ}げて {焼|や}く",
+      "{粉|こな}に なるまで {乾|かわ}かす"
+    ],
+    "explanation": "{冷|つめ}たい {材料|ざいりょう}を {混|ま}ぜて、とろりと した {飲|の}み{物|もの}に するよ。",
+    "warn": "出典：Open English Wordnet（milkshake, 07939537-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.food.yaml"
+  },
+  {
+    "draftId": "draft-tabemono-3209",
+    "genre": "tabemono",
+    "stars": 2,
+    "text": "{定食|ていしょく}に ついて きた 「お{新香|しんこ}」は どれ？",
+    "correct": "{野菜|やさい}の {漬物|つけもの}",
+    "wrong": [
+      "{魚|さかな}の {煮付|につ}け",
+      "{卵焼|たまごや}き",
+      "{豆腐|とうふ}の みそ{汁|しる}"
+    ],
+    "explanation": "たくあんや キュウリの {漬物|つけもの}などを こう {呼|よ}ぶよ。",
+    "warn": "出典：和英辞典 JMdict 1002210（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-tabemono-3210",
+    "genre": "tabemono",
+    "stars": 2,
+    "text": "ミルクチョコレートに {使|つか}う 「{粉乳|ふんにゅう}」は、{何|なに}を {乾|かわ}かした もの？",
+    "correct": "{牛乳|ぎゅうにゅう}",
+    "wrong": [
+      "{卵白|らんぱく}",
+      "{豆乳|とうにゅう}",
+      "ココナツミルク"
+    ],
+    "explanation": "{牛乳|ぎゅうにゅう}から {水分|すいぶん}を {取|と}り{除|のぞ}いて、{粉|こな}に した ものだよ。",
+    "warn": "出典：和英辞典 JMdict 2508250・1504860（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet（07619916-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.food.yaml"
+  },
+  {
+    "draftId": "draft-tabemono-3211",
+    "genre": "tabemono",
+    "stars": 3,
+    "text": "{天|てん}ぷらを {作|つく}る ときに {散|ち}った {衣|ころも}が、{油|あぶら}の {中|なか}で カリッと {固|かた}まったよ。これは？",
+    "correct": "{揚|あ}げ{玉|だま}",
+    "wrong": [
+      "パン{粉|こ}",
+      "{白玉|しらたま}",
+      "あられ"
+    ],
+    "explanation": "うどんに {載|の}せたり、お{好|この}み{焼|や}きに {混|ま}ぜたり するよ。",
+    "warn": "出典：和英辞典 JMdict 1774080（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-tabemono-3226",
+    "genre": "tabemono",
+    "stars": 3,
+    "text": "{安倍川餅|あべかわもち}に まぶす、{香|こう}ばしい {粉|こな}は？",
+    "correct": "きな{粉|こ}",
+    "wrong": [
+      "{小麦粉|こむぎこ}",
+      "{米粉|こめこ}",
+      "そば{粉|こ}"
+    ],
+    "explanation": "{柔|やわ}らかい お{餅|もち}に きな{粉|こ}を まぶすよ。",
+    "warn": "出典：和英辞典 JMdict 1154210・1182330（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-tabemono-3213",
+    "genre": "tabemono",
+    "stars": 3,
+    "text": "シナモンロールを {上|うえ}から {見|み}た とき、ぐるぐるした {模様|もよう}が あるのは なぜ？",
+    "correct": "{巻|ま}いて {切|き}るから",
+    "wrong": [
+      "{型|かた}で {丸|まる}く {抜|ぬ}くから",
+      "{三|み}つ{編|あ}みに するから",
+      "{穴|あな}を {開|あ}けるから"
+    ],
+    "explanation": "シナモンと {砂糖|さとう}を {広|ひろ}げた {生地|きじ}を くるくる {巻|ま}き、{輪切|わぎ}りに して {焼|や}くよ。",
+    "warn": "出典：Open English Wordnet（cinnamon roll, 07708793-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.food.yaml"
+  },
+  {
+    "draftId": "draft-tabemono-3214",
+    "genre": "tabemono",
+    "stars": 3,
+    "text": "クリスマスの ケーキ、ブッシュ・ド・ノエルが かたどって いるのは？",
+    "correct": "{丸太|まるた}",
+    "wrong": [
+      "{雪山|ゆきやま}",
+      "{星|ほし}",
+      "ろうそく"
+    ],
+    "explanation": "クリームに {筋|すじ}を {付|つ}けると、{木|き}の {皮|かわ}の ように {見|み}えるね。",
+    "warn": "出典：和英辞典 JMdict 2659490（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-tabemono-3215",
+    "genre": "tabemono",
+    "stars": 3,
+    "text": "{芋|いも}ようかんを {作|つく}る ときに {使|つか}う、{甘|あま}くて {中|なか}が {黄色|きいろ}い {芋|いも}は？",
+    "correct": "サツマイモ",
+    "wrong": [
+      "サトイモ",
+      "ナガイモ",
+      "コンニャクイモ"
+    ],
+    "explanation": "{柔|やわ}らかく なった サツマイモを つぶして {練|ね}り、{形|かたち}を {整|ととの}えるよ。",
+    "warn": "出典：和英辞典 JMdict 1930370（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-tabemono-3216",
+    "genre": "tabemono",
+    "stars": 3,
+    "text": "ケーキ{屋|や}さんの ガトーショコラ。{生地|きじ}に {使|つか}う {主役|しゅやく}の {材料|ざいりょう}は？",
+    "correct": "チョコレート",
+    "wrong": [
+      "クリームチーズ",
+      "リンゴ",
+      "ニンジン"
+    ],
+    "explanation": "「ショコラ」は フランス{語|ご}で チョコレートの ことだよ。",
+    "warn": "出典：和英辞典 JMdict 2826447・1062630（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-tabemono-3217",
+    "genre": "tabemono",
+    "stars": 4,
+    "text": "お{茶|ちゃ}の 「{棒茶|ぼうちゃ}」に {主|おも}に {使|つか}われるのは、お{茶|ちゃ}の {木|き}の どの {部分|ぶぶん}？",
+    "correct": "{茎|くき}",
+    "wrong": [
+      "{花|はな}びら",
+      "{実|み}",
+      "{根|ね}"
+    ],
+    "explanation": "{茎茶|くきちゃ}とも {呼|よ}ばれ、{細長|ほそなが}い {茎|くき}が {小|ちい}さな {棒|ぼう}の ように {見|み}えるよ。",
+    "warn": "出典：和英辞典 JMdict 2722440（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-tabemono-3218",
+    "genre": "tabemono",
+    "stars": 4,
+    "text": "{牛乳|ぎゅうにゅう}を スキムミルクに するとき、{主|おも}に {取|と}り{除|のぞ}く {成分|せいぶん}は？",
+    "correct": "{脂肪|しぼう}",
+    "wrong": [
+      "カルシウム",
+      "たんぱく{質|しつ}",
+      "{乳糖|にゅうとう}"
+    ],
+    "explanation": "{牛乳|ぎゅうにゅう}から クリームの {部分|ぶぶん}を {分|わ}けて、{脂肪分|しぼうぶん}を {減|へ}らすんだ。",
+    "warn": "出典：Open English Wordnet（skim milk, 07862533-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.food.yaml"
+  },
+  {
+    "draftId": "draft-tabemono-3219",
+    "genre": "tabemono",
+    "stars": 4,
+    "text": "ブラジルの パン、ポン・デ・ケージョに {練|ね}り{込|こ}む {乳製品|にゅうせいひん}は？",
+    "correct": "チーズ",
+    "wrong": [
+      "ヨーグルト",
+      "アイスクリーム",
+      "{練乳|れんにゅう}"
+    ],
+    "explanation": "もちもちした {生地|きじ}に チーズの {風味|ふうみ}が {広|ひろ}がるよ。",
+    "warn": "出典：和英辞典 JMdict 2717920（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-tabemono-3220",
+    "genre": "tabemono",
+    "stars": 4,
+    "text": "お{菓子|かし}の 「ふ{菓子|がし}」の {中心|ちゅうしん}に ある {軽|かる}い {部分|ぶぶん}は、{小麦|こむぎ}の どの {成分|せいぶん}が もと？",
+    "correct": "グルテン",
+    "wrong": [
+      "でんぷん",
+      "{食物繊維|しょくもつせんい}",
+      "{脂質|ししつ}"
+    ],
+    "explanation": "{小麦|こむぎ}の たんぱく{質|しつ}から できる グルテンを {使|つか}って、ふを {作|つく}るよ。",
+    "warn": "出典：和英辞典 JMdict 2832143（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-tabemono-3221",
+    "genre": "tabemono",
+    "stars": 4,
+    "text": "{果物|くだもの}と {生|なま}クリームを {飾|かざ}る パブロバ。サクッと した {白|しろ}い {土台|どだい}は？",
+    "correct": "{焼|や}いた メレンゲ",
+    "wrong": [
+      "{蒸|む}した カステラ",
+      "{凍|こお}らせた ミルク",
+      "{冷|ひ}やした {寒天|かんてん}"
+    ],
+    "explanation": "{卵白|らんぱく}を {泡立|あわだ}てた メレンゲを {焼|や}いて、その {上|うえ}に {飾|かざ}りを {載|の}せるよ。",
+    "warn": "出典：Open English Wordnet（pavlova, 07627746-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.food.yaml"
+  },
+  {
+    "draftId": "draft-tabemono-3222",
+    "genre": "tabemono",
+    "stars": 5,
+    "text": "ドイツの {肉料理|にくりょうり}、アイスバインで {使|つか}うのは？",
+    "correct": "{豚|ぶた}の すね{肉|にく}",
+    "wrong": [
+      "{鶏|にわとり}の {胸肉|むねにく}",
+      "{牛|うし}の ほほ{肉|にく}",
+      "{羊|ひつじ}の {肩肉|かたにく}"
+    ],
+    "explanation": "{豚|ぶた}の すねの {辺|あた}りの {肉|にく}を {塩漬|しおづ}けに して {料理|りょうり}するよ。",
+    "warn": "出典：和英辞典 JMdict 2646150（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-tabemono-3223",
+    "genre": "tabemono",
+    "stars": 5,
+    "text": "アーモンドの {香|かお}りを {付|つ}けた {牛乳|ぎゅうにゅう}を、ゼラチンなどで {固|かた}める {白|しろ}い デザートは？",
+    "correct": "ブランマンジェ",
+    "wrong": [
+      "クレームブリュレ",
+      "ザッハトルテ",
+      "ミルフィーユ"
+    ],
+    "explanation": "{型|かた}に {入|い}れて {冷|ひ}やすよ。でんぷんを {使|つか}って とろみを {付|つ}ける {作|つく}り{方|かた}も あるんだ。",
+    "warn": "出典：Open English Wordnet（blancmange, 07626355-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.food.yaml"
+  },
+  {
+    "draftId": "draft-tabemono-3224",
+    "genre": "tabemono",
+    "stars": 5,
+    "text": "{煮物|にもの}に {使|つか}う 「{棒|ぼう}だら」。{煮|に}る {前|まえ}に {何日|なんにち}も かけて {水|みず}で {戻|もど}すのは なぜ？",
+    "correct": "{硬|かた}く {干|ほ}して あるから",
+    "wrong": [
+      "{塩漬|しおづ}けに したから",
+      "ぬかに {漬|つ}けたから",
+      "{酢|す}で しめたから"
+    ],
+    "explanation": "{棒|ぼう}だらは タラの {干物|ひもの}だよ。{身|み}に {水分|すいぶん}を {含|ふく}ませてから、しょうゆなどで {煮|に}るんだ。",
+    "warn": "出典：和英辞典 JMdict 1637270（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-tabemono-3225",
+    "genre": "tabemono",
+    "stars": 5,
+    "text": "{牛乳|ぎゅうにゅう}を {加熱|かねつ}し、{表面|ひょうめん}に できた {濃厚|のうこう}な {部分|ぶぶん}を {集|あつ}めた クリームは？",
+    "correct": "クロテッドクリーム",
+    "wrong": [
+      "サワークリーム",
+      "バタークリーム",
+      "カスタードクリーム"
+    ],
+    "explanation": "{濃|こ}くて ぽってりした クリームだよ。スコーンに {添|そ}えて {食|た}べる ことも あるよ。",
+    "warn": "出典：Open English Wordnet（clotted cream, 07863429-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.food.yaml"
+  }
+]

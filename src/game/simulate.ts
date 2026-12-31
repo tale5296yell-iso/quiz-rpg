@@ -14,6 +14,7 @@ import { activeFavorites, activeMembers, companionInfo, highestCompanionLevel } 
 import { nextFloat, nextInt, type RngState, seedRng } from './random.ts'
 import { type ActionBody, step } from './run.ts'
 import { isFavoriteKnown, isHpDanger, isWeaknessKnown, lossStreakOf, newSave } from './save.ts'
+import { visiblePanels } from './shufflePanel.ts'
 import { skillStatus } from './skills.ts'
 import {
   canCast,
@@ -41,10 +42,16 @@ export function topParty(save: Save): string[] {
 }
 
 /** 出題された問題を「知っている」確率（知らなければ、残っている選択肢から当てずっぽう） */
-export type Knowledge = (question: { readonly stars: Stars; readonly isBoss: boolean }) => number
+export type Knowledge = (question: {
+  readonly genre: GenreId
+  readonly stars: Stars
+  readonly isBoss: boolean
+}) => number
 
 export type SimPolicy = {
   readonly knowledge: Knowledge
+  /** ？が残れば毎回選ぶ／判明した弱点がないときだけ選ぶ。省略時は通常札だけを選ぶ */
+  readonly shuffle?: 'always' | 'noWeakness' | 'none'
   /**
    * ジャンルの選び方（チュートリアル戦では、案内に従って弱点のジャンルを選ぶ）
    * - weaknessIfKnown：弱点が判明していて候補にあれば選ぶ。なければランダム
@@ -367,13 +374,13 @@ export function simulateArea(params: SimulateParams): SimResult {
     if (run === null || run === undefined || battle === null || battle === undefined) return false
     if (!canCast(save, 'erabiboshi', ctx)) return false
     const callable = erabiboshiGenres(save, ctx)
-    const options = battle.genreOptions
+    const options = visiblePanels(battle)
     const weakness = isWeaknessKnown(save, monster.id) ? monster.weakness : null
     const favorites = activeFavorites(run.members, ctx)
     const target =
       weakness !== null && callable.includes(weakness)
         ? weakness
-        : options.some((o) => favorites.includes(o.genre))
+        : options.some((o) => o.genre !== null && favorites.includes(o.genre))
           ? undefined
           : callable.find((g) => favorites.includes(g))
     if (target === undefined) return false
@@ -381,7 +388,9 @@ export function simulateArea(params: SimulateParams): SimResult {
       .map((o, index) => ({ o, index }))
       .sort((a, b) => (b.o.stars ?? 0) - (a.o.stars ?? 0))
     const slot =
-      ranked.find(({ o }) => o.genre !== weakness && !favorites.includes(o.genre)) ?? ranked[0]
+      ranked.find(
+        ({ o }) => o.genre === null || (o.genre !== weakness && !favorites.includes(o.genre)),
+      ) ?? ranked[0]
     if (slot === undefined) return false
     doStep({ type: 'castSpell', spell: 'erabiboshi', index: slot.index, genre: target })
     spellsCast.erabiboshi += 1
@@ -479,14 +488,14 @@ export function simulateArea(params: SimulateParams): SimResult {
         // えらびぼし（M27 の D3）：弱点か得意を呼ぶ（参考の行だけ）
         if (tryErabiboshi(monster)) continue
         // よびなおし（M15 の D1）
+        const panels = visiblePanels(battle)
         const reroll = policy.spells === 'use' ? (policy.reroll ?? 'none') : 'none'
         if (reroll !== 'none') {
-          const offered = battle.genreOptions
           const want =
             reroll === 'noWeakness'
               ? isWeaknessKnown(save, monster.id) &&
-                !offered.some((o) => o.genre === monster.weakness)
-              : offered.every((o) => o.stars !== undefined && o.stars >= 3)
+                !panels.some((o) => o.genre === monster.weakness)
+              : panels.every((o) => o.stars !== undefined && o.stars >= 3)
           if (want && cast('yobinaoshi')) continue
         }
         // サービス もんだい（M25 の D3）：簡単な候補が無いとき
@@ -497,20 +506,31 @@ export function simulateArea(params: SimulateParams): SimResult {
           cast('saabisu')
         )
           continue
-        const options = battle.genreOptions
+        // 仲間のスキルで配札が変わったら、次の周回で選び直す。1問につき1回だけ集計する
+        if (trySkills()) continue
+        const options = panels.flatMap(({ genre, stars }) =>
+          genre === null ? [] : [{ genre, stars }],
+        )
+        const hasWeakness = options.some((o) => o.genre === monster.weakness)
         // チュートリアル戦は弱点が必ず候補にあるので数えない
         if (!battle.isTutorial) {
           weaknessOffered.turns += 1
-          if (options.some((o) => o.genre === monster.weakness)) weaknessOffered.offered += 1
+          if (hasWeakness) weaknessOffered.offered += 1
         }
-        // 仲間のスキル（ため・とくいよび など）を先に使い、ため の効果込みで候補を選ぶ
-        if (trySkills()) continue
-        const starsOf = (g: GenreId) => options.find((o) => o.genre === g)?.stars
+        // 同じ配札なら方針を変えても、通常札の同点抽選で使う乱数の数をそろえる
         const genre = chooseGenre(chainOptions(options), monster, battle.isTutorial, battle.isBoss)
-        const chosen = starsOf(genre)
+        const index = panels.findIndex((o) => o.genre === null)
+        const useShuffle =
+          index >= 0 &&
+          (policy.shuffle === 'always' ||
+            (policy.shuffle === 'noWeakness' &&
+              !(hasWeakness && isWeaknessKnown(save, monster.id))))
+        const chosen = useShuffle
+          ? panels[index]?.stars
+          : options.find((o) => o.genre === genre)?.stars
         if (chosen !== undefined) chosenStars[chosen - 1] = at(chosenStars, chosen - 1) + 1
         if (preparedNow() !== null) skills.total += 1
-        doStep({ type: 'chooseGenre', genre })
+        doStep(useShuffle ? { type: 'chooseShuffle', index } : { type: 'chooseGenre', genre })
         break
       }
       case 'question': {
@@ -524,7 +544,12 @@ export function simulateArea(params: SimulateParams): SimResult {
           continue
         if (trySkills()) continue
         const knows =
-          random() < policy.knowledge({ stars: current.question.stars, isBoss: battle.isBoss })
+          random() <
+          policy.knowledge({
+            genre: current.question.genre,
+            stars: current.question.stars,
+            isBoss: battle.isBoss,
+          })
         if (knows) {
           doStep({ type: 'answer', choice: current.question.correct })
         } else {
@@ -742,7 +767,7 @@ export function simulateArea(params: SimulateParams): SimResult {
         const candidates = withStars.map(({ genre, stars }) => ({
           genre,
           value:
-            policy.knowledge({ stars, isBoss }) *
+            policy.knowledge({ genre, stars, isBoss }) *
             attack({
               genre,
               stars,

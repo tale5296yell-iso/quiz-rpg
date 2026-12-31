@@ -1,0 +1,352 @@
+[
+  {
+    "draftId": "draft-chiri-3526",
+    "genre": "chiri",
+    "stars": 1,
+    "text": "{山道|やまみち}に {立|た}つ 「{道|みち}しるべ」。{何|なに}を {知|し}らせて くれる？",
+    "correct": "{進|すす}む {方向|ほうこう}",
+    "wrong": [
+      "{明日|あした}の {天気|てんき}",
+      "{木|き}の {年齢|ねんれい}",
+      "{山|やま}の {気温|きおん}"
+    ],
+    "explanation": "{分|わ}かれ{道|みち}で {迷|まよ}ったら、{行|い}き{先|さき}や {矢印|やじるし}を {探|さが}して みよう。",
+    "warn": "出典：和英辞典 JMdict 2730880（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-chiri-3502",
+    "genre": "chiri",
+    "stars": 1,
+    "text": "「{山奥|やまおく}の {小屋|こや}」は どんな ところに ある？",
+    "correct": "{山|やま}の {奥深|おくふか}く",
+    "wrong": [
+      "{町|まち}の {真|ま}ん{中|なか}",
+      "{海|うみ}の いかだの {上|うえ}",
+      "{駅|えき}の ホームの {中|なか}"
+    ],
+    "explanation": "{山|やま}の {入|い}り{口|ぐち}から ずっと {奥|おく}まで {進|すす}んだ ところだよ。",
+    "warn": "出典：和英辞典 JMdict 1302750（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-chiri-3503",
+    "genre": "chiri",
+    "stars": 1,
+    "text": "「{駅前通|えきまえどお}り」は どの {建物|たてもの}の {前|まえ}を {通|とお}る {道|みち}？",
+    "correct": "{駅|えき}",
+    "wrong": [
+      "{学校|がっこう}",
+      "{病院|びょういん}",
+      "{市役所|しやくしょ}"
+    ],
+    "explanation": "{道|みち}の {名前|なまえ}が、{電車|でんしゃ}に {乗|の}る {場所|ばしょ}を {探|さが}す ヒントに なるね。",
+    "warn": "出典：和英辞典 JMdict 1175180（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-chiri-3504",
+    "genre": "chiri",
+    "stars": 2,
+    "text": "{中国|ちゅうごく}の {国旗|こっき}で、{大|おお}きな {星|ほし}の そばに ある {小|ちい}さな {星|ほし}は {何個|なんこ}？",
+    "correct": "4{個|こ}",
+    "wrong": [
+      "2{個|こ}",
+      "3{個|こ}",
+      "5{個|こ}"
+    ],
+    "explanation": "{小|ちい}さな {星|ほし}は {大|おお}きな {星|ほし}の {右側|みぎがわ}に、{弧|こ}を {描|えが}く ように {並|なら}ぶよ。",
+    "warn": "出典：公開国旗図集 Country Flags https://raw.githubusercontent.com/hjnilsson/country-flags/master/svg/cn.svg"
+  },
+  {
+    "draftId": "draft-chiri-3505",
+    "genre": "chiri",
+    "stars": 2,
+    "text": "{地図|ちず}で 「{工場地帯|こうじょうちたい}」と ある {場所|ばしょ}。たくさん {集|あつ}まって いるのは？",
+    "correct": "{製品|せいひん}を {作|つく}る {建物|たてもの}",
+    "wrong": [
+      "{人|ひと}が {住|す}む {家|いえ}",
+      "{果物|くだもの}を {育|そだ}てる {畑|はたけ}",
+      "{船|ふね}が {集|あつ}まる {港|みなと}"
+    ],
+    "explanation": "{車|くるま}を {組|く}み{立|た}てたり、{部品|ぶひん}を {作|つく}ったり する {工場|こうじょう}が {集|あつ}まる {所|ところ}だよ。",
+    "warn": "出典：和英辞典 JMdict 1935030（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-chiri-3506",
+    "genre": "chiri",
+    "stars": 2,
+    "text": "「{出身地|しゅっしんち}は どこ？」と {聞|き}かれたら、どの {場所|ばしょ}を {答|こた}える？",
+    "correct": "{生|う}まれ{育|そだ}った {所|ところ}",
+    "wrong": [
+      "{次|つぎ}の {旅先|たびさき}",
+      "{引|ひ}っ{越|こ}す {予定|よてい}の {所|ところ}",
+      "{昨日|きのう}の {遠足|えんそく}の {行|い}き{先|さき}"
+    ],
+    "explanation": "{引|ひ}っ{越|こ}した {先|さき}の {住所|じゅうしょ}と、ふるさとを {表|あらわ}す {出身地|しゅっしんち}は {違|ちが}う ことが あるよ。",
+    "warn": "出典：和英辞典 JMdict 1339290（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-chiri-3507",
+    "genre": "chiri",
+    "stars": 2,
+    "text": "{初|はじ}めて {行|い}く {学校|がっこう}で、{教室|きょうしつ}の {場所|ばしょ}を {調|しら}べたい。どれが {役|やく}に {立|た}つ？",
+    "correct": "{建物|たてもの}の {見取|みと}り{図|ず}",
+    "wrong": [
+      "{学校|がっこう}の {年間行事表|ねんかんぎょうじひょう}",
+      "{電車|でんしゃ}の {路線図|ろせんず}",
+      "{県|けん}の {道路地図|どうろちず}"
+    ],
+    "explanation": "{部屋|へや}や {廊下|ろうか}が どう {並|なら}んで いるか、{上|うえ}から {見|み}た ように {描|えが}いた {図|ず}だよ。",
+    "warn": "出典：和英辞典 JMdict 1715720（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-chiri-3508",
+    "genre": "chiri",
+    "stars": 2,
+    "text": "{町|まち}に ある 「{公共施設|こうきょうしせつ}」の {例|れい}は どれ？",
+    "correct": "{市立|しりつ}の {図書館|としょかん}",
+    "wrong": [
+      "{友達|ともだち}の {家|いえ}",
+      "{家族|かぞく}の {物置|ものおき}",
+      "{個人|こじん}の {別荘|べっそう}"
+    ],
+    "explanation": "{町|まち}の みんなが {使|つか}える ように {作|つく}られた {施設|しせつ}だよ。",
+    "warn": "出典：和英辞典 JMdict 1676970（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-chiri-3509",
+    "genre": "chiri",
+    "stars": 2,
+    "text": "{川|かわ}の 「{対岸|たいがん}」に {手|て}を {振|ふ}る {人|ひと}が いるよ。どこを {見|み}る？",
+    "correct": "{川|かわ}の {向|む}こう{側|がわ}",
+    "wrong": [
+      "{川|かわ}の {真|ま}ん{中|なか}",
+      "{川底|かわぞこ}の {石|いし}の {下|した}",
+      "{自分|じぶん}の {足元|あしもと}"
+    ],
+    "explanation": "{水|みず}を {挟|はさ}んで {向|む}かい{合|あ}う {岸|きし}の ことだよ。{湖|みずうみ}でも {使|つか}うよ。",
+    "warn": "出典：和英辞典 JMdict 1409940（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-chiri-3527",
+    "genre": "chiri",
+    "stars": 3,
+    "text": "{赤|あか}い {地|じ}に {白|しろ}い {三日月|みかづき}と {星|ほし}が {一|ひと}つずつ。どの {国|くに}の {国旗|こっき}？",
+    "correct": "トルコ",
+    "wrong": [
+      "イタリア",
+      "ベトナム",
+      "スイス"
+    ],
+    "explanation": "{旗竿|はたざお}を {左|ひだり}に して {見|み}ると、{三日月|みかづき}の くぼみの {右|みぎ}に {星|ほし}が あるよ。",
+    "warn": "出典：公開国旗図集 Country Flags https://raw.githubusercontent.com/hjnilsson/country-flags/master/svg/tr.svg"
+  },
+  {
+    "draftId": "draft-chiri-3511",
+    "genre": "chiri",
+    "stars": 3,
+    "text": "{郡山市|こおりやまし}と いわき{市|し}が あるのは {何県|なにけん}？",
+    "correct": "{福島県|ふくしまけん}",
+    "wrong": [
+      "{宮城県|みやぎけん}",
+      "{山形県|やまがたけん}",
+      "{茨城県|いばらきけん}"
+    ],
+    "explanation": "{県内|けんない}の {地図|ちず}を {見|み}ると、いわき{市|し}は {郡山市|こおりやまし}の {南東|なんとう}に あるよ。",
+    "warn": "出典：地図資料 Natural Earth（都市の位置・所属） https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places.geojson"
+  },
+  {
+    "draftId": "draft-chiri-3528",
+    "genre": "chiri",
+    "stars": 3,
+    "text": "「{離島|りとう}」の 「{離|り}」は、{何|なに}から {離|はな}れて いる ことを {表|あらわ}す？",
+    "correct": "{本土|ほんど}",
+    "wrong": [
+      "{赤道|せきどう}",
+      "{海底|かいてい}",
+      "{北極|ほっきょく}"
+    ],
+    "explanation": "「{離|はな}れ{島|じま}」とも {言|い}うね。{本土|ほんど}から {離|はな}れた {島|しま}の ことだよ。",
+    "warn": "出典：和英辞典 JMdict 1644480（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-chiri-3513",
+    "genre": "chiri",
+    "stars": 3,
+    "text": "{地球|ちきゅう}の {周|まわ}りを {回|まわ}る {機械|きかい}が、{宇宙|うちゅう}から {地上|ちじょう}を {撮|と}った {写真|しゃしん}は？",
+    "correct": "{衛星写真|えいせいしゃしん}",
+    "wrong": [
+      "{水中写真|すいちゅうしゃしん}",
+      "{顕微鏡写真|けんびきょうしゃしん}",
+      "{集合写真|しゅうごうしゃしん}"
+    ],
+    "explanation": "{人工衛星|じんこうえいせい}の {高|たか}い {位置|いち}からは、{広|ひろ}い {範囲|はんい}を まとめて {見渡|みわた}せるよ。",
+    "warn": "出典：和英辞典 JMdict 1989110（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-chiri-3514",
+    "genre": "chiri",
+    "stars": 3,
+    "text": "{名古屋市|なごやし}から {大阪市|おおさかし}へ。{地図|ちず}で {見|み}ると、どちらへ {向|む}かう {旅|たび}？",
+    "correct": "{主|おも}に {西|にし}",
+    "wrong": [
+      "{主|おも}に {東|ひがし}",
+      "{主|おも}に {北|きた}",
+      "{主|おも}に {南|みなみ}"
+    ],
+    "explanation": "{北|きた}を {上|うえ}に した {地図|ちず}では、{大阪市|おおさかし}は {名古屋市|なごやし}の {左|ひだり}、{少|すこ}し {下|した}に あるよ。",
+    "warn": "出典：地図資料 Natural Earth（都市の位置・所属） https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places.geojson"
+  },
+  {
+    "draftId": "draft-chiri-3515",
+    "genre": "chiri",
+    "stars": 3,
+    "text": "「{都市|とし}の {近郊|きんこう}」と いうと、どの あたり？",
+    "correct": "{町|まち}の すぐ {外側|そとがわ}",
+    "wrong": [
+      "{町|まち}の {中心街|ちゅうしんがい}",
+      "{町|まち}から {遠|とお}い {山地|さんち}",
+      "{町|まち}の {地下|ちか}に ある {通路|つうろ}"
+    ],
+    "explanation": "{大|おお}きな {町|まち}の すぐ そばだよ。「{東京|とうきょう}の {近郊|きんこう}に {住|す}む」の ように {使|つか}うよ。",
+    "warn": "出典：和英辞典 JMdict 1242290（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-chiri-3516",
+    "genre": "chiri",
+    "stars": 4,
+    "text": "{舞鶴市|まいづるし}が あるのは どこ？",
+    "correct": "{京都府|きょうとふ}",
+    "wrong": [
+      "{福井県|ふくいけん}",
+      "{兵庫県|ひょうごけん}",
+      "{大阪府|おおさかふ}"
+    ],
+    "explanation": "{舞鶴市|まいづるし}は {北緯|ほくい} およそ 35.5{度|ど}。{福井市|ふくいし}より {南|みなみ}、{神戸市|こうべし}より {北|きた}に あるよ。",
+    "warn": "出典：地図資料 Natural Earth（都市の位置・所属） https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places.geojson"
+  },
+  {
+    "draftId": "draft-chiri-3517",
+    "genre": "chiri",
+    "stars": 4,
+    "text": "{小樽市|おたるし}から ほぼ {真南|まみなみ}に ある {市|し}は？ それぞれの {市|し}の {中心部|ちゅうしんぶ}で {比|くら}べてね。",
+    "correct": "{室蘭市|むろらんし}",
+    "wrong": [
+      "{北見市|きたみし}",
+      "{帯広市|おびひろし}",
+      "{旭川市|あさひかわし}"
+    ],
+    "explanation": "どちらも {東経|とうけい} およそ 141{度|ど}。{地図|ちず}の {上|うえ}で ほぼ {南北|なんぼく}に {並|なら}んで いるよ。",
+    "warn": "出典：地図資料 Natural Earth（都市の位置・所属） https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places.geojson"
+  },
+  {
+    "draftId": "draft-chiri-3518",
+    "genre": "chiri",
+    "stars": 4,
+    "text": "オーストラリアの ブリスベンが ある {州|しゅう}は？",
+    "correct": "クイーンズランド{州|しゅう}",
+    "wrong": [
+      "ビクトリア{州|しゅう}",
+      "タスマニア{州|しゅう}",
+      "{西|にし}オーストラリア{州|しゅう}"
+    ],
+    "explanation": "{同|おな}じ {国|くに}の メルボルンは ビクトリア{州|しゅう}、パースは {西|にし}オーストラリア{州|しゅう}に あるよ。",
+    "warn": "出典：地図資料 Natural Earth（都市の位置・所属） https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places.geojson"
+  },
+  {
+    "draftId": "draft-chiri-3519",
+    "genre": "chiri",
+    "stars": 4,
+    "text": "ベトナムの お{金|かね}の {単位|たんい}は？",
+    "correct": "ドン",
+    "wrong": [
+      "バーツ",
+      "キープ",
+      "リエル"
+    ],
+    "explanation": "お{隣|となり}の ラオスでは キープ、カンボジアでは リエルが {使|つか}われるよ。",
+    "warn": "出典：各国の地理データ Countries https://raw.githubusercontent.com/mledoze/countries/master/countries.json"
+  },
+  {
+    "draftId": "draft-chiri-3520",
+    "genre": "chiri",
+    "stars": 4,
+    "text": "{次|つぎ}の うち、チェコとも ハンガリーとも、{陸|りく}で {国境|こっきょう}を {接|せっ}する {国|くに}は どれ？",
+    "correct": "スロバキア",
+    "wrong": [
+      "ポーランド",
+      "ルーマニア",
+      "ドイツ"
+    ],
+    "explanation": "ポーランドと ドイツは チェコの お{隣|となり}。ルーマニアは ハンガリーの お{隣|となり}だよ。",
+    "warn": "出典：各国の地理データ Countries https://raw.githubusercontent.com/mledoze/countries/master/countries.json"
+  },
+  {
+    "draftId": "draft-chiri-3521",
+    "genre": "chiri",
+    "stars": 4,
+    "text": "バングラデシュの {国旗|こっき}。{赤|あか}い {丸|まる}の {中心|ちゅうしん}は、{旗|はた}の {真|ま}ん{中|なか}から {見|み}て どこ？",
+    "correct": "{少|すこ}し {旗竿|はたざお}に {近|ちか}い",
+    "wrong": [
+      "{少|すこ}し {旗竿|はたざお}から {遠|とお}い",
+      "{少|すこ}し {上|うえ}に ある",
+      "{少|すこ}し {下|した}に ある"
+    ],
+    "explanation": "{緑|みどり}の {地|じ}の {上|うえ}で、{丸|まる}の {中心|ちゅうしん}は {旗竿|はたざお}の {側|がわ}から {横幅|よこはば}の 20{分|ぶん}の 9の {位置|いち}だよ。",
+    "warn": "出典：公開国旗図集 Country Flags https://raw.githubusercontent.com/hjnilsson/country-flags/master/svg/bd.svg"
+  },
+  {
+    "draftId": "draft-chiri-3522",
+    "genre": "chiri",
+    "stars": 4,
+    "text": "{西|にし}アフリカの ガーナで {公用語|こうようご}に なって いるのは？",
+    "correct": "{英語|えいご}",
+    "wrong": [
+      "フランス{語|ご}",
+      "ポルトガル{語|ご}",
+      "スペイン{語|ご}"
+    ],
+    "explanation": "{首都|しゅと}は アクラ。アフリカの {東|ひがし}に ある ケニアでも、{英語|えいご}が {公用語|こうようご}の {一|ひと}つだよ。",
+    "warn": "出典：各国の地理データ Countries https://raw.githubusercontent.com/mledoze/countries/master/countries.json"
+  },
+  {
+    "draftId": "draft-chiri-3523",
+    "genre": "chiri",
+    "stars": 5,
+    "text": "ウガンダや タンザニアと {国境|こっきょう}を {接|せっ}する ルワンダの {首都|しゅと}は？",
+    "correct": "キガリ",
+    "wrong": [
+      "カンパラ",
+      "ナイロビ",
+      "ドドマ"
+    ],
+    "explanation": "カンパラは ウガンダ、ドドマは タンザニア、ナイロビは ケニアの {首都|しゅと}だよ。",
+    "warn": "出典：各国の地理データ Countries https://raw.githubusercontent.com/mledoze/countries/master/countries.json"
+  },
+  {
+    "draftId": "draft-chiri-3524",
+    "genre": "chiri",
+    "stars": 5,
+    "text": "インドの {都市|とし} コルカタが あるのは {何州|なにしゅう}？",
+    "correct": "{西|にし}ベンガル{州|しゅう}",
+    "wrong": [
+      "マハラシュトラ{州|しゅう}",
+      "タミルナドゥ{州|しゅう}",
+      "カルナータカ{州|しゅう}"
+    ],
+    "explanation": "コルカタは {東経|とうけい} およそ 88{度|ど}、{北緯|ほくい} およそ 22.5{度|ど}に あるよ。",
+    "warn": "出典：地図資料 Natural Earth（都市の位置・所属） https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places.geojson"
+  },
+  {
+    "draftId": "draft-chiri-3525",
+    "genre": "chiri",
+    "stars": 5,
+    "text": "インドと {中国|ちゅうごく}に {挟|はさ}まれた ブータンの {首都|しゅと}は？",
+    "correct": "ティンプー",
+    "wrong": [
+      "カトマンズ",
+      "ダッカ",
+      "ビエンチャン"
+    ],
+    "explanation": "ブータンと {陸|りく}で {国境|こっきょう}を {接|せっ}するのは、この 2か{国|こく}だけだよ。",
+    "warn": "出典：各国の地理データ Countries https://raw.githubusercontent.com/mledoze/countries/master/countries.json"
+  }
+]

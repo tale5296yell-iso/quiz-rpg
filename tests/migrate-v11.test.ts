@@ -53,7 +53,7 @@ function restore(save: Save) {
   const decoded = decodeSave(raw, ctx)
   if (!decoded.ok) throw new Error(decoded.reason)
   expect(decoded.repairs).toEqual(cappedBattle(save) === battleOf(save) ? [] : ['enemyHpClamped'])
-  expect(decoded.save.schemaVersion).toBe(13)
+  expect(decoded.save.schemaVersion).toBe(14)
   // 一度移行したセーブを読み直しても、番号が二重にずれない。
   expect(decodeSave(decoded.save, ctx)).toEqual({ ...decoded, repairs: [] })
   return decoded.save

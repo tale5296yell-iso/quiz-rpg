@@ -4,12 +4,13 @@
 // （「じゃくてんは いきもの！」より先に弱点の欄が変わらないように）。
 // 仲間の スキルの輪は、攻撃の cue の後に満ちる（M19 の U3：正解の攻撃の後に、輪が順に貯まる）。
 
-import type { BattleState, GameEvent, RunState, Save } from '../../data/saveSchema.ts'
+import type { GameEvent, RunState, Save } from '../../data/saveSchema.ts'
 import { at } from '../../game/array.ts'
 import type { GameContext } from '../../game/context.ts'
 import { enemyStats } from '../../game/enemy.ts'
 import { companionInfo } from '../../game/party.ts'
 import { isFavoriteKnown, isWeaknessKnown } from '../../game/save.ts'
+import { visiblePanels } from '../../game/shufflePanel.ts'
 import { isRareMonster, stageNumber, stageOfRun, trainingFormOf } from '../../game/stages.ts'
 import type { AttackKind, AttackStyle, CompanionSkillId, PreparedKind } from '../../game/types.ts'
 import { skillNameOf } from '../../text/allyArts.ts'
@@ -93,7 +94,7 @@ export type CueEffect = 'enemyHit' | 'memberHit' | 'flash' | 'heal' | 'none'
 export type IsoCast = {
   event: Extract<GameEvent, { type: 'spellCast' }>
   members: readonly CueMember[]
-  options: BattleState['genreOptions']
+  options: ReturnType<typeof visiblePanels>
 }
 
 export type Cue = {
@@ -615,7 +616,7 @@ export function buildTimeline(
           push(
             'erabiboshi',
             say(SKILL_BATTLE.erabiboshi, {
-              from: genreName(event.from),
+              from: event.from === null ? say(BATTLE.shuffle) : genreName(event.from),
               genre: genreName(event.genre),
             }),
             'flash',
@@ -644,7 +645,7 @@ export function buildTimeline(
             iso: {
               event,
               members: prevRun?.members ?? [],
-              options: prevBattle?.genreOptions ?? [],
+              options: prevBattle ? visiblePanels(prevBattle) : [],
             },
           }
         break

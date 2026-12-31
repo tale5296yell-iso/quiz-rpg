@@ -257,7 +257,9 @@ export function reviveTarget(save: Save, run: RunState, ctx: GameContext): strin
 /** れんけい：今の ジャンルの候補の どれかに、得意が合う 気絶していない仲間がいる（M24 の実装レビュー） */
 export function chainHasMatch(run: RunState, battle: BattleState, ctx: GameContext): boolean {
   const favorites = activeFavorites(run.members, ctx)
-  return battle.genreOptions.some((o) => favorites.includes(o.genre))
+  return battle.genreOptions.some(
+    (o, i) => i !== battle.shuffleIndex && favorites.includes(o.genre),
+  )
 }
 
 /** このターンに ふんばり を使った子がいる（敵の番で HP の下限を 1 にする。新しい欄なし。M24 の D2） */
@@ -325,13 +327,17 @@ function favoritePlan(
   const options = battle.genreOptions
   const inOptions = options
     .map((o, index) => ({ o, index }))
-    .filter(({ o }) => favorites.includes(o.genre))
+    .filter(({ o, index }) => index !== battle.shuffleIndex && favorites.includes(o.genre))
   if (inOptions.length === 0) {
-    const genres = favorites.filter((g) => !options.some((o) => o.genre === g))
+    const genres = favorites.filter(
+      (g) => !options.some((o, i) => i !== battle.shuffleIndex && o.genre === g),
+    )
     const monster = ctx.index.monsterById.get(battle.monsterId)
     const weakness =
       monster !== undefined && isWeaknessKnown(save, monster.id) ? monster.weakness : null
-    const targets = options.flatMap((o, index) => (o.genre === weakness ? [] : [index]))
+    const targets = options.flatMap((o, index) =>
+      index !== battle.shuffleIndex && o.genre === weakness ? [] : [index],
+    )
     return genres.length === 0 || targets.length === 0 ? null : { kind: 'replace', targets, genres }
   }
   const lowest = [...inOptions]
@@ -473,9 +479,13 @@ export function openBookPlan(
   const weakness =
     monster !== undefined && isWeaknessKnown(save, monster.id) ? monster.weakness : null
   const targets = options.flatMap((o, index) =>
-    favorites.includes(o.genre) || o.genre === weakness ? [] : [index],
+    index !== battle.shuffleIndex && (favorites.includes(o.genre) || o.genre === weakness)
+      ? []
+      : [index],
   )
-  const genres = favorites.filter((g) => !options.some((o) => o.genre === g))
+  const genres = favorites.filter(
+    (g) => !options.some((o, i) => i !== battle.shuffleIndex && o.genre === g),
+  )
   return targets.length === 0 || genres.length === 0 ? null : { targets, genres }
 }
 
@@ -523,7 +533,8 @@ function artOptions(
   const favorites = activeFavorites(run.members, ctx).filter((g) =>
     ctx.index.availableGenres.includes(g),
   )
-  const has = (genre: GenreId) => options.some((o) => o.genre === genre)
+  const has = (genre: GenreId) =>
+    options.some((o, i) => i !== battle.shuffleIndex && o.genre === genre)
   let state = run.rngState
   if (
     n === '道しるべ' &&
@@ -531,16 +542,18 @@ function artOptions(
     ctx.index.availableGenres.includes(weakness) &&
     !has(weakness)
   ) {
-    const i = options.findIndex((o) => !favorites.includes(o.genre))
+    const i = options.findIndex((o, i) => i === battle.shuffleIndex || !favorites.includes(o.genre))
     const [option, next] = replacedOption(state, weakness, 0, save, run, battle, ctx)
     options[Math.max(i, 0)] = option
     return [options, next]
   }
   if (n === '得意呼び' || n === '道しるべ')
     return applyFavoriteCall(state, save, run, battle, 1, extra, ctx, amt || 1)
-  const existing = options.map((o, i) => ({ o, i })).filter((x) => favorites.includes(x.o.genre))
+  const existing = options
+    .map((o, i) => ({ o, i }))
+    .filter((x) => x.i !== battle.shuffleIndex && favorites.includes(x.o.genre))
   const targets = options.flatMap((o, i) =>
-    o.genre === weakness || favorites.includes(o.genre) ? [] : [i],
+    i !== battle.shuffleIndex && (o.genre === weakness || favorites.includes(o.genre)) ? [] : [i],
   )
   const missing = favorites.filter((g) => !has(g))
   const count = Math.min(amt, targets.length, missing.length)

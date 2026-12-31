@@ -255,6 +255,10 @@ export type Balance = {
   readonly difficultyWeights: Readonly<Record<Difficulty, StarWeights>>
   /** 毎ターン表示するジャンルの候補の数 */
   readonly genreChoicesPerTurn: number
+  /** 道中の新しい配札でシャッフルを試す確率 */
+  readonly shuffleChance: number
+  readonly shuffleMultiplier: number
+  readonly shuffleLowPlayWeight: number
   /** ★の先出し（design.md 4.3。v0.2 から初期値オン。画面では端末の設定で上書きする） */
   readonly starPreview: boolean
   /** 弱点を突いたときの倍率 */
@@ -418,6 +422,8 @@ export type Balance = {
   readonly bossDefeatExpRate: number
   /** エリア内で同じ問題を出さない、直近の問題数 */
   readonly recentQuestionWindow: number
+  /** 未表示、表示済みで正解なし、正解1回、正解2回以上の順 */
+  readonly questionWeights: readonly [number, number, number, number]
   /** さんすうの選択肢を作り直す回数の上限 */
   readonly sansuMaxRetries: number
   readonly spells: Readonly<Record<SpellId, SpellBalance>> & {
@@ -932,6 +938,9 @@ export const BALANCE = {
     challenge: [2, 8, 20, 30, 40],
   },
   genreChoicesPerTurn: 4,
+  shuffleChance: 0.2,
+  shuffleMultiplier: 1.3,
+  shuffleLowPlayWeight: 2,
   starPreview: true,
   weaknessMultiplier: 2,
   enemyFavoriteResist: 1,
@@ -1299,6 +1308,7 @@ export const BALANCE = {
   rare: { chancePerStage: 0.05 },
   bossDefeatExpRate: 1,
   recentQuestionWindow: 20,
+  questionWeights: [4, 3, 2, 1],
   sansuMaxRetries: 20,
   spells: {
     // 覚える順は M19 の K2（いその決定）：はじめ いやし・みやぶる、森 まもりのたて、洞窟 ふたつけし、遺跡 よびなおし、

@@ -1,0 +1,352 @@
+[
+  {
+    "draftId": "draft-eigo-3301",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "プールの {後|あと}に take a shower。{何|なに}を {浴|あ}びる？",
+    "correct": "シャワー",
+    "wrong": [
+      "{日|ひ}の {光|ひかり}",
+      "{風|かぜ}",
+      "{雨|あめ}"
+    ],
+    "explanation": "take a shower で 「シャワーを {浴|あ}びる」だよ。",
+    "warn": "出典：和英辞典 JMdict 1061820・2836288（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3302",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "お{祭|まつ}りで a parade を {見|み}たよ。{何|なに}を {見|み}たの？",
+    "correct": "パレード",
+    "wrong": [
+      "{花火|はなび}",
+      "{人形劇|にんぎょうげき}",
+      "コンサート"
+    ],
+    "explanation": "parade は {行列|ぎょうれつ}の こと。{音楽|おんがく}に {合|あ}わせて {進|すす}む パレードも あるね。",
+    "warn": "出典：和英辞典 JMdict 1102920（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3303",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "{毎月|まいつき} めくる calendar は、どれ？",
+    "correct": "カレンダー",
+    "wrong": [
+      "{時計|とけい}",
+      "ポスター",
+      "{写真|しゃしん}"
+    ],
+    "explanation": "calendar を {見|み}ると、{日付|ひづけ}や {曜日|ようび}が {分|わ}かるね。",
+    "warn": "出典：和英辞典 JMdict 1039220（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3304",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "クラブで {球|たま}を {打|う}つ スポーツ。golf と {書|か}くのは？",
+    "correct": "ゴルフ",
+    "wrong": [
+      "サッカー",
+      "テニス",
+      "バスケットボール"
+    ],
+    "explanation": "ボールを {入|い}れる {穴|あな}は、{英語|えいご}で hole と {言|い}うよ。",
+    "warn": "出典：和英辞典 JMdict 1054620・2841290（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3326",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "ロンドンで a summer festival に {行|い}くよ。どんな {行事|ぎょうじ}？",
+    "correct": "{夏祭|なつまつ}り",
+    "wrong": [
+      "{夏|なつ}の {運動会|うんどうかい}",
+      "{夏|なつ}の {遠足|えんそく}",
+      "{夏|なつ}の {終業式|しゅうぎょうしき}"
+    ],
+    "explanation": "summer は 「{夏|なつ}」、festival は 「お{祭|まつ}り」だよ。",
+    "warn": "出典：和英辞典 JMdict 1604130・1599520（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3331",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "A monster appeared! {絵本|えほん}に {現|あらわ}れたのは？",
+    "correct": "{怪物|かいぶつ}",
+    "wrong": [
+      "{王様|おうさま}",
+      "{騎士|きし}",
+      "{魔法使|まほうつか}い"
+    ],
+    "explanation": "monster は 「{怪物|かいぶつ}」。ゲームでも モンスターと {呼|よ}ぶね。",
+    "warn": "出典：和英辞典 JMdict 1200330（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3307",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "バスの driver が にっこり。{笑|わら}ったのは {誰|だれ}？",
+    "correct": "{運転手|うんてんしゅ}",
+    "wrong": [
+      "お{客|きゃく}さん",
+      "バスガイド",
+      "{整備士|せいびし}"
+    ],
+    "explanation": "drive は 「{運転|うんてん}する」。driver は {運転|うんてん}する {人|ひと}の ことだよ。",
+    "warn": "出典：和英辞典 JMdict 1172870（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3327",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "{箱|はこ}を {開|あ}けて 「What a surprise!」 どんな {気持|きも}ち？",
+    "correct": "びっくりした",
+    "wrong": [
+      "うんざりした",
+      "ほっとした",
+      "{退屈|たいくつ}した"
+    ],
+    "explanation": "surprise は 「{驚|おどろ}き」。{思|おも}いがけない ことが あった ときの {一言|ひとこと}だよ。",
+    "warn": "出典：和英辞典 JMdict 1238660（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3328",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "{旅行先|りょこうさき}で a fish market に {行|い}ったよ。どこを {訪|たず}ねたの？",
+    "correct": "{魚市場|うおいちば}",
+    "wrong": [
+      "{水族館|すいぞくかん}",
+      "{釣|つ}り{堀|ぼり}",
+      "{海|うみ}の {博物館|はくぶつかん}"
+    ],
+    "explanation": "fish は 「{魚|さかな}」、market は 「{市場|いちば}」。{魚|さかな}を {売|う}り{買|か}い する {場所|ばしょ}だよ。",
+    "warn": "出典：和英辞典 JMdict 1308300・1233150（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3329",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "We have a guest. {家|いえ}に {誰|だれ}が {来|き}たの？",
+    "correct": "お{客|きゃく}さん",
+    "wrong": [
+      "お{兄|にい}さん",
+      "{妹|いもうと}",
+      "お{父|とう}さん"
+    ],
+    "explanation": "guest は {招|まね}かれて やって {来|く}る 「お{客|きゃく}さん」の ことだよ。",
+    "warn": "出典：和英辞典 JMdict 1226630（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3332",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "We visited a history museum. {見学|けんがく}したのは？",
+    "correct": "{歴史|れきし}の {博物館|はくぶつかん}",
+    "wrong": [
+      "{歴史|れきし}の {研究所|けんきゅうじょ}",
+      "{歴史|れきし}の {図書館|としょかん}",
+      "{歴史|れきし}の {教室|きょうしつ}"
+    ],
+    "explanation": "museum は 「{博物館|はくぶつかん}」。{絵|え}などを {展示|てんじ}する {美術館|びじゅつかん}にも {使|つか}うよ。",
+    "warn": "出典：和英辞典 JMdict 1474720・1486460（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3312",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "Please speak slowly. {話|はな}す {人|ひと}に どう して ほしいの？",
+    "correct": "ゆっくり {話|はな}す",
+    "wrong": [
+      "{大声|おおごえ}で {話|はな}す",
+      "もう {一度|いちど} {話|はな}す",
+      "{短|みじか}く {話|はな}す"
+    ],
+    "explanation": "slowly は 「ゆっくり」。{話|はな}すのが {速|はや}すぎて {聞|き}き{取|と}れない ときに {使|つか}えるよ。",
+    "warn": "出典：和英辞典 JMdict 1013050（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3313",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "I want to be a scientist. {将来|しょうらい}、なりたいのは？",
+    "correct": "{科学者|かがくしゃ}",
+    "wrong": [
+      "{作家|さっか}",
+      "{音楽家|おんがくか}",
+      "{建築家|けんちくか}"
+    ],
+    "explanation": "science は 「{科学|かがく}」。それを {研究|けんきゅう}する {人|ひと}が scientist だよ。",
+    "warn": "出典：和英辞典 JMdict 1192750（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3330",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "I heard a strange sound. {聞|き}こえたのは、どんな {音|おと}？",
+    "correct": "{奇妙|きみょう}な {音|おと}",
+    "wrong": [
+      "{大|おお}きな {音|おと}",
+      "かすかな {音|おと}",
+      "{低|ひく}い {音|おと}"
+    ],
+    "explanation": "strange は 「{奇妙|きみょう}な」や 「{変|へん}な」。いつもと {違|ちが}って {不思議|ふしぎ}に {感|かん}じたんだね。",
+    "warn": "出典：和英辞典 JMdict 1219490（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3315",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "I collect coins. コインを どう して いる？",
+    "correct": "{集|あつ}めて いる",
+    "wrong": [
+      "{売|う}って いる",
+      "{配|くば}って いる",
+      "{作|つく}って いる"
+    ],
+    "explanation": "collect は 「{集|あつ}める」。{何|なに}を {集|あつ}めて いるかを {伝|つた}える ときに {使|つか}うよ。",
+    "warn": "出典：和英辞典 JMdict 1333560・1049870（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3316",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "{友達|ともだち}が It's a secret. と {小声|こごえ}で {言|い}ったよ。どんな {話|はなし}？",
+    "correct": "{秘密|ひみつ}の {話|はなし}",
+    "wrong": [
+      "{昔|むかし}の {話|はなし}",
+      "{作|つく}り{話|ばなし}",
+      "{笑|わら}い{話|ばなし}"
+    ],
+    "explanation": "secret は 「{秘密|ひみつ}」。ほかの {人|ひと}には {内緒|ないしょ}に して ほしいんだね。",
+    "warn": "出典：和英辞典 JMdict 1484150（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3317",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "Thick fog covered the town. {町|まち}を {覆|おお}ったのは？",
+    "correct": "{濃|こ}い {霧|きり}",
+    "wrong": [
+      "{深|ふか}い {雪|ゆき}",
+      "{黒|くろ}い {煙|けむり}",
+      "{厚|あつ}い {雲|くも}"
+    ],
+    "explanation": "fog は 「{霧|きり}」。thick には、{霧|きり}などが 「{濃|こ}い」という {意味|いみ}も あるよ。",
+    "warn": "出典：和英辞典 JMdict 1531110・1469990（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3318",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "This is my invention. この {人|ひと}は {何|なに}を した？",
+    "correct": "{発明|はつめい}した",
+    "wrong": [
+      "{修理|しゅうり}した",
+      "{注文|ちゅうもん}した",
+      "{拾|ひろ}った"
+    ],
+    "explanation": "invention は 「{発明|はつめい}」や、{発明|はつめい}して {生|う}み{出|だ}した ものを {表|あらわ}すよ。",
+    "warn": "出典：和英辞典 JMdict 1477910（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3319",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "{地図|ちず}で distance を {確|たし}かめたよ。{何|なに}を {調|しら}べたの？",
+    "correct": "{距離|きょり}",
+    "wrong": [
+      "{方角|ほうがく}",
+      "{標高|ひょうこう}",
+      "{面積|めんせき}"
+    ],
+    "explanation": "distance は 「{距離|きょり}」。{家|いえ}から {学校|がっこう}まで どれだけ {離|はな}れて いるか、などを {表|あらわ}すよ。",
+    "warn": "出典：和英辞典 JMdict 1232920（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3320",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "That's impossible! と {驚|おどろ}いたよ。どんな {気持|きも}ち？",
+    "correct": "そんなの {無理|むり}だよ",
+    "wrong": [
+      "うまく いきそうだよ",
+      "それなら {簡単|かんたん}だよ",
+      "やっと できたよ"
+    ],
+    "explanation": "possible は 「{可能|かのう}な」。{初|はじ}めに im が {付|つ}くと 「{不可能|ふかのう}な」に なるよ。",
+    "warn": "出典：和英辞典 JMdict 1491520（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3321",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "Ask for permission first. {先|さき}に {何|なに}を {求|もと}めれば いい？",
+    "correct": "{許可|きょか}",
+    "wrong": [
+      "{説明|せつめい}",
+      "{助言|じょげん}",
+      "{手助|てだす}け"
+    ],
+    "explanation": "permission は 「{許可|きょか}」。{始|はじ}める {前|まえ}に 「やっても いいですか」と {聞|き}くんだね。",
+    "warn": "出典：和英辞典 JMdict 1232880（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3322",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{野生動物|やせいどうぶつ}の {調査|ちょうさ}で、habitat の {欄|らん}に {書|か}くのは？",
+    "correct": "{生息地|せいそくち}",
+    "wrong": [
+      "{食|た}べ{物|もの}",
+      "{天敵|てんてき}",
+      "{寿命|じゅみょう}"
+    ],
+    "explanation": "habitat は {動物|どうぶつ}や {植物|しょくぶつ}が {自然|しぜん}の {中|なか}で {暮|く}らす {場所|ばしょ}を {表|あらわ}すよ。",
+    "warn": "出典：和英辞典 JMdict 1940310（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3323",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "A drought hit the farm. {農場|のうじょう}を {襲|おそ}ったのは？",
+    "correct": "{干|かん}ばつ",
+    "wrong": [
+      "{洪水|こうずい}",
+      "{寒波|かんぱ}",
+      "{竜巻|たつまき}"
+    ],
+    "explanation": "drought は {長|なが}い {間|あいだ}、{雨|あめ}が ほとんど {降|ふ}らず、{水|みず}が {足|た}りなく なる ことだよ。",
+    "warn": "出典：和英辞典 JMdict 1567870（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3324",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "It's my responsibility. と {言|い}ったよ。{自分|じぶん}に {何|なに}が ある？",
+    "correct": "{責任|せきにん}",
+    "wrong": [
+      "{才能|さいのう}",
+      "{自信|じしん}",
+      "{経験|けいけん}"
+    ],
+    "explanation": "responsibility は 「{責任|せきにん}」。{自分|じぶん}が {引|ひ}き{受|う}けて するべき {仕事|しごと}にも {使|つか}うよ。",
+    "warn": "出典：和英辞典 JMdict 1383180（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3325",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "You can depend on me. {相手|あいて}に {何|なに}と {伝|つた}えた？",
+    "correct": "{私|わたし}を {頼|たよ}って いいよ",
+    "wrong": [
+      "{私|わたし}に {付|つ}いて きて",
+      "{私|わたし}を {探|さが}してね",
+      "{私|わたし}と {交代|こうたい}して"
+    ],
+    "explanation": "depend on には 「〜を {頼|たよ}りに する」という {意味|いみ}が あるよ。",
+    "warn": "出典：和英辞典 JMdict 1597200（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  }
+]

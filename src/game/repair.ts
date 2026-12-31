@@ -1,3 +1,4 @@
+import { changedPanels } from './shufflePanel.ts'
 // 読み込んだ保存データの修復（design.md 8.9、M4 の 2.4・D4、M19 の D2）。純粋関数。
 // コンテンツの更新で、保存した run が参照するものが消えたら run を捨てる（撤退と同じ扱い）。
 // ステージが減ったら、たどり着いたステージとステージの記録を範囲の中に切り詰める（M13 の D2）。
@@ -220,8 +221,8 @@ function repairRun(save: Save, ctx: GameContext): RepairResult {
     if (battle.phase === 'selectGenre') {
       // 出題停止で最後の未出問題を失った枠も、次に選ぶと実際に出る★に合わせる。
       const { difficulty, genreOptions: options } = battle
-      const adjusted = options.map((o) => {
-        if (o.stars === undefined) return o
+      const adjusted = options.map((o, i) => {
+        if (o.stars === undefined || i === battle?.shuffleIndex) return o
         const stars = resolveStars(
           o.genre,
           o.stars,
@@ -237,6 +238,22 @@ function repairRun(save: Save, ctx: GameContext): RepairResult {
         add('questionUpdated')
       }
     }
+    if (battle.shuffleIndex !== undefined) {
+      const checked = changedPanels(
+        { ...save, questions },
+        { ...run, recentQuestionIds },
+        battle,
+        battle.genreOptions,
+        ctx,
+      )
+      if (
+        checked.shuffleIndex !== battle.shuffleIndex ||
+        checked.genreOptions !== battle.genreOptions
+      ) {
+        battle = checked
+        add('questionUpdated')
+      }
+    }
     if (battle.phase === 'question' && current && isSuspended(current.question)) {
       const genre = available.includes(current.question.genre)
         ? current.question.genre
@@ -247,6 +264,7 @@ function repairRun(save: Save, ctx: GameContext): RepairResult {
         questions.seenIds,
         recentQuestionIds,
         ctx,
+        questions.stats,
       )
       if (question) {
         const [choiceOrder, rng] = shuffleChoices(next, question)
@@ -265,7 +283,16 @@ function repairRun(save: Save, ctx: GameContext): RepairResult {
           e.type === 'questionShown' ? { ...e, genre: question.genre, stars: question.stars } : e,
         )
         rngState = rng
-        battle = { ...battle, current: { ...current, question, choiceOrder, removed } }
+        battle = {
+          ...battle,
+          current: {
+            drawnStars: current.drawnStars,
+            answered: null,
+            question,
+            choiceOrder,
+            removed,
+          },
+        }
         add('questionUpdated')
       }
     }

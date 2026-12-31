@@ -202,9 +202,50 @@ export function ShuffleButton({
       aria-label={toPlainText(`${label} ${rank} ${bonus}`)}
       onClick={onClick}
     >
-      <span className="gbtn-name">{label}</span>
-      <span className={`q-stars ${glow ? 'q-glow' : ''}`} role="img" aria-label={rank}>
-        {rank}
+      <span className="shuffle-deck" aria-hidden="true">
+        <svg aria-hidden="true" viewBox="0 0 52 54" fill="none">
+          <rect
+            x="5"
+            y="10"
+            width="29"
+            height="38"
+            rx="4"
+            transform="rotate(-14 19 29)"
+            fill="#352474"
+            stroke="#ffc56e"
+            strokeWidth="2"
+          />
+          <g transform="rotate(9 29 27)">
+            <rect
+              x="13"
+              y="5"
+              width="31"
+              height="42"
+              rx="4"
+              fill="#29154e"
+              stroke="#fff5af"
+              strokeWidth="2.5"
+            />
+            <path d="M17 14l5-5h13l5 5v24l-5 5H22l-5-5Z" fill="#6936af" stroke="#e3a4ff" />
+            <path
+              d="M22 21c0-8 13-9 13-1 0 6-7 5-7 10"
+              stroke="#ffe277"
+              strokeWidth="4.6"
+              strokeLinecap="round"
+            />
+            <circle cx="28" cy="36" r="2.6" fill="#ffeb93" />
+          </g>
+          <path
+            d="M8 30l2 7 6 2-6 2-2 7-2-7-6-2 6-2ZM43 0l2 7 7 2-7 2-2 7-2-7-7-2 7-2Z"
+            fill="#fffad4"
+          />
+        </svg>
+      </span>
+      <span className="shuffle-heading">
+        <span className="gbtn-name">{say(BATTLE.shuffleTitle)}</span>
+        <span className={`q-stars ${glow ? 'q-glow' : ''}`} role="img" aria-label={rank}>
+          {rank}
+        </span>
       </span>
       <span className="shuffle-bonus">
         <Ruby text={bonus} mode={mode} />

@@ -3474,21 +3474,97 @@
 }
 
 /* シャッフルも通常札と同じ2段。短い画面でも答えの位置を動かさない。 */
+/* ジャンルを伏せた札。通常の枠の高さと、選び星での選択表示を保つ。 */
 .battle .cmd .gbtn.shuffle-btn {
-  grid-template-columns: max-content max-content;
-  justify-content: center;
+  --ocean:
+    radial-gradient(ellipse at 15% 44%, #ce79ff 0%, transparent 41%) padding-box,
+    radial-gradient(ellipse at 88% 105%, #425ad6, transparent 65%) padding-box,
+    linear-gradient(165deg, #a559dd, #60249f 45%, #311264 82%);
+  --brass: linear-gradient(115deg, #ffbd52, #fffdda 25%, #ffb543 53%, #fff4ac 84%, #ffa946);
+  --raised:
+    inset 0 0 0 1px #531447, inset 0 2px 3px #fff5bfab, inset 0 -4px 0 #190d49aa, 0 2px 0 #512630,
+    0 0 8px #ffd4607a;
+  grid-template-columns: clamp(30px, 11vw, 48px) max-content;
   align-content: center;
-  gap: 4px 6px;
-  padding: 3px;
+  justify-content: center;
+  gap: 3px clamp(3px, 1.2vw, 7px);
+  padding: 3px 2px 5px;
+  text-shadow:
+    0 1px 2px #180632,
+    0 2px #260941;
+  overflow: hidden;
+}
+.shuffle-deck {
+  grid-row: 1 / 3;
+  filter: drop-shadow(0 2px 1px #21023a90);
+}
+.shuffle-deck svg {
+  display: block;
+  width: 100%;
+}
+.shuffle-heading {
+  display: flex;
+  gap: 4px;
+  align-items: center;
 }
 .battle .cmd .shuffle-btn .gbtn-name {
   font-size: clamp(13px, 4vw, 17px);
+  color: #fffbe6;
+}
+.battle .cmd .shuffle-heading .q-stars {
+  font-size: clamp(13px, 3.9vw, 16px);
+  letter-spacing: 0;
+  color: #ffe168;
 }
 .shuffle-bonus {
-  grid-column: 1 / -1;
-  color: #a5ffdd;
-  font-size: clamp(12px, 3.5vw, 15px);
-  text-align: center;
+  grid-column: 2;
+  color: #fff3a8;
+  font-size: clamp(12px, 3.55vw, 15px);
+  white-space: nowrap;
+}
+/* 選び星の窓は通常のコマンドより狭い。選択済みの札には点線だけを残す。 */
+.battle .eb-grid .shuffle-btn.eb-picked {
+  --raised: inset 0 0 0 1px #531447;
+}
+@media (max-width: 430px) {
+  .battle .eb-grid .gbtn.shuffle-btn {
+    grid-template-columns: max-content;
+    gap: 2px;
+  }
+  .eb-grid .shuffle-deck {
+    display: none;
+  }
+  .eb-grid .shuffle-bonus {
+    grid-column: 1;
+    text-align: center;
+  }
+  .battle .eb-grid .shuffle-btn .gbtn-name {
+    font-size: 13px;
+  }
+  .eb-grid .shuffle-heading {
+    justify-content: center;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .battle .cmd .gbtn.shuffle-btn:not(.eb-picked)::after {
+    background:
+      var(--inlay),
+      linear-gradient(110deg, transparent 34%, #fffbd890, transparent 65%) 160% 0 / 220% 100%
+      no-repeat;
+    animation: shuffle-shine 0.85s ease-out both;
+  }
+}
+@keyframes shuffle-shine {
+  from {
+    background-position:
+      left top,
+      -60% 0;
+  }
+  to {
+    background-position:
+      left top,
+      160% 0;
+  }
 }
 .eb-shuffle-off {
   grid-column: 1 / -1;

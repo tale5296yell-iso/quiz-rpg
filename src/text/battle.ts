@@ -15,6 +15,7 @@ export const BATTLE = {
   /** 知恵比べ（最初のザコ戦。攻撃はない。M19 の D9）のジャンル選択 */
   chooseGenreTutorial: t('bubble', 'ジャンルを {選|えら}んで {答|こた}えよう！'),
   shuffle: t('label', '？ シャッフル'),
+  shuffleTitle: t('label', 'シャッフル'),
   shuffleBonus: t('label', '{正解|せいかい}で {攻撃|こうげき}×<rate>'),
   shuffleOff: t('label', 'シャッフルが {消|き}える'),
   shuffleLost: t('label', '{攻撃|こうげき}×<rate>が {消|き}える'),

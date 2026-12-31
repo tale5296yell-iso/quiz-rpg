@@ -1,0 +1,352 @@
+[
+  {
+    "draftId": "draft-chiri-3601",
+    "genre": "chiri",
+    "stars": 1,
+    "text": "おばあちゃんの {家|いえ}は 「{山里|やまざと}」に あるよ。どんな {所|ところ}？",
+    "correct": "{山|やま}の {中|なか}の {村|むら}",
+    "wrong": [
+      "{海辺|うみべ}の {港|みなと}",
+      "{町|まち}の {中心|ちゅうしん}",
+      "{川|かわ}の {中|なか}の {島|しま}"
+    ],
+    "explanation": "{山|やま}に {囲|かこ}まれた {所|ところ}で、{人|ひと}が {暮|く}らして いるんだね。",
+    "warn": "出典：和英辞典 JMdict 1662110（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-chiri-3602",
+    "genre": "chiri",
+    "stars": 1,
+    "text": "{地図|ちず}に 「お{花畑|はなばたけ}」と あるよ。どんな {景色|けしき}が {広|ひろ}がる？",
+    "correct": "たくさんの {花|はな}",
+    "wrong": [
+      "たくさんの {船|ふね}",
+      "たくさんの ビル",
+      "たくさんの {車|くるま}"
+    ],
+    "explanation": "いろいろな {色|いろ}の {花|はな}が {咲|さ}いたら、きれいだね。",
+    "warn": "出典：和英辞典 JMdict 1194850（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-chiri-3603",
+    "genre": "chiri",
+    "stars": 1,
+    "text": "{浜辺|はまべ}の {松林|まつばやし}を お{散歩|さんぽ}。どの {木|き}が いっぱい？",
+    "correct": "マツ",
+    "wrong": [
+      "サクラ",
+      "ヤシ",
+      "イチョウ"
+    ],
+    "explanation": "{浜辺|はまべ}に マツの {木|き}が ずらりと {並|なら}んで いるんだね。",
+    "warn": "出典：和英辞典 JMdict 1349970（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-chiri-3604",
+    "genre": "chiri",
+    "stars": 1,
+    "text": "{温泉街|おんせんがい}に {着|つ}いたよ。たくさん {集|あつ}まって いるのは？",
+    "correct": "お{風呂|ふろ}の ある {宿|やど}",
+    "wrong": [
+      "{船|ふね}を {造|つく}る {工場|こうじょう}",
+      "{飛行機|ひこうき}の {格納庫|かくのうこ}",
+      "{牛|うし}を {飼|か}う {牧場|ぼくじょう}"
+    ],
+    "explanation": "{温泉|おんせん}に {入|はい}りたい {人|ひと}が {訪|おとず}れる {町|まち}だよ。",
+    "warn": "出典：和英辞典 JMdict 2779390（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-chiri-3605",
+    "genre": "chiri",
+    "stars": 2,
+    "text": "{駅|えき}の {近|ちか}くの 「{繁華街|はんかがい}」は どんな {所|ところ}？",
+    "correct": "お{店|みせ}で にぎわう",
+    "wrong": [
+      "{田畑|たはた}が {広|ひろ}がる",
+      "{森|もり}に {囲|かこ}まれる",
+      "{工場|こうじょう}が {立|た}ち{並|なら}ぶ"
+    ],
+    "explanation": "{買|か}い{物|もの}や {食事|しょくじ}などに たくさんの {人|ひと}が やって {来|く}るよ。",
+    "warn": "出典：和英辞典 JMdict 1481690（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-chiri-3606",
+    "genre": "chiri",
+    "stars": 2,
+    "text": "{大|おお}きな {通|とお}りの {一本|いっぽん} {奥|おく}に ある {道|みち}を どう {呼|よ}ぶ？",
+    "correct": "{裏通|うらどお}り",
+    "wrong": [
+      "{大通|おおどお}り",
+      "{表通|おもてどお}り",
+      "{目抜|めぬ}き{通|どお}り"
+    ],
+    "explanation": "{表|おもて}の {通|とお}りから {外|はず}れた {道|みち}の ことだよ。",
+    "warn": "出典：和英辞典 JMdict 1550490（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-chiri-3607",
+    "genre": "chiri",
+    "stars": 2,
+    "text": "{町|まち}の 「{貯水池|ちょすいち}」は {何|なん}の ために ある？",
+    "correct": "{水|みず}を ためる",
+    "wrong": [
+      "{水|みず}を {沸|わ}かす",
+      "{海水|かいすい}から {塩|しお}を {作|つく}る",
+      "{魚|さかな}を {育|そだ}てる"
+    ],
+    "explanation": "あとで {使|つか}える ように、{水|みず}を {蓄|たくわ}えて おく {所|ところ}だよ。",
+    "warn": "出典：和英辞典 JMdict 1427210（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-chiri-3608",
+    "genre": "chiri",
+    "stars": 2,
+    "text": "{農村|のうそん}で {中心|ちゅうしん}に なる {仕事|しごと}は どれ？",
+    "correct": "{田畑|たはた}で {作物|さくもつ}を {育|そだ}てる",
+    "wrong": [
+      "{船|ふね}で {魚|さかな}を {捕|と}る",
+      "{山|やま}で {石炭|せきたん}を {掘|ほ}る",
+      "{工場|こうじょう}で {車|くるま}を {作|つく}る"
+    ],
+    "explanation": "{米|こめ}や {野菜|やさい}などを {作|つく}る {農業|のうぎょう}が {盛|さか}んな {村|むら}だよ。",
+    "warn": "出典：和英辞典 JMdict 1470730（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-chiri-3609",
+    "genre": "chiri",
+    "stars": 2,
+    "text": "アルゼンチンの {国旗|こっき}。{真|ま}ん{中|なか}で {顔|かお}が {描|えが}かれて いるのは？",
+    "correct": "{太陽|たいよう}",
+    "wrong": [
+      "{三日月|みかづき}",
+      "{星|ほし}",
+      "{雲|くも}"
+    ],
+    "explanation": "{水色|みずいろ}の {帯|おび}に {挟|はさ}まれた {白|しろ}い {部分|ぶぶん}に、{金色|きんいろ}に {輝|かがや}く {顔|かお}が あるよ。",
+    "warn": "出典：公開国旗図集 Country Flags https://raw.githubusercontent.com/hjnilsson/country-flags/master/svg/ar.svg"
+  },
+  {
+    "draftId": "draft-chiri-3610",
+    "genre": "chiri",
+    "stars": 2,
+    "text": "ほかの 3つより {町|まち}の {中心|ちゅうしん}が {西|にし}に あるのは？",
+    "correct": "{福岡市|ふくおかし}",
+    "wrong": [
+      "{大阪市|おおさかし}",
+      "{仙台市|せんだいし}",
+      "{新潟市|にいがたし}"
+    ],
+    "explanation": "{日本|にほん}の {地図|ちず}で {見|み}ると、{大阪市|おおさかし}よりも ずっと {西|にし}に あるよ。",
+    "warn": "中心の東経は福岡130.41度、大阪135.46度、仙台141.02度、新潟139.04度。出典：地図資料 Natural Earth（都市の位置・所属） https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places.geojson"
+  },
+  {
+    "draftId": "draft-chiri-3611",
+    "genre": "chiri",
+    "stars": 3,
+    "text": "{低|ひく}い {山|やま}の ような {盛|も}り{上|あ}がりが いくつも {続|つづ}く {土地|とち}は？",
+    "correct": "{丘陵地帯|きゅうりょうちたい}",
+    "wrong": [
+      "{海岸|かいがん}{平野|へいや}",
+      "{盆地|ぼんち}",
+      "{峡谷|きょうこく}"
+    ],
+    "explanation": "なだらかな {丘|おか}が {連|つら}なる {所|ところ}だよ。",
+    "warn": "出典：和英辞典 JMdict 1227330（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-chiri-3612",
+    "genre": "chiri",
+    "stars": 3,
+    "text": "{隣|となり}の {市|し}から {引|ひ}っ{越|こ}して きたよ。{新|あたら}しく {住|す}む {市|し}では {何|なん}と {言|い}う？",
+    "correct": "{転入|てんにゅう}",
+    "wrong": [
+      "{転出|てんしゅつ}",
+      "{出生|しゅっしょう}",
+      "{帰国|きこく}"
+    ],
+    "explanation": "よその {市|し}などから {移|うつ}り{住|す}む ことだよ。",
+    "warn": "出典：和英辞典 JMdict 1441300（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-chiri-3613",
+    "genre": "chiri",
+    "stars": 3,
+    "text": "{長岡市|ながおかし}から {同|おな}じ {県|けん}の {県庁|けんちょう}が ある {市|し}へ。{行|い}き{先|さき}は？",
+    "correct": "{新潟市|にいがたし}",
+    "wrong": [
+      "{富山市|とやまし}",
+      "{金沢市|かなざわし}",
+      "{長野市|ながのし}"
+    ],
+    "explanation": "{二|ふた}つの {市|し}は {新潟県|にいがたけん}に あるよ。{長岡市|ながおかし}からは {北|きた}へ {向|む}かうんだ。",
+    "warn": "出典：地図資料 Natural Earth（都市の位置・所属） https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places.geojson"
+  },
+  {
+    "draftId": "draft-chiri-3614",
+    "genre": "chiri",
+    "stars": 3,
+    "text": "アデレードと ダーウィン。{両方|りょうほう}の {町|まち}が ある {国|くに}は？",
+    "correct": "オーストラリア",
+    "wrong": [
+      "ニュージーランド",
+      "イギリス",
+      "カナダ"
+    ],
+    "explanation": "ダーウィンは {大陸|たいりく}の {北|きた}の ほう、アデレードは {南|みなみ}の ほうだよ。",
+    "warn": "出典：地図資料 Natural Earth（都市の位置・所属） https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places.geojson"
+  },
+  {
+    "draftId": "draft-chiri-3615",
+    "genre": "chiri",
+    "stars": 3,
+    "text": "アイルランドの {国旗|こっき}。{緑|みどり}、{白|しろ}と もう {一色|いっしょく}は？",
+    "correct": "オレンジ",
+    "wrong": [
+      "{赤|あか}",
+      "{青|あお}",
+      "{黒|くろ}"
+    ],
+    "explanation": "{旗|はた}を {棒|ぼう}に {付|つ}ける {側|がわ}から、{緑|みどり}、{白|しろ}、オレンジ{色|いろ}の {順|じゅん}だよ。",
+    "warn": "出典：公開国旗図集 Country Flags https://raw.githubusercontent.com/hjnilsson/country-flags/master/svg/ie.svg"
+  },
+  {
+    "draftId": "draft-chiri-3616",
+    "genre": "chiri",
+    "stars": 3,
+    "text": "フィリピンで、フィリピノ{語|ご}と {並|なら}ぶ {公用語|こうようご}は？",
+    "correct": "{英語|えいご}",
+    "wrong": [
+      "スペイン{語|ご}",
+      "フランス{語|ご}",
+      "ポルトガル{語|ご}"
+    ],
+    "explanation": "{国|くに}の {公式|こうしき}な {場|ば}で {使|つか}う {言葉|ことば}が {二|ふた}つ あるんだね。",
+    "warn": "出典：各国の地理データ Countries https://raw.githubusercontent.com/mledoze/countries/master/countries.json"
+  },
+  {
+    "draftId": "draft-chiri-3617",
+    "genre": "chiri",
+    "stars": 4,
+    "text": "ほかの 3つより {町|まち}の {中心|ちゅうしん}が {赤道|せきどう}に {近|ちか}いのは？",
+    "correct": "ナイロビ",
+    "wrong": [
+      "バンコク",
+      "リマ",
+      "シドニー"
+    ],
+    "explanation": "{南緯|なんい} およそ 1{度|ど}だよ。{赤道|せきどう}の すぐ {南|みなみ}に あるんだね。",
+    "warn": "中心の緯度はナイロビ南緯1.28度、バンコク北緯13.75度、リマ南緯12.05度、シドニー南緯33.92度。出典：地図資料 Natural Earth（都市の位置・所属） https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places.geojson"
+  },
+  {
+    "draftId": "draft-chiri-3618",
+    "genre": "chiri",
+    "stars": 4,
+    "text": "ハンガリーで、{値札|ねふだ}の 「Ft」が {表|あらわ}す お{金|かね}の {単位|たんい}は？",
+    "correct": "フォリント",
+    "wrong": [
+      "ズロチ",
+      "レウ",
+      "コルナ"
+    ],
+    "explanation": "{首都|しゅと}ブダペストでの {買|か}い{物|もの}に {使|つか}えるよ。",
+    "warn": "出典：各国の地理データ Countries https://raw.githubusercontent.com/mledoze/countries/master/countries.json"
+  },
+  {
+    "draftId": "draft-chiri-3619",
+    "genre": "chiri",
+    "stars": 4,
+    "text": "{左上|ひだりうえ}に {白|しろ}い {十字|じゅうじ}が ある ギリシャの {国旗|こっき}。{横|よこ}じまは {全部|ぜんぶ}で {何本|なんぼん}？",
+    "correct": "9{本|ほん}",
+    "wrong": [
+      "7{本|ほん}",
+      "11{本|ぽん}",
+      "13{本|ぼん}"
+    ],
+    "explanation": "{右端|みぎはし}で {数|かぞ}えると、{青|あお}が 5{本|ほん}、{白|しろ}が 4{本|ほん}だよ。",
+    "warn": "出典：公開国旗図集 Country Flags https://raw.githubusercontent.com/hjnilsson/country-flags/master/svg/gr.svg"
+  },
+  {
+    "draftId": "draft-chiri-3620",
+    "genre": "chiri",
+    "stars": 4,
+    "text": "ドイツの ベルリンから {北西|ほくせい}へ {旅|たび}を するよ。{着|つ}くのは どの {町|まち}？",
+    "correct": "ハンブルク",
+    "wrong": [
+      "ドレスデン",
+      "ミュンヘン",
+      "ウィーン"
+    ],
+    "explanation": "ベルリンより {北|きた}で、しかも {西|にし}に あるのは この {中|なか}で {一|ひと}つだよ。",
+    "warn": "出典：地図資料 Natural Earth（都市の位置・所属） https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places.geojson"
+  },
+  {
+    "draftId": "draft-chiri-3621",
+    "genre": "chiri",
+    "stars": 4,
+    "text": "アフリカの ガンビアと {陸|りく}で {国境|こっきょう}を {接|せっ}する ただ {一|ひと}つの {国|くに}は？",
+    "correct": "セネガル",
+    "wrong": [
+      "マリ",
+      "ガーナ",
+      "ギニア"
+    ],
+    "explanation": "セネガルの {側|がわ}から {見|み}ると、ほかに マリや ギニアとも {接|せっ}して いるよ。",
+    "warn": "出典：各国の地理データ Countries https://raw.githubusercontent.com/mledoze/countries/master/countries.json"
+  },
+  {
+    "draftId": "draft-chiri-3622",
+    "genre": "chiri",
+    "stars": 5,
+    "text": "ヨーロッパの アルバニア。{首都|しゅと}は どの {町|まち}？",
+    "correct": "ティラナ",
+    "wrong": [
+      "ソフィア",
+      "ベオグラード",
+      "ザグレブ"
+    ],
+    "explanation": "アルバニアは ギリシャや モンテネグロと {国境|こっきょう}を {接|せっ}する {国|くに}だよ。",
+    "warn": "出典：各国の地理データ Countries https://raw.githubusercontent.com/mledoze/countries/master/countries.json"
+  },
+  {
+    "draftId": "draft-chiri-3623",
+    "genre": "chiri",
+    "stars": 5,
+    "text": "ルサカに {首都|しゅと}を {置|お}く アフリカの {国|くに}は？",
+    "correct": "ザンビア",
+    "wrong": [
+      "ジンバブエ",
+      "マラウイ",
+      "ボツワナ"
+    ],
+    "explanation": "ほかの {三|みっ}つは どれも ザンビアと {国境|こっきょう}を {接|せっ}して いるよ。",
+    "warn": "出典：各国の地理データ Countries https://raw.githubusercontent.com/mledoze/countries/master/countries.json"
+  },
+  {
+    "draftId": "draft-chiri-3624",
+    "genre": "chiri",
+    "stars": 5,
+    "text": "パラグアイで、スペイン{語|ご}と ともに {公用語|こうようご}に なって いるのは？",
+    "correct": "グアラニー{語|ご}",
+    "wrong": [
+      "ケチュア{語|ご}",
+      "アイマラ{語|ご}",
+      "ポルトガル{語|ご}"
+    ],
+    "explanation": "{首都|しゅと}は アスンシオン。{二|ふた}つの {公用語|こうようご}が ある {国|くに}だよ。",
+    "warn": "出典：各国の地理データ Countries https://raw.githubusercontent.com/mledoze/countries/master/countries.json"
+  },
+  {
+    "draftId": "draft-chiri-3625",
+    "genre": "chiri",
+    "stars": 5,
+    "text": "アメリカで アトランタを {州都|しゅうと}と するのは どの {州|しゅう}？",
+    "correct": "ジョージア{州|しゅう}",
+    "wrong": [
+      "イリノイ{州|しゅう}",
+      "テキサス{州|しゅう}",
+      "フロリダ{州|しゅう}"
+    ],
+    "explanation": "ジョージア{州|しゅう}の {政府|せいふ}が ある {町|まち}だよ。こんな {町|まち}を {州都|しゅうと}と {言|い}うんだ。",
+    "warn": "Atlanta, Georgia の FEATURECLA は Admin-1 capital。出典：地図資料 Natural Earth（都市の位置・所属） https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places.geojson"
+  }
+]

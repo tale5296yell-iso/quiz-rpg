@@ -200,7 +200,10 @@ describe('圧縮したクラウド記録の読み取り', () => {
   })
 
   it('展開後に3MiBちょうどの記録を、マルチバイト文字を含めて復元できる', async () => {
-    const text = '森'.repeat(1024 * 1024)
+    const active = enter(save, ctx, 11)
+    const json = exportSave(active, { exportedAt: 1, dateLabel: '' }).text
+    const text = json.padEnd(json.length + 3 * 1024 * 1024 - new TextEncoder().encode(json).length)
+    expect(new TextEncoder().encode(text).length).toBe(3 * 1024 * 1024)
     const payload = await compressedBackup(new TextEncoder().encode(text))
     const fetch = vi.fn(async () => Response.json({ revision: 8, payload }))
     vi.stubGlobal('fetch', fetch)
@@ -208,6 +211,7 @@ describe('圧縮したクラウド記録の読み取り', () => {
     expect(result.compressed).toBe(true)
     expect(result.text === text).toBe(true)
     expect(result.revision).toBe(8)
+    expect(parseImportText(result.text, ctx)).toEqual({ ok: true, save: active, repairs: [] })
     expect(fetch).toHaveBeenCalledTimes(1)
   })
 

@@ -4,7 +4,7 @@
 // 中身（どの段か・何を並べるか）は erabiboshiView が決める。取りやめられる（×・やめる）。2段目は もどる で1段目へ。
 
 import { toPlainText } from '../../../data/furigana.ts'
-import type { DisplayMode } from '../../../game/types.ts'
+import type { DisplayMode, GenreId } from '../../../game/types.ts'
 import { BATTLE } from '../../../text/battle.ts'
 import { say } from '../../../text/entry.ts'
 import { GENRE_TEXT } from '../../../text/names.ts'
@@ -16,7 +16,7 @@ import { Ruby } from '../../components/Ruby.tsx'
 import { Window } from '../../components/Window.tsx'
 import { useDialogBack } from '../../effects/useDeviceBack.ts'
 import type { ErabiboshiChoice, ErabiboshiPickerView } from '../../view/erabiboshiView.ts'
-import { AffinityTags } from './CommandGrid.tsx'
+import { AffinityTags, ShuffleButton } from './CommandGrid.tsx'
 import { StarsText } from './MessageWindow.tsx'
 
 type Props = {
@@ -37,11 +37,21 @@ function ChoiceButton({
   picked,
   onClick,
 }: {
-  readonly choice: ErabiboshiChoice
+  readonly choice: ErabiboshiChoice<GenreId | null>
   readonly mode: DisplayMode
   readonly picked?: boolean
   readonly onClick: () => void
 }) {
+  if (choice.genre === null)
+    return (
+      <ShuffleButton
+        rate={choice.shuffleRate}
+        stars={choice.stars}
+        mode={mode}
+        picked={picked}
+        onClick={onClick}
+      />
+    )
   return (
     <button
       type="button"
@@ -60,6 +70,11 @@ function ChoiceButton({
         <AffinityTags choice={choice} />
       </span>
       {choice.stars !== null ? <StarsText stars={choice.stars} /> : null}
+      {choice.losesShuffle ? (
+        <small className="eb-shuffle-off">
+          <Ruby text={say(BATTLE.shuffleOff)} mode={mode} />
+        </small>
+      ) : null}
     </button>
   )
 }
@@ -87,7 +102,7 @@ export function ErabiboshiPicker({ view, mode, onFrom, onTo, onBack, onClose }: 
         {view.stage === 'from' ? (
           <div className="cmd eb-grid">
             {view.slots.map((s) => (
-              <ChoiceButton key={s.genre} choice={s} mode={mode} onClick={() => onFrom(s.index)} />
+              <ChoiceButton key={s.index} choice={s} mode={mode} onClick={() => onFrom(s.index)} />
             ))}
           </div>
         ) : (

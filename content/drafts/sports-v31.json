@@ -1,0 +1,352 @@
+[
+  {
+    "draftId": "draft-sports-3101",
+    "genre": "sports",
+    "stars": 1,
+    "text": "{体操|たいそう}で 「{大股|おおまた}で {歩|ある}こう」。どんな {歩|ある}き{方|かた}？",
+    "correct": "{一歩|いっぽ}を {大|おお}きく",
+    "wrong": [
+      "ちょこちょこと",
+      "つま{先|さき}だけで",
+      "かかとだけで"
+    ],
+    "explanation": "{足|あし}を ぐんと {前|まえ}に {出|だ}すよ。{一歩|いっぽ}で {進|すす}む {長|なが}さを 「{歩幅|ほはば}」と {言|い}うんだ。",
+    "warn": "出典：和英辞典 JMdict 「大股」1633650、「歩幅」1954700（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-sports-3102",
+    "genre": "sports",
+    "stars": 1,
+    "text": "「{屋内|おくない}プール」に {来|き}たよ。{泳|およ}ぐのは どこ？",
+    "correct": "{建物|たてもの}の {中|なか}",
+    "wrong": [
+      "{校庭|こうてい}の {真|ま}ん{中|なか}",
+      "{海|うみ}の {浅瀬|あさせ}",
+      "{庭|にわ}の {木|き}の {下|した}"
+    ],
+    "explanation": "{上|うえ}には {屋根|やね}が あるから、{外|そと}で {雨|あめ}が {降|ふ}っても プールに {雨|あめ}が {入|はい}りにくいね。",
+    "warn": "出典：和英辞典 JMdict 「屋内プール」2146490、「屋内」1182730、「建物」1257540（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-sports-3103",
+    "genre": "sports",
+    "stars": 1,
+    "text": "{運動会|うんどうかい}で {優勝|ゆうしょう}して 「{万歳|ばんざい}！」{両手|りょうて}は どう する？",
+    "correct": "{高|たか}く {上|あ}げる",
+    "wrong": [
+      "{腰|こし}に {当|あ}てる",
+      "{背中|せなか}で {組|く}む",
+      "{胸|むね}の {前|まえ}で {合|あ}わせる"
+    ],
+    "explanation": "「やった！」と {喜|よろこ}ぶ ときの ポーズだよ。{右手|みぎて}も {左手|ひだりて}も {頭|あたま}の {上|うえ}に {伸|の}ばすんだ。",
+    "warn": "出典：和英辞典 JMdict 「万歳」1601350、「両手」1553660（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-sports-3104",
+    "genre": "sports",
+    "stars": 2,
+    "text": "キャッチボールで ノーバウンド。{球|たま}が {地面|じめん}で {弾|はず}んだのは？",
+    "correct": "0{回|かい}",
+    "wrong": [
+      "{1回|いっかい}",
+      "2{回|かい}",
+      "3{回|かい}"
+    ],
+    "explanation": "{投|な}げた {球|たま}が {地面|じめん}に {落|お}ちる {前|まえ}に、{相手|あいて}が そのまま {受|う}け{取|と}ったんだ。",
+    "warn": "出典：和英辞典 JMdict 「ノーバウンド」2825490、「キャッチボール」1926280（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-sports-3105",
+    "genre": "sports",
+    "stars": 2,
+    "text": "4{試合|しあい}で 「{全勝|ぜんしょう}」。どの チーム？",
+    "correct": "4{勝|しょう}0{敗|はい}",
+    "wrong": [
+      "3{勝|しょう}{1敗|いっぱい}",
+      "2{勝|しょう}2{敗|はい}",
+      "{1勝|いっしょう}3{敗|ぱい}"
+    ],
+    "explanation": "どの {試合|しあい}でも {勝|か}ったと いう ことだよ。{負|ま}けも {引|ひ}き{分|わ}けも なかったんだ。",
+    "warn": "出典：和英辞典 JMdict 「全勝」1395370、「勝ち負け」1706680（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-sports-3106",
+    "genre": "sports",
+    "stars": 2,
+    "text": "{体育|たいいく}で 「{馬跳|うまと}び」。{跳|と}び{越|こ}えるのは？",
+    "correct": "かがんだ {友達|ともだち}",
+    "wrong": [
+      "{低|ひく}い ハードル",
+      "{回|まわ}して いる {縄|なわ}",
+      "{横|よこ}に {置|お}いた {箱|はこ}"
+    ],
+    "explanation": "{友達|ともだち}が {背中|せなか}を {丸|まる}めて、{馬|うま}の {役|やく}に なるんだ。{跳|と}ぶ {人|ひと}は {背中|せなか}に {両手|りょうて}を {置|お}くよ。",
+    "warn": "出典：和英辞典 JMdict 「馬跳び」1471820（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-sports-3107",
+    "genre": "sports",
+    "stars": 2,
+    "text": "{山|やま}で ロッククライミング。{何|なに}を {登|のぼ}る？",
+    "correct": "{岩|いわ}",
+    "wrong": [
+      "{高|たか}い {木|き}",
+      "{土|つち}の {階段|かいだん}",
+      "{雪|ゆき}の {坂|さか}"
+    ],
+    "explanation": "「ロック」は {岩|いわ}の こと。{手|て}や {足|あし}を {掛|か}ける {所|ところ}を {探|さが}しながら {登|のぼ}るよ。",
+    "warn": "出典：和英辞典 JMdict 「ロッククライミング」1147640、「岩登り」1217390、「ロック」2846323（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-sports-3108",
+    "genre": "sports",
+    "stars": 2,
+    "text": "サッカーの {試合|しあい}を ラジオで {実況|じっきょう}する {人|ひと}の {仕事|しごと}は？",
+    "correct": "プレーを {伝|つた}える",
+    "wrong": [
+      "{作戦|さくせん}を {決|き}める",
+      "{反則|はんそく}を {判定|はんてい}する",
+      "{選手|せんしゅ}の {交代|こうたい}を {決|き}める"
+    ],
+    "explanation": "「パスが {通|とお}った！ シュート！」と、{聞|き}いて いる {人|ひと}に {試合|しあい}の {様子|ようす}を {伝|つた}えるよ。",
+    "warn": "出典：和英辞典 JMdict 「実況」1320930、「実況アナウンサー」2840268、「実況アナウンス」2840270（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-sports-3109",
+    "genre": "sports",
+    "stars": 2,
+    "text": "バスケの 「{控|ひか}え{選手|せんしゅ}」。{試合|しあい}が {始|はじ}まる ときは？",
+    "correct": "{出番|でばん}を {待|ま}つ",
+    "wrong": [
+      "コートで {構|かま}える",
+      "{笛|ふえ}を {吹|ふ}く",
+      "ボールを {上|うえ}に {投|な}げる"
+    ],
+    "explanation": "{初|はじ}めから {出|で}る {選手|せんしゅ}と {交代|こうたい}して、{試合|しあい}の {途中|とちゅう}から {出|で}る ことが あるよ。",
+    "warn": "出典：和英辞典 JMdict 「控え選手」1903410、「先発」1388430（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-sports-3110",
+    "genre": "sports",
+    "stars": 3,
+    "text": "ハンドボールの {試合|しあい}。25{対|たい}18で {終了|しゅうりょう}。{勝|か}った チームの {失点|しってん}は？",
+    "correct": "18{点|てん}",
+    "wrong": [
+      "7{点|てん}",
+      "25{点|てん}",
+      "43{点|てん}"
+    ],
+    "explanation": "{相手|あいて}チームに {取|と}られた {点|てん}を {数|かぞ}えるよ。{自分|じぶん}たちが {取|と}った 25{点|てん}は {得点|とくてん}だね。",
+    "warn": "出典：和英辞典 JMdict 「失点」1320100、「得点」1454590（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-sports-3111",
+    "genre": "sports",
+    "stars": 3,
+    "text": "マラソンの {終盤|しゅうばん}で {二人|ふたり}が デッドヒート。どんな {様子|ようす}？",
+    "correct": "{激|はげ}しく {競|せ}り{合|あ}う",
+    "wrong": [
+      "{大|おお}きく {差|さ}が {開|ひら}く",
+      "{一緒|いっしょ}に {休憩|きゅうけい}する",
+      "{道|みち}を {譲|ゆず}り{合|あ}う"
+    ],
+    "explanation": "{差|さ}が ほとんど なくて、どちらが {先|さき}に ゴールするか {分|わ}からない ような {勝負|しょうぶ}だよ。",
+    "warn": "出典：和英辞典 JMdict 「デッドヒート」1083350（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-sports-3112",
+    "genre": "sports",
+    "stars": 3,
+    "text": "トリノ{五輪|ごりん}の フィギュアスケート。{女子|じょし}シングルで {金|きん}メダルを {取|と}ったのは？",
+    "correct": "{荒川静香|あらかわしずか}",
+    "wrong": [
+      "{浅田真央|あさだまお}",
+      "{安藤美姫|あんどうみき}",
+      "{村主章枝|すぐりふみえ}"
+    ],
+    "explanation": "2006{年|ねん}に 24{歳|さい}で {優勝|ゆうしょう}したよ。16{歳|さい}の ときには {長野五輪|ながのごりん}に {出場|しゅつじょう}して いたんだ。",
+    "warn": "出典：五輪競技記録データ集 Olympic_history「athlete_events.csv」選手番号4799 https://raw.githubusercontent.com/rgriff23/Olympic_history/master/data/athlete_events.csv"
+  },
+  {
+    "draftId": "draft-sports-3113",
+    "genre": "sports",
+    "stars": 3,
+    "text": "{陸上|りくじょう}の ウサイン・ボルト{選手|せんしゅ}。{五輪|ごりん}で どの {国|くに}を {代表|だいひょう}して {走|はし}った？",
+    "correct": "ジャマイカ",
+    "wrong": [
+      "アメリカ",
+      "カナダ",
+      "イギリス"
+    ],
+    "explanation": "{北京|ぺきん}、ロンドン、リオデジャネイロの 3{大会|たいかい}で、{男子|だんし}100mと 200mの {両方|りょうほう}を {制|せい}したよ。",
+    "warn": "出典：五輪競技記録データ集 Olympic_history「athlete_events.csv」選手番号13029 https://raw.githubusercontent.com/rgriff23/Olympic_history/master/data/athlete_events.csv"
+  },
+  {
+    "draftId": "draft-sports-3114",
+    "genre": "sports",
+    "stars": 3,
+    "text": "{野球|やきゅう}で 「タイムリーヒット」と {呼|よ}ばれるのは どんな {安打|あんだ}？",
+    "correct": "{点|てん}が {入|はい}る",
+    "wrong": [
+      "{試合|しあい}で {初|はじ}めて {出|で}る",
+      "{初球|しょきゅう}で {出|で}る",
+      "{内野|ないや}で {弾|はず}む"
+    ],
+    "explanation": "{走者|そうしゃ}が ホームに {帰|かえ}って {得点|とくてん}に なるよ。{打|う}った {選手|せんしゅ}には {打点|だてん}が {付|つ}くんだ。",
+    "warn": "出典：和英辞典 JMdict 「タイムリーヒット」1076100、「打点」1776620、「走者」1402610（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-sports-3115",
+    "genre": "sports",
+    "stars": 3,
+    "text": "{体育祭|たいいくさい}の プログラムに 「マスゲーム」。どんな {演技|えんぎ}？",
+    "correct": "{集団|しゅうだん}で する {体操|たいそう}",
+    "wrong": [
+      "{一人|ひとり}で {踊|おど}る ダンス",
+      "ペアで {踊|おど}る バレエ",
+      "{一人|ひとり}で する {手品|てじな}"
+    ],
+    "explanation": "{大勢|おおぜい}で {動|うご}きや {隊形|たいけい}を そろえるんだ。みんなで {一|ひと}つの {大|おお}きな {形|かたち}を {作|つく}る ことも あるよ。",
+    "warn": "出典：和英辞典 JMdict 「マスゲーム」1127880、「体育祭」1941700（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-sports-3116",
+    "genre": "sports",
+    "stars": 4,
+    "text": "2022{年|ねん}サッカーワールドカップ。{日本|にほん}の ドイツ{戦|せん}と スペイン{戦|せん}の {共通|きょうつう}の スコアは？",
+    "correct": "2{対|たい}1",
+    "wrong": [
+      "1{対|たい}0",
+      "2{対|たい}0",
+      "3{対|たい}2"
+    ],
+    "explanation": "カタールでの {男子|だんし}の {大会|たいかい}だよ。{日本|にほん}は どちらの {試合|しあい}にも {勝|か}ち、{合|あ}わせて 4{点|てん}を {取|と}ったんだ。",
+    "warn": "出典：男子サッカー国際試合データ集 International football results「results.csv」2022年11月23日・12月1日の試合 https://raw.githubusercontent.com/martj42/international_results/master/results.csv"
+  },
+  {
+    "draftId": "draft-sports-3117",
+    "genre": "sports",
+    "stars": 4,
+    "text": "2004{年|ねん}に イチロー{選手|せんしゅ}が {大|だい}リーグの {公式戦|こうしきせん}で {放|はな}った {安打|あんだ}は {何本|なんぼん}？",
+    "correct": "262{本|ほん}",
+    "wrong": [
+      "208{本|ほん}",
+      "212{本|ほん}",
+      "242{本|ほん}"
+    ],
+    "explanation": "マリナーズで 161{試合|しあい}に {出場|しゅつじょう}したよ。242{本|ほん}は {大|だい}リーグに デビューした 2001{年|ねん}の {本数|ほんすう}なんだ。",
+    "warn": "出典：大リーグ成績データ集 Lahman「Batting.csv」suzukic01の2004年・2001年、Gは出場試合数、Hは安打数 https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/Lahman/Batting.csv 選手名 https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/Lahman/People.csv 球団名 https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/Lahman/Teams.csv"
+  },
+  {
+    "draftId": "draft-sports-3118",
+    "genre": "sports",
+    "stars": 4,
+    "text": "{剣道|けんどう}の {試合|しあい}の {始|はじ}めに する 「そんきょ」。どんな {姿勢|しせい}？",
+    "correct": "{低|ひく}く しゃがむ",
+    "wrong": [
+      "{正座|せいざ}する",
+      "{片膝|かたひざ}を {床|ゆか}に {着|つ}ける",
+      "{直立|ちょくりつ}する"
+    ],
+    "explanation": "{膝|ひざ}を {曲|ま}げて {腰|こし}を {下|お}ろすよ。{相撲|すもう}でも {取組|とりくみ}の {前|まえ}に そんきょを するんだ。",
+    "warn": "出典：和英辞典 JMdict 「蹲踞」1700520（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-sports-3119",
+    "genre": "sports",
+    "stars": 4,
+    "text": "テニスで サーブを {打|う}ち{返|かえ}して {得点|とくてん}。{相手|あいて}は {球|たま}に {触|ふ}れなかった。この {一打|いちだ}は？",
+    "correct": "リターンエース",
+    "wrong": [
+      "サービスエース",
+      "ダブルフォルト",
+      "ストップボレー"
+    ],
+    "explanation": "サーブを {受|う}ける {側|がわ}が、{最初|さいしょ}の {一打|いちだ}で ポイントを {取|と}ったんだ。",
+    "warn": "出典：和英辞典 JMdict 「リターンエース」2075250、「サービス」1055000（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-sports-3120",
+    "genre": "sports",
+    "stars": 4,
+    "text": "{日本|にほん}の プロ{野球|やきゅう}で 「オープン{戦|せん}」が {行|おこな}われるのは いつ？",
+    "correct": "{公式戦|こうしきせん}の {開幕前|かいまくまえ}",
+    "wrong": [
+      "{交流戦|こうりゅうせん}の {途中|とちゅう}",
+      "{日本|にほん}シリーズの {直前|ちょくぜん}",
+      "{日本|にほん}シリーズの {後|あと}"
+    ],
+    "explanation": "{新|あたら}しい シーズンに {向|む}けて、ほかの チームと {試合|しあい}を しながら {調子|ちょうし}を {確|たし}かめるよ。",
+    "warn": "出典：和英辞典 JMdict 「オープン戦」1613020、「開幕」1202960、「公式戦」1631160（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-sports-3121",
+    "genre": "sports",
+    "stars": 4,
+    "text": "{大相撲|おおずもう}の {取組|とりくみ}の {前|まえ}に、{土俵|どひょう}で {力士|りきし}の しこ{名|な}を {歌|うた}うように {告|つ}げるのは？",
+    "correct": "{呼|よ}び{出|だ}し",
+    "wrong": [
+      "{床山|とこやま}",
+      "{親方|おやかた}",
+      "{付|つ}け{人|びと}"
+    ],
+    "explanation": "{力士|りきし}を {呼|よ}ぶ ほかに、{土俵|どひょう}を ほうきで {掃|は}くのも {仕事|しごと}なんだ。",
+    "warn": "出典：和英辞典 JMdict 「呼び出し」1605990、「付け人」1597960（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-sports-3122",
+    "genre": "sports",
+    "stars": 4,
+    "text": "{水上|すいじょう}スポーツの 「ボードセーリング」の {別名|べつめい}は？",
+    "correct": "ウインドサーフィン",
+    "wrong": [
+      "ボディーボード",
+      "ウェイクボード",
+      "スタンドアップパドル"
+    ],
+    "explanation": "{板|いた}の {上|うえ}で {帆|ほ}を {操|あやつ}り、{風|かぜ}を {受|う}けて {水面|すいめん}を {進|すす}んで いくよ。",
+    "warn": "出典：和英辞典 JMdict 「ボードセーリング」1123480、「ウィンドサーフィン」1025600、「帆」1481240（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-sports-3123",
+    "genre": "sports",
+    "stars": 5,
+    "text": "「{好角家|こうかくか}」と いえば、どの {競技|きょうぎ}の {熱心|ねっしん}な ファン？",
+    "correct": "{相撲|すもう}",
+    "wrong": [
+      "{柔道|じゅうどう}",
+      "{剣道|けんどう}",
+      "{弓道|きゅうどう}"
+    ],
+    "explanation": "{相撲|すもう}の {世界|せかい}を {表|あらわ}す 「{角界|かくかい}」にも、{同|おな}じ 「{角|かく}」と いう {字|じ}が {使|つか}われて いるよ。",
+    "warn": "出典：和英辞典 JMdict 「好角家」1835810、「角界」1577500（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-sports-3124",
+    "genre": "sports",
+    "stars": 5,
+    "text": "{長野五輪|ながのごりん}で {清水宏保|しみずひろやす}{選手|せんしゅ}と {西谷岳文|にしたにたかふみ}{選手|せんしゅ}が {金|きん}メダル。{二人|ふたり}に {共通|きょうつう}する {距離|きょり}は？",
+    "correct": "500m",
+    "wrong": [
+      "1000m",
+      "1500m",
+      "5000m"
+    ],
+    "explanation": "{清水選手|しみずせんしゅ}は スピードスケート、{西谷選手|にしたにせんしゅ}は ショートトラックで {優勝|ゆうしょう}したよ。",
+    "warn": "出典：五輪競技記録データ集 Olympic_history「athlete_events.csv」選手番号109778・86519 https://raw.githubusercontent.com/rgriff23/Olympic_history/master/data/athlete_events.csv"
+  },
+  {
+    "draftId": "draft-sports-3125",
+    "genre": "sports",
+    "stars": 5,
+    "text": "バレーボールで サイドアウトを {取|と}ると、{相手|あいて}から {何|なに}が {移|うつ}る？",
+    "correct": "サーブ{権|けん}",
+    "wrong": [
+      "タイムアウトの {権利|けんり}",
+      "{選手交代|せんしゅこうたい}の {権利|けんり}",
+      "コートを {選|えら}ぶ {権利|けんり}"
+    ],
+    "explanation": "{相手|あいて}の サーブから {始|はじ}まった ラリーを {取|と}ると、{今度|こんど}は {自分|じぶん}たちが サーブを {打|う}つよ。",
+    "warn": "出典：和英辞典 JMdict 「サイドアウト」1055850、「バレーボール」1099960（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  }
+]

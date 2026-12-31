@@ -1,0 +1,352 @@
+[
+  {
+    "draftId": "draft-rekishi-3101",
+    "genre": "rekishi",
+    "stars": 1,
+    "text": "{昔|むかし}の {町|まち}の 「{芝居小屋|しばいごや}」。{何|なに}を {見|み}に {行|い}く {所|ところ}？",
+    "correct": "お{芝居|しばい}",
+    "wrong": [
+      "{花火|はなび}",
+      "{星空|ほしぞら}",
+      "{動物|どうぶつ}"
+    ],
+    "explanation": "{役者|やくしゃ}さんが {舞台|ぶたい}に {立|た}って、お{話|はなし}の {中|なか}の {人|ひと}に なりきって {見|み}せるよ。",
+    "warn": "出典：和英辞典 JMdict 1321640（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rekishi-3102",
+    "genre": "rekishi",
+    "stars": 1,
+    "text": "{昔|むかし}、サハラ{砂漠|さばく}で {荷物|にもつ}を {運|はこ}んだ {動物|どうぶつ}は？",
+    "correct": "ラクダ",
+    "wrong": [
+      "シマウマ",
+      "キリン",
+      "カンガルー"
+    ],
+    "explanation": "{足|あし}の {裏|うら}が {広|ひろ}いから、{柔|やわ}らかい {砂|すな}の {上|うえ}も {歩|ある}きやすいよ。{遠|とお}くの オアシスまで {行|い}けたんだ。",
+    "warn": "出典：世界史教科書 OpenStax World History 第1巻 https://raw.githubusercontent.com/openstax/osbooks-world-history/main/modules/m00097/index.cnxml"
+  },
+  {
+    "draftId": "draft-rekishi-3103",
+    "genre": "rekishi",
+    "stars": 1,
+    "text": "{江戸時代|えどじだい}の お{殿様|とのさま}の そばに いた 「{御典医|ごてんい}」の {仕事|しごと}は？",
+    "correct": "お{医者|いしゃ}さん",
+    "wrong": [
+      "{料理人|りょうりにん}",
+      "{大工|だいく}さん",
+      "{庭師|にわし}さん"
+    ],
+    "explanation": "お{殿様|とのさま}が {病気|びょうき}に なった ときに {診|み}て くれる、お{医者|いしゃ}さんだよ。",
+    "warn": "出典：和英辞典 JMdict 2831896（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rekishi-3104",
+    "genre": "rekishi",
+    "stars": 2,
+    "text": "アリスが {見|み}た ウサギは ポケットから {何|なに}を {出|だ}した？",
+    "correct": "{時計|とけい}",
+    "wrong": [
+      "{手紙|てがみ}",
+      "ハンカチ",
+      "{鍵|かぎ}"
+    ],
+    "explanation": "『{不思議|ふしぎ}の {国|くに}の アリス』の お{話|はなし}だよ。{時間|じかん}を {確|たし}かめて {急|いそ}ぐ ウサギを {見|み}て、アリスは {後|あと}を {追|お}いかけたんだ。",
+    "warn": "出典：古典文学 Standard Ebooks 『不思議の国のアリス』第1章 https://raw.githubusercontent.com/standardebooks/lewis-carroll_alices-adventures-in-wonderland/master/src/epub/text/chapter-1.xhtml"
+  },
+  {
+    "draftId": "draft-rekishi-3105",
+    "genre": "rekishi",
+    "stars": 2,
+    "text": "{昔|むかし}の {家|いえ}で 「{勝手口|かってぐち}」は どこに ある {出入|でい}り{口|ぐち}？",
+    "correct": "{台所|だいどころ}",
+    "wrong": [
+      "{子|こ}ども{部屋|べや}",
+      "{寝室|しんしつ}",
+      "お{風呂場|ふろば}"
+    ],
+    "explanation": "{玄関|げんかん}を {通|とお}らずに、{料理|りょうり}を する {所|ところ}から {直接|ちょくせつ} {外|そと}に {出|で}られるよ。",
+    "warn": "出典：和英辞典 JMdict 1706590（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rekishi-3106",
+    "genre": "rekishi",
+    "stars": 2,
+    "text": "{岩手|いわて}の おもちゃ 「チャグチャグ{馬|うま}コ」。{鈴|すず}は どこに ある？",
+    "correct": "{首|くび}",
+    "wrong": [
+      "{前足|まえあし}",
+      "しっぽ",
+      "{耳|みみ}"
+    ],
+    "explanation": "{木|き}で {作|つく}った {小|ちい}さな {馬|うま}だよ。{岩手県|いわてけん}には、おもちゃと {同|おな}じ {名前|なまえ}の お{祭|まつ}りも あるよ。",
+    "warn": "出典：和英辞典 JMdict 2185590（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rekishi-3107",
+    "genre": "rekishi",
+    "stars": 2,
+    "text": "『かえるの {王様|おうさま}』で、お{姫様|ひめさま}が {水|みず}に {落|お}としたのは？",
+    "correct": "{金|きん}の まり",
+    "wrong": [
+      "{銀|ぎん}の {指輪|ゆびわ}",
+      "{赤|あか}い リボン",
+      "{青|あお}い {靴|くつ}"
+    ],
+    "explanation": "お{気|き}に{入|い}りの まりを {高|たか}く {投|な}げて {遊|あそ}んで いたよ。{手|て}で {受|う}け{止|と}められずに、ころころと {水|みず}に {落|お}ちたんだ。",
+    "warn": "出典：グリム童話 Standard Ebooks 『かえるの王様』 https://raw.githubusercontent.com/standardebooks/jacob-grimm_wilhelm-grimm_household-tales_margaret-hunt/master/src/epub/text/the-frog-king-or-iron-henry.xhtml"
+  },
+  {
+    "draftId": "draft-rekishi-3108",
+    "genre": "rekishi",
+    "stars": 2,
+    "text": "{昔|むかし}ながらの 「{蛇|じゃ}の{目傘|めがさ}」を {開|ひら}くと {見|み}える {模様|もよう}は？",
+    "correct": "{輪|わ}の {模様|もよう}",
+    "wrong": [
+      "{星|ほし}の {模様|もよう}",
+      "{雲|くも}の {模様|もよう}",
+      "{波|なみ}の {模様|もよう}"
+    ],
+    "explanation": "{紙|かみ}を {張|は}った {傘|かさ}に、{的|まと}の ような {丸|まる}い {模様|もよう}が {広|ひろ}がるよ。",
+    "warn": "出典：和英辞典 JMdict 2264300・1323360（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rekishi-3109",
+    "genre": "rekishi",
+    "stars": 2,
+    "text": "{明治|めいじ}に はやった 「{吾妻|あずま}コート」。{何|なに}の {上|うえ}に {着|き}た？",
+    "correct": "{着物|きもの}",
+    "wrong": [
+      "ワンピース",
+      "{背広|せびろ}",
+      "セーター"
+    ],
+    "explanation": "{明治時代|めいじじだい}の {半|なか}ばには、{和服|わふく}に {合|あ}わせて {着|き}る コートが {人気|にんき}に なったんだ。",
+    "warn": "出典：和英辞典 JMdict 2560060（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rekishi-3110",
+    "genre": "rekishi",
+    "stars": 3,
+    "text": "ゼロの {記号|きごう}を {使|つか}った グプタ{朝|ちょう}が {栄|さか}えたのは どこ？",
+    "correct": "インド",
+    "wrong": [
+      "エジプト",
+      "イラン",
+      "ギリシャ"
+    ],
+    "explanation": "{数|かず}を {書|か}き{残|のこ}す ときに ゼロを {表|あらわ}す {印|しるし}を {使|つか}って いたよ。{数学|すうがく}の {研究|けんきゅう}が {進|すす}んで いたんだ。",
+    "warn": "出典：世界史教科書 OpenStax World History 第1巻 https://raw.githubusercontent.com/openstax/osbooks-world-history/main/modules/m00130/index.cnxml"
+  },
+  {
+    "draftId": "draft-rekishi-3111",
+    "genre": "rekishi",
+    "stars": 3,
+    "text": "{昔|むかし}からの {大道芸|だいどうげい} 「{南京玉|なんきんたま}すだれ」。すだれを どう {使|つか}う？",
+    "correct": "{次々|つぎつぎ}と {形|かたち}を {変|か}える",
+    "wrong": [
+      "{上|うえ}に {乗|の}って {滑|すべ}る",
+      "{筆|ふで}で {絵|え}を {描|か}く",
+      "{何枚|なんまい}も {積|つ}み{上|あ}げる"
+    ],
+    "explanation": "{声|こえ}を {出|だ}して {調子|ちょうし}を {取|と}りながら、{竹|たけ}で できた すだれを いろいろな {形|かたち}に するよ。",
+    "warn": "出典：和英辞典 JMdict 2695130（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rekishi-3112",
+    "genre": "rekishi",
+    "stars": 3,
+    "text": "{古代|こだい}ペルシアで、{馬|うま}に {乗|の}った {使|つか}いが {知|し}らせを {速|はや}く {届|とど}けた {方法|ほうほう}は？",
+    "correct": "{人|ひと}から {人|ひと}へ {渡|わた}す",
+    "wrong": [
+      "{鳥|とり}に {預|あず}けて {放|はな}す",
+      "たこに {付|つ}けて {飛|と}ばす",
+      "{川|かわ}に {流|なが}して {送|おく}る"
+    ],
+    "explanation": "{馬|うま}で {走|はし}って {次|つぎ}の {人|ひと}に {知|し}らせを {渡|わた}したよ。{道沿|みちぞ}いには {馬小屋|うまごや}の ある {中継所|ちゅうけいじょ}も あったんだ。",
+    "warn": "出典：世界史教科書 OpenStax World History 第1巻 https://raw.githubusercontent.com/openstax/osbooks-world-history/main/modules/m00111/index.cnxml"
+  },
+  {
+    "draftId": "draft-rekishi-3113",
+    "genre": "rekishi",
+    "stars": 3,
+    "text": "{昔|むかし}の ぞうり 「{足半|あしなか}」が {覆|おお}うのは、{足|あし}の {裏|うら}の どの {部分|ぶぶん}？",
+    "correct": "{前|まえ}の {半分|はんぶん}",
+    "wrong": [
+      "{後|うし}ろの {半分|はんぶん}",
+      "{内側|うちがわ}の {半分|はんぶん}",
+      "{外側|そとがわ}の {半分|はんぶん}"
+    ],
+    "explanation": "わらで {作|つく}った {短|みじか}い ぞうりだよ。{履|は}くと かかとが はみ{出|で}すんだ。",
+    "warn": "出典：和英辞典 JMdict 2628880（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rekishi-3114",
+    "genre": "rekishi",
+    "stars": 3,
+    "text": "15{世紀|せいき}の {朝鮮|ちょうせん}で、{世宗|せじょん}が {学者|がくしゃ}たちと {作|つく}った {文字|もじ}は？",
+    "correct": "ハングル",
+    "wrong": [
+      "カタカナ",
+      "くさび{形文字|がたもじ}",
+      "アラビア{文字|もじ}"
+    ],
+    "explanation": "{朝鮮語|ちょうせんご}の {音|おと}を {書|か}き{表|あらわ}すために {考|かんが}えたんだ。1446{年|ねん}に {世|よ}の {中|なか}に {広|ひろ}めたよ。",
+    "warn": "出典：世界史教科書 OpenStax World History 第2巻 https://raw.githubusercontent.com/openstax/osbooks-world-history/main/modules/m00010/index.cnxml"
+  },
+  {
+    "draftId": "draft-rekishi-3115",
+    "genre": "rekishi",
+    "stars": 3,
+    "text": "シルクロードの {商人|しょうにん}が {利用|りよう}した 「キャラバンサライ」は どんな {所|ところ}？",
+    "correct": "{泊|と}まる {所|ところ}",
+    "wrong": [
+      "{布|ぬの}を {織|お}る {所|ところ}",
+      "{船|ふね}を {造|つく}る {所|ところ}",
+      "{鉄|てつ}を {溶|と}かす {所|ところ}"
+    ],
+    "explanation": "{荷物|にもつ}を {安全|あんぜん}に {置|お}いて {休|やす}める {宿|やど}だよ。{旅|たび}の {商人|しょうにん}{同士|どうし}が {品物|しなもの}を {交換|こうかん}する {場|ば}でも あったんだ。",
+    "warn": "出典：世界史教科書 OpenStax World History 第1巻 https://raw.githubusercontent.com/openstax/osbooks-world-history/main/modules/m00152/index.cnxml"
+  },
+  {
+    "draftId": "draft-rekishi-3116",
+    "genre": "rekishi",
+    "stars": 4,
+    "text": "{西洋|せいよう}の {絵|え}の {技法|ぎほう}を {取|と}り{入|い}れた 「{秋田蘭画|あきたらんが}」が {生|う}まれたのは いつ？",
+    "correct": "{江戸時代|えどじだい}の {中頃|なかごろ}",
+    "wrong": [
+      "{明治時代|めいじじだい}の {初|はじ}め",
+      "{室町時代|むろまちじだい}の {終|お}わり",
+      "{大正時代|たいしょうじだい}の {中頃|なかごろ}"
+    ],
+    "explanation": "{秋田藩|あきたはん}で {起|お}こった {絵画|かいが}の {一派|いっぱ}だよ。{活動|かつどう}した {期間|きかん}は {短|みじか}かったんだ。",
+    "warn": "出典：和英辞典 JMdict 2519470（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rekishi-3117",
+    "genre": "rekishi",
+    "stars": 4,
+    "text": "{中国|ちゅうごく}で {古|ふる}い {水路|すいろ}を つなぎ、{南北|なんぼく}を {結|むす}ぶ {大運河|だいうんが}を {整備|せいび}した {王朝|おうちょう}は？",
+    "correct": "{隋|ずい}",
+    "wrong": [
+      "{秦|しん}",
+      "{漢|かん}",
+      "{周|しゅう}"
+    ],
+    "explanation": "{南|みなみ}の {杭州|こうしゅう}から {北|きた}へと {水路|すいろ}が {延|の}びたよ。たくさんの {食料|しょくりょう}を {船|ふね}で {運|はこ}べる ように なったんだ。",
+    "warn": "出典：世界史教科書 OpenStax World History 第1巻 https://raw.githubusercontent.com/openstax/osbooks-world-history/main/modules/m00153/index.cnxml"
+  },
+  {
+    "draftId": "draft-rekishi-3118",
+    "genre": "rekishi",
+    "stars": 4,
+    "text": "{江戸時代|えどじだい}の {町|まち}に いた 「{辻番|つじばん}」の {仕事|しごと}は？",
+    "correct": "{町|まち}の {見張|みは}り",
+    "wrong": [
+      "{旅人|たびびと}の {案内|あんない}",
+      "{道|みち}の {修理|しゅうり}",
+      "{荷物|にもつ}の {配達|はいたつ}"
+    ],
+    "explanation": "{道|みち}が {交|まじ}わる {所|ところ}を 「{辻|つじ}」と {言|い}うよ。{町|まち}の {安全|あんぜん}を {守|まも}るために {見張|みは}って いたんだ。",
+    "warn": "出典：和英辞典 JMdict 2528650・1433720（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rekishi-3119",
+    "genre": "rekishi",
+    "stars": 4,
+    "text": "19{世紀|せいき}に ウェスティングハウスが {発明|はつめい}した {列車|れっしゃ}の ブレーキに {使|つか}うのは？",
+    "correct": "{圧縮|あっしゅく}した {空気|くうき}",
+    "wrong": [
+      "{熱|ねっ}した {油|あぶら}",
+      "{強力|きょうりょく}な {磁石|じしゃく}",
+      "{巻|ま}いた ぜんまい"
+    ],
+    "explanation": "{管|くだ}を {通|とお}して {空気|くうき}を {送|おく}ると、{機関車|きかんしゃ}から {後|うし}ろの {車両|しゃりょう}にも ブレーキを かけられたんだ。",
+    "warn": "出典：世界史教科書 OpenStax World History 第2巻 https://raw.githubusercontent.com/openstax/osbooks-world-history/main/modules/m00068/index.cnxml"
+  },
+  {
+    "draftId": "draft-rekishi-3120",
+    "genre": "rekishi",
+    "stars": 4,
+    "text": "{昔|むかし}ながらの {和室|わしつ}で、ふすまの {上端|じょうたん}を {溝|みぞ}に はめる {横木|よこぎ}は？",
+    "correct": "かもい",
+    "wrong": [
+      "{敷居|しきい}",
+      "{長押|なげし}",
+      "{床柱|とこばしら}"
+    ],
+    "explanation": "ふすまは {上下|じょうげ}の {溝|みぞ}に {沿|そ}って {滑|すべ}るよ。{下|した}で {支|ささ}える {横木|よこぎ}は 「{敷居|しきい}」だよ。",
+    "warn": "出典：和英辞典 JMdict 1209270・1497030（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rekishi-3121",
+    "genre": "rekishi",
+    "stars": 4,
+    "text": "15{世紀|せいき}に {明|みん}の {船団|せんだん}を {率|ひき}いて、インド{洋|よう}を {何度|なんど}も {航海|こうかい}したのは？",
+    "correct": "{鄭和|ていわ}",
+    "wrong": [
+      "{張騫|ちょうけん}",
+      "{鑑真|がんじん}",
+      "{玄奘|げんじょう}"
+    ],
+    "explanation": "{季節風|きせつふう}に {乗|の}って {進|すす}んだよ。{絹|きぬ}や {磁器|じき}を {運|はこ}び、{帰|かえ}りには {各地|かくち}の {使節|しせつ}を {乗|の}せたんだ。",
+    "warn": "出典：世界史教科書 OpenStax World History 第2巻 https://raw.githubusercontent.com/openstax/osbooks-world-history/main/modules/m00010/index.cnxml"
+  },
+  {
+    "draftId": "draft-rekishi-3122",
+    "genre": "rekishi",
+    "stars": 4,
+    "text": "{江戸幕府|えどばくふ}が {設|もう}けた {開成所|かいせいじょ}で、{主|おも}に {学|まな}んだのは？",
+    "correct": "{外国|がいこく}の {学問|がくもん}",
+    "wrong": [
+      "{日本|にほん}の {古典|こてん}",
+      "{茶道|さどう}の {作法|さほう}",
+      "{和歌|わか}の {詠|よ}み{方|かた}"
+    ],
+    "explanation": "{海外|かいがい}の {知識|ちしき}を {取|と}り{入|い}れるために、{幕府|ばくふ}が {学校|がっこう}を {開|ひら}いたんだ。",
+    "warn": "出典：和英辞典 JMdict 2565050（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rekishi-3123",
+    "genre": "rekishi",
+    "stars": 5,
+    "text": "{古代|こだい}の {歴史書|れきししょ} 「{六国史|りっこくし}」の うち、2{番目|ばんめ}に まとめられたのは？",
+    "correct": "『{続日本紀|しょくにほんぎ}』",
+    "wrong": [
+      "『{日本後紀|にほんこうき}』",
+      "『{日本三代実録|にほんさんだいじつろく}』",
+      "『{日本書紀|にほんしょき}』"
+    ],
+    "explanation": "{奈良時代|ならじだい}から {平安時代|へいあんじだい}に かけて まとめられた {六|むっ}つの {歴史書|れきししょ}だよ。3{番目|ばんめ}は 『{日本後紀|にほんこうき}』なんだ。",
+    "warn": "出典：和英辞典 JMdict 2148030・2248780・2248790・2248830（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rekishi-3124",
+    "genre": "rekishi",
+    "stars": 5,
+    "text": "{明|みん}の {時代|じだい}、{江西省|こうせいしょう}で {磁器|じき}を {大量|たいりょう}に {生産|せいさん}して いた {町|まち}は？",
+    "correct": "{景徳鎮|けいとくちん}",
+    "wrong": [
+      "{蘇州|そしゅう}",
+      "{杭州|こうしゅう}",
+      "{南京|なんきん}"
+    ],
+    "explanation": "{中国|ちゅうごく}で {作|つく}られた {青|あお}と {白|しろ}の {磁器|じき}は、ヨーロッパでも {人気|にんき}を {集|あつ}めたんだ。",
+    "warn": "出典：世界史教科書 OpenStax World History 第2巻 https://raw.githubusercontent.com/openstax/osbooks-world-history/main/modules/m00010/index.cnxml"
+  },
+  {
+    "draftId": "draft-rekishi-3125",
+    "genre": "rekishi",
+    "stars": 5,
+    "text": "{江戸時代|えどじだい}、{川|かわ}の タクシーの ように {客|きゃく}を {運|はこ}んだ {細長|ほそなが}い {小舟|こぶね}は？",
+    "correct": "{猪牙舟|ちょきぶね}",
+    "wrong": [
+      "{屋形船|やかたぶね}",
+      "{北前船|きたまえぶね}",
+      "{菱垣廻船|ひがきかいせん}"
+    ],
+    "explanation": "{屋形船|やかたぶね}と {違|ちが}って、{屋根|やね}が ないのが {特徴|とくちょう}だよ。{客|きゃく}を {乗|の}せて {川|かわ}を {行|い}き{来|き}したんだ。",
+    "warn": "出典：和英辞典 JMdict 2565750・1815820（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  }
+]

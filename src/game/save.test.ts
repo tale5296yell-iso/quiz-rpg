@@ -32,7 +32,7 @@ describe('newSave', () => {
       id: 'x',
       updatedAt: 123,
       profile: { name: 'はなこ', difficulty: 'relaxed', display: 'furigana', createdAt: 123 },
-      schemaVersion: 13,
+      schemaVersion: 14,
       progress: {
         companions: [],
         party: [],

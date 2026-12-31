@@ -74,7 +74,7 @@ export function battleOf(save: Save): BattleState {
 /** ジャンルを選ぶ（指定がなければ候補の先頭） */
 export function choose(save: Save, ctx: GameContext, genre?: GenreId): Save {
   const options = battleOf(save).genreOptions
-  const pick = genre ?? options[0]?.genre
+  const pick = genre ?? options.find((_, i) => i !== battleOf(save).shuffleIndex)?.genre
   if (pick === undefined) throw new Error('ジャンルの候補がありません')
   return act(save, { type: 'chooseGenre', genre: pick }, ctx)
 }

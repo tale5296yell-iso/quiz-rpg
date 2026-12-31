@@ -1,0 +1,352 @@
+[
+  {
+    "draftId": "draft-tabemono-2801",
+    "genre": "tabemono",
+    "stars": 1,
+    "text": "{熱|あつ}く なった お{鍋|なべ}の {取|と}っ{手|て}を {持|も}つ ための {道具|どうぐ}は？",
+    "correct": "{鍋|なべ}つかみ",
+    "wrong": [
+      "{鍋敷|なべし}き",
+      "エプロン",
+      "ランチョンマット"
+    ],
+    "explanation": "{手|て}に {熱|ねつ}が {伝|つた}わりにくいように、{厚|あつ}い {布|ぬの}などで できて いるよ。",
+    "warn": "出典：コトバンク https://kotobank.jp/word/鍋掴み-682141"
+  },
+  {
+    "draftId": "draft-tabemono-2827",
+    "genre": "tabemono",
+    "stars": 1,
+    "text": "パン 2{枚|まい}で ハムと チーズを はさみ、{両面|りょうめん}を こんがり {焼|や}いたよ。できたのは？",
+    "correct": "ホットサンド",
+    "wrong": [
+      "ホットドッグ",
+      "ハンバーガー",
+      "ホットケーキ"
+    ],
+    "explanation": "パンを はさんで {焼|や}くと、{外|そと}は カリッと して、{中|なか}の チーズは とろりと するよ。",
+    "warn": "出典：和平フレイズ「ハムチーズサンド」 https://www.wahei.co.jp/recipe/recipe_0018/8467.html"
+  },
+  {
+    "draftId": "draft-tabemono-2803",
+    "genre": "tabemono",
+    "stars": 1,
+    "text": "{朝|あさ}、スープジャーに {熱|あつ}い ポタージュを {入|い}れたよ。お{昼|ひる}まで どう なる？",
+    "correct": "{温|あたた}かい まま",
+    "wrong": [
+      "もっと {熱|あつ}く なる",
+      "{煮詰|につ}まる",
+      "{泡|あわ}だらけに なる"
+    ],
+    "explanation": "{熱|あつ}い スープが {冷|さ}めにくいんだ。{冷|つめ}たい デザートも {持|も}ち{運|はこ}べるよ。",
+    "warn": "出典：www.thermos.jp https://www.thermos.jp/product/lunchbox/selection/type/"
+  },
+  {
+    "draftId": "draft-tabemono-2804",
+    "genre": "tabemono",
+    "stars": 1,
+    "text": "{麦茶|むぎちゃ}で {四角|しかく}い {氷|こおり}を たくさん {作|つく}るよ。{麦茶|むぎちゃ}を {注|そそ}ぐのは？",
+    "correct": "{製氷皿|せいひょうざら}",
+    "wrong": [
+      "スープ{皿|ざら}",
+      "{深|ふか}い ボウル",
+      "お{茶|ちゃ}わん"
+    ],
+    "explanation": "{製氷皿|せいひょうざら}には {仕切|しき}りが あるから、{一度|いちど}に たくさんの {氷|こおり}が できるんだ。",
+    "warn": "出典：kaneko-nori.co.jp https://kaneko-nori.co.jp/recipe/mugichaice-2/"
+  },
+  {
+    "draftId": "draft-tabemono-2805",
+    "genre": "tabemono",
+    "stars": 2,
+    "text": "ゆで{卵|たまご}を {半分|はんぶん}に {切|き}ったら、{黄身|きみ}が とろり。この {卵|たまご}は どれ？",
+    "correct": "{半熟卵|はんじゅくたまご}",
+    "wrong": [
+      "{固|かた}ゆで{卵|たまご}",
+      "{生卵|なまたまご}",
+      "{卵焼|たまごや}き"
+    ],
+    "explanation": "{半熟卵|はんじゅくたまご}の {黄身|きみ}は、{中|なか}まで {固|かた}まりきって いないよ。",
+    "warn": "出典：lee.hpplus.jp https://lee.hpplus.jp/recipe/1824030/"
+  },
+  {
+    "draftId": "draft-tabemono-2806",
+    "genre": "tabemono",
+    "stars": 2,
+    "text": "ボウルの {内側|うちがわ}に {残|のこ}った ケーキの {生地|きじ}。ぴったり {当|あ}てて {集|あつ}めやすいのは？",
+    "correct": "ゴムべら",
+    "wrong": [
+      "{泡立|あわだ}て{器|き}",
+      "めん{棒|ぼう}",
+      "{粉|こな}ふるい"
+    ],
+    "explanation": "ゴムべらの {先|さき}を ボウルに {沿|そ}わせて {動|うご}かすと、{生地|きじ}が きれいに {取|と}れるよ。",
+    "warn": "出典：www.patissient.com https://www.patissient.com/wiki/ヘラ/"
+  },
+  {
+    "draftId": "draft-tabemono-2807",
+    "genre": "tabemono",
+    "stars": 2,
+    "text": "みそ{汁|しる}に よく {入|はい}って いる、かさが ぬるぬるした キノコは？",
+    "correct": "ナメコ",
+    "wrong": [
+      "シイタケ",
+      "マイタケ",
+      "エリンギ"
+    ],
+    "explanation": "ナメコは {黄色|きいろ}っぽくて ぬめりが あるよ。あえ{物|もの}にも {使|つか}われるんだ。",
+    "warn": "出典：sansai-kinoko.nmai.org https://sansai-kinoko.nmai.org/learn/mushroom/p001.html"
+  },
+  {
+    "draftId": "draft-tabemono-2808",
+    "genre": "tabemono",
+    "stars": 2,
+    "text": "{食|しょく}パンの {耳|みみ}を バターで カリカリに {焼|や}いて、{砂糖|さとう}を まぶしたよ。これは？",
+    "correct": "ラスク",
+    "wrong": [
+      "マフィン",
+      "フレンチトースト",
+      "クロワッサン"
+    ],
+    "explanation": "サンドイッチを {作|つく}った あとの パンの {耳|みみ}が、サクサクの おやつに なるよ。",
+    "warn": "出典：recipe.rakuten.co.jp https://recipe.rakuten.co.jp/recipe/1290023021/"
+  },
+  {
+    "draftId": "draft-tabemono-2809",
+    "genre": "tabemono",
+    "stars": 2,
+    "text": "ジュースと {砂糖|さとう}で グミを {作|つく}るよ。{弾力|だんりょく}を {出|だ}す ために {加|くわ}えるのは？",
+    "correct": "ゼラチン",
+    "wrong": [
+      "ベーキングパウダー",
+      "ドライイースト",
+      "{粉砂糖|こなざとう}"
+    ],
+    "explanation": "ふやかした ゼラチンを {温|あたた}かい ジュースに {溶|と}かして、{冷|ひ}やし{固|かた}めるよ。",
+    "warn": "出典：www.kyoritsu-foods.co.jp https://www.kyoritsu-foods.co.jp/recipe/1867/"
+  },
+  {
+    "draftId": "draft-tabemono-2810",
+    "genre": "tabemono",
+    "stars": 2,
+    "text": "「マグロの {山|やま}かけ{丼|どん}」に {欠|か}かせない、{白|しろ}くて ねばねばした ものは？",
+    "correct": "とろろ",
+    "wrong": [
+      "{大根|だいこん}おろし",
+      "{豆腐|とうふ}",
+      "シラス"
+    ],
+    "explanation": "ナガイモなどを すりおろした とろろを、マグロに かけるよ。",
+    "warn": "出典：www.kikkoman.co.jp https://www.kikkoman.co.jp/homecook/search/recipe/00058425/"
+  },
+  {
+    "draftId": "draft-tabemono-2811",
+    "genre": "tabemono",
+    "stars": 3,
+    "text": "いため{物|もの}で {人気|にんき}の {豆苗|とうみょう}。どの {豆|まめ}の {若|わか}い {葉|は}や {茎|くき}を {食|た}べて いるの？",
+    "correct": "エンドウ",
+    "wrong": [
+      "ダイズ",
+      "アズキ",
+      "ソラマメ"
+    ],
+    "explanation": "エンドウが {芽|め}を {出|だ}し、{葉|は}や {茎|くき}が まだ {柔|やわ}らかい うちに {食|た}べるんだ。",
+    "warn": "出典：www.murakamifarm.com https://www.murakamifarm.com/myouken/s/know/vegetable/"
+  },
+  {
+    "draftId": "draft-tabemono-2812",
+    "genre": "tabemono",
+    "stars": 3,
+    "text": "タイを おろしたら 「あら」が {残|のこ}ったよ。「あら{汁|じる}」に {使|つか}うのは どこ？",
+    "correct": "{頭|あたま}や {骨|ほね}",
+    "wrong": [
+      "うろこだけ",
+      "{背中|せなか}の {切|き}り{身|み}",
+      "{腹|はら}の {切|き}り{身|み}"
+    ],
+    "explanation": "{魚|さかな}の {身|み}を {取|と}った あとに {残|のこ}る、{身|み}の ついた {骨|ほね}や {頭|あたま}を 「あら」と {言|い}うよ。",
+    "warn": "出典：コトバンク https://kotobank.jp/word/荒-427727"
+  },
+  {
+    "draftId": "draft-tabemono-2813",
+    "genre": "tabemono",
+    "stars": 3,
+    "text": "{茶|ちゃ}わん{蒸|む}しに {小|ちい}さな {穴|あな}が たくさん。「す」が {入|はい}る {原因|げんいん}に なるのは？",
+    "correct": "{蒸|む}す {温度|おんど}が {高|たか}すぎる",
+    "wrong": [
+      "{卵液|らんえき}を こす",
+      "{泡|あわ}を {先|さき}に つぶす",
+      "{具|ぐ}を {小|ちい}さく {切|き}る"
+    ],
+    "explanation": "{蒸|む}し{器|き}の ふたを {少|すこ}し ずらし、{蒸気|じょうき}を {逃|に}がして {温度|おんど}を {調節|ちょうせつ}するよ。",
+    "warn": "出典：www.higashimaru.co.jp https://www.higashimaru.co.jp/recipe/event/chawanmushi/basic.html"
+  },
+  {
+    "draftId": "draft-tabemono-2814",
+    "genre": "tabemono",
+    "stars": 3,
+    "text": "{豆腐|とうふ}を {串|くし}に {刺|さ}して {焼|や}き、みそだれを ぬる {料理|りょうり}は？",
+    "correct": "{田楽|でんがく}",
+    "wrong": [
+      "{湯豆腐|ゆどうふ}",
+      "{白|しら}あえ",
+      "{揚|あ}げ{出|だ}し{豆腐|どうふ}"
+    ],
+    "explanation": "{愛知県|あいちけん}では、{赤|あか}みそを {使|つか}った たれに {木|き}の{芽|め}を {合|あ}わせることも あるよ。",
+    "warn": "出典：農林水産省 https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/misodengaku_aichi.html"
+  },
+  {
+    "draftId": "draft-tabemono-2815",
+    "genre": "tabemono",
+    "stars": 3,
+    "text": "{沖縄|おきなわ}の {家庭料理|かていりょうり} 「ソーミンタシヤー」。ゆでた そうめんを どうする？",
+    "correct": "{油|あぶら}で いためる",
+    "wrong": [
+      "{衣|ころも}を つけて {揚|あ}げる",
+      "{氷水|こおりみず}に {浮|う}かべる",
+      "{卵|たまご}と {蒸|む}す"
+    ],
+    "explanation": "フライパンで そうめんを いため、ネギを {加|くわ}えたり、しょうゆで {香|かお}りを つけたり するよ。",
+    "warn": "出典：農林水産省 https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/47_5_okinawa.html"
+  },
+  {
+    "draftId": "draft-tabemono-2816",
+    "genre": "tabemono",
+    "stars": 3,
+    "text": "パンの {材料|ざいりょう}の 「{全粒粉|ぜんりゅうふん}」。{小麦|こむぎ}の {粒|つぶ}を どうして {作|つく}る？",
+    "correct": "{皮|かわ}や {胚芽|はいが}ごと ひく",
+    "wrong": [
+      "{皮|かわ}だけを ひく",
+      "{胚芽|はいが}だけを ひく",
+      "{皮|かわ}と {胚芽|はいが}を {除|のぞ}く"
+    ],
+    "explanation": "{粒|つぶ}を まるごと ひくから、{茶色|ちゃいろ}がかって {香|こう}ばしい {風味|ふうみ}が あるよ。",
+    "warn": "出典：www.nisshin.com https://www.nisshin.com/welnavi/knowledge/detail_004.html"
+  },
+  {
+    "draftId": "draft-tabemono-2817",
+    "genre": "tabemono",
+    "stars": 4,
+    "text": "ウナギの かば{焼|や}きと、{薄切|うすぎ}りの キュウリで {作|つく}る {酢|す}の{物|もの}は？",
+    "correct": "うざく",
+    "wrong": [
+      "うな{重|じゅう}",
+      "うまき",
+      "ひつまぶし"
+    ],
+    "explanation": "{小|ちい}さく {切|き}った かば{焼|や}きに、さっぱりした キュウリと {酢|す}が よく {合|あ}うよ。",
+    "warn": "出典：www.uchibori.com https://www.uchibori.com/recipe/detail/310"
+  },
+  {
+    "draftId": "draft-tabemono-2818",
+    "genre": "tabemono",
+    "stars": 4,
+    "text": "{福岡県|ふくおかけん}の 「がめ{煮|に}」。{全国|ぜんこく}で なじみの ある {呼|よ}び{方|かた}は？",
+    "correct": "{筑前煮|ちくぜんに}",
+    "wrong": [
+      "{土佐煮|とさに}",
+      "{有馬煮|ありまに}",
+      "{治部煮|じぶに}"
+    ],
+    "explanation": "{鶏肉|とりにく}と {野菜|やさい}を {煮|に}る {料理|りょうり}だよ。がめ{煮|に}には {骨付|ほねつ}きの {肉|にく}を {使|つか}うことも あるんだ。",
+    "warn": "出典：農林水産省 https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/gameni_gukuoka.html"
+  },
+  {
+    "draftId": "draft-tabemono-2819",
+    "genre": "tabemono",
+    "stars": 4,
+    "text": "{兵庫県|ひょうごけん}で {親|した}しまれる 「くぎ{煮|に}」。{曲|ま}がった くぎに {見立|みた}てた {小魚|こざかな}は？",
+    "correct": "イカナゴ",
+    "wrong": [
+      "アユ",
+      "キビナゴ",
+      "ワカサギ"
+    ],
+    "explanation": "イカナゴの {稚魚|ちぎょ}を {甘辛|あまから}く {煮|に}ると、さびて {曲|ま}がった くぎのような {姿|すがた}に なるよ。",
+    "warn": "出典：農林水産省 https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/40_1_hyogo.html"
+  },
+  {
+    "draftId": "draft-tabemono-2820",
+    "genre": "tabemono",
+    "stars": 4,
+    "text": "{島根県|しまねけん}の 「うずめ{飯|めし}」。お{茶漬|ちゃづ}けのように {見|み}えるけれど、{具|ぐ}は どこ？",
+    "correct": "ご{飯|はん}の {下|した}",
+    "wrong": [
+      "{別|べつ}の {小皿|こざら}の {上|うえ}",
+      "{薬味|やくみ}の {中|なか}",
+      "{急須|きゅうす}の {中|なか}"
+    ],
+    "explanation": "ご{飯|はん}の {下|した}を {探|さが}すと、{小|ちい}さく {刻|きざ}んだ {魚|さかな}や {野菜|やさい}が {隠|かく}れて いるんだ。",
+    "warn": "出典：農林水産省 https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/uzumemeshi_shimane.html"
+  },
+  {
+    "draftId": "draft-tabemono-2821",
+    "genre": "tabemono",
+    "stars": 4,
+    "text": "{群馬県|ぐんまけん}の {名物|めいぶつ} 「{焼|や}きまんじゅう」。{串|くし}に {刺|さ}して {焼|や}く ときに ぬるのは？",
+    "correct": "{甘|あま}い みそだれ",
+    "wrong": [
+      "{辛|から}い ごまだれ",
+      "{梅肉|ばいにく}ソース",
+      "{抹茶|まっちゃ}の {蜜|みつ}"
+    ],
+    "explanation": "{甘|あま}い みそだれを ぬって {焼|や}くと、{香|こう}ばしい {香|かお}りが するよ。",
+    "warn": "出典：農林水産省 https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/32_26_gunma.html"
+  },
+  {
+    "draftId": "draft-tabemono-2822",
+    "genre": "tabemono",
+    "stars": 5,
+    "text": "{三杯酢|さんばいず}を 「{土佐酢|とさず}」に {変|か}える、うまみの {決|き}め{手|て}は？",
+    "correct": "カツオ{節|ぶし}",
+    "wrong": [
+      "{干|ほ}しエビ",
+      "{煮干|にぼ}し",
+      "{干|ほ}しシイタケ"
+    ],
+    "explanation": "カツオの {削|けず}り{節|ぶし}を {加|くわ}えて ひと{煮立|にた}ちさせ、こして {作|つく}るよ。",
+    "warn": "出典：www.mizkan.co.jp https://www.mizkan.co.jp/osu-information/base/match.html"
+  },
+  {
+    "draftId": "draft-tabemono-2823",
+    "genre": "tabemono",
+    "stars": 5,
+    "text": "{愛媛県|えひめけん}の 「ふくめん」。{魚|さかな}の そぼろに {覆|おお}われて いるのは？",
+    "correct": "{糸|いと}こんにゃく",
+    "wrong": [
+      "そうめん",
+      "{千切|せんぎ}りの {大根|だいこん}",
+      "はるさめ"
+    ],
+    "explanation": "だしで {煮|に}た {糸|いと}こんにゃくに、{白身魚|しろみざかな}の そぼろを まぶすよ。ミカンの {皮|かわ}も {飾|かざ}るんだ。",
+    "warn": "出典：農林水産省 https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/fukumen_ehime.html"
+  },
+  {
+    "draftId": "draft-tabemono-2824",
+    "genre": "tabemono",
+    "stars": 5,
+    "text": "{山形県|やまがたけん}の {銘菓|めいか} 「のし{梅|うめ}」。{完熟|かんじゅく}した {梅|うめ}を {砂糖|さとう}や {水|みず}あめと {煮|に}る とき、{何|なに}を {加|くわ}えて {固|かた}める？",
+    "correct": "{寒天|かんてん}",
+    "wrong": [
+      "もち{粉|こ}",
+      "{卵白|らんぱく}",
+      "くず{粉|こ}"
+    ],
+    "explanation": "{薄|うす}く {伸|の}ばした のし{梅|うめ}を、{一枚|いちまい}ずつ {竹|たけ}の {皮|かわ}に はさんで {仕上|しあ}げるよ。",
+    "warn": "出典：農林水産省 https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/menu/nosi_ume.html"
+  },
+  {
+    "draftId": "draft-tabemono-2825",
+    "genre": "tabemono",
+    "stars": 5,
+    "text": "{鹿児島県|かごしまけん}の {郷土料理|きょうどりょうり} 「{豚骨|とんこつ}」。{骨付|ほねつ}き{肉|にく}を {煮込|にこ}む とき、みそと {合|あ}わせるのは？",
+    "correct": "{黒砂糖|くろざとう}",
+    "wrong": [
+      "{白|しろ}みつ",
+      "{干|ほ}し{柿|がき}",
+      "{蜂蜜|はちみつ}"
+    ],
+    "explanation": "{骨付|ほねつ}きの あばら{肉|にく}を {焼|や}いて、{大根|だいこん}などと いっしょに みそと {黒砂糖|くろざとう}で {煮込|にこ}むよ。",
+    "warn": "出典：農林水産省 https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/tonkotsu_kagoshima.html"
+  }
+]

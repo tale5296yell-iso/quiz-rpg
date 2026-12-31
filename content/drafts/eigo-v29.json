@@ -1,0 +1,352 @@
+[
+  {
+    "draftId": "draft-eigo-2901",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "I play the trumpet. どの {楽器|がっき}を {吹|ふ}くの？",
+    "correct": "トランペット",
+    "wrong": [
+      "クラリネット",
+      "サックス",
+      "フルート"
+    ],
+    "explanation": "trumpet は トランペット。play は {楽器|がっき}を {演奏|えんそう}する ときにも {使|つか}うよ。",
+    "warn": "出典：和英辞典 JMdict 1086440（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-2902",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "{英語|えいご}で 「ラジオ」と {書|か}いたのは どれ？",
+    "correct": "radio",
+    "wrong": [
+      "video",
+      "camera",
+      "piano"
+    ],
+    "explanation": "listen to the radio で 「ラジオを {聞|き}く」だよ。",
+    "warn": "出典：和英辞典 JMdict 1138860（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-2903",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "{映画館|えいがかん}で a bag of popcorn を {買|か}ったよ。{袋|ふくろ}の {中身|なかみ}は？",
+    "correct": "ポップコーン",
+    "wrong": [
+      "ホットドッグ",
+      "チョコレート",
+      "ポテトチップス"
+    ],
+    "explanation": "a bag of は 「1{袋|ふくろ}の」と いう {意味|いみ}。2{袋|ふくろ}なら two bags of だよ。",
+    "warn": "出典：和英辞典 JMdict 2074740（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-2926",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "{教室|きょうしつ}の {壁|かべ}に a poster を {貼|は}ったよ。どれ？",
+    "correct": "ポスター",
+    "wrong": [
+      "カレンダー",
+      "ステッカー",
+      "カード"
+    ],
+    "explanation": "poster は ポスター。a movie poster は {映画|えいが}の ポスターだよ。",
+    "warn": "出典：和英辞典 JMdict 1125110（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-2905",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "おやつの {袋|ふくろ}に peanuts と あるよ。{中身|なかみ}は？",
+    "correct": "{落花生|らっかせい}",
+    "wrong": [
+      "アーモンド",
+      "クルミ",
+      "カシューナッツ"
+    ],
+    "explanation": "peanut は {落花生|らっかせい}の こと。{日本語|にほんご}でも ピーナッツと {言|い}うね。",
+    "warn": "出典：和英辞典 JMdict 1775610（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-2927",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "{缶|かん}に red paint と あるよ。{中|なか}に {入|はい}って いるのは？",
+    "correct": "{赤|あか}い ペンキ",
+    "wrong": [
+      "{赤|あか}い チョーク",
+      "{赤|あか}い {粘土|ねんど}",
+      "{赤|あか}い {砂|すな}"
+    ],
+    "explanation": "paint は ペンキや {絵|え}の {具|ぐ}の こと。「{塗|ぬ}る」と いう {意味|いみ}も あるよ。",
+    "warn": "出典：和英辞典 JMdict 1121390（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-2928",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "{水族館|すいぞくかん}の {案内図|あんないず}に jellyfish と あるよ。{会|あ}えるのは？",
+    "correct": "クラゲ",
+    "wrong": [
+      "ヒトデ",
+      "タツノオトシゴ",
+      "イソギンチャク"
+    ],
+    "explanation": "jelly は ゼリー。jellyfish は、ゼリーの ような {体|からだ}の クラゲだよ。",
+    "warn": "出典：和英辞典 JMdict 1592420（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-2908",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "A bird made a nest. {鳥|とり}が {作|つく}ったのは？",
+    "correct": "{巣|す}",
+    "wrong": [
+      "{羽|はね}",
+      "{卵|たまご}",
+      "{足跡|あしあと}"
+    ],
+    "explanation": "nest は {巣|す}。a bird's nest なら 「{鳥|とり}の {巣|す}」だよ。",
+    "warn": "出典：和英辞典 JMdict 1400390（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-2909",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "{砂場|すなば}で 「シャベルを {貸|か}して」と {言|い}いたい。シャベルは {英語|えいご}で？",
+    "correct": "shovel",
+    "wrong": [
+      "bucket",
+      "basket",
+      "brush"
+    ],
+    "explanation": "bucket は バケツ。a shovel and a bucket で 「シャベルと バケツ」だよ。",
+    "warn": "出典：和英辞典 JMdict 1061710（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-2910",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "a shirt with blue stripes。シャツの {青|あお}い {模様|もよう}は どれ？",
+    "correct": "しま{模様|もよう}",
+    "wrong": [
+      "{水玉模様|みずたまもよう}",
+      "{花柄|はながら}",
+      "{星柄|ほしがら}"
+    ],
+    "explanation": "stripe は {細長|ほそなが}い {筋|すじ}の こと。シマウマの しまも stripes だよ。",
+    "warn": "出典：和英辞典 JMdict 1321670（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-2911",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "A cat has sharp claws. {猫|ねこ}の {何|なに}が {鋭|するど}い？",
+    "correct": "{爪|つめ}",
+    "wrong": [
+      "{歯|は}",
+      "{耳|みみ}",
+      "{目|め}"
+    ],
+    "explanation": "claw は {動物|どうぶつ}の {曲|ま}がった {爪|つめ}。{人|ひと}の {手|て}の {爪|つめ}は fingernail だよ。",
+    "warn": "出典：和英辞典 JMdict 1433880（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-2912",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "「{稲妻|いなずま}が {見|み}えたよ」 I saw ＿＿. {何|なに}を {入|い}れる？",
+    "correct": "lightning",
+    "wrong": [
+      "sunshine",
+      "rain",
+      "snow"
+    ],
+    "explanation": "ゴロゴロと {鳴|な}る {音|おと}は thunder。ピカッと {光|ひか}るのが lightning だよ。",
+    "warn": "出典：和英辞典 JMdict 1167860（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-2913",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "{似顔絵|にがおえ}で eyebrows を {描|か}き{足|た}したよ。どの {部分|ぶぶん}？",
+    "correct": "{眉毛|まゆげ}",
+    "wrong": [
+      "まつげ",
+      "{前髪|まえがみ}",
+      "{唇|くちびる}"
+    ],
+    "explanation": "eyebrow は {目|め}の {上|うえ}の {眉毛|まゆげ}。まつげは eyelash だよ。",
+    "warn": "出典：和英辞典 JMdict 1486330（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-2914",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "この かばんを {見|み}て It's too expensive! どういう {意味|いみ}？",
+    "correct": "{値段|ねだん}が {高|たか}すぎる",
+    "wrong": [
+      "{重|おも}すぎる",
+      "{大|おお}きすぎる",
+      "{色|いろ}が {明|あか}るすぎる"
+    ],
+    "explanation": "expensive は {値段|ねだん}が {高|たか}い こと。too を {前|まえ}に {置|お}くと 「〜すぎる」だよ。",
+    "warn": "出典：和英辞典 JMdict 1283300（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-2915",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "{地図|ちず}に a narrow road と あるよ。どんな {道|みち}？",
+    "correct": "{狭|せま}い {道|みち}",
+    "wrong": [
+      "{急|きゅう}な {道|みち}",
+      "{曲|ま}がった {道|みち}",
+      "{広|ひろ}い {道|みち}"
+    ],
+    "explanation": "narrow は {幅|はば}が {狭|せま}い こと。{反対|はんたい}に {幅|はば}が {広|ひろ}い ときは wide だよ。",
+    "warn": "出典：和英辞典 JMdict 1237680（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-2916",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "Please close the door gently. どうやって {閉|し}める？",
+    "correct": "そっと",
+    "wrong": [
+      "{急|いそ}いで",
+      "{力|ちから}いっぱい",
+      "{半分|はんぶん}だけ"
+    ],
+    "explanation": "gently は {力|ちから}を {入|い}れすぎずに、{優|やさ}しく する {様子|ようす}を {表|あらわ}すよ。",
+    "warn": "出典：和英辞典 JMdict 1006810（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-2917",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "「ルールに {従|したが}う」 ＿＿ the rules. {何|なに}を {入|い}れる？",
+    "correct": "obey",
+    "wrong": [
+      "make",
+      "break",
+      "change"
+    ],
+    "explanation": "「ルールを {破|やぶ}る」は break the rules。{従|したが}う ときは obey だよ。",
+    "warn": "出典：和英辞典 JMdict 1335210（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-2918",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "It was an ordinary day. どんな {一日|いちにち}だった？",
+    "correct": "いつもどおりの {日|ひ}",
+    "wrong": [
+      "{忘|わす}れられない {日|ひ}",
+      "{忙|いそが}しい {日|ひ}",
+      "{幸運|こううん}な {日|ひ}"
+    ],
+    "explanation": "ordinary は {特別|とくべつ}な ところが ない、「{普通|ふつう}の」と いう {意味|いみ}だよ。",
+    "warn": "出典：和英辞典 JMdict 1497190（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-2919",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "{絵本|えほん}に an enormous egg が {登場|とうじょう}。どんな {卵|たまご}？",
+    "correct": "とてつもなく {大|おお}きい",
+    "wrong": [
+      "とても {小|ちい}さい",
+      "とても {古|ふる}い",
+      "とても {硬|かた}い"
+    ],
+    "explanation": "enormous は {大|おお}きさを {強調|きょうちょう}する {言葉|ことば}で、very big に {近|ちか}いよ。",
+    "warn": "出典：和英辞典 JMdict 1232180（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-2920",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "{友達|ともだち}の ことを She's cheerful. と {紹介|しょうかい}したよ。どんな {人|ひと}？",
+    "correct": "{明|あか}るく {陽気|ようき}な {人|ひと}",
+    "wrong": [
+      "{物静|ものしず}かな {人|ひと}",
+      "{慎重|しんちょう}な {人|ひと}",
+      "{負|ま}けず{嫌|ぎら}いな {人|ひと}"
+    ],
+    "explanation": "cheerful は {気持|きも}ちが {明|あか}るい こと。{陽気|ようき}な {歌|うた}にも {使|つか}えるよ。",
+    "warn": "出典：和英辞典 JMdict 1546990（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-2921",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "I'm grateful to my coach. コーチに {対|たい}して どんな {気持|きも}ち？",
+    "correct": "{感謝|かんしゃ}",
+    "wrong": [
+      "{不安|ふあん}",
+      "{驚|おどろ}き",
+      "{後悔|こうかい}"
+    ],
+    "explanation": "ありがたいと {思|おも}う ことだよ。grateful to の {後|あと}に {感謝|かんしゃ}する {相手|あいて}を {置|お}くよ。",
+    "warn": "出典：和英辞典 JMdict 1541560（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-2922",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "The peaches will ripen soon. {桃|もも}が もうすぐ どう なる？",
+    "correct": "{熟|じゅく}す",
+    "wrong": [
+      "{腐|くさ}る",
+      "{落|お}ちる",
+      "{芽|め}を {出|だ}す"
+    ],
+    "explanation": "ripen は {果物|くだもの}などが {熟|じゅく}す こと。{熟|じゅく}した {桃|もも}は a ripe peach だよ。",
+    "warn": "出典：和英辞典 JMdict 1337800（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-2923",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "Three duck eggs hatched. {卵|たまご}に {何|なに}が {起|お}きた？",
+    "correct": "ひなが かえった",
+    "wrong": [
+      "{殻|から}に {色|いろ}が {付|つ}いた",
+      "{巣|す}から {落|お}ちた",
+      "{親鳥|おやどり}が {温|あたた}めた"
+    ],
+    "explanation": "hatch は {卵|たまご}が かえる こと。hatched は その {過去形|かこけい}だよ。",
+    "warn": "出典：和英辞典 JMdict 1566230（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-2924",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "This clock is accurate. {時計|とけい}の どこを {褒|ほ}めて いる？",
+    "correct": "{時刻|じこく}が {正確|せいかく}",
+    "wrong": [
+      "{音|おと}が {静|しず}か",
+      "{文字|もじ}が {見|み}やすい",
+      "{作|つく}りが {丈夫|じょうぶ}"
+    ],
+    "explanation": "accurate は {正確|せいかく}という {意味|いみ}。{地図|ちず}や {測定|そくてい}の {結果|けっか}にも {使|つか}うよ。",
+    "warn": "出典：和英辞典 JMdict 1376760（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-2925",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "I seldom ride a bus. バスに {乗|の}るのは どのくらい？",
+    "correct": "めったに {乗|の}らない",
+    "wrong": [
+      "ほとんど {毎日|まいにち}",
+      "{一度|いちど}も {乗|の}らない",
+      "{週|しゅう}に {何度|なんど}も"
+    ],
+    "explanation": "seldom は {回数|かいすう}が とても {少|すく}ない こと。never なら 「{一度|いちど}も ない」だよ。",
+    "warn": "出典：和英辞典 JMdict 1612000（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  }
+]

@@ -152,7 +152,7 @@ describe('v9 → v10 の途中セーブ', () => {
           const hp = Math.max(1, Math.round((max * enemyHp) / oldMax))
           expect(migrateSave({ schemaVersion: 9, run: { battle } })).toMatchObject({
             ok: true,
-            raw: { schemaVersion: 13, run: { battle: { enemyHp: hp, damageDealt: max - hp } } },
+            raw: { schemaVersion: 14, run: { battle: { enemyHp: hp, damageDealt: max - hp } } },
           })
         }
       }

@@ -143,3 +143,90 @@ describe('simulateArea', () => {
     expect(result.tutorial.weaknessHit).toBe(false)
   })
 })
+
+describe('シャッフルの選択方針', () => {
+  const alwaysOffer = fixtureContext('full', { ...ctx.balance, shuffleChance: 1 })
+  const params = { ctx: alwaysOffer, areaId: 'forest', maxQuestions: 100, seed: 1, save: veteran() }
+
+  it('既定では見えている通常札だけを比較し、元札の知識を参照しない', () => {
+    let before = params.save
+    let offers = 0
+    const result = simulateArea({
+      ...params,
+      policy: policy(1, {
+        genreChoice: 'bestExpected',
+        knowledge: ({ genre }) => {
+          const battle = before.run?.battle
+          if (battle?.phase === 'selectGenre' && battle.shuffleIndex !== undefined) {
+            expect(genre).not.toBe(battle.genreOptions[battle.shuffleIndex]?.genre)
+          }
+          return 1
+        },
+      }),
+      onStep: (next) => {
+        const battle = before.run?.battle
+        if (
+          battle?.shuffleIndex !== undefined &&
+          next.events.some((e) => e.type === 'questionShown')
+        ) {
+          offers++
+          expect(next.run?.battle?.current?.shuffleBonus).toBeUndefined()
+        }
+        before = next
+        return next
+      },
+    })
+    expect(result.cleared).toBe(true)
+    expect(offers).toBeGreaterThan(0)
+  })
+
+  it.each(['always', 'noWeakness'] as const)(
+    '%s では方針どおりの枠を選び、出題後は実ジャンルで正答を判定する',
+    (shuffle) => {
+      let before = params.save
+      let chosen = 0
+      let skipped = 0
+      const result = simulateArea({
+        ...params,
+        policy: policy(1, {
+          genreChoice: 'weaknessIfKnown',
+          shuffle,
+          knowledge: ({ genre }) => {
+            expect(genre).toBe(before.run?.battle?.current?.question.genre)
+            return 1
+          },
+        }),
+        onStep: (next) => {
+          const battle = before.run?.battle
+          if (
+            battle?.shuffleIndex !== undefined &&
+            next.events.some((e) => e.type === 'questionShown')
+          ) {
+            const current = next.run?.battle?.current
+            const weakness = ctx.index.monsterById.get(battle.monsterId)?.weakness
+            const known = before.bestiary[battle.monsterId]?.status === 'weaknessKnown'
+            if (
+              shuffle === 'noWeakness' &&
+              known &&
+              battle.genreOptions.some((o) => o.genre === weakness)
+            ) {
+              skipped++
+              expect(current?.shuffleBonus).toBeUndefined()
+              expect(current?.question.genre).toBe(weakness)
+            } else {
+              chosen++
+              expect(current?.shuffleBonus).toBe(true)
+              expect(current?.question.stars).toBe(battle.genreOptions[battle.shuffleIndex]?.stars)
+            }
+          }
+          before = next
+          return next
+        },
+      })
+      expect(result.cleared).toBe(true)
+      expect(chosen).toBeGreaterThan(0)
+      if (shuffle === 'noWeakness') expect(skipped).toBeGreaterThan(0)
+      expect(result.chosenStars.reduce((sum, n) => sum + n, 0)).toBe(result.questions)
+    },
+  )
+})

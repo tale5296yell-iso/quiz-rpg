@@ -348,5 +348,19 @@
     ],
     "explanation": "{紀元前|きげんぜん}から {紀元後|きげんご}に かけて {活躍|かつやく}した {歴史家|れきしか}だよ。142{巻|かん}の うち、まとまった {形|かたち}で {伝|つた}わるのは 35{巻|かん}なんだ。",
     "warn": "出典：英語辞典 Princeton WordNet 3.0（data.noun 11135991-n Livy、11328524-n Tacitus、11240139-n Plutarch、11045569-n Herodotus） https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/wordnet.zip"
+  },
+  {
+    "draftId": "draft-rekishi-4326",
+    "genre": "rekishi",
+    "stars": 2,
+    "text": "{昔|むかし}、{炭|すみ}を {挟|はさ}んで {動|うご}かすのに {使|つか}った {道具|どうぐ}は？",
+    "correct": "{火箸|ひばし}",
+    "wrong": [
+      "{火打|ひう}ち{石|いし}",
+      "{火吹|ひふ}き{竹|だけ}",
+      "{火消|ひけ}し{壺|つぼ}"
+    ],
+    "explanation": "{金属|きんぞく}で できた {長|なが}い {箸|はし}だよ。{火鉢|ひばち}の {中|なか}で、{炭|すみ}の {位置|いち}を {変|か}える ときに {使|つか}ったんだ。",
+    "warn": "出典：和英辞典 JMdict 1194200「火箸」（火鉢などで炭を扱う金属製の長い箸）・1194210「火鉢」・1418480「炭」・1600740「挟む」。誤答は1194110「火打ち石」・1724350「火吹き竹」・1601800「火消し壺」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
   }
 ]

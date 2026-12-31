@@ -1,0 +1,352 @@
+[
+  {
+    "draftId": "draft-geijutsu-2901",
+    "genre": "geijutsu",
+    "stars": 1,
+    "text": "とがった {山|やま}を いくつも つなげて {描|か}いたよ。どんな {線|せん}？",
+    "correct": "ジグザグの {線|せん}",
+    "wrong": [
+      "ぐるぐるの {線|せん}",
+      "まっすぐな {線|せん}",
+      "{緩|ゆる}やかな {波線|なみせん}"
+    ],
+    "explanation": "{斜|なな}めに {上|あ}がって、カクッと {下|さ}がる。{繰|く}り{返|かえ}すと、のこぎりの {歯|は}みたいだね。",
+    "warn": "出典：日本語WordNet（13887319-n） https://raw.githubusercontent.com/omwn/omw-data/main/wns/jpn/wn-data-jpn.tab"
+  },
+  {
+    "draftId": "draft-geijutsu-2902",
+    "genre": "geijutsu",
+    "stars": 1,
+    "text": "{手作|てづく}りの びっくり{箱|ばこ}。{蓋|ふた}を {開|あ}けると {人形|にんぎょう}は？",
+    "correct": "ぴょんと {飛|と}び{出|だ}す",
+    "wrong": [
+      "くるくる {踊|おど}る",
+      "すうっと {消|き}える",
+      "ゆっくり お{辞儀|じぎ}する"
+    ],
+    "explanation": "{箱|はこ}に {隠|かく}れて いた ピエロが、{急|きゅう}に {顔|かお}を {出|だ}したら びっくりだね。",
+    "warn": "出典：日本語WordNet（03590588-n） https://raw.githubusercontent.com/omwn/omw-data/main/wns/jpn/wn-data-jpn.tab"
+  },
+  {
+    "draftId": "draft-geijutsu-2926",
+    "genre": "geijutsu",
+    "stars": 1,
+    "text": "{工作|こうさく}で ドールハウスを {作|つく}ったよ。どんな もの？",
+    "correct": "{小|ちい}さな {家|いえ}",
+    "wrong": [
+      "{小|ちい}さな {船|ふね}",
+      "{小|ちい}さな {列車|れっしゃ}",
+      "{小|ちい}さな バス"
+    ],
+    "explanation": "{部屋|へや}に、{人形|にんぎょう}に ぴったりの {大|おお}きさの {椅子|いす}や ベッドを {並|なら}べて みよう。",
+    "warn": "出典：Open English Wordnet（dollhouse、03224065-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml"
+  },
+  {
+    "draftId": "draft-geijutsu-2904",
+    "genre": "geijutsu",
+    "stars": 1,
+    "text": "ミトンの {手袋|てぶくろ}を {描|か}くよ。1{本|ぽん}だけ {分|わ}けて {描|か}く {指|ゆび}は？",
+    "correct": "{親指|おやゆび}",
+    "wrong": [
+      "{人差|ひとさ}し{指|ゆび}",
+      "{中指|なかゆび}",
+      "{小指|こゆび}"
+    ],
+    "explanation": "{残|のこ}りの 4{本|ほん}は {同|おな}じ ところに {入|はい}るから、まとめて {丸|まる}く {描|か}けるね。",
+    "warn": "出典：日本語WordNet（03775071-n） https://raw.githubusercontent.com/omwn/omw-data/main/wns/jpn/wn-data-jpn.tab"
+  },
+  {
+    "draftId": "draft-geijutsu-2905",
+    "genre": "geijutsu",
+    "stars": 2,
+    "text": "ゴム{印|いん}に インクを むらなく {付|つ}ける {道具|どうぐ}は？",
+    "correct": "スタンプ{台|だい}",
+    "wrong": [
+      "{筆洗|ふであら}い",
+      "パレット",
+      "インク{消|け}し"
+    ],
+    "explanation": "インクが {染|し}み{込|こ}んだ マットに はんこを {当|あ}てると、{絵|え}や {文字|もじ}に インクが {付|つ}くよ。",
+    "warn": "出典：Open English Wordnet（stamp pad） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml"
+  },
+  {
+    "draftId": "draft-geijutsu-2906",
+    "genre": "geijutsu",
+    "stars": 2,
+    "text": "{劇場|げきじょう}で、{役者|やくしゃ}や スタッフが {舞台裏|ぶたいうら}に {入|はい}る {出入|でい}り{口|ぐち}は？",
+    "correct": "{楽屋口|がくやぐち}",
+    "wrong": [
+      "{正面玄関|しょうめんげんかん}",
+      "{切符売|きっぷう}り{場|ば}",
+      "{客席|きゃくせき}の {入|い}り{口|ぐち}"
+    ],
+    "explanation": "お{客|きゃく}さんが {客席|きゃくせき}に {向|む}かうのとは {別|べつ}に、{舞台|ぶたい}に {出|で}る {人|ひと}たちの {入|い}り{口|ぐち}が あるんだ。",
+    "warn": "出典：日本語WordNet（04297327-n） https://raw.githubusercontent.com/omwn/omw-data/main/wns/jpn/wn-data-jpn.tab"
+  },
+  {
+    "draftId": "draft-geijutsu-2907",
+    "genre": "geijutsu",
+    "stars": 2,
+    "text": "お{絵描|えか}きアプリで {選|えら}んだ {所|ところ}を まとめて {1色|いっしょく}に するには？",
+    "correct": "{塗|ぬ}り{潰|つぶ}し",
+    "wrong": [
+      "{切|き}り{取|と}り",
+      "{引|ひ}き{伸|の}ばし",
+      "{左右反転|さゆうはんてん}"
+    ],
+    "explanation": "{広|ひろ}い {空|そら}も {一|ひと}{塗|ぬ}りで {青|あお}く できるよ。{模様|もよう}で {埋|う}められる アプリも あるんだ。",
+    "warn": "出典：GIMP日本語版ツールの説明（Bucket Fill） https://raw.githubusercontent.com/GNOME/gimp/master/po/ja.po"
+  },
+  {
+    "draftId": "draft-geijutsu-2908",
+    "genre": "geijutsu",
+    "stars": 2,
+    "text": "ピアノの {音符|おんぷ}に {添|そ}えた 1から 5の {数字|すうじ}は {何|なに}の {目印|めじるし}？",
+    "correct": "どの {指|ゆび}で {弾|ひ}くか",
+    "wrong": [
+      "{何回|なんかい} {弾|ひ}くか",
+      "どれくらい {伸|の}ばすか",
+      "どれくらい {強|つよ}く {弾|ひ}くか"
+    ],
+    "explanation": "{指使|ゆびづか}いの {目印|めじるし}だよ。{同|おな}じ {音符|おんぷ}に {別|べつ}の {指使|ゆびづか}いが {書|か}いて ある ことも あるんだ。",
+    "warn": "出典：W3C MusicXML（fingering） https://raw.githubusercontent.com/w3c/musicxml/gh-pages/schema/musicxml.xsd"
+  },
+  {
+    "draftId": "draft-geijutsu-2909",
+    "genre": "geijutsu",
+    "stars": 2,
+    "text": "{紙|かみ}の 「{透|す}かし」の {模様|もよう}。どう すると よく {見|み}える？",
+    "correct": "{光|ひかり}に かざす",
+    "wrong": [
+      "{指|ゆび}で こする",
+      "{細|ほそ}かく {折|お}る",
+      "{風|かぜ}を {当|あ}てる"
+    ],
+    "explanation": "{紙|かみ}を {作|つく}る ときに {入|い}れた {模様|もよう}が、{後|うし}ろから {光|ひかり}を {当|あ}てると {浮|う}かび{上|あ}がるよ。",
+    "warn": "出典：日本語WordNet（07270893-n） https://raw.githubusercontent.com/omwn/omw-data/main/wns/jpn/wn-data-jpn.tab"
+  },
+  {
+    "draftId": "draft-geijutsu-2910",
+    "genre": "geijutsu",
+    "stars": 2,
+    "text": "{動物|どうぶつ}の {毛|け}を {絡|から}ませて {押|お}し{固|かた}めた、{手芸|しゅげい}に {使|つか}う {布|ぬの}は？",
+    "correct": "フェルト",
+    "wrong": [
+      "デニム",
+      "ガーゼ",
+      "オーガンジー"
+    ],
+    "explanation": "{糸|いと}に して {織|お}る {代|か}わりに、{毛|け}{同士|どうし}を ぎゅっと {絡|から}ませて 1{枚|まい}に するんだ。",
+    "warn": "出典：日本語WordNet（03326795-n） https://raw.githubusercontent.com/omwn/omw-data/main/wns/jpn/wn-data-jpn.tab"
+  },
+  {
+    "draftId": "draft-geijutsu-2911",
+    "genre": "geijutsu",
+    "stars": 3,
+    "text": "{俳優|はいゆう}が {本名|ほんみょう}とは {別|べつ}に、{舞台|ぶたい}などの {仕事|しごと}で {使|つか}う {名前|なまえ}は？",
+    "correct": "{芸名|げいめい}",
+    "wrong": [
+      "{役名|やくめい}",
+      "{題名|だいめい}",
+      "{劇団名|げきだんめい}"
+    ],
+    "explanation": "{王様|おうさま}を {演|えん}じる ときも、{旅人|たびびと}を {演|えん}じる ときも、{同|おな}じ {芸名|げいめい}で {舞台|ぶたい}に {立|た}てるよ。",
+    "warn": "出典：日本語WordNet（06338571-n） https://raw.githubusercontent.com/omwn/omw-data/main/wns/jpn/wn-data-jpn.tab"
+  },
+  {
+    "draftId": "draft-geijutsu-2912",
+    "genre": "geijutsu",
+    "stars": 3,
+    "text": "{結果発表|けっかはっぴょう}の {前|まえ}に {響|ひび}く ドラムロール。{小太鼓|こだいこ}を どう {鳴|な}らす？",
+    "correct": "{細|こま}かく たたき{続|つづ}ける",
+    "wrong": [
+      "1{回|かい}だけ {強|つよ}く たたく",
+      "{手|て}のひらで {長|なが}く こする",
+      "ゆっくり 2{回|かい} たたく"
+    ],
+    "explanation": "{速|はや}く {続|つづ}けて たたくと、ドロロロロと つながった {音|おと}に {聞|き}こえるんだ。",
+    "warn": "出典：Open English Wordnet（drum roll） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.event.yaml"
+  },
+  {
+    "draftId": "draft-geijutsu-2913",
+    "genre": "geijutsu",
+    "stars": 3,
+    "text": "お{絵描|えか}きアプリの 「スポイト」で、{写真|しゃしん}の {空|そら}を {一|ひと}{押|お}し。{何|なに}が できる？",
+    "correct": "そこの {色|いろ}を {拾|ひろ}う",
+    "wrong": [
+      "{空|そら}を {丸|まる}く {切|き}り{抜|ぬ}く",
+      "{空|そら}だけを {引|ひ}き{伸|の}ばす",
+      "{空|そら}の {色|いろ}を {反転|はんてん}する"
+    ],
+    "explanation": "{写真|しゃしん}から {拾|ひろ}った {青|あお}を {使|つか}えば、{同|おな}じ {色|いろ}で {海|うみ}や {服|ふく}も {描|か}けるよ。",
+    "warn": "出典：GIMP日本語版ツールの説明（Color Picker） https://raw.githubusercontent.com/GNOME/gimp/master/po/ja.po"
+  },
+  {
+    "draftId": "draft-geijutsu-2914",
+    "genre": "geijutsu",
+    "stars": 3,
+    "text": "{絵|え}や {模様|もよう}を {織|お}り{出|だ}した {厚|あつ}い {布|ぬの}を、{壁|かべ}に {掛|か}けて {飾|かざ}る ものは？",
+    "correct": "タペストリー",
+    "wrong": [
+      "テーブルクロス",
+      "ランチョンマット",
+      "クッションカバー"
+    ],
+    "explanation": "{色|いろ}の {違|ちが}う {糸|いと}を {使|つか}って、{絵|え}の ような {景色|けしき}も {織|お}り{出|だ}せるよ。",
+    "warn": "出典：日本語WordNet（04393404-n） https://raw.githubusercontent.com/omwn/omw-data/main/wns/jpn/wn-data-jpn.tab"
+  },
+  {
+    "draftId": "draft-geijutsu-2915",
+    "genre": "geijutsu",
+    "stars": 3,
+    "text": "{木|き}の {箱|はこ}に {塗|ぬ}った ニスが {乾|かわ}くと、{表面|ひょうめん}を {覆|おお}うのは？",
+    "correct": "{薄|うす}くて {硬|かた}い {膜|まく}",
+    "wrong": [
+      "ざらざらした {粒|つぶ}",
+      "ふわふわの {毛|け}",
+      "さらさらの {粉|こな}"
+    ],
+    "explanation": "{透明|とうめい}な ニスなら、{膜|まく}の {下|した}に {木目|もくめ}の {模様|もよう}が {見|み}えるんだ。",
+    "warn": "出典：日本語WordNet（04521987-n） https://raw.githubusercontent.com/omwn/omw-data/main/wns/jpn/wn-data-jpn.tab"
+  },
+  {
+    "draftId": "draft-geijutsu-2916",
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "2{枚|まい}の {布|ぬの}の {間|あいだ}に {綿|わた}を {挟|はさ}み、{重|かさ}ねた まま {縫|ぬ}って {模様|もよう}を {出|だ}す {技法|ぎほう}は？",
+    "correct": "キルティング",
+    "wrong": [
+      "プリーツ{加工|かこう}",
+      "アップリケ",
+      "パッチワーク"
+    ],
+    "explanation": "{綿|わた}まで {一緒|いっしょ}に {縫|ぬ}うので、{縫|ぬ}い{目|め}の {間|あいだ}が ふっくら {膨|ふく}らむよ。",
+    "warn": "出典：Open English Wordnet（quilting） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml"
+  },
+  {
+    "draftId": "draft-geijutsu-2917",
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "ギターの タブ{譜|ふ}で、{弦|げん}を {表|あらわ}す {線|せん}に 「0」。どう {弾|ひ}く？",
+    "correct": "{弦|げん}を {押|お}さえずに {弾|ひ}く",
+    "wrong": [
+      "{手|て}で {弦|げん}の {音|おと}を {止|と}める",
+      "{弦|げん}を {横|よこ}に {引|ひ}いて {弾|ひ}く",
+      "{弦|げん}を 2{本|ほん} {同時|どうじ}に {弾|ひ}く"
+    ],
+    "explanation": "0は {開放弦|かいほうげん}の {印|しるし}だよ。1なら 1フレットの ところを {押|お}さえるんだ。",
+    "warn": "出典：W3C MusicXML（fret） https://raw.githubusercontent.com/w3c/musicxml/gh-pages/schema/musicxml.xsd"
+  },
+  {
+    "draftId": "draft-geijutsu-2918",
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{劇場|げきじょう}の {案内|あんない}に ある 「マチネ」。どの {時間帯|じかんたい}の {公演|こうえん}？",
+    "correct": "{昼間|ひるま}",
+    "wrong": [
+      "{早朝|そうちょう}",
+      "{夕暮|ゆうぐ}れ{時|どき}",
+      "{深夜|しんや}"
+    ],
+    "explanation": "{特|とく}に {午後|ごご}の {明|あか}るい うちに {始|はじ}まる {公演|こうえん}を、こう {呼|よ}ぶよ。",
+    "warn": "出典：日本語WordNet（06894111-n） https://raw.githubusercontent.com/omwn/omw-data/main/wns/jpn/wn-data-jpn.tab"
+  },
+  {
+    "draftId": "draft-geijutsu-2919",
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "モネが {描|えが}いた 「サン・ラザール」。どんな {場所|ばしょ}？",
+    "correct": "{鉄道|てつどう}の {駅|えき}",
+    "wrong": [
+      "オペラ{劇場|げきじょう}",
+      "{船|ふね}の {発着所|はっちゃくじょ}",
+      "{競馬場|けいばじょう}"
+    ],
+    "explanation": "ノルマンディーからの {列車|れっしゃ}が {到着|とうちゃく}する {様子|ようす}を {描|えが}いた {作品|さくひん}が あるよ。",
+    "warn": "出典：シカゴ美術館所蔵品データ（ID 16571） https://raw.githubusercontent.com/art-institute-of-chicago/api-data/master/getting-started/someArtworks.csv"
+  },
+  {
+    "draftId": "draft-geijutsu-2920",
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{葛飾北斎|かつしかほくさい}が {養老|ようろう}や {霧降|きりふり}など、{各地|かくち}の {名所|めいしょ}を {描|えが}いた {連作|れんさく}。{共通|きょうつう}する {題材|だいざい}は？",
+    "correct": "{滝|たき}",
+    "wrong": [
+      "{峠|とうげ}",
+      "{橋|はし}",
+      "{湖|みずうみ}"
+    ],
+    "explanation": "「{諸国滝廻|しょこくたきめぐ}り」と いう {浮世絵|うきよえ}の シリーズで、{美濃|みの}の {養老|ようろう}の {滝|たき}などが {登場|とうじょう}するよ。",
+    "warn": "出典：シカゴ美術館所蔵品データ（ID 13255・13263） https://raw.githubusercontent.com/art-institute-of-chicago/api-data/master/getting-started/allArtworks.jsonl"
+  },
+  {
+    "draftId": "draft-geijutsu-2921",
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{楽譜|がくふ}に 「D.S.」と あったら、どの {記号|きごう}まで {戻|もど}る？",
+    "correct": "セーニョ",
+    "wrong": [
+      "コーダ",
+      "フェルマータ",
+      "ブレス"
+    ],
+    "explanation": "ダル・セーニョと {読|よ}むよ。{前|まえ}に ある セーニョの {印|しるし}に {戻|もど}って {演奏|えんそう}するんだ。",
+    "warn": "出典：W3C MusicXML（dalsegno） https://raw.githubusercontent.com/w3c/musicxml/gh-pages/schema/musicxml.xsd ／ MuseScore 3.6.2（D.S.） https://raw.githubusercontent.com/musescore/MuseScore/v3.6.2/share/locale/mscore_ja.ts"
+  },
+  {
+    "draftId": "draft-geijutsu-2922",
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "「パリの {通|とお}り、{雨|あめ}の {日|ひ}」を {描|えが}いた {画家|がか}は？",
+    "correct": "カイユボット",
+    "wrong": [
+      "ピサロ",
+      "カサット",
+      "ロートレック"
+    ],
+    "explanation": "{雨|あめ}の パリを {描|えが}いた この {絵|え}は、アメリカの シカゴ{美術館|びじゅつかん}に {収|おさ}められて いるよ。",
+    "warn": "出典：シカゴ美術館所蔵品データ（ID 20684） https://raw.githubusercontent.com/art-institute-of-chicago/api-data/master/getting-started/someArtworks.csv"
+  },
+  {
+    "draftId": "draft-geijutsu-2923",
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{浮世絵|うきよえ}の {連作|れんさく} 「{木曽海道|きそかいどう}{六十九次|ろくじゅうきゅうつぎ}」を {歌川広重|うたがわひろしげ}と {共|とも}に {手掛|てが}けた {絵師|えし}は？",
+    "correct": "{渓斎英泉|けいさいえいせん}",
+    "wrong": [
+      "{鈴木春信|すずきはるのぶ}",
+      "{東洲斎写楽|とうしゅうさいしゃらく}",
+      "{喜多川歌麿|きたがわうたまろ}"
+    ],
+    "explanation": "{同|おな}じ シリーズでも、「{板鼻|いたはな}」は {英泉|えいせん}、「{軽井沢|かるいざわ}」は {広重|ひろしげ}が {描|えが}いたんだ。",
+    "warn": "出典：シカゴ美術館所蔵品データ（ID 36440・3648） https://raw.githubusercontent.com/art-institute-of-chicago/api-data/master/getting-started/allArtworks.jsonl"
+  },
+  {
+    "draftId": "draft-geijutsu-2924",
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{五線|ごせん}の {初|はじ}め、ト{音記号|おんきごう}などの {直後|ちょくご}に まとめて {書|か}く シャープや フラットは？",
+    "correct": "{調号|ちょうごう}",
+    "wrong": [
+      "{拍子記号|ひょうしきごう}",
+      "{臨時記号|りんじきごう}",
+      "{強弱記号|きょうじゃくきごう}"
+    ],
+    "explanation": "どの {音|おと}を {半音|はんおん} {上|あ}げたり {下|さ}げたり するかを まとめて {示|しめ}し、{曲|きょく}の {調|ちょう}を {知|し}る {手掛|てが}かりに なるよ。",
+    "warn": "出典：日本語WordNet（06863618-n） https://raw.githubusercontent.com/omwn/omw-data/main/wns/jpn/wn-data-jpn.tab"
+  },
+  {
+    "draftId": "draft-geijutsu-2925",
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{舞台|ぶたい}で {役者|やくしゃ}が せりふを {忘|わす}れた とき、そっと {次|つぎ}の {言葉|ことば}を {教|おし}える {係|かかり}は？",
+    "correct": "プロンプター",
+    "wrong": [
+      "プロデューサー",
+      "ナレーター",
+      "スタイリスト"
+    ],
+    "explanation": "{役者|やくしゃ}が {芝居|しばい}を {続|つづ}けられる ように、せりふの きっかけを {伝|つた}えるんだ。",
+    "warn": "出典：日本語WordNet（10482414-n） https://raw.githubusercontent.com/omwn/omw-data/main/wns/jpn/wn-data-jpn.tab"
+  }
+]

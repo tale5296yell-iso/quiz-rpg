@@ -1,0 +1,352 @@
+[
+  {
+    "draftId": "draft-tabemono-2901",
+    "genre": "tabemono",
+    "stars": 1,
+    "text": "お{祭|まつ}りで {串団子|くしだんご}を {買|か}ったよ。{団子|だんご}は どんな ふうに {並|なら}んで いる？",
+    "correct": "{細|ほそ}い {棒|ぼう}に {刺|さ}さって",
+    "wrong": [
+      "{糸|いと}で {結|むす}ばれて",
+      "お{皿|さら}に {積|つ}み{上|あ}げて",
+      "{葉|は}で {一|ひと}つずつ {包|つつ}んで"
+    ],
+    "explanation": "{団子|だんご}を {刺|さ}す {細|ほそ}い {棒|ぼう}を {串|くし}と {呼|よ}ぶんだ。{持|も}つ ところが あるね。",
+    "warn": "出典：和英辞典 JMdict 2840705（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-tabemono-2902",
+    "genre": "tabemono",
+    "stars": 1,
+    "text": "キャベツや ニンジンを {油|あぶら}で {炒|いた}めたよ。できた おかずは？",
+    "correct": "{野菜炒|やさいいた}め",
+    "wrong": [
+      "{野菜|やさい}スープ",
+      "{野菜|やさい}サラダ",
+      "{野菜|やさい}ジュース"
+    ],
+    "explanation": "{少|すこ}しの {油|あぶら}で {材料|ざいりょう}を {動|うご}かしながら {火|ひ}を {通|とお}すのが 「{炒|いた}める」だよ。",
+    "warn": "出典：和英辞典 JMdict 1947720（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-tabemono-2903",
+    "genre": "tabemono",
+    "stars": 1,
+    "text": "お{店|みせ}の {人|ひと}が {飴|あめ}を {伸|の}ばしたり {切|き}ったり して、ウサギの {形|かたち}に したよ。これは？",
+    "correct": "{飴細工|あめざいく}",
+    "wrong": [
+      "わた{飴|あめ}",
+      "りんご{飴|あめ}",
+      "のど{飴|あめ}"
+    ],
+    "explanation": "{動物|どうぶつ}や {人|ひと}などの {形|かたち}を、{柔|やわ}らかい {飴|あめ}で {作|つく}るんだよ。",
+    "warn": "出典：和英辞典 JMdict 1733230（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-tabemono-2904",
+    "genre": "tabemono",
+    "stars": 1,
+    "text": "つけ{麺|めん}を {頼|たの}んだら、{麺|めん}と スープが {別々|べつべつ}に {来|き}たよ。どうやって {食|た}べる？",
+    "correct": "{麺|めん}を スープに {付|つ}ける",
+    "wrong": [
+      "スープを {全部|ぜんぶ} かける",
+      "{麺|めん}を スープで {煮込|にこ}む",
+      "スープを {先|さき}に {飲|の}み{干|ほ}す"
+    ],
+    "explanation": "{一口分|ひとくちぶん}ずつ {麺|めん}を {取|と}って、つけ{汁|じる}に くぐらせるよ。",
+    "warn": "出典：和英辞典 JMdict 2186310（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-tabemono-2905",
+    "genre": "tabemono",
+    "stars": 2,
+    "text": "おでんの 「{餅巾着|もちきんちゃく}」。{餅|もち}を {入|い}れる {袋|ふくろ}に なって いるのは？",
+    "correct": "{油揚|あぶらあ}げ",
+    "wrong": [
+      "ちくわ",
+      "はんぺん",
+      "こんにゃく"
+    ],
+    "explanation": "{油|あぶら}で {揚|あ}げた {薄|うす}い {豆腐|とうふ}を {開|ひら}くと、{中|なか}に お{餅|もち}を {入|い}れられるよ。",
+    "warn": "出典：和英辞典 JMdict 2768960（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-tabemono-2906",
+    "genre": "tabemono",
+    "stars": 2,
+    "text": "とんかつと メンチカツ。メンチカツに {使|つか}うのは どんな {肉|にく}？",
+    "correct": "ひき{肉|にく}",
+    "wrong": [
+      "{厚切|あつぎ}りの {肉|にく}",
+      "{骨付|ほねつ}きの {肉|にく}",
+      "{薄切|うすぎ}りの {肉|にく}"
+    ],
+    "explanation": "{細|こま}かく ひいた {肉|にく}を まとめて、{衣|ころも}を {付|つ}けて {揚|あ}げるよ。",
+    "warn": "出典：和英辞典 JMdict 1134300（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-tabemono-2907",
+    "genre": "tabemono",
+    "stars": 2,
+    "text": "{透|す}き{通|とお}った {大|おお}きな {結晶|けっしょう}の {砂糖|さとう}は？",
+    "correct": "{氷砂糖|こおりざとう}",
+    "wrong": [
+      "{粉砂糖|こなざとう}",
+      "{黒砂糖|くろざとう}",
+      "{角砂糖|かくざとう}"
+    ],
+    "explanation": "{砂糖|さとう}の {結晶|けっしょう}を {大|おお}きく {育|そだ}てた ものだよ。{氷|こおり}と {違|ちが}って、{部屋|へや}に {置|お}いても {溶|と}けないよ。",
+    "warn": "出典：和英辞典 JMdict 1489020（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-tabemono-2908",
+    "genre": "tabemono",
+    "stars": 2,
+    "text": "{外側|そとがわ}は {茶色|ちゃいろ}くて {中|なか}は {白|しろ}い {豆腐|とうふ}。{熱|あつ}い {油|あぶら}で {作|つく}るのは？",
+    "correct": "{厚揚|あつあ}げ",
+    "wrong": [
+      "{焼|や}き{豆腐|どうふ}",
+      "{高野豆腐|こうやどうふ}",
+      "{湯豆腐|ゆどうふ}"
+    ],
+    "explanation": "{豆腐|とうふ}を {厚|あつ}く {切|き}って {揚|あ}げるよ。{焼|や}いて {焦|こ}げ{目|め}を {付|つ}けたのは {焼|や}き{豆腐|どうふ}だよ。",
+    "warn": "出典：和英辞典 JMdict 1275610（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-tabemono-2927",
+    "genre": "tabemono",
+    "stars": 2,
+    "text": "カボチャの 「{素揚|すあ}げ」。{油|あぶら}に {入|い}れる {前|まえ}に どう する？",
+    "correct": "{衣|ころも}を {付|つ}けない",
+    "wrong": [
+      "パン{粉|こ}を {付|つ}ける",
+      "{天|てん}ぷら{粉|こ}を まぶす",
+      "{片栗粉|かたくりこ}を まぶす"
+    ],
+    "explanation": "{材料|ざいりょう}に {衣|ころも}を {付|つ}けずに、そのまま {油|あぶら}で {揚|あ}げる {方法|ほうほう}だよ。",
+    "warn": "出典：和英辞典 JMdict 2736870（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-tabemono-2910",
+    "genre": "tabemono",
+    "stars": 2,
+    "text": "{温|あたた}かい つゆに うどんを {入|い}れ、{天|てん}ぷらや {肉|にく}などの {具|ぐ}を {載|の}せない うどんは？",
+    "correct": "かけうどん",
+    "wrong": [
+      "きつねうどん",
+      "{鍋焼|なべや}きうどん",
+      "ざるうどん"
+    ],
+    "explanation": "つゆを かけた シンプルな うどんだよ。ざるうどんは つゆに {付|つ}けて {食|た}べるよ。",
+    "warn": "出典：和英辞典 JMdict 1821340（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-tabemono-2911",
+    "genre": "tabemono",
+    "stars": 3,
+    "text": "{韓国|かんこく}の {料理|りょうり}、トッポッキ。{細長|ほそなが}い {棒|ぼう}の ような {食|た}べ{物|もの}の {正体|しょうたい}は？",
+    "correct": "お{餅|もち}",
+    "wrong": [
+      "{大根|だいこん}",
+      "うどん",
+      "{春巻|はるま}き"
+    ],
+    "explanation": "トックと {呼|よ}ばれる {韓国|かんこく}の お{餅|もち}に、たれを {絡|から}めて {作|つく}るよ。",
+    "warn": "出典：和英辞典 JMdict 2194140（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-tabemono-2912",
+    "genre": "tabemono",
+    "stars": 3,
+    "text": "サザエの 「{壺|つぼ}{焼|や}き」で、{身|み}を {入|い}れた まま {器|うつわ}の ように {使|つか}うのは？",
+    "correct": "サザエの {殻|から}",
+    "wrong": [
+      "{竹|たけ}の {筒|つつ}",
+      "{陶器|とうき}の {壺|つぼ}",
+      "{昆布|こんぶ}の {包|つつ}み"
+    ],
+    "explanation": "{巻|ま}き{貝|がい}の {殻|から}に {身|み}を {入|い}れて、{殻|から}ごと {焼|や}く {料理|りょうり}だよ。",
+    "warn": "出典：和英辞典 JMdict 1811390（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-tabemono-2913",
+    "genre": "tabemono",
+    "stars": 3,
+    "text": "おせちの {昆布巻|こぶま}き。ニシンなどを {昆布|こんぶ}で {巻|ま}いた {後|あと}、どう する？",
+    "correct": "{煮|に}る",
+    "wrong": [
+      "{揚|あ}げる",
+      "{冷凍|れいとう}する",
+      "{天日|てんぴ}で {干|ほ}す"
+    ],
+    "explanation": "{昆布|こんぶ}が {柔|やわ}らかく なるまで、{魚|さかな}と {一緒|いっしょ}に {煮|に}るんだよ。",
+    "warn": "出典：和英辞典 JMdict 2110650（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-tabemono-2914",
+    "genre": "tabemono",
+    "stars": 3,
+    "text": "{青菜|あおな}と すった ゴマを {混|ま}ぜて {味|あじ}を なじませるよ。この {作業|さぎょう}は？",
+    "correct": "あえる",
+    "wrong": [
+      "こす",
+      "{蒸|む}す",
+      "むく"
+    ],
+    "explanation": "{材料|ざいりょう}に {味|あじ}を {付|つ}けた ゴマや みそなどを {絡|から}めると、あえ{物|もの}に なるよ。",
+    "warn": "出典：和英辞典 JMdict 1955310（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-tabemono-2915",
+    "genre": "tabemono",
+    "stars": 3,
+    "text": "{中国|ちゅうごく}の {四川|しせん}から {広|ひろ}まった、ゴマと ラー{油|ゆ}を {使|つか}う ピリ{辛|から}の {麺料理|めんりょうり}は？",
+    "correct": "{担々麺|たんたんめん}",
+    "wrong": [
+      "ワンタン{麺|めん}",
+      "{五目|ごもく}そば",
+      "{焼|や}きそば"
+    ],
+    "explanation": "{練|ね}りゴマの コクと ラー{油|ゆ}の {辛|から}さが {合|あ}わさるよ。",
+    "warn": "出典：和英辞典 JMdict 2185680（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-tabemono-2916",
+    "genre": "tabemono",
+    "stars": 4,
+    "text": "おすしの ネタで ヒラメの 「えんがわ」は、どこの {身|み}？",
+    "correct": "ひれの {付|つ}け{根|ね}",
+    "wrong": [
+      "{口|くち}の {周|まわ}り",
+      "{腹|はら}の {真|ま}ん{中|なか}",
+      "えらの {後|うし}ろ"
+    ],
+    "explanation": "ひれを {動|うご}かす {部分|ぶぶん}の {身|み}だよ。{家|いえ}の {縁側|えんがわ}と {同|おな}じ {名前|なまえ}だね。",
+    "warn": "出典：和英辞典 JMdict 1177630（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-tabemono-2917",
+    "genre": "tabemono",
+    "stars": 4,
+    "text": "{魚|さかな}の {竜田揚|たつたあ}げ。しょうゆなどで {下味|したあじ}を {付|つ}けた {後|あと}、{衣|ころも}として まぶすのは？",
+    "correct": "{片栗粉|かたくりこ}",
+    "wrong": [
+      "パン{粉|こ}",
+      "きな{粉|こ}",
+      "{道明寺粉|どうみょうじこ}"
+    ],
+    "explanation": "でんぷんの {粉|こな}を まぶして {揚|あ}げるよ。パン{粉|こ}を {付|つ}けて {揚|あ}げる フライとは {衣|ころも}が {違|ちが}うよ。",
+    "warn": "出典：和英辞典 JMdict 2168650（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-tabemono-2918",
+    "genre": "tabemono",
+    "stars": 4,
+    "text": "{茶巾|ちゃきん}ずしは、{五目|ごもく}ずしを {薄|うす}い {袋|ふくろ}の ように {包|つつ}むよ。{何|なに}で {包|つつ}む？",
+    "correct": "{薄焼|うすや}き{卵|たまご}",
+    "wrong": [
+      "{大根|だいこん}の {薄切|うすぎ}り",
+      "{昆布|こんぶ}の {葉|は}",
+      "{湯葉|ゆば}"
+    ],
+    "explanation": "{薄|うす}く {焼|や}いた {卵|たまご}で {包|つつ}むと、{黄色|きいろ}い {小|ちい}さな {包|つつ}みに なるね。",
+    "warn": "出典：和英辞典 JMdict 2142150（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-tabemono-2919",
+    "genre": "tabemono",
+    "stars": 4,
+    "text": "{冷|ひ}やして {食|た}べる ことも {多|おお}い あの {麺|めん}。{温|あたた}かい {汁|しる}の 「にゅうめん」に {使|つか}うのは？",
+    "correct": "そうめん",
+    "wrong": [
+      "そば",
+      "きしめん",
+      "{中華麺|ちゅうかめん}"
+    ],
+    "explanation": "{細|ほそ}い そうめんを、しょうゆなどで {味|あじ}を {付|つ}けた {温|あたた}かい {汁|しる}で {食|た}べるよ。",
+    "warn": "出典：和英辞典 JMdict 2187630（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-tabemono-2920",
+    "genre": "tabemono",
+    "stars": 4,
+    "text": "うぐいす{餅|もち}に まぶす、{青大豆|あおだいず}から {作|つく}る {緑色|みどりいろ}の {粉|こな}は？",
+    "correct": "{青|あお}きな{粉|こ}",
+    "wrong": [
+      "{抹茶|まっちゃ}",
+      "{青|あお}のり",
+      "ヨモギ{粉|こ}"
+    ],
+    "explanation": "{青大豆|あおだいず}から {作|つく}る きな{粉|こ}を まぶすと、{淡|あわ}い {緑色|みどりいろ}に なるよ。",
+    "warn": "出典：和英辞典 JMdict 2580590（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-tabemono-2928",
+    "genre": "tabemono",
+    "stars": 4,
+    "text": "{魚|さかな}の 「{西京漬|さいきょうづ}け」。{切|き}り{身|み}に {味|あじ}を {付|つ}けるのに {使|つか}うのは？",
+    "correct": "{甘|あま}い みそ",
+    "wrong": [
+      "{米|こめ}ぬか",
+      "{梅酢|うめず}",
+      "{酒|さけ}かす"
+    ],
+    "explanation": "{京都|きょうと}の {甘|あま}い みそに {魚|さかな}を {漬|つ}けて、{味|あじ}を なじませるんだ。",
+    "warn": "出典：和英辞典 JMdict 2747790（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-tabemono-2922",
+    "genre": "tabemono",
+    "stars": 5,
+    "text": "そばを {切|き}る とき、{包丁|ほうちょう}を {当|あ}てて {幅|はば}を そろえる ための {道具|どうぐ}は？",
+    "correct": "こま{板|いた}",
+    "wrong": [
+      "{巻|ま}きす",
+      "{落|お}とし{蓋|ぶた}",
+      "のし{棒|ぼう}"
+    ],
+    "explanation": "{板|いた}の {縁|ふち}に {沿|そ}って {切|き}り、{少|すこ}しずつ {板|いた}を ずらすと {太|ふと}さが そろうよ。",
+    "warn": "出典：和英辞典 JMdict 2444770（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-tabemono-2929",
+    "genre": "tabemono",
+    "stars": 5,
+    "text": "{酢|す}で {締|し}めた {白身魚|しろみざかな}を {昆布|こんぶ}で {巻|ま}く {料理|りょうり}は？",
+    "correct": "{竜皮巻|りゅうひま}き",
+    "wrong": [
+      "{八幡巻|やわたま}き",
+      "{伊達巻|だてま}き",
+      "{春巻|はるま}き"
+    ],
+    "explanation": "{魚|さかな}の {白|しろ}い {身|み}と {昆布|こんぶ}を {重|かさ}ねて {巻|ま}くと、{切|き}り{口|くち}が {渦巻|うずま}きに なるよ。",
+    "warn": "出典：和英辞典 JMdict 1637280（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-tabemono-2924",
+    "genre": "tabemono",
+    "stars": 5,
+    "text": "{甘|あま}く {煮|に}た {豆|まめ}の あんを {固|かた}め、{小麦粉|こむぎこ}を {溶|と}いた {薄|うす}い {衣|ころも}を {付|つ}けて {焼|や}く {和菓子|わがし}は？",
+    "correct": "きんつば",
+    "wrong": [
+      "ようかん",
+      "らくがん",
+      "かりんとう"
+    ],
+    "explanation": "{中|なか}の あんが ぎっしり。{外側|そとがわ}の {薄|うす}い {皮|かわ}に {小麦粉|こむぎこ}を {使|つか}うんだよ。",
+    "warn": "出典：和英辞典 JMdict 2461490（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-tabemono-2925",
+    "genre": "tabemono",
+    "stars": 5,
+    "text": "{和食|わしょく}で 「{魚田|ぎょでん}」と {呼|よ}ぶのは、{串|くし}に {刺|さ}した {魚|さかな}を どう した {料理|りょうり}？",
+    "correct": "みそを {塗|ぬ}って {焼|や}いた",
+    "wrong": [
+      "{酢|す}に {漬|つ}けて {干|ほ}した",
+      "{昆布|こんぶ}で {巻|ま}いて {煮|に}た",
+      "{塩|しお}を {振|ふ}って {蒸|む}した"
+    ],
+    "explanation": "{魚|さかな}に みそを {塗|ぬ}って {焼|や}く {田楽料理|でんがくりょうり}の {一|ひと}つだよ。",
+    "warn": "出典：和英辞典 JMdict 2184440（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  }
+]

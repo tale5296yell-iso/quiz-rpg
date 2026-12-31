@@ -1,5 +1,5 @@
 import { useId, useLayoutEffect, useRef, useState } from 'react'
-import { stageCloudRestore, stageFileImport } from '../../db/cloudSync.ts'
+import { stageCloudRestore, stageLocalRestore } from '../../db/cloudSync.ts'
 import { CLOUD_RESTORE as TEXT } from '../../text/cloudRestore.ts'
 import { say } from '../../text/entry.ts'
 import { COMMON, IMPORT } from '../../text/screens.ts'
@@ -40,7 +40,7 @@ export function CloudRestore({ state, dispatch, mode, close }: Props) {
   }
   const restore = () => {
     if (state.storage !== 'ready' || step.kind !== 'preview') return
-    if (step.localOnly) stageFileImport(step.outcome.save)
+    if (step.localOnly) stageLocalRestore(step.outcome.save)
     else stageCloudRestore(step.outcome.save, step.code, step.revision)
     dispatch({ type: 'importLoaded', outcome: step.outcome })
     close()

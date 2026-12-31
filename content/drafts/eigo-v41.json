@@ -1,0 +1,352 @@
+[
+  {
+    "draftId": "draft-eigo-4101",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "お{昼|ひる}の メニューに hot dog。どれ？",
+    "correct": "ホットドッグ",
+    "wrong": [
+      "ハンバーガー",
+      "チーズトースト",
+      "ツナサンド"
+    ],
+    "explanation": "dog だけなら 「{犬|いぬ}」。hot dog は ソーセージを パンに {挟|はさ}んだ {食|た}べ{物|もの}だよ。",
+    "warn": "出典：和英辞典 JMdict 1122520（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4102",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "{遊園地|ゆうえんち}で merry-go-round に {乗|の}ろう。どれ？",
+    "correct": "メリーゴーランド",
+    "wrong": [
+      "ジェットコースター",
+      "ゴーカート",
+      "コーヒーカップ"
+    ],
+    "explanation": "ぐるぐる {回|まわ}る {木馬|もくば}に {乗|の}れるよ。carousel とも {言|い}うんだ。",
+    "warn": "出典：和英辞典 JMdict 1133990（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4103",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "{晴|は}れた {日|ひ}に sunglasses を {掛|か}けたよ。どれ？",
+    "correct": "サングラス",
+    "wrong": [
+      "ネックレス",
+      "マフラー",
+      "イヤリング"
+    ],
+    "explanation": "{色|いろ}の {付|つ}いた {眼鏡|めがね}だよ。{外|そと}が まぶしい ときに {使|つか}うんだね。",
+    "warn": "出典：和英辞典 JMdict 1058300（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4104",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "ぴょんぴょん！ trampoline は どれかな？",
+    "correct": "トランポリン",
+    "wrong": [
+      "ボールプール",
+      "ジャングルジム",
+      "シーソー"
+    ],
+    "explanation": "{上|うえ}で ジャンプすると、ぽーんと {体|からだ}が {弾|はず}むよ。",
+    "warn": "出典：和英辞典 JMdict 1086460（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4105",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "{朝|あさ}の {支度|したく}で hairbrush を {使|つか}うよ。どれ？",
+    "correct": "ヘアブラシ",
+    "wrong": [
+      "ハンカチ",
+      "ヘアピン",
+      "ドライヤー"
+    ],
+    "explanation": "hair は {髪|かみ}の {毛|け}。{寝|ね}て いる {間|あいだ}に {乱|みだ}れた {髪|かみ}を とかすよ。",
+    "warn": "出典：和英辞典 JMdict 1118230（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4106",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "volleyball の {試合|しあい}を {見|み}たよ。どの スポーツ？",
+    "correct": "バレーボール",
+    "wrong": [
+      "バスケットボール",
+      "バドミントン",
+      "サッカー"
+    ],
+    "explanation": "ネットを {挟|はさ}んで、ボールを {打|う}ち{合|あ}う スポーツだよ。",
+    "warn": "出典：和英辞典 JMdict 1099960（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4107",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "{動物|どうぶつ}の {図鑑|ずかん}で beaver を {探|さが}そう。どの {動物|どうぶつ}？",
+    "correct": "ビーバー",
+    "wrong": [
+      "カピバラ",
+      "カワウソ",
+      "アライグマ"
+    ],
+    "explanation": "{大|おお}きな {前歯|まえば}で {木|き}を かじるよ。{英語|えいご}の beaver も、ビーバーに {近|ちか}い {音|おと}だね。",
+    "warn": "出典：和英辞典 JMdict 1104470（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4108",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "{朝|あさ}ご{飯|はん}に omelet を {頼|たの}んだよ。{何|なに}が {来|く}る？",
+    "correct": "オムレツ",
+    "wrong": [
+      "ベーコン",
+      "クロワッサン",
+      "パンケーキ"
+    ],
+    "explanation": "{卵|たまご}を {溶|と}いて {焼|や}いた {料理|りょうり}だよ。omelette と {書|か}く ことも あるんだ。",
+    "warn": "出典：和英辞典 JMdict 1035450（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4109",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "{丘|おか}の {上|うえ}に {大|おお}きな windmill。{何|なに}が {見|み}えた？",
+    "correct": "{風車|ふうしゃ}",
+    "wrong": [
+      "{時計台|とけいだい}",
+      "{灯台|とうだい}",
+      "{電波塔|でんぱとう}"
+    ],
+    "explanation": "wind は {風|かぜ}。{大|おお}きな {羽根|はね}に {風|かぜ}を {受|う}けて、ぐるぐる {回|まわ}るよ。",
+    "warn": "出典：和英辞典 JMdict 1583710（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4110",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "「Let's visit the aquarium.」{行|い}き{先|さき}は？",
+    "correct": "{水族館|すいぞくかん}",
+    "wrong": [
+      "{美術館|びじゅつかん}",
+      "{図書館|としょかん}",
+      "{遊園地|ゆうえんち}"
+    ],
+    "explanation": "{魚|さかな}など、{水|みず}の {中|なか}で {暮|く}らす {生|い}き{物|もの}を {見|み}られる {施設|しせつ}だよ。",
+    "warn": "出典：和英辞典 JMdict 1371820（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4111",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "「Let's plant a tree.」{木|き}を どう する？",
+    "correct": "{植|う}える",
+    "wrong": [
+      "{切|き}り{倒|たお}す",
+      "{数|かぞ}える",
+      "{写真|しゃしん}に {撮|と}る"
+    ],
+    "explanation": "{地面|じめん}に {穴|あな}を {掘|ほ}って、{苗木|なえぎ}の {根|ね}を {土|つち}に {埋|う}めるんだ。",
+    "warn": "出典：和英辞典 JMdict 1357250（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4112",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "「I found a seashell.」{浜辺|はまべ}で {見|み}つけたのは？",
+    "correct": "{貝殻|かいがら}",
+    "wrong": [
+      "{流木|りゅうぼく}",
+      "{海藻|かいそう}",
+      "{小石|こいし}"
+    ],
+    "explanation": "sea は {海|うみ}、shell は {殻|から}だよ。{二|ふた}つを つなぐと、{海|うみ}の {貝|かい}の {殻|から}を {表|あらわ}すよ。",
+    "warn": "出典：和英辞典 JMdict 1203130（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4113",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "レシピに 「Melt the butter.」バターを どう する？",
+    "correct": "{溶|と}かす",
+    "wrong": [
+      "{切|き}り{分|わ}ける",
+      "{冷|ひ}やす",
+      "{量|はか}る"
+    ],
+    "explanation": "{固|かた}まって いる バターを {温|あたた}めて、とろりと した {液体|えきたい}に するよ。",
+    "warn": "出典：和英辞典 JMdict 1546040（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4114",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "{山登|やまのぼ}りの {途中|とちゅう}で 「Let's rest here.」ここで {何|なに}を しよう？",
+    "correct": "{休|やす}む",
+    "wrong": [
+      "{引|ひ}き{返|かえ}す",
+      "{集合|しゅうごう}する",
+      "{着替|きが}える"
+    ],
+    "explanation": "{歩|ある}くのを いったん やめて、{一息|ひといき} つこうと {誘|さそ}って いるよ。",
+    "warn": "出典：和英辞典 JMdict 1227560（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4115",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "「I went to a wedding.」{何|なに}に {出|で}たの？",
+    "correct": "{結婚式|けっこんしき}",
+    "wrong": [
+      "{卒業式|そつぎょうしき}",
+      "{入学式|にゅうがくしき}",
+      "{表彰式|ひょうしょうしき}"
+    ],
+    "explanation": "{二人|ふたり}の {結婚|けっこん}を {祝|いわ}う {式|しき}だよ。ウエディングドレスの ウエディングだね。",
+    "warn": "出典：和英辞典 JMdict 1254810（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4116",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "「{旅行券|りょこうけん}が {当|あ}たったよ！」「I'm jealous!」どんな {気持|きも}ちで {返|かえ}した？",
+    "correct": "{羨|うらや}ましい",
+    "wrong": [
+      "{懐|なつ}かしい",
+      "{恥|は}ずかしい",
+      "{心細|こころぼそ}い"
+    ],
+    "explanation": "「いいなあ、{自分|じぶん}も {行|い}きたいなあ」と {思|おも}ったんだね。",
+    "warn": "出典：和英辞典 JMdict 1391940（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4117",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "「The plane is on the runway.」{飛行機|ひこうき}は どこ？",
+    "correct": "{滑走路|かっそうろ}",
+    "wrong": [
+      "{格納庫|かくのうこ}",
+      "{誘導路|ゆうどうろ}",
+      "{駐機場|ちゅうきじょう}"
+    ],
+    "explanation": "{飛行機|ひこうき}が {飛|と}び{立|た}ったり、{着陸|ちゃくりく}したり する ための {長|なが}い {道|みち}だよ。",
+    "warn": "出典：和英辞典 JMdict 1208740（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4118",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "「I'll knit a scarf.」マフラーを どう する つもり？",
+    "correct": "{編|あ}む",
+    "wrong": [
+      "{染|そ}める",
+      "{洗|あら}う",
+      "{畳|たた}む"
+    ],
+    "explanation": "{毛糸|けいと}などで {輪|わ}を {作|つく}り、{次々|つぎつぎ}に つないで いくよ。",
+    "warn": "出典：和英辞典 JMdict 1511950（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4119",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "「The patterns are identical.」{二|ふた}つの {柄|がら}は？",
+    "correct": "{全|まった}く {同|おな}じ",
+    "wrong": [
+      "{色|いろ}だけ {違|ちが}う",
+      "{形|かたち}だけ {違|ちが}う",
+      "{全|まった}く {違|ちが}う"
+    ],
+    "explanation": "よく {似|に}て いるだけでなく、{少|すこ}しも {違|ちが}いが ない ことを {表|あらわ}すよ。",
+    "warn": "出典：和英辞典 JMdict 2834954（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4120",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "{申込書|もうしこみしょ}の Surname の {欄|らん}に {書|か}くのは？",
+    "correct": "{名字|みょうじ}",
+    "wrong": [
+      "{下|した}の {名前|なまえ}",
+      "あだ{名|な}",
+      "{出身地|しゅっしんち}"
+    ],
+    "explanation": "family name とも {言|い}うよ。「{田中|たなか} はな」さんなら、{田中|たなか}の {部分|ぶぶん}だね。",
+    "warn": "出典：和英辞典 JMdict 1604730（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4121",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "{農家|のうか}の {人|ひと}が 「We had a good harvest.」{何|なに}が {良|よ}かった？",
+    "correct": "{収穫|しゅうかく}",
+    "wrong": [
+      "{天気|てんき}",
+      "{土|つち}の {質|しつ}",
+      "{売|う}れ{行|ゆ}き"
+    ],
+    "explanation": "ここでは {畑|はたけ}などで {採|と}れた {作物|さくもつ}の こと。たくさん {採|と}れたんだね。",
+    "warn": "出典：和英辞典 JMdict 1330510（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4122",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{工事中|こうじちゅう}の {道|みち}に 「Detour」の {標識|ひょうしき}。{案内|あんない}するのは？",
+    "correct": "{回|まわ}り{道|みち}",
+    "wrong": [
+      "{行|い}き{止|ど}まり",
+      "{一方通行|いっぽうつうこう}",
+      "{優先道路|ゆうせんどうろ}"
+    ],
+    "explanation": "いつもの {道|みち}が {通|とお}れない ときなどに、{別|べつ}の {道|みち}を {通|とお}って {目的地|もくてきち}へ {向|む}かうよ。",
+    "warn": "出典：和英辞典 JMdict 1199360（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4123",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{絵本|えほん}に {登場|とうじょう}する a mischievous monkey。どんな サル？",
+    "correct": "いたずら{好|ず}き",
+    "wrong": [
+      "{恥|は}ずかしがり",
+      "{世話好|せわず}き",
+      "{怖|こわ}がり"
+    ],
+    "explanation": "{木|き}の {陰|かげ}から ひょいと {顔|かお}を {出|だ}して、{友達|ともだち}を びっくりさせそうだね。",
+    "warn": "出典：和英辞典 JMdict 2146420（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4124",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「This painting is a counterfeit.」この {絵|え}は？",
+    "correct": "{偽物|にせもの}",
+    "wrong": [
+      "{未完成|みかんせい}の {作品|さくひん}",
+      "{作者|さくしゃ}の {自画像|じがぞう}",
+      "{最初|さいしょ}の {下絵|したえ}"
+    ],
+    "explanation": "{本物|ほんもの}だと {思|おも}わせる ために、まねて {作|つく}った ものだよ。",
+    "warn": "出典：和英辞典 JMdict 1577800（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4125",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「A delay is inevitable.」{遅|おく}れを どう {見|み}て いる？",
+    "correct": "{避|さ}けられない",
+    "wrong": [
+      "{取|と}り{戻|もど}せる",
+      "{予測|よそく}できない",
+      "すでに {解消|かいしょう}した"
+    ],
+    "explanation": "どんなに {手|て}を {尽|つ}くしても、{遅|おく}れが {出|で}るのを {防|ふせ}げないと いう ことだよ。",
+    "warn": "出典：和英辞典 JMdict 1491540（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  }
+]

@@ -1,0 +1,352 @@
+[
+  {
+    "draftId": "draft-tabemono-3101",
+    "genre": "tabemono",
+    "stars": 1,
+    "text": "{秋|あき}の おやつだよ。とげとげの いがの {中|なか}で {育|そだ}った {実|み}を {焼|や}いたのは？",
+    "correct": "{焼|や}き{栗|ぐり}",
+    "wrong": [
+      "{焼|や}きいも",
+      "{焼|や}きりんご",
+      "{焼|や}きもち"
+    ],
+    "explanation": "{皮|かわ}の {中|なか}の {実|み}が ほくほくに なるよ。",
+    "warn": "出典：和英辞典 JMdict 1742740・1783660（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-tabemono-3102",
+    "genre": "tabemono",
+    "stars": 1,
+    "text": "{牛乳|ぎゅうにゅう}を ちょっと ほろ{苦|にが}い コーヒー{味|あじ}に した {飲|の}み{物|もの}は？",
+    "correct": "コーヒー{牛乳|ぎゅうにゅう}",
+    "wrong": [
+      "いちご{牛乳|ぎゅうにゅう}",
+      "バナナミルク",
+      "フルーツ{牛乳|ぎゅうにゅう}"
+    ],
+    "explanation": "コーヒーの {香|かお}りと {牛乳|ぎゅうにゅう}の まろやかさを {一緒|いっしょ}に {楽|たの}しめるよ。",
+    "warn": "出典：和英辞典 JMdict 2827675（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-tabemono-3103",
+    "genre": "tabemono",
+    "stars": 1,
+    "text": "ジンジャーブレッドマンは、{頭|あたま}や {手足|てあし}が ある お{菓子|かし}。どんな {形|かたち}？",
+    "correct": "{人|ひと}の {形|かたち}",
+    "wrong": [
+      "{家|いえ}の {形|かたち}",
+      "{星|ほし}の {形|かたち}",
+      "{木|き}の {形|かたち}"
+    ],
+    "explanation": "{生地|きじ}を {人|ひと}の {形|かたち}に {抜|ぬ}くんだ。{顔|かお}や ボタンを {描|えが}くと {楽|たの}しいね。",
+    "warn": "出典：Open English Wordnet（gingerbread man, 07654183-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.food.yaml"
+  },
+  {
+    "draftId": "draft-tabemono-3104",
+    "genre": "tabemono",
+    "stars": 2,
+    "text": "{中華|ちゅうか}まんを {割|わ}ったら、スパイスの {香|かお}りが する {黄色|きいろ}い {具|ぐ}が {出|で}て きたよ。どれかな？",
+    "correct": "カレーまん",
+    "wrong": [
+      "あんまん",
+      "ピザまん",
+      "{肉|にく}まん"
+    ],
+    "explanation": "{蒸|む}した {生地|きじ}の {中|なか}に、カレー{味|あじ}の {具|ぐ}を {包|つつ}んで あるよ。",
+    "warn": "出典：和英辞典 JMdict 2836819（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-tabemono-3105",
+    "genre": "tabemono",
+    "stars": 2,
+    "text": "{魚肉|ぎょにく}ソーセージの {主|おも}な {材料|ざいりょう}は、どの {生|い}き{物|もの}の {身|み}？",
+    "correct": "タラ",
+    "wrong": [
+      "ブタ",
+      "ニワトリ",
+      "ウシ"
+    ],
+    "explanation": "{魚|さかな}の {身|み}を {使|つか}うんだ。タラは その {一|ひと}つだよ。",
+    "warn": "出典：和英辞典 JMdict 2835683・1416790（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-tabemono-3106",
+    "genre": "tabemono",
+    "stars": 2,
+    "text": "オーブンで {焼|や}かず、{湯気|ゆげ}の {熱|ねつ}で ふんわり {膨|ふく}らませる パンは？",
+    "correct": "{蒸|む}しパン",
+    "wrong": [
+      "{揚|あ}げパン",
+      "トースト",
+      "フランスパン"
+    ],
+    "explanation": "{熱|あつ}い {蒸気|じょうき}を {使|つか}って {生地|きじ}に {火|ひ}を {通|とお}すよ。",
+    "warn": "出典：和英辞典 JMdict 2262030（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-tabemono-3107",
+    "genre": "tabemono",
+    "stars": 2,
+    "text": "{白|しろ}くて {柔|やわ}らかい {四角|しかく}い {具|ぐ}を、お{湯|ゆ}で {温|あたた}めて たれで {食|た}べる {料理|りょうり}は？",
+    "correct": "{湯豆腐|ゆどうふ}",
+    "wrong": [
+      "{冷|ひ}ややっこ",
+      "{豆腐|とうふ}サラダ",
+      "マーボー{豆腐|どうふ}"
+    ],
+    "explanation": "{鍋|なべ}の お{湯|ゆ}で {豆腐|とうふ}を {温|あたた}めて、{熱|あつ}いうちに {味|あじ}わうよ。",
+    "warn": "出典：和英辞典 JMdict 1448670（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-tabemono-3108",
+    "genre": "tabemono",
+    "stars": 2,
+    "text": "{甘|あま}い きな{粉|こ}を {餅|もち}の {表面|ひょうめん}に {付|つ}けるよ。どんな {付|つ}け{方|かた}？",
+    "correct": "{全体|ぜんたい}に まぶす",
+    "wrong": [
+      "{中|なか}に {包|つつ}み{込|こ}む",
+      "{帯|おび}の ように {巻|ま}く",
+      "{一枚|いちまい}ずつ {重|かさ}ねる"
+    ],
+    "explanation": "{粉|こな}を {周|まわ}りに まんべんなく {付|つ}けると、きな{粉|こ}{餅|もち}の できあがりだよ。",
+    "warn": "出典：和英辞典 JMdict 2194700（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-tabemono-3109",
+    "genre": "tabemono",
+    "stars": 2,
+    "text": "すし{職人|しょくにん}が {手|て}で {酢飯|すめし}を {小|ちい}さく まとめて、マグロの {切|き}り{身|み}を {載|の}せたよ。どの おすし？",
+    "correct": "にぎりずし",
+    "wrong": [
+      "ちらしずし",
+      "のり{巻|ま}き",
+      "いなりずし"
+    ],
+    "explanation": "{一口分|ひとくちぶん}の ご{飯|はん}と {具|ぐ}を {手|て}で {握|にぎ}って {形|かたち}を {整|ととの}えるよ。",
+    "warn": "出典：和英辞典 JMdict 1152680（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-tabemono-3110",
+    "genre": "tabemono",
+    "stars": 3,
+    "text": "{中華料理|ちゅうかりょうり}の 「かに{玉|たま}」。カニの {身|み}と {一緒|いっしょ}に {焼|や}くのは？",
+    "correct": "{溶|と}いた {卵|たまご}",
+    "wrong": [
+      "{細|ほそ}い {春雨|はるさめ}",
+      "{炊|た}いた ご{飯|はん}",
+      "{練|ね}った {小麦粉|こむぎこ}"
+    ],
+    "explanation": "{卵|たまご}に カニの {身|み}を {混|ま}ぜて、ふんわり {丸|まる}く {焼|や}き{上|あ}げるよ。",
+    "warn": "出典：和英辞典 JMdict 1801340（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-tabemono-3111",
+    "genre": "tabemono",
+    "stars": 3,
+    "text": "{天|てん}ぷら{屋|や}さんで 「げそ{天|てん}」を {注文|ちゅうもん}。イカの どこを {揚|あ}げた もの？",
+    "correct": "{足|あし}",
+    "wrong": [
+      "{胴|どう}",
+      "ひれ",
+      "くちばし"
+    ],
+    "explanation": "イカの {足|あし}の {部分|ぶぶん}を、{料理|りょうり}では 「げそ」と {呼|よ}ぶよ。",
+    "warn": "出典：和英辞典 JMdict 2431010（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-tabemono-3112",
+    "genre": "tabemono",
+    "stars": 3,
+    "text": "ちらしずしを {飾|かざ}る 「{桜|さくら}でんぶ」は、どんな {色|いろ}？",
+    "correct": "ピンク",
+    "wrong": [
+      "こげ{茶色|ちゃいろ}",
+      "{黄緑色|きみどりいろ}",
+      "{水色|みずいろ}"
+    ],
+    "explanation": "{魚|さかな}の {身|み}を {細|こま}かく ほぐし、{味|あじ}を {付|つ}けて {桜|さくら}の {花|はな}の ような {色|いろ}に するよ。",
+    "warn": "出典：和英辞典 JMdict 2833442（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-tabemono-3113",
+    "genre": "tabemono",
+    "stars": 3,
+    "text": "ラーメンに {載|の}せる しょうゆ{味|あじ}の {煮卵|にたまご}。{味|あじ}を {染|し}み{込|こ}ませる ため、ゆでた {後|あと}に {何|なに}を する？",
+    "correct": "たれに {漬|つ}ける",
+    "wrong": [
+      "{殻|から}ごと {粉|こな}を まぶす",
+      "{白身|しろみ}を {泡立|あわだ}てる",
+      "{黄身|きみ}だけを {焼|や}く"
+    ],
+    "explanation": "{殻|から}を {取|と}り、しょうゆを {使|つか}った たれに {漬|つ}けて おくんだ。",
+    "warn": "出典：和英辞典 JMdict 2772180（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-tabemono-3128",
+    "genre": "tabemono",
+    "stars": 3,
+    "text": "アイスクリームを {載|の}せる 「バナナスプリット」。バナナを {切|き}る {向|む}きと {形|かたち}は？",
+    "correct": "{縦|たて}に {半分|はんぶん}",
+    "wrong": [
+      "{横|よこ}に {輪切|わぎ}り",
+      "{斜|なな}めに {薄切|うすぎ}り",
+      "さいの{目切|めぎ}り"
+    ],
+    "explanation": "{長|なが}さを {残|のこ}して {二|ふた}つに {割|わ}るんだ。クリームや ナッツを {飾|かざ}る ことも あるよ。",
+    "warn": "出典：Open English Wordnet（banana split, 07632357-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.food.yaml"
+  },
+  {
+    "draftId": "draft-tabemono-3126",
+    "genre": "tabemono",
+    "stars": 3,
+    "text": "{料理|りょうり}に {添|そ}える メルバトーストは、どんな {食感|しょっかん}？",
+    "correct": "{薄|うす}くて パリパリ",
+    "wrong": [
+      "{厚|あつ}くて ふわふわ",
+      "{厚|あつ}くて もちもち",
+      "{薄|うす}くて しっとり"
+    ],
+    "explanation": "パンを とても {薄|うす}く {切|き}って、{香|こう}ばしく {焼|や}いた ものだよ。",
+    "warn": "出典：Open English Wordnet（Melba toast, 07705502-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.food.yaml"
+  },
+  {
+    "draftId": "draft-tabemono-3116",
+    "genre": "tabemono",
+    "stars": 4,
+    "text": "すしの 「{裏巻|うらま}き」では、のりと {酢飯|すめし}は どう {重|かさ}なる？",
+    "correct": "{酢飯|すめし}が のりの {外側|そとがわ}",
+    "wrong": [
+      "のりが {酢飯|すめし}の {外側|そとがわ}",
+      "のりが {両端|りょうはし}だけ",
+      "のりが {片端|かたはし}だけ"
+    ],
+    "explanation": "{外側|そとがわ}に ご{飯|はん}の {粒|つぶ}が {見|み}えて、のりは {具|ぐ}を {包|つつ}む ように {内側|うちがわ}に あるよ。",
+    "warn": "出典：和英辞典 JMdict 2828204（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-tabemono-3117",
+    "genre": "tabemono",
+    "stars": 4,
+    "text": "{野菜|やさい}と {一緒|いっしょ}に {煮込|にこ}む 「もつ{鍋|なべ}」の 「もつ」とは？",
+    "correct": "{動物|どうぶつ}の {内臓|ないぞう}",
+    "wrong": [
+      "{魚|さかな}の {切|き}り{身|み}",
+      "{鶏|にわとり}の {手羽先|てばさき}",
+      "{豚|ぶた}の {背脂|せあぶら}"
+    ],
+    "explanation": "{牛|うし}や {豚|ぶた}の {腸|ちょう}などを {料理|りょうり}に {使|つか}う ときの {呼|よ}び{名|な}だよ。",
+    "warn": "出典：和英辞典 JMdict 2194120（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-tabemono-3118",
+    "genre": "tabemono",
+    "stars": 4,
+    "text": "ナッツが ぎっしり {入|はい}った 「ヌガー」。ナッツを {固|かた}める {土台|どだい}は？",
+    "correct": "{砂糖|さとう}を {練|ね}った もの",
+    "wrong": [
+      "{米|こめ}を ついた もの",
+      "{芋|いも}を つぶした もの",
+      "{豆|まめ}を {煮|に}た もの"
+    ],
+    "explanation": "{甘|あま}い {生地|きじ}に、ナッツの ほかに {果物|くだもの}を {入|い}れる ことも あるよ。",
+    "warn": "出典：Open English Wordnet（nougat, 07623948-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.food.yaml"
+  },
+  {
+    "draftId": "draft-tabemono-3119",
+    "genre": "tabemono",
+    "stars": 4,
+    "text": "{酢|す}と しょうゆと みりんを {同|おな}じ くらいずつ {混|ま}ぜたよ。この {合|あ}わせ{酢|ず}の {名前|なまえ}は？",
+    "correct": "{三杯酢|さんばいず}",
+    "wrong": [
+      "{二杯酢|にはいず}",
+      "{梅酢|うめず}",
+      "{黒酢|くろず}"
+    ],
+    "explanation": "みりんの {代|か}わりに {砂糖|さとう}で {甘|あま}みを {付|つ}ける ことも あるよ。",
+    "warn": "出典：和英辞典 JMdict 1814170（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-tabemono-3120",
+    "genre": "tabemono",
+    "stars": 4,
+    "text": "「{焼|や}いて いない」 {穀物|こくもつ}の フレークに、ドライフルーツを {混|ま}ぜた シリアルは？",
+    "correct": "ミューズリー",
+    "wrong": [
+      "グラノーラ",
+      "コーンフレーク",
+      "ポップコーン"
+    ],
+    "explanation": "{甘|あま}みを {付|つ}けて {焼|や}く グラノーラと {違|ちが}い、{穀物|こくもつ}を {焼|や}かずに {混|ま}ぜるよ。",
+    "warn": "出典：Open English Wordnet（muesli, 07718702-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.food.yaml"
+  },
+  {
+    "draftId": "draft-tabemono-3121",
+    "genre": "tabemono",
+    "stars": 4,
+    "text": "{鉄板|てっぱん}で {焼|や}く 「クランペット」。{厚|あつ}くて {柔|やわ}らかい {生地|きじ}の {表面|ひょうめん}に {見|み}えるのは？",
+    "correct": "たくさんの {小|ちい}さな {穴|あな}",
+    "wrong": [
+      "{深|ふか}い {格子模様|こうしもよう}",
+      "{中心|ちゅうしん}の {大|おお}きな {穴|あな}",
+      "{渦巻|うずま}きの {筋|すじ}"
+    ],
+    "explanation": "{小|ちい}さな {穴|あな}が ぽつぽつと {開|あ}くのが {特徴|とくちょう}だよ。",
+    "warn": "出典：Open English Wordnet（crumpet, 07646518-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.food.yaml"
+  },
+  {
+    "draftId": "draft-tabemono-3122",
+    "genre": "tabemono",
+    "stars": 4,
+    "text": "スポンジケーキや {果物|くだもの}を {器|うつわ}に {重|かさ}ねて {冷|ひ}やす デザートは？",
+    "correct": "トライフル",
+    "wrong": [
+      "クレームブリュレ",
+      "ショートブレッド",
+      "スコーン"
+    ],
+    "explanation": "{透明|とうめい}な {器|うつわ}に {入|い}れると、{横|よこ}から いろいろな {層|そう}が {見|み}えるね。",
+    "warn": "出典：Open English Wordnet（trifle, 07629089-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.food.yaml"
+  },
+  {
+    "draftId": "draft-tabemono-3123",
+    "genre": "tabemono",
+    "stars": 5,
+    "text": "「ベイクドアラスカ」は {表面|ひょうめん}の メレンゲに {焼|や}き{色|いろ}を {付|つ}けるよ。{中|なか}に {隠|かく}れた {冷|つめ}たい ものは？",
+    "correct": "アイスクリーム",
+    "wrong": [
+      "コーヒーゼリー",
+      "フルーツポンチ",
+      "ミルクプリン"
+    ],
+    "explanation": "ケーキの {上|うえ}の アイスクリームを メレンゲで {覆|おお}い、{表面|ひょうめん}だけを {短時間|たんじかん}で {焼|や}くんだ。",
+    "warn": "出典：Open English Wordnet（baked Alaska, 07626229-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.food.yaml"
+  },
+  {
+    "draftId": "draft-tabemono-3124",
+    "genre": "tabemono",
+    "stars": 5,
+    "text": "アメリカ{南部|なんぶ}の 「ハッシュパピー」。{丸|まる}めて {揚|あ}げる {生地|きじ}に {使|つか}うのは？",
+    "correct": "トウモロコシの {粉|こな}",
+    "wrong": [
+      "ヒヨコ{豆|まめ}の {粉|こな}",
+      "もち{米|ごめ}の {粉|こな}",
+      "ソバの {粉|こな}"
+    ],
+    "explanation": "コーンブレッドの {仲間|なかま}で、{小|ちい}さな {玉|たま}に して {油|あぶら}で {揚|あ}げるよ。",
+    "warn": "出典：Open English Wordnet（hush puppy, 07704643-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.food.yaml"
+  },
+  {
+    "draftId": "draft-tabemono-3125",
+    "genre": "tabemono",
+    "stars": 5,
+    "text": "トマトや パセリ、ミントを {刻|きざ}み、ブルグルという {小麦|こむぎ}の {加工品|かこうひん}と {合|あ}わせる サラダは？",
+    "correct": "タブレ",
+    "wrong": [
+      "コールスロー",
+      "カプレーゼ",
+      "シーザーサラダ"
+    ],
+    "explanation": "{細|こま}かく {刻|きざ}んだ {野菜|やさい}や ハーブと、{小麦|こむぎ}の {粒|つぶ}の {食感|しょっかん}を {楽|たの}しめるよ。",
+    "warn": "出典：Open English Wordnet（tabbouleh, 07824880-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.food.yaml"
+  }
+]

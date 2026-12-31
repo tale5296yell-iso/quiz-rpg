@@ -1,0 +1,352 @@
+[
+  {
+    "draftId": "draft-chiri-2901",
+    "genre": "chiri",
+    "stars": 1,
+    "text": "{商店街|しょうてんがい}の {地図|ちず}に スニーカーの {絵|え}。どの お{店|みせ}？",
+    "correct": "{靴屋|くつや}",
+    "wrong": [
+      "{花屋|はなや}",
+      "{本屋|ほんや}",
+      "{時計屋|とけいや}"
+    ],
+    "explanation": "{横|よこ}から {見|み}た {靴|くつ}の {絵|え}なら、つま{先|さき}も かかとも {見|み}えるね。",
+    "warn": "出典：Mapboxの地図用絵記号 Maki https://raw.githubusercontent.com/mapbox/maki/main/icons/shoe.svg"
+  },
+  {
+    "draftId": "draft-chiri-2902",
+    "genre": "chiri",
+    "stars": 1,
+    "text": "{栃木県|とちぎけん}の {市|し}で、{春|はる}の お{花見|はなみ}の {花|はな}と {同|おな}じ {名前|なまえ}は？",
+    "correct": "さくら{市|し}",
+    "wrong": [
+      "ひまわり{市|し}",
+      "あじさい{市|し}",
+      "あさがお{市|し}"
+    ],
+    "explanation": "{花|はな}の {名前|なまえ}を ひらがなで {書|か}くよ。{群馬県|ぐんまけん}には 「みどり{市|し}」も あるんだ。",
+    "warn": "出典：国土地理院「地理院地図」市区町村一覧 https://raw.githubusercontent.com/gsi-cyberjapan/gsimaps/gh-pages/js/muni.js"
+  },
+  {
+    "draftId": "draft-chiri-2903",
+    "genre": "chiri",
+    "stars": 1,
+    "text": "スイスの {旗|はた}の {白|しろ}い {十字|じゅうじ}。どの {計算|けいさん}の {印|しるし}に {似|に}て いる？",
+    "correct": "{足|た}し{算|ざん}",
+    "wrong": [
+      "{引|ひ}き{算|ざん}",
+      "{掛|か}け{算|ざん}",
+      "{割|わ}り{算|ざん}"
+    ],
+    "explanation": "{赤|あか}い {旗|はた}の {真|ま}ん{中|なか}で、{白|しろ}い {線|せん}が {縦|たて}と {横|よこ}に {交|まじ}わって いるよ。",
+    "warn": "出典：公開国旗図集 Country Flags https://raw.githubusercontent.com/hjnilsson/country-flags/master/svg/ch.svg"
+  },
+  {
+    "draftId": "draft-chiri-2904",
+    "genre": "chiri",
+    "stars": 1,
+    "text": "{公園|こうえん}の {地図|ちず}で、ピクニック{広場|ひろば}に ぴったりの {絵|え}は？",
+    "correct": "テーブルと ベンチ",
+    "wrong": [
+      "ゴールと ボール",
+      "ブランコと {滑|すべ}り{台|だい}",
+      "さおと {魚|さかな}"
+    ],
+    "explanation": "{向|む}かい{合|あ}って {座|すわ}れるから、みんなで お{弁当|べんとう}を {広|ひろ}げられるね。",
+    "warn": "出典：Mapboxの地図用絵記号 Maki https://raw.githubusercontent.com/mapbox/maki/main/icons/picnic-site.svg"
+  },
+  {
+    "draftId": "draft-chiri-2905",
+    "genre": "chiri",
+    "stars": 2,
+    "text": "{飛行機|ひこうき}で {沖縄本島|おきなわほんとう}へ。{降|お}りる {空港|くうこう}は？",
+    "correct": "{那覇空港|なはくうこう}",
+    "wrong": [
+      "{新千歳空港|しんちとせくうこう}",
+      "{羽田空港|はねだくうこう}",
+      "{成田空港|なりたくうこう}"
+    ],
+    "explanation": "{島|しま}の {南西|なんせい}に あるよ。{航空券|こうくうけん}では 「OKA」の 3{文字|もじ}で {表|あらわ}すんだ。",
+    "warn": "出典：空港資料 OpenFlights https://raw.githubusercontent.com/jpatokal/openflights/master/data/airports.dat、地図資料 Natural Earth（島と地域の範囲） https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_regions_polys.geojson"
+  },
+  {
+    "draftId": "draft-chiri-2906",
+    "genre": "chiri",
+    "stars": 2,
+    "text": "イタリアの {国旗|こっき}。{白|しろ}と {赤|あか}と、もう {1色|いっしょく}は？",
+    "correct": "{緑|みどり}",
+    "wrong": [
+      "{青|あお}",
+      "{黄色|きいろ}",
+      "{黒|くろ}"
+    ],
+    "explanation": "{白|しろ}い {帯|おび}を {真|ま}ん{中|なか}に して、3{色|しょく}が {同|おな}じ {幅|はば}で {並|なら}んで いるよ。",
+    "warn": "出典：公開国旗図集 Country Flags https://raw.githubusercontent.com/hjnilsson/country-flags/master/svg/it.svg"
+  },
+  {
+    "draftId": "draft-chiri-2907",
+    "genre": "chiri",
+    "stars": 2,
+    "text": "{九州|きゅうしゅう}で 「{博多区|はかたく}」が あるのは どの {市|し}？",
+    "correct": "{福岡市|ふくおかし}",
+    "wrong": [
+      "{熊本市|くまもとし}",
+      "{長崎市|ながさきし}",
+      "{鹿児島市|かごしまし}"
+    ],
+    "explanation": "{県|けん}の {名前|なまえ}も {同|おな}じで、「{福岡県|ふくおかけん} {福岡市|ふくおかし} {博多区|はかたく}」と {続|つづ}くよ。",
+    "warn": "出典：国土地理院「地理院地図」市区町村一覧 https://raw.githubusercontent.com/gsi-cyberjapan/gsimaps/gh-pages/js/muni.js、地図資料 Natural Earth（都市の位置・所属） https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places.geojson、地図資料 Natural Earth（島と地域の範囲） https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_regions_polys.geojson"
+  },
+  {
+    "draftId": "draft-chiri-2908",
+    "genre": "chiri",
+    "stars": 2,
+    "text": "{東京|とうきょう}と {京都|きょうと}の {中心|ちゅうしん}が どちらも ある {島|しま}は？",
+    "correct": "{本州|ほんしゅう}",
+    "wrong": [
+      "{四国|しこく}",
+      "{九州|きゅうしゅう}",
+      "{北海道|ほっかいどう}"
+    ],
+    "explanation": "{京都|きょうと}から さらに {西|にし}の {広島市|ひろしまし}まで、{同|おな}じ {島|しま}の {上|うえ}を {旅|たび}できるよ。",
+    "warn": "出典：地図資料 Natural Earth（都市の位置・所属） https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places.geojson、地図資料 Natural Earth（島と地域の範囲） https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_regions_polys.geojson"
+  },
+  {
+    "draftId": "draft-chiri-2909",
+    "genre": "chiri",
+    "stars": 2,
+    "text": "{東京|とうきょう}から まっすぐ {向|む}かうと、{赤道|せきどう}を {越|こ}える {国|くに}は？",
+    "correct": "オーストラリア",
+    "wrong": [
+      "フィンランド",
+      "モンゴル",
+      "ポルトガル"
+    ],
+    "explanation": "{地球儀|ちきゅうぎ}で {探|さが}すと、シドニーも メルボルンも {赤道|せきどう}より ずっと {南|みなみ}に あるよ。",
+    "warn": "出典：地図資料 Natural Earth（都市の位置・所属） https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places.geojson、世界各国の地理データ Countries https://raw.githubusercontent.com/mledoze/countries/master/countries.json"
+  },
+  {
+    "draftId": "draft-chiri-2910",
+    "genre": "chiri",
+    "stars": 2,
+    "text": "{名古屋市|なごやし}へ {手紙|てがみ}を {出|だ}すよ。{住所|じゅうしょ}に {書|か}く {県|けん}は？",
+    "correct": "{愛知県|あいちけん}",
+    "wrong": [
+      "{岐阜県|ぎふけん}",
+      "{三重県|みえけん}",
+      "{静岡県|しずおかけん}"
+    ],
+    "explanation": "{同|おな}じ {県|けん}に 「{北名古屋市|きたなごやし}」という {別|べつ}の {市|し}も あるよ。",
+    "warn": "出典：国土地理院「地理院地図」市区町村一覧 https://raw.githubusercontent.com/gsi-cyberjapan/gsimaps/gh-pages/js/muni.js"
+  },
+  {
+    "draftId": "draft-chiri-2911",
+    "genre": "chiri",
+    "stars": 3,
+    "text": "カナダの {国|くに}の {役所|やくしょ}で {使|つか}う {公用語|こうようご}は、{英語|えいご}と {何語|なにご}？",
+    "correct": "フランス{語|ご}",
+    "wrong": [
+      "スペイン{語|ご}",
+      "ドイツ{語|ご}",
+      "イタリア{語|ご}"
+    ],
+    "explanation": "ヨーロッパでは、ベルギーや スイスでも {公用語|こうようご}の {一|ひと}つに なって いるよ。",
+    "warn": "出典：世界各国の地理データ Countries https://raw.githubusercontent.com/mledoze/countries/master/countries.json"
+  },
+  {
+    "draftId": "draft-chiri-2912",
+    "genre": "chiri",
+    "stars": 3,
+    "text": "{山梨県|やまなしけん}の {県庁|けんちょう}が あるのは どの {市|し}？",
+    "correct": "{甲府市|こうふし}",
+    "wrong": [
+      "{富士吉田市|ふじよしだし}",
+      "{大月市|おおつきし}",
+      "{韮崎市|にらさきし}"
+    ],
+    "explanation": "{同|おな}じ {県|けん}には、{名前|なまえ}に カタカナが {入|はい}る 「{南|みなみ}アルプス{市|し}」も あるよ。",
+    "warn": "出典：地図資料 Natural Earth（都市の位置・所属） https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places.geojson、国土地理院「地理院地図」市区町村一覧 https://raw.githubusercontent.com/gsi-cyberjapan/gsimaps/gh-pages/js/muni.js"
+  },
+  {
+    "draftId": "draft-chiri-2913",
+    "genre": "chiri",
+    "stars": 3,
+    "text": "ギザの すぐ {東|ひがし}で、ナイル{川|がわ}を {挟|はさ}んで {向|む}かい{合|あ}う エジプトの {町|まち}は？",
+    "correct": "カイロ",
+    "wrong": [
+      "ルクソール",
+      "アスワン",
+      "アレクサンドリア"
+    ],
+    "explanation": "アレクサンドリアより {南|みなみ}で、ルクソールより {北|きた}に あるよ。",
+    "warn": "出典：地図資料 Natural Earth（都市の位置・所属） https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places.geojson、地図資料 Natural Earth（河川の流路） https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_rivers_lake_centerlines.geojson"
+  },
+  {
+    "draftId": "draft-chiri-2914",
+    "genre": "chiri",
+    "stars": 3,
+    "text": "{九州|きゅうしゅう}と {沖縄本島|おきなわほんとう}の {間|あいだ}に ある {島|しま}は？",
+    "correct": "{奄美大島|あまみおおしま}",
+    "wrong": [
+      "{佐渡島|さどがしま}",
+      "{淡路島|あわじしま}",
+      "{伊豆大島|いずおおしま}"
+    ],
+    "explanation": "{鹿児島市|かごしまし}から {見|み}ると {南|みなみ}で、{那覇市|なはし}から {見|み}ると {北東|ほくとう}に あるよ。",
+    "warn": "出典：地図資料 Natural Earth（島と地域の範囲） https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_regions_polys.geojson、地図資料 Natural Earth（都市の位置・所属） https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places.geojson"
+  },
+  {
+    "draftId": "draft-chiri-2915",
+    "genre": "chiri",
+    "stars": 3,
+    "text": "{韓国|かんこく}の ソウルで お{買|か}い{物|もの}。{現地|げんち}の お{金|かね}の {単位|たんい}は？",
+    "correct": "ウォン",
+    "wrong": [
+      "バーツ",
+      "ルピー",
+      "ペソ"
+    ],
+    "explanation": "{韓国|かんこく}の お{金|かね}の {記号|きごう}は、アルファベットの Wに {横線|よこせん}を {引|ひ}いた {形|かたち}だよ。",
+    "warn": "出典：世界各国の地理データ Countries https://raw.githubusercontent.com/mledoze/countries/master/countries.json"
+  },
+  {
+    "draftId": "draft-chiri-2916",
+    "genre": "chiri",
+    "stars": 4,
+    "text": "アフリカの {北部|ほくぶ}で、モロッコと チュニジアの {両方|りょうほう}に {接|せっ}する {国|くに}は？",
+    "correct": "アルジェリア",
+    "wrong": [
+      "エジプト",
+      "リビア",
+      "モーリタニア"
+    ],
+    "explanation": "3か{国|こく}の {首都|しゅと}を {西|にし}から {順|じゅん}に {並|なら}べると、ラバト、アルジェ、チュニスだよ。",
+    "warn": "出典：世界各国の地理データ Countries https://raw.githubusercontent.com/mledoze/countries/master/countries.json、地図資料 Natural Earth（都市の位置・所属） https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places.geojson"
+  },
+  {
+    "draftId": "draft-chiri-2917",
+    "genre": "chiri",
+    "stars": 4,
+    "text": "{五大湖|ごだいこ}の うち、アメリカの シカゴが {岸|きし}に ある {湖|みずうみ}は？",
+    "correct": "ミシガン{湖|こ}",
+    "wrong": [
+      "ヒューロン{湖|こ}",
+      "オンタリオ{湖|こ}",
+      "エリー{湖|こ}"
+    ],
+    "explanation": "{南北|なんぼく}に {長|なが}い {湖|みずうみ}の {南西|なんせい}の {岸|きし}に、シカゴの {町|まち}が {広|ひろ}がって いるよ。",
+    "warn": "出典：地図資料 Natural Earth（都市の位置・所属） https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places.geojson、地図資料 Natural Earth（湖岸線） https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_lakes.geojson"
+  },
+  {
+    "draftId": "draft-chiri-2918",
+    "genre": "chiri",
+    "stars": 4,
+    "text": "{東京都|とうきょうと}にも {広島県|ひろしまけん}にも ある、{同|おな}じ {名前|なまえ}の {市|し}は？",
+    "correct": "{府中市|ふちゅうし}",
+    "wrong": [
+      "{調布市|ちょうふし}",
+      "{日野市|ひのし}",
+      "{三鷹市|みたかし}"
+    ],
+    "explanation": "{広島県|ひろしまけん}には、{市|し}の ほかに 「{府中町|ふちゅうちょう}」という {町|まち}まで あるんだ。",
+    "warn": "出典：国土地理院「地理院地図」市区町村一覧 https://raw.githubusercontent.com/gsi-cyberjapan/gsimaps/gh-pages/js/muni.js"
+  },
+  {
+    "draftId": "draft-chiri-2919",
+    "genre": "chiri",
+    "stars": 4,
+    "text": "インドネシアで、ジャカルタが ある {島|しま}は？",
+    "correct": "ジャワ{島|とう}",
+    "wrong": [
+      "スマトラ{島|とう}",
+      "ボルネオ{島|とう}",
+      "バリ{島|とう}"
+    ],
+    "explanation": "{東西|とうざい}に {細長|ほそなが}い {島|しま}だよ。{東|ひがし}の {端|はし}の すぐ {先|さき}には バリ{島|とう}が あるんだ。",
+    "warn": "出典：地図資料 Natural Earth（都市の位置・所属） https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places.geojson、地図資料 Natural Earth（島と地域の範囲） https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_regions_polys.geojson"
+  },
+  {
+    "draftId": "draft-chiri-2920",
+    "genre": "chiri",
+    "stars": 4,
+    "text": "ポルトガルの {首都|しゅと}は？",
+    "correct": "リスボン",
+    "wrong": [
+      "マドリード",
+      "セビリア",
+      "ローマ"
+    ],
+    "explanation": "ポルトガルの {町|まち}ポルトより {南|みなみ}で、スペインの {首都|しゅと}マドリードより {西|にし}に あるよ。",
+    "warn": "出典：地図資料 Natural Earth（都市の位置・所属） https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places.geojson"
+  },
+  {
+    "draftId": "draft-chiri-2921",
+    "genre": "chiri",
+    "stars": 4,
+    "text": "{札幌市|さっぽろし}の {中心|ちゅうしん}から {緯線|いせん}を {西|にし}へ たどると、どの {都市|とし}の すぐ そばを {通|とお}る？",
+    "correct": "ウラジオストク",
+    "wrong": [
+      "ソウル",
+      "ハルビン",
+      "ウランバートル"
+    ],
+    "explanation": "{札幌市|さっぽろし}も ウラジオストクも、{中心部|ちゅうしんぶ}は {北緯|ほくい}43{度|ど}の すぐ {北|きた}に あるよ。",
+    "warn": "出典：地図資料 Natural Earth（都市の位置・所属） https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places.geojson"
+  },
+  {
+    "draftId": "draft-chiri-2922",
+    "genre": "chiri",
+    "stars": 5,
+    "text": "アメリカの カリフォルニア{州|しゅう}の {州都|しゅうと}は？",
+    "correct": "サクラメント",
+    "wrong": [
+      "サンフランシスコ",
+      "ロサンゼルス",
+      "サンディエゴ"
+    ],
+    "explanation": "サンフランシスコの {北東|ほくとう}に あるよ。ロサンゼルスより {緯度|いど}が 4{度|ど}{以上|いじょう}も {高|たか}いんだ。",
+    "warn": "出典：地図資料 Natural Earth（都市の位置・所属） https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places.geojson"
+  },
+  {
+    "draftId": "draft-chiri-2923",
+    "genre": "chiri",
+    "stars": 5,
+    "text": "イタリアの ナポリの {沖|おき}で、コルシカ{島|とう}の {東|ひがし}に {広|ひろ}がる {海|うみ}は？",
+    "correct": "ティレニア{海|かい}",
+    "wrong": [
+      "アドリア{海|かい}",
+      "イオニア{海|かい}",
+      "エーゲ{海|かい}"
+    ],
+    "explanation": "{南|みなみ}には シチリア{島|とう}が あるよ。{地中海|ちちゅうかい}の {一部|いちぶ}に {付|つ}いた {名前|なまえ}なんだ。",
+    "warn": "出典：地図資料 Natural Earth（海域の範囲） https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_marine_polys.geojson、地図資料 Natural Earth（島と地域の範囲） https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_geography_regions_polys.geojson、地図資料 Natural Earth（都市の位置・所属） https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places.geojson"
+  },
+  {
+    "draftId": "draft-chiri-2924",
+    "genre": "chiri",
+    "stars": 5,
+    "text": "ロシアの バイカル{湖|こ}から {流|なが}れ{出|で}て、エニセイ{川|がわ}に {合流|ごうりゅう}する {川|かわ}は？",
+    "correct": "アンガラ{川|がわ}",
+    "wrong": [
+      "セレンガ{川|がわ}",
+      "レナ{川|がわ}",
+      "イルティシ{川|がわ}"
+    ],
+    "explanation": "{湖|みずうみ}の {南西部|なんせいぶ}を {出|で}て、イルクーツクの {町|まち}を {通|とお}るよ。",
+    "warn": "出典：地図資料 Natural Earth（河川の流路） https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_rivers_lake_centerlines.geojson、地図資料 Natural Earth（湖岸線） https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_lakes.geojson、地図資料 Natural Earth（都市の位置・所属） https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places.geojson"
+  },
+  {
+    "draftId": "draft-chiri-2925",
+    "genre": "chiri",
+    "stars": 5,
+    "text": "{南|みなみ}アメリカで、{赤道|せきどう}と {南緯|なんい}1{度|ど}の {間|あいだ}に {中心部|ちゅうしんぶ}が ある {首都|しゅと}は？",
+    "correct": "キト",
+    "wrong": [
+      "ボゴタ",
+      "リマ",
+      "カラカス"
+    ],
+    "explanation": "エクアドルの {首都|しゅと}だよ。{北|きた}には コロンビアの ボゴタ、{南|みなみ}には ペルーの リマが あるよ。",
+    "warn": "出典：地図資料 Natural Earth（都市の位置・所属） https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places.geojson"
+  }
+]

@@ -1,0 +1,352 @@
+[
+  {
+    "draftId": "draft-eigo-3101",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "Let's play soccer! {何|なに}を して {遊|あそ}ぼうって？",
+    "correct": "サッカー",
+    "wrong": [
+      "バスケットボール",
+      "テニス",
+      "ドッジボール"
+    ],
+    "explanation": "soccer は、{足|あし}で ボールを {蹴|け}って ゴールを {狙|ねら}う スポーツだよ。",
+    "warn": "出典：和英辞典 JMdict 1056700（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3102",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "フルーツの {絵|え}カードに kiwi。どの {果物|くだもの}？",
+    "correct": "キウイ",
+    "wrong": [
+      "パイナップル",
+      "ブドウ",
+      "バナナ"
+    ],
+    "explanation": "kiwi fruit とも {言|い}うよ。{緑色|みどりいろ}の ものも、{黄色|きいろ}の ものも あるね。",
+    "warn": "出典：和英辞典 JMdict 1040990（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3103",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "レストランで A steak, please. {頼|たの}んだのは？",
+    "correct": "ステーキ",
+    "wrong": [
+      "ハンバーガー",
+      "オムレツ",
+      "グラタン"
+    ],
+    "explanation": "steak は {厚|あつ}く {切|き}った {肉|にく}などを {焼|や}いた {料理|りょうり}だよ。",
+    "warn": "出典：和英辞典 JMdict 1070280（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3104",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "{博物館|はくぶつかん}に a dinosaur の {骨|ほね}が あるよ。どんな {生|い}き{物|もの}の {骨|ほね}？",
+    "correct": "{恐竜|きょうりゅう}",
+    "wrong": [
+      "マンモス",
+      "クジラ",
+      "ゾウ"
+    ],
+    "explanation": "dinosaur は、ティラノサウルスや トリケラトプスなどの {仲間|なかま}を {指|さ}すよ。",
+    "warn": "出典：和英辞典 JMdict 1591710（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3105",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "I want to be a chef. どんな {仕事|しごと}が したい？",
+    "correct": "{料理|りょうり}を {作|つく}る",
+    "wrong": [
+      "{写真|しゃしん}を {撮|と}る",
+      "{洋服|ようふく}を {仕立|した}てる",
+      "{飛行機|ひこうき}を {操縦|そうじゅう}する"
+    ],
+    "explanation": "chef は {料理人|りょうりにん}。{日本語|にほんご}でも 「シェフ」と {言|い}うね。",
+    "warn": "出典：和英辞典 JMdict 1644930（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3106",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "{店先|みせさき}に {大|おお}きく SALE の {文字|もじ}。{店|みせ}からの お{知|し}らせは？",
+    "correct": "いつもより {安|やす}い",
+    "wrong": [
+      "{今日|きょう}は {休|やす}み",
+      "{売|う}り{切|き}れ",
+      "{引|ひ}っ{越|こ}しの {案内|あんない}"
+    ],
+    "explanation": "sale には 「{販売|はんばい}」の ほかに、いつもより {安|やす}く {売|う}る 「{特売|とくばい}」の {意味|いみ}も あるよ。",
+    "warn": "出典：和英辞典 JMdict 1074330・1455250・1154220（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3107",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "{道|みち}を {聞|き}いたら Go straight. どう {進|すす}む？",
+    "correct": "{真|ま}っすぐ {行|い}く",
+    "wrong": [
+      "{右|みぎ}に {曲|ま}がる",
+      "{左|ひだり}に {曲|ま}がる",
+      "{来|き}た {道|みち}を {戻|もど}る"
+    ],
+    "explanation": "straight は {曲|ま}がらずに {進|すす}む {向|む}きを {教|おし}えて いるよ。",
+    "warn": "出典：和英辞典 JMdict 1580600（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3108",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "Let's meet at sunset. {待|ま}ち{合|あ}わせは いつ？",
+    "correct": "{日|ひ}が {沈|しず}む とき",
+    "wrong": [
+      "{日|ひ}が {昇|のぼ}る とき",
+      "お{昼|ひる}の 12{時|じ}",
+      "{夜中|よなか}の 12{時|じ}"
+    ],
+    "explanation": "sun は {太陽|たいよう}。{太陽|たいよう}が {沈|しず}む ことを sunset と {言|い}うよ。",
+    "warn": "出典：和英辞典 JMdict 1464450（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3109",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "{庭|にわ}に a wooden fence を {作|つく}ったよ。{何|なに}を {作|つく}った？",
+    "correct": "{木|き}の {柵|さく}",
+    "wrong": [
+      "{木|き}の {小屋|こや}",
+      "{木|き}の {橋|はし}",
+      "{木|き}の ベンチ"
+    ],
+    "explanation": "wooden は 「{木|き}で できた」、fence は 「{柵|さく}」。フェンスと {読|よ}むよ。",
+    "warn": "出典：和英辞典 JMdict 1298250（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3110",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "クイズで That's wrong. と {言|い}われたよ。{答|こた}えは？",
+    "correct": "{間違|まちが}って いる",
+    "wrong": [
+      "{合|あ}って いる",
+      "{長|なが}すぎる",
+      "{読|よ}めない"
+    ],
+    "explanation": "wrong は 「{正|ただ}しく ない」。{答|こた}えが {合|あ}って いたら That's right. だよ。",
+    "warn": "出典：和英辞典 JMdict 2563650（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3111",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "We got lost in town. {町|まち}で どんな ことが あった？",
+    "correct": "{道|みち}に {迷|まよ}った",
+    "wrong": [
+      "バスに {乗|の}り{遅|おく}れた",
+      "{財布|さいふ}を {落|お}とした",
+      "{雨|あめ}に {降|ふ}られた"
+    ],
+    "explanation": "get lost で 「{道|みち}に {迷|まよ}う」。もう {起|お}きた ことだから get が got に なったよ。",
+    "warn": "出典：和英辞典 JMdict 2132030（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3112",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "{友達|ともだち}が {遊|あそ}んで いるよ。「{入|い}れて」と {言|い}うなら Can I ＿＿ you?",
+    "correct": "join",
+    "wrong": [
+      "help",
+      "call",
+      "show"
+    ],
+    "explanation": "join は {仲間|なかま}に {加|くわ}わる こと。Can I join you? で 「{一緒|いっしょ}に やっても いい？」だよ。",
+    "warn": "出典：和英辞典 JMdict 1189980（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3113",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "{絵本|えほん}の a brave rabbit。どんな ウサギ？",
+    "correct": "{勇気|ゆうき}が ある",
+    "wrong": [
+      "{恥|は}ずかしがり{屋|や}",
+      "{寂|さび}しがり{屋|や}",
+      "{慌|あわ}てん{坊|ぼう}"
+    ],
+    "explanation": "brave は、{怖|こわ}くても {立|た}ち{向|む}かう {勇気|ゆうき}を {表|あらわ}す {言葉|ことば}だよ。",
+    "warn": "出典：和英辞典 JMdict 1539730（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3114",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "This book is thin. {本|ほん}の {特徴|とくちょう}は？",
+    "correct": "{薄|うす}い",
+    "wrong": [
+      "{厚|あつ}い",
+      "{重|おも}い",
+      "{大|おお}きい"
+    ],
+    "explanation": "thin は 「{薄|うす}い」。{紙|かみ}や {本|ほん}なら {厚|あつ}さの ことだよ。{反対|はんたい}は thick だよ。",
+    "warn": "出典：和英辞典 JMdict 1475480（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3115",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "{体操|たいそう}の {先生|せんせい}が Bend your elbows. {肘|ひじ}を どう する？",
+    "correct": "{曲|ま}げる",
+    "wrong": [
+      "{伸|の}ばす",
+      "{高|たか}く {上|あ}げる",
+      "{後|うし}ろに {引|ひ}く"
+    ],
+    "explanation": "bend は 「{曲|ま}げる」、elbow は 「{肘|ひじ}」。{両方|りょうほう}の {肘|ひじ}なら elbows だよ。",
+    "warn": "出典：和英辞典 JMdict 1239740・1487380（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3116",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "{病院|びょういん}で I have a cough. どんな {症状|しょうじょう}を {伝|つた}えた？",
+    "correct": "せきが {出|で}る",
+    "wrong": [
+      "{頭|あたま}が {痛|いた}い",
+      "{鼻水|はなみず}が {出|で}る",
+      "{耳|みみ}が {痛|いた}い"
+    ],
+    "explanation": "cough は 「せき」。have a cough で、せきが {出|で}る ことを {伝|つた}えられるよ。",
+    "warn": "出典：和英辞典 JMdict 1204300（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3117",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "The butter is in the fridge. バターは どこに ある？",
+    "correct": "{冷蔵庫|れいぞうこ}",
+    "wrong": [
+      "{食器棚|しょっきだな}",
+      "{買|か}い{物|もの}{袋|ぶくろ}",
+      "{弁当箱|べんとうばこ}"
+    ],
+    "explanation": "refrigerator を {短|みじか}く した {言|い}い{方|かた}が fridge。{会話|かいわ}で よく {使|つか}うよ。",
+    "warn": "出典：和英辞典 JMdict 1557110（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3118",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "{日記|にっき}に I regret it. どんな {気持|きも}ち？",
+    "correct": "しなければ よかった",
+    "wrong": [
+      "もう {一度|いちど} したい",
+      "{誇|ほこ}りに {思|おも}う",
+      "{楽|たの}しみに して いる"
+    ],
+    "explanation": "regret は {過|す}ぎた ことを {悔|く}やむ こと。「{後悔|こうかい}して いる」と いう {意味|いみ}だよ。",
+    "warn": "出典：和英辞典 JMdict 1269510（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3119",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "The flame went out. {消|き}えたのは？",
+    "correct": "{炎|ほのお}",
+    "wrong": [
+      "{煙|けむり}",
+      "{影|かげ}",
+      "{霧|きり}"
+    ],
+    "explanation": "flame は {火|ひ}が {燃|も}えて {見|み}える {部分|ぶぶん}。ろうそくの {炎|ほのお}なら a candle flame だよ。",
+    "warn": "出典：和英辞典 JMdict 1177070（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3120",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "My dog wears a red collar. {赤|あか}いのは {何|なに}？",
+    "correct": "{首輪|くびわ}",
+    "wrong": [
+      "{靴下|くつした}",
+      "{帽子|ぼうし}",
+      "レインコート"
+    ],
+    "explanation": "collar は シャツなら 「{襟|えり}」、イヌに {付|つ}ける ものなら 「{首輪|くびわ}」だよ。",
+    "warn": "出典：和英辞典 JMdict 1329440・1588750（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3121",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "{鳥|とり}が {巣|す}に {運|はこ}んだ a twig。くわえて いたのは？",
+    "correct": "{小枝|こえだ}",
+    "wrong": [
+      "{羽|はね}",
+      "{枯|か}れ{葉|は}",
+      "{草|くさ}の {茎|くき}"
+    ],
+    "explanation": "twig は {木|き}の {枝|えだ}の {先|さき}の ほうに あるような、{細|ほそ}く {小|ちい}さな {枝|えだ}だよ。",
+    "warn": "出典：和英辞典 JMdict 1348180（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3122",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "{劇|げき}の {準備|じゅんび}で I made a costume. {作|つく}ったのは？",
+    "correct": "{衣装|いしょう}",
+    "wrong": [
+      "{小道具|こどうぐ}",
+      "{背景|はいけい}の {絵|え}",
+      "{招待状|しょうたいじょう}"
+    ],
+    "explanation": "costume は {役|やく}に {合|あ}わせて {着|き}る {服|ふく}の こと。{日本語|にほんご}でも コスチュームと {言|い}うね。",
+    "warn": "出典：和英辞典 JMdict 1158760（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3123",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{地図|ちず}の apple orchard の {印|しるし}。どんな {場所|ばしょ}？",
+    "correct": "りんごの {果樹園|かじゅえん}",
+    "wrong": [
+      "りんごの {直売所|ちょくばいじょ}",
+      "りんごの {倉庫|そうこ}",
+      "りんごの {加工場|かこうじょう}"
+    ],
+    "explanation": "orchard は {果物|くだもの}の {木|き}を {植|う}えて {育|そだ}てる {場所|ばしょ}。モモの {果樹園|かじゅえん}なら peach orchard だよ。",
+    "warn": "出典：和英辞典 JMdict 1192980（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3124",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "Kneel on the mat. マットの {上|うえ}で どんな {姿勢|しせい}を とる？",
+    "correct": "{膝|ひざ}を つく",
+    "wrong": [
+      "あぐらを かく",
+      "あおむけに {寝|ね}る",
+      "つま{先|さき}で {立|た}つ"
+    ],
+    "explanation": "kneel は、{片方|かたほう}か {両方|りょうほう}の {膝|ひざ}を {床|ゆか}などに つける ことだよ。",
+    "warn": "出典：和英辞典 JMdict 1573270（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3125",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "There are wrinkles in my shirt. シャツに {何|なに}が ある？",
+    "correct": "しわ",
+    "wrong": [
+      "ほつれ",
+      "{染|し}み",
+      "{小|ちい}さな {穴|あな}"
+    ],
+    "explanation": "wrinkle は {布|ぬの}や {肌|はだ}に できる しわ。{複数|ふくすう}なら wrinkles と {言|い}うよ。",
+    "warn": "出典：和英辞典 JMdict 1569740（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  }
+]

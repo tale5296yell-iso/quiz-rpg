@@ -418,6 +418,8 @@ export type Balance = {
   readonly bossDefeatExpRate: number
   /** エリア内で同じ問題を出さない、直近の問題数 */
   readonly recentQuestionWindow: number
+  /** 未表示、表示済みで正解なし、正解1回、正解2回以上の順 */
+  readonly questionWeights: readonly [number, number, number, number]
   /** さんすうの選択肢を作り直す回数の上限 */
   readonly sansuMaxRetries: number
   readonly spells: Readonly<Record<SpellId, SpellBalance>> & {
@@ -1299,6 +1301,7 @@ export const BALANCE = {
   rare: { chancePerStage: 0.05 },
   bossDefeatExpRate: 1,
   recentQuestionWindow: 20,
+  questionWeights: [4, 3, 2, 1],
   sansuMaxRetries: 20,
   spells: {
     // 覚える順は M19 の K2（いその決定）：はじめ いやし・みやぶる、森 まもりのたて、洞窟 ふたつけし、遺跡 よびなおし、

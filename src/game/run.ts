@@ -777,6 +777,7 @@ function chooseGenre(c: BattleCtx, genre: GenreId): Outcome | null {
     c.run.recentQuestionIds,
     c.ctx,
     c.battle.difficulty,
+    c.save.questions.stats,
   )
   if (picked === null) return refreshOptions(c)
   const [choiceOrder, r2] = shuffleChoices(r1, picked.question)
@@ -2052,6 +2053,7 @@ function castSpell(
         c.save.questions.seenIds,
         c.run.recentQuestionIds,
         c.ctx,
+        c.save.questions.stats,
       )
       if (question === null) return null
       const [choiceOrder, r2] = shuffleChoices(r1, question)

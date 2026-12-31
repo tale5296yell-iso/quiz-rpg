@@ -17,6 +17,7 @@ import {
   setDifficulty,
   setDisplay,
 } from '../../game/save.ts'
+import { restorePanels } from '../../game/shufflePanel.ts'
 import type { DeviceSettings } from '../device/deviceSettings.ts'
 import { buildTimeline } from '../effects/timeline.ts'
 import { type PlaytestLog, updateLog } from '../playtest/log.ts'
@@ -106,7 +107,8 @@ function applyDeleteResult(state: AppState, id: string, ok: boolean): AppState {
 }
 
 /** 読み込んだ保存データを加える・置き換える（M4 の 2.7） */
-function addImported(state: AppState, incoming: Save, runDropped: boolean): AppState {
+function addImported(state: AppState, data: Save, runDropped: boolean): AppState {
+  const incoming = forDevice(data, readyCtx(state))
   const exists = state.players.some((p) => p.id === incoming.id)
   const players = exists
     ? state.players.map((p) => (p.id === incoming.id ? incoming : p))
@@ -169,18 +171,44 @@ function blowFrom(
   }
 }
 
+// ★非表示への切り替え時は未選択の？だけ戻す。出題後の問題と印は維持する。
+function forDevice(save: Save, ctx: GameContext | null): Save {
+  const run = save.run,
+    battle = run?.battle
+  if (
+    !ctx ||
+    ctx.balance.starPreview ||
+    !run ||
+    battle?.shuffleIndex === undefined ||
+    battle.phase !== 'selectGenre'
+  )
+    return save
+  return { ...save, run: { ...run, battle: restorePanels(save, run, battle, ctx) } }
+}
+function playersForDevice(players: readonly Save[], ctx: GameContext | null) {
+  if (
+    !ctx ||
+    ctx.balance.starPreview ||
+    !players.some((p) => p.run?.battle?.shuffleIndex !== undefined)
+  )
+    return players
+  return players.map((player) => forDevice(player, ctx))
+}
+
 function reduce(state: AppState, action: AppAction): AppState {
   switch (action.type) {
     case 'contentLoaded': {
       const balance = { ...action.balance, starPreview: state.device.starPreview }
+      const ctx = createGameContext(action.content, balance)
       return {
         ...state,
         paused: action.paused ?? [],
+        players: playersForDevice(state.players, ctx),
         content: {
           status: 'ready',
           content: action.content,
           baseBalance: action.balance,
-          ctx: createGameContext(action.content, balance),
+          ctx,
         },
       }
     }
@@ -191,7 +219,7 @@ function reduce(state: AppState, action: AppAction): AppState {
       if (state.storage !== 'loading') return state
       return {
         ...state,
-        players: action.players,
+        players: playersForDevice(action.players, readyCtx(state)),
         storage: action.storage,
         skippedIds: action.skippedIds,
         droppedRunIds: action.droppedRunIds,
@@ -600,7 +628,12 @@ function reduce(state: AppState, action: AppAction): AppState {
         ...content.baseBalance,
         starPreview: device.starPreview,
       })
-      return { ...state, device, content: { ...content, ctx } }
+      return {
+        ...state,
+        device,
+        players: playersForDevice(state.players, ctx),
+        content: { ...content, ctx },
+      }
     }
 
     case 'clearLog': {

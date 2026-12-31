@@ -4,7 +4,7 @@
 
 import { useEffect, useState } from 'react'
 import { toPlainText } from '../../../data/furigana.ts'
-import type { DisplayMode, GenreId } from '../../../game/types.ts'
+import type { DisplayMode, GenreId, Stars } from '../../../game/types.ts'
 import { BATTLE } from '../../../text/battle.ts'
 import { say } from '../../../text/entry.ts'
 import { GENRE_TEXT } from '../../../text/names.ts'
@@ -20,7 +20,8 @@ type Props = {
   readonly changedGenres?: readonly GenreId[]
   readonly highlight: Highlight
   readonly mode: DisplayMode
-  readonly onGenre: (genre: BattleView['genres'][number]['genre']) => () => void
+  readonly onGenre: (genre: GenreId) => () => void
+  readonly onShuffle: (index: number) => () => void
   readonly onAnswer: (choice: string) => () => void
 }
 
@@ -63,6 +64,7 @@ function Grid({
   highlight,
   mode,
   onGenre,
+  onShuffle,
   onAnswer,
   armed,
 }: Props & { readonly armed: boolean }) {
@@ -70,7 +72,19 @@ function Grid({
   if (phase === 'selectGenre') {
     return (
       <div className="cmd">
-        {view.genres.map((g) => {
+        {view.genres.map((g, index) => {
+          if (g.genre === null)
+            return (
+              <ShuffleButton
+                key="shuffle"
+                rate={view.shuffleRate}
+                stars={g.stars}
+                mode={mode}
+                disabled={playing}
+                glow={highlight === 'stars'}
+                onClick={onShuffle(index)}
+              />
+            )
           const glow =
             highlight !== null &&
             typeof highlight === 'object' &&
@@ -155,6 +169,88 @@ function Grid({
         )
       })}
     </div>
+  )
+}
+
+/** 元のジャンルを受け取らず、通常の4択と選び星で同じ文を読み上げる。 */
+export function ShuffleButton({
+  rate,
+  stars,
+  mode,
+  disabled,
+  picked,
+  glow,
+  onClick,
+}: {
+  readonly rate: number
+  readonly stars: Stars | null
+  readonly mode: DisplayMode
+  readonly disabled?: boolean
+  readonly picked?: boolean
+  readonly glow?: boolean
+  readonly onClick: () => void
+}) {
+  const label = say(BATTLE.shuffle)
+  const rank = stars === null ? '' : `★${stars}`
+  const bonus = say(BATTLE.shuffleBonus, { rate })
+  return (
+    <button
+      type="button"
+      className={`cbtn gbtn shuffle-btn ${picked ? 'eb-picked' : ''}`}
+      disabled={disabled}
+      aria-pressed={picked || undefined}
+      aria-label={toPlainText(`${label} ${rank} ${bonus}`)}
+      onClick={onClick}
+    >
+      <span className="shuffle-deck" aria-hidden="true">
+        <svg aria-hidden="true" viewBox="0 0 52 54" fill="none">
+          <rect
+            x="5"
+            y="10"
+            width="29"
+            height="38"
+            rx="4"
+            transform="rotate(-14 19 29)"
+            fill="#714321"
+            stroke="#fff1bb"
+            strokeWidth="2"
+          />
+          <g transform="rotate(9 29 27)">
+            <rect
+              x="13"
+              y="5"
+              width="31"
+              height="42"
+              rx="4"
+              fill="#372816"
+              stroke="#fffbdb"
+              strokeWidth="2.5"
+            />
+            <path d="M17 14l5-5h13l5 5v24l-5 5H22l-5-5Z" fill="#19344a" stroke="#daa65a" />
+            <path
+              d="M22 21c0-8 13-9 13-1 0 6-7 5-7 10"
+              stroke="#ffe099"
+              strokeWidth="4.6"
+              strokeLinecap="round"
+            />
+            <circle cx="28" cy="36" r="2.6" fill="#ffe69c" />
+          </g>
+          <path
+            d="M8 30l2 7 6 2-6 2-2 7-2-7-6-2 6-2ZM43 0l2 7 7 2-7 2-2 7-2-7-7-2 7-2Z"
+            fill="#fffad4"
+          />
+        </svg>
+      </span>
+      <span className="shuffle-heading">
+        <span className="gbtn-name">{say(BATTLE.shuffleTitle)}</span>
+        <span className={`q-stars ${glow ? 'q-glow' : ''}`} role="img" aria-label={rank}>
+          {rank}
+        </span>
+      </span>
+      <span className="shuffle-bonus">
+        <Ruby text={bonus} mode={mode} />
+      </span>
+    </button>
   )
 }
 

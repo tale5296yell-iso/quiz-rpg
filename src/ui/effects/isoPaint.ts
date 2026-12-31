@@ -1,6 +1,7 @@
 // 戦闘の実際の配置に、一度だけ原画の座標を合わせる。札や顔の文字は描き直さない。
 
 import type { BattleState } from '../../data/saveSchema.ts'
+import { visiblePanels } from '../../game/shufflePanel.ts'
 import { type IsoBrush, type IsoStage, isoBrush, type Point } from './isoBrush.ts'
 import { paintCards } from './isoCards.ts'
 import { paintParty } from './isoParty.ts'
@@ -34,11 +35,11 @@ export function isoTargets(
         ) ?? []
       )
     case 'saabisu':
-      return battle.genreOptions.flatMap((o, i) =>
+      return visiblePanels(battle).flatMap((o, i) =>
         (o.stars ?? 0) < (options[i]?.stars ?? 0) ? [i] : [],
       )
     case 'erabiboshi':
-      return battle.genreOptions.flatMap((o, i) => (o.genre === event.genre ? [i] : []))
+      return visiblePanels(battle).flatMap((o, i) => (o.genre === event.genre ? [i] : []))
     case 'attakasupu':
       return [event.targetId]
     case 'koutai':

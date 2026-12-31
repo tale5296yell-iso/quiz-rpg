@@ -73,7 +73,12 @@ function question(
     ...save,
     run: {
       ...runOf(save),
-      battle: { ...battleOf(save), genreOptions: [{ genre, stars }], ...patch },
+      battle: {
+        ...battleOf(save),
+        shuffleIndex: undefined,
+        genreOptions: [{ genre, stars }],
+        ...patch,
+      },
     },
   }
 }

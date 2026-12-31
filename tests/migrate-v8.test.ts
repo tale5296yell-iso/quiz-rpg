@@ -22,8 +22,8 @@ const DIR = resolve('tests/fixtures/saves/v8')
 const files = readdirSync(DIR).filter((f) => f.endsWith('.json'))
 
 describe('v8 → v9（M21）', () => {
-  it('今の版は 13。v8 の見本が3つある', () => {
-    expect(CURRENT_SCHEMA_VERSION).toBe(13)
+  it('今の版は 14。v8 の見本が3つある', () => {
+    expect(CURRENT_SCHEMA_VERSION).toBe(14)
     expect(files).toHaveLength(3)
   })
 
@@ -49,7 +49,7 @@ describe('v8 → v9（M21）', () => {
       expect(save).toEqual({
         ...raw,
         ...(swapped ? { events: save.events, questions: save.questions } : {}),
-        schemaVersion: 13,
+        schemaVersion: 14,
         progress: { ...raw.progress, feathers: 0 },
         run:
           raw.run === null

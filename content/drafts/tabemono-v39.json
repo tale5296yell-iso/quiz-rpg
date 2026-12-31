@@ -362,5 +362,19 @@
     ],
     "explanation": "もとの {粒|つぶ}より ずっと {大|おお}きく なるよ。{中|なか}に {隙間|すきま}が たくさん できるんだ。",
     "warn": "出典：和英辞典 JMdict 2778250・1287280・1519990（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-tabemono-3932",
+    "genre": "tabemono",
+    "stars": 3,
+    "text": "{小豆|あずき}などの {豆|まめ}を {砂糖|さとう}で {甘|あま}く して、{一粒|ひとつぶ}ずつ {食|た}べる お{菓子|かし}は？",
+    "correct": "{甘納豆|あまなっとう}",
+    "wrong": [
+      "きんつば",
+      "ようかん",
+      "もなか"
+    ],
+    "explanation": "{小豆|あずき}の {形|かたち}が そのまま {残|のこ}って いるよ。{納豆|なっとう}と {違|ちが}って、{糸|いと}は {引|ひ}かないんだ。",
+    "warn": "出典：和英辞典 JMdict 1790110（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
   }
 ]

@@ -75640,5 +75640,11 @@
     "id": "norimono-1209",
     "tsv": "norimono-20261231-6.tsv",
     "note": "2026-12-30 本人の一括許可・Codexのクイズと日本語の独立校閲合格。重複による norimono-1159 の欠番に伴う新問"
+  },
+  "draft-tabemono-3932": {
+    "status": "OK",
+    "id": "tabemono-1192",
+    "tsv": "tabemono-20261231-7.tsv",
+    "note": "2026-12-30 本人の一括許可・Codexのクイズと日本語の独立校閲合格。重複による tabemono-1146 の欠番に伴う新問"
   }
 }

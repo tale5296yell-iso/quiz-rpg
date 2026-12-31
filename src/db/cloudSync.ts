@@ -2,6 +2,7 @@
 import { z } from 'zod'
 import type { Save } from '../data/saveSchema.ts'
 import { CloudError, cloudCreate, cloudDelete, cloudWrite } from './cloudApi.ts'
+import { canCompressCloud } from './cloudCompression.ts'
 
 const schema = z.object({
   code: z.string(),
@@ -117,13 +118,30 @@ async function send(s: Session) {
   const link = s.link
   const save = s.latest
   if (!save || !link || blocked(s) || !current(s)) return
-  const revision = await cloudWrite(link.code, link.revision, save)
+  let superseded = false
+  const revision = await cloudWrite(link.code, link.revision, save, () => {
+    if (
+      !current(s) ||
+      blocked(s) ||
+      s.link?.revision !== link.revision ||
+      s.link.code !== link.code
+    )
+      return false
+    superseded = s.latest !== save
+    return !superseded
+  }).catch((error: unknown) => {
+    // 送信の準備中により新しい保存が来た。新しい方を通常の待ち時間でまとめて送る。
+    if (superseded) return null
+    throw error
+  })
+  if (revision === null) return
   if (current(s) && s.link)
     saveLink(s, { ...s.link, revision, status: s.latest === save ? 'saved' : 'pending' })
 }
 async function flush(s: Session): Promise<void> {
   if (s.sending) return s.sending
-  if (!s.link || blocked(s) || s.status === 'saved' || !current(s)) return
+  if (!s.link || blocked(s) || s.status === 'saved' || s.status === 'oversize' || !current(s))
+    return
   clearTimeout(s.timer)
   s.sending = send(s)
     .catch((e: unknown) => {
@@ -147,7 +165,10 @@ async function queue(s: Session, save: Save) {
   try {
     const hash = await digest(save)
     if (s.latest !== save || !s.link || blocked(s)) return
-    if (saveLink(s, { ...s.link, digest: hash, status: 'pending' })) schedule(s)
+    if (s.status === 'oversize') {
+      // 容量超過で止まった連携は端末側の最新状態だけを追い、明示的な再送を待つ。
+      saveLink(s, { ...s.link, digest: hash })
+    } else if (saveLink(s, { ...s.link, digest: hash, status: 'pending' })) schedule(s)
   } catch {
     stop(s, 'unavailable')
   }
@@ -159,7 +180,11 @@ export async function enableCloud(save: Save, code: string) {
   stop(s, 'pending')
   try {
     const hash = await digest(save)
-    const revision = await cloudCreate(code, save)
+    const revision = await cloudCreate(
+      code,
+      save,
+      () => current(s) && s.status === 'pending' && !s.link && (!s.latest || s.latest === save),
+    )
     if (!saveLink(s, { revision, code, digest: hash, status: 'saved' })) throw new CloudError()
     if (s.latest && s.latest !== save) await queue(s, s.latest)
   } catch (e) {
@@ -170,7 +195,23 @@ export async function enableCloud(save: Save, code: string) {
 export async function retryCloud(save: Save) {
   const s = sessions.get(save.id)
   if (!s?.link || blocked(s) || !current(s)) throw new CloudError()
-  await queue(s, save)
+  if (s.status === 'oversize') {
+    if (!canCompressCloud() || !s.latest || s.sending) throw new CloudError(413)
+    const link = s.link
+    const latest = s.latest
+    const hash = await digest(save)
+    if (
+      s.latest !== latest ||
+      s.link !== link ||
+      hash !== link.digest ||
+      !current(s) ||
+      s.status !== 'oversize'
+    )
+      throw new CloudError()
+    if (!saveLink(s, { ...link, status: 'pending' })) throw new CloudError()
+  } else {
+    await queue(s, save)
+  }
   await flush(s)
 }
 export function disconnectCloud(id: string) {
@@ -188,7 +229,11 @@ export async function deleteCloud(id: string) {
     await cloudDelete(link.code, link.revision)
     if (current(s)) disconnectCloud(id)
   } catch (e) {
-    saveLink(s, { ...link, status: failed(e) })
+    // 削除の通信失敗だけで容量超過の停止を解除すると、再接続時に自動で上書きしてしまう。
+    const status = failed(e)
+    if (s.link === link && !(link.status === 'oversize' && status === 'failed')) {
+      saveLink(s, { ...link, status })
+    }
     throw e
   }
 }

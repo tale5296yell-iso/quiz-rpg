@@ -108,6 +108,7 @@ export function CloudSettings({
       {notice && (
         <p role="status" className="notice-kid ruby-lines">
           {text(notice)}
+          {notice === C.oversize && saving && canBackUpToFile(save) && text(C.fileBackup)}
         </p>
       )}
       {busy ? (

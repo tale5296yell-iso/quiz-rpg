@@ -1,0 +1,352 @@
+[
+  {
+    "draftId": "draft-eigo-3201",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "{寒|さむ}い {日|ひ}に hot cocoa を {頼|たの}んだよ。どの {飲|の}み{物|もの}？",
+    "correct": "ココア",
+    "wrong": [
+      "ミルク",
+      "レモネード",
+      "リンゴジュース"
+    ],
+    "explanation": "hot は 「{温|あたた}かい」、cocoa は 「ココア」。{二|ふた}つ {合|あ}わせて ホットココアだね。",
+    "warn": "出典：和英辞典 JMdict 1050010（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3202",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "{空|そら}に a helicopter が {見|み}えたよ。どの {乗|の}り{物|もの}？",
+    "correct": "ヘリコプター",
+    "wrong": [
+      "グライダー",
+      "ジェット{機|き}",
+      "{熱気球|ねつききゅう}"
+    ],
+    "explanation": "helicopter は {上|うえ}の {大|おお}きな {羽根|はね}を ぐるぐる {回|まわ}して {飛|と}ぶよ。",
+    "warn": "出典：和英辞典 JMdict 1118780（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3203",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "I wore a sweater. {何|なに}を {着|き}たの？",
+    "correct": "セーター",
+    "wrong": [
+      "パジャマ",
+      "ワンピース",
+      "エプロン"
+    ],
+    "explanation": "sweater は {毛糸|けいと}などで {編|あ}んだ {服|ふく}だよ。",
+    "warn": "出典：和英辞典 JMdict 1074270（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3204",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "{看板|かんばん}に CIRCUS と {書|か}いて あるよ。{何|なに}が {見|み}られる？",
+    "correct": "サーカス",
+    "wrong": [
+      "コンサート",
+      "ミュージカル",
+      "ダンスショー"
+    ],
+    "explanation": "circus は サーカス。{空中|くうちゅう}ブランコや {綱渡|つなわた}りなどを {見|み}せるよ。",
+    "warn": "出典：和英辞典 JMdict 1054750（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3205",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "タクシーで To the airport, please. {行|い}き{先|さき}は？",
+    "correct": "{空港|くうこう}",
+    "wrong": [
+      "{駅|えき}",
+      "{遊園地|ゆうえんち}",
+      "{図書館|としょかん}"
+    ],
+    "explanation": "air は 「{空気|くうき}」や 「{空|そら}」、port は 「{港|みなと}」。{飛行機|ひこうき}が {発着|はっちゃく}する {場所|ばしょ}だよ。",
+    "warn": "出典：和英辞典 JMdict 1245570（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3206",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "Our classroom is big. {学校|がっこう}の どこが {広|ひろ}いの？",
+    "correct": "{教室|きょうしつ}",
+    "wrong": [
+      "{校庭|こうてい}",
+      "{体育館|たいいくかん}",
+      "{職員室|しょくいんしつ}"
+    ],
+    "explanation": "class は 「{授業|じゅぎょう}」、room は 「{部屋|へや}」。{授業|じゅぎょう}を {受|う}ける {部屋|へや}の ことだよ。",
+    "warn": "出典：和英辞典 JMdict 1237150（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3207",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "{鳥|とり}の {写真|しゃしん}に eagle と あるよ。どの {鳥|とり}が {写|うつ}って いる？",
+    "correct": "ワシ",
+    "wrong": [
+      "ハクチョウ",
+      "スズメ",
+      "ツバメ"
+    ],
+    "explanation": "eagle は 「イーグル」と {読|よ}むよ。スポーツの チーム{名|めい}にも {使|つか}われるね。",
+    "warn": "出典：和英辞典 JMdict 1562630（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3208",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "{絵本|えほん}に {出|で}て くる a wizard。どんな {人|ひと}？",
+    "correct": "{魔法使|まほうつか}い",
+    "wrong": [
+      "{王子|おうじ}さま",
+      "{船乗|ふなの}り",
+      "{旅|たび}の {商人|しょうにん}"
+    ],
+    "explanation": "wizard は {魔法|まほう}を {使|つか}う {人|ひと}の こと。{物語|ものがたり}では {杖|つえ}を {持|も}って いる ことも あるよ。",
+    "warn": "出典：和英辞典 JMdict 1524240（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3209",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "These eggs are fresh. どんな {卵|たまご}だと {言|い}って いる？",
+    "correct": "{新鮮|しんせん}だ",
+    "wrong": [
+      "{大|おお}きい",
+      "{値段|ねだん}が {安|やす}い",
+      "ゆでて ある"
+    ],
+    "explanation": "fresh は 「{新鮮|しんせん}な」。{取|と}れたての {野菜|やさい}にも {使|つか}えるよ。",
+    "warn": "出典：和英辞典 JMdict 1362100（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3210",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "{本|ほん}の {題名|だいめい}は My First Adventure。「{初|はじ}めての ＿＿」に {入|はい}るのは？",
+    "correct": "{冒険|ぼうけん}",
+    "wrong": [
+      "{料理|りょうり}",
+      "{発表会|はっぴょうかい}",
+      "{買|か}い{物|もの}"
+    ],
+    "explanation": "adventure は 「{冒険|ぼうけん}」。アドベンチャーゲームは {冒険|ぼうけん}を {楽|たの}しむ ゲームだね。",
+    "warn": "出典：和英辞典 JMdict 1519830（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3211",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "a small village を {日本語|にほんご}で {言|い}うと 「{小|ちい}さな ＿＿」。{入|はい}るのは？",
+    "correct": "{村|むら}",
+    "wrong": [
+      "{島|しま}",
+      "{湖|みずうみ}",
+      "{港|みなと}"
+    ],
+    "explanation": "village は {家|いえ}が {集|あつ}まって いる {小|ちい}さな {集落|しゅうらく}の ことだよ。",
+    "warn": "出典：和英辞典 JMdict 1406820（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3212",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "I caught a huge fish. {釣|つ}れた {魚|さかな}の {大|おお}きさは？",
+    "correct": "とても {大|おお}きい",
+    "wrong": [
+      "やや {大|おお}きい",
+      "やや {小|ちい}さい",
+      "とても {小|ちい}さい"
+    ],
+    "explanation": "huge は、ただ {大|おお}きい だけで なく、びっくりするほど {大|おお}きい ことを {表|あらわ}すよ。",
+    "warn": "出典：和英辞典 JMdict 1232180（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3213",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "{写真|しゃしん}を {見|み}せながら This is my daughter. {誰|だれ}を {紹介|しょうかい}した？",
+    "correct": "{娘|むすめ}",
+    "wrong": [
+      "{妹|いもうと}",
+      "{母|はは}",
+      "{孫|まご}"
+    ],
+    "explanation": "daughter は {自分|じぶん}の {子|こ}どもの うち、{女|おんな}の {子|こ}の ことだよ。{息子|むすこ}なら son だよ。",
+    "warn": "出典：和英辞典 JMdict 1531190（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3214",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "{誕生日|たんじょうび}パーティーの invitation が {届|とど}いたよ。どんな {手紙|てがみ}？",
+    "correct": "「{来|き}てね」と {誘|さそ}う",
+    "wrong": [
+      "お{礼|れい}を {伝|つた}える",
+      "{欠席|けっせき}を {知|し}らせる",
+      "{中止|ちゅうし}を {知|し}らせる"
+    ],
+    "explanation": "invitation は ここでは 「{招待状|しょうたいじょう}」。{人|ひと}を {招|まね}く ときに {送|おく}るよ。",
+    "warn": "出典：和英辞典 JMdict 1349630（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3215",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "「{正直|しょうじき}な {子|こ}」は {英語|えいご}で an ＿＿ child。{入|はい}るのは？",
+    "correct": "honest",
+    "wrong": [
+      "active",
+      "angry",
+      "excited"
+    ],
+    "explanation": "honest は 「{正直|しょうじき}な」。{最初|さいしょ}の h は {発音|はつおん}しないので、{前|まえ}に a では なく an を {付|つ}けるよ。",
+    "warn": "出典：和英辞典 JMdict 1377590（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3216",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "We walked along the river. {川|かわ}の {近|ちか}くで どう {歩|ある}いた？",
+    "correct": "{川|かわ}に {沿|そ}って",
+    "wrong": [
+      "{川|かわ}を {横切|よこぎ}って",
+      "{川|かわ}から {離|はな}れて",
+      "{川|かわ}に {向|む}かって"
+    ],
+    "explanation": "along は {道|みち}や {川|かわ}などに {沿|そ}って {進|すす}む ときに {使|つか}うよ。",
+    "warn": "出典：和英辞典 JMdict 1176710（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3217",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "Reading is a habit of mine. {読書|どくしょ}について {何|なん}と {言|い}った？",
+    "correct": "{習慣|しゅうかん}に なって いる",
+    "wrong": [
+      "これから {始|はじ}めたい",
+      "{苦手|にがて}だから {避|さ}ける",
+      "{昨日|きのう}で やめた"
+    ],
+    "explanation": "habit は {繰|く}り{返|かえ}す うちに {身|み}に {付|つ}いた {習慣|しゅうかん}。{良|よ}い {習慣|しゅうかん}は a good habit だよ。",
+    "warn": "出典：和英辞典 JMdict 1333090（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3218",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "Everyone except Ken came. ケンと ほかの {人|ひと}は どう した？",
+    "correct": "ケンだけ {来|こ}なかった",
+    "wrong": [
+      "ケンだけ {来|き}た",
+      "{全員|ぜんいん} {来|き}た",
+      "{誰|だれ}も {来|こ}なかった"
+    ],
+    "explanation": "except は 「〜を {除|のぞ}いて」。ケンを {除|のぞ}いた みんなが {来|き}たんだね。",
+    "warn": "出典：和英辞典 JMdict 1345630（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3219",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "It's nearly noon. いつごろの こと？",
+    "correct": "12{時|じ}の {少|すこ}し {前|まえ}",
+    "wrong": [
+      "12{時|じ}の {少|すこ}し {後|あと}",
+      "12{時|じ}の 2{時間前|じかんまえ}",
+      "12{時|じ}の 2{時間後|じかんご}"
+    ],
+    "explanation": "nearly は 「ほとんど」、noon は 「{正午|しょうご}」。もうすぐ お{昼|ひる}の 12{時|じ}に なるよ。",
+    "warn": "出典：和英辞典 JMdict 1522050（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3220",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "{地図|ちず}に a deep valley と {書|か}いて あるよ。{深|ふか}いのは？",
+    "correct": "{谷|たに}",
+    "wrong": [
+      "{湖|みずうみ}",
+      "{海|うみ}",
+      "{井戸|いど}"
+    ],
+    "explanation": "valley は {山|やま}や {丘|おか}に {挟|はさ}まれた {低|ひく}い {土地|とち}。{川|かわ}が {流|なが}れて いる ことも あるよ。",
+    "warn": "出典：和英辞典 JMdict 1581590（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3221",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "I look after my little sister. {妹|いもうと}の ために するのは？",
+    "correct": "{世話|せわ}を する",
+    "wrong": [
+      "{写真|しゃしん}を {撮|と}る",
+      "{歌|うた}を {作|つく}る",
+      "{絵|え}を {描|か}く"
+    ],
+    "explanation": "look after は 「{面倒|めんどう}を {見|み}る」。{人|ひと}だけで なく、ペットの {世話|せわ}にも {使|つか}うよ。",
+    "warn": "出典：和英辞典 JMdict 2134390（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3222",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "The town faces a water shortage. {町|まち}で {起|お}きて いるのは？",
+    "correct": "{水|みず}が {足|た}りない",
+    "wrong": [
+      "{水|みず}が {濁|にご}って いる",
+      "{水道代|すいどうだい}が {上|あ}がった",
+      "{水道管|すいどうかん}が {壊|こわ}れた"
+    ],
+    "explanation": "shortage は {必要|ひつよう}な {量|りょう}に {足|た}りない こと。water shortage は 「{水不足|みずぶそく}」だよ。",
+    "warn": "出典：和英辞典 JMdict 1493700（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3223",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "She came up with a plan. {計画|けいかく}を どう した？",
+    "correct": "{思|おも}い{付|つ}いた",
+    "wrong": [
+      "{取|と}りやめた",
+      "{先送|さきおく}りに した",
+      "{秘密|ひみつ}に した"
+    ],
+    "explanation": "come up with は {考|かんが}えなどを {思|おも}い{付|つ}く こと。came は come の {過去|かこ}の {形|かたち}だよ。",
+    "warn": "出典：和英辞典 JMdict 1590840（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3224",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "We took a cautious approach. どんな {進|すす}め{方|かた}を {選|えら}んだ？",
+    "correct": "{慎重|しんちょう}に {進|すす}める",
+    "wrong": [
+      "{強引|ごういん}に {進|すす}める",
+      "{勘|かん}だけで {進|すす}める",
+      "{大急|おおいそ}ぎで {進|すす}める"
+    ],
+    "explanation": "cautious は {失敗|しっぱい}や {危険|きけん}が ないよう、よく {気|き}を {付|つ}ける ことを {表|あらわ}すよ。",
+    "warn": "出典：和英辞典 JMdict 1361110（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-3225",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "We accomplished our goal. {目標|もくひょう}について {何|なん}と {言|い}った？",
+    "correct": "{達成|たっせい}した",
+    "wrong": [
+      "{変更|へんこう}した",
+      "{見失|みうしな}った",
+      "{仲間|なかま}に {伝|つた}えた"
+    ],
+    "explanation": "accomplish は 「やり{遂|と}げる」。{目指|めざ}して いた ことが できたんだね。",
+    "warn": "出典：和英辞典 JMdict 1260430（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  }
+]

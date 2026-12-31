@@ -201,7 +201,7 @@ export default defineConfig(({ mode }) => ({
             // 技の作画は独立した描画関数のみ。ゲーム本体の入口と分ける。
             {
               name: 'battle-art',
-              test: /src[\\/]ui[\\/]effects[\\/](spellPaint|maouMagic|maouPaint)\.ts$/,
+              test: /src[\\/]ui[\\/]effects[\\/](spellPaint|maouMagic|maouPaint|enemyPaint|isoBrush|isoCards)\.ts$/,
             },
             // 旧セーブを換算するコードと固定表。現行のゲーム設定に依存せず、入口の肥大化を防ぐ。
             { name: 'save-migration', test: /src[\\/]db[\\/](migrateV9|migrationStatsV9)\.ts$/ },

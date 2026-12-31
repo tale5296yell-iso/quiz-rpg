@@ -1,0 +1,352 @@
+[
+  {
+    "draftId": "draft-geijutsu-4301",
+    "genre": "geijutsu",
+    "stars": 1,
+    "text": "{顔出|かおだ}し{看板|かんばん}で {写真|しゃしん}を {撮|と}るよ。{穴|あな}から {出|だ}すのは？",
+    "correct": "{顔|かお}",
+    "wrong": [
+      "ひじ",
+      "かかと",
+      "おなか"
+    ],
+    "explanation": "{看板|かんばん}の {裏|うら}に {回|まわ}って、{穴|あな}から にっこり。{絵|え}の {中|なか}の {人|ひと}に {変身|へんしん}したような {写真|しゃしん}が {撮|と}れるよ。",
+    "warn": "出典：和英辞典 JMdict 2843148「顔出し看板」・2825927「写真撮影」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-geijutsu-4302",
+    "genre": "geijutsu",
+    "stars": 1,
+    "text": "{赤|あか}い リンゴの {絵|え}を カラーコピーしたよ。{写|うつ}った リンゴの {色|いろ}は？",
+    "correct": "{赤|あか}",
+    "wrong": [
+      "{青|あお}",
+      "{緑|みどり}",
+      "{紫|むらさき}"
+    ],
+    "explanation": "{元|もと}の {絵|え}の {色|いろ}を {写|うつ}し{取|と}るんだ。{緑|みどり}の {葉|は}っぱも {描|か}いて あれば、そちらは {緑|みどり}に なるね。",
+    "warn": "出典：和英辞典 JMdict 2845611「カラーコピー」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-geijutsu-4303",
+    "genre": "geijutsu",
+    "stars": 1,
+    "text": "{劇|げき}の {帽子|ぼうし}に {羽飾|はねかざ}りを {付|つ}けるよ。{何|なに}を {使|つか}う？",
+    "correct": "{鳥|とり}の {羽|はね}",
+    "wrong": [
+      "{貝|かい}の {殻|から}",
+      "{木|き}の {葉|は}",
+      "{花|はな}びら"
+    ],
+    "explanation": "ふわっと した {羽|はね}を {使|つか}うよ。{帽子|ぼうし}の {横|よこ}に {長|なが}い {羽|はね}を {付|つ}けると、お{辞儀|じぎ}を する たびに {揺|ゆ}れるね。",
+    "warn": "出典：和英辞典 JMdict 2839544「羽飾り」・1171680「羽」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-geijutsu-4304",
+    "genre": "geijutsu",
+    "stars": 1,
+    "text": "{動物|どうぶつ}の {写真展|しゃしんてん}に {来|き}たよ。{並|なら}んで いるのは？",
+    "correct": "{動物|どうぶつ}の {写真|しゃしん}",
+    "wrong": [
+      "{動物|どうぶつ}の {折|お}り{紙|がみ}",
+      "{動物|どうぶつ}の {絵本|えほん}",
+      "{動物|どうぶつ}の {人形|にんぎょう}"
+    ],
+    "explanation": "カメラで {撮|と}った {作品|さくひん}を {集|あつ}めて {見|み}せる {会|かい}だよ。{動物|どうぶつ}たちの どんな {表情|ひょうじょう}に {出会|であ}えるかな。",
+    "warn": "出典：和英辞典 JMdict 2647790「写真展」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-geijutsu-4305",
+    "genre": "geijutsu",
+    "stars": 2,
+    "text": "クマの ぬいぐるみを ふっくら させたい。{中|なか}に {詰|つ}めるのは？",
+    "correct": "{綿|わた}",
+    "wrong": [
+      "{小石|こいし}",
+      "ビー{玉|だま}",
+      "{木|き}の {板|いた}"
+    ],
+    "explanation": "{柔|やわ}らかい ものを たっぷり {入|い}れると、{抱|だ}き{締|し}めた ときに ふわふわに なるよ。",
+    "warn": "出典：和英辞典 JMdict 1079890「テディーベア」・1517690「縫いぐるみ」・1533340「綿」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／出典：英語辞典 Princeton WordNet 3.0（data.noun 04399382-n） https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/wordnet.zip"
+  },
+  {
+    "draftId": "draft-geijutsu-4306",
+    "genre": "geijutsu",
+    "stars": 2,
+    "text": "{絵本|えほん}を {買|か}って サイン{会|かい}へ。{作者|さくしゃ}に {何|なに}を {頼|たの}む？",
+    "correct": "{名前|なまえ}を {書|か}いて",
+    "wrong": [
+      "{表紙|ひょうし}を {替|か}えて",
+      "{値段|ねだん}を {付|つ}けて",
+      "{本|ほん}を {包|つつ}んで"
+    ],
+    "explanation": "その {本|ほん}を {作|つく}った {人|ひと}が {自分|じぶん}の {名前|なまえ}を {書|か}いて くれるよ。{宝物|たからもの}に なりそうだね。",
+    "warn": "出典：和英辞典 JMdict 2220910「サイン会」・1056230「サイン」・1427110「著者」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-geijutsu-4307",
+    "genre": "geijutsu",
+    "stars": 2,
+    "text": "{踊|おど}りの {会|かい}の {最後|さいご}は 「{総踊|そうおど}り」。{舞台|ぶたい}に {出|で}るのは？",
+    "correct": "{踊|おど}り{手|て} {全員|ぜんいん}",
+    "wrong": [
+      "{先生|せんせい}だけ",
+      "{代表|だいひょう}の {2人|ふたり}",
+      "{初|はじ}めての {人|ひと}だけ"
+    ],
+    "explanation": "それまで {別々|べつべつ}に {踊|おど}って いた {人|ひと}たちも、ここでは みんなで {一緒|いっしょ}に {踊|おど}るんだ。",
+    "warn": "出典：和英辞典 JMdict 2844680「総踊り」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-geijutsu-4308",
+    "genre": "geijutsu",
+    "stars": 2,
+    "text": "{劇団|げきだん}に {招|まね}かれて {舞台|ぶたい}に 「{客演|きゃくえん}」したよ。どんな {役目|やくめ}？",
+    "correct": "ゲストで {出|で}る",
+    "wrong": [
+      "{客席|きゃくせき}に {案内|あんない}する",
+      "{舞台|ぶたい}の {床|ゆか}を {磨|みが}く",
+      "{衣装|いしょう}を {手直|てなお}しする"
+    ],
+    "explanation": "ふだん その {劇団|げきだん}に いない {人|ひと}が、お{招|まね}きを {受|う}けて お{芝居|しばい}に {出|で}る ことだよ。",
+    "warn": "出典：和英辞典 JMdict 1226680「客演」・2668320「ゲスト出演」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-geijutsu-4309",
+    "genre": "geijutsu",
+    "stars": 2,
+    "text": "{演奏会|えんそうかい}の {衣装|いしょう}に {蝶|ちょう}ネクタイ。どんな {形|かたち}？",
+    "correct": "リボンの {形|かたち}",
+    "wrong": [
+      "{細長|ほそなが}い {帯|おび}の {形|かたち}",
+      "{丸|まる}い {輪|わ}の {形|かたち}",
+      "{星|ほし}の {形|かたち}"
+    ],
+    "explanation": "{襟元|えりもと}に {左右|さゆう}の {輪|わ}が {並|なら}ぶよ。チョウが {羽|はね}を {広|ひろ}げたように {見|み}えるね。",
+    "warn": "出典：和英辞典 JMdict 2056110「蝶ネクタイ」・1838780「蝶結び」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／出典：英語辞典 Princeton WordNet 3.0（data.noun 02883205-n） https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/wordnet.zip"
+  },
+  {
+    "draftId": "draft-geijutsu-4310",
+    "genre": "geijutsu",
+    "stars": 2,
+    "text": "ポスターに 「{飾|かざ}り{文字|もじ}」を {使|つか}うよ。「あ」を どうする？",
+    "correct": "{線|せん}に {花|はな}を {描|か}く",
+    "wrong": [
+      "{逆|ぎゃく}さまに {読|よ}む",
+      "カタカナに {直|なお}す",
+      "{別|べつ}の {字|じ}に {替|か}える"
+    ],
+    "explanation": "{字|じ}の {線|せん}を {花|はな}や {葉|は}っぱに {見立|みた}てるなど、{字|じ}そのものに {模様|もよう}を {付|つ}けて {楽|たの}しむんだ。",
+    "warn": "出典：和英辞典 JMdict 2788990「飾り文字」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-geijutsu-4311",
+    "genre": "geijutsu",
+    "stars": 3,
+    "text": "{映画|えいが}の {結末|けつまつ}に 「どんでん{返|がえ}し」が あったよ。どうなった？",
+    "correct": "{予想外|よそうがい}の {展開|てんかい}に なった",
+    "wrong": [
+      "{予想|よそう}どおりに {終|お}わった",
+      "{冒頭|ぼうとう}の {場面|ばめん}に {戻|もど}った",
+      "{最後|さいご}まで {音|おと}が なかった"
+    ],
+    "explanation": "お{話|はなし}の {流|なが}れが {急|きゅう}に {変|か}わって、{思|おも}っても みなかった {結末|けつまつ}に なるんだ。",
+    "warn": "出典：和英辞典 JMdict 1950090「どんでん返し」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-geijutsu-4312",
+    "genre": "geijutsu",
+    "stars": 3,
+    "text": "{展覧会|てんらんかい}に {実物大|じつぶつだい}の キリンの {像|ぞう}が あるよ。{本物|ほんもの}と {比|くら}べた {高|たか}さは？",
+    "correct": "{同|おな}じ",
+    "wrong": [
+      "{半分|はんぶん}",
+      "2{倍|ばい}",
+      "10{分|ぶん}の1"
+    ],
+    "explanation": "{本物|ほんもの}と {同|おな}じ {大|おお}きさで {作|つく}って あるんだ。{隣|となり}に {立|た}てば、{背|せ}の {高|たか}さを {実感|じっかん}できるね。",
+    "warn": "出典：和英辞典 JMdict 1706230「実物大」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-geijutsu-4313",
+    "genre": "geijutsu",
+    "stars": 3,
+    "text": "ドレスの {袖|そで}に {付|つ}ける レース。どんな {布|ぬの}？",
+    "correct": "{網目模様|あみめもよう}の {布|ぬの}",
+    "wrong": [
+      "{毛足|けあし}の {長|なが}い {布|ぬの}",
+      "{綿|わた}を {挟|はさ}んだ {厚|あつ}い {布|ぬの}",
+      "{水|みず}を はじく {厚|あつ}い {布|ぬの}"
+    ],
+    "explanation": "{細|ほそ}い {糸|いと}で {花|はな}や {葉|は}などの {模様|もよう}を {作|つく}るよ。{糸|いと}と {糸|いと}の {間|あいだ}から {向|む}こうが {透|す}けて {見|み}えるんだ。",
+    "warn": "出典：和英辞典 JMdict 2848479「レース」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／出典：英語辞典 Open English Wordnet（03636468-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml"
+  },
+  {
+    "draftId": "draft-geijutsu-4314",
+    "genre": "geijutsu",
+    "stars": 3,
+    "text": "エオリアンハープは、{人|ひと}が {弾|ひ}かなくても {鳴|な}るよ。{弦|げん}を {震|ふる}わせるのは？",
+    "correct": "{風|かぜ}",
+    "wrong": [
+      "{光|ひかり}",
+      "{磁石|じしゃく}",
+      "{歯車|はぐるま}"
+    ],
+    "explanation": "{弦|げん}の {間|あいだ}を {空気|くうき}が {流|なが}れると、{弦|げん}が {震|ふる}えて {音|おと}が {出|で}るんだ。{風|かぜ}が {演奏家|えんそうか}に なる {楽器|がっき}だね。",
+    "warn": "出典：英語辞典 Princeton WordNet 3.0（data.noun 02682407-n） https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/wordnet.zip"
+  },
+  {
+    "draftId": "draft-geijutsu-4315",
+    "genre": "geijutsu",
+    "stars": 3,
+    "text": "ある ピアニストの {伝記映画|でんきえいが}。{物語|ものがたり}の {中心|ちゅうしん}は？",
+    "correct": "その {人|ひと}の {歩|あゆ}み",
+    "wrong": [
+      "ピアノの {作|つく}り{方|かた}",
+      "{音楽室|おんがくしつ}の {設計|せっけい}",
+      "{楽譜|がくふ}の {読|よ}み{方|かた}"
+    ],
+    "explanation": "{実際|じっさい}に いた {人|ひと}の {歩|あゆ}みを {描|えが}くよ。{幼|おさな}い ころの {練習|れんしゅう}や {初|はじ}めての {演奏会|えんそうかい}も、{物語|ものがたり}に なるね。",
+    "warn": "出典：和英辞典 JMdict 2826712「伝記映画」・1441960「伝記」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-geijutsu-4316",
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "「くんち」で {龍|じゃ}{踊|おど}りが {披露|ひろう}される {町|まち}は？",
+    "correct": "{長崎|ながさき}",
+    "wrong": [
+      "{金沢|かなざわ}",
+      "{仙台|せんだい}",
+      "{高松|たかまつ}"
+    ],
+    "explanation": "この {踊|おど}りの {名前|なまえ}では、「{龍|りゅう}」の {字|じ}を 「じゃ」と {読|よ}むよ。{空想|くうそう}の {生|い}き{物|もの}の {竜|りゅう}が {踊|おど}るんだ。",
+    "warn": "出典：和英辞典 JMdict 2848485「龍踊り」・1429970「長崎県」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-geijutsu-4317",
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{画家|がか} ユトリロは、どの {都市|とし}の {街角|まちかど}を {描|えが}いて {有名|ゆうめい}に なった？",
+    "correct": "パリ",
+    "wrong": [
+      "ローマ",
+      "マドリード",
+      "ウィーン"
+    ],
+    "explanation": "1883{年|ねん}に {生|う}まれた フランスの {画家|がか}だよ。{絵|え}の {中|なか}の {道|みち}を {歩|ある}く つもりで、{街並|まちな}みを {眺|なが}めて みよう。",
+    "warn": "出典：英語辞典 Princeton WordNet 3.0（data.noun 11358225-n） https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/wordnet.zip"
+  },
+  {
+    "draftId": "draft-geijutsu-4318",
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "ニコロ・アマティが {製作|せいさく}した {楽器|がっき}は？",
+    "correct": "バイオリン",
+    "wrong": [
+      "トランペット",
+      "クラリネット",
+      "オルガン"
+    ],
+    "explanation": "{作|つく}った {人|ひと}の {名|な}を {取|と}って、アマティ{一族|いちぞく}が {手掛|てが}けた バイオリンを 「アマティ」と {呼|よ}ぶ ことも あるよ。",
+    "warn": "出典：英語辞典 Princeton WordNet 3.0（data.noun 02700895-n） https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/wordnet.zip"
+  },
+  {
+    "draftId": "draft-geijutsu-4319",
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "アメリカの {画家|がか} ウィンスロー・ホーマーは どんな {風景画|ふうけいが}で {有名|ゆうめい}？",
+    "correct": "{海|うみ}の {絵|え}",
+    "wrong": [
+      "{砂漠|さばく}の {絵|え}",
+      "{大都会|だいとかい}の {絵|え}",
+      "{雪山|ゆきやま}の {絵|え}"
+    ],
+    "explanation": "1836{年|ねん}に {生|う}まれた {画家|がか}だよ。{波|なみ}や {水|みず}の {色|いろ}を {見|み}ると、どんな {海|うみ}を {描|か}いたのか {想像|そうぞう}が {膨|ふく}らむね。",
+    "warn": "出典：英語辞典 Princeton WordNet 3.0（data.noun 11057548-n） https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/wordnet.zip"
+  },
+  {
+    "draftId": "draft-geijutsu-4320",
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "フランスの プロバンス{地方|ちほう}の {踊|おど}り 「ファランドール」。{踊|おど}る {人|ひと}は どうする？",
+    "correct": "みんなで {手|て}を つなぐ",
+    "wrong": [
+      "{1人|ひとり}ずつ {交代|こうたい}で {踊|おど}る",
+      "{背中|せなか}を {合|あ}わせて {踊|おど}る",
+      "{2人|ふたり}ずつ {向|む}かい{合|あ}う"
+    ],
+    "explanation": "つないだ {手|て}を {離|はな}さずに {動|うご}いて、{列|れつ}の {形|かたち}を {次々|つぎつぎ}に {変|か}えるよ。{活気|かっき}の ある {踊|おど}りなんだ。",
+    "warn": "出典：英語辞典 Princeton WordNet 3.0（data.noun 00532896-n） https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/wordnet.zip"
+  },
+  {
+    "draftId": "draft-geijutsu-4321",
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{箏曲|そうきょく}で、{歌|うた}と {歌|うた}の {間|あいだ}に {入|はい}る {長|なが}い {器楽|きがく}の {部分|ぶぶん}を {何|なん}と {言|い}う？",
+    "correct": "{手事|てごと}",
+    "wrong": [
+      "{前奏|ぜんそう}",
+      "{後奏|こうそう}",
+      "{序曲|じょきょく}"
+    ],
+    "explanation": "{歌声|うたごえ}が {途切|とぎ}れて、{楽器|がっき}の {音|おと}だけが {続|つづ}くよ。この {長|なが}い {間奏|かんそう}が {曲|きょく}の {聴|き}きどころに なるんだ。",
+    "warn": "出典：和英辞典 JMdict 2779060「手事」・1889480「箏曲」・2732640「間奏」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-geijutsu-4322",
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{近代|きんだい}の {和声理論|わせいりろん}の {基礎|きそ}を {築|きず}いた、フランスの オペラ{作曲家|さっきょくか}は？",
+    "correct": "ラモー",
+    "wrong": [
+      "ビゼー",
+      "リュリ",
+      "グノー"
+    ],
+    "explanation": "1683{年|ねん}に {生|う}まれた {作曲家|さっきょくか}だよ。{音|おと}の {重|かさ}なりを どう {考|かんが}えるか、{書物|しょもつ}に まとめたんだ。",
+    "warn": "出典：和英辞典 JMdict 1651350「和声」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／出典：英語辞典 Princeton WordNet 3.0（data.noun 11252915-n） https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/wordnet.zip"
+  },
+  {
+    "draftId": "draft-geijutsu-4323",
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{深|ふか}い {影|かげ}を {描|えが}き、シュルレアリスムに {影響|えいきょう}を {与|あた}えた キリコ。{生|う}まれた {国|くに}は？",
+    "correct": "ギリシャ",
+    "wrong": [
+      "イタリア",
+      "フランス",
+      "スペイン"
+    ],
+    "explanation": "イタリアの {画家|がか}として {知|し}られるけれど、{生|う}まれたのは ギリシャだよ。{絵|え}には {荒涼|こうりょう}と した {風景|ふうけい}が {登場|とうじょう}するんだ。",
+    "warn": "出典：英語辞典 Princeton WordNet 3.0（data.noun 10896255-n） https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/wordnet.zip"
+  },
+  {
+    "draftId": "draft-geijutsu-4324",
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "アメリカの {作曲家|さっきょくか} アイヴズが {活用|かつよう}した 「{多調|たちょう}」。どんな {音楽|おんがく}？",
+    "correct": "{異|こと}なる {調|ちょう}を {重|かさ}ねる",
+    "wrong": [
+      "{同|おな}じ {調|ちょう}を {通|とお}して {使|つか}う",
+      "{調|ちょう}を {順番|じゅんばん}に {変|か}える",
+      "{調|ちょう}を {決|き}めずに {演奏|えんそう}する"
+    ],
+    "explanation": "ある {楽器|がっき}が ハ{長調|ちょうちょう}で、{別|べつ}の {楽器|がっき}が ニ{長調|ちょうちょう}で {同時|どうじ}に {演奏|えんそう}するなど、{違|ちが}う {調|ちょう}を {重|かさ}ねるんだ。",
+    "warn": "出典：和英辞典 JMdict 2829573「多調」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／出典：英語辞典 Princeton WordNet 3.0（data.noun 11075670-n・07025151-n） https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/wordnet.zip"
+  },
+  {
+    "draftId": "draft-geijutsu-4325",
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "フランスの {画家|がか} ドーミエが {市民社会|しみんしゃかい}の {風刺|ふうし}で {名|な}を {上|あ}げたのは どの {版画|はんが}？",
+    "correct": "{石版画|せきはんが}",
+    "wrong": [
+      "{木版画|もくはんが}",
+      "{銅版画|どうはんが}",
+      "{孔版画|こうはんが}"
+    ],
+    "explanation": "1808{年|ねん}に {生|う}まれた {画家|がか}だよ。{人々|ひとびと}の {暮|く}らしに {見|み}られる おかしさを、リトグラフで {表|あらわ}したんだ。",
+    "warn": "出典：和英辞典 JMdict 1382770「石版画」・1499860「風刺」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／出典：英語辞典 Princeton WordNet 3.0（data.noun 10923521-n） https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/wordnet.zip"
+  }
+]

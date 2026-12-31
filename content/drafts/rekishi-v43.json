@@ -1,0 +1,366 @@
+[
+  {
+    "draftId": "draft-rekishi-4301",
+    "genre": "rekishi",
+    "stars": 1,
+    "text": "{昔|むかし}の {町|まち}に 「{金魚売|きんぎょう}り」が {来|き}たよ。{売|う}って いるのは？",
+    "correct": "キンギョ",
+    "wrong": [
+      "カナリア",
+      "ウサギ",
+      "コオロギ"
+    ],
+    "explanation": "{小|ちい}さな {魚|さかな}を {売|う}りに {来|き}たんだね。{家|いえ}で {泳|およ}がせて {楽|たの}しむ ための {器|うつわ}に 「{金魚鉢|きんぎょばち}」が あるよ。",
+    "warn": "出典：和英辞典 JMdict 2097170「金魚売り」・1242750「金魚」・1682340「金魚鉢」・1174340「泳ぐ」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rekishi-4302",
+    "genre": "rekishi",
+    "stars": 1,
+    "text": "お{正月|しょうがつ}の 「{初笑|はつわら}い」。どんな {様子|ようす}？",
+    "correct": "にこにこ",
+    "wrong": [
+      "しくしく",
+      "ぷんぷん",
+      "すやすや"
+    ],
+    "explanation": "{新|あたら}しい {年|とし}に なって {初|はじ}めて {笑|わら}う ことだよ。{面白|おもしろ}い {話|はなし}で みんなが {笑顔|えがお}に なると いいね。",
+    "warn": "出典：和英辞典 JMdict 2714270「初笑い」・1362290「新年」・1351360「笑う」・1351400「笑顔」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rekishi-4303",
+    "genre": "rekishi",
+    "stars": 1,
+    "text": "{昔|むかし}からの {芸|げい} 「{水芸|みずげい}」。ぴゅっと {噴|ふ}き{出|だ}すのは？",
+    "correct": "{水|みず}",
+    "wrong": [
+      "{砂|すな}",
+      "{紙吹雪|かみふぶき}",
+      "{煙|けむり}"
+    ],
+    "explanation": "{勢|いきお}いよく {水|みず}が {飛|と}び{出|だ}す {芸|げい}だよ。{近|ちか}くに いたら しぶきが {飛|と}んで きそうだね。",
+    "warn": "出典：和英辞典 JMdict 1736980「水芸」・2011650「水しぶき」・1442260「伝統」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rekishi-4304",
+    "genre": "rekishi",
+    "stars": 1,
+    "text": "{昔|むかし}、{長|なが}い {手紙|てがみ}を {書|か}くのに {使|つか}ったのは？",
+    "correct": "{巻紙|まきがみ}",
+    "wrong": [
+      "{風呂敷|ふろしき}",
+      "{手|て}ぬぐい",
+      "お{盆|ぼん}"
+    ],
+    "explanation": "くるくると {巻|ま}いた {長|なが}い {紙|かみ}だよ。{書|か}きたい ことが たくさん あったら、{少|すこ}しずつ {広|ひろ}げて {書|か}けるね。",
+    "warn": "出典：和英辞典 JMdict 1665480「巻紙」・1327720「手紙」・1578500「古文書」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rekishi-4305",
+    "genre": "rekishi",
+    "stars": 2,
+    "text": "テレビゲームの {歴史|れきし}を たどろう。「レトロゲーム」は どれ？",
+    "correct": "{昔|むかし}の ゲーム",
+    "wrong": [
+      "{未来|みらい}の ゲーム",
+      "{体育館|たいいくかん}での {試合|しあい}",
+      "{校庭|こうてい}での {競走|きょうそう}"
+    ],
+    "explanation": "ずっと {前|まえ}に {作|つく}られた ゲームだよ。お{父|とう}さんや お{母|かあ}さんも {子供|こども}の ころに {遊|あそ}んだかも しれないね。",
+    "warn": "出典：和英辞典 JMdict 2830222「レトロゲーム」・1080520「テレビゲーム」・1542160「遊ぶ」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rekishi-4306",
+    "genre": "rekishi",
+    "stars": 2,
+    "text": "{昔|むかし}からの おもちゃ 「{知恵|ちえ}の {輪|わ}」。どんな {遊|あそ}び？",
+    "correct": "{絡|から}んだ {輪|わ}を {外|はず}す",
+    "wrong": [
+      "{輪|わ}を {棒|ぼう}に {投|な}げる",
+      "{輪|わ}を {腰|こし}で {回|まわ}す",
+      "{輪|わ}を {足|あし}で {蹴|け}る"
+    ],
+    "explanation": "{曲|ま}げた {針金|はりがね}などを {組|く}み{合|あ}わせた パズルだよ。{力|ちから}を {入|い}れるより、どの {向|む}きに {動|うご}かすかを {考|かんが}えるんだ。",
+    "warn": "出典：和英辞典 JMdict 2019720「知恵の輪」・1101530「パズル」・1366250「針金」・1203270「外す」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rekishi-4308",
+    "genre": "rekishi",
+    "stars": 2,
+    "text": "{映画|えいが}の 「{時代劇|じだいげき}」。{舞台|ぶたい}に ぴったりなのは？",
+    "correct": "{江戸時代|えどじだい}の {町|まち}",
+    "wrong": [
+      "{未来|みらい}の {月面基地|げつめんきち}",
+      "{現代|げんだい}の コンビニ",
+      "{現代|げんだい}の {空港|くうこう}"
+    ],
+    "explanation": "{昔|むかし}の {人|ひと}たちの お{話|はなし}だよ。{町|まち}を {歩|ある}く {人|ひと}の {服装|ふくそう}や、{道|みち}に {並|なら}ぶ お{店|みせ}にも {注目|ちゅうもく}して みよう。",
+    "warn": "出典：和英辞典 JMdict 1316310「時代劇」・1934520「現代劇」・1279890「江戸時代」・1499150「舞台」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rekishi-4309",
+    "genre": "rekishi",
+    "stars": 2,
+    "text": "{昔|むかし}からの {和服|わふく} 「じゅばん」は どこに {着|き}る？",
+    "correct": "{着物|きもの}の {下|した}",
+    "wrong": [
+      "{羽織|はおり}の {上|うえ}",
+      "{足袋|たび}の {上|うえ}",
+      "{帽子|ぼうし}の {下|した}"
+    ],
+    "explanation": "{着物|きもの}を {着|き}る {前|まえ}に、{袖|そで}に {腕|うで}を {通|とお}すよ。{服|ふく}の {下|した}に {着|き}る シャツのような {役目|やくめ}だね。",
+    "warn": "出典：和英辞典 JMdict 1572490「襦袢」・1423240「着物」・1476500「肌着」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rekishi-4310",
+    "genre": "rekishi",
+    "stars": 2,
+    "text": "{昔|むかし}の {本|ほん}を {探|さが}しに 「{古本市|ふるほんいち}」へ。どんな {催|もよお}し？",
+    "correct": "{本|ほん}の {売|う}り{買|か}い",
+    "wrong": [
+      "{本|ほん}の {読|よ}み{聞|き}かせ",
+      "{絵本|えほん}の {作|つく}り{方|かた}{教室|きょうしつ}",
+      "{本|ほん}の {感想|かんそう}の {発表会|はっぴょうかい}"
+    ],
+    "explanation": "{誰|だれ}かが {読|よ}んだ {本|ほん}が ずらりと {並|なら}ぶよ。{昔|むかし}の {町|まち}の {様子|ようす}が {分|わ}かる {本|ほん}も {見|み}つかるかも しれないね。",
+    "warn": "出典：和英辞典 JMdict 2831634「古本市」・1578510「古本」・1424180「中古品」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rekishi-4311",
+    "genre": "rekishi",
+    "stars": 3,
+    "text": "{日本|にほん}の {歴史|れきし}の {本|ほん}で 「{徳川時代|とくがわじだい}」と あるのは、どの {時代|じだい}？",
+    "correct": "{江戸時代|えどじだい}",
+    "wrong": [
+      "{平安時代|へいあんじだい}",
+      "{大正時代|たいしょうじだい}",
+      "{奈良時代|ならじだい}"
+    ],
+    "explanation": "{江戸|えど}と いう {地名|ちめい}の {代|か}わりに、{将軍|しょうぐん}を {代々|だいだい} {務|つと}めた {家|いえ}の {名前|なまえ}で {呼|よ}んで いるんだ。",
+    "warn": "出典：和英辞典 JMdict 2205650「徳川時代」・1279890「江戸時代」・1506990「平安時代」・1414260「大正時代」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rekishi-4312",
+    "genre": "rekishi",
+    "stars": 3,
+    "text": "{昔|むかし}の 「{肥前|ひぜん}の {国|くに}」。その {大部分|だいぶぶん}は どの 2{県|けん}に またがる？",
+    "correct": "{佐賀県|さがけん}と {長崎県|ながさきけん}",
+    "wrong": [
+      "{岡山県|おかやまけん}と {広島県|ひろしまけん}",
+      "{長野県|ながのけん}と {山梨県|やまなしけん}",
+      "{石川県|いしかわけん}と {富山県|とやまけん}"
+    ],
+    "explanation": "{九州|きゅうしゅう}に あった {国|くに}だよ。{昔|むかし}の {国|くに}の {境|さかい}と {県|けん}の {境|さかい}は、ぴったり {重|かさ}なるとは {限|かぎ}らないね。",
+    "warn": "出典：和英辞典 JMdict 2845181「肥前」・1290710「佐賀県」・1429970「長崎県」・1243710「九州」・2521510「旧国名」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rekishi-4313",
+    "genre": "rekishi",
+    "stars": 3,
+    "text": "{江戸時代|えどじだい}の 「{一分銀|いちぶぎん}」。{正面|しょうめん}から {見|み}ると どんな {形|かたち}？",
+    "correct": "{長方形|ちょうほうけい}",
+    "wrong": [
+      "{円形|えんけい}",
+      "{三角形|さんかくけい}",
+      "{六角形|ろっかくけい}"
+    ],
+    "explanation": "{四角|しかく}い {銀貨|ぎんか}だよ。{一分|いちぶ}は {一両|いちりょう}の {4分|よんぶん}の1だから、4{枚|まい}を {合|あ}わせると {一両|いちりょう}に なるね。",
+    "warn": "出典：和英辞典 JMdict 1587350「一分銀」・1243450「銀貨」・1430130「長方形」・1167320「一両」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rekishi-4314",
+    "genre": "rekishi",
+    "stars": 3,
+    "text": "{古代|こだい}ギリシャの プラトンに {学|まな}び、アレクサンドロス{大王|だいおう}の {先生|せんせい}に なったのは？",
+    "correct": "アリストテレス",
+    "wrong": [
+      "ソクラテス",
+      "ピタゴラス",
+      "アルキメデス"
+    ],
+    "explanation": "プラトンの {先生|せんせい}は ソクラテスだよ。{先生|せんせい}から {弟子|でし}へと つないで いくと、4{人|にん}が {一列|いちれつ}に {並|なら}ぶね。",
+    "warn": "出典：英語辞典 Princeton WordNet 3.0（data.noun 11239271-n Plato、10822338-n Aristotle、10812360-n Alexander） https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/wordnet.zip"
+  },
+  {
+    "draftId": "draft-rekishi-4315",
+    "genre": "rekishi",
+    "stars": 3,
+    "text": "{古代|こだい}の アレクサンドリアに あった 「ファロスの {塔|とう}」は どんな {建物|たてもの}？",
+    "correct": "{灯台|とうだい}",
+    "wrong": [
+      "{時計台|とけいだい}",
+      "{天文台|てんもんだい}",
+      "{劇場|げきじょう}"
+    ],
+    "explanation": "{地中海|ちちゅうかい}に {面|めん}した エジプトの {港町|みなとまち}だよ。{高|たか}い {塔|とう}が、{海|うみ}を {行|い}く {船|ふね}の {目印|めじるし}に なったんだ。",
+    "warn": "出典：英語辞典 Princeton WordNet 3.0（data.noun 04461148-n Tower of Pharos、08898187-n Alexandria） https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/wordnet.zip ／ 和英辞典 JMdict 1448730「灯台」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rekishi-4316",
+    "genre": "rekishi",
+    "stars": 4,
+    "text": "フランスの ジャカールが {発明|はつめい}した {織機|しょっき}。{自動|じどう}で できるように なったのは？",
+    "correct": "{複雑|ふくざつ}な {模様|もよう}を {作|つく}る",
+    "wrong": [
+      "{綿|わた}から {糸|いと}を {作|つく}る",
+      "{布|ぬの}を {裁断|さいだん}する",
+      "{糸|いと}を {染|そ}める"
+    ],
+    "explanation": "{色|いろ}とりどりの {糸|いと}を {使|つか}えば、{布|ぬの}を {織|お}りながら {絵|え}のような {模様|もよう}を {作|つく}れるよ。「ジャカード{織|お}り」と {呼|よ}ばれるんだ。",
+    "warn": "出典：英語辞典 Princeton WordNet 3.0（data.noun 11078203-n Jacquard、03591592-n Jacquard loom、03591798-n jacquard） https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/wordnet.zip ／ 和英辞典 JMdict 1357430「織機」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rekishi-4317",
+    "genre": "rekishi",
+    "stars": 4,
+    "text": "{岡山県|おかやまけん}の {北東部|ほくとうぶ}に {当|あ}たる {地域|ちいき}の {旧国名|きゅうこくめい}は？",
+    "correct": "{美作|みまさか}",
+    "wrong": [
+      "{大隅|おおすみ}",
+      "{河内|かわち}",
+      "{越中|えっちゅう}"
+    ],
+    "explanation": "「{美作|みまさか}の {国|くに}」と {読|よ}むよ。{昔|むかし}の {地図|ちず}で 「{河内|かわち}の {国|くに}」を {探|さが}すなら、{大阪府|おおさかふ}の {東部|とうぶ}を {見|み}て みよう。",
+    "warn": "出典：和英辞典 JMdict 2845180「美作」・2835609「大隅」・2845043「河内」・2845182「越中」・2521510「旧国名」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rekishi-4318",
+    "genre": "rekishi",
+    "stars": 4,
+    "text": "{歴史書|れきししょ}で、{人物|じんぶつ}ごとに {生涯|しょうがい}を まとめた {部分|ぶぶん}を {持|も}つ {書|か}き{方|かた}は？",
+    "correct": "{紀伝体|きでんたい}",
+    "wrong": [
+      "{編年体|へんねんたい}",
+      "{会話体|かいわたい}",
+      "{書簡体|しょかんたい}"
+    ],
+    "explanation": "{一人|ひとり}ずつの {活躍|かつやく}を まとめて {読|よ}めるよ。{出来事|できごと}が {起|お}きた {順|じゅん}に {書|か}き{進|すす}める {方法|ほうほう}は 「{編年体|へんねんたい}」だよ。",
+    "warn": "出典：和英辞典 JMdict 2430000「紀伝体」・1732470「編年体」・1441960「伝記」・2081380「歴史書」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rekishi-4319",
+    "genre": "rekishi",
+    "stars": 4,
+    "text": "1989{年|ねん}1{月|がつ}{7日|なのか}。{昭和|しょうわ}の {最後|さいご}の {日|ひ}は {昭和|しょうわ}{何年|なんねん}？",
+    "correct": "64{年|ねん}",
+    "wrong": [
+      "61{年|ねん}",
+      "62{年|ねん}",
+      "63{年|ねん}"
+    ],
+    "explanation": "1926{年|ねん}が {昭和元年|しょうわがんねん}だよ。{昭和|しょうわ}64{年|ねん}は 1{週間|しゅうかん}で {終|お}わり、1{月|がつ}{8日|ようか}から {平成|へいせい}に なったんだ。",
+    "warn": "出典：和暦資料 Japanera 2.1.3（japanera/era_data.py の昭和と平成の開始年・開始日） https://pypi.org/project/japanera/2.1.3/ ／ 和英辞典 JMdict 1349820「昭和」・1608110「平成」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rekishi-4320",
+    "genre": "rekishi",
+    "stars": 4,
+    "text": "18{世紀|せいき}に {摂氏|せっし}の {温度計|おんどけい}を {考案|こうあん}した スウェーデンの {天文学者|てんもんがくしゃ}は？",
+    "correct": "セルシウス",
+    "wrong": [
+      "ファーレンハイト",
+      "ケルビン",
+      "ニュートン"
+    ],
+    "explanation": "1701{年|ねん}に {生|う}まれた {人|ひと}だよ。{別|べつ}の {温度|おんど}の {目盛|めも}り 「{華氏|かし}」は、ファーレンハイトの {名|な}に ちなんで いるんだ。",
+    "warn": "出典：英語辞典 Princeton WordNet 3.0（data.noun 10888891-n Celsius、10965151-n Fahrenheit） https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/wordnet.zip ／ 和英辞典 JMdict 1385690「摂氏」・2039850「カ氏」・1183520「温度計」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rekishi-4321",
+    "genre": "rekishi",
+    "stars": 4,
+    "text": "イギリスの {天文学者|てんもんがくしゃ} ウィリアム・ハーシェルが {発見|はっけん}した {惑星|わくせい}は？",
+    "correct": "{天王星|てんのうせい}",
+    "wrong": [
+      "{海王星|かいおうせい}",
+      "{土星|どせい}",
+      "{木星|もくせい}"
+    ],
+    "explanation": "{太陽|たいよう}から {数|かぞ}えて 7{番目|ばんめ}の {惑星|わくせい}だよ。ハーシェルは、{目|め}に {見|み}えない {光|ひかり} 「{赤外線|せきがいせん}」も {発見|はっけん}したんだ。",
+    "warn": "出典：英語辞典 Princeton WordNet 3.0（data.noun 11045898-n William Herschel、09467417-n Uranus） https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/wordnet.zip ／ 和英辞典 JMdict 1438450「天王星」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rekishi-4322",
+    "genre": "rekishi",
+    "stars": 4,
+    "text": "{動植物|どうしょくぶつ}などについて {幅広|はばひろ}く {書|か}いた 『{博物誌|はくぶつし}』の {著者|ちょしゃ}は、{古代|こだい}ローマの {誰|だれ}？",
+    "correct": "{大|だい}プリニウス",
+    "wrong": [
+      "ホラティウス",
+      "キケロ",
+      "タキトゥス"
+    ],
+    "explanation": "{自然|しぜん}についての {百科事典|ひゃっかじてん}のような {本|ほん}だよ。{同|おな}じく {文章|ぶんしょう}を {残|のこ}した {親族|しんぞく}の {小|しょう}プリニウスと {区別|くべつ}するため、「{大|だい}」を {付|つ}けるよ。",
+    "warn": "出典：英語辞典 Princeton WordNet 3.0（data.noun 11239567-n Pliny、11239765-n Pliny the Younger、11060416-n Horace、10897946-n Cicero、11328524-n Tacitus） https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/wordnet.zip"
+  },
+  {
+    "draftId": "draft-rekishi-4323",
+    "genre": "rekishi",
+    "stars": 5,
+    "text": "ケプラーが {惑星|わくせい}の {動|うご}きの {法則|ほうそく}を {見|み}つける もとに なったのは、{誰|だれ}の {観測|かんそく}？",
+    "correct": "ティコ・ブラーエ",
+    "wrong": [
+      "コペルニクス",
+      "ハレー",
+      "プトレマイオス"
+    ],
+    "explanation": "1546{年|ねん}に {生|う}まれた デンマークの {天文学者|てんもんがくしゃ}だよ。{惑星|わくせい}を {観測|かんそく}した {結果|けっか}を、1571{年|ねん}に {生|う}まれた ケプラーが {研究|けんきゅう}したんだ。",
+    "warn": "出典：英語辞典 Princeton WordNet 3.0（data.noun 10861926-n Tycho Brahe、11101986-n Kepler、10909724-n Copernicus、11025326-n Halley、11247413-n Ptolemy） https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/wordnet.zip"
+  },
+  {
+    "draftId": "draft-rekishi-4324",
+    "genre": "rekishi",
+    "stars": 5,
+    "text": "{平安時代|へいあんじだい}が {始|はじ}まった 794{年|ねん}、{日本|にほん}で {使|つか}われて いた {元号|げんごう}は？",
+    "correct": "{延暦|えんりゃく}",
+    "wrong": [
+      "{天応|てんおう}",
+      "{弘仁|こうにん}",
+      "{元禄|げんろく}"
+    ],
+    "explanation": "782{年|ねん}に {天応|てんおう}から {延暦|えんりゃく}に {替|か}わり、806{年|ねん}まで {続|つづ}いたよ。794{年|ねん}は {延暦|えんりゃく}13{年|ねん}に {当|あ}たるね。",
+    "warn": "出典：和暦資料 Japanera 2.1.3（japanera/era_data.py の天応・延暦・弘仁の開始年と終了年） https://pypi.org/project/japanera/2.1.3/ ／ 和英辞典 JMdict 1506990「平安時代」・2090030「天応」・2090040「延暦」・2090050「弘仁」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rekishi-4325",
+    "genre": "rekishi",
+    "stars": 5,
+    "text": "{古代|こだい}ローマで、{全|ぜん}142{巻|かん}にも なる ローマの {歴史|れきし}を {書|か}いたのは？",
+    "correct": "リウィウス",
+    "wrong": [
+      "タキトゥス",
+      "プルタルコス",
+      "ヘロドトス"
+    ],
+    "explanation": "{紀元前|きげんぜん}から {紀元後|きげんご}に かけて {活躍|かつやく}した {歴史家|れきしか}だよ。142{巻|かん}の うち、まとまった {形|かたち}で {伝|つた}わるのは 35{巻|かん}なんだ。",
+    "warn": "出典：英語辞典 Princeton WordNet 3.0（data.noun 11135991-n Livy、11328524-n Tacitus、11240139-n Plutarch、11045569-n Herodotus） https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/wordnet.zip"
+  },
+  {
+    "draftId": "draft-rekishi-4326",
+    "genre": "rekishi",
+    "stars": 2,
+    "text": "{昔|むかし}、{炭|すみ}を {挟|はさ}んで {動|うご}かすのに {使|つか}った {道具|どうぐ}は？",
+    "correct": "{火箸|ひばし}",
+    "wrong": [
+      "{火打|ひう}ち{石|いし}",
+      "{火吹|ひふ}き{竹|だけ}",
+      "{火消|ひけ}し{壺|つぼ}"
+    ],
+    "explanation": "{金属|きんぞく}で できた {長|なが}い {箸|はし}だよ。{火鉢|ひばち}の {中|なか}で、{炭|すみ}の {位置|いち}を {変|か}える ときに {使|つか}ったんだ。",
+    "warn": "出典：和英辞典 JMdict 1194200「火箸」（火鉢などで炭を扱う金属製の長い箸）・1194210「火鉢」・1418480「炭」・1600740「挟む」。誤答は1194110「火打ち石」・1724350「火吹き竹」・1601800「火消し壺」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rekishi-4327",
+    "genre": "rekishi",
+    "stars": 2,
+    "text": "{日本|にほん}の {結婚披露宴|けっこんひろうえん}で、{花嫁|はなよめ}の 「お{色直|いろなお}し」とは？",
+    "correct": "{衣装|いしょう}を {替|か}える こと",
+    "wrong": [
+      "{手紙|てがみ}を {読|よ}む こと",
+      "{花束|はなたば}を {渡|わた}す こと",
+      "ケーキを {切|き}る こと"
+    ],
+    "explanation": "{例|たと}えば、{白|しろ}い {着物|きもの}から 「{色打掛|いろうちかけ}」と いう {色鮮|いろあざ}やかな {着物|きもの}に {着替|きが}えるよ。",
+    "warn": "出典：和英辞典 JMdict 2039920「お色直し」（結婚披露宴などで衣装を替えること）・1483500「披露宴」・1194570「花嫁」・1841550「白無垢」（白い着物）・2625770「色打掛」（色鮮やかな婚礼用の着物）（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  }
+]

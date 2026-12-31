@@ -1,0 +1,352 @@
+[
+  {
+    "draftId": "draft-eigo-4301",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "{注文|ちゅうもん}は 「A hamburger, please.」。どれを {買|か}うの？",
+    "correct": "ハンバーガー",
+    "wrong": [
+      "ホットドッグ",
+      "チキンサンド",
+      "ピザ"
+    ],
+    "explanation": "hamburger は {肉|にく}などを パンで {挟|はさ}んだ ハンバーガーだよ。",
+    "warn": "出典：和英辞典 JMdict 1096860（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4302",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "{旅行|りょこう}の {写真|しゃしん}を album に まとめたよ。どれ？",
+    "correct": "アルバム",
+    "wrong": [
+      "ポスター",
+      "カレンダー",
+      "カード"
+    ],
+    "explanation": "album は {写真|しゃしん}などを {集|あつ}めて おく アルバムだよ。",
+    "warn": "出典：和英辞典 JMdict 1019450（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4303",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "{映画|えいが}の hero の {絵|え}を {描|か}いたよ。{誰|だれ}かな？",
+    "correct": "ヒーロー",
+    "wrong": [
+      "ライバル",
+      "コーチ",
+      "マネージャー"
+    ],
+    "explanation": "hero は {物語|ものがたり}で {活躍|かつやく}する {主人公|しゅじんこう}や {英雄|えいゆう}の ことだよ。",
+    "warn": "出典：和英辞典 JMdict 1103620（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4304",
+    "genre": "eigo",
+    "stars": 1,
+    "text": "「Let's go hiking!」{何|なに}に {誘|さそ}われた？",
+    "correct": "ハイキング",
+    "wrong": [
+      "サイクリング",
+      "キャンプ",
+      "スキー"
+    ],
+    "explanation": "hiking は {山|やま}や {野原|のはら}などを {歩|ある}いて {楽|たの}しむ ハイキングだよ。",
+    "warn": "出典：和英辞典 JMdict 1095040（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4305",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "ホールで orchestra の {演奏|えんそう}を {聞|き}いたよ。どの グループ？",
+    "correct": "オーケストラ",
+    "wrong": [
+      "ロックバンド",
+      "ジャズトリオ",
+      "ギターデュオ"
+    ],
+    "explanation": "orchestra は 「{管弦楽団|かんげんがくだん}」。バイオリンや フルートなど、いろいろな {楽器|がっき}で {演奏|えんそう}するよ。",
+    "warn": "出典：和英辞典 JMdict 1031610（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4306",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "テレビの remote control を {取|と}って。どれを {渡|わた}す？",
+    "correct": "リモコン",
+    "wrong": [
+      "アンテナ",
+      "スピーカー",
+      "イヤホン"
+    ],
+    "explanation": "{離|はな}れた {所|ところ}から {操作|そうさ}する {道具|どうぐ}だよ。{日本語|にほんご}では {短|みじか}くして リモコンだね。",
+    "warn": "出典：和英辞典 JMdict 1143120（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4307",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "パンダの {餌|えさ}に bamboo を {用意|ようい}したよ。どれ？",
+    "correct": "{竹|たけ}",
+    "wrong": [
+      "リンゴ",
+      "ニンジン",
+      "サツマイモ"
+    ],
+    "explanation": "bamboo は 「{竹|たけ}」。{長|なが}く {伸|の}びる {茎|くき}に {節|ふし}が あるよ。",
+    "warn": "出典：和英辞典 JMdict 1422230（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4308",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "コートに ふわりと a snowflake。{何|なに}が {付|つ}いた？",
+    "correct": "{雪|ゆき}の {結晶|けっしょう}",
+    "wrong": [
+      "{鳥|とり}の {羽|はね}",
+      "{桜|さくら}の {花|はな}びら",
+      "タンポポの {綿毛|わたげ}"
+    ],
+    "explanation": "snowflake は {雪|ゆき}の ひとひらの こと。{雪|ゆき}の {結晶|けっしょう}を {表|あらわ}す ときにも {使|つか}うよ。",
+    "warn": "出典：和英辞典 JMdict 2844297（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4309",
+    "genre": "eigo",
+    "stars": 2,
+    "text": "サーカスの clown が {大人気|だいにんき}。どの {人|ひと}？",
+    "correct": "ピエロ",
+    "wrong": [
+      "{空中|くうちゅう}ブランコの {人|ひと}",
+      "{猛獣使|もうじゅうつか}い",
+      "{手品師|てじなし}"
+    ],
+    "explanation": "clown は {面白|おもしろ}い しぐさなどで {人|ひと}を {笑|わら}わせる {道化師|どうけし}だよ。",
+    "warn": "出典：和英辞典 JMdict 1106410（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4310",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "「A pigeon landed here.」ここに {降|お}りた {鳥|とり}は？",
+    "correct": "ハト",
+    "wrong": [
+      "スズメ",
+      "カラス",
+      "ツバメ"
+    ],
+    "explanation": "pigeon は 「ハト」。{町|まち}の {広場|ひろば}に いる ハトにも {使|つか}うよ。",
+    "warn": "出典：和英辞典 JMdict 1478330（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4311",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "「I broke my fishing rod.」{壊|こわ}した {道具|どうぐ}は どれ？",
+    "correct": "{釣|つ}り{竿|ざお}",
+    "wrong": [
+      "{魚|さかな}を {入|い}れる {箱|はこ}",
+      "リール",
+      "{魚|さかな}を すくう {網|あみ}"
+    ],
+    "explanation": "rod は 「{棒|ぼう}」。{魚|さかな}を {釣|つ}る ための {棒|ぼう}だから fishing rod だよ。",
+    "warn": "出典：和英辞典 JMdict 1598150（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4312",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "「Use your brain!」「{使|つか}って」と {言|い}われたのは {体|からだ}の どこ？",
+    "correct": "{脳|のう}",
+    "wrong": [
+      "{筋肉|きんにく}",
+      "{心臓|しんぞう}",
+      "{肺|はい}"
+    ],
+    "explanation": "brain は 「{脳|のう}」。Use your brain! は 「{頭|あたま}を {使|つか}って！」と いう {意味|いみ}だよ。",
+    "warn": "出典：和英辞典 JMdict 1470380（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4313",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "「We found a fossil.」{岩|いわ}の {中|なか}に あったのは？",
+    "correct": "{化石|かせき}",
+    "wrong": [
+      "{宝石|ほうせき}",
+      "{金|きん}の {粒|つぶ}",
+      "{水晶|すいしょう}"
+    ],
+    "explanation": "fossil は {昔|むかし}の {生|い}き{物|もの}の {体|からだ}や {跡|あと}などが {残|のこ}った {化石|かせき}だよ。",
+    "warn": "出典：和英辞典 JMdict 1187210（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4314",
+    "genre": "eigo",
+    "stars": 3,
+    "text": "「I painted a flowerpot.」{色|いろ}を {塗|ぬ}ったのは？",
+    "correct": "{植木鉢|うえきばち}",
+    "wrong": [
+      "{花|はな}ばさみ",
+      "じょうろ",
+      "スコップ"
+    ],
+    "explanation": "flower は 「{花|はな}」、pot は 「{鉢|はち}」。{草花|くさばな}を {植|う}える {鉢|はち}の ことだよ。",
+    "warn": "出典：和英辞典 JMdict 1357380（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4315",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "「Turn the hourglass over.」ひっくり{返|かえ}すのは？",
+    "correct": "{砂時計|すなどけい}",
+    "wrong": [
+      "{虫眼鏡|むしめがね}",
+      "{万華鏡|まんげきょう}",
+      "{写真立|しゃしんた}て"
+    ],
+    "explanation": "hour は 「1{時間|じかん}」だけど、hourglass には {短|みじか}い {時間|じかん}を {計|はか}る {砂時計|すなどけい}も あるんだ。",
+    "warn": "出典：和英辞典 JMdict 1291540（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4316",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "「My older sister is an architect.」お{姉|ねえ}さんの {仕事|しごと}は？",
+    "correct": "{建築家|けんちくか}",
+    "wrong": [
+      "{考古学者|こうこがくしゃ}",
+      "{弁護士|べんごし}",
+      "{芸術家|げいじゅつか}"
+    ],
+    "explanation": "architect は {家|いえ}や ビルなどの {建物|たてもの}を {設計|せっけい}する {建築家|けんちくか}だよ。",
+    "warn": "出典：和英辞典 JMdict 1257510（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4317",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "「I need a bandage.」{救急箱|きゅうきゅうばこ}から {出|だ}すのは？",
+    "correct": "{包帯|ほうたい}",
+    "wrong": [
+      "{体温計|たいおんけい}",
+      "{目薬|めぐすり}",
+      "{消毒液|しょうどくえき}"
+    ],
+    "explanation": "bandage は {傷口|きずぐち}などを {覆|おお}う {包帯|ほうたい}の ことだよ。",
+    "warn": "出典：和英辞典 JMdict 1603360（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4318",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "「We have ten employees.」この {会社|かいしゃ}に {10人|じゅうにん} いるのは？",
+    "correct": "{従業員|じゅうぎょういん}",
+    "wrong": [
+      "{取引先|とりひきさき}の {人|ひと}",
+      "{見学者|けんがくしゃ}",
+      "{応募者|おうぼしゃ}"
+    ],
+    "explanation": "employee は {会社|かいしゃ}などに {雇|やと}われて {働|はたら}く {人|ひと}。{何人|なんにん}も いるので s が {付|つ}いて いるよ。",
+    "warn": "出典：和英辞典 JMdict 1335250（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4319",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "「It's a miracle!」{喜|よろこ}んで いる {人|ひと}の {言葉|ことば}は？",
+    "correct": "{奇跡|きせき}だ！",
+    "wrong": [
+      "{予定|よてい}どおりだ！",
+      "{大発見|だいはっけん}だ！",
+      "{大成功|だいせいこう}だ！"
+    ],
+    "explanation": "miracle は {起|お}こりそうも ないのに {起|お}きた、{驚|おどろ}くような {出来事|できごと}だよ。",
+    "warn": "出典：和英辞典 JMdict 1591250（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4320",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "「Who was the inventor?」この {質問|しつもん}で {知|し}りたいのは どの {人|ひと}？",
+    "correct": "{発明|はつめい}した {人|ひと}",
+    "wrong": [
+      "{修理|しゅうり}した {人|ひと}",
+      "{買|か}い{取|と}った {人|ひと}",
+      "{運転|うんてん}した {人|ひと}"
+    ],
+    "explanation": "inventor は {発明家|はつめいか}だよ。{新|あたら}しい {仕組|しく}みや {道具|どうぐ}を {考|かんが}え{出|だ}す {人|ひと}なんだ。",
+    "warn": "出典：和英辞典 JMdict 1679370（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4321",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「Dew covered the grass.」{朝|あさ}の {草|くさ}を {覆|おお}って いたのは？",
+    "correct": "{露|つゆ}",
+    "wrong": [
+      "{霜|しも}",
+      "{落|お}ち{葉|ば}",
+      "{花粉|かふん}"
+    ],
+    "explanation": "dew は 「{露|つゆ}」。{冷|ひ}えた {草|くさ}などに {付|つ}く {小|ちい}さな {水|みず}の {粒|つぶ}だよ。",
+    "warn": "出典：和英辞典 JMdict 1560070（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4322",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{賞|しょう}を {取|と}った {人|ひと}を {見|み}て 「She's so modest.」。どんな {人|ひと}だと {言|い}った？",
+    "correct": "{謙虚|けんきょ}だ",
+    "wrong": [
+      "{負|ま}けず{嫌|ぎら}いだ",
+      "{堂々|どうどう}として いる",
+      "{気前|きまえ}が いい"
+    ],
+    "explanation": "modest には 「{謙虚|けんきょ}な」と いう {意味|いみ}が あるよ。{自分|じぶん}の {手柄|てがら}を {自慢|じまん}しないんだ。",
+    "warn": "出典：和英辞典 JMdict 1260190（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4323",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「Our profit doubled.」お{店|みせ}で {2倍|にばい}に なったのは？",
+    "correct": "{利益|りえき}",
+    "wrong": [
+      "{売上高|うりあげだか}",
+      "{仕入|しい}れ{値|ね}",
+      "{従業員|じゅうぎょういん}の {数|かず}"
+    ],
+    "explanation": "profit は {売|う}り{上|あ}げから {費用|ひよう}を {引|ひ}いて {残|のこ}る {利益|りえき}の ことだよ。",
+    "warn": "出典：和英辞典 JMdict 1549470（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4324",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「We found a witness.」{事件|じけん}の {捜査|そうさ}で {見|み}つけたのは？",
+    "correct": "{目撃者|もくげきしゃ}",
+    "wrong": [
+      "{容疑者|ようぎしゃ}",
+      "{被害者|ひがいしゃ}",
+      "{警察官|けいさつかん}"
+    ],
+    "explanation": "witness には 「{目撃者|もくげきしゃ}」と いう {意味|いみ}が あるよ。{起|お}きた ことを {見|み}た {人|ひと}だね。",
+    "warn": "出典：和英辞典 JMdict 1535400（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-eigo-4325",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「My prediction was right.」{何|なに}が {当|あ}たったの？",
+    "correct": "{予測|よそく}",
+    "wrong": [
+      "{宝|たから}くじ",
+      "{計算|けいさん}",
+      "{選択|せんたく}"
+    ],
+    "explanation": "prediction は {先|さき}の ことを {予想|よそう}する こと。ここでは 「{予想|よそう}が {的中|てきちゅう}した」と {言|い}って いるよ。",
+    "warn": "出典：和英辞典 JMdict 1543200（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  }
+]

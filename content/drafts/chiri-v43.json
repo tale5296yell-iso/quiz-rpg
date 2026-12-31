@@ -1,0 +1,352 @@
+[
+  {
+    "draftId": "draft-chiri-4301",
+    "genre": "chiri",
+    "stars": 1,
+    "text": "{商店街|しょうてんがい}で {雨|あめ}の {日|ひ}に {差|さ}す ものを {専門|せんもん}に {売|う}る お{店|みせ}は？",
+    "correct": "{傘屋|かさや}さん",
+    "wrong": [
+      "{花屋|はなや}さん",
+      "{靴屋|くつや}さん",
+      "{本屋|ほんや}さん"
+    ],
+    "explanation": "{店先|みせさき}に いろいろな {色|いろ}の {雨傘|あまがさ}が {並|なら}ぶよ。{雨|あめ}の {日|ひ}に {濡|ぬ}れないように する {道具|どうぐ}を 「{雨具|あまぐ}」と {呼|よ}ぶんだ。",
+    "warn": "出典：和英辞典 JMdict 1301950「傘屋」・1586610「雨がさ」・1171940「雨具」・1347190「商店街」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-chiri-4302",
+    "genre": "chiri",
+    "stars": 1,
+    "text": "{農場|のうじょう}の 「{豚小屋|ぶたごや}」。ここで {飼|か}って いるのは？",
+    "correct": "ブタ",
+    "wrong": [
+      "ウマ",
+      "ヒツジ",
+      "ニワトリ"
+    ],
+    "explanation": "{農場|のうじょう}には {動物|どうぶつ}を {育|そだ}てる ところも あるね。ブタを {飼|か}って {育|そだ}てる {仕事|しごと}を 「{養豚|ようとん}」と {言|い}うよ。",
+    "warn": "出典：和英辞典 JMdict 1457420「豚小屋」・1794230「養豚場」・1547210「養豚」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-chiri-4303",
+    "genre": "chiri",
+    "stars": 1,
+    "text": "{家族旅行|かぞくりょこう}で イチゴを {摘|つ}みたい。どこへ {行|い}く？",
+    "correct": "イチゴ{畑|ばたけ}",
+    "wrong": [
+      "リンゴ{園|えん}",
+      "{茶畑|ちゃばたけ}",
+      "ミカン{山|やま}"
+    ],
+    "explanation": "{自分|じぶん}で {実|み}を {摘|つ}んで {楽|たの}しむ ことを 「イチゴ{狩|が}り」と {言|い}うよ。{赤|あか}く なった {実|み}を {探|さが}して みよう。",
+    "warn": "出典：和英辞典 JMdict 2840631「いちご畑」・1193060「果物」・1437060「摘む」・1214890「観光地」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-chiri-4304",
+    "genre": "chiri",
+    "stars": 1,
+    "text": "{町|まち}の {印刷所|いんさつじょ}で {作|つく}って もらうのは？",
+    "correct": "お{祭|まつ}りの ポスター",
+    "wrong": [
+      "お{祭|まつ}りの お{弁当|べんとう}",
+      "お{祭|まつ}りの {太鼓|たいこ}",
+      "お{祭|まつ}りの {笛|ふえ}"
+    ],
+    "explanation": "{絵|え}や {文字|もじ}を {紙|かみ}に {刷|す}るよ。{同|おな}じ {絵|え}の ポスターを たくさん {作|つく}れば、{町|まち}の あちこちに {貼|は}れるね。",
+    "warn": "出典：和英辞典 JMdict 1168270「印刷所」・1168190「印刷」・1125110「ポスター」・1303440「散らし」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／ 英語辞典 Princeton WordNet 3.0（data.noun 04005090-n print shop） https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/wordnet.zip"
+  },
+  {
+    "draftId": "draft-chiri-4305",
+    "genre": "chiri",
+    "stars": 2,
+    "text": "{町|まち}の カフェテラスで お{茶|ちゃ}を {飲|の}むよ。どの {席|せき}が ぴったり？",
+    "correct": "{通|とお}り{沿|ぞ}いの {外|そと}の {席|せき}",
+    "wrong": [
+      "{地下室|ちかしつ}の {席|せき}",
+      "{店内|てんない}の {奥|おく}の {席|せき}",
+      "{窓|まど}の ない {部屋|へや}の {席|せき}"
+    ],
+    "explanation": "お{店|みせ}の {外|そと}に テーブルや {椅子|いす}が {並|なら}ぶよ。{道|みち}を {歩|ある}く {人|ひと}たちを {眺|なが}めながら お{茶|ちゃ}を {飲|の}めるね。",
+    "warn": "出典：和英辞典 JMdict 1038110「カフェテラス」・1038050「カフェ」・1182680「屋外」・1432920「通り」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-chiri-4306",
+    "genre": "chiri",
+    "stars": 2,
+    "text": "{観光地|かんこうち}の 「{絵地図|えちず}」。{建物|たてもの}を どう {表|あらわ}すと よさそう？",
+    "correct": "イラストで",
+    "wrong": [
+      "{住所|じゅうしょ}の {数字|すうじ}だけで",
+      "{名前|なまえ}の {文字|もじ}だけで",
+      "{大|おお}きさの {数字|すうじ}だけで"
+    ],
+    "explanation": "お{城|しろ}や タワーを {見|み}たままの {形|かたち}で {描|か}くと、{初|はじ}めて {来|き}た {人|ひと}にも {目印|めじるし}が {分|わ}かりやすいね。",
+    "warn": "出典：和英辞典 JMdict 2836353「絵地図」・1421290「地図」・1757350「案内図」・1214890「観光地」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-chiri-4307",
+    "genre": "chiri",
+    "stars": 2,
+    "text": "タイの {国旗|こっき}で、{真|ま}ん{中|なか}の {太|ふと}い {横|よこ}じまは {何色|なにいろ}？",
+    "correct": "{青|あお}",
+    "wrong": [
+      "{赤|あか}",
+      "{白|しろ}",
+      "{緑|みどり}"
+    ],
+    "explanation": "{上|うえ}から {赤|あか}、{白|しろ}、{青|あお}、{白|しろ}、{赤|あか}の {順|じゅん}だよ。{青|あお}い {帯|おび}の {幅|はば}は、{白|しろ}い {帯|おび} 1{本|ぽん}の 2{倍|ばい}なんだ。",
+    "warn": "出典：国旗図集 Country Flags（上から赤・白・濃い青・白・赤の横帯。中央の帯は幅が2倍） https://raw.githubusercontent.com/hjnilsson/country-flags/master/svg/th.svg"
+  },
+  {
+    "draftId": "draft-chiri-4308",
+    "genre": "chiri",
+    "stars": 2,
+    "text": "{山道|やまみち}の {地図|ちず}に 「{急坂|きゅうざか}」。{傾|かたむ}きは？",
+    "correct": "かなり {大|おお}きい",
+    "wrong": [
+      "とても {緩|ゆる}やか",
+      "ほぼ {平|たい}ら",
+      "{全|まった}く ない"
+    ],
+    "explanation": "{少|すこ}し {進|すす}むだけで、{高|たか}さが ぐんと {変|か}わるよ。{上|のぼ}り{坂|ざか}なら {息|いき}が {切|き}れそうだね。",
+    "warn": "出典：和英辞典 JMdict 1228720「急坂」・1249500「傾斜」・1352540「上り坂」・1303090「山道」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-chiri-4309",
+    "genre": "chiri",
+    "stars": 2,
+    "text": "{魚屋|さかなや}さんで 「{日本|にほん}の {近海|きんかい}で {捕|と}れた {魚|さかな}だよ」。どこで {捕|と}れた？",
+    "correct": "{日本|にほん}の {岸|きし}の そば",
+    "wrong": [
+      "{日本|にほん}の {山|やま}の {湖|みずうみ}",
+      "{南極|なんきょく}の そば",
+      "{外国|がいこく}の {川|かわ}"
+    ],
+    "explanation": "{陸地|りくち}から あまり {離|はな}れて いない {海|うみ}だよ。{岸|きし}から ずっと {遠|とお}くまで {出|で}ると 「{遠洋|えんよう}」と {呼|よ}ぶんだ。",
+    "warn": "出典：和英辞典 JMdict 1242200「近海」・1201280「海岸」・1178410「遠洋」・1233120「魚介類」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-chiri-4310",
+    "genre": "chiri",
+    "stars": 2,
+    "text": "{町|まち}に {新|あたら}しい {道|みち}が できたよ。「{旧道|きゅうどう}」は どれ？",
+    "correct": "{前|まえ}から あった {道|みち}",
+    "wrong": [
+      "できた ばかりの {道|みち}",
+      "{工事中|こうじちゅう}の {新|あたら}しい {道|みち}",
+      "{計画|けいかく}だけの {道|みち}"
+    ],
+    "explanation": "{新|あたら}しい ほうを 「{新道|しんどう}」、{古|ふる}い ほうを 「{旧道|きゅうどう}」と {呼|よ}ぶよ。{古|ふる}い {地図|ちず}と {見比|みくら}べると {分|わ}かりやすいね。",
+    "warn": "出典：和英辞典 JMdict 1231140「旧道」・1720510「新道」・1454290「道路」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-chiri-4311",
+    "genre": "chiri",
+    "stars": 3,
+    "text": "{東北地方|とうほくちほう}の {八戸市|はちのへし}。{住所|じゅうしょ}に {書|か}く {県名|けんめい}は？",
+    "correct": "{青森県|あおもりけん}",
+    "wrong": [
+      "{岩手県|いわてけん}",
+      "{宮城県|みやぎけん}",
+      "{福島県|ふくしまけん}"
+    ],
+    "explanation": "{青森市|あおもりし}の {中心|ちゅうしん}から {南東|なんとう}へ {進|すす}むと、{同|おな}じ {県|けん}の {八戸市|はちのへし}が あるよ。{岩手県|いわてけん}の {盛岡市|もりおかし}よりも {北|きた}だね。",
+    "warn": "出典：地図資料 Natural Earth（八戸市・青森市・盛岡市・仙台市・福島市の所属・緯度・経度） https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places.geojson"
+  },
+  {
+    "draftId": "draft-chiri-4312",
+    "genre": "chiri",
+    "stars": 3,
+    "text": "チリの {国旗|こっき}で、{白|しろ}い {星|ほし}が {一|ひと}つ {描|えが}かれた {青|あお}い {部分|ぶぶん}の {形|かたち}は？",
+    "correct": "{正方形|せいほうけい}",
+    "wrong": [
+      "{三角形|さんかくけい}",
+      "{円形|えんけい}",
+      "{五角形|ごかくけい}"
+    ],
+    "explanation": "{旗|はた}の {左上|ひだりうえ}に、{縦|たて}と {横|よこ}が {同|おな}じ {長|なが}さの {青|あお}い {部分|ぶぶん}が あるよ。{下半分|したはんぶん}は {端|はし}から {端|はし}まで {赤|あか}なんだ。",
+    "warn": "出典：国旗図集 Country Flags（左上の青い正方形に白い星1個、右上は白、下半分は赤） https://raw.githubusercontent.com/hjnilsson/country-flags/master/svg/cl.svg"
+  },
+  {
+    "draftId": "draft-chiri-4313",
+    "genre": "chiri",
+    "stars": 3,
+    "text": "{香川県|かがわけん}の {県庁所在地|けんちょうしょざいち}は、{四国|しこく}の どの {市|し}？",
+    "correct": "{高松市|たかまつし}",
+    "wrong": [
+      "{松山市|まつやまし}",
+      "{徳島市|とくしまし}",
+      "{高知市|こうちし}"
+    ],
+    "explanation": "{四国|しこく}には 「{松|まつ}」が {付|つ}く {県庁所在地|けんちょうしょざいち}が {二|ふた}つ あるね。{松山市|まつやまし}に あるのは {愛媛県|えひめけん}の {県庁|けんちょう}だよ。",
+    "warn": "出典：地図資料 Natural Earth（高松市・松山市・徳島市・高知市の所属・州県都の区分・位置、ADM1NAME・FEATURECLA・LATITUDE・LONGITUDE） https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places.geojson"
+  },
+  {
+    "draftId": "draft-chiri-4314",
+    "genre": "chiri",
+    "stars": 3,
+    "text": "{未来|みらい}の {世界|せかい}など、{一|ひと}つの {題材|だいざい}に {合|あ}わせて {造|つく}った {遊園地|ゆうえんち}は？",
+    "correct": "テーマパーク",
+    "wrong": [
+      "ビジネス{街|がい}",
+      "{総合病院|そうごうびょういん}",
+      "{住宅団地|じゅうたくだんち}"
+    ],
+    "explanation": "{例|たと}えば {恐竜|きょうりゅう}が テーマなら、{入|い}り{口|ぐち}に {大|おお}きな {恐竜|きょうりゅう}が いたり、{乗|の}り{物|もの}が {恐竜|きょうりゅう}の {形|かたち}を して いたり するね。",
+    "warn": "出典：和英辞典 JMdict 1078860「テーマパーク」・1542170「遊園地」・1078830「テーマ」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／ 英語辞典 Princeton WordNet 3.0（data.noun 08662914-n theme park） https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/wordnet.zip"
+  },
+  {
+    "draftId": "draft-chiri-4315",
+    "genre": "chiri",
+    "stars": 3,
+    "text": "{川|かわ}の {断面図|だんめんず}で 「{河床|かしょう}」と {書|か}かれるのは どこ？",
+    "correct": "{川|かわ}の {底|そこ}",
+    "wrong": [
+      "{川|かわ}の {岸|きし}",
+      "{川|かわ}の {水面|すいめん}",
+      "{川|かわ}の {堤防|ていぼう}"
+    ],
+    "explanation": "{水|みず}が {流|なが}れる {道|みち}の {底|そこ}だよ。{水|みず}が {澄|す}んで いると、そこに {小石|こいし}や {砂|すな}が {見|み}える ことも あるね。",
+    "warn": "出典：和英辞典 JMdict 1193500「河床」・1636710「川底」・1390060「川岸」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／ 英語辞典 Princeton WordNet 3.0（data.noun 09415671-n riverbed） https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/wordnet.zip"
+  },
+  {
+    "draftId": "draft-chiri-4316",
+    "genre": "chiri",
+    "stars": 4,
+    "text": "{陸|りく}では サウジアラビアとだけ {接|せっ}する カタール。{首都|しゅと}は？",
+    "correct": "ドーハ",
+    "wrong": [
+      "リヤド",
+      "マナーマ",
+      "マスカット"
+    ],
+    "explanation": "ドーハは {北緯|ほくい}25{度|ど}の {少|すこ}し {北|きた}に あるよ。お{隣|となり}の サウジアラビアの {首都|しゅと}は リヤドだよ。",
+    "warn": "出典：各国の地理データ Countries（QAT・SAU・BHR・OMNの首都と陸の隣国） https://raw.githubusercontent.com/mledoze/countries/master/countries.json ／ 地図資料 Natural Earth（ドーハの所属・緯度・経度） https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places.geojson"
+  },
+  {
+    "draftId": "draft-chiri-4317",
+    "genre": "chiri",
+    "stars": 4,
+    "text": "{北陸地方|ほくりくちほう}の この 4{市|し}を {西|にし}から {並|なら}べると、{先頭|せんとう}に {来|く}るのは？",
+    "correct": "{福井市|ふくいし}",
+    "wrong": [
+      "{金沢市|かなざわし}",
+      "{富山市|とやまし}",
+      "{新潟市|にいがたし}"
+    ],
+    "explanation": "{市|し}の {中心部|ちゅうしんぶ}を {比|くら}べて、{東経|とうけい}の {数字|すうじ}が {小|ちい}さい {順|じゅん}に {並|なら}べて みよう。{福井市|ふくいし}は {約|やく}136.2{度|ど}で、{金沢市|かなざわし}の {約|やく}136.6{度|ど}よりも {西|にし}だよ。",
+    "warn": "出典：地図資料 Natural Earth（福井市・金沢市・富山市・新潟市の所属・緯度・経度） https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places.geojson"
+  },
+  {
+    "draftId": "draft-chiri-4318",
+    "genre": "chiri",
+    "stars": 4,
+    "text": "インドネシアの {通貨|つうか}。「Rp」と {表|あらわ}す {単位|たんい}は？",
+    "correct": "ルピア",
+    "wrong": [
+      "ルピー",
+      "リンギット",
+      "バーツ"
+    ],
+    "explanation": "インドで {使|つか}う ルピーとは、{名前|なまえ}の {最後|さいご}が {違|ちが}うよ。インドネシアの {通貨|つうか}を アルファベット 3{文字|もじ}で {表|あらわ}すと IDR だよ。",
+    "warn": "出典：各国の地理データ Countries（IDN・IND・MYS・THAの通貨名と記号） https://raw.githubusercontent.com/mledoze/countries/master/countries.json ／ 和英辞典 JMdict 2075340「ルピア」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-chiri-4319",
+    "genre": "chiri",
+    "stars": 4,
+    "text": "イギリスで、マンチェスターの {中心|ちゅうしん}から ほぼ {真西|まにし}に ある {都市|とし}は？",
+    "correct": "リバプール",
+    "wrong": [
+      "ロンドン",
+      "バーミンガム",
+      "エディンバラ"
+    ],
+    "explanation": "{二|ふた}つの {町|まち}の {中心|ちゅうしん}は、どちらも {北緯|ほくい}53{度|ど}{台|だい}だよ。リバプールの ほうが {西経|せいけい}の {数字|すうじ}が {大|おお}きいんだ。",
+    "warn": "出典：地図資料 Natural Earth（英国のマンチェスター・リヴァプール・ロンドン・バーミンガム・エディンバラの所属・緯度・経度） https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places.geojson"
+  },
+  {
+    "draftId": "draft-chiri-4320",
+    "genre": "chiri",
+    "stars": 4,
+    "text": "{洪水|こうずい}の たびに {川|かわ}が {運|はこ}んだ {土砂|どしゃ}が {積|つ}もって できる、{川沿|かわぞ}いの {低|ひく}い {平地|へいち}は？",
+    "correct": "{氾濫原|はんらんげん}",
+    "wrong": [
+      "{台地|だいち}",
+      "{砂丘|さきゅう}",
+      "{丘陵|きゅうりょう}"
+    ],
+    "explanation": "{水|みず}が あふれると、{砂|すな}や {泥|どろ}が {川|かわ}の {外|そと}にも {広|ひろ}がるよ。こうして できた {土地|とち}は {再|ふたた}び {水|みず}に {浸|つ}かる ことが あるんだ。",
+    "warn": "出典：和英辞典 JMdict 2841885「氾濫原」・1624160「土砂」・1279930「洪水」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／ 英語辞典 Princeton WordNet 3.0（data.noun 09281914-n floodplain） https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/wordnet.zip"
+  },
+  {
+    "draftId": "draft-chiri-4321",
+    "genre": "chiri",
+    "stars": 4,
+    "text": "アメリカの テキサス{州|しゅう}で、{州都|しゅうと}の {印|しるし}が {付|つ}く {町|まち}は？",
+    "correct": "オースティン",
+    "wrong": [
+      "ヒューストン",
+      "ダラス",
+      "サンアントニオ"
+    ],
+    "explanation": "ダラスの {中心|ちゅうしん}から {南南西|なんなんせい}へ {地図|ちず}を たどって みよう。{北緯|ほくい}30{度|ど}を {少|すこ}し {超|こ}えた ところに {州都|しゅうと}が あるよ。",
+    "warn": "出典：地図資料 Natural Earth（米国テキサス州のオースティン・ヒューストン・ダラス・サンアントニオの所属・州県都の区分・位置、ADM1NAME・FEATURECLA・LATITUDE・LONGITUDE） https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places.geojson"
+  },
+  {
+    "draftId": "draft-chiri-4322",
+    "genre": "chiri",
+    "stars": 4,
+    "text": "ラトビアと ポーランドの {両方|りょうほう}に {接|せっ}する リトアニア。{首都|しゅと}は？",
+    "correct": "ヴィリニュス",
+    "wrong": [
+      "リガ",
+      "タリン",
+      "ワルシャワ"
+    ],
+    "explanation": "{町|まち}の {中心|ちゅうしん}は {東経|とうけい}25{度|ど}{台|だい}だよ。リガは ラトビア、ワルシャワは ポーランドの {首都|しゅと}だよ。",
+    "warn": "出典：各国の地理データ Countries（LTU・LVA・EST・POLの首都と隣国） https://raw.githubusercontent.com/mledoze/countries/master/countries.json ／ 地図資料 Natural Earth（ヴィリニュスの所属・緯度・経度） https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places.geojson"
+  },
+  {
+    "draftId": "draft-chiri-4323",
+    "genre": "chiri",
+    "stars": 5,
+    "text": "{中央|ちゅうおう}アジアの ウズベキスタンで、{首都|しゅと}を {訪|たず}ねるなら どこへ {行|い}く？",
+    "correct": "タシュケント",
+    "wrong": [
+      "ビシュケク",
+      "アスタナ",
+      "アシガバート"
+    ],
+    "explanation": "タシュケントの {中心|ちゅうしん}は {北緯|ほくい}41{度|ど}、{東経|とうけい}69{度|ど}の {近|ちか}くに あるんだ。",
+    "warn": "出典：各国の地理データ Countries（UZB・KGZ・KAZ・TKMの首都と隣国） https://raw.githubusercontent.com/mledoze/countries/master/countries.json ／ 地図資料 Natural Earth（タシュケントの所属・緯度・経度） https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places.geojson"
+  },
+  {
+    "draftId": "draft-chiri-4324",
+    "genre": "chiri",
+    "stars": 5,
+    "text": "{地殻|ちかく}に {裂|さ}け{目|め}が でき、{両側|りょうがわ}を {急|きゅう}な {斜面|しゃめん}に {挟|はさ}まれた {細長|ほそなが}い {谷|たに}は？",
+    "correct": "{地溝|ちこう}",
+    "wrong": [
+      "{砂州|さす}",
+      "{海岸段丘|かいがんだんきゅう}",
+      "{扇状地|せんじょうち}"
+    ],
+    "explanation": "{地面|じめん}が {引|ひ}っ{張|ぱ}られると、{両側|りょうがわ}に {比|くら}べて {低|ひく}い {部分|ぶぶん}が できる ことが あるよ。{地図|ちず}では {長|なが}い {溝|みぞ}のように {見|み}えるね。",
+    "warn": "出典：和英辞典 JMdict 1763900「地溝」・1420940「地殻」・1416740「谷間」・1322470「斜面」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／ 英語辞典 Princeton WordNet 3.0（data.noun 09410224-n rift valley） https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/wordnet.zip"
+  },
+  {
+    "draftId": "draft-chiri-4325",
+    "genre": "chiri",
+    "stars": 5,
+    "text": "ドイツの ベルリンと {中心部|ちゅうしんぶ}の {経度|けいど}の {差|さ}が 1{度|ど}{未満|みまん}の {北欧|ほくおう}の {首都|しゅと}は？",
+    "correct": "コペンハーゲン",
+    "wrong": [
+      "ストックホルム",
+      "ヘルシンキ",
+      "オスロ"
+    ],
+    "explanation": "ベルリンは {東経|とうけい}{約|やく}13.4{度|ど}、コペンハーゲンは {東経|とうけい}{約|やく}12.6{度|ど}だよ。{経度|けいど}の {差|さ}は {約|やく}0.8{度|ど}だね。",
+    "warn": "出典：地図資料 Natural Earth（ベルリン・コペンハーゲン・ストックホルム・ヘルシンキ・オスロの所属・緯度・経度） https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places.geojson ／ 和英辞典 JMdict 1251630「経度」・1447780「東経」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  }
+]

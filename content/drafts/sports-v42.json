@@ -1,0 +1,338 @@
+[
+  {
+    "draftId": "draft-sports-4201",
+    "genre": "sports",
+    "stars": 1,
+    "text": "ボールを {頭上|ずじょう}に {持|も}ち{上|あ}げるよ。どこまで？",
+    "correct": "{頭|あたま}の {真上|まうえ}",
+    "wrong": [
+      "{胸|むね}の {前|まえ}",
+      "{腰|こし}の {横|よこ}",
+      "{膝|ひざ}の {下|した}"
+    ],
+    "explanation": "{両手|りょうて}で ボールを {持|も}って、{腕|うで}を {上|うえ}に {伸|の}ばすよ。{自分|じぶん}の {頭|あたま}より {高|たか}い ところに ボールが {来|く}るね。",
+    "warn": "出典：和英辞典 JMdict 1450870「頭上」・1363940「真上」・1582310「頭」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-sports-4202",
+    "genre": "sports",
+    "stars": 1,
+    "text": "{体育館|たいいくかん}で {座|すわ}って いたら 「{起立|きりつ}！」。どうする？",
+    "correct": "{立|た}ち{上|あ}がる",
+    "wrong": [
+      "{手|て}を たたく",
+      "{目|め}を {閉|と}じる",
+      "{足|あし}を {伸|の}ばす"
+    ],
+    "explanation": "{立|た}つ {合図|あいず}だよ。みんなが {一斉|いっせい}に {立|た}ち{上|あ}がると、{並|なら}んだ {列|れつ}が すっと {伸|の}びた ように {見|み}えるね。",
+    "warn": "出典：和英辞典 JMdict 1223950「起立」・1551370「立ち上がる」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-sports-4203",
+    "genre": "sports",
+    "stars": 1,
+    "text": "ゴルフバッグに {入|い}れて {運|はこ}ぶのは？",
+    "correct": "ゴルフクラブ",
+    "wrong": [
+      "{野球|やきゅう}の バット",
+      "テニスの ラケット",
+      "スキーの {板|いた}"
+    ],
+    "explanation": "{長|なが}い クラブを {何本|なんぼん}も まとめて {運|はこ}べるよ。{小|ちい}さな ボールも {一緒|いっしょ}に {入|い}れられるんだ。",
+    "warn": "出典：和英辞典 JMdict 1054680「ゴルフバッグ」・1054660「ゴルフクラブ」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／出典：英語辞典 Open English Wordnet（03450550-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml"
+  },
+  {
+    "draftId": "draft-sports-4205",
+    "genre": "sports",
+    "stars": 2,
+    "text": "{自転車|じてんしゃ}の レースで コースアウト。どうなった？",
+    "correct": "{道|みち}を {外|はず}れた",
+    "wrong": [
+      "{先頭|せんとう}に {出|で}た",
+      "{一周|いっしゅう} {走|はし}った",
+      "ゴールに {着|つ}いた"
+    ],
+    "explanation": "{決|き}められた {道|みち}の {外|そと}へ {出|で}て しまったんだ。{曲|ま}がり{角|かど}を {曲|ま}がり{切|き}れずに、{道|みち}から はみ{出|だ}した ときなどに {使|つか}うよ。",
+    "warn": "出典：和英辞典 JMdict 2816010「コースアウト」・1144290「レーサー」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-sports-4206",
+    "genre": "sports",
+    "stars": 2,
+    "text": "{野球選手|やきゅうせんしゅ}の カードに ある 「{成績|せいせき}」は どれ？",
+    "correct": "{打|う}った ヒットの {数|かず}",
+    "wrong": [
+      "{好|す}きな {食|た}べ{物|もの}",
+      "{生|う}まれた {町|まち}の {名前|なまえ}",
+      "{子供|こども}の ころの {夢|ゆめ}"
+    ],
+    "explanation": "{選手|せんしゅ}の {写真|しゃしん}と {一緒|いっしょ}に、{試合|しあい}で どんな {活躍|かつやく}を したのかを {数字|すうじ}で {紹介|しょうかい}して いる カードが あるよ。",
+    "warn": "出典：和英辞典 JMdict 1947710「野球選手」・1537300「野球」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／出典：英語辞典 Open English Wordnet（02802601-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml"
+  },
+  {
+    "draftId": "draft-sports-4207",
+    "genre": "sports",
+    "stars": 2,
+    "text": "{日本|にほん}の {水泳|すいえい}の {全国大会|ぜんこくたいかい}。{選手|せんしゅ}は どこから {集|あつ}まる？",
+    "correct": "いろいろな {地方|ちほう}",
+    "wrong": [
+      "{一|ひと}つの {学校|がっこう}",
+      "{同|おな}じ {町|まち}の {中|なか}",
+      "{同|おな}じ {県|けん}の {中|なか}"
+    ],
+    "explanation": "{遠|とお}く {離|はな}れた {県|けん}の {選手|せんしゅ}とも {泳|およ}ぐ {速|はや}さを {競|きそ}えるね。{普段|ふだん}は {会|あ}えない {選手|せんしゅ}と {泳|およ}ぐ チャンスだよ。",
+    "warn": "出典：和英辞典 JMdict 1395200「全国大会」・1581180「全国」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-sports-4208",
+    "genre": "sports",
+    "stars": 2,
+    "text": "{体育|たいいく}で 「{短|たん}パン」を {履|は}くよ。どれの こと？",
+    "correct": "{半|はん}ズボン",
+    "wrong": [
+      "{長|なが}ズボン",
+      "ジャージーの {上着|うわぎ}",
+      "タイツ"
+    ],
+    "explanation": "{短|みじか}い ズボンの ことだよ。{走|はし}ったり {跳|と}んだり すると、{裾|すそ}から {出|で}た {膝|ひざ}が よく {見|み}えるね。",
+    "warn": "出典：和英辞典 JMdict 2002150「短パン」・1478810「半ズボン」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-sports-4209",
+    "genre": "sports",
+    "stars": 2,
+    "text": "アイスホッケーの エルボーパッド。どこを {守|まも}る？",
+    "correct": "{肘|ひじ}",
+    "wrong": [
+      "{膝|ひざ}",
+      "{肩|かた}",
+      "{腰|こし}"
+    ],
+    "explanation": "{腕|うで}の {曲|ま}がる ところに {着|つ}けるよ。{氷|こおり}の {上|うえ}で {滑|すべ}る アイスホッケーの {選手|せんしゅ}も {使|つか}うんだ。",
+    "warn": "出典：和英辞典 JMdict 2243000「肘当て」・1014060「アイスホッケー」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／出典：英語辞典 Open English Wordnet（03273556-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml"
+  },
+  {
+    "draftId": "draft-sports-4210",
+    "genre": "sports",
+    "stars": 3,
+    "text": "サッカーで 「チャンスメーカー」と {呼|よ}ばれるのは なぜ？",
+    "correct": "{得点|とくてん}の {機会|きかい}を {作|つく}るから",
+    "wrong": [
+      "{相手|あいて}の {得点|とくてん}を {防|ふせ}ぐから",
+      "{球|たま}を {遠|とお}くへ {蹴|け}るから",
+      "{高|たか}く ジャンプするから"
+    ],
+    "explanation": "{例|たと}えば {味方|みかた}が シュートを {打|う}ちやすい ところに パスを {出|だ}すよ。{点|てん}が {入|はい}る {前|まえ}の プレーにも {注目|ちゅうもく}して みよう。",
+    "warn": "出典：和英辞典 JMdict 2844481「チャンスメーカー」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-sports-4211",
+    "genre": "sports",
+    "stars": 3,
+    "text": "ラグビーなどの コンタクトスポーツに {特有|とくゆう}の {動|うご}きは？",
+    "correct": "{相手|あいて}と {体|からだ}が {触|ふ}れ{合|あ}う",
+    "wrong": [
+      "{道具|どうぐ}で {球|たま}を {打|う}つ",
+      "{順番|じゅんばん}に {技|わざ}を {見|み}せる",
+      "{一人|ひとり}で {距離|きょり}を {競|きそ}う"
+    ],
+    "explanation": "{相手|あいて}の {体|からだ}に {触|ふ}れる プレーが {競技|きょうぎ}の {一部|いちぶ}に なって いるよ。ラグビーで {相手|あいて}の {動|うご}きを {止|と}める タックルが その {例|れい}だね。",
+    "warn": "出典：和英辞典 JMdict 2835728「コンタクトスポーツ」・1138690「ラグビー」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／出典：英語辞典 Open English Wordnet（00434398-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.act.yaml"
+  },
+  {
+    "draftId": "draft-sports-4212",
+    "genre": "sports",
+    "stars": 3,
+    "text": "ビリヤードで 「{手球|てだま}」と {呼|よ}ぶのは どの {球|たま}？",
+    "correct": "キューで {直接|ちょくせつ} {突|つ}く {球|たま}",
+    "wrong": [
+      "{穴|あな}に {最初|さいしょ}に {入|はい}った {球|たま}",
+      "{台|だい}に {残|のこ}った {最後|さいご}の {球|たま}",
+      "{数字|すうじ}が {書|か}かれた {球|たま}"
+    ],
+    "explanation": "{長|なが}い {棒|ぼう}の {先|さき}で {手球|てだま}を {突|つ}いて、ほかの {球|たま}に {当|あ}てるよ。{当|あ}て{方|かた}を {変|か}えると、{球|たま}の {進|すす}む {向|む}きも {変|か}わるんだ。",
+    "warn": "出典：和英辞典 JMdict 2831905「手球」・1042280「キュー」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／出典：英語辞典 Open English Wordnet（03150385-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml"
+  },
+  {
+    "draftId": "draft-sports-4213",
+    "genre": "sports",
+    "stars": 3,
+    "text": "{海|うみ}で {楽|たの}しむ パラセーリング。ボートに {引|ひ}かれて どこを {進|すす}む？",
+    "correct": "{空中|くうちゅう}",
+    "wrong": [
+      "{海|うみ}の {底|そこ}",
+      "{波|なみ}の {中|なか}",
+      "{砂浜|すなはま}"
+    ],
+    "explanation": "パラシュートに {似|に}た {大|おお}きな {傘|かさ}が {風|かぜ}を {受|う}けるよ。{高|たか}い ところから {海|うみ}を {見下|みお}ろせる スポーツなんだ。",
+    "warn": "出典：和英辞典 JMdict 2471800「パラセーリング」・1102450「パラシュート」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／出典：英語辞典 Open English Wordnet（00305175-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.act.yaml"
+  },
+  {
+    "draftId": "draft-sports-4214",
+    "genre": "sports",
+    "stars": 3,
+    "text": "フェンシングの {金属製|きんぞくせい}の マスク。{何|なに}を {通|とお}して {前|まえ}を {見|み}る？",
+    "correct": "{細|こま}かい {網目|あみめ}",
+    "wrong": [
+      "{左右|さゆう}の {大|おお}きな {穴|あな}",
+      "{透明|とうめい}な {板|いた}",
+      "{横長|よこなが}の {切|き}れ{目|め}"
+    ],
+    "explanation": "{顔|かお}の {前|まえ}を {細|こま}かい {網|あみ}が {覆|おお}って いるよ。{選手|せんしゅ}は その {隙間|すきま}から {相手|あいて}の {剣|けん}の {動|うご}きを {見|み}て いるんだ。",
+    "warn": "出典：和英辞典 JMdict 1110070「フェンシング」・1127870「マスク」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／出典：英語辞典 Open English Wordnet（03332498-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml"
+  },
+  {
+    "draftId": "draft-sports-4215",
+    "genre": "sports",
+    "stars": 3,
+    "text": "{体操|たいそう}の あん{馬|ば}。{器具|きぐ}の {真|ま}ん{中|なか} {近|ちか}くに ある {取|と}っ{手|て}は {幾|いく}つ？",
+    "correct": "{二|ふた}つ",
+    "wrong": [
+      "{一|ひと}つ",
+      "{三|みっ}つ",
+      "{四|よっ}つ"
+    ],
+    "explanation": "{左右|さゆう}の {手|て}で {取|と}っ{手|て}を つかんで、{体|からだ}を {支|ささ}えるよ。{両脚|りょうあし}を そろえて {大|おお}きく {回|まわ}す {技|わざ}も あるんだ。",
+    "warn": "出典：和英辞典 JMdict 1757380「鞍馬」・1598780「取っ手」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／出典：英語辞典 Open English Wordnet（00436122-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.act.yaml ／出典：英語辞典 Open English Wordnet（03986690-n・03986836-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml"
+  },
+  {
+    "draftId": "draft-sports-4216",
+    "genre": "sports",
+    "stars": 4,
+    "text": "アイスホッケーで ゴールテンダーが {主|おも}に {守|まも}る {場所|ばしょ}は？",
+    "correct": "{自分|じぶん}の ゴール{前|まえ}",
+    "wrong": [
+      "{相手|あいて}の ゴール{前|まえ}",
+      "リンクの {中央|ちゅうおう}",
+      "ベンチの {前|まえ}"
+    ],
+    "explanation": "パックが ゴールに {入|はい}るのを {防|ふせ}ぐ {役|やく}だよ。スティックなどを {使|つか}って シュートを {止|と}めるんだ。",
+    "warn": "出典：和英辞典 JMdict 2827508「ゴールテンダー」・1014060「アイスホッケー」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／出典：英語辞典 Open English Wordnet（00465105-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.act.yaml"
+  },
+  {
+    "draftId": "draft-sports-4217",
+    "genre": "sports",
+    "stars": 4,
+    "text": "ゴルフの {成績表|せいせきひょう}で、ハンディキャップを {引|ひ}く {前|まえ}の {総打数|そうだすう}は？",
+    "correct": "グロス",
+    "wrong": [
+      "ネット",
+      "パー",
+      "ボギー"
+    ],
+    "explanation": "{例|たと}えば 90{打|だ}で {回|まわ}ったら、ハンディキャップが 10でも 20でも、この {欄|らん}に {書|か}く {数|かず}は 90だよ。",
+    "warn": "出典：和英辞典 JMdict 2070310「グロス」・1096680「ハンディキャップ」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-sports-4218",
+    "genre": "sports",
+    "stars": 4,
+    "text": "{水泳|すいえい}の {横泳|よこおよ}ぎ。{左右|さゆう}の {脚|あし}で する {動|うご}きは {何|なに}に {似|に}て いる？",
+    "correct": "はさみを {開閉|かいへい}する",
+    "wrong": [
+      "{自転車|じてんしゃ}を こぐ",
+      "{階段|かいだん}を {上|のぼ}る",
+      "{縄|なわ}を {両足|りょうあし}で {跳|と}ぶ"
+    ],
+    "explanation": "{体|からだ}を {横|よこ}に {向|む}けた まま、{脚|あし}を {前後|ぜんご}に {開|ひら}いて {閉|と}じるよ。{水|みず}を {両脚|りょうあし}で {挟|はさ}む ような {動|うご}きなんだ。",
+    "warn": "出典：和英辞典 JMdict 1180630「横泳ぎ」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／出典：英語辞典 Open English Wordnet（00571720-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.act.yaml"
+  },
+  {
+    "draftId": "draft-sports-4219",
+    "genre": "sports",
+    "stars": 4,
+    "text": "{野球|やきゅう}で 「ダブルヘッダー」と {呼|よ}ばれる {日|ひ}。{同|おな}じ {相手|あいて}と {何試合|なんしあい}する？",
+    "correct": "2{試合|しあい}",
+    "wrong": [
+      "1{試合|しあい}",
+      "3{試合|しあい}",
+      "4{試合|しあい}"
+    ],
+    "explanation": "{一日|いちにち}に {同|おな}じ {相手|あいて}と 2{回|かい} {対戦|たいせん}するよ。{最初|さいしょ}の {試合|しあい}で {負|ま}けても、その {日|ひ}の うちに {勝|か}つ チャンスが もう {一度|いちど} あるんだ。",
+    "warn": "出典：和英辞典 JMdict 2218250「ダブルヘッダー」・1537300「野球」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／出典：英語辞典 Open English Wordnet（00462012-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.act.yaml"
+  },
+  {
+    "draftId": "draft-sports-4220",
+    "genre": "sports",
+    "stars": 4,
+    "text": "「アルピニズム」が {指|さ}す スポーツは どれ？",
+    "correct": "{山|やま}に {登|のぼ}る",
+    "wrong": [
+      "{馬|うま}に {乗|の}る",
+      "{海|うみ}に {潜|もぐ}る",
+      "{川|かわ}を {下|くだ}る"
+    ],
+    "explanation": "アルプスの {山々|やまやま}を {思|おも}い{浮|う}かべて みよう。アルプス{以外|いがい}の {山|やま}に {登|のぼ}る ときにも この {言葉|ことば}を {使|つか}うよ。",
+    "warn": "出典：和英辞典 JMdict 1019510「アルピニズム」・1303070「山登り」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／出典：英語辞典 Open English Wordnet（00326801-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.act.yaml"
+  },
+  {
+    "draftId": "draft-sports-4221",
+    "genre": "sports",
+    "stars": 4,
+    "text": "アメフトで フィールドゴールを {狙|ねら}う とき、ボールを どこへ {蹴|け}る？",
+    "correct": "ゴールポストの {間|あいだ}",
+    "wrong": [
+      "{相手|あいて}の ベンチの {前|まえ}",
+      "フィールドの {中央|ちゅうおう}",
+      "{味方|みかた}の {選手|せんしゅ}の {足元|あしもと}"
+    ],
+    "explanation": "{相手側|あいてがわ}の 2{本|ほん}の {柱|はしら}の {間|あいだ}を {狙|ねら}うよ。{横|よこ}に {渡|わた}した バーの {上|うえ}を {越|こ}える ように {高|たか}く {蹴|け}るんだ。",
+    "warn": "出典：和英辞典 JMdict 1018860「アメリカンフットボール」・1108930「フィールドゴール」・1054380「ゴールポスト」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／出典：英語辞典 Open English Wordnet（00189783-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.act.yaml"
+  },
+  {
+    "draftId": "draft-sports-4222",
+    "genre": "sports",
+    "stars": 5,
+    "text": "ボウリングを {漢字|かんじ}で {表|あらわ}した {名前|なまえ}は どれ？",
+    "correct": "{十柱戯|じっちゅうぎ}",
+    "wrong": [
+      "{庭球|ていきゅう}",
+      "{排球|はいきゅう}",
+      "{鎧球|がいきゅう}"
+    ],
+    "explanation": "{柱|はしら}に {見立|みた}てたのは {10本|じゅっぽん}の ピンだよ。{丸|まる}い ボールを {転|ころ}がして {倒|たお}す {場面|ばめん}を {思|おも}い{浮|う}かべると、ぴったりだね。",
+    "warn": "出典：和英辞典 JMdict 2831794「十柱戯」・1123540「ボウリング」・1107060「ピン」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-sports-4223",
+    "genre": "sports",
+    "stars": 5,
+    "text": "バスケの スクープショット。どんな {手|て}の {動|うご}きで {球|たま}を {放|はな}つ？",
+    "correct": "{球|たま}を すくい{上|あ}げる",
+    "wrong": [
+      "{胸|むね}から {両手|りょうて}で {押|お}す",
+      "{頭|あたま}の {上|うえ}から {投|な}げ{下|お}ろす",
+      "{指先|ゆびさき}で {上|うえ}から {押|お}し{込|こ}む"
+    ],
+    "explanation": "{手|て}のひらを {上|うえ}に {向|む}けて、ボールを {下|した}から {持|も}ち{上|あ}げるよ。スプーンで {水|みず}を すくう {動|うご}きに {似|に}て いるね。",
+    "warn": "出典：和英辞典 JMdict 1098440「バスケットボール」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／出典：英語辞典 Open English Wordnet（00112892-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.act.yaml"
+  },
+  {
+    "draftId": "draft-sports-4224",
+    "genre": "sports",
+    "stars": 5,
+    "text": "スキージャンプの {台|だい}で、{選手|せんしゅ}が {踏|ふ}み{切|き}る {場所|ばしょ}は どこ？",
+    "correct": "カンテ",
+    "wrong": [
+      "アプローチ",
+      "ランディングバーン",
+      "アウトラン"
+    ],
+    "explanation": "{選手|せんしゅ}は {助走|じょそう}で {速|はや}さを {上|あ}げて、この {場所|ばしょ}から {空中|くうちゅう}へ {飛|と}び{出|だ}すよ。{板|いた}が {台|だい}を {離|はな}れる {瞬間|しゅんかん}に {注目|ちゅうもく}しよう。",
+    "warn": "出典：和英辞典 JMdict 1039400「カンテ」・2083550「スキージャンプ」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-sports-4225",
+    "genre": "sports",
+    "stars": 5,
+    "text": "クリケットで、レッグブレークに {見|み}せて {逆向|ぎゃくむ}きに {曲|ま}げる {球|たま}は？",
+    "correct": "グーグリー",
+    "wrong": [
+      "ヨーカー",
+      "バウンサー",
+      "フルトス"
+    ],
+    "explanation": "{投|な}げ{方|かた}から {予想|よそう}される {向|む}きとは {反対|はんたい}に {曲|ま}がるよ。{打者|だしゃ}に とっては {球|たま}の {動|うご}きを {読|よ}みにくいね。",
+    "warn": "出典：和英辞典 JMdict 1044750「クリケット」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／出典：英語辞典 Open English Wordnet（00478108-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.act.yaml"
+  }
+]

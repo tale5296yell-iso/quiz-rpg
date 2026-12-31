@@ -1,0 +1,352 @@
+[
+  {
+    "draftId": "draft-ikimono-4101",
+    "genre": "ikimono",
+    "stars": 1,
+    "text": "{牧場|ぼくじょう}の ヒツジは どんな {声|こえ}で {鳴|な}く？",
+    "correct": "メー",
+    "wrong": [
+      "ヒヒーン",
+      "モー",
+      "ブーブー"
+    ],
+    "explanation": "もこもこの {毛|け}の ヒツジだよ。{長|なが}く {伸|の}ばして 「メー」と {鳴|な}くんだ。",
+    "warn": "出典：和英辞典 JMdict 1546490「羊」・2078440「メー」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／出典：英語辞典 Open English Wordnet (sheep 02414351-n) https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml"
+  },
+  {
+    "draftId": "draft-ikimono-4102",
+    "genre": "ikimono",
+    "stars": 1,
+    "text": "{赤|あか}ちゃんの {口|くち}から たらりと {垂|た}れるのは？",
+    "correct": "よだれ",
+    "wrong": [
+      "{涙|なみだ}",
+      "{汗|あせ}",
+      "{鼻水|はなみず}"
+    ],
+    "explanation": "{口|くち}から こぼれた つばだよ。{服|ふく}が ぬれないように、よだれ{掛|か}けを {使|つか}う ことも あるね。",
+    "warn": "出典：和英辞典 JMdict 1013160「涎」・1753620「涎掛け」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／出典：英語辞典 Open English Wordnet (drool 05424022-n) https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.body.yaml"
+  },
+  {
+    "draftId": "draft-ikimono-4103",
+    "genre": "ikimono",
+    "stars": 1,
+    "text": "{木|き}に なった カキの {実|み}。{熟|じゅく}すと {何色|なにいろ}に なる？",
+    "correct": "オレンジ{色|いろ}",
+    "wrong": [
+      "{水色|みずいろ}",
+      "{青紫色|あおむらさきいろ}",
+      "{桃色|ももいろ}"
+    ],
+    "explanation": "{緑色|みどりいろ}の {実|み}が だんだん {色|いろ}づくよ。{赤|あか}っぽい オレンジ{色|いろ}の {実|み}は、{遠|とお}くからも よく {見|み}えるね。",
+    "warn": "出典：和英辞典 JMdict 1204810「柿」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／出典：英語辞典 Open English Wordnet (Japanese persimmon 12792150-n) https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml"
+  },
+  {
+    "draftId": "draft-ikimono-4104",
+    "genre": "ikimono",
+    "stars": 1,
+    "text": "スズメが {木|き}の {枝|えだ}に {止|と}まったよ。{枝|えだ}を つかむのは？",
+    "correct": "{足|あし}",
+    "wrong": [
+      "{翼|つばさ}",
+      "くちばし",
+      "しっぽ"
+    ],
+    "explanation": "{細|ほそ}い {枝|えだ}に しっかり つかまれるように、{足|あし}の {指|ゆび}で {枝|えだ}を ぎゅっと {握|にぎ}るよ。",
+    "warn": "出典：和英辞典 JMdict 1373560「雀」・2802640「スズメ目」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／出典：英語辞典 Open English Wordnet (tree sparrow 01542731-n、passerine 01527000-n) https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml"
+  },
+  {
+    "draftId": "draft-ikimono-4105",
+    "genre": "ikimono",
+    "stars": 2,
+    "text": "ムカデの {足|あし}は どんな ふうに {生|は}えて いる？",
+    "correct": "{両側|りょうがわ}に ずらり",
+    "wrong": [
+      "{頭|あたま}の {近|ちか}くに 6{本|ぽん}",
+      "{後|うし}ろの {端|はし}に 2{本|ほん}",
+      "おなかの {中央|ちゅうおう}に 4{本|ほん}"
+    ],
+    "explanation": "{細長|ほそなが}い {体|からだ}が いくつもの {節|ふし}に {分|わ}かれて いるよ。{歩|ある}くための {足|あし}が {左右|さゆう}に ずっと {並|なら}ぶんだ。",
+    "warn": "出典：和英辞典 JMdict 1488310「百足」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／出典：英語辞典 Open English Wordnet (centipede 01787316-n) https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml"
+  },
+  {
+    "draftId": "draft-ikimono-4106",
+    "genre": "ikimono",
+    "stars": 2,
+    "text": "サラブレッドは、どの {動物|どうぶつ}の {名前|なまえ}？",
+    "correct": "ウマ",
+    "wrong": [
+      "イヌ",
+      "ウシ",
+      "ヒツジ"
+    ],
+    "explanation": "{速|はや}さを {競|きそ}う レースで {活躍|かつやく}するよ。{競走馬|きょうそうば}として {育|そだ}てられて きた {品種|ひんしゅ}なんだ。",
+    "warn": "出典：和英辞典 JMdict 1057930「サラブレッド」・1630170「競走馬」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／出典：英語辞典 Open English Wordnet (thoroughbred 02385883-n、racehorse 02385600-n) https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml"
+  },
+  {
+    "draftId": "draft-ikimono-4107",
+    "genre": "ikimono",
+    "stars": 2,
+    "text": "{川|かわ}の {浅|あさ}い {所|ところ}に {立|た}つ サギ。{首|くび}と {足|あし}の {長|なが}さは？",
+    "correct": "どちらも {長|なが}い",
+    "wrong": [
+      "どちらも {短|みじか}い",
+      "{首|くび}だけ {長|なが}い",
+      "{足|あし}だけ {長|なが}い"
+    ],
+    "explanation": "{水|みず}に {足|あし}を {入|い}れても、{体|からだ}は {水|みず}の {上|うえ}に {出|で}て いるね。{首|くび}を {伸|の}ばすと {背|せ}が ぐんと {高|たか}く なるよ。",
+    "warn": "出典：和英辞典 JMdict 2148630「鷺」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／出典：英語辞典 Open English Wordnet (heron 02010695-n) https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml"
+  },
+  {
+    "draftId": "draft-ikimono-4108",
+    "genre": "ikimono",
+    "stars": 2,
+    "text": "フンコロガシが {転|ころ}がす {玉|たま}は、{何|なに}の {役|やく}に {立|た}つ？",
+    "correct": "{餌|えさ}に する",
+    "wrong": [
+      "{足場|あしば}に して {跳|と}ぶ",
+      "{雄|おす}の {飾|かざ}りに する",
+      "{巣|す}の {屋根|やね}に する"
+    ],
+    "explanation": "{動物|どうぶつ}の ふんを {丸|まる}めて {運|はこ}ぶよ。{運|はこ}んだ {玉|たま}を {自分|じぶん}で {食|た}べる ことも あるんだ。",
+    "warn": "出典：和英辞典 JMdict 2166140「糞転がし」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／出典：英語辞典 Open English Wordnet (dung beetle 02174834-n) https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml"
+  },
+  {
+    "draftId": "draft-ikimono-4109",
+    "genre": "ikimono",
+    "stars": 2,
+    "text": "イソギンチャクが {触手|しょくしゅ}を {広|ひろ}げた {姿|すがた}は、{何|なに}に {似|に}て いる？",
+    "correct": "{咲|さ}いた {花|はな}",
+    "wrong": [
+      "{細長|ほそなが}い {豆|まめ}の さや",
+      "{丸|まる}い ドングリ",
+      "とがった タケノコ"
+    ],
+    "explanation": "ひらひらと {動|うご}く {腕|うで}の ような ものを {触手|しょくしゅ}と {言|い}うよ。{花|はな}びらの ように {見|み}えるけれど、{海|うみ}の {動物|どうぶつ}なんだ。",
+    "warn": "出典：和英辞典 JMdict 1160770「磯巾着」・1358050「触手」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／出典：英語辞典 Open English Wordnet (sea anemone 01917250-n) https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml"
+  },
+  {
+    "draftId": "draft-ikimono-4110",
+    "genre": "ikimono",
+    "stars": 2,
+    "text": "アヤメの {葉|は}を 1{枚|まい} {見|み}ると、{何|なに}に {似|に}て いる？",
+    "correct": "{剣|けん}",
+    "wrong": [
+      "{扇|おうぎ}",
+      "ハート",
+      "{星|ほし}"
+    ],
+    "explanation": "{細長|ほそなが}くて {先|さき}が すっと とがって いるよ。{根元|ねもと}から {何枚|なんまい}も {上|うえ}に {向|む}かって {伸|の}びるんだ。",
+    "warn": "出典：和英辞典 JMdict 1351485「菖蒲」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／出典：英語辞典 Open English Wordnet (iris 12432427-n) https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml"
+  },
+  {
+    "draftId": "draft-ikimono-4111",
+    "genre": "ikimono",
+    "stars": 3,
+    "text": "ワシや タカの ように、{狩|か}りを する {鳥|とり}の {仲間|なかま}を {何|なん}と {呼|よ}ぶ？",
+    "correct": "{猛|もう}きん{類|るい}",
+    "wrong": [
+      "{水鳥|みずとり}",
+      "{鳴|めい}きん{類|るい}",
+      "{走鳥類|そうちょうるい}"
+    ],
+    "explanation": "{鋭|するど}い {爪|つめ}や くちばしを {持|も}つよ。{夜|よる}に {狩|か}りを する フクロウも この {仲間|なかま}なんだ。",
+    "warn": "出典：和英辞典 JMdict 1947600「猛禽類」・1562630「鷲」・1415510「鷹」・1753370「鳴禽類」・2527780「走鳥類」・1580800「水鳥」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／出典：英語辞典 Open English Wordnet (bird of prey 01606971-n、eagle 01615935-n、hawk 01608271-n、owl 01623768-n) https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml"
+  },
+  {
+    "draftId": "draft-ikimono-4112",
+    "genre": "ikimono",
+    "stars": 3,
+    "text": "アキレス{腱|けん}は、ふくらはぎの {筋肉|きんにく}と どこを つなぐ？",
+    "correct": "かかと",
+    "wrong": [
+      "つま{先|さき}",
+      "{膝|ひざ}の お{皿|さら}",
+      "{足|あし}の {甲|こう}"
+    ],
+    "explanation": "{足首|あしくび}の {後|うし}ろに ある {太|ふと}い {筋|すじ}だよ。ふくらはぎの {筋肉|きんにく}が {縮|ちぢ}むと、かかとを {引|ひ}き{上|あ}げるんだ。",
+    "warn": "出典：和英辞典 JMdict 1015090「アキレス腱」・1628940「脹脛」・1573310「踵」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／出典：英語辞典 Open English Wordnet (Achilles tendon 05586371-n、tendon 05303752-n) https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.body.yaml"
+  },
+  {
+    "draftId": "draft-ikimono-4113",
+    "genre": "ikimono",
+    "stars": 3,
+    "text": "ティラノサウルスの {大|おお}きな {歯|は}。{縁|ふち}を よく {見|み}ると、どんな {形|かたち}？",
+    "correct": "{細|こま}かい ぎざぎざ",
+    "wrong": [
+      "{大|おお}きな {波形|なみがた}",
+      "{滑|なめ}らかな {曲線|きょくせん}",
+      "まっすぐな {線|せん}"
+    ],
+    "explanation": "のこぎりの {刃|は}の ような {小|ちい}さな {突起|とっき}が ずらりと {並|なら}ぶよ。{肉|にく}を {食|た}べる {恐竜|きょうりゅう}だったんだ。",
+    "warn": "出典：和英辞典 JMdict 2015120「ティラノサウルス」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／出典：英語辞典 Open English Wordnet (tyrannosaur 01716405-n) https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml"
+  },
+  {
+    "draftId": "draft-ikimono-4114",
+    "genre": "ikimono",
+    "stars": 3,
+    "text": "{北|きた}アメリカの {大草原|だいそうげん}で {暮|く}らす、{肩|かた}が {盛|も}り{上|あ}がった ウシの {仲間|なかま}は？",
+    "correct": "バイソン",
+    "wrong": [
+      "トナカイ",
+      "シマウマ",
+      "ヘラジカ"
+    ],
+    "explanation": "{大|おお}きな {頭|あたま}に {短|みじか}い {角|つの}が あるよ。もじゃもじゃした {毛|け}で {頭|あたま}の {周|まわ}りが さらに {大|おお}きく {見|み}えるね。",
+    "warn": "出典：和英辞典 JMdict 2456350「アメリカバイソン」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／出典：英語辞典 Open English Wordnet (American bison 02413348-n、bison 02413155-n) https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml"
+  },
+  {
+    "draftId": "draft-ikimono-4115",
+    "genre": "ikimono",
+    "stars": 3,
+    "text": "{多|おお}くの コモリグモは どうやって {虫|むし}を {捕|つか}まえる？",
+    "correct": "{地面|じめん}で {追|お}い{掛|か}ける",
+    "wrong": [
+      "{空中|くうちゅう}に {網|あみ}を {張|は}る",
+      "{砂|すな}に {落|お}とし{穴|あな}を {掘|ほ}る",
+      "{水|みず}を {吹|ふ}き{掛|か}ける"
+    ],
+    "explanation": "{虫|むし}が {網|あみ}に かかるのを {待|ま}たず、{自分|じぶん}の {足|あし}で {地面|じめん}を {走|はし}って {捕|つか}まえるんだ。",
+    "warn": "出典：和英辞典 JMdict 2241380「子守蜘蛛」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／出典：英語辞典 Open English Wordnet (wolf spider 01777703-n) https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml"
+  },
+  {
+    "draftId": "draft-ikimono-4116",
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "クロマツの {細長|ほそなが}い {葉|は}。{根元|ねもと}で ふつう {何本|なんぼん}ずつ {束|たば}に なって いる？",
+    "correct": "2{本|ほん}",
+    "wrong": [
+      "3{本|ぼん}",
+      "4{本|ほん}",
+      "5{本|ほん}"
+    ],
+    "explanation": "{針|はり}の ような {葉|は}を {先|さき}から たどって みると、{付|つ}け{根|ね}で もう 1{本|ぽん}の {葉|は}と {一緒|いっしょ}に なって いるよ。",
+    "warn": "出典：和英辞典 JMdict 1287750「黒松」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／出典：英語辞典 Open English Wordnet (Japanese black pine 11638741-n) https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml"
+  },
+  {
+    "draftId": "draft-ikimono-4117",
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "タスマニア{島|とう}に いた フクロオオカミの {背中|せなか}には、どんな {模様|もよう}が あった？",
+    "correct": "しましま",
+    "wrong": [
+      "{水玉|みずたま}",
+      "{六角形|ろっかくけい}",
+      "{目|め}の ような {輪|わ}"
+    ],
+    "explanation": "イヌに {似|に}た {姿|すがた}で、{背中|せなか}に トラの ような しまが あったよ。カンガルーと {同|おな}じ {有袋類|ゆうたいるい}なんだ。",
+    "warn": "出典：和英辞典 JMdict 2166060「袋狼」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／出典：英語辞典 Open English Wordnet (thylacine 01887117-n) https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml"
+  },
+  {
+    "draftId": "draft-ikimono-4118",
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "{人|ひと}の {耳|みみ}の {中|なか}で、{音|おと}の {振動|しんどう}を {伝|つた}える 「{耳小骨|じしょうこつ}」が あるのは？",
+    "correct": "{中耳|ちゅうじ}",
+    "wrong": [
+      "{外耳道|がいじどう}",
+      "{内耳|ないじ}",
+      "{耳|みみ}たぶ"
+    ],
+    "explanation": "{鼓膜|こまく}の すぐ {奥|おく}に ある {空間|くうかん}だよ。{小|ちい}さな {骨|ほね}が {鼓膜|こまく}の {振動|しんどう}を さらに {奥|おく}の {内耳|ないじ}へ {伝|つた}えるよ。",
+    "warn": "出典：和英辞典 JMdict 1424430「中耳」・1816940「耳小骨」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／出典：英語辞典 Open English Wordnet (middle ear 05332436-n、auditory ossicle 05285440-n) https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.body.yaml"
+  },
+  {
+    "draftId": "draft-ikimono-4119",
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "クジャクチョウが {羽|はね}を {広|ひろ}げると {見|み}える {大|おお}きな {丸|まる}い {模様|もよう}は、{全部|ぜんぶ}で いくつ？",
+    "correct": "4つ",
+    "wrong": [
+      "2つ",
+      "6つ",
+      "8つ"
+    ],
+    "explanation": "{前|まえ}の {羽|はね}にも {後|うし}ろの {羽|はね}にも、{目|め}に {似|に}た {模様|もよう}が {一|ひと}つずつ あるよ。{左|ひだり}に {二|ふた}つ、{右|みぎ}に {二|ふた}つだね。",
+    "warn": "出典：和英辞典 JMdict 2460660「孔雀蝶」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／出典：英語辞典 Open English Wordnet (peacock 02281909-n) https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml"
+  },
+  {
+    "draftId": "draft-ikimono-4120",
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "{野生|やせい}の ハイイログマが {暮|く}らす {大陸|たいりく}は？",
+    "correct": "{北|きた}アメリカ",
+    "wrong": [
+      "{南|みなみ}アメリカ",
+      "ユーラシア",
+      "アフリカ"
+    ],
+    "explanation": "グリズリーとも {呼|よ}ばれるよ。{大陸|たいりく}の {西部|せいぶ}に ある {山地|さんち}などで {暮|く}らして いるんだ。",
+    "warn": "出典：和英辞典 JMdict 2166030「グリズリー」・1977170「灰色熊」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／出典：英語辞典 Open English Wordnet (grizzly 02135232-n) https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml"
+  },
+  {
+    "draftId": "draft-ikimono-4121",
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "{絶滅|ぜつめつ}した リョコウバトは、どんな ふうに {移動|いどう}した？",
+    "correct": "{群|む}れで {渡|わた}る",
+    "wrong": [
+      "{単独|たんどく}で {渡|わた}る",
+      "{山|やま}から {滑空|かっくう}する",
+      "{海|うみ}を {泳|およ}いで {渡|わた}る"
+    ],
+    "explanation": "かつては たくさんの {仲間|なかま}と {空|そら}を {飛|と}んで いたよ。{今|いま}は {絶滅|ぜつめつ}して しまった ハトなんだ。",
+    "warn": "出典：和英辞典 JMdict 2444300「旅行鳩」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／出典：英語辞典 Open English Wordnet (passenger pigeon 01817911-n) https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml"
+  },
+  {
+    "draftId": "draft-ikimono-4122",
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "{南部|なんぶ}アフリカに {暮|く}らす ミーアキャット。{右|みぎ}の {前足|まえあし}に {指|ゆび}は {何本|なんぼん}ある？",
+    "correct": "4{本|ほん}",
+    "wrong": [
+      "2{本|ほん}",
+      "3{本|ぼん}",
+      "5{本|ほん}"
+    ],
+    "explanation": "{後|うし}ろ{足|あし}も {指|ゆび}の {数|かず}は {同|おな}じだよ。4{本|ほん}の {足|あし}を {合|あ}わせると、{指|ゆび}は 16{本|ぽん}に なるね。",
+    "warn": "出典：和英辞典 JMdict 2222100「ミーアキャット」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／出典：英語辞典 Open English Wordnet (meerkat 02141093-n) https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml"
+  },
+  {
+    "draftId": "draft-ikimono-4123",
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "{背中|せなか}の {上部|じょうぶ}に {左右|さゆう} 1{枚|まい}ずつ {広|ひろ}がり、{肩|かた}を {動|うご}かす {平|たい}らな {筋肉|きんにく}は？",
+    "correct": "{僧帽筋|そうぼうきん}",
+    "wrong": [
+      "{大胸筋|だいきょうきん}",
+      "{三角筋|さんかくきん}",
+      "{上腕二頭筋|じょうわんにとうきん}"
+    ],
+    "explanation": "{背中|せなか}に {平|たい}らな {三角形|さんかくけい}の {筋肉|きんにく}が {左右|さゆう}に {一|ひと}つずつ あって、{肩|かた}や {腕|うで}を {動|うご}かすのを {助|たす}けるよ。",
+    "warn": "出典：和英辞典 JMdict 2206820「僧帽筋」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／出典：英語辞典 Open English Wordnet (trapezius 05599525-n) https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.body.yaml"
+  },
+  {
+    "draftId": "draft-ikimono-4124",
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "ヤドリバエの {幼虫|ようちゅう}が {育|そだ}つ {場所|ばしょ}として {知|し}られて いるのは？",
+    "correct": "イモムシの {体内|たいない}",
+    "wrong": [
+      "{木|き}の {幹|みき}の {中|なか}",
+      "{花|はな}の つぼみの {中|なか}",
+      "{池|いけ}の {底|そこ}の {泥|どろ}"
+    ],
+    "explanation": "ほかの {昆虫|こんちゅう}に {寄生|きせい}するよ。{畑|はたけ}で {葉|は}を {食|た}べる {虫|むし}が {増|ふ}えすぎるのを {抑|おさ}えて くれるんだ。",
+    "warn": "出典：和英辞典 JMdict 2240640「寄生蠅」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／出典：英語辞典 Open English Wordnet (tachina fly 02195466-n) https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml"
+  },
+  {
+    "draftId": "draft-ikimono-4125",
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "{葉|は}や {葉柄|ようへい}の {付|つ}け{根|ね}に、{左右|さゆう} 1{枚|まい}ずつ {付|つ}く ことが {多|おお}い {小|ちい}さな {葉|は}の ような ものは？",
+    "correct": "{托葉|たくよう}",
+    "wrong": [
+      "{子葉|しよう}",
+      "{葉身|ようしん}",
+      "{葉脈|ようみゃく}"
+    ],
+    "explanation": "{大|おお}きな {葉|は}の {根元|ねもと}に、もう {一組|ひとくみ}の {小|ちい}さな {葉|は}が あるように {見|み}えるよ。{早|はや}くに {落|お}ちる ものも あるんだ。",
+    "warn": "出典：和英辞典 JMdict 2602540「托葉」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／出典：英語辞典 Open English Wordnet (stipule 11571341-n) https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml"
+  }
+]

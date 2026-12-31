@@ -1,0 +1,352 @@
+[
+  {
+    "draftId": "draft-rika-4301",
+    "genre": "rika",
+    "stars": 1,
+    "text": "おもちゃの {舟|ふね}に {結|むす}んだ ひもを {手前|てまえ}に {引|ひ}くと？",
+    "correct": "{舟|ふね}が {近|ちか}づく",
+    "wrong": [
+      "{舟|ふね}が {遠|とお}ざかる",
+      "{舟|ふね}が {沈|しず}む",
+      "{舟|ふね}が {小|ちい}さく なる"
+    ],
+    "explanation": "ひもが ぴんと {張|は}ると、{水|みず}に {浮|う}かんだ {舟|ふね}に {引|ひ}く {力|ちから}が {伝|つた}わるよ。{舟|ふね}は {手|て}の ほうへ {動|うご}くね。",
+    "warn": "出典：和英辞典 JMdict 1168870「引き寄せる」・1169250「引く」・1242170「近づく」・1348250「小舟」・1487970「紐」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rika-4303",
+    "genre": "rika",
+    "stars": 1,
+    "text": "{頬|ほお}を ぷうっと {膨|ふく}らませたよ。{中|なか}に ためたのは？",
+    "correct": "{空気|くうき}",
+    "wrong": [
+      "{光|ひかり}",
+      "{音|おと}",
+      "{電気|でんき}"
+    ],
+    "explanation": "{唇|くちびる}を {少|すこ}し {開|あ}けると、ふうっと {息|いき}が {出|で}て、{頬|ほお}が {元|もと}に {戻|もど}るね。",
+    "warn": "出典：和英辞典 JMdict 1584160「頬」・1519990「膨らむ」・1245470「空気」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rika-4304",
+    "genre": "rika",
+    "stars": 1,
+    "text": "プールの {水温|すいおん}は 25{度|ど}。{何|なに}を {測|はか}ったの？",
+    "correct": "{水|みず}の {温|あたた}かさ",
+    "wrong": [
+      "{水|みず}の {深|ふか}さ",
+      "{水|みず}の {重|おも}さ",
+      "{水|みず}の {多|おお}さ"
+    ],
+    "explanation": "{水|みず}が {冷|つめ}たいか {温|あたた}かいかは、{温度計|おんどけい}で {測|はか}って {数字|すうじ}で {表|あらわ}せるよ。",
+    "warn": "出典：和英辞典 JMdict 1115150「プール」・1371330「水温」・2826861「水温計」・1445160「度」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rika-4305",
+    "genre": "rika",
+    "stars": 2,
+    "text": "{春|はる}の {山|やま}に 「{残雪|ざんせつ}」。どんな {雪|ゆき}？",
+    "correct": "まだ {解|と}けて いない {雪|ゆき}",
+    "wrong": [
+      "その {年|とし}の {初|はじ}めの {雪|ゆき}",
+      "{雨|あめ}に {交|ま}じる {雪|ゆき}",
+      "{空|そら}から {舞|ま}う {雪|ゆき}"
+    ],
+    "explanation": "{暖|あたた}かく なっても、{山|やま}には {冬|ふゆ}に {降|ふ}った {雪|ゆき}が {残|のこ}って いる ことが あるよ。",
+    "warn": "出典：和英辞典 JMdict 1662590「残雪」・1341000「春」・1386500「雪」・1304510「残る」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rika-4306",
+    "genre": "rika",
+    "stars": 2,
+    "text": "{歩幅|ほはば}は 50センチ。{同|おな}じ {歩幅|ほはば}で {6歩|ろっぽ} {進|すす}むと {何|なん}メートル？",
+    "correct": "3メートル",
+    "wrong": [
+      "1メートル",
+      "6メートル",
+      "30メートル"
+    ],
+    "explanation": "{一歩|いっぽ}で 50センチ {進|すす}むから、{二歩|にほ}で 1メートル。{6歩|ろっぽ}なら その 3{倍|ばい}に なるね。",
+    "warn": "出典：和英辞典 JMdict 1954700「歩幅」・1166460「一歩」・1454110「道のり」・1429770「長さ」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rika-4307",
+    "genre": "rika",
+    "stars": 2,
+    "text": "{理科室|りかしつ}で {試験管立|しけんかんた}てを {使|つか}うのは {何|なん}の ため？",
+    "correct": "{細|ほそ}い {管|くだ}を {支|ささ}える",
+    "wrong": [
+      "{管|くだ}の {長|なが}さを {測|はか}る",
+      "{管|くだ}に {液|えき}を {注|そそ}ぐ",
+      "{管|くだ}の {中|なか}を {洗|あら}う"
+    ],
+    "explanation": "{底|そこ}の {丸|まる}い {試験管|しけんかん}も、{一|ひと}つずつ {穴|あな}に {差|さ}し{込|こ}むと、{縦|たて}に {並|なら}べて おけるよ。",
+    "warn": "出典：和英辞典 JMdict 2081600「試験管立て」・1312370「試験管」・1635000「実験台」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／ 英語辞典 Open English Wordnet（test tube 04423056-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml"
+  },
+  {
+    "draftId": "draft-rika-4308",
+    "genre": "rika",
+    "stars": 2,
+    "text": "{天気予報|てんきよほう}で 「{寒波|かんぱ}が やって {来|く}る」。どう なる？",
+    "correct": "ぐっと {冷|ひ}え{込|こ}む",
+    "wrong": [
+      "ぽかぽかに なる",
+      "{潮|しお}が {満|み}ちる",
+      "{日|ひ}が {長|なが}く なる"
+    ],
+    "explanation": "いつもより ずっと {厳|きび}しい {寒|さむ}さが やって {来|く}るよ。{外|そと}に {出|で}る ときは {暖|あたた}かい {服|ふく}を {選|えら}ぼうね。",
+    "warn": "出典：和英辞典 JMdict 1210520「寒波」・1221950「気温」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／ 英語辞典 Open English Wordnet（cold wave 11460020-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.phenomenon.yaml"
+  },
+  {
+    "draftId": "draft-rika-4309",
+    "genre": "rika",
+    "stars": 2,
+    "text": "{太|ふと}い {木|き}の {幹|みき}を {一周|いっしゅう}する {長|なが}さを {測|はか}りやすいのは？",
+    "correct": "{巻|ま}き{尺|じゃく}",
+    "wrong": [
+      "{三角定規|さんかくじょうぎ}",
+      "{分度器|ぶんどき}",
+      "コンパス"
+    ],
+    "explanation": "{目盛|めも}りの ある {柔|やわ}らかい テープを、{幹|みき}に ぐるりと {巻|ま}いて {測|はか}るよ。{曲|ま}がった {所|ところ}にも ぴったり {沿|そ}うね。",
+    "warn": "出典：和英辞典 JMdict 1603870「巻尺」・1577640「幹」・1602010「一周」・1429770「長さ」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／ 英語辞典 Open English Wordnet（tape measure 04399200-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml"
+  },
+  {
+    "draftId": "draft-rika-4310",
+    "genre": "rika",
+    "stars": 2,
+    "text": "{雨|あめ}の {後|あと}、{水|みず}はけの よい {校庭|こうてい}は どんな {様子|ようす}？",
+    "correct": "{水|みず}たまりが {早|はや}く {消|き}える",
+    "wrong": [
+      "{水|みず}が {長|なが}く とどまる",
+      "{水|みず}たまりが {深|ふか}く なる",
+      "{水|みず}が {一面|いちめん}に {残|のこ}る"
+    ],
+    "explanation": "{降|ふ}った {雨|あめ}が {地面|じめん}から すぐに {引|ひ}くよ。{雨|あめ}が やんだ {後|あと}、{早|はや}く {外|そと}で {遊|あそ}べるね。",
+    "warn": "出典：和英辞典 JMdict 1737270「水はけ」・1171900「雨」・1371280「水溜り」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rika-4311",
+    "genre": "rika",
+    "stars": 3,
+    "text": "{日没|にちぼつ}の {後|あと}も、しばらく {空|そら}に ほのかな {光|ひかり}が {残|のこ}る {現象|げんしょう}は？",
+    "correct": "{薄明|はくめい}",
+    "wrong": [
+      "{月食|げっしょく}",
+      "{流星|りゅうせい}",
+      "{幻日|げんじつ}"
+    ],
+    "explanation": "{太陽|たいよう}が {地平線|ちへいせん}の {下|した}に あっても、{空|そら}には {光|ひかり}が {広|ひろ}がって いるよ。{日|ひ}の{出|で}の {前|まえ}にも {見|み}られるんだ。",
+    "warn": "出典：和英辞典 JMdict 1475690「薄明」・1464450「日没」・1463790「日の出」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／ 英語辞典 Open English Wordnet（twilight 11536368-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.phenomenon.yaml ／ 英語辞典 Open English Wordnet（twilight 15194468-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.time.yaml"
+  },
+  {
+    "draftId": "draft-rika-4312",
+    "genre": "rika",
+    "stars": 3,
+    "text": "{炭酸|たんさん}が できるのは、{水|みず}に どの {気体|きたい}が {溶|と}けた とき？",
+    "correct": "{二酸化炭素|にさんかたんそ}",
+    "wrong": [
+      "{一酸化炭素|いっさんかたんそ}",
+      "{酸素|さんそ}",
+      "{窒素|ちっそ}"
+    ],
+    "explanation": "{水|みず}に {溶|と}けた {二酸化炭素|にさんかたんそ}の {一部|いちぶ}が {水|みず}と {反応|はんのう}するよ。こうして できるのは {弱|よわ}い {酸|さん}なんだ。",
+    "warn": "出典：和英辞典 JMdict 1418530「炭酸」・1461820「二酸化炭素」・1186980「化合」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／ 英語辞典 Open English Wordnet（carbonic acid 14823254-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml"
+  },
+  {
+    "draftId": "draft-rika-4313",
+    "genre": "rika",
+    "stars": 3,
+    "text": "{目盛|めも}りの {付|つ}いた ピペット。どんな ふうに {使|つか}う？",
+    "correct": "{液体|えきたい}を {量|はか}り{取|と}る",
+    "wrong": [
+      "{気体|きたい}を {温|あたた}める",
+      "{粉|こな}を すりつぶす",
+      "{石|いし}の {硬|かた}さを {調|しら}べる"
+    ],
+    "explanation": "{細|ほそ}い {管|くだ}に {液体|えきたい}を {吸|す}い{上|あ}げて、{必要|ひつよう}な {量|りょう}だけを {別|べつ}の {容器|ようき}に {移|うつ}せるよ。",
+    "warn": "出典：和英辞典 JMdict 1106860「ピペット」・1605030「目盛り」・1175030「液体」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／ 英語辞典 Open English Wordnet（pipette 03953387-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml"
+  },
+  {
+    "draftId": "draft-rika-4314",
+    "genre": "rika",
+    "stars": 3,
+    "text": "{火山|かざん}の {地下|ちか}で、{溶|と}けた {岩石|がんせき}が まとまって {蓄|たくわ}えられる {場所|ばしょ}は？",
+    "correct": "マグマだまり",
+    "wrong": [
+      "{火口原|かこうげん}",
+      "{溶岩|ようがん}ドーム",
+      "{火山灰|かざんばい}の {層|そう}"
+    ],
+    "explanation": "{熱|ねつ}で {溶|と}けた {岩石|がんせき}が マグマだよ。マグマそのものと、それが {集|あつ}まって いる {場所|ばしょ}を {区別|くべつ}しよう。",
+    "warn": "出典：和英辞典 JMdict 1968660「マグマ溜り」・1127480「マグマ」・1193910「火山」・1420840「地下」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／ 英語辞典 Open English Wordnet（magma 14955933-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml"
+  },
+  {
+    "draftId": "draft-rika-4315",
+    "genre": "rika",
+    "stars": 3,
+    "text": "{煙突|えんとつ}に こびりついた {黒|くろ}い すす。{主|おも}な {成分|せいぶん}は？",
+    "correct": "{炭素|たんそ}",
+    "wrong": [
+      "{銅|どう}",
+      "{食塩|しょくえん}",
+      "{鉄|てつ}"
+    ],
+    "explanation": "{物|もの}が {燃|も}えた ときに できる {細|こま}かい {粒|つぶ}だよ。すすの {黒|くろ}さは インクなどの {色付|いろづ}けにも {生|い}かされるよ。",
+    "warn": "出典：和英辞典 JMdict 1473540「煤」・1418570「炭素」・1177320「煙突」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／ 英語辞典 Open English Wordnet（soot 14817703-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml"
+  },
+  {
+    "draftId": "draft-rika-4316",
+    "genre": "rika",
+    "stars": 4,
+    "text": "{鉱物|こうぶつ}の ルチルから {取|と}れ、{航空機|こうくうき}の {軽|かる}い {合金|ごうきん}にも {使|つか}われる {金属|きんぞく}は？",
+    "correct": "チタン",
+    "wrong": [
+      "{鉛|なまり}",
+      "{金|きん}",
+      "{銅|どう}"
+    ],
+    "explanation": "{軽|かる}くて {強|つよ}い {金属|きんぞく}だよ。さびにくい {性質|せいしつ}も あって、{飛行機|ひこうき}の {部品|ぶひん}にも {使|つか}われるんだ。",
+    "warn": "出典：和英辞典 JMdict 1077730「チタン」・2830189「ルチル」・1284730「合金」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／ 英語辞典 Open English Wordnet（titanium 14683390-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml"
+  },
+  {
+    "draftId": "draft-rika-4317",
+    "genre": "rika",
+    "stars": 4,
+    "text": "ブリキは、{薄|うす}い {鉄板|てっぱん}などに {何|なに}を めっきした もの？",
+    "correct": "スズ",
+    "wrong": [
+      "{亜鉛|あえん}",
+      "{銀|ぎん}",
+      "ニッケル"
+    ],
+    "explanation": "{表面|ひょうめん}を {別|べつ}の {金属|きんぞく}で {覆|おお}って、さびを {防|ふせ}ぐよ。{缶|かん}の {材料|ざいりょう}としても {使|つか}われて いるね。",
+    "warn": "出典：和英辞典 JMdict 1629420「錻力」・1324280「錫」・1582210「鍍金」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／ 英語辞典 Open English Wordnet（tinplate 04446974-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml"
+  },
+  {
+    "draftId": "draft-rika-4318",
+    "genre": "rika",
+    "stars": 4,
+    "text": "{赤外線|せきがいせん}の {波長|はちょう}は、{目|め}に {見|み}える {光|ひかり}と {比|くら}べて どう？",
+    "correct": "どの {色|いろ}よりも {長|なが}い",
+    "wrong": [
+      "どの {色|いろ}よりも {短|みじか}い",
+      "{青|あお}と {緑|みどり}の {間|あいだ}",
+      "{赤|あか}と {黄|き}の {間|あいだ}"
+    ],
+    "explanation": "{目|め}に {見|み}える {光|ひかり}を {波長|はちょう}の {順|じゅん}に {並|なら}べると、{赤|あか}の {外側|そとがわ}に {続|つづ}くよ。{人|ひと}の {目|め}では {見|み}えないんだ。",
+    "warn": "出典：和英辞典 JMdict 1383370「赤外線」・1471060「波長」・1190840「可視光線」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／ 英語辞典 Open English Wordnet（infrared radiation 11489881-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.phenomenon.yaml"
+  },
+  {
+    "draftId": "draft-rika-4319",
+    "genre": "rika",
+    "stars": 4,
+    "text": "ガイガーカウンターは {何|なに}を {検出|けんしゅつ}する {装置|そうち}？",
+    "correct": "{放射線|ほうしゃせん}",
+    "wrong": [
+      "{超音波|ちょうおんぱ}",
+      "{磁力|じりょく}",
+      "{重力|じゅうりょく}"
+    ],
+    "explanation": "ガイガー{計数管|けいすうかん}を {使|つか}うよ。{物質|ぶっしつ}を {通|とお}る ときに イオンを {作|つく}る {放射線|ほうしゃせん}を {捉|とら}えるんだ。",
+    "warn": "出典：和英辞典 JMdict 1039870「ガイガーカウンター」・2519380「ガイガー計数管」・2446310「電離放射線」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／ 英語辞典 Open English Wordnet（Geiger counter 03437270-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml"
+  },
+  {
+    "draftId": "draft-rika-4320",
+    "genre": "rika",
+    "stars": 4,
+    "text": "{水|みず}に {溶|と}けない {細|こま}かい {固体|こたい}の {粒|つぶ}が {散|ち}らばった {液|えき}は？",
+    "correct": "{懸濁液|けんだくえき}",
+    "wrong": [
+      "{飽和溶液|ほうわようえき}",
+      "{蒸留水|じょうりゅうすい}",
+      "{真水|まみず}"
+    ],
+    "explanation": "{小|ちい}さな {粒|つぶ}が {液体|えきたい}の {中|なか}に {浮|う}かんで いるよ。{粒|つぶ}が {溶|と}けて いる {溶液|ようえき}とは {違|ちが}うね。",
+    "warn": "出典：和英辞典 JMdict 2811310「懸濁液」・1552910「粒子」・1669440「混合物」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／ 英語辞典 Open English Wordnet（suspension 14615271-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml"
+  },
+  {
+    "draftId": "draft-rika-4321",
+    "genre": "rika",
+    "stars": 4,
+    "text": "{元素記号|げんそきごう}が Xe で、{空気中|くうきちゅう}にも ごく わずかに ある {気体|きたい}は？",
+    "correct": "キセノン",
+    "wrong": [
+      "クリプトン",
+      "アルゴン",
+      "ネオン"
+    ],
+    "explanation": "{色|いろ}も {匂|にお}いも ない {気体|きたい}だよ。ネオンや アルゴンなどと {同|おな}じ、{希|き}ガスの {仲間|なかま}なんだ。",
+    "warn": "出典：和英辞典 JMdict 1041060「キセノン」・2134880「希ガス」・2169030「元素記号」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／ 英語辞典 Open English Wordnet（xenon 14685453-n、noble gas 14648547-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml"
+  },
+  {
+    "draftId": "draft-rika-4322",
+    "genre": "rika",
+    "stars": 5,
+    "text": "フッ{化|か}カルシウムが {主成分|しゅせいぶん}で、{紫外線|しがいせん}で {光|ひか}る ものも ある {鉱物|こうぶつ}は？",
+    "correct": "{蛍石|ほたるいし}",
+    "wrong": [
+      "{長石|ちょうせき}",
+      "{滑石|かっせき}",
+      "{方解石|ほうかいせき}"
+    ],
+    "explanation": "フッ{素|そ}を {取|と}り{出|だ}す {原料|げんりょう}に なるよ。{紫外線|しがいせん}を {当|あ}てると、{蛍光|けいこう}を {放|はな}つ ものが あるんだ。",
+    "warn": "出典：和英辞典 JMdict 1794750「蛍石」・2171490「フッ化カルシウム」・1592530「蛍光」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／ 英語辞典 Open English Wordnet（fluorite 14699517-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.substance.yaml"
+  },
+  {
+    "draftId": "draft-rika-4323",
+    "genre": "rika",
+    "stars": 5,
+    "text": "{恒星|こうせい}の カノープスは、どの {星座|せいざ}に ある？",
+    "correct": "りゅうこつ{座|ざ}",
+    "wrong": [
+      "ほ{座|ざ}",
+      "とも{座|ざ}",
+      "らしんばん{座|ざ}"
+    ],
+    "explanation": "{星図|せいず}では、りゅうこつ{座|ざ}の アルファ{星|せい}として {探|さが}せるよ。りゅうこつは {船底|ふなぞこ}に ある {骨組|ほねぐ}みの {名前|なまえ}だよ。",
+    "warn": "出典：和英辞典 JMdict 2832099「カノープス」・1823680「竜骨座」・1552970「竜骨」・1376360「星座」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-rika-4324",
+    "genre": "rika",
+    "stars": 5,
+    "text": "{液体|えきたい}の {比重|ひじゅう}を {求|もと}めるよ。{密度|みつど}を {何|なに}の {密度|みつど}で {割|わ}る？",
+    "correct": "{基準|きじゅん}の {水|みず}",
+    "wrong": [
+      "{乾|かわ}いた {空気|くうき}",
+      "{標準状態|ひょうじゅんじょうたい}の {酸素|さんそ}",
+      "{純粋|じゅんすい}な {水銀|すいぎん}"
+    ],
+    "explanation": "{水|みず}と {同|おな}じ {体積|たいせき}で {重|おも}さを {比|くら}べる {考|かんが}え{方|かた}だよ。{密度|みつど}が {水|みず}の 2{倍|ばい}なら、{比重|ひじゅう}は 2に なるんだ。",
+    "warn": "出典：和英辞典 JMdict 1483640「比重」・1731760「比重計」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／ 英語辞典 Open English Wordnet（specific gravity 04948864-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.attribute.yaml"
+  },
+  {
+    "draftId": "draft-rika-4325",
+    "genre": "rika",
+    "stars": 5,
+    "text": "{実験|じっけん}で カロリメーターを {使|つか}うよ。{測|はか}りたいのは？",
+    "correct": "やり{取|と}りした {熱|ねつ}の {量|りょう}",
+    "wrong": [
+      "{電流|でんりゅう}の {大|おお}きさ",
+      "{光|ひかり}の {波長|はちょう}",
+      "{液体|えきたい}の {粘|ねば}り{気|け}"
+    ],
+    "explanation": "{日本語|にほんご}では {熱量計|ねつりょうけい}と {呼|よ}ぶよ。{温度|おんど}を {測|はか}る {温度計|おんどけい}とは、{測|はか}りたい ものが {違|ちが}うんだ。",
+    "warn": "出典：和英辞典 JMdict 2480160「カロリメーター」・1832480「熱量計」・1468010「熱量」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／ 英語辞典 Open English Wordnet（calorimeter 02944550-n） https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml"
+  },
+  {
+    "draftId": "draft-rika-4326",
+    "genre": "rika",
+    "stars": 1,
+    "text": "{雨|あめ}の {日|ひ}、{屋根|やね}の {端|はし}から ぽたぽた {落|お}ちる しずくを {何|なん}と {呼|よ}ぶ？",
+    "correct": "{雨|あま}だれ",
+    "wrong": [
+      "{雨漏|あまも}り",
+      "{雨雲|あまぐも}",
+      "{雨音|あまおと}"
+    ],
+    "explanation": "{屋根|やね}に {降|ふ}った {雨|あめ}が、{端|はし}から しずくに なって {落|お}ちるよ。{木|き}の {枝|えだ}からも ぽたぽた {落|お}ちるね。",
+    "warn": "出典：和英辞典 JMdict 1586640「雨だれ」（軒や枝からしたたる雨のしずく）・1437210「しずく」・1011960「ぽたぽた」・1260370「軒先」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  }
+]

@@ -168,7 +168,9 @@ export function BattleScreen(props: PlayProps) {
   const won = phase === 'won' && !isBoss && !playing
   // スキル・呪文の知らせの途中でも、ジャンル・答えを押せる（残りを飛ばして送る。いその指摘 2026-12-11）
   const quick = playing && interruptible && (phase === 'selectGenre' || phase === 'question')
-  const choose = (action: Extract<ActionBody, { type: 'chooseGenre' | 'answer' }>) => {
+  const choose = (
+    action: Extract<ActionBody, { type: 'chooseGenre' | 'chooseShuffle' | 'answer' }>,
+  ) => {
     const send = () => sendGame(dispatch, save, [action])
     return guardGrid(
       quick
@@ -507,6 +509,7 @@ export function BattleScreen(props: PlayProps) {
               highlight={highlight}
               mode={mode}
               onGenre={(genre) => choose({ type: 'chooseGenre', genre })}
+              onShuffle={(index) => choose({ type: 'chooseShuffle', index })}
               onAnswer={(choice) => choose({ type: 'answer', choice })}
             />
           )}

@@ -14,11 +14,11 @@ export const BATTLE = {
   chooseGenre: t('bubble', 'ジャンルを {選|えら}んで {攻撃|こうげき}だ！'),
   /** 知恵比べ（最初のザコ戦。攻撃はない。M19 の D9）のジャンル選択 */
   chooseGenreTutorial: t('bubble', 'ジャンルを {選|えら}んで {答|こた}えよう！'),
-  shuffle: t('label', '？ シャッフル'),
-  shuffleTitle: t('label', 'シャッフル'),
-  shuffleBonus: t('label', '{正解|せいかい}で {攻撃|こうげき}×<rate>'),
-  shuffleOff: t('label', 'シャッフルが {消|き}える'),
-  shuffleLost: t('label', '{攻撃|こうげき}×<rate>が {消|き}える'),
+  shuffle: t('label', '？ ランダム'),
+  shuffleTitle: t('label', 'ランダム'),
+  shuffleBonus: t('label', '{正解|せいかい}で ダメージ<rate>{倍|ばい}'),
+  shuffleOff: t('label', 'ランダムが {消|き}える'),
+  shuffleLost: t('label', 'ダメージ<rate>{倍|ばい}が {消|き}える'),
   normalPanel: t('label', '{普通|ふつう}の {札|ふだ}'),
   correct: t('bubble', '〇 {正解|せいかい}！'),
   /** 結果表示の要約で、必殺技や効果抜群が出たとき（「正解！」を省いて1行に収める） */

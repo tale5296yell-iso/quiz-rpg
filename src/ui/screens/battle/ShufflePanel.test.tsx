@@ -31,7 +31,7 @@ function viewOf(save: Save) {
   return view
 }
 
-it('通常札の位置を変えず、シャッフルは元札のジャンルをDOMにも読み上げにも渡さない', () => {
+it('通常札の位置を変えず、ランダムは元札のジャンルをDOMにも読み上げにも渡さない', () => {
   const onShuffle = vi.fn(() => vi.fn())
   const onGenre = vi.fn(() => vi.fn())
   const view = viewOf(before)
@@ -57,7 +57,7 @@ it('通常札の位置を変えず、シャッフルは元札のジャンルをD
   expect(html.match(/<button/g)).toHaveLength(4)
   expect(html.match(/data-genre=/g)).toHaveLength(3)
   expect(html).not.toMatch(/eigo|英語/)
-  expect(html).toContain('aria-label="？ シャッフル ★2 正解で 攻撃×1.3"')
+  expect(html).toContain('aria-label="？ ランダム ★2 正解で ダメージ1.3倍"')
   expect(onGenre.mock.calls).toEqual([['ikimono'], ['tabemono'], ['kotoba']])
   expect(onShuffle.mock.calls).toEqual([[0]])
 })
@@ -128,7 +128,7 @@ it('選び星で「？」から元札と同じジャンルも選べる。変更�
       onClose={vi.fn()}
     />,
   )
-  expect(html).toContain('？ シャッフル')
+  expect(html).toContain('？ ランダム')
   expect(html).not.toMatch(/eigo|英語/)
   const next = erabiboshiPickerView(save, 0, ctx)
   if (next?.stage !== 'to') throw new Error('選び星の2段目が出ていません')
@@ -139,7 +139,7 @@ it('選び星で「？」から元札と同じジャンルも選べる。変更�
   })
   const used = act(save, { type: 'castSpell', spell: 'erabiboshi', index: 0, genre: 'rika' }, ctx)
   const cue = buildTimeline(save, used, ctx).find((c) => c.kind === 'erabiboshi')
-  expect(cue?.text).toContain('シャッフル')
+  expect(cue?.text).toContain('ランダム')
   expect(JSON.stringify(cue)).not.toMatch(/eigo|英語/)
 })
 
@@ -164,7 +164,7 @@ it('サービス問題の予告も候補不足なら普通の札と★だけを�
   const seenIds = ctx.content.questions.filter((q) => q.stars === 1).map((q) => q.id)
   const save = learned({ ...before, questions: { ...before.questions, seenIds } })
   const changes = viewOf(save).spells.find((s) => s.spell === 'saabisu')?.changes
-  expect(changes?.[0]?.from).toBe('？ シャッフル ★2')
+  expect(changes?.[0]?.from).toBe('？ ランダム ★2')
   expect(toPlainText(changes?.[0]?.to ?? '')).toBe('→ 普通の 札 ★1')
   expect(
     battleOf(act(save, { type: 'castSpell', spell: 'saabisu' }, ctx)).shuffleIndex,
@@ -184,7 +184,7 @@ it('別の道で未表示の同じ★の別問がない場合だけ、倍率が�
   expect(preview(after)?.castable).toBe(true)
   expect(preview(after)?.changes).toBeUndefined()
   const seen = learned({ ...after, questions: { ...after.questions, seenIds: [q.id, extra.id] } })
-  expect(toPlainText(preview(seen)?.changes?.[0]?.to ?? '')).toBe('攻撃×1.3が 消える')
+  expect(toPlainText(preview(seen)?.changes?.[0]?.to ?? '')).toBe('ダメージ1.3倍が 消える')
   expect(
     battleOf(act(seen, { type: 'castSpell', spell: 'betsunomichi' }, more)).current?.shuffleBonus,
   ).toBeUndefined()

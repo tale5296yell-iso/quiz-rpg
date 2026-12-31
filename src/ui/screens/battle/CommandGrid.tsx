@@ -211,8 +211,8 @@ export function ShuffleButton({
             height="38"
             rx="4"
             transform="rotate(-14 19 29)"
-            fill="#352474"
-            stroke="#ffc56e"
+            fill="#714321"
+            stroke="#fff1bb"
             strokeWidth="2"
           />
           <g transform="rotate(9 29 27)">
@@ -222,18 +222,18 @@ export function ShuffleButton({
               width="31"
               height="42"
               rx="4"
-              fill="#29154e"
-              stroke="#fff5af"
+              fill="#372816"
+              stroke="#fffbdb"
               strokeWidth="2.5"
             />
-            <path d="M17 14l5-5h13l5 5v24l-5 5H22l-5-5Z" fill="#6936af" stroke="#e3a4ff" />
+            <path d="M17 14l5-5h13l5 5v24l-5 5H22l-5-5Z" fill="#19344a" stroke="#daa65a" />
             <path
               d="M22 21c0-8 13-9 13-1 0 6-7 5-7 10"
-              stroke="#ffe277"
+              stroke="#ffe099"
               strokeWidth="4.6"
               strokeLinecap="round"
             />
-            <circle cx="28" cy="36" r="2.6" fill="#ffeb93" />
+            <circle cx="28" cy="36" r="2.6" fill="#ffe69c" />
           </g>
           <path
             d="M8 30l2 7 6 2-6 2-2 7-2-7-6-2 6-2ZM43 0l2 7 7 2-7 2-2 7-2-7-7-2 7-2Z"

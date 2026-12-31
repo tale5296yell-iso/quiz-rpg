@@ -252,20 +252,6 @@
     "warn": "出典：和英辞典 JMdict 1497050（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
   },
   {
-    "draftId": "draft-norimono-4219",
-    "genre": "norimono",
-    "stars": 4,
-    "text": "「{船|ふね}の {両舷|りょうげん}に はしごが あるよ」。どこに あるの？",
-    "correct": "{右側|みぎがわ}と {左側|ひだりがわ}",
-    "wrong": [
-      "{前側|まえがわ}と {後|うし}ろ{側|がわ}",
-      "{上|うえ}と {下|した}の {階|かい}",
-      "{船内|せんない}と {船外|せんがい}"
-    ],
-    "explanation": "{船|ふね}の {左右|さゆう}の {側面|そくめん}を まとめて {両舷|りょうげん}と {言|い}うんだ。",
-    "warn": "出典：和英辞典 JMdict 1553560（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
-  },
-  {
     "draftId": "draft-norimono-4220",
     "genre": "norimono",
     "stars": 4,

@@ -38,7 +38,7 @@
       "{犬小屋|いぬごや}",
       "{虫|むし}かご"
     ],
-    "explanation": "きれいな {声|こえ}で さえずる {小鳥|ことり}だよ。{黄色|きいろ}い {羽|はね}の カナリアを よく {見|み}かけるね。",
+    "explanation": "きれいな {声|こえ}で さえずる {小鳥|ことり}だよ。",
     "warn": "出典：和英辞典 JMdict 1661780「鳥かご」・1037910「金糸雀」・1348530「小鳥」・2008250「囀り」（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/ ／出典：英語辞典 Open English Wordnet (common canary 01536122-n) https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml"
   },
   {

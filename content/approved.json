@@ -81664,5 +81664,35 @@
     "id": "rekishi-1310",
     "tsv": "rekishi-20261231-7.tsv",
     "note": "2026-12-30 本人の一括許可・Codexのクイズと日本語の独立校閲合格。類似による rekishi-1225 の欠番に伴う新問"
+  },
+  "draft-rekishi-4327": {
+    "status": "OK",
+    "id": "rekishi-1311",
+    "tsv": "rekishi-20261231-8.tsv",
+    "note": "2026-12-30 本人の一括許可・Codexのクイズと日本語の独立校閲合格。類似による rekishi-1245 の欠番に伴う新問"
+  },
+  "draft-sports-4326": {
+    "status": "OK",
+    "id": "sports-1307",
+    "tsv": "sports-20261231-7.tsv",
+    "note": "2026-12-30 本人の一括許可・Codexのクイズと日本語の独立校閲合格。類似による sports-1234 の欠番に伴う新問"
+  },
+  "draft-kotoba-4326": {
+    "status": "OK",
+    "id": "kotoba-1337",
+    "tsv": "kotoba-20261231-9.tsv",
+    "note": "2026-12-30 本人の一括許可・Codexのクイズと日本語の独立校閲合格。類似による kotoba-1276 の欠番に伴う新問"
+  },
+  "draft-rika-4326": {
+    "status": "OK",
+    "id": "rika-1324",
+    "tsv": "rika-20261231-9.tsv",
+    "note": "2026-12-30 本人の一括許可・Codexのクイズと日本語の独立校閲合格。類似による rika-1236 の欠番に伴う新問"
+  },
+  "draft-norimono-4326": {
+    "status": "OK",
+    "id": "norimono-1311",
+    "tsv": "norimono-20261231-9.tsv",
+    "note": "2026-12-30 本人の一括許可・Codexのクイズと日本語の独立校閲合格。類似による norimono-1286 の欠番に伴う新問"
   }
 }

@@ -75628,5 +75628,17 @@
     "id": "tabemono-1190",
     "tsv": "tabemono-20261231-5.tsv",
     "note": "2026-12-30 本人が純増6,000問の採用・配信を一括許可。Codexのクイズ・日本語の独立校閲合格。"
+  },
+  "draft-tabemono-3931": {
+    "status": "OK",
+    "id": "tabemono-1191",
+    "tsv": "tabemono-20261231-6.tsv",
+    "note": "2026-12-30 本人の一括許可・Codexのクイズと日本語の独立校閲合格。重複による tabemono-1144 の欠番に伴う新問"
+  },
+  "draft-norimono-3931": {
+    "status": "OK",
+    "id": "norimono-1209",
+    "tsv": "norimono-20261231-6.tsv",
+    "note": "2026-12-30 本人の一括許可・Codexのクイズと日本語の独立校閲合格。重複による norimono-1159 の欠番に伴う新問"
   }
 }

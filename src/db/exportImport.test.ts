@@ -35,6 +35,20 @@ describe('書き出し → 読み込み', () => {
     })
   }
 
+  it('2万問を一巡したときも、手元に書き出したファイルから履歴を戻せる', () => {
+    const seenIds = Array.from(
+      { length: 20_000 },
+      (_, i) => 'norimono-' + String(i + 1).padStart(5, '0'),
+    )
+    const stats = Object.fromEntries(seenIds.map((id) => [id, { shown: 12, correct: 10 }]))
+    const save = { ...veteran(), questions: { seenIds, stats } }
+    const { text } = exportSave(save, meta)
+    const size = new TextEncoder().encode(text).length
+    expect(size).toBeGreaterThan(1024 * 1024)
+    expect(isTooLarge(size)).toBe(false)
+    const imported = parseImportText(text, ctx)
+    expect(imported.ok && imported.save.questions).toEqual(save.questions)
+  })
   it('ファイル名は「shitteru-quest-名前-日付.json」で、使えない文字は _ にする', () => {
     const save = veteran(0)
     const named = { ...save, profile: { ...save.profile, name: 'たろう/1' } }

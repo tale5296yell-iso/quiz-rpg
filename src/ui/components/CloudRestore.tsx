@@ -1,5 +1,5 @@
 import { useId, useLayoutEffect, useRef, useState } from 'react'
-import { stageCloudRestore } from '../../db/cloudSync.ts'
+import { stageCloudRestore, stageLocalRestore } from '../../db/cloudSync.ts'
 import { CLOUD_RESTORE as TEXT } from '../../text/cloudRestore.ts'
 import { say } from '../../text/entry.ts'
 import { COMMON, IMPORT } from '../../text/screens.ts'
@@ -40,7 +40,8 @@ export function CloudRestore({ state, dispatch, mode, close }: Props) {
   }
   const restore = () => {
     if (state.storage !== 'ready' || step.kind !== 'preview') return
-    stageCloudRestore(step.outcome.save, step.code, step.revision)
+    if (step.localOnly) stageLocalRestore(step.outcome.save)
+    else stageCloudRestore(step.outcome.save, step.code, step.revision)
     dispatch({ type: 'importLoaded', outcome: step.outcome })
     close()
   }
@@ -77,10 +78,10 @@ export function CloudRestore({ state, dispatch, mode, close }: Props) {
               />
             </p>
             <p className="ruby-lines">
-              <Ruby text={say(TEXT.link)} mode={mode} />
+              <Ruby text={say(step.localOnly ? TEXT.stopLink : TEXT.link)} mode={mode} />
             </p>
             <CmdButton wide onClick={guard(restore)}>
-              <Ruby text={say(TEXT.restore)} mode={mode} />
+              <Ruby text={say(step.localOnly ? TEXT.restoreHere : TEXT.restore)} mode={mode} />
             </CmdButton>
           </>
         ) : (

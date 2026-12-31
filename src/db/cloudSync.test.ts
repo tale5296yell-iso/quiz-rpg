@@ -11,6 +11,7 @@ import {
   retryCloud,
   stageCloudRestore,
   stageFileImport,
+  stageLocalRestore,
   startCloud,
 } from './cloudSync.ts'
 
@@ -231,4 +232,24 @@ it('コード復元でも別タブで始めた連携を消さない', () => {
   stageCloudRestore(newer, code, 1)
   expect(() => prepareCloudWrite(newer)).toThrow()
   expect(data.get(key)).toBe('another-tab')
+})
+
+it('端末限定復元は連携が読めなければ中止し、同じ記録を再度復元しても旧連携が復活しない', async () => {
+  await enableCloud(save, code)
+  const copy = { ...save }
+  stageLocalRestore(copy)
+  vi.spyOn(localStorage, 'getItem').mockImplementationOnce(() => {
+    throw new Error('一時的な読み取り失敗')
+  })
+  expect(() => prepareCloudWrite(copy)).toThrow(CloudError)
+  expect(cloudCode(id)).toBe(code)
+  expect(data.size).toBe(1)
+  stageLocalRestore(copy)
+  await prepareCloudWrite(copy)()
+  expect(data.size).toBe(0)
+  finish()
+  finish = startCloud([copy])
+  expect(cloudStatus(id)).toBe('off')
+  expect(cloudCode(id)).toBeNull()
+  expect(cloudWrite).not.toHaveBeenCalled()
 })

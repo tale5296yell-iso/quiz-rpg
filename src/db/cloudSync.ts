@@ -22,7 +22,7 @@ type Session = {
 }
 const sessions = new Map<string, Session>()
 const listeners = new Set<() => void>()
-const imports = new WeakMap<Save, Pick<Link, 'code' | 'revision'> | null>()
+const imports = new WeakMap<Save, Pick<Link, 'code' | 'revision'> | null | 'localRestore'>()
 const prefix = 'shitteru-quest:cloud:v1:'
 const key = (id: string) => prefix + id
 const notify = () => {
@@ -45,6 +45,11 @@ export function stageCloudRestore(save: Save, code: string, revision: number) {
 }
 export function stageFileImport(save: Save) {
   imports.set(save, null)
+}
+
+// 圧縮記録の端末限定復元は、旧連携の解除を確認できる場合だけ許可する。
+export function stageLocalRestore(save: Save) {
+  imports.set(save, 'localRestore')
 }
 
 function session(id: string, raw: string | null, link: Link | null, status: Status): Session {
@@ -199,7 +204,8 @@ export function prepareCloudWrite(save: Save) {
     try {
       existing = localStorage.getItem(key(save.id))
     } catch {
-      /* 端末内だけで続ける */
+      if (imported === 'localRestore') throw new CloudError()
+      /* 通常のファイルと従来のコード復元は端末内だけで続ける */
     }
     if (existing === undefined) session(save.id, null, null, 'unavailable')
     else if (existing === null) session(save.id, null, null, 'off')
@@ -213,7 +219,7 @@ export function prepareCloudWrite(save: Save) {
     if (!s || sessions.get(save.id) !== s) return imported ? 'localOnly' : undefined
     if (imported !== undefined) {
       imports.delete(save)
-      if (imported) {
+      if (imported && imported !== 'localRestore') {
         try {
           const hash = await digest(save)
           if (!saveLink(s, { ...imported, status: 'saved', digest: hash })) return 'localOnly'

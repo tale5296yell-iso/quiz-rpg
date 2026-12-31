@@ -348,5 +348,19 @@
     ],
     "explanation": "「{双|そう}」は {二|ふた}つで {一組|ひとくみ}。ふつうは {一|ひと}つの {胴体|どうたい}が、{左右|さゆう}に {二|ふた}つ {並|なら}んで いるんだ。",
     "warn": "出典：和英辞典 JMdict 1398890・1398670・1454050・1221020（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-norimono-3931",
+    "genre": "norimono",
+    "stars": 3,
+    "text": "{船|ふね}の {甲板|かんぱん}を ごしごし {洗|あら}う、{長|なが}い {柄|え}の {付|つ}いた {道具|どうぐ}は？",
+    "correct": "デッキブラシ",
+    "wrong": [
+      "ペンキばけ",
+      "ゴムべら",
+      "{竹|たけ}ぼうき"
+    ],
+    "explanation": "{立|た}った まま {足元|あしもと}を こすって {洗|あら}えるよ。",
+    "warn": "出典：和英辞典 JMdict 2482710・1083270・1578750（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/"
   }
 ]

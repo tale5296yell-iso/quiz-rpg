@@ -1,0 +1,2704 @@
+[
+  {
+    "genre": "geijutsu",
+    "stars": 3,
+    "text": "フルートと バイオリンを {同|おな}じ {高|たか}さ、{同|おな}じ {強|つよ}さで {鳴|な}らしても {聞き分|ききわ}けられる。{何|なに}が {違|ちが}う？",
+    "correct": "{音色|ねいろ}",
+    "wrong": [
+      "{拍子|ひょうし}",
+      "{音程|おんてい}",
+      "{速度|そくど}"
+    ],
+    "explanation": "{楽器|がっき}ごとに {響|ひび}きの {特徴|とくちょう}が あるからだよ。",
+    "warn": "出典：Open English WordNet 04994869-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.attribute.yaml",
+    "draftId": "draft-geijutsu-9201"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 3,
+    "text": "ピアノ{譜|ふ}の {音符|おんぷ}の {上|うえ}に 1から 5までの {小|ちい}さな {数字|すうじ}。{演奏者|えんそうしゃ}に {示|しめ}す {情報|じょうほう}は？",
+    "correct": "{運指|うんし}",
+    "wrong": [
+      "{強弱|きょうじゃく}",
+      "{拍数|はくすう}",
+      "{音価|おんか}"
+    ],
+    "explanation": "どの {指|ゆび}で どの {鍵|かぎ}を {押|お}すか {決|き}めて おくと、{次|つぎ}の {音|おと}へ {移|うつ}りやすいね。",
+    "warn": "出典：Open English WordNet 01055131-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.act.yaml",
+    "draftId": "draft-geijutsu-9202"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 3,
+    "text": "{運動会|うんどうかい}で {何|なん}{曲|きょく}もの サビを {次々|つぎつぎ}に つないで {演奏|えんそう}。こうした {構成|こうせい}は？",
+    "correct": "メドレー",
+    "wrong": [
+      "カノン",
+      "リフレイン",
+      "ユニゾン"
+    ],
+    "explanation": "{別々|べつべつ}の {曲|きょく}の {聞|き}かせどころを {続|つづ}けて {楽|たの}しめるね。",
+    "warn": "出典：Open English WordNet 07061563-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.communication.yaml",
+    "draftId": "draft-geijutsu-9203"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 3,
+    "text": "{合奏|がっそう}{前|まえ}に {楽器|がっき}の {音|おと}の {高|たか}さを {基準|きじゅん}に {合|あ}わせる {作業|さぎょう}は？",
+    "correct": "チューニング",
+    "wrong": [
+      "アレンジ",
+      "ミキシング",
+      "アクセント"
+    ],
+    "explanation": "{同|おな}じ {音|おと}の つもりでも、{少|すこ}し ずれていると {響|ひび}きが にごるよ。",
+    "warn": "出典：Open English WordNet 01001530-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.act.yaml",
+    "draftId": "draft-geijutsu-9204"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{歌|うた}う {人|ひと}に {合|あ}わせ、{曲|きょく}{全体|ぜんたい}を {最初|さいしょ}から {最後|さいご}まで {同|おな}じ {幅|はば}だけ {低|ひく}くすることは？",
+    "correct": "{移調|いちょう}",
+    "wrong": [
+      "{転調|てんちょう}",
+      "{変奏|へんそう}",
+      "{反復|はんぷく}"
+    ],
+    "explanation": "{途中|とちゅう}で {調|ちょう}が {変|か}わる {転調|てんちょう}とは {違|ちが}い、{曲|きょく}を {丸|まる}ごと {別|べつ}の {調|ちょう}に {移|うつ}すよ。",
+    "warn": "出典：Open English WordNet 00102982-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.act.yaml",
+    "draftId": "draft-geijutsu-9205"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "ジャズ{奏者|そうしゃ}が {集|あつ}まり、その{場|ば}で {自由|じゆう}に {演奏|えんそう}を {交|か}わす {会|かい}は？",
+    "correct": "ジャムセッション",
+    "wrong": [
+      "リサイタル",
+      "サウンドチェック",
+      "オーディション"
+    ],
+    "explanation": "すぐ そばの {人|ひと}の {音|おと}に {応|こた}えて、{即興|そっきょう}で {音楽|おんがく}を {作|つく}るんだ。",
+    "warn": "出典：Open English WordNet 00103194-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.act.yaml",
+    "draftId": "draft-geijutsu-9206"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "ト{音|おん}{記号|きごう}と ヘ{音|おん}{記号|きごう}に {共通|きょうつう}する {役割|やくわり}は？",
+    "correct": "{五線|ごせん}{上|じょう}の{高|たか}さを{決|き}める",
+    "wrong": [
+      "{休|やす}む{長|なが}さを{決|き}める",
+      "{小節|しょうせつ}の{数|かず}を{決|き}める",
+      "{曲|きょく}の{速度|そくど}を{決|き}める"
+    ],
+    "explanation": "どの {線|せん}が {何|なん}の {音|おと}かを {示|しめ}す {仲間|なかま}を {音部記号|おんぶきごう}と {呼|よ}ぶよ。",
+    "warn": "出典：Open English WordNet 06875612-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.communication.yaml",
+    "draftId": "draft-geijutsu-9207"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{調号|ちょうごう}とは {別|べつ}に、{曲|きょく}の {途中|とちゅう}で {必要|ひつよう}な {音符|おんぷ}の すぐ {左|ひだり}に {付|つ}ける {変化記号|へんかきごう}は？",
+    "correct": "{臨時記号|りんじきごう}",
+    "wrong": [
+      "{速度|そくど}{記号|きごう}",
+      "{音部記号|おんぶきごう}",
+      "{拍子記号|ひょうしきごう}"
+    ],
+    "explanation": "シャープや ナチュラルなどで、{一時的|いちじてき}に {音|おと}の {高|たか}さを {変|か}えられるよ。",
+    "warn": "出典：Open English WordNet 06880395-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.communication.yaml",
+    "draftId": "draft-geijutsu-9208"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{楽譜|がくふ}の ダブルシャープ。{本来|ほんらい}の {音|おと}から {高|たか}さを どう {変|か}える？",
+    "correct": "{半音|はんおん}{二|ふた}つ{上|あ}げる",
+    "wrong": [
+      "{半音|はんおん}{一|ひと}つ{上|あ}げる",
+      "{半音|はんおん}{二|ふた}つ{下|さ}げる",
+      "{半音|はんおん}{一|ひと}つ{下|さ}げる"
+    ],
+    "explanation": "{普通|ふつう}の シャープ 2{個|こ}{分|ぶん}で、{全音|ぜんおん} {一|ひと}つ{分|ぶん}だけ {高|たか}くなるよ。",
+    "warn": "出典：Open English WordNet 06879807-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.communication.yaml",
+    "draftId": "draft-geijutsu-9209"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{長音階|ちょうおんかい}で {出発点|しゅっぱつてん}に なり、{曲|きょく}が {落ち着|おちつ}く {中心|ちゅうしん}にも なる {第|だい}1{音|おん}を {何|なん}と いう？",
+    "correct": "{主音|しゅおん}",
+    "wrong": [
+      "{属音|ぞくおん}",
+      "{導音|どうおん}",
+      "{下属音|かぞくおん}"
+    ],
+    "explanation": "ハ{長調|ちょうちょう}なら ド、{ト長調|とちょうちょう}なら ソが {中心|ちゅうしん}に なるよ。",
+    "warn": "出典：Open English WordNet 06870776-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.communication.yaml",
+    "draftId": "draft-geijutsu-9210"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{一|ひと}つの {主題|しゅだい}を、リズムや {飾|かざ}りを {変|か}えながら {次々|つぎつぎ}に {聞|き}かせる {形式|けいしき}は？",
+    "correct": "{変奏曲|へんそうきょく}{形式|けいしき}",
+    "wrong": [
+      "ロンド{形式|けいしき}",
+      "{二部|にぶ}{形式|けいしき}",
+      "ソナタ{形式|けいしき}"
+    ],
+    "explanation": "{同|おな}じ {旋律|せんりつ}の {面影|おもかげ}が、{姿|すがた}を {変|か}える たびに {聞|き}こえて くるね。",
+    "warn": "出典：Open English WordNet 07043499-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.communication.yaml",
+    "draftId": "draft-geijutsu-9211"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "ソナタ{形式|けいしき}で {提示部|ていじぶ}、{展開|てんかい}{部|ぶ}と {進|すす}んだ {後|ご}、{最初|さいしょ}の {主題|しゅだい}が {戻|もど}るのは？",
+    "correct": "{再現|さいげん}{部|ぶ}",
+    "wrong": [
+      "{序奏|じょそう}{部|ぶ}",
+      "{終結|しゅうけつ}{部|ぶ}",
+      "{経過|けいか}{部|ぶ}"
+    ],
+    "explanation": "はじめに {紹介|しょうかい}した {主題|しゅだい}を {もう一度|もういちど} {聞|き}かせる {部分|ぶぶん}なんだ。",
+    "warn": "出典：Open English WordNet 07052984-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.communication.yaml",
+    "draftId": "draft-geijutsu-9212"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{物語|ものがたり}や {伝説|でんせつ}などを もとに、{管弦楽|かんげんがく}で {情景|じょうけい}を {描|えが}く {標題音楽|ひょうだいおんがく}の ジャンルは？",
+    "correct": "{交響詩|こうきょうし}",
+    "wrong": [
+      "{弦楽四重奏曲|げんがくしじゅうそうきょく}",
+      "{独奏|どくそう}ソナタ",
+      "{合唱|がっしょう}{組曲|くみきょく}"
+    ],
+    "explanation": "{言葉|ことば}で {語|かた}らず、{楽器|がっき}の {響|ひび}きで {場面|ばめん}を {思い浮|おもいう}かべてもらうよ。",
+    "warn": "出典：Open English WordNet 07061431-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.communication.yaml",
+    "draftId": "draft-geijutsu-9213"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "オペラの {幕|まく}と {幕|まく}の {間|あいだ}で {演奏|えんそう}される {器楽曲|きがくきょく}は？",
+    "correct": "{間奏曲|かんそうきょく}",
+    "wrong": [
+      "{序曲|じょきょく}",
+      "{終曲|しゅうきょく}",
+      "{歌唱|かしょう}{曲|きょく}"
+    ],
+    "explanation": "{舞台|ぶたい}が {切り替|きりか}わる {間|あいだ}も、{音楽|おんがく}が {物語|ものがたり}を つないで くれるね。",
+    "warn": "出典：Open English WordNet 07053366-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.communication.yaml",
+    "draftId": "draft-geijutsu-9214"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "セプテットのための {室内楽|しつないがく}を {演奏|えんそう}するよ。{五重奏|ごじゅうそう}の {仲間|なかま}に {何人|なんにん} {加|くわ}える？",
+    "correct": "{2人|ふたり}",
+    "wrong": [
+      "{1人|ひとり}",
+      "3{人|にん}",
+      "4{人|にん}"
+    ],
+    "explanation": "セプテットは {七重奏|しちじゅうそう}。7{人|にん}から 5{人|にん}を {引|ひ}くよ。",
+    "warn": "出典：Open English WordNet 07055769-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.communication.yaml",
+    "draftId": "draft-geijutsu-9215"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{曲|きょく}{作|づく}りの もとに なり、{展開|てんかい}や {反復|はんぷく}に {使|つか}う {短|みじか}い {音|おと}の まとまり。モチーフの {日本語|にほんご}{名|めい}は？",
+    "correct": "{動機|どうき}",
+    "wrong": [
+      "{和声|わせい}",
+      "{音域|おんいき}",
+      "{楽章|がくしょう}"
+    ],
+    "explanation": "{短|みじか}い {材料|ざいりょう}からでも、{組み合|くみあ}わせて {長|なが}い {音楽|おんがく}に {育|そだ}てられるよ。",
+    "warn": "出典：Open English WordNet 07043169-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.communication.yaml",
+    "draftId": "draft-geijutsu-9216"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "ギターの {裏|うら}{拍|はく}と {低音|ていおん}の {繰り返|くりかえ}しが {印象的|いんしょうてき}な ジャマイカ{生|う}まれの {音楽|おんがく}は？",
+    "correct": "レゲエ",
+    "wrong": [
+      "タンゴ",
+      "サンバ",
+      "フラメンコ"
+    ],
+    "explanation": "{拍|はく}と {拍|はく}の {間|あいだ}で ギターが {刻|きざ}む リズムが {聞|き}きどころだよ。",
+    "warn": "出典：Open English WordNet 07080325-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.communication.yaml",
+    "draftId": "draft-geijutsu-9217"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "チェレスタで {鍵盤|けんばん}を {押|お}すと、{中|なか}の ハンマーは {何|なに}を {打|う}つ？",
+    "correct": "{金属|きんぞく}の{板|いた}",
+    "wrong": [
+      "{張|は}った{弦|げん}",
+      "{木|き}の{板|いた}",
+      "{動物|どうぶつ}の{皮|かわ}"
+    ],
+    "explanation": "ピアノの ように {弾|ひ}くと、{澄|す}んだ {鐘|かね}の ような {音|おと}が {鳴|な}るんだ。",
+    "warn": "出典：Open English WordNet 02994213-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml",
+    "draftId": "draft-geijutsu-9218"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{楽譜|がくふ}で {大|おお}きな {区切|くぎ}りを {示|しめ}す {同|おな}じ {太|ふと}さの {細|ほそ}い {縦線|じゅうせん} 2{本|ほん}は？",
+    "correct": "{複縦線|ふくじゅうせん}",
+    "wrong": [
+      "{終止|しゅうし}{線|せん}",
+      "{反復記号|はんぷくきごう}",
+      "{加|か}{線|せん}"
+    ],
+    "explanation": "{細|ほそ}い {線|せん}と {太|ふと}い {線|せん}を {並|なら}べた {終止|しゅうし}{線|せん}と {見比|みくら}べよう。",
+    "warn": "出典：Open English WordNet 06877950-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.communication.yaml",
+    "draftId": "draft-geijutsu-9219"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "オペラの {制作|せいさく}で リブレットの {作者|さくしゃ}が {書|か}くのは？",
+    "correct": "{台本|だいほん}",
+    "wrong": [
+      "{指揮|しき}{用|よう}の{総譜|そうふ}",
+      "{衣装|いしょう}の{型紙|かたがみ}",
+      "{舞台装置|ぶたいそうち}の{図面|ずめん}"
+    ],
+    "explanation": "どんな {言葉|ことば}を {登場人物|とうじょうじんぶつ}が {歌|うた}うのかが {書|か}かれて いるよ。",
+    "warn": "出典：Open English WordNet 07025141-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.communication.yaml",
+    "draftId": "draft-geijutsu-9220"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{鍵盤|けんばん}で {何|なん}{本|ぼん}もの {蒸気笛|じょうきてき}を {操|あやつ}って {演奏|えんそう}する {楽器|がっき}は？",
+    "correct": "カリオペ",
+    "wrong": [
+      "クラビコード",
+      "スピネット",
+      "チェレスタ"
+    ],
+    "explanation": "{鍵|かぎ}を {押|お}すと {対応|たいおう}する {笛|ふえ}に {蒸気|じょうき}が {送|おく}られるよ。",
+    "warn": "出典：Open English WordNet 02944161-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml",
+    "draftId": "draft-geijutsu-9221"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{古楽|こがく}の {演奏|えんそう}で {使|つか}う サックバット。{形|かたち}や {奏法|そうほう}が {近|ちか}い {楽器|がっき}は？",
+    "correct": "トロンボーン",
+    "wrong": [
+      "ファゴット",
+      "オーボエ",
+      "ホルン"
+    ],
+    "explanation": "{管|かん}を {滑|すべ}らせて {長|なが}さを {変|か}える {金管楽器|きんかんがっき}なんだ。",
+    "warn": "出典：Open English WordNet 04130217-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml",
+    "draftId": "draft-geijutsu-9222"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{声楽|せいがく}で ルラードを {歌|うた}うよ。{一|ひと}つの {音節|おんせつ}には どんな {音|おと}が {付|つ}く？",
+    "correct": "{素早|すばや}く{連|つら}なる{幾|いく}つ{もの音|ものおと}",
+    "wrong": [
+      "{高|たか}さの{変|か}わらない{長|なが}い{音|おと}",
+      "{声|こえ}を{出|だ}さない{長|なが}い{休|やす}み",
+      "{話し声|はなしごえ}だけの{短|みじか}いせりふ"
+    ],
+    "explanation": "{言葉|ことば}が {一|ひと}つでも、{声|こえ}は {細|こま}かく {高|たか}さを {変|か}えるんだ。",
+    "warn": "出典：Open English WordNet 06870641-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.communication.yaml",
+    "draftId": "draft-geijutsu-9223"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{長音階|ちょうおんかい}で {主音|しゅおん}と {属音|ぞくおん}の {中間|ちゅうかん}に {位置|いち}する {第|だい}3{音|おん}。{名前|なまえ}は？",
+    "correct": "{中音|ちゅうおん}",
+    "wrong": [
+      "{上主音|じょうしゅおん}",
+      "{下中音|かちゅうおん}",
+      "{導音|どうおん}"
+    ],
+    "explanation": "ハ{長調|ちょうちょう}で いえば、ドと ソの {間|あいだ}の ミだよ。",
+    "warn": "出典：Open English WordNet 06871036-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.communication.yaml ／ Open English WordNet 06871316-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.communication.yaml",
+    "draftId": "draft-geijutsu-9224"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{楽譜|がくふ}に アラ・ブレーヴェの {記号|きごう}が ある。1{拍|ぱく}の {基準|きじゅん}は？",
+    "correct": "{二分音符|にぶおんぷ}",
+    "wrong": [
+      "{四分音符|しぶおんぷ}",
+      "{全音符|ぜんおんぷ}",
+      "{八分音符|はちぶおんぷ}"
+    ],
+    "explanation": "{四分音符|しぶおんぷ}を {細|こま}かく {四|よっ}つ {数|かぞ}える {代|か}わりに、{大|おお}きく {二|ふた}つ {振|ふ}れるよ。",
+    "warn": "出典：Open English WordNet 06878099-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.communication.yaml",
+    "draftId": "draft-geijutsu-9225"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{二|ふた}つ {以上|いじょう}の {異|こと}なる {調|ちょう}が {同時|どうじ}に {聞|き}こえる {作曲|さっきょく}{法|ほう}は？",
+    "correct": "{複|ふく}{調|ちょう}",
+    "wrong": [
+      "{転調|てんちょう}",
+      "{移調|いちょう}",
+      "{無|む}{調|ちょう}"
+    ],
+    "explanation": "{時間|じかん}を ずらして {調|ちょう}を {変|か}えるのではなく、{別|べつ}の {調|ちょう}を {重|かさ}ねるよ。",
+    "warn": "出典：Open English WordNet 07038435-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.communication.yaml",
+    "draftId": "draft-geijutsu-9226"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{主|おも}な {旋律|せんりつ}が {一|ひと}つ {目立|めだ}ち、ほかの {声部|せいぶ}が {和音|わおん}で {支|ささ}える {音楽|おんがく}の つくりは？",
+    "correct": "ホモフォニー",
+    "wrong": [
+      "ポリフォニー",
+      "モノフォニー",
+      "ヘテロフォニー"
+    ],
+    "explanation": "{歌|うた}の {旋律|せんりつ}に {和音|わおん}の {伴奏|ばんそう}が {付|つ}く {形|かたち}を {想像|そうぞう}してね。",
+    "warn": "出典：Open English WordNet 07044631-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.communication.yaml",
+    "draftId": "draft-geijutsu-9227"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{合唱|がっしょう}で デスカントを {加|くわ}えると、もとの {旋律|せんりつ}に {何|なに}が {加|くわ}わる？",
+    "correct": "{高|たか}い{飾|かざ}りの{旋律|せんりつ}",
+    "wrong": [
+      "{一定|いってい}の{低音|ていおん}だけ",
+      "{朗読|ろうどく}のせりふ",
+      "{打楽器|だがっき}の{拍|はく}だけ"
+    ],
+    "explanation": "{主|しゅ}{旋律|せんりつ}の {上|うえ}を {別|べつ}の {声|こえ}が {彩|いろど}るんだ。",
+    "warn": "出典：Open English WordNet 07045513-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.communication.yaml",
+    "draftId": "draft-geijutsu-9228"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{和声|わせい}で {緊張|きんちょう}した {不協和音|ふきょうわおん}から {安定|あんてい}した {協和音|きょうわおん}に {進|すす}むことは？",
+    "correct": "{解決|かいけつ}",
+    "wrong": [
+      "{反行|はんこう}",
+      "{模倣|もほう}",
+      "{転回|てんかい}"
+    ],
+    "explanation": "{張り詰|はりつ}めて いた {響|ひび}きが {落ち着|おちつ}いて {聞|き}こえるよ。",
+    "warn": "出典：Open English WordNet 07041708-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.communication.yaml",
+    "draftId": "draft-geijutsu-9229"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{短|みじか}い {音型|おんけい}を {曲|きょく}の {中|なか}で {何度|なんど}も {粘り強|ねばりづよ}く {繰り返|くりかえ}す {手法|しゅほう}は？",
+    "correct": "オスティナート",
+    "wrong": [
+      "レチタティーヴォ",
+      "アッチェレランド",
+      "ポルタメント"
+    ],
+    "explanation": "{低|ひく}い パートが {同|おな}じ {形|かたち}を {保|たも}つ {間|あいだ}に {上|うえ}の {旋律|せんりつ}を {変|か}えることも あるよ。",
+    "warn": "出典：Open English WordNet 07059695-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.communication.yaml",
+    "draftId": "draft-geijutsu-9230"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "18{世紀|せいき}の {器楽|きがく}で よく {使|つか}われた {曲名|きょくめい} パルティータ。{分類|ぶんるい}すると どれ？",
+    "correct": "{組曲|くみきょく}",
+    "wrong": [
+      "{交響詩|こうきょうし}",
+      "{独唱|どくしょう}{曲|きょく}",
+      "{協奏曲|きょうそうきょく}"
+    ],
+    "explanation": "いくつかの {楽章|がくしょう}を {一|ひと}つに まとめた {作品|さくひん}だよ。",
+    "warn": "出典：Open English WordNet 07061223-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.communication.yaml",
+    "draftId": "draft-geijutsu-9231"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "ベートーベンなどが ピアノの {小品|しょうひん}に {使|つか}った「ささいなもの」を {意味|いみ}する {題名|だいめい}は？",
+    "correct": "バガテル",
+    "wrong": [
+      "ソナタ",
+      "パッサカリア",
+      "フーガ"
+    ],
+    "explanation": "{軽|かろ}やかな {短|みじか}い {器楽曲|きがくきょく}の {題名|だいめい}に {使|つか}われるよ。",
+    "warn": "出典：Open English WordNet 07056244-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.communication.yaml",
+    "draftId": "draft-geijutsu-9232"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{速度|そくど}を {示|しめ}す ラルゲット。ラルゴと {比|くら}べた {目安|めやす}は？",
+    "correct": "やや{速|はや}く",
+    "wrong": [
+      "やや{遅|おそ}く",
+      "ちょうど{倍速|ばいそく}",
+      "{同|おな}じ{速|はや}さで{強|つよ}く"
+    ],
+    "explanation": "どちらも ゆったりした {速|はや}さだけれど、{少|すこ}し {前|まえ}へ {進|すす}む {感|かん}じだよ。",
+    "warn": "出典：Open English WordNet 07060795-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.communication.yaml",
+    "draftId": "draft-geijutsu-9233"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{十二|じゅうに}の {音|おと}を {一定|いってい}の {順|じゅん}に {並|なら}べる {十二音技法|じゅうにおんぎほう}を {体系化|たいけいか}した {作曲家|さっきょくか}は？",
+    "correct": "シェーンベルク",
+    "wrong": [
+      "ドビュッシー",
+      "ラヴェル",
+      "マーラー"
+    ],
+    "explanation": "{音|おと}の {並|なら}びを {材料|ざいりょう}に することで、{一|ひと}つの {音|おと}に {中心|ちゅうしん}が {偏|かたよ}らないように したんだ。",
+    "warn": "出典：Open English WordNet 07071579-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.communication.yaml",
+    "draftId": "draft-geijutsu-9234"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{闘牛|とうぎゅう}の {場面|ばめん}を {思|おも}わせる {行進曲|こうしんきょく}{風|ふう}の {社交|しゃこう}ダンスは？",
+    "correct": "パソドブレ",
+    "wrong": [
+      "ルンバ",
+      "ジャイブ",
+      "チャチャチャ"
+    ],
+    "explanation": "{力強|ちからづよ}く {踏み出|ふみだ}す リズムが {行進|こうしん}に {似|に}て いるよ。",
+    "warn": "出典：Open English WordNet 07070305-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.communication.yaml",
+    "draftId": "draft-geijutsu-9235"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "イタリアの {舞曲|ぶきょく}で {快速|かいそく}な 8{分|ぶん}の6{拍子|びょうし}が {代表的|だいひょうてき}なものは？",
+    "correct": "タランテラ",
+    "wrong": [
+      "メヌエット",
+      "ガボット",
+      "サラバンド"
+    ],
+    "explanation": "{細|こま}かな {拍|はく}を {三|みっ}つずつ まとめて、{二|ふた}つの {大|おお}きな {拍|はく}に {感|かん}じるよ。",
+    "warn": "出典：Open English WordNet 07071988-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.communication.yaml",
+    "draftId": "draft-geijutsu-9236"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "ピアノの {低音|ていおん}で {規則的|きそくてき}に {拍|はく}を {刻|きざ}み、{高音|こうおん}の {旋律|せんりつ}は {拍|はく}を ずらす。{米国|べいこく}で {広|ひろ}まった {様式|ようしき}は？",
+    "correct": "ラグタイム",
+    "wrong": [
+      "フラメンコ",
+      "ワルツ",
+      "ガムラン"
+    ],
+    "explanation": "{伴奏|ばんそう}と {旋律|せんりつ}の アクセントの ずれが {弾|はず}む {感|かん}じを {生|う}むんだ。",
+    "warn": "出典：Open English WordNet 07074884-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.communication.yaml",
+    "draftId": "draft-geijutsu-9237"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "カントリー{音楽|おんがく}の {一種|いっしゅ}。バンジョーや ギターが {速|はや}い テンポで {掛け合|かけあ}うのは？",
+    "correct": "ブルーグラス",
+    "wrong": [
+      "シャンソン",
+      "ファド",
+      "タンゴ"
+    ],
+    "explanation": "{弦|げん}を はじく {音|おと}が {次々|つぎつぎ}に {重|かさ}なるよ。",
+    "warn": "出典：Open English WordNet 07076230-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.communication.yaml",
+    "draftId": "draft-geijutsu-9238"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "ルイジアナ{州|しゅう} {南部|なんぶ}で、フランス{系|けい}の {舞曲|ぶきょく}に ブルースや カリブの {音楽|おんがく}が {融合|ゆうごう}したのは？",
+    "correct": "ザディコ",
+    "wrong": [
+      "ボサノバ",
+      "カリプソ",
+      "スカ"
+    ],
+    "explanation": "{異|こと}なる {地域|ちいき}の {音楽|おんがく}が {出会|であ}って {生|う}まれた ダンス{音楽|おんがく}だよ。",
+    "warn": "出典：Open English WordNet 07076590-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.communication.yaml",
+    "draftId": "draft-geijutsu-9239"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "1950{年代|ねんだい}に {洗濯板|せんたくいた}など {身近|みぢか}な {道具|どうぐ}も {打楽器|だがっき}に した、{米国|べいこく}{民謡|みんよう}に {根|ね}ざす {音楽|おんがく}は？",
+    "correct": "スキッフル",
+    "wrong": [
+      "テクノ",
+      "グラムロック",
+      "パンク"
+    ],
+    "explanation": "ギターの ほかに {手作|てづく}りの {楽器|がっき}を {使|つか}うのが {特徴|とくちょう}だよ。",
+    "warn": "出典：Open English WordNet 07080499-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.communication.yaml",
+    "draftId": "draft-geijutsu-9240"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 3,
+    "text": "{映画|えいが}の {上映|じょうえい}{案内|あんない}で「シネコン」と あった。どんな {施設|しせつ}？",
+    "correct": "{複数|ふくすう}の{上映|じょうえい}{室|しつ}がある{館|かん}",
+    "wrong": [
+      "{映画|えいが}の{衣装|いしょう}を{貸|か}す{店|みせ}",
+      "{映像|えいぞう}の{保存|ほぞん}だけを{行|おこな}う{館|かん}",
+      "{野外|やがい}に{作|つく}った{撮影所|さつえいじょ}"
+    ],
+    "explanation": "{同|おな}じ {建物|たてもの}で {違|ちが}う {映画|えいが}を {同時|どうじ}に {上映|じょうえい}できるよ。",
+    "warn": "出典：Open English WordNet 03804504-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml",
+    "draftId": "draft-geijutsu-9241"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 3,
+    "text": "モノクロ{写真|しゃしん}の ネガを {光|ひかり}に {透|す}かすと、{白|しろ}い {雲|くも}と {黒|くろ}い {屋根|やね}の {写|うつ}り{方|かた}は？",
+    "correct": "{雲|くも}が{暗|くら}く{屋根|やね}が{明|あか}るい",
+    "wrong": [
+      "{雲|くも}が{明|あか}るく{屋根|やね}が{暗|くら}い",
+      "{両方|りょうほう}とも{真っ白|まっしろ}",
+      "{両方|りょうほう}とも{透明|とうめい}"
+    ],
+    "explanation": "{被写体|ひしゃたい}の {明暗|めいあん}が {反対|はんたい}に なるよ。",
+    "warn": "出典：Open English WordNet 03822731-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml",
+    "draftId": "draft-geijutsu-9242"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 3,
+    "text": "{絵|え}の {練習|れんしゅう}{用|よう}に デッサン{人形|にんぎょう}の {関節|かんせつ}が {動|うご}くように {作|つく}って ある {理由|りゆう}は？",
+    "correct": "{体|からだ}のポーズを{確|たし}かめる",
+    "wrong": [
+      "{肌|はだ}の{色|いろ}を{再現|さいげん}する",
+      "{絵の具|えのぐ}の{濃|こ}さを{測|はか}る",
+      "{遠|とお}くの{景色|けしき}を{写|うつ}す"
+    ],
+    "explanation": "{手足|てあし}の {角度|かくど}を {変|か}えれば、{動|うご}いて いる {人|ひと}の {姿勢|しせい}も {観察|かんさつ}できるね。",
+    "warn": "出典：Open English WordNet 03656008-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml",
+    "draftId": "draft-geijutsu-9243"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 3,
+    "text": "{油絵|あぶらえ}で {絵の具|えのぐ}を {混|ま}ぜたり、{画面|がめん}に {盛|も}ったり {削|けず}ったり する へらは？",
+    "correct": "パレットナイフ",
+    "wrong": [
+      "ローラー",
+      "{彫刻刀|ちょうこくとう}",
+      "マスキングテープ"
+    ],
+    "explanation": "{平|ひら}たい {先|さき}を {寝|ね}かせたり {立|た}てたり すると、{違|ちが}う {跡|あと}が {残|のこ}るよ。",
+    "warn": "出典：Open English WordNet 03884525-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml",
+    "draftId": "draft-geijutsu-9244"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 3,
+    "text": "{映画|えいが}の {撮影|さつえい}で、{画面|がめん}の {上|うえ}ぎりぎりに {差し出|さしだ}す {長|なが}い ブームの {先|さき}。せりふを {拾|ひろ}うために {付|つ}けるのは？",
+    "correct": "マイク",
+    "wrong": [
+      "レンズ",
+      "スピーカー",
+      "{反射板|はんしゃばん}"
+    ],
+    "explanation": "{映像|えいぞう}に {入|い}れずに、{役者|やくしゃ}の {口元|くちもと}に {近|ちか}づける {工夫|くふう}だよ。",
+    "warn": "出典：Open English WordNet 02875185-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml",
+    "draftId": "draft-geijutsu-9245"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{写真|しゃしん}を {撮|と}る {前|まえ}に {光|ひかり}の {強|つよ}さを {測|はか}り、{絞|しぼ}りや シャッター{速度|そくど}を {決|き}める {道具|どうぐ}は？",
+    "correct": "{露出計|ろしゅつけい}",
+    "wrong": [
+      "{距離計|きょりけい}",
+      "{水準器|すいじゅんき}",
+      "{望遠|ぼうえん}レンズ"
+    ],
+    "explanation": "{明|あか}るすぎたり {暗|くら}すぎたり しない {設定|せってい}を {考|かんが}える {材料|ざいりょう}に するよ。",
+    "warn": "出典：Open English WordNet 03672990-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml",
+    "draftId": "draft-geijutsu-9246"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{夜|よる}の {写真|しゃしん}で {車|くるま}の ライトを {長|なが}い {光|ひかり}の {筋|すじ}に {写|うつ}す。カメラを {固定|こてい}して どうする？",
+    "correct": "{露光|ろこう}{時間|じかん}を{延|の}ばす",
+    "wrong": [
+      "{露光|ろこう}{時間|じかん}を{短|みじか}くする",
+      "{焦点距離|しょうてんきょり}だけを{縮|ちぢ}める",
+      "ピントだけを{外|はず}す"
+    ],
+    "explanation": "シャッターが {開|ひら}いて いる {間|あいだ}に ライトが {動|うご}いた {跡|あと}が {残|のこ}るよ。",
+    "warn": "出典：Open English WordNet 00909486-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.act.yaml",
+    "draftId": "draft-geijutsu-9247"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{写真|しゃしん}の {断片|だんぺん}を {切り抜|きりぬ}いて {配置|はいち}し{直|なお}し、{現実|げんじつ}には ない {一|ひと}つの {場面|ばめん}を {作|つく}る {技法|ぎほう}は？",
+    "correct": "フォトモンタージュ",
+    "wrong": [
+      "フォトグラム",
+      "トリミング",
+      "ピンホール{撮影|さつえい}"
+    ],
+    "explanation": "{別々|べつべつ}に {撮|と}った {写真|しゃしん}でも、{組み合|くみあ}わせると {新|あたら}しい {意味|いみ}が {生|う}まれるよ。",
+    "warn": "出典：Open English WordNet 03933439-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml",
+    "draftId": "draft-geijutsu-9248"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{少|すこ}し ずれた 2{枚|まい}の {写真|しゃしん}を {左右|さゆう}の {目|め}で {別々|べつべつ}に {見|み}る ステレオスコープ。どんな {効果|こうか}が ある？",
+    "correct": "{奥行|おくゆ}きが{感|かん}じられる",
+    "wrong": [
+      "{白黒|しろくろ}がカラーになる",
+      "{動|うご}きが{遅|おそ}く{見|み}える",
+      "{上下|じょうげ}だけが{逆|ぎゃく}になる"
+    ],
+    "explanation": "{人|ひと}の {両目|りょうめ}で {見|み}たときの わずかな {違|ちが}いを {再現|さいげん}するんだ。",
+    "warn": "出典：Open English WordNet 04323636-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml",
+    "draftId": "draft-geijutsu-9249"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{映画|えいが}の {宣伝|せんでん}で {使|つか}う「スチル」とは どれ？",
+    "correct": "{場面|ばめん}を{写|うつ}した{静止画|せいしが}",
+    "wrong": [
+      "{上映|じょうえい}{前|まえ}に{流|なが}す{動画|どうが}",
+      "{台本|だいほん}の{抜粋|ばっすい}",
+      "{主題歌|しゅだいか}の{録音|ろくおん}"
+    ],
+    "explanation": "{映画|えいが}の {雰囲気|ふんいき}を {一枚|いちまい}の {写真|しゃしん}で {伝|つた}えるよ。",
+    "warn": "出典：Open English WordNet 04326386-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml",
+    "draftId": "draft-geijutsu-9250"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{映画|えいが}{編集|へんしゅう}で いくつかの シーンを {組み合|くみあ}わせ、{一|ひと}つの {出来事|できごと}として まとまった {単位|たんい}は？",
+    "correct": "シークエンス",
+    "wrong": [
+      "フレーム",
+      "ワンカット",
+      "テイク"
+    ],
+    "explanation": "{短|みじか}い カットを つないで、{一|いち}まとまりの {出来事|できごと}を {見|み}せるんだ。",
+    "warn": "出典：Open English WordNet 04180233-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml",
+    "draftId": "draft-geijutsu-9251"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{映画|えいが}で サウンドトラックと {呼|よ}ぶのは、フィルムの {何|なに}を {収|おさ}めた {部分|ぶぶん}？",
+    "correct": "{音声|おんせい}",
+    "wrong": [
+      "{予告|よこく}{用|よう}の{絵|え}",
+      "{撮影|さつえい}{日|び}",
+      "フレーム{番号|ばんごう}"
+    ],
+    "explanation": "せりふや {音楽|おんがく}が {映像|えいぞう}に {合|あ}うように {記録|きろく}されたよ。",
+    "warn": "出典：Open English WordNet 04270079-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml",
+    "draftId": "draft-geijutsu-9252"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{舞台|ぶたい}の フットライトは どこから {俳優|はいゆう}を {照|て}らす？",
+    "correct": "{客席|きゃくせき}に{近|ちか}い{床|ゆか}の{辺|あた}り",
+    "wrong": [
+      "{舞台|ぶたい}の{奥|おく}の{天井|てんじょう}",
+      "{客席|きゃくせき}の{後|うし}ろの{高|たか}い{所|ところ}",
+      "{左右|さゆう}の{袖|そで}の{上|うえ}"
+    ],
+    "explanation": "{舞台|ぶたい}の {前|まえ}の {縁|ふち}に {並|なら}べて、{下|した}から {光|ひかり}を {当|あ}てるよ。",
+    "warn": "出典：Open English WordNet 03384980-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml",
+    "draftId": "draft-geijutsu-9253"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{劇場|げきじょう}の エプロンステージ。{幕|まく}を {閉|と}じても {使|つか}えるのは なぜ？",
+    "correct": "{幕|まく}より{客席|きゃくせき}{側|がわ}にある",
+    "wrong": [
+      "{天井|てんじょう}から{降|お}りてくる",
+      "{客席|きゃくせき}の{真後|まうし}ろにある",
+      "{幕|まく}の{絵|え}を{映像|えいぞう}に{替|か}える"
+    ],
+    "explanation": "{本舞台|ほんぶたい}から {前|まえ}に {張り出|はりだ}した {部分|ぶぶん}で {演|えん}じられるんだ。",
+    "warn": "出典：Open English WordNet 04019738-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml",
+    "draftId": "draft-geijutsu-9254"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{建築|けんちく}の {計画|けいかく}で {完成|かんせい}{時|じ}の {見|み}え{方|かた}を {遠近法|えんきんほう}で {描|えが}いた {図|ず}の {通称|つうしょう}は？",
+    "correct": "パース",
+    "wrong": [
+      "{平面図|へいめんず}",
+      "{断面図|だんめんず}",
+      "{配置図|はいちず}"
+    ],
+    "explanation": "{見|み}る {人|ひと}の {位置|いち}を {決|き}めて、{建物|たてもの}に {奥行|おくゆ}きを {持|も}たせるよ。",
+    "warn": "出典：Open English WordNet 04082727-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml",
+    "draftId": "draft-geijutsu-9255"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{油彩|ゆさい}{画|が}の ストレッチャーが {裏側|うらがわ}から {支|ささ}えるのは？",
+    "correct": "{張|は}ったキャンバス",
+    "wrong": [
+      "{額縁|がくぶち}のガラス",
+      "{卓上|たくじょう}パレット",
+      "{絵筆|えふで}の{穂先|ほさき}"
+    ],
+    "explanation": "{布|ぬの}が たるまないように {木|き}の {枠|わく}へ {張|は}るんだ。",
+    "warn": "出典：Open English WordNet 04344295-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml",
+    "draftId": "draft-geijutsu-9256"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{美術|びじゅつ}の {専門教育|せんもんきょういく}を {受|う}けず、{既成|きせい}の {美術界|びじゅつかい}の {外|そと}で {独自|どくじ}に {生|う}まれた {表現|ひょうげん}の {呼び名|よびな}は？",
+    "correct": "アウトサイダーアート",
+    "wrong": [
+      "ポップアート",
+      "ランドアート",
+      "メディアアート"
+    ],
+    "explanation": "{美術学校|びじゅつがっこう}で {学|まな}ぶ {方法|ほうほう}に とらわれずに {生|う}まれた {作品|さくひん}を {指|さ}す {言葉|ことば}だよ。",
+    "warn": "出典：Open English WordNet 03867479-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml",
+    "draftId": "draft-geijutsu-9257"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "バレエの プログラムに パ・ド・ドゥと あるよ。{踊|おど}る {人数|にんずう}は？",
+    "correct": "2{人組|にんぐみ}",
+    "wrong": [
+      "{1人|ひとり}だけ",
+      "3{人組|にんぐみ}",
+      "4{人組|にんぐみ}"
+    ],
+    "explanation": "{フランス語|ふらんすご}の ドゥは 2。{二人|ふたり}が {支|ささ}え{合|あ}う {踊|おど}りだよ。",
+    "warn": "出典：Open English WordNet 00530261-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.act.yaml",
+    "draftId": "draft-geijutsu-9258"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{一列|いちれつ}に {並|なら}んだ {踊|おど}り{手|て}が {脚|あし}を {高|たか}く {蹴|け}り{上|あ}げる、フランス{生|う}まれの {踊|おど}りは？",
+    "correct": "カンカン",
+    "wrong": [
+      "タンゴ",
+      "フラメンコ",
+      "ワルツ"
+    ],
+    "explanation": "{左右|さゆう}の {脚|あし}を {勢|いきお}いよく {上|あ}げる {動|うご}きが {見せ場|みせば}だよ。",
+    "warn": "出典：Open English WordNet 00532114-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.act.yaml",
+    "draftId": "draft-geijutsu-9259"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{社交|しゃこう}ダンスの ルンバ。もとに なった {民族|みんぞく}{舞踊|ぶよう}は どこのもの？",
+    "correct": "キューバ",
+    "wrong": [
+      "ブラジル",
+      "アルゼンチン",
+      "ポーランド"
+    ],
+    "explanation": "{カリブ海|かりぶかい}の {島|しま}で {生|う}まれた {踊|おど}りが もとだよ。",
+    "warn": "出典：Open English WordNet 00538122-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.act.yaml",
+    "draftId": "draft-geijutsu-9260"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "1960{年代|ねんだい}に {流行|りゅうこう}し、{腰|こし}や {腕|うで}を {左右|さゆう}に ひねる ダンスは？",
+    "correct": "ツイスト",
+    "wrong": [
+      "チークダンス",
+      "ポルカ",
+      "ジルバ"
+    ],
+    "explanation": "{名前|なまえ}にも {体|からだ}を ひねる {動|うご}きが {表|あらわ}れて いるね。",
+    "warn": "出典：Open English WordNet 00535668-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.act.yaml",
+    "draftId": "draft-geijutsu-9261"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{一列|いちれつ}に つながり、3{歩|ほ} {進|すす}んで キックを {入|い}れる ラテンの ダンスは？",
+    "correct": "コンガ",
+    "wrong": [
+      "ボレロ",
+      "ルンバ",
+      "タンゴ"
+    ],
+    "explanation": "{同|おな}じ リズムで {次々|つぎつぎ}に {人|ひと}が {列|れつ}に {加|くわ}われるよ。",
+    "warn": "出典：Open English WordNet 00537553-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.act.yaml",
+    "draftId": "draft-geijutsu-9262"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{衣装|いしょう}を {着|つ}け、すねに {鈴|すず}を {付|つ}けることも ある イングランドの {民俗舞踊|みんぞくぶよう}は？",
+    "correct": "モリスダンス",
+    "wrong": [
+      "フラダンス",
+      "コサックダンス",
+      "セビジャーナス"
+    ],
+    "explanation": "{地域|ちいき}ごとに {受け継|うけつ}がれた {踊|おど}りで、{棒|ぼう}や {布|ぬの}も {登場|とうじょう}するよ。",
+    "warn": "出典：Open English WordNet 00539405-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.act.yaml",
+    "draftId": "draft-geijutsu-9263"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "1920{年代|ねんだい}の {米国|べいこく}で {流行|りゅうこう}した、{膝|ひざ}や {足先|あしさき}を {内外|ないがい}に {動|うご}かす ダンスは？",
+    "correct": "チャールストン",
+    "wrong": [
+      "ツイスト",
+      "ランバダ",
+      "パラパラ"
+    ],
+    "explanation": "{強|つよ}い {拍|はく}を ずらした、はずむ リズムに {乗|の}るよ。",
+    "warn": "出典：Open English WordNet 00537396-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.act.yaml",
+    "draftId": "draft-geijutsu-9264"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "カスタネットを {鳴|な}らしながら {男女|だんじょ}で {踊|おど}る、スペインの {三拍子|さんびょうし}の {求愛|きゅうあい}の {踊|おど}りは？",
+    "correct": "ファンダンゴ",
+    "wrong": [
+      "ガボット",
+      "サンバ",
+      "パソドブレ"
+    ],
+    "explanation": "{二人|ふたり}が {動|うご}きと {音|おと}を {交|か}わして {気持|きも}ちを {表|あらわ}すよ。",
+    "warn": "出典：Open English WordNet 00533776-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.act.yaml",
+    "draftId": "draft-geijutsu-9265"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{油彩|ゆさい}で {筆|ふで}や ナイフの {跡|あと}が {凹凸|おうとつ}に なって {残|のこ}るほど {厚|あつ}く {塗|ぬ}る {技法|ぎほう}は？",
+    "correct": "インパスト",
+    "wrong": [
+      "グレーズ",
+      "スフマート",
+      "フロッタージュ"
+    ],
+    "explanation": "{絵の具|えのぐ}そのものの {盛り上|もりあ}がりが、{光|ひかり}を {受|う}けて {影|かげ}を {作|つく}るよ。",
+    "warn": "出典：Open English WordNet 00939066-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.act.yaml",
+    "draftId": "draft-geijutsu-9266"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{古|ふる}い {絵|え}で {上塗|うわぬ}りが {透|す}け、{画家|がか}が {描|えが}き{直|なお}す {前|まえ}の {像|ぞう}が {見|み}えてきた。この {現象|げんしょう}は？",
+    "correct": "ペンティメント",
+    "wrong": [
+      "パティナ",
+      "クラクリュール",
+      "グリザイユ"
+    ],
+    "explanation": "{消|け}したはずの {手|て}の {位置|いち}などが {浮|う}かび、{制作|せいさく}の {過程|かてい}が {分|わ}かるよ。",
+    "warn": "出典：Open English WordNet 03919048-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml",
+    "draftId": "draft-geijutsu-9267"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{二枚|にまい}の {板|いた}を {本|ほん}のように {開閉|かいへい}できる {絵|え}や {彫刻|ちょうこく}。{西洋|せいよう}{美術|びじゅつ}で {何|なん}と {呼|よ}ぶ？",
+    "correct": "ディプティック",
+    "wrong": [
+      "トリプティック",
+      "パノラマ",
+      "フリーズ"
+    ],
+    "explanation": "{左右|さゆう}が {一対|いっつい}に なって、{一|ひと}つの {作品|さくひん}を {作|つく}るよ。",
+    "warn": "出典：Open English WordNet 03209494-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml",
+    "draftId": "draft-geijutsu-9268"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "ルネサンス{期|き}の {素描|そびょう}で、{下地|したじ}を {塗|ぬ}った {紙|かみ}に {金属|きんぞく}の {先端|せんたん}を こすり、{細|ほそ}い {線|せん}を {残|のこ}す {技法|ぎほう}は？",
+    "correct": "シルバーポイント",
+    "wrong": [
+      "ドライポイント",
+      "エッチング",
+      "リトグラフ"
+    ],
+    "explanation": "{銀|ぎん}の {筆先|ふでさき}を {使|つか}うと、{下地|したじ}に わずかな {銀|ぎん}が {残|のこ}るよ。{版|ばん}を {彫|ほ}る {技法|ぎほう}とは {違|ちが}うんだ。",
+    "warn": "出典：Open English WordNet 04228143-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml",
+    "draftId": "draft-geijutsu-9269"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{版画|はんが}で リノリウムの {板|いた}を {彫|ほ}って {刷|す}る とき、インクが {付|つ}く {部分|ぶぶん}は？",
+    "correct": "{彫|ほ}り{残|のこ}した{面|めん}",
+    "wrong": [
+      "{彫|ほ}った{溝|みぞ}の{底|そこ}",
+      "{板|いた}の{裏面|りめん}",
+      "{溝|みぞ}の{側面|そくめん}だけ"
+    ],
+    "explanation": "{床|ゆか}にも {使|つか}う {材料|ざいりょう}で、{彫|ほ}り{残|のこ}した {高|たか}い {部分|ぶぶん}に インクを {付|つ}けるよ。",
+    "warn": "出典：Open English WordNet 03680272-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml",
+    "draftId": "draft-geijutsu-9270"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{金属板|きんぞくばん}や ガラスに {直接|ちょくせつ} {描|えが}き、{原則|げんそく} {一枚|いちまい}だけ {紙|かみ}に {刷|す}り{取|と}る {版画|はんが}は？",
+    "correct": "モノタイプ",
+    "wrong": [
+      "メゾチント",
+      "{木口|きぐち}{木版|もくはん}",
+      "シルクスクリーン"
+    ],
+    "explanation": "{板|いた}を {彫|ほ}らないので、{絵の具|えのぐ}を {移|うつ}すと {同|おな}じ {状態|じょうたい}の {版|ばん}は {残|のこ}らないよ。",
+    "warn": "出典：Open English WordNet 03871242-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml",
+    "draftId": "draft-geijutsu-9271"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "カルダーの {彫刻|ちょうこく}で、{動|うご}く モビールと {対|たい}を なす {固定|こてい}された {抽象|ちゅうしょう}{作品|さくひん}の {呼び名|よびな}は？",
+    "correct": "スタビル",
+    "wrong": [
+      "レリーフ",
+      "トルソ",
+      "モザイク"
+    ],
+    "explanation": "{金属板|きんぞくばん}などの {部品|ぶひん}を {固定|こてい}し、{動|うご}かない {形|かたち}で {空間|くうかん}を {構成|こうせい}するよ。",
+    "warn": "出典：Open English WordNet 04301179-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml",
+    "draftId": "draft-geijutsu-9272"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{写真|しゃしん}の {初期|しょき}の {技法|ぎほう} ダゲレオタイプ。{像|ぞう}が できる {面|めん}を {覆|おお}う {金属|きんぞく}は？",
+    "correct": "{銀|ぎん}",
+    "wrong": [
+      "{鉄|てつ}",
+      "{鉛|なまり}",
+      "アルミニウム"
+    ],
+    "explanation": "{光|ひかり}に {反応|はんのう}するように {処理|しょり}した {銀|ぎん}の {表面|ひょうめん}に {像|ぞう}を {作|つく}るよ。",
+    "warn": "出典：Open English WordNet 03163997-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml",
+    "draftId": "draft-geijutsu-9273"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{暗室|あんしつ}で {作|つく}る {写真|しゃしん}の {密着|みっちゃく}{焼|や}き。{印画紙|いんがし}に {直接|ちょくせつ} {重|かさ}ねるものは？",
+    "correct": "ネガ",
+    "wrong": [
+      "レンズ",
+      "{絞|しぼ}り",
+      "{露出計|ろしゅつけい}"
+    ],
+    "explanation": "{拡大|かくだい}せず、もとの コマと {同|おな}じ {大|おお}きさに {焼き付|やきつ}けるんだ。",
+    "warn": "出典：Open English WordNet 03098998-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml",
+    "draftId": "draft-geijutsu-9274"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "エジソンの {研究所|けんきゅうじょ}で {開発|かいはつ}された、{輪|わ}に つないだ {映画|えいが}フィルムを {一人|ひとり}で のぞく {装置|そうち}は？",
+    "correct": "キネトスコープ",
+    "wrong": [
+      "シネマトグラフ",
+      "マジックランタン",
+      "カメラオブスクラ"
+    ],
+    "explanation": "{光|ひかり}の {前|まえ}を フィルムが {走|はし}り、{絵|え}が {動|うご}くように {見|み}えたんだ。",
+    "warn": "出典：Open English WordNet 03623043-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml",
+    "draftId": "draft-geijutsu-9275"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{映写機|えいしゃき}で フィルムの {両端|りょうたん}の {穴|あな}に {歯|は}を {かみ合|かみあ}わせて {送|おく}る {部品|ぶひん}は？",
+    "correct": "スプロケット",
+    "wrong": [
+      "シャッター",
+      "リール",
+      "レンズ"
+    ],
+    "explanation": "{歯|は}の {間隔|かんかく}と {穴|あな}の {間隔|かんかく}を {合|あ}わせて、ずれずに {送|おく}るよ。",
+    "warn": "出典：Open English WordNet 04296965-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml",
+    "draftId": "draft-geijutsu-9276"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{映画|えいが}の {編集|へんしゅう}で フィルムの スプライスを {調|しら}べる。{見|み}るのは どこ？",
+    "correct": "{切|き}ってつないだ{箇所|かしょ}",
+    "wrong": [
+      "{光|ひかり}が{当|あ}たった{中央部|ちゅうおうぶ}",
+      "コマの{外|そと}の{送|おく}り{穴|あな}",
+      "{音声|おんせい}を{収|おさ}めた{帯|おび}{全体|ぜんたい}"
+    ],
+    "explanation": "{二|ふた}つの フィルムを {一本|いっぽん}に した {継ぎ目|つぎめ}だよ。",
+    "warn": "出典：Open English WordNet 04289136-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml",
+    "draftId": "draft-geijutsu-9277"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{舞台|ぶたい}で スクリムと {呼|よ}ぶ {幕|まく}。{向|む}こう{側|がわ}を {透|す}かして {見|み}せられるのは なぜ？",
+    "correct": "{織り目|おりめ}が{粗|あら}い",
+    "wrong": [
+      "{鏡|かがみ}を{貼|は}ってある",
+      "{金属|きんぞく}で{光|ひかり}を{遮|さえぎ}る",
+      "{裏|うら}に{絵|え}が{描|えが}いてある"
+    ],
+    "explanation": "{目|め}の {粗|あら}い {布|ぬの}なので、{照明|しょうめい}の {当|あ}て{方|かた}で {奥|おく}の {見|み}え{方|かた}が {変|か}わるよ。",
+    "warn": "出典：Open English WordNet 04162686-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml",
+    "draftId": "draft-geijutsu-9278"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "フランス{建築|けんちく}の ウイユ・ド・ブフ。「{牛|うし}の{目|め}」と {呼|よ}ばれる {窓|まど}の {形|かたち}は？",
+    "correct": "{円|えん}や{楕円|だえん}",
+    "wrong": [
+      "{細長|ほそなが}い{長方形|ちょうほうけい}",
+      "{正三角形|せいさんかっけい}",
+      "{十字形|じゅうじがた}"
+    ],
+    "explanation": "17{世紀|せいき}や 18{世紀|せいき}の {建物|たてもの}に {見|み}られる {丸|まる}みの ある {窓|まど}だよ。",
+    "warn": "出典：Open English WordNet 03846810-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml",
+    "draftId": "draft-geijutsu-9279"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{古典|こてん}{建築|けんちく}の {柱|はしら}の {上|うえ}で、{浮き彫|うきぼ}りなどを {横長|よこなが}の {帯|おび}に {配|はい}した {部分|ぶぶん}は？",
+    "correct": "フリーズ",
+    "wrong": [
+      "ペディメント",
+      "{柱身|ちゅうしん}",
+      "{基壇|きだん}"
+    ],
+    "explanation": "{柱|はしら}の {上|うえ}を {横|よこ}に {渡|わた}る {部分|ぶぶん}に {彫刻|ちょうこく}が {連|つら}なるんだ。",
+    "warn": "出典：Open English WordNet 03401923-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml",
+    "draftId": "draft-geijutsu-9280"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{古典|こてん}{建築|けんちく}で、{柱頭|ちゅうとう}から {上|うえ}、{屋根|やね}の {下|した}までを まとめた {名称|めいしょう}は？",
+    "correct": "エンタブラチュア",
+    "wrong": [
+      "アーケード",
+      "ポルティコ",
+      "コロネード"
+    ],
+    "explanation": "{横材|よこざい}や {装飾|そうしょく}{帯|たい}などを まとめて {指|さ}す {言葉|ことば}だよ。",
+    "warn": "出典：Open English WordNet 03295106-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml",
+    "draftId": "draft-geijutsu-9281"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "ゴシック{建築|けんちく}で、{控|ひか}え{壁|かべ}や {塔|とう}の {上|うえ}に {立|た}てる {細|ほそ}い {小|しょう}{尖塔|せんとう}を {英語|えいご}で {何|なん}と {呼|よ}ぶ？",
+    "correct": "ピナクル",
+    "wrong": [
+      "バットレス",
+      "トレーサリー",
+      "ガーゴイル"
+    ],
+    "explanation": "{上|うえ}に {向|む}かう {建物|たてもの}の {印象|いんしょう}を {強|つよ}める {細|ほそ}い {飾|かざ}りだよ。",
+    "warn": "出典：Open English WordNet 03949542-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml",
+    "draftId": "draft-geijutsu-9282"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 3,
+    "text": "{五|ご}・{七|しち}・{五|ご}で {人間|にんげん}の おかしみを {描|えが}き、{季語|きご}が {必須|ひっす}でない {文芸|ぶんげい}は？",
+    "correct": "{川柳|せんりゅう}",
+    "wrong": [
+      "{短歌|たんか}",
+      "{連歌|れんが}",
+      "{都々逸|どどいつ}"
+    ],
+    "explanation": "{世の中|よのなか}の {出来事|できごと}を くすっと {笑|わら}える {言葉|ことば}に するよ。",
+    "warn": "出典：和英辞典 JMdict 1390110/1811520/2693770 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-geijutsu-9283"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 3,
+    "text": "{俳句|はいく}で {最初|さいしょ}の {五音|ごおん}を {六音|ろくおん}で {詠|よ}んだ。こうした {部分|ぶぶん}を {何|なん}と {呼|よ}ぶ？",
+    "correct": "{字余|じあま}り",
+    "wrong": [
+      "{字|じ}{足|た}らず",
+      "{句切|くぎ}れ",
+      "{体言|たいげん}{止|ど}め"
+    ],
+    "explanation": "{決|き}まった {音|おと}の {数|かず}を {一|ひと}つ {超|こ}えて いるね。",
+    "warn": "出典：和英辞典 JMdict 1772120 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-geijutsu-9284"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 3,
+    "text": "{百人一首|ひゃくにんいっしゅ}で {読み手|よみて}が {和歌|わか}の {下の句|しものく}だけを {読|よ}んだ。{聞|き}こえるのは？",
+    "correct": "{七|しち}・{七|しち}",
+    "wrong": [
+      "{五|ご}・{七|しち}",
+      "{五|ご}・{七|しち}・{五|ご}",
+      "{七|しち}・{五|ご}・{七|しち}"
+    ],
+    "explanation": "{短歌|たんか}の {五|いつ}つの まとまりの うち、{最後|さいご}の {二|ふた}つだよ。",
+    "warn": "出典：和英辞典 JMdict 1184350 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-geijutsu-9285"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 3,
+    "text": "{生け花|いけばな}の {稽古|けいこ}で {花材|かざい}を {選|えら}ぶよ。どれを {選|えら}んで いるところ？",
+    "correct": "{枝|えだ}や{葉|は}",
+    "wrong": [
+      "{花器|かき}や{水盤|すいばん}",
+      "はさみや{小刀|こがたな}",
+      "{敷物|しきもの}や{台|だい}"
+    ],
+    "explanation": "{花|はな}だけでなく、{葉|は}や {枝|えだ}の {曲|ま}がり{方|かた}も {生|い}かすよ。",
+    "warn": "出典：和英辞典 JMdict 1975300 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-geijutsu-9286"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 3,
+    "text": "{書|しょ}の {作品|さくひん}に {印|しるし}を {押|お}す {直前|ちょくぜん}、{印|しるし}の {面|めん}に {付|つ}けるものは？",
+    "correct": "{朱肉|しゅにく}",
+    "wrong": [
+      "{墨汁|ぼくじゅう}",
+      "{胡粉|ごふん}",
+      "にかわ"
+    ],
+    "explanation": "{赤|あか}い {印|しるし}が、{黒|くろ}い {文字|もじ}に {彩|いろど}りを {添|そ}えるね。",
+    "warn": "出典：和英辞典 JMdict 1328600 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-geijutsu-9287"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{俳句|はいく}を {作|つく}るため「{朧月|おぼろづき}」が どの {季節|きせつ}の {言葉|ことば}か {例句|れいく}と {一緒|いっしょ}に {調|しら}べたい。{向|む}いている {本|ほん}は？",
+    "correct": "{歳時記|さいじき}",
+    "wrong": [
+      "{画集|がしゅう}",
+      "{年表|ねんぴょう}",
+      "{古地図|こちず}"
+    ],
+    "explanation": "{季節|きせつ}ごとに {季語|きご}と その {使い方|つかいかた}が まとまって いるよ。",
+    "warn": "出典：和英辞典 JMdict 1806020 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-geijutsu-9288"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{松尾|まつお}{芭蕉|ばしょう}の「{芭蕉|ばしょう}」の ように、{俳句|はいく}を {作|つく}る {人|ひと}が {作品|さくひん}に {使|つか}う {別名|べつめい}は？",
+    "correct": "{俳号|はいごう}",
+    "wrong": [
+      "{屋号|やごう}",
+      "{戒名|かいみょう}",
+      "{年号|ねんごう}"
+    ],
+    "explanation": "{本名|ほんみょう}とは {別|べつ}に、{作者|さくしゃ}として {名乗|なの}る {名前|なまえ}なんだ。",
+    "warn": "出典：和英辞典 JMdict 1471910 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-geijutsu-9289"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{連歌|れんが}で {最初|さいしょ}の {人|ひと}が {詠|よ}む {五|ご}・{七|しち}・{五|ご}。{何|なん}と {呼|よ}ぶ？",
+    "correct": "{発句|ほっく}",
+    "wrong": [
+      "{脇句|わきく}",
+      "{挙句|あげく}",
+      "{結句|けっく}"
+    ],
+    "explanation": "{続|つづ}く {人|ひと}が この {句|く}を {受|う}けて {七|しち}・{七|しち}を {詠|よ}むよ。",
+    "warn": "出典：和英辞典 JMdict 1651850 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-geijutsu-9290"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{和歌|わか}で {山|やま}の「{松|まつ}」に {人|ひと}を「{待|ま}つ」 {気持|きも}ちを {重|かさ}ねた。{何|なん}の {技法|ぎほう}？",
+    "correct": "{掛詞|かけことば}",
+    "wrong": [
+      "{枕詞|まくらことば}",
+      "{倒置|とうち}",
+      "{反復|はんぷく}"
+    ],
+    "explanation": "{音|おと}が {同|おな}じ ことに {注目|ちゅうもく}して、{一|ひと}つの {語|ご}に {二|ふた}つの {意味|いみ}を {込|こ}めるよ。",
+    "warn": "出典：和英辞典 JMdict 1821300 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-geijutsu-9291"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{詩人|しじん}が {心|こころ}に {浮|う}かんだ {感情|かんじょう}を {中心|ちゅうしん}に {表現|ひょうげん}する {詩|し}の {分類|ぶんるい}は？",
+    "correct": "{叙情詩|じょじょうし}",
+    "wrong": [
+      "{叙事詩|じょじし}",
+      "{劇詩|げきし}",
+      "{教訓|きょうくん}{詩|し}"
+    ],
+    "explanation": "{風景|ふうけい}を {描|えが}くときでも、そこで {何|なに}を {感|かん}じたかが {大切|たいせつ}なんだ。",
+    "warn": "出典：和英辞典 JMdict 1344890 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-geijutsu-9292"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{短歌|たんか}や {俳句|はいく}のように、{音数|おんすう}などに {決|き}まった {枠|わく}が ある {詩|し}の {分類|ぶんるい}は？",
+    "correct": "{定型詩|ていけいし}",
+    "wrong": [
+      "{自由詩|じゆうし}",
+      "{散文詩|さんぶんし}",
+      "{自由|じゆう}{律|りつ}{俳句|はいく}"
+    ],
+    "explanation": "{言葉|ことば}を {選|えら}んで {枠|わく}に {収|おさ}めると、{特有|とくゆう}の リズムが {生|う}まれるよ。",
+    "warn": "出典：和英辞典 JMdict 1435550 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-geijutsu-9293"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{漢詩|かんし}の {本文|ほんぶん}が 1{行|ぎょう} 7{字|じ}で、{全部|ぜんぶ}で 28{字|じ}。{形式|けいしき}は？",
+    "correct": "{七言絶句|しちごんぜっく}",
+    "wrong": [
+      "{七言律詩|しちごんりっし}",
+      "{五言絶句|ごごんぜっく}",
+      "{五言律詩|ごごんりっし}"
+    ],
+    "explanation": "28を 7で {割|わ}ると 4{行|ぎょう}。4{句|く}で できた {形式|けいしき}は {絶句|ぜっく}だよ。",
+    "warn": "出典：和英辞典 JMdict 2046200 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-geijutsu-9294"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{和歌|わか}と {同|おな}じ {五|ご}・{七|しち}・{五|ご}・{七|しち}・{七|しち}で、{世の中|よのなか}を {風刺|ふうし}したり {笑|わら}いを {誘|さそ}ったり する {文芸|ぶんげい}は？",
+    "correct": "{狂歌|きょうか}",
+    "wrong": [
+      "{川柳|せんりゅう}",
+      "{俳諧|はいかい}",
+      "{連句|れんく}"
+    ],
+    "explanation": "まじめな {歌|うた}の {形|かたち}に、しゃれや おかしさを {盛り込|もりこ}むんだ。",
+    "warn": "出典：和英辞典 JMdict 1655750 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-geijutsu-9295"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{天皇|てんのう}の {命令|めいれい}で {和歌|わか}を {選|えら}んで まとめた {本|ほん}の {分類|ぶんるい}は？",
+    "correct": "{勅撰集|ちょくせんしゅう}",
+    "wrong": [
+      "{家集|かしゅう}",
+      "{私撰集|しせんしゅう}",
+      "{自選|じせん}{集|しゅう}"
+    ],
+    "explanation": "{作者|さくしゃ}が {自分|じぶん}で まとめる {場合|ばあい}と、{誰|だれ}が {編|あ}ませたかが {違|ちが}うね。",
+    "warn": "出典：和英辞典 JMdict 1789340 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-geijutsu-9296"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{旅先|たびさき}で {句碑|くひ}を {見|み}つけたよ。{石|いし}に {刻|きざ}まれて いるのは？",
+    "correct": "{俳句|はいく}の{作品|さくひん}",
+    "wrong": [
+      "{能|のう}の{台本|だいほん}",
+      "{地名|ちめい}の{由来|ゆらい}",
+      "{祭|まつ}りの{日程|にってい}"
+    ],
+    "explanation": "その {土地|とち}で {詠|よ}まれた {作品|さくひん}を、{景色|けしき}と {一緒|いっしょ}に {味|あじ}わえるね。",
+    "warn": "出典：和英辞典 JMdict 1951060 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-geijutsu-9297"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{江戸|えど}の {歌舞伎|かぶき}で、{盗賊|とうぞく}を {主人公|しゅじんこう}に {据|す}えた {演目|えんもく}を {特|とく}に {何|なん}と {呼|よ}ぶ？",
+    "correct": "{白浪物|しらなみもの}",
+    "wrong": [
+      "{お家物|おいえもの}",
+      "{道行物|みちゆきもの}",
+      "{松羽目物|まつばめもの}"
+    ],
+    "explanation": "{盗賊|とうぞく}を {白浪|しらなみ}と {呼|よ}ぶことから {来|き}ているよ。{白浪|しらなみ}{五|ご}{人|にん}{男|おとこ}も その {例|れい}だよ。",
+    "warn": "出典：和英辞典 JMdict 2585540（jamdict-data 1.5） https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-geijutsu-9298"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{歌舞伎|かぶき}で {女方|おんながた}に {対|たい}し、{成人|せいじん}の {男性|だんせい}{役|やく}を {受け持|うけも}つ {役者|やくしゃ}の {呼び名|よびな}は？",
+    "correct": "{立|た}ち{役|やく}",
+    "wrong": [
+      "{子役|こやく}",
+      "{後見|こうけん}",
+      "{地謡|じうたい}"
+    ],
+    "explanation": "{舞台|ぶたい}で どんな {役|やく}を {演|えん}じるかを {表|あらわ}す {言葉|ことば}だよ。",
+    "warn": "出典：和英辞典 JMdict 1837910 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-geijutsu-9299"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{石|いし}などに {文字|もじ}を {彫|ほ}って、{自分|じぶん}の {書画|しょが}に {押|お}す {印|しるし}を {作|つく}る {芸術|げいじゅつ}は？",
+    "correct": "{篆刻|てんこく}",
+    "wrong": [
+      "{彫金|ちょうきん}",
+      "{拓本|たくほん}",
+      "{螺鈿|らでん}"
+    ],
+    "explanation": "{紙|かみ}に {押|お}すと {左右|さゆう}が {逆|ぎゃく}に なることを {考|かんが}えて {彫|ほ}るんだ。",
+    "warn": "出典：和英辞典 JMdict 1628540 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-geijutsu-9300"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{浮世絵|うきよえ}で {版木|はんぎ}を {使|つか}わず、{作者|さくしゃ}が {直接|ちょくせつ} {紙|かみ}や {絹|きぬ}に {描|えが}いた {絵|え}は？",
+    "correct": "{肉筆画|にくひつが}",
+    "wrong": [
+      "{錦絵|にしきえ}",
+      "{紅|べに}{摺|すり}{絵|え}",
+      "{藍摺絵|あいずりえ}"
+    ],
+    "explanation": "{筆|ふで}の {跡|あと}が そのまま {一枚|いちまい}の {作品|さくひん}に {残|のこ}って いるよ。",
+    "warn": "出典：和英辞典 JMdict 2408750 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-geijutsu-9301"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{浮世絵|うきよえ}で {源平|げんぺい}の {合戦|かっせん}に {活躍|かつやく}する {義経|よしつね}や {弁慶|べんけい}を {主役|しゅやく}に {描|えが}いた {作品|さくひん}。{題材|だいざい}による {分類|ぶんるい}は？",
+    "correct": "{武者絵|むしゃえ}",
+    "wrong": [
+      "{役者絵|やくしゃえ}",
+      "{名所|めいしょ}{絵|え}",
+      "{花鳥画|かちょうが}"
+    ],
+    "explanation": "{物語|ものがたり}や {歴史|れきし}に {登場|とうじょう}する {武士|ぶし}の {活躍|かつやく}を {描|えが}くよ。",
+    "warn": "出典：和英辞典 JMdict 1498650 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-geijutsu-9302"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{茶道|さどう}で {桜|さくら}の {下|した}など {屋外|おくがい}に {席|せき}を {設|もう}けて {茶|ちゃ}を たてる {催|もよお}しは？",
+    "correct": "{野点|のだて}",
+    "wrong": [
+      "{初釜|はつがま}",
+      "{口切|くちき}り",
+      "{夜咄|よばなし}"
+    ],
+    "explanation": "{庭|にわ}や {山|やま}などの {景色|けしき}も おもてなしの {一部|いちぶ}だよ。",
+    "warn": "出典：和英辞典 JMdict 1655130 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-geijutsu-9303"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{日本|にほん}の {伝統文化|でんとうぶんか}で {裏千家|うらせんけ}という {流派|りゅうは}が {伝|つた}えるものは？",
+    "correct": "{茶の湯|ちゃのゆ}",
+    "wrong": [
+      "{生け花|いけばな}",
+      "{日本舞踊|にほんぶよう}",
+      "{香道|こうどう}"
+    ],
+    "explanation": "{一服|いっぷく}の {お茶|おちゃ}を {通|つう}じて {客|きゃく}を もてなす {作法|さほう}を {伝|つた}えるよ。",
+    "warn": "出典：和英辞典 JMdict 1550400 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-geijutsu-9304"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{草月流|そうげつりゅう}の {展覧会|てんらんかい}。{主|おも}に {何|なに}を {使|つか}った {作品|さくひん}が {並|なら}ぶ？",
+    "correct": "{花|はな}や{枝|えだ}",
+    "wrong": [
+      "{筆|ふで}と{墨|すみ}",
+      "{糸|いと}と{織機|しょっき}",
+      "{粘土|ねんど}と{釉薬|うわぐすり}"
+    ],
+    "explanation": "{草月流|そうげつりゅう}は {生け花|いけばな}の {流派|りゅうは}。{空間|くうかん}を {生|い}かして {植物|しょくぶつ}を {組み立|くみた}てるよ。",
+    "warn": "出典：和英辞典 JMdict 1889510 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-geijutsu-9305"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{陶芸|とうげい}で、{乾燥|かんそう}した {素地|そじ}を {窯|かま}に {入|い}れて {高温|こうおん}で {固|かた}める {工程|こうてい}の {総称|そうしょう}は？",
+    "correct": "{焼成|しょうせい}",
+    "wrong": [
+      "{成形|せいけい}",
+      "{施釉|せゆう}",
+      "{水|みず}ひ"
+    ],
+    "explanation": "{十分|じゅうぶん}に {乾|かわ}かした {後|ご}も、{窯|かま}で {熱|ねつ}を {加|くわ}える {工程|こうてい}が あるよ。",
+    "warn": "出典：和英辞典 JMdict 1742680 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-geijutsu-9306"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{焼き物|やきもの}の {展示|てんじ}で セラドンと {書|か}かれた {札|ふだ}を {見|み}た。{日本語|にほんご}で {呼|よ}ぶと？",
+    "correct": "{青磁|せいじ}",
+    "wrong": [
+      "{白磁|はくじ}",
+      "{染付|そめつけ}",
+      "{赤絵|あかえ}"
+    ],
+    "explanation": "{淡|あわ}い {青緑色|せいりょくしょく}などの うわぐすりが {特徴|とくちょう}だよ。",
+    "warn": "出典：和英辞典 JMdict 1645460 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-geijutsu-9307"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "ボーンチャイナの {原料|げんりょう}として {粘土|ねんど}などに {加|くわ}えるのは？",
+    "correct": "{骨|ほね}を{焼|や}いた{灰|はい}",
+    "wrong": [
+      "{竹|たけ}を{刻|きざ}んだ{粉|こな}",
+      "ガラスの{繊維|せんい}",
+      "{松|まつ}の{樹脂|じゅし}"
+    ],
+    "explanation": "{名前|なまえ}の ボーンは {骨|ほね}。{細|こま}かくした {骨灰|こっかい}を {混|ま}ぜる {磁器|じき}だよ。",
+    "warn": "出典：Open English WordNet 02872495-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml",
+    "draftId": "draft-geijutsu-9308"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{紙|かみ}の {絵柄|えがら}を {切り抜|きりぬ}き、{箱|はこ}などに {貼|は}って ニスを {重|かさ}ねる {工芸|こうげい}は？",
+    "correct": "デコパージュ",
+    "wrong": [
+      "フロッタージュ",
+      "コラグラフ",
+      "マーブリング"
+    ],
+    "explanation": "{最後|さいご}に {膜|まく}で {覆|おお}うので、{柄|がら}が {表面|ひょうめん}に なじむよ。",
+    "warn": "出典：Open English WordNet 03174958-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml",
+    "draftId": "draft-geijutsu-9309"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{準|じゅん}{礼装|れいそう}の {着物|きもの}で、{肩|かた}や {袖|そで}から {身|み}ごろに {模様|もよう}が {続|つづ}く {一枚|いちまい}は？",
+    "correct": "{訪問着|ほうもんぎ}",
+    "wrong": [
+      "{浴衣|ゆかた}",
+      "{作務衣|さむえ}",
+      "{羽織|はおり}"
+    ],
+    "explanation": "{縫い目|ぬいめ}を またいで {一枚|いちまい}の {絵|え}のように {模様|もよう}を {配|はい}するよ。",
+    "warn": "出典：和英辞典 JMdict 1655050 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-geijutsu-9310"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{与謝蕪村|よさぶそん}が {得意|とくい}とした、{短|みじか}い {句|く}の {趣|おもむき}を {軽|かろ}やかな {筆|ふで}づかいで {絵|え}に する {表現|ひょうげん}は？",
+    "correct": "{俳画|はいが}",
+    "wrong": [
+      "{文人|ぶんじん}の{肖像画|しょうぞうが}",
+      "{障壁画|しょうへきが}",
+      "{風俗画|ふうぞくが}"
+    ],
+    "explanation": "{句|く}と {絵|え}が {互|たが}いの {余白|よはく}を {補|おぎな}う {作品|さくひん}も あるよ。",
+    "warn": "出典：和英辞典 JMdict 1471890 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-geijutsu-9311"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{芭蕉|ばしょう}の {紀行|きこう}などで、{短|みじか}い {句|く}と {同|おな}じ {余韻|よいん}や {味|あじ}わいを {散文|さんぶん}にも {生|い}かした {文体|ぶんたい}は？",
+    "correct": "{俳文|はいぶん}",
+    "wrong": [
+      "{和漢混交文|わかんこんこうぶん}",
+      "{駢儷文|べんれいぶん}",
+      "{漢文訓読|かんぶんくんどく}{体|たい}"
+    ],
+    "explanation": "{短|みじか}い {句|く}だけでなく、{文章|ぶんしょう}の {部分|ぶぶん}にも {俳味|はいみ}が あるんだ。",
+    "warn": "出典：和英辞典 JMdict 1471950 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-geijutsu-9312"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{俳諧|はいかい}や {俳句|はいく}の {集|あつ}まりで、{作品|さくひん}の よしあしを {評価|ひょうか}する {役|やく}は？",
+    "correct": "{点者|てんじゃ}",
+    "wrong": [
+      "{連衆|れんじゅ}",
+      "{執筆|しっぴつ}",
+      "{読み手|よみて}"
+    ],
+    "explanation": "{句|く}を {選|えら}んだり、{評|ひょう}を {加|くわ}えたり する {人|ひと}だよ。",
+    "warn": "出典：和英辞典 JMdict 1441620 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-geijutsu-9313"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{古典|こてん}の {長歌|ちょうか}の {後|ご}に {添|そ}え、{思|おも}いを {短|みじか}く まとめる {短歌|たんか}は？",
+    "correct": "{反歌|はんか}",
+    "wrong": [
+      "{相聞|そうもん}{歌|か}",
+      "{雑歌|ぞうか}",
+      "{旋頭歌|せどうか}"
+    ],
+    "explanation": "{長|なが}い {歌|うた}を {もう一度|もういちど} {振り返|ふりかえ}るように {読|よ}めるよ。",
+    "warn": "出典：和英辞典 JMdict 1480230 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-geijutsu-9314"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{古|ふる}い {歌集|かしゅう}で、{和歌|わか}の {前|まえ}に {詠|よ}んだ {事情|じじょう}や {場所|ばしょ}を {記|しる}した {短|みじか}い {文|ぶん}は？",
+    "correct": "{詞|ことば}{書|が}き",
+    "wrong": [
+      "{奥書|おくがき}",
+      "{序詞|じょことば}",
+      "{跋文|ばつぶん}"
+    ],
+    "explanation": "{歌|うた}が {生|う}まれた {背景|はいけい}が {分|わ}かるので、{情景|じょうけい}を {想像|そうぞう}しやすくなるよ。",
+    "warn": "出典：和英辞典 JMdict 1733680 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-geijutsu-9315"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{歌集|かしゅう}の {分類|ぶんるい}の {一|ひと}つ「{家集|かしゅう}」。{選|えら}んだ {歌|うた}に {共通|きょうつう}する {条件|じょうけん}は？",
+    "correct": "{特定|とくてい}の{一人|ひとり}の{作|さく}",
+    "wrong": [
+      "{同|おな}じ{場所|ばしょ}での{作|さく}",
+      "{同|おな}じ{季節|きせつ}の{作|さく}",
+      "{一|ひと}つの{家系|かけい}{全員|ぜんいん}の{作|さく}"
+    ],
+    "explanation": "{一人|ひとり}の {歌人|かじん}に {注目|ちゅうもく}して {作品|さくひん}を {集|あつ}めた {本|ほん}だよ。",
+    "warn": "出典：和英辞典 JMdict 1192000 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-geijutsu-9316"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{歌会|かかい}で {行|おこな}う {披講|ひこう}。{参加者|さんかしゃ}に {届|とど}くのは {何|なん}の {音|おと}？",
+    "correct": "{和歌|わか}を{読み上|よみあ}げる{声|こえ}",
+    "wrong": [
+      "{太鼓|たいこ}で{知|し}らせる{拍|はく}",
+      "{書き出|かきだ}しを{促|うなが}す{鐘|かね}",
+      "{琴|こと}の{独奏|どくそう}"
+    ],
+    "explanation": "{集|あつ}まった {作品|さくひん}を {声|こえ}に {出|だ}して {紹介|しょうかい}するよ。",
+    "warn": "出典：和英辞典 JMdict 1626790 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-geijutsu-9317"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{俳諧|はいかい}で、{変|か}わらぬ {本質|ほんしつ}と {新|あたら}しさの {両方|りょうほう}を {大切|たいせつ}に する {考|かんが}えは？",
+    "correct": "{不易流行|ふえきりゅうこう}",
+    "wrong": [
+      "{花鳥諷詠|かちょうふうえい}",
+      "{一期一会|いちごいちえ}",
+      "{起承転結|きしょうてんけつ}"
+    ],
+    "explanation": "いつまでも {残|のこ}るものと {時代|じだい}に {合|あ}わせた {工夫|くふう}を {共|とも}に {求|もと}めるよ。",
+    "warn": "出典：和英辞典 JMdict 2052750 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-geijutsu-9318"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{自然|しぜん}の {移り変|うつりか}わりや それに {伴|ともな}う {人|ひと}の {暮|く}らしを {詠|よ}む {俳句|はいく}の {理念|りねん}は？",
+    "correct": "{花鳥諷詠|かちょうふうえい}",
+    "wrong": [
+      "{温故知新|おんこちしん}",
+      "{付和雷同|ふわらいどう}",
+      "{画竜点睛|がりょうてんせい}"
+    ],
+    "explanation": "{季節|きせつ}の {景色|けしき}と {人々|ひとびと}の {営|いとな}みの つながりに {注目|ちゅうもく}するよ。",
+    "warn": "出典：和英辞典 JMdict 2042950 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-geijutsu-9319"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{漢詩|かんし}で {字|じ}の {音|おと}を {平|たい}らな {声|こえ}と それ{以外|いがい}に {分|わ}け、{組み合|くみあ}わせを {整|ととの}える {決|き}まりは？",
+    "correct": "{平仄|ひょうそく}",
+    "wrong": [
+      "{押韻|おういん}",
+      "{対句|ついく}",
+      "{倒置|とうち}"
+    ],
+    "explanation": "{句|く}{末|まつ}の {響|ひび}きを そろえる {韻|いん}とは {違|ちが}い、{一字|いちじ}ずつ {声調|せいちょう}を {見|み}るよ。",
+    "warn": "出典：和英辞典 JMdict 1508250 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-geijutsu-9320"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{五言律詩|ごごんりっし}を 1{句|く}ずつ {短冊|たんざく}に {書|か}くよ。{必要|ひつよう}な {短冊|たんざく}と {本文|ほんぶん}の {字数|じすう}は？",
+    "correct": "8{枚|まい}で40{字|じ}",
+    "wrong": [
+      "4{枚|まい}で20{字|じ}",
+      "8{枚|まい}で56{字|じ}",
+      "4{枚|まい}で28{字|じ}"
+    ],
+    "explanation": "{律詩|りっし}は 8{句|く}。{各|かく}{句|く}が 5{字|じ}なので 5を 8{倍|ばい}するよ。",
+    "warn": "出典：和英辞典 JMdict 2045170 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-geijutsu-9321"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{能|のう}の {前半|ぜんはん}と {後半|こうはん}の {間|あいだ}に、{狂言方|きょうげんかた}が {登場|とうじょう}して {物語|ものがたり}の {背景|はいけい}を {語|かた}る {部分|ぶぶん}は？",
+    "correct": "{間狂言|あいきょうげん}",
+    "wrong": [
+      "{仕舞|しまい}",
+      "{能管|のうかん}",
+      "{地|じ}{拍子|びょうし}"
+    ],
+    "explanation": "{主人公|しゅじんこう}が いない {間|あいだ}に、{土地|とち}の {人|ひと}などの {役|やく}で {話|はな}すことも あるよ。",
+    "warn": "出典：和英辞典 JMdict 1215390 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-geijutsu-9322"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "いくつもの {演目|えんもく}が {並|なら}ぶ {歌舞伎|かぶき}の {番組|ばんぐみ}。{切狂言|きりきょうげん}は どこに {置|お}かれる？",
+    "correct": "{最後|さいご}",
+    "wrong": [
+      "{最初|さいしょ}",
+      "{昼休|ひるやす}みの{直前|ちょくぜん}",
+      "{二番目|にばんめ}と{三|さん}{番目|ばんめ}の{間|あいだ}"
+    ],
+    "explanation": "{一日|いちにち}の {芝居|しばい}を {締|し}めくくる {演目|えんもく}だよ。",
+    "warn": "出典：和英辞典 JMdict 1384020 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-geijutsu-9323"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{明治|めいじ}の {歌舞伎|かぶき}で {活歴|かつれき}と {呼|よ}ばれた {演出|えんしゅつ}が {重|おも}んじたのは？",
+    "correct": "{史実|しじつ}に{沿|そ}うこと",
+    "wrong": [
+      "{舞踊|ぶよう}だけで{語|かた}ること",
+      "{即興|そっきょう}で{話|はな}すこと",
+      "{全|ぜん}{役|やく}を{一人|ひとり}で{演|えん}じること"
+    ],
+    "explanation": "{歴史上|れきしじょう}の {出来事|できごと}や {当時|とうじ}の {様子|ようす}を {舞台|ぶたい}に {再現|さいげん}しようと したよ。",
+    "warn": "出典：和英辞典 JMdict 1747310 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-geijutsu-9324"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{歌舞伎|かぶき}の {團菊祭|だんぎくさい}が たたえる {團|だん}{十郎|じゅうろう}と {菊五郎|きくごろう}。{二人|ふたり}の {名跡|みょうせき}に {付|つ}く {姓|せい}は {順|じゅん}に {何|なん}と {何|なに}？",
+    "correct": "{市川|いちかわ}と{尾上|おのえ}",
+    "wrong": [
+      "{市川|いちかわ}と{中村|なかむら}",
+      "{坂東|ばんどう}と{尾上|おのえ}",
+      "{松本|まつもと}と{坂東|ばんどう}"
+    ],
+    "explanation": "{市川|いちかわ}{團十郎|だんじゅうろう}と {尾上|おのえ}{菊五郎|きくごろう}を しのぶ {公演|こうえん}だよ。",
+    "warn": "出典：和英辞典 JMdict 1892670 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-geijutsu-9325"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{昔|むかし}の {芝居小屋|しばいごや}で {平土間|ひらどま}に {案内|あんない}された。どの {辺|あた}りの {席|せき}かな？",
+    "correct": "{舞台|ぶたい}{正面|しょうめん}の{低|ひく}い{所|ところ}",
+    "wrong": [
+      "{舞台裏|ぶたいうら}の{高|たか}い{所|ところ}",
+      "{横|よこ}に{張り出|はりだ}した{桟敷|さじき}",
+      "{天井|てんじょう}{近|ちか}くの{立ち見|たちみ}{席|せき}"
+    ],
+    "explanation": "{桟敷|さじき}と {区別|くべつ}された、{舞台|ぶたい}の {前|まえ}に {広|ひろ}がる {客席|きゃくせき}だよ。",
+    "warn": "出典：和英辞典 JMdict 1507660 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-geijutsu-9326"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{書道|しょどう}の {練習|れんしゅう}で {法帖|ほうじょう}を {開|ひら}いた。そこに {集|あつ}めて あるのは？",
+    "correct": "{名人|めいじん}の{筆跡|ひっせき}を{写|うつ}したもの",
+    "wrong": [
+      "{墨|すみ}の{作り方|つくりかた}の{図解|ずかい}",
+      "{筆|ふで}の{値段|ねだん}の{一覧|いちらん}",
+      "{紙|かみ}の{見本|みほん}だけ"
+    ],
+    "explanation": "{昔|むかし}の {名筆|めいひつ}を {手本|てほん}として {学|まな}べるように したものだよ。",
+    "warn": "出典：和英辞典 JMdict 1907880 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-geijutsu-9327"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{赤|あか}い {漆|うるし}を {何層|なんそう}も {塗|ぬ}り{重|かさ}ね、その {厚|あつ}みを {彫|ほ}って {模様|もよう}を {浮|う}かせる {技法|ぎほう}は？",
+    "correct": "{堆朱|ついしゅ}",
+    "wrong": [
+      "{沈金|ちんきん}",
+      "{蒔絵|まきえ}",
+      "{螺鈿|らでん}"
+    ],
+    "explanation": "{彫刻|ちょうこく}できるだけの {漆|うるし}の {層|そう}を {作|つく}るのに {手間|てま}が かかるよ。",
+    "warn": "出典：和英辞典 JMdict 1712870 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-geijutsu-9328"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{手作|てづく}りの ボビンレースで、{糸巻|いとま}きを {動|うご}かすときに {図案|ずあん}を {固定|こてい}する {土台|どだい}は？",
+    "correct": "{枕|まくら}{状|じょう}の{台|だい}",
+    "wrong": [
+      "{木製|もくせい}の{織機|しょっき}",
+      "{回転|かいてん}するろくろ",
+      "{筒状|とうじょう}の{金型|かながた}"
+    ],
+    "explanation": "{台|だい}の {上|うえ}で {糸|いと}を {交差|こうさ}させて、{図案|ずあん}どおりに {編|あ}み{進|すす}めるよ。",
+    "warn": "出典：Open English WordNet 03944798-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml",
+    "draftId": "draft-geijutsu-9329"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "ろくろよりも {手|て}で {形|かたち}を {作|つく}ることが {多|おお}く、{比較的|ひかくてき} {低|ひく}い {温度|おんど}で {焼|や}く {茶|ちゃ}わんで {知|し}られるのは？",
+    "correct": "{楽焼|らくや}き",
+    "wrong": [
+      "{九谷焼|くたにやき}",
+      "{有田焼|ありたやき}",
+      "{瀬戸|せと}{染付|そめつけ}"
+    ],
+    "explanation": "{手|て}のひらで {包|つつ}んだ {感|かん}じが {形|かたち}に {残|のこ}りやすい {焼き物|やきもの}だよ。",
+    "warn": "出典：和英辞典 JMdict 1647890 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-geijutsu-9330"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "うわぐすりを {掛|か}けず {高温|こうおん}で {土|つち}を {硬|かた}く {焼|や}く {方法|ほうほう}を、{低温|ていおん}の {素焼|すや}きと {区別|くべつ}する {呼び名|よびな}は？",
+    "correct": "{焼|や}き{締|し}め",
+    "wrong": [
+      "{施釉焼成|せゆうしょうせい}",
+      "{楽焼|らくや}き",
+      "{染め付|そめつ}け"
+    ],
+    "explanation": "{土|つち}そのものの {色合|いろあ}いや {火|ひ}の {跡|あと}を {楽|たの}しめるよ。",
+    "warn": "出典：和英辞典 JMdict 2828188 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-geijutsu-9331"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{中国|ちゅうごく}の {陶磁器|とうじき}の {歴史|れきし}に {登場|とうじょう}する {官窯|かんよう}。{民窯|みんよう}と {分|わ}ける {基準|きじゅん}は？",
+    "correct": "{誰|だれ}が{管理|かんり}したか",
+    "wrong": [
+      "どの{土|つち}を{使|つか}ったか",
+      "{何色|なにいろ}に{仕上|しあ}げたか",
+      "どこに{薪|たきぎ}を{入|い}れたか"
+    ],
+    "explanation": "{朝廷|ちょうてい}などが {管理|かんり}した {窯|かま}を {指|さ}すよ。",
+    "warn": "出典：和英辞典 JMdict 1867910 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-geijutsu-9332"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{磁器|じき}の {材料|ざいりょう}に なる {白|しろ}い {粘土|ねんど}、{高陵土|こうりょうど}の {別名|べつめい}は？",
+    "correct": "カオリン",
+    "wrong": [
+      "ベンガラ",
+      "コバルト",
+      "マイカ"
+    ],
+    "explanation": "{陶土|とうど}の {中|なか}でも {白|しろ}い {磁器|じき}を {作|つく}るのに {大切|たいせつ}な {材料|ざいりょう}だよ。",
+    "warn": "出典：和英辞典 JMdict 1875970 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-geijutsu-9333"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{茶席|ちゃせき}で「{松風|まつかぜ}が {聞|き}こえる」と {言|い}ったよ。{茶室|ちゃしつ}の {中|なか}で {音|おと}を {出|だ}したものは？",
+    "correct": "{釜|かま}の{湯|ゆ}",
+    "wrong": [
+      "{茶|ちゃ}わんの{縁|ふち}",
+      "{畳|たたみ}の{下|した}の{板|いた}",
+      "ふすまの{取っ手|とって}"
+    ],
+    "explanation": "{湯|ゆ}の {沸|わ}く {音|おと}を、{松|まつ}の {枝|えだ}を {渡|わた}る {風|かぜ}に {見立|みた}てたんだ。",
+    "warn": "出典：和英辞典 JMdict 1649470 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-geijutsu-9334"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{茶会|ちゃかい}で {客|きゃく}の {代表|だいひょう}として {亭主|ていしゅ}と {挨拶|あいさつ}を {交|か}わす {人|ひと}は？",
+    "correct": "{正客|しょうきゃく}",
+    "wrong": [
+      "{末客|まっきゃく}",
+      "{次客|じきゃく}",
+      "{半東|はんとう}"
+    ],
+    "explanation": "{招|まね}かれた {人|ひと}たちの {中心|ちゅうしん}に なる {客|きゃく}だよ。",
+    "warn": "出典：和英辞典 JMdict 1580860 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-geijutsu-9335"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{小|ちい}さな {茶室|ちゃしつ}へ、{体|からだ}を {低|ひく}くして {入|はい}る {客用|きゃくよう}の {出入り口|でいりぐち}は？",
+    "correct": "{にじり口|にじりぐち}",
+    "wrong": [
+      "{茶道口|さどうぐち}",
+      "{下地|したじ}{窓|まど}",
+      "{連子窓|れんじまど}"
+    ],
+    "explanation": "{大|おお}きく かがんで {通|とお}るほど {小|ちい}さく {作|つく}られて いるよ。",
+    "warn": "出典：和英辞典 JMdict 1758830 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-geijutsu-9336"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{仕立|した}ての {仕様書|しようしょ}に「{単衣|ひとえ}」と あった。{胴|どう}や {裾|すそ}の {裏地|うらじ}は どうなる？",
+    "correct": "{原則|げんそく}として{付|つ}けない",
+    "wrong": [
+      "{裾|すそ}だけ{二重|にじゅう}にする",
+      "{全体|ぜんたい}に{綿|めん}を{入|い}れる",
+      "{肩|かた}から{全面|ぜんめん}に{付|つ}ける"
+    ],
+    "explanation": "{表|おもて}{布|ぬの}を {生|い}かし、{裏|うら}を {付|つ}けずに {仕立|した}てる {着物|きもの}だよ。",
+    "warn": "出典：和英辞典 JMdict 1581600/2842024 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-geijutsu-9337"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{着物|きもの}の {裏地|うらじ}で {裾|すそ}{回|まわ}りや {袖口|そでぐち}に のぞく {色|いろ}を {選|えら}ぶよ。どの {布|ぬの}の {色|いろ}かな？",
+    "correct": "{八掛|はっかけ}",
+    "wrong": [
+      "{胴裏|どううら}",
+      "{半襟|はんえり}",
+      "{帯揚|おびあ}げ"
+    ],
+    "explanation": "{歩|ある}いたときに {裾|すそ}から {少|すこ}し {見|み}える {色|いろ}も おしゃれの {一部|いちぶ}だね。",
+    "warn": "出典：和英辞典 JMdict 1476670 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-geijutsu-9338"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{着物|きもの}の {装|よそお}いで {半襟|はんえり}を {縫|ぬ}い{付|つ}ける {位置|いち}は？",
+    "correct": "{長襦袢|ながじゅばん}の{襟|えり}",
+    "wrong": [
+      "{帯|おび}の{端|はじ}",
+      "{羽織|はおり}の{袖口|そでぐち}",
+      "{着物|きもの}の{裾|すそ}"
+    ],
+    "explanation": "{首|くび}に {近|ちか}い {所|ところ}から {少|すこ}し のぞいて、{顔|かお}{回|まわ}りを {彩|いろど}るよ。",
+    "warn": "出典：和英辞典 JMdict 1479200 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-geijutsu-9339"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 3,
+    "text": "{本当|ほんとう}に あった {出来事|できごと}を {調|しら}べ、{事実|じじつ}に {基|もと}づいて {書|か}いた {作品|さくひん}の {分類|ぶんるい}は？",
+    "correct": "ノンフィクション",
+    "wrong": [
+      "ファンタジー",
+      "フィクション",
+      "メルヘン"
+    ],
+    "explanation": "{取材|しゅざい}した {内容|ないよう}や {資料|しりょう}を もとに、{実際|じっさい}の {人物|じんぶつ}や {出来事|できごと}を {描|えが}くよ。",
+    "warn": "出典：Open English WordNet 06379016-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.communication.yaml",
+    "draftId": "draft-geijutsu-9340"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 3,
+    "text": "{映画|えいが}の {最後|さいご}に {流|なが}れる スタッフや {俳優|はいゆう}の {名前|なまえ}の {一覧|いちらん}は？",
+    "correct": "クレジット",
+    "wrong": [
+      "あらすじ",
+      "キャッチコピー",
+      "ナレーション"
+    ],
+    "explanation": "{画面|がめん}に {登場|とうじょう}しなかった {裏方|うらかた}の {名前|なまえ}も {紹介|しょうかい}されるよ。",
+    "warn": "出典：Open English WordNet 06501959-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.communication.yaml",
+    "draftId": "draft-geijutsu-9341"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 3,
+    "text": "{小説|しょうせつ}の {最後|さいご}で {謎|なぞ}が {解|と}けた。{読み返|よみかえ}すと {冒頭|ぼうとう}に さりげない {手掛|てが}かりが。こうした {仕掛|しか}けは？",
+    "correct": "{伏線|ふくせん}",
+    "wrong": [
+      "{引用|いんよう}",
+      "{要約|ようやく}",
+      "{注釈|ちゅうしゃく}"
+    ],
+    "explanation": "{後|あと}で {大切|たいせつ}に なる {事柄|ことがら}を {前|まえ}もって {忍|しの}ばせるんだ。",
+    "warn": "出典：和英辞典 JMdict 1500290 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-geijutsu-9342"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{物語|ものがたり}が {終|お}わった {後|ご}、{登場人物|とうじょうじんぶつ}の {その後|そのご}を {短|みじか}く {描|えが}いた {結|むす}びの {部分|ぶぶん}は？",
+    "correct": "エピローグ",
+    "wrong": [
+      "プロローグ",
+      "クライマックス",
+      "ダイジェスト"
+    ],
+    "explanation": "{本編|ほんぺん}を {締|し}めくくった {後|ご}に {余韻|よいん}を {残|のこ}すよ。",
+    "warn": "出典：Open English WordNet 06410403-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.communication.yaml",
+    "draftId": "draft-geijutsu-9343"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{映画|えいが}で、{主人公|しゅじんこう}が {昔|むかし}の ことを {思い出|おもいだ}し、{過去|かこ}の {場面|ばめん}に {切り替|きりか}わる {手法|しゅほう}は？",
+    "correct": "フラッシュバック",
+    "wrong": [
+      "スローモーション",
+      "タイムラプス",
+      "クロースアップ"
+    ],
+    "explanation": "{進|すす}んでいた {物語|ものがたり}の {時間|じかん}を {一度|いちど} {戻|もど}すんだ。",
+    "warn": "出典：Open English WordNet 06413169-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.communication.yaml",
+    "draftId": "draft-geijutsu-9344"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{理想郷|りそうきょう}とは {逆|ぎゃく}に、{人々|ひとびと}が {極端|きょくたん}に {暮|く}らしにくい {架空|かくう}の {社会|しゃかい}を {描|えが}く {小説|しょうせつ}は？",
+    "correct": "ディストピア{小説|しょうせつ}",
+    "wrong": [
+      "ユートピア{小説|しょうせつ}",
+      "{私小説|ししょうせつ}",
+      "{歴史小説|れきししょうせつ}"
+    ],
+    "explanation": "{不自由|ふじゆう}な {未来|みらい}を {描|えが}いて、{今|いま}ある {問題|もんだい}に {気|き}づかせる {作品|さくひん}も あるよ。",
+    "warn": "出典：Open English WordNet 06379147-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.communication.yaml",
+    "draftId": "draft-geijutsu-9345"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{英雄|えいゆう}の {冒険|ぼうけん}や {功績|こうせき}を、{長|なが}い {物語|ものがたり}の {形|かたち}で {歌い上|うたいあ}げる {詩|し}は？",
+    "correct": "{叙事詩|じょじし}",
+    "wrong": [
+      "{叙情詩|じょじょうし}",
+      "{風刺|ふうし}{詩|し}",
+      "{短歌|たんか}"
+    ],
+    "explanation": "{気持|きも}ちだけでなく、{次|つぎ}に {何|なに}が {起|お}こるかを {語|かた}って いくよ。",
+    "warn": "出典：Open English WordNet 06391344-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.communication.yaml",
+    "draftId": "draft-geijutsu-9346"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{行|ぎょう}を {細|こま}かく {分|わ}けず、{普通|ふつう}の {文章|ぶんしょう}の {形|かたち}を {取|と}りながら {詩|し}の {響|ひび}きを {持|も}たせた {作品|さくひん}は？",
+    "correct": "{散文詩|さんぶんし}",
+    "wrong": [
+      "{定型|ていけい}{短歌|たんか}",
+      "{連句|れんく}",
+      "{漢詩|かんし}の{絶句|ぜっく}"
+    ],
+    "explanation": "{見た目|みため}は {物語|ものがたり}の {一節|いっせつ}に {似|に}て いても、{言葉|ことば}の リズムを {楽|たの}しめるよ。",
+    "warn": "出典：Open English WordNet 06388399-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.communication.yaml",
+    "draftId": "draft-geijutsu-9347"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{複数|ふくすう}の {作家|さっか}から「{海|うみ}」を {描|えが}いた {短編|たんぺん}を {選|えら}んで {一冊|いっさつ}に。こうした {選集|せんしゅう}を カタカナで {何|なん}と いう？",
+    "correct": "アンソロジー",
+    "wrong": [
+      "モノローグ",
+      "エピソード",
+      "シナリオ"
+    ],
+    "explanation": "{一|ひと}つの テーマで {違|ちが}う {書き手|かきて}の {作品|さくひん}を {読み比|よみくら}べられるね。",
+    "warn": "出典：Open English WordNet 06603890-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.communication.yaml",
+    "draftId": "draft-geijutsu-9348"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{動物|どうぶつ}たちが {暮|く}らす {村|むら}の {物語|ものがたり}で、{人間社会|にんげんしゃかい}の {問題|もんだい}を {遠回|とおまわ}しに {描|えが}く。{作品|さくひん}{全体|ぜんたい}を {使|つか}った たとえは？",
+    "correct": "{寓意|ぐうい}",
+    "wrong": [
+      "{倒置|とうち}",
+      "{反語|はんご}",
+      "{体言|たいげん}{止|ど}め"
+    ],
+    "explanation": "{表面|ひょうめん}の {物語|ものがたり}の {奥|おく}に、{別|べつ}の {意味|いみ}を {込|こ}めるんだ。",
+    "warn": "出典：Open English WordNet 06378026-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.communication.yaml",
+    "draftId": "draft-geijutsu-9349"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{映画|えいが}の {特典|とくてん}で アウトテイクを {見|み}たよ。{本編|ほんぺん}との {関係|かんけい}は？",
+    "correct": "{撮|と}ったが{採用|さいよう}しなかった",
+    "wrong": [
+      "{上映|じょうえい}{用|よう}の{映像|えいぞう}と{同|おな}じ",
+      "{撮影|さつえい}{前|まえ}の{絵|え}だけで{作|つく}った",
+      "{公開|こうかい}{後|ご}に{新|あら}たに{撮|と}った"
+    ],
+    "explanation": "{編集|へんしゅう}で {外|はず}れた {別|べつ}の {演技|えんぎ}や {場面|ばめん}を {見|み}られることが あるよ。",
+    "warn": "出典：Open English WordNet 06627254-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.communication.yaml",
+    "draftId": "draft-geijutsu-9350"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{水|みず}しぶきを {滑|なめ}らかな スローモーションで {見|み}せたい。{毎秒|まいびょう}24コマで {再生|さいせい}するなら {撮影|さつえい}{時|じ}の {工夫|くふう}は？",
+    "correct": "{毎秒|まいびょう}96コマで{撮|と}る",
+    "wrong": [
+      "{毎秒|まいびょう}12コマで{撮|と}る",
+      "{毎秒|まいびょう}24コマのまま{撮|と}る",
+      "{毎秒|まいびょう}6コマで{撮|と}る"
+    ],
+    "explanation": "{一瞬|いっしゅん}を たくさんの コマに {分|わ}けて {撮|と}り、{時間|じかん}を かけて {映|うつ}すよ。",
+    "warn": "出典：Open English WordNet 06630373-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.communication.yaml",
+    "draftId": "draft-geijutsu-9351"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "テレビが {広|ひろ}まる {前|まえ}、{映画館|えいがかん}で {世の中|よのなか}の {出来事|できごと}を {解説|かいせつ}{付|つ}きで {見|み}せた {短|みじか}い {映画|えいが}は？",
+    "correct": "ニュース{映画|えいが}",
+    "wrong": [
+      "{劇映画|げきえいが}",
+      "{予告|よこく}{映画|えいが}",
+      "{実験|じっけん}{映画|えいが}"
+    ],
+    "explanation": "{新聞|しんぶん}で {読|よ}んだ {出来事|できごと}を、{動|うご}く {映像|えいぞう}でも {見|み}られたんだ。",
+    "warn": "出典：Open English WordNet 06629210-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.communication.yaml",
+    "draftId": "draft-geijutsu-9352"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{映画評|えいがひょう}で {脇役|わきやく}が シーンスティーラーと {呼|よ}ばれた。どんな {評価|ひょうか}？",
+    "correct": "{主役|しゅやく}{以上|いじょう}に{目|め}を{引|ひ}いた",
+    "wrong": [
+      "{出番|でばん}が{全部|ぜんぶ}カットされた",
+      "{声|こえ}だけで{出演|しゅつえん}した",
+      "{他|た}の{人|ひと}のせりふを{忘|わす}れた"
+    ],
+    "explanation": "{短|みじか}い {登場|とうじょう}でも、{観客|かんきゃく}の {注目|ちゅうもく}を さらう {役者|やくしゃ}を {指|さ}すよ。",
+    "warn": "出典：Open English WordNet 10575663-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.person.yaml",
+    "draftId": "draft-geijutsu-9353"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{本|ほん}の デザインで、{表紙|ひょうし}や {背|せ}、カバーなど {外側|そとがわ}を {一|ひと}つの {作品|さくひん}として {整|ととの}える {仕事|しごと}は？",
+    "correct": "{装丁|そうてい}",
+    "wrong": [
+      "{校閲|こうえつ}",
+      "{翻訳|ほんやく}",
+      "{索引|さくいん}{作|づく}り"
+    ],
+    "explanation": "{紙|かみ}や {文字|もじ}の {選び方|えらびかた}も、{本|ほん}を {手|て}に {取|と}った {印象|いんしょう}を {左右|さゆう}するよ。",
+    "warn": "出典：和英辞典 JMdict 1596450 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-geijutsu-9354"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{一人|ひとり}の {画家|がか}の {初期|しょき}から {晩年|ばんねん}までを たどるために {企画|きかく}された {展覧会|てんらんかい}は？",
+    "correct": "{回顧展|かいこてん}",
+    "wrong": [
+      "{卒業制作|そつぎょうせいさく}{展|てん}",
+      "{新作|しんさく}{展|てん}",
+      "{公募|こうぼ}{展|てん}"
+    ],
+    "explanation": "{時代|じだい}を {追|お}うと、{色|いろ}{使|づか}いや テーマの {変化|へんか}が {見|み}えて くるよ。",
+    "warn": "出典：和英辞典 JMdict 2794030 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-geijutsu-9355"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{工房|こうぼう}で {作|つく}った {模写|もしゃ}を、{有名|ゆうめい}{画家|がか}の {真作|しんさく}だと {偽|いつわ}った。この {偽|にせ}の {作品|さくひん}は？",
+    "correct": "{贋作|がんさく}",
+    "wrong": [
+      "{習作|しゅうさく}",
+      "{共作|きょうさく}",
+      "{遺作|いさく}"
+    ],
+    "explanation": "{お手本|おてほん}を {写|うつ}す {練習|れんしゅう}と、{作者|さくしゃ}を {偽|いつわ}ることは {別|べつ}だよ。",
+    "warn": "出典：和英辞典 JMdict 1217440 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-geijutsu-9356"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{長|なが}く つないだ {紙|かみ}を {山|やま}{折|お}りと {谷|たに}{折|お}りに {交互|こうご}に たたんで {本|ほん}に した。どの {形式|けいしき}？",
+    "correct": "{折本|おりほん}",
+    "wrong": [
+      "{巻子本|かんすぼん}",
+      "{袋|ふくろ}とじ",
+      "くるみ{製本|せいほん}"
+    ],
+    "explanation": "{蛇腹|じゃばら}の ように {広|ひろ}げると、{絵|え}や {文字|もじ}を {続|つづ}けて {見|み}られるよ。",
+    "warn": "出典：和英辞典 JMdict 1784600 https://pypi.org/project/jamdict-data/1.5/",
+    "draftId": "draft-geijutsu-9357"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{西欧|せいおう}で {中世|ちゅうせい}に {広|ひろ}まった {尖|とが}った アーチや {高|たか}い {天井|てんじょう}、{外|そと}から {支|ささ}える {控|ひか}え{壁|かべ}が {特徴|とくちょう}の {建築|けんちく}は？",
+    "correct": "ゴシック{様式|ようしき}",
+    "wrong": [
+      "ロマネスク{様式|ようしき}",
+      "ロココ{様式|ようしき}",
+      "バロック{様式|ようしき}"
+    ],
+    "explanation": "{細|ほそ}い {柱|はしら}が {上|うえ}へ {伸|の}び、{縦|たて}の {線|せん}が {強調|きょうちょう}されるよ。",
+    "warn": "出典：Open English WordNet 05850914-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.cognition.yaml",
+    "draftId": "draft-geijutsu-9358"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{西|にし}ヨーロッパで ゴシックより {前|まえ}に {栄|さか}え、{半円|はんえん}アーチと {厚|あつ}い {壁|かべ}が {目立|めだ}つ {建築様式|けんちくようしき}は？",
+    "correct": "ロマネスク",
+    "wrong": [
+      "ルネサンス",
+      "アールデコ",
+      "ロココ"
+    ],
+    "explanation": "{丸|まる}い アーチに {注目|ちゅうもく}すると、{後|ご}の {尖|とが}った アーチと {見比|みくら}べられるよ。",
+    "warn": "出典：Open English WordNet 05851233-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.cognition.yaml",
+    "draftId": "draft-geijutsu-9359"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "18{世紀末|せいきまつ}から 19{世紀|せいき}{初|はじ}めの {欧州|おうしゅう}で、{規則|きそく}より {感情|かんじょう}や {自然|しぜん}を {大切|たいせつ}に した {文芸|ぶんげい}{思潮|しちょう}は？",
+    "correct": "ロマン{主義|しゅぎ}",
+    "wrong": [
+      "{新古典主義|しんこてんしゅぎ}",
+      "{未来派|みらいは}",
+      "ダダイズム"
+    ],
+    "explanation": "{人|ひと}の {内面|ないめん}や {豊|ゆた}かな {想像力|そうぞうりょく}にも {目|め}を {向|む}けたよ。",
+    "warn": "出典：Open English WordNet 06164599-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.cognition.yaml",
+    "draftId": "draft-geijutsu-9360"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{造形|ぞうけい}で {形|かたち}や {色|いろ}を {極限|きょくげん}まで {切り詰|きりつ}め、{単純|たんじゅん}な {要素|ようそ}に {絞|しぼ}る 20{世紀|せいき}の {動|うご}きは？",
+    "correct": "ミニマリズム",
+    "wrong": [
+      "ロマン{主義|しゅぎ}",
+      "バロック",
+      "キュビスム"
+    ],
+    "explanation": "{少|すく}ない {要素|ようそ}の {配置|はいち}や {繰り返|くりかえ}しが よく {見|み}えるね。",
+    "warn": "出典：Open English WordNet 08486244-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.group.yaml",
+    "draftId": "draft-geijutsu-9361"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "20{世紀|せいき}{初|はじ}め、{心|こころ}の {中|なか}の {感情|かんじょう}を {表|あらわ}すため {対象|たいしょう}を {大|おお}きく ゆがめて {描|えが}いた {流|なが}れは？",
+    "correct": "{表現主義|ひょうげんしゅぎ}",
+    "wrong": [
+      "{写実主義|しゃじつしゅぎ}",
+      "{古典主義|こてんしゅぎ}",
+      "{新印象主義|しんいんしょうしゅぎ}"
+    ],
+    "explanation": "{見|み}たままの {正確|せいかく}さより、{画家|がか}の {感|かん}じ{方|かた}を {重|おも}んじたよ。",
+    "warn": "出典：Open English WordNet 08484269-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.group.yaml",
+    "draftId": "draft-geijutsu-9362"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "20{世紀|せいき}{初|はじ}めの イタリアで、{機械|きかい}の {力|ちから}や {速|はや}さに {美|び}を {見|み}いだした {芸術|げいじゅつ}{運動|うんどう}は？",
+    "correct": "{未来派|みらいは}",
+    "wrong": [
+      "ラファエル{前派|ぜんぱ}",
+      "バルビゾン{派|は}",
+      "{印象派|いんしょうは}"
+    ],
+    "explanation": "{工業化|こうぎょうか}した {時代|じだい}の {動|うご}きを {一枚|いちまい}の {絵|え}に {込|こ}めようと したよ。",
+    "warn": "出典：Open English WordNet 08485095-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.group.yaml",
+    "draftId": "draft-geijutsu-9363"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 4,
+    "text": "{第一次世界大戦|だいいちじせかいたいせん}の {時期|じき}に {始|はじ}まり、{従来|じゅうらい}の {美|び}の {常識|じょうしき}を {否定|ひてい}し、{偶然|ぐうぜん}も {取り入|とりい}れた {運動|うんどう}は？",
+    "correct": "ダダイズム",
+    "wrong": [
+      "{新古典主義|しんこてんしゅぎ}",
+      "{自然主義|しぜんしゅぎ}",
+      "{印象主義|いんしょうしゅぎ}"
+    ],
+    "explanation": "{当たり前|あたりまえ}と されていた {芸術|げいじゅつ}の {決|き}まりに {疑問|ぎもん}を {投|な}げかけたんだ。",
+    "warn": "出典：Open English WordNet 08483423-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.group.yaml",
+    "draftId": "draft-geijutsu-9364"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{何世代|なんせだい}にも わたる {一族|いちぞく}の {歩|あゆ}みなどを {描|えが}く、{フランス語|ふらんすご}で ロマン・フルーヴと {呼|よ}ぶ {小説|しょうせつ}は？",
+    "correct": "{大河小説|たいがしょうせつ}",
+    "wrong": [
+      "{書簡体小説|しょかんたいしょうせつ}",
+      "{私小説|ししょうせつ}",
+      "{掌編|しょうへん}{小説|しょうせつ}"
+    ],
+    "explanation": "{長|なが}い {時|とき}の {流|なが}れを {大|おお}きな {川|かわ}に {例|たと}えるよ。",
+    "warn": "出典：Open English WordNet 06381313-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.communication.yaml",
+    "draftId": "draft-geijutsu-9365"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{中世|ちゅうせい}の アイスランドで {移住者|いじゅうしゃ}や {子孫|しそん}の {物語|ものがたり}を {伝|つた}えた {散文|さんぶん}{文学|ぶんがく}は？",
+    "correct": "サガ",
+    "wrong": [
+      "ソネット",
+      "オード",
+      "バラード"
+    ],
+    "explanation": "{家族|かぞく}や {英雄|えいゆう}の {長|なが}い {物語|ものがたり}にも この {名前|なまえ}が {使|つか}われるよ。",
+    "warn": "出典：Open English WordNet 06382145-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.communication.yaml",
+    "draftId": "draft-geijutsu-9366"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{思考|しこう}や {感覚|かんかく}が {移り変|うつりか}わる ままに、{連想|れんそう}の つながりを {追|お}う {近代|きんだい}{小説|しょうせつ}の {手法|しゅほう}は？",
+    "correct": "{意識|いしき}の{流|なが}れ",
+    "wrong": [
+      "{枠物語|わくものがたり}",
+      "{三一致|さんいっち}の{法則|ほうそく}",
+      "{英雄|えいゆう}{双|そう}{韻|いん}{句|く}"
+    ],
+    "explanation": "{筋|すじ}を {順番|じゅんばん}に {説明|せつめい}せず、{人物|じんぶつ}の {頭|あたま}の {中|なか}を たどるよ。",
+    "warn": "出典：Open English WordNet 06386031-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.communication.yaml",
+    "draftId": "draft-geijutsu-9367"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{英詩|えいし}の アベセダリアン。{各行|かくぎょう}の {先頭|せんとう}を {読|よ}み{進|すす}めると {現|あらわ}れるのは？",
+    "correct": "アルファベット{順|じゅん}",
+    "wrong": [
+      "{同|おな}じ{文字|もじ}の{連続|れんぞく}",
+      "{月|つき}の{名前|なまえ}の{逆順|ぎゃくじゅん}",
+      "{数字|すうじ}だけの{列|れつ}"
+    ],
+    "explanation": "{例|たと}えば {最初|さいしょ}の {行|ぎょう}を A、{次|つぎ}を Bで {始|はじ}めるんだ。",
+    "warn": "出典：Open English WordNet 06389594-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.communication.yaml",
+    "draftId": "draft-geijutsu-9368"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{西洋|せいよう}の {詩|し}の {題|だい}に ある エレジー。{特|とく}に どんな {気持|きも}ちを {歌|うた}う？",
+    "correct": "{失|うしな}った{悲|かな}しみ",
+    "wrong": [
+      "{勝利|しょうり}の{喜|よろこ}び",
+      "{新年|しんねん}の{期待|きたい}",
+      "{誕生|たんじょう}の{祝|いわ}い"
+    ],
+    "explanation": "{日本語|にほんご}では {哀歌|あいか}や {悲歌|ひか}と {訳|やく}されるよ。",
+    "warn": "出典：Open English WordNet 06391191-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.communication.yaml",
+    "draftId": "draft-geijutsu-9369"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{長|なが}い {叙事詩|じょじし}の {目次|もくじ}に {見|み}られる カント。{何|なに}を {表|あらわ}す？",
+    "correct": "{詩|し}の{大|おお}きな{区切|くぎ}り",
+    "wrong": [
+      "{韻|いん}を{踏|ふ}む{最後|さいご}の{文字|もじ}",
+      "{読|よ}む{速|はや}さの{指定|してい}",
+      "{作者|さくしゃ}の{別名|べつめい}"
+    ],
+    "explanation": "{小説|しょうせつ}の {章|しょう}に {当|あ}たる まとまりで、{日本語|にほんご}で {歌|うた}とも {数|かぞ}えるよ。",
+    "warn": "出典：Open English WordNet 06395912-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.communication.yaml",
+    "draftId": "draft-geijutsu-9370"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{英詩|えいし}で {弱|よわ}い {音節|おんせつ}の あとに {強|つよ}い {音節|おんせつ}を {一|ひと}つ {置|お}く {韻脚|いんきゃく}。{英語|えいご}での {名前|なまえ}は？",
+    "correct": "iamb",
+    "wrong": [
+      "trochee",
+      "dactyl",
+      "spondee"
+    ],
+    "explanation": "{弱|よわ}い {音節|おんせつ}の {次|つぎ}に {強|つよ}い {音節|おんせつ}が {一|ひと}つ {続|つづ}く {組|くみ}だよ。",
+    "warn": "出典：Open English WordNet 07109946-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.communication.yaml",
+    "draftId": "draft-geijutsu-9371"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{西洋|せいよう}{詩|し}の ダクティル。{英詩|えいし}で {三|みっ}つの {音節|おんせつ}の {強弱|きょうじゃく}を {並|なら}べると？",
+    "correct": "{強|きょう}・{弱|じゃく}・{弱|じゃく}",
+    "wrong": [
+      "{弱|じゃく}・{強|きょう}・{弱|じゃく}",
+      "{弱|じゃく}・{弱|じゃく}・{強|きょう}",
+      "{強|きょう}・{強|きょう}・{弱|じゃく}"
+    ],
+    "explanation": "{最初|さいしょ}に だけ アクセントが {来|く}る {強弱|きょうじゃく}{弱|じゃく}{格|かく}だよ。",
+    "warn": "出典：Open English WordNet 07109814-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.communication.yaml",
+    "draftId": "draft-geijutsu-9372"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{古|こ}{英詩|えいし}で {海|うみ}を「{鯨|くじら}の {道|みち}」の ように、{複数|ふくすう}の {言葉|ことば}の {組み合|くみあ}わせで たとえる {表現|ひょうげん}は？",
+    "correct": "ケニング",
+    "wrong": [
+      "ソネット",
+      "カント",
+      "リフレイン"
+    ],
+    "explanation": "{身近|みぢか}な {二|ふた}つの イメージから {別|べつ}のものを {連想|れんそう}させるよ。",
+    "warn": "出典：Open English WordNet 07121336-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.communication.yaml",
+    "draftId": "draft-geijutsu-9373"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{劇|げき}の {構成|こうせい}で デヌーマンと {呼|よ}ばれる {部分|ぶぶん}。{物語|ものがたり}は どうなる？",
+    "correct": "もつれが{解|と}ける",
+    "wrong": [
+      "{登場人物|とうじょうじんぶつ}を{紹介|しょうかい}する",
+      "{初|はじ}めて{事件|じけん}が{起|お}きる",
+      "{伏線|ふくせん}を{張|は}り{始|はじ}める"
+    ],
+    "explanation": "{結び目|むすびめ}を ほどくように、{物語|ものがたり}の {問題|もんだい}に {決着|けっちゃく}が つくよ。",
+    "warn": "出典：Open English WordNet 06756562-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.communication.yaml",
+    "draftId": "draft-geijutsu-9374"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{映画|えいが}{編集|へんしゅう}で {前|まえ}の {画面|がめん}を {薄|うす}くしながら {次|つぎ}の {画面|がめん}を {重|かさ}ねて {移|うつ}る {手法|しゅほう}は？",
+    "correct": "ディゾルブ",
+    "wrong": [
+      "ワイプ",
+      "ジャンプカット",
+      "フリーズフレーム"
+    ],
+    "explanation": "{二|ふた}つの {映像|えいぞう}が {一瞬|いっしゅん} {溶け合|とけあ}うように {見|み}えるよ。",
+    "warn": "出典：Open English WordNet 06630542-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.communication.yaml",
+    "draftId": "draft-geijutsu-9375"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{日本|にほん}で マカロニ・ウエスタンと {呼|よ}ばれた {西部劇|せいぶげき}。{主|おも}な {制作|せいさく}{国|こく}は？",
+    "correct": "イタリア",
+    "wrong": [
+      "{米国|べいこく}",
+      "オーストラリア",
+      "メキシコ"
+    ],
+    "explanation": "{米国|べいこく}を {舞台|ぶたい}に していても、ヨーロッパで {作|つく}った {作品|さくひん}なんだ。",
+    "warn": "出典：Open English WordNet 06631160-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.communication.yaml",
+    "draftId": "draft-geijutsu-9376"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{映画|えいが}{史|し}の ヌーヴェルヴァーグ。1950{年代|ねんだい}{末|まつ}から {新|あたら}しい {映画|えいが}{表現|ひょうげん}が {広|ひろ}まった {国|くに}は？",
+    "correct": "フランス",
+    "wrong": [
+      "イタリア",
+      "スペイン",
+      "{英国|えいこく}"
+    ],
+    "explanation": "{フランス語|ふらんすご}で {新|あたら}しい {波|なみ}。1960{年代|ねんだい}の {映画|えいが}にも {大|おお}きく {影響|えいきょう}したよ。",
+    "warn": "出典：Open English WordNet 08486928-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.group.yaml",
+    "draftId": "draft-geijutsu-9377"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "ロシアで {工業|こうぎょう}{材料|ざいりょう}を {使|つか}い、{抽象的|ちゅうしょうてき}な {形|かたち}を {組み立|くみた}てた {前衛芸術|ぜんえいげいじゅつ}の {運動|うんどう}は？",
+    "correct": "{構成主義|こうせいしゅぎ}",
+    "wrong": [
+      "{自然主義|しぜんしゅぎ}",
+      "{象徴主義|しょうちょうしゅぎ}",
+      "{写実主義|しゃじつしゅぎ}"
+    ],
+    "explanation": "{彫|ほ}る {代|か}わりに、{材料|ざいりょう}{同士|どうし}を {組み合|くみあ}わせる {考え方|かんがえかた}を {大切|たいせつ}に したよ。",
+    "warn": "出典：Open English WordNet 08482787-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.group.yaml",
+    "draftId": "draft-geijutsu-9378"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "19{世紀|せいき}{半|なか}ばの {米国|べいこく}で {大気|たいき}の {光|ひかり}を {静|しず}かな {風景|ふうけい}に {描|えが}いた、ハドソン{川|がわ}{派|は}に {続|つづ}く {潮流|ちょうりゅう}は？",
+    "correct": "ルミニズム",
+    "wrong": [
+      "オルフィスム",
+      "セセッション",
+      "ダダイズム"
+    ],
+    "explanation": "{遠|とお}いほど かすむ {空気|くうき}の {効果|こうか}も {絵|え}に {取り入|とりい}れたんだ。",
+    "warn": "出典：Open English WordNet 08485969-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.group.yaml",
+    "draftId": "draft-geijutsu-9379"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "19{世紀末|せいきまつ}、{目|め}に {見|み}えない {思想|しそう}や {神秘|しんぴ}を、{物|もの}の {姿|すがた}に {託|たく}して {描|えが}く {流|なが}れは？",
+    "correct": "{象徴主義|しょうちょうしゅぎ}",
+    "wrong": [
+      "{自然主義|しぜんしゅぎ}",
+      "{未来派|みらいは}",
+      "{機能主義|きのうしゅぎ}"
+    ],
+    "explanation": "{一|ひと}つの {花|はな}や {色|いろ}にも、{形|かたち}を {超|こ}えた {意味|いみ}を {込|こ}めるよ。",
+    "warn": "出典：Open English WordNet 08487518-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.group.yaml",
+    "draftId": "draft-geijutsu-9380"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "1947{年|ねん}に ミラノで ルーチョ・フォンタナが {始|はじ}めた {芸術|げいじゅつ}{運動|うんどう}は？",
+    "correct": "{空間|くうかん}{主義|しゅぎ}",
+    "wrong": [
+      "{絶対主義|ぜったいしゅぎ}",
+      "ダダイスム",
+      "{未来派|みらいは}"
+    ],
+    "explanation": "{色|いろ}や {音|おと}、{動|うご}きや {時間|じかん}まで {一|ひと}つの {作品|さくひん}に {取り入|とりい}れようと したよ。",
+    "warn": "出典：Open English WordNet 92438165-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.group.yaml",
+    "draftId": "draft-geijutsu-9381"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "ドイツで ノイエ・ヴィルデと {呼|よ}ばれた 1980{年|ねん}{前後|ぜんご}の {動向|どうこう}は、どの {流|なが}れの {復活|ふっかつ}？",
+    "correct": "{表現主義|ひょうげんしゅぎ}の{絵画|かいが}",
+    "wrong": [
+      "{印象主義|いんしょうしゅぎ}の{絵画|かいが}",
+      "{新古典主義|しんこてんしゅぎ}の{彫刻|ちょうこく}",
+      "{構成主義|こうせいしゅぎ}の{彫刻|ちょうこく}"
+    ],
+    "explanation": "{新|あたら}しい {野獣|やじゅう}たちという {名前|なまえ}で、{激|はげ}しい {筆遣|ふでづか}いの {絵画|かいが}が {注目|ちゅうもく}されたよ。",
+    "warn": "出典：Open English WordNet 92444944-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.group.yaml",
+    "draftId": "draft-geijutsu-9382"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{木|き}の {骨組|ほねぐ}みを {壁|かべ}に {見|み}せた ハーフティンバーの {家|いえ}で {知|し}られる {英国|えいこく}の {建築様式|けんちくようしき}は？",
+    "correct": "チューダー{様式|ようしき}",
+    "wrong": [
+      "ムーア{様式|ようしき}",
+      "ビザンチン{様式|ようしき}",
+      "アンピール{様式|ようしき}"
+    ],
+    "explanation": "{柱|はしら}と {柱|はしら}の {間|あいだ}を {壁|かべ}で {埋|う}めるので、{木|き}の {線|せん}が {模様|もよう}の ように {見|み}えるよ。",
+    "warn": "出典：Open English WordNet 05852040-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.cognition.yaml",
+    "draftId": "draft-geijutsu-9383"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{中世|ちゅうせい}の スペインで {発達|はったつ}し、{馬|うま}の ひづめの ような アーチが {特徴|とくちょう}の {建築|けんちく}は？",
+    "correct": "ムーア{建築|けんちく}",
+    "wrong": [
+      "チューダー{建築|けんちく}",
+      "{古代|こだい}ギリシャ{建築|けんちく}",
+      "ロココ{建築|けんちく}"
+    ],
+    "explanation": "{半円|はんえん}の {下|した}で {両端|りょうたん}が {内側|うちがわ}へ {曲|ま}がり、{入り口|いりぐち}が {少|すこ}し {狭|せま}くなるよ。",
+    "warn": "出典：Open English WordNet 05852214-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.cognition.yaml",
+    "draftId": "draft-geijutsu-9384"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{針|はり}で {刺|さ}す バルジェロ{刺繍|ししゅう}。{糸|いと}の {高|たか}さを {階段|かいだん}のように ずらすと {現|あらわ}れる {代表的|だいひょうてき}な {柄|がら}は？",
+    "correct": "{炎|ほのお}のようなジグザグ",
+    "wrong": [
+      "{丸|まる}い{穴|あな}の{列|れつ}",
+      "{同心円|どうしんえん}の{渦|うず}",
+      "{直線|ちょくせん}だけの{格子|こうし}"
+    ],
+    "explanation": "{上下|じょうげ}に ずれる {色|いろ}の {帯|おび}が、{揺|ゆ}れる {炎|ほのお}の ように {見|み}えるよ。",
+    "warn": "出典：Open English WordNet 02795845-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml",
+    "draftId": "draft-geijutsu-9385"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "レースの {縁|ふち}に {並|なら}ぶ ピコット。どんな {形|かたち}の {飾|かざ}り？",
+    "correct": "{小|ちい}さな{輪|わ}の{連続|れんぞく}",
+    "wrong": [
+      "{細|ほそ}い{房|ふさ}の{束|たば}",
+      "{平|たい}らなひだの{列|れつ}",
+      "{四角|しかく}い{布|ぬの}の{重|かさ}なり"
+    ],
+    "explanation": "{糸|いと}で {作|つく}った {小|ちい}さな {輪|わ}が、{縁|ふち}の {線|せん}に {変化|へんか}を {付|つ}けるよ。",
+    "warn": "出典：Open English WordNet 03937184-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml",
+    "draftId": "draft-geijutsu-9386"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{舟形|ふながた}の {小|ちい}さな シャトルを {使|つか}い、{結び目|むすびめ}で {輪|わ}や {弧|こ}を {作|つく}る {手芸|しゅげい}は？",
+    "correct": "タティングレース",
+    "wrong": [
+      "ボビンレース",
+      "クロスステッチ",
+      "フランス{刺繍|ししゅう}"
+    ],
+    "explanation": "シャトルに {糸|いと}を {巻|ま}き、{結び目|むすびめ}を {連|つら}ねて {繊細|せんさい}な {模様|もよう}に するよ。",
+    "warn": "出典：Open English WordNet 04402630-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml",
+    "draftId": "draft-geijutsu-9387"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{刺繍|ししゅう}で、{模様|もよう}の {輪郭|りんかく}を かがってから {内側|うちがわ}の {布|ぬの}を {取り除|とりのぞ}き、{透|す}かしを {作|つく}る {技法|ぎほう}は？",
+    "correct": "カットワーク",
+    "wrong": [
+      "アップリケ",
+      "スモッキング",
+      "クロスステッチ"
+    ],
+    "explanation": "{糸|いと}で {縁|ふち}を {補強|ほきょう}しておくと、{透|す}かし{模様|もよう}を {作|つく}れるよ。",
+    "warn": "出典：Open English WordNet 03159561-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml",
+    "draftId": "draft-geijutsu-9388"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "スモッキング{刺繍|ししゅう}の {立体感|りったいかん}を {出|だ}すために、{布|ぬの}を どう {整|ととの}えてから かがる？",
+    "correct": "{細|こま}かくひだを{寄|よ}せる",
+    "wrong": [
+      "{縁|ふち}に{穴|あな}を{開|あ}ける",
+      "{厚|あつ}い{芯|しん}を{接着|せっちゃく}する",
+      "{縦糸|たていと}だけを{抜|ぬ}く"
+    ],
+    "explanation": "{集|あつ}めた {布|ぬの}の {山|やま}を {糸|いと}で {留|と}め、{連続|れんぞく}した {模様|もよう}を {作|つく}るんだ。",
+    "warn": "出典：Open English WordNet 04253399-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml",
+    "draftId": "draft-geijutsu-9389"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{刺繍|ししゅう}の {歴史|れきし}で サンプラーと {呼|よ}ばれる {一枚|いちまい}の {布|ぬの}。{何|なに}を {示|しめ}す {作品|さくひん}？",
+    "correct": "さまざまな{刺|さ}し{方|かた}の{例|れい}",
+    "wrong": [
+      "{布|ぬの}の{縮|ちぢ}み{具合|ぐあい}",
+      "{絵の具|えのぐ}の{混|ま}ぜ{方|かた}",
+      "{織機|しょっき}の{組み立|くみた}て{方|かた}"
+    ],
+    "explanation": "{覚|おぼ}えた {技法|ぎほう}を {一枚|いちまい}に {刺|さ}しておくと、{後|あと}で {見本|みほん}にも なるね。",
+    "warn": "出典：Open English WordNet 04140294-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml",
+    "draftId": "draft-geijutsu-9390"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{英国|えいこく}の クルーエル{刺繍|ししゅう}で {伝統的|でんとうてき}に {使|つか}われる {糸|いと}は？",
+    "correct": "{緩|ゆる}くよった{毛糸|けいと}",
+    "wrong": [
+      "{硬|かた}い{金属|きんぞく}{線|せん}",
+      "{細|ほそ}い{釣り糸|つりいと}",
+      "{紙|かみ}を{巻|ま}いた{金糸|きんし}"
+    ],
+    "explanation": "{柔|やわ}らかな {毛|け}の {糸|いと}が、{葉|は}や {花|はな}の {模様|もよう}に {厚|あつ}みを {与|あた}えるよ。",
+    "warn": "出典：Open English WordNet 03135976-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml",
+    "draftId": "draft-geijutsu-9391"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{衣装|いしょう}に {使|つか}う ピケという {生地|きじ}。{表面|ひょうめん}を {指|ゆび}で なぞると {分|わ}かる {特徴|とくちょう}は？",
+    "correct": "{盛り上|もりあ}がったうね",
+    "wrong": [
+      "{長|なが}い{毛足|けあし}の{房|ふさ}",
+      "{大|おお}きな{網|あみ}の{穴|あな}",
+      "{丸|まる}い{金属|きんぞく}の{粒|つぶ}"
+    ],
+    "explanation": "{織|お}り{方|かた}で {細長|ほそなが}い {山|やま}を {作|つく}り、{布|ぬの}に {凹凸|おうとつ}を {付|つ}けるよ。",
+    "warn": "出典：Open English WordNet 03954074-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml",
+    "draftId": "draft-geijutsu-9392"
+  },
+  {
+    "genre": "geijutsu",
+    "stars": 5,
+    "text": "{銅版画|どうはんが}の エングレービングで、{先|さき}の とがった {鋼|はがね}の {刃|は}を {押し進|おしすす}めて {線|せん}を {彫|ほ}る {道具|どうぐ}は？",
+    "correct": "ビュラン",
+    "wrong": [
+      "バニッシャー",
+      "ロッカー",
+      "ばれん"
+    ],
+    "explanation": "{小|ちい}さな のみの ような {形|かたち}で、{金属|きんぞく}の {表面|ひょうめん}を {削|けず}るよ。",
+    "warn": "出典：Open English WordNet 02925845-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.artifact.yaml",
+    "draftId": "draft-geijutsu-9393"
+  }
+]

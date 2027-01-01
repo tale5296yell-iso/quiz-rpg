@@ -93,7 +93,7 @@
   {
     "id": "eigo-0008",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "「グッドモーニング」は いつの {挨拶|あいさつ}？",
     "correct": "{朝|あさ}",
     "wrong": [
@@ -106,7 +106,7 @@
   {
     "id": "eigo-0009",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{数|かず}の 「10」は {英語|えいご}で {何|なん}と {言|い}う？",
     "correct": "テン",
     "wrong": [
@@ -119,7 +119,7 @@
   {
     "id": "eigo-0010",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{英語|えいご}の 「マウンテン」は {何|なん}の こと？",
     "correct": "{山|やま}",
     "wrong": [
@@ -132,7 +132,7 @@
   {
     "id": "eigo-0011",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{英語|えいご}の 「ビッグ」は どんな {意味|いみ}？",
     "correct": "{大|おお}きい",
     "wrong": [
@@ -145,7 +145,7 @@
   {
     "id": "eigo-0012",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{英語|えいご}の 「ウォーター」は {何|なん}の こと？",
     "correct": "{水|みず}",
     "wrong": [
@@ -210,7 +210,7 @@
   {
     "id": "eigo-0017",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「January」は {何月|なんがつ}の こと？",
     "correct": "1{月|がつ}",
     "wrong": [
@@ -236,7 +236,7 @@
   {
     "id": "eigo-0020",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「Wednesday」は {何曜日|なんようび}？",
     "correct": "{水曜日|すいようび}",
     "wrong": [
@@ -275,7 +275,7 @@
   {
     "id": "eigo-0029",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{英語|えいご}の 「イエロー」は {何色|なにいろ}？",
     "correct": "{黄色|きいろ}",
     "wrong": [
@@ -288,7 +288,7 @@
   {
     "id": "eigo-0030",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{英語|えいご}の 「キッチン」は {家|いえ}の どこ？",
     "correct": "{台所|だいどころ}",
     "wrong": [
@@ -314,7 +314,7 @@
   {
     "id": "eigo-0032",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "tooth（{歯|は}）が 2{本|ほん} {以上|いじょう}の ときの {言|い}い{方|かた}は？",
     "correct": "teeth",
     "wrong": [
@@ -327,7 +327,7 @@
   {
     "id": "eigo-0033",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "「ガソリンスタンド」は アメリカの {英語|えいご}で {何|なん}と {言|い}う？",
     "correct": "gas station",
     "wrong": [
@@ -353,7 +353,7 @@
   {
     "id": "eigo-0035",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 2,
     "text": "{食事|しょくじ}の {後|あと}の 「I'm full.」は どんな {意味|いみ}？",
     "correct": "おなかが いっぱい",
     "wrong": [
@@ -366,7 +366,7 @@
   {
     "id": "eigo-0036",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 2,
     "text": "listen（{聞|き}く）の {中|なか}で、{読|よ}まない {文字|もじ}は？",
     "correct": "t",
     "wrong": [
@@ -379,7 +379,7 @@
   {
     "id": "eigo-0037",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "{英語|えいご}の smart は、どんな {人|ひと}を {褒|ほ}める {言葉|ことば}？",
     "correct": "{頭|あたま}が いい {人|ひと}",
     "wrong": [
@@ -392,7 +392,7 @@
   {
     "id": "eigo-0038",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "「a dozen」は いくつの こと？",
     "correct": "12",
     "wrong": [
@@ -405,7 +405,7 @@
   {
     "id": "eigo-0039",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "breakfast（{朝|あさ}ご{飯|はん}）の {元|もと}の {意味|いみ}は？",
     "correct": "{断食|だんじき}を やめる",
     "wrong": [
@@ -418,7 +418,7 @@
   {
     "id": "eigo-0040",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "「It's up to you.」は どんな {意味|いみ}？",
     "correct": "あなたに {任|まか}せる",
     "wrong": [
@@ -431,7 +431,7 @@
   {
     "id": "eigo-0041",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 3,
     "text": "{舞台|ぶたい}に {出|で}る {人|ひと}に {言|い}う 「Break a leg!」の {意味|いみ}は？",
     "correct": "{頑張|がんば}って",
     "wrong": [
@@ -457,7 +457,7 @@
   {
     "id": "eigo-0043",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "{英語|えいご}の naive は、どんな {人|ひと}の こと？",
     "correct": "{世間知|せけんし}らずな {人|ひと}",
     "wrong": [
@@ -470,7 +470,7 @@
   {
     "id": "eigo-0044",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 3,
     "text": "{英語|えいご}の mansion は、どんな {家|いえ}？",
     "correct": "{大|おお}きな お{屋敷|やしき}",
     "wrong": [
@@ -496,7 +496,7 @@
   {
     "id": "eigo-0046",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "{苦情|くじょう}の 「クレーム」は {英語|えいご}で {何|なん}と {言|い}う？",
     "correct": "complaint",
     "wrong": [
@@ -548,7 +548,7 @@
   {
     "id": "eigo-0051",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「ホッチキス」は {英語|えいご}で {普通|ふつう} {何|なん}と {言|い}う？",
     "correct": "ステープラー",
     "wrong": [
@@ -561,7 +561,7 @@
   {
     "id": "eigo-0052",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "「サンドイッチ」の {名前|なまえ}の {元|もと}に なったのは？",
     "correct": "{伯爵|はくしゃく}の {呼|よ}び{名|な}",
     "wrong": [
@@ -704,7 +704,7 @@
   {
     "id": "eigo-0063",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{英語|えいご}の「レイン」は {何|なん}の こと？",
     "correct": "{雨|あめ}",
     "wrong": [
@@ -717,7 +717,7 @@
   {
     "id": "eigo-0064",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "「{日曜日|にちようび}」は {英語|えいご}で {何|なん}と {言|い}う？",
     "correct": "サンデー",
     "wrong": [
@@ -743,7 +743,7 @@
   {
     "id": "eigo-0066",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{英語|えいご}の「ティーチャー」は {何|なん}の こと？",
     "correct": "{先生|せんせい}",
     "wrong": [
@@ -782,7 +782,7 @@
   {
     "id": "eigo-0069",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "「バスケットボール」の「バスケット」は、{何|なん}の こと？",
     "correct": "かご",
     "wrong": [
@@ -808,7 +808,7 @@
   {
     "id": "eigo-0071",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{英語|えいご}の「パープル」は {何色|なにいろ}？",
     "correct": "{紫|むらさき}",
     "wrong": [
@@ -821,7 +821,7 @@
   {
     "id": "eigo-0072",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{英語|えいご}の「エレファント」は {何|なん}の {動物|どうぶつ}？",
     "correct": "ゾウ",
     "wrong": [
@@ -834,7 +834,7 @@
   {
     "id": "eigo-0073",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「December」は {何月|なんがつ}の こと？",
     "correct": "12{月|がつ}",
     "wrong": [
@@ -873,7 +873,7 @@
   {
     "id": "eigo-0076",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「How are you?」と {聞|き}かれた ときの {返事|へんじ}は？",
     "correct": "I'm fine.",
     "wrong": [
@@ -886,7 +886,7 @@
   {
     "id": "eigo-0077",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「Nice to meet you.」は、どんな ときに {言|い}う？",
     "correct": "{初|はじ}めて {会|あ}った とき",
     "wrong": [
@@ -899,7 +899,7 @@
   {
     "id": "eigo-0078",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "{人|ひと}に {話|はな}しかける ときの「Excuse me.」は、どんな {意味|いみ}？",
     "correct": "すみません",
     "wrong": [
@@ -912,7 +912,7 @@
   {
     "id": "eigo-0079",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "{数|かず}の「1000」は {英語|えいご}で {何|なん}と {言|い}う？",
     "correct": "thousand",
     "wrong": [
@@ -925,7 +925,7 @@
   {
     "id": "eigo-0080",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「What time is it?」は、{何|なに}を {聞|き}いて いる？",
     "correct": "{時刻|じこく}",
     "wrong": [
@@ -938,7 +938,7 @@
   {
     "id": "eigo-0081",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「See you.」は、どんな {意味|いみ}？",
     "correct": "またね",
     "wrong": [
@@ -951,7 +951,7 @@
   {
     "id": "eigo-0082",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 1,
     "text": "{英語|えいご}で「Help!」は、どんな {意味|いみ}？",
     "correct": "{助|たす}けて！",
     "wrong": [
@@ -964,7 +964,7 @@
   {
     "id": "eigo-0083",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "「ノートパソコン」は、{英語|えいご}で {普通|ふつう} {何|なん}と {言|い}う？",
     "correct": "laptop",
     "wrong": [
@@ -990,7 +990,7 @@
   {
     "id": "eigo-0085",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "「フライドポテト」は、アメリカの {英語|えいご}で {何|なん}と {言|い}う？",
     "correct": "French fries",
     "wrong": [
@@ -1029,7 +1029,7 @@
   {
     "id": "eigo-0088",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "{英語|えいご}の tension は、どんな {意味|いみ}？",
     "correct": "{緊張|きんちょう}",
     "wrong": [
@@ -1042,7 +1042,7 @@
   {
     "id": "eigo-0089",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "{服|ふく}の「ワンピース」は、{英語|えいご}で {普通|ふつう} {何|なん}と {言|い}う？",
     "correct": "dress",
     "wrong": [
@@ -1055,7 +1055,7 @@
   {
     "id": "eigo-0090",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "{遊|あそ}びの「トランプ」は、{英語|えいご}で {何|なん}と {言|い}う？",
     "correct": "cards",
     "wrong": [
@@ -1068,7 +1068,7 @@
   {
     "id": "eigo-0091",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 2,
     "text": "{太|ふと}い ペンの「マジック」は、{英語|えいご}で {普通|ふつう} {何|なん}と {言|い}う？",
     "correct": "marker",
     "wrong": [
@@ -1094,7 +1094,7 @@
   {
     "id": "eigo-0093",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "「hit the books」は、どんな {意味|いみ}？",
     "correct": "しっかり {勉強|べんきょう}する",
     "wrong": [
@@ -1120,7 +1120,7 @@
   {
     "id": "eigo-0095",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "「once in a blue moon」は、どんな {意味|いみ}？",
     "correct": "めったに ない",
     "wrong": [
@@ -1146,7 +1146,7 @@
   {
     "id": "eigo-0097",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "{英語|えいご}の consent は、どんな {意味|いみ}？",
     "correct": "{同意|どうい}",
     "wrong": [
@@ -1172,7 +1172,7 @@
   {
     "id": "eigo-0099",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "{有名人|ゆうめいじん}に もらう「サイン」は、{英語|えいご}で {何|なん}と {言|い}う？",
     "correct": "autograph",
     "wrong": [
@@ -1185,7 +1185,7 @@
   {
     "id": "eigo-0100",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "「Let's call it a day.」は、どんな {意味|いみ}？",
     "correct": "{今日|きょう}は ここまで",
     "wrong": [
@@ -1198,7 +1198,7 @@
   {
     "id": "eigo-0101",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 3,
     "text": "「a white lie」は、どんな もの？",
     "correct": "{悪気|わるぎ}の ない うそ",
     "wrong": [
@@ -1211,7 +1211,7 @@
   {
     "id": "eigo-0102",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 3,
     "text": "ホテルの「モーニングコール」は、{英語|えいご}で {何|なん}と {言|い}う？",
     "correct": "wake-up call",
     "wrong": [
@@ -1419,7 +1419,7 @@
   {
     "id": "eigo-0118",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{季節|きせつ}の「{夏|なつ}」は {英語|えいご}で {何|なん}と {言|い}う？",
     "correct": "サマー",
     "wrong": [
@@ -1432,7 +1432,7 @@
   {
     "id": "eigo-0119",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{季節|きせつ}の「{冬|ふゆ}」は {英語|えいご}で {何|なん}と {言|い}う？",
     "correct": "ウインター",
     "wrong": [
@@ -1458,7 +1458,7 @@
   {
     "id": "eigo-0121",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{英語|えいご}の「キャンディー」と {同|おな}じ {意味|いみ}の {日本語|にほんご}は？",
     "correct": "あめ",
     "wrong": [
@@ -1471,7 +1471,7 @@
   {
     "id": "eigo-0122",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{英語|えいご}の「スモール」は どんな {意味|いみ}？",
     "correct": "{小|ちい}さい",
     "wrong": [
@@ -1497,7 +1497,7 @@
   {
     "id": "eigo-0124",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{英語|えいご}の「ストロベリー」は {何|なん}の {果物|くだもの}？",
     "correct": "イチゴ",
     "wrong": [
@@ -1575,7 +1575,7 @@
   {
     "id": "eigo-0130",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{英語|えいご}の「ラビット」は {何|なん}の {動物|どうぶつ}？",
     "correct": "ウサギ",
     "wrong": [
@@ -1588,7 +1588,7 @@
   {
     "id": "eigo-0131",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{英語|えいご}の「ヘッド」は {体|からだ}の どこ？",
     "correct": "{頭|あたま}",
     "wrong": [
@@ -1601,7 +1601,7 @@
   {
     "id": "eigo-0132",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "「おいしい」と いう {意味|いみ}の {英語|えいご}は？",
     "correct": "デリシャス",
     "wrong": [
@@ -1614,7 +1614,7 @@
   {
     "id": "eigo-0133",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「Thursday」は {何曜日|なんようび}？",
     "correct": "{木曜日|もくようび}",
     "wrong": [
@@ -1627,7 +1627,7 @@
   {
     "id": "eigo-0134",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「August」は {何月|なんがつ}の こと？",
     "correct": "8{月|がつ}",
     "wrong": [
@@ -1653,7 +1653,7 @@
   {
     "id": "eigo-0137",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "child（{子|こ}ども）が {2人|ふたり}{以上|いじょう}の ときの {言|い}い{方|かた}は？",
     "correct": "children",
     "wrong": [
@@ -1666,7 +1666,7 @@
   {
     "id": "eigo-0139",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「You're welcome.」は どんな {意味|いみ}？",
     "correct": "どういたしまして",
     "wrong": [
@@ -1679,7 +1679,7 @@
   {
     "id": "eigo-0140",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「I'm hungry.」は どんな {意味|いみ}？",
     "correct": "おなかが すいた",
     "wrong": [
@@ -1692,7 +1692,7 @@
   {
     "id": "eigo-0141",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「Good luck!」は どんな {意味|いみ}？",
     "correct": "{幸運|こううん}を {祈|いの}る",
     "wrong": [
@@ -1718,7 +1718,7 @@
   {
     "id": "eigo-0143",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「What's your name?」は {何|なに}を {聞|き}いて いる？",
     "correct": "{名前|なまえ}",
     "wrong": [
@@ -1731,7 +1731,7 @@
   {
     "id": "eigo-0144",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「Where」は どんな ことを {聞|き}く ときの {言葉|ことば}？",
     "correct": "どこ",
     "wrong": [
@@ -1744,7 +1744,7 @@
   {
     "id": "eigo-0145",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「Sit down, please.」は どんな {意味|いみ}？",
     "correct": "{座|すわ}って ください",
     "wrong": [
@@ -1770,7 +1770,7 @@
   {
     "id": "eigo-0147",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「{一番目|いちばんめ}」は {英語|えいご}で {何|なん}と {言|い}う？",
     "correct": "first",
     "wrong": [
@@ -1809,7 +1809,7 @@
   {
     "id": "eigo-0150",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 5,
     "text": "「フリーダイヤル」は、{英語|えいご}で {普通|ふつう} {何|なん}と {言|い}う？",
     "correct": "toll-free",
     "wrong": [
@@ -1835,7 +1835,7 @@
   {
     "id": "eigo-0152",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "「ガードマン」は、{英語|えいご}で {普通|ふつう} {何|なん}と {言|い}う？",
     "correct": "guard",
     "wrong": [
@@ -1861,7 +1861,7 @@
   {
     "id": "eigo-0154",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "「Take it easy.」は どんな {意味|いみ}？",
     "correct": "{気楽|きらく}に いこう",
     "wrong": [
@@ -1900,7 +1900,7 @@
   {
     "id": "eigo-0157",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "{英語|えいご}の「present」には、「プレゼント」の {他|ほか}に どんな {意味|いみ}が ある？",
     "correct": "{出席|しゅっせき}して いる",
     "wrong": [
@@ -1926,7 +1926,7 @@
   {
     "id": "eigo-0159",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 5,
     "text": "{英語|えいご}の「pants」は、アメリカと イギリスで {意味|いみ}が {違|ちが}う。イギリスでは {何|なに}の こと？",
     "correct": "{下着|したぎ}",
     "wrong": [
@@ -1952,7 +1952,7 @@
   {
     "id": "eigo-0161",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 2,
     "text": "{英語|えいご}の「fan」には、「ファン（{応援|おうえん}する {人|ひと}）」の {他|ほか}に どんな {意味|いみ}が ある？",
     "correct": "{扇風機|せんぷうき}",
     "wrong": [
@@ -1978,7 +1978,7 @@
   {
     "id": "eigo-0163",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "「a pain in the neck」は どんな {意味|いみ}？",
     "correct": "{厄介|やっかい}な もの",
     "wrong": [
@@ -2043,7 +2043,7 @@
   {
     "id": "eigo-0168",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "{英語|えいご}の「claim」は、どんな {意味|いみ}？",
     "correct": "{主張|しゅちょう}する",
     "wrong": [
@@ -2056,7 +2056,7 @@
   {
     "id": "eigo-0169",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "「マンツーマン」の {指導|しどう}は、{英語|えいご}で {普通|ふつう} {何|なん}と {言|い}う？",
     "correct": "one-on-one",
     "wrong": [
@@ -2069,7 +2069,7 @@
   {
     "id": "eigo-0170",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "{英語|えいご}の「sensible」は、どんな {意味|いみ}？",
     "correct": "{分別|ふんべつ}の ある",
     "wrong": [
@@ -2082,7 +2082,7 @@
   {
     "id": "eigo-0171",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "{英語|えいご}の「sympathetic」は、どんな {意味|いみ}？",
     "correct": "{思|おも}いやりの ある",
     "wrong": [
@@ -2095,7 +2095,7 @@
   {
     "id": "eigo-0172",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 3,
     "text": "{英語|えいご}の「actually」は、どんな {意味|いみ}？",
     "correct": "{実|じつ}は",
     "wrong": [
@@ -2108,7 +2108,7 @@
   {
     "id": "eigo-0173",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "「It's not my cup of tea.」は どんな {意味|いみ}？",
     "correct": "{好|この}みでは ない",
     "wrong": [
@@ -2121,7 +2121,7 @@
   {
     "id": "eigo-0174",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 3,
     "text": "「when pigs fly」は どんな {意味|いみ}？",
     "correct": "ありえない",
     "wrong": [
@@ -2134,7 +2134,7 @@
   {
     "id": "eigo-0175",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "「a couch potato」は どんな {人|ひと}？",
     "correct": "ごろごろ する {人|ひと}",
     "wrong": [
@@ -2147,7 +2147,7 @@
   {
     "id": "eigo-0176",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "{英語|えいご}の「eventually」は、どんな {意味|いみ}？",
     "correct": "{結局|けっきょく}",
     "wrong": [
@@ -2368,7 +2368,7 @@
   {
     "id": "eigo-0193",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{英語|えいご}の「ナース」は {何|なん}の {仕事|しごと}？",
     "correct": "{看護師|かんごし}",
     "wrong": [
@@ -2407,7 +2407,7 @@
   {
     "id": "eigo-0196",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「{秋|あき}」は アメリカの {英語|えいご}で {何|なん}と {言|い}う？",
     "correct": "fall",
     "wrong": [
@@ -2420,7 +2420,7 @@
   {
     "id": "eigo-0197",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「March」は {何月|なんがつ}の こと？",
     "correct": "3{月|がつ}",
     "wrong": [
@@ -2459,7 +2459,7 @@
   {
     "id": "eigo-0200",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{英語|えいご}の「ブラザー」は {誰|だれ}の こと？",
     "correct": "{兄|あに}や {弟|おとうと}",
     "wrong": [
@@ -2472,7 +2472,7 @@
   {
     "id": "eigo-0201",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「{鼻|はな}」を {英語|えいご}で {書|か}くと どれ？",
     "correct": "nose",
     "wrong": [
@@ -2485,7 +2485,7 @@
   {
     "id": "eigo-0202",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{英語|えいご}の「タートル」は {何|なん}の {動物|どうぶつ}？",
     "correct": "カメ",
     "wrong": [
@@ -2498,7 +2498,7 @@
   {
     "id": "eigo-0203",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「Thank you.」と {言|い}われた ときの {返事|へんじ}は？",
     "correct": "No problem.",
     "wrong": [
@@ -2511,7 +2511,7 @@
   {
     "id": "eigo-0204",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{英語|えいご}の「ベジタブル」は {何|なん}の こと？",
     "correct": "{野菜|やさい}",
     "wrong": [
@@ -2550,7 +2550,7 @@
   {
     "id": "eigo-0208",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「{窓|まど}を {開|あ}けて」の「{開|あ}ける」は {英語|えいご}で？",
     "correct": "open",
     "wrong": [
@@ -2576,7 +2576,7 @@
   {
     "id": "eigo-0211",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「I'm sleepy.」は どんな {意味|いみ}？",
     "correct": "{眠|ねむ}い",
     "wrong": [
@@ -2589,7 +2589,7 @@
   {
     "id": "eigo-0212",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「Why」は どんな ことを {聞|き}く ときの {言葉|ことば}？",
     "correct": "なぜ",
     "wrong": [
@@ -2602,7 +2602,7 @@
   {
     "id": "eigo-0213",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「Be careful!」は どんな {意味|いみ}？",
     "correct": "{気|き}を つけて！",
     "wrong": [
@@ -2615,7 +2615,7 @@
   {
     "id": "eigo-0214",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「How much is this?」は {何|なに}を {聞|き}いて いる？",
     "correct": "{値段|ねだん}",
     "wrong": [
@@ -2654,7 +2654,7 @@
   {
     "id": "eigo-0217",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「{明日|あした}」は {英語|えいご}で {何|なん}と {言|い}う？",
     "correct": "tomorrow",
     "wrong": [
@@ -2693,7 +2693,7 @@
   {
     "id": "eigo-0221",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「I'm home.」は どんな ときに {言|い}う？",
     "correct": "{家|いえ}に {帰|かえ}った とき",
     "wrong": [
@@ -2706,7 +2706,7 @@
   {
     "id": "eigo-0222",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "「Happy New Year!」は いつ {言|い}う？",
     "correct": "{新年|しんねん}",
     "wrong": [
@@ -2719,7 +2719,7 @@
   {
     "id": "eigo-0223",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "{文房具|ぶんぼうぐ}の「ノート」は、{英語|えいご}で {普通|ふつう} {何|なん}と {言|い}う？",
     "correct": "notebook",
     "wrong": [
@@ -2732,7 +2732,7 @@
   {
     "id": "eigo-0224",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "{荷物|にもつ}を {留|と}める {茶色|ちゃいろ}の「ガムテープ」は、{英語|えいご}で {普通|ふつう} {何|なん}と {言|い}う？",
     "correct": "packing tape",
     "wrong": [
@@ -2784,7 +2784,7 @@
   {
     "id": "eigo-0228",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "「ゲームセンター」は、{英語|えいご}で {普通|ふつう} {何|なん}と {言|い}う？",
     "correct": "arcade",
     "wrong": [
@@ -2797,7 +2797,7 @@
   {
     "id": "eigo-0229",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "「{電子|でんし}レンジ」は、{英語|えいご}で {普通|ふつう} {何|なん}と {言|い}う？",
     "correct": "microwave",
     "wrong": [
@@ -2810,7 +2810,7 @@
   {
     "id": "eigo-0230",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "「I'm on my way.」は どんな {意味|いみ}？",
     "correct": "{今|いま} {向|む}かって いる",
     "wrong": [
@@ -2823,7 +2823,7 @@
   {
     "id": "eigo-0231",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "「Make yourself at home.」は どんな {意味|いみ}？",
     "correct": "くつろいで ね",
     "wrong": [
@@ -2836,7 +2836,7 @@
   {
     "id": "eigo-0232",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "「I'm just looking.」は、お{店|みせ}で どんな ときに {言|い}う？",
     "correct": "{見|み}て いる だけ",
     "wrong": [
@@ -2849,7 +2849,7 @@
   {
     "id": "eigo-0233",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "「brush up」は、{英語|えいご}で どんな {意味|いみ}？",
     "correct": "{磨|みが}き{直|なお}す",
     "wrong": [
@@ -2862,7 +2862,7 @@
   {
     "id": "eigo-0234",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 2,
     "text": "「Time is up.」は どんな {意味|いみ}？",
     "correct": "{時間|じかん}{切|ぎ}れ",
     "wrong": [
@@ -2875,7 +2875,7 @@
   {
     "id": "eigo-0235",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "「Go ahead.」は どんな {意味|いみ}？",
     "correct": "どうぞ",
     "wrong": [
@@ -2888,7 +2888,7 @@
   {
     "id": "eigo-0236",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "{夜|よる}の {試合|しあい}「ナイター」は、{英語|えいご}で {何|なん}と {言|い}う？",
     "correct": "night game",
     "wrong": [
@@ -2901,7 +2901,7 @@
   {
     "id": "eigo-0237",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 5,
     "text": "「サイダー」は、アメリカの {英語|えいご}では ふつう {何|なん}の {飲|の}み{物|もの}？",
     "correct": "りんごの {飲|の}み{物|もの}",
     "wrong": [
@@ -3018,7 +3018,7 @@
   {
     "id": "eigo-0246",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "{英語|えいご}の「cunning」は どんな {意味|いみ}？",
     "correct": "ずる{賢|がしこ}い",
     "wrong": [
@@ -3044,7 +3044,7 @@
   {
     "id": "eigo-0248",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 3,
     "text": "{家|いえ}の「リフォーム」は、{英語|えいご}で {普通|ふつう} {何|なん}と {言|い}う？",
     "correct": "renovation",
     "wrong": [
@@ -3057,7 +3057,7 @@
   {
     "id": "eigo-0249",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 3,
     "text": "「Easier said than done.」は どんな {意味|いみ}？",
     "correct": "{言|い}うのは {簡単|かんたん}",
     "wrong": [
@@ -3070,7 +3070,7 @@
   {
     "id": "eigo-0250",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 3,
     "text": "「Better late than never.」は どんな {意味|いみ}？",
     "correct": "しないより まし",
     "wrong": [
@@ -3083,7 +3083,7 @@
   {
     "id": "eigo-0251",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "「I'm broke.」は どんな {意味|いみ}？",
     "correct": "お{金|かね}が ない",
     "wrong": [
@@ -3109,7 +3109,7 @@
   {
     "id": "eigo-0253",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「{私|わたし}は {泳|およ}げる」は「I （ ） swim.」。（ ）に {入|はい}るのは？",
     "correct": "can",
     "wrong": [
@@ -3122,7 +3122,7 @@
   {
     "id": "eigo-0254",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「{宿題|しゅくだい}」は {英語|えいご}で {何|なん}と {言|い}う？",
     "correct": "homework",
     "wrong": [
@@ -3135,7 +3135,7 @@
   {
     "id": "eigo-0255",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "{英語|えいご}の「thirteen」は いくつ？",
     "correct": "13",
     "wrong": [
@@ -3148,7 +3148,7 @@
   {
     "id": "eigo-0256",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「I don't know.」は どんな {意味|いみ}？",
     "correct": "{分|わ}からない",
     "wrong": [
@@ -3174,7 +3174,7 @@
   {
     "id": "eigo-0258",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "{英語|えいご}の「always」は どんな {意味|いみ}？",
     "correct": "いつも",
     "wrong": [
@@ -3187,7 +3187,7 @@
   {
     "id": "eigo-0259",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「Good job!」は どんな {意味|いみ}？",
     "correct": "よく できたね",
     "wrong": [
@@ -3213,7 +3213,7 @@
   {
     "id": "eigo-0261",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{英語|えいご}の「ツリー」は {何|なに}？",
     "correct": "{木|き}",
     "wrong": [
@@ -3226,7 +3226,7 @@
   {
     "id": "eigo-0262",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{英語|えいご}の「オーシャン」は {何|なに}？",
     "correct": "{海|うみ}",
     "wrong": [
@@ -3239,7 +3239,7 @@
   {
     "id": "eigo-0263",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{英語|えいご}の「ドクター」は {誰|だれ}の こと？",
     "correct": "{医者|いしゃ}",
     "wrong": [
@@ -3252,7 +3252,7 @@
   {
     "id": "eigo-0264",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{英語|えいご}の「モンキー」は {何|なに}の {動物|どうぶつ}？",
     "correct": "サル",
     "wrong": [
@@ -3291,7 +3291,7 @@
   {
     "id": "eigo-0267",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{英語|えいご}の「シスター」は {誰|だれ}の こと？",
     "correct": "{姉|あね}や {妹|いもうと}",
     "wrong": [
@@ -3343,7 +3343,7 @@
   {
     "id": "eigo-0271",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{英語|えいご}の「グレー」は {何色|なにいろ}？",
     "correct": "{灰色|はいいろ}",
     "wrong": [
@@ -3356,7 +3356,7 @@
   {
     "id": "eigo-0272",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{英語|えいご}の「ホット」は どんな {意味|いみ}？",
     "correct": "{暑|あつ}い・{熱|あつ}い",
     "wrong": [
@@ -3369,7 +3369,7 @@
   {
     "id": "eigo-0273",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{英語|えいご}の「スロー」は どんな {意味|いみ}？",
     "correct": "ゆっくり",
     "wrong": [
@@ -3382,7 +3382,7 @@
   {
     "id": "eigo-0274",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{英語|えいご}の「チェア」は {何|なに}？",
     "correct": "いす",
     "wrong": [
@@ -3395,7 +3395,7 @@
   {
     "id": "eigo-0275",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{英語|えいご}の「デスク」は {何|なに}？",
     "correct": "{机|つくえ}",
     "wrong": [
@@ -3421,7 +3421,7 @@
   {
     "id": "eigo-0277",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{英語|えいご}の「パーク」は {何|なに}？",
     "correct": "{公園|こうえん}",
     "wrong": [
@@ -3434,7 +3434,7 @@
   {
     "id": "eigo-0278",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{英語|えいご}の「ハット」は {何|なに}？",
     "correct": "つばの ある {帽子|ぼうし}",
     "wrong": [
@@ -3486,7 +3486,7 @@
   {
     "id": "eigo-0282",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 1,
     "text": "「Let's go!」は どんな {意味|いみ}？",
     "correct": "{行|い}こう！",
     "wrong": [
@@ -3499,7 +3499,7 @@
   {
     "id": "eigo-0283",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「Here you are.」は どんな ときに {言|い}う？",
     "correct": "{物|もの}を {渡|わた}す とき",
     "wrong": [
@@ -3512,7 +3512,7 @@
   {
     "id": "eigo-0284",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「Me too.」は どんな {意味|いみ}？",
     "correct": "{私|わたし}もです",
     "wrong": [
@@ -3525,7 +3525,7 @@
   {
     "id": "eigo-0285",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「Of course.」は どんな {意味|いみ}？",
     "correct": "もちろん",
     "wrong": [
@@ -3538,7 +3538,7 @@
   {
     "id": "eigo-0286",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「Congratulations!」は どんな {意味|いみ}？",
     "correct": "おめでとう！",
     "wrong": [
@@ -3551,7 +3551,7 @@
   {
     "id": "eigo-0287",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「Welcome!」は どんな {意味|いみ}？",
     "correct": "ようこそ！",
     "wrong": [
@@ -3564,7 +3564,7 @@
   {
     "id": "eigo-0288",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「Hurry up!」は どんな {意味|いみ}？",
     "correct": "{急|いそ}いで！",
     "wrong": [
@@ -3577,7 +3577,7 @@
   {
     "id": "eigo-0289",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「Be quiet.」は どんな {意味|いみ}？",
     "correct": "{静|しず}かに して",
     "wrong": [
@@ -3590,7 +3590,7 @@
   {
     "id": "eigo-0290",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「Stand up.」は どんな {意味|いみ}？",
     "correct": "{立|た}って",
     "wrong": [
@@ -3603,7 +3603,7 @@
   {
     "id": "eigo-0291",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「Wait a minute.」は どんな {意味|いみ}？",
     "correct": "ちょっと {待|ま}って",
     "wrong": [
@@ -3616,7 +3616,7 @@
   {
     "id": "eigo-0292",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "{英語|えいご}の「yesterday」は いつ？",
     "correct": "{昨日|きのう}",
     "wrong": [
@@ -3629,7 +3629,7 @@
   {
     "id": "eigo-0293",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "{英語|えいご}の「weekend」は いつ？",
     "correct": "{週末|しゅうまつ}",
     "wrong": [
@@ -3655,7 +3655,7 @@
   {
     "id": "eigo-0295",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "{英語|えいご}の「firefighter」は {誰|だれ}の こと？",
     "correct": "{消防士|しょうぼうし}",
     "wrong": [
@@ -3681,7 +3681,7 @@
   {
     "id": "eigo-0297",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "{英語|えいご}の「beautiful」は どんな {意味|いみ}？",
     "correct": "{美|うつく}しい",
     "wrong": [
@@ -3707,7 +3707,7 @@
   {
     "id": "eigo-0299",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「Are you OK?」は どんな {意味|いみ}？",
     "correct": "{大丈夫|だいじょうぶ}？",
     "wrong": [
@@ -3733,7 +3733,7 @@
   {
     "id": "eigo-0301",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "{英語|えいご}の「mechanical pencil」は、{日本|にほん}で {何|なん}と {呼|よ}ぶ？",
     "correct": "シャープペンシル",
     "wrong": [
@@ -3746,7 +3746,7 @@
   {
     "id": "eigo-0302",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "{英語|えいご}の「steering wheel」は、{車|くるま}の どこ？",
     "correct": "ハンドル",
     "wrong": [
@@ -3759,7 +3759,7 @@
   {
     "id": "eigo-0303",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "{英語|えいご}の「flat tire」は、{日本|にほん}で {何|なん}と {言|い}う？",
     "correct": "パンク",
     "wrong": [
@@ -3785,7 +3785,7 @@
   {
     "id": "eigo-0305",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "{日本|にほん}の「ミシン」は、どの {英語|えいご}が {元|もと}に なった？",
     "correct": "machine",
     "wrong": [
@@ -3798,7 +3798,7 @@
   {
     "id": "eigo-0306",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "{英語|えいご}の「cheating」は、テストの ときの {何|なん}の こと？",
     "correct": "カンニング",
     "wrong": [
@@ -3811,7 +3811,7 @@
   {
     "id": "eigo-0307",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "{英語|えいご}の「high five」は、{日本|にほん}で {何|なん}と {呼|よ}ぶ？",
     "correct": "ハイタッチ",
     "wrong": [
@@ -3837,7 +3837,7 @@
   {
     "id": "eigo-0309",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 2,
     "text": "{英語|えいご}の「license plate」は、{車|くるま}の {何|なに}？",
     "correct": "ナンバープレート",
     "wrong": [
@@ -3850,7 +3850,7 @@
   {
     "id": "eigo-0310",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "{英語|えいご}の「turn signal」は、{車|くるま}の {何|なに}？",
     "correct": "ウインカー",
     "wrong": [
@@ -3876,7 +3876,7 @@
   {
     "id": "eigo-0312",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "{英語|えいご}の「cream puff」は、{日本|にほん}で {何|なん}と {呼|よ}ぶ？",
     "correct": "シュークリーム",
     "wrong": [
@@ -3889,7 +3889,7 @@
   {
     "id": "eigo-0313",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "「Help yourself.」は、{食事|しょくじ}の {席|せき}で どんな {意味|いみ}？",
     "correct": "ご{自由|じゆう}に どうぞ",
     "wrong": [
@@ -3928,7 +3928,7 @@
   {
     "id": "eigo-0316",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "「Never mind.」は どんな {意味|いみ}？",
     "correct": "{気|き}に しないで",
     "wrong": [
@@ -3941,7 +3941,7 @@
   {
     "id": "eigo-0317",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "「Same to you.」は どんな {意味|いみ}？",
     "correct": "あなたもね",
     "wrong": [
@@ -3954,7 +3954,7 @@
   {
     "id": "eigo-0318",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "「Keep the change.」は、お{店|みせ}で どんな {意味|いみ}？",
     "correct": "おつりは {取|と}っておいて",
     "wrong": [
@@ -4071,7 +4071,7 @@
   {
     "id": "eigo-0327",
     "genre": "eigo",
-    "stars": 1,
+    "stars": 2,
     "text": "「ハート」の {形|かたち}を {英語|えいご}で {書|か}くと？",
     "correct": "heart",
     "wrong": [
@@ -4110,7 +4110,7 @@
   {
     "id": "eigo-0330",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{英語|えいご}で「ビーチ」。どんな {場所|ばしょ}？",
     "correct": "{砂浜|すなはま}",
     "wrong": [
@@ -4123,7 +4123,7 @@
   {
     "id": "eigo-0331",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{英語|えいご}の「ドラム」。たたくと {音|おと}が {鳴|な}る {何|なに}？",
     "correct": "{太鼓|たいこ}",
     "wrong": [
@@ -4136,7 +4136,7 @@
   {
     "id": "eigo-0332",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "「おやつ」の {時間|じかん}を {英語|えいご}で {言|い}うと？",
     "correct": "スナックタイム",
     "wrong": [
@@ -4162,7 +4162,7 @@
   {
     "id": "eigo-0334",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{顔|かお}の「マウス」を {大|おお}きく {開|あ}けて！ どこを {開|あ}ける？",
     "correct": "{口|くち}",
     "wrong": [
@@ -4188,7 +4188,7 @@
   {
     "id": "eigo-0336",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "「グラス」に {入|い}れた「アイス キューブ」は {何|なに}？",
     "correct": "{角氷|かくひょう}",
     "wrong": [
@@ -4214,7 +4214,7 @@
   {
     "id": "eigo-0338",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "「レインボー」を {空|そら}に {見|み}つけた！ {何|なに}が {見|み}えた？",
     "correct": "{虹|にじ}",
     "wrong": [
@@ -4240,7 +4240,7 @@
   {
     "id": "eigo-0340",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "{天気|てんき}{予報|よほう}で cloudy。{空|そら}は どんな {様子|ようす}？",
     "correct": "{曇|くも}り",
     "wrong": [
@@ -4253,7 +4253,7 @@
   {
     "id": "eigo-0341",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "{友達|ともだち}が「I'm thirsty.」。{今|いま} ほしいのは？",
     "correct": "{飲|の}み{物|もの}",
     "wrong": [
@@ -4279,7 +4279,7 @@
   {
     "id": "eigo-0343",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「{歯|は}{医者|いしゃ}さんに {行|い}くよ」。{会|あ}いに {行|い}くのは？",
     "correct": "dentist",
     "wrong": [
@@ -4292,7 +4292,7 @@
   {
     "id": "eigo-0344",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「{今日|きょう}は {早|はや}く {起|お}きた」の「{早|はや}く」に {合|あ}うのは？",
     "correct": "early",
     "wrong": [
@@ -4318,7 +4318,7 @@
   {
     "id": "eigo-0346",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "{英語|えいご}の {地図|ちず}で {東|ひがし}を {示|しめ}す E。{何|なん}の {頭文字|かしらもじ}？",
     "correct": "east",
     "wrong": [
@@ -4331,7 +4331,7 @@
   {
     "id": "eigo-0347",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "{川|かわ}に {架|か}かる「bridge」。{日本|にほん}{語|ご}では？",
     "correct": "{橋|はし}",
     "wrong": [
@@ -4357,7 +4357,7 @@
   {
     "id": "eigo-0349",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "{建物|たてもの}の {外|そと}へ {出|で}たいよ。どの {表示|ひょうじ}を {探|さが}す？",
     "correct": "EXIT",
     "wrong": [
@@ -4370,7 +4370,7 @@
   {
     "id": "eigo-0350",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "{声|こえ}の {出|だ}し{方|かた}が whisper。どんな ふうに {話|はな}す？",
     "correct": "ささやく",
     "wrong": [
@@ -4383,7 +4383,7 @@
   {
     "id": "eigo-0351",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "「Can you lend me a pen?」。{頼|たの}まれたのは？",
     "correct": "ペンを {貸|か}す",
     "wrong": [
@@ -4396,7 +4396,7 @@
   {
     "id": "eigo-0352",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "{飛行|ひこう}{機|き}で「passenger」と {呼|よ}ばれるのは？",
     "correct": "{乗客|じょうきゃく}",
     "wrong": [
@@ -4409,7 +4409,7 @@
   {
     "id": "eigo-0353",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "{空港|くうこう}で「luggage」を {受|う}け{取|と}るよ。{何|なに}を {探|さが}す？",
     "correct": "{旅行|りょこう}の {荷物|にもつ}",
     "wrong": [
@@ -4422,7 +4422,7 @@
   {
     "id": "eigo-0354",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "「That was polite.」と {褒|ほ}められたよ。どんな {振|ふ}る{舞|ま}い？",
     "correct": "{礼儀|れいぎ}{正|ただ}しい",
     "wrong": [
@@ -4448,7 +4448,7 @@
   {
     "id": "eigo-0356",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "{床|ゆか}に「Slippery!」の {注意書き|ちゅういがき}。{何|なに}に {気|き}を {付|つ}ける？",
     "correct": "{滑|すべ}りやすい",
     "wrong": [
@@ -4474,7 +4474,7 @@
   {
     "id": "eigo-0358",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{返品|へんぴん}して「a refund」を {受|う}けたよ。{何|なに}が {戻|もど}った？",
     "correct": "{払|はら}った お{金|かね}",
     "wrong": [
@@ -4487,7 +4487,7 @@
   {
     "id": "eigo-0359",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{手紙|てがみ}を「envelope」に {入|い}れるよ。どれを {使|つか}う？",
     "correct": "{封筒|ふうとう}",
     "wrong": [
@@ -4513,7 +4513,7 @@
   {
     "id": "eigo-0361",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「I don't know.」と {言|い}いながら shrug。どんな しぐさ？",
     "correct": "{肩|かた}を すくめる",
     "wrong": [
@@ -4539,7 +4539,7 @@
   {
     "id": "eigo-0363",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{池|いけ}に {葉|は}が {落|お}ちて ripple が できたよ。{何|なに}が {広|ひろ}がった？",
     "correct": "さざ{波|なみ}",
     "wrong": [
@@ -4552,7 +4552,7 @@
   {
     "id": "eigo-0364",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "{家族|かぞく}を {指|さ}す sibling。{次|つぎ}の うち {当|あ}てはまる {人|ひと}は？",
     "correct": "{妹|いもうと}",
     "wrong": [
@@ -4565,7 +4565,7 @@
   {
     "id": "eigo-0365",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "「reluctant to go」。{出|で}かける {気持|きも}ちは？",
     "correct": "{気|き}が {進|すす}まない",
     "wrong": [
@@ -4604,7 +4604,7 @@
   {
     "id": "eigo-0368",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "「a glimpse of the moon」。どんな {様子|ようす}？",
     "correct": "ちらっと {見|み}た",
     "wrong": [
@@ -4617,7 +4617,7 @@
   {
     "id": "eigo-0369",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "レシピの「egg yolk」。{卵|たまご}の どの {部分|ぶぶん}を {使|つか}う？",
     "correct": "{黄身|きみ}",
     "wrong": [
@@ -4799,7 +4799,7 @@
   {
     "id": "eigo-0383",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{英語|えいご}の アルファベットで、M の すぐ {次|つぎ}は？",
     "correct": "N",
     "wrong": [
@@ -4825,7 +4825,7 @@
   {
     "id": "eigo-0385",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{雲|くも}の {上|うえ}を {飛|と}ぶ「エアプレイン」は？",
     "correct": "{飛行|ひこう}{機|き}",
     "wrong": [
@@ -4851,7 +4851,7 @@
   {
     "id": "eigo-0387",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{英語|えいご}で「{昼|ひる}ご{飯|はん}」は どれ？",
     "correct": "ランチ",
     "wrong": [
@@ -4929,7 +4929,7 @@
   {
     "id": "eigo-0393",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「Turn at the corner.」。どこで {曲|ま}がる？",
     "correct": "{道|みち}の {角|かど}",
     "wrong": [
@@ -4942,7 +4942,7 @@
   {
     "id": "eigo-0394",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「Let's sing together!」。どんな お{誘|さそ}い？",
     "correct": "{一緒|いっしょ}に {歌|うた}う",
     "wrong": [
@@ -4968,7 +4968,7 @@
   {
     "id": "eigo-0396",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「We are twins.」。{二人|ふたり}の {関係|かんけい}は？",
     "correct": "{双子|ふたご}",
     "wrong": [
@@ -4981,7 +4981,7 @@
   {
     "id": "eigo-0397",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "2{階|かい}に いるよ。「Go downstairs.」と {言|い}われたら？",
     "correct": "{下|した}の {階|かい}へ {行|い}く",
     "wrong": [
@@ -4994,7 +4994,7 @@
   {
     "id": "eigo-0398",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「a school holiday」。{学校|がっこう}は どう なる？",
     "correct": "{休|やす}み",
     "wrong": [
@@ -5020,7 +5020,7 @@
   {
     "id": "eigo-0400",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "{建物|たてもの}の {案内|あんない}に「basement」。どこへ {向|む}かう？",
     "correct": "{地下|ちか}",
     "wrong": [
@@ -5033,7 +5033,7 @@
   {
     "id": "eigo-0401",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 2,
     "text": "レジで「Do you need a receipt?」。{何|なに}が {必要|ひつよう}か {聞|き}かれた？",
     "correct": "レシート",
     "wrong": [
@@ -5046,7 +5046,7 @@
   {
     "id": "eigo-0402",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{海辺|うみべ}に {建|た}つ lighthouse。{船|ふね}を {導|みちび}く {何|なに}？",
     "correct": "{灯台|とうだい}",
     "wrong": [
@@ -5059,7 +5059,7 @@
   {
     "id": "eigo-0403",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "{学校|がっこう}で「the principal」に {会|あ}ったよ。どんな {役目|やくめ}の {人|ひと}？",
     "correct": "{校長|こうちょう}{先生|せんせい}",
     "wrong": [
@@ -5072,7 +5072,7 @@
   {
     "id": "eigo-0404",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 2,
     "text": "「a cool breeze」が {窓|まど}から {入|はい}って きたよ。{何|なに}を {感|かん}じた？",
     "correct": "{涼|すず}しい そよ{風|かぜ}",
     "wrong": [
@@ -5085,7 +5085,7 @@
   {
     "id": "eigo-0405",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "{旅先|たびさき}で「a souvenir」を {買|か}ったよ。{何|なに}を {買|か}った？",
     "correct": "お{土産|みやげ}",
     "wrong": [
@@ -5098,7 +5098,7 @@
   {
     "id": "eigo-0406",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "「a tiny mouse」の {大|おお}きさに {近|ちか}いのは？",
     "correct": "とても {小|ちい}さい",
     "wrong": [
@@ -5111,7 +5111,7 @@
   {
     "id": "eigo-0407",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "{動物|どうぶつ}の ことを もっと {知|し}りたい！ この {気持|きも}ちに {近|ちか}いのは？",
     "correct": "curious",
     "wrong": [
@@ -5124,7 +5124,7 @@
   {
     "id": "eigo-0408",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 2,
     "text": "{旅先|たびさき}で「I'm homesick.」。どんな {気持|きも}ち？",
     "correct": "{家|いえ}が {恋|こい}しい",
     "wrong": [
@@ -5137,7 +5137,7 @@
   {
     "id": "eigo-0409",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 2,
     "text": "{大工|だいく}さんの くぎも、{指|ゆび}の {爪|つめ}も、{英語|えいご}では どれ？",
     "correct": "nail",
     "wrong": [
@@ -5150,7 +5150,7 @@
   {
     "id": "eigo-0410",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "{飛行|ひこう}{機|き}で「an aisle seat」を {選|えら}んだよ。どの {席|せき}？",
     "correct": "{通路|つうろ}{側|がわ}",
     "wrong": [
@@ -5163,7 +5163,7 @@
   {
     "id": "eigo-0411",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "「a school of fish」。{魚|さかな}が どう して いる？",
     "correct": "{群|む}れて いる",
     "wrong": [
@@ -5202,7 +5202,7 @@
   {
     "id": "eigo-0414",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "{長旅|ながたび}の {後|あと}で「weary」。どんな {状態|じょうたい}？",
     "correct": "{疲|つか}れ{切|き}った",
     "wrong": [
@@ -5215,7 +5215,7 @@
   {
     "id": "eigo-0415",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "「Water is scarce.」。{水|みず}は どんな {状態|じょうたい}？",
     "correct": "{不足|ふそく}して いる",
     "wrong": [
@@ -5228,7 +5228,7 @@
   {
     "id": "eigo-0416",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{机|つくえ}の {脚|あし}が {短|みじか}くて wobble するよ。どんな {動|うご}き？",
     "correct": "ぐらぐら {揺|ゆ}れる",
     "wrong": [
@@ -5241,7 +5241,7 @@
   {
     "id": "eigo-0417",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "「a brisk walk」。どんな {歩|ある}き{方|かた}？",
     "correct": "きびきびと {速|はや}く",
     "wrong": [
@@ -5254,7 +5254,7 @@
   {
     "id": "eigo-0418",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "{空|そら}を {飛|と}ぶ {鳥|とり}の {群|む}れ。a （ ） of birds に {入|はい}るのは？",
     "correct": "flock",
     "wrong": [
@@ -5267,7 +5267,7 @@
   {
     "id": "eigo-0419",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "「stubborn」と {言|い}われた {人|ひと}の {特徴|とくちょう}は？",
     "correct": "{考|かんが}えを {曲|ま}げない",
     "wrong": [
@@ -5345,7 +5345,7 @@
   {
     "id": "eigo-0425",
     "genre": "eigo",
-    "stars": 1,
+    "stars": 2,
     "text": "{英語|えいご}で「{城|しろ}」は？",
     "correct": "キャッスル",
     "wrong": [
@@ -5501,7 +5501,7 @@
   {
     "id": "eigo-0437",
     "genre": "eigo",
-    "stars": 1,
+    "stars": 2,
     "text": "{英語|えいご}で「{風|かぜ}」は？",
     "correct": "ウインド",
     "wrong": [
@@ -5514,7 +5514,7 @@
   {
     "id": "eigo-0438",
     "genre": "eigo",
-    "stars": 1,
+    "stars": 2,
     "text": "{英語|えいご}の「クラウド」。{空|そら}に {浮|う}かぶ どれ？",
     "correct": "{雲|くも}",
     "wrong": [
@@ -5527,7 +5527,7 @@
   {
     "id": "eigo-0439",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "{英語|えいご}で「{森|もり}」は？",
     "correct": "フォレスト",
     "wrong": [
@@ -5540,7 +5540,7 @@
   {
     "id": "eigo-0440",
     "genre": "eigo",
-    "stars": 1,
+    "stars": 2,
     "text": "「リーフ パイ」の リーフは {木|き}の どの {部分|ぶぶん}？",
     "correct": "{葉|は}",
     "wrong": [
@@ -5553,7 +5553,7 @@
   {
     "id": "eigo-0441",
     "genre": "eigo",
-    "stars": 1,
+    "stars": 2,
     "text": "{英語|えいご}で「{島|しま}」は？",
     "correct": "アイランド",
     "wrong": [
@@ -5618,7 +5618,7 @@
   {
     "id": "eigo-0446",
     "genre": "eigo",
-    "stars": 1,
+    "stars": 2,
     "text": "{英語|えいご}で「カエル」は？",
     "correct": "フロッグ",
     "wrong": [
@@ -5813,7 +5813,7 @@
   {
     "id": "eigo-0461",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{宇宙|うちゅう}で {働|はたら}く astronaut。どんな {仕事|しごと}？",
     "correct": "{宇宙飛行士|うちゅうひこうし}",
     "wrong": [
@@ -5826,7 +5826,7 @@
   {
     "id": "eigo-0462",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "fire engine が {火事|かじ}の {現場|げんば}に {到着|とうちゃく}。どの {車|くるま}？",
     "correct": "{消防車|しょうぼうしゃ}",
     "wrong": [
@@ -5852,7 +5852,7 @@
   {
     "id": "eigo-0464",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{英語|えいご}の farm。{作物|さくもつ}を {育|そだ}てる どんな {場所|ばしょ}？",
     "correct": "{農場|のうじょう}",
     "wrong": [
@@ -5891,7 +5891,7 @@
   {
     "id": "eigo-0467",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{英語|えいご}の ant。{行列|ぎょうれつ}を {作|つく}る {小|ちい}さな {虫|むし}は？",
     "correct": "アリ",
     "wrong": [
@@ -5917,7 +5917,7 @@
   {
     "id": "eigo-0469",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "ケーキの {上|うえ}の candles を {吹|ふ}き{消|け}したよ。{何|なに}が あった？",
     "correct": "ろうそく",
     "wrong": [
@@ -5930,7 +5930,7 @@
   {
     "id": "eigo-0470",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{首|くび}に {巻|ま}く scarf は どれ？",
     "correct": "スカーフ",
     "wrong": [
@@ -5943,7 +5943,7 @@
   {
     "id": "eigo-0471",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "ベッドに pillow を {置|お}いたよ。{頭|あたま}を のせるのは？",
     "correct": "{枕|まくら}",
     "wrong": [
@@ -5982,7 +5982,7 @@
   {
     "id": "eigo-0474",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{公園|こうえん}の fountain。{水|みず}が {勢|いきお}いよく {噴|ふ}き{上|あ}がるのは？",
     "correct": "{噴水|ふんすい}",
     "wrong": [
@@ -6008,7 +6008,7 @@
   {
     "id": "eigo-0476",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 1,
     "text": "{机|つくえ}の drawer を {開|あ}けた。どこを {開|あ}けた？",
     "correct": "{引|ひ}き{出|だ}し",
     "wrong": [
@@ -6034,7 +6034,7 @@
   {
     "id": "eigo-0478",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "{砂|すな}の {上|うえ}に {残|のこ}る footprints。{何|なに}が {見|み}える？",
     "correct": "{足跡|あしあと}",
     "wrong": [
@@ -6060,7 +6060,7 @@
   {
     "id": "eigo-0480",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "{壁|かべ}に ladder を {立|た}て{掛|か}けた。{何|なに}を {使|つか}って {登|のぼ}る？",
     "correct": "はしご",
     "wrong": [
@@ -6073,7 +6073,7 @@
   {
     "id": "eigo-0481",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "{鳥|とり}が a branch に {止|と}まった。{木|き}の どの {部分|ぶぶん}？",
     "correct": "{枝|えだ}",
     "wrong": [
@@ -6086,7 +6086,7 @@
   {
     "id": "eigo-0482",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "アメリカの {道路|どうろ}で sidewalk を {歩|ある}く。どこの こと？",
     "correct": "{歩道|ほどう}",
     "wrong": [
@@ -6099,7 +6099,7 @@
   {
     "id": "eigo-0483",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 1,
     "text": "{森|もり}で {北|きた}を {探|さが}す compass。{日本語|にほんご}では？",
     "correct": "{方位磁針|ほういじしん}",
     "wrong": [
@@ -6216,7 +6216,7 @@
   {
     "id": "eigo-0492",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 5,
     "text": "{池|いけ}で {見|み}つけた tadpole は どれ？",
     "correct": "オタマジャクシ",
     "wrong": [
@@ -6242,7 +6242,7 @@
   {
     "id": "eigo-0494",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 3,
     "text": "ドアの hinge が きしむ。{直|なお}す {部品|ぶひん}は？",
     "correct": "ちょうつがい",
     "wrong": [
@@ -6294,7 +6294,7 @@
   {
     "id": "eigo-0498",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "{鍛冶屋|かじや}が anvil の {上|うえ}で {鉄|てつ}を たたく。{何|なに}の {上|うえ}？",
     "correct": "{金床|かなとこ}",
     "wrong": [
@@ -6346,7 +6346,7 @@
   {
     "id": "eigo-0502",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「Dinner is at seven tonight.」。{何|なん}{時|じ}に {食|た}べる？",
     "correct": "{夜|よる}の 7{時|じ}",
     "wrong": [
@@ -6359,7 +6359,7 @@
   {
     "id": "eigo-0503",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "テストの {後|あと}に「It was a piece of cake!」。どうだった？",
     "correct": "とても {簡単|かんたん}",
     "wrong": [
@@ -6372,7 +6372,7 @@
   {
     "id": "eigo-0504",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{本|ほん}を {貸|か}し{出|だ}す librarian。どんな {仕事|しごと}？",
     "correct": "{図書館|としょかん}の {司書|ししょ}",
     "wrong": [
@@ -6398,7 +6398,7 @@
   {
     "id": "eigo-0506",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "{食|しょく}パン 1{枚|まい}。a ( ) of bread に {入|はい}るのは？",
     "correct": "slice",
     "wrong": [
@@ -6437,7 +6437,7 @@
   {
     "id": "eigo-0509",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 2,
     "text": "{道路|どうろ}を {走|はし}る motorcycle。どの {乗|の}り{物|もの}？",
     "correct": "オートバイ",
     "wrong": [
@@ -6463,7 +6463,7 @@
   {
     "id": "eigo-0511",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 2,
     "text": "「{明日|あした}、{泳|およ}ごう」に「Sounds good.」。どんな {返事|へんじ}？",
     "correct": "いいね",
     "wrong": [
@@ -6476,7 +6476,7 @@
   {
     "id": "eigo-0512",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "「We see eye to eye.」。{二人|ふたり}の {意見|いけん}は？",
     "correct": "{一致|いっち}している",
     "wrong": [
@@ -6489,7 +6489,7 @@
   {
     "id": "eigo-0513",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "{数年|すうねん}ぶりの {友達|ともだち}と catch up。{何|なに}を する？",
     "correct": "{近況|きんきょう}を {話|はな}し{合|あ}う",
     "wrong": [
@@ -6502,7 +6502,7 @@
   {
     "id": "eigo-0514",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 3,
     "text": "{舞台|ぶたい}の {直前|ちょくぜん}に get cold feet。どんな {気持|きも}ち？",
     "correct": "{怖|こわ}じけづく",
     "wrong": [
@@ -6515,7 +6515,7 @@
   {
     "id": "eigo-0515",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 3,
     "text": "{支払|しはら}いで under the table という {慣用句|かんようく}。どう {払|はら}う？",
     "correct": "{人|ひと}に {隠|かく}れて",
     "wrong": [
@@ -6528,7 +6528,7 @@
   {
     "id": "eigo-0516",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "ホテルの {朝食|ちょうしょく}は buffet。どんな {食|た}べ{方|かた}？",
     "correct": "{自分|じぶん}で {取|と}る",
     "wrong": [
@@ -6827,7 +6827,7 @@
   {
     "id": "eigo-0539",
     "genre": "eigo",
-    "stars": 1,
+    "stars": 2,
     "text": "{英語|えいご}の 「ロック」。{山|やま}で {見|み}つけたのは？",
     "correct": "{岩|いわ}",
     "wrong": [
@@ -6931,7 +6931,7 @@
   {
     "id": "eigo-0547",
     "genre": "eigo",
-    "stars": 1,
+    "stars": 2,
     "text": "「クラップ！」と {言|い}われたら {手|て}を どうする？",
     "correct": "たたく",
     "wrong": [
@@ -7022,7 +7022,7 @@
   {
     "id": "eigo-0554",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "「イレブン」は {英語|えいご}で いくつ？",
     "correct": "11",
     "wrong": [
@@ -7048,7 +7048,7 @@
   {
     "id": "eigo-0556",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "かけっこで 「セカンド」。{何|なん}{位|い}で ゴール？",
     "correct": "2{位|い}",
     "wrong": [
@@ -7061,7 +7061,7 @@
   {
     "id": "eigo-0557",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "「サークル」に なって {座|すわ}ろう。どんな {形|かたち}？",
     "correct": "{円|えん}",
     "wrong": [
@@ -7087,7 +7087,7 @@
   {
     "id": "eigo-0559",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{地図|ちず}の {正方形|せいほうけい}の マス。{英語|えいご}で {言|い}うと？",
     "correct": "スクエア",
     "wrong": [
@@ -7113,7 +7113,7 @@
   {
     "id": "eigo-0561",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{桃色|ももいろ}の リボンが {欲|ほ}しい。{英語|えいご}の {色|いろ}の {名前|なまえ}は？",
     "correct": "pink",
     "wrong": [
@@ -7126,7 +7126,7 @@
   {
     "id": "eigo-0562",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "ダークブルーの 「ダーク」は どんな {色|いろ}？",
     "correct": "{暗|くら}い",
     "wrong": [
@@ -7152,7 +7152,7 @@
   {
     "id": "eigo-0564",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "「クリーン」に した {部屋|へや}。どんな {様子|ようす}？",
     "correct": "きれい",
     "wrong": [
@@ -7165,7 +7165,7 @@
   {
     "id": "eigo-0565",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "「ショートヘア」は どんな {髪|かみ}？",
     "correct": "{短|みじか}い",
     "wrong": [
@@ -7191,7 +7191,7 @@
   {
     "id": "eigo-0567",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "「スイート」な チョコレート。どんな {味|あじ}？",
     "correct": "{甘|あま}い",
     "wrong": [
@@ -7217,7 +7217,7 @@
   {
     "id": "eigo-0569",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{天気|てんき}{予報|よほう}の 「サニー」。{空|そら}の {様子|ようす}は？",
     "correct": "{晴|は}れ",
     "wrong": [
@@ -7243,7 +7243,7 @@
   {
     "id": "eigo-0571",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "「スペースシャトル」の スペースは どこ？",
     "correct": "{宇宙|うちゅう}",
     "wrong": [
@@ -7269,7 +7269,7 @@
   {
     "id": "eigo-0573",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "ローズの {香|かお}りの せっけん。どの {花|はな}の {香|かお}り？",
     "correct": "バラ",
     "wrong": [
@@ -7282,7 +7282,7 @@
   {
     "id": "eigo-0574",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "ウサギの {絵|え}に carrot。{横|よこ}に {描|えが}かれた {野菜|やさい}は？",
     "correct": "ニンジン",
     "wrong": [
@@ -7295,7 +7295,7 @@
   {
     "id": "eigo-0575",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "「オニオンスープ」の {主役|しゅやく}は どの {野菜|やさい}？",
     "correct": "タマネギ",
     "wrong": [
@@ -7321,7 +7321,7 @@
   {
     "id": "eigo-0577",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "「ポーク」の {料理|りょうり}を {注文|ちゅうもん}。どんな {肉|にく}？",
     "correct": "{豚肉|ぶたにく}",
     "wrong": [
@@ -7360,7 +7360,7 @@
   {
     "id": "eigo-0580",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "「ワンプレート」の ランチ。{何|なに}が 1{枚|まい}？",
     "correct": "{皿|さら}",
     "wrong": [
@@ -7438,7 +7438,7 @@
   {
     "id": "eigo-0586",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "「ポニーテール」の テールは {馬|うま}の どこ？",
     "correct": "しっぽ",
     "wrong": [
@@ -7464,7 +7464,7 @@
   {
     "id": "eigo-0588",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{体操|たいそう}で knee を {曲|ま}げて {座|すわ}るよ。{曲|ま}げるのは？",
     "correct": "{膝|ひざ}",
     "wrong": [
@@ -7477,7 +7477,7 @@
   {
     "id": "eigo-0589",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "「アーム」を {伸|の}ばして ばんざい。どこを {伸|の}ばす？",
     "correct": "{腕|うで}",
     "wrong": [
@@ -7529,7 +7529,7 @@
   {
     "id": "eigo-0593",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{絵本|えほん}の {題名|だいめい}に A Boy。{登場|とうじょう}するのは？",
     "correct": "{男の子|おとこのこ}",
     "wrong": [
@@ -7555,7 +7555,7 @@
   {
     "id": "eigo-0595",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{町|まち}の {案内板|あんないばん}に 「ステーション」。{何|なん}の こと？",
     "correct": "{駅|えき}",
     "wrong": [
@@ -7568,7 +7568,7 @@
   {
     "id": "eigo-0596",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "swimming pool に {行|い}くよ。{何|なに}を しに {行|い}く？",
     "correct": "{泳|およ}ぎに",
     "wrong": [
@@ -7594,7 +7594,7 @@
   {
     "id": "eigo-0598",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{入り口|いりぐち}で 「チケットを {見|み}せて」。{出|だ}すのは？",
     "correct": "{入場|にゅうじょう}{券|けん}",
     "wrong": [
@@ -7620,7 +7620,7 @@
   {
     "id": "eigo-0600",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "{月|つき}ごとの カレンダーで April の {次|つぎ}は {何|なん}{月|がつ}？",
     "correct": "5{月|がつ}",
     "wrong": [
@@ -7633,7 +7633,7 @@
   {
     "id": "eigo-0601",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "6{月|がつ}の {予定|よてい}を {英語|えいご}で {書|か}くよ。{使|つか}うのは？",
     "correct": "June",
     "wrong": [
@@ -7646,7 +7646,7 @@
   {
     "id": "eigo-0602",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "{時計|とけい}が midnight を {告|つ}げたよ。いつ？",
     "correct": "{真|ま}{夜中|よなか}",
     "wrong": [
@@ -7659,7 +7659,7 @@
   {
     "id": "eigo-0603",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "ピザを {半分|はんぶん}だけ {食|た}べたい。{使|つか}う {英語|えいご}は？",
     "correct": "half",
     "wrong": [
@@ -7685,7 +7685,7 @@
   {
     "id": "eigo-0605",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "two hundred yen。{代金|だいきん}は いくら？",
     "correct": "200{円|えん}",
     "wrong": [
@@ -7711,7 +7711,7 @@
   {
     "id": "eigo-0607",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "The bus runs daily. バスは いつ {走|はし}る？",
     "correct": "{毎日|まいにち}",
     "wrong": [
@@ -7737,7 +7737,7 @@
   {
     "id": "eigo-0609",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「{猫|ねこ}は {机|つくえ}の {下|した}」を {英語|えいご}で。{下|した}を {表|あらわ}すのは？",
     "correct": "under",
     "wrong": [
@@ -7763,7 +7763,7 @@
   {
     "id": "eigo-0611",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "かばんの {中|なか}を {見|み}てほしい。Look （ ） the bag.",
     "correct": "inside",
     "wrong": [
@@ -7776,7 +7776,7 @@
   {
     "id": "eigo-0612",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "The station is near. {駅|えき}までの {距離|きょり}は？",
     "correct": "{近|ちか}い",
     "wrong": [
@@ -7789,7 +7789,7 @@
   {
     "id": "eigo-0613",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "{答|こた}えを {見|み}て 「That's right!」。どうだった？",
     "correct": "{合|あ}って いた",
     "wrong": [
@@ -7841,7 +7841,7 @@
   {
     "id": "eigo-0617",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "The bag is heavy. {持|も}った {感|かん}じは？",
     "correct": "{重|おも}い",
     "wrong": [
@@ -7854,7 +7854,7 @@
   {
     "id": "eigo-0618",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "プールに deep と {書|か}いて あるよ。どんな {所|ところ}？",
     "correct": "{深|ふか}い",
     "wrong": [
@@ -7867,7 +7867,7 @@
   {
     "id": "eigo-0619",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "{雨|あめ}の {後|あと}の wet grass。どんな {草|くさ}？",
     "correct": "{濡|ぬ}れて いる",
     "wrong": [
@@ -7893,7 +7893,7 @@
   {
     "id": "eigo-0621",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「{静|しず}かな {町|まち}」の 「{静|しず}かな」は どの {英語|えいご}？",
     "correct": "quiet",
     "wrong": [
@@ -7906,7 +7906,7 @@
   {
     "id": "eigo-0622",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "She is kind. どんな {人|ひと}と {言|い}って いる？",
     "correct": "{親切|しんせつ}な {人|ひと}",
     "wrong": [
@@ -7945,7 +7945,7 @@
   {
     "id": "eigo-0625",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "{天気|てんき}の {話|はなし}で a fine day。{空|そら}{模様|もよう}は？",
     "correct": "よく {晴|は}れた {日|ひ}",
     "wrong": [
@@ -7958,7 +7958,7 @@
   {
     "id": "eigo-0626",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "my favorite book。どんな {本|ほん}を {紹介|しょうかい}した？",
     "correct": "お{気|き}に{入|はい}りの {本|ほん}",
     "wrong": [
@@ -7984,7 +7984,7 @@
   {
     "id": "eigo-0628",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "{祖父|そふ}に a letter を {書|か}いたよ。{何|なに}を {書|か}いた？",
     "correct": "{手紙|てがみ}",
     "wrong": [
@@ -8010,7 +8010,7 @@
   {
     "id": "eigo-0630",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "{手紙|てがみ}の address の {欄|らん}に {書|か}くのは？",
     "correct": "{住所|じゅうしょ}",
     "wrong": [
@@ -8023,7 +8023,7 @@
   {
     "id": "eigo-0631",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "{学校|がっこう}に visitor が {来|き}たよ。どういう {人|ひと}？",
     "correct": "{訪|たず}ねて きた {人|ひと}",
     "wrong": [
@@ -8036,7 +8036,7 @@
   {
     "id": "eigo-0632",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "{観光|かんこう}で a guide を {頼|たの}んだよ。どんな {人|ひと}？",
     "correct": "{案内|あんない}する {人|ひと}",
     "wrong": [
@@ -8049,7 +8049,7 @@
   {
     "id": "eigo-0633",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "{絵|え}を {描|えが}いて {展覧|てんらん}{会|かい}を {開|ひら}く {人|ひと}。{英語|えいご}で どれ？",
     "correct": "artist",
     "wrong": [
@@ -8062,7 +8062,7 @@
   {
     "id": "eigo-0634",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "{時間|じかん}{割|わり}の Science。{日本|にほん}の {小|しょう}{学校|がっこう}の どの {科目|かもく}？",
     "correct": "{理科|りか}",
     "wrong": [
@@ -8075,7 +8075,7 @@
   {
     "id": "eigo-0635",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "{昔|むかし}の {出来事|できごと}を {学|まな}ぶ 「{歴史|れきし}」を {英語|えいご}で {言|い}うと？",
     "correct": "history",
     "wrong": [
@@ -8088,7 +8088,7 @@
   {
     "id": "eigo-0636",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "piano practice の {時間|じかん}だよ。{何|なに}を する？",
     "correct": "ピアノの {練習|れんしゅう}",
     "wrong": [
@@ -8101,7 +8101,7 @@
   {
     "id": "eigo-0637",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "{質問|しつもん}に {答|こた}えるよ。question と {対|たい}に なる {言葉|ことば}は？",
     "correct": "answer",
     "wrong": [
@@ -8140,7 +8140,7 @@
   {
     "id": "eigo-0640",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "Let's share this cake. ケーキを どうしよう？",
     "correct": "{分け合|わけあ}おう",
     "wrong": [
@@ -8166,7 +8166,7 @@
   {
     "id": "eigo-0642",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "Wear a hat. {帽子|ぼうし}を どうして ほしい？",
     "correct": "かぶって",
     "wrong": [
@@ -8179,7 +8179,7 @@
   {
     "id": "eigo-0643",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "Wash your hands. {手|て}を どうする？",
     "correct": "{洗|あら}う",
     "wrong": [
@@ -8192,7 +8192,7 @@
   {
     "id": "eigo-0644",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「ここで {待|ま}って」を {英語|えいご}で。どれが {入|はい}る？ （ ） here.",
     "correct": "Wait",
     "wrong": [
@@ -8218,7 +8218,7 @@
   {
     "id": "eigo-0646",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "{歯科|しか}の appointment を {変更|へんこう}した。{何|なに}を {変|か}えた？",
     "correct": "{予約|よやく}の {日時|にちじ}",
     "wrong": [
@@ -8231,7 +8231,7 @@
   {
     "id": "eigo-0647",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "ホテルで Rooms available。どういう {案内|あんない}？",
     "correct": "{空室|くうしつ}あり",
     "wrong": [
@@ -8244,7 +8244,7 @@
   {
     "id": "eigo-0648",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "バスの fare が {上|あ}がった。{高|たか}く なったのは？",
     "correct": "{運賃|うんちん}",
     "wrong": [
@@ -8257,7 +8257,7 @@
   {
     "id": "eigo-0649",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 2,
     "text": "{駅|えき}で Platform 3 を {案内|あんない}された。{向|む}かう {先|さき}は？",
     "correct": "3{番|ばん}ホーム",
     "wrong": [
@@ -8283,7 +8283,7 @@
   {
     "id": "eigo-0651",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "Transfer at Kyoto. {京都|きょうと}{駅|えき}で するのは？",
     "correct": "{乗り換|のりか}え",
     "wrong": [
@@ -8296,7 +8296,7 @@
   {
     "id": "eigo-0652",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "a direct flight。どんな {飛行|ひこう}{機|き}の {便|びん}？",
     "correct": "{直行|ちょっこう}{便|びん}",
     "wrong": [
@@ -8309,7 +8309,7 @@
   {
     "id": "eigo-0653",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "study abroad の {案内|あんない}。どこで {学|まな}ぶ？",
     "correct": "{外国|がいこく}",
     "wrong": [
@@ -8322,7 +8322,7 @@
   {
     "id": "eigo-0654",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "{旅行|りょこう}{前|まえ}に foreign currency を {用意|ようい}。{何|なに}を {準備|じゅんび}した？",
     "correct": "{外国|がいこく}の {通貨|つうか}",
     "wrong": [
@@ -8335,7 +8335,7 @@
   {
     "id": "eigo-0655",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 2,
     "text": "{店|みせ}で student discount。{学生|がくせい}は {何|なに}を {受|う}けられる？",
     "correct": "{割引|わりびき}",
     "wrong": [
@@ -8348,7 +8348,7 @@
   {
     "id": "eigo-0656",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "Here's your change. {支払|しはら}いの {後|あと}に {渡|わた}されたのは？",
     "correct": "お{釣|つ}り",
     "wrong": [
@@ -8361,7 +8361,7 @@
   {
     "id": "eigo-0657",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 2,
     "text": "{入場|にゅうじょう}{料|りょう}の {欄|らん}に free of charge。いくら {払|はら}う？",
     "correct": "{無料|むりょう}",
     "wrong": [
@@ -8374,7 +8374,7 @@
   {
     "id": "eigo-0658",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "Breakfast included. {宿泊|しゅくはく}{料金|りょうきん}と {朝食|ちょうしょく}の {関係|かんけい}は？",
     "correct": "{朝食|ちょうしょく}{代|だい}も {込|こ}み",
     "wrong": [
@@ -8387,7 +8387,7 @@
   {
     "id": "eigo-0659",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "レストランで The bill, please. {何|なに}が {欲|ほ}しい？",
     "correct": "{会計|かいけい}の {伝票|でんぴょう}",
     "wrong": [
@@ -8400,7 +8400,7 @@
   {
     "id": "eigo-0660",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 2,
     "text": "メニューの main course に {載|の}るのは？",
     "correct": "{主菜|しゅさい}",
     "wrong": [
@@ -8413,7 +8413,7 @@
   {
     "id": "eigo-0661",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "レシピで raw carrots を {用意|ようい}。どんな ニンジン？",
     "correct": "{生|なま}の",
     "wrong": [
@@ -8426,7 +8426,7 @@
   {
     "id": "eigo-0662",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "Boil the water. {水|みず}を どうする？",
     "correct": "{沸騰|ふっとう}させる",
     "wrong": [
@@ -8439,7 +8439,7 @@
   {
     "id": "eigo-0663",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "Peel the apple. りんごを どうする？",
     "correct": "{皮|かわ}を むく",
     "wrong": [
@@ -8504,7 +8504,7 @@
   {
     "id": "eigo-0668",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 2,
     "text": "Could I have the recipe? {料理|りょうり}の {何|なに}を {知|し}りたい？",
     "correct": "{作|つく}り{方|かた}",
     "wrong": [
@@ -8530,7 +8530,7 @@
   {
     "id": "eigo-0670",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "do the laundry。これから {始|はじ}める {家事|かじ}は？",
     "correct": "{洗濯|せんたく}",
     "wrong": [
@@ -8543,7 +8543,7 @@
   {
     "id": "eigo-0671",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "This bike needs repair. {自転|じてん}{車|しゃ}に {必要|ひつよう}なのは？",
     "correct": "{修理|しゅうり}",
     "wrong": [
@@ -8556,7 +8556,7 @@
   {
     "id": "eigo-0672",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "Replace the battery. {電池|でんち}を どうする？",
     "correct": "{取り替|とりか}える",
     "wrong": [
@@ -8595,7 +8595,7 @@
   {
     "id": "eigo-0675",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "attend a meeting。{会議|かいぎ}での {行動|こうどう}は？",
     "correct": "{参加|さんか}する",
     "wrong": [
@@ -8608,7 +8608,7 @@
   {
     "id": "eigo-0676",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "{出席|しゅっせき}{簿|ぼ}で absent と {書|か}かれた {人|ひと}は？",
     "correct": "{欠席|けっせき}した {人|ひと}",
     "wrong": [
@@ -8634,7 +8634,7 @@
   {
     "id": "eigo-0678",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "I noticed a mistake. {間違|まちが}いを どうした？",
     "correct": "{見|み}つけた",
     "wrong": [
@@ -8647,7 +8647,7 @@
   {
     "id": "eigo-0679",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "Please explain the rule. ルールを どうして ほしい？",
     "correct": "{説明|せつめい}して",
     "wrong": [
@@ -8660,7 +8660,7 @@
   {
     "id": "eigo-0680",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "I agree with you. {二人|ふたり}の {意見|いけん}は？",
     "correct": "{同|おな}じだ",
     "wrong": [
@@ -8673,7 +8673,7 @@
   {
     "id": "eigo-0681",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "I suppose so. どんな {返答|へんとう}に {近|ちか}い？",
     "correct": "そうだと {思|おも}う",
     "wrong": [
@@ -8712,7 +8712,7 @@
   {
     "id": "eigo-0684",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "I prefer tea to coffee. どちらが {好|す}き？",
     "correct": "{紅茶|こうちゃ}の ほう",
     "wrong": [
@@ -8725,7 +8725,7 @@
   {
     "id": "eigo-0685",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "I recommend this book. {相手|あいて}に {何|なに}を した？",
     "correct": "{本|ほん}を {薦|すす}めた",
     "wrong": [
@@ -8751,7 +8751,7 @@
   {
     "id": "eigo-0687",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "I made a promise. {相手|あいて}と {交|か}わしたのは？",
     "correct": "{約束|やくそく}",
     "wrong": [
@@ -8764,7 +8764,7 @@
   {
     "id": "eigo-0688",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "My English improved. {英語|えいご}の {力|ちから}は？",
     "correct": "{伸|の}びた",
     "wrong": [
@@ -8777,7 +8777,7 @@
   {
     "id": "eigo-0689",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "She succeeded in the end. {最後|さいご}は どうなった？",
     "correct": "{成功|せいこう}した",
     "wrong": [
@@ -8790,7 +8790,7 @@
   {
     "id": "eigo-0690",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "It will probably rain. {雨|あめ}の {見込|みこ}みは？",
     "correct": "たぶん {降|ふ}る",
     "wrong": [
@@ -8803,7 +8803,7 @@
   {
     "id": "eigo-0691",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "She takes after her aunt. おばとの {関係|かんけい}は？",
     "correct": "よく {似|に}て いる",
     "wrong": [
@@ -8816,7 +8816,7 @@
   {
     "id": "eigo-0692",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "turn down an offer。{提案|ていあん}への {返事|へんじ}は？",
     "correct": "{断|ことわ}る",
     "wrong": [
@@ -8829,7 +8829,7 @@
   {
     "id": "eigo-0693",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "{会議|かいぎ}を {延期|えんき}したい。Let's （ ） the meeting.",
     "correct": "put off",
     "wrong": [
@@ -8842,7 +8842,7 @@
   {
     "id": "eigo-0694",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "{交渉|こうしょう}の {末|すえ}に I gave in. どう {決着|けっちゃく}した？",
     "correct": "{私|わたし}が {折|お}れた",
     "wrong": [
@@ -8855,7 +8855,7 @@
   {
     "id": "eigo-0695",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "They called off the game. {試合|しあい}の {扱|あつか}いは？",
     "correct": "{中止|ちゅうし}",
     "wrong": [
@@ -8868,7 +8868,7 @@
   {
     "id": "eigo-0696",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "We've run out of ink. ペンの インクは？",
     "correct": "{使|つか}い{切|き}った",
     "wrong": [
@@ -8881,7 +8881,7 @@
   {
     "id": "eigo-0697",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "I'll drop by later. {後|あと}で {何|なに}を する {予定|よてい}？",
     "correct": "{立ち寄|たちよ}る",
     "wrong": [
@@ -8894,7 +8894,7 @@
   {
     "id": "eigo-0698",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "We'll look into it. {係|かかり}の {人|ひと}が {約束|やくそく}したのは？",
     "correct": "{事情|じじょう}を {調|しら}べる",
     "wrong": [
@@ -8920,7 +8920,7 @@
   {
     "id": "eigo-0700",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "パズルの {答|こた}えを 「{考|かんが}えて {見|み}つける」に {近|ちか}いのは？",
     "correct": "figure out",
     "wrong": [
@@ -8933,7 +8933,7 @@
   {
     "id": "eigo-0701",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "I got over my cold. {体調|たいちょう}は？",
     "correct": "{風邪|かぜ}が {治|なお}った",
     "wrong": [
@@ -8946,7 +8946,7 @@
   {
     "id": "eigo-0702",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "{話し合|はなしあ}いで bring up a topic。{何|なに}を する？",
     "correct": "{話題|わだい}を {持ち出|もちだ}す",
     "wrong": [
@@ -8959,7 +8959,7 @@
   {
     "id": "eigo-0703",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "Pay in advance. {支払|しはら}いの {時期|じき}は？",
     "correct": "{前|まえ}もって",
     "wrong": [
@@ -8972,7 +8972,7 @@
   {
     "id": "eigo-0704",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "I did it on purpose. {本人|ほんにん}の {意図|いと}は？",
     "correct": "わざと",
     "wrong": [
@@ -8985,7 +8985,7 @@
   {
     "id": "eigo-0705",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "know the poem by heart。{詩|し}を どこまで {覚|おぼ}えた？",
     "correct": "{暗唱|あんしょう}できる",
     "wrong": [
@@ -8998,7 +8998,7 @@
   {
     "id": "eigo-0706",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "Choose at random. くじの {選|えら}び{方|かた}は？",
     "correct": "{無|む}{作為|さくい}に",
     "wrong": [
@@ -9011,7 +9011,7 @@
   {
     "id": "eigo-0707",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "In a nutshell, と {話|はな}し{始|はじ}めた。どう {説明|せつめい}する？",
     "correct": "{要点|ようてん}を {短|みじか}く",
     "wrong": [
@@ -9024,7 +9024,7 @@
   {
     "id": "eigo-0708",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "She called out of the blue. {電話|でんわ}の かかり{方|かた}は？",
     "correct": "{何|なん}の {前触|まえぶ}れも なく",
     "wrong": [
@@ -9037,7 +9037,7 @@
   {
     "id": "eigo-0709",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "{議論|ぎろん}で find common ground。{見|み}つけたいのは？",
     "correct": "{合意|ごうい}できる {点|てん}",
     "wrong": [
@@ -9076,7 +9076,7 @@
   {
     "id": "eigo-0712",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "{荷物|にもつ}に FRAGILE と ある。{注意|ちゅうい}する {理由|りゆう}は？",
     "correct": "{割|わ}れやすい",
     "wrong": [
@@ -9102,7 +9102,7 @@
   {
     "id": "eigo-0714",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "eligible to apply。{応募|おうぼ}について {分|わ}かるのは？",
     "correct": "{資格|しかく}が ある",
     "wrong": [
@@ -9128,7 +9128,7 @@
   {
     "id": "eigo-0716",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "タクシーの VACANT の {表示|ひょうじ}。どんな {状態|じょうたい}？",
     "correct": "{空車|くうしゃ}",
     "wrong": [
@@ -9141,7 +9141,7 @@
   {
     "id": "eigo-0717",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「{持ち運|もちはこ}べる」を {表|あらわ}す {英語|えいご}を {機器|きき}の {説明|せつめい}に {加|くわ}えるなら？",
     "correct": "portable",
     "wrong": [
@@ -9154,7 +9154,7 @@
   {
     "id": "eigo-0718",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "a transparent sheet。{素材|そざい}の {特徴|とくちょう}は？",
     "correct": "{透き通|すきとお}って いる",
     "wrong": [
@@ -9193,7 +9193,7 @@
   {
     "id": "eigo-0721",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "an ambiguous reply。{返事|へんじ}で {困|こま}ったのは なぜ？",
     "correct": "{複数|ふくすう}の {意味|いみ}に {取|と}れる",
     "wrong": [
@@ -9206,7 +9206,7 @@
   {
     "id": "eigo-0722",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "Keep it concise. {原稿|げんこう}の {直|なお}し{方|かた}は？",
     "correct": "{簡潔|かんけつ}に まとめる",
     "wrong": [
@@ -9219,7 +9219,7 @@
   {
     "id": "eigo-0723",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "a plausible explanation。{説明|せつめい}への {評価|ひょうか}は？",
     "correct": "もっともらしい",
     "wrong": [
@@ -9232,7 +9232,7 @@
   {
     "id": "eigo-0724",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "I'm skeptical. {説明|せつめい}を {聞|き}いた {人|ひと}の {態度|たいど}は？",
     "correct": "{疑|うたが}って いる",
     "wrong": [
@@ -9245,7 +9245,7 @@
   {
     "id": "eigo-0725",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "スピーチに an anecdote を {入|い}れる。{加|くわ}えるのは？",
     "correct": "{短|みじか}い {逸話|いつわ}",
     "wrong": [
@@ -9271,7 +9271,7 @@
   {
     "id": "eigo-0727",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "{本|ほん}の Appendix を {開|ひら}いたよ。{主|おも}に {載|の}るのは？",
     "correct": "{補足|ほそく}{資料|しりょう}",
     "wrong": [
@@ -9284,7 +9284,7 @@
   {
     "id": "eigo-0728",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "I found a typo. {校正|こうせい}で {見|み}つけたのは？",
     "correct": "{打|う}ち{間違|まちが}い",
     "wrong": [
@@ -9297,7 +9297,7 @@
   {
     "id": "eigo-0729",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "retrieve a file。{保存|ほぞん}した ファイルを どうする？",
     "correct": "{取り出|とりだ}す",
     "wrong": [
@@ -9310,7 +9310,7 @@
   {
     "id": "eigo-0730",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "{実験|じっけん}{結果|けっか}を verify する。{研究|けんきゅう}で {行|おこな}う {作業|さぎょう}は？",
     "correct": "{正|ただ}しさを {確|たし}かめる",
     "wrong": [
@@ -9323,7 +9323,7 @@
   {
     "id": "eigo-0731",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "Actors rehearse a scene. {本番|ほんばん}の {前|まえ}に するのは？",
     "correct": "{場面|ばめん}の {稽古|けいこ}",
     "wrong": [
@@ -9336,7 +9336,7 @@
   {
     "id": "eigo-0732",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 3,
     "text": "donate books to a library。{図書|としょ}{館|かん}に {本|ほん}を どうする？",
     "correct": "{寄贈|きぞう}する",
     "wrong": [
@@ -9349,7 +9349,7 @@
   {
     "id": "eigo-0733",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "{主語|しゅご}の {後|あと}に resemble を {置|お}くと どんな {関係|かんけい}を {表|あらわ}す？",
     "correct": "{似|に}て いる",
     "wrong": [
@@ -9362,7 +9362,7 @@
   {
     "id": "eigo-0734",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "What a coincidence! どんな {場面|ばめん}に {合|あ}う？",
     "correct": "{偶然|ぐうぜん}の {再会|さいかい}",
     "wrong": [
@@ -9388,7 +9388,7 @@
   {
     "id": "eigo-0736",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "{研究|けんきゅう}の {報告|ほうこく}で a major milestone。{何|なに}を {迎|むか}えた？",
     "correct": "{大|おお}きな {節目|ふしめ}",
     "wrong": [
@@ -9453,7 +9453,7 @@
   {
     "id": "eigo-0741",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "{図工|ずこう}の {時間|じかん}に 「scissors」を {使|つか}うよ。どの {道具|どうぐ}？",
     "correct": "はさみ",
     "wrong": [
@@ -9492,7 +9492,7 @@
   {
     "id": "eigo-0744",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "「Look at the ceiling.」{部屋|へや}の どこを {見|み}る？",
     "correct": "{天井|てんじょう}",
     "wrong": [
@@ -9531,7 +9531,7 @@
   {
     "id": "eigo-0747",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 2,
     "text": "{古着屋|ふるぎや}で 「What a bargain!」。どんな {一着|いっちゃく}？",
     "correct": "お{買|か}い{得|どく}な {服|ふく}",
     "wrong": [
@@ -9713,7 +9713,7 @@
   {
     "id": "eigo-0762",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{池|いけ}を {泳|およ}ぐ 「スワン」は どの {鳥|とり}？",
     "correct": "ハクチョウ",
     "wrong": [
@@ -9791,7 +9791,7 @@
   {
     "id": "eigo-0768",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "パーティーの {飾|かざ}りに する バルーンって {何|なに}？",
     "correct": "{風船|ふうせん}",
     "wrong": [
@@ -9804,7 +9804,7 @@
   {
     "id": "eigo-0769",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{遊園地|ゆうえんち}の gate を {開|あ}けるよ。どれを {開|あ}ける？",
     "correct": "{門|もん}",
     "wrong": [
@@ -9817,7 +9817,7 @@
   {
     "id": "eigo-0770",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{友達|ともだち}を ハグするって、どう する？",
     "correct": "{抱|だ}きしめる",
     "wrong": [
@@ -9843,7 +9843,7 @@
   {
     "id": "eigo-0772",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{英語|えいご}の メニューに pizza。{何|なに}が {出|で}て くる？",
     "correct": "ピザ",
     "wrong": [
@@ -9895,7 +9895,7 @@
   {
     "id": "eigo-0776",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{動物園|どうぶつえん}で gorilla の {看板|かんばん}。どの {動物|どうぶつ}？",
     "correct": "ゴリラ",
     "wrong": [
@@ -9908,7 +9908,7 @@
   {
     "id": "eigo-0777",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{給食|きゅうしょく}の tomato soup。{何|なん}の スープ？",
     "correct": "トマト",
     "wrong": [
@@ -10025,7 +10025,7 @@
   {
     "id": "eigo-0786",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "{窓|まど}に {掛|か}ける 「カーテン」。{英語|えいご}の つづりは？",
     "correct": "curtain",
     "wrong": [
@@ -10038,7 +10038,7 @@
   {
     "id": "eigo-0787",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "{本|ほん}の ページに {挟|はさ}む 「しおり」を {英語|えいご}で {言|い}うと？",
     "correct": "bookmark",
     "wrong": [
@@ -10051,7 +10051,7 @@
   {
     "id": "eigo-0788",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "{寒|さむ}い {夜|よる}に blanket を {掛|か}けた。{何|なに}を {使|つか}った？",
     "correct": "{毛布|もうふ}",
     "wrong": [
@@ -10064,7 +10064,7 @@
   {
     "id": "eigo-0789",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "{筆箱|ふでばこ}の {中|なか}の ruler。どんな ときに {使|つか}う？",
     "correct": "{直線|ちょくせん}を {引|ひ}く",
     "wrong": [
@@ -10077,7 +10077,7 @@
   {
     "id": "eigo-0790",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "{工作|こうさく}で glue を {使|つか}おう。{紙|かみ}を どう する？",
     "correct": "{貼|は}り{合|あ}わせる",
     "wrong": [
@@ -10090,7 +10090,7 @@
   {
     "id": "eigo-0791",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "Tie your shoelaces. と {言|い}われたよ。{結|むす}ぶのは？",
     "correct": "{靴|くつ}ひも",
     "wrong": [
@@ -10103,7 +10103,7 @@
   {
     "id": "eigo-0792",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "お{湯|ゆ}を {沸|わ}かす やかんを {英語|えいご}で {言|い}うと？",
     "correct": "kettle",
     "wrong": [
@@ -10116,7 +10116,7 @@
   {
     "id": "eigo-0793",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "Someone rang the doorbell. {何|なに}が {鳴|な}った？",
     "correct": "{玄関|げんかん}の ベル",
     "wrong": [
@@ -10129,7 +10129,7 @@
   {
     "id": "eigo-0794",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "Let's fly a kite! {何|なに}で {遊|あそ}ぼうと して いる？",
     "correct": "たこ",
     "wrong": [
@@ -10142,7 +10142,7 @@
   {
     "id": "eigo-0795",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "{地図|ちず}に waterfall と {書|か}いて あるよ。そこに あるのは？",
     "correct": "{滝|たき}",
     "wrong": [
@@ -10155,7 +10155,7 @@
   {
     "id": "eigo-0796",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "キャンプの {持|も}ち{物|もの}に flashlight と あるよ。どれを {持|も}って いく？",
     "correct": "{懐中電灯|かいちゅうでんとう}",
     "wrong": [
@@ -10168,7 +10168,7 @@
   {
     "id": "eigo-0797",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "{店員|てんいん}が tray を {持|も}って きたよ。どれ？",
     "correct": "お{盆|ぼん}",
     "wrong": [
@@ -10181,7 +10181,7 @@
   {
     "id": "eigo-0798",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "{食卓|しょくたく}で chopsticks を {使|つか}うよ。{手|て}に {取|と}るのは？",
     "correct": "お{箸|はし}",
     "wrong": [
@@ -10194,7 +10194,7 @@
   {
     "id": "eigo-0799",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "Let's play on the slide! どの {遊具|ゆうぐ}で {遊|あそ}ぶ？",
     "correct": "{滑|すべ}り{台|だい}",
     "wrong": [
@@ -10220,7 +10220,7 @@
   {
     "id": "eigo-0801",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "{公園|こうえん}で 「Let's go on the swing!」。どれに {乗|の}る？",
     "correct": "ブランコ",
     "wrong": [
@@ -10246,7 +10246,7 @@
   {
     "id": "eigo-0803",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "{遊園地|ゆうえんち}の {地図|ちず}で 「Maze」を {探|さが}すよ。どの {施設|しせつ}？",
     "correct": "{迷路|めいろ}",
     "wrong": [
@@ -10311,7 +10311,7 @@
   {
     "id": "eigo-0808",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "The plates are in the cupboard. {皿|さら}は どこ？",
     "correct": "{戸棚|とだな}の {中|なか}",
     "wrong": [
@@ -10337,7 +10337,7 @@
   {
     "id": "eigo-0810",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "We found a cave. {見|み}つけたのは？",
     "correct": "{洞窟|どうくつ}",
     "wrong": [
@@ -10363,7 +10363,7 @@
   {
     "id": "eigo-0812",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "Let's sit in the shade. どこに {座|すわ}ろう？",
     "correct": "{日陰|ひかげ}",
     "wrong": [
@@ -10415,7 +10415,7 @@
   {
     "id": "eigo-0816",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "My shoes are muddy. {靴|くつ}は どう なった？",
     "correct": "{泥|どろ}だらけ",
     "wrong": [
@@ -10428,7 +10428,7 @@
   {
     "id": "eigo-0817",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "The baby crawled. {赤|あか}ちゃんは どう {動|うご}いた？",
     "correct": "はいはいした",
     "wrong": [
@@ -10441,7 +10441,7 @@
   {
     "id": "eigo-0818",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "Squeeze the lemon. レモンを どう する？",
     "correct": "{搾|しぼ}る",
     "wrong": [
@@ -10454,7 +10454,7 @@
   {
     "id": "eigo-0819",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "She waved goodbye. {別|わか}れ{際|ぎわ}に {何|なに}を した？",
     "correct": "{手|て}を {振|ふ}った",
     "wrong": [
@@ -10480,7 +10480,7 @@
   {
     "id": "eigo-0821",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "ジュースを {飲|の}み、「A refill, please.」。{頼|たの}んだのは？",
     "correct": "お{代|か}わり",
     "wrong": [
@@ -10506,7 +10506,7 @@
   {
     "id": "eigo-0823",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 3,
     "text": "{掃除用具|そうじようぐ}の dustpan は、{何|なに}を する もの？",
     "correct": "ごみを {受|う}ける",
     "wrong": [
@@ -10532,7 +10532,7 @@
   {
     "id": "eigo-0825",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "{物語|ものがたり}に a meadow が {出|で}て きた。どんな {場所|ばしょ}？",
     "correct": "{草|くさ}が {広|ひろ}がる {野原|のはら}",
     "wrong": [
@@ -10545,7 +10545,7 @@
   {
     "id": "eigo-0826",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "{野鳥|やちょう}の {観察|かんさつ}に binoculars を {持|も}って いくよ。どれ？",
     "correct": "{双眼鏡|そうがんきょう}",
     "wrong": [
@@ -10558,7 +10558,7 @@
   {
     "id": "eigo-0827",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "He frowned. どんな {表情|ひょうじょう}を した？",
     "correct": "しかめ{面|つら}",
     "wrong": [
@@ -10584,7 +10584,7 @@
   {
     "id": "eigo-0829",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "I was shivering. {体|からだ}は どんな {状態|じょうたい}だった？",
     "correct": "ぶるぶる {震|ふる}えて いた",
     "wrong": [
@@ -10610,7 +10610,7 @@
   {
     "id": "eigo-0831",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "They giggled. どんな {声|こえ}が {聞|き}こえた？",
     "correct": "くすくす",
     "wrong": [
@@ -10623,7 +10623,7 @@
   {
     "id": "eigo-0832",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "I stumbled on a step. {階段|かいだん}で どう した？",
     "correct": "つまずいた",
     "wrong": [
@@ -10636,7 +10636,7 @@
   {
     "id": "eigo-0833",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 3,
     "text": "This snack is crunchy. どんな {食感|しょっかん}？",
     "correct": "パリパリ",
     "wrong": [
@@ -10649,7 +10649,7 @@
   {
     "id": "eigo-0834",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "{図書館|としょかん}から Your book is overdue. {借|か}りた {本|ほん}は？",
     "correct": "{返|かえ}す {日|ひ}を {過|す}ぎた",
     "wrong": [
@@ -10662,7 +10662,7 @@
   {
     "id": "eigo-0835",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "{優勝|ゆうしょう}した {友達|ともだち}に You deserve it! どんな {意味|いみ}？",
     "correct": "{君|きみ}に ふさわしいよ",
     "wrong": [
@@ -10675,7 +10675,7 @@
   {
     "id": "eigo-0836",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "I took her help for granted. どういう {意味|いみ}？",
     "correct": "{当|あ}たり{前|まえ}と {思|おも}った",
     "wrong": [
@@ -10818,7 +10818,7 @@
   {
     "id": "eigo-0847",
     "genre": "eigo",
-    "stars": 1,
+    "stars": 2,
     "text": "{服|ふく}の お{店|みせ}で a shirtを {買|か}ったよ。どれかな？",
     "correct": "シャツ",
     "wrong": [
@@ -10883,7 +10883,7 @@
   {
     "id": "eigo-0852",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{動物園|どうぶつえん}で koala を {探|さが}すよ。どの {動物|どうぶつ}？",
     "correct": "コアラ",
     "wrong": [
@@ -10909,7 +10909,7 @@
   {
     "id": "eigo-0854",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "「テニスを しよう」の テニスを {英語|えいご}で {書|か}くと？",
     "correct": "tennis",
     "wrong": [
@@ -10922,7 +10922,7 @@
   {
     "id": "eigo-0855",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{旅行|りょこう}の {持|も}ち{物|もの}に camera。どれを {持|も}って いく？",
     "correct": "カメラ",
     "wrong": [
@@ -10935,7 +10935,7 @@
   {
     "id": "eigo-0856",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{友達|ともだち}の ペットは a hamster。{何|なに}を {飼|か}って いる？",
     "correct": "ハムスター",
     "wrong": [
@@ -10961,7 +10961,7 @@
   {
     "id": "eigo-0858",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{駅前|えきまえ}で a taxi を {呼|よ}んだよ。どれに {乗|の}る？",
     "correct": "タクシー",
     "wrong": [
@@ -10987,7 +10987,7 @@
   {
     "id": "eigo-0860",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "「パスタ」を {英語|えいご}で {書|か}くと？",
     "correct": "pasta",
     "wrong": [
@@ -11052,7 +11052,7 @@
   {
     "id": "eigo-0865",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "ポテトに ketchup を つけたよ。{何|なに}を つけた？",
     "correct": "ケチャップ",
     "wrong": [
@@ -11130,7 +11130,7 @@
   {
     "id": "eigo-0871",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "school uniform を {着|き}て {登校|とうこう}。{着|き}て いるのは？",
     "correct": "{制服|せいふく}",
     "wrong": [
@@ -11221,7 +11221,7 @@
   {
     "id": "eigo-0878",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "My elbow hurts. {痛|いた}いのは どこ？",
     "correct": "{肘|ひじ}",
     "wrong": [
@@ -11260,7 +11260,7 @@
   {
     "id": "eigo-0881",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "The leaf floats. {水|みず}に {入|い}れた {葉|は}は？",
     "correct": "{浮|う}いて いる",
     "wrong": [
@@ -11273,7 +11273,7 @@
   {
     "id": "eigo-0882",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "{食事|しょくじ}の {後|あと}、Wipe the table, please. {何|なに}を {頼|たの}まれた？",
     "correct": "テーブルを {拭|ふ}く",
     "wrong": [
@@ -11286,7 +11286,7 @@
   {
     "id": "eigo-0883",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "Ken is angry. ケンは どんな {気持|きも}ち？",
     "correct": "{怒|おこ}って いる",
     "wrong": [
@@ -11299,7 +11299,7 @@
   {
     "id": "eigo-0884",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "{図工|ずこう}の {時間|じかん}に Draw a cat. {何|なに}を する？",
     "correct": "ネコの {絵|え}を {描|か}く",
     "wrong": [
@@ -11312,7 +11312,7 @@
   {
     "id": "eigo-0885",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "Please carry this box. {箱|はこ}を どう して ほしい？",
     "correct": "{運|はこ}んで ほしい",
     "wrong": [
@@ -11325,7 +11325,7 @@
   {
     "id": "eigo-0886",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "A bird is on my shoulder. {鳥|とり}が {止|と}まったのは？",
     "correct": "{肩|かた}",
     "wrong": [
@@ -11364,7 +11364,7 @@
   {
     "id": "eigo-0889",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "Count the stars. {星|ほし}を どう する？",
     "correct": "{数|かぞ}える",
     "wrong": [
@@ -11377,7 +11377,7 @@
   {
     "id": "eigo-0890",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "Brush your teeth. {歯|は}を どう する？",
     "correct": "みがく",
     "wrong": [
@@ -11429,7 +11429,7 @@
   {
     "id": "eigo-0894",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "We rescued a kitten. {私|わたし}たちは {何|なに}を した？",
     "correct": "{助|たす}けた",
     "wrong": [
@@ -11468,7 +11468,7 @@
   {
     "id": "eigo-0897",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "The baby is asleep. {赤|あか}ちゃんの {様子|ようす}は？",
     "correct": "{眠|ねむ}って いる",
     "wrong": [
@@ -11481,7 +11481,7 @@
   {
     "id": "eigo-0898",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "The king wore a crown. {王様|おうさま}が {身|み}に {着|つ}けたのは？",
     "correct": "{王冠|おうかん}",
     "wrong": [
@@ -11507,7 +11507,7 @@
   {
     "id": "eigo-0900",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "These pants are too loose. ズボンは どう？",
     "correct": "ゆるすぎる",
     "wrong": [
@@ -11520,7 +11520,7 @@
   {
     "id": "eigo-0901",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 2,
     "text": "かゆくて I scratched my head. {頭|あたま}を どう した？",
     "correct": "かいた",
     "wrong": [
@@ -11546,7 +11546,7 @@
   {
     "id": "eigo-0903",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "{棚|たな}を {指|ゆび}さして I can't reach it. {何|なに}に {困|こま}って いる？",
     "correct": "{手|て}が {届|とど}かない",
     "wrong": [
@@ -11572,7 +11572,7 @@
   {
     "id": "eigo-0905",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "{山登|やまのぼ}りを {終|お}えて I'm exhausted! どんな {状態|じょうたい}？",
     "correct": "くたくただ",
     "wrong": [
@@ -11585,7 +11585,7 @@
   {
     "id": "eigo-0906",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "She has curly hair. どんな {髪|かみ}？",
     "correct": "くるくる {巻|ま}いた {髪|かみ}",
     "wrong": [
@@ -11598,7 +11598,7 @@
   {
     "id": "eigo-0907",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "{宿題|しゅくだい}について「I've almost finished.」どこまで できた？",
     "correct": "あと {少|すこ}しで {終|お}わる",
     "wrong": [
@@ -11611,7 +11611,7 @@
   {
     "id": "eigo-0908",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "A bee stung me. ハチに どう された？",
     "correct": "{刺|さ}された",
     "wrong": [
@@ -11624,7 +11624,7 @@
   {
     "id": "eigo-0909",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "Stick out your tongue. {医者|いしゃ}に {何|なに}を {出|だ}すように {言|い}われた？",
     "correct": "{舌|した}",
     "wrong": [
@@ -11637,7 +11637,7 @@
   {
     "id": "eigo-0910",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "My coach encouraged me. コーチは {何|なに}を した？",
     "correct": "{励|はげ}ました",
     "wrong": [
@@ -11650,7 +11650,7 @@
   {
     "id": "eigo-0911",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "{発表|はっぴょう}の {前|まえ}に I'm nervous. どんな {気持|きも}ち？",
     "correct": "{緊張|きんちょう}して いる",
     "wrong": [
@@ -11663,7 +11663,7 @@
   {
     "id": "eigo-0912",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "I spent an hour reading. どんな {意味|いみ}？",
     "correct": "1{時間|じかん} {読書|どくしょ}を した",
     "wrong": [
@@ -11676,7 +11676,7 @@
   {
     "id": "eigo-0913",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "{順番|じゅんばん}を {待|ま}つ {列|れつ}で Be patient. どう して ほしい？",
     "correct": "あせらず {待|ま}って",
     "wrong": [
@@ -11689,7 +11689,7 @@
   {
     "id": "eigo-0914",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "That was rude. {言|い}い{方|かた}について こう {言|い}われた。どう {思|おも}われた？",
     "correct": "{失礼|しつれい}だった",
     "wrong": [
@@ -11715,7 +11715,7 @@
   {
     "id": "eigo-0916",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "He warned us about the ice. {氷|こおり}について {彼|かれ}は {何|なに}を した？",
     "correct": "{注意|ちゅうい}を うながした",
     "wrong": [
@@ -11741,7 +11741,7 @@
   {
     "id": "eigo-0918",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "She left without her bag. {彼女|かのじょ}が {出|で}かけた とき、かばんは？",
     "correct": "{持|も}たずに {出|で}た",
     "wrong": [
@@ -11754,7 +11754,7 @@
   {
     "id": "eigo-0919",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "Nobody answered the phone. {電話|でんわ}に {出|で}たのは？",
     "correct": "だれも {出|で}なかった",
     "wrong": [
@@ -11780,7 +11780,7 @@
   {
     "id": "eigo-0921",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 2,
     "text": "They canceled the picnic. ピクニックは どう なった？",
     "correct": "{中止|ちゅうし}に なった",
     "wrong": [
@@ -11793,7 +11793,7 @@
   {
     "id": "eigo-0922",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "Compare the two pictures. 2{枚|まい}の {絵|え}を どう する？",
     "correct": "{見比|みくら}べる",
     "wrong": [
@@ -11806,7 +11806,7 @@
   {
     "id": "eigo-0923",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "We protect the forest. {私|わたし}たちは {森|もり}を どう する？",
     "correct": "{守|まも}る",
     "wrong": [
@@ -11819,7 +11819,7 @@
   {
     "id": "eigo-0924",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "I overheard their plan. {計画|けいかく}を どうやって {知|し}った？",
     "correct": "{話|はなし}が {耳|みみ}に {入|はい}った",
     "wrong": [
@@ -11832,7 +11832,7 @@
   {
     "id": "eigo-0925",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "Please reconsider your decision. {相手|あいて}に して ほしいのは？",
     "correct": "{考|かんが}え{直|なお}す こと",
     "wrong": [
@@ -11845,7 +11845,7 @@
   {
     "id": "eigo-0926",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "She was on the verge of tears. どんな {様子|ようす}だった？",
     "correct": "{今|いま}にも {泣|な}きそう",
     "wrong": [
@@ -11858,7 +11858,7 @@
   {
     "id": "eigo-0927",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "Don't exaggerate. {失敗|しっぱい}した {話|はなし}を したら こう {言|い}われた。どんな {意味|いみ}？",
     "correct": "{大|おお}げさに {言|い}わないで",
     "wrong": [
@@ -11871,7 +11871,7 @@
   {
     "id": "eigo-0928",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 3,
     "text": "Our room overlooks the lake. {部屋|へや}と {湖|みずうみ}の {関係|かんけい}は？",
     "correct": "{湖|みずうみ}を {見下|みお}ろせる",
     "wrong": [
@@ -11884,7 +11884,7 @@
   {
     "id": "eigo-0929",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "Sorry to interrupt. {何|なに}を {謝|あやま}って いる？",
     "correct": "{話|はなし}を {遮|さえぎ}る こと",
     "wrong": [
@@ -11897,7 +11897,7 @@
   {
     "id": "eigo-0930",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 3,
     "text": "We'll play outside unless it rains. {外|そと}で {遊|あそ}ぶのは？",
     "correct": "{雨|あめ}が {降|ふ}らなければ",
     "wrong": [
@@ -11910,7 +11910,7 @@
   {
     "id": "eigo-0931",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "The rain prevented us from leaving. {雨|あめ}の せいで どう なった？",
     "correct": "{出発|しゅっぱつ}できなかった",
     "wrong": [
@@ -11923,7 +11923,7 @@
   {
     "id": "eigo-0932",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 3,
     "text": "I appreciate your help. {手伝|てつだ}って くれた {人|ひと}に {何|なに}を {伝|つた}えて いる？",
     "correct": "{感謝|かんしゃ}して いる",
     "wrong": [
@@ -11936,7 +11936,7 @@
   {
     "id": "eigo-0933",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "I confessed to breaking the vase. {花瓶|かびん}を {割|わ}った ことを どう した？",
     "correct": "{正直|しょうじき}に {認|みと}めた",
     "wrong": [
@@ -11949,7 +11949,7 @@
   {
     "id": "eigo-0934",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "Neither answer is right. {答|こた}えが 2つ あるよ。{正|ただ}しいのは？",
     "correct": "どちらも {違|ちが}う",
     "wrong": [
@@ -11962,7 +11962,7 @@
   {
     "id": "eigo-0935",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "It is likely to rain. {雨|あめ}が {降|ふ}る {見込|みこ}みは？",
     "correct": "{降|ふ}る {可能性|かのうせい}が {高|たか}い",
     "wrong": [
@@ -11975,7 +11975,7 @@
   {
     "id": "eigo-0936",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 3,
     "text": "I took your pen by accident. どんな ふうに ペンを {取|と}った？",
     "correct": "うっかり",
     "wrong": [
@@ -11988,7 +11988,7 @@
   {
     "id": "eigo-0937",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 3,
     "text": "I miss my old school. {前|まえ}の {学校|がっこう}を どう {思|おも}って いる？",
     "correct": "{懐|なつ}かしくて {恋|こい}しい",
     "wrong": [
@@ -12443,7 +12443,7 @@
   {
     "id": "eigo-0972",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{店先|みせさき}に {大|おお}きく SALE の {文字|もじ}。{店|みせ}からの お{知|し}らせは？",
     "correct": "いつもより {安|やす}い",
     "wrong": [
@@ -12521,7 +12521,7 @@
   {
     "id": "eigo-0978",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "My older brother is shy. {兄|あに}は どんな {人|ひと}？",
     "correct": "{恥|は}ずかしがり{屋|や}",
     "wrong": [
@@ -12534,7 +12534,7 @@
   {
     "id": "eigo-0979",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "a famous singer って、どんな {歌手|かしゅ}？",
     "correct": "{有名|ゆうめい}な {歌手|かしゅ}",
     "wrong": [
@@ -12560,7 +12560,7 @@
   {
     "id": "eigo-0981",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "Don't give up! {試合中|しあいちゅう}の {友達|ともだち}に なんと {声|こえ}を {掛|か}けた？",
     "correct": "あきらめないで",
     "wrong": [
@@ -12586,7 +12586,7 @@
   {
     "id": "eigo-0983",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「{稲妻|いなずま}が {見|み}えたよ」 I saw ＿＿. {何|なに}を {入|い}れる？",
     "correct": "lightning",
     "wrong": [
@@ -12638,7 +12638,7 @@
   {
     "id": "eigo-0987",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 4,
     "text": "walnut bread に {入|はい}って いる {木|き}の {実|み}は？",
     "correct": "クルミ",
     "wrong": [
@@ -12664,7 +12664,7 @@
   {
     "id": "eigo-0989",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "The ship left the harbor. {船|ふね}は どこを {出|で}た？",
     "correct": "{港|みなと}",
     "wrong": [
@@ -12677,7 +12677,7 @@
   {
     "id": "eigo-0990",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "{小|ちい}さな {瓶|びん}に perfume と {書|か}いて あるよ。{中身|なかみ}は？",
     "correct": "{香水|こうすい}",
     "wrong": [
@@ -12690,7 +12690,7 @@
   {
     "id": "eigo-0991",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "{友達|ともだち}が {引|ひ}っ{越|こ}して I feel lonely. どんな {気持|きも}ち？",
     "correct": "{寂|さび}しい",
     "wrong": [
@@ -12742,7 +12742,7 @@
   {
     "id": "eigo-0995",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "{友達|ともだち}が {遊|あそ}んで いるよ。「{入|い}れて」と {言|い}うなら Can I ＿＿ you?",
     "correct": "join",
     "wrong": [
@@ -12807,7 +12807,7 @@
   {
     "id": "eigo-1000",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "Weigh this box. {箱|はこ}の {何|なに}を {調|しら}べる？",
     "correct": "{重|おも}さ",
     "wrong": [
@@ -12820,7 +12820,7 @@
   {
     "id": "eigo-1001",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "Can I try this on? {服屋|ふくや}さんで したい ことは？",
     "correct": "{試着|しちゃく}する",
     "wrong": [
@@ -12833,7 +12833,7 @@
   {
     "id": "eigo-1002",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "I took part in the race. {意味|いみ}が {一番|いちばん} {近|ちか}いのは？",
     "correct": "レースに {出|で}た",
     "wrong": [
@@ -12846,7 +12846,7 @@
   {
     "id": "eigo-1003",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "I look forward to the trip. {旅行|りょこう}を どう {思|おも}って いる？",
     "correct": "{楽|たの}しみだ",
     "wrong": [
@@ -12859,7 +12859,7 @@
   {
     "id": "eigo-1004",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "Please close the door gently. どうやって {閉|し}める？",
     "correct": "そっと",
     "wrong": [
@@ -12872,7 +12872,7 @@
   {
     "id": "eigo-1005",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "「ルールに {従|したが}う」 ＿＿ the rules. {何|なに}を {入|い}れる？",
     "correct": "obey",
     "wrong": [
@@ -12911,7 +12911,7 @@
   {
     "id": "eigo-1008",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "{友達|ともだち}の ことを She's cheerful. と {紹介|しょうかい}したよ。どんな {人|ひと}？",
     "correct": "{明|あか}るく {陽気|ようき}な {人|ひと}",
     "wrong": [
@@ -12937,7 +12937,7 @@
   {
     "id": "eigo-1010",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 5,
     "text": "{動物|どうぶつ}の {絵本|えほん}で a hedgehog を {探|さが}そう。どの {動物|どうぶつ}？",
     "correct": "ハリネズミ",
     "wrong": [
@@ -12950,7 +12950,7 @@
   {
     "id": "eigo-1011",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "I moved here recently. いつ {引|ひ}っ{越|こ}して きた？",
     "correct": "つい この{間|あいだ}",
     "wrong": [
@@ -12976,7 +12976,7 @@
   {
     "id": "eigo-1013",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "Your map is upside down. {地図|ちず}を どう {持|も}って いる？",
     "correct": "{上下|じょうげ}が {逆|ぎゃく}",
     "wrong": [
@@ -12989,7 +12989,7 @@
   {
     "id": "eigo-1014",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "「{特|とく}に {春|はる}が {好|す}き」 I ＿＿ like spring. {入|はい}るのは？",
     "correct": "especially",
     "wrong": [
@@ -13002,7 +13002,7 @@
   {
     "id": "eigo-1015",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "She sounds confident. {話|はな}し{方|かた}から どんな {様子|ようす}が {伝|つた}わる？",
     "correct": "{自信|じしん}が ありそう",
     "wrong": [
@@ -13015,7 +13015,7 @@
   {
     "id": "eigo-1016",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "{病院|びょういん}で I have a cough. どんな {症状|しょうじょう}を {伝|つた}えた？",
     "correct": "せきが {出|で}る",
     "wrong": [
@@ -13028,7 +13028,7 @@
   {
     "id": "eigo-1017",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "The butter is in the fridge. バターは どこに ある？",
     "correct": "{冷蔵庫|れいぞうこ}",
     "wrong": [
@@ -13054,7 +13054,7 @@
   {
     "id": "eigo-1019",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "The flame went out. {消|き}えたのは？",
     "correct": "{炎|ほのお}",
     "wrong": [
@@ -13067,7 +13067,7 @@
   {
     "id": "eigo-1020",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "My dog wears a red collar. {赤|あか}いのは {何|なに}？",
     "correct": "{首輪|くびわ}",
     "wrong": [
@@ -13080,7 +13080,7 @@
   {
     "id": "eigo-1021",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 5,
     "text": "{鳥|とり}が {巣|す}に {運|はこ}んだ a twig。くわえて いたのは？",
     "correct": "{小枝|こえだ}",
     "wrong": [
@@ -13093,7 +13093,7 @@
   {
     "id": "eigo-1022",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 2,
     "text": "{劇|げき}の {準備|じゅんび}で I made a costume. {作|つく}ったのは？",
     "correct": "{衣装|いしょう}",
     "wrong": [
@@ -13106,7 +13106,7 @@
   {
     "id": "eigo-1023",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 3,
     "text": "I no longer play tennis. テニスを どう したの？",
     "correct": "もう やめた",
     "wrong": [
@@ -13119,7 +13119,7 @@
   {
     "id": "eigo-1024",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 3,
     "text": "We had tea instead of milk. {飲|の}んだのは？",
     "correct": "お{茶|ちゃ}だけ",
     "wrong": [
@@ -13132,7 +13132,7 @@
   {
     "id": "eigo-1025",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "We have a lot in common. {私|わたし}たちに ついて {何|なん}と {言|い}って いる？",
     "correct": "{共通点|きょうつうてん}が {多|おお}い",
     "wrong": [
@@ -13145,7 +13145,7 @@
   {
     "id": "eigo-1026",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 3,
     "text": "Bring at least three pens. ペンの {本数|ほんすう}の {条件|じょうけん}は？",
     "correct": "3{本以上|ぼんいじょう}",
     "wrong": [
@@ -13158,7 +13158,7 @@
   {
     "id": "eigo-1027",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "The peaches will ripen soon. {桃|もも}が もうすぐ どう なる？",
     "correct": "{熟|じゅく}す",
     "wrong": [
@@ -13171,7 +13171,7 @@
   {
     "id": "eigo-1028",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "Three duck eggs hatched. {卵|たまご}に {何|なに}が {起|お}きた？",
     "correct": "ひなが かえった",
     "wrong": [
@@ -13184,7 +13184,7 @@
   {
     "id": "eigo-1029",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "This clock is accurate. {時計|とけい}の どこを {褒|ほ}めて いる？",
     "correct": "{時刻|じこく}が {正確|せいかく}",
     "wrong": [
@@ -13197,7 +13197,7 @@
   {
     "id": "eigo-1030",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "I seldom ride a bus. バスに {乗|の}るのは どのくらい？",
     "correct": "めったに {乗|の}らない",
     "wrong": [
@@ -13210,7 +13210,7 @@
   {
     "id": "eigo-1031",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "The towel is still damp. タオルは どんな {状態|じょうたい}？",
     "correct": "まだ {湿|しめ}って いる",
     "wrong": [
@@ -13223,7 +13223,7 @@
   {
     "id": "eigo-1032",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "That tune sounds familiar. その {曲|きょく}を どう {感|かん}じた？",
     "correct": "{聞|き}き{覚|おぼ}えが ある",
     "wrong": [
@@ -13236,7 +13236,7 @@
   {
     "id": "eigo-1033",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "{駅|えき}に a temporary exit の {表示|ひょうじ}。どんな {出口|でぐち}？",
     "correct": "{一時的|いちじてき}に {使|つか}う",
     "wrong": [
@@ -13249,7 +13249,7 @@
   {
     "id": "eigo-1034",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "The rules are complicated. ルールについて {何|なん}と {言|い}った？",
     "correct": "{複雑|ふくざつ}だ",
     "wrong": [
@@ -13262,7 +13262,7 @@
   {
     "id": "eigo-1035",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "{地図|ちず}の apple orchard の {印|しるし}。どんな {場所|ばしょ}？",
     "correct": "りんごの {果樹園|かじゅえん}",
     "wrong": [
@@ -13275,7 +13275,7 @@
   {
     "id": "eigo-1036",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "Kneel on the mat. マットの {上|うえ}で どんな {姿勢|しせい}を とる？",
     "correct": "{膝|ひざ}を つく",
     "wrong": [
@@ -13288,7 +13288,7 @@
   {
     "id": "eigo-1037",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "There are wrinkles in my shirt. シャツに {何|なに}が ある？",
     "correct": "しわ",
     "wrong": [
@@ -13327,7 +13327,7 @@
   {
     "id": "eigo-1040",
     "genre": "eigo",
-    "stars": 1,
+    "stars": 2,
     "text": "I wore a sweater. {何|なに}を {着|き}たの？",
     "correct": "セーター",
     "wrong": [
@@ -13340,7 +13340,7 @@
   {
     "id": "eigo-1041",
     "genre": "eigo",
-    "stars": 1,
+    "stars": 2,
     "text": "{看板|かんばん}に CIRCUS と {書|か}いて あるよ。{何|なに}が {見|み}られる？",
     "correct": "サーカス",
     "wrong": [
@@ -13730,7 +13730,7 @@
   {
     "id": "eigo-1071",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{車|くるま}に POLICE の {文字|もじ}。どこの {車|くるま}？",
     "correct": "{警察|けいさつ}",
     "wrong": [
@@ -13808,7 +13808,7 @@
   {
     "id": "eigo-1077",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "a small village を {日本語|にほんご}で {言|い}うと 「{小|ちい}さな ＿＿」。{入|はい}るのは？",
     "correct": "{村|むら}",
     "wrong": [
@@ -13847,7 +13847,7 @@
   {
     "id": "eigo-1080",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "{誕生日|たんじょうび}パーティーの invitation が {届|とど}いたよ。どんな {手紙|てがみ}？",
     "correct": "「{来|き}てね」と {誘|さそ}う",
     "wrong": [
@@ -13886,7 +13886,7 @@
   {
     "id": "eigo-1083",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "We visited a history museum. {見学|けんがく}したのは？",
     "correct": "{歴史|れきし}の {博物館|はくぶつかん}",
     "wrong": [
@@ -13899,7 +13899,7 @@
   {
     "id": "eigo-1084",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "Please speak slowly. {話|はな}す {人|ひと}に どう して ほしいの？",
     "correct": "ゆっくり {話|はな}す",
     "wrong": [
@@ -13912,7 +13912,7 @@
   {
     "id": "eigo-1085",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "I want to be a scientist. {将来|しょうらい}、なりたいのは？",
     "correct": "{科学者|かがくしゃ}",
     "wrong": [
@@ -13938,7 +13938,7 @@
   {
     "id": "eigo-1087",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "I collect coins. コインを どう して いる？",
     "correct": "{集|あつ}めて いる",
     "wrong": [
@@ -13951,7 +13951,7 @@
   {
     "id": "eigo-1088",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "{友達|ともだち}が It's a secret. と {小声|こごえ}で {言|い}ったよ。どんな {話|はなし}？",
     "correct": "{秘密|ひみつ}の {話|はなし}",
     "wrong": [
@@ -13964,7 +13964,7 @@
   {
     "id": "eigo-1089",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "{花屋|はなや}で sunflower seeds を {買|か}うよ。seeds は？",
     "correct": "{種|たね}",
     "wrong": [
@@ -13990,7 +13990,7 @@
   {
     "id": "eigo-1091",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "{電話|でんわ}で 「Please repeat that.」 どう すれば いい？",
     "correct": "もう {一度|いちど} {言|い}う",
     "wrong": [
@@ -14016,7 +14016,7 @@
   {
     "id": "eigo-1093",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "{大会|たいかい}で I won a prize! と {大喜|おおよろこ}び。{何|なに}を もらった？",
     "correct": "{賞|しょう}",
     "wrong": [
@@ -14029,7 +14029,7 @@
   {
     "id": "eigo-1094",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "{橋|はし}の {手前|てまえ}で 「It's dangerous.」 {何|なん}と {言|い}って いる？",
     "correct": "{危|あぶ}ないよ",
     "wrong": [
@@ -14042,7 +14042,7 @@
   {
     "id": "eigo-1095",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "Pull the rope. ロープを どうする？",
     "correct": "{引|ひ}く",
     "wrong": [
@@ -14055,7 +14055,7 @@
   {
     "id": "eigo-1096",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "I live in Osaka. この {人|ひと}に とって {大阪|おおさか}は？",
     "correct": "{住|す}んで いる {所|ところ}",
     "wrong": [
@@ -14068,7 +14068,7 @@
   {
     "id": "eigo-1097",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "{顔|かお}に シールを {貼|は}るよ。on my cheek なら どこ？",
     "correct": "{頬|ほお}",
     "wrong": [
@@ -14081,7 +14081,7 @@
   {
     "id": "eigo-1098",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "{友達|ともだち}が 「Make a wish!」 {何|なに}を して ほしいのかな？",
     "correct": "{願|ねが}い{事|ごと}",
     "wrong": [
@@ -14107,7 +14107,7 @@
   {
     "id": "eigo-1100",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "かばんに swimsuit を {入|い}れたよ。どの {服|ふく}？",
     "correct": "{水着|みずぎ}",
     "wrong": [
@@ -14120,7 +14120,7 @@
   {
     "id": "eigo-1101",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "Reading is a habit of mine. {読書|どくしょ}について {何|なん}と {言|い}った？",
     "correct": "{習慣|しゅうかん}に なって いる",
     "wrong": [
@@ -14133,7 +14133,7 @@
   {
     "id": "eigo-1102",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "Everyone except Ken came. ケンと ほかの {人|ひと}は どう した？",
     "correct": "ケンだけ {来|こ}なかった",
     "wrong": [
@@ -14146,7 +14146,7 @@
   {
     "id": "eigo-1103",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "It's nearly noon. いつごろの こと？",
     "correct": "12{時|じ}の {少|すこ}し {前|まえ}",
     "wrong": [
@@ -14159,7 +14159,7 @@
   {
     "id": "eigo-1104",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "{地図|ちず}に a deep valley と {書|か}いて あるよ。{深|ふか}いのは？",
     "correct": "{谷|たに}",
     "wrong": [
@@ -14172,7 +14172,7 @@
   {
     "id": "eigo-1105",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "I look after my little sister. {妹|いもうと}の ために するのは？",
     "correct": "{世話|せわ}を する",
     "wrong": [
@@ -14185,7 +14185,7 @@
   {
     "id": "eigo-1106",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "Thick fog covered the town. {町|まち}を {覆|おお}ったのは？",
     "correct": "{濃|こ}い {霧|きり}",
     "wrong": [
@@ -14198,7 +14198,7 @@
   {
     "id": "eigo-1107",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "This is my invention. この {人|ひと}は {何|なに}を した？",
     "correct": "{発明|はつめい}した",
     "wrong": [
@@ -14211,7 +14211,7 @@
   {
     "id": "eigo-1108",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "{地図|ちず}で distance を {確|たし}かめたよ。{何|なに}を {調|しら}べたの？",
     "correct": "{距離|きょり}",
     "wrong": [
@@ -14224,7 +14224,7 @@
   {
     "id": "eigo-1109",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "That's impossible! と {驚|おどろ}いたよ。どんな {気持|きも}ち？",
     "correct": "そんなの {無理|むり}だよ",
     "wrong": [
@@ -14250,7 +14250,7 @@
   {
     "id": "eigo-1111",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "Let's exchange cards. カードを どう しようと {言|い}って いる？",
     "correct": "{交換|こうかん}する",
     "wrong": [
@@ -14289,7 +14289,7 @@
   {
     "id": "eigo-1114",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 2,
     "text": "{試合前|しあいまえ}に コーチから advice を もらったよ。もらったのは？",
     "correct": "{助言|じょげん}",
     "wrong": [
@@ -14302,7 +14302,7 @@
   {
     "id": "eigo-1115",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "This map is useful. この {地図|ちず}は どうだと {言|い}って いる？",
     "correct": "{役|やく}に {立|た}つ",
     "wrong": [
@@ -14315,7 +14315,7 @@
   {
     "id": "eigo-1116",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "{友達|ともだち}が 「Let's celebrate!」と {言|い}ったよ。どんな {誘|さそ}い？",
     "correct": "お{祝|いわ}いしよう",
     "wrong": [
@@ -14328,7 +14328,7 @@
   {
     "id": "eigo-1117",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "What's the reason? {何|なに}を {尋|たず}ねて いる？",
     "correct": "{理由|りゆう}",
     "wrong": [
@@ -14341,7 +14341,7 @@
   {
     "id": "eigo-1118",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 2,
     "text": "{写真|しゃしん}の {説明|せつめい}に wild horses。どんな {馬|うま}？",
     "correct": "{野生|やせい}の {馬|うま}",
     "wrong": [
@@ -14367,7 +14367,7 @@
   {
     "id": "eigo-1120",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "{机|つくえ}に {触|さわ}って 「It feels smooth.」 {手触|てざわ}りは？",
     "correct": "{滑|なめ}らか",
     "wrong": [
@@ -14380,7 +14380,7 @@
   {
     "id": "eigo-1121",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "{話|はなし}を {聞|き}いた {友達|ともだち}が 「I believe you.」 どんな {返事|へんじ}？",
     "correct": "{君|きみ}を {信|しん}じるよ",
     "wrong": [
@@ -14393,7 +14393,7 @@
   {
     "id": "eigo-1122",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "メールの {件名|けんめい}に Important。{何|なに}を {伝|つた}える {印|しるし}？",
     "correct": "{重要|じゅうよう}な {内容|ないよう}",
     "wrong": [
@@ -14406,7 +14406,7 @@
   {
     "id": "eigo-1123",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 2,
     "text": "「この {曲|きょく}は {人気|にんき}が ある」を {英語|えいご}で。This song is （）.",
     "correct": "popular",
     "wrong": [
@@ -14419,7 +14419,7 @@
   {
     "id": "eigo-1124",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "The town faces a water shortage. {町|まち}で {起|お}きて いるのは？",
     "correct": "{水|みず}が {足|た}りない",
     "wrong": [
@@ -14432,7 +14432,7 @@
   {
     "id": "eigo-1125",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "She came up with a plan. {計画|けいかく}を どう した？",
     "correct": "{思|おも}い{付|つ}いた",
     "wrong": [
@@ -14445,7 +14445,7 @@
   {
     "id": "eigo-1126",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "We took a cautious approach. どんな {進|すす}め{方|かた}を {選|えら}んだ？",
     "correct": "{慎重|しんちょう}に {進|すす}める",
     "wrong": [
@@ -14458,7 +14458,7 @@
   {
     "id": "eigo-1127",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "We accomplished our goal. {目標|もくひょう}について {何|なん}と {言|い}った？",
     "correct": "{達成|たっせい}した",
     "wrong": [
@@ -14471,7 +14471,7 @@
   {
     "id": "eigo-1128",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "{野生動物|やせいどうぶつ}の {調査|ちょうさ}で、habitat の {欄|らん}に {書|か}くのは？",
     "correct": "{生息地|せいそくち}",
     "wrong": [
@@ -14484,7 +14484,7 @@
   {
     "id": "eigo-1129",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "A drought hit the farm. {農場|のうじょう}を {襲|おそ}ったのは？",
     "correct": "{干|かん}ばつ",
     "wrong": [
@@ -14497,7 +14497,7 @@
   {
     "id": "eigo-1130",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "It's my responsibility. と {言|い}ったよ。{自分|じぶん}に {何|なに}が ある？",
     "correct": "{責任|せきにん}",
     "wrong": [
@@ -14510,7 +14510,7 @@
   {
     "id": "eigo-1131",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 3,
     "text": "You can depend on me. {相手|あいて}に {何|なに}と {伝|つた}えた？",
     "correct": "{私|わたし}を {頼|たよ}って いいよ",
     "wrong": [
@@ -14523,7 +14523,7 @@
   {
     "id": "eigo-1132",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "I rarely eat out. {外食|がいしょく}するのは どのくらい？",
     "correct": "めったに しない",
     "wrong": [
@@ -14536,7 +14536,7 @@
   {
     "id": "eigo-1133",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 3,
     "text": "{売|う}り{場|ば}に Only two tickets remain. どんな {知|し}らせ？",
     "correct": "あと 2{枚|まい}で {売|う}り{切|き}れ",
     "wrong": [
@@ -14549,7 +14549,7 @@
   {
     "id": "eigo-1134",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "{手紙|てがみ}の {封筒|ふうとう}に Urgent と {書|か}いて ある。{何|なに}を {伝|つた}えて いる？",
     "correct": "{急|いそ}ぎの {用事|ようじ}",
     "wrong": [
@@ -14562,7 +14562,7 @@
   {
     "id": "eigo-1135",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "We ran despite the rain. どう {訳|やく}す？",
     "correct": "{雨|あめ}なのに {走|はし}った",
     "wrong": [
@@ -14575,7 +14575,7 @@
   {
     "id": "eigo-1136",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "かばんの {札|ふだ}に genuine leather。{素材|そざい}は？",
     "correct": "{本革|ほんがわ}",
     "wrong": [
@@ -14588,7 +14588,7 @@
   {
     "id": "eigo-1137",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "It gradually got dark. どう {暗|くら}く なった？",
     "correct": "{少|すこ}しずつ",
     "wrong": [
@@ -14679,7 +14679,7 @@
   {
     "id": "eigo-1144",
     "genre": "eigo",
-    "stars": 1,
+    "stars": 2,
     "text": "{瓶|びん}に syrup と {書|か}いて あるよ。{中身|なかみ}は？",
     "correct": "シロップ",
     "wrong": [
@@ -14757,7 +14757,7 @@
   {
     "id": "eigo-1150",
     "genre": "eigo",
-    "stars": 1,
+    "stars": 2,
     "text": "ビルで elevator に {乗|の}るよ。どれ？",
     "correct": "エレベーター",
     "wrong": [
@@ -14835,7 +14835,7 @@
   {
     "id": "eigo-1156",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{町|まち}で CAFE の {看板|かんばん}を {見|み}たよ。どんな {店|みせ}？",
     "correct": "{喫茶店|きっさてん}",
     "wrong": [
@@ -14861,7 +14861,7 @@
   {
     "id": "eigo-1158",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{駅|えき}の {矢印|やじるし}に TOILET。どこへの {案内|あんない}？",
     "correct": "トイレ",
     "wrong": [
@@ -14952,7 +14952,7 @@
   {
     "id": "eigo-1165",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "スマホで video を {撮|と}ったよ。どれ？",
     "correct": "{動画|どうが}",
     "wrong": [
@@ -15043,7 +15043,7 @@
   {
     "id": "eigo-1172",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "supermarket へ {買|か}い{物|もの}に {行|い}くよ。どこ？",
     "correct": "スーパー",
     "wrong": [
@@ -15147,7 +15147,7 @@
   {
     "id": "eigo-1180",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "{家|いえ}の {絵|え}に mailbox。どこを {指|さ}す？",
     "correct": "{郵便受|ゆうびんう}け",
     "wrong": [
@@ -15173,7 +15173,7 @@
   {
     "id": "eigo-1182",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "{図書館|としょかん}の パソコンで Search と {書|か}かれた ボタン。{何|なに}を するの？",
     "correct": "{本|ほん}を {探|さが}す",
     "wrong": [
@@ -15212,7 +15212,7 @@
   {
     "id": "eigo-1185",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "{船|ふね}から iceberg が {見|み}えたよ。{海|うみ}に {浮|う}いて いるのは？",
     "correct": "{氷山|ひょうざん}",
     "wrong": [
@@ -15225,7 +15225,7 @@
   {
     "id": "eigo-1186",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "Please close the blinds. {窓辺|まどべ}で どうする？",
     "correct": "ブラインドを {閉|し}める",
     "wrong": [
@@ -15238,7 +15238,7 @@
   {
     "id": "eigo-1187",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 4,
     "text": "{牧場|ぼくじょう}の {案内図|あんないず}で stable を {探|さが}すよ。{行|い}きたいのは？",
     "correct": "{馬小屋|うまごや}",
     "wrong": [
@@ -15264,7 +15264,7 @@
   {
     "id": "eigo-1189",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "What is that smell? {何|なに}が {気|き}に なって いる？",
     "correct": "におい",
     "wrong": [
@@ -15277,7 +15277,7 @@
   {
     "id": "eigo-1190",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "This curry is spicy. この カレーは どんな {味|あじ}？",
     "correct": "{辛|から}い",
     "wrong": [
@@ -15290,7 +15290,7 @@
   {
     "id": "eigo-1191",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "I see smoke. {何|なに}が {見|み}えた？",
     "correct": "{煙|けむり}",
     "wrong": [
@@ -15303,7 +15303,7 @@
   {
     "id": "eigo-1192",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "The rabbit has soft fur. ウサギの どこが {柔|やわ}らかい？",
     "correct": "{毛|け}",
     "wrong": [
@@ -15316,7 +15316,7 @@
   {
     "id": "eigo-1193",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "We watched the sunrise. {何|なに}を {見|み}た？",
     "correct": "{日|ひ}の{出|で}",
     "wrong": [
@@ -15329,7 +15329,7 @@
   {
     "id": "eigo-1194",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「Hana is my classmate.」ハナは どんな {人|ひと}？",
     "correct": "{同|おな}じ クラスの {子|こ}",
     "wrong": [
@@ -15355,7 +15355,7 @@
   {
     "id": "eigo-1196",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「I read the newspaper.」{何|なに}を {読|よ}んだ？",
     "correct": "{新聞|しんぶん}",
     "wrong": [
@@ -15420,7 +15420,7 @@
   {
     "id": "eigo-1201",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 2,
     "text": "{車|くるま}に {置|お}く parking permit は どんな {書類|しょるい}？",
     "correct": "{駐車許可証|ちゅうしゃきょかしょう}",
     "wrong": [
@@ -15446,7 +15446,7 @@
   {
     "id": "eigo-1203",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "{歴史|れきし}の {本|ほん}に in ancient times。いつの {話|はなし}？",
     "correct": "{古代|こだい}",
     "wrong": [
@@ -15472,7 +15472,7 @@
   {
     "id": "eigo-1205",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 2,
     "text": "{探偵|たんてい}が コップに fingerprint を {発見|はっけん}。{何|なに}が {残|のこ}って いた？",
     "correct": "{指紋|しもん}",
     "wrong": [
@@ -15485,7 +15485,7 @@
   {
     "id": "eigo-1206",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "The shelf is dusty. {棚|たな}は どんな {様子|ようす}？",
     "correct": "ほこりっぽい",
     "wrong": [
@@ -15498,7 +15498,7 @@
   {
     "id": "eigo-1207",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "{立体|りったい}の {名前|なまえ}で cone と いうのは？",
     "correct": "{円錐|えんすい}",
     "wrong": [
@@ -15511,7 +15511,7 @@
   {
     "id": "eigo-1208",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "Our coach is strict. コーチは どんな {人|ひと}？",
     "correct": "{厳|きび}しい",
     "wrong": [
@@ -15524,7 +15524,7 @@
   {
     "id": "eigo-1209",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "{犬|いぬ}の {散歩|さんぽ}で Hold the leash. {何|なに}を {持|も}つの？",
     "correct": "{犬|いぬ}の リード",
     "wrong": [
@@ -15537,7 +15537,7 @@
   {
     "id": "eigo-1210",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "My aunt is a sailor. おばさんの {仕事|しごと}は？",
     "correct": "{船員|せんいん}",
     "wrong": [
@@ -15563,7 +15563,7 @@
   {
     "id": "eigo-1212",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 2,
     "text": "{服|ふく}の タグに cotton と あるよ。{素材|そざい}は？",
     "correct": "{綿|めん}",
     "wrong": [
@@ -15576,7 +15576,7 @@
   {
     "id": "eigo-1213",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "Remove the cap. ボトルの キャップを どうする？",
     "correct": "{外|はず}す",
     "wrong": [
@@ -15589,7 +15589,7 @@
   {
     "id": "eigo-1214",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "She has a gentle voice. どんな {声|こえ}？",
     "correct": "{穏|おだ}やかな {声|こえ}",
     "wrong": [
@@ -15615,7 +15615,7 @@
   {
     "id": "eigo-1216",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "「We crossed a desert.」どこを {横切|よこぎ}った？",
     "correct": "{砂漠|さばく}",
     "wrong": [
@@ -15628,7 +15628,7 @@
   {
     "id": "eigo-1217",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "「Use a dictionary.」{何|なに}を {使|つか}う ように {言|い}われた？",
     "correct": "{辞書|じしょ}",
     "wrong": [
@@ -15641,7 +15641,7 @@
   {
     "id": "eigo-1218",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "{図鑑|ずかん}の planets の ページ。{何|なに}の {特集|とくしゅう}？",
     "correct": "{惑星|わくせい}",
     "wrong": [
@@ -15654,7 +15654,7 @@
   {
     "id": "eigo-1219",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 2,
     "text": "「Shake the bottle.」{瓶|びん}を どう する？",
     "correct": "{振|ふ}る",
     "wrong": [
@@ -15667,7 +15667,7 @@
   {
     "id": "eigo-1220",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "「The wind is weak.」{風|かぜ}は どんな {様子|ようす}？",
     "correct": "{弱|よわ}い",
     "wrong": [
@@ -15680,7 +15680,7 @@
   {
     "id": "eigo-1221",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 2,
     "text": "「Try again!」{何|なん}と {言|い}われた？",
     "correct": "もう {一度|いちど} やって",
     "wrong": [
@@ -15693,7 +15693,7 @@
   {
     "id": "eigo-1222",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "「I used a telescope.」{何|なに}を {使|つか}った？",
     "correct": "{望遠鏡|ぼうえんきょう}",
     "wrong": [
@@ -15745,7 +15745,7 @@
   {
     "id": "eigo-1226",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "{花|はな}の {説明|せつめい}に a faint scent。どんな {香|かお}り？",
     "correct": "かすかな {香|かお}り",
     "wrong": [
@@ -15758,7 +15758,7 @@
   {
     "id": "eigo-1227",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "Rinse the cup. コップを どうする？",
     "correct": "{水|みず}で すすぐ",
     "wrong": [
@@ -15784,7 +15784,7 @@
   {
     "id": "eigo-1229",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 3,
     "text": "I was disappointed. どんな {気持|きも}ちだった？",
     "correct": "がっかりした",
     "wrong": [
@@ -15797,7 +15797,7 @@
   {
     "id": "eigo-1230",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "I live in a dormitory. どこに {住|す}んで いる？",
     "correct": "{寮|りょう}",
     "wrong": [
@@ -15823,7 +15823,7 @@
   {
     "id": "eigo-1232",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "This puzzle takes patience. {何|なに}が {必要|ひつよう}？",
     "correct": "{忍耐力|にんたいりょく}",
     "wrong": [
@@ -15836,7 +15836,7 @@
   {
     "id": "eigo-1233",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "「I occasionally cook.」どのくらい {料理|りょうり}を する？",
     "correct": "たまに",
     "wrong": [
@@ -15849,7 +15849,7 @@
   {
     "id": "eigo-1234",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "「I barely caught the bus.」バスには？",
     "correct": "ぎりぎり {乗|の}れた",
     "wrong": [
@@ -15862,7 +15862,7 @@
   {
     "id": "eigo-1235",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 3,
     "text": "「I looked everywhere.」どんな ふうに {探|さが}した？",
     "correct": "あちこち {残|のこ}らず",
     "wrong": [
@@ -15875,7 +15875,7 @@
   {
     "id": "eigo-1236",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "「She shared generously.」どんな ふうに {分|わ}けて くれた？",
     "correct": "{気前|きまえ}よく",
     "wrong": [
@@ -15888,7 +15888,7 @@
   {
     "id": "eigo-1237",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "「We both spoke simultaneously.」{二人|ふたり}は どう {話|はな}した？",
     "correct": "{同時|どうじ}に",
     "wrong": [
@@ -16226,7 +16226,7 @@
   {
     "id": "eigo-1263",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{朝|あさ}ご{飯|はん}に omelet を {頼|たの}んだよ。{何|なに}が {来|く}る？",
     "correct": "オムレツ",
     "wrong": [
@@ -16265,7 +16265,7 @@
   {
     "id": "eigo-1266",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "{寝|ね}る {前|まえ}に alarm clock を セットしたよ。どれ？",
     "correct": "{目覚|めざ}まし{時計|どけい}",
     "wrong": [
@@ -16356,7 +16356,7 @@
   {
     "id": "eigo-1273",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 1,
     "text": "パンダの {餌|えさ}に bamboo を {用意|ようい}したよ。どれ？",
     "correct": "{竹|たけ}",
     "wrong": [
@@ -16382,7 +16382,7 @@
   {
     "id": "eigo-1275",
     "genre": "eigo",
-    "stars": 2,
+    "stars": 3,
     "text": "サーカスの clown が {大人気|だいにんき}。どの {人|ひと}？",
     "correct": "ピエロ",
     "wrong": [
@@ -16395,7 +16395,7 @@
   {
     "id": "eigo-1276",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「Meet me in the schoolyard.」どこで {待|ま}ち{合|あ}わせ？",
     "correct": "{校庭|こうてい}",
     "wrong": [
@@ -16408,7 +16408,7 @@
   {
     "id": "eigo-1277",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "{交差点|こうさてん}に ある traffic light は {何|なに}？",
     "correct": "{信号機|しんごうき}",
     "wrong": [
@@ -16421,7 +16421,7 @@
   {
     "id": "eigo-1278",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「I enjoyed the show.」ショーの {感想|かんそう}は？",
     "correct": "{楽|たの}しかった",
     "wrong": [
@@ -16447,7 +16447,7 @@
   {
     "id": "eigo-1280",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「Please return my pen.」ペンを どう して ほしい？",
     "correct": "{返|かえ}して",
     "wrong": [
@@ -16473,7 +16473,7 @@
   {
     "id": "eigo-1282",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「Let's visit the aquarium.」{行|い}き{先|さき}は？",
     "correct": "{水族館|すいぞくかん}",
     "wrong": [
@@ -16486,7 +16486,7 @@
   {
     "id": "eigo-1283",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「Let's plant a tree.」{木|き}を どう する？",
     "correct": "{植|う}える",
     "wrong": [
@@ -16499,7 +16499,7 @@
   {
     "id": "eigo-1284",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「I found a seashell.」{浜辺|はまべ}で {見|み}つけたのは？",
     "correct": "{貝殻|かいがら}",
     "wrong": [
@@ -16525,7 +16525,7 @@
   {
     "id": "eigo-1286",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "{山登|やまのぼ}りの {途中|とちゅう}で 「Let's rest here.」ここで {何|なに}を しよう？",
     "correct": "{休|やす}む",
     "wrong": [
@@ -16538,7 +16538,7 @@
   {
     "id": "eigo-1287",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「I went to a wedding.」{何|なに}に {出|で}たの？",
     "correct": "{結婚式|けっこんしき}",
     "wrong": [
@@ -16603,7 +16603,7 @@
   {
     "id": "eigo-1292",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「Find Japan on the globe.」{何|なに}を {使|つか}って {日本|にほん}を {探|さが}す？",
     "correct": "{地球儀|ちきゅうぎ}",
     "wrong": [
@@ -16655,7 +16655,7 @@
   {
     "id": "eigo-1296",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「Use your brain!」「{使|つか}って」と {言|い}われたのは {体|からだ}の どこ？",
     "correct": "{脳|のう}",
     "wrong": [
@@ -16681,7 +16681,7 @@
   {
     "id": "eigo-1298",
     "genre": "eigo",
-    "stars": 3,
+    "stars": 2,
     "text": "「I painted a flowerpot.」{色|いろ}を {塗|ぬ}ったのは？",
     "correct": "{植木鉢|うえきばち}",
     "wrong": [
@@ -16694,7 +16694,7 @@
   {
     "id": "eigo-1299",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "スーパーの {求人|きゅうじん}に cashier。どの {仕事|しごと}？",
     "correct": "レジ{係|がかり}",
     "wrong": [
@@ -16707,7 +16707,7 @@
   {
     "id": "eigo-1300",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "ネットショップに 「Out of stock」と {表示|ひょうじ}されたよ。どんな {意味|いみ}？",
     "correct": "{品切|しなぎ}れ",
     "wrong": [
@@ -16720,7 +16720,7 @@
   {
     "id": "eigo-1301",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "ダンスの {先生|せんせい}が 「Imitate me.」{何|なん}の {指示|しじ}？",
     "correct": "まねを する",
     "wrong": [
@@ -16733,7 +16733,7 @@
   {
     "id": "eigo-1302",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "「This chair is comfortable.」この {椅子|いす}は？",
     "correct": "{座|すわ}り{心地|ごこち}が いい",
     "wrong": [
@@ -16746,7 +16746,7 @@
   {
     "id": "eigo-1303",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "{手品|てじな}で 「The coin disappeared!」コインは どう なった？",
     "correct": "{消|き}えた",
     "wrong": [
@@ -16759,7 +16759,7 @@
   {
     "id": "eigo-1304",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 2,
     "text": "「{旅行券|りょこうけん}が {当|あ}たったよ！」「I'm jealous!」どんな {気持|きも}ちで {返|かえ}した？",
     "correct": "{羨|うらや}ましい",
     "wrong": [
@@ -16772,7 +16772,7 @@
   {
     "id": "eigo-1305",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "「The plane is on the runway.」{飛行機|ひこうき}は どこ？",
     "correct": "{滑走路|かっそうろ}",
     "wrong": [
@@ -16785,7 +16785,7 @@
   {
     "id": "eigo-1306",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "「I'll knit a scarf.」マフラーを どう する つもり？",
     "correct": "{編|あ}む",
     "wrong": [
@@ -16824,7 +16824,7 @@
   {
     "id": "eigo-1309",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "{農家|のうか}の {人|ひと}が 「We had a good harvest.」{何|なに}が {良|よ}かった？",
     "correct": "{収穫|しゅうかく}",
     "wrong": [
@@ -16837,7 +16837,7 @@
   {
     "id": "eigo-1310",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 2,
     "text": "「Check the timetable.」{駅|えき}で {確|たし}かめるのは？",
     "correct": "{時刻表|じこくひょう}",
     "wrong": [
@@ -16850,7 +16850,7 @@
   {
     "id": "eigo-1311",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "「This bird can mimic my voice.」この {鳥|とり}に できるのは？",
     "correct": "{私|わたし}の {声|こえ}を まねる",
     "wrong": [
@@ -16889,7 +16889,7 @@
   {
     "id": "eigo-1314",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "「A sandstorm is coming.」{何|なに}が {来|く}ると {言|い}って いる？",
     "correct": "{砂嵐|すなあらし}",
     "wrong": [
@@ -16902,7 +16902,7 @@
   {
     "id": "eigo-1315",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "「Turn the hourglass over.」ひっくり{返|かえ}すのは？",
     "correct": "{砂時計|すなどけい}",
     "wrong": [
@@ -16915,7 +16915,7 @@
   {
     "id": "eigo-1316",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "「My older sister is an architect.」お{姉|ねえ}さんの {仕事|しごと}は？",
     "correct": "{建築家|けんちくか}",
     "wrong": [
@@ -16928,7 +16928,7 @@
   {
     "id": "eigo-1317",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "「I need a bandage.」{救急箱|きゅうきゅうばこ}から {出|だ}すのは？",
     "correct": "{包帯|ほうたい}",
     "wrong": [
@@ -16954,7 +16954,7 @@
   {
     "id": "eigo-1319",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 2,
     "text": "「It's a miracle!」{喜|よろこ}んで いる {人|ひと}の {言葉|ことば}は？",
     "correct": "{奇跡|きせき}だ！",
     "wrong": [
@@ -16967,7 +16967,7 @@
   {
     "id": "eigo-1320",
     "genre": "eigo",
-    "stars": 4,
+    "stars": 3,
     "text": "「Who was the inventor?」この {質問|しつもん}で {知|し}りたいのは どの {人|ひと}？",
     "correct": "{発明|はつめい}した {人|ひと}",
     "wrong": [
@@ -16993,7 +16993,7 @@
   {
     "id": "eigo-1322",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "「I was a spectator.」{試合|しあい}で {何|なに}を して いた？",
     "correct": "{観戦|かんせん}して いた",
     "wrong": [
@@ -17006,7 +17006,7 @@
   {
     "id": "eigo-1323",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "「She waited patiently.」どんな ふうに {待|ま}った？",
     "correct": "{根気|こんき}よく",
     "wrong": [
@@ -17019,7 +17019,7 @@
   {
     "id": "eigo-1324",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 3,
     "text": "「He speaks a local dialect.」{何|なに}を {話|はな}す？",
     "correct": "{方言|ほうげん}",
     "wrong": [
@@ -17032,7 +17032,7 @@
   {
     "id": "eigo-1325",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "{工事中|こうじちゅう}の {道|みち}に 「Detour」の {標識|ひょうしき}。{案内|あんない}するのは？",
     "correct": "{回|まわ}り{道|みち}",
     "wrong": [
@@ -17071,7 +17071,7 @@
   {
     "id": "eigo-1328",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "「A delay is inevitable.」{遅|おく}れを どう {見|み}て いる？",
     "correct": "{避|さ}けられない",
     "wrong": [
@@ -17084,7 +17084,7 @@
   {
     "id": "eigo-1329",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "「That was reckless!」{友達|ともだち}の {行動|こうどう}を どう {思|おも}った？",
     "correct": "{無謀|むぼう}だった",
     "wrong": [
@@ -17097,7 +17097,7 @@
   {
     "id": "eigo-1330",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "「There's one exception.」ルールの {説明|せつめい}で、{一|ひと}つ あると {言|い}ったのは？",
     "correct": "{例外|れいがい}",
     "wrong": [
@@ -17110,7 +17110,7 @@
   {
     "id": "eigo-1331",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "「I'm a descendant of that poet.」{詩人|しじん}と どんな {関係|かんけい}？",
     "correct": "{子孫|しそん}",
     "wrong": [
@@ -17123,7 +17123,7 @@
   {
     "id": "eigo-1332",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "「I found a contradiction.」{二|ふた}つの {説明|せつめい}に {何|なに}を {見|み}つけた？",
     "correct": "{矛盾|むじゅん}",
     "wrong": [
@@ -17136,7 +17136,7 @@
   {
     "id": "eigo-1333",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "「Dew covered the grass.」{朝|あさ}の {草|くさ}を {覆|おお}って いたのは？",
     "correct": "{露|つゆ}",
     "wrong": [
@@ -17149,7 +17149,7 @@
   {
     "id": "eigo-1334",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "{賞|しょう}を {取|と}った {人|ひと}を {見|み}て 「She's so modest.」。どんな {人|ひと}だと {言|い}った？",
     "correct": "{謙虚|けんきょ}だ",
     "wrong": [
@@ -17162,7 +17162,7 @@
   {
     "id": "eigo-1335",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "「Our profit doubled.」お{店|みせ}で {2倍|にばい}に なったのは？",
     "correct": "{利益|りえき}",
     "wrong": [
@@ -17175,7 +17175,7 @@
   {
     "id": "eigo-1336",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "「We found a witness.」{事件|じけん}の {捜査|そうさ}で {見|み}つけたのは？",
     "correct": "{目撃者|もくげきしゃ}",
     "wrong": [
@@ -17188,7 +17188,7 @@
   {
     "id": "eigo-1337",
     "genre": "eigo",
-    "stars": 5,
+    "stars": 4,
     "text": "「My prediction was right.」{何|なに}が {当|あ}たったの？",
     "correct": "{予測|よそく}",
     "wrong": [
@@ -17197,5 +17197,1409 @@
       "{選択|せんたく}"
     ],
     "explanation": "prediction は {先|さき}の ことを {予想|よそう}する こと。ここでは 「{予想|よそう}が {的中|てきちゅう}した」と {言|い}って いるよ。"
+  },
+  {
+    "id": "eigo-1338",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "レストランで「Do you have a reservation?」と {聞|き}かれたよ。{確認|かくにん}されたのは？",
+    "correct": "{予約|よやく}",
+    "wrong": [
+      "{人数|にんずう}",
+      "{注文|ちゅうもん}",
+      "{支払|しはら}い"
+    ],
+    "explanation": "{席|せき}を {先|さき}に {取|と}ってあるなら「Yes.」と {答|こた}えよう。"
+  },
+  {
+    "id": "eigo-1339",
+    "genre": "eigo",
+    "stars": 4,
+    "text": "「We reached the summit.」{山|やま}の どこまで {登|のぼ}った？",
+    "correct": "{頂上|ちょうじょう}",
+    "wrong": [
+      "{登山口|とざんぐち}",
+      "{中腹|ちゅうふく}",
+      "{五|ご}{合|ごう}{目|め}"
+    ],
+    "explanation": "{山|やま}の いちばん {高|たか}い {所|ところ}だよ。{会議|かいぎ}の サミットなら {国|くに}の {代表|だいひょう}が {集|あつ}まるよ。"
+  },
+  {
+    "id": "eigo-1340",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「She has dimples.」{頬|ほお}に あるのは？",
+    "correct": "えくぼ",
+    "wrong": [
+      "そばかす",
+      "ほくろ",
+      "しわ"
+    ],
+    "explanation": "{笑|わら}うと {頬|ほお}に できる {小|ちい}さな くぼみだよ。そばかすなら freckles と {言|い}うよ。"
+  },
+  {
+    "id": "eigo-1341",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{家|いえ}の {図面|ずめん}に eaves と あるよ。どの {部分|ぶぶん}？",
+    "correct": "{軒|のき}",
+    "wrong": [
+      "{天窓|てんまど}",
+      "{煙突|えんとつ}",
+      "{雨|あま}どい"
+    ],
+    "explanation": "{屋根|やね}が {壁|かべ}の {外|そと}へ {張|は}り{出|だ}した ところだよ。under the eaves で「{軒下|のきした}に」と なるよ。"
+  },
+  {
+    "id": "eigo-1342",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{裁縫箱|さいほうばこ}から a spool を {取|と}って。どれを {渡|わた}す？",
+    "correct": "{糸|いと}{巻|ま}き",
+    "wrong": [
+      "{針山|はりやま}",
+      "まち{針|ばり}",
+      "{裁|た}ちばさみ"
+    ],
+    "explanation": "{糸|いと}を ぐるぐる {巻|ま}き{付|つ}ける {道具|どうぐ}だよ。a spool of thread なら「{糸|いと} ひと{巻|ま}き」だね。"
+  },
+  {
+    "id": "eigo-1343",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{紅茶|こうちゃ}を {飲|の}んで「It's tepid.」どんな {感想|かんそう}？",
+    "correct": "ぬるい",
+    "wrong": [
+      "{熱|あつ}すぎる",
+      "キンキンに {冷|ひ}えた",
+      "{味|あじ}が {薄|うす}い"
+    ],
+    "explanation": "{熱|あつ}くも {冷|つめ}たくも ない {温度|おんど}だよ。tepid water も lukewarm water も「ぬるま{湯|ゆ}」だよ。"
+  },
+  {
+    "id": "eigo-1344",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{本|ほん}の {最後|さいご}に Glossary と あるよ。{何|なに}が {載|の}って いる？",
+    "correct": "{用語集|ようごしゅう}",
+    "wrong": [
+      "{参考文献|さんこうぶんけん}",
+      "{著者紹介|ちょしゃしょうかい}",
+      "{年表|ねんぴょう}"
+    ],
+    "explanation": "その {本|ほん}に {出|で}て くる {専門用語|せんもんようご}などの {意味|いみ}を {調|しら}べたい ときに {開|ひら}く ページだよ。"
+  },
+  {
+    "id": "eigo-1345",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{算数|さんすう}で「Find the quotient.」どの {計算|けいさん}の {答|こた}えを {求|もと}める？",
+    "correct": "{割|わ}り{算|ざん}",
+    "wrong": [
+      "{足|た}し{算|ざん}",
+      "{引|ひ}き{算|ざん}",
+      "{掛|か}け{算|ざん}"
+    ],
+    "explanation": "12÷3＝4 なら、4が quotient（{商|しょう}）だよ。{掛|か}け{算|ざん}の {答|こた}えは product（{積|せき}）と {言|い}うよ。"
+  },
+  {
+    "id": "eigo-1346",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「Kyoto was left off the itinerary by mistake.」どんな {手違|てちが}い？",
+    "correct": "{旅程|りょてい}に{京都|きょうと}を{入れ忘|いれわす}れた",
+    "wrong": [
+      "{京都|きょうと}で{左|ひだり}に{曲|ま}がり{忘|わす}れた",
+      "{京都|きょうと}を{予定|よてい}より{早|はや}く{出|で}た",
+      "{京都|きょうと}で{荷物|にもつ}を{置き忘|おきわす}れた"
+    ],
+    "explanation": "itinerary は {旅行|りょこう}の {日程|にってい}。left off は その {中|なか}に {入|はい}っていなかった ことを {表|あらわ}すよ。"
+  },
+  {
+    "id": "eigo-1347",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「a vacancy on the board」{会社|かいしゃ}で {空|あ}いているのは？",
+    "correct": "{役員|やくいん}の{席|せき}",
+    "wrong": [
+      "{黒板|こくばん}の{余白|よはく}",
+      "{客室|きゃくしつ}",
+      "{駐車|ちゅうしゃ}{場所|ばしょ}"
+    ],
+    "explanation": "board は ここでは {取締役会|とりしまりやくかい}。{空|あ}き{部屋|へや}にも {使|つか}う vacancy が、{人|ひと}の {欠|か}けた {役職|やくしょく}を {表|あらわ}すよ。"
+  },
+  {
+    "id": "eigo-1348",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「They dug a canal across the isthmus.」{運河|うんが}を {掘|ほ}った {地形|ちけい}は？",
+    "correct": "{地峡|ちきょう}",
+    "wrong": [
+      "{海峡|かいきょう}",
+      "{半島|はんとう}",
+      "{三角州|さんかくす}"
+    ],
+    "explanation": "{二|ふた}つの {広|ひろ}い {陸地|りくち}を {結|むす}ぶ {細|ほそ}い {陸地|りくち}だよ。{海|うみ}と {海|うみ}の {間|あいだ}を {運河|うんが}で {結|むす}べるね。"
+  },
+  {
+    "id": "eigo-1349",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「A tributary joins the river here.」{地図|ちず}に {何|なに}を {描|えが}き{足|た}す？",
+    "correct": "{流れ込|ながれこ}む{支流|しりゅう}",
+    "wrong": [
+      "{海|うみ}に{注|そそ}ぐ{河口|かこう}",
+      "{分|わ}かれていく{水路|すいろ}",
+      "{流|なが}れを{せき止|せきと}めるダム"
+    ],
+    "explanation": "{小|ちい}さな {川|かわ}が {大|おお}きな {川|かわ}に {合流|ごうりゅう}するよ。{流|なが}れの {向|む}きも {手掛|てが}かりだね。"
+  },
+  {
+    "id": "eigo-1350",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{空港|くうこう}の {案内図|あんないず}で「Quarantine」は どの {手続|てつづ}きを する {所|ところ}？",
+    "correct": "{検疫|けんえき}",
+    "wrong": [
+      "{出国審査|しゅっこくしんさ}",
+      "{荷物|にもつ}の{受け取|うけと}り",
+      "{航空券|こうくうけん}の{購入|こうにゅう}"
+    ],
+    "explanation": "{病気|びょうき}が {国境|こっきょう}を {越|こ}えて {広|ひろ}がるのを {防|ふせ}ぐために {調|しら}べるんだ。"
+  },
+  {
+    "id": "eigo-1351",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「The river widens into an estuary.」{川|かわ}を たどって {着|つ}くのは？",
+    "correct": "{海|うみ}に{開|ひら}く{河口|かこう}",
+    "wrong": [
+      "{山|やま}の{中|なか}の{水源|すいげん}",
+      "{二|ふた}つの{支流|しりゅう}の{合流|ごうりゅう}{点|てん}",
+      "{水|みず}をためる{人工湖|じんこうこ}"
+    ],
+    "explanation": "{川|かわ}が {海|うみ}に {注|そそ}ぐ {所|ところ}で、{川|かわ}の {水|みず}と {海|うみ}の {水|みず}が {混|ま}じり{合|あ}うよ。"
+  },
+  {
+    "id": "eigo-1352",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{海辺|うみべ}の {地図|ちず}に「a shallow lagoon」。どの {水域|すいいき}？",
+    "correct": "{砂州|さす}などの{内側|うちがわ}の{湖|みずうみ}",
+    "wrong": [
+      "{川|かわ}が{流れ込|ながれこ}む{湾|わん}",
+      "{岩|いわ}にできた{潮|しお}だまり",
+      "{島|しま}と{島|しま}を{隔|へだ}てる{海峡|かいきょう}"
+    ],
+    "explanation": "{砂|すな}の {帯|おび}や {サンゴ礁|さんごしょう}が {海|うみ}の {一部|いちぶ}を {囲|かこ}んで できる {浅|あさ}い {水域|すいいき}だよ。"
+  },
+  {
+    "id": "eigo-1353",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「an archipelago off the coast」。{海岸|かいがん}から {沖|おき}を {眺|なが}めると？",
+    "correct": "{島々|しまじま}が{集|あつ}まっている",
+    "wrong": [
+      "{陸地|りくち}が{細|ほそ}く{突き出|つきだ}す",
+      "{海岸|かいがん}に{崖|がけ}が{続|つづ}く",
+      "{二|ふた}つの{陸地|りくち}がつながる"
+    ],
+    "explanation": "{幾|いく}つもの {島|しま}を まとめて「{諸島|しょとう}」と {呼|よ}ぶ {言葉|ことば}だよ。off the coast は「{沖|おき}に」だね。"
+  },
+  {
+    "id": "eigo-1354",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{尾根|おね}の {説明|せつめい}に「a watershed between two rivers」。{何|なに}を {分|わ}ける {境|さかい}？",
+    "correct": "{雨水|あまみず}が{流れ込|ながれこ}む{先|さき}",
+    "wrong": [
+      "{二|ふた}つの{川|かわ}の{水深|すいしん}",
+      "{雨季|うき}と{乾季|かんき}",
+      "{川|かわ}の{上流|じょうりゅう}と{下流|かりゅう}"
+    ],
+    "explanation": "{尾根|おね}の どちらに {降|ふ}るかで、{雨|あめ}が {向|む}かう {川|かわ}が {変|か}わるよ。この {境|さかい}が {分水界|ぶんすいかい}だね。"
+  },
+  {
+    "id": "eigo-1355",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{古|ふる}い {地図|ちず}に「an abandoned quarry」。{何|なに}を していた {跡地|あとち}？",
+    "correct": "{石材|せきざい}の{切り出|きりだ}し",
+    "wrong": [
+      "{塩|しお}{作|づく}り",
+      "{家畜|かちく}の{放牧|ほうぼく}",
+      "{木材|もくざい}の{乾燥|かんそう}"
+    ],
+    "explanation": "quarry は {岩|いわ}を {切り出|きりだ}す {採石場|さいせきじょう}。abandoned は {使|つか}われなくなった ことを {表|あらわ}すよ。"
+  },
+  {
+    "id": "eigo-1356",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{登山|とざん}の {案内|あんない}に「a steep slope of loose scree」。どんな {斜面|しゃめん}？",
+    "correct": "{崩|くず}れやすい{岩|いわ}くずの{急斜面|きゅうしゃめん}",
+    "wrong": [
+      "{草|くさ}が{密集|みっしゅう}した{緩|ゆる}やかな{坂|さか}",
+      "{固|かた}い{氷|こおり}で{覆|おお}われた{急斜面|きゅうしゃめん}",
+      "{砂丘|さきゅう}の{緩|ゆる}やかな{坂|さか}"
+    ],
+    "explanation": "{岩|いわ}の かけらが {積|つ}もった ガレ{場|ば}だよ。steep は {傾|かたむ}きが {急|きゅう}な ことを {表|あらわ}すよ。"
+  },
+  {
+    "id": "eigo-1357",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「The geyser erupts every hour.」１{時間|じかん}ごとに {何|なに}が {起|お}こる？",
+    "correct": "{熱|あつ}い{湯|ゆ}が{噴き出|ふきだ}す",
+    "wrong": [
+      "{波|なみ}が{岩|いわ}を{越|こ}える",
+      "{溶岩|ようがん}が{流れ出|ながれで}る",
+      "{氷|こおり}が{崩れ落|くずれお}ちる"
+    ],
+    "explanation": "{決|き}まった {間隔|かんかく}などで {熱|あつ}い {湯|ゆ}や {蒸気|じょうき}を {噴|ふ}く {間欠泉|かんけつせん}だよ。{火山|かざん}の {噴火|ふんか}と {同|おな}じ {動詞|どうし}を {使|つか}うね。"
+  },
+  {
+    "id": "eigo-1358",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{冬山|ふゆやま}の {救助|きゅうじょ}{記録|きろく}に「frostbite on two toes」。どんな けが？",
+    "correct": "{足|あし}の{指|ゆび}２{本|ほん}に{凍傷|とうしょう}",
+    "wrong": [
+      "{手|て}の{指|ゆび}２{本|ほん}に{凍傷|とうしょう}",
+      "{足|あし}の{指|ゆび}２{本|ほん}に{擦り傷|すりきず}",
+      "{手|て}の{指|ゆび}２{本|ほん}に{切り傷|きりきず}"
+    ],
+    "explanation": "toes は {足|あし}の {指|ゆび}。frostbite は {厳|きび}しい {寒|さむ}さで {皮膚|ひふ}などが {凍|こお}って {傷|いた}む ことだよ。"
+  },
+  {
+    "id": "eigo-1359",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{天気|てんき}の {記録|きろく}で「total precipitation」の {値|あたい}を {調|しら}べる {列|れつ}は？",
+    "correct": "{降水量|こうすいりょう}の{合計|ごうけい}",
+    "wrong": [
+      "{空気|くうき}{中|ちゅう}の{湿度|しつど}",
+      "{日照時間|にっしょうじかん}の{合計|ごうけい}",
+      "{雲|くも}が{空|そら}を{覆|おお}う{割合|わりあい}"
+    ],
+    "explanation": "{雨|あめ}だけでなく、{雪|ゆき}なども {水|みず}に {直|なお}して {合|あ}わせた {量|りょう}だよ。total は「{合計|ごうけい}」を {表|あらわ}すよ。"
+  },
+  {
+    "id": "eigo-1360",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「The hygrometer reads 60%.」この {計器|けいき}の {示|しめ}す ６０％は？",
+    "correct": "{空気|くうき}の{湿|しめ}り{具合|ぐあい}",
+    "wrong": [
+      "{雨|あめ}が{降|ふ}る{確率|かくりつ}",
+      "{空|そら}を{覆|おお}う{雲|くも}の{割合|わりあい}",
+      "{電池|でんち}の{残量|ざんりょう}"
+    ],
+    "explanation": "hygrometer は {湿度計|しつどけい}。{計器|けいき}が {主語|しゅご}の reads は「{数値|すうち}を {示|しめ}す」という {意味|いみ}だよ。"
+  },
+  {
+    "id": "eigo-1361",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{英国|えいこく}の {天気予報|てんきよほう}で「Rain will turn to sleet.」{次|つぎ}に {降|ふ}るのは？",
+    "correct": "みぞれ",
+    "wrong": [
+      "ひょう",
+      "{霧雨|きりさめ}",
+      "{粉雪|こなゆき}"
+    ],
+    "explanation": "{英国|えいこく}の {天気予報|てんきよほう}では、{雨|あめ}と {雪|ゆき}が {混|ま}じって {降|ふ}る みぞれを {表|あらわ}すよ。"
+  },
+  {
+    "id": "eigo-1362",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{実験|じっけん}で「The oil's viscosity fell.」{下|さ}がった {値|あたい}は？",
+    "correct": "{粘度|ねんど}",
+    "wrong": [
+      "{密度|みつど}",
+      "{温度|おんど}",
+      "{透明度|とうめいど}"
+    ],
+    "explanation": "{液体|えきたい}の {流|なが}れにくさを {示|しめ}す {値|あたい}だよ。{値|あたい}が {下|さ}がると、さらさら {流|なが}れやすく なるよ。"
+  },
+  {
+    "id": "eigo-1363",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「The injury damaged knee cartilage.」{膝|ひざ}で {傷|いた}んだのは？",
+    "correct": "{軟骨|なんこつ}",
+    "wrong": [
+      "{靱帯|じんたい}",
+      "{筋肉|きんにく}",
+      "{皮膚|ひふ}"
+    ],
+    "explanation": "{骨|ほね}の {端|はじ}などを {覆|おお}い、{関節|かんせつ}を {滑|なめ}らかに {動|うご}かす {弾力|だんりょく}の ある {組織|そしき}だよ。"
+  },
+  {
+    "id": "eigo-1364",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「a wrist sprain rather than a fracture」。けがの {種類|しゅるい}と {部位|ぶい}は？",
+    "correct": "{手首|てくび}の{捻挫|ねんざ}",
+    "wrong": [
+      "{手首|てくび}の{骨折|こっせつ}",
+      "{足首|あしくび}の{捻挫|ねんざ}",
+      "{足首|あしくび}の{骨折|こっせつ}"
+    ],
+    "explanation": "wrist は {手首|てくび}。rather than の {前|まえ}の sprain が {今回|こんかい}の けがで、{骨折|こっせつ}は {否定|ひてい}しているよ。"
+  },
+  {
+    "id": "eigo-1365",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「A blister formed on my heel.」どんな {症状|しょうじょう}が どこに {出|で}た？",
+    "correct": "かかとに{水|みず}ぶくれ",
+    "wrong": [
+      "かかとに{ひび割|ひびわ}れ",
+      "{つま先|つまさき}に{水|みず}ぶくれ",
+      "{つま先|つまさき}に{ひび割|ひびわ}れ"
+    ],
+    "explanation": "blister は {皮膚|ひふ}の {下|した}に {液|えき}が たまった {水|みず}ぶくれ。{場所|ばしょ}は heel、かかとだよ。"
+  },
+  {
+    "id": "eigo-1366",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「a rash on my arm」と {指|ゆび}さした {腕|うで}に {見|み}えるのは？",
+    "correct": "{発疹|はっしん}",
+    "wrong": [
+      "{切り傷|きりきず}",
+      "{深|ふか}いしわ",
+      "{大|おお}きなほくろ"
+    ],
+    "explanation": "{皮膚|ひふ}に {出|で}る {赤|あか}みや ぶつぶつを {表|あらわ}す {言葉|ことば}だよ。"
+  },
+  {
+    "id": "eigo-1367",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{検査|けんさ}で「an image of the left retina」。{写|うつ}っているのは？",
+    "correct": "{左目|ひだりめ}の{網膜|もうまく}",
+    "wrong": [
+      "{左目|ひだりめ}の{角膜|かくまく}",
+      "{左耳|ひだりみみ}の{鼓膜|こまく}",
+      "{左耳|ひだりみみ}の{耳小骨|じしょうこつ}"
+    ],
+    "explanation": "{目|め}の {奥|おく}で {光|ひかり}を {受け取|うけと}る {膜|まく}だよ。{目|め}の {表面|ひょうめん}に ある {透明|とうめい}な {膜|まく}は {角膜|かくまく}だね。"
+  },
+  {
+    "id": "eigo-1368",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「The scan shows the pancreas.」どの {臓器|ぞうき}の {画像|がぞう}？",
+    "correct": "{膵臓|すいぞう}",
+    "wrong": [
+      "{脾臓|ひぞう}",
+      "{腎臓|じんぞう}",
+      "{肝臓|かんぞう}"
+    ],
+    "explanation": "{胃|い}の {後|うし}ろに ある {臓器|ぞうき}だよ。{食べ物|たべもの}を {消化|しょうか}する {液|えき}や インスリンを {作|つく}るんだ。"
+  },
+  {
+    "id": "eigo-1369",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{歯科医|しかい}が「an upper molar」を {指|さ}した。{位置|いち}は？",
+    "correct": "{上|うえ}の{奥歯|おくば}",
+    "wrong": [
+      "{上|うえ}の{前歯|まえば}",
+      "{下|した}の{奥歯|おくば}",
+      "{下|した}の{犬歯|けんし}"
+    ],
+    "explanation": "molar は {食べ物|たべもの}を すりつぶす {奥歯|おくば}の こと。upper は {上|うえ}の {歯|は}を {指|さ}すよ。"
+  },
+  {
+    "id": "eigo-1370",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「He broke a single vertebra.」{折|お}れたのは どの {骨|ほね}？",
+    "correct": "{背骨|せぼね}を{作|つく}る{骨|ほね}の{一|ひと}つ",
+    "wrong": [
+      "{胸|むね}を{囲|かこ}む{あばら骨|あばらぼね}{１本|いっぽん}",
+      "{肩|かた}にある{鎖骨|さこつ}の{片方|かたほう}",
+      "{腕|うで}の{長|なが}い{骨|ほね}の{一|ひと}つ"
+    ],
+    "explanation": "{背骨|せぼね}を {作|つく}る {骨|ほね}を {一|ひと}つずつ {数|かぞ}える {言葉|ことば}だよ。a single は たった {一|ひと}つだね。"
+  },
+  {
+    "id": "eigo-1371",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「a torn tendon」という けが。{何|なに}が {切|き}れたと {書|か}いてある？",
+    "correct": "{筋肉|きんにく}と{骨|ほね}を{結|むす}ぶ{腱|けん}",
+    "wrong": [
+      "{骨|ほね}と{骨|ほね}を{結|むす}ぶ{靱帯|じんたい}",
+      "{血|ち}を{運|はこ}ぶ{動脈|どうみゃく}",
+      "{信号|しんごう}を{伝|つた}える{神経|しんけい}"
+    ],
+    "explanation": "{アキレス腱|あきれすけん}も tendon の {一|ひと}つ。torn は {引き裂|ひきさ}かれたり {切|き}れたりした {状態|じょうたい}だよ。"
+  },
+  {
+    "id": "eigo-1372",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「The prognosis is good.」{医師|いし}が よいと {考|かんが}えて いるのは？",
+    "correct": "{今後|こんご}の{回復|かいふく}の{見通|みとお}し",
+    "wrong": [
+      "{検査|けんさ}の{精度|せいど}",
+      "{今|いま}の{病室|びょうしつ}の{環境|かんきょう}",
+      "{診察|しんさつ}の{手際|てぎわ}"
+    ],
+    "explanation": "{病気|びょうき}が これから どうなるかの {見通|みとお}しだよ。{今|いま}の {病気|びょうき}を {見分|みわ}ける {診断|しんだん}とは {違|ちが}うね。"
+  },
+  {
+    "id": "eigo-1373",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「She was referred to a dermatologist.」{紹介|しょうかい}された {専門医|せんもんい}は？",
+    "correct": "{皮膚科医|ひふかい}",
+    "wrong": [
+      "{眼科医|がんかい}",
+      "{小児科医|しょうにかい}",
+      "{耳鼻科|じびか}{医|い}"
+    ],
+    "explanation": "{皮膚|ひふ}の {病気|びょうき}を {診|み}る {医師|いし}だよ。was referred to で、その {人|ひと}を {紹介|しょうかい}されたと {読|よ}めるね。"
+  },
+  {
+    "id": "eigo-1374",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{手術室|しゅじゅつしつ}で「Pass me the scalpel.」{何|なに}を {手渡|てわた}す？",
+    "correct": "メス",
+    "wrong": [
+      "{注射器|ちゅうしゃき}",
+      "ピンセット",
+      "{聴診器|ちょうしんき}"
+    ],
+    "explanation": "{手術|しゅじゅつ}などで {使|つか}う {小|ちい}さくて {鋭|するど}い {刃物|はもの}だよ。{日本語|にほんご}では メスと {呼|よ}ばれるよ。"
+  },
+  {
+    "id": "eigo-1375",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「They put a splint on my arm.」{腕|うで}に {当|あ}てたのは？",
+    "correct": "{添え木|そえぎ}",
+    "wrong": [
+      "{冷|つめ}たい{湿布|しっぷ}",
+      "{体温計|たいおんけい}",
+      "{消毒|しょうどく}{用|よう}の{綿|めん}"
+    ],
+    "explanation": "けがを した {部分|ぶぶん}が {動|うご}かないように {支|ささ}える {板|いた}などの ことだよ。"
+  },
+  {
+    "id": "eigo-1376",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「The cap has a gold tassel.」{帽子|ぼうし}に {付|つ}いて いる {金色|きんいろ}の {飾|かざ}りは？",
+    "correct": "{糸|いと}を{束|たば}ねた{房|ふさ}",
+    "wrong": [
+      "{花|はな}の{刺|し}しゅう",
+      "{金属|きんぞく}の{留|と}め{金|がね}",
+      "{細|ほそ}い{革|かわ}ひも"
+    ],
+    "explanation": "{糸|いと}などを ひとまとめに して {垂|た}らした {飾|かざ}りだよ。{卒業式|そつぎょうしき}の {角帽|かくぼう}にも {付|つ}いているね。"
+  },
+  {
+    "id": "eigo-1377",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「There's mildew on the curtain.」{洗|あら}う {前|まえ}に {気付|きづ}いたのは？",
+    "correct": "カビ",
+    "wrong": [
+      "{染料|せんりょう}の{色|いろ}{落|お}ち",
+      "{縫い目|ぬいめ}のほつれ",
+      "{小|ちい}さな{虫食|むしく}い"
+    ],
+    "explanation": "{湿気|しっけ}の {多|おお}い {布|ぬの}などの {表面|ひょうめん}に {生|は}える カビの ことだよ。"
+  },
+  {
+    "id": "eigo-1378",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「He swung a scythe through the grass.」{振|ふ}った {道具|どうぐ}は？",
+    "correct": "{柄|え}の{長|なが}い{大鎌|おおがま}",
+    "wrong": [
+      "{枯れ草|かれくさ}を{集|あつ}める{熊手|くまで}",
+      "{木|き}を{割|わ}るおの",
+      "{小枝|こえだ}を{切|き}るはさみ"
+    ],
+    "explanation": "{長|なが}い {柄|え}に {大|おお}きく {曲|ま}がった {刃|は}が {付|つ}いていて、{立|た}ったまま {草|くさ}を {刈|か}れるよ。"
+  },
+  {
+    "id": "eigo-1379",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「Lift the latch before pushing the gate.」{最初|さいしょ}に {何|なに}を する？",
+    "correct": "{掛け金|かけがね}を{上|あ}げる",
+    "wrong": [
+      "{門|もん}を{持ち上|もちあ}げる",
+      "{門|もん}を{押|お}す",
+      "ちょうつがいを{外|はず}す"
+    ],
+    "explanation": "{門|もん}を {押|お}す {前|まえ}に、{扉|とびら}を {留|と}めている {掛け金|かけがね}を {持ち上|もちあ}げるんだね。"
+  },
+  {
+    "id": "eigo-1380",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{米国|べいこく}の {工作|こうさく}の {本|ほん}に「Clamp it in a vise.」{使|つか}うのは？",
+    "correct": "{万力|まんりき}",
+    "wrong": [
+      "のみ",
+      "かんな",
+      "{金|かな}づち"
+    ],
+    "explanation": "{材料|ざいりょう}を {両側|りょうがわ}から {挟|はさ}んで {固定|こてい}する {道具|どうぐ}だよ。{英国|えいこく}では vice とも {書|か}くよ。"
+  },
+  {
+    "id": "eigo-1381",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{左官|さかん}{職人|しょくにん}が「Pass me my trowel.」と {頼|たの}んだ。どれを {渡|わた}す？",
+    "correct": "{壁|かべ}を{塗|ぬ}るこて",
+    "wrong": [
+      "{板|いた}を{切|き}るのこぎり",
+      "{水平|すいへい}を{調|しら}べる{水準器|すいじゅんき}",
+      "くぎを{抜|ぬ}く{道具|どうぐ}"
+    ],
+    "explanation": "{壁|かべ}の {材料|ざいりょう}を のばして {表面|ひょうめん}を {平|たい}らに する、{平|ひら}たい {板|いた}の {付|つ}いた {道具|どうぐ}だよ。"
+  },
+  {
+    "id": "eigo-1382",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「My foot slipped out of the stirrup.」{乗馬|じょうば}{中|ちゅう}に {足|あし}が {外|はず}れたのは？",
+    "correct": "あぶみ",
+    "wrong": [
+      "{手綱|たづな}",
+      "くら",
+      "{腹帯|はらおび}"
+    ],
+    "explanation": "くらの {両側|りょうがわ}に {下|さ}がっていて、{乗|の}る {人|ひと}の {足|あし}を {支|ささ}える {輪|わ}だよ。"
+  },
+  {
+    "id": "eigo-1383",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{船|ふね}の {修理|しゅうり}で「The rudder is jammed.」{動|うご}かない {部品|ぶひん}は？",
+    "correct": "かじ",
+    "wrong": [
+      "いかり",
+      "{帆柱|ほばしら}",
+      "スクリュー"
+    ],
+    "explanation": "{船|ふね}の {向|む}きを {変|か}える {部品|ぶひん}だよ。jammed は {引っ掛|ひっか}かって {動|うご}かない {状態|じょうたい}だね。"
+  },
+  {
+    "id": "eigo-1384",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「a marine invertebrate」の {標本|ひょうほん}に {合|あ}うのは？",
+    "correct": "タコ",
+    "wrong": [
+      "マグロ",
+      "カエル",
+      "ミミズ"
+    ],
+    "explanation": "marine は {海|うみ}に すむこと。invertebrate は {背骨|せぼね}が ない {動物|どうぶつ}だよ。{二|ふた}つの {条件|じょうけん}で {絞|しぼ}ろう。"
+  },
+  {
+    "id": "eigo-1385",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{昆虫|こんちゅう}の {観察|かんさつ}{記録|きろく}に「a butterfly emerging from its chrysalis」。どこから {出|で}た？",
+    "correct": "さなぎ",
+    "wrong": [
+      "{卵|たまご}",
+      "{幼虫|ようちゅう}の{巣|す}",
+      "{落ち葉|おちば}の{下|した}"
+    ],
+    "explanation": "チョウが {成虫|せいちゅう}に なる {直前|ちょくぜん}の さなぎだよ。emerging from は {中|なか}から {出|で}てくる {様子|ようす}だね。"
+  },
+  {
+    "id": "eigo-1386",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「The signal is weak and intermittent.」{電波|でんぱ}の {状態|じょうたい}は？",
+    "correct": "{弱|よわ}く、{時々|ときどき}{途切|とぎ}れる",
+    "wrong": [
+      "{弱|よわ}いが{途切|とぎ}れない",
+      "{強|つよ}いが{途切|とぎ}れる",
+      "{強|つよ}く{途切|とぎ}れない"
+    ],
+    "explanation": "weak は「{弱|よわ}い」。さらに {途切|とぎ}れたり {戻|もど}ったりする ことも {伝|つた}えているよ。"
+  },
+  {
+    "id": "eigo-1387",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「Three wins, but only two consecutive.」○が{勝|か}ち、●が{負|ま}け。{並|なら}びは？",
+    "correct": "○○●○●",
+    "wrong": [
+      "●○○○●",
+      "○●○●○",
+      "○○○●●"
+    ],
+    "explanation": "{勝|か}ちは {合計|ごうけい}３{回|かい}。その うち {連続|れんぞく}したのは ２{回|かい}だけだよ。"
+  },
+  {
+    "id": "eigo-1388",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「Their approval was tacit.」{賛成|さんせい}を どう {示|しめ}した？",
+    "correct": "{暗黙|あんもく}のうちに",
+    "wrong": [
+      "{書類|しょるい}に{署名|しょめい}して",
+      "{大声|おおごえ}で{宣言|せんげん}して",
+      "{採決|さいけつ}で{手|て}を{挙|あ}げて"
+    ],
+    "explanation": "はっきり {口|くち}に {出|だ}さなくても、{態度|たいど}などから {暗黙|あんもく}の {了解|りょうかい}が あったと {読み取|よみと}れるよ。"
+  },
+  {
+    "id": "eigo-1389",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「The list is official but provisional.」この {一覧表|いちらんひょう}は？",
+    "correct": "{公式|こうしき}だが{仮|かり}のもの",
+    "wrong": [
+      "{非公式|ひこうしき}だが{確定|かくてい}した",
+      "{公式|こうしき}で{変更|へんこう}できない",
+      "{非公式|ひこうしき}の{下書|したが}き"
+    ],
+    "explanation": "{公式|こうしき}に {出|だ}された {表|ひょう}でも、まだ {暫定|ざんてい}{版|ばん}。{後|あと}で {変|か}わる {可能性|かのうせい}が あるよ。"
+  },
+  {
+    "id": "eigo-1390",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{審判|しんぱん}に「Remain impartial even if your team plays.」どうする？",
+    "correct": "{身内|みうち}が{出|で}ても{公平|こうへい}に",
+    "wrong": [
+      "{身内|みうち}には{厳|きび}しく",
+      "{身内|みうち}の{試合|しあい}は{辞退|じたい}",
+      "{身内|みうち}には{少|すこ}し{甘|あま}く"
+    ],
+    "explanation": "{自分|じぶん}の チームの {試合|しあい}でも、どちらにも {偏|かたよ}らずに {判定|はんてい}してねと {頼|たの}まれているよ。"
+  },
+  {
+    "id": "eigo-1391",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「Attendance is compulsory unless excused.」{欠席|けっせき}できるのは？",
+    "correct": "{許可|きょか}を{得|え}た{場合|ばあい}",
+    "wrong": [
+      "{許可|きょか}を{断|ことわ}られた{場合|ばあい}",
+      "{参加費|さんかひ}を{払|はら}わない{場合|ばあい}",
+      "いつでも{自由|じゆう}"
+    ],
+    "explanation": "compulsory は「{必須|ひっす}」。unless が {付|つ}いた {後|うし}ろは、{例外|れいがい}として {認|みと}められる {条件|じょうけん}だよ。"
+  },
+  {
+    "id": "eigo-1392",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「An unprecedented rise, but no record high.」{初|はじ}めてなのは？",
+    "correct": "{上|あ}がり{方|かた}の{大|おお}きさ",
+    "wrong": [
+      "{到達|とうたつ}した{最高値|さいこうち}",
+      "{値|あたい}が{下落|げらく}したこと",
+      "{値|あたい}が{横|よこ}ばいのこと"
+    ],
+    "explanation": "{前例|ぜんれい}が ないのは rise の ほう。{上|あ}がった {後|あと}の {値|あたい}は {最高記録|さいこうきろく}では ないよ。"
+  },
+  {
+    "id": "eigo-1393",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「The inn is notorious for its service.」どんな {宿|やど}？",
+    "correct": "{接客|せっきゃく}の{評判|ひょうばん}が{悪|わる}い",
+    "wrong": [
+      "{接客|せっきゃく}が{評判|ひょうばん}で{人気|にんき}",
+      "{接客|せっきゃく}はまだ{無名|むめい}",
+      "{部屋|へや}の{評判|ひょうばん}が{悪|わる}い"
+    ],
+    "explanation": "notorious は {悪|わる}い {意味|いみ}で {有名|ゆうめい}な こと。ここで {評判|ひょうばん}に なっているのは {接客|せっきゃく}だよ。"
+  },
+  {
+    "id": "eigo-1394",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「I'm dubious about the claim.」{主張|しゅちょう}への {態度|たいど}は？",
+    "correct": "{本当|ほんとう}かどうか{疑|うたが}う",
+    "wrong": [
+      "{確信|かくしん}を{持|も}って{支持|しじ}",
+      "{間違|まちが}いと{断定|だんてい}",
+      "{意味|いみ}を{理解|りかい}できない"
+    ],
+    "explanation": "{本当|ほんとう}かな、と {疑|うたが}いを {持|も}っているんだ。うそだと {決|き}め{付|つ}けた わけでは ないよ。"
+  },
+  {
+    "id": "eigo-1395",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「an involuntary movement of the eyelid」。まぶたは？",
+    "correct": "{勝手|かって}に{動|うご}いた",
+    "wrong": [
+      "{合図|あいず}のために{動|うご}かした",
+      "{動|うご}かそうにも{動|うご}かない",
+      "{手|て}で{無理|むり}に{動|うご}かされた"
+    ],
+    "explanation": "{自分|じぶん}で そうしようと {思|おも}わないのに、{体|からだ}が {動|うご}いたんだね。"
+  },
+  {
+    "id": "eigo-1396",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{化学|かがく}の {実験|じっけん}で「Use an inert gas.」どんな {気体|きたい}を {選|えら}ぶ？",
+    "correct": "{反応|はんのう}しにくい",
+    "wrong": [
+      "{燃|も}えやすい",
+      "{色|いろ}がない",
+      "{空気|くうき}より{軽|かる}い"
+    ],
+    "explanation": "ほかの {物質|ぶっしつ}と {化学反応|かがくはんのう}を {起|お}こしにくい {気体|きたい}。{見た目|みため}や {重|おも}さでは {選|えら}べないよ。"
+  },
+  {
+    "id": "eigo-1397",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「The seeds are dormant, not dead.」{種|たね}の {状態|じょうたい}は？",
+    "correct": "{生|い}きて{休眠|きゅうみん}{中|ちゅう}",
+    "wrong": [
+      "{土|つち}の{中|なか}で{発芽|はつが}{中|ちゅう}",
+      "すでに{枯|か}れた",
+      "{今|いま}{盛|さか}んに{成長|せいちょう}{中|ちゅう}"
+    ],
+    "explanation": "{生|い}きているけれど、すぐには {芽|め}を {出|だ}さない {休眠|きゅうみん}{状態|じょうたい}だよ。"
+  },
+  {
+    "id": "eigo-1398",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「The judge's choice seemed arbitrary.」{何|なに}を {疑|うたが}われた？",
+    "correct": "{気|き}まぐれで{決|き}めた",
+    "wrong": [
+      "{規則|きそく}に{縛|しば}られすぎた",
+      "{採決|さいけつ}に{時間|じかん}をかけた",
+      "{全員|ぜんいん}の{意見|いけん}に{従|したが}った"
+    ],
+    "explanation": "きちんとした {理由|りゆう}や {基準|きじゅん}が なく、{好|す}き{勝手|かって}に {決|き}めたように {見|み}えたんだ。"
+  },
+  {
+    "id": "eigo-1399",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「Money helps but isn't indispensable.」{お金|おかね}は {必要|ひつよう}？",
+    "correct": "{役立|やくだ}つがなくてもよい",
+    "wrong": [
+      "なければ{絶対|ぜったい}に{無理|むり}",
+      "{全|まった}く{役に立|やくにた}たない",
+      "{使|つか}ってはいけない"
+    ],
+    "explanation": "indispensable は「{欠|か}かせない」。それを isn't で {打ち消|うちけ}したんだね。"
+  },
+  {
+    "id": "eigo-1400",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「He exploded.」が けんか{中|ちゅう}の figurative な {表現|ひょうげん}なら、{彼|かれ}は？",
+    "correct": "{激|はげ}しく{怒|おこ}った",
+    "wrong": [
+      "{体|からだ}が{爆発|ばくはつ}した",
+      "{爆発音|ばくはつおん}を{聞|き}いた",
+      "{爆発|ばくはつ}を{止|と}めた"
+    ],
+    "explanation": "たとえとして {読|よ}むんだ。{爆発|ばくはつ}した ように {一気|いっき}に {怒|いか}りが {噴き出|ふきだ}したよ。"
+  },
+  {
+    "id": "eigo-1401",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「Find the reciprocal of two thirds.」{求|もと}める {数|かず}は？",
+    "correct": "２{分|ぶん}の３",
+    "wrong": [
+      "３{分|ぶん}の２",
+      "３{分|ぶん}の１",
+      "６{分|ぶん}の１"
+    ],
+    "explanation": "{算数|さんすう}では {逆数|ぎゃくすう}の こと。３{分|ぶん}の２の {分子|ぶんし}と {分母|ぶんぼ}を {入れ替|いれか}えるよ。"
+  },
+  {
+    "id": "eigo-1402",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「Double the numerator of 3/5.」ほかを {変|か}えないと {答|こた}えは？",
+    "correct": "５{分|ぶん}の６",
+    "wrong": [
+      "１０{分|ぶん}の３",
+      "１０{分|ぶん}の６",
+      "３{分|ぶん}の５"
+    ],
+    "explanation": "{分数|ぶんすう}の {上|うえ}に {書|か}く {分子|ぶんし}の こと。３だけを ２{倍|ばい}して６に するよ。"
+  },
+  {
+    "id": "eigo-1403",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「Find the median of 2, 4, 6, 12.」{答|こた}えの {数|かず}は？",
+    "correct": "５",
+    "wrong": [
+      "６",
+      "４",
+      "１０"
+    ],
+    "explanation": "median は {中央値|ちゅうおうち}。４{個|こ}なら、{真ん中|まんなか}の ２{個|こ}である４と６の {平均|へいきん}を {取|と}って５だよ。"
+  },
+  {
+    "id": "eigo-1404",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「Draw a line perpendicular to AB.」{交|まじ}わる {角度|かくど}は？",
+    "correct": "９０{度|ど}",
+    "wrong": [
+      "３０{度|ど}",
+      "４５{度|ど}",
+      "６０{度|ど}"
+    ],
+    "explanation": "２{本|ほん}が {垂直|すいちょく}に {交|まじ}わる ように {引|ひ}くんだ。できるのは {直角|ちょっかく}だよ。"
+  },
+  {
+    "id": "eigo-1405",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「Measure the circumference of the wheel.」どこを {測|はか}る？",
+    "correct": "{外側|そとがわ}を{一周|いっしゅう}した{長|なが}さ",
+    "wrong": [
+      "{中心|ちゅうしん}から{端|はじ}まで",
+      "{中心|ちゅうしん}を{通|とお}る{端|はじ}から{端|はじ}",
+      "{車輪|しゃりん}の{幅|はば}"
+    ],
+    "explanation": "{円|えん}の {周|まわ}りの {長|なが}さだよ。{直径|ちょっけい}を {測|はか}るなら {中心|ちゅうしん}を {通|とお}る {直線|ちょくせん}になるね。"
+  },
+  {
+    "id": "eigo-1406",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「two isotopes of carbon」。{炭素|たんそ}の {二|ふた}つの {原子|げんし}は？",
+    "correct": "{中性子|ちゅうせいし}の{数|かず}が{違|ちが}う",
+    "wrong": [
+      "{陽子|ようし}の{数|かず}が{違|ちが}う",
+      "{元素|げんそ}の{種類|しゅるい}が{違|ちが}う",
+      "{原子番号|げんしばんごう}が{違|ちが}う"
+    ],
+    "explanation": "isotope は {同位体|どういたい}。{陽子|ようし}の {数|かず}が {同|おな}じでも、{中性子|ちゅうせいし}の {数|かず}が {違|ちが}う {原子|げんし}が あるよ。"
+  },
+  {
+    "id": "eigo-1407",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「Raise the exponent from 2 to 3.」５の２{乗|じょう}は どうなる？",
+    "correct": "５の３{乗|じょう}",
+    "wrong": [
+      "３の５{乗|じょう}",
+      "６の２{乗|じょう}",
+      "５の２{乗|じょう}に３を{足|た}す"
+    ],
+    "explanation": "{同|おな}じ {数|かず}を {何回|なんかい} {かけ合|かけあ}わせるかを {示|しめ}す {指数|しすう}だよ。５は そのままだね。"
+  },
+  {
+    "id": "eigo-1408",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「adding weight without changing buoyancy」。{変|か}わらない {力|ちから}は？",
+    "correct": "{浮力|ふりょく}",
+    "wrong": [
+      "{重力|じゅうりょく}",
+      "{摩擦力|まさつりょく}",
+      "{磁力|じりょく}"
+    ],
+    "explanation": "{重|おも}さを {足|た}しても、{水|みず}などが {物|もの}を {浮|う}かせようと {押し上|おしあ}げる {力|ちから}は {変|か}えないという {条件|じょうけん}だよ。"
+  },
+  {
+    "id": "eigo-1409",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「Stress the second syllable in banana.」{強|つよ}く {読|よ}む {所|ところ}は？",
+    "correct": "{真ん中|まんなか}の na",
+    "wrong": [
+      "{最初|さいしょ}の ba",
+      "{最後|さいご}の na",
+      "{全部|ぜんぶ}を{同|おな}じ{強|つよ}さで"
+    ],
+    "explanation": "syllable は {発音|はつおん}の まとまりである {音節|おんせつ}。ba・na・na と {区切|くぎ}った ２{番目|ばんめ}だよ。"
+  },
+  {
+    "id": "eigo-1410",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{英語|えいご}の {詩|し}で「alliteration」が {目立|めだ}つ {組み合|くみあ}わせは？",
+    "correct": "wild winds",
+    "wrong": [
+      "light night",
+      "blue sky",
+      "cold ice"
+    ],
+    "explanation": "{語|ご}の {初|はじ}めの {音|おと}を そろえる {頭韻|とういん}だよ。wild と winds は {同|おな}じ {音|おと}で {始|はじ}まるね。"
+  },
+  {
+    "id": "eigo-1411",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「NASA is an acronym.」この {呼び名|よびな}で {注目|ちゅうもく}する {点|てん}は？",
+    "correct": "{頭文字|かしらもじ}を{組み合|くみあ}わせた",
+    "wrong": [
+      "つづりを{逆|ぎゃく}にした",
+      "２{語|ご}をそのまま{重|かさ}ねた",
+      "{人|ひと}の{姓|せい}を{使|つか}った"
+    ],
+    "explanation": "{長|なが}い {名前|なまえ}の {頭文字|かしらもじ}を {集|あつ}め、{一|ひと}つの {単語|たんご}の ように {読|よ}む {略語|りゃくご}だよ。"
+  },
+  {
+    "id": "eigo-1412",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「Apply the glaze before firing.」{陶芸|とうげい}で {塗|ぬ}るのは？",
+    "correct": "うわぐすり",
+    "wrong": [
+      "{つや出|つやだ}し{用|よう}の{油|あぶら}",
+      "{接着剤|せっちゃくざい}",
+      "{型|かた}を{外|はず}すための{油|あぶら}"
+    ],
+    "explanation": "{焼|や}くと {表面|ひょうめん}で ガラスのように なる {材料|ざいりょう}だよ。firing は ここでは {焼き物|やきもの}を {焼|や}くことだね。"
+  },
+  {
+    "id": "eigo-1413",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{工房|こうぼう}の {案内|あんない}に「a wood-fired kiln」。{何|なに}の {説明|せつめい}？",
+    "correct": "{薪|たきぎ}で{熱|ねっ}する{窯|かま}",
+    "wrong": [
+      "{木|き}で{作|つく}ったろくろ",
+      "{木|き}の{粉|こな}を{作|つく}る{機械|きかい}",
+      "{木材|もくざい}を{保管|ほかん}する{倉庫|そうこ}"
+    ],
+    "explanation": "kiln は {焼き物|やきもの}などに {使|つか}う {窯|かま}。wood-fired は {木|き}を {燃料|ねんりょう}に するという {意味|いみ}だよ。"
+  },
+  {
+    "id": "eigo-1414",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「The map was drawn on parchment.」{地図|ちず}を {描|えが}いた {素材|そざい}は？",
+    "correct": "{動物|どうぶつ}の{皮|かわ}で{作|つく}った{紙|かみ}",
+    "wrong": [
+      "{草|くさ}の{茎|くき}で{作|つく}った{紙|かみ}",
+      "{薄|うす}く{削|けず}った{木|き}の{板|いた}",
+      "{麻糸|あさいと}で{織|お}った{布|ぬの}"
+    ],
+    "explanation": "{羊|ひつじ}や ヤギなどの {皮|かわ}を {薄|うす}く {加工|かこう}した {羊皮紙|ようひし}だよ。"
+  },
+  {
+    "id": "eigo-1415",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「She works at a loom.」{工房|こうぼう}で {動|うご}かしているのは？",
+    "correct": "{織|お}り{機|き}",
+    "wrong": [
+      "{糸車|いとぐるま}",
+      "ミシン",
+      "{印刷機|いんさつき}"
+    ],
+    "explanation": "{布|ぬの}を {織|お}る {機械|きかい}だよ。{糸|いと}そのものを {作|つく}る {糸車|いとぐるま}とは {役割|やくわり}が {違|ちが}うね。"
+  },
+  {
+    "id": "eigo-1416",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{絵の具|えのぐ}の {説明|せつめい}で「the pigment in this paint」。{指|さ}しているのは？",
+    "correct": "{色|いろ}を{出|だ}す{顔料|がんりょう}",
+    "wrong": [
+      "{粉|こな}を{固|かた}めるのり",
+      "{薄|うす}めるための{油|あぶら}",
+      "{表面|ひょうめん}を{守|まも}るニス"
+    ],
+    "explanation": "{絵の具|えのぐ}に {色|いろ}を {付|つ}ける {細|こま}かい {粉|こな}だよ。{混|ま}ぜる {油|あぶら}や のりと {区別|くべつ}しよう。"
+  },
+  {
+    "id": "eigo-1417",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「Remove the pistil, not the petals.」{花|はな}から {取り除|とりのぞ}くのは？",
+    "correct": "めしべ",
+    "wrong": [
+      "{花|はな}びら",
+      "おしべ",
+      "がく"
+    ],
+    "explanation": "pistil が めしべ、petals は {花|はな}びらだよ。{残|のこ}すほうと {取り違|とりちが}えないようにね。"
+  },
+  {
+    "id": "eigo-1418",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「The species is an omnivore.」{食べ物|たべもの}の {選び方|えらびかた}に {合|あ}うのは？",
+    "correct": "{木の実|きのみ}も{虫|むし}も{食|た}べる",
+    "wrong": [
+      "{木の実|きのみ}だけを{食|た}べる",
+      "ほかの{動物|どうぶつ}だけ{食|た}べる",
+      "{草|くさ}の{葉|は}だけ{食|た}べる"
+    ],
+    "explanation": "{植物|しょくぶつ}も {動物|どうぶつ}も {食|た}べる {雑食|ざっしょく}の {生き物|いきもの}の ことだよ。"
+  },
+  {
+    "id": "eigo-1419",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「She chose to abstain from voting.」{採決|さいけつ}での {行動|こうどう}は？",
+    "correct": "{投票|とうひょう}を{控|ひか}えた",
+    "wrong": [
+      "{反対票|はんたいひょう}を{投|とう}じた",
+      "{賛成票|さんせいひょう}を{投|とう}じた",
+      "{採決|さいけつ}を{中止|ちゅうし}させた"
+    ],
+    "explanation": "abstain from は「〜を {控|ひか}える」。{投票|とうひょう}しない ことを {自分|じぶん}で {選|えら}んだんだ。"
+  },
+  {
+    "id": "eigo-1420",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「The city may revoke the permit.」{市|し}が するかもしれない ことは？",
+    "correct": "{許可|きょか}の{取り消|とりけ}し",
+    "wrong": [
+      "{許可|きょか}の{期間|きかん}{延長|えんちょう}",
+      "{許可証|きょかしょう}の{再発行|さいはっこう}",
+      "{申請|しんせい}の{受け付|うけつ}け"
+    ],
+    "explanation": "すでに {出|だ}した {許可|きょか}を {取り消|とりけ}すことだよ。may なので まだ {確定|かくてい}していないね。"
+  },
+  {
+    "id": "eigo-1421",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「The talks precede the vote.」{予定|よてい}の {順序|じゅんじょ}は？",
+    "correct": "{話し合|はなしあ}いの{後|のち}に{投票|とうひょう}",
+    "wrong": [
+      "{投票|とうひょう}の{後|のち}に{話し合|はなしあ}い",
+      "{二|ふた}つを{同時|どうじ}に{開始|かいし}",
+      "{話し合|はなしあ}いで{投票|とうひょう}を{中止|ちゅうし}"
+    ],
+    "explanation": "{主語|しゅご}の {出来事|できごと}が {相手|あいて}より {前|まえ}に {来|く}るよ。ここでは {話し合|はなしあ}いが {先|さき}だね。"
+  },
+  {
+    "id": "eigo-1422",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「This falls outside our jurisdiction.」{役所|やくしょ}が {扱|あつか}えない {理由|りゆう}は？",
+    "correct": "{管轄|かんかつ}の{範囲外|はんいがい}だ",
+    "wrong": [
+      "{申請|しんせい}{期限|きげん}を{過|す}ぎた",
+      "{窓口|まどぐち}が{閉|し}まった",
+      "{予算|よさん}を{使い切|つかいき}った"
+    ],
+    "explanation": "{役所|やくしょ}に {認|みと}められた {権限|けんげん}が {及|およ}ぶ {範囲|はんい}を {超|こ}えているんだね。"
+  },
+  {
+    "id": "eigo-1423",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「They will impose a tax on imports.」{税金|ぜいきん}は どうなる？",
+    "correct": "{輸入品|ゆにゅうひん}に{課|か}す",
+    "wrong": [
+      "{輸入品|ゆにゅうひん}には{免除|めんじょ}",
+      "{輸出品|ゆしゅつひん}に{課|か}す",
+      "{輸出品|ゆしゅつひん}には{免除|めんじょ}"
+    ],
+    "explanation": "impose は {税|ぜい}などを {課|か}すこと。{対象|たいしょう}は {外国|がいこく}から {入|はい}ってくる imports だよ。"
+  },
+  {
+    "id": "eigo-1424",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「You may retain a copy, but return the original.」{手元|てもと}に {残|のこ}せるのは？",
+    "correct": "{写|うつ}しだけ",
+    "wrong": [
+      "{原本|げんぽん}だけ",
+      "{原本|げんぽん}も{写|うつ}しも",
+      "どちらも{残|のこ}せない"
+    ],
+    "explanation": "retain は そのまま {持|も}っておく こと。{原本|げんぽん}は {返|かえ}し、{写|うつ}しは {保管|ほかん}できるね。"
+  },
+  {
+    "id": "eigo-1425",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「Do not disclose the source.」{記者|きしゃ}が {守|まも}るべき ことは？",
+    "correct": "{情報源|じょうほうげん}を{明|あ}かさない",
+    "wrong": [
+      "{記事|きじ}を{書き直|かきなお}さない",
+      "{情報源|じょうほうげん}を{疑|うたが}わない",
+      "{取材|しゅざい}{記録|きろく}を{残|のこ}さない"
+    ],
+    "explanation": "disclose は {隠|かく}れていた ことを {明|あき}らかに する {意味|いみ}。{情報|じょうほう}の {出|で}どころを {伏|ふ}せるんだ。"
+  },
+  {
+    "id": "eigo-1426",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「We lack a quorum.」{会議|かいぎ}で {決議|けつぎ}に {進|すす}めない {理由|りゆう}は？",
+    "correct": "{出席者|しゅっせきしゃ}の{数|かず}が{足|た}りない",
+    "wrong": [
+      "{賛成票|さんせいひょう}が{半数|はんすう}に{届|とど}かない",
+      "{議案|ぎあん}を{誰|だれ}も{出|だ}していない",
+      "{司会者|しかいしゃ}が{決|き}まらない"
+    ],
+    "explanation": "{会議|かいぎ}や {議決|ぎけつ}を {成立|せいりつ}させるのに {必要|ひつよう}な {最低|さいてい}の {人数|にんずう}を {定足数|ていそくすう}と {呼|よ}ぶよ。"
+  },
+  {
+    "id": "eigo-1427",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{裁判|さいばん}の「the jury's verdict」。{陪審員|ばいしんいん}が {出|だ}した ものは？",
+    "correct": "{評決|ひょうけつ}",
+    "wrong": [
+      "{証拠品|しょうこひん}",
+      "{質問状|しつもんじょう}",
+      "{逮捕状|たいほじょう}"
+    ],
+    "explanation": "{陪審員|ばいしんいん}たちが {話し合|はなしあ}って、{有罪|ゆうざい}か どうか などを {決|き}めた {結論|けつろん}だよ。"
+  },
+  {
+    "id": "eigo-1428",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{民事裁判|みんじさいばん}で「the plaintiff」。{誰|だれ}の こと？",
+    "correct": "{訴|うった}えを{起|お}こした{人|ひと}",
+    "wrong": [
+      "{訴|うった}えられた{人|ひと}",
+      "{判決|はんけつ}を{下|くだ}す{人|ひと}",
+      "{証言|しょうげん}に{来|き}た{人|ひと}"
+    ],
+    "explanation": "{裁判所|さいばんしょ}に {訴|うった}え{出|で}た {人|ひと}を {日本語|にほんご}では {原告|げんこく}と {呼|よ}ぶよ。"
+  },
+  {
+    "id": "eigo-1429",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{証人|しょうにん}が「charged with perjury」。{何|なに}を した {疑|うたが}い？",
+    "correct": "{誓|ちか}った{上|うえ}でうそを{証言|しょうげん}",
+    "wrong": [
+      "{他人|たにん}の{金|かね}を{使い込|つかいこ}み",
+      "{文書|ぶんしょ}を{偽造|ぎぞう}した",
+      "{裁判|さいばん}への{出席|しゅっせき}を{断|ことわ}った"
+    ],
+    "explanation": "{法廷|ほうてい}などで {真実|しんじつ}を {話|はな}すと {誓|ちか}いながら、わざと うそを {述|の}べる {偽証|ぎしょう}の ことだよ。"
+  },
+  {
+    "id": "eigo-1430",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{条約|じょうやく}が「signed but awaiting ratification」。どこまで {進|すす}んだ？",
+    "correct": "{署名|しょめい}{済|ず}みで{批准|ひじゅん}{待|ま}ち",
+    "wrong": [
+      "{批准|ひじゅん}{済|ず}みで{署名|しょめい}{待|ま}ち",
+      "{交渉|こうしょう}{開始|かいし}を{待|ま}っている",
+      "{署名|しょめい}も{批准|ひじゅん}も{済|す}んだ"
+    ],
+    "explanation": "{署名|しょめい}は {済|す}んだよ。{その後|そのご}、{国|くに}が {正式|せいしき}に {認|みと}める {手続|てつづ}きを {待|ま}っているんだ。"
+  },
+  {
+    "id": "eigo-1431",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「He used land as collateral.」{お金|おかね}を {借|か}りたとき、{土地|とち}は？",
+    "correct": "{担保|たんぽ}にした",
+    "wrong": [
+      "{売却|ばいきゃく}した",
+      "{寄付|きふ}した",
+      "{借|か}りた{金|かね}で{買|か}った"
+    ],
+    "explanation": "{借|か}りた {お金|おかね}を {返|かえ}せない {場合|ばあい}に {備|そな}えて、{土地|とち}を {保証|ほしょう}として {差し出|さしだ}したんだね。"
+  },
+  {
+    "id": "eigo-1432",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「The company paid its creditors.」{お金|おかね}を {受け取|うけと}ったのは？",
+    "correct": "{会社|かいしゃ}に{債権|さいけん}がある{側|がわ}",
+    "wrong": [
+      "{会社|かいしゃ}から{お金|おかね}を{借|か}りた{側|がわ}",
+      "{会社|かいしゃ}の{新入社員|しんにゅうしゃいん}",
+      "{会社|かいしゃ}の{顧客|こきゃく}{全員|ぜんいん}"
+    ],
+    "explanation": "creditor は {代金|だいきん}などを {受け取|うけと}る {権利|けんり}を {持|も}つ {側|がわ}。{支払|しはら}う {義務|ぎむ}が ある {側|がわ}と {区別|くべつ}しよう。"
+  },
+  {
+    "id": "eigo-1433",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「The treasurer admitted embezzlement.」{会計係|かいけいがかり}が {認|みと}めたのは？",
+    "correct": "{預|あず}かった{お金|おかね}の{横領|おうりょう}",
+    "wrong": [
+      "{領収書|りょうしゅうしょ}の{偽造|ぎぞう}",
+      "{計算上|けいさんじょう}のミス",
+      "{会費|かいひ}の{払|はら}い{忘|わす}れ"
+    ],
+    "explanation": "{管理|かんり}を {任|まか}された {お金|おかね}などを、{自分|じぶん}の ものに してしまう ことだよ。"
+  },
+  {
+    "id": "eigo-1434",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「a budget surplus」で {年度|ねんど}が {終|お}わった。{収支|しゅうし}は？",
+    "correct": "{黒字|くろじ}",
+    "wrong": [
+      "{赤字|あかじ}",
+      "ちょうど{同額|どうがく}",
+      "まだ{不明|ふめい}"
+    ],
+    "explanation": "{使|つか}った {お金|おかね}より {入|はい}った {お金|おかね}の ほうが {多|おお}く、{余|あま}りが {出|で}たんだね。"
+  },
+  {
+    "id": "eigo-1435",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「a partial exemption from tuition」。{学費|がくひ}は どうなる？",
+    "correct": "{一部|いちぶ}{免除|めんじょ}になる",
+    "wrong": [
+      "{全額|ぜんがく}{免除|めんじょ}になる",
+      "{全額|ぜんがく}を{後|あと}で{払|はら}う",
+      "{一部|いちぶ}を{前払|まえばら}いする"
+    ],
+    "explanation": "exemption は {払|はら}う {義務|ぎむ}を {免|まぬか}れる こと。partial が {付|つ}くから {一部|いちぶ}だけだよ。"
+  },
+  {
+    "id": "eigo-1436",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「a government subsidy, not a loan」。{何|なに}を {受け取|うけと}った？",
+    "correct": "{政府|せいふ}からの{助成金|じょせいきん}",
+    "wrong": [
+      "{銀行|ぎんこう}からの{融資|ゆうし}",
+      "{政府|せいふ}からの{借金|しゃっきん}",
+      "{政府|せいふ}への{寄付|きふ}の{領収書|りょうしゅうしょ}"
+    ],
+    "explanation": "{活動|かつどう}を {助|たす}ける ための {お金|おかね}だよ。{返|かえ}す {約束|やくそく}で {借|か}りた {お金|おかね}では ないんだね。"
+  },
+  {
+    "id": "eigo-1437",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「Add a bibliography after the last chapter.」{最後|さいご}の{章|しょう}の {後|あと}に {何|なに}を {足|た}す？",
+    "correct": "{参考文献|さんこうぶんけん}の{一覧|いちらん}",
+    "wrong": [
+      "{本文|ほんぶん}の{要約|ようやく}",
+      "{著者|ちょしゃ}の{略歴|りゃくれき}",
+      "{専門用語|せんもんようご}の{説明|せつめい}"
+    ],
+    "explanation": "{本|ほん}や {論文|ろんぶん}を {書|か}くときに {参考|さんこう}にした {資料|しりょう}の {名前|なまえ}などを {並|なら}べた ものだよ。"
+  },
+  {
+    "id": "eigo-1438",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{英語|えいご}の {作文|さくぶん}で「Use a simile.」たとえ{方|かた}が {合|あ}うのは？",
+    "correct": "{雲|くも}は{綿|わた}のようだ",
+    "wrong": [
+      "{雲|くも}は{空|そら}の{綿|わた}だ",
+      "{雲|くも}が{広|ひろ}がった",
+      "{雲|くも}は{大|おお}きく{白|しろ}い"
+    ],
+    "explanation": "「〜のようだ」と {何|なに}かに たとえる {直喩|ちょくゆ}だよ。{英語|えいご}では like や as などを {使|つか}うよ。"
+  },
+  {
+    "id": "eigo-1439",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{新聞|しんぶん}で「a brief obituary for the poet」を {読|よ}んだ。{詩人|しじん}に {関|かん}する どんな {記事|きじ}？",
+    "correct": "{亡|な}くなった{知|し}らせ",
+    "wrong": [
+      "{新作|しんさく}の{書評|しょひょう}",
+      "{受賞|じゅしょう}の{知|し}らせ",
+      "{休筆|きゅうひつ}の{理由|りゆう}"
+    ],
+    "explanation": "{亡|な}くなった {人|ひと}の {生涯|しょうがい}や {業績|ぎょうせき}などを {紹介|しょうかい}する {記事|きじ}だよ。brief は {短|みじか}いという {意味|いみ}だね。"
+  },
+  {
+    "id": "eigo-1440",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "{歴史|れきし}の {本|ほん}で「an armistice, not a peace treaty」。{何|なに}が {結|むす}ばれた？",
+    "correct": "{休戦|きゅうせん}の{取り決|とりき}め",
+    "wrong": [
+      "{正式|せいしき}な{講和条約|こうわじょうやく}",
+      "{軍事同盟|ぐんじどうめい}",
+      "{貿易協定|ぼうえききょうてい}"
+    ],
+    "explanation": "ひとまず {戦|たたか}いを {止|と}める {合意|ごうい}だよ。{戦争|せんそう}の {終結|しゅうけつ}を {決|き}める {講和条約|こうわじょうやく}と {区別|くべつ}しているね。"
+  },
+  {
+    "id": "eigo-1441",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「a conifer that sheds all its needles in autumn」。どんな {木|き}？",
+    "correct": "{落葉性|らくようせい}の{針葉樹|しんようじゅ}",
+    "wrong": [
+      "{落葉性|らくようせい}の{広葉樹|こうようじゅ}",
+      "{常緑|じょうりょく}の{針葉樹|しんようじゅ}",
+      "{常緑|じょうりょく}の{広葉樹|こうようじゅ}"
+    ],
+    "explanation": "conifer は {針葉樹|しんようじゅ}。{針|はり}のような {葉|は}を {落|お}とす カラマツなどが {当|あ}てはまるよ。"
+  },
+  {
+    "id": "eigo-1442",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「a crack in the left hind hoof」。{馬|うま}の どこに ひびが {入|はい}った？",
+    "correct": "{左|ひだり}{後|うし}ろ{脚|あし}のひづめ",
+    "wrong": [
+      "{左前|ひだりまえ}{脚|あし}のひづめ",
+      "{右|みぎ}{後|うし}ろ{脚|あし}のひづめ",
+      "{左|ひだり}{後|うし}ろ{脚|あし}の{膝|ひざ}"
+    ],
+    "explanation": "hind は {後|うし}ろの、hoof は {硬|かた}い ひづめの こと。{左|ひだり}の {後|うし}ろ{脚|あし}の {先|さき}を {調|しら}べるよ。"
+  },
+  {
+    "id": "eigo-1443",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「Light delayed germination.」{光|ひかり}を {当|あ}てると {何|なに}が {遅|おく}れた？",
+    "correct": "{種|たね}から{芽|め}が{出|で}ること",
+    "wrong": [
+      "つぼみが{開|ひら}くこと",
+      "{果実|かじつ}が{熟|じゅく}すこと",
+      "{花粉|かふん}が{運|はこ}ばれること"
+    ],
+    "explanation": "{種|たね}の {中|なか}の {小|ちい}さな {植物|しょくぶつ}が {育|そだ}ち{始|はじ}める {発芽|はつが}の こと。delayed なので {遅|おそ}くなったんだね。"
+  },
+  {
+    "id": "eigo-1444",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「a fortnight and three more days」。{旅行|りょこう}の{日数|にっすう}は？",
+    "correct": "１７{日間|にちかん}",
+    "wrong": [
+      "{１０日間|とおかかん}",
+      "１５{日間|にちかん}",
+      "{２４日間|にじゅうよっかかん}"
+    ],
+    "explanation": "{英国|えいこく}などで {使|つか}う fortnight は ２{週間|しゅうかん}、つまり{１４日間|じゅうよっかかん}。さらに{３日|みっか}を {足|た}すよ。"
+  },
+  {
+    "id": "eigo-1445",
+    "genre": "eigo",
+    "stars": 5,
+    "text": "「a canal for irrigation, not transport」。{水路|すいろ}を {造|つく}る {主|おも}な {目的|もくてき}は？",
+    "correct": "{田畑|たはた}に{水|みず}を{引|ひ}く",
+    "wrong": [
+      "{船|ふね}で{作物|さくもつ}を{運|はこ}ぶ",
+      "{田畑|たはた}の{余分|よぶん}な{水|みず}を{抜|ぬ}く",
+      "{生活排水|せいかつはいすい}を{流|なが}す"
+    ],
+    "explanation": "{農地|のうち}に {水|みず}を {送|おく}る {灌漑|かんがい}の ことだよ。{船|ふね}での {輸送|ゆそう}や、{余分|よぶん}な {水|みず}を {抜|ぬ}く {排水|はいすい}とは {違|ちが}うよ。"
   }
 ]

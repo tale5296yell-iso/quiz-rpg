@@ -1,0 +1,3362 @@
+[
+  {
+    "draftId": "draft-ikimono-9101",
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "「{孫太郎虫|まごたろうむし}」と {呼|よ}ばれるのは、どの {昆虫|こんちゅう}の {幼虫|ようちゅう}？",
+    "correct": "ヘビトンボ",
+    "wrong": [
+      "ウスバカゲロウ",
+      "カワゲラ",
+      "ギンヤンマ"
+    ],
+    "explanation": "{幼虫|ようちゅう}の ときに {別名|べつめい}が ある {虫|むし}は ほかにも いるよ。ウスバカゲロウの {幼虫|ようちゅう}は アリジゴクだよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2231270,2231260,2035920,1225980 https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-ikimono-9102",
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "{人体|じんたい}の {骨格|こっかく}で「{鋤骨|じょこつ}」を {探|さが}すよ。どこを {見|み}れば いい？",
+    "correct": "{頭|あたま}",
+    "wrong": [
+      "{手首|てくび}",
+      "{腰|こし}",
+      "{足首|あしくび}"
+    ],
+    "explanation": "{頭蓋骨|ずがいこつ}を {作|つく}る {骨|ほね}の {一|ひと}つだよ。{足首|あしくび}に あるのは「{距骨|きょこつ}」という {骨|ほね}なんだ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2151520,1450780,1870520 https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-ikimono-9103",
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "{野生|やせい}の レースオオトカゲが {暮|く}らす {地域|ちいき}は？",
+    "correct": "オーストラリア{東部|とうぶ}",
+    "wrong": [
+      "アフリカ{南部|なんぶ}",
+      "インドネシア{東部|とうぶ}",
+      "マダガスカル{北部|ほくぶ}"
+    ],
+    "explanation": "レースモニターとも {呼|よ}ばれる {肉食|にくしょく}の トカゲだよ。{同|おな}じ {仲間|なかま}でも サバンナオオトカゲは アフリカに すむんだ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2785310,2557250,2556880 https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-ikimono-9104",
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "{植物図鑑|しょくぶつずかん}で モミジガサを {探|さが}すよ。どの {科|か}の ページに ある？",
+    "correct": "キク{科|か}",
+    "wrong": [
+      "ウコギ{科|か}",
+      "セリ{科|か}",
+      "サトイモ{科|か}"
+    ],
+    "explanation": "ヒマワリも {同|おな}じ {科|か}の {仲間|なかま}なんだ。{学名|がくめい}で この {科|か}を Asteraceae と {書|か}くよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2536360,2216840,2065720,2456760,2167880 https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-ikimono-9105",
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "{北海道|ほっかいどう}の エゾモモンガは、どの {動物|どうぶつ}の {亜種|あしゅ}？",
+    "correct": "タイリクモモンガ",
+    "wrong": [
+      "ニホンモモンガ",
+      "アメリカモモンガ",
+      "フクロモモンガ"
+    ],
+    "explanation": "{同|おな}じ {種|しゅ}の {中|なか}で、すむ {地域|ちいき}に よって {特徴|とくちょう}の {違|ちが}う {集団|しゅうだん}を {亜種|あしゅ}として {分|わ}けることが あるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2209830,2209840,1012680,2209820,2209860 https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-ikimono-9106",
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "{日本|にほん}の {海|うみ}に すむ {小|ちい}さな {魚|さかな}で、{学名|がくめい}が Eviota masudai なのは？",
+    "correct": "アカイソハゼ",
+    "wrong": [
+      "ミナミイソハゼ",
+      "シボリイソハゼ",
+      "ハナグロイソハゼ"
+    ],
+    "explanation": "どれも {学名|がくめい}の {始|はじ}めは Eviota だよ。ミナミイソハゼなら、その {後|あと}に japonica が {続|つづ}くよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2548780,2549010,2549140,2549840 https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "draftId": "draft-ikimono-9107",
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "{英語|えいご}で セーブルと {呼|よ}ばれる イタチの {仲間|なかま}は？",
+    "correct": "クロテン",
+    "wrong": [
+      "オコジョ",
+      "イイズナ",
+      "クズリ"
+    ],
+    "explanation": "{英語|えいご}では sable と {書|か}くよ。{北海道|ほっかいどう}には この {動物|どうぶつ}の {亜種|あしゅ}の エゾクロテンが すんで いるんだ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1773310,2212240,2156990,2198750,2216730,2246630 https://pypi.org/project/jamdict-data/1.5/"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 3,
+    "text": "トカゲが {朝|あさ}に {日|ひ}なたで {体|からだ}を {温|あたた}めるのは、{何|なに}に {体温|たいおん}を {左右|さゆう}されやすいから？",
+    "correct": "{周囲|しゅうい}の{温度|おんど}",
+    "wrong": [
+      "{月|つき}の{満ち欠|みちか}け",
+      "{地面|じめん}の{傾|かたむ}き",
+      "{空気|くうき}の{重|おも}さ"
+    ],
+    "explanation": "{外|そと}から {熱|ねつ}を {取り入|とりい}れて {体温|たいおん}を {保|たも}つ {動物|どうぶつ}を {外温動物|がいおんどうぶつ}と いうよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2444360 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01318072-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9201"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 3,
+    "text": "{動物|どうぶつ}の {死|し}がいや {枯れ葉|かれは}を {主|おも}に {食|た}べる {腐食動物|ふしょくどうぶつ}が、{自然|しぜん}の {中|なか}で {果|は}たす {役割|やくわり}は？",
+    "correct": "{死|し}んだものを{細|こま}かくする",
+    "wrong": [
+      "{光|ひかり}で{養分|ようぶん}を{作|つく}る",
+      "{生|い}きた{草|くさ}だけを{減|へ}らす",
+      "{根|ね}から{水|みず}を{吸|す}う"
+    ],
+    "explanation": "もとの {生き物|いきもの}が もっていた {養分|ようぶん}が、{土|つち}などに {戻|もど}る {手助|てだす}けに なるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2830267 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01318913-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9202"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 3,
+    "text": "{淡水|たんすい}にも {海水|かいすい}にも いる プランクトン。{泳|およ}げる {仲間|なかま}でも {共通|きょうつう}する {特徴|とくちょう}は？",
+    "correct": "{流|なが}れに{逆|さか}らいにくい",
+    "wrong": [
+      "{水底|すいてい}にくっついて{育|そだ}つ",
+      "{地中|ちちゅう}に{根|ね}を{生|は}やす",
+      "{空気|くうき}{中|ちゅう}を{飛び回|とびまわ}る"
+    ],
+    "explanation": "{少|すこ}し {泳|およ}げても、{水|みず}の {大|おお}きな {流|なが}れに {運|はこ}ばれるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1748710 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01386279-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9203"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 3,
+    "text": "かたい {種|たね}を {割|わ}って {食|た}べる フィンチに {便利|べんり}な くちばしは？",
+    "correct": "{短|みじか}く{太|ふと}い",
+    "wrong": [
+      "{長|なが}く{針|はり}のよう",
+      "{細|ほそ}く{下|した}に{曲|ま}がる",
+      "{平|ひら}たく{網|あみ}のよう"
+    ],
+    "explanation": "がっしりした {上下|じょうげ}の くちばしで {種|たね}を はさむよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2232070 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01532313-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9204"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 3,
+    "text": "{地面|じめん}に {鼻|はな}を {近|ちか}づけて {歩|ある}く バセットハウンド。{足|あし}と {耳|みみ}の {形|かたち}は？",
+    "correct": "{短|みじか}い{足|あし}と{長|なが}い{垂|た}れ{耳|みみ}",
+    "wrong": [
+      "{長|なが}い{足|あし}と{小|ちい}さな{立|た}ち{耳|みみ}",
+      "{短|みじか}い{足|あし}と{丸|まる}い{立|た}ち{耳|みみ}",
+      "{長|なが}い{足|あし}と{短|みじか}い{垂|た}れ{耳|みみ}"
+    ],
+    "explanation": "{低|ひく}い {体|からだ}と {顔|かお}の {両側|りょうがわ}に {下|さ}がる {大|おお}きな {耳|みみ}が {特徴|とくちょう}の {猟犬|りょうけん}だよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2465660 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 02090890-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9205"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 3,
+    "text": "サトウダイコンの {太|ふと}く {白|しろ}い {根|ね}に、{特|とく}に {多|おお}く {蓄|たくわ}えられる {養分|ようぶん}は？",
+    "correct": "{糖分|とうぶん}",
+    "wrong": [
+      "{油脂|ゆし}",
+      "{たんぱく質|たんぱくしつ}",
+      "デンプン"
+    ],
+    "explanation": "{葉|は}で {作|つく}った {糖|とう}を {地下|ちか}に ためるよ。ジャガイモが ためるのは {主|おも}に デンプンだね。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1291610 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11853542-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9206"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 3,
+    "text": "センニチコウの {丸|まる}い {花|はな}の {集|あつ}まりが {乾|かわ}いても {長|なが}く {楽|たの}しめる {理由|りゆう}は？",
+    "correct": "{色|いろ}があせにくい",
+    "wrong": [
+      "{次々|つぎつぎ}に{根|ね}が{出|で}る",
+      "{実|み}が{大|おお}きく{膨|ふく}らむ",
+      "{夜|よる}だけ{開|ひら}き{直|なお}す"
+    ],
+    "explanation": "{色|いろ}の {付|つ}いた {紙|かみ}の ような {部分|ぶぶん}が {乾|かわ}いても {残|のこ}り、ドライフラワーに なるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1812960 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11846667-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9207"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 3,
+    "text": "{野鳥|やちょう}を {観察|かんさつ}する とき「{巣|す}ひな」と {記録|きろく}するのは どの {時期|じき}？",
+    "correct": "{巣立|すだ}つ{前|まえ}",
+    "wrong": [
+      "{巣|す}を{離|はな}れてから",
+      "{渡|わた}りの{途中|とちゅう}",
+      "{初|はじ}めて{卵|たまご}を{産|う}むころ"
+    ],
+    "explanation": "{卵|たまご}から かえって、まだ {巣|す}で {育|そだ}って いる {時期|じき}だよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1400450 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01506985-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9208"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "{水中|すいちゅう}の {生き物|いきもの}の うち、{流|なが}れに {逆|さか}らって {泳|およ}げる マグロや クジラを まとめて {呼|よ}ぶと？",
+    "correct": "ネクトン",
+    "wrong": [
+      "プランクトン",
+      "ベントス",
+      "バイオーム"
+    ],
+    "explanation": "{自分|じぶん}で {泳|およ}ぐ {力|ちから}に {注目|ちゅうもく}した {分|わ}け{方|かた}だよ。{魚|さかな}も {ほ乳類|ほにゅうるい}も {入|はい}るよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2434550 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01386954-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9209"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "{水中|すいちゅう}の ケイ{藻|も}を おおう {硬|かた}い {殻|から}の {主成分|しゅせいぶん}は？",
+    "correct": "{二酸化|にさんか}{ケイ素|けいそ}",
+    "wrong": [
+      "{炭酸|たんさん}カルシウム",
+      "キチン",
+      "デンプン"
+    ],
+    "explanation": "ガラスと {似|に}た {材料|ざいりょう}で、{顕微鏡|けんびきょう}で {見|み}ると {細|こま}かい {模様|もよう}が あるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1250070 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01403747-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9210"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "{淡水|たんすい}に すむ {緑色|りょくしょく}の ユーグレナが {泳|およ}ぐときに {動|うご}かす、むちの ような ものは？",
+    "correct": "べん{毛|け}",
+    "wrong": [
+      "{仮足|かそく}",
+      "{胸|むね}びれ",
+      "{管足|かんそく}"
+    ],
+    "explanation": "{細胞|さいぼう}の {前|まえ}から {突き出|つきで}た {長|なが}い {毛|け}を {動|うご}かして {進|すす}むよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2674480 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01409377-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9211"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "{背骨|せぼね}の ある {動物|どうぶつ}で、{有羊膜類|ゆうようまくるい}に どちらも {入|はい}る {組み合|くみあ}わせは？",
+    "correct": "ニワトリとウサギ",
+    "wrong": [
+      "カエルとトカゲ",
+      "コイとカメ",
+      "イモリとカエル"
+    ],
+    "explanation": "{鳥|とり}や {は虫類|はちゅうるい}、{ほ乳類|ほにゅうるい}には、{育|そだ}ち{始|はじ}めの {子|こ}を {包|つつ}む {羊膜|ようまく}が あるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2443870 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01474944-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9212"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "ニワトリの {卵|たまご}の {中|なか}で、{胚|はい}を {液体|えきたい}と {一緒|いっしょ}に すぐ {内側|うちがわ}から {包|つつ}む {膜|まく}は？",
+    "correct": "{羊膜|ようまく}",
+    "wrong": [
+      "{尿膜|にょうまく}",
+      "{卵殻|らんかく}{膜|まく}",
+      "{漿膜|しょうまく}"
+    ],
+    "explanation": "ひなに なる {部分|ぶぶん}を、{液体|えきたい}を {入|い}れた {袋|ふくろ}の ように {包|つつ}んで {守|まも}るよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1794060 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01475279-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9213"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "かえった ばかりの {魚|さかな}の おなかに {付|つ}く {卵黄嚢|らんおうのう}。{泳|およ}ぎ{始|はじ}めの {子|こ}を どう {助|たす}ける？",
+    "correct": "{養分|ようぶん}を{供給|きょうきゅう}する",
+    "wrong": [
+      "{敵|てき}を{毒|どく}で{追|お}う",
+      "{音|おと}を{出|だ}す",
+      "{水|みず}を{ろ過|ろか}する"
+    ],
+    "explanation": "{自分|じぶん}で {餌|えさ}を {取|と}れるように なるまで、{卵|たまご}に あった {養分|ようぶん}を {使|つか}えるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1549180 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01467687-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9214"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "オナガザメの {特|とく}に {長|なが}い {尾|お}びれの {上側|うわがわ}。{狩|か}りで どう {使|つか}う？",
+    "correct": "{小魚|こざかな}の{群|む}れを{打|う}つ",
+    "wrong": [
+      "{砂|すな}に{穴|あな}を{掘|ほ}る",
+      "{貝殻|かいがら}を{割|わ}る",
+      "{海藻|かいそう}を{切|き}る"
+    ],
+    "explanation": "むちの ように {振|ふ}り、{魚|さかな}を {集|あつ}めたり {弱|よわ}らせたり するよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2167200 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01488651-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9215"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "{中米|ちゅうべい}の {淡水魚|たんすいぎょ} ソードテールの おすで、{剣|けん}の ように {伸|の}びるのは？",
+    "correct": "{尾|お}びれの{下側|したがわ}",
+    "wrong": [
+      "{背|せ}びれの{前端|ぜんたん}",
+      "{下|した}あごの{先|さき}",
+      "{左右|さゆう}の{胸|むね}びれ"
+    ],
+    "explanation": "{体|からだ}の {後|うし}ろから {一本|いっぽん}の {剣|けん}が {突き出|つきで}て いる ように {見|み}えるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2447110 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01450932-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9216"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "ヘラヤガラが {獲物|えもの}に {近|ちか}づくときに {見|み}せる、{変|か}わった {姿勢|しせい}は？",
+    "correct": "{口先|くちさき}を{真下|ました}に{向|む}ける",
+    "wrong": [
+      "{腹|はら}を{上|うえ}に{向|む}ける",
+      "{尾|お}を{丸|まる}めて{転|ころ}がる",
+      "ひれで{逆立|さかだ}ちする"
+    ],
+    "explanation": "{細長|ほそなが}い {体|からだ}を {立|た}て、{下|した}に いる {小魚|こざかな}を ねらうよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2533410 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01460493-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9217"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "{南米|なんべい}の {草原|そうげん}を {走|はし}る レアと アフリカの ダチョウ。{片足|かたあし}の {指|ゆび}が {多|おお}いのは？",
+    "correct": "レアが{1本|いっぽん}{多|おお}い",
+    "wrong": [
+      "レアが2{本|ほん}{多|おお}い",
+      "ダチョウが{1本|いっぽん}{多|おお}い",
+      "{同|おな}じ{本数|ほんすう}"
+    ],
+    "explanation": "レアは {3本|さんぼん}、ダチョウは 2{本|ほん}だよ。どちらも {飛|と}ばずに {地面|じめん}を {走|はし}るよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2263140 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01524040-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9218"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "カビや キノコは {緑色植物|りょくしょくしょくぶつ}と {違|ちが}って、{主|おも}に どうやって {炭素|たんそ}を {得|え}る？",
+    "correct": "{有機物|ゆうきぶつ}を{吸収|きゅうしゅう}する",
+    "wrong": [
+      "{光合成|こうごうせい}する",
+      "{窒素|ちっそ}を{吸|す}う",
+      "{水|みず}を{分解|ぶんかい}する"
+    ],
+    "explanation": "{葉緑素|ようりょくそ}を {持|も}たないので、ほかの {生物|せいぶつ}が {作|つく}った {有機物|ゆうきぶつ}を {利用|りよう}するよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1363570 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13013628-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9219"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "ふうちょうの {仲間|なかま}が {特|とく}に {多|おお}く、{求愛|きゅうあい}の {飾|かざ}り{羽|ばね}を {観察|かんさつ}できる {地域|ちいき}は？",
+    "correct": "ニューギニア{周辺|しゅうへん}",
+    "wrong": [
+      "{北極海|ほっきょくかい}{沿岸|えんがん}",
+      "アルプス{周辺|しゅうへん}",
+      "{南極|なんきょく}{半島|はんとう}"
+    ],
+    "explanation": "{極楽鳥|ごくらくちょう}とも {呼|よ}ばれるよ。おすが {色|いろ}{鮮|あざ}やかな {羽|はね}を {広|ひろ}げる {種|しゅ}が いるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1240260 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01573767-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9220"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "オーストラリアの キンカチョウ。しま{模様|もよう}が {特|とく}に よく {見|み}える {野生|やせい}の おすの {部分|ぶぶん}は？",
+    "correct": "のどから{胸|むね}",
+    "wrong": [
+      "{脚|あし}の{指|ゆび}",
+      "くちばしの{先|さき}",
+      "{目|め}の{中|なか}"
+    ],
+    "explanation": "{細|こま}かな {白黒|しろくろ}の {横|よこ}じまが {入|はい}るよ。{英語名|えいごめい}にも シマウマが {登場|とうじょう}するよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2232080 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01547030-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9221"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "{海|うみ}の {有孔虫|ゆうこうちゅう}が {殻|から}の {小|ちい}さな {穴|あな}から {伸|の}ばし、{餌|えさ}を {捕|と}る ものは？",
+    "correct": "{仮足|かそく}",
+    "wrong": [
+      "{触角|しょっかく}",
+      "えら",
+      "{水管|すいかん}"
+    ],
+    "explanation": "{細胞|さいぼう}の {一部|いちぶ}を {糸|いと}の ように {伸|の}ばすよ。{枝分|えだわ}かれして {網|あみ}の ように なるんだ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1745230 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01395671-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9222"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "{緑藻|りょくそう}の {仲間|なかま}が {光合成|こうごうせい}で できた {養分|ようぶん}を {主|おも}に {蓄|たくわ}える {形|かたち}は？",
+    "correct": "デンプン",
+    "wrong": [
+      "グリコーゲン",
+      "キチン",
+      "ケイ{酸|さん}"
+    ],
+    "explanation": "{陸上|りくじょう}の {緑色|りょくしょく}の {植物|しょくぶつ}と {同|おな}じく、{糖|とう}を つないで デンプンに するよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2705390 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01409706-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9223"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "{泳|およ}ぐ {渦鞭毛藻|うずべんもうそう}の {典型的|てんけいてき}な {細胞|さいぼう}に ある、{向|む}きの {違|ちが}う べん{毛|け}の {合計|ごうけい}は？",
+    "correct": "2{本|ほん}",
+    "wrong": [
+      "{1本|いっぽん}",
+      "4{本|ほん}",
+      "{8本|はっぽん}"
+    ],
+    "explanation": "{横|よこ}の {溝|みぞ}に {沿|そ}う ものと、{後|うし}ろへ {伸|の}びる ものが あるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2569040 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01420002-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9224"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "{微小|びしょう}な クリプト{藻|も}の {仲間|なかま}を {調|しら}べたいよ。{自然|しぜん}に {見|み}つかる {水域|すいいき}は？",
+    "correct": "{淡水|たんすい}にも{海|うみ}にも",
+    "wrong": [
+      "{淡水|たんすい}だけ",
+      "{海|うみ}だけ",
+      "{温泉|おんせん}だけ"
+    ],
+    "explanation": "{湖|みずうみ}にも {海|うみ}にも {仲間|なかま}が いて、{大量|たいりょう}に {増|ふ}えて {水|みず}に {色|いろ}が {付|つ}く ことも あるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2460980 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01423974-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9225"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "{脊椎動物|せきついどうぶつ}の {胚|はい}で、{表皮|ひょうひ}と {神経系|しんけいけい}の {両方|りょうほう}の もとに なる {層|そう}は？",
+    "correct": "{外胚葉|がいはいよう}",
+    "wrong": [
+      "{中胚葉|ちゅうはいよう}",
+      "{内胚葉|ないはいよう}",
+      "{卵黄|らんおう}{層|そう}"
+    ],
+    "explanation": "{同|おな}じ {外側|そとがわ}の {層|そう}から、{体|からだ}を おおう {部分|ぶぶん}と {情報|じょうほう}を {伝|つた}える {部分|ぶぶん}が できるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1977920 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01466380-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9226"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "{鳥|とり}の {胚|はい}で、{後|ご}の {腸|ちょう}の {一部|いちぶ}から {袋|ふくろ}{状|じょう}に {伸|の}び、{排出物|はいしゅつぶつ}を ためるのは？",
+    "correct": "{尿膜|にょうまく}",
+    "wrong": [
+      "{羊膜|ようまく}",
+      "{卵黄嚢|らんおうのう}",
+      "{卵殻|らんかく}{膜|まく}"
+    ],
+    "explanation": "{卵|たまご}の {外|そと}に {出|だ}せない {老廃物|ろうはいぶつ}を ためるよ。{血管|けっかん}が {多|おお}く {呼吸|こきゅう}にも {役立|やくだ}つよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2455420 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01476034-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9227"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "スズメ{目|め}の {鳴禽類|めいきんるい}で、さまざまな さえずりを {可能|かのう}に する {発達|はったつ}した {器官|きかん}は？",
+    "correct": "{鳴管|めいかん}",
+    "wrong": [
+      "{気嚢|きのう}",
+      "そ{嚢|のう}",
+      "{砂嚢|さのう}"
+    ],
+    "explanation": "{気管|きかん}の {下|した}に ある {鳴管|めいかん}を {細|こま}かく {動|うご}かして {音|おと}を {作|つく}るよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1753360 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01528361-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9228"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "{太|ふと}い くちばしの ギンザンマシコが {北半球|きたはんきゅう}の {寒|さむ}い {地域|ちいき}で よく すむ {環境|かんきょう}は？",
+    "correct": "{針葉樹林|しんようじゅりん}",
+    "wrong": [
+      "{湿原|しつげん}の{草|くさ}むら",
+      "{海辺|うみべ}の{草原|そうげん}",
+      "{川|かわ}の{中州|なかす}"
+    ],
+    "explanation": "トウヒなどの {木|き}が {生|は}える {林|はやし}で、{芽|め}や {実|み}を {食|た}べるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2460580 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01543743-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9229"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "ヨーロッパの ヤドリギツグミが、{木|き}の {枝|えだ}に すむ {寄生植物|きせいしょくぶつ}の {種|たね}を {広|ひろ}げる きっかけは？",
+    "correct": "{粘|ねば}りのある{実|み}を{食|た}べる",
+    "wrong": [
+      "{根|ね}を{巣|す}に{運|はこ}ぶ",
+      "{枝|えだ}をくちばしで{削|けず}る",
+      "{花蜜|かみつ}を{吸|す}う"
+    ],
+    "explanation": "{果肉|かにく}と {一緒|いっしょ}に {運|はこ}ばれた {種|たね}は、{別|べつ}の {枝|えだ}に くっついて {芽|め}を {出|だ}せるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2226840 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01560603-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9230"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "{北|きた}アメリカの ハゴロモガラスの おす。{黒|くろ}い {体|からだ}に {赤|あか}い {色|いろ}が {目立|めだ}つのは？",
+    "correct": "{翼|つばさ}の{付け根|つけね}",
+    "wrong": [
+      "{尾|お}の{先|さき}",
+      "{頭|あたま}のてっぺん",
+      "{胸|むね}の{中央|ちゅうおう}"
+    ],
+    "explanation": "{翼|つばさ}を {広|ひろ}げたとき、{肩|かた}の あたりに {明|あか}るい {赤|あか}が {見|み}えるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2606160 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01578042-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9231"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "ホシムクドリが {群|む}れで {暮|く}らす {町|まち}で、{巣|す}を {探|さが}すなら どこが {有力|ゆうりょく}？",
+    "correct": "{建物|たてもの}の{すき間|すきま}",
+    "wrong": [
+      "{低木|ていぼく}の{枝|えだ}の{間|あいだ}",
+      "{土|つち}の{斜面|しゃめん}の{横穴|よこあな}",
+      "{草|くさ}の{根元|ねもと}の{地面|じめん}"
+    ],
+    "explanation": "{木|き}の {穴|あな}の ほか、{屋根|やね}の {すき間|すきま}なども {利用|りよう}して {子育|こそだ}てを するよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2190670 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01579676-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9232"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 3,
+    "text": "{猛禽類|もうきんるい}の タカが {獲物|えもの}を {捕|つか}まえて {押|お}さえるのに {役立|やくだ}つ {特徴|とくちょう}は？",
+    "correct": "{鋭|するど}いかぎ{爪|つめ}",
+    "wrong": [
+      "{広|ひろ}い{水|みず}かき",
+      "{長|なが}い{飾|かざ}り{羽|ばね}",
+      "{平|ひら}たいくちばし"
+    ],
+    "explanation": "{足|あし}の {力|ちから}が {強|つよ}く、{曲|ま}がった {爪|つめ}が {獲物|えもの}に {引|ひ}っかかるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1533980 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01606971-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9233"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 3,
+    "text": "ハゲワシの {多|おお}くで、{狩|か}りを する ワシより {足|あし}の {爪|つめ}が {弱|よわ}くても {暮|く}らせる {理由|りゆう}は？",
+    "correct": "{死肉|しにく}を{主|おも}に{食|た}べる",
+    "wrong": [
+      "{水草|みずくさ}を{食|た}べる",
+      "{木の実|このみ}を{割|わ}る",
+      "{花|はな}の{蜜|みつ}を{吸|す}う"
+    ],
+    "explanation": "{動き回|うごきまわ}る {獲物|えもの}を {足|あし}で {捕|つか}まえる {必要|ひつよう}が {少|すく}ないよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1455430 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01618959-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9234"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 3,
+    "text": "ハコガメの {腹側|ふくそく}の {甲羅|こうら}に {蝶番|ちょうつがい}の ような {仕組|しく}みが あるのは なぜ？",
+    "correct": "{すき間|すきま}を{閉|と}じるため",
+    "wrong": [
+      "{水|みず}を{吸い上|すいあ}げるため",
+      "{卵|たまご}を{包み込|つつみこ}むため",
+      "{大|おお}きな{音|おと}を{出|だ}すため"
+    ],
+    "explanation": "{頭|あたま}や {足|あし}を {引っ込|ひっこ}めると、{甲羅|こうら}の {入り口|いりくち}に ふたが できるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2836098 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01671832-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9235"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 3,
+    "text": "トビトカゲが {木|き}から {木|き}へ {移|うつ}るとき、{体|からだ}の {両脇|りょうわき}に {広|ひろ}げる ものは？",
+    "correct": "{皮膚|ひふ}の{膜|まく}",
+    "wrong": [
+      "{鳥|とり}のような{羽|はね}",
+      "{背|せ}びれ",
+      "{後ろ足|うしろあし}の{水|みず}かき"
+    ],
+    "explanation": "{長|なが}い {肋骨|ろっこつ}で {膜|まく}を {広|ひろ}げ、{空気|くうき}に {支|ささ}えられて {滑空|かっくう}するよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2439540 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01691230-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9236"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 3,
+    "text": "{草食|そうしょく}{恐竜|きょうりゅう}の {剣竜|けんりゅう}{類|るい}。{背中|せなか}の {骨|ほね}の {板|いた}の ほか、{尾|お}の {先|さき}に {発達|はったつ}したのは？",
+    "correct": "とげ",
+    "wrong": [
+      "{吸盤|きゅうばん}",
+      "{水|みず}かき",
+      "かぎ{爪|つめ}"
+    ],
+    "explanation": "{尾|お}を {振|ふ}ると {鋭|するど}い とげが {武器|ぶき}に なったと {考|かんが}えられて いるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2026030 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01704500-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9237"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 3,
+    "text": "ハドロサウルスの {仲間|なかま}が カモに たとえられる {体|からだ}の {特徴|とくちょう}は？",
+    "correct": "{幅広|はばひろ}い{口先|くちさき}",
+    "wrong": [
+      "{水|みず}をはじく{羽|はね}",
+      "{長|なが}い{首|くび}",
+      "{短|みじか}い{尾|お}"
+    ],
+    "explanation": "{歯|は}の ある {奥|おく}の {方|ほう}とは {違|ちが}い、{口先|くちさき}は {平|ひら}たい くちばしに なって いたよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2452280 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01708575-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9238"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 3,
+    "text": "{家畜|かちく}の ニワトリの {主|おも}な {祖先|そせん}と される {野鳥|やちょう}は？",
+    "correct": "セキショクヤケイ",
+    "wrong": [
+      "キジバト",
+      "インドクジャク",
+      "コジュケイ"
+    ],
+    "explanation": "アジアの {林|はやし}に すむ {鳥|とり}で、おすには {赤|あか}い とさかが あるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1191850 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01792381-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9239"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 3,
+    "text": "{都会|とかい}で よく {出会|であ}う ドバト。{人|ひと}が {飼|か}う {前|まえ}の {祖先|そせん}は？",
+    "correct": "カワラバト",
+    "wrong": [
+      "キジバト",
+      "アオバト",
+      "シラコバト"
+    ],
+    "explanation": "{岩場|いわば}に {巣|す}を {作|つく}る {鳥|とり}で、{街|まち}では {建物|たてもの}の {出っ張|でっぱ}りも {利用|りよう}するよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1974980 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01815303-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9240"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "ショウドウツバメが {集|あつ}まって {巣穴|すあな}を {掘|ほ}る {場所|ばしょ}は？",
+    "correct": "{川岸|かわぎし}の{土|つち}の{崖|がけ}",
+    "wrong": [
+      "{木|き}の{頂上|ちょうじょう}",
+      "{水面|すいめん}の{浮き草|うきくさ}",
+      "{石|いし}の{裏|うら}"
+    ],
+    "explanation": "やわらかい {崖|がけ}に {横穴|よこあな}を {掘|ほ}り、{奥|おく}で ひなを {育|そだ}てるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2844327 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01598914-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9241"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "{北米|ほくべい}の ミドリツバメが {巣箱|すばこ}を よく {利用|りよう}するのは、{自然|しぜん}の {巣|す}が どこに あるから？",
+    "correct": "{木|き}の{穴|あな}",
+    "wrong": [
+      "{枝|えだ}の{先|さき}",
+      "{水辺|みずべ}の{地面|じめん}",
+      "{葦|あし}の{茎|くき}の{間|あいだ}"
+    ],
+    "explanation": "{巣箱|すばこ}の {小|ちい}さな {入り口|いりくち}と {奥|おく}の {空間|くうかん}が {木|き}の {穴|あな}に {似|に}て いるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2844328 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01598091-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9242"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "{冬|ふゆ}の {農地|のうち}で ケアシノスリが {低|ひく}く {飛|と}びながら {主|おも}に {探|さが}すのは？",
+    "correct": "{小|ちい}さなネズミ",
+    "wrong": [
+      "{大|おお}きな{魚|さかな}",
+      "{木の実|このみ}",
+      "{花|はな}の{蜜|みつ}"
+    ],
+    "explanation": "{地面|じめん}に いる {小|ちい}さな {ほ乳類|ほにゅうるい}を {上|うえ}から ねらう タカの {仲間|なかま}だよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2752370 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01610241-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9243"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "ヒゲワシの ひげに {見|み}える {黒|くろ}い {部分|ぶぶん}の {正体|しょうたい}は？",
+    "correct": "くちばしの{下|した}の{羽|はね}",
+    "wrong": [
+      "のどの{肉|にく}の{袋|ふくろ}",
+      "{長|なが}い{鼻毛|はなげ}",
+      "{細|ほそ}い{角|つの}"
+    ],
+    "explanation": "{口元|くちもと}から {黒|くろ}い {羽|はね}が {束|たば}に なって {垂|た}れて いるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2610300 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01620084-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9244"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "トラフズクの {頭|あたま}の {左右|さゆう}に {立|た}つ、{耳|みみ}の ような {部分|ぶぶん}は？",
+    "correct": "{羽|はね}の{束|たば}",
+    "wrong": [
+      "{耳|みみ}の{軟骨|なんこつ}",
+      "{骨|ほね}の{突起|とっき}",
+      "{皮膚|ひふ}のこぶ"
+    ],
+    "explanation": "{羽角|うかく}と {呼|よ}ぶよ。{音|おと}を {聞|き}く {本当|ほんとう}の {耳|みみ}は {頭|あたま}の {横|よこ}に {隠|かく}れて いるんだ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2464830 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01627474-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9245"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "キノコの かさや {柄|え}を {合|あ}わせた {子実体|しじつたい}。{菌|きん}に とっての {主|おも}な {役割|やくわり}は？",
+    "correct": "{胞子|ほうし}を{作|つく}り{広|ひろ}げる",
+    "wrong": [
+      "{光合成|こうごうせい}をする",
+      "{土|つち}を{細|こま}かく{砕|くだ}く",
+      "{種子|しゅし}を{包|つつ}んで{守|まも}る"
+    ],
+    "explanation": "{地面|じめん}の {下|した}などに {広|ひろ}がる {菌糸|きんし}から、{胞子|ほうし}を {飛|と}ばすための {部分|ぶぶん}が {育|そだ}つよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2834043 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13110006-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9246"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "アフリカツメガエルは {水中|すいちゅう}の {餌|えさ}を {口|くち}に {かき込|かきこ}むよ。この カエルに ないのは？",
+    "correct": "{舌|した}",
+    "wrong": [
+      "{前足|まえあし}",
+      "まぶたの{周|まわ}りの{皮膚|ひふ}",
+      "{後ろ足|うしろあし}"
+    ],
+    "explanation": "ほかの カエルの ように {舌|した}を {伸|の}ばして {獲物|えもの}を {捕|と}れないよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2661400 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01657278-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9247"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "{中米|ちゅうべい}の トカゲ、バシリスクが {急|いそ}いで {走|はし}るときに {主|おも}に {使|つか}う {足|あし}は？",
+    "correct": "{後|うし}ろの2{本|ほん}",
+    "wrong": [
+      "{前|まえ}の2{本|ほん}",
+      "{左側|ひだりがわ}の2{本|ほん}",
+      "{右側|みぎがわ}の2{本|ほん}"
+    ],
+    "explanation": "{前足|まえあし}を {上|あ}げて {走|はし}り、{水面|すいめん}も {短|みじか}い {距離|きょり}なら {駆け抜|かけぬ}けるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1929630 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01685076-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9248"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "{北米|ほくべい}の グリーンアノール。{木|き}の {上|うえ}で {主|おも}に {捕|と}るのは？",
+    "correct": "{昆虫|こんちゅう}",
+    "wrong": [
+      "{木の実|このみ}",
+      "{鳥|とり}の{卵|たまご}",
+      "{若|わか}い{木の葉|このは}"
+    ],
+    "explanation": "{枝|えだ}や {葉|は}の {上|うえ}を {動|うご}く {虫|むし}を {見|み}つけて {飛|と}びつくよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2222940 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01685355-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9249"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "メガネカイマンの {名前|なまえ}の {由来|ゆらい}に なった {目|め}と {目|め}の {間|あいだ}の {特徴|とくちょう}は？",
+    "correct": "{骨|ほね}の{盛り上|もりあ}がり",
+    "wrong": [
+      "{白|しろ}い{長|なが}い{毛|け}",
+      "{透明|とうめい}な{袋|ふくろ}",
+      "{丸|まる}い{吸盤|きゅうばん}"
+    ],
+    "explanation": "{目|め}の {間|あいだ}に {出っ張|でっぱ}った {骨|ほね}が、{眼鏡|めがね}の {橋|はし}の ように {見|み}えるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2157650 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01701895-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9250"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "トリケラトプスなどの {角竜|つのりゅう}が {草|くさ}を {切り取|きりと}ったと {考|かんが}えられる {部分|ぶぶん}は？",
+    "correct": "{口先|くちさき}のくちばし",
+    "wrong": [
+      "{額|ひたい}の{角|つの}",
+      "{首|くび}のえり{飾|かざ}り",
+      "{尾|お}のとげ"
+    ],
+    "explanation": "{頭|あたま}の {前|まえ}に オウムに {似|に}た {硬|かた}い くちばしが あったよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2167910 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01706210-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9251"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "ヴェロキラプトルと {組み合|くみあ}った まま {化石|かせき}に なった、{草食|そうしょく}の {角竜|つのりゅう}は？",
+    "correct": "プロトケラトプス",
+    "wrong": [
+      "ステゴサウルス",
+      "イグアノドン",
+      "トリケラトプス"
+    ],
+    "explanation": "モンゴルで {見|み}つかった {化石|かせき}で、{肉食|にくしょく}と {草食|そうしょく}の {恐竜|きょうりゅう}の {関係|かんけい}を {知|し}る {手|て}がかりだよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2025950 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01720108-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9252"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "{海|うみ}に すんだ イクチオサウルス。{背|せ}びれと {尾|お}びれを もつ {体形|たいけい}は {今|いま}の {何|なに}に {近|ちか}い？",
+    "correct": "イルカ",
+    "wrong": [
+      "ウミガメ",
+      "ラッコ",
+      "ペンギン"
+    ],
+    "explanation": "{は虫類|はちゅうるい}だけれど、{海|うみ}を {速|はや}く {泳|およ}ぐのに {適|てき}した {形|かたち}が {似|に}て いるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2457090 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01726872-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9253"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "メクラヘビの {仲間|なかま}で、{目|め}が {小|ちい}さく {退化|たいか}した {暮|く}らしと {結|むす}びつくのは？",
+    "correct": "{地中|ちちゅう}に{潜|もぐ}る",
+    "wrong": [
+      "{水面|すいめん}を{泳|およ}ぐ",
+      "{木|き}から{滑空|かっくう}する",
+      "{岩|いわ}の{上|うえ}で{日光浴|にっこうよく}する"
+    ],
+    "explanation": "{暗|くら}い {土|つち}の {中|なか}を {進|すす}むよ。{小|ちい}さく {細長|ほそなが}い {体|からだ}は ミミズにも {似|に}て いるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2094380 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01743192-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9254"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "ボアの {仲間|なかま}で、{尾|お}の {付け根|つけね}{近|ちか}くの {小|ちい}さな {爪|つめ}の ような {突起|とっき}は {何|なん}の {名残|なごり}？",
+    "correct": "{後ろ足|うしろあし}",
+    "wrong": [
+      "{前足|まえあし}",
+      "{背|せ}びれ",
+      "{耳|みみ}"
+    ],
+    "explanation": "ヘビの {祖先|そせん}には {足|あし}が あったよ。{体内|たいない}に {骨|ほね}の {一部|いちぶ}も {残|のこ}って いるんだ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2447180 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01744584-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9255"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "ザトウムシを {森|もり}で {見|み}つけたよ。よく {目立|めだ}つ {特徴|とくちょう}は？",
+    "correct": "{丸|まる}い{体|からだ}に{長|なが}く{細|ほそ}い{脚|あし}",
+    "wrong": [
+      "{太|ふと}い{腹|はら}の{先|さき}に{毒針|どくばり}",
+      "{硬|かた}い{前|まえ}ばねと{短|みじか}い{脚|あし}",
+      "{大|おお}きなはさみと{長|なが}い{尾|お}"
+    ],
+    "explanation": "{小|ちい}さな {体|からだ}を {長|なが}い {脚|あし}で {持ち上|もちあ}げて {歩|ある}く {種|しゅ}が {多|おお}いよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2163800 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01772722-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9256"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "カニムシの {外見|がいけん}を サソリに たとえると？",
+    "correct": "{尾|お}のないサソリ",
+    "wrong": [
+      "{脚|あし}が{6本|ろっぽん}のサソリ",
+      "はさみのないサソリ",
+      "はねのあるサソリ"
+    ],
+    "explanation": "{小|ちい}さな はさみが あるよ。サソリの ように {尾|お}の {先|さき}で さす ことは ないよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2241650 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01773436-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9257"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "{脚|あし}の {長|なが}い ゲジを {建物|たてもの}の {中|なか}で {探|さが}すなら、{好|この}む {環境|かんきょう}は？",
+    "correct": "{湿|しめ}った{地下室|ちかしつ}",
+    "wrong": [
+      "{日|ひ}の{当|あ}たる{窓辺|まどべ}",
+      "{乾|かわ}いた{天井裏|てんじょううら}",
+      "{水槽|すいそう}の{水中|すいちゅう}"
+    ],
+    "explanation": "ムカデの {仲間|なかま}で、{暗|くら}く {湿|しめ}った {場所|ばしょ}に {潜|ひそ}むよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1571900 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01788308-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9258"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "{海|うみ}の {底|そこ}を {歩|ある}く ウミグモで、{胴|どう}に {比|くら}べて {特|とく}に {発達|はったつ}するのは？",
+    "correct": "{細長|ほそなが}い{脚|あし}",
+    "wrong": [
+      "{分厚|ぶあつ}い{甲羅|こうら}",
+      "{大|おお}きな{尾|お}びれ",
+      "{長|なが}い{背|せ}びれ"
+    ],
+    "explanation": "{小|ちい}さな {胴|どう}から {脚|あし}が {大|おお}きく {張り出|はりだ}すよ。{腸|ちょう}も {脚|あし}の {中|なか}へ {伸|の}びて いるんだ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1976810 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01789647-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9259"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "ツカツクリの {仲間|なかま}が {落ち葉|おちば}を {積み上|つみあ}げて {卵|たまご}を かえすとき、{熱|ねつ}の もとは？",
+    "correct": "{落ち葉|おちば}の{発酵|はっこう}",
+    "wrong": [
+      "{親鳥|おやどり}の{呼吸|こきゅう}",
+      "{卵|たまご}{同士|どうし}の{摩擦|まさつ}",
+      "{羽|は}ばたき"
+    ],
+    "explanation": "{積み上|つみあ}げた {葉|は}が {微生物|びせいぶつ}に {分解|ぶんかい}されると、{内部|ないぶ}が {温|あたた}かくなるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2415470 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01803729-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9260"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "{南米|なんべい}の ホアチンの ひなが {枝|えだ}を {よじ登|よじのぼ}るとき、{翼|つばさ}に ある {何|なに}を {使|つか}う？",
+    "correct": "{爪|つめ}",
+    "wrong": [
+      "{吸盤|きゅうばん}",
+      "{水|みず}かき",
+      "{長|なが}い{飾|かざ}り{羽|ばね}"
+    ],
+    "explanation": "{翼|つばさ}の {指|ゆび}に {爪|つめ}が {残|のこ}って いて、{枝|えだ}に {引|ひ}っかけられるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2674870 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01812393-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9261"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "{長|なが}い {尾|お}と {鮮|あざ}やかな {羽|は}{色|いろ}を もつ コンゴウインコ{類|るい}の {原産地|げんさんち}は？",
+    "correct": "{中南米|ちゅうなんべい}",
+    "wrong": [
+      "{中央アジア|ちゅうおうあじあ}",
+      "アフリカ{南部|なんぶ}",
+      "{北|きた}ヨーロッパ"
+    ],
+    "explanation": "{熱帯|ねったい}の {森|もり}に すむ {大|おお}きな インコの {仲間|なかま}だよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2165450 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01821156-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9262"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "{北米|ほくべい}の オオミチバシリが {獲物|えもの}を {追|お}うときに {得意|とくい}なのは？",
+    "correct": "{地上|ちじょう}を{駆|か}ける",
+    "wrong": [
+      "{水中|すいちゅう}に{潜|もぐ}る",
+      "{木|き}の{幹|みき}を{登|のぼ}る",
+      "{空|そら}で{静止|せいし}する"
+    ],
+    "explanation": "{飛|と}ぶ ことも できるけれど、{長|なが}い {脚|あし}で {地面|じめん}を {速|はや}く {走|はし}るよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2529170 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01826676-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9263"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "ヨタカの {大|おお}きな {目|め}と {灰褐色|はいかっしょく}の まだらな {羽|はね}が {役立|やくだ}つ {暮|く}らしは？",
+    "correct": "{夜|よる}に{狩|か}り{昼|ひる}は{隠|かく}れる",
+    "wrong": [
+      "{昼|ひる}に{水中|すいちゅう}で{魚|さかな}を{追|お}う",
+      "{夜|よる}に{海|うみ}を{潜|もぐ}って{狩|か}る",
+      "{昼|ひる}に{花|はな}の{蜜|みつ}を{吸|す}う"
+    ],
+    "explanation": "{薄暗|うすぐら}い {時間|じかん}に {飛|と}ぶ {虫|むし}を {捕|と}り、{昼|ひる}は {枯れ葉|かれは}や {木|き}に {紛|まぎ}れるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1536910 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01837917-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9264"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "アメリカオシが {水辺|みずべ}の {木|き}の {高|たか}い {穴|あな}に {作|つく}った {巣|す}。ひなが {初|はじ}めて {外|そと}に {出|で}る {方法|ほうほう}は？",
+    "correct": "{穴|あな}から{飛び降|とびお}りる",
+    "wrong": [
+      "{親|おや}の{背中|せなか}に{乗|の}る",
+      "{飛|と}べるまで{待|ま}つ",
+      "{幹|みき}を{下向|したむ}きに{歩|ある}く"
+    ],
+    "explanation": "ひなは まだ {飛|と}べないけれど、{母親|ははおや}の {声|こえ}に {応|こた}えて {地面|じめん}へ {飛び降|とびお}りるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2456330 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01854783-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9265"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "{北米|ほくべい}の オポッサムが {木|き}に {登|のぼ}るとき、{足|あし}の ほかに {体|からだ}を {支|ささ}える {方法|ほうほう}は？",
+    "correct": "{尾|お}を{枝|えだ}に{巻|ま}く",
+    "wrong": [
+      "{枝|えだ}を{歯|は}でくわえる",
+      "{爪|つめ}で{穴|あな}を{掘|ほ}る",
+      "{腹|はら}を{幹|みき}に{吸い付|すいつ}ける"
+    ],
+    "explanation": "{毛|け}の {少|すく}ない {長|なが}い {尾|お}が、もう {一本|いっぽん}の {手|て}の ように {働|はたら}くよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1035400 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01877569-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9266"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "ヨーロッパの アオガラで、{翼|つばさ}や {尾|お}の ほかに {鮮|あざ}やかな {青色|あおいろ}が {目立|めだ}つ {部分|ぶぶん}は？",
+    "correct": "{頭頂|とうちょう}",
+    "wrong": [
+      "{腹|はら}",
+      "{頬|ほお}",
+      "{脚|あし}の{指|ゆび}"
+    ],
+    "explanation": "{頭|あたま}に {小|ちい}さな {青|あお}い {帽子|ぼうし}を かぶった ように {見|み}えるよ。{頬|ほお}は {白|しろ}いよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2412200 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01595335-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9267"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "ハイイロチュウヒが {繁殖地|はんしょくち}で {巣|す}を {作|つく}るのに {選|えら}ぶ ことが {多|おお}いのは？",
+    "correct": "{草原|そうげん}の{地面|じめん}",
+    "wrong": [
+      "{高|たか}い{木|き}の{穴|あな}",
+      "{海岸|かいがん}の{崖|がけ}",
+      "{木|き}の{枝|えだ}の{間|あいだ}"
+    ],
+    "explanation": "{低|ひく}い {草|くさ}や {湿地|しっち}の {植物|しょくぶつ}に {隠|かく}れる ように {巣|す}を {作|つく}る タカだよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2752330 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01612867-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9268"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "コチョウゲンボウは ハヤブサの {仲間|なかま}。{飛|と}ぶ {姿|すがた}を {下|した}から {見|み}たとき {尾|お}に {見|み}えるのは？",
+    "correct": "{暗|くら}い{横|おう}{帯|たい}",
+    "wrong": [
+      "{白|しろ}い{縦線|じゅうせん}",
+      "{淡|あわ}い{斑点|はんてん}だけ",
+      "{一様|いちよう}な{茶色|ちゃいろ}"
+    ],
+    "explanation": "おすは {先|さき}に {太|ふと}い {暗色|あんしょく}の {帯|おび}、めすは {数|すう}{本|ほん}の {暗|くら}い {帯|おび}が あるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2222510 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01614916-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9269"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "{欧州|おうしゅう}の モリフクロウの {顔|かお}の {特徴|とくちょう}は？",
+    "correct": "{丸|まる}い{頭|あたま}と{黒|くろ}っぽい{目|め}",
+    "wrong": [
+      "{長|なが}い{羽角|うかく}と{黄色|きいろ}い{目|め}",
+      "{短|みじか}い{羽|う}{角|かく}と{橙色|だいだいいろ}の{目|め}",
+      "{白|しろ}い{顔|かお}と{赤|あか}い{目|め}"
+    ],
+    "explanation": "{耳|みみ}の ような {羽角|うかく}が なく、{大|おお}きな {黒|くろ}い {目|め}が {目立|めだ}つよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2832362 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01625600-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9270"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "{欧州|おうしゅう}の ファイアサラマンダーで よく {見|み}られる {警告色|けいこくしょく}の {配色|はいしょく}は？",
+    "correct": "{黒地|くろじ}に{黄色|きいろ}の{斑点|はんてん}",
+    "wrong": [
+      "{白地|しろじ}に{青|あお}い{縦|たて}じま",
+      "{緑地|りょくち}に{白|しろ}い{横|よこ}じま",
+      "{茶色|ちゃいろ}{一色|いっしょく}"
+    ],
+    "explanation": "{黒|くろ}と {黄|き}の くっきりした {色|いろ}で、{皮膚|ひふ}に {毒|どく}を もつ ことを {敵|てき}に {知|し}らせるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2192770 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01632603-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9271"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "{北米|ほくべい}の アンヒューマは ウナギに {似|に}た {両生類|りょうせいるい}。{小|ちい}さな {足|あし}は {合計|ごうけい} {何|なん}{本|ぼん}？",
+    "correct": "4{本|ほん}",
+    "wrong": [
+      "0{本|ほん}",
+      "2{本|ほん}",
+      "{6本|ろっぽん}"
+    ],
+    "explanation": "{細長|ほそなが}い {体|からだ}の {前|まえ}と {後|うし}ろに、{短|みじか}い {足|あし}が {一組|ひとくみ}ずつ あるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2456560 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01641363-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9272"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "インコなどの {鳥|とり}で「ろう{膜|まく}」が ある {場所|ばしょ}は？",
+    "correct": "{上|うえ}のくちばしの{根元|ねもと}",
+    "wrong": [
+      "{下|した}のくちばしの{先端|せんたん}",
+      "{目|め}のすぐ{内側|うちがわ}",
+      "{足|あし}の{指|ゆび}の{間|あいだ}"
+    ],
+    "explanation": "{鼻|はな}の {穴|あな}の {周|まわ}りに ある、{少|すこ}し {盛り上|もりあ}がった {部分|ぶぶん}だよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2274600 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01761278-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9273"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "サソリモドキの {尾|お}を {本物|ほんもの}の サソリと {見分|みわ}ける {特徴|とくちょう}は？",
+    "correct": "{細長|ほそなが}く{毒針|どくばり}がない",
+    "wrong": [
+      "{丸|まる}く{太|ふと}く{毒針|どくばり}がある",
+      "{先|さき}がはさみになる",
+      "{扇|おうぎ}のように{広|ひろ}がる"
+    ],
+    "explanation": "むちの ような {尾|お}を {振|ふ}るよ。{毒針|どくばり}で {刺|さ}す かわりに {酸|す}っぱい {液|えき}で {身|み}を {守|まも}るよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2241660 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01774058-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9274"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "アフリカの エボシドリで {頭|あたま}の {輪郭|りんかく}を {特徴|とくちょう}づけるのは？",
+    "correct": "{立ち上|たちあ}がった{冠羽|かんう}",
+    "wrong": [
+      "{骨|ほね}でできた{角|つの}",
+      "{裸|はだか}の{赤|あか}い{皮膚|ひふ}",
+      "くちばしの{袋|ふくろ}"
+    ],
+    "explanation": "{色|いろ}{鮮|あざ}やかな {羽|はね}が {頭|あたま}の {上|うえ}に まとまって {伸|の}びるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2464940 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01827919-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9275"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "{街|まち}に すむ ヨーロッパアマツバメが、{自然|しぜん}の {岩|いわ}の {割れ目|われめ}に {代|か}えて {繁殖|はんしょく}に {使|つか}う {場所|ばしょ}は？",
+    "correct": "{建物|たてもの}の{軒下|のきした}",
+    "wrong": [
+      "{川岸|かわぎし}の{砂地|すなじ}",
+      "{庭|にわ}の{低|ひく}い{草|くさ}むら",
+      "{街路樹|がいろじゅ}の{枝|えだ}{先|さき}"
+    ],
+    "explanation": "{建物|たてもの}の {高|たか}い {場所|ばしょ}に ある、{狭|せま}い {すき間|すきま}を {利用|りよう}するよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2174020 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01835134-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9276"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "{北|きた}の {海|うみ}に すむ コオリガモの おすで、{中央|ちゅうおう}の {羽|はね}が ひも{状|じょう}に {長|なが}く なるのは？",
+    "correct": "{尾|お}",
+    "wrong": [
+      "{翼|つばさ}",
+      "{首|くび}",
+      "{胸|むね}"
+    ],
+    "explanation": "{泳|およ}ぐ {姿|すがた}を {横|よこ}から {見|み}ると、{後|うし}ろに {細長|ほそなが}い {羽|はね}が {伸|の}びて {見|み}えるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2800170 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01856511-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9277"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "ネズミに {似|に}て、{地上|ちじょう}で {虫|むし}や {植物|しょくぶつ}を {食|た}べる バンディクート。{子育|こそだ}ての {仕方|しかた}が {近|ちか}いのは？",
+    "correct": "カンガルー",
+    "wrong": [
+      "ネズミ",
+      "ハリネズミ",
+      "モグラ"
+    ],
+    "explanation": "オーストラリアなどの {有袋類|ゆうたいるい}だよ。{小|ちい}さく {生|う}まれた {子|こ}は {袋|ふくろ}で {育|そだ}つよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2444330 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01878967-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9278"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "オーストラリアの オオカンガルーが {暮|く}らすのに {適|てき}した {自然環境|しぜんかんきょう}は？",
+    "correct": "{開|あ}けた{林|はやし}や{草原|そうげん}",
+    "wrong": [
+      "{年中|ねんじゅう}{雪|ゆき}のある{山|やま}",
+      "{海岸|かいがん}の{潮|しお}だまり",
+      "{樹冠|じゅかん}だけの{世界|せかい}"
+    ],
+    "explanation": "{広|ひろ}い {地面|じめん}を はねて {動|うご}き、{草|くさ}を {食|た}べるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2828821 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01880247-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9279"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "イワワラビーが {敵|てき}を {避|さ}けて {隠|かく}れるのに よく {使|つか}う {場所|ばしょ}は？",
+    "correct": "{岩|いわ}の{すき間|すきま}",
+    "wrong": [
+      "{高|たか}い{木|き}の{穴|あな}",
+      "{沼|ぬま}の{水底|すいてい}",
+      "{海中|かいちゅう}の{洞窟|どうくつ}"
+    ],
+    "explanation": "{長|なが}い {後ろ足|うしろあし}で ごつごつした {斜面|しゃめん}を {移動|いどう}できるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2157550 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01881570-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9280"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "{黒|くろ}い {毛|け}と {太|ふと}い {尾|お}を もつ {肉食|にくしょく}の {有袋類|ゆうたいるい}は？",
+    "correct": "タスマニアデビル",
+    "wrong": [
+      "ウォンバット",
+      "コアラ",
+      "オオカンガルー"
+    ],
+    "explanation": "{動物|どうぶつ}の {死|し}がいも {食|た}べ、{強|つよ}い あごで {骨|ほね}を かみ{砕|くだ}くよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2026140 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01887475-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9281"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "{多|おお}くの {鳥|とり}の {胸|むね}に ある {二|ふた}またの {叉骨|さこつ}。{左右|さゆう}の どの {骨|ほね}が {一|ひと}つに なった？",
+    "correct": "{鎖骨|さこつ}",
+    "wrong": [
+      "{肩甲骨|けんこうこつ}",
+      "{肋骨|ろっこつ}",
+      "{大腿骨|だいたいこつ}"
+    ],
+    "explanation": "{人|ひと}では {首|くび}の {下|した}の {左右|さゆう}に ある {骨|ほね}が、{鳥|とり}では つながって いるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2426250 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01897996-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9282"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "{二重|にじゅう}の {毛|け}を もつ {犬|いぬ}の アンダーコートを {見分|みわ}ける {特徴|とくちょう}は？",
+    "correct": "{内側|うちがわ}の{柔|やわ}らかい{毛|け}",
+    "wrong": [
+      "{外側|そとがわ}の{硬|かた}い{毛|け}",
+      "{口元|くちもと}の{長|なが}いひげ",
+      "{尾|お}の{先|さき}の{飾|かざ}り{毛|け}"
+    ],
+    "explanation": "{細|こま}かい {毛|け}が {密|みつ}に {生|は}えて {空気|くうき}を かかえ、{体温|たいおん}を {保|たも}つよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1020100 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01901879-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9283"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "カメの {甲羅|こうら}の うち、{腹|ふく}{甲|こう}が {守|まも}るのは？",
+    "correct": "{胴|どう}の{下面|かめん}",
+    "wrong": [
+      "{胴|どう}の{上面|じょうめん}",
+      "{首|くび}の{上面|じょうめん}",
+      "{尾|お}の{先|さき}"
+    ],
+    "explanation": "{腹側|ふくそく}の {板|いた}だよ。{背中|せなか}{側|がわ}は {背甲|はいこう}と {呼|よ}ぶよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2535840 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01906670-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9284"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "{触手|しょくしゅ}の ある ヒドラを {自然|しぜん}の {中|なか}で {見|み}つけるなら？",
+    "correct": "{池|いけ}の{水草|みずくさ}",
+    "wrong": [
+      "{海|うみ}の{サンゴ礁|さんごしょう}",
+      "{乾|かわ}いた{落ち葉|おちば}",
+      "{樹皮|じゅひ}の{下|した}"
+    ],
+    "explanation": "クラゲの {仲間|なかま}だけれど、{淡水|たんすい}の {中|なか}で {体|からだ}を {付|つ}けて {暮|く}らすよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1649240 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01914793-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9285"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "{砂|さ}{泥|でい}の {海底|かいてい}に {立|た}つ ウミエラ。{羽|はね}の ような {全体|ぜんたい}は {何|なに}が {集|あつ}まった もの？",
+    "correct": "{小|ちい}さなポリプ",
+    "wrong": [
+      "{海藻|かいそう}の{葉|は}",
+      "{貝|かい}の{卵|たまご}",
+      "{魚|さかな}のえら"
+    ],
+    "explanation": "イソギンチャクに {似|に}た {小|ちい}さな {動物|どうぶつ}が つながって {暮|く}らすよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2457590 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01918341-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9286"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "ノウサンゴが {脳|のう}に たとえられるのは、{表面|ひょうめん}に {何|なに}が あるから？",
+    "correct": "{曲|ま}がりくねった{溝|みぞ}",
+    "wrong": [
+      "とがった{長|なが}い{角|つの}",
+      "{同心円|どうしんえん}の{輪|わ}",
+      "{放射状|ほうしゃじょう}の{毛|け}"
+    ],
+    "explanation": "{大|おお}きな {塊|かたまり}の {表面|ひょうめん}に うねる {模様|もよう}が {続|つづ}くよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1470440 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01919930-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9287"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "ワムシが {頭|あたま}の {輪|わ}の ような {部分|ぶぶん}で {細|こま}かい {毛|け}を {動|うご}かす {目的|もくてき}は？",
+    "correct": "{餌|えさ}を{運|はこ}び{泳|およ}ぐ",
+    "wrong": [
+      "{敵|てき}に{毒|どく}を{注|そそ}ぐ",
+      "{光|ひかり}を{集|あつ}める",
+      "{卵|たまご}を{包|つつ}む"
+    ],
+    "explanation": "{水流|すいりゅう}が できて、{餌|えさ}が {口|くち}へ {運|はこ}ばれるよ。{泳|およ}ぐ {助|たす}けにも なるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2265340 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01931827-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9288"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "{海|うみ}の ゴカイが はって {進|すす}むとき、{体|からだ}の {両側|りょうがわ}で {動|うご}かす {毛|け}の ある {突起|とっき}は？",
+    "correct": "いぼ{足|あし}",
+    "wrong": [
+      "{管足|かんそく}",
+      "{吸盤|きゅうばん}",
+      "{触角|しょっかく}"
+    ],
+    "explanation": "{体|からだ}の {節|ふし}ごとに {付|つ}いた {突起|とっき}を {順|じゅん}に {動|うご}かすよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2139770 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01939032-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9289"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "{細長|ほそなが}い キバに {似|に}た ツノガイの {殻|から}で、{穴|あな}が {開|あ}くのは？",
+    "correct": "{両端|りょうたん}",
+    "wrong": [
+      "{太|ふと}い{端|はじ}だけ",
+      "{細|ほそ}い{端|はじ}だけ",
+      "{側面|そくめん}だけ"
+    ],
+    "explanation": "{先細|さきぼそ}りの {筒|つつ}に なって いるよ。{太|ふと}い {方|かた}から {足|あし}を {出|だ}して {砂|すな}に {潜|もぐ}るよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1836720 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01943981-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9290"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "{北米|ほくべい}{太平洋岸|たいへいようがん}の アメリカナミガイ。{長|なが}い {水管|すいかん}を {生|い}かした {暮|く}らしは？",
+    "correct": "{砂|さ}{泥|でい}に{深|ふか}く{潜|もぐ}る",
+    "wrong": [
+      "{岩肌|いわはだ}に{張り付|はりつ}く",
+      "{海面|かいめん}を{漂|ただよ}う",
+      "{海藻|かいそう}に{巻き付|まきつ}く"
+    ],
+    "explanation": "{殻|から}が {深|ふか}く {埋|う}まっても、{水管|すいかん}を {海底|かいてい}の {表面|ひょうめん}まで {伸|の}ばせるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2673230 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01961172-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9291"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "{干潟|ひがた}に {潜|もぐ}る マテガイの {殻|から}は、{左右|さゆう}を {合|あ}わせると どんな {形|かたち}？",
+    "correct": "{細長|ほそなが}い{筒形|つつがた}",
+    "wrong": [
+      "{丸|まる}い{球形|きゅうけい}",
+      "{平|ひら}たい{扇形|せんけい}",
+      "とがった{円|えん}すい{形|がた}"
+    ],
+    "explanation": "{細|ほそ}い {殻|から}ごと {縦|たて}に {砂|すな}の {中|なか}へ {潜|もぐ}るよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1572240 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01961670-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9292"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "{木|き}の {杭|くい}に {穴|あな}を {開|あ}ける フナクイムシが、{木|き}を {削|けず}る {道具|どうぐ}に する {部分|ぶぶん}は？",
+    "correct": "{二枚|にまい}の{貝殻|かいがら}",
+    "wrong": [
+      "{長|なが}い{触角|しょっかく}",
+      "{尾|お}の{吸盤|きゅうばん}",
+      "{左右|さゆう}のひれ"
+    ],
+    "explanation": "{虫|むし}に {似|に}て いても {二枚貝|にまいがい}だよ。{頭|あたま}{側|がわ}に {小|ちい}さな {殻|から}が あるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2464880 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01969735-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9293"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "シャコが {海底|かいてい}の {穴|あな}で {獲物|えもの}を {待ち伏|まちぶ}せるとき、{前|まえ}に {構|かま}えるのは？",
+    "correct": "かま{状|じょう}の{捕|ほ}{脚|きゃく}",
+    "wrong": [
+      "{毒|どく}のある{尾|お}びれ",
+      "{糸|いと}を{出|だ}す{口|くち}",
+      "{吸盤|きゅうばん}のある{腕|うで}"
+    ],
+    "explanation": "カマキリに {似|に}た {脚|あし}を すばやく {繰り出|くりだ}すよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1195700 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01992648-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9294"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "{細長|ほそなが}い {甲殻類|こうかくるい} ワレカラが、{後|うし}ろの {脚|あし}で つかまって いる {場所|ばしょ}は？",
+    "correct": "{海藻|かいそう}の{枝|えだ}",
+    "wrong": [
+      "{乾|かわ}いた{樹皮|じゅひ}",
+      "{池|いけ}の{水草|みずくさ}",
+      "{川岸|かわぎし}の{砂|すな}"
+    ],
+    "explanation": "{海藻|かいそう}と {一緒|いっしょ}に {揺|ゆ}れ、{前|まえ}の {脚|あし}を カマキリの ように {構|かま}えるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2509510 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01996179-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9295"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "{岩場|いわば}の カメノテは {成長|せいちょう}して {岩|いわ}に {固着|こちゃく}した {後|ご}、どう {餌|えさ}を {取|と}る？",
+    "correct": "{羽|はね}のような{脚|あし}でこす",
+    "wrong": [
+      "{歯|は}で{岩|いわ}を{削|けず}る",
+      "はさみで{貝|かい}を{割|わ}る",
+      "{尾|お}で{小魚|こざかな}をたたく"
+    ],
+    "explanation": "{殻|から}の {間|あいだ}から {細|こま}かい {毛|け}の ある {脚|あし}を {出|だ}し、{水中|すいちゅう}の {粒|つぶ}を {集|あつ}めるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1224280 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 02000837-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9296"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "{日中|にっちゅう}は {木|き}に {休|やす}み、{夕方|ゆうがた}から {水辺|みずべ}で {魚|さかな}を {狙|ねら}うことが {多|おお}い サギは？",
+    "correct": "ゴイサギ",
+    "wrong": [
+      "アマサギ",
+      "ヘビクイワシ",
+      "ヤマセミ"
+    ],
+    "explanation": "{暗|くら}くなる ころから よく {動|うご}くよ。{目|め}は {大|おお}きく {成鳥|せいちょう}では {赤|あか}いよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1951340 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 02013107-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9297"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "{落ち葉|おちば}の {下|した}の {虫|むし}を {探|さぐ}る ヤマシギ。{脚|あし}と くちばしの {組み合|くみあ}わせは？",
+    "correct": "{短|みじか}い{脚|あし}と{長|なが}いくちばし",
+    "wrong": [
+      "{長|なが}い{脚|あし}と{短|みじか}いくちばし",
+      "{両方|りょうほう}とも{短|みじか}い",
+      "{両方|りょうほう}とも{長|なが}い"
+    ],
+    "explanation": "{低|ひく}い {姿勢|しせい}から、{細長|ほそなが}い くちばしを {地面|じめん}に {差し込|さしこ}むよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2190480 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 02033952-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9298"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "{細長|ほそなが}い {赤|あか}い {脚|あし}の セイタカシギ。{白|しろ}い {体|からだ}で {黒|くろ}い {色|いろ}が {広|ひろ}く {目立|めだ}つのは？",
+    "correct": "{翼|つばさ}",
+    "wrong": [
+      "{胸|むね}",
+      "{腹|はら}",
+      "{尾|お}の{先|さき}"
+    ],
+    "explanation": "{飛|と}ぶと {白|しろ}と {黒|くろ}の {違|ちが}いが よく {分|わ}かるよ。{長|なが}い {脚|あし}は {後|うし}ろへ {伸|の}ばすよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2476790 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 02037864-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9299"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "{繁殖期|はんしょくき}の カンムリカイツブリで、{二|ふた}またに {立|た}つ {黒|くろ}い {飾|かざ}り{羽|ばね}の {場所|ばしょ}は？",
+    "correct": "{頭|あたま}の{上|うえ}",
+    "wrong": [
+      "{翼|つばさ}の{先|さき}",
+      "{尾|お}の{中央|ちゅうおう}",
+      "{胸|むね}の{下|した}"
+    ],
+    "explanation": "おすも めすも {飾|かざ}り{羽|ばね}を {立|た}てて {向かい合|むかいあ}い、{首|くび}を {振|ふ}るよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2549250 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 02052967-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9300"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "アマゾンカワイルカなどで、{濁|にご}った {川|かわ}の {底|そこ}の {魚|さかな}を {探|さが}すのに {適|てき}した {口先|くちさき}の {形|かたち}は？",
+    "correct": "{細長|ほそなが}く{突き出|つきだ}す",
+    "wrong": [
+      "{丸|まる}く{短|みじか}い",
+      "{平|ひら}たい{円盤状|えんばんじょう}",
+      "{上下|じょうげ}に{大|おお}きく{反|そ}る"
+    ],
+    "explanation": "{枝|えだ}や {泥|どろ}の {間|あいだ}にも {細|ほそ}い {口先|くちさき}を {差|さ}し{込|こ}めるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1974960 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 02074692-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9301"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "{南極|なんきょく}の カニクイアザラシが、{名前|なまえ}に {反|はん}して {主|おも}に {食|た}べるのは？",
+    "correct": "オキアミ",
+    "wrong": [
+      "タラ",
+      "ペンギン",
+      "{海藻|かいそう}"
+    ],
+    "explanation": "{小|ちい}さな {甲殻類|こうかくるい}を、ぎざぎざした {歯|は}で {海水|かいすい}から こし{取|と}るよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2440420 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 02079054-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9302"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "ズキンアザラシの おすが {相手|あいて}に {自分|じぶん}を {大|おお}きく {見|み}せるために ふくらませるのは？",
+    "correct": "{鼻|はな}の{上|うえ}の{袋|ふくろ}",
+    "wrong": [
+      "{首|くび}の{後|うし}ろの{毛|け}",
+      "{胸|むね}のひれ",
+      "{尾|お}の{先|さき}"
+    ],
+    "explanation": "{空気|くうき}を {入|い}れると {頭|あたま}の {上|うえ}に ずきんを かぶった ように なるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2440410 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 02083712-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9303"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "{尾|お}を {丸|まる}く {巻|ま}く アフリカ{原産|げんさん}の {犬|いぬ} バセンジーで、ほかの {犬|いぬ}に {比|くら}べて {珍|めずら}しいのは？",
+    "correct": "ワンワンとほえにくい",
+    "wrong": [
+      "においを{感|かん}じない",
+      "{声|こえ}がとても{低|ひく}い",
+      "{寒|さむ}さに{特|とく}に{強|つよ}い"
+    ],
+    "explanation": "{声|こえ}は {出|だ}せるよ。ヨーデルに {似|に}た {高低|こうてい}の ある {声|こえ}で {知|し}られるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2759270 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 02113458-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9304"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "オーストラリアの ビルビー。ウサギに {似|に}る {目立|めだ}つ {特徴|とくちょう}は？",
+    "correct": "{長|なが}く{大|おお}きな{耳|みみ}",
+    "wrong": [
+      "{短|みじか}く{丸|まる}い{尾|お}",
+      "{割|わ}れた{上唇|うわくちびる}",
+      "{太|ふと}い{前歯|まえば}"
+    ],
+    "explanation": "ミミナガバンディクートとも いうよ。{長|なが}い {耳|みみ}で {小|ちい}さな {音|おと}を {拾|ひろ}うよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2696330 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01879308-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9305"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "アフリカの キンモグラの {毛|け}に {角度|かくど}を {変|か}えて {光|ひかり}を {当|あ}てると？",
+    "correct": "{虹色|にじいろ}の{光沢|こうたく}が{見|み}える",
+    "wrong": [
+      "どこから{見|み}ても{灰色|はいいろ}",
+      "{濃|こ}いしまが{見|み}える",
+      "{白|しろ}い{点々|てんてん}が{浮|う}かぶ"
+    ],
+    "explanation": "{上|うえ}に {生|は}えた {毛|け}で {光|ひかり}が {反射|はんしゃ}し、{金属|きんぞく}の ような {色|いろ}に {見|み}えるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2707560 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01893205-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9306"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "マダガスカルの テンレックが {土|つち}や {落ち葉|おちば}の {中|なか}で {探|さが}す {餌|えさ}は？",
+    "correct": "ミミズ",
+    "wrong": [
+      "{花粉|かふん}",
+      "{木の実|このみ}の{殻|から}",
+      "{草|くさ}の{葉|は}"
+    ],
+    "explanation": "{長|なが}めの {鼻先|はなさき}を {地面|じめん}に {近|ちか}づけ、{小|ちい}さな {動物|どうぶつ}を {探し回|さがしまわ}るよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2833889 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01897163-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9307"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "{鳥|とり}の {小翼羽|しょうよくう}は、{翼|つばさ}に {残|のこ}る どの {指|ゆび}の {部分|ぶぶん}に {付|つ}く？",
+    "correct": "{第|だい}1{指|し}",
+    "wrong": [
+      "{第|だい}2{指|し}",
+      "{第|だい}3{指|し}",
+      "{第|だい}4{指|し}"
+    ],
+    "explanation": "{人|ひと}の {親指|おやゆび}に あたる {部分|ぶぶん}の {小|ちい}さな {羽|はね}だよ。{低速|ていそく}で {飛|と}ぶときに {役立|やくだ}つよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2529180 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01900308-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9308"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "カイメンの {襟細胞|えりさいぼう}が べん{毛|け}を {動|うご}かして {作|つく}る ものは？",
+    "correct": "{体|からだ}を{通|とお}る{水流|すいりゅう}",
+    "wrong": [
+      "{骨|ほね}の{結晶|けっしょう}",
+      "{刺|さ}すための{針|はり}",
+      "{消化液|しょうかえき}の{泡|あわ}"
+    ],
+    "explanation": "{水|みず}を {引き込|ひきこ}むと、{襟|えり}の ような {部分|ぶぶん}で {小|ちい}さな {餌|えさ}を {捕|つか}まえられるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2670500 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01909928-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9309"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "{深海|しんかい}の カイロウドウケツの {骨格|こっかく}を {観察|かんさつ}すると？",
+    "correct": "{筒形|つつがた}でガラス{状|じょう}の{格子|こうし}",
+    "wrong": [
+      "{平|ひら}たい{石灰質|せっかいしつ}の{板|いた}",
+      "{球形|きゅうけい}で{木質|もくしつ}の{層|そう}",
+      "{巻|ま}いた{一枚|いちまい}の{殻|から}"
+    ],
+    "explanation": "カイメンの {仲間|なかま}で、{細|ほそ}い {針|はり}が {重|かさ}なって レースの ように {見|み}えるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1563780 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01910683-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9310"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "クラゲの {仲間|なかま}の {幼生|ようせい} プラヌラ。{水中|すいちゅう}で {泳|およ}ぐときに {動|うご}かすのは？",
+    "correct": "{体表|たいひょう}の{繊毛|せんもう}",
+    "wrong": [
+      "{傘|かさ}の{筋肉|きんにく}",
+      "{尾|お}びれ",
+      "はさみ{脚|あし}"
+    ],
+    "explanation": "{小|ちい}さな {毛|け}を そろえて {動|うご}かすよ。まだ {成体|せいたい}の {傘|かさ}は ないよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2492900 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01912429-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9311"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "{深海|しんかい}の {有鬚動物|ゆうしゅどうぶつ}で、{細長|ほそなが}い {体|からだ}を {守|まも}るために {入|はい}る ものは？",
+    "correct": "{自分|じぶん}で{作|つく}った{管|かん}",
+    "wrong": [
+      "{巻き貝|まきがい}の{空|あ}き{殻|から}",
+      "{二枚貝|にまいがい}の{外套膜|がいとうまく}",
+      "{海綿|かいめん}の{空洞|くうどう}"
+    ],
+    "explanation": "{海底|かいてい}に {立|た}つ {細|ほそ}い {筒|つつ}から、{触手|しょくしゅ}を {外|そと}に {出|だ}すよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2265470 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01931506-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9312"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "フィリピンで {窓|まど}の {材料|ざいりょう}にも なった マドガイ。{殻|から}の どんな {特徴|とくちょう}を {利用|りよう}する？",
+    "correct": "{薄|うす}く{平|ひら}たく{光|ひかり}を{通|とお}す",
+    "wrong": [
+      "{厚|あつ}く{丸|まる}く{光|ひかり}を{止|と}める",
+      "{細長|ほそなが}く{中|なか}が{空洞|くうどう}",
+      "{岩|いわ}に{強|つよ}く{接着|せっちゃく}する"
+    ],
+    "explanation": "{光|ひかり}を やわらかく {通|とお}す {大|おお}きな {二枚貝|にまいがい}の {殻|から}だよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2606130 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01965429-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9313"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "ケンミジンコが {水中|すいちゅう}で ぴょんと {動|うご}くとき、{頭|あたま}に {目立|めだ}つ {長|なが}い {一対|いっつい}の {突起|とっき}は？",
+    "correct": "{触角|しょっかく}",
+    "wrong": [
+      "{尾|び}{毛|もう}",
+      "{大|おお}あご",
+      "{遊泳|ゆうえい}{脚|きゃく}"
+    ],
+    "explanation": "{長|なが}い {触角|しょっかく}の ほか、{頭|あたま}の {中央|ちゅうおう}の {一|ひと}つの {目|め}も {見分|みわ}ける {手|て}がかりだよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2461700 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 01999773-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9314"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "{熱帯|ねったい}の {湿|しめ}った {森|もり}で {見|み}られる {有爪動物|ゆうそうどうぶつ}。ビロードの ような {皮膚|ひふ}を もつのは？",
+    "correct": "カギムシ",
+    "wrong": [
+      "ワレカラ",
+      "ミジンコ",
+      "ツノガイ"
+    ],
+    "explanation": "{毛|け}の ような {細|こま}かい {突起|とっき}が {並|なら}び、{体|からだ}の {下|した}には {短|みじか}い {脚|あし}が たくさん あるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2134770 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 02002421-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9315"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "ヒレアシシギが ほかの シギより {水面|すいめん}で {泳|およ}ぐのが {得意|とくい}な {理由|りゆう}は？",
+    "correct": "{指|ゆび}ごとに{皮膚|ひふ}のひだ",
+    "wrong": [
+      "{指|ゆび}の{間|あいだ}に{一枚|いちまい}の{膜|まく}",
+      "{極端|きょくたん}に{長|なが}い{爪|つめ}",
+      "{平|ひら}たいくちばし"
+    ],
+    "explanation": "{指|ゆび}の {左右|さゆう}に {広|ひろ}がる ひだで、{水|みず}を {後|うし}ろへ {押|お}せるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2190410 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 02040118-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9316"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "イシチドリは {体|からだ}に {比|くら}べて {目|め}が {大|おお}きいよ。{特|とく}に {餌|えさ}を {探|さが}す {時間帯|じかんたい}は？",
+    "correct": "{夕暮|ゆうぐ}れから{夜|よる}",
+    "wrong": [
+      "{日|ひ}の{高|たか}い{昼|ひる}{前後|ぜんご}",
+      "{早朝|そうちょう}から{昼|ひる}まで",
+      "{昼過|ひるす}ぎから{夕方|ゆうがた}"
+    ],
+    "explanation": "{暗|くら}く なっても {足元|あしもと}の {小|ちい}さな {生き物|いきもの}を {見|み}つけやすいよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2190180 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 02042920-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9317"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "ワタリアホウドリの {成鳥|せいちょう}。{体|からだ}の {大部分|だいぶぶん}が {白|しろ}く なっても {黒|くろ}い {色|いろ}が {残|のこ}りやすいのは？",
+    "correct": "{翼|つばさ}の{先|さき}",
+    "wrong": [
+      "{腹|はら}の{中央|ちゅうおう}",
+      "のど",
+      "{胸|むね}"
+    ],
+    "explanation": "とても {長|なが}い {翼|つばさ}を {広|ひろ}げて、{南|みなみ}の {海|うみ}を {滑|すべ}るように {飛|と}ぶよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2174110 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 02061248-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9318"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "{北極海|ほっきょくかい}の アゴヒゲアザラシが {海底|かいてい}の {貝|かい}などを {探|さぐ}るとき、{発達|はったつ}した {感覚|かんかく}{器官|きかん}は？",
+    "correct": "{鼻先|はなさき}の{太|ふと}いひげ",
+    "wrong": [
+      "{前足|まえあし}のかぎ{爪|つめ}",
+      "{鼻|はな}の{先|さき}の{皮膚|ひふ}",
+      "{口|くち}の{奥|おく}の{舌|した}"
+    ],
+    "explanation": "{口|くち}の {両側|りょうがわ}に {数多|かずおお}くの ひげが {並|なら}び、{海底|かいてい}を {触|さわ}って {餌|えさ}を {探|さが}せるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2165570 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 02083365-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9319"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "アジアの {森|もり}に すむ イヌ{科|か}の ドール。{大|おお}きな {獲物|えもの}を {捕|と}らえる {方法|ほうほう}は？",
+    "correct": "{群|む}れで{追|お}う",
+    "wrong": [
+      "{木|き}から{飛び降|とびお}りる",
+      "{穴|あな}に{誘い込|さそいこ}む",
+      "{尾|お}で{打|う}つ"
+    ],
+    "explanation": "{仲間|なかま}と {協力|きょうりょく}して {走|はし}り、シカなどを {追|お}いかけるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2062040 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 02118565-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9320"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "ナマケグマが シロアリを {吸い込|すいこ}むのに {便利|べんり}な {顔|かお}の {特徴|とくちょう}は？",
+    "correct": "{突き出|つきだ}せる{長|なが}い{唇|くちびる}",
+    "wrong": [
+      "{平|たい}らで{広|ひろ}い{奥歯|おくば}",
+      "{上向|うえむ}きの{角|つの}",
+      "{大|おお}きな{耳|みみ}"
+    ],
+    "explanation": "{口先|くちさき}を {細|ほそ}く すぼめ、{掃除機|そうじき}の ように {虫|むし}を {吸|す}うよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2167590 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 02137070-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9321"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "{甲虫|こうちゅう}の さやばねは どの {部分|ぶぶん}が {硬|かた}く {変化|へんか}した もの？",
+    "correct": "{前|まえ}ばね",
+    "wrong": [
+      "{後|うし}ろばね",
+      "{前脚|まえあし}",
+      "{触角|しょっかく}"
+    ],
+    "explanation": "{薄|うす}い {後|うし}ろばねや {腹|はら}を {外側|そとがわ}から {守|まも}るよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2524480 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 02155211-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9322"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "{同|おな}じ {種類|しゅるい}の {仲間|なかま}で {巣|す}を {作|つく}り、{子育|こそだ}てや {産卵|さんらん}を {分担|ぶんたん}する {社会性昆虫|しゃかいせいこんちゅう}は？",
+    "correct": "シロアリ",
+    "wrong": [
+      "アリジゴク",
+      "カゲロウ",
+      "ナナフシ"
+    ],
+    "explanation": "{女王|じょおう}や {働|はたら}きアリなどが {別々|べつべつ}の {役目|やくめ}を {担|にな}うよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2236670 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 02163599-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9323"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "{小|ちい}さな トビムシが {跳|は}ねるとき、ばねの ような {器官|きかん}を {伸|の}ばすのは？",
+    "correct": "{腹|はら}の{下|した}",
+    "wrong": [
+      "{頭|あたま}の{上|うえ}",
+      "{胸|むね}の{横|よこ}",
+      "{触角|しょっかく}の{先|さき}"
+    ],
+    "explanation": "{普段|ふだん}は {折|お}りたたみ、{急|きゅう}に {伸|の}ばして {地面|じめん}を はじくよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1648950 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 02165949-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9324"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "オサムシの {仲間|なかま}が、{地面|じめん}を {歩き回|あるきまわ}って {探|さが}す {主|おも}な {餌|えさ}は？",
+    "correct": "ほかの{虫|むし}や{貝|かい}",
+    "wrong": [
+      "{木|き}の{花|はな}の{蜜|みつ}",
+      "{草|くさ}の{種|たね}だけ",
+      "{樹液|じゅえき}だけ"
+    ],
+    "explanation": "{丈夫|じょうぶ}な {大|おお}あごを もち、{小|ちい}さな {動物|どうぶつ}を {捕|つか}まえる {種|しゅ}が {多|おお}いよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2166230 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 02169803-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9325"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "{土|つち}の {中|なか}で {作物|さくもつ}の {根|ね}を かじる「ハリガネムシ」と {呼|よ}ばれる {硬|かた}い {幼虫|ようちゅう}。{成虫|せいちゅう}は？",
+    "correct": "コメツキムシ",
+    "wrong": [
+      "トンボ",
+      "セミ",
+      "アゲハチョウ"
+    ],
+    "explanation": "{細長|ほそなが}く {硬|かた}い {幼虫|ようちゅう}だよ。カマキリなどに {寄生|きせい}する {同名|どうめい}の {動物|どうぶつ}とは {別|べつ}だよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2200480 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 02179568-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9326"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "キクイムシが {木|き}の {皮|かわ}の {下|した}に {残|のこ}す、{枝分|えだわ}かれした {模様|もよう}の {正体|しょうたい}は？",
+    "correct": "{食|く}い{進|すす}んだ{通り道|とおりみち}",
+    "wrong": [
+      "{翅|はね}の{抜け殻|ぬけがら}",
+      "{糸|いと}を{張|は}った{巣|す}",
+      "{吸盤|きゅうばん}の{跡|あと}"
+    ],
+    "explanation": "{樹皮|じゅひ}や {木|き}の {中|なか}で {暮|く}らし、{小|ちい}さな つながった {穴|あな}を {開|あ}けるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1807320 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 02182885-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9327"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "ニクバエの {仲間|なかま}で {動物|どうぶつ}の {死|し}がいを {主|おも}に {食|た}べて {育|そだ}つ {時期|じき}は？",
+    "correct": "{幼虫|ようちゅう}",
+    "wrong": [
+      "さなぎ",
+      "{卵|たまご}",
+      "{成虫|せいちゅう}だけ"
+    ],
+    "explanation": "うじと {呼|よ}ばれる {幼虫|ようちゅう}が {肉|にく}を {分解|ぶんかい}する {手助|てだす}けを するよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2230930 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 02195165-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9328"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "ハチに {似|に}た ツリアブ。{春|はる}に {花|はな}を {訪|おとず}れる {成虫|せいちゅう}の {食べ物|たべもの}は？",
+    "correct": "{花|はな}の{蜜|みつ}",
+    "wrong": [
+      "{花|はな}の{根|ね}",
+      "{木|き}の{皮|かわ}",
+      "{葉|は}の{中|なか}の{虫|むし}"
+    ],
+    "explanation": "{長|なが}い {口|くち}を {花|はな}に {差し込|さしこ}むよ。{幼虫|ようちゅう}には ハチの {幼虫|ようちゅう}に {寄生|きせい}する {種|しゅ}も いるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2240840 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 02198471-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9329"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "ムシヒキアブの {太|ふと}く {硬|かた}い {口|くち}は どんな {食事|しょくじ}に {役立|やくだ}つ？",
+    "correct": "{虫|むし}の{体液|たいえき}を{吸|す}う",
+    "wrong": [
+      "{木|き}の{幹|みき}を{削|けず}る",
+      "{花粉|かふん}を{かき集|かきあつ}める",
+      "{草|くさ}の{種|たね}を{割|わ}る"
+    ],
+    "explanation": "{飛|と}びながら ほかの {虫|むし}を {捕|つか}まえ、{口|くち}を {刺|さ}して {体液|たいえき}を {吸|す}うよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2231470 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 02198771-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9330"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "{成虫|せいちゅう}の キンバエの {仲間|なかま}で、{名前|なまえ}の {手|て}がかりに なった {体|からだ}の {色|いろ}は？",
+    "correct": "{金属光沢|きんぞくこうたく}のある{緑色|りょくしょく}",
+    "wrong": [
+      "{赤茶色|あかちゃいろ}のしま{模様|もよう}",
+      "{濃|こ}い{灰色|はいいろ}と{白|しろ}い{点|てん}",
+      "{黄色|きいろ}と{黒|くろ}の{横|よこ}じま"
+    ],
+    "explanation": "{胸|むね}や {腹|はら}が {緑|みどり}や {銅|どう}の ような {色|いろ}に {輝|かがや}くよ。{光|ひかり}が {当|あ}たると {特|とく}に {目立|めだ}つんだ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1629000 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 02194904-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9331"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "{単独|たんどく}で {子育|こそだ}てする ドロバチの {仲間|なかま}。{幼虫|ようちゅう}の {小部屋|こべや}を {区切|くぎ}る {材料|ざいりょう}は？",
+    "correct": "{湿|しめ}らせた{土|つち}",
+    "wrong": [
+      "{自分|じぶん}の{出|だ}すろう",
+      "{花粉|かふん}の{団子|だんご}",
+      "ちぎった{花|はな}びら"
+    ],
+    "explanation": "{土|つち}を {運|はこ}んで {固|かた}め、{小|ちい}さな {壁|かべ}や ふたを {作|つく}るよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2566500 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 02216993-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9332"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "アナバチが {巣穴|すあな}に {動|うご}けなくした {虫|むし}を {運び込|はこびこ}む {目的|もくてき}は？",
+    "correct": "{幼虫|ようちゅう}の{餌|えさ}にする",
+    "wrong": [
+      "{巣|す}の{壁|かべ}を{固|かた}める",
+      "{敵|てき}に{巣|す}を{知|し}らせる",
+      "{卵|たまご}を{温|あたた}める"
+    ],
+    "explanation": "{幼虫|ようちゅう}が かえったときに {食|た}べられるよう {準備|じゅんび}するよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2230700 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 02218422-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9333"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "ヒメバチの {仲間|なかま}が チョウの {幼虫|ようちゅう}に {卵|たまご}を {産|う}みつけると、{普通|ふつう} どうなる？",
+    "correct": "ハチの{幼虫|ようちゅう}が{寄生|きせい}する",
+    "wrong": [
+      "{両方|りょうほう}が{蜜|みつ}を{集|あつ}める",
+      "チョウがハチに{変|か}わる",
+      "{成虫|せいちゅう}{同士|どうし}で{群|む}れを{作|つく}る"
+    ],
+    "explanation": "ハチの {子|こ}は ほかの {虫|むし}の {体|からだ}から {養分|ようぶん}を {得|え}て {育|そだ}つよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2215480 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 02221023-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9334"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "ハバチの めすが もつ、のこぎり{状|じょう}の {産卵管|さんらんかん}の {使い方|つかいかた}は？",
+    "correct": "{葉|は}に{切れ目|きれめ}を{入|い}れる",
+    "wrong": [
+      "ほかの{虫|むし}に{毒|どく}を{注|そそ}ぐ",
+      "{花|はな}の{奥|おく}の{蜜|みつ}を{吸|す}う",
+      "{巣穴|すあな}の{入り口|いりくち}をふさぐ"
+    ],
+    "explanation": "{植物|しょくぶつ}の {組織|そしき}を {切|き}り、その {中|なか}に {卵|たまご}を {入|い}れるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1838720 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 02221365-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9335"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "{熱帯林|ねったいりん}の グンタイアリが {狩|か}りに {出|で}たとき、{小鳥|ことり}が {列|れつ}の {周|まわ}りに {集|あつ}まって {狙|ねら}うのは？",
+    "correct": "アリから{逃げ出|にげだ}す{虫|むし}",
+    "wrong": [
+      "アリの{集|あつ}めた{花蜜|かみつ}",
+      "アリがまいた{種|たね}",
+      "アリが{切|き}った{葉|は}"
+    ],
+    "explanation": "アリが {近|ちか}づくと、{隠|かく}れていた {虫|むし}が {動き出|うごきだ}すよ。{鳥|とり}は そこを ねらうんだ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2131230 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 02223170-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9336"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "グンバイムシの {背中|せなか}を {拡大|かくだい}すると、{翅|はね}に {見|み}える {模様|もよう}は？",
+    "correct": "レースのような{網目|あみめ}",
+    "wrong": [
+      "{大|おお}きな{目玉|めだま}{模様|もよう}",
+      "{赤|あか}い{縦|たて}じま{一本|いっぽん}",
+      "{同心円|どうしんえん}の{輪|わ}"
+    ],
+    "explanation": "{細|ほそ}い {筋|すじ}が {網|あみ}の ように {走|はし}り、{すき間|すきま}が {透|す}けて {見|み}えるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2242130 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 02241246-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9337"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "ミズカマキリの {細長|ほそなが}い {体|からだ}の {後|うし}ろから {水面|すいめん}へ {伸|の}びる {管|かん}の {働|はたら}きは？",
+    "correct": "{空気|くうき}を{取り込|とりこ}む",
+    "wrong": [
+      "{獲物|えもの}を{吸|す}う",
+      "{毒|どく}を{注|そそ}ぐ",
+      "{糸|いと}を{出|だ}す"
+    ],
+    "explanation": "{水|みず}の {中|なか}に {体|からだ}を {隠|かく}したまま、{管|かん}を {通|とお}して {呼吸|こきゅう}できるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1737920 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 02245107-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9338"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "{赤|あか}い {色素|しきそ}を もつ エンジムシが {汁|しる}を {吸|す}って {暮|く}らす {植物|しょくぶつ}は？",
+    "correct": "ウチワサボテン",
+    "wrong": [
+      "マングローブ",
+      "コケモモ",
+      "サトウキビ"
+    ],
+    "explanation": "{平|ひら}たい {茎|くき}に くっつき、{小|ちい}さな {白|しろ}い {綿|わた}の ように {見|み}えるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2255660 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 02252932-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9339"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "{背中|せなか}が {角|つの}の ような ツノゼミ。{枝|えだ}に {止|と}まったときの {食事|しょくじ}は？",
+    "correct": "{植物|しょくぶつ}の{汁|しる}を{吸|す}う",
+    "wrong": [
+      "{葉|は}を{丸|まる}く{切|き}る",
+      "{木材|もくざい}をかじる",
+      "{花|はな}の{種|たね}を{割|わ}る"
+    ],
+    "explanation": "{細|ほそ}い {口|くち}を {枝|えだ}に {刺|さ}し、{植物|しょくぶつ}の {内部|ないぶ}を {流|なが}れる {汁|しる}を {飲|の}むよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2195230 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 02262360-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9340"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "タテハチョウの {仲間|なかま}は {止|と}まると {脚|あし}が 4{本|ほん}に {見|み}えるよ。{残|のこ}りの {一対|いっつい}は？",
+    "correct": "{前脚|まえあし}が{短|みじか}くたたまれる",
+    "wrong": [
+      "{後|うし}ろ{脚|あし}が{翅|はね}に{隠|かく}れる",
+      "{中|ちゅう}{脚|きゃく}が{抜け落|ぬけお}ちる",
+      "{前脚|まえあし}が{触角|しょっかく}になる"
+    ],
+    "explanation": "{短|みじか}い {前脚|まえあし}を {体|からだ}に {寄|よ}せ、{中|ちゅう}{脚|きゃく}と {後|うし}ろ{脚|あし}で {立|た}つよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2242280 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 02277474-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9341"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "{夜|よる}に {菜園|さいえん}の {葉|は}を {食|た}べる ヨトウムシ。{成長|せいちょう}して {何|なに}に なる？",
+    "correct": "ガ",
+    "wrong": [
+      "コガネムシ",
+      "バッタ",
+      "ハチ"
+    ],
+    "explanation": "{夜|よる}に {活動|かつどう}する ガの {仲間|なかま}の {幼虫|ようちゅう}だよ。{昼|ひる}は {土|つち}の {陰|かげ}などに {隠|かく}れるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1537000 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 02298042-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9342"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "シャミセンガイの {仲間|なかま}は {二枚貝|にまいがい}に {似|に}るよ。{餌|えさ}を {集|あつ}めるのに {使|つか}う {部分|ぶぶん}は？",
+    "correct": "{触手|しょくしゅ}の{並|なら}ぶ{腕|うで}",
+    "wrong": [
+      "{殻|から}のとげ",
+      "{強|つよ}い{歯|は}",
+      "{大|おお}きな{尾|お}"
+    ],
+    "explanation": "{腕足動物|わんそくどうぶつ}だよ。{殻|から}の {内側|うちがわ}に ある {細|こま}かい {触手|しょくしゅ}で {餌|えさ}を {集|あつ}めるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2265410 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 02318139-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9343"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "{海底|かいてい}の ウミユリで {花|はな}びらの ように {放射状|ほうしゃじょう}に {広|ひろ}がる {部分|ぶぶん}は？",
+    "correct": "{羽|う}{状|じょう}の{腕|うで}",
+    "wrong": [
+      "{葉|は}っぱ",
+      "えらのふた",
+      "{背|せ}びれ"
+    ],
+    "explanation": "{植物|しょくぶつ}の ように {見|み}えるけれど ヒトデの {仲間|なかま}で、{腕|うで}で {餌|えさ}を {集|あつ}めるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2457620 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 02322779-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9344"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "アナウサギの {群|む}れが ノウサギと {違|ちが}って {作|つく}る {代表的|だいひょうてき}な {隠れ家|かくれが}は？",
+    "correct": "{地下|ちか}に{続|つづ}くトンネル",
+    "wrong": [
+      "{木|き}の{上|うえ}の{球形|きゅうけい}の{巣|す}",
+      "{水辺|みずべ}の{枝|えだ}の{山|やま}",
+      "{浅|あさ}い{草|くさ}のくぼみだけ"
+    ],
+    "explanation": "{前足|まえあし}で {土|つち}を {掘|ほ}り、{枝分|えだわ}かれした {通路|つうろ}を {作|つく}るよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2206320 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 02327502-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9345"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "{湿|しめ}った {土|つち}の カマアシムシ。{頭|あたま}に {触角|しょっかく}が ない {代|か}わりに {周|まわ}りを {探|さぐ}る {部分|ぶぶん}は？",
+    "correct": "{前脚|まえあし}",
+    "wrong": [
+      "{中|ちゅう}{脚|きゃく}",
+      "{後|うし}ろ{脚|あし}",
+      "{尾|お}の{先|さき}"
+    ],
+    "explanation": "{前|まえ}の {一対|いっつい}を {持ち上|もちあ}げ、{触角|しょっかく}の ように {使|つか}うよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2441490 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 02166415-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9346"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "{北米|ほくべい}で {農作物|のうさくもつ}を {食|た}べる {外来種|がいらいしゅ}と なった、{緑|みどり}の {金属光沢|きんぞくこうたく}と {茶色|ちゃいろ}い {翅|はね}を もつ {甲虫|こうちゅう}は？",
+    "correct": "マメコガネ",
+    "wrong": [
+      "カブトムシ",
+      "ナナホシテントウ",
+      "ゴマダラカミキリ"
+    ],
+    "explanation": "{東アジア|ひがしあじあ}が {故郷|こきょう}だよ。{幼虫|ようちゅう}は {根|ね}を、{成虫|せいちゅう}は {葉|は}などを {食|た}べるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2110190 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 02176025-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9347"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "ツチハンミョウが {危険|きけん}を {感|かん}じると、{防御|ぼうぎょ}の {油状|ゆじょう}の {液|えき}を どこから にじませる？",
+    "correct": "{脚|あし}の{関節|かんせつ}",
+    "wrong": [
+      "{触角|しょっかく}の{先|さき}",
+      "{口|くち}の{奥|おく}",
+      "{腹|はら}の{毒針|どくばり}"
+    ],
+    "explanation": "{皮膚|ひふ}に {付|つ}くと {水|みず}ぶくれを {起|お}こす {液|えき}だよ。{触|さわ}らず {観察|かんさつ}しよう。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2165930 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 02181844-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9348"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "{地中海|ちちゅうかい}{沿岸|えんがん}の ミバエの {一種|いっしゅ}が {かんきつ類|かんきつるい}に {与|あた}える {被害|ひがい}は？",
+    "correct": "{幼虫|ようちゅう}が{果肉|かにく}を{食|た}べる",
+    "wrong": [
+      "{成虫|せいちゅう}が{根|ね}を{切|き}る",
+      "{幼虫|ようちゅう}が{枝|えだ}に{穴|あな}を{掘|ほ}る",
+      "{成虫|せいちゅう}が{葉|は}を{巻|ま}く"
+    ],
+    "explanation": "チチュウカイミバエは {果皮|かひ}の {下|した}に {卵|たまご}を {産|う}みつけるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2240600 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 02199837-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9349"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "{鳥|とり}の {羽|はね}の {間|あいだ}で {見|み}つかる シラミバエの {成虫|せいちゅう}。{鳥|とり}から {得|え}る {食物|しょくもつ}は？",
+    "correct": "{血液|けつえき}",
+    "wrong": [
+      "{羽毛|うもう}の{先|さき}",
+      "ふけ",
+      "{涙|なみだ}だけ"
+    ],
+    "explanation": "{平|ひら}たい {体|からだ}で {羽|はね}の {間|あいだ}を {動|うご}き、{皮膚|ひふ}から {血|ち}を {吸|す}うよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2240820 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 02201184-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9350"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "{農作物|のうさくもつ}の {害虫|がいちゅう}を {抑|おさ}える コバチの {幼虫|ようちゅう}。{害虫|がいちゅう}との {関係|かんけい}は？",
+    "correct": "{卵|たまご}などに{寄生|きせい}する",
+    "wrong": [
+      "{成虫|せいちゅう}を{集団|しゅうだん}で{襲|おそ}う",
+      "{餌|えさ}の{葉|は}を{食|た}べ{尽|つ}くす",
+      "{成虫|せいちゅう}の{汁|しる}を{吸|す}う"
+    ],
+    "explanation": "{害虫|がいちゅう}の {卵|たまご}の {中|なか}で {育|そだ}つと、そこから {害虫|がいちゅう}が {生|う}まれなくなるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2802810 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 02220215-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9351"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "{木|き}の {汁|しる}を {吸|す}う キジラミの {仲間|なかま}。{危険|きけん}を {避|さ}けるため {発達|はったつ}した {後|うし}ろ{脚|あし}の {使い方|つかいかた}は？",
+    "correct": "{高|たか}く{跳|は}ねる",
+    "wrong": [
+      "{水|みず}をこぐ",
+      "{獲物|えもの}を{挟|はさ}む",
+      "{土|つち}を{掘|ほ}る"
+    ],
+    "explanation": "{小|ちい}さな セミに {似|に}た {姿|すがた}で、{枝|えだ}から {急|きゅう}に {跳|と}び{出|だ}すよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2242140 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 02258824-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9352"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "{樹皮|じゅひ}や {枯れ葉|かれは}に いる チャタテムシの {仲間|なかま}が かじって {食|た}べるのは？",
+    "correct": "カビなどの{菌類|きんるい}",
+    "wrong": [
+      "{樹液|じゅえき}だけ",
+      "{鳥|とり}の{血液|けつえき}",
+      "{生|い}きたアリ"
+    ],
+    "explanation": "{湿|しめ}った {環境|かんきょう}に {増|ふ}える {小|ちい}さな {菌類|きんるい}などを {食|た}べるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2230980 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 02263515-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9353"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "{昆虫|こんちゅう}の センブリの {幼虫|ようちゅう}が {獲物|えもの}を {探|さが}すのは？",
+    "correct": "{池|いけ}や{流|なが}れの{底|そこ}",
+    "wrong": [
+      "{木|き}の{花|はな}の{中|なか}",
+      "{乾|かわ}いた{樹皮|じゅひ}の{下|した}",
+      "{海岸|かいがん}の{岩|いわ}の{上|うえ}"
+    ],
+    "explanation": "{水中|すいちゅう}で {小動物|しょうどうぶつ}を {捕|つか}まえ、{成虫|せいちゅう}に なると {水辺|みずべ}へ {出|で}て くるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1813050 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 02269516-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9354"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "アザミウマの {有翅型|ゆうしがた}を {顕微鏡|けんびきょう}で {見|み}たよ。{翅|はね}の {特徴|とくちょう}は？",
+    "correct": "{細|ほそ}く{縁|ふち}に{長|なが}い{毛|け}がある",
+    "wrong": [
+      "{幅広|はばひろ}く{鱗粉|りんぷん}で{覆|おお}う",
+      "{硬|かた}いさや{状|じょう}になる",
+      "{扇形|せんけい}で{色|いろ}が{濃|こ}い"
+    ],
+    "explanation": "{細|ほそ}い {翅|はね}の {縁|ふち}に {毛|け}が たくさん {並|なら}び、{鳥|とり}の {羽|はね}に {似|に}て {見|み}えるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2455720 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 02274549-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9355"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "{岩|いわ}に {張り付|はりつ}く コケムシの {群体|ぐんたい}。{一|いっ}{個体|こたい}の {口|くち}の {周|まわ}りに {並|なら}ぶのは？",
+    "correct": "{触手|しょくしゅ}の{輪|わ}",
+    "wrong": [
+      "かぎ{爪|つめ}",
+      "{二枚|にまい}の{貝殻|かいがら}",
+      "{大|おお}きな{歯|は}"
+    ],
+    "explanation": "{触手|しょくしゅ}の {細|こま}かな {毛|け}で {水|みず}の {流|なが}れを {作|つく}り、{食べ物|たべもの}を {集|あつ}めるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2265370 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 02316361-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9356"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "ホシムシが {刺激|しげき}を {受|う}けると、{長|なが}い {体|からだ}の {前|まえ}の {部分|ぶぶん}を どう する？",
+    "correct": "{体内|たいない}へ{引き込|ひきこ}む",
+    "wrong": [
+      "{切り離|きりはな}す",
+      "{平|ひら}たく{広|ひろ}げる",
+      "{二|ふた}つに{分|わ}ける"
+    ],
+    "explanation": "{靴下|くつした}の {先|さき}を {内側|うちがわ}に {押し込|おしこ}んだ ような {形|かたち}に なるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2265420 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 02318473-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9357"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "ウニの {殻|から}で「{歩帯|ほたい}」に {並|なら}ぶ {小|ちい}さな {穴|あな}から {出|で}るのは？",
+    "correct": "{管足|かんそく}",
+    "wrong": [
+      "とげ",
+      "{口|くち}の{歯|は}",
+      "{触角|しょっかく}"
+    ],
+    "explanation": "{水|みず}の {圧力|あつりょく}で {伸|の}び{縮|ちぢ}みする {足|あし}を {出|だ}すよ。{歩帯|ほたい}は {五|いつ}つ あるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2575440 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 02319677-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9358"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "{成長|せいちょう}した ウミシダが、{海底|かいてい}に {固着|こちゃく}する {典型的|てんけいてき}な ウミユリと {違|ちが}う {点|てん}は？",
+    "correct": "{長|なが}い{茎|くき}がない",
+    "wrong": [
+      "{腕|うで}がない",
+      "{口|くち}がない",
+      "{骨格|こっかく}がない"
+    ],
+    "explanation": "{成長|せいちょう}すると {茎|くき}から {離|はな}れ、{腕|うで}を {動|うご}かして {泳|およ}げる {種|しゅ}も いるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2830727 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 02323822-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9359"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "{北極圏|ほっきょくけん}の レミング。{長|なが}い {尾|お}の ネズミと {見分|みわ}ける {手|て}がかりは？",
+    "correct": "{短|みじか}い{尾|お}と{毛深|けぶか}い{足|あし}",
+    "wrong": [
+      "うろこの{尾|お}と{裸|はだか}の{足|あし}",
+      "{平|ひら}たい{尾|お}と{水|みず}かき",
+      "{長|なが}い{尾|お}とかぎ{爪|つめ}"
+    ],
+    "explanation": "{寒|さむ}い {土地|とち}に {暮|く}らし、{足先|あしさき}まで {毛|け}に おおわれて いるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2138630 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 02347180-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.animal.yaml",
+    "draftId": "draft-ikimono-9360"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "ゼニゴケの ように、{根|ね}、{茎|くき}、{葉|は}の {区別|くべつ}が ない {平|ひら}たい {体|からだ}を {何|なん}という？",
+    "correct": "{葉状体|ようじょうたい}",
+    "wrong": [
+      "{葉緑体|ようりょくたい}",
+      "{胞子嚢|ほうしのう}",
+      "{地下茎|ちかけい}"
+    ],
+    "explanation": "{葉|は}に {見|み}える {部分|ぶぶん}が {植物|しょくぶつ}の {体|からだ}そのものだよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2512940 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11552468-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9361"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "{同|おな}じ {木|き}の {苗|なえ}で「{実生|みしょう}{苗|なえ}」と {呼|よ}べる {育|そだ}ち{方|かた}は？",
+    "correct": "{種|たね}から{発芽|はつが}した",
+    "wrong": [
+      "{枝|えだ}から{発根|はっこん}した",
+      "{根|ね}を{分|わ}けて{育|そだ}った",
+      "{枝|えだ}を{継|つ}いで{育|そだ}った"
+    ],
+    "explanation": "{種|たね}から {育|そだ}った {苗|なえ}だよ。{親|おや}と {少|すこ}し {違|ちが}う {性質|せいしつ}が {表|あらわ}れることも あるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1641720 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11573045-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9362"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "{樹木|じゅもく}の {樹幹|じゅかん}を {植物|しょくぶつ}の {器官|きかん}として {説明|せつめい}すると？",
+    "correct": "{木質化|もくしつか}した{茎|くき}",
+    "wrong": [
+      "{木質化|もくしつか}した{葉|は}",
+      "{木質化|もくしつか}した{根|ね}",
+      "{木質化|もくしつか}した{花|はな}"
+    ],
+    "explanation": "{太|ふと}い {幹|みき}も {植物|しょくぶつ}の {茎|くき}だよ。{木|き}では {硬|かた}く なって {何年|なんねん}も {枝|えだ}や {葉|は}を {支|ささ}えるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1635740 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13186713-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9363"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "アサガオと イネの {種|たね}の {中|なか}で、{子葉|しよう}の {枚数|まいすう}は どう {違|ちが}う？",
+    "correct": "アサガオが1{枚|まい}{多|おお}い",
+    "wrong": [
+      "イネが1{枚|まい}{多|おお}い",
+      "{両方|りょうほう}1{枚|まい}",
+      "{両方|りょうほう}2{枚|まい}"
+    ],
+    "explanation": "{双子葉植物|そうしようしょくぶつ}の アサガオは 2{枚|まい}、{単子葉植物|たんしようしょくぶつ}の イネは 1{枚|まい}だよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1398780,1801450 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11687305-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml ／ Open English Wordnet 11688568-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9364"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "モモの {実|み}の {外果皮|がいかひ}に あたるのは？",
+    "correct": "{毛|け}の{生|は}えた{薄皮|うすかわ}",
+    "wrong": [
+      "{柔|やわ}らかい{果肉|かにく}",
+      "{硬|かた}い{核|かく}",
+      "{核|かく}の{中|なか}の{種子|しゅし}"
+    ],
+    "explanation": "{外側|そとがわ}から {外果皮|がいかひ}、{中果皮|ちゅうかひ}、{内果皮|ないかひ}の {順|じゅん}に {並|なら}ぶよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2179540 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11704968-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9365"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "シダで ふだん {目|め}に する {大|おお}きな {葉|は}の ある {株|かぶ}。{胞子|ほうし}を {作|つく}る この {世代|せだい}は？",
+    "correct": "{胞子体|ほうしたい}",
+    "wrong": [
+      "{配偶体|はいぐうたい}",
+      "{前葉|ぜんよう}{体|たい}",
+      "{原糸体|げんしたい}"
+    ],
+    "explanation": "{葉|は}の {裏|うら}などに {胞子|ほうし}を {作|つく}る {袋|ふくろ}が {集|あつ}まるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2241600 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11707381-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9366"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "シダの {前葉|ぜんよう}{体|たい}に できる {造卵器|ぞうらんき}。その {中|なか}で {育|そだ}つのは？",
+    "correct": "{卵細胞|らんさいぼう}",
+    "wrong": [
+      "{精子|せいし}",
+      "{花粉|かふん}",
+      "{種子|しゅし}"
+    ],
+    "explanation": "{同|おな}じ {前葉|ぜんよう}{体|たい}でも、{精子|せいし}が できる {方|ほう}は {造精器|ぞうせいき}だよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2638860 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11709523-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9367"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "{花|はな}を {外側|そとがわ}から {分解|ぶんかい}するよ。{多|おお}くの {花|はな}で、がく{片|へん}を {外|はず}した すぐ {内側|うちがわ}には？",
+    "correct": "{花弁|はなびら}",
+    "wrong": [
+      "おしべのやく",
+      "めしべの{柱頭|ちゅうとう}",
+      "{胚珠|はいしゅ}"
+    ],
+    "explanation": "がくの {内側|うちがわ}に {花|はな}びらが {並|なら}び、その {内側|うちがわ}に おしべなどが あるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2116020 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11711081-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9368"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "アザミの {果実|かじつ}に {付|つ}く {冠毛|かんもう}が よく {発達|はったつ}すると、どんな {移動|いどう}に {有利|ゆうり}？",
+    "correct": "{風|かぜ}に{乗|の}る",
+    "wrong": [
+      "{土|つち}に{潜|もぐ}る",
+      "{鳥|とり}に{飲|の}まれる",
+      "{水中|すいちゅう}を{沈|しず}む"
+    ],
+    "explanation": "{細|こま}かな {毛|け}が {空気|くうき}を {受け止|うけと}め、{地面|じめん}に {落|お}ちるまでの {時間|じかん}を {延|の}ばすよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1210330 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11713261-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9369"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "{冬|ふゆ}に {半透明|はんとうめい}の {黄色|きいろ}い {花|はな}を {付|つ}け、{甘|あま}い {香|かお}りを {放|はな}つ {落葉低木|らくようていぼく}は？",
+    "correct": "ロウバイ",
+    "wrong": [
+      "キンモクセイ",
+      "クチナシ",
+      "サザンカ"
+    ],
+    "explanation": "{葉|は}を {落|お}とした {枝|えだ}に ろう{細工|ざいく}の ような {花|はな}が {咲|さ}くよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1814860 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11722167-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9370"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "タイサンボクの {木|き}を、{冬|ふゆ}の ホオノキと {見分|みわ}ける {手|て}がかりは？",
+    "correct": "{厚|あつ}く{光沢|こうたく}のある{緑|みどり}の{葉|は}",
+    "wrong": [
+      "{枝|えだ}{先|さき}の{長|なが}いとげ",
+      "{幹|みき}から{直接|ちょくせつ}{咲|さ}く{花|はな}",
+      "{針|はり}のような{葉|は}"
+    ],
+    "explanation": "タイサンボクは {常緑樹|じょうりょくじゅ}だよ。{初夏|しょか}には {大|おお}きな {白|しろ}い {花|はな}を {咲|さ}かせるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1787240 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11730605-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9371"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "{北米|ほくべい}{原産|げんさん}の ユリノキ。{秋|あき}の {実|み}は {小|ちい}さな {翼|つばさ}の ある {果実|かじつ}が {集|あつ}まって、どんな {形|かたち}に なる？",
+    "correct": "{松|まつ}かさのような{円|えん}すい",
+    "wrong": [
+      "マメのような{細長|ほそなが}いさや",
+      "{平|ひら}たい{円盤|えんばん}",
+      "{曲|ま}がった{鎌|かま}のような{形|かたち}"
+    ],
+    "explanation": "{先|さき}の とがった {塊|かたまり}から {翼|つばさ}の ある {果実|かじつ}が {一|ひと}つずつ {離|はな}れ、{風|かぜ}で {運|はこ}ばれるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2504670 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11732751-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9372"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "トリカブトの {花|はな}で、かぶとの ように {盛り上|もりあ}がった {上|うえ}の {部分|ぶぶん}の {正体|しょうたい}は？",
+    "correct": "がく{片|へん}",
+    "wrong": [
+      "おしべ",
+      "めしべ",
+      "{葉|は}の{芽|め}"
+    ],
+    "explanation": "{色|いろ}{鮮|あざ}やかな {部分|ぶぶん}は がくだよ。{本当|ほんとう}の {花|はな}びらは その {中|なか}に あるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1953870 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11743696-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9373"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "キョウチクトウが {竹|たけ}に たとえられるのは どんな {特徴|とくちょう}？",
+    "correct": "{細長|ほそなが}い{葉|は}",
+    "wrong": [
+      "まっすぐな{地下茎|ちかけい}",
+      "{空洞|くうどう}の{幹|みき}",
+      "{節|ふし}ごとのたけのこ"
+    ],
+    "explanation": "{細長|ほそなが}く {硬|かた}めの {葉|は}を {冬|ふゆ}も {保|たも}つよ。{毒|どく}を もつので {観察|かんさつ}だけに しよう。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1565910 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11794456-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9374"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "カラーの {花|はな}の ような {白|しろ}い {部分|ぶぶん}は、{大|おお}きく {変化|へんか}した {何|なに}？",
+    "correct": "{葉|は}の{仲間|なかま}",
+    "wrong": [
+      "{花|はな}びら1{枚|まい}",
+      "おしべの{集|あつ}まり",
+      "めしべの{先|さき}"
+    ],
+    "explanation": "{仏|ぶつ}{炎|えん}{苞|ほう}と いうよ。{中|なか}の {黄色|きいろ}い {棒|ぼう}に {小|ちい}さな {花|はな}が {集|あつ}まって いるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2227780 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11814248-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9375"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "ブラジルの {森|もり}の シャコバサボテン。{平|ひら}たい {葉|は}に {見|み}える {節|ふし}の {集|あつ}まりは？",
+    "correct": "{茎|くき}",
+    "wrong": [
+      "{根|ね}",
+      "{花|はな}びら",
+      "とげ"
+    ],
+    "explanation": "{木|き}の {上|うえ}などに {着|つ}いて {暮|く}らし、{平|ひら}たく {緑色|りょくしょく}の {茎|くき}で {光合成|こうごうせい}するよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1975610 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11873825-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9376"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "サボテンの {仲間|なかま} ゲッカビジンの {一輪|いちりん}を {観察|かんさつ}したよ。{開花|かいか}の {特徴|とくちょう}は？",
+    "correct": "{夜|よる}に{開|ひら}き{朝|あさ}にはしぼむ",
+    "wrong": [
+      "{朝|あさ}に{開|ひら}き{昼|ひる}に{閉|と}じる",
+      "{毎朝|まいあさ}{一週間|いっしゅうかん}{開|ひら}き{直|なお}す",
+      "{一|いっ}{か月|かげつ}ほど{開|ひら}き{続|つづ}ける"
+    ],
+    "explanation": "{大|おお}きな {白|しろ}い {花|はな}が {夜|よる}に {開|ひら}き、{強|つよ}い {香|かお}りを {放|はな}つよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1806120 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11874448-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9377"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "カブの ように {見|み}える コールラビ。{球|たま}の {横|よこ}から {葉|は}が {出|で}るのは どこが {太|ふと}ったから？",
+    "correct": "{地上|ちじょう}の{茎|くき}",
+    "wrong": [
+      "{主根|しゅこん}",
+      "{葉|は}の{付け根|つけね}",
+      "{花|はな}のつぼみ"
+    ],
+    "explanation": "{太|ふと}った {部分|ぶぶん}に {葉|は}が {一枚|いちまい}ずつ {付|つ}くのが、{茎|くき}だと {分|わ}かる {手|て}がかりだよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2063870 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11897752-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9378"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "{一部|いちぶ}の {菌類|きんるい}が {不利|ふり}な {環境|かんきょう}を {やり過|やりす}ごす {厚膜胞子|こうまくほうし}。{発達|はったつ}するのは？",
+    "correct": "{細胞壁|さいぼうへき}",
+    "wrong": [
+      "べん{毛|け}",
+      "{葉緑体|ようりょくたい}",
+      "{花粉管|かふんかん}"
+    ],
+    "explanation": "{厚|あつ}い {壁|かべ}に {包|つつ}まれ、{休|やす}んだ {状態|じょうたい}で {環境|かんきょう}の {変化|へんか}に {耐|た}えるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2527670 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11569321-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9379"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "カビの {仲間|なかま}で、{専用|せんよう}の {柄|え}の {先|さき}などに {外|そと}{向|む}きに {作|つく}られる {無性|むせい}{胞子|ほうし}は？",
+    "correct": "{分生子|ぶんせいし}",
+    "wrong": [
+      "{卵|らん}{胞子|ほうし}",
+      "{接合|せつごう}{胞子|ほうし}",
+      "{受精卵|じゅせいらん}"
+    ],
+    "explanation": "{分生子|ぶんせいし}{柄|へい}という {柄|え}に でき、{離|はな}れて {新|あたら}しい {場所|ばしょ}へ {移|うつ}るよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2562300 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11569460-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9380"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "{藻類|そうるい}などの {遊走子|ゆうそうし}が {自分|じぶん}から {水中|すいちゅう}を {移動|いどう}できるのは なぜ？",
+    "correct": "べん{毛|け}を{動|うご}かす",
+    "wrong": [
+      "{気泡|きほう}を{放出|ほうしゅつ}する",
+      "{突起|とっき}で{水|みず}を{押|お}す",
+      "{仮足|かそく}を{伸|の}ばす"
+    ],
+    "explanation": "{細|ほそ}い むちの ような ものを {動|うご}かして {泳|およ}ぐ {胞子|ほうし}だよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2513160 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11570346-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9381"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "ダイオウショウの {長|なが}い {針葉|しんよう}は、{普通|ふつう} {一|ひと}つの {束|たば}に {何|なん}{本|ぼん}？",
+    "correct": "{3本|さんぼん}",
+    "wrong": [
+      "2{本|ほん}",
+      "4{本|ほん}",
+      "5{本|ほん}"
+    ],
+    "explanation": "{北米|ほくべい}{原産|げんさん}の マツだよ。{葉|は}の {根元|ねもと}を {見|み}ると {三本|さんぼん}ずつ まとまって いるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2423150 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11636418-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9382"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "ヨーロッパトウヒの {球|きゅう}{果|か}を モミの {仲間|なかま}と {見分|みわ}ける {手|て}がかりは？",
+    "correct": "{枝|えだ}から{下向|したむ}きに{垂|た}れる",
+    "wrong": [
+      "{枝|えだ}の{上|うえ}に{直立|ちょくりつ}する",
+      "{幹|みき}から{横|よこ}へ{突き出|つきだ}す",
+      "{幹|みき}の{根元|ねもと}にまとまる"
+    ],
+    "explanation": "{長|なが}い {球|きゅう}{果|か}が {ぶら下|ぶらさ}がるよ。モミの {球|きゅう}{果|か}は {上|うえ}を {向|む}いて {付|つ}くよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2787200 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11645454-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9383"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "{被子植物|ひししょくぶつ}の {胚珠|はいしゅ}で、{胚嚢|はいのう}を {囲|かこ}み {珠|しゅ}{皮|ひ}の {内側|うちがわ}に ある {組織|そしき}は？",
+    "correct": "{珠心|しゅしん}",
+    "wrong": [
+      "{胚乳|はいにゅう}",
+      "{子房|しぼう}{壁|へき}",
+      "{花床|かしょう}"
+    ],
+    "explanation": "{外|そと}から {珠|しゅ}{皮|ひ}、{珠心|しゅしん}、{胚嚢|はいのう}の {順|じゅん}に たどれるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2514940 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11699701-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9384"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "{被子植物|ひししょくぶつ}の {重複|じゅうふく}{受精|じゅせい}で できる {内胚乳|ないはいにゅう}。{多|おお}くの {種|しゅ}で {染色体|せんしょくたい}は {何|なん}{組|くみ}？",
+    "correct": "3{組|くみ}",
+    "wrong": [
+      "1{組|くみ}",
+      "2{組|くみ}",
+      "4{組|くみ}"
+    ],
+    "explanation": "{母親|ははおや}{側|がわ}から {二組|ふたくみ}、{花粉|かふん}{側|がわ}から {一組|ひとくみ}を {受け取|うけと}るのが {普通|ふつう}だよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2515070 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11702981-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9385"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "{種子|しゅし}で {珠心|しゅしん}が {残|のこ}って {養分|ようぶん}を {蓄|たくわ}える {部分|ぶぶん}を、{受精|じゅせい}で できる {内胚乳|ないはいにゅう}と {区別|くべつ}して {何|なん}と {呼|よ}ぶ？",
+    "correct": "{外乳|がいにゅう}",
+    "wrong": [
+      "{幼根|ようこん}",
+      "{胚|はい}{軸|じく}",
+      "{子葉|しよう}"
+    ],
+    "explanation": "{胚嚢|はいのう}の {外|そと}に あった {組織|そしき}が、そのまま {養分|ようぶん}を ためる {場所|ばしょ}に なるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1977810 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11707121-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9386"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "{種子植物|しゅししょくぶつ}の {小胞子|しょうほうし}が {発達|はったつ}した {雄性|ゆうせい}{配偶体|はいぐうたい}に あたるのは？",
+    "correct": "{花粉|かふん}",
+    "wrong": [
+      "{胚嚢|はいのう}",
+      "{子葉|しよう}",
+      "{胚乳|はいにゅう}"
+    ],
+    "explanation": "やくの {中|ちゅう}などで {生|う}まれた {小胞子|しょうほうし}が、{分裂|ぶんれつ}して {花粉|かふん}に なるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2224330 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11708258-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9387"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "{多|おお}くの {被子植物|ひししょくぶつ}で {大胞子|だいほうし}{母細胞|ぼさいぼう}から {生|しょう}じる 4{個|こ}の {大胞子|だいほうし}の うち、{胚嚢|はいのう}に {育|そだ}つのは？",
+    "correct": "1{個|こ}",
+    "wrong": [
+      "2{個|こ}",
+      "3{個|こ}",
+      "4{個|こ}"
+    ],
+    "explanation": "{多|おお}くは {三|みっ}つが {消|き}え、{残|のこ}った {一|ひと}つの {核|かく}が {分裂|ぶんれつ}するよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2224340 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11708668-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9388"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "ジュズダマの {玉|たま}を {作|つく}る、{硬|かた}く {光沢|こうたく}が ある {殻|から}は {何|なに}に {由来|ゆらい}する？",
+    "correct": "{葉|は}が{変|か}わった{苞|ほう}",
+    "wrong": [
+      "{種皮|しゅひ}だけ",
+      "{果肉|かにく}",
+      "{子房|しぼう}の{壁|かべ}だけ"
+    ],
+    "explanation": "{花|はな}を {包|つつ}んでいた {部分|ぶぶん}が {硬|かた}く なるよ。{本当|ほんとう}の {果実|かじつ}は その {内側|うちがわ}に あるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1709310 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11709836-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9389"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "バンレイシの {果実|かじつ}を {外|そと}から {見|み}た {特徴|とくちょう}は？",
+    "correct": "うろこ{状|じょう}の{盛り上|もりあ}がり",
+    "wrong": [
+      "{長|なが}い{翼|つばさ}が{二枚|にまい}",
+      "{先|さき}の{鋭|するど}い{長|なが}いとげ",
+      "{表面|ひょうめん}{全体|ぜんたい}の{白|しろ}い{綿毛|わたげ}"
+    ],
+    "explanation": "{花|はな}の {多数|たすう}の めしべが それぞれ {育|そだ}ち、まとまって {一|ひと}つの {果実|かじつ}の ように なるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2157100 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11715554-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9390"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "ニゲラの {一種|いっしゅ} クロタネソウの {花|はな}の {周|まわ}りで、{霧|きり}の ように {広|ひろ}がるのは？",
+    "correct": "{細|ほそ}く{裂|さ}けた{苞|ほう}",
+    "wrong": [
+      "{花粉|かふん}の{塊|かたまり}",
+      "{細長|ほそなが}い{気根|きこん}",
+      "{種子|しゅし}の{綿毛|わたげ}"
+    ],
+    "explanation": "{糸|いと}の ように {分|わ}かれた {葉|は}の {仲間|なかま}が、{淡|あわ}い {色|いろ}の {花|はな}を {囲|かこ}むよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2845763 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11757320-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9391"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "ハリビユの とげは、{葉|は}の {付け根|つけね}に {普通|ふつう} どう {付|つ}く？",
+    "correct": "2{本|ほん}ずつ{離|はな}れて{向|む}く",
+    "wrong": [
+      "{1本|いっぽん}ずつ{下|した}を{向|む}く",
+      "5{本|ほん}が{輪|わ}に{並|なら}ぶ",
+      "{10本|じゅっぽん}{以上|いじょう}が{束|たば}になる"
+    ],
+    "explanation": "{葉|は}と {茎|くき}の {境目|さかいめ}に、{鋭|するど}い とげが {一対|いっつい}ずつ あるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2828678 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11844813-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9392"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "フダンソウを テンサイと {比|くら}べたとき、{育|そだ}っても あまり {太|ふと}らない {部分|ぶぶん}は？",
+    "correct": "{根|ね}",
+    "wrong": [
+      "{葉柄|ようへい}",
+      "{葉脈|ようみゃく}",
+      "{葉身|ようしん}"
+    ],
+    "explanation": "フダンソウは {葉|は}や {葉柄|ようへい}が よく {育|そだ}つよ。テンサイは {太|ふと}い {根|ね}に {糖|とう}を {蓄|たくわ}えるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1740290 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11853140-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9393"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "スベリヒユが {地面|じめん}を おおう ように {広|ひろ}がるときの {姿|すがた}は？",
+    "correct": "{茎|くき}がはって{黄色|きいろ}い{花|はな}",
+    "wrong": [
+      "{直立|ちょくりつ}して{白|しろ}い{花|はな}",
+      "つるを{巻|ま}いて{青|あお}い{花|はな}",
+      "{水面|すいめん}に{浮|う}き{赤|あか}い{花|はな}"
+    ],
+    "explanation": "{茎|くき}が {横|よこ}へ {広|ひろ}がり、{厚|あつ}みの ある {葉|は}の {間|あいだ}に {小|ちい}さな {花|はな}を {咲|さ}かせるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2273340 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 11878546-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9394"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "{種子|しゅし}を {作|つく}らない {植物|しょくぶつ}で、{根|ね}から {葉|は}へ {水|みず}を {運|はこ}ぶ {維管束|いかんそく}が {発達|はったつ}して いるのは？",
+    "correct": "ワラビ",
+    "wrong": [
+      "ゼニゴケ",
+      "スギゴケ",
+      "アオミドロ"
+    ],
+    "explanation": "シダの {仲間|なかま}は {胞子|ほうし}で {増|ふ}えるよ。{体|からだ}の {中|なか}には {水|みず}や {養分|ようぶん}の {通り道|とおりみち}が あるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1971360 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13104346-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9395"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "サクラの {葉|は}で {主脈|しゅみゃく}を たどると、どこへ {伸|の}びて いる？",
+    "correct": "{葉柄|ようへい}から{葉先|はさき}へ",
+    "wrong": [
+      "{葉|は}の{縁|ふち}を{一周|いっしゅう}",
+      "{左右|さゆう}の{縁|ふち}を{横断|おうだん}",
+      "{葉柄|ようへい}の{周|まわ}りだけ"
+    ],
+    "explanation": "{葉|は}の {中央|ちゅうおう}を {通|とお}る {太|ふと}い {筋|すじ}だよ。{左右|さゆう}に {細|ほそ}い {葉脈|ようみゃく}が {分|わ}かれるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1326250 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13119179-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9396"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "{乾燥地|かんそうち}で {育|そだ}つ {乾生植物|かんせいしょくぶつ}が、{水|みず}の {蒸発|じょうはつ}を {防|ふせ}ぐのに {有利|ゆうり}な つくりは？",
+    "correct": "{厚|あつ}いクチクラ{層|そう}",
+    "wrong": [
+      "{常|つね}に{開|ひら}く{気孔|きこう}",
+      "{薄|うす}い{表皮|ひょうひ}だけ",
+      "{大|おお}きく{薄|うす}い{葉|は}"
+    ],
+    "explanation": "{葉|は}の {表面|ひょうめん}に ある {水|みず}を {通|とお}しにくい {層|そう}が、{乾|かわ}くのを {防|ふせ}ぐよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1209900 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13141863-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9397"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "ジャガイモの いもが {根|ね}ではなく {塊茎|かいけい}だと {分|わ}かる、{表面|ひょうめん}の {手|て}がかりは？",
+    "correct": "くぼみに{芽|め}が{並|なら}ぶ",
+    "wrong": [
+      "{表面|ひょうめん}が{茶色|ちゃいろ}い",
+      "{皮|かわ}が{薄|うす}い",
+      "{形|かたち}が{丸|まる}い"
+    ],
+    "explanation": "くぼみは {茎|くき}の {節|ふし}に あたるよ。{芽|め}は {規則的|きそくてき}な {順番|じゅんばん}で {並|なら}ぶよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1668390 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13149124-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9398"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "タケの {隣|とな}り{合|あ}う {二|ふた}つの {節|ふし}に はさまれた {部分|ぶぶん}は？",
+    "correct": "{節間|せつかん}",
+    "wrong": [
+      "{葉柄|ようへい}",
+      "{葉|よう}{鞘|しょう}",
+      "{根冠|こんかん}"
+    ],
+    "explanation": "{節|ふし}と {節|ふし}の {間|あいだ}が {伸|の}びると、タケの {背|せ}が {高|たか}くなるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2241530 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13150585-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9399"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "{根|ね}の {先端|せんたん}{近|ちか}くで {細胞|さいぼう}の {数|かず}を {増|ふ}やす {部分|ぶぶん}を {何|なん}という？",
+    "correct": "{分裂組織|ぶんれつそしき}",
+    "wrong": [
+      "{根冠|こんかん}",
+      "{表皮|ひょうひ}",
+      "{維管束|いかんそく}"
+    ],
+    "explanation": "{分|わ}かれ{続|つづ}ける {小|ちい}さな {細胞|さいぼう}が {集|あつ}まるよ。{先|さき}の {根冠|こんかん}は この {部分|ぶぶん}を {守|まも}るよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2675180 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13151644-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9400"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "ウメと サクランボを ともに {核果|かっか}に {分類|ぶんるい}する {手|て}がかりは？",
+    "correct": "{種|たね}を{包|つつ}む{硬|かた}い{内果皮|ないかひ}",
+    "wrong": [
+      "{果皮|かひ}の{細|こま}かい{毛|け}",
+      "{風|かぜ}で{飛|と}ぶ{翼|つばさ}",
+      "{表面|ひょうめん}に{並|なら}んだ{種|たね}"
+    ],
+    "explanation": "{種|たね}そのものの {外|そと}に、{果実|かじつ}の {内側|うちがわ}が {硬|かた}く なった {核|かく}が あるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1760170 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13159085-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9401"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "{低木|ていぼく}が {高木|こうぼく}と {違|ちが}って {株|かぶ}{立|た}ちに なるとき、{多|おお}くの {幹|みき}が {分|わ}かれる {場所|ばしょ}は？",
+    "correct": "{地面|じめん}に{近|ちか}い{根元|ねもと}",
+    "wrong": [
+      "{枝|えだ}の{先端|せんたん}だけ",
+      "{葉|は}の{付け根|つけね}だけ",
+      "{花|はな}の{真下|ました}だけ"
+    ],
+    "explanation": "{根元|ねもと}から {何|なん}{本|ぼん}も {太|ふと}い {茎|くき}が {立|た}ち、{背|せ}が {低|ひく}くても {横|よこ}に {広|ひろ}がるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1434740 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13133423-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9402"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "{高|たか}い {茎|くき}に {黄色|きいろ}い {花|はな}を {付|つ}ける キクイモ。{地中|ちちゅう}で でこぼこに {肥大|ひだい}する {部分|ぶぶん}は？",
+    "correct": "{地下茎|ちかけい}",
+    "wrong": [
+      "{主根|しゅこん}",
+      "ひげ{根|ね}",
+      "{葉|は}の{根元|ねもと}"
+    ],
+    "explanation": "{土|つち}の {中|なか}を {伸|の}びる {茎|くき}の {先|さき}に {養分|ようぶん}を ためて、{次|つぎ}の {年|とし}の {芽|め}を {出|だ}すよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2107120 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 12000184-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9403"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "フウセンカズラが {風船|ふうせん}に たとえられる ふくらみは、{植物|しょくぶつ}の どの {部分|ぶぶん}？",
+    "correct": "{果実|かじつ}",
+    "wrong": [
+      "{花|はな}のつぼみ",
+      "{葉|は}の{付け根|つけね}",
+      "{地下茎|ちかけい}"
+    ],
+    "explanation": "{薄|うす}い {袋|ふくろ}が ふくらみ、その {内側|うちがわ}に {黒|くろ}い {種|たね}が {入|はい}るよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2401210 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 12763769-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9404"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 4,
+    "text": "マングローブの ヤエヤマヒルギで、{種|たね}が {芽|め}を {出|だ}し{始|はじ}める {場所|ばしょ}は？",
+    "correct": "{親|おや}の{木|き}に{付|つ}いた{果実|かじつ}の{中|なか}",
+    "wrong": [
+      "{海底|かいてい}の{砂|すな}の{中|なか}",
+      "{岩|いわ}の{割れ目|われめ}",
+      "{干潟|ひがた}に{落|お}ちた{葉|は}の{裏|うら}"
+    ],
+    "explanation": "{細長|ほそなが}く {伸|の}びてから {木|き}を {離|はな}れるよ。{落|お}ちた {後|ご}に {泥|どろ}に {根付|ねづ}くんだ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2447990 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 12366416-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9405"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "ミズカビなど {卵|らん}{菌類|きんるい}が よく {育|そだ}つ {条件|じょうけん}は？",
+    "correct": "{淡水|たんすい}や{湿|しめ}った{土|つち}",
+    "wrong": [
+      "{潮風|しおかぜ}の{当|あ}たる{岩場|いわば}",
+      "{乾燥|かんそう}した{落ち葉|おちば}",
+      "{樹木|じゅもく}の{乾|かわ}いた{皮|かわ}"
+    ],
+    "explanation": "{水|みず}の {中|なか}で {泳|およ}いで {移動|いどう}する {胞子|ほうし}を {作|つく}る {仲間|なかま}も いるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2829796 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13000840-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9406"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "シイタケなどの {担子菌|たんしきん}で、{典型的|てんけいてき}な {担子器|たんしき} {一|ひと}つに できる {胞子|ほうし}の {数|かず}は？",
+    "correct": "4{個|こ}",
+    "wrong": [
+      "1{個|こ}",
+      "2{個|こ}",
+      "8{個|こ}"
+    ],
+    "explanation": "{こん棒|こんぼう}の ような {細胞|さいぼう}の {先|さき}に、{四|よっ}つの {小|ちい}さな {突起|とっき}が できるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2241560 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13015235-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9407"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "{子嚢菌|しのうきん}と {担子菌|たんしきん}を {区別|くべつ}するとき、{子嚢菌|しのうきん}が {有性生殖|ゆうせいせいしょく}の {胞子|ほうし}を {作|つく}る {場所|ばしょ}は？",
+    "correct": "{袋|ふくろ}{状|じょう}の{細胞|さいぼう}の{内側|うちがわ}",
+    "wrong": [
+      "{棒状|ぼうじょう}の{細胞|さいぼう}の{先端|せんたん}",
+      "{菌糸|きんし}の{切れ端|きれはし}だけ",
+      "{根|ね}の{細胞|さいぼう}の{中|なか}"
+    ],
+    "explanation": "{子嚢|しのう}という {袋|ふくろ}の {内側|うちがわ}に {胞子|ほうし}が {並|なら}ぶのが {特徴|とくちょう}だよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1951970 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13044772-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9408"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "イチイの {種|たね}の {周|まわ}りに ある {赤|あか}く {柔|やわ}らかい {部分|ぶぶん}。{果皮|かひ}とは {違|ちが}う この {組織|そしき}は？",
+    "correct": "{仮種皮|かしゅひ}",
+    "wrong": [
+      "{胚乳|はいにゅう}",
+      "{子葉|しよう}",
+      "{花床|かしょう}"
+    ],
+    "explanation": "イチイは {裸子植物|らししょくぶつ}だよ。{子房|しぼう}から できる {果皮|かひ}は なく、{種|たね}の {周|まわ}りが {肉厚|にくあつ}に なるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2527240 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13111631-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9409"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "シダの {葉|は}の {裏|うら}で「ソーラス」と {呼|よ}ぶ {粒状|りゅうじょう}の まとまりは、{何|なん}の {集|あつ}まり？",
+    "correct": "{胞子嚢|ほうしのう}",
+    "wrong": [
+      "{造精器|ぞうせいき}",
+      "{胚珠|はいしゅ}",
+      "{花粉管|かふんかん}"
+    ],
+    "explanation": "{一|ひと}つの {粒|つぶ}に {見|み}える ところにも、{胞子|ほうし}を {作|つく}る {小|ちい}さな {袋|ふくろ}が {集|あつ}まって いるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2224370 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13114904-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9410"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "{木|き}の {幹|みき}を {輪切|わぎ}りに したとき、{辺材|へんざい}が ある {場所|ばしょ}は？",
+    "correct": "{形成層|けいせいそう}と{心材|しんざい}の{間|あいだ}",
+    "wrong": [
+      "{樹皮|じゅひ}の{一番|いちばん}{外|そと}",
+      "{心材|しんざい}より{中心|ちゅうしん}",
+      "{師部|しぶ}と{樹皮|じゅひ}の{間|あいだ}"
+    ],
+    "explanation": "{比較的|ひかくてき} {新|あたら}しい {木部|もくぶ}で、{水|みず}を {運|はこ}ぶ {働|はたら}きを するよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2734940 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13118295-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9411"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "{被子植物|ひししょくぶつ}の {木部|もくぶ}に ともに {見|み}られる {組み合|くみあ}わせは？",
+    "correct": "{道管|どうかん}と{仮道管|かどうかん}",
+    "wrong": [
+      "{師管|しかん}と{伴|ばん}{細胞|さいぼう}",
+      "{根毛|こんもう}と{孔|こう}{辺|へん}{細胞|さいぼう}",
+      "{花粉管|かふんかん}と{師管|しかん}"
+    ],
+    "explanation": "{木部|もくぶ}は {水|みず}を {運|はこ}び、{体|からだ}も {支|ささ}えるよ。{師管|しかん}と {伴|ばん}{細胞|さいぼう}は {師部|しぶ}に あるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2732010 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13119407-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9412"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "ショウガの {根茎|こんけい}で、{地中|ちちゅう}を {横|よこ}に {伸|の}びる {軸|じく}から {芽|め}と {根|ね}が {出|で}る {向|む}きは？",
+    "correct": "{芽|め}は{上|うえ}で{根|ね}は{主|おも}に{下|した}",
+    "wrong": [
+      "{芽|め}は{下|した}で{根|ね}は{主|おも}に{上|うえ}",
+      "{両方|りょうほう}とも{上|うえ}だけ",
+      "{両方|りょうほう}とも{下|した}だけ"
+    ],
+    "explanation": "{根茎|こんけい}は {地下|ちか}に ある {茎|くき}だよ。{新|あたら}しい {地上|ちじょう}の {芽|め}も、{土|つち}に {伸|の}びる {根|ね}も {出|だ}せるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1803840 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13149341-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9413"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "ナギイカダで {葉|は}の {真ん中|まんなか}から {花|はな}が {咲|さ}いた ように {見|み}える {理由|りゆう}は？",
+    "correct": "{平|ひら}たい{茎|くき}が{葉|は}に{見|み}える",
+    "wrong": [
+      "{葉脈|ようみゃく}が{根|ね}に{変|か}わる",
+      "{花|はな}びらが{葉|は}を{包|つつ}む",
+      "{実|み}が{葉|は}を{貫|つらぬ}く"
+    ],
+    "explanation": "{葉状茎|ようじょうけい}と いうよ。{葉|は}の ように {光合成|こうごうせい}を するけれど、もとは {茎|くき}だよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2512980 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13150773-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9414"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "{枝|えだ}の {先|さき}に {一輪|いちりん}だけ {咲|さ}く {花|はな}で、{花|はな}の すぐ {下|した}から {伸|の}びて {支|ささ}える {柄|え}は？",
+    "correct": "{花梗|かこう}",
+    "wrong": [
+      "{葉柄|ようへい}",
+      "{花弁|はなびら}",
+      "{花糸|かし}"
+    ],
+    "explanation": "{花柄|かへい}とも いうよ。{花糸|かし}は {花|はな}の {中|なか}で やくを {支|ささ}える {部分|ぶぶん}だよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1950440 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13152793-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9415"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "{集散花序|しゅうさんかじょ}を もつ {植物|しょくぶつ}で、{普通|ふつう} {最初|さいしょ}に {開|ひら}く {花|はな}は？",
+    "correct": "{中央|ちゅうおう}や{先端|せんたん}の{花|はな}",
+    "wrong": [
+      "{最下部|さいかぶ}の{花|はな}",
+      "{一番|いちばん}{外|そと}{側|がわ}の{花|はな}",
+      "{全部|ぜんぶ}が{同時|どうじ}"
+    ],
+    "explanation": "{最初|さいしょ}の {花|はな}の {下|した}から {枝|えだ}を {出|だ}し、{次|つぎ}の {花|はな}を {咲|さ}かせて いくよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2225190 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13153699-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9416"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "ユリの {鱗茎|りんけい}を {分|わ}けると、{厚|あつ}い うろこ{状|じょう}の {部分|ぶぶん}が はがれるよ。この {部分|ぶぶん}の {由来|ゆらい}は？",
+    "correct": "{葉|は}",
+    "wrong": [
+      "{根|ね}",
+      "{木部|もくぶ}",
+      "{花弁|はなびら}"
+    ],
+    "explanation": "{短|みじか}い {茎|くき}の {周|まわ}りに、{養分|ようぶん}を ためた {肉厚|にくあつ}の {葉|は}が {重|かさ}なるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1758060 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13154818-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9417"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "グラジオラスの {球茎|きゅうけい}を {切|き}ると、タマネギの {鱗茎|りんけい}と {違|ちが}って {中身|なかみ}は？",
+    "correct": "{茎|くき}が{詰|つ}まっている",
+    "wrong": [
+      "{葉|は}が{何層|なんそう}も{重|かさ}なる",
+      "{空洞|くうどう}だけが{続|つづ}く",
+      "{細|ほそ}い{根|ね}の{束|たば}になる"
+    ],
+    "explanation": "{同|おな}じ {球根|きゅうこん}でも、{養分|ようぶん}を {蓄|たくわ}えて {太|ふと}った {部分|ぶぶん}が {違|ちが}うよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1229940 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13155439-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9418"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "ヌスビトハギの ような {節果|せつか}が {熟|じゅく}すと、{普通|ふつう} どこで {分|わ}かれる？",
+    "correct": "{種|たね}と{種|たね}の{間|あいだ}のくびれ",
+    "wrong": [
+      "{種|たね}の{真ん中|まんなか}",
+      "さやの{両側|りょうがわ}だけ",
+      "{茎|くき}の{中央|ちゅうおう}"
+    ],
+    "explanation": "{種|たね}を {一|ひと}つずつ {包|つつ}んだ {小|ちい}さな {部分|ぶぶん}に {分|わ}かれて {運|はこ}ばれるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2788030 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13160098-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9419"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "カエデの {二|ふた}つの {翼|つばさ}が {付|つ}いた {分離果|ぶんりか}。{熟|じゅく}して {離|はな}れた {一片|いっぺん}を {何|なん}という？",
+    "correct": "{分果|ぶんか}",
+    "wrong": [
+      "{花床|かしょう}",
+      "{仮種皮|かしゅひ}",
+      "{胚|はい}{軸|じく}"
+    ],
+    "explanation": "{一|ひと}つの {果実|かじつ}が {二|ふた}つに {分|わ}かれ、{種|たね}を {一|ひと}つずつ {包|つつ}んで {回|まわ}りながら {落|お}ちるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2788040 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13171369-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9420"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "{貫生葉|かんせいよう}は {茎|くき}が {葉|は}を {突き抜|つきぬ}けた ように {見|み}えるよ。{葉|は}の {付け根|つけね}は？",
+    "correct": "{茎|くき}の{周|まわ}りでつながる",
+    "wrong": [
+      "{茎|くき}の{片側|かたがわ}にだけ{付|つ}く",
+      "{細|ほそ}い{柄|え}で{茎|くき}から{離|はな}れる",
+      "{根|ね}に{直接|ちょくせつ}{付|つ}く"
+    ],
+    "explanation": "{葉|は}の {両側|りょうがわ}が {茎|くき}を {取り巻|とりま}いて くっつくから、{真ん中|まんなか}に {穴|あな}が {見|み}えるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2647300 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13180456-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9421"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "チャセンシダが {根|ね}を {下|お}ろしやすい {場所|ばしょ}として {代表的|だいひょうてき}なのは？",
+    "correct": "{岩|いわ}の{割れ目|われめ}",
+    "wrong": [
+      "{林|はやし}の{腐葉土|ふようど}の{表面|ひょうめん}",
+      "{田|た}んぼの{水|みず}の{中|なか}",
+      "{木|き}の{幹|みき}の{高|たか}い{所|ところ}"
+    ],
+    "explanation": "{小|ちい}さな {葉|は}が {羽|はね}の ように {並|なら}び、{石垣|いしがき}の {すき間|すきま}にも {生|は}えるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2209110 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13202886-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9422"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "ヘゴなどの {木|もく}{生|せい}シダが ヤシの {木|き}と {似|に}て {見|み}える {理由|りゆう}は？",
+    "correct": "{太|ふと}い{幹|みき}の{上|うえ}に{葉|は}が{集|あつ}まる",
+    "wrong": [
+      "{同|おな}じ{形|かたち}の{実|み}を{付|つ}ける",
+      "{枝|えだ}に{球|きゅう}{果|か}が{付|つ}く",
+      "{針葉|しんよう}が{束|たば}になる"
+    ],
+    "explanation": "{上|うえ}の {方|ほう}に {大|おお}きな {葉|は}が {広|ひろ}がるよ。{花|はな}を {咲|さ}かせず {胞子|ほうし}を {作|つく}る {点|てん}で ヤシと {違|ちが}うよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2507340 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 13207552-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9423"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "ランの {仲間|なかま}で {養分|ようぶん}や {水|みず}を ためる {偽鱗茎|ぎりんけい}。{何|なに}が ふくらんだ {部分|ぶぶん}？",
+    "correct": "{茎|くき}の{一部|いちぶ}",
+    "wrong": [
+      "{根|ね}の{先|さき}",
+      "{花粉|かふん}の{袋|ふくろ}",
+      "{葉|は}の{縁|ふち}"
+    ],
+    "explanation": "{球根|きゅうこん}に {似|に}て いるけれど、{地上|ちじょう}の {茎|くき}が {太|ふと}って できる ものが あるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2828488 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 12067529-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9424"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "{川岸|かわぎし}の ダンチクが {高|たか}く {伸|の}びた {後|ご}、{茎|くき}の {先|さき}に できる {花|はな}の {集|あつ}まりは？",
+    "correct": "{大|おお}きな{羽毛|うもう}{状|じょう}",
+    "wrong": [
+      "{白|しろ}い{球形|きゅうけい}",
+      "{細|ほそ}い{筒形|つつがた}",
+      "{赤|あか}い{円盤状|えんばんじょう}"
+    ],
+    "explanation": "{灰白色|かいはくしょく}の ふわふわした {穂|ほ}が {茎|くき}の {先|さき}に {広|ひろ}がる {大型|おおがた}の イネ{科|か}{植物|しょくぶつ}だよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2400880 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 12130015-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9425"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "スイフヨウの {八重咲|やえざ}きで よく {見|み}られる {朝|あさ}から {夕方|ゆうがた}までの {色|いろ}の {変化|へんか}は？",
+    "correct": "{白|しろ}から{紅|べに}へ",
+    "wrong": [
+      "{紅|べに}から{白|しろ}へ",
+      "{黄|き}から{青|あお}へ",
+      "{青|あお}から{黄|き}へ"
+    ],
+    "explanation": "{朝|あさ}は {白|しろ}かった {花|はな}に {赤|あか}い {色素|しきそ}が {増|ふ}えて、だんだん {色|いろ}づくよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1625090 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 12199639-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9426"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "アガパンサスの {花|はな}の {柄|え}が {一|いっ}{か所|かしょ}から {放射状|ほうしゃじょう}に {伸|の}びる {並び方|ならびかた}は？",
+    "correct": "{散形花序|さんけいかじょ}",
+    "wrong": [
+      "{穂状花序|すいじょうかじょ}",
+      "{総状花序|そうじょうかじょ}",
+      "{頭状花序|とうじょうかじょ}"
+    ],
+    "explanation": "{長|なが}い {茎|くき}の {先|さき}で {小|ちい}さな {傘|かさ}の {骨|ほね}の ように {柄|え}が {広|ひろ}がるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2455630 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 12449857-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9427"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "ギボウシの {広|ひろ}い {葉|は}で、{葉脈|ようみゃく}の {走|はし}り{方|かた}は？",
+    "correct": "{何|なん}{本|ぼん}も{弓状|きゅうじょう}に{並|なら}ぶ",
+    "wrong": [
+      "{中央|ちゅうおう}から{網目|あみめ}だけ{広|ひろ}がる",
+      "{葉|は}の{縁|ふち}を{一周|いっしゅう}する",
+      "{横|よこ}{一直線|いっちょくせん}に{並|なら}ぶ"
+    ],
+    "explanation": "{根元|ねもと}から {葉先|はさき}へ、{葉|は}の {形|かたち}に {沿|そ}って {曲|ま}がる {太|ふと}い {筋|すじ}が {見|み}えるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 1225400 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 12478276-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9428"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "{真っ赤|まっか}な {花|はな}を {咲|さ}かせる {熱帯|ねったい}の ホウオウボク。{野生|やせい}の {故郷|こきょう}は？",
+    "correct": "マダガスカル{島|とう}",
+    "wrong": [
+      "ニュージーランド{北島|きたじま}",
+      "{ジャワ島|じゃわとう}",
+      "ハワイ{島|とう}"
+    ],
+    "explanation": "{今|いま}は {世界|せかい}の {暖|あたた}かい {地域|ちいき}で {街路樹|がいろじゅ}に なるよ。{原産|げんさん}は アフリカの {東|ひがし}の {島|しま}だよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2507690 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 12515299-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9429"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "つる{性|せい}の フジマメで {一枚|いちまい}の {葉|は}を {作|つく}る {小葉|しょうよう}の {数|かず}は？",
+    "correct": "3{枚|まい}",
+    "wrong": [
+      "2{枚|まい}",
+      "5{枚|まい}",
+      "7{枚|まい}"
+    ],
+    "explanation": "{三|みっ}つの {小葉|しょうよう}で {一組|ひとくみ}だよ。{紫色|むらさきいろ}や {白色|はくしょく}の {花|はな}を {房|ふさ}に {付|つ}けるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2249660 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 12558074-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9430"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "{北米|ほくべい}{原産|げんさん}の ニセアカシア。シロツメクサと {同|おな}じ マメ{科|か}だよ。{白|しろ}い {花|はな}の {付|つ}き{方|かた}は？",
+    "correct": "{房|ふさ}になって{垂れ下|たれさ}がる",
+    "wrong": [
+      "{球形|きゅうけい}に{集|あつ}まって{立|た}つ",
+      "{枝|えだ}{先|さき}に{一輪|いちりん}ずつ{付|つ}く",
+      "{幹|みき}に{直接|ちょくせつ}{並|なら}んで{咲|さ}く"
+    ],
+    "explanation": "{小|ちい}さな チョウに {似|に}た {花|はな}が {細長|ほそなが}い {房|ふさ}を {作|つく}り、よい {香|かお}りが するよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2067070 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 12588691-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9431"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "モッコウバラの {長|なが}く {伸|の}びる {茎|くき}が、ほかの {多|おお}くの バラと {違|ちが}う {点|てん}は？",
+    "correct": "とげがほとんどない",
+    "wrong": [
+      "つるから{根|ね}が{出|で}る",
+      "{中|なか}が{完全|かんぜん}に{空洞|くうどう}",
+      "{巻|ま}きひげで{絡|から}む"
+    ],
+    "explanation": "{枝|えだ}が しなやかに {伸|の}びて、{白|しろ}や {薄|うす}{黄色|きいろ}の {小|ちい}さな {花|はな}を たくさん {咲|さ}かせるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2840559 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 12641730-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9432"
+  },
+  {
+    "genre": "ikimono",
+    "stars": 5,
+    "text": "ツキヌキニンドウで、{花|はな}の すぐ {下|した}を {茎|くき}が {突き抜|つきぬ}けて {見|み}える {仕組|しく}みは？",
+    "correct": "{向かい合|むかいあ}う{葉|は}が{合着|がっちゃく}",
+    "wrong": [
+      "{一枚|いちまい}の{花弁|はなびら}が{巻|ま}く",
+      "{根|ね}が{茎|くき}を{囲|かこ}む",
+      "がくに{穴|あな}が{開|あ}く"
+    ],
+    "explanation": "{向かい合|むかいあ}う {二枚|にまい}の {葉|は}が {付け根|つけね}で つながって、{丸|まる}い {一枚|いちまい}に {見|み}えるよ。",
+    "warn": "和英辞典 JMdict（jamdict-data 1.5）項目ID 2400760 https://pypi.org/project/jamdict-data/1.5/ ／ Open English Wordnet 12697464-n https://raw.githubusercontent.com/globalwordnet/english-wordnet/main/src/yaml/noun.plant.yaml",
+    "draftId": "draft-ikimono-9433"
+  }
+]
